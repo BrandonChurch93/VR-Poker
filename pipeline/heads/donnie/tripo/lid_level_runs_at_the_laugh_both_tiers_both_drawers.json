@@ -1,0 +1,1169 @@
+{
+ "what": "the lower lid's edge under the dark part of the ball at the laugh's peak (lid_level_runs.py, the reader ka7's rule), 13.3 from the seat, 1280x720, the still's box 430,235 to 869,334, columns 90-134 and 319-362 of the box, rows 30-52, on both tiers and both drawers; the candidate rough (sha256 1e80142c) stands on a trial branch and is not named. Trial g of film (sha256 68324a38, under /tmp) differs from the landed film in 0 px of this box on gl, so its reading on gl is the landed film's. The stills' tree is the scratch commit b08c7556 with 10,790 files held out by skip-worktree. The copy of F3 is read in lid_level_runs_at_the_laugh_sheet_m40_and_the_copy_of_F3.json: longest level run 38 and 33 px at the cell's size (15 and 23 px at its own px), half tone in 44 of 45 and 44 of 44 columns, mean step 34.4 and 62.0.",
+ "readings": {
+  "landed_film_gl": {
+   "tool": "pipeline/heads/donnie/tripo/lid_level_runs.py",
+   "picture": {
+    "file": "n13.film.laugh.png",
+    "sha256": "f21658a5c6e8069bae9960a9e5ed7551955b93b66f69cccd3fcb7d0843da734c"
+   },
+   "cell": "430,235,869,334",
+   "scaledTo": null,
+   "rows": [
+    30,
+    52
+   ],
+   "lumUnder": 120.0,
+   "lum": "0.299 r + 0.587 g + 0.114 b",
+   "eyes": [
+    {
+     "meanLumStepOverOnePx": 142.8,
+     "columns": [
+      90,
+      134
+     ],
+     "columnsWithAnEdge": 45,
+     "edgeYFromTo": [
+      43,
+      51
+     ],
+     "levelRuns": [
+      {
+       "fromX": 90,
+       "toX": 95,
+       "y": 48,
+       "px": 6
+      },
+      {
+       "fromX": 96,
+       "toX": 99,
+       "y": 49,
+       "px": 4
+      },
+      {
+       "fromX": 127,
+       "toX": 134,
+       "y": 43,
+       "px": 8
+      }
+     ],
+     "longestLevelRunPx": 8,
+     "columnsWithAHalfTone": 17,
+     "edgeYByColumn": [
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      49,
+      49,
+      49,
+      49,
+      50,
+      50,
+      50,
+      51,
+      50,
+      50,
+      50,
+      49,
+      49,
+      49,
+      48,
+      48,
+      48,
+      47,
+      47,
+      46,
+      46,
+      47,
+      46,
+      46,
+      46,
+      45,
+      45,
+      45,
+      44,
+      44,
+      44,
+      43,
+      43,
+      43,
+      43,
+      43,
+      43,
+      43,
+      43
+     ]
+    },
+    {
+     "meanLumStepOverOnePx": 144.3,
+     "columns": [
+      319,
+      362
+     ],
+     "columnsWithAnEdge": 44,
+     "edgeYFromTo": [
+      44,
+      48
+     ],
+     "levelRuns": [
+      {
+       "fromX": 319,
+       "toX": 331,
+       "y": 48,
+       "px": 13
+      },
+      {
+       "fromX": 332,
+       "toX": 336,
+       "y": 47,
+       "px": 5
+      },
+      {
+       "fromX": 342,
+       "toX": 362,
+       "y": 44,
+       "px": 21
+      }
+     ],
+     "longestLevelRunPx": 21,
+     "columnsWithAHalfTone": 17,
+     "edgeYByColumn": [
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      47,
+      47,
+      47,
+      47,
+      47,
+      46,
+      46,
+      46,
+      45,
+      45,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44
+     ]
+    }
+   ]
+  },
+  "landed_film_ss": {
+   "tool": "pipeline/heads/donnie/tripo/lid_level_runs.py",
+   "picture": {
+    "file": "n13ss.film.laugh.png",
+    "sha256": "7c6c7facef0b38373e597583dbfc01382beb53fc84ba8b1ff7523021ea839dde"
+   },
+   "cell": "430,235,869,334",
+   "scaledTo": null,
+   "rows": [
+    30,
+    52
+   ],
+   "lumUnder": 120.0,
+   "lum": "0.299 r + 0.587 g + 0.114 b",
+   "eyes": [
+    {
+     "meanLumStepOverOnePx": 141.5,
+     "columns": [
+      90,
+      134
+     ],
+     "columnsWithAnEdge": 45,
+     "edgeYFromTo": [
+      42,
+      51
+     ],
+     "levelRuns": [
+      {
+       "fromX": 90,
+       "toX": 95,
+       "y": 48,
+       "px": 6
+      },
+      {
+       "fromX": 96,
+       "toX": 99,
+       "y": 49,
+       "px": 4
+      },
+      {
+       "fromX": 127,
+       "toX": 131,
+       "y": 43,
+       "px": 5
+      }
+     ],
+     "longestLevelRunPx": 6,
+     "columnsWithAHalfTone": 18,
+     "edgeYByColumn": [
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      49,
+      49,
+      49,
+      49,
+      50,
+      50,
+      50,
+      51,
+      50,
+      50,
+      50,
+      49,
+      49,
+      49,
+      48,
+      48,
+      48,
+      47,
+      47,
+      46,
+      46,
+      47,
+      46,
+      46,
+      46,
+      45,
+      45,
+      45,
+      44,
+      44,
+      44,
+      43,
+      43,
+      43,
+      43,
+      43,
+      42,
+      43,
+      43
+     ]
+    },
+    {
+     "meanLumStepOverOnePx": 143.5,
+     "columns": [
+      319,
+      362
+     ],
+     "columnsWithAnEdge": 44,
+     "edgeYFromTo": [
+      44,
+      48
+     ],
+     "levelRuns": [
+      {
+       "fromX": 319,
+       "toX": 331,
+       "y": 48,
+       "px": 13
+      },
+      {
+       "fromX": 332,
+       "toX": 336,
+       "y": 47,
+       "px": 5
+      },
+      {
+       "fromX": 342,
+       "toX": 362,
+       "y": 44,
+       "px": 21
+      }
+     ],
+     "longestLevelRunPx": 21,
+     "columnsWithAHalfTone": 17,
+     "edgeYByColumn": [
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      47,
+      47,
+      47,
+      47,
+      47,
+      46,
+      46,
+      46,
+      45,
+      45,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44
+     ]
+    }
+   ]
+  },
+  "landed_rough_gl": {
+   "tool": "pipeline/heads/donnie/tripo/lid_level_runs.py",
+   "picture": {
+    "file": "n13.rough.laugh.png",
+    "sha256": "64f2ec7059b5f3ae63455f0afbe8b1cbcd2f53ede16bf14b706b7b1fd55ec5c6"
+   },
+   "cell": "430,235,869,334",
+   "scaledTo": null,
+   "rows": [
+    30,
+    52
+   ],
+   "lumUnder": 120.0,
+   "lum": "0.299 r + 0.587 g + 0.114 b",
+   "eyes": [
+    {
+     "meanLumStepOverOnePx": 180.7,
+     "columns": [
+      90,
+      134
+     ],
+     "columnsWithAnEdge": 45,
+     "edgeYFromTo": [
+      44,
+      50
+     ],
+     "levelRuns": [
+      {
+       "fromX": 91,
+       "toX": 104,
+       "y": 50,
+       "px": 14
+      },
+      {
+       "fromX": 105,
+       "toX": 108,
+       "y": 49,
+       "px": 4
+      },
+      {
+       "fromX": 109,
+       "toX": 112,
+       "y": 48,
+       "px": 4
+      },
+      {
+       "fromX": 116,
+       "toX": 119,
+       "y": 48,
+       "px": 4
+      },
+      {
+       "fromX": 120,
+       "toX": 124,
+       "y": 49,
+       "px": 5
+      },
+      {
+       "fromX": 125,
+       "toX": 130,
+       "y": 48,
+       "px": 6
+      }
+     ],
+     "longestLevelRunPx": 14,
+     "columnsWithAHalfTone": 10,
+     "edgeYByColumn": [
+      46,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      49,
+      49,
+      49,
+      49,
+      48,
+      48,
+      48,
+      48,
+      47,
+      47,
+      47,
+      48,
+      48,
+      48,
+      48,
+      49,
+      49,
+      49,
+      49,
+      49,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      47,
+      47,
+      45,
+      44
+     ]
+    },
+    {
+     "meanLumStepOverOnePx": 188.1,
+     "columns": [
+      319,
+      362
+     ],
+     "columnsWithAnEdge": 44,
+     "edgeYFromTo": [
+      41,
+      50
+     ],
+     "levelRuns": [
+      {
+       "fromX": 319,
+       "toX": 323,
+       "y": 47,
+       "px": 5
+      },
+      {
+       "fromX": 324,
+       "toX": 333,
+       "y": 48,
+       "px": 10
+      },
+      {
+       "fromX": 334,
+       "toX": 340,
+       "y": 47,
+       "px": 7
+      },
+      {
+       "fromX": 341,
+       "toX": 345,
+       "y": 46,
+       "px": 5
+      }
+     ],
+     "longestLevelRunPx": 10,
+     "columnsWithAHalfTone": 13,
+     "edgeYByColumn": [
+      47,
+      47,
+      47,
+      47,
+      47,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      47,
+      47,
+      47,
+      47,
+      47,
+      47,
+      47,
+      46,
+      46,
+      46,
+      46,
+      46,
+      47,
+      47,
+      48,
+      48,
+      48,
+      49,
+      49,
+      49,
+      50,
+      50,
+      45,
+      45,
+      45,
+      48,
+      45,
+      45,
+      41
+     ]
+    }
+   ]
+  },
+  "landed_rough_ss": {
+   "tool": "pipeline/heads/donnie/tripo/lid_level_runs.py",
+   "picture": {
+    "file": "n13ss.rough.laugh.png",
+    "sha256": "6c39c850fd446ac95a819ebd9d7fc875b79cead4d4b51fc12b6618e00ce8a7ed"
+   },
+   "cell": "430,235,869,334",
+   "scaledTo": null,
+   "rows": [
+    30,
+    52
+   ],
+   "lumUnder": 120.0,
+   "lum": "0.299 r + 0.587 g + 0.114 b",
+   "eyes": [
+    {
+     "meanLumStepOverOnePx": 179.2,
+     "columns": [
+      90,
+      134
+     ],
+     "columnsWithAnEdge": 45,
+     "edgeYFromTo": [
+      44,
+      50
+     ],
+     "levelRuns": [
+      {
+       "fromX": 91,
+       "toX": 104,
+       "y": 50,
+       "px": 14
+      },
+      {
+       "fromX": 105,
+       "toX": 108,
+       "y": 49,
+       "px": 4
+      },
+      {
+       "fromX": 112,
+       "toX": 115,
+       "y": 47,
+       "px": 4
+      },
+      {
+       "fromX": 116,
+       "toX": 119,
+       "y": 48,
+       "px": 4
+      },
+      {
+       "fromX": 120,
+       "toX": 124,
+       "y": 49,
+       "px": 5
+      },
+      {
+       "fromX": 125,
+       "toX": 130,
+       "y": 48,
+       "px": 6
+      }
+     ],
+     "longestLevelRunPx": 14,
+     "columnsWithAHalfTone": 11,
+     "edgeYByColumn": [
+      46,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      49,
+      49,
+      49,
+      49,
+      48,
+      48,
+      48,
+      47,
+      47,
+      47,
+      47,
+      48,
+      48,
+      48,
+      48,
+      49,
+      49,
+      49,
+      49,
+      49,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      47,
+      47,
+      45,
+      44
+     ]
+    },
+    {
+     "meanLumStepOverOnePx": 189.2,
+     "columns": [
+      319,
+      362
+     ],
+     "columnsWithAnEdge": 44,
+     "edgeYFromTo": [
+      41,
+      50
+     ],
+     "levelRuns": [
+      {
+       "fromX": 319,
+       "toX": 323,
+       "y": 47,
+       "px": 5
+      },
+      {
+       "fromX": 324,
+       "toX": 333,
+       "y": 48,
+       "px": 10
+      },
+      {
+       "fromX": 334,
+       "toX": 340,
+       "y": 47,
+       "px": 7
+      },
+      {
+       "fromX": 341,
+       "toX": 344,
+       "y": 46,
+       "px": 4
+      }
+     ],
+     "longestLevelRunPx": 10,
+     "columnsWithAHalfTone": 10,
+     "edgeYByColumn": [
+      47,
+      47,
+      47,
+      47,
+      47,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      48,
+      47,
+      47,
+      47,
+      47,
+      47,
+      47,
+      47,
+      46,
+      46,
+      46,
+      46,
+      47,
+      47,
+      47,
+      48,
+      48,
+      48,
+      49,
+      49,
+      49,
+      50,
+      50,
+      45,
+      45,
+      45,
+      48,
+      45,
+      45,
+      41
+     ]
+    }
+   ]
+  },
+  "candidate_rough_gl": {
+   "tool": "pipeline/heads/donnie/tripo/lid_level_runs.py",
+   "picture": {
+    "file": "c1.n13gl.laugh.png",
+    "sha256": "34e0f4cc52b556af686cd4523f029dde23ec46bda020c59625a861568f190f5f"
+   },
+   "cell": "430,235,869,334",
+   "scaledTo": null,
+   "rows": [
+    30,
+    52
+   ],
+   "lumUnder": 120.0,
+   "lum": "0.299 r + 0.587 g + 0.114 b",
+   "eyes": [
+    {
+     "meanLumStepOverOnePx": 184.6,
+     "columns": [
+      90,
+      134
+     ],
+     "columnsWithAnEdge": 45,
+     "edgeYFromTo": [
+      44,
+      50
+     ],
+     "levelRuns": [
+      {
+       "fromX": 91,
+       "toX": 97,
+       "y": 49,
+       "px": 7
+      },
+      {
+       "fromX": 98,
+       "toX": 107,
+       "y": 50,
+       "px": 10
+      },
+      {
+       "fromX": 114,
+       "toX": 121,
+       "y": 47,
+       "px": 8
+      },
+      {
+       "fromX": 125,
+       "toX": 128,
+       "y": 45,
+       "px": 4
+      },
+      {
+       "fromX": 129,
+       "toX": 132,
+       "y": 44,
+       "px": 4
+      }
+     ],
+     "longestLevelRunPx": 10,
+     "columnsWithAHalfTone": 7,
+     "edgeYByColumn": [
+      46,
+      49,
+      49,
+      49,
+      49,
+      49,
+      49,
+      49,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      49,
+      49,
+      49,
+      48,
+      48,
+      48,
+      47,
+      47,
+      47,
+      47,
+      47,
+      47,
+      47,
+      47,
+      46,
+      46,
+      46,
+      45,
+      45,
+      45,
+      45,
+      44,
+      44,
+      44,
+      44,
+      45,
+      44
+     ]
+    },
+    {
+     "meanLumStepOverOnePx": 191.7,
+     "columns": [
+      319,
+      362
+     ],
+     "columnsWithAnEdge": 44,
+     "edgeYFromTo": [
+      41,
+      47
+     ],
+     "levelRuns": [
+      {
+       "fromX": 320,
+       "toX": 334,
+       "y": 47,
+       "px": 15
+      },
+      {
+       "fromX": 335,
+       "toX": 339,
+       "y": 46,
+       "px": 5
+      },
+      {
+       "fromX": 340,
+       "toX": 343,
+       "y": 45,
+       "px": 4
+      },
+      {
+       "fromX": 344,
+       "toX": 353,
+       "y": 44,
+       "px": 10
+      },
+      {
+       "fromX": 354,
+       "toX": 360,
+       "y": 45,
+       "px": 7
+      }
+     ],
+     "longestLevelRunPx": 15,
+     "columnsWithAHalfTone": 8,
+     "edgeYByColumn": [
+      46,
+      47,
+      47,
+      47,
+      47,
+      47,
+      47,
+      47,
+      47,
+      47,
+      47,
+      47,
+      47,
+      47,
+      47,
+      47,
+      46,
+      46,
+      46,
+      46,
+      46,
+      45,
+      45,
+      45,
+      45,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      44,
+      41
+     ]
+    }
+   ]
+  },
+  "candidate_rough_ss": {
+   "tool": "pipeline/heads/donnie/tripo/lid_level_runs.py",
+   "picture": {
+    "file": "c1.n13ss.laugh.png",
+    "sha256": "ab19bdeb85ed8fafac81368446d57cbbba6e0c5f3d6d941d1d0df08f8189fb76"
+   },
+   "cell": "430,235,869,334",
+   "scaledTo": null,
+   "rows": [
+    30,
+    52
+   ],
+   "lumUnder": 120.0,
+   "lum": "0.299 r + 0.587 g + 0.114 b",
+   "eyes": [
+    {
+     "meanLumStepOverOnePx": 184.4,
+     "columns": [
+      90,
+      134
+     ],
+     "columnsWithAnEdge": 45,
+     "edgeYFromTo": [
+      44,
+      50
+     ],
+     "levelRuns": [
+      {
+       "fromX": 91,
+       "toX": 97,
+       "y": 49,
+       "px": 7
+      },
+      {
+       "fromX": 98,
+       "toX": 107,
+       "y": 50,
+       "px": 10
+      },
+      {
+       "fromX": 114,
+       "toX": 121,
+       "y": 47,
+       "px": 8
+      },
+      {
+       "fromX": 125,
+       "toX": 128,
+       "y": 45,
+       "px": 4
+      },
+      {
+       "fromX": 129,
+       "toX": 132,
+       "y": 44,
+       "px": 4
+      }
+     ],
+     "longestLevelRunPx": 10,
+     "columnsWithAHalfTone": 7,
+     "edgeYByColumn": [
+      46,
+      49,
+      49,
+      49,
+      49,
+      49,
+      49,
+      49,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      49,
+      49,
+      49,
+      48,
+      48,
+      48,
+      47,
+      47,
+      47,
+      47,
+      47,
+      47,
+      47,
+      47,
+      46,
+      46,
+      46,
+      45,
+      45,
+      45,
+      45,
+      44,
+      44,
+      44,
+      44,
+      45,
+      44
+     ]
+    },
+    {
+     "meanLumStepOverOnePx": 188.8,
+     "columns": [
+      319,
+      362
+     ],
+     "columnsWithAnEdge": 44,
+     "edgeYFromTo": [
+      41,
+      47
+     ],
+     "levelRuns": [
+      {
+       "fromX": 321,
+       "toX": 334,
+       "y": 47,
+       "px": 14
+      },
+      {
+       "fromX": 335,
+       "toX": 338,
+       "y": 46,
+       "px": 4
+      },
+      {
+       "fromX": 339,
+       "toX": 343,
+       "y": 45,
+       "px": 5
+      },
+      {
+       "fromX": 344,
+       "toX": 353,
+       "y": 44,
+       "px": 10
+      },
+      {
+       "fromX": 354,
+       "toX": 360,
+       "y": 45,
+       "px": 7
+      }
+     ],
+     "longestLevelRunPx": 14,
+     "columnsWithAHalfTone": 10,
+     "edgeYByColumn": [
+      46,
+      46,
+      47,
+      47,
+      47,
+      47,
+      47,
+      47,
+      47,
+      47,
+      47,
+      47,
+      47,
+      47,
+      47,
+      47,
+      46,
+      46,
+      46,
+      46,
+      45,
+      45,
+      45,
+      45,
+      45,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      44,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      45,
+      44,
+      41
+     ]
+    }
+   ]
+  }
+ }
+}

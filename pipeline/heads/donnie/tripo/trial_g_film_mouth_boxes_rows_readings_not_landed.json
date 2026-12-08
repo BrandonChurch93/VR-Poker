@@ -40,6 +40,45 @@
     "px": 7757
    }
   },
+  "g_laugh_ss": {
+   "tool": "pipeline/heads/donnie/tripo/box_px_what.py",
+   "headSha256": "68324a38dd3e1a1a16f8204d20741880bdc5a999a05500f313b84d5228d5ab21",
+   "mix": "laughPeak",
+   "box": [
+    700,
+    515,
+    885,
+    615
+   ],
+   "still": {
+    "file": "g2.laugh.ss.png",
+    "sha256": "f2c53690357e46c0b29e24f7872a1908ddb7983a36855680c16ec5faac0fea77"
+   },
+   "skinDrawnInsideTheOpening": {
+    "px": 0,
+    "groups": [],
+    "pxInSmallerGroupsNotCounted": 12
+   },
+   "rowOfB2488_3": {
+    "pxByAPairsRow": 0,
+    "pxByARowUnderTheSkinAtRest": 7,
+    "pxOfTheHeadsOwnLiningOutsideTheOpening": 0,
+    "sum": 7
+   },
+   "rowsOfB2512_3": {
+    "pxOfLumUnder30InThePiecesBesideTheOpening": 0,
+    "litPxFromRows10MmOrMoreUnderTheSkinAtRest": 0
+   },
+   "theOpening": {
+    "box": [
+     723,
+     522,
+     882,
+     596
+    ],
+    "px": 7757
+   }
+  },
   "g_widest_gl": {
    "tool": "pipeline/heads/donnie/tripo/box_px_what.py",
    "headSha256": "68324a38dd3e1a1a16f8204d20741880bdc5a999a05500f313b84d5228d5ab21",
