@@ -40,7 +40,7 @@
    "headFilm": "db9ba1f1",
    "headRough": "6d6ee6fb",
    "laid": "config/showcase.json line 870 headShare 0.6 -> 0.8 and line 873 eyeComfortDegrees.yaw 22 -> 10 in the scratch tree only, put back after (differ 0); no head file and no other file changed",
-   "tests": "1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+   "tests": "1 failed | 9 passed (10)",
    "rough": {
     "upperTeethPxRows": 19,
     "lowerTeethPxRows": 9,
