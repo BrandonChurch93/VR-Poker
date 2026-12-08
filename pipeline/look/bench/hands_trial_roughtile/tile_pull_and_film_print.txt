@@ -1,0 +1,29 @@
+THE TILE PULLED ALONG, AND FILM'S TILE: what the stills read. Code bc5651c790076ff10beb721d22b98bad7f49b684; no tile: rough 618947ed, film f21c901e (the read tree).
+Place pat:40:60:-60:20, the seat's eye, 1360 x 765, night.later seed 1987, stretch 7.548. All MEASURED on the stills named.
+
+1. Px that differ by more than 8 of 255, the fine part's likeness to itself moved along and across the arm (measure.py):
+ROUGH
+with the sheet pulled long: Lum of the piece 48.5; fine part (Lum less a 4 px blur) sd 12.23; its likeness to itself moved 1, 2, 4, 8 px along the arm 0.90, 0.83, 0.53, 0.08; across it 0.13, -0.47, 0.21, -0.11; first lag under 0.5: along 5 px, across 1 px
+with the tile: Lum of the piece 49.4; fine part (Lum less a 4 px blur) sd 12.84; its likeness to itself moved 1, 2, 4, 8 px along the arm 0.71, 0.43, -0.17, -0.17; across it 0.09, -0.49, 0.27, -0.05; first lag under 0.5: along 2 px, across 1 px
+px that differ by more than 8 of 255 between the two stills: 36542; on the cloth with rest z over 0.24 m 36049, on the cloth below it 0, on the hand 0, elsewhere 493
+FILM
+with the sheet pulled long: Lum of the piece 54.7; fine part (Lum less a 4 px blur) sd 10.26; its likeness to itself moved 1, 2, 4, 8 px along the arm 0.69, 0.35, 0.49, 0.27; across it 0.68, 0.28, -0.23, -0.17; first lag under 0.5: along 2 px, across 2 px
+with the tile: Lum of the piece 54.7; fine part (Lum less a 4 px blur) sd 12.18; its likeness to itself moved 1, 2, 4, 8 px along the arm 0.82, 0.58, 0.10, 0.05; across it 0.38, -0.27, 0.10, -0.14; first lag under 0.5: along 3 px, across 1 px
+px that differ by more than 8 of 255 between the two stills: 32552; on the cloth with rest z over 0.24 m 32071, on the cloth below it 0, on the hand 0, elsewhere 481
+
+2. The lines' angle off the sleeve's length and how far apart they stand, by the strongest wave of the fine part in five bands along the piece (fft.py). H5's copy: 39 to 43 degrees, 0.017 to 0.021 of the width.
+rough before: by band from the far end to the near: 18 deg, 2.2 px apart = 0.035 of 63 px wide; 12 deg, 3.6 px apart = 0.041 of 88 px wide; 10 deg, 4.4 px apart = 0.041 of 107 px wide; 9 deg, 5.0 px apart = 0.040 of 124 px wide; 7 deg, 5.6 px apart = 0.042 of 134 px wide
+rough rough_tile2: by band from the far end to the near: 1 deg, 12.3 px apart = 0.195 of 63 px wide; 29 deg, 3.2 px apart = 0.036 of 88 px wide; 24 deg, 3.9 px apart = 0.036 of 107 px wide; 20 deg, 4.5 px apart = 0.037 of 124 px wide; 18 deg, 4.8 px apart = 0.036 of 134 px wide
+film film: by band from the far end to the near: 5 deg, 15.5 px apart = 0.238 of 65 px wide; 3 deg, 6.1 px apart = 0.071 of 85 px wide; 50 deg, 2.4 px apart = 0.023 of 104 px wide; 70 deg, 4.1 px apart = 0.034 of 123 px wide; 64 deg, 4.9 px apart = 0.037 of 133 px wide
+film film_tile2: by band from the far end to the near: 4 deg, 15.2 px apart = 0.234 of 65 px wide; 34 deg, 3.3 px apart = 0.038 of 85 px wide; 25 deg, 3.8 px apart = 0.036 of 104 px wide; 25 deg, 5.0 px apart = 0.040 of 123 px wide; 19 deg, 4.6 px apart = 0.034 of 133 px wide
+(before = no tile; the far end's band reads a wave 12 to 16 px long, not the weave: the lines are not read there.)
+
+3. The same by the fine part's gradients (angle.py), bands from the near end to the far, one-way-ness in brackets:
+rough before: the piece 55071 px, its length runs 49 deg in the picture; lines off the length by band from the near end to the far (one way-ness 0..1): 3 (0.98), 4 (0.98), 4 (0.97), 2 (0.95), 2 (0.70); whole piece 3 (0.96)
+rough rough_tile2: the piece 55071 px, its length runs 49 deg in the picture; lines off the length by band from the near end to the far (one way-ness 0..1): 11 (0.92), 11 (0.88), 10 (0.79), 9 (0.64), 1 (0.44); whole piece 10 (0.84)
+film film: the piece 55032 px, its length runs 49 deg in the picture; lines off the length by band from the near end to the far (one way-ness 0..1): 65 (0.76), 76 (0.76), 82 (0.11), 3 (0.26), 4 (0.93); whole piece 42 (0.36)
+film film_tile2: the piece 55032 px, its length runs 49 deg in the picture; lines off the length by band from the near end to the far (one way-ness 0..1): 15 (0.94), 16 (0.86), 17 (0.82), 16 (0.66), 3 (0.93); whole piece 11 (0.86)
+
+4. WITHDRAWN: the reckoning written into sleeve.ts and the commit bc5651c7 (film 40 degrees, rough 33, 0.017 to 0.024 of the width with the pull 0.5) does not stand against the stills: they read film 19 to 34 and rough 18 to 29 degrees, lines 0.034 to 0.040 of the width apart, twice the copy's. The tube reckoning (lines3.py) is not used again; the still is the measure.
+
+5. Film's bands that come round once a picture, by the colour picture's rows (denim_color, 1024 x 1024, right-hand.film.glb): thread rows 843-844, 858-859, 987-988, 1001-1002; the cuff band's dark rows from 821; pale rows 0-17 (+24.4 Lum) and 1008-1023 (+33.9); plain rows 18-820. The tile reads rows 208 to 767.
