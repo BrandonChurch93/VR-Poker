@@ -8,6 +8,18 @@
 //   (1) no point of the sleeve that is drawn stands in the seat's picture inside the box of his head;
 //   (2) none stands in the seat's picture above his brow line;
 //   (3) the elbow is 0.20 m or more below the height of the eyes (ruling B650, 2).
+// THE ELBOW'S ROW'S GROUND (the lead's B3721 (4)): it is read only where cloth past the cuff is drawn. Where none is
+// drawn the row is written "nothing drawn", neither met nor red (the run counts it as skipped, with that note): no
+// forearm's cloth stands anywhere for an elbow to be read from. Where the whole sleeve is drawn it is red by name:
+// the wrist stands 1.406 m high and the forearm is 0.26 m, so the elbow cannot be 0.20 m under eyes at 1.200 m.
+// No bar is moved.
+//
+// A PRINT, NO BAR (the lead's B3721 (3)): how much of the hand the seat sees at the press. The built hand (rough and
+// film) is posed as the game poses it and drawn in node, 1360 x 765, through the seat's lens: the px of the hand
+// drawn alone, and of those the px in view, under the cuff, under the sleeve's cloth past the cuff, and behind the
+// solid held for his head (not his drawn hair and ears: the still is the judge of those). The thinned stretch is
+// counted as whole cloth. "Flat" is the same hand's px seen square on its palm from as far: the hand's own turn.
+//
 // The sleeve is counted from the cuff's rim (SLEEVE.cuffM) to where its cloth is drawn to (sleeveDrawnM): the hand
 // and the cuff are not the sleeve's.
 //
@@ -17,10 +29,13 @@
 // 7:35 AM (STATED: the chin 0.206 m under the solid's middle, the crown 0.243 m over it: 0.449 m in all).
 //
 // MEASURED when written, on 904b1869 and on the tree of 1727ac1d: see the rows' own prints.
+import * as THREE from "three";
 import { describe, expect, it } from "vitest";
+import { loadClay } from "../pipeline/look/bench/hands_tools/hold_fit";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
-import type { Inputs, InputSource, Vec3, World } from "../src/core/world";
+import type { FiveFingers, Inputs, InputSource, Vec3, World } from "../src/core/world";
+import { HAND_PART, poseClayHand } from "../src/hands/clay-pose";
 import { qConj, rot } from "../src/hands/math";
 import type { Solid } from "../src/hands/port";
 import { SLEEVE, armEnd, elbowFor, reachOf, sleeveDrawnM, type ArmPose } from "../src/hands/sleeve";
@@ -86,7 +101,141 @@ const upOf = (b: Ball): { up: Vec3; half: number } => {
   return { up: [axes[k]![0] * sign, axes[k]![1] * sign, axes[k]![2] * sign], half: b.half[k]! };
 };
 
-type Read = { points: number; inPicture: number; inBox: number; aboveBrow: number; elbowBelow: number; say: string };
+const W = 1360;
+const H = 765;
+type Seen = { alone: number; inView: number; underCuff: number; underSleeve: number; behindHead: number; flat: number };
+/** The built right hand as the game poses it for this wrist, drawn in node through the seat's lens: see the file's head. */
+const handSeen = async (world: Readonly<World>, wrist: ArmPose, was: ArmPose[], b: Ball, tier: "rough" | "film", drawnTo: number): Promise<Seen> => {
+  const clay = await loadClay("right", tier);
+  const hand = world.hands.right;
+  const curl = [0, 1, 2, 3, 4].map((i) => Math.max(0, Math.min(1, hand.curl?.[i] ?? 0))) as unknown as FiveFingers;
+  const around = (world.hands as { more?: { right?: { around?: number } } }).more?.right?.around ?? 0;
+  poseClayHand(clay.rig, "right", wrist, Math.max(0, Math.min(1, hand.pinch ?? 0)), curl, around, undefined, was);
+  clay.rig.root.updateMatrixWorld(true);
+  // every drawn triangle of the hand's file: 1 the hand (clay, nails), 2 the cuff (cloth to SLEEVE.cuffM, the button), 3 the sleeve's cloth past it, drawn to drawnTo
+  const tris: { p: THREE.Vector3[]; kind: number }[] = [];
+  const mid = new THREE.Vector3();
+  let handPoints = 0;
+  clay.rig.root.traverse((o) => {
+    const mesh = o as THREE.SkinnedMesh;
+    if (!mesh.isMesh || !mesh.visible) return;
+    const geo = mesh.geometry;
+    const at = geo.getAttribute("position");
+    const index = geo.getIndex();
+    if (!at || !index) return;
+    if (mesh.isSkinnedMesh) mesh.skeleton.update();
+    const part = geo.getAttribute("_part");
+    const named = /clay|nail/i.test(mesh.name) ? 1 : /denim/i.test(mesh.name) ? -1 : /button/i.test(mesh.name) ? 2 : 0;
+    const kinds = new Int8Array(at.count);
+    const pts: THREE.Vector3[] = [];
+    for (let i = 0; i < at.count; i++) {
+      const what = part ? Math.round(part.getX(i)) : -9;
+      let k = part ? (what === HAND_PART.clay || what === HAND_PART.nails ? 1 : what === HAND_PART.cuff ? -1 : what === HAND_PART.button ? 2 : 0) : named;
+      if (k === -1) k = at.getZ(i) <= SLEEVE.cuffM ? 2 : at.getZ(i) < drawnTo ? 3 : 0;
+      kinds[i] = k;
+      const v = new THREE.Vector3();
+      if (mesh.isSkinnedMesh) mesh.getVertexPosition(i, v);
+      else v.fromBufferAttribute(at, i);
+      pts.push(v.applyMatrix4(mesh.matrixWorld));
+      if (k === 1) {
+        mid.add(v);
+        handPoints++;
+      }
+    }
+    const from = Math.max(0, geo.drawRange.start);
+    const to = Math.min(index.count, from + geo.drawRange.count);
+    for (let t = from; t + 2 < to; t += 3) {
+      const [i0, i1, i2] = [index.getX(t), index.getX(t + 1), index.getX(t + 2)];
+      const k = [kinds[i0]!, kinds[i1]!, kinds[i2]!];
+      if (k.includes(0)) continue;
+      tris.push({ p: [pts[i0]!, pts[i1]!, pts[i2]!], kind: Math.max(...k) });
+    }
+  });
+  mid.multiplyScalar(1 / Math.max(1, handPoints));
+  const tan = Math.tan((config.formats.seatFovDegrees * Math.PI) / 360);
+  const draw = (view: THREE.Matrix4, only: (kind: number) => boolean): { depth: Float32Array; kind: Uint8Array } => {
+    const depth = new Float32Array(W * H).fill(Infinity);
+    const kind = new Uint8Array(W * H);
+    const c = new THREE.Vector3();
+    for (const tri of tris) {
+      if (!only(tri.kind)) continue;
+      const q = tri.p.map((p) => {
+        c.copy(p).applyMatrix4(view);
+        const ahead = -c.z;
+        return [((c.x / (ahead * tan * ASPECT) + 1) / 2) * W, ((1 - c.y / (ahead * tan)) / 2) * H, ahead] as const;
+      });
+      if (q.some((x) => !(x[2] > 0.01))) continue;
+      const [a, b2, c2] = [q[0]!, q[1]!, q[2]!];
+      const x0 = Math.max(0, Math.floor(Math.min(a[0], b2[0], c2[0])));
+      const x1 = Math.min(W - 1, Math.ceil(Math.max(a[0], b2[0], c2[0])));
+      const y0 = Math.max(0, Math.floor(Math.min(a[1], b2[1], c2[1])));
+      const y1 = Math.min(H - 1, Math.ceil(Math.max(a[1], b2[1], c2[1])));
+      const den = (b2[1] - c2[1]) * (a[0] - c2[0]) + (c2[0] - b2[0]) * (a[1] - c2[1]);
+      if (Math.abs(den) < 1e-12) continue;
+      for (let y = y0; y <= y1; y++) {
+        for (let x = x0; x <= x1; x++) {
+          const l0 = ((b2[1] - c2[1]) * (x + 0.5 - c2[0]) + (c2[0] - b2[0]) * (y + 0.5 - c2[1])) / den;
+          const l1 = ((c2[1] - a[1]) * (x + 0.5 - c2[0]) + (a[0] - c2[0]) * (y + 0.5 - c2[1])) / den;
+          const l2 = 1 - l0 - l1;
+          if (l0 < 0 || l1 < 0 || l2 < 0) continue;
+          const z = 1 / (l0 / a[2] + l1 / b2[2] + l2 / c2[2]);
+          if (z < depth[y * W + x]!) {
+            depth[y * W + x] = z;
+            kind[y * W + x] = tri.kind;
+          }
+        }
+      }
+    }
+    return { depth, kind };
+  };
+  const eye = world.hands.head;
+  const eyeAt = new THREE.Vector3(eye.p[0], eye.p[1], eye.p[2]);
+  const seat = new THREE.Matrix4().compose(eyeAt, new THREE.Quaternion(eye.q[0], eye.q[1], eye.q[2], eye.q[3]), new THREE.Vector3(1, 1, 1)).invert();
+  const alone = draw(seat, (k) => k === 1);
+  const cloth = draw(seat, (k) => k !== 1);
+  // the solid held for his head, in its own frame scaled to a ball of 1
+  const half: Vec3 = b.q && b.half ? b.half : [b.r, b.r, b.r];
+  const back = (v: Vec3): Vec3 => {
+    const r = b.q ? rot(qConj(b.q), v) : v;
+    return [r[0] / half[0], r[1] / half[1], r[2] / half[2]];
+  };
+  const o = back([eye.p[0] - b.c[0], eye.p[1] - b.c[1], eye.p[2] - b.c[2]]);
+  const seen: Seen = { alone: 0, inView: 0, underCuff: 0, underSleeve: 0, behindHead: 0, flat: 0 };
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      const at = y * W + x;
+      const d = alone.depth[at]!;
+      if (!(d < Infinity)) continue;
+      seen.alone++;
+      const dir = back(rot(eye.q, [(((x + 0.5) / W) * 2 - 1) * tan * ASPECT, (1 - ((y + 0.5) / H) * 2) * tan, -1]));
+      const qa = dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2];
+      const qb = o[0] * dir[0] + o[1] * dir[1] + o[2] * dir[2];
+      const qc = o[0] * o[0] + o[1] * o[1] + o[2] * o[2] - 1;
+      const under = qb * qb - qa * qc;
+      const head = under > 0 && qc > 0 ? (-qb - Math.sqrt(under)) / qa : Infinity;
+      const clothAt = cloth.depth[at]! < d - 1e-4 ? cloth.depth[at]! : Infinity;
+      const headAt = head > 0 && head < d - 1e-4 ? head : Infinity;
+      if (clothAt === Infinity && headAt === Infinity) seen.inView++;
+      else if (headAt < clothAt) seen.behindHead++;
+      else if (cloth.kind[at] === 2) seen.underCuff++;
+      else seen.underSleeve++;
+    }
+  }
+  // the same hand square on its palm (the hand's own y) from as far, its fingers' line (its own z) up the picture
+  const n = new THREE.Vector3(...rot(wrist.q, [0, 1, 0]));
+  const far = eyeAt.distanceTo(mid);
+  for (const sign of [1, -1]) {
+    const from = mid.clone().addScaledVector(n, sign * far);
+    const view = new THREE.Matrix4().lookAt(from, mid, new THREE.Vector3(...rot(wrist.q, [0, 0, -1]))).setPosition(from).invert();
+    const flat = draw(view, (k) => k === 1);
+    let px = 0;
+    for (let i = 0; i < W * H; i++) if (flat.depth[i]! < Infinity) px++;
+    seen.flat = Math.max(seen.flat, px);
+  }
+  return seen;
+};
+
+type Read = { points: number; inPicture: number; inBox: number; aboveBrow: number; elbowBelow: number; say: string; hand: () => Promise<string> };
 const made = new Map<boolean, Promise<Read>>();
 const read = (drawn: boolean): Promise<Read> => {
   let r = made.get(drawn);
@@ -165,7 +314,21 @@ const readNow = async (drawn: boolean): Promise<Read> => {
     `of ${built} points of the built sleeve past the cuff ${points} are drawn: ${inPicture} in the seat's picture, ${inBox} in the box of his head (x ${box.x0.toFixed(3)} to ${box.x1.toFixed(3)}, y ${box.y0.toFixed(3)} to ${box.y1.toFixed(3)}), ` +
     `${aboveBrow} above his brow line (y ${brow.y.toFixed(3)}); the elbow at ${e.elbow.map((a) => a.toFixed(3)).join(", ")}, ${elbowBelow.toFixed(3)} m below the eyes' height`;
   console.log(say);
-  return { points, inPicture, inBox, aboveBrow, elbowBelow, say };
+  const hand = async (): Promise<string> => {
+    const rows: string[] = [];
+    for (const tier of ["rough", "film"] as const) {
+      for (const [name, to] of [["the whole sleeve drawn", SLEEVE.endM], [`the cloth drawn to ${drawnTo.toFixed(3)} m`, drawnTo]] as const) {
+        if (name !== "the whole sleeve drawn" && to === SLEEVE.endM) continue;
+        const h = await handSeen(world, wrist, was, b, tier, to);
+        const of = (px: number): string => `${px} (${(px / Math.max(1, h.alone)).toFixed(3)})`;
+        rows.push(`${tier}, ${name}: the hand alone ${h.alone} px (${(h.alone / Math.max(1, h.flat)).toFixed(3)} of its ${h.flat} px seen flat on the palm from as far); in view ${of(h.inView)}, behind the solid of his head ${of(h.behindHead)}, under the cuff ${of(h.underCuff)}, under the sleeve's cloth past the cuff ${of(h.underSleeve)}`);
+      }
+    }
+    const out = `[sleeve-crown hand] ${drawn ? "as drawn in the browser" : "as node has it"}, ${W} x ${H}:\n  ${rows.join("\n  ")}`;
+    console.log(out);
+    return out;
+  };
+  return { points, inPicture, inBox, aboveBrow, elbowBelow, say, hand };
 };
 
 describe("the sleeve on the crown's press from the seat, the head not leaned (the lead's B3710 (2 a))", () => {
@@ -181,8 +344,13 @@ describe("the sleeve on the crown's press from the seat, the head not leaned (th
     const r = await read(drawn);
     expect(r.aboveBrow, "drawn points of the sleeve in the seat's picture above his brow line").toBe(0);
   });
-  it.each(two)("the same press, %s: the elbow is 0.20 m or more below the height of the eyes (ruling B650, 2)", async (_name, drawn) => {
+  it.for(two)("the same press, %s: where cloth past the cuff is drawn, the elbow is 0.20 m or more below the height of the eyes (ruling B650, 2); where none is drawn: nothing drawn", async ([_name, drawn], { skip }) => {
     const r = await read(drawn);
+    if (r.points === 0) skip("nothing drawn: no cloth past the cuff at this reach (the lead's B3721 (4)), neither met nor red");
     expect(r.elbowBelow, "how far the elbow is below the eyes' height, metres").toBeGreaterThanOrEqual(ELBOW_BELOW_EYES_M);
+  });
+  it.for(two)("a print, no bar (the lead's B3721 (3)), %s: how much of the hand the seat sees at the press, and what covers the rest", { timeout: 60_000 }, async ([_name, drawn]) => {
+    const r = await read(drawn);
+    expect(await r.hand()).toContain("the hand alone");
   });
 });
