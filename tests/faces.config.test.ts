@@ -138,9 +138,9 @@ const broad = (c: ShowcaseConfig, seeds: number[], ticks: number, modes: boolean
 
 const sha = (text: string) => createHash("sha256").update(text).digest("hex");
 
-// Re-pinned for Vince EYE_LATERAL_TURN_BY_MAN.Vince.in = 21 deg (was 18 deg in f86a86d2f) so Vince looking at the player stays < 1 deg in tests/scene.men.heads.test.ts.
-// Previous pin (B2869 (1)): { faces: 32400, bytes: 62466237, sha256: "260cc01214e7824a66a8e74d82bf3d3b3751e5fbbf39aab79f3add0506b3d33b" }.
-const BEFORE = { faces: 32400, bytes: 62460189, sha256: "2e5419369e0e71a1bbb057353bbe15ed08f5cff00e32f5163e8fd57fc0cdacc5" };
+// Re-pinned for B3059 (1) carrying 3db1d2c1 (sal_laughUpperLip wired in config/showcase.json, src/faces/face.ts, src/faces/live.ts).
+// Previous pin (0a88e01cc, Vince in = 21 deg): { faces: 32400, bytes: 62460189, sha256: "2e5419369e0e71a1bbb057353bbe15ed08f5cff00e32f5163e8fd57fc0cdacc5" }.
+const BEFORE = { faces: 32400, bytes: 62698277, sha256: "696bd975a12c4d095ec399c5e3ec8f46d614b6de52ad2da9659c3dc12045622f" };
 
 describe("the live layer's numbers come from config.faces.live", () => {
   it("the same seed and input give the same faces as before the move, tick for tick, byte for byte", () => {
