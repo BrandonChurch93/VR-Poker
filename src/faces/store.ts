@@ -103,6 +103,9 @@ let deferredHeld = new Map<string, Performance | null>();
 let deferredRun: Promise<void> | null = null;
 let deferredButtonReady: Promise<void> = Promise.resolve();
 let resolveDeferredButton: (() => void) | null = null;
+let deferredNightIds = new Set<string>();
+let deferredNightRetryFn: (() => Promise<void>) | null = null;
+let deferredNightRetryInFlight: Promise<void> | null = null;
 
 export const deferFaces = (on: boolean): void => {
   facesDeferred = on;
@@ -111,6 +114,9 @@ export const deferFaces = (on: boolean): void => {
   deferredIndexDone = false;
   deferredHeld = new Map<string, Performance | null>();
   deferredRun = null;
+  deferredNightIds = new Set<string>();
+  deferredNightRetryFn = null;
+  deferredNightRetryInFlight = null;
   resolveDeferredButton?.();
   resolveDeferredButton = null;
   if (on) {
@@ -130,7 +136,13 @@ export const isFaceLineReady = (lineId: string): boolean => {
   if (!facesDeferred) return true;
   if (!deferredIndexDone) return false;
   if (!deferredIndex || !(lineId in deferredIndex.rows)) return true;
-  return deferredHeld.has(lineId);
+  if (deferredHeld.has(lineId)) return true;
+  if (deferredNightRetryFn && !deferredNightRetryInFlight && deferredNightIds.has(lineId)) {
+    deferredNightRetryInFlight = deferredNightRetryFn().finally(() => {
+      deferredNightRetryInFlight = null;
+    });
+  }
+  return false;
 };
 
 /** Begins fetching `faces/index.json` and all listed `faces/*.json` in night order (button's share first, B2250 (3)). */
@@ -161,7 +173,8 @@ export const beginDeferredFaces = (): Promise<void> => {
     );
   };
   deferredRun = (async () => {
-    const pack = await getFacesPack(baseOf(url));
+    const base = baseOf(url);
+    const pack = await getFacesPack(base);
     let index: FaceIndex | null = pack ? (pack.index as FaceIndex) : null;
     if (!index) {
       try {
@@ -181,12 +194,26 @@ export const beginDeferredFaces = (): Promise<void> => {
     entries.sort((a, b) => a.order.rank - b.order.rank);
     const buttonIds = entries.filter((e) => e.order.stage === "button").map((e) => e.id);
     const nightIds = entries.filter((e) => e.order.stage !== "button").map((e) => e.id);
+    deferredNightIds = new Set(nightIds);
+    const loadNightBatch = async (): Promise<void> => {
+      if (pack) {
+        const later = await getFacesLaterPack(base);
+        // If faces-later failed to fetch, leave nightIds absent from `held` so isFaceLineReady stays false and retries (B3191 (b)).
+        if (!later) return;
+      }
+      const missing = nightIds.filter((id) => !held.has(id));
+      if (missing.length > 0) await fetchBatch(missing);
+    };
+    deferredNightRetryFn = loadNightBatch;
     try {
       await fetchBatch(buttonIds);
     } finally {
       finishButton();
     }
-    await fetchBatch(nightIds);
+    deferredNightRetryInFlight = loadNightBatch().finally(() => {
+      deferredNightRetryInFlight = null;
+    });
+    await deferredNightRetryInFlight;
   })();
   return deferredRun;
 };

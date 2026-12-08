@@ -1,9 +1,20 @@
 import { execSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { getFacesLaterPack, resetPackCaches } from "../src/core/packs";
 import { readLaughSound } from "../src/faces/laugh-sound";
 import { readPerformance } from "../src/faces/performance";
+import {
+  beginDeferredFaces,
+  clearManifestCache,
+  deferFaces,
+  facesButtonReady,
+  isFaceLineReady,
+  loadFaceIndex,
+  loadPerformance,
+  loadPerformances,
+} from "../src/faces/store";
 import { isFirstNightLine } from "../src/sound/loader";
 
 const ROOT = path.resolve(__dirname, "..");
@@ -101,5 +112,212 @@ describe("B3153 faces pack: trim dead sidecars + unused row metadata and split l
     console.log(
       `B3153 faces pack MEASURED: faces=${(facesBytes / 1e6).toFixed(2)}MB (${Object.keys(facesPack.rows).length} rows, ${Object.keys(facesPack.sidecars).length} sidecars), facesLater=${(fs.statSync(path.join(DIST, manifest.facesLater!)).size / 1e6).toFixed(2)}MB (${Object.keys(facesLaterPack!.rows).length} rows, ${Object.keys(facesLaterPack!.sidecars).length} sidecars), parity=${rawFaceFiles.length} rows + ${rawSidecarFiles.length} sidecars`,
     );
+  });
+
+  afterEach(() => {
+    deferFaces(false);
+    resetPackCaches();
+    clearManifestCache();
+    vi.unstubAllGlobals();
+  });
+
+  it("B3191 (a): a later-night face row asked for before faces-later arrives is served when it arrives, and no later-night line plays on a still face", async () => {
+    const rawIndex = JSON.parse(fs.readFileSync(path.join(PUBLIC_FACES, "index.json"), "utf8")) as {
+      v: number;
+      hz: number;
+      stepHz: number;
+      rows: Record<string, { man: string; silent: boolean; seconds: number; bytes: number; checked: boolean }>;
+    };
+    const firstId = Object.keys(rawIndex.rows).find((id) => isFirstNightLine(id))!;
+    const laterId = Object.keys(rawIndex.rows).find((id) => !isFirstNightLine(id))!;
+    expect(firstId).toBeTruthy();
+    expect(laterId).toBeTruthy();
+
+    const firstRow = JSON.parse(fs.readFileSync(path.join(PUBLIC_FACES, `${firstId}.json`), "utf8"));
+    const laterRow = JSON.parse(fs.readFileSync(path.join(PUBLIC_FACES, `${laterId}.json`), "utf8"));
+    const expectedLaterPerf = readPerformance(laterRow);
+    expect(expectedLaterPerf).not.toBeNull();
+
+    const miniIndex = {
+      v: rawIndex.v,
+      hz: rawIndex.hz,
+      stepHz: rawIndex.stepHz,
+      rows: {
+        [firstId]: rawIndex.rows[firstId],
+        [laterId]: rawIndex.rows[laterId],
+      },
+    };
+
+    vi.stubGlobal("document", {
+      querySelector: (sel: string) => (sel.includes("vr-poker-packs") ? {} : null),
+    });
+    vi.stubGlobal("window", { location: { href: "http://localhost:4173/" } });
+
+    let releaseLater!: () => void;
+    const laterGate = new Promise<void>((resolve) => {
+      releaseLater = resolve;
+    });
+    let laterFetchStarted = false;
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: string | URL) => {
+        const url = String(input);
+        if (url.endsWith("packs/manifest.json")) {
+          return new Response(
+            JSON.stringify({
+              v: 1,
+              commit: "b3191",
+              faces: "packs/faces.test.json",
+              facesLater: "packs/faces-later.test.json",
+              audioIndex: null,
+              audioPacks: [],
+            }),
+            { status: 200, headers: { "content-type": "application/json" } },
+          );
+        }
+        if (url.endsWith("packs/faces.test.json")) {
+          return new Response(
+            JSON.stringify({ v: 1, index: miniIndex, rows: { [firstId]: firstRow }, sidecars: {} }),
+            { status: 200, headers: { "content-type": "application/json" } },
+          );
+        }
+        if (url.endsWith("packs/faces-later.test.json")) {
+          laterFetchStarted = true;
+          await laterGate;
+          return new Response(
+            JSON.stringify({ v: 1, rows: { [laterId]: laterRow }, sidecars: {} }),
+            { status: 200, headers: { "content-type": "application/json" } },
+          );
+        }
+        return new Response("not found", { status: 404 });
+      }),
+    );
+
+    deferFaces(true);
+    await loadFaceIndex("/faces");
+    const perfs = await loadPerformances({ url: "/faces", ids: [firstId, laterId] });
+
+    const deferredRun = beginDeferredFaces();
+    await facesButtonReady();
+
+    // First-night row is ready for Sit down; later-night row is NOT ready while faces-later is in flight.
+    expect(isFaceLineReady(firstId)).toBe(true);
+    expect(isFaceLineReady(laterId)).toBe(false);
+    expect(perfs.get(laterId)).toBeNull();
+
+    // Ask for the later-night row BEFORE faces-later arrives: pending promise waits for arrival.
+    const pendingLater = loadPerformance("/faces", laterId);
+    await new Promise((r) => setTimeout(r, 0));
+    expect(laterFetchStarted).toBe(true);
+    // Still false while in flight -> talk cannot play the later-night line on a still face.
+    expect(isFaceLineReady(laterId)).toBe(false);
+
+    // Release faces-later -> pending request and deferred store both serve the exact Performance.
+    releaseLater();
+    const got = await pendingLater;
+    expect(got).toEqual(expectedLaterPerf);
+    await deferredRun;
+    expect(isFaceLineReady(laterId)).toBe(true);
+    expect(perfs.get(laterId)).toEqual(expectedLaterPerf);
+  });
+
+  it("B3191 (b): a failed fetch of faces-later does not mark later-night lines ready and is tried again until it succeeds", async () => {
+    const rawIndex = JSON.parse(fs.readFileSync(path.join(PUBLIC_FACES, "index.json"), "utf8")) as {
+      v: number;
+      hz: number;
+      stepHz: number;
+      rows: Record<string, { man: string; silent: boolean; seconds: number; bytes: number; checked: boolean }>;
+    };
+    const firstId = Object.keys(rawIndex.rows).find((id) => isFirstNightLine(id))!;
+    const laterId = Object.keys(rawIndex.rows).find((id) => !isFirstNightLine(id))!;
+    const firstRow = JSON.parse(fs.readFileSync(path.join(PUBLIC_FACES, `${firstId}.json`), "utf8"));
+    const laterRow = JSON.parse(fs.readFileSync(path.join(PUBLIC_FACES, `${laterId}.json`), "utf8"));
+    const expectedLaterPerf = readPerformance(laterRow);
+
+    const miniIndex = {
+      v: rawIndex.v,
+      hz: rawIndex.hz,
+      stepHz: rawIndex.stepHz,
+      rows: {
+        [firstId]: rawIndex.rows[firstId],
+        [laterId]: rawIndex.rows[laterId],
+      },
+    };
+
+    vi.stubGlobal("document", {
+      querySelector: (sel: string) => (sel.includes("vr-poker-packs") ? {} : null),
+    });
+    vi.stubGlobal("window", { location: { href: "http://localhost:4173/" } });
+
+    let laterAttempts = 0;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: string | URL) => {
+        const url = String(input);
+        if (url.endsWith("packs/manifest.json")) {
+          return new Response(
+            JSON.stringify({
+              v: 1,
+              commit: "b3191",
+              faces: "packs/faces.test.json",
+              facesLater: "packs/faces-later.test.json",
+              audioIndex: null,
+              audioPacks: [],
+            }),
+            { status: 200, headers: { "content-type": "application/json" } },
+          );
+        }
+        if (url.endsWith("packs/faces.test.json")) {
+          return new Response(
+            JSON.stringify({ v: 1, index: miniIndex, rows: { [firstId]: firstRow }, sidecars: {} }),
+            { status: 200, headers: { "content-type": "application/json" } },
+          );
+        }
+        if (url.endsWith("packs/faces-later.test.json")) {
+          laterAttempts++;
+          if (laterAttempts === 1) {
+            return new Response("service unavailable", { status: 503 });
+          }
+          return new Response(
+            JSON.stringify({ v: 1, rows: { [laterId]: laterRow }, sidecars: {} }),
+            { status: 200, headers: { "content-type": "application/json" } },
+          );
+        }
+        return new Response("not found", { status: 404 });
+      }),
+    );
+
+    // 1. Direct getFacesLaterPack retry after failed first fetch.
+    const firstTry = await getFacesLaterPack("/");
+    expect(firstTry).toBeNull();
+    expect(laterAttempts).toBe(1);
+    const secondTry = await getFacesLaterPack("/");
+    expect(secondTry).not.toBeNull();
+    expect(laterAttempts).toBe(2);
+
+    // 2. Full deferred-faces store flow: first fetch of faces-later fails (503) during beginDeferredFaces;
+    //    later-night line MUST stay not-ready (never plays on a still face), and asking again retries and succeeds.
+    resetPackCaches();
+    laterAttempts = 0;
+    deferFaces(true);
+    await loadFaceIndex("/faces");
+    const perfs = await loadPerformances({ url: "/faces", ids: [firstId, laterId] });
+
+    await beginDeferredFaces();
+    await facesButtonReady();
+    expect(isFaceLineReady(firstId)).toBe(true);
+    expect(laterAttempts).toBe(1);
+    // Must NOT be marked ready after a failed faces-later fetch.
+    expect(isFaceLineReady(laterId)).toBe(false);
+    expect(perfs.get(laterId)).toBeNull();
+
+    // Asking isFaceLineReady(laterId) triggers a coalesced retry; wait for the retry to settle.
+    for (let i = 0; i < 40 && !isFaceLineReady(laterId); i++) {
+      await new Promise((r) => setTimeout(r, 10));
+    }
+    expect(laterAttempts).toBe(2);
+    expect(isFaceLineReady(laterId)).toBe(true);
+    expect(perfs.get(laterId)).toEqual(expectedLaterPerf);
   });
 });

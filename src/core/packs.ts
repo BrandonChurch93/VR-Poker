@@ -239,7 +239,16 @@ export const getFacesLaterPack = (base = "./"): Promise<FacesLaterPack | null> =
   const b = normBase(base);
   const hit = facesLaterPackCache.get(b);
   if (hit) return hit;
-  const p = getPackManifest(b).then((m) => (m?.facesLater ? fetchJsonSafe<FacesLaterPack>(`${b}${m.facesLater}`) : null));
+  const p = getPackManifest(b).then(async (m) => {
+    if (!m?.facesLater) return null;
+    const data = await fetchJsonSafe<FacesLaterPack>(`${b}${m.facesLater}`);
+    if (!data) {
+      // Evict failed fetch so a subsequent request tries again (B3191 (b)).
+      facesLaterPackCache.delete(b);
+      return null;
+    }
+    return data;
+  });
   facesLaterPackCache.set(b, p);
   return p;
 };
