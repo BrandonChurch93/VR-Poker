@@ -25,10 +25,10 @@ import puffSteps from "./puff.json";
 import { actFor, HOME_PERFORMANCE, performanceAt, playedFor, stepTicksOf, type CigarStepsRow, type Now } from "./played";
 import { makeServeRig, servePlanAt, type ServePlan } from "./serve";
 import { makeTakeOffTracker, type ShopTakeOff } from "./takeoff";
-import { makeSipRig, RIGHT_CLEAR_CUSHION_M, SIP_LIPS_WINDOWS, sipLipsWeight, type RightClear } from "./sip";
+import { makeSipRig, RIGHT_CLEAR_CUSHION_M, SIP_LIPS_WINDOWS, sipLipsWeight, type RightClear, type RightWatch } from "./sip";
 import { moneyLiftShare, moneyOnWay, moneyShareByStep, moneyTopWithWay, type MoneyOnWay } from "./moneyway";
 import { makeHeadFit } from "./headfit";
-import { posedCheck } from "./posedcheck";
+import { askCheck, posedCheck } from "./posedcheck";
 import { plainName } from "./wear";
 import { makeWristGuard } from "./wrist";
 import { faceRowWorld, withBodyBreath } from "../../men/facerow";
@@ -2384,25 +2384,51 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           for (const arm of reachArms) arm.upper?.updateMatrixWorld(true);
         };
         // mix: [have, swivel, lift] of the first asking, then of the second; `was` the turn before.
-        const ask = (onWay: readonly MoneyOnWay[] | undefined, into: number[]): void => {
+        const ask = (onWay: readonly MoneyOnWay[] | undefined, into: number[], watch?: RightWatch): void => {
           into.fill(0);
-          if (!sipRig.clearRightStandingProps(safeWorld, onWay, _clearDid)) return;
+          if (!sipRig.clearRightStandingProps(safeWorld, onWay, _clearDid, watch)) return;
           into[0] = 1;
           into[1] = Math.max(0, _clearDid.pl);
           into[2] = _clearDid.lift;
           wristGuard.apply();
-          if (!sipRig.clearRightStandingProps(safeWorld, onWay, _clearDid)) return;
+          if (!sipRig.clearRightStandingProps(safeWorld, onWay, _clearDid, watch)) return;
           into[3] = 1;
           into[4] = Math.max(0, _clearDid.pl);
           into[5] = _clearDid.lift;
         };
-        ask(undefined, _clearWas);
+        // An asking is left out when it would walk the poses of the asking made before it (the lead's B3926; on
+        // the ticks of "pull in the pot" in seed 2's dearest 1,000, film, 4.84 of the 5.80 askings a draw with
+        // one more thing gave the six numbers of the asking before, for 2.278 ms a draw). Each asking made
+        // watches the things not yet read (sip.ts, `RightWatch`): `first` is the lowest of them that stands in
+        // a pose it measured clear, or would bring a measure where there was none. The askings under `first`
+        // find what this one found at every measure, so their six numbers are these six and they change
+        // neither the mix nor `was`. This draw's own list alone; nothing is kept from one draw to the next.
+        const watch: RightWatch = { things: way, from: 0, first: way.length };
+        ask(undefined, _clearWas, watch);
         const standingLeft = n / 2; // his left arm's three bones come first: kept as the standing things leave them
         for (let b = 0; b < standingLeft; b++) clearPoses[n + b]!.copy(clearBones[b]!.quaternion);
         for (let k = 0; k < 6; k++) _clearMix[k] = _clearWas[k]!;
         for (let i = 0; i < way.length; i++) {
+          if (i < watch.first) {
+            if (askCheck.on) {
+              // The check (posedcheck.ts): the asking left out is made all the same and its six compared.
+              askCheck.leftOut++;
+              came();
+              ask(way.slice(0, i + 1), _clearNow);
+              let same = true;
+              for (let k = 0; k < 6; k++) if (_clearNow[k] !== _clearWas[k]) same = false;
+              if (!same) {
+                if (askCheck.differ === 0) askCheck.first = `${way[i]!.id} at tick ${safeTick}: made ${_clearNow.join(" ")}, kept ${_clearWas.join(" ")}`;
+                askCheck.differ++;
+              }
+            }
+            continue;
+          }
+          if (askCheck.on) askCheck.made++;
           came();
-          ask(way.slice(0, i + 1), _clearNow);
+          watch.from = i + 1;
+          watch.first = way.length;
+          ask(way.slice(0, i + 1), _clearNow, watch);
           for (let k = 0; k < 6; k++) {
             _clearMix[k] = _clearMix[k]! + (_clearNow[k]! - _clearWas[k]!) * way[i]!.share;
             _clearWas[k] = _clearNow[k]!;
