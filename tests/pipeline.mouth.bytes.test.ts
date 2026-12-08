@@ -19,6 +19,12 @@
 // does not carry the mark (Donnie, whose commit is in this branch's own history) still fails where his commit is
 // missing, since a row that cannot tell must not read as one that told.
 //
+// The tool (B3056 (1), lead, Dec 7, 2026, 6:46 PM MT): a man's fit may name the file of pipeline/mouth that fits him
+// under `tool`; without it he is fitted by fit_mouth.py, as build.sh does. Sal's names fit_mouth_first.py (the first
+// mouth's builder's tool, laid beside fit_mouth.py so that no byte of Donnie's pair moves). On the join Sal's record
+// is his landed pair: from the pair of 5e7c5e7b2 that tool writes film 0fb38430 and rough d6e4f90a, the files in
+// public/assets/men, and `landed` is true for him; the paragraph on Sal above tells the record of agent/mouth-inside.
+//
 // The piece is read as committed (pipeline/mouth/built/piece.<tier>.npz); make_piece.py is not run here.
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -56,8 +62,10 @@ describe("the mouth's tool writes each man's pair byte for byte as pipeline/mout
           const headFile = join(dir, `${man}-head.${tier}.glb`);
           writeFileSync(headFile, head);
           const fitted = join(dir, "fitted.glb");
-          python(["pipeline/mouth/fit_mouth.py", "--man", man, "--tier", tier, "--in", headFile, "--out", fitted, "--report", join(dir, "report.json"), "--from", rec.from]);
-          const fit = JSON.parse(readFileSync(`pipeline/mouth/fit/${man}.json`, "utf8")) as { teethNodes?: string };
+          const fit = JSON.parse(readFileSync(`pipeline/mouth/fit/${man}.json`, "utf8")) as { teethNodes?: string; tool?: string };
+          const tool = fit.tool ?? "fit_mouth.py";
+          expect(tool, `the tool ${man}'s fit names is a .py file of pipeline/mouth`).toMatch(/^[A-Za-z0-9_]+\.py$/);
+          python([`pipeline/mouth/${tool}`, "--man", man, "--tier", tier, "--in", headFile, "--out", fitted, "--report", join(dir, "report.json"), "--from", rec.from]);
           let built = fitted;
           if (fit.teethNodes) {
             built = join(dir, "nodes.glb");

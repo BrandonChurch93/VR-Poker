@@ -10,11 +10,12 @@
 // The page's own row (each ball's forward against its line on a drawn still) is the head builder's, in
 // pipeline/heads/donnie/tripo/shapes.test.mjs.
 import * as THREE from "three";
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import type { Vec3 } from "../src/core/world";
 import type { ManName } from "../src/game/events";
 import { makeWorldTake, worldAt } from "../src/capture/worldtake";
+import { readTheList } from "../src/sound/testing/listread";
 import { dartAt, faceAt } from "../src/faces";
 import { applyFace, headOf, type Head } from "../src/faces/head";
 import { HEAD_NUMBERS_STATED } from "../src/faces/live";
@@ -81,10 +82,15 @@ const bareHead = (man: ManName, numbers: HeadNumbers, stands: Angles | undefined
   return { head, off, seat: { eyes: p as Vec3, forward: fr.f as Vec3, up: [0, 1, 0] as Vec3, eyeHalfM: half } };
 };
 
-const take = makeWorldTake({ seed: 1988 });
-const baseWorld = worldAt(take, 600);
+let baseWorld!: ReturnType<typeof worldAt>;
+beforeAll(async () => {
+  await readTheList();
+  const take = makeWorldTake({ seed: 1988 });
+  baseWorld = worldAt(take, 600);
+});
 const heldOnYou = (man: ManName) => ({
   ...baseWorld,
+  talk: { ...baseWorld.talk, speaking: [] },
   men: { ...baseWorld.men, [man]: { ...baseWorld.men[man], lookAt: "You" as const, lookPoint: SEAT_POINT, lookFromPoint: SEAT_POINT, lookSince: 500 } },
 });
 const noLook = (man: ManName) => ({

@@ -115,10 +115,31 @@ describe("the seated page at a desktop", () => {
     expect(errors).toEqual([]);
   }, 240_000);
 
-  // Fails when the note's box overlaps the box of the player's cards or a man's head box, at 1280x720 and at
-  // 1920x1080. The boxes are those of what is drawn: each is cut to the picture's own box. Run after the test
-  // above, so the five cards lie in their row.
-  it("the note's box overlaps neither the cards' box nor a man's head box, and takes no pointer", async () => {
+  // B2821 (2): By default on the player's seated page, builder's text is hidden and the picture fills
+  // the window's width at 16:9 down to 1,280 px wide. Pressing ` toggles the builder's note open under
+  // the picture, where it overlaps neither the cards' box nor a man's head box and takes no pointer.
+  it("B2821 (2): player page hides builder's text and fills width at 16:9; ` toggles the note cleanly under the picture", async () => {
+    for (const [width, height] of [
+      [1280, 720],
+      [1670, 940],
+      [1920, 1080],
+    ] as const) {
+      await page.setViewportSize({ width, height });
+      await step(2);
+      const def = await page.evaluate(() => {
+        const view = document.getElementById("view")!.getBoundingClientRect();
+        const note = document.getElementById("note")!;
+        const nr = note.getBoundingClientRect();
+        return { viewW: view.width, viewH: view.height, noteHidden: note.hidden, noteH: nr.height };
+      });
+      const at = `${width}x${height}`;
+      expect(def.noteHidden, `builder's text hidden by default at ${at}`).toBe(true);
+      expect(def.noteH, `note takes 0 height by default at ${at}`).toBe(0);
+      expect(def.viewW, `picture fills window width at ${at}`).toBeGreaterThanOrEqual(width - 2);
+      expect(def.viewW / def.viewH, `16:9 aspect at ${at}`).toBeCloseTo(16 / 9, 2);
+    }
+    // Toggle the builder's note open with ` and verify it sits cleanly under the picture.
+    await page.keyboard.press("Backquote");
     for (const [width, height] of [
       [1280, 720],
       [1920, 1080],
@@ -174,6 +195,9 @@ describe("the seated page at a desktop", () => {
       expect(got.pointer, at).toBe("none");
       console.log(`${at}: the picture ${Math.round(got.view.right - got.view.left)}x${Math.round(got.view.bottom - got.view.top)}, rows ${Math.round(got.view.top)} to ${Math.round(got.view.bottom)}; the note rows ${Math.round(got.note.top)} to ${Math.round(got.note.bottom)}; the cards rows ${Math.round(got.cards!.top)} to ${Math.round(got.cards!.bottom)}`);
     }
+    // Toggle back off.
+    await page.keyboard.press("Backquote");
+    expect(await page.evaluate(() => document.getElementById("note")!.hidden)).toBe(true);
     expect(errors).toEqual([]);
   }, 240_000);
 });

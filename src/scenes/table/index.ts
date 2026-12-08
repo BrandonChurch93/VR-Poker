@@ -13,13 +13,13 @@ import { HAND_SIDES } from "../../core/world";
 import type { Card, GameEvent, ManName, SeatName } from "../../game/events";
 import { indexOf } from "../../game/cards";
 import { config, type ShowcaseConfig } from "../../core/config";
-import { SIM, clampVelocity, sanitizeSpin, stepFreeThings } from "./things";
+import { SIM, clampVelocity, headsOf, sanitizeSpin, stepFreeThings } from "./things";
 import { DEAL_GAP_SECONDS, beginShowTurn, cardId, cardsAt, cardsOf, dealCard, dealHands, discard, gatherCards, handOf, holdPoseOf, layFanOnItsWay, leavesOf, salLaysCardsDown, showRowOnItsWay, spotOf, stepFanWays, takeRowUp, stepPaths, type CardLeave, type DealRecordRow } from "./cards";
 // The dealer's marks and the place of his hand, as the page draws him (the men's slice is the engine's owner's too).
 import { CHARACTERS, marksOf } from "../sal/puppet/api";
 import { poseOf } from "../sal/puppet/pose";
 import { breakRoll, bringStacks, potOf, potTo, pushToPot, stacksWorth, takeWhereItLies, toPot } from "./money";
-import { FAN_ID, bringBackStrays, carry, fanRowOutline, freePlaceNear, heldPoseOf, gripPointOf, gripPoseOf, hold, homeOf, pastTheLine, pushWith, readKnock, release, releaseTo, knockAt, throwOf } from "./queries";
+import { FAN_ID, bringBackStrays, carry, fanRowOutline, freePlaceNear, heldPoseOf, gripPointOf, gripPoseOf, hold, homeOf, pastTheLine, pushWith, readKnock, readStruck, release, releaseTo, knockAt, throwOf } from "./queries";
 import { sendRefusedHome, stepGoWays, stepLetGoRest } from "./letgo";
 // The one place of "no second knock from the same hand inside this time" is the hands unit's own number.
 import { handsTuning } from "../../hands/tuning";
@@ -28,6 +28,7 @@ import { warmFreePlace } from "./warm";
 import { stepLiquids } from "./glass";
 import { stepBought } from "./bought";
 import { stepTakenOff } from "./takeoff";
+import { stepPeanuts } from "./peanut";
 import { forgetSteps, stampMen, type HandMoveKind, type MoveBy } from "./handsteps";
 
 export * from "./layout";
@@ -331,11 +332,15 @@ export const system: System = {
           // B1908 (2) and B1909 (5), (7)): the thing is brought there. With no place named, or none that can be
           // taken, it is let go with the hand's motion as ever.
           const sent = sentPlaceOf(more, was.holds, safeTick);
-          if (!sent || !releaseTo(things, was.holds, sent)) release(things, was.holds, v, w);
+          // (The men's drawn heads go with it: the way it is sent on does not pass through a head.)
+          const heads = headsOf(world.men);
+          if (!sent || !releaseTo(things, was.holds, sent, heads)) release(things, was.holds, v, w, heads);
         }
         if (hand.holds !== null) hold(things, hand.holds, side, grip);
       }
-      if (hand.holds !== null) carry(things, hand.holds, side, grip);
+      // A held thing that meets the rail on this tick: one "struck" row (queries.ts, readStruck; B2817 (6)). Read before it is carried there.
+      if (hand.holds !== null) readStruck(things, hand.holds, grip, safeTick, clock.tickHz, Math.round(handsTuning.knockAgainSeconds * clock.tickHz), was.holds !== hand.holds);
+      if (hand.holds !== null) carry(things, hand.holds, side, grip, headsOf(world.men));
       else if (was.holds === null) {
         // A knock the hands unit read from the real knuckles comes first; the stand-in reading of the
         // wrist is for a hand nobody steps. One knock is one knock: none again from the same hand at once.
@@ -361,9 +366,12 @@ export const system: System = {
       },
       perStep,
     );
-    stepFreeThings(things, clock, safeTick);
+    // The men's heads of this tick go to the flight as a list of three (things.ts, HeadSolid; B2950, 1).
+    stepFreeThings(things, clock, safeTick, headsOf(world.men));
     // What the player let go and has come to lie where it may not stay goes on to its home (letgo.ts; B1295, 3).
     stepLetGoRest(things, homeOf);
+    // Peanuts: one made when an empty hand closes in a bowl; eaten at the mouth; in a glass (peanut.ts; B2817, 3).
+    stepPeanuts(world, safeTick);
 
     // 5. Liquids and strays.
     stepLiquids(things);

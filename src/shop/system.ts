@@ -31,6 +31,8 @@ import {
 import { createShopEngine, type ShopEngine } from "./engine";
 import * as tableScene from "../scenes/table";
 import { handsOfPress, HANDS_PRESS, IN_THE_ROOM_FROM_THE_START, SHOP_GAGS, USE_PRESS, useOfPress, type GagStep } from "./gags";
+import { grabsHeard, newWorkMemory, poursHeard, throwsHeard, touchesHeard, worksHeard } from "./hears";
+import type { ItemUseAction } from "./items";
 import { cardStateOfWorld, createCardTouchReader, type CardTouchReader } from "./touch";
 import { isValidTick, sanitizeNonNegFinite, sanitizeSafeDollars, sanitizeWalletCount } from "./memory";
 
@@ -58,7 +60,17 @@ export interface RefusedShopPress {
   readonly why: "not a use" | "not a hand on a man" | "not served tonight";
 }
 
+/** One thing the shop heard of the player's hands (src/shop/hears.ts), with the tick: a throw, a held thing worked, a pour, a bare hand on a man, a hold on a man's own glass. */
+export interface HeardByHands {
+  readonly tick: number;
+  readonly by: "throw" | "work" | "pour" | "touch" | "grab";
+  /** A use as "<item>.<kind>", a hand on a man as "<kind>.<man>". */
+  readonly what: string;
+}
+
 export interface ShopSystem extends System {
+  /** Everything the shop heard of the player's hands this night, in order (not what a press, a script or a gag gave). */
+  heardByHands(): readonly HeardByHands[];
   /** The active night's ShopEngine (created in init, and pre-initialized for condition callbacks). */
   engine(): ShopEngine;
   /**
@@ -170,16 +182,19 @@ const usableNow = (engine: ShopEngine, item: ShopItemId): boolean =>
   engine.buying.looseItems.some((l) => l.itemId === item && l.confiscatedByVince !== true) ||
   (item === "quarters" && engine.looseQuartersMade > 0);
 
+/** A use of a thing that can be used now is given to the engine, with the loose one of its kind as the thing held. */
+const giveUse = (engine: ShopEngine, action: ItemUseAction): void => {
+  const loose = engine.buying.looseItems.find((l) => l.itemId === action.item && l.confiscatedByVince !== true);
+  engine.useItem(action, loose ? { uid: loose.uid, kind: loose.itemId } : null);
+};
+
 const handlePress = (engine: ShopEngine, press: string, refused?: RefusedShopPress[]): void => {
   if (press.startsWith(USE_PRESS)) {
     // A use of a thing, as a script or a gag gives it (src/shop/gags.ts). What it does is the engine's useItem.
     const action = useOfPress(press);
     if (!action) refused?.push({ press, tick: engine.tick, why: "not a use" });
     else if (!usableNow(engine, action.item)) refused?.push({ press, tick: engine.tick, why: "not served tonight" });
-    else {
-      const loose = engine.buying.looseItems.find((l) => l.itemId === action.item && l.confiscatedByVince !== true);
-      engine.useItem(action, loose ? { uid: loose.uid, kind: loose.itemId } : null);
-    }
+    else giveUse(engine, action);
     return;
   }
   if (press.startsWith(HANDS_PRESS)) {
@@ -438,6 +453,10 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
   let eventCursor = 0;
   let dispatched: DispatchedShopEvent[] = [];
   let refused: RefusedShopPress[] = [];
+  let byHands: HeardByHands[] = [];
+  /** The flights of thrown things already answered (src/shop/hears.ts): "<thing id>@<tick the hand let go>". */
+  let heardThrows = new Set<string>();
+  let workMemory = newWorkMemory();
   // The gag being played: the step that is next, and the tick its wait ends on (null until what it needs is there).
   let gag: { name: string; steps: readonly GagStep[]; next: number; readyAt: number | null } | null = null;
   let touch: CardTouchReader = createCardTouchReader(baseConfig);
@@ -526,6 +545,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
     },
     gag: () => (gag ? { name: gag.name, done: gag.next, steps: gag.steps.length } : null),
     refusedPresses: () => refused,
+    heardByHands: () => byHands,
     cardTouch: () => touch.last(),
     init(world: World, ctx: Ctx): void {
       engine = withTheTablesAnswer(createShopEngine({
@@ -538,6 +558,9 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       dispatched = [];
       givenCursor = 0;
       refused = [];
+      byHands = [];
+      heardThrows = new Set();
+      workMemory = newWorkMemory();
       gag = null;
       touch = createCardTouchReader(ctx.config);
       soundCursor = engine.syncWorld(world, soundCursor);
@@ -591,6 +614,40 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
             seen.add(p);
             handlePress(engine, p, refused);
           }
+        }
+      }
+
+      // What the player's hands threw at a man (src/shop/hears.ts): the table's own row "hit" on a man's name, of
+      // the thing a hand let go last. It is given to the engine as the press of that use or hand would have been.
+      if (!gate.nightOver) {
+        const note = (by: HeardByHands["by"], act: ItemUseAction | { kind: string; man: ManName }) => byHands.push({ tick: safeTick, by, what: "item" in act ? `${act.item}.${act.kind}` : `${act.kind}.${act.man}` });
+        for (const thrown of throwsHeard(world, safeTick, engine.config.clock.tickHz, heardThrows)) {
+          note("throw", "hand" in thrown.act ? thrown.act.hand : thrown.act.use);
+          if ("hand" in thrown.act) engine.handOnMan(thrown.act.hand);
+          else if (usableNow(engine, thrown.act.use.item)) giveUse(engine, thrown.act.use);
+          else engine.handOnMan({ kind: "throw_other", man: thrown.man });
+        }
+        // An empty hand of the player's that landed on a man.
+        for (const act of touchesHeard(world, inputs, safeTick, engine.config.clock.tickHz, workMemory)) {
+          note("touch", act);
+          engine.handOnMan(act);
+        }
+        // A hand of the player's that took hold of a man's own glass.
+        for (const act of grabsHeard(world, safeTick, engine.config.clock.tickHz, workMemory)) {
+          note("grab", act);
+          engine.handOnMan(act);
+        }
+        // What the hand that holds a thing did with it: the index finger closed on it anew, or it came to a man.
+        for (const use of worksHeard(world, inputs, workMemory)) {
+          note("work", use);
+          if (usableNow(engine, use.item)) giveUse(engine, use);
+        }
+        // A glass or a bottle the hand poured out at a man: the table's own row "spill".
+        for (const { man, act } of poursHeard(world, workMemory)) {
+          note("pour", "hand" in act ? act.hand : act.use);
+          if ("hand" in act) engine.handOnMan(act.hand);
+          else if (usableNow(engine, act.use.item)) giveUse(engine, act.use);
+          else engine.handOnMan({ kind: "drink_splash", man });
         }
       }
 

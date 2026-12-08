@@ -19,7 +19,7 @@ import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type Quat, type World } from "../src/core/world";
 import type { Card, SeatName } from "../src/game/events";
-import { HAND, SEAT_NAMES, TABLE, cardOfThing, dealHands, deckCards, freePlaceNear, hold, system, thingById } from "../src/scenes/table";
+import { HAND, KEPT_OUTLINES, SEAT_NAMES, TABLE, cardOfThing, dealHands, deckCards, freePlaceNear, hold, system, thingById } from "../src/scenes/table";
 
 const clock = clockNumbers();
 const FLAT_Q: Quat = [0, 0, 0, 1];
@@ -107,6 +107,39 @@ describe("the first call of freePlaceNear inside a tick (warm.ts, warmFreePlace;
     for (const r of runs) expect(r.answer).toEqual(runs[0]!.answer);
     expect(runs[0]!.answer).not.toBeNull();
     expect(least, `the least first call ${least.toFixed(2)} ms against twice the middle median ${median.toFixed(3)} ms`).toBeLessThanOrEqual(2 * median);
+  });
+
+  // What the first call inside a tick still made that the calls after it did not (MEASURED Dec 7, 2026, on
+  // 89a9aaf8, in a process of its own): the outline of every thing on the table, 136 of them, where the
+  // calls after it made 0 and read 246 kept; with those outlines kept before the call it cost 1.40 to 1.46 ms
+  // against a median of 0.90 to 0.93 ms, without 1.76 to 1.89 ms, and THE BAR above read red in about 1 lone
+  // read of 3. A count, not a clock: this row does not hang on the machine.
+  it("the first call inside a tick makes anew no outline of a thing that lies as the table's set-up laid it: those are kept at the set-up, outside any tick", () => {
+    const n = setUp(1987);
+    const layOf = (t: (typeof n.things.list)[number]) => JSON.stringify([t.kind, t.p[0], t.p[2], t.q]);
+    const atSetUp = new Map(n.things.list.map((t) => [t, layOf(t)]));
+    deal(n);
+    take(n, "keys");
+    const made: string[] = [];
+    const madeAsLaid: string[] = [];
+    let kept = 0;
+    KEPT_OUTLINES.check = (t, _k, wasKept) => {
+      if (wasKept) return void kept++;
+      made.push(t.id);
+      if (atSetUp.get(t) === layOf(t)) madeAsLaid.push(t.id);
+    };
+    try {
+      expect(freePlaceNear(n.things, "keys", [0.44, 0], 0)).not.toBeNull();
+    } finally {
+      KEPT_OUTLINES.check = null;
+    }
+    const moved = n.things.list.filter((t) => atSetUp.get(t) !== layOf(t)).length;
+    console.log(
+      `the first call inside a tick after the hand is dealt and the keys are taken, MEASURED in Node (Headset: UNKNOWN): ${n.things.list.length} things, ${moved} of them not as the set-up laid them; ` +
+        `outlines made anew in the call ${made.length}, of things that lie as the set-up laid them ${madeAsLaid.length}; kept outlines read ${kept}`,
+    );
+    expect(madeAsLaid, `outlines made anew in the first call for things that lie as the set-up laid them: ${madeAsLaid.length}`).toEqual([]);
+    expect(kept).toBeGreaterThan(0);
   });
 
   it("the first call of each other form in this process, printed with its median; no bar is in these lines", () => {

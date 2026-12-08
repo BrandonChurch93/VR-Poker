@@ -6,7 +6,17 @@ import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import { emptyWorld, type FrameInfo } from "../src/core/world";
 import { blinkAt } from "../src/faces/live";
-import { buildLights, injectEyePointShader, VINCE_EYE_SCLERA_FILL, type LightsNow } from "../src/world/lights";
+import {
+  buildLights,
+  injectEyePointShader,
+  VINCE_EYE_SCLERA_FILL,
+  VINCE_EYE_SCLERA_TARGET,
+  VINCE_EYE_LID_SHADE,
+  VINCE_EYE_SCLERA_CAP,
+  VINCE_EYE_WHITE_FLOORS,
+  checkVinceEyeWhiteFloors,
+  type LightsNow,
+} from "../src/world/lights";
 // @ts-expect-error plain JavaScript helper command
 import { frozenSite, serveDirs } from "../tools/lib/frozen.mjs";
 // @ts-expect-error plain JavaScript helper command
@@ -32,11 +42,17 @@ const lightsNow = (lamp: number): LightsNow => ({
 
 const DUMMY_FRAG = `#include <lights_pars_begin>\n#include <lights_fragment_end>\n`;
 
-// V1 Vince sclera targets (from VR Poker - R4 V1 - 2720x1530.png, B1570 (3)):
+// V1 Vince sclera targets (from VR Poker - R4 V1 - 2720x1530.png, B1570 (3); printed for reference without a bar per B2893):
 const V1_VIEWER_L = [225.8, 151.2, 120.1] as const;
 const V1_VIEWER_R = [221.8, 141.8, 109.2] as const;
 
-type ScleraRead = { rgb: [number, number, number]; n: number; px255: number };
+// B2893 (2): carried w72/w72c neutral sclera targets (chosen 4/4 twice by lot with V1 on the sheet; e71657892):
+const W72C_TARGETS: Readonly<Record<"rough" | "film", { L: readonly [number, number, number]; R: readonly [number, number, number] }>> = {
+  rough: { L: [204.9, 160.8, 151.9], R: [192.1, 160.9, 157.0] },
+  film: { L: [191.4, 158.6, 151.6], R: [190.7, 160.5, 156.8] },
+};
+
+type ScleraRead = { rgb: [number, number, number]; n: number; px255: number; px235?: number };
 
 const maxChDiff = (a: readonly [number, number, number], b: readonly [number, number, number]): number =>
   Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]), Math.abs(a[2] - b[2]));
@@ -53,7 +69,7 @@ export const readScleraFromMarkPass = (
   litRgba: Uint8ClampedArray,
   maskRgba: Uint8ClampedArray,
 ): { L: ScleraRead; R: ScleraRead } => {
-  const mk = () => ({ n: 0, px255: 0, r: 0, g: 0, b: 0, bn: 0, ar: 0, ag: 0, ab: 0 });
+  const mk = () => ({ n: 0, px255: 0, px235: 0, r: 0, g: 0, b: 0, bn: 0, ar: 0, ag: 0, ab: 0 });
   const accL = mk();
   const accR = mk();
   for (let i = 0; i < maskRgba.length; i += 4) {
@@ -72,6 +88,7 @@ export const readScleraFromMarkPass = (
     acc.ag += lg;
     acc.ab += lb;
     if (lr === 255 || lg === 255 || lb === 255) acc.px255 += 1;
+    if (lr > 235 || lg > 235 || lb > 235) acc.px235 += 1;
     if (lr > 175 && lg > 115 && lb > 95) {
       acc.r += lr;
       acc.g += lg;
@@ -84,22 +101,35 @@ export const readScleraFromMarkPass = (
       a.bn > 0
         ? [a.r / a.bn, a.g / a.bn, a.b / a.bn]
         : [a.ar / Math.max(a.n, 1), a.ag / Math.max(a.n, 1), a.ab / Math.max(a.n, 1)];
-    return { rgb, n: a.n, px255: a.px255 };
+    return { rgb, n: a.n, px255: a.px255, px235: a.px235 };
   };
   return { L: fmt(accL), R: fmt(accR) };
 };
 
-export const assertVinceEyewhite = (label: string, res: { L: ScleraRead; R: ScleraRead }): void => {
+export const assertVinceEyewhite = (
+  label: string,
+  res: { L: ScleraRead; R: ScleraRead },
+  tier: "rough" | "film" = label.startsWith("film") ? "film" : "rough",
+): void => {
   expect(res.L.n, `${label} L sclera px`).toBeGreaterThan(20);
   expect(res.R.n, `${label} R sclera px`).toBeGreaterThan(20);
-  const dL = maxChDiff(res.L.rgb, V1_VIEWER_L);
-  const dR = maxChDiff(res.R.rgb, V1_VIEWER_R);
+  const tgt = W72C_TARGETS[tier];
+  const dL = maxChDiff(res.L.rgb, tgt.L);
+  const dR = maxChDiff(res.R.rgb, tgt.R);
   const dLR = maxChDiff(res.L.rgb, res.R.rgb);
-  expect(dL, `${label} L=${res.L.rgb.map((v) => v.toFixed(1))} vs V1_L (d=${dL.toFixed(1)})`).toBeLessThanOrEqual(12);
-  expect(dR, `${label} R=${res.R.rgb.map((v) => v.toFixed(1))} vs V1_R (d=${dR.toFixed(1)})`).toBeLessThanOrEqual(12);
+  const dV1L = maxChDiff(res.L.rgb, V1_VIEWER_L);
+  const dV1R = maxChDiff(res.R.rgb, V1_VIEWER_R);
+  console.log(
+    `MEASURED B2893 ${label}: L=${res.L.n}px (${res.L.rgb.map((v) => v.toFixed(1)).join(",")}, vs w72c d=${dL.toFixed(1)}, vs V1_L d=${dV1L.toFixed(1)}, >235:${res.L.px235 ?? 0}, 255:${res.L.px255}) ` +
+      `R=${res.R.n}px (${res.R.rgb.map((v) => v.toFixed(1)).join(",")}, vs w72c d=${dR.toFixed(1)}, vs V1_R d=${dV1R.toFixed(1)}, >235:${res.R.px235 ?? 0}, 255:${res.R.px255}) |L-R|=${dLR.toFixed(1)}`,
+  );
+  expect(dL, `${label} L=${res.L.rgb.map((v) => v.toFixed(1))} vs w72c_L (d=${dL.toFixed(1)})`).toBeLessThanOrEqual(6);
+  expect(dR, `${label} R=${res.R.rgb.map((v) => v.toFixed(1))} vs w72c_R (d=${dR.toFixed(1)})`).toBeLessThanOrEqual(6);
   expect(dLR, `${label} |L-R|=${dLR.toFixed(1)}`).toBeLessThanOrEqual(17);
   expect(res.L.px255, `${label} L px255`).toBe(0);
   expect(res.R.px255, `${label} R px255`).toBe(0);
+  expect(res.L.px235 ?? 0, `${label} L px235`).toBe(0);
+  expect(res.R.px235 ?? 0, `${label} R px235`).toBe(0);
 };
 
 /** Ask the faces' blink function for a non-blinking tick (no hardcoded tick number). */
@@ -149,9 +179,15 @@ describe("B1355 (4) / B1377 (6) / B1570 (3) / B1757 (3) Vince clay_eye shade-gat
     lights.set(lightsNow(1), frame("film"));
     expect(lights.eyePoint.uEyeLamp.value).toBe(1);
 
-    // Vince's clay_eye carries shade-gated .st. target (not iris, not Sal's clay_eye)
+    // Vince's clay_eye carries neutral-ivory .sf. fill + .ls. sphere/local-up upper-lid shade + .cap. ceiling, no flat-orange .st. target (B2846 / w72_cap)
+    expect(VINCE_EYE_SCLERA_TARGET).toBeNull();
+    expect(VINCE_EYE_SCLERA_FILL).toEqual([0.24, 0.28, 0.32]);
+    expect(VINCE_EYE_LID_SHADE).toEqual({ floor: 0.2, lo: -0.24, hi: 0.06 });
+    expect(VINCE_EYE_SCLERA_CAP).toBe(0.72);
     expect(vinceSclera.customProgramCacheKey?.()).toContain(".sf.");
-    expect(vinceSclera.customProgramCacheKey?.()).toContain(".st.");
+    expect(vinceSclera.customProgramCacheKey?.()).toContain(".ls.");
+    expect(vinceSclera.customProgramCacheKey?.()).toContain(".cap.");
+    expect(vinceSclera.customProgramCacheKey?.()).not.toContain(".st.");
     expect(vinceIris.customProgramCacheKey?.()).not.toContain(".sf.");
     expect(salEyeMat.customProgramCacheKey?.()).not.toContain(".sf.");
 
@@ -160,6 +196,85 @@ describe("B1355 (4) / B1377 (6) / B1570 (3) / B1757 (3) Vince clay_eye shade-gat
     expect(lights.eyePoint.uEyeLamp.value).toBeCloseTo(0.4, 5);
     lights.set(lightsNow(0), frame("rough"));
     expect(lights.eyePoint.uEyeLamp.value).toBe(0);
+  });
+
+  it("B2808 / B2846 (1) w72_cap floors: rejects flat plate (>0.30), px > 235, lid drop < 25, nose strip > 25 under outer, and far > 25 under near (both tiers, 13.3 and 26.3 deg)", () => {
+    expect(VINCE_EYE_WHITE_FLOORS).toEqual({
+      minLidShadeDrop: 25,
+      maxPxOver235: 0,
+      maxFlatPlateFrac: 0.3,
+      maxNoseStripDrop: 25,
+      maxFarUnderNear: 25,
+    });
+    // Pre-w71 flat orange rough fails drop, >235, flat plate
+    expect(checkVinceEyeWhiteFloors({ lidShadeDrop: 0.1, pxOver235: 197, flatPlateFrac: 0.86 })).toEqual([
+      "lid_drop",
+      "over_235",
+      "flat_plate",
+    ]);
+    // 9b6779a98 (w71) fails nose-side strip (65..77 > 25) and far-under-near (56..61 > 25) on both tiers
+    expect(
+      checkVinceEyeWhiteFloors({
+        lidShadeDrop: 45.5,
+        pxOver235: 0,
+        flatPlateFrac: 0.04,
+        noseStripDrop: 77.3,
+        farUnderNear: 61.0,
+      }),
+    ).toEqual(["nose_strip", "far_eye"]);
+    expect(
+      checkVinceEyeWhiteFloors({
+        lidShadeDrop: 46.6,
+        pxOver235: 0,
+        flatPlateFrac: 0.04,
+        noseStripDrop: 77.3,
+        farUnderNear: 56.0,
+      }),
+    ).toEqual(["nose_strip", "far_eye"]);
+    // Uncapped w72 fails >235 (39 rough, 12 film)
+    expect(
+      checkVinceEyeWhiteFloors({
+        lidShadeDrop: 38.0,
+        pxOver235: 39,
+        flatPlateFrac: 0.27,
+        noseStripDrop: 0.4,
+        farUnderNear: 2.2,
+      }),
+    ).toEqual(["over_235"]);
+    // Capped w72_cap clears every bar on rough and film (13.3 deg and 26.3 deg)
+    expect(
+      checkVinceEyeWhiteFloors({
+        lidShadeDrop: 37.8,
+        pxOver235: 0,
+        flatPlateFrac: 0.27,
+        noseStripDrop: 7.4,
+        farUnderNear: 6.7,
+      }),
+    ).toEqual([]);
+    expect(
+      checkVinceEyeWhiteFloors({
+        lidShadeDrop: 37.5,
+        pxOver235: 0,
+        flatPlateFrac: 0.23,
+        noseStripDrop: 7.5,
+        farUnderNear: 14.2,
+      }),
+    ).toEqual([]);
+    // Shader injects smooth sphere vector wBall, eyeball-local +Y wUpV, and linear diffuse ceiling wCap
+    const withW72 = injectEyePointShader(
+      DUMMY_FRAG,
+      { cornea: 0.42, roughness: 0.052, strength: 22, salBias: [0.18, -0.17] },
+      [0.08, -0.06],
+      VINCE_EYE_SCLERA_FILL,
+      null,
+      false,
+      null,
+      VINCE_EYE_LID_SHADE,
+      VINCE_EYE_SCLERA_CAP,
+    );
+    expect(withW72).toContain("modelViewMatrix * vec4( 0.0, 1.0, 0.0, 0.0 )");
+    expect(withW72).toContain("geometryPosition - modelViewMatrix[ 3 ].xyz");
+    expect(withW72).toContain("float wCap = mix( 1.0, min( 1.0, 0.7200");
   });
 
   it("teeth (B1757 (3)): fails with lids closed down to 19 px of visible sclera", () => {
@@ -198,7 +313,7 @@ describe("B1355 (4) / B1377 (6) / B1570 (3) / B1757 (3) Vince clay_eye shade-gat
 
   for (const tier of ["rough", "film"] as const) {
     it(
-      `keeps both Vince eye whites > 20 sclera px, within 12/ch of V1, <= 17/ch apart, and 0 px at 255 on ${tier} in named rest state`,
+      `keeps both Vince eye whites > 20 sclera px, within 6/ch of w72c, <= 17/ch apart, 0 px > 235, and 0 px at 255 on ${tier} in named rest state`,
       async () => {
         const site = await frozenSite();
         const served = await serveDirs([site.dir, site.publicDir]);
@@ -336,7 +451,7 @@ describe("B1355 (4) / B1377 (6) / B1570 (3) / B1757 (3) Vince clay_eye shade-gat
                 };
                 const dLit = readRgba(litIm);
                 const dMask = readRgba(maskIm);
-                const mk = () => ({ n: 0, px255: 0, r: 0, g: 0, b: 0, bn: 0, ar: 0, ag: 0, ab: 0 });
+                const mk = () => ({ n: 0, px255: 0, px235: 0, r: 0, g: 0, b: 0, bn: 0, ar: 0, ag: 0, ab: 0 });
                 const accL = mk();
                 const accR = mk();
                 for (let i = 0; i < dMask.length; i += 4) {
@@ -355,6 +470,7 @@ describe("B1355 (4) / B1377 (6) / B1570 (3) / B1757 (3) Vince clay_eye shade-gat
                   acc.ag += lg;
                   acc.ab += lb;
                   if (lr === 255 || lg === 255 || lb === 255) acc.px255 += 1;
+                  if (lr > 235 || lg > 235 || lb > 235) acc.px235 += 1;
                   if (lr > 175 && lg > 115 && lb > 95) {
                     acc.r += lr;
                     acc.g += lg;
@@ -367,7 +483,7 @@ describe("B1355 (4) / B1377 (6) / B1570 (3) / B1757 (3) Vince clay_eye shade-gat
                     a.bn > 0
                       ? [a.r / a.bn, a.g / a.bn, a.b / a.bn]
                       : [a.ar / Math.max(a.n, 1), a.ag / Math.max(a.n, 1), a.ab / Math.max(a.n, 1)];
-                  return { rgb, n: a.n, px255: a.px255 };
+                  return { rgb, n: a.n, px255: a.px255, px235: a.px235 };
                 };
                 return { L: fmt(accL), R: fmt(accR) };
               },
@@ -377,10 +493,10 @@ describe("B1355 (4) / B1377 (6) / B1570 (3) / B1757 (3) Vince clay_eye shade-gat
           const res = await measureRest("room.v1");
           if (process.env.VINCE_EYEWHITE_LOG) {
             console.log(
-              `[eyewhite] ${tier} room.v1 tick=${restTick} L=${res.L.n}px (${res.L.rgb.map((x) => x.toFixed(1)).join(",")}, 255:${res.L.px255}) R=${res.R.n}px (${res.R.rgb.map((x) => x.toFixed(1)).join(",")}, 255:${res.R.px255})`,
+              `[eyewhite] ${tier} room.v1 tick=${restTick} L=${res.L.n}px (${res.L.rgb.map((x) => x.toFixed(1)).join(",")}, >235:${res.L.px235 ?? 0}, 255:${res.L.px255}) R=${res.R.n}px (${res.R.rgb.map((x) => x.toFixed(1)).join(",")}, >235:${res.R.px235 ?? 0}, 255:${res.R.px255})`,
             );
           }
-          assertVinceEyewhite(`${tier} room.v1`, res);
+          assertVinceEyewhite(`${tier} room.v1`, res, tier);
         } finally {
           await page.goto("about:blank").catch(() => {});
           await browser.close();

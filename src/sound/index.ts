@@ -20,6 +20,7 @@
 //   4. `?stats=1` and the text of `?mode=probe` show sound.statsLine().
 import format from "../../audio/FORMAT.json";
 import { clockNumbers, config as theConfig } from "../core/config";
+import { fetchPackedAudio } from "../core/packs";
 import type { FrameInfo, System, World } from "../core/world";
 import type { AudioLike } from "./audio-types";
 import { createLoader, MANIFEST_URL, statsLine as lineOf, type Loader, type LoaderDeps, type SoundStart } from "./loader";
@@ -249,6 +250,8 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
 export type Sound = ReturnType<typeof createSound>;
 
 const browserFetch = async (url: string): Promise<ArrayBuffer | null> => {
+  const packed = await fetchPackedAudio(url);
+  if (packed) return packed;
   const answer = await fetch(url);
   if (!answer.ok) return null;
   // A site that answers a missing file with its own page is "not on the site" too.

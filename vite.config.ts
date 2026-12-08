@@ -38,8 +38,11 @@ const BROWSER_TESTS = [
   "tests/join.heads.test.ts",
   "tests/join.shaderconsole.test.ts",
   "tests/livesound.browser.test.ts",
+  "tests/page.b2821.test.ts",
   "tests/page.contextlost.test.ts",
+  "tests/page.firstframe.test.ts",
   "tests/page.opaquesort.test.ts",
+  "tests/page.prebake.test.ts",
   "tests/page.seatpress.test.ts",
   "tests/page.settier.test.ts",
   "tests/page.soundlist.test.ts",
@@ -51,6 +54,17 @@ const BROWSER_TESTS = [
   "tests/scene.sal.eye-glint.browser.test.ts",
   "tests/scene.sal.lid-rim.browser.test.ts",
   "tests/scene.sal.under-eye-color.browser.test.ts",
+  // Six files of Sal's head's abe087ed5, each opens a page; listed here by the joiner by rule 7.
+  "tests/scene.sal.blink-slit.browser.test.ts",
+  "tests/scene.sal.closed-lid-colour.browser.test.ts",
+  "tests/scene.sal.closed-lid-spread.browser.test.ts",
+  "tests/scene.sal.laugh-flap.browser.test.ts",
+  "tests/scene.sal.rough-lid-wedge-block.browser.test.ts",
+  "tests/scene.sal.whole-blink.browser.test.ts",
+  "tests/scene.sal.b2611-brow-holes.browser.test.ts",
+  "tests/scene.sal.b2617-laugh-eye-opening.browser.test.ts",
+  "tests/scene.sal.b2701-iris-lower-arc.browser.test.ts",
+  "tests/scene.sal.b2712-laugh-pupil-hidden.browser.test.ts",
   "tests/table.far.browser.test.ts",
   "tests/table.wholehand.browser.test.ts",
   "tests/tools.bed.test.ts",
@@ -135,6 +149,9 @@ const NIGHT_TESTS = [
   "tests/table.refusedkeys.test.ts",
   "tests/ui.placer-budget.test.ts",
   "tests/world.hand.skin.seat.test.ts",
+  // tests/world.sal.bodymask.whole opens a page and draws the whole game (the packer's f98a3e5d); listed here by the
+  // joiner, in the nights' list and not the browser list, on the lead's B2594 (2) and B2602 (3).
+  "tests/world.sal.bodymask.whole.test.ts",
 ];
 
 // The group stands apart unless the command line names a night file (vitest's file filter is a part of a
@@ -166,7 +183,14 @@ export default defineConfig({
   base: "./",
   publicDir: "public",
   plugins: [facts()],
-  build: { outDir: "dist", emptyOutDir: true, target: "es2022", sourcemap: false, chunkSizeWarningLimit: 4000 },
+  build: {
+    outDir: "dist",
+    emptyOutDir: true,
+    target: "es2022",
+    sourcemap: false,
+    chunkSizeWarningLimit: 4000,
+    rollupOptions: { output: { inlineDynamicImports: true } },
+  },
   server: { host: "127.0.0.1" },
   // The tests of the build live in tests/ and beside the pipelines; a scratch file under out/ never counts.
   test: {

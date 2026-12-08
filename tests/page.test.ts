@@ -12,7 +12,7 @@ import { freePort } from "../tools/lib/page.mjs";
 import { config } from "../src/core/config";
 import { copy } from "../src/copy";
 import { probeText, statsLine, summarise } from "../src/ui/page/meter";
-import { stillSvg } from "../src/ui/page/still";
+import { checkLobbyStillCommit, LOBBY_STILL_FILE } from "../src/ui/page/still";
 import { ui } from "../src/ui/tuning";
 
 let server: ViteDevServer;
@@ -139,7 +139,12 @@ const read = (page: BrowserPage) =>
       controls: controls.map((c) => ({ id: c.id || c.className, name: (c.getAttribute("aria-label") ?? c.textContent ?? "").trim(), box: box(c) })),
       openDialogs: [...document.querySelectorAll("dialog[open]")].map((d) => d.id),
       stage: box(document.getElementById("stage")),
-      still: { shown: !!document.getElementById("still") && shown(document.getElementById("still")!), standIn: document.getElementById("still")?.getAttribute("data-stand-in") ?? null, name: document.getElementById("still")?.getAttribute("aria-label") ?? null },
+      still: {
+        shown: !!document.getElementById("still") && shown(document.getElementById("still")!),
+        imgSrc: document.querySelector("#still img")?.getAttribute("src") ?? null,
+        svgCount: document.querySelectorAll("#still svg").length,
+        name: document.getElementById("still")?.getAttribute("aria-label") ?? null,
+      },
       standInNote: document.getElementById("stand-in-note") && shown(document.getElementById("stand-in-note")!) ? document.getElementById("stand-in-note")!.textContent : null,
       viewShown: !!document.getElementById("view") && shown(document.getElementById("view")!),
       noteShown: !!document.getElementById("note") && shown(document.getElementById("note")!),
@@ -175,10 +180,11 @@ describe("the page, by keyboard only", () => {
     expect(p.title).toBe(copy.title);
     expect(p.still.shown).toBe(true);
     expect(p.still.name).toBe(copy.page.pictureName);
-    // Until the game draws the first view the picture is a stand-in, and says so.
+    // B2821 (1): Lobby shows the built game frame <img>, never the old stand-in SVG men.
     expect(p.picture).toBe("still");
-    expect(p.still.standIn).toBe("page.first-view");
-    expect(p.standInNote).toBe(copy.page.standInNote);
+    expect(p.still.imgSrc).toBe(LOBBY_STILL_FILE);
+    expect(p.still.svgCount).toBe(0);
+    expect(p.standInNote).toBeNull();
     expect(p.viewShown).toBe(false);
     expect(p.controls.map((c) => c.id)).toEqual(["sit", "how-open", "credits-open"]);
     expect(p.controls.map((c) => c.name)).toEqual([copy.page.sitDownName, copy.page.howToPlay, copy.page.credits]);
@@ -294,7 +300,7 @@ describe("the page, by keyboard only", () => {
     expect(p.viewShown).toBe(true);
     expect(p.still.shown).toBe(false);
     expect(p.standInNote).toBe(null);
-    expect(p.still.standIn).toBe(null);
+    expect(p.still.svgCount).toBe(0);
     for (const c of p.controls) expect(c.box!.y0).toBeGreaterThanOrEqual(p.stage!.y1);
     await page.context().browser()!.close();
   }, 120000);
@@ -452,11 +458,23 @@ describe("the frame-time readout and the probe", () => {
     expect(probeText({ ...facts, summary: null })).toContain(copy.probe.noFrames);
   });
 
-  it("the stand-in still has no pure black or pure white in it and is the same text every time", () => {
-    const svg = stillSvg();
-    expect(svg).toBe(stillSvg());
-    expect(svg).toContain(`viewBox="0 0 ${config.formats.preview.width} ${config.formats.preview.height}"`);
-    for (const colour of svg.match(/#[0-9a-fA-F]{3,8}\b/g) ?? []) expect(["#000", "#000000", "#fff", "#ffffff"]).not.toContain(colour.toLowerCase());
+  it("B2821 (1): lobby still commit check fails when the still's commit differs from the page's", () => {
+    const same = checkLobbyStillCommit("e188c066f1e78e5c983b2e9f7b2afa5820ce1ea9", {
+      commit: "e188c066f1e78e5c983b2e9f7b2afa5820ce1ea9",
+      file: "lobby-still.png",
+      sha256: "abc",
+    });
+    expect(same.ok).toBe(true);
+    const shortMatch = checkLobbyStillCommit("e188c066f1e78e5c983b2e9f7b2afa5820ce1ea9", { commit: "e188c066f" });
+    expect(shortMatch.ok).toBe(true);
+    const diff = checkLobbyStillCommit("e188c066f1e78e5c983b2e9f7b2afa5820ce1ea9", {
+      commit: "0000000000000000000000000000000000000000",
+      file: "lobby-still.png",
+      sha256: "abc",
+    });
+    expect(diff.ok).toBe(false);
+    expect(checkLobbyStillCommit("e188c066f", null).ok).toBe(false);
+    expect(checkLobbyStillCommit("e188c066f", {}).ok).toBe(false);
   });
 
   it("B2353 (2): on a live night, frozen tick 0 draws once before Sit down and again only on resize; stats and probe draw as before", async () => {
@@ -542,4 +560,119 @@ describe("the frame-time readout and the probe", () => {
       await browser.close();
     }
   }, 60000);
+
+  it("B2633 (2) Road 2: WebGL context lost before the first loop tick holds and enables Sit down on restore, or ends busy with a note if the hold timer expires", async () => {
+    const waitReady = async (page: BrowserPage) => {
+      await page.waitForFunction(
+        () => Boolean((window as unknown as { vrPoker?: { ready?: unknown } }).vrPoker?.ready),
+        undefined,
+        { polling: 50, timeout: 60_000 },
+      );
+      await page.evaluate(() => (window as unknown as { vrPoker: { ready: Promise<unknown> } }).vrPoker.ready);
+    };
+    const loseOrRestore = (page: BrowserPage, kind: "lose" | "restore") =>
+      page.evaluate(async (how) => {
+        const canvas = document.getElementById("view") as HTMLCanvasElement;
+        const gl = canvas.getContext("webgl2") as WebGL2RenderingContext;
+        const keep = window as unknown as { __lose?: WEBGL_lose_context | null };
+        const ext = (keep.__lose ??= gl.getExtension("WEBGL_lose_context"))!;
+        const done = new Promise<void>((r) => canvas.addEventListener(how === "lose" ? "webglcontextlost" : "webglcontextrestored", () => r(), { once: true }));
+        if (how === "lose") ext.loseContext();
+        else ext.restoreContext();
+        await done;
+        return gl.isContextLost();
+      }, kind);
+
+    // 2a. Lost before first loop tick, then restored: holds while lost, draws frame 0 on restore, enables Sit down.
+    const restored = await openPage({ main: null, query: "?seed=1987" });
+    try {
+      await waitReady(restored.page);
+      expect(await loseOrRestore(restored.page, "lose")).toBe(true);
+      await restored.page.evaluate(() => (window as unknown as { pump(n: number, ms: number): void }).pump(2, 16));
+      const whileLost = await restored.page.evaluate(() => ({
+        picture: document.body.dataset.picture,
+        lost: (window as unknown as { vrPoker: { contextHold: { state(): { lost: boolean } } } }).vrPoker.contextHold.state().lost,
+        disabled: (document.querySelector("#sit") as HTMLButtonElement | null)?.disabled,
+      }));
+      expect(whileLost).toEqual({ picture: "still", lost: true, disabled: true });
+
+      expect(await loseOrRestore(restored.page, "restore")).toBe(false);
+      await restored.page.evaluate(() => (window as unknown as { pump(n: number, ms: number): void }).pump(1, 16));
+      await restored.page.waitForFunction(
+        () => {
+          const btn = document.querySelector("#sit") as HTMLButtonElement | null;
+          return !!btn && !btn.disabled && btn.getAttribute("aria-busy") === "false" && document.body.dataset.picture === "game";
+        },
+        undefined,
+        { polling: 50, timeout: 35_000 },
+      );
+    } finally {
+      await restored.page.context().browser()!.close();
+    }
+
+    // 2b. Lost before first loop tick and hold timer expires without restore: never stays busy with no word.
+    const unrecovered = await openPage({ main: null, query: "?seed=1987" });
+    try {
+      await waitReady(unrecovered.page);
+      expect(await loseOrRestore(unrecovered.page, "lose")).toBe(true);
+      await unrecovered.page.evaluate(() => (window as unknown as { pump(n: number, ms: number): void }).pump(1, 16));
+      await unrecovered.page.evaluate(() => (window as unknown as { vrPoker: { contextHold: { fire(): void } } }).vrPoker.contextHold.fire());
+      const afterExpire = await unrecovered.page.evaluate(() => {
+        const sit = document.querySelector("#sit") as HTMLButtonElement | null;
+        const controls = document.querySelector("#controls") as HTMLElement | null;
+        const say = document.querySelector("#say")?.textContent ?? "";
+        const note = document.querySelector("#note")?.textContent ?? "";
+        return { page: document.body.dataset.page, ariaBusy: sit?.getAttribute("aria-busy"), controlsHidden: controls?.hidden, say, note };
+      });
+      expect(afterExpire.page).toBe("failedStart");
+      expect(afterExpire.ariaBusy).toBe("false");
+      expect(afterExpire.controlsHidden).toBe(true);
+      expect(afterExpire.say).toBe(copy.page.failedStart);
+      expect(afterExpire.note).toBe(copy.page.failedStart);
+    } finally {
+      await unrecovered.page.context().browser()!.close();
+    }
+  }, 120000);
+
+  it("B2633 (2) Road 3: an uncaught throw at the first draw is caught, notes the failure under the picture, ends busy, and still logs to console", async () => {
+    const throwOnFirstDraw = () => {
+      const proto = WebGL2RenderingContext.prototype;
+      let tripped = false;
+      for (const fn of ["drawElements", "drawArrays"] as const) {
+        const orig = proto[fn] as (...args: unknown[]) => unknown;
+        proto[fn] = function (this: WebGL2RenderingContext, ...args: unknown[]) {
+          if (!tripped) {
+            tripped = true;
+            throw new Error("simulated first-draw fault");
+          }
+          return orig.apply(this, args);
+        };
+      }
+    };
+    const opened = await openPage({ main: null, query: "?seed=1987", init: [throwOnFirstDraw] });
+    try {
+      await opened.page.waitForFunction(
+        () => Boolean((window as unknown as { vrPoker?: { ready?: unknown } }).vrPoker?.ready),
+        undefined,
+        { polling: 50, timeout: 60_000 },
+      );
+      await opened.page.evaluate(() => (window as unknown as { vrPoker: { ready: Promise<unknown> } }).vrPoker.ready);
+      await opened.page.evaluate(() => (window as unknown as { pump(n: number, ms: number): void }).pump(1, 16));
+      const after = await opened.page.evaluate(() => {
+        const sit = document.querySelector("#sit") as HTMLButtonElement | null;
+        const controls = document.querySelector("#controls") as HTMLElement | null;
+        const say = document.querySelector("#say")?.textContent ?? "";
+        const note = document.querySelector("#note")?.textContent ?? "";
+        return { page: document.body.dataset.page, ariaBusy: sit?.getAttribute("aria-busy"), controlsHidden: controls?.hidden, say, note };
+      });
+      expect(opened.consoleLines.some((l) => l.includes("simulated first-draw fault"))).toBe(true);
+      expect(after.page).toBe("failedStart");
+      expect(after.ariaBusy).toBe("false");
+      expect(after.controlsHidden).toBe(true);
+      expect(after.say).toBe(copy.page.failedStart);
+      expect(after.note).toBe(copy.page.failedStart);
+    } finally {
+      await opened.page.context().browser()!.close();
+    }
+  }, 120000);
 });

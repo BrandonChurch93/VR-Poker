@@ -5,15 +5,16 @@
 // Everything is set from the world alone on each draw: nothing of the state lives here.
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { loadGlb } from "../../core/prefetch";
 import type { Ctx, FrameInfo, Pose, Stage, Thing, World } from "../../core/world";
 import { CRATE, LINE, REACH_LINE, ROOM, SEATS, SEAT_HEIGHT_M, SEAT_NAMES, SIDE_TABLE, TABLE, VIEW_FROM_ABOVE, VIEW_FROM_SEAT } from "./layout";
 import { KINDS, hasKind, kindOf, qTurn } from "./kinds";
 import { fanCardPose, fanUpOf, fanWayPose, fanWayShare, rideWayPose, rowCardPose, salFanHoldAt, salFanUp, showTurnOf, spotOf, wayFromOf, wayShareOf } from "./cards";
 import { drawnOnMove } from "./onmove";
-import { holdsLiquid, liquidOf, salHoldsGlassAt, salSipGlassPose, salSipGlassRow, tiltOf } from "./glass";
+import { drawsLiquid, liquidOf, salHoldsGlassAt, salSipGlassPose, salSipGlassRow, tiltOf } from "./glass";
 import { setDrawer } from "./index";
 import { builtState } from "../sal/built";
-import { heldBy, type GlassRow, type HeldBody, type HeldNow } from "../men/holds";
+import { heldBy, mayCarryGlass, sipHomeTicks, type GlassRow, type HeldBody, type HeldNow } from "../men/holds";
 import { levelLiquidOf, levelLiquidRoom } from "./level";
 import { FAR, makeOneCaster } from "./farcast";
 import { rankingCardTexture } from "../../ui/words3d";
@@ -1014,8 +1015,8 @@ const loadTableGlbs = async (tier: Stage["tier"]): Promise<LoadedTableAssets | n
   const loader = new GLTFLoader();
   try {
     const [tableGltf, propsGltf] = await Promise.all([
-      loader.loadAsync(`${base}models/table/table.${set}.glb`),
-      loader.loadAsync(`${base}models/table/table_props.${set}.glb`),
+      loadGlb(`${base}models/table/table.${set}.glb`, loader),
+      loadGlb(`${base}models/table/table_props.${set}.glb`, loader),
     ]);
     tableGltf.scene.traverse((obj) => {
       if (obj instanceof THREE.Mesh) {
@@ -1903,15 +1904,19 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     // plays a sip between its steps `grab` and `back`, his glass is carried from its rest by the turn and the move,
     // since the step `grab`, of the hold of the hand that lifts it; each man's steps and hand are in his
     // built/glass.json (Sal's own; src/scenes/men/holds.ts). What the man plays decides (B708, 3), and he is asked
-    // while the game has him sip and through the action that was started over a sip (`cut` and `cutOf` of his
-    // state): so a man whose sip the game has cut can carry the glass home in his hand, and it is let go at its
-    // place, at the first tick he plays no step between `grab` and `back`. At every other tick he is not posed
-    // for this.
+    // while the game has him sip and, after a sip of his was ended, for as long as he can take to carry the glass
+    // home, whatever has started since (`mayCarryGlass` and `sipHomeTicks` of src/scenes/men/holds.ts, which read
+    // his `befores` back to the sip): so a man whose sip was cut can carry the glass home in his hand, and it is
+    // let go at its place, at the first tick he plays no step between `grab` and `back`. At every other tick he
+    // is not posed for this. Before (the lead's B2559; found by the holds' builder) he was asked only while the
+    // action was the sip or its `cutOf` was: a sip cut to rest and the rest begun over by another action has no
+    // `cutOf` of sip, and the glass was drawn at its place while the hand walked the sip's last steps empty
+    // (tests/table.carryglass.test.ts holds it).
     const carryGlass = (name: "Sal" | "Vince" | "Donnie", man: HeldBody | null, hand: "L" | "R", rowOf: (now: HeldNow, clipSteps?: number) => GlassRow | null): void => {
       const glass = list.find((t) => t && t.id === `glass.${name}`);
       const state = world.men?.[name];
       if (!man || !glass || !state || !frame || !Number.isFinite(frame.tick)) return;
-      if (state.action !== "sip" && !(state.cut === true && state.cutOf?.action === "sip") && state.homing?.action !== "sip") return;
+      if (!mayCarryGlass(state, frame.tick, sipHomeTicks(name))) return;
       if (glass.where !== "table" || glass.data.on !== "felt" || tiltOf(glass) >= 0.25) return;
       const now = nowOf(man);
       const row = rowOf(now, man.clips.get(now.name)?.steps);
@@ -2016,7 +2021,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
           }
         }
       }
-      if (!holdsLiquid(t)) continue;
+      if (!drawsLiquid(t)) continue;
       const kind = kindOf(t.kind);
       // With the models: the whiskey is fitted to its vessel (WHISKEY_FIT). Without them the plain column of before.
       const fit = glb ? whiskeyFitOf(t.kind) : null;

@@ -1,0 +1,349 @@
+{
+ "what": "The words of E2.05 and B3.05 placed by hand from the wave, at no credits (the lead's B2104 (2), Dec 6, 2026). A record: NOTHING HERE IS IN THE GAME'S LIST. Both rows are held out of public/audio/manifest.json (B544 (5)); the page plays them with a plate and no sound. Nobody in the build can hear: every number is MEASURED on the file; what a tool wrote is STATED.",
+ "written": "Dec 6, 2026, 9:51 PM MT",
+ "rows": {
+  "E2.05": {
+   "man": "Sal",
+   "words": "After the draw it's two stacks a bet. That's when it hurts.",
+   "file": "audio/voice/cuts/E2.05.wav",
+   "sha256": "b7c58d6edd16cebf1be2b8a5306ffe967953ed58d0f25ab36ce2f24ff101df93",
+   "seconds": 5.25,
+   "soundingRuns": [
+    [
+     0.03,
+     0.26
+    ],
+    [
+     0.29,
+     1.24
+    ],
+    [
+     1.26,
+     1.4
+    ],
+    [
+     1.49,
+     1.95
+    ],
+    [
+     1.98,
+     2.77
+    ],
+    [
+     2.79,
+     2.91
+    ],
+    [
+     3.08,
+     3.09
+    ],
+    [
+     3.11,
+     3.12
+    ],
+    [
+     3.18,
+     3.27
+    ],
+    [
+     3.43,
+     3.64
+    ],
+    [
+     3.69,
+     4.05
+    ],
+    [
+     4.07,
+     4.58
+    ],
+    [
+     4.6,
+     4.89
+    ],
+    [
+     4.91,
+     5.16
+    ]
+   ],
+   "sound": {
+    "from": 0.03,
+    "to": 5.16
+   },
+   "placedBy": "by hand from the wave: the anchors are the service's letter times as they came (the row's own wordTimes), each edge then read against the file's sounding runs (slices of 0.01 s within 40 dB of the file's peak)",
+   "proofs": {
+    "everyEdgeOnSound": true,
+    "edgesOffSound": [],
+    "longestSilenceInsideAWord": {
+     "w": "it's",
+     "s": 0.09
+    },
+    "toleranceSeconds": 0.1,
+    "lastWordEndLessSoundEnd": -0.07,
+    "firstWordStartLessSoundStart": 0.1,
+    "shortestSpan": {
+     "w": "the",
+     "s": 0.08
+    }
+   },
+   "theToolSaid": "the tool is not sure of \"a\" (score 0.099, at 2.385 to 2.405 s): its own score for the word is under 0.1",
+   "wordTimes": [
+    {
+     "w": "After",
+     "start": 0.13,
+     "end": 0.37,
+     "seconds": 0.24,
+     "startOnSound": true,
+     "endOnSound": true,
+     "longestSilenceInside": 0.03
+    },
+    {
+     "w": "the",
+     "start": 0.45,
+     "end": 0.53,
+     "seconds": 0.08,
+     "startOnSound": true,
+     "endOnSound": true,
+     "longestSilenceInside": 0
+    },
+    {
+     "w": "draw",
+     "start": 0.73,
+     "end": 0.93,
+     "seconds": 0.2,
+     "startOnSound": true,
+     "endOnSound": true,
+     "longestSilenceInside": 0
+    },
+    {
+     "w": "it's",
+     "start": 1.17,
+     "end": 1.49,
+     "seconds": 0.32,
+     "startOnSound": true,
+     "endOnSound": true,
+     "longestSilenceInside": 0.09
+    },
+    {
+     "w": "two",
+     "start": 1.61,
+     "end": 1.73,
+     "seconds": 0.12,
+     "startOnSound": true,
+     "endOnSound": true,
+     "longestSilenceInside": 0
+    },
+    {
+     "w": "stacks",
+     "start": 1.89,
+     "end": 2.29,
+     "seconds": 0.4,
+     "startOnSound": true,
+     "endOnSound": true,
+     "longestSilenceInside": 0.03
+    },
+    {
+     "w": "a",
+     "start": 2.37,
+     "end": 2.45,
+     "seconds": 0.08,
+     "startOnSound": true,
+     "endOnSound": true,
+     "longestSilenceInside": 0
+    },
+    {
+     "w": "bet.",
+     "start": 2.53,
+     "end": 2.85,
+     "seconds": 0.32,
+     "startOnSound": true,
+     "endOnSound": true,
+     "longestSilenceInside": 0.02
+    },
+    {
+     "w": "That's",
+     "start": 3.93,
+     "end": 4.21,
+     "seconds": 0.28,
+     "startOnSound": true,
+     "endOnSound": true,
+     "longestSilenceInside": 0.02
+    },
+    {
+     "w": "when",
+     "start": 4.29,
+     "end": 4.37,
+     "seconds": 0.08,
+     "startOnSound": true,
+     "endOnSound": true,
+     "longestSilenceInside": 0
+    },
+    {
+     "w": "it",
+     "start": 4.45,
+     "end": 4.53,
+     "seconds": 0.08,
+     "startOnSound": true,
+     "endOnSound": true,
+     "longestSilenceInside": 0
+    },
+    {
+     "w": "hurts.",
+     "start": 4.61,
+     "end": 5.09,
+     "seconds": 0.48,
+     "startOnSound": true,
+     "endOnSound": true,
+     "longestSilenceInside": 0.02
+    }
+   ],
+   "stands": "B1165 (3): the take is written \"stacks of bet\" by two hearings and the letter model where the script has \"stacks a bet\" (STATED by tools; nobody has heard it). The word \"a\" is placed where the service put it, 2.37 to 2.45 s. Whether the row goes into the game's list is the lead's to say."
+  },
+  "B3.05": {
+   "man": "Sal",
+   "words": "Ohh, that one stung. I felt it from here.",
+   "file": "audio/voice/cuts/B3.05.wav",
+   "sha256": "720563f2731b5845cc6bbd7625913c1881e6754e8e409ef868142a2762ef796e",
+   "seconds": 5.45,
+   "soundingRuns": [
+    [
+     0.03,
+     0.64
+    ],
+    [
+     0.66,
+     1.24
+    ],
+    [
+     1.48,
+     3.03
+    ],
+    [
+     3.15,
+     3.68
+    ],
+    [
+     3.76,
+     3.77
+    ],
+    [
+     3.78,
+     3.95
+    ],
+    [
+     4.07,
+     4.45
+    ],
+    [
+     4.47,
+     5.33
+    ]
+   ],
+   "sound": {
+    "from": 0.03,
+    "to": 5.33
+   },
+   "placedBy": "by hand from the wave: the anchors are the service's letter times as they came (the row's own wordTimes), each edge then read against the file's sounding runs (slices of 0.01 s within 40 dB of the file's peak)",
+   "proofs": {
+    "everyEdgeOnSound": true,
+    "edgesOffSound": [],
+    "longestSilenceInsideAWord": {
+     "w": "stung.",
+     "s": 0.12
+    },
+    "toleranceSeconds": 0.1,
+    "lastWordEndLessSoundEnd": 0,
+    "firstWordStartLessSoundStart": 1.5,
+    "shortestSpan": {
+     "w": "I",
+     "s": 0.08
+    }
+   },
+   "theToolSaid": "the tool's \"stung.\" (2.945 to 3.466 s) holds a measured silence of 0.12 s, longer than the tolerance: one word is not said across a silence",
+   "wordTimes": [
+    {
+     "w": "Ohh,",
+     "start": 1.53,
+     "end": 2.09,
+     "seconds": 0.56,
+     "startOnSound": true,
+     "endOnSound": true,
+     "longestSilenceInside": 0
+    },
+    {
+     "w": "that",
+     "start": 2.33,
+     "end": 2.49,
+     "seconds": 0.16,
+     "startOnSound": true,
+     "endOnSound": true,
+     "longestSilenceInside": 0
+    },
+    {
+     "w": "one",
+     "start": 2.57,
+     "end": 2.73,
+     "seconds": 0.16,
+     "startOnSound": true,
+     "endOnSound": true,
+     "longestSilenceInside": 0
+    },
+    {
+     "w": "stung.",
+     "start": 2.97,
+     "end": 3.61,
+     "seconds": 0.64,
+     "startOnSound": true,
+     "endOnSound": true,
+     "longestSilenceInside": 0.12
+    },
+    {
+     "w": "I",
+     "start": 4.09,
+     "end": 4.17,
+     "seconds": 0.08,
+     "startOnSound": true,
+     "endOnSound": true,
+     "longestSilenceInside": 0
+    },
+    {
+     "w": "felt",
+     "start": 4.25,
+     "end": 4.41,
+     "seconds": 0.16,
+     "startOnSound": true,
+     "endOnSound": true,
+     "longestSilenceInside": 0
+    },
+    {
+     "w": "it",
+     "start": 4.49,
+     "end": 4.57,
+     "seconds": 0.08,
+     "startOnSound": true,
+     "endOnSound": true,
+     "longestSilenceInside": 0
+    },
+    {
+     "w": "from",
+     "start": 4.69,
+     "end": 4.81,
+     "seconds": 0.12,
+     "startOnSound": true,
+     "endOnSound": true,
+     "longestSilenceInside": 0
+    },
+    {
+     "w": "here.",
+     "start": 4.89,
+     "end": 5.33,
+     "seconds": 0.44,
+     "startOnSound": true,
+     "endOnSound": true,
+     "longestSilenceInside": 0
+    }
+   ],
+   "stands": "B1200/B1214: \"stung.\" holds a silence of 0.12 s (3.03 to 3.15 s) between its hiss and its burst, over the 0.1 s tolerance; no placement on the wave can pass that check without cutting the hiss off the word. The sound before the first word, 0.03 to 1.24 s, is on the lead's list of wordless starts (B1200). Whether the row goes into the game's list is the lead's to say."
+  }
+ }
+}

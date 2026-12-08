@@ -35,6 +35,10 @@ export const STATE = {
   // The lead's ruling B1368 (2), Dec 6, 2026, 1:15 AM MT: a named line that both hearings wrote with another word
   // in a word's place has its words placed by the forced aligner given the words the hearings wrote (see HEARD_WORDS).
   heardWords: "placed by the forced aligner on the words the hearings wrote, put on the row's words by their place",
+  // The lead's ruling B2143 (2), Dec 6, 2026, 10:39 PM MT: a row he named whose words the tool placed, every one
+  // inside the file's sound, but with a fault of its own measure (a score under the floor, a silence inside a
+  // word) ships the tool's times as they stand, listen-first with that fault as the reason (see RULED_PLACED).
+  ruled: "placed by a ruling: the forced aligner's times as they stand, listen-first",
 };
 export const BY = { service: "the service's letter times as they came", tool: "the forced aligner", none: "nothing to time", heard: "the word times of a speech-to-text hearing of the file", envelope: "the file's own envelope", heardWords: "the forced aligner, given the words the hearings wrote" };
 
@@ -48,8 +52,12 @@ export const WORDLESS_START = {
   // (0.03 to 1.24 s), so the caption starts at the first word and the mouth follows the wordless rule". Its start is
   // not a hearing's syllables (both hearings put the row's own "Ohh," there, STATED): it is the MEASURED sound
   // before the first word, and `span` is the span the lead named. What the sound is stays UNKNOWN until heard.
-  rows: [{ id: "C4.05", by: "B827" }, { id: "D2.41", by: "B854" }, { id: "C6.04", by: "B1082" }, { id: "B3.05", by: "B1200", span: { start: 0.03, end: 1.24 } }],
-  rules: { "C6.04": "the lead's mail B1082 (1), Dec 5, 2026", "B3.05": "the lead's mail B1200 (b), Dec 5, 2026" },
+  // E5.08 (B2180 (2), Dec 6, 2026, 11:22 PM MT): "add its wordless start, MEASURED (the file's first sound to the
+  // first word at 1.263 s), row first, as B3.05 carries its own." Its file sounds without a break from 0.03 s past
+  // its first word (one sounding run, 0.03 to 1.56 s, MEASURED), so no silence ends the span: `toFirstWord` ends
+  // it at the first word's start, as he names it. What the sound is stays UNKNOWN until heard.
+  rows: [{ id: "C4.05", by: "B827" }, { id: "D2.41", by: "B854" }, { id: "C6.04", by: "B1082" }, { id: "B3.05", by: "B1200", span: { start: 0.03, end: 1.24 } }, { id: "E5.08", by: "B2180", span: { start: 0.03, end: 1.263 }, toFirstWord: true }],
+  rules: { "C6.04": "the lead's mail B1082 (1), Dec 5, 2026", "B3.05": "the lead's mail B1200 (b), Dec 5, 2026", "E5.08": "the lead's ruling B2180 (2), Dec 6, 2026" },
 };
 
 /**
@@ -74,8 +82,10 @@ export const measuredWordlessStart = (id, sound, wordTimes, asked) => {
   const row = WORDLESS_START.rows.find((r) => r.id === id && r.span);
   if (!row || !asked.has(id) || !(wordTimes ?? []).length) return null;
   const before = (sound.runs ?? []).filter(([, b]) => b <= wordTimes[0].start + EPS);
-  if (!before.length) return null;
-  const span = { start: r3(sound.from), end: r3(before[before.length - 1][1]) };
+  // `toFirstWord` (E5.08, B2180 (2)): the file sounds on into the first word, so the span ends at the word's start.
+  if (!row.toFirstWord && !before.length) return null;
+  if (row.toFirstWord && !(sound.from < wordTimes[0].start)) return null;
+  const span = { start: r3(sound.from), end: row.toFirstWord ? r3(wordTimes[0].start) : r3(before[before.length - 1][1]) };
   if (Math.abs(span.start - row.span.start) > 0.005 || Math.abs(span.end - row.span.end) > 0.005) return null;
   return { ...span, measured: true, rule: wordlessRuleOf(id) };
 };
@@ -90,14 +100,20 @@ export const SECOND_WAY = {
   moreWordsThan: 3,
   rule: "the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT",
   named: {
-    rows: ["A3.16", "A9.11", "A9.20", "A13.06", "B6.04", "C11.06", "D1.13", "D1.17", "D1.157"],
+    // C11.13 (the lead's mail B2655 (2), Dec 7, 2026, 11:02 AM MT): "both hearings wrote the row's words, so the
+    // sound says the row; only the last word's place is missing ... No credits for it. By my word it takes road (b):
+    // a named row, placed at no credits, and by my word it goes on the listen-first list."
+    rows: ["A3.16", "A9.11", "A9.20", "A13.06", "B6.04", "C11.06", "D1.13", "D1.17", "D1.157", "C11.13"],
     rule: "the lead's ruling B1301 (2), Dec 5, 2026, 9:49 PM MT",
-    rules: { "D1.13": "the lead's ruling B1315 (5), Dec 5, 2026, 10:18 PM MT", "A3.16": "the lead's ruling B1368 (1), Dec 6, 2026, 1:15 AM MT", "D1.157": "the lead's ruling B1368 (3), Dec 6, 2026, 1:15 AM MT" },
+    rules: { "D1.13": "the lead's ruling B1315 (5), Dec 5, 2026, 10:18 PM MT", "A3.16": "the lead's ruling B1368 (1), Dec 6, 2026, 1:15 AM MT", "D1.157": "the lead's ruling B1368 (3), Dec 6, 2026, 1:15 AM MT", "C11.13": "the lead's mail B2655 (2), Dec 7, 2026, 11:02 AM MT" },
     // The lead's ruling B1368 (1) and (3): for the rows he named there, and for no other, a hearing's word that
     // holds a measured silence longer than the tolerance starts at that silence's end (see afterSilence). It is a
     // list because the same step on every row would place B3.05, whose "stung." holds a silence INSIDE the word
     // (a hiss before it, the lead's rulings B1200 and B1214: the row stays held). Only the lead adds to it.
-    afterSilence: { rows: ["A3.16", "D1.157"], rule: "the lead's ruling B1368 (1), Dec 6, 2026, 1:15 AM MT: a hearing's word that holds a measured silence longer than the tolerance starts at that silence's end" },
+    // C11.13: the lead named it to be placed at no credits (B2655 (2)); the hearing's first word holds a measured
+    // silence of 0.16 s (the file sounds before the word), so the step of B1368 (1) is what places it. That it is
+    // this step and not the aligner's times as they stand is the sound owner's choice, told to the lead with both.
+    afterSilence: { rows: ["A3.16", "D1.157", "C11.13"], rule: "the lead's ruling B1368 (1), Dec 6, 2026, 1:15 AM MT: a hearing's word that holds a measured silence longer than the tolerance starts at that silence's end", rules: { "C11.13": "the lead's mail B2655 (2), Dec 7, 2026, 11:02 AM MT (a named row, placed at no credits), by the step of his ruling B1368 (1): a hearing's word that holds a measured silence longer than the tolerance starts at that silence's end" } },
     // What stays UNKNOWN of a named row, in the lead's own words, written into the row's record.
     unknown: { "A3.16": "the lead's ruling B1368 (1): where the last word starts stays UNKNOWN between the tools (1.14 s by the hearing, 1.23 s by the service; the aligner's 1.489 s has a score of 0 and is not used). One hearing and not two is taken for this row, since the service's start of the middle word lies on the same side of the silence" },
   },
@@ -111,6 +127,8 @@ export const namedRuleOf = (id) => SECOND_WAY.named.rules[id] ?? SECOND_WAY.name
 
 /** Is this row one whose hearing's word may start after a silence it holds (B1368 (1), (3))? Pure. */
 export const startsAfterSilence = (id) => SECOND_WAY.named.afterSilence.rows.includes(id);
+/** The rule written beside a row whose word was moved to its silence's end: the mail that named the row for it. Pure. */
+export const afterSilenceRuleOf = (id) => SECOND_WAY.named.afterSilence.rules?.[id] ?? SECOND_WAY.named.afterSilence.rule;
 
 /** What the lead ruled stays UNKNOWN of a named row, or null. Pure. */
 export const unknownOf = (id) => SECOND_WAY.named.unknown[id] ?? null;
@@ -133,6 +151,65 @@ export const HEARD_WORDS = {
 
 /** Is this row one the lead named for the words the hearings wrote (B1368 (2))? Pure. */
 export const namedForHeardWords = (id) => HEARD_WORDS.rows.includes(id);
+
+/**
+ * The lead's ruling B2143 (2), Dec 6, 2026, 10:39 PM MT: seven rows that played with a plate and no sound are
+ * placed in the game's list at no credits, as listen-first rows flagged for Brandon's ear, each with what the
+ * tools wrote beside it. "Their timing files are written from the aligner's times as they stand and marked
+ * listen-first with the reason, so the mouth moves with the sound." ONLY THE LEAD ADDS A ROW (B1082 (2)). For a
+ * row on the list the forced aligner's own answer is used although its own measure names a fault in it (a word's
+ * score under `toolScoreMin`, a silence inside a word longer than the tolerance), as long as it placed every word
+ * and every word lies inside the file's sound; the fault is written beside the times (`timing.ruled.fault`). The
+ * floor of B544 (5) is not moved for any other row. Nobody in the build has heard any of them: how each sounds
+ * and whether it says its words is UNKNOWN until Brandon has heard it at Review stop 2.
+ */
+export const RULED_PLACED = {
+  rows: ["B3.05", "E2.05", "A6.53", "E5.08", "G3.12", "G4.24", "A6.60"],
+  rule: "the lead's ruling B2143 (2), Dec 6, 2026, 10:39 PM MT: placed in the game's list at no credits, listen-first, the timing written from the aligner's times as they stand",
+};
+/** Is this row one the lead placed by his ruling B2143 (2)? Pure. */
+export const placedByRuling = (id) => RULED_PLACED.rows.includes(id);
+/**
+ * The rows of that ruling that had no cut under audio/voice/cuts/: both takes of each missed a check of its words, so
+ * the ledger's road ships neither. The ruling names the take: "A6.53 (take 2, the one without the doubled word)",
+ * "G4.24 (the better of its two takes by the tools)". `pipeline/sound/ruledtake.mjs --row <id>` copies that take's
+ * cut in with a `ruledTake` field, and `ship` lets a cut so marked through; the ledger's verdict of the take is
+ * not rewritten and nothing is charged. G4.24's measure is the sound owner's choice, named as such: the forced
+ * aligner's least score of a word, then its mean (MEASURED Dec 6, 2026: the remake 0.643 and 0.901, the first
+ * take 0.562 and 0.875; both hearings wrote both takes alike, "What did I do? I didn't do anything!").
+ */
+export const RULED_TAKES = {
+  rule: RULED_PLACED.rule,
+  rows: {
+    "A6.53": { take: "A6.53.take1.remake", why: "take 2, the one without the doubled word (the hearings wrote take 1 \"Race. Sorry. Sorry, kid.\")" },
+    "G4.24": { take: "G4.24.take1.remake", why: "the better of its two takes by the tools, by the sound owner's choice of measure: the forced aligner's least score of a word is 0.643 in it and 0.562 in the first take, the mean of its eight scores 0.901 and 0.875; both hearings wrote both takes alike" },
+  },
+};
+/**
+ * The lead's ruling B2143 (4), Dec 6, 2026, 10:39 PM MT, on the first takes bought by his (3): "A first take that
+ * misses on its words ships listen-first (addendum 009 section 5) and gets no second take now." No list of rows:
+ * the ruling names a kind of take. `pipeline/sound/ruledtake.mjs --row <id>` copies the cut of such a take in with
+ * a `ruledTake` field after reading in the ledger that the call was made on B2143 (3), that it is the unit's one
+ * take, and that every check it missed is one of `wordsChecks` (the checks of the words a tool heard; a take that
+ * missed any other check ships nothing and is named to the lead). The row's word times come by the roads that
+ * stand for every row of the lines without a voice (no word time is ruled here); a row no road places is held out
+ * as B544 (5) says and is named to the lead. Nobody in the build has heard any of them: which words are said is
+ * UNKNOWN until Brandon has heard the row at Review stop 2.
+ */
+export const FIRST_TAKES = {
+  rule: "the lead's ruling B2143 (4), Dec 6, 2026, 10:39 PM MT: a first take that misses on its words ships listen-first (addendum 009 section 5) and gets no second take now",
+  ledgerReason: "B2143 (3)",
+  wordsChecks: ["the words heard in each cut file are the row's own words", "a line voiced alone is not heard with the same other word by both hearings", "a one-word line is said once in its take"],
+};
+/** Did the take miss on its words and on nothing else? `missed` is the ledger's own phrase ("a + b" for two checks). Pure. */
+export const missedOnWords = (missed) => {
+  const each = String(missed ?? "").split(" + ").map((x) => x.trim()).filter(Boolean);
+  return each.length > 0 && each.every((x) => FIRST_TAKES.wordsChecks.some((c) => x.startsWith(c)));
+};
+/** May this cut ship as a first take of the lead's order that missed on its words (B2143 (4))? Only one the ruled road wrote, of a take 1. Pure. */
+export const shipsByFirstTake = (cut) => Boolean(cut && cut.ruledTake?.rule === FIRST_TAKES.rule && cut.take === cut.ruledTake.take && /\.take1$/.test(cut.take ?? "") && missedOnWords(cut.ruledTake.missed));
+/** May this cut ship though the ledger's verdict of its take is not "passed"? Only a ruled row's named take, marked by the ruled road, or a first take of B2143 (4). Pure. */
+export const shipsByRuledTake = (cut) => Boolean(cut && placedByRuling(cut.id) && RULED_TAKES.rows[cut.id] && cut.take === RULED_TAKES.rows[cut.id].take && cut.ruledTake?.rule === RULED_TAKES.rule) || shipsByFirstTake(cut);
 /** Does this row's first word start at the file's first sounding slice by the lead's ruling (B1368 (2))? Pure. */
 export const firstWordFromSound = (id) => HEARD_WORDS.firstWordFromSound.rows.includes(id);
 
@@ -637,6 +714,16 @@ export const timeRow = (row, aligned, sound, n = TIMING, second = null) => {
         const rule = second.envelopeRule ?? ENVELOPE.rule;
         return { passed: true, state: STATE.envelope, by: BY.envelope, why: `${fault}; its one word was placed on the file's own sound, ${r3(sound.from)} to ${r3(sound.to)} s, at no cost (${rule})`, characters, wordTimes: words3(wordTimes), came: { ...against, inside: out.length === 0, outside: out.map((w) => w.w) }, moved: { start: against.worstStart, end: against.worstEnd }, toolFault: fault, envelope: { rule, from: r3(sound.from), to: r3(sound.to), silenceDbUnderPeak: n.silenceDbUnderPeak, sliceSeconds: n.sliceSeconds, longestSilenceInside: silenceInside(sound, sound.from, sound.to) } };
       }
+    }
+    // The lead's ruling B2143 (2): a row he named ships the forced aligner's times as they stand, listen-first,
+    // when the tool placed every word and every word lies inside the file's sound; the tool's own fault (its
+    // score for a word, a silence inside a word) is written beside the times and is the listen-first reason.
+    if (second?.ruled === true && !aligned.fault && (tool.words ?? []).length === cameWords.length && !outsideSound(tool.words, sound, n).length) {
+      const characters = charactersFromAligned(came, tool.words);
+      const wordTimes = wordsOfTiming(characters);
+      const against = compareWords(cameWords, tool.words, sound, n);
+      const rule = second.ruledRule ?? RULED_PLACED.rule;
+      return { passed: true, state: STATE.ruled, by: BY.tool, why: `${fault}; the row ships the tool's times as they stand all the same, listen-first, at no cost (${rule})`, characters, wordTimes: words3(wordTimes), came: { ...against, inside: out.length === 0, outside: out.map((w) => w.w) }, moved: { start: against.worstStart, end: against.worstEnd }, trimmed: fit.trimmed, toolFault: fault, ruled: { rule, fault, scores: tool.words.map((w) => w.score ?? null), listenFirst: true } };
     }
     // The manager's call M33: the row ships the service's times, not passed, but no word of it may end after the
     // file has stopped sounding. Such an end is moved to the edge of the sounding stretch; nothing else moves.

@@ -1090,10 +1090,15 @@ talk-moments test got a directed case for D1.m15, which is no longer drawn by ch
 
 ## `befores` (1242a7fe)
 
-`world.men[man].befores` is a list in `before`'s shape, newest first; `befores[0]` is `before`. It holds every
-start that began less than 9 puppet steps (`BEFORES_STEPS`; the stand-in's longest eased move at a cut,
-`CUT_MOVE_MOST_SECONDS`, 0.6 s) before `actionSince`, and the one before those. Written with `before`, on the
-same starts. The stand-in does not read it. CONTRACT.md section K. The test is in `tests/men.cuts.test.ts`
+`world.men[man].befores` is a list in `before`'s shape, newest first; `befores[0]` is `before`. It holds a
+start for as long as the start over it began before its own mix was whole: the list goes down from the newest
+until a start that had run 9 puppet steps or more (`BEFORES_STEPS`; the stand-in's longest eased move at a cut,
+`CUT_MOVE_MOST_SECONDS`, 0.6 s) when the next one began (the newest: by `actionSince`), which is kept, and
+there the chain ends; 16 starts at the most: the rule keeps the newest 16 starts, lets the oldest go, and no
+step throws (the lead's B2622 (1), Dec 7, 2026; `beforesAfterStart`
+in src/scenes/sal/puppet/system.ts, 3a8f244ad, Dec 7, 2026, the lead's B2470 and B2476; till then: every start
+that began less than 9 puppet steps before `actionSince`, and the one before those, always the head of this
+list; the readings below are that rule's). Written with `before`, on the same starts. The stand-in does not read it. CONTRACT.md section K. The test is in `tests/men.cuts.test.ts`
 (the list held against the test's own list of his starts, every start of three whole nights).
 MEASURED: seed 2: Sal 510 starts, 59 with more than one entry; Vince 250, 4; Donnie 474, 19. Seed 1987: Sal
 891, 118; Vince 434, 11; Donnie 831, 34. Seed 3: Sal 778, 95; Vince 401, 9; Donnie 704, 28. The longest list

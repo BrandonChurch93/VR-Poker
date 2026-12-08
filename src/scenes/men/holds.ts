@@ -295,6 +295,8 @@ export interface CarryState {
   cut?: boolean;
   cutOf?: { action: string } | null;
   befores?: readonly { action: string; since: number }[];
+  /** The puppet's word that he is homing out of a cut start (Sal's `homing`, src/scenes/sal/puppet/system.ts); absent for a man whose character has none. */
+  homing?: { action: string } | null;
 }
 
 /**
@@ -320,7 +322,10 @@ const SIP_HOME_TICKS: Readonly<Record<"Sal" | HeldMan, number>> = { Sal: homeTic
  * this only says when he is asked.
  */
 export const mayCarryGlass = (state: Readonly<CarryState>, tick: number, homeTicks: number): boolean => {
-  if (state.action === "sip") return true;
+  // While the puppet says he homes out of a sip he is asked, whatever `befores` still names (the lead's B2748,
+  // Dec 7, 2026: `befores` ends at a start that ran 9 puppet steps or more, so in the rest after a longer cutter
+  // the sip is gone from it). The puppet's own count bounds it, not `homeTicks`.
+  if (state.action === "sip" || state.homing?.action === "sip") return true;
   // The start that followed the one looked at: the action he is doing, then each start before it.
   let followedAt = state.actionSince;
   for (const before of state.befores ?? []) {

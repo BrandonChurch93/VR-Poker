@@ -78,6 +78,17 @@ export const SHOP_EVENT_BY_NAME: ReadonlyMap<string, ShopEvent> = new Map(
   SHOP_EVENTS.map((row) => [row.event, row]),
 );
 
+/**
+ * The talk's own names (src/talk/facts.ts, TABLE_KINDS) that a use of one of the eighteen things raises, each with
+ * the man it is about. They are no rows of script/shop_events.json: no temper is counted for them and their moment
+ * is the talk's own row (src/talk/triggers.ts), so `moment` is null on the record. The shop gives each to the game
+ * as it gives its own events (src/shop/system.ts, the giver): one event, one happening, one moment.
+ *   `peanut.in_glass`: a peanut lands in Sal's glass (row C6.m05).
+ */
+export const TABLE_NAMES_THE_SHOP_RAISES: ReadonlyMap<string, { readonly man: ManName }> = new Map([
+  ["peanut.in_glass", { man: "Sal" as ManName }],
+]);
+
 /** Every event name declared in script/shop_events.json (125 events). */
 export const ALL_SHOP_EVENT_NAMES: readonly string[] = SHOP_EVENTS.map((row) => row.event);
 

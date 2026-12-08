@@ -302,8 +302,10 @@
     "note": "Preview videos, status clips and judged clips are made at preview (tiers.note says at which tier a judged clip is drawn). A judged still is made at the size of the approved picture it sits beside, read from that picture's file; a still with no picture beside it is made at seatStill. seatStill and sheetStill record the sizes of the approved seat views and sheets. No final render is part of this plan: the final resolution is asked before the trailer's final render, in the trailer's plan."
   },
   "elevenlabs": {
-    "cap": 25000,
+    "cap": 26400,
     "capWords": "Brandon, Dec 1, 2026, about 4:58 PM MT: \"I may need to up the tokens to 25K to start off with. Update the plan with that that doesn't mean it should burn through all of them. It should just do all of the gameplay sounds that aren't talking and then generate some talking for me to review.\"",
+    "capWordsDec7": "Brandon, Dec 7, 2026, 10:21 AM MST: \"I also think you're OK to finish generating the rest of the audio.\"",
+    "capRule": "26,400 is the hard stop, by the lead's rulings B2638 and B2647 (Dec 7, 2026): 25,000 and the raise of 1,400. No call that would carry the meter past it.",
     "voiceModel": "eleven_v4",
     "voiceModelWords": "Brandon, Dec 1, 2026, about 4:49 PM MT: \"Make sure they're using V4 on the voice model\"",
     "soundModel": "eleven_text_to_sound_v3",
@@ -762,7 +764,8 @@
       ],
       "extras": {
         "Sal": [
-          "sal_cigarClench"
+          "sal_cigarClench",
+          "sal_laughUpperLip"
         ],
         "Vince": [
           "vince_toothpickBite"

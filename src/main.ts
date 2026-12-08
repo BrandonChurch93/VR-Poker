@@ -33,6 +33,9 @@ import { mouseTakesKey } from "./hands/sources/mouse";
 import { mountPage, noteFrame, showFailedStart, showGameFrame, showNoSound, showNoWebgl } from "./ui";
 import { waitForButtonLines } from "./ui/page/button-decode";
 import { faceViewerLoader, mountFace, readFaceAsk } from "./ui/faceview";
+import { prefetchGlbs } from "./core/prefetch";
+import { noteDecodeProgress } from "./core/packs";
+import { preloadBakedPictures } from "./world/baked";
 
 // The headset emulator, for tests only (tools/emulator/README.md): reached by a dynamic import, only when the
 // address says ?xr=emulator, so a visitor's page never fetches it; a build made with VITE_XR_EMULATOR=off has
@@ -126,6 +129,7 @@ let shown = false;
 
 /** Makes the stage and the frame interface. The sound's start has answered before this is called. */
 const makeStage = (): Api => {
+  const disableTrial = (window as unknown as { __vrPokerFirstFrameTrial?: boolean }).__vrPokerFirstFrameTrial === false;
   const api = createStage({
     canvas,
     mode,
@@ -143,10 +147,15 @@ const makeStage = (): Api => {
     captions: address.captions,
     diagnostic: address.view,
     continuousIdle: address.stats || mode === "probe",
+    ...(disableTrial ? { checkShaderErrors: true, compileAhead: false, syncLiveFrames: true } : {}),
     onHeadsetEnd: () => {
       sound.standUp();
       // The page is told (Page.onSessionEnd): it shows "Sit down" again.
       for (const told of sessionEnded) told();
+    },
+    onFirstDrawFailed: () => {
+      showFailedStart();
+      if (noteBox) noteBox.textContent = copy.page.failedStart;
     },
     onDrawn: (w, stampMs) => {
       world = w;
@@ -173,11 +182,18 @@ const makeStage = (): Api => {
         lines.push(SOUND_IS_SHIPPED ? sound.statsLine() : `${sound.statsLine()} [the game runs silent: the sound files are not on main yet, so none is asked for]`);
       }
       const text = lines.join("\n");
-      if (noteBox.textContent !== text) noteBox.textContent = text;
+      if (noteBox.textContent !== text) {
+        noteBox.textContent = text;
+        if (noteBox.hidden) console.info("[vr-poker]", text);
+      }
     },
   });
   (window as unknown as { vrPoker: Api }).vrPoker = api;
   if (mode !== "capture") {
+    // B2821 (2): Builder's text is off the player-facing page by default (sent to console and behind `),
+    // shown immediately only when ?stats=1 or ?mode=probe is requested.
+    let noteOpen = address.stats || mode === "probe";
+    noteBox.hidden = !noteOpen;
     noteBox.style.whiteSpace = "pre-line";
     // The note is words only and sits under the picture (index.html), never on it. It takes no pointer, so a
     // press that ends on it is never the note's own.
@@ -194,6 +210,12 @@ const makeStage = (): Api => {
       const held = new Set<string>();
       window.addEventListener("keydown", (e) => {
         if (e.metaKey || e.ctrlKey || e.altKey || !api.seated() || !world) return;
+        if (e.code === "Backquote" && !e.repeat && !focused()) {
+          e.preventDefault();
+          noteOpen = !noteOpen;
+          noteBox.hidden = !noteOpen;
+          return;
+        }
         if (mode === "live" && mouseTakesKey(world, e.code, focused())) {
           // A key of the mouse hands: the page's own doing of it (Tab moving the focus, Space scrolling) is stopped.
           e.preventDefault();
@@ -268,6 +290,12 @@ const start = async (): Promise<Api> => {
     throw new Error("no-webgl2");
   }
   probe.getExtension("WEBGL_lose_context")?.loseContext();
+  // B2599 (2): Start pre-baked pictures and the tier's 11 .glb fetches in parallel beside sound.prepare();
+  // buildGameScene() awaits them in the exact same deterministic system order.
+  if (isGamePreset(preset)) {
+    void preloadBakedPictures(tier);
+    prefetchGlbs(tier, import.meta.env.BASE_URL);
+  }
   if (!SOUND_IS_SHIPPED) {
     // The buyer's sound files are not on main yet (src/sound/tuning.ts): the site holds no list of sounds, and
     // the page asks for no file that is not there. The game runs silent; the stats line says so.
@@ -348,11 +376,29 @@ const page: Page = {
   ready: started,
   buttonReady:
     mode === "live" && SOUND_IS_SHIPPED
-      ? started.then(async (api) => {
-          await Promise.all([sound.buttonReady(), facesButtonReady()]);
-          const w = api.state() as World | null;
-          if (w) await waitForButtonLines(w, sound);
-        })
+      ? (() => {
+          const poll = setInterval(() => {
+            const l = sound.stats().loader;
+            if (!l || l.files <= 0) return;
+            if (l.buttonDone) {
+              noteDecodeProgress(1);
+              return;
+            }
+            const done = l.loaded;
+            const estButton = Math.max(1, Math.round((l.files - l.onShelf) * 0.56));
+            noteDecodeProgress(Math.min(0.98, done / estButton));
+          }, 100);
+          return started.then(async (api) => {
+            try {
+              await Promise.all([sound.buttonReady(), facesButtonReady()]);
+              const w = api.state() as World | null;
+              if (w) await waitForButtonLines(w, sound);
+              noteDecodeProgress(1);
+            } finally {
+              clearInterval(poll);
+            }
+          });
+        })()
       : undefined,
   // navigator.xr.isSessionSupported("immersive-vr") (src/core/headset.ts). Never run on a headset: proven in the emulator only.
   canHeadset: async () => {

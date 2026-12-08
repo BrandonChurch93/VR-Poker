@@ -1,0 +1,8 @@
+{
+ "what": "a sheet for readers, PNG, rows in an order drawn by lot; trial stills from a scratch tree, not proofs; the key is not in the repo",
+ "agent": "hands_unit_twentyfive",
+ "tree": "545c06e6a7cc9700fab82d2a5d83583d58ca0366 (next21 b8784816 + hands f471c3ad; holds the heads' 596cc0eb and the join 81685149); for a row either a URL flag read by a scratch patch of src/hands/clay-pose.ts or a trial colour sheet laid into the two film hand files, each taken off after its still (0 changes left)",
+ "still": "still_long.mjs's flags: --view eyes --tier film --preset hand.before-draw --seed 1987 --frame 30, 2720x1530",
+ "crops": "in each row the left sleeve (0.24-0.46 by 0.80-1.0 of the still) and the right sleeve (0.54-0.76 by 0.80-1.0), each at its own full size",
+ "sha256": "6f98e27ed8e84d6da31249afa44b73d11c6c37ad704e213d1107f23cb3d4dada"
+}

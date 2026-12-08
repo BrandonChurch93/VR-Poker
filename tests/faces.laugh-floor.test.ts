@@ -5,6 +5,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import { faceAt, readPerformance, valuesAt } from "../src/faces";
+import { SAL_SPEECH_JAW_SCALE } from "../src/faces/face";
 import { LAUGH_MIX_BY_MAN } from "../src/faces/live";
 import { worldWith } from "./faces.helpers";
 import { deformMesh, loadHeadPictureReader, measureBrowRidgeMeans } from "./faces.sheet-reader";
@@ -37,9 +38,9 @@ describe("B1580 (1), (3), (7)(b): laugh beat lower lids, between-beat floor, and
     expect(f124.shapes.jawOpen).toBeLessThanOrEqual(0.05);
     expect(f124.shapes.mouthSmileLeft).toBeGreaterThanOrEqual(0.20);
 
-    // From 10 ticks before first letter (150 - 10 = 140): mouth is the word's own (jawOpen <= 0.22 and equals raw file).
+    // From 10 ticks before first letter (150 - 10 = 140): mouth is the word's own (jawOpen <= 0.22 and equals raw * SAL_SPEECH_JAW_SCALE per B2443 (1)).
     expect(f140.shapes.jawOpen).toBeLessThanOrEqual(0.22);
-    expect(f140.shapes.jawOpen).toBeCloseTo(raw140.jawOpen ?? 0, 4);
+    expect(f140.shapes.jawOpen).toBeCloseTo((raw140.jawOpen ?? 0) * SAL_SPEECH_JAW_SCALE, 4);
     expect(f140.shapes.mouthSmileLeft).toBeCloseTo(raw140.mouthSmileLeft ?? 0, 4);
   });
 

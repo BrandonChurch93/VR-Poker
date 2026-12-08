@@ -20,7 +20,7 @@
 // A giver must answer the same for the same move whenever it is asked (it is asked again after the action
 // is over, for a still). It reads the move, not the world of the moment.
 import type { ManName } from "../../game/events";
-import type { ManState, Thing, Vec3 } from "../../core/world";
+import type { ManState, Thing, Vec3, World } from "../../core/world";
 import { hyp3 } from "./hyp";
 
 /** The kinds of move a man's hand makes with the table's things. */
@@ -71,12 +71,23 @@ export interface HandSteps {
   letGo: number;
   /** The hold's place in the room, in metres, on any tick from `touch` to `letGo`. */
   holdAt(tick: number): Vec3;
+  /**
+   * The tick the thing comes to rest on the push's own clock (the giver's let go and the slide after it), said
+   * when the let go here is LATER than the giver's: a drawn hand on a carried road (onmove.ts,
+   * `withNamedTouch`). The slide after such a let go is shortened toward that tick, to no less than
+   * `STEPS.lateLeastShare` of its own length (the lead's B2813 (2)(c), B2901 (3)). Absent: its own length.
+   */
+  arriveBy?: number;
 }
 
 /** A scene's giver: the steps of its man's hand for a move, or null when it has none for it. */
 export type StepsGiver = (move: Readonly<HandMove>) => HandSteps | null;
 
-/** TUNING. The limits the lead's rulings set (B528 3 and 5), and the pace of a thing that goes on from a hand or alone. */
+/**
+ * TUNING. The limits the lead's rulings set (B528 3 and 5), and the pace of a thing that goes on from a hand or alone.
+ * `aloneLeastSeconds` (0.2 s, 12 ticks at 60 a second) is no ruling's number: it is the table's builder's own design
+ * choice of Dec 5, 2026 (commit 0bbfa2628), so said by the lead's B3021 (2) of Dec 7, 2026.
+ */
 export const STEPS = {
   /** No thing goes further than this in one tick after the hand let it go, in metres. */
   stepMostM: 0.06,
@@ -84,10 +95,23 @@ export const STEPS = {
   touchMostM: 0.03,
   /** A thing that goes on from the hand slows to a stop; its first tick's step is this, in metres (under `stepMostM`). */
   goFirstStepM: 0.05,
-  /** A thing whose man's action was cut before the hand had it goes alone, in a slide of this long or longer, in seconds. */
+  /**
+   * A thing whose man's action was cut before the hand let it go goes alone, in a slide of this long or longer, in
+   * seconds. A design choice of Dec 5, 2026, not a ruling's number (above). A cut named on the let-go tick itself
+   * is no cut before the let go (B3021 (1)).
+   */
   aloneLeastSeconds: 0.2,
   /** A thing that goes alone with a way from a hand still on it (`HandMove.ride`) starts no slower than this, in metres a tick. */
   goLeastFirstStepM: 0.01,
+  /**
+   * After a LATE let go (`HandSteps.arriveBy`) the slide takes no less than this share of its own length, in
+   * ticks. Its first step stays `goFirstStepM` and it still slows to its stop, less steeply the shorter it
+   * is: at a half it would go at an even pace and stop in one tick (ruled out, B2901 (3)); at the whole it
+   * is the slide as it always was. MEASURED in three nights at this share
+   * (tests/table.touchlate.test.ts): the last step before it rests 12.6 mm at most (by form 42 to 50 mm at a
+   * half, 1.3 to 3.1 mm at the whole).
+   */
+  lateLeastShare: 0.75,
 } as const;
 
 const givers = new Map<ManName, StepsGiver>();
@@ -100,6 +124,70 @@ export const registerHandSteps = (seat: ManName, giver: StepsGiver): (() => void
     if (givers.get(seat) === giver) givers.delete(seat);
     asked.clear();
   };
+};
+
+/**
+ * THE TICK OF THE TOUCH, NAMED BY THE MAN'S SCENE FOR A MOVE OF CHIPS (the lead's B2817 (1), Dec 7, 2026: "a
+ * man's drawn hand may be up to 18 drawn steps late while the engine's clock is not. A stack must never
+ * leave the felt before the drawn hand touches it. Give the men's scene one input by which it names the tick
+ * of the touch for a move of chips, and make the drawn stack wait for it. The engine's ticks, the pot and
+ * every amount stay as they are.").
+ *
+ * A giver's `touch` is a closed form of the move alone and is asked once a move. This is asked at every
+ * drawing of a stack on a move, with the tick drawn and the world of that tick, so it may say what the move
+ * alone does not: where his drawn hand is now. It answers the tick on which his drawn hand is at the stack
+ * (the world's ticks), `Infinity` while it cannot say yet (the stack waits), or null: it names none, and the
+ * stack is drawn as it is with no namer. Asked for stacks alone (`thingKind` "stack"). Nothing is kept of an
+ * answer: a still drawn at a tick shows what the page shows at that tick if the namer answers by the world
+ * and the tick. Once it has named a tick that is past, it must go on naming that tick for the move.
+ * What the reader does with the answer is onmove.ts's (`withNamedTouch`); nothing in the world reads it.
+ *
+ * It may answer more than the tick (`NamedTouch`; the men's builder's mail of Dec 7, 2026, 2:39 PM MT: on his
+ * carried road the let go and the hold are late by the same steps as the touch, and the push's own clock
+ * ends, and his rest begins, while its drawn clip still plays). A giver is a closed form of the move and is
+ * asked once; what is late is said here, at every drawing.
+ */
+export type TouchNamer = (move: Readonly<HandMove>, tick: number, world: Readonly<World>) => number | NamedTouch | null;
+
+/** A namer's fuller answer: the drawn hand's own touch, let go and hold, and where the drawn clip is cut. */
+export interface NamedTouch {
+  /** The tick his drawn hand is at the stack; `Infinity` while it cannot say yet. */
+  touch: number;
+  /** The tick his drawn hand lets the stack go. Before `touch` it is `touch`. Absent: the giver's. */
+  letGo?: number;
+  /** His drawn hold's place in the room, in metres, on any tick from `touch` to `letGo`. Absent: the giver's. */
+  holdAt?(tick: number): Vec3;
+  /**
+   * The tick the DRAWN clip of the move's action is cut, or null: it is drawn to its end. Absent: the table's
+   * own reading, the first tick he was doing another action (`HandMove.cutAt`), which on a late road is true
+   * of every push whose clock ends before its drawn clip does.
+   */
+  cutAt?: number | null;
+}
+
+const namers = new Map<ManName, TouchNamer>();
+
+/** A scene registers its man's namer of the touch. One a seat; a second takes the first's place. Returns what takes it away again. */
+export const registerTouchTick = (seat: ManName, namer: TouchNamer): (() => void) => {
+  namers.set(seat, namer);
+  return () => {
+    if (namers.get(seat) === namer) namers.delete(seat);
+  };
+};
+
+/** What the seat's scene names for the touch of a move of chips at this drawing, as it answered it, or null: no namer, no stack, or no tick answered. */
+export const namedTouchOf = (move: Readonly<HandMove>, tick: number, world: Readonly<World>): number | NamedTouch | null => {
+  if (move.thingKind !== "stack") return null;
+  const namer = namers.get(move.seat);
+  if (!namer) return null;
+  const named = namer(move, tick, world);
+  if (typeof named === "number") return Number.isNaN(named) ? null : named;
+  return named && typeof named === "object" && typeof named.touch === "number" && !Number.isNaN(named.touch) ? named : null;
+};
+/** The tick the seat's scene names for the touch of a move of chips at this drawing, or null: no namer, no stack, or no number answered. */
+export const touchTickOf = (move: Readonly<HandMove>, tick: number, world: Readonly<World>): number | null => {
+  const named = namedTouchOf(move, tick, world);
+  return named === null || typeof named === "number" ? named : named.touch;
 };
 
 /** How many moves had no giver or no answer, by seat and kind of move ("Vince ante"), since `forgetNoSteps`. Each move is counted once. */
@@ -161,11 +249,32 @@ const goTicks = (a: Vec3, b: Vec3, least = 1, firstStepM: number = STEPS.goFirst
  */
 const firstStepOf = (move: Readonly<HandMove>, steps: HandSteps, leaves: number): number =>
   leaves < steps.touch && typeof move.ride === "number" && move.ride > 0 ? Math.max(STEPS.goLeastFirstStepM, STEPS.goFirstStepM - move.ride) : STEPS.goFirstStepM;
-/** Where it is `n` ticks into such a way of `ticks` ticks. */
-const goAt = (a: Vec3, b: Vec3, n: number, ticks: number): Vec3 => {
+/** Where it is `n` ticks into such a way of `ticks` ticks. `power` is the slowing's: 2 for a slide of its own length (`goPower`). */
+const goAt = (a: Vec3, b: Vec3, n: number, ticks: number, power = 2): Vec3 => {
   const u = Math.min(1, Math.max(0, n / ticks));
-  const e = 1 - (1 - u) * (1 - u);
+  const e = power === 2 ? 1 - (1 - u) * (1 - u) : 1 - Math.pow(1 - u, power);
   return [a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e, a[2] + (b[2] - a[2]) * e];
+};
+/**
+ * The ticks of the slide after a let go on tick `leaves`. Its own length (`goTicks`) unless the let go was
+ * late (`arriveBy` said) and less than that is left to the clock's tick: then what is left, and no less than
+ * `STEPS.lateLeastShare` of its own length.
+ */
+const goTicksBy = (a: Vec3, b: Vec3, least: number, firstStepM: number, leaves: number, arriveBy: number | undefined): number => {
+  const own = goTicks(a, b, least, firstStepM);
+  if (arriveBy === undefined || !(arriveBy - leaves < own)) return own;
+  return Math.max(1, Math.max(arriveBy - leaves, Math.ceil(own * STEPS.lateLeastShare)));
+};
+/**
+ * The power of the slowing of a slide of `ticks` ticks whose own length is longer: the one that makes its
+ * first step `firstStepM`, (1 - 1/ticks)^power = 1 - firstStepM / way, between 1 (an even pace) and 2 (the
+ * slide of its own length). The first step is the longest for every power of 1 or more.
+ */
+const goPower = (a: Vec3, b: Vec3, ticks: number, firstStepM: number): number => {
+  if (ticks >= goTicks(a, b, 1, firstStepM) || ticks <= 1) return 2;
+  const way = far(a, b);
+  if (!(way > firstStepM)) return 2;
+  return Math.min(2, Math.max(1, Math.log(1 - firstStepM / way) / Math.log(1 - 1 / ticks)));
 };
 
 /** What a thing on a move is doing on a tick. */
@@ -181,27 +290,30 @@ const inHold = (move: Readonly<HandMove>, steps: HandSteps): Vec3 => sub(move.fr
  *   after the let go it goes to its landing place, slowing, its longest step `goFirstStepM`;
  *   and if his action was cut (`move.cutAt`) before the let go, it goes alone from where it was on that tick,
  *   in a slide of `aloneLeastSeconds` or longer.
+ *   A cut on the let-go tick itself is no cut before it: the hand had the thing to its let go.
  * `tickHz` is the clock's (config.clock.tickHz).
  */
 export const placeOnMove = (move: Readonly<HandMove>, steps: HandSteps, tick: number, tickHz: number): { p: Vec3; part: MovePart } => {
-  const cut = move.cutAt !== null && move.cutAt <= steps.letGo ? move.cutAt : null;
+  const cut = move.cutAt !== null && move.cutAt < steps.letGo ? move.cutAt : null;
   const ridesUntil = cut === null ? steps.letGo : cut;
   if (tick < steps.touch && (cut === null || tick < cut)) return { p: [move.from[0], move.from[1], move.from[2]], part: "stands" };
   if (tick <= ridesUntil && tick >= steps.touch) return { p: add(steps.holdAt(tick), inHold(move, steps)), part: "rides" };
   // It goes on: from the hand at the let go, or alone from where it was when his action was cut.
   const leaves = cut === null ? steps.letGo : cut;
   const at: Vec3 = leaves >= steps.touch ? add(steps.holdAt(leaves), inHold(move, steps)) : [move.from[0], move.from[1], move.from[2]];
-  const ticks = goTicks(at, move.to, cut === null ? 1 : Math.ceil(STEPS.aloneLeastSeconds * tickHz), firstStepOf(move, steps, leaves));
+  const firstStepM = firstStepOf(move, steps, leaves);
+  const ticks = goTicksBy(at, move.to, cut === null ? 1 : Math.ceil(STEPS.aloneLeastSeconds * tickHz), firstStepM, leaves, cut === null ? steps.arriveBy : undefined);
   const n = tick - leaves;
-  return n >= ticks ? { p: [move.to[0], move.to[1], move.to[2]], part: "landed" } : { p: goAt(at, move.to, n, ticks), part: "goes" };
+  if (n >= ticks) return { p: [move.to[0], move.to[1], move.to[2]], part: "landed" };
+  return { p: goAt(at, move.to, n, ticks, cut === null && steps.arriveBy !== undefined ? goPower(at, move.to, ticks, firstStepM) : 2), part: "goes" };
 };
 
 /** The tick on which the thing lands (for the sound; the lead's B528, 4). */
 export const landingTickOf = (move: Readonly<HandMove>, steps: HandSteps, tickHz: number): number => {
-  const cut = move.cutAt !== null && move.cutAt <= steps.letGo ? move.cutAt : null;
+  const cut = move.cutAt !== null && move.cutAt < steps.letGo ? move.cutAt : null;
   const leaves = cut === null ? steps.letGo : cut;
   const at: Vec3 = leaves >= steps.touch ? add(steps.holdAt(leaves), inHold(move, steps)) : [move.from[0], move.from[1], move.from[2]];
-  return leaves + goTicks(at, move.to, cut === null ? 1 : Math.ceil(STEPS.aloneLeastSeconds * tickHz), firstStepOf(move, steps, leaves));
+  return leaves + goTicksBy(at, move.to, cut === null ? 1 : Math.ceil(STEPS.aloneLeastSeconds * tickHz), firstStepOf(move, steps, leaves), leaves, cut === null ? steps.arriveBy : undefined);
 };
 
 // ---- the stamp: what the world keeps of a move, on the thing itself (world.things is the table's) ----

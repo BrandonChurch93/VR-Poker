@@ -124,3 +124,59 @@ Where this section differs from what is above, it wins.
   0.517 s); 16 rows hold more than 0.5 s of it in all, broken or not; with the game's spans left out 0 rows
   unbroken and 6 rows in all (A10.13 0.533, A10.39 0.583, D1.124 0.7, E4.09 0.533, F1.03 0.667, H1.12 0.667; 5 of
   them with words). The five lines of the reading at 0.02 are the same, letter for letter, as on the scratch tree.
+
+## The five scratch readers of the mouths' draw, made again (the lead's B2180 (5), B2367 (3); written Dec 7, 2026, 5:55 AM MT)
+
+Where this section differs from what is above, it wins. Everything in it is a READING: it sets no bar and mends
+nothing (B2080 (5)). The jaw's channel only. How a mouth looks: UNKNOWN; nobody in the build saw one for this.
+
+- `b2180/readers/`: the five readers and the file they share, AS THEY RAN, as `.mjs.txt` so that no tool compiles them
+  (take the `.txt` off, keep the six in one folder). They hold no path of the machine; each takes its files by flag,
+  written at its head. `lips` (1): the lips' gap in mm from a row's face file laid on the man's head, by the faces'
+  own measure (`pipeline/faces/lib/mouth.mjs`). `filejaw` (2): the first frame of the face file with the jaw over the
+  rest band against the first drawn tick over it. `jawcmp` (3): the drawn jaw laid on the file's jaw, frame by frame.
+  `livecmp` (4): the small draw's jaw against the clip's. `waits` (5): the first rows' waits, the small draw against
+  the clip. The rest band (5 of 255), the 0.003 of "the same" and the 0.2 / 0.5 / 1.0 mm are this owner's numbers and
+  no bar (B2097 (1)).
+- `b2180/inputs/`: what the readers read. `pm-first20.read.json` (the plate's reader's record of the clip
+  `pm-first20`: `night.first`, seed 3, 6,000 ticks, its first 20 rows, E1.01 to E2.01), `live600.json` and
+  `pm20.live.json` (the small draw's records, by `platesound.mjs --mouths`; the second names its frames 64x36),
+  `drawn-jaw.json` (the clip's drawn jaw, 1,800 frames,
+  cut on Dec 7 from the clip's state file: frame and jaw only, with the clip's own lines about itself).
+- THE CLIP'S OWN TREE IS GONE. The clip was drawn Dec 6, 2026, 8:59 to 9:20 PM MT from a site the state file names
+  `399243c1b+changes` (3,613 files, sha256 `b798d0fa...6f21`): the join's `399243c1` with changes not committed then.
+  What those changes were: UNKNOWN; that tree was not kept. The readings below marked "on 399243c1" were made on a
+  scratch tree of the files the readers read (the 20 face files, `pipeline/faces/lib/`, the six heads), each the same
+  blob as in commit `399243c1b60fa01740b067bb9b00c5974364738d` (MEASURED by `git hash-object`, 35 of 35).
+
+MEASURED (the numbers are counted from the files of this folder, Dec 7, 2026, 5:54 to 5:55 AM MT):
+
+- KEPT, Dec 6 (`b2180/kept-dec6/`, as the files stood that night): `jawcmp` 1,488 frames read in 20 rows: 1,449 the
+  same, 7 held at rest (one frame each in E1.02, E1.05, E1.06, E1.07, E1.12, E1.13, E1.22), 32 other. `filejaw`: 20
+  rows; 14 of them hold no drawn tick (the file was written 9:06 PM MT, before the clip's end at 9:20 PM MT; whether
+  that is why is not proven). `lips`: rest gap Donnie 0.54 mm, Sal 0.752 mm, Vince 0 mm.
+- MADE AGAIN ON 399243c1's FILES, Dec 7, 2:46 to 2:48 AM MT (`b2180/on-399243c1/`): `jawcmp` 1,488 read, 1,449 the
+  same, 7 held at rest in the same 7 rows, 32 other: THE KEPT COUNTS COME AGAIN. 18 of the 20 rows are the same
+  letter for letter; E1.08 and E1.10 differ only in how 21 of the named values are rounded (4 places kept, 3 now).
+  `filejaw`: the file's first frame over the band is the same in 20 of 20 rows; all 20 now hold a drawn tick.
+  `livecmp`: 301 of 301 frames of the small draw give the same jaw to 0.0001 for every man read; 0 differ. `waits`:
+  20 of 20 rows leave rest on the same tick in both readings; the ten longest waits are the same rows with the same
+  ticks (E1.06 8, E1.14 8, E1.01 6, E1.08 6, E1.02 5, E1.05 5, E1.07 5, E1.11 5, E1.22 5, E1.03 4).
+- THE LIPS' REST GAPS DO NOT COME AGAIN. On 399243c1's files: film heads Donnie 1.311, Sal 0.566, Vince 0 mm; rough
+  heads Donnie 0.371, Sal 0.752, Vince 0 mm. Kept: Donnie 0.54, Sal 0.752, Vince 0. Sal's and Vince's kept gaps are
+  the rough heads' of 399243c1; Donnie's kept 0.54 is neither head's. Of the kept reading's 20 rows, 4 (all Sal's)
+  are the same letter for letter as the rough heads' reading and none as the film heads'. THE CAUSE IS UNKNOWN and
+  none is pinned here (B2367 (3)). The same reader on two scratch trees of that night (`b2180/lips-other-trees/`:
+  `112bee78`, `d8a2cec3`, both never pushed) gives the same six gaps as 399243c1's files, not the kept ones.
+- ON THE BRANCH'S OWN FILES AT `7e66faf4`, Dec 7, 2:46 AM MT (`b2180/on-7e66faf4/`), against the same clip's drawn
+  jaw: `jawcmp` 1,488 read, 1,315 the same, 26 held at rest in 12 rows, 147 other; `filejaw` the same as on 399243c1
+  in 20 of 20 rows; `lips` rest gap Donnie 1.311 (film) and 0.371 (rough), Sal 0 on both heads, Vince 0. This lays an
+  OLDER draw on NEWER files and says nothing of a draw of today; why the files differ is not read here.
+- THE READERS RUN AGAIN FROM THIS FOLDER'S FILES, Dec 7, 5:54 AM MT: the six commands, with `inputs/` and the scratch
+  tree of 399243c1's files, each exit 0, wrote `jawcmp`, `filejaw`, `lips`, `lips` on the rough heads, `livecmp` and
+  `waits` byte for byte as kept in `b2180/on-399243c1/` (`cmp`, 6 of 6).
+
+UNKNOWN: how any mouth looks; what the clip's uncommitted changes were; why Donnie's kept rest gap was 0.54 mm; why
+14 rows of the kept `filejaw` held no drawn tick. Kept off the branch, on the owner's machine only, until the lead
+has taken the join (B2070 (3)): the clip's `sound.wav` (sha256 `09d2814d...c35a`) and its state file.
+

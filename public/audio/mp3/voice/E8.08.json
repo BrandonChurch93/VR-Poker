@@ -1,0 +1,156 @@
+{
+ "id": "E8.08",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.E8.m04",
+ "take": "rest.E8.m04.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, simple, true] You never asked.",
+ "scene": {
+  "file": "audio/voice/source/rest.E8.m04.take1.wav",
+  "start": 6.5,
+  "end": 7.8
+ },
+ "seconds": 1.3,
+ "words": {
+  "start": 0.14,
+  "end": 1.34
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.142,
+   "end": 0.142
+  },
+  {
+   "c": "Y",
+   "start": 0.142,
+   "end": 0.183
+  },
+  {
+   "c": "o",
+   "start": 0.183,
+   "end": 0.203
+  },
+  {
+   "c": "u",
+   "start": 0.203,
+   "end": 0.223
+  },
+  {
+   "c": " ",
+   "start": 0.223,
+   "end": 0.325
+  },
+  {
+   "c": "n",
+   "start": 0.325,
+   "end": 0.386
+  },
+  {
+   "c": "e",
+   "start": 0.386,
+   "end": 0.447
+  },
+  {
+   "c": "v",
+   "start": 0.447,
+   "end": 0.508
+  },
+  {
+   "c": "e",
+   "start": 0.508,
+   "end": 0.528
+  },
+  {
+   "c": "r",
+   "start": 0.528,
+   "end": 0.548
+  },
+  {
+   "c": " ",
+   "start": 0.548,
+   "end": 0.812
+  },
+  {
+   "c": "a",
+   "start": 0.812,
+   "end": 0.853
+  },
+  {
+   "c": "s",
+   "start": 0.853,
+   "end": 0.955
+  },
+  {
+   "c": "k",
+   "start": 0.955,
+   "end": 1.016
+  },
+  {
+   "c": "e",
+   "start": 1.016,
+   "end": 1.056
+  },
+  {
+   "c": "d",
+   "start": 1.056,
+   "end": 1.077
+  },
+  {
+   "c": ".",
+   "start": 1.077,
+   "end": 1.077
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "You",
+   "start": 0.142,
+   "end": 0.223
+  },
+  {
+   "w": "never",
+   "start": 0.325,
+   "end": 0.548
+  },
+  {
+   "w": "asked.",
+   "start": 0.812,
+   "end": 1.077
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "7c9c64bcc83a90e5",
+  "sound": {
+   "from": 0.03,
+   "to": 1.18
+  },
+  "firstWordAfterSound": 0.112,
+  "movedBy": {
+   "start": {
+    "w": "asked.",
+    "by": 0.112,
+    "timing": 0.7,
+    "tool": 0.812
+   },
+   "end": {
+    "w": "asked.",
+    "by": 0.023,
+    "timing": 1.1,
+    "tool": 1.077
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

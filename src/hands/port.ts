@@ -3,7 +3,7 @@
 // real hand was moving, and the table moves its things from that. Everything the hands READ about
 // things goes through this one interface, so the table's own functions can be fitted in one place.
 // Until src/scenes/table is merged, src/hands/fake-table.ts stands behind it.
-import type { HandSide, Quat, Vec3, World } from "../core/world";
+import type { HandSide, Pose, Quat, Vec3, World } from "../core/world";
 
 /** A thing as a hand meets it. */
 export interface ThingShape {
@@ -27,6 +27,8 @@ export interface ThingShape {
   step?: number;
   /** Where it is now, as world.things says. */
   where: string;
+  /** Whose it is, as world.things says (a seat's name, "pot", null). A port that does not say: nobody's. */
+  owner?: string | null;
 }
 /** A solid the clay hand cannot enter: a ball (a man's head, his body) or the inside of a box (the room). */
 export type Solid = { kind: "ball"; name: string; c: Vec3; r: number } | { kind: "room"; name: string; min: Vec3; max: Vec3 };
@@ -88,6 +90,13 @@ export interface TablePort {
   /** True while one of the player's money things or cards is in a hand or still moving. */
   playerThingsBusy(world: Readonly<World>, what: "money" | "cards" | "keys"): boolean;
   solids(world: Readonly<World>): Solid[];
+  /**
+   * THE OPENING A HAND CLOSES IN (the lead's B2858, 4): the id of the bowl of peanuts that stands free with this
+   * wrist's grip point, as the TABLE reads it (its own stand-in point before the wrist), inside its opening; null
+   * when there is none. A closing hand that names nothing is not given the hold of that bowl: the table makes a
+   * peanut at the grip point instead. A port that does not say: no thing has an opening.
+   */
+  openingAt?(world: Readonly<World>, wrist: Pose, side: HandSide): string | null;
   /**
    * Where a held thing would come to rest if it were let go with its middle at `from`, at speed `v`, the table as
    * it lies this tick: the table's own way for a thing let go (its fall, its slide, what it meets), played ahead

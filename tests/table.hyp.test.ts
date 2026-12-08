@@ -69,6 +69,50 @@ describe("the table's own Math.hypot (hyp.ts; B2100, 3)", () => {
     expect(off, "numbers that are not Math.hypot's to the last bit (the first five)").toEqual([]);
   });
 
+  // What the place rule's telling-off stands on (letgo.ts, the function letGoShortAt gives back; the eighteenth
+  // row of tests/table.steady-alloc.test.ts): a standing thing is passed by without hyp2 when it is far enough
+  // along x or along z alone. That passes by only what hyp2 would pass by when (1) hyp2 gives no less than
+  // the greater of its two sizes, and (2) taking two reaches off the one and off the other leaves the first no
+  // less. Held here over every two of the odd numbers that are numbers, and drawn pairs with drawn reaches.
+  it(`hyp2 gives no less than the greater of its two sizes, and less two reaches it is no less either: every two of the odd numbers, and ${PAIRS.toLocaleString("en-US")} drawn pairs`, () => {
+    let seed = 24680;
+    const rnd = (): number => {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+    const drawn = (): number => {
+      const r = rnd();
+      if (r < 0.05) return ODD[Math.floor(rnd() * ODD.length)]!;
+      if (r < 0.6) return (rnd() - 0.5) * 1.2; // metres on the felt
+      if (r < 0.8) return (rnd() - 0.5) * 10 ** Math.floor(rnd() * 40 - 20);
+      return (rnd() - 0.5) * 2 ** Math.floor(rnd() * 2000 - 1000);
+    };
+    let read = 0;
+    const off: string[] = [];
+    const hold = (a: number, b: number, p: number, q: number): void => {
+      if (a !== a || b !== b) return; // not a number: the rule tells nothing off and asks hyp2
+      read++;
+      const ax = a < 0 ? -a : a;
+      const bx = b < 0 ? -b : b;
+      const most = ax > bx ? ax : bx;
+      const h = hyp2(a, b);
+      if (!(h >= most) && off.length < 5) off.push(`hyp2(${a}, ${b}) = ${h}, under ${most}`);
+      // Where the two reaches leave a number on both sides (not Infinity less Infinity).
+      const less = most - p - q;
+      const hLess = h - p - q;
+      if (less === less && hLess === hLess && !(hLess >= less) && off.length < 5) off.push(`hyp2(${a}, ${b}) - ${p} - ${q} = ${hLess}, under ${less}`);
+    };
+    for (const a of ODD) for (const b of ODD) for (const p of [0, 0.02, 0.3]) hold(a, b, p, 0.04);
+    for (let i = 0; i < PAIRS; i++) {
+      const a = drawn();
+      const b = drawn();
+      hold(a, b, rnd() * 0.4, rnd() * 0.4);
+    }
+    console.log(`MEASURED hyp2 against the greater of its two sizes, plain and less two reaches: ${read.toLocaleString("en-US")} pairs read, ${off.length} under it`);
+    expect(read).toBeGreaterThan(PAIRS * 0.8);
+    expect(off, "pairs where hyp2 gives less than the greater of its two sizes (the first five)").toEqual([]);
+  });
+
   it("no file of the table calls Math.hypot (each call makes a row of numbers)", () => {
     const dir = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../src/scenes/table");
     const files = fs.readdirSync(dir).filter((f) => f.endsWith(".ts")).sort();

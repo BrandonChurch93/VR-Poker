@@ -7,9 +7,9 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createServer, type ViteDevServer } from "vite";
-import type { Browser, Page as BrowserPage } from "playwright-core";
+import type { Browser, Page as BrowserPage, Route } from "playwright-core";
 // @ts-expect-error plain JavaScript helpers shared with the tools
-import { launch } from "../tools/lib/browser.mjs";
+import { closeBrowser, launch } from "../tools/lib/browser.mjs";
 // @ts-expect-error plain JavaScript helpers shared with the tools
 import { freePort } from "../tools/lib/page.mjs";
 import { config } from "../src/core/config";
@@ -17,6 +17,7 @@ import { HEADSET_MODE, canHeadset, headsetHand, headsetSessionInit, headsetSourc
 import { stillInputs, type Pose, type Quat, type Vec3, type World } from "../src/core/world";
 import { GRIP_TO_WRIST } from "../src/hands/sources/controllers";
 import { JOINT } from "../src/hands/skeleton";
+import { waitForEmulatedFirstFrame } from "./engine.headset.helpers";
 
 const yaw = (degrees: number): Quat => [0, Math.sin((degrees * Math.PI) / 360), 0, Math.cos((degrees * Math.PI) / 360)];
 const pitch = (degrees: number): Quat => [Math.sin((degrees * Math.PI) / 360), 0, 0, Math.cos((degrees * Math.PI) / 360)];
@@ -185,17 +186,11 @@ describe("the page's headset session in the WebXR emulator (Quest 3 profile; the
     // tiers.rough.samples stays 4 and nothing in the page changes. No assertion in this describe depends on 1280x720.
     await page.goto(`http://127.0.0.1:${port}/?xr=emulator&preset=hand.ante&seed=${config.seed}&tier=rough&w=640&h=360`, { waitUntil: "load" });
     await page.waitForFunction(() => "vrPoker" in window && "vrPokerEmulator" in window, null, { timeout: 120000 });
-    // Frames happen only when the test steps them: the page's start is stepped until it is ready.
-    for (let i = 0; i < 400; i++) {
-      const ready = await page.evaluate(async () => {
-        (window as unknown as EmulatedPage).vrPokerEmulator.pump(1);
-        return await Promise.race([(window as unknown as EmulatedPage).vrPoker.ready.then(() => true), new Promise<boolean>((r) => queueMicrotask(() => queueMicrotask(() => r(false))))]);
-      });
-      if (ready) break;
-    }
+    await waitForEmulatedFirstFrame(page, "headset 640x360 setup");
   }, 240000);
   afterAll(async () => {
-    await browser?.close();
+    await closeBrowser(browser);
+    if (server?.httpServer && "closeAllConnections" in server.httpServer) server.httpServer.closeAllConnections();
     await server?.close();
   });
 
@@ -524,16 +519,11 @@ describe("headset at full 1280x720 and 4 samples (B754)", () => {
     consoleLines = opened.consoleLines;
     await page.goto(`http://127.0.0.1:${port}/?xr=emulator&preset=hand.ante&seed=${config.seed}&tier=rough`, { waitUntil: "load" });
     await page.waitForFunction(() => "vrPoker" in window && "vrPokerEmulator" in window, null, { timeout: 120000 });
-    for (let i = 0; i < 400; i++) {
-      const ready = await page.evaluate(async () => {
-        (window as unknown as EmulatedPage).vrPokerEmulator.pump(1);
-        return await Promise.race([(window as unknown as EmulatedPage).vrPoker.ready.then(() => true), new Promise<boolean>((r) => queueMicrotask(() => queueMicrotask(() => r(false))))]);
-      });
-      if (ready) break;
-    }
+    await waitForEmulatedFirstFrame(page, "headset 1280x720 setup");
   }, 240000);
   afterAll(async () => {
-    await browser?.close();
+    await closeBrowser(browser);
+    if (server?.httpServer && "closeAllConnections" in server.httpServer) server.httpServer.closeAllConnections();
     await server?.close();
   });
 
@@ -577,5 +567,36 @@ describe("headset at full 1280x720 and 4 samples (B754)", () => {
       await p;
     });
   }, 600000);
+});
+
+describe("B2627 (2): delayed baked pictures past 400 pumps still draw frame 0 and enable Sit down", () => {
+  it("draws the first frame and enables Sit down within the default click limit when baked pictures are delayed past 400 pumps", async () => {
+    const port = await freePort();
+    const server = await createServer({ server: { port, strictPort: true, host: "127.0.0.1", hmr: false, watch: null }, logLevel: "silent", clearScreen: false, optimizeDeps: { include: ["iwer"] } });
+    await server.listen();
+    const opened = await launch({ width: 1280, height: 720 });
+    try {
+      const { page } = opened;
+      // Hold baked pictures back by 8 s so a tight 400-pump spin loop runs out before api.ready resolves.
+      await page.route("**/baked/**", async (route: Route) => {
+        await new Promise<void>((r) => setTimeout(r, 8000));
+        await route.continue();
+      });
+      await page.goto(`http://127.0.0.1:${port}/?xr=emulator&preset=hand.ante&seed=${config.seed}&tier=rough&w=640&h=360`, { waitUntil: "load" });
+      await page.waitForFunction(() => "vrPoker" in window && "vrPokerEmulator" in window, null, { timeout: 120000 });
+      await waitForEmulatedFirstFrame(page, "headset delayed-baked setup");
+      const beforeClick = await page.evaluate(() => {
+        const sit = document.querySelector("#sit") as HTMLButtonElement | null;
+        return { picture: document.body.dataset.picture ?? "", disabled: sit?.disabled ?? null, ariaBusy: sit?.getAttribute("aria-busy") ?? null };
+      });
+      // Click with Playwright's default 30,000 ms limit untouched.
+      await page.click("#sit");
+      expect(beforeClick.picture, `first frame drawn before click (button was disabled=${beforeClick.disabled}, aria-busy=${beforeClick.ariaBusy})`).toBe("game");
+    } finally {
+      await closeBrowser(opened.browser);
+      if (server.httpServer && "closeAllConnections" in server.httpServer) server.httpServer.closeAllConnections();
+      await server.close();
+    }
+  }, 240000);
 });
 void w;

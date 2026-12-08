@@ -285,6 +285,49 @@ def tileable_noise_2d(res, cells, seed):
     return (c00 * (1.0 - su) + c10 * su) * (1.0 - sv) + (c01 * (1.0 - su) + c11 * su) * sv
 
 
+FLOATS_PER_RIB_STEP = 3   # floats along a rib in the length of one rib's spacing (a whole number times twill_v wraps)
+
+
+def _hash32(a, b, salt):
+    """One 32-bit hash of two whole-number fields (lowbias32): the same bits on any machine."""
+    h = (a.astype(np.uint32) * np.uint32(73856093)) ^ (b.astype(np.uint32) * np.uint32(19349663)) ^ np.uint32(salt)
+    h ^= h >> np.uint32(16)
+    h *= np.uint32(0x7FEB352D)
+    h ^= h >> np.uint32(15)
+    h *= np.uint32(0x846CA68B)
+    h ^= h >> np.uint32(16)
+    return h
+
+
+def float_paleness(uu, vv, twill_u, twill_v, spread):
+    """The paleness of each of the weft's floats, drawn from `spread` so that neighbours do not share it.
+
+    A noise field gave each stretch of a rib its paleness; neighbouring stretches agreed, and from the seat the
+    floats stood in dark and pale clumps 5 to 15 px across that read as stains or a print (ruling B2366, 3 and 4;
+    MEASURED on stills by parts, Dec 7, 2026: with the floats' paleness level the forearm's mottle fell from 0.094
+    and 0.081 to 0.052 and 0.050 and its dark spots from 5 and 6 to 2 and 1). Here a rib is cut into floats a third
+    of a rib's spacing long, and every three floats in a row along it take the lower, the middle and the upper third
+    of `spread` once each, in an order drawn by lot; the cuts of one rib do not meet its neighbour's. So no stretch
+    of three floats is paler or darker than another, and the values are the ones the noise had: the sheet's mean
+    and its broad light and dark stand where they stood.
+
+    A rib is a helix round the arm: the rib that leaves the sheet at u = 1 comes back at u = 0, `twill_u` ribs on
+    and `twill_v` spacings back along itself, and the floats are numbered so that they meet there.
+    """
+    rib = np.floor(uu * twill_u + vv * twill_v).astype(np.int64)
+    turn = np.floor_divide(rib, int(twill_u))
+    helix = rib - turn * int(twill_u)
+    start = (_hash32(helix, helix * 0, 0x51ED) % np.uint32(3000)).astype(np.float64) / 1000.0
+    along = (vv * twill_u - uu * twill_v) * FLOATS_PER_RIB_STEP + int(twill_v) * FLOATS_PER_RIB_STEP * turn + start
+    float_at = np.floor(along).astype(np.int64)
+    three = np.floor_divide(float_at, 3)
+    orders = np.array([[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]])
+    third = orders[(_hash32(helix, three, 0xA511) % np.uint32(6)).astype(np.int64), float_at - 3 * three]
+    within = (_hash32(helix, float_at, 0xF10A) >> np.uint32(8)).astype(np.float64) / float(1 << 24)
+    ranked = np.sort(spread.ravel())
+    return ranked[np.minimum(((third + within) / 3.0 * ranked.size).astype(np.int64), ranked.size - 1)]
+
+
 def tileable_noise_uv(res, cells_u, cells_v, seed):
     """tileable_noise_2d with its own count of cells each way: `cells_u` across the sheet, `cells_v` up it."""
     rng = np.random.default_rng(seed)
@@ -459,7 +502,8 @@ def generate_textures(level):
     # The weft shows in floats: each stretch of a rib has its own paleness, none of it quite dark (the floor of 0.20).
     # The colour's rib starts later in the phase than the height's (0.56 against 0.50): a narrower, paler thread.
     # The height, the normal and the roughness keep the rib they had.
-    fleck_n = tileable_noise_2d(res, 200, SEED + 105)
+    # Each float's paleness is its own (float_paleness, above); the noise only says how the values are spread.
+    fleck_n = float_paleness(uu, vv, twill_u, twill_v, tileable_noise_2d(res, 200, SEED + 105))
     # (three steps of paleness, not a ramp: the sheet's PNG is 1.10 MB with them and 1.29 MB without, and the left
     # film file must stay under 10 MB)
     # The sleeve's broad light and dark (ruling B2256, 5): on H3, H4 and H5 the sleeve's coarse part (weave_measure.py:
@@ -1669,11 +1713,43 @@ SLEEVE_GATHER_IN_M = 0.020
 # the button's place off the built files).
 PLACKET_TURN_STRIPS = 9
 BUTTON_BEHIND_HEM_M = 0.024
+# The sleeve's folds across the forearm (ruling B2366, 4, third: in the mesh, across the whole forearm). On the copy of
+# H5 the forearm holds four to six soft dents that slant across it (MEASURED on /tmp copies by fold_measure.py: 5 on
+# the right sleeve and 4 on the left of 60 px or longer, 16 to 37 px wide on a sleeve about 300 px wide, their runs 21
+# to 73 degrees off the arm's line on the right sleeve). Before this the sleeve past its gathers held only wide waves
+# (two, three and one and a half round the arm) and no dent that slants (mesh_dents.py on the four built files: 0).
+# SLEEVE_DENT_M is the ONE number for how deep they are: the deepest place lies 0.625 of it under the sleeve's own
+# run (3.0 mm) and the cloth between two dents 0.375 of it over (1.8 mm). The lead's B2479 (5): a denim sleeve's folds
+# are 3 to 6 mm deep, and the number is cut back when the lamp's cone reaches the forearm (the light's builder's row).
+# MEASURED Dec 7, 2026 on trial files from the seat, film tier, the standing light: at 2.0, 2.5 and 4.5 mm deep the
+# picture's count of dents (fold_measure.py: 1 left, 2 right) and its fold span (0.45 left, 0.51 right) stand as they
+# stood without any, because past the cone the cloth's luma hardly follows its tilt; what the depth does change from
+# the seat is the sleeve's outline.
+# SLEEVE_DENT_ROUND dents lie round the arm; from ring to ring of the rough tier's 14 a dent moves
+# SLEEVE_DENT_STRIPS_PER_RING of that tier's 28 strips round (1.5: about 39 degrees off the arm's line, the steepest
+# run that tier's rings, 16 mm apart, still hold as one dent).
+SLEEVE_DENT_M = 0.0048
+SLEEVE_DENT_ROUND = 7
+SLEEVE_DENT_STRIPS_PER_RING = 1.5
 
 
 def _smooth01(x):
     x = max(0.0, min(1.0, x))
     return x * x * (3.0 - 2.0 * x)
+
+
+def _sleeve_dent(th, sl_t, right):
+    """How far the sleeve's cloth lies in (negative) or out of its own run at an angle round the arm and a place along
+    it, metres: SLEEVE_DENT_ROUND soft dents that slant across the forearm. The right sleeve's are the left's in a
+    mirror, as the two sleeves' are on H5. Every term comes round to itself after a whole turn (whole numbers of th), so
+    the long seam stays closed."""
+    a = (math.pi - th) if right else th
+    run = SLEEVE_DENT_ROUND * math.pi * SLEEVE_DENT_STRIPS_PER_RING
+    # the dents' lines bend a little, so that no two run alike
+    phase = SLEEVE_DENT_ROUND * a + run * sl_t + 0.9 * math.sin(3.0 * a - 5.0 * sl_t + 1.0)
+    groove = (0.5 + 0.5 * math.cos(phase)) ** 2          # a dent a third of the way from one to the next; its mean is 0.375
+    size = _smooth01(0.5 + 0.5 * math.sin(2.0 * a + 9.0 * sl_t + 2.2))
+    return -SLEEVE_DENT_M * (groove - 0.375) * (0.6 + 0.4 * size)
 
 
 def build_denim_cuff(side, level):
@@ -1851,7 +1927,7 @@ def build_denim_cuff(side, level):
                     diag2 = math.sin(th * 3.0 - sl_t * 19.0 + 1.6) * 0.0032
                     cross_f = math.cos(sl_t * 26.0 + th * 1.5) * 0.0026 * 0.35
                     cross_f *= _smooth01(u_frac / SEAM_CLOSE_U) * _smooth01((1.0 - u_frac) / SEAM_CLOSE_U)
-                    fold += (diag1 + diag2 + cross_f) * far[1]
+                    fold += (diag1 + diag2 + cross_f + _sleeve_dent(th, sl_t, t < 0)) * far[1]
                 else:
                     # Under the hem the sleeve keeps the cuff's own soft shape (and the placket's lift), and its gathers
                     # and wrinkles come in over SLEEVE_GATHER_IN_M up the arm. At their full size on the first ring
@@ -1869,7 +1945,7 @@ def build_denim_cuff(side, level):
                         else:
                             step = 1.0 - (u_frac - 0.532) / 0.016
                             hem_fold += (step * step * (3.0 - 2.0 * step)) * 0.0028
-                    fold += (gather + diag1 + diag2 + cross_f) * g + hem_fold * (1.0 - g)
+                    fold += (gather + diag1 + diag2 + cross_f + _sleeve_dent(th, sl_t, t < 0)) * g + hem_fold * (1.0 - g)
 
             x = cx * (rad_x + fold)
             z = cz * (rad_z + fold) - 0.002

@@ -2,19 +2,19 @@
  "id": "D1.165",
  "man": "Sal",
  "route": "letters",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 1.85,
+ "frames": 112,
  "timing": {
-  "from": "silent",
-  "checked": false,
-  "field": null,
-  "file": null,
-  "sha": null
+  "from": "checked",
+  "checked": true,
+  "field": "items.D1.165.timing.passed",
+  "file": "public/audio/opus/voice/D1.165.json",
+  "sha": "66f8df0d9430b25e"
  },
  "lead": {
-  "seconds": 0,
-  "wordsLed": 0,
+  "seconds": 0.062,
+  "wordsLed": 1,
   "wordsHeldToTheSound": 0
  },
  "words": [
@@ -22,22 +22,22 @@
    "word": "Where",
    "sounds": "W EH1 R",
    "from": "dictionary",
-   "start": 0.08,
-   "end": 0.391
+   "start": 0.905,
+   "end": 1.106
   },
   {
    "word": "were",
    "sounds": "W ER1",
    "from": "dictionary",
-   "start": 0.453,
-   "end": 0.701
+   "start": 1.166,
+   "end": 1.327
   },
   {
    "word": "we",
    "sounds": "W IY1",
    "from": "dictionary",
-   "start": 0.764,
-   "end": 0.888
+   "start": 1.428,
+   "end": 1.629
   }
  ],
  "sounds": [
@@ -46,62 +46,70 @@
    "sound": "W",
    "closed": false,
    "teeth": false,
-   "start": 0.08,
-   "end": 0.147
+   "start": 0.843,
+   "end": 0.948
   },
   {
    "word": 0,
    "sound": "EH1",
    "closed": false,
    "teeth": false,
-   "start": 0.147,
-   "end": 0.313
+   "start": 0.948,
+   "end": 1.056
   },
   {
    "word": 0,
    "sound": "R",
    "closed": false,
    "teeth": false,
-   "start": 0.313,
-   "end": 0.391
+   "start": 1.056,
+   "end": 1.106
   },
   {
    "word": 1,
    "sound": "W",
    "closed": false,
    "teeth": false,
-   "start": 0.453,
-   "end": 0.524
+   "start": 1.166,
+   "end": 1.212
   },
   {
    "word": 1,
    "sound": "ER1",
    "closed": false,
    "teeth": false,
-   "start": 0.524,
-   "end": 0.701
+   "start": 1.212,
+   "end": 1.327
   },
   {
    "word": 2,
    "sound": "W",
    "closed": false,
    "teeth": false,
-   "start": 0.764,
-   "end": 0.799
+   "start": 1.428,
+   "end": 1.485
   },
   {
    "word": 2,
    "sound": "IY1",
    "closed": false,
    "teeth": false,
-   "start": 0.799,
-   "end": 0.888
+   "start": 1.485,
+   "end": 1.629
   }
  ],
  "closures": 0,
  "lipToTeeth": 0,
  "pastTop": 0,
- "wordless": [],
+ "wordless": [
+  {
+   "sound": "sigh",
+   "size": 0.162,
+   "from": 1,
+   "to": 51,
+   "pulses": 1
+  }
+ ],
  "leanedOn": [
   "Where"
  ],
@@ -114,5 +122,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/D1.165.wav"
 }

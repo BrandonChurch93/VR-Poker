@@ -1,11 +1,11 @@
 # Shipped files held to the peak (Decision B59)
 
-Written by `node pipeline/sound/sound.mjs ship`, Dec 6, 2026, 3:26:57 AM MT. No call, no credits. Every number is MEASURED on the files under `public/audio/`, decoded again: the loudest sample of any channel, in dB. Nothing here says how a file sounds.
+Written by `node pipeline/sound/sound.mjs ship`, Dec 7, 2026, 12:19:31 PM MT. No call, no credits. Every number is MEASURED on the files under `public/audio/`, decoded again: the loudest sample of any channel, in dB. Nothing here says how a file sounds.
 
 - The rule (the lead, Dec 2, 2026, 5:11 AM MT): a shipped sound or line is held to `mix.truePeakMaxDb` (-1 dB) on the file that ships. Where a set's file reads back over it, the lossless cut is turned down by the overshoot and 0.1 dB and both sets are encoded again; that is done again, up to three times, while a file is still over. The list's `peakDb` and `lufs` are read on the new files.
 - Never edited (the manager's call M30): `glass.tip.1`, `glass.tip.2`.
 - The music is checked on its own shipped files by its true peak (`audio/records/MUSIC.md`). A loop is not held by this rule yet: none reads back over the limit.
-- Held: 50 files a set. Left over the limit: `glass.tip.1` (opus -0.9 dB), `ext.blast` (opus -0.5 dB).
+- Held: 54 files a set. Left over the limit: `glass.tip.1` (opus -0.9 dB), `ext.blast` (opus -0.5 dB).
 
 | File | Before (dB) | Turned down (dB) | Steps | After (dB) | The cut's whole gain now (dB) |
 |---|---|---|---|---|---|
@@ -45,6 +45,7 @@ Written by `node pipeline/sound/sound.mjs ship`, Dec 6, 2026, 3:26:57 AM MT. No 
 | `C8.03` | opus -0.8, mp3 -1.5 | 0.3 | 1 | opus -1.2, mp3 -2.1 | -0.5 |
 | `C8.05` | opus -1.1, mp3 -0.7 | 0.4 | 1 | opus -1.4, mp3 -1.6 | -0.4 |
 | `C10.r01` | opus -0.2, mp3 -1.3 | 1.2 | 2 | opus -1.3, mp3 -2.8 | -1.7 |
+| `C11.13` | opus -0.6, mp3 -1.4 | 0.5 | 1 | opus -1, mp3 -2.1 | -0.7 |
 | `D1.03` | opus -1, mp3 -0.9 | 0.2 | 1 | opus -1.2, mp3 -1.7 | -0.3 |
 | `D1.150` | opus -0.8, mp3 -1.7 | 0.3 | 1 | opus -1.1, mp3 -1.8 | -0.7 |
 | `D2.61` | opus -0.9, mp3 -1.4 | 0.2 | 1 | opus -1.1, mp3 -1.6 | -0.2 |
@@ -57,6 +58,9 @@ Written by `node pipeline/sound/sound.mjs ship`, Dec 6, 2026, 3:26:57 AM MT. No 
 | `F1.26` | opus -0.5, mp3 -1.5 | 0.6 | 1 | opus -1.2, mp3 -2.1 | -0.7 |
 | `F1.32` | opus -0.8, mp3 -1.1 | 0.3 | 1 | opus -1.1, mp3 -1.6 | -0.5 |
 | `F1.33` | opus -0.7, mp3 -0.5 | 1 | 3 | opus -1.3, mp3 -1.2 | -1 |
+| `G2.03` | opus -0.9, mp3 -1.5 | 0.2 | 1 | opus -1.2, mp3 -1.7 | -0.3 |
+| `G3.08` | opus -1, mp3 -0.5 | 0.6 | 1 | opus -1.6, mp3 -1.7 | -0.6 |
 | `G3.16` | opus -0.9, mp3 -1.4 | 0.4 | 2 | opus -1.1, mp3 -1.9 | -0.6 |
+| `H1.06` | opus -0.8, mp3 -1.2 | 0.7 | 2 | opus -1.7, mp3 -2 | -0.7 |
 | `H1.12` | opus -0.8, mp3 -1.3 | 0.3 | 1 | opus -1.3, mp3 -1.5 | -0.3 |
 | `H1.13` | opus -2, mp3 -0.8 | 0.3 | 1 | opus -2.5, mp3 -2.2 | -0.3 |

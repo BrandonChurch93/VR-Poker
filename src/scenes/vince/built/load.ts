@@ -3,7 +3,7 @@
 // missing: his body is never drawn with the plain ball of the body's file for a head (the lead's ruling B480).
 // built/index.ts catches it, prints it and draws the stand-in whole.
 import * as THREE from "three";
-import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { loadGlb } from "../../../core/prefetch";
 import type { ShowcaseConfig, Tier } from "../../../core/config";
 import { headFile, headSetOf, loadHead } from "../../../faces/head";
 import { loadFaceIndex, loadPerformances } from "../../../faces/store";
@@ -33,7 +33,7 @@ export const loadBuiltVince = async (o: LoadOptions): Promise<BuiltVince> => {
   const headUrl = o.files.head;
   if (!headUrl) throw new Error("built Vince: no head file was named (files.head): he is not drawn with a plain ball for a head");
   const [gltf, head] = await Promise.all([
-    new GLTFLoader().loadAsync(headFile(o.files.body, o.tier)),
+    loadGlb(headFile(o.files.body, o.tier)),
     loadHead({ man: "Vince", tier: o.tier, url: headUrl }).catch((e: unknown) => {
       throw new Error(`built Vince: his head file ${headFile(headUrl, o.tier)} was not found or did not load (${e instanceof Error ? e.message : String(e)}): he is not drawn with a plain ball for a head`);
     }),

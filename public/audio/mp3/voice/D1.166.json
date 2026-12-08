@@ -1,0 +1,159 @@
+{
+ "id": "D1.166",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.D1.m15",
+ "take": "rest.D1.m15.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[dry, relief under it] You were losing.",
+ "scene": {
+  "file": "audio/voice/source/rest.D1.m15.take1.wav",
+  "start": 4.63,
+  "end": 6.07
+ },
+ "seconds": 1.44,
+ "words": {
+  "start": -0.23,
+  "end": 1.21
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.142,
+   "end": 0.142
+  },
+  {
+   "c": "Y",
+   "start": 0.142,
+   "end": 0.203
+  },
+  {
+   "c": "o",
+   "start": 0.203,
+   "end": 0.223
+  },
+  {
+   "c": "u",
+   "start": 0.223,
+   "end": 0.264
+  },
+  {
+   "c": " ",
+   "start": 0.264,
+   "end": 0.385
+  },
+  {
+   "c": "w",
+   "start": 0.385,
+   "end": 0.446
+  },
+  {
+   "c": "e",
+   "start": 0.446,
+   "end": 0.466
+  },
+  {
+   "c": "r",
+   "start": 0.466,
+   "end": 0.507
+  },
+  {
+   "c": "e",
+   "start": 0.507,
+   "end": 0.548
+  },
+  {
+   "c": " ",
+   "start": 0.548,
+   "end": 0.629
+  },
+  {
+   "c": "l",
+   "start": 0.629,
+   "end": 0.832
+  },
+  {
+   "c": "o",
+   "start": 0.832,
+   "end": 0.913
+  },
+  {
+   "c": "s",
+   "start": 0.913,
+   "end": 1.055
+  },
+  {
+   "c": "i",
+   "start": 1.055,
+   "end": 1.075
+  },
+  {
+   "c": "n",
+   "start": 1.075,
+   "end": 1.115
+  },
+  {
+   "c": "g",
+   "start": 1.115,
+   "end": 1.257
+  },
+  {
+   "c": ".",
+   "start": 1.257,
+   "end": 1.257
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "You",
+   "start": 0.142,
+   "end": 0.264
+  },
+  {
+   "w": "were",
+   "start": 0.385,
+   "end": 0.548
+  },
+  {
+   "w": "losing.",
+   "start": 0.629,
+   "end": 1.257
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "b065db83ad1b3f1b",
+  "sound": {
+   "from": 0.03,
+   "to": 1.32
+  },
+  "firstWordAfterSound": 0.112,
+  "movedBy": {
+   "start": {
+    "w": "losing.",
+    "by": 0.379,
+    "timing": 0.25,
+    "tool": 0.629
+   },
+   "end": {
+    "w": "losing.",
+    "by": 0.447,
+    "timing": 0.81,
+    "tool": 1.257
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "You"
+  ]
+ }
+}

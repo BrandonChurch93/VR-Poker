@@ -1,0 +1,265 @@
+#!/usr/bin/env node
+// B2821 (3): Packs the 658 public/faces/*.json + laugh-sound sidecar JSONs into one content-hashed
+// bundle and packs the 877 public/audio/opus/**/*.ogg files into <= 8 MB content-hashed binary packs,
+// then writes dist/packs/manifest.json and a Cache Storage Service Worker (dist/sw.js) so a cold load
+// stays under 60 requests and a second load serves >= 90% of bytes from cache.
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { join, relative, sep } from "node:path";
+
+const MAX_AUDIO_PACK_BYTES = 8 * 1024 * 1024; // 8 MB (< 10 MB budgets.site.largestFileMb)
+
+const sha8 = (buf) => createHash("sha256").update(buf).digest("hex").slice(0, 8);
+const posix = (p) => p.split(sep).join("/");
+
+const walkFiles = (dir, pred) => {
+  const out = [];
+  if (!existsSync(dir)) return out;
+  const walk = (d) => {
+    for (const name of readdirSync(d).sort()) {
+      const p = join(d, name);
+      const s = statSync(p);
+      if (s.isDirectory()) walk(p);
+      else if (pred(p)) out.push(p);
+    }
+  };
+  walk(dir);
+  return out;
+};
+
+const swSource = (cacheName) => `// B2821 (3): Cache Storage Service Worker for static + content-hashed VR Poker assets.
+const CACHE_NAME = ${JSON.stringify(cacheName)};
+const CACHE_PREFIX = "vr-poker-";
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(self.skipWaiting());
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE_NAME).map((k) => caches.delete(k)))
+    ).then(() => self.clients.claim())
+  );
+});
+
+const isNetworkFirst = (url) => {
+  const p = url.pathname;
+  return (
+    p.endsWith("/") ||
+    p.endsWith("/index.html") ||
+    p.endsWith("/packs/manifest.json") ||
+    p.endsWith("/lobby-still.json") ||
+    p.endsWith("/lobby-still.png")
+  );
+};
+
+self.addEventListener("fetch", (event) => {
+  const req = event.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
+  if (isNetworkFirst(url)) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            event.waitUntil(caches.open(CACHE_NAME).then((c) => c.put(req, copy)));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req))
+    );
+    return;
+  }
+
+  event.respondWith(
+    caches.open(CACHE_NAME).then(async (cache) => {
+      const hit = await cache.match(req);
+      if (hit) return hit;
+      const res = await fetch(req);
+      if (res && res.ok) {
+        event.waitUntil(cache.put(req, res.clone()));
+      }
+      return res;
+    })
+  );
+});
+`;
+
+export const packDistAssets = ({ distDir, commitSha }) => {
+  const packsDir = join(distDir, "packs");
+  mkdirSync(packsDir, { recursive: true });
+
+  // 1. Pack faces/*.json + audio/opus/**/*.json laugh-sound sidecars into 1 content-hashed JSON file.
+  const facesDir = join(distDir, "faces");
+  const indexPath = join(facesDir, "index.json");
+  let facesRel = null;
+  let packedFaceCount = 0;
+  let packedSidecarCount = 0;
+  if (existsSync(indexPath)) {
+    const index = JSON.parse(readFileSync(indexPath, "utf8"));
+    const rows = {};
+    for (const file of walkFiles(facesDir, (p) => p.endsWith(".json"))) {
+      const base = relative(facesDir, file);
+      if (base === "index.json") continue;
+      const id = base.replace(/\.json$/, "");
+      rows[id] = JSON.parse(readFileSync(file, "utf8"));
+      packedFaceCount++;
+    }
+    const sidecars = {};
+    const opusDir = join(distDir, "audio", "opus");
+    for (const file of walkFiles(opusDir, (p) => p.endsWith(".json"))) {
+      const key = posix(relative(distDir, file)); // e.g. "audio/opus/voice/F1.01.ogg.json" or "audio/opus/voice/F1.01.json"
+      sidecars[key] = JSON.parse(readFileSync(file, "utf8"));
+      packedSidecarCount++;
+    }
+    const buf = Buffer.from(JSON.stringify({ v: 1, index, rows, sidecars }));
+    const hash = sha8(buf);
+    facesRel = `packs/faces.${hash}.json`;
+    writeFileSync(join(distDir, facesRel), buf);
+    // Remove unpacked duplicates from dist/ so dist/ stays lean.
+    for (const file of walkFiles(facesDir, (p) => p.endsWith(".json"))) rmSync(file);
+    for (const file of walkFiles(opusDir, (p) => p.endsWith(".json"))) rmSync(file);
+  }
+
+  // 2. Pack audio/opus/**/*.ogg into <= 8 MB content-hashed binary packs ordered by first need (B2939 (ii)):
+  //    Tier 0: decode-test.ogg + ambience beds (sfx/bed.*) -> small fast Pack 0 (~1.6 MB)
+  //    Tier 1: opening voice lines (A1.*, E1.*, E2.*) -> small fast Pack 1 (~1 MB)
+  //    Tier 2: remaining first-night voice lines (parts A, B, C; blocks D1, D5, E9)
+  //    Tier 3: remaining game sfx (sfx/*)
+  //    Tier 4: later-night voice lines
+  //    Tier 5: music (firstLoad: false) -> isolated packs at the end, never pulled on cold load
+  const opusDir = join(distDir, "audio", "opus");
+  const oggFiles = walkFiles(opusDir, (p) => p.endsWith(".ogg"));
+  let audioIndexRel = null;
+  const audioPacks = [];
+  const firstLoadAudioPacks = new Set();
+  if (oggFiles.length) {
+    const FIRST_NIGHT_PARTS = new Set(["A", "B", "C"]);
+    const FIRST_NIGHT_BLOCKS = new Set(["D1", "D5", "E1", "E2", "E9"]);
+    const OPENING_VOICE_BLOCKS = new Set(["A1", "E1", "E2"]);
+    // Also respect firstLoad: false from audio/manifest.json if present.
+    const deferredFiles = new Set();
+    const audioManifestPath = join(distDir, "audio", "manifest.json");
+    if (existsSync(audioManifestPath)) {
+      try {
+        const am = JSON.parse(readFileSync(audioManifestPath, "utf8"));
+        for (const item of Object.values(am.items || {})) {
+          if (item && item.firstLoad === false && Array.isArray(item.pieces)) {
+            for (const p of item.pieces) {
+              if (p && typeof p.file === "string") deferredFiles.add(`${p.file}.ogg`);
+            }
+          }
+        }
+      } catch {
+        // ignore malformed manifest
+      }
+    }
+    const tierOf = (rel) => {
+      if (rel === "decode-test.ogg" || rel.startsWith("sfx/bed.")) return 0;
+      if (rel.startsWith("music/") || deferredFiles.has(rel)) return 5;
+      if (rel.startsWith("voice/")) {
+        const name = rel.slice("voice/".length);
+        const block = name.split(".")[0];
+        const part = block[0];
+        if (OPENING_VOICE_BLOCKS.has(block)) return 1;
+        if (FIRST_NIGHT_PARTS.has(part) || FIRST_NIGHT_BLOCKS.has(block)) return 2;
+        return 4;
+      }
+      if (rel.startsWith("sfx/")) return 3;
+      return 4;
+    };
+    oggFiles.sort((a, b) => {
+      const ra = posix(relative(opusDir, a));
+      const rb = posix(relative(opusDir, b));
+      return tierOf(ra) - tierOf(rb) || ra.localeCompare(rb);
+    });
+    const entries = {};
+    let curChunks = [];
+    let curBytes = 0;
+    let curTier = null;
+    const flush = () => {
+      if (!curChunks.length) return;
+      const buf = Buffer.concat(curChunks);
+      const hash = sha8(buf);
+      const rel = `packs/audio-${audioPacks.length}.${hash}.bin`;
+      writeFileSync(join(distDir, rel), buf);
+      audioPacks.push(rel);
+      if (curTier !== null && curTier <= 3) firstLoadAudioPacks.add(rel);
+      curChunks = [];
+      curBytes = 0;
+    };
+    for (const file of oggFiles) {
+      const relInOpus = posix(relative(opusDir, file));
+      const tier = tierOf(relInOpus);
+      const data = readFileSync(file);
+      // Flush at tier boundaries so fast opening packs (0: beds, 1: opening voice) and music (5) stay isolated.
+      if (curChunks.length > 0 && (tier !== curTier || curBytes + data.length > MAX_AUDIO_PACK_BYTES)) {
+        flush();
+      }
+      curTier = tier;
+      const packIdx = audioPacks.length;
+      const key = posix(relative(distDir, file)); // e.g. "audio/opus/voice/C1.01.ogg"
+      entries[key] = [packIdx, curBytes, data.length];
+      curChunks.push(data);
+      curBytes += data.length;
+    }
+    flush();
+    const indexBuf = Buffer.from(JSON.stringify({ v: 1, packs: audioPacks, entries }));
+    const indexHash = sha8(indexBuf);
+    audioIndexRel = `packs/audio-index.${indexHash}.json`;
+    writeFileSync(join(distDir, audioIndexRel), indexBuf);
+    for (const file of oggFiles) rmSync(file);
+  }
+
+  const sizes = {};
+  if (facesRel) sizes[facesRel] = statSync(join(distDir, facesRel)).size;
+  if (audioIndexRel) sizes[audioIndexRel] = statSync(join(distDir, audioIndexRel)).size;
+  for (const rel of audioPacks) sizes[rel] = statSync(join(distDir, rel)).size;
+  // Expected cold-load bytes for the loading bar: faces + audioIndex + first-load audio packs (excluding deferred music/later-night).
+  const totalBytes =
+    (facesRel ? sizes[facesRel] : 0) +
+    (audioIndexRel ? sizes[audioIndexRel] : 0) +
+    [...firstLoadAudioPacks].reduce((sum, rel) => sum + (sizes[rel] || 0), 0);
+
+  const manifest = {
+    v: 1,
+    commit: commitSha,
+    faces: facesRel,
+    audioIndex: audioIndexRel,
+    audioPacks,
+    sizes,
+    totalBytes,
+  };
+  writeFileSync(join(packsDir, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
+
+  // Mark built dist/index.html as having packs so src/core/packs.ts only fetches packs/manifest.json
+  // when packs were actually built (zero 404 requests in dev mode or unit tests without packs).
+  const indexHtmlPath = join(distDir, "index.html");
+  if (existsSync(indexHtmlPath)) {
+    const html = readFileSync(indexHtmlPath, "utf8");
+    if (!html.includes('name="vr-poker-packs"')) {
+      writeFileSync(
+        indexHtmlPath,
+        html.replace("</head>", '    <meta name="vr-poker-packs" content="1" />\n  </head>'),
+      );
+    }
+  }
+
+  // 3. Write dist/sw.js with commit-scoped cache name.
+  const cacheName = `vr-poker-${(commitSha || "dev").slice(0, 12)}`;
+  writeFileSync(join(distDir, "sw.js"), swSource(cacheName));
+
+  return {
+    facesRel,
+    packedFaceCount,
+    packedSidecarCount,
+    audioIndexRel,
+    audioPackCount: audioPacks.length,
+    packedOggCount: oggFiles.length,
+    cacheName,
+  };
+};

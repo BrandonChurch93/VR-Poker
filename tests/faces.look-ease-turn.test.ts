@@ -7,8 +7,9 @@
 // Sal at tick 81,204) and asserts his head's drawn step stays under 0.24 rad.
 // Row 2 tests wide look swings directly on lookAtTick + built Vince so the bar holds on any branch.
 import * as THREE from "three";
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
+import { readTheList } from "../src/sound/testing/listread";
 import { config } from "../src/core/config";
 import type { Vec3, World } from "../src/core/world";
 import { faceAt, HEAD_NUMBERS_STATED, lookAtTick } from "../src/faces";
@@ -22,6 +23,9 @@ const PIN_RAD = 0.24;
 const STEP_TICKS = config.clock.tickHz / config.clock.puppetStepHz;
 
 describe("B2177 (1): the look's ease lengthens with the turn so no drawn head step stands over 0.24 rad", () => {
+  beforeAll(async () => {
+    await readTheList();
+  });
   it("seed 3 tick 81,228: Vince's built head step around tick 81,204..81,252 stays under 0.24 rad", async () => {
     const held = new Map<string, unknown>();
     const lines = {

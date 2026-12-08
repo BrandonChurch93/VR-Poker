@@ -22,8 +22,9 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readData, sameWords, MODELS, TOOL, readLanguages, languageOf, languageKey } from "./hear.mjs";
 import { wordsOf } from "./lib/words.mjs";
-import { TIMING, STATE, BY, SECOND_WAY, ENVELOPE, HEARD_WORDS, namedForSecondWay, namedRuleOf, namedForEnvelope, namedForHeardWords, firstWordFromSound, startsAfterSilence, unknownOf, wordsOfTiming, soundOfSamples, onSound, outsideSound, silenceInside, compareWords, timeRow, mayHaveWordlessStart, wordlessRuleOf, OUTSIDE_WORDS, soundOutsideWords, loudestIn, FIRST_WORD_START, ruledFirstWordStart, withFirstWordStart } from "./lib/retime.mjs";
+import { TIMING, STATE, BY, SECOND_WAY, ENVELOPE, HEARD_WORDS, namedForSecondWay, namedRuleOf, namedForEnvelope, namedForHeardWords, firstWordFromSound, startsAfterSilence, afterSilenceRuleOf, unknownOf, wordsOfTiming, soundOfSamples, onSound, outsideSound, silenceInside, compareWords, timeRow, mayHaveWordlessStart, wordlessRuleOf, OUTSIDE_WORDS, soundOutsideWords, loudestIn, FIRST_WORD_START, ruledFirstWordStart, withFirstWordStart, RULED_PLACED, placedByRuling, measuredWordlessStart } from "./lib/retime.mjs";
 import { REST9 } from "./lib/rest.mjs";
+import { headTrimRow, moveCut, moveAligned } from "./lib/headtrim.mjs";
 
 export { TIMING, STATE, BY, SECOND_WAY, wordsOfTiming, soundOfSamples, compareWords, timeRow };
 
@@ -124,6 +125,17 @@ export const timeCuts = ({ cutsDir = path.join(root, "audio/voice/cuts"), ids = 
     if (!fs.existsSync(file) || !fs.existsSync(wav)) continue;
     const cut = JSON.parse(fs.readFileSync(file, "utf8"));
     if (!cut.id) continue;
+    // A row whose head the lead had trimmed (lib/headtrim.mjs): it is timed on its untrimmed cut, which is kept, and
+    // its times are moved by the trim's length at the end of the loop below.
+    const trimRow = headTrimRow(id);
+    if (trimRow && cut.timing?.headTrim) {
+      const uWav = path.join(root, `${trimRow.untrimmed}.wav`);
+      const uJson = path.join(root, `${trimRow.untrimmed}.json`);
+      if (!fs.existsSync(uWav) || !fs.existsSync(uJson) || shaOf(uWav).slice(0, 16) !== trimRow.sha16) throw new Error(`The untrimmed cut of ${id} (${trimRow.untrimmed}.wav and .json, sha256 ${trimRow.sha16}...) is not on this machine as the table names it: the row cannot be timed.`);
+      const uCut = JSON.parse(fs.readFileSync(uJson, "utf8"));
+      rows.push({ id, file: uJson, wav: uWav, cut: uCut, came: cameOf(uCut), trimmed: { file, wav, seconds: cut.timing.headTrim.seconds, before: cut.timing.headTrim.before, untrimmed: { wav: `${trimRow.untrimmed}.wav`, json: `${trimRow.untrimmed}.json`, sha16: trimRow.sha16 } } });
+      continue;
+    }
     rows.push({ id, file, wav, cut, came: cameOf(cut) });
   }
   const lines = rows.filter((r) => r.cut.kind === "line" && wordsOfTiming(r.came).length);
@@ -150,8 +162,15 @@ export const timeCuts = ({ cutsDir = path.join(root, "audio/voice/cuts"), ids = 
     const inItsLanguage = language ? [heard[languageKey(sha, language)]].filter((h) => h && Array.isArray(h.words)) : [];
     const hearings = [...inItsLanguage, ...english].map((h) => ({ model: h.model, ...(h.language ? { language: h.language } : {}), words: h.words }));
     const heardWords = byHeardWords && r.cut.kind === "line" ? wordsBothHeard(r, english, sameWord, data, run) : null;
-    const second = (isRestCut(r.cut) || named || envelope || byHeardWords) && r.cut.kind === "line" ? { ...(named ? { named: true, rule: namedRuleOf(r.id) } : {}), ...(named && startsAfterSilence(r.id) ? { afterSilence: true, afterSilenceRule: SECOND_WAY.named.afterSilence.rule } : {}), ...(named && unknownOf(r.id) ? { unknown: unknownOf(r.id) } : {}), ...(envelope ? { envelope: true, envelopeRule: ENVELOPE.rule } : {}), ...(heardWords ? { heardWords } : {}), hearings, sameWord, syllables: mayHaveWordlessStart(r.id, leadRows) ? wordless.syllables : [], wordlessRule: wordlessRuleOf(r.id) ?? undefined } : null;
+    const ruled = placedByRuling(r.id); // B2143 (2): rows the lead placed, the aligner's times as they stand
+    const second = (isRestCut(r.cut) || named || envelope || byHeardWords || ruled) && r.cut.kind === "line" ? { ...(ruled ? { ruled: true, ruledRule: RULED_PLACED.rule } : {}), ...(named ? { named: true, rule: namedRuleOf(r.id) } : {}), ...(named && startsAfterSilence(r.id) ? { afterSilence: true, afterSilenceRule: afterSilenceRuleOf(r.id) } : {}), ...(named && unknownOf(r.id) ? { unknown: unknownOf(r.id) } : {}), ...(envelope ? { envelope: true, envelopeRule: ENVELOPE.rule } : {}), ...(heardWords ? { heardWords } : {}), hearings, sameWord, syllables: mayHaveWordlessStart(r.id, leadRows) ? wordless.syllables : [], wordlessRule: wordlessRuleOf(r.id) ?? undefined } : null;
     r.verdict = timeRow({ kind: r.cut.kind, characters: r.came }, r.aligned, r.sound, TIMING, second);
+    // B1200 (b), wired in the commit that places the row (B2143 (2)): the MEASURED sound before the first word of a
+    // listed row whose span the lead named; `heard` is empty, for no hearing wrote it (the faces' owner's answer).
+    if (r.cut.kind === "line" && r.verdict.passed === true && !r.verdict.wordlessStart) {
+      const ws = measuredWordlessStart(r.id, r.sound, r.verdict.wordTimes, leadRows);
+      if (ws) r.verdict.wordlessStart = { start: ws.start, end: ws.end, heard: "", measured: true, by: "the file's own sound (MEASURED), no hearing", rule: ws.rule };
+    }
     // B1420 (2), (3): the start of the first word of a row the lead named for it, where he ruled it; only for a row whose timing passed.
     const ruledStart = r.cut.kind === "line" && r.verdict.passed === true ? withFirstWordStart(r.verdict.characters, r.sound, ruledFirstWordStart(r.id)) : null;
     if (ruledStart) r.verdict = { ...r.verdict, characters: ruledStart.characters, wordTimes: wordsOfTiming(ruledStart.characters).map((w) => ({ w: w.w, start: Math.round(w.start * 1000) / 1000, end: Math.round(w.end * 1000) / 1000 })), firstWordStart: ruledStart.firstWordStart };
@@ -163,13 +182,28 @@ export const timeCuts = ({ cutsDir = path.join(root, "audio/voice/cuts"), ids = 
       for (const side of ["before", "after"]) if (outside[side]) outside[side].loudest = loudestIn(samples, 48000, outside[side].start, outside[side].end);
       r.verdict.soundOutsideWords = outside;
     }
-    if (write) {
+    if (write || r.trimmed) {
       const next = { ...r.cut, characters: r.verdict.characters, wordTimes: r.verdict.wordTimes, timing: timingOf(r.verdict, r.sound, shaOf(r.wav).slice(0, 16)) };
       delete next.charactersAsCame;
       if (r.verdict.state === STATE.again || r.verdict.state === STATE.second || r.verdict.state === STATE.envelope || r.verdict.state === STATE.heardWords || r.verdict.endMoved?.length) next.charactersAsCame = r.came;
       const text = JSON.stringify(next, null, 1) + "\n";
-      if (text !== fs.readFileSync(r.file, "utf8")) fs.writeFileSync(r.file, text);
+      if (write && text !== fs.readFileSync(r.file, "utf8")) fs.writeFileSync(r.file, text);
       r.cut = next;
+    }
+    if (r.trimmed) {
+      // The row from here on is the trimmed cut: its file, its sound MEASURED on it, and every time moved.
+      const t = r.trimmed;
+      const sound = soundOfFile(t.wav);
+      const moved = moveCut(r.cut, t.seconds, { sound, sha16: shaOf(t.wav).slice(0, 16), untrimmed: t.untrimmed, before: t.before });
+      const text = JSON.stringify(moved, null, 1) + "\n";
+      if (write && text !== fs.readFileSync(t.file, "utf8")) fs.writeFileSync(t.file, text);
+      r.verdict = { ...r.verdict, characters: moved.characters, wordTimes: moved.wordTimes, headTrim: moved.timing.headTrim };
+      r.aligned = moveAligned(r.aligned, t.seconds);
+      r.came = cameOf(moved);
+      r.sound = sound;
+      r.file = t.file;
+      r.wav = t.wav;
+      r.cut = moved;
     }
   }
   return rows;
@@ -197,7 +231,8 @@ export const timingOf = (v, sound, cutSha = null) => ({
   cut: cutSha,
   sound: { from: sound.from, to: sound.to },
   firstWordAfterSound: firstWordGap(v.wordTimes, sound),
-  ...(v.wordlessStart ? { wordlessStart: { ...v.wordlessStart, note: "the file starts with a sound that is no word of the row: `start` is the file's first sounding slice (MEASURED), `end` the start of the row's first word as the hearing places it, `heard` what that hearing wrote for it (STATED by a tool, not a hearing by a person); every syllable of it is on the config's list of wordless syllables and the script's `sound_lead` asks for a wordless sound there" } } : {}),
+  ...(v.wordlessStart ? { wordlessStart: { ...v.wordlessStart, note: v.wordlessStart.measured === true ? "the file sounds before the row's first word and the script's `sound_lead` asks for a wordless sound there: `start` is the file's first sounding slice and `end` the end of that sound as the lead named it, read off the file (MEASURED); `heard` is empty, for no hearing wrote a syllable for it. What the sound is: UNKNOWN until a person has heard it" : "the file starts with a sound that is no word of the row: `start` is the file's first sounding slice (MEASURED), `end` the start of the row's first word as the hearing places it, `heard` what that hearing wrote for it (STATED by a tool, not a hearing by a person); every syllable of it is on the config's list of wordless syllables and the script's `sound_lead` asks for a wordless sound there" } } : {}),
+  ...(v.ruled ? { ruled: { ...v.ruled, note: "the lead named this row: the forced aligner placed every word inside the file's sound, and its own measure names a fault in its answer (`fault`; `scores`: its own score for each word, 0 to 1). The times ship as the tool gave them, so that a caption and a mouth follow the sound; the row is listen-first for that fault. A tool's times (STATED), heard by nobody: whether the row says its words is UNKNOWN until Brandon has heard it." } } : {}),
   ...(v.firstWordStart ? { firstWordStart: { ...v.firstWordStart, unknown: FIRST_WORD_START.unknown, note: "the first word starts at `to` and not at `from`, where the row's timing had placed it: only the word's first letter moves, it ends where it ended, and no other word moves. `asked` is the start the ruling names; a word never starts before the file's first sounding slice (MEASURED)." } } : {}),
   ...(v.soundOutsideWords ? { soundOutsideWords: { ...v.soundOutsideWords, seconds: OUTSIDE_WORDS.seconds, rule: OUTSIDE_WORDS.rule, unknown: OUTSIDE_WORDS.unknown, note: "MEASURED: the file sounds and no word of the row is placed there. `after` runs from the end of the row's last word to the end of the file's last sounding slice; `before` from the start of the file's first sounding slice to the start of the row's first word, written only for a row whose script asks for no wordless sound at its start. A stretch is written when it is longer than `seconds`; `sounds` is how much of it sounds, in seconds (slices of 0.01 s within 40 dB of the file's peak); `loudest` is the stretch's loudest slice: `at` its start in seconds from the file's start, `dbUnderPeak` how far its loudest sample lies under the file's own peak." } } : {}),
   ...(v.moved ? { movedBy: { start: v.moved.start, end: v.moved.end, note: "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end" } } : {}),

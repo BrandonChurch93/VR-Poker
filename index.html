@@ -17,26 +17,29 @@
       [hidden] { display: none !important; }
 
       /* The bare picture: capture, autopilot and face modes, and the game once the player sits. */
-      #stage { flex: 1 1 0; min-height: 0; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
-      #view { max-width: 100%; max-height: 100%; display: block; }
+      #stage { flex: 1 1 0; min-height: 0; position: relative; overflow: hidden; container-type: size; display: flex; align-items: center; justify-content: center; }
+      #view { width: min(100cqw, calc(100cqh * 16 / 9)); height: min(100cqh, calc(100cqw * 9 / 16)); max-width: 100%; max-height: 100%; display: block; }
       /* The note keeps one height whatever its words, so the picture never changes size as they change; words
-         past its rows are reached by scrolling it. --note-rows is set by src/main.ts (more with ?stats=1). */
+         past its rows are reached by scrolling it. --note-rows is set by src/main.ts (more with ?stats=1).
+         B2821 (2): hidden by default on the player's page (toggled with ` or ?stats=1). */
       #note { flex: none; box-sizing: border-box; height: calc(var(--note-rows, 5) * 1.4em + 13px); overflow-y: auto; font-size: 15px; line-height: 1.4; color: var(--ink); background: var(--wall); border-top: 1px solid var(--edge); padding: 6px 12px; }
       #note:empty { display: none; }
-      #still, #stand-in-note, #panel { display: none; }
+      #still, #panel { display: none; }
 
       /* The page: the picture above, the words and the button under it, so nothing covers the men. */
       body[data-page]:not([data-page="seated"]) #page { position: fixed; inset: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
       body[data-page]:not([data-page="seated"]) #stage { position: relative; inset: auto; min-height: 0; overflow: hidden; }
-      body[data-page]:not([data-page="seated"]) #still { display: block; position: absolute; inset: 0; }
-      #still svg { width: 100%; height: 100%; display: block; }
+      body[data-page]:not([data-page="seated"]) #still { display: flex; align-items: center; justify-content: center; position: absolute; inset: 0; }
+      #still img { width: min(100cqw, calc(100cqh * 16 / 9)); height: min(100cqh, calc(100cqw * 9 / 16)); max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
       body[data-page]:not([data-page="seated"])[data-picture="still"] #view { display: none; }
       body[data-page]:not([data-page="seated"])[data-picture="game"] #still { display: none; }
-      body[data-page]:not([data-page="seated"]) #stand-in-note { display: block; position: absolute; left: 10px; top: 8px; margin: 0; font-size: 13px; color: var(--ink); background: rgba(13, 10, 8, 0.7); padding: 3px 8px; border-radius: 4px; }
-      body[data-page]:not([data-page="seated"]) #panel { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px 24px; padding: 14px 24px 16px; background: var(--wall); border-top: 1px solid var(--edge); }
+      body[data-page]:not([data-page="seated"]) #panel { position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px 24px; padding: 14px 24px 16px; background: var(--wall); border-top: 1px solid var(--edge); }
       body[data-page]:not([data-page="seated"]) #note { display: none; }
+      #load-bar { position: absolute; top: 0; left: 0; height: 3px; width: 0%; background: var(--brass); pointer-events: none; transition: width 120ms linear; }
+      @media (prefers-reduced-motion: reduce) { #load-bar { transition: none; } }
       #title { grid-column: 1; margin: 0; font-size: 18px; font-weight: 600; letter-spacing: 0.04em; color: var(--quiet); }
       #controls { grid-column: 2; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+      #load-label { grid-column: 3; justify-self: start; font-size: 15px; color: var(--quiet); white-space: nowrap; font-variant-numeric: tabular-nums; }
       #say { grid-column: 1 / -1; margin: 0; text-align: center; font-size: 17px; max-width: 46em; justify-self: center; }
       #say:empty { display: none; }
       #small { display: flex; gap: 18px; }
@@ -44,7 +47,8 @@
       button { font: inherit; color: inherit; cursor: pointer; }
       #sit { min-width: 220px; padding: 12px 32px; font-size: 22px; font-weight: 650; color: var(--brass-ink); background: var(--brass); border: 2px solid #f1c877; border-radius: 10px; }
       #sit:hover { background: #ecbd63; }
-      #sit[aria-busy="true"] { background: #b08a48; cursor: progress; }
+      #sit:disabled, #sit[aria-busy="true"] { opacity: 0.45; cursor: progress; }
+      #sit:disabled:hover, #sit[aria-busy="true"]:hover { background: var(--brass); }
       .small, .close, #probe-copy { padding: 4px 10px; font-size: 14px; color: var(--quiet); background: transparent; border: 1px solid transparent; border-radius: 6px; text-decoration: underline; text-underline-offset: 3px; }
       .small:hover, .close:hover, #probe-copy:hover { color: var(--ink); border-color: var(--edge); }
       .close, #probe-copy { color: var(--ink); border-color: var(--edge); text-decoration: none; padding: 6px 16px; }
