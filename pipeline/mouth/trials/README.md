@@ -1952,3 +1952,26 @@ the one pair its builder named for the join under B3499, over 5e7c5e7b2 of the p
 from 0.577 to 0.308 is in 8739fea96's own film file: the steps of mouthSmileLeft, mouthSmileRight and cheekSquintLeft at the lids, about halved
 against 5429ff370's. A fit made again on 8739fea96 gives the same bytes; the newer pair on that branch reads further out (0.885). No pair is made
 and none is named to the joiner: B3762 (2)'s two cases both read no, and a mend of the lids' steps is a change in Sal's head's file, not the fit's.
+
+## Vince's corners at the laugh, by part (vcorners.py; vrow.sh's front stills, no draw; 8:42 AM MT, Dec 8)
+To Vince's head's builder's question of 8:31 AM MT (two readers' words on the join's laugh: a black wedge with a lit rim at one corner; lit flaps, a
+lit red slab and a black triangle at the other): which px are the inside's and which the skin's. My stills are the front view of vrow.sh (his laugh's
+peak, 1,280 by 720), NOT the readers' sheet's view; the picture's left is Vince's right. A corner = the outer fifth of the opening's width, every px
+between the opening's top and bottom in each column. Lum classes in the lit still: black under 5, lit 100 and over. Base = the join's pair (film
+94558afb, rough f12b7c71); VT58 = my fit's trial.
+| cell, corner | black px: of them the lining's | lit px by part |
+|---|---|---|
+| base rough, picture's left | 0 | gum 1,009; upper row 930; skin 104; lining 38 |
+| base rough, picture's right | 658: 658 | upper row 841; gum 768; skin 224; the stick 221; lining 49 |
+| base film, picture's left | 56: 54 (upper row 2) | gum 1,078; upper row 450; skin 83; lining 9 |
+| base film, picture's right | 547: 546 (skin 1) | gum 882; upper row 658; skin 513; the stick 331; lining 55 |
+| VT58 rough, picture's left | 0 | upper row 576; skin 43; lining 28 |
+| VT58 rough, picture's right | 0 | upper row 520; the stick 221; skin 65; lining 54 |
+| VT58 film, picture's left | 1,479: 1,479 | upper row 479; skin 49; lining 9 |
+| VT58 film, picture's right | 1,061: 1,060 (skin 1) | upper row 538; skin 471; the stick 220; lining 71 |
+("The stick" = px where the part mask's still equals the lit still: not the head's mesh. A few px named part 6 or 7 are px mixed at an edge.)
+So in these stills: the black wedge is the inside's lining (part 5), all but 1 or 2 px; the lit red slab is the inside's gum (part 4), lit at 768 to
+1,078 px a corner on the base and at 0 px on VT58 (VT58 shows no gum there); the small teeth at the ends are the upper row (part 1); the skin's lit
+px inside the corners' span are 83 to 224 on the picture's left and rough, 471 to 513 at the picture's right on film (the strip beside the wedge's
+outer end). VT58's film shows MORE black at the corners than the base (1,479 and 1,061 px against 56 and 547): NOT MET against the readers' copy
+(a soft dark brown wedge, 1 px black), and it is the piece's.
