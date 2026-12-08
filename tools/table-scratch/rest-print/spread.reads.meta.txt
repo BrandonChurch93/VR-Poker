@@ -1,0 +1,12 @@
+rest7 seed 1987 start 08:32:07 load 0.54
+rest7 seed 1987 end 08:32:58 load 0.85
+rest7 seed 2 start 08:32:58 load 0.85
+rest7 seed 2 end 08:33:49 load 1.12
+rest7 seed 3 start 08:33:49 load 1.12
+rest7 seed 3 end 08:34:41 load 1.05
+rest5+rest3 seed 1987 start 08:34:41
+rest5+rest3 seed 1987 end 08:35:39
+rest5+rest3 seed 2 start 08:35:39
+rest5+rest3 seed 2 end 08:36:36
+rest5+rest3 seed 3 start 08:36:36
+rest5+rest3 seed 3 end 08:37:34

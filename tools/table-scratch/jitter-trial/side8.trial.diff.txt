@@ -1,0 +1,81 @@
+diff --git a/src/scenes/table/index.ts b/src/scenes/table/index.ts
+index 5633c487c..7c095be09 100644
+--- a/src/scenes/table/index.ts
++++ b/src/scenes/table/index.ts
+@@ -389,7 +389,7 @@ export const system: System = {
+       }
+       // A held thing that meets the rail on this tick: one "struck" row (queries.ts, readStruck; B2817 (6)). Read before it is carried there.
+       if (hand.holds !== null) readStruck(things, hand.holds, grip, safeTick, clock.tickHz, Math.round(handsTuning.knockAgainSeconds * clock.tickHz), was.holds !== hand.holds);
+-      if (hand.holds !== null) carry(things, hand.holds, side, grip, headsOf(world.men));
++      if (hand.holds !== null) carry(things, hand.holds, side, grip, headsOf(world.men), Math.sqrt((now[0] - was.p[0]) ** 2 + (now[1] - was.p[1]) ** 2 + (now[2] - was.p[2]) ** 2));
+       else if (was.holds === null) {
+         // A knock the hands unit read from the real knuckles comes first; the stand-in reading of the
+         // wrist is for a hand nobody steps. One knock is one knock: none again from the same hand at once.
+diff --git a/src/scenes/table/queries.ts b/src/scenes/table/queries.ts
+index ae1be16f8..a616c8154 100644
+--- a/src/scenes/table/queries.ts
++++ b/src/scenes/table/queries.ts
+@@ -260,7 +260,7 @@ export const heldPoseOf = (things: ThingsSlice, id: string, thing: Pose): Pose =
+ };
+ 
+ /** What a hand holds goes where the hand is. */
+-export const carry = (things: ThingsSlice, id: string, side: HandSide, grip: Pose, heads?: HeadsSaid) => {
++export const carry = (things: ThingsSlice, id: string, side: HandSide, grip: Pose, heads?: HeadsSaid, handStepM?: number) => {
+   const safeGrip: Pose = { p: grip.p, q: qUnit(grip.q) };
+   if (id === FAN_ID) return void poseFan(things, "You", safeGrip, side, heads);
+   const t = thingById(things, id);
+@@ -270,7 +270,7 @@ export const carry = (things: ThingsSlice, id: string, side: HandSide, grip: Pos
+   // A tall thing held leaning is as wide as it is tall for this: nothing held is ever in a solid.
+   const half = kindOf(t.kind).tips ? Math.max(kindOf(t.kind).size[0], kindOf(t.kind).size[1]) / 2 : halfOf(t);
+   // With the men's drawn heads handed on by the step, a man is his head over his shoulders (things.ts, keepOut).
+-  const out = keepOut(pose.p, half, radiusOf(t), heads);
++  const out = keepOut(pose.p, half, radiusOf(t), heads, handStepM !== undefined && handStepM < 0.015 ? t.p : undefined);
+   // The hand through his head's middle: the thing goes round his head to the far side, not there in one tick.
+   // (`roundX`, `roundZ`: where it was put on its way round, on the tick before; `roundHx`, `roundHy`, `roundHz`:
+   // where the hand had it then. They hold only while it is still there.)
+diff --git a/src/scenes/table/things.ts b/src/scenes/table/things.ts
+index 4aee087d8..a2ef2c711 100644
+--- a/src/scenes/table/things.ts
++++ b/src/scenes/table/things.ts
+@@ -719,7 +719,8 @@ export const headTopOnLeg = (headsSaid: HeadsSaid, ax: number, ay: number, az: n
+   }
+   return top;
+ };
+-export const keepOut = (p: Vec3, half: number, radius: number, headsSaid: HeadsSaid = NO_HEADS_SAID): Vec3 => {
++export const SIDE_TRIAL = { nearM: Number((globalThis as unknown as { process?: { env?: Record<string, string> } }).process?.env?.ZZ_NEAR ?? 0), gainM: 0 };
++export const keepOut = (p: Vec3, half: number, radius: number, headsSaid: HeadsSaid = NO_HEADS_SAID, now?: Readonly<Vec3>): Vec3 => {
+   const heads = headSolidsOf(headsSaid);
+   const px = Array.isArray(p) ? p[0] : NaN;
+   const py = Array.isArray(p) ? p[1] : NaN;
+@@ -738,8 +739,29 @@ export const keepOut = (p: Vec3, half: number, radius: number, headsSaid: HeadsS
+     if (hd === null || y - half < hd.y - hd.up - POST_TOP_SLACK) {
+       const d = hyp2(x - m.x, z - m.z);
+       if (d < m.r + radius) {
+-        const nx = d > 1e-9 ? (x - m.x) / d : 0;
+-        const nz = d > 1e-9 ? (z - m.z) / d : 1;
++        let nx = d > 1e-9 ? (x - m.x) / d : 0;
++        let nz = d > 1e-9 ? (z - m.z) / d : 1;
++        // TRIAL: the hand nearer his seat's axis than `nearM`: the direction the thing has now.
++        if (now !== undefined && d < SIDE_TRIAL.nearM) {
++          const dn = hyp2(now[0] - m.x, now[2] - m.z);
++          if (dn > 1e-6) {
++            nx = (now[0] - m.x) / dn;
++            nz = (now[2] - m.z) / dn;
++          }
++        }
++        // TRIAL 2: the place on the hand's side is under `gainM` nearer the hand than the place on the thing's own side: the thing's own.
++        if (now !== undefined && SIDE_TRIAL.gainM > 0) {
++          const dn = hyp2(now[0] - m.x, now[2] - m.z);
++          if (dn > 1e-6) {
++            const R = m.r + radius;
++            const bx = m.x + ((now[0] - m.x) / dn) * R;
++            const bz = m.z + ((now[2] - m.z) / dn) * R;
++            if (hyp2(bx - x, bz - z) - hyp2(m.x + nx * R - x, m.z + nz * R - z) < SIDE_TRIAL.gainM) {
++              nx = (now[0] - m.x) / dn;
++              nz = (now[2] - m.z) / dn;
++            }
++          }
++        }
+         x = m.x + nx * (m.r + radius);
+         z = m.z + nz * (m.r + radius);
+       }

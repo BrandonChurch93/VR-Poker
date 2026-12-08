@@ -1,0 +1,14 @@
+MEASURED the rest step's ways against Sal's head as a night has it at its lowest (its middle (-0.003, 1.149, -0.605), half (0.164, 0.243, 0.182)):
+  keys, whiskey_bottle between: 36 places, 20 went on a way of the rest step, highest top 1.080 m, the longest it lay before its way began 10 ticks, 0 not at home after; 0 places met his head, the most ticks with the middle in it 0, with his skin in the outline 0
+  house_card, whiskey_bottle between: 27 places, 27 went on a way of the rest step, highest top 1.031 m, the longest it lay before its way began 79 ticks, 0 not at home after; 0 places met his head, the most ticks with the middle in it 0, with his skin in the outline 0
+  ranking_card, whiskey_bottle between: 27 places, 27 went on a way of the rest step, highest top 1.046 m, the longest it lay before its way began 72 ticks, 0 not at home after; 0 places met his head, the most ticks with the middle in it 0, with his skin in the outline 0
+  your glass, whiskey_bottle between: 27 places, 19 went on a way of the rest step, highest top 1.115 m, the longest it lay before its way began 21 ticks, 0 not at home after; 0 places met his head, the most ticks with the middle in it 0, with his skin in the outline 0
+  keys, extinguisher between: 36 places, 20 went on a way of the rest step, highest top 1.180 m, the longest it lay before its way began 17 ticks, 0 not at home after; 0 places met his head, the most ticks with the middle in it 0, with his skin in the outline 0
+  house_card, extinguisher between: 27 places, 27 went on a way of the rest step, highest top 1.390 m, the longest it lay before its way began 83 ticks, 0 not at home after; 0 places met his head, the most ticks with the middle in it 0, with his skin in the outline 0
+  ranking_card, extinguisher between: 27 places, 27 went on a way of the rest step, highest top 1.389 m, the longest it lay before its way began 74 ticks, 0 not at home after; 0 places met his head, the most ticks with the middle in it 0, with his skin in the outline 0
+  your glass, extinguisher between: 27 places, 19 went on a way of the rest step, highest top 1.215 m, the longest it lay before its way began 33 ticks, 0 not at home after; 0 places met his head, the most ticks with the middle in it 0, with his skin in the outline 0
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  4 failed | 35 passed | 1 expected fail (40)
+   Duration  51.70s (transform 2.16s, setup 0ms, import 2.73s, tests 48.77s, environment 0ms)

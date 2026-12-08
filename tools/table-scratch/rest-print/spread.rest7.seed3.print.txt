@@ -1,0 +1,20 @@
+
+ RUN  v4.1.12 /tmp/wt
+
+stdout | tests/zz_rest7s.test.ts > zz > rest7
+ZZREST7
+the night's heads at their lowest over the table (7200 ticks, seed 3): Sal 0.932 m, middle (-0.003, 1.149, -0.605), half (0.164, 0.243, 0.182), ticks with skin over the table under 1.17 m: 7050; Vince 1.152 m, middle (-0.684, 1.291, -0.001), half (0.137, 0.190, 0.156), ticks with skin over the table under 1.17 m: 55; Donnie 1.208 m, middle (0.730, 1.256, -0.002), half (0.128, 0.198, 0.142), ticks with skin over the table under 1.17 m: 0
+keys at (-0.15, -0.44), a extinguisher 0.5 of the way home: slowest tick after it is laid, five worlds in a row, ms: 0.49 (tick 0), 0.38 (tick 0), 0.39 (tick 0), 0.37 (tick 0), 0.44 (tick 0); ticks middle in a head 0, skin 0, top 0.000
+ranking_card at (0.15, -0.5), a whiskey_bottle 0.25 of the way home: slowest tick after it is laid, five worlds in a row, ms: 4.01 (tick 16), 2.70 (tick 16), 1.59 (tick 43), 1.26 (tick 16), 1.71 (tick 26); ticks middle in a head 0, skin 0, top 0.805
+ranking_card at (0, -0.44), a extinguisher 0.25 of the way home: slowest tick after it is laid, five worlds in a row, ms: 0.65 (tick 6), 0.56 (tick 7), 0.56 (tick 7), 0.56 (tick 7), 1.58 (tick 41); ticks middle in a head 0, skin 0, top 0.805
+house_card at (-0.1, -0.5), a extinguisher 0.25 of the way home: slowest tick after it is laid, five worlds in a row, ms: 0.39 (tick 6), 0.51 (tick 6), 0.58 (tick 6), 0.45 (tick 6), 0.41 (tick 6); ticks middle in a head 0, skin 0, top 1.131
+glass at (-0.05, -0.5), a extinguisher 0.25 of the way home: slowest tick after it is laid, five worlds in a row, ms: 8.12 (tick 5), 4.08 (tick 5), 2.55 (tick 5), 2.27 (tick 5), 2.06 (tick 5); ticks middle in a head 0, skin 0, top 1.215
+
+ ✓  unit  tests/zz_rest7s.test.ts (1 test) 47758ms
+     ✓ rest7  47756ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  15:33:50
+   Duration  50.62s (transform 2.10s, setup 0ms, import 2.68s, tests 47.76s, environment 0ms)
+

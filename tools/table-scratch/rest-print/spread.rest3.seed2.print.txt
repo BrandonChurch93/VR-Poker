@@ -1,0 +1,37 @@
+
+ RUN  v4.1.12 /tmp/wt
+
+stdout | tests/zz_rest3s.test.ts > zz > rest3
+ZZREST3
+the night's heads at their lowest over the table (7200 ticks, seed 2): Sal 0.934 m, middle (-0.003, 1.151, -0.605), half (0.164, 0.243, 0.182), ticks with skin over the table under 1.17 m: 7092; Vince 1.145 m, middle (-0.684, 1.283, -0.001), half (0.137, 0.190, 0.156), ticks with skin over the table under 1.17 m: 48; Donnie 1.277 m, middle (0.755, 1.253, -0.016), half (0.128, 0.198, 0.142), ticks with skin over the table under 1.17 m: 0
+the rows' leaning heads
+  keys: 36 places, 20 went on by the rest step, highest top 0.812 m, not at home after 0; places that met a head 0, most ticks middle in a head 0, skin in outline 0
+  roll: 36 places, 0 went on by the rest step, highest top 0.000 m, not at home after 0; places that met a head 0, most ticks middle in a head 0, skin in outline 0
+  keys, a beer_bottle standing 0.25 of the way home: 36 places, 20 went on by the rest step, highest top 1.030 m, not at home after 0; places that met a head 0, most ticks middle in a head 0, skin in outline 0
+  roll, a beer_bottle standing 0.25 of the way home: 36 places, 0 went on by the rest step, highest top 0.000 m, not at home after 0; places that met a head 0, most ticks middle in a head 0, skin in outline 0
+  keys, a whiskey_bottle standing 0.25 of the way home: 36 places, 20 went on by the rest step, highest top 1.080 m, not at home after 0; places that met a head 0, most ticks middle in a head 0, skin in outline 0
+  roll, a whiskey_bottle standing 0.25 of the way home: 36 places, 0 went on by the rest step, highest top 0.000 m, not at home after 0; places that met a head 0, most ticks middle in a head 0, skin in outline 0
+  keys, a extinguisher standing 0.25 of the way home: 36 places, 20 went on by the rest step, highest top 1.180 m, not at home after 0; places that met a head 0, most ticks middle in a head 0, skin in outline 0
+  roll, a extinguisher standing 0.25 of the way home: 36 places, 0 went on by the rest step, highest top 0.000 m, not at home after 0; places that met a head 0, most ticks middle in a head 0, skin in outline 0
+  keys, a extinguisher standing 0.5 of the way home: 36 places, 20 went on by the rest step, highest top 1.138 m, not at home after 0; places that met a head 0, most ticks middle in a head 0, skin in outline 0
+  roll, a extinguisher standing 0.5 of the way home: 36 places, 0 went on by the rest step, highest top 0.000 m, not at home after 0; places that met a head 0, most ticks middle in a head 0, skin in outline 0
+the night's heads at their lowest
+  keys: 36 places, 20 went on by the rest step, highest top 0.812 m, not at home after 0; places that met a head 0, most ticks middle in a head 0, skin in outline 0
+  roll: 36 places, 0 went on by the rest step, highest top 0.000 m, not at home after 0; places that met a head 0, most ticks middle in a head 0, skin in outline 0
+  keys, a beer_bottle standing 0.25 of the way home: 36 places, 20 went on by the rest step, highest top 1.030 m, not at home after 0; places that met a head 0, most ticks middle in a head 0, skin in outline 0
+  roll, a beer_bottle standing 0.25 of the way home: 36 places, 0 went on by the rest step, highest top 0.000 m, not at home after 0; places that met a head 0, most ticks middle in a head 0, skin in outline 0
+  keys, a whiskey_bottle standing 0.25 of the way home: 36 places, 20 went on by the rest step, highest top 1.080 m, not at home after 0; places that met a head 0, most ticks middle in a head 0, skin in outline 0
+  roll, a whiskey_bottle standing 0.25 of the way home: 36 places, 0 went on by the rest step, highest top 0.000 m, not at home after 0; places that met a head 0, most ticks middle in a head 0, skin in outline 0
+  keys, a extinguisher standing 0.25 of the way home: 36 places, 20 went on by the rest step, highest top 1.180 m, not at home after 0; places that met a head 0, most ticks middle in a head 0, skin in outline 0
+  roll, a extinguisher standing 0.25 of the way home: 36 places, 0 went on by the rest step, highest top 0.000 m, not at home after 0; places that met a head 0, most ticks middle in a head 0, skin in outline 0
+  keys, a extinguisher standing 0.5 of the way home: 36 places, 20 went on by the rest step, highest top 1.138 m, not at home after 0; places that met a head 0, most ticks middle in a head 0, skin in outline 0
+  roll, a extinguisher standing 0.5 of the way home: 36 places, 0 went on by the rest step, highest top 0.000 m, not at home after 0; places that met a head 0, most ticks middle in a head 0, skin in outline 0
+
+ ✓  unit  tests/zz_rest3s.test.ts (1 test) 52903ms
+     ✓ rest3  52900ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  15:35:40
+   Duration  56.01s (transform 2.31s, setup 0ms, import 2.90s, tests 52.90s, environment 0ms)
+
