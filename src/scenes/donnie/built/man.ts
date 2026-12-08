@@ -278,6 +278,26 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     type Pace = { before: number; band: number; sip: boolean };
     const eased = (f: Face, offNow: number, pace: Pace | null): Face =>
       !pace ? lookEased(f, offNow) : pace.sip ? lookEased(lookPaced(f, pace.before, pace.band), offNow) : lookPaced(lookEased(f, offNow), pace.before, pace.band);
+    // THE READS OF ONE DRAWING SETTLE ONCE (the lead's B2995 (1), the ms a second start; Dec 7, 2026). The pace of a
+    // drawing reads the look on other steps' poses (`paceBeforeOf`, `walkOutPaceOf`, `joinedPaceOf`). Each read
+    // posed its step and wrote every bone's place in the room, the look's reader did it twice more, and each read
+    // then put the step being drawn back and wrote every bone again. Every one of these reads takes the eyes' and
+    // the mount's place by three.js's own getWorldPosition and getWorldQuaternion, which write the bones above them
+    // first, and `applyBody` writes all of them itself: so while the pace is read (`reading` over 0) the bones are
+    // only posed, and the step being drawn is put back, and every bone written, once, when the pace is read.
+    // Outside the pace's read everything is written as before.
+    let reading = 0;
+    let offDrawn = false;
+    const settle = (): void => {
+      if (reading > 0) offDrawn = true;
+      else root.updateMatrixWorld(true);
+    };
+    const backToDrawn = (always = true): void => {
+      if (reading > 0 || (!always && !offDrawn)) return;
+      offDrawn = false;
+      poseDrawn(drawn);
+      root.updateMatrixWorld(true);
+    };
     const faceOf = (at: number, offNow: number, pace: Pace | null = null): Face => {
       let face: Face;
       if (head && head.eyes.left && head.eyes.right) {
@@ -330,7 +350,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
         _keepChest.copy(chest.quaternion);
         applyBody(body, face);
         yawOnTop(chest, face.shoulders.yaw);
-        root.updateMatrixWorld(true);
+        settle();
         _v.copy(head.eyes.left.getWorldPosition(_a)).add(head.eyes.right.getWorldPosition(_b)).multiplyScalar(0.5);
         eyeHalfM = _a.distanceTo(_b) / 2;
         // The frame of the second reading: the one from which the reader's own turn of the head and the shoulders
@@ -343,7 +363,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
         body.neck.quaternion.copy(_keepNeck);
         body.head.quaternion.copy(_keepHead);
         chest.quaternion.copy(_keepChest);
-        root.updateMatrixWorld(true);
+        settle();
         face = eased(read(), offNow, pace);
       }
       return face;
@@ -389,16 +409,15 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
         }
         if (!exact) {
           poseDrawn(cameIn.before);
-          root.updateMatrixWorld(true);
+          settle();
           const at = Math.min(lookTickBefore(st), lookTickBefore({ actionSince: cameIn.since, lookSince: st.lookSince }));
           paceWas = { before: faceOf(at, wasSip ? 0 : lookOffAt(sips, cameIn.before, SIP_RELEASE.Donnie)).shoulders.yaw, band: cameIn.band, sip: wasSip };
         }
       }
       poseDrawn(was);
-      root.updateMatrixWorld(true);
+      settle();
       const before = faceOf(lookTickBefore(st), sip || entered.step > 0 ? 0 : lookOffAt(sips, was, SIP_RELEASE.Donnie), paceWas).shoulders.yaw;
-      poseDrawn(drawn);
-      root.updateMatrixWorld(true);
+      backToDrawn();
       return before;
     };
     // A WALK-OUT BEFORE THE GRAB (the lead's B2978 (1), Dec 7, 2026: "on a walk-out before the grab the turn keeps
@@ -433,11 +452,10 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
       const cameIn = enteredBeforeOf(stSip, k, names);
       if (!cameIn) return null;
       poseDrawn(cameIn.before);
-      root.updateMatrixWorld(true);
+      settle();
       const at = Math.min(lookTickBefore(st), lookTickBefore({ actionSince: cameIn.since, lookSince: st.lookSince }));
       const before = faceOf(at, 0).shoulders.yaw;
-      poseDrawn(drawn);
-      root.updateMatrixWorld(true);
+      backToDrawn();
       const band = shouldersBandAt(d.step + 1);
       return band < SHOULDERS_BAND_MOST_RAD ? { before, band, sip: true } : null;
     };
@@ -462,10 +480,9 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
       const out = walkOutPaceOf(st, entered, d);
       const walkPace: Pace | null = out !== undefined ? out : bandWalk < SHOULDERS_BAND_MOST_RAD ? { before: paceBeforeOf(st, entered, sipWas, deep), band: bandWalk, sip: sipWas } : null;
       poseDrawn(d);
-      root.updateMatrixWorld(true);
+      settle();
       const before = faceOf(lookTickBefore({ actionSince: st.actionSince + entered.step * k, lookSince: st.lookSince }), 0, walkPace).shoulders.yaw;
-      poseDrawn(drawn);
-      root.updateMatrixWorld(true);
+      backToDrawn();
       return { before, band: shouldersBandAt(steps - entered.step), sip };
     };
     let pace: Pace | null = null;
@@ -490,8 +507,14 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
         // ends on. Read with the taking-off of the cut's step, the rest was paced from the sip's share of the
         // turn again on the first step after the walk (tests/men.sipcuthome, the last row: his left wrist
         // 114.4 mm at 20.0 degrees, sip.2 cut after step 28, drawn step 6 of the way).
-        const out = walkOutPaceOf(s, entered, now);
-        pace = out !== undefined ? out : (joinedPaceOf(s, entered, steps, sip) ?? { before: paceBeforeOf(s, entered, sip), band, sip });
+        reading++;
+        try {
+          const out = walkOutPaceOf(s, entered, now);
+          pace = out !== undefined ? out : (joinedPaceOf(s, entered, steps, sip) ?? { before: paceBeforeOf(s, entered, sip), band, sip });
+        } finally {
+          reading--;
+          backToDrawn(false);
+        }
       }
     }
     let face = o.face ?? faceOf(tick, off, pace);
