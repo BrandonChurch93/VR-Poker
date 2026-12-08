@@ -1,0 +1,984 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/upper_lip_by_parts.py",
+ "bandMm": 8.0,
+ "files": {
+  "rough": {
+   "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "lipsLineYmm": -90.7,
+   "bands": {
+    "x -24 to -16": {
+     "points": 23,
+     "restYmm": -89.42,
+     "faces": {
+      "viseme_aa 1 alone": {
+       "yMm": -91.96,
+       "fromRestMm": -2.54
+      },
+      "mouthFrownLeft and Right 0.302 alone": {
+       "yMm": -90.92,
+       "fromRestMm": -1.5
+      },
+      "viseme_aa 1 and mouthFrown 0.302": {
+       "yMm": -93.46,
+       "fromRestMm": -4.03
+      },
+      "A6.79 frame 171": {
+       "yMm": -93.46,
+       "fromRestMm": -4.03
+      },
+      "laughPeakA62f": {
+       "yMm": -77.39,
+       "fromRestMm": 12.03
+      }
+     }
+    },
+    "x -16 to -8": {
+     "points": 17,
+     "restYmm": -88.42,
+     "faces": {
+      "viseme_aa 1 alone": {
+       "yMm": -89.21,
+       "fromRestMm": -0.79
+      },
+      "mouthFrownLeft and Right 0.302 alone": {
+       "yMm": -89.26,
+       "fromRestMm": -0.84
+      },
+      "viseme_aa 1 and mouthFrown 0.302": {
+       "yMm": -90.05,
+       "fromRestMm": -1.63
+      },
+      "A6.79 frame 171": {
+       "yMm": -90.05,
+       "fromRestMm": -1.63
+      },
+      "laughPeakA62f": {
+       "yMm": -78.18,
+       "fromRestMm": 10.24
+      }
+     }
+    },
+    "x -8 to 0": {
+     "points": 15,
+     "restYmm": -88.84,
+     "faces": {
+      "viseme_aa 1 alone": {
+       "yMm": -88.96,
+       "fromRestMm": -0.12
+      },
+      "mouthFrownLeft and Right 0.302 alone": {
+       "yMm": -89.39,
+       "fromRestMm": -0.55
+      },
+      "viseme_aa 1 and mouthFrown 0.302": {
+       "yMm": -89.51,
+       "fromRestMm": -0.67
+      },
+      "A6.79 frame 171": {
+       "yMm": -89.51,
+       "fromRestMm": -0.67
+      },
+      "laughPeakA62f": {
+       "yMm": -80.11,
+       "fromRestMm": 8.73
+      }
+     }
+    },
+    "x 0 to 8": {
+     "points": 13,
+     "restYmm": -89.22,
+     "faces": {
+      "viseme_aa 1 alone": {
+       "yMm": -89.22,
+       "fromRestMm": 0.0
+      },
+      "mouthFrownLeft and Right 0.302 alone": {
+       "yMm": -89.74,
+       "fromRestMm": -0.52
+      },
+      "viseme_aa 1 and mouthFrown 0.302": {
+       "yMm": -89.74,
+       "fromRestMm": -0.52
+      },
+      "A6.79 frame 171": {
+       "yMm": -89.74,
+       "fromRestMm": -0.52
+      },
+      "laughPeakA62f": {
+       "yMm": -80.25,
+       "fromRestMm": 8.97
+      }
+     }
+    },
+    "x 8 to 16": {
+     "points": 13,
+     "restYmm": -88.3,
+     "faces": {
+      "viseme_aa 1 alone": {
+       "yMm": -88.67,
+       "fromRestMm": -0.37
+      },
+      "mouthFrownLeft and Right 0.302 alone": {
+       "yMm": -89.03,
+       "fromRestMm": -0.73
+      },
+      "viseme_aa 1 and mouthFrown 0.302": {
+       "yMm": -89.4,
+       "fromRestMm": -1.1
+      },
+      "A6.79 frame 171": {
+       "yMm": -89.4,
+       "fromRestMm": -1.1
+      },
+      "laughPeakA62f": {
+       "yMm": -77.75,
+       "fromRestMm": 10.55
+      }
+     }
+    },
+    "x 16 to 24": {
+     "points": 28,
+     "restYmm": -88.81,
+     "faces": {
+      "viseme_aa 1 alone": {
+       "yMm": -91.5,
+       "fromRestMm": -2.68
+      },
+      "mouthFrownLeft and Right 0.302 alone": {
+       "yMm": -90.29,
+       "fromRestMm": -1.48
+      },
+      "viseme_aa 1 and mouthFrown 0.302": {
+       "yMm": -92.97,
+       "fromRestMm": -4.16
+      },
+      "A6.79 frame 171": {
+       "yMm": -92.97,
+       "fromRestMm": -4.16
+      },
+      "laughPeakA62f": {
+       "yMm": -77.05,
+       "fromRestMm": 11.76
+      }
+     }
+    },
+    "the middle 16 mm": {
+     "points": 28,
+     "restYmm": -89.22,
+     "faces": {
+      "viseme_aa 1 alone": {
+       "yMm": -89.22,
+       "fromRestMm": 0.0
+      },
+      "mouthFrownLeft and Right 0.302 alone": {
+       "yMm": -89.74,
+       "fromRestMm": -0.52
+      },
+      "viseme_aa 1 and mouthFrown 0.302": {
+       "yMm": -89.74,
+       "fromRestMm": -0.52
+      },
+      "A6.79 frame 171": {
+       "yMm": -89.74,
+       "fromRestMm": -0.52
+      },
+      "laughPeakA62f": {
+       "yMm": -80.25,
+       "fromRestMm": 8.97
+      }
+     }
+    }
+   }
+  },
+  "film": {
+   "sha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+   "lipsLineYmm": -90.7,
+   "bands": {
+    "x -24 to -16": {
+     "points": 59,
+     "restYmm": -88.84,
+     "faces": {
+      "viseme_aa 1 alone": {
+       "yMm": -90.86,
+       "fromRestMm": -2.02
+      },
+      "mouthFrownLeft and Right 0.302 alone": {
+       "yMm": -90.17,
+       "fromRestMm": -1.33
+      },
+      "viseme_aa 1 and mouthFrown 0.302": {
+       "yMm": -92.19,
+       "fromRestMm": -3.35
+      },
+      "A6.79 frame 171": {
+       "yMm": -92.19,
+       "fromRestMm": -3.35
+      },
+      "laughPeakA62f": {
+       "yMm": -77.24,
+       "fromRestMm": 11.6
+      }
+     }
+    },
+    "x -16 to -8": {
+     "points": 71,
+     "restYmm": -88.42,
+     "faces": {
+      "viseme_aa 1 alone": {
+       "yMm": -89.28,
+       "fromRestMm": -0.86
+      },
+      "mouthFrownLeft and Right 0.302 alone": {
+       "yMm": -89.26,
+       "fromRestMm": -0.83
+      },
+      "viseme_aa 1 and mouthFrown 0.302": {
+       "yMm": -90.13,
+       "fromRestMm": -1.71
+      },
+      "A6.79 frame 171": {
+       "yMm": -90.13,
+       "fromRestMm": -1.71
+      },
+      "laughPeakA62f": {
+       "yMm": -79.88,
+       "fromRestMm": 8.54
+      }
+     }
+    },
+    "x -8 to 0": {
+     "points": 59,
+     "restYmm": -88.77,
+     "faces": {
+      "viseme_aa 1 alone": {
+       "yMm": -88.77,
+       "fromRestMm": 0.0
+      },
+      "mouthFrownLeft and Right 0.302 alone": {
+       "yMm": -89.28,
+       "fromRestMm": -0.51
+      },
+      "viseme_aa 1 and mouthFrown 0.302": {
+       "yMm": -89.28,
+       "fromRestMm": -0.51
+      },
+      "A6.79 frame 171": {
+       "yMm": -89.28,
+       "fromRestMm": -0.51
+      },
+      "laughPeakA62f": {
+       "yMm": -80.65,
+       "fromRestMm": 8.12
+      }
+     }
+    },
+    "x 0 to 8": {
+     "points": 56,
+     "restYmm": -88.9,
+     "faces": {
+      "viseme_aa 1 alone": {
+       "yMm": -88.89,
+       "fromRestMm": 0.0
+      },
+      "mouthFrownLeft and Right 0.302 alone": {
+       "yMm": -89.42,
+       "fromRestMm": -0.53
+      },
+      "viseme_aa 1 and mouthFrown 0.302": {
+       "yMm": -89.42,
+       "fromRestMm": -0.53
+      },
+      "A6.79 frame 171": {
+       "yMm": -89.42,
+       "fromRestMm": -0.53
+      },
+      "laughPeakA62f": {
+       "yMm": -80.64,
+       "fromRestMm": 8.26
+      }
+     }
+    },
+    "x 8 to 16": {
+     "points": 78,
+     "restYmm": -88.43,
+     "faces": {
+      "viseme_aa 1 alone": {
+       "yMm": -89.0,
+       "fromRestMm": -0.58
+      },
+      "mouthFrownLeft and Right 0.302 alone": {
+       "yMm": -89.06,
+       "fromRestMm": -0.63
+      },
+      "viseme_aa 1 and mouthFrown 0.302": {
+       "yMm": -89.85,
+       "fromRestMm": -1.43
+      },
+      "A6.79 frame 171": {
+       "yMm": -89.85,
+       "fromRestMm": -1.43
+      },
+      "laughPeakA62f": {
+       "yMm": -78.84,
+       "fromRestMm": 9.59
+      }
+     }
+    },
+    "x 16 to 24": {
+     "points": 77,
+     "restYmm": -88.54,
+     "faces": {
+      "viseme_aa 1 alone": {
+       "yMm": -91.07,
+       "fromRestMm": -2.53
+      },
+      "mouthFrownLeft and Right 0.302 alone": {
+       "yMm": -89.94,
+       "fromRestMm": -1.4
+      },
+      "viseme_aa 1 and mouthFrown 0.302": {
+       "yMm": -92.51,
+       "fromRestMm": -3.97
+      },
+      "A6.79 frame 171": {
+       "yMm": -92.51,
+       "fromRestMm": -3.97
+      },
+      "laughPeakA62f": {
+       "yMm": -77.43,
+       "fromRestMm": 11.11
+      }
+     }
+    },
+    "the middle 16 mm": {
+     "points": 115,
+     "restYmm": -88.9,
+     "faces": {
+      "viseme_aa 1 alone": {
+       "yMm": -88.89,
+       "fromRestMm": 0.0
+      },
+      "mouthFrownLeft and Right 0.302 alone": {
+       "yMm": -89.42,
+       "fromRestMm": -0.53
+      },
+      "viseme_aa 1 and mouthFrown 0.302": {
+       "yMm": -89.42,
+       "fromRestMm": -0.53
+      },
+      "A6.79 frame 171": {
+       "yMm": -89.42,
+       "fromRestMm": -0.53
+      },
+      "laughPeakA62f": {
+       "yMm": -80.65,
+       "fromRestMm": 8.25
+      }
+     }
+    }
+   }
+  },
+  "join's rough": {
+   "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+   "lipsLineYmm": -90.7,
+   "bands": {
+    "x -24 to -16": {
+     "points": 23,
+     "restYmm": -89.91,
+     "faces": {
+      "viseme_aa 1 alone": {
+       "yMm": -92.44,
+       "fromRestMm": -2.54
+      },
+      "mouthFrownLeft and Right 0.302 alone": {
+       "yMm": -91.4,
+       "fromRestMm": -1.5
+      },
+      "viseme_aa 1 and mouthFrown 0.302": {
+       "yMm": -93.94,
+       "fromRestMm": -4.03
+      },
+      "A6.79 frame 171": {
+       "yMm": -93.94,
+       "fromRestMm": -4.03
+      },
+      "laughPeakA62f": {
+       "yMm": -77.33,
+       "fromRestMm": 12.58
+      }
+     }
+    },
+    "x -16 to -8": {
+     "points": 17,
+     "restYmm": -88.84,
+     "faces": {
+      "viseme_aa 1 alone": {
+       "yMm": -89.63,
+       "fromRestMm": -0.79
+      },
+      "mouthFrownLeft and Right 0.302 alone": {
+       "yMm": -89.68,
+       "fromRestMm": -0.84
+      },
+      "viseme_aa 1 and mouthFrown 0.302": {
+       "yMm": -90.47,
+       "fromRestMm": -1.63
+      },
+      "A6.79 frame 171": {
+       "yMm": -90.47,
+       "fromRestMm": -1.63
+      },
+      "laughPeakA62f": {
+       "yMm": -78.13,
+       "fromRestMm": 10.71
+      }
+     }
+    },
+    "x -8 to 0": {
+     "points": 17,
+     "restYmm": -89.42,
+     "faces": {
+      "viseme_aa 1 alone": {
+       "yMm": -89.54,
+       "fromRestMm": -0.12
+      },
+      "mouthFrownLeft and Right 0.302 alone": {
+       "yMm": -89.97,
+       "fromRestMm": -0.55
+      },
+      "viseme_aa 1 and mouthFrown 0.302": {
+       "yMm": -90.09,
+       "fromRestMm": -0.67
+      },
+      "A6.79 frame 171": {
+       "yMm": -90.09,
+       "fromRestMm": -0.67
+      },
+      "laughPeakA62f": {
+       "yMm": -80.07,
+       "fromRestMm": 9.35
+      }
+     }
+    },
+    "x 0 to 8": {
+     "points": 13,
+     "restYmm": -89.66,
+     "faces": {
+      "viseme_aa 1 alone": {
+       "yMm": -89.66,
+       "fromRestMm": 0.0
+      },
+      "mouthFrownLeft and Right 0.302 alone": {
+       "yMm": -90.18,
+       "fromRestMm": -0.52
+      },
+      "viseme_aa 1 and mouthFrown 0.302": {
+       "yMm": -90.18,
+       "fromRestMm": -0.52
+      },
+      "A6.79 frame 171": {
+       "yMm": -90.18,
+       "fromRestMm": -0.52
+      },
+      "laughPeakA62f": {
+       "yMm": -80.16,
+       "fromRestMm": 9.5
+      }
+     }
+    },
+    "x 8 to 16": {
+     "points": 13,
+     "restYmm": -88.62,
+     "faces": {
+      "viseme_aa 1 alone": {
+       "yMm": -88.99,
+       "fromRestMm": -0.37
+      },
+      "mouthFrownLeft and Right 0.302 alone": {
+       "yMm": -89.34,
+       "fromRestMm": -0.73
+      },
+      "viseme_aa 1 and mouthFrown 0.302": {
+       "yMm": -89.71,
+       "fromRestMm": -1.1
+      },
+      "A6.79 frame 171": {
+       "yMm": -89.71,
+       "fromRestMm": -1.1
+      },
+      "laughPeakA62f": {
+       "yMm": -77.69,
+       "fromRestMm": 10.93
+      }
+     }
+    },
+    "x 16 to 24": {
+     "points": 28,
+     "restYmm": -89.17,
+     "faces": {
+      "viseme_aa 1 alone": {
+       "yMm": -91.85,
+       "fromRestMm": -2.68
+      },
+      "mouthFrownLeft and Right 0.302 alone": {
+       "yMm": -90.64,
+       "fromRestMm": -1.48
+      },
+      "viseme_aa 1 and mouthFrown 0.302": {
+       "yMm": -93.33,
+       "fromRestMm": -4.16
+      },
+      "A6.79 frame 171": {
+       "yMm": -93.33,
+       "fromRestMm": -4.16
+      },
+      "laughPeakA62f": {
+       "yMm": -77.01,
+       "fromRestMm": 12.16
+      }
+     }
+    },
+    "the middle 16 mm": {
+     "points": 28,
+     "restYmm": -89.66,
+     "faces": {
+      "viseme_aa 1 alone": {
+       "yMm": -89.66,
+       "fromRestMm": 0.0
+      },
+      "mouthFrownLeft and Right 0.302 alone": {
+       "yMm": -90.18,
+       "fromRestMm": -0.52
+      },
+      "viseme_aa 1 and mouthFrown 0.302": {
+       "yMm": -90.18,
+       "fromRestMm": -0.52
+      },
+      "A6.79 frame 171": {
+       "yMm": -90.18,
+       "fromRestMm": -0.52
+      },
+      "laughPeakA62f": {
+       "yMm": -80.16,
+       "fromRestMm": 9.5
+      }
+     }
+    }
+   }
+  },
+  "join's film": {
+   "sha256": "db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c",
+   "lipsLineYmm": -90.1,
+   "bands": {
+    "x -24 to -16": {
+     "points": 24,
+     "restYmm": -89.5,
+     "faces": {
+      "viseme_aa 1 alone": {
+       "yMm": -91.35,
+       "fromRestMm": -1.85
+      },
+      "mouthFrownLeft and Right 0.302 alone": {
+       "yMm": -90.79,
+       "fromRestMm": -1.29
+      },
+      "viseme_aa 1 and mouthFrown 0.302": {
+       "yMm": -92.64,
+       "fromRestMm": -3.14
+      },
+      "A6.79 frame 171": {
+       "yMm": -92.64,
+       "fromRestMm": -3.14
+      },
+      "laughPeakA62f": {
+       "yMm": -76.45,
+       "fromRestMm": 13.04
+      }
+     }
+    },
+    "x -16 to -8": {
+     "points": 25,
+     "restYmm": -89.28,
+     "faces": {
+      "viseme_aa 1 alone": {
+       "yMm": -90.02,
+       "fromRestMm": -0.74
+      },
+      "mouthFrownLeft and Right 0.302 alone": {
+       "yMm": -90.14,
+       "fromRestMm": -0.86
+      },
+      "viseme_aa 1 and mouthFrown 0.302": {
+       "yMm": -90.88,
+       "fromRestMm": -1.6
+      },
+      "A6.79 frame 171": {
+       "yMm": -90.88,
+       "fromRestMm": -1.6
+      },
+      "laughPeakA62f": {
+       "yMm": -77.51,
+       "fromRestMm": 11.76
+      }
+     }
+    },
+    "x -8 to 0": {
+     "points": 23,
+     "restYmm": -89.62,
+     "faces": {
+      "viseme_aa 1 alone": {
+       "yMm": -89.63,
+       "fromRestMm": -0.01
+      },
+      "mouthFrownLeft and Right 0.302 alone": {
+       "yMm": -90.09,
+       "fromRestMm": -0.47
+      },
+      "viseme_aa 1 and mouthFrown 0.302": {
+       "yMm": -90.12,
+       "fromRestMm": -0.51
+      },
+      "A6.79 frame 171": {
+       "yMm": -90.12,
+       "fromRestMm": -0.51
+      },
+      "laughPeakA62f": {
+       "yMm": -80.05,
+       "fromRestMm": 9.57
+      }
+     }
+    },
+    "x 0 to 8": {
+     "points": 15,
+     "restYmm": -89.65,
+     "faces": {
+      "viseme_aa 1 alone": {
+       "yMm": -89.66,
+       "fromRestMm": -0.01
+      },
+      "mouthFrownLeft and Right 0.302 alone": {
+       "yMm": -90.14,
+       "fromRestMm": -0.49
+      },
+      "viseme_aa 1 and mouthFrown 0.302": {
+       "yMm": -90.15,
+       "fromRestMm": -0.5
+      },
+      "A6.79 frame 171": {
+       "yMm": -90.15,
+       "fromRestMm": -0.5
+      },
+      "laughPeakA62f": {
+       "yMm": -79.68,
+       "fromRestMm": 9.97
+      }
+     }
+    },
+    "x 8 to 16": {
+     "points": 27,
+     "restYmm": -89.4,
+     "faces": {
+      "viseme_aa 1 alone": {
+       "yMm": -89.5,
+       "fromRestMm": -0.09
+      },
+      "mouthFrownLeft and Right 0.302 alone": {
+       "yMm": -89.99,
+       "fromRestMm": -0.59
+      },
+      "viseme_aa 1 and mouthFrown 0.302": {
+       "yMm": -90.19,
+       "fromRestMm": -0.79
+      },
+      "A6.79 frame 171": {
+       "yMm": -90.19,
+       "fromRestMm": -0.79
+      },
+      "laughPeakA62f": {
+       "yMm": -78.52,
+       "fromRestMm": 10.88
+      }
+     }
+    },
+    "x 16 to 24": {
+     "points": 24,
+     "restYmm": -89.34,
+     "faces": {
+      "viseme_aa 1 alone": {
+       "yMm": -91.1,
+       "fromRestMm": -1.76
+      },
+      "mouthFrownLeft and Right 0.302 alone": {
+       "yMm": -90.62,
+       "fromRestMm": -1.28
+      },
+      "viseme_aa 1 and mouthFrown 0.302": {
+       "yMm": -92.38,
+       "fromRestMm": -3.05
+      },
+      "A6.79 frame 171": {
+       "yMm": -92.38,
+       "fromRestMm": -3.05
+      },
+      "laughPeakA62f": {
+       "yMm": -75.93,
+       "fromRestMm": 13.4
+      }
+     }
+    },
+    "the middle 16 mm": {
+     "points": 38,
+     "restYmm": -89.65,
+     "faces": {
+      "viseme_aa 1 alone": {
+       "yMm": -89.66,
+       "fromRestMm": -0.01
+      },
+      "mouthFrownLeft and Right 0.302 alone": {
+       "yMm": -90.14,
+       "fromRestMm": -0.49
+      },
+      "viseme_aa 1 and mouthFrown 0.302": {
+       "yMm": -90.15,
+       "fromRestMm": -0.5
+      },
+      "A6.79 frame 171": {
+       "yMm": -90.15,
+       "fromRestMm": -0.5
+      },
+      "laughPeakA62f": {
+       "yMm": -80.05,
+       "fromRestMm": 9.6
+      }
+     }
+    }
+   }
+  },
+  "g1 rough": {
+   "sha256": "78be11c8468b3f31cd561e178496a393d462b29ab87f20867dceeabd9f2750fe",
+   "lipsLineYmm": -90.7,
+   "bands": {
+    "x -24 to -16": {
+     "points": 23,
+     "restYmm": -89.91,
+     "faces": {
+      "viseme_aa 1 alone": {
+       "yMm": -92.44,
+       "fromRestMm": -2.54
+      },
+      "mouthFrownLeft and Right 0.302 alone": {
+       "yMm": -91.4,
+       "fromRestMm": -1.5
+      },
+      "viseme_aa 1 and mouthFrown 0.302": {
+       "yMm": -93.94,
+       "fromRestMm": -4.03
+      },
+      "A6.79 frame 171": {
+       "yMm": -93.94,
+       "fromRestMm": -4.03
+      },
+      "laughPeakA62f": {
+       "yMm": -77.33,
+       "fromRestMm": 12.58
+      }
+     }
+    },
+    "x -16 to -8": {
+     "points": 17,
+     "restYmm": -88.84,
+     "faces": {
+      "viseme_aa 1 alone": {
+       "yMm": -89.63,
+       "fromRestMm": -0.79
+      },
+      "mouthFrownLeft and Right 0.302 alone": {
+       "yMm": -89.68,
+       "fromRestMm": -0.84
+      },
+      "viseme_aa 1 and mouthFrown 0.302": {
+       "yMm": -90.47,
+       "fromRestMm": -1.63
+      },
+      "A6.79 frame 171": {
+       "yMm": -90.47,
+       "fromRestMm": -1.63
+      },
+      "laughPeakA62f": {
+       "yMm": -78.13,
+       "fromRestMm": 10.71
+      }
+     }
+    },
+    "x -8 to 0": {
+     "points": 17,
+     "restYmm": -89.42,
+     "faces": {
+      "viseme_aa 1 alone": {
+       "yMm": -89.54,
+       "fromRestMm": -0.12
+      },
+      "mouthFrownLeft and Right 0.302 alone": {
+       "yMm": -89.97,
+       "fromRestMm": -0.55
+      },
+      "viseme_aa 1 and mouthFrown 0.302": {
+       "yMm": -90.09,
+       "fromRestMm": -0.67
+      },
+      "A6.79 frame 171": {
+       "yMm": -90.09,
+       "fromRestMm": -0.67
+      },
+      "laughPeakA62f": {
+       "yMm": -80.07,
+       "fromRestMm": 9.35
+      }
+     }
+    },
+    "x 0 to 8": {
+     "points": 13,
+     "restYmm": -89.66,
+     "faces": {
+      "viseme_aa 1 alone": {
+       "yMm": -89.66,
+       "fromRestMm": 0.0
+      },
+      "mouthFrownLeft and Right 0.302 alone": {
+       "yMm": -90.18,
+       "fromRestMm": -0.52
+      },
+      "viseme_aa 1 and mouthFrown 0.302": {
+       "yMm": -90.18,
+       "fromRestMm": -0.52
+      },
+      "A6.79 frame 171": {
+       "yMm": -90.18,
+       "fromRestMm": -0.52
+      },
+      "laughPeakA62f": {
+       "yMm": -80.16,
+       "fromRestMm": 9.5
+      }
+     }
+    },
+    "x 8 to 16": {
+     "points": 13,
+     "restYmm": -88.62,
+     "faces": {
+      "viseme_aa 1 alone": {
+       "yMm": -88.99,
+       "fromRestMm": -0.37
+      },
+      "mouthFrownLeft and Right 0.302 alone": {
+       "yMm": -89.34,
+       "fromRestMm": -0.73
+      },
+      "viseme_aa 1 and mouthFrown 0.302": {
+       "yMm": -89.71,
+       "fromRestMm": -1.1
+      },
+      "A6.79 frame 171": {
+       "yMm": -89.71,
+       "fromRestMm": -1.1
+      },
+      "laughPeakA62f": {
+       "yMm": -77.69,
+       "fromRestMm": 10.93
+      }
+     }
+    },
+    "x 16 to 24": {
+     "points": 28,
+     "restYmm": -89.17,
+     "faces": {
+      "viseme_aa 1 alone": {
+       "yMm": -91.85,
+       "fromRestMm": -2.68
+      },
+      "mouthFrownLeft and Right 0.302 alone": {
+       "yMm": -90.64,
+       "fromRestMm": -1.48
+      },
+      "viseme_aa 1 and mouthFrown 0.302": {
+       "yMm": -93.33,
+       "fromRestMm": -4.16
+      },
+      "A6.79 frame 171": {
+       "yMm": -93.33,
+       "fromRestMm": -4.16
+      },
+      "laughPeakA62f": {
+       "yMm": -77.01,
+       "fromRestMm": 12.16
+      }
+     }
+    },
+    "the middle 16 mm": {
+     "points": 28,
+     "restYmm": -89.66,
+     "faces": {
+      "viseme_aa 1 alone": {
+       "yMm": -89.66,
+       "fromRestMm": 0.0
+      },
+      "mouthFrownLeft and Right 0.302 alone": {
+       "yMm": -90.18,
+       "fromRestMm": -0.52
+      },
+      "viseme_aa 1 and mouthFrown 0.302": {
+       "yMm": -90.18,
+       "fromRestMm": -0.52
+      },
+      "A6.79 frame 171": {
+       "yMm": -90.18,
+       "fromRestMm": -0.52
+      },
+      "laughPeakA62f": {
+       "yMm": -80.16,
+       "fromRestMm": 9.5
+      }
+     }
+    }
+   }
+  }
+ },
+ "faces": {
+  "viseme_aa 1 alone": {
+   "viseme_aa": 1
+  },
+  "mouthFrownLeft and Right 0.302 alone": {
+   "mouthFrownLeft": 0.302,
+   "mouthFrownRight": 0.302
+  },
+  "viseme_aa 1 and mouthFrown 0.302": {
+   "viseme_aa": 1,
+   "mouthFrownLeft": 0.302,
+   "mouthFrownRight": 0.302
+  },
+  "A6.79 frame 171": {
+   "eyeWideLeft": 0.251,
+   "eyeWideRight": 0.251,
+   "mouthFrownLeft": 0.302,
+   "mouthFrownRight": 0.302,
+   "browInnerUp": 0.8353,
+   "browOuterUpLeft": 0.2588,
+   "browOuterUpRight": 0.2588,
+   "viseme_aa": 1.0
+  },
+  "laughPeakA62f": {
+   "jawOpen": 0.6,
+   "mouthSmileLeft": 1.0,
+   "mouthSmileRight": 1.0,
+   "cheekSquintLeft": 0.75,
+   "cheekSquintRight": 0.75,
+   "mouthLowerDownLeft": 1.0,
+   "mouthLowerDownRight": 1.0,
+   "mouthUpperUpLeft": 0.25,
+   "mouthUpperUpRight": 0.25,
+   "browOuterUpLeft": 0.34,
+   "browOuterUpRight": 0.38,
+   "browInnerUp": 0.36
+  }
+ }
+}
