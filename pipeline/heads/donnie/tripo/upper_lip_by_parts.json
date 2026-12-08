@@ -191,7 +191,7 @@
    }
   },
   "film": {
-   "sha256": "96e49972aabbdcfb11f68b6b07c3d35f992b4154b54d11ed185f20d4a61c90c1",
+   "sha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
    "lipsLineYmm": -90.7,
    "bands": {
     "x -24 to -16": {
@@ -215,8 +215,8 @@
        "fromRestMm": -3.35
       },
       "laughPeakA62f": {
-       "yMm": -76.0,
-       "fromRestMm": 12.84
+       "yMm": -77.73,
+       "fromRestMm": 11.11
       }
      }
     },
@@ -241,8 +241,8 @@
        "fromRestMm": -1.71
       },
       "laughPeakA62f": {
-       "yMm": -75.75,
-       "fromRestMm": 12.67
+       "yMm": -79.03,
+       "fromRestMm": 9.39
       }
      }
     },
@@ -267,8 +267,8 @@
        "fromRestMm": -0.51
       },
       "laughPeakA62f": {
-       "yMm": -77.15,
-       "fromRestMm": 11.61
+       "yMm": -80.65,
+       "fromRestMm": 8.11
       }
      }
     },
@@ -293,8 +293,8 @@
        "fromRestMm": -0.53
       },
       "laughPeakA62f": {
-       "yMm": -77.81,
-       "fromRestMm": 11.08
+       "yMm": -81.31,
+       "fromRestMm": 7.58
       }
      }
     },
@@ -319,8 +319,8 @@
        "fromRestMm": -1.43
       },
       "laughPeakA62f": {
-       "yMm": -76.32,
-       "fromRestMm": 12.11
+       "yMm": -79.81,
+       "fromRestMm": 8.62
       }
      }
     },
@@ -345,8 +345,8 @@
        "fromRestMm": -3.97
       },
       "laughPeakA62f": {
-       "yMm": -74.84,
-       "fromRestMm": 13.69
+       "yMm": -78.34,
+       "fromRestMm": 10.2
       }
      }
     },
@@ -371,8 +371,8 @@
        "fromRestMm": -0.53
       },
       "laughPeakA62f": {
-       "yMm": -77.81,
-       "fromRestMm": 11.08
+       "yMm": -81.31,
+       "fromRestMm": 7.58
       }
      }
     }

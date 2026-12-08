@@ -64,7 +64,7 @@
  },
  "tiers": {
   "film": {
-   "headSha256": "96e49972aabbdcfb11f68b6b07c3d35f992b4154b54d11ed185f20d4a61c90c1",
+   "headSha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
    "boxMm": [
     -60.0,
     -170.0,
@@ -156,8 +156,8 @@
     "meanHeightMmOverTheMiddleHalfOfTheWidth": 16.98
    },
    "laugh": {
-    "places": 26879,
-    "mm2": 1679.9,
+    "places": 27444,
+    "mm2": 1715.2,
     "meanColour": [
      87,
      48,
@@ -173,20 +173,20 @@
     "widthMm": 120.0,
     "heightMmOnColumnsAtPartsOfTheWidthFromItsMiddle": {
      "-0.35": 11.75,
-     "-0.25": 15.5,
-     "-0.15": 13.75,
-     "-0.07": 13.25,
-     "0.07": 13.5,
-     "0.15": 14.5,
-     "0.25": 15.5,
+     "-0.25": 16.25,
+     "-0.15": 14.0,
+     "-0.07": 13.5,
+     "0.07": 13.75,
+     "0.15": 15.0,
+     "0.25": 17.0,
      "0.35": 13.0
     },
-    "meanHeightMmOverTheMiddleHalfOfTheWidth": 13.77
+    "meanHeightMmOverTheMiddleHalfOfTheWidth": 14.2
    },
    "laughAsPartsOfRest": {
-    "mm2": 0.89,
+    "mm2": 0.908,
     "width": 1.074,
-    "meanHeightOverTheMiddleHalf": 0.811
+    "meanHeightOverTheMiddleHalf": 0.836
    },
    "underTheMixHeHadBefore": {
     "laughShapes": {
@@ -204,8 +204,8 @@
      "browInnerUp": 0.36
     },
     "laugh": {
-     "places": 11540,
-     "mm2": 721.2,
+     "places": 11856,
+     "mm2": 741.0,
      "meanColour": [
       87,
       49,
@@ -221,20 +221,20 @@
      "widthMm": 120.0,
      "heightMmOnColumnsAtPartsOfTheWidthFromItsMiddle": {
       "-0.35": 5.5,
-      "-0.25": 5.25,
-      "-0.15": 4.25,
+      "-0.25": 5.5,
+      "-0.15": 4.5,
       "-0.07": 3.25,
       "0.07": 3.25,
-      "0.15": 5.0,
-      "0.25": 7.5,
-      "0.35": 6.25
+      "0.15": 5.25,
+      "0.25": 8.5,
+      "0.35": 6.5
      },
-     "meanHeightMmOverTheMiddleHalfOfTheWidth": 3.56
+     "meanHeightMmOverTheMiddleHalfOfTheWidth": 3.74
     },
     "laughAsPartsOfRest": {
-     "mm2": 0.382,
+     "mm2": 0.392,
      "width": 1.074,
-     "meanHeightOverTheMiddleHalf": 0.21
+     "meanHeightOverTheMiddleHalf": 0.22
     }
    },
    "underThePeakOfFcd7ef3a6": {
@@ -253,8 +253,8 @@
      "browInnerUp": 0.36
     },
     "laugh": {
-     "places": 29611,
-     "mm2": 1850.7,
+     "places": 30162,
+     "mm2": 1885.1,
      "meanColour": [
       87,
       48,
@@ -270,20 +270,20 @@
      "widthMm": 120.0,
      "heightMmOnColumnsAtPartsOfTheWidthFromItsMiddle": {
       "-0.35": 13.0,
-      "-0.25": 16.75,
+      "-0.25": 17.5,
       "-0.15": 16.25,
-      "-0.07": 15.5,
-      "0.07": 15.75,
-      "0.15": 16.75,
-      "0.25": 16.0,
+      "-0.07": 16.0,
+      "0.07": 16.0,
+      "0.15": 17.25,
+      "0.25": 17.25,
       "0.35": 14.5
      },
-     "meanHeightMmOverTheMiddleHalfOfTheWidth": 15.82
+     "meanHeightMmOverTheMiddleHalfOfTheWidth": 16.27
     },
     "laughAsPartsOfRest": {
-     "mm2": 0.98,
+     "mm2": 0.998,
      "width": 1.074,
-     "meanHeightOverTheMiddleHalf": 0.932
+     "meanHeightOverTheMiddleHalf": 0.958
     }
    }
   },
@@ -514,7 +514,7 @@
  },
  "paintAtRestAgainstBrandonsFile": {
   "film": {
-   "headSha256": "96e49972aabbdcfb11f68b6b07c3d35f992b4154b54d11ed185f20d4a61c90c1",
+   "headSha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
    "boxMm": [
     -52.0,
     -150.0,
@@ -668,5 +668,5 @@
    }
   }
  },
- "readAgain": "B2529 (1): paint_front.py was run again (reread_paint_front.sh: rest, the laugh's peak, the two older laugh mixes, rest against Brandon's file) on rough sha256 205d9630 and on film sha256 e5d84f06, and on the film file as it stood before (sha256 657a61c8); rough's older outputs were kept. Every number of the five runs is the same on each tier's older and newer file; only the head file's sha256 changes here. No page is drawn for this reading. B2711 (1): the five runs again on rough sha256 fa1c1f2c (the corner rows back, commit 86a104da): every number as on sha256 205d9630 but one, the dark places under the mix he had before, 16,302 then and 16,303 now (its mm2 and its parts of rest read the same); the sha256 and that count are written here. B3437 (2): the five runs again on rough sha256 0ede6f9a and film sha256 c79d6710 (reread_paint_front.sh, laid in by reread_paint_front_compose.py); rough: 26 values differ from the reading of fa1c1f2c, film: 10 from the reading of e5d84f06; rest's numbers are the same on both tiers. Second builder, Dec 8: paint_front.py run again (reread_paint_front.sh, five runs) on film sha256 96e49972; the mixes file pf_mixes.json was not held and was built again from this json's own laughShapes of film (laugh, before, fcd7), the same as rough's. Every value of film as on sha256 c79d6710 but the head's sha256."
+ "readAgain": "B2529 (1): paint_front.py was run again (reread_paint_front.sh: rest, the laugh's peak, the two older laugh mixes, rest against Brandon's file) on rough sha256 205d9630 and on film sha256 e5d84f06, and on the film file as it stood before (sha256 657a61c8); rough's older outputs were kept. Every number of the five runs is the same on each tier's older and newer file; only the head file's sha256 changes here. No page is drawn for this reading. B2711 (1): the five runs again on rough sha256 fa1c1f2c (the corner rows back, commit 86a104da): every number as on sha256 205d9630 but one, the dark places under the mix he had before, 16,302 then and 16,303 now (its mm2 and its parts of rest read the same); the sha256 and that count are written here. B3437 (2): the five runs again on rough sha256 0ede6f9a and film sha256 c79d6710 (reread_paint_front.sh, laid in by reread_paint_front_compose.py); rough: 26 values differ from the reading of fa1c1f2c, film: 10 from the reading of e5d84f06; rest's numbers are the same on both tiers. Second builder, Dec 8: paint_front.py run again (reread_paint_front.sh, five runs) on film sha256 96e49972; the mixes file pf_mixes.json was not held and was built again from this json's own laughShapes of film (laugh, before, fcd7), the same as rough's. Every value of film as on sha256 c79d6710 but the head's sha256. Second builder, Dec 8: the five runs again on film sha256 33b25fd1 (mixes built again from this json's laughShapes, as said above). Film at the laugh's peak against 96e49972: mm2 0.89 to 0.908 of rest, mean height over the middle half 0.811 to 0.836 of rest; rest's numbers the same."
 }

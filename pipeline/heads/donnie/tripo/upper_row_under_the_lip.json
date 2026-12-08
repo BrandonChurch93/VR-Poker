@@ -121,7 +121,7 @@
    }
   },
   "film": {
-   "sha256": "96e49972aabbdcfb11f68b6b07c3d35f992b4154b54d11ed185f20d4a61c90c1",
+   "sha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
    "hasTheDrawTeethUpper": true,
    "lipsLineYmm": -90.7,
    "pointsOfTheLipsFront": 150,
@@ -228,13 +228,13 @@
       "browOuterUpRight": 0.38,
       "browInnerUp": 0.36
      },
-     "lipsEdgeYmm": -77.81,
-     "lipsEdgeMovedFromRestMm": 11.08,
+     "lipsEdgeYmm": -81.31,
+     "lipsEdgeMovedFromRestMm": 7.58,
      "rowsTipsYmm": -92.86,
      "rowsTopYmm": -75.8,
      "rowsForemostZmm": 24.78,
      "lipsForemostZmm": 36.48,
-     "rowHangsBelowTheLipsEdgeMm": 15.05
+     "rowHangsBelowTheLipsEdgeMm": 11.55
     }
    }
   },
