@@ -142,6 +142,139 @@
       "bandsGreatestHeightPx": 3,
       "bandsMeanLum": 32.1
      }
+    },
+    "ss": {
+     "still": {
+      "file": "landed.film.laugh.ss.png",
+      "sha256": "bf87df69113b9ceb19bf24072721cafb9503ed7315f8c99696fd988cabe747a5"
+     },
+     "box": [
+      700,
+      515,
+      885,
+      615
+     ],
+     "darkIsLumUnder": 40.0,
+     "toothsTopIsTheFirstRunOfPx": 6,
+     "pxReadAboveTheTop": 4,
+     "columnsWithATeethsTop": 159,
+     "columnsWithALine": 94,
+     "linesDarkPx": 153,
+     "columnsWhereThePxRightAboveIsDark": 55,
+     "medianOfTheLeastLumAbove": 38.3,
+     "leastOfTheLeastLumAbove": 12.3,
+     "columnsWithALineAtX": [
+      736,
+      754,
+      755,
+      756,
+      757,
+      758,
+      759,
+      760,
+      761,
+      762,
+      763,
+      764,
+      765,
+      766,
+      767,
+      768,
+      769,
+      770,
+      771,
+      772,
+      773,
+      774,
+      775,
+      776,
+      777,
+      778,
+      779,
+      780,
+      781,
+      782,
+      783,
+      784,
+      785,
+      786,
+      787,
+      788,
+      789,
+      790,
+      791,
+      792,
+      793,
+      794,
+      795,
+      796,
+      797,
+      798,
+      799,
+      800,
+      801,
+      802,
+      803,
+      804,
+      805,
+      806,
+      807,
+      808,
+      810,
+      811,
+      812,
+      813,
+      814,
+      815,
+      816,
+      817,
+      824,
+      825,
+      826,
+      827,
+      829,
+      830,
+      831,
+      833,
+      834,
+      835,
+      836,
+      839,
+      840,
+      841,
+      842,
+      843,
+      844,
+      845,
+      851,
+      852,
+      853,
+      854,
+      855,
+      856,
+      859,
+      860,
+      861,
+      862,
+      863,
+      864
+     ],
+     "ofThemAtX749To848": {
+      "columns": 81,
+      "px": 135
+     },
+     "headServed": "0ba0ebb8a0e991319aeb228f4bc7d7d77571c0b0eb0ad3a362cde03641124fa0",
+     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+     "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+     "pagesErrors": null,
+     "bandReaderOnTheSameStill": {
+      "columnsWithATeethsTop": 137,
+      "columnsLeftOutForARunOverTheReach": 0,
+      "columnsWithABand": 35,
+      "bandPx": 72,
+      "bandsGreatestHeightPx": 3,
+      "bandsMeanLum": 32.3
+     }
     }
    },
    "rough": {
@@ -548,6 +681,54 @@
       "bandsGreatestHeightPx": 2,
       "bandsMeanLum": 23.5
      }
+    },
+    "ss": {
+     "still": {
+      "file": "trial.film.laugh.ss.png",
+      "sha256": "a7ffb15c0d41618a7776e8ebcb5e2f9c6ecc38a7de9b3e2aaee31771ce4e4586"
+     },
+     "box": [
+      700,
+      515,
+      885,
+      615
+     ],
+     "darkIsLumUnder": 40.0,
+     "toothsTopIsTheFirstRunOfPx": 6,
+     "pxReadAboveTheTop": 4,
+     "columnsWithATeethsTop": 159,
+     "columnsWithALine": 9,
+     "linesDarkPx": 10,
+     "columnsWhereThePxRightAboveIsDark": 7,
+     "medianOfTheLeastLumAbove": 99.9,
+     "leastOfTheLeastLumAbove": 12.3,
+     "columnsWithALineAtX": [
+      736,
+      851,
+      852,
+      859,
+      860,
+      861,
+      862,
+      863,
+      864
+     ],
+     "ofThemAtX749To848": {
+      "columns": 0,
+      "px": 0
+     },
+     "headServed": "6ed6015010e345b8bdbbeb2c59bad955b8b05a76da42d8db241d2a4fb963159c",
+     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+     "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+     "pagesErrors": null,
+     "bandReaderOnTheSameStill": {
+      "columnsWithATeethsTop": 137,
+      "columnsLeftOutForARunOverTheReach": 0,
+      "columnsWithABand": 7,
+      "bandPx": 8,
+      "bandsGreatestHeightPx": 2,
+      "bandsMeanLum": 22.9
+     }
     }
    },
    "rough": {
@@ -679,5 +860,5 @@
    }
   }
  },
- "filmSs": "not read yet when this was written"
+ "filmSs": "read after the first writing: pairs.<pair>.film.ss, the same two readers and box on the ss stills of the same two built film files"
 }
