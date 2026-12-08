@@ -1061,3 +1061,23 @@ Also here: `toolcheck.sh`, `toolcheck2.sh`, `toolgate.sh` (B3056 (1): the trials
 with an error on Donnie's recipe and is laid on the join beside the join's tool as `fit_mouth_first.py`, commit
 9dab85513 on agent/mouth-inside-inhand-2); `lipgap.py`, `holdtarget.py`, `notchcmp.py` (Sal's V notch, B3011 (3):
 fitBQ); `vaa2.sh` and `vlsheet.py` with the widest spoken shape as a row (VLROWS=room,seat,aa).
+
+## Sal, the black wedge in the upper row by parts (B3011 (3), B3126 (4), (6); Dec 7, 2026)
+
+The readers of m95: "a black wedge with red sides in the row of teeth ... It reads as a missing tooth." Rough, D2.10
+frame 9 on the game's own take, close 13.3 degrees upright box x 425 to 448, y 520 to 566; seat's eye 26.3 degrees
+upright box x 486 to 498, y 545 to 568.
+
+MEASURED (`wedge2.sh`, `maskhead.py`): the px are the head's skin (_PART 0) seen from behind, 537 px in the close box on
+the unfitted rough of 69909600a (blob c9998304) and of 5cb059149 (blob e78ed720), 538 on fitB and on the fit c5af93eaa
+(blob 5912e508); with the skin left out (MASKNOSKIN=1) the upper row stands unbroken there. Not the mouth's piece.
+
+Which triangles (`droptri.py`, `dropdraw.sh`: a /tmp copy with named rows of the index left out, one draw, the box's
+dark px beside c5af93eaa's): rows 5997, 6185, 6186, 6187, 6188, 6205, 6213, 6214, 6215, 6216 of the head's index. Left
+out, the box's dark px (Lum under 70) go 588 to 158 close and 199 to 115 from the seat, 606 px change, all at x 425 to
+452, y 528 to 566. Their ten points lie within 5 mm of each other at rest; jawOpen takes eight of them up 8.4 to 9.7 mm
+and two, 2668 and 2694, down 3.6 mm: those two are the wedge's point. `stretch.py`'s 11 triangles that grow by over
+6 mm (the ones that bridge the two lips at points 85, 84, 952, 945) are not the wedge (left out: 588 stays 588).
+`zerotarget.py` (named targets set to nothing in a /tmp copy): with mouthSmileLeft and mouthSmileRight off the wedge
+still hangs below the lip's edge (seen), so it is not the smile's shape. The mend is the head's builder's; mailed to
+him 8:15 and 8:24 PM MT.
