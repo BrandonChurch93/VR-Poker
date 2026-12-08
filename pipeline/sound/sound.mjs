@@ -59,7 +59,7 @@ import { LAUGH9, isLaugh9Row, laugh9Charged, laugh9Guard, isLaughTrial, laughSyl
 import { hearing } from "./lib/words.mjs";
 import { REST9, REST_TAKES, B3885_TAKES, b3885Guard, b4173Guard, heldWithOtherWord, isRest9Row, rest9Charged, rest9Guard, restSettings, FIRST_SHIPS9, firstShips, B626, shipOrStay } from "./lib/rest.mjs";
 import { writeFaceFields } from "./facefields.mjs";
-import { NOWORD9, burstsOf, burstsLine, burstsWords, STOPSTART9, MEASURED_AGAIN, noWordReasons, SCENE_NOWORD9, sceneKeep } from "./lib/noword.mjs";
+import { NOWORD9, burstsOf, burstsLine, burstsWords, STOPSTART9, MEASURED_AGAIN, noWordReasons, SCENE_NOWORD9, sceneKeep, HUM9, humNotes, humLine } from "./lib/noword.mjs";
 import { restNow } from "./restplan.mjs";
 import { NOTE, NOTE_VOICE, NOTE_LAUGH, notePiece, noteGuard, noteMayBuy, noteCharged, marksOfPiece, notePlan, laughPlan, unitOf, VOICE_UNIT, isNoteRow, noteWhy } from "./lib/note.mjs";
 import { shipSound, shipVoice, shipDecodeTest, bandLevelFaults, listLevels, afterBandLines, noPlaceLines, NO_PLACE_ROWS, isBed, PEAK_MARGIN_DB, PEAK_HOLD_NOT, timingFlags, ruledTakeFlags, peakFlags, writeManifest, readManifest, setsOf, megabytes } from "./lib/ship.mjs";
@@ -1322,6 +1322,12 @@ const restMeasure = ({ key, unit, sceneRows, inputs }) => {
     const cut = decode(path.join(work, `${sceneRows[0].id}.wav`));
     bursts = burstsOf(cut.mono, cut.rate);
     lines.push(burstsLine(bursts, cut.seconds));
+    // The lead's mail B4173 (5): a hum is a kind of its own and is read by the rule of its kind beside the bursts.
+    const humRow = aloneList().byId[sceneRows[0].id];
+    if (humRow?.sound === HUM9.kind) {
+      const rec = words?.rows.find((r) => r.id === sceneRows[0].id);
+      lines.push(humLine({ notes: humNotes(cut.mono, cut.rate), bursts, words: [...(rec?.first?.got ?? []), ...(rec?.second?.got ?? [])], seconds: cut.seconds, rowSeconds: humRow.seconds ?? null }));
+    }
   }
   if (unit.how === "line" && !noWord && !(sceneRows[0].sound_lead || sceneRows[0].sound_mid?.length)) {
     const said = oneWordTwice(d.mono, d.rate, sceneRows[0].spoken ?? sceneRows[0].text ?? "");

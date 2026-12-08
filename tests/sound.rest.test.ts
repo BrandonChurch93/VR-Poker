@@ -935,7 +935,7 @@ describe("a wordless row bought alone by the rule: the list's rows in its order,
     byId: {
       "F1.05": { sentAs: "[chuckles] Hmhm.", again: "[low] Hmhmhm.", sound: "a run" },
       "F1.06": { sentAs: "[pained] Ugh.", again: "[sour] Ugh.", sound: "one" },
-      "F1.15": { sentAs: "[tuneless] Hmmhmmhmm.", again: "[idle] Hmmhmmhmm.", sound: "a hum" },
+      "F1.15": { sentAs: "[tuneless] Hmmhmmhmm.", again: "[idle] Hmmhmmhmm.", sound: "a hum", seconds: 3.53 as number | null },
     },
   };
   const unit = (key: string) => ({ key, held: [] }) as unknown as Unit;
@@ -968,9 +968,13 @@ describe("a wordless row bought alone by the rule: the list's rows in its order,
   it("a hum is not bought before the check holds the rule of its kind (B4173 (5))", () => {
     const a = bought(old, "F1.05", 8, 7, tail("F1.05.take1.fifth", true), b4173Guard(old, unit("F1.05"), 8, { list, sent: "[chuckles] Hmhm." }).note);
     const b = bought(a, "F1.06", 6, 6, tail("F1.06.take1", true), b4173Guard(a, unit("F1.06"), 6, { list, sent: "[pained] Ugh." }).note);
-    expect(R.humCheck).toBe(null);
-    expect(b4173Guard(b, unit("F1.15"), 10, { list, sent: "[tuneless] Hmmhmmhmm." }).why).toContain("B4173 (5)");
+    // the check stands since Dec 8, 2026, 4:20 PM MT (lib/noword.mjs, humFaults; its row is in tests/sound.noword.test.ts)
+    expect(R.humCheck).toBe("humFaults");
+    expect(b4173Guard(b, unit("F1.15"), 10, { list, sent: "[tuneless] Hmmhmmhmm.", rule: { ...R, humCheck: null } }).why).toContain("B4173 (5)");
     expect(b4173Guard(b, unit("F1.15"), 10, { list, sent: "[tuneless] Hmmhmmhmm.", rule: hum }).ok).toBe(true);
+    // "the whole inside the row's length": a hum whose row has no length written is not bought, the check could only miss
+    const noLength = { ...list, byId: { ...list.byId, "F1.15": { ...list.byId["F1.15"], seconds: null } } };
+    expect(b4173Guard(b, unit("F1.15"), 10, { list: noLength, sent: "[tuneless] Hmmhmmhmm.", rule: hum }).why).toContain("no length written");
   });
   it("a take again: only after every row has its first take, only for a measured miss, with a reason, the second string, in the list's order; no third call", () => {
     const g1 = b4173Guard(old, unit("F1.05"), 8, { list, sent: "[chuckles] Hmhm.", rule: hum });
@@ -1010,8 +1014,9 @@ describe("a wordless row bought alone by the rule: the list's rows in its order,
     const g1 = b4173Guard(old, unit("F1.05"), 8, { list, sent: "[chuckles] Hmhm." });
     const a = bought(old, "F1.05", 8, 7, tail("F1.05.take1.fifth", false), g1.note);
     const b = bought(a, "F1.06", 6, 6, tail("F1.06.take1", true), b4173Guard(a, unit("F1.06"), 6, { list, sent: "[pained] Ugh." }).note);
-    expect(b4173Guard(b, unit("F1.15"), 10, { list, sent: "[tuneless] Hmmhmmhmm." }).why).toContain("B4173 (5)");
-    const g2 = b4173Guard(b, unit("F1.05"), 6, { list, sent: "[low] Hmhmhm.", miss: "line (d)" });
+    const wait = { ...R, humCheck: null };
+    expect(b4173Guard(b, unit("F1.15"), 10, { list, sent: "[tuneless] Hmmhmmhmm.", rule: wait }).why).toContain("B4173 (5)");
+    const g2 = b4173Guard(b, unit("F1.05"), 6, { list, sent: "[low] Hmhmhm.", miss: "line (d)", rule: wait });
     expect(g2.ok, g2.why).toBe(true);
     expect(g2.stem).toBe("F1.05.take1.sixth");
     // with the kind's check named, the hum is a row as any other and is bought once first
@@ -1028,7 +1033,7 @@ describe("a wordless row bought alone by the rule: the list's rows in its order,
     expect(g5.note).toMatch(/^fifth take of the row: /);
     const five = bought(rows, "F1.05", 8, 7, tail("F1.05.take1.fifth", false), g5.note);
     const b = bought(five, "F1.06", 6, 6, tail("F1.06.take1", true), b4173Guard(five, unit("F1.06"), 6, { list, sent: "[pained] Ugh." }).note);
-    const g6 = b4173Guard(b, unit("F1.05"), 6, { list, sent: "[low] Hmhmhm.", miss: "line (d)" });
+    const g6 = b4173Guard(b, unit("F1.05"), 6, { list, sent: "[low] Hmhmhm.", miss: "line (d)", rule: { ...R, humCheck: null } });
     expect(g6.note).toMatch(/^sixth take of the row: /);
     const stems = ["F1.05.take1", "F1.05.take1.remake", "F1.05.take1.third", "F1.05.take1.fourth", "F1.05.take1.fifth", "F1.05.take1.sixth"];
     const missed = bought(b, "F1.05", 6, 6, tail("F1.05.take1.sixth", false), g6.note);

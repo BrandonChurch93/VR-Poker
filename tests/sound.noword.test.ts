@@ -7,7 +7,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
-import { NOWORD9, STOPSTART9, NAMED_AND_STANDS, MEASURED_AGAIN, FACE_FIELDS, SCENE_NOWORD9, sceneKeep, faceFields, nearTheLines, stopStartOf, noWordReasons, burstsOf, burstsLine, burstsWords, BURSTS_BESIDE, firstFaults, aloneFaults, withFirst, isNoWord } from "../pipeline/sound/lib/noword.mjs";
+import { NOWORD9, STOPSTART9, NAMED_AND_STANDS, MEASURED_AGAIN, FACE_FIELDS, SCENE_NOWORD9, sceneKeep, faceFields, nearTheLines, stopStartOf, noWordReasons, burstsOf, burstsLine, burstsWords, BURSTS_BESIDE, firstFaults, aloneFaults, withFirst, isNoWord, HUM9, humNotes, humFaults, humLine } from "../pipeline/sound/lib/noword.mjs";
 // @ts-expect-error a plain module with no types
 import { restUnits, restWalk, rest9Guard, REST9 } from "../pipeline/sound/lib/rest.mjs";
 // @ts-expect-error a plain module with no types
@@ -511,5 +511,86 @@ describe("the record beside each shipped voice file (the lead's mail B915 (2), D
       for (const n of names.filter((x) => x.endsWith(".json"))) expect(names.includes(`${n.slice(0, -5)}.${ext}`), `${set} ${n}`).toBe(true);
     }
     for (const id of ["B6.r01", "C8.r01", "D2.106"]) expect(voiceIds, id).toContain(id);
+  });
+});
+
+// The lead's mail B4173 (5), Dec 8, 2026: "The hums (F1.15, F1.40; later F1.12, F1.13, F1.39): a kind of their own.
+// Before one is bought, the check's rule for the kind: no word heard, three notes or more, no silence over 0.6 s,
+// the whole inside the row's length; seen red on three takes that are no hum."
+describe("the hums, a kind of their own (B4173 (5))", () => {
+  /** Notes of [hz, seconds] sung one after another (hz 0: silence), each with two overtones and a vibrato of 0.3 semitone. */
+  const sung = (parts: [number, number][]) => {
+    const mono = new Float32Array(Math.round(parts.reduce((t, p) => t + p[1], 0) * rate));
+    let at = 0;
+    let ph = 0;
+    for (const [hz, sec] of parts) {
+      const m = Math.round(sec * rate);
+      for (let i = 0; i < m; i++) {
+        ph += (2 * Math.PI * hz * 2 ** ((0.3 * Math.sin((2 * Math.PI * 5.5 * i) / rate)) / 12)) / rate;
+        mono[at + i] = hz ? 0.3 * Math.min(1, i / 1440, (m - i) / 1440) * (Math.sin(ph) + 0.5 * Math.sin(2 * ph) + 0.3 * Math.sin(3 * ph)) : 0;
+      }
+      at += m;
+    }
+    return mono;
+  };
+  const read = (mono: Float32Array, more: { words?: string[]; rowSeconds?: number | null } = {}) => humFaults({ notes: humNotes(mono, rate), bursts: burstsOf(mono, rate), words: more.words ?? [], seconds: mono.length / rate, rowSeconds: more.rowSeconds === undefined ? 3.53 : more.rowSeconds });
+  const heardRows = JSON.parse(readFileSync(join(root, "audio/records/words-heard.json"), "utf8")).rows;
+
+  it("the numbers are the lead's, and the guard knows the check by its name", () => {
+    expect(HUM9.rule).toContain("B4173 (5)");
+    expect([HUM9.minNotes, HUM9.maxSilenceSeconds]).toEqual([3, 0.6]);
+    expect(REST9.b4173.humCheck).toBe(HUM9.name);
+    expect(typeof humFaults).toBe("function");
+  });
+  it("red on three takes on record that are no hum, each a kept cut of one burst", () => {
+    for (const id of ["F1.06", "F1.08", "F1.16"]) {
+      const cut = decode(join(root, "audio/voice/cuts", `${id}.wav`));
+      const rec = heardRows[id];
+      const words = [...(rec.first?.got ?? []), ...(rec.second?.got ?? [])];
+      const notes = humNotes(cut.mono, cut.rate);
+      const faults = humFaults({ notes, bursts: burstsOf(cut.mono, cut.rate), words, seconds: cut.seconds, rowSeconds: 3.53 });
+      expect(notes.length, id).toBeLessThan(3);
+      expect(faults.join(" | "), id).toContain("under 3");
+      expect(humLine({ notes, bursts: burstsOf(cut.mono, cut.rate), words, seconds: cut.seconds, rowSeconds: 3.53 }).pass, id).toBe(false);
+    }
+  });
+  it("three held notes or more, no word, no long silence, inside the row's length: no line names it", () => {
+    const three = sung([[0, 0.1], [130, 0.4], [146, 0.4], [110, 0.5], [0, 0.1]]);
+    expect(humNotes(three, rate).map((n: { hz: number }) => n.hz)).toEqual([130, 146, 110]);
+    expect(read(three)).toEqual([]);
+    const breaks = sung([[0, 0.1], [130, 0.35], [0, 0.1], [146, 0.3], [0, 0.1], [123, 0.3], [130, 0.5], [0, 0.1]]);
+    expect(humNotes(breaks, rate).length).toBe(4);
+    expect(read(breaks)).toEqual([]);
+    const line = humLine({ notes: humNotes(three, rate), bursts: burstsOf(three, rate), seconds: three.length / rate, rowSeconds: 3.53 });
+    expect(line.pass).toBe(true);
+    expect(line.detail).toContain("UNKNOWN");
+  });
+  it("each line of the rule names its own miss", () => {
+    const three = sung([[0, 0.1], [130, 0.4], [146, 0.4], [110, 0.5], [0, 0.1]]);
+    expect(read(three, { words: ["yeah"] }).join()).toContain("a word is heard (yeah");
+    expect(read(sung([[0, 0.1], [130, 0.5], [110, 0.5], [0, 0.1]])).join()).toContain("2 notes, under 3");
+    // one sound that slides (a sigh, a groan) is no note however long it is
+    const slide = new Float32Array(Math.round(0.9 * rate));
+    let ph = 0;
+    for (let i = 0; i < slide.length; i++) { ph += (2 * Math.PI * 140 * (100 / 140) ** (i / slide.length)) / rate; slide[i] = 0.3 * Math.min(1, i / 480, (slide.length - i) / 480) * (Math.sin(ph) + 0.5 * Math.sin(2 * ph)); }
+    expect(read(slide).join()).toContain("0 notes, under 3");
+    expect(read(sung([[0, 0.1], [130, 0.4], [110, 0.4], [0, 0.7], [123, 0.4], [0, 0.1]])).join()).toContain("a silence of 0.70 s, over 0.6 s");
+    expect(read(sung([[0, 0.1], [130, 0.4], [110, 0.4], [0, 0.55], [123, 0.4], [0, 0.1]]))).toEqual([]);
+    expect(read(three, { rowSeconds: 1.2 }).join()).toContain("over the row's length of 1.20 s");
+    expect(read(three, { rowSeconds: null }).join()).toContain("no length written");
+  });
+  it("the list's hums: F1.15 has its length from Sal's shortest shuffle; F1.40 has none until the lead gives one", () => {
+    const file = JSON.parse(readFileSync(join(root, NOWORD9.file), "utf8"));
+    const hums = file.rows.filter((r: { sound?: string }) => r.sound === HUM9.kind);
+    expect(hums.map((r: { id: string }) => r.id)).toEqual(["F1.15", "F1.40"]);
+    const built = JSON.parse(readFileSync(join(root, "src/scenes/sal/built/seconds.json"), "utf8"));
+    const shuffles = ["sal.action.shuffle.1", "sal.action.shuffle.2", "sal.action.shuffle.3"].map((k) => built.steps[k] / built.stepHz);
+    // the shortest of the three, rounded down to a hundredth: a hum inside it is inside each of them
+    expect(Math.floor(Math.min(...shuffles) * 100) / 100).toBe(3.53);
+    expect(Math.min(...shuffles)).toBe(built.steps["sal.action.shuffle.3"] / built.stepHz);
+    expect(hums[0].seconds).toBe(3.53);
+    expect(hums[0].secondsBy).toContain("sal.action.shuffle.3");
+    expect(hums[1].seconds).toBe(null);
+    expect(hums[1].secondsBy).toContain("UNKNOWN");
   });
 });

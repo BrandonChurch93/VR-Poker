@@ -13,6 +13,7 @@
 // pipeline/sound/rest/first.json, committed before the first call, as Job 1's stood in laugh-roads.json.
 import { soundRuns, RUNS_BY, NOTE_MARKS } from "../../../tools/lib/audiochecks.mjs";
 import { isLaughToken } from "./laugh.mjs";
+import { voicedFrames } from "./pitch.mjs";
 
 export const NOWORD9 = {
   rule: "the lead's mails B582 (1) and B591, Dec 5, 2026",
@@ -345,4 +346,83 @@ export const aloneFaults = (file, takes = [], syllables = []) => {
 export const withFirst = (lines, first) => {
   const by = new Map(first.map((r) => [r.id, r]));
   return lines.map((l) => (by.has(l.id) ? { ...l, sentAs: by.get(l.id).sentAs } : l));
+};
+
+/**
+ * The hums, a kind of their own (the lead's mail B4173 (5), Dec 8, 2026): "The hums (F1.15, F1.40; later F1.12,
+ * F1.13, F1.39): a kind of their own. Before one is bought, the check's rule for the kind: no word heard, three
+ * notes or more, no silence over 0.6 s, the whole inside the row's length; seen red on three takes that are no hum."
+ * The first three numbers are the lead's. How a note is counted is the sound owner's, told to the lead: a note is a
+ * stretch of voiced sound of `noteSeconds` or longer whose pitch stays within `withinSemitones` of its own middle
+ * and does not slide faster than `slideSemitonesASecond` (a sigh or a groan slides; a hummed note is held); a new
+ * note begins where the voice breaks for `breakSeconds` or longer, or where the pitch has moved. Nobody in the
+ * build can hear: this counts held pitches, it does not say that a take is a tune.
+ */
+export const HUM9 = {
+  rule: "the lead's mail B4173 (5), Dec 8, 2026",
+  kind: "a hum",
+  check: "a hum is a hum by the rule of its kind: no word heard, three notes or more, no silence over 0.6 s, the whole inside the row's length (humFaults)",
+  name: "humFaults",
+  minNotes: 3,
+  maxSilenceSeconds: 0.6,
+  noteSeconds: 0.12,
+  withinSemitones: 0.5,
+  slideSemitonesASecond: 3,
+  breakSeconds: 0.08,
+  strayFrames: 3,
+};
+
+/** The notes of a cut: [{ start, end, hz, slide }] in seconds and Hz, `slide` in semitones a second. Pure. */
+export const humNotes = (mono, rate, n = HUM9) => {
+  const frames = voicedFrames(mono, rate).map((f) => ({ t: f.t, st: 12 * Math.log2(f.hz / 55) }));
+  const runs = [];
+  let run = [];
+  const middle = (r) => { const v = r.map((f) => f.st).sort((a, b) => a - b); return v[Math.floor(v.length / 2)]; };
+  // A frame or two read off the pitch (`strayFrames`) does not end a note: the frames after them decide.
+  let stray = [];
+  for (const f of frames) {
+    const last = stray[stray.length - 1] ?? run[run.length - 1];
+    if (last && f.t - last.t >= n.breakSeconds) { runs.push(run); if (stray.length) runs.push(stray); run = []; stray = []; }
+    if (!run.length || Math.abs(f.st - middle(run)) <= n.withinSemitones) { run.push(f); stray = []; continue; }
+    stray.push(f);
+    if (stray.length > n.strayFrames) { runs.push(run); run = stray; stray = []; while (run.length > 1 && Math.abs(run[0].st - middle(run)) > n.withinSemitones) run.shift(); }
+  }
+  if (run.length) runs.push(run);
+  return runs.map((r) => {
+    const start = r[0].t;
+    const end = r[r.length - 1].t;
+    // the least-squares line through the run's pitch: its slope is the slide
+    const mt = r.reduce((t, f) => t + f.t, 0) / r.length;
+    const ms = r.reduce((t, f) => t + f.st, 0) / r.length;
+    const den = r.reduce((t, f) => t + (f.t - mt) ** 2, 0);
+    const slide = den > 0 ? r.reduce((t, f) => t + (f.t - mt) * (f.st - ms), 0) / den : 0;
+    return { start: r2(start), end: r2(end), seconds: end - start, hz: Math.round(55 * 2 ** (middle(r) / 12)), slide: Math.round(slide * 10) / 10 };
+  }).filter((x) => x.seconds >= n.noteSeconds - 1e-9 && Math.abs(x.slide) <= n.slideSemitonesASecond + 1e-9).map(({ seconds: _s, ...x }) => x);
+};
+
+/**
+ * What the rule of the hums' kind says of one take: the faults by line, none where it is a hum by the rule.
+ * `words`: the words the hearings got from the cut that are no laugh or breath syllable (speech-to-text, STATED by
+ * a tool; lib/words.mjs, `hearing`, its `got`); `seconds`: the cut's length; `rowSeconds`: the row's length as
+ * pipeline/sound/rest/first.json holds it, null where no code gives one. Pure.
+ */
+export const humFaults = ({ notes, bursts, words = [], seconds, rowSeconds = null }, n = HUM9) => {
+  const out = [];
+  if (words.length) out.push(`a word is heard (${words.join(", ")}; STATED by a tool): a hum holds none`);
+  if (notes.length < n.minNotes) out.push(`${notes.length} note${notes.length === 1 ? "" : "s"}, under ${n.minNotes}: a note is ${n.noteSeconds} s or more of voiced sound held within ${n.withinSemitones} of a semitone, not sliding over ${n.slideSemitonesASecond} semitones a second`);
+  const long = (bursts.gaps ?? []).filter((g) => g > n.maxSilenceSeconds + 1e-9);
+  if (long.length) out.push(`a silence of ${long.map((g) => g.toFixed(2)).join(", ")} s, over ${n.maxSilenceSeconds} s`);
+  if (rowSeconds === null || rowSeconds === undefined || !(Number(rowSeconds) > 0)) out.push("the row has no length written, so the whole cannot be read as inside it");
+  else if (seconds > Number(rowSeconds) + 1e-9) out.push(`the cut is ${Number(seconds).toFixed(2)} s, over the row's length of ${Number(rowSeconds).toFixed(2)} s`);
+  return out;
+};
+
+/** The check's line for a hum's cut (sound.mjs, the measure of a row bought alone). Never says how it sounds. */
+export const humLine = ({ notes, bursts, words = [], seconds, rowSeconds = null }, n = HUM9) => {
+  const faults = humFaults({ notes, bursts, words, seconds, rowSeconds }, n);
+  return {
+    name: HUM9.check,
+    pass: faults.length === 0,
+    detail: `MEASURED on the cut (${Number(seconds).toFixed(3)} s; the row's length ${rowSeconds ? `${Number(rowSeconds).toFixed(2)} s` : "not written"}): ${notes.length} note${notes.length === 1 ? "" : "s"}${notes.length ? ` (${notes.map((x) => `${x.hz} Hz ${x.start.toFixed(2)} to ${x.end.toFixed(2)} s`).join("; ")})` : ""}; ${burstsWords(bursts)}. ${faults.length ? `Not a hum by the rule: ${faults.join("; ")}` : `No line of the rule names it: no word heard, ${n.minNotes} notes or more, no silence over ${n.maxSilenceSeconds} s, the whole inside the row's length`} (${n.rule}). A note is a held pitch as counted; whether it is a tune is UNKNOWN`,
+  };
 };

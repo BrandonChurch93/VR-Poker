@@ -146,13 +146,16 @@ export const REST9 = {
   // Brandon's answers." Asked for with `scene --rest <row> --b4173`, the take again with `--miss "<the check
   // missed>"` beside it; the rows, their order and their two strings are `aloneRule` and the rows of
   // pipeline/sound/rest/first.json. `humCheck`: the name of the check that holds the rule of the hums' kind; while
-  // it is null no hum is bought. The guard is `b4173Guard`.
+  // it is null no hum is bought. Since Dec 8, 2026, 4:20 PM MT it is lib/noword.mjs's `humFaults` (B4173 (5): no
+  // word heard, three notes or more, no silence over 0.6 s, the whole inside the row's length; its row in
+  // tests/sound.noword.test.ts reads three kept takes that are no hum as named). A hum whose row has no length
+  // written (`seconds` in first.json) is not bought either: the check could only miss it. The guard is `b4173Guard`.
   b4173: {
     rule: "the lead's mails B4173 (3) and (4), B4155 (3) and B4117, Dec 8, 2026",
     tag: "B4173",
     calls: 2,
     budget: 25999,
-    humCheck: null,
+    humCheck: "humFaults",
   },
   // The kit's remake, bought right after the miss (B827 (2); kit/11-TALK.md, section 7: "at once, once, logged with
   // the reason ... A line voiced alone is remade alone"; a scene is its whole call again). `owed`: the remake the lead
@@ -795,6 +798,7 @@ export const b4173Guard = (rows, unit, planned, { list = null, sent = null, miss
   const open = ids.find((id) => { const g = goodOf(id); return g.length && says(g[g.length - 1]) === "not measured"; });
   if (open) return no(`${open}: its last take is not measured yet (scene --rest ${open} --b4173 --measure).`);
   if (row.sound === "a hum" && !R.humCheck) return no(`${unit.key} is a hum, a kind of its own: none is bought before the check holds the rule of the kind, seen red on three takes that are no hum (the lead's mail B4173 (5)).`);
+  if (row.sound === "a hum" && !(Number(row.seconds) > 0)) return no(`${unit.key} is a hum and its row has no length written (\`seconds\` in the list): the rule of the kind reads the whole inside the row's length, so the take could only miss. It is not bought until the lead gives the length (the lead's mail B4173 (5)).`);
   const good = goodOf(unit.key);
   const mine = mineOf(unit.key);
   if (mine.some((r) => says(r) === "passed")) return no(`${unit.key} has a take of ${R.tag} that passed its checks: it is not bought again (${R.rule}).`);
@@ -808,7 +812,7 @@ export const b4173Guard = (rows, unit, planned, { list = null, sent = null, miss
   } else {
     // The lead's mail B4192 (a): "The two hums (F1.15, F1.40) wait for (5)'s rule in the check." A hum that may not
     // be bought yet does not hold the other rows' takes again.
-    const waits = (id) => list.byId?.[id]?.sound === "a hum" && !R.humCheck;
+    const waits = (id) => list.byId?.[id]?.sound === "a hum" && (!R.humCheck || !(Number(list.byId[id].seconds) > 0));
     const unbought = ids.find((id) => !mineOf(id).length && !waits(id));
     if (unbought) return no(`${unit.key}: every row is bought once before any take again, and ${unbought} has no take of ${R.tag} yet (${R.rule}).`);
     const before = ids.slice(0, at).find((id) => { const m = mineOf(id); return m.length === 1 && says(m[0]) === "not passed"; });
