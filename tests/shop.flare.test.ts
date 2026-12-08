@@ -249,10 +249,15 @@ describe("the flare", () => {
       parent.traverse((o) => void ((o as THREE.Light).isLight && found.push(o.name)));
       return found;
     };
-    const shown = (): number => fx.group.children.filter((o) => o.visible).length;
+    // The pieces are told by name by the build (fx.pieces()): since the lead's B4000 (2b) they are not a shape each
+    // (the glare is one shape and all the others together are one more, src/shop/pieces3d.ts).
+    const shown = (): number => fx.pieces().length;
+    const shapesSeen = (): string[] => fx.group.children.filter((o) => o.visible).map((o) => o.name);
     const children = fx.group.children.length;
+    expect(children).toBe(2);
     fx.draw(world, undefined);
     expect(shown()).toBe(0);
+    expect(shapesSeen()).toEqual([]);
     expect(fx.last()).toEqual({ light: 0, smoke: 0, puffs: 0, sparks: 0, tip: null });
     const burnTicks = Math.round(config.shop.flareBurnSeconds * config.clock.tickHz);
     world.shop.flare = { since: 100, until: 100 + burnTicks, thing: "bought.1" } as ShopFlare;
@@ -263,10 +268,13 @@ describe("the flare", () => {
     expect(fx.last().tip).toBeNull();
     expect(fx.last().puffs).toBe(0);
     expect(fx.last().sparks).toBe(0);
-    expect(fx.group.children.filter((o) => o.visible).every((o) => o.name.startsWith("shop.flare.haze."))).toBe(true);
+    expect(fx.pieces().every((o) => o.name.startsWith("shop.flare.haze."))).toBe(true);
+    expect(shapesSeen()).toEqual(shown() > 0 ? ["shop.flare.pieces"] : []);
     const thing = makeThing(world.things, "flare", [0.1, TABLE.feltY + KINDS.flare.size[1] / 2, 0.2], { id: "bought.1", owner: "You", data: { bought: "bought.1" } });
     fx.draw(world, undefined);
     expect(shown()).toBeGreaterThan(3);
+    expect(shapesSeen()).toEqual(["shop.flare.glare", "shop.flare.pieces"]);
+    expect(new Set(fx.pieces().map((o) => o.name)).size).toBe(shown());
     expect(fx.last().light).toBeGreaterThan(0.5);
     expect(fx.last().tip).toEqual(flareTipOf(world));
     // carried, the glow goes with the flare's end
@@ -274,8 +282,10 @@ describe("the flare", () => {
     fx.draw(world, undefined);
     expect(fx.last().tip).toEqual(flareTipOf(world));
     expect((fx.last().tip as number[])[1]).toBeCloseTo(1.2, 6);
-    const glow = fx.group.getObjectByName("shop.flare.glow") as THREE.Object3D;
-    expect(glow.position.x).toBeCloseTo((fx.last().tip as number[])[0], 9);
+    const glow = fx.pieces().find((o) => o.name === "shop.flare.glow") as { at: number[] };
+    expect(glow.at[0]).toBeCloseTo((fx.last().tip as number[])[0], 9);
+    const glare = fx.group.getObjectByName("shop.flare.glare") as THREE.Object3D;
+    expect(glare.position.x).toBeCloseTo((fx.last().tip as number[])[0], 9);
     // Striking makes nothing new and no light: the red on the room is the world light's to give.
     expect(fx.group.children.length).toBe(children);
     expect(lights()).toEqual([]);
@@ -283,13 +293,16 @@ describe("the flare", () => {
     const materials = new Set<THREE.Material>();
     const pictures = new Set<THREE.Texture>();
     fx.group.traverse((o) => {
-      const s = o as THREE.Sprite;
-      if (!s.isSprite) return;
+      const s = o as THREE.Sprite | THREE.Mesh;
+      if (!(s as THREE.Sprite).isSprite && !(s as THREE.Mesh).isMesh) return;
       geometries.add(s.geometry);
-      materials.add(s.material);
-      if (s.material.map) pictures.add(s.material.map);
+      const material = s.material as THREE.Material;
+      materials.add(material);
+      for (const value of Object.values(material)) if (value && (value as THREE.Texture).isTexture) pictures.add(value as THREE.Texture);
     });
-    expect(geometries.size).toBe(1);
+    // Two shapes, each with its own: the glare's square, and the one shape of all the other pieces.
+    expect(geometries.size).toBe(2);
+    expect(materials.size).toBe(2);
     expect([...pictures].map((t) => t.name).sort()).toEqual(["shop.flare.smoke", "shop.flare.spot"]);
     let gone = 0;
     for (const r of [...geometries, ...materials, ...pictures]) r.addEventListener("dispose", () => void gone++);
