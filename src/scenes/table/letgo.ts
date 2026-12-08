@@ -1819,9 +1819,12 @@ export const letGo = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, home: Hom
   }
   const st = standingOf(things.list, t);
   const most = clampVelocity(v, SIM.letGoSpeed);
+  // Let go with no speed and no spin, every share is the same fall: it is played once, as the last share.
+  const still = most[0] === 0 && most[1] === 0 && most[2] === 0 && w[0] === 0 && w[1] === 0 && w[2] === 0;
   // Why the last share, a fall with no speed, is not let fall: the rule that sends it home (B1865, 2).
   let why: string | null = null;
-  for (const share of LET_GO.shares) {
+  for (let i = still ? LET_GO.shares.length - 1 : 0; i < LET_GO.shares.length; i++) {
+    const share = LET_GO.shares[i]!;
     const tryV: Vec3 = [most[0] * share, most[1] * share, most[2] * share];
     const tryW: Vec3 = [w[0] * share, w[1] * share, w[2] * share];
     why = whyNoFall(things, t, tryV, tryW, st, clock);
