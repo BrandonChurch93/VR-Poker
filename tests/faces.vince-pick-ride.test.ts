@@ -56,7 +56,7 @@ describe("B3653 (2): Vince toothpick rides the lower lip at the laugh peak", () 
         shoulders: { yaw: 0, pitch: 0, roll: 0 },
         eyes: { left: { yaw: 0, pitch: 0 }, right: { yaw: 0, pitch: 0 } },
         blink: 0,
-      } as Parameters<typeof applyFace>[1]);
+      } as unknown as Parameters<typeof applyFace>[1]);
 
       const pick = gltf.scene.getObjectByName("toothpick")!;
       const headNode = gltf.scene.getObjectByName("head")!;

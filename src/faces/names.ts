@@ -12,7 +12,7 @@ export const MEN: readonly ManName[] = ["Sal", "Vince", "Donnie"];
 export const PARTS = { head: "head", eyeLeft: "eyeball_L", eyeRight: "eyeball_R" } as const;
 
 /** The node of each man's own thing in his head file. Vince's and Donnie's are named when their heads exist. */
-export const OWN_THING: Readonly<Record<string, string>> = { Sal: "cigar" };
+export const OWN_THING: Readonly<Record<string, string>> = { Sal: "cigar", Vince: "toothpick" };
 
 /** A man's own shapes (Sal's cigar, Vince's toothpick). */
 export const ownShapes = (man: string, c: ShowcaseConfig = defaultConfig): string[] =>
