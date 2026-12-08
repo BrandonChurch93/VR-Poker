@@ -17,6 +17,7 @@ import { HAND_SIDES } from "../core/world";
 // Only what src/scenes/table/index.ts exports is read here.
 import { FAN as TABLE_FAN, FAN_ID, FAN_PLATE_BELOW_MIDDLES_M, HAND as TABLE_HAND, LINE, ROOM, ROWS, TABLE, eyesOf, faceOf, gripPointOf, gripPoseOf, halfOf, isFlat, isFree, isMoney, isPastLineOf, kindOf, moneySpotOf, radiusOf, spotOf, stacksWorth } from "../scenes/table";
 import * as table from "../scenes/table";
+import { HEAD_BALL_MEN, HEAD_BALL_R, HEAD_GATE_M, readHeadDrawn, type HeadRead } from "./head-ball";
 import { add, dist, qAxis, qMul, rot, scale, sub } from "./math";
 import type { PastTheLine, PlayerCard, Solid, TableLayout, TablePort, ThingShape } from "./port";
 import { moreOf } from "./system";
@@ -32,6 +33,10 @@ const REST_MOST_TICKS = 600;
 /** From the table's frame of a held fan (z the faces' way, y up the cards) to the hands' fan thing (y the face, -z up the cards), and back. */
 const TO_THING: Quat = qAxis([1, 0, 0], Math.PI / 2);
 const TO_HOLD: Quat = qAxis([1, 0, 0], -Math.PI / 2);
+
+/** The men's names and the radius of each man's head's ball: src/hands/head-ball.ts, one table for the hands and the table. */
+const MEN_NAMES = HEAD_BALL_MEN;
+const HEAD_R = HEAD_BALL_R;
 
 /** The opening of the bowl of peanuts, metres: the table's own numbers (peanut.ts, PEANUT.inBowlM and overBowlM; the bowl's radius is 0.064). */
 const OPENING = { inM: 0.06, overM: 0.04 } as const;
@@ -213,6 +218,20 @@ export const realTablePort = (): TablePort => {
   // are looked at on each call and the answer made anew if one has changed.
   let laid: TableLayout | null = null;
   let solid: Solid[] | null = null;
+  // The gate of the men's heads (HEAD_GATE_M, src/hands/head-ball.ts): the men's eyes of the layout, written out once,
+  // and the world and the tick of the call before, so that a head's last place is never carried from one night into
+  // another or back over a night's reset.
+  let eyes: Vec3[] | null = null;
+  let seenWorld: WeakRef<object> | null = null;
+  let seenTick = 0;
+  const read: HeadRead = { kind: null, p: undefined, q: undefined, halfM: undefined, radiusM: NaN };
+  const near = (wrist: Readonly<Vec3> | undefined, e: Readonly<Vec3>): boolean => {
+    if (!wrist) return false;
+    const dx = wrist[0] - e[0];
+    const dy = wrist[1] - e[1];
+    const dz = wrist[2] - e[2];
+    return dx * dx + dy * dy + dz * dz <= HEAD_GATE_M * HEAD_GATE_M;
+  };
   const grabbableBy = (world: Readonly<World>, hand: HandSide | null): ThingShape[] => {
     const other: HandSide | null = hand === null ? null : hand === "left" ? "right" : "left";
     const out: ThingShape[] = [];
@@ -393,17 +412,91 @@ export const realTablePort = (): TablePort => {
       }
       return null;
     },
-    solids: (): Solid[] => {
-      solid ??= deepFrozen<Solid[]>([
-        ...(["Sal", "Vince", "Donnie"] as const).flatMap((name): Solid[] => {
+    solids: (world): Solid[] => {
+      // THE HEAD'S SOLID STANDS AT THE MAN'S HEAD AS IT IS DRAWN (the lead's B2867, B2928, B2942, B2948): it reads
+      // world.men.<man>.headDrawn { p, q, halfM } by that name, with radiusM beside them as the least half size:
+      // the middle, the turn and the half sizes of his head as the built man is drawn, written by the man's own
+      // system. Then the solid is that ellipsoid (the ball carries q and half; src/hands/egg.ts). A row that
+      // carries p and radiusM alone gives a ball of that radius there. While a man's row carries no headDrawn the
+      // ball stands at world.men.<man>.head with HEAD_R (src/hands/head-ball.ts), and a man with no row keeps it at
+      // the layout's eyes. The body's ball stands as before, 0.35 m under the layout's eyes. The same seven solids
+      // are handed out on every call and a head's solid is moved in place when its man's row has moved: nothing is
+      // made anew but, once, the turn and the half sizes of a head that shows them first.
+      //
+      // ONLY WHERE A HAND CAN REACH IT (the lead's B3099): a man's row is read on a call on which one of the two
+      // wrists, as it stands in the world, is within HEAD_GATE_M of his eyes of the layout. On any other call
+      // nothing of his row is read, neither headDrawn (it may be a sum made when it is read) nor head, and his
+      // head's solid stays at its last place. headDrawn is asked once on such a call and its next once, p and q only
+      // where next does not carry them (readHeadDrawn, src/hands/head-ball.ts). On the first
+      // call of a night (another world, or the same world at an earlier tick) the three heads' solids stand as they
+      // are first made, balls of HEAD_R at the layout's eyes: a night does not begin with the last one's places.
+      solid ??= [
+        ...MEN_NAMES.flatMap((name): Solid[] => {
           const e = eyesOf(name);
           return [
-            { kind: "ball", name: `${name}.head`, c: e, r: 0.13 },
+            { kind: "ball", name: `${name}.head`, c: [e[0], e[1], e[2]], r: HEAD_R[name] },
             { kind: "ball", name: `${name}.body`, c: [e[0], e[1] - 0.35, e[2]], r: 0.22 },
           ];
         }),
         { kind: "room", name: "walls", min: [ROOM.x0, 0, ROOM.z0], max: [ROOM.x1, ROOM.ceiling, ROOM.z1] },
-      ]);
+      ];
+      eyes ??= MEN_NAMES.map((name) => eyesOf(name));
+      const tick = world?.tick ?? 0;
+      const another = world ? seenWorld?.deref() !== world : false;
+      if (another || tick < seenTick) {
+        if (another) seenWorld = new WeakRef(world as object);
+        for (let i = 0; i < MEN_NAMES.length; i++) {
+          const ball = solid[2 * i]!;
+          if (ball.kind !== "ball") continue;
+          const e = eyes[i]!;
+          ball.c[0] = e[0];
+          ball.c[1] = e[1];
+          ball.c[2] = e[2];
+          ball.r = HEAD_R[MEN_NAMES[i]!];
+          if (ball.q) ball.q = undefined;
+          if (ball.half) ball.half = undefined;
+        }
+      }
+      seenTick = tick;
+      const left = world?.hands?.left?.wrist?.p;
+      const right = world?.hands?.right?.wrist?.p;
+      for (let i = 0; i < MEN_NAMES.length; i++) {
+        const ball = solid[2 * i]!;
+        const e = eyes[i]!;
+        if (!near(left, e) && !near(right, e)) continue;
+        const row = world?.men?.[MEN_NAMES[i]!];
+        // headDrawn.next (B2972, 2), where it is written: the head as drawn one tick on, which the hands' step meets
+        const drawn = readHeadDrawn(row, read);
+        const at = drawn.p ?? row?.head ?? e;
+        if (ball.kind !== "ball" || !Number.isFinite(at[0]) || !Number.isFinite(at[1]) || !Number.isFinite(at[2])) continue;
+        if (drawn.kind === "egg") {
+          const q = (ball.q ??= [0, 0, 0, 1]);
+          const half = (ball.half ??= [0, 0, 0]);
+          const dq = drawn.q!;
+          const dh = drawn.halfM!;
+          // a unit turn, whatever length it was written with
+          const ql = Math.hypot(dq[0], dq[1], dq[2], dq[3]);
+          q[0] = ql > 1e-9 ? dq[0] / ql : 0;
+          q[1] = ql > 1e-9 ? dq[1] / ql : 0;
+          q[2] = ql > 1e-9 ? dq[2] / ql : 0;
+          q[3] = ql > 1e-9 ? dq[3] / ql : 1;
+          half[0] = dh[0];
+          half[1] = dh[1];
+          half[2] = dh[2];
+          const least = Math.min(dh[0], dh[1], dh[2]);
+          if (ball.r !== least) ball.r = least;
+        } else {
+          if (ball.q) ball.q = undefined;
+          if (ball.half) ball.half = undefined;
+          const r = drawn.kind === "ball" ? drawn.radiusM : HEAD_R[MEN_NAMES[i]!];
+          if (ball.r !== r) ball.r = r;
+        }
+        if (ball.c[0] !== at[0] || ball.c[1] !== at[1] || ball.c[2] !== at[2]) {
+          ball.c[0] = at[0];
+          ball.c[1] = at[1];
+          ball.c[2] = at[2];
+        }
+      }
       return solid;
     },
   };

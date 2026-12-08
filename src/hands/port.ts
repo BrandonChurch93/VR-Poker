@@ -30,8 +30,14 @@ export interface ThingShape {
   /** Whose it is, as world.things says (a seat's name, "pot", null). A port that does not say: nobody's. */
   owner?: string | null;
 }
-/** A solid the clay hand cannot enter: a ball (a man's head, his body) or the inside of a box (the room). */
-export type Solid = { kind: "ball"; name: string; c: Vec3; r: number } | { kind: "room"; name: string; min: Vec3; max: Vec3 };
+/**
+ * A solid the clay hand cannot enter: a ball (a man's head, his body) or the inside of a box (the room).
+ * A ball that carries `q` and `half` is an ellipsoid (a man's head as drawn, the lead's B2948): its middle c, its
+ * turn q and its half sizes along its own axes, metres; `r` is then the least of the three (src/hands/egg.ts).
+ */
+export type Solid =
+  | { kind: "ball"; name: string; c: Vec3; r: number; q?: Quat | undefined; half?: Vec3 | undefined }
+  | { kind: "room"; name: string; min: Vec3; max: Vec3 };
 
 export interface TableLayout {
   /** The top of the felt, the table's radius, and the radius of the line on the felt around the centre. */
