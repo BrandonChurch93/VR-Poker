@@ -1,0 +1,112 @@
+import { it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx, type Thing, type Vec3, type World } from "../src/core/world";
+import { HAND, SEATS, system } from "../src/scenes/table";
+
+const clock = clockNumbers();
+const P: Vec3 = [SEATS.Vince.at[0] + 0.296 * SEATS.Vince.facing[0], 1.283, SEATS.Vince.at[1] + 0.296 * SEATS.Vince.facing[1]];
+const KIND = process.env.KIND ?? "keys";
+const run = (from: Vec3, step: Vec3) => {
+  const world: World = emptyWorld(config, config.seed);
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+  system.init(world, ctx);
+  let tick = 0;
+  const go = (n = 1) => { for (let i = 0; i < n; i++, tick++) { world.tick = tick; system.step(world, stillInputs(tick, config), tick, ctx); } };
+  go(3);
+  const t = world.things.list.find((g) => g.kind === KIND) as Thing;
+  const o = HAND.gripOffset;
+  const at: Vec3 = [from[0] - o[0] - 20 * step[0], from[1] - o[1] - 20 * step[1], from[2] - o[2] - 20 * step[2]];
+  world.hands.right.pinch = 1;
+  world.hands.right.holds = t.id;
+  for (let i = 0; i < 20; i++) {
+    at[0] += step[0]; at[1] += step[1]; at[2] += step[2];
+    world.hands.right.wrist = { p: [at[0], at[1], at[2]], q: [0, 0, 0, 1] };
+    go(1);
+  }
+  world.hands.right.pinch = 0;
+  world.hands.right.holds = null;
+  const falls: any[] = [];
+  (globalThis as any).__fall = falls;
+  go(1);
+  (globalThis as any).__fall = undefined;
+  const rule = String(t.data.letGoRule ?? "");
+  const letFall = falls.length > 0 && falls[falls.length - 1].why === null;
+  const t0 = performance.now();
+  void t0;
+  go(400);
+  return { falls, rule, letFall, end: [t.p[0], t.p[1], t.p[2]] as Vec3, asleep: t.asleep, where: t.where };
+};
+it("first touch trial", () => {
+  const HOW: [string, Vec3][] = [["still", [0, 0, 0]], ["5 mm down", [0, -0.005, 0]], ["5 mm toward the middle", [0.005, 0, 0]], ["20 mm toward the middle", [0.02, 0, 0]]];
+  let n = 0, eA = 0, eB = 0, fA = 0, fB = 0, sameLet = 0, letToNo = 0, letToOtherShare = 0, noToLet = 0, endSame = 0, endFar = 0, farthest = 0, takenTouched = 0;
+  let at563 = "";
+  const ex: string[] = [];
+  for (let idx = 0; idx < 576; idx++) {
+    const h = Math.floor(idx / 48), ri = Math.floor((idx % 48) / 12), a = idx % 12;
+    const rad = [0.05, 0.1, 0.2, 0.3][ri]!;
+    const from: Vec3 = [P[0] + rad * Math.cos((a * Math.PI) / 6), 1.0 + 0.05 * h, P[2] + rad * Math.sin((a * Math.PI) / 6)];
+    for (const [how, step] of HOW) {
+      (globalThis as any).__firstTouch = false;
+      const A = run(from, step);
+      (globalThis as any).__firstTouch = true;
+      const B = run(from, step);
+      (globalThis as any).__firstTouch = false;
+      n++;
+      const ea = A.falls.reduce((s: number, f: any) => s + f.rows.length, 0), eb = B.falls.reduce((s: number, f: any) => s + f.rows.length, 0);
+      eA += ea; eB += eb; fA += A.falls.length; fB += B.falls.length;
+      if (idx === 563 && how === "5 mm toward the middle") at563 = `place 563 ${how}: falls ${A.falls.length} and ${B.falls.length}, engine ticks ${ea} and ${eb}; rule before: ${A.rule}; rule with it: ${B.rule}`;
+      const takenA = A.letFall ? A.falls[A.falls.length - 1] : null;
+      const touchedTaken = takenA !== null && (takenA.rows as any[]).some((x) => { const d = JSON.parse(x.data); return typeof d.edge === "string" && d.edge !== ""; });
+      if (touchedTaken) takenTouched++;
+      if (A.letFall === B.letFall) { sameLet++; if (touchedTaken) letToOtherShare++; } else if (A.letFall) letToNo++; else noToLet++;
+      const d = Math.hypot(A.end[0] - B.end[0], A.end[1] - B.end[1], A.end[2] - B.end[2]);
+      if (d === 0) endSame++; else { endFar++; if (d > farthest) farthest = d; if (ex.length < 5) ex.push(`place ${idx} ${how}: ${A.rule.slice(0, 90)} | ${B.rule.slice(0, 90)} | ends ${(d * 1000).toFixed(1)} mm apart`); }
+    }
+  }
+  console.log(`ZZRIMALL ${KIND} trial: ${n} let-goes; falls played ahead ${fA} and ${fB}; the engine's ticks ${eA} and ${eB}\n` +
+    `let-goes whose taken fall stopped on an edge on its way: ${takenTouched}; with the refusal: a fall still let (another share) ${letToOtherShare}, no fall let ${letToNo}; no fall let before and one let with it ${noToLet}\n` +
+    `ends after 400 ticks: the same ${endSame}, not the same ${endFar}, farthest apart ${(farthest * 1000).toFixed(1)} mm\n${at563}\n${ex.join("\n")}`);
+}, 3600000);
+it.skip("falls that come down on an edge, all places", () => {
+  const HOW: [string, Vec3][] = [["still", [0, 0, 0]], ["5 mm down", [0, -0.005, 0]], ["5 mm toward the middle", [0.005, 0, 0]], ["20 mm toward the middle", [0.02, 0, 0]]];
+  let letGoes = 0, falls = 0, engine = 0, touched = 0, after = 0, touchedLet = 0, touchedSame = 0, touchedOther = 0, letGoesTouched = 0;
+  const byEdge = new Map<string, number>();
+  const others = new Map<string, number>();
+  const worst: { name: string; engine: number; after: number }[] = [];
+  const lets: string[] = [];
+  for (let idx = 0; idx < 576; idx++) {
+    const h = Math.floor(idx / 48), ri = Math.floor((idx % 48) / 12), a = idx % 12;
+    const rad = [0.05, 0.1, 0.2, 0.3][ri]!;
+    const from: Vec3 = [P[0] + rad * Math.cos((a * Math.PI) / 6), 1.0 + 0.05 * h, P[2] + rad * Math.sin((a * Math.PI) / 6)];
+    for (const [how, step] of HOW) {
+      const r = run(from, step);
+      letGoes++;
+      let e = 0, af = 0, any = false;
+      for (const f of r.falls) {
+        falls++;
+        const rows = f.rows as any[];
+        engine += rows.length; e += rows.length;
+        const first = rows.findIndex((x) => { const d = JSON.parse(x.data); return typeof d.edge === "string" && d.edge !== ""; });
+        if (first < 0) continue;
+        any = true;
+        touched++;
+        const name = JSON.parse(rows[first].data).edge as string;
+        byEdge.set(name, (byEdge.get(name) ?? 0) + 1);
+        after += rows.length - 1 - first; af += rows.length - 1 - first;
+        if (f.why === null) { touchedLet++; if (lets.length < 6) lets.push(`place ${idx} ${how}: speed (${f.v.map((x: number) => x.toFixed(3)).join(", ")}) on ${name}, lies at (${f.p.map((x: number) => x.toFixed(3)).join(", ")})`); }
+        else if (String(f.why).includes(name)) touchedSame++;
+        else { touchedOther++; others.set(String(f.why), (others.get(String(f.why)) ?? 0) + 1); }
+      }
+      if (any) letGoesTouched++;
+      worst.push({ name: `place ${idx} ${how}`, engine: e, after: af });
+    }
+  }
+  worst.sort((x, y) => y.after - x.after);
+  console.log(`ZZRIMALL ${KIND}: ${letGoes} let-goes, ${falls} falls played ahead, the engine's ticks ${engine}\n` +
+    `falls that come to a stop on an edge: ${touched} (in ${letGoesTouched} let-goes); by edge ${[...byEdge].map(([k, v]) => `${k} ${v}`).join(", ")}\n` +
+    `engine ticks after the first tick on the edge: ${after}\n` +
+    `of those falls: refused in the end naming the same thing ${touchedSame}; refused by another word ${touchedOther} (${[...others].map(([k, v]) => `${v} x ${k}`).join("; ")}); let ${touchedLet}\n` +
+    (lets.length ? "let: " + lets.join("\n     ") + "\n" : "") +
+    `most ticks after the edge: ${worst.slice(0, 5).map((w) => `${w.name} ${w.after} of ${w.engine}`).join("; ")}`);
+}, 3600000);

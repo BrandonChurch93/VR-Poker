@@ -1,0 +1,24 @@
+import { openPage } from "/tmp/wg/tools/lib/page.mjs";
+const tier = process.argv[2] ?? "rough";
+const { page, close } = await openPage({ width: 320, height: 180, tier, seed: 1987, query: { preset: "hand.before-draw" } });
+try {
+  const out = await page.evaluate(async () => {
+    const game = window.vrPoker;
+    const made = await game.makeTake({ preset: "hand.before-draw", seed: 1987 });
+    await game.loadTake(made.text);
+    game.still("room.v1", 33);
+    let scene = window.vrPokerWorld.lights.group;
+    while (scene.parent) scene = scene.parent;
+    const rows = [];
+    scene.traverse((o) => {
+      if (!o.isMesh) return;
+      if (/felt|line|ranking|house|every card|card/i.test(o.name)) {
+        const m = Array.isArray(o.material) ? o.material[0] : o.material;
+        let path = []; let p = o.parent; while (p) { path.push(p.name || p.type); p = p.parent; }
+        rows.push(`${o.name} | order ${o.renderOrder} | ${m.type} transparent ${m.transparent} depthWrite ${m.depthWrite} side ${m.side} | inst ${o.isInstancedMesh ? o.count : "-"} | vis ${o.visible} | ${path.slice(0, 4).join(" < ")}`);
+      }
+    });
+    return rows;
+  });
+  console.log(out.join("\n"));
+} finally { await close(); }

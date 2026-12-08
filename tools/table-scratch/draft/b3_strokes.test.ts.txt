@@ -1,0 +1,164 @@
+// THE RANKING CARD'S HOME (the lead's B1382, 2, Dec 6, 2026): "the home is at fault and it moves ... the new
+// home is the place nearest the present one, wholly on the player's side of his line, whose outline stands at
+// least 20 mm clear of (i) the three straight ways from his money's places to the pot's middle, each taken as
+// wide as its widest pile, (ii) his cards' row, his glass, the roll and the keys, (iii) the rail ... Bars: your
+// count by outline 0 of 3; at 0.6, 1.2 and 2.4 m/s the same count of stacks at rest past the line with the card
+// as without it."
+//
+// At (0, 0.170) turned a quarter the card lay 42.5 mm across the player's line and on all three ways, and a
+// stack stroked toward the pot stopped at its edge (things.ts, stopAtCard). The place is found by
+// pipeline/table/find_ranking_card_home.ts; this file holds the laid card to the same words, on the night's own
+// table (system.init), on four seeds. Every outline is the layout test's own (landing.ts, footprintOf and
+// gapBetween). The stroke is a point pushed along the felt (queries.ts, pushWith), not the page's hand: what it
+// proves is that the card changes nothing of a stroke, not how the page's bet goes. In Node; nothing is drawn.
+import { describe, expect, it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx, type Thing, type ThingsSlice } from "../src/core/world";
+import { LINE, PLACES, TABLE, blockersOf, footprintOf, gapBetween, hullOf, isPastLineOf, moneyOf, pushWith, system, thingById, yawOf } from "../src/scenes/table";
+
+const clock = clockNumbers();
+type Flat = [number, number];
+const SEEDS = [config.seed, 2, 5, 9];
+const CLEAR_M = 0.02;
+const REST_M = 0.005;
+const ORIGIN: Flat[] = [[0, 0], [1e-7, 0], [0, 1e-7]];
+
+const makeWorld = (seed: number) => {
+  const world = emptyWorld(config, seed);
+  const ctx: Ctx = { config, random: createRandom(seed), clock };
+  system.init(world, ctx);
+  let tick = 0;
+  const step = () => {
+    world.tick = tick;
+    system.step(world, stillInputs(tick, config), tick, ctx);
+    tick++;
+  };
+  for (let i = 0; i < 5; i++) step();
+  return { things: world.things, step };
+};
+/** The player's money places: the things of each (a pile's stacks; the roll) and the place's middle. */
+const moneyPlaces = (things: ThingsSlice): { at: Flat; pile: Thing[] }[] => {
+  const places: Thing[][] = [];
+  for (const t of moneyOf(things, "You")) {
+    const p = places.find((q) => Math.hypot(q[0].p[0] - t.p[0], q[0].p[2] - t.p[2]) < 0.03);
+    if (p) p.push(t);
+    else places.push([t]);
+  }
+  return places.map((pile) => ({ at: [pile.reduce((a, t) => a + t.p[0], 0) / pile.length, pile.reduce((a, t) => a + t.p[2], 0) / pile.length], pile }));
+};
+/** A place's way to the pot's middle: the outline round its things, swept straight until its middle is at the pot's middle. */
+const wayOf = (place: { at: Flat; pile: Thing[] }): Flat[] => {
+  const pts: Flat[] = [];
+  for (const t of place.pile) pts.push(...(footprintOf(t) as Flat[]));
+  return hullOf([...pts, ...pts.map((p): Flat => [p[0] - place.at[0], p[1] - place.at[1]])]) as Flat[];
+};
+
+describe("the ranking card's home is off the player's ways to the pot (layout.ts, B1382 2)", () => {
+  it("lies wholly on his side of his line, 20 mm clear of his three ways, his cards' row, his glass, the roll, the keys and the rail, and 5 mm from every other thing", () => {
+    const place = PLACES.find((p) => p.id === "ranking_card")!;
+    const lines: string[] = [];
+    for (const seed of SEEDS) {
+      const { things } = makeWorld(seed);
+      const card = thingById(things, "ranking_card")!;
+      expect([card.p[0], card.p[2]], `seed ${seed}: at its place`).toEqual(place.parts[0].at);
+      expect(yawOf(card.q), `seed ${seed}: turned as its place says`).toBeCloseTo(place.parts[0].yaw, 9);
+      const outline = footprintOf(card) as Flat[];
+      // His line.
+      for (const p of outline) expect(isPastLineOf("You", p), `seed ${seed}: a corner across his line`).toBe(false);
+      const toLine = gapBetween(outline, ORIGIN) - LINE.radius;
+      expect(toLine, `seed ${seed}: the whole of it outside his line's ring, m`).toBeGreaterThanOrEqual(0);
+      // (iii) the rail.
+      const toEdge = TABLE.feltRadius - Math.max(...outline.map((p) => Math.hypot(p[0], p[1])));
+      expect(toEdge, `seed ${seed}: to the felt's edge, m`).toBeGreaterThanOrEqual(CLEAR_M);
+      // (i) the three ways.
+      const places = moneyPlaces(things);
+      expect(places.length, `seed ${seed}: his money's places`).toBe(3);
+      const ways = places.map((p) => gapBetween(outline, wayOf(p)));
+      for (let i = 0; i < ways.length; i++) expect(ways[i], `seed ${seed}: to the way from (${places[i].at[0].toFixed(3)}, ${places[i].at[1].toFixed(3)}), m`).toBeGreaterThanOrEqual(CLEAR_M);
+      // (ii) his cards' row, his glass, the roll, the keys; and every other thing by B1235's 5.0 mm.
+      let row = Infinity;
+      for (const b of blockersOf(things.list, false, new Set([card.id]))) if (/^You's card place/.test(b.what)) row = Math.min(row, gapBetween(outline, b.poly));
+      expect(row, `seed ${seed}: to his cards' row, m`).toBeGreaterThanOrEqual(CLEAR_M);
+      let least = { id: "", gap: Infinity };
+      for (const t of things.list) {
+        if (t === card || t.where !== "table" || Math.hypot(t.p[0], t.p[2]) > TABLE.radius) continue;
+        const named = t.id === "glass.You" || t.id === "keys" || (t.kind === "roll" && t.owner === "You");
+        const gap = gapBetween(outline, footprintOf(t));
+        expect(gap, `seed ${seed}: to ${t.id}, m`).toBeGreaterThanOrEqual((named ? CLEAR_M : REST_M) - 1e-9);
+        if (gap < least.gap) least = { id: t.id, gap };
+      }
+      lines.push(`seed ${seed}: to his line ${(toLine * 1000).toFixed(1)} mm, to the felt's edge ${(toEdge * 1000).toFixed(1)}, to the three ways ${ways.map((w) => (w * 1000).toFixed(1)).join(", ")}, to his cards' row ${(row * 1000).toFixed(1)}, nearest thing ${least.id} ${(least.gap * 1000).toFixed(1)}`);
+    }
+    console.log(`MEASURED the ranking card at (${place.parts[0].at.join(", ")}), turned ${((place.parts[0].yaw * 180) / Math.PI).toFixed(0)} degrees:\n  ${lines.join("\n  ")}`);
+  });
+
+  it("the count by outline is 0 of 3: no thing of a money place, moved straight to the pot's middle, comes over the card", () => {
+    for (const seed of SEEDS) {
+      const { things } = makeWorld(seed);
+      const card = footprintOf(thingById(things, "ranking_card")!);
+      let over = 0;
+      for (const place of moneyPlaces(things)) {
+        let hit = false;
+        for (const t of place.pile) {
+          // The thing's own outline at every 2 mm of its way, to where the place's middle is at the pot's middle.
+          const far = Math.hypot(place.at[0], place.at[1]);
+          for (let s = 0; s <= far && !hit; s += 0.002) {
+            const dx = (-place.at[0] * s) / far;
+            const dz = (-place.at[1] * s) / far;
+            if (gapBetween((footprintOf(t) as Flat[]).map((p): Flat => [p[0] + dx, p[1] + dz]), card) === 0) hit = true;
+          }
+        }
+        if (hit) over++;
+      }
+      expect(over, `seed ${seed}: money places whose way comes over the card`).toBe(0);
+    }
+  });
+
+  it("a stroke at 0.6, 1.2 and 2.4 m/s leaves the same stacks at rest past the line with the card as without it", () => {
+    const rows: string[] = [];
+    for (const seed of [config.seed, 2]) {
+      const n = moneyPlaces(makeWorld(seed).things).length;
+      for (const speed of [0.6, 1.2, 2.4]) for (let at = 0; at < n; at++) {
+        const past: number[] = [];
+        const where: string[] = [];
+        let cardMovedMm = 0;
+        let size = 0;
+        for (const withCard of [true, false]) {
+          const made = makeWorld(seed);
+          const { things } = made;
+          const card = thingById(things, "ranking_card")!;
+          const home: Flat = [card.p[0], card.p[2]];
+          if (!withCard) things.list.splice(things.list.indexOf(card), 1);
+          const place = moneyPlaces(things)[at];
+          size = place.pile.length;
+          const far = Math.hypot(place.at[0], place.at[1]);
+          const ux = -place.at[0] / far;
+          const uz = -place.at[1] / far;
+          const y = TABLE.feltY + 0.02;
+          // The point starts 110 mm behind the place's middle and ends 60 mm past the line, at its own speed.
+          const end = far - 0.1;
+          let s = -0.11;
+          let was: [number, number, number] = [place.at[0] + ux * s, y, place.at[1] + uz * s];
+          while (s < end - 1e-9) {
+            s = Math.min(end, s + speed / clock.tickHz);
+            const now: [number, number, number] = [place.at[0] + ux * s, y, place.at[1] + uz * s];
+            pushWith(things, was, now, null, clock.tickHz);
+            made.step();
+            was = now;
+          }
+          for (let i = 0; i < 600 && !things.list.every((t) => t.asleep || t.where !== "table"); i++) made.step();
+          past.push(place.pile.filter((t) => isPastLineOf("You", [t.p[0], t.p[2]])).length);
+          where.push(place.pile.map((t) => `${t.p[0].toFixed(4)},${t.p[2].toFixed(4)}`).join(" "));
+          if (withCard) cardMovedMm = Math.hypot(card.p[0] - home[0], card.p[2] - home[1]) * 1000;
+        }
+        const label = `seed ${seed}, ${speed} m/s, place ${at} (${size} thing(s))`;
+        expect(past[0], `${label}: at rest past the line with the card, and without it`).toBe(past[1]);
+        expect(where[0], `${label}: each of them lies where it lies without the card`).toBe(where[1]);
+        expect(cardMovedMm, `${label}: the card is not moved, mm`).toBeLessThan(1e-6);
+        rows.push(`${label}: ${past[0]} of ${size} past the line with the card, ${past[1]} without`);
+      }
+    }
+    console.log(`MEASURED strokes (a point pushed along the felt, not the page's hand):\n  ${rows.join("\n  ")}`);
+  });
+});

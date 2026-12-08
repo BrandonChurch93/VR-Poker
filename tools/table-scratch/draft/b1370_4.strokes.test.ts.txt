@@ -1,0 +1,97 @@
+import { describe, expect, it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx, type Thing } from "../src/core/world";
+import { LINE, TABLE, footprintOf, gapBetween, halfOf, system, thingById } from "../src/scenes/table";
+import { pushWith } from "../src/scenes/table/queries";
+import { isPastLineOf, moneyOf } from "../src/scenes/table/money";
+
+const clock = clockNumbers();
+const makeWorld = () => {
+  const world = emptyWorld(config, config.seed);
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+  system.init(world, ctx);
+  let tick = 0;
+  const step = () => { world.tick = tick; system.step(world, stillInputs(tick, config), tick, ctx); tick++; };
+  return { things: world.things, step };
+};
+describe("B1370 (4)", () => {
+  it("strokes", () => {
+    const first = makeWorld();
+    for (let i = 0; i < 5; i++) first.step();
+    const mine = [...moneyOf(first.things, "You")];
+    const places: { x: number; z: number; ids: string[] }[] = [];
+    for (const t of mine) {
+      let p = places.find((q) => Math.hypot(q.x - t.p[0], q.z - t.p[2]) < 0.03);
+      if (!p) { p = { x: t.p[0], z: t.p[2], ids: [] }; places.push(p); }
+      p.ids.push(t.id);
+    }
+    for (const p of places) {
+      const ts = p.ids.map((id) => thingById(first.things, id)!);
+      p.x = ts.reduce((a, t) => a + t.p[0], 0) / ts.length;
+      p.z = ts.reduce((a, t) => a + t.p[2], 0) / ts.length;
+    }
+    const card0 = thingById(first.things, "ranking_card")!;
+    const cardPoly = footprintOf(card0);
+    console.log(`ranking card at (${card0.p[0].toFixed(3)}, ${card0.p[2].toFixed(3)}) outline ${cardPoly.map((p) => `(${p[0].toFixed(4)}, ${p[1].toFixed(4)})`).join(" ")}; line ${LINE.radius}; places ${places.length}: ${places.map((p) => `(${p.x.toFixed(3)}, ${p.z.toFixed(3)}) ${p.ids.length} thing(s) ${thingById(first.things, p.ids[0])!.kind}`).join(" | ")}`);
+    // Geometry alone: each thing of a place moved straight toward the pot to where its middle is at the line: its gap to the card there.
+    for (const p of places) {
+      const out: string[] = [];
+      for (const id of p.ids) {
+        const t = thingById(first.things, id)!;
+        const far = Math.hypot(t.p[0], t.p[2]);
+        const k = (LINE.radius - 1e-6) / far;
+        const poly = footprintOf(t).map((q): [number, number] => [q[0] - t.p[0] + t.p[0] * k, q[1] - t.p[2] + t.p[2] * k]);
+        out.push(`${id} at the line (${(t.p[0] * k).toFixed(3)}, ${(t.p[2] * k).toFixed(3)}): gap to the card ${(gapBetween(poly, cardPoly) * 1000).toFixed(1)} mm`);
+      }
+      console.log(`GEOMETRY from (${p.x.toFixed(3)}, ${p.z.toFixed(3)}): ${out.join("; ")}`);
+    }
+    const rows: string[] = [];
+    const counts: Record<string, string> = {};
+    for (const behind of [true, false]) for (const withCard of [true, false]) for (const speed of [0.3, 0.6, 1.2, 2.4]) {
+      let stopped = 0;
+      for (const place of places) {
+        const made = makeWorld();
+        for (let i = 0; i < 5; i++) made.step();
+        const { things } = made;
+        const card = thingById(things, "ranking_card")!;
+        if (!withCard) things.list.splice(things.list.indexOf(card), 1);
+        const pile = place.ids.map((id) => thingById(things, id)!);
+        const others = things.list.filter((t) => !pile.includes(t) && t !== card).map((t) => ({ t, x: t.p[0], z: t.p[2] }));
+        const far = Math.hypot(place.x, place.z);
+        const ux = -place.x / far, uz = -place.z / far;
+        const y = TABLE.feltY + 0.02;
+        let s = -0.11;
+        const end = far - 0.10; // the hand ends 60 mm past the line
+        let was: [number, number, number] = [place.x + ux * s, y, place.z + uz * s];
+        let ticks = 0;
+        let firstPast = -1;
+        while (s < end - 1e-9 && ticks < 900) {
+          let next = Math.min(end, s + speed / clock.tickHz);
+          // The hand that stays behind what it strokes: never nearer than 35 mm behind the hindmost middle.
+          if (behind) next = Math.min(next, Math.max(s, Math.min(...pile.map((t) => (t.p[0] - place.x) * ux + (t.p[2] - place.z) * uz)) - 0.035));
+          s = next;
+          const now: [number, number, number] = [place.x + ux * s, y, place.z + uz * s];
+          pushWith(things, was, now, null, clock.tickHz);
+          made.step();
+          was = now;
+          ticks++;
+          if (firstPast < 0 && pile.every((t) => isPastLineOf("You", [t.p[0], t.p[2]]))) firstPast = ticks;
+          if (behind && firstPast > 0) break;
+        }
+        for (let i = 0; i < 400 && !pile.every((t) => t.asleep); i++) made.step();
+        const past = pile.filter((t) => isPastLineOf("You", [t.p[0], t.p[2]])).length;
+        const gaps = withCard ? pile.map((t) => gapBetween(footprintOf(t), footprintOf(card)) * 1000) : [NaN];
+        const moved = others.filter((o) => Math.hypot(o.t.p[0] - o.x, o.t.p[2] - o.z) > 1e-4).map((o) => `${o.t.id} ${(Math.hypot(o.t.p[0] - o.x, o.t.p[2] - o.z) * 1000).toFixed(0)} mm`);
+        const cardMoved = withCard ? Math.hypot(card.p[0] - 0, card.p[2] - 0.17) * 1000 : 0;
+        if (past < pile.length) stopped++;
+        const rs = pile.map((t) => Math.hypot(t.p[0], t.p[2]));
+        rows.push(`${behind ? "hand stays behind" : "hand at its own speed"}, ${withCard ? "card" : "no card"}, ${speed} m/s, from (${place.x.toFixed(3)}, ${place.z.toFixed(3)}), ${pile.length} thing(s): ${past} past the line at rest; r ${Math.min(...rs).toFixed(3)}..${Math.max(...rs).toFixed(3)}; least gap to the card ${Math.min(...gaps).toFixed(1)} mm; all past at tick ${firstPast}; hand ticks ${ticks}; card moved ${cardMoved.toFixed(1)} mm; others moved: ${moved.slice(0, 6).join(", ") || "none"}`);
+      }
+      counts[`${behind ? "behind" : "own speed"}, ${withCard ? "card" : "no card"}, ${speed}`] = `${stopped} of ${places.length}`;
+    }
+    console.log(rows.join("\n"));
+    console.log(JSON.stringify(counts, null, 1));
+    expect(places.length).toBeGreaterThan(0);
+  });
+});
