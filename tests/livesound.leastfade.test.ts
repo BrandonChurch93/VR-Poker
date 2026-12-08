@@ -7,6 +7,13 @@
 // A play row that is no loop is as before. Each row reads what the player wrote to the voice's own level and
 // when it told the source to stop. Nobody here can hear: how a fade or a rise sounds is UNKNOWN.
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+// @ts-expect-error plain JavaScript helper command
+import { mixTake } from "../tools/mix.mjs";
+// @ts-expect-error plain JavaScript helper command
+import { RATE } from "../tools/lib/mixer.mjs";
 import { config } from "../src/core/config";
 import type { SoundEvent, World } from "../src/core/world";
 import { createLoader } from "../src/sound/loader";
@@ -133,4 +140,65 @@ describe("a loop's play row has the same least rise (B3593 (2), the second row)"
     expect(last.value).toBeGreaterThan(0);
     expect(last.time).toBe(audio.currentTime);
   });
+});
+
+// THE CLIP TOOL'S MIXER AND THE PAGE (the lead's B3613 (3), 8 December 2026): "a clip and the page differ at a
+// loop's start and stop. A row red first in your file that reads both numbers from the two files." "the mixer
+// reads the one number the player reads." The page's two numbers are read off the player (what it writes to a
+// loop's level at its start and at its stop row, both with fadeTicks 0). The mixer's two are read off a mix of
+// the same two rows, made as a clip is made (mixTake of tools/mix.mjs, from the shipped file): the rise against
+// the same row with a rise of one second, the fall as the last sample that is not 0.
+describe("a clip's mix and the page: a loop comes in, and a stopped key goes out, over the one number (B3613 (3))", () => {
+  const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
+  const cfg = JSON.parse(readFileSync(join(repo, "config", "showcase.json"), "utf8"));
+  const tickHz = 60;
+  const perTick = RATE / tickHz;
+  const PLAY = 30;
+  const STOP = 150;
+  const TICKS = 240;
+  const loop = (over: object) => ({ tick: PLAY, id: "ext.blast", kind: "sound", action: "play", key: "ext.blast", loop: true, at: null, source: "extinguisher", gain: 1, take: 0, rate: 1, offsetTicks: 0, fadeTicks: 0, ...over });
+  const mixOf = (events: object[]): Float32Array => mixTake({ format: "vr-poker-take", clock: { tickHz }, ticks: TICKS, events }, cfg, { base: repo, shipped: true, reverb: false, duck: false }).left;
+
+  /** The page: seconds of the rise of a loop's play row and of the fall at its stop row, both with fadeTicks 0. */
+  const pageSeconds = async () => {
+    const { audio, events, row, at, levelOf } = await make();
+    events.push(row({ tick: 1, id: "ext.blast", key: "ext.blast", loop: true, source: "extinguisher" }));
+    at(2);
+    const level = levelOf(audio.starts[0]);
+    const rise = level.calls[level.calls.length - 1].time - audio.currentTime;
+    events.push(row({ tick: 120, id: "ext.blast", key: "ext.blast", action: "stop", source: "extinguisher" }));
+    at(121);
+    const fall = level.calls[level.calls.length - 1].time - audio.currentTime;
+    return { rise, fall };
+  };
+
+  it("the rise and the fall of a loop with fadeTicks 0 are the same seconds in a clip's mix as on the page", async () => {
+    const page = await pageSeconds();
+    expect(page.rise).toBeCloseTo(TUNING.stopFadeSeconds, 9);
+    expect(page.fall).toBeCloseTo(TUNING.stopFadeSeconds, 9);
+
+    // The fall: the row stopped on tick STOP with fadeTicks 0. The last sample that is not 0 ends the fall.
+    const stopped = mixOf([loop({}), { tick: STOP, id: "ext.blast", kind: "sound", action: "stop", key: "ext.blast", fadeTicks: 0 }]);
+    let last = stopped.length - 1;
+    while (last > 0 && stopped[last] === 0) last--;
+    const mixFall = (last + 1 - STOP * perTick) / RATE;
+
+    // The rise: against the same row with a rise of one second. Their ratio times the time since the start
+    // climbs in a straight line while the short rise lasts, and stands still after it.
+    const short = mixOf([loop({})]);
+    const long = mixOf([loop({ fadeTicks: tickHz })]);
+    const from = PLAY * perTick;
+    const shape = (k: number) => (Math.abs(long[from + k]) > 1e-5 ? (short[from + k] / long[from + k]) * k : NaN);
+    const flat: number[] = [];
+    for (let k = Math.round(0.3 * RATE); k < Math.round(0.6 * RATE); k++) if (!Number.isNaN(shape(k))) flat.push(shape(k));
+    flat.sort((a, b) => a - b);
+    const plateau = flat[Math.floor(flat.length / 2)];
+    let knee = 1;
+    while (knee < 0.3 * RATE && !(shape(knee) >= 0.995 * plateau)) knee++;
+    const mixRise = knee / RATE;
+
+    // Both to within a thousandth of a second.
+    expect.soft(Math.abs(mixFall - page.fall), `the fall: a clip's mix ${mixFall.toFixed(4)} s, the page ${page.fall.toFixed(4)} s`).toBeLessThan(0.001);
+    expect.soft(Math.abs(mixRise - page.rise), `the rise: a clip's mix ${mixRise.toFixed(4)} s, the page ${page.rise.toFixed(4)} s`).toBeLessThan(0.001);
+  }, 120_000);
 });
