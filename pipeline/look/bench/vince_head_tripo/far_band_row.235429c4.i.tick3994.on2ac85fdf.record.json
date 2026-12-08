@@ -1,0 +1,107 @@
+{
+ "what": "The dark band between the upper lip and the upper teeth at the far frame (lead's B3382 (2), B3422 (3)): the engine's night, seed 2, tick 3,998 (Vince speaks line D5.08, his face turned to Donnie), from the seat's eye at 13.3 degrees, 1280 by 720, as far_frame.sh draws it lit and with lip_crest_paint.py's flat colours by part.",
+ "commit": "235429c4b17c35c2af0725f5be54b6df7774cc2f",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "theGamesCommitTheStillsWereDrawnOn": "2ac85fdfe0f180e1d4c34d498e18201f89107541",
+ "pair": {
+  "film": {
+   "blob": "c7e0adacaa19897cee19f453175184fe38171937",
+   "bytes": 9990576
+  },
+  "rough": {
+   "blob": "9e10ad998a395180746a818cc32b7e4309361271",
+   "bytes": 3540812
+  }
+ },
+ "reads": {
+  "seamLumOver": 40,
+  "upMostPx": 40,
+  "barColumns": 0,
+  "fovDeg": 13.3,
+  "seed": 2,
+  "tick": 3998,
+  "line": "D5.08"
+ },
+ "theCopy": "0 columns: STATED by the lead's two readers (B3382 (2)), not read here",
+ "film": {
+  "columnsWithTheUpperRow": 67,
+  "columnsRead": 67,
+  "columnsThatHoldPxOfTheHeadsOwn": 67,
+  "fromXToX": [
+   804,
+   876
+  ],
+  "theHeadsOwnPx": 481,
+  "tallMeanPx": 7.18,
+  "tallGreatestPx": 10,
+  "theTeethsOwnHeightInThoseColumnsMeanPx": 2.22,
+  "pxByPart": {
+   "theHeadsSkinBehindTheLips": 435,
+   "gums": 10,
+   "mixed": 41,
+   "theHeadsSkinBeforeTheLine": 46
+  },
+  "columnsThatHoldPxOfTheFirstMouthsPieces": 10,
+  "mixedPx": 41,
+  "ofTheHeadsOwnPxThoseAtOrUnderSeamLumOver": {
+   "says": "the row counts the skin behind the lips by part, lit or not; this says how many of the row's px stand dark on the lit still. Its bar is the copy's own share of columns where FAR_BAND_COPY names the copy; else it is printed with no bar",
+   "px": 268,
+   "columnsThatHoldOne": 65,
+   "pxByPart": {
+    "theHeadsSkinBehindTheLips": 222,
+    "theHeadsSkinBeforeTheLine": 46
+   },
+   "lumOfTheHeadsOwnPxQuartiles": [
+    16.2,
+    34.8,
+    49.9
+   ],
+   "shareOfTheColumnsRead": 0.9701
+  }
+ },
+ "rough": {
+  "columnsWithTheUpperRow": 53,
+  "columnsRead": 53,
+  "columnsThatHoldPxOfTheHeadsOwn": 50,
+  "fromXToX": [
+   810,
+   864
+  ],
+  "theHeadsOwnPx": 284,
+  "tallMeanPx": 5.68,
+  "tallGreatestPx": 7,
+  "theTeethsOwnHeightInThoseColumnsMeanPx": 1.86,
+  "pxByPart": {
+   "theHeadsSkinBehindTheLips": 284,
+   "mixed": 116,
+   "gums": 9
+  },
+  "columnsThatHoldPxOfTheFirstMouthsPieces": 9,
+  "mixedPx": 116,
+  "ofTheHeadsOwnPxThoseAtOrUnderSeamLumOver": {
+   "says": "the row counts the skin behind the lips by part, lit or not; this says how many of the row's px stand dark on the lit still. Its bar is the copy's own share of columns where FAR_BAND_COPY names the copy; else it is printed with no bar",
+   "px": 169,
+   "columnsThatHoldOne": 48,
+   "pxByPart": {
+    "theHeadsSkinBehindTheLips": 169
+   },
+   "lumOfTheHeadsOwnPxQuartiles": [
+    34.5,
+    39.2,
+    41.4
+   ],
+   "shareOfTheColumnsRead": 0.9057
+  }
+ },
+ "theLampsShadowsInTheStills": {
+  "film": "on",
+  "rough": "on"
+ },
+ "bar": "0 columns on each tier",
+ "met": false,
+ "notMet": [
+  "film: 67 of 67 columns of the upper row hold dark px of the head's own between the teeth's top and the lip showing (7.18 px tall on the mean, 10 at the most, against teeth 2.22 px tall) against 0",
+  "rough: 50 of 53 columns of the upper row hold dark px of the head's own between the teeth's top and the lip showing (5.68 px tall on the mean, 7 at the most, against teeth 1.86 px tall) against 0"
+ ]
+}
