@@ -1,0 +1,286 @@
+{
+ "what": "B3083 (3) / B2966: trial r13 of rough under /tmp, NOT landed, named to no one = r11 with lining points 3167, 3168, 3493, 3160, 3171 put 0.5 mm behind (z only, --depth-only) the mean of their loop points at the laugh, in jawOpen (lining_ring_stands_behind_the_loop.py). Read by box_px_what.py on gl, 26.3, 1600x900 (boxes laugh 700,515,885,615, widest 700,560,885,695, jaw1 700,555,885,725) and doubled_rows_cover.py with the seat's camera.",
+ "sha256": "d12e5956f853797b012a5808afdaa7e35d72e0ca23da6df5379c8f9878d6bec2",
+ "bytes": 3543184,
+ "ring": "3167:2800;3168:2774,2781,2788,2800;3493:2774;3160:844,979,6475;3171:732,844,6525,6647,6648",
+ "tool": {
+  "named": [
+   {
+    "point": 3167,
+    "pointsAtItsPlace": [
+     3167
+    ],
+    "itsLoopPoints": [
+     2800
+    ],
+    "stoodFromTheLoopsMeanAtTheMixMm": [
+     1.94,
+     -1.78,
+     1.11
+    ],
+    "addedMoveInTheShapeMm": [
+     0.0,
+     0.0,
+     -2.68
+    ]
+   },
+   {
+    "point": 3168,
+    "pointsAtItsPlace": [
+     3165,
+     3168
+    ],
+    "itsLoopPoints": [
+     2774,
+     2781,
+     2788,
+     2800
+    ],
+    "stoodFromTheLoopsMeanAtTheMixMm": [
+     -1.45,
+     -1.5,
+     1.5
+    ],
+    "addedMoveInTheShapeMm": [
+     0.0,
+     0.0,
+     -3.33
+    ]
+   },
+   {
+    "point": 3493,
+    "pointsAtItsPlace": [
+     3493
+    ],
+    "itsLoopPoints": [
+     2774
+    ],
+    "stoodFromTheLoopsMeanAtTheMixMm": [
+     -6.57,
+     -1.42,
+     1.01
+    ],
+    "addedMoveInTheShapeMm": [
+     0.0,
+     0.0,
+     -2.52
+    ]
+   },
+   {
+    "point": 3160,
+    "pointsAtItsPlace": [
+     3160,
+     3172
+    ],
+    "itsLoopPoints": [
+     844,
+     979,
+     6475
+    ],
+    "stoodFromTheLoopsMeanAtTheMixMm": [
+     -10.09,
+     -2.84,
+     2.63
+    ],
+    "addedMoveInTheShapeMm": [
+     0.0,
+     0.0,
+     -5.21
+    ]
+   },
+   {
+    "point": 3171,
+    "pointsAtItsPlace": [
+     3171,
+     3494
+    ],
+    "itsLoopPoints": [
+     732,
+     844,
+     6525,
+     6647,
+     6648
+    ],
+    "stoodFromTheLoopsMeanAtTheMixMm": [
+     -5.1,
+     -1.24,
+     4.2
+    ],
+    "addedMoveInTheShapeMm": [
+     0.0,
+     0.0,
+     -7.83
+    ]
+   }
+  ],
+  "pointsAtRestMoved": 0
+ },
+ "chain": "candidate sha256 1e80142c2b03a4b1f0197e76f30096ba1ed7c99a5900ebb7f72fbaecdd4d9b48 -> r1 (points_moves_filled_from_around.py, 12 points, jawOpen with viseme_aa) -> 11 pairs ride in four shapes (points_ride_with_points.py) -> 3163, 6614 at 0 mm behind 2801, 6551 (lining_ring_stands_behind_the_loop.py) = r10 -> 2805:563, 6534:6570 at part 0.5 = r11 -> this ring = r13",
+ "r13": {
+  "laugh": {
+   "skinDrawnInsideTheOpening": {
+    "px": 4,
+    "groups": [
+     {
+      "px": 4,
+      "box": [
+       836,
+       525,
+       840,
+       526
+      ]
+     }
+    ],
+    "pxInSmallerGroupsNotCounted": 5,
+    "rowsWithTheMostPx": {
+     "3911": 2,
+     "3912": 2
+    }
+   },
+   "blackPxByKind": {
+    "another draw: mouth": 2316,
+    "the head's own lining": 2062,
+    "the skin": 347,
+    "a skin row from under the skin at rest, no skin close behind": 1
+   }
+  },
+  "widest": {
+   "skinDrawnInsideTheOpening": {
+    "px": 51,
+    "groups": [
+     {
+      "px": 23,
+      "box": [
+       750,
+       578,
+       758,
+       588
+      ]
+     },
+     {
+      "px": 12,
+      "box": [
+       755,
+       619,
+       761,
+       623
+      ]
+     },
+     {
+      "px": 8,
+      "box": [
+       758,
+       589,
+       759,
+       597
+      ]
+     },
+     {
+      "px": 8,
+      "box": [
+       754,
+       613,
+       758,
+       617
+      ]
+     }
+    ],
+    "pxInSmallerGroupsNotCounted": 3,
+    "rowsWithTheMostPx": {
+     "2887": 9,
+     "1082": 6,
+     "3769": 6,
+     "3781": 6,
+     "3778": 6,
+     "3822": 4,
+     "6381": 4,
+     "3882": 2
+    }
+   },
+   "blackPxByKind": {
+    "another draw: mouth": 3859,
+    "the head's own lining": 1498,
+    "the skin": 735,
+    "no triangle": 206,
+    "a skin row from under the skin at rest, no skin close behind": 16
+   }
+  },
+  "jaw1": {
+   "skinDrawnInsideTheOpening": {
+    "px": 5,
+    "groups": [
+     {
+      "px": 5,
+      "box": [
+       798,
+       607,
+       803,
+       610
+      ]
+     }
+    ],
+    "pxInSmallerGroupsNotCounted": 3,
+    "rowsWithTheMostPx": {
+     "4004": 5
+    }
+   },
+   "blackPxByKind": {
+    "another draw: mouth": 2981,
+    "the skin": 1073,
+    "the head's own lining": 1004,
+    "no triangle": 300,
+    "a pair's row": 17,
+    "a skin row from under the skin at rest, no skin close behind": 1,
+    "a row that lies under the skin at rest": 1
+   }
+  }
+ },
+ "doubledPairsJustInFrontOfTheSkin": {
+  "widestSpeech": 0,
+  "jawOpen1": 7,
+  "laughPeak": 0
+ },
+ "against": {
+  "candidate": {
+   "laugh": 54,
+   "widest": 54
+  },
+  "r1": {
+   "laugh": 33,
+   "widest": 54,
+   "jaw1": 10
+  },
+  "r11": {
+   "laugh": 12,
+   "widest": 54,
+   "jaw1": 10
+  }
+ },
+ "theGroupLeftAtTheLaugh_836..840x525..526": {
+  "tool": "trace_box.py",
+  "what": "4 px of skin rows 3911, 3912 on line 525 between px of lining rows 7950 and 7948 on the same line (all of Lum 31 to 39), the mouth draw on line 526",
+  "loopPoint6647StandsOffTheLineOfItsNeighbours844And6525AtTheLaughMm": {
+   "mouthSmileLeft": [
+    -0.26,
+    -0.4,
+    0.06
+   ],
+   "jawOpen": [
+    0.14,
+    -0.09,
+    0.36
+   ],
+   "mouthUpperUpLeft": [
+    -0.1,
+    0.0,
+    -0.3
+   ]
+  },
+  "atRestMm": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "read": "laugh 4 px, widest 51 px, jaw1 5 px; 0 doubled pairs in front of the skin at the laugh. Bar 0 px: NOT MET."
+}
