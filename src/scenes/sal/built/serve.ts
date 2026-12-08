@@ -241,8 +241,10 @@ export interface ServePlan {
   /** Active grip specification for closed finger posing and palm orientation (B408 #3). */
   grip?: ServeGrip;
   /**
-   * Where the hold's target stands once the grip is whole (B3714 (2b)): given while the hand closes on a thing
-   * it does not yet carry, so the fingers close toward the hold solved there and not toward the family's curls.
+   * Where the hold's target stands while the grip is whole (B3714 (2b), (2c)): given while the hand closes on a
+   * thing it does not yet carry, or lets go of one under the table, so the fingers go between the clip's curl
+   * and the hold solved there by the grip's weight, and not toward the family's curls or a hold solved anew
+   * at whole strength on each tick.
    */
   gripAt?: Vec3;
 }
@@ -2106,7 +2108,7 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
   const applyArm = (plan: Readonly<ServePlan>, afterWristGuard?: () => void): void => {
     gripEndSide = null;
     const g = plan.grip;
-    const closing = g && plan.gripAt && !plan.carrying ? clamp(g.weight, 0, 1) : 0;
+    const closing = g && plan.gripAt ? clamp(g.weight, 0, 1) : 0;
     if (g && plan.gripAt && closing > 1e-4 && closing < 1 - 1e-4 && clamp(plan.armWeight, 0, 1) > 1e-4 && allBones.length > 0) {
       // Solve the whole hold where the grip will be whole, keep its fingers, and put every bone back: nothing
       // is carried from one call to the next, so a draw of any tick alone gives what the run gives.
@@ -2368,7 +2370,9 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
           }
         }
       } else if (plan.grip && plan.grip.weight > 1e-4) {
-        applyGripFingers(arm.chains, plan.grip, plan.side, plan.carrying);
+        // B3714 (2c): a hold solved for this call (`gripEndSide`) is blended with the clip's curl by the grip's
+        // weight whether or not he carries, so a hand letting go under the table opens over its ticks.
+        applyGripFingers(arm.chains, plan.grip, plan.side, plan.carrying && gripEndSide !== plan.side);
       }
     };
 

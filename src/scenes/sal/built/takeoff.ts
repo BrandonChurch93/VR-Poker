@@ -275,7 +275,9 @@ export const takeOffPlanAtAge = (
     }
 
     const leanRad = leanForTarget(target, (leanDeg * Math.PI) / 180);
-    const gripW = age < 190 ? 1 : 1 - smoothstep01((age - 190) / 6);
+    // B3714 (2c): the letting go is six even ticks. Eased at both ends, its middle ticks took 24 hundredths of
+    // the fingers' whole way each (23 mm at a fingertip); even, each takes a sixth.
+    const gripW = age < 190 ? 1 : 1 - clamp((age - 190) / 6, 0, 1);
     return {
       phase: "reaching_under",
       side,
@@ -284,7 +286,7 @@ export const takeOffPlanAtAge = (
       leanRad,
       carrying: true,
       underTable: age >= 162,
-      ...(gripW > 0 ? { grip: makeGrip(thingCenter, thingQuat, gripW) } : {}),
+      ...(gripW > 0 ? { grip: makeGrip(thingCenter, thingQuat, gripW), ...(gripW < 1 ? { gripAt: target } : {}) } : {}),
     };
   }
 
