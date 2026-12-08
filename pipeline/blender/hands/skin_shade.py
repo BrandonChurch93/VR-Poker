@@ -285,6 +285,7 @@ BUTTON_NAME = "button_shade"
 CUFF_NAME = "cuff_shade"
 PART_CLOTH = 1
 PART_BUTTON = 3
+ROUGH_FINER = 4       # the rough button and its ring are read this many times as fine each way, then brought down
 ROUGH_SQUARE_PX = 26  # the fan's radius inside the button's flat square of the rough sheet (64 by 64 of 1280 by 768)
 ROUGH_SHEET = (1280, 768)
 
@@ -413,6 +414,14 @@ def button_shades(bP, bN, bI, b_uv, b_tris, b_size, cP, cN, cUV, cI, cuff_size):
     return b_pic, b_have, pic, have
 
 
+def brought_down(pic, have, k):
+    """A picture k times as fine each way, brought down by the mean of the places that hold something; with its mask."""
+    high, wide = pic.shape[0] // k, pic.shape[1] // k
+    n = have.reshape(high, k, wide, k).sum((1, 3))
+    total = np.where(have, pic, 0.0).reshape(high, k, wide, k).sum((1, 3))
+    return np.where(n > 0, total / np.maximum(n, 1), 1.0), n > 0
+
+
 def grown(pic, have):
     """Each place of the picture that holds nothing takes the nearest place's value that does; with how far that is."""
     dist, (iy, ix) = ndimage.distance_transform_edt(~have, return_distances=True, return_indices=True)
@@ -522,7 +531,12 @@ def put_rough(path, write_it=True):
     b_uv = np.where(np.isnan(fan), middle + 1.15 * span * np.array([1.0, 1.0]) * 0.7071, middle + span * fan)
     cloth_tris = hand["I"][tri_part == PART_CLOTH]
     set_p = as_set(path, "cloth", as_set(path, "button", hand["P"]))
-    b_pic, b_have, ring, r_have = button_shades(set_p[b_used], bN, bI, b_uv, tris, ROUGH_SIZE, set_p, hand["N"], hand["UV"], cloth_tris, ROUGH_SIZE)
+    # read ROUGH_FINER times as fine each way and brought down by the mean: at the picture's own size the groove's
+    # ring is one place wide and fell between places (MEASURED from the seat: 22.4 to 25.7 by quarter, in dots)
+    finer = (ROUGH_SIZE[0] * ROUGH_FINER, ROUGH_SIZE[1] * ROUGH_FINER)
+    b_pic, b_have, ring, r_have = button_shades(set_p[b_used], bN, bI, b_uv, tris, finer, set_p, hand["N"], hand["UV"], cloth_tris, finer)
+    b_pic, b_have = brought_down(b_pic, b_have, ROUGH_FINER)
+    ring, r_have = brought_down(ring, r_have, ROUGH_FINER)
     bimg, b_dist = grown(b_pic, b_have)
     b_mine = b_have | (b_dist <= 1)
     pic[b_mine] = (np.clip(bimg, 0, 1) * 255 + 0.5).astype(np.uint8)[b_mine]
