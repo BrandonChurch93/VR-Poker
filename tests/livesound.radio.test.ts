@@ -220,12 +220,28 @@ describe("music is never in the first load", () => {
     marked.loader.begin();
     await marked.loader.idle();
     const isDeal = (u: string) => u.includes("cards.deal");
-    // Unmarked, the deal is in the button's share and not its last file. Marked, it comes after all of it.
+    // Unmarked, the deal is not the last file asked for. Marked, it comes after all of the button's share.
     expect(plain.site.asked.findIndex(isDeal)).toBeLessThan(plain.site.asked.length - plain.site.asked.filter(isDeal).length);
     const first = marked.site.asked.findIndex(isDeal);
     expect(first).toBeGreaterThan(0);
-    expect(marked.site.asked.slice(first).every(isDeal)).toBe(true);
-    for (const id of ["bed.room_tone", "money.push", "A1.01"]) expect(marked.site.asked.slice(0, first).some((u) => u.includes(id)), id).toBe(true);
+    // THE OLD ORDER (until the lead's B2946 (2), landed by B3032): the bed, money.push and A1.01 were all
+    // the button's share, so the marked deal, asked for, came after all three and was the last asked:
+    //   expect(marked.site.asked.slice(first).every(isDeal)).toBe(true);
+    //   for (const id of ["bed.room_tone", "money.push", "A1.01"]) expect(...slice(0, first)...).toBe(true);
+    // THE NEW ORDER: the button's share is the bed and A1.01 (a line of the night's opening); money.push is
+    // the night's now. The marked deal, asked for, still waits for all of the button's share; while it
+    // waits, the two slots the share leaves free take the night's next files (money.push 1 and 2); once
+    // the share is in, the deal goes ahead of what is left of the night's (money.push 3 and 4).
+    for (const id of ["bed.room_tone", "A1.01"]) expect(marked.site.asked.slice(0, first).some((u) => u.includes(id)), id).toBe(true);
+    expect(marked.site.asked.map((u) => u.replace("audio/opus/", "").replace(/\.ogg$/, "")).slice(2)).toEqual([
+      "sfx/bed.room_tone.1",
+      "voice/A1.01",
+      "sfx/money.push.1",
+      "sfx/money.push.2",
+      ...[1, 2, 3, 4, 5].map((n) => `sfx/cards.deal.${n}`),
+      "sfx/money.push.3",
+      "sfx/money.push.4",
+    ]);
     // It is loaded all the same once the button's share is in.
     expect(marked.loader.fileState("cards.deal")).toBe("loaded");
     expect(marked.loader.stats().loaded).toBe(plain.loader.stats().loaded);
