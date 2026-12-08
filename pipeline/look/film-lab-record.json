@@ -12,7 +12,7 @@
     "public/models/room/room.film.glb": "109a419a8fa2e3a243cd3ba45c5369548715c2597934d609095a9b9e3c7edfd6",
     "public/models/table/table.film.glb": "c0df122f56c6d8476bfd0a913fd83db4bc7431df40f66a8a41afa8cad8e6ebec",
     "config/look.json": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
-    "src/world/lights.ts": "117b1fc00ddc647036918385fba930afba8745802e6439fac7b5dd3157254757",
+    "src/world/lights.ts": "c02dd73efd1a43c6c0ad2f3d32230ef2125865c1fca1e60abdf17d44cf6bda5d",
     "src/world/look.ts": "46d47b227862ed8559d7bb13de6b95a763e35111aa49d0725acc7b89c2d725f9",
     "src/world/materials.ts": "6a57d3d8812451aa31779c05dfffd7d72cc9c49a69895d47babf7bb4c95e60bd",
     "src/hands/built.ts": "b1fd060ad9c4d52f65ea4387aadbfe5adf8c747d31d9f4212e5ee56e2db97bce",
@@ -73,13 +73,13 @@
     "camera": "eyes",
     "film": {
       "left_hand": {
-        "pixels": 8315,
+        "pixels": 8381,
         "median": [
           218,
           159,
           127
         ],
-        "over240RedPercent": 9,
+        "over240RedPercent": 8.9,
         "saturation": 0.41,
         "luma5_50_95": [
           93,
@@ -89,34 +89,34 @@
         "lumaSpread": 118
       },
       "right_hand": {
-        "pixels": 7549,
+        "pixels": 7576,
         "median": [
-          211,
-          150,
+          210,
+          149,
           118
         ],
         "over240RedPercent": 3.2,
-        "saturation": 0.44,
+        "saturation": 0.43,
         "luma5_50_95": [
           73,
           159,
           179
         ],
-        "lumaSpread": 106
+        "lumaSpread": 105
       },
       "cuffs": {
         "pixels": 12928,
         "median": [
-          88,
+          93,
           94,
-          112
+          105
         ],
         "over240RedPercent": 0,
-        "saturation": 0.22,
+        "saturation": 0.12,
         "luma5_50_95": [
-          48,
+          49,
           94,
-          122
+          123
         ],
         "lumaSpread": 73
       }
