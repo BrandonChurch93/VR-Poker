@@ -38,7 +38,9 @@ export interface ThingShape {
  */
 export type Solid =
   | { kind: "ball"; name: string; c: Vec3; r: number; q?: Quat | undefined; half?: Vec3 | undefined }
-  | { kind: "room"; name: string; min: Vec3; max: Vec3 };
+  | { kind: "room"; name: string; min: Vec3; max: Vec3 }
+  /** A man as the table has him under his shoulders: an upright round post about (x, z), radius r, from the floor to `top`. */
+  | { kind: "post"; name: string; x: number; z: number; r: number; top: number };
 
 export interface TableLayout {
   /** The top of the felt, the table's radius, and the radius of the line on the felt around the centre. */

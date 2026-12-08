@@ -43,7 +43,8 @@ import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import { scriptedSource, type ScriptRow } from "../src/core/inputs";
 import type { Quat, Vec3 } from "../src/core/world";
-import { FAN_ID, HAND, SEATS } from "../src/scenes/table";
+import { FAN_MEN } from "../src/hands/system";
+import { FAN, FAN_ID, FAN_PLATE_BELOW_MIDDLES_M, HAND, SEATS, kindOf } from "../src/scenes/table";
 import { readTheList } from "../src/sound/testing/listread";
 
 type Drawn = { p: Vec3; q: Quat; halfM: Vec3 };
@@ -162,6 +163,10 @@ describe("the world hand's step under keepOut: the fan carried through the middl
     console.log(`[keepout-step] a night of the page's own systems (hand.before-draw, seed ${config.seed}), the fan carried by a script of inputs through the middle of a man's head as the world says it:\n  ${lines.join("\n  ")}`);
     expect(off, "carries on which the world's wrist steps over the bar").toEqual([]);
   }, 120_000);
+
+  it("the hands' numbers for the held fan against the men are the table's own (FAN.pivotM, FAN_PLATE_BELOW_MIDDLES_M, FAN.step for a port that says no step, half a card's long side)", () => {
+    expect([FAN_MEN.pivotM, FAN_MEN.belowM, FAN_MEN.stepRad, FAN_MEN.cardM]).toEqual([FAN.pivotM, FAN_PLATE_BELOW_MIDDLES_M, FAN.step, kindOf("card").size[2] / 2]);
+  });
 
   it(`the same night, the fan carried through Vince's seat's axis under his shoulders at 0.9 and 1.0 m, at 20 and 40 mm a tick and ${PAST_M} m past: on no tick a card's place by the wrist alone more than ${IN_POST_M * 1000} mm inside his post, and no step of the world's wrist over the first bar`, async () => {
     await readTheList();

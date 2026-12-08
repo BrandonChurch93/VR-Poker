@@ -461,6 +461,12 @@ export const realTablePort = (): TablePort => {
           ];
         }),
         { kind: "room", name: "walls", min: [ROOM.x0, 0, ROOM.z0], max: [ROOM.x1, ROOM.ceiling, ROOM.z1] },
+        // his post as the table has it (things.ts, MEN_SOLIDS), up to his head's lower end; after the walls, so the
+        // balls keep their places in the list
+        ...MEN_NAMES.map((name): Solid => {
+          const e = eyesOf(name);
+          return { kind: "post", name: `${name}.post`, x: table.SEATS[name].at[0], z: table.SEATS[name].at[1], r: table.SEATS[name].solidRadius, top: e[1] - HEAD_R[name] };
+        }),
       ];
       eyes ??= MEN_NAMES.map((name) => eyesOf(name));
       const tick = world?.tick ?? 0;
@@ -477,6 +483,8 @@ export const realTablePort = (): TablePort => {
           ball.r = HEAD_R[MEN_NAMES[i]!];
           if (ball.q) ball.q = undefined;
           if (ball.half) ball.half = undefined;
+          const post = solid[2 * MEN_NAMES.length + 1 + i];
+          if (post && post.kind === "post") post.top = e[1] - ball.r;
         }
       }
       seenTick = tick;
@@ -517,6 +525,17 @@ export const realTablePort = (): TablePort => {
           ball.c[0] = at[0];
           ball.c[1] = at[1];
           ball.c[2] = at[2];
+        }
+        // his post's top: his head's lower end as it is drawn (an egg reaches down by its half sizes turned by q)
+        const post = solid[2 * MEN_NAMES.length + 1 + i];
+        if (post && post.kind === "post") {
+          let down = ball.r;
+          if (ball.q && ball.half) {
+            const [x, y, z, w] = ball.q;
+            down = Math.hypot(2 * (x * y + z * w) * ball.half[0], (1 - 2 * (x * x + z * z)) * ball.half[1], 2 * (y * z - x * w) * ball.half[2]);
+          }
+          const top = ball.c[1] - down;
+          if (post.top !== top) post.top = top;
         }
       }
       return solid;
