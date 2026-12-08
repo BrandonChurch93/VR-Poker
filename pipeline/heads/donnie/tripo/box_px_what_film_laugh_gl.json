@@ -1,12 +1,12 @@
 {
  "tool": "pipeline/heads/donnie/tripo/box_px_what.py",
  "still": {
-  "file": "landed.film.the_laugh.gl.png",
-  "sha256": "61d4a28f9b8e700684138afd27ef98851fc3e32b0eb84196ea03e8c82179ca0e"
+  "file": "film.laugh.png",
+  "sha256": "9c3a1aebfa725618572a01c0d402f0bfe28a5946b6f6ae108ec3b6ee9fa47b83"
  },
  "head": {
   "file": "donnie-head.film.glb",
-  "sha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
+  "sha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
   "tier": "film"
  },
  "camera": {
@@ -41,15 +41,15 @@
   "the skin": {
    "px": 10719,
    "black": 463,
-   "dark": 1378,
+   "dark": 1371,
    "pale": 345,
-   "lumUnderNearBlack": 543,
-   "lumOfLitOrMore": 9709,
-   "litOrMoreOnRowsThatOwnTexels": 9709,
+   "lumUnderNearBlack": 529,
+   "lumOfLitOrMore": 9723,
+   "litOrMoreOnRowsThatOwnTexels": 9723,
    "meanColour": [
-    204.0,
-    130.1,
-    101.0
+    204.2,
+    130.2,
+    101.1
    ],
    "rowsWithTheMostPx": {
     "5184": 38,
@@ -61,20 +61,20 @@
     "10743": 35,
     "1760": 33
    },
-   "meanDrawnLumOverThePaints": 0.964
+   "meanDrawnLumOverThePaints": 0.965
   },
   "the head's own lining": {
    "px": 2863,
-   "black": 2115,
-   "dark": 2448,
+   "black": 2104,
+   "dark": 2366,
    "pale": 7,
-   "lumUnderNearBlack": 2191,
-   "lumOfLitOrMore": 486,
+   "lumUnderNearBlack": 2135,
+   "lumOfLitOrMore": 652,
    "litOrMoreOnRowsThatOwnTexels": 0,
    "meanColour": [
-    45.4,
-    24.8,
-    19.6
+    51.2,
+    27.9,
+    22.0
    ],
    "rowsWithTheMostPx": {
     "24062": 127,
@@ -86,7 +86,7 @@
     "24042": 83,
     "24064": 69
    },
-   "meanDrawnLumOverThePaints": 0.217
+   "meanDrawnLumOverThePaints": 0.244
   },
   "another draw: gums": {
    "px": 2184,
@@ -122,9 +122,9 @@
    "lumOfLitOrMore": 1976,
    "litOrMoreOnRowsThatOwnTexels": 0,
    "meanColour": [
-    160.9,
-    116.4,
-    78.9
+    161.1,
+    116.5,
+    79.0
    ],
    "rowsWithTheMostPx": {
     "132": 44,
@@ -215,15 +215,15 @@
   }
  },
  "blackPxByKind": {
-  "the head's own lining": 2115,
+  "the head's own lining": 2104,
   "another draw: gums": 1937,
   "the skin": 463,
   "another draw: teeth_upper": 28
  },
  "darkPxByKind": {
-  "the head's own lining": 2448,
+  "the head's own lining": 2366,
   "another draw: gums": 2156,
-  "the skin": 1378,
+  "the skin": 1371,
   "another draw: teeth_upper": 543,
   "another draw: teeth_lower": 50,
   "a row that lies under the skin at rest": 3,
@@ -510,12 +510,12 @@
     "another draw: teeth_lower": 629,
     "a row that lies under the skin at rest": 13
    },
-   "black": 4080,
-   "dark": 5200,
+   "black": 4069,
+   "dark": 5118,
    "pale": 102,
-   "lumUnderNearBlack": 4241,
+   "lumUnderNearBlack": 4185,
    "lumUnderNearBlackByKind": {
-    "the head's own lining": 2191,
+    "the head's own lining": 2135,
     "another draw: gums": 2000,
     "another draw: teeth_upper": 50
    },

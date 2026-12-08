@@ -2,11 +2,11 @@
  "tool": "pipeline/heads/donnie/tripo/box_px_what.py",
  "still": {
   "file": "film.jaw1.gl.png",
-  "sha256": "40df712bc764f45ff1a518b57bb02897c98bf45389eca0c97e3b1a3155d903d9"
+  "sha256": "3ae6089f7c9fc241083768543afd2106412165ea63c731104f0b785cd0f2d8e8"
  },
  "head": {
   "file": "donnie-head.film.glb",
-  "sha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
+  "sha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
   "tier": "film"
  },
  "camera": {
@@ -41,11 +41,11 @@
   "the skin": {
    "px": 24401,
    "black": 716,
-   "dark": 2469,
+   "dark": 2465,
    "pale": 2216,
    "lumUnderNearBlack": 1155,
-   "lumOfLitOrMore": 22517,
-   "litOrMoreOnRowsThatOwnTexels": 22517,
+   "lumOfLitOrMore": 22521,
+   "litOrMoreOnRowsThatOwnTexels": 22521,
    "meanColour": [
     209.4,
     147.3,
@@ -65,16 +65,16 @@
   },
   "the head's own lining": {
    "px": 3816,
-   "black": 3568,
-   "dark": 3699,
-   "pale": 3,
-   "lumUnderNearBlack": 3595,
-   "lumOfLitOrMore": 140,
+   "black": 3557,
+   "dark": 3680,
+   "pale": 8,
+   "lumUnderNearBlack": 3570,
+   "lumOfLitOrMore": 190,
    "litOrMoreOnRowsThatOwnTexels": 0,
    "meanColour": [
-    10.9,
-    5.8,
-    4.6
+    12.3,
+    6.8,
+    5.4
    ],
    "rowsWithTheMostPx": {
     "24040": 215,
@@ -86,7 +86,7 @@
     "22509": 178,
     "24502": 172
    },
-   "meanDrawnLumOverThePaints": 0.051
+   "meanDrawnLumOverThePaints": 0.058
   },
   "no triangle": {
    "px": 2276,
@@ -202,14 +202,14 @@
   }
  },
  "blackPxByKind": {
-  "the head's own lining": 3568,
+  "the head's own lining": 3557,
   "the skin": 716,
   "another draw: gums": 524,
   "no triangle": 350
  },
  "darkPxByKind": {
-  "the head's own lining": 3699,
-  "the skin": 2469,
+  "the head's own lining": 3680,
+  "the skin": 2465,
   "another draw: gums": 713,
   "no triangle": 442,
   "another draw: teeth_lower": 1
@@ -355,12 +355,12 @@
     "another draw: teeth_lower": 182,
     "a row that lies under the skin at rest": 1
    },
-   "black": 4092,
-   "dark": 4413,
-   "pale": 72,
-   "lumUnderNearBlack": 4194,
+   "black": 4081,
+   "dark": 4394,
+   "pale": 77,
+   "lumUnderNearBlack": 4169,
    "lumUnderNearBlackByKind": {
-    "the head's own lining": 3595,
+    "the head's own lining": 3570,
     "another draw: gums": 599
    },
    "rowsWithTheMostPx": {
