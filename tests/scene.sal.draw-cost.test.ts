@@ -7,6 +7,7 @@ import { markStandIn } from "../src/core/parts";
 import { createRandom } from "../src/core/random";
 import type { Ctx, FrameInfo, Stage } from "../src/core/world";
 import { builtSal } from "../src/scenes/sal/built";
+import { posedCheck } from "../src/scenes/sal/built/posedcheck";
 import { joinFromDisk } from "../src/scenes/sal/built/testing";
 import { SAL } from "../src/scenes/sal/character";
 import { readTheList } from "../src/sound/testing/listread";
@@ -69,4 +70,60 @@ describe("Sal draw cost (B1411 (3))", () => {
       expect(msPerTick, `${tier} sal.draw ${msPerTick.toFixed(3)} ms/tick (${drawMs.toFixed(1)} ms / ${ticks} ticks)`).toBeLessThanOrEqual(maxMsPerTick);
     });
   }
+});
+
+// THE POSE KEPT FOR A DRAW CHECKS ITSELF (the lead's B3926, Dec 8, 2026).
+//
+// A draw's mixes ask the same pose more than once, and the first posing is kept for that draw and copied back
+// (src/scenes/sal/built/man.ts, `posed`): that is where the night's dearest draws lost their cost. This row runs
+// seed 2's whole night, film, the list read, with the copy checking itself (src/scenes/sal/built/posedcheck.ts):
+// after each copy-back the pose is made again with its guards and the two trees are compared number for number
+// by Object.is: his bones' place, turn and size and both matrices of every object under his root. None may
+// differ, and the night must copy back more than 10,000 poses, so the row cannot pass with nothing checked.
+// The checking is off in the game: only this row sets it, and it is set back when the row ends.
+//
+// SEEN FAILING, Dec 8, 2026:
+//   on the tree before the mend (this row's own commit): 0 poses copied back, so nothing was checked; red on the
+//     count (more than 10,000 are asked).
+//   on a scratch of the mend that left the step out of the key, never committed: 32,608 poses copied
+//     back, 1,068 of them not the pose made again (the first: sal.action.push-a-bet.2 step 0 PLAYS, 250 of
+//     2,974 numbers); red on the value, in 88.3 s.
+// MEASURED on the mend: 31,432 poses copied back and made again, 0 differ; 90.1 s of the row's 300 (the file alone,
+// 11:56 AM MT).
+describe("the pose kept for a draw checks itself (B3926)", () => {
+  const SEED = 2;
+  const COPIED_AT_LEAST = 10_000;
+  it(`film: on night.first seed ${SEED} every pose copied back is the pose made again, number for number`, async () => {
+    const read = await readTheList();
+    expect(read.linesTimed, "the list is read: this is the page's night").toBeGreaterThan(0);
+    const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
+    const root = new THREE.Group();
+    const stage = { root, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30), tier: "film", standIn: (id: string, o: THREE.Object3D) => markStandIn(id, o) } as Stage;
+    stage.scene.add(root);
+    const noStandIn = (): never => {
+      throw new Error("stand-in asked");
+    };
+    const sal = await builtSal({ site: "/", standIn: noStandIn, load: () => joinFromDisk("film") })(SAL, stage, ctx);
+    const n = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
+    const world = n.engine.world;
+    posedCheck.copied = 0;
+    posedCheck.differ = 0;
+    posedCheck.first = "";
+    posedCheck.on = true;
+    let draws = 0;
+    try {
+      while (!world.game.over) {
+        n.engine.step(1);
+        const f: FrameInfo = { tick: world.tick, shutter: 0, next: null, frame: 0, seed: SEED, tier: "film", diagnostic: "none", captions: false };
+        sal.draw(world, f);
+        draws++;
+      }
+    } finally {
+      posedCheck.on = false;
+    }
+    sal.dispose?.();
+    console.log(`THE POSE KEPT FOR A DRAW, film: seed ${SEED}, ${draws} draws (${read.said.split(":")[0]}); ${posedCheck.copied} poses copied back and made again; ${posedCheck.differ} differ${posedCheck.first ? ` (the first: ${posedCheck.first})` : ""}`);
+    expect(posedCheck.copied, "poses copied back and checked over the night").toBeGreaterThan(COPIED_AT_LEAST);
+    expect(posedCheck.differ, `poses whose copy is not the pose made again${posedCheck.first ? ` (the first: ${posedCheck.first})` : ""}`).toBe(0);
+  }, 300_000);
 });
