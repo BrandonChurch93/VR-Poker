@@ -21,6 +21,16 @@
 //     NOT a row here: how far the row ends from each corner; by ka7's count that is near the copy's (16 and 14 px on
 //     rough, 16 and 13 on film, against the copy's 16 and about 20).
 //
+// (4) THE ROW INTO ITS CORNERS (B3197's addition, reader ka7 on sheet m145: in every built column the row is "a bar of
+//     one height end to end" that "stops square and bright", where the copy's teeth shrink and darken into the corners).
+//     Two rows a tier: (a) the height of the end bands (a sixth of the columns) over the middle third's, no more than
+//     the copy's 0.61 at the picture's left and 0.76 at its right; (b) the light of the outermost END_FALL_COLUMNS
+//     columns over the light of the same count of columns END_FALL_PX px further in, no more than the copy's 0.78 and
+//     0.75. The copy's four numbers are their builder's own read of the copy of F3 (the connected region round its
+//     middle tooth with green over 0.70 of red and Lum over 60 and over 95: heights 0.60 to 0.61 and 0.75 to 0.76,
+//     light 0.77 to 0.78 and 0.72 to 0.75; outer columns' height over the inner ones' 0.44 to 0.45 and 0.49 to 0.53,
+//     printed here with no bar). Their builder's proposal, the lead's to set.
+//
 // A trial head can be laid under the page without touching the tree: DONNIE_MOUTHPAGE_ROUGH=/path/head.glb and
 // DONNIE_MOUTHPAGE_FILM=/path/head.glb (the page is then served that file as his head of that tier; the row says so).
 import { describe, expect, it } from "vitest";
@@ -53,6 +63,13 @@ const END_LIGHT_LEFT_BAR = 0.84;
 const END_LIGHT_RIGHT_BAR = 0.72;
 /** B3141: the longest level run of the upper row's lower edge. Reader mo2 on sheet m122: 37 px in every column of the lot against 14 px in the copy of F3. */
 const LEVEL_RUN_BAR = 14;
+/** B3197's addition: the end bands' height over the middle third's, and the light of the outermost columns over the columns 20 px further in; the copy of F3 by their builder's read. */
+const END_TALL_LEFT_BAR = 0.61;
+const END_TALL_RIGHT_BAR = 0.76;
+const END_FALL_COLUMNS = 5;
+const END_FALL_PX = 20;
+const END_FALL_LEFT_BAR = 0.78;
+const END_FALL_RIGHT_BAR = 0.75;
 
 interface Read {
   columns: number;
@@ -69,6 +86,7 @@ interface Read {
   slitsUnder07: number;
   ends: { columns: number; leftLight: number; rightLight: number; middleLight: number; leftTall: number; rightTall: number; middleTall: number };
   edge: { levelRun: number; fromX: number; y: number; lowPoints: number };
+  fall: { leftOuterLight: number; leftInnerLight: number; rightOuterLight: number; rightInnerLight: number; leftOuterTall: number; leftInnerTall: number; rightOuterTall: number; rightInnerTall: number };
   meshesSwapped: number;
   shapesSet: number;
 }
@@ -108,7 +126,7 @@ async function readTier(tier: "rough" | "film"): Promise<{ read: Read; head: str
       await page.goto(`http://127.0.0.1:${port}/?mode=capture&preset=hand.before-draw&seed=1987&tier=${tier}&w=${W}&h=${H}`, { waitUntil: "domcontentloaded", timeout: 120_000 });
       await page.waitForFunction(() => Boolean((window as unknown as { vrPoker?: { ready?: unknown } }).vrPoker?.ready), { timeout: 240_000 });
       await page.evaluate(() => (window as unknown as { vrPoker: { ready: Promise<unknown> } }).vrPoker.ready);
-      const read = await page.evaluate(async (a: { eye: number[]; aim: number[]; fov: number; shapes: Record<string, number>; box: { x0: number; y0: number; x1: number; y1: number }; dark: number; lit: number; share: number; ends: number }): Promise<Read> => {
+      const read = await page.evaluate(async (a: { eye: number[]; aim: number[]; fov: number; shapes: Record<string, number>; box: { x0: number; y0: number; x1: number; y1: number }; dark: number; lit: number; share: number; ends: number; fallColumns: number; fallPx: number }): Promise<Read> => {
         /* eslint-disable @typescript-eslint/no-explicit-any */
         const win = window as any;
         const api = win.vrPoker;
@@ -179,7 +197,7 @@ async function readTier(tier: "rough" | "film"): Promise<{ read: Read; head: str
           let s = 0; for (let y = top; y <= end; y++) s += lum(lamps, x, y);
           cols.push({ x, top, end, light: s / (end - top + 1) }); outlinePx += end - top + 1; lightSum += s;
         }
-        if (!cols.length) return { columns: 0, first: 0, last: 0, outlinePx: 0, rowLight: 0, rowMedian: 0, darkOverTops: 0, darkColumns: 0, darkTallest: 0, darkAboveOutline: 0, slits: [], slitsUnder07: 0, ends: { columns: 0, leftLight: 0, rightLight: 0, middleLight: 0, leftTall: 0, rightTall: 0, middleTall: 0 }, edge: { levelRun: 0, fromX: 0, y: 0, lowPoints: 0 }, meshesSwapped, shapesSet };
+        if (!cols.length) return { columns: 0, first: 0, last: 0, outlinePx: 0, rowLight: 0, rowMedian: 0, darkOverTops: 0, darkColumns: 0, darkTallest: 0, darkAboveOutline: 0, slits: [], slitsUnder07: 0, ends: { columns: 0, leftLight: 0, rightLight: 0, middleLight: 0, leftTall: 0, rightTall: 0, middleTall: 0 }, edge: { levelRun: 0, fromX: 0, y: 0, lowPoints: 0 }, fall: { leftOuterLight: 0, leftInnerLight: 0, rightOuterLight: 0, rightInnerLight: 0, leftOuterTall: 0, leftInnerTall: 0, rightOuterTall: 0, rightInnerTall: 0 }, meshesSwapped, shapesSet };
         const sorted = cols.map((c) => c.light).sort((p, q) => p - q);
         const median = (sorted[(sorted.length - 1) >> 1]! + sorted[sorted.length >> 1]!) / 2;
         const first = cols[0]!.x, last = cols[cols.length - 1]!.x;
@@ -209,7 +227,14 @@ async function readTier(tier: "rough" | "film"): Promise<{ read: Read; head: str
           if (i > 0 && j + 1 < cols.length && cols[i - 1]!.end < cols[i]!.end && cols[j + 1]!.end < cols[i]!.end) lowPoints++;
           i = j + 1;
         }
+        // into the corners: the outermost columns against the same count of columns some px further in (light as a mean of the columns' means, height in px)
+        const few = (from: number): { light: number; tall: number } => {
+          const cc = cols.slice(from, from + a.fallColumns);
+          return { light: cc.reduce((q, c) => q + c.light, 0) / Math.max(1, cc.length), tall: cc.reduce((q, c) => q + (c.end - c.top + 1), 0) / Math.max(1, cc.length) };
+        };
+        const lo = few(0), li = few(a.fallPx), ro = few(cols.length - a.fallColumns), ri = few(cols.length - a.fallColumns - a.fallPx);
         return {
+          fall: { leftOuterLight: +lo.light.toFixed(1), leftInnerLight: +li.light.toFixed(1), rightOuterLight: +ro.light.toFixed(1), rightInnerLight: +ri.light.toFixed(1), leftOuterTall: +lo.tall.toFixed(1), leftInnerTall: +li.tall.toFixed(1), rightOuterTall: +ro.tall.toFixed(1), rightInnerTall: +ri.tall.toFixed(1) },
           edge: { levelRun, fromX: runFromX, y: runY, lowPoints },
           ends: { columns: sixth, leftLight: +left.light.toFixed(1), rightLight: +right.light.toFixed(1), middleLight: +middle.light.toFixed(1), leftTall: +left.tall.toFixed(1), rightTall: +right.tall.toFixed(1), middleTall: +middle.tall.toFixed(1) },
           columns: cols.length, first, last, outlinePx, rowLight: +(lightSum / outlinePx / 255).toFixed(3), rowMedian: +(median / 255).toFixed(3),
@@ -217,7 +242,7 @@ async function readTier(tier: "rough" | "film"): Promise<{ read: Read; head: str
           slits: inside.filter((c) => c.light < a.share * median).map((c) => c.x), slitsUnder07: inside.filter((c) => c.light < 0.7 * median).length, meshesSwapped, shapesSet,
         };
         /* eslint-enable @typescript-eslint/no-explicit-any */
-      }, { eye: [...SEAT_EYE], aim: [...AIM], fov: FOV, shapes: LAUGH_PEAK, box: { ...BOX }, dark: DARK, lit: LIT, share: SLIT_SHARE, ends: SLIT_ENDS });
+      }, { eye: [...SEAT_EYE], aim: [...AIM], fov: FOV, shapes: LAUGH_PEAK, box: { ...BOX }, dark: DARK, lit: LIT, share: SLIT_SHARE, ends: SLIT_ENDS, fallColumns: END_FALL_COLUMNS, fallPx: END_FALL_PX });
       return { read, head: trial ? `the trial head ${trial}` : "the tree's own head" };
     } finally {
       await ctx.close();
@@ -263,6 +288,22 @@ describe("the page's own counts on Donnie's upper teeth at his laugh's peak, clo
       console.log(`[mouthpage] ${tier} lower edge on ${head}: longest level run ${r.edge.levelRun} px (x ${r.edge.fromX - BOX.x0} to ${r.edge.fromX - BOX.x0 + r.edge.levelRun - 1}, y ${r.edge.y - BOX.y0}), ${r.edge.lowPoints} low points, ${r.columns} columns`);
       expect(r.columns, "the picture holds his upper row").toBeGreaterThan(60);
       expect(r.edge.levelRun, `the lower edge runs level for ${r.edge.levelRun} px from x ${r.edge.fromX - BOX.x0} at y ${r.edge.y - BOX.y0}, with ${r.edge.lowPoints} low points along the row`).toBeLessThanOrEqual(LEVEL_RUN_BAR);
+    }, 480_000);
+    it(`${tier}: the end bands of his upper row stand no taller against its middle third than the copy's (${END_TALL_LEFT_BAR} at the picture's left, ${END_TALL_RIGHT_BAR} at its right; B3197's addition; their builder's read of the copy, the lead's to set)`, async () => {
+      const { read: r, head } = await of(tier);
+      const e = r.ends;
+      const left = +(e.leftTall / Math.max(1, e.middleTall)).toFixed(3), right = +(e.rightTall / Math.max(1, e.middleTall)).toFixed(3);
+      console.log(`[mouthpage] ${tier} ends' height on ${head}: left ${e.leftTall} px, right ${e.rightTall} px, middle ${e.middleTall} px: ${left} and ${right} of the middle (bars ${END_TALL_LEFT_BAR} and ${END_TALL_RIGHT_BAR}), ${e.columns} columns a band`);
+      expect(r.columns, "the picture holds his upper row").toBeGreaterThan(60);
+      expect({ left: left <= END_TALL_LEFT_BAR, right: right <= END_TALL_RIGHT_BAR }, `the end bands stand ${left} (left) and ${right} (right) of the middle's height`).toEqual({ left: true, right: true });
+    }, 480_000);
+    it(`${tier}: over the last ${END_FALL_PX} px into each corner the light of his upper row falls as far as the copy's (the outermost ${END_FALL_COLUMNS} columns over the ${END_FALL_COLUMNS} that stand ${END_FALL_PX} px further in: ${END_FALL_LEFT_BAR} at the picture's left, ${END_FALL_RIGHT_BAR} at its right; B3197's addition; their builder's read of the copy, the lead's to set)`, async () => {
+      const { read: r, head } = await of(tier);
+      const f = r.fall;
+      const left = +(f.leftOuterLight / Math.max(1, f.leftInnerLight)).toFixed(3), right = +(f.rightOuterLight / Math.max(1, f.rightInnerLight)).toFixed(3);
+      console.log(`[mouthpage] ${tier} fall into the corners on ${head}: light, lum of 255, left ${f.leftOuterLight} over ${f.leftInnerLight}, right ${f.rightOuterLight} over ${f.rightInnerLight}: ${left} and ${right} (bars ${END_FALL_LEFT_BAR} and ${END_FALL_RIGHT_BAR}); no bar: the outer columns' height over the inner ones' ${(f.leftOuterTall / Math.max(1, f.leftInnerTall)).toFixed(2)} and ${(f.rightOuterTall / Math.max(1, f.rightInnerTall)).toFixed(2)} (${f.leftOuterTall} over ${f.leftInnerTall} px, ${f.rightOuterTall} over ${f.rightInnerTall} px; the copy 0.44 to 0.45 and 0.49 to 0.53)`);
+      expect(r.columns, "the picture holds his upper row").toBeGreaterThan(60);
+      expect({ left: left <= END_FALL_LEFT_BAR, right: right <= END_FALL_RIGHT_BAR }, `the light at the row's outermost columns stands ${left} (left) and ${right} (right) of the light ${END_FALL_PX} px further in`).toEqual({ left: true, right: true });
     }, 480_000);
   }
 });
