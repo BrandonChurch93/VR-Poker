@@ -125,26 +125,34 @@ interface DrawnHead {
   halfM: Vec3;
 }
 /**
- * HOW NEAR a place must be to a man's stand-in head (world.men.<man>.head, or the layout's eyes) before the shop
- * asks for his head as drawn, metres. Why there is such a number: since Sal's second's 80f8c892 headDrawn is a
- * read, and asking for its p or q makes his sum of that tick; asked for both hands on every tick it cost 34.7 s of
- * a 104.8 s run of tests/table.dealjoin.test.ts (MEASURED Dec 7, 2026, 8:29 to 8:37 PM MT). halfM asks no sum.
- * The reason for the number: the middle of Sal's head as drawn stood 290.3 mm from world.men.Sal.head at the most,
- * in a serve and out of one (MEASURED 7:23 PM MT, night.later seed 1987, the clippers bought); the zone reaches
- * 242.9 + 85 mm from that middle (halfM's largest and HEAD_MARGIN_M): 618 mm in all, and a thing is at him within
- * HEAD_REACH_M of the middle, 690 mm in all. 0.75 is over both. The wrists of a night at rest stood 998 mm from
- * world.men.Sal.head at the nearest (8:39 PM MT, 600 ticks). UNKNOWN: the lean of his take-off (Sal's second's,
- * not yet in his sum); if it leans him over 60 mm further than the serve, this number is too small.
- * tests/shop.drawnhead-asks.test.ts holds both sides.
+ * HOW NEAR a place must be to a man before the shop asks for his head as drawn, metres: to his eyes of the layout
+ * (the hands' own measure) or to his stand-in head (world.men.<man>.head); either one opens the look.
+ * Why there is such a number: since Sal's second's 80f8c892 headDrawn is a read, and asking for its p or q makes
+ * his sum of that tick; asked for both hands on every tick it cost 34.7 s of a 104.8 s run of
+ * tests/table.dealjoin.test.ts (MEASURED Dec 7, 2026, 8:29 to 8:37 PM MT). halfM asks no sum.
+ * The number, 0.76 (the lead's B3179 (1); it was 0.75, from the stand-in head alone): never smaller than the
+ * hands' gate (HEAD_GATE_M of src/hands/head-ball.ts, their d21d252d: a wrist within 0.76 m of the man's eyes of
+ * the layout; they MEASURED the hand 0.7512 m from those eyes at his serve and 0.7526 m at his take-off), in the
+ * hands' own measure, so the shop's look is open on every tick their gate lets a hand to his head.
+ * The 0.75 measured ANOTHER LENGTH than theirs and is kept as the second side: from world.men.<man>.head, which
+ * stands 175 mm from Sal's eyes of the layout (MEASURED 9:30 PM MT, night.later seed 1987, tick 30) and moves with
+ * his stand-in, and for a held thing as well as a wrist. Its reason: the middle of Sal's head as drawn stood 290.3
+ * mm from world.men.Sal.head at the most, in a serve and out of one (MEASURED 7:23 PM MT, the clippers bought);
+ * the zone reaches 242.9 + 85 mm from that middle (halfM's largest and HEAD_MARGIN_M): 618 mm in all, and a thing
+ * is at him within HEAD_REACH_M of the middle, 690 mm in all. The one number is over both. The wrists of a night
+ * at rest stood 998 mm from world.men.Sal.head at the nearest (8:39 PM MT, 600 ticks). UNKNOWN: the lean of his
+ * take-off from his stand-in head (Sal's second's, not yet in his sum); if it leans him over 70 mm further than
+ * the serve, a held thing's side of this number is too small.
+ * tests/shop.drawnhead-asks.test.ts holds both sides and the hands' gate.
  */
-export const DRAWN_HEAD_ASK_M = 0.75;
+export const DRAWN_HEAD_ASK_M = 0.76;
 /** A man whose head is given as drawn, and the place asked about too far from him for it to matter: nothing was asked. */
 const FAR = "far" as const;
 const drawnHeadOf = (world: Readonly<World>, man: ManName, near: Vec3): DrawnHead | typeof FAR | null => {
   const h = world.men?.[man]?.headDrawn;
   if (!h || !isPlace(h.halfM) || !h.halfM.every((n) => n > 0)) return null;
   const standIn = world.men?.[man]?.head;
-  if (dist(near, isPlace(standIn) ? standIn : eyesOf(man)) > DRAWN_HEAD_ASK_M) return FAR;
+  if (dist(near, eyesOf(man)) > DRAWN_HEAD_ASK_M && !(isPlace(standIn) && dist(near, standIn) <= DRAWN_HEAD_ASK_M)) return FAR;
   if (!isPlace(h.p) || !Array.isArray(h.q) || h.q.length !== 4) return null;
   if (!h.q.every((n) => typeof n === "number" && Number.isFinite(n))) return null;
   return h;

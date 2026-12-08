@@ -5,11 +5,13 @@
 // three rows of tests/shop.nightover-press.test.ts ran over the default 30 s in the group (33.8, 32.8, 32.1 s).
 // The rows here: with the hands where a night leaves them the shop asks nothing of his head as drawn; with a wrist
 // or a held thing at his head, his head leant as far as the serve leans it, it asks and hears as before.
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import type { World } from "../src/core/world";
 import { startNight } from "../src/capture/worldtake";
-import { manAt, newWorkMemory, touchesHeard } from "../src/shop/hears";
+import { eyesOf } from "../src/scenes/table/layout";
+import { DRAWN_HEAD_ASK_M, manAt, newWorkMemory, touchesHeard } from "../src/shop/hears";
 
 type Vec3 = [number, number, number];
 type Quat = [number, number, number, number];
@@ -99,5 +101,42 @@ describe("the shop asks for Sal's head as drawn only when a hand or a held thing
     console.log(`MEASURED ${told}`);
     expect(c.asked.times, told).toBeGreaterThan(0);
     expect(at, told).toBe("Sal");
+  });
+
+  // The lead's B3179 (1), Dec 7, 2026: the hands' own gate (HEAD_GATE_M of src/hands/head-ball.ts, their d21d252d:
+  // a wrist within 0.76 m of the man's eyes of the layout) lets the hand's solid of his head be read; the shop's
+  // first look must never be narrower than it, in the hands' own measure.
+  /** The hands' gate, metres: read from their file where it is on this tree; else the number the lead's B3179 (1) names. */
+  const handsGate = (): { m: number; from: string } => {
+    const file = "src/hands/head-ball.ts";
+    const found = existsSync(file) ? /export const HEAD_GATE_M = ([0-9.]+);/.exec(readFileSync(file, "utf8")) : null;
+    return found ? { m: Number(found[1]), from: `HEAD_GATE_M of ${file}` } : { m: 0.76, from: "the number of the lead's B3179 (1); the hands' file is not on this tree" };
+  };
+
+  it("the shop's first look (DRAWN_HEAD_ASK_M) is never smaller than the hands' gate", () => {
+    const gate = handsGate();
+    const told = `DRAWN_HEAD_ASK_M ${DRAWN_HEAD_ASK_M} m; the hands' gate ${gate.m} m (${gate.from})`;
+    console.log(`MEASURED ${told}`);
+    expect(gate.m, told).toBeGreaterThan(0);
+    expect(DRAWN_HEAD_ASK_M, told).toBeGreaterThanOrEqual(gate.m);
+  });
+
+  it("a wrist 5 mm inside the hands' gate of Sal's eyes of the layout, on the side away from his stand-in head: the shop asks for his head as drawn", () => {
+    const night = startNight({ preset: "night.later", seed: 1987 });
+    const world = night.engine.world as World;
+    night.engine.step(30);
+    const drawn = world.men.Sal.headDrawn!;
+    const standIn = world.men.Sal.head as Vec3;
+    const eyes = eyesOf("Sal") as Vec3;
+    const apart = dist(eyes, standIn);
+    const away: Vec3 = apart > 1e-6 ? [(eyes[0] - standIn[0]) / apart, (eyes[1] - standIn[1]) / apart, (eyes[2] - standIn[2]) / apart] : [0, 1, 0];
+    const reach = handsGate().m - 0.005;
+    const wrist: Vec3 = [eyes[0] + away[0] * reach, eyes[1] + away[1] * reach, eyes[2] + away[2] * reach];
+    const c = counting(wristAt(world, wrist), { p: [...drawn.p] as Vec3, q: [...drawn.q] as Quat, halfM: drawn.halfM, radiusM: drawn.radiusM });
+    touchesHeard(c.world, undefined, world.tick, hz, newWorkMemory());
+    const told = `Sal's eyes of the layout ${(apart * 1000).toFixed(0)} mm from world.men.Sal.head; the wrist ${(dist(wrist, eyes) * 1000).toFixed(0)} mm from his eyes of the layout and ${(dist(wrist, standIn) * 1000).toFixed(0)} mm from world.men.Sal.head; p and q asked for ${c.asked.times} times`;
+    console.log(`MEASURED ${told}`);
+    expect(apart, told).toBeGreaterThan(0.005);
+    expect(c.asked.times, told).toBeGreaterThan(0);
   });
 });
