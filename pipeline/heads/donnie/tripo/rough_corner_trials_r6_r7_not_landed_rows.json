@@ -1,0 +1,390 @@
+{
+ "what": "B3083 (3) / B2966: trials r6 and r7 of rough under /tmp, NOT landed, named to no one. Both = trial r1 (sha256 c94718d92d850da14b2e9db5bfb6181ba4a8142effe15069864d82cf80e92496) with points_ride_with_points.py on 13 pairs beside his right mouth corner: a point of the sheet that lies under the lip's skin at rest takes the move of the nearest point of the front sheet. r6: in mouthSmileRight, cheekSquintRight, mouthLowerDownRight, mouthUpperUpRight. r7: in those and jawOpen. Read by box_px_what.py on gl, 26.3, 1600x900, laugh, box 700,515,885,615.",
+ "readFirst_onR1_box_714,522,748,564": {
+  "tool": "doubled_rows_cover.py on the page's trace",
+  "pxDrawnOverTheSkinByARowThatLiesUnderItAtRest": 27,
+  "thoseRows": [
+   1143,
+   1166,
+   1167,
+   1169,
+   3779,
+   3780,
+   3796,
+   3797,
+   3800,
+   3803
+  ],
+  "skinBehindThemMm": "0.5 to 4.9",
+  "theirPoints": [
+   742,
+   919,
+   2803,
+   2805,
+   2806,
+   2807,
+   2808,
+   2809,
+   2810,
+   6534,
+   6536,
+   6551,
+   6557,
+   6558,
+   6564,
+   6594
+  ]
+ },
+ "pairs": "742:563;919:563;2805:563;2807:419;2808:419;2809:563;2810:484;6534:6570;6564:6570;6557:6570;6594:419;6536:6476;6551:6476",
+ "r6": {
+  "sha256": "9eeb9508db73bcaa7047a7222a4b05cbd1a3eb787a6dd625e6be44c3c522dbaa",
+  "bytes": 3543184,
+  "shapes": "mouthSmileRight,cheekSquintRight,mouthLowerDownRight,mouthUpperUpRight",
+  "pointsAtRestMoved": 0,
+  "named": [
+   {
+    "point": 742,
+    "pointsAtItsPlace": [
+     742,
+     2812,
+     3105
+    ],
+    "ridesWith": 563,
+    "standsFromItAtRestMm": 1.08,
+    "itsMoveAtTheMixStoodFromTheOthersMm": [
+     -1.55,
+     1.84,
+     0.33
+    ]
+   },
+   {
+    "point": 919,
+    "pointsAtItsPlace": [
+     919,
+     2806,
+     3106
+    ],
+    "ridesWith": 563,
+    "standsFromItAtRestMm": 1.49,
+    "itsMoveAtTheMixStoodFromTheOthersMm": [
+     -0.51,
+     -0.77,
+     -0.63
+    ]
+   },
+   {
+    "point": 2805,
+    "pointsAtItsPlace": [
+     2805,
+     5042
+    ],
+    "ridesWith": 563,
+    "standsFromItAtRestMm": 2.09,
+    "itsMoveAtTheMixStoodFromTheOthersMm": [
+     1.38,
+     -2.01,
+     -2.46
+    ]
+   },
+   {
+    "point": 2807,
+    "pointsAtItsPlace": [
+     2807,
+     5044
+    ],
+    "ridesWith": 419,
+    "standsFromItAtRestMm": 2.29,
+    "itsMoveAtTheMixStoodFromTheOthersMm": [
+     -5.32,
+     2.32,
+     -0.16
+    ]
+   },
+   {
+    "point": 2808,
+    "pointsAtItsPlace": [
+     2808,
+     5043
+    ],
+    "ridesWith": 419,
+    "standsFromItAtRestMm": 2.84,
+    "itsMoveAtTheMixStoodFromTheOthersMm": [
+     -3.22,
+     2.88,
+     -1.57
+    ]
+   },
+   {
+    "point": 2809,
+    "pointsAtItsPlace": [
+     2809,
+     3104
+    ],
+    "ridesWith": 563,
+    "standsFromItAtRestMm": 1.52,
+    "itsMoveAtTheMixStoodFromTheOthersMm": [
+     -2.18,
+     0.85,
+     -0.85
+    ]
+   },
+   {
+    "point": 2810,
+    "pointsAtItsPlace": [
+     2810,
+     5045
+    ],
+    "ridesWith": 484,
+    "standsFromItAtRestMm": 3.18,
+    "itsMoveAtTheMixStoodFromTheOthersMm": [
+     -5.67,
+     2.93,
+     -0.31
+    ]
+   },
+   {
+    "point": 6534,
+    "pointsAtItsPlace": [
+     6534,
+     6535
+    ],
+    "ridesWith": 6570,
+    "standsFromItAtRestMm": 1.72,
+    "itsMoveAtTheMixStoodFromTheOthersMm": [
+     0.77,
+     -2.41,
+     -2.04
+    ]
+   },
+   {
+    "point": 6564,
+    "pointsAtItsPlace": [
+     6564
+    ],
+    "ridesWith": 6570,
+    "standsFromItAtRestMm": 0.84,
+    "itsMoveAtTheMixStoodFromTheOthersMm": [
+     -0.36,
+     -1.85,
+     0.74
+    ]
+   },
+   {
+    "point": 6557,
+    "pointsAtItsPlace": [
+     6557,
+     6558
+    ],
+    "ridesWith": 6570,
+    "standsFromItAtRestMm": 0.25,
+    "itsMoveAtTheMixStoodFromTheOthersMm": [
+     -1.06,
+     -1.63,
+     1.31
+    ]
+   },
+   {
+    "point": 6594,
+    "pointsAtItsPlace": [
+     6594,
+     6595
+    ],
+    "ridesWith": 419,
+    "standsFromItAtRestMm": 2.43,
+    "itsMoveAtTheMixStoodFromTheOthersMm": [
+     -2.5,
+     1.14,
+     -1.98
+    ]
+   },
+   {
+    "point": 6536,
+    "pointsAtItsPlace": [
+     6536
+    ],
+    "ridesWith": 6476,
+    "standsFromItAtRestMm": 1.04,
+    "itsMoveAtTheMixStoodFromTheOthersMm": [
+     0.27,
+     -0.94,
+     -4.11
+    ]
+   },
+   {
+    "point": 6551,
+    "pointsAtItsPlace": [
+     6551
+    ],
+    "ridesWith": 6476,
+    "standsFromItAtRestMm": 0.29,
+    "itsMoveAtTheMixStoodFromTheOthersMm": [
+     -0.23,
+     -0.13,
+     -3.22
+    ]
+   }
+  ],
+  "laugh": {
+   "skinDrawnInsideTheOpening": {
+    "px": 18,
+    "groups": [
+     {
+      "px": 6,
+      "box": [
+       735,
+       554,
+       739,
+       559
+      ]
+     },
+     {
+      "px": 5,
+      "box": [
+       773,
+       590,
+       778,
+       592
+      ]
+     },
+     {
+      "px": 4,
+      "box": [
+       836,
+       525,
+       840,
+       526
+      ]
+     },
+     {
+      "px": 3,
+      "box": [
+       784,
+       593,
+       787,
+       594
+      ]
+     }
+    ],
+    "pxInSmallerGroupsNotCounted": 4,
+    "rowsWithTheMostPx": {
+     "1113": 4,
+     "1131": 4,
+     "1130": 3,
+     "1115": 2,
+     "3911": 2,
+     "3912": 2,
+     "1132": 1
+    }
+   },
+   "blackPxByKind": {
+    "another draw: mouth": 2316,
+    "the head's own lining": 2071,
+    "the skin": 347,
+    "a pair's row": 12,
+    "a skin row from under the skin at rest, no skin close behind": 1
+   },
+   "pxDrawnOverTheSkinByARowThatLiesUnderItAtRest_inTheBox": 19
+  },
+  "widestStill": {
+   "sha256": "759f6a9092a10e43ed07699e9af274dfe737a53a01b91a091bd4dfe450b24ce5",
+   "sameBytesAsR1s": true
+  },
+  "jaw1Still": {
+   "sha256": "fb68f11b298ef465df0b3442cefa8ae89fbffd0405a65701a3d312ffb0327c49",
+   "sameBytesAsR1s": true
+  }
+ },
+ "r7": {
+  "sha256": "80f560c88434312f102c93ee48f0b423eba303768ca14a33d7d23d55d7e18eac",
+  "bytes": 3543184,
+  "shapes": "mouthSmileRight,cheekSquintRight,mouthLowerDownRight,mouthUpperUpRight,jawOpen",
+  "laugh": {
+   "skinDrawnInsideTheOpening": {
+    "px": 37,
+    "groups": [
+     {
+      "px": 12,
+      "box": [
+       728,
+       529,
+       730,
+       537
+      ]
+     },
+     {
+      "px": 7,
+      "box": [
+       734,
+       551,
+       738,
+       557
+      ]
+     },
+     {
+      "px": 6,
+      "box": [
+       730,
+       543,
+       733,
+       548
+      ]
+     },
+     {
+      "px": 5,
+      "box": [
+       773,
+       590,
+       778,
+       592
+      ]
+     },
+     {
+      "px": 4,
+      "box": [
+       836,
+       525,
+       840,
+       526
+      ]
+     },
+     {
+      "px": 3,
+      "box": [
+       784,
+       593,
+       787,
+       594
+      ]
+     }
+    ],
+    "pxInSmallerGroupsNotCounted": 5,
+    "rowsWithTheMostPx": {
+     "3779": 10,
+     "3799": 7,
+     "1131": 4,
+     "1130": 3,
+     "3796": 2,
+     "1113": 2,
+     "3801": 2,
+     "3911": 2
+    }
+   },
+   "blackPxByKind": {
+    "another draw: mouth": 2316,
+    "the head's own lining": 2041,
+    "the skin": 347,
+    "a skin row from under the skin at rest, no skin close behind": 1
+   },
+   "pxDrawnOverTheSkinByARowThatLiesUnderItAtRest_inTheBox": 20
+  }
+ },
+ "against": {
+  "candidate_laugh_px": 54,
+  "r1": {
+   "laugh": 33,
+   "widest": 54,
+   "jaw1": 10
+  }
+ },
+ "read": "r6: laugh 18 px against r1's 33 (the 12 px and 9 px groups beside his right corner are one group of 6 px); its widest and jaw1 stills have r1's bytes, so 54 and 10 px stand. r7: laugh 37 px, not kept. Bar 0 px: NOT MET."
+}

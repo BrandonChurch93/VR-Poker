@@ -16,6 +16,7 @@ every other block keeps its own coefficients as they stand in the file (jpeglib 
 there); of a PNG every texel of the band is taken. The weight is feathered INSIDE the taken texels: times the smooth step of a
 texel's distance to the nearest texel not taken over --feather texels (given for 2048 across; scaled to the picture's width).
 The count of changed texels outside the band is read back from the written file and said.
+(--blocks on a JPEG needs jpeglib 1.0.2, not in the repo's own list: pip install jpeglib; a PNG needs nothing more.)
 IT CHANGES THE SKIN'S COLOUR AT REST (B970): for a readers' sheet by lot only, named to no one, not to be landed without the lead's word.
 
     python3 lid_band_colour_picture.py --glb film.glb --json donnie-head.film.json --times 0.82 --out /tmp/x/c.film.glb [--report r.json]
