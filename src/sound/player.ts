@@ -114,7 +114,7 @@ export interface PlayerStats {
 
 export interface PlayerDeps {
   audio: AudioLike;
-  loader: Pick<Loader, "buffer" | "pieces" | "want" | "release" | "fileState">;
+  loader: Pick<Loader, "buffer" | "pieces" | "want" | "release" | "fileState"> & Partial<Pick<Loader, "demand">>;
   config: ShowcaseConfig;
   clock: ClockNumbers;
   /**
@@ -460,8 +460,14 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
   let cursor = 0;
   const keyed = new Map<string, Voice>();
   const loose = new Set<Voice>();
-  /** Loops and music whose file had not arrived when their row came: started as soon as it has. */
+  /** Loops, music, lines, and on-demand clips whose file had not arrived when their row came: started as soon as it has. */
   const waiting = new Map<string, SoundEvent>();
+  const ON_DEMAND_PREFIX = "__ondemand:";
+  let demandSeq = 0;
+  const pieceIndexOf = (row: SoundEvent): number => {
+    const pieces = loader.pieces(row.id);
+    return pieces.length ? ((row.take % pieces.length) + pieces.length) % pieces.length : 0;
+  };
   const counts = { started: 0, notLoaded: 0, late: 0, unknown: 0, noLevel: 0, heldByPeak: 0 };
   let ducked = false;
   const skipped: SkippedRow[] = [];
@@ -634,6 +640,12 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
     if (row.key !== null && long && canCome(row)) {
       waiting.set(row.key, row);
       loader.want([row.id]);
+      void loader.demand?.(row.id, pieceIndexOf(row));
+    } else if (canCome(row) && typeof loader.demand === "function") {
+      // B2946 (2): A clip asked for before it is decoded is decoded at once on demand and heard when ready.
+      const piece = pieceIndexOf(row);
+      waiting.set(`${ON_DEMAND_PREFIX}${row.tick}:${row.id}:${piece}:${++demandSeq}`, row);
+      void loader.demand(row.id, piece);
     } else skip(row);
   };
 
@@ -737,7 +749,8 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
       hear(world);
       for (; cursor < world.sound.events.length; cursor++) handle(world.sound.events[cursor], world);
       for (const [key, row] of [...waiting]) {
-        if (begin(row, Math.max(0, world.tick - row.tick - 1))) waiting.delete(key);
+        const isOnDemand = key.startsWith(ON_DEMAND_PREFIX);
+        if (begin(row, isOnDemand ? 0 : Math.max(0, world.tick - row.tick - 1))) waiting.delete(key);
         else if (!canCome(row)) {
           // Its file turned out not to be on the site, or not to decode.
           waiting.delete(key);
