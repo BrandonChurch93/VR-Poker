@@ -53,6 +53,7 @@ const THE_PAGE_DOES_NOT_READ: Record<string, readonly string[]> = {
   talk: ["talk.levels.1", "talk.levels.2", "talk.levels.3", "talk.levels.4", "talk.reviewNote", "talk.gapNote"],
   captions: ["captions.captureSwitch", "captions.note"],
   faces: ["faces.words", "faces.method", "faces.shapes.parts", "faces.expressions.note", "faces.expressions.order", "faces.templates.note", "faces.templates.candidates.*.id", "faces.templates.candidates.*.what", "faces.templates.candidates.*.licence", "faces.templates.candidates.*.page", "faces.templates.fallback", "faces.curveSources.note", "faces.curveSources.candidates.*.id", "faces.curveSources.candidates.*.what", "faces.curveSources.candidates.1.page", "faces.checks.note", "faces.checks.lipsClosedOn", "faces.checks.lipToTeethOn", "faces.budgets.rough.shapes", "faces.budgets.rough.shapesLeftOut", "faces.budgets.note"],
+  hands: ["hands.genericGrips", "hands.words", "hands.checks.note", "hands.motion.note"],
 };
 const fileOf = (id: string): string => id.split("?")[0].replace(/\\/g, "/");
 type Group = Record<string, unknown>;
