@@ -1,0 +1,34 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/fitted_record.py",
+ "tier": "rough",
+ "raw": {
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd"
+ },
+ "fitted": {
+  "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+  "bytes": 3489212
+ },
+ "joinTreeTip": "01cede1ac5ce7d2877d7fc5b482f8de1a0744fc8",
+ "by": [
+  "pipeline/mouth/fit_mouth.py --man donnie --tier rough --from trial",
+  "pipeline/mouth/teeth_nodes.py --material donnie_clay_teeth"
+ ],
+ "fitReportSays": {
+  "inSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+  "after": {
+   "triangles": 12300,
+   "points": 7093,
+   "bytes": 3486932,
+   "pieceTriangles": 851,
+   "piecePoints": 552,
+   "bandTriangles": 49,
+   "byPart": {
+    "1": 230,
+    "2": 230,
+    "3": 120,
+    "4": 152,
+    "5": 119
+   }
+  }
+ }
+}
