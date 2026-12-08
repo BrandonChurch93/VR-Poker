@@ -252,7 +252,15 @@ const cmdCheck = () => {
   const rows = readLedger(P.ledger);
   const { total, faults } = checkLedger(rows, E.cap);
   const kept = [];
-  for (const dir of [P.source, path.join(base, "audio/voice/source")]) if (fs.existsSync(dir)) for (const name of fs.readdirSync(dir)) kept.push(name);
+  // A folder among the kept files (audio/voice/source/untrimmed: the untrimmed cuts kept by lib/headtrim.mjs) is not
+  // a kept file; the files in it are, each by its own name.
+  const keptIn = (dir) => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (e.isDirectory()) keptIn(path.join(dir, e.name));
+      else kept.push(e.name);
+    }
+  };
+  for (const dir of [P.source, path.join(base, "audio/voice/source")]) if (fs.existsSync(dir)) keptIn(dir);
   for (const name of kept) {
     const id = keptFileId(name);
     if (!rows.some((r) => r.row_id === id && num(r.credits_charged) !== null)) faults.push(`the kept file ${name} has no closed row in the ledger`);
