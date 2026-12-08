@@ -222,6 +222,221 @@
      "boxsEdgeTouched": false
     }
    }
+  },
+  "film": {
+   "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+   "stills": {
+    "asis": {
+     "pngSha256": "9c3a1aebfa725618572a01c0d402f0bfe28a5946b6f6ae108ec3b6ee9fa47b83",
+     "tool": "pipeline/heads/donnie/tripo/ring_still.mjs",
+     "drawer": "gl",
+     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+     "partsTakenOut": {
+      "ballsAtRest": false,
+      "lidsAtRest": false
+     },
+     "ballsTurnAtTheStillDeg": {
+      "eyeball_L": {
+       "downInTheNodesOwnAxes": 2.96,
+       "toHisLeft": 13.81
+      },
+      "eyeball_R": {
+       "downInTheNodesOwnAxes": 2.96,
+       "toHisLeft": 17.86
+      }
+     },
+     "eyes": {
+      "left": {
+       "darkPx": 189,
+       "whitePx": 208,
+       "openingPx": 397,
+       "darkOverOpening": 0.476,
+       "openingsWidthPx": 46,
+       "openingsTallestColumnPx": 13,
+       "tallestOverWidth": 0.283,
+       "whiteLeftOfTheDiscOverWidth": 0.5,
+       "whiteRightOfTheDiscOverWidth": 0.065,
+       "boxsEdgeTouched": false
+      },
+      "right": {
+       "darkPx": 281,
+       "whitePx": 208,
+       "openingPx": 489,
+       "darkOverOpening": 0.575,
+       "openingsWidthPx": 48,
+       "openingsTallestColumnPx": 17,
+       "tallestOverWidth": 0.354,
+       "whiteLeftOfTheDiscOverWidth": 0.292,
+       "whiteRightOfTheDiscOverWidth": 0.188,
+       "boxsEdgeTouched": false
+      }
+     }
+    },
+    "balls": {
+     "pngSha256": "de8ae65abbfdbfd0f3d660d5f980aceacae1ae51165304d8d23776b72f9a6563",
+     "tool": "pipeline/heads/donnie/tripo/parts_still.mjs",
+     "drawer": "gl",
+     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+     "partsTakenOut": {
+      "ballsAtRest": true,
+      "lidsAtRest": false
+     },
+     "ballsTurnAtTheStillDeg": {
+      "eyeball_L": {
+       "downInTheNodesOwnAxes": 0,
+       "toHisLeft": 0
+      },
+      "eyeball_R": {
+       "downInTheNodesOwnAxes": 0,
+       "toHisLeft": 0
+      }
+     },
+     "eyes": {
+      "left": {
+       "darkPx": 241,
+       "whitePx": 131,
+       "openingPx": 372,
+       "darkOverOpening": 0.648,
+       "openingsWidthPx": 45,
+       "openingsTallestColumnPx": 16,
+       "tallestOverWidth": 0.356,
+       "whiteLeftOfTheDiscOverWidth": 0.378,
+       "whiteRightOfTheDiscOverWidth": 0.222,
+       "boxsEdgeTouched": false
+      },
+      "right": {
+       "darkPx": 329,
+       "whitePx": 200,
+       "openingPx": 529,
+       "darkOverOpening": 0.622,
+       "openingsWidthPx": 48,
+       "openingsTallestColumnPx": 17,
+       "tallestOverWidth": 0.354,
+       "whiteLeftOfTheDiscOverWidth": 0.104,
+       "whiteRightOfTheDiscOverWidth": 0.312,
+       "boxsEdgeTouched": false
+      }
+     }
+    },
+    "lids": {
+     "pngSha256": "a50195cf69e6b5a1db3ac61cd5ea140685f832ef41f63d0635092345d75f9f21",
+     "tool": "pipeline/heads/donnie/tripo/parts_still.mjs",
+     "drawer": "gl",
+     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+     "partsTakenOut": {
+      "ballsAtRest": false,
+      "lidsAtRest": true
+     },
+     "ballsTurnAtTheStillDeg": {
+      "eyeball_L": {
+       "downInTheNodesOwnAxes": 2.96,
+       "toHisLeft": 13.81
+      },
+      "eyeball_R": {
+       "downInTheNodesOwnAxes": 2.96,
+       "toHisLeft": 17.86
+      }
+     },
+     "eyes": {
+      "left": {
+       "darkPx": 358,
+       "whitePx": 377,
+       "openingPx": 735,
+       "darkOverOpening": 0.487,
+       "openingsWidthPx": 50,
+       "openingsTallestColumnPx": 24,
+       "tallestOverWidth": 0.48,
+       "whiteLeftOfTheDiscOverWidth": 0.44,
+       "whiteRightOfTheDiscOverWidth": 0.04,
+       "boxsEdgeTouched": false
+      },
+      "right": {
+       "darkPx": 447,
+       "whitePx": 386,
+       "openingPx": 833,
+       "darkOverOpening": 0.537,
+       "openingsWidthPx": 56,
+       "openingsTallestColumnPx": 21,
+       "tallestOverWidth": 0.375,
+       "whiteLeftOfTheDiscOverWidth": 0.357,
+       "whiteRightOfTheDiscOverWidth": 0.161,
+       "boxsEdgeTouched": false
+      }
+     }
+    },
+    "both": {
+     "pngSha256": "ddfe02315acd5b3cae91ebfbe415592717d5bdef5c68caadcb76fcbb45ee4d6e",
+     "tool": "pipeline/heads/donnie/tripo/parts_still.mjs",
+     "drawer": "gl",
+     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+     "partsTakenOut": {
+      "ballsAtRest": true,
+      "lidsAtRest": true
+     },
+     "ballsTurnAtTheStillDeg": {
+      "eyeball_L": {
+       "downInTheNodesOwnAxes": 0,
+       "toHisLeft": 0
+      },
+      "eyeball_R": {
+       "downInTheNodesOwnAxes": 0,
+       "toHisLeft": 0
+      }
+     },
+     "eyes": {
+      "left": {
+       "darkPx": 335,
+       "whitePx": 289,
+       "openingPx": 624,
+       "darkOverOpening": 0.537,
+       "openingsWidthPx": 50,
+       "openingsTallestColumnPx": 22,
+       "tallestOverWidth": 0.44,
+       "whiteLeftOfTheDiscOverWidth": 0.3,
+       "whiteRightOfTheDiscOverWidth": 0.26,
+       "boxsEdgeTouched": false
+      },
+      "right": {
+       "darkPx": 445,
+       "whitePx": 379,
+       "openingPx": 824,
+       "darkOverOpening": 0.54,
+       "openingsWidthPx": 55,
+       "openingsTallestColumnPx": 22,
+       "tallestOverWidth": 0.4,
+       "whiteLeftOfTheDiscOverWidth": 0.2,
+       "whiteRightOfTheDiscOverWidth": 0.327,
+       "boxsEdgeTouched": false
+      }
+     }
+    }
+   },
+   "asisInTheRowsBox": {
+    "left": {
+     "darkPx": 189,
+     "whitePx": 208,
+     "openingPx": 397,
+     "darkOverOpening": 0.476,
+     "openingsWidthPx": 46,
+     "openingsTallestColumnPx": 13,
+     "tallestOverWidth": 0.283,
+     "whiteLeftOfTheDiscOverWidth": 0.5,
+     "whiteRightOfTheDiscOverWidth": 0.065,
+     "boxsEdgeTouched": false
+    },
+    "right": {
+     "darkPx": 281,
+     "whitePx": 208,
+     "openingPx": 489,
+     "darkOverOpening": 0.575,
+     "openingsWidthPx": 48,
+     "openingsTallestColumnPx": 17,
+     "tallestOverWidth": 0.354,
+     "whiteLeftOfTheDiscOverWidth": 0.292,
+     "whiteRightOfTheDiscOverWidth": 0.188,
+     "boxsEdgeTouched": false
+    }
+   }
   }
  },
  "copyOfF3": {
