@@ -2023,7 +2023,7 @@ MEASURED (farpo.py; the nomask still is far_why.mjs's own of the same frame; pic
 | rough mask, factor 2 | 0 | 6 (553,536 to 572,545, one slanted line: 3 the gum's pink grown paler toward the lining's white, 3 the lining) | 9, the nine dots |
 | rough lit, parted, no offset | - | 0 (0 px differ at all) | 0 |
 | rough lit, factor 1 | - | 0 | 9, the nine dots (greatest difference 36) |
-| rough lit, factor 2 | - | 18 (550,534 to 578,548, the same slanted line at the lower lip's inner edge: 8 px from 157,55,49 to 22,2,2, the lining's dark where the gum's edge was; 10 px the gum's edge darker by about 25) | 9, the nine dots |
+| rough lit, factor 2 | - | 18 (550,534 to 578,548, the same slanted line at the lower lip's inner edge: 7 px from about 157,55,49 to about 20,2,2, the lining's dark where the gum's edge was; 11 px darker by 22 to 54 in a channel) | 9, the nine dots |
 | film mask, base | on the head 0 | - | - |
 | film mask, parted, no offset | on the head 0 | 0 | 0 |
 | film mask, factor 1 | on the head 0 | 1 (642,523: 241,174,173 to 242,183,182) | 0 |
@@ -2032,7 +2032,7 @@ Bars of B3776 on Vince: dots 0: MET by count at factor 1 and at factor 2 (rough 
 MET by count at factor 1 (rough 0 and 0, film mask 1) and at factor 2 (rough mask 6, rough lit 18, film mask 5). Film lit: NOT DRAWN yet. Donnie: NOT DRAWN yet.
 By the rule's letter the film mask's stills (all four alike, the base too) have 265 px in one joined piece at the frame's lower edge, x 351 to 380, y 707 to 719,
 where the mask's still is 209,164,115 and the nomask's 230,189,146: neither is a colour of the mask, the thing is 240 px under the mouth and not the head.
-What it is: UNKNOWN (STATED guess: the head's shadow on the body, lighter where the nomask head has no piece). The same px differ in far_frame_man.mjs's two film stills.
+What it is: UNKNOWN (STATED guess: the head's shadow on the body, lighter where the nomask head has no piece). At 360,712 far_frame_man.mjs's two film stills of the same frame read the same two colours.
 The five px at 440-451, 163-168 that differ between fardots.sh's nomask still and far_why.mjs's (both nomask, the same head) are the hair's edge: a difference
 between two runs of the same frame, MEASURED 5 px; the nomask still used here is far_why.mjs's.
 What factor 2 costs: where the gum is seen nearly edge-on at the lower lip's inner edge its own slope pushes it behind the lining (the piece's parts are offset
