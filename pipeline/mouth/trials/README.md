@@ -1141,3 +1141,20 @@ MEASURED, lit, at the still (rough / film):
 Left as it stood: 1,411 / 989 px of the hollow read red over 90 (112, 21, 19 / 104, 23, 17) at the sides.
 The sheet by lot (the copy, then the game's pair, VT28 and VT34 in an order drawn by lot; rough and film, 13.3 and
 26.3 degrees upright) and its key are with the lead. Not read by the readers yet. Nothing named.
+
+## Vince's picture-right end, and the four kinds with the light (B3145 (6), B3159 (5)), 9:22 PM MT, Dec 7
+
+`endshare.py`: what fills the last fifth of the opening's width. MEASURED: the copy 12 % of its opening, 23 % teeth, 74 %
+dark at 44, 19, 15 (Lum 26), 3 % red over 90, teeth ending 6 % of the width short of the corner; the game's pair 21 %,
+61 to 64 % dark at Lum 10 to 12; VT28 17 to 19 %, 42 % red (rough) and 22 % (film); VT33 2 % red, dark Lum 14 and 16;
+VT35 (`vince.VT35.json`: VT34 with hollowSides' caps between VT28's none and VT33's; rough blob 8e51b0dc, film 5d8961a2)
+2 to 3 % red, dark Lum 19 and 22. Ours end 4 to 8 % short of the corner; the end is larger in ours because the opening is
+taller there (the lips' shape). Over merge 31's light. Not read by the readers.
+
+`vl4.sh`, `vl4all.sh`: the four kinds (base = the game's pair, my paint = VT34, the light's trial, both) on the light's
+trial tree f214057cc (branch agent/b3119-vince-mouth-trial; `?vincemouth=0` turns his switch off; proofb29.mjs there
+takes `--vincemouth 0`). MEASURED at 13.3 degrees, the inside's Lum, rough / film: base 160 / 133; his light 92 / 61;
+my paint 29 / 50; both 29 / 50 (every median as my paint's; 2,021 / 5,000 px over 8 apart, 1,692 / 3,947 of them the
+lower lip's skin); the copy 28. On this tree the film's hollow reads 91, 20, 14 (Lum 41) where over merge 31 it read
+46, 6, 4: the film's lift (hollowShade bottom 10.0) is too high for this light. NOT MET, film. The sheet by lot and its
+key are with the lead.
