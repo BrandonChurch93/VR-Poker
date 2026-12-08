@@ -1,0 +1,537 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/box_px_what_rows.py",
+ "readings": {
+  "candidate_laugh": {
+   "tool": "pipeline/heads/donnie/tripo/box_px_what.py",
+   "headSha256": "1e80142c2b03a4b1f0197e76f30096ba1ed7c99a5900ebb7f72fbaecdd4d9b48",
+   "mix": "laughPeak",
+   "box": [
+    700,
+    515,
+    885,
+    615
+   ],
+   "still": {
+    "file": "c1.laugh.gl.png",
+    "sha256": "93a3d8442de31e787bdee401164168c6a3586e4aec2440acc1a7fa38db95eb9a"
+   },
+   "skinDrawnInsideTheOpening": {
+    "px": 54,
+    "groups": [
+     {
+      "px": 42,
+      "box": [
+       734,
+       545,
+       742,
+       562
+      ]
+     },
+     {
+      "px": 5,
+      "box": [
+       773,
+       590,
+       778,
+       592
+      ]
+     },
+     {
+      "px": 4,
+      "box": [
+       836,
+       525,
+       840,
+       526
+      ]
+     },
+     {
+      "px": 3,
+      "box": [
+       784,
+       593,
+       787,
+       594
+      ]
+     }
+    ],
+    "pxInSmallerGroupsNotCounted": 3
+   },
+   "rowOfB2488_3": {
+    "pxByAPairsRow": 0,
+    "pxByARowUnderTheSkinAtRest": 11,
+    "pxOfTheHeadsOwnLiningOutsideTheOpening": 0,
+    "sum": 11
+   },
+   "rowsOfB2512_3": {
+    "pxOfLumUnder30InThePiecesBesideTheOpening": 0,
+    "litPxFromRows10MmOrMoreUnderTheSkinAtRest": 0
+   },
+   "theOpening": {
+    "box": [
+     724,
+     524,
+     876,
+     595
+    ],
+    "px": 7184
+   }
+  },
+  "r1_laugh": {
+   "tool": "pipeline/heads/donnie/tripo/box_px_what.py",
+   "headSha256": "c94718d92d850da14b2e9db5bfb6181ba4a8142effe15069864d82cf80e92496",
+   "mix": "laughPeak",
+   "box": [
+    700,
+    515,
+    885,
+    615
+   ],
+   "still": {
+    "file": "r1.laugh.gl.png",
+    "sha256": "85021f5990205cc722efaf1796d702ec42d9dc792d56ab3a0e6ab835753cb73c"
+   },
+   "skinDrawnInsideTheOpening": {
+    "px": 33,
+    "groups": [
+     {
+      "px": 12,
+      "box": [
+       730,
+       543,
+       736,
+       553
+      ]
+     },
+     {
+      "px": 9,
+      "box": [
+       726,
+       533,
+       729,
+       539
+      ]
+     },
+     {
+      "px": 5,
+      "box": [
+       773,
+       590,
+       778,
+       592
+      ]
+     },
+     {
+      "px": 4,
+      "box": [
+       836,
+       525,
+       840,
+       526
+      ]
+     },
+     {
+      "px": 3,
+      "box": [
+       784,
+       593,
+       787,
+       594
+      ]
+     }
+    ],
+    "pxInSmallerGroupsNotCounted": 7
+   },
+   "rowOfB2488_3": {
+    "pxByAPairsRow": 0,
+    "pxByARowUnderTheSkinAtRest": 27,
+    "pxOfTheHeadsOwnLiningOutsideTheOpening": 0,
+    "sum": 27
+   },
+   "rowsOfB2512_3": {
+    "pxOfLumUnder30InThePiecesBesideTheOpening": 0,
+    "litPxFromRows10MmOrMoreUnderTheSkinAtRest": 0
+   },
+   "theOpening": {
+    "box": [
+     724,
+     524,
+     876,
+     595
+    ],
+    "px": 7269
+   }
+  },
+  "r1_widest": {
+   "tool": "pipeline/heads/donnie/tripo/box_px_what.py",
+   "headSha256": "c94718d92d850da14b2e9db5bfb6181ba4a8142effe15069864d82cf80e92496",
+   "mix": "widestSpeech",
+   "box": [
+    700,
+    560,
+    885,
+    695
+   ],
+   "still": {
+    "file": "r1.widest.gl.png",
+    "sha256": "759f6a9092a10e43ed07699e9af274dfe737a53a01b91a091bd4dfe450b24ce5"
+   },
+   "skinDrawnInsideTheOpening": {
+    "px": 54,
+    "groups": [
+     {
+      "px": 23,
+      "box": [
+       750,
+       578,
+       758,
+       588
+      ]
+     },
+     {
+      "px": 12,
+      "box": [
+       755,
+       619,
+       761,
+       623
+      ]
+     },
+     {
+      "px": 8,
+      "box": [
+       758,
+       589,
+       759,
+       597
+      ]
+     },
+     {
+      "px": 8,
+      "box": [
+       754,
+       613,
+       758,
+       617
+      ]
+     },
+     {
+      "px": 3,
+      "box": [
+       779,
+       631,
+       782,
+       632
+      ]
+     }
+    ],
+    "pxInSmallerGroupsNotCounted": 6
+   },
+   "rowOfB2488_3": {
+    "pxByAPairsRow": 0,
+    "pxByARowUnderTheSkinAtRest": 31,
+    "pxOfTheHeadsOwnLiningOutsideTheOpening": 0,
+    "sum": 31
+   },
+   "rowsOfB2512_3": {
+    "pxOfLumUnder30InThePiecesBesideTheOpening": 0,
+    "litPxFromRows10MmOrMoreUnderTheSkinAtRest": 0
+   },
+   "theOpening": {
+    "box": [
+     749,
+     560,
+     852,
+     637
+    ],
+    "px": 6067
+   }
+  },
+  "r1_jaw1": {
+   "tool": "pipeline/heads/donnie/tripo/box_px_what.py",
+   "headSha256": "c94718d92d850da14b2e9db5bfb6181ba4a8142effe15069864d82cf80e92496",
+   "mix": "jawOpen1",
+   "box": [
+    700,
+    555,
+    885,
+    725
+   ],
+   "still": {
+    "file": "r1.jaw1.gl.png",
+    "sha256": "fb68f11b298ef465df0b3442cefa8ae89fbffd0405a65701a3d312ffb0327c49"
+   },
+   "skinDrawnInsideTheOpening": {
+    "px": 10,
+    "groups": [
+     {
+      "px": 5,
+      "box": [
+       778,
+       607,
+       783,
+       608
+      ]
+     },
+     {
+      "px": 5,
+      "box": [
+       784,
+       608,
+       788,
+       610
+      ]
+     }
+    ],
+    "pxInSmallerGroupsNotCounted": 9
+   },
+   "rowOfB2488_3": {
+    "pxByAPairsRow": 37,
+    "pxByARowUnderTheSkinAtRest": 8,
+    "pxOfTheHeadsOwnLiningOutsideTheOpening": 0,
+    "sum": 45
+   },
+   "rowsOfB2512_3": {
+    "pxOfLumUnder30InThePiecesBesideTheOpening": 18,
+    "litPxFromRows10MmOrMoreUnderTheSkinAtRest": 0
+   },
+   "theOpening": {
+    "box": [
+     749,
+     555,
+     851,
+     612
+    ],
+    "px": 4400
+   }
+  },
+  "r2_laugh": {
+   "tool": "pipeline/heads/donnie/tripo/box_px_what.py",
+   "headSha256": "01b511c6863bc65995db4efb9e8e20080385e19c670a08873c96c710a95ba4c3",
+   "mix": "laughPeak",
+   "box": [
+    700,
+    515,
+    885,
+    615
+   ],
+   "still": {
+    "file": "r2.laugh.gl.png",
+    "sha256": "f3dd71c7fa25efb25062fa8e8547cef3a36f61e4c3f180c57719e5c4afbb08ac"
+   },
+   "skinDrawnInsideTheOpening": {
+    "px": 34,
+    "groups": [
+     {
+      "px": 22,
+      "box": [
+       736,
+       548,
+       741,
+       559
+      ]
+     },
+     {
+      "px": 5,
+      "box": [
+       773,
+       590,
+       778,
+       592
+      ]
+     },
+     {
+      "px": 4,
+      "box": [
+       836,
+       525,
+       840,
+       526
+      ]
+     },
+     {
+      "px": 3,
+      "box": [
+       784,
+       593,
+       787,
+       594
+      ]
+     }
+    ],
+    "pxInSmallerGroupsNotCounted": 4
+   },
+   "rowOfB2488_3": {
+    "pxByAPairsRow": 0,
+    "pxByARowUnderTheSkinAtRest": 10,
+    "pxOfTheHeadsOwnLiningOutsideTheOpening": 0,
+    "sum": 10
+   },
+   "rowsOfB2512_3": {
+    "pxOfLumUnder30InThePiecesBesideTheOpening": 0,
+    "litPxFromRows10MmOrMoreUnderTheSkinAtRest": 0
+   },
+   "theOpening": {
+    "box": [
+     724,
+     524,
+     876,
+     595
+    ],
+    "px": 7183
+   }
+  },
+  "r2_widest": {
+   "tool": "pipeline/heads/donnie/tripo/box_px_what.py",
+   "headSha256": "01b511c6863bc65995db4efb9e8e20080385e19c670a08873c96c710a95ba4c3",
+   "mix": "widestSpeech",
+   "box": [
+    700,
+    560,
+    885,
+    695
+   ],
+   "still": {
+    "file": "r2.widest.gl.png",
+    "sha256": "407473a5e381361ffcc9fdd6cb0a1be4c8ce1e92902e148d92e086b0cca7e182"
+   },
+   "skinDrawnInsideTheOpening": {
+    "px": 54,
+    "groups": [
+     {
+      "px": 23,
+      "box": [
+       750,
+       578,
+       758,
+       588
+      ]
+     },
+     {
+      "px": 12,
+      "box": [
+       755,
+       619,
+       761,
+       623
+      ]
+     },
+     {
+      "px": 8,
+      "box": [
+       758,
+       589,
+       759,
+       597
+      ]
+     },
+     {
+      "px": 8,
+      "box": [
+       754,
+       613,
+       758,
+       617
+      ]
+     },
+     {
+      "px": 3,
+      "box": [
+       779,
+       631,
+       782,
+       632
+      ]
+     }
+    ],
+    "pxInSmallerGroupsNotCounted": 6
+   },
+   "rowOfB2488_3": {
+    "pxByAPairsRow": 0,
+    "pxByARowUnderTheSkinAtRest": 31,
+    "pxOfTheHeadsOwnLiningOutsideTheOpening": 0,
+    "sum": 31
+   },
+   "rowsOfB2512_3": {
+    "pxOfLumUnder30InThePiecesBesideTheOpening": 0,
+    "litPxFromRows10MmOrMoreUnderTheSkinAtRest": 0
+   },
+   "theOpening": {
+    "box": [
+     749,
+     560,
+     852,
+     637
+    ],
+    "px": 6067
+   }
+  },
+  "r2_jaw1": {
+   "tool": "pipeline/heads/donnie/tripo/box_px_what.py",
+   "headSha256": "01b511c6863bc65995db4efb9e8e20080385e19c670a08873c96c710a95ba4c3",
+   "mix": "jawOpen1",
+   "box": [
+    700,
+    555,
+    885,
+    725
+   ],
+   "still": {
+    "file": "r2.jaw1.gl.png",
+    "sha256": "61f7a27c269daffd46c4478498cfa6743a1a7b4db0d1138a70ef442a4fdccdcc"
+   },
+   "skinDrawnInsideTheOpening": {
+    "px": 18,
+    "groups": [
+     {
+      "px": 8,
+      "box": [
+       753,
+       589,
+       755,
+       594
+      ]
+     },
+     {
+      "px": 5,
+      "box": [
+       778,
+       607,
+       783,
+       608
+      ]
+     },
+     {
+      "px": 5,
+      "box": [
+       784,
+       608,
+       788,
+       610
+      ]
+     }
+    ],
+    "pxInSmallerGroupsNotCounted": 7
+   },
+   "rowOfB2488_3": {
+    "pxByAPairsRow": 0,
+    "pxByARowUnderTheSkinAtRest": 4,
+    "pxOfTheHeadsOwnLiningOutsideTheOpening": 0,
+    "sum": 4
+   },
+   "rowsOfB2512_3": {
+    "pxOfLumUnder30InThePiecesBesideTheOpening": 0,
+    "litPxFromRows10MmOrMoreUnderTheSkinAtRest": 0
+   },
+   "theOpening": {
+    "box": [
+     749,
+     555,
+     851,
+     612
+    ],
+    "px": 4392
+   }
+  }
+ }
+}

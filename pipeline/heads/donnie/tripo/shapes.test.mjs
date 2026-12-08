@@ -2235,3 +2235,27 @@ describe("Donnie's shade under the temple end of the picture-right lower lid's r
     expect(got.ss[0], "drawer ss").toBeLessThanOrEqual(got.ss[1]);
   });
 });
+
+/*
+ * B2986, B3007 (1), a READING row with no bar: the lower lid's edge under the dark part of the ball at his laugh's peak, 13.3 from the
+ * seat, by the reader ka7's rule (lid_level_runs.py). Two counts are printed per eye, tier and drawer against the copy of F3 read in the
+ * same box of the cell: the columns of the edge that carry a half tone (the copy's less 2: 42 of 45 and 42 of 44) and the longest level
+ * run (the copy's plus 2 px: 40 and 35, which parts nothing: every built cell reads under it). Each is marked MET or NOT MET in the
+ * print; neither is a bar until a readers' sheet shows that it parts what the eye parts (B3007 (1)), so nothing here fails on them.
+ */
+describe("Donnie's lower lid's edge at his laugh's peak against the copy of F3: a reading, no bar (B3007 (1))", () => {
+  it("the readings are there for both tiers and both drawers and are printed with a MET or NOT MET mark", () => {
+    const copy = JSON.parse(readFileSync(`${DIR}/lid_level_runs_at_the_laugh_sheet_m40_and_the_copy_of_F3.json`, "utf8")).copyOfF3AtTheCellsSize.eyes;
+    const got = JSON.parse(readFileSync(`${DIR}/lid_level_runs_at_the_laugh_both_tiers_both_drawers.json`, "utf8")).readings;
+    for (const tier of ["film", "rough"]) for (const drawer of ["gl", "ss"]) {
+      const r = got[`landed_${tier}_${drawer}`];
+      expect(r, `${tier}, ${drawer}: not read`).toBeDefined();
+      expect(r.eyes.length).toBe(2);
+      r.eyes.forEach((e, i) => {
+        const half = copy[i].columnsWithAHalfTone - 2, run = copy[i].longestLevelRunPx + 2;
+        expect(Number.isInteger(e.columnsWithAHalfTone) && Number.isInteger(e.longestLevelRunPx)).toBe(true);
+        console.log(`donnie tripo head, landed ${tier}, drawer ${drawer}, the laugh, 13.3 from the seat, eye ${i === 0 ? "at the picture's left" : "at the picture's right"}: half tone in ${e.columnsWithAHalfTone} of ${e.columnsWithAnEdge} columns of the lower lid's edge (the copy of F3 ${copy[i].columnsWithAHalfTone} of ${copy[i].columnsWithAnEdge}; copy less 2 = ${half}; no bar): ${e.columnsWithAHalfTone >= half ? "MET" : "NOT MET"}; longest level run ${e.longestLevelRunPx} px (the copy ${copy[i].longestLevelRunPx}; copy plus 2 = ${run}; no bar, parts nothing): ${e.longestLevelRunPx <= run ? "MET" : "NOT MET"}; mean Lum step over one px ${e.meanLumStepOverOnePx} (the copy ${copy[i].meanLumStepOverOnePx})`);
+      });
+    }
+  });
+});
