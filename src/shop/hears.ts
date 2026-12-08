@@ -223,6 +223,8 @@ export interface WorkMemory {
   on: Set<string>;
   /** The clippers that run, by id: when no hand holds them any more they are off and their voice ends. */
   buzzing: Set<string>;
+  /** The clippers whose cut was heard and that have not left his hair since, by id: when they leave it the cut's voice ends (the use `left_hair`; the lead's B3537 (3)). */
+  cutting: Set<string>;
   /** The man a thing was at on the last tick, by thing id. */
   at: Map<string, ManName | null>;
   /** The zone of the hair the clippers were at on the last tick, by the thing; none while they are at no hair: a cut is heard when they come to his hair, and when they come to his mustache. */
@@ -244,6 +246,7 @@ export const newWorkMemory = (): WorkMemory => ({
   squeezing: { left: null, right: null },
   on: new Set(),
   buzzing: new Set(),
+  cutting: new Set(),
   at: new Map(),
   zoneAt: new Map(),
   poured: new Set(),
@@ -364,6 +367,7 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
     mem.buzzing.delete(id);
     mem.on.delete(id);
     mem.zoneAt.delete(id);
+    mem.cutting.delete(id);
     out.push({ item: "clippers", kind: "let_go" });
   }
   for (const side of SIDES) {
@@ -452,9 +456,18 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
           const cameToHair = atHair && !mem.zoneAt.has(id);
           const was = mem.zoneAt.get(id);
           const toOtherPart = atHair && man === "Donnie" && was !== undefined && was !== zone && (zone === "mustache" || was === "mustache");
-          if (man !== null && zone !== null && atHair && mem.on.has(id) && (worked || cameToHair || toOtherPart)) out.push({ item: "clippers", kind: "cut", man, zone });
+          if (man !== null && zone !== null && atHair && mem.on.has(id) && (worked || cameToHair || toOtherPart)) {
+            out.push({ item: "clippers", kind: "cut", man, zone });
+            mem.cutting.add(id);
+          }
           if (atHair && zone !== null) mem.zoneAt.set(id, zone);
           else mem.zoneAt.delete(id);
+          // THE CUT'S VOICE ENDS WHEN THEY LEAVE HIS HAIR (the lead's B3537 (3); the list: "while the clippers are
+          // in hair"). Switched off at his hair, the switch-off ends it (src/shop/items.ts).
+          if (mem.cutting.has(id) && (!atHair || !mem.on.has(id))) {
+            mem.cutting.delete(id);
+            if (!atHair) out.push({ item: "clippers", kind: "left_hair" });
+          }
         }
         break;
       case "tonic":

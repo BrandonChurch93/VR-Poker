@@ -89,6 +89,8 @@ export type ItemUseAction =
   | { readonly item: "clippers"; readonly kind: "switch_off" }
   /** The hand let go of running clippers (dropped, put down, thrown): they stop, with no click of the switch. */
   | { readonly item: "clippers"; readonly kind: "let_go" }
+  /** Running clippers that cut have left his hair (heard by the hands: src/shop/hears.ts): the cut's voice ends. */
+  | { readonly item: "clippers"; readonly kind: "left_hair" }
   | { readonly item: "clippers"; readonly kind: "cut"; readonly man: ManName; readonly zone: ClippersZone }
   | { readonly item: "tonic"; readonly kind: "open" }
   | { readonly item: "tonic"; readonly kind: "shake_on_man"; readonly man: ManName };
@@ -597,7 +599,12 @@ export const applyItemUseAction = (
       if (action.kind === "switch_off" || action.kind === "let_go") {
         // Switched off: the click, and the voice ends. Let go of: the voice ends, no click (nobody threw the switch).
         if (action.kind === "switch_off") sounds.push({ id: "clip.off", tick, source: "clippers" });
+        stopClippersCut(recovery, tick, sounds);
         stopClippersBuzz(recovery, tick, sounds);
+        return { events: [], sounds, notes };
+      }
+      if (action.kind === "left_hair") {
+        stopClippersCut(recovery, tick, sounds);
         return { events: [], sounds, notes };
       }
       return resolveClippersCut(recovery, action.man, action.zone, tick, heldItem);
@@ -646,6 +653,28 @@ export const stopClippersBuzz = (recovery: RecoveryState, tick: number, sounds: 
   sounds.push({ id: "clip.buzz", tick, source: "clippers", action: "stop", key: CLIPPERS_BUZZ_KEY });
 };
 
+/** The key of the clippers' one cutting voice: one for the clippers, as the buzz's. */
+export const CLIPPERS_CUT_KEY = "clip.cut";
+
+/**
+ * THE CUT'S VOICE (the lead's B3537 (3)): clip.cut is a loop of the list (sound/sounds.json: "while the clippers are
+ * in hair"), so it is one voice under one key, asked for at a cut that finds hair, and not again while it sounds (a
+ * second part cut on the same pass, Donnie's mullet after his mustache, is the same voice). It ends
+ * (stopClippersCut) when the clippers leave his hair (the use `left_hair`), are switched off, let go of or cleared,
+ * when the night begins anew, and on the engine's next step if the clippers do not run at all.
+ */
+const startClippersCut = (recovery: RecoveryState, tick: number, source: string, sounds: ShopSoundHook[]): void => {
+  if (recovery.room.clippersCutting) return;
+  recovery.room.clippersCutting = true;
+  sounds.push({ id: "clip.cut", tick, source, key: CLIPPERS_CUT_KEY, loop: true });
+};
+/** The cut's voice ends: a stop row under its key, once, if it sounds. */
+export const stopClippersCut = (recovery: RecoveryState, tick: number, sounds: ShopSoundHook[]): void => {
+  if (!recovery.room.clippersCutting) return;
+  recovery.room.clippersCutting = false;
+  sounds.push({ id: "clip.cut", tick, source: "clippers", action: "stop", key: CLIPPERS_CUT_KEY });
+};
+
 const resolveClippersCut = (
   recovery: RecoveryState,
   man: ManName,
@@ -659,12 +688,12 @@ const resolveClippersCut = (
   if (man === "Donnie") {
     if (zone === "mustache" && recovery.hair.donnieMustacheWhole) {
       recovery.hair.donnieMustacheWhole = false;
-      sounds.push({ id: "clip.cut", tick, source: "Donnie" });
+      startClippersCut(recovery, tick, "Donnie", sounds);
       return { events: [{ event: "use.clippers.mustache.donnie", heldItem }], sounds, notes };
     }
     if ((zone === "mullet" || zone === "hair") && !recovery.hair.donnieMulletCut) {
       recovery.hair.donnieMulletCut = true;
-      sounds.push({ id: "clip.cut", tick, source: "Donnie" });
+      startClippersCut(recovery, tick, "Donnie", sounds);
       return { events: [{ event: "use.clippers.mullet.donnie", heldItem }], sounds, notes };
     }
     return { events: [{ event: "use.clippers.skin.donnie", heldItem }], sounds, notes };
@@ -673,7 +702,7 @@ const resolveClippersCut = (
   if (man === "Vince") {
     if (zone === "hair" && !recovery.hair.vinceHairCut) {
       recovery.hair.vinceHairCut = true;
-      sounds.push({ id: "clip.cut", tick, source: "Vince" });
+      startClippersCut(recovery, tick, "Vince", sounds);
       return { events: [{ event: "use.clippers.hair.vince", heldItem }], sounds, notes };
     }
     return { events: [{ event: "use.clippers.skin.vince", heldItem }], sounds, notes };
@@ -683,7 +712,7 @@ const resolveClippersCut = (
   if (recovery.hair.salBald) {
     if (zone === "sides" && !recovery.hair.salSidesCut) {
       recovery.hair.salSidesCut = true;
-      sounds.push({ id: "clip.cut", tick, source: "Sal" });
+      startClippersCut(recovery, tick, "Sal", sounds);
       return { events: [{ event: "use.clippers.sides.sal", heldItem }], sounds, notes };
     }
     if (zone === "bald") {
@@ -694,7 +723,7 @@ const resolveClippersCut = (
     // Sal has tonic hair: sides/bald events are no longer raised; use newhair while hair remains, else skin.
     if ((zone === "newhair" || zone === "hair" || zone === "sides" || zone === "bald") && !recovery.hair.salNewHairCut) {
       recovery.hair.salNewHairCut = true;
-      sounds.push({ id: "clip.cut", tick, source: "Sal" });
+      startClippersCut(recovery, tick, "Sal", sounds);
       return { events: [{ event: "use.clippers.newhair.sal", heldItem }], sounds, notes };
     }
     return { events: [{ event: "use.clippers.skin.sal", heldItem }], sounds, notes };

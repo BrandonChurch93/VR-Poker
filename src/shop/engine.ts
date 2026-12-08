@@ -68,6 +68,7 @@ import {
   applyHandOnManAction,
   applyItemUseAction,
   stopClippersBuzz,
+  stopClippersCut,
   stopFlareBurn,
   stopSprayStream,
   type ActionEffect,
@@ -470,7 +471,13 @@ export class ShopEngine {
     this.stepTheTakeOff(gate);
     // Running clippers the shop holds no more (taken off, given away, confiscated, the night's things cleared) are
     // cleared: their voice ends (the lead's B3517 (5)).
-    if (this.recovery.room.clippersRunning && !this.buying.looseItems.some((l) => l.itemId === "clippers" && l.confiscatedByVince !== true)) stopClippersBuzz(this.recovery, this.tick, this.sounds);
+    if ((this.recovery.room.clippersRunning || this.recovery.room.clippersCutting) && !this.buying.looseItems.some((l) => l.itemId === "clippers" && l.confiscatedByVince !== true)) {
+      stopClippersCut(this.recovery, this.tick, this.sounds);
+      stopClippersBuzz(this.recovery, this.tick, this.sounds);
+    }
+    // The cut's voice needs running clippers (the lead's B3537 (1): a looped voice never outlives its source): a
+    // cut asked of clippers that do not run (a use given with no switch-on before it) is stopped here, one step on.
+    if (this.recovery.room.clippersCutting && !this.recovery.room.clippersRunning) stopClippersCut(this.recovery, this.tick, this.sounds);
     const serve = stepServeQueue(this.buying, this.tick, this.takeOff.field ? { ...gate, takeOffRuns: true, takeOffFor: this.takeOff.forOrder } : gate, this.config, this.wallet, this.capOf);
     for (const s of serve.sounds) this.sounds.push(s);
     for (const sp of serve.spends) this.pendingSpends.push(sp);
@@ -697,6 +704,7 @@ export class ShopEngine {
         key: "ext.blast",
       });
     }
+    stopClippersCut(this.recovery, this.tick, this.sounds);
     stopClippersBuzz(this.recovery, this.tick, this.sounds);
     stopFlareBurn(this.recovery, this.tick, this.sounds);
     stopSprayStream(this.recovery, this.tick, this.sounds);

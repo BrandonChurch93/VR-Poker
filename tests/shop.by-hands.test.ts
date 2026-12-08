@@ -711,6 +711,8 @@ describe("the clippers' zone (the lead's B2818, 2)", () => {
     const ticks = fromOverM === null ? 60 : 120;
     n.leadTo("left", to, ticks, 60, fromOverM === null ? undefined : onDrawnHead(world, man, [0, 0, 0], "top", fromOverM));
     const far = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
+    const soundFrom = world.sound.events.length;
+    const tickFrom = world.tick;
     let seen = night.set.shop.dispatchedEvents().length;
     const cuts: { event: string; tick: number; fromHairM: number; within: boolean; fromEyesM: number }[] = [];
     let nearest = Infinity;
@@ -737,7 +739,10 @@ describe("the clippers' zone (the lead's B2818, 2)", () => {
     const mm = (m: number) => (m * 1000).toFixed(0);
     const told = `switched on over the lap, the shop heard: ${on.heard.join(", ") || "nothing"}; then led in ${ticks} ticks${fromOverM === null ? "" : ` by way of ${fromOverM} m over the top of his head as drawn`} to (${to.map((v) => v.toFixed(3)).join(", ")}), ${pastTop} m past the top of ${man}'s head as drawn, and back; the clippers came at nearest ${mm(nearest)} mm from the skin of his head as drawn (under 0: inside it); the shop heard: ${cuts.map((c) => `${c.event} on the lead's tick ${c.tick}, the clippers ${mm(c.fromHairM)} mm from the skin of his head as drawn and ${mm(c.fromEyesM)} mm from his eyes of the layout`).join("; ") || "nothing"}`;
     console.log(`MEASURED ${told}`);
-    return { on, cuts, nearest, told };
+    // The cut's voice in the sound's log, by the lead's tick (as `cuts`).
+    const cutSound = world.sound.events.slice(soundFrom).filter((e) => e.id === "clip.cut").map((e) => ({ action: e.action, tick: e.tick - tickFrom, loop: e.loop, key: e.key }));
+    const toldSound = `led in ${ticks} ticks to his crown, held there 60 ticks, led back in ${ticks}; the shop heard ${cuts.map((c) => `${c.event} on the lead's tick ${c.tick}`).join(", ") || "no cut"}; in the sound's log: ${cutSound.map((r) => `clip.cut ${r.action} on the lead's tick ${r.tick}, loop ${r.loop}, key ${r.key}`).join("; ") || "no clip.cut row"}`;
+    return { on, cuts, nearest, told, cutSound, toldSound, ticks };
   };
   // SEEN FAILING Dec 8, 2026, 12:44 AM MT, each man, before the mend: a cut was heard when the clippers came within
   // HEAD_REACH_M (0.4 m) of his eyes of the layout, 442 mm (Donnie), 416 mm (Vince) and 399 mm (Sal) from the middle
@@ -761,6 +766,74 @@ describe("the clippers' zone (the lead's B2818, 2)", () => {
     expect(got.cuts.map((c) => c.event), got.told).toEqual([event]);
     // The row's own bar: at a cut the middle of the clippers is inside his head as drawn grown by 0.06 m.
     expect(got.cuts.every((c) => c.within), `${got.told}; the row's bar ${CUT_AT_DRAWN_HAIR_BAR_M} m past the skin of his head as drawn`).toBe(true);
+  });
+  // THE CUT'S VOICE (the lead's B3537 (3): "what the list names a loop is one looped voice with a key, and a stop row
+  // when its source stops"; sound/sounds.json, clip.cut: kind loop, "while the clippers are in hair"). The same lead
+  // as the rows above: to his crown, held there 60 ticks, and back. The row's own bars: the voice begins at the cut
+  // and is not stopped while the wrist is held at his crown (no stop row before the lead's tick `ticks` + 60), and
+  // it is stopped by the time the wrist is back over the lap (the lead's tick 2 x `ticks` + 60).
+  it.each([
+    ["Donnie", 0.3],
+    ["Vince", null],
+    ["Sal", null],
+  ] as const)("running clippers brought to %s's crown as drawn and away again: clip.cut is one play row with loop and a key at the cut, and a stop row under that key when the clippers have left his hair (B3537 (3))", (man, fromOverM) => {
+    const got = runningClippersTo(man, CROWN_PAST_TOP_M, fromOverM);
+    console.log(`MEASURED (${man}) ${got.toldSound}`);
+    expect(got.cuts.length, got.toldSound).toBe(1);
+    expect(got.cutSound.map((r) => r.action), got.toldSound).toEqual(["play", "stop"]);
+    const [begun, ended] = got.cutSound;
+    expect(begun!.loop, got.toldSound).toBe(true);
+    expect(typeof begun!.key, got.toldSound).toBe("string");
+    expect(ended!.key, got.toldSound).toBe(begun!.key);
+    expect(Math.abs(begun!.tick - got.cuts[0]!.tick), `${got.toldSound}; the voice is to begin at the cut`).toBeLessThanOrEqual(1);
+    expect(ended!.tick, `${got.toldSound}; the wrist is held at his crown until the lead's tick ${got.ticks + 60}`).toBeGreaterThanOrEqual(got.ticks + 60);
+    expect(ended!.tick, `${got.toldSound}; the wrist is back over the lap on the lead's tick ${2 * got.ticks + 60}`).toBeLessThanOrEqual(2 * got.ticks + 60);
+  });
+  // THE CUT'S VOICE ENDS WITH THE CLIPPERS (B3537 (1): "a looped voice never outlives its source"). The clippers
+  // are bought, served, taken and switched on over the lap as in the rows of the buzz above; the cut is asked of
+  // the shop's engine itself (the hand is over the lap, at no hair, so nothing but the end asked stops it); then
+  // they are ended one of the four ways.
+  it.each(ENDS)("running clippers that cut, then %s: a stop row is written under the key of clip.cut and no clip.cut play row is left open (B3537 (3))", (_name, way) => {
+    const n = nightByHands("shop.buy:clippers");
+    const { night, world, hands } = n;
+    const before = new Set(world.things.list.map((t) => t.id));
+    let id: string | null = null;
+    for (let i = 0; i < 2400 && id === null; i++) {
+      night.engine.step(1);
+      const t = world.things.list.find((x) => !before.has(x.id) && x.id.startsWith("bought"));
+      if (t && t.asleep) id = t.id;
+    }
+    expect(id, "the clippers were not served in 2,400 ticks").not.toBeNull();
+    night.engine.step(120);
+    const served = world.things.list.find((x) => x.id === id)!.p;
+    const servedAt: [number, number] = [served[0], served[2]];
+    hands.add([{ do: "take", hand: "left", thing: id! }]);
+    play(n, 150, id, "left");
+    const head = world.hands.head.p;
+    const logBefore = world.sound.events.length;
+    const tickBefore = world.tick;
+    n.leadAndWorkOnce("left", [head[0] - 0.15, head[1] - 0.3, head[2] - 0.3], 30, 30);
+    play(n, 2 * 30 + 30 + 10, id, "left");
+    const engine = night.set.shop.engine();
+    const rowsNow = () => world.sound.events.slice(logBefore).filter((e) => e.id === "clip.cut").map((e) => ({ action: e.action, tick: e.tick - tickBefore, loop: e.loop, key: e.key }));
+    const tell = (rows: ReturnType<typeof rowsNow>) => rows.map((r) => `clip.cut ${r.action} on tick ${r.tick}, loop ${r.loop}, key ${r.key}`).join("; ") || "no clip.cut row";
+    engine.useItem({ item: "clippers", kind: "cut", man: "Vince", zone: "hair" });
+    play(n, 30, id, "left");
+    const running = rowsNow();
+    const toldRunning = `30 ticks after the cut of Vince's hair, the clippers running in the left hand over the lap, in the sound's log: ${tell(running)}`;
+    expect(running.map((r) => r.action), toldRunning).toEqual(["play"]);
+    expect(running[0]!.loop, toldRunning).toBe(true);
+    expect(typeof running[0]!.key, toldRunning).toBe("string");
+    if (way === "off") n.leadAndWorkOnce("left", [head[0] - 0.15, head[1] - 0.3, head[2] - 0.3], 30, 30);
+    else if (way === "put") hands.add([{ do: "put", hand: "left", at: servedAt }, { do: "rest", hand: "left" }]);
+    else if (way === "night") engine.onNewNight();
+    else engine.buying.looseItems.length = 0;
+    play(n, 300, id, "left");
+    const ended = rowsNow();
+    const toldEnded = `300 ticks after the end was asked, in the sound's log: ${tell(ended)}`;
+    console.log(`MEASURED (${way}) ${toldEnded}`);
+    expect(ended.map((r) => r.action), toldEnded).toEqual(["play", "stop"]);
+    expect(ended[1]!.key, toldEnded).toBe(ended[0]!.key);
   });
   // PAST HIS MUSTACHE TO HIS HAIR. Led straight from the lap to his crown the running clippers pass within the
   // blade of his mustache as drawn: they cut it as they pass, and his mullet when they come on to his hair; on the

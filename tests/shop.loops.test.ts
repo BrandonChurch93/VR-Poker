@@ -118,4 +118,26 @@ describe("the shop's loops in the sound's log (B3517 (5))", () => {
     expect(ended[1]!.key, toldEnded).toBe(ended[0]!.key);
     expect(ended[1]!.tick, toldEnded).toBeLessThanOrEqual(HELD_TICKS + 2);
   });
+
+  // A CUT ASKED OF CLIPPERS THAT DO NOT RUN (B3537 (1), (3)). The shop's use `cut` can be given with no switch-on
+  // before it (a press, a row). Its voice is the list's loop all the same, and its source (running clippers in
+  // hair) is not there: the stop row follows on the engine's next step.
+  it("clip.cut asked of clippers that were never switched on: a play row with loop and a key, and a stop row under that key on the engine's next step", () => {
+    const night = startNight({ preset: "night.later", seed: 1987 });
+    const world = night.engine.world;
+    night.engine.step(30);
+    const shop = night.set.shop.engine();
+    const logBefore = world.sound.events.length;
+    const tickBefore = world.tick;
+    shop.useItem({ item: "clippers", kind: "cut", man: "Vince", zone: "hair" });
+    night.engine.step(RUN_TICKS);
+    const rows = world.sound.events.slice(logBefore).filter((e) => e.id === "clip.cut").map((e) => ({ action: e.action, tick: e.tick - tickBefore, loop: e.loop, key: e.key }));
+    const told = `${RUN_TICKS} ticks after a cut of Vince's hair with no switch-on, in the sound's log: ${rows.map((r) => `clip.cut ${r.action} on tick ${r.tick}, loop ${r.loop}, key ${r.key}`).join("; ") || "no clip.cut row"}`;
+    console.log(`MEASURED ${told}`);
+    expect(rows.map((r) => r.action), told).toEqual(["play", "stop"]);
+    expect(rows[0]!.loop, told).toBe(true);
+    expect(typeof rows[0]!.key, told).toBe("string");
+    expect(rows[1]!.key, told).toBe(rows[0]!.key);
+    expect(rows[1]!.tick - rows[0]!.tick, told).toBeLessThanOrEqual(2);
+  });
 });
