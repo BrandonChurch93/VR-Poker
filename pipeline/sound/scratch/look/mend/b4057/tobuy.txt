@@ -1,0 +1,62 @@
+Every row still to be bought, with its reckoned credits (the lead's B4152). MEASURED from audio/LEDGER.csv (825 rows): 25299 of 26400 spent, 1101 left under the hard stop. STATED by the lead: the cap on the whole of the 29 is 700 credits (to 25999), so 401 stay.
+A row's credits are RECKONED, not measured: its characters at 0.44 credits a character, rounded up, as the buying road plans a call; "again" is the one take again the lead allows. MEASURED on the ten calls already made of F1.01, F1.02, F1.05 and F1.17: planned 190, charged 182; no call was charged over its plan.
+
+1. FIRST, the mouth stays shut (B4126: "first the rows whose mouth stays shut"); each only after its rule's row is red and the lead's word
+  F1.05 | Sal | a low chuckle to himself; he thinks nobody notices he likes his cards | 41 characters | 19 credits; with one take again 38
+  F1.06 | Sal | a groan at a bad card | 27 characters | 12 credits; with one take again 24
+  F1.08 | Sal | a long tired sigh | 23 characters | 11 credits; with one take again 22
+  F1.15 | Sal | humming a few notes, badly, while he shuffles | 51 characters | 23 credits; with one take again 46
+  F1.16 | Sal | a grunt as he leans across the table | 42 characters | 19 credits; with one take again 38
+  F1.40 | Donnie | humming along with the radio | 34 characters | 15 credits; with one take again 30
+  F1.45 | Donnie | a happy sigh | 18 characters | 8 credits; with one take again 16
+  group: 7 rows, 107 credits one take each, 214 with one take again each; running sum 107 (214)
+
+2. THEN, the mouth opens or shapes (B4126: "each only after the faces' owner has printed what the mouth does under a wordless row")
+  F1.07 | Sal | a loud "bah" | 18 characters | 8 credits; with one take again 16
+  F1.09 | Sal | "ohh", watching someone else lose | 39 characters | 18 credits; with one take again 36
+  F1.11 | Sal | a short smoker's cough | 28 characters | 13 credits; with one take again 26
+  F1.12 | Sal | one slow puff and a long breath out | 41 characters | 19 credits; with one take again 38
+  F1.13 | Sal | three quick puffs; his tell when he bluffs | 23 characters | 11 credits; with one take again 22
+  F1.14 | Sal | a happy "ahh" after a drink | 33 characters | 15 credits; with one take again 30
+  F1.21 | Vince | a slow breath in through the teeth; at somebody's bad beat | 40 characters | 18 credits; with one take again 36
+  F1.36 | Donnie | a long "ohhh", watching a big pot go | 42 characters | 19 credits; with one take again 38
+  F1.37 | Donnie | "ooh", wincing | 20 characters | 9 credits; with one take again 18
+  F1.38 | Donnie | a low whistle, impressed | 30 characters | 14 credits; with one take again 28
+  F1.42 | Donnie | a gasp | 12 characters | 6 credits; with one take again 12
+  F1.43 | Donnie | "pff" | 11 characters | 5 credits; with one take again 10
+  group: 12 rows, 155 credits one take each, 310 with one take again each; running sum 262 (524)
+
+3. NOT PLACED by the lead's words: by my table its mouth is "at the glass, then shut"; it is not among the seven of group 1. The lead's to place
+  F1.30 | Vince | a sip and a quiet swallow | 31 characters | 14 credits; with one take again 28
+  group: 1 rows, 14 credits one take each, 28 with one take again each; running sum 276 (552)
+
+4. LAST, needs the talk's facts (B4126: "The two that need the talk's facts (F1.10, F1.46) come last"); F1.46 is in group 5
+  F1.10 | Sal | clearing his throat before a big statement | 48 characters | 22 credits; with one take again 44
+  group: 1 rows, 22 credits one take each, 44 with one take again each; running sum 298 (596)
+
+5. NOT UNTIL AN ACTION EXISTS (B4126: "Not bought until an action exists: F1.39, F1.41, F1.46")
+  F1.39 | Donnie | whistling a tune, off key | 31 characters | 14 credits; with one take again 28
+  F1.41 | Donnie | a groan with his head on the table | 40 characters | 18 credits; with one take again 36
+  F1.46 | Donnie | a yawn he tries to hide; late | 29 characters | 13 credits; with one take again 26
+  group: 3 rows, 45 credits one take each, 90 with one take again each; running sum 343 (686)
+
+THE VOICE ROWS STILL TO BUY: 24 rows, 343 credits one take each, 686 if every row needs its take again.
+  against the cap of 700 on the 29: 357 under it one take each; 14 under it with every take again.
+  against the 1101 left under the hard stop: 758 left one take each (total 25642); 415 left with every take again (total 25985).
+
+6. THINGS' SOUNDS, not bought from the voice model (B4126: "put them on your list of sounds to make, no call until my word")
+  the price, MEASURED from the ledger's 340 sound calls: 11.0 to 12.0 credits a second charged; the 173 calls of 1 s were planned at 12 at most and charged 11 at most. (sound/sounds.json and the config state 40 a second; no call was charged that.)
+  F1.28 | Vince | the toothpick clicking against his teeth | no row in sound/sounds.json (not this owner's file); the length it needs: UNKNOWN; at 1 s: 12 a take, 24 with one take again; each second more: about 12 a take
+  F1.44 | Donnie | drumming on the table with two fingers | no row in sound/sounds.json (not this owner's file); the length it needs: UNKNOWN; at 1 s: 12 a take, 24 with one take again; each second more: about 12 a take
+  if each were 1 s: 24 for one take each, 48 with one take again each. With the voice rows: 367 one take each (333 under the cap of 700); 734 with every take again, which is 34 OVER the cap of 700 and 367 under the hard stop.
+
+6b. NOT OF THE 29: the one sound of sound/sounds.json with no item in the game's list, MEASURED by a read
+  tape.load | 3 s | held: it has had its two buys (Dec 2, 2026, 10:28:11 AM MT; Dec 2, 2026, 10:31:14 AM MT; charged 33 and 33); a third take is the lead's alone to open, as rocket.launch's was; planned 34 if it were
+
+7. NOT BOUGHT (B4117 (3), (4): F1.17 "nothing new is sent"; F1.01 and F1.02 "not bought; their cues stand in")
+  F1.01 | Sal | a short laugh through the nose | 0 now (16 if the lead's word changed)
+  F1.02 | Sal | a real laugh, three or four beats | 0 now (18 if the lead's word changed)
+  F1.17 | Vince | one breath out through the nose; this is Vince laughing | 0 now (17 if the lead's word changed)
+
+Count: 24 + 2 + 3 = 29 of 29. As voice calls the 29 were reckoned at 435.
+UNKNOWN: how many rows will need their take again; whether a take passes the wordless stop-start check (the ten bought of four rows all missed it); how any row sounds.
