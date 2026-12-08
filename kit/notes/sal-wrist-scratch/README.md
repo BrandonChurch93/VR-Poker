@@ -62,6 +62,15 @@ lead is drawn from a committed tree with nothing changed and nothing untracked i
 - Nights are made with the list read (`await readTheList()`) in `zz.befores`, `zz.cost3` and `zz.ncount` from
   Dec 8, 2026, 6:45 AM MT on; `zz.wonscan` and the earlier `zz.ncount` reads were silent nights, another night
   with other ticks (Reports 141, 145, 146). `zz.cost3` also takes `AT`, `SPOT`, `END`.
+- `zz.cost4.test.ts` with `cost4_hook.py` and `cost4w_hook.py` (the lead's B3371, B3712, Dec 8, 2026): the
+  counts inside one draw in the dearest 1,000 ticks: how often the mix is written, how many poses it makes and
+  how many of them differ; inside the wrist guard, the readings of a hand, the body-tree updates, the swings.
+  The hooks lay counters into man.ts and wrist.ts; revert both after the read.
+- `zz.bones.test.ts` (the lead's B3712 (3), B3728): every object under Sal's root after every draw of a whole
+  night (local place, turn, size, world matrix), a digest a draw, to `/tmp/zz/bones.<LABEL>.<TIER>.<seed>.txt`;
+  two trees are compared with `cmp`. env `SEEDS`, `TIER`, `LABEL`, `VALS=<ticks>` (the whole numbers of those
+  draws). `mend_wrist.py` is the edit that became aebab15f; `row.drawcostnight.ts` the first draft of
+  tests/scene.sal.draw-cost-night.
 - The other `zz.*.test.ts`: one-off reads (the name says what: idle, idlesip, money, hold, knock, pairs, parts,
   reachbegin, starts, still, tick, unseen, vince, donnie, ...).
 - `importers.txt`, `warp.fn.txt`: notes.
