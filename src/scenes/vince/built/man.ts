@@ -17,7 +17,7 @@ import { faceBodyOf, frameOf, poseOf } from "../../sal/puppet/pose";
 import { enteredBeforeOf, enteredOf, HOME_PERFORMANCE, performanceAt, playedFor, type Now } from "./played";
 import { SHOULDERS_BAND_MOST_RAD, shouldersBandAt } from "../../men/drawn";
 import { faceRowWorld, withBodyBreath } from "../../men/facerow";
-import { yawKeptIn } from "../../men/lookhold";
+import { sinceBodyStep, withShouldersHeld, yawKeptIn } from "../../men/lookhold";
 import { makePoser } from "../../men/mix";
 import { lookEased, lookOffAt, lookOffsAt, lookPaced, SIP_EASE_MINUS, SIP_EASE_PLUS, SIP_RELEASE, sipRowOf, type HoldPose, type LookOff, type SipRow } from "../../men/sip";
 
@@ -435,6 +435,19 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
         }
       }
       face = o.face ?? faceOf(tick, offs, held, pace);
+      // HIS BODY READS HIS FACE AT ITS OWN WHOLE STEP (the lead's B2864, Dec 7, 2026: "B1298 (4) eased the mouth,
+      // lids, brows and laugh between the 15 Hz steps; it was not to move the body between its steps. ... the
+      // body's reads of the face (the shoulders' turn and the breath on the chest ...) are taken at the body's
+      // whole step whether the face is stepped or smooth; the face's own shapes stay eased"). With his face drawn
+      // smooth, on a tick between two steps of his body the yaw his shoulders are turned by is his face's as it
+      // stood on his body's last step, read as this drawing reads it (the same pose, bound, pace and taking-off);
+      // what his shoulders do not turn goes to his eyes, inside their own turn (src/scenes/men/lookhold.ts). His
+      // head's turn stays read at the tick (B2877 (3)). His breath is his own, stepped already (3. below).
+      // The row: tests/scene.vince.body-wholestep.
+      if (!o.face && !o.play && !man.stepped) {
+        const gone = sinceBodyStep(tick, s.actionSince, k);
+        if (gone > 0) face = withShouldersHeld(face, faceOf(tick - gone, offs, held, pace).shoulders.yaw, head.numbers, c);
+      }
       if (!o.face) {
         yawBefore = (d) => {
           root.updateMatrixWorld(true);

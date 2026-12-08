@@ -392,11 +392,20 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     // body steps and goes on the others): between two steps of his body the look does not turn his shoulders,
     // they stand where they were drawn on his body's last step, so his hold goes on his body's steps alone
     // (src/scenes/men/lookhold.ts; tests/table.fansteps: no way goes on while his hold steps).
+    // HIS BODY READS HIS FACE AT ITS OWN WHOLE STEP (the lead's B2864, Dec 7, 2026: "B1298 (4) eased the mouth, lids,
+    // brows and laugh between the 15 Hz steps; it was not to move the body between its steps. ... the body's reads
+    // of the face (the shoulders' turn and the breath on the chest ...) are taken at the body's whole step whether
+    // the face is stepped or smooth; the face's own shapes stay eased"). With his face drawn smooth (`stepped`
+    // false, the page), on every tick between two steps of his body the shoulders stand as above, card or no card,
+    // and the breath that lifts his chest is his face's as it stood on his body's last step. His head's turn stays
+    // read at the tick (B2877 (3)). The row: tests/scene.donnie.body-wholestep.
     if (!o.face && !o.play) {
       const gone = sinceBodyStep(tick, s.actionSince, k);
-      if (gone > 0 && cardOnWay(world, "Donnie")) {
-        const yaw = faceOf(tick - gone, off, pace).shoulders.yaw;
+      if (gone > 0 && (!man.stepped || cardOnWay(world, "Donnie"))) {
+        const then = faceOf(tick - gone, off, pace);
+        const yaw = then.shoulders.yaw;
         face = head ? withShouldersHeld(face, yaw, head.numbers, c) : yaw === face.shoulders.yaw ? face : { ...face, shoulders: { yaw } };
+        if (!man.stepped) face = withBodyBreath(face, then);
       }
     }
     order.push("faceAt");
