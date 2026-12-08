@@ -4458,3 +4458,15 @@ Local over a53da6b5, not pushed: 16 first-parent commits (git log --first-parent
 NOT LAID, named this hour (STATED by their builders): the page's 817b8971 (two files; B446's line on a merge with a53da6b5: tsc 0, 85.27 / 94.36 / 70.81 s; a second commit over it is coming and the two are laid together); the holds' new tip (to be named).
 
 The third reader (2:36 PM, STATED): browser whole on efd8ddfc, 10 of 62 files ended, 8 failed rows, all on the list; tests/scene.sal.b2611 4 of 4; tests/page.b3635-reload rough passed at 4.63 s this time, film 64.45 s against 5.
+
+## 2:56 PM MT, Dec 8 (clock read 2:55:47 PM before this was written)
+
+PUSHED 2:50 PM (MEASURED, read back by git ls-remote): agent/whole-game-upper = 01cede1ac5ce7d2877d7fc5b482f8de1a0744fc8 (tree f44e693f3c08b6c1f3ac012ec32cb3058948890d), a WORK TIP: the shop's 6071c187, seven files. Marks 45 -> 43 by the shop's own file (two it.fails out of tests/shop.by-hands.test.ts). Reads on it: tsc 0; tests/shop. unit 73 files, 950 rows: 943 passed, 7 expected, 0 failed, 352.64 s (tests/shop.economy-stress in it 12 of 12, 94.58 s); tests/hands.buycard 1 of 1; tests/shop.takeoff-table (nights) 18 of 18; tests/table.dealjoin alone 5 of 5, 82.95 s; tests/hands.playthrough alone 6 of 6, 71.75 s.
+
+The join's record commit over 7ed935f9 (MEASURED): 37736f91531f9141b48fe45d9255e9f3f92be1f3, the local top. Tool alone 2:41:16 to 2:44:38 PM, exit 0; one row moved (src/scenes/sal/built/man.ts sha256 82b6826a -> 13cd90ad), no number; the 15 named files 0 differ on it. Local over 01cede1a, not pushed: 16 first-parent commits (git log --first-parent --format=%h 01cede1a..wg-n5 | wc -l).
+
+Being read: the faces' lay 8ddecc25 (791aad6e). So far (MEASURED): tsc 0; tests/faces. unit 57 files, 237 rows: 230 passed, 6 expected, 1 failed = tests/faces.laugh-squeeze, Sal F1.03, "Sal lower lip must stay up at the cigar" 0.4 against <= 0.2 (red by name, B4047); tests/head. 13 files, 27 rows: 24 passed, 1 expected, 2 failed, both by name (head.sal-b2814-l75-lid-split film R archPx -1.669 against >= -1; head.sal-b2960c film dark albedo verts 12 against 0). The eight browser files of B3841 (4) are being read.
+
+The lead's B4104 (2:52 PM): (1521) taken; go on: the faces' 8ddecc25 pushed with line 433 red by name; then as named: the page's 817b8971, the shop's commit holding 1d7c6b801 with the tier-switch row's pick (1d7c6b801 is not laid alone), the light's jacket step. Next mail by 3:20 PM.
+
+The back reader (2:54 PM, STATED by him as MEASURED): unit whole on 184bca6e ended, 678 files: 662 passed, 13 with a failed row, 3 skipped whole; rows 6,000: 5,892 passed, 22 failed (16 by name, 6 the marked body-wholestep rows), 54 expected, 32 skipped; 4,967 s; no row off the list. He reads origin main at bc5c3eda25a837a59c727d9331e9b671a19778cb (was b6e9ca31); what moved it is UNKNOWN to him and to me (not my push).
