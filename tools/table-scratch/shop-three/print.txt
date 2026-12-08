@@ -29,3 +29,17 @@ PROBE P4 drop: held 97 of 180 at the take; led 60 ticks toward over the glass an
 PROBE P4 toss: held 97 of 180 at the take; tossed toward the glass's place; the table's rows for it: landed on felt; the shop heard: nothing; the peanut ends where "table" at (0.242, 0.746, -0.294); glass.Sal at (0.219, 0.782, -0.380) counts undefined
 PROBE P5 his row's place (the wrist 70 mm under and 60 mm before the eyes): the peanut's nearest to the mouth 165 mm (eaten within 100 mm), blocked 0 ticks; the peanut where "hand" data.eaten undefined; made["peanut.eaten"] undefined; happenings named peanut.eat 0; the shop's events none of a peanut || the wrist led so the peanut comes to the mouth: the peanut's nearest to the mouth 121 mm (eaten within 100 mm), blocked 0 ticks; the peanut where "away" data.eaten 685; made["peanut.eaten"] 1; happenings named peanut.eat 0; the shop's events none of a peanut
       Tests  2 passed | 91 skipped (93)
+
+== P3 read again with `holds` left out on the ticks the probe steers (B3883 (1), B3918 (3)), Dec 8, 2026, 11:43 to 11:44 AM MT
+Read on a scratch merge (never pushed) c10a56c9 = the seat's local tip 8d21e79f with the line's c833bf2b; tsc 0 there. Not alone-timed; no ms. Headset: UNKNOWN.
+ZZITEM names what is bought; ZZKEEP=1 leaves `holds` as the scripted source names it (the old way). Each item printed the same both ways.
+beer, holds left out:
+PROBE P3 the beer_bottle bought.1: held 82 of 150 at the take, at (0.220, 1.125, 0.130) when led; the rail's top 0.752 m at radius 0.558; held 122 of 122 while brought down; the table's rows for it: struck on rail; the shop heard: nothing; looseQuartersMade 0; it ends at (0.220, 1.125, 0.130) where "hand" heldBy left
+beer, ZZKEEP=1: the same line.
+whiskey_bottle, holds left out:
+PROBE P3 the whiskey_bottle bought.1: held 81 of 150 at the take, at (0.220, 1.200, 0.130) when led; the rail's top 0.752 m at radius 0.558; held 122 of 122 while brought down; the table's rows for it: struck on rail; the shop heard: nothing; looseQuartersMade 0; it ends at (0.220, 1.200, 0.130) where "hand" heldBy left
+whiskey_bottle, ZZKEEP=1: the same line.
+quarters, holds left out:
+PROBE P3 the quarters bought.1: held 104 of 150 at the take, at (0.250, 0.764, 0.120) when led; the rail's top 0.752 m at radius 0.558; held 122 of 122 while brought down; the table's rows for it: struck on rail; the shop heard: nothing; looseQuartersMade 0; it ends at (0.250, 0.764, 0.120) where "hand" heldBy left
+quarters, ZZKEEP=1: the same line.
+(ZZITEM=whiskey is no item of the shop: the probe then fails with "Cannot read properties of undefined (reading 'p')"; the item's name is whiskey_bottle.)

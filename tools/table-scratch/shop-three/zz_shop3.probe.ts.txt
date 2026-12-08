@@ -62,6 +62,8 @@ const nightByHands = (press: string | null) => {
         const k = n - lead.from;
         const u = k < lead.ticks ? (k + 1) / lead.ticks : k < lead.ticks + lead.hold ? 1 : 1 - (k - lead.ticks - lead.hold + 1) / lead.ticks;
         const hand = inputs.hands[lead.side];
+        // B3883 (1), B3918 (3): on the ticks this file steers, `holds` is left out, so the hands' unit decides by the fingers.
+        if (!process.env.ZZKEEP) delete hand.holds;
         const p = hand.wrist.p;
         let q = hand.wrist.q;
         if (lead.work && k >= lead.ticks && k < lead.ticks + lead.hold) {
@@ -1421,7 +1423,7 @@ describe("zz probe: the table's side of the shop's three rows", () => {
     console.log(`PROBE P2 mouth: the right hand held the peanut ${taken.held} of 180 ticks at the take and ${got.held} of 240 while led to the mouth; world.things.made["peanut.eaten"] ${String(w.things.made["peanut.eaten"])}; the peanut where "${p.where}" data.eaten ${String(p.data.eaten)}; world.game.happenings named peanut.eat ${sent}; the shop heard: ${got.heard.join(", ") || "nothing"}; the table's rows for it: ${got.tableRows.join(", ") || "none"}`);
   });
   it("P3 the roll of quarters bought, taken by the left hand and brought down on the rail", () => {
-    const n = nightByHands("shop.buy:quarters");
+    const n = nightByHands(`shop.buy:${process.env.ZZITEM ?? "quarters"}`);
     const { night, world, hands } = n;
     const before = new Set(world.things.list.map((t) => t.id));
     let id: string | null = null;
