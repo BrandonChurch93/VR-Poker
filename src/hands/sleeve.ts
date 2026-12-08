@@ -8,7 +8,7 @@
 import { config, type ShowcaseConfig } from "../core/config";
 import type { HandSide, Pose, Quat, Vec3 } from "../core/world";
 import { cross, dot, len, norm, qAxis, qConj, rot, sub } from "./math";
-import { BOUND, REACH, boundLean, shoulderPull } from "./reach";
+import { BOUND, ELBOW_FLOOR_TRIAL, REACH, boundLean, shoulderPull } from "./reach";
 
 export const SLEEVE = {
   /** From the wrist to the sleeve's end cap, metres (pipeline/blender/hands/build_hands.py, SLEEVE_FAR_END_M). */
@@ -146,6 +146,9 @@ export const shoulderFor = (side: HandSide, wrist: ArmPose, c: ShowcaseConfig = 
   return [at[0] + by[0], at[1] + by[1], at[2] + by[2]];
 };
 
+/** The elbow's floor under the eyes, metres: SLEEVE.elbowBelowEyesM, but for a trial's flag that is off unless asked (./reach.ts, ELBOW_FLOOR_TRIAL). */
+const elbowFloorM = (): number => (ELBOW_FLOOR_TRIAL.off ? -9 : SLEEVE.elbowBelowEyesM);
+
 export const SLEEVE_STRAIGHT: Pose = { p: [0, 0, 0], q: [0, 0, 0, 1] };
 
 /** How far a forearm's line, in the hand's own frame, stands out of the plane the wrist bends palm-ward and back in: the wrist's sideways bend, radians, signed. */
@@ -185,7 +188,7 @@ export const elbowFor = (side: HandSide, wrist: ArmPose, c: ShowcaseConfig = con
   const S = shoulderFor(side, wrist, c);
   const U = SLEEVE.upperArmM;
   const F = SLEEVE.forearmM;
-  const top = c.seat.eyeHeightM + lean[1] - SLEEVE.elbowBelowEyesM;
+  const top = c.seat.eyeHeightM + lean[1] - elbowFloorM();
   /** Down and to its own side, the forearm kept its length. */
   const held = (e: Vec3): Vec3 => {
     const v = sub(e, wrist.p);
@@ -427,7 +430,7 @@ const drawnLine = (side: HandSide, wrist: ArmPose, before: readonly ArmPose[] | 
   // the mean line stands at this tick's wrist, which may have risen since: the place a forearm up it is kept as far
   // below the eyes as the solved elbow is (SLEEVE.elbowBelowEyesM), by tipping the line down on its own heading
   const line = norm(mean);
-  const most = (c.seat.eyeHeightM + leanOf(wrist)[1] - SLEEVE.elbowBelowEyesM - wrist.p[1]) / SLEEVE.forearmM;
+  const most = (c.seat.eyeHeightM + leanOf(wrist)[1] - elbowFloorM() - wrist.p[1]) / SLEEVE.forearmM;
   const flat = Math.hypot(line[0], line[2]);
   const along = Math.sqrt(Math.max(0, 1 - most * most)) / Math.max(flat, 1e-9);
   // (and clear of the men's heads this tick's wrist carries: the mean of lines that each go round a head can pass through it)
