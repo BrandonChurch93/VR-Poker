@@ -18,6 +18,9 @@ const SEED = Number(process.env.SEED ?? 2);
 const TIERS = (process.env.TIERS ?? "film,rough").split(",") as ("film" | "rough")[];
 const PARTS = process.env.PARTS === "1";
 const WIN = 1000;
+const SPOT = (process.env.SPOT ?? "").split(",").filter((x) => x !== "").map((x) => x.split("-").map(Number)).map(([a, b]) => [a!, b ?? a!] as const);
+const END = Number(process.env.END ?? 1e9);
+const AT = (process.env.AT ?? "").split(",").filter((x) => x !== "").map(Number);
 const COUNTS = [1, 3, 6, 12];
 type T = { b: Record<string, number>; r: Record<string, number>; c: Record<string, number>; last: number; ticks: number; ms: number };
 const g = globalThis as any;
@@ -50,7 +53,7 @@ if (PARTS) {
 describe(`cost3 seed ${SEED}`, () => {
   for (const tier of TIERS) {
     it(`${tier}`, async () => {
-      readTheList();
+      const listRead = await readTheList(); console.log(String((listRead as any).said ?? "").slice(0, 120));
       const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
       const root = new THREE.Group();
       const stage = { root, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30), tier, standIn: (id: string, o: THREE.Object3D) => markStandIn(id, o) } as Stage;
@@ -61,8 +64,11 @@ describe(`cost3 seed ${SEED}`, () => {
       const ms: number[] = [], won: number[] = [], near: number[] = [];
       const firstAt = new Map<number, number>(); // count -> index of the first tick with at least that many
       const wins = new Map<string, T>();
+      const acts = new Map<string, { n: number; s: number }>(), actsAt = new Map<string, { n: number; s: number }>();
+      const top: { d: number; i: number; w: number; key: string }[] = [];
+      let spikes = 0, spikeMs = 0;
       const winOf = (name: string): T => { let t = wins.get(name); if (!t) { t = { b: {}, r: {}, c: {}, last: 0, ticks: 0, ms: 0 }; wins.set(name, t); } return t; };
-      while (!world.game.over) {
+      while (!world.game.over && ms.length < END) {
         n.engine.step(1);
         let w = 0;
         for (const t of world.things.list as any[]) if (t.where === "table" && t.kind === "stack" && !(typeof t.id === "string" && t.id.startsWith("stack.Sal.")) && t.p[0] >= B.x0 && t.p[0] <= B.x1 && t.p[2] >= B.z0 && t.p[2] <= B.z1) w++;
@@ -73,6 +79,8 @@ describe(`cost3 seed ${SEED}`, () => {
           // The windows: the WIN ticks from the first tick with at least c standing; "0" = every tick before the first won stack.
           if (!firstAt.has(1)) cur = winOf("0 standing (all ticks before the first)");
           for (const c of COUNTS) { const f = firstAt.get(c); if (f !== undefined && i - f < WIN) cur = winOf(`from the first tick with ${c}`); }
+          for (const at of AT) if (i >= at && i < at + WIN) cur = winOf(`the window from ${at}`);
+          for (const [a, b] of SPOT) if (i >= a && i <= b) cur = winOf(`the ticks ${a} to ${b}`);
         }
         g.__zzT = cur;
         const f: FrameInfo = { tick: world.tick, shutter: 0, next: null, frame: 0, seed: SEED, tier, diagnostic: "none", captions: false };
@@ -82,6 +90,13 @@ describe(`cost3 seed ${SEED}`, () => {
         const d = performance.now() - t0;
         if (cur) { g.__zzMark("9 tail"); cur.ticks++; cur.ms += d; }
         ms.push(d); won.push(w);
+        {
+          const sm = (world.men as any).Sal;
+          const key = `${sm.action}${sm.cut ? " (cut in)" : ""}`;
+          const e = acts.get(key) ?? { n: 0, s: 0 }; e.n++; e.s += d; acts.set(key, e);
+          for (const at of AT) if (i >= at && i < at + WIN) { const ka = `${at}|${key}`; const e2 = actsAt.get(ka) ?? { n: 0, s: 0 }; e2.n++; e2.s += d; actsAt.set(ka, e2); }
+          if (d > 4) { spikes++; spikeMs += d; if (top.length < 6 || d > top[top.length - 1]!.d) { top.push({ d, i, w, key }); top.sort((x, y) => y.d - x.d); if (top.length > 6) top.pop(); } }
+        }
       }
       g.__zzT = null;
       sal.dispose?.();
@@ -109,6 +124,9 @@ describe(`cost3 seed ${SEED}`, () => {
       let lo = 99, hi = 0; for (let i = worst.at; i < worst.at + WIN; i++) { lo = Math.min(lo, won[i]!); hi = Math.max(hi, won[i]!); }
       console.log(`COST3 ${tier} seed ${SEED}${PARTS ? " (marks on)" : ""}: ${N} ticks drawn, mean ${mean(0, N).toFixed(3)} ms a tick | before the first won stack (${f1} ticks): ${mean(0, f1).toFixed(3)}; after: ${mean(f1, N).toFixed(3)} | the ${WIN} ticks from the first tick with at least c standing: ${fromRows.join("; ")} | every ${WIN} ticks in a row (${wins_} windows): worst ${worst.m.toFixed(3)} from tick ${worst.at + 1} (${lo} to ${hi} standing); worst with none standing ${worst0.m.toFixed(3)} from tick ${worst0.at + 1}; windows over ${over}: ${overN}`);
       console.log(`COST3 ${tier} seed ${SEED} by count standing, ms a tick (ticks): ${byRows.join(" | ")}`);
+      console.log(`COST3A ${tier} seed ${SEED} by what Sal does, ms a tick (ticks), by the time it takes in all: ${[...acts.entries()].sort((x, y) => y[1].s - x[1].s).slice(0, 14).map(([k2, e]) => `${k2} ${(e.s / e.n).toFixed(3)} (${e.n})`).join(" | ")}`);
+      for (const at of AT) console.log(`COST3A ${tier} seed ${SEED} the window from ${at}: ${[...actsAt.entries()].filter(([k2]) => k2.startsWith(`${at}|`)).sort((x, y) => y[1].s - x[1].s).map(([k2, e]) => `${k2.split("|")[1]} ${(e.s / e.n).toFixed(3)} (${e.n})`).join(" | ")}`);
+      console.log(`COST3A ${tier} seed ${SEED} ticks over 4 ms: ${spikes}, ${spikeMs.toFixed(0)} ms in all of ${(mean(0, N) * N).toFixed(0)}; the largest: ${top.map((x) => `${x.d.toFixed(1)} ms at ${x.i} (${x.w} standing, ${x.key})`).join("; ")}`);
       for (const [name, t] of wins) {
         const per = (x: number): string => (x / t.ticks).toFixed(3);
         const secs = Object.keys(t.b).sort().map((k) => `${k} ${per(t.b[k]!)}`).join("; ");

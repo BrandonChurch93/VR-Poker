@@ -56,6 +56,12 @@ lead is drawn from a committed tree with nothing changed and nothing untracked i
 - Trials not taken: `man.spread*.patch` (B2804, the spread), `man.trial.patch`, `mend.b2798.patch`,
   `system.holdback.patch`, `parts.hook.diff`.
 - `gen.py`, `row.work.ts`, `old.row.ts`: the making of tests/scene.sal.body-wholestep's rows.
+- `zz.befores.test.ts` with `befores_hook.py` (the lead's B3649, Dec 8, 2026): two nights of one seed side by
+  side, the cap of 16 on `befores` as it is and lifted, a rough Donnie drawn from each; what the cap lets go and
+  what his draw costs by the list's length. env `SEED`, `LIFT`, `KEEP`, `SILENT=1`.
+- Nights are made with the list read (`await readTheList()`) in `zz.befores`, `zz.cost3` and `zz.ncount` from
+  Dec 8, 2026, 6:45 AM MT on; `zz.wonscan` and the earlier `zz.ncount` reads were silent nights, another night
+  with other ticks (Reports 141, 145, 146). `zz.cost3` also takes `AT`, `SPOT`, `END`.
 - The other `zz.*.test.ts`: one-off reads (the name says what: idle, idlesip, money, hold, knock, pairs, parts,
   reachbegin, starts, still, tick, unseen, vince, donnie, ...).
 - `importers.txt`, `warp.fn.txt`: notes.

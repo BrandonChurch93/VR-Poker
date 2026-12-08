@@ -7,11 +7,13 @@ import { startNight } from "../src/capture/worldtake";
 import { config, clockNumbers } from "../src/core/config";
 import { seatSal } from "../src/scenes/sal/built/man";
 import { joinFromDisk } from "../src/scenes/sal/built/testing";
+import { readTheList } from "../src/sound/testing/listread";
 describe("ncount", () => {
   for (const seed of (process.env.SEEDS ?? "2,1987,3").split(",").map(Number)) {
     it(`seed ${seed}`, async () => {
       const man = await joinFromDisk("rough");
       seatSal(man, config);
+      if (process.env.SILENT !== "1") { const read = await readTheList(); console.log(read.said.slice(0, 90)); }
       const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
       const k = clockNumbers(config).tickHz / config.clock.puppetStepHz;
       const world = night.engine.world;
