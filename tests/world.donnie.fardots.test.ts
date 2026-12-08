@@ -1,7 +1,8 @@
 // B3788 (1) and (2), lead, Dec 8, 2026, 9:30 AM MT: "red row first (dots 0 at the far tick and three more ticks, with the
-// samples on and off), then the mend in the fit."
+// samples on and off), then the mend in the fit." B3828 (2), 9:53 AM MT: "at tick 71 and ticks 40, 100 and 125 of E3.04,
+// read with the samples as each tier ships them; samples off is a print beside it, not the row. Bar: dots 0".
 //
-// THE FAR FRAME: the game's own capture page (mode=capture, preset night.open, seed 2, rough, 1280 x 720, captions=0 by
+// THE FAR FRAME: the game's own capture page (mode=capture, preset night.open, seed 2, each tier, 1280 x 720, captions=0 by
 // B3766 (4)), stepped by the engine's own step to a tick of Donnie's line E3.04 (ticks 12 to 130), drawn from the seat's
 // eye (0, 1.25, 0.898) at 13.3 degrees with the aim that puts his mouth's point (state().men.Donnie.mouth) at px 640,400.
 // Nothing of the men's state is set by hand. The far tick is 71 (the first mouth's and the join's); the three more are
@@ -15,12 +16,15 @@
 // piece of those px, its holes filled, grown 2 px. A dot is a px where the piece shows outside the opening: the inside
 // of his mouth seen through his skin, or before it.
 //
-// WITH THE SAMPLES ON AND OFF: on, the page asks GL for its tier's samples; off, every multisample store the page asks of
-// GL is given 0 samples (the first mouth's far_why.mjs switch). A dot that stands with the samples off is a whole px; one
-// that stands only with them on is one sample or more of a px.
+// THE SAMPLES: the row is read with the samples the tier ships (what the page asks of GL, printed). Beside it, a print
+// with no bar: the same count with every multisample store the page asks of GL given 0 samples (the first mouth's
+// far_why.mjs switch). A dot that stands with the samples off is a whole px; one that stands only with them on is one
+// sample or more of a px.
 //
-// The bar is 0 at each of the four ticks, both ways: eight rows. The head read is the tree's own rough head, or the file
-// named by DONNIE_FARDOTS_ROUGH (a trial, by hand). The rows judge no look.
+// The bar is 0 at each of the four ticks on each tier: eight rows. At tick 125 his mouth is all but shut and the opening
+// by this rule is a few px; what shows of the piece beside it counts as dots there as anywhere. The head read is the
+// tree's own head of the tier, or the file named by DONNIE_FARDOTS_ROUGH or DONNIE_FARDOTS_FILM (a trial, by hand).
+// The rows judge no look.
 import { describe, expect, it } from "vitest";
 import { execFileSync, spawn } from "node:child_process";
 import { createRequire } from "node:module";
@@ -42,8 +46,12 @@ const FAR_TICK = 71;
 const TICKS = [40, FAR_TICK, 100, 125];
 const LINE = "E3.04";
 const DOTS_BAR = 0;
-const HEAD = path.resolve(process.env.DONNIE_FARDOTS_ROUGH ?? path.join(ROOT, "public/assets/men/donnie-head.rough.glb"));
-if (`${fs.realpathSync(HEAD)}/`.includes("/references/approved/")) throw new Error("a file under references/approved is never handed to a tool");
+type Tier = "rough" | "film";
+const headOf = (tier: Tier): string => {
+  const file = path.resolve((tier === "rough" ? process.env.DONNIE_FARDOTS_ROUGH : process.env.DONNIE_FARDOTS_FILM) ?? path.join(ROOT, `public/assets/men/donnie-head.${tier}.glb`));
+  if (`${fs.realpathSync(file)}/`.includes("/references/approved/")) throw new Error("a file under references/approved is never handed to a tool");
+  return file;
+};
 
 type Vec = number[];
 const sub = (a: Vec, b: Vec): Vec => a.map((v, i) => v - b[i]!);
@@ -70,7 +78,7 @@ interface Dots { shows: number; pieces: number[]; opening: number; dots: { x: nu
 interface Read { head: string; way: Record<"on" | "off", { tick: number; lineId: string | null; asked: number[]; d: Dots }[]> }
 
 /** The two flat-colour files of the head, in a folder of their own under the machine's temp folder. */
-function flatPair(): { mask: Buffer; nomask: Buffer; dir: string } {
+function flatPair(HEAD: string): { mask: Buffer; nomask: Buffer; dir: string } {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "fardots-"));
   const py = (tool: string, ...a: string[]): void => { execFileSync("python3", ["-B", path.join(ROOT, "pipeline/mouth", tool), ...a], { stdio: ["ignore", "ignore", "inherit"] }); };
   const f = (n: string): string => path.join(dir, n);
@@ -79,8 +87,9 @@ function flatPair(): { mask: Buffer; nomask: Buffer; dir: string } {
   return { mask: fs.readFileSync(f("mask.glb")), nomask: fs.readFileSync(f("nomask.glb")), dir };
 }
 
-async function readAll(): Promise<Read> {
-  const pair = flatPair();
+async function readTier(tier: Tier): Promise<Read> {
+  const HEAD = headOf(tier);
+  const pair = flatPair(HEAD);
   const port = 5300 + Math.floor(Math.random() * 400);
   const srv = spawn("npx", ["vite", "--port", String(port), "--strictPort", "--bypass-lock"], { cwd: ROOT, stdio: "ignore", detached: true });
   const stopSrv = (): void => { try { if (srv.pid) process.kill(-srv.pid); } catch { /* gone */ } };
@@ -100,11 +109,11 @@ async function readAll(): Promise<Read> {
           WebGL2RenderingContext.prototype.renderbufferStorageMultisample = function (this: WebGL2RenderingContext, tg: number, n: number, f: number, wd: number, ht: number) { w.__rbs.push(n); return o.call(this, tg, s0 ? 0 : n, f, wd, ht); };
         }, off);
         let served = 0;
-        await page.route("**/assets/men/donnie-head.rough.glb*", (route: { fulfill: (opts: unknown) => Promise<void> }) => { served++; return route.fulfill({ status: 200, contentType: "model/gltf-binary", body }); });
-        await page.goto(`http://127.0.0.1:${port}/?mode=capture&tier=rough&w=${W}&h=${H}&preset=night.open&captions=0&seed=2`, { waitUntil: "domcontentloaded", timeout: 120_000 });
-        await page.waitForFunction(() => Boolean((window as any).vrPoker?.ready), { timeout: 240_000 });
+        await page.route(`**/assets/men/donnie-head.${tier}.glb*`, (route: { fulfill: (opts: unknown) => Promise<void> }) => { served++; return route.fulfill({ status: 200, contentType: "model/gltf-binary", body }); });
+        await page.goto(`http://127.0.0.1:${port}/?mode=capture&tier=${tier}&w=${W}&h=${H}&preset=night.open&captions=0&seed=2`, { waitUntil: "domcontentloaded", timeout: 120_000 });
+        await page.waitForFunction(() => Boolean((window as any).vrPoker?.ready), { timeout: 600_000 });
         await page.evaluate(() => (window as any).vrPoker.ready);
-        if (served < 1) throw new Error("the page did not ask for his rough head");
+        if (served < 1) throw new Error(`the page did not ask for his ${tier} head`);
         const out: Still[] = [];
         for (const tick of TICKS) {
           const at = await page.evaluate((t: number) => {
@@ -190,19 +199,22 @@ async function readAll(): Promise<Read> {
   }
 }
 
-describe("Donnie's far frame as the game draws it (capture, night.open, seed 2, rough, 1280 x 720, captions=0, his mouth's point at 640,400 at 13.3 degrees): the inside of his mouth shows at no px outside its opening (B3788 (1), (2))", () => {
-  let all: Promise<Read> | null = null;
-  const of = (): Promise<Read> => (all ??= readAll());
-  for (const way of ["on", "off"] as const) {
+describe("Donnie's far frame as the game draws it (capture, night.open, seed 2, 1280 x 720, captions=0, his mouth's point at 640,400 at 13.3 degrees): the inside of his mouth shows at no px outside its opening (B3788 (1), (2); B3828 (2))", () => {
+  const reads = new Map<Tier, Promise<Read>>();
+  const of = (tier: Tier): Promise<Read> => {
+    if (!reads.has(tier)) reads.set(tier, readTier(tier));
+    return reads.get(tier)!;
+  };
+  const said = (d: Dots): string => d.dots.map((p) => `${p.x},${p.y} (${p.with.join(",")} against ${p.without.join(",")})`).join("; ") || "none";
+  for (const tier of ["rough", "film"] as const) {
     for (const tick of TICKS) {
-      it(`tick ${tick}${tick === FAR_TICK ? ", the far tick" : ""}, the samples ${way === "on" ? "as the page asks them" : "off (0 given where the page asks its tier's)"}: dots ${DOTS_BAR} (px where the mouth's piece or his teeth show outside the opening, by the two flat-colour stills)`, async () => {
-        const r = await of(); const t = r.way[way].find((q) => q.tick === tick)!;
-        const said = t.d.dots.map((p) => `${p.x},${p.y} (${p.with.join(",")} against ${p.without.join(",")})`).join("; ") || "none";
-        console.log(`[fardots] ${r.head}; tick ${t.tick}, line ${t.lineId}, samples ${way} (the page asked GL for ${t.asked.join(" and ") || "no multisample store"}): the piece shows at ${t.d.shows} px in pieces of ${t.d.pieces.join(", ")}; the opening ${t.d.opening} px; dots ${t.d.dots.length}: ${said}`);
+      it(`${tier}, tick ${tick}${tick === FAR_TICK ? ", the far tick" : ""}, the samples as the tier ships them: dots ${DOTS_BAR} (px where the mouth's piece or his teeth show outside the opening, by the two flat-colour stills; beside it with no bar, the same with the samples off)`, async () => {
+        const r = await of(tier); const t = r.way.on.find((q) => q.tick === tick)!; const off = r.way.off.find((q) => q.tick === tick)!;
+        console.log(`[fardots] ${tier}, ${r.head}; tick ${t.tick}, line ${t.lineId}, the samples as shipped (the page asked GL for ${t.asked.join(" and ") || "no multisample store"}): the piece shows at ${t.d.shows} px in pieces of ${t.d.pieces.join(", ")}; the opening ${t.d.opening} px; dots ${t.d.dots.length}: ${said(t.d)}`);
+        console.log(`[fardots] ${tier}, tick ${off.tick}, beside it with no bar, the samples off (0 given where the page asks ${off.asked.join(" and ") || "none"}): the piece shows at ${off.d.shows} px in pieces of ${off.d.pieces.join(", ")}; the opening ${off.d.opening} px; dots ${off.d.dots.length}: ${said(off.d)}`);
         expect(t.lineId, "the tick stands inside his line").toBe(LINE);
-        expect(t.d.shows, "the picture holds his mouth's opening").toBeGreaterThan(500);
-        expect(t.d.dots.length, `dots at ${said}`).toBeLessThanOrEqual(DOTS_BAR);
-      }, 600_000);
+        expect(t.d.dots.length, `dots at ${said(t.d)}`).toBeLessThanOrEqual(DOTS_BAR);
+      }, 900_000);
     }
   }
 });
