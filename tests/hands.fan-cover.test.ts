@@ -4,11 +4,13 @@
 //
 // The measure here, the same on a picture and on the model: THE OUTLINE is the convex hull of the cards that show;
 // THE COVER is the share of that outline the hand fills. MEASURED on the pictures by this measure (the cards'
-// pixels, their hull, the skin inside it): H3's copy 0.079, H5's copy 0.104; the build's stills from the eyes (seed
-// 1987, tick 4700): the hold of 7f9c3ea0 0.160 (rough); the plate's trial rows of d7728b79 0.147 (rough), 0.152
-// (film). The reader's 0.044 and this measure's 0.079 are of the same picture by two counts; the build reads 0.155
-// to 0.166 by his and 0.147 to 0.160 by this. The bar is H3's copy by this measure, 0.079: the nearer of the two
-// copies to nothing hidden. H5's 0.104 is printed beside it.
+// pixels, their hull, the skin inside it): H5's copy 0.104, H3's copy 0.079; the build's stills from the eyes (seed
+// 1987, tick 4700): the hold of 7f9c3ea0 0.160 (rough), 0.164 (film); the plate's trial rows of d7728b79 0.147
+// (rough), 0.152 (film). The readers' 0.044 and 0.12 and this measure's 0.079 are of H3's copy by three counts; the
+// build reads 0.15 to 0.18 by theirs and 0.147 to 0.172 by this.
+//
+// THE BAR is H5's copy by this measure, 0.104 (the lead's B3523 (1)): H5 is the copy of this view, from the eyes
+// with the fan up. It stood at 0.079, H3's copy, in the commit that wrote the row; H3's is printed beside it.
 //
 // No browser and no picture. The game's own step takes the fan and holds it up to look (as
 // tests/hands.fan-spots.test.ts does); the hand's file of each tier is posed with what the step left in the world; the
@@ -118,11 +120,11 @@ const coverOf = (clay: Clay, held: ReturnType<typeof heldUpToLook>) => {
   return { share: hand / inHull, inHull, hand, white };
 };
 
-/** H3's copy by the same measure on the picture (H5's: 0.104). */
-const COVER_MOST = 0.079;
+/** H5's copy by the same measure on the picture (B3523 (1)); H3's: 0.079. */
+const COVER_MOST = 0.104;
 
 describe("the fan held up to look, in the game's own step: the hand's cover of the fan (B3494 (4))", () => {
-  it(`five cards, the left hand, from the seat's eyes: the hand fills no more than ${COVER_MOST} of the outline round the cards that show (H3's copy by the same measure; H5's 0.104), both tiers`, () => {
+  it(`five cards, the left hand, from the seat's eyes: the hand fills no more than ${COVER_MOST} of the outline round the cards that show (H5's copy by the same measure; H3's 0.079), both tiers`, () => {
     const held = heldUpToLook();
     expect(held.count).toBe(5);
     const said: string[] = [];
