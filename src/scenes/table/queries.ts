@@ -10,7 +10,7 @@ import { valueAt } from "../../core/random";
 import { REST_CLEAR_M, ROWS, SEATS, TABLE, placeOf, rowPlace, type Flat } from "./layout";
 import { footprintOf, gapBetween, shapeAt } from "./landing";
 import { kindOf, qAxis, qLying, qMul, qTurn, qUnit, yawOf, type Kind } from "./kinds";
-import { SIM, type HeadsSaid, clampInRoom, clampVelocity, groundAt, halfOf, HELD_AT_AXIS, HELD_ROUND, heldRound, inItsSeat, isFlat, isFree, keepOut, letFly, radiusOf, sanitizeEventSpeed, sanitizeSpin, thingById, tipOver, wake } from "./things";
+import { BOWL_SEAT, SIM, type HeadsSaid, clampInRoom, clampVelocity, groundAt, halfOf, HELD_AT_AXIS, HELD_ROUND, heldRound, inItsSeat, nearItsSeat, isFlat, isFree, keepOut, letFly, radiusOf, sanitizeEventSpeed, sanitizeSpin, thingById, tipOver, wake } from "./things";
 import { FAN, cardsOf, dropHomeWay, fanCardPose, holdPointOf, homeWayTicks, isCard, pathEnd, pinchOut, poseFan, spotOf, startHomeWay, startPath } from "./cards";
 import { dollarsWorth, isMoney, isPastLineOf, moneyOf, moneySpotOf, potPlace, stacksWorth } from "./money";
 import { moneySpots } from "./layout";
@@ -650,6 +650,28 @@ export const throwOf = (was: readonly Vec3[] | undefined, now: Vec3): { v: Vec3;
   const v: Vec3 = [0, 0, 0];
   for (const r of record) for (let a = 0; a < 3; a++) v[a] += r[a] / HAND.throwTicks;
   return { v, record };
+};
+
+/**
+ * The bowl of peanuts put into its seat, not thrown (things.ts, BOWL_SEAT, PUT, NOT THROWN): the speed it is
+ * let go with. `v` is the let-go's speed (throwOf's mean), `record` the hand's record with this tick's motion
+ * last. For any other thing, for the bowl farther than `takesM` from its seat, and for a hand whose ticks
+ * before this one moved faster than `slideSpeed` in the mean, it is `v`.
+ */
+export const putAtSeat = (things: ThingsSlice, id: string, v: Vec3, record: readonly Vec3[]): Vec3 => {
+  const last = record[record.length - 1];
+  const t = thingById(things, id);
+  if (!last || !t || !nearItsSeat(t)) return v;
+  let x = 0;
+  let y = 0;
+  let z = 0;
+  for (let i = 0; i < record.length - 1; i++) {
+    x += record[i]![0] / HAND.throwTicks;
+    y += record[i]![1] / HAND.throwTicks;
+    z += record[i]![2] / HAND.throwTicks;
+  }
+  if (hyp2(x, z) > BOWL_SEAT.slideSpeed) return v;
+  return [x, y, z];
 };
 
 // ---- a knock ----

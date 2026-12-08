@@ -347,11 +347,15 @@ describe("the bowl's seat on the side table (B3818, 2)", () => {
 // lifts it 0.2 m up and 0.2 m west, brings it back until the BOWL is `off` west of its place and 50 mm over
 // where it stood (the wrist is steered by where the bowl is), opens and names nothing: what the open hand
 // does with the bowl is the hands' unit's own put. The hand is lifted away; 180 ticks more.
-const putBackByHand = (off: number) => {
+// With `levelMmATick` (the lead's B3937 (4)) the open hand is not lifted: from the tick it opens it is led level
+// west, so many mm a tick, 0.4 m in all, and the night is stepped `after` ticks from the opening.
+// With `runUpTicks` the closed hand already goes level west at that speed for so many ticks before it opens (the
+// bowl is brought back that much farther east first, so that it is still `off` from its place when the hand opens).
+const putBackByHand = (off: number, levelMmATick: number | null = null, after = 181, runUpTicks = 0) => {
   const night = startNight({ preset: "night.later", seed: 1987 });
   const world = night.engine.world;
   const hands = scriptedHands(config, tablePort, night.engine.ctx.random, []);
-  type Leg = { ticks: number; closed: boolean; to?: Vec3; bowlTo?: Vec3 };
+  type Leg = { ticks: number; closed: boolean; to?: Vec3; bowlTo?: Vec3; westM?: number };
   let legs: Leg[] = [];
   let bowlId = "";
   let n = 0;
@@ -381,7 +385,7 @@ const putBackByHand = (off: number) => {
       else if (leg.bowlTo) {
         const b = w.things.list.find((t) => t.id === bowlId)!;
         wrist = [wrist[0] + (leg.bowlTo[0] - b.p[0]) / left, wrist[1] + (leg.bowlTo[1] - b.p[1]) / left, wrist[2] + (leg.bowlTo[2] - b.p[2]) / left];
-      }
+      } else if (leg.westM !== undefined) wrist = [wrist[0] - leg.westM, wrist[1], wrist[2]];
       hand.wrist = { p: wrist, q: hand.wrist.q };
       if (leg.closed) {
         hand.pinch = 1;
@@ -400,6 +404,7 @@ const putBackByHand = (off: number) => {
   const grip = gripPointOf(now);
   const g: Vec3 = [grip[0] - wrist[0], grip[1] - wrist[1], grip[2] - wrist[2]];
   const at = (x: number, y: number, z: number): Vec3 => [x - g[0], y - g[1], z - g[2]];
+  const runUp = runUpTicks > 0 ? (runUpTicks * levelMmATick!) / 1000 : 0;
   legs = [
     { ticks: 20, closed: false, to: [wrist[0], home[1] + 0.25 - g[1], wrist[2]] },
     { ticks: 20, closed: false, to: at(home[0], home[1] + 0.25, home[2]) },
@@ -407,23 +412,26 @@ const putBackByHand = (off: number) => {
     { ticks: 10, closed: true },
     { ticks: 20, closed: true, to: at(home[0] - 0.2, home[1] + 0.2 + OVER_MIDDLE_M, home[2]) },
     { ticks: 10, closed: true },
-    { ticks: 20, closed: true, bowlTo: [home[0] - off, home[1] + 0.05, home[2]] },
-    { ticks: 5, closed: true, bowlTo: [home[0] - off, home[1] + 0.05, home[2]] },
-    { ticks: 20, closed: false, to: at(home[0] - off, home[1] + 0.35, home[2]) },
+    { ticks: 20, closed: true, bowlTo: [home[0] - off + runUp, home[1] + 0.05, home[2]] },
+    { ticks: 5, closed: true, bowlTo: [home[0] - off + runUp, home[1] + 0.05, home[2]] },
+    ...(runUpTicks > 0 ? [{ ticks: runUpTicks, closed: true, westM: levelMmATick! / 1000 }] : []),
+    levelMmATick === null ? { ticks: 20, closed: false, to: at(home[0] - off, home[1] + 0.35, home[2]) } : { ticks: Math.round(400 / levelMmATick), closed: false, westM: levelMmATick / 1000 },
   ];
   from = n;
-  const letGoAt = 20 + 20 + 20 + 10 + 20 + 10 + 20 + 5;
+  const letGoAt = 20 + 20 + 20 + 10 + 20 + 10 + 20 + 5 + runUpTicks;
   let heldTicks = 0;
   let atLetGo: Vec3 = [0, 0, 0];
+  let speedAfter = 0;
   let seatedAfter = -1;
   const flatOff = () => Math.sqrt((bowl.p[0] - home[0]) ** 2 + (bowl.p[2] - home[2]) ** 2);
-  for (let k = 0; k < letGoAt + 181; k++) {
+  for (let k = 0; k < letGoAt + after; k++) {
     if (k === letGoAt) atLetGo = [bowl.p[0], bowl.p[1], bowl.p[2]];
     night.engine.step(1);
+    if (k === letGoAt) speedAfter = Math.sqrt(bowl.v[0] ** 2 + bowl.v[2] ** 2);
     if (world.hands.right.holds === bowl.id) heldTicks++;
     if (k >= letGoAt && seatedAfter < 0 && inItsSeat(bowl)) seatedAfter = k - letGoAt + 1;
   }
-  return { off, heldTicks, atLetGo, offAtLetGo: Math.sqrt((atLetGo[0] - home[0]) ** 2 + (atLetGo[2] - home[2]) ** 2), upAtLetGo: atLetGo[1] - home[1], seatedAfter, after: flatOff(), seated: inItsSeat(bowl), where: bowl.where, holds: world.hands.right.holds };
+  return { off, levelMmATick, speedAfter, heldTicks, atLetGo, offAtLetGo: Math.sqrt((atLetGo[0] - home[0]) ** 2 + (atLetGo[2] - home[2]) ** 2), upAtLetGo: atLetGo[1] - home[1], seatedAfter, after: flatOff(), seated: inItsSeat(bowl), where: bowl.where, holds: world.hands.right.holds };
 };
 
 describe("the bowl taken and put back by the player's hand (B3871, 1)", () => {
@@ -438,5 +446,48 @@ describe("the bowl taken and put back by the player's hand (B3871, 1)", () => {
       expect(g.seated, `${name}: in its seat`).toBe(true);
       expect(g.after, `${name}: this far from its place`).toBeLessThanOrEqual(BOWL_SEAT.nearM);
     }
+  }, 60000);
+});
+
+// THE OPEN HAND LED LEVEL AWAY FROM THE BOWL IT PUT BACK (the lead's B3937 (4): "The row for the open hand that
+// takes the unseated bowl along"). The same take and bringing back as the row above; on the tick the hand opens
+// it is not lifted but led level west at once, 5, 10, 20 and 60 mm a tick, 0.4 m in all. The bar is the row
+// above's own (in its seat, no farther than BOWL_SEAT.nearM from its place), read 240 ticks after the hand
+// opens; it comes from no picture (proposed to the lead Dec 8, 2026, 12:04 PM MT; taken by his B3960 (1): "let go
+// within 40 mm of its seat and the hand led level away at once at 5, 10, 20 and 60 mm a tick, the bowl ends in
+// its seat after 240 ticks").
+// MEASURED when the row was written, red (d9aabc45, Dec 8, 2026, 12:06 PM MT): from 30 mm off, at 5, 10, 20, 60 mm
+// a tick: 3.7 mm seated, 48.0, 68.8, 181.5 mm, the last three never seated; at its place: 3.3, 3.4, 4.3 mm seated
+// and, at 60 mm a tick, 151.5 mm, never seated.
+// What sends it (MEASURED 12:07 PM MT, tools/table-scratch/bowl-seat/print-along.txt): no push. The hand moves on
+// the tick it opens, and what a hand lets go leaves with the mean of its last four ticks (queries.ts, throwOf):
+// a quarter of the hand's speed, 0.15 m/s at 10 mm a tick and 0.90 m/s at 60. With one tick between the opening
+// and the leaving the bowl is let go with no speed and ends seated at both.
+const LEVEL_LEAVES_MM = [5, 10, 20, 60] as const;
+const LEVEL_AFTER_TICKS = 240;
+/** The hand of the throw goes this many ticks before it opens: the let-go's whole record (queries.ts, HAND.throwTicks). */
+const RUN_UP_TICKS = 4;
+describe("the open hand led level away from the bowl it put back (B3937, 4)", () => {
+  it(`with the hands' unit stepped, its own put: the bowl let go at its place and ${PUT_BACK_M * 1000} mm from it, the open hand led level west at once at ${LEVEL_LEAVES_MM.join(", ")} mm a tick: ${LEVEL_AFTER_TICKS} ticks after the hand opens the bowl is in its seat no farther than ${BOWL_SEAT.nearM * 1000} mm from its place`, () => {
+    const got = [0, PUT_BACK_M].flatMap((off) => LEVEL_LEAVES_MM.map((mm) => putBackByHand(off, mm, LEVEL_AFTER_TICKS)));
+    console.log(`MEASURED a night of the page's own systems (night.later, seed 1987), the hands' unit stepped, the right hand, no lift: ${got.map((g) => `asked ${(g.off * 1000).toFixed(0)} mm from its place, led away at ${g.levelMmATick} mm a tick: in the hand ${g.heldTicks} ticks; in its seat first ${g.seatedAfter < 0 ? "never" : `${g.seatedAfter} ticks after the hand opens`}; ends ${(g.after * 1000).toFixed(1)} mm from its place where "${g.where}", in its seat ${String(g.seated)}`).join(" | ")}. Headset: UNKNOWN.`);
+    const far: string[] = [];
+    for (const g of got) {
+      const name = `asked ${(g.off * 1000).toFixed(0)} mm from its place, led away at ${g.levelMmATick} mm a tick`;
+      expect(g.heldTicks, `${name}: ticks the bowl was in the hand`).toBeGreaterThanOrEqual(60);
+      expect(g.holds, `${name}: what the hand holds at the end`).toBe(null);
+      if (!(g.where === "table" && g.seated && g.after <= BOWL_SEAT.nearM)) far.push(`${name}: ends ${(g.after * 1000).toFixed(1)} mm from its place where "${g.where}", in its seat ${String(g.seated)}`);
+    }
+    expect(far, "the ways on which the bowl does not end in its seat").toEqual([]);
+  }, 120000);
+
+  it(`a throw is a throw still: the closed hand already going level west at 20 mm a tick for ${RUN_UP_TICKS} ticks opens with the bowl ${PUT_BACK_M * 1000} mm from its place: the bowl leaves with the hand's speed (no less than 1 m/s, flat) and ends out of its seat, no less than ${THROWN_MOVES_M * 1000} mm from its place`, () => {
+    const g = putBackByHand(PUT_BACK_M, 20, LEVEL_AFTER_TICKS, RUN_UP_TICKS);
+    console.log(`MEASURED the same night, the right hand going 20 mm a tick for ${RUN_UP_TICKS} ticks before it opens: the bowl in the hand ${g.heldTicks} ticks; on the tick the hand opens it is ${(g.offAtLetGo * 1000).toFixed(1)} mm from its place; after that tick it has ${g.speedAfter.toFixed(2)} m/s flat; it ends ${(g.after * 1000).toFixed(1)} mm from its place where "${g.where}", in its seat ${String(g.seated)}. Headset: UNKNOWN.`);
+    expect(g.heldTicks, "ticks the bowl was in the hand").toBeGreaterThanOrEqual(60);
+    expect(g.offAtLetGo, "how far from its place the bowl is on the tick the hand opens").toBeLessThanOrEqual(BOWL_SEAT.takesM);
+    expect(g.speedAfter, "the bowl's flat speed after the tick the hand opens, m/s").toBeGreaterThanOrEqual(1);
+    expect(g.seated, "in its seat").toBe(false);
+    expect(g.after, "this far from its place").toBeGreaterThanOrEqual(THROWN_MOVES_M);
   }, 60000);
 });
