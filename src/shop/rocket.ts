@@ -229,18 +229,35 @@ export const rocketPoseAt = (r: ShopRocket, tick: number): RocketPose => {
 
 /**
  * The list the drawer draws, with the launched rocket where the picture has it. `list` is the drawer's own list
- * of this draw (it is written into; the thing in world.things is not). In flight the rocket
- * is in the air and in no hand; after the flight it lies at the path's end for as long as its row in
- * world.things is still where it left from. Returns true when the rocket's row was replaced.
+ * of this draw (it is written into; the thing in world.things is not); `all` is world.things.list.
+ *
+ * ONE SOURCE OF TRUTH (the lead's B4028 (2)): at the launch the shop names the rocket gone (world.shop.gone,
+ * src/shop/engine.ts) and the table sets its row away. From then the rocket is the shop's picture alone: its row
+ * is not in the drawer's list, and it is put there from the shop's word, in the air on its path through the
+ * flight and at rest at the path's end from then on, for the rest of the night. No hand can take it.
+ *
+ * A row the table has NOT set away (on the launch's own step, before the table has read the word; or a rocket
+ * that was in a hand at the launch, which the table's rule for `gone` leaves there) is drawn on the path in its
+ * own place in the list, and after the flight at the path's end only for as long as it is still where it left
+ * from. Returns true when the rocket was put in the list.
  */
-export const placeRocketInList = (list: Thing[], rocket: ShopRocket | null, tick: number): boolean => {
+export const placeRocketInList = (list: Thing[], rocket: ShopRocket | null, tick: number, all?: readonly Thing[] | null): boolean => {
   if (rocket === null || !(tick > rocket.since)) return false;
+  const pose = rocketPoseAt(rocket, tick);
+  const ended = pose.phase === "ended";
+  const drawn = (t: Thing): Thing => ({ ...t, p: pose.p, q: pose.q, v: [0, 0, 0], heldBy: null, asleep: ended, where: ended ? "floor" : "air" }) as Thing;
   for (let i = 0; i < list.length; i++) {
     const t = list[i];
     if (t.id !== rocket.thing) continue;
-    const pose = rocketPoseAt(rocket, tick);
-    if (pose.phase === "ended" && Math.hypot(t.p[0] - rocket.from.p[0], t.p[1] - rocket.from.p[1], t.p[2] - rocket.from.p[2]) > MOVED_M) return false;
-    list[i] = { ...t, p: pose.p, q: pose.q, v: [0, 0, 0], heldBy: null, asleep: pose.phase === "ended", where: pose.phase === "ended" ? "floor" : "air" } as Thing;
+    if (ended && Math.hypot(t.p[0] - rocket.from.p[0], t.p[1] - rocket.from.p[1], t.p[2] - rocket.from.p[2]) > MOVED_M) return false;
+    list[i] = drawn(t);
+    return true;
+  }
+  if (!Array.isArray(all)) return false;
+  for (const t of all) {
+    if (!t || t.id !== rocket.thing) continue;
+    if (t.where !== "away") return false;
+    list.push(drawn(t));
     return true;
   }
   return false;

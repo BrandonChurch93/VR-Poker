@@ -29,13 +29,14 @@ import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
-import type { Ctx, FrameInfo, HandSide, Inputs, InputSource, Stage, Vec3, World } from "../src/core/world";
+import type { Ctx, FrameInfo, HandSide, Inputs, InputSource, Stage, Thing, Vec3, World } from "../src/core/world";
 import { scriptedHands } from "../src/hands/sources/scripted";
 import { tablePort } from "../src/hands/table-port";
 import { buildShopScene } from "../src/shop/draw3d";
 import { usePress } from "../src/shop/gags";
 import type { HouseCardState } from "../src/shop/menu";
-import { rocketPoseAt, shopRocketOf } from "../src/shop/rocket";
+import { placeRocketInList, rocketPoseAt, shopRocketOf } from "../src/shop/rocket";
+import { drawnThings, MAX_DRAWN_THINGS } from "../src/shop/things";
 import { middleOfModel } from "./shop.things-helper";
 
 const closed: HouseCardState = { open: false, pickedUpTonight: false, category: "Buy it again", view: "grid", selectedItemId: null, hoveredItemId: null };
@@ -411,5 +412,30 @@ describe("the bottle rocket launched from the hand, held to the lit lighter in t
     const said = `the shop first says the rocket with the world at tick ${g.first}; steps on which world.shop.gone names ${g.id} or world.shop.usedUp is there: ${g.words.map((w) => `tick ${w.tick}: gone ${w.gone}, usedUp ${JSON.stringify(w.usedUp)}`).join("; ") || "none"}`;
     console.log(`MEASURED ${said}`);
     expect(g.words, said).toEqual([{ tick: g.first, gone: true, usedUp: [g.id] }]);
+  });
+});
+
+// THE CAP ON WHAT THE SHOP DRAWS HOLDS WITH THE LAUNCHED ROCKET IN THE LIST. Since the seam's mend the rocket's row
+// is away and the drawer puts the rocket into its list from the shop's word (placeRocketInList). The list the
+// drawer draws is never longer than MAX_DRAWN_THINGS (src/shop/things.ts), and the rocket is in it.
+describe("the drawer's list with the launched rocket put into it (B4028 (2))", () => {
+  it("with as many bought things in the room as the shop draws at the most and the rocket's row away, the list is not longer than MAX_DRAWN_THINGS and the rocket is in it on its path", () => {
+    const row = (i: number, kind: string, where: string): Thing => ({ id: `bought.${i}`, kind, p: [0.01 * i, 0.9, 0], q: [0, 0, 0, 1], v: [0, 0, 0], heldBy: null, asleep: true, where, data: { bought: `bought.${i}` } }) as unknown as Thing;
+    const all: Thing[] = [row(1, "bottle_rocket", "away")];
+    for (let i = 2; i <= MAX_DRAWN_THINGS + 1; i++) all.push(row(i, "ball", "felt"));
+    const rocket = { thing: "bought.1", since: 100, until: 100 + 3 * config.clock.tickHz, from: { p: [0.2, 0.9, 0.14] as Vec3, q: [0, 0, 0, 1] as [number, number, number, number] } };
+    const tick = 130;
+    const list = drawnThings(all);
+    const before = list.length;
+    const put = placeRocketInList(list, rocket, tick, all);
+    const at = list.find((t) => t.id === "bought.1");
+    const pose = rocketPoseAt(rocket, tick);
+    const told = `the room has ${all.length - 1} bought things and the rocket's row away; the list before the rocket ${before}, after ${list.length}, against MAX_DRAWN_THINGS ${MAX_DRAWN_THINGS}; the rocket put in: ${put}; in the list: ${at ? "yes" : "no"}`;
+    console.log(`MEASURED ${told}`);
+    expect(before, told).toBe(MAX_DRAWN_THINGS);
+    expect(put, told).toBe(true);
+    expect(at, told).toBeTruthy();
+    expect(Math.hypot(at!.p[0] - pose.p[0], at!.p[1] - pose.p[1], at!.p[2] - pose.p[2]) * 1000, told).toBeLessThan(0.05);
+    expect(list.length, told).toBeLessThanOrEqual(MAX_DRAWN_THINGS);
   });
 });

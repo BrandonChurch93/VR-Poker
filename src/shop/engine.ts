@@ -1012,6 +1012,30 @@ export class ShopEngine {
       if (serving === null && (o.phase === "taking_payment" || o.phase === "reaching_under" || o.phase === "sliding")) serving = o;
     }
     shop.orders = keptRows(this.nowOrders, orders, shop.orders);
+    // The launched rocket is looked for here, before this tick's `gone` is written (the lead's B4028 (2), ONE
+    // SOURCE OF TRUTH): on the step the shop first says the launch it names the rocket's order gone, by the word
+    // the table already reads (world.shop.gone; src/scenes/table/bought.ts sets a thing that is in no hand
+    // away). From then the rocket is no thing of the table's: no hand can take it, and it is drawn by the shop's
+    // word alone (src/shop/rocket.ts, placeRocketInList). A rocket that is in a hand at the launch is left there
+    // by the table's rule for `gone`; that is the table's to read by a new word, asked of its builder.
+    const launched = this.recovery.room.rocketLaunchedAtTick;
+    if (launched === null) {
+      this.rocketShown = null;
+      this.rocketLookedTick = null;
+    } else if (this.rocketLookedTick !== launched) {
+      this.rocketLookedTick = launched;
+      this.rocketShown = null;
+      let uid: string | null = null;
+      for (const h of this.buying.purchaseHistory) if (h.itemId === "bottle_rocket") uid = h.uid;
+      const things = world.things?.list;
+      if (uid !== null && Array.isArray(things)) {
+        for (const t of things) {
+          if (t.id !== uid || t.where === "away") continue;
+          this.rocketShown = { thing: uid, since: launched, until: launched + secondsToTicks(ROCKET_FLIGHT.seconds, this.config), from: { p: [t.p[0], t.p[1], t.p[2]], q: [t.q[0], t.q[1], t.q[2], t.q[3]] } };
+        }
+        if (this.rocketShown !== null) this.gone.push(uid);
+      }
+    }
     shop.gone = keptEmpty(this.gone, shop.gone);
     shop.held = keptRows(this.nowHeld, held, shop.held);
     // The orders the guard dropped, each kept while its thing's plate says TABLE'S FULL (B930, 3; src/shop/plate.ts).
@@ -1082,25 +1106,9 @@ export class ShopEngine {
     shop.flashTick = this.recovery.room.lastCameraFlashTick;
     shop.bangTick = this.recovery.room.startledAtTick;
     // The launched rocket (src/shop/rocket.ts, the lead's B3662 (2)): said on the tick of the launch, kept for
-    // the night. Which rocket: the newest one bought tonight, where it is in world.things on that tick. Not
-    // yet a field of ShopSlice (the engine's owner's file): absent from the slice until a rocket is lit.
-    const launched = this.recovery.room.rocketLaunchedAtTick;
-    if (launched === null) {
-      this.rocketShown = null;
-      this.rocketLookedTick = null;
-    } else if (this.rocketLookedTick !== launched) {
-      this.rocketLookedTick = launched;
-      this.rocketShown = null;
-      let uid: string | null = null;
-      for (const h of this.buying.purchaseHistory) if (h.itemId === "bottle_rocket") uid = h.uid;
-      const things = world.things?.list;
-      if (uid !== null && Array.isArray(things)) {
-        for (const t of things) {
-          if (t.id !== uid || t.where === "away") continue;
-          this.rocketShown = { thing: uid, since: launched, until: launched + secondsToTicks(ROCKET_FLIGHT.seconds, this.config), from: { p: [t.p[0], t.p[1], t.p[2]], q: [t.q[0], t.q[1], t.q[2], t.q[3]] } };
-        }
-      }
-    }
+    // the night. Which rocket: the newest one bought tonight, where it is in world.things on that tick (looked
+    // for above, where `gone` is written). Not yet a field of ShopSlice (the engine's owner's file): absent from
+    // the slice until a rocket is lit.
     const withRocket = shop as typeof shop & { rocket?: ShopRocket | null };
     const shownRocket = this.rocketShown;
     if (shownRocket === null) {

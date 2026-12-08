@@ -2513,7 +2513,7 @@ export const buildShopScene = (
     lastServe = world.shop?.serve ?? null;
     const list = drawnThings(lastThings);
     // A launched rocket is drawn on its path, not where its row in world.things still lies (src/shop/rocket.ts).
-    placeRocketInList(list, shopRocketOf(world), world.tick);
+    placeRocketInList(list, shopRocketOf(world), world.tick, lastThings);
     let changed = false;
     let leftShadowShape = false;
     let leftStillShape = false;

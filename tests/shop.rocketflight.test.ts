@@ -63,8 +63,8 @@ describe("the bottle rocket's flight as the shop draws it (B3662 (2))", () => {
     const heights: { tick: number; y: number }[] = [];
     for (let t = since; t <= until; t++) {
       const world = worldAt(take, t);
-      const thing = world.things.list.find((x: Thing) => x.kind === "bottle_rocket" && x.where !== "away");
-      expect(thing, `tick ${t}: a bottle rocket is in the room`).toBeTruthy();
+      const thing = world.things.list.find((x: Thing) => x.kind === "bottle_rocket");
+      expect(thing, `tick ${t}: the rocket has a row in world.things (from the launch on it is set away: the shop names it gone, B4028 (2))`).toBeTruthy();
       drawer.draw(world, frame(t), closed, 500);
       const model = drawer.activePropsGroup.children.find((c) => c.visible && c.userData.thingId === thing!.id);
       if (model) heights.push({ tick: t, y: middleOfModel(model)[1] });
@@ -94,8 +94,8 @@ describe("the bottle rocket's flight as the shop draws it (B3662 (2))", () => {
     let drawnOn = 0;
     for (let t = since; t <= until; t++) {
       const world = worldAt(take, t);
-      const thing = world.things.list.find((x: Thing) => x.kind === "bottle_rocket" && x.where !== "away");
-      expect(thing, `tick ${t}: a bottle rocket is in the room`).toBeTruthy();
+      const thing = world.things.list.find((x: Thing) => x.kind === "bottle_rocket");
+      expect(thing, `tick ${t}: the rocket has a row in world.things (from the launch on it is set away: the shop names it gone, B4028 (2))`).toBeTruthy();
       drawer.draw(world, frame(t), closed, 500);
       const model = drawer.activePropsGroup.children.find((c) => c.visible && c.userData.thingId === thing!.id);
       if (!model) continue;
@@ -161,7 +161,7 @@ describe("the bottle rocket's path keeps clear of every man's head (B3774 (3))",
     for (let t = since; t <= until; t++) {
       const world = worldAt(take, t);
       const said = shopRocketOf(world);
-      const thing = world.things.list.find((x: Thing) => x.kind === "bottle_rocket" && x.where !== "away")!;
+      const thing = world.things.list.find((x: Thing) => x.kind === "bottle_rocket")!;
       const pose = said ? rocketPoseAt(said, t) : { p: thing.p, q: thing.q };
       if (said && far(pose.p, thing.p) > 2 * half) flew += 1;
       const axis = turned(pose.q as Q4, [1, 0, 0]);
@@ -265,7 +265,7 @@ describe("the bottle rocket's path keeps clear of the room (B3785 (2), B3812 (2)
     for (let t = since; t <= until; t++) {
       const world = worldAt(take, t);
       const said = shopRocketOf(world);
-      const thing = world.things.list.find((x: Thing) => x.kind === "bottle_rocket" && x.where !== "away")!;
+      const thing = world.things.list.find((x: Thing) => x.kind === "bottle_rocket")!;
       const pose = said ? rocketPoseAt(said, t) : { p: thing.p, q: thing.q };
       if (said && far(pose.p, thing.p) > 2 * half) flew += 1;
       const axis = turned(pose.q as Q4, [1, 0, 0]);
@@ -329,7 +329,7 @@ describe("the bottle rocket never goes under the table's top (B3834 (2))", () =>
     for (let t = since; t <= until; t++) {
       const world = worldAt(take, t);
       const said = shopRocketOf(world);
-      const thing = world.things.list.find((x: Thing) => x.kind === "bottle_rocket" && x.where !== "away")!;
+      const thing = world.things.list.find((x: Thing) => x.kind === "bottle_rocket")!;
       const pose = said ? rocketPoseAt(said, t) : { p: thing.p, q: thing.q };
       const axis = turned(pose.q as Q4, [1, 0, 0]);
       let low = Infinity;
@@ -376,7 +376,7 @@ describe("the bottle rocket's axis turns no more than 10 degrees in a tick as it
     const axisAt = (t: number): Vec3 => {
       const world = worldAt(take, t);
       const said = shopRocketOf(world);
-      const thing = world.things.list.find((x: Thing) => x.kind === "bottle_rocket" && x.where !== "away")!;
+      const thing = world.things.list.find((x: Thing) => x.kind === "bottle_rocket")!;
       const pose = said ? rocketPoseAt(said, t) : { p: thing.p, q: thing.q };
       return turned(pose.q as Q4, [1, 0, 0]);
     };
