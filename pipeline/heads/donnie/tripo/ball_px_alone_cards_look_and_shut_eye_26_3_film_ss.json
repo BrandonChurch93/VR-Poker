@@ -1,0 +1,94 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/ball_px_alone.py",
+ "boxPx": [
+  440,
+  300,
+  660,
+  440
+ ],
+ "pairs": {
+  "cards_look_swiftshader": {
+   "drawer": "swiftshader",
+   "headFilesStill": {
+    "file": "named.film.rest.png",
+    "sha256": "b77c7ffd5430c209457de11be8884fc923f73900734cf0741acbaac32d91be58",
+    "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b"
+   },
+   "countingCopysStill": {
+    "file": "wb.film.rest.png",
+    "sha256": "4a490269d0d650bbe271442d476d0de71f0bb0f1fa86a17d50dcf50e01951047",
+    "headSha256": "cbc6e8354d2d27f70cd49eed7301c3030eaf43e5b6e8aae1e59bb0b8c11ad961"
+   },
+   "checkout": {
+    "commit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+    "parents": [
+     "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+    ],
+    "filesThatDifferFromTheCommit": 0
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "face": {
+    "name": "rest",
+    "shapes": {}
+   },
+   "pxThatDifferInTheBox": 495,
+   "pxAlone": 0,
+   "alone": []
+  },
+  "shut_eye_swiftshader": {
+   "drawer": "swiftshader",
+   "headFilesStill": {
+    "file": "named.film.blink.png",
+    "sha256": "9022f75d019deae0528a8e3e815df1e2b23d2087980565c983f42b7934506d4e",
+    "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b"
+   },
+   "countingCopysStill": {
+    "file": "wb.film.blink.png",
+    "sha256": "9022f75d019deae0528a8e3e815df1e2b23d2087980565c983f42b7934506d4e",
+    "headSha256": "cbc6e8354d2d27f70cd49eed7301c3030eaf43e5b6e8aae1e59bb0b8c11ad961"
+   },
+   "checkout": {
+    "commit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+    "parents": [
+     "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+    ],
+    "filesThatDifferFromTheCommit": 0
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "face": {
+    "name": "blink",
+    "shapes": {
+     "eyeBlinkLeft": 1,
+     "eyeBlinkRight": 1
+    }
+   },
+   "pxThatDifferInTheBox": 0,
+   "pxAlone": 0,
+   "alone": []
+  }
+ }
+}
