@@ -1,0 +1,409 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/ball_px_alone.py",
+ "boxPx": [
+  440,
+  300,
+  660,
+  440
+ ],
+ "pairs": {
+  "cards_look_swiftshader": {
+   "drawer": "swiftshader",
+   "headFilesStill": {
+    "file": "named.rough.rest.png",
+    "sha256": "40483fb726afe882b5f01be1da81e945c8de9eebb220980a99f7d7c3a045fbd5",
+    "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd"
+   },
+   "countingCopysStill": {
+    "file": "wb.rough.rest.png",
+    "sha256": "d7333840fd4640ed6b7fe8af3bacdef59fa6802a101005531aa21941ca761cff",
+    "headSha256": "7d6c45628f070a23ad876ed22afa1ab6e163e9202e8e43fd87b31d4125754e0f"
+   },
+   "checkout": {
+    "commit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+    "parents": [
+     "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+    ],
+    "filesThatDifferFromTheCommit": 0
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "face": {
+    "name": "rest",
+    "shapes": {}
+   },
+   "pxThatDifferInTheBox": 505,
+   "pxAlone": 5,
+   "alone": [
+    {
+     "px": [
+      567,
+      359
+     ],
+     "headFilesStill": [
+      189,
+      130,
+      103
+     ],
+     "countingCopysStill": [
+      171,
+      75,
+      51
+     ],
+     "lumaInTheHeadFilesStill": 140.6,
+     "lumaOfTheFourBeside": [
+      105.9,
+      107.6,
+      106.7,
+      106.9
+     ]
+    },
+    {
+     "px": [
+      567,
+      363
+     ],
+     "headFilesStill": [
+      185,
+      128,
+      101
+     ],
+     "countingCopysStill": [
+      158,
+      72,
+      47
+     ],
+     "lumaInTheHeadFilesStill": 138.2,
+     "lumaOfTheFourBeside": [
+      104.3,
+      100.3,
+      103.0,
+      102.1
+     ]
+    },
+    {
+     "px": [
+      566,
+      373
+     ],
+     "headFilesStill": [
+      164,
+      114,
+      91
+     ],
+     "countingCopysStill": [
+      153,
+      43,
+      30
+     ],
+     "lumaInTheHeadFilesStill": 123.0,
+     "lumaOfTheFourBeside": [
+      72.6,
+      66.1,
+      68.0,
+      68.0
+     ]
+    },
+    {
+     "px": [
+      495,
+      374
+     ],
+     "headFilesStill": [
+      182,
+      134,
+      111
+     ],
+     "countingCopysStill": [
+      116,
+      39,
+      26
+     ],
+     "lumaInTheHeadFilesStill": 142.5,
+     "lumaOfTheFourBeside": [
+      67.4,
+      59.8,
+      63.4,
+      60.7
+     ]
+    },
+    {
+     "px": [
+      566,
+      377
+     ],
+     "headFilesStill": [
+      173,
+      122,
+      98
+     ],
+     "countingCopysStill": [
+      182,
+      60,
+      43
+     ],
+     "lumaInTheHeadFilesStill": 131.1,
+     "lumaOfTheFourBeside": [
+      69.4,
+      89.2,
+      70.6,
+      87.1
+     ]
+    }
+   ]
+  },
+  "cards_look_gl": {
+   "drawer": "gl",
+   "headFilesStill": {
+    "file": "named.rough.rest.png",
+    "sha256": "aaeca3285e23a47cce311764b12fe72845ff1dcc53af778aa25ef01444addda2",
+    "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd"
+   },
+   "countingCopysStill": {
+    "file": "wb.rough.rest.png",
+    "sha256": "8985de0b82e237c0b52402d56fde87d3b845720203f5d640f6093383bcdf296d",
+    "headSha256": "7d6c45628f070a23ad876ed22afa1ab6e163e9202e8e43fd87b31d4125754e0f"
+   },
+   "checkout": {
+    "commit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+    "parents": [
+     "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+    ],
+    "filesThatDifferFromTheCommit": 0
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "face": {
+    "name": "rest",
+    "shapes": {}
+   },
+   "pxThatDifferInTheBox": 498,
+   "pxAlone": 0,
+   "alone": []
+  },
+  "shut_eye_swiftshader": {
+   "drawer": "swiftshader",
+   "headFilesStill": {
+    "file": "named.rough.blink.png",
+    "sha256": "049b4f6282229b8e247c3147dd4b87ccf7ad4c6fe61a7f5f775be58edca8be34",
+    "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd"
+   },
+   "countingCopysStill": {
+    "file": "wb.rough.blink.png",
+    "sha256": "28a0436587f31833f7f81fcc41f99921d0ea1362864f7576a6b25e7caf7046fc",
+    "headSha256": "7d6c45628f070a23ad876ed22afa1ab6e163e9202e8e43fd87b31d4125754e0f"
+   },
+   "checkout": {
+    "commit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+    "parents": [
+     "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+    ],
+    "filesThatDifferFromTheCommit": 0
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "face": {
+    "name": "blink",
+    "shapes": {
+     "eyeBlinkLeft": 1,
+     "eyeBlinkRight": 1
+    }
+   },
+   "pxThatDifferInTheBox": 5,
+   "pxAlone": 5,
+   "alone": [
+    {
+     "px": [
+      604,
+      347
+     ],
+     "headFilesStill": [
+      140,
+      99,
+      82
+     ],
+     "countingCopysStill": [
+      106,
+      13,
+      16
+     ],
+     "lumaInTheHeadFilesStill": 106.5,
+     "lumaOfTheFourBeside": [
+      44.3,
+      6.6,
+      24.2,
+      31.0
+     ]
+    },
+    {
+     "px": [
+      608,
+      350
+     ],
+     "headFilesStill": [
+      125,
+      92,
+      75
+     ],
+     "countingCopysStill": [
+      123,
+      0,
+      4
+     ],
+     "lumaInTheHeadFilesStill": 97.8,
+     "lumaOfTheFourBeside": [
+      5.2,
+      3.3,
+      3.3,
+      8.3
+     ]
+    },
+    {
+     "px": [
+      568,
+      361
+     ],
+     "headFilesStill": [
+      188,
+      130,
+      102
+     ],
+     "countingCopysStill": [
+      181,
+      75,
+      51
+     ],
+     "lumaInTheHeadFilesStill": 140.3,
+     "lumaOfTheFourBeside": [
+      107.7,
+      105.0,
+      105.4,
+      106.2
+     ]
+    },
+    {
+     "px": [
+      566,
+      366
+     ],
+     "headFilesStill": [
+      179,
+      123,
+      97
+     ],
+     "countingCopysStill": [
+      151,
+      64,
+      42
+     ],
+     "lumaInTheHeadFilesStill": 133.0,
+     "lumaOfTheFourBeside": [
+      97.9,
+      86.5,
+      93.0,
+      90.9
+     ]
+    },
+    {
+     "px": [
+      493,
+      377
+     ],
+     "headFilesStill": [
+      189,
+      138,
+      115
+     ],
+     "countingCopysStill": [
+      129,
+      49,
+      33
+     ],
+     "lumaInTheHeadFilesStill": 147.2,
+     "lumaOfTheFourBeside": [
+      71.1,
+      89.6,
+      95.0,
+      65.1
+     ]
+    }
+   ]
+  },
+  "shut_eye_gl": {
+   "drawer": "gl",
+   "headFilesStill": {
+    "file": "named.rough.blink.png",
+    "sha256": "5ce5b43895905536ae66d578a551d75c8a43e703a85df7cc34b69af0c0967485",
+    "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd"
+   },
+   "countingCopysStill": {
+    "file": "wb.rough.blink.png",
+    "sha256": "5ce5b43895905536ae66d578a551d75c8a43e703a85df7cc34b69af0c0967485",
+    "headSha256": "7d6c45628f070a23ad876ed22afa1ab6e163e9202e8e43fd87b31d4125754e0f"
+   },
+   "checkout": {
+    "commit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+    "parents": [
+     "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+    ],
+    "filesThatDifferFromTheCommit": 0
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "face": {
+    "name": "blink",
+    "shapes": {
+     "eyeBlinkLeft": 1,
+     "eyeBlinkRight": 1
+    }
+   },
+   "pxThatDifferInTheBox": 0,
+   "pxAlone": 0,
+   "alone": []
+  }
+ }
+}
