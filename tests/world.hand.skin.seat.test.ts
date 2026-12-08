@@ -5,13 +5,11 @@
 //   - at most 25% of the right hand's skin pixels over 240 in red
 //   - the cuffs' luma median within 12 of H5's right cuff luma median
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawn, type ChildProcess } from "node:child_process";
 import { createHash } from "node:crypto";
 import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-// @ts-expect-error plain JavaScript helper command
-import { frozenSite, serveDirs } from "../tools/lib/frozen.mjs";
 // @ts-expect-error plain JavaScript helper command
 import { launch } from "../tools/lib/browser.mjs";
 
@@ -86,6 +84,13 @@ const runSkinMeasure = (specs: readonly string[]): Record<string, MeasureRow | n
 };
 
 interface Page {
+  route: (
+    url: string,
+    handler: (route: {
+      fetch: () => Promise<{ text: () => Promise<string> }>;
+      fulfill: (o: Record<string, unknown>) => Promise<void>;
+    }) => Promise<void>,
+  ) => Promise<void>;
   goto: (url: string, o?: Record<string, unknown>) => Promise<unknown>;
   waitForFunction: (f: () => unknown, arg: unknown, o: { timeout: number }) => Promise<unknown>;
   evaluate: <A, R>(f: (arg: A) => R | Promise<R>, arg: A) => Promise<R>;
@@ -96,6 +101,7 @@ describe("B2089 (3) player hand skin and cuffs from the seat vs H5", () => {
   let workDir = "";
   let h5Copy = "";
   let h5: { right_hand: MeasureRow; right_cuff: MeasureRow } | null = null;
+  let srv: ChildProcess | null = null;
   let served: { address: string; close: () => Promise<void> } | null = null;
   let browser: { close: () => Promise<void> } | null = null;
   let page: Page | null = null;
@@ -113,14 +119,53 @@ describe("B2089 (3) player hand skin and cuffs from the seat vs H5", () => {
     }
     h5 = { right_hand: h5Res.right_hand, right_cuff: h5Res.right_cuff };
 
-    const site = (await frozenSite()) as { dir: string; publicDir: string };
-    served = await serveDirs([site.dir, site.publicDir]);
+    const port = 4830 + Math.floor(Math.random() * 150);
+    srv = spawn(
+      resolve(process.cwd(), "node_modules/.bin/vite"),
+      ["--host", "127.0.0.1", "--port", String(port), "--strictPort", "--bypass-lock"],
+      { cwd: process.cwd(), stdio: "ignore", detached: true },
+    );
+    let ready = false;
+    for (let i = 0; i < 150; i++) {
+      try {
+        const r = await fetch(`http://127.0.0.1:${port}/`);
+        if (r.ok) {
+          ready = true;
+          break;
+        }
+      } catch {
+        // waiting for Vite dev server
+      }
+      await new Promise((r) => setTimeout(r, 250));
+    }
+    if (!ready) throw new Error(`Vite server did not start on port ${port}`);
+    served = {
+      address: `http://127.0.0.1:${port}/`,
+      close: async () => {
+        if (srv?.pid) {
+          try {
+            process.kill(-srv.pid);
+          } catch {
+            // already exited
+          }
+        }
+      },
+    };
     const launched = (await launch({ width: 1280, height: 720 })) as {
       browser: { close: () => Promise<void> };
       page: Page;
     };
     browser = launched.browser;
     page = launched.page;
+    await page.route("**/src/world/lights.ts*", async (route) => {
+      const resp = await route.fetch();
+      let body = await resp.text();
+      body = body.replaceAll(
+        "while (rootObj.parent) rootObj = rootObj.parent;",
+        "while (rootObj.parent) rootObj = rootObj.parent; window.__WORLD_ROOT = rootObj; window.__THREE_REF = THREE;",
+      );
+      await route.fulfill({ response: resp, body });
+    });
   }, 60_000);
 
   afterAll(async () => {
@@ -138,22 +183,78 @@ describe("B2089 (3) player hand skin and cuffs from the seat vs H5", () => {
       { waitUntil: "domcontentloaded" },
     );
     await page.waitForFunction(() => "vrPoker" in window, null, { timeout: 60_000 });
-    const dataUrl = await page.evaluate(async () => {
-      const api = (
-        window as unknown as {
-          vrPoker: { ready: Promise<void>; step: (n: number) => void; still: (cam: string) => string };
-        }
-      ).vrPoker;
+    const { dataUrl, cuffMaskUrl } = await page.evaluate(async () => {
+      /* eslint-disable @typescript-eslint/no-explicit-any */
+      const win = window as any;
+      const api = win.vrPoker;
       await api.ready;
       api.step(30);
-      return api.still("eyes");
+      const frameUrl: string = api.still("eyes");
+      // B3999 (1): GPU sleeve/cuff mark pass (left_denim_cuff / right_denim_cuff on film, _part == 1 on rough)
+      const root = win.__WORLD_ROOT;
+      const T = win.__THREE_REF;
+      const saved: Array<{ o: any; mat: any; origColor?: any; restoreColor?: boolean }> = [];
+      const whiteMat = new T.MeshBasicMaterial({ color: 0xffffff, toneMapped: false });
+      const blackMat = new T.MeshBasicMaterial({ color: 0x000000, toneMapped: false });
+      const vcolMat = new T.MeshBasicMaterial({ vertexColors: true, toneMapped: false });
+      root.traverse((o: any) => {
+        if (!o.isMesh) return;
+        let p = o;
+        let isPlayerHand = false;
+        while (p) {
+          if (p.name === "hands.built.left" || p.name === "hands.built.right") {
+            isPlayerHand = true;
+            break;
+          }
+          p = p.parent;
+        }
+        if (!isPlayerHand) {
+          saved.push({ o, mat: o.material });
+          o.material = blackMat;
+          return;
+        }
+        const partAttr = o.geometry?.getAttribute?.("_part");
+        if (o.name === "left_denim_cuff" || o.name === "right_denim_cuff") {
+          saved.push({ o, mat: o.material });
+          o.material = whiteMat;
+        } else if (partAttr) {
+          const origColor = o.geometry.getAttribute("color");
+          const arr = new Float32Array(partAttr.count * 3);
+          for (let i = 0; i < partAttr.count; i++) {
+            const v = Math.round(partAttr.getX(i)) === 1 ? 1 : 0;
+            arr[i * 3] = v;
+            arr[i * 3 + 1] = v;
+            arr[i * 3 + 2] = v;
+          }
+          o.geometry.setAttribute("color", new T.BufferAttribute(arr, 3));
+          saved.push({ o, mat: o.material, origColor, restoreColor: true });
+          o.material = vcolMat;
+        } else {
+          saved.push({ o, mat: o.material });
+          o.material = blackMat;
+        }
+      });
+      const maskUrl: string = api.still("eyes");
+      for (const s of saved) {
+        s.o.material = s.mat;
+        if (s.restoreColor) {
+          if (s.origColor) s.o.geometry.setAttribute("color", s.origColor);
+          else s.o.geometry.deleteAttribute("color");
+        }
+      }
+      whiteMat.dispose();
+      blackMat.dispose();
+      vcolMat.dispose();
+      return { dataUrl: frameUrl, cuffMaskUrl: maskUrl };
     }, null);
     const pngPath = join(workDir, `seat_${tier}.png`);
+    const maskPath = join(workDir, `seat_${tier}_cuff_mask.png`);
     writeFileSync(pngPath, Buffer.from(dataUrl.replace(/^data:image\/png;base64,/, ""), "base64"));
+    writeFileSync(maskPath, Buffer.from(cuffMaskUrl.replace(/^data:image\/png;base64,/, ""), "base64"));
     return runSkinMeasure([
       `${pngPath}|left_hand|${SEAT_BOXES.left_hand}|skin`,
       `${pngPath}|right_hand|${SEAT_BOXES.right_hand}|skin`,
-      `${pngPath}|cuffs|${SEAT_BOXES.cuffs}|cuff`,
+      `${pngPath}|cuffs|${SEAT_BOXES.cuffs}|cuff|${maskPath}`,
     ]);
   };
 

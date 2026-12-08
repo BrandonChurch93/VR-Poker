@@ -730,7 +730,7 @@ export const PLAYER_HAND_SKIN_GRADE = {
 
 /** B2089 (3) / B2154 (1): Unified player-hand denim cuff & sleeve grade (identical on `rough` `_part == 1` and `film` denim cuff/sleeve meshes). */
 export const PLAYER_HAND_CUFF_GRADE = {
-  desat: 0.28,
+  desat: 0.50,
   scale: [0.68, 0.73, 0.77] as readonly [number, number, number],
 } as const;
 
