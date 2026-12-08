@@ -1,0 +1,204 @@
+// SCRATCH after B3618 (2) (draw5.mjs with a list of ages to keep, env KEEP): ticks of a take-off on one tier from the seat (the page's own still "eyes").
+// night.later seed 1987, the clippers bought on tick 30, named for the take-off after 600 ticks (as
+// tests/scene.sal.head-takeoff-calledoff.test.ts stages it); one still per age 0..AGES.
+//   node draw5.mjs <out dir> [tier]
+import fs from "node:fs";
+import path from "node:path";
+import { spawn } from "node:child_process";
+import { launch } from "/home/user/workspace/vr/tools/lib/browser.mjs";
+const ROOT = "/home/user/workspace/vr";
+const out = process.argv[2];
+const tier = process.argv[3] ?? "film";
+const port = 4197;
+const vite = spawn("./node_modules/.bin/vite", ["--port", String(port), "--strictPort", "--host", "127.0.0.1"], { cwd: ROOT, stdio: ["ignore", "pipe", "pipe"], detached: true });
+const stop = () => { try { process.kill(-vite.pid); } catch { /* gone */ } };
+process.on("exit", stop);
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const base = `http://127.0.0.1:${port}/`;
+let up = false;
+for (let i = 0; i < 240 && !up; i++) { try { up = (await fetch(base)).ok; } catch { /* not yet */ } if (!up) await wait(250); }
+if (!up) { console.error("vite did not come up"); process.exit(1); }
+const KEEP = new Set((process.env.KEEP ?? '16,17,36,40,48,59,60,61,64').split(',').map(Number));
+const SEAT = !!process.env.SEAT; const CLOSE = !SEAT;
+const W = +(process.env.W ?? (SEAT ? 1280 : 768)), H = +(process.env.H ?? (SEAT ? 960 : 768)), AGES = +(process.env.AGES ?? 7);
+fs.mkdirSync(out, { recursive: true });
+const save = (name, url) => fs.writeFileSync(path.join(out, name), Buffer.from(url.split(",")[1], "base64"));
+const { browser, page, consoleLines } = await launch({ width: W, height: H });
+let patched = 0;
+await page.route("**/src/capture/api.ts*", async (route) => {
+  const got = await route.fetch();
+  let text = await got.text();
+  const a = "gameScene = now.scene;";
+  if (text.includes(a)) { text = text.replace(a, a + " window.__gs = now.scene; window.__THREE = THREE; window.__rr = renderer;"); patched++; }
+  await route.fulfill({ response: got, body: text });
+});
+const t0 = Date.now();
+await page.goto(`${base}?mode=capture&tier=${tier}&w=${W}&h=${H}&seed=1987&preset=night.later${CLOSE ? '&line=D2.10' : ''}&captions=0`);
+await page.waitForFunction(() => window.vrPoker, null, { timeout: 300000 });
+await page.evaluate(async () => { await window.vrPoker.ready; });
+console.log(`${tier} ready ${((Date.now() - t0) / 1000).toFixed(1)} s; patched ${patched}`);
+
+// SCRATCH B4039 (1): the collar's outline and the head's width in one view: the still, a mask of the cream
+// shirt (collar and front) and a mask of the head's skin, both with every other mesh drawn black in front.
+// env CAMS = JSON {pos,target,fov}; env FORM = JSON of a form trial (draw alone).
+const CAMS = JSON.parse(process.env.CAMS ?? '{"pos":[0,1.25,0.90],"target":[0.03,1.16,-0.58],"fov":30}');
+const FORM = process.env.FORM ? JSON.parse(process.env.FORM) : null;
+await page.evaluate((n) => { window.__names = n; }, !!process.env.NAMES);
+await page.evaluate((n) => { window.__probe = n; }, !!process.env.PROBE);
+const got = await page.evaluate(({ tier, cam, form }) => {
+  const v = window.vrPoker, T = window.__THREE, renderer = window.__rr, s = window.__gs;
+  if (!cam.seat) v.setCamera(cam.pos, cam.target, cam.fov);
+  const shots = {}, lines = [];
+  const all = []; s.scene.traverse((o) => { if ((o.isMesh || o.isPoints || o.isLine || o.isSprite) && o.material) all.push(o); });
+  const sal = all.filter((o) => /^sal/i.test(o.name));
+  lines.push("sal meshes: " + sal.map((o) => `${o.name}(${o.geometry.getAttribute("position").count}${o.geometry.getAttribute("color") ? ",col" : ""}${o.isSkinnedMesh ? ",skin" : ""})`).join(" "));
+  { const cnt = new Map(); for (const o of all) { let p = o, path = []; for (let k = 0; k < 4 && p; k++, p = p.parent) path.push(p.name || p.type); const key = path.join("<"); cnt.set(key, (cnt.get(key) ?? 0) + 1); } if (window.__names) lines.push("all: " + [...cnt].map(([k, c]) => k + " x" + c).join(" | ")); }
+  const shirtName = tier === "film" ? "sal_shirt" : "sal_body";
+  const shirt = all.find((o) => o.isMesh && o.name === shirtName);
+  if (!shirt) return { error: "no mesh " + shirtName, lines };
+  // the shirt's islands (faces joined by a shared place); the two wings: over 200 vertices, y from about 0.939 to about 1.078
+  const g = shirt.geometry, pos = g.getAttribute("position"), idx = g.index, n = pos.count;
+  const par = new Int32Array(n); for (let i = 0; i < n; i++) par[i] = i;
+  const find = (a) => { while (par[a] !== a) { par[a] = par[par[a]]; a = par[a]; } return a; };
+  const join = (a, b) => { a = find(a); b = find(b); if (a !== b) par[b] = a; };
+  const at = new Map();
+  for (let i = 0; i < n; i++) { const k = `${Math.round(pos.getX(i) * 20000)},${Math.round(pos.getY(i) * 20000)},${Math.round(pos.getZ(i) * 20000)}`; const w = at.get(k); if (w === undefined) at.set(k, i); else join(w, i); }
+  const tris = idx ? idx.count / 3 : n / 3; const vi = (t, k) => (idx ? idx.getX(t * 3 + k) : t * 3 + k);
+  for (let t = 0; t < tris; t++) { join(vi(t, 0), vi(t, 1)); join(vi(t, 0), vi(t, 2)); }
+  const box = new Map();
+  for (let i = 0; i < n; i++) { const r = find(i); let q = box.get(r); if (!q) { q = { c: 0, y0: 9, y1: -9, x0: 9, x1: -9 }; box.set(r, q); } q.c++; q.y0 = Math.min(q.y0, pos.getY(i)); q.y1 = Math.max(q.y1, pos.getY(i)); q.x0 = Math.min(q.x0, pos.getX(i)); q.x1 = Math.max(q.x1, pos.getX(i)); }
+  const wingRoots = new Set([...box].filter(([, q]) => q.c > 200 && Math.abs(q.y0 - 0.939) < 0.004 && Math.abs(q.y1 - 1.078) < 0.004 && q.x1 - q.x0 < 0.13).map(([r]) => r));
+  const wing = []; for (let i = 0; i < n; i++) if (wingRoots.has(find(i))) wing.push(i);
+  lines.push(`wings: ${wingRoots.size} islands, ${wing.length} vertices`);
+  const proj = (i) => { const p = new T.Vector3(); if (shirt.isSkinnedMesh && shirt.getVertexPosition) shirt.getVertexPosition(i, p); else p.fromBufferAttribute(pos, i); p.applyMatrix4(shirt.matrixWorld); const w = p.clone(); p.project(s.camera); return [(p.x + 1) / 2 * cam.w, (1 - p.y) / 2 * cam.h, w.x, w.y, w.z]; };
+  s.scene.updateMatrixWorld(true); s.camera.updateMatrixWorld(true);
+  let dump = null;
+  if (cam.dump) dump = wing.map((i) => [pos.getX(i), pos.getY(i), pos.getZ(i), ...proj(i)].map((x) => +x.toFixed(4)));
+  const pos0 = Float32Array.from(pos.array);
+  if (form) {
+    // SCRATCH B4039 (1) form trial, the draw alone: each wing's vertices move by w * (side * form.dx, form.dy, form.dz);
+    // w = smooth(h) * smooth(u), h = the height over the point's level (form.y0 to form.y1), u = how far out (form.x0 to form.x1)
+    const sm = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
+    let c = 0, far = 0;
+    for (const i of wing) { const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i); const h = sm((y - form.y0) / (form.y1 - form.y0)), u = form.x1 > form.x0 ? sm((Math.abs(x) - form.x0) / (form.x1 - form.x0)) : 1; const w = Math.pow(h, form.ph ?? 1) * Math.pow(u, form.pu ?? 1); if (w <= 0) continue; const sd = x < 0 ? -1 : 1; pos.setXYZ(i, x + sd * form.dx * w + (form.ox ? sd * form.ox.d * sm((Math.abs(x) - form.ox.a) / (form.ox.b - form.ox.a)) * sm((y - form.ox.y0) / (form.ox.y1 - form.ox.y0)) : 0), y + form.dy * w, z + (form.dz ?? 0) * (form.dzp ? Math.pow(h, form.dzp) * Math.pow(u, form.pu ?? 1) : w) + (form.dz2 ?? 0) * (form.z2y0 != null ? sm((y - form.z2y0) / (form.z2y1 - form.z2y0)) : Math.pow(h, form.dz2p ?? 6)) * u + (form.wrap ? form.wrap * h * sm((Math.abs(x) - form.wx0) / (form.wx1 - form.wx0)) : 0) + (form.pk ? (form.pk.zt != null ? -Math.max(0, z - form.pk.zt) : form.pk.d) * sm((y - form.pk.y0) / (form.pk.y1 - form.pk.y0)) * sm((Math.abs(x) - form.pk.xa) / (form.pk.xb - form.pk.xa)) * (1 - sm((Math.abs(x) - form.pk.xc) / (form.pk.xd - form.pk.xc))) : 0)); c++; far = Math.max(far, w); }
+    if (form.back) {
+      // SCRATCH B4129, the second trial: a raised wing vertex that stands before the head as the seat's eye sees it goes back along
+      // the eye's ray to form.back.m behind the head's surface (weight by its file height from form.back.y0 to y1): the jaw before the collar.
+      const headM = all.find((m) => { if (m.name !== "head") return false; for (let p = m.parent; p; p = p.parent) if (p.name === "sal_head_mount") return true; return false; });
+      pos.needsUpdate = true; s.scene.updateMatrixWorld(true);
+      const rc = new T.Raycaster(); const eye = new T.Vector3(...form.back.eye); const p = new T.Vector3(), dir = new T.Vector3();
+      let seen = 0, hit = 0, moved = 0, most = 0;
+      for (const i of wing) {
+        const wgt = sm((pos.getY(i) - form.back.y0) / (form.back.y1 - form.back.y0)); if (wgt <= 0) continue; seen++;
+        if (shirt.isSkinnedMesh && shirt.getVertexPosition) shirt.getVertexPosition(i, p); else p.fromBufferAttribute(pos, i); p.applyMatrix4(shirt.matrixWorld);
+        dir.subVectors(p, eye); const dv = dir.length(); dir.normalize();
+        rc.set(eye, dir); rc.near = 0; rc.far = dv + 0.5;
+        const h = rc.intersectObject(headM, false)[0]; if (!h) continue; hit++;
+        if (form.back.h != null) { headM.geometry.computeBoundingBox(); const bb = headM.geometry.boundingBox; const lp = headM.worldToLocal(h.point.clone()); if ((lp.y - bb.min.y) / (bb.max.y - bb.min.y) < form.back.h) continue; }
+        const want = h.distance + form.back.m; if (dv >= want) continue;
+        const by = (want - dv) * wgt; pos.setXYZ(i, pos.getX(i) + dir.x * by, pos.getY(i) + dir.y * by, pos.getZ(i) + dir.z * by); moved++; most = Math.max(most, by);
+      }
+      lines.push(`second trial: ${seen} wing vertices over the line, ${hit} with the head on the eye's ray, ${moved} moved back, the most ${(most * 1000).toFixed(1)} mm`);
+    }
+    pos.needsUpdate = true; g.computeVertexNormals(); g.computeBoundingSphere();
+    lines.push(`form trial: moved ${c} of ${wing.length} wing vertices, largest weight ${far.toFixed(2)}, with ${JSON.stringify(form)}`);
+  }
+  shots.still = v.still("eyes");
+  { const cd = new T.Vector3(); s.camera.getWorldDirection(cd); lines.push(`camera: at ${s.camera.position.toArray().map((x) => x.toFixed(4))}, looks along ${cd.toArray().map((x) => x.toFixed(5))}, fov ${s.camera.fov}, aspect ${s.camera.aspect.toFixed(4)}, near ${s.camera.near}`); }
+  const basic = (mat, extra) => new T.MeshBasicMaterial({ side: mat.side, transparent: false, depthWrite: true, toneMapped: false, fog: false, ...extra });
+  const mask = (white) => {
+    const kept = all.map((m) => m.material); const keptAttr = new Map();
+    for (const m of all) {
+      const isW = white(m);
+      const mk = (mat) => { const x = basic(mat, { color: isW === true ? 0xffffff : 0x000000 }); if (!m.isMesh || (mat.transparent && mat.opacity < 0.5)) x.visible = false; return x; };
+      if (isW && isW !== true) { // a per-vertex pick
+        const g = m.geometry, col = g.getAttribute("color"), n = col.count, c = new Float32Array(n * 3);
+        for (let i = 0; i < n; i++) { const w = isW(col, i) ? 1 : 0; c[i * 3] = w; c[i * 3 + 1] = w; c[i * 3 + 2] = w; }
+        keptAttr.set(m, col); g.setAttribute("color", new T.BufferAttribute(c, 3));
+        m.material = basic(Array.isArray(m.material) ? m.material[0] : m.material, { vertexColors: true, color: 0xffffff });
+      } else m.material = Array.isArray(m.material) ? m.material.map(mk) : mk(m.material);
+    }
+    const bg = s.scene.background, fogWas = s.scene.fog; s.scene.background = new T.Color(0, 0, 0); s.scene.fog = null;
+    renderer.setRenderTarget(null); renderer.autoClear = true; renderer.render(s.scene, s.camera);
+    const url = renderer.domElement.toDataURL("image/png");
+    s.scene.background = bg; s.scene.fog = fogWas;
+    all.forEach((m, j) => { m.material = kept[j]; }); for (const [m, col] of keptAttr) m.geometry.setAttribute("color", col);
+    return url;
+  };
+  const cream = (col, i) => col.getX(i) > 0.55 && col.getY(i) > 0.4;
+  shots.shirt = mask((m) => (m === shirt ? (m.geometry.getAttribute("color") ? cream : true) : false));
+  // B4129: the wings alone in view (every other mesh and the rest of the shirt black in front)
+  { const wset = new Uint8Array(n); for (const i of wing) wset[i] = 1;
+    const kept = all.map((m) => m.material); const keptCol = g.getAttribute("color") ?? null;
+    const c = new Float32Array(n * 3); for (let i = 0; i < n; i++) { c[i * 3] = c[i * 3 + 1] = c[i * 3 + 2] = wset[i]; }
+    g.setAttribute("color", new T.BufferAttribute(c, 3));
+    for (const m of all) { const mk = (mat) => { const x = basic(mat, m === shirt ? { vertexColors: true, color: 0xffffff } : { color: 0x000000 }); if (!m.isMesh || (mat.transparent && mat.opacity < 0.5)) x.visible = false; return x; }; m.material = Array.isArray(m.material) ? m.material.map(mk) : mk(m.material); }
+    const bg = s.scene.background, fogWas = s.scene.fog; s.scene.background = new T.Color(0, 0, 0); s.scene.fog = null;
+    renderer.setRenderTarget(null); renderer.autoClear = true; renderer.render(s.scene, s.camera);
+    shots.wing = renderer.domElement.toDataURL("image/png");
+    // the head in view with the wings not drawn (the rest of the shirt and every other mesh black in front)
+    { const headM = all.find((m) => { if (m.name !== "head") return false; for (let p = m.parent; p; p = p.parent) if (p.name === "sal_head_mount") return true; return false; });
+      const was = all.map((m) => m.material);
+      for (const m of all) { const mk = (mat) => { const x = basic(mat, m === shirt ? { vertexColors: true, color: 0xffffff } : { color: m === headM ? 0xffffff : 0x000000 });
+          if (m === shirt) { x.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace("#include <dithering_fragment>", "#include <dithering_fragment>\n if (vColor.r > 0.5) discard; gl_FragColor = vec4(0.0, 0.0, 0.0, 1.0);"); }; x.customProgramCacheKey = () => "nowing"; }
+          if (!m.isMesh || (mat.transparent && mat.opacity < 0.5)) x.visible = false; return x; };
+        const k0 = kept[all.indexOf(m)]; m.material = Array.isArray(k0) ? k0.map(mk) : mk(k0); }
+      renderer.render(s.scene, s.camera);
+      shots.headnowing = renderer.domElement.toDataURL("image/png");
+      all.forEach((m, j) => { m.material = was[j]; }); }
+    // the head alone (nothing else drawn): red = 1, green = its height in its own file from its lowest (0) to its highest (1) point
+    const head = all.find((m) => { if (m.name !== "head") return false; for (let p = m.parent; p; p = p.parent) if (p.name === "sal_head_mount") return true; return false; });
+    const vis = all.map((m) => m.visible);
+    if (head) {
+      head.geometry.computeBoundingBox(); const bb = head.geometry.boundingBox;
+      lines.push(`head file box y ${bb.min.y.toFixed(4)} to ${bb.max.y.toFixed(4)}, x ${bb.min.x.toFixed(4)} to ${bb.max.x.toFixed(4)}, z ${bb.min.z.toFixed(4)} to ${bb.max.z.toFixed(4)}`);
+      for (const m of all) m.visible = m === head;
+      const hm = basic(Array.isArray(kept[all.indexOf(head)]) ? kept[all.indexOf(head)][0] : kept[all.indexOf(head)], { color: 0xffffff });
+      hm.onBeforeCompile = (sh) => {
+        sh.uniforms.uY = { value: new T.Vector2(bb.min.y, bb.max.y) };
+        sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying float vBy;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvBy = position.y;");
+        sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying float vBy; uniform vec2 uY;").replace("#include <dithering_fragment>", "#include <dithering_fragment>\n gl_FragColor = vec4(1.0, clamp((vBy - uY.x) / (uY.y - uY.x), 0.0, 1.0), 0.0, 1.0);");
+      };
+      hm.customProgramCacheKey = () => "headalone";
+      head.material = hm;
+      renderer.render(s.scene, s.camera);
+      shots.headalone = renderer.domElement.toDataURL("image/png");
+    }
+    if (window.__probe && head) {
+      // SCRATCH B4129 probe: eye depth (0.5 to 2.5 m in red + green) of the wings alone, the head alone, the rest (no head, no wings); the wings' bind place as colour
+      const zmat = (mat, mode) => { const x = basic(mat, { color: 0xffffff, vertexColors: mode !== 0 });
+        x.onBeforeCompile = (sh) => {
+          sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying float vZ;").replace("#include <project_vertex>", "#include <project_vertex>\nvZ = -mvPosition.z;");
+          sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying float vZ;").replace("#include <dithering_fragment>", "#include <dithering_fragment>\n" + (mode === 1 || mode === 3 ? "if (vColor.g < 0.02) discard;\n" : mode === 2 ? "if (vColor.g >= 0.02) discard;\n" : "") + (mode === 3 ? "gl_FragColor = vec4(vColor.rgb, 1.0);" : "float q = clamp((vZ - 0.5) / 2.0, 0.0, 1.0) * 255.0; gl_FragColor = vec4(floor(q) / 255.0, fract(q), 1.0, 1.0);"));
+        };
+        x.customProgramCacheKey = () => "z" + mode; return x; };
+      const cb = new Float32Array(n * 3); for (const i of wing) { cb[i * 3] = (pos0[i * 3] + 0.25) / 0.5; cb[i * 3 + 1] = (pos0[i * 3 + 1] - 0.9) / 0.3; cb[i * 3 + 2] = pos0[i * 3 + 2] / 0.3; }
+      g.setAttribute("color", new T.BufferAttribute(cb, 3));
+      const k = (m) => { const k0 = kept[all.indexOf(m)]; return Array.isArray(k0) ? k0[0] : k0; };
+      const usable = (m) => m.isMesh && !(k(m).transparent && k(m).opacity < 0.5);
+      const shoot = (pick) => { for (let j = 0; j < all.length; j++) { const m = all[j]; const md = pick(m); m.visible = vis[j] && md !== null && usable(m); if (m.visible) m.material = zmat(k(m), md); } renderer.render(s.scene, s.camera); return renderer.domElement.toDataURL("image/png"); };
+      shots.zwing = shoot((m) => (m === shirt ? 1 : null));
+      shots.zhead = shoot((m) => (m === head ? 0 : null));
+      shots.zrest = shoot((m) => (m === head ? null : m === shirt ? 2 : 0));
+      shots.bind = shoot((m) => (m === shirt ? 3 : null));
+    }
+    all.forEach((m, j) => { m.material = kept[j]; m.visible = vis[j]; });
+    s.scene.background = bg; s.scene.fog = fogWas;
+    if (keptCol) g.setAttribute("color", keptCol); else g.deleteAttribute("color"); }
+  shots.head = mask((m) => { if (m.name !== "head") return false; for (let p = m.parent; p; p = p.parent) if (p.name === "sal_head_mount") return true; return false; });
+  // the collar's wings in the mesh: places of the cream vertices over y 0.93
+  const P = shirt.geometry.getAttribute("position"), C = shirt.geometry.getAttribute("color");
+  let mn = [9, 9, 9], mx = [-9, -9, -9], c = 0;
+  for (let i = 0; i < P.count; i++) { if (C && !cream(C, i)) continue; const p = [P.getX(i), P.getY(i), P.getZ(i)]; if (p[1] < 0.93 || p[2] < 0) continue; c++; for (let k = 0; k < 3; k++) { mn[k] = Math.min(mn[k], p[k]); mx[k] = Math.max(mx[k], p[k]); } }
+  lines.push(`cream vertices over y 0.93, z > 0: ${c}; min ${mn.map((x) => x.toFixed(3))}; max ${mx.map((x) => x.toFixed(3))}`);
+  return { shots, lines, dump, tick: v.state().tick };
+}, { tier, cam: { ...CAMS, w: W, h: H, dump: !!process.env.DUMP, seat: SEAT }, form: FORM });
+if (got.error) { console.log(got.error, got.lines); await browser.close(); stop(); process.exit(1); }
+for (const [k, url] of Object.entries(got.shots)) save(`${tier}.${k}.png`, url);
+console.log(`${tier}: tick ${got.tick}`);
+if (got.dump) fs.writeFileSync(path.join(out, `${tier}.wings.json`), JSON.stringify(got.dump));
+for (const l of got.lines) console.log(`${tier} ${l}`);
+for (const l of consoleLines.filter((l) => /error/i.test(l)).slice(0, 6)) console.log("page: " + l.slice(0, 300));
+await browser.close();
+stop();
+process.exit(0);
