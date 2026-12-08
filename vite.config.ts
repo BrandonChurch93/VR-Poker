@@ -84,6 +84,7 @@ const BROWSER_TESTS = [
   "tests/world.donnie.sockets.test.ts",
   "tests/world.eye.knee.test.ts",
   "tests/world.hand.fan-skin.browser.test.ts",
+  "tests/world.sal.cheek-fill.browser.test.ts",
   "tests/world.sal.bodymask.test.ts",
   "tests/world.sal.sockets.test.ts",
   "tests/world.vince.eyewhite.test.ts",
