@@ -17,7 +17,8 @@ topmost px there to the dark piece's lowest px there. Written: the median of H o
 leftQuarter[0] to leftQuarter[1] of W, the same over middle[0] to middle[1], their share (the row), the tallest
 column's place, and H over W at each tenth of W. Beside it, so that a reader can tell the lips' outline from what
 stands lit inside it: the outline's own share (a column's height from the opening's topmost to its lowest px, the
-same two places; on the copy the outline is opening_row.py's reading, teeth and px under its copyDarkUnderLum, which
+same two places, with the columns and the top and lowest rows where it was read, in the px of the picture read: the
+copy's own, or the still's cut, which starts at x 400, y 330 of the still; on the copy the outline is opening_row.py's reading, teeth and px under its copyDarkUnderLum, which
 holds the lit tongue and the lower teeth between them), and on the tiers which parts' px stand in the column at the left quarter and at the middle (rows
 under the opening's top, median Lum), the px of the lower teeth in sight and the tongue's px with their median Lum.
 The copy is seen from the front and the still from the seat, 17.8 degrees to one side (opening_row.py says so too).
@@ -57,10 +58,15 @@ def read(pc, dark, whole=None):
         yb = np.nonzero(big[:, x])[0]; yt = np.nonzero(pc[:, x])[0]; yo = np.nonzero(whole[:, x])[0]
         if len(yo): Ho[i] = yo.max() - yo.min() + 1
         if len(yb) and len(yt): H[i] = yb.max() - yt.min() + 1
-    at = lambda v, s: float(np.median(v[int(round(s[0] * (w - 1))):int(round(s[1] * (w - 1))) + 1])); a, m = at(H, K["leftQuarter"]), at(H, K["middle"]); ao, mo = at(Ho, K["leftQuarter"]), at(Ho, K["middle"])
+    T = np.full(w, np.nan); Bo = np.full(w, np.nan)
+    for i, x in enumerate(xs):
+        yo = np.nonzero(whole[:, x])[0]
+        if len(yo): T[i] = yo.min(); Bo[i] = yo.max()
+    at = lambda v, s: float(np.nanmedian(v[int(round(s[0] * (w - 1))):int(round(s[1] * (w - 1))) + 1])); a, m = at(H, K["leftQuarter"]), at(H, K["middle"]); ao, mo = at(Ho, K["leftQuarter"]), at(Ho, K["middle"])
     ten = lambda v: [round(at(v, [s / 10 - 0.03, s / 10 + 0.03]) / w, 3) for s in range(1, 10)]
     return {"theDarkPiecePx": int(big.sum()), "widthPx": w, "hAtTheLeftQuarterPx": a, "hAtTheMiddlePx": m, "leftQuarterOverMiddle": None if m == 0 else round(a / m, 3), "tallestPx": int(H.max()), "tallestAtShareOfTheWidth": round(float(np.argmax(H)) / (w - 1), 3), "hOverTheWidthAtEachTenth": ten(H),
-            "theOutline": {"heightAtTheLeftQuarterPx": ao, "heightAtTheMiddlePx": mo, "leftQuarterOverMiddle": None if mo == 0 else round(ao / mo, 3), "heightOverTheWidthAtEachTenth": ten(Ho)}, "_xs": xs}
+            "theOutline": {"heightAtTheLeftQuarterPx": ao, "heightAtTheMiddlePx": mo, "leftQuarterOverMiddle": None if mo == 0 else round(ao / mo, 3), "heightOverTheWidthAtEachTenth": ten(Ho),
+                           "inThePictureItWasReadOn": {k: {"columns": [int(xs[int(round(K[k][0] * (w - 1)))]), int(xs[int(round(K[k][1] * (w - 1)))])], "topRow": at(T, K[k]), "lowestRow": at(Bo, K[k])} for k in ("leftQuarter", "middle")}}, "_xs": xs}
 
 
 def copy(png):
