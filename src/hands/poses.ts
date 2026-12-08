@@ -111,9 +111,12 @@ export const FAN_UP = {
   lookNear: 0.987,
   /** The faces tipped back from the line to the eyes, and the tops' lean, degrees: the forearm then comes in from the lower corner at about 20 to 25 degrees above the level. */
   lookBackDeg: { left: 15, right: 25 },
-  lookLeanDeg: { left: 40, right: 14 },
+  // TRIAL (the lead's B3647 (3)): the left hand's lean 40 to 20 and its turn away 15 to 5, so the cards' left long
+  // edges in the seat's picture run 73.0 degrees from the first card's to the fifth's (59.3 before; H5's copy 77.2 by
+  // a reader's count) with the middle card's at +21.9 (+43.6 before; the copy's +20.2). The right hand's stay.
+  lookLeanDeg: { left: 20, right: 14 },
   /** The faces turned this far from the line to the eyes, away from the table's middle, degrees: at 0 the man across on the other side has them at 0.21 to 0.23 (the table calls 0.2 shown), at 15 at 0.07. */
-  lookAwayDeg: 15,
+  lookAwayDeg: { left: 5, right: 15 },
   show: { out: 0.3, above: 0.41, z: 0.6 },
   showLeanDeg: { left: 0, right: -15 },
 } as const;
@@ -156,7 +159,7 @@ export const lookPose = (side: HandSide, c: ShowcaseConfig, grip: Grip, eyes: Ve
     const at: Vec3 = near ? add(eyes, scale(sub(held, eyes), FAN_UP.lookNear)) : held;
     // from the line to his eyes the faces are turned a little away from the table's middle, about the upright, so that
     // the man across on the other side has no sight of them (the table's fanShownTo: backs to the men)
-    const toEyes = rot(qAxis([0, 1, 0], (sideX(side) * FAN_UP.lookAwayDeg * Math.PI) / 180), norm(sub(eyes, at)));
+    const toEyes = rot(qAxis([0, 1, 0], (sideX(side) * FAN_UP.lookAwayDeg[side] * Math.PI) / 180), norm(sub(eyes, at)));
     const across = norm(cross([0, 1, 0], toEyes));
     const back = (FAN_UP.lookBackDeg[side] * Math.PI) / 180;
     return fanUp(side, grip, at, add(scale(toEyes, Math.cos(back)), scale(cross(toEyes, across), Math.sin(back))), FAN_UP.lookLeanDeg[side]);

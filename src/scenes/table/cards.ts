@@ -537,7 +537,7 @@ export const FAN = {
    */
   playerStep: 0.33,
   /** How far below a card's middle the fan's pivot is, metres. */
-  pivotM: 0.075,
+  pivotM: 0.064, // READING ONLY, not for the join and not the table's number (0.075): for one picture of the hands' plate search
   /** Each card sits this far in front of the one before, so no two share a plane. */
   layerM: 0.0006,
 } as const;

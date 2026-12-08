@@ -95,16 +95,16 @@ export const FAN_HOLD_STEP = 0.2;
 export const FAN_HOLD_WIDE_STEP = 0.33;
 export const FAN_HOLD_WIDE: Record<HandSide, readonly { p: Vec3; q: Quat; curl: FiveFingers }[]> = {
   left: [
-    // 1: pad on the top card 0.20 / 0.30 (394 / 3666), on any card 0.20 / 0.30; index 0.23 / 0.27; middle 0.28 / 0.21; cut: thumb root -3.38 / -3.14, palm -4.22 / -4.19
-    { p: [0.00265, -0.02722, -0.06239], q: [0.111132, 0.104223, 0.974858, -0.162601], curl: [0.507, 0.363, 0.202, 0.318, 0.800] },
-    // 2: pad on the top card 0.20 / 0.30 (394 / 3666), on any card 0.20 / 0.30; index 0.23 / 0.27; middle 0.28 / 0.21; cut: thumb root -2.44 / -2.35, palm -3.62 / -3.25
-    { p: [0.00630, -0.02537, -0.06320], q: [0.030420, 0.090470, 0.980701, -0.170636], curl: [0.507, 0.135, 0.197, 0.312, 0.800] },
-    // 3: pad on the top card 0.20 / 0.30 (394 / 3666), on any card 0.20 / 0.30; index 0.23 / 0.27; middle 0.28 / 0.21; cut: thumb root -2.44 / -2.35, palm -3.62 / -3.25
-    { p: [0.00996, -0.02340, -0.06334], q: [-0.050500, 0.076100, 0.979872, -0.177511], curl: [0.507, 0.129, 0.197, 0.312, 0.800] },
-    // 4: pad on the top card 0.20 / 0.30 (394 / 3666), on any card 0.20 / 0.30; index 0.23 / 0.27; middle 0.28 / 0.21; cut: thumb root -2.44 / -2.35, palm -3.62 / -3.25
-    { p: [0.01354, -0.02134, -0.06281], q: [-0.131076, 0.061213, 0.972378, -0.183179], curl: [0.507, 0.129, 0.197, 0.312, 0.800] },
-    // 5: pad on the top card 0.20 / 0.30 (394 / 3666), on any card 0.20 / 0.30; index 0.23 / 0.27; middle 0.28 / 0.21; cut: thumb root -2.44 / -2.35, palm -3.62 / -3.25
-    { p: [0.01693, -0.01923, -0.06163], q: [-0.210760, 0.045910, 0.958269, -0.187600], curl: [0.507, 0.129, 0.197, 0.312, 0.800] },
+    // 1: READING ONLY, not for the join: the plate of the search at lean 20, turn away 5, the cards' common foot at 64 mm
+    { p: [0.01404, -0.01429, -0.07399], q: [0.041600, 0.152413, 0.985640, 0.059611], curl: [0.436, 0.204, 0.175, 0.156, 0.800] },
+    // 2: READING ONLY, not for the join: the plate of the search at lean 20, turn away 5, the cards' common foot at 64 mm
+    { p: [0.01640, -0.01397, -0.07414], q: [-0.039765, 0.156807, 0.985716, 0.046848], curl: [0.436, 0.198, 0.171, 0.156, 0.800] },
+    // 3: READING ONLY, not for the join: the plate of the search at lean 20, turn away 5, the cards' common foot at 64 mm
+    { p: [0.01873, -0.01352, -0.07392], q: [-0.120859, 0.160134, 0.979087, 0.033767], curl: [0.436, 0.193, 0.171, 0.156, 0.800] },
+    // 4: READING ONLY, not for the join: the plate of the search at lean 20, turn away 5, the cards' common foot at 64 mm
+    { p: [0.02098, -0.01296, -0.07336], q: [-0.201131, 0.162372, 0.965797, 0.020456], curl: [0.436, 0.193, 0.171, 0.156, 0.800] },
+    // 5: READING ONLY, not for the join: the plate of the search at lean 20, turn away 5, the cards' common foot at 64 mm
+    { p: [0.02308, -0.01227, -0.07247], q: [-0.280034, 0.163506, 0.945938, 0.007006], curl: [0.436, 0.193, 0.171, 0.156, 0.800] },
   ],
   right: [
     // 1: pad on the top card 0.22 / 0.28 (361 / 3592), on any card 0.22 / 0.28; index 0.15 / 0.34; middle - / -; cut: thumb root -5.81 / -5.52, palm -2.46 / -2.51
