@@ -6,7 +6,8 @@ line (the points the file names in extras.skinBehindTheLips, part 0) is multipli
 but for the points that go with the jaw (jawOpen's move under goesWithTheJawUnderM) and stand within keepLowerMiddleWithinM
 of the middle at rest: the lower lip's middle, where lip_band.py's step lies, keeps its colour. No point is added, no place,
 no move and no texel changes, and each file keeps its count of bytes. The line's own points (those of the skin behind that
-share a triangle with the skin before) are shaded with the rest, as they were on the sheet that was read."""
+share a triangle with the skin before it, places taken as one across a seam) keep their colour (lead's B2956 (4), B3009
+(1)); lip_shade_row.py is the row."""
 import sys, os, json, struct, hashlib, subprocess
 import numpy as np
 sys.dont_write_bytecode = True
@@ -30,11 +31,16 @@ def one(src, dst):
         ix = np.frombuffer(bytes(raw), DT[sp["indices"]["componentType"]], sp["count"], b0 + bi.get("byteOffset", 0) + sp["indices"].get("byteOffset", 0)).astype(int)
         J[ix] = np.frombuffer(bytes(raw), "<f4", sp["count"] * 3, b0 + bv.get("byteOffset", 0) + sp["values"].get("byteOffset", 0)).reshape(-1, 3)
     sb = np.zeros(n, bool); sb[np.array(ex["skinBehindTheLips"], int)] = True; sb &= part == 0
-    kept = sb & (J[:, 1] < C["goesWithTheJawUnderM"]) & (np.abs(P[:, 0]) < C["keepLowerMiddleWithinM"]); f = np.ones(n); f[sb & ~kept] = C["factor"]
+    kept = sb & (J[:, 1] < C["goesWithTheJawUnderM"]) & (np.abs(P[:, 0]) < C["keepLowerMiddleWithinM"])
+    tris = dense(pr["indices"]).reshape(-1, 3).astype(int); key = {}; grp = np.arange(n)
+    for i in np.nonzero(part == 0)[0]: grp[i] = key.setdefault(tuple(np.round(P[i] * 1e6).astype(np.int64)), i)
+    sbg = np.zeros(n, bool); np.logical_or.at(sbg, grp, sb); G = grp[tris[(part[tris] == 0).all(1)]]; mixed = G[sbg[G].any(1) & ~sbg[G].all(1)]
+    line = np.zeros(n, bool); line[mixed.ravel()] = True; line = line[grp] & sbg[grp] & (part == 0)
+    f = np.ones(n); f[sb & ~kept & ~line] = C["factor"]
     o, ac = where(pr["attributes"]["COLOR_0"]); assert ac["componentType"] == 5121 and ac["type"] == "VEC4"
     col = np.frombuffer(bytes(raw), "u1", n * 4, o).reshape(-1, 4).copy(); was = col.copy(); col[:, :3] = np.round(col[:, :3] * f[:, None]).astype(np.uint8); raw[o:o + n * 4] = col.tobytes()
     open(dst, "wb").write(bytes(raw))
-    return {"skinBehindTheLips": int(sb.sum()), "keptAtTheLowerMiddle": int(kept.sum()), "pointsWhoseColourChanged": int((col != was).any(1).sum()), "pointsWhoseColourChangedOutsideTheSkinBehind": int(((col != was).any(1) & ~sb).sum()),
+    return {"skinBehindTheLips": int(sb.sum()), "keptAtTheLowerMiddle": int(kept.sum()), "theLinesOwnPointsKept": int((line & sb & ~kept).sum()), "pointsWhoseColourChanged": int((col != was).any(1).sum()), "pointsWhoseColourChangedOutsideTheSkinBehind": int(((col != was).any(1) & ~sb).sum()),
             "bytesBeforeAndAfter": [os.path.getsize(src), os.path.getsize(dst)], "gitBlobBeforeAndAfter": [subprocess.check_output(["git", "hash-object", p]).decode().strip() for p in (src, dst)],
             "sha256After": hashlib.sha256(open(dst, "rb").read()).hexdigest()}
 
