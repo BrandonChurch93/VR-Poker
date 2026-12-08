@@ -14,8 +14,20 @@
 //
 // No browser and no picture. The game's own step takes the fan and holds it up to look (as
 // tests/hands.fan-spots.test.ts does); the hand's file of each tier is posed with what the step left in the world; the
-// five cards and every face of the hand's clay are drawn from the seat's eyes into 480 x 480 points, the nearer
-// winning. On the plate's trial rows this gives 0.153 (rough) and 0.151 (film) against the stills' 0.147 and 0.152.
+// five cards and every face of the hand's clay are drawn from the seat's eyes into points, the nearer winning.
+//
+// THE LENS is the page's own (the lead's B3544 (1)): from the eyes the way of room.v1 (src/capture/gamescene.ts), 70
+// degrees upright, 16 to 9, 680 x 382 points, as the rough still has them. It was a lens turned at the fan's middle
+// (480 x 480 points, one unit wide at one unit off). The fan stands low and to the left of the page's lens, and a
+// picture stretches what stands off its middle, so the turned lens did not count what the still shows. With the
+// lens the depth is mended too: across a flat face it runs straight in 1/z, and the count ran it straight in z,
+// which set a card up to 2 mm too far: on the turned plate 242 (rough) and 274 (film) points of the fingers behind
+// the fan were counted before it through this lens.
+// MEASURED, rough / film: the hold of agent/blender-hands 0.180 / 0.178 (it read 0.167 / 0.166; its stills by the
+// picture's measure 0.160 / 0.164); the turned plate of e01db7e4 0.117 / 0.116 (it read 0.099 / 0.099; its film still
+// by the picture's measure 0.127). The cards' box in the frame by this count against the stills': the hold x 0.200
+// to 0.369, y 0.618 to 0.809 against x 0.199 to 0.367, y 0.622 to 0.796; the turned plate x 0.194 to 0.400, y 0.597
+// to 0.901 against x 0.195 to 0.399, y 0.599 to 0.895.
 import { beforeAll, describe, expect, it } from "vitest";
 import * as THREE from "three";
 import { cardsAt, loadClay, type Clay } from "../pipeline/look/bench/hands_tools/hold_fit";
@@ -26,6 +38,7 @@ import { handsBench } from "../src/hands/bench";
 import { builtHandPose } from "../src/hands/built";
 import { poseClayHand } from "../src/hands/clay-pose";
 import { FAN_HOLD_WIDE_STEP } from "../src/hands/grips";
+import { gameViews } from "../src/capture/views";
 import { toRoom } from "../src/hands/math";
 import { scriptedHands } from "../src/hands/sources/scripted";
 import { moreOf } from "../src/hands/system";
@@ -63,7 +76,8 @@ const heldUpToLook = () => {
   } finally { tablePort.shape = shapeOf; tablePort.near = nearOf; tablePort.all = allOf; }
 };
 
-const N = 480, HALF = 0.5;
+const W = 680, H = 382, ASPECT = W / H;
+const TAN = Math.tan(((config.formats.seatFovDegrees / 2) * Math.PI) / 180);
 /** From the seat's eyes: the share of the outline round the cards that show (their convex hull) that the hand fills. */
 const coverOf = (clay: Clay, held: ReturnType<typeof heldUpToLook>) => {
   poseClayHand(clay.rig, "left", held.drawn.wrist, held.drawn.pinch, held.drawn.curl, held.drawn.around);
@@ -75,22 +89,24 @@ const coverOf = (clay: Clay, held: ReturnType<typeof heldUpToLook>) => {
     const q = wq.clone().multiply(new THREE.Quaternion(...c.q)), p = new THREE.Vector3(...toRoom(held.drawn.wrist, c.p));
     return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => new THREE.Vector3((a! * CARD[0]) / 2, CARD[1] / 2, (b! * CARD[2]) / 2).applyQuaternion(q).add(p));
   });
-  const mid = quads.flat().reduce((s, v) => s.add(v), new THREE.Vector3()).multiplyScalar(1 / (quads.length * 4));
+  // the page's own lens: from the eyes the way of room.v1 (src/capture/gamescene.ts), the seat's upright angle, 16 to 9
   const eye = new THREE.Vector3(...EYES);
-  const view = new THREE.Matrix4().lookAt(eye, mid, new THREE.Vector3(0, 1, 0)).setPosition(eye).invert();
-  const depth = new Float32Array(N * N).fill(Infinity), id = new Uint8Array(N * N);
-  const pr = (v: THREE.Vector3) => { const c = v.clone().applyMatrix4(view); const z = -c.z; return [((c.x / z + HALF) / (2 * HALF)) * N, ((-c.y / z + HALF) / (2 * HALF)) * N, z] as const; };
+  const v1 = gameViews["room.v1"]!;
+  const ahead = new THREE.Vector3(v1.aim[0] - v1.from[0], v1.aim[1] - v1.from[1], v1.aim[2] - v1.from[2]).add(eye);
+  const view = new THREE.Matrix4().lookAt(eye, ahead, new THREE.Vector3(0, 1, 0)).setPosition(eye).invert();
+  const depth = new Float32Array(W * H).fill(Infinity), id = new Uint8Array(W * H);
+  const pr = (v: THREE.Vector3) => { const c = v.clone().applyMatrix4(view); const z = -c.z; return [((c.x / z / (TAN * ASPECT) + 1) / 2) * W, ((-c.y / z / TAN + 1) / 2) * H, z] as const; };
   const tri = (a: readonly number[], b: readonly number[], c: readonly number[], which: number) => {
-    const x0 = Math.max(0, Math.floor(Math.min(a[0]!, b[0]!, c[0]!))), x1 = Math.min(N - 1, Math.ceil(Math.max(a[0]!, b[0]!, c[0]!)));
-    const y0 = Math.max(0, Math.floor(Math.min(a[1]!, b[1]!, c[1]!))), y1 = Math.min(N - 1, Math.ceil(Math.max(a[1]!, b[1]!, c[1]!)));
+    const x0 = Math.max(0, Math.floor(Math.min(a[0]!, b[0]!, c[0]!))), x1 = Math.min(W - 1, Math.ceil(Math.max(a[0]!, b[0]!, c[0]!)));
+    const y0 = Math.max(0, Math.floor(Math.min(a[1]!, b[1]!, c[1]!))), y1 = Math.min(H - 1, Math.ceil(Math.max(a[1]!, b[1]!, c[1]!)));
     const den = (b[1]! - c[1]!) * (a[0]! - c[0]!) + (c[0]! - b[0]!) * (a[1]! - c[1]!);
     if (Math.abs(den) < 1e-12) return;
     for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
       const px = x + 0.5, py = y + 0.5;
       const l0 = ((b[1]! - c[1]!) * (px - c[0]!) + (c[0]! - b[0]!) * (py - c[1]!)) / den, l1 = ((c[1]! - a[1]!) * (px - c[0]!) + (a[0]! - c[0]!) * (py - c[1]!)) / den, l2 = 1 - l0 - l1;
       if (l0 < 0 || l1 < 0 || l2 < 0) continue;
-      const z = l0 * a[2]! + l1 * b[2]! + l2 * c[2]!;
-      if (z < depth[y * N + x]!) { depth[y * N + x] = z; id[y * N + x] = which; }
+      const z = 1 / (l0 / a[2]! + l1 / b[2]! + l2 / c[2]!); // a flat face's depth runs straight in 1/z over the picture, not in z
+      if (z < depth[y * W + x]!) { depth[y * W + x] = z; id[y * W + x] = which; }
     }
   };
   for (const q of quads) { const p = q.map(pr); tri(p[0]!, p[1]!, p[2]!, 1); tri(p[0]!, p[2]!, p[3]!, 1); }
@@ -102,7 +118,7 @@ const coverOf = (clay: Clay, held: ReturnType<typeof heldUpToLook>) => {
   // the outline round the cards that show: the convex hull of their pixels
   const edge: [number, number][] = [];
   let white = 0;
-  for (let y = 0; y < N; y++) { let lo = -1, hi = -1; for (let x = 0; x < N; x++) if (id[y * N + x] === 1) { white++; if (lo < 0) lo = x; hi = x; } if (lo >= 0) edge.push([lo, y], [hi, y]); }
+  for (let y = 0; y < H; y++) { let lo = -1, hi = -1; for (let x = 0; x < W; x++) if (id[y * W + x] === 1) { white++; if (lo < 0) lo = x; hi = x; } if (lo >= 0) edge.push([lo, y], [hi, y]); }
   edge.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
   const cross = (o: [number, number], a: [number, number], b: [number, number]) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
   const lower: [number, number][] = [], upper: [number, number][] = [];
@@ -110,12 +126,12 @@ const coverOf = (clay: Clay, held: ReturnType<typeof heldUpToLook>) => {
   for (const p of [...edge].reverse()) { while (upper.length >= 2 && cross(upper[upper.length - 2]!, upper[upper.length - 1]!, p) <= 0) upper.pop(); upper.push(p); }
   const hull = [...lower.slice(0, -1), ...upper.slice(0, -1)];
   let inHull = 0, hand = 0;
-  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     let inside = true;
     for (let k = 0; k < hull.length && inside; k++) if (cross(hull[k]!, hull[(k + 1) % hull.length]!, [x, y]) < 0) inside = false;
     if (!inside) continue;
     inHull++;
-    if (id[y * N + x] === 2) hand++;
+    if (id[y * W + x] === 2) hand++;
   }
   return { share: hand / inHull, inHull, hand, white };
 };
