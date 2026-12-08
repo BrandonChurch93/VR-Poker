@@ -1856,3 +1856,51 @@ lead's, I change no row.
 own frame): 4,917 points at 4,079 places; 468 places with doubled points, 27 of them come apart (0.019 to 0.870 mm, median 0.240); 157 open edges;
 115 edges shared by 3 or more triangles; 42 T-joins of 12,130 edges. His 9 dot px are not read (no pose of his in my tools). By B3742 (3) his dots
 are the second mouth's to read on the join's head; far_ticks.mjs, far_frame_man.mjs, fardots.sh, fardots2.sh and fardots.py were mailed to him.
+
+### After the three draws: an edge-on triangle of the inside at each dot's sample (8:29 AM MT, Dec 8)
+No draw: vedgeon.py and vedgescan.py in vsliver.py's pose (vposecheck.py: the pose is the page's), head f12b7c71, the usual four sample places of a
+4-sample drawer (STATED: 0.375,0.125; 0.875,0.375; 0.125,0.625; 0.625,0.875 in the px; the bench's own places are not measured). MEASURED:
+- At each of the nine px a triangle of the inside that faces the eye and is thinner than a quarter px in the picture stands at a sample's place or
+  within 0.09 px of one: 11914 (upper row; 60.5 px long, 0.237 px thin; holds sample 1's place at all five px of the line); 10720 and 10959 (gum;
+  0.006 and 0.121 px thin; 0.08 px from sample 1's place at 383,497); 9768 and 9767 (hollow; 0.16 px thin; 0.03 and 0.09 px from sample 2's place
+  at 671,443); 9867 (hollow; 35.6 px long, 0.005 px thin; 0.04 px from sample 2's place at 654,594); 8862 (hollow; 0.223 px thin; holds sample 0's
+  place at 627,635, where the stills name one of the other pair: my pose is not exact to a quarter px).
+  The six dots that the cover 0.5 keeps are the six nearest sample 1's place; of the three the inverted 0.5 keeps, two are nearest sample 2's.
+- Each stands 12.7 to 53.5 mm behind the skin at its nearest point, and its depth changes by 28 to 2,466 mm for one px across the picture (it is
+  seen nearly edge-on), so its plane carried on meets the skin's depth within the same px.
+- 11914 by vedgescan.py: it holds 30 sample places in 30 px (8, 8, 7, 7 by sample). Where its plane's depth read at the px's corner is before the
+  skin: 8 places, all sample 1's, 5 of them the stills' five dots (the other three: 580,459; 582,481; 583,490). Where it is behind the skin: 22
+  places, 0 dots. At the sample's own place the plane is 15.7 to 21.4 mm behind the skin at all 30.
+  The same corner reading does NOT sort the other four dots (8862's dot reads +32.0 mm at the corner, -2.4 mm at the px's middle; 9768, 9767 read
+  behind at the corner; 10720 and 9867 hold no sample place in my pose). Their depth falls the other way across the picture than 11914's.
+So what is seen: one sample of a px, of the two middle ones, takes a thin edge-on triangle's depth as if read up to about three quarters of a px to
+the side of the sample's place, which for these triangles is 20 mm and more and brings them before the skin. Whether the drawer reads the depth at
+another sample's place, at the px's corner, or errs otherwise is UNKNOWN; no print of the drawer's own rule was made. The triangles named are the
+inside's as f12b7c71 holds it.
+
+### B3746 (3), owed: the skin map's alpha (valpha.py; the file's own bytes, no draw)
+f12b7c71's material clay_head: alphaMode not named (OPAQUE by the format), alphaCutoff not named, doubleSided false. Its base colour map is a JPEG,
+1,024 by 1,024, RGB: no alpha channel in the file; least alpha over the whole map 255, 0 texels under 255. Texels under the px's middles (skin
+triangle, uv, texel, alpha; least alpha in the 3 by 3): 671,443 (2461; 0.7233,0.1842; 740,188) 255; 383,497 (2824; 0.4555,0.4982; 466,510) 255;
+654,594 (4115; 0.7021,0.0764; 718,78) 255; 627,635 (2617; 0.7129,0.0493; 730,50) 255; plain cheek 600,470 (2560; 779,172) 255; 640,500 (4028;
+765,159) 255; 620,600 (1576; 737,75) 255.
+
+### B3718 (4): Vince's dark strip parted into the lip's skin and the piece's px (vstrip.py; vrow.sh's stills, no draw)
+The strip as vwidth.py counts it (Lum under 60 in the 0.05 mouth-widths straight above the upper row's top px, middle 40 percent of the row), the
+row taken from the part mask; each dark px named by what the part mask's still shows there. The medians a column equal vwidth.py's in all 12 cells.
+| cell | dark px a column (of the row's height) | dark px in all | of them the skin's | of them the piece's | skin's median Lum in the window / in the band above |
+|---|---|---|---|---|---|
+| base rough front | 7 (0.28) | 692 | 659 (0.95) | hollow 33 | 65 / 160 |
+| base rough seat13 | 7 (0.26) | 673 | 649 (0.96) | hollow 17, gum 7 | 62 / 130 |
+| base rough seat26 | 3 (0.23) | 156 | 153 (0.98) | hollow 3 | 63 / 128 |
+| base film front | 13 (0.57) | 1,281 | 1,281 (1.00) | 0 | 19 / 113 |
+| base film seat13 | 13 (0.50) | 1,224 | 1,224 (1.00) | 0 | 11 / 68 |
+| base film seat26 | 6 (0.50) | 295 | 295 (1.00) | 0 | 12 / 67 |
+| VT58 rough front | 6 (0.19) | 508 | 508 (1.00) | 0 | 70 / 161 |
+| VT58 rough seat13 | 7 (0.22) | 594 | 592 (1.00) | 0 (2 px of part 6) | 62 / 133 |
+| VT58 rough seat26 | 3 (0.19) | 135 | 135 (1.00) | 0 | 63 / 131 |
+| VT58 film front | 12 (0.41) | 1,037 | 1,037 (1.00) | 0 | 21 / 116 |
+| VT58 film seat13 | 13 (0.42) | 1,105 | 1,105 (1.00) | 0 | 12 / 73 |
+| VT58 film seat26 | 6 (0.40) | 267 | 267 (1.00) | 0 | 13 / 72 |
+So the strip is the upper lip's own skin, dark (95 to 100 percent of its dark px in every cell; the piece's are 0 to 5 percent, on the base's rough
+only). Why the skin is dark there (its own turn from the light, or a shade cast on it) is not parted by this print.
