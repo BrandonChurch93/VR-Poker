@@ -176,6 +176,27 @@
      "at": []
     }
    }
+  },
+  "jawOpen_of_vertices_6614_and_3493_as_the_skins": {
+   "rawSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "fittedSha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+   "joinsTree": "94874d6884dee678dcef2e223b8900fbaa49c8cf",
+   "rows": {
+    "asTheFrameStandsIt": {
+     "row": "rough: at his 36 widest spoken mouths, his laugh's peak and the peak of B2307 (4), his head down on his cards as the frame stands it, 0 px of his body stand inside the opening",
+     "status": "passed",
+     "mouths": 0,
+     "px": 0,
+     "at": []
+    },
+    "down30": {
+     "row": "rough: at his 36 widest spoken mouths, his laugh's peak and the peak of B2307 (4), his head 30 degrees down, the steepest the game holds, 0 px of his body stand inside the opening",
+     "status": "passed",
+     "mouths": 0,
+     "px": 0,
+     "at": []
+    }
+   }
   }
  },
  "tool": "pipeline/heads/donnie/tripo/neck_rows_on_the_join.py",
