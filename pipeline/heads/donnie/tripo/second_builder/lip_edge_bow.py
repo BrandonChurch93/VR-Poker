@@ -15,7 +15,10 @@ at the record's weights, the camera's place, aim and the number handed to setCam
   through the camera. W = the px between them along the picture's x. THE UPPER LIP = the skin points that the shape jawOpen at 1
   moves down by under --jaw mm (3: the jaw does not carry them; the lip's foot moves 1 to 2 mm with the jaw, so 1 mm would read a
   point higher on the lip) and whose rest place stands from --down mm under to --up mm over the
-  corners' rest line (not the nose). THE EDGE AT THE MIDDLE = of the upper lip's points whose px x stands within 0.05 W of the
+  corners' rest line (not the nose) and in the head's front half (rest z over 0; added 3:30 PM MT, Dec 8: from the seat the
+  nape's points fall on the same px columns, and on trial x1, whose lip's foot stands higher, the rule without it took the nape's
+  point 2246, rest z -165.9, for the edge; on the film ecafd11e the edge's point is 4349 with it and without it and the numbers
+  sent, 12.0 px = 0.079 W, are the same). THE EDGE AT THE MIDDLE = of the upper lip's points whose px x stands within 0.05 W of the
   corners' midpoint: the lowest px in the picture (the lip's foot as the camera sees it). bow = (the edge's px y - the corner line's
   px y at the midpoint) / W; over 0 = the edge hangs under the corner line; under 0 = it stands over it.
 The rule does not ask whether the edge's point is SEEN: at the laugh's peak the lowest such point stands behind the teeth (read
@@ -50,7 +53,7 @@ def read(still, glb, up, down, jaw):
     if len(loop) < 8: return rec, {'why': 'the loop holds %d points' % len(loop)}
     a = loop[np.argmin(rest[loop, 0])]; b = loop[np.argmax(rest[loop, 0])]; ca, cb = (px[a], px[b]) if px[a][0] < px[b][0] else (px[b], px[a]); W = float(cb[0] - ca[0]); mid = float((ca[0] + cb[0]) / 2); line = float((ca[1] + cb[1]) / 2)
     ra, rb = rest[a] * 1000, rest[b] * 1000; rl = lambda x: ra[1] + (rb[1] - ra[1]) * (x - ra[0]) / (rb[0] - ra[0]); R = rest[skin] * 1000; over = R[:, 1] - rl(R[:, 0])
-    sel = skin[(jy[skin] > -jaw) & (over >= -down) & (over <= up) & (np.abs(px[skin, 0] - mid) <= 0.05 * W)]
+    sel = skin[(jy[skin] > -jaw) & (over >= -down) & (over <= up) & (R[:, 2] > 0) & (np.abs(px[skin, 0] - mid) <= 0.05 * W)]
     if not len(sel): return rec, {'why': 'no skin point of the upper lip within 0.05 W of the midpoint', 'W': round(W, 1)}
     e = sel[np.argmax(px[sel, 1])]; rnd = lambda v, n=1: [round(float(q), n) for q in v]
     return rec, {'loopPoints': int(len(loop)), 'cornersPoints': [int(a), int(b)], 'cornersAtRestMm': [rnd(ra), rnd(rb)], 'cornersPx': [rnd(ca), rnd(cb)], 'W': round(W, 1), 'midpointPxX': round(mid, 1), 'cornerLinePxYAtTheMidpoint': round(line, 1),
