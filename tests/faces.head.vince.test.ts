@@ -27,6 +27,8 @@ import * as facesNames from "../src/faces/names";
 import { config } from "../src/core/config";
 import type { Vec3, World } from "../src/core/world";
 import { HEAD_NUMBERS_STATED, faceAt } from "../src/faces";
+import * as facesAll from "../src/faces";
+import * as facesLive from "../src/faces/live";
 import type { FaceWorld, Seat } from "../src/faces";
 import { readPerformance } from "../src/faces/performance";
 import { playMenNight } from "../src/scenes/sal/puppet/night";
@@ -268,6 +270,63 @@ const nearestTo = (places: readonly number[][], P: Float32Array, tris: readonly 
   return { m, at };
 };
 
+/**
+ * The faces' own laugh at its peak (lead's B3855 (1)): the hold and the pulse of src/faces/live.ts LAUGH_MIX_BY_MAN.Vince,
+ * summed a shape. No number of it stands here; where the faces' file on this line gives no such mix this is null and a
+ * row that needs it reads red by that name.
+ */
+type LaughMix = { readonly hold: Readonly<Record<string, number>>; readonly pulse: Readonly<Record<string, number>> };
+const FACES_OWN_LAUGH: Record<string, number> | null = (() => {
+  const mix = (facesLive as unknown as { LAUGH_MIX_BY_MAN?: Record<string, LaughMix> }).LAUGH_MIX_BY_MAN?.Vince;
+  if (!mix) return null;
+  const out: Record<string, number> = {};
+  for (const part of [mix.hold, mix.pulse]) for (const [name, w] of Object.entries(part)) out[name] = (out[name] ?? 0) + w;
+  return out;
+})();
+const NO_OWN_LAUGH = "the faces' file gives no laugh of his own (src/faces/live.ts LAUGH_MIX_BY_MAN.Vince)";
+
+/**
+ * The seat's eye as the page poses the head in a cell (lead's B3855 (1)), taken from the faces' file and from nowhere
+ * else: seatEyeInHead(man, cell) of src/faces/names.ts or src/faces/index.ts gives the seat camera's place in the head
+ * file's own space in metres and the camera's up there. No number of it stands here; where the faces' file gives none
+ * this is null and a row that needs it reads red by that name.
+ */
+type SeatEye = { readonly placeM: readonly number[]; readonly up: readonly number[] };
+const FACES_SEAT_EYE: ((man: string, cell: string) => SeatEye | null) | null =
+  (facesNames as unknown as { seatEyeInHead?: (man: string, cell: string) => SeatEye | null }).seatEyeInHead ??
+  (facesAll as unknown as { seatEyeInHead?: (man: string, cell: string) => SeatEye | null }).seatEyeInHead ??
+  null;
+const NO_SEAT_EYE = "the faces' file gives no seat's eye (seatEyeInHead) for this cell";
+
+/**
+ * The seat's picture of the head's space: a pinhole at the eye's place aimed at a place of the head, across to the
+ * camera's right and up by its up. seen gives a place's two picture lengths in metres at the aim's depth; depthShare how
+ * much smaller a length at a place is drawn than one at the aim; toEye the unit line from a place to the eye.
+ */
+const seatPicture = (eye: SeatEye, aim: readonly number[]) => {
+  const dot = (u: readonly number[], v: readonly number[]) => u[0]! * v[0]! + u[1]! * v[1]! + u[2]! * v[2]!;
+  const cross = (u: readonly number[], v: readonly number[]) => [u[1]! * v[2]! - u[2]! * v[1]!, u[2]! * v[0]! - u[0]! * v[2]!, u[0]! * v[1]! - u[1]! * v[0]!];
+  const unit = (u: readonly number[]) => {
+    const size = Math.hypot(u[0]!, u[1]!, u[2]!);
+    return [u[0]! / size, u[1]! / size, u[2]! / size];
+  };
+  const from = (p: readonly number[]) => [p[0]! - eye.placeM[0]!, p[1]! - eye.placeM[1]!, p[2]! - eye.placeM[2]!];
+  const forward = unit(from(aim));
+  const across = unit(cross(forward, eye.up));
+  const up = cross(across, forward);
+  const depth = dot(from(aim), forward);
+  return {
+    seen: (p: readonly number[]) => {
+      const d = from(p);
+      const z = dot(d, forward);
+      return [(dot(d, across) * depth) / z, (dot(d, up) * depth) / z];
+    },
+    depthShare: (p: readonly number[]) => depth / dot(from(p), forward),
+    toEye: (p: readonly number[]) => unit([eye.placeM[0]! - p[0]!, eye.placeM[1]! - p[1]!, eye.placeM[2]! - p[2]!]),
+    offTheFrontDeg: (Math.acos(Math.min(1, Math.max(-1, -forward[2]!))) * 180) / Math.PI,
+  };
+};
+
 /** The points through the flesh with a face on, each with its depth in metres. */
 const through = (prim: GlbPrimitive, numbers: Numbers, face: Readonly<Record<string, number>>, moved?: (P: Float32Array, hard: number[]) => void): number[] => {
   const { tris, hard } = softAndHard(prim, numbers);
@@ -439,56 +498,76 @@ for (const tier of ["film", "rough"] as const) {
     const mm = (m: number) => (m * 1000).toFixed(2);
 
     // The stick beside F2's, cell by cell (lead's B1696 (2)): its thickness and its length outside the lips as shares of the
-    // mouth's width, and its slope, all as the seat sees them (the picture's across is (0.947, 0, 0.322) and its up
-    // (-0.011, 0.999, 0.034) in the head's space, the head turned as the proofs turn it). The mouth's width is between the two
-    // ends of the lips' rim. Outside the lips: from the place on the stick's middle line nearest a lip's showing skin (the
-    // further of the two lips in a shut face, the lower lip in the laugh) to its outer end.
+    // mouth's width, and its slope, all as the seat sees them. The seat's eye is the page's own in each cell (lead's
+    // B3855 (1)): the seat camera's place in the head's space as the page poses the head there, taken from the faces' file
+    // (FACES_SEAT_EYE), the head drawn through a pinhole at that place aimed at the middle between the mouth's corners.
+    // The laugh's cell is read on the faces' own laugh (FACES_OWN_LAUGH), the other three on F2's faces as the presets
+    // hold them. Until B3855 the row read every cell from one eye fixed in the head's space, (-0.3222, -0.0354, 0.9460),
+    // the head turned 18.8 degrees off its front as the proofs turn it; the page's eye at the laugh's still stands 2.2
+    // degrees off the front, and from the fixed eye the slope read 25.1 degrees where the page draws 30.5.
+    // The mouth's width is between the two ends of the lips' rim. Outside the lips: from the place on the stick's middle
+    // line nearest a lip's showing skin (the further of the two lips in a shut face, the lower lip in the laugh) to its
+    // outer end.
     // F2's own, read off its four panels on a 10 px grid at 8x (give or take 2 px): the mouth 185 / 159 / 135 / 162.5 px wide
     // (laugh / neutral / scowl / side-eye); the stick 10 / 10.2 / 9 / 9.9 px thick; 56.4 / 66 / 63.2 / 70 px outside the
     // lips; sloping 30.2 / 32.0 / 34.7 / 31.0 degrees. Give or take here: 0.015 of the mouth's width on the thickness, 0.06 on
     // the length, 5 degrees on the slope.
-    const F2S_STICK: Record<string, { face: Readonly<Record<string, number>>; thick: number; outside: number; slopeDeg: number }> = {
-      laugh: { face: LAUGH_AT_JAW_050, thick: 10 / 185, outside: 56.4 / 185, slopeDeg: 30.2 },
+    const F2S_STICK: Record<string, { face: Readonly<Record<string, number>> | null; thick: number; outside: number; slopeDeg: number }> = {
+      laugh: { face: FACES_OWN_LAUGH, thick: 10 / 185, outside: 56.4 / 185, slopeDeg: 30.2 },
       rest: { face: FACES.rest!, thick: 10.2 / 159, outside: 66 / 159, slopeDeg: 32.0 },
       scowl: { face: FACES.scowl!, thick: 9 / 135, outside: 63.2 / 135, slopeDeg: 34.7 },
       sideEye: { face: FACES.sideEye!, thick: 9.9 / 162.5, outside: 70 / 162.5, slopeDeg: 31.0 },
     };
+    // the proofs' eye, fixed in the head's space: the laugh's mouth corner is still drawn by it (openingNearHisLeftCorner)
     const ACROSS = [0.947, 0, 0.322];
     const UP = [-0.011, 0.999, 0.034];
-    const seen = (v: readonly number[]) => [v[0]! * ACROSS[0]! + v[1]! * ACROSS[1]! + v[2]! * ACROSS[2]!, v[0]! * UP[0]! + v[1]! * UP[1]! + v[2]! * UP[2]!];
 
     // The stick is read at the faces' own pose, as the page draws it (lead's B3803 (1)): the pose is taken from the faces'
     // file (src/faces/names.ts, OWN_POSE) where that file has one, and no number of it stands here; where the file has
     // none the stick is read as the head file lays it, and the print says which.
     const FACES_OWN_POSE: OwnPose | null = (facesNames as unknown as { OWN_POSE?: Record<string, OwnPose> }).OWN_POSE?.Vince ?? null;
+    const poseSaid = FACES_OWN_POSE ? `at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (${FACES_OWN_POSE.offsetM.map(mm).join(", ")}) mm, turned ${((FACES_OWN_POSE.turnZRad * 180) / Math.PI).toFixed(1)} degrees about z)` : "as the head file lays it (the faces' file has no pose for it)";
 
     it.skipIf(!there)("the toothpick beside F2's in each of its four cells: its thickness and its length outside the lips as shares of the mouth's width, and its slope, as the seat sees them", () => {
       const seat = seatOfTheStick();
       if (!seat) return;
-      console.log(`faces: Vince's ${tier} head, the toothpick's four cells are read ${FACES_OWN_POSE ? `at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (${FACES_OWN_POSE.offsetM.map(mm).join(", ")}) mm, turned ${((FACES_OWN_POSE.turnZRad * 180) / Math.PI).toFixed(1)} degrees about z)` : "as the head file lays the stick (src/faces/names.ts has no OWN_POSE in this tree)"}`);
-      const rows: Record<string, { thick: boolean; outside: boolean; slope: boolean }> = {};
+      console.log(`faces: Vince's ${tier} head, the toothpick's four cells are read ${poseSaid}, the laugh's cell on ${FACES_OWN_LAUGH ? `the faces' own laugh (jawOpen ${(FACES_OWN_LAUGH.jawOpen ?? 0).toFixed(2)})` : `no face: ${NO_OWN_LAUGH}`}`);
+      const rows: Record<string, { eye: boolean; face: boolean; thick: boolean; outside: boolean; slope: boolean }> = {};
       for (const [name, f2] of Object.entries(F2S_STICK)) {
-        const stick = stickOf(seat.glb, f2.face, FACES_OWN_POSE);
-        const P = posed(seat.prim, f2.face);
+        const eye = FACES_SEAT_EYE?.("Vince", name) ?? null;
+        const face = f2.face;
+        if (!eye || !face) {
+          console.log(`faces: Vince's ${tier} head, ${name}: ${!eye ? NO_SEAT_EYE : NO_OWN_LAUGH}; the cell is not read`);
+          rows[name] = { eye: !!eye, face: !!face, thick: false, outside: false, slope: false };
+          continue;
+        }
+        const stick = stickOf(seat.glb, face, FACES_OWN_POSE);
+        const P = posed(seat.prim, face);
         let left = seat.rim[0]!;
         let right = seat.rim[0]!;
         for (const i of seat.rim) {
           if (P[i * 3]! > P[left * 3]!) left = i;
           if (P[i * 3]! < P[right * 3]!) right = i;
         }
-        const w = seen([P[left * 3]! - P[right * 3]!, P[left * 3 + 1]! - P[right * 3 + 1]!, P[left * 3 + 2]! - P[right * 3 + 2]!]);
-        const width = Math.hypot(w[0]!, w[1]!);
+        const L = [P[left * 3]!, P[left * 3 + 1]!, P[left * 3 + 2]!];
+        const R = [P[right * 3]!, P[right * 3 + 1]!, P[right * 3 + 2]!];
+        const picture = seatPicture(eye, [(L[0]! + R[0]!) / 2, (L[1]! + R[1]!) / 2, (L[2]! + R[2]!) / 2]);
+        const l = picture.seen(L);
+        const r = picture.seen(R);
+        const width = Math.hypot(l[0]! - r[0]!, l[1]! - r[1]!);
         const upper = nearestTo(stick.along, P, seat.kinds.upperShowing!);
         const lower = nearestTo(stick.along, P, seat.kinds.lowerShowing!);
-        const from = (name === "laugh" ? lower.at : Math.max(upper.at, lower.at)) * 0.0005;
-        const d = seen(stick.dir);
-        const thick = (2 * stick.radius) / width;
-        const outside = ((stick.length - from) * Math.hypot(d[0]!, d[1]!)) / width;
-        const slopeDeg = (Math.atan2(-d[1]!, d[0]!) * 180) / Math.PI;
-        console.log(`faces: Vince's ${tier} head, ${name}: the mouth ${mm(width)} mm wide as the seat sees it; the toothpick's thickness ${thick.toFixed(3)} of it (F2 ${f2.thick.toFixed(3)}), its length outside the lips ${outside.toFixed(3)} (F2 ${f2.outside.toFixed(3)}), its slope ${slopeDeg.toFixed(1)} degrees (F2 ${f2.slopeDeg.toFixed(1)})`);
-        rows[name] = { thick: Math.abs(thick - f2.thick) <= 0.015, outside: Math.abs(outside - f2.outside) <= 0.06, slope: Math.abs(slopeDeg - f2.slopeDeg) <= 5 };
+        const from = stick.along[name === "laugh" ? lower.at : Math.max(upper.at, lower.at)]!;
+        const a = picture.seen(from);
+        const b = picture.seen(stick.outer);
+        const half = [(from[0]! + stick.outer[0]!) / 2, (from[1]! + stick.outer[1]!) / 2, (from[2]! + stick.outer[2]!) / 2];
+        const thick = (2 * stick.radius * picture.depthShare(half)) / width;
+        const outside = Math.hypot(b[0]! - a[0]!, b[1]! - a[1]!) / width;
+        const slopeDeg = (Math.atan2(-(b[1]! - a[1]!), b[0]! - a[0]!) * 180) / Math.PI;
+        console.log(`faces: Vince's ${tier} head, ${name}: the seat's eye ${picture.offTheFrontDeg.toFixed(1)} degrees off the head's front; the mouth ${mm(width)} mm wide as the seat sees it; the toothpick's thickness ${thick.toFixed(3)} of it (F2 ${f2.thick.toFixed(3)}), its length outside the lips ${outside.toFixed(3)} (F2 ${f2.outside.toFixed(3)}), its slope ${slopeDeg.toFixed(1)} degrees (F2 ${f2.slopeDeg.toFixed(1)})`);
+        rows[name] = { eye: true, face: true, thick: Math.abs(thick - f2.thick) <= 0.015, outside: Math.abs(outside - f2.outside) <= 0.06, slope: Math.abs(slopeDeg - f2.slopeDeg) <= 5 };
       }
-      expect(rows).toEqual(Object.fromEntries(Object.keys(rows).map((k) => [k, { thick: true, outside: true, slope: true }])));
+      expect(rows).toEqual(Object.fromEntries(Object.keys(rows).map((k) => [k, { eye: true, face: true, thick: true, outside: true, slope: true }])));
     });
 
     it.skipIf(!there)("in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it", () => {
