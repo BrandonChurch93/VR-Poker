@@ -24,7 +24,7 @@
 // are looked at beside it.
 import * as THREE from "three";
 import { beforeAll, describe, expect, it } from "vitest";
-import { cardsAt, loadClay, measure, type Clay, type Group } from "../pipeline/look/bench/hands_tools/hold_fit";
+import { cardsAt, loadClay, measure, type Clay } from "../pipeline/look/bench/hands_tools/hold_fit";
 import type { FiveFingers, HandSide, Pose } from "../src/core/world";
 import { poseClayHand } from "../src/hands/clay-pose";
 import { FAN_HOLD_WIDE, FAN_HOLD_WIDE_STEP, gripFor } from "../src/hands/grips";
@@ -44,17 +44,35 @@ const CARD = kindOf("card").size; // wide, thick, long
 const fan = (count: number): ThingShape => ({ id: "fan", kind: "fan", p: [0, 0, 0], q: [0, 0, 0, 1], radius: 0.06, halfHeight: 0.002, flat: true, where: "hand", count, step: FAN_HOLD_WIDE_STEP });
 
 const v = new THREE.Vector3(), l = new THREE.Vector3(), m = new THREE.Matrix4(), q4 = new THREE.Quaternion();
-/** The clay's points of one group with the hand posed at the origin with these curls, in the hand's frame. */
-const pointsOf = (clay: Clay, curl: FiveFingers, group: Group): THREE.Vector3[] => {
+/**
+ * The finger's own bones: its three joints and its tip. NOT hold_fit.ts's group of the same name: its "little" is
+ * every point that is no other group's, the forearm's, the elbow's and the cuff band's clay with it (MEASURED on
+ * this file's first commit, 185b9ede: the "little finger's" nearest point did not move with its curl; it was at the
+ * arm). The knuckle's bone (metacarpal) is the palm's, as there.
+ */
+const BONES = { ring: /^ring-finger-(phalanx|tip)/, little: /^pinky-finger-(phalanx|tip)/ } as const;
+const ownOf = new Map<Clay, Record<keyof typeof BONES, number[]>>();
+const fingerOf = (clay: Clay, finger: keyof typeof BONES): number[] => {
+  let own = ownOf.get(clay);
+  if (!own) {
+    own = { ring: [], little: [] };
+    const si = clay.mesh.geometry.getAttribute("skinIndex"), sw = clay.mesh.geometry.getAttribute("skinWeight");
+    for (const i of clay.index) {
+      let best = 0, bw = -1;
+      for (let k = 0; k < 4; k++) if (sw.getComponent(i, k) > bw) { bw = sw.getComponent(i, k); best = si.getComponent(i, k); }
+      const name = clay.mesh.skeleton.bones[best]?.name ?? "";
+      for (const f of FINGERS) if (BONES[f].test(name)) own[f].push(i);
+    }
+    ownOf.set(clay, own);
+  }
+  return own[finger];
+};
+/** The clay's points of one finger with the hand posed at the origin with these curls, in the hand's frame. */
+const pointsOf = (clay: Clay, curl: FiveFingers, finger: keyof typeof BONES): THREE.Vector3[] => {
   poseClayHand(clay.rig, clay.side, { p: [0, 0, 0], q: [0, 0, 0, 1] }, 0, curl, 0);
   clay.rig.root.updateMatrixWorld(true);
   clay.mesh.skeleton.update();
-  const out: THREE.Vector3[] = [];
-  for (let k = 0; k < clay.index.length; k++) {
-    if (clay.group[k] !== group) continue;
-    out.push(clay.mesh.getVertexPosition(clay.index[k]!, v).applyMatrix4(clay.mesh.matrixWorld).clone());
-  }
-  return out;
+  return fingerOf(clay, finger).map((i) => clay.mesh.getVertexPosition(i, v).applyMatrix4(clay.mesh.matrixWorld).clone());
 };
 /** How far the nearest of the points is from the foot of the card's back, metres, and where that point is (mm across, behind the back, up from the lower edge). */
 const gapToFoot = (points: THREE.Vector3[], card: Pose): { gap: number; at: string } => {
@@ -100,6 +118,7 @@ describe("the fan against R5 H3: the ring and little fingers against the back ca
         if (side !== "left") continue;
         read++;
         if (!(g.gap <= WITHIN_M)) wrong.push(`left ${tier}, ${n} cards: the ${f} finger is ${(g.gap * 1000).toFixed(1)} mm from the back card's foot (its nearest point ${g.at})`);
+        // hold_fit.ts's own measure (its "little" is the wider group, the arm's clay with it: no point of that is in a card either)
         if (back[f] > MOST_IN) wrong.push(`left ${tier}, ${n} cards: the ${f} finger is ${(back[f] * 1000).toFixed(2)} mm in the backs`);
       }
     }
