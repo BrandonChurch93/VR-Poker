@@ -73,6 +73,12 @@
 // `angleOf` (not by an acos, which reads up to 0.0003 rad where there is next to none). MEASURED lines say the
 // same angle, with no bar, on the other drawn steps a share is partly on and on the drawn steps left (the men are
 // drawn here alone, with no table and no sound's list read; tests/men.headdrawn.test.ts holds the bars of a night).
+// MEASURED, this file alone: on 53cdfe29 (the row over 806bc55c, before the mend) 1 failed | 7 passed (8), 193 s:
+// Donnie over 0.0001 rad on 15 of 50 such steps (seed 2), 76 of 139 (seed 1987) and 49 of 122 (seed 3), farthest
+// 0.005487, 0.005487 and 0.004291 rad (sip.2 step 31 twice, sip.3 step 36); Vince over on 0 of 48, 72 and 6,
+// farthest 0.000022, 0.000027 and 0.000019 rad. On 2dae11c4 (the sum's first read eased as the drawer's, one read
+// in src/scenes/men/headsum.ts) 8 passed (8), 187 s: Donnie over on 0, farthest 0.000030, 0.000031 and 0.000030
+// rad; Vince's three numbers the same. A count of three nights, not a proof.
 import { readFileSync } from "node:fs";
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
