@@ -51,11 +51,19 @@ stays as it is. A point that is in none of the lists stays and is counted.
 ofTheStep (lead's B3730 (3): rough's opening fell with the whole step, so a smaller share comes first): the part of
 every point's come-down that is written, 1.0 the whole step as before, less than 1 the lip stops that far short of its
 own lowest edge.
+theLipsOwnJawUnderM, where it is a number (lead's B3757 (3)(a): the thin dark line under the upper lip on film): a
+point over the lip's lowest edge on the seat's picture is taken for the upper lip's skin when jawOpen's own y at it is
+not under this number, instead of not under jawUnderM. Why, MEASURED on base s's film at the join's laugh: 43 of the 229
+points of the skin before the line that stand over the lip's lowest edge go with the jaw by 15 to 27 mm (the upper lip
+comes down with the jaw on this pair), so jawUnderM -0.015 took them for the jaw's and left them where they stood,
+2.3 to 3.7 mm over the edge, while the rows under them that face down came down to the edge; the triangles between
+drew dark over 254 px. No point with jawOpen's y under -27 mm stands over that edge, so the lower lip's skin is not
+among them. The line's own points and the reading of the lip's lowest edge keep jawUnderM.
 A fourth word is a JSON of a trial's own numbers, laid over the ones below and written into the record."""
 import sys, os, json, struct, hashlib, subprocess
 import numpy as np
 sys.dont_write_bytecode = True
-C = {"share": 2.0, "laughJawOpen": 0.5, "jawUnderM": -0.008, "facingYOver": -0.2, "leaveM": 0.0004, "spanM": 0.014, "cornerFadeM": 0.006, "frontZOverM": 0.02, "crestMostM": 0.012, "hangMostM": 0.004, "binM": 0.00025, "seatYawDeg": -17.8, "seatPitchDeg": 4.2, "jawsMoveNotUnderM": 0, "lowestEdgeOfTheLipsSkinAlone": False, "theLinesEdgesTooBetweenAcrossM": [], "notUnderTheUpperTeethsEdgeAtJawOpen1LeaveM": None, "face": None, "into": None, "ofTheStep": 1.0}
+C = {"share": 2.0, "laughJawOpen": 0.5, "jawUnderM": -0.008, "facingYOver": -0.2, "leaveM": 0.0004, "spanM": 0.014, "cornerFadeM": 0.006, "frontZOverM": 0.02, "crestMostM": 0.012, "hangMostM": 0.004, "binM": 0.00025, "seatYawDeg": -17.8, "seatPitchDeg": 4.2, "jawsMoveNotUnderM": 0, "lowestEdgeOfTheLipsSkinAlone": False, "theLinesEdgesTooBetweenAcrossM": [], "notUnderTheUpperTeethsEdgeAtJawOpen1LeaveM": None, "face": None, "into": None, "ofTheStep": 1.0, "theLipsOwnJawUnderM": None}
 if len(sys.argv) > 4: C = {**C, **json.loads(sys.argv[4])}
 HERE = os.path.dirname(os.path.abspath(__file__))
 DT = {5126: "<f4", 5121: "u1", 5123: "<u2", 5125: "<u4"}; W = {"SCALAR": 1, "VEC3": 3, "VEC4": 4, "VEC2": 2}
@@ -105,7 +113,8 @@ def one(src, dst):
         if tol: c0, c1 = np.searchsorted(xs, C["theLinesEdgesTooBetweenAcrossM"]); k0, k1 = max(k0, c0), min(k1, c1)
         if k1 > k0: base[k0:k1] = np.minimum(base[k0:k1], ha + (hb - ha) * (xs[k0:k1] - xa) / (xb - xa))
     hl = h.copy(); h = h - np.interp(sx, xs, base)
-    lip = low & ~sbg[grp] & (h > 0) & (hl > -C["hangMostM"])
+    lowl = low if C["theLipsOwnJawUnderM"] is None else (part == 0) & ~(J[:, 1] < C["theLipsOwnJawUnderM"])[grp] & (sx > x0) & (sx < x1) & (P[:, 2] > C["frontZOverM"])
+    lip = lowl & ~sbg[grp] & (h > 0) & (hl > -C["hangMostM"]); withjaw = lip & ~low
     # the crest: the points that face forward and share a triangle with a point that faces down or with the line's own
     fwd = lip & (N[:, 1] >= C["facingYOver"]); down = (lip & ~fwd & (h < C["crestMostM"])) | (line & low) | (sbg[grp] & low)
     fg = np.zeros(n, bool); np.logical_or.at(fg, grp, fwd); dg = np.zeros(n, bool); np.logical_or.at(dg, grp, down); fg &= ~dg
@@ -142,7 +151,7 @@ def one(src, dst):
     else: mv = want & (slot >= 0); val[slot[mv], 1] += (C["share"] * dy[mv]).astype("<f4"); raw[o:o + val.nbytes] = val.astype("<f4").tobytes()
     open(dst, "wb").write(bytes(raw))
     under = mv & (dg[grp] | (h <= hc))
-    return {"theUpperLinesOwnPlaces": int(len(L)), "pointsOfTheUpperLipOverTheLine": int(lip.sum()), "theCrestsPlaces": int(len(F)), "theCrestsHeightM": {"least": float(h[F].min()), "middle": float(np.median(h[F])), "greatest": float(h[F].max())}, "pointsThatFaceDown": int((dg[grp] & lip).sum()),
+    return {"theUpperLinesOwnPlaces": int(len(L)), "pointsOfTheUpperLipOverTheLine": int(lip.sum()), "theCrestsPlaces": int(len(F)), "theCrestsHeightM": {"least": float(h[F].min()), "middle": float(np.median(h[F])), "greatest": float(h[F].max())}, "pointsThatFaceDown": int((dg[grp] & lip).sum()), "pointsOfTheLipThatGoWithTheJawUnderJawUnderM": int(withjaw.sum()),
             "theLipsLowestEdgeUnderTheLineM": {"greatest": float(-base.min()), "middle": float(-np.median(base))}, "pointsMoved": int(mv.sum()), "ofThemUnderTheCrest": int(under.sum()), "pointsNotInJawOpensListThatStay": int((want & ~mv).sum()), "greatestComeDownWithTheStepWholeM": float(-dy[mv].min()) if mv.any() else 0.0,
             "theLinesOwnPointsMoved": int((mv & line).sum()), "placesHeldBackSoThatTheLipStaysOverTheTeethsEdgeAtJawOpen1": int(capped.sum()), "coloursChanged": 0, "restPlacesMoved": 0,
             "bytesBeforeAndAfter": [os.path.getsize(src), os.path.getsize(dst)], "gitBlobBeforeAndAfter": [subprocess.check_output(["git", "hash-object", os.path.abspath(p)]).decode().strip() for p in (src, dst)], "sha256After": hashlib.sha256(open(dst, "rb").read()).hexdigest()}
