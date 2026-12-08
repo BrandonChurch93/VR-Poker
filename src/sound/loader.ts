@@ -497,8 +497,15 @@ export const createLoader = (deps: LoaderDeps, options: LoaderOptions = {}) => {
       const size = (manifest.items[job.id].pieces[job.piece]?.seconds ?? 0) * (options.decodedLineBytesPerSecond ?? 0);
       if (decodedLineBytes + expected + size <= lineBudget && decodedLineBytes + expected < lineBudget) {
         expected += size;
+        // A line counts toward the button's share when its file is fetched; its decode goes on behind it (the
+        // lead's B3654 A). The share has no bound, and a decode that does not come back held it, and Sit down,
+        // for ever. The wait for the decode of the line that stands started or coming is the button's own,
+        // inside its bound (waitForButtonLines, B2309 (3)); a line called before its decode lands is held by
+        // the player and starts when it lands (tests/livesound.demand).
+        finishButton(job);
         await decodeLine(key, job.id, url, false);
         expected -= size;
+        return;
       }
     } else {
       try {

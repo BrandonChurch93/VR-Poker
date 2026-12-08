@@ -1,0 +1,244 @@
+// The sound system (slot "sound", after the talk): it writes the rows that follow from the state of
+// the world alone. Everything else in the log is added by the system that sees it happen, through
+// `sounding` (src/sound/log.ts). It steps the same in live, in autopilot and in capture; whether
+// anything is heard is no business of this file.
+//
+// What it derives:
+//   the beds        bed.room_tone, bed.fan_motor, bed.neon, bed.street from tick 0 (kit/12, section 8),
+//                   each at its own trim (config mix.trimDb, the manager's call M58)
+//   the fan's tick  fan.tick once on every turn of world.room.fan, at its own trim (M58)
+//   the neon        bed.neon is louder while the lamp is off, from its trimmed level
+//   the radio       the piece of world.room.radio. bed.radio_static sounds only in the gap between two
+//                   pieces, never under a piece (the manager's call M57, kit/addenda/012, section 3.3)
+//   the talk        every row of world.talk.started from the man's mouth; a stop when a line is cut
+//   the game        the plain sound of each of world.game.happenings (cards, money, the keys), at the
+//                   seat it happened at. FOR NOW: when the things of the table are real and sound for
+//                   themselves by their own speed (`sounding`), this is turned off (`gameSounds: false`).
+//   the cards dealt every `dealt` row of world.things.happened: one piece of cards.deal a card, at
+//                   the place the card comes to rest, timed to its landing (src/sound/deal.ts, M49).
+import type { GameEvent } from "../game/events";
+import { addSound, type Ctx, type Inputs, type System, type World } from "../core/world";
+import { bedGain } from "../scenes/room/index";
+import { SOUND } from "./book";
+import { takeDealt } from "./deal";
+import { trimGainOf } from "./levels";
+import { indexOf, quiet, resound, sounding } from "./log";
+import { placeOf } from "./places";
+import { TUNING } from "./tuning";
+
+export const RADIO_KEY = "radio";
+export const STATIC_KEY = "bed.radio_static";
+export const lineKey = (speaker: string) => `line:${speaker}`;
+
+/** A bed and the named source it sounds from; "room" is everywhere. */
+const BEDS: readonly (readonly [id: string, source: string])[] = [
+  ["bed.room_tone", "room"],
+  ["bed.fan_motor", "fan"],
+  ["bed.neon", "neon"],
+  ["bed.street", "street"],
+];
+
+/** The lines this system started and has not seen end, by the log they are in. A help for telling a
+ *  cut from an end; lost, nothing breaks: a line then ends by its own length. */
+const lineEnds = new WeakMap<object, Map<string, { lineId: string; endTick: number }>>();
+const endsOf = (world: World) => {
+  let m = lineEnds.get(world.sound.events);
+  if (!m) lineEnds.set(world.sound.events, (m = new Map()));
+  return m;
+};
+
+/** A gain of the log: six places, as `sounding` writes them. */
+const six = (gain: number) => Math.round(gain * 1e6) / 1e6;
+
+/**
+ * Starts a bed. `gain` is the bed's own level before its trim (1, or the neon's by the lamp); the row holds
+ * that level times the bed's trim of config mix.trimDb (M57, M58), so both players play the trimmed level.
+ */
+const startBed = (world: World, ctx: Ctx, id: string, source: string, gain = 1, fadeSeconds: number = TUNING.bedFadeSeconds) => {
+  if (!SOUND.has(id)) return;
+  addSound(world, { id, kind: "sound", source, at: placeOf(source, world, ctx.config), loop: true, key: id, gain: six(gain * trimGainOf(id, ctx.config.mix)), fadeTicks: Math.round(fadeSeconds * ctx.clock.tickHz) });
+};
+
+// The neon's hum comes up when the lamp is out: the level is the room's own rule (src/scenes/room,
+// bedGain), read for where the lamp is going, never repeated here.
+const neonPlain = (world: Readonly<World>) => bedGain("bed.neon", { lamp: { ...world.room.lamp, level: world.room.lamp.on ? 1 : 0 } });
+/** The level the neon's row holds: the room's rule times the neon's trim (M58: it still rises with the lamp off, from its new level). */
+const neonGain = (world: Readonly<World>, ctx: Ctx) => six(neonPlain(world) * trimGainOf("bed.neon", ctx.config.mix));
+
+const stepBeds = (world: World, ctx: Ctx) => {
+  const open = indexOf(world).open;
+  for (const [id, source] of BEDS) {
+    const wanted = id === "bed.fan_motor" ? world.room.fan.on : id === "bed.neon" ? world.room.neon.on : true;
+    if (wanted && !open.has(id)) startBed(world, ctx, id, source, id === "bed.neon" ? neonPlain(world) : 1);
+    else if (!wanted && open.has(id)) quiet(world, ctx, id, TUNING.bedFadeSeconds);
+  }
+  // The hum's level follows the lamp, by the room's own rule. Where the room has written the row on a
+  // pull of the chain (only a build with no sound system asks it to: `rows: "all"`), the log already
+  // holds the room's level for this lamp and none is added: it is never set twice. That row of the
+  // room's holds no trim.
+  const neon = indexOf(world).open.get("bed.neon");
+  if (neon && neon.gain !== neonGain(world, ctx) && neon.gain !== neonPlain(world)) resound(world, ctx, "bed.neon", { gain: neonGain(world, ctx), source: "neon", fadeSeconds: TUNING.bedFadeSeconds });
+};
+
+const stepFan = (world: World, ctx: Ctx) => {
+  const fan = world.room.fan;
+  if (!fan.on || !(fan.speed > 0)) return;
+  const turn = Math.PI * 2;
+  // One tick of the clock ago the blade stood one step back; a turn has ended when the count of whole
+  // turns moved on. Works for an angle that runs on and for one kept inside a turn. Both are read
+  // half a step on, so that an angle a hair short of the whole turn (the remainder of a division)
+  // is not counted a tick late or missed.
+  const step = fan.speed / ctx.clock.tickHz;
+  const turnsAt = (angle: number) => Math.floor((angle + step / 2) / turn);
+  // One tick a turn: where another system has written this turn's tick on this tick, none is added.
+  if (indexOf(world).playedAt.get("fan.tick") === world.tick) return;
+  if (turnsAt(fan.angle) !== turnsAt(fan.angle - step)) sounding(world, ctx, { id: "fan.tick", source: "fan", force: TUNING.fanTickForce });
+};
+
+/** The radio's music that sounds now, under whatever key its row was written. */
+const radioOpen = (world: Readonly<World>, ctx: Ctx) => {
+  const ids = ctx.config.music.radio.map((p) => p.id);
+  return [...indexOf(world).open].filter(([, o]) => o.kind === "music" && ids.includes(o.id));
+};
+
+const stepRadio = (world: World, ctx: Ctx, tick: number) => {
+  // kit/13-SHOP.md:69 ("While it plays the radio is down") & kit/12-SOUND.md:86:
+  // while Donnie's tape plays, no radio piece is heard; when the tape stops or is ejected,
+  // room.ts advances the queue and the radio returns with its next piece.
+  const tapePlaying = world.shop.boomboxPlaying;
+  const wanted = tapePlaying ? null : world.room.radio.pieceId;
+  const mine = indexOf(world).open.get(RADIO_KEY);
+  if (mine && mine.id !== wanted) quiet(world, ctx, RADIO_KEY);
+  if (tapePlaying) {
+    for (const [key] of radioOpen(world, ctx)) {
+      if (key !== RADIO_KEY) quiet(world, ctx, key);
+    }
+  }
+  // The radio's piece sounds once: where another system has written its row (the room, under a key of
+  // its own), none is added. The piece starts where the radio is in it: the night's first, part way in.
+  // THE ROW'S PLACE IS THE ROOM'S PLACE IN THE PIECE AND NOTHING MORE (the manager's call 191, M101,
+  // Dec 2, 2026). The room sets `since` to the tick the piece's first sample sounded, or would have
+  // (stepRadio of src/scenes/room/room.ts): the night's first piece began before the player sat down,
+  // so its `since` lies before tick 0, and `tick - since` is the place in the piece. The queue's
+  // `offsetTicks` is already inside `since`. Until this mend it was added a second time here, and the
+  // night's first piece started at twice the room's place: past the file's end in some nights.
+  const there = radioOpen(world, ctx).some(([, o]) => o.id === wanted);
+  if (wanted && !there && ctx.config.music.radio.some((p) => p.id === wanted)) {
+    const into = Math.max(0, tick - world.room.radio.since);
+    addSound(world, { id: wanted, kind: "music", source: RADIO_KEY, at: placeOf(RADIO_KEY, world, ctx.config), key: RADIO_KEY, offsetTicks: into });
+  }
+  stepStatic(world, ctx, tick);
+};
+
+/**
+ * THE RADIO'S STATIC (the manager's call M57; kit/addenda/012, section 3.3). It sounds only in the gap
+ * between two pieces of the radio, never while a piece plays:
+ *   - it comes up as the piece ends: a `play` row on that tick, with a fade in;
+ *   - it is gone before the next piece's first sound: a `stop` row one fade before the tick the room
+ *     has set for the next piece (world.room.radioQueue.nextAt), so the fade ends on that tick;
+ *   - none before the night's first piece, none when no next piece is due (the radio is off), and
+ *     none while music that is not the radio's plays (Donnie's tape).
+ * The fade is config mix.radioStaticFadeSeconds; the level is the static's trim of config mix.trimDb.
+ */
+const stepStatic = (world: World, ctx: Ctx, tick: number) => {
+  const ix = indexOf(world);
+  const fade = Math.max(1, Math.round((ctx.config.mix.radioStaticFadeSeconds ?? TUNING.bedFadeSeconds) * ctx.clock.tickHz));
+  const radioIds = ctx.config.music.radio.map((p) => p.id);
+  const music = [...ix.open.values()].filter((o) => o.kind === "music");
+  const piece = music.some((o) => radioIds.includes(o.id));
+  const tape = world.shop.boomboxPlaying || music.some((o) => !radioIds.includes(o.id));
+  const nextAt = world.room.radioQueue?.nextAt ?? 0;
+  // In the gap: a piece has stopped, none plays, and the next is due later than one fade from now.
+  const inGap = world.room.radio.pieceId === null && !piece && !tape && ix.musicStoppedAt >= 0 && tick < nextAt - fade;
+  const open = ix.open.has(STATIC_KEY);
+  if (inGap && !open) startBed(world, ctx, STATIC_KEY, RADIO_KEY, 1, fade / ctx.clock.tickHz);
+  // Out of the gap it stops: over the whole fade where the next piece is due, at once where a piece already sounds.
+  else if (!inGap && open) quiet(world, ctx, STATIC_KEY, piece || tape ? TUNING.stopFadeSeconds : Math.min(fade, Math.max(1, nextAt - tick)) / ctx.clock.tickHz);
+};
+
+const stepTalk = (world: World, ctx: Ctx, tick: number) => {
+  const ends = endsOf(world);
+  const cutFade = Math.max(1, Math.round(TUNING.lineCutFadeSeconds * ctx.clock.tickHz));
+  const stop = (key: string, lineId: string) => addSound(world, { id: lineId, kind: "line", action: "stop", key, gain: 0, fadeTicks: cutFade });
+  // A line that was cut off, or that is gone well before its own end, stops (src/core/CONTRACT.md, section E).
+  // A line that ran to its end gets no row: nothing is left to stop.
+  for (const [key, mine] of [...ends]) {
+    const still = [...world.talk.speaking, ...world.talk.started].find((l) => lineKey(l.speaker) === key && l.lineId === mine.lineId);
+    const cut = still ? still.cutTick !== null && still.cutTick <= tick : tick < mine.endTick - 1;
+    if (cut) stop(key, mine.lineId);
+    if (cut || !still || tick >= mine.endTick) ends.delete(key);
+  }
+  for (const line of world.talk.started) {
+    if (line.cutTick !== null && line.cutTick <= tick) continue;
+    const source = `${line.speaker}.mouth`;
+    const key = lineKey(line.speaker);
+    // A man says one thing at a time: what he was still saying under this key ends as the new row starts.
+    const before = ends.get(key);
+    if (before && before.lineId !== line.lineId) stop(key, before.lineId);
+    if (before?.lineId === line.lineId) continue;
+    addSound(world, { id: line.lineId, kind: "line", source, at: placeOf(source, world, ctx.config), key, ...(line.notLoaded ? { silent: true } : {}) });
+    ends.set(key, { lineId: line.lineId, endTick: line.endTick });
+  }
+};
+
+/** Which sound a happening of the game makes, at whose place, and how hard (0 to 1) by rule. */
+export const soundOfHappening = (e: GameEvent): { id: string; source: string; force: number } | null => {
+  // Money sounds harder the more stacks move at once.
+  const money = (stacks: number) => Math.min(1, Math.max(0, stacks) / TUNING.moneyStacksAtFullForce);
+  switch (e.kind) {
+    case "shuffle_started":
+      return { id: "cards.riffle", source: "seat:Sal", force: TUNING.plainForce };
+    // The deal itself has no sound of its own: every card dealt sounds for itself where it lands
+    // (M49; `takeDealt`, src/sound/deal.ts). One sound a card, so none is added for the deal as a whole.
+    case "ante_paid":
+      return { id: "money.push", source: `seat:${e.seat}`, force: money(e.stacks) };
+    case "move":
+      if (e.move === "check") return { id: "table.knock", source: `seat:${e.seat}`, force: TUNING.plainForce };
+      if (e.move === "fold") return { id: "cards.toss", source: `seat:${e.seat}`, force: TUNING.plainForce };
+      return { id: "money.push", source: `seat:${e.seat}`, force: money(e.stacks) };
+    case "cards_swapped":
+      return { id: "cards.slide", source: `seat:${e.seat}`, force: TUNING.plainForce };
+    case "hand_shown":
+      return { id: "cards.flip", source: `seat:${e.seat}`, force: TUNING.plainForce };
+    case "pot_pushed":
+      return { id: "money.rake", source: "table", force: TUNING.plainForce };
+    case "keys_staked":
+      return { id: "keys.drop", source: "seat:You", force: TUNING.plainForce };
+    default:
+      return null;
+  }
+};
+
+const stepGame = (world: World, ctx: Ctx) => {
+  for (const e of world.game.happenings) {
+    const s = soundOfHappening(e);
+    if (s) sounding(world, ctx, s);
+  }
+};
+
+export interface SoundSystemOptions {
+  /** The plain sounds of the game's happenings. On unless turned off: see the head of this file. */
+  gameSounds?: boolean;
+  /** Called before a live night is started; throws when the page must take the failed start
+   *  (addendum 005: no game runs without its sound). Left out in tests and in capture. */
+  guard?: (world: Readonly<World>) => void;
+}
+
+export const createSoundSystem = (options: SoundSystemOptions = {}): System => ({
+  name: "sound",
+  slot: "sound",
+  init(world: World, ctx: Ctx) {
+    options.guard?.(world);
+    world.sound = { events: [] };
+    stepBeds(world, ctx);
+  },
+  step(world: World, _inputs: Inputs, tick: number, ctx: Ctx) {
+    stepBeds(world, ctx);
+    stepFan(world, ctx);
+    stepRadio(world, ctx, tick);
+    if (options.gameSounds !== false) stepGame(world, ctx);
+    // The cards dealt (M49): read on every tick, because the table's row lives one tick.
+    takeDealt(world, ctx);
+    stepTalk(world, ctx, tick);
+  },
+});

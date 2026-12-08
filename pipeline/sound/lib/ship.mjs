@@ -20,6 +20,7 @@ import { eventKind, keptOf, loudDb, brightHz, levelGains, rowLevelGains, ROW_LEV
 import { planWholeEvents, shortWords, EVENTS_SHORT, EVENT_FROM_REMAKE, WHOLE_EVENT_UNDER_LOUDEST_DB } from "./events.mjs";
 import { wordCutOf, makeWordCut, wordCutWav, kLevelDb, wordLoopOf, makeWordLoop, describedOf } from "./wordcuts.mjs";
 import { checkLoopEven, loopEvenness, crossfadeLevel } from "../../../tools/lib/audiochecks.mjs";
+import { thirdHold, thirdHoldWords } from "./thirdhold.mjs";
 
 /** The lead of a wrapped loop: the loop's last half second in front of it and its first half second behind. */
 export const WRAP_SECONDS = 0.5;
@@ -105,7 +106,9 @@ const fileFacts = (root, file, want, checks) => {
 export const readBackWords = (facts) => (facts.readBack.pass ? `read back from disk: PASS (${facts.readBack.lines.length} checks: decodes, length, sounds where its source does)` : `READ BACK FROM DISK NOT PASSED: ${facts.readBack.lines.filter((l) => l.startsWith("FAIL")).join("; ")}`);
 
 /** The kept take of a sound row's take: the remake if there is one. */
-export const keptTake = (sourceDir, id, take) => [`${id}.take${take}.remake.wav`, `${id}.take${take}.wav`].map((n) => path.join(sourceDir, n)).find((p) => fs.existsSync(p)) ?? null;
+// A third take on the lead's word (lib/thirdword.mjs; the ledger's row begins "third take of the row") is the
+// newest buy of its take and is read first: `<id>.take<n>.third.wav`, then the remake, then the first take.
+export const keptTake = (sourceDir, id, take) => [`${id}.take${take}.third.wav`, `${id}.take${take}.remake.wav`, `${id}.take${take}.wav`].map((n) => path.join(sourceDir, n)).find((p) => fs.existsSync(p)) ?? null;
 
 /**
  * The manager's call M31 and Decision B60 (the lead, Dec 2, 2026, 5:12 AM MT). The beds are the rows of group
@@ -725,13 +728,26 @@ export const shipSound = (row, ctx) => {
         src = firstFile;
       }
     }
+    // A third take the kit's checks passed and the lead holds (lib/thirdhold.mjs; B3628, Dec 8, 2026) ships nothing,
+    // whatever the ledger says of it: the hold is read ahead of the take's state.
+    {
+      const hold = thirdHold(row.id, take, src);
+      if (hold) {
+        const why = thirdHoldWords(take, hold);
+        notShipped.push({ row: row.id, take, why });
+        lines.push(`- Take ${take}: NOTHING SHIPS: ${why}`);
+        continue;
+      }
+    }
     // A take whose machine checks did not pass ships nothing (the lead, Dec 2, 2026, 1:31 AM MT): the take failed
     // and so did its one remake. The source stays under audio/ for Brandon to hear at Review stop 2.
     if (ctx.state && ctx.state(row.id, take) === "failed") {
       const described = ctx.byDescription ? ctx.byDescription(row.id, take) : [];
       const why = described.length
         ? `take ${take} and its one remake did not pass (failed two of three blind descriptions, kit/addenda/006: ${described.map((f) => `\`${f}\``).join(" and ")}): a take whose checks did not pass ships nothing (kit/12-SOUND.md, section 6; kit/addenda/008), the game treats the row as a stand-in, and the row is with the manager; no further call is made for it`
-        : `take ${take} (\`${path.basename(src)}\`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in`;
+        : src.endsWith(".third.wav")
+          ? `take ${take}, its one remake and its one third take on the lead's word (\`${path.basename(src)}\`) did not pass the machine checks: a take whose checks did not pass ships nothing, there is no fourth buy, and the game treats the row as a stand-in`
+          : `take ${take} (\`${path.basename(src)}\`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in`;
       notShipped.push({ row: row.id, take, why });
       lines.push(`- Take ${take}: NOTHING SHIPS: ${why}`);
       continue;

@@ -1,0 +1,25 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ❯ |unit| tests/sound.thirdhold.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/sound.thirdhold.test.ts [ tests/sound.thirdhold.test.ts ]
+Error: Cannot find module '../pipeline/sound/lib/thirdhold.mjs' imported from /home/user/workspace/VR-Poker/tests/sound.thirdhold.test.ts
+ ❯ tests/sound.thirdhold.test.ts:16:1
+     14| import { afterAll } from "vitest";
+     15| // @ts-expect-error plain .mjs modules, no types
+     16| import { THIRD_HELD, thirdHold } from "../pipeline/sound/lib/thirdhold…
+       | ^
+     17| // @ts-expect-error plain .mjs modules, no types
+     18| import { shipSound } from "../pipeline/sound/lib/ship.mjs";
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  13:02:22
+   Duration  229ms (transform 30ms, setup 0ms, import 0ms, tests 0ms, environment 0ms)
+
