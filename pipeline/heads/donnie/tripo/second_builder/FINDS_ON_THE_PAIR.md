@@ -11,12 +11,18 @@ STATED by the readers named; places are the cell's own x, y (cell
    m249, both columns alike; m2 on m253: steps of 3 px or more at
    x 259, 260, 269, 278, 279, 286; ka7: pointed tooth tops at x
    259-286). The teeth's: the second mouth's (B2041). Sent to him
-   9:38 AM MT, Dec 8.
+   9:36 AM MT, Dec 8.
 2. The lower lip's upper outline, the laugh's hold, film: saw-tooth
    steps of 1 px at cell x 144-158, y 88-91 (ty8 on m249); tz4:
    x 143-162, y 88-93; m2 on m253: x 148-163, y 88-92, dark px (Lum
    30-35) and lit px (Lum 146-190) change places every 1-4 px. The
-   head's. A print is owed before any row.
+   head's. The print (lining_px_light_and_dark_in_a_box.py on a
+   trace of the box 715,520 to 750,540 of the hold's still, gl),
+   MEASURED: 640 px the skin's front, 33 the head's own lining, 27
+   the upper teeth; in lining rows 22012 and 22013, whose paint
+   alone is one Lum (245), 5 places where two neighbour px of one
+   triangle stand light and dark; 16 px of the skin's front have a
+   lining within 0.5 mm behind them. No row yet; no mend.
 
 Also named alike in both columns of m253 (m2, ka7), the peak unless
 said: a pointed dark wedge at the left corner (x 143-148, y 88-95);
