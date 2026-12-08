@@ -100,26 +100,25 @@ export type SeatEyeInHead = {
 };
 
 // B3851 (2) / B3855 (1): Seat camera ([0, 1.25, 0.898], world up [0, 1, 0]) transformed into
-// Vince's head GLB space (vince.body.mount.matrixWorld^-1, where (0, 0, 1) is the head's front)
-// as posed by joinVince + seatVince on each of the four F2 sheet cells (laugh: C6.21 f40 / tick 80;
-// rest, scowl, sideEye: You-facing seated head pose, with sideEye holding the head on You while
-// the eyes dart sideways).
+// Vince's head node space (head.matrixWorld^-1, where (0, 0, 1) is the head's front and
+// toothpick is parented to head) on the live capture page at C6.21 frame 40 (laugh, pitch -0.584 deg,
+// yaw 45.963 deg) and You-facing rest/scowl/sideEye poses.
 const VINCE_SEAT_EYE_IN_HEAD: Readonly<Record<SeatEyeCell, SeatEyeInHead>> = {
   laugh: {
-    placeM: [-0.041639, -0.045208, 1.229716],
-    up: [-0.003851, 0.999449, -0.032962],
+    placeM: [-0.033391, -0.098559, 1.145566],
+    up: [-0.003477, 0.999942, 0.010196],
   },
   rest: {
-    placeM: [-0.041639, -0.045387, 1.229722],
-    up: [-0.003851, 0.999449, -0.032962],
+    placeM: [-0.033391, -0.098559, 1.145566],
+    up: [-0.003477, 0.999942, 0.010196],
   },
   scowl: {
-    placeM: [-0.041639, -0.045387, 1.229722],
-    up: [-0.003851, 0.999449, -0.032962],
+    placeM: [-0.033391, -0.098559, 1.145566],
+    up: [-0.003477, 0.999942, 0.010196],
   },
   sideEye: {
-    placeM: [-0.041639, -0.045387, 1.229722],
-    up: [-0.003851, 0.999449, -0.032962],
+    placeM: [-0.033391, -0.098559, 1.145566],
+    up: [-0.003477, 0.999942, 0.010196],
   },
 };
 
