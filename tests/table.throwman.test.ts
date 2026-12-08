@@ -514,6 +514,29 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
     });
   }, 60000);
 
+  // DIFFERENCE 2 (the lead's B3112, Dec 7, 2026): THE HAND GOES THROUGH HIS HEAD'S MIDDLE AND OUT AT THE FAR SIDE.
+  // A held thing is put out at the nearest side of where the hand is (things.ts, keepOut): as the hand passes
+  // the head's middle the nearest side changes. The bar: 50 mm in a tick, the hand going 20 mm a tick (the bar a
+  // thing that comes down on him is held to, above); and in the hand again once the hand is clear, within 1 mm.
+  it("carried through the middle of his drawn head and out at the far side, 20 mm a tick: a camera and a roll of quarters never go more than 50 mm in a tick, and are in the hand again at the far side, within 1 mm", () => {
+    const lines: string[] = [];
+    const got: { said: string; most: number; off: number; gap: number }[] = [];
+    for (const [name, d] of [["upright", UPRIGHT], ["leaning", LEANING]] as const) {
+      const far = far3(OVER_FELT, d.p);
+      const to: Vec3 = [d.p[0] + ((d.p[0] - OVER_FELT[0]) * 0.35) / far, d.p[1] + ((d.p[1] - OVER_FELT[1]) * 0.35) / far, d.p[2] + ((d.p[2] - OVER_FELT[2]) * 0.35) / far];
+      for (const kind of HELD) {
+        const c = carried(kind, d, OVER_FELT, to);
+        got.push({ said: `${name}, ${kind}`, most: c.most, off: c.off, gap: c.gap });
+        lines.push(`${name}, ${kind}: the largest step in a tick ${(c.most * 1000).toFixed(1)} mm; at the far side (${to.map((v) => v.toFixed(3)).join(", ")}) ${(c.off * 1000).toFixed(1)} mm from the hand, ${(c.gap * 1000).toFixed(1)} mm clear of the head's skin`);
+      }
+    }
+    console.log(`MEASURED held in the right hand and carried from over the felt through the middle of Vince's drawn head, 0.35 m on past it, 20 mm a tick, then 10 ticks at rest:\n  ${lines.join("\n  ")}`);
+    for (const g of got) {
+      expect(g.most, `${g.said}: its largest step in a tick`).toBeLessThanOrEqual(0.05);
+      expect(g.off, `${g.said}: from the hand at the far side`).toBeLessThanOrEqual(0.001);
+    }
+  }, 60000);
+
   // THE FAN IN THE PLAYER'S HAND against a man's drawn head: each card of it is kept out as a held thing is.
   /** The five cards are dealt, the right hand takes the fan over the felt and carries it to `to`, 20 mm a tick: how far each card is from where it sat by the hand over the felt. */
   const fanCarried = (d: Drawn, to: Vec3) => {
