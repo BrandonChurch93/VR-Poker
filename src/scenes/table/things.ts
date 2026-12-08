@@ -482,6 +482,32 @@ const outOfHead = (hd: Readonly<HeadSolid>, x: number, y: number, z: number, hal
   }
   return true;
 };
+/**
+ * A WAY AGAINST THE MEN'S DRAWN HEADS (letgo.ts; the lead's B3042 (4), B3087 (4), Dec 7, 2026). An upright
+ * round thing, `r` wide from its middle and `half` tall from it, carried straight from a to b: the top of the
+ * highest drawn head it would stand in at a point of that leg (read every `stepM`), or -Infinity with none.
+ * The heads are handed on by the step (`headsOf`); with none given, none is met.
+ */
+export const headTopOnLeg = (headsSaid: HeadsSaid, ax: number, ay: number, az: number, bx: number, by: number, bz: number, half: number, r: number, stepM: number): number => {
+  const heads = headSolidsOf(headsSaid);
+  let top = -Infinity;
+  if (heads.length === 0) return top;
+  const n = Math.max(1, Math.ceil(hyp3(bx - ax, by - ay, bz - az) / stepM));
+  const low = (ay < by ? ay : by) - half;
+  const high = (ay > by ? ay : by) + half;
+  for (let h = 0; h < heads.length; h++) {
+    const hd = heads[h];
+    if (!hd.on || hd.y + hd.up <= top || high <= hd.y - hd.up || low >= hd.y + hd.up) continue;
+    for (let i = 0; i <= n; i++) {
+      const u = i / n;
+      const y = ay + (by - ay) * u;
+      if (!headMeets(hd, ax + (bx - ax) * u, az + (bz - az) * u, y - half, y + half, r, HEAD_SLACK)) continue;
+      top = hd.y + hd.up;
+      break;
+    }
+  }
+  return top;
+};
 export const keepOut = (p: Vec3, half: number, radius: number, headsSaid: HeadsSaid = NO_HEADS_SAID): Vec3 => {
   const heads = headSolidsOf(headsSaid);
   const px = Array.isArray(p) ? p[0] : NaN;

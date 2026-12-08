@@ -556,17 +556,17 @@ export const LET_GO_TAKES_PLACE = true;
  * in the hand (the fan's rule of release). False, with nothing written, for the fan, for a thing in no hand,
  * for a place that is no number or has no free place near: the caller lets it go as ever (release).
  */
-export const releaseTo = (things: ThingsSlice, id: string, at: readonly [number, number]): boolean => {
+export const releaseTo = (things: ThingsSlice, id: string, at: readonly [number, number], heads?: HeadsSaid): boolean => {
   if (id === FAN_ID || !Array.isArray(at) || !Number.isFinite(at[0]) || !Number.isFinite(at[1])) return false;
   const t = thingById(things, id);
   if (!t || t.heldBy === null) return false;
   const place = letGoPlace(things, id, [at[0], at[1]]);
   if (!place) return false;
   const faceUp = t.kind !== "card" || qTurn(t.q, [0, 1, 0])[1] > 0.6;
-  return sendTo(things, t, place, qLying(yawOf(t.q), faceUp));
+  return sendTo(things, t, place, qLying(yawOf(t.q), faceUp), heads);
 };
 
-export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 0, 0]): void => {
+export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 0, 0], heads?: HeadsSaid): void => {
   const sv = clampVelocity(v, SIM.maxSpeed);
   const sw = sanitizeSpin(w);
   if (id === FAN_ID) {
@@ -605,7 +605,7 @@ export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 
   if (!t || t.heldBy === null) return;
   if (layRankingHome(things, t, sv)) return;
   // The roll, the keys, the two cards of words and the player's own glass (the lead's B1295, 3): letgo.ts.
-  if (letGo(things, t, sv, sw, homeOf(things, t))) return;
+  if (letGo(things, t, sv, sw, homeOf(things, t), undefined, heads)) return;
   dropFree(t, sv, sw);
 };
 

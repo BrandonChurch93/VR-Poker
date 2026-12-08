@@ -594,6 +594,86 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
     }
   }, 60000);
 
+  // LETGO'S WAYS AGAINST HIS HEAD (the lead's B3042 (4), B3065 (4)). A thing one of the five lets go where no
+  // fall is let goes to its home on a computed way (letgo.ts, liftedWay): straight, or up, level and down, round
+  // a man's post (roundMen). The way is not read against his drawn head. Here the keys are held beside Vince's
+  // leaning head, on a ring 0.32 m from its middle at three heights, and let go with no speed; on every tick of
+  // the way: is the keys' middle in his head, and does his head's skin come inside the keys' round outline.
+  const wayHome = (d: Drawn, from: Vec3) => {
+    const world: World = emptyWorld(config, config.seed);
+    const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+    (world.men.Vince as unknown as { headDrawn?: Drawn }).headDrawn = d;
+    system.init(world, ctx);
+    let tick = 0;
+    const step = (n = 1) => {
+      for (let i = 0; i < n; i++, tick++) {
+        world.tick = tick;
+        system.step(world, stillInputs(tick, config), tick, ctx);
+      }
+    };
+    step(3);
+    const t = world.things.list.find((g) => g.kind === "keys") as Thing;
+    const home: Vec3 = [t.p[0], t.p[1], t.p[2]];
+    const o = HAND.gripOffset;
+    world.hands.right.wrist = { p: [from[0] - o[0], from[1] - o[1], from[2] - o[2]], q: [0, 0, 0, 1] };
+    world.hands.right.pinch = 1;
+    world.hands.right.holds = t.id;
+    step(20);
+    const held: Vec3 = [t.p[0], t.p[1], t.p[2]];
+    world.hands.right.pinch = 0;
+    world.hands.right.holds = null;
+    const r = radiusOf(t);
+    const inv: Quat = [-d.q[0], -d.q[1], -d.q[2], d.q[3]];
+    // His head's skin, 61 by 120 points, once.
+    const skin: Vec3[] = [];
+    for (let i = 0; i <= 60; i++) {
+      const lat = -Math.PI / 2 + (Math.PI * i) / 60;
+      for (let j = 0; j < 120; j++) {
+        const lon = (2 * Math.PI * j) / 120;
+        const q = turned(d.q, [d.halfM[0] * Math.cos(lat) * Math.cos(lon), d.halfM[1] * Math.sin(lat), d.halfM[2] * Math.cos(lat) * Math.sin(lon)]);
+        skin.push([d.p[0] + q[0], d.p[1] + q[1], d.p[2] + q[2]]);
+      }
+    }
+    let inHead = 0;
+    let meets = 0;
+    let onWay = 0;
+    let deepest = Infinity;
+    for (let i = 0; i < 400; i++) {
+      step(1);
+      if (t.data.path) onWay++;
+      const half = halfOf(t);
+      const own = turned(inv, [t.p[0] - d.p[0], t.p[1] - d.p[1], t.p[2] - d.p[2]]);
+      const at = Math.sqrt((own[0] / d.halfM[0]) ** 2 + (own[1] / d.halfM[1]) ** 2 + (own[2] / d.halfM[2]) ** 2);
+      deepest = Math.min(deepest, at);
+      const mid = at < 1;
+      if (mid) inHead++;
+      if (mid || skin.some((q) => Math.abs(q[1] - t.p[1]) <= half && (q[0] - t.p[0]) ** 2 + (q[2] - t.p[2]) ** 2 <= r * r)) meets++;
+    }
+    const end = far3(t.p, home);
+    return { inHead, meets, onWay, deepest, end, held, rule: String(t.data.letGoRule ?? "") };
+  };
+  it("the keys let go beside his leaning head go home on a way that does not pass through his head: at 12 places round it and 3 heights, no tick with their middle in his head and none with his skin inside their outline", () => {
+    const lines: string[] = [];
+    let worstIn = 0;
+    let worstMeets = 0;
+    let ways = 0;
+    for (const h of [1.15, 1.3, 1.45]) {
+      for (let k = 0; k < 12; k++) {
+        const a = (2 * Math.PI * k) / 12;
+        const from: Vec3 = [LEANING.p[0] + 0.32 * Math.cos(a), h, LEANING.p[2] + 0.32 * Math.sin(a)];
+        const got = wayHome(LEANING, from);
+        if (got.onWay > 0) ways++;
+        worstIn = Math.max(worstIn, got.inHead);
+        worstMeets = Math.max(worstMeets, got.meets);
+        if (got.meets > 0 || got.end > 0.005) lines.push(`from (${got.held.map((v) => v.toFixed(3)).join(", ")}) [${k * 30} degrees, ${h} m]: ${got.onWay} ticks on a way, ${got.inHead} with the middle in his head, ${got.meets} with his skin in the outline, the deepest ${got.deepest.toFixed(2)} of the way from his head's middle to its skin; ends ${(got.end * 1000).toFixed(0)} mm from home${got.rule ? `; "${got.rule.slice(0, 60)}"` : ""}`);
+      }
+    }
+    console.log(`MEASURED the keys let go with no speed at 36 places round Vince's leaning head (0.32 m from its middle), ${ways} went on a way; the most ticks with the middle in his head ${worstIn}, with his skin in the outline ${worstMeets}; the places that met him or did not end at home:\n  ${lines.join("\n  ")}`);
+    expect(ways, "places from which the keys went on a way").toBeGreaterThan(0);
+    expect(worstIn, "ticks with the keys' middle in his head").toBe(0);
+    expect(worstMeets, "ticks with his skin inside the keys' outline").toBe(0);
+  }, 60000);
+
   it.fails("the night's own world says each man's drawn head (world.men.<man>.headDrawn, a middle, a turn and three half sizes) after its first 200 ticks: NOT MET (B2950)", () => {
     const n = startNight({ preset: "night.first", seed: 2, mode: "capture", autoplay: true });
     for (let i = 0; i < 200; i++) n.engine.step(1);
