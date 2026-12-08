@@ -1,5 +1,6 @@
-// B3074 (3), B3108: the page's own counts on Donnie's upper teeth at his laugh's peak, close from the seat's eye
-// (1600 x 900 at 26.3 degrees, as the readers' sheets m110 and m122 hold him), on both tiers.
+// B3074 (3), B3108: the page's own counts on Donnie's upper teeth at his laugh's peak, close (1600 x 900 at 26.3
+// degrees, as the readers' sheets m110 and m122 hold him), on both tiers. Up to 769825d7 from the seat's eye; since
+// B3429 (2) and B3495 (2) from his face's front, the seat's numbers beside: see (10) below.
 //
 // The page draws him twice with the same face held: once as it stands (his lamps), once with the paint of his head alone
 // (every material under donnie_head_mount swapped for one that takes no light, then put back). The second picture gives
@@ -110,6 +111,34 @@
 //     draws say whether those px are your hollow's paint or no part at all"): a fourth picture with every draw of his
 //     head flat in a colour of its own, the head's points by their _PART.
 //
+// (10) THE EYE (B3429 (2), lead, Dec 8, 2026: "If the place holds from the face's front, the turn's knob is dropped and
+//     the rows whose bars were read off the copy are read from the face's front, with the seat's number printed
+//     beside"; B3495 (2), lead, Dec 8, 2026, 3:25 AM MT: "The committed rows read from the face's front on both tiers;
+//     the seat's numbers printed beside on rough; on film only by the env knob in a second run by hand, not in the
+//     gate. No limit lengthened."). The copy of F3 holds him from his face's front; the seat sees him turned by what
+//     his headShare leaves. So since this commit every row of this file is read from his face's front: the seat's eye
+//     turned about the aim, at the seat's own distance and height, onto his head's forward line (the +z column of his
+//     head draw's world matrix at the page's own still; 16.7 degrees at headShare 0.6, 8.9 at 0.8). His look stays on
+//     the seat's eye, the box and the angle stay. No bar is moved by this. On rough the same counts from the seat's eye
+//     are printed beside each row with no bar (a second set of pictures, about 20 s). On film they are not drawn in the
+//     same run: a film run draws for 274 to 359 s before its first row answers and a row's limit is 480 s.
+//     DONNIE_MOUTHPAGE_EYE=seat reads this whole file from the seat's eye as it was read up to 769825d7, by hand.
+//     The describe's name says the eye and holds neither tier's word, since a run picks its tier by -t.
+//
+// (11) THE OUTLINE'S PX OUTSIDE HIS HEAD (B3495 (3), lead: "first the outline picture from the face's front at 0.6 to
+//     name the px at x 0 to 14; then the row red first on the commit it fails on; then the mend that takes only px
+//     hanging together with the row."). The outline picture blackens the draws of his head only, and a px counts as
+//     tooth when that picture is over Lum 127 there. From his face's front at headShare 0.6 the box's left edge holds
+//     the room's wall beside his hair (about 161, 122, 92: Lum 128), and the outline takes it: x 0 to 14 on rough,
+//     x 0 to 13 on film (their builder's read, Dec 8, 2026, 3:30 AM MT). The row counts the px the outline takes that no
+//     upper tooth lights: the same colour (each channel within 8) in the outline picture and in a fifth picture
+//     drawn for this row alone, the outline picture with his upper teeth flat black as well. A px his upper teeth
+//     cover by 8 in 255 or more differs between the two, whatever stands behind it; a px they do not cover is the
+//     same in both. (The parts' picture cannot stand in for the fifth: a px half tooth, half hollow is 128, 128, 128
+//     in the outline picture and in the parts' picture alike, one such px a column along the row's lower edge; the
+//     first draft of this row counted them, 59 px from the seat on the tree's own head, and was not committed.)
+//     Red on this commit; the mend is the next.
+//
 // A trial head can be laid under the page without touching the tree: DONNIE_MOUTHPAGE_ROUGH=/path/head.glb and
 // DONNIE_MOUTHPAGE_FILM=/path/head.glb (the page is then served that file as his head of that tier; the row says so).
 import { describe, expect, it } from "vitest";
@@ -183,6 +212,11 @@ const TAPER_RIGHT_COPY = 0.697;
 const TAPER_WITHIN = 0.06;
 /** (6), B3292 (2): a low point no wider than this many columns, inside the row, is a tip drawn as a point. */
 const POINT_COLUMNS = 4;
+/** (10), B3429 (2), B3495 (2): the eye the rows are read from: his face's front, or with DONNIE_MOUTHPAGE_EYE=seat the seat's eye, a run by hand. */
+const EYE: "front" | "seat" = process.env.DONNIE_MOUTHPAGE_EYE === "seat" ? "seat" : "front";
+/** (11), B3495 (3): px of the outline that are the same in the outline picture and in that picture with his upper teeth black as well (each channel within this) are lit by no upper tooth. */
+const STRAY_WITHIN = 8;
+const STRAY_BAR = 0;
 
 interface Read {
   columns: number;
@@ -205,6 +239,11 @@ interface Read {
   fall: { leftOuterLight: number; leftInnerLight: number; rightOuterLight: number; rightInnerLight: number; leftOuterTall: number; leftInnerTall: number; rightOuterTall: number; rightInnerTall: number };
   meshesSwapped: number;
   shapesSet: number;
+  /** (10): the eye the pictures were drawn from, and how far it stands turned about the aim from the seat's eye. */
+  eye: number[];
+  turnDegrees: number;
+  /** (11): px the outline takes that no draw of his head can be. */
+  stray: { px: number; columns: number; first: number; last: number };
 }
 
 const runsOf = (xs: number[]): string => {
@@ -213,7 +252,7 @@ const runsOf = (xs: number[]): string => {
   return out.map(([a, b]) => `${a}+${b - a + 1}`).join(" ") || "none";
 };
 
-async function readTier(tier: "rough" | "film"): Promise<{ read: Read; head: string }> {
+async function readTier(tier: "rough" | "film"): Promise<{ read: Read; seat: Read | null; head: string }> {
   const port = 4900 + Math.floor(Math.random() * 400);
   const srv = spawn("npx", ["vite", "--port", String(port), "--strictPort", "--bypass-lock"], { cwd: ROOT, stdio: "ignore", detached: true });
   const stopSrv = () => { try { if (srv.pid) process.kill(-srv.pid); } catch { /* gone */ } };
@@ -242,7 +281,7 @@ async function readTier(tier: "rough" | "film"): Promise<{ read: Read; head: str
       await page.goto(`http://127.0.0.1:${port}/?mode=capture&preset=hand.before-draw&seed=1987&tier=${tier}&w=${W}&h=${H}`, { waitUntil: "domcontentloaded", timeout: 120_000 });
       await page.waitForFunction(() => Boolean((window as unknown as { vrPoker?: { ready?: unknown } }).vrPoker?.ready), { timeout: 240_000 });
       await page.evaluate(() => (window as unknown as { vrPoker: { ready: Promise<unknown> } }).vrPoker.ready);
-      const read = await page.evaluate(async (a: { eye: number[]; aim: number[]; fov: number; shapes: Record<string, number>; box: { x0: number; y0: number; x1: number; y1: number }; dark: number; lit: number; share: number; ends: number; fallColumns: number; fallPx: number; cornerLum: number; cornerGreen: number; cornerSkip: number; cornerCuts: number[] }): Promise<Read> => {
+      const shoot = (front: boolean): Promise<Read> => page.evaluate(async (a: { front: boolean; stray: number; eye: number[]; aim: number[]; fov: number; shapes: Record<string, number>; box: { x0: number; y0: number; x1: number; y1: number }; dark: number; lit: number; share: number; ends: number; fallColumns: number; fallPx: number; cornerLum: number; cornerGreen: number; cornerSkip: number; cornerCuts: number[] }): Promise<Read> => {
         /* eslint-disable @typescript-eslint/no-explicit-any */
         const win = window as any;
         const api = win.vrPoker;
@@ -258,6 +297,22 @@ async function readTier(tier: "rough" | "film"): Promise<{ read: Read; head: str
         if (!root || !T) throw new Error("the page gave no hook to its scene");
         const mount = root.getObjectByName("donnie_head_mount");
         if (!mount) throw new Error("no donnie_head_mount");
+        // (10) from his face's front: the eye turned about the aim, at the seat's distance and height, onto his head's own forward line
+        // (the +z column of his head draw's world matrix at the still just drawn); his look stays on the seat's eye
+        let eyeUsed: number[] = a.eye, turnDegrees = 0;
+        if (a.front) {
+          const hd = mount.getObjectByName("head");
+          if (!hd) throw new Error("no head draw under donnie_head_mount");
+          hd.updateWorldMatrix(true, false);
+          const el = hd.matrixWorld.elements as number[];
+          const fx = el[8]!, fz = el[10]!, fl = Math.hypot(fx, fz);
+          const sx = a.eye[0]! - a.aim[0]!, sz = a.eye[2]! - a.aim[2]!, dist = Math.hypot(sx, sz);
+          if (!(fl > 1e-6)) throw new Error("his head's forward line stands upright");
+          eyeUsed = [a.aim[0]! + (dist * fx) / fl, a.eye[1]!, a.aim[2]! + (dist * fz) / fl];
+          turnDegrees = (Math.acos(Math.max(-1, Math.min(1, (sx * fx + sz * fz) / (dist * fl)))) * 180) / Math.PI;
+          api.setCamera(eyeUsed, a.aim, a.fov);
+        }
+        const eyeSaid = eyeUsed.map((v) => +v.toFixed(4)), turnSaid = +turnDegrees.toFixed(1);
         // the face held against the page's own writing while the two pictures are drawn, then put back
         const meshes: any[] = [];
         mount.traverse((o: any) => { if (o.isMesh && o.morphTargetDictionary) meshes.push(o); });
@@ -277,7 +332,7 @@ async function readTier(tier: "rough" | "film"): Promise<{ read: Read; head: str
           return g.getImageData(0, 0, c.width, c.height).data;
         };
         let lamps: Uint8ClampedArray, paint: Uint8ClampedArray; let meshesSwapped = 0;
-        let mask: Uint8ClampedArray; let partsPic: Uint8ClampedArray;
+        let mask: Uint8ClampedArray; let partsPic: Uint8ClampedArray; let noTeeth: Uint8ClampedArray;
         const swapped: [any, any][] = [];
         try {
           lamps = await pixels(api.still("eyes"));
@@ -318,6 +373,15 @@ async function readTier(tier: "rough" | "film"): Promise<{ read: Read; head: str
             }
             try { partsPic = await pixels(api.still("eyes")); } finally { for (const [o, c] of dressed) { if (c) o.geometry.setAttribute("color", c); else o.geometry.deleteAttribute("color"); } }
           }
+          {
+            // (11) the outline picture once more with his upper teeth flat black as well: what no upper tooth lights stays as it was
+            for (const [o, was] of swapped) {
+              const up = o.name === "teeth_upper" || o.parent?.name === "teeth_upper";
+              const flat = (mat: any): any => new T.MeshBasicMaterial({ map: up ? null : (mat.map ?? null), color: 0x000000, side: mat.side, transparent: !!mat.transparent, opacity: mat.opacity ?? 1, alphaTest: mat.alphaTest ?? 0, toneMapped: false });
+              o.material = Array.isArray(was) ? was.map(flat) : flat(was);
+            }
+            noTeeth = await pixels(api.still("eyes"));
+          }
         } finally {
           for (const [o, mat] of swapped) o.material = mat;
           meshes.forEach((o, i) => { o.morphTargetInfluences = real[i]; for (let k = 0; k < kept[i]!.length; k++) o.morphTargetInfluences[k] = kept[i]![k]; });
@@ -340,7 +404,17 @@ async function readTier(tier: "rough" | "film"): Promise<{ read: Read; head: str
           let s = 0; for (let y = top; y <= end; y++) { s += lum(lamps, x, y); paintSum += lum(paint, x, y); }
           cols.push({ x, top, end, light: s / (end - top + 1) }); outlinePx += end - top + 1; lightSum += s;
         }
-        if (!cols.length) return { columns: 0, first: 0, last: 0, outlinePx: 0, rowLight: 0, rowPaint: 0, rowMedian: 0, darkOverTops: 0, darkColumns: 0, darkTallest: 0, darkAboveOutline: 0, slits: [], slitsUnder07: 0, ends: { columns: 0, leftLight: 0, rightLight: 0, middleLight: 0, leftTall: 0, rightTall: 0, middleTall: 0, outerColumns: 0, leftOuterTall: 0, rightOuterTall: 0 }, edge: { levelRun: 0, fromX: 0, y: 0, lowPoints: 0, lows: [], steps: [] }, corner: { rowFirst: 0, rowLast: 0, rowPx: 0, leftGap: 0, rightGap: 0, atCuts: [], tenth: { columns: 0, left: 0, right: 0, middle: 0, endLeft: 0, endRight: 0 } }, black: { lit: 0, paintToo: 0, paint: [0, 0, 0], inside: 0, insideBlack: 0, by: [], insideBy: [], insideColour: [0, 0, 0], at: [0, 0, 0, 0] }, fall: { leftOuterLight: 0, leftInnerLight: 0, rightOuterLight: 0, rightInnerLight: 0, leftOuterTall: 0, leftInnerTall: 0, rightOuterTall: 0, rightInnerTall: 0 }, meshesSwapped, shapesSet };
+        if (!cols.length) return { columns: 0, first: 0, last: 0, outlinePx: 0, rowLight: 0, rowPaint: 0, rowMedian: 0, darkOverTops: 0, darkColumns: 0, darkTallest: 0, darkAboveOutline: 0, slits: [], slitsUnder07: 0, ends: { columns: 0, leftLight: 0, rightLight: 0, middleLight: 0, leftTall: 0, rightTall: 0, middleTall: 0, outerColumns: 0, leftOuterTall: 0, rightOuterTall: 0 }, edge: { levelRun: 0, fromX: 0, y: 0, lowPoints: 0, lows: [], steps: [] }, corner: { rowFirst: 0, rowLast: 0, rowPx: 0, leftGap: 0, rightGap: 0, atCuts: [], tenth: { columns: 0, left: 0, right: 0, middle: 0, endLeft: 0, endRight: 0 } }, black: { lit: 0, paintToo: 0, paint: [0, 0, 0], inside: 0, insideBlack: 0, by: [], insideBy: [], insideColour: [0, 0, 0], at: [0, 0, 0, 0] }, fall: { leftOuterLight: 0, leftInnerLight: 0, rightOuterLight: 0, rightInnerLight: 0, leftOuterTall: 0, leftInnerTall: 0, rightOuterTall: 0, rightInnerTall: 0 }, meshesSwapped, shapesSet, eye: eyeSaid, turnDegrees: turnSaid, stray: { px: 0, columns: 0, first: 0, last: 0 } };
+        // (11) the px the outline takes that no upper tooth lights: the same colour in the outline picture and in the same picture with his upper teeth black
+        const stray = { px: 0, columns: 0, first: 0, last: 0 };
+        for (const c of cols) {
+          let n = 0;
+          for (let y = c.top; y <= c.end; y++) {
+            const i = (y * WW + c.x) * 4;
+            if (Math.abs(mask[i]! - noTeeth[i]!) <= a.stray && Math.abs(mask[i + 1]! - noTeeth[i + 1]!) <= a.stray && Math.abs(mask[i + 2]! - noTeeth[i + 2]!) <= a.stray) n++;
+          }
+          if (n) { if (!stray.px) stray.first = c.x; stray.last = c.x; stray.px += n; stray.columns++; }
+        }
         const sorted = cols.map((c) => c.light).sort((p, q) => p - q);
         const median = (sorted[(sorted.length - 1) >> 1]! + sorted[sorted.length >> 1]!) / 2;
         const first = cols[0]!.x, last = cols[cols.length - 1]!.x;
@@ -458,12 +532,16 @@ async function readTier(tier: "rough" | "film"): Promise<{ read: Read; head: str
           columns: cols.length, first, last, outlinePx, rowLight: +(lightSum / outlinePx / 255).toFixed(3), rowPaint: +(paintSum / outlinePx / 255).toFixed(3), rowMedian: +(median / 255).toFixed(3),
           darkOverTops, darkColumns, darkTallest, darkAboveOutline,
           slits: inside.filter((c) => c.light < a.share * median).map((c) => c.x), slitsUnder07: inside.filter((c) => c.light < 0.7 * median).length, meshesSwapped, shapesSet,
+          eye: eyeSaid, turnDegrees: turnSaid, stray,
         };
         };
         return readBy();
         /* eslint-enable @typescript-eslint/no-explicit-any */
-      }, { eye: [...SEAT_EYE], aim: [...AIM], fov: FOV, shapes: LAUGH_PEAK, box: { ...BOX }, dark: DARK, lit: LIT, share: SLIT_SHARE, ends: SLIT_ENDS, fallColumns: END_FALL_COLUMNS, fallPx: END_FALL_PX, cornerLum: CORNER_ROW_LUM, cornerGreen: CORNER_ROW_GREEN, cornerSkip: CORNER_SKIP, cornerCuts: [...CORNER_CUTS] });
-      return { read, head: trial ? `the trial head ${trial}` : "the tree's own head" };
+      }, { front, stray: STRAY_WITHIN, eye: [...SEAT_EYE], aim: [...AIM], fov: FOV, shapes: LAUGH_PEAK, box: { ...BOX }, dark: DARK, lit: LIT, share: SLIT_SHARE, ends: SLIT_ENDS, fallColumns: END_FALL_COLUMNS, fallPx: END_FALL_PX, cornerLum: CORNER_ROW_LUM, cornerGreen: CORNER_ROW_GREEN, cornerSkip: CORNER_SKIP, cornerCuts: [...CORNER_CUTS] });
+      const read = await shoot(EYE === "front");
+      // (10) the seat's numbers beside, with no bar: on rough in the same run; on film not drawn here (a film run draws for 274 to 359 s of a row's 480 s)
+      const seat = EYE === "front" && tier === "rough" ? await shoot(false) : null;
+      return { read, seat, head: trial ? `the trial head ${trial}` : "the tree's own head" };
     } finally {
       await ctx.close();
     }
@@ -485,16 +563,41 @@ function said(r: Read): string {
   return `outline ${r.outlinePx} px in ${r.columns} columns; level run ${r.edge.levelRun} px; ends' height ${of(e.leftTall, e.middleTall)} and ${of(e.rightTall, e.middleTall)}; outer 8 in 100 ${of(e.leftOuterTall, e.middleTall)} and ${of(e.rightOuterTall, e.middleTall)}; fall ${of(f.leftOuterLight, f.leftInnerLight)} and ${of(f.rightOuterLight, f.rightInnerLight)}; row's light ${(r.rowLight * 255).toFixed(1)}; dark over the tops ${r.darkOverTops} px in ${r.darkColumns} columns; slits ${r.slits.length} columns; ends' light ${of(e.leftLight, e.middleLight)} and ${of(e.rightLight, e.middleLight)}`;
 }
 
-describe("the page's own counts on Donnie's upper teeth at his laugh's peak, close from the seat's eye (1600 x 900 at 26.3 degrees; B3074 (3), B3108)", () => {
-  const reads = new Map<string, Promise<{ read: Read; head: string }>>();
-  const of = (tier: "rough" | "film"): Promise<{ read: Read; head: string }> => {
+const ratio = (p: number, q: number): number => +(p / Math.max(1, q)).toFixed(3);
+
+/** (6), B3292 (2): the steps and the hanging points inside the row, the outermost 8 in 100 of its columns at each end left out. */
+function stepsAndPoints(r: Read): { outer: number; steps: { x: number; by: number }[]; points: { from: number; to: number; y: number }[] } {
+  const outer = Math.max(1, Math.round(r.columns * 0.08));
+  return {
+    outer,
+    points: r.edge.lows.filter((l) => l.to - l.from + 1 <= POINT_COLUMNS && l.from >= r.first + outer && l.to <= r.last - outer),
+    steps: r.edge.steps.filter((t) => Math.abs(t.by) >= STEP_PX && t.x - 1 >= r.first + outer && t.x <= r.last - outer),
+  };
+}
+
+/** (7): the dark at the corners and the row's width, as shares of the mouth's width. */
+function cornersOf(r: Read): { rowWide: number; mouth: number; left: number; right: number; row: number } {
+  const c = r.corner, rowWide = c.rowLast - c.rowFirst + 1, mouth = rowWide + c.leftGap + c.rightGap;
+  return { rowWide, mouth, left: ratio(c.leftGap, mouth), right: ratio(c.rightGap, mouth), row: ratio(rowWide, mouth) };
+}
+
+/** (10): the seat's number beside a row's own, with no bar. Nothing is printed where the seat was not drawn (film; the run by hand). */
+function beside(tier: string, seat: Read | null, text: (s: Read) => string): void {
+  if (seat) console.log(`[mouthpage] ${tier} beside, from the seat's eye, no bar: ${text(seat)}`);
+}
+
+describe(`the page's own counts on Donnie's upper teeth at his laugh's peak, close ${EYE === "front" ? "from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2))" : "from the seat's eye (DONNIE_MOUTHPAGE_EYE=seat, a run by hand)"} (1600 x 900 at 26.3 degrees; B3074 (3), B3108)`, () => {
+  const reads = new Map<string, Promise<{ read: Read; seat: Read | null; head: string }>>();
+  const of = (tier: "rough" | "film"): Promise<{ read: Read; seat: Read | null; head: string }> => {
     if (!reads.has(tier)) reads.set(tier, readTier(tier));
     return reads.get(tier)!;
   };
   for (const tier of ["rough", "film"] as const) {
     it(`${tier}: no dark px stands between his lip's edge and the tops of his upper teeth (the copy of F3: ${DARK_OVER_TOPS_BAR}; reader ka7 on sheet m110 counts 199 to 510)`, async () => {
-      const { read: r, head } = await of(tier);
+      const { read: r, seat, head } = await of(tier);
+      console.log(`[mouthpage] ${tier} eye: ${EYE === "front" ? `his face's front, ${r.eye.join(", ")}: the seat's eye turned ${r.turnDegrees} degrees about the aim onto his head's forward line, his look left on the seat's eye` : `the seat's eye, ${r.eye.join(", ")} (DONNIE_MOUTHPAGE_EYE=seat, a run by hand)`}; the seat's numbers beside: ${seat ? "printed with each row, no bar" : EYE === "front" ? "not drawn in this run (film draws for 274 to 359 s of a row's 480 s; DONNIE_MOUTHPAGE_EYE=seat reads the file from the seat, by hand)" : "these are the seat's"}`);
       console.log(`Donnie ${tier}, the page's still (${head}), laugh's peak, close: upper row ${r.columns} columns, x ${r.first} to ${r.last}, outline ${r.outlinePx} px (${r.meshesSwapped} meshes drawn with paint alone, ${r.shapesSet} shapes set); the dark over the tooth tops ${r.darkOverTops} px in ${r.darkColumns} columns, the tallest run ${r.darkTallest} px (px under lum ${DARK} right above the first px of the tooth at lum ${LIT} or more; bar ${DARK_OVER_TOPS_BAR}); above the outline's own top ${r.darkAboveOutline} px. Beside it, reader ka7 on sheet m110: rough 510, 416, 398; film 275, 199, 212; the copy 0`);
+      beside(tier, seat, (s) => `the dark over the tooth tops ${s.darkOverTops} px in ${s.darkColumns} of ${s.columns} columns, the tallest run ${s.darkTallest} px`);
       expect(r.columns, "the picture holds his upper row").toBeGreaterThan(60);
       expect(r.shapesSet, "the laugh's shapes were set on his head").toBeGreaterThan(0);
       expect(r.darkOverTops, `dark px over the tooth tops in ${r.darkColumns} of ${r.columns} columns, the tallest run ${r.darkTallest} px`).toBeLessThanOrEqual(DARK_OVER_TOPS_BAR);
@@ -502,94 +605,109 @@ describe("the page's own counts on Donnie's upper teeth at his laugh's peak, clo
     it(tier === "rough"
       ? `${tier}: no column inside his upper row (the ${SLIT_ENDS} at each end left out) is lit under ${SLIT_SHARE} of the row's median on the page's still (B3108 (ii), the page's count of the slits between his teeth)`
       : `${tier}: the reading with no bar (B3108 (ii), until a reader sees slits on film) of the columns inside his upper row (the ${SLIT_ENDS} at each end left out) lit under ${SLIT_SHARE} of the row's median on the page's still`, async () => {
-      const { read: r, head } = await of(tier);
+      const { read: r, seat, head } = await of(tier);
       console.log(`Donnie ${tier}, the page's still (${head}), laugh's peak, close: the page's count of the slits: ${r.slits.length} columns of ${r.columns} lit under ${SLIT_SHARE} of the row's median (${runsOf(r.slits.map((x) => x - BOX.x0))}, counted from the box's left edge at x ${BOX.x0}); under 0.7: ${r.slitsUnder07}; the row's light ${r.rowLight} of white as a mean, ${r.rowMedian} as the columns' median${tier === "rough" ? `; bar ${SLIT_COLUMNS_BAR}` : "; no bar"}`);
+      beside(tier, seat, (s) => `${s.slits.length} columns of ${s.columns} lit under ${SLIT_SHARE} of the row's median (${runsOf(s.slits.map((x) => x - BOX.x0))})`);
       expect(r.columns, "the picture holds his upper row").toBeGreaterThan(60);
       if (tier === "rough") expect(r.slits.length, `columns lit under ${SLIT_SHARE} of the row's median: ${runsOf(r.slits.map((x) => x - BOX.x0))}`).toBeLessThanOrEqual(SLIT_COLUMNS_BAR);
     }, 480_000);
     it(`${tier}: the end bands of his upper row are no lighter against its middle third than the copy's (${END_LIGHT_LEFT_BAR} at the picture's left, ${END_LIGHT_RIGHT_BAR} at its right; reader ka7 on sheet m110; their builder's proposal, the lead's to set)`, async () => {
-      const { read: r, head } = await of(tier);
+      const { read: r, seat, head } = await of(tier);
       const e = r.ends;
       const left = +(e.leftLight / Math.max(1, e.middleLight)).toFixed(3), right = +(e.rightLight / Math.max(1, e.middleLight)).toFixed(3);
       console.log(`Donnie ${tier}, the page's still (${head}), laugh's peak, close: the ends of his upper row (${e.columns} columns at each end against the middle third): light, lum of 255, left ${e.leftLight}, right ${e.rightLight}, middle ${e.middleLight}: ${left} and ${right} of the middle (bars ${END_LIGHT_LEFT_BAR} and ${END_LIGHT_RIGHT_BAR}, the copy's 133 and 114 against 158); no bar: the bands' height in px, left ${e.leftTall}, right ${e.rightTall}, middle ${e.middleTall} (the copy's first tooth about 9 px by the same reader)`);
+      beside(tier, seat, (s) => `the ends' light ${ratio(s.ends.leftLight, s.ends.middleLight)} and ${ratio(s.ends.rightLight, s.ends.middleLight)} of the middle's`);
       expect(r.columns, "the picture holds his upper row").toBeGreaterThan(60);
       expect({ left: left <= END_LIGHT_LEFT_BAR, right: right <= END_LIGHT_RIGHT_BAR }, `the end bands stand at ${left} (left) and ${right} (right) of the middle's light`).toEqual({ left: true, right: true });
     }, 480_000);
     it(`${tier}: the lower edge of his upper row runs level for no more px than the copy's (${LEVEL_RUN_BAR} px; reader mo2 on sheet m122 counts 37 px in every column of the lot; B3141)`, async () => {
-      const { read: r, head } = await of(tier);
+      const { read: r, seat, head } = await of(tier);
       console.log(`[mouthpage] ${tier} outline: the teeth_upper draw in flat white, ${r.outlinePx} px in ${r.columns} columns`);
       console.log(`[mouthpage] ${tier} by the node outline, the rows' own: ${said(r)}`);
       console.log(`[mouthpage] ${tier} inside on ${head}, no bar (B3304 (1)): ${r.black.lit} px of the box stand at exactly 0, 0, 0 as lit; the same px with the paint alone are a mean ${r.black.paint.join(", ")} of 255, ${r.black.paintToo} of them at exactly 0, 0, 0 there too; as a share (B3314 (4)): the dark inside (the px under Lum ${DARK} that hang together with the px straight under the row's middle column) is ${r.black.inside} px, ${r.black.insideBlack} of them at exactly 0, 0, 0: ${(r.black.insideBlack / Math.max(1, r.black.inside)).toFixed(3)}; by the parts' own draws the black px are ${partsSaid(r.black.by)}, and they stand on x ${r.black.at[0]} to ${r.black.at[2]}, y ${r.black.at[1]} to ${r.black.at[3]} of the box (${BOX.x1 - BOX.x0} x ${BOX.y1 - BOX.y0}; the row on x ${r.first - BOX.x0} to ${r.last - BOX.x0}); the whole dark inside is ${partsSaid(r.black.insideBy)}, its median colour as lit ${r.black.insideColour.join(", ")} (readers on the copy's inside: 56, 18, 17)`);
       console.log(`[mouthpage] ${tier} lower edge on ${head}: longest level run ${r.edge.levelRun} px (x ${r.edge.fromX - BOX.x0} to ${r.edge.fromX - BOX.x0 + r.edge.levelRun - 1}, y ${r.edge.y - BOX.y0}), ${r.edge.lowPoints} low points, ${r.columns} columns`);
+      beside(tier, seat, (s) => `the longest level run ${s.edge.levelRun} px; the rows' own: ${said(s)}`);
       expect(r.columns, "the picture holds his upper row").toBeGreaterThan(60);
       expect(r.edge.levelRun, `the lower edge runs level for ${r.edge.levelRun} px from x ${r.edge.fromX - BOX.x0} at y ${r.edge.y - BOX.y0}, with ${r.edge.lowPoints} low points along the row`).toBeLessThanOrEqual(LEVEL_RUN_BAR);
     }, 480_000);
     it(`${tier}: the end bands of his upper row stand no taller against its middle third than the copy's (${END_TALL_LEFT_BAR} at the picture's left, ${END_TALL_RIGHT_BAR} at its right; B3197's addition; their builder's read of the copy, the lead's to set)`, async () => {
-      const { read: r, head } = await of(tier);
+      const { read: r, seat, head } = await of(tier);
       const e = r.ends;
       const left = +(e.leftTall / Math.max(1, e.middleTall)).toFixed(3), right = +(e.rightTall / Math.max(1, e.middleTall)).toFixed(3);
       console.log(`[mouthpage] ${tier} ends' height on ${head}: left ${e.leftTall} px, right ${e.rightTall} px, middle ${e.middleTall} px: ${left} and ${right} of the middle (bars ${END_TALL_LEFT_BAR} and ${END_TALL_RIGHT_BAR}), ${e.columns} columns a band; no bar: the outermost ${e.outerColumns} columns (8 in 100 of the row) ${e.leftOuterTall} and ${e.rightOuterTall} px: ${(e.leftOuterTall / Math.max(1, e.middleTall)).toFixed(2)} and ${(e.rightOuterTall / Math.max(1, e.middleTall)).toFixed(2)} of the middle (the lead's aim for the trial 0.45 to 0.55, B3215 (4)(a); the copy by their builder's read 0.39 and 0.64 to 0.65)`);
+      beside(tier, seat, (s) => `the ends' height ${ratio(s.ends.leftTall, s.ends.middleTall)} and ${ratio(s.ends.rightTall, s.ends.middleTall)} of the middle's`);
       expect(r.columns, "the picture holds his upper row").toBeGreaterThan(60);
       expect({ left: left <= END_TALL_LEFT_BAR, right: right <= END_TALL_RIGHT_BAR }, `the end bands stand ${left} (left) and ${right} (right) of the middle's height`).toEqual({ left: true, right: true });
     }, 480_000);
     it(`${tier}: over the last ${END_FALL_PX} px into each corner the light of his upper row falls as far as the copy's (the outermost ${END_FALL_COLUMNS} columns over the ${END_FALL_COLUMNS} that stand ${END_FALL_PX} px further in: ${END_FALL_LEFT_BAR} at the picture's left, ${END_FALL_RIGHT_BAR} at its right; B3197's addition; their builder's read of the copy, the lead's to set)`, async () => {
-      const { read: r, head } = await of(tier);
+      const { read: r, seat, head } = await of(tier);
       const f = r.fall;
       const left = +(f.leftOuterLight / Math.max(1, f.leftInnerLight)).toFixed(3), right = +(f.rightOuterLight / Math.max(1, f.rightInnerLight)).toFixed(3);
       console.log(`[mouthpage] ${tier} fall into the corners on ${head}: light, lum of 255, left ${f.leftOuterLight} over ${f.leftInnerLight}, right ${f.rightOuterLight} over ${f.rightInnerLight}: ${left} and ${right} (bars ${END_FALL_LEFT_BAR} and ${END_FALL_RIGHT_BAR}); no bar: the outer columns' height over the inner ones' ${(f.leftOuterTall / Math.max(1, f.leftInnerTall)).toFixed(2)} and ${(f.rightOuterTall / Math.max(1, f.rightInnerTall)).toFixed(2)} (${f.leftOuterTall} over ${f.leftInnerTall} px, ${f.rightOuterTall} over ${f.rightInnerTall} px; the copy 0.44 to 0.45 and 0.49 to 0.53)`);
+      beside(tier, seat, (s) => `the fall into the corners ${ratio(s.fall.leftOuterLight, s.fall.leftInnerLight)} and ${ratio(s.fall.rightOuterLight, s.fall.rightInnerLight)}`);
       expect(r.columns, "the picture holds his upper row").toBeGreaterThan(60);
       expect({ left: left <= END_FALL_LEFT_BAR, right: right <= END_FALL_RIGHT_BAR }, `the light at the row's outermost columns stands ${left} (left) and ${right} (right) of the light ${END_FALL_PX} px further in`).toEqual({ left: true, right: true });
     }, 480_000);
     it(`${tier}: his upper row as lit stands at the copy's light, no lighter and not far darker (a mean Lum of ${ROW_LUM_FLOOR} to ${ROW_LUM_BAR} over the row's outline; readers ka7 and tz4 on sheets m140 and m145; B3215 (4)(b), B3270 (2))`, async () => {
-      const { read: r, head } = await of(tier);
+      const { read: r, seat, head } = await of(tier);
       const lit = +(r.rowLight * 255).toFixed(1), paint = +(r.rowPaint * 255).toFixed(1);
       console.log(`[mouthpage] ${tier} row's light on ${head}: as lit a mean Lum of ${lit} over ${r.outlinePx} px (bars ${ROW_LUM_FLOOR} to ${ROW_LUM_BAR}); no bar: the same px with the paint alone ${paint}, the lit over the paint ${(lit / Math.max(1, paint)).toFixed(2)}`);
+      beside(tier, seat, (s) => `the row's light as lit a mean Lum of ${(s.rowLight * 255).toFixed(1)} over ${s.outlinePx} px`);
       expect(r.columns, "the picture holds his upper row").toBeGreaterThan(60);
       expect({ lit, notLighter: lit <= ROW_LUM_BAR, notFarDarker: lit >= ROW_LUM_FLOOR }, `the upper row as lit stands at a mean Lum of ${lit} (its paint alone ${paint})`).toEqual({ lit, notLighter: true, notFarDarker: true });
     }, 480_000);
     it(`${tier}: the outermost 8 in 100 of his upper row's columns at each end stand within ${OUTER_TALL_WITHIN} of the copy's height against its middle third (${OUTER_TALL_LEFT_COPY} at the picture's left, ${OUTER_TALL_RIGHT_COPY} at its right; B3270 (3)(a))`, async () => {
-      const { read: r, head } = await of(tier);
+      const { read: r, seat, head } = await of(tier);
       const e = r.ends;
       const left = +(e.leftOuterTall / Math.max(1, e.middleTall)).toFixed(3), right = +(e.rightOuterTall / Math.max(1, e.middleTall)).toFixed(3);
       console.log(`[mouthpage] ${tier} outer 8 in 100 on ${head}: the outermost ${e.outerColumns} columns ${e.leftOuterTall} and ${e.rightOuterTall} px against the middle's ${e.middleTall} px: ${left} and ${right} (the copy ${OUTER_TALL_LEFT_COPY} and ${OUTER_TALL_RIGHT_COPY}, within ${OUTER_TALL_WITHIN})`);
+      beside(tier, seat, (s) => `the outer 8 in 100 ${ratio(s.ends.leftOuterTall, s.ends.middleTall)} and ${ratio(s.ends.rightOuterTall, s.ends.middleTall)} of the middle's height`);
       expect(r.columns, "the picture holds his upper row").toBeGreaterThan(60);
       expect({ left: Math.abs(left - OUTER_TALL_LEFT_COPY) <= OUTER_TALL_WITHIN, right: Math.abs(right - OUTER_TALL_RIGHT_COPY) <= OUTER_TALL_WITHIN }, `the outermost 8 in 100 stand ${left} (left) and ${right} (right) of the middle's height`).toEqual({ left: true, right: true });
     }, 480_000);
     it(`${tier}: the lower edge of his upper row has ${LOW_POINTS_FLOOR} to ${LOW_POINTS_CEILING} low points, a tooth's tip between two notches each (the copy 7 by this rule, 6 by reader mo2's; B3270 (5), B3292 (1))`, async () => {
-      const { read: r, head } = await of(tier);
+      const { read: r, seat, head } = await of(tier);
       const lows = r.edge.lows;
       console.log(`[mouthpage] ${tier} notches on ${head}: ${lows.length} low points along the lower edge (${lows.map(where).join("; ")}; the row stands on x ${r.first - BOX.x0} to ${r.last - BOX.x0}; bars ${LOW_POINTS_FLOOR} to ${LOW_POINTS_CEILING})`);
+      beside(tier, seat, (s) => `${s.edge.lows.length} low points (${s.edge.lows.map(where).join("; ")}; the row stands on x ${s.first - BOX.x0} to ${s.last - BOX.x0})`);
       expect(r.columns, "the picture holds his upper row").toBeGreaterThan(60);
       expect({ lowPoints: lows.length, enough: lows.length >= LOW_POINTS_FLOOR, notTooMany: lows.length <= LOW_POINTS_CEILING }, `the lower edge has ${lows.length} low points: ${lows.map(where).join("; ")}`).toEqual({ lowPoints: lows.length, enough: true, notTooMany: true });
     }, 480_000);
     it(`${tier}: inside his upper row (the outermost 8 in 100 of its columns at each end left out) its lower edge has no step of ${STEP_PX} px or more and no low point of ${POINT_COLUMNS} columns or fewer, a tip hanging as a point (the copy: 0 and 0; B3292 (2))`, async () => {
-      const { read: r, head } = await of(tier);
-      const outer = Math.max(1, Math.round(r.columns * 0.08));
-      const points = r.edge.lows.filter((l) => l.to - l.from + 1 <= POINT_COLUMNS && l.from >= r.first + outer && l.to <= r.last - outer);
-      const steps = r.edge.steps.filter((t) => Math.abs(t.by) >= STEP_PX && t.x - 1 >= r.first + outer && t.x <= r.last - outer);
+      const { read: r, seat, head } = await of(tier);
+      const { outer, points, steps } = stepsAndPoints(r);
       const stepsSaid = steps.map((t) => `x ${t.x - 1 - BOX.x0} to ${t.x - BOX.x0} by ${t.by} px`).join("; ");
       console.log(`[mouthpage] ${tier} steps and points on ${head}: inside the row (the outermost ${outer} columns at each end left out) ${steps.length} steps of ${STEP_PX} px or more${steps.length ? ` (${stepsSaid}; a plus is a step down the picture)` : ""}; ${points.length} low points of ${POINT_COLUMNS} columns or fewer${points.length ? ` (${points.map(where).join("; ")})` : ""}; the copy 0 and 0; no bar: the largest step of the whole edge ${r.edge.steps.reduce((q, t) => Math.max(q, Math.abs(t.by)), 0)} px`);
+      beside(tier, seat, (s) => { const q = stepsAndPoints(s); return `${q.steps.length} steps of ${STEP_PX} px or more, ${q.points.length} low points of ${POINT_COLUMNS} columns or fewer${q.points.length ? ` (${q.points.map(where).join("; ")})` : ""}`; });
       expect(r.columns, "the picture holds his upper row").toBeGreaterThan(60);
       expect({ steps: steps.length, points: points.length }, `steps: ${stepsSaid || "none"}; points: ${points.map(where).join("; ") || "none"}`).toEqual({ steps: 0, points: 0 });
     }, 480_000);
     it(`${tier}: his upper row as lit thins toward its ends as the copy's does: the mean height of a tenth of its columns at each end over the middle tenth stands within ${TAPER_WITHIN} of the copy's ${TAPER_LEFT_COPY} at the picture's left and ${TAPER_RIGHT_COPY} at its right (B3304, B3314 (5); the within is their builder's proposal, the lead's to set)`, async () => {
-      const { read: r, head } = await of(tier);
+      const { read: r, seat, head } = await of(tier);
       const t = r.corner.tenth;
       const left = +(t.left / Math.max(1, t.middle)).toFixed(3), right = +(t.right / Math.max(1, t.middle)).toFixed(3);
       console.log(`[mouthpage] ${tier} taper on ${head}: the row as lit on x ${r.corner.rowFirst - BOX.x0} to ${r.corner.rowLast - BOX.x0}, a tenth ${t.columns} columns: left ${t.left} px, right ${t.right} px, middle ${t.middle} px: ${left} and ${right} (the copy 7.4 and 11.7 px over 16.8 px: ${TAPER_LEFT_COPY} and ${TAPER_RIGHT_COPY}, within ${TAPER_WITHIN}); no bar: the end columns ${t.endLeft} and ${t.endRight} px (the copy 2 and 8 px)`);
+      beside(tier, seat, (s) => `the taper ${ratio(s.corner.tenth.left, s.corner.tenth.middle)} and ${ratio(s.corner.tenth.right, s.corner.tenth.middle)}, the row as lit on x ${s.corner.rowFirst - BOX.x0} to ${s.corner.rowLast - BOX.x0}`);
       expect(r.columns, "the picture holds his upper row").toBeGreaterThan(60);
       expect(r.corner.rowPx, "the row as lit is found round its middle tooth").toBeGreaterThan(200);
       expect({ left: Math.abs(left - TAPER_LEFT_COPY) <= TAPER_WITHIN, right: Math.abs(right - TAPER_RIGHT_COPY) <= TAPER_WITHIN }, `the end tenths stand ${left} (left) and ${right} (right) of the middle tenth's height`).toEqual({ left: true, right: true });
     }, 480_000);
     it(`${tier}: the dark between each end of his upper row and his mouth's corner, as a share of the mouth's width, stands within ${CORNER_WITHIN} of the copy's ${CORNER_LEFT_BAR} at the picture's left and ${CORNER_RIGHT_BAR} at its right, and his row's width within ${CORNER_WITHIN} of the copy's ${CORNER_ROW_SHARE_COPY} of the mouth's (B3270 (3)(b), B3292 (3), B3314 (1) and (2))`, async () => {
-      const { read: r, head } = await of(tier);
-      const c = r.corner, rowWide = c.rowLast - c.rowFirst + 1, mouth = rowWide + c.leftGap + c.rightGap;
-      const left = +(c.leftGap / Math.max(1, mouth)).toFixed(3), right = +(c.rightGap / Math.max(1, mouth)).toFixed(3), row = +(rowWide / Math.max(1, mouth)).toFixed(3);
+      const { read: r, seat, head } = await of(tier);
+      const c = r.corner, { rowWide, mouth, left, right, row } = cornersOf(r);
       const cuts = c.atCuts.map(([cut, l, g]) => `${l} and ${g} px at ${cut}`).join(", ");
       console.log(`[mouthpage] ${tier} corners on ${head}: the row as lit (Lum over ${CORNER_ROW_LUM}, green over ${CORNER_ROW_GREEN} of red, ${c.rowPx} px) stands on x ${c.rowFirst - BOX.x0} to ${c.rowLast - BOX.x0}, ${rowWide} px (the node's outline on x ${r.first - BOX.x0} to ${r.last - BOX.x0}); the dark (Lum under ${DARK}) outward of its ends ${c.leftGap} and ${c.rightGap} px of a mouth of ${mouth} px: ${left} and ${right} (bars ${CORNER_LEFT_BAR} and ${CORNER_RIGHT_BAR}, each within ${CORNER_WITHIN}; the copy 15.5 and 27 px of 160.5); the row ${row} of the mouth (the copy 118 of 160.5 px: ${CORNER_ROW_SHARE_COPY}, within ${CORNER_WITHIN}); no bar: the gaps by the dark cut, left and right: ${cuts}; the copy ${CORNER_COPY_GAPS}`);
+      beside(tier, seat, (s) => { const q = cornersOf(s); return `the dark at the corners ${q.left} and ${q.right} of a mouth of ${q.mouth} px, the row ${q.row} of it`; });
       expect(r.columns, "the picture holds his upper row").toBeGreaterThan(60);
       expect(c.rowPx, "the row as lit is found round its middle tooth").toBeGreaterThan(200);
       expect({ left: Math.abs(left - CORNER_LEFT_BAR) <= CORNER_WITHIN, right: Math.abs(right - CORNER_RIGHT_BAR) <= CORNER_WITHIN, row: Math.abs(row - CORNER_ROW_SHARE_COPY) <= CORNER_WITHIN }, `the dark at the corners stands ${left} (left) and ${right} (right) of the mouth's width, the row ${row} of it`).toEqual({ left: true, right: true, row: true });
+    }, 480_000);
+    it(`${tier}: no px the outline of his upper row takes stands outside his head's draws (a px the same in the outline picture and in that picture with his upper teeth black as well is lit by no tooth; B3495 (3))`, async () => {
+      const { read: r, seat, head } = await of(tier);
+      console.log(`[mouthpage] ${tier} outline's px outside his head on ${head}: ${r.stray.px} px in ${r.stray.columns} columns${r.stray.px ? ` (x ${r.stray.first - BOX.x0} to ${r.stray.last - BOX.x0})` : ""}, of an outline of ${r.outlinePx} px in ${r.columns} columns on x ${r.first - BOX.x0} to ${r.last - BOX.x0} (bar ${STRAY_BAR}; each channel within ${STRAY_WITHIN} between the outline picture and the same picture with his upper teeth black)`);
+      beside(tier, seat, (s) => `the outline's px outside his head ${s.stray.px} px in ${s.stray.columns} columns, of ${s.outlinePx} px in ${s.columns} columns on x ${s.first - BOX.x0} to ${s.last - BOX.x0}`);
+      expect(r.columns, "the picture holds his upper row").toBeGreaterThan(60);
+      expect(r.stray.px, `px of the outline outside his head's draws, in ${r.stray.columns} columns${r.stray.px ? `, x ${r.stray.first - BOX.x0} to ${r.stray.last - BOX.x0}` : ""}`).toBeLessThanOrEqual(STRAY_BAR);
     }, 480_000);
   }
 });
