@@ -10,9 +10,12 @@ man="$1"; from="$2"; dir="${3:-public/assets/men}"
 here="$(cd "$(dirname "$0")" && pwd)"; root="$(cd "$here/../.." && pwd)"
 tmp="$(mktemp -d /tmp/mouth-in.XXXXXX)"
 python3 "$here/make_piece.py" "$here/built" >/dev/null
+# a fit that names "tool" is fitted by that file of this folder in fit_mouth.py's place (B3056 (1): Sal's names
+# fit_mouth_first.py, the first mouth's builder's tool, which takes the same arguments); a fit without it by fit_mouth.py
+tool="$(python3 -c "import json,re,sys; t=json.load(open('$here/fit/$man.json')).get('tool','fit_mouth.py'); sys.exit('the fit names a tool that is not a .py file of pipeline/mouth: '+t) if not re.fullmatch(r'[A-Za-z0-9_]+\.py', t) else print(t)")"
 for tier in film rough; do
   git -C "$root" show "$from:$dir/$man-head.$tier.glb" > "$tmp/$man-head.$tier.glb"
-  python3 "$here/fit_mouth.py" --man "$man" --tier "$tier" --in "$tmp/$man-head.$tier.glb" \
+  python3 "$here/$tool" --man "$man" --tier "$tier" --in "$tmp/$man-head.$tier.glb" \
     --out "$root/public/assets/men/$man-head.$tier.glb" --report "$here/built/$man.$tier.json" --from "$from" >/dev/null
   # a fit that names "teethNodes" has its two rows of teeth laid out of the head's draw as draws of their own,
   # teeth_upper and teeth_lower (pipeline/mouth/teeth_nodes.py, B2348 (5))

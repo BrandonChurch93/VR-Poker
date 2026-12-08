@@ -3,7 +3,13 @@
 // and 0 px of the film dark-red strip at rest and at tick 124.
 //
 // Opens headless Chromium via openPage: listed in BROWSER_TESTS in vite.config.ts.
-import { describe, expect, it } from "vitest";
+import * as THREE from "three";
+import { beforeAll, describe, expect, it } from "vitest";
+import { makeWorldTake, worldAt } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { joinFromDisk } from "../src/scenes/sal/built/testing";
+import { readTheList } from "../src/sound/testing/listread";
 // @ts-expect-error plain JavaScript helper command
 import { openPage } from "../tools/lib/page.mjs";
 
@@ -55,6 +61,87 @@ interface TieStripeMetrics {
   knotHpStd: number;
 }
 
+// B2779 (2): the right box of B1712 (6) follows the jaw. The box keeps its size (x=[0.60..0.68], y=[0.25..0.44] of the
+// 512x384 still) and its bar; at a tick it is moved by the whole px the jaw's drawn place moved on the screen since rest.
+// The jaw's drawn place is one point of his head's drawn surface: of the points of the mesh "head" that face the camera
+// at rest, the one drawn nearest the middle of the box at rest; it is posed in Node from the same take the page plays
+// (the list read first, as the page reads it) and put on the screen with the row's own camera.
+const JAW_TICKS = [58, 124] as const;
+type JawShift = readonly [number, number];
+interface JawPlace {
+  vertex: number;
+  restPx: [number, number];
+  shift: Record<number, JawShift>;
+  sal: Record<number, string>;
+}
+
+/** The fields of Sal's state that pose him; the page's and Node's are compared at each tick read. */
+const poseWordsOf = (sal: Record<string, unknown>): string =>
+  JSON.stringify(["action", "variant", "actionSince", "lookAt", "lookSince", "lookVariant", "lineId", "lineSince", "head"].map((k) => [k, sal[k] ?? null]));
+
+async function jawPlaceOf(tier: "rough" | "film"): Promise<JawPlace> {
+  const W = 512;
+  const H = 384;
+  const take = makeWorldTake({ preset: "night.later", seed: 1987, line: "D2.10", captions: false });
+  const man = await joinFromDisk(tier);
+  try {
+    seatSal(man, config);
+    const cam = new THREE.PerspectiveCamera(FOV, W / H, 0.05, 30);
+    cam.position.set(EYE[0]!, EYE[1]!, EYE[2]!);
+    cam.lookAt(AIM[0]!, AIM[1]!, AIM[2]!);
+    cam.updateMatrixWorld(true);
+    let head: THREE.Mesh | null = null;
+    man.root.traverse((o) => {
+      if ((o as THREE.Mesh).isMesh && o.name === "head") head = o as THREE.Mesh;
+    });
+    if (!head) throw new Error(`${tier}: no mesh named "head" on the built man`);
+    const mesh = head as THREE.Mesh;
+    const v = new THREE.Vector3();
+    const n = new THREE.Vector3();
+    const px = (): [number, number] => {
+      const p = v.clone().project(cam);
+      return [(p.x * 0.5 + 0.5) * W, (1 - (p.y * 0.5 + 0.5)) * H];
+    };
+    const drawn = (tick: number): Record<string, unknown> => {
+      const world = worldAt(take, tick);
+      man.drawAt(world, tick);
+      man.root.updateMatrixWorld(true);
+      return (world as unknown as { men: { Sal: Record<string, unknown> } }).men.Sal;
+    };
+    drawn(0);
+    const cx = (Math.floor(W * 0.60) + Math.floor(W * 0.68)) / 2;
+    const cy = (Math.floor(H * 0.25) + Math.floor(H * 0.44)) / 2;
+    const normals = mesh.geometry.getAttribute("normal");
+    const normalMatrix = new THREE.Matrix3().getNormalMatrix(mesh.matrixWorld);
+    let vertex = -1;
+    let nearest = Infinity;
+    for (let i = 0; i < normals.count; i++) {
+      mesh.getVertexPosition(i, v).applyMatrix4(mesh.matrixWorld);
+      n.fromBufferAttribute(normals, i).applyMatrix3(normalMatrix);
+      if (n.dot(v.clone().sub(cam.position)) >= 0) continue;
+      const [x, y] = px();
+      const d = Math.hypot(x - cx, y - cy);
+      if (d < nearest) {
+        nearest = d;
+        vertex = i;
+      }
+    }
+    mesh.getVertexPosition(vertex, v).applyMatrix4(mesh.matrixWorld);
+    const restPx = px();
+    const shift: Record<number, JawShift> = {};
+    const sal: Record<number, string> = {};
+    for (const tick of JAW_TICKS) {
+      sal[tick] = poseWordsOf(drawn(tick));
+      mesh.getVertexPosition(vertex, v).applyMatrix4(mesh.matrixWorld);
+      const at = px();
+      shift[tick] = [Math.round(at[0] - restPx[0]), Math.round(at[1] - restPx[1])];
+    }
+    return { vertex, restPx, shift, sal };
+  } finally {
+    man.dispose();
+  }
+}
+
 interface CollarMetrics {
   knotPx: number;
   wedgePx: number;
@@ -69,7 +156,10 @@ interface CollarMetrics {
   tieP95Lum: number;
   tieWashPct: number;
   leftJawRimPx: number;
+  /** Bright px in the right box moved with the jaw (B2779 (2)). */
   rightJawRimPx: number;
+  /** Bright px in the right box where it stood before B2779 (2): unmoved on the screen. */
+  rightJawRimStillPx: number;
   tieStripes: TieStripeMetrics;
 }
 
@@ -81,9 +171,10 @@ async function measureFrame(
   page: { evaluate: <T>(fn: (...args: unknown[]) => T, ...args: unknown[]) => Promise<T> },
   dataUrl: string,
   tieYRange: readonly [number, number] = [0.58, 0.83],
+  jawShift: JawShift = [0, 0],
 ): Promise<CollarMetrics> {
   return page.evaluate(async (arg: unknown) => {
-    const [url, y0, y1] = arg as [string, number, number];
+    const [url, y0, y1, jawDx, jawDy] = arg as [string, number, number, number, number];
     const img = new Image();
     img.src = url;
     await new Promise<void>((res, rej) => {
@@ -216,16 +307,22 @@ async function measureFrame(
     const tieWashPct = lums.length > 0 ? (100 * washN) / lums.length : 0;
 
     // B1712 (6): bright collar-rim strip beside left jaw & specks by right jaw (y=[0.25..0.44])
+    // B2779 (2): the right box is read twice, where it stood and moved by (jawDx, jawDy) with the jaw.
     let leftJawRimPx = 0;
     let rightJawRimPx = 0;
+    let rightJawRimStillPx = 0;
+    const bright = (x: number, y: number): boolean => {
+      if (x < 0 || y < 0 || x >= width || y >= height) return false;
+      const i = (y * width + x) * 4;
+      return data[i]! > 210 && data[i + 1]! > 195 && data[i + 2]! > 175;
+    };
     for (let y = Math.floor(height * 0.25); y < Math.floor(height * 0.44); y++) {
       for (let x = Math.floor(width * 0.20); x < Math.floor(width * 0.30); x++) {
-        const i = (y * width + x) * 4;
-        if (data[i] > 210 && data[i + 1] > 195 && data[i + 2] > 175) leftJawRimPx++;
+        if (bright(x, y)) leftJawRimPx++;
       }
       for (let x = Math.floor(width * 0.60); x < Math.floor(width * 0.68); x++) {
-        const i = (y * width + x) * 4;
-        if (data[i] > 210 && data[i + 1] > 195 && data[i + 2] > 175) rightJawRimPx++;
+        if (bright(x, y)) rightJawRimStillPx++;
+        if (bright(x + jawDx, y + jawDy)) rightJawRimPx++;
       }
     }
 
@@ -426,6 +523,7 @@ async function measureFrame(
       tieWashPct,
       leftJawRimPx,
       rightJawRimPx,
+      rightJawRimStillPx,
       tieStripes: {
         bladeWidthPx,
         slantDeg: bestPos.ang,
@@ -439,14 +537,32 @@ async function measureFrame(
         knotHpStd: bestKnot.hpStd,
       },
     };
-  }, [dataUrl, tieYRange[0], tieYRange[1]]);
+  }, [dataUrl, tieYRange[0], tieYRange[1], jawShift[0], jawShift[1]]);
 }
 
 describe("B1626 (3), B1656 (5), B1703 (3) & B1712 (1)(2): Sal collar, tie, and vest pixels, CIELAB, and film tie specular", () => {
   const restLab: Partial<Record<"rough" | "film", { collar: [number, number, number]; tie: [number, number, number]; vest: [number, number, number] }>> = {};
   const restStripes: Partial<Record<"rough" | "film", TieStripeMetrics>> = {};
   let filmTieSpec: { rest: { p95Lum: number; washPct: number }; t58: { p95Lum: number; washPct: number } } | undefined;
-  let roughJawRim: { restLeft: number; restRight: number; t124Left: number; t124Right: number } | undefined;
+  type JawRimAt = { left: number; right: number; rightStill: number };
+  const jawRim: Partial<Record<"rough" | "film", { rest: JawRimAt; t58: JawRimAt; t124: JawRimAt }>> = {};
+  const jawPlace: Partial<Record<"rough" | "film", JawPlace>> = {};
+
+  // B2779 (2): the jaw's drawn place at rest and at ticks 58 and 124, posed in Node from the built files of the tree.
+  beforeAll(async () => {
+    const before = { body: process.env.FACES_BODY_DIR, head: process.env.FACES_HEAD_DIR };
+    process.env.FACES_BODY_DIR = "public/assets/men";
+    process.env.FACES_HEAD_DIR = "public/assets/men";
+    try {
+      await readTheList();
+      for (const tier of ["rough", "film"] as const) jawPlace[tier] = await jawPlaceOf(tier);
+    } finally {
+      if (before.body === undefined) delete process.env.FACES_BODY_DIR;
+      else process.env.FACES_BODY_DIR = before.body;
+      if (before.head === undefined) delete process.env.FACES_HEAD_DIR;
+      else process.env.FACES_HEAD_DIR = before.head;
+    }
+  }, 180_000);
 
   for (const tier of ["rough", "film"] as const) {
     it(`${tier}: tie knot stays over floor at rest and under-chin box has 0 wedge / 0 strip px at rest and tick 124`, async () => {
@@ -509,7 +625,13 @@ describe("B1626 (3), B1656 (5), B1703 (3) & B1712 (1)(2): Sal collar, tie, and v
           }, [t58Url, t58Url2]);
           console.log(`MEASURED B1790(4) rough t58 two-draw diff: diffPx=${detDiff.diffPx} maxDelta=${detDiff.maxDelta}`);
         }
-        const t58 = await measureFrame(page, t58Url, [0.40, 0.72]);
+        const jaw = jawPlace[tier];
+        expect(jaw, `${tier} jaw place`).toBeDefined();
+        const salNow = (): Promise<string> =>
+          page.evaluate(() => JSON.stringify((window as unknown as { vrPoker: { state: () => { men: { Sal: Record<string, unknown> } } } }).vrPoker.state().men.Sal));
+        // The page's Sal and Node's are the same man at the tick: the box is moved by Node's pose.
+        expect(poseWordsOf(JSON.parse(await salNow()) as Record<string, unknown>), `${tier} tick 58: the page's Sal against Node's`).toBe(jaw!.sal[58]);
+        const t58 = await measureFrame(page, t58Url, [0.40, 0.72], jaw!.shift[58]);
         if (tier === "film") {
           filmTieSpec = {
             rest: { p95Lum: rest.tieP95Lum, washPct: rest.tieWashPct },
@@ -522,15 +644,10 @@ describe("B1626 (3), B1656 (5), B1703 (3) & B1712 (1)(2): Sal collar, tie, and v
           w.vrPoker.step(66);
           return w.vrPoker.still("eyes");
         });
-        const t124 = await measureFrame(page, t124Url);
-        if (tier === "rough") {
-          roughJawRim = {
-            restLeft: rest.leftJawRimPx,
-            restRight: rest.rightJawRimPx,
-            t124Left: t124.leftJawRimPx,
-            t124Right: t124.rightJawRimPx,
-          };
-        }
+        expect(poseWordsOf(JSON.parse(await salNow()) as Record<string, unknown>), `${tier} tick 124: the page's Sal against Node's`).toBe(jaw!.sal[124]);
+        const t124 = await measureFrame(page, t124Url, [0.58, 0.83], jaw!.shift[124]);
+        const rimAt = (m: CollarMetrics): JawRimAt => ({ left: m.leftJawRimPx, right: m.rightJawRimPx, rightStill: m.rightJawRimStillPx });
+        jawRim[tier] = { rest: rimAt(rest), t58: rimAt(t58), t124: rimAt(t124) };
 
         console.log(
           `MEASURED B1626 ${tier} pixels: rest(knot=${rest.knotPx}, wedge=${rest.wedgePx}, strip=${rest.stripPx}, collarPx=${rest.collarPx}, tiePx=${rest.tiePx}, vestPx=${rest.vestPx}) t58(tieP95=${t58.tieP95Lum.toFixed(1)}, wash=${t58.tieWashPct.toFixed(1)}%) t124(knot=${t124.knotPx}, wedge=${t124.wedgePx}, strip=${t124.stripPx})`,
@@ -606,15 +723,36 @@ describe("B1626 (3), B1656 (5), B1703 (3) & B1712 (1)(2): Sal collar, tie, and v
     expect(dTiers).toBeLessThanOrEqual(MAX_COLLAR_LAB_DIST);
   });
 
-  it("B1712 (6): rough collar-rim strip beside left jaw and specks by right jaw stay tucked at rest and tick 124", () => {
-    expect(roughJawRim).toBeDefined();
-    console.log(
-      `MEASURED B1712(6) rough jaw-rim px: rest(left=${roughJawRim!.restLeft}, right=${roughJawRim!.restRight}) t124(left=${roughJawRim!.t124Left}, right=${roughJawRim!.t124Right})`,
-    );
-    expect(roughJawRim!.restLeft).toBeLessThanOrEqual(60);
-    expect(roughJawRim!.restRight).toBeLessThanOrEqual(50);
-    expect(roughJawRim!.t124Left).toBeLessThanOrEqual(70);
-    expect(roughJawRim!.t124Right).toBeLessThanOrEqual(80);
+  // B1712 (6), its right box changed by the lead's B2779 (2): the box follows the jaw (same size, bars unchanged:
+  // rest <= 50, a tick <= 80); read at rest and at ticks 58 and 124 on both tiers; film gets the same row.
+  // The old reading, the box unmoved on the screen: rough tick 124 right 235 against the bar of 80 (film 917).
+  // The new reading when this was written: rough tick 124 right 506, film 485 (the jaw moved 28 and 31 px to the
+  // left and 6 down); tick 58: rough 4, film 0; rest: rough 41, film 21.
+  // The left box is as it was (rest <= 60, tick 124 <= 70); at tick 58 it is read and printed and has no bar.
+  it("B1712 (6) & B2779 (2): collar-rim strip beside left jaw and specks by right jaw (the right box tied to the jaw's drawn place) stay tucked at rest and ticks 58 and 124 on both tiers", () => {
+    for (const tier of ["rough", "film"] as const) {
+      const rim = jawRim[tier];
+      const jaw = jawPlace[tier];
+      expect(rim, `${tier} jaw rim`).toBeDefined();
+      expect(jaw, `${tier} jaw place`).toBeDefined();
+      console.log(
+        `MEASURED B1712(6) ${tier} jaw-rim px: rest(left=${rim!.rest.left}, right=${rim!.rest.right}) t58(left=${rim!.t58.left}, right=${rim!.t58.right}, right unmoved=${rim!.t58.rightStill}, jaw moved ${jaw!.shift[58]!.join(",")} px) t124(left=${rim!.t124.left}, right=${rim!.t124.right}, right unmoved=${rim!.t124.rightStill}, jaw moved ${jaw!.shift[124]!.join(",")} px); jaw point: head vertex ${jaw!.vertex} at rest px ${jaw!.restPx.map((u) => u.toFixed(2)).join(",")}`,
+      );
+    }
+    // Every reading over its bar is named, both tiers, before the row fails.
+    const over: string[] = [];
+    for (const tier of ["rough", "film"] as const) {
+      const rim = jawRim[tier]!;
+      const bars: [string, number, number][] = [
+        ["rest left", rim.rest.left, 60],
+        ["rest right", rim.rest.right, 50],
+        ["tick 124 left", rim.t124.left, 70],
+        ["tick 58 right", rim.t58.right, 80],
+        ["tick 124 right", rim.t124.right, 80],
+      ];
+      for (const [name, got, bar] of bars) if (!(got <= bar)) over.push(`${tier} ${name}: ${got} px over the bar of ${bar}`);
+    }
+    expect(over).toEqual([]);
   });
 
   it("B1759 (3) & B1790 (2): built tie at rest shows V1's diagonal stripes within 1.5x V1 contrast and knot wrap within 15 deg of V1 on both tiers", () => {

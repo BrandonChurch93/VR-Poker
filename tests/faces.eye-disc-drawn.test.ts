@@ -573,9 +573,9 @@ describe("B2295 (2), (3) & B2551 / B2575: Donnie & Vince drawn eye discs & gaze 
         }
       }, 180_000);
 
-      // B3014 (3) / B3015 / B3029 (1): film Donnie nose-sum is NOT MET (built 3.0 px vs <= 2.5 px bar on
-      // db9ba1f1: picL +9.0 px toward nose, picR -6.0 px away; threshold 7aff8c2ef and bar 2.5 stay;
-      // Donnie's head's builder mends it). Rough passes at 2.0 px.
+      // B3059 (2c): film Donnie nose-sum is NOT MET (built 3.0 px vs <= 2.5 px bar on db9ba1f1:
+      // picL +9.0 px toward nose, picR -6.0 px away; threshold 7aff8c2ef and bar 2.5 stay;
+      // the aim, the faces' owner, B3059). Rough passes at 2.0 px.
       const donnieNoseTest = tier === "film" ? it.fails : it;
       donnieNoseTest(`Donnie (${tier}): two discs' steps toward the nose add up to <= 2.5 px (B2295 (2))`, () => {
         expect(donnie.picLeft.discW, `${tier} Donnie picL disc visible`).toBeGreaterThan(10);
@@ -627,6 +627,20 @@ describe("B2295 (2), (3) & B2551 / B2575: Donnie & Vince drawn eye discs & gaze 
         expect(gRest.missRDeg, `${tier} Vince rest R miss deg`).toBeLessThanOrEqual(2);
         expect(g64.missLDeg, `${tier} Vince tick64 L miss deg`).toBeLessThanOrEqual(2);
         expect(g64.missRDeg, `${tier} Vince tick64 R miss deg`).toBeLessThanOrEqual(2);
+      });
+
+      // B3107: NOT MET — Vince's two eyes looking at You disagree horizontally: picR(L) disc sits toward the nose
+      // relative to picL(R). Built (MEASURED, tick=64): rough picL=0.483 vs picR=0.363 (diff 0.120);
+      // film picL=0.477 vs picR=0.380 (diff 0.097) vs bar <= 0.050. Split between Vince's head/socket 3/4 geometry
+      // & rest asymmetry in vince-head.{film,rough}.glb (Vince's head's builder: ~0.053 of film's 0.097 gap) and
+      // 4.93 deg L-vs-R convergence in src/faces/live.ts lookAtTick (faces' owner: ~0.044 of film's 0.097 gap).
+      it.fails(`Vince (${tier}): two eyes' horizontal disc shares agree within <= 0.05 at tick 64 looking at You (B3107)`, () => {
+        const sharePicL = (vinceLook64.picLeft.discMid - vinceLook64.picLeft.openLeft) / Math.max(1, vinceLook64.picLeft.openW);
+        const sharePicR = (vinceLook64.picRight.discMid - vinceLook64.picRight.openLeft) / Math.max(1, vinceLook64.picRight.openW);
+        console.log(
+          `MEASURED B3107 Vince ${tier} tick=64 (look on You): picL(R) share=${sharePicL.toFixed(3)} | picR(L) share=${sharePicR.toFixed(3)} | diff=${(sharePicL - sharePicR).toFixed(3)} (bar <= 0.050)`,
+        );
+        expect(Math.abs(sharePicL - sharePicR), `${tier} Vince tick64 |sharePicL - sharePicR| (B3107)`).toBeLessThanOrEqual(0.05);
       });
     });
   }

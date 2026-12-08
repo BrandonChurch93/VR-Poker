@@ -291,5 +291,7 @@
   "fromMm": -90,
   "toMm": -76
  },
- "pieceOptions": []
+ "pieceOptions": [],
+ "tool": "fit_mouth_first.py",
+ "toolNote": "B3056 (1), lead, Dec 7, 2026, 6:46 PM MT: the tool that fits this man. fit_mouth_first.py is the first mouth's builder's fit_mouth.py of agent/mouth-inside-trials (9368a2f88, blob f06e8bb6), laid beside pipeline/mouth/fit_mouth.py under a name of its own: run on Donnie's inputs as the join holds them (fit/donnie.json, his pair of dbbcddf7d) it ends with an error on both tiers and writes no file (MEASURED), so it does not take that tool's place and no byte of another man's pair moves. From the pair of 5e7c5e7b2 it writes this man's landed pair byte for byte (film 0fb38430, rough d6e4f90a; pipeline/mouth/built/bytes.json). build.sh and tests/pipeline.mouth.bytes.test.ts read this key; a recipe without it is fitted by fit_mouth.py."
 }

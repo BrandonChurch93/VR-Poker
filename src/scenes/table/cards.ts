@@ -585,14 +585,28 @@ export const fanStepOf = (seat: SeatName): number => (seat === "You" ? FAN.playe
 /** The way a card's face looks. */
 export const faceOf = (t: Thing): Vec3 => qTurn(t.q, [0, 1, 0]);
 
+/**
+ * THE FAN IS ONE THING TO A MAN (B3065 (4), Dec 7, 2026). With the men's drawn heads handed on (the player's
+ * hand, queries.ts's carry) the fan is put out of a solid whole: the card put out farthest says the move, every
+ * card takes that move, and that is done again while a card is still moved, `FAN_OUT_TRIES` times at the most.
+ * So the cards keep their places in the fan. Each card kept out alone parted them: 381.5 mm between two cards
+ * in a leaning head (MEASURED, tests/table.throwman). When the tries run out each card is kept out alone as
+ * before, so no card is left in a solid. With no heads handed on (a man's own fan, a row picked up) nothing
+ * is changed: one try, each card alone.
+ */
+const FAN_OUT_TRIES = 6;
+/** Where each card sits by the hand before it is kept out: three numbers a card, grown once and kept. */
+const FAN_SAT: number[] = [];
+const FAN_AT: Vec3 = [0, 0, 0];
+
 /** A seat's cards go into his fan and are posed at `hold`. For the player `hold` comes from his hand each tick. */
 export const poseFan = (things: ThingsSlice, seat: SeatName, hold: Pose, heldBy: Thing["heldBy"] = null, heads?: HeadsSaid) => {
   const cards = cardsOf(things).filter((t) => t.data.seat === seat && spotOf(t) === "fan").sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
   cards.forEach((t, i) => {
     const pose = fanCardPose(hold, i, cards.length, fanStepOf(seat));
-    // A card in a fan stands on its edge: it is as tall as it is long. It stays out of every solid; with the men's
-    // drawn heads handed on (the player's hand, queries.ts's carry) a man is his head over his shoulders.
-    t.p = keepOut(pose.p, CARD_LONG / 2, CARD_LONG / 2, heads);
+    FAN_SAT[3 * i] = pose.p[0];
+    FAN_SAT[3 * i + 1] = pose.p[1];
+    FAN_SAT[3 * i + 2] = pose.p[2];
     t.q = pose.q;
     t.v = [0, 0, 0];
     t.w = [0, 0, 0];
@@ -601,6 +615,39 @@ export const poseFan = (things: ThingsSlice, seat: SeatName, hold: Pose, heldBy:
     t.where = seat === "You" ? "hand" : "man";
     t.data.faceUp = false;
   });
+  // A card in a fan stands on its edge: it is as tall as it is long. It stays out of every solid; with the men's
+  // drawn heads handed on a man is his head over his shoulders, and the fan is moved whole.
+  const tries = heads === undefined ? 1 : FAN_OUT_TRIES;
+  let sx = 0;
+  let sy = 0;
+  let sz = 0;
+  for (let k = 0; k < tries; k++) {
+    let most = 0;
+    let mx = 0;
+    let my = 0;
+    let mz = 0;
+    for (let i = 0; i < cards.length; i++) {
+      FAN_AT[0] = FAN_SAT[3 * i] + sx;
+      FAN_AT[1] = FAN_SAT[3 * i + 1] + sy;
+      FAN_AT[2] = FAN_SAT[3 * i + 2] + sz;
+      const out = keepOut(FAN_AT, CARD_LONG / 2, CARD_LONG / 2, heads);
+      const dx = out[0] - FAN_AT[0];
+      const dy = out[1] - FAN_AT[1];
+      const dz = out[2] - FAN_AT[2];
+      const far = hyp3(dx, dy, dz);
+      if (far > most) {
+        most = far;
+        mx = dx;
+        my = dy;
+        mz = dz;
+      }
+      cards[i].p = out;
+    }
+    if (most === 0) break;
+    sx += mx;
+    sy += my;
+    sz += mz;
+  }
   return cards;
 };
 

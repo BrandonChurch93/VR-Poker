@@ -135,8 +135,8 @@ const drawnHead = (man: BuiltSal) => {
 /** The most a led wrist steps in one tick, metres: 1.2 m a second at 60 ticks, under the shop's FAST_HAND_MPS (2). */
 const LED_STEP_M = 0.02;
 
-/** A night by hands with Sal drawn beside it; the right wrist is led to `to(...)` in `ticks`, rests `hold`, and goes back. */
-const nightWithSalDrawn = async (set: FileSet) => {
+/** A night by hands with Sal drawn beside it; the right wrist is led to `to(...)` in `ticks`, rests `hold`, and goes back. `press`, if any, is pressed once on the 31st tick. */
+const nightWithSalDrawn = async (set: FileSet, press: string | null = null) => {
   const man = await joinFromDisk(set);
   seatSal(man, config);
   const night = startNight({ preset: "night.later", seed: 1987 });
@@ -159,6 +159,8 @@ const nightWithSalDrawn = async (set: FileSet) => {
     gripBlend: 1,
     at(tick: number, w: Readonly<World>): Inputs {
       const inputs = (hands as unknown as { at(tick: number, w: Readonly<World>): Inputs }).at(tick, w);
+      // `press` is pressed once, on the 31st tick played (as tests/shop.by-hands.test.ts presses Buy).
+      if (press !== null && n === 30) inputs.presses.push(press);
       if (lead && n >= lead.from && n < lead.from + 2 * lead.ticks + lead.hold) {
         const k = n - lead.from;
         const u = k < lead.ticks ? (k + 1) / lead.ticks : k < lead.ticks + lead.hold ? 1 : 1 - (k - lead.ticks - lead.hold + 1) / lead.ticks;
@@ -330,4 +332,61 @@ describe("the touch zone on Sal's head as drawn: said with the real wrist 20 mm 
       expect(got.said, told).toEqual([]);
     });
   }
+});
+
+describe("the touch zone on Sal's head as drawn WHILE HE SERVES (the lead's B3095, 3: the serve's lean)", () => {
+  // Why. While the shop's serve leans Sal (src/scenes/sal/built/man.ts: serveRig.applyLean) his head as drawn goes
+  // with the lean and what the shop reads for his head does not. MEASURED Dec 7, 2026, 7:23 PM MT, night.later seed
+  // 1987, Buy pressed for the clippers on the 31st tick, the serve on ticks 31 to 259: world.men.Sal.headDrawn.p
+  // (Sal's second's c6beddd5) stood up to 262.5 mm from the middle of the drawn skin's box (mean 103.0 mm; out of the
+  // serve 11.4 mm at the most), and world.men.Sal.head up to 290.3 mm.
+  //
+  // What the row plays. The same night and buy. The hand goes as in the rows above (70, 50 and 50 ticks) but sets
+  // out on tick 56, so it comes to rest on tick 226 and rests SERVE_REST_TICKS ticks. That is where he holds the lean
+  // nearly still: MEASURED 7:33 PM MT, on ticks 224 to 243 the drawn crown moves 3.2 mm a tick at the most (0 on 15
+  // of the 20), where it moves 4 to 10 mm a tick on ticks 190 to 222 and 38.5 mm on tick 244.
+  const SERVE_REST_TICKS = 16;
+  const play = async (set: FileSet) => {
+    const n = await nightWithSalDrawn(set, "shop.buy:clippers");
+    n.night.engine.step(30);
+    n.draw();
+    n.play(25);
+    const ticks = n.leadByPath(
+      [() => { const m = n.head().middle; return [m[0], m[1] + 0.5, m[2]]; }, () => n.head().off(n.head().places.crown, 0.02, 0.25), () => n.head().off(n.head().places.crown, 0.02)],
+      [70, 50, 50],
+      SERVE_REST_TICKS,
+    );
+    const said: { event: string; tick: number; mm: number }[] = [];
+    const mms: number[] = [];
+    const serving: boolean[] = [];
+    let heldBack = 0;
+    for (let i = 0; i < ticks + 60; i++) {
+      const got = n.play(1);
+      said.push(...got.said);
+      mms.push(got.mms[0]!);
+      heldBack += got.heldBack;
+      serving.push(n.world.shop.serve !== null);
+    }
+    const rest = mms.slice(170, 170 + SERVE_REST_TICKS);
+    const restMm = { least: Math.min(...rest), most: Math.max(...rest) };
+    const servedInRest = serving.slice(170, 170 + SERVE_REST_TICKS).filter(Boolean).length;
+    const last = serving.lastIndexOf(true);
+    const told = `${set}, the serve under way ${last < 0 ? "on no tick of the lead" : `to tick ${last + 56} of the night`}, the hand at rest on ticks 226 to ${225 + SERVE_REST_TICKS} (${servedInRest} of ${SERVE_REST_TICKS} in the serve): while it rested the drawn skin stood ${restMm.least.toFixed(0)} to ${restMm.most.toFixed(0)} mm from it; the led wrist's largest step ${(n.mostStep() * 1000).toFixed(1)} mm a tick; held back by Sal (blockedBy.man) on ${heldBack} ticks; the shop said: ${said.map((x) => `${x.event} on tick ${x.tick}, the hand ${x.mm.toFixed(0)} mm from the drawn skin`).join("; ") || "nothing"}`;
+    console.log(`MEASURED ${told}`);
+    return { said, onSal: said.filter((x) => x.event.endsWith(".sal")), told, restMm, servedInRest };
+  };
+  // RED, both tiers, Dec 7, 2026, 7:34 PM MT, on the shop's b7bb779a (the zones aimed at world.men.Sal.head): the
+  // hand rested 19 to 20 mm off the drawn crown on all 16 ticks, in the serve, and the shop said nothing. An expected
+  // failure by name, the lead's B3095 (3), a seventh mark of this file: struck when Sal's head as the shop reads it
+  // carries the serve's lean (Sal's second's, B3096).
+  it.fails.each(["rough", "film"] as const)("%s files, while Sal serves: the wrist resting 20 mm off the drawn crown is said on Sal, once: NOT MET (B3095): nothing said; the serve's lean is not in Sal's head as the shop reads it (up to 262 mm off in the serve)", async (set) => {
+    const { said, onSal, told, restMm, servedInRest } = await play(set);
+    // The row is a row of a hand at rest 20 mm off his crown while he serves: every tick of the rest in the serve,
+    // the skin between 5 and 35 mm from the resting hand.
+    expect(servedInRest, told).toBe(SERVE_REST_TICKS);
+    expect(restMm.least, `the drawn skin's nearest to the resting hand: ${told}`).toBeGreaterThanOrEqual(5);
+    expect(restMm.most, `the drawn skin's furthest from the resting hand: ${told}`).toBeLessThanOrEqual(35);
+    expect(onSal.length, told).toBe(1);
+    expect(said.length, told).toBe(1);
+  });
 });

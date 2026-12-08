@@ -139,7 +139,33 @@ export interface SipRig {
    */
   clearGlassOnRelease(world: SipWorld, weight: number, eased?: number): void;
   /** B1344 (3): keeps Sal's right forearm, cuff, and hand clear of standing `roll.Sal.0` and `stack.Sal.*` on the felt. Returns true if moved. */
-  clearRightStandingProps(world: SipWorld): boolean;
+  /**
+   * `onWay` (the lead's B2905 (A); moneyway.ts): stacks of his and his roll that do not stand on the table on this
+   * tick, each at the place it will stand or stood, read as if they stood there. With none given the clear is as
+   * it was, to the last bit.
+   */
+  clearRightStandingProps(world: SipWorld, onWay?: readonly { id: string; p: readonly number[]; q: readonly number[] }[], did?: RightClear): boolean;
+  /**
+   * Lays a clear on his right arm by its two numbers (the lead's B2905 (A)): the hand is lifted `lift` metres
+   * straight up and the elbow swivelled by `pl`, as the clear itself does it, and the hand keeps its turn in the
+   * world. `have` in 0 to 1 is how much of a clear there is at all: at 1 the arm is the clear's own, and under 1 the
+   * elbow is swivelled back about the line from shoulder to hand toward where it came, the hand staying where the
+   * lift put it, so that with `lift` 0 and `have` near 0 the arm is as it came. `have` 0 does nothing.
+   */
+  poseRightClear(pl: number, lift: number, have: number): void;
+}
+
+/** The cushion the clear of his right arm keeps about a thing's own box, in metres (B1344 (3)). */
+export const RIGHT_CLEAR_CUSHION_M = 0.0025;
+
+/** What a clear of his right arm did: `pl` the elbow's swivel in 0 to 1 (under 0: nothing was done), `lift` the hand's lift in metres. */
+export interface RightClear {
+  pl: number;
+  lift: number;
+  /** How deep his arm stood in a thing's box (the box with the clear's 2.5 mm about it) as the clear found it, in metres; 0 with none. */
+  pen: number;
+  /** Set to have the clear only measure `pen` and turn nothing. */
+  only?: boolean;
 }
 
 const LEFT_HAND_BONES: ReadonlySet<string> = new Set([
@@ -394,6 +420,13 @@ const _qHandOrig = new THREE.Quaternion();
 const _qUpperOrig = new THREE.Quaternion();
 const _qForeOrig = new THREE.Quaternion();
 const _qHandLocalOrig = new THREE.Quaternion();
+const _pClearEl = new THREE.Vector3();
+const _vClearAxis = new THREE.Vector3();
+const _vClearWas = new THREE.Vector3();
+const _vClearNow = new THREE.Vector3();
+const _vClearCross = new THREE.Vector3();
+const _qClearTurn = new THREE.Quaternion();
+const _qClearNow = new THREE.Quaternion();
 
 /** Builds a reusable zero-alloc B893 sip IK rig for a joined `BuiltSal`. */
 export const makeSipRig = (
@@ -1202,7 +1235,45 @@ export const makeSipRig = (
       solveLeftArm(_vTargetHandP);
       upper.updateMatrixWorld(true);
     },
-    clearRightStandingProps(world: SipWorld): boolean {
+    poseRightClear(pl: number, lift: number, have: number): void {
+      if (!upperR || !foreR || !handR || !(have > 0)) return;
+      upperR.getWorldPosition(_pSh);
+      foreR.getWorldPosition(_pClearEl);
+      handR.getWorldPosition(_pHandOrig);
+      handR.getWorldQuaternion(_qHandOrig);
+      _vTargetHandP.copy(_pHandOrig);
+      _vTargetHandP.y += lift;
+      solveRightArm(_vTargetHandP, pl);
+      upperR.updateMatrixWorld(true);
+      if (have < 1) {
+        // The swivel back: the elbow as it came and as it is solved, each seen across the line from shoulder to hand.
+        handR.getWorldPosition(_vClearAxis).sub(_pSh);
+        if (_vClearAxis.lengthSq() > 1e-8) {
+          _vClearAxis.normalize();
+          _vClearWas.subVectors(_pClearEl, _pSh);
+          _vClearWas.addScaledVector(_vClearAxis, -_vClearWas.dot(_vClearAxis));
+          foreR.getWorldPosition(_vClearNow).sub(_pSh);
+          _vClearNow.addScaledVector(_vClearAxis, -_vClearNow.dot(_vClearAxis));
+          if (_vClearWas.lengthSq() > 1e-8 && _vClearNow.lengthSq() > 1e-8) {
+            const angle = Math.atan2(_vClearAxis.dot(_vClearCross.crossVectors(_vClearNow, _vClearWas)), _vClearNow.dot(_vClearWas));
+            _qClearTurn.setFromAxisAngle(_vClearAxis, angle * (1 - have));
+            upperR.parent!.getWorldQuaternion(_qParent);
+            upperR.getWorldQuaternion(_qClearNow);
+            upperR.quaternion.copy(_qParent).invert().multiply(_qClearTurn).multiply(_qClearNow);
+            upperR.updateMatrixWorld(true);
+          }
+        }
+      }
+      handR.parent!.getWorldQuaternion(_qParent);
+      handR.quaternion.copy(_qParent).invert().multiply(_qHandOrig);
+      upperR.updateMatrixWorld(true);
+    },
+    clearRightStandingProps(world: SipWorld, onWay?: readonly { id: string; p: readonly number[]; q: readonly number[] }[], did?: RightClear): boolean {
+      if (did) {
+        did.pl = -1;
+        did.lift = 0;
+        did.pen = 0;
+      }
       if (!upperR || !foreR || !handR || handRPacks.length === 0) return false;
       const list = world.things?.list;
       if (!list) return false;
@@ -1213,7 +1284,7 @@ export const makeSipRig = (
       const aMinY = _aabbScratch[2]!, aMaxY = _aabbScratch[3]!;
       const aMinZ = _aabbScratch[4]!, aMaxZ = _aabbScratch[5]!;
 
-      const MARGIN = 0.0025; // 2.5 mm safety cushion outside physical prop bounds
+      const MARGIN = RIGHT_CLEAR_CUSHION_M; // 2.5 mm safety cushion outside physical prop bounds
       const rollR = ROLL_RAD + MARGIN;
       const rollHY = ROLL_HALF_H + MARGIN;
       const stackHX = STACK_HALF_X + MARGIN;
@@ -1227,9 +1298,11 @@ export const makeSipRig = (
       let minY = Infinity, maxY = -Infinity;
       let minZ = Infinity, maxZ = -Infinity;
 
-      for (let i = 0; i < list.length; i++) {
-        const t = list[i]!;
-        if (t.where !== "table") continue;
+      const nStanding = list.length;
+      const nAll = nStanding + (onWay ? onWay.length : 0);
+      for (let i = 0; i < nAll; i++) {
+        const t = (i < nStanding ? list[i]! : onWay![i - nStanding]!) as Thing;
+        if (i < nStanding && t.where !== "table") continue;
         if (t.id === "roll.Sal.0") {
           const px = t.p[0], py = t.p[1], pz = t.p[2];
           if (
@@ -1351,6 +1424,10 @@ export const makeSipRig = (
 
       const initPen = measurePen();
       if (initPen <= 0) return false;
+      if (did) {
+        did.pen = initPen;
+        if (did.only) return true;
+      }
 
       // Save original right-arm pose & exact hand_R world pose so Stage 1 keeps hand_R at 0.00 mm drift.
       _qUpperOrig.copy(upperR.quaternion);
@@ -1381,6 +1458,7 @@ export const makeSipRig = (
           else lo = mid;
         }
         applySwivel(hi);
+        if (did) did.pl = hi;
         return true;
       }
 
@@ -1397,6 +1475,10 @@ export const makeSipRig = (
         handR.parent!.getWorldQuaternion(_qParent);
         handR.quaternion.copy(_qParent).invert().multiply(_qHandOrig);
         upperR.updateMatrixWorld(true);
+        if (did) {
+          did.pl = 1.0;
+          did.lift = lift;
+        }
         if (measurePen() <= 0) break;
         lift += 0.008;
       }

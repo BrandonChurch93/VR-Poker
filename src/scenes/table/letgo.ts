@@ -46,7 +46,7 @@ import { clockNumbers } from "../../core/config";
 import { LINE, REST_CLEAR_M, SEATS, TABLE, type Flat } from "./layout";
 import { type Kind, hasKind, kindOf, qLying, qTurn, qUnit, yawOf } from "./kinds";
 import { LANDING, blockersOf, depthBetween, footprintInto, footprintOf, gapBetween, keptFoot, keptOutlineOf, type Blocker, type KeptFoot } from "./landing";
-import { MEN_SOLIDS, OFF_THE_CARD, SIM, clampVelocity, clearOfCard, deepInCard, depthInCard, footprintHolds, gapToCard, groundAt, groundYAt, halfOf, isFlat, isLow, layAt, letFly, pileAt, radiusOf, standsYet, stepAlone, wake } from "./things";
+import { type HeadsSaid, MEN_SOLIDS, OFF_THE_CARD, SIM, clampVelocity, clearOfCard, deepInCard, depthInCard, footprintHolds, gapToCard, groundAt, groundYAt, halfOf, headTopOnLeg, isFlat, isLow, layAt, letFly, pileAt, radiusOf, standsYet, stepAlone, wake } from "./things";
 import { GO_WAY_KEYS, HOME_WAY, startHomeWay } from "./cards";
 import { isPastLineOf } from "./money";
 import { unstampMove } from "./handsteps";
@@ -1592,7 +1592,7 @@ const passesAMan = (a: Flat, b: Flat, r: number): boolean => MEN_SOLIDS.some((m)
  * was let go and comes down as it will lie, so it turns beside nothing), or -1 when it may turn all the way.
  * Where it turns, it is taken as wide and as tall as the ball around it.
  */
-const liftedWay = (list: readonly Thing[], t: Thing, st: readonly Standing[], to: Flat, endQ: Quat): { pts: Pt[]; turnOn: number } => {
+const liftedWay = (list: readonly Thing[], t: Thing, st: readonly Standing[], to: Flat, endQ: Quat, heads?: HeadsSaid, over = -Infinity, start?: Vec3): { pts: Pt[]; turnOn: number } => {
   const ghost = ghostAt(t, to, endQ);
   const turns = turnBetween(qUnit(t.q), qUnit(endQ)) > 1;
   const size = kindOf(t.kind).size;
@@ -1600,7 +1600,7 @@ const liftedWay = (list: readonly Thing[], t: Thing, st: readonly Standing[], to
   const r = turns ? ball : Math.max(reachOf(t), reachOf(ghost));
   const half = turns ? ball : Math.max(halfTallOf(t), halfOf(ghost));
   const endY = supportY(list, t, to[0], to[1]) + halfOf(ghost);
-  const from: Vec3 = [t.p[0], t.p[1], t.p[2]];
+  const from: Vec3 = start ? [start[0], start[1], start[2]] : [t.p[0], t.p[1], t.p[2]];
   const end: Vec3 = [to[0], endY, to[1]];
   const railY = TABLE.feltY + TABLE.railRise;
   const far = hyp3(end[0] - from[0], end[1] - from[1], end[2] - from[2]);
@@ -1628,15 +1628,82 @@ const liftedWay = (list: readonly Thing[], t: Thing, st: readonly Standing[], to
     }
     if (!onFelt(x, z, r) && hyp2(x, z) - r < TABLE.radius) most = Math.max(most, railY);
   }
-  if (straight && !passesAMan([from[0], from[2]], to, r)) return { pts: [[end[0], end[1], end[2], 0]], turnOn: -1 };
-  const level = Math.max(from[1], most + half + LET_GO.liftClearM, endY);
+  // A MAN'S DRAWN HEAD ON THE WAY (the lead's B3087 (4), Dec 7, 2026): with the heads handed on (a hand's let
+  // go: letGo), a way that would carry the thing through a head is not taken. The straight way gives place to
+  // the lifted one, and the lifted one goes level over the top of that head, as over a thing that stands
+  // between (`over`: the head's top). Where the way still meets a head (it starts under a leaning head and
+  // would go up through it), it first goes aside, level, to the nearest of WAY_ASIDE's places from which the
+  // whole way is clear of every head (`start`: that place), and on from there. With no such place the way is
+  // given back as it is.
+  // (Read as wide as the way takes it, with no gap added. Put out of a head by the hand it lies at the head's
+  // skin, as wide and as tall as the hand kept it (queries.ts, carry): where the way's wider reading has it in
+  // a head at its start, the heads are read as the hand read them.)
+  const tight = heads !== undefined && headTopOnLeg(heads, from[0], from[1], from[2], from[0], from[1], from[2], half, r, LET_GO.sampleM) !== -Infinity;
+  const hr = tight ? radiusOf(t) : r;
+  const hh = tight ? halfOf(t) : half;
+  if (straight && over === -Infinity && !passesAMan([from[0], from[2]], to, r)
+    && (!heads || headTopOnLeg(heads, from[0], from[1], from[2], end[0], end[1], end[2], hh, hr, LET_GO.sampleM) === -Infinity)) return { pts: [[end[0], end[1], end[2], 0]], turnOn: -1 };
+  const level = Math.max(from[1], most + half + LET_GO.liftClearM, endY, over + half + LET_GO.liftClearM);
   const pts: Pt[] = [];
   if (level > from[1] + 1e-6) pts.push([from[0], level, from[2], 0]);
+  const first = pts.length;
   // The level stretch: straight, or round a man. It turns on the last leg of it, the one that ends over its place.
   for (const p of roundMen([from[0], from[2]], to, r)) pts.push([p[0], level, p[1], 0]);
   const turnOn = pts.length - 1;
   if (level > end[1] + 1e-6) pts.push([end[0], end[1], end[2], 0]);
+  if (!heads) return { pts, turnOn };
+  // The level legs against the heads: over the highest it meets. (Only a higher head lifts it again, so this ends.)
+  let top = -Infinity;
+  let px = from[0];
+  let pz = from[2];
+  for (let i = first; i <= turnOn; i++) {
+    const met = headTopOnLeg(heads, px, level, pz, pts[i][0], level, pts[i][2], hh, hr, LET_GO.sampleM);
+    if (met > top) top = met;
+    px = pts[i][0];
+    pz = pts[i][2];
+  }
+  if (top > over) return liftedWay(list, t, st, to, endQ, heads, top, start);
+  if (start || !wayMeetsAHead(heads, from, pts, hh, hr)) return { pts, turnOn };
+  for (let k = 1; k <= WAY_ASIDE.rings; k++) {
+    const d = k * WAY_ASIDE.stepM;
+    for (let j = 0; j < WAY_ASIDE.ways; j++) {
+      const a = (2 * Math.PI * j) / WAY_ASIDE.ways;
+      const q: Vec3 = [from[0] + d * Math.cos(a), from[1], from[2] + d * Math.sin(a)];
+      // Aside, it comes no nearer a man's post than roundMen lets a way come, or (begun nearer: over his
+      // shoulders, by his head) no nearer than it is.
+      if (MEN_SOLIDS.some((m) => farFromLeg([m.x, m.z], [from[0], from[2]], [q[0], q[2]]) < Math.min(m.r + r + LET_GO.manClearM, hyp2(from[0] - m.x, from[2] - m.z)) - 1e-9)) continue;
+      if (headTopOnLeg(heads, from[0], from[1], from[2], q[0], q[1], q[2], hh, hr, LET_GO.sampleM) !== -Infinity) continue;
+      // The leg aside: clear of what stands, and not into the table's side.
+      let clear = true;
+      for (let i = 1; i <= k && clear; i++) {
+        const x = from[0] + (q[0] - from[0]) * (i / k);
+        const z = from[2] + (q[2] - from[2]) * (i / k);
+        if (!clearBy(st, x, z, r, LET_GO.standClearM, from[1] - half)) clear = false;
+        else if (!onFelt(x, z, r) && hyp2(x, z) - r < TABLE.radius && from[1] - half < railY + LET_GO.liftClearM) clear = false;
+      }
+      if (!clear) continue;
+      const on = liftedWay(list, t, st, to, endQ, heads, -Infinity, q);
+      if (wayMeetsAHead(heads, q, on.pts, half, r)) continue;
+      on.pts.unshift([q[0], q[1], q[2], 0]);
+      return { pts: on.pts, turnOn: on.turnOn < 0 ? -1 : on.turnOn + 1 };
+    }
+  }
   return { pts, turnOn };
+};
+/** The places aside a way is tried from when it would go through a head: `ways` round, every `stepM` out to `rings` of them. */
+const WAY_ASIDE = { ways: 8, stepM: 0.04, rings: 8 } as const;
+/** True when a way from `from` through `pts` would carry the thing (`r` wide, `half` tall from its middle) through a drawn head. */
+const wayMeetsAHead = (heads: HeadsSaid, from: Vec3, pts: readonly Pt[], half: number, r: number): boolean => {
+  let px = from[0];
+  let py = from[1];
+  let pz = from[2];
+  for (const p of pts) {
+    if (headTopOnLeg(heads, px, py, pz, p[0], p[1], p[2], half, r, LET_GO.sampleM) !== -Infinity) return true;
+    px = p[0];
+    py = p[1];
+    pz = p[2];
+  }
+  return false;
 };
 
 /**
@@ -1710,7 +1777,7 @@ const glassDown = (things: ThingsSlice, t: Thing): void => {
  * A hand lets one of the five things go (queries.ts, release): false when `t` is none of them, and the caller
  * drops it as before. `home` is where it belongs (queries.ts, homeOf).
  */
-export const letGo = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, home: Home, clock: ClockNumbers = clockNumbers()): boolean => {
+export const letGo = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, home: Home, clock: ClockNumbers = clockNumbers(), heads?: HeadsSaid): boolean => {
   if (!isLetGoThing(t)) return false;
   t.data.letGo = true;
   t.data.letGoTries = 0;
@@ -1738,7 +1805,7 @@ export const letGo = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, home: Hom
     dropAs(t, [0, 0, 0], [0, 0, 0]);
     return true;
   }
-  const way = liftedWay(things.list, t, st, goal.at, goal.q);
+  const way = liftedWay(things.list, t, st, goal.at, goal.q, heads);
   if (kindOf(t.kind).tips) t.data.tip = false;
   startGoWay(things, t, way.pts, goal.q, way.turnOn);
   return true;
@@ -1756,7 +1823,7 @@ export const letGo = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, home: Hom
  * of the five let-go things keeps the rule of the rest (stepLetGoRest) as after any let-go. False, with
  * nothing written, when `to` is not on the felt.
  */
-export const sendTo = (things: ThingsSlice, t: Thing, to: Flat, q: Quat): boolean => {
+export const sendTo = (things: ThingsSlice, t: Thing, to: Flat, q: Quat, heads?: HeadsSaid): boolean => {
   if (!t || !hasKind(t.kind) || !Number.isFinite(to[0]) || !Number.isFinite(to[1]) || groundAt(to[0], to[1]).name !== "felt") return false;
   const list = things.list;
   const endQ = qUnit(q);
@@ -1781,7 +1848,25 @@ export const sendTo = (things: ThingsSlice, t: Thing, to: Flat, q: Quat): boolea
       break;
     }
   }
-  const high = Math.max(t.p[1], most + half + LET_GO.liftClearM, endY);
+  let high = Math.max(t.p[1], most + half + LET_GO.liftClearM, endY);
+  // A man's drawn head on the level stretch (the lead's B3087 (4)): it goes over the head's top, as over a
+  // thing that stands between. Once for each man at the most: only a higher head lifts it again. Read as
+  // liftedWay reads it (as the hand kept it, where the wider reading has it in a head at its start). The legs
+  // up from where it is and down on its place are not read here: NOT MET, not measured.
+  if (heads) {
+    const tight = headTopOnLeg(heads, from[0], t.p[1], from[1], from[0], t.p[1], from[1], half, r, LET_GO.sampleM) !== -Infinity;
+    const hr = tight ? radiusOf(t) : r;
+    const hh = tight ? halfOf(t) : half;
+    for (let k = 0; k < MEN_SOLIDS.length; k++) {
+      let top = -Infinity;
+      for (let i = 1; i < legs.length; i++) {
+        const met = headTopOnLeg(heads, legs[i - 1]![0], high, legs[i - 1]![1], legs[i]![0], high, legs[i]![1], hh, hr, LET_GO.sampleM);
+        if (met > top) top = met;
+      }
+      if (top === -Infinity) break;
+      high = top + hh + LET_GO.liftClearM;
+    }
+  }
   const pts: Pt[] = [];
   if (high > t.p[1] + 1e-6) pts.push([from[0], high, from[1], 0]);
   for (let i = 1; i < legs.length; i++) pts.push([legs[i]![0], high, legs[i]![1], 0]);

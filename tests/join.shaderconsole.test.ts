@@ -22,7 +22,7 @@ import { afterAll, describe, expect, it } from "vitest";
 import { createServer, type ViteDevServer } from "vite";
 import type { Browser, Page as BrowserPage } from "playwright-core";
 // @ts-expect-error plain JavaScript helpers shared with the tools
-import { launch } from "../tools/lib/browser.mjs";
+import { closeBrowser, launch } from "../tools/lib/browser.mjs";
 // @ts-expect-error plain JavaScript helper command
 import { freePort, openPage } from "../tools/lib/page.mjs";
 import { config } from "../src/core/config";
@@ -208,7 +208,8 @@ describe("the emulated headset's console over the seat's first frames holds no s
   let server: ViteDevServer | null = null;
   let browser: Browser | null = null;
   afterAll(async () => {
-    await browser?.close();
+    await closeBrowser(browser);
+    if (server?.httpServer && "closeAllConnections" in server.httpServer) server.httpServer.closeAllConnections();
     await server?.close();
   });
 

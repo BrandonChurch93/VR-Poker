@@ -482,6 +482,32 @@ const outOfHead = (hd: Readonly<HeadSolid>, x: number, y: number, z: number, hal
   }
   return true;
 };
+/**
+ * A WAY AGAINST THE MEN'S DRAWN HEADS (letgo.ts; the lead's B3042 (4), B3087 (4), Dec 7, 2026). An upright
+ * round thing, `r` wide from its middle and `half` tall from it, carried straight from a to b: the top of the
+ * highest drawn head it would stand in at a point of that leg (read every `stepM`), or -Infinity with none.
+ * The heads are handed on by the step (`headsOf`); with none given, none is met.
+ */
+export const headTopOnLeg = (headsSaid: HeadsSaid, ax: number, ay: number, az: number, bx: number, by: number, bz: number, half: number, r: number, stepM: number): number => {
+  const heads = headSolidsOf(headsSaid);
+  let top = -Infinity;
+  if (heads.length === 0) return top;
+  const n = Math.max(1, Math.ceil(hyp3(bx - ax, by - ay, bz - az) / stepM));
+  const low = (ay < by ? ay : by) - half;
+  const high = (ay > by ? ay : by) + half;
+  for (let h = 0; h < heads.length; h++) {
+    const hd = heads[h];
+    if (!hd.on || hd.y + hd.up <= top || high <= hd.y - hd.up || low >= hd.y + hd.up) continue;
+    for (let i = 0; i <= n; i++) {
+      const u = i / n;
+      const y = ay + (by - ay) * u;
+      if (!headMeets(hd, ax + (bx - ax) * u, az + (bz - az) * u, y - half, y + half, r, HEAD_SLACK)) continue;
+      top = hd.y + hd.up;
+      break;
+    }
+  }
+  return top;
+};
 export const keepOut = (p: Vec3, half: number, radius: number, headsSaid: HeadsSaid = NO_HEADS_SAID): Vec3 => {
   const heads = headSolidsOf(headsSaid);
   const px = Array.isArray(p) ? p[0] : NaN;
@@ -543,6 +569,85 @@ export const keepOut = (p: Vec3, half: number, radius: number, headsSaid: HeadsS
     } else y = ground.y + half;
   }
   return [x, y, z];
+};
+/**
+ * A held thing goes round a man's drawn head, and after it to the hand, by `stepM` in a tick; by more only
+ * when the hand goes faster than half of that: then by `gain` times the hand's own step, so that it comes
+ * nearer the hand on every tick however fast the hand goes. The head's skin is found by `halvings`.
+ */
+export const HELD_ROUND = { stepM: 0.04, gain: 2, halvings: 14 } as const;
+/**
+ * A HELD THING GOES ROUND HIS HEAD, NOT THROUGH IT (the lead's B3112, Dec 7, 2026). `keepOut` puts a held
+ * thing out at the nearest side of where the hand is: as the hand passes the head's middle the nearest side is
+ * the far one, and the thing was put there in one tick (447.7 mm for a camera, tests/table.throwman). Here
+ * `was` is where the thing was and `out` where `keepOut` puts it now. With the thing at a drawn head's skin
+ * and the straight way from `was` to `out` through that head, it goes round the head's level cut toward `out`,
+ * the shorter way. With `lagging` (it went so on the tick before and is not yet at `out`) and no head between,
+ * it goes straight toward `out`. `stepM` in a tick at the most (queries.ts, carry: HELD_ROUND). `out` is
+ * written anew and true given back; else `out` is left as it is. Nothing is made here.
+ */
+export const heldRound = (headsSaid: HeadsSaid, was: Readonly<Vec3>, out: Vec3, half: number, radius: number, lagging: boolean, stepM: number): boolean => {
+  const ox = out[0];
+  const oy = out[1];
+  const oz = out[2];
+  const far = hyp2(ox - was[0], oz - was[2]);
+  if (!(far > stepM)) return false;
+  const heads = headSolidsOf(headsSaid);
+  const level = Math.abs(oy - was[1]) <= stepM;
+  const n = Math.ceil((2 * far) / HELD_ROUND.stepM);
+  for (let i = 0; level && i < heads.length; i++) {
+    const hd = heads[i];
+    if (!hd.on) continue;
+    // The middle of the head's level cut nearest its own middle, of the heights the thing reaches.
+    let ym = 0;
+    if (oy - half - hd.y > 0) ym = oy - half - hd.y;
+    else if (oy + half - hd.y < 0) ym = oy + half - hd.y;
+    const cx = hd.x + hd.c * ym * hd.k1 - hd.s * ym * hd.k2;
+    const cz = hd.z + hd.s * ym * hd.k1 + hd.c * ym * hd.k2;
+    const dWas = hyp2(was[0] - cx, was[2] - cz);
+    if (!(dWas > 1e-6)) continue;
+    // It was at this head's skin: one step nearer the cut's middle it is in the head.
+    const near = HELD_ROUND.stepM < dWas ? HELD_ROUND.stepM / dWas : 1;
+    if (!headMeets(hd, was[0] + (cx - was[0]) * near, was[2] + (cz - was[2]) * near, oy - half, oy + half, radius, HEAD_SLACK)) continue;
+    // And the straight way to where it is put goes through this head.
+    let through = false;
+    for (let k = 1; k < n && !through; k++) through = headMeets(hd, was[0] + ((ox - was[0]) * k) / n, was[2] + ((oz - was[2]) * k) / n, oy - half, oy + half, radius, HEAD_SLACK);
+    if (!through) continue;
+    const a0 = Math.atan2(was[2] - cz, was[0] - cx);
+    let turn = Math.atan2(oz - cz, ox - cx) - a0;
+    if (turn > Math.PI) turn -= 2 * Math.PI;
+    else if (turn <= -Math.PI) turn += 2 * Math.PI;
+    const most = stepM / dWas;
+    if (turn > most) turn = most;
+    else if (turn < -most) turn = -most;
+    const ux = Math.cos(a0 + turn);
+    const uz = Math.sin(a0 + turn);
+    let lo = 0;
+    let hi = hd.a + radius + 2 * hd.up * hyp2(hd.k1, hd.k2) + HELD_ROUND.stepM;
+    if (headMeets(hd, cx + ux * hi, cz + uz * hi, oy - half, oy + half, radius, HEAD_SLACK)) continue;
+    for (let k = 0; k < HELD_ROUND.halvings; k++) {
+      const mid = (lo + hi) / 2;
+      if (headMeets(hd, cx + ux * mid, cz + uz * mid, oy - half, oy + half, radius, HEAD_SLACK)) lo = mid;
+      else hi = mid;
+    }
+    out[0] = cx + ux * hi;
+    out[2] = cz + uz * hi;
+    // In his post, another head, a wall or a top there: as `keepOut` put it.
+    if (insideASolid(out, half, radius, heads) === null) return true;
+    out[0] = ox;
+    out[2] = oz;
+    return false;
+  }
+  if (!lagging) return false;
+  // Round his head and not yet in the hand: straight on toward it.
+  out[0] = was[0] + ((ox - was[0]) * stepM) / far;
+  out[2] = was[2] + ((oz - was[2]) * stepM) / far;
+  out[1] = was[1] + ((oy - was[1]) * stepM) / far;
+  if (insideASolid(out, half, radius, heads) === null) return true;
+  out[0] = ox;
+  out[1] = oy;
+  out[2] = oz;
+  return false;
 };
 
 // ---- making and waking ----
@@ -670,6 +775,14 @@ const bounceOff = (t: Thing, nx: number, nz: number, keep: number) => {
   }
 };
 
+/** The two side spots, for a thing that comes down on an edge of one (movePiece). */
+const EDGE_BOXES = [SIDE_TABLE, CRATE] as const;
+/** A rim that is over a top by less than this is not on it: a tenth of a millimetre. */
+const EDGE_RIM_M = 1e-4;
+/** A thing whose underside is no more than this over a top stands on it: a thousandth of a millimetre. */
+const EDGE_ON_M = 1e-6;
+/** No thing that is not flat reaches further than this from its middle, and no faller: a quick no. */
+const EDGE_FAR_M = 0.5;
 /** Moves a thing by one piece of path and keeps it out of every solid. Returns what it touched. */
 const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: number, kind: Kind, tick: number | undefined, heads: readonly Readonly<HeadSolid>[]) => {
   const half = halfOf(t);
@@ -910,6 +1023,80 @@ const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: nu
       cameOn = i;
     }
   }
+  // IT COMES DOWN ON AN EDGE (the lead's B3042 (3), a trial): a thing over a top at the piece's start, whose
+  // middle is beside that top and whose rim is over it, is not let fall beside it and put out of its side in
+  // one piece (MEASURED 65.6 mm in a tick for a boombox at the table's edge and at the crate's, 64.5 mm for a
+  // camera on the ashtray). Its fall stops on the top's edge, and it slips off the edge at SIM.railSlipSpeed
+  // at the least unless it is going on over the top faster than that. The tops: the table's rim from outside,
+  // the two side spots, and a thing that is not flat and lies on the table or the floor.
+  // Only a thing that comes DOWN on the edge: one falling faster than SIM.bounceMin and steeper than it goes
+  // sideways, or one that was stopped on that same edge in its last piece (plain state on the thing,
+  // `data.edge`: the top's name) or last landed on that top (`data.on`), and is still at its height. A thing
+  // thrown level that dips under a top beside it meets the side as it always did, and a thing let go level
+  // with a standing thing's top inside its outline is not stood on it (tests/table.restahead: it goes home).
+  const stood = typeof t.data.edge === "string" ? t.data.edge : "";
+  // (Not falling in this piece, it keeps what it stood on: a tick's later pieces after a stop have no fall.)
+  let edge = dy < 0 ? "" : stood;
+  if (onMan < 0 && cameOn < 0 && dy < 0 && under > top + SIM.eps) {
+    let stop = -Infinity;
+    let ox = 0;
+    let oz = 0;
+    let onWhat = "";
+    const low = y - half;
+    const railTop = TABLE.feltY + TABLE.railRise;
+    // It comes down: faster than a landing is said (SIM.bounceMin), and steeper than it goes sideways.
+    const steep = -t.v[1] > SIM.bounceMin && hyp2(t.v[0], t.v[2]) < -t.v[1];
+    if (under >= railTop - SIM.eps && low < railTop && (steep || ((stood === "rail" || t.data.on === "rail") && under <= railTop + EDGE_ON_M))) {
+      const now = hyp2(x, z);
+      if (now >= TABLE.radius && now < TABLE.radius + r - EDGE_RIM_M) { stop = railTop; ox = x / now; oz = z / now; onWhat = "rail"; }
+    }
+    for (let i = 0; i < EDGE_BOXES.length; i++) {
+      const b = EDGE_BOXES[i];
+      const name = i === 0 ? "side table" : "crate";
+      if (under < b.top - SIM.eps || low >= b.top || b.top <= stop || !(steep || ((stood === name || t.data.on === name) && under <= b.top + EDGE_ON_M))) continue;
+      if (!(x > b.x0 - r + EDGE_RIM_M && x < b.x1 + r - EDGE_RIM_M && z > b.z0 - r + EDGE_RIM_M && z < b.z1 + r - EDGE_RIM_M)) continue;
+      // (Its middle is beside the box, or the box's top would be the top under it.)
+      const outX0 = x - (b.x0 - r);
+      const outX1 = b.x1 + r - x;
+      const outZ0 = z - (b.z0 - r);
+      const outZ1 = b.z1 + r - z;
+      const least = Math.min(outX0, outX1, outZ0, outZ1);
+      stop = b.top;
+      ox = least === outX0 ? -1 : least === outX1 ? 1 : 0;
+      oz = ox !== 0 ? 0 : least === outZ0 ? -1 : 1;
+      onWhat = name;
+    }
+    const list = things.list;
+    for (let i = 0; i < list.length; i++) {
+      const g = list[i];
+      if (!g || g === t || g.heldBy !== null || (g.where !== "table" && g.where !== "floor") || !Array.isArray(g.p)) continue;
+      const gx = x - g.p[0];
+      const gz = z - g.p[2];
+      if (gx > EDGE_FAR_M || gx < -EDGE_FAR_M || gz > EDGE_FAR_M || gz < -EDGE_FAR_M) continue;
+      if (g.data?.path || !hasKind(g.kind) || isFlat(g)) continue;
+      const gTop = g.p[1] + halfOf(g);
+      if (under < gTop - SIM.eps || low >= gTop || gTop <= stop || !(steep || (stood === g.id && under <= gTop + EDGE_ON_M))) continue;
+      const d = hyp2(gx, gz);
+      if (d >= r + radiusOf(g) - EDGE_RIM_M) continue;
+      // (A hair over its top: `pushApart` reads two things at the same height as one in the other.)
+      stop = gTop + SIM.eps;
+      if (d > 1e-9) { ox = gx / d; oz = gz / d; } else { ox = 1; oz = 0; }
+      onWhat = g.id;
+    }
+    if (stop > top && stop !== -Infinity) {
+      edge = onWhat;
+      y = stop + half;
+      const fall = -t.v[1];
+      if (fall > SIM.bounceMin) sayImpact(things, t, onWhat === "rail" || onWhat === "side table" || onWhat === "crate" ? "landed" : "hit", [x, y, z], fall, onWhat, tick);
+      t.v[1] = 0;
+      const out = t.v[0] * ox + t.v[2] * oz;
+      if (out > -SIM.railSlipSpeed && out < SIM.railSlipSpeed) {
+        t.v[0] += (SIM.railSlipSpeed - out) * ox;
+        t.v[2] += (SIM.railSlipSpeed - out) * oz;
+      }
+    }
+  }
+  if (edge !== stood) t.data.edge = edge;
   if (y - half <= top) {
     y = top + half;
     const fall = -t.v[1];

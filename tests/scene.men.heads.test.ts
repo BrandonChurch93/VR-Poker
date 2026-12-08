@@ -164,13 +164,18 @@ describe("each man joined with his built head", () => {
       const held: number[] = [];
       const steady: number[] = [];
       const away: number[] = [];
-      const off = (): number[] => {
+      const off = (face: { eyesOwn?: { left: { yaw: number; pitch: number }; right: { yaw: number; pitch: number } } }): number[] => {
         m.root.updateMatrixWorld(true);
         return (["left", "right"] as const).map((side) => {
           const eye = m.head!.eyes[side]!;
           const at = eye.getWorldPosition(new THREE.Vector3());
-          // At rest the head's +z is the eyeball's forward; undo eyeRest in local space so a rest-rotated eyeball's dish direction is measured.
-          const restFwd = new THREE.Vector3(0, 0, 1).applyQuaternion(m.head!.eyeRest[side].clone().invert());
+          // B3139 (2): applyFace lays turn * own^-1 * eyeRest; when face.eyesOwn is set, the ball's own forward is
+          // eyeRest^-1 * own * (+z) so undoing eyeRest alone would leave own^-1 (the ball's rest angle) in the reading.
+          const ownAngle = face.eyesOwn?.[side];
+          const ownFwd = ownAngle
+            ? new THREE.Vector3(0, 0, 1).applyEuler(new THREE.Euler(ownAngle.pitch, ownAngle.yaw, 0, "YXZ"))
+            : new THREE.Vector3(0, 0, 1);
+          const restFwd = ownFwd.applyQuaternion(m.head!.eyeRest[side].clone().invert());
           const looks = restFwd.applyQuaternion(eye.getWorldQuaternion(new THREE.Quaternion()));
           return (looks.angleTo(seat.clone().sub(at)) * 180) / Math.PI;
         });
@@ -179,14 +184,18 @@ describe("each man joined with his built head", () => {
       for (let tick = 600; tick < 840; tick += 6) {
         const face = m.drawAt(world, tick).face!;
         far.push(new THREE.Vector3(...face.gaze.point).distanceTo(seat));
-        (face.gaze.away ? away : held).push(...off());
+        (face.gaze.away ? away : held).push(...off(face));
       }
       // The same with the reader's small darts of the eyes at rest: under a tell of faces.live.stillTells the
       // reader stops them (its own switch; nothing else of the look changes).
       Object.assign(world.men[man], { tells: [config.faces.live.stillTells[0]] });
+      let lastSteadyFace = m.drawAt(world, 600).face!;
       for (let tick = 600; tick < 840; tick += 6) {
         const face = m.drawAt(world, tick).face!;
-        if (!face.gaze.away) steady.push(...off());
+        if (!face.gaze.away) {
+          steady.push(...off(face));
+          lastSteadyFace = face;
+        }
       }
       const span = (v: number[]): string => (v.length ? `${Math.min(...v).toFixed(2)} to ${Math.max(...v).toFixed(2)}` : "none");
       console.log(`MEASURED ${man}, looking at the player, ticks 600 to 834: the reader's gaze point lies ${Math.max(...far).toFixed(3)} m at most from the seat's eyes; while the look is held (${held.length / 2} steps) the eyeballs' +z stands ${span(held)} degrees off the line to them, and ${span(steady)} with the reader's darts of the eyes stopped (${steady.length / 2} steps); ${span(away)} in his glances away (${away.length / 2} steps)`);
@@ -195,6 +204,12 @@ describe("each man joined with his built head", () => {
       // The lead's bar (B497, 2a): within 1 degree. The dart is the reader's own, at most dartDegrees on top.
       expect(Math.max(...steady)).toBeLessThan(1);
       expect(Math.max(...held)).toBeLessThan(1 + Math.hypot(config.faces.live.dartDegrees.yaw, config.faces.live.dartDegrees.pitch));
+      // B3139 (2) red check: a ball turned 2 degrees off the seat line must fail the < 1 degree bar.
+      const twoDeg = (2 * Math.PI) / 180;
+      const turn2 = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), twoDeg);
+      for (const side of ["left", "right"] as const) m.head!.eyes[side]!.quaternion.premultiply(turn2);
+      const offTwo = off(lastSteadyFace);
+      expect(Math.min(...offTwo)).toBeGreaterThan(1);
     });
   }
 });

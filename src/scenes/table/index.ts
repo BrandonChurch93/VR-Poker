@@ -332,7 +332,9 @@ export const system: System = {
           // B1908 (2) and B1909 (5), (7)): the thing is brought there. With no place named, or none that can be
           // taken, it is let go with the hand's motion as ever.
           const sent = sentPlaceOf(more, was.holds, safeTick);
-          if (!sent || !releaseTo(things, was.holds, sent)) release(things, was.holds, v, w);
+          // (The men's drawn heads go with it: the way it is sent on does not pass through a head.)
+          const heads = headsOf(world.men);
+          if (!sent || !releaseTo(things, was.holds, sent, heads)) release(things, was.holds, v, w, heads);
         }
         if (hand.holds !== null) hold(things, hand.holds, side, grip);
       }
