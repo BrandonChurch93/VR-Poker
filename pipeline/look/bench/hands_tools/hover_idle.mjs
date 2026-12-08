@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// node pipeline/look/bench/hands_tools/hover_idle.mjs --out <file.png> [--tier rough] [--hover 1|0] [--preset hand.before-draw]
+// node pipeline/look/bench/hands_tools/hover_idle.mjs --out <file.png> [--tier rough] [--hover 1|0] [--preset hand.before-draw] [--size 1360x765] [--seed n --ticks n]
 // The page's own code in live play (mouse hands), nothing held and no key pressed: one still from the eyes once both
 // wrists stand still, the pointer never moved. --hover 1 or 0 asks the page for the idle hover on or off by its
 // address (?handsHover=1 or 0, src/hands/sources/mouse.ts, HOVER.onArm); left out, the page is as it is by itself
@@ -20,15 +20,28 @@ const hoverAsked = a.flag("hover", "");
 const hover = hoverAsked === "" ? "as the page is" : hoverAsked === "1" ? "1" : "0";
 const preset = a.flag("preset", "hand.before-draw");
 const down = Number(a.flag("down", "0"));
+// the picture's size, px (the 1 px checker on the sleeve is read at more sizes than one: the lead's B4141, B4167 (5))
+// --ticks n (with --seed): no seat taken and no wait for still wrists: the preset is played n ticks as the page plays it
+// (no mode asked) and the still is taken there (m287's own view: hand.whole, seed 1987, 2065 ticks, the cards held).
+const ticksAsked = Number(a.flag("ticks", "0"));
+const seedAsked = a.flag("seed", "");
+const size = a.flag("size", "1360x765");
+const [width, height] = size.split("x").map(Number);
+if (!(width > 0) || !(height > 0)) { console.error(`--size ${size}: not a width x height`); process.exit(1); }
 const dirty = execFileSync("git", ["status", "--porcelain"], { cwd: root, encoding: "utf8" }).trim();
 const made = { ...record({}), commit: execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim() + (dirty ? "+changes" : "") };
 mkdirSync(dirname(out), { recursive: true });
-const { page, close } = await openPage({ width: 1360, height: 765, tier, query: { mode: "live", preset, ...(hoverAsked === "" ? {} : { handsHover: hover }) } });
+const { page, close } = await openPage({ width, height, tier, ...(seedAsked === "" ? {} : { seed: Number(seedAsked) }), query: { ...(ticksAsked > 0 ? {} : { mode: "live" }), preset, ...(hoverAsked === "" ? {} : { handsHover: hover }) } });
 let code = 0;
 try {
-  const idle = await page.evaluate(async () => {
+  const idle = await page.evaluate(async (played) => {
     const v = window.vrPoker;
     await v.ready;
+    if (played > 0) {
+      for (let done = 0; done < played; done += 100) v.step(Math.min(100, played - done));
+      const w = v.state();
+      return { ticks: played, tick: w.tick, leftWrist: w.hands.left.wrist.p, rightWrist: w.hands.right.wrist.p, leftHolds: w.hands.left.holds, rightHolds: w.hands.right.holds, watchUp: w.ui.watchUp };
+    }
     v.sit();
     let ticks = 0, last = null;
     for (; ticks < 600; ticks++) {
@@ -40,16 +53,16 @@ try {
     }
     const w = v.state();
     return { ticks, tick: w.tick, leftWrist: w.hands.left.wrist.p, rightWrist: w.hands.right.wrist.p, leftHolds: w.hands.left.holds, rightHolds: w.hands.right.holds, watchUp: w.ui.watchUp };
-  });
+  }, ticksAsked);
   const eyes = await page.evaluate(() => window.vrPoker.still("eyes"));
   writeFileSync(out, pngOf(eyes));
-  writeFileSync(out + ".record.json", JSON.stringify({ ...made, what: "live play, nothing held, no key pressed, the pointer never moved: one still from the eyes once the wrists stand still", tier, preset, format: "1360x765", handsHover: hover, idle }, null, 1));
+  writeFileSync(out + ".record.json", JSON.stringify({ ...made, what: ticksAsked > 0 ? `the preset played ${ticksAsked} ticks as the page plays it, seed ${seedAsked === "" ? "the config's" : seedAsked}: one still from the eyes` : "live play, nothing held, no key pressed, the pointer never moved: one still from the eyes once the wrists stand still", tier, preset, format: size, handsHover: hover, idle }, null, 1));
   if (down > 0) {
     const r = (down * Math.PI) / 180;
     const png = await page.evaluate((c) => { window.vrPoker.setCamera(c.place, c.aim, 70); const p = window.vrPoker.still("eyes"); window.vrPoker.setCamera(null); return p; }, { place: [0, 1.2, 0.9], aim: [0, 1.2 - Math.sin(r), 0.9 - Math.cos(r)] });
     const downOut = out.replace(/\.png$/, "") + `_down${down}.png`;
     writeFileSync(downOut, pngOf(png));
-    writeFileSync(downOut + ".record.json", JSON.stringify({ ...made, what: `live play, nothing held, no key pressed, the pointer never moved: one still from the seat's eye place (0, 1.2, 0.9), field of view 70, looking ${down} degrees below level toward the table, once the wrists stand still`, tier, preset, format: "1360x765", handsHover: hover, idle }, null, 1) + "\n");
+    writeFileSync(downOut + ".record.json", JSON.stringify({ ...made, what: `live play, nothing held, no key pressed, the pointer never moved: one still from the seat's eye place (0, 1.2, 0.9), field of view 70, looking ${down} degrees below level toward the table, once the wrists stand still`, tier, preset, format: size, handsHover: hover, idle }, null, 1) + "\n");
   }
   console.log(`still after ${idle.ticks} ticks, tier ${tier}, hover ${hover}, right wrist ${idle.rightWrist.map((n) => n.toFixed(3)).join(" ")}, ${out}`);
 } catch (e) { console.error(String(e).slice(0, 400)); code = 1; } finally { await close(); }
