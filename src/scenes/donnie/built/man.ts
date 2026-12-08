@@ -60,6 +60,8 @@ export interface DrawDonnieOptions {
   face?: Face;
   /** False: the laugh is not laid over the action (src/scenes/men/laughover.ts): the action alone, for the tests. */
   laughOver?: false;
+  /** False: the look's turn of the shoulders is not paced after a change of action: the reader's own turn on this pose, for the tests (tests/men.secondturn). */
+  paced?: false;
 }
 
 export interface ShownDonnie {
@@ -351,16 +353,46 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     // sip's taking-off, which is laid on the paced turn).
     // The turn an action's pace is paced from: where the look's turn of the shoulders stood on the step before the
     // action's first, read as that step was drawn (the comments in the block below). Leaves the bones on `drawn`.
-    const paceBeforeOf = (st: Readonly<ManState>, entered: { step: number; before: Now; from: Now }, sip: boolean): number => {
+    // AS THE STEP BEFORE WAS DRAWN, ONE START DEEPER (the lead's B3137 (3), Dec 7, 2026: "The chest's yaw at a second
+    // start ...: name the line that sets it, write a red row, then mend"). The pace of the action BEFORE this one was
+    // read here from its own `before` taken with no pace at all and, after a sip, with the sip's taking-off on it and
+    // outside the sip's bound; and a step of a walk-out before the grab was not read by the walk-out's own pace
+    // (`walkOutPaceOf`). So a second start (a sip cut by "call", "call" cut by "raise") was paced from a turn its
+    // step before was never drawn with. MEASURED on ef31785a's files, rough (tests/men.secondturn, seen red there):
+    // Vince, the turn -5.65 -> -11.81 degrees onto raise.1's step 0 (paced from -13.56; the walk's steps were drawn
+    // paced from -5.15), 177 of 1,542 joins a sip over 1.50 degrees; Donnie 5.99 -> 1.75, 23 joins a sip. Now the
+    // action before is read as it was drawn: its slice as it had it (from `beforesLong` where the slice holds it,
+    // `befores` else), its own way in (`enteredOf`), the walk-out's pace where its step was a walked step below the
+    // grab, else its own `before` by this same reading and no deeper (`deep`).
+    const paceBeforeOf = (st: Readonly<ManState>, entered: { step: number; before: Now; from: Now }, sip: boolean, deep = 1): number => {
       const was = entered.from;
       const cameIn = enteredBeforeOf(st, k, names);
       let paceWas: Pace | null = null;
       if (cameIn) {
         const wasSip = was.as === "PLAYS" && sips.has(was.name);
-        poseDrawn(cameIn.before);
-        root.updateMatrixWorld(true);
-        const at = Math.min(lookTickBefore(st), lookTickBefore({ actionSince: cameIn.since, lookSince: st.lookSince }));
-        paceWas = { before: faceOf(at, wasSip ? 0 : lookOffAt(sips, cameIn.before, SIP_RELEASE.Donnie)).shoulders.yaw, band: cameIn.band, sip: wasSip };
+        let exact = false;
+        const prev = st.before;
+        if (deep > 0 && prev && cameIn.known) {
+          const long = st.beforesLong && st.beforesLong.length > 0 && st.beforesLong[0]!.since === prev.since && st.beforesLong[0]!.action === prev.action ? st.beforesLong : null;
+          const under = long ? long.slice(1) : st.befores ? st.befores.slice(1) : [];
+          if (under.length > 0) {
+            const stPrev = { ...st, action: prev.action, variant: prev.variant, actionSince: prev.since, lineAtStart: prev.line, lineSinceAtStart: prev.lineSince, before: under[0]!, befores: under, beforesLong: long ? long.slice(1) : st.beforesLong } as Readonly<ManState>;
+            const enteredPrev = enteredOf(stPrev, k, names);
+            if (enteredPrev) {
+              const out = walkOutPaceOf(stPrev, enteredPrev, was);
+              // (the action before on its own clip after a way: as it was drawn, `joinedPaceOf`)
+              const stepsPrev = Math.floor((st.actionSince - 1 - prev.since) / k) + 1;
+              paceWas = out !== undefined ? out : (joinedPaceOf(stPrev, enteredPrev, stepsPrev, wasSip, deep - 1) ?? { before: paceBeforeOf(stPrev, enteredPrev, wasSip, deep - 1), band: cameIn.band, sip: wasSip });
+              exact = true;
+            }
+          }
+        }
+        if (!exact) {
+          poseDrawn(cameIn.before);
+          root.updateMatrixWorld(true);
+          const at = Math.min(lookTickBefore(st), lookTickBefore({ actionSince: cameIn.since, lookSince: st.lookSince }));
+          paceWas = { before: faceOf(at, wasSip ? 0 : lookOffAt(sips, cameIn.before, SIP_RELEASE.Donnie)).shoulders.yaw, band: cameIn.band, sip: wasSip };
+        }
       }
       poseDrawn(was);
       root.updateMatrixWorld(true);
@@ -409,9 +441,37 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
       const band = shouldersBandAt(d.step + 1);
       return band < SHOULDERS_BAND_MOST_RAD ? { before, band, sip: true } : null;
     };
+    // FROM THE JOIN, PACED FROM THE WAY'S LAST STEP (the lead's B3137 (3) and B3156 (2), Dec 7, 2026: "count the band
+    // from the clip's first drawn step"). A clip joined at its own first step after the drawn steps of a way (a cut
+    // sip's steps home, or a clip drawn late that goes on to its end: `enteredOf`'s `step` over 0) is paced from the
+    // turn the way's last step was DRAWN with (its own pace, the walk-out's below the grab; before the taking-off),
+    // by the band counted from the join. Before this the clip was paced from the turn of the step before the
+    // ACTION's first tick by the band counted from that tick: after a way of 8 steps or more the clip's own first
+    // steps had 1.50 degrees a step, and a sip walked back by its own pace ended beside the turn the sip began from
+    // while the band stood about the turn of the cut's step. MEASURED on ef31785a's files, rough (tests/men.secondturn,
+    // seen red there; tests/men.sipcuts, the six rows then NOT MET): Vince, the turn's step 1.50 degrees on raise.1's
+    // steps 1 and 2 (83.5 and 76.4 mm of the wrist's own; drawn 86.8 to 90.7 and 80.0 to 83.9 mm), 204 second starts;
+    // Donnie, 0.25 degrees on raise.1's step 3 (68.8 mm of its own, drawn 70.1 to 70.2), 30.
+    // Three tries on the band's count alone did not turn the row (the band narrowed about the old centre: the join
+    // 3.50 and 2.25 degrees). Answers undefined on a step that is not after such a join. Leaves the bones on `drawn`.
+    const joinedPaceOf = (st: Readonly<ManState>, entered: { step: number; before: Now; from: Now }, steps: number, sip: boolean, deep = 1): Pace | undefined => {
+      if (!(entered.step > 0) || !(steps > entered.step)) return undefined;
+      const d = entered.before;
+      const sipWas = d.as === "PLAYS" && sips.has(d.name);
+      const bandWalk = shouldersBandAt(entered.step);
+      const out = walkOutPaceOf(st, entered, d);
+      const walkPace: Pace | null = out !== undefined ? out : bandWalk < SHOULDERS_BAND_MOST_RAD ? { before: paceBeforeOf(st, entered, sipWas, deep), band: bandWalk, sip: sipWas } : null;
+      poseDrawn(d);
+      root.updateMatrixWorld(true);
+      const before = faceOf(lookTickBefore({ actionSince: st.actionSince + entered.step * k, lookSince: st.lookSince }), 0, walkPace).shoulders.yaw;
+      poseDrawn(drawn);
+      root.updateMatrixWorld(true);
+      return { before, band: shouldersBandAt(steps - entered.step), sip };
+    };
     let pace: Pace | null = null;
-    if (!o.face && !o.play) {
-      const band = shouldersBandAt(Math.floor((tick - s.actionSince) / k) + 1);
+    if (!o.face && !o.play && o.paced !== false) {
+      const steps = Math.floor((tick - s.actionSince) / k) + 1;
+      const band = shouldersBandAt(steps);
       const entered = band < SHOULDERS_BAND_MOST_RAD ? enteredOf(s, k, names) : null;
       if (entered) {
         const sip = now.as === "PLAYS" && sips.has(now.name);
@@ -431,7 +491,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
         // turn again on the first step after the walk (tests/men.sipcuthome, the last row: his left wrist
         // 114.4 mm at 20.0 degrees, sip.2 cut after step 28, drawn step 6 of the way).
         const out = walkOutPaceOf(s, entered, now);
-        pace = out !== undefined ? out : { before: paceBeforeOf(s, entered, sip), band, sip };
+        pace = out !== undefined ? out : (joinedPaceOf(s, entered, steps, sip) ?? { before: paceBeforeOf(s, entered, sip), band, sip });
       }
     }
     let face = o.face ?? faceOf(tick, off, pace);

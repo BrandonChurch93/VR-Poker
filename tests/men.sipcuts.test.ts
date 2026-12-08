@@ -577,15 +577,19 @@ const secondCuts = async (who: Man, second: string, only: string): Promise<Secon
 // tree): 10, 10, 10, the longest 70.2 mm each (10, 11, 10 without the pair). MEASURED by the men's builder, 7:33 PM
 // MT, the one row read alone on the joiner's lay with his built/man.ts as it was before the mend (blob 40acd70a):
 // 10, 70.2 mm. Which step of sip.2 the eleventh start stood at: UNKNOWN, not read.
-// `WAS` holds every pair that still has a NOT MET line and no other.
-const WAS: Record<string, number> = { "Vince|raise": 204, "Donnie|raise": 30 };
-const NOT_MET: Record<string, string> = {
-  "Vince|raise|sip.1": "102 second starts over 60 mm, the longest 90.3 mm",
-  "Vince|raise|sip.2": "102 second starts over 60 mm, the longest 90.7 mm",
-  "Donnie|raise|sip.1": "10 second starts over 60 mm, the longest 70.2 mm",
-  "Donnie|raise|sip.2": "10 second starts over 60 mm, the longest 70.2 mm",
-  "Donnie|raise|sip.3": "10 second starts over 60 mm, the longest 70.2 mm",
-};
+// THE SECOND START'S MEND (the lead's B3137 (3) and B3177 (4), Dec 7, 2026, the men's builder's commit; the five
+// lines struck here by the men's builder, B3063 (1), the hunk mailed to the holds' builder). The five "raise" lines
+// (Vince 102 + 102, the longest 90.3 and 90.7 mm; Donnie 10 + 10 + 10, 70.2 mm) were the look's turn of the
+// shoulders at the second start's join: paced from a turn the step before was never drawn with, and by a band
+// counted from the action's first tick, so that the clip's longest wrist steps (raise.1's steps 1 and 2, 83.5 and
+// 76.4 mm of their own, Vince; step 3, 68.8 mm, Donnie) got 1.50 and 0.25 degrees of turn on top. With the mend
+// in src/scenes/vince/built/man.ts and src/scenes/donnie/built/man.ts (the step before read as it was drawn, one
+// start deeper; a clip joined after a way paced from the way's last drawn step, the band counted from the join;
+// tests/men.secondturn, red without it) the five rows read, MEASURED: 0 of 1,746 and 0 of 1,746 (Vince),
+// 0 of 1,082, 0 of 1,002 and 0 of 1,158 (Donnie). They are plain rows now and hold the bar.
+// `WAS` holds every pair that still has a NOT MET line and no other: none.
+const WAS: Record<string, number> = {};
+const NOT_MET: Record<string, string> = {};
 // THE TITLES' NUMBERS ARE READ (the holds' builder, Dec 7, 2026). An expected failure passes on any failure, so a
 // NOT MET number in a title held nothing: MEASURED on a local merge of this file's commit 2e0fa4fa with the pair
 // 3b3e8c97 (the far share), Donnie's "raise" at sip.2 read 10 second starts over 60 mm under a title saying 11, and
@@ -609,7 +613,7 @@ describe("a sip cut by an action and that action cut by another (the man as the 
       expect(`${r.alone} second starts that leave the glass with no hand at it, ${r.aloneMm.toFixed(1)} mm off its place`).toBe("0 second starts that leave the glass with no hand at it, 0.0 mm off its place");
     });
   }
-  it("the NOT MET counts of a man's sips sum to the row's (204 and 30 with the walk-out mend; 52, 256, 52 and 31 before it, when it was one row a man and second cutter), and every one names a sip of his", () => {
+  it("the NOT MET counts of a man's sips sum to the row's (none left with the second start's mend; 204 and 30 with the walk-out mend; 52, 256, 52 and 31 before it, when it was one row a man and second cutter), and every one names a sip of his", () => {
     const sums: Record<string, number> = {};
     for (const [key, said] of Object.entries(NOT_MET)) {
       const [man, second, sip] = key.split("|");
