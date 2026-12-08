@@ -1200,6 +1200,31 @@ describe("Donnie's upper lip in the spoken frame: at line A6.79's frame 171 the 
 });
 
 /**
+ * B3548 (3), the lead's row and bar: at viseme_aa 1 alone the upper lip's lowest front point over the middle 16 mm stands no lower than
+ * its own rest line, to the 0.1 mm the print reads to. By parts (upper_lip_by_parts.py): over the middle 16 mm viseme_aa alone moves
+ * that point 0.00 mm on both tiers; the 0.5 mm the spoken frame reads there is mouthFrownLeft and Right at the line's 0.302. So this
+ * row is NOT red on the pair in hand; it holds viseme_aa's own part while the lip is mended. The reading must be of this very file.
+ */
+describe("Donnie's upper lip at viseme_aa 1 alone: its lowest front point over the middle 16 mm stands no lower than its rest line (B3548 (3))", () => {
+  const file = `${DIR}/upper_lip_by_parts.json`;
+  const doc = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null;
+  for (const tier of ["film", "rough"]) {
+    it(`${tier}: at viseme_aa 1 alone the upper lip's lowest front point over the middle 16 mm is no lower than at rest, to 0.1 mm, read on this head file`, () => {
+      const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
+      const e = doc?.files?.[tier];
+      expect(e && e.sha256 === own, `no reading of this ${tier} head file (sha256 ${own.slice(0, 8)}) in upper_lip_by_parts.json`).toBeTruthy();
+      expect(doc.bandMm).toBe(8);
+      expect(doc.faces["viseme_aa 1 alone"]).toEqual({ viseme_aa: 1 });
+      const b = e.bands["the middle 16 mm"];
+      const f = b.faces["viseme_aa 1 alone"];
+      const sides = ["x -24 to -16", "x 16 to 24"].map((k) => e.bands[k].faces["viseme_aa 1 alone"].fromRestMm);
+      console.log(`donnie tripo head, ${tier}, sha256 ${own.slice(0, 8)}, viseme_aa 1 alone: the upper lip's lowest front point over the middle 16 mm (${b.points} points) y ${f.yMm} mm, ${f.fromRestMm} mm from rest (bar: -0.05 or more, which is 0.0 to the 0.1 mm); beside, no bar: at x -24 to -16 ${sides[0]} mm, at x 16 to 24 ${sides[1]} mm; mouthFrown 0.302 alone in the middle ${b.faces["mouthFrownLeft and Right 0.302 alone"].fromRestMm} mm`);
+      expect(f.fromRestMm).toBeGreaterThan(-0.05);
+    });
+  }
+});
+
+/**
  * B2072 (2), (3): on the trial under his disc both readers read one eye as standing wider open, with white on both sides. The row, on
  * the file, at rest, straight from the front, flat: eye_opening.py reads where each ball shows through the lids (eye_ground.py's own
  * rule) and his painted eye's reach in Brandon's file (only read, never in git), and writes eye_opening_on_the_file.json with each head
