@@ -14,11 +14,34 @@ export const PARTS = { head: "head", eyeLeft: "eyeball_L", eyeRight: "eyeball_R"
 /** The node of each man's own thing in his head file. */
 export const OWN_THING: Readonly<Record<string, string>> = { Sal: "cigar", Vince: "toothpick" };
 
-/** Carried pose offsets for a man's own thing (head-local metres & Z roll). B3962 (2): Vince pose c on pn. */
+/**
+ * Carried pose offsets (and optional inner-end taper) for a man's own thing (head-local metres & Z roll).
+ * B3962 (2): Vince pose c on pn; B4145 (`m293` lot `ux`): dy -2 mm, dN +7 mm along lower-lip normal
+ * [0.480625, 0.100130, 0.871133], plus inner 10 mm taper (tip radius 1.80 -> 1.05 mm, ring 1 slid +8.5 mm).
+ */
 export const OWN_POSE: Readonly<
-  Record<string, { readonly offsetM: readonly [number, number, number]; readonly turnZRad: number }>
+  Record<
+    string,
+    {
+      readonly offsetM: readonly [number, number, number];
+      readonly turnZRad: number;
+      readonly taperInner?: {
+        readonly axis: readonly [number, number, number];
+        readonly tipScale: number;
+        readonly ring1SlideM: number;
+      };
+    }
+  >
 > = {
-  Vince: { offsetM: [-0.011, 0.001, -0.011], turnZRad: (9.5 * Math.PI) / 180 },
+  Vince: {
+    offsetM: [-0.007636, -0.000299, -0.004902],
+    turnZRad: (9.5 * Math.PI) / 180,
+    taperInner: {
+      axis: [0.6061, -0.5150, 0.6061],
+      tipScale: 1.05 / 1.80,
+      ring1SlideM: 0.0085,
+    },
+  },
 };
 
 /** A man's own shapes (Sal's cigar, Vince's toothpick). */
