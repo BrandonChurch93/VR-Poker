@@ -58,9 +58,11 @@ describe("B1580 (1), (3), (7)(b): laugh beat lower lids, between-beat floor, and
     expect(f70.shapes.eyeSquintRight).toBeGreaterThanOrEqual(0.25);
   });
 
-  it("B1633 (3): Vince laugh mix holds jawOpen 0.50 at C6.21 peak and eyeSquint sum 0.57", () => {
+  // B3653 (1) (m227, rq3 & ty8 both put B nearer F2 in all 4 rows at 1x):
+  // moved only as far as Vince laugh peak jawOpen 0.36 needs (was 0.50 from B1633 (3)).
+  it("B3653 (1): Vince laugh mix holds jawOpen 0.36 at C6.21 peak and eyeSquint sum 0.57", () => {
     const v = LAUGH_MIX_BY_MAN.Vince;
-    expect(v.pulse.jawOpen).toBeCloseTo(0.50, 3);
+    expect(v.pulse.jawOpen).toBeCloseTo(0.36, 3);
     expect((v.hold.eyeSquintLeft ?? 0) + (v.pulse.eyeSquintLeft ?? 0)).toBeCloseTo(0.57, 3);
     expect((v.hold.eyeSquintRight ?? 0) + (v.pulse.eyeSquintRight ?? 0)).toBeCloseTo(0.57, 3);
   });

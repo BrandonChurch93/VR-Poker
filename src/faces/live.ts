@@ -824,8 +824,9 @@ export const LAUGH_MIX_BY_MAN: Record<ManName, { hold: Mix; pulse: Mix }> = {
       noseSneerRight: 0.11,
     },
     pulse: {
-      // B1633 (3): Vince laugh peak jawOpen 0.50 (raised from 0.324 per B1633 blind read) with eyeSquint 0.57.
-      jawOpen: 0.50,
+      // B3653 (1) (m227, rq3 & ty8 both put B nearer F2 in all 4 rows at 1x):
+      // Vince laugh peak jawOpen 0.36 (lowered from 0.50) with eyeSquint 0.57.
+      jawOpen: 0.36,
       // B1460 (2): Vince laugh mouthLowerDown raised to 0.50 (from 0.20; 0.80 not taken).
       mouthLowerDownLeft: 0.50,
       mouthLowerDownRight: 0.50,

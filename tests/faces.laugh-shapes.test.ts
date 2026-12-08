@@ -122,7 +122,7 @@ describe("B686 (3) / B1252: per-man laugh weights against built film & rough hea
   });
 
   // B1493 (4) & B1550 (3): Vince laugh peak chin drop within 15% of F2's ([0.0806, 0.1091] IOD) and front teeth rows gap within 0.03 of F2's 0.151 ([0.121, 0.181] IOD) on both tiers.
-  // B1580 (7)(b) landed Vince laugh jawOpen 0.324: built on 57d1c55d film chin drop 0.1111 IOD > 0.1091 (superseded by B1580 (7)(b); Vince head/faces).
+  // B3653 (1) (m227, rq3 & ty8) landed Vince laugh jawOpen 0.36: film chinDrop 0.1255 IOD > 0.1091 (teethGap 0.1582 in band), rough chinDrop 0.1226 IOD > 0.1091 (teethGap 0.1701 in band); Vince head/faces.
   it.fails("Vince laugh peak chin drop and teeth rows gap stand inside their bands on both tiers (B1493 (4), B1550 (3))", () => {
     const shapes = peakLaughShapes("Vince");
     for (const tier of TIERS) {
