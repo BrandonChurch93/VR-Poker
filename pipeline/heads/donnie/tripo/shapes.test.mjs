@@ -2774,3 +2774,41 @@ describe("Donnie's lower lip's left corner at the hold on film, the mouth's piec
     expect(r.skinsFrontPxWithALiningWithinMmBehind.px).toBe(0);
   });
 });
+
+/**
+ * B4088, row first: blind reader m2 on sheet m283 names, in all three columns (the film head that stands and two trials) and not in
+ * the copy of F3, the point of bare lip under the mustache standing left of the mouth's middle by 0.09 to 0.15 of the mouth's width W.
+ * second_builder/lip_point_off_middle.py reads it on the head as the join's fit lays the mouth's piece into it
+ * (fitted_by_the_joins_fit_film.json names the fitted file made from this folder's film head), at his laugh's peak from the seat with
+ * 26.3 handed to setCamera, in the sheet's cell 580,440 to 1020,680, and on a copy of F3 at 1580,400 to 2020,640: the point = the
+ * columns within 0.30 W of the midpoint between the opening's corners whose lip top row is the highest or one px under it; off = (the
+ * point's place - the midpoint) / W, under 0 toward the picture's left. The reader's own rule is not in hand: the rule is the second
+ * builder's on the columns of reader vq7's method (the tool's header). THE BAR IS THE SECOND BUILDER'S OFFER, written before any mend,
+ * for the lead to take or to set otherwise: the copy reads +0.012 W by this rule, so the point within 0.05 W of the middle. The row
+ * stands on both drawers and must be of the fitted file of this very head file. It does not say how the lip looks.
+ */
+describe("Donnie's upper lip's point under the mustache stands at the mouth's middle at the laugh (B4088)", () => {
+  const file = `${DIR}/lip_point_off_middle_at_the_laugh_fitted_film.json`;
+  const doc = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null;
+  for (const d of ["gl", "ss"]) {
+    it(`film, his laugh's peak, 26.3 handed to setCamera, drawer ${d}: the point of bare lip stands within 0.05 W of the midpoint between the mouth's corners, read on this head file's fitted file`, () => {
+      expect(doc, `no ${file}`).toBeTruthy();
+      const f = JSON.parse(readFileSync(`${DIR}/fitted_by_the_joins_fit_film.json`, "utf8"));
+      const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.film.glb`)).digest("hex");
+      expect(f.raw.sha256, "the fitted file is made from this folder's film head").toBe(own);
+      const s = doc.stills?.[`film_laugh_${d}`];
+      expect(s && s.head?.sha256 === f.fitted.sha256, `no reading of the fitted file ${f.fitted.sha256.slice(0, 8)} on drawer ${d} in ${file}`).toBeTruthy();
+      expect(s.drawerAsked).toBe(d);
+      expect(s.camera.fovDeg).toBe(26.3);
+      expect(s.pageCheckout.filesThatDifferFromTheCommit).toBe(0);
+      expect(doc.checkout.filesThatDifferFromTheCommit).toBe(0);
+      expect(doc.cell).toEqual([580, 440, 1020, 680]);
+      expect(doc.copy.sha256).toBe("0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff");
+      expect(doc.copy.cell).toEqual([1580, 400, 2020, 640]);
+      const r = s.reading, c = doc.copy.reading;
+      expect(typeof r.offOverW, `the reader read no point: ${r.why}`).toBe("number");
+      console.log(`donnie tripo head, film fitted ${s.head.sha256.slice(0, 8)}, drawer ${d}, the laugh's peak: W ${r.W} px, the lip's point at columns ${r.pointsColumnsFromTo} of the cell, ${r.offPx} px = ${r.offOverW} W from the corners' midpoint; the copy's ${c.offOverW} W (bar: within 0.05 W)`);
+      expect(Math.abs(r.offOverW)).toBeLessThanOrEqual(0.05);
+    });
+  }
+});
