@@ -39,6 +39,13 @@ read one ruffle, one sound, one event. STATED by reading: the one event is the s
 90 ticks, apart are one act and raise nothing, while `src/shop/engine.ts`, `handOnMan`, asks for the sound each
 time). So between `TOUCH_AGAIN_SECONDS` (0.5 s) and 1.5 s a second landing sounds and no man answers it.
 
+RULED, the lead's B3086 (2), Dec 7, 2026: it stands. Inside the shop's own lockout a second act of one event gets
+its sound and no second line. The fourth row of tests/shop.touch-again.test.ts holds it: a hand on Donnie's crown
+again about a second after its first landing. MEASURED 7:36 to 7:37 PM MT: `hair.ruffle` asked for twice, 74 ticks
+apart (1.23 s); `hands.hair.donnie` once; one line of the shop's parts G and H (H1.13 of H1.m13). Seen failing both
+ways: with `TOUCH_AGAIN_SECONDS` at 60 one sound; with the temper's lockout taken out a second `hands.hair.donnie`
+and a second line (H2.06 of H2.m05, 236 ticks after the second landing). Each file put back after.
+
 `OVER_RAIL_M` (0.1 m; one of the eight the lead accepted in B2842, 6) is gone with b9c66550: the man of a hand
 that is held back is the hands' own word (`world.hands.more.<side>.blockedBy.man`), not the shop's guess by his
 seat, and the hands give no man for a hand on the felt or the rail.

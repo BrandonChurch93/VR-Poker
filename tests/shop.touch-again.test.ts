@@ -60,11 +60,13 @@ const nightLed = () => {
     },
   } as unknown as InputSource);
   /** Leads the wrist by these stops and plays them and 120 ticks more; says what the shop heard of a hand and where the real wrist stood. */
-  const play = (stops: Stop[]) => {
+  const play = (stops: Stop[], more = 120) => {
     path = { from: n, stops };
-    const total = stops.reduce((a, s) => a + s.ticks + s.hold, 0) + 120;
+    const total = stops.reduce((a, s) => a + s.ticks + s.hold, 0) + more;
     const head = world.men.Donnie.head!;
-    const said: { event: string; at: number }[] = [];
+    const said: { event: string; at: number; moment: string | null }[] = [];
+    /** Each line the talk started in these ticks (world.talk.started), with its moment. */
+    const lines: { lineId: string; momentId: string | null; at: number }[] = [];
     const heardBefore = night.set.shop.heardByHands().length;
     const soundsBefore = night.set.shop.engine().sounds.length;
     const tickBefore = world.tick;
@@ -78,7 +80,8 @@ const nightLed = () => {
       const real = more?.real?.p ?? world.hands.right.wrist.p;
       on.push(Math.hypot(real[0] - head[0], real[1] - head[1], real[2] - head[2]) <= HEAD_TOUCH_M);
       speeds.push(more?.v ? Math.hypot(more.v[0], more.v[1], more.v[2]) : NaN);
-      for (const e of night.set.shop.dispatchedEvents().slice(before)) if (e.event.startsWith("hands.")) said.push({ event: e.event, at: i });
+      for (const e of night.set.shop.dispatchedEvents().slice(before)) if (e.event.startsWith("hands.")) said.push({ event: e.event, at: i, moment: e.moment ?? null });
+      for (const l of world.talk.started) lines.push({ lineId: l.lineId, momentId: l.momentId, at: i });
     }
     // What the shop itself HEARD of a bare hand on a man (ShopSystem.heardByHands, "touch"): what touchesHeard gave,
     // before the shop's engine answers it. And what the shop then asked to SOUND for it: the engine's own sound
@@ -92,7 +95,7 @@ const nightLed = () => {
     // talk.betweenCausesSeconds (1.5 s).
     const heard = night.set.shop.heardByHands().slice(heardBefore).filter((h) => h.by === "touch").map((h) => h.what);
     const rang = night.set.shop.engine().sounds.slice(soundsBefore).filter((s) => s.id === "hair.ruffle" && s.source === "Donnie").map((s) => s.tick - tickBefore);
-    return { said, heard, rang, on, speeds };
+    return { said, heard, rang, lines, on, speeds };
   };
   return { night, world, play };
 };
@@ -150,6 +153,29 @@ describe("a hand on a man: one landing is one act, and a hand at rest is heard w
     expect(got.rang.length, told(got)).toBe(2);
     expect(got.heard, told(got)).toEqual(["hair_ruffle.Donnie", "hair_ruffle.Donnie"]);
     expect(got.said.map((s) => s.event), told(got)).toEqual(["hands.hair.donnie", "hands.hair.donnie"]);
+  });
+
+  // THE GAP THAT STANDS (the lead's B3086 (2), Dec 7, 2026): a second landing later than TOUCH_AGAIN_SECONDS (0.5 s)
+  // and sooner than the shop's own lockout (talk.betweenCausesSeconds, 1.5 s; src/shop/temper.ts) is a second act to
+  // the shop's ears: it gets its sound, and no second event, so no second line. The row's numbers are its own: the
+  // second sound over 0.5 s and under 1.5 s after the first.
+  it("a hand that is on Donnie's crown again about a second after its first landing: the second ruffle SOUNDS and no second line starts (hair.ruffle twice, hands.hair.donnie once, one line of its moment)", () => {
+    const n = nightLed();
+    n.night.engine.step(30);
+    const { crown, clear } = places(n.world);
+    const got = n.play([{ to: crown, ticks: 40, hold: 20 }, { to: clear, ticks: 10, hold: 34 }, { to: crown, ticks: 10, hold: 40 }, { to: null, ticks: 40, hold: 0 }], 600);
+    // The shop's own lines are parts G and H of the script (what is bought and used, and hands on the men): a second
+    // act that got through would start one, by its event or by the temper it raised. MEASURED Dec 7, 2026, 7:37 PM MT,
+    // with the temper's lockout taken out: a second hands.hair.donnie on tick 114 and a second line, H2.06 of H2.m05,
+    // on tick 350.
+    const answers = got.lines.filter((l) => /^[GH]/.test(l.momentId ?? ""));
+    const says = `${told(got)}; lines of the shop's parts G and H started: ${answers.map((l) => `${l.lineId} (${l.momentId}) on tick ${l.at}`).join(", ") || "none"}; every line started in the ${got.on.length} ticks: ${got.lines.map((l) => `${l.lineId} (${l.momentId}) on tick ${l.at}`).join(", ") || "none"}`;
+    console.log(`MEASURED on again about a second later: ${says}`);
+    expect(got.rang.length, says).toBe(2);
+    expect(got.rang[1]! - got.rang[0]!, says).toBeGreaterThan(0.5 * hz);
+    expect(got.rang[1]! - got.rang[0]!, says).toBeLessThan(1.5 * hz);
+    expect(answers.map((l) => l.momentId), says).toEqual([got.said[0]?.moment]);
+    expect(got.said.map((s) => s.event), says).toEqual(["hands.hair.donnie"]);
   });
 
   it("a hand that comes to rest on Donnie's crown and drifts there at 0.03 m a second is heard WHILE it rests, not when it leaves: hands.hair.donnie within 20 ticks of its coming", () => {
