@@ -43,7 +43,7 @@ import { config } from "../src/core/config";
 import type { World } from "../src/core/world";
 import { headOf } from "../src/faces/head";
 import { joinDonnie, seatDonnie } from "../src/scenes/donnie/built/man";
-import { lookOffAt, lookOffsAt, SIP_EASE_MINUS, SIP_EASE_PLUS, releaseFallOf, SIP_EASE_STEPS, SIP_RELEASE, sipShareAt, type SipRow } from "../src/scenes/men/sip";
+import { headReleaseOf, lookEased, lookOffAt, lookOffsAt, SIP_EASE_MINUS, SIP_EASE_PLUS, releaseFallOf, SIP_EASE_STEPS, SIP_RELEASE, sipShareAt, type SipRow } from "../src/scenes/men/sip";
 import { lineOnDisk, parseGlb, repoPath } from "../src/scenes/sal/built/testing";
 import { joinVince, seatVince } from "../src/scenes/vince/built/man";
 
@@ -188,6 +188,47 @@ describe("the head's step while a sip gives the look back, over whole nights of 
     // A sip with fewer steps after `back` than a list has keeps the common share (as Vince's does).
     const tight: SipRow = { grab: 6, back: 29, steps: 34, top: 15, lowers: 20 };
     for (let s = tight.grab; s < tight.steps; s++) expect(sipShareAt(tight, s, own)).toBe(sipShareAt(tight, s));
+  });
+
+  it("Donnie's head and neck give the look back by a list of their own, five equal fifths after `back`; his shoulders' shares are not changed by it; Vince has none (B3804 (2))", () => {
+    const own = SIP_RELEASE.Donnie!;
+    expect(own.headFall).toEqual([0.2, 0.2, 0.2, 0.2, 0.2]);
+    expect(SIP_RELEASE.Vince!.headFall).toBeUndefined();
+    expect(headReleaseOf(SIP_RELEASE.Vince)).toBeNull();
+    const headOwn = headReleaseOf(own)!;
+    expect(headReleaseOf(own)).toBe(headOwn);
+    expect(headOwn.riseByStep).toBe(own.riseByStep);
+    const his = Object.entries((JSON.parse(readFileSync(new URL("../src/scenes/donnie/built/seconds.json", import.meta.url), "utf8")) as { sips: Record<string, SipRow> }).sips);
+    expect(his.length).toBe(3);
+    for (const [name, row] of his) {
+      const rows = new Map([["sip", row]]);
+      for (let s = 0; s < row.steps; s++) {
+        const d = { as: "PLAYS", name: "sip", step: s } as never;
+        const both = lookOffsAt(rows, d, undefined, undefined, own);
+        // The shoulders' share is the one it was, on every step.
+        expect(both.off, `${name} step ${s}`).toBe(lookOffAt(rows, d, own));
+        expect(both.plus).toBe(both.off);
+        expect(both.minus).toBeUndefined();
+        // The head and neck's: the same up to `back`, then a fifth less on each of five steps, then none.
+        const after = s - row.back;
+        if (after <= 0) expect(both.head, `${name} step ${s}`).toBe(both.off);
+        else expect(both.head, `${name} step ${s}`).toBeCloseTo(Math.max(0, 1 - 0.2 * after), 12);
+        if (s > 0) expect(lookOffsAt(rows, { as: "PLAYS", name: "sip", step: s - 1 } as never, undefined, undefined, own).head! - both.head!, `${name} step ${s}`).toBeLessThanOrEqual(0.2 + 1e-12 + (s <= row.grab ? 1 : 0));
+      }
+      expect(lookOffsAt(rows, { as: "PLAYS", name: "sip", step: row.steps - 1 } as never, undefined, undefined, own).head).toBe(0);
+    }
+    // What the face takes: the head by its own share, the shoulders by theirs; with no `head` both by the one.
+    const face = { head: { yaw: 0.5, pitch: 0.2, roll: 0.1 }, shoulders: { yaw: 0.3 } } as never;
+    const got = lookEased(face, { off: 0.46, plus: 0.46, head: 0.6 }) as unknown as { head: { yaw: number; pitch: number; roll: number }; shoulders: { yaw: number } };
+    expect(got.shoulders.yaw).toBeCloseTo(0.3 * 0.54, 12);
+    expect(got.head.yaw).toBeCloseTo(0.5 * 0.4, 12);
+    expect(got.head.pitch).toBeCloseTo(0.2 * 0.4, 12);
+    expect(got.head.roll).toBeCloseTo(0.1 * 0.4, 12);
+    expect(lookEased(face, { off: 0.46, plus: 0.46 })).toEqual(lookEased(face, 0.46));
+    expect(lookEased(face, { off: 0, plus: 0, head: 0 })).toBe(face);
+    const headOnly = lookEased(face, { off: 0, plus: 0, head: 0.2 }) as unknown as { head: { yaw: number }; shoulders: { yaw: number } };
+    expect(headOnly.shoulders.yaw).toBe(0.3);
+    expect(headOnly.head.yaw).toBeCloseTo(0.5 * 0.8, 12);
   });
 
   it("Vince's head and Donnie's turn under 0.24 rad in every drawn step on which a sip's share comes off (Donnie's bar: the lead's B2284 (3))", async () => {
