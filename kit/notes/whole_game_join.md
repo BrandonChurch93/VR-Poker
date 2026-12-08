@@ -4530,3 +4530,12 @@ READ so far on the wrist's 891dd1a4: tsc 0; tests/world.hand.skin.seat 3 of 3; t
 - MEASURED on 05d0007d: tsc 0; tests/page.b3635-reload 1 failed, 1 passed, 178.98 s (film 67.127 s against 5; red by name, the lead's B4024 (5)).
 - Running: the made files made again by command on b3250333.
 - NOT MET carried by name: unchanged.
+
+### Heartbeat, clock read 4:39 PM MT, Dec 8
+- MEASURED: `agent/whole-game-upper` = 891dd1a449c64715798f64797c760e9c5314006b (unchanged). `agent/whole-game-upper-unread-2` = caee82d679cbcc98a3e6bad4b50b931f1fad61e0 (UNREAD, nobody's base).
+- MEASURED, made files made again on b3250333 (4:17:57 to 4:26:26 PM, ten commands exit 0, siplooks write exit 0): one file moved, public/assets/ui/portrait-vince.png (383,815 B to 383,988 B); the join's made-files link abb57cad8adc7199d26caa08652ebf020a5e249f. Over it the page's bca8c2e88 (two test files) as caee82d6. Marks 43; record check 15 named, 0 differ (on abb57cad).
+- MEASURED on 9e9f16b2 (made files): tsc 0; tests/ui.portraits, tests/join.portraits, tests/ui.portraits.built, tests/scene.sal.places: 4 files, 13 passed, 0 failed, 2.20 s.
+- MEASURED on baecaeab (the light's 6db866b3): tsc 0; tests/world.hand.skin.seat 3/3 24.00 s; browser, 6 files 19 passed 0 failed 653.22 s (world.sal.bodymask 4, world.hand.sleeve.near 2, world.hand.sleeve.sat 2, world.vince.mouthbox 2, world.vince.eyewhite 7, world.hand.fan-skin.browser 2). His unit rows are reading.
+- STATED by the back reader: unit whole on 01cede1a ended 4:22:33 PM, 680 files, 22 failed rows, the same 22 as on 184bca6e, none off the list; he began my four links at 4:23 PM with d0a7d7bf. STATED by the third reader: browser whole on efd8ddfc ended 4:13:24 PM, 62 files, 8 failed rows all on the list (scene.sal.lower-lip-step.browser moved 10 to 12 against 7.9) and tests/page.soundlist failed as a suite on its closing hook's 10 s with both rows passed, 3 of 3 alone; his next whole is on 891dd1a4.
+- By the lead's B4201 (2): Sal's head's pair 5f43d7ff4 does not enter the line, bare or fitted.
+- NOT MET carried by name: unchanged.
