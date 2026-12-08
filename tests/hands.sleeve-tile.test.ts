@@ -31,6 +31,12 @@
 //   (h) on both tiers the tile is half the weave's width (47 ribs) with its first columns mixed toward the columns
 //       that follow it on the sheet, and is laid a whole number of times round the sleeve (3: `fine` 1.5), so the
 //       weave closes round the sleeve; rows (a), (b), (f) read the cut by that rule.
+//   (i) THE SHARE GOES BY THE STRETCH (the lead's B4097 (3), B4167 (4)): on both tiers the tile's share in the program
+//       is multiplied by a smoothstep on the stretch handed to it: none inside the reach (the arm's stretch 1 or
+//       under), all of it from stretch 1.4 on and at the far press. Why: with a share by the place alone the tile's
+//       finer weave stepped against the sheet's at 0.24 to 0.27 m up the arm in every picture of the arm at rest
+//       (MEASURED at 847b44d8, rough, the seat's eye looking down 50: 35 lines across the right sleeve above the step
+//       against 24 below). With no share at stretch 1 the arm inside the reach is drawn from the sheet alone.
 // The stills of the trial are in pipeline/look/bench/hands_trial_roughtile/. No bar of another test is moved.
 // RESTATED with the film tier, rows of this trial's own: (c) "the stretch handed to the program is the arm's own"
 // is now "the arm's to the power 1 - the tile's own pull" (the tile is pulled along by the rest: sleeve.ts says why);
@@ -374,6 +380,43 @@ describe("the rough sleeve above the elbow drawn from a tile of plain denim (a t
       expect(program.fragmentShader.indexOf(`texture2D( ${SLEEVE_TILE_GLSL.tileUniform},`), "the tile's lookup stands before the sheet's own").toBeLessThan(program.fragmentShader.indexOf("#include <map_fragment>"));
       expect(program.fragmentShader.indexOf(`texture2D( ${SLEEVE_TILE_GLSL.tileUniform},`), "the tile's lookup in the fragment program").toBeGreaterThanOrEqual(0);
       expect(program.uniforms[SLEEVE_TILE_GLSL.tileUniform]?.value, "the program's tile is the one handed in").toBe(tile);
+    });
+  });
+
+  it("(i) the tile's share goes by the arm's stretch on both tiers: none inside the reach, all of it from stretch 1.4 on and at the far press", async () => {
+    await withWindow(async () => {
+      for (const [tier, of] of [["rough", SLEEVE_TILE], ["film", SLEEVE_TILE_FILM]] as const) {
+        const root = await fromDisk(tier);
+        const rig: ClayHandRig = captureClayHandRest(root, { sleeveTile: aTile(), sleeveTileOf: of });
+        expect(rig.sleeveTile, `${tier}: the rig names the rule`).toBeDefined();
+        let cloth: THREE.Material | undefined;
+        if (tier === "rough") cloth = materialOf(root);
+        else
+          root.traverse((o) => {
+            const mesh = o as THREE.Mesh;
+            if (!mesh.isMesh || /_shadow/i.test(mesh.name)) return;
+            for (const m of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) if (SLEEVE.weaveAgain.test(m.name)) cloth = m;
+          });
+        expect(cloth, `${tier}: the sleeve's material`).toBeDefined();
+        const program = blank();
+        (cloth!.onBeforeCompile as unknown as (s: Program, r: unknown) => void)(program, null);
+        // the share is the last number of the tile's place; its last factor is a smoothstep on the stretch handed in
+        const found = new RegExp(`\\* smoothstep\\( 1\\.0, ([0-9.]+), ${SLEEVE_TILE_GLSL.stretchUniform} \\) \\);`).exec(program.vertexShader);
+        expect(found, `${tier}: the tile's share is multiplied by a smoothstep on the stretch handed to the program, from 1.0`).not.toBeNull();
+        const full = Number(found![1]);
+        /** The program's own reckoning (GLSL's smoothstep) for an arm drawn `stretch` times its built length. */
+        const share = (stretch: number): number => {
+          const t = Math.min(1, Math.max(0, (sleeveTileStretch(stretch, of.pull) - 1) / (full - 1)));
+          return t * t * (3 - 2 * t);
+        };
+        console.log(`[sleeve-tile] (i) ${tier}: the share by the stretch: at 1 ${share(1)}, at 1.1 ${share(1.1).toFixed(3)}, at 1.2 ${share(1.2).toFixed(3)}, at 1.3 ${share(1.3).toFixed(3)}, at 1.4 ${share(1.4).toFixed(6)}, at the far press (7.548) ${share(7.548)}; the program's full mark ${full} of the stretch handed in`);
+        expect(share(1), `${tier}: inside the reach`).toBe(0);
+        expect(share(0.8), `${tier}: a piece not drawn longer`).toBe(0);
+        expect(share(1.2), `${tier}: half way`).toBeGreaterThan(0.2);
+        expect(share(1.2), `${tier}: half way`).toBeLessThan(0.8);
+        expect(share(1.4), `${tier}: from stretch 1.4 on`).toBeCloseTo(1, 5);
+        expect(share(7.548), `${tier}: at the far press`).toBe(1);
+      }
     });
   });
 });
