@@ -57,7 +57,11 @@ const seatOnly = a.flag("views", "all") === "seat";
 // stays where it was.
 const armOff = a.flag("arm", "on") === "off";
 const lightsOne = a.flag("lights", "all") === "one";
-if (lightsOne && !seatOnly) { console.error("--lights one goes with --views seat"); process.exit(2); }
+// --lights cast: a print. After the still from the seat, the same tick drawn with only world.light.lamp seen, four
+// times: every shape casting as the page has it, no shape casting, only the player's own shapes casting (a mesh
+// whose name begins left_ or right_), and every shape but those (<name>_seat_lamp_cast_<which>.png); all put back.
+const lightsCast = a.flag("lights", "all") === "cast";
+if ((lightsOne || lightsCast) && !seatOnly) { console.error("--lights one and --lights cast go with --views seat"); process.exit(2); }
 if (armOff && !seatOnly) { console.error("--arm off goes with --views seat: the close stills are drawn before the arm is led away"); process.exit(2); }
 const seatOf = JSON.parse(readFileSync(resolve(root, "config/showcase.json"), "utf8")).seat;
 const shoulder = [0.2, seatOf.tableHeightM + 0.3, seatOf.tableDiameterM / 2 + 0.3];
@@ -241,6 +245,46 @@ try {
     const seatPng = await page.evaluate(() => window.vrPoker.still("eyes"));
     writeFileSync(`${out}/${name}_seat.png`, pngOf(seatPng));
     writeFileSync(`${out}/${name}_seat.png.record.json`, JSON.stringify({ ...made, what: `${what}; one still from the eyes in the seat`, tier, preset, seed, man, format: "1360x765", sameAsOnTheFreshPage: sameAsFresh, pressed: got }, null, 1));
+    if (lightsCast) {
+      // a print (the lead's B3944 (1)): which shapes cast the lamp's shade on the sleeve; nothing of the page's code
+      // is changed, and every light and every shape's casting is put back
+      const lamp = await page.evaluate(() => {
+        const L = window.vrPokerWorld?.lights;
+        if (!L || !L.group) return null;
+        let top = L.group;
+        while (top.parent) top = top.parent;
+        const lights = [];
+        const shapes = [];
+        top.traverse((o) => { if (o.isLight) lights.push(o); else if (o.isMesh || o.isSkinnedMesh) shapes.push(o); });
+        const lampAt = lights.findIndex((o) => o.name === "world.light.lamp");
+        if (lampAt < 0) return null;
+        window.__handsCast = { lights, shapes, lit: lights.map((o) => o.visible), cast: shapes.map((o) => o.castShadow), lampAt };
+        const own = shapes.filter((o) => /^(left|right)_/.test(o.name));
+        return { lamp: { name: lights[lampAt].name, intensity: lights[lampAt].intensity, at: lights[lampAt].getWorldPosition(lights[lampAt].position.clone()).toArray(), castShadow: !!lights[lampAt].castShadow }, shapes: shapes.length, casting: shapes.filter((o) => o.castShadow).length, players: own.map((o) => `${o.name}${o.castShadow ? "" : " (casts none as the page has it)"}${o.visible ? "" : " (not seen)"}`) };
+      });
+      if (!lamp) console.log(`${tier} ${man} ${place}: --lights cast: the page hands out no world.light.lamp`);
+      else {
+        const said = [];
+        for (const which of ["as_it_is", "none", "players", "others"]) {
+          await page.evaluate((which) => {
+            const c = window.__handsCast;
+            c.lights.forEach((o, k) => { o.visible = k === c.lampAt && c.lit[k]; });
+            c.shapes.forEach((o, k) => {
+              const own = /^(left|right)_/.test(o.name);
+              o.castShadow = which === "as_it_is" ? c.cast[k] : which === "none" ? false : which === "players" ? own && c.cast[k] : !own && c.cast[k];
+            });
+          }, which);
+          const png = await page.evaluate(() => window.vrPoker.still("eyes"));
+          const after = await page.evaluate(() => { const c = window.__handsCast; return { casting: c.shapes.filter((o) => o.castShadow).length, playersCasting: c.shapes.filter((o) => o.castShadow && /^(left|right)_/.test(o.name)).length, lit: c.lights.filter((o) => o.visible).map((o) => o.name) }; });
+          writeFileSync(`${out}/${name}_seat_lamp_cast_${which}.png`, pngOf(png));
+          writeFileSync(`${out}/${name}_seat_lamp_cast_${which}.png.record.json`, JSON.stringify({ ...made, what: `${what}; one still from the eyes in the seat with only world.light.lamp seen and ${which === "as_it_is" ? "every shape casting as the page has it" : which === "none" ? "no shape casting" : which === "players" ? "only the player's own shapes (a mesh named left_ or right_) casting" : "every shape but the player's own casting"}: set for this one drawing and put back after (a print; nothing of the page's code changed)`, tier, preset, seed, man, format: "1360x765", pressed: got, lamp, afterTheStill: after }, null, 1));
+          said.push(`${which}: ${after.casting} shapes casting after the still (${after.playersCasting} the player's), lit ${after.lit.join(" ")}`);
+          n += 1;
+        }
+        await page.evaluate(() => { const c = window.__handsCast; c.lights.forEach((o, k) => { o.visible = c.lit[k]; }); c.shapes.forEach((o, k) => { o.castShadow = c.cast[k]; }); delete window.__handsCast; });
+        console.log(`${tier} ${man} ${place}: the lamp's shade by who casts: ${lamp.shapes} shapes, ${lamp.casting} casting as the page has it; the player's: ${lamp.players.join(", ")}; ${said.join("; ")}`);
+      }
+    }
     if (lightsOne) {
       // a print (the lead's B3944 (1)): the same tick drawn once for each light of the page's scene with every other
       // light not drawn, and once with none; nothing of the page's code is changed and every light is put back
