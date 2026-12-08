@@ -32,6 +32,7 @@ import { BOUND, REACH } from "../src/hands/reach";
 import { shoulderOf } from "../src/hands/sleeve";
 import { tablePort } from "../src/hands/table-port";
 import { TABLE } from "../src/scenes/table/layout";
+import { mouthOf } from "../src/scenes/table/peanut";
 import { gripPointOf } from "../src/scenes/table/queries";
 import donnieHead from "../src/scenes/donnie/built/head.json";
 import { SHOP_ITEMS } from "../src/shop/catalog";
@@ -1522,19 +1523,67 @@ describe("a peanut by hands (the talk's rows C6.m01 peanut.eat and C6.m05 peanut
     expect(got.counted, got.said).toBe(1);
   });
 
-  it.fails("a peanut is taken out of the bowl and brought to the player's mouth: peanut.eat is sent: NOT MET (B2793)", () => {
-    const n = nightByHands(null);
-    n.night.engine.step(30);
-    n.hands.add([{ do: "take", hand: "right", thing: "peanut_bowl" }, { do: "rest", hand: "right" }]);
-    play(n, 240, "peanut_bowl", "right");
-    const ids = peanuts(n.world);
-    expect(ids, "no thing of kind peanut is in the room after the hand went into the bowl: there is no peanut for a hand to take").not.toEqual([]);
-    n.hands.add([{ do: "take", hand: "right", thing: ids[0] }]);
-    play(n, 180, ids[0], "right");
-    const head = n.world.hands.head.p;
-    n.leadRight([head[0], head[1] - 0.07, head[2] - 0.06], 40, 20);
-    const got = play(n, 240, ids[0], "right");
-    const things = n.world.game.happenings.filter((h) => (h as { name?: string }).name === "peanut.eat").length;
-    expect(things, `nothing sent peanut.eat; the shop heard: ${got.heard.join(", ") || "nothing"}`).toBe(1);
+  /**
+   * The peanut is taken by the right hand (180 ticks), the wrist is led in 40 ticks so that the peanut comes to the
+   * player's mouth as the table reads it (src/scenes/table/peanut.ts, mouthOf: under the eyes of the head), stays 20
+   * ticks and goes back, and 240 ticks are played in all (the table's builder's probe P5, "the wrist led so the
+   * peanut comes to the mouth"). Until Dec 8, 2026 the row led the wrist to a place 70 mm under and 60 mm before the
+   * eyes; his print: there the peanut comes no nearer the mouth than 165 mm, and the table eats one within 100 mm.
+   */
+  const broughtToTheMouth = (n: ReturnType<typeof nightByHands>, id: string) => {
+    const w = n.world;
+    const t = w.things.list.find((x) => x.id === id)!;
+    n.hands.add([{ do: "take", hand: "right", thing: id }]);
+    const taken = play(n, 180, id, "right");
+    const wrist = w.hands.right.wrist.p;
+    const m = mouthOf(w);
+    n.leadRight([wrist[0] + m[0] - t.p[0], wrist[1] + m[1] - t.p[1], wrist[2] + m[2] - t.p[2]], 40, 20);
+    const eventsBefore = n.night.set.shop.dispatchedEvents().length;
+    const tableRows: string[] = [];
+    /** The game's happenings named peanut.eat, each with the man it names. */
+    const told: string[] = [];
+    let held = 0;
+    for (let i = 0; i < 240; i++) {
+      n.night.engine.step(1);
+      if (w.hands.right.holds === id) held++;
+      for (const h of w.things.happened) if (h.id === id) tableRows.push(`${h.what} on ${h.on}`);
+      for (const h of w.game.happenings) {
+        const g = h as { kind: string; name?: string; man?: string | null };
+        if (g.kind === "thing_done" && g.name === "peanut.eat") told.push(String(g.man));
+      }
+    }
+    const heard = [...taken.heard, ...n.night.set.shop.dispatchedEvents().slice(eventsBefore).map((e) => e.event)];
+    const counted = w.things.made["peanut.eaten"];
+    const said = `The right hand held the peanut ${taken.held} of 180 ticks at the take and ${held} of 240 while it was led to the mouth; the table's rows for it: ${tableRows.join(", ") || "none"}; world.things.made["peanut.eaten"] ${String(counted)}; the peanut where "${t.where}"; the shop sent: ${heard.join(", ") || "nothing"}; the game's happenings named peanut.eat: ${told.length}`;
+    return { heard, tableRows, told, counted, where: t.where, said };
+  };
+
+  // Until Dec 8, 2026 the mark said only "NOT MET (B2793)" and the row failed before the shop was asked anything: "no
+  // thing of kind peanut is in the room after the hand went into the bowl". The table does make the peanut and does
+  // count one eaten (its builder's print of Dec 8, 9:47 AM MT, P1 and P5), so the row takes the peanut and brings it
+  // to the mouth the table's way now (the lead's B3816 (3c)) and what is not met is the shop's own. SEEN FAILING so,
+  // with this mark off, Dec 8, 2026, 11:53 AM MT: "the peanut was eaten and the shop did not send peanut.eat alone.
+  // The right hand held the peanut 114 of 180 ticks at the take and 36 of 240 while it was led to the mouth; the
+  // table's rows for it: eaten on You; world.things.made["peanut.eaten"] 1; the peanut where "away"; the shop sent:
+  // nothing; the game's happenings named peanut.eat: 0".
+  it.fails("a peanut is taken out of the bowl by a closed hand and brought to the player's mouth: peanut.eat is sent, once, and the game says it once, of no man: NOT MET (B2793): the shop does not write the happening from the table's count of peanuts eaten (the lead's B3816 (3c))", () => {
+    const { n, ids } = peanutOutOfTheBowl();
+    expect(ids, "no thing of kind peanut is in the room after the hand closed in the bowl").not.toEqual([]);
+    const got = broughtToTheMouth(n, ids[0]!);
+    expect(got.tableRows, `the table wrote no row for the peanut eaten. ${got.said}`).toContain("eaten on You");
+    expect(got.heard.filter(onAMan).concat(got.heard.filter((e) => e.startsWith("peanut."))), `the peanut was eaten and the shop did not send peanut.eat alone. ${got.said}`).toEqual(["peanut.eat"]);
+    expect(got.told, `the game's happenings named peanut.eat, each with its man. ${got.said}`).toEqual(["null"]);
+  });
+
+  // THE TABLE'S PART OF THE PEANUT EATEN, held by itself: the marked row above is an expected failure, and an
+  // expected failure passes whatever fails in it. This row is plain and says a peanut was made, taken, and eaten by
+  // the table's own row and count.
+  it("a peanut out of the bowl, brought to the player's mouth: the table makes the peanut, writes its own row, eaten on You, counts 1 eaten, and the peanut is away", () => {
+    const { n, ids } = peanutOutOfTheBowl();
+    expect(ids, "no thing of kind peanut is in the room after the hand closed in the bowl").toHaveLength(1);
+    const got = broughtToTheMouth(n, ids[0]!);
+    expect(got.tableRows, got.said).toEqual(["eaten on You"]);
+    expect(got.counted, got.said).toBe(1);
+    expect(got.where, got.said).toBe("away");
   });
 });
