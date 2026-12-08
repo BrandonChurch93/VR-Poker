@@ -29,6 +29,15 @@
 // his in public/faces taken through faceAt, and of the distinct mouths the 6 of most chin drop and the 6 of most
 // jawOpen (as the neck's row picks its 36), from the seat's eye, close.
 //
+// B2983 (3), lead, 5:27 PM MT: "No bar reads the upper teeth at an open speech mouth, so one is owed, and I do not set
+// it by guess. First the reading row, with no bar: at each of the six open speech mouths it prints the upper row's px
+// in view and their height, before bab8e9dfc's across knob and now, rough and film." The last row below is that
+// reading. BEFORE is the head pair of ca0c64e49, the last commit before the knob `upperRow.rootsByTier.<tier>.across`
+// (88881a5ba), read out of git into a file of /tmp; NOW is the pair in public/assets/men. The mouths are picked once,
+// on the head as it stands now, and the same mouths are set on both heads: the six of most jawOpen ("the six open
+// speech mouths") and, beside them, the six of most chin drop. Two views: the seat's eye close and the seat's eye at
+// 70 degrees. It holds no bar: it fails only where a reading cannot be made (the commit not in the clone).
+//
 // B2941 (1), lead, 4:12 PM MT: "The bar binds at the game's own mouths: the laugh's peak and the 12 most open mouths of
 // his spoken files. The s56 shape (viseme_aa 1 with jawOpen 0.749, a chin drop the game does not reach) is no bar from
 // now: its rows stay as printed numbers with the reason in the header, not red." So the first two rows below, written
@@ -36,7 +45,11 @@
 // upper row 0 px, 1 to 3 px behind the wall), now print that shape's numbers and hold their bar at the laugh's peak
 // alone; "the wall's mend at that shape is dropped". B2941 (2): at the game's mouths no bar stands on the upper row
 // until the readers answer a sheet of them.
-import { readdirSync, readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { describe, expect, it } from "vitest";
@@ -57,6 +70,8 @@ const SEAT_EYE = [0, 1.25, 0.898] as const;
 const W = 1600;
 const H = 900;
 const WIDEST_SPEECH: Record<string, number> = { viseme_aa: 1, jawOpen: 0.749 };
+// the last commit of agent/mouth-inside before the knob upperRow.rootsByTier.<tier>.across (88881a5ba); B2983 (3)
+const BEFORE_THE_ACROSS_KNOB = "ca0c64e4996b0a40e634a3adb1f237aecf330b75";
 // one settled frame of the game with Donnie seated (the rows' file's own)
 const DONNIE_AT_THE_STILL = {"action":"idle","variant":0,"actionSince":4392,"busyUntil":null,"lookAt":"cards","lineId":null,"lineSince":3520,"temper":0,"tells":[],"args":[],"actionUntil":4408,"from":[0.497,0.865,0,0.5496,0.79,-0.1711,0,0,0,0,0,0],"carried":[],"cut":false,"cutOf":null,"lineAtStart":"D4.05","lineSinceAtStart":3520,"before":{"action":"look at his cards","variant":0,"since":4292,"line":"D4.05","lineSince":3520},"befores":[{"action":"look at his cards","variant":0,"since":4292,"line":"D4.05","lineSince":3520}],"idlePick":81102,"cards":"held","lineUntil":3663,"lookPoint":[0.497,0.865,0],"lookFromPoint":[0.34766400000000003,0.7824,-0.126104],"lookFromEyes":[0.398,0.8,-0.143],"lookFromShoulders":[0.2655925925925926,0.7537037037037037,-0.09855555555555555],"lookFromStand":[0.398,0.8,-0.143],"tellSince":{},"tellUntil":{},"lookSince":4416,"lookUntil":4560,"lookVariant":0,"lastVariant":{"ante":2,"play with his chain":0,"look at his cards":0},"nextBusinessAt":4795,"playerAt":[0,1.2,0.9,-0.18,0.7758,0.42,0.18,0.7758,0.42],"playerMovedAt":null,"inbox":[],"queue":[],"awaits":[],"startledAt":null,"lastLineId":"D4.05","head":[0.8384,1.287,-0.0003],"mouth":[0.7261,1.1263,-0.0002],"handL":[0.497,0.865,0],"handR":[0.5496,0.79,-0.1711]};
 
@@ -74,8 +89,8 @@ type View = { name: string; eye: readonly [number, number, number]; fov: number 
 type Count = { upper: number; lower: number; upperTallest: number; lowerTallest: number; upperBehindHollow: number; lowerBehindHollow: number; hollow: number; tongue: number; rowAboveLipMm: number; rowAboveLipColumns: number; mmAPx: number };
 
 /** His body and head joined and seated once; then the count at a mouth from a view. */
-const standing = async (set: Set): Promise<{ count: (mouth: Record<string, number>, view: View) => Count; views: View[]; head: THREE.Mesh }> => {
-  const [body, headFile] = await Promise.all([parseGlb(`public/assets/men/donnie-body.${set}.glb`), parseGlb(`public/assets/men/donnie-head.${set}.glb`)]);
+const standing = async (set: Set, headPath?: string): Promise<{ count: (mouth: Record<string, number>, view: View) => Count; views: View[]; head: THREE.Mesh }> => {
+  const [body, headFile] = await Promise.all([parseGlb(`public/assets/men/donnie-body.${set}.glb`), parseGlb(headPath ?? `public/assets/men/donnie-head.${set}.glb`)]);
   const head = headOf("Donnie", set, headFile.scene);
   const m = joinDonnie({ config, body: body.scene, animations: body.animations, head });
   seatDonnie(m, config);
@@ -358,5 +373,43 @@ describe("Donnie's teeth at his open speech mouths, by parts, from the seat", ()
       expect(mouths.length).toBe(12);
       expect(behind, "px of his teeth behind the hollow's wall, by mouth").toEqual(Object.fromEntries(mouths.map((mouth) => [mouth.name, 0])));
     }, 120_000);
+    it(`${set}: the reading with no bar (B2983 (3)): at his open speech mouths the upper row's px in view and its tallest column, on the head before the across knob (${BEFORE_THE_ACROSS_KNOB.slice(0, 9)}) and on the head as it stands, close and from the seat at 70 degrees; every reading is made`, async () => {
+      const dir = mkdtempSync(join(tmpdir(), "donnie-before-"));
+      try {
+        let before: Buffer;
+        try {
+          before = execFileSync("git", ["show", `${BEFORE_THE_ACROSS_KNOB}:public/assets/men/donnie-head.${set}.glb`], { maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "pipe"] });
+        } catch {
+          throw new Error(`the head before the across knob is read at ${BEFORE_THE_ACROSS_KNOB}, which is not in this clone (git fetch origin ${BEFORE_THE_ACROSS_KNOB}); the reading cannot be made`);
+        }
+        const file = join(dir, `donnie-head.${set}.glb`);
+        writeFileSync(file, before);
+        const sha = (b: Buffer): string => createHash("sha256").update(b).digest("hex").slice(0, 12);
+        const now = await standing(set);
+        const was = await standing(set, file);
+        console.log(`Donnie ${set}, the reading of B2983 (3), no bar: the head before the across knob ${sha(before)} (${BEFORE_THE_ACROSS_KNOB.slice(0, 9)}), the head as it stands ${sha(readFileSync(`public/assets/men/donnie-head.${set}.glb`))}`);
+        const mouths = theGamesOpenMouths(now.head);
+        const byJaw = new Set([...mouths].sort((a, b) => (b.mouth.jawOpen ?? 0) - (a.mouth.jawOpen ?? 0)).slice(0, 6));
+        const seen = [now.views[0]!, now.views[now.views.length - 1]!];
+        let readings = 0;
+        for (const group of ["the six of most jawOpen", "the other six of the 12, of most chin drop"] as const) {
+          for (const mouth of mouths) {
+            if (byJaw.has(mouth) !== (group === "the six of most jawOpen")) continue;
+            const parts: string[] = [];
+            for (const view of seen) {
+              const b = was.count(mouth.mouth, view);
+              const n = now.count(mouth.mouth, view);
+              readings += 2;
+              parts.push(`${view.name}: the upper row before ${b.upper} px, tallest column ${b.upperTallest} px; now ${n.upper} px, tallest column ${n.upperTallest} px (the lower row before ${b.lower} px, now ${n.lower} px)`);
+            }
+            console.log(`Donnie ${set}, ${group}, ${mouth.name} (jawOpen ${mouth.mouth.jawOpen ?? 0}, viseme_aa ${mouth.mouth.viseme_aa ?? 0}, chin drop ${mouth.chinDropMm.toFixed(1)} mm): ${parts.join("; ")}`);
+          }
+        }
+        expect(mouths.length).toBe(12);
+        expect(readings, "every reading is made: 12 mouths, two views, two heads").toBe(48);
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
+    }, 180_000);
   }
 });
