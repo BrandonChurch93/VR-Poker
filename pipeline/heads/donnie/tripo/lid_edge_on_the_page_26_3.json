@@ -3,8 +3,8 @@
  "what": "the lids at 26.3 degrees upright from the seat (the number 26.3 handed to setCamera, 3.0 times): the look held on the player, the look at his cards at frame 33, and eyeBlink 1; the page's own eye shapes at the two looks",
  "tiers": {
   "film": {
-   "headSha256": "96e49972aabbdcfb11f68b6b07c3d35f992b4154b54d11ed185f20d4a61c90c1",
-   "markedCopySha256": "87c6655675c093bf7d7558df582068e519c069a307a586b85ba3b8b013f6f165",
+   "headSha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
+   "markedCopySha256": "d25fe50f14cb797532434f41a34e00bd034543c0f03c95815b872670dcfb9bd2",
    "held": {
     "tool": "pipeline/heads/donnie/tripo/lid_edge_lamp_left_out.py",
     "pxThatDifferAwayFromTheEyes": 0,
@@ -32,8 +32,8 @@
      "sha256": "ce6b7cc175cd51ce6e534a37e45d97b3957203ad7a808ffcbddd6ab3d509c149"
     },
     "tier": "film",
-    "headSha256": "96e49972aabbdcfb11f68b6b07c3d35f992b4154b54d11ed185f20d4a61c90c1",
-    "markedCopySha256": "87c6655675c093bf7d7558df582068e519c069a307a586b85ba3b8b013f6f165",
+    "headSha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
+    "markedCopySha256": "d25fe50f14cb797532434f41a34e00bd034543c0f03c95815b872670dcfb9bd2",
     "checkout": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
     "camera": {
      "placeM": [
@@ -296,8 +296,8 @@
      "sha256": "4a490269d0d650bbe271442d476d0de71f0bb0f1fa86a17d50dcf50e01951047"
     },
     "tier": "film",
-    "headSha256": "96e49972aabbdcfb11f68b6b07c3d35f992b4154b54d11ed185f20d4a61c90c1",
-    "markedCopySha256": "87c6655675c093bf7d7558df582068e519c069a307a586b85ba3b8b013f6f165",
+    "headSha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
+    "markedCopySha256": "d25fe50f14cb797532434f41a34e00bd034543c0f03c95815b872670dcfb9bd2",
     "checkout": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
     "camera": {
      "placeM": [

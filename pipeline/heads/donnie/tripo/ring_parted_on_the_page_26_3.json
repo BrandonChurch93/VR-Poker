@@ -8,7 +8,7 @@
  },
  "tiers": {
   "film": {
-   "headSha256": "96e49972aabbdcfb11f68b6b07c3d35f992b4154b54d11ed185f20d4a61c90c1",
+   "headSha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
    "named": {
     "still": "n26.film.png",
     "sha256": "700f21eb1fe8c035eaa139c8f162c3b211a4c81db3bce095a0731080fe172610"
@@ -16,7 +16,7 @@
    "marked": {
     "still": "wb26.film.png",
     "sha256": "ce6b7cc175cd51ce6e534a37e45d97b3957203ad7a808ffcbddd6ab3d509c149",
-    "headSha256": "87c6655675c093bf7d7558df582068e519c069a307a586b85ba3b8b013f6f165"
+    "headSha256": "d25fe50f14cb797532434f41a34e00bd034543c0f03c95815b872670dcfb9bd2"
    },
    "checkout": {
     "commit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
@@ -56,8 +56,8 @@
     "eyeLookInRight": 0.5954
    },
    "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
-   "namedStillsHeadSha256": "96e49972aabbdcfb11f68b6b07c3d35f992b4154b54d11ed185f20d4a61c90c1",
-   "markedStillsHeadSha256": "87c6655675c093bf7d7558df582068e519c069a307a586b85ba3b8b013f6f165",
+   "namedStillsHeadSha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
+   "markedStillsHeadSha256": "d25fe50f14cb797532434f41a34e00bd034543c0f03c95815b872670dcfb9bd2",
    "eyesFromThePicturesLeft": [
     {
      "pupilsMiddlePx": [
