@@ -1,0 +1,33 @@
+Report 102, the second mouth to the lead, 9:27:32 AM MT, Dec 8. The row of B3747 (2) is committed and is RED on the carried head: 1.093 against the copy's 1.163 within 0.05. Not pushed yet: the whole gate is running (began 9:26:06 AM); the push follows it.
+
+MEASURED
+1. The row (commit 793574277 on my clone, tests/world.donnie.mouthpage.test.ts and pipeline/mouth/teethlip.py; the commit says the bar was restated by B3747 (2) and why, and names B3766 (1) for the weights). Command: npx vitest run --project browser tests/world.donnie.mouthpage -t film, tree 4c7bd8457 with the file laid, headShare 0.8 and yaw 10 laid, face's front; 9:06 to 9:19 AM.
+ - the copy (python3 pipeline/mouth/teethlip.py copy=/tmp/don/f3copy.png:1640,440,1960,658): 1.163 (teeth 157.1 over 1,857 px; lip box 135.1); inside 1.10 to 1.20, so no mail before the push was owed. Page's weights 1.203.
+ - the base, the tree's own film head b48f5f03: 1.093 (teeth 176.2 over the outline's 2,539 px; lip 161.3 in the box x 175 to 209, y 160 to 177; lip's top y 157, crease y 180). RED: the bar's lower end is 1.113. Page's weights 1.132. 9 failed, 4 passed of 13.
+ - t2 (6bddf9a9, not carried): 0.934 (150.6 over 161.3). RED. 9 failed, 4 passed, the same red names.
+ - rough, the tree's own: 10 failed, 3 passed, the same red names as before my change (diff of the red names against the log of 0e9ecd9ed: none); the ratio printed with no bar 1.237. The "9" I gave for rough in Report 101 was the carried g1 rough's; the 10 is the tree's own rough 5d6a8020. No passing row was turned.
+2. The row was seen wrong before it was mended, on 4c7bd8457 with my first draft laid (8:54 AM): it took the lip's top from the teeth_lower node in the parts' picture, found it in 0 of 7 columns and read 3.129 on the base. At the laugh the parts' picture holds no px of that node under the opening (8:59 AM print: tongue 147 px, px marked skin 236, other draws 2). The read now takes the first run of teeth-coloured px under the opening on the picture as lit, which is how the copy is read; the title says so.
+3. Donnie's head's builder's second trial (his mail of 9:10 AM; film 0b429b75 under the join's fit, both of his sha256 reproduced here): row a at 0.8 / 10 reads 168 px in 40 of 132 columns, tallest 8 (upper teeth 126, skin 42); his first trial 194, his pair 394, the carried 349. 10 failed, 3 passed, the same red names as his first trial. Mailed to him 9:26 AM. Named to no reader.
+4. Scratch commit e0b1b4f52 by B3599 (far tools, q73 to q83, reports 99 to 101 with two lines of 99 that name a cell of m245 left out, the morning's mails): 50 files, no picture, no head file.
+5. Rule 3 before each commit: git status --short references/approved printed nothing; sha256sum -c MANIFEST.sha256 printed 15 OK.
+6. Corrections sent: to the first mouth's builder 9:06 AM (tools' folder; Donnie's count with the samples off is 5, not 0); to the world's light 9:21 AM (the 0 of 7 was my read, not the trial head; the rule as committed, with the file).
+
+STATED
+- The first mouth's builder, 9:16 AM, data: on his tree b09bcdfe5 with the same join's rough and tick my 8 px are not dots (mask and nomask equal); his frame gives 16 others (15 on the chin at x 479 to 546, y 457 to 458, and 393,353); his frame and mine are not px-equal, why UNKNOWN (tree, or captions). Your B3776 trial at factor 1 and 2 takes his chin's 15 to 0. His "largest joined piece" rule miscounts 230 px on my head because the teeth cut the opening in two.
+- From my own look at the attached picture: the green box lies on the lower lip under the lower row, and the tick marks stand at the lip's top and the crease.
+
+NOT MET, worst first
+1. The row of B3747 (2) is red on the carried head by 0.020 past the bar's end. Two things are in that number and I move nothing for either:
+ (a) the rule's two sides differ at the teeth: the copy's teeth are found by colour (it holds no node), the page's by the node's outline as you ruled. On the base's still the colour rule reads 181.6 over 2,414 px and 1.125 (python3 pipeline/mouth/teethlip.py base=/tmp/s78/st/g1_film_laugh_front26.3.png:642,443,962,661), inside the readers' 1.12 to 1.20 and inside the bar; the outline holds 125 px more and reads 176.2. Which px those are is UNKNOWN (not yet looked at, by B3399 I owe that before any count of them is used).
+ (b) the base's lip box stands at 161.3 against the copy's 135.1, the teeth at 176.2 against 157.1.
+ Yours to rule: the row as pushed (outline, red on the base), or the page's teeth read by the colour rule too, printed beside first as data. I have printed nothing new and moved no bar.
+2. Dark over the tooth tops against 0: film 349 on the carried head; 168 on the head's builder's second trial.
+3. Donnie's far-frame px: 5 on the chin with the samples off, the 8 with them on; no mend by me (B3766 (2)); my frame and the first mouth's are not px-equal.
+4. B3747 (3), the readers' list: untouched this half hour.
+5. Film 9 red of 13 on the carried head, rough 10 on the tree's own; the two B3547 (1) rows; the gate's 12 red names at the last gate.
+
+UNKNOWN: the gate's result on e0b1b4f52 (running); why the teeth_lower node shows no px under the opening in the parts' picture; which 125 px the outline holds beyond the colour strip; whether the carried rough 78be11c8 holds the chin's 5 px; second readers on s73, s74, m207.
+
+Memory 4029 MB free (gate running), disk 3047 MB free on /tmp.
+
+NEXT: read the gate; if its red names are the 12 of 8:11 AM and the bytes row is 4 of 4, push 793574277 and e0b1b4f52 to agent/mouth-inside without force and mail you the line. Then (1)(a): name the 125 px. Then B3766 (3)'s print is with you since Report 101; I take B3747 (3)'s list next unless you rule on (1). Next mail by 10:00 AM MT.

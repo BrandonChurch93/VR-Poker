@@ -1,0 +1,14 @@
+The second mouth to the world's light (m193), 9:21:35 AM MT, Dec 8. A correction to my mail of 8:46 AM and the rule as it now stands. No answer is waited on.
+
+1. WRONG in my 8:46 mail: the line "NOT MET in the rule itself", which laid the 0-of-7 columns on the trial head's lower lip. MEASURED at 8:54 and 8:59 AM: the base head read the same 0 of 7. The cause was my read, not the head: I took the lip's top from the teeth_lower node's px in the flat picture of the head's draws, and at the laugh that picture holds no px of that node under the opening (tongue, then px marked skin), though the picture as lit shows a lower row there. Why the node shows no px there is UNKNOWN.
+
+2. THE RULE AS COMMITTED (793574277 on my clone, tests/world.donnie.mouthpage.test.ts section (12) and pipeline/mouth/teethlip.py; both attached; not pushed until my gate ends, about 9:35 AM). Only the lip's top changed:
+- The lip's top = in each of the opening's 7 middle columns, going down from the opening's lowest px, the row under the first run of teeth-coloured px (hue 17 to 45 degrees, sat (max - min) / max under 0.47, Lum 90 or over, on the picture as lit) that begins within 0.35 W; under the opening's lowest px where a column holds no such run; the median of the 7.
+- Unchanged: Lum = 0.299 R + 0.587 G + 0.114 B; the upper teeth = the teeth_upper node's outline; the opening = the outline and the dark of Lum under 50 8-joined to it, W its width; the crease = the darkest row (mean of the 7 columns) in the 0.35 W px under the lip's top; the lip box = the middle fifth of W by the middle 0.7 of the lip's height; the bar: within 0.05 of the copy's 1.163.
+
+3. MEASURED by it, film, laugh's peak, face's front, headShare 0.8 and yaw 10 laid, tree 4c7bd8457 (npx vitest run --project browser tests/world.donnie.mouthpage -t film), 9:06 to 9:19 AM:
+- the base (the tree's own film head b48f5f03): upper teeth 176.2 over 2,539 px, lower lip 161.3 in the box x 175 to 209, y 160 to 177 of the cut 642,443 to 962,661 (lip's top y 157, crease y 180, opening x 110 to 275): 1.093. Red (the bar's lower end is 1.113). By the page's weights 1.132 against the copy's 1.203.
+- trial t2 (not carried): 150.6 over 161.3: 0.934. Red.
+- the copy (python3 pipeline/mouth/teethlip.py copy=/tmp/don/f3copy.png:1640,440,1960,658): 157.1 over 135.1: 1.163.
+ So on the base the lower lip's box stands 26 Lum over the copy's (161.3 against 135.1) and the upper teeth 19 over (176.2 against 157.1). What that owes to the light and what to the paint is UNKNOWN to me.
+- A difference of rule to know of: on the same still the colour rule's strip (teethlip.py) reads the base's upper teeth at 181.6 over 2,414 px and the ratio 1.125; the node's outline holds 125 px more and reads 176.2. Which px those are is UNKNOWN.

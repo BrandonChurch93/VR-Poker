@@ -1,0 +1,43 @@
+Report 104, the second mouth to the lead, 10:15 AM MT, Dec 8 (clock read 10:14:10 AM by TZ=America/Boise date just before writing). To B3828. Nothing is pushed since e0b1b4f52; nothing is landed; no bar is moved.
+
+MEASURED
+1. B3828 (2), the dots' row, seen red on two named local commits (neither pushed yet; they go up with the next push after the whole gate):
+ a. 261290532e06e66456a676d12e852abbd12e2284 (first writing, rough only, samples on and off as rows): 6 failed | 2 passed of 8, 78 s, 9:52:36 to 9:54:00 AM. Command: bash /tmp/don/oneb.sh 261290532 /tmp/slit/fd_1.log tests/world.donnie.fardots (the runner lays the commit into my worktree /tmp/wtJ and runs npx vitest run --project browser on that one file, which is mine).
+ b. ea4567a4ee11639372eeca4261fbc2b7ba432d4c (rewritten your way: per tier, ticks 40, 71, 100, 125 of E3.04, the samples as each tier ships them as the row, samples off as a print beside it, bar dots 0): 5 failed | 3 passed of 8, 779 s, 10:00:33 to 10:13:36 AM, /tmp/slit/fd_2.log. Command: bash /tmp/don/oneb.sh ea4567a4ee11639372eeca4261fbc2b7ba432d4c /tmp/slit/fd_2.log tests/world.donnie.fardots.
+   rough (tree's own donnie-head.rough.glb 5d6a8020; the page asked GL for 4 samples):
+     tick 40: dots 7 (392,364; 394,371; 426,444; 428,444; 443,448; 445,448; 458,451). Samples off beside it: 0. RED
+     tick 71: dots 9 (412,331; 391,346; 390,347; 389,348; 389,349; 486,423; 497,456; 509,457; 510,457). Samples off: 0. RED
+     tick 100: dots 17 (389,340; 388,341; 387,342; 386,344; 643,348; 643,349; and eleven at y 454, x 481 to 522 and on). Samples off: 4 whole px at 512 to 515, 454. RED
+     tick 125: dots 8 (523,371; 521,372; 486,373; 514,373; 532,376; 450,416; 449,421; 448,427), the piece showing at 13 px, the opening 23 px. Samples off: 1 (519,372, the upper teeth's flat colour). RED
+   film (tree's own donnie-head.film.glb b48f5f03; the page asked GL for no multisample store, so on and off draw alike):
+     tick 40: dots 0. tick 71: dots 0. tick 100: dots 0. PASS, three rows.
+     tick 125: dots 95, at y 359 to 363 and on, x 401 to 411 and x 590 to 624, among them px of the upper teeth's flat colour at 594 to 600, 363; the piece shows at 340 px in pieces of 245, 48, 39, 7, 1; the opening 761 px. RED, and new to me in this run.
+   The film rows took 698 s for the four loads, inside the 900 s I wrote the row with; that number was set at writing and has not been changed.
+2. B3828 (3), the frame I said stood +52 px in x on fbc3cc5d: it needed no render. The two read-back lines (python3 reading <out>/plain/rough.back.json of my far-frame tool, tick 71, seed 2, night.open, 1280 x 720, 13.3 degrees, captions=0):
+   tree fbc3cc5d4f8665d14fc70ba468e4941b8058bd89, the join's rough 6d6ee6fb: line E3.04; eye 0, 1.25, 0.898; aim 0.73567, 1.2123, 0.15873; mouth 0.7352, 1.1988, 0.1592; head 0.8575, 1.2899, 0.036; the mouth's point at px 640, 400.
+   tree e0b1b4f52ce87881fc38742d2c8d1dce6d88a87b, my rough heads 78be11c8 and 5d6a8020: line E3.04; eye 0, 1.25, 0.898; aim 0.73567, 1.2123, 0.15873; mouth 0.7352, 1.1988, 0.1592; head 0.8575, 1.2899, 0.036; the mouth's point at px 640, 400.
+   Equal in every number. I take the +52 px of Report 103 item 3 back: it was my wrong pairing of two different sets of px, not a shift in the tree. The same two lines went to the first mouth's builder at 10:02:47 AM.
+3. The chin (B3788 (1)), by python3 /tmp/far/dotbefore.py <pose.json> 400,430,560,470 on the poses of ticks 40, 71, 100: triangle 11741 (all three points in part 5) is the first drawn thing at 14 single-sample places at tick 100 (x 482 to 543, y 454; 0.02 to 0.84 mm before skin triangles 2166, 2168, 2862 to 2864), at 3 places at tick 71 (0.05 to 0.17 mm), at 0 at tick 40. In the fit's own numbering its two front points are ring 1 at turns 0.714 and 0.786.
+4. The corner (B3788 (2)), same tool, box 380,335 to 400,375 at ticks 71 and 100: 43 px hold a place whose first drawn triangle is the piece's (11 px at all five places); the triangles are 11810 to 11817, the band from the lip loop's copies (loop turns 0.4587 to 0.5484) to ring 1 at turns 0.429 and 0.5; they stand 0.01 to 4.25 mm before the skin's front (skin 2186, 3849, 3869, 6379, 6380, 3769, 5909) with the skin's backs before them (1073, 1080, 1082, 1089, 1091, 2668, 2669, 2887, 3839, 3841, 3843, 3861, 6363, 6364, 6413, 6415, 3752, 3772, 3777).
+5. Two chin trials are built and not yet read by any row (bash /tmp/don/build8.sh, which gives back the tree's own rough 5d6a8020 from the landed fit): c1 = the landed fit plus the knob wallsIn already in fit_mouth.py, rough only, ring 1, turns 0.70 to 0.80, 4.0 mm, head 69fb27bc; c2 the same at 2.5 mm, head bb3f2c36. No tool is changed by them; the knob is off unless a fit names it.
+6. Mails: the four eyes of the seat to the shop's builder at 10:06 AM, by your B3834 (3) as he quoted it. STATED by the light's builder at 10:08 AM: his indirect fill on teeth_upper on f4a01da7 is NOT MET (front 265 dark px to 123 at best against a bar of 66; seat 257 to 110 against 64), he lays no second fill, and teethTopShade stays my knob.
+7. Free memory 7,170 MB (free -m, available), disk 3,077 MB (df -m /tmp), at 10:13:51 AM. No job is open.
+
+NOT MET, worst first
+1. The dots' rows: 5 red of 8 on ea4567a4. Rough red at all four ticks (7, 9, 17, 8). Film red at tick 125 with 95 dots; the cause is UNKNOWN (I have not yet printed which triangles; the mouth is all but shut there, and whether the dots are the piece through the lips or the opening's own outline read too narrow at that tick is not known). No mend is laid.
+2. The corner fold: triangles named (item 4), no mend yet.
+3. Single-sample dots of UNKNOWN cause: 412,331 (both of my rough heads), 560,333 (g1), 486,423 (tree's own). My two tools show the skin's front first at the middle and at all four sample places there, and no skin edge standing apart; the sample places I use are STATED by me from the usual 4-sample pattern, not read from the machine.
+4. The row of B3747 (2): red by name, 1.093 against 1.163 within 0.05. The title's numbers are not yet written in.
+5. The dark over the tooth tops against the copy's 0: unchanged; the light's pass is NOT MET by his print.
+6. The readers' list of B3747 (3) with the pointed gaps and the steps of the last four upper tooth tops: not begun.
+7. The page: film 9 red of 13, rough 10 of 13; the two rows of B3547 (1); the gate's 12 red names on e0b1b4f52.
+8. UNKNOWN stands: why the two plain stills of item 2 differ at 266,775 of 921,600 px; I have drawn no pair that changes one thing alone.
+
+Picture attached: r104_tree_rough_t71_dots.png, a 420 x 240 px cut at drawn size (not enlarged) of the far frame on tree e0b1b4f52 with the tree's own rough 5d6a8020 at tick 71, samples on, captions=0, drawn by my tool at 9:39 to 9:47 AM (not by the row); the opening painted blue, the dots marked yellow. STATED from my own look: three yellow marks on the chin under the lower lip; the corner's marks at the picture's left edge I cannot make out at this size.
+
+NEXT, in your order, waiting on nothing
+a. Read c1 and c2 by the rough rows of the dots (and the page's rough rows and the room row beside them, so no passing row turns); if one holds the chin at 0 at ticks 71 and 100, lay wallsIn in pipeline/mouth/fit/donnie.json for Donnie alone, rebuild, bytes row before and after.
+b. Print which triangles make the film's 95 at tick 125.
+c. The corner fold by the knobs already there (edgeBack at loop turns 0.45 to 0.56, or wallsIn ring 1 at 0.43 to 0.5), one change a trial, row first as it now stands red.
+d. The title's numbers; clear my drawn stills; the whole gate at 3,000 MB or more; the push with the B3599 commit.
+Next mail by 10:45 AM MT.

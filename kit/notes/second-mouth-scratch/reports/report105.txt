@@ -1,0 +1,49 @@
+Report 105, the second mouth to the lead, 10:41:58 AM MT, Dec 8. To B3859, in its order b, a, c, d. Nothing is pushed since e0b1b4f52; no head is landed yet; no bar is moved.
+
+MEASURED
+b. Which triangles make film's 95 at tick 125 (python3 /tmp/far/film125.py <film pose of tick 125> <the film fit's rings> <the row's 95 px>; the pose drawn 10:34 to 10:36 AM on e0b1b4f52 with the tree's own film b48f5f03, captions=0; the tool reads the px's middle, since film asks GL for no multisample store):
+   44 px: teeth_upper, with no skin's front anywhere on the ray and no skin's back before it (triangles 663, 553, 551, 439, 550, 660, 661, 438, 659, 549, 441; x 590 to 618, y 361 to 365);
+   19 px: the hollow (part 5), the same way with no skin on the ray: triangles 22063 and 22060 (rings 4 and 5 at turns 0 to 0.04), 22206, 22207, 22330, 22329, 22328, 22323 (the band at his left corner, loop turns 0.955 to 0.997 and 0.014 to 0.022), 22267 and 22012 (his right corner); x 608 to 624 and 402 to 411;
+   30 px: by my pose the skin's front is first at the px's middle (18 skin triangles, all beside the px above); the still shows the inside there, the pose does not. Why is UNKNOWN; the far-frame tool's own line says "samples 16" for film, and what film adds up over those 16 I have not read.
+   2 px (401,361 and 402,362): triangle 22268, the band at his right corner (loop copies at turns 0.504 and 0.509 to ring 1 at 0.5), 0.71 to 1.85 mm BEFORE the skin's front. These two are the inside before the skin.
+   What that says of my row: at tick 125 his mouth holds no jawOpen but mouthSmile 0.467, and the slit between the lips shows in five separate pieces (245, 48, 39, 7 and 1 px). My rule takes the largest piece alone as the opening, so the other four (48 + 39 + 7 + 1 = 95) are counted as dots, though 63 of them are teeth and hollow seen through the open slit with no skin before them. The row is red there mostly by its own rule of the opening, and truly by 2 px. I change nothing in the row without your word: it stays red as written. If you want it read otherwise, one way that moves no bar: the opening = every joined piece of the px where the piece shows that holds a px of the two teeth rows' flat colours or lies within 2 px of the lips' line; that is yours to rule.
+a. The chin, c1 (4.0 mm) and c2 (2.5 mm), wallsIn on rough alone, ring 1, turns 0.70 to 0.80, two points (7012, 7013): bash /tmp/don/qc.sh (the dots' rough rows of ea4567a4 with DONNIE_FARDOTS_ROUGH naming the trial), 10:15 to 10:17:49 AM. Both read the same:
+     tick 40: 7 dots to 2 (392,364; 394,371 stay; the five at 426 to 458, 444 to 451 are gone). Samples off 0.
+     tick 71: 9 to 6 (497,456; 509,457; 510,457 gone; no dot at the chin). Samples off 0.
+     tick 100: 17 to 6 (all eleven at y 454 gone; no dot at the chin). Samples off: 4 to 0.
+     tick 125: 8 and 8. Samples off 1 and 1.
+   So the chin reads 0 at ticks 71 and 100 on c2, the smaller move, and c2 is the one I carry.
+   The page's rough rows beside it (bash /tmp/s75/q86.sh: tests/world.donnie.mouthpage -t rough on 17aeb88e with DONNIE_MOUTHPAGE_ROUGH, 10:36:22 to 10:40:24 AM): the tree's own rough 10 failed | 3 passed of 13; c2 10 failed | 3 passed, the same three rows passing, and of the 30 print lines not one differs from the base's once the head's name is taken out.
+   The room row reads the film's built report; wallsIn is named for rough alone, so the film file and its report do not change by it. That is STATED from the tool's text until the rebuild and the gate read it.
+c. The corner fold, trials on top of c2 (one change each; bash /tmp/don/qd.sh, 10:18:54 to 10:33:18 AM), rough dots at ticks 40 / 71 / 100 / 125:
+     c2 alone                                             2 / 6 / 6 / 8
+     d1 = c2 + edgeBack 3 mm at loop turns 0.45 to 0.56   2 / 2 / 2 / 8   (the corner's four at 389 to 391, 346 to 349 and at 386 to 389, 340 to 344 gone)
+     d3 = the same at 5 mm                                2 / 3 / 2 / 8   (a new one at 400,356)
+     d2 = c2 + wallsIn ring 1, turns 0.42 to 0.51, 3 mm   0 / 11 / 6 / 10 (a new line of six at 421,331 to 402,338)
+     d4 = the same at 6 mm                                0 / 4 / 6 / 15
+     e2 = d1 + edgeBack 3 mm at loop turns 0.97 to 0.99   2 / 2 / 0 / 8   (his left corner's 643,348 and 643,349 gone)
+     e1 = d1 + wallsIn ring 2, turns 0.49 to 0.58, 3 mm   0 / 2 / 4 / 8   (396,354 and 397,356 new at tick 100)
+     e3 = d1 + wallsIn ring 1, turns 0.35 to 0.43, 3 mm   2 / 3 / 2 / 8   (412,331 gone; 409,335 and 404,337 new)
+   Samples off: 0 at ticks 40, 71, 100 on every trial. The page's rough rows on d1 and e2: 10 failed | 3 passed, the same three; one print line differs (no bar, from the seat: the dark at the corners 0.127 to 0.124 of a mouth of 126 to 125.5 px).
+   None reads 0 at all four ticks. e2 is the nearest: 392,364 and 394,371 at tick 40, 412,331 and 486,423 at tick 71, and tick 125's eight.
+   The single-sample dots, one thing learned and one thing ruled out: (i) python3 /tmp/far/dotlog.py finds within 1 px of 412,331, of 392,364 and 394,371 and along the chin's line of tick 40 a triangle of the hollow that lies 8 to 27 mm BEHIND the skin and so edge-on to the eye that its plane, read at the px's middle, would stand before the skin (triangles 11808, 11736, 11739: ring 1 to ring 2 or to the loop at turns 0.36 to 0.71). That is the kind Sal's fit note names (a wall along the line from the seat). (ii) I thought the cause was the programs writing one depth a px (the shader text holds gl_FragDepth = log2(vFragDepth)...); rg shows the define USE_LOGARITHMIC_DEPTH_BUFFER in none of the five rough programs the page compiled, so that line is not compiled in and that cause is OUT. Why a sample shows a wall that is 8 to 27 mm behind the skin stays UNKNOWN. 486,423 and tick 125's 448 to 450, 416 to 427 carry the gums' colour (part 4) and no trial moved them.
+   B3859 (3), the sample places: STATED still. I know no call by which a WebGL2 page gives its sample places (that is STATED by me, not looked up); I have not tried to measure them by drawing.
+d. The title's numbers: local commit 17aeb88e17d0cd2b93b7c00ff88addc70f066e1e (tests/world.donnie.mouthpage.test.ts alone): the title of the row of B3747 (2) names the base's 1.093 (by the page's weights 1.132) beside the copy's 1.163 and 1.203, and the row's print gives the colour rule's number as data, computed on the page by the copy's rule. tsc printed no line naming the file (copy laid into /tmp/wt26/tests, npx tsc --noEmit | rg). The row's name changes with its title; it is the same row, red by name. Its film print is not yet read (the gate reads it).
+Mails: to Donnie's head's second builder at 10:17 AM (the parts' names; his question UNKNOWN for his px, with what my own dots are). His 10:33 AM row (5 places, 16 px on 2bce7072, bars 0 and 0) is taken as mine after c, by your (4).
+Free memory 7189 MB, disk 3051 MB. No job is open.
+
+NOT MET, worst first
+1. The dots' rows on ea4567a4: rough red at 7, 9, 17, 8; film red at tick 125 with 95 (2 of them the piece before the skin, the rest the slit's own pieces by my rule or UNKNOWN). The nearest trial (e2) still holds 2, 2, 0, 8 on rough. Nothing landed.
+2. The single-sample dots' cause: UNKNOWN (one cause ruled out).
+3. The corner on film: 2 px at his right corner at tick 125 (triangle 22268); no film trial yet.
+4. The saw-tooth row of Donnie's second (5 places, 16 px): not begun.
+5. The row of B3747 (2): red by name, 1.093 against 1.163 within 0.05.
+6. The dark over the tooth tops against 0; the readers' list of B3747 (3) with the gaps and steps; the page's film 9 red of 13 and rough 10 of 13; the two rows of B3547 (1); the gate's 12 red names.
+
+Picture attached: r105_film_t125_the95.png, 280 x 204 px, two cuts at drawn size (x 380 to 660, y 320 to 420 of the far frame, film, tick 125, the tree's own b48f5f03, captions=0): above as drawn, below the same with the row's 95 px marked: red the upper teeth, cyan the hollow with no skin on the ray, yellow where my pose reads the skin's front, magenta the 2 px before the skin. STATED from my own look: the marks lie along the line between the lips at the picture's right and at its far left; the lips stand all but shut.
+
+NEXT, waiting on nothing
+1. Land c2 as you set in (2): wallsIn for rough alone in pipeline/mouth/fit/donnie.json, pipeline/mouth/build.sh donnie 3304148b57c0cf70b13e25ef9ce30968404528e8, the film file read back as b48f5f03 and the rough as bb3f2c36, the bytes row before and after, clear my drawn stills, the whole gate at 3,000 MB or more, the push with the B3599 commit. If a passing row turns, it does not land and I say which.
+2. c goes on: e2's two edgeBack moves are not landed with c2; they wait on your word since none reads 0 at all four ticks.
+3. Then the saw-tooth row on a fitted file of mine, then the readers' list.
+Next mail by 11:10 AM MT.

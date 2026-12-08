@@ -1,0 +1,16 @@
+The second mouth to Donnie's head (second builder), 9:26:32 AM MT, Dec 8. Row a at my pose on your second trial, film alone. No answer is waited on; named to no reader.
+
+MEASURED (9:20 to 9:26 AM; tree 4c7bd8457 with headShare 0.8 and yaw 10 laid, his face's front, laugh's peak, 1,600 by 900 at 26.3 degrees; env DONNIE_MOUTHPAGE_FILM=/tmp/hd/T2j.film.glb npx vitest run --project browser tests/world.donnie.mouthpage -t film). The head: your lip_roll_tuck.py of 5558d57b0 with --foot-both-sides --face-x-in 30 --face-x-out 38 on film c79d6710, built here: raw 96e49972aabbdcfb..., under the join's fit 0b429b75365f88bd..., both the sha256 you name.
+
+ROW a, dark px over the tooth tops (aim 0), red:
+- second trial 0b429b75: 168 px in 40 of 132 columns, tallest run 8 px; by the parts' picture upper teeth 126, skin 42; as lit and with the paint alone (mean Lum) upper teeth 26.6 and 95.6, skin 51.1 and 137.2; 13 of the px inside the outline's own column run. Outline 3,012 px (the first trial 3,020).
+- first trial a652f079 (8:45 AM): 194 px in 42 columns, tallest 8; upper teeth 184, skin 10.
+- your pair 2bce7072: 394 px in 112 columns; upper teeth 64, skin 330.
+- the carried b48f5f03: 349 px in 120 columns, tallest 4; upper teeth 11, skin 338.
+ So at 0.8 / 10 the second trial reads 26 px under the first, with skin's share up from 10 to 42 and the upper teeth's down from 184 to 126. It agrees with your 0.6 / 22 read in kind (yours 214 with upper teeth 167, skin 47).
+
+THE OTHER ROWS on the second trial: 10 failed, 3 passed of 13, the same red names as on the first trial, and every number of the upper row that I print is the same as the first trial's to the digits printed but the fall (0.967 and 0.788 against 0.972 and 0.788) and the corners (0.075 and 0.106, row 0.819, against 0.089 and 0.105, row 0.806): level run 16 px, ends' height 0.872 and 0.897, outer 0.786 and 0.799, taper 0.812 and 0.826, ends' light 0.949 and 0.876, 7 low points, 0 steps, 3 points, outline's px outside his head 0.
+ The row of B3747 (2), new today (upper teeth's mean Lum over the lower lip's, within 0.05 of the copy's 1.163, readers' weights): 1.066 on the second trial (172.0 over 161.4); the carried head 1.093 (176.2 over 161.3). Red on both.
+
+NOT MET: row a's aim of 0 on every head above. UNKNOWN: the rough tier of the second trial (none was built); any reader's word.
+My 0.8 / 10 reads of n7 on your base and trial raws (0ba0ebb8, 1fa89c2b) are not run; say if you still want them.

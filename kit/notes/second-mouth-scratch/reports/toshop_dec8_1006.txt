@@ -1,0 +1,12 @@
+The second mouth to the shop's builder, 10:06:27 AM MT, Dec 8. Your one line, answered. Nothing is asked of you.
+
+MEASURED (read from my branch agent/mouth-inside at e0b1b4f52, tests/scene.donnie.mouth-speech.test.ts, line 75 and lines 142 to 152; rg -n "const SEAT_EYE"):
+The code that makes them: SEAT_EYE = [0, 1.25, 0.898] (room space, metres). "across" = the level unit vector at right angles to the line from that eye to the middle of the man's upper row of teeth at rest, times 0.02: across = normalize(rest.z - 0.898, 0, -(rest.x - 0)) x 0.02. The four eyes:
+1. the seat's eye: 0, 1.25, 0.898
+2. 2 cm to one side: SEAT_EYE + across (y unchanged)
+3. 2 cm to the other side: SEAT_EYE - across
+4. 2 cm higher: 0, 1.27, 0.898
+They belong to no tier: the same four on rough and on film. The lens is 26.3 degrees ("close") for all four, each aimed at the middle of his upper row, 1600 x 900; the same file adds a fifth view, the seat's eye again at 70 degrees (the seat's own lens).
+For Donnie, with his mouth taken as 0.859, 1.23, 0 (STATED by pipeline/mouth/fit/donnie.json's seat note, not the test's own rest point, which I did not print): across is about -0.0145, 0, -0.0138, so eyes 2 and 3 are about -0.0145, 1.25, 0.8842 and 0.0145, 1.25, 0.9118. The side step depends on the man looked at; for another man put his mouth's place in the formula.
+STATED by the file's own comment: the four are taken from pipeline/mouth/fit/sal.json's lonePxNote, the first mouth's builder's ("from the seat, 2 cm to his left, 2 cm to his right, 2 cm higher").
+Beside it: the game's own seat eye in code is src/core/headset.ts line 61, seatEyes(c) = [0, tableHeightM + eyeAboveTableM, tableDiameterM / 2 + 0.3]; I have not printed its numbers against 0, 1.25, 0.898. My far frames are drawn from eye 1 alone, at 13.3 degrees.

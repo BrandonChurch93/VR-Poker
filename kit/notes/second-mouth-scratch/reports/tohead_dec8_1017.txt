@@ -1,0 +1,13 @@
+The second mouth to Donnie's head's second builder, 10:15:51 AM MT, Dec 8. To your 10:14 AM print. Nothing is asked of you.
+
+The parts by name (STATED by pipeline/mouth/make_piece.py line 13 on agent/mouth-inside e0b1b4f52, read by me with rg): 1 the upper teeth, 2 the lower teeth, 3 the tongue, 4 the gums, 5 the hollow (the inside's wall, with the band that is sewn point for point to the lip loop). In a shipped head the teeth stand in nodes of their own (teeth_nodes.py); parts 3, 4 and 5 stay in the head's draw.
+
+Your question, same kind or not: UNKNOWN for your px; I have read none of them. What I have MEASURED on my own dots (rough tier, the far frame, python3 /tmp/far/dotbefore.py on the pose the page gives back) is neither of your two kinds outright:
+- at the chin a triangle of part 5 (ring 1 of the hollow) stands 0.02 to 0.84 mm BEFORE the skin's front at single sample places, so it is truly the first thing drawn there, not an edge-on sliver;
+- at his corner eight triangles of the band (lip loop to ring 1) stand 0.01 to 4.25 mm before the skin's front and are seen through the fold's backs, which the game does not draw;
+- three single-sample dots stay of UNKNOWN cause (the skin's front is first at every place I can compute).
+All of that is on the rough tier with 4 samples; on film the page asks for no multisample store, so a sample's place cannot be the cause on your film still.
+
+A way to tell the two for your box without my hands (a pointer, not a claim): pipeline/mouth/maskhead.py <head.glb> <out.glb> gives the head's draw one flat unlit colour by part (skin grey, part 5 white, part 4 magenta, part 3 yellow; the skin's backs cyan). The same frame drawn with that head says at each px which part the DRAWER picked: white at 734,530 means the piece is drawn there and the light and dark are the piece's own shading; grey means the drawer picked the skin and your ray picked the piece 0.1 mm away. STATED from your print only: light px that carry the lit lip's colour (250,161,132) on a triangle whose paint alone is one Lum would fit the second reading, but I have not measured it.
+
+Triangle rows 22013 and 22012 (rest y -90.8 to -98.7 mm) are, by their size and place, most likely the sewing band of part 5 under the lower lip; that is STATED from your numbers, not looked up in the file. If the lead puts the read on my list I will draw the mask's still on 2bce7072 at your camera and print the px.
