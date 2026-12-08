@@ -7,9 +7,11 @@
 //
 // What a row plays. The night is night.later, seed 1987; the hands are the hands' own scripted source with the
 // right wrist led by this file from stop to stop (as tests/shop.by-hands.test.ts leads it to one place). The man is
-// Donnie and the place the crown of his built head (0.10 m over world.men.Donnie.head, where "Donnie's hair messed
-// up" of tests/shop.by-hands.test.ts rests the hand): his head is read by the stand-in ball of HEAD_TOUCH_M today,
-// and nothing here reads Sal, whose zones are moving to his head as drawn (the lead's B2949).
+// Donnie and the place the crown of his head AS DRAWN (world.men.Donnie.headDrawn, the men's builder's 8ff99f92):
+// CROWN_PAST_TOP_M past the top of it along the head's own up, and "clear" CLEAR_PAST_TOP_M past it. "On him" is
+// the shop's own measure of a head: the real wrist inside the ellipsoid of his head as drawn grown by
+// HEAD_MARGIN_M, read each tick. (Until Dec 8, 2026 the place was 0.10 m over world.men.Donnie.head and "on him" the
+// stand-in ball of HEAD_TOUCH_M 0.13 m round it; both went out with the lead's B3339.)
 //
 // THE NUMBERS OF THE ROWS ARE THE SHOP'S BUILDER'S OWN (STATED): "inside half a second" is played as about 20 ticks
 // off him, "two seconds later" as 120 ticks off him and more, and "a hand at rest is not still" as a drift of
@@ -20,10 +22,35 @@ import { config } from "../src/core/config";
 import type { Inputs, InputSource, Vec3, World } from "../src/core/world";
 import { scriptedHands } from "../src/hands/sources/scripted";
 import { tablePort } from "../src/hands/table-port";
-import { HEAD_TOUCH_M } from "../src/shop/hears";
+import { HEAD_MARGIN_M } from "../src/shop/hears";
 
 /** One stop of the led wrist: `ticks` ticks to come to `to` from the stop before, then `hold` ticks there. `to` null is the hand's own rest. */
 interface Stop { to: Vec3 | null; ticks: number; hold: number }
+
+/** A place turned by a quaternion [x, y, z, w]. */
+const rot = (q: readonly number[], v: Vec3): Vec3 => {
+  const [x, y, z, w] = q as [number, number, number, number];
+  const tx = 2 * (y * v[2] - z * v[1]);
+  const ty = 2 * (z * v[0] - x * v[2]);
+  const tz = 2 * (x * v[1] - y * v[0]);
+  return [v[0] + w * tx + (y * tz - z * ty), v[1] + w * ty + (z * tx - x * tz), v[2] + w * tz + (x * ty - y * tx)];
+};
+/** The rows' own places: metres past the top of Donnie's head as drawn, along the head's own up. */
+const CROWN_PAST_TOP_M = 0.02;
+const CLEAR_PAST_TOP_M = 0.15;
+/** How far out of Donnie's head as drawn, grown by the shop's HEAD_MARGIN_M, a place stands: at or under 1 is on him. */
+const outOfDonnie = (world: World, at: Vec3): number => {
+  const h = world.men.Donnie.headDrawn!;
+  const d = rot([-h.q[0], -h.q[1], -h.q[2], h.q[3]], [at[0] - h.p[0], at[1] - h.p[1], at[2] - h.p[2]]);
+  return Math.hypot(d[0] / (h.halfM[0] + HEAD_MARGIN_M), d[1] / (h.halfM[1] + HEAD_MARGIN_M), d[2] / (h.halfM[2] + HEAD_MARGIN_M));
+};
+/** A place `past` metres past the top of Donnie's head as drawn, `own` off its middle in the head's own axes. */
+const overDonnie = (world: World, past: number, own: Vec3 = [0, 0, 0]): Vec3 => {
+  const h = world.men.Donnie.headDrawn;
+  expect(h, "world.men.Donnie.headDrawn").toBeDefined();
+  const r = rot(h!.q, [own[0], own[1] + h!.halfM[1] + past, own[2]]);
+  return [h!.p[0] + r[0], h!.p[1] + r[1], h!.p[2] + r[2]];
+};
 
 const lerp = (a: Vec3, b: Vec3, u: number): Vec3 => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
 
@@ -63,14 +90,13 @@ const nightLed = () => {
   const play = (stops: Stop[], more = 120) => {
     path = { from: n, stops };
     const total = stops.reduce((a, s) => a + s.ticks + s.hold, 0) + more;
-    const head = world.men.Donnie.head!;
     const said: { event: string; at: number; moment: string | null }[] = [];
     /** Each line the talk started in these ticks (world.talk.started), with its moment. */
     const lines: { lineId: string; momentId: string | null; at: number }[] = [];
     const heardBefore = night.set.shop.heardByHands().length;
     const soundsBefore = night.set.shop.engine().sounds.length;
     const tickBefore = world.tick;
-    /** For each tick played: whether the real wrist stood inside the shop's ball of his head, and the hands' speed of it. */
+    /** For each tick played: whether the real wrist stood inside his head as drawn grown by HEAD_MARGIN_M, and the hands' speed of it. */
     const on: boolean[] = [];
     const speeds: number[] = [];
     for (let i = 0; i < total; i++) {
@@ -78,7 +104,7 @@ const nightLed = () => {
       night.engine.step(1);
       const more = (world.hands as unknown as { more?: { right?: { real?: { p?: Vec3 }; v?: Vec3 } } }).more?.right;
       const real = more?.real?.p ?? world.hands.right.wrist.p;
-      on.push(Math.hypot(real[0] - head[0], real[1] - head[1], real[2] - head[2]) <= HEAD_TOUCH_M);
+      on.push(outOfDonnie(world, real as Vec3) <= 1);
       speeds.push(more?.v ? Math.hypot(more.v[0], more.v[1], more.v[2]) : NaN);
       for (const e of night.set.shop.dispatchedEvents().slice(before)) if (e.event.startsWith("hands.")) said.push({ event: e.event, at: i, moment: e.moment ?? null });
       for (const l of world.talk.started) lines.push({ lineId: l.lineId, momentId: l.momentId, at: i });
@@ -100,7 +126,7 @@ const nightLed = () => {
   return { night, world, play };
 };
 
-/** The runs of ticks on which the real wrist stood outside the ball, between two stretches inside it. */
+/** The runs of ticks on which the real wrist stood off his head, between two stretches on it. */
 const gapsOff = (on: boolean[]): number[] => {
   const gaps: number[] = [];
   const first = on.indexOf(true);
@@ -115,13 +141,10 @@ const gapsOff = (on: boolean[]): number[] => {
 
 describe("a hand on a man: one landing is one act, and a hand at rest is heard while it rests (TOUCH_AGAIN_SECONDS, REST_HAND_MPS)", () => {
   const hz = config.clock.tickHz;
-  /** The crown of Donnie's built head, and a place clear over it (0.30 m over the middle of his head). */
-  const places = (world: World) => {
-    const head = world.men.Donnie.head!;
-    return { crown: [head[0] - 0.02, head[1] + 0.1, head[2]] as Vec3, clear: [head[0] - 0.02, head[1] + 0.3, head[2]] as Vec3 };
-  };
+  /** The crown of Donnie's head as drawn, and a place clear over it, both as the head stands on the tick they are read. */
+  const places = (world: World) => ({ crown: overDonnie(world, CROWN_PAST_TOP_M), clear: overDonnie(world, CLEAR_PAST_TOP_M) });
   const told = (got: { said: { event: string; at: number }[]; heard: string[]; rang: number[]; on: boolean[] }) =>
-    `the real wrist stood in the ball of his head on ${got.on.filter(Boolean).length} ticks, off it between on ${gapsOff(got.on).join(", ") || "no"} ticks; the shop heard of a bare hand: ${got.heard.join(", ") || "nothing"}; it asked for the sound hair.ruffle from Donnie ${got.rang.length} times${got.rang.length ? ` (ticks ${got.rang.join(", ")})` : ""}; the shop said: ${got.said.map((s) => `${s.event} on tick ${s.at}`).join("; ") || "nothing"}`;
+    `the real wrist stood on his head as drawn (grown by HEAD_MARGIN_M ${HEAD_MARGIN_M}) on ${got.on.filter(Boolean).length} ticks, off it between on ${gapsOff(got.on).join(", ") || "no"} ticks; the shop heard of a bare hand: ${got.heard.join(", ") || "nothing"}; it asked for the sound hair.ruffle from Donnie ${got.rang.length} times${got.rang.length ? ` (ticks ${got.rang.join(", ")})` : ""}; the shop said: ${got.said.map((s) => `${s.event} on tick ${s.at}`).join("; ") || "nothing"}`;
 
   it("a hand that rests on Donnie's crown, comes off him and is on him again inside half a second is ONE act: the shop hears one ruffle and raises hands.hair.donnie once", () => {
     const n = nightLed();
@@ -184,7 +207,7 @@ describe("a hand on a man: one landing is one act, and a hand at rest is heard w
     const { crown } = places(n.world);
     const COME = 40;
     const DRIFT = 60;
-    // 0.03 m a second for 60 ticks, along his crown from back to front.
+    // 0.03 m a second for 60 ticks, across his crown along the room's z.
     const along = (0.03 * DRIFT) / hz;
     const from: Vec3 = [crown[0], crown[1], crown[2] - along / 2];
     const to: Vec3 = [crown[0], crown[1], crown[2] + along / 2];

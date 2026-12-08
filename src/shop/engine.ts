@@ -67,6 +67,10 @@ import {
 import {
   applyHandOnManAction,
   applyItemUseAction,
+  stopClippersBuzz,
+  stopClippersCut,
+  stopFlareBurn,
+  stopSprayStream,
   type ActionEffect,
   type HandOnManAction,
   type ItemUseAction,
@@ -465,6 +469,15 @@ export class ShopEngine {
     this.tick = baseTick + 1;
     this.lastValidTick = this.tick;
     this.stepTheTakeOff(gate);
+    // Running clippers the shop holds no more (taken off, given away, confiscated, the night's things cleared) are
+    // cleared: their voice ends (the lead's B3517 (5)).
+    if ((this.recovery.room.clippersRunning || this.recovery.room.clippersCutting) && !this.buying.looseItems.some((l) => l.itemId === "clippers" && l.confiscatedByVince !== true)) {
+      stopClippersCut(this.recovery, this.tick, this.sounds);
+      stopClippersBuzz(this.recovery, this.tick, this.sounds);
+    }
+    // The cut's voice needs running clippers (the lead's B3537 (1): a looped voice never outlives its source): a
+    // cut asked of clippers that do not run (a use given with no switch-on before it) is stopped here, one step on.
+    if (this.recovery.room.clippersCutting && !this.recovery.room.clippersRunning) stopClippersCut(this.recovery, this.tick, this.sounds);
     const serve = stepServeQueue(this.buying, this.tick, this.takeOff.field ? { ...gate, takeOffRuns: true, takeOffFor: this.takeOff.forOrder } : gate, this.config, this.wallet, this.capOf);
     for (const s of serve.sounds) this.sounds.push(s);
     for (const sp of serve.spends) this.pendingSpends.push(sp);
@@ -496,6 +509,12 @@ export class ShopEngine {
       this.menu.detailFocus = null;
     }
     const returned = stepRecovery(this.recovery, this.tick);
+    // A looped voice does not outlive its source (the lead's B3537 (1), (3)): the flare's burn ends when the flare
+    // is out: burnt down (stepRecovery, just above), put out by the extinguisher, or gone from the room (readWorld).
+    if (this.recovery.room.flareBurnSounding && this.recovery.room.flareLitUntilTick === null) stopFlareBurn(this.recovery, this.tick, this.sounds);
+    // The spray's stream ends on the first tick it was not asked for (the nozzle is held down no more).
+    const sprayAsked = this.recovery.room.sprayStreamAskedTick;
+    if (sprayAsked !== null && sprayAsked < baseTick) stopSprayStream(this.recovery, this.tick, this.sounds);
     return { serve, returned };
   }
 
@@ -657,6 +676,34 @@ export class ShopEngine {
     return cooled;
   }
 
+  /**
+   * NO LOOP OUTLIVES ITS NIGHT (the lead's B3553 (1), Dec 8, 2026: "At the night's last tick every loop of yours still
+   * running gets a stop row whose cause reads night ended"). Every looped voice of the shop that still sounds is
+   * stopped under its key, and each of those hooks says its cause. Asked by the shop's system (src/shop/system.ts)
+   * on every tick the night is over, and on the last tick of a gag's own length. The boombox stops as a tape that
+   * has run out (the tape and its hiss together, the radio back); the extinguisher is let go of; the clippers'
+   * buzz and cut, the flare's burn and the spray's stream end. Nothing else of the night is changed.
+   */
+  onNightEnd(): void {
+    const from = this.sounds.length;
+    const room = this.recovery.room;
+    if (room.boomboxPlaying) {
+      this.sounds.push({ id: this.config.music.tape.id, tick: this.tick, source: "boombox", kind: "music", action: "stop", key: "boombox.tape" });
+      this.sounds.push({ id: "tape.hiss", tick: this.tick, source: "boombox", action: "stop", key: "boombox.hiss" });
+      room.boomboxPlaying = false;
+      room.radioDucked = false;
+    }
+    if (room.extinguisherBlasting) {
+      this.sounds.push({ id: "ext.blast", tick: this.tick, source: "extinguisher", action: "stop", key: "ext.blast" });
+      room.extinguisherBlasting = false;
+    }
+    stopClippersCut(this.recovery, this.tick, this.sounds);
+    stopClippersBuzz(this.recovery, this.tick, this.sounds);
+    stopFlareBurn(this.recovery, this.tick, this.sounds);
+    stopSprayStream(this.recovery, this.tick, this.sounds);
+    for (let i = from; i < this.sounds.length; i++) this.sounds[i] = { ...this.sounds[i]!, cause: "night ended" };
+  }
+
   /** Resets night-scoped state (Sal bald again, cut hair whole, tempers 0, bought history cleared). */
   onNewNight(): void {
     if (this.recovery.room.boomboxPlaying) {
@@ -685,6 +732,10 @@ export class ShopEngine {
         key: "ext.blast",
       });
     }
+    stopClippersCut(this.recovery, this.tick, this.sounds);
+    stopClippersBuzz(this.recovery, this.tick, this.sounds);
+    stopFlareBurn(this.recovery, this.tick, this.sounds);
+    stopSprayStream(this.recovery, this.tick, this.sounds);
     this.menu.open = false;
     this.menu.pickedUpTonight = false;
     this.menu.category = this.config.shop.categories[0] as ShopCategory;
@@ -1000,6 +1051,7 @@ export class ShopEngine {
         ...(s.kind ? { kind: s.kind } : {}),
         ...(s.action ? { action: s.action } : {}),
         ...(s.key ? { key: s.key } : {}),
+        ...(s.loop ? { loop: true } : {}),
       });
     }
     return this.sounds.length;

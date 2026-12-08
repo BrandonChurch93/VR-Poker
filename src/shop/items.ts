@@ -87,6 +87,10 @@ export type ItemUseAction =
   | { readonly item: "extinguisher"; readonly kind: "release" }
   | { readonly item: "clippers"; readonly kind: "switch_on" }
   | { readonly item: "clippers"; readonly kind: "switch_off" }
+  /** The hand let go of running clippers (dropped, put down, thrown): they stop, with no click of the switch. */
+  | { readonly item: "clippers"; readonly kind: "let_go" }
+  /** Running clippers that cut have left his hair (heard by the hands: src/shop/hears.ts): the cut's voice ends. */
+  | { readonly item: "clippers"; readonly kind: "left_hair" }
   | { readonly item: "clippers"; readonly kind: "cut"; readonly man: ManName; readonly zone: ClippersZone }
   | { readonly item: "tonic"; readonly kind: "open" }
   | { readonly item: "tonic"; readonly kind: "shake_on_man"; readonly man: ManName };
@@ -403,7 +407,8 @@ export const applyItemUseAction = (
         recovery.room.boomboxPlaying = true;
         recovery.room.radioDucked = true;
         sounds.push({ id: "tape.buttons", tick, source: "boombox" });
-        sounds.push({ id: "tape.hiss", tick, source: "boombox", key: "boombox.hiss" });
+        // A loop (sound/sounds.json), so it carries loop: without it the hiss played its file once and ended under a tape that ran on (B3517 (5)).
+        sounds.push({ id: "tape.hiss", tick, source: "boombox", key: "boombox.hiss", loop: true });
         sounds.push({
           id: c.music.tape.id,
           tick,
@@ -465,7 +470,15 @@ export const applyItemUseAction = (
 
     case "hairspray":
       if (action.kind === "spray") {
-        sounds.push({ id: action.stream ? "spray.stream" : "spray.burst", tick, source: "hairspray" });
+        // spray.stream is a loop of the list (sound/sounds.json: "while the nozzle is held down"): one voice under
+        // one key (the lead's B3537 (3)). The use has no word for the nozzle let go, so "held down" is the stream
+        // asked for again on every tick: the first asking writes the play row, and the engine's step writes the stop
+        // row on the first tick with no asking (stopSprayStream). A burst is one sound, as before.
+        if (!action.stream) sounds.push({ id: "spray.burst", tick, source: "hairspray" });
+        else {
+          if (recovery.room.sprayStreamAskedTick === null) sounds.push({ id: "spray.stream", tick, source: "hairspray", key: SPRAY_STREAM_KEY, loop: true });
+          recovery.room.sprayStreamAskedTick = tick;
+        }
         const validSprayMen = Array.isArray(action.men) ? action.men.filter(isManName) : [];
         const events = validSprayMen.map((man) => {
           applyWet(recovery, man, tick, c);
@@ -499,7 +512,12 @@ export const applyItemUseAction = (
     case "flare":
       recovery.room.flareLitUntilTick = tick + secondsToTicks(c.shop.flareBurnSeconds, c);
       sounds.push({ id: "flare.strike", tick, source: "flare" });
-      sounds.push({ id: "flare.burn", tick, source: "flare" });
+      // A loop of the list (sound/sounds.json: "while the flare burns"): one voice under one key, asked for once
+      // while it burns (the lead's B3537 (3)); the engine stops it when the flare is out (stopFlareBurn).
+      if (!recovery.room.flareBurnSounding) {
+        recovery.room.flareBurnSounding = true;
+        sounds.push({ id: "flare.burn", tick, source: "flare", key: FLARE_BURN_KEY, loop: true });
+      }
       notes.push("nothing_catches_fire");
       return { events: [{ event: "use.flare.strike" }], sounds, notes };
 
@@ -543,7 +561,8 @@ export const applyItemUseAction = (
       }
       recovery.room.extinguisherBlasting = true;
       sounds.push({ id: "ext.start", tick, source: "extinguisher" });
-      sounds.push({ id: "ext.blast", tick, source: "extinguisher", key: "ext.blast", action: "play" });
+      // A loop (sound/sounds.json), so it carries loop: a squeeze held longer than its file went on in silence (B3517 (5)).
+      sounds.push({ id: "ext.blast", tick, source: "extinguisher", key: "ext.blast", action: "play", loop: true });
       // Puts out flare, lighter, cigar, and any soot fire (kit/13-SHOP.md §5).
       recovery.room.flareLitUntilTick = null;
       recovery.room.lighterLit = false;
@@ -566,11 +585,26 @@ export const applyItemUseAction = (
     case "clippers":
       if (action.kind === "switch_on") {
         sounds.push({ id: "clip.on", tick, source: "clippers" });
-        sounds.push({ id: "clip.buzz", tick, source: "clippers" });
+        // ONE VOICE FOR THE CLIPPERS (the lead's B3517 (5), by the sound's owner's rule, Dec 8, 2026): clip.buzz is a
+        // loop (sound/sounds.json: "while the clippers run"), asked for here alone, under one key, and no cut asks
+        // for it again. Before, every cut that found no hair left asked for it anew with no key and no loop: five
+        // voices in 20 ticks, each played once and ended.
+        // Nothing asks for it again while it runs: a second switch-on of clippers that run writes no second row.
+        if (!recovery.room.clippersRunning) {
+          recovery.room.clippersRunning = true;
+          sounds.push({ id: "clip.buzz", tick, source: "clippers", key: CLIPPERS_BUZZ_KEY, loop: true });
+        }
         return { events: [], sounds, notes };
       }
-      if (action.kind === "switch_off") {
-        sounds.push({ id: "clip.off", tick, source: "clippers" });
+      if (action.kind === "switch_off" || action.kind === "let_go") {
+        // Switched off: the click, and the voice ends. Let go of: the voice ends, no click (nobody threw the switch).
+        if (action.kind === "switch_off") sounds.push({ id: "clip.off", tick, source: "clippers" });
+        stopClippersCut(recovery, tick, sounds);
+        stopClippersBuzz(recovery, tick, sounds);
+        return { events: [], sounds, notes };
+      }
+      if (action.kind === "left_hair") {
+        stopClippersCut(recovery, tick, sounds);
         return { events: [], sounds, notes };
       }
       return resolveClippersCut(recovery, action.man, action.zone, tick, heldItem);
@@ -587,6 +621,60 @@ export const applyItemUseAction = (
   }
 };
 
+/** The key of the hairspray's one streaming voice. */
+export const SPRAY_STREAM_KEY = "spray.stream";
+/** The spray's stream ends: a stop row under its key, once, if it sounds. Asked by the engine on the first tick the stream is not asked for, and when the night begins anew. */
+export const stopSprayStream = (recovery: RecoveryState, tick: number, sounds: ShopSoundHook[]): void => {
+  if (recovery.room.sprayStreamAskedTick === null) return;
+  recovery.room.sprayStreamAskedTick = null;
+  sounds.push({ id: "spray.stream", tick, source: "hairspray", action: "stop", key: SPRAY_STREAM_KEY });
+};
+
+/** The key of the flare's one burning voice. */
+export const FLARE_BURN_KEY = "flare.burn";
+/** The flare's voice ends: a stop row under its key, once, if it sounds. Asked by the engine when the flare is out (burnt down, put out, gone from the room) or the night begins anew. */
+export const stopFlareBurn = (recovery: RecoveryState, tick: number, sounds: ShopSoundHook[]): void => {
+  if (!recovery.room.flareBurnSounding) return;
+  recovery.room.flareBurnSounding = false;
+  sounds.push({ id: "flare.burn", tick, source: "flare", action: "stop", key: FLARE_BURN_KEY });
+};
+
+/** The key of the clippers' one running voice: one for the clippers, not one a man (the lead's B3517 (5)). */
+export const CLIPPERS_BUZZ_KEY = "clip.buzz";
+
+/**
+ * The clippers' voice ends: a stop row under its key, once, if it runs (the lead's B3517 (5): "a stop row under that
+ * key when they are switched off, dropped or cleared"). Asked by the switch-off and the let-go here, and by the
+ * engine when the night begins anew or the shop holds no loose clippers any more (src/shop/engine.ts).
+ */
+export const stopClippersBuzz = (recovery: RecoveryState, tick: number, sounds: ShopSoundHook[]): void => {
+  if (!recovery.room.clippersRunning) return;
+  recovery.room.clippersRunning = false;
+  sounds.push({ id: "clip.buzz", tick, source: "clippers", action: "stop", key: CLIPPERS_BUZZ_KEY });
+};
+
+/** The key of the clippers' one cutting voice: one for the clippers, as the buzz's. */
+export const CLIPPERS_CUT_KEY = "clip.cut";
+
+/**
+ * THE CUT'S VOICE (the lead's B3537 (3)): clip.cut is a loop of the list (sound/sounds.json: "while the clippers are
+ * in hair"), so it is one voice under one key, asked for at a cut that finds hair, and not again while it sounds (a
+ * second part cut on the same pass, Donnie's mullet after his mustache, is the same voice). It ends
+ * (stopClippersCut) when the clippers leave his hair (the use `left_hair`), are switched off, let go of or cleared,
+ * when the night begins anew, and on the engine's next step if the clippers do not run at all.
+ */
+const startClippersCut = (recovery: RecoveryState, tick: number, source: string, sounds: ShopSoundHook[]): void => {
+  if (recovery.room.clippersCutting) return;
+  recovery.room.clippersCutting = true;
+  sounds.push({ id: "clip.cut", tick, source, key: CLIPPERS_CUT_KEY, loop: true });
+};
+/** The cut's voice ends: a stop row under its key, once, if it sounds. */
+export const stopClippersCut = (recovery: RecoveryState, tick: number, sounds: ShopSoundHook[]): void => {
+  if (!recovery.room.clippersCutting) return;
+  recovery.room.clippersCutting = false;
+  sounds.push({ id: "clip.cut", tick, source: "clippers", action: "stop", key: CLIPPERS_CUT_KEY });
+};
+
 const resolveClippersCut = (
   recovery: RecoveryState,
   man: ManName,
@@ -600,25 +688,23 @@ const resolveClippersCut = (
   if (man === "Donnie") {
     if (zone === "mustache" && recovery.hair.donnieMustacheWhole) {
       recovery.hair.donnieMustacheWhole = false;
-      sounds.push({ id: "clip.cut", tick, source: "Donnie" });
+      startClippersCut(recovery, tick, "Donnie", sounds);
       return { events: [{ event: "use.clippers.mustache.donnie", heldItem }], sounds, notes };
     }
     if ((zone === "mullet" || zone === "hair") && !recovery.hair.donnieMulletCut) {
       recovery.hair.donnieMulletCut = true;
-      sounds.push({ id: "clip.cut", tick, source: "Donnie" });
+      startClippersCut(recovery, tick, "Donnie", sounds);
       return { events: [{ event: "use.clippers.mullet.donnie", heldItem }], sounds, notes };
     }
-    sounds.push({ id: "clip.buzz", tick, source: "Donnie" });
     return { events: [{ event: "use.clippers.skin.donnie", heldItem }], sounds, notes };
   }
 
   if (man === "Vince") {
     if (zone === "hair" && !recovery.hair.vinceHairCut) {
       recovery.hair.vinceHairCut = true;
-      sounds.push({ id: "clip.cut", tick, source: "Vince" });
+      startClippersCut(recovery, tick, "Vince", sounds);
       return { events: [{ event: "use.clippers.hair.vince", heldItem }], sounds, notes };
     }
-    sounds.push({ id: "clip.buzz", tick, source: "Vince" });
     return { events: [{ event: "use.clippers.skin.vince", heldItem }], sounds, notes };
   }
 
@@ -626,23 +712,20 @@ const resolveClippersCut = (
   if (recovery.hair.salBald) {
     if (zone === "sides" && !recovery.hair.salSidesCut) {
       recovery.hair.salSidesCut = true;
-      sounds.push({ id: "clip.cut", tick, source: "Sal" });
+      startClippersCut(recovery, tick, "Sal", sounds);
       return { events: [{ event: "use.clippers.sides.sal", heldItem }], sounds, notes };
     }
     if (zone === "bald") {
-      sounds.push({ id: "clip.buzz", tick, source: "Sal" });
       return { events: [{ event: "use.clippers.bald.sal", heldItem }], sounds, notes };
     }
-    sounds.push({ id: "clip.buzz", tick, source: "Sal" });
     return { events: [{ event: "use.clippers.skin.sal", heldItem }], sounds, notes };
   } else {
     // Sal has tonic hair: sides/bald events are no longer raised; use newhair while hair remains, else skin.
     if ((zone === "newhair" || zone === "hair" || zone === "sides" || zone === "bald") && !recovery.hair.salNewHairCut) {
       recovery.hair.salNewHairCut = true;
-      sounds.push({ id: "clip.cut", tick, source: "Sal" });
+      startClippersCut(recovery, tick, "Sal", sounds);
       return { events: [{ event: "use.clippers.newhair.sal", heldItem }], sounds, notes };
     }
-    sounds.push({ id: "clip.buzz", tick, source: "Sal" });
     return { events: [{ event: "use.clippers.skin.sal", heldItem }], sounds, notes };
   }
 };
