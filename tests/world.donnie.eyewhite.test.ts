@@ -8,29 +8,52 @@ import { frozenSite, serveDirs } from "../tools/lib/frozen.mjs";
 import { launch } from "../tools/lib/browser.mjs";
 
 type Box = readonly [number, number, number, number];
+type Anchor = "L" | "R";
+type BoxOffset = readonly [Anchor, number, number, number, number];
 
-// 640x360 (16:9) seat camera aimed at Donnie [0.827, 1.26, 0], tick 1260, idle, look held on player:
-const BOXES_BY_DEG: Record<string, { L_white: Box; L_lid: Box; R_white: Box; R_lid: Box }> = {
+// B3623 / B3638: boxes laid from Donnie's projected eyeball centres (viewL, viewR)
+// at the exact offsets and sizes the fixed boxes had on 5a33567c2 (640x360, tick 1260).
+const OFFSETS_BY_DEG: Record<string, Record<string, BoxOffset>> = {
   "13.3": {
-    L_white: [248, 136, 257, 143],
-    L_lid: [250, 149, 277, 155],
-    R_white: [362, 135, 371, 142],
-    R_lid: [362, 149, 397, 155],
+    L_white: ["L", -25.45, -2.85, 9, 7],
+    L_lid: ["L", -23.45, 10.15, 27, 6],
+    R_white: ["R", -20.14, -0.74, 9, 7],
+    R_lid: ["R", -20.14, 13.26, 35, 6],
   },
   "26.3": {
-    L_white: [284, 158, 289, 162],
-    L_lid: [285, 164, 299, 168],
-    R_white: [341, 157, 346, 161],
-    R_lid: [341, 164, 359, 168],
+    L_white: ["L", -12.77, -1.47, 5, 4],
+    L_lid: ["L", -11.77, 4.53, 14, 4],
+    R_white: ["R", -10.01, -0.91, 5, 4],
+    R_lid: ["R", -10.01, 6.09, 18, 4],
   },
 };
 
 // B2262 (4) close-view (13.3 deg, 640x360) upper-lid band vs mid-sclera boxes on both eyes:
-const SHADE_BOXES_13_3: Record<"L_upper" | "L_mid" | "R_upper" | "R_mid", Box> = {
-  L_upper: [249, 137, 256, 139],
-  L_mid: [249, 140, 256, 143],
-  R_upper: [363, 135, 371, 137],
-  R_mid: [363, 139, 371, 142],
+const SHADE_OFFSETS_13_3: Record<"L_upper" | "L_mid" | "R_upper" | "R_mid", BoxOffset> = {
+  L_upper: ["L", -24.45, -1.85, 7, 2],
+  L_mid: ["L", -24.45, 1.15, 7, 3],
+  R_upper: ["R", -19.14, -0.74, 8, 2],
+  R_mid: ["R", -19.14, 3.26, 8, 3],
+};
+
+const HOOK_SCENE_CAMERA = () => {
+  /* eslint-disable @typescript-eslint/no-explicit-any */
+  const t = new EventTarget();
+  (window as any).__THREE_DEVTOOLS__ = t;
+  (window as any).__lastScene = null;
+  (window as any).__lastCamera = null;
+  t.addEventListener("observe", (e: Event) => {
+    const o = (e as CustomEvent).detail;
+    if (!o || !o.isWebGLRenderer) return;
+    const draw = o.render;
+    o.render = function (s: any, c: any) {
+      if (s && s.isScene && s.getObjectByName("donnie_head_mount")) {
+        (window as any).__lastScene = s;
+        (window as any).__lastCamera = c;
+      }
+      return draw.call(this, s, c);
+    };
+  });
 };
 
 const PEAK_SOUND = { seconds: 4.0, bursts: [[0.1, 3.5]], level30: Array(120).fill(-10) };
@@ -51,6 +74,7 @@ describe("B2252 (1) Donnie eye whites lum >= lower lid skin (13.3 & 26.3 deg, bo
         const served = await serveDirs([site.dir, site.publicDir]);
         const { browser, page } = await launch({ width: 640, height: 360 });
         try {
+          await page.addInitScript(HOOK_SCENE_CAMERA);
           await page.route("**/audio/*/voice/*.json", async (route: { fulfill: (r: Record<string, unknown>) => Promise<void> }) => {
             await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(PEAK_SOUND) });
           });
@@ -61,10 +85,12 @@ describe("B2252 (1) Donnie eye whites lum >= lower lid skin (13.3 & 26.3 deg, bo
           await page.waitForFunction(() => "vrPoker" in window, null, { timeout: 60_000 });
 
           for (const deg of [13.3, 26.3] as const) {
-            const boxes: Record<string, Box> =
-              deg === 13.3 ? { ...BOXES_BY_DEG[String(deg)]!, ...SHADE_BOXES_13_3 } : { ...BOXES_BY_DEG[String(deg)]! };
+            const offsets: Record<string, BoxOffset> =
+              deg === 13.3
+                ? { ...OFFSETS_BY_DEG[String(deg)]!, ...SHADE_OFFSETS_13_3 }
+                : { ...OFFSETS_BY_DEG[String(deg)]! };
             const stats = await page.evaluate(
-              async ({ fovDeg, b }: { fovDeg: number; b: Record<string, Box> }) => {
+              async ({ fovDeg, off }: { fovDeg: number; off: Record<string, BoxOffset> }) => {
                 /* eslint-disable @typescript-eslint/no-explicit-any */
                 const api = (window as any).vrPoker;
                 await api.ready;
@@ -101,6 +127,38 @@ describe("B2252 (1) Donnie eye whites lum >= lower lid skin (13.3 & 26.3 deg, bo
                 c.height = img.height;
                 const ctx = c.getContext("2d")!;
                 ctx.drawImage(img, 0, 0);
+                const s = (window as any).__lastScene;
+                const cam = (window as any).__lastCamera;
+                const mount = s?.getObjectByName("donnie_head_mount");
+                if (!mount || !cam) throw new Error("donnie_head_mount or camera missing");
+                const proj = (obj: any): [number, number] => {
+                  obj.updateWorldMatrix(true, false);
+                  const e = obj.matrixWorld.elements;
+                  const wx = e[12];
+                  const wy = e[13];
+                  const wz = e[14];
+                  const mv = cam.matrixWorldInverse.elements;
+                  const vx = mv[0] * wx + mv[4] * wy + mv[8] * wz + mv[12];
+                  const vy = mv[1] * wx + mv[5] * wy + mv[9] * wz + mv[13];
+                  const vz = mv[2] * wx + mv[6] * wy + mv[10] * wz + mv[14];
+                  const p = cam.projectionMatrix.elements;
+                  const cx = p[0] * vx + p[4] * vy + p[8] * vz + p[12];
+                  const cy = p[1] * vx + p[5] * vy + p[9] * vz + p[13];
+                  const cw = p[3] * vx + p[7] * vy + p[11] * vz + p[15];
+                  return [((cx / cw) * 0.5 + 0.5) * img.width, (0.5 - (cy / cw) * 0.5) * img.height];
+                };
+                const pts = [proj(mount.getObjectByName("eyeball_L")), proj(mount.getObjectByName("eyeball_R"))].sort(
+                  (a, b) => a[0] - b[0],
+                );
+                const cL = pts[0]!;
+                const cR = pts[1]!;
+                const b: Record<string, Box> = {};
+                for (const [k, [side, dx, dy, bw, bh]] of Object.entries(off)) {
+                  const a = side === "L" ? cL : cR;
+                  const x0 = Math.round(a[0] + dx);
+                  const y0 = Math.round(a[1] + dy);
+                  b[k] = [x0, y0, x0 + bw, y0 + bh];
+                }
                 const out: Record<string, BoxStat> = {};
                 for (const [k, [x0, y0, x1, y1]] of Object.entries(b)) {
                   const d = ctx.getImageData(x0, y0, x1 - x0, y1 - y0).data;
@@ -135,13 +193,13 @@ describe("B2252 (1) Donnie eye whites lum >= lower lid skin (13.3 & 26.3 deg, bo
                 const profiles =
                   fovDeg === 13.3
                     ? {
-                        L: rowProfile(249, 256, 136, 142),
-                        R: rowProfile(363, 371, 134, 141),
+                        L: rowProfile(b.L_upper![0], b.L_upper![2], b.L_upper![1] - 1, b.L_mid![3] - 1),
+                        R: rowProfile(b.R_upper![0], b.R_upper![2], b.R_upper![1] - 1, b.R_mid![3] - 1),
                       }
                     : null;
                 return { out, profiles };
               },
-              { fovDeg: deg, b: boxes },
+              { fovDeg: deg, off: offsets },
             );
             const boxStats = stats.out;
 
