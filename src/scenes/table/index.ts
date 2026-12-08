@@ -19,7 +19,7 @@ import { DEAL_GAP_SECONDS, beginShowTurn, cardId, cardsAt, cardsOf, dealCard, de
 import { CHARACTERS, marksOf } from "../sal/puppet/api";
 import { poseOf } from "../sal/puppet/pose";
 import { breakRoll, bringStacks, potOf, potTo, pushToPot, stacksWorth, takeWhereItLies, toPot } from "./money";
-import { FAN_ID, bringBackStrays, carry, fanRowOutline, freePlaceNear, heldPoseOf, gripPointOf, gripPoseOf, hold, homeOf, pastTheLine, pushWith, readKnock, readStruck, release, releaseTo, knockAt, throwOf } from "./queries";
+import { FAN_ID, bringBackStrays, carry, fanRowOutline, freePlaceNear, heldPoseOf, gripPointOf, gripPoseOf, hold, homeOf, pastTheLine, pushWith, readKnock, readStruck, release, releaseTo, knockAt, putAtSeat, throwOf } from "./queries";
 import { sendRefusedHome, stepGoWays, stepLetGoRest } from "./letgo";
 // The one place of "no second knock from the same hand inside this time" is the hands unit's own number.
 import { handsTuning } from "../../hands/tuning";
@@ -384,7 +384,8 @@ export const system: System = {
           const sent = sentPlaceOf(more, was.holds, safeTick);
           // (The men's drawn heads go with it: the way it is sent on does not pass through a head.)
           const heads = headsOf(world.men);
-          if (!sent || !releaseTo(things, was.holds, sent, heads)) release(things, was.holds, v, w, heads);
+          // (The bowl of peanuts let go over its seat by a hand that stood until this tick is put, not thrown: queries.ts, putAtSeat.)
+          if (!sent || !releaseTo(things, was.holds, sent, heads)) release(things, was.holds, putAtSeat(things, was.holds, v, thrown.record), w, heads);
         }
         if (hand.holds !== null) hold(things, hand.holds, side, grip);
       }
