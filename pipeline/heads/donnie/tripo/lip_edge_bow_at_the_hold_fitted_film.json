@@ -1,10 +1,10 @@
 {
  "tool": "pipeline/heads/donnie/tripo/second_builder/lip_edge_bow.py",
- "toolSha256": "3d53a9cf54d3b946d5e24c6901e21596ad8c4cdec8797774ff3839b0e1581da2",
- "says": "B4096 (1): the upper lip's lower edge at the mouth's middle against the line between the mouth's corners, at the laugh's hold between its bursts, 26.3 handed to setCamera, from the seat, on the film head as the join's fit lays the mouth's piece into it (fitted 2da45963 of the film head ecafd11e), llvmpipe and SwiftShader, 1600x900; the copy of F3 by the px rule beside. Nothing is judged.",
+ "toolSha256": "6ac90fa6d03bee06a181bd090a18571c58a1def9b01f5452591d22767a50cc90",
+ "says": "B4096 (1): the upper lip's lower edge at the mouth's middle against the line between the mouth's corners, at the laugh's hold between its bursts, 26.3 handed to setCamera, from the seat, on the film head as the join's fit lays the mouth's piece into it (fitted 2da45963 of the film head ecafd11e), llvmpipe and SwiftShader, 1600x900; the copy of F3 by the px rule beside. Read again with the reader that asks for the head's front. Nothing is judged.",
  "rules": "the second builder's, on the head's own points put where the still's record says they stood, as this tool's text writes them; the readers' own rule is not in hand",
  "checkout": {
-  "commit": "6caf2d816b859dfad19788f9440fd29ef5159d1c",
+  "commit": "46e2ec663ac237913a9c55a19c2ecebd017e16a3",
   "filesThatDifferFromTheCommit": 0
  },
  "upMm": 25.0,
@@ -105,7 +105,7 @@
     "W": 151.6,
     "midpointPxX": 797.3,
     "cornerLinePxYAtTheMidpoint": 526.1,
-    "upperLipPointsRead": 6,
+    "upperLipPointsRead": 3,
     "edgesPoint": 4349,
     "edgesPointAtRestMm": [
      3.0,
@@ -215,7 +215,7 @@
     "W": 151.6,
     "midpointPxX": 797.3,
     "cornerLinePxYAtTheMidpoint": 526.1,
-    "upperLipPointsRead": 6,
+    "upperLipPointsRead": 3,
     "edgesPoint": 4349,
     "edgesPointAtRestMm": [
      3.0,
