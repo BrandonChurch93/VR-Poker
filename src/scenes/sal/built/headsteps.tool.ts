@@ -21,6 +21,7 @@ import { emptyWorld } from "../../../core/world";
 import { faceAt } from "../../../faces/face";
 import type { HeadNumbers } from "../../../faces/types";
 import type { BuiltSal } from "./man";
+import { cigarRootOf, cigarTipNow } from "./measure";
 import type { Now } from "./played";
 import { headSkirtBelowY, placesOf } from "./places.tool";
 import { builtPaths, joinFromDisk, repoPath, type FileSet } from "./testing";
@@ -43,6 +44,12 @@ export interface HeadSteps {
   halfM: P3;
   eyesOwn: P3;
   eyeHalfM: number;
+  /**
+   * In the same axes: the near end of his cigar (the end in his mouth; ./measure.ts `cigarRootOf`), with the
+   * cigar in his mouth at the pose and the face places.json is read at. The lips' ride moves it from there as
+   * his face moves (the head file's `rideM`); this is its place with that face alone (B3051).
+   */
+  cigarRootOwn: P3;
   /** The head file's numbers the face player reads. */
   numbers: HeadNumbers;
   /** How far the head's middle, laid from the bone `head`, stood from the middle carried by the mount, at the most over every step (metres). */
@@ -157,6 +164,12 @@ export const headStepsOf = (
   const eL = placeOf(man.head.eyes.left!);
   const eR = placeOf(man.head.eyes.right!);
   const eyesOwn = inHead(eL.clone().add(eR).multiplyScalar(0.5));
+  const cigarRoot = cigarRootOf(man.head);
+  if (!cigarRoot)
+    throw new Error("sal:headsteps: the head's file holds no cigar");
+  const cigarRootOwn = inHead(
+    new THREE.Vector3(...cigarTipNow(man.head, cigarRoot)),
+  );
   const world = emptyWorld(config, 1);
   const still = structuredClone(faceAt({ man: "Sal", world, tick: 0, config }));
   still.head = { yaw: 0, pitch: 0, roll: 0 };
@@ -220,6 +233,7 @@ export const headStepsOf = (
     halfM: box.halfM,
     eyesOwn: [r4(eyesOwn.x), r4(eyesOwn.y), r4(eyesOwn.z)],
     eyeHalfM: r4(eL.distanceTo(eR) / 2),
+    cigarRootOwn: [r4(cigarRootOwn.x), r4(cigarRootOwn.y), r4(cigarRootOwn.z)],
     numbers: man.head.numbers,
     mountRidesHeadM: r4(rides),
     poses: { kinds: kinds.length, first, same },

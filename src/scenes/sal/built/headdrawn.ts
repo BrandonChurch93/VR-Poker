@@ -323,6 +323,15 @@ export interface HeadDrawn {
   halfM: Vec3;
   /** The least of the three, for a reader that wants a ball. */
   radiusM: number;
+  /**
+   * His mouth as it is drawn (B3051): where the near end of his cigar sits in his lips, in the room, metres. A
+   * fixed point of the head (`mouthDrawnOf`), so the lips' ride is not in it: while his lips move (a line) the
+   * drawn cigar's end leaves it (tests/scene.sal.mouth-drawn.test.ts prints how far). It stays at his mouth
+   * while the cigar is in his hand.
+   */
+  mouth: Vec3;
+  /** The face player's turn the sum was made with (left out where a row gave a whole face). */
+  turn?: HeadTurn;
 }
 export interface HeadDrawnOptions {
   /** The face in steps (true, and left out: the capture's) or smooth. */
@@ -332,26 +341,61 @@ export interface HeadDrawnOptions {
   face?: Pick<Face, "head" | "shoulders" | "breath">;
   /** For a row: the look's share is taken as 1 (a given face has it laid already). */
   lookLaid?: boolean;
+  /** For a row: the face player asked with the body's words of the stand-in's pose (see `turnOf`). */
+  bodyWords?: boolean;
+  /** The face player's own turn, given: the face player is not asked (the drawer's three are still laid). */
+  turn?: HeadTurn;
 }
 const MIDDLE = headSteps.middleOwn as Vec3;
 const HALF = headSteps.halfM as Vec3;
 const EYES = headSteps.eyesOwn as Vec3;
 const HEAD_REST_BACK = qBack(headSteps.headRest as Q);
+/** The cigar's near end from the box's middle, in the slice's own axes (q's): made numbers alone. */
+const MOUTH_FROM_MIDDLE: Vec3 = (() => {
+  const own = sub(headSteps.cigarRootOwn as Vec3, MIDDLE);
+  const [x, y, z] = qTurn(headSteps.headRest as Q, own);
+  return [x, y, z];
+})();
+/** The mouth point of a head at `p` turned `q` (see HeadDrawn.mouth). */
+export const mouthDrawnOf = (p: Readonly<Vec3>, q: readonly number[]): Vec3 => {
+  const [x, y, z] = qTurn(q as unknown as Q, MOUTH_FROM_MIDDLE);
+  return [p[0] + x, p[1] + y, p[2] + z];
+};
 const UP: Vec3 = [0, 1, 0];
 
 /**
- * The slice for `tick`: a function of the world's men, the seed and the tick alone, as the drawn pose is.
- * `world` is the whole world (the face player reads who he looks at).
+ * The face player's own turn of his head and shoulders and his breath on a tick, before the drawer's three:
+ * head yaw, pitch and roll, the shoulders' yaw (radians), the breath's chest and depth.
  */
-export const headDrawnAt = (
+export type HeadTurn = readonly [
+  number,
+  number,
+  number,
+  number,
+  number,
+  number,
+];
+type Laid = {
+  plan: Plan;
+  C: Vec3;
+  N: Vec3;
+  H: Vec3;
+  Qh: Q;
+  look: number;
+  shoulderLook: number;
+  seatTurn: Q;
+  toRoom: (v: Vec3) => Vec3;
+  seat: Seat;
+};
+/** 1. The pose of a tick, laid: the chest's, the neck's and the head's places and the head's turn, and his seat. */
+const laidAt = (
   world: HeadDrawnWorld,
   tick: number,
   c: ShowcaseConfig,
-  o: HeadDrawnOptions = {},
-): HeadDrawn => {
+  o: HeadDrawnOptions,
+): Laid => {
   const s = world.men.Sal;
   const plan = o.plan ?? headPlanAt(s, tick, c);
-  // 1. The pose.
   // Each pose is laid with the sip's own tilt of the head before the poses are mixed, as the drawer lays them.
   const rowOf = (p: Now): number[] =>
     tilted(bareRowOf(p), sipHeadBackOf(world, p));
@@ -379,56 +423,118 @@ export const headDrawnAt = (
   const seatTurn = qAbout(UP, Math.atan2(fr.f[0], fr.f[2]));
   const toRoom = (v: Vec3): Vec3 =>
     add(qTurn(seatTurn, v), [fr.seat[0], fr.seat[1], fr.seat[2]]);
-  // 2. The face player's turn.
-  let face = o.face;
-  if (!face) {
-    const stepped = o.stepped !== false;
-    const bare = qMul(Qh, HEAD_REST_BACK);
-    const seat: Seat = {
-      eyes: toRoom(add(H, qTurn(Qh, EYES))),
-      forward: qTurn(seatTurn, qTurn(bare, [0, 0, 1])),
-      up: qTurn(seatTurn, qTurn(bare, [0, 1, 0])),
-      eyeHalfM: headSteps.eyeHalfM,
-    };
-    const told = faceBodyOf(s, tick, world.seed, SAL, c, stepped);
-    const body = {
-      puff: told.puff,
-      smile: told.smile,
-      brow: told.brow,
-      laugh:
-        s.action === "laugh"
-          ? { since: s.actionSince, until: s.actionUntil, open: told.mouthOpen }
-          : undefined,
-    };
-    const rowWorld = faceRowWorld(world, "Sal");
-    let live = faceAt({
+  const bare = qMul(Qh, HEAD_REST_BACK);
+  const seat: Seat = {
+    eyes: toRoom(add(H, qTurn(Qh, EYES))),
+    forward: qTurn(seatTurn, qTurn(bare, [0, 0, 1])),
+    up: qTurn(seatTurn, qTurn(bare, [0, 1, 0])),
+    eyeHalfM: headSteps.eyeHalfM,
+  };
+  return { plan, C, N, H, Qh, look, shoulderLook, seatTurn, toRoom, seat };
+};
+/** 2. The face player asked: the dear part of the sum (the face, and the stand-in's pose for its body words). */
+const turnOf = (
+  world: HeadDrawnWorld,
+  tick: number,
+  c: ShowcaseConfig,
+  o: HeadDrawnOptions,
+  laid: Laid,
+): HeadTurn => {
+  const s = world.men.Sal;
+  const stepped = o.stepped !== false;
+  // The stand-in's pose is asked for the face's body words (his puff, smile, brow and a laugh's open mouth) only
+  // where a row asks for it or he laughs: the head's and shoulders' turn and the breath do not read the other
+  // three. MEASURED Dec 7, 2026 (tests/scene.sal.head-cost.test.ts holds it as a row): the six numbers the same
+  // with and without on all 9,003 ticks of night.later seeds 2, 1987 and 3; that pose was 46% of this function's
+  // time in a night.
+  const told =
+    o.bodyWords || s.action === "laugh"
+      ? faceBodyOf(s, tick, world.seed, SAL, c, stepped)
+      : { puff: 0, smile: 0, brow: 0, mouthOpen: 0 };
+  const body = {
+    puff: told.puff,
+    smile: told.smile,
+    brow: told.brow,
+    laugh:
+      s.action === "laugh"
+        ? { since: s.actionSince, until: s.actionUntil, open: told.mouthOpen }
+        : undefined,
+  };
+  const rowWorld = faceRowWorld(world, "Sal");
+  const ask = (w: typeof world): Face =>
+    faceAt({
       man: "Sal",
-      world: rowWorld,
+      world: w,
       tick: Math.max(0, tick),
       config: c,
       performance: null,
       lastPerformance: null,
-      seat,
+      seat: laid.seat,
       body,
       stepped,
       head: headSteps.numbers,
     });
-    if (rowWorld !== world)
-      live = withBodyBreath(
-        live,
-        faceAt({
-          man: "Sal",
-          world,
-          tick: Math.max(0, tick),
-          config: c,
-          performance: null,
-          lastPerformance: null,
-          seat,
-          body,
-          stepped,
-          head: headSteps.numbers,
-        }),
-      );
+  let live = ask(rowWorld);
+  if (rowWorld !== world) live = withBodyBreath(live, ask(world));
+  return [
+    live.head.yaw,
+    live.head.pitch,
+    live.head.roll,
+    live.shoulders.yaw,
+    live.breath.chest,
+    live.breath.depth,
+  ];
+};
+/** The face player's turn for a tick, asked alone (what `headDrawnAt` asks where no `turn` is given). */
+export const headTurnAt = (
+  world: HeadDrawnWorld,
+  tick: number,
+  c: ShowcaseConfig,
+  o: HeadDrawnOptions = {},
+): HeadTurn => turnOf(world, tick, c, o, laidAt(world, tick, c, o));
+
+/**
+ * The slice for `tick`: a function of the world's men, the seed and the tick alone, as the drawn pose is.
+ * `world` is the whole world (the face player reads who he looks at).
+ */
+export const headDrawnAt = (
+  world: HeadDrawnWorld,
+  tick: number,
+  c: ShowcaseConfig,
+  o: HeadDrawnOptions = {},
+): HeadDrawn => {
+  const s = world.men.Sal;
+  const laid = laidAt(world, tick, c, o);
+  const { plan, C, N, H, Qh, seatTurn, toRoom, seat } = laid;
+  const look = laid.look;
+  let shoulderLook = laid.shoulderLook;
+  // 2. The face player's turn.
+  let face:
+    | {
+        head: { yaw: number; pitch: number; roll: number };
+        shoulders: { yaw: number };
+        breath: { chest: number; depth: number };
+      }
+    | undefined = o.face;
+  let turnUsed: HeadTurn | undefined;
+  if (!face) {
+    turnUsed = o.turn ?? turnOf(world, tick, c, o, laid);
+    const rowWorld = faceRowWorld(world, "Sal");
+    const NO_TURN = { yaw: 0, pitch: 0 };
+    let live: {
+      head: { yaw: number; pitch: number; roll: number };
+      shoulders: { yaw: number };
+      breath: { chest: number; depth: number };
+      eyes: {
+        left: { yaw: number; pitch: number };
+        right: { yaw: number; pitch: number };
+      };
+    } = {
+      head: { yaw: turnUsed[0], pitch: turnUsed[1], roll: turnUsed[2] },
+      shoulders: { yaw: turnUsed[3] },
+      breath: { chest: turnUsed[4], depth: turnUsed[5] },
+      eyes: { left: NO_TURN, right: NO_TURN },
+    };
     // The drawer's own three, after the face player (man.ts, the same order): the head's yaw eased below its top,
     // the shoulders held on a sip's way to the glass, and held between body steps while a card is on its way to him.
     const headMaxYaw = (c.faces.live.headMaxDegrees.yaw * Math.PI) / 180;
@@ -528,11 +634,15 @@ export const headDrawnAt = (
   const own = add(add(C, qTurn(yaw, sub(middle, C))), [0, rise, 0]);
   const q = qMul(seatTurn, qMul(yaw, qMul(turn, qMul(Qh, HEAD_REST_BACK))));
   const qLen = Math.hypot(q[0], q[1], q[2], q[3]) || 1;
+  const p = toRoom(own);
+  const qn: Q = [q[0] / qLen, q[1] / qLen, q[2] / qLen, q[3] / qLen];
   return {
-    p: toRoom(own),
-    q: [q[0] / qLen, q[1] / qLen, q[2] / qLen, q[3] / qLen],
+    p,
+    q: qn,
     halfM: [HALF[0], HALF[1], HALF[2]],
     radiusM: Math.min(HALF[0], HALF[1], HALF[2]),
+    mouth: mouthDrawnOf(p, qn),
+    ...(turnUsed ? { turn: turnUsed } : {}),
   };
 };
 
@@ -562,4 +672,117 @@ export const headDrawnNextAt = (
     c,
     over && !o.plan ? { ...o, plan: headPlanAt(s, tick, c) } : o,
   );
+};
+
+// ---- THE SUM AS THE SYSTEM ASKS IT: whole twice a step of his body, laid straight between ----
+//
+// MEASURED Dec 7, 2026 on the commit before this (23c4796a), where the system asked `headDrawnAt` and
+// `headDrawnNextAt` whole on every tick: his slice cost 0.27 ms a tick of a night's 0.42 (startNight
+// "night.first", seed 2, by autoplay, 30,000 ticks; 0.15 with the slice not written). STATED by the shop's
+// builder: his three whole-night rows read 40.4 to 42.8 s against their 30 s limit, 16.2 to 17.6 s without it.
+//
+// What his head does (MEASURED, night.later): his body steps at config.clock.puppetStepHz, counted from his
+// action's start, and stands between; the face player's turn of his head moves on every tick while his look
+// shifts and stands otherwise, and where his eyes are steps with his body. So over one step of his body, from its
+// first tick `a` to its last `e`, his head moves by the face alone, a little and nearly straight; from `e` to the
+// next step's first tick it may jump.
+//
+// Tried first and seen red on tests/scene.sal.head-slice.test.ts (6:17 to 6:32 PM MT): the face player's turn
+// asked once a step and laid straight to the next step (p 15.4 mm from the drawn head on one tick, against 15:
+// the jump is spread over the step); the same held (21.9 to 25.4 mm on 14 to 25 ticks a night: a look's shift is
+// not followed); whole on every tick his head moves and nothing on the ticks it stands (the rows green, but it
+// stands on 13% of a night's ticks).
+//
+// So: on the last tick of a step the head is summed whole twice, for the first tick of the next step (as
+// `headDrawnNextAt` does it) and for that step's last tick (asked ahead, from the state as it stands); on the
+// ticks between, `next` is laid straight between those two and nothing is summed. The two ride in the slice
+// (`carry`: a, the tick after e, p and q at a, p and q at e), so the sum stays a function of the world alone. A
+// step ends early at an end his state names (his action's, his look's, his line's); `next` summed across such an
+// end gives no carry, so the tick after is summed whole, as is any tick his own state changes on
+// (src/scenes/sal/puppet/drawnhead.ts). tests/scene.sal.head-cost.test.ts counts the asks;
+// tests/scene.sal.head-slice.test.ts holds what is written against the drawn head, with its bars as they were.
+export type HeadCarry = readonly number[];
+/** The first end his state names after `tick` (his action's, his look's, his line's), or Infinity. */
+const endAfter = (world: HeadDrawnWorld, tick: number): number => {
+  const s = world.men.Sal as HeadDrawnWorld["men"]["Sal"] & {
+    faceLineUntil?: number;
+  };
+  let end = Infinity;
+  for (const e of [s.actionUntil, s.lookUntil, s.lineUntil, s.faceLineUntil])
+    if (typeof e === "number" && e > tick && e < end) end = e;
+  return end;
+};
+/** The tick after the last tick of the step of his body that `from` is in, or the named end if that is sooner. */
+const stepEndOf = (
+  world: HeadDrawnWorld,
+  from: number,
+  c: ShowcaseConfig,
+): number => {
+  const clock = clockNumbers(c);
+  const k = Math.max(1, Math.round(clock.tickHz / clock.puppetStepHz));
+  const gone = sinceBodyStep(from, world.men.Sal.actionSince, k);
+  return Math.min(from + k - gone, endAfter(world, from));
+};
+/** The carry of the step that starts on `a` with the head `at`: the step's last tick summed whole, ahead. */
+const carryFrom = (
+  world: HeadDrawnWorld,
+  a: number,
+  at: Pick<HeadDrawn, "p" | "q">,
+  c: ShowcaseConfig,
+  o: HeadDrawnOptions,
+): HeadCarry => {
+  const b = stepEndOf(world, a, c);
+  const last = b - 1 > a ? headDrawnAt(world, b - 1, c, o) : at;
+  return [a, b, ...at.p, ...at.q, ...last.p, ...last.q];
+};
+/** The slice for `tick` summed whole, and the carry of the step that starts there. */
+export const headDrawnFresh = (
+  world: HeadDrawnWorld,
+  tick: number,
+  c: ShowcaseConfig,
+  o: HeadDrawnOptions = {},
+): HeadDrawn & { carry: HeadCarry } => {
+  const at = headDrawnAt(world, tick, c, o);
+  return { ...at, carry: carryFrom(world, tick, at, c, o) };
+};
+/** `headDrawnNextAt` by the carry (see above), and the carry as it stands after; none across a named end. */
+export const headDrawnNextCarried = (
+  world: HeadDrawnWorld,
+  tick: number,
+  c: ShowcaseConfig,
+  carry: HeadCarry,
+  o: HeadDrawnOptions = {},
+): HeadDrawn & { carry?: HeadCarry } => {
+  const a = carry[0]!;
+  const b = carry[1]!;
+  if (tick >= a && tick + 1 < b) {
+    const u = (tick + 1 - a) / (b - 1 - a);
+    const dot =
+      carry[5]! * carry[12]! +
+      carry[6]! * carry[13]! +
+      carry[7]! * carry[14]! +
+      carry[8]! * carry[15]!;
+    const sign = dot < 0 ? -1 : 1;
+    const q = [0, 1, 2, 3].map(
+      (i) => carry[5 + i]! + (sign * carry[12 + i]! - carry[5 + i]!) * u,
+    );
+    const len = Math.hypot(q[0]!, q[1]!, q[2]!, q[3]!) || 1;
+    const p: Vec3 = [
+      carry[2]! + (carry[9]! - carry[2]!) * u,
+      carry[3]! + (carry[10]! - carry[3]!) * u,
+      carry[4]! + (carry[11]! - carry[4]!) * u,
+    ];
+    const qn: Q = [q[0]! / len, q[1]! / len, q[2]! / len, q[3]! / len];
+    return {
+      p,
+      q: qn,
+      halfM: [HALF[0], HALF[1], HALF[2]],
+      radiusM: Math.min(HALF[0], HALF[1], HALF[2]),
+      mouth: mouthDrawnOf(p, qn),
+      carry,
+    };
+  }
+  const at = headDrawnNextAt(world, tick, c, o);
+  if (endAfter(world, tick) <= tick + 1) return at;
+  return { ...at, carry: carryFrom(world, tick + 1, at, c, o) };
 };
