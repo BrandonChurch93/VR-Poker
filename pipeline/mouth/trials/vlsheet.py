@@ -11,15 +11,19 @@ out, keyf, kinds = sys.argv[1], sys.argv[2], sys.argv[3:]
 ROOM, BENCH, SEAT = (420, 400, 800, 620), (318, 478, 743, 724), (530, 380, 720, 490); W, H = 760, 440; F = ImageFont.load_default(size=15)
 order = sorted(range(len(kinds)), key=lambda i: os.urandom(8))
 F2 = Image.open('/tmp/apcopy/F2.png').convert('RGB').crop((1650, 480, 1940, 648)).resize((W, H), Image.LANCZOS)
+GAP = 56 if os.environ.get('VLTREE') else 38  # with a tree named the label takes two lines
 rows = [(t, v) for t in ('rough', 'film') for v in os.environ.get('VLROWS', 'room,bench').split(',')]  # VLROWS=room,seat (B2897 (3)): close and from the seat
-sheet = Image.new('RGB', ((len(kinds) + 1) * (W + 10), len(rows) * (H + 38) + (74 if os.environ.get('VLFOOT', '1') != '0' else 14)), (24, 24, 24)); d = ImageDraw.Draw(sheet)
-still = lambda k, t, v: f'/tmp/mouth-proof/vb29/{k}/vince_{t}_cam_laugh.png' if v == 'room' else f'/tmp/mouth-proof/vb29/{k}seat/vince_{t}_cam_laugh.png' if v == 'seat' else f'/tmp/mouth-proof/vbench/{k}/vince_{t}_faceFront13.3_aaWidest.png' if v == 'aa' else f'/tmp/mouth-proof/vbench/{k}/vince_{t}_faceFront_laughplain.png'
+sheet = Image.new('RGB', ((len(kinds) + 1) * (W + 10), len(rows) * (H + GAP) + (74 if os.environ.get('VLFOOT', '1') != '0' else 14)), (24, 24, 24)); d = ImageDraw.Draw(sheet)
+TREE = os.environ.get('VLTREE', '')  # B3183 (7): the label names the tree the still was drawn on. VLTREE set: the stills are vl4.sh's (/tmp/mouth-proof/vl4/<kind>_<fov>/), drawn on the tree named
+PLACE = TREE if TREE else "the game's room"
+still = lambda k, t, v: (f'/tmp/mouth-proof/vl4/{k}_13.3/vince_{t}_cam_laugh.png' if TREE else f'/tmp/mouth-proof/vb29/{k}/vince_{t}_cam_laugh.png') if v == 'room' else (f'/tmp/mouth-proof/vl4/{k}_26.3/vince_{t}_cam_laugh.png' if TREE else f'/tmp/mouth-proof/vb29/{k}seat/vince_{t}_cam_laugh.png') if v == 'seat' else f'/tmp/mouth-proof/vbench/{k}/vince_{t}_faceFront13.3_aaWidest.png' if v == 'aa' else f'/tmp/mouth-proof/vbench/{k}/vince_{t}_faceFront_laughplain.png'
 for r, (t, v) in enumerate(rows):
-    y = r * (H + 38) + 34
+    y = r * (H + GAP) + GAP - 4
     sheet.paste(F2, (0, y)); d.text((4, y - 20), "a copy of F2's laughing mouth (the same cell in every row)", fill=(255, 255, 255), font=F)
     for c, i in enumerate(order):
         im = Image.open(still(kinds[i], t, v)).convert('RGB').crop(ROOM if v == 'room' else SEAT if v == 'seat' else BENCH).resize((W, H), Image.LANCZOS); sheet.paste(im, ((c + 1) * (W + 10), y))
-        d.text(((c + 1) * (W + 10) + 4, y - 20), f"kind {c + 1}: {t}, " + ("the widest spoken shape, the bench's front view, 13.3 degrees upright, px at 1.8 times" if v == 'aa' else "laugh's peak, " + ("the game's room, the seat's eye, 13.3 degrees upright, px at 2 times" if v == 'room' else "the game's room, the seat's eye, 26.3 degrees upright, px at 4 times" if v == 'seat' else "the bench's front view, 13.3 degrees upright, px at 1.8 times")) + ('' if os.environ.get('VLFOOT', '1') != '0' else '; head 85191cf93'), fill=(255, 255, 255), font=F)
+        if TREE: d.text(((c + 1) * (W + 10) + 4, y - 38), f"kind {c + 1}: {t}, laugh's peak, drawn on {TREE}", fill=(255, 255, 255), font=F)
+        d.text(((c + 1) * (W + 10) + 4, y - 20), ("" if TREE else f"kind {c + 1}: {t}, ") + ("the widest spoken shape, the bench's front view, 13.3 degrees upright, px at 1.8 times" if v == 'aa' else ("" if TREE else "laugh's peak, ") + ((PLACE + ", " if not TREE else "") + "the seat's eye, 13.3 degrees upright, px at 2 times" if v == 'room' else (PLACE + ", " if not TREE else "") + "the seat's eye, 26.3 degrees upright, px at 4 times" if v == 'seat' else "the bench's front view, 13.3 degrees upright, px at 1.8 times")) + ('' if os.environ.get('VLFOOT', '1') != '0' else '; head 85191cf93'), fill=(255, 255, 255), font=F)
 if os.environ.get('VLFOOT', '1') != '0':
     d.text((4, sheet.height - 58), "Vince, laugh's peak. Room rows: line C6.21, the voice at its peak, preset hand.before-draw, seed 1987, 1280 x 720, over merge 31 (b09bcdfe5). Bench rows: the bench's plain light, the laugh baked in.", fill=(255, 255, 255), font=F)
     d.text((4, sheet.height - 39), "Head in every kind: the pair of commit 85191cf93 (agent/head-vince), pipeline/heads/vince/tripo/built/vince-head.rough.glb blob f12b7c71, vince-head.film.glb blob 94558afb,", fill=(255, 255, 255), font=F)

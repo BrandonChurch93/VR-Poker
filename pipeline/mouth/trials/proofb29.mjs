@@ -104,7 +104,7 @@ if (flag("cam")) { const c = flag("cam").split(",").map(Number); CAMS.cam = { fr
 const PEAK_SOUND = { seconds: 4.0, bursts: [[0.1, 3.5]], level30: Array(120).fill(-10) };
 
 for (const tier of TIERS) {
-  const { page, close } = await openPage({ width: Number(flag("w", String(SIZE))), height: Number(flag("h", String(SIZE))), tier, seed: 1987, query: NOSHADOW ? { preset: flag("preset", "night.open"), noshadow: "1" } : { preset: flag("preset", "night.open") } });
+  const { page, close } = await openPage({ width: Number(flag("w", String(SIZE))), height: Number(flag("h", String(SIZE))), tier, seed: 1987, query: { preset: flag("preset", "night.open"), ...(NOSHADOW ? { noshadow: "1" } : {}), ...(flag("vincemouth") ? { vincemouth: flag("vincemouth") } : {}) } });  // --vincemouth 0: the light's trial of f214057cc off (B3159 (5))
   try {
     await page.route("**/audio/*/voice/*.json", (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(PEAK_SOUND) }));
     if (NOCHAIN) {

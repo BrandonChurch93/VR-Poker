@@ -1186,3 +1186,18 @@ top line y 554 to 558 (bow -1.0 px), strip 2 to 21 px tall, median 17; VT37 top 
 to 16 px tall, median 10, greatest step 2 px; the copy F2 scaled to our opening: 7 to 12 px tall, bow 7.7 px. vlow.py's
 LOWER OVER UPPER: base 0.55, VT37 0.32, the copy 0.50. The row's width is not changed (99 columns of an opening 289 wide,
 34 %; the copy 56 %): NOT MET. A trial, never shipped.
+
+## VT34 is the working kind (B3205 (1)); VT38: the teeth's Lum down (B3205 (4), first of three)
+
+Two readers of m142 (ka7, mo2) put the two VT34 kinds first in every row; VT34 is this branch's working kind, not named
+to the joiner. `vince.VT38.json` is VT34 with teethLight 1.0 -> 0.74, one change, both tiers. `teethrow.py` is the row, seen
+RED first on VT34 under the light's tree f214057cc with his switch off (13.3 degrees): upper row's median 214, 185, 168,
+Lum 192 (mean 168) on rough; 215, 187, 172, Lum 194 (mean 177) on film; the copy F2's upper teeth by this builder's
+reading 185, 164, 150, Lum 168 (f2open.py: 188, 163, 152, Lum 169); the readers' means of the copy 155.5 to 163. The
+row is GREEN within 10 Lum of 168 (the width is this builder's own). VT38: rough 199, 171, 152, Lum 177 (mean 153): GREEN;
+film 201, 172, 155, Lum 179 (mean 161): RED by 1 Lum. The lower row: Lum 179 / 180 (mean 178 / 177; ka7's copy 176).
+Px over 8 apart from VT34: 9,460 rough / 9,006 film, 8,943 / 8,222 of them on the teeth. Rough blob e43ce9fe, film blob
+7c12c9ba; 0 points through flesh over 11 faces; triangles as VT34's. A trial, never shipped.
+`vlsheet.py` takes VLTREE (B3183 (7)): the stills are then vl4.sh's and each label names the tree they were drawn on, in
+two lines. `proofb29.mjs` here takes `--vincemouth 0` (the light's trial's switch). Kept for laying again: merge 31 is
+b09bcdfe5 (the tree /tmp/wt26); the sheets drawn over it are m120 and m129.
