@@ -1,0 +1,40 @@
+{
+ "what": "B3548: tests/scene.donnie.mouth-inside.test.ts run alone (npx vitest run, the unit project; it rasters the head file, no browser) in the join's scratch tree at 1d303751, then with the 8 paths that differ in 01402be4 laid, then the tree put back",
+ "tree": "/tmp/w/jn",
+ "runs": {
+  "1d3037516bb08d66a4b0da63ac72b52bab1319bc": {
+   "headFilm": "db9ba1f1",
+   "headRough": "6d6ee6fb",
+   "tests": "10 passed (10)",
+   "rough": {
+    "upperTeethPxRows": 20,
+    "lowerTeethPxRows": 8,
+    "lowerOverUpper": 0.4,
+    "bar": 0.58
+   },
+   "film": {
+    "upperTeethPxRows": 21,
+    "lowerTeethPxRows": 11,
+    "lowerOverUpper": 0.52,
+    "bar": 0.58
+   }
+  },
+  "01402be4 (its 8 paths laid on 1d303751)": {
+   "headFilm": "db9ba1f1",
+   "headRough": "64ea41dd",
+   "tests": "10 passed (10)",
+   "rough": {
+    "upperTeethPxRows": 20,
+    "lowerTeethPxRows": 8,
+    "lowerOverUpper": 0.4,
+    "bar": 0.58
+   },
+   "film": {
+    "upperTeethPxRows": 21,
+    "lowerTeethPxRows": 11,
+    "lowerOverUpper": 0.52,
+    "bar": 0.58
+   }
+  }
+ }
+}
