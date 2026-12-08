@@ -2,7 +2,7 @@
  "about": "Made by `npx tsx src/scenes/men/siplooks.tool.ts [--tier film|rough] --write`. Do not edit by hand. A COUNT, NOT A PROOF: over walked nights (the engine alone, startNight night.first, autoplay, the sound's list read; not the night tool's night), for every sip that ran, the look's shoulders' yaw in degrees at the sip's first drawn step, the look's own yaw farthest from 0 on any step where some of it is on (the sip's share put back), and the glass hand's points more than 2 mm inside his standing glass up to the grab. One row a night in `nights`.",
  "list": {
   "file": "public/audio/manifest.json",
-  "sha256": "9e4205eb04fa57f5680a37410aa0c8bbd769fbb645018bd7df6d4aa3acc8f4b6"
+  "sha256": "a9fa7631b78ec46bed63d8ae4a8282bb630e0c23d6a48e0f94c54ca394d6d983"
  },
  "counts": [
   {
@@ -30,7 +30,7 @@
     "most": 1.08
    },
    "lookOwnYawInsideASip": {
-    "least": -25.05,
+    "least": -25.69,
     "most": 1.4
    },
    "sipsWhereTheLookOwnYawPasses12": 31,
@@ -46,7 +46,7 @@
       "most": 1.08
      },
      "lookOwnYawInsideASip": {
-      "least": -14.95,
+      "least": -14.98,
       "most": 1.4
      },
      "sipsWhereTheLookOwnYawPasses12": 2,
@@ -78,7 +78,7 @@
       "most": 1.08
      },
      "lookOwnYawInsideASip": {
-      "least": -14.93,
+      "least": -14.96,
       "most": 1.08
      },
      "sipsWhereTheLookOwnYawPasses12": 1,
@@ -94,7 +94,7 @@
       "most": 1.08
      },
      "lookOwnYawInsideASip": {
-      "least": -25.05,
+      "least": -25.69,
       "most": 1.08
      },
      "sipsWhereTheLookOwnYawPasses12": 10,
@@ -241,7 +241,7 @@
      },
      "lookOwnYawInsideASip": {
       "least": -0.52,
-      "most": 7.83
+      "most": 7.84
      },
      "sipsWhereTheLookOwnYawPasses12": 0,
      "sipsWithAHandPointInTheStandingGlass": 0,
@@ -257,7 +257,7 @@
      },
      "lookOwnYawInsideASip": {
       "least": -0.52,
-      "most": 7.83
+      "most": 7.84
      },
      "sipsWhereTheLookOwnYawPasses12": 0,
      "sipsWithAHandPointInTheStandingGlass": 0,
@@ -289,7 +289,7 @@
      },
      "lookOwnYawInsideASip": {
       "least": -0.47,
-      "most": 7.83
+      "most": 7.84
      },
      "sipsWhereTheLookOwnYawPasses12": 0,
      "sipsWithAHandPointInTheStandingGlass": 0,
@@ -305,7 +305,7 @@
      },
      "lookOwnYawInsideASip": {
       "least": -0.47,
-      "most": 7.83
+      "most": 7.84
      },
      "sipsWhereTheLookOwnYawPasses12": 0,
      "sipsWithAHandPointInTheStandingGlass": 0,
@@ -321,7 +321,7 @@
      },
      "lookOwnYawInsideASip": {
       "least": -0.47,
-      "most": 7.83
+      "most": 7.84
      },
      "sipsWhereTheLookOwnYawPasses12": 0,
      "sipsWithAHandPointInTheStandingGlass": 0,
@@ -337,7 +337,7 @@
      },
      "lookOwnYawInsideASip": {
       "least": -0.47,
-      "most": 7.83
+      "most": 7.84
      },
      "sipsWhereTheLookOwnYawPasses12": 0,
      "sipsWithAHandPointInTheStandingGlass": 0,
@@ -353,7 +353,7 @@
      },
      "lookOwnYawInsideASip": {
       "least": -0.47,
-      "most": 7.83
+      "most": 7.84
      },
      "sipsWhereTheLookOwnYawPasses12": 0,
      "sipsWithAHandPointInTheStandingGlass": 0,
@@ -369,7 +369,7 @@
      },
      "lookOwnYawInsideASip": {
       "least": -0.52,
-      "most": 7.83
+      "most": 7.84
      },
      "sipsWhereTheLookOwnYawPasses12": 0,
      "sipsWithAHandPointInTheStandingGlass": 0,
@@ -385,7 +385,7 @@
      },
      "lookOwnYawInsideASip": {
       "least": -0.47,
-      "most": 7.83
+      "most": 7.84
      },
      "sipsWhereTheLookOwnYawPasses12": 0,
      "sipsWithAHandPointInTheStandingGlass": 0,
