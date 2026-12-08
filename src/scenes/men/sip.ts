@@ -193,17 +193,36 @@ export interface SipRelease {
   fall: readonly number[];
   /** The list of a sip with exactly this many drawn steps after `back`, where a clip that ends sooner needs its own. */
   short?: Readonly<Record<number, readonly number[]>>;
+  /**
+   * HIS OWN RISE BEFORE THE GRAB, BY THE CLIP'S OWN STEP (the lead's B2853): entry i is the part of the look's turn
+   * taken off on the clip's step i + 1; the entries sum to 1, so the turn is all off from the clip's step
+   * `riseByStep.length` on. Read in place of the common ease by every clip whose grab is at that step or later; a
+   * clip that grabs sooner keeps the common ease.
+   */
+  riseByStep?: readonly number[];
 }
 export const SIP_RELEASE: Readonly<Partial<Record<"Vince" | "Donnie", SipRelease>>> = {
   Vince: { fall: Array.from({ length: SIP_EASE_STEPS }, () => 1 / SIP_EASE_STEPS) },
-  Donnie: { fall: [0.09, 0.2, 0.25, 0.26, 0.1, 0.1], short: { 5: [0.26, 0.28, 0.26, 0.1, 0.1] } },
+  // DONNIE'S RISE. MEASURED with the common ease (src/scenes/men/sipyaw.rows.json on agent/whole-game-inhand
+  // 5b720bc2, the same on both tiers): his right wrist 13, 41 and 41 steps over 60 mm at the shoulders' yaw at rest
+  // 12.1, 15.9 and 20.0 degrees (to 73.0 mm), all before the grab. By parts at 20.0 degrees, sip.2 whole, the
+  // clip's step 2: the share goes 0.104 -> 0.352 in that step, the shoulders turn 4.96 degrees, the wrist stands
+  // 331 mm from the upright through spine_1, so the turn carries it 28.6 mm; the clip's own step is 46.9 mm; the
+  // cosine between them is +0.85; together 72.9 mm. On the clip's steps 1 and 2 the turn adds to the clip's step,
+  // on step 3 the cosine is -0.24 and from step 4 on -0.9. So little comes off on steps 1 and 2 and most on steps
+  // 3 and 4. Of the two lists read (the other 0.12, 0.12, 0.29, 0.29, 0.18; both leave the same longest step) this
+  // one has the smaller largest step, 0.28 against 0.29 (the common ease's largest is 0.296, sip.2). MEASURED with
+  // it by the same tool: 0 steps over 60 mm at all 13 looks on both tiers, the longest 59.5 mm at 20.0 degrees
+  // (sip.1 cut after step 4, drawn step 3 of the way): 0.5 mm of room. tests/men.farwrists.test.ts.
+  Donnie: { fall: [0.09, 0.2, 0.25, 0.26, 0.1, 0.1], short: { 5: [0.26, 0.28, 0.26, 0.1, 0.1] }, riseByStep: [0.1, 0.12, 0.28, 0.28, 0.22] },
 };
 /** The falls of a man's own release in this sip: its list for the steps the clip has after `back`, else the man's. */
 export const releaseFallOf = (row: Readonly<SipRow>, release: Readonly<SipRelease>): readonly number[] => release.short?.[row.steps - 1 - row.back] ?? release.fall;
 
 /**
  * The share of the look's turn taken off at a step of a sip: 0 up to `grab` - 6, 1 from `grab` to `back`, 0 from
- * `back` + 6. With a man's own `release` the steps after `back` are his (SIP_RELEASE); the rest is not changed.
+ * `back` + 6. With a man's own `release` the steps after `back` are his (SIP_RELEASE), and the steps before the
+ * grab where he has a `riseByStep`; from `grab` to `back` nothing is changed.
  */
 export const sipShareAt = (row: Readonly<SipRow>, step: number, release?: Readonly<SipRelease>): number => {
   if (step >= row.grab && step <= row.back) return 1;
@@ -216,6 +235,12 @@ export const sipShareAt = (row: Readonly<SipRow>, step: number, release?: Readon
     return Math.min(1, Math.max(0, left));
   }
   if (step < row.grab) {
+    const rise = release?.riseByStep;
+    if (rise && rise.length <= row.grab) {
+      let sum = 0;
+      for (let i = 0; i < rise.length && i < step; i++) sum += rise[i]!;
+      return step >= rise.length ? 1 : Math.min(1, sum);
+    }
     const over = Math.min(SIP_EASE_STEPS, row.grab);
     return over <= 0 ? 0 : smooth((step - (row.grab - over)) / over);
   }

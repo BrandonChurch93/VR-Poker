@@ -153,7 +153,8 @@ describe("a sip cut by his rest after each of its steps goes to rest by the clip
 // the file and walks nothing. The bar is the file's own, 60 mm (B843 (2)).
 // Donnie's right wrist is not in this row: its steps before the grab at 12.1, 15.9 and 20.0 degrees stood over the
 // bar before the pace was made (61.6, 66.6 and 73.0 mm on 554d35df; the lead's B2284 (4), not met), and
-// tests/men.siprelease prints them by name.
+// tests/men.siprelease prints them by name. Since the lead's B2853 they are read, with a bar, by
+// tests/men.farwrists.test.ts (his own rise before the grab, SIP_RELEASE.Donnie in src/scenes/men/sip.ts).
 describe("the wrists at every turn of the look, whole sips and sips cut after each step (src/scenes/men/sipyaw.rows.json)", () => {
   interface Over { stepsOver: number; longestMm: number }
   interface YawRow { man: string; tier: string; yawAtRest: number; R: Over; L: Over }
