@@ -23,3 +23,4 @@ The ones in use on Dec 8, 2026:
 
 A path inside a script is the path on that machine (`/tmp/look/...`, `/home/user/workspace/VR-Poker`).
 No key and no credential is in any of them (searched by word before the commit).
+- `look/mend/b3783/`: the lead's B3783 and B3813. `side-by-side.txt` (made by `side.py` from the tool's two JSON prints, not kept): the row's want by the play against the whole moment; `heldlines-byplay.txt`, `heldlines-whole.txt`: the tool's prints of each; `whole-moment.worktree.patch`: the whole-moment want as it was tried, never committed. `*-edit.py`, `whole-red.py`, `whole-change.py`, `room-pin.py`, `handover.py`: the edits as they were made. `*.summary.txt`: the vitest lines of the red and green runs. `moneydrop-*`: the patch's runs on the scratch merge with the table's `74e818d8`; the patch itself is `look/mend/b3771/moneydrop.patch` (made again here, without PLAYED.md). `push2.sh`: the guarded push of B3585.
