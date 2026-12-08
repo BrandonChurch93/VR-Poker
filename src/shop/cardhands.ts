@@ -80,6 +80,11 @@ export const tapPose = (side: HandSide, point: Vec3, normal: Vec3, off: number):
 const T = { reach: 0.55, down: 0.25, close: 0.2, settle: 0.45, lift: 0.7, toTap: 0.45, press: 0.14, hold: 0.1, back: 0.25, lower: 0.7, open: 0.2, rest: 0.5 } as const;
 /** The script's rest time, in seconds: how long a hand, and the eyes, take from where the world has them to the script's own. */
 export const CARD_HANDS_REST_SECONDS: number = T.rest;
+/**
+ * The ticks one move of the script's eyes takes, to the card when it opens and back when it shuts (the lead's
+ * B3725 (3)): the ticks the old move, a tenth of what was left every tick, took to reach 0.99 of the way. 44.
+ */
+export const CARD_HANDS_GAZE_TICKS: number = Math.ceil(Math.log(0.01) / Math.log(0.9));
 
 export const cardHands = (steps: readonly CardHandStep[], port: TablePort, c: ShowcaseConfig = defaultConfig, startTick = 0): CardHands => {
   const hz = c.clock.tickHz;
@@ -141,10 +146,27 @@ export const cardHands = (steps: readonly CardHandStep[], port: TablePort, c: Sh
   let lay: { p: Vec3; q: Quat } | null = null;
   // The eyes go to the card while it is open (in the hand, or on the felt), and back to the table when it is shut.
   const ahead: Vec3 = [0, c.seat.tableHeightM + 0.25, -0.2];
+  // EACH MOVE BEGINS SLOW AND ENDS SLOW (the lead's B3725 (3)). The move to the card when it opens, and back when
+  // it shuts, took a tenth of what was left every tick, so its first tick was its largest. It is one smooth step
+  // now, over the ticks the old move took to reach 0.99 of the way, from where the gaze was to where it goes
+  // (the card's own place tick by tick, should the hand carry it meanwhile). Between the moves the gaze follows
+  // the card as it did, a tenth a tick.
   let gaze: Vec3 = ahead;
+  let gazeFrom: Vec3 = ahead;
+  let gazeTick = CARD_HANDS_GAZE_TICKS;
+  let gazeAtCard = false;
   const look = (world: Readonly<World>): void => {
     const pose = world.shop?.cardOpen ? cardPoseOfWorld(world, c) : null;
-    gaze = lerp3(gaze, pose ? pose.p : ahead, 0.1);
+    const goal: Vec3 = pose ? pose.p : ahead;
+    if ((pose !== null) !== gazeAtCard) {
+      gazeAtCard = pose !== null;
+      gazeFrom = gaze;
+      gazeTick = 0;
+    }
+    if (gazeTick < CARD_HANDS_GAZE_TICKS) {
+      gazeTick += 1;
+      gaze = lerp3(gazeFrom, goal, smooth(gazeTick / CARD_HANDS_GAZE_TICKS));
+    } else gaze = lerp3(gaze, goal, 0.1);
   };
 
   const holder = (): HandSide | null => (now.left.holds === CARD ? "left" : now.right.holds === CARD ? "right" : null);
