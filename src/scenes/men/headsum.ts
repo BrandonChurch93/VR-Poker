@@ -18,7 +18,8 @@
 //   3. `applyBody`'s sum (the neck takes its share), the shoulders' yaw about `chest`, the breath's rise;
 //   4. the middle of the box of his head's skin in the head root's own axes (head.json), carried by the mount.
 // NOT IN IT (tests/men.headdrawn.test.ts prints how near it stands with these left out, and holds the bars):
-//   - the file of the line he says (its nods and lifts on the head's pitch): the system holds no line's file;
+//   - of the file of the line he says: its curves (his mouth) and a laugh's sound. Its nods and lifts on the head's
+//     pitch and its beats on the breath ARE summed, from the head's table (`lines`): the system holds no line's file;
 //   - of Donnie's laugh laid over the action he is in (src/scenes/men/laughover.ts; its turns of the spine ARE summed):
 //     the less of it his drawer lays where an arm does not reach back to where the hand was.
 // It takes nothing from the night's random streams and writes nothing: a function of the world and the tick.
@@ -26,7 +27,7 @@ import { clockNumbers, type ShowcaseConfig } from "../../core/config";
 import type { ManState, Vec3 } from "../../core/world";
 import { faceAt } from "../../faces/face";
 import { liveOf, seatHeadYawBounds } from "../../faces/live";
-import type { Face, FaceWorld, HeadNumbers, Performance, Seat } from "../../faces/types";
+import type { Accent, Face, FaceWorld, HeadNumbers, Performance, Seat } from "../../faces/types";
 import type { Character } from "../sal/puppet/character";
 import { faceBodyOf, frameOf } from "../sal/puppet/pose";
 import { drawnAt, enteredAt, enteredBeforeAt, lateOfStartAt, SHOULDERS_BAND_MOST_RAD, shouldersBandAt, type Book, type Drawn } from "./drawn";
@@ -59,7 +60,17 @@ export interface HeadTable {
   roughApart: { middleM: number; halfM: number; boxOf: string[]; lateM: number };
   /** What his reach counts the late steps of a push's clip from (src/scenes/men/latestep.ts; `Reach.lateTable`). */
   late: LateTable;
+  /** The frames a second of the lines' files `lines` was made from (faces.bakeHz). */
+  linesHz: number;
+  /**
+   * The lines he says, by id (public/faces/<id>.json): the file's frames, then five numbers for each nod, lift and
+   * beat of it in the file's order (the kind's place in LINE_ACCENT_KINDS, the frame, the amount, the rise, the fall).
+   */
+  lines: Record<string, number[]>;
 }
+
+/** The kinds of a line's accents the head's turn and the breath read (src/faces/face.ts; live.ts, `breathAt`). */
+export const LINE_ACCENT_KINDS = ["nod", "lift", "beat"] as const;
 
 /** What a man's scene gives the sum (src/scenes/<man>/built/headdrawn.ts). */
 export interface HeadSpec {
@@ -91,7 +102,10 @@ export interface HeadSpec {
 export interface HeadSumOptions {
   /** True: the face in steps of faces.stepHz. Left out or false: smooth, as the game's page draws it. */
   stepped?: boolean;
-  /** For a row: the baked faces of his lines, as the drawer is given them. Left out, as in his system: none. */
+  /**
+   * For a row: the baked faces of his lines, as the drawer is given them. Left out, as in his system: the nods, lifts
+   * and beats of the head's table (`lines`), given to the face player as a file of the line that holds nothing else.
+   */
   lines?: { get(id: string | null | undefined): Performance | null };
   /** For a row: the pose drawn in place of his book's (the reach's later step of a push's clip). */
   drawn?: Readonly<Drawn>;
@@ -189,6 +203,28 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
   const EYE_HALF_M = Math.hypot(EYE_L[0] - EYE_R[0], EYE_L[1] - EYE_R[1], EYE_L[2] - EYE_R[2]) / 2;
   const half: Vec3 = [table.halfM[0]!, table.halfM[1]!, table.halfM[2]!];
   const size = { halfM: half, radiusM: Math.min(half[0], half[1], half[2]) };
+  // THE LINE HE SAYS (the lead's B3455 (2), B3525 (2); Sal's the same way, src/scenes/sal/built/headdrawn.ts). His
+  // drawer's face player is given the file of the line he says and lays its nods and lifts on his head's pitch and
+  // its beats on his breath's depth. The sum opens no file: what the face player reads of a line's file for the
+  // head's turn and the breath is numbers in the head's table (`lines`, made by headtable.tool.ts from
+  // public/faces), given to it as a file of that line that holds nothing else. NOT in it: the line's curves (his
+  // mouth) and the laugh's sound.
+  const lineFiles = new Map<string, Performance | null>();
+  const lineFileOf = (id: string | null | undefined, c: ShowcaseConfig): Performance | null => {
+    if (!id) return null;
+    let file = lineFiles.get(id);
+    if (file !== undefined) return file;
+    const row = table.lines?.[id];
+    if (!row || row.length < 1) file = null;
+    else {
+      const hz = table.linesHz;
+      const accents: Accent[] = [];
+      for (let i = 1; i + 4 < row.length; i += 5) accents.push({ kind: LINE_ACCENT_KINDS[row[i]!]!, frame: row[i + 1]!, amount: row[i + 2]!, rise: row[i + 3]!, fall: row[i + 4]! });
+      file = { v: 1, id, man, kind: "", silent: false, seconds: row[0]! / hz, hz, frames: row[0]!, timing: { from: "head.json", checked: false }, curves: {}, words: [], marks: [], steps: { hz: c.faces.stepHz, per: hz / c.faces.stepHz, picks: [] }, accents, mood: [], looks: [] };
+    }
+    lineFiles.set(id, file);
+    return file;
+  };
 
   // 1. THE POSE. The spine's own turns of a performance's step, four numbers a bone (the step kept inside the clip, as his `pose` keeps it).
   const ownOf = (name: string, step: number): readonly number[] | null => {
@@ -346,8 +382,8 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
           world: w,
           tick: tickAt,
           config: c,
-          performance: o.lines?.get(w.men[man].lineId) ?? null,
-          lastPerformance: o.lines?.get(w.men[man].lastLineId) ?? null,
+          performance: (o.lines ? o.lines.get(w.men[man].lineId) : lineFileOf(w.men[man].lineId, c)) ?? null,
+          lastPerformance: (o.lines ? o.lines.get(w.men[man].lastLineId) : lineFileOf(w.men[man].lastLineId, c)) ?? null,
           seat,
           body,
           stepped,

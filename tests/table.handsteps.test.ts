@@ -453,3 +453,33 @@ describe("a card that goes alone with a way from a man's hand still on it (HandM
     expect(over, "steps over 60 mm").toBe(0);
   });
 });
+
+// A MAN'S PUSH IS STAMPED ON THE GAME'S OWN TICK (the lead's B3421 (2), B3483 (2), Dec 8, 2026; the men's
+// builder's ask: the way's first share drawn on the action's first tick). The table steps before the game, so
+// it showed what the game said a tick later, and a man's stacks carried no stamp on the tick he began to push.
+// Read here in a night of the page's own systems: at the end of each tick, for each push by Vince or Donnie the
+// game said on it (an ante paid or a move that is not a fold, with stacks of its own), is a stack stamped with
+// his seat and with the tick after as its first (the first the table has always written for it).
+describe("a man's push is stamped on the tick the game says it", () => {
+  it("night.first, seed 2, 14,000 ticks: every push by Vince or Donnie with stacks of its own has its stacks stamped at the end of the game's own tick, and the stamp's first tick is the tick after, as before", () => {
+    const night = startNight({ preset: "night.first", seed: 2, mode: "capture", autoplay: true });
+    const world = night.engine.world;
+    let pushes = 0;
+    let stamped = 0;
+    let firstMissed = "";
+    for (let n = 0; n < 14000 && !world.game.over; n++) {
+      night.engine.step(1);
+      for (const e of world.game.happenings) {
+        const push = (e.kind === "ante_paid" || (e.kind === "move" && e.move !== "fold")) && (e.seat === "Vince" || e.seat === "Donnie") && e.stacks > 0;
+        if (!push) continue;
+        pushes += 1;
+        const has = (world.things.list as Thing[]).some((t) => t.kind === "stack" && t.data.mvSeat === e.seat && t.data.mvFirst === world.tick);
+        if (has) stamped += 1;
+        else if (!firstMissed) firstMissed = `${e.seat} ${e.kind === "move" ? e.move : "ante"} said on tick ${world.tick - 1}`;
+      }
+    }
+    console.log(`A man's push stamped on the game's own tick, MEASURED (night.first, seed 2, 14,000 ticks): pushes by Vince or Donnie with stacks of their own ${pushes}; stamped at the end of the tick the game said them ${stamped}${firstMissed ? `; the first not stamped: ${firstMissed}` : ""}`);
+    expect(pushes, "pushes read").toBeGreaterThan(10);
+    expect(stamped, "pushes stamped on the game's own tick").toBe(pushes);
+  });
+});

@@ -15,6 +15,7 @@ import type { Card, SeatName } from "../src/game/events";
 import { halfOf, headsOf, keepOut, letFly, radiusOf } from "../src/scenes/table/things";
 import { qAxis, qMul } from "../src/scenes/table/kinds";
 import { startNight } from "../src/capture/worldtake";
+import { scriptedSource, type ScriptRow } from "../src/core/inputs";
 
 const clock = clockNumbers();
 const hz = clock.tickHz;
@@ -541,8 +542,8 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
   // ticks. Read at a slow and at a fast hand, and with the hand going on 1.0 m past his head without a stop.
   // "Behind": not where `keepOut` alone puts it for the hand's place on that tick (where it was put before the
   // going round). "Clear": the hand's own place is in no solid on that tick.
-  /** The camera is taken over the felt and carried through the middle of the drawn head and `past` on, `speed` a tick, then 60 ticks at rest. */
-  const carriedPast = (d: Drawn, speed: number, past: number) => {
+  /** The camera is taken over the felt and carried through the middle of the drawn head (or through `via`) and `past` on, `speed` a tick, then 60 ticks at rest. */
+  const carriedPast = (d: Drawn, speed: number, past: number, via: Vec3 = d.p) => {
     const kind = "camera";
     const world: World = emptyWorld(config, config.seed);
     const ctx: Ctx = { config, random: createRandom(config.seed), clock };
@@ -565,8 +566,8 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
       world.hands.right.wrist = { p: [p[0] - o[0], p[1] - o[1], p[2] - o[2]], q: [0, 0, 0, 1] };
     };
     const from = OVER_FELT;
-    const len = far3(from, d.p);
-    const to: Vec3 = [d.p[0] + ((d.p[0] - from[0]) * past) / len, d.p[1] + ((d.p[1] - from[1]) * past) / len, d.p[2] + ((d.p[2] - from[2]) * past) / len];
+    const len = far3(from, via);
+    const to: Vec3 = [via[0] + ((via[0] - from[0]) * past) / len, via[1] + ((via[1] - from[1]) * past) / len, via[2] + ((via[2] - from[2]) * past) / len];
     hand(from);
     world.hands.right.pinch = 1;
     world.hands.right.holds = t.id;
@@ -594,7 +595,7 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
         clearMost = Math.max(clearMost, off);
       }
     }
-    return { most, behind, clearTicks, clearMost, offMost, off: far3(t.p, at) };
+    return { most, behind, clearTicks, clearMost, offMost, off: far3(t.p, at), endClear: far3(keepOut(at, half, radiusOf(t), headsOf(world.men)), at) <= 1e-9 };
   };
   it("carried through the middle of his drawn head at 20, 40, 80 and 160 mm a tick, 0.35 m and 1.0 m on past it: a camera never goes more than 50 mm or 2.5 times the hand's own step in a tick, is never over 0.40 m from the hand, is behind on no more than 20 ticks, away from a hand clear of his head on no more than 8 ticks, and in the hand at the end", () => {
     const lines: string[] = [];
@@ -616,6 +617,30 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
       expect(g.behind, `${said}: ticks behind`).toBeLessThanOrEqual(20);
       expect(g.clearTicks, `${said}: ticks away from a hand that is clear of his head`).toBeLessThanOrEqual(8);
       expect(g.off, `${said}: from the hand at the end`).toBeLessThanOrEqual(0.001);
+    }
+  }, 60000);
+
+  // A HELD THING THROUGH HIS POST UNDER HIS SHOULDERS (the table's list, Dec 8, 2026). Under his shoulders a man
+  // is his post, and a held thing's way round (heldRound) went round heads only: the hand through his seat's
+  // axis put the thing at the post's far side in one tick. The bars are the row's above, at his head.
+  it("carried through his post under his shoulders, through his seat's axis at 0.9 m and 1.0 m, at 20, 40, 80 and 160 mm a tick, 0.35 m on past it: a camera never goes more than 50 mm or 2.5 times the hand's own step in a tick, is never over 0.40 m from the hand, is behind on no more than 20 ticks, away from a hand clear of him on no more than 8 ticks, and in the hand at the end where the hand's place is clear", () => {
+    const lines: string[] = [];
+    const got: { said: string; speed: number; g: ReturnType<typeof carriedPast> }[] = [];
+    for (const h of [0.9, 1.0]) {
+      for (const speed of [0.02, 0.04, 0.08, 0.16]) {
+        const g = carriedPast(UPRIGHT, speed, 0.35, [SEAT[0], h, SEAT[1]]);
+        const said = `through his seat's axis at ${h.toFixed(1)} m, ${(speed * 1000).toFixed(0)} mm a tick`;
+        got.push({ said, speed, g });
+        lines.push(`${said}: largest step ${(g.most * 1000).toFixed(1)} mm; from the hand at the most ${(g.offMost * 1000).toFixed(1)} mm; behind on ${g.behind} ticks; away from a hand clear of him on ${g.clearTicks} ticks, ${(g.clearMost * 1000).toFixed(1)} mm at the most; at the end ${(g.off * 1000).toFixed(1)} mm from the hand, the hand's place clear ${g.endClear}`);
+      }
+    }
+    console.log(`MEASURED a camera held in the right hand and carried from over the felt through Vince's post under his shoulders (his drawn head upright) and 0.35 m on past it, then 60 ticks at rest:\n  ${lines.join("\n  ")}`);
+    for (const { said, speed, g } of got) {
+      expect(g.most, `${said}: its largest step in a tick`).toBeLessThanOrEqual(Math.max(0.05, 2.5 * speed));
+      expect(g.offMost, `${said}: from the hand at the most`).toBeLessThanOrEqual(0.4);
+      expect(g.behind, `${said}: ticks behind`).toBeLessThanOrEqual(20);
+      expect(g.clearTicks, `${said}: ticks away from a hand that is clear of him`).toBeLessThanOrEqual(8);
+      if (g.endClear) expect(g.off, `${said}: from the hand at the end`).toBeLessThanOrEqual(0.001);
     }
   }, 60000);
 
@@ -705,8 +730,8 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
   // put there in one tick: what a held thing did before it went round (carriedPast, above). The bars are that
   // row's own: no step in a tick over 50 mm or 2.5 times the hand's; never over 0.4 m from where it sits by
   // the hand; no more than 8 ticks away from a hand that is clear of him; at the hand at the end.
-  /** The fan is taken over the felt and carried through the middle of the drawn head and `past` on, `speed` a tick, then 60 ticks at rest. */
-  const fanCarriedPast = (d: Drawn, speed: number, past: number) => {
+  /** The fan is taken over the felt and carried through the middle of the drawn head (or through `via`) and `past` on, `speed` a tick, then 60 ticks at rest. */
+  const fanCarriedPast = (d: Drawn, speed: number, past: number, via: Vec3 = d.p) => {
     const world: World = emptyWorld(config, config.seed);
     const ctx: Ctx = { config, random: createRandom(config.seed), clock };
     (world.men.Vince as unknown as { headDrawn?: Drawn }).headDrawn = d;
@@ -735,8 +760,8 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
     const cards = world.things.list.filter((t) => t.kind === "card" && t.data.seat === "You" && spotOf(t) === "fan").sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
     const sat = cards.map((t): Vec3 => [t.p[0] - from[0], t.p[1] - from[1], t.p[2] - from[2]]);
     const mid = Math.floor(cards.length / 2);
-    const len = far3(from, d.p);
-    const to: Vec3 = [d.p[0] + ((d.p[0] - from[0]) * past) / len, d.p[1] + ((d.p[1] - from[1]) * past) / len, d.p[2] + ((d.p[2] - from[2]) * past) / len];
+    const len = far3(from, via);
+    const to: Vec3 = [via[0] + ((via[0] - from[0]) * past) / len, via[1] + ((via[1] - from[1]) * past) / len, via[2] + ((via[2] - from[2]) * past) / len];
     const n = Math.max(1, Math.ceil(far3(from, to) / speed));
     const inv: Quat = [-d.q[0], -d.q[1], -d.q[2], d.q[3]];
     const cardLong = kindOf("card").size[2];
@@ -768,7 +793,13 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
       offMost = Math.max(offMost, off);
       if (clear && off > 0.001) clearTicks++;
     }
-    return { n: cards.length, most, inHead, parted, clearTicks, offMost, off: far3(cards[mid].p, [at[0] + sat[mid][0], at[1] + sat[mid][1], at[2] + sat[mid][2]]) };
+    // At the end: is the place where the fan sits by the hand clear of every solid, for every card.
+    let endClear = true;
+    for (let k = 0; k < cards.length; k++) {
+      const sits: Vec3 = [at[0] + sat[k][0], at[1] + sat[k][1], at[2] + sat[k][2]];
+      if (far3(keepOut(sits, cardLong / 2, cardLong / 2, headsOf(world.men)), sits) > 1e-9) endClear = false;
+    }
+    return { n: cards.length, most, inHead, parted, clearTicks, offMost, endClear, off: far3(cards[mid].p, [at[0] + sat[mid][0], at[1] + sat[mid][1], at[2] + sat[mid][2]]) };
   };
   it("the fan carried through the middle of his drawn head and on past it goes round his head, not to its far side in one tick: at 20, 40, 80 and 160 mm a tick, upright and leaning, 0.35 m and 1.0 m past, no step of the middle card over 50 mm or 2.5 times the hand's; no card's middle in his head; the fan stays one fan; at the hand at the end", () => {
     const lines: string[] = [];
@@ -794,6 +825,160 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
       expect(g.most, `${said}: the middle card's largest step in a tick`).toBeLessThanOrEqual(Math.max(0.05, 2.5 * speed));
     }
   }, 60000);
+
+  // THE FAN CARRIED THROUGH HIS POST UNDER HIS SHOULDERS (the worst difference left on the table's list, Dec 8,
+  // 2026). Under his shoulders a man is his post (things.ts, keepOut), and the fan's way round (heldRound) went
+  // round heads only: carried through his seat's axis the fan was put at the post's far side in one tick, as it
+  // was at his head before the fan's mend. The bars are the fan's own, of the row above.
+  it("the fan carried through his post under his shoulders and on past it goes round his post, not to its far side in one tick: through his seat's axis at 0.9 m and 1.0 m, at 20, 40, 80 and 160 mm a tick, 0.35 m past, no step of the middle card over 50 mm or 2.5 times the hand's; the fan stays one fan; at the hand at the end where the hand's place is clear", () => {
+    const lines: string[] = [];
+    const got: { said: string; speed: number; g: ReturnType<typeof fanCarriedPast> }[] = [];
+    for (const h of [0.9, 1.0]) {
+      for (const speed of [0.02, 0.04, 0.08, 0.16]) {
+        const g = fanCarriedPast(UPRIGHT, speed, 0.35, [SEAT[0], h, SEAT[1]]);
+        const said = `through his seat's axis at ${h.toFixed(1)} m, ${(speed * 1000).toFixed(0)} mm a tick`;
+        got.push({ said, speed, g });
+        lines.push(`${said}: the middle card's largest step ${(g.most * 1000).toFixed(1)} mm; from where it sits by the hand at the most ${(g.offMost * 1000).toFixed(1)} mm; a card's middle in his head on ${g.inHead} ticks; parted from the middle card by ${(g.parted * 1000).toFixed(1)} mm at the most; away from a hand clear of him on ${g.clearTicks} ticks; at the end ${(g.off * 1000).toFixed(1)} mm from the hand, the hand's place clear ${g.endClear}`);
+      }
+    }
+    console.log(`MEASURED the fan held in the right hand and carried from over the felt through Vince's post under his shoulders (his drawn head upright) and 0.35 m on past it, then 60 ticks at rest:\n  ${lines.join("\n  ")}`);
+    for (const { said, speed, g } of got) {
+      expect(g.n, `${said}: cards in the fan`).toBe(5);
+      expect(g.inHead, `${said}: ticks with a card's middle in his head`).toBe(0);
+      expect(g.parted, `${said}: a card, parted from the middle card`).toBeLessThanOrEqual(0.005);
+      expect(g.offMost, `${said}: from where it sits by the hand at the most`).toBeLessThanOrEqual(0.4);
+      expect(g.clearTicks, `${said}: ticks away from a hand that is clear of him`).toBeLessThanOrEqual(8);
+      if (g.endClear) expect(g.off, `${said}: from the hand at the end`).toBeLessThanOrEqual(0.001);
+      expect(g.most, `${said}: the middle card's largest step in a tick`).toBeLessThanOrEqual(Math.max(0.05, 2.5 * speed));
+    }
+  }, 60000);
+
+  // THE SAME ON THE NIGHT'S OWN TICK (the lead's B3331 (1), Dec 8, 2026: "when it is pushed you read it in the
+  // fan's mend, with a row on the page's own tick"). The rows above say his head to the table by hand. Here
+  // nothing is said by hand: a night of the page's own systems (startNight, the preset hand.before-draw, the
+  // seed of the config, nobody playing for the player), the right hand by a script of inputs: to the player's
+  // row, the fan taken by name, lifted to over the felt, then carried at `speed` a tick through the middle of
+  // Vince's head where world.men.Vince.headDrawn says it on the tick the carry begins, and `past` on. Each tick
+  // is read against the head the world says on that tick.
+  const fanInNight = (speed: number, past: number, man: "Vince" | "Donnie" = "Vince") => {
+    const n = startNight({ preset: "hand.before-draw", seed: config.seed, mode: "capture", autoplay: false });
+    const world = n.engine.world;
+    const head = (): Drawn | undefined => (world.men[man] as unknown as { headDrawn?: Drawn }).headDrawn;
+    const d0 = head();
+    if (!d0) return { said: false, n: 0, held: false, most: 0, mostAt: -1, inHead: 0, ticks: 0, headMoved: 0, off: Infinity, least: Infinity };
+    const p0: Vec3 = [d0.p[0], d0.p[1], d0.p[2]];
+    const o = HAND.gripOffset;
+    const t0 = world.tick;
+    const LEAD = 80;
+    // Over the felt, on the man's side of the table's middle.
+    const from: Vec3 = [p0[0] < 0 ? -0.2 : 0.2, 1.3, 0.25];
+    const len = far3(from, p0);
+    const to: Vec3 = [p0[0] + ((p0[0] - from[0]) * past) / len, p0[1] + ((p0[1] - from[1]) * past) / len, p0[2] + ((p0[2] - from[2]) * past) / len];
+    const steps = Math.max(1, Math.ceil(far3(from, to) / speed));
+    const mine = world.things.list.filter((t) => t.kind === "card" && t.data.seat === "You");
+    const mid0: Vec3 = [0, 1, 2].map((k) => mine.reduce((sum, t) => sum + t.p[k], 0) / Math.max(1, mine.length)) as Vec3;
+    const at0: Vec3 = [mid0[0], mid0[1] + 0.01, mid0[2]];
+    const rows: ScriptRow[] = [];
+    const hand = (tick: number, p: Vec3) => rows.push({ tick: t0 + tick, right: { tracked: true, wrist: { p: [p[0] - o[0], p[1] - o[1], p[2] - o[2]], q: [0, 0, 0, 1] }, pinch: 1, holds: FAN_ID } });
+    const between = (a: Vec3, b: Vec3, u: number): Vec3 => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
+    hand(0, at0);
+    for (let i = 1; i <= 30; i++) hand(10 + i, between(at0, from, i / 30));
+    for (let i = 1; i <= steps; i++) hand(LEAD + i, between(from, to, i / steps));
+    n.setSource(scriptedSource(rows, config));
+    const fan = () => world.things.list.filter((t) => t.kind === "card" && t.data.seat === "You" && spotOf(t) === "fan").sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
+    let was: Vec3 | null = null;
+    let most = 0;
+    let mostAt = -1;
+    let inHead = 0;
+    let held = false;
+    let headMoved = 0;
+    let least = Infinity;
+    let cards = 0;
+    for (let i = 1; i <= LEAD + steps + 60; i++) {
+      n.engine.step(1);
+      const c = fan();
+      const m = c[Math.floor(c.length / 2)];
+      const d = head();
+      if (world.hands.right.holds === FAN_ID) held = true;
+      if (!m || !d) { was = null; continue; }
+      cards = c.length;
+      if (was && i > LEAD + 1) {
+        const st = far3(m.p, was);
+        if (st > most) { most = st; mostAt = i; }
+      }
+      was = [m.p[0], m.p[1], m.p[2]];
+      if (i <= LEAD) continue;
+      headMoved = Math.max(headMoved, far3(d.p, p0));
+      const inv: Quat = [-d.q[0], -d.q[1], -d.q[2], d.q[3]];
+      let inNow = false;
+      for (const t of c) {
+        const own = turned(inv, [t.p[0] - d.p[0], t.p[1] - d.p[1], t.p[2] - d.p[2]]);
+        const at = Math.sqrt((own[0] / d.halfM[0]) ** 2 + (own[1] / d.halfM[1]) ** 2 + (own[2] / d.halfM[2]) ** 2);
+        least = Math.min(least, at);
+        if (at < 1) inNow = true;
+      }
+      if (inNow) inHead++;
+    }
+    const c = fan();
+    const m = c[Math.floor(c.length / 2)];
+    const end = between(from, to, 1);
+    return { said: true, n: cards, held, most, mostAt, inHead, ticks: LEAD + steps + 60, headMoved, off: m ? far3(m.p, end) : Infinity, least };
+  };
+  it("on the night's own tick, with his head as the world says it (world.men.Vince.headDrawn, nothing said by hand): the fan carried through the middle of Vince's head at 20 and 40 mm a tick and 0.35 m past goes round it: no step of the middle card over 50 mm or 2.5 times the hand's, and no card's middle in his head on any tick", () => {
+    const lines: string[] = [];
+    const got: { said: string; speed: number; g: ReturnType<typeof fanInNight> }[] = [];
+    for (const speed of [0.02, 0.04]) {
+      const g = fanInNight(speed, 0.35);
+      const said = `${(speed * 1000).toFixed(0)} mm a tick, 0.35 m past`;
+      got.push({ said, speed, g });
+      lines.push(`${said}: his head said ${g.said}; the fan in the hand ${g.held}, ${g.n} cards; ${g.ticks} ticks; the middle card's largest step ${(g.most * 1000).toFixed(1)} mm (tick ${g.mostAt} of the script); a card's middle in his head on ${g.inHead} ticks, the nearest ${g.least.toFixed(3)} of the way from his head's middle to its skin; his head's middle moved ${(g.headMoved * 1000).toFixed(1)} mm at the most from where the carry was aimed`);
+    }
+    console.log(`MEASURED a night of the page's own systems (hand.before-draw, seed ${config.seed}), the fan carried by a script of inputs through the middle of Vince's head as the world says it:\n  ${lines.join("\n  ")}`);
+    for (const { said, speed, g } of got) {
+      expect(g.said, `${said}: the world says Vince's drawn head`).toBe(true);
+      expect(g.held, `${said}: the fan is in the hand`).toBe(true);
+      expect(g.n, `${said}: cards in the fan`).toBe(5);
+      expect(g.inHead, `${said}: ticks with a card's middle in his head`).toBe(0);
+      expect(g.most, `${said}: the middle card's largest step in a tick`).toBeLessThanOrEqual(Math.max(0.05, 2.5 * speed));
+    }
+  }, 120000);
+
+  // DONNIE, WITH VINCE'S BAR (the lead's B3500 (1), B3538 (2), Dec 8, 2026: "a row for Donnie with Vince's bar of
+  // 50 mm, red first"). The same night, the same script, through the middle of Donnie's head as the world says it.
+  it("on the night's own tick, with his head as the world says it (world.men.Donnie.headDrawn, nothing said by hand): the fan carried through the middle of Donnie's head at 20 and 40 mm a tick and 0.35 m past goes round it: no step of the middle card over 50 mm or 2.5 times the hand's, and no card's middle in his head on any tick", () => {
+    const lines: string[] = [];
+    const got: { said: string; speed: number; g: ReturnType<typeof fanInNight> }[] = [];
+    for (const speed of [0.02, 0.04]) {
+      const g = fanInNight(speed, 0.35, "Donnie");
+      const said = `${(speed * 1000).toFixed(0)} mm a tick, 0.35 m past`;
+      got.push({ said, speed, g });
+      lines.push(`${said}: his head said ${g.said}; the fan in the hand ${g.held}, ${g.n} cards; ${g.ticks} ticks; the middle card's largest step ${(g.most * 1000).toFixed(1)} mm (tick ${g.mostAt} of the script); a card's middle in his head on ${g.inHead} ticks, the nearest ${g.least.toFixed(3)} of the way from his head's middle to its skin`);
+    }
+    console.log(`MEASURED a night of the page's own systems (hand.before-draw, seed ${config.seed}), the fan carried by a script of inputs through the middle of Donnie's head as the world says it:\n  ${lines.join("\n  ")}`);
+    for (const { said, speed, g } of got) {
+      expect(g.said, `${said}: the world says Donnie's drawn head`).toBe(true);
+      expect(g.held, `${said}: the fan is in the hand`).toBe(true);
+      expect(g.n, `${said}: cards in the fan`).toBe(5);
+      expect(g.inHead, `${said}: ticks with a card's middle in his head`).toBe(0);
+      expect(g.most, `${said}: the middle card's largest step in a tick`).toBeLessThanOrEqual(Math.max(0.05, 2.5 * speed));
+    }
+  }, 120000);
+
+  // A PRINT, NO BAR (the lead's B3483 (1), Dec 8, 2026: "print the same at 80 and 160 mm a tick and on Donnie's
+  // head, no bar"). What is held here is only that the read was made: the world says the head and the fan is in
+  // the hand. The numbers are printed.
+  it("a print, no bar: the same carry in a night at 80 and 160 mm a tick through Vince's head, and at 20, 40, 80 and 160 mm a tick through Donnie's, each as the world says it", () => {
+    const lines: string[] = [];
+    for (const [man, speeds] of [["Vince", [0.08, 0.16]], ["Donnie", [0.02, 0.04, 0.08, 0.16]]] as const) {
+      for (const speed of speeds) {
+        const g = fanInNight(speed, 0.35, man);
+        lines.push(`${man}, ${(speed * 1000).toFixed(0)} mm a tick, 0.35 m past: ${g.ticks} ticks, ${g.n} cards; the middle card's largest step ${(g.most * 1000).toFixed(1)} mm (tick ${g.mostAt} of the script; the row's bar for Vince at this speed would be ${(Math.max(0.05, 2.5 * speed) * 1000).toFixed(0)} mm); a card's middle in his head on ${g.inHead} ticks, the nearest ${g.least.toFixed(3)} of the way from his head's middle to its skin; his head's middle moved ${(g.headMoved * 1000).toFixed(1)} mm at the most from where the carry was aimed`);
+        expect(g.said, `${man}, ${speed}: the world says his drawn head`).toBe(true);
+        expect(g.held, `${man}, ${speed}: the fan is in the hand`).toBe(true);
+      }
+    }
+    console.log(`MEASURED, no bar: a night of the page's own systems (hand.before-draw, seed ${config.seed}), the fan carried by a script of inputs through the middle of a man's head as the world says it:\n  ${lines.join("\n  ")}`);
+  }, 240000);
 
   // LETGO'S WAYS AGAINST HIS HEAD (the lead's B3042 (4), B3065 (4)). A thing one of the five lets go where no
   // fall is let goes to its home on a computed way (letgo.ts, liftedWay): straight, or up, level and down, round
@@ -1063,7 +1248,10 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
     expect(keys.met, "the keys: places with a head's skin inside their outline where they are held").toBe(0);
   }, 120000);
 
-  it.fails("the night's own world says each man's drawn head (world.men.<man>.headDrawn, a middle, a turn and three half sizes) after its first 200 ticks: NOT MET (B2950)", () => {
+  // The mark "NOT MET (B2950)" stood on this row until the men's builder's world.men.{Vince, Donnie}.headDrawn
+  // (agent/men-headdrawn-on-sal2, 8ff99f92) was merged; struck by the lead's B3410 (Dec 8, 2026), after the mark
+  // was read failing on the merge (the body passing).
+  it("the night's own world says each man's drawn head (world.men.<man>.headDrawn, a middle, a turn and three half sizes) after its first 200 ticks", () => {
     const n = startNight({ preset: "night.first", seed: 2, mode: "capture", autoplay: true });
     for (let i = 0; i < 200; i++) n.engine.step(1);
     const men = n.engine.world.men as unknown as Record<string, { headDrawn?: Drawn } | undefined>;
