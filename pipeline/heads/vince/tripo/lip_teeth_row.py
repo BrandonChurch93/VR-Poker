@@ -6,6 +6,12 @@ no clip goes over jawOpen 0.443 and the laugh peaks at 0.50, but a later line mu
 the teeth): at jawOpen 0.5 to 1 in steps of 0.1 the lip's lower edge does not pass under the upper teeth's lower edge,
 and no point of the lip stands behind a tooth's front.
 
+The steps now run over the whole 0 to 1 by 0.1 (lead's B3337 (1), B3350), with three more between them: 0.28 (the
+laugh's peak for Vince, STATED by the faces' owner in B3341 (2)), 0.3843 (the greatest jawOpen the page gives Vince,
+STATED there: line C6.07, frame 14) and 0.4843 (that and 0.1 over: the lead's bound for a name). No step is taken out.
+The row is met only when every step to 1.0 is met; beside it the record says whether every step up to 0.4843 is met
+(metUpToTheBoundForAName) and names each step over it that is not.
+
 Read on the two files themselves, no picture drawn: the laugh's face laid (presets.json's laugh) with jawOpen at each
 step, seen from the seat's eye (across and up from an eye at seatYawDeg, seatPitchDeg to the head, as upper_front.py
 reads it). The upper lip is the head's skin before the line (not the skin behind the lips) that at rest stands over the
@@ -23,7 +29,7 @@ Writes "zero +changes" only when git status is empty.
 import json, os, struct, subprocess, sys
 import numpy as np
 sys.dont_write_bytecode = True
-K = {"jawOpenSteps": [0.5, 0.6, 0.7, 0.8, 0.9, 1.0], "seatYawDeg": -17.8, "seatPitchDeg": 4.2, "lipOverTheLineMostM": 0.03, "lineNotWithTheJawM": 0.008, "frontZOverM": 0.02, "binM": 0.0005, "gridM": 0.0001, "behindOverM": 0.0001}
+K = {"jawOpenSteps": [0.0, 0.1, 0.2, 0.28, 0.3, 0.3843, 0.4, 0.4843, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0], "theGreatestJawOpenThePageGivesVinceStated": 0.3843, "theBoundForAName": 0.4843, "seatYawDeg": -17.8, "seatPitchDeg": 4.2, "lipOverTheLineMostM": 0.03, "lineNotWithTheJawM": 0.008, "frontZOverM": 0.02, "binM": 0.0005, "gridM": 0.0001, "behindOverM": 0.0001}
 HERE = os.path.dirname(os.path.abspath(__file__))
 DT = {5126: "<f4", 5121: "u1", 5123: "<u2", 5125: "<u4"}; W = {"SCALAR": 1, "VEC3": 3, "VEC4": 4, "VEC2": 2}
 
@@ -91,11 +97,13 @@ def one(glb):
 if __name__ == "__main__":
     src, outp = sys.argv[1:3]; git = lambda *a: subprocess.run(["git", "-C", HERE] + list(a), capture_output=True, text=True).stdout.strip()
     rec = {"what": __doc__.split("\n\n")[1].replace("\n", " "), "commit": git("rev-parse", "HEAD"), "changes": "zero +changes" if not git("status", "--porcelain") else "+changes", "headMirrored": False, "reads": K, "tiers": {}}; bad = []
+    low = []
     for t in ("film", "rough"):
         R = one(os.path.join(src, "vince-head.%s.glb" % t)); rec["tiers"][t] = R
         for s in R["steps"]:
-            if s["placesWhereTheLipsEdgeIsUnderTheTeethsEdge"]: bad.append("%s at jawOpen %.1f: the lip's lower edge is under the upper teeth's lower edge at %d places across, by %.2f mm at the most" % (t, s["jawOpen"], s["placesWhereTheLipsEdgeIsUnderTheTeethsEdge"], s["mostUnderMm"]))
-            if s["pointsOfTheLipBehindATeethsFront"]: bad.append("%s at jawOpen %.1f: %d points of the lip stand behind a tooth's front, by %.2f mm at the most" % (t, s["jawOpen"], s["pointsOfTheLipBehindATeethsFront"], s["mostBehindMm"]))
-        print("lip_teeth_row", t, "; ".join("%.1f: under %d, clear %.2f mm, behind %d" % (s["jawOpen"], s["placesWhereTheLipsEdgeIsUnderTheTeethsEdge"], s["leastClearanceMm"], s["pointsOfTheLipBehindATeethsFront"]) for s in R["steps"]))
-    rec["met"] = not bad; rec["notMet"] = bad; json.dump(rec, open(outp, "w"), indent=1)
-    print("lip_teeth_row: " + ("met" if not bad else "NOT MET: " + "; ".join(bad)))
+            if s["placesWhereTheLipsEdgeIsUnderTheTeethsEdge"]: bad.append("%s at jawOpen %.4g: the lip's lower edge is under the upper teeth's lower edge at %d places across, by %.2f mm at the most" % (t, s["jawOpen"], s["placesWhereTheLipsEdgeIsUnderTheTeethsEdge"], s["mostUnderMm"]))
+            if s["pointsOfTheLipBehindATeethsFront"]: bad.append("%s at jawOpen %.4g: %d points of the lip stand behind a tooth's front, by %.2f mm at the most" % (t, s["jawOpen"], s["pointsOfTheLipBehindATeethsFront"], s["mostBehindMm"]))
+            if s["jawOpen"] <= K["theBoundForAName"] + 1e-9 and (s["placesWhereTheLipsEdgeIsUnderTheTeethsEdge"] or s["pointsOfTheLipBehindATeethsFront"]): low.append("%s at jawOpen %.4g" % (t, s["jawOpen"]))
+        print("lip_teeth_row", t, "; ".join("%.4g: under %d, clear %.2f mm, behind %d" % (s["jawOpen"], s["placesWhereTheLipsEdgeIsUnderTheTeethsEdge"], s["leastClearanceMm"], s["pointsOfTheLipBehindATeethsFront"]) for s in R["steps"]))
+    rec["met"] = not bad; rec["notMet"] = bad; rec["metUpToTheBoundForAName"] = not low; rec["notMetUpToTheBoundForAName"] = low; json.dump(rec, open(outp, "w"), indent=1)
+    print("lip_teeth_row: " + ("met" if not bad else "NOT MET: " + "; ".join(bad)) + " | up to the bound for a name, 0.4843: " + ("met" if not low else "NOT MET: " + "; ".join(low)))
