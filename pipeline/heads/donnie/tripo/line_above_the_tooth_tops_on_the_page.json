@@ -657,5 +657,884 @@
   "columnsWhereThePxRightAboveIsDark": 0,
   "medianOfTheLeastLumAbove": 82.4,
   "leastOfTheLeastLumAbove": 41.1
+ },
+ "trials": {
+  "upperLipStripBehindTheFrontNotLanded": {
+   "says": "a trial pair under /tmp, not landed, named to no one: upper_lip_strip_behind_the_front_at_a_mix.py on the landed pair (film sha256 c79d6710, rough sha256 dcc8dfe6); the same reader, boxes and stills' state as the tiers' entries",
+   "film": {
+    "headSha256": "5546e5c3faa0b118ef1d19600b727cf2874f0a5244b74caf5dbd1c3689807a5f",
+    "gl": {
+     "still": {
+      "file": "film.laugh.png",
+      "sha256": "e7fbe979c8c59b40eb70591cfc3e2b6c82727c8d5b2500c4e9edce3281e517d8"
+     },
+     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+     "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+     "face": {
+      "name": "laughPeakA62f",
+      "shapes": {
+       "jawOpen": 0.6,
+       "mouthSmileLeft": 1,
+       "mouthSmileRight": 1,
+       "cheekSquintLeft": 0.75,
+       "cheekSquintRight": 0.75,
+       "mouthLowerDownLeft": 1,
+       "mouthLowerDownRight": 1,
+       "mouthUpperUpLeft": 0.25,
+       "mouthUpperUpRight": 0.25,
+       "browOuterUpLeft": 0.34,
+       "browOuterUpRight": 0.38,
+       "browInnerUp": 0.36
+      },
+      "shapesSetOnHowManyMeshes": {
+       "jawOpen": 3,
+       "mouthSmileLeft": 1,
+       "mouthSmileRight": 1,
+       "mouthLowerDownLeft": 1,
+       "mouthLowerDownRight": 1,
+       "mouthUpperUpLeft": 1,
+       "mouthUpperUpRight": 1,
+       "browInnerUp": 1,
+       "browOuterUpLeft": 1,
+       "browOuterUpRight": 1,
+       "cheekSquintLeft": 1,
+       "cheekSquintRight": 1
+      },
+      "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+     },
+     "columnsWithATeethsTop": 148,
+     "columnsWhoseFirstToothLikePxIsNotTheToothsTop": 78,
+     "columnsWithALine": 0,
+     "linesDarkPx": 0,
+     "columnsWhereThePxRightAboveIsDark": 0,
+     "medianOfTheLeastLumAbove": 79.1,
+     "leastOfTheLeastLumAbove": 41.7,
+     "columnsWithALineAtX": []
+    },
+    "ss": {
+     "still": {
+      "file": "film.laugh.ss.png",
+      "sha256": "693420ceaf5dbbddcee0465f3d8156889f682ed12c1380b34f63263956a878df"
+     },
+     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+     "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+     "face": {
+      "name": "laughPeakA62f",
+      "shapes": {
+       "jawOpen": 0.6,
+       "mouthSmileLeft": 1,
+       "mouthSmileRight": 1,
+       "cheekSquintLeft": 0.75,
+       "cheekSquintRight": 0.75,
+       "mouthLowerDownLeft": 1,
+       "mouthLowerDownRight": 1,
+       "mouthUpperUpLeft": 0.25,
+       "mouthUpperUpRight": 0.25,
+       "browOuterUpLeft": 0.34,
+       "browOuterUpRight": 0.38,
+       "browInnerUp": 0.36
+      },
+      "shapesSetOnHowManyMeshes": {
+       "jawOpen": 3,
+       "mouthSmileLeft": 1,
+       "mouthSmileRight": 1,
+       "mouthLowerDownLeft": 1,
+       "mouthLowerDownRight": 1,
+       "mouthUpperUpLeft": 1,
+       "mouthUpperUpRight": 1,
+       "browInnerUp": 1,
+       "browOuterUpLeft": 1,
+       "browOuterUpRight": 1,
+       "cheekSquintLeft": 1,
+       "cheekSquintRight": 1
+      },
+      "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+     },
+     "columnsWithATeethsTop": 148,
+     "columnsWhoseFirstToothLikePxIsNotTheToothsTop": 74,
+     "columnsWithALine": 0,
+     "linesDarkPx": 0,
+     "columnsWhereThePxRightAboveIsDark": 0,
+     "medianOfTheLeastLumAbove": 78.2,
+     "leastOfTheLeastLumAbove": 41.6,
+     "columnsWithALineAtX": []
+    },
+    "builtBy": {
+     "tool": "pipeline/heads/donnie/tripo/upper_lip_strip_behind_the_front_at_a_mix.py",
+     "read": {
+      "file": "donnie-head.film.glb",
+      "sha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+      "bytes": 9906040
+     },
+     "mix": {
+      "jawOpen": 0.6,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "mouthUpperUpLeft": 0.25,
+      "mouthUpperUpRight": 0.25
+     },
+     "pairs": [
+      [
+       "mouthSmileLeft",
+       "mouthSmileRight"
+      ],
+      [
+       "mouthUpperUpLeft",
+       "mouthUpperUpRight"
+      ],
+      [
+       "cheekSquintLeft",
+       "cheekSquintRight"
+      ],
+      [
+       "jawOpen"
+      ]
+     ],
+     "leanDeg": -40.0,
+     "frontOverMm": 0.3,
+     "frontUnderMm": 3.5,
+     "fadeMm": [
+      40.0,
+      48.0
+     ],
+     "upperLoopPlaces": 36,
+     "stripPlaces": 36,
+     "frontsLowestPlaces": 14,
+     "placesMoved": 50,
+     "laterMostMm": 2.0,
+     "placesWithAMoveLeftOver": 9,
+     "mostLeftOverAtTheMixMm": 0.702,
+     "leftOverInAllMm": 2.62,
+     "mostMoveAtTheMixMm": 3.431,
+     "mmOverTheEdgesHeightAtTheMixUnderTheFadesStart": {
+      "strip": {
+       "before": {
+        "places": 36,
+        "least": 0.46,
+        "median": 1.9,
+        "most": 3.43
+       },
+       "after": {
+        "places": 36,
+        "least": -0.0,
+        "median": 0.0,
+        "most": 0.7
+       }
+      },
+      "frontsLowest": {
+       "before": {
+        "places": 14,
+        "least": 0.83,
+        "median": 2.35,
+        "most": 3.42
+       },
+       "after": {
+        "places": 14,
+        "least": 0.3,
+        "median": 0.3,
+        "most": 0.52
+       }
+      }
+     },
+     "stripsRestNormalLeansUpDeg": {
+      "least": -66.1,
+      "most": -41.4
+     },
+     "frontsLowestRestNormalLeansUpDeg": {
+      "least": -27.2,
+      "median": -23.1,
+      "most": -16.1
+     },
+     "mmOverTheEdgesHeightWithEachPairAloneAtWeight1UnderTheFadesStart": {
+      "mouthSmileLeft,mouthSmileRight": {
+       "strip": {
+        "before": {
+         "least": -0.41,
+         "median": 1.66,
+         "most": 3.13
+        },
+        "after": {
+         "least": -0.41,
+         "median": 0.38,
+         "most": 1.47
+        }
+       },
+       "frontsLowest": {
+        "before": {
+         "least": 0.86,
+         "median": 2.92,
+         "most": 4.0
+        },
+        "after": {
+         "least": 0.3,
+         "median": 1.38,
+         "most": 1.74
+        }
+       }
+      },
+      "mouthUpperUpLeft,mouthUpperUpRight": {
+       "strip": {
+        "before": {
+         "least": 0.86,
+         "median": 2.7,
+         "most": 10.71
+        },
+        "after": {
+         "least": 0.41,
+         "median": 1.07,
+         "most": 8.78
+        }
+       },
+       "frontsLowest": {
+        "before": {
+         "least": 4.17,
+         "median": 5.24,
+         "most": 6.37
+        },
+        "after": {
+         "least": 2.97,
+         "median": 3.74,
+         "most": 4.37
+        }
+       }
+      },
+      "cheekSquintLeft,cheekSquintRight": {
+       "strip": {
+        "before": {
+         "least": -0.14,
+         "median": 0.93,
+         "most": 2.56
+        },
+        "after": {
+         "least": -0.27,
+         "median": 0.67,
+         "most": 2.4
+        }
+       },
+       "frontsLowest": {
+        "before": {
+         "least": 2.33,
+         "median": 3.68,
+         "most": 4.37
+        },
+        "after": {
+         "least": 2.33,
+         "median": 3.38,
+         "most": 4.24
+        }
+       }
+      },
+      "jawOpen": {
+       "strip": {
+        "before": {
+         "least": -2.42,
+         "median": 0.3,
+         "most": 6.48
+        },
+        "after": {
+         "least": -2.42,
+         "median": 0.29,
+         "most": 4.88
+        }
+       },
+       "frontsLowest": {
+        "before": {
+         "least": 0.94,
+         "median": 2.54,
+         "most": 3.54
+        },
+        "after": {
+         "least": 0.94,
+         "median": 2.54,
+         "most": 3.31
+        }
+       }
+      }
+     },
+     "byShape": {
+      "cheekSquintLeft": {
+       "pointsChanged": 48,
+       "mostMm": 0.321,
+       "mmAtTheMixInAll": 5.31
+      },
+      "cheekSquintRight": {
+       "pointsChanged": 48,
+       "mostMm": 0.278,
+       "mmAtTheMixInAll": 3.73
+      },
+      "jawOpen": {
+       "pointsChanged": 14,
+       "mostMm": 2.0,
+       "mmAtTheMixInAll": 7.09
+      },
+      "mouthSmileLeft": {
+       "pointsChanged": 45,
+       "mostMm": 1.288,
+       "mmAtTheMixInAll": 31.32
+      },
+      "mouthSmileRight": {
+       "pointsChanged": 45,
+       "mostMm": 2.026,
+       "mmAtTheMixInAll": 28.64
+      },
+      "mouthUpperUpLeft": {
+       "pointsChanged": 50,
+       "mostMm": 1.79,
+       "mmAtTheMixInAll": 10.37
+      },
+      "mouthUpperUpRight": {
+       "pointsChanged": 50,
+       "mostMm": 1.477,
+       "mmAtTheMixInAll": 8.42
+      }
+     },
+     "mostAnyOtherShapeChangedMm": 0.0,
+     "pointsAtRestMovedMostMm": 0.0,
+     "upperLoopsPointsMovedAtTheMixMostMm": 0.0,
+     "wrote": {
+      "file": "l4.film.glb",
+      "sha256": "5546e5c3faa0b118ef1d19600b727cf2874f0a5244b74caf5dbd1c3689807a5f",
+      "bytes": 9906040
+     }
+    }
+   },
+   "rough": {
+    "headSha256": "737eec1f1bf5710a4128fd0ebcae5aa8211d5bbee93fd047ee215f8da0b12830",
+    "gl": {
+     "still": {
+      "file": "rough.laugh.png",
+      "sha256": "53c9796934a32f010242e391d10f94a58b5b5ba8496a48bd819b50b39ea8fbfe"
+     },
+     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+     "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+     "face": {
+      "name": "laughPeakA62f",
+      "shapes": {
+       "jawOpen": 0.6,
+       "mouthSmileLeft": 1,
+       "mouthSmileRight": 1,
+       "cheekSquintLeft": 0.75,
+       "cheekSquintRight": 0.75,
+       "mouthLowerDownLeft": 1,
+       "mouthLowerDownRight": 1,
+       "mouthUpperUpLeft": 0.25,
+       "mouthUpperUpRight": 0.25,
+       "browOuterUpLeft": 0.34,
+       "browOuterUpRight": 0.38,
+       "browInnerUp": 0.36
+      },
+      "shapesSetOnHowManyMeshes": {
+       "jawOpen": 2,
+       "mouthSmileLeft": 1,
+       "mouthSmileRight": 2,
+       "mouthLowerDownLeft": 1,
+       "mouthLowerDownRight": 1,
+       "mouthUpperUpLeft": 1,
+       "mouthUpperUpRight": 1,
+       "browInnerUp": 1,
+       "browOuterUpLeft": 1,
+       "browOuterUpRight": 1,
+       "cheekSquintLeft": 1,
+       "cheekSquintRight": 1
+      },
+      "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+     },
+     "columnsWithATeethsTop": 167,
+     "columnsWhoseFirstToothLikePxIsNotTheToothsTop": 101,
+     "columnsWithALine": 96,
+     "linesDarkPx": 193,
+     "columnsWhereThePxRightAboveIsDark": 60,
+     "medianOfTheLeastLumAbove": 35.7,
+     "leastOfTheLeastLumAbove": 0.0,
+     "columnsWithALineAtX": [
+      729,
+      730,
+      731,
+      732,
+      733,
+      734,
+      735,
+      736,
+      737,
+      738,
+      739,
+      740,
+      741,
+      742,
+      743,
+      744,
+      745,
+      746,
+      747,
+      748,
+      751,
+      758,
+      789,
+      790,
+      791,
+      792,
+      793,
+      794,
+      795,
+      796,
+      797,
+      798,
+      799,
+      800,
+      801,
+      802,
+      803,
+      804,
+      805,
+      806,
+      807,
+      808,
+      809,
+      810,
+      811,
+      813,
+      814,
+      815,
+      816,
+      817,
+      818,
+      819,
+      820,
+      821,
+      822,
+      823,
+      824,
+      825,
+      826,
+      834,
+      835,
+      836,
+      837,
+      838,
+      840,
+      841,
+      842,
+      843,
+      844,
+      845,
+      846,
+      847,
+      848,
+      849,
+      850,
+      851,
+      852,
+      853,
+      854,
+      855,
+      856,
+      857,
+      858,
+      859,
+      860,
+      861,
+      862,
+      863,
+      864,
+      865,
+      866,
+      867,
+      868,
+      869,
+      870,
+      871
+     ]
+    },
+    "ss": {
+     "still": {
+      "file": "rough.laugh.ss.png",
+      "sha256": "673414f8b29082f79379381dfbb07c90677ad8edc222f12de1cdc2a8ccff8e91"
+     },
+     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
+     "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
+     "face": {
+      "name": "laughPeakA62f",
+      "shapes": {
+       "jawOpen": 0.6,
+       "mouthSmileLeft": 1,
+       "mouthSmileRight": 1,
+       "cheekSquintLeft": 0.75,
+       "cheekSquintRight": 0.75,
+       "mouthLowerDownLeft": 1,
+       "mouthLowerDownRight": 1,
+       "mouthUpperUpLeft": 0.25,
+       "mouthUpperUpRight": 0.25,
+       "browOuterUpLeft": 0.34,
+       "browOuterUpRight": 0.38,
+       "browInnerUp": 0.36
+      },
+      "shapesSetOnHowManyMeshes": {
+       "jawOpen": 2,
+       "mouthSmileLeft": 1,
+       "mouthSmileRight": 2,
+       "mouthLowerDownLeft": 1,
+       "mouthLowerDownRight": 1,
+       "mouthUpperUpLeft": 1,
+       "mouthUpperUpRight": 1,
+       "browInnerUp": 1,
+       "browOuterUpLeft": 1,
+       "browOuterUpRight": 1,
+       "cheekSquintLeft": 1,
+       "cheekSquintRight": 1
+      },
+      "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+     },
+     "columnsWithATeethsTop": 167,
+     "columnsWhoseFirstToothLikePxIsNotTheToothsTop": 105,
+     "columnsWithALine": 94,
+     "linesDarkPx": 202,
+     "columnsWhereThePxRightAboveIsDark": 59,
+     "medianOfTheLeastLumAbove": 35.5,
+     "leastOfTheLeastLumAbove": 0.0,
+     "columnsWithALineAtX": [
+      730,
+      731,
+      732,
+      733,
+      734,
+      735,
+      736,
+      737,
+      738,
+      739,
+      740,
+      741,
+      742,
+      743,
+      744,
+      745,
+      746,
+      747,
+      748,
+      751,
+      752,
+      758,
+      759,
+      770,
+      789,
+      790,
+      791,
+      792,
+      793,
+      794,
+      795,
+      797,
+      798,
+      799,
+      800,
+      801,
+      802,
+      803,
+      804,
+      805,
+      806,
+      807,
+      808,
+      809,
+      810,
+      813,
+      814,
+      815,
+      816,
+      817,
+      818,
+      819,
+      820,
+      821,
+      822,
+      823,
+      824,
+      825,
+      834,
+      835,
+      836,
+      837,
+      838,
+      839,
+      840,
+      841,
+      842,
+      843,
+      844,
+      845,
+      846,
+      847,
+      848,
+      849,
+      850,
+      851,
+      852,
+      853,
+      854,
+      855,
+      856,
+      857,
+      858,
+      859,
+      860,
+      861,
+      862,
+      863,
+      864,
+      865,
+      866,
+      867,
+      870,
+      871
+     ]
+    },
+    "builtBy": {
+     "tool": "pipeline/heads/donnie/tripo/upper_lip_strip_behind_the_front_at_a_mix.py",
+     "read": {
+      "file": "donnie-head.rough.glb",
+      "sha256": "dcc8dfe6c85788000c50a85b5bffa7202a43959c3525d4df7acf23486bfff3c4",
+      "bytes": 3550244
+     },
+     "mix": {
+      "jawOpen": 0.6,
+      "mouthSmileLeft": 1,
+      "mouthSmileRight": 1,
+      "cheekSquintLeft": 0.75,
+      "cheekSquintRight": 0.75,
+      "mouthLowerDownLeft": 1,
+      "mouthLowerDownRight": 1,
+      "mouthUpperUpLeft": 0.25,
+      "mouthUpperUpRight": 0.25
+     },
+     "pairs": [
+      [
+       "mouthSmileLeft",
+       "mouthSmileRight"
+      ],
+      [
+       "mouthUpperUpLeft",
+       "mouthUpperUpRight"
+      ],
+      [
+       "cheekSquintLeft",
+       "cheekSquintRight"
+      ],
+      [
+       "jawOpen"
+      ]
+     ],
+     "leanDeg": -40.0,
+     "frontOverMm": 0.3,
+     "frontUnderMm": 3.5,
+     "fadeMm": [
+      40.0,
+      48.0
+     ],
+     "upperLoopPlaces": 22,
+     "stripPlaces": 43,
+     "frontsLowestPlaces": 22,
+     "placesMoved": 43,
+     "laterMostMm": 2.0,
+     "placesWithAMoveLeftOver": 12,
+     "mostLeftOverAtTheMixMm": 0.73,
+     "leftOverInAllMm": 2.62,
+     "mostMoveAtTheMixMm": 3.109,
+     "mmOverTheEdgesHeightAtTheMixUnderTheFadesStart": {
+      "strip": {
+       "before": {
+        "places": 20,
+        "least": -0.11,
+        "median": 1.21,
+        "most": 3.11
+       },
+       "after": {
+        "places": 20,
+        "least": -0.11,
+        "median": 0.0,
+        "most": 0.73
+       }
+      },
+      "frontsLowest": {
+       "before": {
+        "places": 10,
+        "least": 1.72,
+        "median": 2.3,
+        "most": 3.3
+       },
+       "after": {
+        "places": 10,
+        "least": 0.3,
+        "median": 0.3,
+        "most": 0.7
+       }
+      }
+     },
+     "stripsRestNormalLeansUpDeg": {
+      "least": -82.0,
+      "most": -40.7
+     },
+     "frontsLowestRestNormalLeansUpDeg": {
+      "least": -36.0,
+      "median": -30.8,
+      "most": -6.7
+     },
+     "mmOverTheEdgesHeightWithEachPairAloneAtWeight1UnderTheFadesStart": {
+      "mouthSmileLeft,mouthSmileRight": {
+       "strip": {
+        "before": {
+         "least": -0.59,
+         "median": 0.31,
+         "most": 2.89
+        },
+        "after": {
+         "least": -0.59,
+         "median": 0.03,
+         "most": 0.64
+        }
+       },
+       "frontsLowest": {
+        "before": {
+         "least": 0.91,
+         "median": 2.02,
+         "most": 3.8
+        },
+        "after": {
+         "least": 0.3,
+         "median": 0.77,
+         "most": 1.47
+        }
+       }
+      },
+      "mouthUpperUpLeft,mouthUpperUpRight": {
+       "strip": {
+        "before": {
+         "least": 0.07,
+         "median": 1.39,
+         "most": 4.97
+        },
+        "after": {
+         "least": 0.07,
+         "median": 0.45,
+         "most": 2.97
+        }
+       },
+       "frontsLowest": {
+        "before": {
+         "least": 0.95,
+         "median": 4.19,
+         "most": 7.22
+        },
+        "after": {
+         "least": 0.95,
+         "median": 2.28,
+         "most": 5.22
+        }
+       }
+      },
+      "cheekSquintLeft,cheekSquintRight": {
+       "strip": {
+        "before": {
+         "least": 0.1,
+         "median": 0.56,
+         "most": 1.73
+        },
+        "after": {
+         "least": 0.03,
+         "median": 0.38,
+         "most": 1.37
+        }
+       },
+       "frontsLowest": {
+        "before": {
+         "least": 0.67,
+         "median": 1.98,
+         "most": 4.17
+        },
+        "after": {
+         "least": 0.56,
+         "median": 1.74,
+         "most": 3.94
+        }
+       }
+      },
+      "jawOpen": {
+       "strip": {
+        "before": {
+         "least": -0.35,
+         "median": 0.4,
+         "most": 4.92
+        },
+        "after": {
+         "least": -0.35,
+         "median": 0.34,
+         "most": 2.92
+        }
+       },
+       "frontsLowest": {
+        "before": {
+         "least": -0.35,
+         "median": 0.98,
+         "most": 2.98
+        },
+        "after": {
+         "least": -0.35,
+         "median": 0.8,
+         "most": 2.72
+        }
+       }
+      }
+     },
+     "byShape": {
+      "cheekSquintLeft": {
+       "pointsChanged": 41,
+       "mostMm": 0.334,
+       "mmAtTheMixInAll": 2.7
+      },
+      "cheekSquintRight": {
+       "pointsChanged": 37,
+       "mostMm": 0.399,
+       "mmAtTheMixInAll": 2.37
+      },
+      "jawOpen": {
+       "pointsChanged": 32,
+       "mostMm": 2.0,
+       "mmAtTheMixInAll": 17.82
+      },
+      "mouthSmileLeft": {
+       "pointsChanged": 26,
+       "mostMm": 1.299,
+       "mmAtTheMixInAll": 11.36
+      },
+      "mouthSmileRight": {
+       "pointsChanged": 26,
+       "mostMm": 1.15,
+       "mmAtTheMixInAll": 12.3
+      },
+      "mouthUpperUpLeft": {
+       "pointsChanged": 40,
+       "mostMm": 1.506,
+       "mmAtTheMixInAll": 6.0
+      },
+      "mouthUpperUpRight": {
+       "pointsChanged": 35,
+       "mostMm": 1.924,
+       "mmAtTheMixInAll": 5.43
+      }
+     },
+     "mostAnyOtherShapeChangedMm": 0.0,
+     "pointsAtRestMovedMostMm": 0.0,
+     "upperLoopsPointsMovedAtTheMixMostMm": 0.0,
+     "wrote": {
+      "file": "l4.rough.glb",
+      "sha256": "737eec1f1bf5710a4128fd0ebcae5aa8211d5bbee93fd047ee215f8da0b12830",
+      "bytes": 3550244
+     }
+    }
+   }
+  }
  }
 }

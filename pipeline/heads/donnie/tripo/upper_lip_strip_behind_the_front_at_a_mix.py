@@ -13,8 +13,9 @@ it to the seat. At the laugh it stands 1.2 to 2.9 mm above the lip's inner edge;
 
 WHAT IT DOES, in the head's frame (mm; x across, y up, z to the front), with --mix laid:
   THE INNER LIP LOOP: the edges a skin row and a lining row share (points welded by rest place to a thousandth of a mm), rest |x| under 40,
-  y -110 to -70, z over 0. Its UPPER part: a loop place whose y with the mix laid is over the middle of the loop places within 3 mm of it
-  in x (where those span over 4 mm). THE EDGE'S HEIGHT at an x: the upper part's y there, read between its two nearest places in x.
+  y -110 to -70, z over 0. Its UPPER part: a loop place whose y with the mix laid is over the middle of the loop places within 8 mm of it
+  in x (where those span over 4 mm), and that has no other such place within 5 mm in x standing over 2 mm under it (rough keeps a
+  second join of skin and lining rows higher up the lip; the lip's own edge is the lower one). THE EDGE'S HEIGHT at an x: the upper part's y there, read between its two nearest places in x.
   THE STRIP: a skin place 1 to 5 edges from the upper part (not of the loop), whose mean rest normal leans down more than --lean degrees
   (asin of y under --lean), not over 1 mm behind the edge, between 1.5 mm under and --front-under mm over the edge's height. Its y is brought down to
   the edge's height (never up).
@@ -25,7 +26,8 @@ WHAT IT DOES, in the head's frame (mm; x across, y up, z to the front), with --m
 INTO THE SHAPES: --pairs names left,right shapes, pair by pair. A place's move at the mix is shared between the pairs by how far each
 pair alone, at its weights in the mix, lifts the place over the edge's height against rest (a pair that lifts it by nothing takes nothing;
 when none lifts it the first pair takes all); a pair after the first never takes more at weight 1 than it alone lifts the place at
-weight 1, nor more than --later-most mm, and the first pair takes what is left; inside a pair by the length of each side's own move at that point. Each shape's y at the
+weight 1, nor more than --later-most mm, and the first pair takes what is left, but never so much that the first pair alone at
+weight 1 would bring the place under the height asked of it (lips that meet are not crossed; what is left over is said, not laid); inside a pair by the length of each side's own move at that point. Each shape's y at the
 point takes its share over the shape's weight in the mix, so the sum at the mix is the move asked. Every copy of a place takes the same.
 THE FILE: each changed value is written into the shape's own sparse list in place (a point the shape does not list stops the tool), and
 the list's least and most are said again; so every other byte range stands, and the length too unless a least or most changes its text.
@@ -60,8 +62,10 @@ first = lambda x: mem[x][0]
 lp = [x for x in loop if abs(P[first(x), 0]) < 40 and -110 < P[first(x), 1] < -70 and P[first(x), 2] > 0]
 li = np.array([first(x) for x in lp]); up = []
 for x, i in zip(lp, li):
-    nb = li[np.abs(Q[li, 0] - Q[i, 0]) < 3.0]
+    nb = li[np.abs(Q[li, 0] - Q[i, 0]) < 8.0]
     if Q[nb, 1].max() - Q[nb, 1].min() > 4.0 and Q[i, 1] > (Q[nb, 1].max() + Q[nb, 1].min()) / 2: up.append(x)
+upi = np.array([first(x) for x in up])          # the lip's own edge: an upper place with no other upper place within 5 mm in x over 2 mm under it
+up = [x for x, i in zip(up, upi) if not np.any((np.abs(Q[upi, 0] - Q[i, 0]) < 5.0) & (Q[upi, 1] < Q[i, 1] - 2.0))]
 ui = np.array([first(x) for x in up]); o = np.argsort(Q[ui, 0]); ui = ui[o]
 def over_edge(Z, I):      # mm over the edge's height and in front of the edge, the places Z, the points I
     return Z[I, 1] - np.interp(Z[I, 0], Z[ui, 0][np.argsort(Z[ui, 0])], Z[ui, 1][np.argsort(Z[ui, 0])]), Z[I, 2] - np.interp(Z[I, 0], Z[ui, 0][np.argsort(Z[ui, 0])], Z[ui, 2][np.argsort(Z[ui, 0])])
@@ -87,7 +91,7 @@ for x in strip | front:
     d = max(0.0, hof[x] - (0.0 if x in strip else a.front_over)) * fade(Q[first(x), 0])
     if d > 1e-4: move[x] = d
 restI = lambda I: over_edge(P, I)[0]
-S2 = S.copy(); shares = defaultdict(float)
+S2 = S.copy(); shares = defaultdict(float); left = {}
 for x, d in move.items():
     I = np.array(mem[x]); i0 = I[:1]; lifts = []
     for pp in pairs:
@@ -99,6 +103,9 @@ for x, d in move.items():
         wj = max(mix.get(k, 0) for k in pairs[j]); alone = max(0.0, float(over_edge(lay({k: 1.0 for k in pairs[j] if mix.get(k, 0)}), i0)[0][0] - restI(i0)[0])) if wj else 0.0
         take[j] = min(take[j], wj * min(alone, a.later_most))
     take[0] = d - sum(take[1:])
+    w0 = max(mix.get(k, 0) for k in pairs[0])      # the first pair alone at weight 1 never brings the place under the height asked of it: lips that meet are not crossed
+    room = max(0.0, float(over_edge(lay({k: 1.0 for k in pairs[0] if mix.get(k, 0)}), i0)[0][0]) - (0.0 if x in strip else a.front_over))
+    if take[0] > w0 * room: left[x] = take[0] - w0 * room; take[0] = w0 * room
     for pp, share in zip(pairs, take):
         if share <= 0: continue
         ln = np.array([np.linalg.norm(S[names.index(k)][i0[0]]) * (1 if mix.get(k, 0) else 0) for k in pp]); ln = ln / ln.sum() if ln.sum() > 0 else np.array([0.5, 0.5]) * np.array([1 if mix.get(k, 0) else 0 for k in pp])
@@ -138,7 +145,7 @@ def stand2(Pz, Sz, pp, group):
 others = max((float(np.abs(S3[i] - S[i]).max()) for i, k in enumerate(names) if k not in {k for pp in pairs for k in pp}), default=0.0)
 rep = dict(tool='pipeline/heads/donnie/tripo/upper_lip_strip_behind_the_front_at_a_mix.py', read=dict(file=os.path.basename(a.glb), sha256=sha(a.glb), bytes=os.path.getsize(a.glb)),
            mix=mix, pairs=pairs, leanDeg=a.lean, frontOverMm=a.front_over, frontUnderMm=a.front_under, fadeMm=[fa, fb],
-           upperLoopPlaces=len(up), stripPlaces=len(strip), frontsLowestPlaces=len(front), placesMoved=len(move), laterMostMm=a.later_most, mostMoveAtTheMixMm=round(max(move.values(), default=0.0), 3),
+           upperLoopPlaces=len(up), stripPlaces=len(strip), frontsLowestPlaces=len(front), placesMoved=len(move), laterMostMm=a.later_most, placesWithAMoveLeftOver=len(left), mostLeftOverAtTheMixMm=round(max(left.values(), default=0.0), 3), leftOverInAllMm=round(sum(left.values()), 2), mostMoveAtTheMixMm=round(max(move.values(), default=0.0), 3),
            mmOverTheEdgesHeightAtTheMixUnderTheFadesStart=dict(strip=dict(before=stand(Q, strip), after=stand(Q3, strip)), frontsLowest=dict(before=stand(Q, front), after=stand(Q3, front))),
            stripsRestNormalLeansUpDeg=dict(least=round(float(min(leanof[x] for x in strip)), 1), most=round(float(max(leanof[x] for x in strip)), 1)) if strip else None,
            frontsLowestRestNormalLeansUpDeg=dict(least=round(float(min(leanof[x] for x in front)), 1), median=round(float(np.median([leanof[x] for x in front])), 1), most=round(float(max(leanof[x] for x in front)), 1)) if front else None,
