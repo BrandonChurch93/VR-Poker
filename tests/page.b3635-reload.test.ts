@@ -120,7 +120,7 @@ describe("B3635 (4): a seated page reloaded takes the new document within 5 s (n
     }
   };
 
-  it("film: the reload of a seated page is committed within 5 s", async () => {
+  it("film: the reload of a seated page is committed within 5 s (red here: software drawing, 16 drawings a picture; with a graphics card UNKNOWN)", async () => {
     expect(await read("film")).toBeLessThanOrEqual(BAR_S);
   }, 600_000);
 

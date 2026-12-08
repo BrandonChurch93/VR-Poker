@@ -29,7 +29,8 @@ BY PART, from those reads
      61 to 64 s: it is 16 drawings of about 4 s.
   the pixels: a quarter of the pixels takes 30.4 to 38.1 s off a picture (61.95 to 65.78 against 27.73 to 31.51).
      If the seconds go straight with the pixel count (two sizes read, no third), about 46 s of a 1280x720
-     picture is the colouring of its pixels and about 18 s is not.
+     picture is the colouring of its pixels and about 18 s is not. (A third size was read afterwards: see
+     A DRAWING BY PASS below, which stands in place of this reckoning.)
   the shadows: with lamp=0 a picture is 9.5 to 15.5 s shorter (61.95 to 65.78 against 50.25 to 52.47), with
      163 fewer draws and 832,869 fewer triangles a sample. The four maps are drawn again for each of the 16 samples.
   the lens: it has no pass of its own. It is a shift of the eye for each sample (src/core/sampler.ts). No switch.
@@ -50,3 +51,79 @@ THE MEN'S SIX SWITCHES
   290 draws and 1,714,782 triangles a sample: inside the 61.95 to 65.78 s of film as built, so nothing these
   two pictures can tell apart. Whether each of the six took hold in the picture was not looked at. One at a
   time was not read.
+
+
+Added Dec 8, 2026, 8:53 AM MT (B3764).
+
+DRAWS BY PART AT THE SEATED PICTURE (B3764 (1)). vrPoker.measure.draws(), asked once on each tier after the
+seated picture was drawn; MEASURED Dec 8, 2026, rough 8:37 to 8:38 AM MT, film 8:40 to 8:46 AM MT (the ask
+took 23.24 s on rough, 164.49 s on film). These are counts for one drawing of the scene, not seconds.
+The whole scene's 290 on film is what one sample counts with the shadow maps drawn (127 with lamp=0).
+A dash: the part is not in that tier's answer.
+
+  part                     film draws  film triangles  rough draws  rough triangles
+  hands.built.left                 14         289,480            3           14,792
+  hands.built.right                 8         287,124            2           14,300
+  table                            98         208,068           24           31,462
+  table.caster                      -               -            1           12,586
+  sal.built                        45         289,489            8           19,026
+  vince.built                      29         176,672            7           23,542
+  donnie.built                     46         183,558            8           22,538
+  room.walls                        1          58,142            1            6,714
+  room.floor                        1          32,450            1            2,570
+  room.door                         1           4,020            1              340
+  room.kegs                         1          11,040            1            3,864
+  room.crates                       1          88,368            1            4,368
+  room.shelf                        1           4,015            1            2,844
+  room.lamp                         3          18,219            3            4,950
+  room.lamp-chain                   1           2,196            1              660
+  room.fan                          4          11,968            2            3,096
+  room.beads                        2          34,044            2            6,282
+  room.neon-sign                    2           2,704            2              944
+  room.dartboard                    1           2,712            1              528
+  room.radio                        1             272            1               88
+  room.phone                        2           5,293            1            1,810
+  room.calendar                     1             596            1               96
+  room.smoke-in-the-room            4           1,024            4            1,024
+  shop.scene                        2             216            1              108
+  ui.words                          2              14            2              428
+  ui.watch                         19           3,112            -                -
+  the whole scene                 290       1,714,796           80          178,960
+
+  The three costliest parts:
+    film by draws:       table 98, donnie.built 46, sal.built 45
+    film by triangles:   sal.built 289,489, hands.built.left 289,480, hands.built.right 287,124
+    rough by draws:      table 24, sal.built 8, donnie.built 8
+    rough by triangles:  table 31,462, vince.built 23,542, donnie.built 22,538
+  Which part costs the most seconds: NOT READ (no switch takes a part out of the game's picture).
+
+A DRAWING BY PASS ON FILM (B3764 (2)). Only switches the address already has: lamp=0, w= and h=. One seated
+page each, left alone, each read alone; MEASURED Dec 8, 2026, 8:46 to 8:53 AM MT (the 1280x720 rows and the
+640x360 row with the lamp on are the reads above, 8:05 to 8:26 AM MT, that 640x360 one by vrPoker.setFormat).
+Seconds a drawing are seconds a picture by 16; the grade's one sheet a picture is inside them.
+
+  film                           seconds a picture        seconds a drawing
+  as built      1280x720         65.78, 64.60, 61.95      3.87 to 4.11
+                 640x360         27.73, 31.51, 30.52      1.73 to 1.97
+                 320x180         19.05, 18.83, 17.71      1.11 to 1.19
+  lamp=0        1280x720         52.45, 50.25, 52.47      3.14 to 3.28
+  (shadows off)  640x360         20.76, 19.42, 21.12      1.21 to 1.32
+                 320x180         10.76, 10.43, 10.20      0.64 to 0.67
+  preview as built, 1280x720     14.68, 13.69, 13.35      3.34 to 3.67  (4 drawings; the lamp's map only)
+  preview lamp=0,   1280x720     12.81, 12.51, 12.20      3.05 to 3.20  (8:38 to 8:40 AM MT)
+
+  shadows off (lamp=0; the lamp's light goes with it): a drawing is shorter by 0.59 to 0.97 s at 1280x720,
+     0.41 to 0.76 s at 640x360, 0.43 to 0.55 s at 320x180. On preview, where only the lamp's map is drawn,
+     by 0.13 to 0.62 s.
+  the lens off: NOT READ. The address has no switch for it. (It is no pass: a shift of the eye a sample.)
+  the men off: NOT READ. The address has no switch that takes the men out.
+  the picture's size (w=, h=), shadows off: 3.14 to 3.28 s at 1280x720, 1.21 to 1.32 s at a quarter of the
+     pixels, 0.64 to 0.67 s at a sixteenth.
+
+  WHERE THE 4 s GOES, reckoned from the rows above (a reckoning, not a read): the three sizes with the shadows
+  off do not lie on one straight line. The part of a drawing that does not go with the pixels is about 0.45 s
+  by the line through the two smaller sizes and about 0.63 s by the line through the two larger; the rest of
+  the 3.14 to 3.28 s, about 2.5 to 2.8 s, goes with the pixels. So of one film drawing of 3.87 to 4.11 s at
+  1280x720: about 2.5 to 2.8 s is the colouring of the picture's pixels, 0.59 to 0.97 s is the shadows, about
+  0.45 to 0.63 s is the rest (the triangles and draws of the eye's own drawing, the adding of the sample).
+  What of the pixels' seconds belongs to the men, the table or the room: NOT READ.
