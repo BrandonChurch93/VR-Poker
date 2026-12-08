@@ -30,6 +30,16 @@
 // far_why.mjs switch). A dot that stands with the samples off is a whole px; one that stands only with them on is one
 // sample or more of a px.
 //
+// BEFORE THE SKIN (B3880 (2), lead, Dec 8, 11:01 AM MT: "A separate row, red first: no triangle of the mouth's piece
+// stands before the skin's front at a px that shows. Bar 0 px."): at each px where the piece shows (the same px as
+// above, with the samples as the tier ships them), read at the px's middle from the head as the page poses it at that
+// tick (every point of the head's mesh and of the two teeth nodes, taken from the page): the px counts when, of the
+// triangles that face the eye there, the nearest is the piece's (a head triangle with no skin point) and a triangle of
+// his skin lies behind it on the same line (pipeline/mouth/piece_before_skin.py). Eight rows more, bar 0 px; each
+// prints its px with the triangle and how far behind it the skin lies. On rough the head read is the one the still was
+// drawn from. On film the still is 16 draws laid together, each at its own place in the shutter (src/capture/api.ts,
+// beforeSample), and the head is read as the last of them left it: the row reads that one of the sixteen.
+//
 // The bar is 0 at each of the four ticks on each tier: eight rows. The head read is the
 // tree's own head of the tier, or the file named by DONNIE_FARDOTS_ROUGH or DONNIE_FARDOTS_FILM (a trial, by hand).
 // The rows judge no look.
@@ -81,9 +91,11 @@ const aimFor = (p: Vec): Vec => {
   return aim.map((v) => Math.round(v * 1e5) / 1e5);
 };
 
-interface Still { tick: number; lineId: string | null; mouth: Vec; url: string; asked: number[]; rim: number[] }
-interface Dots { shows: number; pieces: number[]; opening: number; first: number; byTeeth: number[]; byLine: number[]; dots: { x: number; y: number; with: number[]; without: number[] }[] }
-interface Read { head: string; way: Record<"on" | "off", { tick: number; lineId: string | null; asked: number[]; d: Dots }[]> }
+interface Posed { name: string; world: string; index: string; part: string | null }
+interface Still { tick: number; lineId: string | null; mouth: Vec; url: string; asked: number[]; rim: number[]; aim: Vec; meshes: Posed[] }
+interface Before { px: number; at: { x: number; y: number; triangle: number; parts: number[]; mm: number }[]; teethBeside: number; read: number }
+interface Dots { showsAt: number[]; shows: number; pieces: number[]; opening: number; first: number; byTeeth: number[]; byLine: number[]; dots: { x: number; y: number; with: number[]; without: number[] }[] }
+interface Read { head: string; way: Record<"on" | "off", { tick: number; lineId: string | null; asked: number[]; d: Dots; before: Before }[]> }
 
 /** The two flat-colour files of the head, in a folder of their own under the machine's temp folder. */
 function flatPair(HEAD: string): { mask: Buffer; nomask: Buffer; dir: string } {
@@ -107,7 +119,7 @@ async function readTier(tier: Tier): Promise<Read> {
       try { await fetch(`http://127.0.0.1:${port}/`); break; } catch { await new Promise((r) => setTimeout(r, 300)); }
     }
     /* eslint-disable @typescript-eslint/no-explicit-any */
-    const stills = async (body: Buffer, off: boolean): Promise<Still[]> => {
+    const stills = async (body: Buffer, off: boolean, pose: boolean): Promise<Still[]> => {
       const ctx = await browser.newContext({ viewport: { width: W, height: H } });
       const page = await ctx.newPage();
       try {
@@ -132,16 +144,24 @@ async function readTier(tier: Tier): Promise<Read> {
             return { tick: w.tick as number, lineId: (m.lineId ?? null) as string | null, mouth: Array.from(m.mouth as number[]) };
           }, tick);
           const aim = aimFor(at.mouth);
-          const got = await page.evaluate((c: { eye: number[]; aim: number[]; fov: number }) => {
+          const got = await page.evaluate((c: { eye: number[]; aim: number[]; fov: number; pose: boolean }) => {
             const w = window as any; w.vrPoker.setCamera(c.eye, c.aim, c.fov);
             const url = w.vrPoker.still("eyes") as string;
             // the lips' line: the piece's edges whose two ends lie at rest on points of the skin, as posed now (world places, six numbers an edge)
-            const rim: number[] = [];
+            const rim: number[] = []; const meshes: { name: string; world: string; index: string; part: string | null }[] = [];
+            const b64 = (arr: Float32Array | Uint32Array): string => { const by = new Uint8Array(arr.buffer, arr.byteOffset, arr.byteLength); let t = ""; for (let i = 0; i < by.length; i += 0x8000) t += String.fromCharCode(...by.subarray(i, i + 0x8000)); return btoa(t); };
+            const posed = (s: any, part: ArrayLike<number> | null): void => {
+              const g = s.geometry; const n = g.attributes.position.count as number; const P = new Float32Array(n * 3); s.updateWorldMatrix(true, false); const v = s.position.clone();
+              for (let i = 0; i < n; i++) { s.getVertexPosition(i, v); v.applyMatrix4(s.matrixWorld); P[i * 3] = v.x; P[i * 3 + 1] = v.y; P[i * 3 + 2] = v.z; }
+              meshes.push({ name: s.name as string, world: b64(P), index: b64(Uint32Array.from(g.index.array as ArrayLike<number>)), part: part ? b64(Float32Array.from(part)) : null });
+            };
             for (const sc of (w.__seen as any[]).filter((x) => x && x.isScene)) sc.traverse((root: any) => {
               if (root.name !== "donnie.built") return;
               root.traverse((s: any) => {
                 const g = s.geometry; if (!s.isMesh || !g || !g.index || typeof s.getVertexPosition !== "function") return;
-                const pk = Object.keys(g.attributes).find((k) => k.toLowerCase() === "_part"); if (!pk) return;
+                const pk = Object.keys(g.attributes).find((k) => k.toLowerCase() === "_part");
+                if (!pk) { if (c.pose && (s.name === "teeth_upper" || s.name === "teeth_lower")) posed(s, null); return; }
+                if (c.pose) posed(s, g.attributes[pk].array as ArrayLike<number>);
                 const part = g.attributes[pk].array as ArrayLike<number>; const pos = g.attributes.position.array as ArrayLike<number>; const n = g.attributes.position.count as number;
                 const key = (i: number): string => `${pos[i * 3]},${pos[i * 3 + 1]},${pos[i * 3 + 2]}`;
                 const skin = new Set<string>(); for (let i = 0; i < n; i++) if (Math.round(part[i]!) === 0) skin.add(key(i));
@@ -156,11 +176,11 @@ async function readTier(tier: Tier): Promise<Read> {
                 }
               });
             });
-            return { url, asked: Array.from(new Set(w.__rbs as number[])), rim };
-          }, { eye: EYE, aim, fov: FOV });
+            return { url, asked: Array.from(new Set(w.__rbs as number[])), rim, meshes };
+          }, { eye: EYE, aim, fov: FOV, pose });
           const segs: number[] = [];
           for (let k = 0; k + 5 < got.rim.length; k += 6) segs.push(...pxOf(got.rim.slice(k, k + 3), aim), ...pxOf(got.rim.slice(k + 3, k + 6), aim));
-          out.push({ ...at, url: got.url, asked: got.asked, rim: segs });
+          out.push({ ...at, url: got.url, asked: got.asked, rim: segs, aim, meshes: got.meshes });
         }
         return out;
       } finally { await ctx.close(); }
@@ -171,8 +191,8 @@ async function readTier(tier: Tier): Promise<Read> {
     await bench.goto("about:blank");
     try {
       for (const way of ["on", "off"] as const) {
-        const withPiece = await stills(pair.mask, way === "off");
-        const without = await stills(pair.nomask, way === "off");
+        const withPiece = await stills(pair.mask, way === "off", true);
+        const without = await stills(pair.nomask, way === "off", false);
         for (let i = 0; i < TICKS.length; i++) {
           const a = withPiece[i]!, b = without[i]!;
           if (a.tick !== TICKS[i] || b.tick !== TICKS[i]) throw new Error(`the page stands at tick ${a.tick} and ${b.tick}, not ${TICKS[i]}`);
@@ -187,8 +207,8 @@ async function readTier(tier: Tier): Promise<Read> {
               return g.getImageData(0, 0, c.width, c.height).data;
             };
             const A = await pixels(u.a), B = await pixels(u.b); const Wd = u.W, Ht = u.H, N = Wd * Ht;
-            const flat = new Uint8Array(N); let shows = 0;
-            for (let i = 0; i < N; i++) { const k = i * 4; if (Math.max(Math.abs(A[k]! - B[k]!), Math.abs(A[k + 1]! - B[k + 1]!), Math.abs(A[k + 2]! - B[k + 2]!)) > 8) { flat[i] = 1; shows++; } }
+            const flat = new Uint8Array(N); let shows = 0; const showsAt: number[] = [];
+            for (let i = 0; i < N; i++) { const k = i * 4; if (Math.max(Math.abs(A[k]! - B[k]!), Math.abs(A[k + 1]! - B[k + 1]!), Math.abs(A[k + 2]! - B[k + 2]!)) > 8) { flat[i] = 1; shows++; showsAt.push(i % Wd, Math.floor(i / Wd)); } }
             // 4-joined pieces of the px where the piece shows
             const lab = new Int32Array(N); const sizes: number[] = [0]; const stack: number[] = [];
             const spread = (from: number, ok: (i: number) => boolean, mark: (i: number) => void): number => {
@@ -236,9 +256,16 @@ async function readTier(tier: Tier): Promise<Read> {
             for (let i = 0; i < N; i++) { const id = lab[i]!; if (id && id !== big && holds[id] !== 2) op[i] = 1; }
             let opening = 0; const dots: { x: number; y: number; with: number[]; without: number[] }[] = [];
             for (let i = 0; i < N; i++) { if (op[i]) opening++; else if (flat[i]) dots.push({ x: i % Wd, y: Math.floor(i / Wd), with: [A[i * 4]!, A[i * 4 + 1]!, A[i * 4 + 2]!], without: [B[i * 4]!, B[i * 4 + 1]!, B[i * 4 + 2]!] }); }
-            return { shows, pieces: sizes.slice(1).sort((p, q) => q - p).slice(0, 8), opening, first, byTeeth, byLine, dots };
+            return { showsAt, shows, pieces: sizes.slice(1).sort((p, q) => q - p).slice(0, 8), opening, first, byTeeth, byLine, dots };
           }, { a: a.url, b: b.url, W, H, rim: a.rim });
-          read.way[way].push({ tick: a.tick, lineId: a.lineId, asked: a.asked, d });
+          // B3880 (2): the px where the piece shows, read at their middles from the head as the page poses it
+          const poseFile = path.join(pair.dir, `pose.${way}.${a.tick}.json`); const pxs: number[][] = [];
+          for (let k = 0; k + 1 < d.showsAt.length; k += 2) pxs.push([d.showsAt[k]!, d.showsAt[k + 1]!]);
+          if (!a.meshes.some((m) => m.part)) throw new Error(`the page gave no head mesh with its parts at tick ${a.tick}`);
+          fs.writeFileSync(poseFile, JSON.stringify({ eye: EYE, aim: a.aim, fov: FOV, W, H, px: pxs, meshes: a.meshes }));
+          const before = JSON.parse(execFileSync("python3", ["-B", path.join(ROOT, "pipeline/mouth/piece_before_skin.py"), poseFile], { encoding: "utf8", maxBuffer: 1 << 26 })) as Before;
+          fs.rmSync(poseFile, { force: true }); d.showsAt = [];
+          read.way[way].push({ tick: a.tick, lineId: a.lineId, asked: a.asked, d, before });
         }
       }
     } finally { await ctx.close(); }
@@ -251,12 +278,13 @@ async function readTier(tier: Tier): Promise<Read> {
   }
 }
 
+const reads = new Map<Tier, Promise<Read>>();
+const of = (tier: Tier): Promise<Read> => {
+  if (!reads.has(tier)) reads.set(tier, readTier(tier));
+  return reads.get(tier)!;
+};
+
 describe("Donnie's far frame as the game draws it (capture, night.open, seed 2, 1280 x 720, captions=0, his mouth's point at 640,400 at 13.3 degrees): the inside of his mouth shows at no px outside its opening (B3788 (1), (2); B3828 (2))", () => {
-  const reads = new Map<Tier, Promise<Read>>();
-  const of = (tier: Tier): Promise<Read> => {
-    if (!reads.has(tier)) reads.set(tier, readTier(tier));
-    return reads.get(tier)!;
-  };
   const also = (d: Dots): string => `, of it by teeth colours ${d.byTeeth.reduce((a, b) => a + b, 0)} px in ${d.byTeeth.length} pieces and by the lips' line ${d.byLine.reduce((a, b) => a + b, 0)} px in ${d.byLine.length} pieces`;
   const said = (d: Dots): string => d.dots.map((p) => `${p.x},${p.y} (${p.with.join(",")} against ${p.without.join(",")})`).join("; ") || "none";
   for (const tier of ["rough", "film"] as const) {
@@ -267,6 +295,21 @@ describe("Donnie's far frame as the game draws it (capture, night.open, seed 2, 
         console.log(`[fardots] ${tier}, tick ${off.tick}, beside it with no bar, the samples off (0 given where the page asks ${off.asked.join(" and ") || "none"}): the piece shows at ${off.d.shows} px in pieces of ${off.d.pieces.join(", ")}; the opening ${off.d.opening} px${also(off.d)}; dots ${off.d.dots.length}: ${said(off.d)}; by the first rule alone ${off.d.first}`);
         expect(t.lineId, "the tick stands inside his line").toBe(LINE);
         expect(t.d.dots.length, `dots at ${said(t.d)}`).toBeLessThanOrEqual(DOTS_BAR);
+      }, 900_000);
+    }
+  }
+});
+
+describe("Donnie's far frame as the game draws it (the same stills): no triangle of the mouth's piece stands before the skin's front at a px that shows (B3880 (2))", () => {
+  const BEFORE_BAR = 0;
+  const said = (b: Before): string => b.at.map((p) => `${p.x},${p.y} (triangle ${p.triangle}, parts ${p.parts.join(" ")}, the skin ${p.mm} mm behind)`).join("; ") || "none";
+  for (const tier of ["rough", "film"] as const) {
+    for (const tick of TICKS) {
+      it(`${tier}, tick ${tick}, the px where the piece shows with the samples as the tier ships them, read at their middles: ${BEFORE_BAR} px where the piece's triangle is the nearest facing the eye and his skin's front lies behind it`, async () => {
+        const r = await of(tier); const t = r.way.on.find((q) => q.tick === tick)!; const off = r.way.off.find((q) => q.tick === tick)!;
+        console.log(`[beforeskin] ${tier}, ${r.head}; tick ${t.tick}, line ${t.lineId}: of ${t.before.read} px where the piece shows, the piece before the skin's front at ${t.before.px}: ${said(t.before)}; beside it with no bar, a teeth node nearest with the skin's front behind it at ${t.before.teethBeside} px; with the samples off, of ${off.before.read} px: ${off.before.px}`);
+        expect(t.lineId, "the tick stands inside his line").toBe(LINE);
+        expect(t.before.px, `the piece before the skin at ${said(t.before)}`).toBeLessThanOrEqual(BEFORE_BAR);
       }, 900_000);
     }
   }
