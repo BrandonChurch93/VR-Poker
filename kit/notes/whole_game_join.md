@@ -4379,7 +4379,7 @@ The page's builder, STATED (his 12:57 PM mail): tests/page.b3635-reload read on 
 The sound's owner, STATED (12:53 and 12:55 PM): the men's f81fe18e moves no chain of world.game and world.talk on the three seeds, street off or on; seed 1987 stands as mailed. tests/room.street.nights.test.ts lines 34 and 35 take 8c4ef5b5d9933ec2 and ce02366e72ee7eff when the street is laid over the row's file; its second row fell on vitest's 30 s there because the first stopped at seed 3 (UNKNOWN until read with the pins written; no time limit is lengthened).
 For the queue, STATED by the lead (B4007): Vince's pair o is at 33c425c2 on agent/head-vince, not named; when it is, src/scenes/men/lips.measured.json is read again as a link of its own after it, every moved number to the lead.
 
-### Heartbeat, clock read 1:22:43 PM MT, Dec 8
+### Heartbeat, clock read 1:22:44 PM MT, Dec 8 (this head first read 1:22:43, written in the same step as the read and so before its print: my error against B486, mended in the next commit)
 
 PUSHED 1:12 PM: agent/whole-game-upper = 184bca6e397aaba74026791098ef94550a59b1a3 (tree b6831ef1…) = the faces' dafddb6a, a WORK TIP. MEASURED on it: tsc 0; tests/faces. 57 files 231 passed, 6 expected, 0 failed (tests/faces.laugh-shapes and laugh-squeeze OFF the red-by-name list); tests/head. 2 failed by name; six browser files, 13 passed, 2 expected, 5 failed by name (lid-rim +15.3; world.vince.eyewhite film 7.2 against 6; b2617 film 23.3% / 28.4%; world.donnie.eyewhite 2); tests/scene.sal.eyewhite-film 1 of 1; tests/faces.sal-laugh-eye-arch 6 of 6.
 
