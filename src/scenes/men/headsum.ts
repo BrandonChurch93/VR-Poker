@@ -188,7 +188,7 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
   // The share of the look's turn and of the breath's rise a sip takes off on a drawn pose (his man.ts, `off`), and
   // what is taken off the look's turn (`offs` for Vince: by the side of the shoulders' yaw; `off` for Donnie).
   const offOf = (d: Readonly<Drawn>): number => lookOffAt(sips, d, SIP_RELEASE[man]);
-  const offsOf = (d: Readonly<Drawn>): number | LookOff => (spec.sides ? lookOffsAt(sips, d, SIP_EASE_PLUS[man], SIP_EASE_MINUS[man], SIP_RELEASE[man]) : offOf(d));
+  const offsOf = (d: Readonly<Drawn>): number | LookOff => (spec.sides || SIP_RELEASE[man]?.headFall ? lookOffsAt(sips, d, SIP_EASE_PLUS[man], SIP_EASE_MINUS[man], SIP_RELEASE[man]) : offOf(d));
   // The bones from the first to `chest` in the arms' table: a straight way, each the next one's parent.
   const spine = table.spine.map((name) => spec.chain.bones.indexOf(name));
   spine.forEach((b, i) => {
