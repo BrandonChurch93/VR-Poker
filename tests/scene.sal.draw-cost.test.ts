@@ -125,5 +125,7 @@ describe("the pose kept for a draw checks itself (B3926)", () => {
     console.log(`THE POSE KEPT FOR A DRAW, film: seed ${SEED}, ${draws} draws (${read.said.split(":")[0]}); ${posedCheck.copied} poses copied back and made again; ${posedCheck.differ} differ${posedCheck.first ? ` (the first: ${posedCheck.first})` : ""}`);
     expect(posedCheck.copied, "poses copied back and checked over the night").toBeGreaterThan(COPIED_AT_LEAST);
     expect(posedCheck.differ, `poses whose copy is not the pose made again${posedCheck.first ? ` (the first: ${posedCheck.first})` : ""}`).toBe(0);
+    // The lead's B3948 (1): the switch is off again, so no later row runs with the check on.
+    expect(posedCheck.on, "the check is switched off when the row ends").toBe(false);
   }, 300_000);
 });
