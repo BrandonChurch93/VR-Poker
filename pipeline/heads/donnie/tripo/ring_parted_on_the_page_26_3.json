@@ -100,15 +100,15 @@
    ]
   },
   "rough": {
-   "headSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+   "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
    "named": {
     "still": "n26.rough.png",
-    "sha256": "019239a87e404e273001d722b13540f9952cb4eb934b421b110ee9ca39354ca9"
+    "sha256": "a380f2cf8cff4578f9fe836089231cccdb8746a0ad2b4afd3e1b6b7a43227153"
    },
    "marked": {
     "still": "wb26.rough.png",
-    "sha256": "99e78d59a56ade1003e44bc734c5a6a3fef7828a786b8dec9398eb422a349aa7",
-    "headSha256": "dcaea82f7e8463b49d885566df0b91653659c8155a93f13053aa5043fabb988b"
+    "sha256": "7fb09b0ffbe67613b9bedf6902af0a3d255bdbe17545399eb216d816a4b31dd5",
+    "headSha256": "7d6c45628f070a23ad876ed22afa1ab6e163e9202e8e43fd87b31d4125754e0f"
    },
    "checkout": {
     "commit": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
@@ -148,8 +148,8 @@
     "eyeLookInRight": 0.5954
    },
    "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
-   "namedStillsHeadSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
-   "markedStillsHeadSha256": "dcaea82f7e8463b49d885566df0b91653659c8155a93f13053aa5043fabb988b",
+   "namedStillsHeadSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "markedStillsHeadSha256": "7d6c45628f070a23ad876ed22afa1ab6e163e9202e8e43fd87b31d4125754e0f",
    "eyesFromThePicturesLeft": [
     {
      "pupilsMiddlePx": [
@@ -158,20 +158,20 @@
      ],
      "pupilPx": 109,
      "pupilRadiusPx": 5.89,
-     "pupilLum": 0.2,
+     "pupilLum": 28.8,
      "pupilPxRead": 22,
-     "ringLum": 32.8,
+     "ringLum": 30.6,
      "ringPxRead": 16,
-     "ringLumLeftPart": 32.1,
-     "ringLumRightPart": 33.9,
-     "ringOverPupil": 32.6,
+     "ringLumLeftPart": 30.8,
+     "ringLumRightPart": 30.6,
+     "ringOverPupil": 1.8,
      "noseSide": {
-      "ringLum": 45.8,
+      "ringLum": 34.8,
       "ringPx": 8,
       "cornerLum": 101.9,
       "cornerPx": 8,
       "cornerPxThatAreBallInTheMarkedStill": 0,
-      "ringFromCorner": 56.1
+      "ringFromCorner": 67.1
      }
     },
     {
@@ -181,13 +181,13 @@
      ],
      "pupilPx": 136,
      "pupilRadiusPx": 6.58,
-     "pupilLum": 0.0,
+     "pupilLum": 27.2,
      "pupilPxRead": 24,
-     "ringLum": 26.6,
+     "ringLum": 30.4,
      "ringPxRead": 27,
-     "ringLumLeftPart": 26.8,
-     "ringLumRightPart": 26.1,
-     "ringOverPupil": 26.6
+     "ringLumLeftPart": 30.6,
+     "ringLumRightPart": 29.4,
+     "ringOverPupil": 3.2
     }
    ]
   }

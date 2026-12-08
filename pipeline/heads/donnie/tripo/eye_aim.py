@@ -27,16 +27,22 @@ unit = lambda v: v / np.linalg.norm(v)
 left_down = lambda v: (float(np.degrees(np.arctan2(v[0], v[2]))), float(np.degrees(np.arcsin(np.clip(-v[1], -1, 1)))))
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--glb', required=True); ap.add_argument('--record'); ap.add_argument('--report'); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument('--glb', required=True); ap.add_argument('--record'); ap.add_argument('--report'); ap.add_argument('--pupil-as-in'); a = ap.parse_args()
     import glbio
     J, B = glbio.load(a.glb); out = dict(tool='pipeline/heads/donnie/tripo/eye_aim.py', head=dict(file=os.path.basename(a.glb), sha256=sha(a.glb)), barDeg=1.0, onTheFile={}); fw = {}
     for name in ('eyeball_L', 'eyeball_R'):
         nd = next(n for n in J['nodes'] if n.get('name') == name); pr = J['meshes'][nd['mesh']]['primitives'][0]
         assert 'rotation' not in nd and 'matrix' not in nd and 'scale' not in nd, 'the ball\'s node carries a turn of its own; this reader takes none'
         P = np.asarray(glbio.acc(J, B, pr['attributes']['POSITION']), float); C = glbio.acc(J, B, pr['attributes']['COLOR_0']).astype(float) / 65535.0
-        pup = (C[:, :3] @ LUM) < 0.006; f = unit(P[pup].mean(0)); fw[name] = f; l, d = left_down(f)
+        pup = (C[:, :3] @ LUM) < 0.006; asin = None
+        if a.pupil_as_in:   # --pupil-as-in OTHER.glb: the pupil's points are the points OTHER.glb's same ball holds under 0.006 (for a file whose pupil's paint no longer stands under it); it stops unless the two balls hold the same points
+            Jo, Bo = glbio.load(a.pupil_as_in); po = Jo['meshes'][next(n for n in Jo['nodes'] if n.get('name') == name)['mesh']]['primitives'][0]
+            Po = np.asarray(glbio.acc(Jo, Bo, po['attributes']['POSITION']), float); assert Po.shape == P.shape and float(np.abs(Po - P).max()) == 0.0, 'the two files\' balls do not hold the same points'
+            pup = (glbio.acc(Jo, Bo, po['attributes']['COLOR_0']).astype(float)[:, :3] / 65535.0 @ LUM) < 0.006; asin = dict(file=os.path.basename(a.pupil_as_in), sha256=sha(a.pupil_as_in), pointsOfThisFileUnder0006=int(((C[:, :3] @ LUM) < 0.006).sum()))
+        f = unit(P[pup].mean(0)); fw[name] = f; l, d = left_down(f)
         out['onTheFile'][name] = dict(points=len(P), pupilPoints=int(pup.sum()), ballsMiddleInTheHeadsFrameMm=[round(v * 1000, 2) for v in nd.get('translation', [0, 0, 0])], forwardInTheHeadsFrame=[round(float(v), 5) for v in f],
                                       toHisLeftDeg=round(l, 2), downDeg=round(d, 2), angleToTheHeadsForwardDeg=round(float(np.degrees(np.arccos(np.clip(f[2], -1, 1)))), 2))
+        if asin: out['onTheFile'][name]['pupilsPointsTakenAsIn'] = asin
     L, R = out['onTheFile']['eyeball_L'], out['onTheFile']['eyeball_R']
     out['onTheFile']['theTwoForwardsApartDeg'] = round(float(np.degrees(np.arccos(np.clip(fw['eyeball_L'] @ fw['eyeball_R'], -1, 1)))), 2)
     out['onTheFile']['theirMiddleToHisLeftDeg'] = round((L['toHisLeftDeg'] + R['toHisLeftDeg']) / 2, 2)

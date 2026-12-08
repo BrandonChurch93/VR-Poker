@@ -588,21 +588,21 @@
    }
   },
   "rough": {
-   "headSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
-   "markedCopySha256": "dcaea82f7e8463b49d885566df0b91653659c8155a93f13053aa5043fabb988b",
+   "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "markedCopySha256": "7d6c45628f070a23ad876ed22afa1ab6e163e9202e8e43fd87b31d4125754e0f",
    "held": {
     "tool": "pipeline/heads/donnie/tripo/lid_edge.py",
     "named": {
      "still": "n26.rough.png",
-     "sha256": "019239a87e404e273001d722b13540f9952cb4eb934b421b110ee9ca39354ca9"
+     "sha256": "a380f2cf8cff4578f9fe836089231cccdb8746a0ad2b4afd3e1b6b7a43227153"
     },
     "marked": {
      "still": "wb26.rough.png",
-     "sha256": "99e78d59a56ade1003e44bc734c5a6a3fef7828a786b8dec9398eb422a349aa7"
+     "sha256": "7fb09b0ffbe67613b9bedf6902af0a3d255bdbe17545399eb216d816a4b31dd5"
     },
     "tier": "rough",
-    "headSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
-    "markedCopySha256": "dcaea82f7e8463b49d885566df0b91653659c8155a93f13053aa5043fabb988b",
+    "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+    "markedCopySha256": "7d6c45628f070a23ad876ed22afa1ab6e163e9202e8e43fd87b31d4125754e0f",
     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
     "camera": {
      "placeM": [
@@ -663,12 +663,10 @@
        ]
       },
       "crossed": {
-       "columns": 2,
-       "px": 8,
-       "atColumns": [
-        585,
-        593
-       ]
+       "columns": 0,
+       "px": 0,
+       "atColumns": [],
+       "pxOfTheHighlightsRimLeftOut": 8
       },
       "twoPxInsideTheEnds": {
        "columnsRead": 30,
@@ -680,17 +678,12 @@
         "greatestPx": 4.5,
         "atColumn": 593
        },
-       "crossedPx": 8
+       "crossedPx": 0
       },
       "darkBeside": {
-       "px": 4,
+       "px": 0,
        "underTheBallsLowestPx": 0,
-       "boxPx": [
-        587,
-        314,
-        594,
-        317
-       ]
+       "boxPx": null
       },
       "darkOnTheLowerLid": {
        "px": 15,
@@ -725,12 +718,10 @@
        "stepColumns": []
       },
       "crossed": {
-       "columns": 2,
-       "px": 7,
-       "atColumns": [
-        693,
-        694
-       ]
+       "columns": 0,
+       "px": 0,
+       "atColumns": [],
+       "pxOfTheHighlightsRimLeftOut": 7
       },
       "twoPxInsideTheEnds": {
        "columnsRead": 38,
@@ -742,17 +733,12 @@
         "greatestPx": 3.0,
         "atColumn": 694
        },
-       "crossedPx": 7
+       "crossedPx": 0
       },
       "darkBeside": {
-       "px": 2,
+       "px": 0,
        "underTheBallsLowestPx": 0,
-       "boxPx": [
-        700,
-        312,
-        702,
-        314
-       ]
+       "boxPx": null
       },
       "darkOnTheLowerLid": {
        "px": 5,
@@ -768,8 +754,8 @@
     ],
     "withEveryPxWhereTheTwoStillsDifferTakenAsBall": {
      "rule": "a px is the ball's also where MARKED stands over 40 in a channel from NAMED and it is joined to the ball: the two files differ in the balls' colours alone",
-     "pxAdded": 156,
-     "ofThemEnclosedPxWhereTheStillsReadAlike": 16,
+     "pxAdded": 147,
+     "ofThemEnclosedPxWhereTheStillsReadAlike": 19,
      "eyesFromThePicturesLeft": [
       {
        "boxPx": [
@@ -779,7 +765,7 @@
         326
        ],
        "columns": 36,
-       "ballPx": 479,
+       "ballPx": 478,
        "lowerEdge": {
         "steps": 0,
         "greatestStepPx": 1.0,
@@ -797,7 +783,8 @@
        "crossed": {
         "columns": 0,
         "px": 0,
-        "atColumns": []
+        "atColumns": [],
+        "pxOfTheHighlightsRimLeftOut": 0
        },
        "twoPxInsideTheEnds": {
         "columnsRead": 32,
@@ -820,7 +807,7 @@
         325
        ],
        "columns": 43,
-       "ballPx": 566,
+       "ballPx": 558,
        "lowerEdge": {
         "steps": 0,
         "greatestStepPx": 0.5,
@@ -828,22 +815,24 @@
         "stepColumns": []
        },
        "upperEdge": {
-        "steps": 1,
-        "greatestStepPx": 5.0,
-        "atColumn": 698,
+        "steps": 3,
+        "greatestStepPx": 6.0,
+        "atColumn": 697,
         "stepColumns": [
-         698
+         697,
+         698,
+         699
         ]
        },
        "crossed": {
-        "columns": 4,
-        "px": 13,
+        "columns": 3,
+        "px": 9,
         "atColumns": [
+         695,
          696,
-         697,
-         699,
          700
-        ]
+        ],
+        "pxOfTheHighlightsRimLeftOut": 0
        },
        "twoPxInsideTheEnds": {
         "columnsRead": 39,
@@ -852,10 +841,10 @@
          "atColumn": 681
         },
         "upperEdgeFromTheLineThroughItsTwoNeighbours": {
-         "greatestPx": 5.0,
-         "atColumn": 698
+         "greatestPx": 3.0,
+         "atColumn": 696
         },
-        "crossedPx": 13
+        "crossedPx": 9
        }
       }
      ]
@@ -867,31 +856,23 @@
       735,
       340
      ],
-     "px": 1,
-     "at": [
-      {
-       "px": [
-        591,
-        316
-       ],
-       "lumaInTheHeadFilesStill": 81
-      }
-     ]
+     "px": 0,
+     "at": []
     }
    },
    "cards": {
     "tool": "pipeline/heads/donnie/tripo/lid_edge.py",
     "named": {
      "still": "named.rough.rest.png",
-     "sha256": "b5e61ed51db37d9bdb1069505240dd070a7694089aa6bd5a2813654160760932"
+     "sha256": "40483fb726afe882b5f01be1da81e945c8de9eebb220980a99f7d7c3a045fbd5"
     },
     "marked": {
      "still": "wb.rough.rest.png",
      "sha256": "d7333840fd4640ed6b7fe8af3bacdef59fa6802a101005531aa21941ca761cff"
     },
     "tier": "rough",
-    "headSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
-    "markedCopySha256": "dcaea82f7e8463b49d885566df0b91653659c8155a93f13053aa5043fabb988b",
+    "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+    "markedCopySha256": "7d6c45628f070a23ad876ed22afa1ab6e163e9202e8e43fd87b31d4125754e0f",
     "checkout": "b08c7556269a71fe35269a1b6f5a9b17aedc7ee8",
     "camera": {
      "placeM": [
@@ -941,7 +922,8 @@
       "crossed": {
        "columns": 0,
        "px": 0,
-       "atColumns": []
+       "atColumns": [],
+       "pxOfTheHighlightsRimLeftOut": 0
       },
       "twoPxInsideTheEnds": {
        "columnsRead": 10,
@@ -993,11 +975,10 @@
        "stepColumns": []
       },
       "crossed": {
-       "columns": 1,
-       "px": 1,
-       "atColumns": [
-        569
-       ]
+       "columns": 0,
+       "px": 0,
+       "atColumns": [],
+       "pxOfTheHighlightsRimLeftOut": 1
       },
       "twoPxInsideTheEnds": {
        "columnsRead": 25,
@@ -1030,7 +1011,7 @@
     ],
     "withEveryPxWhereTheTwoStillsDifferTakenAsBall": {
      "rule": "a px is the ball's also where MARKED stands over 40 in a channel from NAMED and it is joined to the ball: the two files differ in the balls' colours alone",
-     "pxAdded": 44,
+     "pxAdded": 42,
      "ofThemEnclosedPxWhereTheStillsReadAlike": 0,
      "eyesFromThePicturesLeft": [
       {
@@ -1061,7 +1042,8 @@
         "px": 1,
         "atColumns": [
          508
-        ]
+        ],
+        "pxOfTheHighlightsRimLeftOut": 0
        },
        "twoPxInsideTheEnds": {
         "columnsRead": 10,
@@ -1084,7 +1066,7 @@
         393
        ],
        "columns": 32,
-       "ballPx": 303,
+       "ballPx": 301,
        "lowerEdge": {
         "steps": 1,
         "greatestStepPx": 2.0,
@@ -1100,23 +1082,22 @@
         "stepColumns": []
        },
        "crossed": {
-        "columns": 1,
-        "px": 2,
-        "atColumns": [
-         569
-        ]
+        "columns": 0,
+        "px": 0,
+        "atColumns": [],
+        "pxOfTheHighlightsRimLeftOut": 0
        },
        "twoPxInsideTheEnds": {
         "columnsRead": 28,
         "lowerEdgeFromTheLineThroughItsTwoNeighbours": {
-         "greatestPx": 2.0,
+         "greatestPx": 1.0,
          "atColumn": 569
         },
         "upperEdgeFromTheLineThroughItsTwoNeighbours": {
          "greatestPx": 1.0,
          "atColumn": 595
         },
-        "crossedPx": 2
+        "crossedPx": 0
        }
       }
      ]
