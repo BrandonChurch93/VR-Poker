@@ -12,7 +12,7 @@
 // the tree is touched, every light keeps its place, colour and strength. <tier>.back.json says "shadows": "off" and how many
 // drawers were turned; the run stops if there was none or if a drawer's shadow pass stands on after a still.
 // --cut flat | oneSided | twoSided (lead's B3575 (4), the cause cut by parts, one draw each): after the page stands at the
-// tick the materials of the mesh "head" under "vince_head" (the skin and the mouth's pieces; not the eyeballs, not the toothpick) are changed in the page alone, no file of the tree is touched.
+// tick the materials of every mesh of the node "head" under "vince_head" (the skin and the mouth's pieces, one mesh in a pair's file and one a colour in the paint's; not the eyeballs, not the toothpick) are changed in the page alone, no file of the tree is touched.
 //   flat: after the page's own patch of the material, the light that leaves each px is set to the px's own paint (the file's
 //     colour times its picture): no lamp, no shadow, no fill and no facing has a say on the head's mesh; the page's tone and
 //     grade after that stay. The run stops if the shader's place for it was not found.
@@ -65,7 +65,7 @@ try {
     await page.evaluate((c) => { window.vrPoker.setCamera(c.from, c.aim, c.fov); window.vrPoker.still("eyes"); }, { from, aim, fov: fovs[0] });
     back.cutLaid = await page.evaluate((cut) => {
       const scene = window.__farFrameLast; if (!scene) throw new Error("no draw held the node vince_head");
-      const hn = scene.getObjectByName("vince_head").getObjectByName("head"); const meshes = []; hn.traverse((o) => { if (o.isMesh && o.name === "head") meshes.push(o); }); if (!meshes.length && hn.isMesh) meshes.push(hn);
+      const hn = scene.getObjectByName("vince_head").getObjectByName("head"); const meshes = []; const notIts = new Set(); hn.traverse((o) => { if (/^(eyeball_|toothpick)/.test(o.name)) o.traverse((q) => notIts.add(q)); }); hn.traverse((o) => { if (o.isMesh && !notIts.has(o)) meshes.push(o); });
       window.__farFrameCut = { hits: 0, miss: 0 }; const done = new Set(); const rows = [];
       for (const me of meshes) for (const m of [].concat(me.material)) {
         if (done.has(m)) continue; done.add(m); const row = { mesh: me.name, material: m.name, type: m.type, sideBefore: m.side, patchedByThePage: typeof m.onBeforeCompile === "function" && m.onBeforeCompile.toString().length > 40 };
