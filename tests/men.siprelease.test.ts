@@ -26,6 +26,15 @@
 // MEASURED with the faces' cap c43292ee laid on (a scratch, never pushed): 9 of Vince's steps were not under
 // 0.24 rad with the common share (0.2940 at the named tick; 0.2669 and 0.2619 on steps 42 and 43 of four other
 // sips); with his own release 0, the named tick 0.2381 and no other step over 0.1923.
+//
+// DONNIE'S HEAD AT MOST 0.20 RAD (the lead's B3804 (2), Dec 8, 2026: "Row first: Donnie's largest head step in any
+// sip release of the three nights at most 0.20 rad (red today)"). The faces' owner's finding (his mail of 9:44 AM
+// MT that day): the faces' 2bad8517 (`youBlendAt`, src/faces/live.ts) turns Donnie's head about 0.21 rad farther
+// toward the player at rest, and sip.2's release (SIP_RELEASE.Donnie's `short`, 0.26, 0.28, 0.26, 0.1, 0.1) gives
+// back 0.28 of that in the one step: his largest step went 0.1744 -> 0.2306 rad (MEASURED by this file on the
+// joiner's f4a01da7 with the holds' lay merged, sip.2 step 30). The row reads the same steps of the same nights as
+// the row above (the nights are walked once for both) and holds Donnie's largest to 0.20 rad; the 0.24 bar above
+// stands for both men as it was.
 import { readFileSync } from "node:fs";
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
@@ -43,6 +52,8 @@ type Man = "Vince" | "Donnie";
 const MEN: readonly Man[] = ["Vince", "Donnie"];
 /** The bar for both men (Vince: B2145 (3); Donnie: B2284 (3)), radians of the head's turn in one drawn step while a sip gives the look back. */
 const UNDER_RAD = 0.24;
+/** Donnie's own bar (the lead's B3804 (2)): his head's turn in one drawn step while a sip gives the look back is at most this. */
+const DONNIE_AT_MOST_RAD = 0.2;
 /** The tick the ruling names. */
 const NAMED = { seed: 1987, tick: 111320 } as const;
 
@@ -63,13 +74,13 @@ const men = async (): Promise<Record<Man, Drawer>> => {
   return { Vince: vince as unknown as Drawer, Donnie: donnie as unknown as Drawer };
 };
 
-interface Read { steps: number; most: number; at: string; notUnder: string[]; named: string | null }
+interface Read { steps: number; most: number; at: string; notUnder: string[]; over: string[]; named: string | null }
 const night = (seed: number, drawn: Record<Man, Drawer>): Record<Man, Read> => {
   const played = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
   const q = new THREE.Quaternion();
   const was = {} as Record<Man, { q: THREE.Quaternion; off: number } | null>;
   const read = {} as Record<Man, Read>;
-  for (const m of MEN) { was[m] = null; read[m] = { steps: 0, most: 0, at: "none", notUnder: [], named: null }; }
+  for (const m of MEN) { was[m] = null; read[m] = { steps: 0, most: 0, at: "none", notUnder: [], over: [], named: null }; }
   for (;;) {
     const w = played.engine.world as World;
     if (w.game.over || w.tick >= 200000) break;
@@ -92,11 +103,21 @@ const night = (seed: number, drawn: Record<Man, Drawer>): Record<Man, Read> => {
       r.steps++;
       if (rad > r.most) { r.most = rad; r.at = where; }
       if (!(rad < UNDER_RAD)) r.notUnder.push(where);
+      if (m === "Donnie" && !(rad <= DONNIE_AT_MOST_RAD)) r.over.push(where);
       if (seed === NAMED.seed && w.tick === NAMED.tick) r.named = where;
     }
   }
   return read;
 };
+/** The three nights, walked once for the rows that read them. */
+let walked: Promise<Record<number, Record<Man, Read>>> | null = null;
+const nights = (): Promise<Record<number, Record<Man, Read>>> =>
+  (walked ??= (async () => {
+    const drawn = await men();
+    const all: Record<number, Record<Man, Read>> = {};
+    for (const seed of SEEDS) all[seed] = night(seed, drawn);
+    return all;
+  })());
 
 describe("the head's step while a sip gives the look back, over whole nights of seeds 2, 1987 and 3 (B2145 (3))", () => {
   it("a drawn step is 4 ticks", () => {
@@ -170,10 +191,10 @@ describe("the head's step while a sip gives the look back, over whole nights of 
   });
 
   it("Vince's head and Donnie's turn under 0.24 rad in every drawn step on which a sip's share comes off (Donnie's bar: the lead's B2284 (3))", async () => {
-    const drawn = await men();
+    const all = await nights();
     const notUnder: string[] = [];
     for (const seed of SEEDS) {
-      const read = night(seed, drawn);
+      const read = all[seed]!;
       for (const m of MEN) {
         const r = read[m];
         console.log(`MEASURED seed ${seed} ${m}: ${r.steps} drawn steps on which a sip gives the look back; ${r.notUnder.length} not under ${UNDER_RAD.toFixed(2)} rad; largest: ${r.at}`);
@@ -184,6 +205,22 @@ describe("the head's step while a sip gives the look back, over whole nights of 
       }
     }
     expect(notUnder).toEqual([]);
+  }, 900_000);
+
+  it("Donnie's head turns at most 0.20 rad in every drawn step on which a sip's share comes off, over the three nights (the lead's B3804 (2))", async () => {
+    const all = await nights();
+    const over: string[] = [];
+    let most = 0;
+    for (const seed of SEEDS) {
+      const r = all[seed]!.Donnie;
+      console.log(`MEASURED seed ${seed} Donnie: ${r.steps} drawn steps on which a sip gives the look back; ${r.over.length} over ${DONNIE_AT_MOST_RAD.toFixed(2)} rad; largest: ${r.at}`);
+      for (const o of r.over) console.log(`OVER ${o}`);
+      expect(r.steps).toBeGreaterThan(0);
+      over.push(...r.over);
+      most = Math.max(most, r.most);
+    }
+    console.log(`MEASURED Donnie's largest head step in a sip's release over the three nights: ${most.toFixed(4)} rad against ${DONNIE_AT_MOST_RAD.toFixed(2)}`);
+    expect(over).toEqual([]);
   }, 900_000);
 });
 
