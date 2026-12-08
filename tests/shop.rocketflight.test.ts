@@ -19,6 +19,7 @@ import { fan, lamp, shell } from "../src/scenes/room/layout";
 import { solidById, solids } from "../src/scenes/room/solids";
 import { headDrawnAt as salHeadAt } from "../src/scenes/sal/built/headdrawn";
 import { KINDS } from "../src/scenes/table/kinds";
+import { groundAt } from "../src/scenes/table/things";
 import { headDrawnAt as vinceHeadAt } from "../src/scenes/vince/built/headdrawn";
 import { buildShopScene } from "../src/shop/draw3d";
 import { presetOfGag, SHOP_GAGS } from "../src/shop/gags";
@@ -294,5 +295,62 @@ describe("the bottle rocket's path keeps clear of the room (B3785 (2), B3812 (2)
     expect(flew, `${told}; the path's own word moved the rocket more than its length on this many ticks`).toBeGreaterThan(0);
     for (const l of [...Object.values(least), ...Object.values(leastBig)]) expect(l.m, told).toBeGreaterThanOrEqual(LEAST_CLEAR_M);
     expect(beforeBeads, told).toBeGreaterThan(0);
+  });
+});
+
+// IT NEVER GOES UNDER THE TABLE'S TOP (the lead's B3834 (2), Dec 8, 2026: "a row red first (no point of the
+// rocket's solid under the felt's top while it is over the table), then the mend in the shop's file (the rod leaves
+// the felt tail-last)"). The fault was found by a print of what hides the rocket from the seat: at the end of its
+// run along the felt the rod turned nose-up about its middle while the middle was still 20 mm over the felt, so its
+// tail went down through the table. The table's top is the table's own word (groundAt of src/scenes/table/things.ts:
+// the felt's top inside the felt's radius, the rail's top from there to the table's edge); the rocket's solid is the
+// rod of the rows above, and its lowest point under any place of its middle line is taken as that place less the
+// rod's half thickness (never higher than the true skin). 1e-6 m is given for the sums alone: at rest the rod lies
+// with its skin on the felt.
+describe("the bottle rocket never goes under the table's top (B3834 (2))", () => {
+  type Q4 = readonly [number, number, number, number];
+  const turned = (q: Q4, v: Vec3): Vec3 => {
+    const [x, y, z, w] = q;
+    const cx = y * v[2] - z * v[1];
+    const cy = z * v[0] - x * v[2];
+    const cz = x * v[1] - y * v[0];
+    return [v[0] + 2 * (w * cx + y * cz - z * cy), v[1] + 2 * (w * cy + z * cx - x * cz), v[2] + 2 * (w * cz + x * cy - y * cx)];
+  };
+  it("in a take of the gag use.bottle_rocket.launch, from the launch to the flight's end, no point of the rocket's solid that is over the felt or the rail is under that top", () => {
+    const ticks = SHOP_GAGS[GAG]!.seconds * config.clock.tickHz;
+    const take = makeWorldTake({ preset: presetOfGag(GAG), ticks });
+    const since = take.sound.find((row) => row.id === "rocket.launch")!.tick - take.startTick;
+    const until = since + Math.round(skitterSeconds() * config.clock.tickHz);
+    const half = Math.max(...KINDS.bottle_rocket.size) / 2;
+    const thick = Math.min(...KINDS.bottle_rocket.size) / 2;
+    let least = { m: Infinity, tick: -1, on: "" };
+    const under: number[] = [];
+    let last = -1;
+    for (let t = since; t <= until; t++) {
+      const world = worldAt(take, t);
+      const said = shopRocketOf(world);
+      const thing = world.things.list.find((x: Thing) => x.kind === "bottle_rocket" && x.where !== "away")!;
+      const pose = said ? rocketPoseAt(said, t) : { p: thing.p, q: thing.q };
+      const axis = turned(pose.q as Q4, [1, 0, 0]);
+      let low = Infinity;
+      let on = "";
+      for (let i = 0; i <= 280; i++) {
+        const s = -half + (2 * half * i) / 280;
+        const at: Vec3 = [pose.p[0] + axis[0] * s, pose.p[1] + axis[1] * s, pose.p[2] + axis[2] * s];
+        const ground = groundAt(at[0], at[2]);
+        if (ground.name !== "felt" && ground.name !== "rail") continue;
+        last = t;
+        if (at[1] - thick - ground.y < low) {
+          low = at[1] - thick - ground.y;
+          on = ground.name;
+        }
+      }
+      if (low < least.m) least = { m: low, tick: t, on };
+      if (low < -1e-6) under.push(t);
+    }
+    const told = `launch on tick ${since}, read to tick ${until}; the rocket is over the table to tick ${last}; its solid's lowest point over the table's top: ${(least.m * 1000).toFixed(1)} mm on tick ${least.tick} (launch + ${least.tick - since}), over the ${least.on}; ticks on which a point of it is under the top: ${under.length}${under.length ? ` (${under[0]} to ${under[under.length - 1]})` : ""}`;
+    console.log(`MEASURED ${told}`);
+    expect(last, told).toBeGreaterThan(since);
+    expect(under, told).toEqual([]);
   });
 });
