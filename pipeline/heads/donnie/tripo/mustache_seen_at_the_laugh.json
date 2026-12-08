@@ -64,7 +64,7 @@
  },
  "tiers": {
   "film": {
-   "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+   "headSha256": "96e49972aabbdcfb11f68b6b07c3d35f992b4154b54d11ed185f20d4a61c90c1",
    "boxMm": [
     -60.0,
     -170.0,
@@ -514,7 +514,7 @@
  },
  "paintAtRestAgainstBrandonsFile": {
   "film": {
-   "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+   "headSha256": "96e49972aabbdcfb11f68b6b07c3d35f992b4154b54d11ed185f20d4a61c90c1",
    "boxMm": [
     -52.0,
     -150.0,
@@ -668,5 +668,5 @@
    }
   }
  },
- "readAgain": "B2529 (1): paint_front.py was run again (reread_paint_front.sh: rest, the laugh's peak, the two older laugh mixes, rest against Brandon's file) on rough sha256 205d9630 and on film sha256 e5d84f06, and on the film file as it stood before (sha256 657a61c8); rough's older outputs were kept. Every number of the five runs is the same on each tier's older and newer file; only the head file's sha256 changes here. No page is drawn for this reading. B2711 (1): the five runs again on rough sha256 fa1c1f2c (the corner rows back, commit 86a104da): every number as on sha256 205d9630 but one, the dark places under the mix he had before, 16,302 then and 16,303 now (its mm2 and its parts of rest read the same); the sha256 and that count are written here. B3437 (2): the five runs again on rough sha256 0ede6f9a and film sha256 c79d6710 (reread_paint_front.sh, laid in by reread_paint_front_compose.py); rough: 26 values differ from the reading of fa1c1f2c, film: 10 from the reading of e5d84f06; rest's numbers are the same on both tiers."
+ "readAgain": "B2529 (1): paint_front.py was run again (reread_paint_front.sh: rest, the laugh's peak, the two older laugh mixes, rest against Brandon's file) on rough sha256 205d9630 and on film sha256 e5d84f06, and on the film file as it stood before (sha256 657a61c8); rough's older outputs were kept. Every number of the five runs is the same on each tier's older and newer file; only the head file's sha256 changes here. No page is drawn for this reading. B2711 (1): the five runs again on rough sha256 fa1c1f2c (the corner rows back, commit 86a104da): every number as on sha256 205d9630 but one, the dark places under the mix he had before, 16,302 then and 16,303 now (its mm2 and its parts of rest read the same); the sha256 and that count are written here. B3437 (2): the five runs again on rough sha256 0ede6f9a and film sha256 c79d6710 (reread_paint_front.sh, laid in by reread_paint_front_compose.py); rough: 26 values differ from the reading of fa1c1f2c, film: 10 from the reading of e5d84f06; rest's numbers are the same on both tiers. Second builder, Dec 8: paint_front.py run again (reread_paint_front.sh, five runs) on film sha256 96e49972; the mixes file pf_mixes.json was not held and was built again from this json's own laughShapes of film (laugh, before, fcd7), the same as rough's. Every value of film as on sha256 c79d6710 but the head's sha256."
 }
