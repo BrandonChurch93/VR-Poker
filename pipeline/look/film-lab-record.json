@@ -105,20 +105,20 @@
         "lumaSpread": 106
       },
       "cuffs": {
-        "pixels": 10681,
+        "pixels": 12928,
         "median": [
-          87,
+          88,
           94,
           112
         ],
         "over240RedPercent": 0,
-        "saturation": 0.23,
+        "saturation": 0.22,
         "luma5_50_95": [
-          61,
-          93,
-          120
+          48,
+          94,
+          122
         ],
-        "lumaSpread": 58
+        "lumaSpread": 73
       }
     }
   }
