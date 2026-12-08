@@ -195,6 +195,11 @@ const TEETH_OVER_LIP_WITHIN = 0.05;
 /** B3766 (1), the lead: "the readers' weights (0.299, 0.587, 0.114), as you plan, since the band 1.10 to 1.20 was read with them. The title says so, and the
  *  page's weights' number (1.203 on the copy) is printed beside as data." No bar stands on this number. */
 const TEETH_OVER_LIP_COPY_PAGE_WEIGHTS = 1.203;
+/** B3788 (4), the lead: "push it red with both numbers in its title"; B3747 (2): "print the base's number beside it". The base is the carried film head
+ *  b48f5f03 as the row read it on e0b1b4f52 (the whole gate, 9:26 to 9:34 AM MT, Dec 8): 1.093 by the readers' weights, 1.132 by the page's. Words of the
+ *  title only: no bar stands on them, and the row's print gives the number of the head it is run on. */
+const TEETH_OVER_LIP_BASE = 1.093;
+const TEETH_OVER_LIP_BASE_PAGE_WEIGHTS = 1.132;
 /** B3215 (4)(b): the copy's upper row, mean Lum over its outline (readers ka7 and tz4: 153 and 155). */
 const ROW_LUM_BAR = 155;
 /** B3270 (2), lead: "Row (b) gets a floor beside its ceiling so that a row darker than the copy reads red too: as lit at
@@ -238,7 +243,7 @@ const STRAY_BAR = 0;
 interface Read {
   columns: number;
   /** (12), B3747 (2): the upper teeth's mean Lum over the lower lip's, by the readers' Lum weights. */
-  teethLip: { teeth: number; lip: number; ratio: number; pageRatio: number; under: string; wide: number; first: number; last: number; top: number; crease: number; box: number[]; lowerColumns: number };
+  teethLip: { teeth: number; lip: number; ratio: number; pageRatio: number; colourRatio: number; colourTeeth: number; colourPx: number; under: string; wide: number; first: number; last: number; top: number; crease: number; box: number[]; lowerColumns: number };
   first: number;
   last: number;
   outlinePx: number;
@@ -635,7 +640,26 @@ async function readTier(tier: "rough" | "film"): Promise<{ read: Read; seat: Rea
           const h = crease - top, bx0 = Math.round(mid - wide / 10), bx1 = Math.round(mid + wide / 10), by0 = Math.round(top + 0.15 * h), by1 = Math.round(top + 0.85 * h);
           let lSum = 0, lPx = 0; for (let y = by0; y <= by1; y++) for (let x = bx0; x <= bx1; x++) { lSum += lumR(lamps, x, y); lPage += lum(lamps, x, y); lPx++; }
           const teeth = tSum / Math.max(1, outlinePx), lip = lSum / Math.max(1, lPx);
-          return { teeth: +teeth.toFixed(1), lip: +lip.toFixed(1), ratio: +(teeth / Math.max(1, lip)).toFixed(3), pageRatio: +((tPage / Math.max(1, outlinePx)) / Math.max(1, lPage / Math.max(1, lPx))).toFixed(3), under, wide, first: oFirst, last: oLast, top, crease, box: [bx0, bx1, by0, by1], lowerColumns };
+          // no bar, B3809 (2) and B3828 (1), the lead: "the colour rule's number goes into the row's print as data; the row stays the outline". The upper
+          // teeth found as pipeline/mouth/teethlip.py finds them on the copy: the largest 4-joined piece of teeth-coloured px that touches no edge of the
+          // box and stands under 0.3 of the box's height tall; its mean Lum over the same lip box.
+          const cw = x1 - x0, ch = y1 - y0, cl = new Uint8Array(cw * ch); let colourPx = 0, colourSum = 0;
+          for (let s0 = 0; s0 < cw * ch; s0++) {
+            if (cl[s0] || !toothy(x0 + (s0 % cw), y0 + Math.floor(s0 / cw))) continue;
+            let n = 0, sum = 0, lx = cw, hx = -1, ly = ch, hy = -1; const st = [s0]; cl[s0] = 1;
+            while (st.length) {
+              const j = st.pop()!, jx = j % cw, jy = (j - jx) / cw; n++; sum += lumR(lamps, x0 + jx, y0 + jy);
+              if (jx < lx) lx = jx; if (jx > hx) hx = jx; if (jy < ly) ly = jy; if (jy > hy) hy = jy;
+              for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]] as const) {
+                const kx = jx + dx, ky = jy + dy, k = ky * cw + kx;
+                if (kx < 0 || kx >= cw || ky < 0 || ky >= ch || cl[k] || !toothy(x0 + kx, y0 + ky)) continue;
+                cl[k] = 1; st.push(k);
+              }
+            }
+            if (lx > 0 && ly > 0 && hx < cw - 1 && hy < ch - 1 && hy - ly + 1 < 0.3 * ch && n > colourPx) { colourPx = n; colourSum = sum; }
+          }
+          const colourTeeth = colourSum / Math.max(1, colourPx);
+          return { teeth: +teeth.toFixed(1), lip: +lip.toFixed(1), ratio: +(teeth / Math.max(1, lip)).toFixed(3), colourRatio: +(colourTeeth / Math.max(1, lip)).toFixed(3), colourTeeth: +colourTeeth.toFixed(1), colourPx, pageRatio: +((tPage / Math.max(1, outlinePx)) / Math.max(1, lPage / Math.max(1, lPx))).toFixed(3), under, wide, first: oFirst, last: oLast, top, crease, box: [bx0, bx1, by0, by1], lowerColumns };
         })();
         const lo = few(0), li = few(a.fallPx), ro = few(cols.length - a.fallColumns), ri = few(cols.length - a.fallColumns - a.fallPx);
         return {
@@ -764,10 +788,10 @@ describe(`the page's own counts on Donnie's upper teeth at his laugh's peak, clo
       expect(r.columns, "the picture holds his upper row").toBeGreaterThan(60);
       expect({ left: left <= END_FALL_LEFT_BAR, right: right <= END_FALL_RIGHT_BAR }, `the light at the row's outermost columns stands ${left} (left) and ${right} (right) of the light ${END_FALL_PX} px further in`).toEqual({ left: true, right: true });
     }, 480_000);
-    if (tier === "film") it(`film: his upper teeth as lit stand over his lower lip as the copy's do: the mean Lum (0.299 R + 0.587 G + 0.114 B, the readers' weights) over the teeth_upper node's outline, over the mean Lum of the lower lip's box (the middle fifth of the opening's width, the middle 0.7 of the lip's height, from under the first run of teeth-coloured px below the opening (hue 17 to 45, sat under 0.47, Lum 90 or over, the 7 middle columns' median) down to the crease; the opening is the outline and the dark of Lum under 50 joined to it; the crease is the darkest row in the 0.35 of the opening's width under the lip's top), within ${TEETH_OVER_LIP_WITHIN} of the copy's ${TEETH_OVER_LIP_COPY} read by the same boxes with the copy's teeth found by their colour (B3747 (2): the bar of a mean Lum of ${ROW_LUM_FLOOR} to ${ROW_LUM_BAR} withdrawn by the lead and restated as readers m2 and mo2 measured it on sheet m245; B3766 (1): by the page's weights 0.2126, 0.7152, 0.0722 the copy reads ${TEETH_OVER_LIP_COPY_PAGE_WEIGHTS}, printed beside as data, no bar)`, async () => {
+    if (tier === "film") it(`film: his upper teeth as lit stand over his lower lip as the copy's do: the mean Lum (0.299 R + 0.587 G + 0.114 B, the readers' weights) over the teeth_upper node's outline, over the mean Lum of the lower lip's box (the middle fifth of the opening's width, the middle 0.7 of the lip's height, from under the first run of teeth-coloured px below the opening (hue 17 to 45, sat under 0.47, Lum 90 or over, the 7 middle columns' median) down to the crease; the opening is the outline and the dark of Lum under 50 joined to it; the crease is the darkest row in the 0.35 of the opening's width under the lip's top), within ${TEETH_OVER_LIP_WITHIN} of the copy's ${TEETH_OVER_LIP_COPY} read by the same boxes with the copy's teeth found by their colour (B3747 (2): the bar of a mean Lum of ${ROW_LUM_FLOOR} to ${ROW_LUM_BAR} withdrawn by the lead and restated as readers m2 and mo2 measured it on sheet m245; B3766 (1): by the page's weights 0.2126, 0.7152, 0.0722 the copy reads ${TEETH_OVER_LIP_COPY_PAGE_WEIGHTS}, printed beside as data, no bar; B3788 (4): the carried film head b48f5f03 read ${TEETH_OVER_LIP_BASE} on e0b1b4f52, by the page's weights ${TEETH_OVER_LIP_BASE_PAGE_WEIGHTS}; B3809 (2): the colour rule's number on the head is in the row's print as data)`, async () => {
       const { read: r, seat, head } = await of(tier);
       const t = r.teethLip, lit = +(r.rowLight * 255).toFixed(1);
-      console.log(`[mouthpage] film teeth over lip on ${head}: the upper teeth a mean Lum of ${t.teeth} over ${r.outlinePx} px, the lower lip ${t.lip} in the box x ${t.box[0]! - BOX.x0} to ${t.box[1]! - BOX.x0}, y ${t.box[2]! - BOX.y0} to ${t.box[3]! - BOX.y0} (the opening x ${t.first - BOX.x0} to ${t.last - BOX.x0}, ${t.wide} px wide; the lip's top at y ${t.top - BOX.y0}, under a run of teeth-coloured px in ${t.lowerColumns} of the 7 middle columns; the crease at y ${t.crease - BOX.y0}; the parts' picture in those 7 columns from the lip's top down the crease's reach: ${t.under}): ${t.ratio} against the copy's ${TEETH_OVER_LIP_COPY} within ${TEETH_OVER_LIP_WITHIN}; no bar: by the page's weights ${t.pageRatio} against the copy's ${TEETH_OVER_LIP_COPY_PAGE_WEIGHTS}; the withdrawn row's number, a mean Lum of ${lit} by the page's weights (the withdrawn bars ${ROW_LUM_FLOOR} to ${ROW_LUM_BAR})`);
+      console.log(`[mouthpage] film teeth over lip on ${head}: the upper teeth a mean Lum of ${t.teeth} over ${r.outlinePx} px, the lower lip ${t.lip} in the box x ${t.box[0]! - BOX.x0} to ${t.box[1]! - BOX.x0}, y ${t.box[2]! - BOX.y0} to ${t.box[3]! - BOX.y0} (the opening x ${t.first - BOX.x0} to ${t.last - BOX.x0}, ${t.wide} px wide; the lip's top at y ${t.top - BOX.y0}, under a run of teeth-coloured px in ${t.lowerColumns} of the 7 middle columns; the crease at y ${t.crease - BOX.y0}; the parts' picture in those 7 columns from the lip's top down the crease's reach: ${t.under}): ${t.ratio} against the copy's ${TEETH_OVER_LIP_COPY} within ${TEETH_OVER_LIP_WITHIN}; no bar: by the page's weights ${t.pageRatio} against the copy's ${TEETH_OVER_LIP_COPY_PAGE_WEIGHTS}; no bar, by the colour rule the copy's teeth are found by (the largest 4-joined piece of teeth-coloured px that touches no edge of the box and stands under 0.3 of its height), the upper teeth a mean Lum of ${t.colourTeeth} over ${t.colourPx} px: ${t.colourRatio} against the copy's ${TEETH_OVER_LIP_COPY}; the base's number when the row was written ${TEETH_OVER_LIP_BASE} (b48f5f03 on e0b1b4f52); the withdrawn row's number, a mean Lum of ${lit} by the page's weights (the withdrawn bars ${ROW_LUM_FLOOR} to ${ROW_LUM_BAR})`);
       beside(tier, seat, (s) => `the upper teeth over the lower lip ${s.teethLip.ratio} (${s.teethLip.teeth} over ${s.teethLip.lip}; by the page's weights ${s.teethLip.pageRatio})`);
       expect(r.columns, "the picture holds his upper row").toBeGreaterThan(60);
       expect(t.crease - t.top, "the lower lip is at least 6 px tall from its top to its crease").toBeGreaterThanOrEqual(6);
