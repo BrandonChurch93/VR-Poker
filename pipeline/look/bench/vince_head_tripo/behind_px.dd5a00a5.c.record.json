@@ -1,0 +1,65 @@
+{
+ "commit": "dd5a00a5017fe3ebc3e3cace55a7ddf377188f62",
+ "changes": 0,
+ "drawnOnTheGamesCommit": "b09bcdfe52a3adfe6f39c46996284419596c6aed",
+ "headMirrored": false,
+ "placeM": [
+  0,
+  1.2,
+  0.9
+ ],
+ "aimInTheHeadsFrameM": [
+  0.0,
+  -0.105,
+  0.05
+ ],
+ "uprightDeg": 26.3,
+ "px": 1920,
+ "startTick": null,
+ "blink": false,
+ "pairBefore": "a291090d6d1d0217106253d2d574cb394bd8d70d",
+ "stills": {
+  "film.laughPeak": {
+   "px": 2583,
+   "thePairBefore": 3036,
+   "more": false
+  },
+  "film.speechAa": {
+   "px": 2889,
+   "thePairBefore": 7632,
+   "more": false
+  },
+  "rough.laughPeak": {
+   "px": 2737,
+   "thePairBefore": 2855,
+   "more": false
+  },
+  "rough.speechAa": {
+   "px": 3991,
+   "thePairBefore": 8439,
+   "more": false
+  }
+ },
+ "stillsWithMore": 0,
+ "speechAaRow": {
+  "draw": {
+   "node": "head",
+   "mesh": "head",
+   "primitive": 0,
+   "pointsNamedBy": "extras.skinBehindTheLips"
+  },
+  "theBarIs": "no more px than a291090d's pair shows at the laugh's peak",
+  "tiers": {
+   "film": {
+    "px": 2889,
+    "bar": 3036,
+    "met": true
+   },
+   "rough": {
+    "px": 3991,
+    "bar": 2855,
+    "met": false
+   }
+  }
+ }
+}
