@@ -360,6 +360,10 @@ export const packDistAssets = ({ distDir, commitSha }) => {
   // has taken charge (controllerchange), or after HELD_MS if none does (the script is then asked for directly,
   // once, as before f0750ca1). The mode and sw=0 test is src/ui/boot.ts's own (its lines 13-14). Nothing in src
   // changes.
+  // B3881 (1), the cold-load time of a first visit before (b470f6c0) and after (dc63e900), MEASURED Dec 8, 2026,
+  // 11:13 to 11:15 AM MT outside the repo, one machine, software drawing, rough tier, a new browser each time,
+  // the folders served no-store, read in turn (before, after, before, ...), seconds from the address to Sit down
+  // being offered: before 11.56, 11.67, 10.99 (middle 11.56); after 11.54, 10.96, 11.40 (middle 11.40).
   if (existsSync(indexHtmlPath)) {
     const html = readFileSync(indexHtmlPath, "utf8");
     const tag = html.match(/<script type="module" crossorigin src="(\.\/assets\/index-[^"]+\.js)"><\/script>/);
