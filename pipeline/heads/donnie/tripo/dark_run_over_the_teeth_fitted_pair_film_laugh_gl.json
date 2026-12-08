@@ -1,0 +1,243 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/dark_run_over_the_teeth_lit_and_unlit.py",
+ "trace": {
+  "file": "tr.pF.film.laugh.json",
+  "sha256": "8366460cc1100b23021e758167989ee39c03c6765bbc321e4d411d5b984c8c17"
+ },
+ "still": {
+  "file": "pF.film.laugh.png",
+  "sha256": "e008c80a990167109b5ca1f5b2006928e4a7c1be607a9f197633bf4d15f24d82"
+ },
+ "head": {
+  "file": "p.n.film.glb",
+  "sha256": "2bce70721747be1d1fdecfeb6596f27ed541d273ee29d80a6007c258805a701e",
+  "tier": "film"
+ },
+ "tier": "film",
+ "drawer": "gl",
+ "camera": {
+  "placeM": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aimM": [
+   0.827,
+   1.26,
+   0
+  ],
+  "fovDeg": 26.3
+ },
+ "face": {
+  "name": "laughPeakA62f",
+  "shapes": {
+   "jawOpen": 0.6,
+   "mouthSmileLeft": 1,
+   "mouthSmileRight": 1,
+   "cheekSquintLeft": 0.75,
+   "cheekSquintRight": 0.75,
+   "mouthLowerDownLeft": 1,
+   "mouthLowerDownRight": 1,
+   "mouthUpperUpLeft": 0.25,
+   "mouthUpperUpRight": 0.25,
+   "browOuterUpLeft": 0.34,
+   "browOuterUpRight": 0.38,
+   "browInnerUp": 0.36
+  },
+  "shapesSetOnHowManyMeshes": {
+   "jawOpen": 2,
+   "mouthSmileLeft": 2,
+   "mouthSmileRight": 2,
+   "mouthLowerDownLeft": 2,
+   "mouthLowerDownRight": 2,
+   "mouthUpperUpLeft": 1,
+   "mouthUpperUpRight": 1,
+   "browInnerUp": 1,
+   "browOuterUpLeft": 1,
+   "browOuterUpRight": 1,
+   "cheekSquintLeft": 1,
+   "cheekSquintRight": 1
+  },
+  "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+ },
+ "checkout": {
+  "commit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+  "parents": [
+   "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+  ],
+  "filesThatDifferFromTheCommit": 0
+ },
+ "box": [
+  700,
+  515,
+  885,
+  615
+ ],
+ "rowsThatOwnTexels": 18675,
+ "darkIsLumUnder": 100.0,
+ "columnsOverTheUpperTeeth": 128,
+ "columnsWhoseRunLeavesTheBoxBeforeTheSkinNotCounted": 0,
+ "bandPx": 135,
+ "darkPxAboveTheBand": 449,
+ "theBand": {
+  "the head's own lining": {
+   "px": 135,
+   "draws": {
+    "head": 135
+   },
+   "litMeanColour": [
+    68.7,
+    22.4,
+    15.3
+   ],
+   "litLum": {
+    "least": 10.7,
+    "middle": 25.4,
+    "most": 104.0
+   },
+   "pxWithUnlitPaint": 135,
+   "unlitMeanColour": [
+    140.9,
+    74.5,
+    72.1
+   ],
+   "unlitLumMiddle": 92.42,
+   "litLumOverUnlitLumMiddle": 0.27,
+   "facesTheCameraMiddle": 0.62,
+   "leansUpDegMiddle": -27.2,
+   "nextBehindOnTheRay": {
+    "head back": 77,
+    "teeth_upper front": 58
+   },
+   "mmToTheNextBehindMiddle": 2.57
+  }
+ },
+ "theDarkRunAboveTheBand": {
+  "the skin": {
+   "px": 449,
+   "draws": {
+    "head": 449
+   },
+   "litMeanColour": [
+    107.5,
+    43.5,
+    30.7
+   ],
+   "litLum": {
+    "least": 28.0,
+    "middle": 48.39,
+    "most": 99.8
+   },
+   "pxWithUnlitPaint": 449,
+   "unlitMeanColour": [
+    211.5,
+    118.1,
+    117.6
+   ],
+   "unlitLumMiddle": 137.98,
+   "litLumOverUnlitLumMiddle": 0.35,
+   "facesTheCameraMiddle": 0.58,
+   "leansUpDegMiddle": -44.7,
+   "nextBehindOnTheRay": {
+    "head back": 449
+   },
+   "mmToTheNextBehindMiddle": 1.62
+  }
+ },
+ "bothTogether": {
+  "the skin": {
+   "px": 449,
+   "draws": {
+    "head": 449
+   },
+   "litMeanColour": [
+    107.5,
+    43.5,
+    30.7
+   ],
+   "litLum": {
+    "least": 28.0,
+    "middle": 48.39,
+    "most": 99.8
+   },
+   "pxWithUnlitPaint": 449,
+   "unlitMeanColour": [
+    211.5,
+    118.1,
+    117.6
+   ],
+   "unlitLumMiddle": 137.98,
+   "litLumOverUnlitLumMiddle": 0.35,
+   "facesTheCameraMiddle": 0.58,
+   "leansUpDegMiddle": -44.7,
+   "nextBehindOnTheRay": {
+    "head back": 449
+   },
+   "mmToTheNextBehindMiddle": 1.62
+  },
+  "the head's own lining": {
+   "px": 135,
+   "draws": {
+    "head": 135
+   },
+   "litMeanColour": [
+    68.7,
+    22.4,
+    15.3
+   ],
+   "litLum": {
+    "least": 10.7,
+    "middle": 25.4,
+    "most": 104.0
+   },
+   "pxWithUnlitPaint": 135,
+   "unlitMeanColour": [
+    140.9,
+    74.5,
+    72.1
+   ],
+   "unlitLumMiddle": 92.42,
+   "litLumOverUnlitLumMiddle": 0.27,
+   "facesTheCameraMiddle": 0.62,
+   "leansUpDegMiddle": -27.2,
+   "nextBehindOnTheRay": {
+    "head back": 77,
+    "teeth_upper front": 58
+   },
+   "mmToTheNextBehindMiddle": 2.57
+  }
+ },
+ "theBoxsOtherPxOfTheSkinForMeasure": {
+  "the skin": {
+   "px": 10200,
+   "draws": {
+    "head": 10200
+   },
+   "litMeanColour": [
+    208.4,
+    134.1,
+    104.1
+   ],
+   "litLum": {
+    "least": 3.3,
+    "middle": 159.65,
+    "most": 212.6
+   },
+   "pxWithUnlitPaint": 10200,
+   "unlitMeanColour": [
+    209.7,
+    130.3,
+    125.3
+   ],
+   "unlitLumMiddle": 154.79,
+   "litLumOverUnlitLumMiddle": 1.0,
+   "facesTheCameraMiddle": 0.77,
+   "leansUpDegMiddle": -6.3,
+   "nextBehindOnTheRay": {
+    "head back": 10195,
+    "head front": 5
+   },
+   "mmToTheNextBehindMiddle": 7.15
+  }
+ }
+}

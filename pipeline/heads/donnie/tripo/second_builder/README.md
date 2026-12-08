@@ -43,3 +43,7 @@ hook), `/pipeline/look/**/*.png|jpg|mp4`, `/audio/**/*.wav`, `/audio/music/sourc
   on film (peak at 26.3 and 70, hold at 26.3). jobs/u1_*_stills.
   jobs.txt: their stills (u1_sheet_stills: the whole list; drawn in
   parts: rough, hold, film 70, ss).
+- u1_fitted_film_laugh_trace.sh, u2_film_laugh_trace.sh,
+  jobs/u2_stills.jobs.txt: traces of the fitted pair and fitted
+  trial u1, and the stills and traces of trial u2 (lip_roll_tuck.py
+  --foot-both-sides --face-x-in 30 --face-x-out 38), film laugh gl.
