@@ -274,7 +274,17 @@ export const checkVinceEyeWhiteFloors = (m: {
  * scales with `now.lamp` and drops to 0 when the lamp is out.
  */
 export const SAL_EYE_SCLERA_FILL_ROUGH: readonly [number, number, number] = [0.54, 0.54, 0.48];
-export const SAL_EYE_SCLERA_FILL_FILM: readonly [number, number, number] = [0.28, 0.28, 0.25];
+/** B3031 (1) / m98 (6/6 both readers): Sal film neutral-ivory sclera fill + upper-lid/side-ball shade + 0.70 diffuse cap. */
+export const SAL_EYE_SCLERA_FILL_FILM: readonly [number, number, number] = [0.40, 0.68, 0.66];
+export const SAL_EYE_LID_SHADE_FILM = {
+  floor: 0.44,
+  lo: -0.08,
+  hi: 0.36,
+  sideFloor: 0.72,
+  sideLo: 0.58,
+  sideHi: 0.90,
+} as const;
+export const SAL_EYE_SCLERA_CAP_FILM = 0.70;
 /** B2737 (1) / w64 (4/4): Sal uses neutral lamp-scaled sclera fill (`SAL_EYE_SCLERA_FILL_*`) with no flat orange target so sclera keeps natural shading and stays under 235. */
 export const SAL_EYE_SCLERA_TARGET: readonly [number, number, number] | null = null;
 
@@ -324,7 +334,14 @@ export const injectEyePointShader = (
   scleraTarget: readonly [number, number, number] | null = null,
   scleraPull = false,
   donnieShade: readonly [number, number] | null = null,
-  lidShade: { readonly floor: number; readonly lo: number; readonly hi: number } | null = null,
+  lidShade: {
+    readonly floor: number;
+    readonly lo: number;
+    readonly hi: number;
+    readonly sideFloor?: number;
+    readonly sideLo?: number;
+    readonly sideHi?: number;
+  } | null = null,
   scleraCap = 0,
 ): string => {
   if (!fragmentShader.includes(EYE_PARS_ANCHOR) || !fragmentShader.includes(EYE_END_ANCHOR)) {
@@ -397,7 +414,14 @@ export const injectEyePointShader = (
                 "    vec3 wLidN = normalize( geometryPosition - modelViewMatrix[ 3 ].xyz );",
                 "    float wUpN = dot( wLidN, wUpV );",
                 `    float wLidShade = mix( 1.0, ${lidShade.floor.toFixed(4)}, smoothstep( ${lidShade.lo.toFixed(4)}, ${lidShade.hi.toFixed(4)}, wUpN ) );`,
-                "    float wMul = mix( 1.0, wLidShade, wSclera );",
+                ...(lidShade.sideFloor !== undefined && lidShade.sideLo !== undefined && lidShade.sideHi !== undefined
+                  ? [
+                      "    vec3 wFwdV = normalize( ( modelViewMatrix * vec4( 0.0, 0.0, 1.0, 0.0 ) ).xyz );",
+                      "    float wFwdN = clamp( dot( wLidN, wFwdV ), 0.0, 1.0 );",
+                      `    float wSideShade = mix( ${lidShade.sideFloor.toFixed(4)}, 1.0, smoothstep( ${lidShade.sideLo.toFixed(4)}, ${lidShade.sideHi.toFixed(4)}, wFwdN ) );`,
+                      "    float wMul = mix( 1.0, wLidShade * wSideShade, wSclera );",
+                    ]
+                  : ["    float wMul = mix( 1.0, wLidShade, wSclera );"]),
                 "    reflectedLight.directDiffuse *= wMul;",
                 "    reflectedLight.indirectDiffuse *= wMul;",
               ]
@@ -526,15 +550,34 @@ export const tagBuiltEyes = (
     const scleraPull = false;
     const donnieShade: readonly [number, number] | null =
       underDonnie && mat.name === "donnie_clay_eye" ? [0.50, 0.64] : null;
-    const lidShade = underVince && mat.name === "clay_eye" ? VINCE_EYE_LID_SHADE : null;
-    const scleraCap = underVince && mat.name === "clay_eye" ? VINCE_EYE_SCLERA_CAP : 0;
+    const lidShade: {
+      readonly floor: number;
+      readonly lo: number;
+      readonly hi: number;
+      readonly sideFloor?: number;
+      readonly sideLo?: number;
+      readonly sideHi?: number;
+    } | null =
+      underVince && mat.name === "clay_eye"
+        ? VINCE_EYE_LID_SHADE
+        : underSal && mat.name === "clay_eye.001"
+          ? SAL_EYE_LID_SHADE_FILM
+          : null;
+    const scleraCap =
+      underVince && mat.name === "clay_eye"
+        ? VINCE_EYE_SCLERA_CAP
+        : underSal && mat.name === "clay_eye.001"
+          ? SAL_EYE_SCLERA_CAP_FILM
+          : 0;
     const prevCompile = mat.onBeforeCompile;
     const prevKey = mat.customProgramCacheKey;
     const targetKey = (t: readonly [number, number, number] | null): string =>
       t
         ? `.st.${t[0].toFixed(3)}.${t[1].toFixed(3)}.${t[2].toFixed(3)}${scleraPull ? ".p" : ""}${donnieShade ? `.ds.${donnieShade[0].toFixed(2)}.${donnieShade[1].toFixed(2)}` : ""}`
         : "";
-    const lidShadeKey = lidShade ? `.ls.${lidShade.floor.toFixed(2)}.${lidShade.lo.toFixed(2)}.${lidShade.hi.toFixed(2)}` : "";
+    const lidShadeKey = lidShade
+      ? `.ls.${lidShade.floor.toFixed(2)}.${lidShade.lo.toFixed(2)}.${lidShade.hi.toFixed(2)}${lidShade.sideFloor !== undefined ? `.ss.${lidShade.sideFloor.toFixed(2)}` : ""}`
+      : "";
     const capKey = scleraCap > 0 ? `.cap.${scleraCap.toFixed(2)}` : "";
     const scleraKey = scleraFill
       ? `.sf.${scleraFill[0].toFixed(3)}.${scleraFill[1].toFixed(3)}.${scleraFill[2].toFixed(3)}${targetKey(scleraTarget)}${lidShadeKey}${capKey}`
