@@ -10,6 +10,12 @@ With --picture normal it is the head's NORMAL picture instead (the colour pictur
 z and has its x and y (its lean off the row's own normal) multiplied by 1 - (1 - times) * weight, then is brought back to length
 one. --start a,b lets the weight begin under the rim: 0 to a mm under it, rising smoothly to 1 at b mm (so the lid's own line is
 left as it is).
+With --blocks (B3083 (1): at rest the picture may change only inside the band) no texel outside the band is changed: the band is the
+texels with weight; of a JPEG (4:4:4 only) only the 8 by 8 blocks that lie WHOLLY in the band are taken from the changed picture,
+every other block keeps its own coefficients as they stand in the file (jpeglib reads and writes them; nothing is coded again
+there); of a PNG every texel of the band is taken. The weight is feathered INSIDE the taken texels: times the smooth step of a
+texel's distance to the nearest texel not taken over --feather texels (given for 2048 across; scaled to the picture's width).
+The count of changed texels outside the band is read back from the written file and said.
 IT CHANGES THE SKIN'S COLOUR AT REST (B970): for a readers' sheet by lot only, named to no one, not to be landed without the lead's word.
 
     python3 lid_band_colour_picture.py --glb film.glb --json donnie-head.film.json --times 0.82 --out /tmp/x/c.film.glb [--report r.json]
@@ -23,7 +29,7 @@ import glbedit
 ap = argparse.ArgumentParser(); ap.add_argument('--glb', required=True); ap.add_argument('--json', required=True); ap.add_argument('--times', type=float, required=True)
 ap.add_argument('--full', type=float, default=7.0); ap.add_argument('--to', type=float, default=12.0); ap.add_argument('--side', type=float, default=4.0)
 ap.add_argument('--picture', default='colour', choices=['colour', 'normal']); ap.add_argument('--start', default='0,0')
-ap.add_argument('--within', type=float, default=30.0); ap.add_argument('--under', type=float, default=3.5); ap.add_argument('--out', required=True); ap.add_argument('--report'); a = ap.parse_args()
+ap.add_argument('--blocks', action='store_true'); ap.add_argument('--feather', type=float, default=12.0); ap.add_argument('--within', type=float, default=30.0); ap.add_argument('--under', type=float, default=3.5); ap.add_argument('--out', required=True); ap.add_argument('--report'); a = ap.parse_args()
 if not os.path.abspath(a.out).startswith('/tmp/'): sys.exit('copies go under /tmp only')
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
 j = json.load(open(a.json))['fit']; own = j['linings']['trianglesThatOwnTexels']; lids = j['lids']['theRimOnHisLidLine']
@@ -52,6 +58,13 @@ for t in skinT:
     s = 1.5 / max(np.sqrt(abs(d)), 1e-6); inside = (l0 >= -s) & (l1 >= -s) & (l2 >= -s)          # a px and a half past each side, so no seam is left unpainted
     val = np.clip(l0, 0, 1) * w[t[0]] + np.clip(l1, 0, 1) * w[t[1]] + np.clip(l2, 0, 1) * w[t[2]]; val = val / np.maximum(np.clip(l0, 0, 1) + np.clip(l1, 0, 1) + np.clip(l2, 0, 1), 1e-9)
     sub = mask[y0:y1 + 1, x0:x1 + 1]; sub[inside] = np.maximum(sub[inside], val[inside])
+band = mask > 0; taken = band; K = None
+if a.blocks:
+    from scipy import ndimage
+    if fmt == 'JPEG':
+        if JpegImagePlugin.get_sampling(im) != 0 or H % 8 or W % 8: sys.exit('--blocks: the JPEG is not 4:4:4 with whole blocks')
+        K = band.reshape(H // 8, 8, W // 8, 8).all(axis=(1, 3)); taken = np.repeat(np.repeat(K, 8, 0), 8, 1)
+    f = a.feather * W / 2048.0; mask = mask * (ease(ndimage.distance_transform_edt(taken) / f) if f > 0 else taken)
 if a.picture == 'colour': out8 = np.clip(np.round(pic * (1 - (1 - a.times) * mask[..., None])), 0, 255).astype(np.uint8)
 else:
     v = pic / 255.0 * 2 - 1; v[..., :2] *= (1 - (1 - a.times) * mask[..., None]); v /= np.maximum(np.linalg.norm(v, axis=2, keepdims=True), 1e-9)
@@ -59,13 +72,19 @@ else:
 buf = io.BytesIO()
 if fmt == 'PNG': Image.fromarray(out8).save(buf, 'PNG', optimize=True)
 else: Image.fromarray(out8).save(buf, 'JPEG', qtables=im.quantization, subsampling=JpegImagePlugin.get_sampling(im), optimize=True)
+if K is not None:
+    import jpeglib, shutil, tempfile
+    d_ = tempfile.mkdtemp(dir='/tmp'); open(d_ + '/a.jpg', 'wb').write(blobs[bvi]); open(d_ + '/b.jpg', 'wb').write(buf.getvalue()); A_ = jpeglib.read_dct(d_ + '/a.jpg'); N_ = jpeglib.read_dct(d_ + '/b.jpg')
+    if not np.array_equal(A_.qt, N_.qt) or A_.Y.shape != K.shape + (8, 8) or N_.Y.shape != A_.Y.shape: sys.exit('--blocks: the two pictures are not coded alike')
+    for c_ in ('Y', 'Cb', 'Cr'): getattr(A_, c_)[K] = getattr(N_, c_)[K]
+    A_.write_dct(d_ + '/c.jpg'); buf = io.BytesIO(open(d_ + '/c.jpg', 'rb').read()); shutil.rmtree(d_)
 back = np.array(Image.open(io.BytesIO(buf.getvalue())).convert('RGB')).astype(int); diff = np.abs(back - pic.astype(int)).max(2); far = mask == 0
 was = len(blobs[bvi]); blobs[bvi] = buf.getvalue(); B2 = glbedit._pack(J, blobs); glbedit.save(a.out, J, B2)
 full = mask >= 0.999; lum = lambda c: round(float(0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]), 1)
 rep_ = dict(tool='pipeline/heads/donnie/tripo/lid_band_colour_picture.py', read=dict(sha256=sha(a.glb)), whichPicture=a.picture, weightStartsMmUnderTheRim=[s0, s1], times=a.times, fullToMmUnderTheRim=a.full, noneFromMmUnderTheRim=a.to, sideMm=a.side, eyes=said,
             picture=dict(image=J['images'][ii].get('name'), form=fmt, px=[W, H], skinRowsDrawn=rows, texelsWithWeight=int((mask > 0).sum()), texelsAtFullWeight=int(full.sum()),
                          atFullWeightBefore=dict(rgb=[round(float(v), 1) for v in pic[full].mean(0)], lum=lum(pic[full].mean(0))), atFullWeightAfterReadBack=dict(rgb=[round(float(v), 1) for v in back[full].mean(0)], lum=lum(back[full].mean(0))),
-                         texelsWithNoWeightThatChanged=int((diff[far] > 0).sum()), mostChangeWhereNoWeight=int(diff[far].max()), bytesBefore=was, bytesAfter=len(buf.getvalue())),
+                         texelsOfTheBand=int(band.sum()), texelsOfTheBandTaken=int(taken.sum()) if a.blocks else None, blocksTaken=int(K.sum()) if K is not None else None, featherTexels=round(a.feather * W / 2048.0, 1) if a.blocks else None, texelsOutsideTheBandThatChanged=int((diff[~band] > 0).sum()), texelsOfTheBandThatChanged=int((diff[band] > 0).sum()), texelsWithNoWeightThatChanged=int((diff[far] > 0).sum()), mostChangeWhereNoWeight=int(diff[far].max()) if far.any() else 0, bytesBefore=was, bytesAfter=len(buf.getvalue())),
             changesTheSkinsColourAtRest=a.picture == 'colour', changesTheSkinsNormalPictureAtRest=a.picture == 'normal', wrote=dict(file=a.out, sha256=sha(a.out), bytes=os.path.getsize(a.out)))
 if a.report: json.dump(rep_, open(a.report, 'w'), indent=1)
 print(json.dumps(rep_))
