@@ -230,3 +230,11 @@ MEASURED on the merge bd4a6de4 (wt2), night.later, seed 1987, a probe row that p
 - MEASURED on 53e7065e (the gate + Sal's second's 80f8c892): with a serve (night.later, seed 1987, Buy for the clippers on tick 30) the drawn head's skin stands up to 0.596 m from Sal's eyes of the layout; an open hand reaches 0.155 m from its wrist; sum 0.751 m against the gate's 0.6. Said to the lead; the bar is his.
 - Red on a tree with Sal's second's tip and not by the gate: tests/hands.head-ball rows 1 and 2 (they hold world.men.Sal.head), tests/hands.head-egg's port row (it assigns row.headDrawn, which is a getter there). Next to mend.
 - The lead's B3133: a reader says the hand reads as a mitt with the watch up and short beside H5's at rest. Asked for: finger length over the palm's width, folds and nails seen, built against the copy, at rest and with the watch up; what is the mesh's and what the shade's.
+
+## 8:43 PM MT, Dec 7: the lead's B3142
+
+- Done: the three rows red on Sal's second's tip (d1f3fd37; twin 89b0df38 on agent/blender-hands-inhand-i, named to the joiner; chain on 345288ce).
+- Now: the gate's reach to 0.76 m, with a serve row seen red first at 0.6 m (on a tree with 80f8c892) and a row for the lean at the take-off (forced by the shop's own field, night.set.shop.engine().takeOff.field).
+- Then: folds at the fingers' joints (a row red first: 0 against the copy's 4 on three lines), with the watch's pose at the rest curl as a trial of two cells by lot (nothing committed before two readers answer); the little finger; the nails; the lumps on the curled hand (weights or normal picture: say which first); one still with the occlusion picture off.
+- Not to move: the rest pose (B3142 (5)). Like for like against H5 is the built hand holding the fan from the seat: read finger over breadth there with finger_read.py.
+- The hem stays NOT MET (fall 2.8, 6.4, 4.8, 5.9 px against 1.8) and keeps its place after the rows.
