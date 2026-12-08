@@ -42,6 +42,22 @@
 // 103,108 he is at rest (idle.0 since 102,816); the sip.1 nearest after it begins on tick 103,956 (rest since
 // 103,552 before it, rest again from 104,172: nothing cuts it), read with a probe of his starts on the joiner's
 // agent/whole-game-inhand 115cd66b, the list read. The ticks read are 103,952 to 104,020; no bar is changed.
+// THE NIGHT MOVED AGAIN, THE PIN TURNED WITH IT (the lead's B4016 (1), B4018 (3) and B4027 (3), Dec 8, 2026:
+// "re-pin once from the probe's print when it ends, premise only, no bar touched, the print in the message").
+// Vince's D2.r04 (the cue "one breath out through the nose") is an act of his since f81fe18e and a row of the
+// table of beats since 380e767c: his night moves from its first saying (seed 1987, the list read: tick 19,695).
+// OLD: his sip.1 begins on tick 103,956. NEW: on tick 103,956 he is at rest (idle.0 since 103,552, the same rest
+// as before). His sips of the night as it is now, read with a probe of his starts, the list read, 1:51 PM MT:
+// sip.1 since 8,040; sip.2 12,284; sip.0 24,584; sip.1 59,504; sip.2 79,372; sip.1 80,464; sip.2 98,616; sip.0
+// 99,484; sip.1 111,028; sip.0 117,152; each entered from rest and ending in rest; the night's last tick 122,309
+// as it was. THE PREMISE IS NOT MET ON EVERY ONE: the row needs 32 ticks or more with the reader's answer at
+// 0.00 (the bar below, not touched). A second probe, 2:02 PM MT, rough files, the ticks from one step before
+// each sip.1 to its 16th step: since 8,040 (he looks at Donnie) 63 such ticks; since 59,504 (Donnie) 63; since
+// 80,464 (You) 15; since 111,028 (the pot) 15: on the two nearest after the old tick his look is on through the
+// sip and the reader's answer does not stand at 0.00. The pin is the nearest sip.1 to the old tick that meets
+// the premise: tick 59,504 (rest since 59,304 before it, rest again from 59,720: nothing cuts it). The ticks
+// read are 59,500 to 59,568; no bar is changed. UNKNOWN: whether the fault of 554d35df would show on this sip
+// with the mend out (the mend is in man.ts and is not taken out in memory by this file).
 // The numbers above this paragraph are the old night's and stand as the record of the fault.
 //
 // THE SECOND ROW: A CUT OUT OF AN ACTION WHOSE OWN PACE WAS STILL ON (the lead's B2527 (2), (3), Dec 7, 2026: "on a
@@ -106,10 +122,10 @@ vi.mock("../src/scenes/vince/built/played", async (importOriginal) => {
 });
 
 const SEED = 1987;
-/** His sip.1's first tick. Was 103_108 before the sound's 99c489f2 (see the head). */
-const SIP_SINCE = 103_956;
-/** Was 103_104: one puppet step before the sip, as it was. */
-const FROM = 103_952;
+/** His sip.1's first tick. Was 103_108 before the sound's 99c489f2, 103_956 before D2.r04 was a row of the table of beats (see the head). */
+const SIP_SINCE = 59_504;
+/** Was 103_104, then 103_952: one puppet step before the sip, as it was. */
+const FROM = 59_500;
 const STEPS = 16;
 const STEP_DEG = 2;
 const ZERO_DEG = 0.005;
@@ -137,7 +153,7 @@ const read = async (tier: "rough" | "film"): Promise<void> => {
     const tick = world.tick;
     if (tick < FROM) continue;
     const s = world.men.Vince;
-    // THE PREMISE: his sip.1 begins on tick 103,956 of this night (103,108 before the sound's 99c489f2).
+    // THE PREMISE: his sip.1 begins on tick 59,504 of this night (103,956 before D2.r04 was a row of the table of beats; 103,108 before the sound's 99c489f2).
     if (tick === SIP_SINCE) expect(`${s.action}.${s.variant} since ${s.actionSince}`, "the night has moved: find Vince's sip again and say so").toBe(`sip.1 since ${SIP_SINCE}`);
     const shown = man.drawAt(world, tick);
     const drawn = (shown.face?.shoulders.yaw ?? NaN) * DEG;
@@ -158,7 +174,7 @@ const read = async (tier: "rough" | "film"): Promise<void> => {
   expect(list, `drawn steps of his shoulders over ${STEP_DEG} degrees where the reader's answer stands at 0.00`).toEqual([]);
 };
 
-describe("the pace's `before` is the look as it was drawn before the action's first step: Vince's sip.1 of seed 1987 from tick 103,956 (103,108 before the sound's 99c489f2)", () => {
+describe("the pace's `before` is the look as it was drawn before the action's first step: Vince's sip.1 of seed 1987 from tick 59,504 (103,956 before D2.r04 was a row of the table of beats; 103,108 before the sound's 99c489f2)", () => {
   it("rough files: where the reader's answer stands at 0.00 degrees his drawn shoulders step 2 degrees at the most", async () => { await read("rough"); }, 120_000);
   it("film files: where the reader's answer stands at 0.00 degrees his drawn shoulders step 2 degrees at the most", async () => { await read("film"); }, 120_000);
 });
