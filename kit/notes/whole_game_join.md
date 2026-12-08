@@ -4257,3 +4257,17 @@ ON NO LIST, mover UNKNOWN: tests/scene.sal.b2617-laugh-eye-opening.browser, film
 
 - tsc exit 0; tests/world.hand.skin.seat 3 of 3 (nights, 19.25 s); tests/world.sal.bodymask 4 of 4 (browser, 24.14 s).
 - `npx vitest run --project browser` on 5 files (tests/scene.sal.lid-rim.browser, tests/world.vince.eyewhite, tests/world.donnie.eyewhite, tests/scene.sal.eyewhite-film.browser, tests/faces.sal-laugh-eye-arch), 555.11 s: 2 files passed, 3 failed; 16 rows: 10 passed, 4 failed, 2 expected. The 4 failed are all on the list above (lid-rim 1, world.vince.eyewhite film 1, world.donnie.eyewhite 2).
+
+### Heartbeat, clock read 11:04:53 AM MT, Dec 8
+
+Changes to the RED BY NAME list above since 10:48 (the lead's B3869, B3877):
+- tests/scene.sal.lid-rim.browser and tests/faces.sal-laugh-eye-arch (film): on the list, mover c7098923. MENDER: Sal's head's builder (B3869 (3); the first mouth's print of 10:52 AM, MEASURED by him with no draw: the pairs on be55fc0b and e07e3969 are fits of two head tips, 5e7c5e7b and 8739fea9; each tip against its own fitted pair differs at 0 points in the eye boxes).
+- tests/page.b3635-reload, ROUGH case: on the list beside its film case, mover 1c8484f2 (comes red with its own link), mender the page's builder; his five reads 4.46, 4.60, 5.05, 5.14, 5.17 s against 5 s (STATED by him; software drawing). The bar of 5 s does not move.
+- ON NO LIST, mover UNKNOWN: tests/scene.sal.b2617-laugh-eye-opening.browser film row (MEASURED by the back reader on e568d02a: mid height 28.8% and 33.8% against [16.0%, 26.0%]); tests/scene.sal.b2611-brow-holes.browser, the row under it.fails "NOT MET (B2865)", which now meets its bars and so fails (MEASURED by the back reader on e568d02a: seat70 rough salR 5 px against 7). No mark is taken off by the joiner.
+
+Local over c833bf2b (pushed top), MEASURED, each its own link, reccheck 15 named 0 differ, marks 46: 0651d4b1, 13608f18, 1dee7d3b, 97c82197, 9fdbc70f, 6c540572, 34f855bc, 2c772e2f, 6189dcc7 (the nine); 8a51cdfb (sound's 113a7c84); 0d14b3684e5458e3802c3f6252ff640ca5a29b17 (page's d56e55e3); 512554467cfcc274b56011542495264eeb27418f (wrist's a1ac4604); dfd75a580d962c86599fdf1294b23e0147a8a893 (Sal's second's 2b803ae4, last, held for his set). Superseded local lays kept on wg-n5-keep1, keep2, keep3.
+
+Reads of the nine on 6189dcc7, MEASURED, since 10:48:
+- `npx vitest run --project unit tests/faces.`, 57 files: 229 passed, 6 expected, 2 failed of 237, 84.72 s. The two by name (faces.laugh-shapes, faces.laugh-squeeze: film laugh mouth opening 0.1672 against 0.176). tests/faces.smile-scowl green.
+- `npx vitest run --project unit tests/head.`, 13 files: 24 passed, 1 expected, 2 failed of 27, 3.85 s. Both by name (lid-split film R arch -1.669 against -1.0; b2960c 12 dark points).
+- one command, unit, 16 files (tests/table.throwman, table.moneydrop, shop.by-hands, scene.sal.headsum-once, men.headcost, men.headdrawn, shop.drawnhead, shop.drawnhead-asks, shop.loops, hands.buycard, livesound.played, loader, demand, player, sound.plan, sound.events): 318 passed, 13 expected, 5 failed of 336, 876.54 s. The five by name: tests/men.headcost 4, tests/table.throwman 1 (Donnie's night row, 0.0710 against 0.05).
