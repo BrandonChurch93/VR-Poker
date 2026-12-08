@@ -14,6 +14,7 @@ import { FAN_ID, HAND, SEATS, SEAT_NAMES, TABLE, cardOfThing, dealHands, deckCar
 import type { Card, SeatName } from "../src/game/events";
 import { halfOf, headsOf, keepOut, letFly, radiusOf } from "../src/scenes/table/things";
 import { qAxis, qMul } from "../src/scenes/table/kinds";
+import { sendRefusedHome } from "../src/scenes/table/letgo";
 import { startNight } from "../src/capture/worldtake";
 import { scriptedSource, type ScriptRow } from "../src/core/inputs";
 
@@ -1403,6 +1404,135 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
     expect(ways, "places from which the keys went on a way").toBeGreaterThan(0);
     expect(worstIn, "ticks with the keys' middle in his head").toBe(0);
     expect(worstMeets, "ticks with his skin inside the keys' outline").toBe(0);
+  }, 60000);
+
+  // THE REST STEP'S WAYS AGAINST SAL'S HEAD (the lead's B3724 (2) (a), Dec 8, 2026). A thing one of the five lets
+  // go that has come to lie where it may not stay is sent on to its home by the rest step (letgo.ts,
+  // stepLetGoRest), on a way lifted over what stands between (liftedWay). Sal leans over the felt: in a night
+  // (hand.before-draw, seed 1987, 7,200 ticks; MEASURED in a probe, tools/table-scratch/rest-print) his head's
+  // skin is over the table at 0.932 m at its lowest and under 1.17 m on 7,180 of the ticks. His head is said
+  // here by hand as that night has it at its lowest (SAL_LOWEST: world.men.Sal.headDrawn on that tick); the
+  // other two men's heads are not said. With a bought thing standing a quarter of the way to the thing's home:
+  // the keys held 30 mm over the felt at 36 places by Sal's edge, let go, and sent home when they lie
+  // (sendRefusedHome); the house card, the ranking card and your glass set on the felt at 27 places by his edge
+  // and marked let go as release marks them. Read on every tick it is on a way the rest step began, as wayHome
+  // reads it: is its middle in his head, and does his head's skin come inside its round outline.
+  const SAL_LOWEST: Drawn = { p: [-0.00325, 1.149377, -0.605377], q: [0.258819, 0.001016, -0.000272, 0.965925], halfM: [0.1643, 0.2429, 0.1821], radiusM: 0.1643 };
+  const SAL_SKIN: Vec3[] = [];
+  for (let i = 0; i <= 60; i++) {
+    const lat = -Math.PI / 2 + (Math.PI * i) / 60;
+    for (let j = 0; j < 120; j++) {
+      const lon = (2 * Math.PI * j) / 120;
+      const q = turned(SAL_LOWEST.q, [SAL_LOWEST.halfM[0] * Math.cos(lat) * Math.cos(lon), SAL_LOWEST.halfM[1] * Math.sin(lat), SAL_LOWEST.halfM[2] * Math.cos(lat) * Math.sin(lon)]);
+      SAL_SKIN.push([SAL_LOWEST.p[0] + q[0], SAL_LOWEST.p[1] + q[1], SAL_LOWEST.p[2] + q[2]]);
+    }
+  }
+  type RestKind = "keys" | "house_card" | "ranking_card" | "glass";
+  const restWay = (kind: RestKind, at: readonly [number, number], bought: string) => {
+    const d = SAL_LOWEST;
+    const world: World = emptyWorld(config, config.seed);
+    const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+    (world.men.Sal as unknown as { headDrawn?: Drawn }).headDrawn = d;
+    system.init(world, ctx);
+    let tick = 0;
+    const step = (n = 1) => {
+      for (let i = 0; i < n; i++, tick++) {
+        world.tick = tick;
+        system.step(world, stillInputs(tick, config), tick, ctx);
+      }
+    };
+    step(3);
+    const t = world.things.list.find((g) => g.kind === kind && (kind !== "glass" || g.owner === "You")) as Thing;
+    const home: Vec3 = [t.p[0], t.p[1], t.p[2]];
+    // The bought thing stands a quarter of the way from the place to the thing's home.
+    makeThing(world.things, bought, [at[0] + (home[0] - at[0]) * 0.25, TABLE.feltY + kindOf(bought).size[1] / 2, at[1] + (home[2] - at[1]) * 0.25], { id: "bought.1", owner: "You", data: { bought: "bought.1", item: bought } });
+    step(5);
+    if (kind === "keys") {
+      const o = HAND.gripOffset;
+      world.hands.right.wrist = { p: [at[0] - o[0], TABLE.feltY + kindOf(kind).size[1] / 2 + 0.03 - o[1], at[1] - o[2]], q: [0, 0, 0, 1] };
+      world.hands.right.pinch = 1;
+      world.hands.right.holds = t.id;
+      step(20);
+      world.hands.right.pinch = 0;
+      world.hands.right.holds = null;
+    } else {
+      t.p = [at[0], TABLE.feltY + halfOf(t), at[1]];
+      t.v = [0, 0, 0];
+      t.where = "table";
+      t.heldBy = null;
+      t.asleep = true;
+      t.data.letGo = true;
+    }
+    const inv: Quat = [-d.q[0], -d.q[1], -d.q[2], d.q[3]];
+    let inHead = 0;
+    let meets = 0;
+    let onWay = 0;
+    let top = 0;
+    let began = -1;
+    let sentAt = kind === "keys" ? -1 : 0;
+    for (let i = 0; i < 500; i++) {
+      step(1);
+      if (sentAt < 0 && i > 20 && t.asleep && !t.data.path && t.where === "table") {
+        sentAt = i;
+        sendRefusedHome(world.things, "keys");
+      }
+      if (!(t.data.path && Number(t.data.letGoTries ?? 0) >= 1)) {
+        if (sentAt >= 0 && i > sentAt + 40 && t.asleep && !t.data.letGo) break;
+        continue;
+      }
+      onWay++;
+      if (began < 0) began = i - sentAt;
+      const half = halfOf(t);
+      const r = radiusOf(t);
+      top = Math.max(top, t.p[1] + half);
+      const own = turned(inv, [t.p[0] - d.p[0], t.p[1] - d.p[1], t.p[2] - d.p[2]]);
+      const mid = Math.sqrt((own[0] / d.halfM[0]) ** 2 + (own[1] / d.halfM[1]) ** 2 + (own[2] / d.halfM[2]) ** 2) < 1;
+      if (mid) inHead++;
+      if (mid || SAL_SKIN.some((q) => Math.abs(q[1] - t.p[1]) <= half && (q[0] - t.p[0]) ** 2 + (q[2] - t.p[2]) ** 2 <= r * r)) meets++;
+    }
+    return { inHead, meets, onWay, top, began, end: Math.sqrt((t.p[0] - home[0]) ** 2 + (t.p[2] - home[2]) ** 2) };
+  };
+  it("a thing let go that lies by Sal's edge of the felt where it may not stay, with a bought whiskey bottle or an extinguisher standing a quarter of the way to its home, goes home by the rest step on a way that does not pass through Sal's head as a night has it at its lowest: the keys from 36 places, the house card, the ranking card and your glass from 27, no tick with its middle in his head and none with his skin inside its outline", () => {
+    const lines: string[] = [];
+    let worstIn = 0;
+    let worstMeets = 0;
+    let ways = 0;
+    for (const bought of ["whiskey_bottle", "extinguisher"]) {
+      for (const kind of ["keys", "house_card", "ranking_card", "glass"] as RestKind[]) {
+        const places: [number, number][] = [];
+        if (kind === "keys") {
+          for (let k = 0; k < 9; k++) for (const z of [-0.3, -0.35, -0.4, -0.44]) places.push([-0.2 + 0.05 * k, z]);
+        } else {
+          for (let k = 0; k < 9; k++) for (const z of [-0.44, -0.47, -0.5]) places.push([-0.2 + 0.05 * k, z]);
+        }
+        let went = 0;
+        let met = 0;
+        let kindIn = 0;
+        let kindMeets = 0;
+        let top = 0;
+        let notHome = 0;
+        let lay = 0;
+        for (const at of places) {
+          const got = restWay(kind, at, bought);
+          if (got.onWay === 0) continue;
+          went++;
+          top = Math.max(top, got.top);
+          lay = Math.max(lay, got.began);
+          if (got.end > 0.005) notHome++;
+          if (got.meets > 0) met++;
+          kindIn = Math.max(kindIn, got.inHead);
+          kindMeets = Math.max(kindMeets, got.meets);
+        }
+        ways += went;
+        worstIn = Math.max(worstIn, kindIn);
+        worstMeets = Math.max(worstMeets, kindMeets);
+        lines.push(`${kind === "glass" ? "your glass" : kind}, ${bought} between: ${places.length} places, ${went} went on a way of the rest step, highest top ${top.toFixed(3)} m, the longest it lay before its way began ${lay} ticks, ${notHome} not at home after; ${met} places met his head, the most ticks with the middle in it ${kindIn}, with his skin in the outline ${kindMeets}`);
+      }
+    }
+    console.log(`MEASURED the rest step's ways against Sal's head as a night has it at its lowest (its middle (${SAL_LOWEST.p.map((v) => v.toFixed(3)).join(", ")}), half (${SAL_LOWEST.halfM.map((v) => v.toFixed(3)).join(", ")})):\n  ${lines.join("\n  ")}`);
+    expect(ways, "places from which a thing went on a way of the rest step").toBeGreaterThan(0);
+    expect(worstIn, "ticks with a thing's middle in his head").toBe(0);
+    expect(worstMeets, "ticks with his skin inside a thing's outline").toBe(0);
   }, 60000);
 
   // A WAY'S LEG UP, AND THE GLASS'S WAY, AGAINST THE THREE MEN'S HEADS (the lead's B3132 (c), B3167 (4), Dec 7,
