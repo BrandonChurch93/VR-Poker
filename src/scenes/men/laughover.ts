@@ -64,6 +64,8 @@ export interface LaughOverBody {
    * size laid (0: none, the bones as they were drawn).
    */
   over(laid: Readonly<LaidOver> | null, carried?: readonly Carried[]): number;
+  /** The trunk's turns kept for `name` on step `step` against the home pose, in TRUNK's order (null: not a clip of this body, or no such step). For the tests. */
+  turnsAt(name: string, step: number): readonly THREE.Quaternion[] | null;
 }
 
 export interface LaughOverMan {
@@ -78,20 +80,17 @@ export const laidSizeOf = (root: object): number => LAID.get(root) ?? 0;
 export const noteLaid = (root: object, size: number): void => void LAID.set(root, size);
 
 /**
- * Reads the laugh clips' turns of the trunk against the home pose and makes the body's part of the overlay.
- * `pose` writes a performance's step on every bone (the file's pose alone); the bones are left as they were.
- * Null: the body has not the bones.
+ * THE WHOLE BUILD: the home pose and every step of every laugh clip posed, the trunk's turns of each step against
+ * home kept (by clip, by step, in TRUNK's order), the bones put back as they were. Null: the body has not the bones.
  */
-export const makeLaughOver = (
+export const wholeLaughTurns = (
   man: LaughOverMan,
   pose: (name: string, step: number) => void,
   laughs: ReadonlyMap<string, number>,
   home: { name: string; step: number },
-): LaughOverBody | null => {
-  const bone = (name: string) => man.bones.find((o) => o.name === name);
-  const trunk = TRUNK.map((n) => bone(n));
-  const arms = (["L", "R"] as const).map((side) => ({ side, upper: bone(`upper_arm_${side}`), fore: bone(`forearm_${side}`), hand: bone(`hand_${side}`) }));
-  if (trunk.some((b) => !b) || arms.some((a) => !a.upper || !a.fore || !a.hand)) return null;
+): Map<string, THREE.Quaternion[][]> | null => {
+  const trunk = TRUNK.map((n) => man.bones.find((o) => o.name === n));
+  if (trunk.some((b) => !b)) return null;
   const keep = man.bones.map((o) => ({ p: o.position.clone(), q: o.quaternion.clone(), s: o.scale.clone() }));
   pose(home.name, home.step);
   const ref = trunk.map((b) => b!.quaternion.clone().invert());
@@ -110,6 +109,26 @@ export const makeLaughOver = (
     o.scale.copy(keep[i]!.s);
   });
   man.root.updateMatrixWorld(true);
+  return turns;
+};
+
+/**
+ * Reads the laugh clips' turns of the trunk against the home pose and makes the body's part of the overlay.
+ * `pose` writes a performance's step on every bone (the file's pose alone); the bones are left as they were.
+ * Null: the body has not the bones.
+ */
+export const makeLaughOver = (
+  man: LaughOverMan,
+  pose: (name: string, step: number) => void,
+  laughs: ReadonlyMap<string, number>,
+  home: { name: string; step: number },
+): LaughOverBody | null => {
+  const bone = (name: string) => man.bones.find((o) => o.name === name);
+  const trunk = TRUNK.map((n) => bone(n));
+  const arms = (["L", "R"] as const).map((side) => ({ side, upper: bone(`upper_arm_${side}`), fore: bone(`forearm_${side}`), hand: bone(`hand_${side}`) }));
+  if (trunk.some((b) => !b) || arms.some((a) => !a.upper || !a.fore || !a.hand)) return null;
+  const turns = wholeLaughTurns(man, pose, laughs, home);
+  if (!turns) return null;
   const _q = new THREE.Quaternion();
   const none = new THREE.Quaternion();
   const held = [...trunk, ...arms.flatMap((a) => [a.upper, a.fore, a.hand])].map((b) => ({ b: b!, q: new THREE.Quaternion() }));
@@ -172,6 +191,7 @@ export const makeLaughOver = (
       self.back();
       return 0;
     },
+    turnsAt: (name, step) => turns.get(name)?.[step] ?? null,
   };
   return self;
 };
