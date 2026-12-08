@@ -114,7 +114,8 @@ export const HEAD_NUMBERS_STATED: HeadNumbers = {
  * of the horizontal lid opening at their widest glances. Vertical bounds (up/down) are untouched.
  */
 export const EYE_LATERAL_TURN_BY_MAN: Record<ManName, { in: number; out: number }> = {
-  Sal: { in: 25, out: 29 },
+  // B3367 (a) / B3327: Sal restored to { in: 30, out: 32 } so rough closed lid covers eyeR at tick 4271 (0 px whole-blink).
+  Sal: { in: 30, out: 32 },
   Vince: { in: 21, out: 25 },
   Donnie: { in: 20, out: 22 },
 };
