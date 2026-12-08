@@ -8,7 +8,7 @@
    ],
    "filesThatDifferFromTheCommit": 0
   },
-  "says": "a scratch commit never pushed: the joiner's tip 2e3f4fe7c4ede78ab40fc1f389256ea027124119 of agent/whole-game-scratch-next21 with the two head files of agent/head-donnie 6b59d6648feb7912a0102e6b0ee2a1688a6c5f2d laid over public/assets/men/. It holds the faces' a62fce9cb, 689a0fa4 and 60902dfd and the light's 4afd7ee6, 2ed3193b and 789537d1; src/world/lights.ts sha256 02b89821. The laugh's peak is laid by hand with the shapes the faces' a62fce9cb lays. B2834 (2): the four stills were drawn again on this same scratch commit with this folder's head files handed to ring_still.mjs by --head: rough of commit b4aebe5aac6b24d6806396e0e0729ad4478fe793 (sha256 22389dbb) and film of commit 3e1e7bad799013f47d8f01de12b5037be18e8e15 (sha256 e4ee031d).",
+  "says": "a scratch commit never pushed: the joiner's tip 2e3f4fe7c4ede78ab40fc1f389256ea027124119 of agent/whole-game-scratch-next21 with the two head files of agent/head-donnie 6b59d6648feb7912a0102e6b0ee2a1688a6c5f2d laid over public/assets/men/. It holds the faces' a62fce9cb, 689a0fa4 and 60902dfd and the light's 4afd7ee6, 2ed3193b and 789537d1; src/world/lights.ts sha256 02b89821. The laugh's peak is laid by hand with the shapes the faces' a62fce9cb lays. B3437 (2): the four stills were drawn again on this same scratch commit with this folder's head files handed to ring_still.mjs by --head: rough of commit ff5b871f6361a03c21e2e5fecdf1a2dace79e2e1 (sha256 0ede6f9a) and film of commit 6027d941ab2f448cd793ff406b9a77d46dd9c606 (sha256 c79d6710).",
   "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
   "drawerAsked": [
    "gl"
@@ -37,11 +37,11 @@
  ],
  "tiers": {
   "rough": {
-   "headSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+   "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
    "head": "donnie-head.rough.glb",
    "rest": {
     "still": "rough.rest.png",
-    "stillSha256": "cf0ad13f0c3874b69bdc380a2a3ea09caea6e68bb8a61d4da53d47ea944f26b4",
+    "stillSha256": "01f72b903190870a2c5e22bce197ee3968a41e8e6aed4860b33cdf10358d8337",
     "lipsFrom": "lips_on_the_page.py on that still and this head file",
     "rules": {
      "halfWidthAsPartOfTheMustachesRestWidth": 0.2,
@@ -134,19 +134,19 @@
    },
    "laugh": {
     "still": "rough.laugh.png",
-    "stillSha256": "0001aec59785e6ec915c452eedca3d29e9abd837c42ac2d4ce9491352c2b173c",
+    "stillSha256": "0197e8581e696ecb1e84ad8f7bc75a10babf93d27ac487145965b232eac06a98",
     "lipsFrom": "lips_on_the_page.py on that still and this head file",
     "rules": {
      "halfWidthAsPartOfTheMustachesRestWidth": 0.2,
      "halfWidthPx": 38,
-     "mustacheRestWidthPx": 188.7,
-     "middleColumnX": 772,
+     "mustacheRestWidthPx": 189.2,
+     "middleColumnX": 778,
      "bandRows": 4,
      "tracedRowsY": [
-      550,
-      617
+      552,
+      620
      ],
-     "pxTraced": 5236,
+     "pxTraced": 5313,
      "lipsRules": {
       "mustachePaintLumUnder": 90.0,
       "lipPaintRedLessGreenAtLeast": 84.0,
@@ -161,7 +161,7 @@
     "columnsWithTheBand": 77,
     "columnsTraced": 77,
     "bandsTopY": {
-     "least": 554,
+     "least": 563,
      "most": 595
     },
     "band": {
@@ -169,41 +169,41 @@
      "onTheStill": {
       "meanColour": [
        255.0,
-       204.0,
-       182.6
+       204.1,
+       183.0
       ],
-      "lum": 213.3,
+      "lum": 213.4,
       "partWhoseRedIs255": 1.0,
       "partWhoseRedIs250OrMore": 1.0,
       "greenOverRed": 0.8
      },
      "theHeadsOwnPaintThere": {
       "meanColour": [
-       209.4,
-       106.6,
-       107.8
+       209.3,
+       106.3,
+       107.6
       ],
-      "lum": 128.6,
-      "greenOverRed": 0.509
+      "lum": 128.3,
+      "greenOverRed": 0.508
      },
      "leansUpDeg": {
-      "mean": 6.9,
+      "mean": 6.1,
       "least": -41.9,
-      "most": 52.2
+      "most": 42.5
      }
     },
     "body": {
-     "px": 1372,
+     "px": 1456,
      "onTheStill": {
       "meanColour": [
-       241.1,
-       158.7,
-       128.9
+       239.7,
+       156.2,
+       126.4
       ],
-      "lum": 174.1,
-      "partWhoseRedIs255": 0.437,
-      "partWhoseRedIs250OrMore": 0.493,
-      "greenOverRed": 0.658
+      "lum": 171.8,
+      "partWhoseRedIs255": 0.416,
+      "partWhoseRedIs250OrMore": 0.473,
+      "greenOverRed": 0.652
      },
      "theHeadsOwnPaintThere": {
       "meanColour": [
@@ -215,23 +215,23 @@
       "greenOverRed": 0.549
      },
      "leansUpDeg": {
-      "mean": 5.9,
-      "least": -32.8,
+      "mean": 5.4,
+      "least": -33.2,
       "most": 59.3
      }
     },
     "bandOverBody": {
-     "lumOnTheStill": 1.225,
-     "lumOfThePaint": 0.923
+     "lumOnTheStill": 1.242,
+     "lumOfThePaint": 0.92
     }
    }
   },
   "film": {
-   "headSha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
+   "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
    "head": "donnie-head.film.glb",
    "rest": {
     "still": "film.rest.png",
-    "stillSha256": "12f163d9d439b02e8362d486546941396224ffe3d5636f41123d0d0a60c76d0e",
+    "stillSha256": "09e830223abe70170fe9660ee7ea02bd90247e8f3a1b20b9a8ed3a6baf863f0f",
     "lipsFrom": "lips_on_the_page.py on that still and this head file",
     "rules": {
      "halfWidthAsPartOfTheMustachesRestWidth": 0.2,
@@ -324,7 +324,7 @@
    },
    "laugh": {
     "still": "film.laugh.png",
-    "stillSha256": "61d4a28f9b8e700684138afd27ef98851fc3e32b0eb84196ea03e8c82179ca0e",
+    "stillSha256": "9c3a1aebfa725618572a01c0d402f0bfe28a5946b6f6ae108ec3b6ee9fa47b83",
     "lipsFrom": "lips_on_the_page.py on that still and this head file",
     "rules": {
      "halfWidthAsPartOfTheMustachesRestWidth": 0.2,

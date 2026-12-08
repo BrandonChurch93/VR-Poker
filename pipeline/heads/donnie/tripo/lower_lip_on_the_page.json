@@ -8,7 +8,7 @@
    ],
    "filesThatDifferFromTheCommit": 0
   },
-  "says": "a scratch commit never pushed: the joiner's tip 2e3f4fe7c4ede78ab40fc1f389256ea027124119 of agent/whole-game-scratch-next21 with the two head files of agent/head-donnie 6b59d6648feb7912a0102e6b0ee2a1688a6c5f2d laid over public/assets/men/. It holds the faces' a62fce9cb, 689a0fa4 and 60902dfd and the light's 4afd7ee6, 2ed3193b and 789537d1; src/world/lights.ts sha256 02b89821. The laugh's peak is laid by hand with the shapes the faces' a62fce9cb lays. B2834 (2): the four stills were drawn again on this same scratch commit with this folder's head files handed to ring_still.mjs by --head: rough of commit b4aebe5aac6b24d6806396e0e0729ad4478fe793 (sha256 22389dbb) and film of commit 3e1e7bad799013f47d8f01de12b5037be18e8e15 (sha256 e4ee031d).",
+  "says": "a scratch commit never pushed: the joiner's tip 2e3f4fe7c4ede78ab40fc1f389256ea027124119 of agent/whole-game-scratch-next21 with the two head files of agent/head-donnie 6b59d6648feb7912a0102e6b0ee2a1688a6c5f2d laid over public/assets/men/. It holds the faces' a62fce9cb, 689a0fa4 and 60902dfd and the light's 4afd7ee6, 2ed3193b and 789537d1; src/world/lights.ts sha256 02b89821. The laugh's peak is laid by hand with the shapes the faces' a62fce9cb lays. B3437 (2): the four stills were drawn again on this same scratch commit with this folder's head files handed to ring_still.mjs by --head: rough of commit ff5b871f6361a03c21e2e5fecdf1a2dace79e2e1 (sha256 0ede6f9a) and film of commit 6027d941ab2f448cd793ff406b9a77d46dd9c606 (sha256 c79d6710).",
   "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
   "drawerAsked": [
    "gl"
@@ -443,11 +443,11 @@
  },
  "tiers": {
   "film": {
-   "headSha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
+   "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
    "rest": {
     "tool": "pipeline/heads/donnie/tripo/lower_lip_colour.py",
     "picture": "film.rest.png",
-    "pictureSha256": "12f163d9d439b02e8362d486546941396224ffe3d5636f41123d0d0a60c76d0e",
+    "pictureSha256": "09e830223abe70170fe9660ee7ea02bd90247e8f3a1b20b9a8ed3a6baf863f0f",
     "lipsRowsFrom": "lips_on_the_page.py on that still and this head file",
     "mustachePx": 190.6,
     "skinRows": 40,
@@ -690,7 +690,7 @@
        "overTheSkin": 1.315
       },
       "lumOfEachRowFromTwoOverTheLipDown": [
-       54,
+       70,
        138,
        210,
        213,
@@ -753,7 +753,7 @@
    "laugh": {
     "tool": "pipeline/heads/donnie/tripo/lower_lip_colour.py",
     "picture": "film.laugh.png",
-    "pictureSha256": "61d4a28f9b8e700684138afd27ef98851fc3e32b0eb84196ea03e8c82179ca0e",
+    "pictureSha256": "9c3a1aebfa725618572a01c0d402f0bfe28a5946b6f6ae108ec3b6ee9fa47b83",
     "lipsRowsFrom": "lips_on_the_page.py on that still and this head file",
     "mustachePx": 190.1,
     "skinRows": 40,
@@ -1060,11 +1060,11 @@
    }
   },
   "rough": {
-   "headSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+   "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
    "rest": {
     "tool": "pipeline/heads/donnie/tripo/lower_lip_colour.py",
     "picture": "rough.rest.png",
-    "pictureSha256": "cf0ad13f0c3874b69bdc380a2a3ea09caea6e68bb8a61d4da53d47ea944f26b4",
+    "pictureSha256": "01f72b903190870a2c5e22bce197ee3968a41e8e6aed4860b33cdf10358d8337",
     "lipsRowsFrom": "lips_on_the_page.py on that still and this head file",
     "mustachePx": 189.5,
     "skinRows": 40,
@@ -1108,7 +1108,7 @@
        "overTheSkin": 1.069
       },
       "lumOfEachRowFromTwoOverTheLipDown": [
-       51,
+       74,
        136,
        209,
        208,
@@ -1209,8 +1209,8 @@
        "overTheSkin": 1.355
       },
       "lumOfEachRowFromTwoOverTheLipDown": [
-       40,
-       183,
+       43,
+       184,
        211,
        206,
        206,
@@ -1310,7 +1310,7 @@
       },
       "lumOfEachRowFromTwoOverTheLipDown": [
        59,
-       34,
+       73,
        197,
        213,
        213,
@@ -1372,84 +1372,86 @@
    "laugh": {
     "tool": "pipeline/heads/donnie/tripo/lower_lip_colour.py",
     "picture": "rough.laugh.png",
-    "pictureSha256": "0001aec59785e6ec915c452eedca3d29e9abd837c42ac2d4ce9491352c2b173c",
+    "pictureSha256": "0197e8581e696ecb1e84ad8f7bc75a10babf93d27ac487145965b232eac06a98",
     "lipsRowsFrom": "lips_on_the_page.py on that still and this head file",
-    "mustachePx": 188.7,
+    "mustachePx": 189.2,
     "skinRows": 40,
     "rimRows": 4,
     "columns": {
      "middle": {
-      "x": 772,
+      "x": 778,
       "lowerLipY": [
-       591,
-       612
+       592,
+       615
       ],
-      "rows": 22,
-      "rowsAsPartOfTheMustachesWidth": 0.1166,
+      "rows": 24,
+      "rowsAsPartOfTheMustachesWidth": 0.1268,
       "greenOverRed": {
-       "lip": 0.667,
-       "skin": 0.767,
-       "redderThanTheSkinBy": 0.1
+       "lip": 0.67,
+       "skin": 0.766,
+       "redderThanTheSkinBy": 0.096
       },
       "meanColour": {
        "lip": [
         242,
-        161,
-        132
+        162,
+        133
        ],
        "skin": [
         238,
-        183,
-        155
+        182,
+        154
        ]
       },
       "lum": {
-       "lip": 176.2,
-       "skin": 210.6,
-       "lipOverSkin": 0.837
+       "lip": 176.8,
+       "skin": 200.6,
+       "lipOverSkin": 0.882
       },
       "rim": {
-       "y": 591,
-       "lum": 214.6,
-       "bodyLum": 164.5,
-       "overTheBody": 1.305,
-       "overTheSkin": 1.019
+       "y": 592,
+       "lum": 215.2,
+       "bodyLum": 166.8,
+       "overTheBody": 1.29,
+       "overTheSkin": 1.073
       },
       "lumOfEachRowFromTwoOverTheLipDown": [
-       115,
-       218,
+       4,
+       157,
        215,
-       212,
+       215,
+       214,
        212,
        208,
-       200,
+       204,
+       199,
        195,
-       194,
-       194,
-       192,
+       193,
+       189,
        190,
-       188,
-       181,
-       169,
-       160,
-       154,
-       152,
+       187,
+       175,
+       168,
+       165,
+       157,
+       153,
        150,
+       148,
        147,
        146,
-       144,
-       141,
-       134
+       143,
+       138,
+       130
       ],
       "inTheHeadsOwnPaint": {
-       "lip": 0.543,
+       "lip": 0.541,
        "skin": 0.682,
-       "redderThanTheSkinBy": 0.139,
+       "redderThanTheSkinBy": 0.141,
        "meanPaint": {
         "lip": [
          215,
-         117,
-         115
+         116,
+         114
         ],
         "skin": [
          219,
@@ -1459,21 +1461,21 @@
        }
       },
       "redAt250OrMore": {
-       "lipRows": 12,
-       "ofRows": 22,
-       "skinRows": 22,
+       "lipRows": 13,
+       "ofRows": 24,
+       "skinRows": 18,
        "ofSkinRows": 40
       },
       "leansUpDeg": {
-       "lip": 2.2,
-       "skin": -3.8
+       "lip": 9.3,
+       "skin": -4.5
       },
       "rimInTheHeadsOwnPaint": {
        "lum": 128.0,
-       "bodyLum": 140.7,
-       "overTheBody": 0.91,
-       "leansUpDeg": 6.2,
-       "bodyLeansUpDeg": 1.3,
+       "bodyLum": 140.1,
+       "overTheBody": 0.913,
+       "leansUpDeg": 11.2,
+       "bodyLeansUpDeg": 8.9,
        "redAt250OrMore": 4,
        "ofRows": 4
       }
@@ -1485,7 +1487,7 @@
        610
       ],
       "rows": 26,
-      "rowsAsPartOfTheMustachesWidth": 0.1378,
+      "rowsAsPartOfTheMustachesWidth": 0.1374,
       "greenOverRed": {
        "lip": 0.668,
        "skin": 0.728,
@@ -1510,14 +1512,14 @@
       },
       "rim": {
        "y": 585,
-       "lum": 217.8,
+       "lum": 217.7,
        "bodyLum": 171.6,
        "overTheBody": 1.269,
        "overTheSkin": 1.11
       },
       "lumOfEachRowFromTwoOverTheLipDown": [
        115,
-       174,
+       177,
        218,
        212,
        211,
@@ -1576,77 +1578,76 @@
        "lum": 127.9,
        "bodyLum": 140.4,
        "overTheBody": 0.911,
-       "leansUpDeg": 7.2,
+       "leansUpDeg": 7.4,
        "bodyLeansUpDeg": -4.9,
        "redAt250OrMore": 4,
        "ofRows": 4
       }
      },
      "besideAtMinusX": {
-      "x": 742,
+      "x": 743,
       "lowerLipY": [
-       565,
-       584
+       567,
+       585
       ],
-      "rows": 20,
-      "rowsAsPartOfTheMustachesWidth": 0.106,
+      "rows": 19,
+      "rowsAsPartOfTheMustachesWidth": 0.1004,
       "greenOverRed": {
-       "lip": 0.743,
-       "skin": 0.741,
+       "lip": 0.741,
+       "skin": 0.74,
        "redderThanTheSkinBy": -0.001
       },
       "meanColour": {
        "lip": [
         250,
-        186,
-        159
+        185,
+        158
        ],
        "skin": [
-        235,
-        174,
-        142
+        234,
+        173,
+        141
        ]
       },
       "lum": {
-       "lip": 197.6,
-       "skin": 176.1,
-       "lipOverSkin": 1.122
+       "lip": 197.2,
+       "skin": 175.9,
+       "lipOverSkin": 1.121
       },
       "rim": {
-       "y": 565,
-       "lum": 218.6,
-       "bodyLum": 198.6,
-       "overTheBody": 1.101,
-       "overTheSkin": 1.242
+       "y": 567,
+       "lum": 218.9,
+       "bodyLum": 197.8,
+       "overTheBody": 1.107,
+       "overTheSkin": 1.244
       },
       "lumOfEachRowFromTwoOverTheLipDown": [
-       137,
-       210,
+       197,
+       222,
        219,
-       217,
        215,
        214,
        214,
+       214,
        213,
-       212,
        211,
-       208,
-       206,
-       203,
-       200,
-       197,
-       193,
-       189,
-       182,
-       174,
-       166,
+       209,
+       207,
+       204,
+       201,
+       198,
+       194,
+       190,
+       185,
+       175,
+       167,
        160,
-       159
+       158
       ],
       "inTheHeadsOwnPaint": {
        "lip": 0.539,
        "skin": 0.683,
-       "redderThanTheSkinBy": 0.144,
+       "redderThanTheSkinBy": 0.143,
        "meanPaint": {
         "lip": [
          215,
@@ -1661,21 +1662,21 @@
        }
       },
       "redAt250OrMore": {
-       "lipRows": 16,
-       "ofRows": 20,
-       "skinRows": 12,
+       "lipRows": 15,
+       "ofRows": 19,
+       "skinRows": 11,
        "ofSkinRows": 40
       },
       "leansUpDeg": {
-       "lip": -1.3,
-       "skin": -1.5
+       "lip": -0.5,
+       "skin": -2.3
       },
       "rimInTheHeadsOwnPaint": {
-       "lum": 129.1,
+       "lum": 129.0,
        "bodyLum": 138.3,
-       "overTheBody": 0.933,
-       "leansUpDeg": 8.8,
-       "bodyLeansUpDeg": -3.9,
+       "overTheBody": 0.932,
+       "leansUpDeg": 19.6,
+       "bodyLeansUpDeg": -5.8,
        "redAt250OrMore": 4,
        "ofRows": 4
       }

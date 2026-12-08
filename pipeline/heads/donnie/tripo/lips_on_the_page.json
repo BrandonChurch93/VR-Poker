@@ -8,7 +8,7 @@
    ],
    "filesThatDifferFromTheCommit": 0
   },
-  "says": "a scratch commit never pushed: the joiner's tip 2e3f4fe7c4ede78ab40fc1f389256ea027124119 of agent/whole-game-scratch-next21 with the two head files of agent/head-donnie 6b59d6648feb7912a0102e6b0ee2a1688a6c5f2d laid over public/assets/men/. It holds the faces' a62fce9cb, 689a0fa4 and 60902dfd and the light's 4afd7ee6, 2ed3193b and 789537d1; src/world/lights.ts sha256 02b89821. The laugh's peak is laid by hand with the shapes the faces' a62fce9cb lays. B2834 (2): the four stills were drawn again on this same scratch commit with this folder's head files handed to ring_still.mjs by --head: rough of commit b4aebe5aac6b24d6806396e0e0729ad4478fe793 (sha256 22389dbb) and film of commit 3e1e7bad799013f47d8f01de12b5037be18e8e15 (sha256 e4ee031d).",
+  "says": "a scratch commit never pushed: the joiner's tip 2e3f4fe7c4ede78ab40fc1f389256ea027124119 of agent/whole-game-scratch-next21 with the two head files of agent/head-donnie 6b59d6648feb7912a0102e6b0ee2a1688a6c5f2d laid over public/assets/men/. It holds the faces' a62fce9cb, 689a0fa4 and 60902dfd and the light's 4afd7ee6, 2ed3193b and 789537d1; src/world/lights.ts sha256 02b89821. The laugh's peak is laid by hand with the shapes the faces' a62fce9cb lays. B3437 (2): the four stills were drawn again on this same scratch commit with this folder's head files handed to ring_still.mjs by --head: rough of commit ff5b871f6361a03c21e2e5fecdf1a2dace79e2e1 (sha256 0ede6f9a) and film of commit 6027d941ab2f448cd793ff406b9a77d46dd9c606 (sha256 c79d6710).",
   "lookJsonSha256": "261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d",
   "drawerAsked": [
    "gl"
@@ -256,10 +256,10 @@
  },
  "tiers": {
   "film": {
-   "headSha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
+   "headSha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
    "rest": {
     "still": "film.rest.png",
-    "stillSha256": "12f163d9d439b02e8362d486546941396224ffe3d5636f41123d0d0a60c76d0e",
+    "stillSha256": "09e830223abe70170fe9660ee7ea02bd90247e8f3a1b20b9a8ed3a6baf863f0f",
     "camera": {
      "placeM": [
       0,
@@ -345,7 +345,7 @@
        "byName": {
         "lining": {
          "rows": 1,
-         "lum": 68.3
+         "lum": 88.2
         },
         "teeth_upper": {
          "rows": 2,
@@ -419,7 +419,7 @@
          545
         ],
         "rows": 1,
-        "lum": 68.3
+        "lum": 88.2
        },
        {
         "name": "teeth_upper",
@@ -483,7 +483,7 @@
        "byName": {
         "lining": {
          "rows": 2,
-         "lum": 108.5
+         "lum": 119.2
         },
         "teeth_upper": {
          "rows": 1,
@@ -575,7 +575,7 @@
          544
         ],
         "rows": 1,
-        "lum": 46.6
+        "lum": 67.9
        },
        {
         "name": "teeth_upper",
@@ -795,7 +795,7 @@
    },
    "laugh": {
     "still": "film.laugh.png",
-    "stillSha256": "61d4a28f9b8e700684138afd27ef98851fc3e32b0eb84196ea03e8c82179ca0e",
+    "stillSha256": "9c3a1aebfa725618572a01c0d402f0bfe28a5946b6f6ae108ec3b6ee9fa47b83",
     "camera": {
      "placeM": [
       0,
@@ -893,10 +893,10 @@
        "rowsAsPartOfTheMustachesWidth": 0.0789,
        "litAsPartOfTheMustachesWidth": 0.0421,
        "lumOfTheLit": 163.5,
-       "lumOfTheDark": 64.0,
+       "lumOfTheDark": 67.1,
        "meanColour": [
-        179,
-        102,
+        182,
+        103,
         80
        ],
        "leansUpDeg": [
@@ -909,7 +909,7 @@
        "byName": {
         "lining": {
          "rows": 5,
-         "lum": 8.8
+         "lum": 21.5
         },
         "teeth_upper": {
          "rows": 20,
@@ -982,7 +982,7 @@
          530
         ],
         "rows": 15,
-        "lum": 117.1
+        "lum": 118.5
        },
        {
         "name": "lining",
@@ -991,7 +991,7 @@
          531
         ],
         "rows": 1,
-        "lum": 44.0
+        "lum": 107.3
        },
        {
         "name": "teeth_upper",
@@ -1075,11 +1075,11 @@
        "rowsAsPartOfTheMustachesWidth": 0.042,
        "litAsPartOfTheMustachesWidth": 0.0262,
        "lumOfTheLit": 161.2,
-       "lumOfTheDark": 40.2,
+       "lumOfTheDark": 42.2,
        "meanColour": [
-        174,
-        102,
-        81
+        175,
+        103,
+        82
        ],
        "leansUpDeg": [
         -48.7,
@@ -1091,7 +1091,7 @@
        "byName": {
         "lining": {
          "rows": 11,
-         "lum": 39.5
+         "lum": 44.9
         },
         "teeth_upper": {
          "rows": 16,
@@ -1106,7 +1106,7 @@
          "lum": 131.9
         }
        },
-       "rowsUnderLum40": 35,
+       "rowsUnderLum40": 34,
        "asPartOfTheMustachesWidth": 0.3148
       },
       "lowerLip": {
@@ -1155,7 +1155,7 @@
          525
         ],
         "rows": 8,
-        "lum": 115.9
+        "lum": 116.6
        },
        {
         "name": "lining",
@@ -1164,7 +1164,7 @@
          527
         ],
         "rows": 2,
-        "lum": 83.8
+        "lum": 113.5
        },
        {
         "name": "teeth_upper",
@@ -1242,17 +1242,17 @@
         515,
         524
        ],
-       "lit": 3,
-       "dark": 7,
-       "litOfItsRows": 0.3,
+       "lit": 4,
+       "dark": 6,
+       "litOfItsRows": 0.4,
        "rowsAsPartOfTheMustachesWidth": 0.0533,
-       "litAsPartOfTheMustachesWidth": 0.016,
-       "lumOfTheLit": 134.5,
-       "lumOfTheDark": 72.0,
+       "litAsPartOfTheMustachesWidth": 0.0213,
+       "lumOfTheLit": 127.9,
+       "lumOfTheDark": 77.4,
        "meanColour": [
-        156,
-        75,
-        55
+        166,
+        81,
+        60
        ],
        "leansUpDeg": [
         -37.1,
@@ -1264,10 +1264,10 @@
        "byName": {
         "lining": {
          "rows": 42,
-         "lum": 19.9
+         "lum": 22.1
         }
        },
-       "rowsUnderLum40": 37,
+       "rowsUnderLum40": 36,
        "asPartOfTheMustachesWidth": 0.2239
       },
       "lowerLip": {
@@ -1316,7 +1316,7 @@
          524
         ],
         "rows": 10,
-        "lum": 90.8
+        "lum": 97.6
        },
        {
         "name": "lining",
@@ -1325,7 +1325,7 @@
          566
         ],
         "rows": 42,
-        "lum": 19.9
+        "lum": 22.1
        },
        {
         "name": "lowerLip",
@@ -1384,10 +1384,10 @@
    }
   },
   "rough": {
-   "headSha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+   "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
    "rest": {
     "still": "rough.rest.png",
-    "stillSha256": "cf0ad13f0c3874b69bdc380a2a3ea09caea6e68bb8a61d4da53d47ea944f26b4",
+    "stillSha256": "01f72b903190870a2c5e22bce197ee3968a41e8e6aed4860b33cdf10358d8337",
     "camera": {
      "placeM": [
       0,
@@ -1408,13 +1408,13 @@
     "check": {
      "eyeball_L": {
       "pupilsMiddlePutThroughTheCameraPx": [
-       881.5,
+       881.6,
        395.4
       ],
       "stillsColourThere": [
-       1,
-       0,
-       0
+       32,
+       16,
+       15
       ]
      },
      "eyeball_R": {
@@ -1423,9 +1423,9 @@
        398.2
       ],
       "stillsColourThere": [
-       20,
-       13,
-       8
+       48,
+       30,
+       25
       ]
      }
     },
@@ -1473,7 +1473,7 @@
        "byName": {
         "lining": {
          "rows": 1,
-         "lum": 51.3
+         "lum": 74.4
         },
         "mouth": {
          "rows": 1,
@@ -1556,7 +1556,7 @@
          545
         ],
         "rows": 1,
-        "lum": 51.3
+        "lum": 74.4
        },
        {
         "name": "mouth",
@@ -1604,9 +1604,9 @@
        "rowsAsPartOfTheMustachesWidth": 0.0684,
        "litAsPartOfTheMustachesWidth": 0.0368,
        "lumOfTheLit": 145.4,
-       "lumOfTheDark": 66.5,
+       "lumOfTheDark": 67.1,
        "meanColour": [
-        173,
+        174,
         94,
         73
        ],
@@ -1620,7 +1620,7 @@
        "byName": {
         "lining": {
          "rows": 1,
-         "lum": 195.6
+         "lum": 196.4
         }
        },
        "rowsUnderLum40": 0,
@@ -1699,7 +1699,7 @@
          544
         ],
         "rows": 13,
-        "lum": 109.0
+        "lum": 109.3
        },
        {
         "name": "lining",
@@ -1708,7 +1708,7 @@
          545
         ],
         "rows": 1,
-        "lum": 195.6
+        "lum": 196.4
        },
        {
         "name": "lowerLip",
@@ -1910,7 +1910,7 @@
    },
    "laugh": {
     "still": "rough.laugh.png",
-    "stillSha256": "0001aec59785e6ec915c452eedca3d29e9abd837c42ac2d4ce9491352c2b173c",
+    "stillSha256": "0197e8581e696ecb1e84ad8f7bc75a10babf93d27ac487145965b232eac06a98",
     "camera": {
      "placeM": [
       0,
@@ -1959,13 +1959,13 @@
     "check": {
      "eyeball_L": {
       "pupilsMiddlePutThroughTheCameraPx": [
-       881.5,
+       881.6,
        395.4
       ],
       "stillsColourThere": [
-       1,
-       0,
-       0
+       32,
+       16,
+       15
       ]
      },
      "eyeball_R": {
@@ -1974,9 +1974,9 @@
        398.2
       ],
       "stillsColourThere": [
-       20,
-       13,
-       8
+       48,
+       30,
+       25
       ]
      }
     },
@@ -1992,212 +1992,168 @@
     },
     "columns": {
      "middle": {
-      "x": 772,
+      "x": 778,
       "restXMm": -1.36,
-      "mmOnePxCovers": 0.5895,
-      "mustacheRestWidthPx": 188.7,
+      "mmOnePxCovers": 0.5881,
+      "mustacheRestWidthPx": 189.2,
       "upperLip": {
-       "rows": 12,
+       "rows": 14,
        "y": [
-        517,
-        528
+        516,
+        529
        ],
-       "lit": 4,
-       "dark": 8,
-       "litOfItsRows": 0.333,
-       "rowsAsPartOfTheMustachesWidth": 0.0636,
-       "litAsPartOfTheMustachesWidth": 0.0212,
-       "lumOfTheLit": 166.1,
-       "lumOfTheDark": 59.9,
+       "lit": 5,
+       "dark": 9,
+       "litOfItsRows": 0.357,
+       "rowsAsPartOfTheMustachesWidth": 0.074,
+       "litAsPartOfTheMustachesWidth": 0.0264,
+       "lumOfTheLit": 174.0,
+       "lumOfTheDark": 92.4,
        "meanColour": [
-        155,
-        81,
-        62
+        190,
+        105,
+        81
        ],
        "leansUpDeg": [
-        -53.1,
-        6.5
+        -49.1,
+        4.4
        ]
       },
       "betweenTheLips": {
        "rows": 62,
        "byName": {
-        "lining": {
-         "rows": 27,
-         "lum": 10.7
-        },
         "mouth": {
-         "rows": 35,
-         "lum": 134.3
+         "rows": 62,
+         "lum": 68.8
         }
        },
-       "rowsUnderLum40": 30,
-       "asPartOfTheMustachesWidth": 0.3286
+       "rowsUnderLum40": 32,
+       "asPartOfTheMustachesWidth": 0.3277
       },
       "lowerLip": {
-       "rows": 22,
+       "rows": 24,
        "y": [
-        591,
-        612
+        592,
+        615
        ],
-       "lum": 176.2,
+       "lum": 176.9,
        "meanColour": [
         242,
-        161,
-        132
+        162,
+        133
        ],
-       "rowsAsPartOfTheMustachesWidth": 0.1166,
-       "lit": 22
+       "rowsAsPartOfTheMustachesWidth": 0.1269,
+       "lit": 24
       },
       "skinUnderTheLowerLip": {
        "rows": 40,
-       "lum": 211.4
+       "lum": 201.2
       },
-      "lowerLipsLumOverTheSkins": 0.834,
+      "lowerLipsLumOverTheSkins": 0.88,
       "runs": [
        {
         "name": "skin",
         "y": [
          433,
-         492
+         494
         ],
-        "rows": 60,
-        "lum": 160.4
+        "rows": 62,
+        "lum": 156.2
        },
        {
         "name": "mustache",
         "y": [
-         493,
-         515
+         495,
+         514
         ],
-        "rows": 23,
-        "lum": 33.0
+        "rows": 20,
+        "lum": 32.7
        },
        {
         "name": "skin",
         "y": [
-         516,
-         516
+         515,
+         515
         ],
         "rows": 1,
-        "lum": 80.5
+        "lum": 156.8
        },
        {
         "name": "upperLip",
         "y": [
-         517,
-         528
+         516,
+         529
         ],
-        "rows": 12,
-        "lum": 95.3
-       },
-       {
-        "name": "lining",
-        "y": [
-         529,
-         530
-        ],
-        "rows": 2,
-        "lum": 20.1
+        "rows": 14,
+        "lum": 121.5
        },
        {
         "name": "mouth",
         "y": [
-         531,
-         548
+         530,
+         591
         ],
-        "rows": 18,
-        "lum": 136.6
-       },
-       {
-        "name": "lining",
-        "y": [
-         549,
-         572
-        ],
-        "rows": 24,
-        "lum": 1.2
-       },
-       {
-        "name": "mouth",
-        "y": [
-         573,
-         589
-        ],
-        "rows": 17,
-        "lum": 132.0
-       },
-       {
-        "name": "lining",
-        "y": [
-         590,
-         590
-        ],
-        "rows": 1,
-        "lum": 219.6
+        "rows": 62,
+        "lum": 68.8
        },
        {
         "name": "lowerLip",
         "y": [
-         591,
-         612
+         592,
+         615
         ],
-        "rows": 22,
-        "lum": 176.2
+        "rows": 24,
+        "lum": 176.9
        },
        {
         "name": "skin",
         "y": [
-         613,
+         616,
          698
         ],
-        "rows": 86,
-        "lum": 181.0
+        "rows": 83,
+        "lum": 179.1
        }
       ]
      },
      "besideAtPlusX": {
       "x": 823,
       "restXMm": 15.33,
-      "mmOnePxCovers": 0.586,
-      "mustacheRestWidthPx": 189.8,
+      "mmOnePxCovers": 0.5859,
+      "mustacheRestWidthPx": 189.9,
       "upperLip": {
        "rows": 9,
        "y": [
-        516,
-        524
+        517,
+        525
        ],
-       "lit": 3,
-       "dark": 6,
-       "litOfItsRows": 0.333,
+       "lit": 4,
+       "dark": 5,
+       "litOfItsRows": 0.444,
        "rowsAsPartOfTheMustachesWidth": 0.0474,
-       "litAsPartOfTheMustachesWidth": 0.0158,
-       "lumOfTheLit": 166.7,
-       "lumOfTheDark": 75.7,
+       "litAsPartOfTheMustachesWidth": 0.0211,
+       "lumOfTheLit": 170.9,
+       "lumOfTheDark": 83.1,
        "meanColour": [
-        170,
-        91,
-        70
+        187,
+        107,
+        84
        ],
        "leansUpDeg": [
-        -68.5,
-        -1.2
+        -75.7,
+        0.2
        ]
       },
       "betweenTheLips": {
-       "rows": 60,
+       "rows": 59,
        "byName": {
-        "lining": {
-         "rows": 3,
-         "lum": 31.6
-        },
         "mouth": {
-         "rows": 57,
-         "lum": 61.2
+         "rows": 59,
+         "lum": 66.2
         }
        },
-       "rowsUnderLum40": 35,
-       "asPartOfTheMustachesWidth": 0.3161
+       "rowsUnderLum40": 32,
+       "asPartOfTheMustachesWidth": 0.3107
       },
       "lowerLip": {
        "rows": 26,
@@ -2211,7 +2167,7 @@
         160,
         133
        ],
-       "rowsAsPartOfTheMustachesWidth": 0.137,
+       "rowsAsPartOfTheMustachesWidth": 0.1369,
        "lit": 26
       },
       "skinUnderTheLowerLip": {
@@ -2251,46 +2207,37 @@
         "name": "mustache",
         "y": [
          487,
-         514
+         515
         ],
-        "rows": 28,
-        "lum": 38.7
+        "rows": 29,
+        "lum": 37.7
        },
        {
         "name": "skin",
         "y": [
-         515,
-         515
+         516,
+         516
         ],
         "rows": 1,
-        "lum": 176.4
+        "lum": 122.4
        },
        {
         "name": "upperLip",
         "y": [
-         516,
-         524
+         517,
+         525
         ],
         "rows": 9,
-        "lum": 106.1
-       },
-       {
-        "name": "lining",
-        "y": [
-         525,
-         527
-        ],
-        "rows": 3,
-        "lum": 31.6
+        "lum": 122.1
        },
        {
         "name": "mouth",
         "y": [
-         528,
+         526,
          584
         ],
-        "rows": 57,
-        "lum": 61.2
+        "rows": 59,
+        "lum": 66.2
        },
        {
         "name": "lowerLip",
@@ -2313,62 +2260,62 @@
       ]
      },
      "besideAtMinusX": {
-      "x": 742,
+      "x": 743,
       "restXMm": -18.05,
-      "mmOnePxCovers": 0.5975,
-      "mustacheRestWidthPx": 186.2,
+      "mmOnePxCovers": 0.5969,
+      "mustacheRestWidthPx": 186.4,
       "upperLip": {
-       "rows": 11,
+       "rows": 13,
        "y": [
-        514,
-        524
+        513,
+        525
        ],
-       "lit": 3,
-       "dark": 8,
-       "litOfItsRows": 0.273,
-       "rowsAsPartOfTheMustachesWidth": 0.0591,
-       "litAsPartOfTheMustachesWidth": 0.0161,
-       "lumOfTheLit": 124.6,
-       "lumOfTheDark": 68.3,
+       "lit": 4,
+       "dark": 9,
+       "litOfItsRows": 0.308,
+       "rowsAsPartOfTheMustachesWidth": 0.0697,
+       "litAsPartOfTheMustachesWidth": 0.0215,
+       "lumOfTheLit": 145.2,
+       "lumOfTheDark": 79.2,
        "meanColour": [
-        148,
-        68,
-        50
+        165,
+        84,
+        63
        ],
        "leansUpDeg": [
-        -31.9,
-        2.6
+        -53.7,
+        -1.0
        ]
       },
       "betweenTheLips": {
-       "rows": 40,
+       "rows": 41,
        "byName": {
         "lining": {
-         "rows": 40,
-         "lum": 15.4
+         "rows": 41,
+         "lum": 15.8
         }
        },
-       "rowsUnderLum40": 37,
-       "asPartOfTheMustachesWidth": 0.2148
+       "rowsUnderLum40": 38,
+       "asPartOfTheMustachesWidth": 0.22
       },
       "lowerLip": {
-       "rows": 20,
+       "rows": 19,
        "y": [
-        565,
-        584
+        567,
+        585
        ],
-       "lum": 197.5,
+       "lum": 196.9,
        "meanColour": [
         250,
-        186,
-        159
+        185,
+        158
        ],
-       "rowsAsPartOfTheMustachesWidth": 0.1074,
-       "lit": 20
+       "rowsAsPartOfTheMustachesWidth": 0.1019,
+       "lit": 19
       },
       "skinUnderTheLowerLip": {
        "rows": 40,
-       "lum": 176.4
+       "lum": 176.1
       },
       "lowerLipsLumOverTheSkins": 1.119,
       "runs": [
@@ -2376,64 +2323,55 @@
         "name": "skin",
         "y": [
          433,
-         483
+         484
         ],
-        "rows": 51,
-        "lum": 166.2
+        "rows": 52,
+        "lum": 163.9
        },
        {
         "name": "mustache",
         "y": [
-         484,
+         485,
          512
         ],
-        "rows": 29,
-        "lum": 49.6
-       },
-       {
-        "name": "skin",
-        "y": [
-         513,
-         513
-        ],
-        "rows": 1,
-        "lum": 178.9
+        "rows": 28,
+        "lum": 49.8
        },
        {
         "name": "upperLip",
         "y": [
-         514,
-         524
+         513,
+         525
         ],
-        "rows": 11,
-        "lum": 83.7
+        "rows": 13,
+        "lum": 99.5
        },
        {
         "name": "lining",
         "y": [
-         525,
-         564
+         526,
+         566
         ],
-        "rows": 40,
-        "lum": 15.4
+        "rows": 41,
+        "lum": 15.8
        },
        {
         "name": "lowerLip",
         "y": [
-         565,
-         584
+         567,
+         585
         ],
-        "rows": 20,
-        "lum": 197.5
+        "rows": 19,
+        "lum": 196.9
        },
        {
         "name": "skin",
         "y": [
-         585,
+         586,
          698
         ],
-        "rows": 114,
-        "lum": 187.4
+        "rows": 113,
+        "lum": 187.5
        }
       ]
      }
