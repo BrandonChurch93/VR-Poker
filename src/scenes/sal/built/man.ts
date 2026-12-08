@@ -25,7 +25,8 @@ import puffSteps from "./puff.json";
 import { actFor, HOME_PERFORMANCE, performanceAt, playedFor, stepTicksOf, type CigarStepsRow, type Now } from "./played";
 import { makeServeRig, servePlanAt, type ServePlan } from "./serve";
 import { makeTakeOffTracker, type ShopTakeOff } from "./takeoff";
-import { makeSipRig, SIP_LIPS_WINDOWS, sipLipsWeight } from "./sip";
+import { makeSipRig, RIGHT_CLEAR_CUSHION_M, SIP_LIPS_WINDOWS, sipLipsWeight, type RightClear } from "./sip";
+import { moneyLiftShare, moneyOnWay, moneyTopWithWay, type MoneyOnWay } from "./moneyway";
 import { makeHeadFit } from "./headfit";
 import { plainName } from "./wear";
 import { makeWristGuard } from "./wrist";
@@ -471,6 +472,17 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     at: new THREE.Vector3(),
     shed: new THREE.Vector3(),
   }));
+  /** The bones the clear of his right arm out of his money may turn (B1344 (3); the wrist guard after it may turn the left arm's), and their turns kept within one draw (B2905 (A)). Kept by no draw. */
+  const clearBones = reachArms.flatMap((arm) => (arm.upper && arm.fore && arm.hand ? [arm.upper, arm.fore, arm.hand] : []));
+  const clearPoses: THREE.Quaternion[] = [];
+  /** The mixed clear's guard (B2905 (A)): his arm may stand this deep in a standing thing's box with the clear's 2.5 mm about it, which is 0.1 mm short of the thing's own box. */
+  const CLEAR_GUARD_M = RIGHT_CLEAR_CUSHION_M - 0.0001;
+  const CLEAR_GUARD_STEPS = 16;
+  const _clearDid: RightClear = { pl: -1, lift: 0, pen: 0 };
+  const _clearSeen: RightClear = { pl: -1, lift: 0, pen: 0, only: true };
+  const _clearWas = [0, 0, 0, 0, 0, 0];
+  const _clearNow = [0, 0, 0, 0, 0, 0];
+  const _clearMix = [0, 0, 0, 0, 0, 0];
   /**
    * Brings a wrist to `target` with the least change of the arm: the elbow is bent or opened in its own
    * plane until the wrist is as far from the shoulder as the target, then the whole arm is swung about the
@@ -508,6 +520,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     upper.quaternion.copy(_rParent.invert()).multiply(_rQ).multiply(_rNow);
     upper.updateWorldMatrix(false, true);
   };
+  /** How much of the lift over his money there is on this draw (B2905 (A); `moneyLiftShare`): 1 with money standing in his place. */
+  let salMoneyShare = 1;
   const liftBlendClearance = (onlySide?: "L" | "R", salStacksTopY = 0, restRightWeight = 0, stackShare = 1): void => {
     root.updateMatrixWorld(true);
     for (const { side, arm, probes, tips } of blendArms) {
@@ -530,7 +544,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
             const dz = z < -0.46 ? -0.46 - z : z > -0.12 ? z - -0.12 : 0;
             const edgeDist = Math.hypot(dx, dz);
             if (edgeDist < 0.1) {
-              stackW = (1 - smoothstep01(edgeDist / 0.1)) * stackShare;
+              stackW = (1 - smoothstep01(edgeDist / 0.1)) * stackShare * salMoneyShare;
               const stackTop = top + (salStacksTopY - top) * stackW;
               if (stackTop > top) top = stackTop;
             }
@@ -1487,7 +1501,18 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     const restRightNow = now.name.includes(".idle-at-the-table.") ? 1 : restRightWeightAt(now.name, now.step);
     let salStacksTopY = 0;
     const touchesMoney = s.action === "push a bet" || s.action === "pull in the pot" || s.action === "lose";
-    if (!touchesMoney || restRightNow > 0) salStacksTopY = moneyTopInSalsPlace(safeWorld);
+    // His money on a way to or from his place (the lead's B2905 (A); moneyway.ts): the lift reads a thing that is
+    // coming from the tick its path begins, at the place it will stand, and one that left where it stood, each by
+    // its share of the path's ticks. With none on a way the top is the standing money's, as it was.
+    const moneyWay = moneyOnWay((safeWorld as { things?: { list?: readonly Thing[] } }).things?.list, safeTick);
+    salMoneyShare = 1;
+    if (!touchesMoney || restRightNow > 0) {
+      const standingTop = moneyTopInSalsPlace(safeWorld);
+      salStacksTopY = moneyTopWithWay(standingTop, moneyWay, feltY);
+      salMoneyShare = moneyLiftShare(standingTop, moneyWay, feltY);
+      // With none standing the share is laid on once, by the lift, not twice: the top is handed over whole.
+      if (salMoneyShare > 0 && salMoneyShare < 1 && salStacksTopY > feltY) salStacksTopY = feltY + (salStacksTopY - feltY) / salMoneyShare;
+    }
     if (blendBase && blendChain.length > 0) {
       const base = blendBase;
       const straight = !!cutSipEase && Number.isFinite(homingCutAt);
@@ -2205,10 +2230,93 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       root.updateMatrixWorld(true);
     }
     // B1344 (3): keep Sal's right forearm, cuff, and hand clear of standing roll.Sal.0 and stack.Sal.* on the felt.
-    if (!servePlan && sipRig.clearRightStandingProps(safeWorld)) {
-      wristGuard.apply();
-      sipRig.clearRightStandingProps(safeWorld);
-      liftBlendClearance("R");
+    if (!servePlan) {
+      // The stacks of his and his roll on a way (the lead's B2905 (A); moneyway.ts), the most read first.
+      const way = moneyWay.filter((m) => m.share > 0 && (m.id === "roll.Sal.0" || m.id.startsWith("stack.Sal."))).sort((x, y) => y.share - x.share);
+      if (way.length === 0 || clearBones.length === 0) {
+        if (sipRig.clearRightStandingProps(safeWorld)) {
+          wristGuard.apply();
+          sipRig.clearRightStandingProps(safeWorld);
+          liftBlendClearance("R");
+        }
+      } else {
+        // The clear's answer is a whole one (it swivels his elbow, or lifts his hand by steps of 6 and 8 mm, until
+        // no point is in a box), so a thing on a way is not half read by a smaller box. Its answer is two numbers,
+        // the swivel and the lift, and it is asked twice with the wrist guard between: his arm is asked clear of
+        // the standing things, then of those and each thing on a way in turn, from the pose as it came each time,
+        // and each turn's change of the numbers is laid on by that thing's share. The mixed numbers are then laid
+        // on the pose as it came. A share of 0 changes nothing and a share of 1 is the thing standing; his hand's
+        // lift goes as the shares go, so a stack that asks 60 mm of lift moves his hold 2 mm a tick over 30 ticks.
+        const n = clearBones.length;
+        while (clearPoses.length < n * 2) clearPoses.push(new THREE.Quaternion());
+        for (let b = 0; b < n; b++) clearPoses[b]!.copy(clearBones[b]!.quaternion); // as the pose came
+        const came = (): void => {
+          for (let b = 0; b < n; b++) clearBones[b]!.quaternion.copy(clearPoses[b]!);
+          for (const arm of reachArms) arm.upper?.updateMatrixWorld(true);
+        };
+        // mix: [have, swivel, lift] of the first asking, then of the second; `was` the turn before.
+        const ask = (onWay: readonly MoneyOnWay[] | undefined, into: number[]): void => {
+          into.fill(0);
+          if (!sipRig.clearRightStandingProps(safeWorld, onWay, _clearDid)) return;
+          into[0] = 1;
+          into[1] = Math.max(0, _clearDid.pl);
+          into[2] = _clearDid.lift;
+          wristGuard.apply();
+          if (!sipRig.clearRightStandingProps(safeWorld, onWay, _clearDid)) return;
+          into[3] = 1;
+          into[4] = Math.max(0, _clearDid.pl);
+          into[5] = _clearDid.lift;
+        };
+        ask(undefined, _clearWas);
+        const standingLeft = n / 2; // his left arm's three bones come first: kept as the standing things leave them
+        for (let b = 0; b < standingLeft; b++) clearPoses[n + b]!.copy(clearBones[b]!.quaternion);
+        for (let k = 0; k < 6; k++) _clearMix[k] = _clearWas[k]!;
+        for (let i = 0; i < way.length; i++) {
+          came();
+          ask(way.slice(0, i + 1), _clearNow);
+          for (let k = 0; k < 6; k++) {
+            _clearMix[k] = _clearMix[k]! + (_clearNow[k]! - _clearWas[k]!) * way[i]!.share;
+            _clearWas[k] = _clearNow[k]!;
+          }
+        }
+        // Lays six numbers on the pose as it came; the last word is whether his arm then stands in a standing thing.
+        const lay = (m: readonly number[], t: number): boolean => {
+          came();
+          const at = (k: number): number => m[k]! + (_clearWas[k]! - m[k]!) * t;
+          const have1 = Math.min(1, Math.max(0, at(0)));
+          if (!(have1 > 0)) return false;
+          const have2 = Math.min(1, Math.max(0, at(3)));
+          sipRig.poseRightClear(Math.min(1, Math.max(0, at(1))), Math.max(0, at(2)), have1);
+          wristGuard.apply();
+          if (have2 > 0) sipRig.poseRightClear(Math.min(1, Math.max(0, at(4))), Math.max(0, at(5)), have2);
+          sipRig.clearRightStandingProps(safeWorld, undefined, _clearSeen);
+          return _clearSeen.pen > CLEAR_GUARD_M;
+        };
+        // Numbers between two answers that are each clear of the standing things may not be: the hand is among
+        // his piles, and as it is lifted his arm goes into one and out of it again more than once. Then the mix is
+        // taken toward the answer with every thing on a way read whole, which is clear of them, as far as the
+        // first sixteenth of that way at which no point stands in a standing thing's box, and three halvings back.
+        if (lay(_clearMix, 0)) {
+          let lo = 0;
+          let hi = 1;
+          for (let step = 1; step <= CLEAR_GUARD_STEPS; step++) {
+            hi = step / CLEAR_GUARD_STEPS;
+            if (!lay(_clearMix, hi)) break;
+            lo = hi;
+          }
+          for (let iter = 0; iter < 3; iter++) {
+            const mid = (lo + hi) * 0.5;
+            if (lay(_clearMix, mid)) lo = mid;
+            else hi = mid;
+          }
+          lay(_clearMix, hi);
+        }
+        if (Math.max(_clearMix[0]!, _clearWas[0]!) > 0) {
+          liftBlendClearance("R");
+          for (let b = 0; b < standingLeft; b++) clearBones[b]!.quaternion.copy(clearPoses[n + b]!);
+          for (const arm of reachArms) arm.upper?.updateMatrixWorld(true);
+        }
+      }
     }
     // Smooth cigar hand-to-mouth return glide when a hand-held cigar clip is cut mid-action.
     // (Before it, with every hand where this drawing leaves it:) the laugh laid over the action he is in (the
