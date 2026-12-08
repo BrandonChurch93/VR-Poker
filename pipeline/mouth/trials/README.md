@@ -1240,3 +1240,26 @@ box, 191 of them the head's SKIN (x 621-659, y 569-576, lit 177, 68, 49; the hea
 still, 202, 90, 82 where the lip 10 px under is 231, 147, 133) and 99 the hollow at the row's right end; rough 2 px.
 The same 191 to 192 skin px stand in VT31, VT37 (necks 8 px lower) and VT39; with the light's switch on 151.
 `heightrow.py` (B3214 (5)(b)): VT34's upper strip over the opening's width 0.107 rough, 0.102 film; the copy 0.082: RED.
+
+## VT44: the upper teeth's height over the mouth's width (B3214 (5)(b)); VT43, the working kind laid again; `darkrow.py`
+
+`vince.VT44.json` = the working kind VT34 with the upper row and its gum 2.1 mm (the piece's own) higher behind the lip
+(upperShiftMm y rough -0.45 -> 1.65, film -1.0 -> 1.1), one change, both tiers; rough blob 12babe21, film b7901076; 0
+points through the flesh over 11 faces on both tiers; triangles 10,302 / 43,171 as VT34's. `heightrow.py` under the
+light's tree f214057cc, his switch off, 13.3 degrees (GREEN within 0.015 of the copy's 0.082 by the same reading):
+VT34 rough 31 px over 289 = 0.107, film 29 over 284 = 0.102: RED. VT44 rough 20 over 289 = 0.069: GREEN; film 18 over
+284 = 0.063: RED by 0.004 on the low side (the reader mo2 counts the copy at 0.06 his own way). The upper row's px
+7,629 -> 5,346 rough, 6,683 -> 4,613 film; the gum's 306 -> 99 and 320 -> 87; the hollow's 9,725 -> 12,270 and 9,035 ->
+11,414 (what the row gave up under its edge is the hollow's). Lower over upper strip 0.55 -> 0.85 / 0.89. Px over 8
+apart from VT34: 6,425 rough, 4,699 film.
+`vince.VT43.json`: the working kind laid again: VT41 + VT37's lower row (`--lowerEdgeY`), on VT34's own upper shape.
+`darkrow.py` (B3253 (3): "the inside is a pure red, not the copy's brown-black"): the hollow's px under Lum 40, their
+median colour, green over red and blue over red against the copy's 0.34 and 0.32 (38, 13, 12). Seen RED: VT34 rough
+46, 7, 4 (0.15, 0.09), film 74, 15, 10 (0.20, 0.14); VT39 rough 38, 5, 3, film 49, 8, 5; VT41 rough 46, 7, 4, film
+50, 8, 5. `vince.VT45.json` = VT43 with hollowTint rough [0.71, 1.90, 3.04], film [0.61, 1.65, 2.42].
+VT43 fitted: rough blob 4322037f, film 5b3daa98; 0 points through the flesh on both tiers; lower over upper strip
+0.32 / 0.34. VT45 (hollowTint alone) fitted: rough blob 8370d70b, film fbac8bd7; MEASURED 0 px of the rough still
+differ from VT43's; film 4,350 differ (2,418 over 8) and the dark part goes 50, 8, 5 -> 48, 9, 6: NOT MET, a trial that
+did not do its work: the floor and the caps hold the hollow's seen px. `insiderow.py` (the lead's B3260 (2) bars: G
+over R at least 0.30, saturation at most 0.78, mean Lum 21.8 to 31.8): VT43 rough 47, 7, 5 (0.16, 0.90, 18.8), film
+58, 10, 6 (0.17, 0.89, 23.6): RED. `vince.VT46.json` = VT43 with the hue [0.9, 2.7, 3.1] on tint, floor and caps.
