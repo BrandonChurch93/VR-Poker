@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { assertStillContextAlive } from "./lib/eye-knee-guard";
+import { assertFrameDrawn, assertStillContextAlive } from "./lib/eye-knee-guard";
 
 describe("B3565 (3): world.eye.knee LOST CONTEXT guard", () => {
   it("throws LOST CONTEXT when webglcontextlost fired", () => {
@@ -54,5 +54,37 @@ describe("B3565 (3): world.eye.knee LOST CONTEXT guard", () => {
     expect(src).toContain("webglcontextlost");
     expect(src).toContain("isContextLost");
     expect(src).toContain("LOST CONTEXT");
+  });
+});
+
+describe("B3622 (1): world.eye.knee FRAME NOT DRAWN guard", () => {
+  it("throws FRAME NOT DRAWN when a film still mean Lum is under 2 (made black frame)", () => {
+    expect(() =>
+      assertFrameDrawn({
+        meanLum: 0,
+        label: "film Donnie knee=0.85",
+      }),
+    ).toThrow(/FRAME NOT DRAWN.*film Donnie knee=0\.85/);
+    expect(() =>
+      assertFrameDrawn({
+        meanLum: 1.9,
+        label: "film Vince knee=3",
+      }),
+    ).toThrow(/FRAME NOT DRAWN.*film Vince knee=3/);
+  });
+
+  it("passes when a film still mean Lum is at or above 2", () => {
+    expect(() =>
+      assertFrameDrawn({
+        meanLum: 42.5,
+        label: "film Sal knee=3",
+      }),
+    ).not.toThrow();
+  });
+
+  it("wires FRAME NOT DRAWN mean Lum check on film stills in tests/world.eye.knee.test.ts", () => {
+    const src = readFileSync(path.join(process.cwd(), "tests/world.eye.knee.test.ts"), "utf8");
+    expect(src).toContain("FRAME NOT DRAWN");
+    expect(src).toContain("assertFrameDrawn");
   });
 });
