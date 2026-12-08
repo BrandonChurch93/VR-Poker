@@ -1,4 +1,3 @@
-import { readFileSync } from "node:fs";
 import { defineConfig, type Plugin } from "vite";
 // @ts-expect-error plain JavaScript helper shared with the tools
 import { pageFacts } from "./tools/lib/facts.mjs";
@@ -14,35 +13,46 @@ const facts = (): Plugin => {
   };
 };
 
-// B3343 (2): THE BUILT PAGE TAKES FROM config/showcase.json ONLY WHAT IT READS. The page's script took in the
-// whole file, and with it strings no code of the page reads, which then stood in the script of the built folder
-// for anyone who opens the page's source: `manager.chat` (the address of a chat) and `repo.sharedRulesNote` (which
-// names a file of the kit). The keys below are left out of the file as the BUILD reads it; config/showcase.json
-// itself is unchanged, and the tools and the tests, which read it from disk or outside a build, see all of it.
-// A key goes on this list only when no code under src/ reads its VALUE. tests/page.b3343-brandstrings.test.ts holds it.
-// A key the page's startup check asks to be THERE (src/core/required-keys.json; `manager.chat` is one) stays, with
-// the words below in place of its value: the check on the page is of presence alone, and the value itself is
-// checked on disk by the build's first step (tools/build.mjs, "Config: valid with what is on disk") before this runs.
-const NOT_FOR_THE_PAGE = ["manager.chat", "repo.sharedRulesNote"];
-const LEFT_OUT = "left out of the built page (vite.config.ts, pageConfig)";
-const requiredOnThePage = (): string[] => (JSON.parse(readFileSync(new URL("./src/core/required-keys.json", import.meta.url), "utf8")) as { keys: string[] }).keys;
+// B3343 (2), B3361 (2): THE BUILT PAGE TAKES FROM config/showcase.json ONLY WHAT IT READS. The page's script took
+// in the whole file, and with it two groups written for the people and the tools of the build, not for the page:
+// `manager` (the address of a chat, his words) and `repo` (addresses, a note that names a file of the kit, limits
+// on files). They stood in the script of the built folder for anyone who opens the page's source.
+// Of those two groups the BUILD takes in only the keys named below; a group with nothing left is left out whole.
+// config/showcase.json itself is unchanged: the tools and the tests read it from disk or outside a build and see
+// all of it, and so does the build's first step (tools/build.mjs, "Config: valid with what is on disk"), which
+// holds every key of src/core/required-keys.json before this runs.
+// The startup check on the built page (src/core/validate.ts) reads that same list, so the list as the BUILD takes
+// it in loses the keys of the two groups that were left out; no other line of it changes.
+// A key goes on this list when a file of the page's script reads it, in the same commit. Two rows hold it:
+// tests/page.b3361-unreadkeys.test.ts (a key not read is not carried; a key read is there) and
+// tests/page.b3343-brandstrings.test.ts (no chat address, no kit file name).
+const THE_PAGE_READS: Record<string, readonly string[]> = { manager: [], repo: ["hostedFileMaxMb"] };
+const fileOf = (id: string): string => id.split("?")[0].replace(/\\/g, "/");
 const pageConfig = (): Plugin => ({
   name: "vr-poker-page-config",
   apply: "build",
   enforce: "pre",
   transform(code, id) {
-    if (!id.split("?")[0].replace(/\\/g, "/").endsWith("/config/showcase.json")) return null;
-    const whole = JSON.parse(code) as Record<string, unknown>;
-    const required = requiredOnThePage();
-    for (const dotted of NOT_FOR_THE_PAGE) {
-      const keys = dotted.split(".");
-      let at: Record<string, unknown> | undefined = whole;
-      for (const key of keys.slice(0, -1)) at = at && typeof at[key] === "object" && at[key] !== null ? (at[key] as Record<string, unknown>) : undefined;
-      if (!at || !(keys[keys.length - 1] in at)) this.error(`vite.config.ts, pageConfig: config/showcase.json has no key ${dotted}`);
-      if (required.includes(dotted)) at[keys[keys.length - 1]] = LEFT_OUT;
-      else delete at[keys[keys.length - 1]];
+    if (fileOf(id).endsWith("/config/showcase.json")) {
+      const whole = JSON.parse(code) as Record<string, Record<string, unknown> | undefined>;
+      for (const [group, kept] of Object.entries(THE_PAGE_READS)) {
+        const all = whole[group];
+        if (!all) this.error(`vite.config.ts, pageConfig: config/showcase.json has no group ${group}`);
+        for (const key of kept) if (!(key in all)) this.error(`vite.config.ts, pageConfig: config/showcase.json has no key ${group}.${key}`);
+        if (kept.length) whole[group] = Object.fromEntries(kept.map((key) => [key, all[key]]));
+        else delete whole[group];
+      }
+      return { code: JSON.stringify(whole), map: null };
     }
-    return { code: JSON.stringify(whole), map: null };
+    if (fileOf(id).endsWith("/src/core/required-keys.json")) {
+      const list = JSON.parse(code) as { keys: string[] };
+      list.keys = list.keys.filter((dotted) => {
+        const [group, key] = dotted.split(".");
+        return !(group in THE_PAGE_READS) || THE_PAGE_READS[group].includes(key);
+      });
+      return { code: JSON.stringify(list), map: null };
+    }
+    return null;
   },
 });
 
