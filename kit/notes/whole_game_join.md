@@ -4442,3 +4442,19 @@ MEASURED on a53da6b5 (the men's dee28196 + record): tsc 0; tests/world.hand.skin
 
 RED-BY-NAME LIST, by the lead's B4058: tests/faces.laugh-squeeze line 433 comes off at 81834206 if it reads green there (not yet read here); tests/faces.vince-pick-teeth-slit.browser film close row stays on by name, NOT MET, owner the faces.
 The back reader (2:26 PM, STATED): unit whole on 184bca6e, 59 files ended, failed rows 22, all by name.
+
+## 2:41 PM MT, Dec 8 (clock read 2:41:21 PM before this was written)
+
+PUSHED 2:32 PM (MEASURED, read back by git ls-remote): agent/whole-game-upper = a53da6b56605dcccd33b9e65af50b078ef668c81 (tree c77902aea0e3b52197cde842b8f4090da7b6cfc0), a WORK TIP: 9d21e287 (the men's dee28196, four files) + a53da6b5 (the join's record commit). Reads on it, each alone: tsc 0; tests/world.hand.skin.seat 3 of 3; tests/world.sal.bodymask 4 of 4; unit 4 files 52 passed, 3 expected, 0 failed, 969.24 s; tests/men.headturn 2 of 2, 205.40 s. Marks 45.
+
+The lead's B4082 (2:35 PM): (1) the holds' 806bc55c is not laid alone, a new tip replaces it; (2) Sal's second's 7af840f5, the record is the join's to make again; (3) the second mouth's Donnie pair and the shop's 1d7c6b801 may be named; (4) push when tsc reads 0 and the three read 0 failed.
+
+DONE for B4082 (1), MEASURED: 806bc55c had been laid locally (96e40001, never pushed). The local line was set back to the light's 457fc3c1 and Sal's second's 7af840f5 merged again on it = 7ed935f91a6aedf68f4a989d165db39c6eda70af (a new merge, git merged with no conflict, trailer once, 45 files, five outside kit/notes). git diff --name-only 3a9ad6fc 7ed935f9 = the holds' four files only. The old local hashes 96e40001, 3a9ad6fc, 01aaab51 are kept under the local name wg-keep-with-holds, pushed nowhere.
+
+The record's tool on the old lay 3a9ad6fc, 2:31:42 to 2:35:06 PM, exit 0: one row moved (src/scenes/sal/built/man.ts sha256 82b6826a -> 13cd90ad), no number. It is queued to run again alone on 7ed935f9; that commit is the join's own.
+
+Local over a53da6b5, not pushed: 16 first-parent commits (git log --first-parent --format=%h a53da6b5..wg-n5 | wc -l), top 7ed935f9. tsc 0 on the shop's 01cede1a; its rows are being read.
+
+NOT LAID, named this hour (STATED by their builders): the page's 817b8971 (two files; B446's line on a merge with a53da6b5: tsc 0, 85.27 / 94.36 / 70.81 s; a second commit over it is coming and the two are laid together); the holds' new tip (to be named).
+
+The third reader (2:36 PM, STATED): browser whole on efd8ddfc, 10 of 62 files ended, 8 failed rows, all on the list; tests/scene.sal.b2611 4 of 4; tests/page.b3635-reload rough passed at 4.63 s this time, film 64.45 s against 5.
