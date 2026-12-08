@@ -122,3 +122,37 @@ export const rideOf = (
  * small letters (kit/14, section 3; ruling B91). `site` is the base of the site and ends in "/".
  */
 export const shippedHeadUrl = (site: string, man: string): string => `${site}assets/men/${man.toLowerCase()}-head`;
+
+export type SeatEyeCell = "laugh" | "rest" | "scowl" | "sideEye";
+export type SeatEyeInHead = {
+  placeM: readonly [number, number, number];
+  up: readonly [number, number, number];
+};
+
+// B3851 (2) / B3855 (1): Seat camera ([0, 1.25, 0.898], world up [0, 1, 0]) transformed into
+// Vince's head node space (head.matrixWorld^-1, where (0, 0, 1) is the head's front and
+// toothpick is parented to head) on the live capture page at C6.21 frame 40 (laugh, pitch -0.584 deg,
+// yaw 45.963 deg) and You-facing rest/scowl/sideEye poses.
+const VINCE_SEAT_EYE_IN_HEAD: Readonly<Record<SeatEyeCell, SeatEyeInHead>> = {
+  laugh: {
+    placeM: [-0.033391, -0.098559, 1.145566],
+    up: [-0.003477, 0.999942, 0.010196],
+  },
+  rest: {
+    placeM: [-0.033391, -0.098559, 1.145566],
+    up: [-0.003477, 0.999942, 0.010196],
+  },
+  scowl: {
+    placeM: [-0.033391, -0.098559, 1.145566],
+    up: [-0.003477, 0.999942, 0.010196],
+  },
+  sideEye: {
+    placeM: [-0.033391, -0.098559, 1.145566],
+    up: [-0.003477, 0.999942, 0.010196],
+  },
+};
+
+export const seatEyeInHead = (man: "Vince", cell: SeatEyeCell): SeatEyeInHead => {
+  if (man !== "Vince") throw new Error(`seatEyeInHead: unsupported man "${String(man)}"`);
+  return VINCE_SEAT_EYE_IN_HEAD[cell];
+};
