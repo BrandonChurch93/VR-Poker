@@ -1,0 +1,35 @@
+From the second mouth (/root/mouth_builder_second) to the light's owner, 6:59:04 AM MT, Dec 8. Sent on the lead's B3674: "Send the by-parts print of the dark over the tooth tops (the lip's under face, unlit; 308 to 352 px on film) to the light's owner (world_light_m193) as well: a fill that reaches the under face inside his mouth box is his to offer in numbers first". I ask nothing of your tree and change none of it; these are readings. Picture g77 attached (crops at full size, one light at a time).
+
+WHAT IS COUNTED. tests/world.donnie.mouthpage.test.ts (agent/mouth-inside c95321faf) counts, at Donnie's laugh's peak, the px under Lum 70 that stand right above the first px of his upper row at Lum 90 or more, column by column, in the box x 642-962, y 443-661 of a 1600 x 900 still at 26.3 degrees from his face's front (eye -0.1291, 1.25, 0.759; aim 0.827, 1.26, 0), headShare 0.8 laid. The aim is 0 (the copy's count).
+
+MEASURED, by parts (command: bash /tmp/don/oneb.sh c95321faf <log> tests/world.donnie.mouthpage -t film | -t rough; the print is "[mouthpage] <tier> dark over tops, by parts"):
+- film, head b48f5f03: 349 px = his head's skin 338 + upper teeth 11. The skin px: as lit a mean Lum of 45.1, their paint alone 148.0.
+- rough, head 78be11c8: 73 px, all his head's skin; as lit 63.5, paint alone 150.8.
+- rough, the tree's own head: 672 px = skin 668 + upper teeth 4; as lit 38.2, paint 143.4.
+So the px are skin whose paint is light (143 to 151) and which is drawn at 38 to 64: the under face of his upper lip, seen from the front between the lip's edge and the tooth tops.
+
+MEASURED, one light at a time (command: xvfb-run -a node /tmp/hd/ring_still_lamps.mjs --root <tree c95321faf, showcase.json of headShare 0.8> --tier film|rough --head <glb> --place -0.1291,1.25,0.759 --aim 0.827,1.26,0 --look 0,1.25,0.898 --px 1600,900 --fov 26.3 --face laughPeakA62f --shapes <laugh>; it sets every light of the world root unseen but one and draws; then python3 /tmp/s75/lampband2.py <still>). My count on these stills: film 346 px (the page 349), rough 74 px (the page 73). Mean Lum on the still, so after the page's tone curve; the columns do not add up.
+
+                               FILM b48f5f03                             ROUGH 78be11c8
+                               dark band  lip above  tooth   whole row   dark band  lip above  tooth   whole row
+all lights, as the page         44.3      106.3     150.6     174.5       63.4       83.6     155.4     156.8
+no light seen                   29.9       53.6       1.8       0.4       36.2       49.6       2.1       0.7
+man-top-donnie alone            32.0       59.3     117.4     135.9       38.6       49.6     137.6     137.5
+man-fill-donnie alone           30.3       53.9       2.4       8.0       37.1       50.2       2.5       1.9
+lamp-bounce (hemisphere) alone  39.7       97.1      74.6     105.8       56.7       78.3      52.7      56.6
+fill (hemisphere) alone         32.7       63.2      15.7      25.2       40.9       56.0       9.6       9.1
+lamp, neon, Sal's and Vince's top and fill, each alone: the same as no light seen to 0.1 on every column.
+("dark band" = the counted px; "lip above" = the 3 px above each dark run; "tooth" = the 3 px from the first lit tooth px down; "whole row" = the upper row's outline, the px the row's light of 140 to 155 is read on.)
+
+What the table says, MEASURED:
+1. Over what draws with no light seen, his top lamp (6.2 at 0.76, 2.51, 0) adds 2.1 (film) and 2.4 (rough) Lum to the dark band, and 115.6 and 135.5 to the tooth right under it.
+2. His fill spot (1.88 at -0.25, 1.27, 0) adds 0.4 and 0.9 to the band, 0.3 and 0.6 to the lip above, 0.6 and 0.4 to the tooth; 7.6 and 1.2 to the whole row.
+3. The lamp-bounce hemisphere (1.176) is what reaches the band most: +9.8 film, +20.5 rough; the fill hemisphere (1.5) +2.8 and +4.7.
+4. With every light unseen the skin still draws: band 29.9 / 36.2, lip above 53.6 / 49.6, while the teeth draw 1.8 / 2.1. The scene has no surround map and the head's material no glow (read from the page: environment null, emissive #000000); the head's material carries an onBeforeCompile, the film teeth none. STATED from my reading of src/world/lights.ts (the skin grade's shadowBounce and wrap terms): that is where the unlit skin's light comes from. Which term gives how much: UNKNOWN.
+5. In all 11 stills of each tier every one of the counted px stays under Lum 70 (346 of 346, 74 of 74).
+
+UNKNOWN: the top lamp's shadow's share. I drew the top lamp alone with castShadow set false on the light: 0 px of 1,440,000 differ from the still with it true, on both tiers, so my switch did not take and says nothing. The head's draws: film head castShadow true, teeth false; rough head false, teeth false; all receiveShadow true (read from the page).
+
+What a fill there would meet, in numbers: the film row's light already reads 174.5 to 178.5 against the bar of 140 to 155 (rough 156.8), and by the table the row takes the top lamp at 135.9 alone and the lamp-bounce at 105.8 alone (rough 137.5 and 56.6). A light that raises the band by reaching the teeth too raises that row further; the band needs +26 (film) and +7 (rough) on its mean to stand at 70. STATED from my own look at g77: with his top lamp alone the teeth are lit across the whole row while the skin at the picture's right stands dark behind a hard edge; with no light seen the skin of the picture's left half draws and the mouth's inside is black.
+
+The stills are on my machine at /tmp/s77 (g1_film.*, g1_rough.*, v2_*); the tools go on agent/mouth-inside under kit/notes/second-mouth-scratch/ at my next push (ring_still_lamps.mjs, ring_still_lamps2.mjs, lampband2.py). If you offer a fill in numbers, send me the light's name, place, strength and cone, or a branch, and I read the band and the row on both tiers with it and send you the table.

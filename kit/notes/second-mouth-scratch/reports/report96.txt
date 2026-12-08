@@ -1,0 +1,44 @@
+Report 96, the second mouth to the lead, 7:00:08 AM MT, Dec 8. To B3648 and B3674. Picture g77 attached (crops at full size, one light at a time; the heads are b48f5f03 film and 78be11c8 rough, built from his Tripo head).
+
+(a) THE GATE AND THE PUSH. MEASURED.
+- The whole gate on c95321faf (808c02664 plus the scratch commit), command: bash /tmp/s75/gateD.sh (it runs /tmp/don/gate_fullC.sh in /tmp/wtJ), 6:43:23 to 6:51:36 AM: tsc exit 0; 337 unit rows: 311 pass, 14 expected fail, 12 red; the 12 red full names are the 12 of the gates on 3b8ee27f and 0e9ecd9ed (compared name by name from the three JSON reports: 0 new, 0 gone); the bytes row 4 of 4 (donnie rough, donnie film, sal rough, sal film); the room row passes; the worktree back at 4afd7ee6e with 0 stray files.
+- Before the push: "git status --short references/approved" printed nothing; the manifest check printed 15 OK. Memory 5,348 MB free, disk 3,114 MB free at the push.
+- Pushed at 6:52:13 AM, no force: 0e9ecd9ed..c95321faf agent/mouth-inside. "git ls-remote origin agent/mouth-inside" reads c95321faf83dfef56c5ce473e5ec2281f7d962b4. On it: 808c02664 (the page's by-parts print of the dark over the tooth tops, no bar) and c95321faf (this stretch's scratch, B3599).
+
+(b) THE DARK BAND BY LAMPS. MEASURED (commands: xvfb-run -a node /tmp/hd/ring_still_lamps.mjs --root /tmp/wtJ --tier <tier> --head <glb> --place -0.1291,1.25,0.759 --aim 0.827,1.26,0 --look 0,1.25,0.898 --px 1600,900 --fov 26.3 --face laughPeakA62f --shapes <laugh>, tree c95321faf with headShare 0.8 laid; then python3 /tmp/s75/lampband2.py <still>). Each still has one light of the world root seen and every other unseen; the page told back which light was seen at each still, one name each. My count of the dark px on these stills: film 346 (the page 349), rough 74 (the page 73); the whole row's light 174.5 and 156.8 (the page 174.7 and 156.8). Mean Lum on the still, after the tone curve; columns do not add up.
+
+                               FILM b48f5f03                             ROUGH 78be11c8
+                               dark band  lip above  tooth   whole row   dark band  lip above  tooth   whole row
+all lights, as the page         44.3      106.3     150.6     174.5       63.4       83.6     155.4     156.8
+no light seen                   29.9       53.6       1.8       0.4       36.2       49.6       2.1       0.7
+man-top-donnie alone            32.0       59.3     117.4     135.9       38.6       49.6     137.6     137.5
+man-fill-donnie alone           30.3       53.9       2.4       8.0       37.1       50.2       2.5       1.9
+lamp-bounce (hemisphere) alone  39.7       97.1      74.6     105.8       56.7       78.3      52.7      56.6
+fill (hemisphere) alone         32.7       63.2      15.7      25.2       40.9       56.0       9.6       9.1
+lamp, neon, Sal's and Vince's top and fill, each alone: as no light seen to 0.1 on every column.
+
+What it says, MEASURED:
+1. His top lamp adds 2.1 (film) and 2.4 (rough) Lum to the counted skin px over what draws unlit, and 115.6 and 135.5 to the tooth right under them. His fill spot adds 0.4 and 0.9 to the band and 0.6 and 0.4 to the tooth. Of the lights only the lamp-bounce hemisphere reaches the band by more than 5: +9.8 film, +20.5 rough.
+2. With no light seen the skin still draws at 29.9 to 53.6 while the teeth draw at 1.8 to 2.1. Read from the page (ring_still_lamps2.mjs): the scene has no surround map, the head's material no glow, no light stands outside the world root; the head's material carries an onBeforeCompile. STATED from my reading of src/world/lights.ts: the skin grade's own terms draw it. Which term gives how much: UNKNOWN.
+3. In all 11 one-light stills of each tier every counted px stays under Lum 70 (346 of 346; 74 of 74): no light of the room as it stands lifts one of them over the count's line alone.
+4. The by-parts numbers of Report 95 stand: film 349 = skin 338 + teeth 11; rough 73 all skin.
+UNKNOWN: the share of the top lamp's shadow. With castShadow set false on that light 0 px of 1,440,000 differ from the still with it true, both tiers; my switch did not take, so it says nothing either way. Read from the page: film head casts shadow, film teeth do not; rough head and teeth do not; all take shadow.
+Sent to the light's owner at 6:59 AM with g77, as B3674 asks (/tmp/r69/tolight1.txt: the by-parts print, this table, the two UNKNOWNs, and what a fill would meet on the row's light). I asked nothing of his tree.
+
+(c) THE FILM ROW'S LIGHT BY PARTS, first step. MEASURED from the same stills and from the two head files (python3 /tmp/s75/glbteeth.py /tmp/hd/g1.rough.glb /tmp/hd/g1.film.glb):
+- The top lamp alone lights the row alike on both tiers: 135.9 film, 137.5 rough. The film's excess over the rough stands in the two hemispheres: lamp-bounce alone 105.8 film against 56.6 rough; fill alone 25.2 against 9.1; his fill spot 8.0 against 1.9.
+- The upper teeth's draw, film against rough: point colours (COLOR_0) of the points that look forward a mean of 0.66 against 0.235; roughness 0.72 against 1.0; stored normals of those points up +0.348 against +0.391 (alike); same material name, both with a colour map and a normal map. On the page the rough teeth's material carries an onBeforeCompile and the film teeth's carries none.
+- So two differences stand between the tiers on the row: the point colours and a shader patch the rough teeth get and the film teeth do not. Which of the two makes the 174.5 against 156.8: UNKNOWN; not yet separated.
+STATED from my own look at g77: with his top lamp alone the teeth are lit across the whole row on both tiers while the skin at the picture's right stands dark behind a hard edge; with no light seen the skin of the picture's left half draws and the mouth's inside is black.
+
+NOT MET, worst first:
+1. Film under 9 red page rows: not reached. b48, rd, r6, f8, z10, y10 each read 9 of 13 red; every lift or shift is red by the room row's gum half (B3674: none is carried). No film fit is offered.
+2. The dark over the tooth tops against 0: film 308 to 352 px across the trials (b48 349), rough 73 (the tree's rough 672). It is his head's skin under the lip; no light of the room reaches it by more than +20.5 Lum. Not mine to mend; the numbers are with the light's owner.
+3. The film row's light 174.5 to 178.5 against 140 to 155; the rough 156.8 against 155.
+4. g1 rough at 0.8: right outer 0.452 against 0.64, taper right 0.564 against 0.697, corners 0.156 and 0.153, 1 step.
+5. The two B3547 (1) rows, red by name; L1's unit rows (5 red at 0.8, 9 at 0.6); the gate's 12 red names.
+UNKNOWN: the shadow's share (above); which skin term draws the unlit skin; which of the two tier differences makes the film row lighter; f8's dark by parts; second readers on s73, s74, m207.
+
+Memory 7,187 MB free, disk 3,105 MB free (read 6:59 AM). No background command is open.
+
+NEXT, waiting on nothing: (1) the scratch of this stretch (ring_still_lamps.mjs, ring_still_lamps2.mjs, lampband.py, lampband2.py, glbteeth.py, q64, q65, gateD, the mail to the light's owner, reports 95 and 96) in a commit of its own, pushed after a gate. (2) (c) one step further, reading only: the film head drawn once with the rough teeth's point colours laid on its upper teeth, and once more with the patch named, one thing each, so that the row's 174.5 is split between the two; the patch's name read from src/world/lights.ts first. (3) The shadow's share by another switch (the lamp's shadow map left out by the page's own knob if it has one), numbers only. Next mail by 7:30 AM.

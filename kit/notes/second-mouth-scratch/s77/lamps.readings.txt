@@ -1,0 +1,50 @@
+/tmp/s77/v2_g1_film.png: row 2540 px in 132 columns; dark over the tops 346 px in 119 columns; by parts: {'skin': 335, 'upper teeth': 11}
+                                   dark band lip above     tooth whole row   (mean Lum; px 346, 357, 354, 2540)
+as the page lights it                   44.3     106.3     150.6     174.5
+all-again                               44.3     106.3     150.6     174.5   dark px left under Lum 70: 346
+all-top-noshadow                        44.3     106.3     150.6     174.5   dark px left under Lum 70: 346
+none-noglow                             29.9      53.6       1.8       0.4   dark px left under Lum 70: 346
+none                                    29.9      53.6       1.8       0.4   dark px left under Lum 70: 346
+top-donnie-noshadow                     32.0      59.3     117.4     135.9   dark px left under Lum 70: 346
+world_light_fill                        32.7      63.2      15.7      25.2   dark px left under Lum 70: 346
+world_light_lamp-bounce                 39.7      97.1      74.6     105.8   dark px left under Lum 70: 346
+world_light_lamp                        29.9      53.6       1.8       0.4   dark px left under Lum 70: 346
+world_light_man-fill-donnie             30.3      53.9       2.4       8.0   dark px left under Lum 70: 346
+world_light_man-fill-sal                29.9      53.6       1.8       0.4   dark px left under Lum 70: 346
+world_light_man-fill-vince              29.9      53.6       1.8       0.4   dark px left under Lum 70: 346
+world_light_man-top-donnie              32.0      59.3     117.4     135.9   dark px left under Lum 70: 346
+world_light_man-top-sal                 29.9      53.6       1.8       0.4   dark px left under Lum 70: 346
+world_light_man-top-vince               29.9      53.6       1.8       0.4   dark px left under Lum 70: 346
+world_light_neon                        29.9      53.6       1.8       0.4   dark px left under Lum 70: 346
+/tmp/s77/v2_g1_rough.png: row 1816 px in 113 columns; dark over the tops 74 px in 51 columns; by parts: {'skin': 74}
+                                   dark band lip above     tooth whole row   (mean Lum; px 74, 153, 150, 1816)
+as the page lights it                   63.4      83.6     155.4     156.8
+all-again                               63.4      83.6     155.4     156.8   dark px left under Lum 70: 74
+all-top-noshadow                        63.4      83.6     155.4     156.8   dark px left under Lum 70: 74
+none-noglow                             36.2      49.6       2.1       0.7   dark px left under Lum 70: 74
+none                                    36.2      49.6       2.1       0.7   dark px left under Lum 70: 74
+top-donnie-noshadow                     38.6      49.6     137.6     137.5   dark px left under Lum 70: 74
+world_light_fill                        40.9      56.0       9.6       9.1   dark px left under Lum 70: 74
+world_light_lamp-bounce                 56.7      78.3      52.7      56.6   dark px left under Lum 70: 74
+world_light_lamp                        36.2      49.6       2.1       0.7   dark px left under Lum 70: 74
+world_light_man-fill-donnie             37.1      50.2       2.5       1.9   dark px left under Lum 70: 74
+world_light_man-fill-sal                36.2      49.6       2.1       0.7   dark px left under Lum 70: 74
+world_light_man-fill-vince              36.2      49.6       2.1       0.7   dark px left under Lum 70: 74
+world_light_man-top-donnie              38.6      49.6     137.6     137.5   dark px left under Lum 70: 74
+world_light_man-top-sal                 36.2      49.6       2.1       0.7   dark px left under Lum 70: 74
+world_light_man-top-vince               36.2      49.6       2.1       0.7   dark px left under Lum 70: 74
+world_light_neon                        36.2      49.6       2.1       0.7   dark px left under Lum 70: 74
+/tmp/hd/g1.rough.glb
+  teeth_upper/teeth_upper: 804 points, 1452 triangles; material donnie_clay_teeth: colour [1, 1, 1, 1], map yes, rough 1.0, metal 0, glow None, normal map yes, two-sided False, more []; point colours yes
+    stored normals: mean up +0.103, mean forward +0.094 (by area); of the points that look forward (470, 54 in 100 of the area): up +0.391, forward +0.611; stored against the triangles' own, mean dot +0.832; triangles' own, by area: up -0.092, forward -0.000
+    point colours: mean [0.212, 0.217, 0.215], of those that look forward [0.235, 0.239, 0.237]
+  teeth_lower/teeth_lower: 154 points, 230 triangles; material donnie_clay_teeth: colour [1, 1, 1, 1], map yes, rough 1.0, metal 0, glow None, normal map yes, two-sided False, more []; point colours yes
+    stored normals: mean up +0.164, mean forward -0.047 (by area); of the points that look forward (69, 44 in 100 of the area): up +0.321, forward +0.717; stored against the triangles' own, mean dot +0.978; triangles' own, by area: up +0.128, forward +0.000
+    point colours: mean [0.834, 0.839, 0.813], of those that look forward [0.883, 0.883, 0.857]
+/tmp/hd/g1.film.glb
+  teeth_upper/teeth_upper: 804 points, 1452 triangles; material donnie_clay_teeth: colour [1, 1, 1, 1], map yes, rough 0.72, metal 0, glow None, normal map yes, two-sided False, more []; point colours yes
+    stored normals: mean up -0.067, mean forward +0.057 (by area); of the points that look forward (411, 48 in 100 of the area): up +0.348, forward +0.610; stored against the triangles' own, mean dot +0.848; triangles' own, by area: up -0.083, forward +0.000
+    point colours: mean [0.59, 0.602, 0.595], of those that look forward [0.66, 0.672, 0.667]
+  teeth_lower/teeth_lower: 804 points, 1452 triangles; material donnie_clay_teeth: colour [1, 1, 1, 1], map yes, rough 0.72, metal 0, glow None, normal map yes, two-sided False, more []; point colours yes
+    stored normals: mean up +0.106, mean forward -0.038 (by area); of the points that look forward (311, 41 in 100 of the area): up +0.272, forward +0.723; stored against the triangles' own, mean dot +0.960; triangles' own, by area: up +0.107, forward +0.000
+    point colours: mean [0.916, 0.918, 0.899], of those that look forward [0.938, 0.937, 0.916]
