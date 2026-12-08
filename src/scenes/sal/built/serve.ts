@@ -1729,7 +1729,9 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
         if (gw < 1 - 1e-4) {
           for (let j = 0; j < 3; j++) {
             const b = chain.bones[j];
-            if (b) b.quaternion.slerpQuaternions(chain.savedQ[j]!, b.quaternion, gw);
+            // The receiver must not be an argument: slerpQuaternions copies its first into the receiver before
+            // it reads the second, so handed itself it gives back the start at every share under 1.
+            if (b) b.quaternion.slerpQuaternions(chain.savedQ[j]!, b.quaternion.clone(), gw);
           }
         }
       }
