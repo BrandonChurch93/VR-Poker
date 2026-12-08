@@ -2586,3 +2586,53 @@ smile / speech stills carried the caption bar and were removed). The page's face
 than the take's, so each has its own crop in ru2sheet.py. MEASURED on those stills, as it stands against RU3, px differing by over 8 in the mouth crop
 (162,000 px): rest 0 / 0 (film / rough), smile 0 / 0, widest speech 202 / 0. SEEN at the smile: the upper row alone under the upper lip, no lower teeth in
 either build on either tier (cellshare.py cannot split the rows there: it painted part of the upper row as lower; its smile numbers are not used).
+
+## B3978 / B3988: the id print of m260's prints, Vince's table, and the trial RU4 (the raise by column) (12:50 PM MT, Dec 8; nothing landed, recipe unchanged)
+
+FAULT (B3988, B3711): the keys of m271 and m272 went to the clerk in the 12:29 PM mail. A key goes to the lead alone; from the next sheet on the
+clerk's mail holds no key and no key file.
+
+ID PRINT (B3978 (3); `idchain.sh`, `idboxes.py`, `idtris.py`; f7bf99f0d's pair with maskloop.py's id colours, p9's pose, the close cell). MEASURED, px
+in three boxes: by the cigar's band (830,535 to 890,595) film skin from before 1,676, skin from behind 525, lip loop 21; rough 1,762 / 304; no px of the
+piece: the spike (m260's print 2) is the head's all-skin mesh seen from behind at Sal's left corner. Left corner (465,510 to 535,570): skin from before
+3,024 film / 2,486 rough, hollow 932 / 1,339, from behind 42 / 30, upper row 11 / 233: the fold (print 4) is the skin's. Upper row's box (560,530 to
+630,580): upper row 1,241 / 1,569 px straight against the hollow: the notch (print 5) is the piece's upper row's own outline. `idtris.py` names the
+all-skin triangles within 7 mm of the open mouth's ends that face away at the seat's angle: film left end 63 of 123 (177 mm2), right end 58 of 111;
+rough left end 19 of 42, right end 48 of 87. Candidates, not traced px by px. Why the lit cell shows lip colour where the id cell shows skin from
+behind is UNKNOWN (the head's material is not double sided in either file).
+
+VINCE (B3978 (4); no draw, no fit): `b3916/vince_pair_i_table.txt`, lowstrip.py `--half 55 --step 0.25` on pair i (agent/head-vince 87a7f5ee8, blobs
+c7e0adac film and 9e10ad99 rough) at `b3916/laugh_vince_f4a01da7.wts`. As it stands 0.000 / 0.000 film and 0.114 / 0.195 rough (level / seat +1.02
+degrees) against the copy of F2's 0.48 to 0.59. An even raise at the pose is inside on both cameras at 2.75 mm on film (0.549 / 0.550; 2.5 reads 0.464
+at the level, 3.0 reads 0.600 at the seat) and from 1.25 to 2.0 mm on rough (0.490 / 0.500 to 0.570 / 0.578). The strip's height there: 0.19 / 0.21 of
+the upper row's seen height on film, 0.12 to 0.22 on rough (F2's own height on the copy: not measured). Rows at rest 0.43 mm film, 1.54 mm rough.
+
+SAL, WHY AN EVEN RAISE CANNOT MEET WIDTH AND HEIGHT AT ONCE (B3978 (2); `rowforms.py <lines of lowstrip.py>`; no draw). At p9 the lower lip's crest
+falls 5.6 mm from Sal's right to his left (mouthLowerDownLeft 0.40, Right 0.00) and the lower row's tops lie level. Film even 3.0 / 3.25 / 3.5 mm:
+width 0.525 / 0.561 / 0.597 with the strip 0.87 / 0.90 / 0.92 of the upper row's seen height (copy 0.21); rough even 4.0: 0.563 with 0.79.
+
+RU4 (`b3916/sal.RU4.json`; one change over f7bf99f0d's fit; a trial, not landed). A key of the fit, off unless named, `lowerTopsByColumnIn`
+(`b3916/ru4_fit_mouth_first.patch`, 7 lines, against f7bf99f0d's fit_mouth_first.py; not on the fit's branch): in a named shape at a named weight the
+lower row and its gum are raised by column across the row. `heldrow.py <lines level> <lines seat> --out key.json` writes the columns: the tops (a tooth's
+width's highest) held a set height over the crest's 4 mm mean from Sal's left end to a stop, falling back under the crest over 10 mm beyond; the height
+and the stop searched for the width nearest 0.565 and the height nearest 0.21 at both views. Film: 1.20 mm to x -7, raise by column -1.75 to +4.10 mm;
+rough: 1.30 mm to x -5, -1.02 to +4.75 mm; both in mouthLowerDownLeft at 0.40. Out: film sha 5863c642b608 (5,386,084 B), rough 524da8e800d6 (3,352,784 B).
+
+| MEASURED | lowstrip width level / seat | lowstrip height level / seat | px close width, height | px seat width, height |
+|---|---|---|---|---|
+| film as it stands | 0.353 / 0.360 | 0.34 / 0.39 | 0.374, 0.53 | 0.381, 0.50 |
+| film RU3 | 0.560 / 0.571 | 0.92 / 0.97 | 0.637, 1.11 | 0.590, 1.10 |
+| film RU4 | 0.547 / 0.583 | 0.19 / 0.22 | 0.641, 0.26 | 0.634, 0.30 |
+| rough as it stands | 0.296 / 0.319 | 0.20 / 0.25 | 0.315, 0.27 | 0.301, 0.30 |
+| rough RU3 | 0.486 / 0.536 | about 0.8 | 0.584, 0.91 | 0.529, 1.05 |
+| rough RU4 | 0.578 / 0.585 | 0.18 / 0.21 | 0.625, 0.23 | 0.610, 0.20 |
+
+(px: cellshare.py rule 4 on the drawn take, F1.03 f124, night.first, seed 1987, boxes 390,475,870,725 and 490,508,700,643.) By lowstrip RU4 is inside
+0.52 to 0.61 and within 20 percent of 0.21 on both tiers and both cameras. By px NOT MET: film's width (0.641 / 0.634), film's height (0.26 / 0.30; one
+px of the strip is 0.05 to 0.10 of the share), rough's close width (0.625). The px reader reads 0.05 to 0.09 wider than lowstrip on the same file (on
+RU3 as well); cause UNKNOWN. THE COST: the row is bent; its tops' line departs from a straight one by up to 4.50 mm (film) and 6.60 mm (rough), steepest
+0.43 / 0.58 mm a mm. Also MEASURED: 0 points through the flesh on the fit's 16 faces (p9's pose is not one of them); piece 4,231 / 875 triangles; rows'
+nearest approach rest 8.72 / 9.92, speechWidest 27.92 / 29.64, smile 18.57 / 18.16, laugh p9 12.53 / 11.91 mm. With the row straight, what else would
+have to move is the lip's pose (the faces'): the crest slopes about 0.19 mm a mm under the seen part at p9. A stiff turn of the whole row reads inside
+on paper at -6.8 degrees (film) and -11.3 (rough), the two cameras wanting different turns; not tried. `trio.py` makes the lead's picture (drawn cells
+alone).

@@ -1,0 +1,117 @@
+Vince pair i (agent/head-vince 87a7f5ee8; film blob c7e0adac 9,990,576 B, rough blob 9e10ad99 3,540,812 B), no draw, lowstrip.py --half 55 --step 0.25 --to 5, pose /tmp/mi/laugh_vince_f4a01da7.wts (jawOpen 0.36), copy of F2 0.48 to 0.59
+== film, view 0 deg over the level
+  check against the faces' reader (its lip gap at this pose, the middle |x| < 8 mm): rim over crest here, the middle columns' mean 25.31 mm, least 25.07
+  the skin's triangles taken: 2268; the mouth open (rim over crest) across 76.5 mm, x -39.2 to +36.8
+  the upper row seen across 76.5 mm (x -39.2 to +36.8); over the film front cell's 270 px that is 0.283 mm a px
+  lower tops against the crest, the columns where the mouth is open and the lower row stands (76.5 mm): least -9.30, median -2.51, greatest -0.59 mm (plus = over the crest)
+  room between the lower tops and the upper tips at the pose: least 15.05, median 17.92 mm
+  | mm | raise of the lower row: strip mm, share of the upper row, median height mm, rows' approach at rest mm | drop of the lip's rim: strip mm, share, median height mm |
+  | 0.0 |   0.0, 0.000, 0.00,  0.43 |   0.0, 0.000, 0.00 |
+  | 0.2 |   0.0, 0.000, 0.00,  0.31 |   0.0, 0.000, 0.00 |
+  | 0.5 |   0.0, 0.000, 0.00,  0.38 |   0.0, 0.000, 0.00 |
+  | 0.8 |   0.0, 0.000, 0.00,  0.55 |   0.0, 0.000, 0.00 |
+  | 1.0 |   5.5, 0.072, 0.24,  0.33 |   5.5, 0.072, 0.24 |
+  | 1.2 |  23.5, 0.307, 0.37,  0.22 |  23.5, 0.307, 0.37 |
+  | 1.5 |  27.0, 0.353, 0.60,  0.33 |  27.0, 0.353, 0.60 |
+  | 1.8 |  29.0, 0.379, 0.84,  0.26 |  29.0, 0.379, 0.84 |
+  | 2.0 |  30.5, 0.399, 1.08,  0.27 |  30.5, 0.399, 1.08 |
+  | 2.2 |  32.5, 0.425, 1.32,  0.43 |  32.5, 0.425, 1.32 |
+  | 2.5 |  35.5, 0.464, 1.54,  0.48 |  35.5, 0.464, 1.54 |
+  | 2.8 |  42.0, 0.549, 1.75,  0.38 |  42.0, 0.549, 1.75 |
+  | 3.0 |  44.0, 0.575, 1.98,  0.42 |  44.0, 0.575, 1.98 |
+  | 3.2 |  46.0, 0.601, 2.22,  0.43 |  46.0, 0.601, 2.22 |
+  | 3.5 |  51.0, 0.667, 2.38,  0.51 |  51.0, 0.667, 2.38 |
+  | 3.8 |  59.5, 0.778, 2.04,  0.59 |  59.5, 0.778, 2.04 |
+  | 4.0 |  60.5, 0.791, 2.27,  0.67 |  60.5, 0.791, 2.27 |
+  | 4.2 |  61.0, 0.797, 2.45,  0.64 |  61.0, 0.797, 2.45 |
+  | 4.5 |  61.5, 0.804, 2.63,  0.50 |  61.5, 0.804, 2.63 |
+  | 4.8 |  61.5, 0.804, 2.88,  0.46 |  61.5, 0.804, 2.88 |
+  | 5.0 |  62.0, 0.810, 3.12,  0.49 |  62.0, 0.810, 3.12 |
+  least raise of the lower row for a share of 0.25 at 1.20 mm; 0.5 at 2.75 mm; 0.75 at 3.70 mm; the greatest share up to 12 mm: 1.000
+== film, view 1.02 deg over the level
+  check against the faces' reader (its lip gap at this pose, the middle |x| < 8 mm): rim over crest here, the middle columns' mean 25.04 mm, least 24.81
+  the skin's triangles taken: 2268; the mouth open (rim over crest) across 80.0 mm, x -41.2 to +38.2
+  the upper row seen across 80.0 mm (x -41.2 to +38.2); over the film front cell's 270 px that is 0.296 mm a px
+  lower tops against the crest, the columns where the mouth is open and the lower row stands (80.0 mm): least -9.45, median -2.27, greatest -0.44 mm (plus = over the crest)
+  room between the lower tops and the upper tips at the pose: least 14.46, median 17.66 mm
+  | mm | raise of the lower row: strip mm, share of the upper row, median height mm, rows' approach at rest mm | drop of the lip's rim: strip mm, share, median height mm |
+  | 0.0 |   0.0, 0.000, 0.00,  0.43 |   0.0, 0.000, 0.00 |
+  | 0.2 |   0.0, 0.000, 0.00,  0.31 |   0.0, 0.000, 0.00 |
+  | 0.5 |   0.0, 0.000, 0.00,  0.38 |   0.0, 0.000, 0.00 |
+  | 0.8 |   2.0, 0.025, 0.27,  0.55 |   2.0, 0.025, 0.27 |
+  | 1.0 |  17.0, 0.212, 0.29,  0.33 |  17.0, 0.212, 0.29 |
+  | 1.2 |  26.5, 0.331, 0.49,  0.22 |  26.5, 0.331, 0.49 |
+  | 1.5 |  28.0, 0.350, 0.73,  0.33 |  28.0, 0.350, 0.73 |
+  | 1.8 |  30.0, 0.375, 0.97,  0.26 |  30.5, 0.381, 0.96 |
+  | 2.0 |  31.5, 0.394, 1.21,  0.27 |  31.5, 0.394, 1.21 |
+  | 2.2 |  35.0, 0.438, 1.44,  0.43 |  35.0, 0.438, 1.44 |
+  | 2.5 |  41.0, 0.512, 1.64,  0.48 |  41.0, 0.512, 1.64 |
+  | 2.8 |  44.0, 0.550, 1.87,  0.38 |  44.0, 0.550, 1.87 |
+  | 3.0 |  48.0, 0.600, 2.08,  0.42 |  48.0, 0.600, 2.08 |
+  | 3.2 |  53.0, 0.662, 2.20,  0.43 |  53.0, 0.662, 2.20 |
+  | 3.5 |  60.0, 0.750, 1.97,  0.51 |  60.0, 0.750, 1.97 |
+  | 3.8 |  60.5, 0.756, 2.20,  0.59 |  60.5, 0.756, 2.20 |
+  | 4.0 |  61.5, 0.769, 2.33,  0.67 |  61.5, 0.769, 2.33 |
+  | 4.2 |  61.5, 0.769, 2.58,  0.64 |  61.5, 0.769, 2.58 |
+  | 4.5 |  62.0, 0.775, 2.80,  0.50 |  62.0, 0.775, 2.80 |
+  | 4.8 |  62.5, 0.781, 3.03,  0.46 |  62.5, 0.781, 3.03 |
+  | 5.0 |  63.0, 0.787, 3.22,  0.49 |  63.0, 0.787, 3.23 |
+  least raise of the lower row for a share of 0.25 at 1.05 mm; 0.5 at 2.50 mm; 0.75 at 3.50 mm; the greatest share up to 12 mm: 1.000
+== rough, view 0 deg over the level
+  check against the faces' reader (its lip gap at this pose, the middle |x| < 8 mm): rim over crest here, the middle columns' mean 26.95 mm, least 26.28
+  the skin's triangles taken: 497; the mouth open (rim over crest) across 74.5 mm, x -37.2 to +36.8
+  the upper row seen across 74.5 mm (x -37.2 to +36.8); over the film front cell's 270 px that is 0.276 mm a px
+  lower tops against the crest, the columns where the mouth is open and the lower row stands (74.0 mm): least -9.85, median -1.14, greatest +0.50 mm (plus = over the crest)
+  room between the lower tops and the upper tips at the pose: least 17.25, median 18.36 mm
+  | mm | raise of the lower row: strip mm, share of the upper row, median height mm, rows' approach at rest mm | drop of the lip's rim: strip mm, share, median height mm |
+  | 0.0 |   8.5, 0.114, 0.33,  1.54 |   8.5, 0.114, 0.33 |
+  | 0.2 |  16.0, 0.215, 0.47,  1.29 |  16.0, 0.215, 0.47 |
+  | 0.5 |  21.5, 0.289, 0.64,  1.04 |  21.5, 0.289, 0.64 |
+  | 0.8 |  26.5, 0.356, 0.81,  0.80 |  26.5, 0.356, 0.81 |
+  | 1.0 |  29.5, 0.396, 0.99,  0.57 |  29.5, 0.396, 0.99 |
+  | 1.2 |  36.5, 0.490, 1.10,  0.35 |  36.5, 0.490, 1.10 |
+  | 1.5 |  38.5, 0.517, 1.31,  0.23 |  38.5, 0.517, 1.31 |
+  | 1.8 |  40.0, 0.537, 1.52,  0.32 |  40.0, 0.537, 1.52 |
+  | 2.0 |  42.5, 0.570, 1.72,  0.26 |  42.5, 0.570, 1.72 |
+  | 2.2 |  44.0, 0.591, 1.93,  0.35 |  44.0, 0.591, 1.93 |
+  | 2.5 |  46.0, 0.617, 2.15,  0.54 |  46.0, 0.617, 2.15 |
+  | 2.8 |  47.0, 0.631, 2.37,  0.77 |  47.0, 0.631, 2.37 |
+  | 3.0 |  48.5, 0.651, 2.59,  1.01 |  48.5, 0.651, 2.59 |
+  | 3.2 |  50.0, 0.671, 2.79,  1.25 |  50.0, 0.671, 2.79 |
+  | 3.5 |  50.5, 0.678, 3.04,  1.45 |  50.5, 0.678, 3.04 |
+  | 3.8 |  51.5, 0.691, 3.28,  1.57 |  51.5, 0.691, 3.28 |
+  | 4.0 |  53.5, 0.718, 3.43,  1.60 |  53.5, 0.718, 3.43 |
+  | 4.2 |  55.5, 0.745, 3.57,  1.45 |  55.5, 0.745, 3.57 |
+  | 4.5 |  57.0, 0.765, 3.74,  1.31 |  57.0, 0.765, 3.74 |
+  | 4.8 |  59.0, 0.792, 3.95,  1.19 |  59.0, 0.792, 3.95 |
+  | 5.0 |  59.5, 0.799, 4.18,  1.12 |  59.5, 0.799, 4.18 |
+  least raise of the lower row for a share of 0.25 at 0.40 mm; 0.5 at 1.40 mm; 0.75 at 4.30 mm; the greatest share up to 12 mm: 0.993
+== rough, view 1.02 deg over the level
+  check against the faces' reader (its lip gap at this pose, the middle |x| < 8 mm): rim over crest here, the middle columns' mean 26.84 mm, least 26.20
+  the skin's triangles taken: 497; the mouth open (rim over crest) across 77.0 mm, x -38.2 to +38.8
+  the upper row seen across 77.0 mm (x -38.2 to +38.8); over the film front cell's 270 px that is 0.285 mm a px
+  lower tops against the crest, the columns where the mouth is open and the lower row stands (76.5 mm): least -9.48, median -1.03, greatest +0.70 mm (plus = over the crest)
+  room between the lower tops and the upper tips at the pose: least 16.99, median 17.97 mm
+  | mm | raise of the lower row: strip mm, share of the upper row, median height mm, rows' approach at rest mm | drop of the lip's rim: strip mm, share, median height mm |
+  | 0.0 |  15.0, 0.195, 0.46,  1.54 |  15.0, 0.195, 0.46 |
+  | 0.2 |  20.5, 0.266, 0.61,  1.29 |  20.5, 0.266, 0.61 |
+  | 0.5 |  25.5, 0.331, 0.80,  1.04 |  25.5, 0.331, 0.80 |
+  | 0.8 |  29.0, 0.377, 0.96,  0.80 |  29.0, 0.377, 0.96 |
+  | 1.0 |  36.5, 0.474, 1.05,  0.57 |  36.5, 0.474, 1.05 |
+  | 1.2 |  38.5, 0.500, 1.25,  0.35 |  38.5, 0.500, 1.25 |
+  | 1.5 |  40.5, 0.526, 1.46,  0.23 |  40.5, 0.526, 1.46 |
+  | 1.8 |  42.5, 0.552, 1.65,  0.32 |  42.5, 0.552, 1.65 |
+  | 2.0 |  44.5, 0.578, 1.89,  0.26 |  44.5, 0.578, 1.89 |
+  | 2.2 |  46.0, 0.597, 2.08,  0.35 |  46.0, 0.597, 2.08 |
+  | 2.5 |  47.5, 0.617, 2.28,  0.54 |  47.5, 0.617, 2.28 |
+  | 2.8 |  48.5, 0.630, 2.51,  0.77 |  48.5, 0.630, 2.51 |
+  | 3.0 |  50.0, 0.649, 2.76,  1.01 |  50.0, 0.649, 2.76 |
+  | 3.2 |  51.0, 0.662, 2.97,  1.25 |  51.0, 0.662, 2.97 |
+  | 3.5 |  52.0, 0.675, 3.19,  1.45 |  52.0, 0.675, 3.19 |
+  | 3.8 |  54.5, 0.708, 3.37,  1.57 |  54.5, 0.708, 3.37 |
+  | 4.0 |  56.5, 0.734, 3.47,  1.60 |  56.5, 0.734, 3.47 |
+  | 4.2 |  58.0, 0.753, 3.70,  1.45 |  58.0, 0.753, 3.70 |
+  | 4.5 |  59.0, 0.766, 3.93,  1.31 |  59.0, 0.766, 3.93 |
+  | 4.8 |  60.0, 0.779, 4.16,  1.19 |  60.0, 0.779, 4.16 |
+  | 5.0 |  60.5, 0.786, 4.40,  1.12 |  60.5, 0.786, 4.40 |
+  least raise of the lower row for a share of 0.25 at 0.25 mm; 0.5 at 1.25 mm; 0.75 at 4.20 mm; the greatest share up to 12 mm: 0.994
