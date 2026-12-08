@@ -106,3 +106,30 @@ every draw of the three nights is the same number for number on film and on roug
 - `importers.txt`, `warp.fn.txt`: notes.
 
 Not put here: whole trial copies of man.ts (four files, about 490 kB), which are states of dropped roads.
+
+## The pull of the pot (B3926, B4029 (2), Dec 8, 2026): where its ms went, and the asking left out
+
+- `zz.pot.test.ts` (zz.cost4 with `ACT=<action>`: the marks on the ticks of that action in the window `AT`;
+  `PARTS=1` reads the hooks' timers; `ASKCHECK=1` switches posedcheck.ts's `askCheck` on and prints it;
+  bare, it gives ms a draw by action in the window and the dearest 1,000 ticks in a row).
+- `pot_hook.py` (sections of the draw and the rig's calls), `pot2_hook.py` (how each clear ends: no point
+  in, by the elbow, by the lift), `pot3_hook.py` (measures by kind, points placed), `pot4_hook.py` (askings
+  that repeat the asking before), `pot5_hook.py` after pot and pot2, `pot6_hook.py` after pot5 (inside a
+  measure: placing against boxes, the height tries), `pot7_hook.py` after pot alone (the rule "the thing
+  stands apart from the joined box of his arm": it fired on none of the 4.84 repeating askings a draw).
+  Each lays timers or counts into man.ts and sip.ts; revert both after the read.
+- `mend_height.py` (the height tried first: no saving by its own measure, withdrawn, Report 168) and
+  `mend_heights.py` (the heights as a list of plain numbers: about 0.24 ms a draw, held, Report 173).
+- `mend_watch.py` (`STAGE=row`, `STAGE=mend`): the edit that became d64aaedc and e766ee68. `potab.sh` and
+  `potab_rough.sh`: the before and after reads turn about (film 6.550, 6.063 to 4.436, 4.362 ms a draw on the
+  108 draws; rough 3.538, 3.531 to 2.615, 2.549).
+- `zz.askticks.test.ts`: the ticks with askings made and left out (`SEED`, `FROM`, `END`); it chose tick 8,568
+  of seed 2 for the px read. `px_still.mjs LABEL TICK [SEED] [WxH] [tiers]`: one still of night.first at a
+  tick through tools/lib/page.mjs, to /tmp/zz/px/ (pictures are not kept here); before and after the mend
+  0 px of 921,600 differ on rough and on film.
+
+## The reach rows of Vince and Donnie (B4017, B4029 (1))
+
+- `reach_count.py` (makes `tests/zz.vincereach` and `tests/zz.donniereach`, env `SEEDS`): the off-step ticks
+  the old row looked at and the ticks the share changes on; `reach_bisect.sh` the two reads on the join's
+  mover bcd866e9 and its parent. `reach_restate.py`: the edit that restates the six rows.
