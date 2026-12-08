@@ -7,7 +7,7 @@ import type * as THREE from "three";
 import type { FiveFingers, HandSide, Pose, Vec3 } from "../core/world";
 import { THUMB_SIDE, fingerAdductAngle, fingerChain, fingerJointAngles, shownCurls, thumbChain, thumbJointAngles } from "./skeleton";
 import { qSafe } from "./math";
-import { CUFF, SLEEVE as ARM, SLEEVE_SHUTTER, SLEEVE_THIN_GLSL, SLEEVE_WEAVE_GLSL, armAimDrawn, type ArmPose } from "./sleeve";
+import { CUFF, SLEEVE as ARM, SLEEVE_SHUTTER, SLEEVE_THIN_GLSL, SLEEVE_TILE, SLEEVE_TILE_GLSL, SLEEVE_WEAVE_GLSL, armAimDrawn, type ArmPose } from "./sleeve";
 import { cuffRide } from "./watch-seat";
 
 export const CLAY_FINGERS = ["index-finger", "middle-finger", "ring-finger", "pinky-finger"] as const;
@@ -33,6 +33,12 @@ export interface ClayHandRig {
    * rule. Set with the pose; 1 inside the arm's reach.
    */
   sleeveWeave?: { stretch: { value: number }; perM: Record<string, number> };
+  /**
+   * A trial (sleeve.ts, SLEEVE_TILE): the rough hand's sleeve above the elbow drawn from a tile of plain denim. The
+   * stretch of that piece as the hand's own material reads it (set with the pose; 1 inside the arm's reach), the
+   * sheet's place along the forearm as the mesh lays it (v = v0 + perM * metres up the arm) and the tile itself.
+   */
+  sleeveTile?: { stretch: { value: number }; v0: number; perM: number; tile: { value: THREE.Texture } };
   /**
    * The cuff's band with its button, which rides back up the forearm when the watch is turned to the eyes
    * (watch-seat.ts, cuffRide): made with the forearm, and kept out of `bones` like it. It hangs on the forearm's
@@ -196,7 +202,7 @@ export function isRoughHand(root: THREE.Object3D): boolean {
   return rough;
 }
 
-export function captureClayHandRest(root: THREE.Object3D, opts: { smallShadows?: boolean } = {}): ClayHandRig {
+export function captureClayHandRest(root: THREE.Object3D, opts: { smallShadows?: boolean; sleeveTile?: THREE.Texture } = {}): ClayHandRig {
   const rough = isRoughHand(root);
   foldShadowHand(root);
   const smallShadows = opts.smallShadows ?? !rough;
@@ -231,6 +237,8 @@ export function captureClayHandRest(root: THREE.Object3D, opts: { smallShadows?:
   thinSleeveEnd(root);
   const weave = weaveAgain(root);
   if (weave) rig.sleeveWeave = weave;
+  const tiled = opts.sleeveTile ? tileAgain(root, opts.sleeveTile) : null;
+  if (tiled) rig.sleeveTile = tiled;
   const watch = gatherWatch(root);
   if (watch) rig.watch = watch;
   return rig;
@@ -334,6 +342,66 @@ function weaveAgain(root: THREE.Object3D): ClayHandRig["sleeveWeave"] | null {
   });
   return Object.keys(perM).length ? { stretch, perM } : null;
 }
+
+/**
+ * A trial (the lead's B3977 (4), B4001 (5); sleeve.ts, SLEEVE_TILE): the one-mesh hand's own material is given the
+ * tile of plain denim and the rule that draws the sleeve above the elbow from it. The sheet's place along the arm is
+ * read from the mesh itself: the straight line through the forearm's sleeve vertices (their second picture place
+ * against their metres up the arm, least squares). Null where the hand is not the one-mesh hand.
+ */
+function tileAgain(root: THREE.Object3D, tile: THREE.Texture): ClayHandRig["sleeveTile"] | null {
+  const stretch = { value: 1 };
+  const held = { value: tile };
+  let out: ClayHandRig["sleeveTile"] | null = null;
+  root.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    const geo = mesh.isMesh ? mesh.geometry : undefined;
+    const place = geo?.getAttribute?.("position") as THREE.BufferAttribute | undefined;
+    const uv = geo?.getAttribute?.("uv") as THREE.BufferAttribute | undefined;
+    const part = geo?.getAttribute?.("_part") as THREE.BufferAttribute | undefined;
+    if (!place || !uv || !part || SHADOW_HAND.test(mesh.name)) return;
+    // the forearm's sleeve: above the cuff's band and below the elbow's blend
+    let n = 0, sz = 0, sv = 0, szz = 0, szv = 0;
+    for (let i = 0; i < place.count; i++) {
+      const z = place.getZ(i);
+      if (Math.round(part.getX(i)) !== SLEEVE_TILE.part || !(z > SLEEVE_TILE_FOREARM[0]) || !(z < SLEEVE_TILE_FOREARM[1])) continue;
+      const v = uv.getY(i);
+      n++; sz += z; sv += v; szz += z * z; szv += z * v;
+    }
+    const spread = n * szz - sz * sz;
+    if (n < 8 || !(spread > 1e-9)) return;
+    const perM = (n * szv - sz * sv) / spread;
+    const v0 = (sv - perM * sz) / n;
+    for (const one of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
+      const m = one as unknown as (Compiled & { name?: string }) | undefined;
+      if (!m || m.userData?.sleeveTile !== undefined) continue;
+      const before = m.onBeforeCompile;
+      const key = m.customProgramCacheKey;
+      m.onBeforeCompile = (shader, renderer) => {
+        before?.call(m, shader, renderer);
+        if (!shader.vertexShader.includes(MAIN) || !shader.vertexShader.includes(SLEEVE_TILE_GLSL.after) || !shader.fragmentShader.includes(MAIN) || !shader.fragmentShader.includes(SLEEVE_TILE_GLSL.fragmentAfter)) {
+          throw new Error(`hands: the sleeve's tile cannot be drawn: the program of ${mesh.name || "a hand's mesh"} has no place for the rule.`);
+        }
+        (shader.uniforms ??= {})[SLEEVE_TILE_GLSL.stretchUniform] = stretch;
+        shader.uniforms[SLEEVE_TILE_GLSL.tileUniform] = held;
+        shader.vertexShader = shader.vertexShader
+          .replace(MAIN, `${SLEEVE_TILE_GLSL.vertexHead}\n${MAIN}`)
+          .replace(SLEEVE_TILE_GLSL.after, `${SLEEVE_TILE_GLSL.after}\n\t${SLEEVE_TILE_GLSL.vertexBody(v0, perM)}`);
+        shader.fragmentShader = shader.fragmentShader
+          .replace(MAIN, `${SLEEVE_TILE_GLSL.fragmentHead}\n${MAIN}`)
+          .replace(SLEEVE_TILE_GLSL.fragmentAfter, `${SLEEVE_TILE_GLSL.fragmentAfter}\n\t${SLEEVE_TILE_GLSL.fragmentBody}`);
+      };
+      m.customProgramCacheKey = () => `${key ? key.call(m) : ""}|hands.sleeve-tile.${v0.toFixed(6)}.${perM.toFixed(6)}`;
+      m.userData = m.userData ?? {};
+      m.userData.sleeveTile = perM;
+      m.needsUpdate = true;
+      out = { stretch, v0, perM, tile: held };
+    }
+  });
+  return out;
+}
+/** Metres up the arm between which the forearm's sleeve vertices are read for the sheet's rate (tileAgain). */
+const SLEEVE_TILE_FOREARM = [0.06, 0.25] as const;
 
 /** The hand's own watch case and face among its meshes. The strap is not one of them: it stays (ruling B561, 3). */
 const WATCH_CASE = /watch_(case|dial)/i;
@@ -807,6 +875,7 @@ export function poseClayHand(
     // past the arm's reach the piece above the elbow is drawn longer along the arm's line (sleeve.ts, SLEEVE.farShortM)
     if (rig.upperArm?.restS) stretchUpTheArm(rig.upperArm.bone, rig.upperArm.restQ, rig.upperArm.restS, arm ? arm.stretch : 1);
     if (rig.sleeveWeave) rig.sleeveWeave.stretch.value = arm && arm.stretch > 1 && Number.isFinite(arm.stretch) ? arm.stretch : 1;
+    if (rig.sleeveTile) rig.sleeveTile.stretch.value = arm && arm.stretch > 1 && Number.isFinite(arm.stretch) ? arm.stretch : 1;
     // the cuff's band hangs on the forearm's bone, ridden back up it by how far the watch is turned to the eyes
     if (rig.cuff) {
       const up = side === "left" ? cuffRide({ p: [root.position.x, root.position.y, root.position.z], q: [safeQ[0], safeQ[1], safeQ[2], safeQ[3]] }, undefined, forearm) : 0;
