@@ -1,4 +1,4 @@
-money.drop in a night: a print, no bar. Dec 8, 2026, 9:48 to 9:50 AM MT.
+money.drop in a night: a print, no bar. Dec 8, 2026, 9:48 to 9:49 AM MT.
 Read on agent/blender-table 259a93fa (code as b4036210, money.drop in), beside nothing else; no time read. Headset: UNKNOWN.
 
 == first run (N1 two nights by the game's own player; N2 by the hands' unit, the roll asked of the right hand)
