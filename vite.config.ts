@@ -51,6 +51,7 @@ const THE_PAGE_DOES_NOT_READ: Record<string, readonly string[]> = {
   seat: ["seat.note"],
   clock: ["clock.note"],
   talk: ["talk.levels.1", "talk.levels.2", "talk.levels.3", "talk.levels.4", "talk.reviewNote", "talk.gapNote"],
+  captions: ["captions.captureSwitch", "captions.note"],
 };
 const fileOf = (id: string): string => id.split("?")[0].replace(/\\/g, "/");
 type Group = Record<string, unknown>;
