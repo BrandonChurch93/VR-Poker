@@ -1,0 +1,50 @@
+B3734 (3). What one picture of the seated table costs on film, by part. A print; no mend, no new switch in src.
+Beside the row tests/page.b3635-reload.test.ts (red by name on film on this machine; bar 5 s, not moved).
+Written Dec 8, 2026, 8:26 AM MT.
+
+THE MACHINE. One machine, software drawing, no graphics card:
+ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver).
+Whether a machine with a graphics card shows these seconds: UNKNOWN (none was read).
+
+HOW A PICTURE WAS TIMED. One page, seated, left alone, ?sw=0, seed 7, window 1280x720, the folder built from
+e5b8b02b (agent/page-fifth-mend). The page is given its animation frames in a burst when a picture is done;
+the seconds from one burst to the next are one picture. Each read alone, nothing else running.
+All numbers below MEASURED Dec 8, 2026, 8:03 to 8:26 AM MT unless marked.
+
+THE READS (seconds a picture; draws and triangles a sample as the renderer counts them)
+  film as built, 1280x720, 16 samples            65.78, 64.60, 61.95    290 draws, 1,714,782 triangles a sample
+     (7:40 to 7:46 AM, the folder from 0b82d322: 61.27 to 63.70)
+  film, the picture 640x360 (a quarter of the pixels; vrPoker.setFormat)
+                                                 27.73, 31.51, 30.52    289 draws, 1,714,766 triangles a sample
+  film, lamp=0 in the address                    52.45, 50.25, 52.47    127 draws,   881,913 triangles a sample
+     (the lamp's level 0: the lamp's 2048 px shadow map and the three men's 512 px top maps are not drawn;
+      the lamp's light is gone too, so this is not the shadows alone)
+  preview, 1280x720, 4 samples                   14.68, 13.69, 13.35    180 draws,   757,340 triangles a sample
+     (the men's top maps are not cast on preview; the lamp's map is)
+  rough, 1 sample with 4x MSAA (7:37 AM)         3.51 to 3.90
+
+BY PART, from those reads
+  the samples: a film picture is the whole scene drawn 16 times and added. A sample costs 3.9 to 4.1 s on film
+     (61.95 to 65.78 s by 16), 3.3 to 3.7 s on preview (13.35 to 14.68 s by 4). No one thing in the picture is
+     61 to 64 s: it is 16 drawings of about 4 s.
+  the pixels: a quarter of the pixels takes 30.4 to 38.1 s off a picture (61.95 to 65.78 against 27.73 to 31.51).
+     If the seconds go straight with the pixel count (two sizes read, no third), about 46 s of a 1280x720
+     picture is the colouring of its pixels and about 18 s is not.
+  the shadows: with lamp=0 a picture is 9.5 to 15.5 s shorter (61.95 to 65.78 against 50.25 to 52.47), with
+     163 fewer draws and 832,869 fewer triangles a sample. The four maps are drawn again for each of the 16 samples.
+  the lens: it has no pass of its own. It is a shift of the eye for each sample (src/core/sampler.ts). No switch.
+  the grade: one drawing of one flat sheet a picture, after the 16 samples. No switch in the game's picture
+     (vrPoker.setDiagnostic reaches the test scene only). Not timed.
+  the men: no switch takes the men out of the game's picture. The address has six switches on the men's
+     colouring (mengrade, salrim, salhand, donniewrap, donniehair, menhands, each =0): see the foot of this file.
+  the table's things: no switch. vrPoker.measure.part reaches the test scene only. vrPoker.measure.draws
+     counts draws by part of the game's scene, not seconds; it was asked once and not answered before the
+     read's 900 s limit ended the run: NOT READ.
+
+NOT THE SAME IN EVERY READ. An ask of the page for vrPoker.info() with vrPoker.stats() while a film picture
+was being drawn came back about a picture's length later (63.5 s over the pictures' own seconds in one step).
+Which of the two holds the page's thread until the picture is done: UNKNOWN.
+
+THE MEN'S SIX SWITCHES
+  film with all six at 0 together: NOT READ at the time of this writing (the read is running; its seconds are
+  written here in the next commit). One at a time was not read.
