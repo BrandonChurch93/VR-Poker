@@ -401,8 +401,8 @@ export const mixerRoomOf = ({ mix = config().mix, at: where = null, listener = [
   file.set(click, lead);
   const row = { tick: 0, id: "room.click", kind: "line", key: "line:room.click", ...(where ? { at: where } : {}) };
   const base = { events: [row], ticks, tickHz, mix, load: () => file, listener: () => listener, referenceDistanceM, fallsWithDistance, gainOf: () => 0, noPlace };
-  const off = renderMix({ ...base, reverb: false });
-  const on = renderMix({ ...base, room: { ears: roomArgsOf(mix).room.ears, fold: foldOf } });
+  const off = renderMix({ ...base, reverb: false, ...leastFadeArgs() });
+  const on = renderMix({ ...base, room: { ears: roomArgsOf(mix).room.ears, fold: foldOf }, ...leastFadeArgs() });
   const energy = (f) => { let e = 0; for (let n = 0; n < file.length; n++) e += f(n) ** 2; return e; };
   const db = (e) => Number((10 * Math.log10(e)).toFixed(2));
   const dry = { left: energy((n) => off.left[n] / off.programGain), right: energy((n) => off.right[n] / off.programGain) };
