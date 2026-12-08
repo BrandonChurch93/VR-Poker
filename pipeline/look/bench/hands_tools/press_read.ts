@@ -265,12 +265,14 @@ export const pressReader = async (TIER: "rough" | "film", RES = 1, opt: { head?:
   const hDepth = new Float32Array(W * H), cDepth = new Float32Array(W * H);
   const hFlag = new Uint8Array(W * H), cKind = new Uint8Array(W * H), cInside = new Uint8Array(W * H);
   const cZ = new Float32Array(W * H);
+  const cU = new Float32Array(W * H), cV = new Float32Array(W * H), cMesh = new Uint8Array(W * H), cTri = new Int32Array(W * H);
   /** Draws the posed file through `view`: the hand into hDepth / hFlag, the cloth into cDepth / cKind / cInside. Depth in the eye's -z. */
   const draw = (view: THREE.Matrix4, from: THREE.Vector3, drawnTo: number) => {
     hDepth.fill(Infinity); cDepth.fill(Infinity); hFlag.fill(0); cKind.fill(0); cInside.fill(0);
     for (const m of meshes) {
       const at = m.mesh.geometry.getAttribute("position");
       if (m.skinned) m.mesh.skeleton.update();
+      const uvAt = m.mesh.geometry.getAttribute("uv") as THREE.BufferAttribute | undefined;
       const P = m.pts, S = new Float32Array(at.count * 3), E = new Float32Array(at.count * 3);
       for (let i = 0; i < at.count; i++) {
         if (m.kinds[i] === 0) continue;
@@ -335,7 +337,7 @@ export const pressReader = async (TIER: "rough" | "film", RES = 1, opt: { head?:
             const k = y * W + x;
             if (z < depth[k]!) {
               depth[k] = z;
-              if (kind === 1) hFlag[k] = m.flag[n]! | 4; else { cKind[k] = kind; cInside[k] = inside; cZ[k] = (at.getZ(i0) + at.getZ(i1) + at.getZ(i2)) / 3; }
+              if (kind === 1) hFlag[k] = m.flag[n]! | 4; else { cKind[k] = kind; cInside[k] = inside; cZ[k] = (at.getZ(i0) + at.getZ(i1) + at.getZ(i2)) / 3; if (uvAt) { cU[k] = l0 * uvAt.getX(i0) + l1 * uvAt.getX(i1) + l2 * uvAt.getX(i2); cV[k] = l0 * uvAt.getY(i0) + l1 * uvAt.getY(i1) + l2 * uvAt.getY(i2); } cMesh[k] = meshes.indexOf(m) + 1; cTri[k] = n; }
             }
           }
         }
@@ -385,6 +387,13 @@ export const pressReader = async (TIER: "rough" | "film", RES = 1, opt: { head?:
     }
     return out;
   };
+  /**
+   * For a print against a still: after a rowOf, of each px where cuff or sleeve is the nearest cloth: its kind (2 the
+   * cuff, 3 the sleeve), whether its inside is seen, the triangle's place along the sleeve at rest (metres from the
+   * wrist), its place in the mesh's own pictures (u, v as the file holds them), which mesh (1 from `meshNames`) and
+   * which triangle of that mesh's list. Copies: a later rowOf does not change them.
+   */
+  const whereOf = () => ({ kind: cKind.slice(), inside: cInside.slice(), z: cZ.slice(), u: cU.slice(), v: cV.slice(), mesh: cMesh.slice(), tri: cTri.slice(), depth: cDepth.slice(), meshNames: meshes.map((m) => `${m.mesh.name} (${Array.isArray(m.mesh.material) ? "several" : (m.mesh.material as THREE.Material).name})`) });
   const rowOf = (name: [number, number, number, number], wrist0: ArmPose, withFlat: boolean, CUT = false): PressRow => floored(() => {
     const wrist: ArmPose = lean ? { ...wrist0, lean } : wrist0;
     const e = elbowFor("right", wrist, config);
@@ -414,5 +423,5 @@ export const pressReader = async (TIER: "rough" | "film", RES = 1, opt: { head?:
     return deg(Math.acos(Math.max(-1, Math.min(1, dot(rot(wrist.q, [0, 0, 1]), norm([e.elbow[0] - wrist.p[0], e.elbow[1] - wrist.p[1], e.elbow[2] - wrist.p[2]]))))));
   });
   const head = `his head with his eyes on ${HEAD === HEAD_AT_YOU ? "the player" : HEAD === HEAD_AT_CARDS ? "his cards" : "(a head given)"}${opt.floorOff ? "; THE ELBOW'S FLOOR SET ASIDE (a print only)" : ""}; tier ${TIER}, ${W} x ${H} (px given as px of 1360 x 765); the eyes ${eye.p.map((x) => x.toFixed(3)).join(", ")}, turned ${deg(2 * Math.asin(-eye.q[0])).toFixed(1)} degrees down (${opt.eyes === "night" ? "the made-up player's" : opt.eyes === "crown" ? "turned to look at his crown" : "the page's stills'"})${lean ? `; A LEANING PLAYER (a print only): eyes and shoulder moved ${lean.map((x) => x.toFixed(3)).join(", ")} (${Math.hypot(...lean).toFixed(3)} m) along the line from the seat's eyes to his crown, the crown ${crownFromShoulder.toFixed(3)} m from the shoulder (asked ${opt.crownFromShoulderM})` : ""}; the hand's curls ${[...(curl as unknown as number[])].map((x) => x.toFixed(2)).join(" ")}, pinch ${pinch.toFixed(2)}, around ${around.toFixed(2)}; his head's solid in the picture ${Math.round(headPx * PX)} px, his face (below the forehead line, ${FOREHEAD_UNDER_CROWN_M} m under the crown) ${Math.round(facePx * PX)} px; hand's triangles: four fingers ${fingerTris}, their backs ${fbTris}, inside the cuff ${stumpTris}; the cuff's rim at z ${rimZ.toFixed(4)} to ${rimFar.toFixed(4)} round the wrist`;
-  return { eye, standsWrist, wristOf, rowOf, maskOf, show, bendOf, head, W, H, lean, crownFromShoulder };
+  return { eye, standsWrist, wristOf, rowOf, maskOf, whereOf, show, bendOf, head, W, H, lean, crownFromShoulder };
 };
