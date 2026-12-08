@@ -1,0 +1,4665 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/px_of_a_box_by_part.py",
+ "says": "a reader; it lays no bar and judges nothing",
+ "still": {
+  "file": "w7F.rough.hold.png",
+  "sha256": "0af45372c9ba31b379265529fa0d4f16b7d86154683f07928c54780140d160c7"
+ },
+ "head": {
+  "file": "w7.n.rough.glb",
+  "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a"
+ },
+ "box": [
+  867,
+  524,
+  877,
+  530
+ ],
+ "darkIsLumUnder": 40.0,
+ "pxOfTheBox": 60,
+ "pxByKind": {
+  "the head's skin": 60
+ },
+ "darkPx": 0,
+ "darkPxByKind": {},
+ "darkSaidByKind": {},
+ "theLightestPx": {
+  "at": [
+   869,
+   529
+  ],
+  "colour": [
+   236,
+   152,
+   120
+  ],
+  "lum": 167.5,
+  "dark": false,
+  "kind": "the head's skin",
+  "draw": "head",
+  "triangleRow": 1106,
+  "faces": "front",
+  "facesTheCamera": 0.596,
+  "leansUpDeg": -45.6,
+  "pointsAtRestMm": [
+   [
+    36.0,
+    -91.8,
+    16.0
+   ],
+   [
+    36.4,
+    -91.4,
+    16.4
+   ],
+   [
+    30.4,
+    -90.6,
+    20.2
+   ]
+  ],
+  "mmFromTheCamera": 1142.62,
+  "paintLum": 130.8,
+  "meanVertexColour": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "ownLum": 130.8,
+  "behindIt": [
+   {
+    "draw": "head",
+    "faces": "back",
+    "mmBehindTheNearest": 5.1,
+    "parts": [
+     5,
+     5,
+     5
+    ]
+   },
+   {
+    "draw": "head",
+    "faces": "front",
+    "mmBehindTheNearest": 28.47,
+    "parts": [
+     5,
+     5,
+     5
+    ]
+   },
+   {
+    "draw": "head",
+    "faces": "back",
+    "mmBehindTheNearest": 209.41,
+    "parts": [
+     0,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "trianglesWithTheMostDarkPx": [],
+ "px": [
+  {
+   "at": [
+    867,
+    524
+   ],
+   "colour": [
+    130,
+    52,
+    37
+   ],
+   "lum": 67.5,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 3891,
+   "faces": "front",
+   "facesTheCamera": 0.743,
+   "leansUpDeg": -31.8,
+   "pointsAtRestMm": [
+    [
+     34.4,
+     -90.3,
+     19.5
+    ],
+    [
+     38.2,
+     -90.1,
+     17.1
+    ],
+    [
+     31.9,
+     -88.3,
+     23.7
+    ]
+   ],
+   "mmFromTheCamera": 1141.12,
+   "paintLum": 144.8,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 144.8,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 0.78,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 2.82,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 4.67,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    868,
+    524
+   ],
+   "colour": [
+    131,
+    52,
+    37
+   ],
+   "lum": 67.7,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 3891,
+   "faces": "front",
+   "facesTheCamera": 0.742,
+   "leansUpDeg": -31.8,
+   "pointsAtRestMm": [
+    [
+     34.4,
+     -90.3,
+     19.5
+    ],
+    [
+     38.2,
+     -90.1,
+     17.1
+    ],
+    [
+     31.9,
+     -88.3,
+     23.7
+    ]
+   ],
+   "mmFromTheCamera": 1141.42,
+   "paintLum": 144.3,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 144.3,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 0.69,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 1.84,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 4.72,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    869,
+    524
+   ],
+   "colour": [
+    132,
+    52,
+    37
+   ],
+   "lum": 67.9,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 3891,
+   "faces": "front",
+   "facesTheCamera": 0.742,
+   "leansUpDeg": -31.8,
+   "pointsAtRestMm": [
+    [
+     34.4,
+     -90.3,
+     19.5
+    ],
+    [
+     38.2,
+     -90.1,
+     17.1
+    ],
+    [
+     31.9,
+     -88.3,
+     23.7
+    ]
+   ],
+   "mmFromTheCamera": 1141.72,
+   "paintLum": 143.8,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 143.8,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 0.55,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 0.88,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 4.77,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    870,
+    524
+   ],
+   "colour": [
+    133,
+    53,
+    38
+   ],
+   "lum": 68.9,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 3891,
+   "faces": "front",
+   "facesTheCamera": 0.742,
+   "leansUpDeg": -31.8,
+   "pointsAtRestMm": [
+    [
+     34.4,
+     -90.3,
+     19.5
+    ],
+    [
+     38.2,
+     -90.1,
+     17.1
+    ],
+    [
+     31.9,
+     -88.3,
+     23.7
+    ]
+   ],
+   "mmFromTheCamera": 1142.03,
+   "paintLum": 144.8,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 144.8,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 3.25,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 5.72,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 7.59,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    871,
+    524
+   ],
+   "colour": [
+    133,
+    53,
+    38
+   ],
+   "lum": 68.9,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 3891,
+   "faces": "front",
+   "facesTheCamera": 0.742,
+   "leansUpDeg": -31.8,
+   "pointsAtRestMm": [
+    [
+     34.4,
+     -90.3,
+     19.5
+    ],
+    [
+     38.2,
+     -90.1,
+     17.1
+    ],
+    [
+     31.9,
+     -88.3,
+     23.7
+    ]
+   ],
+   "mmFromTheCamera": 1142.34,
+   "paintLum": 144.8,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 144.8,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 7.91,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 27.04,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 210.5,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    872,
+    524
+   ],
+   "colour": [
+    129,
+    50,
+    37
+   ],
+   "lum": 65.9,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 1243,
+   "faces": "front",
+   "facesTheCamera": 0.452,
+   "leansUpDeg": -55.0,
+   "pointsAtRestMm": [
+    [
+     34.4,
+     -90.3,
+     19.5
+    ],
+    [
+     35.6,
+     -90.7,
+     18.1
+    ],
+    [
+     38.2,
+     -90.1,
+     17.1
+    ]
+   ],
+   "mmFromTheCamera": 1142.68,
+   "paintLum": 144.5,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 144.5,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 8.2,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 26.27,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 210.04,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    873,
+    524
+   ],
+   "colour": [
+    128,
+    50,
+    36
+   ],
+   "lum": 65.6,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 1244,
+   "faces": "front",
+   "facesTheCamera": 0.658,
+   "leansUpDeg": 50.1,
+   "pointsAtRestMm": [
+    [
+     35.6,
+     -90.7,
+     18.1
+    ],
+    [
+     36.8,
+     -91.1,
+     16.7
+    ],
+    [
+     38.2,
+     -90.1,
+     17.1
+    ]
+   ],
+   "mmFromTheCamera": 1142.73,
+   "paintLum": 144.7,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 144.7,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 8.78,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 25.79,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 209.88,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    874,
+    524
+   ],
+   "colour": [
+    135,
+    53,
+    39
+   ],
+   "lum": 69.4,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 3920,
+   "faces": "front",
+   "facesTheCamera": 0.8,
+   "leansUpDeg": -21.6,
+   "pointsAtRestMm": [
+    [
+     37.4,
+     -91.2,
+     16.2
+    ],
+    [
+     41.9,
+     -90.9,
+     13.8
+    ],
+    [
+     40.9,
+     -89.5,
+     15.7
+    ]
+   ],
+   "mmFromTheCamera": 1143.31,
+   "paintLum": 144.1,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 144.1,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 8.83,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 24.79,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 209.19,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    875,
+    524
+   ],
+   "colour": [
+    136,
+    54,
+    40
+   ],
+   "lum": 70.4,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 3920,
+   "faces": "front",
+   "facesTheCamera": 0.8,
+   "leansUpDeg": -21.6,
+   "pointsAtRestMm": [
+    [
+     37.4,
+     -91.2,
+     16.2
+    ],
+    [
+     41.9,
+     -90.9,
+     13.8
+    ],
+    [
+     40.9,
+     -89.5,
+     15.7
+    ]
+   ],
+   "mmFromTheCamera": 1143.64,
+   "paintLum": 145.2,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 145.2,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 9.13,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 24.03,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 208.74,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    876,
+    524
+   ],
+   "colour": [
+    133,
+    53,
+    38
+   ],
+   "lum": 68.9,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 3920,
+   "faces": "front",
+   "facesTheCamera": 0.799,
+   "leansUpDeg": -21.6,
+   "pointsAtRestMm": [
+    [
+     37.4,
+     -91.2,
+     16.2
+    ],
+    [
+     41.9,
+     -90.9,
+     13.8
+    ],
+    [
+     40.9,
+     -89.5,
+     15.7
+    ]
+   ],
+   "mmFromTheCamera": 1143.98,
+   "paintLum": 146.6,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 146.6,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 9.42,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 23.27,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 208.29,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    867,
+    525
+   ],
+   "colour": [
+    111,
+    41,
+    29
+   ],
+   "lum": 55.0,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 1184,
+   "faces": "front",
+   "facesTheCamera": 0.44,
+   "leansUpDeg": -56.0,
+   "pointsAtRestMm": [
+    [
+     35.6,
+     -90.7,
+     18.1
+    ],
+    [
+     34.4,
+     -90.3,
+     19.5
+    ],
+    [
+     34.4,
+     -90.9,
+     18.4
+    ]
+   ],
+   "mmFromTheCamera": 1141.71,
+   "paintLum": 142.1,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 142.1,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 0.24,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 1.05,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 4.39,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    868,
+    525
+   ],
+   "colour": [
+    232,
+    147,
+    116
+   ],
+   "lum": 162.8,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 1184,
+   "faces": "front",
+   "facesTheCamera": 0.44,
+   "leansUpDeg": -56.0,
+   "pointsAtRestMm": [
+    [
+     35.6,
+     -90.7,
+     18.1
+    ],
+    [
+     34.4,
+     -90.3,
+     19.5
+    ],
+    [
+     34.4,
+     -90.9,
+     18.4
+    ]
+   ],
+   "mmFromTheCamera": 1142.12,
+   "paintLum": 142.1,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 142.1,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 0.0,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 0.35,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 4.5,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    869,
+    525
+   ],
+   "colour": [
+    170,
+    91,
+    67
+   ],
+   "lum": 106.1,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 1183,
+   "faces": "front",
+   "facesTheCamera": 0.405,
+   "leansUpDeg": 67.9,
+   "pointsAtRestMm": [
+    [
+     36.8,
+     -91.1,
+     16.7
+    ],
+    [
+     35.6,
+     -90.7,
+     18.1
+    ],
+    [
+     34.4,
+     -90.9,
+     18.4
+    ]
+   ],
+   "mmFromTheCamera": 1142.31,
+   "paintLum": 143.1,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 143.1,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 4.49,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 28.12,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 210.55,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    870,
+    525
+   ],
+   "colour": [
+    115,
+    42,
+    30
+   ],
+   "lum": 56.7,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 1244,
+   "faces": "front",
+   "facesTheCamera": 0.658,
+   "leansUpDeg": 50.1,
+   "pointsAtRestMm": [
+    [
+     35.6,
+     -90.7,
+     18.1
+    ],
+    [
+     36.8,
+     -91.1,
+     16.7
+    ],
+    [
+     38.2,
+     -90.1,
+     17.1
+    ]
+   ],
+   "mmFromTheCamera": 1142.31,
+   "paintLum": 142.7,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 142.7,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 2.96,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 5.16,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 7.58,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    871,
+    525
+   ],
+   "colour": [
+    111,
+    40,
+    29
+   ],
+   "lum": 54.3,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 1244,
+   "faces": "front",
+   "facesTheCamera": 0.658,
+   "leansUpDeg": 50.1,
+   "pointsAtRestMm": [
+    [
+     35.6,
+     -90.7,
+     18.1
+    ],
+    [
+     36.8,
+     -91.1,
+     16.7
+    ],
+    [
+     38.2,
+     -90.1,
+     17.1
+    ]
+   ],
+   "mmFromTheCamera": 1142.22,
+   "paintLum": 143.8,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 143.8,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 8.3,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 27.35,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 210.41,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    872,
+    525
+   ],
+   "colour": [
+    105,
+    38,
+    27
+   ],
+   "lum": 51.4,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 1244,
+   "faces": "front",
+   "facesTheCamera": 0.658,
+   "leansUpDeg": 50.1,
+   "pointsAtRestMm": [
+    [
+     35.6,
+     -90.7,
+     18.1
+    ],
+    [
+     36.8,
+     -91.1,
+     16.7
+    ],
+    [
+     38.2,
+     -90.1,
+     17.1
+    ]
+   ],
+   "mmFromTheCamera": 1142.14,
+   "paintLum": 142.9,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 142.9,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 9.01,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 27.0,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 210.37,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    873,
+    525
+   ],
+   "colour": [
+    119,
+    44,
+    32
+   ],
+   "lum": 59.1,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 3920,
+   "faces": "front",
+   "facesTheCamera": 0.8,
+   "leansUpDeg": -21.6,
+   "pointsAtRestMm": [
+    [
+     37.4,
+     -91.2,
+     16.2
+    ],
+    [
+     41.9,
+     -90.9,
+     13.8
+    ],
+    [
+     40.9,
+     -89.5,
+     15.7
+    ]
+   ],
+   "mmFromTheCamera": 1143.26,
+   "paintLum": 142.6,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 142.6,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 8.52,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 25.46,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 209.14,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    874,
+    525
+   ],
+   "colour": [
+    130,
+    50,
+    36
+   ],
+   "lum": 66.0,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 3931,
+   "faces": "front",
+   "facesTheCamera": 0.779,
+   "leansUpDeg": -24.1,
+   "pointsAtRestMm": [
+    [
+     37.4,
+     -91.2,
+     16.2
+    ],
+    [
+     39.8,
+     -91.3,
+     14.6
+    ],
+    [
+     41.9,
+     -90.9,
+     13.8
+    ]
+   ],
+   "mmFromTheCamera": 1143.61,
+   "paintLum": 140.8,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 140.8,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 8.8,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 24.68,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 208.68,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    875,
+    525
+   ],
+   "colour": [
+    145,
+    59,
+    43
+   ],
+   "lum": 76.1,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 3931,
+   "faces": "front",
+   "facesTheCamera": 0.779,
+   "leansUpDeg": -24.1,
+   "pointsAtRestMm": [
+    [
+     37.4,
+     -91.2,
+     16.2
+    ],
+    [
+     39.8,
+     -91.3,
+     14.6
+    ],
+    [
+     41.9,
+     -90.9,
+     13.8
+    ]
+   ],
+   "mmFromTheCamera": 1143.95,
+   "paintLum": 143.1,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 143.1,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 9.09,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 23.91,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 208.22,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    876,
+    525
+   ],
+   "colour": [
+    149,
+    62,
+    45
+   ],
+   "lum": 79.3,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 4031,
+   "faces": "front",
+   "facesTheCamera": 0.752,
+   "leansUpDeg": -26.5,
+   "pointsAtRestMm": [
+    [
+     39.8,
+     -91.3,
+     14.6
+    ],
+    [
+     42.6,
+     -92.4,
+     12.4
+    ],
+    [
+     41.9,
+     -90.9,
+     13.8
+    ]
+   ],
+   "mmFromTheCamera": 1144.3,
+   "paintLum": 144.8,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 144.8,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 9.38,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 23.13,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 207.76,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    867,
+    526
+   ],
+   "colour": [
+    142,
+    57,
+    41
+   ],
+   "lum": 73.9,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 2920,
+   "faces": "front",
+   "facesTheCamera": 0.773,
+   "leansUpDeg": 41.2,
+   "pointsAtRestMm": [
+    [
+     30.9,
+     -90.3,
+     20.6
+    ],
+    [
+     36.8,
+     -91.1,
+     16.7
+    ],
+    [
+     34.4,
+     -90.9,
+     18.4
+    ]
+   ],
+   "mmFromTheCamera": 1141.56,
+   "paintLum": 138.2,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 138.2,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 0.42,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 0.49,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 4.85,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    868,
+    526
+   ],
+   "colour": [
+    137,
+    54,
+    40
+   ],
+   "lum": 70.6,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 2920,
+   "faces": "front",
+   "facesTheCamera": 0.773,
+   "leansUpDeg": 41.2,
+   "pointsAtRestMm": [
+    [
+     30.9,
+     -90.3,
+     20.6
+    ],
+    [
+     36.8,
+     -91.1,
+     16.7
+    ],
+    [
+     34.4,
+     -90.9,
+     18.4
+    ]
+   ],
+   "mmFromTheCamera": 1141.55,
+   "paintLum": 139.3,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 139.3,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 5.21,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 29.5,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 211.22,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    869,
+    526
+   ],
+   "colour": [
+    127,
+    48,
+    35
+   ],
+   "lum": 63.9,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 2920,
+   "faces": "front",
+   "facesTheCamera": 0.773,
+   "leansUpDeg": 41.2,
+   "pointsAtRestMm": [
+    [
+     30.9,
+     -90.3,
+     20.6
+    ],
+    [
+     36.8,
+     -91.1,
+     16.7
+    ],
+    [
+     34.4,
+     -90.9,
+     18.4
+    ]
+   ],
+   "mmFromTheCamera": 1141.55,
+   "paintLum": 140.4,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 140.4,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 5.57,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 29.07,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 211.1,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    870,
+    526
+   ],
+   "colour": [
+    112,
+    40,
+    29
+   ],
+   "lum": 54.5,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 2920,
+   "faces": "front",
+   "facesTheCamera": 0.773,
+   "leansUpDeg": 41.2,
+   "pointsAtRestMm": [
+    [
+     30.9,
+     -90.3,
+     20.6
+    ],
+    [
+     36.8,
+     -91.1,
+     16.7
+    ],
+    [
+     34.4,
+     -90.9,
+     18.4
+    ]
+   ],
+   "mmFromTheCamera": 1141.54,
+   "paintLum": 140.9,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 140.9,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 3.83,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 5.65,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 8.62,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    871,
+    526
+   ],
+   "colour": [
+    116,
+    42,
+    30
+   ],
+   "lum": 56.9,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 1107,
+   "faces": "front",
+   "facesTheCamera": 0.764,
+   "leansUpDeg": -31.7,
+   "pointsAtRestMm": [
+    [
+     36.4,
+     -91.4,
+     16.4
+    ],
+    [
+     36.8,
+     -91.1,
+     16.7
+    ],
+    [
+     30.4,
+     -90.6,
+     20.2
+    ]
+   ],
+   "mmFromTheCamera": 1141.63,
+   "paintLum": 141.5,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 141.5,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 9.16,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 28.12,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 210.78,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    872,
+    526
+   ],
+   "colour": [
+    105,
+    38,
+    27
+   ],
+   "lum": 51.4,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 1107,
+   "faces": "front",
+   "facesTheCamera": 0.764,
+   "leansUpDeg": -31.7,
+   "pointsAtRestMm": [
+    [
+     36.4,
+     -91.4,
+     16.4
+    ],
+    [
+     36.8,
+     -91.1,
+     16.7
+    ],
+    [
+     30.4,
+     -90.6,
+     20.2
+    ]
+   ],
+   "mmFromTheCamera": 1141.89,
+   "paintLum": 141.7,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 141.7,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 9.53,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 27.43,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 210.41,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    873,
+    526
+   ],
+   "colour": [
+    131,
+    50,
+    37
+   ],
+   "lum": 66.3,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 3939,
+   "faces": "front",
+   "facesTheCamera": 0.868,
+   "leansUpDeg": -4.1,
+   "pointsAtRestMm": [
+    [
+     37.4,
+     -91.2,
+     16.2
+    ],
+    [
+     37.6,
+     -92.5,
+     15.6
+    ],
+    [
+     38.8,
+     -92.6,
+     14.8
+    ]
+   ],
+   "mmFromTheCamera": 1143.36,
+   "paintLum": 140.8,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 140.8,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 8.69,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 25.52,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 208.83,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    874,
+    526
+   ],
+   "colour": [
+    136,
+    53,
+    39
+   ],
+   "lum": 69.6,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 3941,
+   "faces": "front",
+   "facesTheCamera": 0.863,
+   "leansUpDeg": -3.6,
+   "pointsAtRestMm": [
+    [
+     38.8,
+     -92.6,
+     14.8
+    ],
+    [
+     39.8,
+     -91.3,
+     14.6
+    ],
+    [
+     37.4,
+     -91.2,
+     16.2
+    ]
+   ],
+   "mmFromTheCamera": 1143.7,
+   "paintLum": 138.5,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 138.5,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 8.98,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 24.75,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 208.37,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    875,
+    526
+   ],
+   "colour": [
+    140,
+    55,
+    41
+   ],
+   "lum": 72.1,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 3941,
+   "faces": "front",
+   "facesTheCamera": 0.862,
+   "leansUpDeg": -3.6,
+   "pointsAtRestMm": [
+    [
+     38.8,
+     -92.6,
+     14.8
+    ],
+    [
+     39.8,
+     -91.3,
+     14.6
+    ],
+    [
+     37.4,
+     -91.2,
+     16.2
+    ]
+   ],
+   "mmFromTheCamera": 1144.04,
+   "paintLum": 141.0,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 141.0,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 9.27,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 23.98,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 207.92,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    876,
+    526
+   ],
+   "colour": [
+    143,
+    58,
+    43
+   ],
+   "lum": 75.0,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 6465,
+   "faces": "front",
+   "facesTheCamera": 0.796,
+   "leansUpDeg": -5.5,
+   "pointsAtRestMm": [
+    [
+     39.8,
+     -91.3,
+     14.6
+    ],
+    [
+     38.8,
+     -92.6,
+     14.8
+    ],
+    [
+     42.6,
+     -92.4,
+     12.4
+    ]
+   ],
+   "mmFromTheCamera": 1144.44,
+   "paintLum": 142.9,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 142.9,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 9.51,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 23.14,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 207.41,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    867,
+    527
+   ],
+   "colour": [
+    127,
+    48,
+    35
+   ],
+   "lum": 63.9,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 2920,
+   "faces": "front",
+   "facesTheCamera": 0.773,
+   "leansUpDeg": 41.2,
+   "pointsAtRestMm": [
+    [
+     30.9,
+     -90.3,
+     20.6
+    ],
+    [
+     36.8,
+     -91.1,
+     16.7
+    ],
+    [
+     34.4,
+     -90.9,
+     18.4
+    ]
+   ],
+   "mmFromTheCamera": 1141.07,
+   "paintLum": 138.2,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 138.2,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 5.66,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 30.58,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 211.61,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    868,
+    527
+   ],
+   "colour": [
+    137,
+    54,
+    40
+   ],
+   "lum": 70.6,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 1104,
+   "faces": "front",
+   "facesTheCamera": 0.578,
+   "leansUpDeg": -45.3,
+   "pointsAtRestMm": [
+    [
+     36.8,
+     -91.1,
+     16.7
+    ],
+    [
+     30.9,
+     -90.3,
+     20.6
+    ],
+    [
+     30.4,
+     -90.6,
+     20.2
+    ]
+   ],
+   "mmFromTheCamera": 1141.26,
+   "paintLum": 138.0,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 138.0,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 5.82,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 29.95,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 211.3,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    869,
+    527
+   ],
+   "colour": [
+    123,
+    46,
+    34
+   ],
+   "lum": 61.5,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 1107,
+   "faces": "front",
+   "facesTheCamera": 0.764,
+   "leansUpDeg": -31.7,
+   "pointsAtRestMm": [
+    [
+     36.4,
+     -91.4,
+     16.4
+    ],
+    [
+     36.8,
+     -91.1,
+     16.7
+    ],
+    [
+     30.4,
+     -90.6,
+     20.2
+    ]
+   ],
+   "mmFromTheCamera": 1141.53,
+   "paintLum": 138.0,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 138.0,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 5.9,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 29.25,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 210.91,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    870,
+    527
+   ],
+   "colour": [
+    130,
+    49,
+    36
+   ],
+   "lum": 65.3,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 1107,
+   "faces": "front",
+   "facesTheCamera": 0.764,
+   "leansUpDeg": -31.7,
+   "pointsAtRestMm": [
+    [
+     36.4,
+     -91.4,
+     16.4
+    ],
+    [
+     36.8,
+     -91.1,
+     16.7
+    ],
+    [
+     30.4,
+     -90.6,
+     20.2
+    ]
+   ],
+   "mmFromTheCamera": 1141.79,
+   "paintLum": 140.8,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 140.8,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 3.68,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 5.11,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 8.64,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    871,
+    527
+   ],
+   "colour": [
+    130,
+    50,
+    36
+   ],
+   "lum": 66.0,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 1107,
+   "faces": "front",
+   "facesTheCamera": 0.764,
+   "leansUpDeg": -31.7,
+   "pointsAtRestMm": [
+    [
+     36.4,
+     -91.4,
+     16.4
+    ],
+    [
+     36.8,
+     -91.1,
+     16.7
+    ],
+    [
+     30.4,
+     -90.6,
+     20.2
+    ]
+   ],
+   "mmFromTheCamera": 1142.05,
+   "paintLum": 137.9,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 137.9,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 9.01,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 27.86,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 210.15,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    872,
+    527
+   ],
+   "colour": [
+    143,
+    57,
+    42
+   ],
+   "lum": 74.2,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 3928,
+   "faces": "front",
+   "facesTheCamera": 0.373,
+   "leansUpDeg": -33.1,
+   "pointsAtRestMm": [
+    [
+     36.8,
+     -91.1,
+     16.7
+    ],
+    [
+     36.4,
+     -91.4,
+     16.4
+    ],
+    [
+     36.7,
+     -91.5,
+     16.1
+    ]
+   ],
+   "mmFromTheCamera": 1142.45,
+   "paintLum": 140.2,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 140.2,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 0.39,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 0.44,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 9.24,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    873,
+    527
+   ],
+   "colour": [
+    127,
+    47,
+    35
+   ],
+   "lum": 63.1,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 3939,
+   "faces": "front",
+   "facesTheCamera": 0.868,
+   "leansUpDeg": -4.1,
+   "pointsAtRestMm": [
+    [
+     37.4,
+     -91.2,
+     16.2
+    ],
+    [
+     37.6,
+     -92.5,
+     15.6
+    ],
+    [
+     38.8,
+     -92.6,
+     14.8
+    ]
+   ],
+   "mmFromTheCamera": 1143.43,
+   "paintLum": 136.5,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 136.5,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 8.89,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 25.61,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 208.55,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    874,
+    527
+   ],
+   "colour": [
+    127,
+    47,
+    35
+   ],
+   "lum": 63.1,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 3941,
+   "faces": "front",
+   "facesTheCamera": 0.863,
+   "leansUpDeg": -3.6,
+   "pointsAtRestMm": [
+    [
+     38.8,
+     -92.6,
+     14.8
+    ],
+    [
+     39.8,
+     -91.3,
+     14.6
+    ],
+    [
+     37.4,
+     -91.2,
+     16.2
+    ]
+   ],
+   "mmFromTheCamera": 1143.76,
+   "paintLum": 123.7,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 123.7,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 9.19,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 24.84,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 208.1,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    875,
+    527
+   ],
+   "colour": [
+    129,
+    48,
+    36
+   ],
+   "lum": 64.4,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 3941,
+   "faces": "front",
+   "facesTheCamera": 0.862,
+   "leansUpDeg": -3.6,
+   "pointsAtRestMm": [
+    [
+     38.8,
+     -92.6,
+     14.8
+    ],
+    [
+     39.8,
+     -91.3,
+     14.6
+    ],
+    [
+     37.4,
+     -91.2,
+     16.2
+    ]
+   ],
+   "mmFromTheCamera": 1144.1,
+   "paintLum": 134.1,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 134.1,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 9.49,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 24.07,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 207.65,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    876,
+    527
+   ],
+   "colour": [
+    137,
+    54,
+    39
+   ],
+   "lum": 70.6,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 6465,
+   "faces": "front",
+   "facesTheCamera": 0.796,
+   "leansUpDeg": -5.5,
+   "pointsAtRestMm": [
+    [
+     39.8,
+     -91.3,
+     14.6
+    ],
+    [
+     38.8,
+     -92.6,
+     14.8
+    ],
+    [
+     42.6,
+     -92.4,
+     12.4
+    ]
+   ],
+   "mmFromTheCamera": 1144.53,
+   "paintLum": 139.3,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 139.3,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 9.69,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 23.21,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 207.11,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    867,
+    528
+   ],
+   "colour": [
+    125,
+    47,
+    34
+   ],
+   "lum": 62.6,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 1107,
+   "faces": "front",
+   "facesTheCamera": 0.765,
+   "leansUpDeg": -31.7,
+   "pointsAtRestMm": [
+    [
+     36.4,
+     -91.4,
+     16.4
+    ],
+    [
+     36.8,
+     -91.1,
+     16.7
+    ],
+    [
+     30.4,
+     -90.6,
+     20.2
+    ]
+   ],
+   "mmFromTheCamera": 1141.44,
+   "paintLum": 132.4,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 132.4,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 5.6,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 30.37,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 211.03,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    868,
+    528
+   ],
+   "colour": [
+    112,
+    40,
+    29
+   ],
+   "lum": 54.5,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 1107,
+   "faces": "front",
+   "facesTheCamera": 0.764,
+   "leansUpDeg": -31.7,
+   "pointsAtRestMm": [
+    [
+     36.4,
+     -91.4,
+     16.4
+    ],
+    [
+     36.8,
+     -91.1,
+     16.7
+    ],
+    [
+     30.4,
+     -90.6,
+     20.2
+    ]
+   ],
+   "mmFromTheCamera": 1141.7,
+   "paintLum": 134.8,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 134.8,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 5.69,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 29.67,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 210.65,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    869,
+    528
+   ],
+   "colour": [
+    107,
+    38,
+    27
+   ],
+   "lum": 51.9,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 1107,
+   "faces": "front",
+   "facesTheCamera": 0.764,
+   "leansUpDeg": -31.7,
+   "pointsAtRestMm": [
+    [
+     36.4,
+     -91.4,
+     16.4
+    ],
+    [
+     36.8,
+     -91.1,
+     16.7
+    ],
+    [
+     30.4,
+     -90.6,
+     20.2
+    ]
+   ],
+   "mmFromTheCamera": 1141.96,
+   "paintLum": 138.0,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 138.0,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 5.78,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 28.97,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 210.27,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    870,
+    528
+   ],
+   "colour": [
+    105,
+    37,
+    26
+   ],
+   "lum": 50.7,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 1107,
+   "faces": "front",
+   "facesTheCamera": 0.764,
+   "leansUpDeg": -31.7,
+   "pointsAtRestMm": [
+    [
+     36.4,
+     -91.4,
+     16.4
+    ],
+    [
+     36.8,
+     -91.1,
+     16.7
+    ],
+    [
+     30.4,
+     -90.6,
+     20.2
+    ]
+   ],
+   "mmFromTheCamera": 1142.22,
+   "paintLum": 135.2,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 135.2,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 3.35,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 4.09,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 8.48,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    871,
+    528
+   ],
+   "colour": [
+    116,
+    42,
+    30
+   ],
+   "lum": 56.9,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 1106,
+   "faces": "front",
+   "facesTheCamera": 0.596,
+   "leansUpDeg": -45.6,
+   "pointsAtRestMm": [
+    [
+     36.0,
+     -91.8,
+     16.0
+    ],
+    [
+     36.4,
+     -91.4,
+     16.4
+    ],
+    [
+     30.4,
+     -90.6,
+     20.2
+    ]
+   ],
+   "mmFromTheCamera": 1142.54,
+   "paintLum": 137.9,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 137.9,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 8.79,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 27.52,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 209.46,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    872,
+    528
+   ],
+   "colour": [
+    122,
+    44,
+    33
+   ],
+   "lum": 59.8,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 3962,
+   "faces": "front",
+   "facesTheCamera": 0.665,
+   "leansUpDeg": -2.6,
+   "pointsAtRestMm": [
+    [
+     37.6,
+     -92.5,
+     15.6
+    ],
+    [
+     37.4,
+     -91.2,
+     16.2
+    ],
+    [
+     36.7,
+     -91.5,
+     16.1
+    ]
+   ],
+   "mmFromTheCamera": 1142.95,
+   "paintLum": 128.1,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 128.1,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 9.01,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 26.68,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 208.93,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    873,
+    528
+   ],
+   "colour": [
+    124,
+    45,
+    33
+   ],
+   "lum": 60.9,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 3939,
+   "faces": "front",
+   "facesTheCamera": 0.868,
+   "leansUpDeg": -4.1,
+   "pointsAtRestMm": [
+    [
+     37.4,
+     -91.2,
+     16.2
+    ],
+    [
+     37.6,
+     -92.5,
+     15.6
+    ],
+    [
+     38.8,
+     -92.6,
+     14.8
+    ]
+   ],
+   "mmFromTheCamera": 1143.5,
+   "paintLum": 121.7,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 121.7,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 9.09,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 25.69,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 208.27,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    874,
+    528
+   ],
+   "colour": [
+    127,
+    46,
+    34
+   ],
+   "lum": 62.4,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 3939,
+   "faces": "front",
+   "facesTheCamera": 0.868,
+   "leansUpDeg": -4.1,
+   "pointsAtRestMm": [
+    [
+     37.4,
+     -91.2,
+     16.2
+    ],
+    [
+     37.6,
+     -92.5,
+     15.6
+    ],
+    [
+     38.8,
+     -92.6,
+     14.8
+    ]
+   ],
+   "mmFromTheCamera": 1143.83,
+   "paintLum": 123.7,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 123.7,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 9.39,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 24.93,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 207.82,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    875,
+    528
+   ],
+   "colour": [
+    118,
+    42,
+    31
+   ],
+   "lum": 57.4,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 6465,
+   "faces": "front",
+   "facesTheCamera": 0.796,
+   "leansUpDeg": -5.5,
+   "pointsAtRestMm": [
+    [
+     39.8,
+     -91.3,
+     14.6
+    ],
+    [
+     38.8,
+     -92.6,
+     14.8
+    ],
+    [
+     42.6,
+     -92.4,
+     12.4
+    ]
+   ],
+   "mmFromTheCamera": 1144.18,
+   "paintLum": 118.7,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 118.7,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 9.68,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 24.15,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 207.36,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    876,
+    528
+   ],
+   "colour": [
+    132,
+    50,
+    37
+   ],
+   "lum": 66.5,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 6466,
+   "faces": "front",
+   "facesTheCamera": 0.665,
+   "leansUpDeg": -23.3,
+   "pointsAtRestMm": [
+    [
+     38.8,
+     -92.6,
+     14.8
+    ],
+    [
+     37.9,
+     -93.8,
+     15.0
+    ],
+    [
+     42.6,
+     -92.4,
+     12.4
+    ]
+   ],
+   "mmFromTheCamera": 1144.63,
+   "paintLum": 133.1,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 133.1,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 9.86,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 23.27,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 206.8,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    867,
+    529
+   ],
+   "colour": [
+    102,
+    34,
+    25
+   ],
+   "lum": 47.8,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 1106,
+   "faces": "front",
+   "facesTheCamera": 0.596,
+   "leansUpDeg": -45.6,
+   "pointsAtRestMm": [
+    [
+     36.0,
+     -91.8,
+     16.0
+    ],
+    [
+     36.4,
+     -91.4,
+     16.4
+    ],
+    [
+     30.4,
+     -90.6,
+     20.2
+    ]
+   ],
+   "mmFromTheCamera": 1141.98,
+   "paintLum": 123.2,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 123.2,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 5.37,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 29.98,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 210.28,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    868,
+    529
+   ],
+   "colour": [
+    118,
+    41,
+    31
+   ],
+   "lum": 56.6,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 1106,
+   "faces": "front",
+   "facesTheCamera": 0.596,
+   "leansUpDeg": -45.6,
+   "pointsAtRestMm": [
+    [
+     36.0,
+     -91.8,
+     16.0
+    ],
+    [
+     36.4,
+     -91.4,
+     16.4
+    ],
+    [
+     30.4,
+     -90.6,
+     20.2
+    ]
+   ],
+   "mmFromTheCamera": 1142.3,
+   "paintLum": 124.5,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 124.5,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 5.4,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 29.23,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 209.84,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    869,
+    529
+   ],
+   "colour": [
+    236,
+    152,
+    120
+   ],
+   "lum": 167.5,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 1106,
+   "faces": "front",
+   "facesTheCamera": 0.596,
+   "leansUpDeg": -45.6,
+   "pointsAtRestMm": [
+    [
+     36.0,
+     -91.8,
+     16.0
+    ],
+    [
+     36.4,
+     -91.4,
+     16.4
+    ],
+    [
+     30.4,
+     -90.6,
+     20.2
+    ]
+   ],
+   "mmFromTheCamera": 1142.62,
+   "paintLum": 130.8,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 130.8,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 5.1,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 28.47,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 209.41,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    870,
+    529
+   ],
+   "colour": [
+    214,
+    111,
+    86
+   ],
+   "lum": 131.1,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 3959,
+   "faces": "front",
+   "facesTheCamera": 0.692,
+   "leansUpDeg": 47.2,
+   "pointsAtRestMm": [
+    [
+     29.6,
+     -91.0,
+     21.3
+    ],
+    [
+     36.0,
+     -91.8,
+     16.0
+    ],
+    [
+     28.9,
+     -90.7,
+     21.5
+    ]
+   ],
+   "mmFromTheCamera": 1142.88,
+   "paintLum": 142.7,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 142.7,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 8.09,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 27.77,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 209.03,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    871,
+    529
+   ],
+   "colour": [
+    194,
+    89,
+    68
+   ],
+   "lum": 109.8,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 3963,
+   "faces": "front",
+   "facesTheCamera": 0.859,
+   "leansUpDeg": -26.8,
+   "pointsAtRestMm": [
+    [
+     36.7,
+     -91.5,
+     16.1
+    ],
+    [
+     36.0,
+     -91.8,
+     16.0
+    ],
+    [
+     37.9,
+     -93.8,
+     15.0
+    ]
+   ],
+   "mmFromTheCamera": 1143.14,
+   "paintLum": 124.1,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 124.1,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 8.46,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 27.08,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 208.65,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    872,
+    529
+   ],
+   "colour": [
+    131,
+    47,
+    35
+   ],
+   "lum": 64.0,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 3963,
+   "faces": "front",
+   "facesTheCamera": 0.859,
+   "leansUpDeg": -26.8,
+   "pointsAtRestMm": [
+    [
+     36.7,
+     -91.5,
+     16.1
+    ],
+    [
+     36.0,
+     -91.8,
+     16.0
+    ],
+    [
+     37.9,
+     -93.8,
+     15.0
+    ]
+   ],
+   "mmFromTheCamera": 1143.26,
+   "paintLum": 120.7,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 120.7,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 8.97,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 26.52,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 208.41,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    873,
+    529
+   ],
+   "colour": [
+    129,
+    47,
+    35
+   ],
+   "lum": 63.6,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 3939,
+   "faces": "front",
+   "facesTheCamera": 0.868,
+   "leansUpDeg": -4.1,
+   "pointsAtRestMm": [
+    [
+     37.4,
+     -91.2,
+     16.2
+    ],
+    [
+     37.6,
+     -92.5,
+     15.6
+    ],
+    [
+     38.8,
+     -92.6,
+     14.8
+    ]
+   ],
+   "mmFromTheCamera": 1143.56,
+   "paintLum": 121.7,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 121.7,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 9.3,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 25.79,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 208.0,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    874,
+    529
+   ],
+   "colour": [
+    126,
+    45,
+    33
+   ],
+   "lum": 61.4,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 3940,
+   "faces": "front",
+   "facesTheCamera": 0.732,
+   "leansUpDeg": -21.4,
+   "pointsAtRestMm": [
+    [
+     37.6,
+     -92.5,
+     15.6
+    ],
+    [
+     37.9,
+     -93.8,
+     15.0
+    ],
+    [
+     38.8,
+     -92.6,
+     14.8
+    ]
+   ],
+   "mmFromTheCamera": 1143.94,
+   "paintLum": 119.6,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 119.6,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 9.56,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 24.98,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 207.5,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    875,
+    529
+   ],
+   "colour": [
+    135,
+    51,
+    37
+   ],
+   "lum": 67.8,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 6466,
+   "faces": "front",
+   "facesTheCamera": 0.665,
+   "leansUpDeg": -23.3,
+   "pointsAtRestMm": [
+    [
+     38.8,
+     -92.6,
+     14.8
+    ],
+    [
+     37.9,
+     -93.8,
+     15.0
+    ],
+    [
+     42.6,
+     -92.4,
+     12.4
+    ]
+   ],
+   "mmFromTheCamera": 1144.45,
+   "paintLum": 131.1,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 131.1,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 9.68,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 24.03,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 206.88,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "at": [
+    876,
+    529
+   ],
+   "colour": [
+    157,
+    66,
+    48
+   ],
+   "lum": 84.0,
+   "dark": false,
+   "kind": "the head's skin",
+   "draw": "head",
+   "triangleRow": 6466,
+   "faces": "front",
+   "facesTheCamera": 0.665,
+   "leansUpDeg": -23.3,
+   "pointsAtRestMm": [
+    [
+     38.8,
+     -92.6,
+     14.8
+    ],
+    [
+     37.9,
+     -93.8,
+     15.0
+    ],
+    [
+     42.6,
+     -92.4,
+     12.4
+    ]
+   ],
+   "mmFromTheCamera": 1145.0,
+   "paintLum": 133.3,
+   "meanVertexColour": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ownLum": 133.3,
+   "behindIt": [
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 9.76,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "front",
+     "mmBehindTheNearest": 23.05,
+     "parts": [
+      5,
+      5,
+      5
+     ]
+    },
+    {
+     "draw": "head",
+     "faces": "back",
+     "mmBehindTheNearest": 206.22,
+     "parts": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}
