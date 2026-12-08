@@ -2229,17 +2229,19 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       applyFace(head, face);
       root.updateMatrixWorld(true);
     }
-    // B1344 (3): keep Sal's right forearm, cuff, and hand clear of standing roll.Sal.0 and stack.Sal.* on the felt.
+    // B1344 (3): keep Sal's right forearm, cuff, and hand clear of standing roll.Sal.0 and stack.Sal.* on the felt,
+    // and of the stacks he has won standing in his stacks' place (B3169 (3)).
     if (!servePlan) {
       // The stacks of his and his roll on a way (the lead's B2905 (A); moneyway.ts), the most read first, each by
       // its share as his body steps (B3224 (2), B3246 (2); `moneyShareByStep`): the clear's swivel of his elbow
-      // goes on his body's whole steps alone.
+      // goes on his body's whole steps alone. A stack he has won keeps the other man's id and is read as his
+      // (the lead's B3077 (2), B3169 (3)): every stack on a way to or from his place is read.
       const lastStep = safeTick - sinceBodyStep(safeTick, s.actionSince, k);
       const way =
         moneyWay.length === 0
           ? moneyWay
           : moneyWay
-              .filter((m) => m.id === "roll.Sal.0" || m.id.startsWith("stack.Sal."))
+              .filter((m) => m.id === "roll.Sal.0" || m.kind === "stack")
               .map((m) => ({ ...m, share: moneyShareByStep(m, lastStep, m.end - sinceBodyStep(m.end, s.actionSince, k)) }))
               .filter((m) => m.share > 0)
               .sort((x, y) => y.share - x.share);
