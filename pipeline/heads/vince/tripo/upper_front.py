@@ -34,11 +34,16 @@ lip's lower edge as one curve; where a point of the line hangs the mend is meant
 the still named in the outline's row): between those two places across on the seat's picture (metres, the tool's own
 across) the edges that run to one of the line's own points are read too, so the lip comes down over the hanging point
 there and nowhere else.
+notUnderTheUpperTeethsEdgeAtJawOpen1LeaveM, where it is a number (lead's B3298 (5): at jawOpen 0.5 to 1 the lip's lower
+edge does not pass under the upper teeth's lower edge; the step is one line in jawOpen, whole at laughJawOpen and
+share / 1 of itself at jawOpen 1): a point's come-down is held back so that with jawOpen at 1 and the laugh laid it
+stands no lower on the seat's picture than the upper teeth's lower edge, read as lip_teeth_row.py reads it at every
+place across that the point's edges reach, plus that leave. A point so held comes less than the whole way at the laugh.
 A fourth word is a JSON of a trial's own numbers, laid over the ones below and written into the record."""
 import sys, os, json, struct, hashlib, subprocess
 import numpy as np
 sys.dont_write_bytecode = True
-C = {"share": 2.0, "laughJawOpen": 0.5, "jawUnderM": -0.008, "facingYOver": -0.2, "leaveM": 0.0004, "spanM": 0.014, "cornerFadeM": 0.006, "frontZOverM": 0.02, "crestMostM": 0.012, "hangMostM": 0.004, "binM": 0.00025, "seatYawDeg": -17.8, "seatPitchDeg": 4.2, "jawsMoveNotUnderM": 0, "lowestEdgeOfTheLipsSkinAlone": False, "theLinesEdgesTooBetweenAcrossM": []}
+C = {"share": 2.0, "laughJawOpen": 0.5, "jawUnderM": -0.008, "facingYOver": -0.2, "leaveM": 0.0004, "spanM": 0.014, "cornerFadeM": 0.006, "frontZOverM": 0.02, "crestMostM": 0.012, "hangMostM": 0.004, "binM": 0.00025, "seatYawDeg": -17.8, "seatPitchDeg": 4.2, "jawsMoveNotUnderM": 0, "lowestEdgeOfTheLipsSkinAlone": False, "theLinesEdgesTooBetweenAcrossM": [], "notUnderTheUpperTeethsEdgeAtJawOpen1LeaveM": None}
 if len(sys.argv) > 4: C = {**C, **json.loads(sys.argv[4])}
 HERE = os.path.dirname(os.path.abspath(__file__))
 DT = {5126: "<f4", 5121: "u1", 5123: "<u2", 5125: "<u4"}; W = {"SCALAR": 1, "VEC3": 3, "VEC4": 4, "VEC2": 2}
@@ -95,13 +100,29 @@ def one(src, dst):
     fade = np.clip(np.minimum(sx - x0, x1 - sx) / C["cornerFadeM"], 0, 1); fade = fade * fade * (3 - 2 * fade)
     dy = np.where(lip & (h < top), (new - h) * fade / uy, 0.0)
     if C["jawsMoveNotUnderM"]: dy = np.maximum(dy, np.minimum((-C["jawsMoveNotUnderM"] - J[:, 1]) / C["share"], 0.0))   # jawOpen's own y at a point does not go under this by the step
+    capped = np.zeros(n, bool)
+    if C["notUnderTheUpperTeethsEdgeAtJawOpen1LeaveM"] is not None:                                 # the step is one line in jawOpen: whole at laughJawOpen, more beyond it
+        Q1 = Q + (1.0 - C["laughJawOpen"]) * J; x1s = Q1 @ r; v1s = Q1 @ u; tt = tris[(part[tris] == 1).all(1)]; bt = 0.0005; xt0 = x1s[tt].min(); nb = int(np.ceil((x1s[tt].max() - xt0) / bt)); tl = np.full(nb, np.inf)
+        edg = lambda t: np.unique(np.sort(np.concatenate([t[:, [0, 1]], t[:, [1, 2]], t[:, [2, 0]]]), 1), axis=0)
+        span = lambda i, j: (max(int((min(x1s[i], x1s[j]) - xt0) / bt), 0), min(int((max(x1s[i], x1s[j]) - xt0) / bt), nb - 1))
+        for i, j in edg(tt):
+            k0, k1 = span(i, j); tl[k0:k1 + 1] = np.minimum(tl[k0:k1 + 1], min(v1s[i], v1s[j]))     # the upper teeth's lower edge at every place across, as lip_teeth_row.py reads it
+        floor = np.full(n, -np.inf); ts = tris[(part[tris] == 0).all(1)]
+        for i, j in edg(ts[(np.abs(dy[grp[ts]]) > 1e-9).any(1)]):
+            k0, k1 = span(i, j)
+            if k1 < 0 or k0 > nb - 1: continue
+            f = tl[k0:k1 + 1]; f = f[np.isfinite(f)]
+            if len(f): floor[i] = max(floor[i], f.max()); floor[j] = max(floor[j], f.max())         # a point counts at every place its edges reach
+        fg2 = np.full(n, -np.inf); np.maximum.at(fg2, grp, floor); v1g = v1s[grp]                   # at jawOpen 1 the point stands at v1 + share * dy * uy: no lower than the teeth's edge + the leave
+        cap = np.where(np.isfinite(fg2[grp]), np.minimum((fg2[grp] + C["notUnderTheUpperTeethsEdgeAtJawOpen1LeaveM"] - v1g) / (C["share"] * uy), 0.0), -np.inf)
+        capped = (dy < cap) & (np.arange(n) == grp); dy = np.maximum(dy, cap)
     dy = dy[grp] * (part == 0)                                                                      # copies go with their place
     want = np.abs(dy) > 1e-9; mv = want & (slot >= 0); val[slot[mv], 1] += (C["share"] * dy[mv]).astype("<f4"); raw[o:o + val.nbytes] = val.astype("<f4").tobytes()
     open(dst, "wb").write(bytes(raw))
     under = mv & (dg[grp] | (h <= hc))
     return {"theUpperLinesOwnPlaces": int(len(L)), "pointsOfTheUpperLipOverTheLine": int(lip.sum()), "theCrestsPlaces": int(len(F)), "theCrestsHeightM": {"least": float(h[F].min()), "middle": float(np.median(h[F])), "greatest": float(h[F].max())}, "pointsThatFaceDown": int((dg[grp] & lip).sum()),
             "theLipsLowestEdgeUnderTheLineM": {"greatest": float(-base.min()), "middle": float(-np.median(base))}, "pointsMoved": int(mv.sum()), "ofThemUnderTheCrest": int(under.sum()), "pointsNotInJawOpensListThatStay": int((want & (slot < 0)).sum()), "greatestComeDownWithTheStepWholeM": float(-dy[mv].min()) if mv.any() else 0.0,
-            "theLinesOwnPointsMoved": int((mv & line).sum()), "coloursChanged": 0, "restPlacesMoved": 0,
+            "theLinesOwnPointsMoved": int((mv & line).sum()), "placesHeldBackSoThatTheLipStaysOverTheTeethsEdgeAtJawOpen1": int(capped.sum()), "coloursChanged": 0, "restPlacesMoved": 0,
             "bytesBeforeAndAfter": [os.path.getsize(src), os.path.getsize(dst)], "gitBlobBeforeAndAfter": [subprocess.check_output(["git", "hash-object", os.path.abspath(p)]).decode().strip() for p in (src, dst)], "sha256After": hashlib.sha256(open(dst, "rb").read()).hexdigest()}
 
 

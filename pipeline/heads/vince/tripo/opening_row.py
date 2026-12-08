@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+"""opening_row.py <work of lip_crest_lit.sh on a pair> <the copy of F2's laughing face, png> <out json>
+
+The mouth's opening at the laugh's still against the copy's (lead's B3337 (1): what a trial does at the laugh's own
+weights, the opening's height against F2's). Printed, with no bar: the laugh's weights are not this tool's to set.
+
+On the pair's paint (the seat's eye, 13.3 degrees upright, 1280 by 720), both tiers: the opening is the px of the mouth's
+own parts and of the skin behind the line (the paint's colours for the upper row, the lower row, tongue, gums, lining,
+and blue). Its width is the count of columns that hold such px; its height in a column is from the topmost to the
+lowest such px; written: the greatest height, the height at the middle column of the upper row, and each as a share of
+the width. On the copy there is no paint: inside copyMouthBox the opening's px are the teeth (red less blue under
+teethRedLessBlueUnder, least of the three over teethLeastOver) and the dark (Lum under copyDarkUnderLum); the tongue
+between them needs no reading, since a column's height runs from its topmost to its lowest such px. On both, the opening is the one piece of such px that holds the upper row (the stick and stray px are left out). The copy is seen
+from the front and the still from the seat, 17.8 degrees to one side: the widths are not alike by that much (cos 17.8
+degrees = 0.952), written beside. Writes "zero +changes" only when git status is empty.
+"""
+import json, os, subprocess, sys
+import numpy as np
+from PIL import Image
+from scipy.ndimage import label
+sys.dont_write_bytecode = True
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import upper_lip_row as U
+K = {"copyMouthBox": [500, 525, 705, 612], "copyDarkUnderLum": 90, "theSeatStandsToOneSideDeg": 17.8}
+
+
+def read(op, row):
+    lab, _ = label(op); ids = lab[row & op]
+    if len(ids) == 0: return None
+    op = lab == np.bincount(ids).argmax()                                       # the one piece that holds the upper row (the stick and stray px left out)
+    cols = np.nonzero(op.any(0))[0]
+    if len(cols) == 0: return None
+    hs = {int(x): int(np.nonzero(op[:, x])[0].max() - np.nonzero(op[:, x])[0].min() + 1) for x in cols}; rc = np.nonzero(row.any(0))[0]; mid = int((rc.min() + rc.max()) // 2); w = len(cols); g = max(hs.values())
+    return {"widthPx": w, "greatestHeightPx": g, "heightAtTheUpperRowsMiddlePx": hs.get(mid, 0), "greatestHeightAsAShareOfTheWidth": round(g / w, 3), "heightAtTheMiddleAsAShareOfTheWidth": round(hs.get(mid, 0) / w, 3)}
+
+
+def pair(work, tier):
+    c = U.K["cut"]; P = np.asarray(Image.open("%s/paint/vince_%s_cam_laugh.png" % (work, tier)).convert("RGB")).astype(int)[c[1]:c[3], c[0]:c[2]]; r, g, b = P[..., 0], P[..., 1], P[..., 2]
+    tint = (b - r > 16) & (b - g > 8); mag = (r > 150) & (b > 150) & (g < 110) & ~tint; red = (r - g > 110) & (r - b > 110) & ~mag; green = (g - r > 40) & (g - b > 60)
+    yel = (r > 180) & (g > 170) & (b < 140); white = (r > 225) & (g > 205) & (b > 205) & (abs(g - b) < 12)
+    return read(red | green | mag | yel | white | tint, red)
+
+
+def copy(png):
+    A = np.asarray(Image.open(png).convert("RGB")).astype(float); x0, y0, x1, y1 = K["copyMouthBox"]; r, b = A[..., 0], A[..., 2]
+    teeth = (r - b < U.K["teethRedLessBlueUnder"]) & (A.min(-1) > U.K["teethLeastOver"]); op = np.zeros(teeth.shape, bool); op[y0:y1, x0:x1] = (teeth | (U.lum(A) < K["copyDarkUnderLum"]))[y0:y1, x0:x1]
+    u0, v0, u1, v1 = U.K["copyUpperRowBox"]; row = np.zeros(teeth.shape, bool); row[v0:v1, u0:u1] = teeth[v0:v1, u0:u1]
+    return read(op, row)
+
+
+if __name__ == "__main__":
+    work, png, outp = sys.argv[1:4]; git = lambda *a: subprocess.run(["git", "-C", HERE] + list(a), capture_output=True, text=True).stdout.strip()
+    rec = {"what": __doc__.split("\n\n", 1)[1].replace("\n", " "), "commit": git("rev-parse", "HEAD"), "changes": "zero +changes" if not git("status", "--porcelain") else "+changes", "headMirrored": False, "reads": K, "theCopy": copy(png), "tiers": {t: pair(work, t) for t in ("film", "rough")}}
+    json.dump(rec, open(outp, "w"), indent=1)
+    for k in ("film", "rough"): print("opening_row", k, json.dumps(rec["tiers"][k]))
+    print("opening_row the copy", json.dumps(rec["theCopy"]))

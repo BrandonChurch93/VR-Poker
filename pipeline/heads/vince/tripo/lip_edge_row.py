@@ -25,9 +25,11 @@ stepPx px or more, a 100 columns. (2) OFF ONE CURVE: the greatest distance in px
 over the row.
 
 The bars are the copy's own, by the median read: a tier is met when its steps a 100 columns are no more than the
-copy's and its greatest px off one curve is no more than the copy's. The copy's row is 132 columns wide and the still's
-about 270; the px are each picture's own, and the greatest px off one curve is written beside as a share of the columns
-read, with no bar. Writes "zero +changes" only when git status is empty.
+copy's and its greatest distance off one curve, AS A SHARE OF THE ROW'S WIDTH (the columns read), is no more than the
+copy's. The lead's B3337 (2) rules that share as the bar, both figures printed: the copy's row is 132 columns wide and
+the still's about 270, so the px are each picture's own; by that ruling's numbers the copy reads 0.0164, trial q's film
+0.0153 (met) and its rough 0.0174 (NOT MET). Before that ruling the tool held the px themselves as the bar (the records
+of a623004f). Writes "zero +changes" only when git status is empty.
 """
 import json, os, subprocess, sys
 import numpy as np
@@ -87,12 +89,12 @@ if __name__ == "__main__":
     rec = {"what": __doc__.split("\n\n")[1].replace("\n", " "), "commit": git("rev-parse", "HEAD"), "changes": "zero +changes" if not git("status", "--porcelain") else "+changes", "headMirrored": False,
            "still": "Vince, line C6.21, face laugh, preset hand.before-draw, the seat's eye, 13.3 degrees upright, 1280 by 720; the laugh starts at tick 1,200 and the still stands 60 ticks on; whether a blink stands in it: UNKNOWN",
            "reads": {**K, "ofUpperLipRow": U.K}, "work": os.path.relpath(os.path.abspath(work), git("rev-parse", "--show-toplevel")), "theCopy": C,
-           "barStepsA100Columns": bar["stepsA100Columns"], "barOffOneCurveGreatestPx": bar["offOneCurveGreatestPx"], "tiers": {}}
+           "barStepsA100Columns": bar["stepsA100Columns"], "barOffOneCurveGreatestAsAShareOfTheColumns": bar["offOneCurveGreatestAsAShareOfTheColumns"], "theCopysOffOneCurveGreatestPxNoBar": bar["offOneCurveGreatestPx"], "tiers": {}}
     bad = []
     for tier in ("film", "rough"):
         R = pair(work, tier); rec["tiers"][tier] = R; M = None if R is None else R["medianAcross"]
         if M is None or M["stepsA100Columns"] > bar["stepsA100Columns"]: bad.append("%s: %s steps of %d px or more a 100 columns of the lip's lower edge against the copy's %s" % (tier, "no read" if M is None else M["stepsA100Columns"], K["stepPx"], bar["stepsA100Columns"]))
-        if M is None or M["offOneCurveGreatestPx"] > bar["offOneCurveGreatestPx"]: bad.append("%s: the lip's lower edge stands %s px off one curve at the most against the copy's %s" % (tier, "no read" if M is None else M["offOneCurveGreatestPx"], bar["offOneCurveGreatestPx"]))
+        if M is None or M["offOneCurveGreatestAsAShareOfTheColumns"] > bar["offOneCurveGreatestAsAShareOfTheColumns"]: bad.append("%s: the lip's lower edge stands %s of the row's width off one curve at the most (%s px) against the copy's %s (%s px)" % (tier, "no read" if M is None else M["offOneCurveGreatestAsAShareOfTheColumns"], "no read" if M is None else M["offOneCurveGreatestPx"], bar["offOneCurveGreatestAsAShareOfTheColumns"], bar["offOneCurveGreatestPx"]))
         print("lip_edge_row", tier, json.dumps({k: {a: v[a] for a in ("columns", "steps", "stepsA100Columns", "offOneCurveGreatestPx", "offOneCurveGreatestAtX", "offOneCurveGreatestAsAShareOfTheColumns")} for k, v in R.items() if isinstance(v, dict)}) if R else None)
     print("lip_edge_row the copy", json.dumps({k: {a: v[a] for a in ("columns", "steps", "stepsA100Columns", "offOneCurveGreatestPx", "offOneCurveGreatestAtX", "offOneCurveGreatestAsAShareOfTheColumns")} for k, v in C.items() if isinstance(v, dict)}))
     rec["met"] = not bad; rec["notMet"] = bad
