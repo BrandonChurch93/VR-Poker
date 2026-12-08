@@ -27,7 +27,7 @@ import {
   HAND, LANDING, SEAT_NAMES, TABLE, blockersOf, cardOfThing, dealHands, deckCards, footprintOf, gapBetween, groundAt, halfOf, hasKind, homeOf, insideASolid, isFlat, isFree,
   isPastLineOf, kindOf, qAxis, radiusOf, system, wake, LET_GO,
 } from "../src/scenes/table";
-import { AHEAD_TALLY } from "../src/scenes/table/letgo";
+import { AHEAD_TALLY, LET_GO_TRIAL } from "../src/scenes/table/letgo";
 
 const clock = clockNumbers();
 const BAR_MM = 60;
@@ -394,5 +394,35 @@ describe("the falls played ahead in the tick the hand lets go (B3150, 4)", () =>
     }
     console.log(`MEASURED falls played ahead, the keys let go with no speed and no spin:\n  ${lines.join("\n  ")}`);
     expect(most, "the most falls played ahead in one let-go tick").toBe(1);
+  });
+  it("THE TRIAL (LET_GO_TRIAL.spread, off in the night): the keys let go from a hand going 5 mm a tick down at those six places: no tick plays more than one fall ahead; while a fall is owed the keys do not move, for no more than five ticks; they end where they end with the trial off", () => {
+    const lines: string[] = [];
+    let most = 0;
+    let longest = 0;
+    let moved = 0;
+    let apart = 0;
+    try {
+      for (const at of SLOW_AT) {
+        LET_GO_TRIAL.spread = false;
+        const off = keysLetGo(at, [0, -0.005, 0]);
+        LET_GO_TRIAL.spread = true;
+        const on = keysLetGo(at, [0, -0.005, 0]);
+        const d = 1000 * Math.hypot(on.end[0] - off.end[0], on.end[1] - off.end[1], on.end[2] - off.end[2]);
+        most = Math.max(most, on.atOnce, on.mostLater);
+        longest = Math.max(longest, on.owedTicks);
+        moved = Math.max(moved, on.movedOwedMm);
+        apart = Math.max(apart, d);
+        lines.push(`(${at.map((v) => v.toFixed(2)).join(", ")}): off ${off.atOnce} in the let-go tick; on ${on.atOnce} in it and at most ${on.mostLater} in a tick after, a fall owed over ${on.owedTicks} ticks, moved ${on.movedOwedMm.toFixed(3)} mm in them; ends ${d.toFixed(3)} mm apart`);
+        expect(on.asleep && on.where === "table", `at rest on the table after (${at.join(", ")})`).toBe(true);
+        expect(on.rule, `the rule named after (${at.join(", ")})`).toBe(off.rule);
+      }
+    } finally {
+      LET_GO_TRIAL.spread = false;
+    }
+    console.log(`MEASURED the six falls spread over the ticks that follow (a trial, off in the night), the keys:\n  ${lines.join("\n  ")}`);
+    expect(most, "the most falls played ahead in one tick").toBe(1);
+    expect(longest, "ticks with a fall owed").toBeLessThanOrEqual(LET_GO.shares.length - 1);
+    expect(moved, "mm moved while a fall is owed").toBe(0);
+    expect(apart, "mm between the two ends").toBeLessThan(1e-6);
   });
 });

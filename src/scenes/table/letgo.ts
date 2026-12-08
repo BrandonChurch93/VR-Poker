@@ -114,6 +114,14 @@ export const LET_GO = {
  * table reads neither.
  */
 export const AHEAD_TALLY = { falls: 0, rests: 0 };
+/**
+ * A TRIAL, OFF (the lead's B3150 (4), Dec 7, 2026: "a trial that spreads those falls over the ticks that
+ * follow"). With `spread` on, a let-go plays one fall ahead in a tick and no more: the first share's on the
+ * tick the hand lets go; if that fall is not let, the thing stays where it was let go, still, and the next
+ * share's fall is played on the next tick, and so on (stepLetGoRest), until a fall is let or the last is
+ * refused and it goes home. At the most LET_GO.shares.length - 1 ticks more. Off, the night is as it was.
+ */
+export const LET_GO_TRIAL = { spread: false };
 
 const KINDS_LET_GO: ReadonlySet<string> = new Set(["roll", "keys", "house_card", "ranking_card", "glass"]);
 /** The things of B1295 (3): the roll, the keys, the two cards of words, and the player's own glass. */
