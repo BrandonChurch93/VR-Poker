@@ -58,6 +58,10 @@ const reach = (way: Way) => {
       if (from >= 0 && k >= 0 && k < places.length) {
         const hand = inputs.hands.right;
         hand.wrist = { p: places[k]!, q: hand.wrist.q };
+        // The scripted source at rest says `holds: null` ("the source says the hand holds nothing", core/world.ts,
+        // HandInput.holds), and the hands' system then gives no hold. A steered hand says nothing of what it
+        // holds: what its closing takes is the hands' (the hands' builder's find, Dec 8, 2026, 10:42 AM MT).
+        delete hand.holds;
         if (k >= closedFrom && k < closedFrom + CLOSED_TICKS) {
           hand.curl = [1, 1, 1, 1, 1];
           hand.pinch = 1;
@@ -91,6 +95,9 @@ const reach = (way: Way) => {
   let bowlAtClosing: Vec3 = [0, 0, 0];
   let gripAtClosing: Vec3 = [0, 0, 0];
   let farthest = 0;
+  let heldAfter: string | null = null;
+  /** The fastest hit row that names the bowl (a thing pushed into it by the hand), metres a second; 0 with none. */
+  let fastestHit = 0;
   for (let k = 0; k < places.length + 120; k++) {
     night.engine.step(1);
     farthest = Math.max(farthest, far(bowl.p, home));
@@ -98,23 +105,26 @@ const reach = (way: Way) => {
       bowlAtClosing = [bowl.p[0], bowl.p[1], bowl.p[2]];
       gripAtClosing = gripPointOf(world.hands.right.wrist);
     }
+    if (k === closedFrom + 2) heldAfter = world.hands.right.holds;
+    for (const h of world.things.happened) if (h.what === "hit" && (h.id === bowl.id || h.on === bowl.id)) fastestHit = Math.max(fastestHit, h.speed ?? 0);
   }
   const made = peanutsOf(world.things).map((t) => t.id);
-  return { home, rest, to, ticksIn: inWay.length, bowlAtClosing, gripAtClosing, farthest, end: [bowl.p[0], bowl.p[1], bowl.p[2]] as Vec3, where: bowl.where, off: far(bowl.p, home), made, madeCount: world.things.made.peanut ?? 0 };
+  return { home, rest, to, ticksIn: inWay.length, bowlAtClosing, gripAtClosing, farthest, end: [bowl.p[0], bowl.p[1], bowl.p[2]] as Vec3, where: bowl.where, off: far(bowl.p, home), made, madeCount: world.things.made.peanut ?? 0, heldAfter, fastestHit };
 };
 
 describe("a hand reaches level into the bowl of peanuts (B3818, 2)", () => {
-  it(`the right hand of the hands' unit led from its rest into the bowl's opening, level at 60 and at 160 mm a tick and straight in 50 ticks, and closed there: the bowl ends on the side table within ${BOWL_STAYS_M * 1000} mm of its place and peanut.0 is made`, () => {
+  it(`the right hand of the hands' unit led from its rest into the bowl's opening, level at 60 and at 160 mm a tick and straight in 50 ticks, and closed there: the bowl ends on the side table within ${BOWL_STAYS_M * 1000} mm of its place, peanut.0 is made and it is in that hand two ticks after`, () => {
     const got = WAYS.map((way) => ({ way, g: reach(way) }));
     console.log(
       `MEASURED a night of the page's own systems (night.later, seed 1987), the right hand at the hands' unit's rest ${f3(got[0]!.g.rest)}, the bowl at ${f3(got[0]!.g.home)}; the wrist steered so the grip point comes ${OVER_MIDDLE_M * 1000} mm over the bowl's middle, the hand closed ${CLOSED_TICKS} ticks there, opened and led back; 120 ticks more:\n` +
-        got.map(({ way, g }) => `${way.name}: ${g.ticksIn} ticks in; on the tick the hand closes the grip point is at ${f3(g.gripAtClosing)} and the bowl at ${f3(g.bowlAtClosing)}; the bowl's farthest from its place ${(g.farthest * 1000).toFixed(0)} mm; it ends ${(g.off * 1000).toFixed(1)} mm from its place at ${f3(g.end)} where "${g.where}"; peanuts made ${g.madeCount}, in the room ${g.made.join(", ") || "none"}`).join("\n") +
+        got.map(({ way, g }) => `${way.name}: ${g.ticksIn} ticks in; on the tick the hand closes the grip point is at ${f3(g.gripAtClosing)} and the bowl at ${f3(g.bowlAtClosing)}; the bowl's farthest from its place ${(g.farthest * 1000).toFixed(0)} mm; it ends ${(g.off * 1000).toFixed(1)} mm from its place at ${f3(g.end)} where "${g.where}"; peanuts made ${g.madeCount}, in the room ${g.made.join(", ") || "none"}; two ticks after the closing the right hand holds ${String(g.heldAfter)}; the fastest hit row that names the bowl ${g.fastestHit > 0 ? `${g.fastestHit.toFixed(2)} m/s` : "none"}`).join("\n") +
         "\nHeadset: UNKNOWN.",
     );
     for (const { way, g } of got) {
       expect(g.where, `${way.name}: where the bowl ends`).toBe("table");
       expect(g.off, `${way.name}: the bowl ends this far from its place`).toBeLessThanOrEqual(BOWL_STAYS_M);
       expect(g.made, `${way.name}: the peanuts in the room`).toContain("peanut.0");
+      expect(g.heldAfter, `${way.name}: what the right hand holds two ticks after the closing`).toBe("peanut.0");
     }
   }, 60000);
 });
