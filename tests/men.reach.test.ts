@@ -136,14 +136,20 @@ const hold = (tier: Tier, nights: readonly NightMeasure[], label: string, whole:
   // that very tick, and the table's stamp is not readable before the draw) are printed and hold no bar here:
   // they keep the one-tick hold until the table's order of steps gives the stamp a tick sooner (the lead's B3021 (3)).
   // THE ROW OF THOSE PUSHES (the lead's B3307 (3) (a), Dec 8, 2026: "a row red first in tests/men.reach: on every push
-  // the first share is drawn on the action's first tick, printed by seed") is the row after the whole nights' row,
-  // marked expected-fail by name. THE CAUSE, MEASURED by a probe on three nights (not in the tree): on every one of
-  // those pushes the table's stamp says `mvFirst` = the action's first tick, and it is written by the table's step
-  // OF that tick. The engine steps "things" (the table) before "game" and "men" (src/core/world.ts, SYSTEM_ORDER),
-  // so the table shows a move of the game one step after the game says it, and the men's step of the game's own
-  // tick has already laid the action for the next tick: where that next tick is a whole step of his body (1 push
-  // in 4), the world drawn on the action's first tick carries no stamp yet, and the way's first share is drawn on
-  // the tick after, between two steps of his body. The mend is the order of the steps, the table's builder's item.
+  // the first share is drawn on the action's first tick, printed by seed") is the row after the whole nights' row.
+  // It was marked expected-fail by name while the cause stood. THE CAUSE, MEASURED then by a probe on three nights
+  // (not in the tree): on every one of those pushes the table's stamp said `mvFirst` = the action's first tick, and
+  // it was written by the table's step OF that tick. The engine stepped "things" (the table) before "game" and
+  // "men" (src/core/world.ts, SYSTEM_ORDER), so the table showed a move of the game one step after the game said
+  // it, and the men's step of the game's own tick had already laid the action for the next tick: where that next
+  // tick was a whole step of his body (1 push in 4), the world drawn on the action's first tick carried no stamp
+  // yet, and the way's first share was drawn on the tick after, between two steps of his body.
+  // THE MEND IS THE TABLE'S BUILDER'S (his ec77ab23, under agent/blender-table 1c03c4dd: "a man's push is shown on
+  // the game's own tick", a second system of the table in the game's slot after the game). READ BY ME on the merge
+  // of this line with 1c03c4dd, Dec 8, 2026, 5:14 AM MT, three whole nights, both
+  // tiers the same: a tick later on 0, 0, 0 of Vince's 27, 52, 49 pushes and 0, 0, 0 of Donnie's 39, 73, 62 by seed
+  // (before: 9, 11, 14 and 8, 17, 13); no stamp on the first tick in 0, 0, 0 for both. So the two count rows are
+  // pinned at 0 and the two marks are struck (the lead's B3491 (3), B3576 (2)).
   for (const who of MEN) {
     const f = nights.map((n) => n.firstTick[who]);
     const sum = (g: (x: (typeof f)[number]) => number): number => f.reduce((a, x) => a + g(x), 0);
@@ -174,15 +180,15 @@ describe("Vince's and Donnie's hands are at the stacks they put in the pot (B795
       }
     }, 900_000);
 
-    it(`${tier}: the first tick's read of the three whole nights is made, and its counts are the ones the row below says (Vince 9, 11, 14; Donnie 8, 17, 13)`, () => {
+    it(`${tier}: the first tick's read of the three whole nights is made, and its counts are the ones the row below says (Vince 0, 0, 0; Donnie 0, 0, 0; before the table's ec77ab23: Vince 9, 11, 14; Donnie 8, 17, 13)`, () => {
       const kept = FIRST_TICK_LATER.get(tier);
       expect(kept, "the whole nights' row above is read first").toBeDefined();
-      expect(MEN.map((who) => `${who} ${kept![who]!.later.join(", ")}`).join("; ")).toBe("Vince 9, 11, 14; Donnie 8, 17, 13");
+      expect(MEN.map((who) => `${who} ${kept![who]!.later.join(", ")}`).join("; ")).toBe("Vince 0, 0, 0; Donnie 0, 0, 0");
       // Every one of them is a push with no stamp of the table on the action's first tick, and every such push is one of them.
       for (const who of MEN) expect(kept![who]!.unstamped.join(", "), `${who}: pushes with no stamp on the first tick, by seed`).toBe(kept![who]!.later.join(", "));
     });
 
-    it.fails(`NOT MET (B3307 (3)): ${tier}: on every push of the three whole nights the way's first share is drawn on the action's first tick (read on the line: a tick later on 9, 11, 14 of Vince's pushes and 8, 17, 13 of Donnie's by seed, each a push whose stacks carry no stamp of the table on that tick; the mend is the table's order of steps)`, () => {
+    it(`${tier}: on every push of the three whole nights the way's first share is drawn on the action's first tick (B3307 (3); it was NOT MET until the table's ec77ab23 showed a man's push on the game's own tick: a tick later on 9, 11, 14 of Vince's pushes and 8, 17, 13 of Donnie's by seed)`, () => {
       const kept = FIRST_TICK_LATER.get(tier);
       expect(kept, "the whole nights' row above is read first").toBeDefined();
       const said = MEN.map((who) => `${who} ${kept![who]!.later.join(", ")} of ${kept![who]!.reaches.join(", ")}`).join("; ");
