@@ -136,12 +136,19 @@ export const wayHomeOf = (row: Readonly<SipRow>, step: number): number[] | null 
  * the going-over and the reach and not by the clip's own steps, stays out of the standing glass (B2623 (1) laid
  * the walk away for that) and inside 60 mm a drawn step; read on the trial by tests/men.sipcuts and the
  * whole-degree read.
+ *
+ * `MONEY_OUT_STEPS` (the lead's B3136 (3): "If either fails with 0 walk-out steps, read 3, 5, 7 and 9 steps and
+ * mail the least count at which both pass"): the steps of the walk away a money cutter keeps after the glass
+ * stands, of the clip's own, to the same ends as `wayHomeOf`'s. MEASURED with 0 on the trial's 4139029e
+ * (sipyaw --cuts): Vince 524 of 6,592 cuts by the game or a reaction with a point of the hand more than 2 mm
+ * inside the standing glass, the deepest 31.7 mm (rough; film 524, 31.2 mm); Donnie rough 884 of 6,720, 34.8 mm.
  */
-export const wayToStandOf = (row: Readonly<SipRow>, step: number): number[] | null => {
+export const MONEY_OUT_STEPS = 3;
+export const wayToStandOf = (row: Readonly<SipRow>, step: number, more: number = MONEY_OUT_STEPS): number[] | null => {
   if (step <= row.grab || step >= row.back) return null;
   const out: number[] = [];
-  if (step < row.top) for (let s = step - 1; s >= row.grab; s--) out.push(s);
-  else for (let s = Math.max(step, row.lowers) + 1; s <= row.back; s++) out.push(s);
+  if (step < row.top) for (let s = step - 1; s >= Math.max(0, row.grab - Math.min(more, OUT_MOST_STEPS)); s--) out.push(s);
+  else for (let s = Math.max(step, row.lowers) + 1; s <= Math.min(row.steps - 1, row.back + Math.min(more, OUT_MOST_STEPS)); s++) out.push(s);
   return out;
 };
 
