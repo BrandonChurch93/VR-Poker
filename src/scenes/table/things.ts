@@ -350,12 +350,14 @@ const FAR = 0.13;
 export const footprintHolds = (g: Thing, x: number, z: number, kind: Kind = kindOf(g.kind)): boolean => {
   const dx = x - g.p[0];
   const dz = z - g.p[2];
+  PILE_TALLY.holds++;
   if (Math.abs(dx) > FAR || Math.abs(dz) > FAR) return false;
   const d2 = dx * dx + dz * dz;
   if (kind.shape === "disc") return d2 <= (kind.size[0] / 2) ** 2;
   // Inside the circle that fits in the box: held, however the box is turned.
   const least = Math.min(kind.size[0], kind.size[2]) / 2;
   if (d2 <= least * least) return true;
+  PILE_TALLY.turns++;
   const yaw = yawOf(g.q);
   const c = Math.cos(yaw);
   const s = Math.sin(yaw);
@@ -375,9 +377,10 @@ export const pileUnder = (list: readonly Thing[], self: Thing): number => pileUn
  * whoever measures; the table reads neither. `edgeWalks` and `edgeThings`: the same count of the walk a falling
  * piece makes for a standing thing's edge to come down on (movePiece). `sameAsks`: how often, in a fall played
  * ahead, the rule was asked at the very place (x, z) it was last asked at; `sameLooks`: how often of those it
- * looked through the things again.
+ * looked through the things again. `holds`: how often a lying thing's outline was asked whether it holds a
+ * place (footprintHolds); `turns`: how often of those the thing's turn was worked out for it.
  */
-export const PILE_TALLY = { walks: 0, things: 0, edgeWalks: 0, edgeThings: 0, sameAsks: 0, sameLooks: 0 };
+export const PILE_TALLY = { walks: 0, things: 0, edgeWalks: 0, edgeThings: 0, sameAsks: 0, sameLooks: 0, holds: 0, turns: 0 };
 /** No place: `pileAt` asks of a place the thing is not at yet. */
 const NOT_THERE_YET = 1e9;
 /** How far the ranking card under a thing, or under what it lies on, holds it up now (`liftOverCard`); 0 for most. */
