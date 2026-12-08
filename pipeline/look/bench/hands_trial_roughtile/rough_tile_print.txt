@@ -1,0 +1,54 @@
+The rough tier's sleeve above the elbow: the sheet pulled long against a tile that comes round. A trial; nothing here
+is on agent/blender-hands. Written Dec 8, 2026, 1:49 PM MT by hands_unit_twentyfive.
+
+Stills (rough, Sal, the trial press place pat:40:60:-60:20, the seat's eye, 1360 x 765, JPEG q90 of the tool's PNG):
+  rough_pat_40_60_-60_20_seat_618947ed.jpg   from 618947ed132e301ebfdc09ea0b4f424847eed6e6 (the read tree and the timing tool, no tile), 0 changes
+  rough_pat_40_60_-60_20_seat_eb62abcc.jpg   from eb62abcc8c613d706ea17b1d4d5e4c20d076bc7f (the same tree with the tile), 0 changes
+  the two _time.json files beside them hold the ms of each of the 5 draws.
+
+MEASURED, the cost on the software drawer of this machine (the seat's still drawn 5 times more after the first):
+  no tile  (618947ed): 9518, 4782, 4715, 4885, 4864 ms, middle 4864; 80 draws, 179,609 triangles, 1 sample
+  the tile (38813741, 1 lookup more a px): 9666, 4999, 4766, 4744, 4903 ms, middle 4903
+  the tile (eb62abcc, 2 lookups more a px): 10660, 5154, 4911, 5024, 4712 ms, middle 5024; 80 draws, 179,609 triangles, 1 sample
+  so 0 draws more, 0 triangles more, 1 picture more (267,054 bytes, 512 x 256); the middle of five is 160 ms (3.3 in 100)
+  more with the spread inside one run 170 to 312 ms: the difference is inside the run's own spread.
+  The first draw of each run holds the programs' build (9518 against 10660 ms): one run each, not a measure.
+
+MEASURED, the picture (the piece above the elbow in view, 57,458 px, 2 px in from its edge):
+  px that differ by more than 8 of 255 between the two stills: 38,963; on the cloth above 0.24 m 38,308; on the cloth
+  below it 0; on the hand 0; elsewhere 655, every one within 2.8 px of the cloth's edge.
+  The fine part (Lum less a 4 px blur), its likeness to itself moved 1, 2, 4, 8 px ALONG the arm:
+     sheet pulled long 0.90, 0.83, 0.53, 0.08 (first under 0.5 at 5 px);  tile 0.28, -0.17, 0.21, -0.17 (at 1 px)
+  the same ACROSS the arm: sheet 0.13, -0.47, 0.21, -0.11;  tile 0.13, -0.37, 0.20, -0.10 (both at 1 px)
+  Lum of the piece: sheet 48.5; tile 50.2. Fine part's sd: sheet 12.23; tile 11.56.
+  The before still drawn now against the one of 12:37 PM from f21c901e: 0 px differ by more than 8.
+
+MEASURED, a fault of the first build and its mend: on 38813741 the piece read Lum 62.3 against the sheet's 48.5, because
+  the tile was mixed in after the block src/world/lights.ts puts after the sheet's lookup (the light's grade of the
+  cuff), so it went without the grade. On eb62abcc the tile goes in before the sheet's own lookup as a share of the
+  sheet's colour (the sheet read once more), and row (c) of tests/hands.sleeve-tile.test.ts reads that order.
+
+MEASURED, the tile itself (public/models/hands/sleeve-tile.rough.png, cut by pipeline/blender/hands/cut_sleeve_tile.py
+  from the plain rows of the sleeve's island, columns 736 to 1247, which come round in exactly 512):
+  Lum 88.7, sd 29.83; its broad part (a blur a sixteenth of the tile wide) sd 3.23, 0.012 of its variance, lightest
+  96.4, darkest 80.9. It comes round every 143.9 mm along the arm and once round the arm; 4.1 times along the piece in
+  view in this still.
+UNKNOWN: whether the broad part's coming round is seen in the still. My fold of the still by the tile's place read
+  alike on both stills (0.298 without the tile, 0.231 with it), so it reads the lamp's fall across the arm, not the tile.
+UNKNOWN: px changed at the rest pose (the tile takes over between 0.24 and 0.27 m by the place along the arm alone,
+  not by the stretch). Not drawn.
+UNKNOWN: ms on a real card. The software drawer is the only one on this machine.
+
+What still differs, and notes for the next trial:
+  - Only the colour is tiled. The sheet's normal and roughness stay pulled long on the piece.
+  - The tile holds none of the cuff band's thread rows (rows 651 to 751 of the island are left out). On FILM's repeated
+    kind the cuff band's thread rows come round once a tile: that is film's row (B3944 (3)), not mended here.
+  - The trial branch agent/blender-hands-trial-roughtile (8310cd08, then 3fc915fd) stands on a tree with an older rough
+    sheet (hand glb 1,600,348 bytes against the read tree's 1,779,968), so the tile was cut again on the read tree
+    (312ab297); the two branches' tiles differ (319,266 against 267,054 bytes).
+  - Row (b) of the new test (the tile's seam) was first written as "at most 1.10 of the mean step" and read 1.18 across
+    columns on the first cut; it was rewritten before any commit as "at most the largest step between neighbours
+    inside the tile". No row that existed before this trial was changed.
+  - In a node test with no document and no loadTile handed in, src/hands/built.ts asks for no tile: the tests that
+    existed are untouched. The tile is not in src/core's prefetch list (the lead's folder, read only).
+  - Film is untouched: the tile is asked for on rough only.
