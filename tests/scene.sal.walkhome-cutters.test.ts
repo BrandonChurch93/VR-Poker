@@ -64,6 +64,19 @@ const WRIST_MOST_MM = 60;
 /** A PIN, not a bar: the most a drawn step over 60 mm exceeds the cutter's own step on a named walk (mm). */
 const NAMED_EXCESS_PIN_MM = 30.0;
 const BEFORES_STEPS = 9;
+/**
+ * A PRINT, no bar (the lead's B3321 (2), Dec 8, 2026): under the first cutter ("call for the cards", who moves a
+ * wrist under 1 mm a step of his own) the row's own numbers for the sips cut at their steps 1 and 2, the first
+ * 10 drawn steps from the cut, right and left; so that the day's read stands beside the scratch logs of Dec 7,
+ * 2026, 2:44 PM MT (2.3 and 6.9 mm on one build; 167.8 mm right and 203.5 or 194.1 mm left for sip.1 and sip.3
+ * on two builds no longer named).
+ * A SECOND PRINT, no bar (the lead's B3336, Dec 8, 2026), under each of the 11 cutters, over all its cut points
+ * from the cut on: each wrist's largest drawn step with the cutter's own step on that tick and the difference,
+ * and the step furthest over the cutter's own (what the bar reads: 60 mm, and 60 mm over the cutter's own).
+ */
+const PRINT_CUTTER = 0;
+const PRINT_CUT_STEPS = 2;
+const PRINT_DRAWN_STEPS = 10;
 const WALK_STEPS = 64;
 /** The action the sip began after, run whole, and its length in puppet steps (seed 2, tick 4,484). */
 const FIRST = { action: "deal", variant: 1, steps: 72 };
@@ -244,6 +257,8 @@ describe("B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with p
           money.steps += 1;
           if (most > 0) money.under += 1;
         };
+        const largest: { R: Over | null; L: Over | null } = { R: null, L: null };
+        const furthest: { R: Over | null; L: Over | null } = { R: null, L: null };
         const over: Over[] = [];
         const points = new Set<string>();
         let cutPoints = 0;
@@ -265,6 +280,7 @@ describe("B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with p
             const homing = { ...sipB, cutAt };
             const label = `${name} cut at step ${c}`;
             let hasPrev = false;
+            const shown = ci === PRINT_CUTTER && c <= PRINT_CUT_STEPS ? { R: [] as string[], L: [] as string[], ownR: [] as string[], ownL: [] as string[] } : null;
             for (let tick = cutAt - k; tick <= cutAt + WALK_STEPS * k; tick += k) {
               world.tick = tick;
               plainWorld.tick = tick;
@@ -312,6 +328,14 @@ describe("B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with p
                   const mm = cur[h].distanceTo(prev[h]) * 1000;
                   const own = tick > cutAt ? plainCur[h].distanceTo(plainPrev[h]) * 1000 : 0;
                   const o: Over = { cut: c, label, hand: h, mm, own, after: (tick - cutAt) / k };
+                  if (tick >= cutAt) {
+                    if (shown && shown[h].length < PRINT_DRAWN_STEPS) {
+                      shown[h].push(mm.toFixed(1));
+                      shown[`own${h}`].push(own.toFixed(1));
+                    }
+                    if (!largest[h] || mm > largest[h]!.mm) largest[h] = o;
+                    if (!furthest[h] || mm - own > furthest[h]!.mm - furthest[h]!.own) furthest[h] = o;
+                  }
                   if (mm > WRIST_MOST_MM && c >= BEFORES_STEPS && (!namedWorst || mm - own > namedWorst.mm - namedWorst.own)) namedWorst = o;
                   if (mm > WRIST_MOST_MM && mm > own + WRIST_MOST_MM) {
                     over.push(o);
@@ -324,8 +348,13 @@ describe("B2105 (3) + B2108: the walk home of Sal's cut sip under cutters with p
               }
               hasPrev = true;
             }
+            if (shown) console.log(`CUT POINT, cut by "${cutter.action}" | ${label} | the first ${PRINT_DRAWN_STEPS} drawn steps from the cut, mm | R ${shown.R.join(" ")} | the cutter's own R ${shown.ownR.join(" ")} | L ${shown.L.join(" ")} | the cutter's own L ${shown.ownL.join(" ")}`);
           }
         }
+        const sayOver = (o: Over | null, h: "R" | "L"): string => (o ? `${say(o)}, ${(o.mm - o.own).toFixed(1)} mm over it` : `hand_${h} none`);
+        console.log(
+          `CUT POINTS, cut by "${cutter.action}"${cutter.look ? ", his look on Vince" : ""}${cutter.line ? ` as he begins to say ${cutter.line.id}` : ""}, over all ${cutPoints} cut points, from the cut on: the largest drawn step of each wrist: ${(["R", "L"] as const).map((h) => sayOver(largest[h], h)).join("; ")}. The step furthest over the cutter's own: ${(["R", "L"] as const).map((h) => sayOver(furthest[h], h)).join("; ")}`,
+        );
         const namedExcess = namedWorst ? (namedWorst as Over).mm - (namedWorst as Over).own : 0;
         const named = over.filter((o) => o.cut >= BEFORES_STEPS);
         const early = over.filter((o) => o.cut < BEFORES_STEPS);
