@@ -422,6 +422,14 @@ const headShareOf = (g: number, comfort: number, max: number, share: number): nu
   return Math.sign(g) * Math.min(max, Math.max(share * mag, mag - comfort));
 };
 
+/**
+ * B3271 (2)(a): m134 (0.80 headShare, 10 deg eyeComfortDegrees.yaw) was Donnie's sheet looking at You;
+ * Sal and Vince keep config faces.live.headShare (0.60) and eyeComfortDegrees.yaw (22) until a sheet of their own says otherwise.
+ */
+export const HEAD_SHARE_BY_MAN: Partial<Record<ManName, { headShare: number; eyeComfortYawDeg: number }>> = {
+  Donnie: { headShare: 0.8, eyeComfortYawDeg: 10 },
+};
+
 export interface LookOut {
   eyes: { left: Turn; right: Turn };
   /** Each eyeball's own angle the aim takes off (radians); only when a look is laid and the head carries them. */
@@ -596,11 +604,14 @@ export const lookAtTick = (
   };
   const bodyDownPitch = Math.atan2(-seat.forward[1], Math.hypot(seat.forward[0], seat.forward[2]));
   const maxHeadDown = Math.min(L.headMaxDegrees.down * RAD, Math.max(0, MAX_DOWN_HEAD_PITCH_DEG * RAD - bodyDownPitch));
+  const manShare = HEAD_SHARE_BY_MAN[man];
+  const headShare = manShare ? manShare.headShare : L.headShare;
+  const eyeComfortYaw = (manShare ? manShare.eyeComfortYawDeg : L.eyeComfortDegrees.yaw) * RAD;
   const headOf = (g: Turn) => {
     const s = shouldersOf(g.yaw);
     return {
-      yaw: headShareOf(g.yaw - s, L.eyeComfortDegrees.yaw * RAD, L.headMaxDegrees.yaw * RAD, L.headShare),
-      pitch: g.pitch >= 0 ? headShareOf(g.pitch, L.eyeComfortDegrees.down * RAD, maxHeadDown, L.headShare) : headShareOf(g.pitch, L.eyeComfortDegrees.up * RAD, L.headMaxDegrees.up * RAD, UPWARD_HEAD_SHARE),
+      yaw: headShareOf(g.yaw - s, eyeComfortYaw, L.headMaxDegrees.yaw * RAD, headShare),
+      pitch: g.pitch >= 0 ? headShareOf(g.pitch, L.eyeComfortDegrees.down * RAD, maxHeadDown, headShare) : headShareOf(g.pitch, L.eyeComfortDegrees.up * RAD, L.headMaxDegrees.up * RAD, UPWARD_HEAD_SHARE),
     };
   };
   let shoulders: { yaw: number };
