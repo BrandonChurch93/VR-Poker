@@ -23,7 +23,7 @@ import cigarSteps from "./cigar.json";
 import glassSteps from "./glass.json";
 import puffSteps from "./puff.json";
 import { actFor, HOME_PERFORMANCE, performanceAt, playedFor, stepTicksOf, type CigarStepsRow, type Now } from "./played";
-import { makeServeRig, servePlanAt, type ServePlan } from "./serve";
+import { makeServeRig, serveLeanAt, type ServePlan } from "./serve";
 import { makeTakeOffTracker, type ShopTakeOff } from "./takeoff";
 import { makeSipRig, RIGHT_CLEAR_CUSHION_M, SIP_LIPS_WINDOWS, sipLipsWeight, type RightClear } from "./sip";
 import { moneyLiftShare, moneyOnWay, moneyTopWithWay, type MoneyOnWay } from "./moneyway";
@@ -256,6 +256,11 @@ export interface Shown {
   look: number;
   /** What was done, in the order it was done: the tests read it. */
   order: string[];
+  /**
+   * The mix he was posed from, null where `now` alone posed him: the pose under the chain and the poses laid over
+   * it, newest first, each laid over the mix below it by its weight. The row of ./plan.ts reads it (B2923 (3)).
+   */
+  mix: { base: Now; chain: { pose: Now; weight: number }[] } | null;
 }
 export interface BuiltSal {
   /** Everything of his hangs under this; place it in the room with `seatSal`. */
@@ -274,6 +279,12 @@ export interface BuiltSal {
   drawAt(world: Readonly<FaceWorld>, tick: number, options?: DrawOptions): Shown;
   /** Step 1 alone: the performance's pose on every bone. */
   pose(name: string, step: number): void;
+  /**
+   * True where two steps are the same pose (every bone within 0.1 mm and the same turn, and his right hand's rest
+   * weight the same): what the mix asks before it eases a start. For `npm run sal:headsteps`, which writes it down
+   * for code that holds no file (B2923 (3)). It leaves the bones posed at one of the two.
+   */
+  posesMatch(a: Now, b: Now): boolean;
   /** Disposes every geometry, material, and owned texture under `root` and detaches it from its parent. */
   dispose(): void;
 }
@@ -326,6 +337,7 @@ const DISPOSED_SHOWN: Shown = {
   cigar: "head",
   look: 1,
   order: [],
+  mix: null,
 };
 
 const clipsOf = (root: THREE.Object3D, animations: readonly THREE.AnimationClip[], stepHz: number): Map<string, Clip> => {
@@ -1756,13 +1768,20 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     let isTakeOffPlan = false;
     if (!play) {
       const worldThings = (safeWorld as { things?: { list?: readonly Thing[] } }).things?.list;
-      const shopServe = s.action === "serve" ? ((safeWorld as { shop?: { serve?: ShopServe | null } }).shop?.serve ?? null) : null;
-      if (shopServe) {
+      // B3114: the lean comes in from the start of his "serve", goes out under an action that cuts it, and goes on
+      // after the shop has ended its serve until his hand is home (./serve.ts `serveLeanAt`): no step at a seam.
+      const liveServe = (safeWorld as { shop?: { serve?: ShopServe | null } }).shop?.serve ?? null;
+      const served = serveLeanAt(s, liveServe, worldThings, safeTick, c, () => serveRig.measureRestShoulders(), serveRig.palmReachM);
+      let leanRad = 0;
+      if (served && served.plan) {
         takeOffTracker.reset();
-        servePlan = servePlanAt(shopServe, worldThings, safeTick, c, serveRig.measureRestShoulders(), serveRig.palmReachM);
+        servePlan = served.plan;
+        leanRad = served.leanRad;
       } else {
         const shopTakeOff = (safeWorld as { shop?: { takeOff?: ShopTakeOff | null } }).shop?.takeOff ?? null;
-        if (shopTakeOff) {
+        // B3291 (2): asked also on a tick the shop names nothing, while the tracker holds the run back of a take-off
+        // called off before the touch (`held`): the shop's field is null from the call on, the reach runs back.
+        if (shopTakeOff || takeOffTracker.held()) {
           body.holds.L.getWorldPosition(restHoldV);
           const holdL: [number, number, number] = [restHoldV.x, restHoldV.y, restHoldV.z];
           body.holds.R.getWorldPosition(restHoldV);
@@ -1777,8 +1796,10 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           );
           isTakeOffPlan = servePlan !== null;
         }
+        // A take-off's lean is its own; else the lean of a serve another action has cut, on its way out.
+        leanRad = servePlan ? servePlan.leanRad : served ? served.leanRad : 0;
       }
-      if (servePlan) serveRig.applyLean(servePlan.leanRad);
+      if (leanRad > 0) serveRig.applyLean(leanRad);
     }
     // 2. The face. The seat is his own, at this tick, before any look: the point between his eyes, and the way
     // the bone `head` faces and its up as the action left them.
@@ -2392,7 +2413,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       }
     }
     // B1000 (2): while the cigar is still gliding from a hand toward the lips, it is NOT back in his mouth yet.
-    return { now, face, cigar: cigarGlide ? cigarGlide.hand : want, look, order };
+    return { now, face, cigar: cigarGlide ? cigarGlide.hand : want, look, order, mix: blendBase && blendChain.length > 0 ? { base: blendBase, chain: blendChain.map((c) => ({ pose: c.pose, weight: c.weight })) } : null };
   };
 
   const collectMaterialTextures = (m: THREE.Material, out: Set<THREE.Texture>): void => {
@@ -2449,7 +2470,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     root.parent?.remove(root);
   };
 
-  const man: BuiltSal = { root, body, head, names, clips, bones, cigar, stepped: options.stepped !== false, drawAt, pose, dispose };
+  const man: BuiltSal = { root, body, head, names, clips, bones, cigar, stepped: options.stepped !== false, drawAt, pose, posesMatch, dispose };
   return man;
 };
 

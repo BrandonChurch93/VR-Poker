@@ -1,0 +1,123 @@
+{
+ "about": "Made by `npx tsx src/scenes/men/headtable.tool.ts` from the body's and the head's files. Do not edit by hand. For world.men.<man>.headDrawn (src/scenes/men/headsum.ts; the lead's B2943 (2), B2948, B3338 (1)). `spine`: the bones from the first to `chest`, whose turns on every step are the arms' table's (arms.json). `neck`, `head`, `mount`: where each hangs under the one before (`at`, metres) and its own turn (`q`: x, y, z, w); no performance of the file moves them. `middleOwn`, `halfM`: the middle and the half sizes of the box of the head's drawn points (the meshes head and hair, a marked neck's skirt left out; `boxOf` says what was counted) in the head root's own axes, from the film head; in z the half depth of the skin at and above the eyes. `eyesOwn`: his eyeballs there. `numbers`: what the face player is told of his head. `sips`: his sips' rows as his drawer reads them from the clips as posed (src/scenes/men/sip.ts). `roughApart`: how far the rough head's middle and half sizes stand off, metres. tests/men.headdrawn.test.ts holds it equal to the files.",
+ "from": {
+  "body.film": "public/assets/men/donnie-body.film.glb blob 2784b3f5be0914a21c031af97dd7e1f6ae1b5555",
+  "body.rough": "public/assets/men/donnie-body.rough.glb blob 1d932e15f53e7a9dcc0123b4de949c7e467d1a6e",
+  "head.film": "public/assets/men/donnie-head.film.glb blob 402b828690d96d0d546b286cb39d9f9613a9eca1",
+  "head.rough": "public/assets/men/donnie-head.rough.glb blob 87ba5dbdfcf2301db33124d45a8f6a7847a1d2fc"
+ },
+ "spine": [
+  "root",
+  "hips",
+  "spine_1",
+  "spine_2",
+  "chest"
+ ],
+ "neck": {
+  "at": [
+   0,
+   0.160088,
+   0
+  ],
+  "q": [
+   -0.043784,
+   0,
+   0,
+   0.999041
+  ]
+ },
+ "head": {
+  "at": [
+   0,
+   0.105156,
+   0
+  ],
+  "q": [
+   0.027242,
+   0,
+   0,
+   0.999629
+  ]
+ },
+ "mount": {
+  "at": [
+   0,
+   0.095,
+   0.02
+  ],
+  "q": [
+   0,
+   0,
+   0,
+   1
+  ]
+ },
+ "middleOwn": [
+  -0.00027,
+  -0.0216,
+  -0.02728
+ ],
+ "halfM": [
+  0.12824,
+  0.1984,
+  0.14209
+ ],
+ "boxOf": [
+  "hair 10542 of 10542 points",
+  "head 12499 of 12499 points"
+ ],
+ "eyesOwn": {
+  "left": [
+   0.04279,
+   0.00157,
+   0.05292
+  ],
+  "right": [
+   -0.04409,
+   0.00009,
+   0.05268
+  ]
+ },
+ "numbers": {
+  "eyeTurnDegrees": {
+   "in": 30,
+   "out": 32,
+   "up": 22,
+   "down": 26
+  },
+  "blinkShutAt": {
+   "left": 1,
+   "right": 1
+  }
+ },
+ "sips": {
+  "donnie.action.sip.1": {
+   "grab": 6,
+   "back": 29,
+   "steps": 36,
+   "top": 15,
+   "lowers": 20
+  },
+  "donnie.action.sip.2": {
+   "grab": 5,
+   "back": 28,
+   "steps": 34,
+   "top": 14,
+   "lowers": 19
+  },
+  "donnie.action.sip.3": {
+   "grab": 6,
+   "back": 31,
+   "steps": 38,
+   "top": 15,
+   "lowers": 22
+  }
+ },
+ "roughApart": {
+  "middleM": 0.00114,
+  "halfM": 0.00036,
+  "boxOf": [
+   "head 6772 of 6772 points"
+  ]
+ }
+}

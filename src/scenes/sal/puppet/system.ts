@@ -17,7 +17,7 @@ import { heldLookPoint } from "../../men/lookbound";
 import { glanceOf, GLANCE_TICKS, HANDS_ACTIONS, noteTalk, saidToOf, tableLookOf } from "../../men/saidto";
 import { cardsOf, handOf } from "../../table/cards";
 import { serveWayOf } from "../../table/bought";
-import { servedThingOf } from "../built/serve";
+import { serveAfterOf, servedThingOf } from "../built/serve";
 import { ACTIONS, LOOK_VARIANTS, PLAIN_MOVE, pushVariantFor, runMostSeconds, safeActionOf } from "./actions";
 import { drawRoundOf, placeAndCount, rowSeconds } from "./rowseconds";
 import { HOMING_STEPS, type Character } from "./character";
@@ -778,7 +778,13 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
           start(s, "serve", [shopServe.uid, shopServe.phase], T, world, ctx, k);
         }
       } else if (s.action === "serve") {
-        start(s, "idle", [], T, world, ctx, k);
+        // B3114: the shop ends its serve on the tick the thing comes to rest, and his hand and his trunk are then
+        // still out over the felt (MEASURED, night.later seed 1987, clippers: his rest began 59 ticks before the
+        // serve's plan had him home, and the drawn crown stepped 272.1 mm in one tick). He stays in "serve" until
+        // the plan, made again from the thing's kept numbers, has him home (../built/serve.ts `serveAfterOf`).
+        // An action of the game cuts it as before.
+        if (serveAfterOf(world.things.list, T) === null) start(s, "idle", [], T, world, ctx, k);
+        else if (s.actionUntil <= T) s.actionUntil = T + k;
       }
     }
     // A man does not speak with the glass or his hand at his mouth (the lead's ruling B231, a trial, and his
