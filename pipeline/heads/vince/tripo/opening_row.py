@@ -11,7 +11,12 @@ On the pair's paint (the seat's eye, 13.3 degrees upright, 1280 by 720), both ti
 own parts and of the skin behind the line (the paint's colours for the upper row, the lower row, tongue, gums, lining,
 and blue). Its width is the count of columns that hold such px; its height in a column is from the topmost to the
 lowest such px; written: the greatest height, the height at the middle column of the upper row, and each as a share of
-the width. On the copy there is no paint: inside copyMouthBox the opening's px are the teeth (red less blue under
+the width. THE BLEND PX: where one triangle of the mouth's inside has corners of two parts the paint mixes their two
+colours across it, and such px are none of the colours above (on the rough tier a band of them 34 px tall lies between
+the tongue and the lower row at the middle column and cut the opening in two there: read without them the height at
+the middle was 41 px where the opening stands 84 px tall). So a px that lies in its column between two px of the
+opening, with no px of the skin before the line (paintSkin, give 6) between those two, is the opening's too; how many
+such px were taken in, and the height at the middle without them, are written beside. On the copy there is no paint: inside copyMouthBox the opening's px are the teeth (red less blue under
 teethRedLessBlueUnder, least of the three over teethLeastOver) and the dark (Lum under copyDarkUnderLum); the tongue
 between them needs no reading, since a column's height runs from its topmost to its lowest such px. On both, the opening is the one piece of such px that holds the upper row (the stick and stray px are left out). The copy is seen
 from the front and the still from the seat, 17.8 degrees to one side: the widths are not alike by that much (cos 17.8
@@ -41,7 +46,15 @@ def pair(work, tier):
     c = U.K["cut"]; P = np.asarray(Image.open("%s/paint/vince_%s_cam_laugh.png" % (work, tier)).convert("RGB")).astype(int)[c[1]:c[3], c[0]:c[2]]; r, g, b = P[..., 0], P[..., 1], P[..., 2]
     tint = (b - r > 16) & (b - g > 8); mag = (r > 150) & (b > 150) & (g < 110) & ~tint; red = (r - g > 110) & (r - b > 110) & ~mag; green = (g - r > 40) & (g - b > 60)
     yel = (r > 180) & (g > 170) & (b < 140); white = (r > 225) & (g > 205) & (b > 205) & (abs(g - b) < 12)
-    return read(red | green | mag | yel | white | tint, red)
+    op = red | green | mag | yel | white | tint; s = U.K["paintSkin"]; skin = (abs(r - s[0]) <= 6) & (abs(g - s[1]) <= 6) & (abs(b - s[2]) <= 6)
+    full = op.copy()                                                            # the blend px: see the head of this file
+    for x in np.nonzero(op.any(0))[0]:
+        ys = np.nonzero(op[:, x])[0]
+        for y0, y1 in zip(ys[:-1], ys[1:]):
+            if y1 - y0 > 1 and not skin[y0 + 1:y1, x].any(): full[y0 + 1:y1, x] = True
+    out = read(full, red); bare = read(op, red)
+    if out is not None: out["blendPxTakenIn"] = int(full.sum() - op.sum()); out["heightAtTheMiddleWithoutTheBlendPx"] = None if bare is None else bare["heightAtTheUpperRowsMiddlePx"]
+    return out
 
 
 def copy(png):
