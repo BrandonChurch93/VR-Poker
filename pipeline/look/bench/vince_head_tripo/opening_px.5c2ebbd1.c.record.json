@@ -1,0 +1,17 @@
+{
+ "what": "The mouth's opening on the laugh's still, in px of the 1280 by 720 still at 13.3 degrees (lead's B2969 (2)(a): no share may deepen it). By the painted still alone: a px of the opening is one that is not the skin before the lips' line (not the paint's grey). Depth: the greatest count of such px in one column, rows 410 to 640, over the columns 560 to 690 (the strip over the upper row; the stick stands right of it). Width: from the leftmost to the rightmost px of the box 430-790 by 410-640 that shows the skin behind the line, a tooth of the upper row or one of the lower.",
+ "rows": {
+  "film": {
+   "depthPx": 109,
+   "atColumn": 598,
+   "widthPx": 306,
+   "depthOnWidth": 0.3562
+  },
+  "rough": {
+   "depthPx": 108,
+   "atColumn": 613,
+   "widthPx": 294,
+   "depthOnWidth": 0.3673
+  }
+ }
+}
