@@ -14,3 +14,12 @@ b08c7556 (the same parent, an older pair) was never pushed and is lost. `node_mo
 (same package-lock.json) and is named in `.git/info/exclude`, so that a still's record counts 0 files that differ.
 Sparse list of both scratch trees: `/*`, without `/references/` (the page tree keeps `/references/approved/` for the commit
 hook), `/pipeline/look/**/*.png|jpg|mp4`, `/audio/**/*.wav`, `/audio/music/source/`.
+- stills_by_jobs.sh JOBS SDIR PORT: draws one still a line of JOBS
+  (name|tier|head file|drawer|fov|face name|shapes JSON) on the page
+  tree; run from scratch as /dev/shm/rr3/st.sh.
+- gate_on_trial_named.sh K [more tests]: the gate on fitted trial K
+  (K=base lays nothing); run from scratch as /dev/shm/g/gate2.sh.
+- scowl_shapes.ts: prints the shapes of Donnie's scowl as
+  tests/faces.smile-scowl.test.ts samples it (npx tsx, in the join).
+- f1_sheet_rows.py: rows file for lot_sheet.py of the frown sheet.
+- jobs/: the jobs files and the faces file the stills were drawn by.
