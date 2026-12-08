@@ -57,8 +57,8 @@ export const SLEEVE = {
    * at most farStretchMost times its built length.
    */
   farStretch: true,
-  farFromM: 0.8,
-  farToM: 1.05,
+  farFromM: 0.9,
+  farToM: 1.1,
   farStretchMost: 16,
   /**
    * The drawn sleeve does not jump (ruling B866, 1). The solved elbow can swing far in one tick as a hand turns over
@@ -549,7 +549,8 @@ export const armAim = (side: HandSide, wrist: ArmPose, c: ShowcaseConfig = confi
 /**
  * TRIAL (the lead's B3258, 2): how far a reach is a far one, 0 to 1. With the wrist no further than SLEEVE.farFromM
  * from the shoulder, 0: the sleeve as it was (its end and the thinning there are out of the seat's picture, ruling
- * B866; the farthest knock stands 0.72 to 0.85 m from the shoulder). From SLEEVE.farToM on, 1: the wrist stands
+ * B866; MEASURED over the player's script on hand.whole, 9,300 ticks, seeds 1987, 2, 5 and 9: a wrist stands at most
+ * 0.849 m from its shoulder). From SLEEVE.farToM on, 1: the wrist stands
  * further from the player than the built sleeve is long, and its thinned end hung in the picture between the hand
  * and the seat (to a man's head: 1.0 to 1.5 m). There the upper-arm piece is turned at the elbow onto the line to
  * the player's own shoulder and drawn longer along it, so that its whole cloth ends at the shoulder (ArmAim.stretch).
