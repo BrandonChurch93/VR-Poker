@@ -249,9 +249,9 @@ describe("B2554: Sal laugh-peak eye opening arch share, lower-lid sag/width, and
         }
       }, 180000);
 
-      // B2554: Unmet bar on shipped B (film 0.372 / 0.479, sag/w 0.086 / 0.092; rough 0.311 / 0.298, sag/w 0.058 / 0.059).
-      // Weights alone cannot reach >= 0.65; owed by Sal's head builder (B2555) for the lower-lid shapes.
-      it.fails("arch share >= 0.65 and lower-lid sag/width <= 0.05 on both eyes", () => {
+      // B2554 / B2898 (2): Arch share >= 0.65 and lower-lid sag/width <= 0.05 met on Sal's fitted head pair
+      // (9795b812 on 5e7c5e7b2, in whole-game-inhand 7a4f9e5cf / d520db2f0); it.fails struck per B2898 (2).
+      it("arch share >= 0.65 and lower-lid sag/width <= 0.05 on both eyes", () => {
         expect(read.eyeR.archShare, `${tier} eyeR archShare`).toBeGreaterThanOrEqual(0.65);
         expect(read.eyeL.archShare, `${tier} eyeL archShare`).toBeGreaterThanOrEqual(0.65);
         expect(read.eyeR.sagOverWidth, `${tier} eyeR sag/w`).toBeLessThanOrEqual(0.05);
