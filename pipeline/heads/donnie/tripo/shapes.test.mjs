@@ -2696,3 +2696,43 @@ describe("Donnie's chin at his laugh's peak from the seat, by reader ty8's rules
     }
   }
 });
+
+/**
+ * B3843 (1) as the lead set it again in B3857 (1), row first: the 1 px saw-tooth both readers of sheet m249 named at the lower lip's
+ * left corner at the hold. On the head as the join's fit lays the mouth's piece into it (fitted_by_the_joins_fit_film.json names the
+ * fitted file made from this folder's film head), drawn from the seat at the hold with 26.3 handed to setCamera, in the box
+ * 715,520 to 750,540: trace_box.py says what each px shows and lining_px_light_and_dark_in_a_box.py counts, for the mouth's piece
+ * (part 5, the hollow's wall; parts 3 and 4 if they stand there), THE CHANGES (along a picture row, two neighbour px of ONE triangle of
+ * the piece, one under Lum 100 and one not, on a paint that is one Lum there) and the px of the skin's front that have the piece
+ * within 0.5 mm behind them. The bars are the lead's (B3857 (1)): 0 changes and 0 such px. That the hollow shows at the opening's
+ * corner is no fault and is held to no bar (the mouth is open at the hold). The mend is the second mouth's, not the head's: no head
+ * file is changed for this row. The row reads one drawer (gl) and does not say how the lip looks.
+ */
+describe("Donnie's lower lip's left corner at the hold on film, the mouth's piece behind the lip's skin (B3843 (1), B3857 (1))", () => {
+  const read = () => {
+    const r = JSON.parse(readFileSync(`${DIR}/lining_px_light_and_dark_at_the_lower_lips_left_corner_fitted_pair_film_hold_gl.json`, "utf8"));
+    const f = JSON.parse(readFileSync(`${DIR}/fitted_by_the_joins_fit_film.json`, "utf8"));
+    const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.film.glb`)).digest("hex");
+    expect(f.raw.sha256, "the fitted file is made from this folder's film head").toBe(own);
+    expect(r.head.sha256, "the reading is of that fitted file").toBe(f.fitted.sha256);
+    expect(r.box).toEqual([715, 520, 750, 540]);
+    expect(r.camera.fovDeg).toBe(26.3);
+    expect(r.darkIsLumUnder).toBe(100);
+    return r;
+  };
+  const piece = (r) => Object.entries(r.liningTriangleRows).filter(([, v]) => v.kind.startsWith("the mouth's piece"));
+  it("film, the hold, 26.3 handed to setCamera, gl: 0 places where neighbour px of one triangle of the mouth's piece stand light and dark", () => {
+    const r = read();
+    const rows = piece(r);
+    const changes = rows.reduce((n, [, v]) => n + v.changesAlongTheRows, 0);
+    console.log(`donnie tripo head, film fitted ${r.head.sha256.slice(0, 8)}, the hold, box ${r.box}: the mouth's piece shows in ${rows.reduce((n, [, v]) => n + v.px, 0)} px on ${rows.length} triangles (${rows.map(([k, v]) => `row ${k} ${v.px} px, ${v.changesAlongTheRows} changes`).join("; ")}); changes in all ${changes} (bar 0)`);
+    expect(rows.length).toBeGreaterThan(0);
+    expect(changes).toBe(0);
+  });
+  it("film, the hold, 26.3 handed to setCamera, gl: 0 px of the skin's front with the mouth's piece within 0.5 mm behind it", () => {
+    const r = read();
+    console.log(`donnie tripo head, film fitted ${r.head.sha256.slice(0, 8)}, the hold, box ${r.box}: ${r.skinsFrontPxWithALiningWithinMmBehind.px} px of the skin's front (of ${r.pxByKind["the skin's front"]}) with the piece within ${r.skinsFrontPxWithALiningWithinMmBehind.mm} mm behind (bar 0)`);
+    expect(r.skinsFrontPxWithALiningWithinMmBehind.mm).toBe(0.5);
+    expect(r.skinsFrontPxWithALiningWithinMmBehind.px).toBe(0);
+  });
+});
