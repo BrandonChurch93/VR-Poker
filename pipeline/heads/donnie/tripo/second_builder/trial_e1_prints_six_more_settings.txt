@@ -1,0 +1,36 @@
+in ecafd11e out 7f41ee17 bytes 9909776; k 0.5 whole 24.0 reach 32.0 under 3.0; rows written 655 (188 at weight 1) of 9535 the shape holds; triangles 1207
+  laughPeakA62f: out from in most 2.424 mm, median 0.201, over 0.1/0.5/1 mm 416/231/149; faces: largest turn 172.62 deg, over 90: 11, area ratio 0.0 to 11.9615
+  closedSmile: out from in most 1.551 mm, median 0.128, over 0.1/0.5/1 mm 357/175/54; faces: largest turn 151.16 deg, over 90: 4, area ratio 0.0 to 18.5716
+  cheekSquintRightAlone: out from in most 3.232 mm, median 0.267, over 0.1/0.5/1 mm 457/265/179; faces: largest turn 172.8 deg, over 90: 20, area ratio 0.0 to 8.7029
+  tick40: out from in most 1.318 mm, median 0.109, over 0.1/0.5/1 mm 337/162/19; faces: largest turn 171.65 deg, over 90: 3, area ratio 0.1578 to 4.0218
+  cheekSquintRightAndBlink: out from in most 3.232 mm, median 0.267, over 0.1/0.5/1 mm 457/265/179; faces: largest turn 172.8 deg, over 90: 24, area ratio 0.0 to 6.8829
+in ecafd11e out b8fa289a bytes 9909776; k 0.4 whole 24.0 reach 32.0 under 3.0; rows written 655 (188 at weight 1) of 9535 the shape holds; triangles 1207
+  laughPeakA62f: out from in most 2.909 mm, median 0.241, over 0.1/0.5/1 mm 453/256/171; faces: largest turn 171.72 deg, over 90: 16, area ratio 0.0 to 14.4371
+  closedSmile: out from in most 1.862 mm, median 0.154, over 0.1/0.5/1 mm 366/194/94; faces: largest turn 151.42 deg, over 90: 3, area ratio 0.0 to 22.4001
+  cheekSquintRightAlone: out from in most 3.878 mm, median 0.321, over 0.1/0.5/1 mm 474/287/201; faces: largest turn 170.89 deg, over 90: 30, area ratio 0.0 to 10.4171
+  tick40: out from in most 1.582 mm, median 0.131, over 0.1/0.5/1 mm 357/178/58; faces: largest turn 171.85 deg, over 90: 5, area ratio 0.0467 to 4.7008
+  cheekSquintRightAndBlink: out from in most 3.878 mm, median 0.321, over 0.1/0.5/1 mm 474/287/201; faces: largest turn 179.4 deg, over 90: 25, area ratio 0.0 to 8.2165
+in ecafd11e out b4d290c3 bytes 9909776; k 0.3 whole 24.0 reach 32.0 under 3.0; rows written 655 (188 at weight 1) of 9535 the shape holds; triangles 1207
+  laughPeakA62f: out from in most 3.394 mm, median 0.281, over 0.1/0.5/1 mm 466/268/184; faces: largest turn 170.75 deg, over 90: 18, area ratio 0.0 to 16.8809
+  closedSmile: out from in most 2.172 mm, median 0.18, over 0.1/0.5/1 mm 387/216/133; faces: largest turn 151.6 deg, over 90: 4, area ratio 0.0 to 26.2086
+  cheekSquintRightAlone: out from in most 4.525 mm, median 0.374, over 0.1/0.5/1 mm 489/303/223; faces: largest turn 177.9 deg, over 90: 47, area ratio 0.0 to 12.1459
+  tick40: out from in most 1.845 mm, median 0.153, over 0.1/0.5/1 mm 366/192/93; faces: largest turn 171.12 deg, over 90: 11, area ratio 0.0403 to 5.388
+  cheekSquintRightAndBlink: out from in most 4.525 mm, median 0.374, over 0.1/0.5/1 mm 489/303/223; faces: largest turn 177.9 deg, over 90: 36, area ratio 0.0 to 9.5304
+in ecafd11e out 2c2b7fdb bytes 9909776; k 0.2 whole 24.0 reach 32.0 under 3.0; rows written 655 (188 at weight 1) of 9535 the shape holds; triangles 1207
+  laughPeakA62f: out from in most 3.878 mm, median 0.321, over 0.1/0.5/1 mm 474/287/201; faces: largest turn 172.72 deg, over 90: 28, area ratio 0.0 to 19.2959
+  closedSmile: out from in most 2.482 mm, median 0.205, over 0.1/0.5/1 mm 432/236/153; faces: largest turn 171.08 deg, over 90: 10, area ratio 0.0 to 29.9969
+  cheekSquintRightAlone: out from in most 5.171 mm, median 0.428, over 0.1/0.5/1 mm 517/314/239; faces: largest turn 178.33 deg, over 90: 51, area ratio 0.0 to 13.8956
+  tick40: out from in most 2.109 mm, median 0.174, over 0.1/0.5/1 mm 383/212/128; faces: largest turn 176.07 deg, over 90: 18, area ratio 0.0198 to 6.0824
+  cheekSquintRightAndBlink: out from in most 5.171 mm, median 0.428, over 0.1/0.5/1 mm 517/314/239; faces: largest turn 172.2 deg, over 90: 39, area ratio 0.0 to 12.0168
+in ecafd11e out bc08f0c2 bytes 9909776; k 0.1 whole 24.0 reach 32.0 under 3.0; rows written 655 (188 at weight 1) of 9535 the shape holds; triangles 1207
+  laughPeakA62f: out from in most 4.363 mm, median 0.361, over 0.1/0.5/1 mm 485/301/217; faces: largest turn 176.73 deg, over 90: 39, area ratio 0.0 to 21.6854
+  closedSmile: out from in most 2.792 mm, median 0.231, over 0.1/0.5/1 mm 449/250/167; faces: largest turn 175.27 deg, over 90: 19, area ratio 0.0 to 33.7649
+  cheekSquintRightAlone: out from in most 5.818 mm, median 0.481, over 0.1/0.5/1 mm 520/323/256; faces: largest turn 178.98 deg, over 90: 59, area ratio 0.0 to 15.6731
+  tick40: out from in most 2.372 mm, median 0.196, over 0.1/0.5/1 mm 391/225/145; faces: largest turn 179.23 deg, over 90: 32, area ratio 0.0047 to 6.7834
+  cheekSquintRightAndBlink: out from in most 5.818 mm, median 0.481, over 0.1/0.5/1 mm 520/323/256; faces: largest turn 178.1 deg, over 90: 64, area ratio 0.0 to 12.1101
+in ecafd11e out 7dfa2512 bytes 9909776; k 0.0 whole 24.0 reach 32.0 under 3.0; rows written 655 (188 at weight 1) of 9535 the shape holds; triangles 1207
+  laughPeakA62f: out from in most 4.848 mm, median 0.401, over 0.1/0.5/1 mm 495/312/231; faces: largest turn 178.4 deg, over 90: 97, area ratio 0.0 to 24.0526
+  closedSmile: out from in most 3.103 mm, median 0.257, over 0.1/0.5/1 mm 456/262/175; faces: largest turn 178.58 deg, over 90: 85, area ratio 0.0 to 37.5127
+  cheekSquintRightAlone: out from in most 6.464 mm, median 0.535, over 0.1/0.5/1 mm 527/337/265; faces: largest turn 171.13 deg, over 90: 67, area ratio 0.0 to 17.485
+  tick40: out from in most 2.636 mm, median 0.218, over 0.1/0.5/1 mm 443/240/162; faces: largest turn 179.78 deg, over 90: 59, area ratio 0.0 to 7.4906
+  cheekSquintRightAndBlink: out from in most 6.464 mm, median 0.535, over 0.1/0.5/1 mm 527/337/265; faces: largest turn 178.98 deg, over 90: 106, area ratio 0.0 to 13.383

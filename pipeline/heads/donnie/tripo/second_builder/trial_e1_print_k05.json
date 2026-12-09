@@ -1,0 +1,170 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/trial_e1_film_lower_lid_cheek_squint_scaled.py",
+ "toolSha256": "26ba2aef1f7e085e2306af31e87418e5c4143839af75098c845e88817a0af86f",
+ "says": "a TRIAL, scratch, not placed (B5072's one proposal, bars E1 to E8 in NOT_MET.md); it judges nothing",
+ "in": {
+  "file": "w7.film.glb",
+  "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+  "bytes": 9909776
+ },
+ "out": {
+  "file": "e1_k05.film.glb",
+  "sha256": "7f41ee1758980c8eeab7ec7d1ba56a5fd9d071ab68f41e8b97929e4f485fcf1e",
+  "bytes": 9909776
+ },
+ "ball": "eyeball_R",
+ "ballsNodesPlaceMm": [
+  -44.094,
+  0.092,
+  -19.316
+ ],
+ "shape": "cheekSquintRight",
+ "k": 0.5,
+ "wholeMm": 24.0,
+ "reachMm": 32.0,
+ "underMm": 3.0,
+ "rowsTheShapeHolds": 9535,
+ "rowsWritten": 655,
+ "ofThemAtWeight1": 188,
+ "rowsThatDifferFromIn": 655,
+ "writtenRowsRestHeightOverTheBallsPlaceMm": [
+  -21.768,
+  -0.038
+ ],
+ "restRowsThatDiffer": 0,
+ "otherShapesThatDiffer": 0,
+ "trianglesThatHoldAWrittenRow": 1207,
+ "poses": {
+  "laughPeakA62f": {
+   "weights": {
+    "jawOpen": 0.6,
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthLowerDownLeft": 1,
+    "mouthLowerDownRight": 1,
+    "mouthUpperUpLeft": 0.25,
+    "mouthUpperUpRight": 0.25,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36
+   },
+   "noShapeOfThatNameInTheFile": [],
+   "outFromInOverTheWrittenRowsMm": {
+    "most": 2.424,
+    "median": 0.201,
+    "over0_1": 416,
+    "over0_5": 231,
+    "over1": 149
+   },
+   "outFromInOverAllRowsMostMm": 2.424,
+   "facesAgainstIn": {
+    "largestTurnDeg": 172.62,
+    "turnedOver90": 11,
+    "smallestAreaRatio": 0.0,
+    "largestAreaRatio": 11.9615
+   }
+  },
+  "closedSmile": {
+   "weights": {
+    "mouthSmileLeft": 0.74,
+    "mouthSmileRight": 0.74,
+    "cheekSquintLeft": 0.48,
+    "cheekSquintRight": 0.48
+   },
+   "noShapeOfThatNameInTheFile": [],
+   "outFromInOverTheWrittenRowsMm": {
+    "most": 1.551,
+    "median": 0.128,
+    "over0_1": 357,
+    "over0_5": 175,
+    "over1": 54
+   },
+   "outFromInOverAllRowsMostMm": 1.551,
+   "facesAgainstIn": {
+    "largestTurnDeg": 151.16,
+    "turnedOver90": 4,
+    "smallestAreaRatio": 0.0,
+    "largestAreaRatio": 18.5716
+   }
+  },
+  "cheekSquintRightAlone": {
+   "weights": {
+    "cheekSquintRight": 1
+   },
+   "noShapeOfThatNameInTheFile": [],
+   "outFromInOverTheWrittenRowsMm": {
+    "most": 3.232,
+    "median": 0.267,
+    "over0_1": 457,
+    "over0_5": 265,
+    "over1": 179
+   },
+   "outFromInOverAllRowsMostMm": 3.232,
+   "facesAgainstIn": {
+    "largestTurnDeg": 172.8,
+    "turnedOver90": 20,
+    "smallestAreaRatio": 0.0,
+    "largestAreaRatio": 8.7029
+   }
+  },
+  "tick40": {
+   "weights": {
+    "mouthSmileLeft": 0.4667,
+    "mouthSmileRight": 0.4667,
+    "cheekSquintRight": 0.4078,
+    "cheekSquintLeft": 0.4078,
+    "browOuterUpLeft": 0.3529,
+    "browOuterUpRight": 0.3529,
+    "eyeLookInRight": 0.3164,
+    "browInnerUp": 0.2941,
+    "eyeLookOutLeft": 0.1658,
+    "eyeSquintLeft": 0.1176,
+    "eyeSquintRight": 0.1176,
+    "eyeBlinkLeft": 0.0917,
+    "eyeBlinkRight": 0.0917,
+    "jawOpen": 0.0875,
+    "eyeLookDownLeft": 0.0593,
+    "eyeLookDownRight": 0.0593,
+    "viseme_nn": 0.0079
+   },
+   "noShapeOfThatNameInTheFile": [],
+   "outFromInOverTheWrittenRowsMm": {
+    "most": 1.318,
+    "median": 0.109,
+    "over0_1": 337,
+    "over0_5": 162,
+    "over1": 19
+   },
+   "outFromInOverAllRowsMostMm": 1.318,
+   "facesAgainstIn": {
+    "largestTurnDeg": 171.65,
+    "turnedOver90": 3,
+    "smallestAreaRatio": 0.1578,
+    "largestAreaRatio": 4.0218
+   }
+  },
+  "cheekSquintRightAndBlink": {
+   "weights": {
+    "cheekSquintRight": 1,
+    "eyeBlinkRight": 1
+   },
+   "noShapeOfThatNameInTheFile": [],
+   "outFromInOverTheWrittenRowsMm": {
+    "most": 3.232,
+    "median": 0.267,
+    "over0_1": 457,
+    "over0_5": 265,
+    "over1": 179
+   },
+   "outFromInOverAllRowsMostMm": 3.232,
+   "facesAgainstIn": {
+    "largestTurnDeg": 172.8,
+    "turnedOver90": 24,
+    "smallestAreaRatio": 0.0,
+    "largestAreaRatio": 6.8829
+   }
+  }
+ }
+}
