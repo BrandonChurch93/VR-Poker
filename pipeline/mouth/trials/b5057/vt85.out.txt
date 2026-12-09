@@ -1,0 +1,12 @@
+before fit: 903 MB, load 0.31, mem 6806 MB
+rough sha256 ad91a0d7e99d875f7379938c4981c598e092433d44a2c48cfe1772d5a2ce6e7e blob 7ed77f3c 3142148 B
+film sha256 49e4a6059788f55b1b84fe996b3a1dcf2217e60019bc2e13eebee33a28a40b08 blob d3cdc09b 8458108 B
+before film draw: 891 MB, load 1.03
+guard ok load 0.94 mem 6799 14:15:25
+guard ok load 0.94 mem 6797 14:15:25
+vt85 film done 14:18:40 887 MB
+log.film.txt vince_film_seat6_laugh.parts.png vince_film_seat6_laugh.png vince_film_seat_laugh.parts.png vince_film_seat_laugh.png before rough draw: 887 MB, load 4.00
+guard ok load 3.68 mem 6799 14:18:46
+guard ok load 3.68 mem 6798 14:18:46
+vt85 rough done 14:19:14 883 MB
+log.film.txt log.rough.txt vince_film_seat6_laugh.parts.png vince_film_seat6_laugh.png vince_film_seat_laugh.parts.png vince_film_seat_laugh.png vince_rough_seat6_laugh.parts.png vince_rough_seat6_laugh.png vince_rough_seat_laugh.parts.png vince_rough_seat_laugh.png after: 883 MB

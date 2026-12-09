@@ -27,3 +27,30 @@ median Lum 0.920 to 0.918.
 
 (a) is CLOSED: (J) NOT MET on both tiers (0.0081 and 0.0060 against 0.0055), (B) NOT MET on both tiers (0.0143 and 0.0160 against 0.0220 to 0.0330).
 No sheet. Next by B5057 (2): (c), `film.lowerRowLight` at the ceiling 1.5, its bars written first.
+
+# B5057 (2): trial (c), VT85: read against BARS_c.md. CLOSED by name
+
+Bars: `BARS_c.md` (commit 9f805cfc, before the fit). Run: `vt85.sh` (`vt85.out.txt`); read: `vt85read.sh`. The fit: film sha256 49e4a605…, blob d3cdc09b,
+8,458,108 B; rough sha256 ad91a0d7…, blob 7ed77f3c, 3,142,148 B (scratch /tmp/vinB/VT85; not pushed, not placed, not named; made again from
+`pipeline/mouth/trials/vince.VT85.json`). Stills: /tmp/mouth-proof/vparts/vt85 (`vt85.stills.sha256`).
+
+MEASURED (laugh, 13.3 degrees unless said):
+
+| bar | the refit VT82n | VT85 | |
+|---|---|---|---|
+| (C1) lower over upper median Lum 1.10 or more, film (`finds.vt85.film.seat6.txt`) | 0.920 (161.7 / 175.7) | 1.063 (186.8 / 175.7) | NOT MET |
+| (C1) rough (`finds.vt85.rough.seat6.txt`) | 0.871 (155.7 / 178.7) | 1.004 (179.4 / 178.7) | NOT MET |
+| (C2) the line at x 479, 480, 481, Lum over the neighbours, film (`lines.vt85.film_rough.seat6.txt`) | 0.845, 0.850, 0.913 | 0.886, 0.890, 0.939 | MET |
+| (C2) its Lum step under the neighbours, film | 25, 24, 14 | 21, 20, 11 | MET |
+| (C2) rough: Lum over the neighbours | 0.949, 0.860, 0.911 | 0.962, 0.900, 0.936 | MET |
+| (C2) rough: its Lum step | 7, 20, 13 | 6, 17, 11 | MET |
+| beside: the line at x 440, 441, film / rough at x 439, 440 | 0.926, 0.918 / 0.901, 0.916 | 0.946, 0.941 / 0.927, 0.941 | |
+| (C3) in the file (`colrows.vt82n_vt85.*.txt`, `glbsame.vt82n_vt85.*.txt`) | | film: COLOR_0 alone differs, 804 rows, all of _PART 2; rough: COLOR_0 alone, 154 rows, all of _PART 2; shapes differing 0; no row at the top of the scale | MET |
+| (C3) the parts' stills | | 0 px differ (film 13.3 and 26.3, rough 13.3) | MET |
+| (C3) lit stills, px of another part's paint that differ at all (`anypx.vt82n_vt85.txt`) | VT83: 173 and 50 | film 13.3: tongue 133, skin 41 (greatest step 18 and 14); film 26.3: tongue 37, skin 15; rough 13.3: tongue 45, hollow 1 | NOT MET by its letter |
+| (P) lower row px, film, 2,698 or more | 2,698 | 2,698 | MET |
+| (R) the fit's reports field by field (`reports.vt82n_vt85.txt`) | | film 3 of 1,031 and rough 3 of 637 differ, all three the knob's own (gain 1.5, greatest colour after 0.99, points 804 / 154) | MET |
+| (R) triangles | film 4,112, rough 802 | the same | MET |
+
+(c) is CLOSED: (C1) NOT MET on both tiers (1.063 and 1.004 against the copy's 1.10; the knob stands at its ceiling), (C3) NOT MET by its letter on the lit
+stills. No sheet. Nothing more is built on the row before the lead's word.
