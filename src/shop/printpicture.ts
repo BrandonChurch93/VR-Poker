@@ -3,8 +3,8 @@
 // kit/notes/shop/PRINT-PICTURE-BARS.md on the shop's notes branch, pushed before any line here.
 //
 // What is here needs no page: which thing is which row, how far the picture has come up, whether a row was met in
-// time, where the lens is, and which target a print's picture is in. The draw itself is NOT BUILT (the rows of
-// tests/shop.printpicture.browser.test.ts ask for it). The numbers are the bars' own, each said there with where it
+// time, where the lens is, and which target a print's picture is in. The draw itself is in src/shop/printpicture3d.ts (the
+// rows of tests/shop.printpicture.browser.test.ts hold it). The numbers are the bars' own, each said there with where it
 // comes from.
 import { config, type ShowcaseConfig } from "../core/config";
 import type { Quat, ShopPrint, Thing, Vec3, World } from "../core/world";
