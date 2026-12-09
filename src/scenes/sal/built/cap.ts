@@ -38,7 +38,7 @@ export const CAP_POINTS_AT_THE_BACK = 5;
 /** Levels looked at when the cap is sought in a file: 0 to this many whole mm under where it stood. */
 const LEVELS_MM = 100;
 
-/** The rays of the box that may land first on a level face of the shirt's top: fewer than 1 in 1,000 of its 2,952. */
+/** The rays of the box that may land first on a level face of the shirt's top: none of its 2,952 (B5101 (1); the bar was 2, fewer than 1 in 1,000). */
 export const CAP_RAYS_MOST = 0;
 /** The made file: the depth and the head it was found for. */
 export const CAP_FILE = repoPath("src", "scenes", "sal", "built", "rough.cap.json");
