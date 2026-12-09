@@ -59,11 +59,22 @@ const nextPile = (things: ThingsSlice, seat: SeatName): number => {
   for (let i = 1; i < counts.length; i++) if (counts[i] < counts[least]) least = i;
   return least;
 };
+/**
+ * THE PRINT'S TURN (the lead's B4296 (3) and B4309). The bill on a stack's top is drawn with its top along
+ * the stack's own +z (pipeline/blender/table/build_props.py, the top face), and at T's turn of the player's
+ * piles (0 and 15 degrees) +z is toward his seat: the page's builder and a fresh reader read his notes on
+ * their heads, where R4 V3 and R5 H5 show them upright to him. MEASURED before (tests/table.stackprint):
+ * the bill's top 163.0 to 179.8 degrees off straight away from the seat, both tiers, 43 stacks. So a stack
+ * laid at the player's piles is laid half a turn round about its own upright axis. Its place and its
+ * outline are those of before: the outline is a rectangle about its own middle. T's places in layout.ts
+ * stay as read from T, and the three men's piles are laid as before (the lead: not touched).
+ */
+const PRINT_TURN: Record<SeatName, number> = { You: Math.PI, Sal: 0, Vince: 0, Donnie: 0 };
 const pileAt = (seat: SeatName, pile: number, n: number): { at: Flat; yaw: number } => {
   const spot = moneySpots(seat).stacks[pile];
   const dx = (valueAt(config.seed, pile, n, 1) - 0.5) * 2 * PILE_SCATTER_M;
   const dz = (valueAt(config.seed, pile, n, 2) - 0.5) * 2 * PILE_SCATTER_M;
-  return { at: [spot.at[0] + dx, spot.at[1] + dz], yaw: spot.yaw + (valueAt(config.seed, pile, n, 3) - 0.5) * 0.08 };
+  return { at: [spot.at[0] + dx, spot.at[1] + dz], yaw: spot.yaw + PRINT_TURN[seat] + (valueAt(config.seed, pile, n, 3) - 0.5) * 0.08 };
 };
 
 /** Sets a seat's money down at T's places: the stacks in two piles, the rolls standing beside them. */
