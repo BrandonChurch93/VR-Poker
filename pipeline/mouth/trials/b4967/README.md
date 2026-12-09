@@ -34,3 +34,30 @@ and the two teeth stand 0.38 and 0.82 mm lower in the laugh, so the tongue's pai
 
 UNKNOWN: which of the fit's steps shapes the hollow's wall differently over pair n (the print reads the fitted files, not the
 steps between); whether the step over pair x was needed by the eye. No mend made; no fit, no draw.
+
+# B4967 (4)(c) / B4982: the joiner's pair n against mine, and the gate's four rows on the refit
+
+MEASURED: agent/whole-game-upper-unread-2 at c6d8dcd4af481f93af264259fa6192f18031395c holds `public/assets/men/vince-head.film.glb`
+blob 72111dd2 and `vince-head.rough.glb` blob b8de1b3f: the same two blobs the refit VT82n was made over. No fit made again.
+
+The gate's four rows (`gate/vt82ngate.sh`; `gate/gsum.txt`; the rows' own prints `gate/jn1.rows.print.txt`, `gate/jn0.rows.print.txt`):
+`tests/faces.head.vince.test.ts` alone (blob f4548f5a, 47 rows), project unit, on that tree as laid (jn0, the standing pair n) and with
+the refit's two files in the two head files' place and nothing else (jn1). No test file touched.
+
+| | jn0, the standing pair n | jn1, the refit VT82n |
+|---|---|---|
+| rows passed / failed | 36 / 11 | 34 / 13 |
+| row 1, film (line 1018, expect at line 1100) | green | RED: 166 points of the skin, hair or brow stand where no pinned point stands within 0.01 mm at rest; 21,989 held at a pinned point's place, 0 of them moving otherwise in a shape the mend does not name; the piece's 2,369 points: 2,297 where no pinned point stands, 72 at a pinned point's place, 72 moving as it |
+| row 1, rough | green | RED: 55 points where no pinned point stands; 5,636 held, 0 moving otherwise; the piece's 549: 517 and 32 (32 moving as it) |
+| row 2, film (line 1280, expects at lines 1298 and 1300) | green (6 mm: 138 through, 135 deeper than 0.2 mm) | green: pushed 20 mm, 282 points through, 278 deeper than 0.2 mm (at 6 mm: 0 and 0) |
+| row 2, rough | green (6 mm: 58 through, 54 deeper than 0.2 mm) | green: pushed 20 mm, 50 through, 48 deeper than 0.2 mm (at 6 mm: 0 and 0) |
+
+Rows the standing pair reads green and the refit reads red: 2 (row 1, film and rough). The points file the row reads is the tree's
+`pipeline/heads/vince/tripo/shape_pins.points.json`, pairOf be506651 (pair x); the refit is over pair n. Vince's head STATES he makes
+the two pin files anew on pair n as one commit; the row is read again on the refit when they land.
+The other 11 red rows are red on both (the toothpick's rows and the lips shut at rest, read on the head as laid); on one of them
+(rough, the toothpick's inner end hidden from the seat) the numbers differ between the two.
+The gate on the refit: NOT MET (2 rows red that the standing pair reads green).
+
+Picture for the print (stills/mouth1, `b4967_vince_lower_row_tops_over_pairx_and_pairn_film_laugh_13deg_5x.png`): SEEN: the two middle
+lower teeth's tops stand lower over pair n, the left of the two by more; the two outer teeth look the same in both.
