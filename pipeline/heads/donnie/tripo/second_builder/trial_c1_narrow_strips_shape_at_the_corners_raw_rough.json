@@ -1,0 +1,145 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/narrow_strips_shape_at_a_place.py",
+ "toolSha256": "b31689ac20ef15a3fd76c9ecc1b5367fa6c3e6433e114041ae8cf4584a1200c0",
+ "how": "The skin: the first fit.linings.trianglesThatOwnTexels triangles of the head draw (TIER.json must name the file's sha256). A\nNARROW STRIP: a skin triangle whose width at rest (twice its area over its longest edge) is under --thin-mm; one WITH A NORMAL\nOFF carries a point's rest normal over 30 deg from its own flat (0-long normals not counted): line_px_triangles_shape.py's two\nmeasures. FOR EACH HEAD AND PLACE, over the skin triangles whose middle lies within --within mm of the place: the triangles and\ntheir area; the narrow strips, and those with a normal off: how many, their area in all in mm2, the median and greatest of\ntheir longest edge in mm, the median width in mm; and THE FOLD of each strip with a normal off: the greatest angle in deg\nbetween its flat and the flat of a skin triangle that is NOT narrow and shares one of its edges (points at one place being\none): the median, how many over 30, 60 and 90 deg, and how many have no such neighbour. numpy, glbio.py (one folder up).",
+ "says": "trial c1's raw rough (B4673, not landed) beside the standing raw rough; c1's json is the standing rough's json with the trial file's sha256 written in (a scratch copy in /dev/shm/t)",
+ "thinMm": 1.0,
+ "heads": {
+  "c1": {
+   "file": "c1.rough.glb",
+   "sha256": "ec07a1f9ba10f3915ba5e5cacc4021689ae954db100efcfc5540fcc1c6745e60",
+   "places": {
+    "right": {
+     "atMm": [
+      38.0,
+      -90.6,
+      16.2
+     ],
+     "withinMm": 10.0,
+     "skinTriangles": 92,
+     "skinAreaMm2": 426.3,
+     "narrow": {
+      "triangles": 42,
+      "areaMm2": 55.08
+     },
+     "narrowWithANormalOff": {
+      "triangles": 22,
+      "areaMm2": 24.5,
+      "longestEdgeMm": {
+       "median": 4.0,
+       "greatest": 7.17
+      },
+      "medianWidthMm": 0.58,
+      "foldFromAWiderNeighbourDeg": {
+       "median": 23.42,
+       "over30": 3,
+       "over60": 0,
+       "over90": 0,
+       "withNoWiderNeighbour": 13
+      }
+     }
+    },
+    "left": {
+     "atMm": [
+      -38.0,
+      -90.6,
+      16.2
+     ],
+     "withinMm": 10.0,
+     "skinTriangles": 107,
+     "skinAreaMm2": 357.5,
+     "narrow": {
+      "triangles": 57,
+      "areaMm2": 40.49
+     },
+     "narrowWithANormalOff": {
+      "triangles": 32,
+      "areaMm2": 20.52,
+      "longestEdgeMm": {
+       "median": 2.48,
+       "greatest": 6.35
+      },
+      "medianWidthMm": 0.46,
+      "foldFromAWiderNeighbourDeg": {
+       "median": 26.59,
+       "over30": 8,
+       "over60": 4,
+       "over90": 3,
+       "withNoWiderNeighbour": 16
+      }
+     }
+    }
+   }
+  },
+  "standing": {
+   "file": "donnie-head.rough.glb",
+   "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "places": {
+    "right": {
+     "atMm": [
+      38.0,
+      -90.6,
+      16.2
+     ],
+     "withinMm": 10.0,
+     "skinTriangles": 92,
+     "skinAreaMm2": 434.2,
+     "narrow": {
+      "triangles": 44,
+      "areaMm2": 56.19
+     },
+     "narrowWithANormalOff": {
+      "triangles": 28,
+      "areaMm2": 30.57,
+      "longestEdgeMm": {
+       "median": 3.84,
+       "greatest": 9.06
+      },
+      "medianWidthMm": 0.61,
+      "foldFromAWiderNeighbourDeg": {
+       "median": 30.04,
+       "over30": 6,
+       "over60": 5,
+       "over90": 2,
+       "withNoWiderNeighbour": 17
+      }
+     }
+    },
+    "left": {
+     "atMm": [
+      -38.0,
+      -90.6,
+      16.2
+     ],
+     "withinMm": 10.0,
+     "skinTriangles": 107,
+     "skinAreaMm2": 357.5,
+     "narrow": {
+      "triangles": 57,
+      "areaMm2": 40.49
+     },
+     "narrowWithANormalOff": {
+      "triangles": 32,
+      "areaMm2": 20.52,
+      "longestEdgeMm": {
+       "median": 2.48,
+       "greatest": 6.35
+      },
+      "medianWidthMm": 0.46,
+      "foldFromAWiderNeighbourDeg": {
+       "median": 26.59,
+       "over30": 8,
+       "over60": 4,
+       "over90": 3,
+       "withNoWiderNeighbour": 16
+      }
+     }
+    }
+   }
+  }
+ },
+ "checkout": {
+  "commit": "cf1a0e6f013d33ff0e0cc14eb0b65f17acc81ce1",
+  "filesThatDifferFromTheCommit": 0
+ }
+}
