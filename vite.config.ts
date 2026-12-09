@@ -153,6 +153,8 @@ const BROWSER_TESTS = [
   // tests/shop.flaredraws.browser opens a page (the lead's B4000 (2a)); listed here by the shop by rule 7.
   "tests/shop.flaredraws.browser.test.ts",
   "tests/shop.flareglow.browser.test.ts",
+  // tests/shop.flarewall.browser opens a page (the lead's B5269, B5338 (a)); listed here by the shop by rule 7.
+  "tests/shop.flarewall.browser.test.ts",
   // tests/shop.dartsapart.browser opens a page (the lead's B4430, B4576 (3)); listed here by the shop by rule 7.
   "tests/shop.dartsapart.browser.test.ts",
   // tests/shop.leveledge.browser opens a page (the lead's B4642); listed here by the shop by rule 7.
