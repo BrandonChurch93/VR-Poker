@@ -1,0 +1,28 @@
+(u1) MET: the made file sha256 30fd4eebb1491fc18bc04990ed8f9e101d3b8a6027cc5cdbdea63fc09ca3d75e 8458108 B against e681627e's 8458108 B; bytes that differ 147; all inside COLOR_0: True; rows changed 49 (24087..24207), all the tongue's own (24087..24208): True; their red over e681627e's: least 0.494, greatest 0.875; the greatest stored red on the tongue 137 -> 84; alpha changed on 0 rows
+== film | the widest speech: the twin against B5266's still of the same file: px of the whole still that differ by more than 1 level: 0
+   twin: the tongue 259 px; lit middle colour (164, 124, 112); middle luma 134.5956; the number's middle 0.3293; px under 0.25: 127; over the upper teeth's middle luma (179.2): 0.7510
+   made: the tongue 259 px; lit middle colour (178, 116, 100); middle luma 128.0168; the number's middle 0.4521; px under 0.25: 0; over the upper teeth's middle luma (179.2): 0.7143
+   (u5) MET: px outside the box that differ from the twin's by more than 1 level: 0; inside the box outside the tongue: 11 (greatest 19)
+   the tongue's px that change by more than 1 level: 162; by more than 10 levels a channel: 130; the greatest 44
+   (u2) MET: the tongue's px under 0.25: 0 against the limit 13 (the twin 127)
+   (u3) MET: the number's middle 0.4521 against the ceiling 0.55
+      y 384: twin (78, 47, 36) 0.53; made (78, 47, 36) 0.53; under 0.25: 0
+      y 385: twin (97, 58, 46) 0.53; made (97, 58, 46) 0.53; under 0.25: 0
+      y 386: twin (130, 76, 62) 0.52; made (130, 76, 62) 0.52; under 0.25: 0
+      y 387: twin (162, 98, 83) 0.49; made (162, 98, 83) 0.49; under 0.25: 0
+      y 388: twin (185, 120, 105) 0.43; made (185, 117, 101) 0.45; under 0.25: 0
+      y 389: twin (164, 134, 128) 0.23; made (184, 129, 118) 0.36; under 0.25: 0
+      y 390: twin (163, 139, 137) 0.15; made (187, 126, 112) 0.41; under 0.25: 0
+      y 391: twin (166, 143, 142) 0.14; made (187, 120, 104) 0.45; under 0.25: 0
+      y 392: twin (168, 146, 145) 0.14; made (186, 119, 102) 0.45; under 0.25: 0
+      y 393: twin (172, 149, 146) 0.14; made (189, 122, 105) 0.45; under 0.25: 0
+      y 394: twin (172, 150, 148) 0.14; made (188, 122, 105) 0.44; under 0.25: 0
+      y 395: twin (172, 149, 147) 0.14; made (187, 122, 106) 0.44; under 0.25: 0
+      y 396: twin (169, 148, 146) 0.14; made (184, 119, 104) 0.44; under 0.25: 0
+      y 397: twin (181, 154, 142) 0.22; made (185, 145, 127) 0.31; under 0.25: 0
+== film | the laugh's peak: the twin against B5266's still of the same file: px of the whole still that differ by more than 1 level: 0
+   twin: the tongue 73 px; lit middle colour (137, 76, 64); middle luma 88.3148; the number's middle 0.5357; px under 0.25: 0; over the upper teeth's middle luma (189.8): 0.4653
+   made: the tongue 73 px; lit middle colour (134, 75, 62); middle luma 86.6822; the number's middle 0.5362; px under 0.25: 0; over the upper teeth's middle luma (189.8): 0.4567
+   (u5) MET: px outside the box that differ from the twin's by more than 1 level: 0; inside the box outside the tongue: 5 (greatest 3)
+   the tongue's px that change by more than 1 level: 17; by more than 10 levels a channel: 0; the greatest 8
+   (u4) MET: the tongue's middle luma 86.6822 against the twin's 88.3148 (apart 1.6326, limit 3.0); the number's middle 0.5362 against the ceiling 0.55 (the twin 0.5357)

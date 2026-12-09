@@ -1,0 +1,9 @@
+guard load 3.03 mem 5856 root 413 shm 3040 3:11:04 PM; HEAD d3a519d4ece0ea66d0c7b7016f72f82fbd3cad6b
+jf94.was film fe4297a9 (sha256 e681627e) rough b8de1b3f test file 6a8fed3c head.ts c577502a
+jf94.was exit 1 wall 47 s 3:11:51 PM
+jf94.made film 9b8ada83 (sha256 30fd4eeb) rough b8de1b3f test file 6a8fed3c head.ts c577502a
+jf94.made exit 1 wall 47 s 3:12:38 PM
+back: film ce2108cb; git status --short prints: ?? pipeline/mouth/proofb29.mjs ; root 413 MB shm 3040 MB
+jf94.was: rows 47, green 36, red 11, skipped 0
+jf94.made: rows 47, green 36, red 11, skipped 0
+(a) MET: rows green with e681627e and not green with the made file: 0; rows red with e681627e and green with the made file: 0; rows named in one read alone: 0; rows whose first failure line differs: 0

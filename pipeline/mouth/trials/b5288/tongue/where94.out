@@ -1,0 +1,23 @@
+== film | the laugh's peak: the tongue 73 px in x 621..642, y 372..376; moved by more than 1 level: 17; by more than 10: 0; by more than 20: 0; the greatest 8
+   y 372: tongue 13 px x 626..638; moved >1: 0; >10: 0
+   y 373: tongue 18 px x 623..640; moved >1: 0; >10: 0
+   y 374: tongue 21 px x 621..641; moved >1: 3; >10: 0
+   y 375: tongue 17 px x 621..642; moved >1: 11; >10: 0
+   y 376: tongue 4 px x 622..642; moved >1: 3; >10: 0
+== film | the widest speech: the tongue 259 px in x 630..653, y 384..397; moved by more than 1 level: 162; by more than 10: 130; by more than 20: 109; the greatest 44
+   the px moved by more than 10 lie in x 632..651, y 389..397; their rest depth: least 4.0, middle 18.5, greatest 31.4 mm (px with no cell: 0); luma twin 149.2 -> made 134.2; the number twin 0.14 -> made 0.44
+   px sides of theirs that touch what is not tongue: lower teeth 20; gums 6
+   y 384: tongue 16 px x 634..649; moved >1: 0; >10: 0
+   y 385: tongue 20 px x 632..651; moved >1: 0; >10: 0
+   y 386: tongue 22 px x 631..652; moved >1: 0; >10: 0
+   y 387: tongue 22 px x 631..652; moved >1: 0; >10: 0
+   y 388: tongue 24 px x 630..653; moved >1: 15; >10: 0
+   y 389: tongue 24 px x 630..653; moved >1: 20; >10: 14 in x 635..648; twin (164, 136, 132) -> made (184, 130, 119); rest depth 6.3 mm
+   y 390: tongue 24 px x 630..653; moved >1: 22; >10: 18 in x 633..650; twin (163, 141, 140) -> made (189, 126, 112); rest depth 11.4 mm
+   y 391: tongue 24 px x 630..653; moved >1: 22; >10: 20 in x 632..651; twin (168, 146, 145) -> made (188, 121, 104); rest depth 15.9 mm
+   y 392: tongue 22 px x 631..652; moved >1: 22; >10: 20 in x 632..651; twin (169, 147, 146) -> made (187, 120, 103); rest depth 19.0 mm
+   y 393: tongue 20 px x 632..651; moved >1: 20; >10: 18 in x 632..649; twin (171, 148, 147) -> made (188, 121, 104); rest depth 22.3 mm
+   y 394: tongue 17 px x 634..650; moved >1: 17; >10: 16 in x 634..649; twin (172, 150, 148) -> made (188, 122, 105); rest depth 25.0 mm
+   y 395: tongue 14 px x 635..648; moved >1: 14; >10: 14 in x 635..648; twin (172, 149, 147) -> made (187, 122, 106); rest depth 27.1 mm
+   y 396: tongue 9 px x 638..646; moved >1: 9; >10: 9 in x 638..646; twin (169, 148, 146) -> made (184, 119, 104); rest depth 29.4 mm
+   y 397: tongue 1 px x 642..642; moved >1: 1; >10: 1 in x 642..642; twin (181, 154, 142) -> made (185, 145, 127); rest depth 31.4 mm

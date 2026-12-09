@@ -1,0 +1,20 @@
+vt94_made film laugh before: root 414 MB, /dev/shm 3045 MB, load 0.92, mem 5862 MB, 3:05:08 PM; head 30fd4eebb149
+guard ok load 0.92 mem 5862 22:05:08
+vt94_made film laugh: 86 s; /dev/shm/mi/lit/vt94_made/vince_film_cam_laugh.png 
+144 log.film.laugh.txt;1249246 vince_film_cam_laugh.png;
+vt94_made film laugh after: root 414 MB, /dev/shm 3044 MB, 3:06:34 PM
+vt94_made film wide before: root 414 MB, /dev/shm 3044 MB, load 2.81, mem 5839 MB, 3:06:34 PM; head 30fd4eebb149
+guard ok load 2.81 mem 5839 22:06:35
+vt94_made film wide: 82 s; /dev/shm/mi/lit/vt94_made/vince_film_cam_aaWidest.png 
+192 bake.film.note;144 log.film.laugh.txt;147 log.film.wide.txt;1246408 vince_film_cam_aaWidest.png;1249246 vince_film_cam_laugh.png;
+vt94_made film wide after: root 414 MB, /dev/shm 3043 MB, 3:07:56 PM
+vt94_twin film laugh before: root 414 MB, /dev/shm 3043 MB, load 3.28, mem 5860 MB, 3:07:56 PM; head e681627ed0d4
+guard ok load 3.28 mem 5860 22:07:57
+vt94_twin film laugh: 85 s; /dev/shm/mi/lit/vt94_twin/vince_film_cam_laugh.png 
+144 log.film.laugh.txt;1249342 vince_film_cam_laugh.png;
+vt94_twin film laugh after: root 414 MB, /dev/shm 3042 MB, 3:09:22 PM
+vt94_twin film wide before: root 414 MB, /dev/shm 3042 MB, load 3.84, mem 5861 MB, 3:09:22 PM; head e681627ed0d4
+guard ok load 3.84 mem 5860 22:09:23
+vt94_twin film wide: 83 s; /dev/shm/mi/lit/vt94_twin/vince_film_cam_aaWidest.png 
+192 bake.film.note;144 log.film.laugh.txt;147 log.film.wide.txt;1246427 vince_film_cam_aaWidest.png;1249342 vince_film_cam_laugh.png;
+vt94_twin film wide after: root 413 MB, /dev/shm 3040 MB, 3:10:45 PM

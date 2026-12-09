@@ -1,0 +1,18 @@
+tool blob 0ed946dbd1f8321f93657c066aa29e439105365f; the tool before the patch a831966e9bd621bb1243645cf34163e880b40a02
+2:50:44 PM before the control of the piece's file: root 414 MB, /dev/shm 3071 MB, load 0.22, memory 5880 MB
+film sha256 271177acf2e8ac75d9b500a5e56ee224e69772bb3cd82cf073f8d573f105babb blob 540fbfa3 8458108 B
+(c0) VT90L's recipe with the patched tool: 271177acf2e8ac75d9b500a5e56ee224e69772bb3cd82cf073f8d573f105babb, byte for byte
+2:54:15 PM before the control of the refit: root 414 MB, /dev/shm 3062 MB, load 1.06, memory 5878 MB
+film sha256 785e70658e24fb9282fb840a733567675e54112c4c642151992f0ec44ae1c053 blob 1cc48a3a 8458088 B
+(c0) VT90R's recipe with the patched tool: 785e70658e24fb9282fb840a733567675e54112c4c642151992f0ec44ae1c053, byte for byte
+{"rows": 24524, "pieceRows": 2369, "pieceRowsChanged": {"POSITION": 36, "NORMAL": 6, "shapes": {"eyeSquintLeft": 5, "eyeSquintRight": 5, "jawForward": 110, "jawLeft": 116, "jawRight": 117, "jawOpen": 
+(c0) the controls' carry: e681627ed0d4d95338029a9ed25d5806f680ead9118d04fcf75f48f8d05654dd, byte for byte
+2:57:50 PM before VT94f (the piece's file): root 414 MB, /dev/shm 3070 MB, load 1.13, memory 5862 MB
+film sha256 c9ccf05298cf75415323c392046e06205d85a31f36df95a7d3a5a98d2a27612b blob 57d0171b 8458108 B
+3:01:24 PM before VT94fR (the refit): root 414 MB, /dev/shm 3062 MB, load 1.14, memory 5867 MB
+film sha256 eec9325621535f15a5785844771236f737a266f84566e554c2b8a46406f0cb38 blob d359032d 8458088 B
+{"rows": 24524, "pieceRows": 2369, "pieceRowsChanged": {"POSITION": 36, "NORMAL": 6, "shapes": {"eyeSquintLeft": 5, "eyeSquintRight": 5, "jawForward": 110, "jawLeft": 116, "jawRight": 117, "jawOpen": 
+made: sha256 30fd4eebb1491fc18bc04990ed8f9e101d3b8a6027cc5cdbdea63fc09ca3d75e 8458108 B
+VT94f tongueTip {'fromMm': 0.0, 'toMm': 16.0, 'gain': 0.5, 'points': 122, 'pointsLowered': 49, 'leastNumber': 0.5}
+VT94fR tongueTip {'fromMm': 0.0, 'toMm': 16.0, 'gain': 0.5, 'points': 122, 'pointsLowered': 49, 'leastNumber': 0.5}
+3:04:56 PM after: root 414 MB, /dev/shm 3045 MB
