@@ -1,5 +1,4 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 
@@ -19,6 +18,8 @@ from PIL import Image
 with open(sys.argv[1], 'rb') as f: data = f.read()
 with open(sys.argv[2], 'r') as f: lash_all = json.load(f)
 lash_tier = lash_all[sys.argv[3]]
+tol_mm = float(lash_all.get('matchToleranceMm', 0.01))
+tol_m = tol_mm / 1000.0
 jlen, _ = struct.unpack_from('<II', data, 12)
 gltf = json.loads(data[20:20+jlen].decode('utf-8'))
 blen, _ = struct.unpack_from('<II', data, 20+jlen)
@@ -33,6 +34,36 @@ def get_acc(idx):
     off = bv.get('byteOffset', 0) + acc.get('byteOffset', 0)
     arr = np.frombuffer(bd, dtype=dt, count=cnt*comps, offset=off).copy()
     return arr.reshape((cnt, comps)) if comps > 1 else arr
+
+def resolve_rest_points(pos, part, pts):
+    p0_idx = np.where(part == 0)[0]
+    p0_pos = pos[p0_idx]
+    resolved = []
+    missing = 0
+    ambiguous = 0
+    max_dist_mm = 0.0
+    for pt in pts:
+        target = np.array(pt, dtype=np.float64)
+        dists = np.linalg.norm(p0_pos.astype(np.float64) - target, axis=1)
+        hits = np.where(dists <= tol_m)[0]
+        if len(hits) == 0:
+            missing += 1
+        elif len(hits) > 1:
+            ambiguous += 1
+        else:
+            resolved.append(int(p0_idx[hits[0]]))
+            d_mm = float(dists[hits[0]] * 1000.0)
+            if d_mm > max_dist_mm:
+                max_dist_mm = d_mm
+    return {
+        'listed': len(pts),
+        'matched': len(resolved),
+        'missing': missing,
+        'ambiguous': ambiguous,
+        'maxDistMm': max_dist_mm,
+        'tolMm': tol_mm,
+        'indices': resolved,
+    }
 
 out = {}
 for m in gltf['meshes']:
@@ -62,6 +93,7 @@ for m in gltf['meshes']:
         roll = {}
         blots = {}
         lash = {}
+        match = {}
         for side, sgn in [('L', -1), ('R', +1)]:
             # Roll top (y in [-18,-11]mm) vs sagging lower crease (y in [-25,-20]mm) under pupil (|x| in [32,48]mm)
             top_m = (part==0)&(sgn*pos[:,0]>=0.032)&(sgn*pos[:,0]<=0.048)&(pos[:,1]>=-0.018)&(pos[:,1]<=-0.011)&(pos[:,2]>0.020)
@@ -79,12 +111,22 @@ for m in gltf['meshes']:
                 'zTopMm': z_top, 'zCrMm': z_cr, 'zReliefMm': z_top - z_cr,
             }
 
+            # B4347: resolve committed lash-line rest positions uniquely within matchToleranceMm
+            res = resolve_rest_points(pos, part, lash_tier[side])
+            match[side] = {
+                'listed': res['listed'],
+                'matched': res['matched'],
+                'missing': res['missing'],
+                'ambiguous': res['ambiguous'],
+                'maxDistMm': res['maxDistMm'],
+                'tolMm': res['tolMm'],
+            }
+            listed_set = set(res['indices'])
+
             # Outer-corner blots: |x| in [52,68]mm, y in [-14,+8]mm, z > 12mm
-            # B4274: leave out the painted upper-lid lash line by its committed vertex list only;
+            # B4274: leave out the painted upper-lid lash line by its committed rest-position list only;
             # every dark vertex (< 122 Lum) in the box not on the list stays red.
-            listed_set = set(lash_tier[side])
             oc_m = (part==0)&(sgn*pos[:,0]>=0.052)&(sgn*pos[:,0]<=0.068)&(pos[:,1]>=-0.014)&(pos[:,1]<=0.008)&(pos[:,2]>0.012)
-            oc_idxs = np.where(oc_m)[0]
             oc_non_lash_m = oc_m.copy()
             for vi in listed_set:
                 if 0 <= vi < len(oc_non_lash_m):
@@ -108,26 +150,32 @@ for m in gltf['meshes']:
                 'harshDownVerts': harsh_down_n, 'minNrmG': min_nrm_g,
             }
 
-            # B4274 + B4292 + B4295 lash-line list check: count, y in [-2, +4] mm strip, Lum >= 70, R-G cap, outer end |x| in mm
-            l_arr = np.array(lash_tier[side], dtype=int)
-            ys_mm = pos[l_arr, 1] * 1000.0
-            absx_mm = np.abs(pos[l_arr, 0]) * 1000.0
-            lu_px = np.clip((np.mod(uv[l_arr, 0], 1.0) * W).astype(int), 0, W - 1)
-            lv_px = np.clip((np.mod(uv[l_arr, 1], 1.0) * H).astype(int), 0, H - 1)
-            l_rgb = tex[lv_px, lu_px, :3].astype(float)
-            l_lum = 0.2126 * l_rgb[:, 0] + 0.7152 * l_rgb[:, 1] + 0.0722 * l_rgb[:, 2]
-            l_rg = l_rgb[:, 0] - l_rgb[:, 1]
-            dark_rg = l_rg[l_lum < 122.0]
-            lash[side] = {
-                'count': int(len(l_arr)),
-                'minYMm': float(ys_mm.min()),
-                'maxYMm': float(ys_mm.max()),
-                'outerEndMm': float(absx_mm.max()),
-                'minLum': float(l_lum.min()),
-                'maxRG': float(l_rg.max()),
-                'maxDarkRG': float(dark_rg.max()) if len(dark_rg) else 0.0,
-            }
-        out = {'roll': roll, 'blots': blots, 'lash': lash}
+            # B4274 + B4292 + B4295 + B4347 lash-line list check: count, y in [-2, +4] mm strip, Lum >= 70, R-G cap, outer end |x| in mm
+            l_arr = np.array(res['indices'], dtype=int)
+            if len(l_arr) > 0:
+                ys_mm = pos[l_arr, 1] * 1000.0
+                absx_mm = np.abs(pos[l_arr, 0]) * 1000.0
+                lu_px = np.clip((np.mod(uv[l_arr, 0], 1.0) * W).astype(int), 0, W - 1)
+                lv_px = np.clip((np.mod(uv[l_arr, 1], 1.0) * H).astype(int), 0, H - 1)
+                l_rgb = tex[lv_px, lu_px, :3].astype(float)
+                l_lum = 0.2126 * l_rgb[:, 0] + 0.7152 * l_rgb[:, 1] + 0.0722 * l_rgb[:, 2]
+                l_rg = l_rgb[:, 0] - l_rgb[:, 1]
+                dark_rg = l_rg[l_lum < 122.0]
+                lash[side] = {
+                    'count': int(len(l_arr)),
+                    'minYMm': float(ys_mm.min()),
+                    'maxYMm': float(ys_mm.max()),
+                    'outerEndMm': float(absx_mm.max()),
+                    'minLum': float(l_lum.min()),
+                    'maxRG': float(l_rg.max()),
+                    'maxDarkRG': float(dark_rg.max()) if len(dark_rg) else 0.0,
+                }
+            else:
+                lash[side] = {
+                    'count': 0, 'minYMm': 999.0, 'maxYMm': -999.0,
+                    'outerEndMm': 0.0, 'minLum': 0.0, 'maxRG': 999.0, 'maxDarkRG': 999.0,
+                }
+        out = {'roll': roll, 'blots': blots, 'lash': lash, 'match': match}
         break
 print(json.dumps(out))
 `;
@@ -177,6 +225,21 @@ describe('B2936 (3): Sal under-eye roll (shape + shade) and outer-corner blots (
         expect(l.minLum, `${tier} ${side} lash-line min Lum`).toBeGreaterThanOrEqual(70.0);
         const rgCap = tier === 'rough' ? 50.0 : 70.0;
         expect(l.maxDarkRG, `${tier} ${side} lash-line darkened max R-G`).toBeLessThanOrEqual(rgCap);
+      }
+    });
+
+    it(`${tier} Row 4 (B4347): every listed lash-line rest position matches uniquely within 0.01 mm`, () => {
+      const m = inspectGlbViaPython(tier);
+      for (const side of ['L', 'R'] as const) {
+        const mt = m.match[side];
+        console.log(
+          `MEASURED B4347 ${tier} lash-line rest-match ${side}: matched=${mt.matched}/${mt.listed} missing=${mt.missing} ambiguous=${mt.ambiguous} maxDist=${mt.maxDistMm.toFixed(6)}mm tol=${mt.tolMm.toFixed(2)}mm`
+        );
+        expect(mt.listed, `${tier} ${side} listed count`).toBe(PINNED_LASH_COUNTS[tier][side]);
+        expect(mt.missing, `${tier} ${side} missing rest-place matches`).toBe(0);
+        expect(mt.ambiguous, `${tier} ${side} ambiguous rest-place matches`).toBe(0);
+        expect(mt.matched, `${tier} ${side} unique matched count`).toBe(mt.listed);
+        expect(mt.maxDistMm, `${tier} ${side} max match dist mm`).toBeLessThanOrEqual(mt.tolMm);
       }
     });
   }
