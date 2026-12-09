@@ -1,0 +1,36 @@
+// A reading tool: the camera set down by hand at places on the player's side; where the first print is made,
+// and whether that is past the line, in the pot's disc or on the player's card places.
+import { it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx } from "../src/core/world";
+import { TABLE, footprintOf, gapBetween, kindOf, makeThing, system } from "../src/scenes/table";
+import { fixedBlockersOf } from "../src/scenes/table/landing";
+import { LINE } from "../src/scenes/table/layout";
+
+const clock = clockNumbers();
+it("tier", () => {
+  const lines: string[] = [];
+  for (let x = -0.3; x <= 0.31; x += 0.1) for (let z = 0.18; z <= 0.36; z += 0.03) {
+    const world = emptyWorld(config, config.seed);
+    const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+    system.init(world, ctx);
+    let tick = 0;
+    const step = (ticks = 1) => { for (let i = 0; i < ticks; i++, tick++) { world.tick = tick; system.step(world, stillInputs(tick, config), tick, ctx); world.shop.gone = []; world.shop.made = []; } };
+    step(3);
+    const cam = makeThing(world.things, "camera", [x, TABLE.feltY + kindOf("camera").size[1] / 2, z], { id: "bought.1", owner: "You" });
+    step(30);
+    if (Math.hypot(cam.p[0] - x, cam.p[2] - z) > 0.001) continue;
+    world.shop.made = [{ id: "made.1", kind: "print", count: 1, from: "bought.1" }];
+    step(1);
+    const t = world.things.list.find((g) => g && g.id === "made.1");
+    if (!t) continue;
+    const o = footprintOf(t);
+    let fixedGap = Infinity, fixedWhat = "";
+    for (const f of fixedBlockersOf()) { const g = gapBetween(o, f.poly); if (g < fixedGap) { fixedGap = g; fixedWhat = f.what; } }
+    let thingGap = Infinity, thingWhat = "";
+    for (const g of world.things.list) { if (!g || g === t || g === cam || g.where !== "table") continue; const d = gapBetween(o, footprintOf(g)); if (d < thingGap) { thingGap = d; thingWhat = g.id; } }
+    lines.push(`camera (${x.toFixed(2)}, ${z.toFixed(2)}): print at (${t.p[0].toFixed(4)}, ${t.p[2].toFixed(4)}) from the middle ${(Math.hypot(t.p[0], t.p[2]) * 1000).toFixed(0)} mm${Math.hypot(t.p[0], t.p[2]) < LINE.radius ? " PAST THE LINE" : ""}; fixed ${(fixedGap * 1000).toFixed(1)} mm ${fixedWhat}${fixedGap < 0.003 ? " IN A FIXED PLACE" : ""}; thing ${(thingGap * 1000).toFixed(1)} mm ${thingWhat}${thingGap < 0.003 ? " IN A THING" : ""}`);
+  }
+  console.log(`TIER\n  ${lines.join("\n  ")}`);
+});

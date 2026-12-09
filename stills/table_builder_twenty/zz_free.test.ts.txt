@@ -1,0 +1,46 @@
+// A reading tool: where a print may lie clear near the camera at its first place on the set table, with a
+// stack laid at (0.150, 0.2555). A 5 mm grid, two turns.
+import { it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx } from "../src/core/world";
+import { TABLE, footprintOf, gapBetween, kindOf, makeThing, system } from "../src/scenes/table";
+import { servePlacesOf } from "../src/scenes/table/bought";
+import { qAxis } from "../src/scenes/table/kinds";
+import { blockersOf, shapeAt } from "../src/scenes/table/landing";
+import { LINE } from "../src/scenes/table/layout";
+
+const clock = clockNumbers();
+it("free", () => {
+  for (const also of [null, "stack"]) {
+    const world = emptyWorld(config, config.seed);
+    const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+    system.init(world, ctx);
+    let tick = 0;
+    const step = (ticks = 1) => { for (let i = 0; i < ticks; i++, tick++) { world.tick = tick; system.step(world, stillInputs(tick, config), tick, ctx); world.shop.gone = []; world.shop.made = []; } };
+    step(3);
+    const place = servePlacesOf("camera")[0]!;
+    const cam = makeThing(world.things, "camera", [place.at[0], TABLE.feltY + kindOf("camera").size[1] / 2, place.at[1]], { id: "bought.1", owner: "You", q: qAxis([0, 1, 0], place.yaw) });
+    if (also) makeThing(world.things, also, [0.15, TABLE.feltY + kindOf(also).size[1] / 2, 0.2555], { id: "also.0", owner: "You" });
+    step(30);
+    const camOutline = footprintOf(cam);
+    const others = blockersOf(world.things.list, false, new Set(["bought.1"]));
+    const print = kindOf("print");
+    for (const yaw of [0, Math.PI / 2]) {
+      const found: string[] = [];
+      let n = 0;
+      for (let x = -0.1; x <= 0.5; x += 0.005) for (let z = -0.1; z <= 0.45; z += 0.005) {
+        const o = shapeAt(print, x, z, yaw);
+        if (Math.hypot(x, z) < LINE.radius) continue;
+        if (o.some((c) => Math.hypot(c[0], c[1]) > TABLE.feltRadius - 0.003)) continue;
+        const gc = gapBetween(o, camOutline);
+        if (gc < 0.005 - 1e-9) continue;
+        if (others.some((b) => gapBetween(o, b.poly) < 0.003)) continue;
+        if (gc > 0.12) continue;
+        n++;
+        found.push(`(${x.toFixed(3)}, ${z.toFixed(3)}) ${(gc * 1000).toFixed(0)}`);
+      }
+      console.log(`FREE also ${also} yaw ${yaw.toFixed(2)}: ${n} clear places within 120 mm of the camera's outline; camera outline x ${Math.min(...camOutline.map((c) => c[0])).toFixed(3)}..${Math.max(...camOutline.map((c) => c[0])).toFixed(3)} z ${Math.min(...camOutline.map((c) => c[1])).toFixed(3)}..${Math.max(...camOutline.map((c) => c[1])).toFixed(3)}\n  ${found.slice(0, 60).join(" ")}`);
+    }
+  }
+});

@@ -1,0 +1,15 @@
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_awake.test.ts > awake
+AWAKE seed 1987 (world seed 1987): of 260 steps, 0 with a free thing awake, ticks -1 to -1; a hand holding on 0; thing-steps by kind: 
+AWAKE seed the preset's (world seed 1987): of 260 steps, 0 with a free thing awake, ticks -1 to -1; a hand holding on 0; thing-steps by kind: 
+
+ ✓ |unit| tests/zz_awake.test.ts (1 test) 630ms
+   ✓ awake  628ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  17:43:35
+   Duration  3.29s (transform 1.90s, setup 0ms, import 2.45s, tests 630ms, environment 0ms)
+

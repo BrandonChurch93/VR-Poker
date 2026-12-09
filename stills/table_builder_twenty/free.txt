@@ -1,0 +1,21 @@
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_free.test.ts > free
+FREE also null yaw 0.00: 12 clear places within 120 mm of the camera's outline; camera outline x 0.150..0.270 z 0.063..0.197
+  (0.150, 0.260) 10 (0.150, 0.265) 15 (0.150, 0.270) 20 (0.150, 0.275) 25 (0.150, 0.280) 30 (0.150, 0.285) 35 (0.150, 0.290) 40 (0.150, 0.295) 45 (0.150, 0.300) 50 (0.150, 0.305) 55 (0.150, 0.310) 60 (0.150, 0.315) 65
+FREE also null yaw 1.57: 0 clear places within 120 mm of the camera's outline; camera outline x 0.150..0.270 z 0.063..0.197
+  
+FREE also stack yaw 0.00: 0 clear places within 120 mm of the camera's outline; camera outline x 0.150..0.270 z 0.063..0.197
+  
+FREE also stack yaw 1.57: 0 clear places within 120 mm of the camera's outline; camera outline x 0.150..0.270 z 0.063..0.197
+  
+
+ ✓ |unit| tests/zz_free.test.ts (1 test) 665ms
+   ✓ free  663ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  17:38:02
+   Duration  1.59s (transform 630ms, setup 0ms, import 765ms, tests 665ms, environment 0ms)
+

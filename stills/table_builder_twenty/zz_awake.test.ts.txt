@@ -1,0 +1,25 @@
+// A reading tool: which free things of the table are awake in the first 260 steps of night.later, seed 1987
+// (on such a step stepFreeThings makes the three men's heads into their shapes once, things.ts line 2578).
+import { it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { isFree } from "../src/scenes/table/things";
+
+it("awake", () => {
+  for (const seed of [1987, undefined]) {
+    const play = startNight({ preset: "night.later", ...(seed ? { seed } : {}) } as never);
+    const w = play.engine.world;
+    const by = new Map<string, number>();
+    let steps = 0, first = -1, last = -1, held = 0;
+    for (let i = 0; i < 260; i++) {
+      play.engine.step(1);
+      const awake = w.things.list.filter((t) => t && !t.asleep && isFree(t));
+      if (w.hands.left.holds !== null || w.hands.right.holds !== null) held++;
+      if (awake.length === 0) continue;
+      steps++;
+      if (first < 0) first = w.tick;
+      last = w.tick;
+      for (const t of awake) { const k = `${t.kind}${t.data?.spot ? ":" + String(t.data.spot) : ""}`; by.set(k, (by.get(k) ?? 0) + 1); }
+    }
+    console.log(`AWAKE seed ${seed ?? "the preset's"} (world seed ${String((w as { seed?: number }).seed)}): of 260 steps, ${steps} with a free thing awake, ticks ${first} to ${last}; a hand holding on ${held}; thing-steps by kind: ${[...by.entries()].sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(", ")}`);
+  }
+});

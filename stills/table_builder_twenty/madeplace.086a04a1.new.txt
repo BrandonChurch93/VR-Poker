@@ -1,0 +1,42 @@
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/table.madeplace.test.ts > where a thing made out of a bought thing that stays is made > camera: at each place of its served list that the serve takes on the set table, no print of 7 is made or comes to rest nearer than 3 mm to a thing it was not made out of
+MEASURED the table alone, the set table, camera: 4 places of its list, the camera stays where laid at 4, the serve takes 2 of them there; made at the place as before for want of a clear one: 0 of 28, 0 of them at a place the serve takes:
+  camera at (0.21, 0.13) turned 0, TAKEN by the serve: 7 made; nearer than 3 mm to another thing when made 0, at rest 0; the least 6.00 mm (made.1 when made, from house_card); made at the most 5.0 mm from the camera's outline
+  camera at (-0.31, 0.17) turned 75, not taken by the serve on the set table: 7 made; nearer than 3 mm to another thing when made 0, at rest 0; the least 6.95 mm (made.1 when made, from ashtray); made at the most 46.3 mm from the camera's outline
+  camera at (0.32, 0.17) turned 105, not taken by the serve on the set table: 7 made; nearer than 3 mm to another thing when made 0, at rest 0; the least 20.70 mm (made.1 when made, from dice.1); made at the most 5.0 mm from the camera's outline
+  camera at (0.21, 0.15) turned 0, TAKEN by the serve: 7 made; nearer than 3 mm to another thing when made 0, at rest 0; the least 4.24 mm (made.1 when made, from glass.You); made at the most 5.0 mm from the camera's outline
+
+stdout | tests/table.madeplace.test.ts > where a thing made out of a bought thing that stays is made > firecrackers: at each place of its served list that the serve takes on the set table, no firecracker of 7 is made or comes to rest nearer than 3 mm to a thing it was not made out of
+MEASURED the table alone, the set table, firecrackers: 6 places of its list, the firecrackers stays where laid at 6, the serve takes 2 of them there; made at the place as before for want of a clear one: 0 of 42, 0 of them at a place the serve takes:
+  firecrackers at (0.21, 0.15) turned 0, TAKEN by the serve: 7 made; nearer than 3 mm to another thing when made 0, at rest 0; the least 16.12 mm (made.7 when made, from whiskey_bottle); made at the most 12.5 mm from the firecrackers's outline
+  firecrackers at (-0.33, 0.16) turned 60, not taken by the serve on the set table: 7 made; nearer than 3 mm to another thing when made 0, at rest 0; the least 3.66 mm (made.5 when made, from stack.You.12); made at the most 41.0 mm from the firecrackers's outline
+  firecrackers at (0.34, 0.16) turned 120, not taken by the serve on the set table: 7 made; nearer than 3 mm to another thing when made 0, at rest 0; the least 3.61 mm (made.3 when made, from whiskey_bottle); made at the most 12.5 mm from the firecrackers's outline
+  firecrackers at (0.18, 0.15) turned 150, not taken by the serve on the set table: 7 made; nearer than 3 mm to another thing when made 0, at rest 0; the least 3.86 mm (made.5 when made, from house_card); made at the most 65.0 mm from the firecrackers's outline
+  firecrackers at (-0.18, 0.14) turned 15, not taken by the serve on the set table: 7 made; nearer than 3 mm to another thing when made 0, at rest 0; the least 3.17 mm (made.1 when made, from ashtray); made at the most 61.0 mm from the firecrackers's outline
+  firecrackers at (0.22, 0.16) turned 0, TAKEN by the serve: 7 made; nearer than 3 mm to another thing when made 0, at rest 0; the least 8.24 mm (made.3 when made, from glass.You); made at the most 12.5 mm from the firecrackers's outline
+
+stdout | tests/table.madeplace.test.ts > where a thing made out of a bought thing that stays is made > the camera at its first place with a thing lying where the print would be made: a die under the first place found, a man's stack along the only clear strip; the print is made and rests 3 mm or more from every thing
+MEASURED the table alone, the set table, the camera at (0.21, 0.13); made at the place as before for want of a clear one: 0:
+  nothing more: the first print made at (0.1500, 0.2555), the least 6.00 mm (made.1 when made, from house_card)
+  a die at the strip's near end, (0.15, 0.213): 7 made, the first at (0.1500, 0.2955), 331 mm from the table's middle; nearer than 3 mm to a thing when made 0, at rest 0; the least 4.24 mm (made.1 when made, from glass.You); past the line 0 of 7; from the player's card place 4 24.5 mm
+  a stack of Donnie's along the strip, (0.15, 0.2855): 7 made, the first at (0.0915, 0.0500), 104 mm from the table's middle; nearer than 3 mm to a thing when made 0, at rest 0; the least 5.00 mm (made.1 when made, from ranking_card); past the line 7 of 7; from the pot's disc -77.4 mm
+
+stdout | tests/table.madeplace.test.ts > where a thing made out of a bought thing that stays is made > the camera set down by the player's hand before his cards: no print is made on his card places, in the pot's disc or past the line where a place clear of those lies on the grid
+MEASURED the table alone, the set table, the camera set down at 48 places on the player's side: the prints within 3 mm of a card place of his or of the pot's disc, or past the line, at 11; nearer than 3 mm to a thing at 0
+  camera at (0, 0.24) turned 0: the first print at (0.1585, 0.2500); from the player's card place 4 70.0 mm; past the line 0 of 7; the least to a thing 4.13 mm (made.1 when made, from glass.You)
+  camera at (0, 0.3) turned 0: the first print at (0.1585, 0.2500); from the player's card place 4 70.0 mm; past the line 0 of 7; the least to a thing 4.13 mm (made.1 when made, from glass.You)
+  camera at (-0.1, 0.21) turned 0: the first print at (-0.1800, 0.0445); from the pot's disc 11.3 mm; past the line 0 of 7; the least to a thing 13.65 mm (made.1 when made, from ashtray)
+
+ ✓ |unit| tests/table.madeplace.test.ts (4 tests) 6063ms
+     ✓ camera: at each place of its served list that the serve takes on the set table, no print of 7 is made or comes to rest nearer than 3 mm to a thing it was not made out of  588ms
+     ✓ firecrackers: at each place of its served list that the serve takes on the set table, no firecracker of 7 is made or comes to rest nearer than 3 mm to a thing it was not made out of  353ms
+     ✓ the camera at its first place with a thing lying where the print would be made: a die under the first place found, a man's stack along the only clear strip; the print is made and rests 3 mm or more from every thing  307ms
+     ✓ the camera set down by the player's hand before his cards: no print is made on his card places, in the pot's disc or past the line where a place clear of those lies on the grid  4811ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  17:41:42
+   Duration  7.04s (transform 654ms, setup 0ms, import 797ms, tests 6.06s, environment 0ms)
+

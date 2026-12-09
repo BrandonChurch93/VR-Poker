@@ -1,0 +1,56 @@
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_tier.test.ts > tier
+TIER
+  camera (-0.30, 0.18): print at (-0.1900, 0.0545) from the middle 198 mm; fixed 18.6 mm the pot's disc; thing 3.6 mm ashtray
+  camera (-0.30, 0.21): print at (-0.1900, 0.0445) from the middle 195 mm; fixed 18.6 mm the pot's disc; thing 7.4 mm roll.Vince.0
+  camera (-0.30, 0.24): print at (-0.1900, 0.0545) from the middle 198 mm; fixed 18.6 mm the pot's disc; thing 3.6 mm ashtray
+  camera (-0.30, 0.27): print at (-0.1500, 0.4155) from the middle 442 mm; fixed 0.0 mm You's card place 0 IN A FIXED PLACE; thing 3.7 mm stack.You.13
+  camera (-0.30, 0.30): print at (-0.1415, 0.4200) from the middle 443 mm; fixed 0.0 mm You's card place 0 IN A FIXED PLACE; thing 13.2 mm stack.You.13
+  camera (-0.30, 0.33): print at (-0.1415, 0.4200) from the middle 443 mm; fixed 0.0 mm You's card place 0 IN A FIXED PLACE; thing 13.2 mm stack.You.13
+  camera (-0.20, 0.18): print at (-0.1900, 0.0545) from the middle 198 mm; fixed 18.6 mm the pot's disc; thing 3.6 mm ashtray
+  camera (-0.20, 0.21): print at (-0.1900, 0.0445) from the middle 195 mm; fixed 18.6 mm the pot's disc; thing 7.4 mm roll.Vince.0
+  camera (-0.20, 0.24): print at (-0.1900, 0.0545) from the middle 198 mm; fixed 18.6 mm the pot's disc; thing 3.6 mm ashtray
+  camera (-0.20, 0.27): print at (-0.1500, 0.4155) from the middle 442 mm; fixed 0.0 mm You's card place 0 IN A FIXED PLACE; thing 3.7 mm stack.You.13
+  camera (-0.20, 0.30): print at (-0.1400, 0.4255) from the middle 448 mm; fixed 0.0 mm You's card place 0 IN A FIXED PLACE; thing 17.2 mm stack.You.13
+  camera (-0.20, 0.33): print at (-0.0815, 0.4400) from the middle 447 mm; fixed 0.0 mm You's card place 0 IN A FIXED PLACE; thing 38.0 mm house_card
+  camera (-0.10, 0.18): print at (-0.1800, 0.0545) from the middle 188 mm; fixed 8.6 mm the pot's disc; thing 3.6 mm ashtray
+  camera (-0.10, 0.21): print at (-0.1800, 0.0445) from the middle 185 mm; fixed 8.6 mm the pot's disc; thing 13.6 mm ashtray
+  camera (-0.10, 0.24): print at (-0.1800, 0.0545) from the middle 188 mm; fixed 8.6 mm the pot's disc; thing 3.6 mm ashtray
+  camera (-0.10, 0.27): print at (-0.1000, 0.4155) from the middle 427 mm; fixed 0.0 mm You's card place 0 IN A FIXED PLACE; thing 13.5 mm house_card
+  camera (-0.10, 0.30): print at (-0.1000, 0.4255) from the middle 437 mm; fixed 0.0 mm You's card place 0 IN A FIXED PLACE; thing 23.5 mm house_card
+  camera (-0.10, 0.33): print at (-0.0200, 0.4555) from the middle 456 mm; fixed 0.0 mm You's card place 1 IN A FIXED PLACE; thing 53.5 mm house_card
+  camera (0.00, 0.18): print at (0.1500, 0.3055) from the middle 340 mm; fixed 14.5 mm You's card place 4; thing 4.2 mm glass.You
+  camera (0.00, 0.21): print at (0.1585, 0.2500) from the middle 296 mm; fixed 70.0 mm You's card place 4; thing 4.1 mm glass.You
+  camera (0.00, 0.24): print at (0.1585, 0.2500) from the middle 296 mm; fixed 70.0 mm You's card place 4; thing 4.1 mm glass.You
+  camera (0.00, 0.27): print at (0.1585, 0.2500) from the middle 296 mm; fixed 70.0 mm You's card place 4; thing 4.1 mm glass.You
+  camera (0.00, 0.30): print at (0.1585, 0.2500) from the middle 296 mm; fixed 70.0 mm You's card place 4; thing 4.1 mm glass.You
+  camera (0.00, 0.33): print at (0.1585, 0.2500) from the middle 296 mm; fixed 70.0 mm You's card place 4; thing 4.1 mm glass.You
+  camera (0.10, 0.18): print at (0.1500, 0.3055) from the middle 340 mm; fixed 14.5 mm You's card place 4; thing 4.2 mm glass.You
+  camera (0.10, 0.21): print at (0.2185, 0.2300) from the middle 317 mm; fixed 90.0 mm You's card place 4; thing 4.7 mm glass.You
+  camera (0.10, 0.24): print at (0.2185, 0.2300) from the middle 317 mm; fixed 90.0 mm You's card place 4; thing 4.7 mm glass.You
+  camera (0.10, 0.27): print at (0.2185, 0.2300) from the middle 317 mm; fixed 90.0 mm You's card place 4; thing 4.7 mm glass.You
+  camera (0.10, 0.30): print at (0.2185, 0.2300) from the middle 317 mm; fixed 90.0 mm You's card place 4; thing 4.7 mm glass.You
+  camera (0.10, 0.33): print at (0.2185, 0.2300) from the middle 317 mm; fixed 90.0 mm You's card place 4; thing 4.7 mm glass.You
+  camera (0.20, 0.18): print at (0.1500, 0.3055) from the middle 340 mm; fixed 14.5 mm You's card place 4; thing 4.2 mm glass.You
+  camera (0.20, 0.21): print at (0.2000, 0.0845) from the middle 217 mm; fixed 34.1 mm the pot's disc; thing 17.9 mm dice.1
+  camera (0.20, 0.24): print at (0.2000, 0.1145) from the middle 230 mm; fixed 40.2 mm the pot's disc; thing 14.7 mm dice.1
+  camera (0.20, 0.27): print at (0.2000, 0.1445) from the middle 247 mm; fixed 55.3 mm the pot's disc; thing 14.7 mm dice.1
+  camera (0.20, 0.30): print at (0.2000, 0.1745) from the middle 265 mm; fixed 71.9 mm the pot's disc; thing 14.7 mm dice.1
+  camera (0.20, 0.33): print at (0.2000, 0.2045) from the middle 286 mm; fixed 89.7 mm the pot's disc; thing 14.8 mm dice.1
+  camera (0.30, 0.18): print at (0.1815, 0.2300) from the middle 293 mm; fixed 90.0 mm You's card place 4; thing 7.1 mm glass.You
+  camera (0.30, 0.21): print at (0.1815, 0.2300) from the middle 293 mm; fixed 90.0 mm You's card place 4; thing 7.1 mm glass.You
+  camera (0.30, 0.24): print at (0.1815, 0.2300) from the middle 293 mm; fixed 90.0 mm You's card place 4; thing 7.1 mm glass.You
+  camera (0.30, 0.27): print at (0.1815, 0.2300) from the middle 293 mm; fixed 90.0 mm You's card place 4; thing 7.1 mm glass.You
+  camera (0.30, 0.30): print at (0.1815, 0.2300) from the middle 293 mm; fixed 90.0 mm You's card place 4; thing 7.1 mm glass.You
+  camera (0.30, 0.33): print at (0.1815, 0.2300) from the middle 293 mm; fixed 90.0 mm You's card place 4; thing 7.1 mm glass.You
+
+ ✓ |unit| tests/zz_tier.test.ts (1 test) 772ms
+   ✓ tier  771ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  17:40:39
+   Duration  1.62s (transform 543ms, setup 0ms, import 665ms, tests 772ms, environment 0ms)
+
