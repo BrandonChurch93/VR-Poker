@@ -31,7 +31,13 @@ for i in range(1, n + 1):
     if (lab == i).sum() >= 40: keep |= lab == i
 ys = np.nonzero(keep)[0]; rs = keep.sum(axis=1); mid = [y for y in range(ys.min(), ys.max()) if rs[y] == 0]; cut = mid[len(mid) // 2]
 up, lo = keep.copy(), keep.copy(); up[cut:] = False; lo[:cut] = False; lo[:, 195:] = False
-say("the copy of F2 (toothpick's columns out)", up, lo, c)
+def biggest(a):
+    l, k = ndimage.label(a); return l == 1 + int(np.argmax(ndimage.sum(a, l, range(1, k + 1))))
+say("the copy of F2, every pale piece under the cut (toothpick's columns out): a first reading, WRONG as the lower teeth, kept to show the slip", up, lo, c)
+say("the copy of F2, each row's biggest joined piece (vlow.py's reading)", biggest(up), biggest(lo), c)
+l2, k2 = ndimage.label(lo)
+for i in range(1, k2 + 1):
+    q = l2 == i; ys2, xs2 = np.nonzero(q); print(f"   copy, a pale piece under the cut: {int(q.sum())} px, x {xs2.min()}..{xs2.max()}, y {ys2.min()}..{ys2.max()}, rgb median {np.median(c[q], axis=0).astype(int).tolist()}")
 for a in sys.argv[1:]:
     l, d = a.split('=')
     m = np.array(Image.open(f'{d}/vince_film_seat6_laugh.parts.png').convert('RGB')).astype(float); p = np.array(Image.open(f'{d}/vince_film_seat6_laugh.png').convert('RGB')).astype(float)

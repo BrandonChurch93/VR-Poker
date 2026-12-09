@@ -149,12 +149,12 @@ and the draw's from the front, so widths are over each one's own upper row. No n
 
 | | lower width over upper width | lower strip over upper strip | dark between the rows over the upper strip | columns of its span that hold none | lum lower over upper |
 |---|---|---|---|---|---|
-| the copy of F2 (toothpick's columns out) | 0.82 | 0.47 (7 px over 15) | 1.67 | 21 of 121 | 1.05 |
+| the copy of F2, each row's biggest joined piece (toothpick's columns out) | 0.54 | 0.50 (7 px over 14) | 1.75 | 0 of 78 | 1.13 |
 | VT78 film | 0.54 | 0.38 (17 px over 45) | 0.93 | 12 of 175 | 0.92 |
 | VT69 film | 0.66 | 0.38 | 0.93 | 0 of 214 | 0.96 |
 
 VT78's lower row's column heights run 20 to 23 px, then 12 to 17, down to 8, up to 17 and 26 to 27 at its right end (the steps the readers call
-blocks); the copy's run 6 to 9 px over its long piece. The pair x's film still holds no lower row px at the laugh. Against VT69 the row is 39 px
+blocks); the copy's run 5 to 9 px. The pair x's film still holds no lower row px at the laugh. Against VT69 the row is 39 px
 narrower in VT78 (read below). SEEN in stills/mouth1/vt78_lower_row_vs_copy.png (left the copy scaled to the
 same upper row's width, right VT78): the copy's lower teeth are a thin pale band lying along the lower lip's inner line; VT78's stand as four
 blocks in the opening's middle, apart from the lip's line at both ends, with dark red under their left and right ends.
@@ -164,3 +164,11 @@ px (x 372..585, 214 px, 0.66 of the upper row's width, no empty column, lum 0.92
 columns. VT78 is VT75 with ONE number changed, lowerBackSink.toZ -20 to -12 (film and rough), so that number took the 39 px: the row's low ends
 (5 columns' heights 1, 9, 11, 10, 7 at the left; 20, 20, 18, 9 at the right) are what went. VT75 and VT78 differ by more than 8 in 937 px, all
 inside x 371..586, y 664..693. The other three numbers of the table are the same in VT69, VT75 and VT78 (0.38; 0.93).
+
+MEND (1:26 AM MT): the table's first row as first committed and as mailed in Report 208 read 0.82, 0.47, 1.67, 21 of 121, 1.05 for the copy. That
+reading took every pale piece under the cut as lower teeth; two of the three (88 px at x 62..72 and 83 px at x 70..83 of the crop, rgb median
+157,117,103 and 157,119,104) are not tooth-coloured and lie left of the teeth, on the lip. With each row's biggest joined piece (vlow.py's rule,
+which I had left out) the copy's lower row is 78 px over the upper's 145 = 0.54: the SAME width over the upper row as VT78's 0.54, and near rq3's
+0.513 that VT77 and VT78 were aimed at (b4603). So by this number VT78's lower row is NOT narrower than the copy's over its own upper row; what
+does differ: strip 0.38 against 0.50, dark between the rows 0.93 against 1.75, lum 0.92 against 1.13. Whether the copy's row runs on behind the
+toothpick (crop x 195 on) is UNKNOWN. lowband.py prints both readings and the three pieces.
