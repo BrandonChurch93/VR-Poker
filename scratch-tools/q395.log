@@ -1,0 +1,73 @@
+start 05:53:32 HEAD 5b25f05531b308b4099f26964857a783298ea306 branch trial/donnie-headfall status lines 0 free 2208 MB pid 6027
+now HEAD 8fc1c9908f1bf8c9c91203e0f50a52bfa0dd1823 status lines 0
+tsc | exit 0 | lines 0 | 6 s
+men.actlaugh | Tests  2 passed (2) | 87 s | free 2208 -> 2207 MB
+men.asked | Tests  2 passed (2) | 4 s | free 2207 -> 2207 MB
+men.beforeshead | Tests  1 passed (1) | 7 s | free 2207 -> 2208 MB
+men.clips | Tests  3 passed (3) | 21 s | free 2208 -> 2208 MB
+men.collarband | Tests  5 passed (5) | 4 s | free 2208 -> 2208 MB
+men.collargap | Tests  2 passed (2) | 3 s | free 2208 -> 2208 MB
+men.cutclock | Tests  8 passed | 1 expected fail (9) | 95 s | free 2208 -> 2208 MB
+men.cuts | Tests  5 passed (5) | 212 s | free 2208 -> 2208 MB
+men.facereads | Tests  5 passed | 5 expected fail (10) | 46 s | free 2208 -> 2207 MB
+men.farwrists | Tests  4 passed (4) | 1 s | free 2207 -> 2207 MB
+men.fold | Tests  4 passed (4) | 4 s | free 2207 -> 2207 MB
+men.headcost | Tests  4 failed | 2 expected fail (6) | 25 s | free 2207 -> 2207 MB
+men.headdrawn | Tests  11 passed | 3 expected fail (14) | 1265 s | free 2207 -> 2207 MB
+men.headturn | Tests  2 passed (2) | 282 s | free 2207 -> 2207 MB
+men.idle | Tests  2 passed (2) | 28 s | free 2207 -> 2207 MB
+men.joinread | Tests  3 passed (3) | 495 s | free 2207 -> 2207 MB
+men.keptin | Tests  3 passed (3) | 1 s | free 2207 -> 2207 MB
+men.laughbeats-draw | Tests  1 passed (1) | 7 s | free 2207 -> 2207 MB
+men.laughbeats | Tests  3 passed (3) | 7 s | free 2207 -> 2207 MB
+men.laughover | Tests  9 passed (9) | 14 s | free 2207 -> 2207 MB
+men.lean | Tests  5 passed (5) | 4 s | free 2207 -> 2207 MB
+men.limit | Tests  6 passed (6) | 3 s | free 2207 -> 2207 MB
+men.linewait | Tests  2 passed (2) | 98 s | free 2207 -> 2526 MB
+men.lipsplace | Tests  6 passed (6) | 4 s | free 2526 -> 2526 MB
+men.lookbound | Tests  8 passed (8) | 10 s | free 2526 -> 2522 MB
+men.lookhold | Tests  4 passed (4) | 4 s | free 2522 -> 2522 MB
+men.lookstand | Tests  3 passed (3) | 108 s | free 2522 -> 2520 MB
+men.mix | Tests  4 passed (4) | 1 s | free 2520 -> 2520 MB
+men.moneyhand | Tests  15 passed (15) | 535 s | free 2520 -> 2520 MB
+men.neckseen | Tests  2 passed (2) | 9 s | free 2520 -> 2520 MB
+men.pacebefore | Tests  21 passed (21) | 303 s | free 2520 -> 2519 MB
+men.pacedmix | Tests  11 passed (11) | 13 s | free 2519 -> 2519 MB
+men.pacejoin | Tests  3 passed (3) | 70 s | free 2519 -> 2519 MB
+men.pacestep | Tests  2 failed | 12 passed | 7 expected fail (21) | 13 s | free 2519 -> 2519 MB
+men.reach-aftertopup | Tests  2 passed (2) | 6 s | free 2519 -> 2519 MB
+men.reach | Tests  10 passed (10) | 349 s | free 2519 -> 2519 MB
+men.reachlook | Tests  2 passed (2) | 18 s | free 2519 -> 2519 MB
+men.rest | Tests  5 passed (5) | 12 s | free 2519 -> 2519 MB
+men.restglass | Tests  2 passed (2) | 4 s | free 2519 -> 2519 MB
+men.resthands | Tests  4 passed (4) | 3 s | free 2519 -> 2519 MB
+men.rowact | Tests  2 passed (2) | 6 s | free 2519 -> 2519 MB
+men.rowlook | Tests  11 passed (11) | 11 s | free 2519 -> 2519 MB
+men.rowseconds | Tests  6 passed (6) | 21 s | free 2519 -> 2519 MB
+men.rowswhole | Tests  3 passed (3) | 182 s | free 2519 -> 2519 MB
+men.salglassbetween | Tests  3 passed (3) | 491 s | free 2519 -> 2519 MB
+men.salholdstands | Tests  3 passed (3) | 424 s | free 2519 -> 2519 MB
+men.seconds | Tests  2 passed (2) | 9 s | free 2519 -> 2519 MB
+men.secondturn | Tests  6 passed (6) | 97 s | free 2519 -> 2519 MB
+men.sip | Tests  5 passed (5) | 271 s | free 2519 -> 2519 MB
+men.sipaim | Tests  8 passed (8) | 4 s | free 2519 -> 2519 MB
+men.sipcut | Tests  1 passed (1) | 11 s | free 2519 -> 2519 MB
+men.sipcuthome | Tests  5 passed (5) | 16 s | free 2519 -> 2519 MB
+men.sipcuts | Tests  41 passed | 1 expected fail (42) | 293 s | free 2519 -> 2519 MB
+men.sipease | Tests  10 passed (10) | 1 s | free 2519 -> 2519 MB
+men.sipfan | Tests  4 passed (4) | 4 s | free 2519 -> 2519 MB
+men.siprelease | Tests  10 passed (10) | 218 s | free 2519 -> 2519 MB
+men.sipway | Tests  4 passed (4) | 4 s | free 2519 -> 2519 MB
+men.squeeze | Tests  3 passed (3) | 2 s | free 2519 -> 2519 MB
+men.startcost | Tests  5 passed (5) | 46 s | free 2519 -> 2519 MB
+men.tells | Tests  3 passed (3) | 7 s | free 2519 -> 2519 MB
+men | Tests  27 passed (27) | 191 s | free 2519 -> 2519 MB
+men.wayin | Tests  2 passed (2) | 15 s | free 2519 -> 2519 MB
+men.wrists60 | Tests  6 passed (6) | 438 s | free 2519 -> 2519 MB
+men.wriststeps | Tests  6 passed (6) | 4 s | free 2519 -> 2519 MB
+scene.donnie.body-wholestep | Tests  6 passed | 3 expected fail (9) | 333 s | free 2519 -> 2519 MB
+scene.vince.body-wholestep | Tests  6 passed | 3 expected fail (9) | 270 s | free 2519 -> 2519 MB
+sipyaw --check | exit 0 | same  src/scenes/men/sipyaw.rows.json: 60 rows; band {"Vince":{"from": | 180 s | status lines 0
+sipyaw --cuts --check | exit 0 | same  src/scenes/men/sipcuts.rows.json: 4 rows; cuts by game and react | 839 s | status lines 0
+headtable --check | exit 0 |  | 3 s | status lines 0
+END 08:16:25 HEAD 5b25f05531b308b4099f26964857a783298ea306 branch trial/donnie-headfall status lines 0 free 2519 MB

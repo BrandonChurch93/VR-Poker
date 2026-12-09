@@ -1,0 +1,17 @@
+start 08:23:28 HEAD 5b25f05531b308b4099f26964857a783298ea306 branch trial/donnie-headfall status lines 0 free 2464 MB pid 29069
+now HEAD b9ba95af855210547fd44cb7023f2a98ab0d5caf status lines 0
+tsc | exit 0 | lines 0 | 5 s
+table.loosesteps | Tests  1 failed (1) | 227 s | free 2431 -> 2431 MB
+table.dealjoin | Tests  5 passed (5) | 88 s | free 2431 -> 2431 MB
+shop.economy-stress | Tests  12 passed (12) | 92 s | free 2431 -> 2431 MB
+hands.playthrough | Tests  6 passed (6) | 77 s | free 2431 -> 2431 MB
+men.pacejoin | Tests  3 passed (3) | 68 s | free 2431 -> 2431 MB
+men.headcost | Tests  4 passed | 2 expected fail (6) | 23 s | free 2431 -> 2431 MB
+men.pacestep | Tests  2 failed | 12 passed | 7 expected fail (21) | 13 s | free 2431 -> 2431 MB
+men.siprelease | Tests  10 passed (10) | 195 s | free 2431 -> 2431 MB
+men.headturn | Tests  1 failed | 1 passed (2) | 212 s | free 2431 -> 2431 MB
+men.sip | Tests  5 passed (5) | 242 s | free 2431 -> 2431 MB
+scene.donnie.body-wholestep | Tests  6 passed | 3 expected fail (9) | 313 s | free 2431 -> 2431 MB
+scene.vince.body-wholestep | Tests  6 passed | 3 expected fail (9) | 272 s | free 2431 -> 2431 MB
+headtable --check | exit 0 |  | 3 s | status lines 0
+END 08:54:03 HEAD 5b25f05531b308b4099f26964857a783298ea306 branch trial/donnie-headfall status lines 0 free 2456 MB
