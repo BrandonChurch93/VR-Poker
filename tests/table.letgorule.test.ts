@@ -19,7 +19,7 @@ import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type HandSide, type Quat, type Thing, type Vec3, type World } from "../src/core/world";
 import type { Card, GameEvent, SeatName } from "../src/game/events";
-import { HAND, SEAT_NAMES, TABLE, cardOfThing, dealHands, deckCards, freePlaceNear, halfOf, restOfLetGo, system, thingById } from "../src/scenes/table";
+import { HAND, SEAT_NAMES, TABLE, cardOfThing, dealHands, deckCards, freePlaceNear, halfOf, placeOf, restOfLetGo, system, thingById } from "../src/scenes/table";
 
 const clock = clockNumbers();
 /** Where the hands' row lets the keys go, and the speed it lets them go with, m and m/s. */
@@ -74,7 +74,16 @@ const setUp = () => {
   };
   return { world, things: world.things, step, tick: () => tick, keys, hold, letGo };
 };
-const HOME: [number, number] = [-0.39, 0.2];
+/**
+ * The keys' home, read from the layout (layout.ts, PLACES, "keys"; the lead's B4913 (1), Dec 9, 2026). Until
+ * then it stood here as the number (-0.39, 0.2), and two rows of this file went red when the trial hunk
+ * 277d3d1c moved the keys to (-0.4135, 0.2086) (25.02 mm). THE MOVER IS 277d3d1c. The number itself is held by
+ * one row of this file ("the keys' home is the layout's ..."): who moves the keys again moves that number, by name.
+ */
+const KEYS_AT = placeOf("keys").parts[0]!.at;
+const HOME: [number, number] = [KEYS_AT[0], KEYS_AT[1]];
+/** The keys' home as the number itself (the mover: 277d3d1c, from (-0.39, 0.2)). */
+const HOME_PINNED: [number, number] = [-0.4135, 0.2086];
 const fromHome = (t: Thing) => Math.hypot(t.p[0] - HOME[0], t.p[2] - HOME[1]);
 
 describe("the let-go's result names the rule that sends a thing home (the lead's B1865, 2)", () => {
@@ -118,6 +127,15 @@ describe("the let-go's result names the rule that sends a thing home (the lead's
     expect(n.keys.data.letGoRule, "on the table: no rule").toBeUndefined();
   });
 
+  it("the keys' home is the layout's, and the layout's is (-0.4135, 0.2086): the number itself, moved there from (-0.39, 0.2) by 277d3d1c; the keys lie there as the table is made", () => {
+    expect(HOME, "the keys' home in layout.ts (PLACES, keys, its one part), metres").toEqual(HOME_PINNED);
+    expect(placeOf("keys").at, "the keys' place in layout.ts, metres").toEqual(HOME_PINNED);
+    const n = setUp();
+    const keys = thingById(n.things, "keys")!;
+    console.log(`MEASURED the keys' home: layout.ts (${HOME[0]}, ${HOME[1]}); the keys as the table is made and the hand dealt lie ${(fromHome(keys) * 1000).toFixed(6)} mm from it, ${keys.where}`);
+    expect(keys.where, "the keys as the table is made").toBe("table");
+    expect(fromHome(keys), "the keys as the table is made, from their home, metres").toBeLessThan(1e-9);
+  });
   it("the keys lying past the player's line and refused by the game go home, and the rule named is the game's refusal", () => {
     const n = setUp();
     const past: Vec3 = [0.1, TABLE.feltY + 0.005 + halfOf(n.keys), 0.02];

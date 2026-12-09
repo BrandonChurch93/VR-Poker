@@ -57,7 +57,7 @@ import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type Quat, type Thing, type Vec3, type World } from "../src/core/world";
 import type { Card, SeatName } from "../src/game/events";
 import * as table from "../src/scenes/table";
-import { HAND, LET_GO, SEAT_NAMES, TABLE, cardOfThing, dealHands, deckCards, freePlaceNear, halfOf, hasKind, homeOf, letGoStampOf, sendRefusedHome, system, thingById } from "../src/scenes/table";
+import { HAND, LET_GO, SEAT_NAMES, TABLE, cardOfThing, dealHands, deckCards, freePlaceNear, halfOf, hasKind, homeOf, letGoStampOf, placeOf, sendRefusedHome, system, thingById } from "../src/scenes/table";
 
 const clock = clockNumbers();
 const SEEDS = [1987, 2, 5, 9];
@@ -68,8 +68,14 @@ const TICKS = 200;
 /** The places the hands' builder sent the keys to (6:29 PM MT). */
 const ASKED: [number, number][] = [[0.44, 0], [0.3, -0.33]];
 const STROKE = { ticks: 5, stepM: 2.0 / 60, overM: 0.03 };
-/** The keys' own home (layout.ts). */
-const HOME: [number, number] = [-0.39, 0.2];
+/**
+ * The keys' own home, read from layout.ts (PLACES, "keys"; the lead's B4913 (1), Dec 9, 2026). Until then it
+ * stood here as the number (-0.39, 0.2), and this file's first row went red when the trial hunk 277d3d1c moved
+ * the keys to (-0.4135, 0.2086). THE MOVER IS 277d3d1c. The number itself is held by one row of
+ * tests/table.letgorule.test.ts ("the keys' home is the layout's ...").
+ */
+const KEYS_AT = placeOf("keys").parts[0]!.at;
+const HOME: [number, number] = [KEYS_AT[0], KEYS_AT[1]];
 
 /** The machine's word on this thread's waiting, kept open; -1 where it has none. Read into the same bytes each time: nothing is made on a tick for it. */
 let waitFile = -2;
