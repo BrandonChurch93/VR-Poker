@@ -1,0 +1,119 @@
+{
+ "what": "the trial pair of chin_normals_ease.py: his_normal eased in a box under the lower lip on the chin, each tier's own picture; nothing else changes",
+ "commit": "504c4b22514d0d7deb890695c29f9a7327c50aae",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "base": "/dev/shm/vh/pairs/ct6",
+ "easing": {
+  "share": 1.0,
+  "cut": [
+   400,
+   330,
+   880,
+   690
+  ],
+  "filmBound": 10000000,
+  "rampTexels": {
+   "film": 8,
+   "rough": 5
+  }
+ },
+ "tiers": {
+  "film": {
+   "box": [
+    744,
+    903,
+    1296,
+    1351
+   ],
+   "rampTexels": 8,
+   "flatTexel": [
+    128,
+    127,
+    254
+   ],
+   "texelsWithWeight": 8960,
+   "texelsAtFullWeight": 5760,
+   "texelsThatReadOtherwise": 8707,
+   "blocksChanged": 140,
+   "leanBoxBeforeAfter": {
+    "median": [
+     5.6,
+     0.32
+    ],
+    "greatest": [
+     29.39,
+     15.16
+    ]
+   },
+   "pictureBytesBeforeAndAfter": [
+    1176721,
+    1175677
+   ],
+   "fileBytesBeforeAndAfter": [
+    9990576,
+    9989532
+   ],
+   "gitBlobBeforeAndAfter": [
+    "d05477e5e36cd5c3d7162058e17e67ed6d5ad50d",
+    "72111dd267045354bc5684d048816b2779a702a1"
+   ],
+   "sha256After": "2eae7bc5e0e87b2d2583b1bfb6c2e23c6a8a2aa1beb647f61b9dad0bd1621af6",
+   "stillPxWithWeight": 7525,
+   "stillBoxOfThem": [
+    460,
+    560,
+    646,
+    625
+   ]
+  },
+  "rough": {
+   "box": [
+    696,
+    757,
+    38,
+    59
+   ],
+   "rampTexels": 5,
+   "flatTexel": [
+    128,
+    128,
+    255
+   ],
+   "texelsWithWeight": 1364,
+   "texelsAtFullWeight": 624,
+   "texelsThatReadOtherwise": 1205,
+   "blocksChanged": null,
+   "leanBoxBeforeAfter": {
+    "median": [
+     5.2,
+     0.32
+    ],
+    "greatest": [
+     17.75,
+     12.46
+    ]
+   },
+   "pictureBytesBeforeAndAfter": [
+    1160582,
+    1159669
+   ],
+   "fileBytesBeforeAndAfter": [
+    3540812,
+    3539896
+   ],
+   "gitBlobBeforeAndAfter": [
+    "d4a8e3f4585fa9cc4ada71a4030b91c955118ccd",
+    "b8de1b3f95d5de4ba7b3567688b892013957f8fc"
+   ],
+   "sha256After": "cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f",
+   "stillPxWithWeight": 8526,
+   "stillBoxOfThem": [
+    433,
+    568,
+    637,
+    631
+   ]
+  }
+ }
+}
