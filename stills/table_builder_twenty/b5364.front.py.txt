@@ -1,0 +1,47 @@
+import re,math,json,sys
+FOV=float(sys.argv[1]); W,H=2720,1530
+hp=(0,1.2,0.898); hq=(-0.23449547203595825,0,0,0.9721172118600889)
+def qrot(q,v):
+    x,y,z,w=q; vx,vy,vz=v
+    tx=2*(y*vz-z*vy); ty=2*(z*vx-x*vz); tz=2*(x*vy-y*vx)
+    return (vx+w*tx+(y*tz-z*ty), vy+w*ty+(z*tx-x*tz), vz+w*tz+(x*ty-y*tx))
+qi=(-hq[0],-hq[1],-hq[2],hq[3])
+f=(H/2)/math.tan(math.radians(FOV)/2)
+def px(p):
+    c=qrot(qi,(p[0]/1000-hp[0],p[1]/1000-hp[1],p[2]/1000-hp[2]))
+    return (W/2+f*c[0]/(-c[2]), H/2-f*c[1]/(-c[2]))
+def read(fn):
+    d={}
+    for l in open(fn):
+        m=re.match(r"WADIN seed 2 tick (\d+): (\S+)\s+.*?drawn p \(([-\d.]+), ([-\d.]+), ([-\d.]+)\) yaw ([-\d.]+)",l)
+        if m: d[(int(m.group(1)),m.group(2))]=(float(m.group(3)),float(m.group(4)),float(m.group(5)),float(m.group(6)))
+    return d
+L=read('/tmp/wadin.pot.e7f5dc47.raw.txt'); T=read('/tmp/wadin.pot.b9900872.raw.txt')
+ticks=[15667,15668,15669,15670,15671]
+ids=sorted({k[1] for k in L if k[0]==15667})
+A_trial=[(251.6,68.6),(218.4,91.6),(185.0,114.6),(145.0,134.0),(124.2,158.9)]
+A_line=[(252.2,67.7),(221.5,90.1),(186.8,114.5),(154.4,137.1),(124.2,158.9)]
+# every bundle: place same on both trees?
+worst=0;nd=0;yawdiff={}
+for i in ids:
+    for t in ticks:
+        a=L[(t,i)];b=T[(t,i)]
+        d=math.dist(a[:3],b[:3]); worst=max(worst,d); nd+= d>0.05
+        yd=abs(((a[3]-b[3]+180)%360)-180); yawdiff[i]=max(yawdiff.get(i,0),yd)
+print("bundles",len(ids),"ticks",ticks,"; middles differing by over 0.05 mm between the trees:",nd,"of",len(ids)*5,"; the most %.2f mm"%worst)
+print("bundles whose turn differs by over 0.5 deg on some tick:",sum(1 for v in yawdiff.values() if v>0.5),"of",len(ids))
+# who is A: nearest to the reader's middle over cells 1..4
+best=[]
+for i in ids:
+    e=[math.dist((px(T[(t,i)][:3])[0]-954,px(T[(t,i)][:3])[1]-716),A_trial[k]) for k,t in enumerate(ticks)]
+    best.append((sum(e[:4])/4,i,e))
+best.sort()
+for b in best[:4]: print("near A: %s mean %.1f px off; per cell %s"%(b[1],b[0]," ".join("%.1f"%x for x in b[2])))
+for i in [best[0][1],'stack.Donnie.4']:
+    print(i,"max turn diff %.1f deg"%yawdiff[i])
+    prevL=prevT=None
+    for k,t in enumerate(ticks):
+        a=L[(t,i)];b=T[(t,i)];pa=px(a[:3]);pb=px(b[:3])
+        sL="" if prevL is None else " step %.2f px"%math.dist(pa,prevL); sT="" if prevT is None else " step %.2f px"%math.dist(pb,prevT)
+        print("  tick %d line (%.1f, %.1f, %.1f) mm turn %.1f, px (%.1f, %.1f) cell (%.1f, %.1f)%s | trial (%.1f, %.1f, %.1f) mm turn %.1f, px (%.1f, %.1f) cell (%.1f, %.1f)%s | apart %.2f mm %.2f px"%(t,a[0],a[1],a[2],a[3],pa[0],pa[1],pa[0]-954,pa[1]-716,sL,b[0],b[1],b[2],b[3],pb[0],pb[1],pb[0]-954,pb[1]-716,sT,math.dist(a[:3],b[:3]),math.dist(pa,pb)))
+        prevL,prevT=pa,pb

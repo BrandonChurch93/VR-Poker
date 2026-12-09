@@ -1,0 +1,35 @@
+ONE NUMBER, NO DRAW (the lead's B5364 (2)): THE FRONT BUNDLE'S DRAWN MIDDLE ON BOTH TREES, ON THE SHEET'S FIVE TICKS.
+table_builder_twenty, Dec 9, 2026. Sheet m457 (the turn's strip). No picture made. All MEASURED by me. Headset: UNKNOWN.
+
+THE ROAD. The line e7f5dc47e7924beb1ebb36baf521b3757c7fcd5a and the trial b9900872ba2a90b99eda6d3fe15d7028958f4c46,
+each 0 changes, 0 zz before and after; seed 2, night.first, the made-up player, rough tier, the three men's real
+givers, drawn on every tick; tool zz_wadin.test.ts.txt (this branch), ticks 15655 to 15700; the drawn row of every
+bundle of the pot, its place printed to 0.1 mm. The px are my sum, not read from a picture: the strip's own eye
+(the take's head at (0, 1.2, 0.898) m, turned -27.1 degrees down, 70 degrees high, 2720 x 1530) and the strip's own
+cut (its corner at (954, 716)); sum in front.py beside this print. The film stills' own draw logs print
+stack.Donnie.4's place on the same ticks: the same mm as this tool's on both trees.
+
+WHICH IS THE FRONT BUNDLE. The first reader's A ("the one nearest the lower left of the heap, whose paper band is
+in full sight"), his middles in the cell (251.6, 68.6), (218.4, 91.6), (185.0, 114.6), (145.0, 134.0), (124.2, 158.9).
+By my sum the bundle nearest those is stack.Donnie.6: 4.0, 4.3, 4.5, 12.3, 3.8 px off (his middle is of the band's
+px in sight; mine of the whole bundle); the next nearest is stack.Donnie.8, 21 to 33 px off.
+
+stack.Donnie.6, THE SAME ON BOTH TREES ON ALL FIVE TICKS, place and turn:
+  tick    middle (x, height, z) mm     turn      in the cell, px     step px    line less trial
+  15667   (-120.5, 788.0, 132.8)      -31.3     (254.5,  71.4)                 0.0 mm, 0.00 px, 0.0 deg
+  15668   (-143.1, 784.0, 164.3)      -50.9     (220.5,  95.3)      41.59     0.0 mm, 0.00 px, 0.0 deg
+  15669   (-164.0, 780.4, 193.2)      -68.9     (187.1, 118.6)      40.64     0.0 mm, 0.00 px, 0.0 deg
+  15670   (-183.0, 777.0, 219.7)      -85.3     (155.0, 141.2)      39.30     0.0 mm, 0.00 px, 0.0 deg
+  15671   (-200.2, 774.0, 243.6)     -100.2     (124.4, 162.7)      37.39     0.0 mm, 0.00 px, 0.0 deg
+In the whole picture add (954, 716). The same to the 0.1 mm the tool prints.
+
+ALL 34 BUNDLES OF THE POT on those five ticks: 0 of 170 middles differ between the trees (to the 0.1 mm printed).
+The turn differs by over 0.5 degrees on 16 of the 34 bundles; on 18, the front one among them, it is the same.
+stack.Donnie.4 (the one the strip was cut by): the same middle, turn 83.2, 44.4, 8.8, -23.8, -53.2 on the line
+and 172.8, 174.0, 175.2, 176.2, 177.2 on the trial.
+
+WHAT IT SAYS OF THE READER'S STEPS. His steps of A (38.0, 42.4, 39.5, 37.2 px on the line; 40.4, 40.6, 44.5, 32.4
+on the trial) are not the place's: the drawn middle steps 41.59, 40.64, 39.30, 37.39 px on both. They are not A's
+own turning either: A turns the same on both trees. His middle is "the middle of the px of the band that are in
+sight", and what covers A's band is other bundles, 16 of which turn otherwise on the two trees. So the difference
+is his measure's, from the neighbours' turning outlines over A's band. That last is my reading, not measured.
