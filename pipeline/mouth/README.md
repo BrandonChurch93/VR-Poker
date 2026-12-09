@@ -313,3 +313,22 @@ Beside it, not taken: 10.5 mm reads 10 over 20, 0.50; -2.5 mm of the upper row a
 
 NOT MET and UNKNOWN: no reader has seen this film; no far frame and no page row is read on it. It is not the
 page's pair to lay before two readers and the lead's word (B3314).
+
+## Dec 8, 2026: a knob in the tool, `teethEndsShade`: the upper row's colours darken toward its ends by the row's width (the lead's B4301 (2), B4335 (2))
+
+`teethEndsShade` {tier: {"left": [[x, gain], ...], "right": [[x, gain], ...]}} in a man's fit. x is the piece's own
+millimetres from its middle line (the rough row's last points stand near 27); "left" is where the piece's x is
+under 0 (the picture's left). Each list is stops with x rising: the colours of the upper row's points are
+multiplied by the gain read evenly from stop to stop, the first stop's gain inward of it and the last stop's
+beyond it. Upper row only; a side not named is left alone. The built record prints, per side, the stops, the
+points shaded of the points at that side and the least gain.
+
+Why a knob by width where `teethBackShade` already darkens by depth: the gaps between two teeth lie deeper than
+the teeth's fronts beside them, so a shade by depth darkens the gaps first, and the page's corners row, which
+finds the row as lit by a flood of px over Lum 100 from the row's middle, then stops at the gap before the last
+tooth (the trials r2, r3, r6, r7, r8 of `teethBackShade` on rough: the end bands' row passes and the corners'
+row turns red, 0.115 and 0.008 against 0.097 and 0.168).
+
+A fit without the knob, or a tier it does not name, comes out byte for byte as before. MEASURED (bash
+/tmp/pit/b2.sh r0 rough with this tool and the fit of 762f91195, 6:32 PM MT Dec 8): rough e1c79833, the bytes
+762f91195 holds. Sal's fit names another tool (fit_mouth_first.py) and is not read by this one.

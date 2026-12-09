@@ -1435,6 +1435,24 @@ def main():
         assert 0.0 < float(tt["gain"]) <= 1.0
         pc[up_] *= (1.0 - (1.0 - float(tt["gain"])) * t_)[up_, None]
         report["teethTopShade"] = {**{k: tt[k] for k in ("from", "to", "gain")}, "upperTeethPointsShaded": int((up_ & (t_ > 0)).sum()), "ofUpperTeethPoints": int(up_.sum())}
+    # teethEndsShade {tier: {"left": [[x, g], ...], "right": [[x, g], ...]}} (B4301 (2), B4335 (2)): the upper row's colours darken toward its
+    # ends by the row's WIDTH, where teethBackShade darkens by depth and so takes the gaps between two teeth (which lie deeper than the
+    # teeth's fronts beside them) first. x is the piece's own millimetres from its middle line (the row's last points stand near 27),
+    # "left" where the piece's x is under 0 (the picture's left), "right" at the other side; each list is stops of [x, gain] with x rising:
+    # times 1 up to the first stop's x where its gain is 1 (the first stop's gain inward of it), evenly from stop to stop, the last stop's
+    # gain beyond it. A side not named is left alone. A fit without the knob, or a tier it does not name, is left byte for byte as it was.
+    te_ = (fit.get("teethEndsShade") or {}).get(a.tier)
+    if te_ and tooth.any():
+        xp = np.concatenate([piece["v"].astype(float)[:, 0], np.zeros(L)]); up_ = tooth & (pp_all == 1); said = {}
+        for side, pick in (("left", xp < 0), ("right", xp >= 0)):
+            stops = te_.get(side)
+            if not stops: continue
+            sx = np.array([float(q[0]) for q in stops]); sg = np.array([float(q[1]) for q in stops])
+            assert (np.diff(sx) > 0).all() and 0.0 < sg.min() and sg.max() <= 1.0, "teethEndsShade: the stops' x rise and each gain is within 0 to 1"
+            g_ = np.interp(np.abs(xp), sx, sg); rows_ = up_ & pick
+            pc[rows_] *= g_[rows_, None]
+            said[side] = {"stops": [[float(q[0]), float(q[1])] for q in stops], "upperTeethPointsShaded": int((rows_ & (g_ < 1.0)).sum()), "ofUpperTeethPointsAtThatSide": int(rows_.sum()), "leastGain": round(float(g_[rows_].min()), 4) if rows_.any() else None}
+        report["teethEndsShade"] = said
     # tongueShade {"from": z, "to": z, "gain": g}: the tongue's own colours darken with depth as the teeth's do under
     # teethBackShade (z in the piece's own millimetres, the tip at -10 and the root at -62.6): times 1 at `from`, times
     # `gain` at `to` and behind it. No lamp is added (B2008 (3) T2). A fit without the knob is left as it was.
