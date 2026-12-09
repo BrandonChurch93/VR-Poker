@@ -274,3 +274,92 @@ The head pair is still that of 3304148b. The head's builder names a newer pair (
 NOT MET, by name: no upper teeth are seen at the widest speech shape on either tier (the lead's look at
 s56, 3:00 PM MT); the dark band between the upper lip and the teeth; the slits between rough's end teeth;
 the end teeth as tall as the middle ones; the tongue. No reader has seen this kind.
+
+## Dec 8, 2026: the fit on Donnie's second's film ecafd11e (the lead's B4128)
+
+The fit as it stood at 9fb3d6fd1 (no value of `fit/donnie.json` changed, no line of the tool) is built on the head
+pair of agent/head-donnie-second 47ee8bddd2060d87542e61af85031f98cf38040c (film in ecafd11e3a5d..., 9,909,776 B, his
+carry w7F; rough in 0ede6f9a0444..., 3,550,244 B).
+
+MEASURED (`pipeline/mouth/build.sh donnie 47ee8bddd2060d87542e61af85031f98cf38040c`, then `sha256sum`, Dec 8,
+3:15 to 3:16 PM MT): film cfd90922a0a3..., 7,732,912 B; rough e1c79833fd57..., 3,489,212 B. `built/bytes.json`
+names them, with `from` and `readAt` at 47ee8bddd, which is not in this branch's own history.
+
+STATED by Donnie's second (his mail of 2:51 PM MT): the join's fit on the same film gives 2da45963, 7,733,064 B. That
+is the join's fit, not this one: this one carries edgeBack at film's right corner (m4) and rough's wallsIn.
+
+Every number in this file above this paragraph was read on the pair of 3304148b and is not read again here.
+
+## Dec 8, 2026: a CANDIDATE, not read by a reader: film's upper row 2.25 mm lower and film's lower row rising 11 mm at jawOpen (the lead's B4219 (1), (3), B4248)
+
+Why. On the film head of 47ee8bddd the upper lip's lower edge lies 4 px lower over the upper row at the laugh's
+peak (STATED by Donnie's second head, 4:37 PM MT: meant, his step w7). And on the joined line the look's pitch
+takes Donnie's 0.8 of src/faces/live.ts (line 621 with line 431; STATED by the faces' owner, 4:55 PM MT: meant):
+his head stands 2.2 degrees lower at a look on You and the seat sees one px more of the lower row, one px less of
+the upper (MEASURED, /tmp/s75/pose.sh: the rows stand at the same mm in his head's own axes on both trees).
+
+What changes, film alone: `upperShiftMmByTier` {"film": [0, -2.25, 0]} and `lowerRowUpAtJawOpenMmByTier`
+{"film": 11.0} (12.0 stays for rough). Built on 47ee8bddd (film in ecafd11e, rough in 0ede6f9a): film 5a0f4a69,
+7,732,964 B; rough e1c79833, the bytes 265a96688 holds.
+
+MEASURED on the scratch merge a88a13b1 (08faf816b with the line's c003eb87, never pushed), this film laid
+(bash /tmp/s75/rows2.sh l1, 5:18 PM MT): tests/scene.donnie.mouth-inside and tests/scene.donnie.mouth-rows, 1
+failed | 23 passed of 24, the one rough's lit-columns row that stands red by name. Film, the 640 x 480 cell: the
+lower row 11 px over the upper row's 20, 0.55 (bar 0.58; 265a96688's pair 12 over 15, 0.80); the paint of the
+first 4 px rows of the upper teeth 0.502 (bar 0.68; 265a's 0.694); the upper row's tallest column over the
+opening's, close 21 of 63, 0.333, from the seat 7 of 21, 0.333 (bar 0.27 to 0.35). Rough beside: 9 over 19, 0.47.
+Beside it, not taken: 10.5 mm reads 10 over 20, 0.50; -2.5 mm of the upper row alone turns the two B2899 rows red
+(0.355 and 0.381).
+
+NOT MET and UNKNOWN: no reader has seen this film; no far frame and no page row is read on it. It is not the
+page's pair to lay before two readers and the lead's word (B3314).
+
+## Dec 8, 2026: a knob in the tool, `teethEndsShade`: the upper row's colours darken toward its ends by the row's width (the lead's B4301 (2), B4335 (2))
+
+`teethEndsShade` {tier: {"left": [[x, gain], ...], "right": [[x, gain], ...]}} in a man's fit. x is the piece's own
+millimetres from its middle line (the rough row's last points stand near 27); "left" is where the piece's x is
+under 0 (the picture's left). Each list is stops with x rising: the colours of the upper row's points are
+multiplied by the gain read evenly from stop to stop, the first stop's gain inward of it and the last stop's
+beyond it. Upper row only; a side not named is left alone. The built record prints, per side, the stops, the
+points shaded of the points at that side and the least gain.
+
+Why a knob by width where `teethBackShade` already darkens by depth: the gaps between two teeth lie deeper than
+the teeth's fronts beside them, so a shade by depth darkens the gaps first, and the page's corners row, which
+finds the row as lit by a flood of px over Lum 100 from the row's middle, then stops at the gap before the last
+tooth (the trials r2, r3, r6, r7, r8 of `teethBackShade` on rough: the end bands' row passes and the corners'
+row turns red, 0.115 and 0.008 against 0.097 and 0.168).
+
+A fit without the knob, or a tier it does not name, comes out byte for byte as before. MEASURED (bash
+/tmp/pit/b2.sh r0 rough with this tool and the fit of 762f91195, 6:32 PM MT Dec 8): rough e1c79833, the bytes
+762f91195 holds. Sal's fit names another tool (fit_mouth_first.py) and is not read by this one.
+
+## Dec 8, 2026: a CANDIDATE, not read by a reader: rough's upper row shaded toward its ends by `teethEndsShade` (the lead's B4301 (2), B4335 (2))
+
+Why. On the page's rough rows the candidate of 762f91195 stood lighter at the upper row's end bands than the
+joined line's pair (0.883 and 0.826 of the middle third against bars 0.84 and 0.72; the line's pair 0.685 and
+0.679), and B4301 (2) holds the naming until that row passes with the corners' row kept.
+
+What changes, rough alone: `teethEndsShade` {"rough": {"left": [[16, 1], [19, 0.85], [27, 0.6]], "right":
+[[14, 1], [18, 0.7], [24, 0.7], [26.5, 0.3]]}}. The record: 37 of 77 upper points shaded at the left, least gain
+0.6; 45 of 77 at the right, least gain 0.3. No point moves; no other value changes. Built on 47ee8bddd: rough
+695d329a, 3,489,212 B; film 5a0f4a69, the bytes 762f91195 holds.
+
+MEASURED on the scratch merge 49c11525 (762f91195 with the line's ee6cb9797, never pushed), each trial head
+handed to the page's rough rows by DONNIE_MOUTHPAGE_ROUGH (bash /tmp/s75/q118.sh and q119.sh, 6:33 to 6:38 PM
+MT; the left stops the same in all):
+
+| trial | right stops | end bands (bars 0.84, 0.72) | corners (0.097, 0.168 within 0.04), row (0.735) | slits | the page |
+|---|---|---|---|---|---|
+| 762f91195 | none | 0.883, 0.826 red | 0.093, 0.154, 0.753 | 8 | 10 red of 13 |
+| w2 | 18: 0.74, 24: 0.74, 26.5: 0.3 | 0.801, 0.724 red | 0.093, 0.160, 0.747 | 9 | 10 red |
+| w3 | 18: 0.78, 24: 0.78, 25.5: 0.15 | passes | red: 0.119, 0.007, 0.874 | | 10 red |
+| w4, this commit | 18: 0.70, 24: 0.70, 26.5: 0.3 | 0.801, 0.712 | 0.093, 0.160, 0.747 | 10 | 9 red |
+| w5 | 18: 0.66, 24: 0.66, 26.5: 0.3 | 0.801, 0.700 | 0.093, 0.160, 0.747 | 11 | 9 red |
+
+On w4 beside 762f91195: the dark over the tooth tops 137 px against 131 and the slits 10 columns against 8
+(both red on both, farther off on w4); the row's light 186.9 against 193.8 (bar 140 to 155, red on both); the
+end tenths 0.821 and 0.771 against 0.882 and 0.86 (red on both); the fall into the corners 0.539 and 0.432
+(bars 0.78 and 0.75, passes on both).
+
+NOT MET and UNKNOWN: no reader has seen this rough; the gate, the three and the far frames are not read on this
+commit. The end bands pass at the right by 0.008. It is not the page's pair to lay before the lead's word.

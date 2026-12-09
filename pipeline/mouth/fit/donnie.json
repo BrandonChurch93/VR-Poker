@@ -161,6 +161,9 @@
   -0.5,
   0
  ],
+ "upperShiftMmByTier": {
+  "film": [0, -2.25, 0]
+ },
  "giveBackClosingAtJawOpen": 0.5,
  "rings": {
   "cornerTurns": 0.1,
@@ -183,6 +186,18 @@
   "parts": {
    "5": 1.0,
    "4": 0.5
+  },
+  "rough": {
+   "toward": [
+    0.0,
+    0.5,
+    1.0
+   ],
+   "parts": {
+    "5": 1.0,
+    "4": 0.5,
+    "1": 0.25
+   }
   }
  },
  "hollowFloor": {
@@ -191,6 +206,9 @@
  },
  "hollowGain": 0.3,
  "lowerRowUpAtJawOpenMm": 12.0,
+ "lowerRowUpAtJawOpenMmByTier": {
+  "film": 11.0
+ },
  "lowerRowUpNote": "B2392 (3), the trace: at the laugh's peak the jaw's fit drops the lower row 18.5 mm, and from the seat 1,384 px (rough) and 1,193 px (film) of the row stood behind the lower lip's skin, 26 columns at the picture's right end against 6 at the left; centres apart -9.5 and -8.5 px (bar 3). The row drops 12 mm less than the jaw at jawOpen 1 (7.2 mm at the peak's 0.60). Trials of 6 mm read -3.0 and -3.5.",
  "teethNodes": "donnie_clay_teeth",
  "normalsUp": {
@@ -268,9 +286,33 @@
  "upperRow": {
   "y": 1.4,
   "rootsByTier": {
+   "film": {
+    "fromMm": 3.0,
+    "k": 1.4,
+    "across": {
+     "fromMm": 5,
+     "toMm": 15,
+     "upMm": 1.5
+    }
+   },
    "rough": {
     "fromMm": 3.0,
-    "k": 0.8
+    "k": 0.8,
+    "across": {
+     "fromMm": 8,
+     "toMm": 18,
+     "upMm": 1.5
+    }
+   }
+  },
+  "edgeByTier": {
+   "film": {
+    "underMm": 1.6,
+    "teeth": 6,
+    "notchMm": 0.6,
+    "wideMm": 0.8,
+    "stepMm": 1.2,
+    "flatMm": 0.0
    }
   }
  },
@@ -283,6 +325,31 @@
    "mouthSmileLeft": 1.06,
    "mouthSmileRight": 1.15
   }
+ },
+ "wallsIn": {
+  "rough": [
+   {
+    "rings": [1],
+    "turnFrom": 0.7,
+    "turnTo": 0.8,
+    "mm": 2.5
+   }
+  ]
+ },
+ "wallsInNote": "B3788 (1), B3859 (2), Dec 8, 2026: on rough the hollow's ring 1 at the bottom (turns 0.714 and 0.786, two points) stood up to 0.84 mm before the skin of his chin in the far frame (triangle 11741 of the head's draw at tick 100 of E3.04, and 11739 beside it at tick 40): dots under his lower lip. The two points go 2.5 mm toward the hollow's middle at rest. MEASURED by tests/world.donnie.fardots.test.ts on ea4567a4 with this head as a trial: no dot at the chin at ticks 40, 71 and 100; 4.0 mm reads the same. Rough alone: film names no wallsIn and its file is byte for byte as it was.",
+ "edgeBack": {
+  "film": [
+   {
+    "turnFrom": 0.495,
+    "turnTo": 0.52,
+    "mm": 2.0
+   }
+  ]
+ },
+ "edgeBackNote": "B3954 (2), Dec 8, 2026: on film the piece's band from the lips' edge to ring 1 stood before the skin at his right corner in the far frame with his lips nearly shut (triangle 22268 at tick 125 of E3.04, skin 0.7 to 1.9 mm behind; 6 px at tick 40). The piece's copies of the loop's points at turns 0.495 to 0.52 go 2 mm straight back at rest; the skin's own points do not move. MEASURED by tests/world.donnie.fardots.test.ts on fafa093e with this head as the row's trial (Dec 8, 12:02:50 to 12:14:39 PM MT): the piece before the skin 0, 130, 119, 0 px at ticks 40, 71, 100, 125 against 6, 152, 140, 2; ticks 71 and 100 stay red. Film alone: rough names no edgeBack and its file is byte for byte as it was.",
+ "teethEndsShade": {
+  "rough": {"left": [[16.0, 1.0], [19.0, 0.85], [27.0, 0.6]], "right": [[14.0, 1.0], [18.0, 0.7], [24.0, 0.7], [26.5, 0.3]]},
+  "film": {"left": [[11.0, 1.0], [17.5, 0.83], [26.7, 0.53]], "right": [[11.0, 1.0], [17.7, 0.66], [26.5, 0.45]]}
  },
  "oldInsideColourOff": {
   "under": 0.05
