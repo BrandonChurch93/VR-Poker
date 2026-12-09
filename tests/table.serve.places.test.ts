@@ -7,14 +7,17 @@
 //   order named beside it a felt place by the search, and no place of its list with more room does;
 //   every place of every list, measured here without the maker: inside the reach line, within Sal's reach,
 //   its room on the felt with nothing loose on it as the file says and LANDING.clearLeastM or more, and not
-//   under a resting hand (promise 2 of tests/table.serve.promises.test.ts, for every place there is).
+//   under a resting hand (promise 2 of tests/table.serve.promises.test.ts, for every place there is);
+//   with a die laid on the place a list gives, and on the next it gives, up to three dice (the maker's kind
+//   F, the lead's B4654 (3)): the list holds a clear place wherever the search finds one.
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import { emptyWorld } from "../src/core/world";
 import {
   BOUGHT, LANDING, SAL_REACH, comeDownOf, gapBetween, insideReach, landingFor, orderChoice, orderKind, roomAt, serveCarry, servePalm, servePlacesOf, serveSide, serveStart, setPictureT, shapeAt, type Flat,
 } from "../src/scenes/table";
-import { LEAVES, makeServePlaces, serveFileText } from "../src/scenes/table/serve-list";
+import { layAt, landingQ, makeThing } from "../src/scenes/table";
+import { LEAVES, LIST, makeServePlaces, serveFileText } from "../src/scenes/table/serve-list";
 import file from "../src/scenes/table/serve-places.json";
 
 const ITEMS = Object.keys(BOUGHT);
@@ -125,5 +128,34 @@ describe("the places of the lists, measured one by one", () => {
         expect(gapBetween(shapeAt(kind, down[0], down[1], place.yaw), hand), name).toBeGreaterThanOrEqual(LANDING.clearLeastM - 1e-9);
       }
     });
+  });
+});
+
+describe("small things on a list's own places (the maker's kind F, B4654 (3))", () => {
+  // A die is laid on the place the list gives as the table lies, as the game would take it, then on the next
+  // it gives, up to LIST.onDice. Before each die: if the whole search finds a felt place with the dice
+  // lying, the list holds a clear one. MEASURED on the lists before kind F, with the line: red, the
+  // glass first (two dice lying, the search's place (0.270, 0.110) in no list); kind F added places to the
+  // glass (2), the darts (1), the ball (1) and the flare (1), and none to any other list.
+  it("with none, one, two and three dice lying on the places it gave, every list holds a clear place wherever the search finds one", { timeout: 60_000 }, () => {
+    const lines: string[] = [];
+    for (const item of ITEMS) {
+      const kind = orderKind(item)!;
+      const world = emptyWorld(config, config.seed);
+      setPictureT(world.things);
+      const took: string[] = [];
+      for (let n = 0; n <= LIST.onDice; n++) {
+        const list = orderChoice(world.things.list, item)!.landing;
+        const search = landingFor(world.things.list, kind, serveCarry(kind));
+        if (search.on === "felt") expect(list.on, `${item} with ${n} dice lying: the search finds (${search.at[0].toFixed(3)}, ${search.at[1].toFixed(3)})`).toBe("felt");
+        if (list.on !== "felt") { took.push("none"); break; }
+        took.push(`(${list.at[0].toFixed(3)}, ${list.at[1].toFixed(3)})`);
+        if (n === LIST.onDice) break;
+        const die = makeThing(world.things, "die", [0, 0, 0], { id: `in-the-way.${n}`, owner: "You" });
+        layAt(world.things, die, list.at[0], list.at[1], landingQ(0));
+      }
+      lines.push(`${item} ${took.join(" ")}`);
+    }
+    console.log(`  DICE ON THE LIST'S PLACES, the place taken with 0, 1, 2, 3 dice lying: ${lines.join("; ")}`);
   });
 });

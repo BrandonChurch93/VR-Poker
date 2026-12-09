@@ -25,6 +25,16 @@
 //      `LANDING.overTopMostM`): measured over the 60 tables of tests/table.helpers.ts (`PLAYED_NIGHTS`),
 //      without D the peanuts and the firecrackers went by the floor on 7 of them, the clippers on 8, the
 //      camera and the extinguisher on 17; with D, on none.
+//   F. then, for a table where SMALL THINGS stand on the list's own places (the lead's B4654 (3)): a die is
+//      laid on the place the list gives on T's table (the first clear one, as the game takes it), then on
+//      the place it gives next, and so on up to `LIST.onDice` dice; wherever the list so far holds no clear
+//      place the search is asked with the dice lying, and its place is added. MEASURED before it, with the
+//      line: two dice left the darts no place of their list where the search holds one
+//      (tests/table.serve.promises.test.ts, "darts with 2 of its places taken"); a night can ask it (two
+//      other orders standing by rule: the darts' 4th or 5th place in 4 of 139 tables). MEASURED with it:
+//      places added to the glass (2), the darts (1), the ball (1) and the flare (1); one die on the first
+//      place leaves the peanuts, the camera and the firecrackers no place by the search either, so their
+//      lists get none.
 // No more than `config.table.serve.placesTriedMost` in all. Every place is one the search found, so every
 // one lies inside the reach line, within Sal's reach (`serveCarry`), and `LANDING.clearLeastM` or more
 // clear of the felt's edge, the pot's disc, the card places and the resting hands.
@@ -42,7 +52,8 @@ import { config } from "../../core/config";
 import { emptyWorld, type Thing } from "../../core/world";
 import { BOUGHT } from "./kinds";
 import type { Flat } from "./layout";
-import { landingFor, roomAt, shapeAt, type Landing } from "./landing";
+import { firstClear, landingFor, landingQ, roomAt, shapeAt, type Landing, type ServePlace } from "./landing";
+import { layAt, makeThing } from "./things";
 import { orderKind, serveCarry, serveSide, serveStart } from "./bought";
 import { layFanDown } from "./cards";
 import { SEAT_NAMES } from "./layout";
@@ -54,6 +65,8 @@ export const LIST = {
   onBare: 8,
   /** The most places of kind D. */
   onRows: 4,
+  /** The most dice laid for kind F: the list holds a clear place with none, one, two and three of them lying. */
+  onDice: 3,
 } as const;
 
 /** One row of the file: x and z of the middle in metres, the turn in degrees, the room on the bare felt in millimetres (rounded down). */
@@ -183,12 +196,32 @@ export const makeServePlaces = (item: string): PlaceRow[] => {
     if (!add(l)) break;
     standing.push(shapeAt(kind, l.at[0], l.at[1], l.yaw));
   }
-  return out.slice(0, config.table.serve.placesTriedMost).map((p) => {
+  /** A found place as its row of the file. */
+  const rowOf = (p: Found): PlaceRow => {
     const at: Flat = [round(p.at[0], 4), round(p.at[1], 4)];
     const degrees = Math.round((p.yaw * 180) / Math.PI);
     const room = roomAt([], kind, at, (degrees * Math.PI) / 180, serveStart(kind, serveSide(at[0])));
     return [at[0], at[1], degrees, Math.floor(room * 100000) / 100];
-  });
+  };
+  // F. The list is read as the game reads it (bought.ts, `servePlacesOf`; landing.ts, `firstClear`).
+  const dice = emptyWorld(config, config.seed);
+  setPictureT(dice.things);
+  for (let n = 0; n <= LIST.onDice; n++) {
+    const places: ServePlace[] = out.slice(0, config.table.serve.placesTriedMost).map((p) => {
+      const row = rowOf(p);
+      return { at: [row[0], row[1]] as Flat, yaw: (row[2] * Math.PI) / 180, room: row[3] / 1000 };
+    });
+    let l: { at: Flat } | null = firstClear(dice.things.list, kind, places, (at) => serveStart(kind, serveSide(at[0]))).landing;
+    if (!l) {
+      const found = landingFor(dice.things.list, kind, carry);
+      if (!add(found)) break;
+      l = found;
+    }
+    if (n === LIST.onDice) break;
+    const die = makeThing(dice.things, "die", [0, 0, 0], { id: `in-the-way.${n}`, owner: "You" });
+    layAt(dice.things, die, l.at[0], l.at[1], landingQ(0));
+  }
+  return out.slice(0, config.table.serve.placesTriedMost).map(rowOf);
 };
 
 /** The whole file. */
