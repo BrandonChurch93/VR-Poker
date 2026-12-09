@@ -1,0 +1,73 @@
+HEAD 8c5f8991e7ac47bacc568987056b33e36c912a5c changes 0 (the probe tests/zz_freeplace64.test.ts untracked beside)
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/zz_freeplace64.test.ts -t "answer the same places"
+START 3:45:37 AM
+stdout | tests/zz_freeplace64.test.ts > the call's answers are the ones every point read gave (B1747, 5) > 64 calls (8 things, 4 asked places, with no margin and with 10 mm) answer the same places to 1e-12 m
+ZZ64 MOVED keys asked (0.44, 0) with 0: now (0.310704, -0.125230), pinned (0.311103, -0.113884), 11.353 mm apart
+ZZ64 MOVED keys asked (0.44, 0) with 0.01: now (0.297918, -0.135014), pinned (0.300522, -0.123053), 12.242 mm apart
+ZZ64 SAME  keys asked (0.3, 0.2) with 0: now (0.229699, 0.223105), pinned (0.229699, 0.223105), 0.000 mm apart
+ZZ64 SAME  keys asked (0.3, 0.2) with 0.01: now (0.219690, 0.224623), pinned (0.219690, 0.224623), 0.000 mm apart
+ZZ64 MOVED keys asked (-0.09, 0.34) with 0: now (0.155922, 0.280574), pinned (-0.274912, 0.204912), 437.427 mm apart
+ZZ64 SAME  keys asked (-0.09, 0.34) with 0.01: now (0.165936, 0.247910), pinned (0.165936, 0.247910), 0.000 mm apart
+ZZ64 SAME  keys asked (0, 0.17) with 0: now (-0.011480, 0.057585), pinned (-0.011480, 0.057585), 0.000 mm apart
+ZZ64 SAME  keys asked (0, 0.17) with 0.01: now (-0.011730, 0.047561), pinned (-0.011730, 0.047561), 0.000 mm apart
+ZZ64 MOVED roll.You.0 asked (0.44, 0) with 0: now (0.404382, -0.054373), pinned (0.467249, 0.064479), 134.454 mm apart
+ZZ64 MOVED roll.You.0 asked (0.44, 0) with 0.01: now (0.312307, -0.122571), pinned (0.315018, -0.112265), 10.656 mm apart
+ZZ64 SAME  roll.You.0 asked (0.3, 0.2) with 0: now (0.241515, 0.220578), pinned (0.241515, 0.220578), 0.000 mm apart
+ZZ64 SAME  roll.You.0 asked (0.3, 0.2) with 0.01: now (0.231791, 0.223055), pinned (0.231791, 0.223055), 0.000 mm apart
+ZZ64 SAME  roll.You.0 asked (-0.09, 0.34) with 0: now (-0.133783, 0.329604), pinned (-0.133783, 0.329604), 0.000 mm apart
+ZZ64 MOVED roll.You.0 asked (-0.09, 0.34) with 0.01: now (-0.143942, 0.309434), pinned (-0.144073, 0.319021), 9.588 mm apart
+ZZ64 SAME  roll.You.0 asked (0, 0.17) with 0: now (-0.012212, 0.069741), pinned (-0.012212, 0.069741), 0.000 mm apart
+ZZ64 SAME  roll.You.0 asked (0, 0.17) with 0.01: now (-0.013456, 0.059819), pinned (-0.013456, 0.059819), 0.000 mm apart
+ZZ64 MOVED glass.You asked (0.44, 0) with 0: now (0.290449, 0.108902), pinned (0.439500, 0.180999), 165.572 mm apart
+ZZ64 MOVED glass.You asked (0.44, 0) with 0.01: now (0.269175, 0.111511), pinned (0.245731, 0.043132), 72.286 mm apart
+ZZ64 SAME  glass.You asked (0.3, 0.2) with 0: now (0.235516, 0.221582), pinned (0.235516, 0.221582), 0.000 mm apart
+ZZ64 SAME  glass.You asked (0.3, 0.2) with 0.01: now (0.226116, 0.225003), pinned (0.226116, 0.225003), 0.000 mm apart
+ZZ64 MOVED glass.You asked (-0.09, 0.34) with 0: now (0.149807, 0.316052), pinned (-0.266704, 0.210629), 429.645 mm apart
+ZZ64 SAME  glass.You asked (-0.09, 0.34) with 0.01: now (0.159844, 0.307107), pinned (0.159844, 0.307107), 0.000 mm apart
+ZZ64 SAME  glass.You asked (0, 0.17) with 0: now (0.144555, 0.201748), pinned (0.144555, 0.201748), 0.000 mm apart
+ZZ64 SAME  glass.You asked (0, 0.17) with 0.01: now (0.157565, 0.207648), pinned (0.157565, 0.207648), 0.000 mm apart
+ZZ64 MOVED stack asked (0.44, 0) with 0: now (0.288029, 0.098314), pinned (0.287391, -0.100993), 199.308 mm apart
+ZZ64 MOVED stack asked (0.44, 0) with 0.01: now (0.276025, -0.121359), pinned (0.275804, -0.110651), 10.711 mm apart
+ZZ64 MOVED stack asked (0.3, 0.2) with 0: now (0.284356, 0.115435), pinned (0.278974, 0.115579), 5.384 mm apart
+ZZ64 SAME  stack asked (0.3, 0.2) with 0.01: now (0.199061, 0.203497), pinned (0.199061, 0.203497), 0.000 mm apart
+ZZ64 SAME  stack asked (-0.09, 0.34) with 0: now (-0.251866, 0.366371), pinned (-0.251866, 0.366371), 0.000 mm apart
+ZZ64 SAME  stack asked (-0.09, 0.34) with 0.01: now (-0.113459, 0.061988), pinned (-0.113459, 0.061988), 0.000 mm apart
+ZZ64 SAME  stack asked (0, 0.17) with 0: now (-0.000000, 0.072000), pinned (-0.000000, 0.072000), 0.000 mm apart
+ZZ64 SAME  stack asked (0, 0.17) with 0.01: now (-0.014702, 0.061996), pinned (-0.014702, 0.061996), 0.000 mm apart
+ZZ64 SAME  house_card asked (0.44, 0) with 0: now (0.311073, -0.255292), pinned (0.311073, -0.255292), 0.000 mm apart
+ZZ64 SAME  house_card asked (0.44, 0) with 0.01: now (0.268362, -0.253331), pinned (0.268362, -0.253331), 0.000 mm apart
+ZZ64 SAME  house_card asked (0.3, 0.2) with 0: now (0.093146, 0.288523), pinned (0.093146, 0.288523), 0.000 mm apart
+ZZ64 SAME  house_card asked (0.3, 0.2) with 0.01: now (0.260801, -0.253308), pinned (0.260801, -0.253308), 0.000 mm apart
+ZZ64 SAME  house_card asked (-0.09, 0.34) with 0: now (0.001730, 0.300180), pinned (0.001730, 0.300180), 0.000 mm apart
+ZZ64 SAME  house_card asked (-0.09, 0.34) with 0.01: now (0.161385, -0.253996), pinned (0.161385, -0.253996), 0.000 mm apart
+ZZ64 SAME  house_card asked (0, 0.17) with 0: now (0.005000, 0.286000), pinned (0.005000, 0.286000), 0.000 mm apart
+ZZ64 SAME  house_card asked (0, 0.17) with 0.01: now (0.161103, -0.253385), pinned (0.161103, -0.253385), 0.000 mm apart
+ZZ64 MOVED ranking_card asked (0.44, 0) with 0: now (0.238024, 0.064418), pinned (0.242855, 0.066317), 5.191 mm apart
+ZZ64 MOVED ranking_card asked (0.44, 0) with 0.01: now (0.228042, 0.075491), pinned (0.232816, 0.073991), 5.004 mm apart
+ZZ64 SAME  ranking_card asked (0.3, 0.2) with 0: now (0.218152, 0.204989), pinned (0.218152, 0.204989), 0.000 mm apart
+ZZ64 SAME  ranking_card asked (0.3, 0.2) with 0.01: now (0.214424, 0.098188), pinned (0.214424, 0.098188), 0.000 mm apart
+ZZ64 SAME  ranking_card asked (-0.09, 0.34) with 0: now (0.203808, 0.203424), pinned (0.203808, 0.203424), 0.000 mm apart
+ZZ64 SAME  ranking_card asked (-0.09, 0.34) with 0.01: now (0.214106, 0.099036), pinned (0.214106, 0.099036), 0.000 mm apart
+ZZ64 SAME  ranking_card asked (0, 0.17) with 0: now (0.000000, 0.161000), pinned (0.000000, 0.161000), 0.000 mm apart
+ZZ64 SAME  ranking_card asked (0, 0.17) with 0.01: now (0.213895, 0.100186), pinned (0.213895, 0.100186), 0.000 mm apart
+ZZ64 MOVED ashtray asked (0.44, 0) with 0: now (0.225633, 0.016482), pinned (0.283235, -0.133644), 160.798 mm apart
+ZZ64 MOVED ashtray asked (0.44, 0) with 0.01: now (0.215642, 0.016980), pinned (0.222330, 0.011992), 8.344 mm apart
+ZZ64 SAME  ashtray asked (0.3, 0.2) with 0: now (0.208830, 0.218358), pinned (0.208830, 0.218358), 0.000 mm apart
+ZZ64 SAME  ashtray asked (0.3, 0.2) with 0.01: now (0.221866, 0.122572), pinned (0.221866, 0.122572), 0.000 mm apart
+ZZ64 SAME  ashtray asked (-0.09, 0.34) with 0: now (-0.154715, 0.186049), pinned (-0.154715, 0.186049), 0.000 mm apart
+ZZ64 SAME  ashtray asked (-0.09, 0.34) with 0.01: now (-0.158904, 0.174793), pinned (-0.158904, 0.174793), 0.000 mm apart
+ZZ64 SAME  ashtray asked (0, 0.17) with 0: now (-0.005747, 0.033121), pinned (-0.005747, 0.033121), 0.000 mm apart
+ZZ64 SAME  ashtray asked (0, 0.17) with 0.01: now (-0.005996, 0.023122), pinned (-0.005996, 0.023122), 0.000 mm apart
+ZZ64 MOVED whiskey_bottle asked (0.44, 0) with 0: now (0.309897, 0.114028), pinned (0.310559, -0.114778), 228.806 mm apart
+ZZ64 MOVED whiskey_bottle asked (0.44, 0) with 0.01: now (0.298366, 0.123628), pinned (0.298366, -0.123628), 247.256 mm apart
+ZZ64 SAME  whiskey_bottle asked (0.3, 0.2) with 0: now (0.300000, 0.200000), pinned (0.300000, 0.200000), 0.000 mm apart
+ZZ64 SAME  whiskey_bottle asked (0.3, 0.2) with 0.01: now (0.300000, 0.200000), pinned (0.300000, 0.200000), 0.000 mm apart
+ZZ64 MOVED whiskey_bottle asked (-0.09, 0.34) with 0: now (0.152077, 0.296244), pinned (-0.270528, 0.209086), 431.500 mm apart
+ZZ64 SAME  whiskey_bottle asked (-0.09, 0.34) with 0.01: now (0.161975, 0.261230), pinned (0.161975, 0.261230), 0.000 mm apart
+ZZ64 SAME  whiskey_bottle asked (0, 0.17) with 0: now (-0.010723, 0.056505), pinned (-0.010723, 0.056505), 0.000 mm apart
+ZZ64 SAME  whiskey_bottle asked (0, 0.17) with 0.01: now (-0.011968, 0.046579), pinned (-0.011968, 0.046579), 0.000 mm apart
+the call's answers against the pinned ones, 64 calls, MEASURED: the most any differs is 4.37e+2 mm; 11107 rings gone out over in all, 3796 places read
+ Test Files  1 passed (1)
+      Tests  1 passed | 58 skipped (59)
+END 3:45:40 AM
+MOVED 19 SAME 45

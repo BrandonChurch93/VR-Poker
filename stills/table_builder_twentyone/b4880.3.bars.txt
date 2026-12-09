@@ -1,0 +1,163 @@
+HEAD c2072aaae9014c78ec17a44136737bd39ca523dc changes 0
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.serve.promises.test.ts
+START 4:11:58 AM
+ ✓ |unit| tests/table.serve.promises.test.ts (140 tests) 2766ms
+     ✓ darts with 0 of its places taken: no two of them as they are drawn are nearer than 1 mm on any tick from the tick they are made to rest, and at rest they are loose, 1 mm or more apart as drawn, the first and the third in one turn and the second half a turn from them  559ms
+     ✓ darts with 1 of its places taken: no two of them as they are drawn are nearer than 1 mm on any tick from the tick they are made to rest, and at rest they are loose, 1 mm or more apart as drawn, the first and the third in one turn and the second half a turn from them  464ms
+     ✓ darts with 2 of its places taken: no two of them as they are drawn are nearer than 1 mm on any tick from the tick they are made to rest, and at rest they are loose, 1 mm or more apart as drawn, the first and the third in one turn and the second half a turn from them  431ms
+ Test Files  1 passed (1)
+      Tests  140 passed (140)
+   Duration  6.08s (transform 2.04s, setup 0ms, import 3.12s, tests 2.77s, environment 0ms)
+END 4:12:05 AM
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.dartflights.test.ts
+START 4:12:05 AM
+ ✓ |unit| tests/table.dartflights.test.ts (3 tests) 6ms
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Duration  1.17s (transform 597ms, setup 0ms, import 976ms, tests 6ms, environment 0ms)
+END 4:12:07 AM
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.serve.places.test.ts
+START 4:12:07 AM
+ ✓ |unit| tests/table.serve.places.test.ts (56 tests) 9467ms
+     ✓ lighter: the list in the file is the list its maker makes now  2086ms
+     ✓ glass: the list in the file is the list its maker makes now  348ms
+     ✓ beer: the list in the file is the list its maker makes now  427ms
+     ✓ dice: the list in the file is the list its maker makes now  1355ms
+     ✓ darts: the list in the file is the list its maker makes now  603ms
+     ✓ ball: the list in the file is the list its maker makes now  389ms
+     ✓ quarters: the list in the file is the list its maker makes now  382ms
+     ✓ hairspray: the list in the file is the list its maker makes now  417ms
+     ✓ flare: the list in the file is the list its maker makes now  499ms
+     ✓ clippers: the list in the file is the list its maker makes now  357ms
+     ✓ tonic: the list in the file is the list its maker makes now  828ms
+ Test Files  1 passed (1)
+      Tests  56 passed (56)
+   Duration  10.54s (transform 718ms, setup 0ms, import 902ms, tests 9.47s, environment 0ms)
+END 4:12:19 AM
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.cards.test.ts
+START 4:12:19 AM
+ ✓ |unit| tests/table.cards.test.ts (16 tests) 21706ms
+     ✓ 1,000 scripted deals leave exactly 52 cards in the game  21135ms
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+   Duration  22.66s (transform 636ms, setup 0ms, import 778ms, tests 21.71s, environment 0ms)
+END 4:12:42 AM
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.dynamics.test.ts
+START 4:12:42 AM
+ ✓ |unit| tests/table.dynamics.test.ts (9 tests) 37329ms
+     ✓ [film] 5-hand lifecycle (ante -> deal -> draw -> bet/raise/fold -> showdown -> pot pull -> reset): cards, stacks, bills, and mesh stability  4193ms
+     ✓ [film] whiskey glasses & liquid meshes (Sal, Donnie, Vince, You): seating, upright leveling, spill/empty/visibility, and disposal  2493ms
+     ✓ [film] GLB-backed whiskey glass & liquid renderOrder/baseLift and disposal  2485ms
+     ✓ [film] two-run bit-exact determinism across a 5-hand sequence  6580ms
+     ✓ [rough] 5-hand lifecycle (ante -> deal -> draw -> bet/raise/fold -> showdown -> pot pull -> reset): cards, stacks, bills, and mesh stability  1730ms
+     ✓ [rough] whiskey glasses & liquid meshes (Sal, Donnie, Vince, You): seating, upright leveling, spill/empty/visibility, and disposal  501ms
+     ✓ [rough] GLB-backed whiskey glass & liquid renderOrder/baseLift and disposal  470ms
+     ✓ [rough] two-run bit-exact determinism across a 5-hand sequence  2504ms
+     ✓ real engine 5-hand night (`startNight`, seed 2): zero transform/seating/rail/mesh anomalies on film & rough  16370ms
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Duration  40.21s (transform 2.10s, setup 0ms, import 2.70s, tests 37.33s, environment 0ms)
+END 4:13:24 AM
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.slideback.test.ts
+START 4:13:24 AM
+ ✓ |unit| tests/table.slideback.test.ts (12 tests) 2504ms
+     ✓ on the table as it is laid: a stack, a card and the keys of the player's past his line, asked back to three places before his seat: 21 of 21 arrive, nothing else moved over 0.5 mm, 2 mm clear on every tick, no step over 50 mm (B1396 4)  2097ms
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Duration  3.50s (transform 667ms, setup 0ms, import 810ms, tests 2.50s, environment 0ms)
+END 4:13:28 AM
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.layout.test.ts
+START 4:13:28 AM
+ ✓ |unit| tests/table.layout.test.ts (11 tests) 103ms
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Duration  1.06s (transform 615ms, setup 0ms, import 760ms, tests 103ms, environment 0ms)
+END 4:13:30 AM
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/shop.things3d.test.ts
+START 4:13:30 AM
+ ✓ |unit| tests/shop.things3d.test.ts (11 tests) 267ms
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Duration  1.14s (transform 519ms, setup 0ms, import 676ms, tests 267ms, environment 0ms)
+END 4:13:32 AM
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.takeoff.test.ts
+START 4:13:32 AM
+ ❯ |unit| tests/table.takeoff.test.ts (71 tests | 1 failed) 10220ms
+     ✓ the ticks and Sal's three places 3ms
+     ✓ yes for a bought thing at rest within Sal's reach; no for the rest; it writes nothing 270ms
+     ✓ lighter: still to since + 60, no hand takes it from since + 48, away at since + 196, nothing else moved 102ms
+     ✓ whiskey_bottle: still to since + 60, no hand takes it from since + 48, away at since + 196, nothing else moved 114ms
+     ✓ glass: still to since + 60, no hand takes it from since + 48, away at since + 196, nothing else moved 101ms
+     ✓ beer: still to since + 60, no hand takes it from since + 48, away at since + 196, nothing else moved 79ms
+     ✓ dice: still to since + 60, no hand takes it from since + 48, away at since + 196, nothing else moved 65ms
+     ✓ peanuts: still to since + 60, no hand takes it from since + 48, away at since + 196, nothing else moved 77ms
+     ✓ darts: still to since + 60, no hand takes it from since + 48, away at since + 196, nothing else moved 67ms
+     ✓ ball: still to since + 60, no hand takes it from since + 48, away at since + 196, nothing else moved 77ms
+     ✓ quarters: still to since + 60, no hand takes it from since + 48, away at since + 196, nothing else moved 84ms
+     ✓ camera: still to since + 60, no hand takes it from since + 48, away at since + 196, nothing else moved 58ms
+     ✓ boombox: still to since + 60, no hand takes it from since + 48, away at since + 196, nothing else moved 18ms
+     ✓ hairspray: still to since + 60, no hand takes it from since + 48, away at since + 196, nothing else moved 65ms
+     ✓ flare: still to since + 60, no hand takes it from since + 48, away at since + 196, nothing else moved 60ms
+     ✓ firecrackers: still to since + 60, no hand takes it from since + 48, away at since + 196, nothing else moved 58ms
+     ✓ bottle_rocket: still to since + 60, no hand takes it from since + 48, away at since + 196, nothing else moved 56ms
+     ✓ extinguisher: still to since + 60, no hand takes it from since + 48, away at since + 196, nothing else moved 64ms
+     ✓ clippers: still to since + 60, no hand takes it from since + 48, away at since + 196, nothing else moved 55ms
+     ✓ tonic: still to since + 60, no hand takes it from since + 48, away at since + 196, nothing else moved 65ms
+     ✓ lighter at (-0.2, -0.1): still to since + 60, no hand takes it from since + 48, away at since + 196, nothing else moved 86ms
+     ✓ glass at (-0.26, -0.16): still to since + 60, no hand takes it from since + 48, away at since + 196, nothing else moved 70ms
+     ✓ whiskey_bottle at (0.12, -0.24): still to since + 60, no hand takes it from since + 48, away at since + 196, nothing else moved 69ms
+     ✓ the rows 2ms
+     ✓ named and taken back before the touch: the thing never moves and a hand may take it 17ms
+     ✓ the field goes to null after the touch: the thing still goes its whole way 22ms
+     ✓ in the player's hand at the touch: it is not taken out of the hand, and not taken later 21ms
+     ✓ first seen after the lift began: it is left where it lies 17ms
+     ✓ a thing that is not on the list, and numbers that are no numbers: nothing is written 3ms
+     ✓ lighter: the keys, the glass, the roll and the house card let go over it at since + 50 go as over the same thing not touched 229ms
+     ✓ whiskey_bottle: the keys, the glass, the roll and the house card let go over it at since + 50 go as over the same thing not touched 219ms
+     ✓ glass: the keys, the glass, the roll and the house card let go over it at since + 50 go as over the same thing not touched 196ms
+     ✓ beer: the keys, the glass, the roll and the house card let go over it at since + 50 go as over the same thing not touched 190ms
+     ✓ dice: the keys, the glass, the roll and the house card let go over it at since + 50 go as over the same thing not touched 196ms
+     ✓ peanuts: the keys, the glass, the roll and the house card let go over it at since + 50 go as over the same thing not touched 188ms
+     ✓ darts: the keys, the glass, the roll and the house card let go over it at since + 50 go as over the same thing not touched 194ms
+     ✓ ball: the keys, the glass, the roll and the house card let go over it at since + 50 go as over the same thing not touched 202ms
+     ✓ quarters: the keys, the glass, the roll and the house card let go over it at since + 50 go as over the same thing not touched 185ms
+     ✓ camera: the keys, the glass, the roll and the house card let go over it at since + 50 go as over the same thing not touched 188ms
+     ✓ boombox: the keys, the glass, the roll and the house card let go over it at since + 50 go as over the same thing not touched 18ms
+     ✓ hairspray: the keys, the glass, the roll and the house card let go over it at since + 50 go as over the same thing not touched 201ms
+     ✓ flare: the keys, the glass, the roll and the house card let go over it at since + 50 go as over the same thing not touched 193ms
+     ✓ firecrackers: the keys, the glass, the roll and the house card let go over it at since + 50 go as over the same thing not touched 199ms
+     ✓ bottle_rocket: the keys, the glass, the roll and the house card let go over it at since + 50 go as over the same thing not touched 195ms
+     ✓ extinguisher: the keys, the glass, the roll and the house card let go over it at since + 50 go as over the same thing not touched 185ms
+     ✓ clippers: the keys, the glass, the roll and the house card let go over it at since + 50 go as over the same thing not touched 184ms
+     ✓ tonic: the keys, the glass, the roll and the house card let go over it at since + 50 go as over the same thing not touched 233ms
+     ✓ a flat thing Sal has touched holds up what falls on it until he lifts it; then that comes down to the felt 37ms
+     ✓ the rows 1ms
+     ✓ lighter: the keys, a roll and the lighter put in the air over it at since + 50 fall the same to the lift 99ms
+     ✓ whiskey_bottle: the keys, a roll and the lighter put in the air over it at since + 50 fall the same to the lift 91ms
+     ✓ glass: the keys, a roll and the lighter put in the air over it at since + 50 fall the same to the lift 83ms
+     ✓ beer: the keys, a roll and the lighter put in the air over it at since + 50 fall the same to the lift 81ms
+     ✓ dice: the keys, a roll and the lighter put in the air over it at since + 50 fall the same to the lift 95ms
+     ✓ peanuts: the keys, a roll and the lighter put in the air over it at since + 50 fall the same to the lift 86ms
+     × darts: the keys, a roll and the lighter put in the air over it at since + 50 fall the same to the lift 97ms
+     ✓ ball: the keys, a roll and the lighter put in the air over it at since + 50 fall the same to the lift 90ms
+     ✓ quarters: the keys, a roll and the lighter put in the air over it at since + 50 fall the same to the lift 104ms
+     ✓ camera: the keys, a roll and the lighter put in the air over it at since + 50 fall the same to the lift 80ms
+     ✓ boombox: the keys, a roll and the lighter put in the air over it at since + 50 fall the same to the lift 61ms
+     ✓ hairspray: the keys, a roll and the lighter put in the air over it at since + 50 fall the same to the lift 98ms
+     ✓ flare: the keys, a roll and the lighter put in the air over it at since + 50 fall the same to the lift 86ms
+     ✓ firecrackers: the keys, a roll and the lighter put in the air over it at since + 50 fall the same to the lift 80ms
+     ✓ bottle_rocket: the keys, a roll and the lighter put in the air over it at since + 50 fall the same to the lift 79ms
+     ✓ extinguisher: the keys, a roll and the lighter put in the air over it at since + 50 fall the same to the lift 79ms
+     ✓ clippers: the keys, a roll and the lighter put in the air over it at since + 50 fall the same to the lift 80ms
+     ✓ tonic: the keys, a roll and the lighter put in the air over it at since + 50 fall the same to the lift 82ms
+     ✓ the rows 1ms
+     ✓ let go by a hand over each of the 17 items Sal has touched (the keys, the glass, the roll, the house card): at rest it is clear of every standing thing by the let-go's 2 mm; where it is still on the item at the lift it falls and is on no way  1867ms
+     ✓ put in the air over each of the 17 items Sal has touched with no let-go rule (the keys, a roll, the lighter): what is still on the item at the lift falls from it, on no way, and rests on what is under it  1506ms
+     ✓ the rows 1ms
+ FAIL  |unit| tests/table.takeoff.test.ts > a thing that falls on the thing Sal has touched goes as on the same thing not touched (the bare fall) > darts: the keys, a roll and the lighter put in the air over it at since + 50 fall the same to the lift
+AssertionError: darts, lighter: off the fall over the thing not touched, mm: expected 0.1796620039626884 to be less than or equal to 0.001
+ ❯ tests/table.takeoff.test.ts:395:116
+ Test Files  1 failed (1)
+      Tests  1 failed | 70 passed (71)
+   Duration  11.30s (transform 689ms, setup 0ms, import 882ms, tests 10.22s, environment 0ms)
+END 4:13:44 AM

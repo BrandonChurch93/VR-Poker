@@ -1,0 +1,20 @@
+HEAD 60dba5a0385dac6cf5de09e867cc753cd00c4f0e changes 0
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.takeoff.test.ts
+START 4:10:18 AM
+darts, keys: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.390, 0.200) 0.000 mm over what is under it
+darts, glass: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.160, 0.260) 0.000 mm over what is under it
+darts, roll: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (-0.172, 0.292) 0.000 mm over what is under it
+darts, house_card: sunk 0.0 mm (not touched 0.0); off the other's way 0.000 mm over 10 ticks; at the end (0.005, 0.286) 0.000 mm over what is under it
+darts, keys: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+darts, roll: off 0.000000 mm over 10 ticks; on the edge of bought.1 not touched, of bought.1 touched
+darts, lighter: off 0.179662 mm over 10 ticks; on the edge of  not touched, of  touched
+by a hand: darts, keys: on it at the lift no; at rest (-0.3900, 0.2000) table, 0.000 mm over what is under it, 122.73 mm from ashtray by the 2 mm rule
+by a hand: darts, glass: on it at the lift no; at rest (0.1600, 0.2600) table, 0.000 mm over what is under it, 27.44 mm from bought.1.2 by the 2 mm rule
+by a hand: darts, roll: on it at the lift no; at rest (-0.1720, 0.2920) table, 0.000 mm over what is under it, 9.14 mm from ashtray by the 2 mm rule
+by a hand: darts, house_card: on it at the lift no; at rest (0.0050, 0.2860) table, 0.000 mm over what is under it, 5.61 mm from ashtray by the 2 mm rule
+no rule: darts, keys: on it at the lift, then 1 free ticks of a fall, off gravity's step by 0.0e+0 m/s at the most; at rest (0.2588, 0.1367) table, 0.000 mm over what is under it
+no rule: darts, roll: on it at the lift, then 1 free ticks of a fall, off gravity's step by 0.0e+0 m/s at the most; at rest (0.2690, 0.1500) table, 0.000 mm over what is under it
+no rule: darts, lighter: not on it at the lift
+AssertionError: darts, lighter: off the fall over the thing not touched, mm: expected 0.1796620039626884 to be less than or equal to 0.001
+      Tests  1 failed | 70 passed (71)
+END 4:10:30 AM

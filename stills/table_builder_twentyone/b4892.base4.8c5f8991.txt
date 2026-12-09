@@ -1,0 +1,77 @@
+HEAD 8c5f8991e7ac47bacc568987056b33e36c912a5c changes 0
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.letgorule.test.ts
+START 4:06:10 AM
+ ✓ |unit| tests/table.letgorule.test.ts (4 tests) 535ms
+     ✓ the keys let go with no speed where the hands' row lets them go: they go home, and the result names the rule and the die that stands within their circle; the table itself says the same  380ms
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Duration  1.60s (transform 683ms, setup 0ms, import 834ms, tests 535ms, environment 0ms)
+END 4:06:13 AM
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.refusedkeys.test.ts
+START 4:06:13 AM
+ ✓ |nights| tests/table.refusedkeys.test.ts (3 tests) 2276ms
+     ✓ no tick over 2.0 ms in the 200 ticks after a button-up with the keys, the game refusing them: the least of three reads' worst ticks, each tick less what the thread stood waiting for a processor, on four seeds and two places; the keys lie at their home at the end  2188ms
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Duration  3.30s (transform 679ms, setup 0ms, import 831ms, tests 2.28s, environment 0ms)
+END 4:06:17 AM
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.throwman.test.ts
+START 4:06:17 AM
+ ❯ |unit| tests/table.throwman.test.ts (37 tests | 1 failed) 45543ms
+     ✓ a thing that meets a man's post and the table's side in one piece of its way is said hit on the man: an extinguisher thrown level from before the chest at 9 m/s, and a boombox at 6 m/s, each write a hit row on Vince  379ms
+     ✓ by parts: thrown from before the chest along the line to his head at 6, 9 and 14 m/s both reach his post with a hit row on Vince of the throw's own speed to within a tenth; thrown level at 2 m/s both come down before they are there and write none 210ms
+     ✓ upright (his head over his seat's axis at 1.346 m): an extinguisher and a boombox thrown level at the ball's middle at 9 m/s are stopped with a hit row on Vince at the ball's radius and their own, within 10 mm, on the thrower's side 45ms
+     ✓ leaning (his head 0.296 m before his seat's axis at 1.283 m): the same two are stopped at the ball's radius and their own, within 10 mm, on the thrower's side: NOT MET (B2925) 66ms
+     ✓ upright (over his seat's axis at 1.346 m): a boombox, a camera and a roll of quarters thrown level at the head's middle at 9 m/s from over the chest are stopped with a hit row on Vince at the head's skin, within 10 mm, on the thrower's side 258ms
+     ✓ upright, at a temple (thrown along his ear-to-ear line from 0.9 m to his side): the same three are stopped at the head's skin, within 10 mm: his post is 83 mm and a ball of the hands' stand-in 77 mm wider than his head there 182ms
+     ✓ leaning (0.296 m before his seat's axis at 1.283 m, bowed 25 degrees): an extinguisher, a boombox and a roll of quarters thrown at the head's middle from over the chest, and from 0.9 m to his side, are stopped at the head's skin, within 10 mm  366ms
+     ✓ the post under his head stays: an extinguisher thrown at the upright head's middle reaches under the head's underside and is stopped at his post and its own radius, within 10 mm, as before 72ms
+     ✓ a thing that comes down on him, upright: an extinguisher, a boombox, a camera and a roll of quarters let fall from 2.0 m over 117 places about his seat are never moved sideways more than 50 mm in a tick while over the table's height, are said hit on Vince when their line comes down on him and not when it passes clear, do not sink through his shoulders and come to rest outside his post  9431ms
+     ✓ a thing that comes down on him, leaning and bowed: the same  9601ms
+     ✓ a thing that comes down on him, upright: never moved sideways more than 50 mm in a tick at any height (the bar as it stood, B3006 (2)) 1ms
+     ✓ a thing that comes down on him, leaning and bowed: never moved sideways more than 50 mm in a tick at any height (the bar as it stood, B3006 (2)) 0ms
+     ✓ held into his head's middle, leaning and upright: a camera and a roll of quarters are kept at the head's skin, within 10 mm 198ms
+     ✓ held over his upright head at 1.9 m, and beside his temple 20 mm clear of the skin: the thing stays in the hand, within 1 mm 189ms
+     ✓ pressed 30 mm down into his upright crown from above: the thing lies on his head, not put out to his side 130ms
+     ✓ under his shoulders the post stays to a held thing: carried to 0.1 m from his seat's axis at 0.9 m it is kept at his post and its own radius, within 1 mm 92ms
+     ✓ carried through the middle of his drawn head and out at the far side, 20 mm a tick: a camera and a roll of quarters never go more than 50 mm in a tick, and are in the hand again at the far side, within 1 mm 223ms
+     ✓ carried through the middle of his drawn head at 20, 40, 80 and 160 mm a tick, 0.35 m and 1.0 m on past it: a camera never goes more than 50 mm or 2.5 times the hand's own step in a tick, is never over 0.40 m from the hand, is behind on no more than 20 ticks, away from a hand clear of his head on no more than 8 ticks, and in the hand at the end 228ms
+     ✓ carried through his post under his shoulders, through his seat's axis at 0.9 m and 1.0 m, at 20, 40, 80 and 160 mm a tick, 0.35 m on past it: a camera never goes more than 50 mm or 2.5 times the hand's own step in a tick, is never over 0.40 m from the hand, is behind on no more than 20 ticks, away from a hand clear of him on no more than 8 ticks, and in the hand at the end where the hand's place is clear 117ms
+     ✓ the fan held over his upright head at 1.9 m: each of its five cards stays where it sits by the hand, within 1 mm 20ms
+     ✓ the fan held into his leaning head's middle: no card's middle is in his head; under his shoulders at 0.9 m the post stays to each card 37ms
+     ✓ the fan put out of a man stays one fan: held into his leaning head's middle, into his upright head's middle, and into his post at 0.9 m, no card parts from the middle card by more than 5 mm 60ms
+     ✓ the fan carried through the middle of his drawn head and on past it goes round his head, not to its far side in one tick: at 20, 40, 80 and 160 mm a tick, upright and leaning, 0.35 m and 1.0 m past, no step of the middle card over 50 mm or 2.5 times the hand's; no card's middle in his head; the fan stays one fan; at the hand at the end 243ms
+     ✓ the fan carried through his post under his shoulders and on past it goes round his post, not to its far side in one tick: through his seat's axis at 0.9 m and 1.0 m, at 20, 40, 80 and 160 mm a tick, 0.35 m past, no step of the middle card over 50 mm or 2.5 times the hand's; the fan stays one fan; at the hand at the end where the hand's place is clear 112ms
+     ✓ the fan lowered through his shoulders' line inside his post, through his seat's axis at 1.1 m under an upright and a leaning head and at 1.0 m under a leaning head, at 20, 40, 80 and 160 mm a tick, 0.35 m past: no step of the middle card over 50 mm or 2.5 times the hand's; no card's middle in his head; the fan stays one fan; never over 0.4 m from where it sits by the hand; at the hand at the end where the hand's place is clear 167ms
+     ✓ on the night's own tick, with his head as the world says it (world.men.Vince.headDrawn, nothing said by hand): the fan carried through the middle of Vince's head at 20 and 40 mm a tick and 0.35 m past goes round it: no step of the middle card over 50 mm or 2.5 times the hand's, and no card's middle in his head on any tick  2441ms
+     × on the night's own tick, with his head as the world says it (world.men.Donnie.headDrawn, nothing said by hand): the fan carried through the middle of Donnie's head at 20 and 40 mm a tick and 0.35 m past goes round it: no step of the middle card over 50 mm or 2.5 times the hand's, and no card's middle in his head on any tick 1624ms
+     ✓ a print, no bar: the same carry in a night at 80 and 160 mm a tick through Vince's head, and at 20, 40, 80 and 160 mm a tick through Donnie's, each as the world says it  4094ms
+     ✓ on the night's own tick: the script's hand jumps while the fan is behind, 3 and 8 ticks past Vince's seat's axis at 1.0 m and at 1.346 m, to his far side and back over the felt: from the jump on, no step of the middle card is more than 2.5 times the drawn hand's own step in that tick or 50 mm, whichever is larger  5936ms
+     ✓ a hand that jitters at his seat's axis: a camera carried straight to Vince's seat's axis at 1.0 m and then, for 120 ticks, the hand at a new place each tick anywhere within 5 mm of the axis: from the tick the hand is in him the camera turns round his axis less than one whole round in all 65ms
+     ✓ the keys let go beside his leaning head go home on a way that does not pass through his head: at 12 places round it and 3 heights, no tick with their middle in his head and none with his skin inside their outline  1505ms
+     ✓ a thing let go that lies by Sal's edge of the felt where it may not stay, with a bought whiskey bottle or an extinguisher standing a quarter of the way to its home, goes home by the rest step on a way that does not pass through Sal's head as a night has it at its lowest: the keys from 36 places, the house card, the ranking card and your glass from 27, no tick with its middle in his head and none with his skin inside its outline  3097ms
+     ✓ (c1) your glass let go behind and over each man's leaning head: no tick with its middle in a head and none with a head's skin inside its outline 186ms
+     ✓ (c2) the keys sent from under each man's leaning head's bulge: no tick with their middle in a head and none with a head's skin inside their outline 160ms
+     ✓ (c3) the keys sent to a place on the felt under each man's leaning head: no tick with their middle in a head and none with a head's skin inside their outline 140ms
+     ✓ a held thing is put out of a head past its skin: your glass and the keys held at 576 places about Vince's leaning head, at none is a head's skin inside the held thing's outline  3810ms
+     ✓ the night's own world says each man's drawn head (world.men.<man>.headDrawn, a middle, a turn and three half sizes) after its first 200 ticks 50ms
+ FAIL  |unit| tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > on the night's own tick, with his head as the world says it (world.men.Donnie.headDrawn, nothing said by hand): the fan carried through the middle of Donnie's head at 20 and 40 mm a tick and 0.35 m past goes round it: no step of the middle card over 50 mm or 2.5 times the hand's, and no card's middle in his head on any tick
+AssertionError: 20 mm a tick, 0.35 m past: the middle card's largest step in a tick: expected 0.06756079615767711 to be less than or equal to 0.05
+ ❯ tests/table.throwman.test.ts:1040:75
+ Test Files  1 failed (1)
+      Tests  1 failed | 35 passed | 1 expected fail (37)
+   Duration  48.38s (transform 2.09s, setup 0ms, import 2.66s, tests 45.54s, environment 0ms)
+END 4:07:06 AM
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.rideover.test.ts
+START 4:07:06 AM
+ ✓ |unit| tests/table.rideover.test.ts (9 tests) 111082ms
+     ✓ 48 strokes (seeds 1987, 2, 5, 9; 0.6, 1.2, 2.4 m/s; the player's two places of stacks, his roll, and one stack laid alone before the house card), each beside the same stroke with neither card  4470ms
+     ✓ the stack nearest the whiskey bottle driven at it (seeds 1987, 2, 5, 9; 0.6, 1.2, 2.4 m/s): at rest no flat thing lies inside a standing thing's outline unless it lies on it  839ms
+     ✓ night.first, seed 1987: on no tick of the night does a thing lie at rest on the ranking card or the house card, or under either  32033ms
+     ✓ night.first, seed 2: on no tick of the night does a thing lie at rest on the ranking card or the house card, or under either  15081ms
+     ✓ night.first, seed 5: on no tick of the night does a thing lie at rest on the ranking card or the house card, or under either  22478ms
+     ✓ night.first, seed 9: on no tick of the night does a thing lie at rest on the ranking card or the house card, or under either  36103ms
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Duration  113.64s (transform 1.86s, setup 0ms, import 2.36s, tests 111.08s, environment 0ms)
+END 4:09:01 AM

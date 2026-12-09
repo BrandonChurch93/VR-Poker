@@ -1,0 +1,16 @@
+HEAD 26d2d37919df26485372bdfb1c88aa85c82ca2a2; in the tree beside it, not committed: tests/table.serve.promises.test.ts replaced by the new file and tests/table.asdrawn.helpers.ts untracked ( M tests/table.serve.promises.test.ts;?? tests/table.asdrawn.helpers.ts;)
+96b11695d1cb43ca40f97a5a23a85f39f283cc483755bbdf41ae5b221eab58c9  table.asdrawn.helpers.ts
+2318872bc91681f5050edd5cce44542b00ca27f0a06dd722b4810b3c3afb2f64  table.dartflights.test.ts
+93b62e1b8a6512b88eaf5f8584faa6c54ce4b064de001df4ce5aca09bce37791  table.serve.promises.test.ts
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.serve.promises.test.ts
+START 4:11:20 AM
+MEASURED, dice: least gap between two of the order over 79 ticks of the way 8.00 mm; at rest 8.00 mm (no hand on it: the table draws none)
+     × darts with 0 of its places taken: no two of them as they are drawn are nearer than 1 mm on any tick from the tick they are made to rest, and at rest they are loose, 1 mm or more apart as drawn, the first and the third in one turn and the second half a turn from them 81ms
+     × darts with 1 of its places taken: no two of them as they are drawn are nearer than 1 mm on any tick from the tick they are made to rest, and at rest they are loose, 1 mm or more apart as drawn, the first and the third in one turn and the second half a turn from them 23ms
+     × darts with 2 of its places taken: no two of them as they are drawn are nearer than 1 mm on any tick from the tick they are made to rest, and at rest they are loose, 1 mm or more apart as drawn, the first and the third in one turn and the second half a turn from them 26ms
+AssertionError: darts as drawn, rough, at tick 2: expected 0 to be greater than or equal to 0.0009999990000000001
+ ❯ tests/table.serve.promises.test.ts:425:71
+ ❯ tests/table.serve.promises.test.ts:423:25
+ Test Files  1 failed (1)
+      Tests  3 failed | 137 passed (140)
+END 4:11:26 AM

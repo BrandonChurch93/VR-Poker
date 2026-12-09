@@ -1,0 +1,147 @@
+HEAD 8c5f8991e7ac47bacc568987056b33e36c912a5c changes 0
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.serve.places.test.ts
+START 3:46:05 AM
+ ❯ |unit| tests/table.serve.places.test.ts (56 tests | 1 failed) 9286ms
+     ✓ has a list for every order of the menu and for nothing else, none longer than config.table.serve.placesTriedMost 7ms
+     ✓ lighter: the list in the file is the list its maker makes now  1984ms
+     ✓ whiskey_bottle: the list in the file is the list its maker makes now 265ms
+     ✓ glass: the list in the file is the list its maker makes now  346ms
+     ✓ beer: the list in the file is the list its maker makes now  415ms
+     ✓ dice: the list in the file is the list its maker makes now  1379ms
+     ✓ peanuts: the list in the file is the list its maker makes now 152ms
+     ✓ darts: the list in the file is the list its maker makes now  576ms
+     ✓ ball: the list in the file is the list its maker makes now  389ms
+     ✓ quarters: the list in the file is the list its maker makes now  405ms
+     ✓ camera: the list in the file is the list its maker makes now 177ms
+     ✓ boombox: the list in the file is the list its maker makes now 95ms
+     ✓ hairspray: the list in the file is the list its maker makes now  419ms
+     ✓ flare: the list in the file is the list its maker makes now  449ms
+     ✓ firecrackers: the list in the file is the list its maker makes now 256ms
+     ✓ bottle_rocket: the list in the file is the list its maker makes now 284ms
+     ✓ extinguisher: the list in the file is the list its maker makes now 143ms
+     ✓ clippers: the list in the file is the list its maker makes now  366ms
+     ✓ tonic: the list in the file is the list its maker makes now  801ms
+     ✓ the file is written as the maker writes it 3ms
+     ✓ flare: on T's table the first place leaves each order named beside it in LEAVES a felt place by the search, and no place of its list with more room on T's table does 46ms
+     × bottle_rocket: on T's table the first place leaves each order named beside it in LEAVES a felt place by the search, and no place of its list with more room on T's table does 58ms
+     ✓ lighter: on T's table the first place is the place the whole search finds 27ms
+     ✓ whiskey_bottle: on T's table the first place is the place the whole search finds 9ms
+     ✓ glass: on T's table the first place is the place the whole search finds 9ms
+     ✓ beer: on T's table the first place is the place the whole search finds 12ms
+     ✓ dice: on T's table the first place is the place the whole search finds 32ms
+     ✓ peanuts: on T's table the first place is the place the whole search finds 9ms
+     ✓ darts: on T's table the first place is the place the whole search finds 11ms
+     ✓ ball: on T's table the first place is the place the whole search finds 6ms
+     ✓ quarters: on T's table the first place is the place the whole search finds 10ms
+     ✓ camera: on T's table the first place is the place the whole search finds 14ms
+     ✓ boombox: on T's table the first place is the place the whole search finds 3ms
+     ✓ hairspray: on T's table the first place is the place the whole search finds 7ms
+     ✓ firecrackers: on T's table the first place is the place the whole search finds 6ms
+     ✓ extinguisher: on T's table the first place is the place the whole search finds 6ms
+     ✓ clippers: on T's table the first place is the place the whole search finds 15ms
+     ✓ tonic: on T's table the first place is the place the whole search finds 11ms
+     ✓ lighter: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 7ms
+     ✓ whiskey_bottle: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 5ms
+     ✓ glass: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 6ms
+     ✓ beer: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 9ms
+     ✓ dice: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 4ms
+     ✓ peanuts: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 3ms
+     ✓ darts: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 3ms
+     ✓ ball: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 9ms
+     ✓ quarters: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 7ms
+     ✓ camera: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 1ms
+     ✓ boombox: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 0ms
+     ✓ hairspray: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 7ms
+     ✓ flare: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 2ms
+     ✓ firecrackers: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 1ms
+     ✓ bottle_rocket: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 1ms
+     ✓ extinguisher: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 3ms
+     ✓ clippers: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 2ms
+     ✓ tonic: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 3ms
+ FAIL  |unit| tests/table.serve.places.test.ts > the places of the lists, measured one by one > bottle_rocket: on T's table the first place leaves each order named beside it in LEAVES a felt place by the search, and no place of its list with more room on T's table does
+AssertionError: (0.18, 0.15): expected true to be false // Object.is equality
+ ❯ tests/table.serve.places.test.ts:71:115
+ Test Files  1 failed (1)
+      Tests  1 failed | 55 passed (56)
+   Duration  10.31s (transform 661ms, setup 0ms, import 842ms, tests 9.29s, environment 0ms)
+END 3:46:16 AM
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.freeplace.test.ts
+START 3:46:16 AM
+ ❯ |unit| tests/table.freeplace.test.ts (59 tests | 1 failed) 21241ms
+     ✓ a stack asked for a place at the player's glass (0.2, 0.3) is laid at the nearest free place beside it and no standing thing moves  2263ms
+     ✓ a stack asked for a place at the bottle (0.3, 0.2) is laid at the nearest free place beside it and no standing thing moves  1775ms
+     ✓ a free place asked for is the answer itself; what lies flat and the fixed places do not bar it (a stack into the pot, a stack onto his other stacks, beside the roll that stands there); the house card does  4877ms
+     ✓ the player's glass asked for a place at the bottle stands beside it; a die asked for a place in the ashtray lies beside it  3604ms
+     ✓ the fan asked for its own row's middle: the row's middle when the row is free; with the player's glass standing in the row, another place, and laid there the glass moves 0 mm  1020ms
+     ✓ the number is 5 mm and stands in one place (B1603, 2) 0ms
+     ✓ the kinds of thing on the table are the 18 the rows below ask with 0ms
+     ✓ the fan's row is kept free (B1603, 4): a ashtray asked for the row's middle is answered outside the row with 5 mm about it 10ms
+     ✓ the fan's row is kept free (B1603, 4): a beer_case asked for the row's middle is answered outside the row with 5 mm about it 6ms
+     ✓ the fan's row is kept free (B1603, 4): a bottle_opener asked for the row's middle is answered outside the row with 5 mm about it 5ms
+     ✓ the fan's row is kept free (B1603, 4): a cap asked for the row's middle is answered outside the row with 5 mm about it 4ms
+     ✓ the fan's row is kept free (B1603, 4): a card asked for the row's middle is answered outside the row with 5 mm about it 3ms
+     ✓ the fan's row is kept free (B1603, 4): a cigar_box asked for the row's middle is answered outside the row with 5 mm about it 7ms
+     ✓ the fan's row is kept free (B1603, 4): a cigar_cutter asked for the row's middle is answered outside the row with 5 mm about it 4ms
+     ✓ the fan's row is kept free (B1603, 4): a die asked for the row's middle is answered outside the row with 5 mm about it 3ms
+     ✓ the fan's row is kept free (B1603, 4): a glass asked for the row's middle is answered outside the row with 5 mm about it 3ms
+     ✓ the fan's row is kept free (B1603, 4): a house_card asked for the row's middle is answered outside the row with 5 mm about it 3ms
+     ✓ the fan's row is kept free (B1603, 4): a keys asked for the row's middle is answered outside the row with 5 mm about it 3ms
+     ✓ the fan's row is kept free (B1603, 4): a lighter asked for the row's middle is answered outside the row with 5 mm about it 3ms
+     ✓ the fan's row is kept free (B1603, 4): a matchbook asked for the row's middle is answered outside the row with 5 mm about it 3ms
+     ✓ the fan's row is kept free (B1603, 4): a peanut_bowl asked for the row's middle is answered outside the row with 5 mm about it 3ms
+     ✓ the fan's row is kept free (B1603, 4): a ranking_card asked for the row's middle is answered outside the row with 5 mm about it 4ms
+     ✓ the fan's row is kept free (B1603, 4): a roll asked for the row's middle is answered outside the row with 5 mm about it 4ms
+     ✓ the fan's row is kept free (B1603, 4): a stack asked for the row's middle is answered outside the row with 5 mm about it 3ms
+     ✓ the fan's row is kept free (B1603, 4): a whiskey_bottle asked for the row's middle is answered outside the row with 5 mm about it 5ms
+     ✓ the house card can still bar the row where the flat of the hand has shoved it: within 5 mm of the row the fan is answered another place (B1606, 2)  1155ms
+     ✓ a place not wholly on the felt is answered the nearest free place wholly on the felt (B1606, 3) 41ms
+     ✓ the house card and the ranking card, laid 5.000 mm apart as the layout had them, asked over their own places are answered their own places (a tie is not under the bar) 4ms
+     ✓ roll.You.0 asked over its own place is answered its own place, 0 mm off, while ashtray stands at its own home; with ashtray 1 mm off its home toward it, the 5 mm count 5ms
+     ✓ ashtray asked over its own place is answered its own place, 0 mm off, while roll.You.0 stands at its own home; with roll.You.0 1 mm off its home toward it, the 5 mm count 3ms
+     ✓ house_card asked over its own place is answered its own place, 0 mm off, while ranking_card stands at its own home; with ranking_card 1 mm off its home toward it, the 5 mm count 4ms
+     ✓ ranking_card asked over its own place is answered its own place, 0 mm off, while house_card stands at its own home; with house_card 1 mm off its home toward it, the 5 mm count 4ms
+     ✓ the ranking card held near its own place is answered its own place, where release lays it turned as it lay; no other thing moves 17ms
+     ✓ the player's glass over the middle of his row: laid at the answer it lies there to 1 mm and no other thing moves 64ms
+     ✓ the keys at (0.44, 0): laid at the answer it lies there to 1 mm and no other thing moves 69ms
+     ✓ the player's roll at (0.44, 0): laid at the answer it lies there to 1 mm and no other thing moves 59ms
+     ✓ the player's glass asked for 16 places about the felt: laid at each answer it lies there to 1 mm and no other thing moves 180ms
+     ✓ the player's roll asked for 16 places about the felt: laid at each answer it lies there to 1 mm and no other thing moves 217ms
+     ✓ the keys asked for 16 places about the felt: laid at each answer it lies there to 1 mm and no other thing moves 220ms
+     ✓ the house card asked for 16 places about the felt: laid at each answer it lies there to 1 mm and no other thing moves 234ms
+     ✓ the ranking card asked for 16 places about the felt: laid at each answer it lies there to 1 mm and no other thing moves 236ms
+     ✓ a place asked within 1 mm of home is home: each of the five asked 0.66 mm from its own place is answered its own place, 0 mm off 7ms
+     ✓ the keys beside Donnie's piles, seed 2: asked for (0.44, 0) with a margin of 10 mm it is answered a place where it stays, and stays at 8 points on the circle of 10 mm about it 89ms
+     ✓ the keys beside Donnie's piles, seed 2: the answer with the margin lies no more than 10 mm farther from the asked place than the nearest such place found by a plain search over a 5 mm grid (B1735, 2; B1747, 4)  625ms
+     ✓ the keys beside Donnie's piles, seed 2: the call with the margin reads fewer places than the rings it goes out over, and what 100 calls cost is printed (B1735, 2; B1747, 5) 141ms
+     ✓ the keys beside Donnie's piles, seed 1987: asked for (0.44, 0) with a margin of 10 mm it is answered a place where it stays, and stays at 8 points on the circle of 10 mm about it 77ms
+     ✓ the keys beside Donnie's piles, seed 1987: the answer with the margin lies no more than 10 mm farther from the asked place than the nearest such place found by a plain search over a 5 mm grid (B1735, 2; B1747, 4)  612ms
+     ✓ the keys beside Donnie's piles, seed 1987: the call with the margin reads fewer places than the rings it goes out over, and what 100 calls cost is printed (B1735, 2; B1747, 5) 120ms
+     ✓ the player's roll at the bottle, seed 2: asked for (0.3, 0.2) with a margin of 10 mm it is answered a place where it stays, and stays at 8 points on the circle of 10 mm about it 87ms
+     ✓ the player's roll at the bottle, seed 2: the answer with the margin lies no more than 10 mm farther from the asked place than the nearest such place found by a plain search over a 5 mm grid (B1735, 2; B1747, 4)  539ms
+     ✓ the player's roll at the bottle, seed 2: the call with the margin reads fewer places than the rings it goes out over, and what 100 calls cost is printed (B1735, 2; B1747, 5) 40ms
+     ✓ the player's roll at the bottle, seed 1987: asked for (0.3, 0.2) with a margin of 10 mm it is answered a place where it stays, and stays at 8 points on the circle of 10 mm about it 72ms
+     ✓ the player's roll at the bottle, seed 1987: the answer with the margin lies no more than 10 mm farther from the asked place than the nearest such place found by a plain search over a 5 mm grid (B1735, 2; B1747, 4)  526ms
+     ✓ the player's roll at the bottle, seed 1987: the call with the margin reads fewer places than the rings it goes out over, and what 100 calls cost is printed (B1735, 2; B1747, 5) 42ms
+     × 64 calls (8 things, 4 asked places, with no margin and with 10 mm) answer the same places to 1e-12 m 19ms
+     ✓ seed 2, after the deal, a stack asked (0.44, 0): the answer is no farther than the nearest free place by rays, to 1 mm, and than the nearest of a 10 mm grid  1607ms
+     ✓ for 200,000 drawn places, the edge itself and the numbers next to it 46ms
+     ✓ for 200,000 drawn outlines, and the odd numbers in every place of an outline 187ms
+     ✓ 200,000 drawn outlines of 0 to 12 corners (some with a corner that is no number, some endless, some of 0 and -0), a drawn middle and a drawn edge, some edges under 0: both numbers the same, and the things of night.first at their places 272ms
+ FAIL  |unit| tests/table.freeplace.test.ts > the call's answers are the ones every point read gave (B1747, 5) > 64 calls (8 things, 4 asked places, with no margin and with 10 mm) answer the same places to 1e-12 m
+AssertionError: keys asked (0.44, 0) with 0: (0.31070421582446384, -0.12523018883014275) against (0.3111032802226158, -0.11388430809655269): expected 0.011352896635428452 to be less than or equal to 1e-12
+ ❯ tests/table.freeplace.test.ts:786:125
+ Test Files  1 failed (1)
+      Tests  1 failed | 58 passed (59)
+   Duration  22.53s (transform 723ms, setup 0ms, import 1.11s, tests 21.24s, environment 0ms)
+END 3:46:40 AM
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.loosesteps.test.ts
+START 3:46:40 AM
+ ❯ |unit| tests/table.loosesteps.test.ts (1 test | 1 failed) 242694ms
+     × rough, the whole night of seed 2, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer 242693ms
+ FAIL  |unit| tests/table.loosesteps.test.ts > no loose thing of the table goes over 60 mm in a tick as drawn (B528, B785 4, B850 2) > rough, the whole night of seed 2, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer
+AssertionError: the table's steps over 60 mm: 4 stack, Vince doing "ante", sent as ante: expected 4 to be less than or equal to 0
+ ❯ tests/table.loosesteps.test.ts:234:74
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Duration  245.58s (transform 2.26s, setup 0ms, import 2.71s, tests 242.69s, environment 0ms)
+END 3:50:46 AM

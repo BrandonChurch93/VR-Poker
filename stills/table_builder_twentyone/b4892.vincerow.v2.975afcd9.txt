@@ -1,0 +1,33 @@
+HEAD 8c5f8991e7ac47bacc568987056b33e36c912a5c changes 0; the row file tests/table.vincecorner.test.ts tracked in the commit (sha256 6195eb2dc8fe61498cc73ae9a26ee01447f9913e2d67ac65f38941c954808eba)
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.vincecorner.test.ts
+START 3:51:43 AM
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+stdout | tests/table.vincecorner.test.ts > Vince's second pile is 3 mm or more from every other thing (the lead's B4843 (2)) > setTable (the start of a night): of 200 stacks laid on his second pile, none is nearer than 3 mm to another thing, nor nearer than 1 mm to a stack of his own first pile
+MEASURED Vince's second pile, setTable (the start of a night): 200 stacks read; nearer than 3 mm to another thing (his own first pile left out): 2 of 200; the least 2.98 mm (stack.Vince.227 to box:keys); nearer than 1 mm to a stack of his own first pile: 0 of 200; the least 1.33 mm; the least by neighbour: his first pile 1.33 (0 of 200 nearer than its bar), the model's box of keys 2.98 (2 of 200 nearer than its bar), keys 16.20 (0 of 200 nearer than its bar), the model's box of roll.Vince 25.79 (0 of 200 nearer than its bar), roll.Vince 35.27 (0 of 200 nearer than its bar), the model's box of ashtray 48.96 (0 of 200 nearer than its bar), ashtray 49.54 (0 of 200 nearer than its bar), another man's stack 65.53 (0 of 200 nearer than its bar); the felt's edge 118.35 mm (no bar)
+stdout | tests/table.vincecorner.test.ts > Vince's second pile is 3 mm or more from every other thing (the lead's B4843 (2)) > setPictureT (T's key): of 200 stacks laid on his second pile, none is nearer than 3 mm to another thing, nor nearer than 1 mm to a stack of his own first pile
+MEASURED Vince's second pile, setPictureT (T's key): 200 stacks read; nearer than 3 mm to another thing (his own first pile left out): 0 of 200; the least 3.17 mm (stack.Vince.358 to box:keys); nearer than 1 mm to a stack of his own first pile: 0 of 200; the least 1.37 mm; the least by neighbour: his first pile 1.37 (0 of 200 nearer than its bar), the model's box of keys 3.17 (0 of 200 nearer than its bar), keys 16.43 (0 of 200 nearer than its bar), the model's box of roll.Vince 25.93 (0 of 200 nearer than its bar), roll.Vince 35.42 (0 of 200 nearer than its bar), the model's box of ashtray 49.03 (0 of 200 nearer than its bar), ashtray 49.60 (0 of 200 nearer than its bar), another man's stack 65.54 (0 of 200 nearer than its bar); the felt's edge 118.52 mm (no bar)
+ ❯ |unit| tests/table.vincecorner.test.ts (2 tests | 1 failed) 11ms
+     × setTable (the start of a night): of 200 stacks laid on his second pile, none is nearer than 3 mm to another thing, nor nearer than 1 mm to a stack of his own first pile 9ms
+     ✓ setPictureT (T's key): of 200 stacks laid on his second pile, none is nearer than 3 mm to another thing, nor nearer than 1 mm to a stack of his own first pile 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |unit| tests/table.vincecorner.test.ts > Vince's second pile is 3 mm or more from every other thing (the lead's B4843 (2)) > setTable (the start of a night): of 200 stacks laid on his second pile, none is nearer than 3 mm to another thing, nor nearer than 1 mm to a stack of his own first pile
+AssertionError: setTable (the start of a night): 2 of 200 stacks nearer than 3 mm; the least 2.98 mm, stack.Vince.227 to box:keys: expected 2 to be +0 // Object.is equality
+- Expected
++ Received
+- 0
++ 2
+ ❯ tests/table.vincecorner.test.ts:187:164
+    185|     );
+    186|     expect(r.stacks).toBe(STACKS);
+    187|     expect(r.near, `${r.table}: ${r.near} of ${r.stacks} stacks nearer…
+       |                                                                                                                                                                    ^
+    188|     expect(r.nearFirst, `${r.table}: ${r.nearFirst} of ${r.stacks} sta…
+    189|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  10:51:44
+   Duration  1.17s (transform 592ms, setup 0ms, import 981ms, tests 11ms, environment 0ms)
+END 3:51:45 AM
+Headset: UNKNOWN
+after: changes 1

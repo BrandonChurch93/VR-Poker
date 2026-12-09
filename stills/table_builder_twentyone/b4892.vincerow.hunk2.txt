@@ -1,0 +1,16 @@
+HEAD 95ea820f0d6f4a85afdcf93484cb52862b8e0ca1 changes 1; the row file tests/table.vincecorner.test.ts tracked in the commit (sha256 6195eb2dc8fe61498cc73ae9a26ee01447f9913e2d67ac65f38941c954808eba)
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.vincecorner.test.ts
+START 3:52:26 AM
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+stdout | tests/table.vincecorner.test.ts > Vince's second pile is 3 mm or more from every other thing (the lead's B4843 (2)) > setTable (the start of a night): of 200 stacks laid on his second pile, none is nearer than 3 mm to another thing, nor nearer than 1 mm to a stack of his own first pile
+MEASURED Vince's second pile, setTable (the start of a night): 200 stacks read; nearer than 3 mm to another thing (his own first pile left out): 0 of 200; the least 3.16 mm (stack.Vince.321 to box:roll.Vince.0); nearer than 1 mm to a stack of his own first pile: 0 of 200; the least 6.91 mm; the least by neighbour: the model's box of roll.Vince 3.16 (0 of 200 nearer than its bar), the model's box of keys 4.82 (0 of 200 nearer than its bar), his first pile 6.91 (0 of 200 nearer than its bar), roll.Vince 8.91 (0 of 200 nearer than its bar), keys 11.31 (0 of 200 nearer than its bar), his card places 72.92 (0 of 200 nearer than its bar), another man's stack 81.13 (0 of 200 nearer than its bar), ashtray 81.86 (0 of 200 nearer than its bar); the felt's edge 109.13 mm (no bar)
+stdout | tests/table.vincecorner.test.ts > Vince's second pile is 3 mm or more from every other thing (the lead's B4843 (2)) > setPictureT (T's key): of 200 stacks laid on his second pile, none is nearer than 3 mm to another thing, nor nearer than 1 mm to a stack of his own first pile
+MEASURED Vince's second pile, setPictureT (T's key): 200 stacks read; nearer than 3 mm to another thing (his own first pile left out): 0 of 200; the least 3.13 mm (stack.Vince.42 to box:roll.Vince.0); nearer than 1 mm to a stack of his own first pile: 0 of 200; the least 6.95 mm; the least by neighbour: the model's box of roll.Vince 3.13 (0 of 200 nearer than its bar), the model's box of keys 4.87 (0 of 200 nearer than its bar), his first pile 6.95 (0 of 200 nearer than its bar), roll.Vince 8.90 (0 of 200 nearer than its bar), keys 11.49 (0 of 200 nearer than its bar), his card places 72.88 (0 of 200 nearer than its bar), another man's stack 81.19 (0 of 200 nearer than its bar), ashtray 81.98 (0 of 200 nearer than its bar); the felt's edge 109.33 mm (no bar)
+ ✓ |unit| tests/table.vincecorner.test.ts (2 tests) 6ms
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  10:52:27
+   Duration  1.36s (transform 702ms, setup 0ms, import 1.16s, tests 6ms, environment 0ms)
+END 3:52:29 AM
+Headset: UNKNOWN
+after: changes 1

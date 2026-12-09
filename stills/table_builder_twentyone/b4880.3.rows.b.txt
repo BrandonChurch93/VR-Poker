@@ -1,0 +1,18 @@
+HEAD 60dba5a0385dac6cf5de09e867cc753cd00c4f0e changes 3
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.serve.promises.test.ts
+START 4:10:49 AM
+ ✓ |unit| tests/table.serve.promises.test.ts (140 tests) 2839ms
+     ✓ darts with 0 of its places taken: no two of them as they are drawn are nearer than 1 mm on any tick from the tick they are made to rest, and at rest they are loose, 1 mm or more apart as drawn, the first and the third in one turn and the second half a turn from them  526ms
+     ✓ darts with 1 of its places taken: no two of them as they are drawn are nearer than 1 mm on any tick from the tick they are made to rest, and at rest they are loose, 1 mm or more apart as drawn, the first and the third in one turn and the second half a turn from them  446ms
+     ✓ darts with 2 of its places taken: no two of them as they are drawn are nearer than 1 mm on any tick from the tick they are made to rest, and at rest they are loose, 1 mm or more apart as drawn, the first and the third in one turn and the second half a turn from them  448ms
+ Test Files  1 passed (1)
+      Tests  140 passed (140)
+   Duration  6.51s (transform 2.24s, setup 0ms, import 3.48s, tests 2.84s, environment 0ms)
+END 4:10:57 AM
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.dartflights.test.ts
+START 4:10:57 AM
+ ✓ |unit| tests/table.dartflights.test.ts (3 tests) 7ms
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Duration  1.34s (transform 719ms, setup 0ms, import 1.15s, tests 7ms, environment 0ms)
+END 4:10:59 AM
