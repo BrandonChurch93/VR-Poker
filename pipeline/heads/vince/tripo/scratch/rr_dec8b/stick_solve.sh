@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
-# stick_solve.sh <name> <candidates.json> [candidates a test, default 4]
+# stick_solve.sh <name> <candidates.json> [candidates a test, default 4] [folder with a pair]
+# With a fourth word: that folder's vince-head.film.glb and vince-head.rough.glb are laid over the merge's in public/assets/men for the reading (a trial pair that is in no commit of the game), their
+# blobs written to solve.<name>.tree after the merge's own, and put back after with the rest.
 # A print for the stick's solve (lead's B4411 B, B4505, B4554 (1)): the toothpick's five rows of tests/faces.head.vince.test.ts on both tiers for MANY candidates in one reading run. No gate, nothing
 # committed in src/faces, no head file changed. In the scratch merge /tmp/vh/join alone, put back after: the faces' 70206af5d's change of src/faces is laid on; this tree's test file is laid over the
 # merge's and changed for the print alone: the five rows' bodies are named so they can be called again, and one test more a handful of candidates calls them with the candidate's pose (in place of
@@ -14,6 +16,7 @@ set -u; G=/tmp/vh/join; N=$1; C=$(readlink -f "$2"); CH=${3:-4}; L=/tmp/vh/rr/so
 git status --porcelain | grep -v node_modules > $L.before; git rev-parse HEAD > $L.tree; git hash-object public/assets/men/vince-head.film.glb public/assets/men/vince-head.rough.glb >> $L.tree
 git -C $W show 70206af5d -- src/faces | git apply - 2> $L.apply; echo "apply $?" >> $L.apply
 cp $W/tests/faces.head.vince.test.ts tests/
+[ -n "${4:-}" ] && { cp "$4/vince-head.film.glb" "$4/vince-head.rough.glb" public/assets/men/; git hash-object public/assets/men/vince-head.film.glb public/assets/men/vince-head.rough.glb >> $L.tree; }
 python3 -B - <<'PY' || { echo "the lines were not found" > $L.done; git checkout -q -- src public tests pipeline; exit 1; }
 p = "tests/faces.head.vince.test.ts"; s = open(p).read()
 def one(a, b):
