@@ -412,6 +412,70 @@ export const footprintHolds = (g: Thing, x: number, z: number, kind: Kind = kind
   const lz = dx * s + dz * c;
   return Math.abs(lx) <= kind.size[0] / 2 && Math.abs(lz) <= kind.size[2] / 2;
 };
+// ---- a stack stands on the highest top under ANY part of its outline ----
+// THE RULE OF REST FOR A STACK (the lead's B4695 (2), Dec 8, 2026: "a stack at rest stands level on the highest
+// top that lies under ANY part of its outline, not under its middle alone"). Before, a stack was held up, as
+// every flat thing, by what lay under its MIDDLE alone: one that covered a part of another with its middle off
+// it rested on the felt, in the other's body (MEASURED on 26d2d379, tests/table.pilesbody.test.ts: 27 pairs at
+// each night's start, a man's two piles in one another, and up to 27 in the pot of a played night, the deepest
+// 63.00 mm). A stack with two tops under its outline at different heights stands LEVEL on the higher: no thing
+// leans in this game. Every other flat thing (a card, a bill) rests by its middle as before.
+/** Is this a thing whose rest is read under its whole outline? A stack. */
+const byOutline = (t: Thing): boolean => t.kind === "stack";
+/** How far a lying stack's outline reaches from its middle: half its diagonal. */
+const STACK_REACH = hyp2(KINDS.stack.size[0], KINDS.stack.size[2]) / 2;
+/** No flat thing that lies under a part of a stack's outline has its middle farther than this from the stack's, along x or z. */
+const FAR_OUT = FAR + STACK_REACH;
+/** Two outlines that touch, or lie in one another by no more than this, hold nothing up (a tenth of the 0.001 mm the row counts from). */
+const OUTLINE_EPS_M = 1e-7;
+/** The turn a stack has where it is, or will have at the end of the way it is on when asked of a place it is not at yet. */
+const turnAsked = (self: Thing, here: boolean): number => {
+  const d = self.data;
+  if (!here && d && d.path && typeof d.toYaw === "number" && Number.isFinite(d.toYaw)) return d.toYaw;
+  return yawOf(self.q);
+};
+/**
+ * Does the flat thing `g`, where it lies, lie under any part of a stack's outline, the stack's middle at (x, z)
+ * and the stack turned `yaw`? The two outlines lie in one another by more than OUTLINE_EPS_M.
+ */
+export const outlineHolds = (g: Thing, x: number, z: number, yaw: number, kind: Kind = kindOf(g.kind)): boolean => {
+  const dx = g.p[0] - x;
+  const dz = g.p[2] - z;
+  PILE_TALLY.holds++;
+  const hx = KINDS.stack.size[0] / 2;
+  const hz = KINDS.stack.size[2] / 2;
+  const c = Math.cos(yaw);
+  const s = Math.sin(yaw);
+  // g's middle in the stack's own frame
+  const lx = dx * c - dz * s;
+  const lz = dx * s + dz * c;
+  if (kind.shape === "disc") {
+    const r = kind.size[0] / 2;
+    const ox = Math.max(0, Math.abs(lx) - hx);
+    const oz = Math.max(0, Math.abs(lz) - hz);
+    return hyp2(ox, oz) < r - OUTLINE_EPS_M;
+  }
+  const gx = kind.size[0] / 2;
+  const gz = kind.size[2] / 2;
+  const reach = STACK_REACH + hyp2(gx, gz);
+  if (dx * dx + dz * dz >= reach * reach) return false;
+  PILE_TALLY.turns++;
+  const yawG = yawOf(g.q);
+  // g's turn against the stack's: its own two axes in the stack's frame are (cr, sr) and (-sr, cr), to a sign
+  const cr = Math.abs(Math.cos(yawG - yaw));
+  const sr = Math.abs(Math.sin(yawG - yaw));
+  // the stack's two axes
+  if (hx + gx * cr + gz * sr - Math.abs(lx) <= OUTLINE_EPS_M) return false;
+  if (hz + gx * sr + gz * cr - Math.abs(lz) <= OUTLINE_EPS_M) return false;
+  // g's two axes: the stack's middle in g's frame
+  const cg = Math.cos(yawG);
+  const sg = Math.sin(yawG);
+  const mx = -(dx * cg - dz * sg);
+  const mz = -(dx * sg + dz * cg);
+  if (gx + hx * cr + hz * sr - Math.abs(mx) <= OUTLINE_EPS_M) return false;
+  if (gz + hx * sr + hz * cr - Math.abs(mz) <= OUTLINE_EPS_M) return false;
+  return true;
+};
 /**
  * How high above the top under its middle a flat thing rests: up to the top of the highest flat thing that
  * lies lower than it and covers its middle. (The highest top, not a sum: the answer does not change when a
@@ -464,6 +528,8 @@ let nearZ = NaN;
 /** The place (x, z) the pile's rule was last asked at in this fall. */
 let askedX = NaN;
 let askedZ = NaN;
+/** The turn the copy had at that asking (a stack's outline turns with it; 0 for a thing read by its middle). */
+let askedYaw = NaN;
 // What covers the place last asked at: the flat things of `nearList` that lie (in no hand, on the table or the
 // floor, on no way unless they stand yet) and whose outline holds (askedX, askedZ), in the list's own order.
 // None of that changes with the height asked at, nor while the fall is played; so the rule asked again at that
@@ -559,7 +625,7 @@ const nearTo = (list: readonly Thing[], self: Thing, x: number, z: number): read
   // Read anew about this place (the one walk of the whole list; counted as one).
   PILE_TALLY.walks++;
   PILE_TALLY.things += list.length;
-  const most = FAR + NEAR_REACH_M + 1e-9;
+  const most = (byOutline(self) ? FAR_OUT : FAR) + NEAR_REACH_M + 1e-9;
   nearX = x;
   nearZ = z;
   nearList.length = 0;
@@ -579,7 +645,10 @@ const nearTo = (list: readonly Thing[], self: Thing, x: number, z: number): read
  */
 const pileAhead = (all: readonly Thing[], self: Thing, x: number, y: number, z: number): number => {
   PILE_TALLY.walks++;
-  if (x === askedX && z === askedZ) {
+  const out = byOutline(self);
+  const far = out ? FAR_OUT : FAR;
+  const yawSelf = out ? turnAsked(self, y !== NOT_THERE_YET) : 0;
+  if (x === askedX && z === askedZ && yawSelf === askedYaw) {
     PILE_TALLY.sameAsks++;
   } else {
     const list = nearTo(all, self, x, z);
@@ -594,16 +663,17 @@ const pileAhead = (all: readonly Thing[], self: Thing, x: number, y: number, z: 
       }
       if (!g || !Array.isArray(g.p) || !Number.isFinite(g.p[0]) || !Number.isFinite(g.p[1]) || !Number.isFinite(g.p[2])) continue;
       const dx = x - g.p[0];
-      if (dx > FAR || dx < -FAR) continue;
+      if (dx > far || dx < -far) continue;
       const dz = z - g.p[2];
-      if (dz > FAR || dz < -FAR) continue;
+      if (dz > far || dz < -far) continue;
       if (g.heldBy !== null || (g.data?.path && !standsYet(g)) || (g.where !== "table" && g.where !== "floor")) continue;
       const kind = hasKind(g.kind) ? KINDS[g.kind] : undefined;
       if (!kind || !kind.flat) continue;
-      if (footprintHolds(g, x, z, kind)) coverList.push(g);
+      if (out ? outlineHolds(g, x, z, yawSelf, kind) : footprintHolds(g, x, z, kind)) coverList.push(g);
     }
     askedX = x;
     askedZ = z;
+    askedYaw = yawSelf;
   }
   PILE_TALLY.things += coverList.length;
   let top = -Infinity;
@@ -632,14 +702,18 @@ const pileUnderAt = (list: readonly Thing[], self: Thing, x: number, y: number, 
   let top = -Infinity;
   let selfAt = -1;
   const here = y !== NOT_THERE_YET;
+  // A stack: what lies under any part of its outline (the lead's B4695 (2)); every other thing: under its middle.
+  const out = byOutline(self);
+  const far = out ? FAR_OUT : FAR;
+  const yawSelf = out ? turnAsked(self, here) : 0;
   pileThing = undefined;
   for (let i = 0; i < list.length; i++) {
     const g = list[i];
     if (!g || g === self || !Array.isArray(g.p) || !Number.isFinite(g.p[0]) || !Number.isFinite(g.p[1]) || !Number.isFinite(g.p[2])) continue;
     const dx = x - g.p[0];
-    if (dx > FAR || dx < -FAR) continue;
+    if (dx > far || dx < -far) continue;
     const dz = z - g.p[2];
-    if (dz > FAR || dz < -FAR) continue;
+    if (dz > far || dz < -far) continue;
     // Where a thing IS, the ranking card holds up nothing by this rule and no height is read with the card's
     // lift in it (`liftOverCard` adds the lift after the step): what slides over the card goes as it would
     // with no card. Where a thing is to be LAID, the card and what lies on it are read as they lie.
@@ -665,7 +739,7 @@ const pileUnderAt = (list: readonly Thing[], self: Thing, x: number, y: number, 
       if (selfAt < 0) selfAt = list.indexOf(self);
       if (i > selfAt) continue;
     }
-    if (footprintHolds(g, x, z, kind)) { top = gTop; pileThing = g; }
+    if (out ? outlineHolds(g, x, z, yawSelf, kind) : footprintHolds(g, x, z, kind)) { top = gTop; pileThing = g; }
   }
   return Math.max(0, top - groundYAt(x, z));
 };
@@ -2649,7 +2723,7 @@ export const stepFreeThings = (things: ThingsSlice, clock: ClockNumbers, tick?: 
       }
       if (known) {
         let near = false;
-        for (let c = 0; c < changedN && !near; c += 2) near = Math.abs(t.p[0] - changedAt[c]) <= FAR && Math.abs(t.p[2] - changedAt[c + 1]) <= FAR;
+        for (let c = 0; c < changedN && !near; c += 2) near = Math.abs(t.p[0] - changedAt[c]) <= FAR_OUT && Math.abs(t.p[2] - changedAt[c + 1]) <= FAR_OUT;
         if (!near) continue;
       }
       if (Math.abs(baseY(t) - halfOf(t) - restOf(list, t)) > 1e-6 || !heldUpStill(list, t)) wake(t);
