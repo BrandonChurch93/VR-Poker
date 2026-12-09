@@ -32,10 +32,15 @@
 // ticks the page draws the wrist this file calls smooth; the join in steps is what tests and tools draw when
 // they ask for it. Not measured on a page.
 //
-// RED TODAY, and meant to be (MEASURED on 41430786: 2 failed of 2; Donnie's right wrist apart on 16 ticks, most
-// 0.1227 mm at tick 51,908; Vince's on 16 ticks, most 0.7881 mm at tick 52,328; a reach on on 53 ticks of each
-// window). No hold is written and no mend is opened (the lead's B5204 (2)): the rows stand NOT MET by number.
-// No cause is named here beyond the read above; the film tier and other nights are UNKNOWN.
+// RED WHEN WRITTEN, and meant to be (MEASURED on 41430786: 2 failed of 2; Donnie's right wrist apart on 16 ticks,
+// most 0.1227 mm at tick 51,908; Vince's on 16 ticks, most 0.7881 mm at tick 52,328; a reach on on 53 ticks of each
+// window). GREEN SINCE the way's start is read, joined smooth, at his body's last whole step of the tick before (the
+// lead's B5250 (3), B5273 (3), B5330 (2): src/scenes/vince/built/man.ts in bd5c1fa1, src/scenes/donnie/built/man.ts
+// in 8f93f9a1; MEASURED on 8f93f9a1: 2 passed of 2, each right wrist 0 ticks apart). What that mend does NOT meet
+// rides by name: joined smooth the wrist's step is larger than it was by 0.0895 mm on 1 step for Donnie (onto tick
+// 51,908) and by 0.15 mm on 4 steps for Vince (onto ticks 52,332, 52,336, 52,340 and 52,344). The film tier and
+// other nights are UNKNOWN.
+// (These words alone were changed on Dec 9, 2026, on the lead's B5439 (2); no row and no number of this file moved.)
 import * as THREE from "three";
 import { beforeAll, describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
