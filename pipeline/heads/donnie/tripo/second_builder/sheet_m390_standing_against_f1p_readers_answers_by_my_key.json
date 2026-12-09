@@ -1,0 +1,62 @@
+{
+ "says": "Sheet m390 (standing rough against f1p, by an even lot; B4871 (2)): what the two blind readers wrote, read by my key. Their words are STATED by them; the hashes are MEASURED by me. No verdict here: the placing is the lead's word.",
+ "sheetSha256": "f6fbd0b7966f9816b5b9ec4aa4f2bdd38167592b05349ec555a07f57b65d403e",
+ "keyByMe": {
+  "row 1 closed smile 3x": "NULL: standing, standing",
+  "row 2 hold 1x": "f1p, standing",
+  "row 3 hold 3x": "standing, f1p",
+  "row 4 closed smile 1x": "f1p, standing",
+  "row 5 closed smile 3x": "standing, f1p"
+ },
+ "answers": {
+  "z2": {
+   "bytes": 65432,
+   "sha256": "fa23bbb0d7cfd1ae06a1cb22d4ebdaa0e346db5591e7e717d6a07416e60d8c68"
+  },
+  "y2": {
+   "bytes": 116003,
+   "sha256": "3d1c85bb58ac9e2e0c899a50735d9eb839c3bf05ba590526ef378c52d7f71aa3"
+  }
+ },
+ "z2Stated": {
+  "at1to1": "cannot tell 1 from 2 in any row; no mark one carries and the other lacks; a hint at 3x, plain from 4x",
+  "enlargedStandingCarries": "hold: the pale lip end turned up into the corner, one darker px in it, the black reaching the lip edge; closed smile: 4 pale px break the lip line, a brighter uneven lip end",
+  "enlargedF1pCarries": "hold: a wedge of in-between brown between the opening and the lip, a lip end that dims; closed smile: the line unbroken (one weak px), a dimmer lip end",
+  "nearerTheCopy": {
+   "row 2": "f1p, a weak call",
+   "row 3": "f1p, a weak call",
+   "row 4": "f1p",
+   "row 5": "f1p",
+   "row 1": "tied"
+  },
+  "stepsOf2PxOrMoreAtTheHoldsRightCorner": {
+   "f1p": 4,
+   "standing": 3
+  },
+  "blotsByHisRule": "none in any cell",
+  "nullRowPxThatDiffer": 0
+ },
+ "y2Stated": {
+  "at1to1Rows2And4": "ALIKE; no blot, notch, kink, line or patch in one that the other lacks",
+  "rows3And5AtTheSheetsOwnPxWhichIs3x": "NOT ALIKE, a small difference: f1p a darker broken end of the lower lip / a darker notch; standing a light lip ending in a pale spur",
+  "enlargedF1pCarries": "hold: ragged dark-red and brown px between the dark and the lip, a blunt end of the dark, a step of 2 px in its lower edge; closed smile: a darker reddish patch on the lip end, one light px on the line",
+  "enlargedStandingCarries": "hold: an even rim thinning to a point, a light lip, a pale spur, one darker px on the light lip; closed smile: a bump of 4 light px on the line, a pale spur, a thin darker line of single px",
+  "nearerTheCopy": {
+   "rows 2 and 3 (hold)": "CANNOT TELL by eye; by his counts f1p on two ratios, standing on the third (steps)",
+   "rows 4 and 5 (closed smile)": "weakly f1p by eye; f1p on both ratios",
+   "row 1": "tied"
+  },
+  "stepsOf2PxOrMoreAtTheHoldsRightCorner": {
+   "f1p": 4,
+   "standing": 3
+  },
+  "skinBlotsOneCellCarriesAndTheOtherNot": "none found",
+  "nullRowPxThatDiffer": 0
+ },
+ "againstB4871_3": {
+  "neitherNamesANewMarkInF1pAt1To1": true,
+  "z2": "f1p nearer the copy in four rows",
+  "y2": "f1p weakly nearer in two rows, cannot tell in two; neither writes the word worse",
+  "whoRules": "the lead; nothing is placed by me"
+ }
+}
