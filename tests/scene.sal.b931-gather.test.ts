@@ -10,6 +10,12 @@
 // let go, arriveBy, and the hold on every tick from 4 before the touch to 4 after the let go), the night with
 // the rough man's giver is that night, tick for tick, and the rough row takes its counts. Where one answer
 // differs, or the film row of the seed did not run (the rough row alone), the rough row reads its own night.
+//
+// B4379 (1): for seed 5, the longest night, the rough row steps its own night always, with the rough man's giver
+// in the seat and the film man's asked beside it, and asserts in the same row that its counts are the counts the
+// reasoning above gives (the film row's night of the seed), so that reasoning is read by a run every time. Both
+// are printed. Run alone (no film row of the seed before it) the row still steps its own night and holds that no
+// answer of the two givers differs; the film night's counts are then not there to lay beside it, and it says so.
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import type { Thing, Vec3 } from "../src/core/world";
@@ -135,6 +141,9 @@ const nightOf = (seed: number, giver: StepsGiver): Counts => {
   };
 };
 
+/** Seeds whose rough row steps its own night whatever the film row found (the lead's B4379 (1): the longest night). */
+const OWN_NIGHT_ALWAYS: ReadonlySet<number> = new Set([5]);
+
 describe("B931 (2): Sal gathers the cards with his hand on them (list-read hand.whole seeds 2, 5, 9)", () => {
   const givers: Partial<Record<"film" | "rough", StepsGiver>> = {};
   /** The film row's night of a seed, and how the rough man's giver answered the moves asked in it. */
@@ -172,6 +181,39 @@ describe("B931 (2): Sal gathers the cards with his hand on them (list-read hand.
           });
           filmNights.set(seed, { counts, asked, differing, first });
           how = `its own night; the rough man's giver asked beside: ${asked} moves, ${differing} answered otherwise${first ? ` (the first: ${first})` : ""}`;
+        } else if (OWN_NIGHT_ALWAYS.has(seed)) {
+          const shared = filmNights.get(seed);
+          let asked = 0;
+          let differing = 0;
+          let first = "";
+          const film = givers.film!;
+          const rough = givers.rough!;
+          counts = nightOf(seed, (move) => {
+            const a = rough(move);
+            asked++;
+            if (!sameAnswer(a, film(move))) {
+              differing++;
+              if (!first) first = `${move.kind} ${move.action}.${move.variant} at tick ${move.first}`;
+            }
+            return a;
+          });
+          const byReasoning = shared && shared.differing === 0 && shared.asked > 0 ? shared.counts : null;
+          const print = (c: Counts): string => `moves=${c.moves}, idleAtGather=${c.idleAtGather}, noSteps=${c.noSteps}, leftEarly=${c.leftEarly}, over60=${c.over60}, longest=${c.longestMm.toFixed(6)}mm, ${c.line}`;
+          how =
+            `its own night, always (B4379 (1)); the film man's giver asked beside: ${asked} moves, ${differing} answered otherwise${first ? ` (the first: ${first})` : ""} | ` +
+            (byReasoning
+              ? `OWN NIGHT: ${print(counts)} | BY THE REASONING (the film row's night, ${shared!.asked} moves asked, 0 answered otherwise): ${print(byReasoning)}`
+              : shared
+                ? `the reasoning gives this row its own night here: ${shared.differing} of ${shared.asked} answers differed in the film row's night (the first: ${shared.first})`
+                : "the film row of this seed did not run: no counts by the reasoning to lay beside it");
+          if (byReasoning) {
+            // The reasoning's premise, seen from this night's side, and what it gives: the same counts, number for number.
+            expect(differing, "no answer of the two givers differs in the rough man's own night").toBe(0);
+            expect(asked, "the same moves are asked in both nights").toBe(shared!.asked);
+            expect(counts, "the rough man's own night holds the counts the film row's night gives").toEqual(byReasoning);
+          } else if (!shared) {
+            expect(differing, "no answer of the two givers differs in the rough man's own night").toBe(0);
+          }
         } else {
           const shared = filmNights.get(seed);
           if (shared && shared.differing === 0 && shared.asked > 0) {
