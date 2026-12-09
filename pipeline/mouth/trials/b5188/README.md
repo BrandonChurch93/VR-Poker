@@ -47,7 +47,7 @@ How far, since the bars count "at all" (`refitmoves`, `diffby.vt90L_vt90R.txt`):
 
 - Skin: 27 rows move, at rest by 0.0012 mm at most, each standing at a row his file moved (his 29 less the 2 the fit takes out).
 - Piece: 1,595 rows move, at rest 36 of them (0.0012 mm at most). In jawOpen 1,161 rows differ by over 0.001 mm, 63 by over 0.01 mm, 2 by over 0.5 mm. In
-  every viseme the greatest is 0.0082 mm (viseme_TH). FOUR rows differ by over 0.1 mm in a shape: gum rows 23025 (jawOpen 1.0 mm, mouthSmileLeft 0.87 mm),
+  every viseme the greatest is 0.0082 mm (viseme_TH). FOUR rows differ by over 0.1 mm in a shape: gum rows 23025 (jawOpen 1.0 mm, mouthSmileLeft 0.85 mm),
   23026 (mouthSmileLeft 0.25 mm), 23997 (jawOpen 0.78 mm) and hollow row 24223 (mouthSmileLeft 1.0775 mm): the points the fit pushes to make room, which
   it now pushes otherwise (the roomMade and hollowKeptInTheHead fields that differ).
 - Stills, the laugh, lit: 3,118 px differ at 13.3 degrees (3,065 by 1 level, 27 by 2, 19 by 3 to 5, 7 by 6 to 9; none over 9), 753 at 26.3 degrees (745 by 1
