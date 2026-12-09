@@ -1,0 +1,46 @@
+THE FOLD'S SECOND MEND TRIAL (the lead's B5180 (1)): THE BARS, WRITTEN BEFORE THE FORECAST AND BEFORE ANY BUILD.
+Written: Wed Dec  9 10:23:31 MST 2026 (TZ=America/Boise date).
+
+WHY A SECOND: the first trial (scratch branch, 9e15aa4b, bars kit/notes/men_fold_hand_bars.txt) is CLOSED by name, NOT MET by its
+bar 8. MEASURED there: bars 1 to 7 met on the takes hand.whole (Vince seed 2, Donnie seed 17); tests/men.wrists60 2 failed and 4
+passed of 6: Vince L "fold: vince.action.fold.1 step 0 -> step 1" 71.9 mm at seed 2 tick 25,820, and 71.3 to 71.9 mm on 5 ticks of
+seed 1987. In the takes his wrist stood when the cards left (its own step 2.1 mm, 0.1 mm); in the nights the stamp fell on a
+step of his fold's clip on which the wrist itself goes, and the 40 mm came on top of it. Bar 8's number was not moved.
+
+THE ORDER (the lead's): these bars are committed first; then a FORECAST is printed on every fold of Vince's and of Donnie's in
+the whole nights night.first of seeds 2, 1987 and 3 (list read, rough), on a tree WITHOUT any change, before any build; then the
+form and its one number are added to this file, before any build; then the build. "If the forecast shows no form that meets it:
+closed unmade", and the line goes on my NOT MET list by its number.
+
+THE BARS (each read by script; a bar not met is listed NOT MET by name with its number; no number is moved after a draw or a run):
+ N1. (the lead's, B5180 (1)) The left wrist's whole step is at most 55 mm on every fold of his in the whole nights of seeds 2,
+     1987 and 3: every step of it onto a tick from the fold's stamp to the last tick on which a share of the change lies, read
+     tick by tick as tests/men.wrists60 reads a wrist. With it tests/men.wrists60 itself: 6 passed of 6.
+ N2. THE STAMP CLAUSE OF THE FIRST BARS, KEPT (its bars 2, 3 and 4): on the takes hand.whole (Vince seed 2, Donnie seed 17),
+     before against after, every tick: the fold's stamp tick the same and every stamp field of the fold's cards the same; the
+     fold's cards as drawn the same (0 rows differ by more than 0.001 mm / 1e-6 of a turn); every other card and stack the table
+     draws the same (0 rows differ by more than 0.001 mm). And said by name whether the stamp is on the cards on every step on
+     which a share lies; if it is not on a step, the trial is closed there by name, no other form.
+ N3. tests/men.foldcard: 6 passed of 6 (row (b) of both men turns: the wrist's travel in the window at least half his ante's;
+     no step in the window over its step bar; row (a) of both holds).
+ N4. The wrist comes back to its hold (first bars' 5): from the first step with no share on, and on the stamp's tick and before
+     it, his L wrist and his left hold the same as before on every tick of the takes: 0 ticks differ by more than 0.001 mm.
+ N5. Nothing else of him moves (first bars' 6): his R wrist and his head's middle the same on every tick of the takes; the other
+     two men the same.
+ N6. The arm is where it is asked (first bars' 7): on each step with a share, the wrist no further than 0.1 mm from the asked place.
+ N7. Read after: tests/scene.vince.body-wholestep, tests/scene.donnie.body-wholestep, tests/men.rowswhole: counts the same as
+     MEASURED with the first trial's change on the same merge (6 passed and 3 expected fail; 6 passed and 3 expected fail; 3 of 3).
+ N8. tsc 0; a pin that moves is named with its number before and after and is not written anew without the lead's word.
+
+THE FORECAST prints, for every fold (seed, man, the stamp's tick, his action and the clip's step drawn): the wrist's own step
+onto each of the 6 whole steps after the stamp as it is drawn today; the way the fold's first card goes from the wrist; and for
+each form set down below what the wrist's steps would be, by adding the form's share to today's places. The forms forecast, all
+named here before any number is read:
+  FA. the first trial's: 40 mm on the first whole step after the stamp, back in 3 even steps (for the record: it is closed).
+  FB. the same shape with the go cut where the step would pass 55 mm: on each fold the go is the most, up to 40 mm, for which
+      the step onto that step is at most 55 mm, as far as that can be said from what the drawing knows on that tick.
+  FC. the go and the way back each over more steps (the go over 2, back over 4).
+  FD. no change where the wrist itself already goes at least half his ante's travel in the window.
+What I do not know before the forecast (UNKNOWN): how many folds there are in the three nights; on how many the stamp falls on
+a step on which the wrist itself goes; whether a gather takes the stamp off within the steps back on any of them; whether any
+form meets N1 and N3 at once.
