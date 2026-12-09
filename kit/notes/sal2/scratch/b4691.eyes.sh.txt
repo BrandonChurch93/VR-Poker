@@ -1,0 +1,7 @@
+#!/bin/bash
+# eyes.sh <out> [rough geom json] [film geom json]: the scratch copy of the 13-eyes row with a form's cloth put in (none = as it stands)
+cd /home/user/workspace/vr
+cp /tmp/k/thirteen/wide/zz.wingeyes.test.ts tests/zz.wingeyes.test.ts
+GEOMIN_ROUGH="$2" GEOMIN_FILM="$3" FACES_BODY_DIR=public/assets/men FACES_HEAD_DIR=public/assets/men npx vitest run tests/zz.wingeyes.test.ts --project unit 2>&1 | sed 's/\x1b\[[0-9;]*m//g' > "$1"
+echo "EXIT ${PIPESTATUS[0]}" >> "$1"
+rm -f tests/zz.wingeyes.test.ts

@@ -41,3 +41,17 @@ game. Files are in `kit/notes/sal2/scratch/` under the prefix `b4691.`. No sheet
 - A fault in `b4691.trial.bars.print.txt`: its lines for A from the seat (`A_rough_seat`, `A_film_seat`) are
   unsound: those draws' wing mask holds a close eye's px count (12334, 11881). The row's own print
   (`b4691.bars.red3.print.txt`) is the read of A from the seat.
+
+## Added 11:29 PM MT by the clock: what stands in the gap px and the pale px of W, by part
+
+`b4691.zz.wingeyes.test.ts.txt` now also tallies, over the 13 eyes, each gap px and each pale px by the
+mesh nearest the eye there (for the cloth mesh, by its island); `b4691.eyes.sh.txt` runs it;
+`b4691.w4.13eyes.parts.print.txt` is the print for W4.
+
+- Gap px, rough, 3817 over 13 eyes: sal_jacket 3096; body cloth in the wings' paint 422 (islands of 30, 28
+  and 187 points); body pieces not in that paint 299 (islands of 110 and 104 points).
+- Gap px, film, 3979 over 13 eyes: sal_jacket 1881; sal_waistcoat 1266; the shirt's ring island of 656
+  points 824; sal_tie 8.
+- Pale px, rough, 796: the two level pieces of 30 and 28 points at file height 1.063 to 1.075 (436 + 296)
+  and an island of 187 points at x -0.125 to 0.125, y 1.011 to 1.091 (64).
+- Pale px, film, 1032: all on the shirt's ring island of 656 points (file height 1.063 to 1.092).

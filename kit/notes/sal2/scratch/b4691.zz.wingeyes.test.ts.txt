@@ -86,7 +86,7 @@ const VIEWS: View[] = [
 for (const y of [1.1, 1.2, 1.3]) for (const x of [-0.15, 0, 0.15]) VIEWS.push({ name: `x${x}_y${y}`, eye: [x, y, 0.9], aim: CLOSE_AIM, fov: 30, w: 768, h: 768 });
 
 interface Drawn { mesh: THREE.Mesh; room: Float32Array; corners: Uint32Array; side: THREE.Side; flipped: boolean }
-interface Man { drawn: Drawn[]; head: Drawn; cloth: Drawn; wing: Uint8Array; pale: Uint8Array; headHigh: Float32Array; islands: string; dispose: () => void }
+interface Man { isle: Int32Array; isleBox: Map<number, { points: number; y0: number; y1: number; x0: number; x1: number }>; drawn: Drawn[]; head: Drawn; cloth: Drawn; wing: Uint8Array; pale: Uint8Array; headHigh: Float32Array; islands: string; dispose: () => void }
 
 async function build(tier: Tier): Promise<Man> {
   const take = makeWorldTake({ preset: "night.later", seed: 1987, line: "D2.10", captions: false });
@@ -178,7 +178,8 @@ async function build(tier: Tier): Promise<Man> {
   const hb = head.mesh.geometry.boundingBox!;
   const headHigh = new Float32Array(hp.count);
   for (let i = 0; i < hp.count; i++) headHigh[i] = (hp.getY(i) - hb.min.y) / (hb.max.y - hb.min.y);
-  return { drawn, head, cloth, wing, pale, headHigh, islands: `${wingRoots.size} islands (${told.join("; ")})`, dispose: () => man.dispose() };
+  const isle = new Int32Array(count); for (let i = 0; i < count; i++) isle[i] = find(i);
+  return { isle, isleBox: boxes, drawn, head, cloth, wing, pale, headHigh, islands: `${wingRoots.size} islands (${told.join("; ")})`, dispose: () => man.dispose() };
 }
 
 /** Draws triangles of room points into a depth picture; `put` is called for each px a triangle wins. */
@@ -277,6 +278,9 @@ function read(man: Man, view: View): Read {
 
 interface Bars { eye: string; w2: number; jaw: number; runLeft: number; runRight: number; widthLeft: number; widthRight: number; gapPx: number; stepPx: number; stepAt: string; palePx: number }
 
+interface Tal { n: number; eyes: Set<string>; lo: number[]; hi: number[] }
+const GAP_ALL = new Map<string, Tal>(), PALE_ALL = new Map<string, Tal>();
+const told = (all: Map<string, Tal>): string => [...all].sort((a, b) => b[1].n - a[1].n).map(([k, t]) => `   ${String(t.n).padStart(6)} px at ${String(t.eyes.size).padStart(2)} eyes: ${k}; the px's nearest corner in its file x ${t.lo[0]!.toFixed(3)} to ${t.hi[0]!.toFixed(3)}, y ${t.lo[1]!.toFixed(3)} to ${t.hi[1]!.toFixed(3)}, z ${t.lo[2]!.toFixed(3)} to ${t.hi[2]!.toFixed(3)}`).join("\n");
 /** B4614's bars by parts: 1 a wing, 2 the head, 4 the shirt's cloth that is no wing, 3 anything else, 0 nothing. */
 function readBars(man: Man, view: View): Bars {
   const W = view.w, H = view.h;
@@ -286,9 +290,24 @@ function readBars(man: Man, view: View): Bars {
   cam.updateMatrixWorld(true);
   cam.updateProjectionMatrix();
   const depth = new Float32Array(W * H).fill(Infinity), kind = new Uint8Array(W * H), high = new Float32Array(W * H);
-  for (const d of man.drawn) {
+  const who = new Int16Array(W * H).fill(-1), vert = new Int32Array(W * H).fill(-1);
+  const tally = (all: Map<string, Tal>, at: number): void => {
+    const k2 = nameAt(at); let t = all.get(k2); if (!t) { t = { n: 0, eyes: new Set(), lo: [9, 9, 9], hi: [-9, -9, -9] }; all.set(k2, t); }
+    t.n++; t.eyes.add(view.name);
+    if (who[at]! >= 0) { const P = man.drawn[who[at]!]!.mesh.geometry.getAttribute("position"); const p = [P.getX(vert[at]!), P.getY(vert[at]!), P.getZ(vert[at]!)]; for (let k = 0; k < 3; k++) { t.lo[k] = Math.min(t.lo[k]!, p[k]!); t.hi[k] = Math.max(t.hi[k]!, p[k]!); } }
+  };
+  const nameAt = (at: number): string => {
+    const w = who[at]!; if (w < 0) return "nothing";
+    const d = man.drawn[w]!;
+    if (d !== man.cloth) return d.mesh.name || "(no name)";
+    const r = man.isle[vert[at]!]!, bx = man.isleBox.get(r)!;
+    return `${d.mesh.name} ${kind[at] === 4 ? "pale" : "not pale"} island of ${bx.points} points, x ${bx.x0.toFixed(3)} to ${bx.x1.toFixed(3)}, y ${bx.y0.toFixed(3)} to ${bx.y1.toFixed(3)}`;
+  };
+  for (let di = 0; di < man.drawn.length; di++) {
+    const d = man.drawn[di]!;
     const isHead = d === man.head, isCloth = d === man.cloth;
     raster(cam, W, H, d, () => true, depth, (at, a, b, c, wa, wb, wc) => {
+      who[at] = di; vert[at] = a;
       kind[at] = isHead ? 2 : !isCloth ? 3 : man.wing[a] === 1 ? 1 : man.pale[a] === 1 && man.pale[b] === 1 && man.pale[c] === 1 ? 4 : 3;
       high[at] = isHead ? wa * man.headHigh[a]! + wb * man.headHigh[b]! + wc * man.headHigh[c]! : 0;
     });
@@ -335,7 +354,7 @@ function readBars(man: Man, view: View): Bars {
       let e = x;
       while (e < W - 1 && kind[y * W + e + 1] !== 1 && kind[y * W + e + 1] !== 2) e++;
       const a = kind[y * W + x - 1]!, b = e + 1 < W ? kind[y * W + e + 1]! : 0;
-      if (e - x + 1 <= NEAR_PX && ((a === 1 && b === 2) || (a === 2 && b === 1))) for (let q = x; q <= e; q++) if (Math.abs(q + 0.5 - mid) > knot) gapPx++;
+      if (e - x + 1 <= NEAR_PX && ((a === 1 && b === 2) || (a === 2 && b === 1))) for (let q = x; q <= e; q++) if (Math.abs(q + 0.5 - mid) > knot) { gapPx++; tally(GAP_ALL, y * W + q); }
       x = e + 1;
     }
   }
@@ -369,7 +388,7 @@ function readBars(man: Man, view: View): Bars {
       if (dx * dx + dy * dy > NEAR_PX * NEAR_PX || xx < 0 || yy < 0 || xx >= W || yy >= H) continue;
       if (kind[yy * W + xx] === 2) { beside = true; break; }
     }
-    if (beside) palePx++;
+    if (beside) { palePx++; tally(PALE_ALL, y * W + x); }
   }
   return { eye: view.name, w2, jaw, runLeft: run(0), runRight: run(1), widthLeft: width(0), widthRight: width(1), gapPx, stepPx, stepAt, palePx };
 }
@@ -400,7 +419,9 @@ describe("Sal's collar wings against the readers' bars of sheet m354 (B4614)", (
       await readTheList();
       const man = await build(tier);
       try {
+        GAP_ALL.clear(); PALE_ALL.clear();
         const reads = VIEWS.map((view) => readBars(man, view));
+        console.log(`${tier}: the gap px of the 13 eyes by part\n${told(GAP_ALL)}\n${tier}: the pale px of the 13 eyes by part\n${told(PALE_ALL)}`);
         console.log(`${tier}: B4614's bars\n` + reads.map((r) => `   ${r.eye.padEnd(12)} W2 ${r.w2} px, jaw row ${r.jaw}; run ${r.runLeft.toFixed(3)}, ${r.runRight.toFixed(3)}; width ${r.widthLeft.toFixed(3)}, ${r.widthRight.toFixed(3)}; gap ${r.gapPx} px; step ${r.stepPx} px${r.stepAt ? " at " + r.stepAt : ""}; pale ${r.palePx} px`).join("\n"));
         for (const r of reads) expect(r.w2, `${tier} ${r.eye}: the head's breadth`).toBeGreaterThan(0);
         const fmt = (r: Bars, a: number, b: number): string => `${r.eye} ${a.toFixed(3)}, ${b.toFixed(3)}`;
