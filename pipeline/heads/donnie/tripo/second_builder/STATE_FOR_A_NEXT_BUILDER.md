@@ -1,6 +1,7 @@
 # Where the second builder's work stands (for a lost machine)
 
-Written 11:31 AM MT, Dec 9. STATED by me unless a line says
+Written 11:31 AM MT, Dec 9; the order rewritten 12:13 PM.
+STATED by me unless a line says
 MEASURED; the proofs are the commits named. Rewritten as parts
 end. The list of what is NOT MET is NOT_MET.md beside this file.
 
@@ -17,32 +18,40 @@ end. The list of what is NOT MET is NOT_MET.md beside this file.
   agent/head-donnie-second-prints.
 - The second mouth's pair fs1, carried, not named: his branch
   agent/mouth-second-pair-fs1, c72fe573a; it stands under h1b's
-  sheet unless he names fs1e before noon.
+  sheet (fs1e was not named at noon, his mail of 12:00 PM).
 
 ## The order in hand (B5032, B5072, B5170, B5195, B5217)
 
-1. h1b's rows to their end: the lids (chain 7), film then
-   rough, in a private copy of the folder
-   (trial_pair_in_a_private_copy_of_the_folder_2.sh h1b ...,
-   trial_chain_7_the_lids_and_the_far_eye.sh lids TIER), then
-   suite_rows.py on the copy, the print with the checkout leaf
-   at 0, and red_rows_by_name.py. A lid draw takes about 1,020
-   s on film, six a tier (MEASURED four times).
-2. h1b's sheet over fs1, both tiers, with a row twice, by
-   sheet_rows_by_an_even_lot_enlarged.py; one commit on the
-   sheets branch; the clerk gets branch, hash, path, bytes, px,
-   sha256, the scaling line and the questions; the key goes to
-   the lead alone and says which fit stood under it. The 16
-   stills and their records are on the scratch branch under
-   fs1_stills/ with the rows file (no lot drawn).
-3. The second mouth's second find read on a draw of my own:
-   the standing film through fs1, A6.79 frame 171, 26.3, gl,
-   box 760,556 to 910,590 traced, then
-   skin_edge_beside_the_corners_by_rows.py (c0ac0e623).
-4. After the sheet: ONE proposal, bars first. Its cause print
-   is 22b107e93 (the picture-left eye's opening along the
-   seat's line: film 144.6 mm2, rough 159.6, MEASURED; film's
-   cheekSquintRight raises the lower lid more). No trial yet.
+State at 12:13 PM MT, Dec 9:
+
+1. DONE. h1b's rows are at their end (123b9dd07, MEASURED): 362
+   rows, 194 red, 179 by value, 15 unread. By name in
+   trial_h1b_red_rows_by_name_after_chain_7b.txt: (A) 19 red by
+   value that pass on the standing pair, all 19 pass with the
+   clean-checkout leaf at 0; (B) 160 red on the standing pair
+   too; (C) 15 unread (12 red on the standing pair, 2 that ask
+   for the folder's own file names, the page's probe's count).
+   Chains: trial_chain_7_... (lids, about 1,020 s a film draw)
+   and trial_chain_7b_... (the rough lid rows on GL).
+2. DONE. h1b's sheet over fs1 (c72fe573a; fs1e was not named
+   at noon): sheets/donnie_head_second, commit 1ec2686936640c24
+   9cb02e83e53e0a021e88e822, 13 rows, row 9 twice; the clerk
+   calls it m452, out 12:07 PM to two readers. The key went to
+   the lead by mail at 12:03 PM and lies in /dev/shm/k alone
+   (never pushed). The answers come by mail; the placing is
+   the lead's word. Laid by /dev/shm/g/fs1/lay.sh with
+   sheet_rows_by_an_even_lot_enlarged.py.
+3. DONE. The second mouth's second find on a draw of my own
+   (af952c44e): 5 lone px beside the corners at the spoken
+   frame; in NOT_MET.md; no line opened.
+4. IN HAND. The ONE proposal: bars E1 to E8 in NOT_MET.md
+   (72cd63ece), the film's lower lid at the laugh. Cause print
+   22b107e93. Trial e1's tool 5fe770983
+   (trial_e1_film_lower_lid_cheek_squint_scaled.py), prints
+   alone, scratch files in /dev/shm/e1, not placed, named to
+   no one. First print (k 0.9, MEASURED): eyeball_R's seen
+   area 151.6 mm2 against 144.6; the lower edge at the middle
+   0.2 mm lower. Whether any of it shows at 1 to 1: UNKNOWN.
 
 ## Not to be done without the lead's word
 

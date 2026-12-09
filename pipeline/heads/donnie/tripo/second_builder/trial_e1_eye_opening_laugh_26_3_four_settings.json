@@ -1,0 +1,3900 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/eye_opening_from_the_seat_by_shape.py",
+ "toolSha256": "60a32361cd83dcf63956c786161feb44a2ba046a9e2cca367dc5f1ec96d5a5b4",
+ "record": {
+  "file": "w7S.film.laugh.png.record.json",
+  "sha256": "b1144efdcbd1749deb7115e4f028d918f2bd1dc9fb139a575633804c5cca4608",
+  "face": "laughPeakA62f",
+  "cameraPlaceM": [
+   0,
+   1.25,
+   0.898
+  ]
+ },
+ "view": "flat, along the line from each ball's middle to the camera; u to the picture's right, v up; grid step 0.20 mm; the ball seen where the skin does not stand 0.1 mm or more in front",
+ "whichEye": "eyeball_R is the eye at the picture's left from this seat, eyeball_L the one at its right (by the record's places in the room)",
+ "faceShapes": {
+  "jawOpen": 0.6,
+  "mouthSmileLeft": 1,
+  "mouthSmileRight": 1,
+  "cheekSquintLeft": 0.75,
+  "cheekSquintRight": 0.75,
+  "mouthLowerDownLeft": 1,
+  "mouthLowerDownRight": 1,
+  "mouthUpperUpLeft": 0.25,
+  "mouthUpperUpRight": 0.25,
+  "browOuterUpLeft": 0.34,
+  "browOuterUpRight": 0.38,
+  "browInnerUp": 0.36
+ },
+ "eyeShapes": {
+  "eyeBlinkLeft": 0.0101,
+  "eyeLookDownLeft": 0.057,
+  "eyeLookOutLeft": 0.4317,
+  "eyeBlinkRight": 0.0101,
+  "eyeLookDownRight": 0.057,
+  "eyeLookInRight": 0.5954
+ },
+ "files": {
+  "standing": {
+   "file": "w7.film.glb",
+   "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+   "headPoints": 15756,
+   "shapesOfTheMixTheFileDoesNotHold": [],
+   "eyes": {
+    "eyeball_R": {
+     "atRestNoShape": {
+      "columnsEvery2MmRightOfTheMiddleTopBottomSeenMm": {
+       "-16": [
+        4.9,
+        -5.1,
+        10.2
+       ],
+       "-14": [
+        6.5,
+        -5.5,
+        12.2
+       ],
+       "-12": [
+        6.9,
+        -6.3,
+        13.4
+       ],
+       "-10": [
+        7.1,
+        -6.3,
+        13.6
+       ],
+       "-8": [
+        7.1,
+        -6.3,
+        13.6
+       ],
+       "-6": [
+        6.9,
+        -5.9,
+        13.0
+       ],
+       "-4": [
+        6.5,
+        -6.7,
+        13.4
+       ],
+       "-2": [
+        5.7,
+        -6.5,
+        12.4
+       ],
+       "+0": [
+        5.3,
+        -5.9,
+        11.4
+       ],
+       "+2": [
+        4.3,
+        -5.3,
+        9.8
+       ],
+       "+4": [
+        2.5,
+        -4.1,
+        6.8
+       ],
+       "+6": [
+        0.5,
+        -2.9,
+        3.6
+       ],
+       "+8": null,
+       "+10": null,
+       "+12": null,
+       "+14": null,
+       "+16": null
+      },
+      "areaMm2": 294.56,
+      "wideMm": 28.0,
+      "tallestColumnMm": 13.8,
+      "tallestColumnAtMmRightOfTheMiddle": -9.8,
+      "middleColumnMm": 11.4,
+      "middleColumnTopMm": 5.3,
+      "middleColumnBottomMm": -5.9,
+      "areaAboveTheMiddleRowMm2": 141.96,
+      "areaUnderTheMiddleRowMm2": 152.6,
+      "areaPicturesLeftOfTheMiddleColumnMm2": 242.84,
+      "areaPicturesRightOfTheMiddleColumnMm2": 51.72
+     },
+     "eyeShapesAlone": {
+      "columnsEvery2MmRightOfTheMiddleTopBottomSeenMm": {
+       "-16": [
+        4.3,
+        -5.3,
+        9.8
+       ],
+       "-14": [
+        5.9,
+        -5.3,
+        11.4
+       ],
+       "-12": [
+        6.7,
+        -5.9,
+        12.8
+       ],
+       "-10": [
+        6.9,
+        -6.3,
+        13.4
+       ],
+       "-8": [
+        6.7,
+        -6.5,
+        13.4
+       ],
+       "-6": [
+        6.7,
+        -6.1,
+        13.0
+       ],
+       "-4": [
+        6.1,
+        -5.9,
+        12.2
+       ],
+       "-2": [
+        6.1,
+        -6.9,
+        13.2
+       ],
+       "+0": [
+        5.1,
+        -6.5,
+        11.8
+       ],
+       "+2": [
+        4.5,
+        -5.7,
+        10.4
+       ],
+       "+4": [
+        3.9,
+        -4.9,
+        8.8
+       ],
+       "+6": [
+        1.1,
+        -3.3,
+        4.6
+       ],
+       "+8": null,
+       "+10": null,
+       "+12": null,
+       "+14": null,
+       "+16": null
+      },
+      "areaMm2": 296.6,
+      "wideMm": 28.6,
+      "tallestColumnMm": 13.4,
+      "tallestColumnAtMmRightOfTheMiddle": -10.4,
+      "middleColumnMm": 11.8,
+      "middleColumnTopMm": 5.1,
+      "middleColumnBottomMm": -6.5,
+      "areaAboveTheMiddleRowMm2": 138.72,
+      "areaUnderTheMiddleRowMm2": 157.88,
+      "areaPicturesLeftOfTheMiddleColumnMm2": 235.44,
+      "areaPicturesRightOfTheMiddleColumnMm2": 61.16
+     },
+     "theWholeMix": {
+      "columnsEvery2MmRightOfTheMiddleTopBottomSeenMm": {
+       "-16": [
+        1.7,
+        -2.3,
+        4.2
+       ],
+       "-14": [
+        3.7,
+        -2.3,
+        6.2
+       ],
+       "-12": [
+        4.3,
+        -2.3,
+        6.8
+       ],
+       "-10": [
+        4.7,
+        -2.3,
+        7.2
+       ],
+       "-8": [
+        4.9,
+        -2.5,
+        7.6
+       ],
+       "-6": [
+        4.9,
+        -3.1,
+        8.2
+       ],
+       "-4": [
+        4.7,
+        -3.1,
+        8.0
+       ],
+       "-2": [
+        4.3,
+        -2.3,
+        6.8
+       ],
+       "+0": [
+        3.5,
+        -1.7,
+        5.4
+       ],
+       "+2": [
+        2.5,
+        -1.3,
+        4.0
+       ],
+       "+4": [
+        3.5,
+        -0.7,
+        2.4
+       ],
+       "+6": [
+        -0.1,
+        -0.3,
+        0.4
+       ],
+       "+8": null,
+       "+10": null,
+       "+12": null,
+       "+14": null,
+       "+16": null
+      },
+      "areaMm2": 144.6,
+      "wideMm": 26.8,
+      "tallestColumnMm": 8.4,
+      "tallestColumnAtMmRightOfTheMiddle": -5.4,
+      "middleColumnMm": 5.4,
+      "middleColumnTopMm": 3.5,
+      "middleColumnBottomMm": -1.7,
+      "areaAboveTheMiddleRowMm2": 87.68,
+      "areaUnderTheMiddleRowMm2": 56.92,
+      "areaPicturesLeftOfTheMiddleColumnMm2": 124.56,
+      "areaPicturesRightOfTheMiddleColumnMm2": 20.04
+     },
+     "withOneShapeLeftOut": {
+      "browInnerUp": {
+       "areaMm2": 142.92,
+       "changeMm2": -1.68,
+       "middleColumnTopMm": 3.3,
+       "middleColumnBottomMm": -1.7
+      },
+      "browOuterUpLeft": {
+       "areaMm2": 144.6,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -1.7
+      },
+      "browOuterUpRight": {
+       "areaMm2": 139.48,
+       "changeMm2": -5.12,
+       "middleColumnTopMm": 3.3,
+       "middleColumnBottomMm": -1.7
+      },
+      "cheekSquintLeft": {
+       "areaMm2": 144.12,
+       "changeMm2": -0.48,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -1.7
+      },
+      "cheekSquintRight": {
+       "areaMm2": 283.0,
+       "changeMm2": 138.4,
+       "middleColumnTopMm": 5.1,
+       "middleColumnBottomMm": -5.5
+      },
+      "eyeBlinkLeft": {
+       "areaMm2": 144.6,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -1.7
+      },
+      "eyeBlinkRight": {
+       "areaMm2": 147.92,
+       "changeMm2": 3.32,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -1.7
+      },
+      "eyeLookDownLeft": {
+       "areaMm2": 144.6,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -1.7
+      },
+      "eyeLookDownRight": {
+       "areaMm2": 147.64,
+       "changeMm2": 3.04,
+       "middleColumnTopMm": 4.7,
+       "middleColumnBottomMm": -1.5
+      },
+      "eyeLookInRight": {
+       "areaMm2": 142.2,
+       "changeMm2": -2.4,
+       "middleColumnTopMm": 2.9,
+       "middleColumnBottomMm": -1.7
+      },
+      "eyeLookOutLeft": {
+       "areaMm2": 144.6,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -1.7
+      },
+      "jawOpen": {
+       "areaMm2": 143.48,
+       "changeMm2": -1.12,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -1.5
+      },
+      "mouthLowerDownLeft": {
+       "areaMm2": 144.6,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -1.7
+      },
+      "mouthLowerDownRight": {
+       "areaMm2": 144.6,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -1.7
+      },
+      "mouthSmileLeft": {
+       "areaMm2": 143.84,
+       "changeMm2": -0.76,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -1.7
+      },
+      "mouthSmileRight": {
+       "areaMm2": 161.28,
+       "changeMm2": 16.68,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -2.1
+      },
+      "mouthUpperUpLeft": {
+       "areaMm2": 144.56,
+       "changeMm2": -0.04,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -1.7
+      },
+      "mouthUpperUpRight": {
+       "areaMm2": 145.0,
+       "changeMm2": 0.4,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -1.7
+      },
+      "allEyeShapes": {
+       "areaMm2": 148.88,
+       "changeMm2": 4.28,
+       "middleColumnTopMm": 3.3,
+       "middleColumnBottomMm": -1.5
+      }
+     }
+    },
+    "eyeball_L": {
+     "atRestNoShape": {
+      "columnsEvery2MmRightOfTheMiddleTopBottomSeenMm": {
+       "-16": [
+        -0.3,
+        -5.3,
+        5.2
+       ],
+       "-14": [
+        1.9,
+        -5.7,
+        7.8
+       ],
+       "-12": [
+        3.3,
+        -6.1,
+        9.6
+       ],
+       "-10": [
+        4.7,
+        -6.3,
+        11.2
+       ],
+       "-8": [
+        5.5,
+        -6.7,
+        12.4
+       ],
+       "-6": [
+        5.9,
+        -7.5,
+        13.6
+       ],
+       "-4": [
+        5.9,
+        -7.7,
+        13.8
+       ],
+       "-2": [
+        5.9,
+        -7.7,
+        13.8
+       ],
+       "+0": [
+        5.9,
+        -7.3,
+        13.4
+       ],
+       "+2": [
+        5.5,
+        -8.1,
+        13.0
+       ],
+       "+4": [
+        4.9,
+        -7.3,
+        12.4
+       ],
+       "+6": [
+        5.1,
+        -7.5,
+        12.8
+       ],
+       "+8": [
+        4.3,
+        -6.7,
+        11.2
+       ],
+       "+10": [
+        2.9,
+        -5.1,
+        8.2
+       ],
+       "+12": [
+        0.3,
+        -4.7,
+        5.2
+       ],
+       "+14": [
+        -1.9,
+        -3.9,
+        2.2
+       ],
+       "+16": null
+      },
+      "areaMm2": 332.96,
+      "wideMm": 32.8,
+      "tallestColumnMm": 13.8,
+      "tallestColumnAtMmRightOfTheMiddle": -4.2,
+      "middleColumnMm": 13.4,
+      "middleColumnTopMm": 5.9,
+      "middleColumnBottomMm": -7.3,
+      "areaAboveTheMiddleRowMm2": 126.92,
+      "areaUnderTheMiddleRowMm2": 206.04,
+      "areaPicturesLeftOfTheMiddleColumnMm2": 189.0,
+      "areaPicturesRightOfTheMiddleColumnMm2": 143.96
+     },
+     "eyeShapesAlone": {
+      "columnsEvery2MmRightOfTheMiddleTopBottomSeenMm": {
+       "-16": [
+        -0.7,
+        -5.3,
+        4.8
+       ],
+       "-14": [
+        1.1,
+        -5.7,
+        7.0
+       ],
+       "-12": [
+        2.7,
+        -6.3,
+        9.2
+       ],
+       "-10": [
+        3.9,
+        -6.5,
+        10.6
+       ],
+       "-8": [
+        5.1,
+        -6.9,
+        12.2
+       ],
+       "-6": [
+        5.3,
+        -7.5,
+        13.0
+       ],
+       "-4": [
+        5.5,
+        -7.7,
+        13.4
+       ],
+       "-2": [
+        5.5,
+        -7.7,
+        13.4
+       ],
+       "+0": [
+        5.5,
+        -7.7,
+        13.4
+       ],
+       "+2": [
+        5.3,
+        -7.1,
+        12.6
+       ],
+       "+4": [
+        5.3,
+        -7.5,
+        13.0
+       ],
+       "+6": [
+        5.1,
+        -7.7,
+        13.0
+       ],
+       "+8": [
+        4.5,
+        -6.9,
+        11.6
+       ],
+       "+10": [
+        3.3,
+        -5.5,
+        9.0
+       ],
+       "+12": [
+        0.7,
+        -5.3,
+        6.2
+       ],
+       "+14": [
+        -0.7,
+        -4.7,
+        4.2
+       ],
+       "+16": null
+      },
+      "areaMm2": 335.76,
+      "wideMm": 33.8,
+      "tallestColumnMm": 13.4,
+      "tallestColumnAtMmRightOfTheMiddle": -4.8,
+      "middleColumnMm": 13.4,
+      "middleColumnTopMm": 5.5,
+      "middleColumnBottomMm": -7.7,
+      "areaAboveTheMiddleRowMm2": 119.6,
+      "areaUnderTheMiddleRowMm2": 216.16,
+      "areaPicturesLeftOfTheMiddleColumnMm2": 180.8,
+      "areaPicturesRightOfTheMiddleColumnMm2": 154.96
+     },
+     "theWholeMix": {
+      "columnsEvery2MmRightOfTheMiddleTopBottomSeenMm": {
+       "-16": [
+        -1.7,
+        -1.9,
+        0.4
+       ],
+       "-14": [
+        -0.5,
+        -2.5,
+        2.2
+       ],
+       "-12": [
+        1.3,
+        -2.7,
+        4.2
+       ],
+       "-10": [
+        2.9,
+        -3.3,
+        6.4
+       ],
+       "-8": [
+        3.7,
+        -4.1,
+        8.0
+       ],
+       "-6": [
+        3.7,
+        -4.5,
+        8.4
+       ],
+       "-4": [
+        3.9,
+        -4.5,
+        8.6
+       ],
+       "-2": [
+        3.9,
+        -4.5,
+        8.6
+       ],
+       "+0": [
+        3.7,
+        -4.5,
+        8.4
+       ],
+       "+2": [
+        3.5,
+        -3.9,
+        7.6
+       ],
+       "+4": [
+        3.1,
+        -3.1,
+        6.4
+       ],
+       "+6": [
+        2.1,
+        -3.3,
+        5.6
+       ],
+       "+8": [
+        0.7,
+        -3.5,
+        4.4
+       ],
+       "+10": [
+        0.1,
+        -3.3,
+        3.6
+       ],
+       "+12": [
+        -0.5,
+        -2.7,
+        2.4
+       ],
+       "+14": [
+        -1.1,
+        -1.7,
+        0.8
+       ],
+       "+16": null
+      },
+      "areaMm2": 173.68,
+      "wideMm": 33.0,
+      "tallestColumnMm": 8.8,
+      "tallestColumnAtMmRightOfTheMiddle": -3.8,
+      "middleColumnMm": 8.4,
+      "middleColumnTopMm": 3.7,
+      "middleColumnBottomMm": -4.5,
+      "areaAboveTheMiddleRowMm2": 67.88,
+      "areaUnderTheMiddleRowMm2": 105.8,
+      "areaPicturesLeftOfTheMiddleColumnMm2": 102.32,
+      "areaPicturesRightOfTheMiddleColumnMm2": 71.36
+     },
+     "withOneShapeLeftOut": {
+      "browInnerUp": {
+       "areaMm2": 172.36,
+       "changeMm2": -1.32,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "browOuterUpLeft": {
+       "areaMm2": 166.76,
+       "changeMm2": -6.92,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -4.5
+      },
+      "browOuterUpRight": {
+       "areaMm2": 173.68,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "cheekSquintLeft": {
+       "areaMm2": 325.12,
+       "changeMm2": 151.44,
+       "middleColumnTopMm": 5.5,
+       "middleColumnBottomMm": -7.3
+      },
+      "cheekSquintRight": {
+       "areaMm2": 173.6,
+       "changeMm2": -0.08,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "eyeBlinkLeft": {
+       "areaMm2": 176.72,
+       "changeMm2": 3.04,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "eyeBlinkRight": {
+       "areaMm2": 173.68,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "eyeLookDownLeft": {
+       "areaMm2": 177.6,
+       "changeMm2": 3.92,
+       "middleColumnTopMm": 3.9,
+       "middleColumnBottomMm": -4.3
+      },
+      "eyeLookDownRight": {
+       "areaMm2": 173.68,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "eyeLookInRight": {
+       "areaMm2": 173.68,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "eyeLookOutLeft": {
+       "areaMm2": 168.28,
+       "changeMm2": -5.4,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.3
+      },
+      "jawOpen": {
+       "areaMm2": 173.0,
+       "changeMm2": -0.68,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "mouthLowerDownLeft": {
+       "areaMm2": 173.68,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "mouthLowerDownRight": {
+       "areaMm2": 173.68,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "mouthSmileLeft": {
+       "areaMm2": 190.0,
+       "changeMm2": 16.32,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.7
+      },
+      "mouthSmileRight": {
+       "areaMm2": 173.56,
+       "changeMm2": -0.12,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "mouthUpperUpLeft": {
+       "areaMm2": 173.92,
+       "changeMm2": 0.24,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "mouthUpperUpRight": {
+       "areaMm2": 173.68,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "allEyeShapes": {
+       "areaMm2": 176.56,
+       "changeMm2": 2.88,
+       "middleColumnTopMm": 4.1,
+       "middleColumnBottomMm": -4.1
+      }
+     }
+    }
+   }
+  },
+  "e1_k09": {
+   "file": "e1_k09.film.glb",
+   "sha256": "7f6b2161962ce110af17b490ae8197491c4c9370e018d849200b8f4d9fa68891",
+   "headPoints": 15756,
+   "shapesOfTheMixTheFileDoesNotHold": [],
+   "eyes": {
+    "eyeball_R": {
+     "atRestNoShape": {
+      "columnsEvery2MmRightOfTheMiddleTopBottomSeenMm": {
+       "-16": [
+        4.9,
+        -5.1,
+        10.2
+       ],
+       "-14": [
+        6.5,
+        -5.5,
+        12.2
+       ],
+       "-12": [
+        6.9,
+        -6.3,
+        13.4
+       ],
+       "-10": [
+        7.1,
+        -6.3,
+        13.6
+       ],
+       "-8": [
+        7.1,
+        -6.3,
+        13.6
+       ],
+       "-6": [
+        6.9,
+        -5.9,
+        13.0
+       ],
+       "-4": [
+        6.5,
+        -6.7,
+        13.4
+       ],
+       "-2": [
+        5.7,
+        -6.5,
+        12.4
+       ],
+       "+0": [
+        5.3,
+        -5.9,
+        11.4
+       ],
+       "+2": [
+        4.3,
+        -5.3,
+        9.8
+       ],
+       "+4": [
+        2.5,
+        -4.1,
+        6.8
+       ],
+       "+6": [
+        0.5,
+        -2.9,
+        3.6
+       ],
+       "+8": null,
+       "+10": null,
+       "+12": null,
+       "+14": null,
+       "+16": null
+      },
+      "areaMm2": 294.56,
+      "wideMm": 28.0,
+      "tallestColumnMm": 13.8,
+      "tallestColumnAtMmRightOfTheMiddle": -9.8,
+      "middleColumnMm": 11.4,
+      "middleColumnTopMm": 5.3,
+      "middleColumnBottomMm": -5.9,
+      "areaAboveTheMiddleRowMm2": 141.96,
+      "areaUnderTheMiddleRowMm2": 152.6,
+      "areaPicturesLeftOfTheMiddleColumnMm2": 242.84,
+      "areaPicturesRightOfTheMiddleColumnMm2": 51.72
+     },
+     "eyeShapesAlone": {
+      "columnsEvery2MmRightOfTheMiddleTopBottomSeenMm": {
+       "-16": [
+        4.3,
+        -5.3,
+        9.8
+       ],
+       "-14": [
+        5.9,
+        -5.3,
+        11.4
+       ],
+       "-12": [
+        6.7,
+        -5.9,
+        12.8
+       ],
+       "-10": [
+        6.9,
+        -6.3,
+        13.4
+       ],
+       "-8": [
+        6.7,
+        -6.5,
+        13.4
+       ],
+       "-6": [
+        6.7,
+        -6.1,
+        13.0
+       ],
+       "-4": [
+        6.1,
+        -5.9,
+        12.2
+       ],
+       "-2": [
+        6.1,
+        -6.9,
+        13.2
+       ],
+       "+0": [
+        5.1,
+        -6.5,
+        11.8
+       ],
+       "+2": [
+        4.5,
+        -5.7,
+        10.4
+       ],
+       "+4": [
+        3.9,
+        -4.9,
+        8.8
+       ],
+       "+6": [
+        1.1,
+        -3.3,
+        4.6
+       ],
+       "+8": null,
+       "+10": null,
+       "+12": null,
+       "+14": null,
+       "+16": null
+      },
+      "areaMm2": 296.6,
+      "wideMm": 28.6,
+      "tallestColumnMm": 13.4,
+      "tallestColumnAtMmRightOfTheMiddle": -10.4,
+      "middleColumnMm": 11.8,
+      "middleColumnTopMm": 5.1,
+      "middleColumnBottomMm": -6.5,
+      "areaAboveTheMiddleRowMm2": 138.72,
+      "areaUnderTheMiddleRowMm2": 157.88,
+      "areaPicturesLeftOfTheMiddleColumnMm2": 235.44,
+      "areaPicturesRightOfTheMiddleColumnMm2": 61.16
+     },
+     "theWholeMix": {
+      "columnsEvery2MmRightOfTheMiddleTopBottomSeenMm": {
+       "-16": [
+        1.7,
+        -2.5,
+        4.4
+       ],
+       "-14": [
+        3.7,
+        -2.5,
+        6.4
+       ],
+       "-12": [
+        4.3,
+        -2.7,
+        7.2
+       ],
+       "-10": [
+        4.7,
+        -2.7,
+        7.6
+       ],
+       "-8": [
+        4.9,
+        -2.9,
+        8.0
+       ],
+       "-6": [
+        4.9,
+        -3.3,
+        8.4
+       ],
+       "-4": [
+        4.7,
+        -3.3,
+        8.2
+       ],
+       "-2": [
+        4.3,
+        -2.5,
+        7.0
+       ],
+       "+0": [
+        3.5,
+        -1.9,
+        5.6
+       ],
+       "+2": [
+        2.5,
+        -1.5,
+        4.2
+       ],
+       "+4": [
+        3.5,
+        -0.9,
+        2.6
+       ],
+       "+6": [
+        -0.1,
+        -0.7,
+        0.8
+       ],
+       "+8": null,
+       "+10": null,
+       "+12": null,
+       "+14": null,
+       "+16": null
+      },
+      "areaMm2": 151.6,
+      "wideMm": 27.2,
+      "tallestColumnMm": 8.6,
+      "tallestColumnAtMmRightOfTheMiddle": -5.8,
+      "middleColumnMm": 5.6,
+      "middleColumnTopMm": 3.5,
+      "middleColumnBottomMm": -1.9,
+      "areaAboveTheMiddleRowMm2": 87.68,
+      "areaUnderTheMiddleRowMm2": 63.92,
+      "areaPicturesLeftOfTheMiddleColumnMm2": 129.84,
+      "areaPicturesRightOfTheMiddleColumnMm2": 21.76
+     },
+     "withOneShapeLeftOut": {
+      "browInnerUp": {
+       "areaMm2": 149.72,
+       "changeMm2": -1.88,
+       "middleColumnTopMm": 3.3,
+       "middleColumnBottomMm": -1.9
+      },
+      "browOuterUpLeft": {
+       "areaMm2": 151.6,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -1.9
+      },
+      "browOuterUpRight": {
+       "areaMm2": 146.56,
+       "changeMm2": -5.04,
+       "middleColumnTopMm": 3.3,
+       "middleColumnBottomMm": -1.9
+      },
+      "cheekSquintLeft": {
+       "areaMm2": 151.2,
+       "changeMm2": -0.4,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -1.9
+      },
+      "cheekSquintRight": {
+       "areaMm2": 283.0,
+       "changeMm2": 131.4,
+       "middleColumnTopMm": 5.1,
+       "middleColumnBottomMm": -5.5
+      },
+      "eyeBlinkLeft": {
+       "areaMm2": 151.6,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -1.9
+      },
+      "eyeBlinkRight": {
+       "areaMm2": 154.88,
+       "changeMm2": 3.28,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -1.9
+      },
+      "eyeLookDownLeft": {
+       "areaMm2": 151.6,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -1.9
+      },
+      "eyeLookDownRight": {
+       "areaMm2": 154.48,
+       "changeMm2": 2.88,
+       "middleColumnTopMm": 4.7,
+       "middleColumnBottomMm": -1.7
+      },
+      "eyeLookInRight": {
+       "areaMm2": 149.08,
+       "changeMm2": -2.52,
+       "middleColumnTopMm": 2.9,
+       "middleColumnBottomMm": -1.9
+      },
+      "eyeLookOutLeft": {
+       "areaMm2": 151.6,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -1.9
+      },
+      "jawOpen": {
+       "areaMm2": 150.16,
+       "changeMm2": -1.44,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -1.7
+      },
+      "mouthLowerDownLeft": {
+       "areaMm2": 151.6,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -1.9
+      },
+      "mouthLowerDownRight": {
+       "areaMm2": 151.6,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -1.9
+      },
+      "mouthSmileLeft": {
+       "areaMm2": 150.88,
+       "changeMm2": -0.72,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -1.9
+      },
+      "mouthSmileRight": {
+       "areaMm2": 168.6,
+       "changeMm2": 17.0,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -2.3
+      },
+      "mouthUpperUpLeft": {
+       "areaMm2": 151.56,
+       "changeMm2": -0.04,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -1.9
+      },
+      "mouthUpperUpRight": {
+       "areaMm2": 151.88,
+       "changeMm2": 0.28,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -1.9
+      },
+      "allEyeShapes": {
+       "areaMm2": 155.84,
+       "changeMm2": 4.24,
+       "middleColumnTopMm": 3.3,
+       "middleColumnBottomMm": -1.7
+      }
+     }
+    },
+    "eyeball_L": {
+     "atRestNoShape": {
+      "columnsEvery2MmRightOfTheMiddleTopBottomSeenMm": {
+       "-16": [
+        -0.3,
+        -5.3,
+        5.2
+       ],
+       "-14": [
+        1.9,
+        -5.7,
+        7.8
+       ],
+       "-12": [
+        3.3,
+        -6.1,
+        9.6
+       ],
+       "-10": [
+        4.7,
+        -6.3,
+        11.2
+       ],
+       "-8": [
+        5.5,
+        -6.7,
+        12.4
+       ],
+       "-6": [
+        5.9,
+        -7.5,
+        13.6
+       ],
+       "-4": [
+        5.9,
+        -7.7,
+        13.8
+       ],
+       "-2": [
+        5.9,
+        -7.7,
+        13.8
+       ],
+       "+0": [
+        5.9,
+        -7.3,
+        13.4
+       ],
+       "+2": [
+        5.5,
+        -8.1,
+        13.0
+       ],
+       "+4": [
+        4.9,
+        -7.3,
+        12.4
+       ],
+       "+6": [
+        5.1,
+        -7.5,
+        12.8
+       ],
+       "+8": [
+        4.3,
+        -6.7,
+        11.2
+       ],
+       "+10": [
+        2.9,
+        -5.1,
+        8.2
+       ],
+       "+12": [
+        0.3,
+        -4.7,
+        5.2
+       ],
+       "+14": [
+        -1.9,
+        -3.9,
+        2.2
+       ],
+       "+16": null
+      },
+      "areaMm2": 332.96,
+      "wideMm": 32.8,
+      "tallestColumnMm": 13.8,
+      "tallestColumnAtMmRightOfTheMiddle": -4.2,
+      "middleColumnMm": 13.4,
+      "middleColumnTopMm": 5.9,
+      "middleColumnBottomMm": -7.3,
+      "areaAboveTheMiddleRowMm2": 126.92,
+      "areaUnderTheMiddleRowMm2": 206.04,
+      "areaPicturesLeftOfTheMiddleColumnMm2": 189.0,
+      "areaPicturesRightOfTheMiddleColumnMm2": 143.96
+     },
+     "eyeShapesAlone": {
+      "columnsEvery2MmRightOfTheMiddleTopBottomSeenMm": {
+       "-16": [
+        -0.7,
+        -5.3,
+        4.8
+       ],
+       "-14": [
+        1.1,
+        -5.7,
+        7.0
+       ],
+       "-12": [
+        2.7,
+        -6.3,
+        9.2
+       ],
+       "-10": [
+        3.9,
+        -6.5,
+        10.6
+       ],
+       "-8": [
+        5.1,
+        -6.9,
+        12.2
+       ],
+       "-6": [
+        5.3,
+        -7.5,
+        13.0
+       ],
+       "-4": [
+        5.5,
+        -7.7,
+        13.4
+       ],
+       "-2": [
+        5.5,
+        -7.7,
+        13.4
+       ],
+       "+0": [
+        5.5,
+        -7.7,
+        13.4
+       ],
+       "+2": [
+        5.3,
+        -7.1,
+        12.6
+       ],
+       "+4": [
+        5.3,
+        -7.5,
+        13.0
+       ],
+       "+6": [
+        5.1,
+        -7.7,
+        13.0
+       ],
+       "+8": [
+        4.5,
+        -6.9,
+        11.6
+       ],
+       "+10": [
+        3.3,
+        -5.5,
+        9.0
+       ],
+       "+12": [
+        0.7,
+        -5.3,
+        6.2
+       ],
+       "+14": [
+        -0.7,
+        -4.7,
+        4.2
+       ],
+       "+16": null
+      },
+      "areaMm2": 335.76,
+      "wideMm": 33.8,
+      "tallestColumnMm": 13.4,
+      "tallestColumnAtMmRightOfTheMiddle": -4.8,
+      "middleColumnMm": 13.4,
+      "middleColumnTopMm": 5.5,
+      "middleColumnBottomMm": -7.7,
+      "areaAboveTheMiddleRowMm2": 119.6,
+      "areaUnderTheMiddleRowMm2": 216.16,
+      "areaPicturesLeftOfTheMiddleColumnMm2": 180.8,
+      "areaPicturesRightOfTheMiddleColumnMm2": 154.96
+     },
+     "theWholeMix": {
+      "columnsEvery2MmRightOfTheMiddleTopBottomSeenMm": {
+       "-16": [
+        -1.7,
+        -1.9,
+        0.4
+       ],
+       "-14": [
+        -0.5,
+        -2.5,
+        2.2
+       ],
+       "-12": [
+        1.3,
+        -2.7,
+        4.2
+       ],
+       "-10": [
+        2.9,
+        -3.3,
+        6.4
+       ],
+       "-8": [
+        3.7,
+        -4.1,
+        8.0
+       ],
+       "-6": [
+        3.7,
+        -4.5,
+        8.4
+       ],
+       "-4": [
+        3.9,
+        -4.5,
+        8.6
+       ],
+       "-2": [
+        3.9,
+        -4.5,
+        8.6
+       ],
+       "+0": [
+        3.7,
+        -4.5,
+        8.4
+       ],
+       "+2": [
+        3.5,
+        -3.9,
+        7.6
+       ],
+       "+4": [
+        3.1,
+        -3.1,
+        6.4
+       ],
+       "+6": [
+        2.1,
+        -3.3,
+        5.6
+       ],
+       "+8": [
+        0.7,
+        -3.5,
+        4.4
+       ],
+       "+10": [
+        0.1,
+        -3.3,
+        3.6
+       ],
+       "+12": [
+        -0.5,
+        -2.7,
+        2.4
+       ],
+       "+14": [
+        -1.1,
+        -1.7,
+        0.8
+       ],
+       "+16": null
+      },
+      "areaMm2": 173.68,
+      "wideMm": 33.0,
+      "tallestColumnMm": 8.8,
+      "tallestColumnAtMmRightOfTheMiddle": -3.8,
+      "middleColumnMm": 8.4,
+      "middleColumnTopMm": 3.7,
+      "middleColumnBottomMm": -4.5,
+      "areaAboveTheMiddleRowMm2": 67.88,
+      "areaUnderTheMiddleRowMm2": 105.8,
+      "areaPicturesLeftOfTheMiddleColumnMm2": 102.32,
+      "areaPicturesRightOfTheMiddleColumnMm2": 71.36
+     },
+     "withOneShapeLeftOut": {
+      "browInnerUp": {
+       "areaMm2": 172.36,
+       "changeMm2": -1.32,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "browOuterUpLeft": {
+       "areaMm2": 166.76,
+       "changeMm2": -6.92,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -4.5
+      },
+      "browOuterUpRight": {
+       "areaMm2": 173.68,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "cheekSquintLeft": {
+       "areaMm2": 325.12,
+       "changeMm2": 151.44,
+       "middleColumnTopMm": 5.5,
+       "middleColumnBottomMm": -7.3
+      },
+      "cheekSquintRight": {
+       "areaMm2": 173.6,
+       "changeMm2": -0.08,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "eyeBlinkLeft": {
+       "areaMm2": 176.72,
+       "changeMm2": 3.04,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "eyeBlinkRight": {
+       "areaMm2": 173.68,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "eyeLookDownLeft": {
+       "areaMm2": 177.6,
+       "changeMm2": 3.92,
+       "middleColumnTopMm": 3.9,
+       "middleColumnBottomMm": -4.3
+      },
+      "eyeLookDownRight": {
+       "areaMm2": 173.68,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "eyeLookInRight": {
+       "areaMm2": 173.68,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "eyeLookOutLeft": {
+       "areaMm2": 168.28,
+       "changeMm2": -5.4,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.3
+      },
+      "jawOpen": {
+       "areaMm2": 173.0,
+       "changeMm2": -0.68,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "mouthLowerDownLeft": {
+       "areaMm2": 173.68,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "mouthLowerDownRight": {
+       "areaMm2": 173.68,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "mouthSmileLeft": {
+       "areaMm2": 190.0,
+       "changeMm2": 16.32,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.7
+      },
+      "mouthSmileRight": {
+       "areaMm2": 173.56,
+       "changeMm2": -0.12,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "mouthUpperUpLeft": {
+       "areaMm2": 173.92,
+       "changeMm2": 0.24,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "mouthUpperUpRight": {
+       "areaMm2": 173.68,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "allEyeShapes": {
+       "areaMm2": 176.56,
+       "changeMm2": 2.88,
+       "middleColumnTopMm": 4.1,
+       "middleColumnBottomMm": -4.1
+      }
+     }
+    }
+   }
+  },
+  "e1_k08": {
+   "file": "e1_k08.film.glb",
+   "sha256": "e5ed7c74853ef9b3f155dfca48f02c902ff7c1e35c95c571b886478e2291c143",
+   "headPoints": 15756,
+   "shapesOfTheMixTheFileDoesNotHold": [],
+   "eyes": {
+    "eyeball_R": {
+     "atRestNoShape": {
+      "columnsEvery2MmRightOfTheMiddleTopBottomSeenMm": {
+       "-16": [
+        4.9,
+        -5.1,
+        10.2
+       ],
+       "-14": [
+        6.5,
+        -5.5,
+        12.2
+       ],
+       "-12": [
+        6.9,
+        -6.3,
+        13.4
+       ],
+       "-10": [
+        7.1,
+        -6.3,
+        13.6
+       ],
+       "-8": [
+        7.1,
+        -6.3,
+        13.6
+       ],
+       "-6": [
+        6.9,
+        -5.9,
+        13.0
+       ],
+       "-4": [
+        6.5,
+        -6.7,
+        13.4
+       ],
+       "-2": [
+        5.7,
+        -6.5,
+        12.4
+       ],
+       "+0": [
+        5.3,
+        -5.9,
+        11.4
+       ],
+       "+2": [
+        4.3,
+        -5.3,
+        9.8
+       ],
+       "+4": [
+        2.5,
+        -4.1,
+        6.8
+       ],
+       "+6": [
+        0.5,
+        -2.9,
+        3.6
+       ],
+       "+8": null,
+       "+10": null,
+       "+12": null,
+       "+14": null,
+       "+16": null
+      },
+      "areaMm2": 294.56,
+      "wideMm": 28.0,
+      "tallestColumnMm": 13.8,
+      "tallestColumnAtMmRightOfTheMiddle": -9.8,
+      "middleColumnMm": 11.4,
+      "middleColumnTopMm": 5.3,
+      "middleColumnBottomMm": -5.9,
+      "areaAboveTheMiddleRowMm2": 141.96,
+      "areaUnderTheMiddleRowMm2": 152.6,
+      "areaPicturesLeftOfTheMiddleColumnMm2": 242.84,
+      "areaPicturesRightOfTheMiddleColumnMm2": 51.72
+     },
+     "eyeShapesAlone": {
+      "columnsEvery2MmRightOfTheMiddleTopBottomSeenMm": {
+       "-16": [
+        4.3,
+        -5.3,
+        9.8
+       ],
+       "-14": [
+        5.9,
+        -5.3,
+        11.4
+       ],
+       "-12": [
+        6.7,
+        -5.9,
+        12.8
+       ],
+       "-10": [
+        6.9,
+        -6.3,
+        13.4
+       ],
+       "-8": [
+        6.7,
+        -6.5,
+        13.4
+       ],
+       "-6": [
+        6.7,
+        -6.1,
+        13.0
+       ],
+       "-4": [
+        6.1,
+        -5.9,
+        12.2
+       ],
+       "-2": [
+        6.1,
+        -6.9,
+        13.2
+       ],
+       "+0": [
+        5.1,
+        -6.5,
+        11.8
+       ],
+       "+2": [
+        4.5,
+        -5.7,
+        10.4
+       ],
+       "+4": [
+        3.9,
+        -4.9,
+        8.8
+       ],
+       "+6": [
+        1.1,
+        -3.3,
+        4.6
+       ],
+       "+8": null,
+       "+10": null,
+       "+12": null,
+       "+14": null,
+       "+16": null
+      },
+      "areaMm2": 296.6,
+      "wideMm": 28.6,
+      "tallestColumnMm": 13.4,
+      "tallestColumnAtMmRightOfTheMiddle": -10.4,
+      "middleColumnMm": 11.8,
+      "middleColumnTopMm": 5.1,
+      "middleColumnBottomMm": -6.5,
+      "areaAboveTheMiddleRowMm2": 138.72,
+      "areaUnderTheMiddleRowMm2": 157.88,
+      "areaPicturesLeftOfTheMiddleColumnMm2": 235.44,
+      "areaPicturesRightOfTheMiddleColumnMm2": 61.16
+     },
+     "theWholeMix": {
+      "columnsEvery2MmRightOfTheMiddleTopBottomSeenMm": {
+       "-16": [
+        1.7,
+        -2.7,
+        4.6
+       ],
+       "-14": [
+        3.7,
+        -2.7,
+        6.6
+       ],
+       "-12": [
+        4.3,
+        -2.9,
+        7.4
+       ],
+       "-10": [
+        4.7,
+        -2.9,
+        7.8
+       ],
+       "-8": [
+        4.9,
+        -3.1,
+        8.2
+       ],
+       "-6": [
+        4.9,
+        -3.7,
+        8.8
+       ],
+       "-4": [
+        4.7,
+        -3.5,
+        8.4
+       ],
+       "-2": [
+        4.3,
+        -2.7,
+        7.2
+       ],
+       "+0": [
+        3.5,
+        -2.3,
+        6.0
+       ],
+       "+2": [
+        2.5,
+        -1.7,
+        4.4
+       ],
+       "+4": [
+        3.5,
+        -1.1,
+        2.8
+       ],
+       "+6": [
+        -0.1,
+        -0.9,
+        1.0
+       ],
+       "+8": null,
+       "+10": null,
+       "+12": null,
+       "+14": null,
+       "+16": null
+      },
+      "areaMm2": 158.32,
+      "wideMm": 27.4,
+      "tallestColumnMm": 9.0,
+      "tallestColumnAtMmRightOfTheMiddle": -5.4,
+      "middleColumnMm": 6.0,
+      "middleColumnTopMm": 3.5,
+      "middleColumnBottomMm": -2.3,
+      "areaAboveTheMiddleRowMm2": 87.68,
+      "areaUnderTheMiddleRowMm2": 70.64,
+      "areaPicturesLeftOfTheMiddleColumnMm2": 135.0,
+      "areaPicturesRightOfTheMiddleColumnMm2": 23.32
+     },
+     "withOneShapeLeftOut": {
+      "browInnerUp": {
+       "areaMm2": 156.52,
+       "changeMm2": -1.8,
+       "middleColumnTopMm": 3.3,
+       "middleColumnBottomMm": -2.3
+      },
+      "browOuterUpLeft": {
+       "areaMm2": 158.32,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -2.3
+      },
+      "browOuterUpRight": {
+       "areaMm2": 153.36,
+       "changeMm2": -4.96,
+       "middleColumnTopMm": 3.3,
+       "middleColumnBottomMm": -2.3
+      },
+      "cheekSquintLeft": {
+       "areaMm2": 158.04,
+       "changeMm2": -0.28,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -2.3
+      },
+      "cheekSquintRight": {
+       "areaMm2": 283.0,
+       "changeMm2": 124.68,
+       "middleColumnTopMm": 5.1,
+       "middleColumnBottomMm": -5.5
+      },
+      "eyeBlinkLeft": {
+       "areaMm2": 158.32,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -2.3
+      },
+      "eyeBlinkRight": {
+       "areaMm2": 161.8,
+       "changeMm2": 3.48,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -2.3
+      },
+      "eyeLookDownLeft": {
+       "areaMm2": 158.32,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -2.3
+      },
+      "eyeLookDownRight": {
+       "areaMm2": 161.76,
+       "changeMm2": 3.44,
+       "middleColumnTopMm": 4.7,
+       "middleColumnBottomMm": -2.1
+      },
+      "eyeLookInRight": {
+       "areaMm2": 155.56,
+       "changeMm2": -2.76,
+       "middleColumnTopMm": 2.9,
+       "middleColumnBottomMm": -2.1
+      },
+      "eyeLookOutLeft": {
+       "areaMm2": 158.32,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -2.3
+      },
+      "jawOpen": {
+       "areaMm2": 157.44,
+       "changeMm2": -0.88,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -2.3
+      },
+      "mouthLowerDownLeft": {
+       "areaMm2": 158.32,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -2.3
+      },
+      "mouthLowerDownRight": {
+       "areaMm2": 158.32,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -2.3
+      },
+      "mouthSmileLeft": {
+       "areaMm2": 157.76,
+       "changeMm2": -0.56,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -2.3
+      },
+      "mouthSmileRight": {
+       "areaMm2": 176.16,
+       "changeMm2": 17.84,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -2.5
+      },
+      "mouthUpperUpLeft": {
+       "areaMm2": 158.28,
+       "changeMm2": -0.04,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -2.3
+      },
+      "mouthUpperUpRight": {
+       "areaMm2": 158.68,
+       "changeMm2": 0.36,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -2.3
+      },
+      "allEyeShapes": {
+       "areaMm2": 162.32,
+       "changeMm2": 4.0,
+       "middleColumnTopMm": 3.3,
+       "middleColumnBottomMm": -1.9
+      }
+     }
+    },
+    "eyeball_L": {
+     "atRestNoShape": {
+      "columnsEvery2MmRightOfTheMiddleTopBottomSeenMm": {
+       "-16": [
+        -0.3,
+        -5.3,
+        5.2
+       ],
+       "-14": [
+        1.9,
+        -5.7,
+        7.8
+       ],
+       "-12": [
+        3.3,
+        -6.1,
+        9.6
+       ],
+       "-10": [
+        4.7,
+        -6.3,
+        11.2
+       ],
+       "-8": [
+        5.5,
+        -6.7,
+        12.4
+       ],
+       "-6": [
+        5.9,
+        -7.5,
+        13.6
+       ],
+       "-4": [
+        5.9,
+        -7.7,
+        13.8
+       ],
+       "-2": [
+        5.9,
+        -7.7,
+        13.8
+       ],
+       "+0": [
+        5.9,
+        -7.3,
+        13.4
+       ],
+       "+2": [
+        5.5,
+        -8.1,
+        13.0
+       ],
+       "+4": [
+        4.9,
+        -7.3,
+        12.4
+       ],
+       "+6": [
+        5.1,
+        -7.5,
+        12.8
+       ],
+       "+8": [
+        4.3,
+        -6.7,
+        11.2
+       ],
+       "+10": [
+        2.9,
+        -5.1,
+        8.2
+       ],
+       "+12": [
+        0.3,
+        -4.7,
+        5.2
+       ],
+       "+14": [
+        -1.9,
+        -3.9,
+        2.2
+       ],
+       "+16": null
+      },
+      "areaMm2": 332.96,
+      "wideMm": 32.8,
+      "tallestColumnMm": 13.8,
+      "tallestColumnAtMmRightOfTheMiddle": -4.2,
+      "middleColumnMm": 13.4,
+      "middleColumnTopMm": 5.9,
+      "middleColumnBottomMm": -7.3,
+      "areaAboveTheMiddleRowMm2": 126.92,
+      "areaUnderTheMiddleRowMm2": 206.04,
+      "areaPicturesLeftOfTheMiddleColumnMm2": 189.0,
+      "areaPicturesRightOfTheMiddleColumnMm2": 143.96
+     },
+     "eyeShapesAlone": {
+      "columnsEvery2MmRightOfTheMiddleTopBottomSeenMm": {
+       "-16": [
+        -0.7,
+        -5.3,
+        4.8
+       ],
+       "-14": [
+        1.1,
+        -5.7,
+        7.0
+       ],
+       "-12": [
+        2.7,
+        -6.3,
+        9.2
+       ],
+       "-10": [
+        3.9,
+        -6.5,
+        10.6
+       ],
+       "-8": [
+        5.1,
+        -6.9,
+        12.2
+       ],
+       "-6": [
+        5.3,
+        -7.5,
+        13.0
+       ],
+       "-4": [
+        5.5,
+        -7.7,
+        13.4
+       ],
+       "-2": [
+        5.5,
+        -7.7,
+        13.4
+       ],
+       "+0": [
+        5.5,
+        -7.7,
+        13.4
+       ],
+       "+2": [
+        5.3,
+        -7.1,
+        12.6
+       ],
+       "+4": [
+        5.3,
+        -7.5,
+        13.0
+       ],
+       "+6": [
+        5.1,
+        -7.7,
+        13.0
+       ],
+       "+8": [
+        4.5,
+        -6.9,
+        11.6
+       ],
+       "+10": [
+        3.3,
+        -5.5,
+        9.0
+       ],
+       "+12": [
+        0.7,
+        -5.3,
+        6.2
+       ],
+       "+14": [
+        -0.7,
+        -4.7,
+        4.2
+       ],
+       "+16": null
+      },
+      "areaMm2": 335.76,
+      "wideMm": 33.8,
+      "tallestColumnMm": 13.4,
+      "tallestColumnAtMmRightOfTheMiddle": -4.8,
+      "middleColumnMm": 13.4,
+      "middleColumnTopMm": 5.5,
+      "middleColumnBottomMm": -7.7,
+      "areaAboveTheMiddleRowMm2": 119.6,
+      "areaUnderTheMiddleRowMm2": 216.16,
+      "areaPicturesLeftOfTheMiddleColumnMm2": 180.8,
+      "areaPicturesRightOfTheMiddleColumnMm2": 154.96
+     },
+     "theWholeMix": {
+      "columnsEvery2MmRightOfTheMiddleTopBottomSeenMm": {
+       "-16": [
+        -1.7,
+        -1.9,
+        0.4
+       ],
+       "-14": [
+        -0.5,
+        -2.5,
+        2.2
+       ],
+       "-12": [
+        1.3,
+        -2.7,
+        4.2
+       ],
+       "-10": [
+        2.9,
+        -3.3,
+        6.4
+       ],
+       "-8": [
+        3.7,
+        -4.1,
+        8.0
+       ],
+       "-6": [
+        3.7,
+        -4.5,
+        8.4
+       ],
+       "-4": [
+        3.9,
+        -4.5,
+        8.6
+       ],
+       "-2": [
+        3.9,
+        -4.5,
+        8.6
+       ],
+       "+0": [
+        3.7,
+        -4.5,
+        8.4
+       ],
+       "+2": [
+        3.5,
+        -3.9,
+        7.6
+       ],
+       "+4": [
+        3.1,
+        -3.1,
+        6.4
+       ],
+       "+6": [
+        2.1,
+        -3.3,
+        5.6
+       ],
+       "+8": [
+        0.7,
+        -3.5,
+        4.4
+       ],
+       "+10": [
+        0.1,
+        -3.3,
+        3.6
+       ],
+       "+12": [
+        -0.5,
+        -2.7,
+        2.4
+       ],
+       "+14": [
+        -1.1,
+        -1.7,
+        0.8
+       ],
+       "+16": null
+      },
+      "areaMm2": 173.68,
+      "wideMm": 33.0,
+      "tallestColumnMm": 8.8,
+      "tallestColumnAtMmRightOfTheMiddle": -3.8,
+      "middleColumnMm": 8.4,
+      "middleColumnTopMm": 3.7,
+      "middleColumnBottomMm": -4.5,
+      "areaAboveTheMiddleRowMm2": 67.88,
+      "areaUnderTheMiddleRowMm2": 105.8,
+      "areaPicturesLeftOfTheMiddleColumnMm2": 102.32,
+      "areaPicturesRightOfTheMiddleColumnMm2": 71.36
+     },
+     "withOneShapeLeftOut": {
+      "browInnerUp": {
+       "areaMm2": 172.36,
+       "changeMm2": -1.32,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "browOuterUpLeft": {
+       "areaMm2": 166.76,
+       "changeMm2": -6.92,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -4.5
+      },
+      "browOuterUpRight": {
+       "areaMm2": 173.68,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "cheekSquintLeft": {
+       "areaMm2": 325.12,
+       "changeMm2": 151.44,
+       "middleColumnTopMm": 5.5,
+       "middleColumnBottomMm": -7.3
+      },
+      "cheekSquintRight": {
+       "areaMm2": 173.6,
+       "changeMm2": -0.08,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "eyeBlinkLeft": {
+       "areaMm2": 176.72,
+       "changeMm2": 3.04,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "eyeBlinkRight": {
+       "areaMm2": 173.68,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "eyeLookDownLeft": {
+       "areaMm2": 177.6,
+       "changeMm2": 3.92,
+       "middleColumnTopMm": 3.9,
+       "middleColumnBottomMm": -4.3
+      },
+      "eyeLookDownRight": {
+       "areaMm2": 173.68,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "eyeLookInRight": {
+       "areaMm2": 173.68,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "eyeLookOutLeft": {
+       "areaMm2": 168.28,
+       "changeMm2": -5.4,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.3
+      },
+      "jawOpen": {
+       "areaMm2": 173.0,
+       "changeMm2": -0.68,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "mouthLowerDownLeft": {
+       "areaMm2": 173.68,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "mouthLowerDownRight": {
+       "areaMm2": 173.68,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "mouthSmileLeft": {
+       "areaMm2": 190.0,
+       "changeMm2": 16.32,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.7
+      },
+      "mouthSmileRight": {
+       "areaMm2": 173.56,
+       "changeMm2": -0.12,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "mouthUpperUpLeft": {
+       "areaMm2": 173.92,
+       "changeMm2": 0.24,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "mouthUpperUpRight": {
+       "areaMm2": 173.68,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "allEyeShapes": {
+       "areaMm2": 176.56,
+       "changeMm2": 2.88,
+       "middleColumnTopMm": 4.1,
+       "middleColumnBottomMm": -4.1
+      }
+     }
+    }
+   }
+  },
+  "e1_k07": {
+   "file": "e1_k07.film.glb",
+   "sha256": "c3a885ca67bc6bde63900351839c3167be5fcc1f0e76d9bae4a9fc8d1653cdaa",
+   "headPoints": 15756,
+   "shapesOfTheMixTheFileDoesNotHold": [],
+   "eyes": {
+    "eyeball_R": {
+     "atRestNoShape": {
+      "columnsEvery2MmRightOfTheMiddleTopBottomSeenMm": {
+       "-16": [
+        4.9,
+        -5.1,
+        10.2
+       ],
+       "-14": [
+        6.5,
+        -5.5,
+        12.2
+       ],
+       "-12": [
+        6.9,
+        -6.3,
+        13.4
+       ],
+       "-10": [
+        7.1,
+        -6.3,
+        13.6
+       ],
+       "-8": [
+        7.1,
+        -6.3,
+        13.6
+       ],
+       "-6": [
+        6.9,
+        -5.9,
+        13.0
+       ],
+       "-4": [
+        6.5,
+        -6.7,
+        13.4
+       ],
+       "-2": [
+        5.7,
+        -6.5,
+        12.4
+       ],
+       "+0": [
+        5.3,
+        -5.9,
+        11.4
+       ],
+       "+2": [
+        4.3,
+        -5.3,
+        9.8
+       ],
+       "+4": [
+        2.5,
+        -4.1,
+        6.8
+       ],
+       "+6": [
+        0.5,
+        -2.9,
+        3.6
+       ],
+       "+8": null,
+       "+10": null,
+       "+12": null,
+       "+14": null,
+       "+16": null
+      },
+      "areaMm2": 294.56,
+      "wideMm": 28.0,
+      "tallestColumnMm": 13.8,
+      "tallestColumnAtMmRightOfTheMiddle": -9.8,
+      "middleColumnMm": 11.4,
+      "middleColumnTopMm": 5.3,
+      "middleColumnBottomMm": -5.9,
+      "areaAboveTheMiddleRowMm2": 141.96,
+      "areaUnderTheMiddleRowMm2": 152.6,
+      "areaPicturesLeftOfTheMiddleColumnMm2": 242.84,
+      "areaPicturesRightOfTheMiddleColumnMm2": 51.72
+     },
+     "eyeShapesAlone": {
+      "columnsEvery2MmRightOfTheMiddleTopBottomSeenMm": {
+       "-16": [
+        4.3,
+        -5.3,
+        9.8
+       ],
+       "-14": [
+        5.9,
+        -5.3,
+        11.4
+       ],
+       "-12": [
+        6.7,
+        -5.9,
+        12.8
+       ],
+       "-10": [
+        6.9,
+        -6.3,
+        13.4
+       ],
+       "-8": [
+        6.7,
+        -6.5,
+        13.4
+       ],
+       "-6": [
+        6.7,
+        -6.1,
+        13.0
+       ],
+       "-4": [
+        6.1,
+        -5.9,
+        12.2
+       ],
+       "-2": [
+        6.1,
+        -6.9,
+        13.2
+       ],
+       "+0": [
+        5.1,
+        -6.5,
+        11.8
+       ],
+       "+2": [
+        4.5,
+        -5.7,
+        10.4
+       ],
+       "+4": [
+        3.9,
+        -4.9,
+        8.8
+       ],
+       "+6": [
+        1.1,
+        -3.3,
+        4.6
+       ],
+       "+8": null,
+       "+10": null,
+       "+12": null,
+       "+14": null,
+       "+16": null
+      },
+      "areaMm2": 296.6,
+      "wideMm": 28.6,
+      "tallestColumnMm": 13.4,
+      "tallestColumnAtMmRightOfTheMiddle": -10.4,
+      "middleColumnMm": 11.8,
+      "middleColumnTopMm": 5.1,
+      "middleColumnBottomMm": -6.5,
+      "areaAboveTheMiddleRowMm2": 138.72,
+      "areaUnderTheMiddleRowMm2": 157.88,
+      "areaPicturesLeftOfTheMiddleColumnMm2": 235.44,
+      "areaPicturesRightOfTheMiddleColumnMm2": 61.16
+     },
+     "theWholeMix": {
+      "columnsEvery2MmRightOfTheMiddleTopBottomSeenMm": {
+       "-16": [
+        1.7,
+        -3.1,
+        5.0
+       ],
+       "-14": [
+        3.7,
+        -3.1,
+        7.0
+       ],
+       "-12": [
+        4.3,
+        -3.1,
+        7.6
+       ],
+       "-10": [
+        4.7,
+        -3.3,
+        8.2
+       ],
+       "-8": [
+        4.9,
+        -3.5,
+        8.6
+       ],
+       "-6": [
+        4.9,
+        -3.9,
+        9.0
+       ],
+       "-4": [
+        4.7,
+        -3.7,
+        8.6
+       ],
+       "-2": [
+        4.3,
+        -2.9,
+        7.4
+       ],
+       "+0": [
+        3.5,
+        -2.5,
+        6.2
+       ],
+       "+2": [
+        2.5,
+        -2.1,
+        4.8
+       ],
+       "+4": [
+        3.5,
+        -1.7,
+        3.4
+       ],
+       "+6": [
+        -0.1,
+        -1.1,
+        1.2
+       ],
+       "+8": null,
+       "+10": null,
+       "+12": null,
+       "+14": null,
+       "+16": null
+      },
+      "areaMm2": 165.76,
+      "wideMm": 27.4,
+      "tallestColumnMm": 9.2,
+      "tallestColumnAtMmRightOfTheMiddle": -5.8,
+      "middleColumnMm": 6.2,
+      "middleColumnTopMm": 3.5,
+      "middleColumnBottomMm": -2.5,
+      "areaAboveTheMiddleRowMm2": 87.68,
+      "areaUnderTheMiddleRowMm2": 78.08,
+      "areaPicturesLeftOfTheMiddleColumnMm2": 140.32,
+      "areaPicturesRightOfTheMiddleColumnMm2": 25.44
+     },
+     "withOneShapeLeftOut": {
+      "browInnerUp": {
+       "areaMm2": 163.76,
+       "changeMm2": -2.0,
+       "middleColumnTopMm": 3.3,
+       "middleColumnBottomMm": -2.5
+      },
+      "browOuterUpLeft": {
+       "areaMm2": 165.76,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -2.5
+      },
+      "browOuterUpRight": {
+       "areaMm2": 161.04,
+       "changeMm2": -4.72,
+       "middleColumnTopMm": 3.3,
+       "middleColumnBottomMm": -2.5
+      },
+      "cheekSquintLeft": {
+       "areaMm2": 165.2,
+       "changeMm2": -0.56,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -2.5
+      },
+      "cheekSquintRight": {
+       "areaMm2": 283.0,
+       "changeMm2": 117.24,
+       "middleColumnTopMm": 5.1,
+       "middleColumnBottomMm": -5.5
+      },
+      "eyeBlinkLeft": {
+       "areaMm2": 165.76,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -2.5
+      },
+      "eyeBlinkRight": {
+       "areaMm2": 169.56,
+       "changeMm2": 3.8,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -2.5
+      },
+      "eyeLookDownLeft": {
+       "areaMm2": 165.76,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -2.5
+      },
+      "eyeLookDownRight": {
+       "areaMm2": 168.64,
+       "changeMm2": 2.88,
+       "middleColumnTopMm": 4.7,
+       "middleColumnBottomMm": -2.3
+      },
+      "eyeLookInRight": {
+       "areaMm2": 162.52,
+       "changeMm2": -3.24,
+       "middleColumnTopMm": 2.9,
+       "middleColumnBottomMm": -2.3
+      },
+      "eyeLookOutLeft": {
+       "areaMm2": 165.76,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -2.5
+      },
+      "jawOpen": {
+       "areaMm2": 164.56,
+       "changeMm2": -1.2,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -2.5
+      },
+      "mouthLowerDownLeft": {
+       "areaMm2": 165.76,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -2.5
+      },
+      "mouthLowerDownRight": {
+       "areaMm2": 165.76,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -2.5
+      },
+      "mouthSmileLeft": {
+       "areaMm2": 164.96,
+       "changeMm2": -0.8,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -2.5
+      },
+      "mouthSmileRight": {
+       "areaMm2": 184.2,
+       "changeMm2": 18.44,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -2.7
+      },
+      "mouthUpperUpLeft": {
+       "areaMm2": 165.72,
+       "changeMm2": -0.04,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -2.5
+      },
+      "mouthUpperUpRight": {
+       "areaMm2": 166.44,
+       "changeMm2": 0.68,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -2.5
+      },
+      "allEyeShapes": {
+       "areaMm2": 169.4,
+       "changeMm2": 3.64,
+       "middleColumnTopMm": 3.3,
+       "middleColumnBottomMm": -2.1
+      }
+     }
+    },
+    "eyeball_L": {
+     "atRestNoShape": {
+      "columnsEvery2MmRightOfTheMiddleTopBottomSeenMm": {
+       "-16": [
+        -0.3,
+        -5.3,
+        5.2
+       ],
+       "-14": [
+        1.9,
+        -5.7,
+        7.8
+       ],
+       "-12": [
+        3.3,
+        -6.1,
+        9.6
+       ],
+       "-10": [
+        4.7,
+        -6.3,
+        11.2
+       ],
+       "-8": [
+        5.5,
+        -6.7,
+        12.4
+       ],
+       "-6": [
+        5.9,
+        -7.5,
+        13.6
+       ],
+       "-4": [
+        5.9,
+        -7.7,
+        13.8
+       ],
+       "-2": [
+        5.9,
+        -7.7,
+        13.8
+       ],
+       "+0": [
+        5.9,
+        -7.3,
+        13.4
+       ],
+       "+2": [
+        5.5,
+        -8.1,
+        13.0
+       ],
+       "+4": [
+        4.9,
+        -7.3,
+        12.4
+       ],
+       "+6": [
+        5.1,
+        -7.5,
+        12.8
+       ],
+       "+8": [
+        4.3,
+        -6.7,
+        11.2
+       ],
+       "+10": [
+        2.9,
+        -5.1,
+        8.2
+       ],
+       "+12": [
+        0.3,
+        -4.7,
+        5.2
+       ],
+       "+14": [
+        -1.9,
+        -3.9,
+        2.2
+       ],
+       "+16": null
+      },
+      "areaMm2": 332.96,
+      "wideMm": 32.8,
+      "tallestColumnMm": 13.8,
+      "tallestColumnAtMmRightOfTheMiddle": -4.2,
+      "middleColumnMm": 13.4,
+      "middleColumnTopMm": 5.9,
+      "middleColumnBottomMm": -7.3,
+      "areaAboveTheMiddleRowMm2": 126.92,
+      "areaUnderTheMiddleRowMm2": 206.04,
+      "areaPicturesLeftOfTheMiddleColumnMm2": 189.0,
+      "areaPicturesRightOfTheMiddleColumnMm2": 143.96
+     },
+     "eyeShapesAlone": {
+      "columnsEvery2MmRightOfTheMiddleTopBottomSeenMm": {
+       "-16": [
+        -0.7,
+        -5.3,
+        4.8
+       ],
+       "-14": [
+        1.1,
+        -5.7,
+        7.0
+       ],
+       "-12": [
+        2.7,
+        -6.3,
+        9.2
+       ],
+       "-10": [
+        3.9,
+        -6.5,
+        10.6
+       ],
+       "-8": [
+        5.1,
+        -6.9,
+        12.2
+       ],
+       "-6": [
+        5.3,
+        -7.5,
+        13.0
+       ],
+       "-4": [
+        5.5,
+        -7.7,
+        13.4
+       ],
+       "-2": [
+        5.5,
+        -7.7,
+        13.4
+       ],
+       "+0": [
+        5.5,
+        -7.7,
+        13.4
+       ],
+       "+2": [
+        5.3,
+        -7.1,
+        12.6
+       ],
+       "+4": [
+        5.3,
+        -7.5,
+        13.0
+       ],
+       "+6": [
+        5.1,
+        -7.7,
+        13.0
+       ],
+       "+8": [
+        4.5,
+        -6.9,
+        11.6
+       ],
+       "+10": [
+        3.3,
+        -5.5,
+        9.0
+       ],
+       "+12": [
+        0.7,
+        -5.3,
+        6.2
+       ],
+       "+14": [
+        -0.7,
+        -4.7,
+        4.2
+       ],
+       "+16": null
+      },
+      "areaMm2": 335.76,
+      "wideMm": 33.8,
+      "tallestColumnMm": 13.4,
+      "tallestColumnAtMmRightOfTheMiddle": -4.8,
+      "middleColumnMm": 13.4,
+      "middleColumnTopMm": 5.5,
+      "middleColumnBottomMm": -7.7,
+      "areaAboveTheMiddleRowMm2": 119.6,
+      "areaUnderTheMiddleRowMm2": 216.16,
+      "areaPicturesLeftOfTheMiddleColumnMm2": 180.8,
+      "areaPicturesRightOfTheMiddleColumnMm2": 154.96
+     },
+     "theWholeMix": {
+      "columnsEvery2MmRightOfTheMiddleTopBottomSeenMm": {
+       "-16": [
+        -1.7,
+        -1.9,
+        0.4
+       ],
+       "-14": [
+        -0.5,
+        -2.5,
+        2.2
+       ],
+       "-12": [
+        1.3,
+        -2.7,
+        4.2
+       ],
+       "-10": [
+        2.9,
+        -3.3,
+        6.4
+       ],
+       "-8": [
+        3.7,
+        -4.1,
+        8.0
+       ],
+       "-6": [
+        3.7,
+        -4.5,
+        8.4
+       ],
+       "-4": [
+        3.9,
+        -4.5,
+        8.6
+       ],
+       "-2": [
+        3.9,
+        -4.5,
+        8.6
+       ],
+       "+0": [
+        3.7,
+        -4.5,
+        8.4
+       ],
+       "+2": [
+        3.5,
+        -3.9,
+        7.6
+       ],
+       "+4": [
+        3.1,
+        -3.1,
+        6.4
+       ],
+       "+6": [
+        2.1,
+        -3.3,
+        5.6
+       ],
+       "+8": [
+        0.7,
+        -3.5,
+        4.4
+       ],
+       "+10": [
+        0.1,
+        -3.3,
+        3.6
+       ],
+       "+12": [
+        -0.5,
+        -2.7,
+        2.4
+       ],
+       "+14": [
+        -1.1,
+        -1.7,
+        0.8
+       ],
+       "+16": null
+      },
+      "areaMm2": 173.68,
+      "wideMm": 33.0,
+      "tallestColumnMm": 8.8,
+      "tallestColumnAtMmRightOfTheMiddle": -3.8,
+      "middleColumnMm": 8.4,
+      "middleColumnTopMm": 3.7,
+      "middleColumnBottomMm": -4.5,
+      "areaAboveTheMiddleRowMm2": 67.88,
+      "areaUnderTheMiddleRowMm2": 105.8,
+      "areaPicturesLeftOfTheMiddleColumnMm2": 102.32,
+      "areaPicturesRightOfTheMiddleColumnMm2": 71.36
+     },
+     "withOneShapeLeftOut": {
+      "browInnerUp": {
+       "areaMm2": 172.36,
+       "changeMm2": -1.32,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "browOuterUpLeft": {
+       "areaMm2": 166.76,
+       "changeMm2": -6.92,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -4.5
+      },
+      "browOuterUpRight": {
+       "areaMm2": 173.68,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "cheekSquintLeft": {
+       "areaMm2": 325.12,
+       "changeMm2": 151.44,
+       "middleColumnTopMm": 5.5,
+       "middleColumnBottomMm": -7.3
+      },
+      "cheekSquintRight": {
+       "areaMm2": 173.6,
+       "changeMm2": -0.08,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "eyeBlinkLeft": {
+       "areaMm2": 176.72,
+       "changeMm2": 3.04,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "eyeBlinkRight": {
+       "areaMm2": 173.68,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "eyeLookDownLeft": {
+       "areaMm2": 177.6,
+       "changeMm2": 3.92,
+       "middleColumnTopMm": 3.9,
+       "middleColumnBottomMm": -4.3
+      },
+      "eyeLookDownRight": {
+       "areaMm2": 173.68,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "eyeLookInRight": {
+       "areaMm2": 173.68,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "eyeLookOutLeft": {
+       "areaMm2": 168.28,
+       "changeMm2": -5.4,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.3
+      },
+      "jawOpen": {
+       "areaMm2": 173.0,
+       "changeMm2": -0.68,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "mouthLowerDownLeft": {
+       "areaMm2": 173.68,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "mouthLowerDownRight": {
+       "areaMm2": 173.68,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "mouthSmileLeft": {
+       "areaMm2": 190.0,
+       "changeMm2": 16.32,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.7
+      },
+      "mouthSmileRight": {
+       "areaMm2": 173.56,
+       "changeMm2": -0.12,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "mouthUpperUpLeft": {
+       "areaMm2": 173.92,
+       "changeMm2": 0.24,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "mouthUpperUpRight": {
+       "areaMm2": 173.68,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "allEyeShapes": {
+       "areaMm2": 176.56,
+       "changeMm2": 2.88,
+       "middleColumnTopMm": 4.1,
+       "middleColumnBottomMm": -4.1
+      }
+     }
+    }
+   }
+  },
+  "e1_k06": {
+   "file": "e1_k06.film.glb",
+   "sha256": "4dbce5f586a212b256953a86b82677b1b726d95815027c2fbc4e931e45637381",
+   "headPoints": 15756,
+   "shapesOfTheMixTheFileDoesNotHold": [],
+   "eyes": {
+    "eyeball_R": {
+     "atRestNoShape": {
+      "columnsEvery2MmRightOfTheMiddleTopBottomSeenMm": {
+       "-16": [
+        4.9,
+        -5.1,
+        10.2
+       ],
+       "-14": [
+        6.5,
+        -5.5,
+        12.2
+       ],
+       "-12": [
+        6.9,
+        -6.3,
+        13.4
+       ],
+       "-10": [
+        7.1,
+        -6.3,
+        13.6
+       ],
+       "-8": [
+        7.1,
+        -6.3,
+        13.6
+       ],
+       "-6": [
+        6.9,
+        -5.9,
+        13.0
+       ],
+       "-4": [
+        6.5,
+        -6.7,
+        13.4
+       ],
+       "-2": [
+        5.7,
+        -6.5,
+        12.4
+       ],
+       "+0": [
+        5.3,
+        -5.9,
+        11.4
+       ],
+       "+2": [
+        4.3,
+        -5.3,
+        9.8
+       ],
+       "+4": [
+        2.5,
+        -4.1,
+        6.8
+       ],
+       "+6": [
+        0.5,
+        -2.9,
+        3.6
+       ],
+       "+8": null,
+       "+10": null,
+       "+12": null,
+       "+14": null,
+       "+16": null
+      },
+      "areaMm2": 294.56,
+      "wideMm": 28.0,
+      "tallestColumnMm": 13.8,
+      "tallestColumnAtMmRightOfTheMiddle": -9.8,
+      "middleColumnMm": 11.4,
+      "middleColumnTopMm": 5.3,
+      "middleColumnBottomMm": -5.9,
+      "areaAboveTheMiddleRowMm2": 141.96,
+      "areaUnderTheMiddleRowMm2": 152.6,
+      "areaPicturesLeftOfTheMiddleColumnMm2": 242.84,
+      "areaPicturesRightOfTheMiddleColumnMm2": 51.72
+     },
+     "eyeShapesAlone": {
+      "columnsEvery2MmRightOfTheMiddleTopBottomSeenMm": {
+       "-16": [
+        4.3,
+        -5.3,
+        9.8
+       ],
+       "-14": [
+        5.9,
+        -5.3,
+        11.4
+       ],
+       "-12": [
+        6.7,
+        -5.9,
+        12.8
+       ],
+       "-10": [
+        6.9,
+        -6.3,
+        13.4
+       ],
+       "-8": [
+        6.7,
+        -6.5,
+        13.4
+       ],
+       "-6": [
+        6.7,
+        -6.1,
+        13.0
+       ],
+       "-4": [
+        6.1,
+        -5.9,
+        12.2
+       ],
+       "-2": [
+        6.1,
+        -6.9,
+        13.2
+       ],
+       "+0": [
+        5.1,
+        -6.5,
+        11.8
+       ],
+       "+2": [
+        4.5,
+        -5.7,
+        10.4
+       ],
+       "+4": [
+        3.9,
+        -4.9,
+        8.8
+       ],
+       "+6": [
+        1.1,
+        -3.3,
+        4.6
+       ],
+       "+8": null,
+       "+10": null,
+       "+12": null,
+       "+14": null,
+       "+16": null
+      },
+      "areaMm2": 296.6,
+      "wideMm": 28.6,
+      "tallestColumnMm": 13.4,
+      "tallestColumnAtMmRightOfTheMiddle": -10.4,
+      "middleColumnMm": 11.8,
+      "middleColumnTopMm": 5.1,
+      "middleColumnBottomMm": -6.5,
+      "areaAboveTheMiddleRowMm2": 138.72,
+      "areaUnderTheMiddleRowMm2": 157.88,
+      "areaPicturesLeftOfTheMiddleColumnMm2": 235.44,
+      "areaPicturesRightOfTheMiddleColumnMm2": 61.16
+     },
+     "theWholeMix": {
+      "columnsEvery2MmRightOfTheMiddleTopBottomSeenMm": {
+       "-16": [
+        1.7,
+        -3.3,
+        5.2
+       ],
+       "-14": [
+        3.7,
+        -3.3,
+        7.2
+       ],
+       "-12": [
+        4.3,
+        -3.5,
+        8.0
+       ],
+       "-10": [
+        4.7,
+        -3.5,
+        8.4
+       ],
+       "-8": [
+        4.9,
+        -3.7,
+        8.8
+       ],
+       "-6": [
+        4.9,
+        -4.3,
+        9.4
+       ],
+       "-4": [
+        4.7,
+        -3.9,
+        8.8
+       ],
+       "-2": [
+        4.3,
+        -3.1,
+        7.6
+       ],
+       "+0": [
+        3.5,
+        -2.7,
+        6.4
+       ],
+       "+2": [
+        2.5,
+        -2.5,
+        5.2
+       ],
+       "+4": [
+        3.5,
+        -2.1,
+        3.8
+       ],
+       "+6": [
+        -0.1,
+        -1.3,
+        1.4
+       ],
+       "+8": null,
+       "+10": null,
+       "+12": null,
+       "+14": null,
+       "+16": null
+      },
+      "areaMm2": 173.52,
+      "wideMm": 27.6,
+      "tallestColumnMm": 9.4,
+      "tallestColumnAtMmRightOfTheMiddle": -6.2,
+      "middleColumnMm": 6.4,
+      "middleColumnTopMm": 3.5,
+      "middleColumnBottomMm": -2.7,
+      "areaAboveTheMiddleRowMm2": 87.68,
+      "areaUnderTheMiddleRowMm2": 85.84,
+      "areaPicturesLeftOfTheMiddleColumnMm2": 145.92,
+      "areaPicturesRightOfTheMiddleColumnMm2": 27.6
+     },
+     "withOneShapeLeftOut": {
+      "browInnerUp": {
+       "areaMm2": 171.72,
+       "changeMm2": -1.8,
+       "middleColumnTopMm": 3.3,
+       "middleColumnBottomMm": -2.7
+      },
+      "browOuterUpLeft": {
+       "areaMm2": 173.52,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -2.7
+      },
+      "browOuterUpRight": {
+       "areaMm2": 168.36,
+       "changeMm2": -5.16,
+       "middleColumnTopMm": 3.3,
+       "middleColumnBottomMm": -2.7
+      },
+      "cheekSquintLeft": {
+       "areaMm2": 172.92,
+       "changeMm2": -0.6,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -2.7
+      },
+      "cheekSquintRight": {
+       "areaMm2": 283.0,
+       "changeMm2": 109.48,
+       "middleColumnTopMm": 5.1,
+       "middleColumnBottomMm": -5.5
+      },
+      "eyeBlinkLeft": {
+       "areaMm2": 173.52,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -2.7
+      },
+      "eyeBlinkRight": {
+       "areaMm2": 176.8,
+       "changeMm2": 3.28,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -2.7
+      },
+      "eyeLookDownLeft": {
+       "areaMm2": 173.52,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -2.7
+      },
+      "eyeLookDownRight": {
+       "areaMm2": 176.32,
+       "changeMm2": 2.8,
+       "middleColumnTopMm": 4.7,
+       "middleColumnBottomMm": -2.5
+      },
+      "eyeLookInRight": {
+       "areaMm2": 169.64,
+       "changeMm2": -3.88,
+       "middleColumnTopMm": 2.9,
+       "middleColumnBottomMm": -2.5
+      },
+      "eyeLookOutLeft": {
+       "areaMm2": 173.52,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -2.7
+      },
+      "jawOpen": {
+       "areaMm2": 172.28,
+       "changeMm2": -1.24,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -2.7
+      },
+      "mouthLowerDownLeft": {
+       "areaMm2": 173.52,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -2.7
+      },
+      "mouthLowerDownRight": {
+       "areaMm2": 173.52,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -2.7
+      },
+      "mouthSmileLeft": {
+       "areaMm2": 172.68,
+       "changeMm2": -0.84,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -2.7
+      },
+      "mouthSmileRight": {
+       "areaMm2": 192.04,
+       "changeMm2": 18.52,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -3.1
+      },
+      "mouthUpperUpLeft": {
+       "areaMm2": 173.48,
+       "changeMm2": -0.04,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -2.7
+      },
+      "mouthUpperUpRight": {
+       "areaMm2": 173.92,
+       "changeMm2": 0.4,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -2.7
+      },
+      "allEyeShapes": {
+       "areaMm2": 176.32,
+       "changeMm2": 2.8,
+       "middleColumnTopMm": 3.3,
+       "middleColumnBottomMm": -2.3
+      }
+     }
+    },
+    "eyeball_L": {
+     "atRestNoShape": {
+      "columnsEvery2MmRightOfTheMiddleTopBottomSeenMm": {
+       "-16": [
+        -0.3,
+        -5.3,
+        5.2
+       ],
+       "-14": [
+        1.9,
+        -5.7,
+        7.8
+       ],
+       "-12": [
+        3.3,
+        -6.1,
+        9.6
+       ],
+       "-10": [
+        4.7,
+        -6.3,
+        11.2
+       ],
+       "-8": [
+        5.5,
+        -6.7,
+        12.4
+       ],
+       "-6": [
+        5.9,
+        -7.5,
+        13.6
+       ],
+       "-4": [
+        5.9,
+        -7.7,
+        13.8
+       ],
+       "-2": [
+        5.9,
+        -7.7,
+        13.8
+       ],
+       "+0": [
+        5.9,
+        -7.3,
+        13.4
+       ],
+       "+2": [
+        5.5,
+        -8.1,
+        13.0
+       ],
+       "+4": [
+        4.9,
+        -7.3,
+        12.4
+       ],
+       "+6": [
+        5.1,
+        -7.5,
+        12.8
+       ],
+       "+8": [
+        4.3,
+        -6.7,
+        11.2
+       ],
+       "+10": [
+        2.9,
+        -5.1,
+        8.2
+       ],
+       "+12": [
+        0.3,
+        -4.7,
+        5.2
+       ],
+       "+14": [
+        -1.9,
+        -3.9,
+        2.2
+       ],
+       "+16": null
+      },
+      "areaMm2": 332.96,
+      "wideMm": 32.8,
+      "tallestColumnMm": 13.8,
+      "tallestColumnAtMmRightOfTheMiddle": -4.2,
+      "middleColumnMm": 13.4,
+      "middleColumnTopMm": 5.9,
+      "middleColumnBottomMm": -7.3,
+      "areaAboveTheMiddleRowMm2": 126.92,
+      "areaUnderTheMiddleRowMm2": 206.04,
+      "areaPicturesLeftOfTheMiddleColumnMm2": 189.0,
+      "areaPicturesRightOfTheMiddleColumnMm2": 143.96
+     },
+     "eyeShapesAlone": {
+      "columnsEvery2MmRightOfTheMiddleTopBottomSeenMm": {
+       "-16": [
+        -0.7,
+        -5.3,
+        4.8
+       ],
+       "-14": [
+        1.1,
+        -5.7,
+        7.0
+       ],
+       "-12": [
+        2.7,
+        -6.3,
+        9.2
+       ],
+       "-10": [
+        3.9,
+        -6.5,
+        10.6
+       ],
+       "-8": [
+        5.1,
+        -6.9,
+        12.2
+       ],
+       "-6": [
+        5.3,
+        -7.5,
+        13.0
+       ],
+       "-4": [
+        5.5,
+        -7.7,
+        13.4
+       ],
+       "-2": [
+        5.5,
+        -7.7,
+        13.4
+       ],
+       "+0": [
+        5.5,
+        -7.7,
+        13.4
+       ],
+       "+2": [
+        5.3,
+        -7.1,
+        12.6
+       ],
+       "+4": [
+        5.3,
+        -7.5,
+        13.0
+       ],
+       "+6": [
+        5.1,
+        -7.7,
+        13.0
+       ],
+       "+8": [
+        4.5,
+        -6.9,
+        11.6
+       ],
+       "+10": [
+        3.3,
+        -5.5,
+        9.0
+       ],
+       "+12": [
+        0.7,
+        -5.3,
+        6.2
+       ],
+       "+14": [
+        -0.7,
+        -4.7,
+        4.2
+       ],
+       "+16": null
+      },
+      "areaMm2": 335.76,
+      "wideMm": 33.8,
+      "tallestColumnMm": 13.4,
+      "tallestColumnAtMmRightOfTheMiddle": -4.8,
+      "middleColumnMm": 13.4,
+      "middleColumnTopMm": 5.5,
+      "middleColumnBottomMm": -7.7,
+      "areaAboveTheMiddleRowMm2": 119.6,
+      "areaUnderTheMiddleRowMm2": 216.16,
+      "areaPicturesLeftOfTheMiddleColumnMm2": 180.8,
+      "areaPicturesRightOfTheMiddleColumnMm2": 154.96
+     },
+     "theWholeMix": {
+      "columnsEvery2MmRightOfTheMiddleTopBottomSeenMm": {
+       "-16": [
+        -1.7,
+        -1.9,
+        0.4
+       ],
+       "-14": [
+        -0.5,
+        -2.5,
+        2.2
+       ],
+       "-12": [
+        1.3,
+        -2.7,
+        4.2
+       ],
+       "-10": [
+        2.9,
+        -3.3,
+        6.4
+       ],
+       "-8": [
+        3.7,
+        -4.1,
+        8.0
+       ],
+       "-6": [
+        3.7,
+        -4.5,
+        8.4
+       ],
+       "-4": [
+        3.9,
+        -4.5,
+        8.6
+       ],
+       "-2": [
+        3.9,
+        -4.5,
+        8.6
+       ],
+       "+0": [
+        3.7,
+        -4.5,
+        8.4
+       ],
+       "+2": [
+        3.5,
+        -3.9,
+        7.6
+       ],
+       "+4": [
+        3.1,
+        -3.1,
+        6.4
+       ],
+       "+6": [
+        2.1,
+        -3.3,
+        5.6
+       ],
+       "+8": [
+        0.7,
+        -3.5,
+        4.4
+       ],
+       "+10": [
+        0.1,
+        -3.3,
+        3.6
+       ],
+       "+12": [
+        -0.5,
+        -2.7,
+        2.4
+       ],
+       "+14": [
+        -1.1,
+        -1.7,
+        0.8
+       ],
+       "+16": null
+      },
+      "areaMm2": 173.68,
+      "wideMm": 33.0,
+      "tallestColumnMm": 8.8,
+      "tallestColumnAtMmRightOfTheMiddle": -3.8,
+      "middleColumnMm": 8.4,
+      "middleColumnTopMm": 3.7,
+      "middleColumnBottomMm": -4.5,
+      "areaAboveTheMiddleRowMm2": 67.88,
+      "areaUnderTheMiddleRowMm2": 105.8,
+      "areaPicturesLeftOfTheMiddleColumnMm2": 102.32,
+      "areaPicturesRightOfTheMiddleColumnMm2": 71.36
+     },
+     "withOneShapeLeftOut": {
+      "browInnerUp": {
+       "areaMm2": 172.36,
+       "changeMm2": -1.32,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "browOuterUpLeft": {
+       "areaMm2": 166.76,
+       "changeMm2": -6.92,
+       "middleColumnTopMm": 3.5,
+       "middleColumnBottomMm": -4.5
+      },
+      "browOuterUpRight": {
+       "areaMm2": 173.68,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "cheekSquintLeft": {
+       "areaMm2": 325.12,
+       "changeMm2": 151.44,
+       "middleColumnTopMm": 5.5,
+       "middleColumnBottomMm": -7.3
+      },
+      "cheekSquintRight": {
+       "areaMm2": 173.6,
+       "changeMm2": -0.08,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "eyeBlinkLeft": {
+       "areaMm2": 176.72,
+       "changeMm2": 3.04,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "eyeBlinkRight": {
+       "areaMm2": 173.68,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "eyeLookDownLeft": {
+       "areaMm2": 177.6,
+       "changeMm2": 3.92,
+       "middleColumnTopMm": 3.9,
+       "middleColumnBottomMm": -4.3
+      },
+      "eyeLookDownRight": {
+       "areaMm2": 173.68,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "eyeLookInRight": {
+       "areaMm2": 173.68,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "eyeLookOutLeft": {
+       "areaMm2": 168.28,
+       "changeMm2": -5.4,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.3
+      },
+      "jawOpen": {
+       "areaMm2": 173.0,
+       "changeMm2": -0.68,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "mouthLowerDownLeft": {
+       "areaMm2": 173.68,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "mouthLowerDownRight": {
+       "areaMm2": 173.68,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "mouthSmileLeft": {
+       "areaMm2": 190.0,
+       "changeMm2": 16.32,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.7
+      },
+      "mouthSmileRight": {
+       "areaMm2": 173.56,
+       "changeMm2": -0.12,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "mouthUpperUpLeft": {
+       "areaMm2": 173.92,
+       "changeMm2": 0.24,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "mouthUpperUpRight": {
+       "areaMm2": 173.68,
+       "changeMm2": 0.0,
+       "middleColumnTopMm": 3.7,
+       "middleColumnBottomMm": -4.5
+      },
+      "allEyeShapes": {
+       "areaMm2": 176.56,
+       "changeMm2": 2.88,
+       "middleColumnTopMm": 4.1,
+       "middleColumnBottomMm": -4.1
+      }
+     }
+    }
+   }
+  }
+ }
+}
