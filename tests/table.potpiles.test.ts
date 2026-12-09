@@ -510,6 +510,19 @@ describe("what comes to the pot another way, or leaves a pile (the lead's B4827)
     owed(r);
   });
 
+  it("the pot's roll that lies on the floor is brought back by a man while two piles stand: it does not stand in a stack or on one, and lies on the felt 3 mm from every stack", () => {
+    const n = setUp();
+    const roll = (n.things.list as Thing[]).find((t) => t.kind === "roll" && t.owner === "You" && t.where === "table")!;
+    layAt(n.things, roll, 0.1, 0.06, qLying(0));
+    expect(takeWhereItLies(n.things, "You", stacksWorth(roll), n.tick(), clock), "the roll taken where it lies, in stacks").toBe(stacksWorth(roll));
+    roll.where = "floor";
+    roll.p = [0.9, halfOf(roll), 0.9];
+    roll.asleep = true;
+    expect(placeBack(n.things, roll.id, n.tick(), clock), "a man brings it back").toBe(true);
+    n.rest(roll);
+    owed(read("the pot's roll brought back from the floor", n, roll), true);
+  });
+
   it("the pot's roll held over a die and let go with no speed is sent home while two piles stand: it does not stand in a stack, and lies on the felt 3 mm from every stack", () => {
     const n = setUp();
     const roll = (n.things.list as Thing[]).find((t) => t.kind === "roll" && t.owner === "You" && t.where === "table")!;
