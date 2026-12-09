@@ -1135,14 +1135,35 @@ for (const tier of ["film", "rough"] as const) {
       expect(over(off, 20), "stored normals of the band more than 20 degrees off the laugh's own surface").toBe(0);
     });
 
+    // A head with a mouth fitted over it (lead's B4483 (2)(b); mark: the head's mesh extras.mouthInside, by
+    // pipeline/mouth/fit_mouth.py). The count finds the piece's teeth and tongue as it finds the head's own, by the file's
+    // part numbers point by point (read on the first mouth's trial VT67 and VT66: 804 upper, 804 lower, 122 tongue on film;
+    // 154, 154, 62 on rough), so it was not blind to them. What reads 0 there is the push: the piece's hollow lies further
+    // under its lower teeth than the head's own did, and 6 mm down does not take them through its floor (points through,
+    // film and rough: at 6 mm 0 and 0; at 10 mm 0 and 2; at 15 mm 106 and 21; at 20 mm 249 and 41; at 30 mm 576 and 116).
+    // On a file with the mark the push is 20 mm; the reading at 6 mm is printed beside it. The bar stays: over 10 points
+    // deeper than 0.2 mm. A file without the mark is pushed 6 mm as before.
     it.skipIf(!there)("the count has its eyes open: lower teeth pushed 6 mm down through the floor of the mouth are counted", () => {
       const { prim, numbers } = open();
       const part = prim.partOfPoint!;
-      const depths = through(prim, numbers, FACES.rest ?? {}, (P, hard) => {
-        for (const i of hard) if (part[i] === numbers.teeth_lower) P[i * 3 + 1]! -= 0.006;
-      });
-      console.log(`faces: Vince's ${tier} head, lower teeth pushed 6 mm down on purpose: ${depths.length} points through, ${depths.filter((d) => d > DEEPER_THAN_M).length} deeper than 0.2 mm`);
-      expect(depths.filter((d) => d > DEEPER_THAN_M).length).toBeGreaterThan(10);
+      const pushed = (m: number) =>
+        through(prim, numbers, FACES.rest ?? {}, (P, hard) => {
+          for (const i of hard) if (part[i] === numbers.teeth_lower) P[i * 3 + 1]! -= m;
+        });
+      const bytes = readFileSync(file);
+      const jsonLength = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getUint32(12, true);
+      const meshes = (JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + jsonLength))) as { meshes?: { extras?: { mouthInside?: { points?: number } } }[] }).meshes ?? [];
+      const mark = meshes.map((m) => m.extras?.mouthInside).find((m) => m);
+      const at6 = pushed(0.006);
+      const depths = mark ? pushed(0.02) : at6;
+      const deeper = (d: number[]) => d.filter((x) => x > DEEPER_THAN_M).length;
+      if (mark) {
+        const { hard } = softAndHard(prim, numbers);
+        const of = (n: number | undefined) => hard.filter((i) => part[i] === n).length;
+        console.log(`faces: Vince's ${tier} head, a mouth fitted over it (its mark says ${mark.points} points): the count's hard points, one of each place: ${of(numbers.teeth_upper)} of the upper teeth, ${of(numbers.teeth_lower)} of the lower teeth, ${of(numbers.tongue)} of the tongue; lower teeth pushed 6 mm down on purpose: ${at6.length} points through, ${deeper(at6)} deeper than 0.2 mm; pushed 20 mm down, through the floor of the piece's hollow: ${depths.length} points through, ${deeper(depths)} deeper than 0.2 mm`);
+        expect(of(numbers.teeth_lower), "lower teeth of the mouth's piece the count finds").toBeGreaterThan(10);
+      } else console.log(`faces: Vince's ${tier} head, lower teeth pushed 6 mm down on purpose: ${depths.length} points through, ${deeper(depths)} deeper than 0.2 mm`);
+      expect(deeper(depths)).toBeGreaterThan(10);
     });
 
     it.skipIf(!there)("no point of the teeth or the tongue lies deeper than 0.2 mm in the flesh in any of his faces", () => {
