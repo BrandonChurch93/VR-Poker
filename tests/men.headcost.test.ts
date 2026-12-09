@@ -23,6 +23,22 @@
 // their titles; a plain row beside each holds the counts to what the titles say (MEASURED 5:10 AM MT on the merge
 // with the table's 1c03c4dd: seed 2, 999 sums a man, the whole face 4.78 a sum for Vince, 10 at the most in one
 // sum, 5.89 and 20 for Donnie; seed 1987, 969 sums, 4.96 and 12, 5.82 and 20).
+// SEED 2'S STRING WRITTEN ANEW (the lead's B4902 (1), Dec 9, 2026): "Vince 4.65 a sum, 10 at the most; Donnie 5.80 a
+// sum, 20 at the most" where "Vince 4.78 a sum, 10 at the most; Donnie 5.89 a sum, 20 at the most" stood (999 sums a
+// man, as said above). THE MOVER: the laugh's mend of B4842 (2) in src/scenes/sal/puppet/system.ts (a laugh said in
+// a moment is the row he said last), the commit under this one. MEASURED Dec 9, 2026 on the join's 7f344724 with the
+// men's pins: the mend out (ended 3:49:36 AM MT), 999 sums a man, Vince's whole face asked 4,774 times, Donnie's
+// 5,882; the mend in (ended 3:42:57 AM MT), 1,014 sums a man, 4,712 and 5,884. The most in one sum is the same, 10
+// and 20. Seed 1987 reads the same in both (969 sums, 4,806 and 5,640). The rule row and the two NOT MET rows read
+// as before.
+// WHERE THE TWO NIGHTS PART (the lead's B4902 (2); one read of each tree, every row begun in the talk on seed 2's
+// first 40,000 ticks, the list read; ended 4:14:41 AM MT): the first 117 rows are the same to the tick. On tick
+// 21,483 Donnie picks a laugh: with the mend out F1.32, with the mend in F1.33, on the same tick. Another row, not
+// none: no line of his is lost there. The laugh he said last before it is the cue D1.r02 on tick 4,307 in the moment
+// D1.m02. From there the rows begin later with the mend in (the next, Sal's A7.06, on 21,959 for 21,872). Rows
+// begun in the 40,000 ticks: 220 for 221; the row not begun is Donnie's D1.124 (D1.m12), which began on 39,973 with
+// the mend out, at the window's end; with the mend in it begins on tick 40,061 (a third read, 41,000 ticks, ended
+// 4:15:39 AM MT), 88 ticks later, as Sal's A1.01 before it does (39,685 for 39,597).
 // PRINTED, NO BAR: us a sum (the wrapper's own cost in it), the asks of `turnAt` a sum where the faces have it.
 // GREEN BEFORE AND AFTER, said so: no tick makes more than one sum a man (the wrapper's memo by tick).
 import { describe, expect, it, vi } from "vitest";
@@ -106,7 +122,7 @@ const readOf = (seed: number): Promise<Read> => {
 
 /** What the line reads before the mend, by seed: the whole asks a sum and the most in one sum (the row's title carries them). */
 const WAS: Record<number, string> = {
-  2: "Vince 4.78 a sum, 10 at the most; Donnie 5.89 a sum, 20 at the most",
+  2: "Vince 4.65 a sum, 10 at the most; Donnie 5.80 a sum, 20 at the most",
   1987: "Vince 4.96 a sum, 12 at the most; Donnie 5.82 a sum, 20 at the most",
 };
 const said = (x: Read): string => MEN.map((who) => `${who} ${(x.whole[who]! / Math.max(1, x.sums[who]!)).toFixed(2)} a sum, ${x.most[who]} at the most`).join("; ");
