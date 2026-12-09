@@ -1,0 +1,35 @@
+THE FOLLOW (the lead's B5145 (2)): bars, written 9:01 AM MT, Dec 9, 2026, before any build and before any draw.
+ONE trial: after a push's let go the hand follows the wad out and comes to rest over more than one drawn step.
+
+WHAT THE PRINT READ (MEASURED, /tmp/gen/wr/ride/sw2.txt; trial tree of the shove, reach.ts blob 88cee1a8; night.first seed 2, rough, list read):
+- Vince ante.2 since 3,540, stack.Vince.14, touch 3,552, let go 3,576: wrist hand_R per drawn step: in 48.69, 48.75, 48.81, 48.89;
+  carry 10.89, 10.87, 12.89, 15.30, 15.19; let go's step 53.05; then 0.00, 0.00; then 6.84, 12.59, 16.00, 7.92, 0.00, 7.92, 16.00,
+  12.59, 6.84, 3.76, 9.10, 14.44, 20.21; home 47.93, 57.80, 48.75, 33.68, 12.57.
+- The wad alone: 168.25, 116.48, 64.71, 14.56 mm a drawn step (46.92 mm on its first tick, 3.24 less each tick), at rest from 3,591.
+- The arm at the let go: shoulder to wrist 0.9913 of 500.0 mm (REACH.stretchMost 0.999: 3.9 mm left). reach.ts says the same in
+  words ("The clips' push poses are at the arm's length: there is no room for a shove past them").
+- Donnie ante.2 since 3,512, let go 3,564: let go's step 47.99, then 8.27, 8.54, 5.50, 5.43, 2.57 (no step stands); arm 0.9815.
+
+THE FORM (the only one; no second): the hand cannot go past the clip's push pose, so the let go is laid SHORT of it and the hand
+goes on to it. On the let go's step the grip stands followM = 38.25 mm (0.75 of shoveM) short of the clip's push pose, flat, on
+the line from the pot; on the next step 12.75 mm short; on the one after at the clip's own. The step before the let go stays
+shoveM short of the let go's place. Vince's steps from the let go on: 51.00 (in the hand), 25.50, 12.75, then the clip's own.
+Numbers not moved after a draw.
+
+BARS
+F1. Last let go of a push, the wrist against the same tree without the change, flat along the pot's line: 38.25 mm short on the
+    let go's step, 12.75 short on the next, 0.00 on the one after; each within 0.5 mm.
+F2. Vince: drawn steps of the wrist under REACH.stillM (4 mm) among the first two after the let go: 0 (today 2).
+F3. The last step in the hand flat within 0.5 mm of shoveM at any pile and any grab: tests/men.shovehold 3 of 3.
+F4. No step of a wrist or of a stack over 60 mm: tests/men.wrists60 6 of 6; tests/men.reach line 112 (0) and line 115 (0);
+    lines 62 and 63 untouched.
+F5. The arm short on every step from the touch to two steps after the let go no worse than without the change, either tree.
+F6. The stamp, the let go's tick and the wad's resting place the same.
+NOT BARRED, READ AND MAILED (the form's cost; UNKNOWN before the run):
+C1. The wad leaves the hand 38.25 mm nearer him, so its way alone is 38.25 mm longer; by the table's rule (ticks = the way twice
+    over its first step 0.05) the forecast is 17 ticks for 15: its landing tick 3,593 for 3,591. Every pin that reads a tick after
+    the first push may move. Counted and named; no pin written without the lead's word.
+C2. The wad in the hand goes back from the pot before the shove: today 23.3 mm (drawn wad's x, 3,552 to 3,572); forecast 61.6.
+C3. A push from both piles (two let gos): the first let go keeps today's place; the follow is laid after the last one only.
+READ AFTER: tests/men.reach, wrists60, moneyhand, reachlook, rowswhole, shovehold, scene.*.body-wholestep; tests/table.loosesteps
+line 234's count to the table's first builder. Then a strip from the seat by lot through the clerk before it is named.

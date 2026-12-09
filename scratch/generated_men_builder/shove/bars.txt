@@ -1,0 +1,12 @@
+THE SHOVE LAID ON THE NAMED HOLD (lead B5051 (1)): BARS, WRITTEN 6:45 AM MT, Dec 9, 2026, BEFORE THE TEST ROW IS READ AND BEFORE ANY LINE OF reach.ts IS CHANGED.
+Today (MEASURED 6:36 to 6:39 AM, Vince's ante stack.Vince.14, night.first seed 2, rough, list read):
+  my tree (local merge 720c5a87, today's piles): last step in the hand 52.37 mm = 51.53 flat, 9.30 up; arm short at the touch 0.00 mm.
+  the table's trial 3cfc66bf (its piles): 60.50 mm = 59.74 flat, 9.57 up; arm short at the touch 13.30 mm, 2.35 the step after.
+Trees read: A = today's piles (scratch of 720c5a87 / a093d006's men); B = the trial's piles (scratch merge 68d25fce = a093d006 x 3cfc66bf, local, never pushed).
+B1. The last step in the hand (the giver's hold onto its let-go tick), FLAT, is within 0.5 mm of REACH.shoveM (51.0 mm) on EVERY push (ante, bet, call, raise) with a giver's steps of Vince and of Donnie in night.first seed 2, at either pile and any grab, on A and on B.
+B2. tests/men.reach.test.ts line 115 holds (0 stacks whose first step alone is longer than their last step in the hand); lines 62 and 63 of that file are not touched (no diff in them; REACH.shoveM stays 0.051).
+B3. The arm short at the touch (Vince's ante's ride above, the print's "short") is no worse than today: A 0.00 mm; B 13.30 mm at tick 3,556 and 2.35 mm at 3,560.
+B4. No step of the giver's hold from the touch to the let go over 60 mm on any push of that night, on A and on B (today: A the row's own read; B 60.50 mm). tests/men.reach line 112 holds (0 stacks over 60 mm).
+B5. Not mine to rule: tests/table.loosesteps.test.ts line 234, the table's count over 60 mm, read before and after on B and mailed to the table's builder; he says whether it stands.
+B6. Pins: moved only where a wrist's step before a let go is pinned, as ONE commit of their own after the change, each named with its number before and after. No bar moved (the 60 mm; shoveM's bounds).
+Not read by a bar and printed: the rise of the last step; the hold's step before the last; the drawn right hold's last step; the stack's first step alone.

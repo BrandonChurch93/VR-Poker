@@ -1,0 +1,12 @@
+render P rough exit 0 26 s (ended 07:32:10); reach blob 88cee1a8247535a6a55ed0940a6ca29afdfec0a1
+render P film exit 0 190 s (ended 07:35:20); reach blob 88cee1a8247535a6a55ed0940a6ca29afdfec0a1
+render Q rough exit 0 26 s (ended 07:36:26); reach blob b9b655fed7986ff5cef0e9f92cc5032cc35e2dd4
+render Q film exit 0 186 s (ended 07:39:32); reach blob b9b655fed7986ff5cef0e9f92cc5032cc35e2dd4
+render2 look1 rough eye 0,0.88,-0.05 aim -0.40,0.78,-0.05 fov 36 exit 0 28 s (ended 08:50:07); reach blob 88cee1a8247535a6a55ed0940a6ca29afdfec0a1
+render2 look2 rough eye 0.02,1.12,-0.02 aim -0.34,0.78,-0.045 fov 30 exit 0 28 s (ended 08:50:55); reach blob 88cee1a8247535a6a55ed0940a6ca29afdfec0a1
+render2 look3 rough eye 0.14,1.17,-0.02 aim -0.31,0.775,-0.035 fov 30 exit 0 29 s (ended 08:51:37); reach blob 88cee1a8247535a6a55ed0940a6ca29afdfec0a1
+render2 shP rough eye 0.14,1.17,-0.02 aim -0.31,0.775,-0.005 fov 30 exit 0 27 s (ended 08:52:32); reach blob 88cee1a8247535a6a55ed0940a6ca29afdfec0a1
+render2 shP film eye 0.14,1.17,-0.02 aim -0.31,0.775,-0.005 fov 30 exit 0 194 s (ended 08:55:46); reach blob 88cee1a8247535a6a55ed0940a6ca29afdfec0a1
+render2 shQ rough eye 0.14,1.17,-0.02 aim -0.31,0.775,-0.005 fov 30 exit 0 26 s (ended 08:56:12); reach blob b9b655fed7986ff5cef0e9f92cc5032cc35e2dd4
+render2 shQ film eye 0.14,1.17,-0.02 aim -0.31,0.775,-0.005 fov 30 exit 0 189 s (ended 08:59:21); reach blob b9b655fed7986ff5cef0e9f92cc5032cc35e2dd4
+chain2 END 08:59:21; reach back to 88cee1a8247535a6a55ed0940a6ca29afdfec0a1
