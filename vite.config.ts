@@ -163,6 +163,8 @@ const BROWSER_TESTS = [
   "tests/scene.sal.collar-fold-dark.browser.test.ts",
   // tests/scene.sal.cap-close.browser opens a page (the lead's B5181 (4)); listed here by Sal's second builder by rule 7.
   "tests/scene.sal.cap-close.browser.test.ts",
+  // tests/scene.sal.gap.browser opens a page (the lead's B5276 (2), B5303); listed here by Sal's second builder by rule 7.
+  "tests/scene.sal.gap.browser.test.ts",
   // The faces' three browser files of 689a0fa4, listed by the joiner on the lead's B2345 (5b) with the faces' owner's yes.
   "tests/scene.sal.eye-glint.browser.test.ts",
   "tests/scene.sal.eyewhite-film.browser.test.ts",
