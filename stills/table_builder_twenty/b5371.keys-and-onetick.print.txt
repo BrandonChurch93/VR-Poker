@@ -44,3 +44,20 @@ The code:
   piece that goes alone starts from mvKnown, which is one tick for the whole pot.
 NOT READ: how far the drawn place is from the world's place on those ticks; which pots of a night go by a hand's
   steps and which alone.
+
+C. B5371 (3), THE COUNT BY THE WHOLE 6.00 mm, RUN DOWN ONCE (MEASURED, tests/zz_waycast.test.ts on
+   e08ada2440066655a8821a46396932c8e07e8653, 0 changes, the made-up player's own ways left out as his tool does;
+   seed 2 1 passed in 3 min 30 s, seed 1987 1 passed in 6 min 5 s; the deepest of every move printed to 9 places)
+                                                                seed 2        seed 1987
+  moves, keyed by the stamp's own tick                             424           879
+    deepest 6 mm or more, as the number is                          42            83
+    deepest 5.9995 mm or more                                       42            83
+    deepest 5.995 mm or more (what my tool printed as 6.00)         43            84
+    the one move between: seed 2 stack.Vince.8, stamp tick 13,503, a call, 5.995589256 mm;
+                          seed 1987 stack.Sal.24, stamp tick 78,494, a raise, 5.997496605 mm
+  moves, keyed the old way (stack, seat, kind, mvSince)            635         1,272
+    deepest 5.995 mm or more                                        39            56
+    deepest 6 mm or more, as the number is                          38            55
+  So: 42 and 83 are the moves that reach the whole 6 mm, by his count and by mine. My 43 and 84 took in one
+  move each night that stops 0.004 and 0.003 mm short. My 39 and 56 were counted with the old key, which the
+  mended key (424 and 879) replaced; they are not a count of moves.

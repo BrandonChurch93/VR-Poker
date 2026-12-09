@@ -171,7 +171,7 @@ it("waycast", { timeout: 900_000 }, async () => {
       const all = [...mv.values()];
       const kinds = [...new Set(all.map((w) => w.kind))].sort();
       const byKind = kinds.map((k) => { const l = all.filter((w) => w.kind === k); return `${k} ${l.filter((w) => w.deep >= 0.0005).length} / ${l.length} (${(Math.max(0, ...l.map((w) => w.deep)) * 1000).toFixed(2)})`; });
-      return `  MOVES ${label}: ${all.length}; in one by 0.50 mm or more ${all.filter((w) => w.deep >= 0.0005).length}; by 3.00 mm or more ${all.filter((w) => w.deep >= 0.003).length}; by 6.00 mm ${all.filter((w) => w.deep >= 0.005995).length}. By kind, in one / moves (deepest mm): ${byKind.join("; ")}.`;
+      return `  MOVES ${label}: ${all.length}; in one by 0.50 mm or more ${all.filter((w) => w.deep >= 0.0005).length}; by 3.00 mm or more ${all.filter((w) => w.deep >= 0.003).length}; by 6.00 mm ${all.filter((w) => w.deep >= 0.005995).length} (5.9995 or more ${all.filter((w) => w.deep >= 0.0059995).length}; 5.999999 or more ${all.filter((w) => w.deep >= 0.005999999).length}; 6 or more as the number is ${all.filter((w) => w.deep >= 0.006).length}; those from 5.90 to under 6.00 as the number is: ${[...mv.entries()].filter(([, w]) => w.deep >= 0.0059 && w.deep < 0.006).map(([k, w]) => `${k} ${w.kind} ${(w.deep * 1000).toFixed(9)}`).join(" | ")}). By kind, in one / moves (deepest mm): ${byKind.join("; ")}.`;
     };
     for (const tl of [his, wide]) console.log(`WAYCAST seed ${SEED}, ${tl.name}: ${ticks} ticks; ticks with a pot stack at rest ${tl.restTicks}, with a stack on its way ${tl.wayTicks}.\n` +
       `  TICKS a stack on its way is in a pot stack at rest: by more than 0.001 mm ${tl.t001}; by 0.50 mm or more ${tl.t05} (the first: ${tl.first.join(", ")}).\n` +
