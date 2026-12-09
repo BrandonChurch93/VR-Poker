@@ -1,0 +1,7 @@
+#!/bin/bash
+# $1 = out file; the rest = seeds, one after another
+cd /home/user/workspace/VR-Poker
+O=$1; shift
+cp /home/user/probes/zz_potreads.test.ts tests/
+{ echo "HEAD $(git rev-parse HEAD) changes $(git status --short | grep -v 'tests/zz_' | wc -l) (the probe tests/zz_potreads.test.ts untracked beside, sha256 $(sha256sum tests/zz_potreads.test.ts | cut -c1-64))"; for s in "$@"; do echo "COMMAND ZZ_SEED=$s NO_COLOR=1 npx vitest run --project unit tests/zz_potreads.test.ts"; echo "START $(TZ=America/Boise date '+%-I:%M:%S %p')"; ZZ_SEED=$s NO_COLOR=1 npx vitest run --project unit tests/zz_potreads.test.ts 2>&1 | grep -E "^ZZR|Error|Tests  |Duration"; echo "END $(TZ=America/Boise date '+%-I:%M:%S %p')"; done; } > $O 2>&1
+rm tests/zz_potreads.test.ts

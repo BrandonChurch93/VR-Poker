@@ -1,0 +1,18 @@
+HEAD aabecc016f76c5b1bba46ac47850b66756230f0b changes 0 (the probe tests/zz_tipreads.test.ts untracked beside, sha256 74f52442745251006baf364b8c3115917113cd1a525f22c07827bf16be81668c)
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/zz_tipreads.test.ts
+START 4:43:04 AM
+ZZA before: stacks of the pot on the table 15 (asleep, on no way, in no hand: 15); piles by where they lie 3, 12; by the mark 3 with mark 1, 12 with mark 0; pairs in one another 0; highest top 72.00 mm; over the cap of 72 mm 0; farthest corner from the middle 159.9694 mm (stack.Donnie.11; the line 160.0); my corners from footprintOf's at the most 0.000 um
+ZZA the hand through the pile of 3 (mark 1), 51 ticks; a stack of it first moved on the hand's tick 6 with 15 stacks on their way; 3 of its stacks moved; at rest 36 ticks after the hand left
+ZZA after: stacks of the pot on the table 30 (asleep, on no way, in no hand: 30); piles by where they lie 12, 11, 3, 4; by the mark 12 with mark 2, 11 with mark 1, 3 with mark 0, 4 with mark 3; pairs in one another 0; highest top 72.00 mm; over the cap of 72 mm 0; farthest corner from the middle 159.9996 mm (stack.Donnie.11; the line 160.0); my corners from footprintOf's at the most 0.000 um
+ZZA 600 ticks later: stacks of the pot on the table 30 (asleep, on no way, in no hand: 30); piles by where they lie 12, 11, 3, 4; by the mark 12 with mark 2, 11 with mark 1, 3 with mark 0, 4 with mark 3; pairs in one another 0; highest top 72.00 mm; over the cap of 72 mm 0; farthest corner from the middle 159.9996 mm (stack.Donnie.11; the line 160.0); my corners from footprintOf's at the most 0.000 um
+ZZB stack.Donnie.11 (the top of the pile of 3 by where they lie) let go at (144.9, 38.8) mm, its middle 150.00 mm from the table's middle, its farthest corner then 223.25 mm; at rest after 25 ticks; read 3 s later it lies at (83.0, 22.2) mm, underside 0.00 mm, its own farthest corner 135.23 mm, mark 2
+ZZB after: stacks of the pot on the table 15 (asleep, on no way, in no hand: 15); piles by where they lie 2, 1, 12; by the mark 2 with mark 1, 1 with mark 2, 12 with mark 0; pairs in one another 0; highest top 72.00 mm; over the cap of 72 mm 0; farthest corner from the middle 159.8330 mm (stack.Donnie.13; the line 160.0); my corners from footprintOf's at the most 0.000 um
+ZZC stack.Donnie.11 let go at (-234.9, -85.5) mm, 250.0 mm from the middle; read on each of 280 ticks; first at rest after 40 ticks at (-74.3, -60.1) mm; on a way 30 ticks (ticks 10 to 39), 162.4 mm in plan, underside 45.74 mm at the most on the way; greatest step in one tick 14.28 mm (tick 11), in plan 7.51 mm; at the end at (-74.3, -60.1) mm, underside 12.00 mm, farthest corner 157.07 mm, mark 1
+ZZC things whose outline AND height its box shared on any tick (separating axes, any depth over 0 in plan, over 1 um in height): none
+ZZC things whose outline it shared in plan at any height: stack.Donnie.13 on 259 ticks, 63.00 mm; stack.Donnie.10 on 258 ticks, 63.00 mm
+ZZC after: stacks of the pot on the table 15 (asleep, on no way, in no hand: 15); piles by where they lie 3, 12; by the mark 3 with mark 1, 12 with mark 0; pairs in one another 0; highest top 72.00 mm; over the cap of 72 mm 0; farthest corner from the middle 159.8330 mm (stack.Donnie.13; the line 160.0); my corners from footprintOf's at the most 0.000 um
+ ✓ |unit| tests/zz_tipreads.test.ts (3 tests) 950ms
+     ✓ (a) fifteen more pushed while an empty hand goes through a pile  809ms
+      Tests  3 passed (3)
+   Duration  1.91s (transform 625ms, setup 0ms, import 766ms, tests 950ms, environment 0ms)
+END 4:43:06 AM

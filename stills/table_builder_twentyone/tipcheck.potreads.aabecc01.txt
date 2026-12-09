@@ -1,0 +1,45 @@
+HEAD aabecc016f76c5b1bba46ac47850b66756230f0b changes 0 (the probe tests/zz_potreads.test.ts untracked beside, sha256 ee65b5a38144aecc85ef83f59ca4a719117f84d92293c3f40da6da23894358c6)
+COMMAND ZZ_SEED=2 NO_COLOR=1 npx vitest run --project unit tests/zz_potreads.test.ts
+START 4:41:25 AM
+ZZR night.first, seed 2, the player played by the game, 20954 ticks to the third pot pushed (pots pushed at 8187, 14749, 20954); 54 ticks on which the stacks at rest in no pile changed.
+ZZR seed 2 THE POT'S STACKS AT REST: the most at once by where they lie (middle inside the line of 160 mm) 34; by the mark (data.spot "pot") 34; by the mark but not inside the line, the most at once 0; inside the line without the mark, the most at once 0; marks seen on stacks at rest in no pile: pot; wholly inside the line (every corner), the most at once 34.
+ZZR seed 2 (1) PAIRS IN ONE ANOTHER, the most at once: 0.
+ZZR seed 2 (2) THE HIGHEST TOP: 72.00 mm over the felt (stack.Vince.10, tick 11322); a stack is 6.00 mm tall, so 12.00 stacks.
+ZZR seed 2 (3) OVER THE CAP (a top higher than 12 stacks, 72.00 mm), the most at once by where they lie: 0; the laying's own counter things.made["pot.overcap"]: 0.
+ZZR seed 2 (4) NOT ON THE FELT AND ON NO STACK OF THE POT UNDER IT (each stack and place counted once): wholly inside the line 0; not wholly inside 0; undersides that are no whole number of stacks over the felt (stack-reads) 0; the least overlap of a stack with the one that holds it 58.18 mm (stack.You.10 on stack.You.13, tick 11145).
+      Tests  1 passed (1)
+   Duration  7.73s (transform 1.79s, setup 0ms, import 2.29s, tests 5.26s, environment 0ms)
+END 4:41:33 AM
+COMMAND ZZ_SEED=1987 NO_COLOR=1 npx vitest run --project unit tests/zz_potreads.test.ts
+START 4:41:33 AM
+ZZR night.first, seed 1987, the player played by the game, 18555 ticks to the third pot pushed (pots pushed at 8140, 11798, 18555); 57 ticks on which the stacks at rest in no pile changed.
+ZZR seed 1987 THE POT'S STACKS AT REST: the most at once by where they lie (middle inside the line of 160 mm) 33; by the mark (data.spot "pot") 33; by the mark but not inside the line, the most at once 0; inside the line without the mark, the most at once 0; marks seen on stacks at rest in no pile: pot; wholly inside the line (every corner), the most at once 33.
+ZZR seed 1987 (1) PAIRS IN ONE ANOTHER, the most at once: 0.
+ZZR seed 1987 (2) THE HIGHEST TOP: 72.00 mm over the felt (stack.Sal.10, tick 7448); a stack is 6.00 mm tall, so 12.00 stacks.
+ZZR seed 1987 (3) OVER THE CAP (a top higher than 12 stacks, 72.00 mm), the most at once by where they lie: 0; the laying's own counter things.made["pot.overcap"]: 0.
+ZZR seed 1987 (4) NOT ON THE FELT AND ON NO STACK OF THE POT UNDER IT (each stack and place counted once): wholly inside the line 0; not wholly inside 0; undersides that are no whole number of stacks over the felt (stack-reads) 0; the least overlap of a stack with the one that holds it 58.18 mm (stack.You.11 on stack.Donnie.8, tick 15517).
+      Tests  1 passed (1)
+   Duration  7.23s (transform 1.74s, setup 0ms, import 2.19s, tests 4.87s, environment 0ms)
+END 4:41:42 AM
+COMMAND ZZ_SEED=5 NO_COLOR=1 npx vitest run --project unit tests/zz_potreads.test.ts
+START 4:41:42 AM
+ZZR night.first, seed 5, the player played by the game, 21161 ticks to the third pot pushed (pots pushed at 9541, 15535, 21161); 61 ticks on which the stacks at rest in no pile changed.
+ZZR seed 5 THE POT'S STACKS AT REST: the most at once by where they lie (middle inside the line of 160 mm) 28; by the mark (data.spot "pot") 28; by the mark but not inside the line, the most at once 0; inside the line without the mark, the most at once 0; marks seen on stacks at rest in no pile: pot; wholly inside the line (every corner), the most at once 28.
+ZZR seed 5 (1) PAIRS IN ONE ANOTHER, the most at once: 0.
+ZZR seed 5 (2) THE HIGHEST TOP: 72.00 mm over the felt (stack.Donnie.11, tick 6913); a stack is 6.00 mm tall, so 12.00 stacks.
+ZZR seed 5 (3) OVER THE CAP (a top higher than 12 stacks, 72.00 mm), the most at once by where they lie: 0; the laying's own counter things.made["pot.overcap"]: 0.
+ZZR seed 5 (4) NOT ON THE FELT AND ON NO STACK OF THE POT UNDER IT (each stack and place counted once): wholly inside the line 0; not wholly inside 0; undersides that are no whole number of stacks over the felt (stack-reads) 0; the least overlap of a stack with the one that holds it 58.18 mm (stack.You.2 on stack.Donnie.14, tick 13000).
+      Tests  1 passed (1)
+   Duration  7.60s (transform 1.77s, setup 0ms, import 2.24s, tests 5.17s, environment 0ms)
+END 4:41:50 AM
+COMMAND ZZ_SEED=9 NO_COLOR=1 npx vitest run --project unit tests/zz_potreads.test.ts
+START 4:41:50 AM
+ZZR night.first, seed 9, the player played by the game, 21333 ticks to the third pot pushed (pots pushed at 10399, 15074, 21333); 54 ticks on which the stacks at rest in no pile changed.
+ZZR seed 9 THE POT'S STACKS AT REST: the most at once by where they lie (middle inside the line of 160 mm) 23; by the mark (data.spot "pot") 23; by the mark but not inside the line, the most at once 0; inside the line without the mark, the most at once 0; marks seen on stacks at rest in no pile: pot; wholly inside the line (every corner), the most at once 23.
+ZZR seed 9 (1) PAIRS IN ONE ANOTHER, the most at once: 0.
+ZZR seed 9 (2) THE HIGHEST TOP: 72.00 mm over the felt (stack.Donnie.11, tick 13887); a stack is 6.00 mm tall, so 12.00 stacks.
+ZZR seed 9 (3) OVER THE CAP (a top higher than 12 stacks, 72.00 mm), the most at once by where they lie: 0; the laying's own counter things.made["pot.overcap"]: 0.
+ZZR seed 9 (4) NOT ON THE FELT AND ON NO STACK OF THE POT UNDER IT (each stack and place counted once): wholly inside the line 0; not wholly inside 0; undersides that are no whole number of stacks over the felt (stack-reads) 0; the least overlap of a stack with the one that holds it 58.18 mm (stack.Vince.8 on stack.Donnie.10, tick 13088).
+      Tests  1 passed (1)
+   Duration  8.12s (transform 1.77s, setup 0ms, import 2.24s, tests 5.71s, environment 0ms)
+END 4:41:59 AM

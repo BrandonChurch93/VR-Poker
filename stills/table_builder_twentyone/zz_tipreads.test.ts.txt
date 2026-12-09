@@ -1,0 +1,268 @@
+// zz_tipreads: the second builder's own road on the pot piles' tip, for the first builder's 4:39:51 AM order.
+// The scenes (setUp, clearOnRing, the hand's line) are the row's own lines of tests/table.potpiles.test.ts, copied
+// by the maker script; every READ is this file's own: corners from p, q and the kind's size, separating axes, piles
+// by where the stacks lie (not by the mark).
+import { describe, expect, it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx, type Thing, type Vec3, type World } from "../src/core/world";
+import { startNight } from "../src/capture/worldtake";
+import { HAND, REST_CLEAR_M, footprintOf, gapBetween, halfOf, isPastTheLine, kindOf, layAt, placeBack, potOf, potTo, pushToPot, qLying, stacksWorth, system, takeWhereItLies, thingById, toPot, yawOf } from "../src/scenes/table";
+import { LINE, TABLE } from "../src/scenes/table/layout";
+import { POT_PILE_CAP } from "../src/scenes/table/money";
+
+type Flat = [number, number];
+type Poly = Flat[];
+const TALL = kindOf("stack").size[1];
+/** How deep two convex outlines are in one another, metres (least over the separating axes); 0 or less: apart. */
+const depth = (a: Poly, b: Poly): number => {
+  let least = Infinity;
+  for (const p of [a, b]) for (let i = 0; i < p.length; i++) {
+    const q = p[(i + 1) % p.length]!;
+    const ex = q[0] - p[i]![0], ez = q[1] - p[i]![1];
+    const len = Math.hypot(ex, ez);
+    if (len < 1e-12) continue;
+    const nx = -ez / len, nz = ex / len;
+    let a0 = Infinity, a1 = -Infinity, b0 = Infinity, b1 = -Infinity;
+    for (const c of a) { const d = c[0] * nx + c[1] * nz; a0 = Math.min(a0, d); a1 = Math.max(a1, d); }
+    for (const c of b) { const d = c[0] * nx + c[1] * nz; b0 = Math.min(b0, d); b1 = Math.max(b1, d); }
+    least = Math.min(least, Math.min(a1, b1) - Math.max(a0, b0));
+  }
+  return least;
+};
+/** A stack's four corners from its middle, its turn about the upright and the kind's size; not footprintOf. */
+const cornersOf = (t: Thing): Poly => {
+  const yaw = 2 * Math.atan2(t.q[1], t.q[3]);
+  const hx = kindOf("stack").size[0] / 2, hz = kindOf("stack").size[2] / 2;
+  const c = Math.cos(yaw), s = Math.sin(yaw);
+  return ([[-hx, -hz], [hx, -hz], [hx, hz], [-hx, hz]] as Flat[]).map(([x, z]) => [t.p[0] + x * c + z * s, t.p[2] - x * s + z * c] as Flat);
+};
+const mm = (m: number) => (m * 1000).toFixed(1);
+
+describe("zz tip reads", () => {
+  const clock = clockNumbers();
+  const FELT = TABLE.feltY;
+  const setUp = () => {
+    const world: World = emptyWorld(config, 7);
+    const ctx: Ctx = { config, random: createRandom(7), clock };
+    system.init(world, ctx);
+    let tick = 0;
+    const step = (n = 1) => {
+      for (let i = 0; i < n; i++, tick++) {
+        world.tick = tick;
+        system.step(world, stillInputs(tick, config), tick, ctx);
+      }
+    };
+    const things = world.things;
+    const stacks = () => potOf(things).filter((t) => t.kind === "stack" && t.where === "table");
+    const push = () => {
+      for (const man of ["Sal", "Vince", "Donnie"] as const) pushToPot(things, man, 5, tick, clock);
+      for (let i = 0; i < 600 && potOf(things).some((t) => t.data.path === true); i++) step();
+      step(30);
+    };
+    const rest = (t: Thing, most = 900) => {
+      let n = 0;
+      for (; n < most && !(t.where === "table" && t.asleep && t.data.path !== true && !("goN" in t.data) && t.data.letGo !== true && !potOf(things).some((o) => o.data.path === true)); n++) step();
+      step(30);
+      return n;
+    };
+    /** The right hand holds `t` still with its middle at `at`, then lets go, holding still, and goes away. */
+    const carryAndLetGo = (t: Thing, at: Vec3) => {
+      const o = HAND.gripOffset;
+      const hand = world.hands.right;
+      const set = (grip: Vec3, holds: string | null) => {
+        hand.wrist = { p: [grip[0] - o[0], grip[1] - o[1], grip[2] - o[2]], q: [0, 0, 0, 1] };
+        hand.holds = holds;
+      };
+      let grip: Vec3 = [at[0], at[1], at[2]];
+      for (let i = 0; i < 3; i++) {
+        set(grip, t.id);
+        step(i === 0 ? 3 : 1);
+        grip = [grip[0] + at[0] - t.p[0], grip[1] + at[1] - t.p[1], grip[2] + at[2] - t.p[2]];
+      }
+      set(grip, t.id);
+      step(8);
+      expect(t.heldBy, `${t.id} is in his right hand`).toBe("right");
+      expect(Math.hypot(t.p[0] - at[0], t.p[1] - at[1], t.p[2] - at[2]), `${t.id}'s middle from where the hand holds it, metres`).toBeLessThan(0.001);
+      set(grip, null);
+      step();
+      set([-0.6, FELT + 0.5, 0.9], null);
+    };
+    /** The empty right hand: its grip point goes level at height `y` in a line from `from` to `to`, `perTick` metres a tick, then away. */
+    const sweep = (from: Flat, to: Flat, y: number, perTick = 0.003) => {
+      const o = HAND.gripOffset;
+      const hand = world.hands.right;
+      const steps = Math.ceil(Math.hypot(to[0] - from[0], to[1] - from[1]) / perTick);
+      for (let i = 0; i <= steps; i++) {
+        const f = i / steps;
+        hand.wrist = { p: [from[0] + (to[0] - from[0]) * f - o[0], y - o[1], from[1] + (to[1] - from[1]) * f - o[2]], q: [0, 0, 0, 1] };
+        hand.holds = null;
+        step();
+      }
+      hand.wrist = { p: [-0.6 - o[0], FELT + 0.5 - o[1], 0.9 - o[2]], q: [0, 0, 0, 1] };
+      return steps + 1;
+    };
+    /** Every stack of the pot at rest on the table (or `most` ticks gone), then 30 ticks more. */
+    const restAll = (most = 900) => {
+      let n = 0;
+      for (; n < most && potOf(things).some((t) => t.kind === "stack" && (t.where !== "table" || !t.asleep || t.heldBy !== null || t.data.path === true || "goN" in t.data || t.data.letGo === true)); n++) step();
+      step(30);
+      return n;
+    };
+    step(5);
+    push();
+    expect(stacks().length, "stacks of the pot").toBe(15);
+    return { world, things, step, tick: () => tick, stacks, push, rest, carryAndLetGo, sweep, restAll };
+  };
+    const clearOnRing = (n: Night, t: Thing, ring: number, yaw = yawOf(t.q)): Flat | null => {
+      const others = (n.things.list as Thing[]).filter((o) => o && o !== t && o.where === "table").map((o) => footprintOf(o) as Flat[]).filter((o) => o.length > 0);
+      const [hx, hz] = [kindOf("stack").size[0] / 2, kindOf("stack").size[2] / 2];
+      for (let k = 0; k < 72; k++) {
+        const a = Math.PI / 2 + ((k % 2 ? -1 : 1) * Math.ceil(k / 2) * Math.PI) / 36;
+        const c: Flat = [ring * Math.cos(a), ring * Math.sin(a)];
+        const poly = ([[-hx, -hz], [hx, -hz], [hx, hz], [-hx, hz]] as Flat[]).map(([x, z]) => [c[0] + x * Math.cos(yaw) + z * Math.sin(yaw), c[1] - x * Math.sin(yaw) + z * Math.cos(yaw)] as Flat);
+        if (others.every((o) => gapBetween(poly, o) >= 0.02)) return c;
+      }
+      return null;
+    };
+  /** The pot's stacks on the table, read by where they lie. */
+  const lieRead = (n: ReturnType<typeof setUp>) => {
+    const all = n.stacks();
+    const fp = all.map(cornersOf);
+    let off = 0;
+    all.forEach((t, i) => (footprintOf(t) as Poly).forEach((c) => { off = Math.max(off, Math.min(...fp[i]!.map((d) => Math.hypot(c[0] - d[0], c[1] - d[1])))); }));
+    // Piles by where they lie: stacks whose outlines are 3 mm or more in one another in plan are of one pile.
+    const pile = all.map((_, i) => i);
+    const find = (i: number): number => (pile[i] === i ? i : (pile[i] = find(pile[i]!)));
+    let pairs = 0, deepest = 0, over = 0, highest = 0, farthest = 0, farthestId = "";
+    for (let i = 0; i < all.length; i++) {
+      const top = all[i]!.p[1] + TALL / 2 - FELT;
+      highest = Math.max(highest, top);
+      if (top > POT_PILE_CAP * TALL + 1e-6) over++;
+      for (const c of fp[i]!) if (Math.hypot(c[0], c[1]) > farthest) { farthest = Math.hypot(c[0], c[1]); farthestId = all[i]!.id; }
+      for (let j = i + 1; j < all.length; j++) {
+        const d = depth(fp[i]!, fp[j]!);
+        if (d >= 0.003) pile[find(i)] = find(j);
+        if (TALL - Math.abs(all[i]!.p[1] - all[j]!.p[1]) > 1e-6 && d >= 1e-6) { pairs++; deepest = Math.max(deepest, d); }
+      }
+    }
+    const byLie = new Map<number, number>();
+    all.forEach((_, i) => byLie.set(find(i), (byLie.get(find(i)) ?? 0) + 1));
+    const byMark = new Map<string, number>();
+    all.forEach((t) => byMark.set(String(t.data.heap), (byMark.get(String(t.data.heap)) ?? 0) + 1));
+    const asleep = all.filter((t) => t.asleep && t.data.path !== true && t.heldBy === null).length;
+    return `stacks of the pot on the table ${all.length} (asleep, on no way, in no hand: ${asleep}); piles by where they lie ${[...byLie.values()].join(", ")}; by the mark ${[...byMark.entries()].map(([k, v]) => `${v} with mark ${k}`).join(", ")}; pairs in one another ${pairs}${pairs ? ` (deepest ${(deepest * 1000).toFixed(3)} mm)` : ""}; highest top ${(highest * 1000).toFixed(2)} mm; over the cap of ${(POT_PILE_CAP * TALL * 1000).toFixed(0)} mm ${over}; farthest corner from the middle ${(farthest * 1000).toFixed(4)} mm (${farthestId}; the line ${(LINE.radius * 1000).toFixed(1)}); my corners from footprintOf's at the most ${(off * 1e6).toFixed(3)} um`;
+  };
+
+  it("(a) fifteen more pushed while an empty hand goes through a pile", () => {
+    const n = setUp();
+    console.log(`ZZA before: ${lieRead(n)}`);
+    for (const man of ["Sal", "Vince", "Donnie"] as const) pushToPot(n.things, man, 5, n.tick(), clock);
+    const onWay = () => potOf(n.things).filter((t) => t.kind === "stack" && t.data.path === true);
+    const lying = () => n.stacks().filter((t) => t.data.path !== true);
+    const by = new Map<number, number>();
+    for (const t of onWay()) by.set(Number(t.data.heap), (by.get(Number(t.data.heap)) ?? 0) + 1);
+    const piles = new Map<number, Thing[]>();
+    for (const t of lying()) piles.set(Number(t.data.heap), [...(piles.get(Number(t.data.heap)) ?? []), t]);
+    const pile = [...piles.keys()].sort((a, b) => (by.get(b) ?? 0) - (by.get(a) ?? 0) || a - b)[0]!;
+    const full = piles.get(pile)!.sort((a, b) => a.p[1] - b.p[1]);
+    const other = [...piles.entries()].filter(([k]) => k !== pile).map(([, v]) => v.sort((a, b) => a.p[1] - b.p[1]))[0]!;
+    const from0: Flat = [full[0]!.p[0], full[0]!.p[2]];
+    const to0: Flat = [other[0]!.p[0], other[0]!.p[2]];
+    const far = Math.hypot(to0[0] - from0[0], to0[1] - from0[1]);
+    const u: Flat = [(to0[0] - from0[0]) / far, (to0[1] - from0[1]) / far];
+    const before = new Map(full.map((t) => [t.id, [t.p[0], t.p[1], t.p[2]] as Vec3]));
+    const o = HAND.gripOffset;
+    const hand = n.world.hands.right;
+    const y = FELT + 0.02;
+    const steps = Math.ceil(0.15 / 0.003);
+    let firstMoved = -1, onWayThen = 0;
+    for (let i = 0; i <= steps; i++) {
+      const along = -0.09 + (0.15 * i) / steps;
+      hand.wrist = { p: [from0[0] + u[0] * along - o[0], y - o[1], from0[1] + u[1] * along - o[2]], q: [0, 0, 0, 1] };
+      hand.holds = null;
+      n.step();
+      if (firstMoved < 0 && full.some((t) => Math.hypot(t.p[0] - before.get(t.id)![0], t.p[1] - before.get(t.id)![1], t.p[2] - before.get(t.id)![2]) > 1e-4)) { firstMoved = i; onWayThen = onWay().length; }
+    }
+    hand.wrist = { p: [-0.6 - o[0], FELT + 0.5 - o[1], 0.9 - o[2]], q: [0, 0, 0, 1] };
+    const waited = n.restAll();
+    const moved = full.filter((t) => Math.hypot(t.p[0] - before.get(t.id)![0], t.p[1] - before.get(t.id)![1], t.p[2] - before.get(t.id)![2]) > 1e-4).length;
+    console.log(`ZZA the hand through the pile of ${full.length} (mark ${pile}), ${steps + 1} ticks; a stack of it first moved on the hand's tick ${firstMoved} with ${onWayThen} stacks on their way; ${moved} of its stacks moved; at rest ${waited} ticks after the hand left`);
+    console.log(`ZZA after: ${lieRead(n)}`);
+    n.step(600);
+    console.log(`ZZA 600 ticks later: ${lieRead(n)}`);
+  }, 300000);
+
+  it("(b) a stack let go with its middle 150 mm from the table's middle", () => {
+    const n = setUp();
+    const all = n.stacks();
+    // The smaller pile by where the stacks lie: the stack with the fewest stacks' middles within 40 mm of its own in plan, the highest of them.
+    const near = (t: Thing) => all.filter((x) => Math.hypot(x.p[0] - t.p[0], x.p[2] - t.p[2]) < 0.04).length;
+    const least = Math.min(...all.map(near));
+    const t = all.filter((x) => near(x) === least).sort((a, b) => b.p[1] - a.p[1])[0]!;
+    const at = clearOnRing(n, t, 0.15)!;
+    n.carryAndLetGo(t, [at[0], FELT + 0.04, at[1]]);
+    const thenFar = Math.max(...cornersOf(t).map((c) => Math.hypot(c[0], c[1])));
+    const thenAt = [t.p[0], t.p[2]];
+    const ticks = n.rest(t);
+    n.step(Math.ceil(config.shop.returnSeconds * clock.tickHz));
+    n.restAll();
+    console.log(`ZZB ${t.id} (the top of the pile of ${least} by where they lie) let go at (${mm(thenAt[0]!)}, ${mm(thenAt[1]!)}) mm, its middle ${(Math.hypot(thenAt[0]!, thenAt[1]!) * 1000).toFixed(2)} mm from the table's middle, its farthest corner then ${(thenFar * 1000).toFixed(2)} mm; at rest after ${ticks} ticks; read ${config.shop.returnSeconds} s later it lies at (${mm(t.p[0])}, ${mm(t.p[2])}) mm, underside ${((t.p[1] - TALL / 2 - FELT) * 1000).toFixed(2)} mm, its own farthest corner ${(Math.max(...cornersOf(t).map((c) => Math.hypot(c[0], c[1]))) * 1000).toFixed(2)} mm, mark ${String(t.data.heap)}`);
+    console.log(`ZZB after: ${lieRead(n)}`);
+  }, 300000);
+
+  it("(c) a stack let go outside the line slides in", () => {
+    const n = setUp();
+    const all = n.stacks();
+    const near = (t: Thing) => all.filter((x) => Math.hypot(x.p[0] - t.p[0], x.p[2] - t.p[2]) < 0.04).length;
+    const least = Math.min(...all.map(near));
+    const t = all.filter((x) => near(x) === least).sort((a, b) => b.p[1] - a.p[1])[0]!;
+    const at = clearOnRing(n, t, 0.25, 0)!;
+    n.carryAndLetGo(t, [at[0], FELT + 0.04, at[1]]);
+    const let0 = [t.p[0], t.p[2]];
+    let last: Vec3 = [t.p[0], t.p[1], t.p[2]];
+    let most = 0, mostAt = 0, mostFlat = 0, ticks = 0, wayTicks = 0, wayFirst = -1, wayLast = -1, high = 0, slid = 0;
+    const inBox = new Map<string, { ticks: number; deepest: number; first: number }>();
+    const inPlan = new Map<string, { ticks: number; deepest: number }>();
+    const tick = () => {
+      n.step();
+      ticks++;
+      const far = Math.hypot(t.p[0] - last[0], t.p[1] - last[1], t.p[2] - last[2]);
+      if (far > most) [most, mostAt] = [far, ticks];
+      mostFlat = Math.max(mostFlat, Math.hypot(t.p[0] - last[0], t.p[2] - last[2]));
+      if (t.data.path === true) {
+        wayTicks++;
+        if (wayFirst < 0) wayFirst = ticks;
+        wayLast = ticks;
+        slid += Math.hypot(t.p[0] - last[0], t.p[2] - last[2]);
+        high = Math.max(high, t.p[1] - TALL / 2 - FELT);
+      }
+      last = [t.p[0], t.p[1], t.p[2]];
+      const mine = cornersOf(t);
+      for (const g of n.things.list as Thing[]) {
+        if (!g || g === t || g.where !== "table" || g.heldBy !== null) continue;
+        const theirs = g.kind === "stack" ? cornersOf(g) : (footprintOf(g) as Poly);
+        if (theirs.length < 3) continue;
+        const d = depth(mine, theirs);
+        if (d <= 0) continue;
+        const p = inPlan.get(g.id) ?? { ticks: 0, deepest: 0 };
+        inPlan.set(g.id, { ticks: p.ticks + 1, deepest: Math.max(p.deepest, d) });
+        // Heights shared: the two boxes' spans along the upright are in one another by more than 1 um.
+        const up = Math.min(t.p[1] + TALL / 2, g.p[1] + halfOf(g)) - Math.max(t.p[1] - TALL / 2, g.p[1] - halfOf(g));
+        if (up <= 1e-6) continue;
+        const b = inBox.get(g.id) ?? { ticks: 0, deepest: 0, first: ticks };
+        inBox.set(g.id, { ticks: b.ticks + 1, deepest: Math.max(b.deepest, Math.min(d, up)), first: b.first });
+      }
+    };
+    const resting = () => t.where === "table" && t.asleep && t.data.path !== true && !("goN" in t.data) && t.data.letGo !== true;
+    for (let i = 0; i < 900 && !resting(); i++) tick();
+    const first = [t.p[0], t.p[2]];
+    const firstTicks = ticks;
+    for (let i = 0; i < Math.ceil(config.shop.returnSeconds * clock.tickHz) + 60; i++) tick();
+    for (let i = 0; i < 900 && !resting(); i++) tick();
+    console.log(`ZZC ${t.id} let go at (${mm(let0[0]!)}, ${mm(let0[1]!)}) mm, ${(Math.hypot(let0[0]!, let0[1]!) * 1000).toFixed(1)} mm from the middle; read on each of ${ticks} ticks; first at rest after ${firstTicks} ticks at (${mm(first[0]!)}, ${mm(first[1]!)}) mm; on a way ${wayTicks} ticks (ticks ${wayFirst} to ${wayLast}), ${(slid * 1000).toFixed(1)} mm in plan, underside ${(high * 1000).toFixed(2)} mm at the most on the way; greatest step in one tick ${(most * 1000).toFixed(2)} mm (tick ${mostAt}), in plan ${(mostFlat * 1000).toFixed(2)} mm; at the end at (${mm(t.p[0])}, ${mm(t.p[2])}) mm, underside ${((t.p[1] - TALL / 2 - FELT) * 1000).toFixed(2)} mm, farthest corner ${(Math.max(...cornersOf(t).map((c) => Math.hypot(c[0], c[1]))) * 1000).toFixed(2)} mm, mark ${String(t.data.heap)}`);
+    console.log(`ZZC things whose outline AND height its box shared on any tick (separating axes, any depth over 0 in plan, over 1 um in height): ${[...inBox.entries()].map(([id, x]) => `${id} on ${x.ticks} ticks from tick ${x.first}, ${(x.deepest * 1000).toFixed(3)} mm deep at the most`).join("; ") || "none"}`);
+    console.log(`ZZC things whose outline it shared in plan at any height: ${[...inPlan.entries()].map(([id, x]) => `${id} on ${x.ticks} ticks, ${(x.deepest * 1000).toFixed(2)} mm`).join("; ") || "none"}`);
+    console.log(`ZZC after: ${lieRead(n)}`);
+  }, 300000);
+});
