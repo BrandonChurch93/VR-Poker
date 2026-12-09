@@ -1,0 +1,182 @@
+// SCRATCH PROBE, never committed (the lead's B4560 (3), Dec 8, 2026): what turns Sal's head on the step his laugh is
+// stopped, by part: the same walk drawn whole (W), with no overlay (A), with the face's head and shoulders held as on
+// the step before (H), with both (AH), and with W's own faces handed back (C, the control).
+// The harness is tests/scene.sal.laugh-stop-headstep.test.ts's (Sal's scene's second, 73be8a00e): a night that waits
+// for the player's move comes to rest, the row is said by its own speaker, the puppet itself begins and stops the
+// laugh. The head is body.mount in the room, drawn on every tick, compared on every puppet step.
+// PROBE=nights (vitest sets MODE itself): the three page nights (list read), drawn on every puppet step (as tests/men.headturn reads).
+import { readFileSync, writeFileSync } from "node:fs";
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import { createEngine } from "../src/core/engine";
+import { makeSystems } from "../src/core/systems";
+import type { World } from "../src/core/world";
+import { gameSystem } from "../src/game/system";
+import type { BeatRow } from "../src/scenes/men/laughbeats.tool";
+import { laidSizeOf } from "../src/scenes/men/laughover";
+import { laughOverTicks, laughSpanOf } from "../src/scenes/men/laughs";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { joinFromDisk } from "../src/scenes/sal/built/testing";
+import { safeActionOf } from "../src/scenes/sal/puppet/actions";
+import { lineSecondsFrom, readManifest } from "../src/sound/manifest";
+import { readTheList } from "../src/sound/testing/listread";
+import { sayLine, talkJoin } from "../src/talk/system";
+import { seatMen } from "./men.reach.helpers";
+
+const K = config.clock.tickHz / config.clock.puppetStepHz;
+const TABLE = JSON.parse(readFileSync("src/scenes/men/laughbeats.json", "utf8")) as { rows: Record<string, BeatRow> };
+const { manifest } = readManifest(JSON.parse(readFileSync("public/audio/manifest.json", "utf8")));
+const manifestSeconds = lineSecondsFrom(manifest);
+const MEN = ["Sal", "Vince", "Donnie"] as const;
+type Man = (typeof MEN)[number];
+const TIER = (process.env.TIER ?? "rough") as "rough" | "film";
+const AFTER = 20;
+type MixLike = { base: { name: string; step: number }; chain: { pose: { name: string; step: number }; weight: number }[] } | null;
+interface FaceLike { head: { yaw: number; pitch: number; roll: number }; shoulders: { yaw: number } }
+const BONES = ["spine_1", "spine_2", "chest", "neck", "head"] as const;
+
+interface Drawn { drawAt(w: unknown, tick: number, o?: object): { now: { name: string; step: number }; face: FaceLike; look: number; order: string[]; mix: MixLike }; root: THREE.Object3D; body: { mount: THREE.Object3D }; pose(name: string, step: number): void; clips: ReadonlyMap<string, { steps: number }> }
+interface Step { tick: number; rad: number; clip: string; action: string; laid: number }
+interface Stop { man: Man; tick: number; row: string | null; rowTick: number | null; variant: number; clipStep: number; early: number; to: string; cause: string; overStop: number | null; overEnd: number | null; clip: string; drawnStep: number }
+
+const nightAtRest = (seed: number) => {
+  const talk = talkJoin({ lineSeconds: manifestSeconds });
+  const game = gameSystem({ hook: talk.hook });
+  const systems = makeSystems().systems.map((s) => (s.name === "game" ? game : s.slot === "talk" ? talk.system : s));
+  const engine = createEngine({ seed, mode: "capture", preset: "night.first", config, systems, autoplay: false });
+  const w = engine.world;
+  let still = 0;
+  for (let i = 0; i < 40_000 && still < 180; i++) {
+    engine.step(1);
+    const T = w.tick;
+    const busy = w.talk.speaking.some((l) => l.cutTick === null && l.endTick > T) || w.talk.coming.some((l) => l.cutTick === null) || MEN.some((m) => safeActionOf(w.men[m].action).kind === "game");
+    still = busy ? 0 : still + 1;
+  }
+  expect(still, "the night came to rest").toBe(180);
+  return { engine, w };
+};
+
+const build = async (): Promise<Record<Man, Drawn>> => {
+  const sal = await joinFromDisk(TIER);
+  seatSal(sal, config);
+  const men = await seatMen(TIER);
+  men.leave();
+  return { Sal: sal as unknown as Drawn, Vince: men.men.Vince as unknown as Drawn, Donnie: men.men.Donnie as unknown as Drawn };
+};
+
+
+interface Rec { tick: number; mount: THREE.Quaternion; bones: THREE.Quaternion[]; now: { name: string; step: number }; look: number; laid: number; action: string; line: string | null; order: string[]; mix: string }
+interface Walked { recs: Map<number, Rec>; faces: Map<number, FaceLike>; stops: { tick: number; early: number; to: string; rowTick: number | null; row: string | null }[] }
+type Opt = (tick: number) => object | undefined;
+
+const f4 = (x: number) => x.toFixed(4);
+const short = (n: string) => n.replace(/^sal\.(action\.)?/, "");
+const mixText = (m: MixLike) => (m === null ? "none (now alone)" : `base ${short(m.base.name)}.${m.base.step}; over it, newest first: ${m.chain.map((c) => `${short(c.pose.name)}.${c.pose.step} by ${c.weight.toFixed(3)}`).join(", ")}`);
+
+/** One walk of Sal: the engine stepped a tick at a time, Sal drawn (`every`: on every tick, else on puppet steps), kept on puppet steps. */
+const walk = (w: World, sal: Drawn, stepOnce: () => boolean, every: boolean, opt: Opt): Walked => {
+  const recs = new Map<number, Rec>(), faces = new Map<number, FaceLike>();
+  const stops: Walked["stops"] = [];
+  const bones = BONES.map((n) => sal.root.getObjectByName(n)!);
+  for (;;) {
+    const s0 = w.men.Sal;
+    const b = { laughing: s0.action === "laugh" && w.tick < s0.actionUntil, since: s0.actionSince, until: s0.actionUntil };
+    if (!stepOnce()) break;
+    const s = w.men.Sal;
+    if (b.laughing && !(s.action === "laugh" && s.actionSince === b.since) && b.until - w.tick > 0) stops.push({ tick: w.tick, early: b.until - w.tick, to: s.action, rowTick: s.lineId !== null ? w.tick - s.lineSince : null, row: (s.lineId ?? (s as unknown as { lastLineId?: string | null }).lastLineId ?? null) as string | null });
+    if (!every && w.tick % K !== 0) continue;
+    const o = opt(w.tick);
+    const shown = o ? sal.drawAt(w, w.tick, o) : sal.drawAt(w, w.tick);
+    faces.set(w.tick, JSON.parse(JSON.stringify(shown.face)) as FaceLike);
+    if (w.tick % K !== 0) continue;
+    sal.root.updateMatrixWorld(true);
+    recs.set(w.tick, { tick: w.tick, mount: sal.body.mount.getWorldQuaternion(new THREE.Quaternion()), bones: bones.map((x) => x.quaternion.clone()), now: { name: shown.now.name, step: shown.now.step }, look: shown.look, laid: laidSizeOf(sal.root), action: s.action, line: s.lineId as string | null, order: [...shown.order], mix: mixText(shown.mix) });
+  }
+  return { recs, faces, stops };
+};
+
+const out: string[] = [];
+const say = (l: string) => { out.push(l); };
+
+/** Prints one event from its five walks. `make(opt)` walks the same night anew with the draw's options by tick. */
+const event = (title: string, sal: Drawn, stopTick: number, every: boolean, make: (opt: Opt) => Walked) => {
+  const W = make(() => undefined);
+  const stop = W.stops.find((s) => s.tick === stopTick);
+  say(`\nEVENT ${title}`);
+  if (!stop) { say(`  NO STOP on tick ${stopTick}; stops read: ${W.stops.map((s) => s.tick).join(", ")}`); return; }
+  const T0 = Math.ceil(stopTick / K) * K, P = T0 - K;
+  const last = T0 + AFTER + K - 1;
+  const inWin = (t: number) => t >= T0 && t <= last;
+  const held = W.faces.get(P)!;
+  const A = make((t) => (inWin(t) || t >= P - 8 * K ? { laughOver: false } : undefined));
+  const A0 = make(() => ({ laughOver: false }));
+  const C = make((t) => (inWin(t) ? { face: W.faces.get(t) } : undefined));
+  const H = make((t) => (inWin(t) ? { face: { ...W.faces.get(t)!, head: held.head, shoulders: held.shoulders } } : undefined));
+  const AH = make((t) => (inWin(t) ? { laughOver: false, face: { ...W.faces.get(t)!, head: held.head, shoulders: held.shoulders } } : t >= P - 8 * K ? { laughOver: false } : undefined));
+  const turn = (X: Walked, a: number, b: number) => X.recs.get(a)!.mount.angleTo(X.recs.get(b)!.mount);
+  const win = (X: Walked) => { const v: number[] = []; for (let t = T0; t <= last; t += K) if (X.recs.has(t) && X.recs.has(t - K)) v.push(turn(X, t - K, t)); return v; };
+  const wp = W.recs.get(P)!, w0 = W.recs.get(T0)!;
+  say(`  stop on tick ${stopTick} (row ${stop.row}, row tick ${stop.rowTick ?? "-"}, ${stop.early} ticks before the run's end, to "${stop.to}"); the step before: tick ${P}; the stop's step: tick ${T0}; drawn ${every ? "on every tick" : "on puppet steps"}`);
+  say(`  W drew: before ${short(wp.now.name)} step ${wp.now.step} (action ${wp.action}, laid ${wp.laid.toFixed(3)}, look ${wp.look.toFixed(3)}); on the stop's step ${short(w0.now.name)} step ${w0.now.step} (action ${w0.action}, laid ${w0.laid.toFixed(3)}, look ${w0.look.toFixed(3)})`);
+  say(`  THE HEAD'S TURN ON THE STOP'S STEP (body.mount, rad):`);
+  say(`    W  whole                                   ${f4(turn(W, P, T0))}`);
+  say(`    C  whole, W's own faces handed back        ${f4(turn(C, P, T0))}   (control: the same as W where handing a face changes nothing else)`);
+  say(`    A  no overlay                              ${f4(turn(A, P, T0))}   (A0, no overlay on the whole walk: ${f4(turn(A0, P, T0))})`);
+  say(`    H  the face's head and shoulders held      ${f4(turn(H, P, T0))}`);
+  say(`    AH no overlay and the face's head held     ${f4(turn(AH, P, T0))}`);
+  say(`    the overlay's own turn on the stop's step (A's head against W's, same tick): ${f4(A.recs.get(T0)!.mount.angleTo(w0.mount))}; on the step before: ${f4(A.recs.get(P)!.mount.angleTo(wp.mount))}`);
+  say(`    the face's own turn on the stop's step (H's head against W's, same tick): ${f4(H.recs.get(T0)!.mount.angleTo(w0.mount))}`);
+  const fp = W.faces.get(P)!, f0 = W.faces.get(T0)!;
+  say(`  THE FACE'S HEAD as the face player gave it (yaw, pitch, roll; shoulders' yaw), rad: before ${f4(fp.head.yaw)}, ${f4(fp.head.pitch)}, ${f4(fp.head.roll)}; ${f4(fp.shoulders.yaw)} -> on the stop's step ${f4(f0.head.yaw)}, ${f4(f0.head.pitch)}, ${f4(f0.head.roll)}; ${f4(f0.shoulders.yaw)} (pitch moves ${f4(f0.head.pitch - fp.head.pitch)})`);
+  { const ts: number[] = []; for (let t = P - 2 * K; t <= T0 + 6 * K; t += every ? 1 : K) if (W.faces.has(t)) ts.push(t);
+    say(`  THE FACE'S HEAD PITCH by ${every ? "tick" : "puppet step"} from tick ${ts[0]} (| before the stop's step): ${ts.map((t) => (t === T0 ? "| " : "") + f4(W.faces.get(t)!.head.pitch)).join(" ")}`); }
+  for (const [n, X] of [["W", W], ["A", A], ["H", H], ["AH", AH]] as const) {
+    const a = X.recs.get(P)!, b = X.recs.get(T0)!;
+    say(`  BONES' OWN TURNS before -> stop, ${n.padEnd(2)}: ${BONES.map((bn, i) => `${bn} ${f4(a.bones[i]!.angleTo(b.bones[i]!))}`).join("; ")}`);
+  }
+  say(`  THE WINDOW's steps (rad), W:  ${win(W).map(f4).join(" ")}`);
+  say(`                             A:  ${win(A).map(f4).join(" ")}`);
+  say(`                             H:  ${win(H).map(f4).join(" ")}`);
+  say(`                             AH: ${win(AH).map(f4).join(" ")}`);
+  say(`  W laid by step: ${[...Array(win(W).length).keys()].map((i) => W.recs.get(T0 + i * K)!.laid.toFixed(3)).join(" ")}; W drew by step: ${[...Array(win(W).length).keys()].map((i) => { const r = W.recs.get(T0 + i * K)!; return `${short(r.now.name)}.${r.now.step}`; }).join(" ")}`);
+  // by the pose alone (man.pose; no face, no look, no overlay)
+  const posed = (name: string, step: number): THREE.Quaternion | null => { try { sal.pose(name, step); } catch { return null; } sal.root.updateMatrixWorld(true); return sal.body.mount.getWorldQuaternion(new THREE.Quaternion()); };
+  const steps = sal.clips.get(wp.now.name)?.steps ?? 0;
+  const HOME = "sal.action.idle-at-the-table.1";
+  const qa = posed(wp.now.name, wp.now.step), qn = wp.now.step + 1 < steps ? posed(wp.now.name, wp.now.step + 1) : null, qs = posed(w0.now.name, w0.now.step), qhome = posed(HOME, 0);
+  say(`  BY THE POSE ALONE (rad): the stopped clip's step ${wp.now.step} -> ${wp.now.step + 1}: ${qa && qn ? f4(qa.angleTo(qn)) : "-"}; the stopped clip's step ${wp.now.step} -> the pose drawn on the stop's step (${short(w0.now.name)} ${w0.now.step}): ${qa && qs ? f4(qa.angleTo(qs)) : "-"}; the home pose (${short(HOME)} 0) -> the pose drawn on the stop's step: ${qhome && qs ? f4(qhome.angleTo(qs)) : "-"}; the home pose -> the stopped clip's step ${wp.now.step + 1}: ${qhome && qn ? f4(qhome.angleTo(qn)) : "-"}; -> its step ${wp.now.step}: ${qhome && qa ? f4(qhome.angleTo(qa)) : "-"}`);
+  say(`  W's MIX: before: ${wp.mix}`);
+  for (let t = T0; t <= last; t += K) say(`           tick ${t}: ${W.recs.get(t)!.mix}`);
+  say(`  A's MIX on the stop's step: ${A.recs.get(T0)!.mix}`);
+  say(`  W's order on the stop's step: ${w0.order.join(" | ").slice(0, 700)}`);
+};
+
+describe("probe: what turns Sal's head on the step his laugh is stopped, by part (B4560 (3))", () => {
+  it(`parts, ${TIER}`, async () => {
+    const drawn = await build();
+    const sal = drawn.Sal;
+    const want = (process.env.EVENTS ?? "B2.r01:5:4252,F1.04:1987:4372,D2.106:5:4220,G5.r01:1987:4352,D2.38:1987:4252").split(",").filter(Boolean).map((e) => { const [row, seed, tick] = e.split(":"); return { row: row!, seed: Number(seed), tick: Number(tick) }; });
+    for (const e of want) {
+      const row = TABLE.rows[e.row]!;
+      event(`ROW ${e.row}, a night at rest, seed ${e.seed}`, sal, e.tick, true, (opt) => {
+        const { engine, w } = nightAtRest(e.seed);
+        if (!sayLine(w, e.row)) throw new Error(`${e.row} not said`);
+        let i = 0;
+        return walk(w as unknown as World, sal, () => { engine.step(1); return ++i <= row.end + 100; }, true, opt);
+      });
+    }
+    const nights = (process.env.NIGHTS ?? "1987:40956,5:56204").split(",").filter(Boolean).map((e) => { const [seed, tick] = e.split(":"); return { seed: Number(seed), tick: Number(tick) }; });
+    if (nights.length) await readTheList();
+    for (const n of nights) {
+      event(`NIGHT seed ${n.seed}, list read, tick ${n.tick}`, sal, n.tick, false, (opt) => {
+        const played = startNight({ preset: "night.first" as never, seed: n.seed, mode: "capture", autoplay: true });
+        const w = played.engine.world as World;
+        return walk(w, sal, () => { if (w.game.over || w.tick >= n.tick + AFTER + 2 * K) return false; played.engine.step(1); return true; }, false, opt);
+      });
+    }
+    writeFileSync(process.env.OUT!, out.join("\n") + "\n");
+    expect(out.length).toBeGreaterThan(0);
+  }, 3_000_000);
+});
