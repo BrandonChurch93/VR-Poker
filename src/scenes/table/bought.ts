@@ -21,6 +21,15 @@
 //   under the table's edge on the player's right, and it slides on over the boards to stand beside the
 //   chair. The whole shove slows evenly from Sal to its place (the way gone is 1 - (1 - t)^2, the shop's own
 //   rule for a slide), so the part that is seen is the last of it, at the speed it would then have.
+// THE HOLD (the lead's B4628, Dec 8, 2026): an order that has a list of places and no clear place on it is
+//   HELD. Its things are made, so the shop finds the order made, but `where: "away"`: not drawn, under the
+//   table at Sal's seat, each with `data.held` true. On every whole step after, the list is asked again
+//   (`feltChoice`), the oldest held order first; on the first step a place is clear the order leaves Sal as a
+//   serve does, on a way as long as a serve's from that tick. Nothing of it is laid on the boards. A held
+//   order the shop names in `gone` is held no longer and never comes. What is kept is in the world's own
+//   things (`data.held`), so a world cut at any tick and played on does the same.
+//   An order with NO list (the boombox: no place on the felt is wide enough) cannot come by waiting: it goes
+//   by the floor as before.
 // The arc is Sal's hand's path (ruling B361, 2): `serveWayOf` gives the whole way of a thing being served and
 // `servePoseAt` its pose at any tick of it, so his scene can put his hand on the thing from the first
 // `sliding` tick to the come-down, and push it the last stretch. Until his scene plays that hand the thing
@@ -33,7 +42,7 @@ import { config } from "../../core/config";
 import { BOUGHT, hasKind, kindOf, qTurn, qUnit, type Kind } from "./kinds";
 import { SEATS, TABLE, type Flat } from "./layout";
 import { pathAt, startPath } from "./cards";
-import { halfOf, makeThing, radiusOf, wake } from "./things";
+import { groundAt, halfOf, makeThing, radiusOf, wake } from "./things";
 import { START_FILL } from "./setup";
 import { comesOutAt, firstClear, floorLanding, landingQ, type Carry, type Landing, type ServePlace } from "./landing";
 import serveList from "./serve-places.json";
@@ -281,6 +290,16 @@ export const orderChoice = (list: readonly Thing[], item: string): { landing: La
 };
 
 /**
+ * The first clear place of an order's list as the world lies, or null: the hold's question (B4628). The
+ * floor is not searched.
+ */
+export const feltChoice = (list: readonly Thing[], item: string): Landing | null => {
+  const kind = orderKind(item);
+  if (!kind) return null;
+  return firstClear(list, kind, servePlacesOf(item), (at) => serveStart(kind, serveSide(at[0]))).landing;
+};
+
+/**
  * The landing of each thing of one order, first to last, as the world lies: the order's one landing
  * (`orderChoice`), stepped to each thing's own middle. `gap`, `room` and `arc` are the whole order's.
  * For the serve itself, and for tests, benches and the shop's own tests.
@@ -295,6 +314,60 @@ const landingsOf = (item: string, l: Landing): Landing[] =>
     return { ...l, at: [l.at[0] + step[0], l.at[1] + step[1]] as Flat, down: [l.down[0] + step[0], l.down[1] + step[1]] as Flat };
   });
 
+/** Starts a thing that is over the rail at Sal's edge on its way over the felt to its landing, `total` ticks long. */
+const overFelt = (t: Thing, landing: Landing, tick: number, total: number, clock: ClockNumbers): void => {
+  startPath(t, landing.at, t.q, tick, clock);
+  // The way ends on the tick the shop's phase ends; its last stretch is the slide landing.ts tested clear.
+  const slide = Math.min(Math.max(1, Math.round(config.table.serve.pushSeconds * clock.tickHz)), total - 1);
+  t.data.pathSlide = slide;
+  t.data.pathFly = total - slide;
+  t.data.landX = landing.down[0];
+  t.data.landZ = landing.down[1];
+  t.data.arc = landing.arc;
+};
+
+/**
+ * THE HOLD's whole step (B4628): each held order, the oldest first, asks its list again as the world lies
+ * on this tick. With a place clear its things leave Sal as a serve's do, on a way as long as a serve's. An order sent on its way stands in the list for the orders asked after it (`firstClear` counts a
+ * thing on its way where it will rest). With no order held this reads the list once and makes nothing.
+ */
+const stepHeld = (things: ThingsSlice, tick: number, clock: ClockNumbers): void => {
+  let last = "";
+  for (let i = 0; i < things.list.length; i++) {
+    const first = things.list[i];
+    if (!first || first.data?.held !== true) continue;
+    const uid = first.data.bought;
+    const item = first.data.item;
+    // The things of one order are made one after the other: asked once for the order.
+    if (typeof uid !== "string" || typeof item !== "string" || uid === last) continue;
+    last = uid;
+    const group = orderKind(item);
+    const whole = feltChoice(things.list, item);
+    if (!group || !whole) continue;
+    const found = landingsOf(item, whole);
+    const start = serveStart(group, serveSide(whole.at[0]));
+    // As long as a straight serve's way is: the shop's slide, less the one tick the table reads the shop late.
+    const total = Math.max(SERVE.leastTicks, slideTicksOf(clock) - 1);
+    for (const t of things.list) {
+      if (!t || t.data?.held !== true || t.data.bought !== uid) continue;
+      const n = Math.min(found.length - 1, Math.max(0, Math.floor(Number(t.data.orderN) || 0)));
+      const landing = found[n];
+      const step = memberStep(item, n, landing.yaw);
+      delete t.data.held;
+      t.data.stepX = step[0];
+      t.data.stepZ = step[1];
+      t.p = [start[0] + step[0], start[1], start[2] + step[1]];
+      t.q = landingQ(landing.yaw);
+      t.v = [0, 0, 0];
+      t.w = [0, 0, 0];
+      t.where = "air";
+      t.data.on = groundAt(t.p[0], t.p[2]).name;
+      overFelt(t, landing, tick, total, clock);
+      wake(t);
+    }
+  }
+};
+
 /**
  * Makes the things of one order and starts each on its way, on the tick the serve begins to slide. The
  * place is chosen here, on this tick, from the world as it lies (`orderChoice`).
@@ -308,8 +381,20 @@ export const serveOrder = (things: ThingsSlice, uid: string, item: string, since
   const total = end - tick;
   const made: Thing[] = [];
   const ids = boughtIds(uid, row.count);
+  const felt = feltChoice(things.list, item);
+  if (felt === null && servePlacesOf(item).length > 0) {
+    // THE HOLD (B4628): a list, and no clear place on it. Made, not drawn, under the table at Sal's seat.
+    for (let n = 0; n < ids.length; n++) {
+      const data: Thing["data"] = { bought: uid, item, orderN: n, orderOf: ids.length, held: true };
+      if (row.kind in SERVE.fill) data.fill = SERVE.fill[row.kind];
+      const t = makeThing(things, row.kind, [SEATS.Sal.at[0], 0, SEATS.Sal.at[1]], { id: ids[n], owner: "You", where: "away", data });
+      t.p[1] = halfOf(t);
+      made.push(t);
+    }
+    return made;
+  }
   // The whole order leaves Sal from one place, in the hand on the side its place is on.
-  const whole = orderChoice(things.list, item)!.landing;
+  const whole = felt ?? floorLanding(group, things.list);
   const found = landingsOf(item, whole);
   const start = serveStart(group, serveSide(whole.at[0]));
   for (let n = 0; n < ids.length; n++) {
@@ -322,14 +407,7 @@ export const serveOrder = (things: ThingsSlice, uid: string, item: string, since
     if (landing.on === "felt") {
       // Sal's hand on that side of him carries it: his left to the player's right, his right to the player's left.
       const t = makeThing(things, row.kind, [start[0] + step[0], start[1], start[2] + step[1]], { id, q, owner: "You", where: "air", data });
-      startPath(t, landing.at, q, tick, clock);
-      // The way ends on the tick the shop's phase ends; its last stretch is the slide landing.ts tested clear.
-      const slide = Math.min(Math.max(1, Math.round(config.table.serve.pushSeconds * clock.tickHz)), total - 1);
-      t.data.pathSlide = slide;
-      t.data.pathFly = total - slide;
-      t.data.landX = landing.down[0];
-      t.data.landZ = landing.down[1];
-      t.data.arc = landing.arc;
+      overFelt(t, landing, tick, total, clock);
       made.push(t);
     } else {
       // By the floor: unseen under the table, then out from under its edge and on to its place.
@@ -437,6 +515,8 @@ export const stepBought = (world: World, tick: number, clock: ClockNumbers): voi
   for (const row of made) makeMade(things, row, Boolean(row) && gone.includes(row.from));
   for (const uid of gone) {
     for (const t of things.list) {
+      // A held order the shop sends away is held no longer: it never comes (B4628).
+      if (t && t.data?.held === true && t.data.bought === uid) { delete t.data.held; continue; }
       // `gone` names an order (every thing of it goes) or a row of `made` (every thing it made goes).
       if (!t || (t.data?.bought !== uid && t.data?.made !== uid) || t.where === "away") continue;
       // A thing in a hand is never taken out of it: the shop's rule sends away only what is out of view.
@@ -453,6 +533,7 @@ export const stepBought = (world: World, tick: number, clock: ClockNumbers): voi
       wake(t);
     }
   }
+  stepHeld(things, tick, clock);
   const serve = feed.serve;
   const row = serve && typeof serve.uid === "string" ? BOUGHT[serve.item] : undefined;
   // No serve, a serve of nothing on the menu, or its things made already: nothing to do.
