@@ -1,0 +1,673 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/loop_at_the_corners_beside.py",
+ "toolSha256": "9666cbe6eea36558f0da9b9a9fa16e726b65c58ee57a3dc9fb891487fc559d92",
+ "says": "B4467 (2): rough's loop beside film's at both corners on the standing fitted pair (film 2da45963, rough 6d6ee6fb): which points, how far apart. At the page's closed smile, with what the face adds to the rest's opening.",
+ "how": "loop_at_the_corners_beside.py: a READER on fitted head files' own points (B4467 (2): rough's rest loop beside film's at both\ncorners, which points, how far apart). The loop is the skin's edge the mouth's piece hangs on (the one corner_slit_by_points.py\nreads), cut at its two ends in x into an upper and a lower chain. For each head, at one face (none = rest) and at each corner it\nprints the corner's point and place, the chain points within --reach mm of the corner along x (number, place in mm in the head's\nframe), and at each --inside distance each chain's height (a straight line between the chain's two points on either side) and the\nopening (upper less lower). With --face it also prints what the face adds to the rest's opening. It draws nothing, changes no file\nand judges nothing.\n",
+ "face": {
+  "mouthSmileLeft": 0.74,
+  "mouthSmileRight": 0.74,
+  "cheekSquintLeft": 0.48,
+  "cheekSquintRight": 0.48
+ },
+ "mmInside": [
+  0.5,
+  1.0,
+  1.5,
+  2.0
+ ],
+ "reachMm": 4.0,
+ "checkout": {
+  "commit": "11ab466faa7d8db6c75208ac091b9f0939e92eb0",
+  "filesThatDifferFromTheCommit": 1
+ },
+ "heads": {
+  "film": {
+   "file": "w7.n.film.glb",
+   "sha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+   "loopPoints": 81,
+   "pictureRight": {
+    "cornersPoint": 2342,
+    "cornerAtRestMm": [
+     37.36,
+     -90.96,
+     16.64
+    ],
+    "cornerAtTheFaceMm": [
+     47.13,
+     -76.75,
+     9.13
+    ],
+    "atMmInside": [
+     {
+      "mmInside": 0.5,
+      "upperHeightMm": -76.64,
+      "lowerHeightMm": -77.91,
+      "openMm": 1.27,
+      "openAtRestMm": 0.42,
+      "theFaceAddsMm": 0.84
+     },
+     {
+      "mmInside": 1.0,
+      "upperHeightMm": -76.63,
+      "lowerHeightMm": -77.9,
+      "openMm": 1.26,
+      "openAtRestMm": 0.76,
+      "theFaceAddsMm": 0.51
+     },
+     {
+      "mmInside": 1.5,
+      "upperHeightMm": -76.64,
+      "lowerHeightMm": -77.89,
+      "openMm": 1.24,
+      "openAtRestMm": 0.82,
+      "theFaceAddsMm": 0.42
+     },
+     {
+      "mmInside": 2.0,
+      "upperHeightMm": -77.02,
+      "lowerHeightMm": -77.88,
+      "openMm": 0.86,
+      "openAtRestMm": 0.13,
+      "theFaceAddsMm": 0.73
+     }
+    ],
+    "upperEdgePoints": [
+     {
+      "point": 2464,
+      "mmInsideAlongX": 0.55,
+      "atRestMm": [
+       36.88,
+       -90.65,
+       17.34
+      ],
+      "atTheFaceMm": [
+       46.59,
+       -76.63,
+       9.43
+      ]
+     },
+     {
+      "point": 2588,
+      "mmInsideAlongX": 1.64,
+      "atRestMm": [
+       36.02,
+       -90.33,
+       18.37
+      ],
+      "atTheFaceMm": [
+       45.49,
+       -76.65,
+       10.0
+      ]
+     },
+     {
+      "point": 2720,
+      "mmInsideAlongX": 2.5,
+      "atRestMm": [
+       35.32,
+       -90.87,
+       19.49
+      ],
+      "atTheFaceMm": [
+       44.63,
+       -77.55,
+       11.22
+      ]
+     },
+     {
+      "point": 2918,
+      "mmInsideAlongX": 3.19,
+      "atRestMm": [
+       34.44,
+       -91.18,
+       19.5
+      ],
+      "atTheFaceMm": [
+       43.95,
+       -77.68,
+       11.74
+      ]
+     }
+    ],
+    "lowerEdgePoints": [
+     {
+      "point": 2401,
+      "mmInsideAlongX": 0.1,
+      "atRestMm": [
+       36.79,
+       -91.08,
+       16.72
+      ],
+      "atTheFaceMm": [
+       47.04,
+       -76.76,
+       9.84
+      ]
+     },
+     {
+      "point": 8154,
+      "mmInsideAlongX": 0.26,
+      "atRestMm": [
+       36.8,
+       -91.08,
+       16.73
+      ],
+      "atTheFaceMm": [
+       47.39,
+       -76.95,
+       10.45
+      ]
+     },
+     {
+      "point": 2157,
+      "mmInsideAlongX": 0.43,
+      "atRestMm": [
+       35.97,
+       -91.34,
+       16.74
+      ],
+      "atTheFaceMm": [
+       46.71,
+       -77.91,
+       10.81
+      ]
+     },
+     {
+      "point": 2222,
+      "mmInsideAlongX": 0.55,
+      "atRestMm": [
+       36.78,
+       -91.08,
+       16.73
+      ],
+      "atTheFaceMm": [
+       47.68,
+       -77.01,
+       10.84
+      ]
+     },
+     {
+      "point": 2105,
+      "mmInsideAlongX": 2.12,
+      "atRestMm": [
+       34.69,
+       -90.56,
+       17.27
+      ],
+      "atTheFaceMm": [
+       45.01,
+       -77.88,
+       11.2
+      ]
+     },
+     {
+      "point": 2107,
+      "mmInsideAlongX": 3.32,
+      "atRestMm": [
+       33.71,
+       -90.49,
+       17.93
+      ],
+      "atTheFaceMm": [
+       43.81,
+       -78.33,
+       12.02
+      ]
+     }
+    ]
+   },
+   "pictureLeft": {
+    "cornersPoint": 2111,
+    "cornerAtRestMm": [
+     -36.48,
+     -91.23,
+     17.26
+    ],
+    "cornerAtTheFaceMm": [
+     -47.37,
+     -78.54,
+     9.33
+    ],
+    "atMmInside": [
+     {
+      "mmInside": 0.5,
+      "upperHeightMm": -78.63,
+      "lowerHeightMm": -79.09,
+      "openMm": 0.46,
+      "openAtRestMm": 0.45,
+      "theFaceAddsMm": 0.01
+     },
+     {
+      "mmInside": 1.0,
+      "upperHeightMm": -78.56,
+      "lowerHeightMm": -79.08,
+      "openMm": 0.53,
+      "openAtRestMm": 0.86,
+      "theFaceAddsMm": -0.34
+     },
+     {
+      "mmInside": 1.5,
+      "upperHeightMm": -78.59,
+      "lowerHeightMm": -79.08,
+      "openMm": 0.49,
+      "openAtRestMm": 1.15,
+      "theFaceAddsMm": -0.66
+     },
+     {
+      "mmInside": 2.0,
+      "upperHeightMm": -79.04,
+      "lowerHeightMm": -78.99,
+      "openMm": -0.06,
+      "openAtRestMm": 0.49,
+      "theFaceAddsMm": -0.55
+     }
+    ],
+    "upperEdgePoints": [
+     {
+      "point": 2227,
+      "mmInsideAlongX": 0.12,
+      "atRestMm": [
+       -36.15,
+       -91.01,
+       17.78
+      ],
+      "atTheFaceMm": [
+       -47.25,
+       -78.68,
+       9.93
+      ]
+     },
+     {
+      "point": 2343,
+      "mmInsideAlongX": 1.4,
+      "atRestMm": [
+       -35.19,
+       -90.37,
+       19.11
+      ],
+      "atTheFaceMm": [
+       -45.96,
+       -78.5,
+       11.23
+      ]
+     },
+     {
+      "point": 2465,
+      "mmInsideAlongX": 2.11,
+      "atRestMm": [
+       -34.46,
+       -90.73,
+       19.89
+      ],
+      "atTheFaceMm": [
+       -45.25,
+       -79.15,
+       12.31
+      ]
+     },
+     {
+      "point": 2644,
+      "mmInsideAlongX": 2.41,
+      "atRestMm": [
+       -33.41,
+       -91.36,
+       19.83
+      ],
+      "atTheFaceMm": [
+       -44.96,
+       -79.58,
+       12.67
+      ]
+     }
+    ],
+    "lowerEdgePoints": [
+     {
+      "point": 2158,
+      "mmInsideAlongX": 0.13,
+      "atRestMm": [
+       -35.86,
+       -91.28,
+       17.57
+      ],
+      "atTheFaceMm": [
+       -47.5,
+       -78.39,
+       9.96
+      ]
+     },
+     {
+      "point": 1846,
+      "mmInsideAlongX": 0.22,
+      "atRestMm": [
+       -36.38,
+       -91.55,
+       16.89
+      ],
+      "atTheFaceMm": [
+       -47.59,
+       -78.84,
+       9.8
+      ]
+     },
+     {
+      "point": 7689,
+      "mmInsideAlongX": 0.25,
+      "atRestMm": [
+       -35.86,
+       -91.28,
+       17.58
+      ],
+      "atTheFaceMm": [
+       -47.61,
+       -78.47,
+       10.36
+      ]
+     },
+     {
+      "point": 7688,
+      "mmInsideAlongX": 0.26,
+      "atRestMm": [
+       -35.21,
+       -91.82,
+       17.15
+      ],
+      "atTheFaceMm": [
+       -47.11,
+       -79.09,
+       10.26
+      ]
+     },
+     {
+      "point": 1705,
+      "mmInsideAlongX": 1.64,
+      "atRestMm": [
+       -35.43,
+       -91.45,
+       17.56
+      ],
+      "atTheFaceMm": [
+       -45.72,
+       -79.08,
+       10.51
+      ]
+     },
+     {
+      "point": 1845,
+      "mmInsideAlongX": 3.16,
+      "atRestMm": [
+       -33.86,
+       -90.7,
+       17.98
+      ],
+      "atTheFaceMm": [
+       -44.21,
+       -78.69,
+       11.3
+      ]
+     }
+    ]
+   }
+  },
+  "rough": {
+   "file": "w7.n.rough.glb",
+   "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+   "loopPoints": 35,
+   "pictureRight": {
+    "cornersPoint": 2850,
+    "cornerAtRestMm": [
+     37.91,
+     -88.34,
+     12.76
+    ],
+    "cornerAtTheFaceMm": [
+     45.7,
+     -70.74,
+     6.61
+    ],
+    "atMmInside": [
+     {
+      "mmInside": 0.5,
+      "upperHeightMm": -70.6,
+      "lowerHeightMm": -72.75,
+      "openMm": 2.14,
+      "openAtRestMm": 0.57,
+      "theFaceAddsMm": 1.57
+     },
+     {
+      "mmInside": 1.0,
+      "upperHeightMm": -70.56,
+      "lowerHeightMm": -74.44,
+      "openMm": 3.88,
+      "openAtRestMm": 1.15,
+      "theFaceAddsMm": 2.73
+     },
+     {
+      "mmInside": 1.5,
+      "upperHeightMm": -70.69,
+      "lowerHeightMm": -74.9,
+      "openMm": 4.21,
+      "openAtRestMm": 1.71,
+      "theFaceAddsMm": 2.5
+     },
+     {
+      "mmInside": 2.0,
+      "upperHeightMm": -70.82,
+      "lowerHeightMm": -75.35,
+      "openMm": 4.53,
+      "openAtRestMm": 2.25,
+      "theFaceAddsMm": 2.29
+     }
+    ],
+    "upperEdgePoints": [
+     {
+      "point": 2848,
+      "mmInsideAlongX": 0.81,
+      "atRestMm": [
+       36.47,
+       -87.55,
+       14.61
+      ],
+      "atTheFaceMm": [
+       44.89,
+       -70.52,
+       8.59
+      ]
+     },
+     {
+      "point": 6489,
+      "mmInsideAlongX": 2.28,
+      "atRestMm": [
+       34.66,
+       -87.03,
+       16.37
+      ],
+      "atTheFaceMm": [
+       43.43,
+       -70.89,
+       10.19
+      ]
+     }
+    ],
+    "lowerEdgePoints": [
+     {
+      "point": 6482,
+      "mmInsideAlongX": 0.0,
+      "atRestMm": [
+       35.36,
+       -90.03,
+       15.49
+      ],
+      "atTheFaceMm": [
+       45.71,
+       -74.2,
+       8.43
+      ]
+     },
+     {
+      "point": 2849,
+      "mmInsideAlongX": 0.63,
+      "atRestMm": [
+       36.24,
+       -89.35,
+       15.23
+      ],
+      "atTheFaceMm": [
+       46.33,
+       -72.86,
+       8.58
+      ]
+     },
+     {
+      "point": 2795,
+      "mmInsideAlongX": 0.66,
+      "atRestMm": [
+       35.75,
+       -89.79,
+       15.83
+      ],
+      "atTheFaceMm": [
+       46.37,
+       -74.2,
+       9.51
+      ]
+     },
+     {
+      "point": 2789,
+      "mmInsideAlongX": 0.9,
+      "atRestMm": [
+       34.97,
+       -90.27,
+       15.16
+      ],
+      "atTheFaceMm": [
+       44.8,
+       -74.35,
+       6.66
+      ]
+     }
+    ]
+   },
+   "pictureLeft": {
+    "cornersPoint": 2808,
+    "cornerAtRestMm": [
+     -36.33,
+     -90.32,
+     13.89
+    ],
+    "cornerAtTheFaceMm": [
+     -46.17,
+     -77.58,
+     6.28
+    ],
+    "atMmInside": [
+     {
+      "mmInside": 0.5,
+      "upperHeightMm": -77.38,
+      "lowerHeightMm": -77.89,
+      "openMm": 0.52,
+      "openAtRestMm": 0.49,
+      "theFaceAddsMm": 0.02
+     },
+     {
+      "mmInside": 1.0,
+      "upperHeightMm": -76.28,
+      "lowerHeightMm": -78.2,
+      "openMm": 1.91,
+      "openAtRestMm": 1.88,
+      "theFaceAddsMm": 0.04
+     },
+     {
+      "mmInside": 1.5,
+      "upperHeightMm": -74.9,
+      "lowerHeightMm": -78.12,
+      "openMm": 3.22,
+      "openAtRestMm": 2.64,
+      "theFaceAddsMm": 0.58
+     },
+     {
+      "mmInside": 2.0,
+      "upperHeightMm": -73.51,
+      "lowerHeightMm": -78.29,
+      "openMm": 4.78,
+      "openAtRestMm": 3.26,
+      "theFaceAddsMm": 1.53
+     }
+    ],
+    "upperEdgePoints": [
+     {
+      "point": 2810,
+      "mmInsideAlongX": 0.06,
+      "atRestMm": [
+       -35.32,
+       -88.97,
+       15.43
+      ],
+      "atTheFaceMm": [
+       -46.23,
+       -75.87,
+       7.53
+      ]
+     },
+     {
+      "point": 2807,
+      "mmInsideAlongX": 0.63,
+      "atRestMm": [
+       -35.62,
+       -90.03,
+       15.19
+      ],
+      "atTheFaceMm": [
+       -45.54,
+       -77.32,
+       7.63
+      ]
+     },
+     {
+      "point": 2813,
+      "mmInsideAlongX": 2.14,
+      "atRestMm": [
+       -32.26,
+       -86.28,
+       18.19
+      ],
+      "atTheFaceMm": [
+       -44.03,
+       -73.12,
+       12.38
+      ]
+     }
+    ],
+    "lowerEdgePoints": [
+     {
+      "point": 6461,
+      "mmInsideAlongX": 0.99,
+      "atRestMm": [
+       -35.46,
+       -90.83,
+       14.4
+      ],
+      "atTheFaceMm": [
+       -45.18,
+       -78.2,
+       6.79
+      ]
+     },
+     {
+      "point": 2805,
+      "mmInsideAlongX": 1.35,
+      "atRestMm": [
+       -34.58,
+       -91.33,
+       14.91
+      ],
+      "atTheFaceMm": [
+       -44.82,
+       -78.06,
+       6.68
+      ]
+     }
+    ]
+   }
+  }
+ }
+}
