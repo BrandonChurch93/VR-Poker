@@ -1,0 +1,50 @@
+public/assets/men/vince-head.rough.glb: fill points behind the lips: the line's own 34, off the line 26; FLAT triangles behind the lips with every fill corner the line's own 1, with a fill corner off the line 41
+public/assets/men/vince-head.rough.glb, seat1, rest: camera 70 degrees, 1280 x 720, 1 px is 2.10 of the file's thousandths at the lips; kept places 61; of them carrying weight in the box x 580..700, y 340..420: 30; their summed weight 38.36 px in area
+public/assets/men/vince-head.rough.glb: fill points behind the lips: the line's own 34, off the line 26; FLAT triangles behind the lips with every fill corner the line's own 1, with a fill corner off the line 41
+public/assets/men/vince-head.rough.glb, seat1, the laugh's top: camera 70 degrees, 1280 x 720, 1 px is 2.16 of the file's thousandths at the lips; kept places 61; of them carrying weight in the box x 580..700, y 340..420: 39; their summed weight 24.86 px in area
+public/assets/men/vince-head.rough.glb: fill points behind the lips: the line's own 34, off the line 26; FLAT triangles behind the lips with every fill corner the line's own 1, with a fill corner off the line 41
+public/assets/men/vince-head.rough.glb, seat1, the widest speech: camera 70 degrees, 1280 x 720, 1 px is 2.13 of the file's thousandths at the lips; kept places 61; of them carrying weight in the box x 580..700, y 340..430: 30; their summed weight 33.85 px in area
+public/assets/men/vince-head.rough.glb: fill points behind the lips: the line's own 34, off the line 26; FLAT triangles behind the lips with every fill corner the line's own 1, with a fill corner off the line 41
+public/assets/men/vince-head.rough.glb, seat1, jawOpen 0.5: camera 70 degrees, 1280 x 720, 1 px is 2.11 of the file's thousandths at the lips; kept places 61; of them carrying weight in the box x 580..700, y 340..430: 38; their summed weight 48.35 px in area
+public/assets/men/vince-head.rough.glb: fill points behind the lips: the line's own 34, off the line 26; FLAT triangles behind the lips with every fill corner the line's own 1, with a fill corner off the line 41
+public/assets/men/vince-head.rough.glb, the side, jawOpen 0.5: camera 20.0 degrees, 640 x 640, 1 px is 0.62 of the file's thousandths at the lips; kept places 61; of them carrying weight in the box x 250..620, y 300..620: 43; their summed weight 506.24 px in area
+public/assets/men/vince-head.rough.glb: fill points behind the lips: the line's own 34, off the line 26; FLAT triangles behind the lips with every fill corner the line's own 1, with a fill corner off the line 41
+public/assets/men/vince-head.rough.glb, the side, the widest speech: camera 20.0 degrees, 640 x 640, 1 px is 0.63 of the file's thousandths at the lips; kept places 61; of them carrying weight in the box x 250..620, y 300..620: 31; their summed weight 841.32 px in area
+rough (placed), triangles joined to another part counted: 61 kept places; seat views: seat1, rest [1 px is 2.10 of the file's thousandths at the lips]; seat1, the laugh's top [1 px is 2.16 of the file's thousandths at the lips]; seat1, the widest speech [1 px is 2.13 of the file's thousandths at the lips]; seat1, jawOpen 0.5 [1 px is 2.11 of the file's thousandths at the lips] | side views: the side, jawOpen 0.5 [1 px is 0.62 of the file's thousandths at the lips]; the side, the widest speech [1 px is 0.63 of the file's thousandths at the lips]; a place 'carries weight' from 0.005 px in area
+  the line's own (not at the lower middle): 22 places
+    in a seat view: 18 places; their weight, seat views: 27.98, 4.80, 12.99, 28.37; side views: 195.8, 223.8
+    in no seat view but in a side view: 1 places; their weight, side views: 9.3, 72.1
+    in none of these views: 3 places
+  kept at the lower middle (not the line's own): 26 places
+    in a seat view: 18 places; their weight, seat views: 0.41, 2.36, 7.16, 1.91; side views: 156.4, 326.3
+    in no seat view but in a side view: 3 places; their weight, side views: 4.3, 17.8
+    in none of these views: 5 places
+  both: 13 places
+    in a seat view: 13 places; their weight, seat views: 9.97, 17.69, 13.69, 18.07; side views: 140.4, 201.3
+    in no seat view but in a side view: 0 places; their weight, side views: 0.0, 0.0
+    in none of these views: 0 places
+public/assets/men/vince-head.film.glb: fill points behind the lips: the line's own 170, off the line 82; FLAT triangles behind the lips with every fill corner the line's own 18, with a fill corner off the line 160
+public/assets/men/vince-head.film.glb, seat1, rest: camera 70 degrees, 1280 x 720, 1 px is 2.11 of the file's thousandths at the lips; kept places 279; of them carrying weight in the box x 580..700, y 340..420: 83; their summed weight 29.04 px in area
+public/assets/men/vince-head.film.glb: fill points behind the lips: the line's own 170, off the line 82; FLAT triangles behind the lips with every fill corner the line's own 18, with a fill corner off the line 160
+public/assets/men/vince-head.film.glb, seat1, the laugh's top: camera 70 degrees, 1280 x 720, 1 px is 2.17 of the file's thousandths at the lips; kept places 279; of them carrying weight in the box x 580..700, y 340..420: 131; their summed weight 24.35 px in area
+public/assets/men/vince-head.film.glb: fill points behind the lips: the line's own 170, off the line 82; FLAT triangles behind the lips with every fill corner the line's own 18, with a fill corner off the line 160
+public/assets/men/vince-head.film.glb, seat1, the widest speech: camera 70 degrees, 1280 x 720, 1 px is 2.14 of the file's thousandths at the lips; kept places 279; of them carrying weight in the box x 580..700, y 340..430: 124; their summed weight 27.00 px in area
+public/assets/men/vince-head.film.glb: fill points behind the lips: the line's own 170, off the line 82; FLAT triangles behind the lips with every fill corner the line's own 18, with a fill corner off the line 160
+public/assets/men/vince-head.film.glb, seat1, jawOpen 0.5: camera 70 degrees, 1280 x 720, 1 px is 2.12 of the file's thousandths at the lips; kept places 279; of them carrying weight in the box x 580..700, y 340..430: 149; their summed weight 28.17 px in area
+public/assets/men/vince-head.film.glb: fill points behind the lips: the line's own 170, off the line 82; FLAT triangles behind the lips with every fill corner the line's own 18, with a fill corner off the line 160
+public/assets/men/vince-head.film.glb, the side, jawOpen 0.5: camera 20.0 degrees, 640 x 640, 1 px is 0.63 of the file's thousandths at the lips; kept places 279; of them carrying weight in the box x 250..620, y 300..620: 147; their summed weight 268.66 px in area
+public/assets/men/vince-head.film.glb: fill points behind the lips: the line's own 170, off the line 82; FLAT triangles behind the lips with every fill corner the line's own 18, with a fill corner off the line 160
+public/assets/men/vince-head.film.glb, the side, the widest speech: camera 20.0 degrees, 640 x 640, 1 px is 0.63 of the file's thousandths at the lips; kept places 279; of them carrying weight in the box x 250..620, y 300..620: 142; their summed weight 644.91 px in area
+film (placed), triangles joined to another part counted: 279 kept places; seat views: seat1, rest [1 px is 2.11 of the file's thousandths at the lips]; seat1, the laugh's top [1 px is 2.17 of the file's thousandths at the lips]; seat1, the widest speech [1 px is 2.14 of the file's thousandths at the lips]; seat1, jawOpen 0.5 [1 px is 2.12 of the file's thousandths at the lips] | side views: the side, jawOpen 0.5 [1 px is 0.63 of the file's thousandths at the lips]; the side, the widest speech [1 px is 0.63 of the file's thousandths at the lips]; a place 'carries weight' from 0.005 px in area
+  the line's own (not at the lower middle): 155 places
+    in a seat view: 122 places; their weight, seat views: 16.66, 16.21, 20.72, 18.09; side views: 166.4, 421.7
+    in no seat view but in a side view: 16 places; their weight, side views: 28.1, 63.0
+    in none of these views: 17 places
+  kept at the lower middle (not the line's own): 81 places
+    in a seat view: 45 places; their weight, seat views: 1.58, 0.87, 4.27, 1.92; side views: 17.7, 44.7
+    in no seat view but in a side view: 19 places; their weight, side views: 8.2, 63.0
+    in none of these views: 17 places
+  both: 43 places
+    in a seat view: 36 places; their weight, seat views: 10.80, 7.26, 2.00, 8.15; side views: 48.2, 46.1
+    in no seat view but in a side view: 3 places; their weight, side views: 0.0, 6.5
+    in none of these views: 4 places

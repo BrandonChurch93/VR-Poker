@@ -1,0 +1,40 @@
+public/assets/men/vince-head.rough.glb: fill points behind the lips: the line's own 34, off the line 26; FLAT triangles behind the lips with every fill corner the line's own 1, with a fill corner off the line 41
+public/assets/men/vince-head.rough.glb, rough, seat1, rest: camera 70 degrees, 1280 x 720, 1 px is 2.10 of the file's thousandths at the lips; read in the box x 580..700, y 340..420; factor 0.08
+  the middle's (lip_shade.py's first keep, not the line's own): 17 points, 17 places; weight 0.41 px in area; px that hold it 12; px CHANGED 10; by more than 8 of 255: 0; the greatest change 8; the changed px's box x 639..654, y 366..367
+  the wall's (the keep tripo.json names B3058 (1), not the line's own): 9 points, 9 places; 0 cells of the box show it: 0 px hold it, 0 px changed
+  both together: 26 points, 26 places; weight 0.41 px in area; px that hold it 12; px CHANGED 10; by more than 8 of 255: 0; the greatest change 8; the changed px's box x 639..654, y 366..367
+public/assets/men/vince-head.rough.glb: fill points behind the lips: the line's own 34, off the line 26; FLAT triangles behind the lips with every fill corner the line's own 1, with a fill corner off the line 41
+public/assets/men/vince-head.rough.glb, rough, seat1, the laugh's top: camera 70 degrees, 1280 x 720, 1 px is 2.16 of the file's thousandths at the lips; read in the box x 580..700, y 340..420; factor 0.08
+  the middle's (lip_shade.py's first keep, not the line's own): 17 points, 17 places; weight 1.32 px in area; px that hold it 35; px CHANGED 34; by more than 8 of 255: 2; the greatest change 10; the changed px's box x 621..650, y 371..378
+  the wall's (the keep tripo.json names B3058 (1), not the line's own): 9 points, 9 places; weight 1.05 px in area; px that hold it 15; px CHANGED 14; by more than 8 of 255: 6; the greatest change 29; the changed px's box x 603..659, y 360..365
+  both together: 26 points, 26 places; weight 2.37 px in area; px that hold it 50; px CHANGED 48; by more than 8 of 255: 8; the greatest change 29; the changed px's box x 603..659, y 360..378
+public/assets/men/vince-head.rough.glb: fill points behind the lips: the line's own 34, off the line 26; FLAT triangles behind the lips with every fill corner the line's own 1, with a fill corner off the line 41
+public/assets/men/vince-head.rough.glb, rough, seat1, the widest speech: camera 70 degrees, 1280 x 720, 1 px is 2.13 of the file's thousandths at the lips; read in the box x 580..700, y 340..430; factor 0.08
+  the middle's (lip_shade.py's first keep, not the line's own): 17 points, 17 places; weight 0.54 px in area; px that hold it 18; px CHANGED 16; by more than 8 of 255: 1; the greatest change 11; the changed px's box x 630..657, y 366..395
+  the wall's (the keep tripo.json names B3058 (1), not the line's own): 9 points, 9 places; weight 6.62 px in area; px that hold it 43; px CHANGED 41; by more than 8 of 255: 20; the greatest change 68; the changed px's box x 625..659, y 379..394
+  both together: 26 points, 26 places; weight 7.16 px in area; px that hold it 57; px CHANGED 54; by more than 8 of 255: 21; the greatest change 68; the changed px's box x 625..659, y 366..395
+public/assets/men/vince-head.rough.glb: fill points behind the lips: the line's own 34, off the line 26; FLAT triangles behind the lips with every fill corner the line's own 1, with a fill corner off the line 41
+public/assets/men/vince-head.rough.glb, rough, seat1, jawOpen 0.5: camera 70 degrees, 1280 x 720, 1 px is 2.11 of the file's thousandths at the lips; read in the box x 580..700, y 340..430; factor 0.08
+  the middle's (lip_shade.py's first keep, not the line's own): 17 points, 17 places; weight 1.40 px in area; px that hold it 26; px CHANGED 22; by more than 8 of 255: 5; the greatest change 16; the changed px's box x 637..658, y 374..379
+  the wall's (the keep tripo.json names B3058 (1), not the line's own): 9 points, 9 places; weight 0.51 px in area; px that hold it 9; px CHANGED 9; by more than 8 of 255: 2; the greatest change 20; the changed px's box x 624..660, y 370..374
+  both together: 26 points, 26 places; weight 1.91 px in area; px that hold it 35; px CHANGED 31; by more than 8 of 255: 7; the greatest change 20; the changed px's box x 624..660, y 370..379
+public/assets/men/vince-head.film.glb: fill points behind the lips: the line's own 170, off the line 82; FLAT triangles behind the lips with every fill corner the line's own 18, with a fill corner off the line 160
+public/assets/men/vince-head.film.glb, film, seat1, rest: camera 70 degrees, 1280 x 720, 1 px is 2.11 of the file's thousandths at the lips; read in the box x 580..700, y 340..420; factor 0.08
+  the middle's (lip_shade.py's first keep, not the line's own): 99 points, 81 places; weight 1.58 px in area; px that hold it 23; px CHANGED 21; by more than 8 of 255: 8; the greatest change 16; the changed px's box x 631..655, y 366..367
+  the wall's (the keep tripo.json names B3058 (1), not the line's own): 0 points on this tier
+  both together: 99 points, 81 places; weight 1.58 px in area; px that hold it 23; px CHANGED 21; by more than 8 of 255: 8; the greatest change 16; the changed px's box x 631..655, y 366..367
+public/assets/men/vince-head.film.glb: fill points behind the lips: the line's own 170, off the line 82; FLAT triangles behind the lips with every fill corner the line's own 18, with a fill corner off the line 160
+public/assets/men/vince-head.film.glb, film, seat1, the laugh's top: camera 70 degrees, 1280 x 720, 1 px is 2.17 of the file's thousandths at the lips; read in the box x 580..700, y 340..420; factor 0.08
+  the middle's (lip_shade.py's first keep, not the line's own): 99 points, 81 places; weight 0.87 px in area; px that hold it 28; px CHANGED 27; by more than 8 of 255: 1; the greatest change 11; the changed px's box x 622..650, y 371..378
+  the wall's (the keep tripo.json names B3058 (1), not the line's own): 0 points on this tier
+  both together: 99 points, 81 places; weight 0.87 px in area; px that hold it 28; px CHANGED 27; by more than 8 of 255: 1; the greatest change 11; the changed px's box x 622..650, y 371..378
+public/assets/men/vince-head.film.glb: fill points behind the lips: the line's own 170, off the line 82; FLAT triangles behind the lips with every fill corner the line's own 18, with a fill corner off the line 160
+public/assets/men/vince-head.film.glb, film, seat1, the widest speech: camera 70 degrees, 1280 x 720, 1 px is 2.14 of the file's thousandths at the lips; read in the box x 580..700, y 340..430; factor 0.08
+  the middle's (lip_shade.py's first keep, not the line's own): 99 points, 81 places; weight 4.27 px in area; px that hold it 49; px CHANGED 45; by more than 8 of 255: 17; the greatest change 52; the changed px's box x 629..656, y 367..401
+  the wall's (the keep tripo.json names B3058 (1), not the line's own): 0 points on this tier
+  both together: 99 points, 81 places; weight 4.27 px in area; px that hold it 49; px CHANGED 45; by more than 8 of 255: 17; the greatest change 52; the changed px's box x 629..656, y 367..401
+public/assets/men/vince-head.film.glb: fill points behind the lips: the line's own 170, off the line 82; FLAT triangles behind the lips with every fill corner the line's own 18, with a fill corner off the line 160
+public/assets/men/vince-head.film.glb, film, seat1, jawOpen 0.5: camera 70 degrees, 1280 x 720, 1 px is 2.12 of the file's thousandths at the lips; read in the box x 580..700, y 340..430; factor 0.08
+  the middle's (lip_shade.py's first keep, not the line's own): 99 points, 81 places; weight 1.92 px in area; px that hold it 29; px CHANGED 28; by more than 8 of 255: 7; the greatest change 23; the changed px's box x 631..655, y 375..379
+  the wall's (the keep tripo.json names B3058 (1), not the line's own): 0 points on this tier
+  both together: 99 points, 81 places; weight 1.92 px in area; px that hold it 29; px CHANGED 28; by more than 8 of 255: 7; the greatest change 23; the changed px's box x 631..655, y 375..379

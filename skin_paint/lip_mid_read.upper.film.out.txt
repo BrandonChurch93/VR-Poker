@@ -1,0 +1,131 @@
+public/assets/men/vince-head.film.glb: fill points behind the lips: the line's own 170, off the line 82; FLAT triangles behind the lips with every fill corner the line's own 18, with a fill corner off the line 160
+public/assets/men/vince-head.film.glb, the rest's still: skin behind the lips nearest the seat's eye inside the box x 637..647, y 361..367: 25.95 px in area. By its triangle's corners that lip_shade shaded (COLOR_0 red byte 20 or under):
+    all three shaded: 3.06 px in area (FLAT fill triangles 0.00); unlit luma least 40, middle 40, greatest 40; x 637..647, y 365..367
+    two shaded: 2.52 px in area (FLAT fill triangles 0.00); unlit luma least 40, middle 86, greatest 140; x 637..647, y 366..366
+    one shaded: 2.70 px in area (FLAT fill triangles 0.00); unlit luma least 54, middle 122, greatest 141; x 637..647, y 365..366
+    none shaded: 17.67 px in area (FLAT fill triangles 2.64); unlit luma least 94, middle 138, greatest 146; x 637..647, y 365..367
+public/assets/men/vince-head.film.glb, the rest's still: the unlit drawn colour (texel times COLOR_0, mean of 64 sub-px in linear light, written as sRGB of 255), px x 637..647, y 361..367; Rec. 709 luma a px:
+      x 637 638 639 640 641 642 643 644 645 646 647
+  y 361 163 166 166 165 165 165 165 165 164 163 162
+  y 362 156 159 164 165 166 166 166 166 164 162 158
+  y 363 148 148 152 157 161 162 162 161 159 154 150
+  y 364 145 145 145 146 148 151 152 151 149 147 146
+  y 365 142 142 142 143 143 138 139 142 142 140 139
+  y 366 107  90  78 101  91 102 100 105 106  80  97
+  y 367 136 136 135 135 130 127 129 134 138 132 135
+  the share of each px that is FLAT fill behind the lips (kinds 4 and 12), in hundredths:
+  y 361   0   0   0   0   0   0   0   0   0   0   0
+  y 362   0   0   0   0   0   0   0   0   0   0   0
+  y 363   0   0   0   0   0   0   0   0   0   0   0
+  y 364   0   0   0   0   0   0   0   0   0   0   0
+  y 365   0   0   0   0   0   0   0   0   0   0   0
+  y 366   6   0   0   6   3   0   0   0   0   0   0
+  y 367   9  25  25  36  23  14  11  25  33  22  25
+  the share of each px that is skin behind the lips in its own (shaded) paint (kind 3), in hundredths:
+  y 361   0   0   0   0   0   0   0   0   0   0   0
+  y 362   0   0   0   0   0   0   0   0   0   0   0
+  y 363   0   0   0   0   0   0   0   0   0   0   0
+  y 364   0   0   0   0   0   0   0   0   0   0   0
+  y 365  88  80  73  48  33  59  64  36  41  67  75
+  y 366  94 100 100  92  89  66  70  95 100 100 100
+  y 367  61  59  50  39  58  86  89  59  42  55  62
+  R, G, B of the px with any FLAT fill:
+    (637,366) fill 0.06, behind in its own paint 0.94: (158,94,87) luma 107
+    (640,366) fill 0.06, behind in its own paint 0.92: (149,88,81) luma 101
+    (641,366) fill 0.03, behind in its own paint 0.89: (146,77,72) luma 91
+    (637,367) fill 0.09, behind in its own paint 0.61: (205,119,110) luma 136
+    (638,367) fill 0.25, behind in its own paint 0.59: (204,118,109) luma 136
+    (639,367) fill 0.25, behind in its own paint 0.50: (203,117,108) luma 135
+    (640,367) fill 0.36, behind in its own paint 0.39: (204,118,109) luma 135
+    (641,367) fill 0.23, behind in its own paint 0.58: (198,112,104) luma 130
+    (642,367) fill 0.14, behind in its own paint 0.86: (196,109,101) luma 127
+    (643,367) fill 0.11, behind in its own paint 0.89: (198,111,102) luma 129
+    (644,367) fill 0.25, behind in its own paint 0.59: (202,116,107) luma 134
+    (645,367) fill 0.33, behind in its own paint 0.42: (206,120,111) luma 138
+    (646,367) fill 0.22, behind in its own paint 0.55: (196,115,106) luma 132
+    (647,367) fill 0.25, behind in its own paint 0.62: (200,118,109) luma 135
+  every px of the box by what is nearest the eye (shares of the px):
+    (637,361) luma 163 (226,148,135): showing skin, its own paint 1.00
+    (638,361) luma 166 (228,150,138): showing skin, its own paint 1.00
+    (639,361) luma 166 (229,151,139): showing skin, its own paint 1.00
+    (640,361) luma 165 (228,150,138): showing skin, its own paint 1.00
+    (641,361) luma 165 (227,149,137): showing skin, its own paint 1.00
+    (642,361) luma 165 (227,149,137): showing skin, its own paint 1.00
+    (643,361) luma 165 (227,149,137): showing skin, its own paint 1.00
+    (644,361) luma 165 (227,149,137): showing skin, its own paint 1.00
+    (645,361) luma 164 (227,149,137): showing skin, its own paint 1.00
+    (646,361) luma 163 (225,147,135): showing skin, its own paint 1.00
+    (647,361) luma 162 (226,146,135): showing skin, its own paint 1.00
+    (637,362) luma 156 (220,140,129): showing skin, its own paint 1.00
+    (638,362) luma 159 (222,143,132): showing skin, its own paint 1.00
+    (639,362) luma 164 (227,148,136): showing skin, its own paint 1.00
+    (640,362) luma 165 (228,149,138): showing skin, its own paint 1.00
+    (641,362) luma 166 (228,150,138): showing skin, its own paint 1.00
+    (642,362) luma 166 (228,150,138): showing skin, its own paint 1.00
+    (643,362) luma 166 (228,150,138): showing skin, its own paint 1.00
+    (644,362) luma 166 (228,150,138): showing skin, its own paint 1.00
+    (645,362) luma 164 (227,149,137): showing skin, its own paint 1.00
+    (646,362) luma 162 (225,146,134): showing skin, its own paint 1.00
+    (647,362) luma 158 (223,142,131): showing skin, its own paint 1.00
+    (637,363) luma 148 (212,132,121): showing skin, its own paint 1.00
+    (638,363) luma 148 (212,132,121): showing skin, its own paint 1.00
+    (639,363) luma 152 (216,136,125): showing skin, its own paint 1.00
+    (640,363) luma 157 (220,141,130): showing skin, its own paint 1.00
+    (641,363) luma 161 (224,145,133): showing skin, its own paint 1.00
+    (642,363) luma 162 (225,146,135): showing skin, its own paint 1.00
+    (643,363) luma 162 (225,146,135): showing skin, its own paint 1.00
+    (644,363) luma 161 (224,145,133): showing skin, its own paint 1.00
+    (645,363) luma 159 (221,143,131): showing skin, its own paint 1.00
+    (646,363) luma 154 (217,138,127): showing skin, its own paint 1.00
+    (647,363) luma 150 (215,134,123): showing skin, its own paint 1.00
+    (637,364) luma 145 (210,129,120): showing skin, its own paint 1.00
+    (638,364) luma 145 (209,128,119): showing skin, its own paint 1.00
+    (639,364) luma 145 (211,128,120): showing skin, its own paint 1.00
+    (640,364) luma 146 (210,130,119): showing skin, its own paint 1.00
+    (641,364) luma 148 (212,132,121): showing skin, its own paint 1.00
+    (642,364) luma 151 (215,135,124): showing skin, its own paint 1.00
+    (643,364) luma 152 (215,135,125): showing skin, its own paint 1.00
+    (644,364) luma 151 (214,134,124): showing skin, its own paint 1.00
+    (645,364) luma 149 (212,132,122): showing skin, its own paint 1.00
+    (646,364) luma 147 (211,131,120): showing skin, its own paint 1.00
+    (647,364) luma 146 (210,130,120): showing skin, its own paint 1.00
+    (637,365) luma 142 (205,125,118): showing skin, its own paint 0.12; skin behind the lips, its own paint 0.88
+    (638,365) luma 142 (206,126,118): showing skin, its own paint 0.20; skin behind the lips, its own paint 0.80
+    (639,365) luma 142 (206,126,117): showing skin, its own paint 0.27; skin behind the lips, its own paint 0.73
+    (640,365) luma 143 (206,126,117): showing skin, its own paint 0.52; skin behind the lips, its own paint 0.48
+    (641,365) luma 143 (206,126,117): showing skin, its own paint 0.67; skin behind the lips, its own paint 0.33
+    (642,365) luma 138 (199,122,113): showing skin, its own paint 0.41; skin behind the lips, its own paint 0.59
+    (643,365) luma 139 (202,123,114): showing skin, its own paint 0.36; skin behind the lips, its own paint 0.64
+    (644,365) luma 142 (206,126,117): showing skin, its own paint 0.64; skin behind the lips, its own paint 0.36
+    (645,365) luma 142 (205,125,116): showing skin, its own paint 0.59; skin behind the lips, its own paint 0.41
+    (646,365) luma 140 (203,124,115): showing skin, its own paint 0.33; skin behind the lips, its own paint 0.67
+    (647,365) luma 139 (203,123,114): showing skin, its own paint 0.25; skin behind the lips, its own paint 0.75
+    (637,366) luma 107 (158,94,87): skin behind the lips, its own paint 0.94; skin behind the lips, FLAT paint, a corner OFF the line 0.06
+    (638,366) luma 90 (134,79,73): skin behind the lips, its own paint 1.00
+    (639,366) luma 78 (118,68,64): skin behind the lips, its own paint 1.00
+    (640,366) luma 101 (149,88,81): skin behind the lips, its own paint 0.92; upper teeth 0.02; skin behind the lips, FLAT paint, a corner OFF the line 0.06
+    (641,366) luma 91 (146,77,72): showing skin, its own paint 0.08; skin behind the lips, its own paint 0.89; skin behind the lips, FLAT paint, a corner OFF the line 0.03
+    (642,366) luma 102 (162,87,81): showing skin, its own paint 0.34; skin behind the lips, its own paint 0.66
+    (643,366) luma 100 (159,84,78): showing skin, its own paint 0.30; skin behind the lips, its own paint 0.70
+    (644,366) luma 105 (164,90,83): showing skin, its own paint 0.05; skin behind the lips, its own paint 0.95
+    (645,366) luma 106 (158,92,86): skin behind the lips, its own paint 1.00
+    (646,366) luma 80 (119,69,65): skin behind the lips, its own paint 1.00
+    (647,366) luma 97 (144,85,79): skin behind the lips, its own paint 1.00
+    (637,367) luma 136 (205,119,110): showing skin, its own paint 0.30; skin behind the lips, its own paint 0.61; skin behind the lips, FLAT paint, a corner OFF the line 0.09
+    (638,367) luma 136 (204,118,109): showing skin, its own paint 0.16; skin behind the lips, its own paint 0.59; skin behind the lips, FLAT paint, a corner OFF the line 0.25
+    (639,367) luma 135 (203,117,108): showing skin, its own paint 0.25; skin behind the lips, its own paint 0.50; skin behind the lips, FLAT paint, a corner OFF the line 0.25
+    (640,367) luma 135 (204,118,109): showing skin, its own paint 0.25; skin behind the lips, its own paint 0.39; skin behind the lips, FLAT paint, a corner OFF the line 0.36
+    (641,367) luma 130 (198,112,104): showing skin, its own paint 0.19; skin behind the lips, its own paint 0.58; skin behind the lips, FLAT paint, a corner OFF the line 0.23
+    (642,367) luma 127 (196,109,101): skin behind the lips, its own paint 0.86; skin behind the lips, FLAT paint, a corner OFF the line 0.14
+    (643,367) luma 129 (198,111,102): skin behind the lips, its own paint 0.89; skin behind the lips, FLAT paint, a corner OFF the line 0.11
+    (644,367) luma 134 (202,116,107): showing skin, its own paint 0.16; skin behind the lips, its own paint 0.59; skin behind the lips, FLAT paint, a corner OFF the line 0.25
+    (645,367) luma 138 (206,120,111): showing skin, its own paint 0.25; skin behind the lips, its own paint 0.42; skin behind the lips, FLAT paint, a corner OFF the line 0.33
+    (646,367) luma 132 (196,115,106): showing skin, its own paint 0.23; skin behind the lips, its own paint 0.55; skin behind the lips, FLAT paint, a corner OFF the line 0.22
+    (647,367) luma 135 (200,118,109): showing skin, its own paint 0.12; skin behind the lips, its own paint 0.62; skin behind the lips, FLAT paint, a corner OFF the line 0.25
+  px of the box that are half or more the lining and stand ABOVE their column's highest px holding 0.3 or more of the upper teeth: 0
+  px under luma 70 (half or more on the head's mesh), the picture's left half of the box: 0
+  px under luma 70 (half or more on the head's mesh), the picture's right half: 0
+
+real	0m4.313s
+user	0m4.582s
+sys	0m0.268s

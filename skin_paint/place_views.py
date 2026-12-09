@@ -104,7 +104,7 @@ cls = np.full(len(part), 5); cls[sb_] = 4; cls[sb_ & low] = 2; cls[line & sb_ & 
 CN = ["shaded", "the line's own (not at the lower middle)", "kept at the lower middle (not the line's own)", "both the line's own and at the lower middle", "skin behind, none of these", "skin before the lips"]
 bx = [int(v) for v in box.split(",")]; X0, Y0, X1, Y1 = bx
 ra = max(Y0 * S - y0b, 0); rb = min((Y1 + 1) * S - y0b, tid.shape[0]); ca = max(X0 * S - x0b, 0); cb = min((X1 + 1) * S - x0b, tid.shape[1])
-tsub = tid[ra:rb, ca:cb]; keptT = np.zeros(len(T), bool); keptT[:len(T0)] = np.isin(cls[T0], (1, 2, 3)).any(1) & (part[T0] == sk_).all(1)
+tsub = tid[ra:rb, ca:cb]; keptT = np.zeros(len(T), bool); keptT[:len(T0)] = np.isin(cls[T0], (1, 2, 3)).any(1) & ((part[T0] == sk_).all(1) | ("skinonly" not in sys.argv))   # Report 48: a kept point also colours the triangles that join it to another part (the lining); "skinonly" reads as Reports 45 and 46 did
 rr, cc = np.nonzero((tsub >= 0) & keptT[np.clip(tsub, 0, None)]); ti = tsub[rr, cc]; a_, b_, c_ = T[ti].T; pxs = ca + cc + 0.5; pys = ra + rr + 0.5
 den = (Y[b_] - Y[c_]) * (X[a_] - X[c_]) + (X[c_] - X[b_]) * (Y[a_] - Y[c_])
 la = ((Y[b_] - Y[c_]) * (pxs - X[c_]) + (X[c_] - X[b_]) * (pys - Y[c_])) / den; lb = ((Y[c_] - Y[a_]) * (pxs - X[c_]) + (X[a_] - X[c_]) * (pys - Y[c_])) / den

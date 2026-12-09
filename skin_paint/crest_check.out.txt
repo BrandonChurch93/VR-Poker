@@ -1,0 +1,7 @@
+rough shaded points 45 px that hold a triangle with a shaded corner 192 box x 358 699 y 431 473 {'theLeftCornersFold': 78, 'theRightCornersFold': 76, 'overTheUpperRow': 3, 'underTheLowerRow': 0} outside the three 35 (358, 444, 370, 461)
+   upper teeth x 392 655 y 446 498
+   lower teeth x 508 570 y 542 544
+px that are 0.9 or more upper teeth in the raster: 5780 ; the lit still's mean luma on them, the set moved across by dx px: {-74: 130.0, -40: 144.6, -20: 159.3, -8: 175.6, -4: 181.8, -2: 186.2, 0: 189.9, 2: 187.0, 4: 182.6, 8: 175.8, 20: 158.9, 40: 143.7, 74: 140.3} ; moved down by dy: {-25: 146.2, -8: 178.8, -4: 184.4, -2: 187.3, 0: 189.9, 2: 179.0, 4: 164.7, 8: 135.7, 25: 41.7}
+film shaded points 422 px that hold a triangle with a shaded corner 427 box x 359 698 y 429 504 {'theLeftCornersFold': 40, 'theRightCornersFold': 107, 'overTheUpperRow': 29, 'underTheLowerRow': 0} outside the three 251 (359, 444, 415, 503)
+   upper teeth x 391 654 y 449 501
+   lower teeth x 509 614 y 528 546
