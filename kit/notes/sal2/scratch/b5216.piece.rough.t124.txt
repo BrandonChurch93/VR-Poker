@@ -1,0 +1,24 @@
+rough: head mesh 93 (head<Scene<sal_head_mount<head<neck); head px in the window 4650, of them paint red < 140: 229; back faces among the head px 0, among the dark 0
+rough: the head px of the window by file y (mm): below -200 0 (dark 0), -200..-145 1953 (dark 229), -145..-100 2697 (dark 0), -100..-50 0 (dark 0), above -50 0 (dark 0)
+rough piece 1: 162 px, x 450..459, y 482..508; lit mean 122,67,51; no light least 84,44,45 middle 96,58,58 most 139,107,107; back faces 0
+   on the head's file (mm): x 71.1..73.3, y -194.9..-172.1, z -127.4..-111.0; px with file y < -145: 162, < -200: 0; in the room (m): x 0.1113..0.1240, y 1.0013..1.0336, z -0.7886..-0.7611
+   touches: sal_body left 27; sal_jacket right 23; sal_body below 10; sal_body above 8; sal_body right 5; sal_jacket above 2; head (head, paint red >= 140) left 1; head (head, paint red >= 140) above 1; head (head, paint red >= 140) below 1
+rough piece 2: 62 px, x 449..456, y 457..473; lit mean 111,60,46; no light least 81,51,51 middle 115,69,71 most 138,90,89; back faces 0
+   on the head's file (mm): x 68.3..71.2, y -169.5..-156.3, z -127.3..-112.7; px with file y < -145: 62, < -200: 0; in the room (m): x 0.1102..0.1198, y 1.0415..1.0611, z -0.7832..-0.7617
+   touches: sal_jacket right 17; head (head, paint red >= 140) left 15; sal_body below 8; head (head, paint red >= 140) above 7; sal_body left 7; sal_jacket above 5; head (head, paint red >= 140) right 5; head (head, paint red >= 140) below 4
+rough piece 3: 5 px, x 446..448, y 463..465; lit mean 87,46,34; no light least 84,51,53 middle 100,54,54 most 127,76,75; back faces 0
+   on the head's file (mm): x 68.5..69.0, y -159.5..-157.7, z -114.1..-109.9; px with file y < -145: 5, < -200: 0; in the room (m): x 0.1063..0.1091, y 1.0534..1.0560, z -0.7630..-0.7569
+   touches: head (head, paint red >= 140) above 3; head (head, paint red >= 140) left 3; head (head, paint red >= 140) right 3; sal_body below 3
+rough: the other head px of the window (4421, paint red >= 140): file x 44.6..93.1, y -190.9..-108.0, z -121.8..25.9; no-light middle [188, 129, 119]
+   row 482: dark x 450..453 (4 px), file y -172.1..-173.8 mm, z -111.6..-117.7; left of it sal_body, right of it sal_body
+   row 485: dark x 451..457 (7 px), file y -174.6..-178.7 mm, z -112.7..-126.0; left of it sal_body, right of it sal_jacket
+   row 488: dark x 451..457 (7 px), file y -176.7..-180.8 mm, z -111.9..-125.4; left of it sal_body, right of it sal_jacket
+   row 491: dark x 452..458 (7 px), file y -179.4..-183.8 mm, z -113.0..-127.4; left of it sal_body, right of it sal_jacket
+   row 494: dark x 452..458 (7 px), file y -181.5..-186.0 mm, z -112.1..-126.8; left of it sal_body, right of it sal_jacket
+   row 497: dark x 453..458 (6 px), file y -184.3..-188.2 mm, z -113.6..-126.2; left of it sal_body, right of it sal_jacket
+   row 500: dark x 453..458 (6 px), file y -186.5..-190.4 mm, z -113.0..-125.6; left of it sal_body, right of it sal_jacket
+   row 503: dark x 454..459 (6 px), file y -189.4..-193.4 mm, z -114.8..-127.4; left of it sal_body, right of it sal_jacket
+   row 506: dark x 454..456 (3 px), file y -191.6..-193.2 mm, z -114.2..-119.2; left of it sal_body, right of it sal_body
+rough view 1 (the head alone, no light): head px 248956, paint red < 140 124541 (file y -248.0..-87.8 mm, of them y < -145: 92096); px in the piece's file box 1387, dark among them 1372; back faces seen 0
+rough view 2 (the head alone, no light): head px 244292, paint red < 140 70600 (file y -248.0..4.1 mm, of them y < -145: 54314); px in the piece's file box 2660, dark among them 2626; back faces seen 0
+rough view 3 (the head alone, no light): head px 216574, paint red < 140 115957 (file y -248.0..-42.5 mm, of them y < -145: 81004); px in the piece's file box 19, dark among them 19; back faces seen 0

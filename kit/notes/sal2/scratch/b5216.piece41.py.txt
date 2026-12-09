@@ -1,0 +1,78 @@
+# piece41.py <draw dir> <tier>: the head's px of the window (x 380..539, y 440..589 of the 768 still) whose paint with no light has red < 140:
+# its pieces (4 ways), box, colours, where on the head's own file each lies (x, y, z in m), front or back faces, the room place, what touches it;
+# and the same places marked on the head-alone views. No build; reads the pictures of print41.mjs only.
+import json, sys, collections
+import numpy as np
+from PIL import Image, ImageDraw
+d, t = sys.argv[1], sys.argv[2]
+L = lambda n: np.asarray(Image.open(f'{d}/{t}.{n}.png').convert('RGB')).astype(np.int64)
+still, paint, ids = L('still'), L('paint'), L('ids')
+dec = lambda a: (a[..., 0] * 256 + a[..., 1]) / 65535.0 * 8.0 - 4.0
+X, Y, Z = dec(L('bindx')), dec(L('bindy')), dec(L('bindz')); BACK = L('bindy')[..., 2] < 200
+WX, WY, WZ = dec(L('wx')), dec(L('wy')), dec(L('wz'))
+P = json.load(open(f'{d}/{t}.print.json')); M = P['meshes']
+jh = [m['j'] for m in M if m['path'].startswith('head<Scene<sal_head_mount')][0]
+name = lambda j: 'no mesh' if j < 0 else M[j]['path'].split('<')[0]
+J = ids[..., 0] - 1
+x0, y0, x1, y1 = 380, 440, 540, 590
+win = np.zeros(J.shape, bool); win[y0:y1, x0:x1] = True
+head = (J == jh) & win; dark = head & (paint[..., 0] < 140)
+rng = lambda a: '%.1f..%.1f' % (a.min() * 1000, a.max() * 1000)
+print(f'{t}: head mesh {jh} ({M[jh]["path"]}); head px in the window {int(head.sum())}, of them paint red < 140: {int(dark.sum())}; back faces among the head px {int((head & BACK).sum())}, among the dark {int((dark & BACK).sum())}')
+hy = Y[head]; print(f'{t}: the head px of the window by file y (mm): ' + ', '.join('%s %d (dark %d)' % (lab, int(((Y >= a) & (Y < b) & head).sum()), int(((Y >= a) & (Y < b) & dark).sum())) for lab, a, b in (('below -200', -9, -.2), ('-200..-145', -.2, -.145), ('-145..-100', -.145, -.1), ('-100..-50', -.1, -.05), ('above -50', -.05, 9))))
+# pieces
+H, W = J.shape; seen = np.zeros((H, W), bool); pcs = []
+for y in range(y0, y1):
+    for x in range(x0, x1):
+        if not dark[y, x] or seen[y, x]: continue
+        st = [(y, x)]; seen[y, x] = True; px = []
+        while st:
+            cy, cx = st.pop(); px.append((cy, cx))
+            for ny, nx in ((cy - 1, cx), (cy + 1, cx), (cy, cx - 1), (cy, cx + 1)):
+                if y0 <= ny < y1 and x0 <= nx < x1 and dark[ny, nx] and not seen[ny, nx]: seen[ny, nx] = True; st.append((ny, nx))
+        pcs.append(px)
+pcs.sort(key=lambda p: -len(p)); out = []
+for i, px in enumerate(pcs):
+    ys = np.array([p[0] for p in px]); xs = np.array([p[1] for p in px]); m = (ys, xs)
+    nb = collections.Counter()
+    S = set(px)
+    for cy, cx in px:
+        for ny, nx in ((cy - 1, cx), (cy + 1, cx), (cy, cx - 1), (cy, cx + 1)):
+            if (ny, nx) not in S: nb[(name(J[ny, nx]) + (' (head, paint red >= 140)' if J[ny, nx] == jh else ''), 'above' if ny < cy else 'below' if ny > cy else 'left' if nx < cx else 'right')] += 1
+    s = still[m].mean(0); f = paint[m]; lo = f[f.sum(1).argmin()]; hi = f[f.sum(1).argmax()]; med = np.median(f, 0)
+    print(f'{t} piece {i + 1}: {len(px)} px, x {xs.min()}..{xs.max()}, y {ys.min()}..{ys.max()}; lit mean {s[0]:.0f},{s[1]:.0f},{s[2]:.0f}; no light least {lo[0]},{lo[1]},{lo[2]} middle {med[0]:.0f},{med[1]:.0f},{med[2]:.0f} most {hi[0]},{hi[1]},{hi[2]}; back faces {int(BACK[m].sum())}')
+    print(f'   on the head\'s file (mm): x {rng(X[m])}, y {rng(Y[m])}, z {rng(Z[m])}; px with file y < -145: {int((Y[m] < -.145).sum())}, < -200: {int((Y[m] < -.2).sum())}; in the room (m): x {WX[m].min():.4f}..{WX[m].max():.4f}, y {WY[m].min():.4f}..{WY[m].max():.4f}, z {WZ[m].min():.4f}..{WZ[m].max():.4f}')
+    print('   touches: ' + '; '.join(f'{k[0]} {k[1]} {v}' for k, v in sorted(nb.items(), key=lambda kv: -kv[1])))
+    out.append({'px': len(px), 'box': [int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())], 'file_mm': [rng(X[m]), rng(Y[m]), rng(Z[m])]})
+# the head px of the window with paint red >= 140 (the lit skin): where on the file
+lit = head & ~dark
+if lit.sum(): print(f'{t}: the other head px of the window ({int(lit.sum())}, paint red >= 140): file x {rng(X[lit])}, y {rng(Y[lit])}, z {rng(Z[lit])}; no-light middle {np.median(paint[lit],0).astype(int).tolist()}')
+# rows of the dark piece: what lies at its left and right at each tenth row
+big = pcs[0] if pcs else []
+if big:
+    ys = sorted(set(p[0] for p in big))
+    for y in ys[::max(1, len(ys) // 8)]:
+        xs = sorted(p[1] for p in big if p[0] == y)
+        print(f'   row {y}: dark x {xs[0]}..{xs[-1]} ({len(xs)} px), file y {Y[y, xs[0]] * 1000:.1f}..{Y[y, xs[-1]] * 1000:.1f} mm, z {Z[y, xs[0]] * 1000:.1f}..{Z[y, xs[-1]] * 1000:.1f}; left of it {name(J[y, xs[0] - 1])}, right of it {name(J[y, xs[-1] + 1])}')
+# the head-alone views: the px whose file place lies in the big piece's file box and whose paint is dark
+if big:
+    m = (np.array([p[0] for p in big]), np.array([p[1] for p in big])); bx = (X[m].min(), X[m].max(), Y[m].min(), Y[m].max(), Z[m].min(), Z[m].max())
+    tiles = []
+    for v in (1, 2, 3):
+        hp = np.asarray(Image.open(f'{d}/{t}.v{v}.head.paint.png').convert('RGB')).astype(np.int64); vx, vy, vz = dec(L(f'v{v}.head.bindx')), dec(L(f'v{v}.head.bindy')), dec(L(f'v{v}.head.bindz')); vb = L(f'v{v}.head.bindy')[..., 2]
+        on = hp.sum(2) > 0; dk = on & (hp[..., 0] < 140)
+        inb = on & (vx >= bx[0] - 5e-4) & (vx <= bx[1] + 5e-4) & (vy >= bx[2] - 5e-4) & (vy <= bx[3] + 5e-4) & (vz >= bx[4] - 5e-4) & (vz <= bx[5] + 5e-4)
+        print(f'{t} view {v} (the head alone, no light): head px {int(on.sum())}, paint red < 140 {int(dk.sum())} (file y {rng(vy[dk]) if dk.sum() else "-"} mm, of them y < -145: {int((dk & (vy < -.145)).sum())}); px in the piece\'s file box {int(inb.sum())}, dark among them {int((inb & dk).sum())}; back faces seen {int((on & (vb < 200)).sum())}')
+        im = Image.fromarray(hp.astype(np.uint8)); a = np.asarray(im).copy(); edge = inb & ~(np.roll(inb, 1, 0) & np.roll(inb, -1, 0) & np.roll(inb, 1, 1) & np.roll(inb, -1, 1)); a[edge] = (0, 255, 0); tiles.append(Image.fromarray(a))
+        tiles.append(Image.open(f'{d}/{t}.v{v}.sal.paint.png').convert('RGB'))
+    w, h = tiles[0].size; sheet = Image.new('RGB', (w * 3, h * 2), (0, 0, 0))
+    for k, im in enumerate(tiles): sheet.paste(im, ((k // 2) * w, (k % 2) * h))
+    sheet.save(f'{d}/{t}.piece.views.png')
+    # the first view at 6 times, the piece's edge in green, beside the still
+    c = (x0, y0, x1, y1); A = Image.fromarray(still.astype(np.uint8)).crop(c).resize((960, 900), Image.NEAREST); B = Image.fromarray(paint.astype(np.uint8)).crop(c).resize((960, 900), Image.NEAREST); dr = ImageDraw.Draw(B)
+    S = set(big)
+    for cy, cx in big:
+        for ny, nx, seg in ((cy - 1, cx, (0, 0, 6, 0)), (cy + 1, cx, (0, 6, 6, 6)), (cy, cx - 1, (0, 0, 0, 6)), (cy, cx + 1, (6, 0, 6, 6))):
+            if (ny, nx) not in S: ox, oy = (cx - x0) * 6, (cy - y0) * 6; dr.line((ox + seg[0], oy + seg[1], ox + seg[2], oy + seg[3]), fill=(0, 255, 0))
+    two = Image.new('RGB', (1920, 900)); two.paste(A, (0, 0)); two.paste(B, (960, 0)); two.save(f'{d}/{t}.piece.window.png')
+json.dump(out, open(f'{d}/{t}.piece.json', 'w'))

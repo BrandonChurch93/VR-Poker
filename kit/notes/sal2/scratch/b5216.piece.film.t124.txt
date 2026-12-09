@@ -1,0 +1,18 @@
+film: head mesh 110 (head<Scene<sal_head_mount<head<neck); head px in the window 5085, of them paint red < 140: 359; back faces among the head px 0, among the dark 0
+film: the head px of the window by file y (mm): below -200 45 (dark 45), -200..-145 2214 (dark 314), -145..-100 2826 (dark 0), -100..-50 0 (dark 0), above -50 0 (dark 0)
+film piece 1: 359 px, x 450..464, y 481..521; lit mean 113,53,41; no light least 84,48,52 middle 107,66,69 most 115,75,76; back faces 0
+   on the head's file (mm): x 73.7..83.9, y -206.7..-168.2, z -138.5..-82.6; px with file y < -145: 359, < -200: 45; in the room (m): x 0.1098..0.1313, y 0.9837..1.0369, z -0.8059..-0.7160
+   touches: sal_shirt left 41; sal_jacket right 27; sal_waistcoat right 12; sal_shirt above 9; sal_shirt below 9; sal_jacket above 6; sal_waistcoat below 6; sal_shirt right 2
+film: the other head px of the window (4726, paint red >= 140): file x 56.7..93.2, y -174.3..-108.0, z -69.0..26.1; no-light middle [188, 129, 120]
+   row 481: dark x 450..450 (1 px), file y -168.2..-168.2 mm, z -102.1..-102.1; left of it sal_shirt, right of it sal_shirt
+   row 486: dark x 451..460 (10 px), file y -170.8..-177.2 mm, z -98.8..-119.8; left of it sal_shirt, right of it sal_jacket
+   row 491: dark x 452..463 (12 px), file y -173.0..-186.8 mm, z -93.7..-137.5; left of it sal_shirt, right of it sal_jacket
+   row 496: dark x 453..463 (11 px), file y -175.4..-189.2 mm, z -89.3..-132.4; left of it sal_shirt, right of it sal_jacket
+   row 501: dark x 454..464 (11 px), file y -178.0..-195.1 mm, z -85.8..-138.4; left of it sal_shirt, right of it sal_jacket
+   row 506: dark x 455..464 (10 px), file y -181.0..-199.2 mm, z -83.4..-138.2; left of it sal_shirt, right of it sal_jacket
+   row 511: dark x 456..464 (9 px), file y -195.4..-203.2 mm, z -114.1..-138.0; left of it sal_shirt, right of it sal_waistcoat
+   row 516: dark x 457..461 (5 px), file y -200.6..-204.5 mm, z -117.7..-129.6; left of it sal_shirt, right of it sal_waistcoat
+   row 521: dark x 459..459 (1 px), file y -206.7..-206.7 mm, z -124.1..-124.1; left of it sal_shirt, right of it sal_waistcoat
+film view 1 (the head alone, no light): head px 263889, paint red < 140 148847 (file y -248.0..-97.4 mm, of them y < -145: 112694); px in the piece's file box 8687, dark among them 8640; back faces seen 0
+film view 2 (the head alone, no light): head px 252755, paint red < 140 101827 (file y -248.0..6.5 mm, of them y < -145: 83966); px in the piece's file box 13201, dark among them 13132; back faces seen 0
+film view 3 (the head alone, no light): head px 238865, paint red < 140 137470 (file y -248.0..-42.8 mm, of them y < -145: 97232); px in the piece's file box 86, dark among them 86; back faces seen 0
