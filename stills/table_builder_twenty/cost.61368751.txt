@@ -1,0 +1,4 @@
+COST camera at its first served place, a print: made at (150.0, 255.5); the made tick: slowest 4.49 ms (read 1 of 30), second slowest 2.29, middle 1.03, fastest 0.84; the tick before, no made row: slowest 0.15 ms (read 1 of 30), second slowest 0.09, middle 0.03, fastest 0.03
+COST string at its first served place, a cracker: made at (210.0, 250.0); the made tick: slowest 2.49 ms (read 10 of 30), second slowest 0.85, middle 0.73, fastest 0.69; the tick before, no made row: slowest 0.03 ms (read 8 of 30), second slowest 0.03, middle 0.03, fastest 0.03
+COST camera at its first served place with Donnie's stack at (0.15, 0.2855), a print: made at (91.5, 50.0); the made tick: slowest 10.43 ms (read 11 of 30), second slowest 8.60, middle 2.40, fastest 1.79; the tick before, no made row: slowest 0.05 ms (read 13 of 30), second slowest 0.05, middle 0.03, fastest 0.03
+      Tests  1 passed (1)

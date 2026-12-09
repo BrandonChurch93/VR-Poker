@@ -1,0 +1,2 @@
+MEASURED 496 places in the grid; walks of two outlines on the made tick: 70 with the strip free (the print at (0.1500, 0.2555)), 738 with a stack on it (the print at (0.0915, 0.0500)); on the tick before, no made row: 0 and 0; the bar 1984
+      Tests  1 passed (1)

@@ -1,0 +1,4 @@
+MEASURED 496 places in the grid; walks of two outlines on the made tick: 332 with the strip free (the print at (0.1500, 0.2555)), 23104 with a stack on it (the print at (0.0915, 0.0500)); on the tick before, no made row: 0 and 0; the bar 1984
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: with a stack on the strip: expected 23104 to be less than or equal to 1984
+      Tests  1 failed (1)
