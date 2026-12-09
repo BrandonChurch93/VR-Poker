@@ -1,0 +1,18 @@
+{
+ "what": "B4844 (1): the seventh card job. No file of the game in the page: seven.html alone (plain WebGL2).",
+ "app": "job-vrpoker-seven16", "appId": "ap-qOztA7oXZ5wnss9QLNnI9U", "call": "fc-01M9D44M7W16T3MY5CFZTGEF9M",
+ "submittedMT": "3:03:25 AM Dec 9 (once)", "returnedMT": "3:06:30 AM", "functionUtc": ["2026-12-09 10:05:38", "2026-12-09 10:06:28"], "functionMinutes": 0.84,
+ "charge": "UNKNOWN",
+ "machine": "Tesla T4, driver 620.70.06, 15360 MiB; ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA); Chromium 159.0.8154.6",
+ "gameFilesInImage": "no /dist, no /row/dist, no /row/src, no /row/public (ls in the job). The row tree is there for the launcher: tools/lib, config/look.json, config/showcase.json, one test file, its packages; the page loads none of them.",
+ "loads": {
+  "card1": {"seconds": 9.96, "made": 372, "picturesRead": 313, "empty": 0, "right": 313, "other": 0, "copies": 80, "copiesSameAsTexture": 80, "errorFlags": 0, "statusNotComplete": 0, "largeTextures": 96},
+  "card2": {"seconds": 9.48, "made": 372, "picturesRead": 313, "empty": 0, "right": 313, "other": 0, "copies": 80, "copiesSameAsTexture": 80, "errorFlags": 0, "statusNotComplete": 0, "largeTextures": 96},
+  "card3": {"seconds": 10.03, "made": 372, "picturesRead": 313, "empty": 0, "right": 313, "other": 0, "copies": 80, "copiesSameAsTexture": 80, "errorFlags": 0, "statusNotComplete": 0, "largeTextures": 96},
+  "softwareInTheJob": {"seconds": 7.39, "made": 372, "picturesRead": 313, "empty": 0, "right": 313, "other": 0, "copies": 80, "copiesSameAsTexture": 80, "errorFlags": 0, "statusNotComplete": 0, "largeTextures": 8},
+  "softwareOnMyMachine": {"when": "3:03 AM MT, before the job", "seconds": 8.52, "sameRowsAsTheJobsSoftwareLoad": "17 series of 17"}
+ },
+ "cardAgainstSoftware": "every count of px the same in every row; the one difference is the last unit of the drawn depth 0.5 (24-bit kinds 8388609 on the card, 8388608 under software; 16-bit 8388480 and 8388736; 32-bit float the same)",
+ "answer": "C of question.md: every picture and every copy reads right on the card. The drawer is not named by this page. Cause UNKNOWN.",
+ "volume": "8 files before, 8 after; its own /seven16.json removed"
+}

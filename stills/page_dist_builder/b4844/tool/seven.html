@@ -1,0 +1,129 @@
+<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,"><title>seven: depth pictures, no file of the game</title>
+<canvas id="c" width="2720" height="1530" style="width:2720px;height:1530px"></canvas>
+<script>
+// Outside the repo (B4844 (1)). No file of the game, no library: plain WebGL2 calls, made the way three.js 0.185 makes
+// a light's shadow map (a colour texture RGBA8 and a depth texture DEPTH_COMPONENT24, both immutable, the depth
+// texture with compare mode on and linear filters), and beside it other ways of making. Each picture is cleared to
+// far (1.0), one triangle is drawn into its lower left half at depth 0.5, and it is read back three ways.
+window.seven = async (opt) => {
+  const o = Object.assign({ big: 0, rounds: 2 }, opt || {});
+  const out = { opt: o, series: [], t0: performance.now() };
+  const canvas = document.getElementById("c");
+  const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, preserveDrawingBuffer: true, powerPreference: "high-performance" });
+  if (!gl) return { error: "no webgl2" };
+  const dbg = gl.getExtension("WEBGL_debug_renderer_info");
+  out.drawer = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : String(gl.getParameter(gl.RENDERER));
+  out.version = String(gl.getParameter(gl.VERSION));
+  const drain = () => { const e = []; for (let i = 0; i < 8; i++) { const x = gl.getError(); if (!x) break; e.push(x); } return e; };
+  const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error("shader: " + gl.getShaderInfoLog(x)); return x; };
+  const prog = (vs, fs) => { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs)); gl.bindAttribLocation(p, 0, "p"); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error("link: " + gl.getProgramInfoLog(p)); return p; };
+  const VS = "#version 300 es\nin vec2 p; uniform float z; void main(){ gl_Position = vec4(p, z, 1.0); }";
+  const pTri = prog(VS, "#version 300 es\nprecision highp float; out vec4 o; void main(){ o = vec4(0.25, 0.5, 0.75, 1.0); }");
+  const pRead = prog(VS, "#version 300 es\nprecision highp float; precision highp int; uniform highp sampler2D d; out vec4 o;\nvoid main(){ float v = texelFetch(d, ivec2(gl_FragCoord.xy), 0).r; highp uint u = min(uint(clamp(v, 0.0, 1.0) * 16777215.0 + 0.5), 16777215u); o = vec4(float((u >> 16u) & 255u), float((u >> 8u) & 255u), float(u & 255u), 255.0) / 255.0; }");
+  const pShadow = prog(VS, "#version 300 es\nprecision highp float; uniform highp sampler2DShadow s; uniform float size; uniform float ref; out vec4 o;\nvoid main(){ float lit = texture(s, vec3(gl_FragCoord.xy / size, ref)); o = vec4(lit, lit, lit, 1.0); }");
+  const vao = (pts) => { const v = gl.createVertexArray(); gl.bindVertexArray(v); const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pts), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.bindVertexArray(null); return v; };
+  const half = vao([-1, -1, 1, -1, -1, 1]);   // the lower left half
+  const whole = vao([-1, -1, 3, -1, -1, 3]);  // every px
+  const readSampler = gl.createSampler();
+  gl.samplerParameteri(readSampler, gl.TEXTURE_COMPARE_MODE, gl.NONE); gl.samplerParameteri(readSampler, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.samplerParameteri(readSampler, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+  const KINDS = {
+    three:      { internal: gl.DEPTH_COMPONENT24, colour: true,  compare: true,  linear: true },
+    noColour:   { internal: gl.DEPTH_COMPONENT24, colour: false, compare: true,  linear: true },
+    d16:        { internal: gl.DEPTH_COMPONENT16, colour: true,  compare: true,  linear: true },
+    d32f:       { internal: gl.DEPTH_COMPONENT32F, colour: true, compare: true,  linear: true },
+    d24s8:      { internal: gl.DEPTH24_STENCIL8,  colour: true,  compare: true,  linear: true, stencil: true },
+    noCompare:  { internal: gl.DEPTH_COMPONENT24, colour: true,  compare: false, linear: false },
+    mutable:    { internal: gl.DEPTH_COMPONENT24, colour: true,  compare: true,  linear: true, mutable: [gl.DEPTH_COMPONENT, gl.UNSIGNED_INT] },
+    depthClear: { internal: gl.DEPTH_COMPONENT24, colour: true,  compare: true,  linear: true, depthOnlyClear: true },
+  };
+  let made = 0;
+  const make = (kind, size) => {
+    const k = typeof kind === "string" ? KINDS[kind] : kind; if (typeof kind !== "string") kind = "copy"; const m = { n: ++made, kind, size, k, fb: gl.createFramebuffer(), depth: gl.createTexture(), colour: null };
+    gl.bindFramebuffer(gl.FRAMEBUFFER, m.fb);
+    if (k.colour) { m.colour = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, m.colour); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, size, size);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, m.colour, 0); }
+    gl.bindTexture(gl.TEXTURE_2D, m.depth);
+    if (k.mutable) gl.texImage2D(gl.TEXTURE_2D, 0, k.internal, size, size, 0, k.mutable[0], k.mutable[1], null); else gl.texStorage2D(gl.TEXTURE_2D, 1, k.internal, size, size);
+    const f = k.linear ? gl.LINEAR : gl.NEAREST;
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, f); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, f); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    if (k.compare) { gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL); }
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, k.stencil ? gl.DEPTH_STENCIL_ATTACHMENT : gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, m.depth, 0);
+    if (!k.colour) { gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE); }
+    m.status = gl.checkFramebufferStatus(gl.FRAMEBUFFER); gl.bindTexture(gl.TEXTURE_2D, null); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    return m;
+  };
+  const drop = (m) => { gl.deleteFramebuffer(m.fb); gl.deleteTexture(m.depth); if (m.colour) gl.deleteTexture(m.colour); };
+  const clear = (m) => { gl.bindFramebuffer(gl.FRAMEBUFFER, m.fb); gl.viewport(0, 0, m.size, m.size); gl.disable(gl.SCISSOR_TEST); gl.depthMask(true); gl.colorMask(true, true, true, true);
+    gl.clearColor(1, 1, 1, 1); gl.clearDepth(1); gl.clearStencil(0); gl.clear(m.k.depthOnlyClear ? gl.DEPTH_BUFFER_BIT : gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT); };
+  const draw = (m) => { gl.bindFramebuffer(gl.FRAMEBUFFER, m.fb); gl.viewport(0, 0, m.size, m.size); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(true); gl.disable(gl.CULL_FACE); gl.disable(gl.BLEND);
+    gl.useProgram(pTri); gl.uniform1f(gl.getUniformLocation(pTri, "z"), 0.0); gl.bindVertexArray(half); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.bindVertexArray(null); };
+  // the reader's own colour pictures, one a size
+  const readers = new Map();
+  const reader = (size) => { let r = readers.get(size); if (!r) { r = { t: gl.createTexture(), fb: gl.createFramebuffer() }; gl.bindTexture(gl.TEXTURE_2D, r.t); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, size, size); gl.bindFramebuffer(gl.FRAMEBUFFER, r.fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, r.t, 0); gl.bindTexture(gl.TEXTURE_2D, null); readers.set(size, r); } return r; };
+  const quad = (p, size, tex, sampler) => { const r = reader(size); gl.bindFramebuffer(gl.FRAMEBUFFER, r.fb); gl.viewport(0, 0, size, size); gl.disable(gl.DEPTH_TEST); gl.depthMask(false); gl.disable(gl.SCISSOR_TEST); gl.colorMask(true, true, true, true);
+    gl.useProgram(p); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, tex); gl.bindSampler(3, sampler); gl.uniform1i(gl.getUniformLocation(p, p === pRead ? "d" : "s"), 3); gl.uniform1f(gl.getUniformLocation(p, "z"), 0.0);
+    if (p === pShadow) { gl.uniform1f(gl.getUniformLocation(p, "size"), size); gl.uniform1f(gl.getUniformLocation(p, "ref"), 0.75); }
+    gl.bindVertexArray(whole); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.bindVertexArray(null);
+    const px = new Uint8Array(size * size * 4); gl.readPixels(0, 0, size, size, gl.RGBA, gl.UNSIGNED_BYTE, px);
+    gl.bindSampler(3, null); gl.bindTexture(gl.TEXTURE_2D, null); gl.activeTexture(gl.TEXTURE0); gl.depthMask(true); gl.bindFramebuffer(gl.FRAMEBUFFER, null); return px; };
+  // through its texture: [px that read 0, px that read far, px between, the least and the most of those between]
+  const readTex = (tex, size) => { const px = quad(pRead, size, tex, readSampler); let zero = 0, far = 0, mid = 0, lo = 16777215, hi = 0;
+    for (let i = 0; i < px.length; i += 4) { const u = (px[i] << 16) | (px[i + 1] << 8) | px[i + 2]; if (u === 0) zero++; else if (u === 16777215) far++; else { mid++; if (u < lo) lo = u; if (u > hi) hi = u; } }
+    return mid ? [zero, far, mid, lo, hi] : [zero, far, mid]; };
+  // as a light's shadow is asked: compare on, the texture's own filters, the place asked at depth 0.75: px that come back lit
+  const readLit = (m) => { const px = quad(pShadow, m.size, m.depth, null); let lit = 0, part = 0; for (let i = 0; i < px.length; i += 4) { if (px[i] === 255) lit++; else if (px[i] !== 0) part++; } return [lit, part]; };
+  // by a copy of the target's depth into a depth picture of the reader's own (the sixth job's second way)
+  const readCopy = (m) => { const c = make({ internal: m.k.internal, colour: true, compare: false, linear: false, stencil: m.k.stencil }, m.size); gl.bindFramebuffer(gl.READ_FRAMEBUFFER, m.fb); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, c.fb);
+    gl.blitFramebuffer(0, 0, m.size, m.size, 0, 0, m.size, m.size, gl.DEPTH_BUFFER_BIT, gl.NEAREST); gl.bindFramebuffer(gl.READ_FRAMEBUFFER, null); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, null);
+    const e = drain(); const r = readTex(c.depth, m.size); drop(c); return e.length ? { r, errors: e, status: c.status } : r; };
+  const row = (m, how) => { const r = { n: m.n, kind: m.kind, size: m.size, status: m.status };
+    if (m.afterClear) r.afterClear = m.afterClear;
+    r.tex = readTex(m.depth, m.size); if (m.k.compare && how.lit !== false) r.lit = readLit(m); if (how.copy) r.copy = readCopy(m);
+    const e = drain(); if (e.length) r.errors = e; return r; };
+  const frame = () => new Promise((res) => requestAnimationFrame(() => res()));
+  const series = async (name, fn) => { const s = { name, atMs: Math.round(performance.now() - out.t0), rows: [] }; try { await fn(s); } catch (e) { s.error = String(e).slice(0, 300); } const e = drain(); if (e.length) s.errors = e; s.ms = Math.round(performance.now() - out.t0 - s.atMs); out.series.push(s); };
+
+  // one picture alone, each way of making; `watched` reads it also between its clear and its draw
+  const alone = (s, kinds, size, watched) => { for (const kind of kinds) { const m = make(kind, size); clear(m); if (watched) m.afterClear = readTex(m.depth, size); draw(m); s.rows.push(row(m, { copy: true })); drop(m); } };
+  // N alive at once, made first, then each cleared and drawn, then each read
+  const many = (s, n, kind, size) => { const ms = []; for (let i = 0; i < n; i++) ms.push(make(kind, size)); for (const m of ms) { clear(m); draw(m); } const rs = ms.map((m) => row(m, {})); for (const m of ms) drop(m);
+    s.rows.push({ alive: n, kind, size, empty: rs.filter((r) => r.tex[0] === size * size).map((r) => r.n), right: rs.filter((r) => r.tex[0] === 0 && r.tex[2] > 0).length, other: rs.filter((r) => r.tex[0] !== size * size && !(r.tex[0] === 0 && r.tex[2] > 0)).map((r) => [r.n, r.tex]), lit: rs.map((r) => r.lit ? r.lit[0] : null), statusNot: rs.filter((r) => r.status !== gl.FRAMEBUFFER_COMPLETE).length }); };
+  // as a film frame goes: each picture made at its own first pass, sixteen passes each with no read between, all of them then asked for in one draw to the canvas, then read; and again a frame later
+  const asFrame = async (s, sizes) => { const ms = [];
+    for (let pass = 0; pass < 16; pass++) for (let i = 0; i < sizes.length; i++) { if (!ms[i]) ms[i] = make("three", sizes[i]); clear(ms[i]); draw(ms[i]); }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, canvas.width, canvas.height); gl.disable(gl.DEPTH_TEST); gl.useProgram(pShadow); gl.uniform1f(gl.getUniformLocation(pShadow, "z"), 0.0); gl.uniform1f(gl.getUniformLocation(pShadow, "ref"), 0.75);
+    for (const m of ms) { gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, m.depth); gl.uniform1i(gl.getUniformLocation(pShadow, "s"), 3); gl.uniform1f(gl.getUniformLocation(pShadow, "size"), m.size); gl.bindVertexArray(whole); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+    gl.bindVertexArray(null); gl.bindTexture(gl.TEXTURE_2D, null); gl.activeTexture(gl.TEXTURE0);
+    s.rows.push({ when: "same frame", maps: ms.map((m) => row(m, {})) });
+    await frame(); for (let pass = 0; pass < 16; pass++) for (const m of ms) { clear(m); draw(m); }
+    s.rows.push({ when: "a frame later, after sixteen more passes", maps: ms.map((m) => row(m, { copy: true })) }); for (const m of ms) drop(m); };
+
+  const ALL = Object.keys(KINDS);
+  for (let round = 1; round <= o.rounds; round++) {
+    await series(`round ${round}: each way of making alone, 512, read only after its draw`, (s) => alone(s, ALL, 512, false));
+    await series(`round ${round}: each way of making alone, 512, read also between its clear and its draw`, (s) => alone(s, ALL, 512, true));
+    await series(`round ${round}: 1 to 32 alive at once, three.js's way, 512`, (s) => { for (const n of [1, 2, 3, 4, 6, 8, 12, 16, 32]) many(s, n, "three", 512); });
+    await series(`round ${round}: as a film frame goes, three of 512`, (s) => asFrame(s, [512, 512, 512]));
+    await series(`round ${round}: as a film frame goes, 2048, 1024, 1024 and three of 512`, (s) => asFrame(s, [2048, 1024, 1024, 512, 512, 512]));
+    await series(`round ${round}: other sizes alone, three.js's way`, (s) => { for (const size of [256, 1024, 2048, 4096]) { const m = make("three", size); clear(m); draw(m); s.rows.push(row(m, { copy: true })); drop(m); } });
+    await frame();
+  }
+  // under load: many large textures sent with no wait, the pictures made and drawn among them and after them
+  if (o.big > 0) {
+    const bigs = []; const data = new Uint8Array(2048 * 2048 * 4); for (let i = 0; i < data.length; i += 4097) data[i] = i & 255;
+    const big = () => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, 12, gl.RGBA8, 2048, 2048); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 2048, 2048, gl.RGBA, gl.UNSIGNED_BYTE, data); gl.generateMipmap(gl.TEXTURE_2D); gl.bindTexture(gl.TEXTURE_2D, null); bigs.push(t); };
+    await series(`under load: ${o.big} textures of 2048 with their smaller copies sent with no wait, three pictures made and drawn among them (after a quarter, a half, three quarters), read at the end`, (s) => {
+      const ms = []; for (let i = 0; i < o.big; i++) { big(); if (i === (o.big >> 2) || i === (o.big >> 1) || i === 3 * (o.big >> 2)) { const m = make("three", 512); clear(m); draw(m); ms.push(m); } }
+      for (const m of ms) s.rows.push(row(m, { copy: true })); for (const m of ms) drop(m); });
+    await series("under load, the textures still alive: each way of making alone, 512", (s) => alone(s, ALL, 512, false));
+    await series("under load, the textures still alive: 1 to 32 alive at once", (s) => { for (const n of [1, 3, 8, 32]) many(s, n, "three", 512); });
+    await series("under load, the textures still alive: as a film frame goes, three of 512", (s) => asFrame(s, [512, 512, 512]));
+    for (const t of bigs) gl.deleteTexture(t);
+    await frame();
+    await series("after the load is let go: each way of making alone, 512", (s) => alone(s, ALL, 512, false));
+  }
+  out.made = made; out.lost = gl.isContextLost(); out.totalMs = Math.round(performance.now() - out.t0); delete out.t0;
+  return out;
+};
+</script>
