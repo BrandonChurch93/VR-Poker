@@ -1,0 +1,68 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ |unit| tests/sound.ship.test.ts (16 tests) 16948ms
+     ✓ a sound of one piece: both sets decode, hold the source's length and sound where it does  921ms
+     ✓ a row of several pieces: each piece's file is read back against its own cut of the source  1635ms
+     ✓ a take whose checks did not pass ships nothing (the lead, Dec 2, 2026, 1:31 AM MT)  673ms
+     ✓ a row bought one event a call: no row ships with fewer pieces than it keeps; its pieces ship within 1 dB of each other, each with its length and brightness (M15)  2133ms
+     ✓ a loop: the file that ships, wrapped or not, is read back against what it should hold  1102ms
+     ✓ a loop whose whole take fails only its two ends ships the stretch that passes, crossfaded, proven on both files, and is named to listen to first (kit/addenda/008, section 3.3)  1820ms
+     ✓ a voice cut: both sets are read back against the cut  819ms
+     ✓ a take that is turned down: the source is its cut in a folder named cuts, of the piece's length, at the level that ships  1978ms
+     ✓ a row of several pieces: one cut a piece, named <row>.piece<N>.wav, each with its two fades and of its piece's length  3229ms
+     ✓ a loop: the cut is the loop alone, of the loop's length, and a row shipped again leaves no cut of an earlier run behind  1407ms
+     ✓ a line: the cut under audio/voice/cuts is the source while it ships at its own level  740ms
+ ✓ |unit| tests/sound.restloop.test.ts (8 tests) 17766ms
+     ✓ two units down the order: each its plan, its call, its ledger row and its measuring; the loop stops at the calls asked for and at the mark of credits given  5091ms
+     ✓ the mark read before the call: a unit whose planned charge would carry the job past the mark is not begun (B997 (3))  2295ms
+     ✓ the guard refuses a unit that is not the order's next, on paper and at the call, and writes no row  1086ms
+     ✓ a charge more than 10 in 100 over the plan stops the loop at once, and the guard then refuses every later call (B514)  5560ms
+     ✓ the stop at the ceiling: with one credit of the job left no unit fits, no call is made and no row is written  1343ms
+     ✓ a dry loop with no made-up answer for the order's next unit stops before anything, and a real loop refuses to start without the saved credential's handle  374ms
+     ✓ a one-word take that holds its word twice is a miss at its measuring, though the hearings' rule alone passes it (B559 (3))  1897ms
+ ✓ |unit| tests/tools.sampler.test.ts (40 tests) 19341ms
+     ✓ one gain for the whole video: the differences between the sounds are kept, and a bed is set by the mix  2485ms
+     ✓ a bed is levelled by the list's loudness of its piece, as in the take's mix; a list's number that is not of the sound as played is left out and named  2626ms
+     ✓ drawn by the real card drawer: every word of a long note is on the sound's cards, in order, and no card is shortened  2610ms
+     ✓ the samplers of the sounds that ship today: no card is shortened and every note is whole on its cards  9796ms
+     ✓ drawn by the real card drawer: a line that fits is on its card whole, character for character; a line too long stops the tool, which names the piece and how many characters fit  853ms
+     ✓ the seven of tonight's rows, with made-up lines as long as a card is asked to hold: every card holds its line whole; with no line the tool stops and names all seven  419ms
+ ✓ |unit| tests/sound.noplace.test.ts (21 tests) 4870ms
+     ✓ every such row: the listed number equals BS.1770 over both channels of the shipped file within 0.1 dB  630ms
+     ✓ bed.room_tone: -37.23 over both channels and -40.36 folded, as the tools' owner measured; the list says -37.2  883ms
+     ✓ a piece with no place and two channels carries `lufsChannels: 2` and `foldLufs`, the one-channel number within 0.05 dB  521ms
+     ✓ the list's record has the same on each set's file  430ms
+     ✓ bed.fan_motor is placed, its shipped file has two channels, and its number is the one-channel one as before  461ms
+     ✓ every other bed piece of the list: the listed number is the one-channel one, to the last digit  1544ms
+stdout | tests/livesound.loader.test.ts > the list's timing of a voice line, handed through as the list carries it > gives every line of the shipped list its timing, the same numbers as the list's
+The list's timing: 633 lines on the list, 633 with a timing, 3488 words, 0 not passed.
+
+ ✓ |unit| tests/livesound.loader.test.ts (23 tests) 2631ms
+     ✓ gives the button its share up to budgets.site.firstLoadMb, and leaves the rest for the night  2210ms
+ ✓ |unit| tests/sound.restbuy.test.ts (7 tests) 10073ms
+     ✓ a real call is refused outside the saved credential's wrapper, and the ledger is not written  364ms
+     ✓ a unit that is not among the lines without a voice is refused on paper too  491ms
+     ✓ --rest stands alone: no piece, no line, no note beside it  1714ms
+     ✓ --b4173 on paper: each row of the list is read with its first string under that ruling's guard, with --miss its second; a row off the list is refused; nothing is written  7283ms
+ ✓ |unit| tests/sound.slivers.test.ts (8 tests) 10881ms
+     ✓ no shipped piece of kind one turns: each still passes, whole or with its stray ticks trimmed (the one that ships as a cut is read on its cut)  10164ms
+ ✓ |unit| tests/sound.gate.test.ts (9 tests) 699ms
+ ✓ |unit| tests/livesound.played.test.ts (17 tests) 1225ms
+stdout | tests/livesound.ranked.test.ts > src/sound/ranked.json, the order of every sound's pieces from soft to hard (M52, step 1) > is what the tool writes now from the shipped list, and --check says so
+sound:ranked: src/sound/ranked.json is what the tool writes now (132 sounds, 98 of several pieces, 98 of them by peakDb, 73 whose order is not the order they were cut; 292 spans of 119 sounds that are not loops, 0 with a piece that has none).
+
+ ✓ |unit| tests/sound.thirdhold.test.ts (7 tests) 1751ms
+     ✓ the ship step ships the cut as the row's piece, and its entry and its lines say it is a cut and how; the take's file is not changed  1222ms
+ ✓ |unit| tests/livesound.ranked.test.ts (12 tests) 647ms
+ ✓ |unit| tests/sound.parts.test.ts (26 tests) 757ms
+ ✓ |unit| tests/sound.listenfirst.test.ts (8 tests) 187ms
+ ✓ |unit| tests/sound.marknumbers.test.ts (12 tests) 76ms
+ ✓ |unit| tests/sound.rest.test.ts (63 tests) 479ms
+ ✓ |unit| tests/sound.shoprisk.test.ts (6 tests) 55ms
+
+ Test Files  16 passed (16)
+      Tests  283 passed (283)
+   Start at  01:34:04
+   Duration  32.25s (transform 2.21s, setup 0ms, import 4.67s, tests 88.39s, environment 2ms)
+

@@ -8,6 +8,7 @@ import facts from "virtual:vr-poker-facts";
 import { clockNumbers, config, look, type Tier } from "../core/config";
 import { valueAt } from "../core/random";
 import { Sampler } from "../core/sampler";
+import { sendBonesIfChanged } from "../core/sendonce";
 import { TickClock, tickOfFrame, ticksPerFrame } from "../core/tick";
 import { buildPhase0Scene, type AssetSet, type Phase0Scene } from "../scenes/phase0/scene";
 import { Phase0Sim, makeTake } from "../scenes/phase0/sim";
@@ -168,6 +169,8 @@ export const createStage = (o: StageOptions) => {
   const gl = o.canvas.getContext("webgl2", { antialias: false, alpha: false, preserveDrawingBuffer: true, powerPreference: "high-performance" });
   if (!gl) throw new Error("no-webgl2");
   const renderer = new THREE.WebGLRenderer({ canvas: o.canvas, context: gl });
+  // B4797 (3), a trial: a skeleton's bones are sent only when they are not the bytes last sent.
+  sendBonesIfChanged();
   // B2523 (2): turn off synchronous shader error checks on the live page's path; capture mode and tests keep it on.
   renderer.debug.checkShaderErrors = o.checkShaderErrors ?? o.mode !== "live";
   renderer.setPixelRatio(1);
@@ -209,6 +212,7 @@ export const createStage = (o: StageOptions) => {
   let seated = o.mode !== "live";
   /** True once the frozen tick-0 view has been drawn on a live night; cleared on resize or any picture-changing update (B2353 (2)). */
   let idleDrawn = false;
+  let restLinkedFor: GameScene | null = null;
   /** True once after a headset session ends so the single post-session idle frame drains before teardown (B2931). */
   let drainNextIdle = false;
   /** True while async shader pre-compilation is running so the live loop does not draw concurrently (B2523 (2)). */
@@ -567,6 +571,16 @@ export const createStage = (o: StageOptions) => {
             }
             idleDrawn = true;
             lastLiveDrawEnd = null;
+            // B4561 (2), a trial: the lobby's frame is drawn; what the scene holds hidden is linked now, once a scene.
+            if (gameScene && restLinkedFor !== gameScene && (o.compileAhead ?? o.mode === "live")) {
+              restLinkedFor = gameScene;
+              const unpaintRest = gameScene.paint(diagnostic);
+              try {
+                sampler.compileRest(gameScene.scene, gameScene.camera, tier === "rough" ? config.tiers.rough.samples : 0);
+              } finally {
+                unpaintRest();
+              }
+            }
           } else if (!o.continuousIdle && !o.syncLiveFrames) {
             const drawEnd = performance.now();
             const drawMs = drawEnd - drawStart;

@@ -1,0 +1,11 @@
+The rows of block F1 that have a file in public/audio/manifest.json and are not on REACTIVE_LAUGH_ROWS (the lead's B4126), MEASURED Dec 8, 2026: row | man | the script's direction | the file's length
+F1.18 | Vince | "hm", flat | 0.77 s
+F1.19 | Vince | "hm", interested | 0.72 s
+F1.20 | Vince | "mm", agreeing | 0.86 s
+F1.22 | Vince | a short sigh | 0.9 s
+F1.23 | Vince | a quiet "tsk" | 0.61 s
+F1.24 | Vince | a low "huh", surprised | 0.77 s
+F1.25 | Vince | clearing his throat, once (a warning) | 0.9 s
+F1.26 | Vince | a dry scoff | 0.59 s
+F1.27 | Vince | a long slow breath out (the kid has started a story) | 0.86 s
+F1.29 | Vince | a small grunt as he pushes money in | 1.01 s

@@ -1,0 +1,35 @@
+#!/bin/sh
+# SCRATCH, never pushed (B3599; the lead's B4285 (4)): the sound's tip merged on the joiner's pushed tip in the
+# working tree, read, and taken away again. Nothing is committed. Conflicts: the kit's two files stay the join's;
+# the faces' two records, src/sound/PLAYED.md and the two livesound tests are laid as the sound's (PLAYED.md is
+# then made again by its tool; the two tests are read to print what the merge gives); tests/talk.siren stays the
+# join's with the sound's row laid in when layrow.py still fits, else the join's alone.
+set -u
+cd /home/user/workspace/VR-Poker || exit 9
+D=/tmp/look/mend/b4285s; J=bacbade66b4f63156c4f7c8211578025d28601bd; S=739f24f66a3529be160c6285d09d92c7500f8f44
+export VRPOKER_AGENT=sound_owner_ninth NO_COLOR=1
+rm -f $D/merge.done
+back() { git -c gc.auto=0 checkout -q agent/pipeline-sound; echo "back on $(git rev-parse --abbrev-ref HEAD) $(git rev-parse HEAD); tree: $(git status --porcelain | wc -l) lines"; TZ=America/Boise date '+%-I:%M:%S %p MT' > $D/merge.done; }
+[ -z "$(git status --porcelain)" ] || { echo "tree not clean, nothing done"; touch $D/merge.done; exit 1; }
+[ "$(git rev-parse HEAD)" = "$S" ] || { echo "the tip is not $S, nothing done"; touch $D/merge.done; exit 1; }
+git -c gc.auto=0 checkout -q --detach $J || { echo "checkout failed"; back; exit 1; }
+echo "on $(git rev-parse HEAD); free $(df -m . | tail -1 | awk '{print $4}') MiB"
+git -c gc.auto=0 merge --no-commit --no-ff $S > $D/merge.log 2>&1; echo "merge exit $?"
+git diff --name-only --diff-filter=U > $D/merge.conflicts; echo "conflicts: $(tr '\n' ' ' < $D/merge.conflicts)"
+for f in kit/CLOCK.json kit/PROGRESS.md; do git checkout --ours -- $f && git add $f; done
+for f in pipeline/faces/records/bake.json public/faces/index.json src/sound/PLAYED.md tests/livesound.loader.test.ts tests/livesound.played.test.ts; do git checkout --theirs -- $f && git add $f; done
+git checkout --ours -- tests/talk.siren.test.ts
+if python3 /tmp/look/mend/b3885/layrow.py > $D/layrow.out 2>&1; then echo "tests/talk.siren: the join's, with the sound's row laid in"; else git checkout --ours -- tests/talk.siren.test.ts; echo "tests/talk.siren: the join's alone (layrow.py does not fit: $(tail -1 $D/layrow.out | cut -c1-120))"; fi
+git add tests/talk.siren.test.ts
+LEFT=$(git diff --name-only --diff-filter=U | tr '\n' ' ')
+if [ -n "$LEFT" ]; then echo "unmerged left: $LEFT; merge taken away, nothing read"; git merge --abort; back; exit 1; fi
+echo "merged tree (git write-tree): $(git write-tree)"
+npx tsc --noEmit -p . > $D/tsc.merge.log 2>&1; echo "tsc on the merge: exit $?"
+node src/sound/testing/played.mjs > $D/played.merge.log 2>&1; echo "played.mjs on the merge: exit $?; $(tail -1 $D/played.merge.log | cut -c1-200)"
+for t in table.dealjoin shop.economy-stress hands.playthrough; do
+  npx vitest run --project unit tests/$t > $D/$t.merge.log 2>&1; echo "tests/$t on the merge: vitest exit $?"
+done
+npx vitest run --project unit tests/livesound.loader tests/livesound.played tests/sound.businessmark tests/sound.headcut > $D/livesound.merge.log 2>&1; echo "tests/livesound.loader, livesound.played, sound.businessmark, sound.headcut on the merge: vitest exit $?"
+echo "free $(df -m . | tail -1 | awk '{print $4}') MiB with the merge standing"
+git merge --abort; echo "merge --abort exit $?"
+back

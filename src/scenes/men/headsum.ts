@@ -18,7 +18,8 @@
 //   3. `applyBody`'s sum (the neck takes its share), the shoulders' yaw about `chest`, the breath's rise;
 //   4. the middle of the box of his head's skin in the head root's own axes (head.json), carried by the mount.
 // NOT IN IT (tests/men.headdrawn.test.ts prints how near it stands with these left out, and holds the bars):
-//   - the file of the line he says (its nods and lifts on the head's pitch): the system holds no line's file;
+//   - of the file of the line he says: its curves (his mouth) and a laugh's sound. Its nods and lifts on the head's
+//     pitch and its beats on the breath ARE summed, from the head's table (`lines`): the system holds no line's file;
 //   - of Donnie's laugh laid over the action he is in (src/scenes/men/laughover.ts; its turns of the spine ARE summed):
 //     the less of it his drawer lays where an arm does not reach back to where the hand was.
 // It takes nothing from the night's random streams and writes nothing: a function of the world and the tick.
@@ -26,14 +27,15 @@ import { clockNumbers, type ShowcaseConfig } from "../../core/config";
 import type { ManState, Vec3 } from "../../core/world";
 import { faceAt } from "../../faces/face";
 import { liveOf, seatHeadYawBounds } from "../../faces/live";
-import type { Face, FaceWorld, HeadNumbers, Performance, Seat } from "../../faces/types";
+import type { Accent, Face, FaceWorld, HeadNumbers, Performance, Seat } from "../../faces/types";
 import type { Character } from "../sal/puppet/character";
 import { faceBodyOf, frameOf } from "../sal/puppet/pose";
+import { BREATH_ACT_CHEST_M, BREATH_ACT_DIP_RAD, breathActAt } from "./breathact";
 import { drawnAt, enteredAt, enteredBeforeAt, lateOfStartAt, SHOULDERS_BAND_MOST_RAD, shouldersBandAt, type Book, type Drawn } from "./drawn";
 import { faceRowWorld, withBodyBreath } from "./facerow";
 import { lateDrawn, type LateTable, type LateWorld } from "./latestep";
 import { laidOverOf, type OverBefore } from "./laughs";
-import { cardOnWay, sinceBodyStep, withShouldersHeld, yawKeptIn } from "./lookhold";
+import { cardOnWay, riseInsideEase, sinceBodyStep, withShouldersHeld, yawKeptIn } from "./lookhold";
 import { lookEased, lookOffAt, lookOffsAt, lookPaced, SIP_EASE_MINUS, SIP_EASE_PLUS, SIP_RELEASE, type LookOff, type SipRow } from "./sip";
 
 type Q = [number, number, number, number];
@@ -59,7 +61,17 @@ export interface HeadTable {
   roughApart: { middleM: number; halfM: number; boxOf: string[]; lateM: number };
   /** What his reach counts the late steps of a push's clip from (src/scenes/men/latestep.ts; `Reach.lateTable`). */
   late: LateTable;
+  /** The frames a second of the lines' files `lines` was made from (faces.bakeHz). */
+  linesHz: number;
+  /**
+   * The lines he says, by id (public/faces/<id>.json): the file's frames, then five numbers for each nod, lift and
+   * beat of it in the file's order (the kind's place in LINE_ACCENT_KINDS, the frame, the amount, the rise, the fall).
+   */
+  lines: Record<string, number[]>;
 }
+
+/** The kinds of a line's accents the head's turn and the breath read (src/faces/face.ts; live.ts, `breathAt`). */
+export const LINE_ACCENT_KINDS = ["nod", "lift", "beat"] as const;
 
 /** What a man's scene gives the sum (src/scenes/<man>/built/headdrawn.ts). */
 export interface HeadSpec {
@@ -91,10 +103,15 @@ export interface HeadSpec {
 export interface HeadSumOptions {
   /** True: the face in steps of faces.stepHz. Left out or false: smooth, as the game's page draws it. */
   stepped?: boolean;
-  /** For a row: the baked faces of his lines, as the drawer is given them. Left out, as in his system: none. */
+  /**
+   * For a row: the baked faces of his lines, as the drawer is given them. Left out, as in his system: the nods, lifts
+   * and beats of the head's table (`lines`), given to the face player as a file of the line that holds nothing else.
+   */
   lines?: { get(id: string | null | undefined): Performance | null };
   /** For a row: the pose drawn in place of his book's (the reach's later step of a push's clip). */
   drawn?: Readonly<Drawn>;
+  /** False: the breath act is not summed (src/scenes/men/breathact.ts), as his drawer's `breathAct: false`: for the tests. */
+  breathAct?: false;
 }
 
 /** His head as drawn on a tick. `q`: the turn of the head's root in the room (x, y, z, w): +z where his face points before any look of the eyes, +y up, +x his left. */
@@ -174,7 +191,7 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
   // The share of the look's turn and of the breath's rise a sip takes off on a drawn pose (his man.ts, `off`), and
   // what is taken off the look's turn (`offs` for Vince: by the side of the shoulders' yaw; `off` for Donnie).
   const offOf = (d: Readonly<Drawn>): number => lookOffAt(sips, d, SIP_RELEASE[man]);
-  const offsOf = (d: Readonly<Drawn>): number | LookOff => (spec.sides ? lookOffsAt(sips, d, SIP_EASE_PLUS[man], SIP_EASE_MINUS[man], SIP_RELEASE[man]) : offOf(d));
+  const offsOf = (d: Readonly<Drawn>): number | LookOff => (spec.sides || SIP_RELEASE[man]?.headFall ? lookOffsAt(sips, d, SIP_EASE_PLUS[man], SIP_EASE_MINUS[man], SIP_RELEASE[man]) : offOf(d));
   // The bones from the first to `chest` in the arms' table: a straight way, each the next one's parent.
   const spine = table.spine.map((name) => spec.chain.bones.indexOf(name));
   spine.forEach((b, i) => {
@@ -189,6 +206,28 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
   const EYE_HALF_M = Math.hypot(EYE_L[0] - EYE_R[0], EYE_L[1] - EYE_R[1], EYE_L[2] - EYE_R[2]) / 2;
   const half: Vec3 = [table.halfM[0]!, table.halfM[1]!, table.halfM[2]!];
   const size = { halfM: half, radiusM: Math.min(half[0], half[1], half[2]) };
+  // THE LINE HE SAYS (the lead's B3455 (2), B3525 (2); Sal's the same way, src/scenes/sal/built/headdrawn.ts). His
+  // drawer's face player is given the file of the line he says and lays its nods and lifts on his head's pitch and
+  // its beats on his breath's depth. The sum opens no file: what the face player reads of a line's file for the
+  // head's turn and the breath is numbers in the head's table (`lines`, made by headtable.tool.ts from
+  // public/faces), given to it as a file of that line that holds nothing else. NOT in it: the line's curves (his
+  // mouth) and the laugh's sound.
+  const lineFiles = new Map<string, Performance | null>();
+  const lineFileOf = (id: string | null | undefined, c: ShowcaseConfig): Performance | null => {
+    if (!id) return null;
+    let file = lineFiles.get(id);
+    if (file !== undefined) return file;
+    const row = table.lines?.[id];
+    if (!row || row.length < 1) file = null;
+    else {
+      const hz = table.linesHz;
+      const accents: Accent[] = [];
+      for (let i = 1; i + 4 < row.length; i += 5) accents.push({ kind: LINE_ACCENT_KINDS[row[i]!]!, frame: row[i + 1]!, amount: row[i + 2]!, rise: row[i + 3]!, fall: row[i + 4]! });
+      file = { v: 1, id, man, kind: "", silent: false, seconds: row[0]! / hz, hz, frames: row[0]!, timing: { from: "head.json", checked: false }, curves: {}, words: [], marks: [], steps: { hz: c.faces.stepHz, per: hz / c.faces.stepHz, picks: [] }, accents, mood: [], looks: [] };
+    }
+    lineFiles.set(id, file);
+    return file;
+  };
 
   // 1. THE POSE. The spine's own turns of a performance's step, four numbers a bone (the step kept inside the clip, as his `pose` keeps it).
   const ownOf = (name: string, step: number): readonly number[] | null => {
@@ -346,8 +385,8 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
           world: w,
           tick: tickAt,
           config: c,
-          performance: o.lines?.get(w.men[man].lineId) ?? null,
-          lastPerformance: o.lines?.get(w.men[man].lastLineId) ?? null,
+          performance: (o.lines ? o.lines.get(w.men[man].lineId) : lineFileOf(w.men[man].lineId, c)) ?? null,
+          lastPerformance: (o.lines ? o.lines.get(w.men[man].lastLineId) : lineFileOf(w.men[man].lastLineId, c)) ?? null,
           seat,
           body,
           stepped,
@@ -356,7 +395,11 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
       const read = (seat: Seat): Face => (rowWorld === world ? ask(world, seat) : withBodyBreath(ask(rowWorld, seat), ask(world, seat)));
       const first = stand(l, null, 0);
       const firstTurn = qMul(seatTurn, first.Wm);
-      let face = eased(keptIn(read({ eyes: eyesOf(first), forward: qTurn(firstTurn, [0, 0, 1]), up: qTurn(firstTurn, [0, 1, 0]) }), held), offNow, pace);
+      // The first read is eased as his drawer's is (the lead's B4078 (1)): where his head and neck have a share of
+      // their own (`head`; Donnie, src/scenes/donnie/built/man.ts, `faceOf`, B3938) it takes the shoulders' share for
+      // the head too, and the second read, the one summed, the head's own. A man with none: the shares as given.
+      const firstOff = typeof offNow === "number" || offNow.head === undefined ? offNow : offNow.off;
+      let face = eased(keptIn(read({ eyes: eyesOf(first), forward: qTurn(firstTurn, [0, 0, 1]), up: qTurn(firstTurn, [0, 1, 0]) }), held), firstOff, pace);
       // Asked a second time from where his eyes stand once the neck, the head and the shoulders have taken their turns.
       const second = stand(l, face, 0);
       const frame = qMul(qMul(seatTurn, second.Wm), qBack(qOfLook(face.head.pitch, face.head.yaw + face.shoulders.yaw, 0)));
@@ -403,7 +446,11 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
           paceWas = { before: faceOn(laidOf(cameIn.before), tickAt, wasSip ? 0 : offsOf(cameIn.before), heldWas).shoulders.yaw, band: cameIn.band, sip: wasSip };
         }
       }
-      return faceOn(laidOf(was), lookTickBeforeOf(st), sip || entered.step > 0 ? 0 : offsOf(was), heldNow ?? heldWas, paceWas).shoulders.yaw;
+      // The turn before is read as it was drawn (the lead's B4690 (1), Dec 8, 2026; the men's man.ts, `paceBeforeOf`): joined smooth, at his body's last whole step of then.
+      const lookTick = lookTickBeforeOf(st);
+      const stepFrom = lookTick >= st.actionSince ? st.actionSince : st.before ? st.before.since : lookTick;
+      const heldTick = stepped ? lookTick : lookTick - sinceBodyStep(lookTick, stepFrom, k);
+      return faceOn(laidOf(was), heldTick, sip || entered.step > 0 ? 0 : offsOf(was), heldNow ?? heldWas, paceWas).shoulders.yaw;
     };
     const walkOutPaceOf = (st: Readonly<ManState>, entered: Entered, d: Readonly<Drawn>): Pace | null | undefined => {
       const was = entered.from;
@@ -436,7 +483,10 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
       const bandWalk = shouldersBandAt(entered.step);
       const out = walkOutPaceOf(st, entered, d);
       const walkPace: Pace | null = out !== undefined ? out : bandWalk < SHOULDERS_BAND_MOST_RAD ? { before: paceBeforeOf(st, entered, sipWas, heldWalk, deep), band: bandWalk, sip: sipWas } : null;
-      const before = faceOn(laidOf(d), lookTickBeforeOf({ actionSince: st.actionSince + entered.step * k, lookSince: st.lookSince }), 0, heldWalk, walkPace).shoulders.yaw;
+      // The turn before the join's step is read as it was drawn too (the lead's B4799 (3), Dec 9, 2026; the men's man.ts, `joinedPaceOf`): joined smooth, at his body's last whole step of then.
+      const joinTick = lookTickBeforeOf({ actionSince: st.actionSince + entered.step * k, lookSince: st.lookSince });
+      const heldJoinTick = stepped ? joinTick : joinTick - sinceBodyStep(joinTick, st.actionSince, k);
+      const before = faceOn(laidOf(d), heldJoinTick, 0, heldWalk, walkPace).shoulders.yaw;
       return { before, band: shouldersBandAt(steps - entered.step), sip };
     };
 
@@ -464,6 +514,15 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
       face = withShouldersHeld(face, then.shoulders.yaw, table.numbers, c);
       if (!stepped && spec.breath === "face") face = withBodyBreath(face, then);
     }
+    // A sip begun inside a look's ease (the lead's B4922 (3), B4933; lookhold.ts, `riseInsideEase`), for a man whose
+    // head and neck rise by a list of their own: as his man.ts draws it.
+    if (SIP_RELEASE[man]?.headRise && now.as === "PLAYS" && riseInsideEase(world, man, s, now.step, sips.get(now.name), c)) {
+      face = { ...face, head: faceOn(laid, s.actionSince, offs, held, pace).head };
+    }
+    // The breath act (the lead's B4069 (4); src/scenes/men/breathact.ts), as his drawer lays it: the head's dip on top of
+    // the face's own pitch, the chest's sink with the breath's rise; through a sip taken off by the sip's share.
+    const breathAct = o.breathAct === false ? 0 : breathActAt(s.lineId, s.lineSince, tick, k, clock.tickHz) * (1 - Math.min(1, Math.max(0, off)));
+    if (breathAct > 0) face = { ...face, head: { ...face.head, pitch: face.head.pitch + BREATH_ACT_DIP_RAD * breathAct } };
     const idle = spec.character.idle;
     const breath =
       spec.breath === "own"
@@ -475,7 +534,7 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
       said.step = drawn.step;
       said.laugh = overs.length > 0 ? overs[overs.length - 1]!.size : 0;
     }
-    const end = standOver(laid, face, idle.breathM * breath * (1 - Math.min(1, off)), overs);
+    const end = standOver(laid, face, idle.breathM * breath * (1 - Math.min(1, off)) + BREATH_ACT_CHEST_M * breathAct, overs);
     const q = qMul(seatTurn, end.Wm);
     const n = Math.hypot(q[0], q[1], q[2], q[3]) || 1;
     return { p: toRoom(add(end.M, qTurn(end.Wm, MIDDLE))), q: [q[0] / n, q[1] / n, q[2] / n, q[3] / n], halfM: [half[0], half[1], half[2]], radiusM: size.radiusM };

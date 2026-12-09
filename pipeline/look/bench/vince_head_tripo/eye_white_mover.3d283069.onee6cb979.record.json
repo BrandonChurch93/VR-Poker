@@ -1,0 +1,285 @@
+{
+ "what": "lead's B4261 (2): which bytes of 8d789e90 move the film row of tests/world.vince.eyewhite (the light's test, not edited). A print (eye_mover.py) of the eyes' bytes between the join's pair before and 8d789e90's pair, and the test read alone on six pairs laid over a local merge, never pushed, of agent/head-vince 957e0f25 over agent/whole-game-upper ee6cb979 (the hybrids are scratch copies made by eye_hybrid.py for this reading only; none is a pair for placing).",
+ "commit": "3d28306985b0933ec72ca37a314e6e94a9c082ba",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "tools": [
+  "pipeline/heads/vince/tripo/scratch/eye_mover.py",
+  "pipeline/heads/vince/tripo/scratch/eye_hybrid.py",
+  "pipeline/heads/vince/tripo/scratch/rr_dec8b/ew.sh"
+ ],
+ "mergeTheTestRanOn": {
+  "commit": "16f24d688edf189848e33f2ab0ea4c018205e107",
+  "parents": [
+   "ee6cb97979fafde07526708a0fcfd5392bf06b7d",
+   "957e0f25ae4879ab093fb46fdacecaf6fccfa2a1"
+  ],
+  "pushed": false
+ },
+ "bars": {
+  "F2ViewersLeft": [
+   190.5,
+   170.1,
+   157.9
+  ],
+  "greatestChannelDifferenceAtMost": 12.0,
+  "whose": "the light's, in tests/world.vince.eyewhite.test.ts; read, not edited"
+ },
+ "readings": {
+  "j94": {
+   "name": "the join's pair before the lay of 8d789e90 (baecaeab's: film 94558afb, rough f12b7c71)",
+   "rough": {
+    "viewersLeftPx": 54,
+    "viewersLeftInnerPx": 26,
+    "viewersLeft": [
+     202.3,
+     160.9,
+     153.2
+    ],
+    "viewersRightPx": 142,
+    "viewersRightInnerPx": 92,
+    "viewersRight": [
+     191.6,
+     161.0,
+     157.3
+    ]
+   },
+   "film": {
+    "viewersLeftPx": 41,
+    "viewersLeftInnerPx": 16,
+    "viewersLeft": [
+     198.6,
+     158.3,
+     150.3
+    ],
+    "viewersRightPx": 143,
+    "viewersRightInnerPx": 96,
+    "viewersRight": [
+     191.1,
+     161.3,
+     157.5
+    ],
+    "greatestChannelDifferenceFromF2": 11.8
+   },
+   "tests": "7 passed (7)",
+   "blobs": [
+    "94558afbf774f928ff3dd7c8580fb84fd8870e75",
+    "f12b7c71fd5d14497e5e1860820c6b5556cd1e00"
+   ],
+   "result": "vitest 0 in 117 s"
+  },
+  "x": {
+   "name": "pair x (the candidate's lips, the 67 mm stick; its eyes are 8d789e90's, byte for byte)",
+   "rough": {
+    "viewersLeftPx": 56,
+    "viewersLeftInnerPx": 24,
+    "viewersLeft": [
+     199.2,
+     156.0,
+     148.8
+    ],
+    "viewersRightPx": 142,
+    "viewersRightInnerPx": 90,
+    "viewersRight": [
+     190.8,
+     160.4,
+     156.9
+    ]
+   },
+   "film": {
+    "viewersLeftPx": 51,
+    "viewersLeftInnerPx": 25,
+    "viewersLeft": [
+     194.6,
+     156.0,
+     150.0
+    ],
+    "viewersRightPx": 144,
+    "viewersRightInnerPx": 96,
+    "viewersRight": [
+     190.8,
+     161.0,
+     157.3
+    ],
+    "greatestChannelDifferenceFromF2": 14.1
+   },
+   "tests": "1 failed | 6 passed (7)",
+   "blobs": [
+    "c7ad6fb56ad7a72bbd654e74c56d9d18592bdc81",
+    "83483fad785a2a51de3b094bd46f2ae5352e6b7e"
+   ],
+   "result": "vitest 1 in 119 s"
+  },
+  "h_turnballspicture": {
+   "name": "pair x with the eyeballs' turn, meshes and picture of the join's pair before",
+   "rough": {
+    "viewersLeftPx": 54,
+    "viewersLeftInnerPx": 26,
+    "viewersLeft": [
+     202.3,
+     160.9,
+     153.2
+    ],
+    "viewersRightPx": 142,
+    "viewersRightInnerPx": 92,
+    "viewersRight": [
+     191.6,
+     161.0,
+     157.3
+    ]
+   },
+   "film": {
+    "viewersLeftPx": 41,
+    "viewersLeftInnerPx": 16,
+    "viewersLeft": [
+     198.6,
+     158.3,
+     150.3
+    ],
+    "viewersRightPx": 143,
+    "viewersRightInnerPx": 96,
+    "viewersRight": [
+     191.1,
+     161.3,
+     157.5
+    ],
+    "greatestChannelDifferenceFromF2": 11.8
+   },
+   "tests": "7 passed (7)",
+   "blobs": [
+    "5e0158a5475e257623f6a7c99d780feb31ab8564",
+    "25730b67f39ed150b08d9a038677c1a3dfb0ce36"
+   ],
+   "result": "vitest 0 in 122 s"
+  },
+  "h_turn": {
+   "name": "pair x with the eyeballs' turn alone of the join's pair before",
+   "rough": {
+    "viewersLeftPx": 55,
+    "viewersLeftInnerPx": 25,
+    "viewersLeft": [
+     199.5,
+     157.4,
+     150.5
+    ],
+    "viewersRightPx": 144,
+    "viewersRightInnerPx": 91,
+    "viewersRight": [
+     190.7,
+     160.6,
+     157.0
+    ]
+   },
+   "film": {
+    "viewersLeftPx": 52,
+    "viewersLeftInnerPx": 25,
+    "viewersLeft": [
+     195.0,
+     155.8,
+     148.8
+    ],
+    "viewersRightPx": 145,
+    "viewersRightInnerPx": 95,
+    "viewersRight": [
+     190.9,
+     161.3,
+     157.7
+    ],
+    "greatestChannelDifferenceFromF2": 14.3
+   },
+   "tests": "1 failed | 6 passed (7)",
+   "blobs": [
+    "871d17705b657218d60f0a960c0455240ba35400",
+    "ca3365b78fec2fd3ab037fe566524b3598b8be92"
+   ],
+   "result": "vitest 1 in 119 s"
+  },
+  "h_balls": {
+   "name": "pair x with the eyeballs' meshes (POSITION, NORMAL) alone of the join's pair before",
+   "rough": {
+    "viewersLeftPx": 56,
+    "viewersLeftInnerPx": 26,
+    "viewersLeft": [
+     200.5,
+     157.7,
+     149.9
+    ],
+    "viewersRightPx": 143,
+    "viewersRightInnerPx": 96,
+    "viewersRight": [
+     190.5,
+     160.3,
+     156.7
+    ]
+   },
+   "film": {
+    "viewersLeftPx": 55,
+    "viewersLeftInnerPx": 24,
+    "viewersLeft": [
+     194.9,
+     156.1,
+     150.5
+    ],
+    "viewersRightPx": 145,
+    "viewersRightInnerPx": 96,
+    "viewersRight": [
+     190.9,
+     161.4,
+     157.7
+    ],
+    "greatestChannelDifferenceFromF2": 14.0
+   },
+   "tests": "1 failed | 6 passed (7)",
+   "blobs": [
+    "23c86b3192adcd9e495d8cc0b9ccf69d1d7e9f9c",
+    "b45100a7d7ac30764cca69c2feec617ead315277"
+   ],
+   "result": "vitest 1 in 119 s"
+  },
+  "h_picture": {
+   "name": "pair x with the eyes' picture alone of the join's pair before",
+   "rough": {
+    "viewersLeftPx": 54,
+    "viewersLeftInnerPx": 23,
+    "viewersLeft": [
+     200.5,
+     158.3,
+     150.7
+    ],
+    "viewersRightPx": 142,
+    "viewersRightInnerPx": 91,
+    "viewersRight": [
+     190.5,
+     159.9,
+     156.3
+    ]
+   },
+   "film": {
+    "viewersLeftPx": 41,
+    "viewersLeftInnerPx": 17,
+    "viewersLeft": [
+     197.1,
+     157.1,
+     149.1
+    ],
+    "viewersRightPx": 142,
+    "viewersRightInnerPx": 96,
+    "viewersRight": [
+     190.4,
+     160.6,
+     156.8
+    ],
+    "greatestChannelDifferenceFromF2": 13.0
+   },
+   "tests": "1 failed | 6 passed (7)",
+   "blobs": [
+    "8ab5b171f923ec2c90c8b4789c48aa223fc6e032",
+    "9e4075af93b532b063b43b7f8b110e28587bc716"
+   ],
+   "result": "vitest 1 in 119 s"
+  }
+ },
+ "print": "eye_mover.3d283069.j94_o.txt",
+ "printSha256": "a234f611477417393407fb5029da203ed7fc9463809309c7948ca3b736d77441",
+ "note": "The test's runs were made before this commit with the same files as committed here (the tools' bytes are this commit's). During the first seconds of the first hybrid's run a four second print of mine ran beside it."
+}

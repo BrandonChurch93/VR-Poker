@@ -1,0 +1,84 @@
+{
+ "what": "A sheet by lot for blind readers (lead's B3023): a copy of F2's laughing mouth at the left; four rows, each one tier in one frame, one cell a pair: the laugh's still (lip_crest_lit.sh's lit still) and the far frame (far_frame.sh's lit still at 13.3 degrees), film and rough. The rows' order and each row's sides are by lot. Each cell is the still's own px, 480 by 360: the laugh's still x 400 to 880, y 330 to 690; the far frame x 400 to 880, y 360 to 720. Cell names 1a, 1b, ... stand under each cell and nothing else is written on the picture. The key goes to its own file. No still is drawn here: each was drawn by its own tool from a commit with nothing changed, as its own record says.",
+ "commit": "18559f3e71ac697664432bc5c5c6894be52e8622",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "frames": {
+  "theLaughsStill": "Vince, line C6.21, face laugh, preset hand.before-draw, the seat's eye, 13.3 degrees upright, 1280 by 720; the laugh starts at tick 1,200 and the still stands 60 ticks on; whether a blink stands in it: UNKNOWN",
+  "theFarFrame": "the page's night.open, seed 2, tick 3,998, line D5.08, the seat's eye, 13.3 degrees upright, 1280 by 720; blink UNKNOWN"
+ },
+ "cells": {
+  "names": [
+   "1a",
+   "1b",
+   "2a",
+   "2b",
+   "3a",
+   "3b",
+   "4a",
+   "4b"
+  ],
+  "theLaughsStill": "the still's own px, x 400 to 880, y 330 to 690",
+  "theFarFrame": "the still's own px, x 400 to 880, y 360 to 720"
+ },
+ "stills": {
+  "p1": {
+   "film": {
+    "laugh": "def4d53e5186900e56ec871573627b6737006b3e3b312e905f359ac7294537e9",
+    "far": "a2670be769c84f1dfb6103d14c053e490afcf32834dee55880014b5d24233756"
+   },
+   "rough": {
+    "laugh": "c6e9f314d09bcdaf5772f7aad12d1954cf3129f957100c30ad198355a473b5a3",
+    "far": "dcd83e2cf3a07154de9d34eed13a4a90d7be6ac57bf5cfbdd79e2e79e7f1317e"
+   }
+  },
+  "p2": {
+   "film": {
+    "laugh": "4154d57a15d66b2411281461edf45f082a762a46c6460c414d2cb9935dc29fa1",
+    "far": "76141a675414900e81632c18a311bf95dd014e98289aa53ffc88f89951eff57d"
+   },
+   "rough": {
+    "laugh": "72dded16966bcaed922d26a5b200cb3f3f5d95dfe74ba64fed960d8eb5cbc70c",
+    "far": "70cb19900b6e6e026aa503d8c92677a8cf3819983ed02735d1b5aea0e529fc1e"
+   }
+  }
+ },
+ "pairs": {
+  "p1": {
+   "film": {
+    "blob": "a748185e44bcb6a5ac592fcaf2717c27013f456d",
+    "bytes": 9990576
+   },
+   "rough": {
+    "blob": "1227c160da3d4cc28f4a0ba65684d27472723b43",
+    "bytes": 3540812
+   }
+  },
+  "p2": {
+   "film": {
+    "blob": "7063e0064db648435805ee206170cbf12f371c1e",
+    "bytes": 9990576
+   },
+   "rough": {
+    "blob": "97c9317e0d5235f107e2b8bc2fedad13a6089368",
+    "bytes": 3540812
+   }
+  }
+ },
+ "copyOfF2": {
+  "sha256": "867225425cad3b5038fe2e36291af5e59864e7825345c6904d2bd625e234ff50",
+  "px": [
+   1200,
+   896
+  ]
+ },
+ "picture": {
+  "file": "laugh_far_by_lot.18559f3e.jpg",
+  "bytes": 308258,
+  "px": [
+   1936,
+   1568
+  ],
+  "jpegQuality": 90
+ }
+}

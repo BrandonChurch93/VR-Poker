@@ -1,0 +1,387 @@
+diff --git a/pipeline/sound/lib/noword.mjs b/pipeline/sound/lib/noword.mjs
+index 7dedcfc9..27100358 100644
+--- a/pipeline/sound/lib/noword.mjs
++++ b/pipeline/sound/lib/noword.mjs
+@@ -22,7 +22,65 @@ export const NOWORD9 = {
+   // first and its last sound"); that it is the measure of "like the old one" is the sound owner's reading. The old
+   // cut's silences are 0.54, 0.56 and 0.66 s; versions A, B and C hold none over 0.20 s.
+   pauseSeconds: NOTE_MARKS.laugh.silenceMaxSeconds,
+-  check: "a row with no word is not separate bursts with pauses between them, as Vince's old cut was (B591)",
++  check: "a row with no word is not stop-start, short sounds with long pauses, as Vince's old cut was (B591, B612 (2))",
++};
++
++/**
++ * The lead's own decision, mail B612 (2), Dec 5, 2026, 4:09 AM MT, in place of the 0.3 s number alone: "THE LAUGH
++ * CHECK READS BURST LENGTH TOO." "It is a first sort and not a judgement of how a take sounds, which stays UNKNOWN
++ * until Brandon hears it. His fault with Vince's old cut was 'heh (pause) heh (pause) heh': short sounds with long
++ * pauses. One pause for breath between two long runs of laughing is not that fault. A wordless laugh take is named
++ * stop-start if any one of these holds: (a) a silence of 0.5 s or longer; (b) more than one silence of 0.3 s or
++ * longer; (c) a silence of 0.3 s or longer that stands beside a burst shorter than 0.6 s; (d) bursts shorter than
++ * 0.25 s make over 15 in 100 of the voiced time, or three of them stand in a row."
++ * B612 (5): "Every wordless row over 6.0 s is marked on the listen-first list with its length so that Brandon can say."
++ * A cut of one burst has no silence and no stop and start: it is never named (the sound owner's reading of (d), told
++ * to the lead).
++ */
++export const STOPSTART9 = {
++  rule: "the lead's mail B612 (2), Dec 5, 2026: the lead's own decision, a first sort and not a judgement of how a take sounds",
++  longSilenceSeconds: 0.5,
++  silenceSeconds: 0.3,
++  besideBurstSeconds: 0.6,
++  shortBurstSeconds: 0.25,
++  shortShareMax: 0.15,
++  shortInARow: 3,
++  longRowSeconds: 6.0,
++  lines: "(a) a silence of 0.5 s or longer; (b) more than one silence of 0.3 s or longer; (c) a silence of 0.3 s or longer beside a burst shorter than 0.6 s; (d) bursts shorter than 0.25 s make over 15 in 100 of the voiced time, or three of them stand in a row",
++};
++
++/**
++ * A row the check names that stands all the same, on the lead's word, each with why (B612 (6): "one line in the
++ * check's list says why it stands"). Nothing here is bought again or cut.
++ */
++export const NAMED_AND_STANDS = [
++  { id: "D1.r03", by: ["d"], why: "the lead's mail B612 (6), Dec 5, 2026: it is NOT cut. Its tail falls 13 to 21 dB with gaps near 0.2 s, which reads on paper as a sound dying away, and the file is joined. It stays on the listen-first list with its line" },
++];
++
++/** Which of the four lines of B612 (2) name a cut by its bursts ({ lengths, gaps }, seconds). Pure. Returns { named, by, why }. */
++export const stopStartOf = ({ lengths, gaps }) => {
++  const S = STOPSTART9;
++  const e = 1e-9;
++  const by = [];
++  const why = [];
++  if (lengths.length < 2) return { named: false, by, why };
++  const long = gaps.filter((g) => g >= S.longSilenceSeconds - e);
++  if (long.length) { by.push("a"); why.push(`(a) a silence of ${f2(Math.max(...long))} s, ${S.longSilenceSeconds} s or longer`); }
++  const pauses = gaps.filter((g) => g >= S.silenceSeconds - e);
++  if (pauses.length > 1) { by.push("b"); why.push(`(b) ${pauses.length} silences of ${S.silenceSeconds} s or longer (${pauses.map(f2).join(", ")} s)`); }
++  const beside = gaps.map((g, i) => ({ g, short: Math.min(lengths[i], lengths[i + 1]) })).filter((x) => x.g >= S.silenceSeconds - e && x.short < S.besideBurstSeconds - e);
++  if (beside.length) { by.push("c"); why.push(`(c) a silence of ${f2(beside[0].g)} s beside a burst of ${f2(beside[0].short)} s, shorter than ${S.besideBurstSeconds} s`); }
++  const short = lengths.map((l) => l < S.shortBurstSeconds - e);
++  const voiced = lengths.reduce((t, l) => t + l, 0);
++  const share = voiced > 0 ? lengths.filter((_, i) => short[i]).reduce((t, l) => t + l, 0) / voiced : 0;
++  let row = 0;
++  let longestRow = 0;
++  for (const x of short) { row = x ? row + 1 : 0; longestRow = Math.max(longestRow, row); }
++  if (share > S.shortShareMax + e || longestRow >= S.shortInARow) {
++    by.push("d");
++    why.push(`(d) bursts shorter than ${S.shortBurstSeconds} s make ${Math.round(share * 100)} in 100 of the voiced time${share > S.shortShareMax + e ? `, over ${Math.round(S.shortShareMax * 100)}` : ""}${longestRow >= S.shortInARow ? `${share > S.shortShareMax + e ? ", and" : ";"} ${longestRow} of them stand in a row` : ""}`);
++  }
++  return { named: by.length > 0, by, why };
+ };
+ 
+ const r2 = (x) => Math.round(x * 100) / 100;
+@@ -30,15 +88,16 @@ const r2 = (x) => Math.round(x * 100) / 100;
+ /**
+  * The bursts of a cut, counted as the kit's laugh marks count runs (tools/lib/audiochecks.mjs: slices of 10 ms by
+  * each slice's mean level, within 25 dB of the loudest slice, dips under 0.15 s joined). Returns { count, lengths,
+- * gaps, widest, apart }: `apart` is true where two bursts or more stand with a silence of `pauseSeconds` or longer
+- * between them.
++ * gaps, widest, stopStart, apart }: `stopStart` is what the four lines of B612 (2) say of it; `apart` is true where
++ * one of them names it (until B612 it was: a silence of `pauseSeconds` or longer between two bursts).
+  */
+ export const burstsOf = (mono, rate) => {
+   const runs = soundRuns(mono, rate, NOTE_MARKS.runJoinSeconds, NOTE_MARKS.runWithinDb, RUNS_BY.level);
+   const lengths = runs.map((r) => r2(r.end - r.start));
+   const gaps = runs.slice(1).map((r, i) => r2(r.start - runs[i].end));
+   const widest = gaps.reduce((t, g) => Math.max(t, g), 0);
+-  return { count: runs.length, lengths, gaps, widest, apart: runs.length > 1 && widest >= NOWORD9.pauseSeconds - 1e-9 };
++  const stopStart = stopStartOf({ lengths, gaps });
++  return { count: runs.length, lengths, gaps, widest, stopStart, apart: stopStart.named };
+ };
+ 
+ /**
+@@ -58,11 +117,22 @@ const f2 = (x) => Number(x).toFixed(2);
+ export const burstsWords = (b) => `${b.count} burst${b.count === 1 ? "" : "s"} of ${b.lengths.map(f2).join(", ")} s${b.gaps.length ? `, gaps of ${b.gaps.map(f2).join(", ")} s` : ", no gap"}`;
+ 
+ /** The check's line for one cut of `seconds`: its bursts beside the four cuts B591 names. Never says how it sounds. */
+-export const burstsLine = (b, seconds) => ({
+-  name: NOWORD9.check,
+-  pass: !b.apart,
+-  detail: `MEASURED on the cut (${Number(seconds).toFixed(3)} s): ${burstsWords(b)}. ${b.apart ? `It reads as separate bursts with pauses, as Vince's old cut does: a silence of ${f2(b.widest)} s between two bursts, at or over ${NOWORD9.pauseSeconds} s. Not kept without a second take` : `No silence of ${NOWORD9.pauseSeconds} s or more between two bursts`}. Beside it, the same measure: ${BURSTS_BESIDE.map((x) => `${x.name} (${f2(x.seconds)} s) ${burstsWords(x)}`).join("; ")}. Counted in slices of 10 ms within ${NOTE_MARKS.runWithinDb} dB of the loudest slice, ${RUNS_BY.level}, dips under ${NOTE_MARKS.runJoinSeconds} s joined (${NOWORD9.rule}). UNKNOWN how it sounds`,
+-});
++export const burstsLine = (b, seconds) => {
++  const ss = b.stopStart ?? stopStartOf(b);
++  return {
++    name: NOWORD9.check,
++    pass: !ss.named,
++    detail: `MEASURED on the cut (${Number(seconds).toFixed(3)} s): ${burstsWords(b)}. ${ss.named ? `It is named stop-start, as Vince's old cut is, by ${ss.why.join("; ")}. Not kept without a second take` : `Not named stop-start by any of the four lines: ${STOPSTART9.lines}`} (${STOPSTART9.rule}). Beside it, the same measure: ${BURSTS_BESIDE.map((x) => `${x.name} (${x.seconds.toFixed(2)} s) ${burstsWords(x)}${stopStartOf(x).named ? `, named by ${stopStartOf(x).by.join(", ")}` : ", not named"}`).join("; ")}. Counted in slices of 10 ms within ${NOTE_MARKS.runWithinDb} dB of the loudest slice, ${RUNS_BY.level}, dips under ${NOTE_MARKS.runJoinSeconds} s joined (${NOWORD9.rule}). UNKNOWN how it sounds`,
++  };
++};
++
++/** The listen-first reasons of a kept row with no word, made alone: its length, its bursts, and its length again where it is over 6.0 s (B612 (3), (5)). */
++export const noWordReasons = (bursts, seconds) => {
++  const ss = stopStartOf(bursts);
++  const out = [`a row with no word, bought alone and first on the lead's word (${NOWORD9.rule}): ${Number(seconds).toFixed(2)} s long; ${burstsWords(bursts)} (MEASURED); ${ss.named ? `named stop-start by ${ss.why.join("; ")}` : "not named stop-start by any of the four lines of B612 (2)"}. UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it`];
++  if (seconds > STOPSTART9.longRowSeconds + 1e-9) out.push(`a wordless row over ${STOPSTART9.longRowSeconds.toFixed(1)} s (the lead's mail B612 (5)): ${Number(seconds).toFixed(2)} s (MEASURED). It is kept whole: a cut inside a run cannot be judged in the build. Brandon to say`);
++  return out;
++};
+ 
+ /** A token written outside the brackets of a row with no word: a laugh written out, or a breath syllable; never a word. */
+ export const isNoWord = (w, syllables = []) => {
+diff --git a/pipeline/sound/lib/rest.mjs b/pipeline/sound/lib/rest.mjs
+index 19d60f78..7c34959f 100644
+--- a/pipeline/sound/lib/rest.mjs
++++ b/pipeline/sound/lib/rest.mjs
+@@ -18,6 +18,11 @@ export const REST9 = {
+   // The lead's mail B514 (5), Dec 5, 2026, 12:43 AM MT: "One thing stops the buying: a charge more than 10 in 100
+   // over the plan's number for that call."
+   chargeOverPlanStops: 0.1,
++  // The lead's mail B612 (4), Dec 5, 2026, 4:09 AM MT: "Second takes are bought for F1.31 and F1.05 only (planned 20
++  // and 31), each with its bracket rewritten for one unbroken run ... One take each. If the take is named again, stop
++  // and report; no third take without my word." Read by the sound owner as an order for now, said to the lead at
++  // 4:16 AM MT: these two alone may have their one second take before the first pass is over.
++  secondOnTheLeadsWord: { rule: "the lead's mail B612 (4), Dec 5, 2026", keys: ["F1.31", "F1.05"] },
+   // The three kinds of night of the joiner's table, each counted alike in the order (this owner's choice, told to the lead).
+   runs: ["first", "later", "doing"],
+ };
+@@ -166,6 +171,7 @@ export const rest9Guard = (rows, unit, units, planned, { second = null, retry =
+     if (!good.length) return { ok: false, charged, why: `${unit.key} has no take to make again.` };
+     if (good.length > 1 || mine.some((r) => /^remake of take 1\b/.test(r.note))) return { ok: false, charged, why: `${unit.key} has had its one second take.` };
+     if (!(good[0].note.lastIndexOf("check not passed") > good[0].note.lastIndexOf("checks passed"))) return { ok: false, charged, why: `${unit.key} missed no check: a second take is only for a line that misses a check.` };
++    if (REST9.secondOnTheLeadsWord.keys.includes(unit.key)) return { ok: true, charged, sum: charged + planned, note: `remake of take 1 of 1: ${second}; ${REST9.reason}: the one second take, before the first pass is over on the lead's word (${REST9.secondOnTheLeadsWord.rule})` };
+     if (walk.buy.length) return { ok: false, charged, why: `the first pass is not over: ${walk.buy.length} units that fit the ceiling have no take yet (next: ${walk.buy[0].key}). A second take comes only after the whole first pass.` };
+     return { ok: true, charged, sum: charged + planned, note: `remake of take 1 of 1: ${second}; ${REST9.reason}: the one second take, after the whole first pass` };
+   }
+diff --git a/pipeline/sound/listenfirst.mjs b/pipeline/sound/listenfirst.mjs
+index bf7ecba0..6bd612fa 100644
+--- a/pipeline/sound/listenfirst.mjs
++++ b/pipeline/sound/listenfirst.mjs
+@@ -15,6 +15,7 @@ import { spawnSync } from "node:child_process";
+ import { fileURLToPath } from "node:url";
+ import { oneWordTwice, wordsSpoken, B559 } from "./halves.mjs";
+ import { REST9 } from "./lib/rest.mjs";
++import { noWordReasons } from "./lib/noword.mjs";
+ 
+ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+ const f3 = (x) => Number(x).toFixed(3);
+@@ -28,7 +29,10 @@ export const measuredReasons = (cut, spoken, take) => {
+   }
+   // A row with no word, bought alone and first (B582 (1): "each in the listen-first list"). Its reason is the one
+   // its cut's record carries: its bursts, measured, and that nobody has heard it.
+-  if (cut.noWord?.listenFirst) out.push(cut.noWord.listenFirst);
++  // Written here from the bursts its record carries, so that every such row has its length and what the four lines
++  // of B612 (2) say of it, and a row over 6.0 s is marked with its length (B612 (3), (5)).
++  if (cut.noWord?.bursts && typeof cut.seconds === "number") out.push(...noWordReasons(cut.noWord.bursts, cut.seconds));
++  else if (cut.noWord?.listenFirst) out.push(cut.noWord.listenFirst);
+   const kept = cut.halves?.b544?.measures?.[cut.halves?.kept];
+   if (kept?.release) out.push(`the stretch kept ends in a short sound counted as the word's own stop and release (MEASURED; ${B559.rule}, point 2): ${f3(kept.release.seconds)} s of sound after a quiet of ${f3(kept.release.quietBefore)} s. UNKNOWN to the build whether it is the release or a breath`);
+   return out;
+diff --git a/pipeline/sound/restbuyer.mjs b/pipeline/sound/restbuyer.mjs
+index 560e7eec..70130700 100644
+--- a/pipeline/sound/restbuyer.mjs
++++ b/pipeline/sound/restbuyer.mjs
+@@ -71,6 +71,16 @@ for (;;) {
+   const walk = restWalk(now.units.filter((u) => !mine(u.key).length), REST9.ceiling, charged);
+   let unit = walk.buy[0] ?? null;
+   let second = null;
++  // The lead's mail B612 (4): the one second take of the rows it names goes before the order's next unit.
++  const oneMissed = (u) => {
++    const rows = mine(u.key).filter((r) => (num(r.credits_charged) ?? 0) > 0 && !/failed call|refused|thrown away|cut off/i.test(r.note));
++    return rows.length === 1 && says(rows[0].note) === "not passed" && !mine(u.key).some((r) => /^remake of take 1\b/.test(r.note)) && !u.held.length && charged + u.credits <= REST9.ceiling;
++  };
++  const onWord = now.units.find((u) => REST9.secondOnTheLeadsWord.keys.includes(u.key) && oneMissed(u)) ?? null;
++  if (onWord) {
++    unit = onWord;
++    second = `failed check, ${missedOf(mine(unit.key).pop().note)}`.slice(0, 300);
++  }
+   if (!unit && secondPass) {
+     // The second pass: the first unit of the order whose one take missed a check and that has had no second take.
+     unit = now.units.find((u) => {
+@@ -157,6 +167,7 @@ for (;;) {
+   }
+   console.log(`${dryDir ? "DRY, no call | " : ""}${mt()} | ${unit.key}${unit.how === "scene" ? ` (${unit.ids.length} rows, kept ${unit.keep.length})` : ""}${second ? " SECOND" : ""} | planned ${row.planned_credits} charged ${row.credits_charged} | job ${job} | total ${total} | ${verdict}${shipNote} | call ${callSeconds.toFixed(0)} s, all ${((Date.now() - started) / 1000).toFixed(0)} s`);
+   // What stops the buying.
++  if (!dryDir && onWord && says(row.note) !== "passed") stop(`${unit.key}'s one second take on the lead's word did not pass (${verdict.slice(0, 200)}): stop and report; no third take without the lead's word (${REST9.secondOnTheLeadsWord.rule})`, 24);
+   if (/HTTP 40[13]\b/.test(row.note) || /HTTP 40[13]\b/.test(out)) stop("the service answered 401 or 403: the spending stops and the lead is told", 20);
+   if (!keptTake) stop(`the call kept no take: ${row.note.slice(-300)}`, 16);
+   if ((num(row.credits_charged) ?? 0) > (num(row.planned_credits) ?? 0) * (1 + REST9.chargeOverPlanStops)) stop(`${unit.key} was charged ${row.credits_charged} against ${row.planned_credits} planned, more than 10 in 100 over: the lead is told at once (B514)`, 21);
+diff --git a/pipeline/sound/sound.mjs b/pipeline/sound/sound.mjs
+index 32daa3e7..7b3822f3 100644
+--- a/pipeline/sound/sound.mjs
++++ b/pipeline/sound/sound.mjs
+@@ -56,7 +56,7 @@ import { oneWordTwice, ONE_WORD_ONCE, B559, HALVES, restCutOf } from "./halves.m
+ import { LAUGH9, isLaugh9Row, laugh9Charged, laugh9Guard, roadRow, laughEnd, laughWords, laughLevel, laughRuns, pulsesFields } from "./lib/laugh.mjs";
+ import { hearing } from "./lib/words.mjs";
+ import { REST9, isRest9Row, rest9Charged, rest9Guard } from "./lib/rest.mjs";
+-import { NOWORD9, burstsOf, burstsLine } from "./lib/noword.mjs";
++import { NOWORD9, burstsOf, burstsLine, STOPSTART9, noWordReasons } from "./lib/noword.mjs";
+ import { restNow } from "./restplan.mjs";
+ import { NOTE, NOTE_VOICE, NOTE_LAUGH, notePiece, noteGuard, noteMayBuy, noteCharged, marksOfPiece, notePlan, laughPlan, unitOf, VOICE_UNIT, isNoteRow, noteWhy } from "./lib/note.mjs";
+ import { shipSound, shipVoice, shipDecodeTest, bandLevelFaults, listLevels, afterBandLines, noPlaceLines, NO_PLACE_ROWS, isBed, PEAK_MARGIN_DB, PEAK_HOLD_NOT, timingFlags, peakFlags, writeManifest, readManifest, setsOf, megabytes } from "./lib/ship.mjs";
+@@ -1167,8 +1167,8 @@ const restMeasure = ({ key, unit, sceneRows, inputs }) => {
+   // two hearings say. Measured on the take's own sound. `halves.mjs --line <row>` may then cut it with no call, if
+   // a stretch of it holds every measure (B544 (3)); if none does, the row waits for its one second take.
+   // The lead's mail B591: a row with no word, made alone. Its bursts are counted on its cut, printed beside the
+-  // same numbers of Vince's old cut and of versions A, B and C; a take that reads as separate bursts with pauses
+-  // like the old one is said so and is not kept without a second take.
++  // same numbers of Vince's old cut and of versions A, B and C; a take the four lines of B612 (2) name stop-start
++  // (short sounds with long pauses, as the old one) is said so and is not kept without a second take.
+   const noWord = unit.how === "line" && sceneRows[0].kind !== "line";
+   let bursts = null;
+   if (noWord) {
+@@ -1195,7 +1195,7 @@ const restMeasure = ({ key, unit, sceneRows, inputs }) => {
+       if (noWord) {
+         const cut = decode(path.join(P.voiceCuts, `${id}.wav`));
+         const record = JSON.parse(fs.readFileSync(path.join(P.voiceCuts, `${id}.json`), "utf8"));
+-        fs.writeFileSync(path.join(P.voiceCuts, `${id}.json`), JSON.stringify({ ...record, noWord: { rule: NOWORD9.rule, bursts, listenFirst: `a row with no word, bought alone and first on the lead's word (${NOWORD9.rule}): ${bursts.count} burst${bursts.count === 1 ? "" : "s"} of ${bursts.lengths.join(", ")} s${bursts.gaps.length ? `, gaps of ${bursts.gaps.join(", ")} s` : ", no gap"} (MEASURED). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it` }, ...pulsesFields(cut.mono, cut.rate) }, null, 1) + "\n");
++        fs.writeFileSync(path.join(P.voiceCuts, `${id}.json`), JSON.stringify({ ...record, noWord: { rule: NOWORD9.rule, stopStart: STOPSTART9.rule, bursts, seconds: cut.seconds, listenFirst: noWordReasons(bursts, cut.seconds)[0] }, ...pulsesFields(cut.mono, cut.rate) }, null, 1) + "\n");
+       }
+       keptCuts.push({ id, sha256: sha(path.join(P.voiceCuts, `${id}.wav`)).slice(0, 16) });
+     }
+diff --git a/tests/sound.noword.test.ts b/tests/sound.noword.test.ts
+index 4866ca4b..a3e108ab 100644
+--- a/tests/sound.noword.test.ts
++++ b/tests/sound.noword.test.ts
+@@ -3,11 +3,11 @@
+ // head whatever the table's plays say; the bursts of a cut, counted as the kit's laugh marks count runs; and the
+ // same numbers of Vince's old cut and of versions A, B and C, the last three measured again from their files.
+ import { describe, expect, it } from "vitest";
+-import { readFileSync } from "node:fs";
++import { existsSync, readFileSync } from "node:fs";
+ import { dirname, join } from "node:path";
+ import { fileURLToPath } from "node:url";
+ // @ts-expect-error a plain module with no types
+-import { NOWORD9, burstsOf, burstsLine, burstsWords, BURSTS_BESIDE, firstFaults, withFirst, isNoWord } from "../pipeline/sound/lib/noword.mjs";
++import { NOWORD9, STOPSTART9, NAMED_AND_STANDS, stopStartOf, noWordReasons, burstsOf, burstsLine, burstsWords, BURSTS_BESIDE, firstFaults, withFirst, isNoWord } from "../pipeline/sound/lib/noword.mjs";
+ // @ts-expect-error a plain module with no types
+ import { restUnits, restWalk, rest9Guard, REST9 } from "../pipeline/sound/lib/rest.mjs";
+ // @ts-expect-error a plain module with no types
+@@ -140,23 +140,27 @@ describe("the bursts of a cut, beside Vince's old cut and versions A, B and C (B
+     const old = burstsOf(sound(2.54, [[0.05, 0.24], [0.78, 0.87], [1.43, 1.49], [2.15, 2.26]]), rate);
+     expect(old.count).toBe(4);
+     expect(old.apart).toBe(true);
++    expect(old.stopStart.by).toEqual(["a", "b", "c", "d"]);
+     expect(old.widest).toBeGreaterThanOrEqual(0.5);
+     const line = burstsLine(old, 2.54);
+     expect(line.pass).toBe(false);
+     expect(line.name).toBe(NOWORD9.check);
+-    expect(line.detail).toContain("It reads as separate bursts with pauses, as Vince's old cut does");
++    expect(line.detail).toContain("It is named stop-start, as Vince's old cut is, by (a) a silence of");
+     expect(line.detail).toContain("Not kept without a second take");
+     // One unbroken run.
+     const one = burstsOf(sound(2.0, [[0.05, 1.9]]), rate);
+     expect(one.count).toBe(1);
+     expect(one.gaps).toEqual([]);
+     expect(burstsLine(one, 2.0).pass).toBe(true);
+-    // Two bursts 0.2 s apart: under the kit's 0.3 s, not "pauses like the old one".
++    // Two bursts 0.2 s apart: no line names them.
+     const near = burstsOf(sound(2.0, [[0.05, 0.9], [1.1, 1.9]]), rate);
+     expect(near.count).toBe(2);
+     expect(near.apart).toBe(false);
+-    // Two bursts 0.4 s apart miss it.
+-    expect(burstsOf(sound(2.0, [[0.05, 0.7], [1.1, 1.9]]), rate).apart).toBe(true);
++    // Two long runs with one pause for breath of 0.4 s between them are not that fault (B612 (2)).
++    expect(burstsOf(sound(2.0, [[0.05, 0.7], [1.1, 1.9]]), rate).apart).toBe(false);
++    // The same pause beside a burst shorter than 0.6 s is named by (c); a pause of 0.5 s or longer by (a).
++    expect(burstsOf(sound(2.0, [[0.05, 0.5], [0.9, 1.9]]), rate).stopStart.by).toEqual(["c"]);
++    expect(burstsOf(sound(2.4, [[0.05, 0.75], [1.25, 2.3]]), rate).stopStart.by).toEqual(["a"]);
+     // Every line prints the four cuts beside it, and never how a cut sounds.
+     for (const l of [line, burstsLine(one, 2.0)]) {
+       for (const x of BURSTS_BESIDE) expect(l.detail).toContain(`${x.name} (${x.seconds.toFixed(2)} s) ${burstsWords(x)}`);
+@@ -166,6 +170,69 @@ describe("the bursts of a cut, beside Vince's old cut and versions A, B and C (B
+     expect(NOWORD9.pauseSeconds).toBe(0.3);
+   });
+ 
++  it("the four lines of B612 (2) read the sound owner's own table as the lead's mail does", () => {
++    // Each row: the bursts and gaps MEASURED on Dec 5, 2026 (mails of 3:48, 3:52 and 4:07 AM MT), and the lines that name it.
++    const table: [string, number[], number[], string[]][] = [
++      ["Vince's old cut", [0.19, 0.09, 0.06, 0.11], [0.54, 0.56, 0.66], ["a", "b", "c", "d"]],
++      ["version A", [1.93], [], []],
++      ["version B", [1.93, 1.55, 0.11], [0.2, 0.16], []],
++      ["version C", [0.75, 2.81], [0.18], []],
++      ["F1.31 take 1", [0.59, 1.47, 0.43, 0.03], [0.23, 0.36, 0.17], ["c"]],
++      ["F1.32 take 1", [1.42, 1.06, 0.68, 2.06], [0.29, 0.15, 0.32], []],
++      ["F1.33 take 1", [7.32, 0.06], [0.18], []],
++      ["F1.34 take 1", [2.04], [], []],
++      ["F1.35 take 1", [0.77, 0.19, 0.82, 1.42, 1.14], [0.16, 0.19, 0.4, 0.17], []],
++      ["F1.03 take 1", [1.1, 0.16, 0.14, 1.4, 1.47, 1.02, 0.58, 0.1, 0.18, 0.46], [0.18, 0.2, 0.19, 0.49, 0.25, 0.16, 0.18, 0.2, 0.15], []],
++      ["F1.04 take 1", [1.29, 0.17, 0.9, 0.08, 0.04], [0.17, 0.15, 0.15, 0.19], []],
++      ["F1.05 take 1", [0.44, 0.28, 0.06], [0.9, 0.15], ["a", "c"]],
++      ["D1.r01", [0.4, 0.05], [0.16], []],
++      ["D1.r03", [1.11, 0.06, 0.05, 0.03, 0.01], [0.17, 0.19, 0.23, 0.25], ["d"]],
++      ["D2.r04", [0.57], [], []],
++    ];
++    for (const [name, lengths, gaps, by] of table) {
++      const r = stopStartOf({ lengths, gaps });
++      expect(r.by, name).toEqual(by);
++      expect(r.named, name).toBe(by.length > 0);
++      expect(r.why.length, name).toBe(by.length);
++    }
++    // The lead's mail names the old cut by (a, c, d); (b) holds too, three silences of 0.3 s or longer. Told to the lead.
++    // The numbers stand as the mail gives them.
++    expect(STOPSTART9).toMatchObject({ longSilenceSeconds: 0.5, silenceSeconds: 0.3, besideBurstSeconds: 0.6, shortBurstSeconds: 0.25, shortShareMax: 0.15, shortInARow: 3, longRowSeconds: 6.0 });
++    // The edges: at the number is named for a silence; a burst of exactly 0.6 s or 0.25 s is not short.
++    expect(stopStartOf({ lengths: [1, 1], gaps: [0.5] }).by).toEqual(["a"]);
++    expect(stopStartOf({ lengths: [1, 1], gaps: [0.49] }).by).toEqual([]);
++    expect(stopStartOf({ lengths: [0.6, 1], gaps: [0.3] }).by).toEqual([]);
++    expect(stopStartOf({ lengths: [0.59, 1], gaps: [0.3] }).by).toEqual(["c"]);
++    expect(stopStartOf({ lengths: [1, 1, 1], gaps: [0.3, 0.3] }).by).toEqual(["b"]);
++    expect(stopStartOf({ lengths: [1, 0.25, 0.25, 0.25], gaps: [0.1, 0.1, 0.1] }).by).toEqual([]);
++    expect(stopStartOf({ lengths: [2, 0.1, 0.1, 0.1], gaps: [0.1, 0.1, 0.1] }).by).toEqual(["d"]);
++    expect(stopStartOf({ lengths: [1, 0.2], gaps: [0.1] }).by).toEqual(["d"]);
++    // One burst has no silence and no stop and start: never named, however short (the sound owner's reading of (d)).
++    expect(stopStartOf({ lengths: [0.2], gaps: [] }).named).toBe(false);
++  });
++
++  it("the rows the check names that stand on the lead's word: D1.r03, measured from its cut, named by (d), not cut", () => {
++    expect(NAMED_AND_STANDS.map((x: { id: string }) => x.id)).toEqual(["D1.r03"]);
++    const d = decode(join(root, "audio/voice/cuts/D1.r03.wav"));
++    const b = burstsOf(d.mono, d.rate);
++    expect({ lengths: b.lengths, gaps: b.gaps }).toEqual({ lengths: [1.11, 0.06, 0.05, 0.03, 0.01], gaps: [0.17, 0.19, 0.23, 0.25] });
++    expect(b.stopStart.by).toEqual(NAMED_AND_STANDS[0].by);
++    expect(Math.abs(d.seconds - 2.28)).toBeLessThan(0.006);
++    expect(NAMED_AND_STANDS[0].why).toContain("B612 (6)");
++    // The two beside it that the faces speak are not named.
++    for (const id of ["D1.r01", "D2.r04"]) { const x = decode(join(root, "audio/voice/cuts", `${id}.wav`)); expect(burstsOf(x.mono, x.rate).apart, id).toBe(false); }
++  });
++
++  it("every kept row of the list that goes first is not named by the four lines, as its cut measures now", () => {
++    const first = JSON.parse(readFileSync(join(root, "pipeline/sound/rest/first.json"), "utf8")) as { rows: { id: string }[] };
++    for (const r of first.rows) {
++      const wav = join(root, "audio/voice/cuts", `${r.id}.wav`);
++      if (!existsSync(wav)) continue;
++      const d = decode(wav);
++      expect(burstsOf(d.mono, d.rate).apart, r.id).toBe(false);
++    }
++  });
++
+   it("versions A, B and C, measured again from the files made for Brandon's ear, read as the numbers printed beside every take", () => {
+     const files: Record<string, string> = { "version A": "a-shipped", "version B": "b-take3-whole", "version C": "c-take2-cut" };
+     for (const [name, dir] of Object.entries(files)) {
+@@ -185,6 +252,14 @@ describe("the bursts of a cut, beside Vince's old cut and versions A, B and C (B
+   it("a kept row with no word is named in the listen-first list of Job 3 by the reason its record carries", () => {
+     const reason = "a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 1 burst of 1.2 s, no gap (MEASURED). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it";
+     expect(measuredReasons({ of: REST9.of, made: "one line alone", noWord: { listenFirst: reason } }, "", null)).toEqual([reason]);
++    // With its bursts and its length in the record, the list says its length and what the four lines say; over 6.0 s it is marked (B612 (3), (5)).
++    const short = measuredReasons({ of: REST9.of, made: "one line alone", seconds: 2.18, noWord: { bursts: { count: 1, lengths: [2.04], gaps: [] }, listenFirst: reason } }, "", null) as string[];
++    expect(short).toHaveLength(1);
++    expect(short[0]).toContain("2.18 s long; 1 burst of 2.04 s, no gap (MEASURED); not named stop-start");
++    const long = measuredReasons({ of: REST9.of, made: "one line alone", seconds: 7.93, noWord: { bursts: { count: 2, lengths: [7.32, 0.06], gaps: [0.18] } } }, "", null) as string[];
++    expect(long).toHaveLength(2);
++    expect(long[1]).toContain("a wordless row over 6.0 s (the lead's mail B612 (5)): 7.93 s (MEASURED). It is kept whole");
++    expect(noWordReasons({ count: 1, lengths: [6.0], gaps: [] }, 6.0)).toHaveLength(1);
+     expect(measuredReasons({ of: REST9.of, made: "one line alone" }, "", null)).toEqual([]);
+   });
+ });
+diff --git a/tests/sound.rest.test.ts b/tests/sound.rest.test.ts
+index 6bdb0259..3ea831f5 100644
+--- a/tests/sound.rest.test.ts
++++ b/tests/sound.rest.test.ts
+@@ -175,6 +175,18 @@ describe("the job's guard", () => {
+     const missed = bought([], "A1.01", 8, 7, "kept x.wav; check not passed: words heard");
+     // The first pass is not over.
+     expect(rest9Guard(missed, first, u, 8, { second: "words heard" }).why).toContain("the first pass is not over");
++    // Two rows alone may have it before the pass is over, on the lead's word (B612 (4)); each once, and only after a missed check.
++    expect(REST9.secondOnTheLeadsWord.keys).toEqual(["F1.31", "F1.05"]);
++    for (const key of REST9.secondOnTheLeadsWord.keys) {
++      const named = { ...first, key };
++      const one = bought([], key, 20, 20, "kept x.wav; check not passed: stop-start");
++      const g = rest9Guard(one, named, u, 20, { second: "stop-start" });
++      expect(g.ok, key).toBe(true);
++      expect(g.note, key).toContain("before the first pass is over on the lead's word (the lead's mail B612 (4), Dec 5, 2026)");
++      expect(rest9Guard(bought([], key, 20, 20, "kept x.wav; checks passed"), named, u, 20, { second: "x" }).why, key).toContain("missed no check");
++      expect(rest9Guard(bought(one, key, 20, 20, g.note), named, u, 20, { second: "x" }).why, key).toContain("has had its one second take");
++      expect(rest9Guard(one, named, u, 20, { second: "x", ceiling: 30 }).ok, key).toBe(false);
++    }
+     // With every other unit that has plays bought, it is allowed, once.
+     let rows = missed;
+     for (const x of u.slice(1, 5)) rows = bought(rows, x.key, x.credits, x.credits);

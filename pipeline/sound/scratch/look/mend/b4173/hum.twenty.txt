@@ -1,0 +1,160 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ |unit| tests/sound.noword.test.ts (28 tests) 26360ms
+     ✓ the rows the check names that stand on the lead's word: D1.r03, measured from its cut, named by (d), not cut  417ms
+     ✓ every kept row of the list that goes first is not named by the four lines, as its cut measures now  3563ms
+     ✓ versions A, B and C, measured again from the files made for Brandon's ear, read as the numbers printed beside every take  573ms
+     ✓ every row with no word that has a cut carries them, in its record and in the copy beside its file in each set  4410ms
+     ✓ every row the list of rows not kept names has no file and no cut, and the plan holds a scene left with only such rows  575ms
+     ✓ red on three takes on record that are no hum, each a kept cut of one burst  2808ms
+     ✓ three held notes or more, no word, no long silence, inside the row's length: no line names it  6130ms
+     ✓ each line of the rule names its own miss  7222ms
+ ✓ |unit| tests/sound.laugh.test.ts (25 tests) 33134ms
+     ✓ the plan on paper needs no key, makes no call and writes nothing  802ms
+     ✓ the syllables: tops nearer than the lead's 0.16 s are one syllable; numbers only, no verdict  495ms
+     ✓ the floor of silence, 40 dB under the file's loudest slice, is named in the code as the sound owner's; numbers only, no verdict  5879ms
+     ✓ the eight files read as sent to the lead on Dec 5, 2026, 10:23 AM MT, the first two (the longest), and the written reading holds the same numbers  11835ms
+     ✓ the eight files read as sent: the other six, by the same reading and held to the same written file  14040ms
+ ✓ |unit| tests/sound.restloop.test.ts (8 tests) 17676ms
+     ✓ two units down the order: each its plan, its call, its ledger row and its measuring; the loop stops at the calls asked for and at the mark of credits given  4968ms
+     ✓ the mark read before the call: a unit whose planned charge would carry the job past the mark is not begun (B997 (3))  2279ms
+     ✓ the guard refuses a unit that is not the order's next, on paper and at the call, and writes no row  1091ms
+     ✓ a charge more than 10 in 100 over the plan stops the loop at once, and the guard then refuses every later call (B514)  5775ms
+     ✓ the stop at the ceiling: with one credit of the job left no unit fits, no call is made and no row is written  1339ms
+     ✓ a dry loop with no made-up answer for the order's next unit stops before anything, and a real loop refuses to start without the saved credential's handle  448ms
+     ✓ a one-word take that holds its word twice is a miss at its measuring, though the hearings' rule alone passes it (B559 (3))  1638ms
+ ✓ |unit| tests/sound.ship.test.ts (16 tests) 17037ms
+     ✓ a sound of one piece: both sets decode, hold the source's length and sound where it does  827ms
+     ✓ a row of several pieces: each piece's file is read back against its own cut of the source  1643ms
+     ✓ a take whose checks did not pass ships nothing (the lead, Dec 2, 2026, 1:31 AM MT)  699ms
+     ✓ a row bought one event a call: no row ships with fewer pieces than it keeps; its pieces ship within 1 dB of each other, each with its length and brightness (M15)  1938ms
+     ✓ a loop: the file that ships, wrapped or not, is read back against what it should hold  1251ms
+     ✓ a loop whose whole take fails only its two ends ships the stretch that passes, crossfaded, proven on both files, and is named to listen to first (kit/addenda/008, section 3.3)  1961ms
+     ✓ a voice cut: both sets are read back against the cut  845ms
+     ✓ a take that is turned down: the source is its cut in a folder named cuts, of the piece's length, at the level that ships  2022ms
+     ✓ a row of several pieces: one cut a piece, named <row>.piece<N>.wav, each with its two fades and of its piece's length  3091ms
+     ✓ a loop: the cut is the loop alone, of the loop's length, and a row shipped again leaves no cut of an earlier run behind  1518ms
+     ✓ a line: the cut under audio/voice/cuts is the source while it ships at its own level  790ms
+ ✓ |unit| tests/sound.platenight.test.ts (12 tests) 51835ms
+     ✓ ticks 0 to 19999, or to the night's end  7843ms
+     ✓ ticks 20000 to 39999, or to the night's end  6315ms
+     ✓ ticks 40000 to 59999, or to the night's end  6334ms
+     ✓ ticks 60000 to 79999, or to the night's end  6194ms
+     ✓ ticks 80000 to 99999, or to the night's end  6931ms
+     ✓ ticks 100000 to 119999, or to the night's end  900ms
+     ✓ the night is over, and no plate goes before its row's last sounding by more than the give  17229ms
+ ✓ |unit| tests/sound.restbuy.test.ts (7 tests) 15109ms
+     ✓ a real call is refused outside the saved credential's wrapper, and the ledger is not written  349ms
+     ✓ a unit that is not among the lines without a voice is refused on paper too  526ms
+     ✓ --rest stands alone: no piece, no line, no note beside it  1344ms
+     ✓ --b4173 on paper: each row of the list is read with its first string under that ruling's guard, with --miss its second; a row off the list is refused; nothing is written  12676ms
+ ✓ |unit| tests/sound.roads.test.ts (19 tests) 9732ms
+     ✓ read alone it writes nothing and says what the buyer types  505ms
+     ✓ --none with no reason is refused and writes nothing  709ms
+     ✓ --none with its reason: the ledger says no cut passes, the remake is due first in the order, and the guard lets it through; no money moves  538ms
+     ✓ run again: nothing more is written  564ms
+     ✓ read alone it names the trimmed sound and the road, and writes nothing  1169ms
+     ✓ where the first road is open by the measure, --none is refused without the blind descriptions  540ms
+     ✓ the hole is over 1.5 s: --none makes the remake due, though the ledger said the checks passed  699ms
+     ✓ the hole is 1.2 s and the description fails: --none with the descriptions makes the remake due and keeps their words  559ms
+     ✓ a late tick on a row whose words name no late sound (coins.break, M47): the trim stands and no remake comes due  1086ms
+     ✓ a take that passes whole, a loop, a row that is not there and a take that is not there are refused  2622ms
+     ✓ a remake that passed only with a named late sound trimmed away: marked so, the take is failed and no second remake is due  598ms
+ ✓ |unit| tests/sound.notebuy.test.ts (24 tests) 6635ms
+     ✓ a piece Brandon did not name is refused, and nothing is written  1755ms
+     ✓ a take that misses the marks: exit 3, the ledger says which, and only the one remake is let through  2112ms
+     ✓ a take that passes: exit 0; the prompt sent is the row's own as written; planned by the ledger's price; the record holds the marks and the take's own level  729ms
+     ✓ the watch's piece is asked for 0.5 s and planned at 6  773ms
+     ✓ only the piece of the laugh is open on the note, as two rows, never one line of it and never a second cut  1145ms
+ ✓ |unit| tests/sound.recheck.test.ts (3 tests) 2677ms
+     ✓ with no reason: says what it needs, exit 1, and writes nothing  713ms
+     ✓ with a reason: the verdicts that changed are written in the ledger and the records, with no call, exit 0  1061ms
+     ✓ run a second time: nothing changes, and the repo's own ledger was never written  884ms
+ ✓ |unit| tests/sound.buypath.test.ts (11 tests) 3061ms
+     ✓ the guard still refuses every other buy while a take is due its remake (the rule stands)  442ms
+ ✓ |unit| tests/sound.thirdbuy.test.ts (10 tests) 4317ms
+     ✓ a take with a hole: exit 3; the ledger's row and the record say so; a fourth buy is refused; the repo's own files are not written  1193ms
+     ✓ a take with no hole: exit 0, the ledger's row says the checks passed, and the plan reads the first take as bought  863ms
+     ✓ refused with nothing written: a row the lead did not name; no reason; the third buy beside another kind of call  2041ms
+ ✓ |unit| tests/sound.wordless.test.ts (17 tests) 1514ms
+     ✓ on the cuts the addendum names, by this machine's measure  689ms
+     ✓ the command prints the plan with no key and writes nothing; a new take of a sound on the note is closed  729ms
+ ❯ |unit| tests/sound.gate.test.ts (9 tests | 1 failed) 701ms
+     ✓ runs with no call, exits 0, writes where --out says and leaves the repo's record as it was 4ms
+     ✓ the ledger's columns are the ones this test reads 1ms
+     ✓ section 1: the rows above the stop and what ships of them 2ms
+     ✓ section 2: the buy menu's rows that wait, their calls and seconds, and the sums of the per-row table 14ms
+     ✓ section 3: the counts of shipped files and of files read back 3ms
+     ✓ section 4: the ledger's rows, its sum and its last running total, against the cap 1ms
+     ✓ sections 5 and 6: the music lines and the list of things to listen to first 9ms
+     ✓ says of no file how it is heard: listening is UNKNOWN 0ms
+     × the repo's record is this run's table, but for the line that holds the time 18ms
+ ✓ |unit| tests/sound.ledgercheck.test.ts (1 test) 616ms
+     ✓ adds up: every kept file has a closed row, and a folder of kept cuts is not read as a file  614ms
+ ✓ |unit| tests/sound.wordcuts.test.ts (27 tests) 1071ms
+     ✓ the ash's three cuts: the loudest sample over the mean and the share under 500 Hz, beside the manager's numbers  461ms
+ ✓ |unit| tests/sound.plan.test.ts (27 tests) 135ms
+ ✓ |unit| tests/sound.rest.test.ts (62 tests) 496ms
+ ✓ |unit| tests/sound.platesound.test.ts (37 tests) 159ms
+ ✓ |unit| tests/sound.mouthsound.test.ts (7 tests) 8ms
+ ✓ |unit| tests/sound.onesound.test.ts (3 tests) 80ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/sound.gate.test.ts > the Phase 5 gate's table, counted again > the repo's record is this run's table, but for the line that holds the time
+AssertionError: audio/records/PHASE5-GATE.md is stale: run `node pipeline/sound/sound.mjs gate` and commit it: expected '\nWritten by `node pipeline/sound/sou…' to be '\nWritten by `node pipeline/sound/sou…' // Object.is equality
+
+- Expected
++ Received
+
+@@ -16,12 +16,12 @@
+  - Named not shipped by the manifest: `rocket.launch` take 2: take 2 (`rocket.launch.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in
+
+  ## 2. Rows that wait, with their planned cost
+
+  - The buy menu's sounds (group `shop`): 0 rows of 44, 0 calls (one call a take, or one event a call for a row of several pieces: Decision B19), 0.0 s. Not bought before Dec 2, 2026, 10:00 AM MT (STATED: the manager's call M7) and only on the lead's written word.
+- - At the measured price, 11.05 credits a second (the ledger): 0 credits. Projection: 25334 + 0 = 25334 of 26400.
++ - At the measured price, 11.05 credits a second (the ledger): 0 credits. Projection: 25299 + 0 = 25299 of 26400.
+- - At the stated price, 40 credits a second (`config/showcase.json`, `elevenlabs.statedPrices.soundCreditsPerSecond`): 0 credits. Projection: 25334 + 0 = 25334 of 26400.
++ - At the stated price, 40 credits a second (`config/showcase.json`, `elevenlabs.statedPrices.soundCreditsPerSecond`): 0 credits. Projection: 25299 + 0 = 25299 of 26400.
+  - Each row with its calls and its cost at the measured price:
+
+  | Row | Kind | Calls | Seconds in all | Credits at the measured price | At the stated price |
+  | --- | --- | --- | --- | --- | --- |
+
+@@ -67,13 +67,13 @@
+    - `camera.shot.take1.remake.wav`: failed check, one sound, no hole; format pcm_48000; account before 91031; charged by the API's header; the account dropped 0; kept camera.shot.take1.remake.wav; checks passed
+  - Described with fewer than three answers: pour.stream.take1.remake.wav, dice.floor.take1.remake.wav, dice.floor.take2.remake.wav.
+
+  ## 4. The ledger
+
+- - Rows (calls): 831. Credits charged, summed row by row: 25334. The last row's running total: 25334. They agree. Cap: 26400; at or under it.
++ - Rows (calls): 825. Credits charged, summed row by row: 25299. The last row's running total: 25299. They agree. Cap: 26400; at or under it.
+- - Rows that name a kept file: 829. Kept takes that ship and have no ledger row: 0.
++ - Rows that name a kept file: 823. Kept takes that ship and have no ledger row: 0.
+- - Credits to takes not kept (a take is kept if a file cut from it ships; kit/addenda/007, section 3.5), by the buying command's own count: 4137 of the 25334 spent, in 114 ledger rows.
++ - Credits to takes not kept (a take is kept if a file cut from it ships; kit/addenda/007, section 3.5), by the buying command's own count: 4102 of the 25299 spent, in 108 ledger rows.
+
+  ## 5. The music lines
+
+  - `CREDITS.md` names 5 of the 5 shipped music files by title. The Credits page of the game is not this folder's and is not measured here: UNKNOWN.
+
+
+ ❯ tests/sound.gate.test.ts:242:145
+    240|   it("the repo's record is this run's table, but for the line that hol…
+    241|     const body = (t: string) => t.split("\n").slice(1).join("\n");
+    242|     expect(body(readFileSync(record, "utf8")), "audio/records/PHASE5-G…
+       |                                                                                                                                                 ^
+    243|   });
+    244| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 19 passed (20)
+      Tests  1 failed | 352 passed (353)
+   Start at  23:20:29
+   Duration  67.95s (transform 3.40s, setup 0ms, import 6.98s, tests 192.35s, environment 2ms)
+
+exit 1

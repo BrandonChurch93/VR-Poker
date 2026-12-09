@@ -59,7 +59,19 @@ describe("the test talking, by rules of its own", () => {
   it("starts a sound under the line part of the way through the line before it, and the next row follows the line", () => {
     const rows = [row(1, "a", "starts it", 4), row(2, "r", "under the line", 3, "m1", "sequence", "cue", "Vince"), row(3, "b", "right away", 1)];
     const s = scheduleOf(rows, cfg.talk, TUNING, hz);
-    expect(s.rows[1].startTick).toBe(s.rows[0].startTick + Math.round(4 * hz * TUNING.underLineAt));
+    // The engine's rule (src/talk/engine.ts, underAt(); the lead's B4741 and B4759 (2), Dec 9, 2026): the earlier
+    // of the line's share and the tick that lets the sound end with the line, never before the floor's share.
+    // A sound of 3 s under a line of 4 would run 1 s past it from the share: it starts 1 s in and ends with it.
+    expect(Math.round(4 * hz * TUNING.underLineAt)).toBeGreaterThan((4 - 3) * hz);
+    expect(s.rows[1].startTick).toBe(s.rows[0].startTick + (4 - 3) * hz);
+    expect(s.rows[1].endTick).toBe(s.rows[0].endTick);
+    // A sound that fits behind the share stays on it, as before.
+    const short = scheduleOf([row(1, "a", "starts it", 4), row(2, "r", "under the line", 1, "m1", "sequence", "cue", "Vince")], cfg.talk, TUNING, hz);
+    expect(short.rows[1].startTick).toBe(short.rows[0].startTick + Math.round(4 * hz * TUNING.underLineAt));
+    // A sound too long even for the floor stands on the floor and runs past the line.
+    const long = scheduleOf([row(1, "a", "starts it", 4), row(2, "r", "under the line", 3.5, "m1", "sequence", "cue", "Vince")], cfg.talk, TUNING, hz);
+    expect(long.rows[1].startTick).toBe(long.rows[0].startTick + Math.ceil(4 * hz * TUNING.underLineNotBefore));
+    expect(long.rows[1].endTick).toBeGreaterThan(long.rows[0].endTick);
     // The line is not stopped, and the row after follows the line's end, not the sound's.
     expect(s.rows[0].endTick - s.rows[0].startTick).toBe(4 * hz);
     expect(s.rows[2].startTick).toBe(s.rows[0].endTick + Math.round(cfg.talk.gapSeconds["right away"] * hz));

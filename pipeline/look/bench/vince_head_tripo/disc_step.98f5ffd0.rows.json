@@ -1,0 +1,462 @@
+{
+ "what": "the straight step across each ball's painted disc where his lid's edge stood (lead's B2300 (3) (a)). His file paints the disc only under his upper lid's edge; what the lid hides is filled by the build. Read on the files: each ball's own picture on the ball's own points, in the ball's own frame, beside his file's painted eye (the eye kind's triangles, his own colour picture) turned into that frame about the ball's middle. A place of the ball is his where a place of his painted eye lies within coverWithinDeg of it, else it is fill. Inside the disc (within the painted disc's half angle, as the pair's fit_head.json states it, less insideRimDeg, about the ball's +z): the fill from fillBandDeg[0] to fillBandDeg[1] over his lid's line (the angle to the nearest place of his) against his file's own texels from hisBandDeg[0] to hisBandDeg[1] under it (the angle to the nearest place of fill; nearer the line his lid's skin bleeds into his texels), the mean of each by channel of 255, in each of thirds stretches across the disc along the ball's x (the first toward his right) and over the whole line.",
+ "commit": "98f5ffd05d8c7d1214a1ca0b8d387d1413f18bae",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "files": {
+  "film": {
+   "blob": "6c33a267b7ef43a46d213b40e9aa38a3f06fc8a9",
+   "sha256": "93f91cf60050b6e803186313ff66b98b6e0c6ad2ef14360535e0cc7b7605c05f",
+   "bytes": 9986364
+  },
+  "rough": {
+   "blob": "c561acd530d39be3ff5596eedb0e16fec4598218",
+   "sha256": "af74af9c279354a2d782fa6cc5da48dd150ad0b43421a183be0ecd04747abcce",
+   "bytes": 3538452
+  }
+ },
+ "hisFile": {
+  "sha256": "7c04bca4309fc9b6ea906cec484fe2a6a7218127b398e6734cad4b255fb55af6",
+  "inTheTree": false
+ },
+ "numbers": {
+  "placesASide": {
+   "ball": 24,
+   "his": 5
+  },
+  "ballWithinDegOfFront": 40,
+  "coverWithinDeg": 0.35,
+  "insideRimDeg": 3.0,
+  "fillBandDeg": [
+   0.5,
+   3.0
+  ],
+  "hisBandDeg": [
+   2.0,
+   4.5
+  ],
+  "thirds": 3
+ },
+ "bar": {
+  "eachChannelInEachStretchWithin": 4.0
+ },
+ "barNote": "said before any mend was built: the fill over the line stands within 4.0 of 255 of his texels under it on every channel in every stretch, each eye, both tiers. 4.0 is the bar lid_groove_texels holds for a texel against his file. The whole line's mean and his own run over the same gap (his texels from hisBandDeg[0] to hisBandDeg[1] under the line less his texels as far again under it) are readings with no bar.",
+ "rows": {
+  "left": {
+   "film": {
+    "picturePx": [
+     768,
+     384
+    ],
+    "paintedDiscHalfAngleDeg": 23.17,
+    "ballPlacesRead": 124800,
+    "hisPlacesRead": 101970,
+    "fillPlaces": 5834,
+    "hisPlaces": 2304,
+    "stretches": [
+     {
+      "stretch": 1,
+      "fillPlaces": 1424,
+      "hisPlaces": 776,
+      "fillRgb": [
+       18.6,
+       7.8,
+       16.3
+      ],
+      "hisRgb": [
+       21.6,
+       19.0,
+       26.0
+      ],
+      "fillLessHis": [
+       -3.0,
+       -11.1,
+       -9.7
+      ],
+      "most": 11.1,
+      "met": false,
+      "hisOwnRunOverTheSameGap": [
+       -5.9,
+       -0.7,
+       -1.3
+      ]
+     },
+     {
+      "stretch": 2,
+      "fillPlaces": 2954,
+      "hisPlaces": 784,
+      "fillRgb": [
+       15.5,
+       10.3,
+       19.8
+      ],
+      "hisRgb": [
+       11.7,
+       11.3,
+       20.2
+      ],
+      "fillLessHis": [
+       3.7,
+       -1.0,
+       -0.4
+      ],
+      "most": 3.7,
+      "met": true,
+      "hisOwnRunOverTheSameGap": [
+       -3.9,
+       0.9,
+       0.2
+      ]
+     },
+     {
+      "stretch": 3,
+      "fillPlaces": 1456,
+      "hisPlaces": 732,
+      "fillRgb": [
+       18.6,
+       7.8,
+       16.4
+      ],
+      "hisRgb": [
+       2.1,
+       2.7,
+       9.1
+      ],
+      "fillLessHis": [
+       16.5,
+       5.2,
+       7.2
+      ],
+      "most": 16.5,
+      "met": false,
+      "hisOwnRunOverTheSameGap": [
+       -0.4,
+       1.3,
+       3.0
+      ]
+     }
+    ],
+    "most": 16.5,
+    "wholeLineFillLessHis": [
+     4.9,
+     -2.1,
+     -0.6
+    ]
+   },
+   "rough": {
+    "picturePx": [
+     512,
+     256
+    ],
+    "paintedDiscHalfAngleDeg": 23.17,
+    "ballPlacesRead": 64800,
+    "hisPlacesRead": 101970,
+    "fillPlaces": 1564,
+    "hisPlaces": 2297,
+    "stretches": [
+     {
+      "stretch": 1,
+      "fillPlaces": 478,
+      "hisPlaces": 779,
+      "fillRgb": [
+       18.6,
+       7.7,
+       16.2
+      ],
+      "hisRgb": [
+       21.6,
+       18.9,
+       25.9
+      ],
+      "fillLessHis": [
+       -3.0,
+       -11.3,
+       -9.7
+      ],
+      "most": 11.3,
+      "met": false,
+      "hisOwnRunOverTheSameGap": [
+       -6.0,
+       -0.7,
+       -1.3
+      ]
+     },
+     {
+      "stretch": 2,
+      "fillPlaces": 586,
+      "hisPlaces": 778,
+      "fillRgb": [
+       15.6,
+       10.2,
+       19.9
+      ],
+      "hisRgb": [
+       11.7,
+       11.3,
+       20.2
+      ],
+      "fillLessHis": [
+       3.9,
+       -1.1,
+       -0.3
+      ],
+      "most": 3.9,
+      "met": true,
+      "hisOwnRunOverTheSameGap": [
+       -3.9,
+       0.9,
+       0.2
+      ]
+     },
+     {
+      "stretch": 3,
+      "fillPlaces": 500,
+      "hisPlaces": 729,
+      "fillRgb": [
+       18.7,
+       7.8,
+       16.4
+      ],
+      "hisRgb": [
+       2.0,
+       2.7,
+       9.2
+      ],
+      "fillLessHis": [
+       16.7,
+       5.1,
+       7.2
+      ],
+      "most": 16.7,
+      "met": false,
+      "hisOwnRunOverTheSameGap": [
+       -0.6,
+       1.2,
+       2.9
+      ]
+     }
+    ],
+    "most": 16.7,
+    "wholeLineFillLessHis": [
+     5.5,
+     -2.5,
+     -1.0
+    ]
+   }
+  },
+  "right": {
+   "film": {
+    "picturePx": [
+     768,
+     384
+    ],
+    "paintedDiscHalfAngleDeg": 21.15,
+    "ballPlacesRead": 124800,
+    "hisPlacesRead": 90525,
+    "fillPlaces": 5923,
+    "hisPlaces": 1846,
+    "stretches": [
+     {
+      "stretch": 1,
+      "fillPlaces": 1494,
+      "hisPlaces": 548,
+      "fillRgb": [
+       18.0,
+       5.7,
+       14.3
+      ],
+      "hisRgb": [
+       25.9,
+       19.5,
+       27.8
+      ],
+      "fillLessHis": [
+       -8.0,
+       -13.7,
+       -13.5
+      ],
+      "most": 13.7,
+      "met": false,
+      "hisOwnRunOverTheSameGap": [
+       -3.5,
+       -0.9,
+       -0.2
+      ]
+     },
+     {
+      "stretch": 2,
+      "fillPlaces": 2954,
+      "hisPlaces": 656,
+      "fillRgb": [
+       19.1,
+       10.9,
+       19.4
+      ],
+      "hisRgb": [
+       15.0,
+       12.6,
+       21.3
+      ],
+      "fillLessHis": [
+       4.1,
+       -1.8,
+       -1.9
+      ],
+      "most": 4.1,
+      "met": false,
+      "hisOwnRunOverTheSameGap": [
+       -2.8,
+       0.5,
+       0.6
+      ]
+     },
+     {
+      "stretch": 3,
+      "fillPlaces": 1475,
+      "hisPlaces": 613,
+      "fillRgb": [
+       17.8,
+       5.5,
+       14.1
+      ],
+      "hisRgb": [
+       3.2,
+       1.8,
+       7.6
+      ],
+      "fillLessHis": [
+       14.6,
+       3.7,
+       6.5
+      ],
+      "most": 14.6,
+      "met": false,
+      "hisOwnRunOverTheSameGap": [
+       0.2,
+       0.4,
+       1.6
+      ]
+     }
+    ],
+    "most": 14.6,
+    "wholeLineFillLessHis": [
+     4.3,
+     -2.7,
+     -1.7
+    ]
+   },
+   "rough": {
+    "picturePx": [
+     512,
+     256
+    ],
+    "paintedDiscHalfAngleDeg": 21.15,
+    "ballPlacesRead": 64800,
+    "hisPlacesRead": 90525,
+    "fillPlaces": 1608,
+    "hisPlaces": 1838,
+    "stretches": [
+     {
+      "stretch": 1,
+      "fillPlaces": 492,
+      "hisPlaces": 540,
+      "fillRgb": [
+       18.1,
+       5.6,
+       14.4
+      ],
+      "hisRgb": [
+       25.8,
+       19.4,
+       27.8
+      ],
+      "fillLessHis": [
+       -7.7,
+       -13.8,
+       -13.4
+      ],
+      "most": 13.8,
+      "met": false,
+      "hisOwnRunOverTheSameGap": [
+       -3.5,
+       -0.9,
+       -0.3
+      ]
+     },
+     {
+      "stretch": 2,
+      "fillPlaces": 589,
+      "hisPlaces": 647,
+      "fillRgb": [
+       19.5,
+       10.5,
+       19.2
+      ],
+      "hisRgb": [
+       15.0,
+       12.6,
+       21.3
+      ],
+      "fillLessHis": [
+       4.5,
+       -2.2,
+       -2.1
+      ],
+      "most": 4.5,
+      "met": false,
+      "hisOwnRunOverTheSameGap": [
+       -2.8,
+       0.5,
+       0.5
+      ]
+     },
+     {
+      "stretch": 3,
+      "fillPlaces": 527,
+      "hisPlaces": 607,
+      "fillRgb": [
+       17.8,
+       5.3,
+       13.9
+      ],
+      "hisRgb": [
+       3.3,
+       1.9,
+       7.8
+      ],
+      "fillLessHis": [
+       14.5,
+       3.4,
+       6.1
+      ],
+      "most": 14.5,
+      "met": false,
+      "hisOwnRunOverTheSameGap": [
+       0.2,
+       0.4,
+       1.7
+      ]
+     }
+    ],
+    "most": 14.5,
+    "wholeLineFillLessHis": [
+     4.3,
+     -3.7,
+     -2.5
+    ]
+   }
+  }
+ },
+ "notMet": [
+  "film, left eye, stretch 1 of 3: the fill over his lid's line stands [-3.0, -11.1, -9.7] of 255 from his texels under it (bar within 4.0 on each channel)",
+  "film, left eye, stretch 3 of 3: the fill over his lid's line stands [16.5, 5.2, 7.2] of 255 from his texels under it (bar within 4.0 on each channel)",
+  "film, right eye, stretch 1 of 3: the fill over his lid's line stands [-8.0, -13.7, -13.5] of 255 from his texels under it (bar within 4.0 on each channel)",
+  "film, right eye, stretch 2 of 3: the fill over his lid's line stands [4.1, -1.8, -1.9] of 255 from his texels under it (bar within 4.0 on each channel)",
+  "film, right eye, stretch 3 of 3: the fill over his lid's line stands [14.6, 3.7, 6.5] of 255 from his texels under it (bar within 4.0 on each channel)",
+  "rough, left eye, stretch 1 of 3: the fill over his lid's line stands [-3.0, -11.3, -9.7] of 255 from his texels under it (bar within 4.0 on each channel)",
+  "rough, left eye, stretch 3 of 3: the fill over his lid's line stands [16.7, 5.1, 7.2] of 255 from his texels under it (bar within 4.0 on each channel)",
+  "rough, right eye, stretch 1 of 3: the fill over his lid's line stands [-7.7, -13.8, -13.4] of 255 from his texels under it (bar within 4.0 on each channel)",
+  "rough, right eye, stretch 2 of 3: the fill over his lid's line stands [4.5, -2.2, -2.1] of 255 from his texels under it (bar within 4.0 on each channel)",
+  "rough, right eye, stretch 3 of 3: the fill over his lid's line stands [14.5, 3.4, 6.1] of 255 from his texels under it (bar within 4.0 on each channel)"
+ ]
+}

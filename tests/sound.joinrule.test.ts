@@ -9,7 +9,7 @@ import { keepsRelease, JOIN_KEEPS_RELEASE, WALL_SILENCE_SECONDS, MIN_SILENCE_SEC
 // @ts-expect-error plain .mjs module without types
 import { HEAD_SECONDS } from "../pipeline/sound/headsounds.mjs";
 // @ts-expect-error plain .mjs module without types
-import { readAll, report, LAUGH, sceneTakes } from "../pipeline/sound/joinrule.mjs";
+import { readAll, report, LAUGH, sceneTakes, sceneTakesWithNoWav } from "../pipeline/sound/joinrule.mjs";
 
 const root = path.resolve(__dirname, "..");
 type Run = { from: number; to: number };
@@ -69,8 +69,16 @@ describe("the rule on measured silences (keepsRelease)", () => {
 describe("the rule on the kept takes, dry (pipeline/sound/joinrule.mjs)", () => {
   const all: Take[] = readAll();
   const joins = all.flatMap((t) => t.joins.map((j) => ({ ...j, stem: t.stem })));
+  // The lead's B4117 (6), Dec 8, 2026: a kept take whose record is on the disk and whose wav is not (a tree that
+  // leaves audio/**/*.wav out to save room) is left out of the look without a word, so each row that reads the
+  // takes' samples fails by name here, with the missing wav's path.
+  const noWav: string[] = sceneTakesWithNoWav();
+  const needTakes = () => {
+    if (noWav.length) throw new Error(`kept takes whose record is on the disk and whose wav is not: ${noWav.length} (${noWav.join(", ")}); this tree holds no such wav (the file is not on the disk); the row reads each kept take's samples and cannot be read on a tree without them`);
+  };
 
   it("puts the laugh's join inside the manager's silence of 4.06 to 4.37 s", () => {
+    needTakes();
     const j = all.find((t) => t.stem === LAUGH.stem)!.joins[0];
     expect([j.before, j.next]).toEqual(["C6.20", "C6.21"]);
     expect(j.old).toBeCloseTo(3.96, 3);
@@ -88,6 +96,7 @@ describe("the rule on the kept takes, dry (pipeline/sound/joinrule.mjs)", () => 
   });
 
   it("moves the join of no shipped row", () => {
+    needTakes();
     expect(joins.length).toBeGreaterThanOrEqual(18);
     const shipped = joins.filter((j) => j.ships.length > 0);
     expect(shipped.length).toBeGreaterThanOrEqual(12);
@@ -97,7 +106,12 @@ describe("the rule on the kept takes, dry (pipeline/sound/joinrule.mjs)", () => 
   });
 
   it("finds no kept take of today that is cut by the rule: only a take bought from now on names it", () => {
-    for (const t of sceneTakes()) {
+    // The lead's B4131 (2), Dec 8, 2026: "a row that reads nothing does not pass". The takes read here are the ones
+    // whose wav and record are both on the disk; on a tree with no wavs that was none, and the row passed.
+    needTakes();
+    const kept = sceneTakes();
+    expect(kept.length, "the row read no kept take: none has both its wav and its record under audio/voice/source in this tree").toBeGreaterThan(0);
+    for (const t of kept) {
       const rec = JSON.parse(fs.readFileSync(path.join(root, "audio/voice/source", `${t.stem}.json`), "utf8"));
       expect(rec.joinRule, t.stem).toBeUndefined();
     }
@@ -106,6 +120,7 @@ describe("the rule on the kept takes, dry (pipeline/sound/joinrule.mjs)", () => 
   });
 
   it("writes the report that is on disk (the time of reading aside)", () => {
+    needTakes();
     const strip = (s: string) => s.split("\n").filter((l) => !l.startsWith("Read ")).join("\n");
     const disk = fs.readFileSync(path.join(root, "pipeline/sound/reports/join-before-wordless.md"), "utf8");
     expect(strip(report(all))).toBe(strip(disk));

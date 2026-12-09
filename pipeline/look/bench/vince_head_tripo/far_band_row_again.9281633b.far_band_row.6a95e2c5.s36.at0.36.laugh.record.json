@@ -1,0 +1,135 @@
+{
+ "what": "Every number that went through far_band_row.py, read again with the tree's reader (lead's B3533 (3): after the reader's colour fault is mended, read again every number that went through it and say which changed and by how much). The stills are the ones the record names (the far frame, or its list of stills with their own paths under the work); nothing is drawn. A fourth word names the skin's paint for a record whose stills were painted by holes.mjs and that names none. Written out: for each still and tier every number before and after, and the list of the ones that changed with the amount. No bar: a print. Writes \"zero +changes\" only when git status is empty.",
+ "commit": "9281633bc5a0e60673699341177f46f0fb3fb5be",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "theRecordReadAgain": {
+  "file": "far_band_row.6a95e2c5.s36.at0.36.laugh.record.json",
+  "itsCommit": "6a95e2c5264fbe670490daa888c58f718f643647",
+  "itsChanges": "zero +changes",
+  "pair": {
+   "film": {
+    "blob": "9a42574320bb29b28731a0e3b805aec720f54071",
+    "bytes": 9990576
+   },
+   "rough": {
+    "blob": "8a8b419f0b25f33722ccd21276984643abbab22b",
+    "bytes": 3540812
+   }
+  }
+ },
+ "theReader": {
+  "blob": "455bd8c74df137d84846815deb9ec48f7df6047a"
+ },
+ "rows": {
+  "theLaughsStill": {
+   "film": {
+    "before": {
+     "columnsWithTheUpperRow": 270,
+     "columnsRead": 270,
+     "columnsThatHoldPxOfTheHeadsOwn": 253,
+     "theHeadsOwnPx": 927,
+     "tallMeanPx": 3.66,
+     "tallGreatestPx": 8,
+     "theTeethsOwnHeightInThoseColumnsMeanPx": 24.56,
+     "columnsThatHoldPxOfTheFirstMouthsPieces": 51,
+     "mixedPx": 263,
+     "pxByPart.theHeadsSkinBeforeTheLine": 851,
+     "pxByPart.mixed": 263,
+     "pxByPart.gums": 68,
+     "pxByPart.theHeadsSkinBehindTheLips": 76,
+     "darkPxOfTheSkinBehindTheLipsNearTheUpperRow": 180,
+     "nearTheUpperRow.upperTeeth": 6629,
+     "nearTheUpperRow.lowerTeeth": 213,
+     "nearTheUpperRow.tongue": 803,
+     "nearTheUpperRow.gums": 4580,
+     "nearTheUpperRow.theMouthsLining": 1721,
+     "nearTheUpperRow.theHeadsSkinOnTheMouthsLoop": 0,
+     "nearTheUpperRow.theHeadsSkinBehindTheLips": 980,
+     "nearTheUpperRow.theHeadsSkinSeenFromBehind": 0
+    },
+    "after": {
+     "columnsWithTheUpperRow": 270,
+     "columnsRead": 270,
+     "columnsThatHoldPxOfTheHeadsOwn": 253,
+     "theHeadsOwnPx": 927,
+     "tallMeanPx": 3.66,
+     "tallGreatestPx": 8,
+     "theTeethsOwnHeightInThoseColumnsMeanPx": 24.56,
+     "columnsThatHoldPxOfTheFirstMouthsPieces": 51,
+     "mixedPx": 263,
+     "pxByPart.theHeadsSkinBeforeTheLine": 851,
+     "pxByPart.mixed": 263,
+     "pxByPart.gums": 68,
+     "pxByPart.theHeadsSkinBehindTheLips": 76,
+     "darkPxOfTheSkinBehindTheLipsNearTheUpperRow": 180,
+     "nearTheUpperRow.upperTeeth": 6629,
+     "nearTheUpperRow.lowerTeeth": 213,
+     "nearTheUpperRow.tongue": 803,
+     "nearTheUpperRow.gums": 4580,
+     "nearTheUpperRow.theMouthsLining": 1721,
+     "nearTheUpperRow.theHeadsSkinOnTheMouthsLoop": 0,
+     "nearTheUpperRow.theHeadsSkinBehindTheLips": 980,
+     "nearTheUpperRow.theHeadsSkinSeenFromBehind": 0
+    },
+    "changed": {}
+   },
+   "rough": {
+    "before": {
+     "columnsWithTheUpperRow": 269,
+     "columnsRead": 269,
+     "columnsThatHoldPxOfTheHeadsOwn": 180,
+     "theHeadsOwnPx": 475,
+     "tallMeanPx": 2.64,
+     "tallGreatestPx": 6,
+     "theTeethsOwnHeightInThoseColumnsMeanPx": 26.23,
+     "columnsThatHoldPxOfTheFirstMouthsPieces": 117,
+     "mixedPx": 316,
+     "pxByPart.gums": 283,
+     "pxByPart.theHeadsSkinBeforeTheLine": 38,
+     "pxByPart.mixed": 316,
+     "pxByPart.theHeadsSkinBehindTheLips": 437,
+     "pxByPart.theMouthsLining": 24,
+     "pxByPart.tongue": 1,
+     "darkPxOfTheSkinBehindTheLipsNearTheUpperRow": 318,
+     "nearTheUpperRow.upperTeeth": 6876,
+     "nearTheUpperRow.lowerTeeth": 163,
+     "nearTheUpperRow.tongue": 636,
+     "nearTheUpperRow.gums": 3350,
+     "nearTheUpperRow.theMouthsLining": 1840,
+     "nearTheUpperRow.theHeadsSkinOnTheMouthsLoop": 0,
+     "nearTheUpperRow.theHeadsSkinBehindTheLips": 1021,
+     "nearTheUpperRow.theHeadsSkinSeenFromBehind": 0
+    },
+    "after": {
+     "columnsWithTheUpperRow": 269,
+     "columnsRead": 269,
+     "columnsThatHoldPxOfTheHeadsOwn": 180,
+     "theHeadsOwnPx": 475,
+     "tallMeanPx": 2.64,
+     "tallGreatestPx": 6,
+     "theTeethsOwnHeightInThoseColumnsMeanPx": 26.23,
+     "columnsThatHoldPxOfTheFirstMouthsPieces": 117,
+     "mixedPx": 316,
+     "pxByPart.gums": 283,
+     "pxByPart.theHeadsSkinBeforeTheLine": 38,
+     "pxByPart.mixed": 316,
+     "pxByPart.theHeadsSkinBehindTheLips": 437,
+     "pxByPart.theMouthsLining": 24,
+     "pxByPart.tongue": 1,
+     "darkPxOfTheSkinBehindTheLipsNearTheUpperRow": 318,
+     "nearTheUpperRow.upperTeeth": 6876,
+     "nearTheUpperRow.lowerTeeth": 163,
+     "nearTheUpperRow.tongue": 636,
+     "nearTheUpperRow.gums": 3350,
+     "nearTheUpperRow.theMouthsLining": 1840,
+     "nearTheUpperRow.theHeadsSkinOnTheMouthsLoop": 0,
+     "nearTheUpperRow.theHeadsSkinBehindTheLips": 1021,
+     "nearTheUpperRow.theHeadsSkinSeenFromBehind": 0
+    },
+    "changed": {}
+   }
+  }
+ },
+ "changed": []
+}

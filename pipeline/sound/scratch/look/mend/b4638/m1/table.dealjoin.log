@@ -1,0 +1,26 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/table.dealjoin.test.ts > the deal, joined: the game's names, Sal's hands, the table's cards > night.first, seed 2: no card flies before deal_done; each waits in the deck until its mark and leaves his hand; the round opens after his deal
+The deal, MEASURED (night.first, seed 2, ticks at 60 a second): deal_started 4066, deal_done 4067, the deal waits in the world from tick null to null, Sal's deal 4068 to 4356, first card leaves 4098, last card lands 4368, looks Sal 4368 to 4448, Vince 4356 to 4436, Donnie 4332 to 4420, fifth cards land Donnie 4330, You 4351, Vince 4355, Sal 4368, round opened 4456, first turn Donnie 4456; farthest a card was from his hand on its first tick away 0.0324 m.
+
+stdout | tests/table.dealjoin.test.ts > the deal, joined: the game's names, Sal's hands, the table's cards > review.hand: no card flies before deal_done; each waits in the deck until its mark and leaves his hand; the round opens after his deal
+The deal, MEASURED (review.hand, seed 27, ticks at 60 a second): deal_started 9280, deal_done 9281, the deal waits in the world from tick 9283 to 9284, Sal's deal 9284 to 9572, first card leaves 9314, last card lands 9584, looks Sal 9584 to 9664, Vince 9572 to 9652, Donnie 9548 to 9648, fifth cards land Donnie 9546, You 9567, Vince 9571, Sal 9584, round opened 9670, first turn Donnie 9670; farthest a card was from his hand on its first tick away 0.0339 m.
+
+stdout | tests/table.dealjoin.test.ts > the deal, joined: the game's names, Sal's hands, the table's cards > no man's look at his cards ends after the round opens, in every hand of the three kept nights (B161)
+The looks, MEASURED (night.first, seed 1987): 23 deals; the thinnest time from a man's look's end to the round's opening after a deal is 5 ticks (Sal at tick 42481).
+The looks, MEASURED (night.first, seed 2): 12 deals; the thinnest time from a man's look's end to the round's opening after a deal is 5 ticks (Sal at tick 9853).
+The looks, MEASURED (night.first, seed 3): 18 deals; the thinnest time from a man's look's end to the round's opening after a deal is 5 ticks (Sal at tick 4485).
+
+ ✓ |unit| tests/table.dealjoin.test.ts (5 tests) 77770ms
+     ✓ night.first, seed 2: no card flies before deal_done; each waits in the deck until its mark and leaves his hand; the round opens after his deal  1528ms
+     ✓ review.hand: no card flies before deal_done; each waits in the deck until its mark and leaves his hand; the round opens after his deal  9955ms
+     ✓ no man's look at his cards ends after the round opens, in every hand of the three kept nights (B161)  64532ms
+     ✓ the same night twice gives the same deal, tick for tick  1097ms
+     ✓ with no puppet at the dealer's seat (a stand-in man with no body) the cards are dealt on the tick the table is told, from the deck, as before  655ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  04:53:25
+   Duration  80.43s (transform 1.92s, setup 0ms, import 2.45s, tests 77.77s, environment 0ms)
+

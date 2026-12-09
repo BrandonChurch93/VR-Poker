@@ -1,0 +1,26 @@
+THE LEAD'S B4155 (4a): THE LENGTH EACH OF THE TWO THINGS' SOUNDS NEEDS (written 3:44 PM MT, Dec 8, 2026). No call.
+Read on my tree (agent/pipeline-sound, holding main 6f884aad971167132319a6d33ed295c1f71b5625).
+
+F1.28 (Vince, script: "the toothpick clicking against his teeth", detail empty)
+ MEASURED: the script row says no length. No act names it: no hit for F1.28 or for a toothpick action in
+   src/scenes/*/parts.ts, src/scenes/*/built/played.ts or src/scenes/sal/puppet/actions.ts. The toothpick is a
+   pose, not an act: src/scenes/sal/puppet/pose.ts line 572 turns it through six angles, each held two face steps
+   (config faces.stepHz 15: 0.133 s an angle, 0.8 s a whole turn), always, and holds it still while his tell
+   "vince_toothpick_stops" is on. A pose has no start and no end.
+ UNKNOWN: the length it needs. What I can offer is only the turn of 0.8 s and the Dec 5 draft of 2 s cut into
+   single ticks (pipeline/sound/proposals/sounds-vince-F1.28-F1.30.json); neither is a length an act gives.
+
+F1.44 (Donnie, script: "drumming on the table with two fingers", detail empty)
+ MEASURED: the script row says no length. An act exists in the puppet: "drum the rail"
+   (src/scenes/sal/puppet/actions.ts line 728), business, fixed 1.2 s, six keys each marked "knock" at shares
+   0.12, 0.25, 0.38, 0.51, 0.64, 0.77 of its length: at 60 ticks a second and 72 ticks, ticks 9, 18, 27, 37, 46, 55
+   = 0.150, 0.300, 0.450, 0.617, 0.767, 0.917 s. Donnie has it at weight 3 (src/scenes/donnie/character.ts
+   line 19); Vince's and Sal's parts name it too.
+ MEASURED: in the men's clips it has no clip of its own yet. src/scenes/donnie/built/played.ts names
+   donnie.action.idle-at-the-table.4 for it (BUSINESS_OF), and src/scenes/donnie/built/seconds.json holds only
+   donnie.action.idle-at-the-table.1, .2, .3 (17, 21, 19 steps at 15 a second: 1.133, 1.400, 1.267 s). By the
+   file's own words the puppet makes an action last as long as the performance drawn for it (B520 (2)), so the
+   1.2 s holds only until clip .4 is drawn.
+ UNKNOWN: the ticks of clip .4 (not in the file); what the game plays today on those six "knock" marks (not read).
+ So: 1.2 s by the puppet's act; the service is sold by the half second on the ledger, so 1.5 s covers it
+   (ledger: 1.5 s planned 17, charged 17). If clip .4 comes longer than 1.5 s the row's seconds move with it.

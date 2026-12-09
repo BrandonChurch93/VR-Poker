@@ -13,6 +13,7 @@
 // pipeline/sound/rest/first.json, committed before the first call, as Job 1's stood in laugh-roads.json.
 import { soundRuns, RUNS_BY, NOTE_MARKS } from "../../../tools/lib/audiochecks.mjs";
 import { isLaughToken } from "./laugh.mjs";
+import { voicedFrames, PITCH } from "./pitch.mjs";
 
 export const NOWORD9 = {
   rule: "the lead's mails B582 (1) and B591, Dec 5, 2026",
@@ -269,8 +270,212 @@ export const firstFaults = (first, lines, syllables = [], cuesAlone = []) => {
   return [...new Set(faults)];
 };
 
+// The rule for a wordless row bought alone (the lead's mail B4173 (1) and (3), Dec 8, 2026): "a check over the strings
+// of first.json that names (i) to (iv) by line". MEASURED before it, on all 43 takes bought alone of 25 rows
+// (pipeline/sound/scratch/look/mend/b4057/misses.txt): a bracket and the filler passed 0 of 6; a bracket that is a
+// verb of a sound gave the sound twice in 10 of 10; a bracket of four words or more was named in 11 of 17.
+// (v), settings unchanged, is no line here: a row's string holds no setting.
+export const ALONE9 = {
+  rule: "the lead's mail B4173 (1) and (3), Dec 8, 2026",
+  // A bracket's one word that says the sound itself, in any of its forms. A manner says how; these say what.
+  verbsOfASound: ["laugh", "giggle", "chuckle", "snicker", "chortle", "cackle", "sigh", "scoff", "exhale", "inhale", "breathe", "grunt", "groan", "moan", "cough", "snort", "sniff", "wheeze", "gasp", "pant", "puff", "blow", "hum", "whistle", "yawn", "tut", "click", "growl", "mutter", "murmur", "sob", "cry", "hiccup", "burp", "swallow", "sip", "gulp", "clear"],
+  // The one exception (B4173 (1)): "[chuckles]" before m-letters with Sal's voice (2 of 3 passed, MEASURED).
+  exception: { word: "chuckles", man: "Sal", token: /^(hm+)+$/i },
+  sounds: ["one", "a run", "a hum"],
+};
+const formsOf = (stem) => [stem, `${stem}s`, `${stem}es`, `${stem}ed`, `${stem}d`, `${stem}ing`, `${stem.replace(/e$/, "")}ing`, `${stem}${stem.slice(-1)}ing`, `${stem.replace(/y$/, "ie")}s`];
+const isVerbOfASound = (w) => ALONE9.verbsOfASound.some((v) => formsOf(v).includes(w.toLowerCase()));
+/** One syllable: the token is not one piece said over (Haha, Hehehe, Hmhm). "Mm", "Ugh", "Ahh" are one. */
+const isOneSyllable = (w) => !/^(ha|he|ho|hu|hm+|mhm|a|e){2,}h?$/i.test(w) && !/^a?(ha|he|ho|hu){2,}h?$/i.test(w);
+/** Every string of a list file that is or was to be sent, wherever it stands (`sentAs`, `again`), each with its place. */
+const stringsOf = (node, place = "", out = []) => {
+  if (Array.isArray(node)) node.forEach((x, i) => stringsOf(x, `${place}[${x && typeof x === "object" && x.id ? x.id : i}]`, out));
+  else if (node && typeof node === "object") for (const [k, v] of Object.entries(node)) {
+    if ((k === "sentAs" || k === "again") && typeof v === "string") out.push({ place: `${place}.${k}`, text: v });
+    // the strings of a call on the lead's word after a row's two (`onTheLeadsWord.strings`; B4638 (3))
+    else if (k === "onTheLeadsWord" && v && Array.isArray(v.strings)) v.strings.forEach((x, i) => typeof x === "string" && out.push({ place: `${place}.${k}.strings[${i}]`, text: x }));
+    else stringsOf(v, `${place}.${k}`, out);
+  }
+  return out;
+};
+/**
+ * What is wrong with the strings of the rows the file's `aloneRule.rows` names, line by line of the rule.
+ *   file: pipeline/sound/rest/first.json, read. takes: [{ take, text }], the text each take on record was sent as
+ *   (audio/voice/source/<take>.json, `inputs`). syllables: the config's breath syllables.
+ * Returns the faults, each opening with the row, which string, and the rule's line; none means the strings may be sent.
+ */
+export const aloneFaults = (file, takes = [], syllables = []) => {
+  const faults = [];
+  const all = stringsOf(file.rows ?? []).concat(stringsOf(file.held ?? [], "held"));
+  for (const id of file.aloneRule?.rows ?? []) {
+    const row = (file.rows ?? []).find((r) => r.id === id);
+    if (!row) { faults.push(`${id}: named by the rule and no row of the list`); continue; }
+    if (!ALONE9.sounds.includes(row.sound)) faults.push(`${id}: (iii) the row does not say whether it is one sound, a run or a hum (\`sound\`)`);
+    // B4638 (3), Dec 8, 2026: "a third try, inside the rule as it stands; (iv) is not lifted". A row may carry the
+    // lead's word for calls after its two (`onTheLeadsWord`: { by, stop, strings }); each such string is held to the
+    // same five lines, and the word names its mail and its stop.
+    const W = row.onTheLeadsWord;
+    if (W !== undefined) {
+      if (!W || typeof W.by !== "string" || !W.by.trim()) faults.push(`${id}: the lead's word on the row names no mail (\`by\`)`);
+      // the mail's name goes into the ledger's note of the call: it may not hold what the ledger reads as a mark
+      else if (/;|checks? (not )?passed|failed call|refused|thrown away|cut off/i.test(W.by)) faults.push(`${id}: the lead's word on the row names its mail with the ledger's own marks in it (\`by\`: no semicolon, no "checks passed", no "check not passed")`);
+      if (!W || !(Number(W.stop) > 0)) faults.push(`${id}: the lead's word on the row has no stop (\`stop\`)`);
+      if (!W || !Array.isArray(W.strings) || W.strings.length === 0) faults.push(`${id}: the lead's word on the row has no string (\`strings\`)`);
+    }
+    const onWord = Array.isArray(W?.strings) ? W.strings : [];
+    for (const [label, s] of [["the string to send", row.sentAs], ["the take again", row.again], ...onWord.map((x, i) => [`string ${i + 1} on the lead's word`, x])]) {
+      const at = `${id} (${label}, ${JSON.stringify(s ?? null)})`;
+      if (typeof s !== "string" || !s.trim()) { faults.push(`${at}: no string`); continue; }
+      const brackets = s.match(/\[[^\]]*\]/g) ?? [];
+      const outside = s.replace(/\[[^\]]*\]/g, " ").split(/[^\p{L}]+/u).filter(Boolean);
+      // (i) never the filler.
+      if (/\.\.\.|\u2026/.test(s) || outside.length === 0) faults.push(`${at}: (i) the filler stands where the sound should be written out`);
+      // (ii) the bracket: one, at the start, one word, a manner.
+      if (brackets.length !== 1 || !s.startsWith("[")) faults.push(`${at}: (ii) ${brackets.length} brackets, or none at the start: one bracket opens the string`);
+      else {
+        const words = brackets[0].slice(1, -1).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+        if (words.length !== 1) faults.push(`${at}: (ii) the bracket holds ${words.length} words, not one`);
+        else if (/\p{N}/u.test(words[0])) faults.push(`${at}: (ii) the bracket holds a count or a length`);
+        else if (isVerbOfASound(words[0]) && !(words[0].toLowerCase() === ALONE9.exception.word && row.man === ALONE9.exception.man && outside.length === 1 && ALONE9.exception.token.test(outside[0]))) faults.push(`${at}: (ii) the bracket's word "${words[0]}" is a verb of a sound, not a manner`);
+      }
+      // (iii) one unbroken token that is no word; one syllable for a row of one sound.
+      if (outside.length > 1) faults.push(`${at}: (iii) ${outside.length} tokens outside the bracket, not one unbroken token`);
+      const words = outside.filter((w) => !isNoWord(w, syllables));
+      if (words.length) faults.push(`${at}: (iii) "${words.join(" ")}" is a word to the check, not a sound`);
+      if (row.sound === "one" && outside.length === 1 && !isOneSyllable(outside[0])) faults.push(`${at}: (iii) a row of one sound and "${outside[0]}" is more than one syllable`);
+      // (iv) never sent before: once in the file, and in the record of no take but one of its own row.
+      const twins = all.filter((x) => x.text === s);
+      if (twins.length > 1) faults.push(`${at}: (iv) the string stands ${twins.length} times in the list (${twins.map((x) => x.place).join(", ")})`);
+      const sent = takes.filter((t) => t.text === s);
+      const others = sent.filter((t) => !(t.take === id || String(t.take).startsWith(`${id}.`)));
+      if (others.length) faults.push(`${at}: (iv) the string was sent before for another row (${others.map((t) => t.take).join(", ")})`);
+      if (sent.length - others.length > 1) faults.push(`${at}: (iv) the string was sent ${sent.length - others.length} times for this row (${sent.filter((t) => !others.includes(t)).map((t) => t.take).join(", ")}); a string is sent once`);
+    }
+  }
+  return [...new Set(faults)];
+};
+
 /** The script's rows with the words each first row is sent as (`sentAs`, read by `textSent`). The script's file is not touched. */
 export const withFirst = (lines, first) => {
   const by = new Map(first.map((r) => [r.id, r]));
   return lines.map((l) => (by.has(l.id) ? { ...l, sentAs: by.get(l.id).sentAs } : l));
+};
+
+/**
+ * The hums, a kind of their own (the lead's mail B4173 (5), Dec 8, 2026): "The hums (F1.15, F1.40; later F1.12,
+ * F1.13, F1.39): a kind of their own. Before one is bought, the check's rule for the kind: no word heard, three
+ * notes or more, no silence over 0.6 s, the whole inside the row's length; seen red on three takes that are no hum."
+ * The first three numbers are the lead's. How a note is counted is the sound owner's, told to the lead: a note is a
+ * stretch of voiced sound of `noteSeconds` or longer whose pitch stays within `withinSemitones` of its own middle
+ * and does not slide faster than `slideSemitonesASecond` (a sigh or a groan slides; a hummed note is held); a new
+ * note begins where the voice breaks for `breakSeconds` or longer, or where the pitch has moved. Nobody in the
+ * build can hear: this counts held pitches, it does not say that a take is a tune.
+ */
+export const HUM9 = {
+  rule: "the lead's mail B4173 (5), Dec 8, 2026",
+  kind: "a hum",
+  check: "a hum is a hum by the rule of its kind: no word heard, three notes or more, no silence over 0.6 s, the whole inside the row's length (humFaults)",
+  name: "humFaults",
+  minNotes: 3,
+  maxSilenceSeconds: 0.6,
+  noteSeconds: 0.12,
+  withinSemitones: 0.5,
+  slideSemitonesASecond: 3,
+  breakSeconds: 0.08,
+  strayFrames: 3,
+};
+
+/** The notes of a cut: [{ start, end, hz, slide }] in seconds and Hz, `slide` in semitones a second. Pure. */
+export const humNotes = (mono, rate, n = HUM9) => {
+  const frames = voicedFrames(mono, rate).map((f) => ({ t: f.t, st: 12 * Math.log2(f.hz / 55) }));
+  const runs = [];
+  let run = [];
+  const middle = (r) => { const v = r.map((f) => f.st).sort((a, b) => a - b); return v[Math.floor(v.length / 2)]; };
+  // A frame or two read off the pitch (`strayFrames`) does not end a note: the frames after them decide.
+  let stray = [];
+  for (const f of frames) {
+    const last = stray[stray.length - 1] ?? run[run.length - 1];
+    if (last && f.t - last.t >= n.breakSeconds) { runs.push(run); if (stray.length) runs.push(stray); run = []; stray = []; }
+    if (!run.length || Math.abs(f.st - middle(run)) <= n.withinSemitones) { run.push(f); stray = []; continue; }
+    stray.push(f);
+    if (stray.length > n.strayFrames) { runs.push(run); run = stray; stray = []; while (run.length > 1 && Math.abs(run[0].st - middle(run)) > n.withinSemitones) run.shift(); }
+  }
+  if (run.length) runs.push(run);
+  return runs.map((r) => {
+    const start = r[0].t;
+    const end = r[r.length - 1].t;
+    // the least-squares line through the run's pitch: its slope is the slide
+    const mt = r.reduce((t, f) => t + f.t, 0) / r.length;
+    const ms = r.reduce((t, f) => t + f.st, 0) / r.length;
+    const den = r.reduce((t, f) => t + (f.t - mt) ** 2, 0);
+    const slide = den > 0 ? r.reduce((t, f) => t + (f.t - mt) * (f.st - ms), 0) / den : 0;
+    return { start: r2(start), end: r2(end), seconds: end - start, hz: Math.round(55 * 2 ** (middle(r) / 12)), slide: Math.round(slide * 10) / 10 };
+  }).filter((x) => x.seconds >= n.noteSeconds - 1e-9 && Math.abs(x.slide) <= n.slideSemitonesASecond + 1e-9).map(({ seconds: _s, ...x }) => x);
+};
+
+/**
+ * What the rule of the hums' kind says of one take: the faults by line, none where it is a hum by the rule.
+ * `words`: the words the hearings got from the cut that are no laugh or breath syllable (speech-to-text, STATED by
+ * a tool; lib/words.mjs, `hearing`, its `got`); `seconds`: the cut's length; `rowSeconds`: the row's length as
+ * pipeline/sound/rest/first.json holds it, null where no code gives one. Pure.
+ */
+export const humFaults = ({ notes, bursts, words = [], seconds, rowSeconds = null }, n = HUM9) => {
+  const out = [];
+  if (words.length) out.push(`a word is heard (${words.join(", ")}; STATED by a tool): a hum holds none`);
+  if (notes.length < n.minNotes) out.push(`${notes.length} note${notes.length === 1 ? "" : "s"}, under ${n.minNotes}: a note is ${n.noteSeconds} s or more of voiced sound held within ${n.withinSemitones} of a semitone, not sliding over ${n.slideSemitonesASecond} semitones a second`);
+  const long = (bursts.gaps ?? []).filter((g) => g > n.maxSilenceSeconds + 1e-9);
+  if (long.length) out.push(`a silence of ${long.map((g) => g.toFixed(2)).join(", ")} s, over ${n.maxSilenceSeconds} s`);
+  if (rowSeconds === null || rowSeconds === undefined || !(Number(rowSeconds) > 0)) out.push("the row has no length written, so the whole cannot be read as inside it");
+  else if (seconds > Number(rowSeconds) + 1e-9) out.push(`the cut is ${Number(seconds).toFixed(2)} s, over the row's length of ${Number(rowSeconds).toFixed(2)} s`);
+  return out;
+};
+
+/** The check's line for a hum's cut (sound.mjs, the measure of a row bought alone). Never says how it sounds. */
+export const humLine = ({ notes, bursts, words = [], seconds, rowSeconds = null }, n = HUM9) => {
+  const faults = humFaults({ notes, bursts, words, seconds, rowSeconds }, n);
+  return {
+    name: HUM9.check,
+    pass: faults.length === 0,
+    detail: `MEASURED on the cut (${Number(seconds).toFixed(3)} s; the row's length ${rowSeconds ? `${Number(rowSeconds).toFixed(2)} s` : "not written"}): ${notes.length} note${notes.length === 1 ? "" : "s"}${notes.length ? ` (${notes.map((x) => `${x.hz} Hz ${x.start.toFixed(2)} to ${x.end.toFixed(2)} s`).join("; ")})` : ""}; ${burstsWords(bursts)}. ${faults.length ? `Not a hum by the rule: ${faults.join("; ")}` : `No line of the rule names it: no word heard, ${n.minNotes} notes or more, no silence over ${n.maxSilenceSeconds} s, the whole inside the row's length`} (${n.rule}). A note is a held pitch as counted; whether it is a tune is UNKNOWN`,
+  };
+};
+
+/**
+ * A row the script calls a breath (the lead's mail B4697 (3), Dec 8, 2026, 11:04 PM MT: "no pooled row of Vince
+ * that the script calls a breath reads over 5 pitched frames in 100"). The measure is the pitch tool's own
+ * (lib/pitch.mjs, voicedFrames): of the frames that sound (their loudest sample within the tool's silence line
+ * under the cut's peak), how many have a pitch found. It reads a number; it never says how a cut sounds.
+ */
+export const BREATH9 = {
+  rule: "the lead's mail B4697 (3), Dec 8, 2026, 11:04 PM MT",
+  name: "pitchedShare",
+  maxPitchedIn100: 5,
+  out: "pipeline/sound/rest/out-on-the-leads-word.json",
+};
+/** Does the script call the row a breath? `text`: the row's own text, or for a cue the text of the row it names too. */
+export const scriptCallsABreath = (...texts) => texts.some((t) => /\bbreath\b/i.test(String(t ?? "")));
+/** { sounding, pitched, in100 }: the frames of the cut that sound and those of them with a pitch found. Pure. */
+export const pitchedShare = (mono, rate, n = PITCH) => {
+  let top = 0;
+  for (let i = 0; i < mono.length; i++) top = Math.max(top, Math.abs(mono[i]));
+  if (!(top > 0)) return { sounding: 0, pitched: 0, in100: 0 }; // pure silence: no frame sounds
+  const line = top * 10 ** (-n.silenceDbUnderPeak / 20);
+  const len = Math.round(n.frameSeconds * rate);
+  const hop = Math.round(n.hopSeconds * rate);
+  let sounding = 0;
+  for (let at = 0; at + len <= mono.length; at += hop) {
+    let m = 0;
+    for (let i = 0; i < len; i++) m = Math.max(m, Math.abs(mono[at + i]));
+    if (m >= line) sounding++;
+  }
+  const pitched = voicedFrames(mono, rate, 0, mono.length / rate, n).length;
+  return { sounding, pitched, in100: sounding ? (100 * pitched) / sounding : 0 };
+};
+/** The words of the measure for a record or a list. Never says how the cut sounds. */
+export const pitchedWords = (s, b = BREATH9) =>
+  `${s.pitched} of ${s.sounding} sounding frames have a pitch found (${Math.round(s.in100)} in 100; the bar for a row the script calls a breath is ${b.maxPitchedIn100} in 100, ${b.rule}; MEASURED by ${b.name} of pipeline/sound/lib/noword.mjs on the pitch tool's own frames)`;
+/** The rows the lead took out of the game's list by name (`BREATH9.out`), [] when the file is not there. */
+export const outOnTheLeadsWord = (read) => {
+  const text = read(BREATH9.out);
+  return text ? JSON.parse(text).rows ?? [] : [];
 };

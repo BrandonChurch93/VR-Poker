@@ -166,9 +166,21 @@ beforeAll(async () => {
   await server.listen();
   base = `http://127.0.0.1:${port}`;
 }, 120000);
-afterAll(async () => {
+// B4241 (1), a TEST change, the same as tests/page.contextlost's (fc4f7f78) and tests/page.soundlist's
+// (d3731cbf): the browsers still open and the server are closed inside the last case's own body and its own limit when the
+// file is read whole; this hook then has nothing left to close. No limit is changed. Why: files of this shape
+// fell on "Hook timed out in 10000ms" in whole reads of the page group (Dec 8, 2026, the third reader's,
+// STATED by the lead); this file has not been seen to fall that way. A read that leaves the last case out
+// still closes here, under the hook's own limit.
+let closed = false;
+const closeAll = async () => {
+  if (closed) return;
+  closed = true;
   for (const browser of open) await browser.close().catch(() => {});
   await server?.close();
+};
+afterAll(async () => {
+  await closeAll();
 });
 
 describe("the page, by keyboard only", () => {
@@ -673,6 +685,8 @@ describe("the frame-time readout and the probe", () => {
       expect(after.note).toBe(copy.page.failedStart);
     } finally {
       await opened.page.context().browser()!.close();
+      // The last case: the close is inside this body and this case's limit (B4241 (1)).
+      await closeAll();
     }
   }, 120000);
 });

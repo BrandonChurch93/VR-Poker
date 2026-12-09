@@ -1,0 +1,36 @@
+The faces' two px counts by his own browser file tests/faces.vince-pick-teeth-slit.browser.test.ts, unchanged (C6.21 frame 40, both tiers, close and seat), at three poses written by hand (lead's B4411 B). A print: no gate,
+nothing committed in src/faces. Tool: pipeline/heads/vince/tripo/scratch/rr_dec8b/stick_px.sh at commit e2950de5ff3711d3a004e4dcbc6ce8475fb7a0cd, zero +changes. Tree: scratch merge 6ec74b974c6ceaba3aa2c74bb70cccab3ba83b76 with the faces' 70206af5d's change of
+src/faces laid on, the placed pair x: film c7ad6fb56ad7a72bbd654e74c56d9d18592bdc81, rough 83483fad785a2a51de3b094bd46f2ae5352e6b7e. headMirrored false. The stick's length is the file's 67 mm: the page draws the file.
+
+pose written:   Vince: { offsetM: [-0.01, 0.0045, -0.007], turnZRad: (8.5 * Math.PI) / 180 },
+vitest 1 in 140 s
+MEASURED B3962(2) film close (C6.21 f40, headPitch=-0.584 deg): upperToothPx=7297 slitPx=154 litStickOnTeethPx=32 slitLighterPx=0
+MEASURED B3962(2) film seat (C6.21 f40, headPitch=-0.584 deg): upperToothPx=2920 slitPx=134 litStickOnTeethPx=6 slitLighterPx=0
+MEASURED B3962(2) rough close (C6.21 f40, headPitch=-0.584 deg): upperToothPx=6695 slitPx=447 litStickOnTeethPx=0 slitLighterPx=0
+MEASURED B3962(2) rough seat (C6.21 f40, headPitch=-0.584 deg): upperToothPx=2771 slitPx=207 litStickOnTeethPx=0 slitLighterPx=0
+     ✓ B3962 (2) rough: close and seat show 0 lit stick px on teeth and 0 lighter px in inter-tooth slits 9ms
+     × B3962 (2) film seat: 0 lit stick px on teeth and 0 lighter px in inter-tooth slits 12ms
+     ✓ B3962 (2) film close: 0 lighter px in inter-tooth slits 1ms
+     × B3962 (2) film close: 0 lit stick px on upper teeth 4ms
+tree back
+
+pose written:   Vince: { offsetM: [-0.009, 0.0045, -0.007], turnZRad: (8.5 * Math.PI) / 180 },
+vitest 1 in 136 s
+MEASURED B3962(2) film close (C6.21 f40, headPitch=-0.584 deg): upperToothPx=7297 slitPx=154 litStickOnTeethPx=33 slitLighterPx=0
+MEASURED B3962(2) film seat (C6.21 f40, headPitch=-0.584 deg): upperToothPx=2920 slitPx=134 litStickOnTeethPx=6 slitLighterPx=0
+MEASURED B3962(2) rough close (C6.21 f40, headPitch=-0.584 deg): upperToothPx=6695 slitPx=447 litStickOnTeethPx=0 slitLighterPx=0
+MEASURED B3962(2) rough seat (C6.21 f40, headPitch=-0.584 deg): upperToothPx=2771 slitPx=207 litStickOnTeethPx=0 slitLighterPx=0
+     ✓ B3962 (2) rough: close and seat show 0 lit stick px on teeth and 0 lighter px in inter-tooth slits 3ms
+     × B3962 (2) film seat: 0 lit stick px on teeth and 0 lighter px in inter-tooth slits 5ms
+     ✓ B3962 (2) film close: 0 lighter px in inter-tooth slits 0ms
+     × B3962 (2) film close: 0 lit stick px on upper teeth 1ms
+tree back
+
+pose written:   Vince: { offsetM: [-0.009, 0.0003, -0.0085], turnZRad: (8.5 * Math.PI) / 180 },
+vitest 0 in 134 s
+MEASURED B3962(2) film close (C6.21 f40, headPitch=-0.584 deg): upperToothPx=7297 slitPx=154 litStickOnTeethPx=0 slitLighterPx=0
+MEASURED B3962(2) film seat (C6.21 f40, headPitch=-0.584 deg): upperToothPx=2920 slitPx=134 litStickOnTeethPx=0 slitLighterPx=0
+MEASURED B3962(2) rough close (C6.21 f40, headPitch=-0.584 deg): upperToothPx=6695 slitPx=447 litStickOnTeethPx=0 slitLighterPx=0
+MEASURED B3962(2) rough seat (C6.21 f40, headPitch=-0.584 deg): upperToothPx=2771 slitPx=207 litStickOnTeethPx=0 slitLighterPx=0
+ ✓ |browser| tests/faces.vince-pick-teeth-slit.browser.test.ts (4 tests) 132530ms
+tree back

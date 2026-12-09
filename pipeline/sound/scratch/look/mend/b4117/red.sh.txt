@@ -1,0 +1,17 @@
+#!/bin/sh
+# B4117 (6): one named wav moved aside for one run of each of the four files, then put back.
+cd /home/user/workspace/VR-Poker || exit 1
+D=/tmp/look/mend/b4117; A=out/work/sound/b4117/aside
+one() { # test file, wav
+  n=$(basename "$1" .test.ts); b=$(basename "$2")
+  sha256sum "$2" > "$D/$n.sha.before"
+  mv "$2" "$A/$b" || return 1
+  VRPOKER_AGENT=sound_owner_ninth NO_COLOR=1 npx vitest run --project unit "$1" > "$D/$n.red.log" 2>&1; echo $? > "$D/$n.red.exit"
+  mv "$A/$b" "$2"
+  sha256sum "$2" > "$D/$n.sha.after"
+}
+one tests/livesound.deal.test.ts audio/sfx/cuts/cards.deal.piece1.wav
+one tests/sound.headtrim.test.ts audio/voice/source/untrimmed/C11.13.wav
+one tests/sound.joinrule.test.ts audio/voice/source/peanut.note.wordless.wav
+one tests/livesound.levels.test.ts audio/sfx/cuts/bed.radio_static.piece1.wav
+touch $D/red.done

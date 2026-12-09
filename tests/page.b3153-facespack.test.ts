@@ -1,7 +1,7 @@
-import { execSync } from "node:child_process";
+import { distForThisTree, distOfTree } from "../tools/lib/diststamp.mjs";
 import fs from "node:fs";
 import path from "node:path";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { getFacesLaterPack, resetPackCaches } from "../src/core/packs";
 import { readLaughSound } from "../src/faces/laugh-sound";
 import { readPerformance } from "../src/faces/performance";
@@ -36,11 +36,32 @@ const walkJson = (dir: string): string[] => {
   return out;
 };
 
+// B4837: built anew also when the stamp beside dist is not the tree this runs on (before: only when a part was missing).
+function ensureDist(): void {
+  distForThisTree({
+    root: ROOT,
+    command: "VRP_SKIP_LOBBY_STILL=1 npm run build",
+    present: () => fs.existsSync(path.join(DIST, "packs", "manifest.json")),
+  });
+}
+
 describe("B3153 faces pack: trim dead sidecars + unused row metadata and split later-night rows", () => {
+  // B4837: the gate stands in a hook too, so that a build anew is not counted against a case's limit (240 s, the
+  // limit the building hooks of b2821, b3531, b3635 and b4045 have). The case below keeps its own gate line.
+  beforeAll(() => {
+    ensureDist();
+  }, 240_000);
+
+  // B4837: the folder these rows read is the tree's own. The stamp the build leaves beside dist names the commit
+  // and the uncommitted changes it was built from; this row is red when that is not the tree it runs on.
+  it("B4837: the dist these rows read was built from the tree they run on (its commit and its uncommitted changes, by the stamp beside dist)", () => {
+    const read = distOfTree({ root: ROOT });
+    expect(read.why).toBe("");
+    expect(read.ok).toBe(true);
+  });
+
   it("keeps pre-Sit-down faces pack <= 2.2 MB with only first-night rows and valid laugh sidecars, while preserving identical readPerformance and readLaughSound values for all 657 rows and 627 sidecars", () => {
-    if (!fs.existsSync(path.join(DIST, "packs", "manifest.json"))) {
-      execSync("VRP_SKIP_LOBBY_STILL=1 npm run build", { cwd: ROOT, stdio: "inherit" });
-    }
+    ensureDist();
     const manifest = JSON.parse(fs.readFileSync(path.join(DIST, "packs", "manifest.json"), "utf8")) as {
       faces: string | null;
       facesLater?: string | null;

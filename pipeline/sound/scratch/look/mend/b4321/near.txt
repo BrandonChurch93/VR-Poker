@@ -1,0 +1,29 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ |unit| tests/sound.thirdhold.test.ts (7 tests) 1762ms
+     ✓ the ship step ships the cut as the row's piece, and its entry and its lines say it is a cut and how; the take's file is not changed  1248ms
+ ✓ |unit| tests/sound.headcut.test.ts (7 tests) 2208ms
+     ✓ the ship step ships a cut that passes the kit's checks as the row's piece; its entry and its lines say it is a head cut, its two numbers and the ruling; the take's file is not changed  1015ms
+     ✓ with no row of the table for it, a take ships whole as before: the table is the one way a head is cut  652ms
+ ✓ |unit| tests/sound.gate.test.ts (9 tests) 1011ms
+ ✓ |unit| tests/sound.wordcuts.test.ts (27 tests) 1044ms
+     ✓ the ash's three cuts: the loudest sample over the mean and the share under 500 Hz, beside the manager's numbers  429ms
+ ✓ |unit| tests/sound.ship.test.ts (16 tests) 16429ms
+     ✓ a sound of one piece: both sets decode, hold the source's length and sound where it does  832ms
+     ✓ a row of several pieces: each piece's file is read back against its own cut of the source  1537ms
+     ✓ a take whose checks did not pass ships nothing (the lead, Dec 2, 2026, 1:31 AM MT)  953ms
+     ✓ a row bought one event a call: no row ships with fewer pieces than it keeps; its pieces ship within 1 dB of each other, each with its length and brightness (M15)  1955ms
+     ✓ a loop: the file that ships, wrapped or not, is read back against what it should hold  1142ms
+     ✓ a loop whose whole take fails only its two ends ships the stretch that passes, crossfaded, proven on both files, and is named to listen to first (kit/addenda/008, section 3.3)  1818ms
+     ✓ a voice cut: both sets are read back against the cut  791ms
+     ✓ a take that is turned down: the source is its cut in a folder named cuts, of the piece's length, at the level that ships  1962ms
+     ✓ a row of several pieces: one cut a piece, named <row>.piece<N>.wav, each with its two fades and of its piece's length  3085ms
+     ✓ a loop: the cut is the loop alone, of the loop's length, and a row shipped again leaves no cut of an earlier run behind  1206ms
+     ✓ a line: the cut under audio/voice/cuts is the source while it ships at its own level  702ms
+
+ Test Files  5 passed (5)
+      Tests  66 passed (66)
+   Start at  01:24:28
+   Duration  17.70s (transform 2.08s, setup 0ms, import 4.36s, tests 22.45s, environment 1ms)
+

@@ -1,0 +1,20 @@
+bed	play	fadeTicks 18	gain 0.501187	key bed.radio_static	rows 1
+bed	play	fadeTicks 30	gain 0.424768	key bed.neon	rows 125
+bed	play	fadeTicks 30	gain 0.501187	key bed.room_tone	rows 125
+bed	play	fadeTicks 30	gain 0.707946	key bed.fan_motor	rows 125
+bed	play	fadeTicks 30	gain 0.707946	key bed.street	rows 125
+bed	stop	fadeTicks 18	gain 0	key bed.radio_static	rows 1
+clip.buzz	play	fadeTicks 0	gain 1	key clip.buzz	rows 11
+clip.buzz	stop	fadeTicks 0	gain 1	key clip.buzz	rows 11
+clip.cut	play	fadeTicks 0	gain 1	key clip.cut	rows 7
+clip.cut	stop	fadeTicks 0	gain 1	key clip.cut	rows 7
+ext.blast	play	fadeTicks 0	gain 1	key ext.blast	rows 3
+ext.blast	stop	fadeTicks 0	gain 1	key ext.blast	rows 3
+flare.burn	play	fadeTicks 0	gain 1	key flare.burn	rows 1
+flare.burn	stop	fadeTicks 0	gain 1	key flare.burn	rows 1
+music key boombox.tape	play	fadeTicks 0	gain 1	key boombox.tape	rows 2
+music key boombox.tape	stop	fadeTicks 0	gain 1	key boombox.tape	rows 2
+music key radio	play	fadeTicks 0	gain 1	key radio	rows 127
+music key radio	stop	fadeTicks 3	gain 0	key radio	rows 3
+tape.hiss	play	fadeTicks 0	gain 1	key boombox.hiss	rows 2
+tape.hiss	stop	fadeTicks 0	gain 1	key boombox.hiss	rows 2

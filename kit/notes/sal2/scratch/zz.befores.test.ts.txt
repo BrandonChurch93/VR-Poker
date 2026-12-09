@@ -1,0 +1,37 @@
+// SCRATCH (not for commit): Donnie's `befores` at the tick the b707 row names (seed 2, tick 62796), the engine alone,
+// walked as tests/scene.sal.b707-sip-look walks it (night.first, capture, autoplay, k ticks a puppet step).
+import { it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { clockNumbers, config } from "../src/core/config";
+import { readTheList } from "../src/sound/testing/listread";
+import * as puppet from "../src/scenes/sal/puppet/system";
+
+it("befores", async () => {
+  await readTheList();
+  const k = clockNumbers(config).tickHz / config.clock.puppetStepHz;
+  const night = startNight({ preset: "night.first", seed: 2, mode: "capture", autoplay: true });
+  const world = night.engine.world;
+  const AT = Number(process.env.BEF_TICK ?? 62796);
+  const most: Record<string, [number, number]> = {};
+  const lens: string[] = [];
+  let printed = false;
+  while (!world.game.over && world.tick < AT + 600) {
+    night.engine.step(k);
+    for (const [name, slice] of Object.entries(world.men)) {
+      const n = (slice as { befores?: readonly unknown[] }).befores?.length ?? 0;
+      if (n > (most[name]?.[0] ?? 0)) most[name] = [n, world.tick];
+    }
+    const d = world.men.Donnie as unknown as { action: string; actionSince: number; before: unknown; befores: Record<string, unknown>[] };
+    if (world.tick >= AT - 40 * k && world.tick <= AT + 20 * k) lens.push(`${world.tick}:${d.befores.length}:${d.action}@${d.actionSince}`);
+    if (!printed && world.tick >= AT) {
+      printed = true;
+      console.log(
+        `BEF tick ${world.tick} (k ${k}): Donnie plays ${d.action} since ${d.actionSince}; befores ${d.befores.length}: ` +
+          d.befores.map((b, i) => `${i}: ${JSON.stringify(b)}`).join(" | "),
+      );
+    }
+  }
+  const p = puppet as unknown as Record<string, unknown>;
+  console.log(`BEFLENS tick:length:action@since ${lens.join(" ")}`);
+  console.log(`BEFMOST up to tick ${world.tick} (over ${world.game.over}): ${Object.entries(most).map(([n, [m, t]]) => `${n} ${m} (first at tick ${t})`).join("; ")}; BEFORES_STEPS ${String(p.BEFORES_STEPS)} BEFORES_MOST ${String(p.BEFORES_MOST)}`);
+}, 300_000);

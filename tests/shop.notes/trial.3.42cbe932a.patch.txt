@@ -1,0 +1,76 @@
+From 42cbe932abb6580000adfa89bbd96f0ad11894f4 Mon Sep 17 00:00:00 2001
+From: Brandon Church <200545962+BrandonChurch93@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 09:07:55 +0000
+Subject: [PATCH] TRIAL (on the cigar trial, B3204 (3)): a fast hand that
+ closes on Sal's cigar is both a slap and a hold of it, pinned in that order
+ (B3204 (5), B3229)
+
+Not named to the joiner; it rides above the cigar trial and reads it.
+The lead's B3204 (5): "write a row for it, red by name if it is red." The
+row asked for the grab alone, was red (a slap first) and was marked. The
+lead's B3229: "BOTH, as the rule is written. No new wait is added." So the
+row is a plain row that pins the order: hands.slap.sal once before the
+fingers close, hands.grab.cigar.sal once on the first tick they are closed.
+No mark is left by this commit. tests/shop.by-hands.test.ts alone.
+
+MEASURED Dec 7, 2026, 10:15 PM MT, night.later seed 1987, tick 30, the real
+wrist led 1,125 mm in 30 ticks (2.25 m/s): hands.slap.sal on the lead's
+tick 28 (moment H1.m01), hands.grab.cigar.sal on its tick 31 (moment
+H1.m16). The row also prints every line the talk started in the 340 ticks:
+H1.16 on the lead's tick 73, then H1.01 on its tick 221.
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>
+---
+ tests/shop.by-hands.test.ts | 36 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+
+diff --git a/tests/shop.by-hands.test.ts b/tests/shop.by-hands.test.ts
+index 07efadccd..c75c920c2 100644
+--- a/tests/shop.by-hands.test.ts
++++ b/tests/shop.by-hands.test.ts
+@@ -863,6 +863,42 @@ describe("the hand closes on a thing a man wears or has in his mouth (kit/13-SHO
+     const got = closedWhileHeHoldsIt();
+     expect(got.grabsInHisHand, got.told).toEqual([]);
+   });
++
++  // A HAND THAT COMES FAST TO HIS MOUTH AND CLOSES ON HIS CIGAR IS BOTH (the lead's B3229, Dec 7, 2026: "BOTH, as
++  // the rule is written. No new wait is added."): the slap on the tick the fast wrist enters his head's zone, the
++  // hold of his cigar on the tick the fingers close, each once. A pin of that order.
++  // First written as a row that asked for the grab alone (B3204 (5)) and SEEN FAILING 9:50 PM MT: the real wrist led
++  // 1,125 mm in 30 ticks, 2.25 m/s (FAST_HAND_MPS is 2); hands.slap.sal on the lead's tick 28, hands.grab.cigar.sal
++  // on its tick 31. Led in 50 ticks the same closing is the grab alone (the row above).
++  it("a hand led to Sal's mouth as drawn in 30 ticks (over FAST_HAND_MPS) that closes there is both: hands.slap.sal once before the fingers close, then hands.grab.cigar.sal once on the first tick they are closed", () => {
++    const n = nightByHands(null);
++    n.night.engine.step(30);
++    const to = mouthDrawn(n.world);
++    const wristOf = (): Vec3 | null => { const p = n.world.hands.more?.right?.real?.p; return p ? [p[0], p[1], p[2]] : null; };
++    const speedOf = (): number => { const v = n.world.hands.more?.right?.v; return v ? Math.hypot(v[0], v[1], v[2]) : 0; };
++    const began = wristOf();
++    n.leadAndClose("right", to, 30, 40);
++    const heard: { event: string; lead: number; moment: string | null }[] = [];
++    const lines: string[] = [];
++    let fastest = 0; let heldBack = 0; let seen = n.night.set.shop.dispatchedEvents().length;
++    for (let k = 0; k < 2 * 30 + 40 + 240; k++) {
++      const got = play(n, 1, null, "right");
++      if (k < 30) fastest = Math.max(fastest, speedOf());
++      heldBack += got.heldBack;
++      const all = n.night.set.shop.dispatchedEvents();
++      for (const e of all.slice(seen)) if (onAMan(e.event)) heard.push({ event: e.event, lead: k + 1, moment: e.moment ?? null });
++      seen = all.length;
++      for (const l of n.world.talk.started) lines.push(`${l.lineId} (${l.momentId ?? "no moment"}) on the lead's tick ${k + 1}`);
++    }
++    const far = began ? Math.hypot(to[0] - began[0], to[1] - began[1], to[2] - began[2]) : NaN;
++    const told = `the real wrist led ${(far * 1000).toFixed(0)} mm in 30 ticks to (${to.map((v) => v.toFixed(2)).join(", ")}), Sal's mouth as drawn, ${(far / (30 / config.clock.tickHz)).toFixed(2)} m/s by the lead and ${fastest.toFixed(2)} m/s at the fastest by world.hands.more.right.v; the fingers closed from the lead's tick 31 for 40 ticks; held back on ${heldBack} ticks; the shop heard: ${heard.map((h) => `${h.event} on the lead's tick ${h.lead} (moment ${h.moment ?? "none"})`).join("; ") || "nothing"}; every line the talk started in the 340 ticks: ${lines.join("; ") || "none"}`;
++    console.log(`MEASURED ${told}`);
++    expect(fastest, told).toBeGreaterThan(2);
++    expect(heard.map((h) => h.event), told).toEqual(["hands.slap.sal", "hands.grab.cigar.sal"]);
++    // The slap before any finger closes (the fingers close from the lead's tick 31); the grab on that first closed tick.
++    expect(heard[0]!.lead, told).toBeLessThanOrEqual(30);
++    expect(heard[1]!.lead, told).toBe(31);
++  });
+ });
+ 
+ describe("a peanut by hands (the talk's rows C6.m01 peanut.eat and C6.m05 peanut.in_glass)", () => {
+-- 
+2.53.0
+

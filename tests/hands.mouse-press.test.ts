@@ -249,12 +249,21 @@ describe("a press of the mouse hand stays on its arm (ruling B1275)", () => {
         // take his stacks by the mouse). The table the list is read from is the first thing's own table.
         const graspOf = (s: ThingShape) =>
           dist(graspPose(side, config, s).p, first.S);
-        const farStack = places
-          .filter((s) => s.kind === "stack")
-          .sort((a, b) => graspOf(b) - graspOf(a))[0];
+        // Of his stacks, those a press can take: none of his over it (a press on a stack that lies under another
+        // takes the top stack of that pile: the lead's B4132, tests/hands.mouse-pile.test.ts). Before B4132 this
+        // was the farthest of all his stacks, the lowest of a pile.
+        // (`places` holds one stack a place, the first, which is the lowest of a pile: the tops are read from the
+        // whole list.)
+        const stacksHere = tablePort
+          .all(first.world)
+          .filter((s) => s.kind === "stack" && pressReachesAsNow(tablePort, first.world, s, side));
+        const farStack = stacksHere
+          .filter((s) => !stacksHere.some((o) => o !== s && Math.hypot(o.p[0] - s.p[0], o.p[2] - s.p[2]) < 0.03 && o.p[1] > s.p[1] + 1e-6))
+          .sort((a, b) => graspOf(b) - graspOf(a))[0]!;
+        const firstStack = places.find((s) => s.kind === "stack");
         const own = places
-          .filter((s) => s.kind !== "stack" || s === farStack)
-          .map((s) => s.id);
+          .filter((s) => s.kind !== "stack" || s === firstStack)
+          .map((s) => (s.kind === "stack" ? farStack.id : s.id));
         expect(own.length).toBeGreaterThanOrEqual(5);
         expect(own.some((id) => id.startsWith("stack.You."))).toBe(true);
         for (const [i, id] of own.entries()) {
@@ -298,7 +307,8 @@ describe("a press of the mouse hand stays on its arm (ruling B1275)", () => {
 
       // the left hand holding one of the player's stacks, the mouse back on the right: the right takes them as before
       const busy = bench("left");
-      const stack = tablePort.playerMoney(busy.world)[0].id;
+      // the top stack of his piles (B4132: a press on a lower stack takes the top one; before it the first of his stacks)
+      const stack = [...tablePort.playerMoney(busy.world)].filter((m) => m.id.startsWith("stack.")).sort((a, b) => b.p[1] - a.p[1])[0]!.id;
       busy.aim(stack);
       busy.mouse.push(busy.world.tick, { type: "down" });
       for (let i = 0; i < 300 && busy.world.hands.left.holds !== stack; i++)

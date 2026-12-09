@@ -527,7 +527,7 @@ describe("the rows of a group with no kept file (M48): found by the tool, named 
   it("reads what a held row cost and which check it failed from the ledger's text", () => {
     expect(csvRows('a,"b, c",d\n"e ""f""",g\n')).toEqual([["a", "b, c", "d"], ['e "f"', "g"]]);
     const costs = heldCostsOf(ledger, ["cards.lost", "nobody"]);
-    expect(costs.get("cards.lost")).toEqual({ calls: 2, takes: 1, remakes: 1, creditsCharged: 66, failed: 2, checksNotPassed: ["one sound, no hole"], lines: [2, 4] });
+    expect(costs.get("cards.lost")).toEqual({ calls: 2, takes: 1, remakes: 1, thirds: 0, thirdsFailed: 0, creditsCharged: 66, failed: 2, checksNotPassed: ["one sound, no hole"], lines: [2, 4] });
     expect(costs.get("nobody")!.calls).toBe(0);
     expect(() => heldCostsOf("a,b\n1,2\n", ["x"])).toThrow(/no column/);
   });
@@ -566,10 +566,12 @@ describe("the rows of a group with no kept file (M48): found by the tool, named 
     expect(cardsOf(beds, timelineOf(beds.items, 30), "/tmp/x")[0].blocks[0].text).not.toContain("no kept file");
   });
 
-  it("with the sounds that ship today: the shop's two held rows, read from the ledger, and none in the seven delivered groups", () => {
+  // Until the lead's B3654 B (Dec 8, 2026) rocket.launch was the shop's second held row; its piece now ships as a
+  // cut of its third take (tests/sound.thirdhold), so the row has a file and is no longer held.
+  it("with the sounds that ship today: the shop's one held row, read from the ledger, and none in the seven delivered groups", () => {
     const plan = planOf(sounds, manifest);
     const held = Object.fromEntries(plan.map((g: any) => [g.key, g.held.map((r: any) => r.id)]));
-    expect(held).toEqual({ beds: [], cards: [], drinks: [], fire: [], small: [], room: [], hands: [], shop: ["tape.load", "rocket.launch"] });
+    expect(held).toEqual({ beds: [], cards: [], drinks: [], fire: [], small: [], room: [], hands: [], shop: ["tape.load"] });
     const text = readFileSync(join(repo, "audio", "LEDGER.csv"), "utf8");
     const costs = heldCostsOf(text, held.shop);
     // The numbers are the ledger's own: what this test holds is that they add up from its lines.
@@ -579,7 +581,7 @@ describe("the rows of a group with no kept file (M48): found by the tool, named 
       expect(c.calls).toBe(lines.length);
       expect(c.calls).toBeGreaterThan(0);
       expect(c.creditsCharged).toBe(lines.reduce((a: number, r: string[]) => a + Number(r[6]), 0));
-      expect(c.takes + c.remakes).toBe(c.calls);
+      expect(c.takes + c.remakes + c.thirds).toBe(c.calls); // a third take on the lead's word is its own count (B3628: rocket.launch has one)
       expect(heldWordsOf({ id }, c)).toContain(`${id}: waiting. Every take and its one remake failed the check "one sound, no hole"`);
     }
   });

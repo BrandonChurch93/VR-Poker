@@ -1,0 +1,53 @@
+#!/bin/sh
+# SCRATCH, never pushed (B3599; the lead's B4285 (4), B4393): the sound's tip merged on the joiner's pushed tip in
+# the working tree, laid by laytests.py as the joiner will lay it, read, and taken away again. NOTHING IS COMMITTED.
+#   sh merge.join.sh <the join's hash> <the sound's hash> <folder for the prints> [three]
+# "three" reads B446's three files too (about 4 minutes). The join's hash must be in the clone already (this
+# script fetches nothing). Every file written after the merge is staged before the abort; a failed abort falls
+# back to a hard reset of the detached scratch (the tree is checked clean first, so nothing of its own is lost).
+# It ends by printing the branch, the tip, the lines of status and whether a MERGE_HEAD stands (B4393 (4)).
+set -u
+cd /home/user/workspace/VR-Poker || exit 9
+J=$1; S=$2; D=$3; THREE=${4:-}; LAY=pipeline/sound/scratch/look/mend/b4393/laytests.py
+export VRPOKER_AGENT=sound_owner_ninth NO_COLOR=1
+mkdir -p $D; rm -f $D/merge.done
+back() {
+  git add tests/livesound.loader.test.ts tests/livesound.played.test.ts src/sound/PLAYED.md 2>/dev/null
+  git merge --abort 2>> $D/merge.err || { echo "abort failed, hard reset of the detached scratch"; git -c gc.auto=0 reset -q --hard HEAD; }
+  git -c gc.auto=0 checkout -q agent/pipeline-sound
+  echo "END: branch $(git rev-parse --abbrev-ref HEAD), tip $(git rev-parse HEAD), status lines $(git status --porcelain | wc -l), MERGE_HEAD stands: $([ -f .git/MERGE_HEAD ] && echo YES || echo no), free $(df -m . | tail -1 | awk '{print $4}') MiB"
+  TZ=America/Boise date '+%-I:%M:%S %p MT' > $D/merge.done
+}
+[ -z "$(git status --porcelain)" ] || { echo "tree not clean, nothing done"; touch $D/merge.done; exit 1; }
+git merge-base --is-ancestor $S HEAD || { echo "$S is not in the branch, nothing done"; touch $D/merge.done; exit 1; }
+echo "BEGIN $(TZ=America/Boise date '+%-I:%M:%S %p MT'): the sound's $S on the join's $J; free $(df -m . | tail -1 | awk '{print $4}') MiB"
+git -c gc.auto=0 checkout -q --detach $J || { echo "checkout failed"; touch $D/merge.done; exit 1; }
+git -c gc.auto=0 merge --no-commit --no-ff $S > $D/merge.log 2>&1; echo "merge exit $?"
+git diff --name-only --diff-filter=U > $D/merge.conflicts; echo "conflicts ($(wc -l < $D/merge.conflicts)): $(tr '\n' ' ' < $D/merge.conflicts)"
+for f in kit/CLOCK.json kit/PROGRESS.md; do grep -qx "$f" $D/merge.conflicts && git checkout --ours -- $f && git add $f; done
+for f in pipeline/faces/records/bake.json public/faces/index.json; do grep -qx "$f" $D/merge.conflicts && git checkout --theirs -- $f && git add $f; done
+if grep -qx tests/talk.siren.test.ts $D/merge.conflicts; then
+  git checkout --ours -- tests/talk.siren.test.ts
+  if python3 pipeline/sound/scratch/look/mend/b3885/layrow.py > $D/layrow.out 2>&1; then echo "tests/talk.siren: the join's, with the sound's row laid in ($(tail -1 $D/layrow.out | cut -c1-100))"; else git checkout --ours -- tests/talk.siren.test.ts; echo "tests/talk.siren: the join's alone (layrow.py did not fit)"; fi
+  git add tests/talk.siren.test.ts
+fi
+python3 $LAY --print > $D/lay.print.out 2>&1; echo "laytests.py --print: exit $?"
+LEFT=$(git diff --name-only --diff-filter=U | tr '\n' ' ')
+[ -z "$LEFT" ] || { echo "unmerged left: $LEFT; nothing read"; cat $D/lay.print.out | cut -c1-300; back; exit 1; }
+npx vitest run --project unit tests/livesound.loader > $D/loader.print.log 2>&1; echo "tests/livesound.loader, printing: vitest exit $?"
+grep -h "^MERGE " $D/loader.print.log
+L=$(grep -h "^MERGE last " $D/loader.print.log | head -1); MS=$(echo "$L" | awk '{print $3}'); PL=$(echo "$L" | awk '{print $4}')
+F=$(grep -h "^MERGE first " $D/loader.print.log | head -1 | awk '{print $3}'); ST=$(grep -h "^MERGE street " $D/loader.print.log | head -1 | cut -d' ' -f3-)
+if [ "$MS $PL $F $ST" = "177143 66 67 57 58 59 60" ]; then echo "the print is the script's PINS"; python3 $LAY > $D/lay.out 2>&1; echo "laytests.py: exit $?"
+else echo "THE PRINT IS NOT THE SCRIPT'S PINS (177143 66 67 57 58 59 60); laid with --pins from the print"; python3 $LAY --pins $MS $PL $F $ST > $D/lay.out 2>&1; echo "laytests.py --pins: exit $?"; fi
+cat $D/lay.out | cut -c1-260
+cp tests/livesound.loader.test.ts $D/livesound.loader.test.merge.ts.txt; cp tests/livesound.played.test.ts $D/livesound.played.test.merge.ts.txt; cp src/sound/PLAYED.md $D/PLAYED.merge.md
+echo "merged tree (git write-tree): $(git write-tree)"
+npx vitest run --project unit tests/livesound.loader tests/livesound.played tests/sound.businessmark tests/sound.headcut > $D/four.log 2>&1; echo "the four files (livesound.loader, livesound.played, sound.businessmark, sound.headcut): vitest exit $?"
+grep -hE "Test Files|     Tests |Unhandled" $D/four.log
+node src/sound/testing/played.mjs --check > $D/played.check.log 2>&1; echo "played.mjs --check: exit $?"
+npx tsc --noEmit -p . > $D/tsc.log 2>&1; echo "tsc on the merge: exit $?"
+if [ "$THREE" = "siren" ]; then for t in talk.siren; do
+  npx vitest run --project unit tests/$t > $D/$t.log 2>&1; echo "tests/$t on the merge: vitest exit $?; $(grep -hE '     Tests ' $D/$t.log | tr -s ' '); unhandled: $(grep -c Unhandled $D/$t.log)"
+done; fi
+back

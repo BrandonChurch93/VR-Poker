@@ -1,0 +1,4 @@
+seed 2, the list read: 2098 sound rows, the night ends in tick 71492; 1670 rows that play with no key and are no loop (154 of them table.fingertap); 0 such rows with no item on the list, not counted.
+the greatest count of such voices standing at once: 6, first at tick 18452: beads.click x1, money.push x1, table.fingertap x4
+of table.fingertap alone: 4, first at tick 17603
+without table.fingertap: 5, first at tick 4499: fan.tick x1, cards.deal x4

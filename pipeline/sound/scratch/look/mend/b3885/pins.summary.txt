@@ -1,0 +1,12 @@
+/tmp/look/mend/b3885/siren.red.log:7:     × the game alone: the chained sha256 of world.game of the same three nights, apart from the talk (B3923 (1)) 26542ms
+/tmp/look/mend/b3885/siren.red.log:20:⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+/tmp/look/mend/b3885/siren.red.log:23:AssertionError: seed 2, the chain of world.game alone: expected 'ea2edb93d2ecbb64' to be '0000000000000000' // Object.is equality
+/tmp/look/mend/b3885/siren.red.log:39: Test Files  1 failed (1)
+/tmp/look/mend/b3885/siren.red.log:40:      Tests  1 failed | 13 skipped (14)
+/tmp/look/mend/b3885/siren.red.log:42:   Duration  28.88s (transform 1.64s, setup 0ms, import 2.15s, tests 26.54s, environment 0ms)
+/tmp/look/mend/b3885/rowswhole.log:14:     × with the key false the three nights are the standing ones, no step waits at the gate and nothing of it is written 62968ms
+/tmp/look/mend/b3885/rowswhole.log:17:⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+/tmp/look/mend/b3885/rowswhole.log:20:AssertionError: seed 3, the chained sha256 of world.game and world.talk: expected 'a62cb5907cf039ee' to be '661d1469c24b88b1' // Object.is equality
+/tmp/look/mend/b3885/rowswhole.log:36: Test Files  1 failed (1)
+/tmp/look/mend/b3885/rowswhole.log:37:      Tests  1 failed | 2 passed (3)
+/tmp/look/mend/b3885/rowswhole.log:39:   Duration  231.70s (transform 1.39s, setup 0ms, import 1.93s, tests 229.53s, environment 0ms)

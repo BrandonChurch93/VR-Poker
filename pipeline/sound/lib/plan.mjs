@@ -77,7 +77,8 @@ export const unitState = (ledger, id, kind, take, paidRetries = 1, label = "take
   // rest9Guard's): its ledger row begins "third take of the row". It belongs to take 1 and is read after the remake.
   // Since the lead's ruling B2638 (Dec 7, 2026) a unit of the lines without a voice may come to a fourth and a
   // fifth take ("fourth take of the row", "fifth take of the row"): they are read as the third is.
-  const isThird = (r) => /^(third|fourth|fifth) take of the row\b/.test(r.note);
+  // The lead's rulings B3885 (3) and B4173 (2): a row may come to a sixth, a seventh and an eighth take, read so too.
+  const isThird = (r) => /^(third|fourth|fifth|sixth|seventh|eighth) take of the row\b/.test(r.note);
   const mine = ledger.filter((r) => r.row_id === id && r.kind === kind && (new RegExp(`\\b${label} ${take} of\\b`).test(r.note) || (label === "take" && Number(take) === 1 && isThird(r))));
   const spent = mine.reduce((t, r) => t + (num(r.credits_charged) ?? 0), 0);
   const good = mine.filter((r) => num(r.credits_charged) > 0 && !BAD.test(r.note));
@@ -380,4 +381,4 @@ export const keptTake = (stems, ledger) => {
  * and the takes of the laugh's calls of two rows: "peanut.note.wordless.wav" (kit/addenda/013) and
  * "peanut.note.laugh2.json" (the ninth owner's brief, Job 1), whose ledger row is "peanut.note".
  */
-export const keptFileId = (name) => name.replace(/(\.(take|piece)\d+(\.note)?(\.remake|\.third|\.fourth|\.fifth)?|(?<=\.note)\.(wordless|laugh\d+))?\.[a-z0-9]+$/i, "");
+export const keptFileId = (name) => name.replace(/(\.(take|piece)\d+(\.note)?(\.remake|\.third|\.fourth|\.fifth|\.sixth|\.seventh|\.eighth)?|(?<=\.note)\.(wordless|laugh\d+))?\.[a-z0-9]+$/i, "");

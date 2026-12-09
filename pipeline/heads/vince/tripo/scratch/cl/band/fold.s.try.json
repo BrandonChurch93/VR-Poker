@@ -1,0 +1,150 @@
+{
+ "what": "Neighbouring triangles of the upper lip at the laugh's still, by how far apart they stand (lead's B3447 (4): a row red before one trial in the laugh's shapes alone; neighbouring triangles stand closer than 20 degrees at the laugh's still). The pair's file is laid with what the page lays at that still (lip_fold_row.json: the shapes' weights and the head's place, read off the page) and seen by the still's eye; a small depth grid (fine times fine to a px) tells which triangle of the head's skin shows at each px. The upper lip's px are flat_patch_row.py's (skin before the line in lip_crest_lit.sh's paint, coloured in tri_paint.py's paint). A triangle counts when it shows on a px of the upper lip. (1) THE ROW: pairs of such triangles that share an edge (places taken as one across a seam) and whose own facings, as the points stand at the still, are more than apartOverDeg apart. THE BAR: 0 pairs. Beside it: how many of them stand that far apart at rest too, and the greatest and middle angle. (2) WHAT IT HAS TO DO WITH THE PATCHES, printed with no bar: flat_patch_row's pairs of neighbouring px across a triangle's edge, sorted by what the file says of the two triangles under them (neighbours within the angle, neighbours over it, sharing one point, not neighbours: one lies over or beside another, or the grid does not tell two triangles), each with how many pairs there are and how many step by more than flat_patch_row's levels on the lit still. Reads the stills, draws none. Writes \"zero +changes\" only when git status is empty.",
+ "commit": "8b3461e8c4813390b67a8e30696ab5dd7d512399",
+ "changes": "+changes",
+ "headMirrored": false,
+ "reads": {
+  "apartOverDeg": 20.0,
+  "fine": 3,
+  "barPairs": 0
+ },
+ "laid": {
+  "shapes": {
+   "eyeBlinkLeft": 0.0534,
+   "eyeLookDownLeft": 0.17875,
+   "eyeLookInLeft": 0.6476,
+   "eyeSquintLeft": 0.57,
+   "eyeBlinkRight": 0.0534,
+   "eyeLookDownRight": 0.17875,
+   "eyeLookOutRight": 0.44616,
+   "eyeSquintRight": 0.57,
+   "jawOpen": 0.5,
+   "mouthSmileLeft": 1,
+   "mouthSmileRight": 1,
+   "mouthLowerDownLeft": 0.5,
+   "mouthLowerDownRight": 0.5,
+   "mouthUpperUpLeft": 0.16,
+   "mouthUpperUpRight": 0.16,
+   "browInnerUp": 0.9,
+   "cheekSquintLeft": 0.5,
+   "cheekSquintRight": 0.5,
+   "noseSneerLeft": 0.11,
+   "noseSneerRight": 0.11
+  },
+  "says": "what the page lays on Vince's head at the laugh's still of lip_crest_lit.json (line C6.21, 60 ticks into the laugh that starts at tick 1,200; a blink of 0.053 stands in it), read off the page on the heads' commit b09bcdfe52a3adfe6f39c46996284419596c6aed with the base pair in hand (facings_trial/weights.sh: every shape's weight that is not 0 and the head's place in the room). lip_fold_row.py lays a pair's file with these and sees it by the still's eye.",
+  "jawOpen": "0.5 is what the page's own source lays in his laugh"
+ },
+ "laugh": "starts at tick 1,200, the still stands 60 ticks on; a blink of 0.053 stands in it",
+ "pair": {
+  "film": "9a42574320bb29b28731a0e3b805aec720f54071",
+  "rough": "8a8b419f0b25f33722ccd21276984643abbab22b"
+ },
+ "tiers": {
+  "film": {
+   "theUpperLipsPx": 14010,
+   "ofThemTheGridTellsATriangleFor": 14010,
+   "trianglesThatShow": 376,
+   "pairsOfThemThatShareAnEdge": 489,
+   "pairsOverTheAngleAtTheStill": 27,
+   "ofThemOverTheAngleAtRestToo": 16,
+   "pairsOverTheAngleAtRest": 26,
+   "angleAtTheStillDeg": {
+    "middle": 4.1,
+    "greatest": 105.6
+   },
+   "angleAtRestDeg": {
+    "middle": 4.1,
+    "greatest": 44.9
+   },
+   "thePxPairsAcrossATrianglesEdgeByKind": {
+    "neighboursWithinTheAngle": {
+     "pxPairs": 2380,
+     "ofThemThatStep": 84,
+     "share": 0.0353
+    },
+    "theGridDoesNotTellTwoTriangles": {
+     "pxPairs": 3316,
+     "ofThemThatStep": 142,
+     "share": 0.0428
+    },
+    "shareOnePointWithinTheAngle": {
+     "pxPairs": 87,
+     "ofThemThatStep": 5,
+     "share": 0.0575
+    },
+    "neighboursOverTheAngle": {
+     "pxPairs": 136,
+     "ofThemThatStep": 13,
+     "share": 0.0956
+    },
+    "shareOnePointOverTheAngle": {
+     "pxPairs": 19,
+     "ofThemThatStep": 5,
+     "share": 0.2632
+    },
+    "notNeighboursOneLiesOverOrBesideAnother": {
+     "pxPairs": 45,
+     "ofThemThatStep": 39,
+     "share": 0.8667
+    }
+   },
+   "jawOpenLaid": 0.5
+  },
+  "rough": {
+   "theUpperLipsPx": 11497,
+   "ofThemTheGridTellsATriangleFor": 11497,
+   "trianglesThatShow": 88,
+   "pairsOfThemThatShareAnEdge": 96,
+   "pairsOverTheAngleAtTheStill": 31,
+   "ofThemOverTheAngleAtRestToo": 10,
+   "pairsOverTheAngleAtRest": 17,
+   "angleAtTheStillDeg": {
+    "middle": 13.1,
+    "greatest": 142.5
+   },
+   "angleAtRestDeg": {
+    "middle": 9.1,
+    "greatest": 50.4
+   },
+   "thePxPairsAcrossATrianglesEdgeByKind": {
+    "neighboursWithinTheAngle": {
+     "pxPairs": 911,
+     "ofThemThatStep": 24,
+     "share": 0.0263
+    },
+    "shareOnePointWithinTheAngle": {
+     "pxPairs": 49,
+     "ofThemThatStep": 9,
+     "share": 0.1837
+    },
+    "theGridDoesNotTellTwoTriangles": {
+     "pxPairs": 1328,
+     "ofThemThatStep": 96,
+     "share": 0.0723
+    },
+    "neighboursOverTheAngle": {
+     "pxPairs": 264,
+     "ofThemThatStep": 46,
+     "share": 0.1742
+    },
+    "shareOnePointOverTheAngle": {
+     "pxPairs": 37,
+     "ofThemThatStep": 29,
+     "share": 0.7838
+    },
+    "notNeighboursOneLiesOverOrBesideAnother": {
+     "pxPairs": 48,
+     "ofThemThatStep": 47,
+     "share": 0.9792
+    }
+   },
+   "jawOpenLaid": 0.5
+  }
+ },
+ "bar": "0 pairs on each tier",
+ "met": false,
+ "notMet": [
+  "film: 27 of 489 pairs of neighbouring triangles that show on the upper lip stand more than 20 degrees apart at the laugh's still (16 of them at rest too; 105.6 degrees at the most) against 0",
+  "rough: 31 of 96 pairs of neighbouring triangles that show on the upper lip stand more than 20 degrees apart at the laugh's still (10 of them at rest too; 142.5 degrees at the most) against 0"
+ ]
+}

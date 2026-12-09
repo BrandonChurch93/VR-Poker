@@ -1,0 +1,17 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ |unit| tests/sound.platenight.test.ts (12 tests) 49801ms
+     ✓ ticks 0 to 19999, or to the night's end  7304ms
+     ✓ ticks 20000 to 39999, or to the night's end  6459ms
+     ✓ ticks 40000 to 59999, or to the night's end  6298ms
+     ✓ ticks 60000 to 79999, or to the night's end  6033ms
+     ✓ ticks 80000 to 99999, or to the night's end  6843ms
+     ✓ ticks 100000 to 119999, or to the night's end  853ms
+     ✓ the night is over, and no plate goes before its row's last sounding by more than the give  15919ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  21:38:36
+   Duration  52.14s (transform 1.66s, setup 0ms, import 2.14s, tests 49.80s, environment 0ms)
+

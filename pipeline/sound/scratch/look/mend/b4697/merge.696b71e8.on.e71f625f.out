@@ -1,0 +1,15 @@
+BEGIN 11:00:26 PM MT: the sound's 696b71e840df620fceba601c0e17709bce9b0f19 on the join's e71f625f898cfd13f413d68509579464282ce91a; free 5398 MiB
+merge exit 1
+conflicts (4): kit/CLOCK.json kit/PROGRESS.md pipeline/faces/records/bake.json public/faces/index.json 
+pipeline/faces/records/bake.json: the sound's side taken for this read (a made file of the faces' tool)
+public/faces/index.json: the sound's side taken for this read (a made file of the faces' tool)
+merged tree (git write-tree): 99ac990f1aa91bcb8be3039b3f326e722a7264b0
+tsc on the merge: exit 0
+tests/table.dealjoin on the merge: vitest exit 0;  Tests 5 passed (5);  Duration 82.14s (transf; unhandled: 0
+tests/shop.economy-stress on the merge: vitest exit 0;  Tests 12 passed (12);  Duration 91.75s (transf; unhandled: 0
+tests/hands.playthrough on the merge: vitest exit 0;  Tests 6 passed (6);  Duration 71.79s (transf; unhandled: 0
+six of the sound's files (livesound.loader, livesound.played, sound.businessmark, sound.headcut, sound.laughpool, talk.wordtimes): vitest exit 0
+ Test Files  6 passed (6)
+      Tests  58 passed (58)
+played.mjs --check: exit 0
+END: branch agent/pipeline-sound, tip 696b71e840df620fceba601c0e17709bce9b0f19, status lines 0, MERGE_HEAD stands: no, free 5398 MiB
