@@ -1,0 +1,125 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/line_px_triangles_shape.py",
+ "toolSha256": "4888db795b01bdfff5ae2f02bb9f016015e69692c9e67adbc7670d808b5576f1",
+ "how": "--trace is trace_box.py's trace of a still; --fold is corner_fold_at_the_hold.py's reading on that trace (its linePx.rows name\nthe line's px); --glb the head file the trace names (sha256 checked). FOR EACH triangle of the head draw that the trace names as\ndrawn at a line px (its three points as the trace names them): the line px drawn from it; its area in mm2 at rest; its three\nedges in mm; its WIDTH in mm (twice the area over the longest edge: the height on the longest edge); for each of its three\npoints the angle in deg between the point's NORMAL in the file and the triangle's flat normal at rest; the greatest angle\nbetween two of its points' normals. SAID IN ALL: the line px; how many are drawn from a triangle narrower than --thin-mm; how\nmany from a triangle with a point's normal over 30 and over 60 deg from its flat; how many from a triangle that is both\nnarrower than --thin-mm and has a normal over 30 deg off; and the same counts over ALL the skin triangles the trace names in\nits box (px drawn from the head's draw), for the comparison. numpy, glbio.py (one folder up).",
+ "says": "the standing fitted rough at the carried hold (k60, gl, 26.3), picture-left corner: the shape of the triangles the pale px are drawn from",
+ "still": {
+  "file": "k60F.rough.hold.png",
+  "sha256": "b5e7bf293c52eb0d393c25ce2a4ad94325dd4acaa600a17365af7b874381144e"
+ },
+ "head": {
+  "file": "w7.n.rough.glb",
+  "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+  "tier": "rough"
+ },
+ "thinMm": 1.0,
+ "linePx": {
+  "px": 5,
+  "fromATriangleNarrowerThanThinMm": 0,
+  "fromATriangleWithANormalOver30FromItsFlat": 3,
+  "over60": 1,
+  "narrowAndOver30": 0
+ },
+ "allSkinPxOfTheTracesBox": {
+  "px": 872,
+  "fromATriangleNarrowerThanThinMm": 78,
+  "fromATriangleWithANormalOver30FromItsFlat": 207,
+  "over60": 26,
+  "narrowAndOver30": 30
+ },
+ "skinTrianglesInTheTracesBox": 84,
+ "trianglesOfTheLinePx": [
+  {
+   "triangleRow": 2186,
+   "points": [
+    386,
+    355,
+    420
+   ],
+   "linePx": 2,
+   "areaMm2": 14.78,
+   "edgesMm": [
+    4.69,
+    6.35,
+    8.35
+   ],
+   "widthMm": 3.54,
+   "pointsNormalFromItsFlatDeg": [
+    46.5,
+    18.5,
+    31.4
+   ],
+   "greatestBetweenTwoPointsNormalsDeg": 29.4
+  },
+  {
+   "triangleRow": 3759,
+   "points": [
+    701,
+    6422,
+    744
+   ],
+   "linePx": 1,
+   "areaMm2": 3.41,
+   "edgesMm": [
+    4.38,
+    2.22,
+    6.16
+   ],
+   "widthMm": 1.11,
+   "pointsNormalFromItsFlatDeg": [
+    5.3,
+    4.9,
+    10.6
+   ],
+   "greatestBetweenTwoPointsNormalsDeg": 15.1
+  },
+  {
+   "triangleRow": 3769,
+   "points": [
+    447,
+    355,
+    419
+   ],
+   "linePx": 1,
+   "areaMm2": 4.33,
+   "edgesMm": [
+    5.55,
+    7.2,
+    2.15
+   ],
+   "widthMm": 1.2,
+   "pointsNormalFromItsFlatDeg": [
+    8.6,
+    28.4,
+    26.4
+   ],
+   "greatestBetweenTwoPointsNormalsDeg": 33.9
+  },
+  {
+   "triangleRow": 5768,
+   "points": [
+    6437,
+    742,
+    563
+   ],
+   "linePx": 1,
+   "areaMm2": 1.33,
+   "edgesMm": [
+    2.47,
+    1.08,
+    2.65
+   ],
+   "widthMm": 1.01,
+   "pointsNormalFromItsFlatDeg": [
+    141.6,
+    154.6,
+    24.5
+   ],
+   "greatestBetweenTwoPointsNormalsDeg": 160.0
+  }
+ ],
+ "checkout": {
+  "commit": "7eeed6ab97ea62b31391b7fc745a333295ba5577",
+  "filesThatDifferFromTheCommit": 0
+ }
+}

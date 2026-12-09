@@ -1,0 +1,131 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/thin_pale_line_px_by_part.py",
+ "toolSha256": "a55515d0f01f07092e0a1c92f287ba1b2491112d16fb2272b8400ff37c8933bc",
+ "says": "the standing fitted film at the carried hold (k60, gl, 26.3), picture-LEFT corner: the pale line row's reader in the row box moved 143 px left",
+ "how": "Lum is 0.2126 R + 0.7152 G + 0.0722 B of the still's 8-bit px. The box is read as px_by_part_in_a_box.py reads one (x0 to x1 - 1,\ny0 to y1 - 1). A LINE PX is a px of the box whose Lum stands --over or more over BOTH its neighbours across: the px left and right\nof it, or the px above and under it (whichever pair gives the greater least rise). For each line px the trace (trace_box.py's, of\nthe same still) names what the page draws there (the head's skin, a mouth's piece by number, another draw), and the same for its\ntwo neighbours across; with the head's own picture's colour there (the paint, no light) at the px and at the two neighbours. Said\nin all: the line px by kind; of the line px on the head's skin with both neighbours on the head's skin: the median rise as drawn\nand the median rise of the PAINT (the px's paint Lum less the mean of the two neighbours'), how many have a paint rise of half\nthe drawn rise or more (the paint itself is paler there), how many lie on another triangle than both neighbours, how many have a\nchannel at 255, how the triangle faces the camera against its neighbours' (median difference of facesTheCamera).",
+ "still": {
+  "file": "k60F.film.hold.png",
+  "sha256": "da68f724c88f40d6be78db2051564ff186eab6f028d3cf2bf948e91a30dc8f75"
+ },
+ "trace": {
+  "file": "k60.tr.film.left.json",
+  "head": {
+   "file": "w7.n.film.glb",
+   "sha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+   "tier": "film"
+  },
+  "shapesLaid": {
+   "mouthSmileLeft": 0.75,
+   "mouthSmileRight": 0.75,
+   "cheekSquintLeft": 0.5,
+   "cheekSquintRight": 0.5,
+   "mouthLowerDownLeft": 0.4,
+   "mouthLowerDownRight": 0.4,
+   "browOuterUpLeft": 0.34,
+   "browOuterUpRight": 0.38,
+   "browInnerUp": 0.36,
+   "jawOpen": 0.6,
+   "mouthUpperUpLeft": 0.22,
+   "mouthUpperUpRight": 0.22,
+   "eyeBlinkLeft": 0.0101,
+   "eyeLookDownLeft": 0.057,
+   "eyeLookOutLeft": 0.4317,
+   "eyeBlinkRight": 0.0101,
+   "eyeLookDownRight": 0.057,
+   "eyeLookInRight": 0.5954
+  },
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.827,
+    1.26,
+    0
+   ],
+   "fovDeg": 26.3
+  }
+ },
+ "box": [
+  715,
+  530,
+  750,
+  558
+ ],
+ "overLum": 12.0,
+ "pxOfTheBox": 980,
+ "linePx": 2,
+ "linePxByKind": {
+  "the mouth's piece 5": 1,
+  "the head's skin": 1
+ },
+ "linePxOnTheSkinWithBothNeighboursOnTheSkin": {
+  "px": 1,
+  "pxXFromTo": [
+   730,
+   730
+  ],
+  "pxYFromTo": [
+   544,
+   544
+  ],
+  "medianDrawnLum": 174.3,
+  "medianRiseOverTheirMeanAsDrawn": 15.6,
+  "medianPaintLum": 146.6,
+  "medianPaintRiseOverTheirMean": 5.2,
+  "withAPaintRiseOfHalfTheDrawnRiseOrMore": 0,
+  "onAnotherTriangleThanBoth": 1,
+  "withAChannelAt255": 0,
+  "medianFacesTheCameraOverTheirMean": -0.565
+ },
+ "rows": [
+  {
+   "px": [
+    730,
+    541
+   ],
+   "across": "left and right",
+   "drawnLum": 46.5,
+   "riseOverBothAsDrawn": 19.2,
+   "riseOverTheirMeanAsDrawn": 24.4,
+   "kind": "the mouth's piece 5",
+   "neighbours": [
+    "the mouth's piece 5",
+    "the mouth's piece 5"
+   ],
+   "triangle": "head 22270",
+   "channelAt255": false,
+   "paintLum": 245.0,
+   "paintRiseOverTheirMean": 0.0,
+   "onAnotherTriangleThanBoth": false,
+   "facesTheCameraOverTheirMean": 0.0
+  },
+  {
+   "px": [
+    730,
+    544
+   ],
+   "across": "left and right",
+   "drawnLum": 174.3,
+   "riseOverBothAsDrawn": 12.2,
+   "riseOverTheirMeanAsDrawn": 15.6,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 10161",
+   "channelAt255": false,
+   "paintLum": 146.6,
+   "paintRiseOverTheirMean": 5.2,
+   "onAnotherTriangleThanBoth": true,
+   "facesTheCameraOverTheirMean": -0.565
+  }
+ ],
+ "checkout": {
+  "commit": "7eeed6ab97ea62b31391b7fc745a333295ba5577",
+  "filesThatDifferFromTheCommit": 0
+ }
+}
