@@ -1,0 +1,52 @@
+// PROBE, never committed (taken out again): the lead's B4874 (3), bar (iii): among the pairs of orders, how
+// many leave the second no place at all on the felt. T's table at the start of a night as tests/table.serve.promises
+// makes it (emptyWorld, system.init, 2 ticks); order A served by the table's own serve and stepped to its rest
+// and 5 ticks on; then the table's own choice (orderChoice) for order B on that world: "felt" is a place,
+// anything else is no place at all. Every order of the menu that has a list of places (servePlacesOf), A and
+// B alike, A = B too: a second buy of the same.
+// NO_COLOR=1 npx vitest run --project unit tests/zz_pairs289.test.ts
+import { describe, it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx } from "../src/core/world";
+import { BOUGHT, boughtIds, orderChoice, orderKind, servePlacesOf, serveWayOf, system } from "../src/scenes/table";
+
+const clock = clockNumbers();
+const night = () => {
+  const world = emptyWorld(config, config.seed);
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+  system.init(world, ctx);
+  let tick = 0;
+  const step = (ticks = 1) => { for (let i = 0; i < ticks; i++, tick++) { world.tick = tick; system.step(world, stillInputs(tick, config), tick, ctx); world.shop.gone = []; } };
+  const slide = (uid: string, item: string) => { world.shop.serve = { uid, item, phase: "sliding", since: tick - 1 }; };
+  return { world, ctx, step, slide, tick: () => tick };
+};
+describe("zz pairs", () => {
+  it("print", () => {
+    const all = Object.keys(BOUGHT);
+    const items = all.filter((i) => servePlacesOf(i).length > 0);
+    const say: string[] = [];
+    say.push(`ZZP orders of the menu ${all.length}; with a list ${items.length} (without: ${all.filter((i) => !items.includes(i)).join(", ") || "none"}); pairs ${items.length * items.length}; the darts' outline ${(orderKind("darts")!.size[0] * 1000).toFixed(2)} mm, list ${servePlacesOf("darts").length}`);
+    const none: string[] = [];
+    const firstOn: string[] = [];
+    for (const a of items) {
+      const n = night();
+      n.step(2);
+      n.slide("bought.1", a);
+      n.step(1);
+      const made = boughtIds("bought.1", BOUGHT[a].count).map((id) => n.world.things.list.find((t) => t.id === id)!);
+      const way = serveWayOf(n.world.things.list, made[0])!;
+      firstOn.push(`${a}:${way.byFloor ? "floor" : "felt"}`);
+      n.step(way.restTick - way.fromTick + 6);
+      for (const b of items) {
+        const c = orderChoice(n.world.things.list, b);
+        if (!c || c.landing.on !== "felt") none.push(`${a} then ${b}`);
+      }
+    }
+    say.push(`ZZP the first order alone, where it lands: ${firstOn.join(" ")}`);
+    say.push(`ZZP pairs with no place at all for the second: ${none.length} of ${items.length * items.length}: ${none.join("; ") || "none"}`);
+    const withDarts = none.filter((p) => p.includes("darts"));
+    say.push(`ZZP of those, with the darts first or second: ${withDarts.length}: ${withDarts.join("; ") || "none"}`);
+    console.log(say.join("\n"));
+  }, 600000);
+});
