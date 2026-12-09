@@ -1,0 +1,10 @@
+copyOfF3 W 162 mid 158 top 121 crease 150 box {'x': [142, 174], 'y': [125, 146], 'lum': 135.1} band {'x': [142, 174], 'y': [123, 130], 'lum': 159.4} ratio 1.18 flat None
+filmLaughLit W 158 mid 159 top 153 crease 176 box {'x': [143, 175], 'y': [156, 173], 'lum': 163.7} band {'x': [143, 175], 'y': [155, 162], 'lum': 180.4} ratio 1.102 flat 0.969
+roughLaughLit W 150 mid 160 top 153 crease 175 box {'x': [145, 175], 'y': [156, 172], 'lum': 169.2} band {'x': [145, 175], 'y': [155, 162], 'lum': 194.0} ratio 1.147 flat 0.973
+filmLaughBoxOff W 158 mid 159 top 153 crease 176 box {'x': [143, 175], 'y': [156, 173], 'lum': 163.7} band {'x': [143, 175], 'y': [155, 162], 'lum': 180.4} ratio 1.102 flat None
+roughLaughBoxOff W 150 mid 160 top 153 crease 175 box {'x': [145, 175], 'y': [156, 172], 'lum': 169.2} band {'x': [145, 175], 'y': [155, 162], 'lum': 194.0} ratio 1.147 flat None
+filmRestLit W 158 mid 159 top 102 crease 127 box {'x': [143, 175], 'y': [106, 123], 'lum': 162.5} band {'x': [143, 175], 'y': [104, 111], 'lum': 192.1} ratio 1.182 flat 0.957
+roughRestLit W 150 mid 160 top 101 crease 127 box {'x': [145, 175], 'y': [105, 123], 'lum': 169.5} band {'x': [145, 175], 'y': [103, 110], 'lum': 207.5} ratio 1.224 flat 0.95
+filmRestBoxOff W 158 mid 159 top 102 crease 127 box {'x': [143, 175], 'y': [106, 123], 'lum': 162.5} band {'x': [143, 175], 'y': [104, 111], 'lum': 192.1} ratio 1.182 flat None
+roughRestBoxOff W 150 mid 160 top 101 crease 127 box {'x': [145, 175], 'y': [105, 123], 'lum': 169.5} band {'x': [145, 175], 'y': [103, 110], 'lum': 207.5} ratio 1.224 flat None
+reader exit 0
