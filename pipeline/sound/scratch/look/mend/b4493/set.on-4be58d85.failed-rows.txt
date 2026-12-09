@@ -1,0 +1,77 @@
+The whole set on 4be58d859533422528a2a5d361e4459c8c9b92fd, Dec 8, 2026, 8:19:39 to 8:30 PM MT (set-and-tools.sh). Exits: set 1, tools 1, tsc 0.
+set.log: Test Files  1 failed | 100 passed (101)
+set.log:      Tests  1 failed | 1315 passed | 1 skipped (1317)
+tools.log: Test Files  1 failed | 20 passed (21)
+tools.log:      Tests  1 failed | 301 passed (302)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/sound.gate.test.ts > the Phase 5 gate's table, counted again > the repo's record is this run's table, but for the line that holds the time
+AssertionError: audio/records/PHASE5-GATE.md is stale: run `node pipeline/sound/sound.mjs gate` and commit it: expected '\nWritten by `node pipeline/sound/sou…' to be '\nWritten by `node pipeline/sound/sou…' // Object.is equality
+
+- Expected
++ Received
+
+@@ -16,12 +16,12 @@
+  - Named not shipped by the manifest: `rocket.launch` take 2: take 2 (`rocket.launch.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in
+
+  ## 2. Rows that wait, with their planned cost
+
+  - The buy menu's sounds (group `shop`): 0 rows of 44, 0 calls (one call a take, or one event a call for a row of several pieces: Decision B19), 0.0 s. Not bought before Dec 2, 2026, 10:00 AM MT (STATED: the manager's call M7) and only on the lead's written word.
+- - At the measured price, 11.05 credits a second (the ledger): 0 credits. Projection: 25395 + 0 = 25395 of 26400.
++ - At the measured price, 11.05 credits a second (the ledger): 0 credits. Projection: 25356 + 0 = 25356 of 26400.
+- - At the stated price, 40 credits a second (`config/showcase.json`, `elevenlabs.statedPrices.soundCreditsPerSecond`): 0 credits. Projection: 25395 + 0 = 25395 of 26400.
++ - At the stated price, 40 credits a second (`config/showcase.json`, `elevenlabs.statedPrices.soundCreditsPerSecond`): 0 credits. Projection: 25356 + 0 = 25356 of 26400.
+  - Each row with its calls and its cost at the measured price:
+
+  | Row | Kind | Calls | Seconds in all | Credits at the measured price | At the stated price |
+  | --- | --- | --- | --- | --- | --- |
+
+@@ -67,13 +67,13 @@
+    - `camera.shot.take1.remake.wav`: failed check, one sound, no hole; format pcm_48000; account before 91031; charged by the API's header; the account dropped 0; kept camera.shot.take1.remake.wav; checks passed
+  - Described with fewer than three answers: pour.stream.take1.remake.wav, dice.floor.take1.remake.wav, dice.floor.take2.remake.wav.
+
+  ## 4. The ledger
+
+- - Rows (calls): 840. Credits charged, summed row by row: 25395. The last row's running total: 25395. They agree. Cap: 26400; at or under it.
++ - Rows (calls): 834. Credits charged, summed row by row: 25356. The last row's running total: 25356. They agree. Cap: 26400; at or under it.
+- - Rows that name a kept file: 838. Kept takes that ship and have no ledger row: 0.
++ - Rows that name a kept file: 832. Kept takes that ship and have no ledger row: 0.
+- - Credits to takes not kept (a take is kept if a file cut from it ships; kit/addenda/007, section 3.5), by the buying command's own count: 4164 of the 25395 spent, in 117 ledger rows.
++ - Credits to takes not kept (a take is kept if a file cut from it ships; kit/addenda/007, section 3.5), by the buying command's own count: 4125 of the 25356 spent, in 111 ledger rows.
+
+  ## 5. The music lines
+
+  - `CREDITS.md` names 5 of the 5 shipped music files by title. The Credits page of the game is not this folder's and is not measured here: UNKNOWN.
+
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/tools.media.test.ts > clip > draws a short clip in two runs: the first stops after one chunk, the second uses it again; H.264 in MP4 with AAC, every frame there, the frames deleted
+AssertionError: Clip failed: Only 4.9 GB of disk is free; work.freeDiskGb asks for 5.: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/tools.media.test.ts:814:35
+    812|     const args = ["--preset", "phase0.still", "--seconds", "0.5", "--t…
+    813|     const first = tool("clip", ...args, "--max-chunks", "1");
+    814|     expect(first.code, first.err).toBe(0);
+       |                                   ^
+    815|     expect(first.out).toContain("1 of 2 chunks are done");
+    816|     expect(existsSync(join(clips, `${name}.mp4`))).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 20 passed (21)
+
+Read again alone on f21a4dcaa1c5d11ed77f9ff3ab854c46f275b0ba (tests/sound.gate tests/tools.media), 8:31 PM MT:
+ FAIL  |unit| tests/tools.media.test.ts > clip > draws a short clip in two runs: the first stops after one chunk, the second uses it again; H.264 in MP4 with AAC, every frame there, the frames deleted
+AssertionError: Clip failed: Only 4.9 GB of disk is free; work.freeDiskGb asks for 5.: expected 1 to be +0 // Object.is equality
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 40 passed (41)

@@ -1,0 +1,68 @@
+import { it } from "vitest";
+import type { Thing, World } from "../src/core/world";
+import { startNight } from "../src/capture/worldtake";
+
+it("ticks of a man's stack", () => {
+  const tally: Record<string, Record<string, number>> = {};
+  const add = (k: string, v: string) => { (tally[k] ??= {})[v] = ((tally[k] ??= {})[v] ?? 0) + 1; };
+  let all = 0;
+  for (const seed of [2, 1987]) {
+    const night = startNight({ preset: "night.first" as never, seed, mode: "capture", autoplay: true });
+    const world = (): World => night.engine.world as World;
+    type Open = { T: number; seat: string; stacks: number; first: number | null; ids: string[]; moved: Record<string, boolean>; landed: number | null; last: Record<string, string> };
+    const open: Open[] = [];
+    let potWas = world().game.view?.potStacks ?? 0;
+    let soundsSeen = 0;
+    for (let n = 0; n < 400000 && !world().game.over; n++) {
+      night.engine.step(1);
+      const w = world();
+      const T = w.tick - 1;
+      const pot = w.game.view?.potStacks ?? 0;
+      const sounds = w.sound.events.slice(soundsSeen);
+      soundsSeen = w.sound.events.length;
+      for (const e of w.game.happenings as any[]) {
+        if ((e.kind !== "move" && e.kind !== "ante_paid") || !(e.stacks > 0) || (e.seat !== "Vince" && e.seat !== "Donnie")) continue;
+        all++;
+        add("the pot's number (world.game.view.potStacks) on the game's tick T", pot !== potWas ? "changed on T" : "not changed on T");
+        const s = sounds.filter((r) => r.id === "money.push" && r.source === `seat:${e.seat}`);
+        add("a money.push row of his seat in world.sound.events", s.length ? `added on T with tick T${s[0]!.tick - T >= 0 ? "+" : ""}${s[0]!.tick - T}` : "none on T");
+        add("his action (world.men.<man>.actionSince) as it stood after T", `began on T${(w.men as any)[e.seat].actionSince - T >= 0 ? "+" : ""}${Math.max(-9, (w.men as any)[e.seat].actionSince - T)}${(w.men as any)[e.seat].actionSince - T < -9 ? " or older" : ""}`);
+        add("a stack of his stamped on T", (w.things.list as Thing[]).some((t) => t.data?.mvSeat === e.seat && Number(t.data.mvFirst) >= T) ? "yes" : "no");
+        open.push({ T, seat: e.seat, stacks: e.stacks, first: null, ids: [], moved: {}, landed: null, last: {} });
+      }
+      potWas = pot;
+      for (const o of open) {
+        if (o.first === null) {
+          const mine = (w.things.list as Thing[]).filter((t) => t.data?.mvSeat === o.seat && Number(t.data.mvFirst) > o.T && ["ante", "bet", "call", "raise"].includes(String(t.data.mvKind)));
+          if (mine.length) {
+            o.first = Number(mine[0]!.data.mvFirst);
+            o.ids = mine.map((t) => t.id);
+            add("the stamp's first tick (thing.data.mvFirst)", `T+${o.first - o.T}`);
+            add("the stamp is first in the world after tick", `T+${T - o.T}`);
+          } else if (T - o.T > 5) { add("the stamp's first tick (thing.data.mvFirst)", "none within 5 ticks"); o.first = -1; o.landed = -1; }
+        }
+        if (o.first !== null && o.first >= 0 && o.landed === null) {
+          let rest = true;
+          for (const id of o.ids) {
+            const t = (w.things.list as Thing[]).find((g) => g.id === id);
+            if (!t) continue;
+            const at = `${t.p[0].toFixed(5)},${t.p[1].toFixed(5)},${t.p[2].toFixed(5)}`;
+            if (o.last[id] !== undefined && o.last[id] !== at) o.moved[id] = true;
+            if (!o.moved[id] || o.last[id] !== at) rest = false;
+            o.last[id] = at;
+          }
+          if (rest) {
+            o.landed = T - 1;
+            const d = o.landed - o.T;
+            add("the last tick on which a stack of the move changed place (it lies from then)", `T+${Math.floor(d / 10) * 10} to T+${Math.floor(d / 10) * 10 + 9}`);
+            const row = (w.things.list as Thing[]).find((g) => g.id === o.ids[0]);
+            add("the stack's spot once it lies", String(row?.data?.spot ?? row?.owner ?? "?"));
+          } else if (T - o.T > 1200) { o.landed = -1; add("the last tick on which a stack of the move changed place (it lies from then)", "not within 1200 ticks"); }
+        }
+      }
+      for (let i = open.length - 1; i >= 0; i--) if (open[i]!.landed !== null) open.splice(i, 1);
+      for (const r of w.things.happened as any[]) if (r.what === "landed" && String(r.id).includes("stack")) add("a 'landed' row of world.things.happened for a stack", "seen");
+    }
+  }
+  console.log(`ZZT ${all} moves with stacks by Vince and Donnie (night.first, seeds 2 and 1987, to the night's end)\n` + Object.entries(tally).map(([k, v]) => `ZZT ${k}: ${Object.entries(v).sort((a, b) => b[1] - a[1]).map(([x, n]) => `${x} ${n}`).join("; ")}`).join("\n"));
+}, 900000);

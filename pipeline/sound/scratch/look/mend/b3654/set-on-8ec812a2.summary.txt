@@ -1,0 +1,8 @@
+The set on the local cut 8ec812a2bc092b66a72c4d821993d0a31eae3ad4 (ended 7:24 AM MT, Dec 8)
+set exit 0; tools exit 0; tsc exit 0
+ Test Files  98 passed (98)
+      Tests  1268 passed | 1 skipped (1269)
+   Duration  507.28s (transform 7.01s, setup 0ms, import 336.71s, tests 805.78s, environment 10ms)
+ Test Files  21 passed (21)
+      Tests  302 passed (302)
+   Duration  81.76s (transform 2.48s, setup 0ms, import 6.64s, tests 175.17s, environment 2ms)

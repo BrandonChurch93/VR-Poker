@@ -1,0 +1,167 @@
+== eight.e568.json tests 43 passed 34 failed 9 pending 0
+  scene.sal.b2611-brow-holes.browser | passed  | film f103: close 13.3 deg skin-px inside filled brow outline <= 4.10% of brow px; seat 70 deg < | 
+  scene.sal.b2611-brow-holes.browser | passed  | film d210: close 13.3 deg skin-px inside filled brow outline <= 4.10% of brow px; seat 70 deg < | 
+  scene.sal.b2611-brow-holes.browser | passed  | rough f103: close 13.3 deg skin-px inside filled brow outline <= 4.10% of brow px; seat 70 deg  | 
+  scene.sal.b2611-brow-holes.browser | failed  | NOT MET (B2865): rough d210: close 13.3 deg skin-px inside filled brow outline <= 4.10% of brow | Error: Expect test to fail
+  scene.sal.b2617-laugh-eye-opening.browser | passed  | rough: F1.03 f124 close 13.3 deg (dart=0) eye opening slant <= 0 deg and mid height in [16.0%,  | 
+  scene.sal.b2617-laugh-eye-opening.browser | passed  | rough: F1.03 f124 laugh glint >= 220/255 with readTheList() (B2682) | 
+  scene.sal.b2617-laugh-eye-opening.browser | failed  | film: F1.03 f124 close 13.3 deg (dart=0) eye opening slant <= 0 deg and mid height in [16.0%, 2 | AssertionError: expected [ …(2) ] to deeply equal []
+  scene.sal.b2617-laugh-eye-opening.browser | passed  | film: F1.03 f124 laugh glint >= 220/255 with readTheList() (B2682) | 
+  scene.sal.b707-sip-look | passed  | eases look out over grab-6..grab, holds nil on grab..back, eases in over back..back+6, and keep | 
+  scene.sal.b707-sip-look | passed  | seed 1987 ticks 0..22500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= | 
+  scene.sal.b707-sip-look | passed  | seed 1987 ticks 22500..45000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut spee | 
+  scene.sal.b707-sip-look | passed  | seed 1987 ticks 45000..67500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut spee | 
+  scene.sal.b707-sip-look | passed  | seed 1987 ticks 67500..90000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut spee | 
+  scene.sal.b707-sip-look | passed  | seed 1987 ticks 90000..end (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed  | 
+  scene.sal.b707-sip-look | passed  | seed 2 ticks 0..22500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= wh | 
+  scene.sal.b707-sip-look | passed  | seed 2 ticks 22500..45000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed < | 
+  scene.sal.b707-sip-look | passed  | seed 2 ticks 45000..end (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <=  | 
+  scene.sal.b707-sip-look | passed  | seed 3 ticks 0..22500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= wh | 
+  scene.sal.b707-sip-look | passed  | seed 3 ticks 22500..45000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed < | 
+  scene.sal.b707-sip-look | passed  | seed 3 ticks 45000..67500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed < | 
+  scene.sal.b707-sip-look | passed  | seed 3 ticks 67500..90000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed < | 
+  scene.sal.b707-sip-look | passed  | seed 3 ticks 90000..end (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <=  | 
+  scene.sal.b707-sip-look | failed  | the longest list of befores in the three nights is under the most it may hold (16) | AssertionError: seed 2: the longest list, Donnie at tick 62796: expected 16 to be less than 16
+  scene.sal.b707-sip-look | passed  | the rule keeps 16 starts that fall inside each other's mix, and keeps the newest 16 where a 17t | 
+  scene.sal.lid-edge-and-glint | passed  | rough: lower-lid and outer-corner albedo has 0 bright specks (>150 lum) and matte upward shelf | 
+  scene.sal.lid-edge-and-glint | passed  | film: lower-lid and outer-corner albedo has 0 bright specks (>150 lum) and matte upward shelf | 
+  scene.sal.lid-edge-and-glint | passed  | rough: lower-lid and outer-corner normal map has no extreme bake spikes (>75 dev) | 
+  scene.sal.lid-edge-and-glint | passed  | rough: outer-corner box has 0 pale specks (>145 lum; skin reading printed) and rough holds matt | 
+  scene.sal.lid-edge-and-glint | failed  | film: outer-corner box has 0 pale specks (>145 lum; skin reading printed) and rough holds matte | AssertionError: expected 1 to be +0 // Object.is equality
+  scene.sal.lid-edge-and-glint | passed  | film: viewer-right (eyeball_L) upper-lid clearance matches viewer-left (eyeball_R) within 0.15  | 
+  scene.sal.lid-edge-and-glint | passed  | rough: look-at-cards L vs R eye openings match within 0.80 mm across zero/quarter/half floors a | 
+  scene.sal.lid-edge-and-glint | passed  | film: look-at-cards L vs R eye openings match within 0.80 mm across zero/quarter/half floors an | 
+  scene.sal.lid-rim.browser | failed  | at rest, look at his cards, and blink half, rough lower-lid rim lightest px is at most 15 level | AssertionError: expected [ Array(1) ] to deeply equal []
+  scene.sal.lip-rim | failed  | film: no two edge-joined lower-lip vertices part by more than 3.0 mm at jawOpen 1 (baseline e8c | AssertionError: expected 5.14 to be less than or equal to 3
+  scene.sal.lip-rim | failed  | rough: no two edge-joined lower-lip vertices part by more than 3.0 mm at jawOpen 1 (baseline e8 | AssertionError: expected 8.19 to be less than or equal to 3
+  scene.sal.lip-rim | passed  | film: 0 px of mouth dark between upper-lip inner strip and rim at rest, smile, and laugh peak | 
+  scene.sal.lip-rim | passed  | rough: 0 px of mouth dark between upper-lip inner strip and rim at rest, smile, and laugh peak | 
+  scene.sal.lip-rim | passed  | film: 0 lip-skin islands stand apart (> 1.5 mm) from lip at jawOpen 1 | 
+  scene.sal.lip-rim | passed  | rough: 0 lip-skin islands stand apart (> 1.5 mm) from lip at jawOpen 1 | 
+  scene.sal.lower-lip-step.browser | failed  | steepest 8-column fall and RMS off best 2nd-degree curve stay within scaled copy bars (6 px / 0 | AssertionError: F1.03 f124 film steepest 8-col fall: expected 10 to be less than or equal to 7.9
+  scene.sal.rough-lid-dots-and-crease | passed  | B2474 (3)(a): rough outer upper-lid albedo has 0 dark dot dips (> 6 lum below 5x5 median) and s | 
+  scene.sal.rough-lid-dots-and-crease | failed  | B2474 (3)(b): rough upper-lid meeting rim carries a dark lash-line crease (p10 <= 98 lum, contr | AssertionError: rough L rim p10 lum: expected 129.6586 to be less than or equal to 98
+  scene.sal.rough-lid-dots-and-crease | passed  | B2474 (3)(c): seat-distance (1x = 70 deg) eye opening decreases monotonically across w = 0.25,  | 
+== six.be55fc0b.json tests 25 passed 24 failed 1 pending 0
+  scene.sal.b2611-brow-holes.browser | passed  | film f103: close 13.3 deg skin-px inside filled brow outline <= 4.10% of brow px; seat 70 deg < | 
+  scene.sal.b2611-brow-holes.browser | passed  | film d210: close 13.3 deg skin-px inside filled brow outline <= 4.10% of brow px; seat 70 deg < | 
+  scene.sal.b2611-brow-holes.browser | passed  | rough f103: close 13.3 deg skin-px inside filled brow outline <= 4.10% of brow px; seat 70 deg  | 
+  scene.sal.b2611-brow-holes.browser | failed  | NOT MET (B2865): rough d210: close 13.3 deg skin-px inside filled brow outline <= 4.10% of brow | Error: Expect test to fail
+  scene.sal.b2617-laugh-eye-opening.browser | passed  | rough: F1.03 f124 close 13.3 deg (dart=0) eye opening slant <= 0 deg and mid height in [16.0%,  | 
+  scene.sal.b2617-laugh-eye-opening.browser | passed  | rough: F1.03 f124 laugh glint >= 220/255 with readTheList() (B2682) | 
+  scene.sal.b2617-laugh-eye-opening.browser | passed  | film: F1.03 f124 close 13.3 deg (dart=0) eye opening slant <= 0 deg and mid height in [16.0%, 2 | 
+  scene.sal.b2617-laugh-eye-opening.browser | passed  | film: F1.03 f124 laugh glint >= 220/255 with readTheList() (B2682) | 
+  scene.sal.lid-edge-and-glint | passed  | rough: lower-lid and outer-corner albedo has 0 bright specks (>150 lum) and matte upward shelf | 
+  scene.sal.lid-edge-and-glint | passed  | film: lower-lid and outer-corner albedo has 0 bright specks (>150 lum) and matte upward shelf | 
+  scene.sal.lid-edge-and-glint | passed  | rough: lower-lid and outer-corner normal map has no extreme bake spikes (>75 dev) | 
+  scene.sal.lid-edge-and-glint | passed  | rough: outer-corner box has 0 pale specks (>145 lum; skin reading printed) and rough holds matt | 
+  scene.sal.lid-edge-and-glint | passed  | film: outer-corner box has 0 pale specks (>145 lum; skin reading printed) and rough holds matte | 
+  scene.sal.lid-edge-and-glint | passed  | film: viewer-right (eyeball_L) upper-lid clearance matches viewer-left (eyeball_R) within 0.15  | 
+  scene.sal.lid-edge-and-glint | passed  | rough: look-at-cards L vs R eye openings match within 0.80 mm across zero/quarter/half floors a | 
+  scene.sal.lid-edge-and-glint | passed  | film: look-at-cards L vs R eye openings match within 0.80 mm across zero/quarter/half floors an | 
+  scene.sal.lip-rim | passed  | film: no two edge-joined lower-lip vertices part by more than 3.0 mm at jawOpen 1 (baseline e8c | 
+  scene.sal.lip-rim | passed  | rough: no two edge-joined lower-lip vertices part by more than 3.0 mm at jawOpen 1 (baseline e8 | 
+  scene.sal.lip-rim | passed  | film: 0 px of mouth dark between upper-lip inner strip and rim at rest, smile, and laugh peak | 
+  scene.sal.lip-rim | passed  | rough: 0 px of mouth dark between upper-lip inner strip and rim at rest, smile, and laugh peak | 
+  scene.sal.lip-rim | passed  | film: 0 lip-skin islands stand apart (> 1.5 mm) from lip at jawOpen 1 | 
+  scene.sal.lip-rim | passed  | rough: 0 lip-skin islands stand apart (> 1.5 mm) from lip at jawOpen 1 | 
+  scene.sal.rough-lid-dots-and-crease | passed  | B2474 (3)(a): rough outer upper-lid albedo has 0 dark dot dips (> 6 lum below 5x5 median) and s | 
+  scene.sal.rough-lid-dots-and-crease | passed  | B2474 (3)(b): rough upper-lid meeting rim carries a dark lash-line crease (p10 <= 98 lum, contr | 
+  scene.sal.rough-lid-dots-and-crease | passed  | B2474 (3)(c): seat-distance (1x = 70 deg) eye opening decreases monotonically across w = 0.25,  | 
+== six.c7098923.json tests 26 passed 19 failed 7 pending 0
+  scene.sal.b2611-brow-holes.browser | passed  | film f103: close 13.3 deg skin-px inside filled brow outline <= 4.10% of brow px; seat 70 deg < | 
+  scene.sal.b2611-brow-holes.browser | passed  | film d210: close 13.3 deg skin-px inside filled brow outline <= 4.10% of brow px; seat 70 deg < | 
+  scene.sal.b2611-brow-holes.browser | passed  | rough f103: close 13.3 deg skin-px inside filled brow outline <= 4.10% of brow px; seat 70 deg  | 
+  scene.sal.b2611-brow-holes.browser | failed  | NOT MET (B2865): rough d210: close 13.3 deg skin-px inside filled brow outline <= 4.10% of brow | Error: Expect test to fail
+  scene.sal.b2617-laugh-eye-opening.browser | passed  | rough: F1.03 f124 close 13.3 deg (dart=0) eye opening slant <= 0 deg and mid height in [16.0%,  | 
+  scene.sal.b2617-laugh-eye-opening.browser | passed  | rough: F1.03 f124 laugh glint >= 220/255 with readTheList() (B2682) | 
+  scene.sal.b2617-laugh-eye-opening.browser | failed  | film: F1.03 f124 close 13.3 deg (dart=0) eye opening slant <= 0 deg and mid height in [16.0%, 2 | AssertionError: expected [ …(2) ] to deeply equal []
+  scene.sal.b2617-laugh-eye-opening.browser | passed  | film: F1.03 f124 laugh glint >= 220/255 with readTheList() (B2682) | 
+  scene.sal.lid-edge-and-glint | passed  | rough: lower-lid and outer-corner albedo has 0 bright specks (>150 lum) and matte upward shelf | 
+  scene.sal.lid-edge-and-glint | passed  | film: lower-lid and outer-corner albedo has 0 bright specks (>150 lum) and matte upward shelf | 
+  scene.sal.lid-edge-and-glint | passed  | rough: lower-lid and outer-corner normal map has no extreme bake spikes (>75 dev) | 
+  scene.sal.lid-edge-and-glint | passed  | rough: outer-corner box has 0 pale specks (>145 lum; skin reading printed) and rough holds matt | 
+  scene.sal.lid-edge-and-glint | failed  | film: outer-corner box has 0 pale specks (>145 lum; skin reading printed) and rough holds matte | AssertionError: expected 1 to be +0 // Object.is equality
+  scene.sal.lid-edge-and-glint | passed  | film: viewer-right (eyeball_L) upper-lid clearance matches viewer-left (eyeball_R) within 0.15  | 
+  scene.sal.lid-edge-and-glint | passed  | rough: look-at-cards L vs R eye openings match within 0.80 mm across zero/quarter/half floors a | 
+  scene.sal.lid-edge-and-glint | passed  | film: look-at-cards L vs R eye openings match within 0.80 mm across zero/quarter/half floors an | 
+  scene.sal.lip-rim | failed  | film: no two edge-joined lower-lip vertices part by more than 3.0 mm at jawOpen 1 (baseline e8c | AssertionError: expected 5.14 to be less than or equal to 3
+  scene.sal.lip-rim | failed  | rough: no two edge-joined lower-lip vertices part by more than 3.0 mm at jawOpen 1 (baseline e8 | AssertionError: expected 8.19 to be less than or equal to 3
+  scene.sal.lip-rim | passed  | film: 0 px of mouth dark between upper-lip inner strip and rim at rest, smile, and laugh peak | 
+  scene.sal.lip-rim | passed  | rough: 0 px of mouth dark between upper-lip inner strip and rim at rest, smile, and laugh peak | 
+  scene.sal.lip-rim | passed  | film: 0 lip-skin islands stand apart (> 1.5 mm) from lip at jawOpen 1 | 
+  scene.sal.lip-rim | passed  | rough: 0 lip-skin islands stand apart (> 1.5 mm) from lip at jawOpen 1 | 
+  scene.sal.lower-lip-step.browser | failed  | steepest 8-column fall and RMS off best 2nd-degree curve stay within scaled copy bars (6 px / 0 | AssertionError: F1.03 f124 film steepest 8-col fall: expected 10 to be less than or equal to 7.9
+  scene.sal.rough-lid-dots-and-crease | passed  | B2474 (3)(a): rough outer upper-lid albedo has 0 dark dot dips (> 6 lum below 5x5 median) and s | 
+  scene.sal.rough-lid-dots-and-crease | failed  | B2474 (3)(b): rough upper-lid meeting rim carries a dark lash-line crease (p10 <= 98 lum, contr | AssertionError: rough L rim p10 lum: expected 129.6586 to be less than or equal to 98
+  scene.sal.rough-lid-dots-and-crease | passed  | B2474 (3)(c): seat-distance (1x = 70 deg) eye opening decreases monotonically across w = 0.25,  | 
+== prints be55fc0b
+B2617_LAUGH_EYES (rough, faceRoll=3.6deg):
+  eyeR: nosewardSlant=-3.9deg, midH=14px (19.7% of 71px), brightest=243.3/255
+  eyeL: nosewardSlant=-3.8deg, midH=16px (22.5% of 71px), brightest=243.3/255
+--
+B2617_LAUGH_EYES (film, faceRoll=3.8deg):
+  eyeR: nosewardSlant=-3.7deg, midH=16px (21.6% of 74px), brightest=241.9/255
+  eyeL: nosewardSlant=-4.7deg, midH=16px (23.5% of 68px), brightest=242.5/255
+     ✓ rough: outer-corner box has 0 pale specks (>145 lum; skin reading printed) and rough holds matte roughness (>=210) and 0 normal spikes (>50 dev) (B1850 (4)(b) / B2567 (1))  459ms
+Error: Expect test to fail
+MEASURED B2474 (3)(b) upper-lid meeting rim: film L(p10=86.1, med=126.2, contrast=40.1) R(p10=83.5, med=126.3, contrast=42.8) | rough L(min=82.3, p10=82.8, med=131.6, contrast=48.8) R(min=82.3, p10=82.6, med=131.6, contrast=49.0)
+MEASURED B2567 (1) film outer corners: ocPale(>145)=0, skinLum=[120.0..142.9] (med=133.3), ocMinMrG=173, ocNrmSpikes=15
+MEASURED B2567 (1) rough outer corners: ocPale(>145)=0, skinLum=[131.6..131.6] (med=131.6), ocMinMrG=228, ocNrmSpikes=0
+close13 film d210 salL: 10/3545 (0.28%)
+close13 film d210 salR: 72/3854 (1.87%)
+close13 film f103 salL: 162/6989 (2.32%)
+close13 film f103 salR: 230/6837 (3.36%)
+close13 rough d210 salL: 40/4248 (0.94%)
+close13 rough d210 salR: 120/4020 (2.99%)
+close13 rough f103 salL: 99/7174 (1.38%)
+close13 rough f103 salR: 205/6689 (3.06%)
+seat70 film d210 salL: 0/104 (0.00%)
+seat70 film d210 salR: 3/102 (2.94%)
+seat70 film f103 salL: 3/30 (10.00%)
+seat70 film f103 salR: 0/19 (0.00%)
+seat70 rough d210 salL: 0/115 (0.00%)
+seat70 rough d210 salR: 5/98 (5.10%)
+seat70 rough f103 salL: 4/37 (10.81%)
+seat70 rough f103 salR: 3/33 (9.09%)
+stdout | tests/scene.sal.lid-edge-and-glint.test.ts > B1830 (3): Sal rough/film lower-lid specks, shelf roughness, and film right-eye lid clearance > film: outer-corner box has 0 pale specks (>145 lum; skin reading printed) and rough holds matte roughness (>=210) and 0 normal spikes (>50 dev) (B1850 (4)(b) / B2567 (1))
+stdout | tests/scene.sal.lid-edge-and-glint.test.ts > B1830 (3): Sal rough/film lower-lid specks, shelf roughness, and film right-eye lid clearance > rough: outer-corner box has 0 pale specks (>145 lum; skin reading printed) and rough holds matte roughness (>=210) and 0 normal spikes (>50 dev) (B1850 (4)(b) / B2567 (1))
+== prints c7098923
+B2617_LAUGH_EYES (rough, faceRoll=3.7deg):
+  eyeR: nosewardSlant=-3.3deg, midH=14px (18.9% of 74px), brightest=243.3/255
+  eyeL: nosewardSlant=-4.7deg, midH=16px (23.5% of 68px), brightest=243.3/255
+--
+B2617_LAUGH_EYES (film, faceRoll=3.6deg):
+  eyeR: nosewardSlant=-3.8deg, midH=21px (28.8% of 73px), brightest=241.9/255
+  eyeL: nosewardSlant=-3.5deg, midH=23px (33.8% of 68px), brightest=242.5/255
+     × film: outer-corner box has 0 pale specks (>145 lum; skin reading printed) and rough holds matte roughness (>=210) and 0 normal spikes (>50 dev) (B1850 (4)(b) / B2567 (1)) 230ms
+     ✓ rough: outer-corner box has 0 pale specks (>145 lum; skin reading printed) and rough holds matte roughness (>=210) and 0 normal spikes (>50 dev) (B1850 (4)(b) / B2567 (1)) 241ms
+ FAIL   unit  tests/scene.sal.lid-edge-and-glint.test.ts > B1830 (3): Sal rough/film lower-lid specks, shelf roughness, and film right-eye lid clearance > film: outer-corner box has 0 pale specks (>145 lum; skin reading printed) and rough holds matte roughness (>=210) and 0 normal spikes (>50 dev) (B1850 (4)(b) / B2567 (1))
+AssertionError: F1.03 f124 film steepest 8-col fall: expected 10 to be less than or equal to 7.9
+AssertionError: expected 1 to be +0 // Object.is equality
+AssertionError: expected 5.14 to be less than or equal to 3
+AssertionError: expected 8.19 to be less than or equal to 3
+AssertionError: expected [ …(2) ] to deeply equal []
+AssertionError: rough L rim p10 lum: expected 129.6586 to be less than or equal to 98
+Error: Expect test to fail
+MEASURED B2474 (3)(b) upper-lid meeting rim: film L(p10=95.9, med=126.2, contrast=30.4) R(p10=95.7, med=126.3, contrast=30.6) | rough L(min=129.7, p10=129.7, med=130.9, contrast=1.2) R(min=129.7, p10=129.7, med=130.8, contrast=1.1)
+MEASURED B2567 (1) film outer corners: ocPale(>145)=1, skinLum=[127.6..145.4] (med=133.0), ocMinMrG=173, ocNrmSpikes=1
+MEASURED B2567 (1) rough outer corners: ocPale(>145)=0, skinLum=[129.3..143.0] (med=138.6), ocMinMrG=228, ocNrmSpikes=0
+close13 film d210 salL: 10/3550 (0.28%)
+close13 film d210 salR: 72/3853 (1.87%)
+close13 film f103 salL: 161/6994 (2.30%)
+close13 film f103 salR: 205/6844 (3.00%)
+close13 rough d210 salL: 37/4230 (0.87%)
+close13 rough d210 salR: 122/4022 (3.03%)
+close13 rough f103 salL: 104/7182 (1.45%)
+close13 rough f103 salR: 215/6671 (3.22%)
+seat70 film d210 salL: 0/104 (0.00%)
+seat70 film d210 salR: 2/102 (1.96%)
+seat70 film f103 salL: 3/30 (10.00%)
+seat70 film f103 salR: 1/22 (4.55%)
+seat70 rough d210 salL: 0/114 (0.00%)
+seat70 rough d210 salR: 5/98 (5.10%)
+seat70 rough f103 salL: 4/33 (12.12%)
+seat70 rough f103 salR: 3/34 (8.82%)
+stdout | tests/scene.sal.lid-edge-and-glint.test.ts > B1830 (3): Sal rough/film lower-lid specks, shelf roughness, and film right-eye lid clearance > film: outer-corner box has 0 pale specks (>145 lum; skin reading printed) and rough holds matte roughness (>=210) and 0 normal spikes (>50 dev) (B1850 (4)(b) / B2567 (1))
+stdout | tests/scene.sal.lid-edge-and-glint.test.ts > B1830 (3): Sal rough/film lower-lid specks, shelf roughness, and film right-eye lid clearance > rough: outer-corner box has 0 pale specks (>145 lum; skin reading printed) and rough holds matte roughness (>=210) and 0 normal spikes (>50 dev) (B1850 (4)(b) / B2567 (1))

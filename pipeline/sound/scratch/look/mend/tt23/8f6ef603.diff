@@ -1,0 +1,343 @@
+diff --git a/src/core/systems.ts b/src/core/systems.ts
+index d67bbfc99..790ee4b3a 100644
+--- a/src/core/systems.ts
++++ b/src/core/systems.ts
+@@ -10,6 +10,7 @@ import { soundPlaces } from "../scenes/sal/puppet/rest";
+ import { system as things } from "../scenes/table";
+ import { system as vince } from "../scenes/vince";
+ import { setPlaces, sound as pageSound, system as sound } from "../sound";
++import { isFaceLineReady } from "../faces/store";
+ import { soundingSpanOf } from "../sound/book";
+ import { shopSystem, type ShopSystem } from "../shop";
+ import { system as ui } from "../ui/system";
+@@ -43,7 +44,7 @@ export const makeSystems = (setup: Omit<GameSetup, "hook"> & { playerByHands?: b
+   const shop = shopSystem({ config: setup.config ?? showcase });
+   const talk = talkJoin({
+     lineSeconds: pageSound.lineSeconds,
+-    lineReady: pageSound.lineReady,
++    lineReady: (lineId: string) => pageSound.lineReady(lineId) && isFaceLineReady(lineId),
+     picks,
+     soundingSpan: soundingSpan ?? soundingSpanOf,
+     salBald: () => shop.engine().salBald(),
+diff --git a/src/faces/store.ts b/src/faces/store.ts
+index 43543f3e1..52511d754 100644
+--- a/src/faces/store.ts
++++ b/src/faces/store.ts
+@@ -85,8 +85,75 @@ const resolveManifestAndSet = async (
+   return { manifest, setName, manifestUrl };
+ };
+ 
++/**
++ * Live-page deferral (B2200 (2)): when enabled before the first drawn frame, `loadFaceIndex` and
++ * `loadPerformances` return immediately without fetching `faces/index.json` or `faces/*.json`.
++ * `beginDeferredFaces()` starts those fetches after the first frame is drawn; `isFaceLineReady`
++ * stays false for every row whose face file is not yet in so no speaking row starts ahead of its face.
++ */
++let facesDeferred = false;
++let deferredUrl: string | null = null;
++let deferredIndex: FaceIndex | null = null;
++let deferredIndexDone = false;
++let deferredHeld = new Map<string, Performance | null>();
++let deferredRun: Promise<void> | null = null;
++
++export const deferFaces = (on: boolean): void => {
++  facesDeferred = on;
++  deferredUrl = null;
++  deferredIndex = null;
++  deferredIndexDone = false;
++  deferredHeld = new Map<string, Performance | null>();
++  deferredRun = null;
++};
++
++/** True when a line's face file is ready (or the line has no face file, or deferral is off). */
++export const isFaceLineReady = (lineId: string): boolean => {
++  if (!facesDeferred) return true;
++  if (!deferredIndexDone) return false;
++  if (!deferredIndex || !(lineId in deferredIndex.rows)) return true;
++  return deferredHeld.has(lineId);
++};
++
++/** Begins fetching `faces/index.json` and all listed `faces/*.json` in bounded batches after frame 0. */
++export const beginDeferredFaces = (): Promise<void> => {
++  if (!facesDeferred || !deferredUrl) return Promise.resolve();
++  if (deferredRun) return deferredRun;
++  const url = deferredUrl;
++  const held = deferredHeld;
++  deferredRun = (async () => {
++    let index: FaceIndex | null = null;
++    try {
++      const answer = await fetch(join(url, "index.json"));
++      if (answer.ok) index = (await answer.json()) as FaceIndex;
++    } catch {
++      index = null;
++    }
++    deferredIndex = index;
++    deferredIndexDone = true;
++    if (!index) return;
++    const ids = Object.keys(index.rows);
++    const workers = Math.min(8, ids.length);
++    let cursor = 0;
++    await Promise.all(
++      Array.from({ length: workers }, async () => {
++        while (cursor < ids.length) {
++          const id = ids[cursor++]!;
++          const perf = await loadPerformance(url, id);
++          held.set(id, perf);
++        }
++      }),
++    );
++  })();
++  return deferredRun;
++};
++
+ /** The index of all rows, or null when it is not there yet. */
+ export const loadFaceIndex = async (url: string): Promise<FaceIndex | null> => {
++  if (facesDeferred) {
++    deferredUrl = url;
++    return { v: 1, hz: 60, stepHz: 15, rows: {} };
++  }
+   try {
+     const answer = await fetch(join(url, "index.json"));
+     if (!answer.ok) return null;
+@@ -137,6 +204,16 @@ export const loadPerformances = async (options: {
+   manifest?: Manifest | null;
+   set?: SetName | null;
+ }): Promise<Performances> => {
++  if (facesDeferred) {
++    deferredUrl = options.url;
++    const held = deferredHeld;
++    return {
++      get: (id) => (id ? (held.get(id) ?? null) : null),
++      get missing() {
++        return [...held.entries()].filter(([, p]) => p === null).map(([id]) => id);
++      },
++    };
++  }
+   const held = new Map<string, Performance | null>();
+   const perfOpts: LoadPerformanceOptions = {};
+   if ("manifest" in options) perfOpts.manifest = options.manifest;
+diff --git a/src/main.ts b/src/main.ts
+index 389b9872e..10b4d1f99 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -24,6 +24,7 @@ import { canHeadset } from "./core/headset";
+ import type { Page, World } from "./core/world";
+ import type { PlayerInput } from "./game/game";
+ import { NoSoundError, sound, SOUND_IS_SHIPPED } from "./sound";
++import { beginDeferredFaces, deferFaces } from "./faces/store";
+ import { wordTimesList } from "./capture/wordtimes";
+ import { useWordlessStarts } from "./faces/laugh-sound";
+ import { useWordTimes } from "./talk/captions";
+@@ -154,6 +155,10 @@ const makeStage = (): Api => {
+       if (!shown) {
+         shown = true;
+         showGameFrame();
++        if (mode === "live") {
++          sound.beginLoading();
++          void beginDeferredFaces();
++        }
+       }
+       // The first line says what is drawn, from the page's own state (M53): nothing when no stand-in is drawn.
+       const drawn = api.drawn();
+@@ -270,7 +275,8 @@ const start = async (): Promise<Api> => {
+     loadWordTimes();
+   } else {
+     // Which set of sound files this browser decodes (kit/addenda/005, road A). Nothing plays before "Sit down".
+-    const began = await sound.prepare();
++    // In live mode (B2200 (2)), queued voice/sfx clips and face performance files wait until after the first drawn frame.
++    const began = await sound.prepare(mode === "live" ? { deferLoad: true } : undefined);
+     if (sound.mustFail(began)) {
+       if (began.state === "cannot-decode") showNoSound();
+       else showFailedStart();
+@@ -278,6 +284,7 @@ const start = async (): Promise<Api> => {
+     }
+     loadWordTimes();
+   }
++  if (mode === "live") deferFaces(true);
+   let api: Api;
+   try {
+     api = makeStage();
+@@ -346,6 +353,7 @@ const page: Page = {
+   async sitDown(options) {
+     // In the press itself, before anything is awaited: a browser lets sound start only from a press.
+     let sounds = sound.sitDown();
++    if (mode === "live") void beginDeferredFaces();
+     const api = await started;
+     // The press came before the sound's start had answered: asked again, still inside the browser's allowance for that press.
+     if (!sounds) sounds = sound.sitDown();
+diff --git a/src/sound/index.ts b/src/sound/index.ts
+index 405d68a58..e41f41dee 100644
+--- a/src/sound/index.ts
++++ b/src/sound/index.ts
+@@ -105,7 +105,7 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
+    */
+   const mustFail = (s: SoundStart | null = start): boolean => !s || s.state === "cannot-decode" || (s.state === "nothing-shipped" && shipped);
+ 
+-  const prepare = (): Promise<SoundStart> => {
++  const prepare = (prepareOptions?: { deferLoad?: boolean }): Promise<SoundStart> => {
+     if (preparing) return preparing;
+     preparing = (async () => {
+       try {
+@@ -149,7 +149,7 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
+         }
+         // Made at load, and silent: its master level is 0 and the context is not resumed before the press.
+         player = createPlayer({ audio: context, loader, config: c, clock });
+-        loader.begin();
++        if (!prepareOptions?.deferLoad) loader.begin();
+       }
+       return start;
+     })();
+@@ -201,9 +201,14 @@ export const createSound = (deps: Partial<SoundDeps> = {}, options: SoundOptions
+     sitDown(): boolean {
+       if (mustFail(start)) return false;
+       sat = true;
++      loader?.begin();
+       if (player) void player.resume();
+       return true;
+     },
++    /** Starts fetching queued voice/sfx clips when `prepare({ deferLoad: true })` deferred them until after frame 0. */
++    beginLoading(): void {
++      loader?.begin();
++    },
+     /** The night ended or the player left: silent again. */
+     standUp() {
+       sat = false;
+diff --git a/tests/page.defer-load.test.ts b/tests/page.defer-load.test.ts
+new file mode 100644
+index 000000000..5dcbbb8de
+--- /dev/null
++++ b/tests/page.defer-load.test.ts
+@@ -0,0 +1,133 @@
++import { readFileSync } from "node:fs";
++import { join, resolve } from "node:path";
++import { afterEach, describe, expect, it, vi } from "vitest";
++import {
++  beginDeferredFaces,
++  clearManifestCache,
++  deferFaces,
++  isFaceLineReady,
++  loadFaceIndex,
++  loadPerformances,
++} from "../src/faces/store";
++import { createSound } from "../src/sound";
++import { FakeAudio } from "../src/sound/testing/fake-audio";
++
++const ROOT = resolve(__dirname, "..");
++const realIndex = JSON.parse(readFileSync(join(ROOT, "public/faces/index.json"), "utf8")) as {
++  v: number;
++  hz: number;
++  stepHz: number;
++  rows: Record<string, { man: string; silent: boolean; seconds: number; bytes: number; checked: boolean }>;
++};
++const [firstId, secondId] = Object.keys(realIndex.rows);
++const firstRaw = readFileSync(join(ROOT, "public/faces", `${firstId}.json`), "utf8");
++const secondRaw = readFileSync(join(ROOT, "public/faces", `${secondId}.json`), "utf8");
++
++describe("B2200 (2) live-page deferral: first drawn frame waits for no face or sound clip files", () => {
++  afterEach(() => {
++    deferFaces(false);
++    clearManifestCache();
++    vi.restoreAllMocks();
++  });
++
++  it("defers faces/index.json and faces/*.json until beginDeferredFaces, gating isFaceLineReady until each file is in", async () => {
++    const asked: string[] = [];
++    vi.stubGlobal(
++      "fetch",
++      vi.fn(async (input: RequestInfo | URL) => {
++        const url = String(input);
++        asked.push(url);
++        if (url.endsWith("/faces/index.json")) {
++          return new Response(
++            JSON.stringify({
++              v: realIndex.v,
++              hz: realIndex.hz,
++              stepHz: realIndex.stepHz,
++              rows: {
++                [firstId!]: realIndex.rows[firstId!],
++                [secondId!]: realIndex.rows[secondId!],
++              },
++            }),
++            { status: 200 },
++          );
++        }
++        if (url.endsWith(`/faces/${firstId}.json`)) return new Response(firstRaw, { status: 200 });
++        if (url.endsWith(`/faces/${secondId}.json`)) return new Response(secondRaw, { status: 200 });
++        return new Response("not found", { status: 404 });
++      }),
++    );
++
++    deferFaces(true);
++
++    // Simulates loadBuiltSal + loadBuiltDonnie before the first drawn frame.
++    const salIdx = await loadFaceIndex("/faces");
++    const salLines = await loadPerformances({ url: "/faces", ids: salIdx ? Object.keys(salIdx.rows) : [] });
++    const donnieIdx = await loadFaceIndex("/faces");
++    const donnieLines = await loadPerformances({ url: "/faces", ids: donnieIdx ? Object.keys(donnieIdx.rows) : [] });
++
++    // Zero face files asked before the first drawn frame.
++    expect(asked).toEqual([]);
++    expect(isFaceLineReady(firstId!)).toBe(false);
++    expect(isFaceLineReady(secondId!)).toBe(false);
++    expect(salLines.get(firstId!)).toBeNull();
++
++    // After the first drawn frame, deferred face loading begins.
++    await beginDeferredFaces();
++
++    expect(asked).toContain("/faces/index.json");
++    expect(asked.filter((u) => u.endsWith("/faces/index.json")).length).toBe(1);
++    expect(asked).toContain(`/faces/${firstId}.json`);
++    expect(asked).toContain(`/faces/${secondId}.json`);
++    expect(isFaceLineReady(firstId!)).toBe(true);
++    expect(isFaceLineReady(secondId!)).toBe(true);
++    expect(isFaceLineReady("UNLISTED.ROW")).toBe(true);
++    expect(salLines.get(firstId!)?.id).toBe(firstId);
++    expect(donnieLines.get(secondId!)?.id).toBe(secondId);
++  });
++
++  it("defers queued sound clip fetches until beginLoading, keeping lineReady false until arrived", async () => {
++    const manifest = {
++      version: 1,
++      sets: {
++        first: { dir: "opus", ext: "ogg", probe: "decode-test" },
++        second: { dir: "aac", ext: "m4a", probe: "decode-test" },
++      },
++      items: {
++        "A1.01": { kind: "line", pieces: [{ file: "voice/A1.01", seconds: 1.2 }] },
++        "room.bed": { kind: "loop", pieces: [{ file: "sfx/room_bed", seconds: 4.0, loop: { start: 0, end: 4 } }] },
++      },
++    };
++    const asked: string[] = [];
++    const encoder = new TextEncoder();
++    const manifestBytes = encoder.encode(JSON.stringify(manifest)).buffer;
++    const probeBytes = new Uint8Array([1, 2, 3, 4]).buffer;
++
++    const sound = createSound(
++      {
++        fetchBytes: async (url) => {
++          asked.push(url);
++          if (url.endsWith("manifest.json")) return manifestBytes;
++          return probeBytes;
++        },
++        decode: async () => ({ length: 48000, duration: 1, sampleRate: 48000, numberOfChannels: 1 } as unknown as AudioBuffer),
++        makeAudio: () => new FakeAudio(),
++      },
++      { manifestUrl: "audio/manifest.json", shipped: true },
++    );
++
++    const start = await sound.prepare({ deferLoad: true });
++    expect(start.state).toBe("ready");
++
++    // Only manifest and decode-test probe were fetched; zero voice or sfx clips.
++    expect(asked).toEqual(["audio/manifest.json", "audio/opus/decode-test.ogg"]);
++    expect(sound.lineReady("A1.01")).toBe(false);
++
++    // After the first drawn frame, beginLoading starts the queued clips.
++    sound.beginLoading();
++    await sound.buttonReady();
++
++    expect(asked).toContain("audio/opus/voice/A1.01.ogg");
++    expect(asked).toContain("audio/opus/sfx/room_bed.ogg");
++    expect(sound.lineReady("A1.01")).toBe(true);
++  });
++});

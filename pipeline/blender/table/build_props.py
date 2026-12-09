@@ -434,7 +434,12 @@ def build_banded_stack(detail: str, mat: bpy.types.Material) -> bpy.types.Object
                 (bot_grid[iz_edge][ix + 1], top_grid[iz_edge][ix + 1], top_grid[iz_edge][ix], bot_grid[iz_edge][ix])
             )
             f = bm.faces.new(quad)
-            for loop, uv in zip(f.loops, ((u0, 0.67), (u0, 0.98), (u1, 0.98), (u1, 0.67))):
+            # The far wall's quad starts at its ix + 1 corners (wound the other way round to face out), so its
+            # picture corners start at u1: the band on this wall then stands under the band on the top, as on
+            # the near wall. Given the near wall's corners it laid each quad's strip mirror-wise within itself
+            # and the band stood in two patches beside a bare strip (B4459 (2)).
+            corners = ((u0, 0.67), (u0, 0.98), (u1, 0.98), (u1, 0.67)) if not rev else ((u1, 0.67), (u1, 0.98), (u0, 0.98), (u0, 0.67))
+            for loop, uv in zip(f.loops, corners):
                 loop[uv_layer].uv = uv
 
     for iz in range(nz):

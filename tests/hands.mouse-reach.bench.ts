@@ -286,12 +286,25 @@ export const bench = (side: HandSide, port: TablePort = tablePort) => {
   };
 };
 
-/** His own things at their farthest places: the stack whose nearer grasp is the farthest, and the five others. */
+/**
+ * His stacks a press can take: those with no other stack of his lying over them. A press on a stack that lies
+ * under another takes the top stack of that pile (the lead's B4120 and B4132, Dec 8, 2026; pointed() of
+ * src/hands/sources/mouse.ts; tests/hands.mouse-pile.test.ts), so a row that presses a stack and then asks for
+ * that stack by its id presses one of these. Before B4132 the rows here pressed whichever stack came first, a
+ * lower one of a pile too (stack.You.0, seven over it).
+ */
+export const topStacks = (world: Parameters<typeof tablePort.playerMoney>[0]): string[] => {
+  const stacks = tablePort.playerMoney(world).filter((m) => m.id.startsWith("stack."));
+  return stacks
+    .filter((m) => !stacks.some((o) => o.id !== m.id && Math.hypot(o.p[0] - m.p[0], o.p[2] - m.p[2]) < 0.03 && o.p[1] > m.p[1] + 1e-6))
+    .map((m) => m.id);
+};
+/**
+ * His own things at their farthest places: the stack whose nearer grasp is the farthest of those a press can take
+ * (topStacks above; restated with B4132 from "of all his stacks"), and the five others.
+ */
 export const ownThings = (b: ReturnType<typeof bench>): string[] => {
-  const stacks = tablePort
-    .playerMoney(b.world)
-    .map((m) => m.id)
-    .filter((id) => id.startsWith("stack."));
+  const stacks = topStacks(b.world);
   const nearer = (id: string) =>
     Math.min(b.from("left", id), b.from("right", id));
   const farStack = [...stacks].sort((p, q) => nearer(q) - nearer(p))[0];

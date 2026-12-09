@@ -1,0 +1,10 @@
+{
+ "what": "the skin's triangles that eyeLookIn and eyeLookOut turn over (lead's B2063 (4)): for each of the four shapes alone at each weight, on each tier of the pair, the triangles of the head's draw whose three points are all skin (_PART 0), whose middle lies within withinM of that side's eyeball's middle and before it (z over the ball's), and whose normal stands more than turnedOverDeg from its normal at rest. Read from the head files alone; nothing is drawn. The bar is 0 at every weight on both tiers for eyeLookInLeft and eyeLookInRight (the lead named eyeLookInRight; its twin is counted by the same rule). eyeLookOutLeft and eyeLookOutRight are read the same way and printed, not counted.",
+ "counted": ["eyeLookInLeft", "eyeLookInRight"],
+ "printed": ["eyeLookOutLeft", "eyeLookOutRight"],
+ "weights": [0.5, 1.0],
+ "withinM": 0.042,
+ "turnedOverDeg": 90,
+ "alsoToldOverDeg": 60,
+ "bar": 0
+}

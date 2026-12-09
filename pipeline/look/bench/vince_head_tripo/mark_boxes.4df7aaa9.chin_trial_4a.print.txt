@@ -1,0 +1,17 @@
+mark_boxes_print.py at commit 4df7aaa9017dd9b24bf8f34d41b89a8ddde61a64, zero +changes: true; "headMirrored": false; nothing drawn here; the stills are the chin sheet's own (film, the laugh at 13.3 degrees, 1280 by 720, 60 ticks after its start, drawn at b1752628 from the game's f4a01da7): the trial = the chin's trial a094f5c4 (film blob 72111dd2; still sha256 c669b5fa788984e6); standing one and two = pair x drawn twice (film blob c7ad6fb5; stills' sha256 7238f4cbc110bb2f, 7238f4cbc110bb2f); the cell's corner in the still: x 400, y 330
+box x 44 to 57, y 262 to 266 of the cell = the still's x 444 to 457, y 592 to 596; grown by 4: x 440 to 461, y 588 to 600 (286 px)
+   the trial: hard px 24; pieces of 8 px or more: 1; the greatest piece 18 px, the still's x 440 to 447, y 596 to 600; mean Lum 83.6
+   standing one: hard px 80; pieces of 8 px or more: 2; the greatest piece 59 px, the still's x 445 to 459, y 588 to 597; mean Lum 92.7
+   standing two: hard px 80; pieces of 8 px or more: 2; the greatest piece 59 px, the still's x 445 to 459, y 588 to 597; mean Lum 92.7
+   px over 8 in any channel, the trial against standing one: 200 (the greatest difference 20)
+   px over 8 in any channel, the trial against standing two: 200 (the greatest difference 20)
+   px over 8 in any channel, standing one against standing two: 0 (the greatest difference 0)
+   the trial's marks: 1; of them the trial's alone: 0 -> the bar MET
+box x 60 to 72, y 274 to 292 of the cell = the still's x 460 to 472, y 604 to 622; grown by 4: x 456 to 476, y 600 to 626 (567 px)
+   the trial: hard px 76; pieces of 8 px or more: 2; the greatest piece 63 px, the still's x 459 to 471, y 602 to 611; mean Lum 107.6
+   standing one: hard px 103; pieces of 8 px or more: 2; the greatest piece 59 px, the still's x 459 to 471, y 602 to 610; mean Lum 118.8
+   standing two: hard px 103; pieces of 8 px or more: 2; the greatest piece 59 px, the still's x 459 to 471, y 602 to 610; mean Lum 118.8
+   px over 8 in any channel, the trial against standing one: 443 (the greatest difference 22)
+   px over 8 in any channel, the trial against standing two: 443 (the greatest difference 22)
+   px over 8 in any channel, standing one against standing two: 0 (the greatest difference 0)
+   the trial's marks: 2; of them the trial's alone: 0 -> the bar MET

@@ -1,0 +1,22 @@
+
+/dev/shm/held/rocket.launch.take-then-cut.wav: 6.5000 s; loudest sample -1.0 dB at 5.2769 s
+ parts over -45.0 dB (5 ms windows, gaps under 0.05 s joined): 8
+  0.110 to 1.605 s (1.495 s); loudest -5.2 dB at 0.3129 s
+  1.675 to 1.680 s (0.005 s); loudest -43.9 dB at 1.6754 s
+  1.740 to 1.745 s (0.005 s); loudest -44.9 dB at 1.7448 s
+  2.330 to 2.635 s (0.305 s); loudest -1.2 dB at 2.3569 s
+  2.765 to 2.775 s (0.010 s); loudest -37.0 dB at 2.7664 s
+  3.610 to 5.105 s (1.495 s); loudest -5.5 dB at 3.8129 s
+  5.250 to 5.555 s (0.305 s); loudest -1.0 dB at 5.2769 s
+  5.685 to 5.695 s (0.010 s); loudest -37.1 dB at 5.6865 s
+ parts over -31.0 dB (5 ms windows, gaps under 0.05 s joined): 4
+  0.115 to 0.730 s (0.615 s); loudest -5.2 dB at 0.3129 s
+  2.335 to 2.445 s (0.110 s); loudest -1.2 dB at 2.3569 s
+  3.615 to 4.230 s (0.615 s); loudest -5.5 dB at 3.8129 s
+  5.255 to 5.365 s (0.110 s); loudest -1.0 dB at 5.2769 s
+ sharpest rises (a 5 ms window's rms over the mean of the 20 ms before it; windows under -40 dB rms left out):
+  at 5.275 s: up 22.4 dB to -14.9 dB rms
+  at 2.355 s: up 22.3 dB to -15.0 dB rms
+  at 0.115 s: up 22.1 dB to -37.2 dB rms
+  at 3.615 s: up 21.7 dB to -37.1 dB rms
+  at 2.435 s: up 10.2 dB to -32.3 dB rms

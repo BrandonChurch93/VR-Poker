@@ -38,6 +38,9 @@ const LINE = { piece: "hand", stem: "A5.16.take1", rows: ["A5.16"] };
 // (pipeline/sound/lib/plan.mjs, `guard`) then rightly refuses every other buy, this dry one too. That rule stands;
 // what this file asks (a take heard and cut as it comes back) does not hang on the hour the tests are run.
 // If a row is ever put into the order before the scene `debt`, write this ledger again from the live one.
+// Dec 8, 2026: the lead's B4285 (3) put the row table.fingertap into order 3, before the scene `debt`, and on this
+// ledger the guard rightly refused the dry buy ("The order (elevenlabs.order): the next ..."). The live ledger's one
+// row of table.fingertap (Dec 8, 2026, 6:02:21 PM MT) is added as this file's last line; nothing else of it moved.
 const OWN_LEDGER = join(root, "tests/sound.buypath.ledger.csv");
 /** The cells of a ledger line before its note: time, row, kind, model, amount, planned, charged, running total. */
 const headOf = (line: string) => line.match(/^("[^"]*"|[^,]*)(,[^,]*){7},/)?.[0] ?? "";
@@ -75,7 +78,7 @@ describe("a voice take through the buy path, with no call (kit/addenda/009, sect
   it("runs on a ledger of its own that is not made up: each of its rows stands in the live ledger, before the note", () => {
     const own = readFileSync(OWN_LEDGER, "utf8").split("\n").filter((l) => l !== "");
     const live = new Set(readFileSync(join(root, "audio/LEDGER.csv"), "utf8").split("\n").map(headOf));
-    expect(own.length).toBe(275);
+    expect(own.length).toBe(276); // 275 until the row of table.fingertap (see above)
     expect(own[0]).toBe(readFileSync(join(root, "audio/LEDGER.csv"), "utf8").split("\n")[0]);
     for (const l of own.slice(1)) {
       expect(headOf(l), l.slice(0, 80)).not.toBe("");

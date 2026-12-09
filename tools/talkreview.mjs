@@ -11,7 +11,9 @@
 //     sequence (script/moments.json, play "sequence") stand as far apart as the game's engine would put them
 //     (src/talk/engine.ts): after the row before by talk.gapSeconds of the row's `lands`; a row that "cuts in"
 //     starts before the row before it has ended and does not stop it; a sound "under the line" starts under the
-//     line before it, TUNING.underLineAt of the way through (src/talk/tuning.ts), and never stops it.
+//     line before it, TUNING.underLineAt of the way through (src/talk/tuning.ts), or earlier where it would run
+//     past the line's end from there (the tick that lets it end with the line, never before
+//     TUNING.underLineNotBefore of the line; the lead's B4741 and B4759 (2)), and never stops it.
 //   - Between two rows that are not of one sequence the game would wait for an action (a deal, a bet, a fold):
 //     there the file holds talk.reviewBetweenCallsSeconds of silence, in place of the action.
 //   - A row lasts as long as the list of what ships says its file is (`seconds`), as in the game (the sound's
@@ -67,7 +69,7 @@ import { UsageError, main, parse, sha256Of, shown, safeName, needDisk, recordOf,
 import { RATE, OWN as MIX_OWN, integratedLufs, truePeakDb, renderMix, wavBytes } from "./lib/mixer.mjs";
 import { decode } from "./lib/loader.mjs";
 import { heldWords, heldVoicesOf } from "./lib/levels.mjs";
-import { gainDbOf, RULE, mixTake, soundLogOf, roomOf } from "./mix.mjs"; // the one rule the mix uses: the game's own once it is on main
+import { gainDbOf, RULE, mixTake, soundLogOf, roomOf, leastFadeArgs } from "./mix.mjs"; // the one rule the mix uses: the game's own once it is on main
 import { exportName, keepFile } from "./keep.mjs";
 import { drawCardsWhole, cardsWholeOf, encodeCards, holdPeak, twoChannels, writeCardsList } from "./lib/cardvideo.mjs";
 
@@ -306,8 +308,11 @@ export const scheduleOf = (rows, talk, tuning, tickHz, own = OWN) => {
       startTick = lastEnd + ticks(own.leadSeconds);
       wait = { rule: "the first row: nothing is before it, its `lands` has nothing to follow", seconds: own.leadSeconds, afterRow: null };
     } else if (r.lands === "under the line") {
-      startTick = before.startTick + Math.round((before.endTick - before.startTick) * tuning.underLineAt);
-      wait = { rule: `under the line before it, ${tuning.underLineAt} of the way through it (TUNING.underLineAt); it does not stop the line`, seconds: num((startTick - before.endTick) / tickHz, 4), afterRow: before.id };
+      // The engine's own rule (src/talk/engine.ts, underAt()): the earlier of the line's share and the tick that
+      // lets the sound end with the line, never before the floor's share of the line.
+      const line = before.endTick - before.startTick;
+      startTick = before.startTick + Math.max(Math.ceil(line * tuning.underLineNotBefore), Math.min(Math.round(line * tuning.underLineAt), line - length));
+      wait = { rule: `under the line before it: the earlier of ${tuning.underLineAt} of the way through it (TUNING.underLineAt) and the tick that lets it end with the line, never before ${tuning.underLineNotBefore} of it (TUNING.underLineNotBefore); it does not stop the line`, seconds: num((startTick - before.endTick) / tickHz, 4), afterRow: before.id };
     } else if (r.moment && r.moment === before.moment && r.play === "sequence") {
       const gap = talk.gapSeconds[r.lands];
       const g = typeof gap === "number" ? gap : 0;
@@ -501,7 +506,7 @@ export const soundOf = (schedule, cfg, read, listed = () => null) => {
   const samples = new Map(schedule.rows.map((r) => [r.id, read(r.file)]));
   // One row of the log for each row, as the game writes a voice (src/sound/system.ts): kind "line", the man's own key.
   const events = schedule.rows.map((r) => ({ tick: r.startTick, id: r.id, kind: "line", take: 0, key: `line:${r.speaker}:${r.id}` }));
-  const mixed = renderMix({ events, ticks: schedule.ticks, tickHz: cfg.clock.tickHz, mix: cfg.mix, load: (row) => samples.get(row.id) ?? null, reverb: false, listed, gainOf: gainDbOf });
+  const mixed = renderMix({ events, ticks: schedule.ticks, tickHz: cfg.clock.tickHz, mix: cfg.mix, load: (row) => samples.get(row.id) ?? null, reverb: false, listed, gainOf: gainDbOf, ...leastFadeArgs() });
   if (mixed.skipped.length) throw new Error(`The mix skipped ${mixed.skipped.length} row(s): ${mixed.skipped.map((s) => s.id).join(", ")}.`);
   const rows = schedule.rows.map((r) => {
     const own = samples.get(r.id);
@@ -657,7 +662,7 @@ const make = async (piece, cfg, eng, { dir, manifestFile, manifest, deliver, rep
     } } : {}),
     list: { file: shown(manifestFile), sha256: sha256Of(manifestFile) }, reviewSet: { file: "script/review_set.json", sha256: sha256Of(at("script", "review_set.json")) }, lines: { file: "script/lines.json", sha256: sha256Of(at("script", "lines.json")) },
     format: { width, height, fps, frames: shownAt.frames, seconds: num(shownAt.frames / fps, 4) }, own: ownOf, mixOwn: MIX_OWN, mix: cfg.mix,
-    talk: { reviewBetweenCallsSeconds: cfg.talk.reviewBetweenCallsSeconds, gapSeconds: cfg.talk.gapSeconds, underLineAt: eng.TUNING.underLineAt },
+    talk: { reviewBetweenCallsSeconds: cfg.talk.reviewBetweenCallsSeconds, gapSeconds: cfg.talk.gapSeconds, underLineAt: eng.TUNING.underLineAt, underLineNotBefore: eng.TUNING.underLineNotBefore },
     waits: "Inside one sequence of the game (script/moments.json, play \"sequence\") the engine's own waits (src/talk/engine.ts); between two rows that are not of one sequence, where the game waits for an action, talk.reviewBetweenCallsSeconds of silence. Each row's `wait` says which.",
     captions: "The parts and their times are the engine's (captionParts of src/talk/captions.ts, called, not copied): shared out by characters over the row's length. No voice file's word times are used: none is marked checked (kit/addenda/009, section 4) and the engine does not read them. Positions in the row's words are recorded, never the words.",
     levels: "Each row through renderMix of tools/lib/mixer.mjs with no place and no room: a voice file's gain is the smaller of (mix.voiceLufs - its listed lufs) and (mix.truePeakMaxDb - its listed peakDb) (Decision B50), no limiter and no file changed; then one gain for the whole file to mix.programLufs, held under mix.truePeakMaxDb.",

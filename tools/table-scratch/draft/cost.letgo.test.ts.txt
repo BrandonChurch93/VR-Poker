@@ -1,0 +1,27 @@
+import { it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx } from "../src/core/world";
+import { homeOf, stepGoWays, stepLetGoRest, system } from "../src/scenes/table";
+it("cost", () => {
+  const clock = clockNumbers();
+  const world = emptyWorld(config, config.seed);
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+  system.init(world, ctx);
+  for (let i = 0; i < 20; i++) { world.tick = i; system.step(world, stillInputs(i, config), i, ctx); }
+  const things = world.things;
+  const N = 200000;
+  for (let round = 0; round < 3; round++) {
+    let t0 = performance.now();
+    for (let i = 0; i < N; i++) stepGoWays(things);
+    const a = performance.now() - t0;
+    t0 = performance.now();
+    for (let i = 0; i < N; i++) stepLetGoRest(things, homeOf);
+    const b = performance.now() - t0;
+    t0 = performance.now();
+    let tick = 20;
+    for (let i = 0; i < 20000; i++) { world.tick = tick; system.step(world, stillInputs(tick, config), tick, ctx); tick++; }
+    const c = performance.now() - t0;
+    console.log(`things ${things.list.length}: stepGoWays ${(a / N * 1000).toFixed(3)} us a tick, stepLetGoRest ${(b / N * 1000).toFixed(3)} us a tick, the table's whole step at rest ${(c / 20000 * 1000).toFixed(3)} us a tick`);
+  }
+});

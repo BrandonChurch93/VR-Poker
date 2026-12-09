@@ -1,0 +1,224 @@
+{
+ "what": "lead's B2502 (2): the painted disc's dark middle on the ball's own forward. Each tier, each eye, read on the file alone: the ball's own picture on the ball's own points (placesASide places a side on every triangle, each place counting by the room it takes as seen from the ball's middle: its triangle's area over the count of places, turned to the line of sight from the ball's middle and over its distance squared, so that the disc's near-upright wall counts edge on, as a look from in front sees it; the picture between its four texels). A place is dark where its lum lies under the middle between the picture's dark (the middle value of the places under darkUnder) and its light (the middle value of those over lightOver). The dark's middle is the direction from the ball's middle of the dark places' summed directions, each by its area, taken over the dark places within withinDeg of the middle found before, rounds times over, starting at the ball's own forward (+z of the ball's node). Bound: the angle between that middle and the ball's own forward, at most offMostDeg, each eye, each tier. Told beside, no bar: the same toward his left and up; the middle of the dark's box (halfway between its furthest places toward his left and his right, and up and down); the axis of the circle of the ball through the dark's rim (as disc_yaw_tiers.py finds it) and the rim places it stood on; the dark's share of the room the ball's drawn points take as seen from its middle.",
+ "commit": "c73050fd50e3f0375e20646b4148a4462a8bd00f",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "files": {
+  "film": {
+   "blob": "568cebed3d8b6ed51832693b01c1e4d3fdc68cc8",
+   "sha256": "17020a7f475cdf5f7754c3b85787b8fc6049cf1500766d9789550589eec61ee7",
+   "bytes": 9989996
+  },
+  "rough": {
+   "blob": "d4322c2ae5cf32ad3e614ec5fe364529a14d57f3",
+   "sha256": "fdd04c460ed860f1313303679ec34444464b96a67a4f00da554d45fd753ba110",
+   "bytes": 3540180
+  }
+ },
+ "read": {
+  "placesASide": 8,
+  "lightOver": 128,
+  "darkUnder": 64,
+  "withinDeg": 30.0,
+  "rounds": 8,
+  "rimWithinDeg": 0.3,
+  "rimRounds": 6,
+  "rimOffMostDeg": 0.8
+ },
+ "bar": {
+  "offMostDeg": 0.25
+ },
+ "barNote": "lead's B2502 (2): the painted disc with its dark middle on the ball's own forward within 0.25 degrees",
+ "rows": {
+  "left": {
+   "film": {
+    "placesRead": 26496,
+    "darkPlaces": 9290,
+    "lightAndDarkMiddleOf255": [
+     231.7,
+     12.7
+    ],
+    "darkMiddleOffTheBallsOwnForwardDeg": 1.16,
+    "darkMiddleOnTheBallDeg": {
+     "toHisLeft": -1.16,
+     "up": 0.01
+    },
+    "noBar": {
+     "darksBoxMiddleOnTheBallDeg": {
+      "toHisLeft": -0.69,
+      "up": 0.0
+     },
+     "darksBoxDeg": {
+      "toHisLeft": [
+       -24.3,
+       22.93
+      ],
+      "up": [
+       -23.22,
+       23.22
+      ]
+     },
+     "rimCirclesAxisOnTheBallDeg": {
+      "toHisLeft": -0.63,
+      "up": -0.0
+     },
+     "rimCirclesHalfAngleDeg": 23.13,
+     "rimPlaces": 185,
+     "rimPlacesBeforeAnyWentOut": 185,
+     "darksShareOfTheRoomSeenFromTheBallsMiddle": 0.0656
+    },
+    "restTurnXYZW": [
+     -0.12371,
+     0.061118,
+     0.0,
+     0.990434
+    ],
+    "bar": 0.25,
+    "met": false
+   },
+   "rough": {
+    "placesRead": 14688,
+    "darkPlaces": 3557,
+    "lightAndDarkMiddleOf255": [
+     231.7,
+     14.1
+    ],
+    "darkMiddleOffTheBallsOwnForwardDeg": 1.03,
+    "darkMiddleOnTheBallDeg": {
+     "toHisLeft": -1.03,
+     "up": 0.0
+    },
+    "noBar": {
+     "darksBoxMiddleOnTheBallDeg": {
+      "toHisLeft": -0.69,
+      "up": 0.0
+     },
+     "darksBoxDeg": {
+      "toHisLeft": [
+       -24.28,
+       22.91
+      ],
+      "up": [
+       -23.21,
+       23.21
+      ]
+     },
+     "rimCirclesAxisOnTheBallDeg": {
+      "toHisLeft": -0.47,
+      "up": 0.0
+     },
+     "rimCirclesHalfAngleDeg": 23.1,
+     "rimPlaces": 123,
+     "rimPlacesBeforeAnyWentOut": 123,
+     "darksShareOfTheRoomSeenFromTheBallsMiddle": 0.0659
+    },
+    "restTurnXYZW": [
+     -0.12371,
+     0.061118,
+     0.0,
+     0.990434
+    ],
+    "bar": 0.25,
+    "met": false
+   }
+  },
+  "right": {
+   "film": {
+    "placesRead": 26496,
+    "darkPlaces": 9159,
+    "lightAndDarkMiddleOf255": [
+     232.2,
+     14.2
+    ],
+    "darkMiddleOffTheBallsOwnForwardDeg": 1.72,
+    "darkMiddleOnTheBallDeg": {
+     "toHisLeft": -1.72,
+     "up": 0.03
+    },
+    "noBar": {
+     "darksBoxMiddleOnTheBallDeg": {
+      "toHisLeft": -1.33,
+      "up": 0.01
+     },
+     "darksBoxDeg": {
+      "toHisLeft": [
+       -22.57,
+       19.92
+      ],
+      "up": [
+       -21.69,
+       21.72
+      ]
+     },
+     "rimCirclesAxisOnTheBallDeg": {
+      "toHisLeft": -0.67,
+      "up": 0.02
+     },
+     "rimCirclesHalfAngleDeg": 21.57,
+     "rimPlaces": 148,
+     "rimPlacesBeforeAnyWentOut": 149,
+     "darksShareOfTheRoomSeenFromTheBallsMiddle": 0.0568
+    },
+    "restTurnXYZW": [
+     -0.117012,
+     -0.031763,
+     0.0,
+     0.992622
+    ],
+    "bar": 0.25,
+    "met": false
+   },
+   "rough": {
+    "placesRead": 14688,
+    "darkPlaces": 3469,
+    "lightAndDarkMiddleOf255": [
+     232.2,
+     15.0
+    ],
+    "darkMiddleOffTheBallsOwnForwardDeg": 1.78,
+    "darkMiddleOnTheBallDeg": {
+     "toHisLeft": -1.78,
+     "up": 0.02
+    },
+    "noBar": {
+     "darksBoxMiddleOnTheBallDeg": {
+      "toHisLeft": -1.32,
+      "up": 0.01
+     },
+     "darksBoxDeg": {
+      "toHisLeft": [
+       -22.47,
+       19.83
+      ],
+      "up": [
+       -21.68,
+       21.71
+      ]
+     },
+     "rimCirclesAxisOnTheBallDeg": {
+      "toHisLeft": -0.39,
+      "up": 0.02
+     },
+     "rimCirclesHalfAngleDeg": 21.59,
+     "rimPlaces": 102,
+     "rimPlacesBeforeAnyWentOut": 102,
+     "darksShareOfTheRoomSeenFromTheBallsMiddle": 0.0565
+    },
+    "restTurnXYZW": [
+     -0.117012,
+     -0.031763,
+     0.0,
+     0.992622
+    ],
+    "bar": 0.25,
+    "met": false
+   }
+  }
+ },
+ "notMet": [
+  "left eye, film: the dark middle stands 1.16 degrees off the ball's own forward (to his left -1.16, up +0.01), bar 0.25",
+  "right eye, film: the dark middle stands 1.72 degrees off the ball's own forward (to his left -1.72, up +0.03), bar 0.25",
+  "left eye, rough: the dark middle stands 1.03 degrees off the ball's own forward (to his left -1.03, up +0.00), bar 0.25",
+  "right eye, rough: the dark middle stands 1.78 degrees off the ball's own forward (to his left -1.78, up +0.02), bar 0.25"
+ ]
+}

@@ -1,0 +1,236 @@
+{
+ "what": "The far frame's record (lead's B2956 (3)). far_frame.sh drew, per tier, the lit still and the painted still of the engine's night at the tick, from the seat's eye at 13.3 degrees and at 70. The four counts at 13.3 are lip_crest_lit.py's own, run on those stills with nothing changed (<work>/count13.json). At 70 degrees the band under the lower row is counted by the same rule in the same piece of the picture: the row's box drawn in toward the picture's middle by tan(6.65 deg) / tan(35 deg). The cut: the lit stills round the mouth, film left and rough right, 13.3 degrees over 70, no word on it.",
+ "commit": "x",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "gamesCommit": "g",
+ "drawer": {
+  "file": "pipeline/heads/vince/tripo/far_frame.mjs, copied into the scratch worktree's pipeline/mouth",
+  "sha256": "s"
+ },
+ "frame": {
+  "preset": "night.open",
+  "seed": 2,
+  "tick": 3998,
+  "steppedByTheEnginesOwnStep": true,
+  "line": "D5.08",
+  "lineSince": 3985,
+  "lineUntil": 4132,
+  "action": "idle",
+  "actionSince": 3252,
+  "blink": "UNKNOWN",
+  "jawOpenReadBackFromThePage": "UNKNOWN: the page gives no shape back",
+  "eye": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aim": [
+   -0.70951,
+   1.31498,
+   -0.10531
+  ],
+  "lensesUprightDeg": [
+   13.3,
+   70
+  ],
+  "theSameReadBackOnAllFourPages": true
+ },
+ "pair": "out/work/vince_tripo/404d780a/trial",
+ "lumOver": 60,
+ "rows": {
+  "film": {
+   "file": {
+    "bytes": 9990576,
+    "gitBlob": "535e2afdfe2e5b3321af034cb87240a875ef7c5d"
+   },
+   "at13.3": {
+    "underTheLowerRow": {
+     "skinPx": 0,
+     "litOverLum": 0,
+     "barPx": 0,
+     "met": true,
+     "theirLumMiddle": null,
+     "theirLumMost": null,
+     "boxOfThemPx": null,
+     "lowerRowPxInTheBox": 0,
+     "upperRowPxInItsBox": 0
+    },
+    "theLeftCornersFold": {
+     "skinPx": 0,
+     "litOverLum": 0,
+     "barPx": 0,
+     "met": true,
+     "theirLumMiddle": null,
+     "theirLumMost": null,
+     "boxOfThemPx": null,
+     "lowerRowPxInTheBox": 0,
+     "upperRowPxInItsBox": 0
+    },
+    "theRightCornersFold": {
+     "skinPx": 0,
+     "litOverLum": 0,
+     "barPx": 0,
+     "met": true,
+     "theirLumMiddle": null,
+     "theirLumMost": null,
+     "boxOfThemPx": null,
+     "lowerRowPxInTheBox": 0,
+     "upperRowPxInItsBox": 0
+    },
+    "overTheUpperRow": {
+     "skinPx": 0,
+     "litOverLum": 0,
+     "barPx": 0,
+     "met": true,
+     "theirLumMiddle": null,
+     "theirLumMost": null,
+     "boxOfThemPx": null,
+     "lowerRowPxInTheBox": 0,
+     "upperRowPxInItsBox": 0
+    }
+   },
+   "at70": {
+    "underTheLowerRow": {
+     "boxPx": [
+      620,
+      386,
+      654,
+      407
+     ],
+     "skinPx": 0,
+     "litOverLum": 0,
+     "barPx": 0,
+     "met": true,
+     "theirLumMost": null,
+     "lowerRowPxInTheBox": 0
+    }
+   },
+   "sameBandByTheSameRuleAt13.3": 0,
+   "inTheFourBoxesTogether": {
+    "what": "a reading with no bar: every px with blue in it (the skin the file names as behind the lips, by the wide reading) in the box that holds the row's four boxes, and those of them lit over lumOver; with the px of the two rows of teeth seen there",
+    "at13.3": {
+     "boxPx": [
+      430,
+      410,
+      790,
+      640
+     ],
+     "pxWithBlueInThem": 1061,
+     "ofThemLitOverLum": 296,
+     "upperRowPx": 1076,
+     "lowerRowPx": 0
+    },
+    "at70": {
+     "boxPx": [
+      605,
+      648,
+      665,
+      687
+     ],
+     "pxWithBlueInThem": 0,
+     "ofThemLitOverLum": 0,
+     "upperRowPx": 0,
+     "lowerRowPx": 0
+    }
+   }
+  },
+  "rough": {
+   "file": {
+    "bytes": 3540812,
+    "gitBlob": "7d6a709abd59abf51ab9bc914461e245292ceb3b"
+   },
+   "at13.3": {
+    "underTheLowerRow": {
+     "skinPx": 0,
+     "litOverLum": 0,
+     "barPx": 0,
+     "met": true,
+     "theirLumMiddle": null,
+     "theirLumMost": null,
+     "boxOfThemPx": null,
+     "lowerRowPxInTheBox": 0,
+     "upperRowPxInItsBox": 0
+    },
+    "theLeftCornersFold": {
+     "skinPx": 0,
+     "litOverLum": 0,
+     "barPx": 0,
+     "met": true,
+     "theirLumMiddle": null,
+     "theirLumMost": null,
+     "boxOfThemPx": null,
+     "lowerRowPxInTheBox": 0,
+     "upperRowPxInItsBox": 0
+    },
+    "theRightCornersFold": {
+     "skinPx": 0,
+     "litOverLum": 0,
+     "barPx": 0,
+     "met": true,
+     "theirLumMiddle": null,
+     "theirLumMost": null,
+     "boxOfThemPx": null,
+     "lowerRowPxInTheBox": 0,
+     "upperRowPxInItsBox": 0
+    },
+    "overTheUpperRow": {
+     "skinPx": 0,
+     "litOverLum": 0,
+     "barPx": 0,
+     "met": true,
+     "theirLumMiddle": null,
+     "theirLumMost": null,
+     "boxOfThemPx": null,
+     "lowerRowPxInTheBox": 0,
+     "upperRowPxInItsBox": 0
+    }
+   },
+   "at70": {
+    "underTheLowerRow": {
+     "boxPx": [
+      620,
+      386,
+      654,
+      407
+     ],
+     "skinPx": 0,
+     "litOverLum": 0,
+     "barPx": 0,
+     "met": true,
+     "theirLumMost": null,
+     "lowerRowPxInTheBox": 0
+    }
+   },
+   "sameBandByTheSameRuleAt13.3": 0,
+   "inTheFourBoxesTogether": {
+    "what": "a reading with no bar: every px with blue in it (the skin the file names as behind the lips, by the wide reading) in the box that holds the row's four boxes, and those of them lit over lumOver; with the px of the two rows of teeth seen there",
+    "at13.3": {
+     "boxPx": [
+      430,
+      410,
+      790,
+      640
+     ],
+     "pxWithBlueInThem": 1061,
+     "ofThemLitOverLum": 296,
+     "upperRowPx": 1076,
+     "lowerRowPx": 0
+    },
+    "at70": {
+     "boxPx": [
+      605,
+      648,
+      665,
+      687
+     ],
+     "pxWithBlueInThem": 0,
+     "ofThemLitOverLum": 0,
+     "upperRowPx": 0,
+     "lowerRowPx": 0
+    }
+   }
+  }
+ },
+ "notMet": []
+}

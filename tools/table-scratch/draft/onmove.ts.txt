@@ -1,0 +1,162 @@
+// WHERE A THING ON A MAN'S MOVE IS DRAWN (the lead's rulings B528 and B572): the reader's use.
+//
+// The world moves a stack or a card on its own way from the rules' tick (cards.ts, startPath); that does
+// not change, and world.things says what it always said. A thing that carries a stamp (handsteps.ts) and
+// whose man's scene gives steps for the move is DRAWN elsewhere on the ticks between: it stands where it
+// lay until the hand is at it, rides at the hold, and goes on to its landing place. `drawnOnMove` is that
+// place and turn for a tick, or null: the thing is drawn where the world has it, as before.
+//
+// A move with no way in the world (a row taken up as a fan, a fan laid down, a hand shown: handsteps.ts,
+// `stampSnap`) is drawn the same way between where the card was and where the world has it now; see
+// `drawnOnMove` for what differs.
+//
+// A closed form of the world and the tick: nothing is kept between two drawings but what can be made again.
+import { config } from "../../core/config";
+import type { Pose, Quat, Thing, Vec3, World } from "../../core/world";
+import { pathAt, pathEnd } from "./cards";
+import { kindOf, qLying, qTurn, qUnit } from "./kinds";
+import { TABLE } from "./layout";
+import type { ManName } from "../../game/events";
+import { STEPS, aloneSteps, handStepsOf, hasGiver, landingTickOf, moveOf, placeOnMove, waitingForHisAction, type HandMove, type HandSteps, type MovePart } from "./handsteps";
+
+const fin = (v: unknown, fallback = 0): number => {
+  const n = Number(v);
+  return Number.isFinite(n) ? n : fallback;
+};
+
+/** The landing place of a stamped thing: its way's end while the world still moves it, where it lies once it has landed. */
+const landingOf = (list: readonly Thing[], t: Thing): Vec3 => (t.data.path ? pathAt(list, t, pathEnd(t)).p : [t.p[0], t.p[1], t.p[2]]);
+
+/** The turn between two turns, the short way round: `u` from 0 to 1. */
+const qBetween = (a: Quat, b: Quat, u: number): Quat => {
+  let d = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
+  const s = d < 0 ? -1 : 1;
+  d = Math.min(1, Math.abs(d));
+  const angle = Math.acos(d);
+  if (angle < 1e-6) return [b[0], b[1], b[2], b[3]];
+  const wa = Math.sin((1 - u) * angle) / Math.sin(angle);
+  const wb = (Math.sin(u * angle) / Math.sin(angle)) * s;
+  return qUnit([a[0] * wa + b[0] * wb, a[1] * wa + b[1] * wb, a[2] * wa + b[2] * wb, a[3] * wa + b[3] * wb]);
+};
+
+/** How high the middle of a thing of this kind must be over the felt when it is turned by `q`, so that no corner of its box is under it. */
+const clearOfFelt = (kind: string, q: Quat): number => {
+  const size = kindOf(kind).size;
+  const x = qTurn(q, [1, 0, 0]);
+  const y = qTurn(q, [0, 1, 0]);
+  const z = qTurn(q, [0, 0, 1]);
+  return (Math.abs(x[1]) * size[0] + Math.abs(y[1]) * size[1] + Math.abs(z[1]) * size[2]) / 2;
+};
+
+/** Whether a thing carries the stamp of a move with no way in the world. */
+export const isSnap = (t: Readonly<Thing>): boolean => !!t.data && typeof t.data.mvSeat === "string" && t.data.mvSnap === true;
+
+/** A card that came out of a fan with its move (laid down, or shown): until the hand lets it go it is in the hand still. */
+export const leavesFan = (t: Readonly<Thing>): boolean => isSnap(t) && (t.data.mvKind === "lay_down" || t.data.mvKind === "show");
+
+/**
+ * A thing on a move, with the steps of the hand: null when it has no stamp, the player holds it, or no steps
+ * were given. A move with no steps whose man's action was written late, at a seat with a giver, goes alone
+ * (`aloneSteps`): `alone` says so.
+ */
+export const stepsOnMove = (list: readonly Thing[], t: Thing, to?: Vec3): { move: HandMove; steps: HandSteps; alone?: true } | null => {
+  if (!t.data || typeof t.data.mvSeat !== "string" || t.heldBy !== null) return null;
+  const move = moveOf(t, to ?? landingOf(list, t));
+  if (!move) return null;
+  const steps = handStepsOf(move);
+  if (steps) return { move, steps };
+  const alone = hasGiver(move.seat) ? aloneSteps(move, Number(t.data.mvKnown)) : null;
+  return alone ? { ...alone, alone: true } : null;
+};
+
+/** What `drawnOnMove` says: the place and the turn, what the thing is doing, and whether it is drawn at all. */
+export interface DrawnOnMove extends Pose {
+  part: MovePart;
+  /** A stack a man tops up with is not there before his hand brings it up (B567, 2). */
+  hidden: boolean;
+}
+
+/**
+ * A move with no way in the world, as drawn. `inHand` is the card's pose in the man's hand on this tick as
+ * his scene holds the fan (draw.ts gives it for a built man); without it the fan is where the world has or
+ * had it.
+ *   `pick_up`: the card stands in its row until the touch, rides at the hold, and goes on from the let go to
+ *     its place in the fan (which moves with his hand), turning from the touch to the landing;
+ *   `lay_down`, `show`: the card is in the hand until the let go, then goes to its place in the row, turning
+ *     as it goes. `holdAt` is not read for these: the hold's place is the fan's.
+ * While it turns it is lifted so far that no corner of it is under the felt.
+ */
+const drawnSnap = (list: readonly Thing[], t: Thing, tick: number, tickHz: number, inHand: Pose | undefined): DrawnOnMove | null => {
+  const fromQ: Quat = [fin(t.data.mvQx), fin(t.data.mvQy), fin(t.data.mvQz), fin(t.data.mvQw, 1)];
+  const from: Pose = { p: [fin(t.data.mvFx), fin(t.data.mvFy), fin(t.data.mvFz)], q: fromQ };
+  const out = leavesFan(t);
+  const held: Pose = out ? (inHand ?? from) : from;
+  const to: Pose = out ? { p: [t.p[0], t.p[1], t.p[2]], q: t.q } : (inHand ?? { p: [t.p[0], t.p[1], t.p[2]], q: t.q });
+  if (waitingForHisAction(t)) return hasGiver(t.data.mvSeat as ManName) ? { p: held.p, q: held.q, part: "stands", hidden: false } : null;
+  const on = stepsOnMove(list, t, to.p);
+  if (!on) return null;
+  const { move, steps } = on;
+  const cut = move.cutAt !== null && move.cutAt <= steps.letGo ? move.cutAt : null;
+  const leaves = cut === null ? steps.letGo : cut;
+  let p: Vec3;
+  let q: Quat;
+  let part: MovePart;
+  if (out) {
+    // In the hand until it leaves; then to its place in a time that does not change with the hand: the way from where the world had the fan.
+    if (tick <= leaves) return { p: held.p, q: held.q, part: tick < steps.touch ? "stands" : "rides", hidden: false };
+    const ticks = Math.max(cut === null ? 1 : Math.ceil(STEPS.aloneLeastSeconds * tickHz), Math.ceil((2 * Math.hypot(from.p[0] - to.p[0], from.p[1] - to.p[1], from.p[2] - to.p[2])) / STEPS.goFirstStepM));
+    const n = tick - leaves;
+    if (n >= ticks) return null;
+    const u = n / ticks;
+    const e = 1 - (1 - u) * (1 - u);
+    p = [held.p[0] + (to.p[0] - held.p[0]) * e, held.p[1] + (to.p[1] - held.p[1]) * e, held.p[2] + (to.p[2] - held.p[2]) * e];
+    q = qBetween(held.q, to.q, e);
+    part = "goes";
+  } else {
+    const lands = landingTickOf(move, steps, tickHz);
+    if (tick >= lands) return null;
+    const at = placeOnMove(move, steps, tick, tickHz);
+    const turnsFrom = Math.min(steps.touch, leaves);
+    const u = Math.min(1, Math.max(0, (tick - turnsFrom) / Math.max(1, lands - turnsFrom)));
+    p = at.p;
+    q = at.part === "stands" ? fromQ : qBetween(fromQ, to.q, u * u * (3 - 2 * u));
+    part = at.part;
+  }
+  const least = TABLE.feltY + clearOfFelt(t.kind, q);
+  return { p: p[1] < least ? [p[0], least, p[2]] : p, q, part, hidden: false };
+};
+
+/**
+ * Where a thing on a man's move is drawn on a tick, or null for a thing drawn where the world has it: one
+ * with no stamp or no steps, one the player holds, and one that has landed and that the world has laid to
+ * rest too. `inHand`: see `drawnSnap`; only read for a move with no way in the world.
+ */
+export const drawnOnMove = (world: Readonly<World>, t: Thing, tick: number, inHand?: Pose): DrawnOnMove | null => {
+  const list = world.things.list;
+  if (isSnap(t)) return t.heldBy === null ? drawnSnap(list, t, tick, config.clock.tickHz, inHand) : null;
+  // His action for the move is not written yet (a puppet step at most): at a seat with a giver the thing waits where it lay.
+  const waits = t.heldBy === null ? waitingForHisAction(t) : null;
+  if (waits) return hasGiver(t.data.mvSeat as ManName) ? { p: waits, q: qLying(fin(t.data.fromYaw, 0), t.kind === "card" ? t.data.mvFace === true : true), part: "stands", hidden: t.data.mvKind === "top_up" } : null;
+  const on = stepsOnMove(list, t);
+  if (!on) return null;
+  const { move, steps } = on;
+  const tickHz = config.clock.tickHz;
+  const lands = landingTickOf(move, steps, tickHz);
+  const worldDone = !t.data.path;
+  if (tick >= lands && worldDone) return null;
+  const at = placeOnMove(move, steps, tick, tickHz);
+  const isCard = t.kind === "card";
+  const fromYaw = fin(t.data.fromYaw, 0);
+  const toYaw = fin(t.data.toYaw, 0);
+  let q: Quat;
+  if (at.part === "stands" || at.part === "rides") q = qLying(fromYaw, isCard ? t.data.mvFace === true : true);
+  else if (at.part === "landed") q = qLying(toYaw, isCard ? t.data.toFaceUp === true : true);
+  else {
+    // It turns as it goes, the turns of its way with it, and a card shows the face it lands on.
+    const leaves = move.cutAt !== null && move.cutAt <= steps.letGo ? move.cutAt : steps.letGo;
+    const u = Math.min(1, Math.max(0, (tick - leaves) / Math.max(1, lands - leaves)));
+    const e = 1 - (1 - u) * (1 - u);
+    q = qLying(fromYaw + (toYaw + fin(t.data.turns, 0) * Math.PI * 2 - fromYaw) * e, isCard ? t.data.toFaceUp === true : true);
+  }
+  return { p: at.p, q, part: at.part, hidden: move.kind === "top_up" && at.part === "stands" };
+};

@@ -1,0 +1,394 @@
+{
+ "what": "how much of each ball's painted disc the head shows with no look and no shape, against how much his surface would show of the same disc; from the files alone (lead's B2578 (2)). Each tier, each eye, each of the two lenses: the ball of the head file stands at the turn its node has in the file, no shape is laid; places are laid every placeEveryM over the ball's triangles, over the triangles of the head's own mesh (all its parts) and over his file's triangles, and set into a picture of px by px through the lens; at each px the place nearest the lens is kept. A place of the ball is the DISC's where the ball's own picture, read through the ball's UVs, is under darkUnderLumaOf255. Three pictures: the ball alone; the ball with this head before it; the ball with his surface before it, his file's own eye triangles (kind 5 of the kinds' file: his painted eye lies on them, and the ball stands where they are) left out, so that his lids, nose, brow and hair hide what they hide. The reading: of the px at which his surface shows the disc, the share at which this head shows it too. Beside it: the two counts; of the px his surface shows and this head hides, which part of this head is kept there (the upper lid: the skin within lidWithinM of the ball's middle that the eye's blink carries down by upperLidBlinkDownM or more; the nose's bridge: skin over bridgeBeyondTheCornerM nearer the face's middle than the upper lid's end at the nose; the inner corner: other skin within innerCornerWithinM of that end; the lower lid: other skin under the ball's middle; hair or brow; another part); how far the disc stands behind his eye's own surface along the line to the lens (the ball alone against his eye triangles alone, at the disc's px); the count once more with the ball's places set that middle depth nearer the lens (which px they fall on is not changed, so it tells only what the head's parts hide by standing before the ball); and, with no bar, his own painted disc as his own whole surface shows it (the px whose nearest place is one of his eye triangles with his own picture under the same luma there), its box, this head's showing disc over it and how far the two middles stand apart.",
+ "commit": "97033c7ceb2340c9367a47e574d33d5c1f10a56a",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "ran": "python3 -B pipeline/heads/vince/tripo/disc_shown.py <folder with the pair> <Brandon's file> <out json> <commit> <changes>",
+ "brandonsFile": {
+  "sha256": "7c04bca4309fc9b6ea906cec484fe2a6a7218127b398e6734cad4b255fb55af6",
+  "inGit": false,
+  "triangles": 4999726,
+  "ofThemHisEyesOwn": 12833
+ },
+ "pair": {
+  "pipeline/heads/vince/tripo/built/vince-head.film.glb": "72dc667ba9760e3dc0e1d44ab9902957f8870a54",
+  "pipeline/heads/vince/tripo/built/vince-head.rough.glb": "698bcd8c3a407065a70fa3d908d2f5cb967aa785"
+ },
+ "lensesFrom": "cards_cells.mjs (its json's lens) over the heads' 06199b4e5f4381e22c0ea5642d7374509c2456ea, hand.deal seed 2, place 0,1.32,0.9, aimHead 0,-0.002,0.03, 13.3 degrees upright, 1920 px: headToClip is the still's viewProjection times the head node's place in the room at that tick, written row by row; lensInTheHeadsAxes is the lens in the head node's own axes. The head's turn at a tick is the page's and does not hang on the head file. Read once from a trial draw with this cards_cells.mjs before its commit (the tool sets no shape and turns nothing for the lens). Checked against the page's own drawing: the disc px this head shows as counted here stand within 1 in 100 of the painted disc's px that show in the stills of no_look.f03f9668.rows.json (film 10,376 and 10,091 against 10,424 and 10,112 on the player, 1,131 and 4,187 against 1,136 and 4,147 at his cards)",
+ "numbers": {
+  "px": 1920,
+  "placeEveryM": 0.0001,
+  "darkUnderLumaOf255": 128,
+  "upperLidBlinkDownM": 0.0005,
+  "lidWithinM": 0.045,
+  "innerCornerWithinM": 0.006,
+  "bridgeBeyondTheCornerM": 0.004
+ },
+ "bar": {
+  "film": {
+   "share": 0.9
+  },
+  "rough": {
+   "share": 0.9
+  }
+ },
+ "barNote": "lead's B2578 (2): on the still with no look and no shape, each eye, both ticks, both tiers, this head shows at least 0.9 of the disc px his surface shows",
+ "rows": {
+  "film": {
+   "4868": {
+    "eyes": {
+     "left": {
+      "tick": 4868,
+      "look": "held on the player",
+      "discsPxWithNothingBeforeIt": 18245,
+      "discsPxHisSurfaceShows": 10713,
+      "discsPxThisHeadShows": 10816,
+      "ofThePxHisSurfaceShowsThisHeadShows": 10713,
+      "share": 1.0,
+      "countOverCount": 1.01,
+      "pxHisSurfaceShowsAndThisHeadHides": 0,
+      "hiddenByWhichPartOfThisHead": {},
+      "pxThisHeadShowsAndHisSurfaceHides": 103,
+      "theDiscBehindHisEyesOwnSurfaceMm": {
+       "middle": 0.12,
+       "most": 4.21,
+       "least": -0.51,
+       "pxRead": 10891
+      },
+      "discsPxThisHeadShowsWithTheBallsPlacesThatMuchNearerTheLens": 10816,
+      "hisOwnPaintedDisc": {
+       "what": "no bar: the dark px of his own eye triangles as his own whole surface shows them through the same lens",
+       "px": 10772,
+       "boxPx": [
+        152,
+        94
+       ],
+       "thisHeadsShowingDiscOverIt": 1.004,
+       "thisHeadsShowingDiscsBoxPx": [
+        150,
+        93
+       ],
+       "pxOfItWhereThisHeadShowsItsDisc": 10661,
+       "theMiddlesApartPx": [
+        0.2,
+        -0.4
+       ]
+      },
+      "bar": 0.9,
+      "met": true
+     },
+     "right": {
+      "tick": 4868,
+      "look": "held on the player",
+      "discsPxWithNothingBeforeIt": 17758,
+      "discsPxHisSurfaceShows": 10392,
+      "discsPxThisHeadShows": 10349,
+      "ofThePxHisSurfaceShowsThisHeadShows": 10311,
+      "share": 0.992,
+      "countOverCount": 0.996,
+      "pxHisSurfaceShowsAndThisHeadHides": 81,
+      "hiddenByWhichPartOfThisHead": {
+       "the upper lid": 81
+      },
+      "pxThisHeadShowsAndHisSurfaceHides": 38,
+      "theDiscBehindHisEyesOwnSurfaceMm": {
+       "middle": 0.1,
+       "most": 2.73,
+       "least": -0.79,
+       "pxRead": 10646
+      },
+      "discsPxThisHeadShowsWithTheBallsPlacesThatMuchNearerTheLens": 10349,
+      "hisOwnPaintedDisc": {
+       "what": "no bar: the dark px of his own eye triangles as his own whole surface shows them through the same lens",
+       "px": 10684,
+       "boxPx": [
+        162,
+        93
+       ],
+       "thisHeadsShowingDiscOverIt": 0.969,
+       "thisHeadsShowingDiscsBoxPx": [
+        150,
+        89
+       ],
+       "pxOfItWhereThisHeadShowsItsDisc": 10286,
+       "theMiddlesApartPx": [
+        1.1,
+        -0.0
+       ]
+      },
+      "bar": 0.9,
+      "met": true
+     }
+    }
+   },
+   "4980": {
+    "eyes": {
+     "left": {
+      "tick": 4980,
+      "look": "at his cards",
+      "discsPxWithNothingBeforeIt": 7275,
+      "discsPxHisSurfaceShows": 1594,
+      "discsPxThisHeadShows": 1644,
+      "ofThePxHisSurfaceShowsThisHeadShows": 1569,
+      "share": 0.984,
+      "countOverCount": 1.031,
+      "pxHisSurfaceShowsAndThisHeadHides": 25,
+      "hiddenByWhichPartOfThisHead": {
+       "the upper lid": 25
+      },
+      "pxThisHeadShowsAndHisSurfaceHides": 75,
+      "theDiscBehindHisEyesOwnSurfaceMm": {
+       "middle": 0.29,
+       "most": 7.88,
+       "least": -35.57,
+       "pxRead": 3857
+      },
+      "discsPxThisHeadShowsWithTheBallsPlacesThatMuchNearerTheLens": 1644,
+      "hisOwnPaintedDisc": {
+       "what": "no bar: the dark px of his own eye triangles as his own whole surface shows them through the same lens",
+       "px": 1619,
+       "boxPx": [
+        48,
+        68
+       ],
+       "thisHeadsShowingDiscOverIt": 1.015,
+       "thisHeadsShowingDiscsBoxPx": [
+        44,
+        65
+       ],
+       "pxOfItWhereThisHeadShowsItsDisc": 1516,
+       "theMiddlesApartPx": [
+        -1.5,
+        2.5
+       ]
+      },
+      "bar": 0.9,
+      "met": true
+     },
+     "right": {
+      "tick": 4980,
+      "look": "at his cards",
+      "discsPxWithNothingBeforeIt": 10893,
+      "discsPxHisSurfaceShows": 4928,
+      "discsPxThisHeadShows": 4741,
+      "ofThePxHisSurfaceShowsThisHeadShows": 4738,
+      "share": 0.961,
+      "countOverCount": 0.962,
+      "pxHisSurfaceShowsAndThisHeadHides": 190,
+      "hiddenByWhichPartOfThisHead": {
+       "the upper lid": 190
+      },
+      "pxThisHeadShowsAndHisSurfaceHides": 3,
+      "theDiscBehindHisEyesOwnSurfaceMm": {
+       "middle": 0.19,
+       "most": 3.86,
+       "least": -1.35,
+       "pxRead": 5881
+      },
+      "discsPxThisHeadShowsWithTheBallsPlacesThatMuchNearerTheLens": 4741,
+      "hisOwnPaintedDisc": {
+       "what": "no bar: the dark px of his own eye triangles as his own whole surface shows them through the same lens",
+       "px": 4874,
+       "boxPx": [
+        94,
+        80
+       ],
+       "thisHeadsShowingDiscOverIt": 0.973,
+       "thisHeadsShowingDiscsBoxPx": [
+        94,
+        73
+       ],
+       "pxOfItWhereThisHeadShowsItsDisc": 4472,
+       "theMiddlesApartPx": [
+        -2.7,
+        0.6
+       ]
+      },
+      "bar": 0.9,
+      "met": true
+     }
+    }
+   }
+  },
+  "rough": {
+   "4868": {
+    "eyes": {
+     "left": {
+      "tick": 4868,
+      "look": "held on the player",
+      "discsPxWithNothingBeforeIt": 18223,
+      "discsPxHisSurfaceShows": 10708,
+      "discsPxThisHeadShows": 10752,
+      "ofThePxHisSurfaceShowsThisHeadShows": 10697,
+      "share": 0.999,
+      "countOverCount": 1.004,
+      "pxHisSurfaceShowsAndThisHeadHides": 11,
+      "hiddenByWhichPartOfThisHead": {
+       "the upper lid": 11
+      },
+      "pxThisHeadShowsAndHisSurfaceHides": 55,
+      "theDiscBehindHisEyesOwnSurfaceMm": {
+       "middle": 0.24,
+       "most": 4.26,
+       "least": -0.68,
+       "pxRead": 10887
+      },
+      "discsPxThisHeadShowsWithTheBallsPlacesThatMuchNearerTheLens": 10752,
+      "hisOwnPaintedDisc": {
+       "what": "no bar: the dark px of his own eye triangles as his own whole surface shows them through the same lens",
+       "px": 10772,
+       "boxPx": [
+        152,
+        94
+       ],
+       "thisHeadsShowingDiscOverIt": 0.998,
+       "thisHeadsShowingDiscsBoxPx": [
+        151,
+        93
+       ],
+       "pxOfItWhereThisHeadShowsItsDisc": 10639,
+       "theMiddlesApartPx": [
+        0.3,
+        -0.2
+       ]
+      },
+      "bar": 0.9,
+      "met": true
+     },
+     "right": {
+      "tick": 4868,
+      "look": "held on the player",
+      "discsPxWithNothingBeforeIt": 17743,
+      "discsPxHisSurfaceShows": 10396,
+      "discsPxThisHeadShows": 10354,
+      "ofThePxHisSurfaceShowsThisHeadShows": 10326,
+      "share": 0.993,
+      "countOverCount": 0.996,
+      "pxHisSurfaceShowsAndThisHeadHides": 70,
+      "hiddenByWhichPartOfThisHead": {
+       "the upper lid": 70
+      },
+      "pxThisHeadShowsAndHisSurfaceHides": 28,
+      "theDiscBehindHisEyesOwnSurfaceMm": {
+       "middle": 0.25,
+       "most": 2.75,
+       "least": -0.9,
+       "pxRead": 10649
+      },
+      "discsPxThisHeadShowsWithTheBallsPlacesThatMuchNearerTheLens": 10354,
+      "hisOwnPaintedDisc": {
+       "what": "no bar: the dark px of his own eye triangles as his own whole surface shows them through the same lens",
+       "px": 10684,
+       "boxPx": [
+        162,
+        93
+       ],
+       "thisHeadsShowingDiscOverIt": 0.969,
+       "thisHeadsShowingDiscsBoxPx": [
+        151,
+        89
+       ],
+       "pxOfItWhereThisHeadShowsItsDisc": 10308,
+       "theMiddlesApartPx": [
+        0.6,
+        -0.0
+       ]
+      },
+      "bar": 0.9,
+      "met": true
+     }
+    }
+   },
+   "4980": {
+    "eyes": {
+     "left": {
+      "tick": 4980,
+      "look": "at his cards",
+      "discsPxWithNothingBeforeIt": 7270,
+      "discsPxHisSurfaceShows": 1581,
+      "discsPxThisHeadShows": 1716,
+      "ofThePxHisSurfaceShowsThisHeadShows": 1567,
+      "share": 0.991,
+      "countOverCount": 1.085,
+      "pxHisSurfaceShowsAndThisHeadHides": 14,
+      "hiddenByWhichPartOfThisHead": {
+       "the upper lid": 14
+      },
+      "pxThisHeadShowsAndHisSurfaceHides": 149,
+      "theDiscBehindHisEyesOwnSurfaceMm": {
+       "middle": 0.53,
+       "most": 11.34,
+       "least": -35.52,
+       "pxRead": 3850
+      },
+      "discsPxThisHeadShowsWithTheBallsPlacesThatMuchNearerTheLens": 1716,
+      "hisOwnPaintedDisc": {
+       "what": "no bar: the dark px of his own eye triangles as his own whole surface shows them through the same lens",
+       "px": 1619,
+       "boxPx": [
+        48,
+        68
+       ],
+       "thisHeadsShowingDiscOverIt": 1.06,
+       "thisHeadsShowingDiscsBoxPx": [
+        44,
+        65
+       ],
+       "pxOfItWhereThisHeadShowsItsDisc": 1516,
+       "theMiddlesApartPx": [
+        -2.3,
+        2.1
+       ]
+      },
+      "bar": 0.9,
+      "met": true
+     },
+     "right": {
+      "tick": 4980,
+      "look": "at his cards",
+      "discsPxWithNothingBeforeIt": 10871,
+      "discsPxHisSurfaceShows": 4911,
+      "discsPxThisHeadShows": 4832,
+      "ofThePxHisSurfaceShowsThisHeadShows": 4822,
+      "share": 0.982,
+      "countOverCount": 0.984,
+      "pxHisSurfaceShowsAndThisHeadHides": 89,
+      "hiddenByWhichPartOfThisHead": {
+       "the upper lid": 89
+      },
+      "pxThisHeadShowsAndHisSurfaceHides": 10,
+      "theDiscBehindHisEyesOwnSurfaceMm": {
+       "middle": 0.42,
+       "most": 4.24,
+       "least": -1.24,
+       "pxRead": 5862
+      },
+      "discsPxThisHeadShowsWithTheBallsPlacesThatMuchNearerTheLens": 4832,
+      "hisOwnPaintedDisc": {
+       "what": "no bar: the dark px of his own eye triangles as his own whole surface shows them through the same lens",
+       "px": 4874,
+       "boxPx": [
+        94,
+        80
+       ],
+       "thisHeadsShowingDiscOverIt": 0.991,
+       "thisHeadsShowingDiscsBoxPx": [
+        94,
+        74
+       ],
+       "pxOfItWhereThisHeadShowsItsDisc": 4548,
+       "theMiddlesApartPx": [
+        -3.0,
+        0.0
+       ]
+      },
+      "bar": 0.9,
+      "met": true
+     }
+    }
+   }
+  }
+ },
+ "notMet": [],
+ "met": true
+}

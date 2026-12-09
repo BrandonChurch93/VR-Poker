@@ -206,6 +206,12 @@ export interface ServeGrip {
 /** Maximum forward lean on spine_1 during a serve, matching `sal.action.push-a-bet.3` (25 deg; B368). */
 export const MAX_SERVE_LEAN_DEG = 25;
 export const MAX_SERVE_LEAN_RAD = (MAX_SERVE_LEAN_DEG * Math.PI) / 180;
+/**
+ * The most the rig leans for any plan (the lead's B3795 (1): 27 degrees, the most the shop's bound on his
+ * head's lean lets through). A serve's plan stays at `MAX_SERVE_LEAN_RAD` by its own sum; a take-off's touch
+ * asks up to this (./takeoff.ts).
+ */
+export const MAX_LEAN_RAD = (27 * Math.PI) / 180;
 
 /** Sal's glass world centre and keep-out radius in XZ (setup.ts: glass.Sal at [0.219, 0.7825, -0.380]). */
 const SAL_GLASS_XZ: readonly [number, number] = [0.219, -0.38];
@@ -213,6 +219,13 @@ const SAL_GLASS_TOP_Y = 0.835;
 const SAL_GLASS_CLEAR_R = 0.088;
 
 const clamp = (v: number, lo: number, hi: number): number => (v < lo ? lo : v > hi ? hi : v);
+/** Ticks of the short push after the thing is down, and of the hand's and the lean's way home after it. */
+export const SERVE_PUSH_TICKS = 8;
+export const SERVE_RETURN_TICKS = 68;
+/** Degrees of lean the reach under the table ends on: the carry and the one tick before the thing is made start from it (B3114). */
+const REACH_END_LEAN_DEG = 6;
+/** Ticks the lean takes to come in from the start of his "serve" and to go out under an action that cuts it (B3114). */
+export const SERVE_LEAN_EASE_TICKS = 16;
 const smoothstep01 = (t: number): number => {
   const x = clamp(t, 0, 1);
   return x * x * (3 - 2 * x);
@@ -225,7 +238,7 @@ export interface ServePlan {
   target: Vec3;
   /** 0..1 blend weight of the serve arm over the base pose (1 during carry, eases to 0 at return). */
   armWeight: number;
-  /** Forward lean angle about `spine_1` in radians (`0 <= leanRad <= MAX_SERVE_LEAN_RAD`). */
+  /** Forward lean angle about `spine_1` in radians (`0 <= leanRad <= MAX_LEAN_RAD`; a serve's own plan at most `MAX_SERVE_LEAN_RAD`). */
   leanRad: number;
   /** True during the carry sub-phase of `sliding` (`fromTick <= tick <= downTick`, `!byFloor`). */
   carrying: boolean;
@@ -233,6 +246,14 @@ export interface ServePlan {
   underTable: boolean;
   /** Active grip specification for closed finger posing and palm orientation (B408 #3). */
   grip?: ServeGrip;
+  /**
+   * The one hold of a take-off (B3714 (2b), (2c)): a place and turn of the thing, the hold's target for it and a
+   * lean, the same on every tick. Given on every tick with a grip, the hold is solved once there, in the pose
+   * the rig was built in, and kept: the fingers go between the clip's curl and that hold by the grip's
+   * weight, and through the carry the hand keeps that hold's place against the thing. Without it (a serve) the
+   * hold is solved on each tick as before.
+   */
+  heldAs?: { target: Vec3; thingCenter: Vec3; thingQuat: Quat; leanRad: number };
 }
 
 /** Finds the active served thing in `world.things.list` for `serve.uid`, if spawned. */
@@ -245,6 +266,47 @@ export const servedThingOf = (things: readonly Thing[] | undefined, serve: Reado
 };
 
 /**
+ * B3114: the way of a bought thing that has come to rest or been taken up, from the numbers it keeps of its way
+ * (data.pathT0, pathFly, pathSlide and the places: the table leaves them on it; MEASURED on ticks 261 to 330 of
+ * night.later seed 1987 after the clippers came down). It is the table's own `serveWayOf`, asked of a copy of the
+ * thing that says it is still on its way; nothing of the thing or of the table is changed. Null for a thing that
+ * was not bought or keeps no such numbers.
+ */
+const keptWayOf = (things: readonly Thing[], t: Thing): ServeWay | null => {
+  if (!t || typeof t.data?.bought !== "string") return null;
+  if (t.data.path === true && t.heldBy === null) return null;
+  return serveWayOf(things, { ...t, heldBy: null, data: { ...t.data, path: true } } as Thing);
+};
+
+/**
+ * B3114: the serve the shop has ended while Sal's hand and trunk are still on their way home. The shop clears
+ * `world.shop.serve` on the tick the thing comes to rest (the way's `restTick`); the plan below brings his hand
+ * and his lean home over SERVE_PUSH_TICKS + SERVE_RETURN_TICKS after `downTick`, which is later (MEASURED,
+ * night.later seed 1987, clippers: down 243, rest 260, home 319: his trunk went from 24 degrees of lean to none
+ * in one tick, the drawn crown 272.1 mm). The record is made again from the thing's kept numbers, so the plan
+ * stays a function of the world and the tick alone. Null where no bought thing came down over the felt within
+ * that many ticks before `tick`.
+ */
+export const serveAfterOf = (things: readonly Thing[] | undefined, tick: number): ShopServe | null => {
+  if (!things || !Number.isFinite(tick)) return null;
+  let best: Thing | null = null;
+  let bestDown = -Infinity;
+  for (const t of things) {
+    if (!t || typeof t.data?.bought !== "string") continue;
+    const t0 = Number(t.data.pathT0);
+    const fly = Number(t.data.pathFly);
+    if (!Number.isFinite(t0) || !Number.isFinite(fly) || fly <= 0) continue;
+    const down = t0 + fly;
+    if (tick > down && tick < down + SERVE_PUSH_TICKS + SERVE_RETURN_TICKS && down > bestDown) {
+      best = t;
+      bestDown = down;
+    }
+  }
+  if (!best) return null;
+  return { uid: String(best.data.bought), item: typeof best.data.item === "string" ? best.data.item : "", phase: "sliding", since: Number(best.data.pathT0) };
+};
+
+/**
  * Which hand serves this order (B368 #2): left hand (`"L"`) for landings at `rest.x >= 0`,
  * right hand (`"R"`) for landings at `rest.x < 0`. Before the thing is spawned (during
  * `taking_payment` and `reaching_under`), defaults to `"L"` (the primary `serveStart` side).
@@ -252,7 +314,7 @@ export const servedThingOf = (things: readonly Thing[] | undefined, serve: Reado
 export const serveSideOf = (things: readonly Thing[] | undefined, serve: Readonly<ShopServe> | null | undefined): ServeSide => {
   const t = servedThingOf(things, serve);
   if (t && things) {
-    const way = serveWayOf(things, t);
+    const way = serveWayOf(things, t) ?? keptWayOf(things, t);
     if (way) {
       if (way.side === -1) return "R";
       if (way.side === 1) return "L";
@@ -373,7 +435,13 @@ export const servePlanAt = (
 
   // phase === "sliding"
   const thing = servedThingOf(things, serve);
-  const way: ServeWay | null = thing && things ? serveWayOf(things, thing) : null;
+  const live: ServeWay | null = thing && things ? serveWayOf(things, thing) : null;
+  // B3114: once the thing is down, his hand's and his lean's way home goes on from the thing's kept numbers
+  // where the thing has come to rest or a hand has taken it up (`keptWayOf`). Before it is down a thing taken
+  // out of his hand ends the carry as before.
+  const kept: ServeWay | null = !live && thing && things ? keptWayOf(things, thing) : null;
+  const way: ServeWay | null =
+    live ?? (kept && !kept.byFloor && tick > kept.downTick && tick < kept.downTick + SERVE_PUSH_TICKS + SERVE_RETURN_TICKS ? kept : null);
   const slideTicks = Math.max(1, Math.round(c.shop.slideAcrossSeconds * clock.tickHz));
 
   if (way && !way.byFloor && thing && things) {
@@ -553,7 +621,10 @@ export const servePlanAt = (
       const carryProgress = clamp((tick - way.fromTick) / Math.max(1, way.downTick - way.fromTick), 0, 1);
       // Lean smoothly along the carry so the shoulder advances with the hand before reaching `downTick`,
       // keeping the elbow inside 174 deg and angular rate <= 400 deg/s.
-      const leanRad = downLeanRad * (0.14 + 0.86 * smoothstep01(clamp(carryProgress / 0.70, 0, 1)));
+      // B3114: the carry's lean starts on what the reach under the table ended on (it started on 0.14 of the
+      // set-down's lean: 3.5 degrees after the reach's 6, and the drawn crown stepped 53.8 mm in that tick).
+      const startLeanRad = Math.min(downLeanRad, (REACH_END_LEAN_DEG * Math.PI) / 180);
+      const leanRad = startLeanRad + (downLeanRad - startLeanRad) * smoothstep01(clamp(carryProgress / 0.70, 0, 1));
       return {
         phase,
         side,
@@ -587,8 +658,8 @@ export const servePlanAt = (
     const pushMax = Math.min(0.012, len * 0.2);
     const pushEnd: Vec3 = [downPalm[0] + dirX * pushMax, downPalm[1], downPalm[2] + dirZ * pushMax];
 
-    const pushTicks = 8;
-    const returnTicks = 68;
+    const pushTicks = SERVE_PUSH_TICKS;
+    const returnTicks = SERVE_RETURN_TICKS;
     const poseNow = servePoseAt(things, thing, tick);
     if (dt <= pushTicks) {
       const pv = smoothstep01(dt / pushTicks);
@@ -710,10 +781,61 @@ export const servePlanAt = (
     side,
     target: defaultStart,
     armWeight: 1 - smoothstep01(u),
-    leanRad: (8 * (1 - smoothstep01(u)) * Math.PI) / 180,
+    // B3114: the reach's last lean (it was 8 degrees for this one tick between the reach's 6 and the carry).
+    leanRad: (REACH_END_LEAN_DEG * (1 - smoothstep01(u)) * Math.PI) / 180,
     carrying: false,
     underTable: false,
   };
+};
+
+/** What of his row the serve's lean is read from (world.men.Sal). */
+export interface ServingMan {
+  action: string;
+  actionSince: number;
+  cutOf?: { action: string; since: number } | null;
+}
+/** The serve on a tick: the plan his arm follows (null where only his trunk still leans) and the lean, radians. */
+export interface ServeLean {
+  plan: ServePlan | null;
+  leanRad: number;
+}
+/**
+ * B3114: THE SERVE'S LEAN ON A TICK, with no step in it at the serve's seams. A function of the world and the tick
+ * alone, as the plan is: the drawer (./man.ts) and the sum of the drawn head (./headdrawn.ts) both ask it.
+ *
+ *  - His action is "serve": the plan of the shop's serve, or, once the shop has ended it, of the serve made again
+ *    from the thing's kept numbers until his hand is home (`serveAfterOf`). The lean comes in from none over
+ *    SERVE_LEAN_EASE_TICKS from the tick his "serve" began (it began at the plan's 6 degrees at once: the drawn
+ *    crown stepped 72.5 mm).
+ *  - Another action has cut his "serve" (world.men.Sal.cutOf names it): his arms are that action's, and the
+ *    plan's lean goes out over SERVE_LEAN_EASE_TICKS from the tick that action began (it went at once: 108.3 mm).
+ *  - Else null: he does not lean for a serve.
+ *
+ * `shoulders` is asked only where a plan is made.
+ */
+export const serveLeanAt = (
+  man: Readonly<ServingMan>,
+  live: Readonly<ShopServe> | null | undefined,
+  things: readonly Thing[] | undefined,
+  tick: number,
+  c: ShowcaseConfig,
+  shoulders: () => Record<ServeSide, Vec3>,
+  palmReachM: number,
+): ServeLean | null => {
+  if (!Number.isFinite(tick)) return null;
+  const serving = man.action === "serve";
+  const cut = serving ? null : (man.cutOf ?? null);
+  if (!serving && (!cut || cut.action !== "serve")) return null;
+  const since = Number.isFinite(man.actionSince) ? man.actionSince : tick;
+  const out = serving ? 1 : 1 - smoothstep01((tick - since) / SERVE_LEAN_EASE_TICKS);
+  if (!(out > 0)) return null;
+  const serve = live ?? serveAfterOf(things, tick);
+  if (!serve) return null;
+  const plan = servePlanAt(serve, things, tick, c, shoulders(), palmReachM);
+  if (!plan) return null;
+  if (serving) return { plan, leanRad: plan.leanRad * smoothstep01((tick - since) / SERVE_LEAN_EASE_TICKS) };
+  const wasIn = smoothstep01((since - (Number.isFinite(cut!.since) ? cut!.since : since)) / SERVE_LEAN_EASE_TICKS);
+  return { plan: null, leanRad: plan.leanRad * wasIn * out };
 };
 
 // Scratch math objects for zero-alloc per-frame IK.
@@ -1024,6 +1146,8 @@ interface FingerChain {
   bones: (THREE.Object3D | null)[];
   restQ: THREE.Quaternion[];
   savedQ: THREE.Quaternion[];
+  /** The fingers of the kept hold (`plan.heldAs`, B3714 (2b)); read only while `gripEndSide` names this hand. */
+  endQ: THREE.Quaternion[];
   /** Real skinned-mesh extremal vertex samples for each phalanx bone (true 4-bone LBS evaluation). */
   samples: (BoneSkinSamples | null)[];
 }
@@ -1063,6 +1187,7 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
         bones,
         restQ: bones.map((b) => (b ? b.quaternion.clone() : new THREE.Quaternion())),
         savedQ: bones.map(() => new THREE.Quaternion()),
+        endQ: bones.map(() => new THREE.Quaternion()),
         samples,
       };
     });
@@ -1134,7 +1259,7 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
   };
 
   const applyLean = (leanRad: number): void => {
-    const clamped = clamp(leanRad, 0, MAX_SERVE_LEAN_RAD);
+    const clamped = clamp(leanRad, 0, MAX_LEAN_RAD);
     if (!spine1 || clamped <= 1e-5) return;
     root.updateMatrixWorld(true);
     // Rotate spine_1 forward toward +z around the room's +X axis.
@@ -1615,13 +1740,22 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
     }
 
     if (!enforceClearance) {
+      const toSolvedHold = gripEndSide === side;
       for (const chain of chains) {
-        const [c0, c1, c2] = base[chain.name];
-        setChain(chain, c0, c1, c2, 0, 0);
+        if (toSolvedHold) {
+          // B3714 (2b): the blend's end is the take-off's one kept hold (`plan.heldAs`), the pose the fingers
+          // have through the whole carry, so the tick he first carries is no step.
+          for (let j = 0; j < 3; j++) chain.bones[j]?.quaternion.copy(chain.endQ[j]!);
+        } else {
+          const [c0, c1, c2] = base[chain.name];
+          setChain(chain, c0, c1, c2, 0, 0);
+        }
         if (gw < 1 - 1e-4) {
           for (let j = 0; j < 3; j++) {
             const b = chain.bones[j];
-            if (b) b.quaternion.slerpQuaternions(chain.savedQ[j]!, b.quaternion, gw);
+            // The receiver must not be an argument: slerpQuaternions copies its first into the receiver before
+            // it reads the second, so handed itself it gives back the start at every share under 1.
+            if (b) b.quaternion.slerpQuaternions(chain.savedQ[j]!, b.quaternion.clone(), gw);
           }
         }
       }
@@ -1969,20 +2103,116 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
     refresh();
   };
 
+  // B3714 (2b), (2c): a take-off's one hold. Every bone as the rig was built, to solve it in a pose that does
+  // not hang on the tick drawn; every bone as the call found it, to put back after.
+  const allBones: THREE.Object3D[] = [];
+  root.traverse((o) => {
+    if ((o as THREE.Bone).isBone) allBones.push(o);
+  });
+  const builtBone = allBones.map((o) => ({ p: o.position.clone(), q: o.quaternion.clone(), s: o.scale.clone() }));
+  const foundBone = allBones.map(() => ({ p: new THREE.Vector3(), q: new THREE.Quaternion(), s: new THREE.Vector3() }));
+  interface KeptHold {
+    /** Each chain's three joints, in the order of `arms[side].chains`. */
+    fingers: THREE.Quaternion[][];
+    /** The way the solve moved the hold's target from the plan's (its palm clearance, dip guard and search). */
+    moved: THREE.Vector3;
+  }
+  // A memo of a pure solve: its key holds all the solve reads but the rig, so whichever tick asks first, the
+  // same hold comes back and a tick drawn alone is the tick drawn in a run.
+  const keptHolds = new Map<string, KeptHold>();
+  const _rootP = new THREE.Vector3();
+  const _rootQ = new THREE.Quaternion();
+  const keptHoldOf = (plan: Readonly<ServePlan>, g: Readonly<ServeGrip>, held: NonNullable<ServePlan["heldAs"]>, afterWristGuard?: () => void): KeptHold => {
+    root.updateMatrixWorld(true);
+    root.getWorldPosition(_rootP);
+    root.getWorldQuaternion(_rootQ);
+    // Each number whole, as JavaScript writes it: two plans share a hold only if they are the same to the last bit.
+    const n = (v: number): string => String(v);
+    const key = [plan.side, g.thingKind, g.family, ...held.target.map(n), ...held.thingCenter.map(n), ...held.thingQuat.map(n), n(held.leanRad), ..._rootP.toArray().map(n), ..._rootQ.toArray().map(n)].join(",");
+    const hit = keptHolds.get(key);
+    if (hit) return hit;
+    for (let i = 0; i < allBones.length; i++) {
+      const o = allBones[i]!;
+      const f = foundBone[i]!;
+      const b = builtBone[i]!;
+      f.p.copy(o.position);
+      f.q.copy(o.quaternion);
+      f.s.copy(o.scale);
+      o.position.copy(b.p);
+      o.quaternion.copy(b.q);
+      o.scale.copy(b.s);
+    }
+    // The finger solve's own memo may hold poses of a serve earlier in the night; emptied, this solve reads none.
+    poseMemo.clear();
+    applyLean(held.leanRad);
+    solveArm(
+      {
+        phase: plan.phase,
+        side: plan.side,
+        target: held.target,
+        armWeight: 1,
+        leanRad: held.leanRad,
+        carrying: true,
+        underTable: false,
+        grip: {
+          ...g,
+          thingCenter: held.thingCenter,
+          thingQuat: held.thingQuat,
+          palm: [held.target[0] - held.thingCenter[0], held.target[1] - held.thingCenter[1], held.target[2] - held.thingCenter[2]],
+          weight: 1,
+        },
+      },
+      afterWristGuard,
+    );
+    const kept: KeptHold = {
+      fingers: arms[plan.side].chains.map((chain) => chain.bones.map((b) => (b ? b.quaternion.clone() : new THREE.Quaternion()))),
+      moved: new THREE.Vector3(_tgt.x - held.target[0], _tgt.y - held.target[1], _tgt.z - held.target[2]),
+    };
+    for (let i = 0; i < allBones.length; i++) {
+      const o = allBones[i]!;
+      const f = foundBone[i]!;
+      o.position.copy(f.p);
+      o.quaternion.copy(f.q);
+      o.scale.copy(f.s);
+    }
+    root.updateMatrixWorld(true);
+    if (keptHolds.size > 64) keptHolds.clear();
+    keptHolds.set(key, kept);
+    return kept;
+  };
+  /** The hand whose chains' `endQ` hold the kept hold in this call; null when the plan gives none. */
+  let gripEndSide: ServeSide | null = null;
+  /** The kept hold's `moved` for this call, by the grip's weight. */
+  const _keptMoved = new THREE.Vector3();
+
   const applyArm = (plan: Readonly<ServePlan>, afterWristGuard?: () => void): void => {
-    // Always clear per-tick warm cache and restore clavicles/finger chains to rest so `applyArm`
-    // is 100% pure and stateless across frames (Test #4 take-cut determinism).
+    gripEndSide = null;
+    const g = plan.grip;
+    if (g && plan.heldAs && clamp(g.weight, 0, 1) > 1e-4 && clamp(plan.armWeight, 0, 1) > 1e-4 && allBones.length > 0) {
+      const kept = keptHoldOf(plan, g, plan.heldAs, afterWristGuard);
+      const chains = arms[plan.side].chains;
+      for (let c = 0; c < chains.length; c++) {
+        for (let j = 0; j < 3; j++) chains[c]!.endQ[j]!.copy(kept.fingers[c]![j]!);
+      }
+      _keptMoved.copy(kept.moved).multiplyScalar(clamp(g.weight, 0, 1));
+      gripEndSide = plan.side;
+    }
+    solveArm(plan, afterWristGuard);
+    gripEndSide = null;
+  };
+
+  const solveArm = (plan: Readonly<ServePlan>, afterWristGuard?: () => void): void => {
+    // Always clear per-tick warm cache and restore the clavicles to rest so `applyArm` is 100% pure and
+    // stateless across frames (Test #4 take-cut determinism).
+    // The finger chains are NOT set to their bind pose here (B3714 (2)): the drawer (./man.ts) writes the clip's
+    // pose to every bone before each call, so they come in as the clip curls them, and they stay so until a
+    // grip is given. Set to the bind pose, both hands' fingers sprang open in the first tick of a serve or a
+    // take-off (61.7 mm at a fingertip in the hand's frame) and shut again in its last.
     warmCache.clear();
     refreshFrom = root;
     for (const s of ["L", "R"] as const) {
       const a = arms[s];
       if (a.clavicle && a.clavicleRest) a.clavicle.quaternion.copy(a.clavicleRest);
-      for (const ch of a.chains) {
-        for (let bi = 0; bi < ch.bones.length; bi++) {
-          const b = ch.bones[bi];
-          if (b) b.quaternion.copy(ch.restQ[bi]!);
-        }
-      }
     }
     const w = clamp(plan.armWeight, 0, 1);
     if (w <= 1e-4) return;
@@ -1996,6 +2226,10 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
     arm.hold.getWorldPosition(_savedHold);
 
     _tgt.set(plan.target[0], plan.target[1], plan.target[2]);
+    // B3714 (2c): with a kept hold the hand stands against the thing as that hold was solved; nothing below
+    // moves the target again (no palm clearance, no dip guard, no search), and no finger is solved.
+    const kept = gripEndSide === plan.side;
+    if (kept) _tgt.add(_keptMoved);
     const gw = plan.grip ? clamp(plan.grip.weight, 0, 1) : 0;
 
     if (w < 1 - 1e-4) {
@@ -2105,7 +2339,7 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
 
         // Stage 3b: check ALL skinned palm (`hand_L/R`) and `thumb_1` vertices plus MCP knuckles against the solid surface
         // (2 passes so palm/thenar/thumb-base skin clears completely).
-        if (plan.carrying) {
+        if (plan.carrying && !kept) {
           const checkSamps = [boneSamples.get(`hand_${plan.side}`), boneSamples.get(`thumb_1_${plan.side}`)];
           for (let pass = 0; pass < 2; pass++) {
             refresh();
@@ -2178,7 +2412,7 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
 
       // Pose fingers for the real opposing-pad hold, and if any finger bone dips below felt during carry,
       // lift `_tgt.y` slightly (keeping palm horizontal on vessels and rim free).
-      if (arm.fingers.length > 0 && plan.carrying && !plan.underTable) {
+      if (arm.fingers.length > 0 && plan.carrying && !plan.underTable && !kept) {
         if (plan.grip && plan.grip.weight > 1e-4) {
           applyGripFingers(arm.chains, plan.grip, plan.side, true);
         }
@@ -2213,7 +2447,8 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
           }
         }
       } else if (plan.grip && plan.grip.weight > 1e-4) {
-        applyGripFingers(arm.chains, plan.grip, plan.side, plan.carrying);
+        // B3714 (2c): the kept hold is laid on by the grip's weight whether or not he carries.
+        applyGripFingers(arm.chains, plan.grip, plan.side, plan.carrying && !kept);
       }
     };
 
@@ -2332,7 +2567,7 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
 
     // Stateless, deterministic micro-shift fallback: ONLY triggers on full-weight carry frames where the initial
     // hold offset didn't satisfy the B474 #4 1.0 mm opposing-pad bar (0 ms cost on items that already pass on try #0).
-    if (arm.fingers.length > 0 && w >= 0.99 && plan.carrying && !plan.underTable && plan.grip && plan.grip.weight >= 0.99) {
+    if (arm.fingers.length > 0 && w >= 0.99 && plan.carrying && !plan.underTable && !kept && plan.grip && plan.grip.weight >= 0.99) {
       let bestEval = evaluateHold();
       if (!bestEval.ok) {
         let bestX = baseTx;
@@ -2424,9 +2659,9 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
     refreshFrom = root;
     if (w < 0.15) {
       const qBlend = clamp(w / 0.15, 0, 1);
-      arm.upper.quaternion.slerpQuaternions(_savedUpper, arm.upper.quaternion, qBlend);
-      arm.fore.quaternion.slerpQuaternions(_savedFore, arm.fore.quaternion, qBlend);
-      arm.hand.quaternion.slerpQuaternions(_savedHand, arm.hand.quaternion, qBlend);
+      arm.upper.quaternion.slerpQuaternions(_savedUpper, arm.upper.quaternion.clone(), qBlend);
+      arm.fore.quaternion.slerpQuaternions(_savedFore, arm.fore.quaternion.clone(), qBlend);
+      arm.hand.quaternion.slerpQuaternions(_savedHand, arm.hand.quaternion.clone(), qBlend);
       if (afterWristGuard) afterWristGuard();
       root.updateMatrixWorld(true);
     }

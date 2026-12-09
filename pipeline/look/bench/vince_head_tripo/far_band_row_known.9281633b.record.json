@@ -1,0 +1,72 @@
+{
+ "what": "far_band_row.py read on a made-up picture of known colours (lead's B3533 (3): the reader's colour fault is mended with a row red first on a made-up picture of known colours). The picture is made here, 200 by 120 px, twice: once with the skin before the line painted as holes.mjs paints it (188, 188, 188) and once as far_frame.sh's paint comes off the page (whose_px.py's own paintSkin). In both, the upper row of teeth (255, 0, 0) stands in 100 columns, 10 px tall. Over it: in 40 columns 5 px of the skin behind the lips (0, 0, 255), drawn dark; in 30 columns 3 px of the skin before the line drawn dark (Lum 20); in 30 columns the lit lip (Lum 150) stands directly on the teeth. So the known answer is: 100 columns hold the upper row, 100 are read, 70 hold px of the head's own, 290 px in all (200 behind the lips, 90 before the line), 4.14 px tall on the mean and 5 at the most, against teeth 10 px tall.",
+ "commit": "9281633bc5a0e60673699341177f46f0fb3fb5be",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "theReader": {
+  "file": "the tree's far_band_row.py",
+  "blob": "455bd8c74df137d84846815deb9ec48f7df6047a",
+  "bytes": 7742,
+  "takesAStillsOwnPaintSkin": true
+ },
+ "theKnownAnswer": {
+  "columnsWithTheUpperRow": 100,
+  "columnsRead": 100,
+  "columnsThatHoldPxOfTheHeadsOwn": 70,
+  "theHeadsOwnPx": 290,
+  "tallMeanPx": 4.14,
+  "tallGreatestPx": 5,
+  "theTeethsOwnHeightInThoseColumnsMeanPx": 10.0,
+  "pxByPart": {
+   "theHeadsSkinBehindTheLips": 200,
+   "theHeadsSkinBeforeTheLine": 90
+  }
+ },
+ "pictures": {
+  "asHolesMjsPaintsIt": {
+   "theSkinBeforeTheLineIsPainted": [
+    188,
+    188,
+    188
+   ],
+   "read": {
+    "columnsWithTheUpperRow": 100,
+    "columnsRead": 100,
+    "columnsThatHoldPxOfTheHeadsOwn": 70,
+    "theHeadsOwnPx": 290,
+    "tallMeanPx": 4.14,
+    "tallGreatestPx": 5,
+    "theTeethsOwnHeightInThoseColumnsMeanPx": 10.0,
+    "pxByPart": {
+     "theHeadsSkinBehindTheLips": 200,
+     "theHeadsSkinBeforeTheLine": 90
+    }
+   },
+   "differsFromTheKnownAnswer [known, read]": {}
+  },
+  "asFarFramesPaintComesOffThePage": {
+   "theSkinBeforeTheLineIsPainted": [
+    208,
+    191,
+    191
+   ],
+   "read": {
+    "columnsWithTheUpperRow": 100,
+    "columnsRead": 100,
+    "columnsThatHoldPxOfTheHeadsOwn": 70,
+    "theHeadsOwnPx": 290,
+    "tallMeanPx": 4.14,
+    "tallGreatestPx": 5,
+    "theTeethsOwnHeightInThoseColumnsMeanPx": 10.0,
+    "pxByPart": {
+     "theHeadsSkinBehindTheLips": 200,
+     "theHeadsSkinBeforeTheLine": 90
+    }
+   },
+   "differsFromTheKnownAnswer [known, read]": {}
+  }
+ },
+ "bar": "the known answer, every number, on both pictures",
+ "met": true,
+ "notMet": []
+}

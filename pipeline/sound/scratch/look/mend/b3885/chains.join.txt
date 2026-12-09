@@ -1,0 +1,151 @@
+THE READS ON THE JOINER'S LINE, Dec 8, 2026 (the lead's B3958 (2), B3963 (4), B3998). Every line below is the print of a run on this machine;
+every merge was made in the working tree, uncommitted, never pushed, and taken away. Base: the joiner's pushed 6189dcc729475ea2d1216fefb7b10e18e972128c.
+The merged list of files = the sound's b45517e2 public/audio/manifest.json = the join's 763 items + the row D2.r02.
+
+== READ 1 (chains.join.sh; 12:07:07 to 12:12:58 PM MT): 6189dcc7 as it stands (BEFORE), then with the merged list alone laid in (AFTER). The room there has NO street: the rows named street ON are the same nights as street OFF.
+on 6189dcc729475ea2d1216fefb7b10e18e972128c
+before: vitest exit 0
+after: vitest exit 0
+join tree: 0 lines
+back on agent/pipeline-sound b45517e2645056c6dcbe8d7092722a914c537b16; tree: 0 lines
+BEFORE MEASURED street OFF seed 2: last tick 67059; both e2a102439332e890; game alone ea2edb93d2ecbb64; talk alone 4dadb9cf2beb47f7; 385 lines started; the talk asks for D2.r02 at no tick; world.talk started D2.r02 or F1.01: never
+BEFORE MEASURED street OFF seed 3: last tick 96413; both e29b0a4233f47c91; game alone a2783a54a580149d; talk alone a45eaf6888f6c11a; 523 lines started; the talk asks for D2.r02 at 72752-72800; world.talk started D2.r02 or F1.01: never
+BEFORE MEASURED street OFF seed 1987: last tick 113921; both 17f7f3c7b2c59215; game alone d1abd424e7e25f96; talk alone f59a4ec329f3f68c; 658 lines started; the talk asks for D2.r02 at 49619-49667; world.talk started D2.r02 or F1.01: never
+BEFORE MEASURED street ON  seed 2: last tick 67059; both e2a102439332e890; game alone ea2edb93d2ecbb64; talk alone 4dadb9cf2beb47f7; 385 lines started; the talk asks for D2.r02 at no tick; world.talk started D2.r02 or F1.01: never
+BEFORE MEASURED street ON  seed 3: last tick 96413; both e29b0a4233f47c91; game alone a2783a54a580149d; talk alone a45eaf6888f6c11a; 523 lines started; the talk asks for D2.r02 at 72752-72800; world.talk started D2.r02 or F1.01: never
+BEFORE MEASURED street ON  seed 1987: last tick 113921; both 17f7f3c7b2c59215; game alone d1abd424e7e25f96; talk alone f59a4ec329f3f68c; 658 lines started; the talk asks for D2.r02 at 49619-49667; world.talk started D2.r02 or F1.01: never
+AFTER  MEASURED street OFF seed 2: last tick 67059; both e2a102439332e890; game alone ea2edb93d2ecbb64; talk alone 4dadb9cf2beb47f7; 385 lines started; the talk asks for D2.r02 at no tick; world.talk started D2.r02 or F1.01: never
+AFTER  MEASURED street OFF seed 3: last tick 96413; both 8c4ef5b5d9933ec2; game alone a2783a54a580149d; talk alone df73028a170d4551; 523 lines started; the talk asks for D2.r02 at 72752-72800; world.talk started D2.r02 or F1.01: D2.r02@72752-72800
+AFTER  MEASURED street OFF seed 1987: last tick 113921; both ce02366e72ee7eff; game alone d1abd424e7e25f96; talk alone 7c6d5602873140c6; 658 lines started; the talk asks for D2.r02 at 49619-49667; world.talk started D2.r02 or F1.01: D2.r02@49619-49667
+AFTER  MEASURED street ON  seed 2: last tick 67059; both e2a102439332e890; game alone ea2edb93d2ecbb64; talk alone 4dadb9cf2beb47f7; 385 lines started; the talk asks for D2.r02 at no tick; world.talk started D2.r02 or F1.01: never
+AFTER  MEASURED street ON  seed 3: last tick 96413; both 8c4ef5b5d9933ec2; game alone a2783a54a580149d; talk alone df73028a170d4551; 523 lines started; the talk asks for D2.r02 at 72752-72800; world.talk started D2.r02 or F1.01: D2.r02@72752-72800
+AFTER  MEASURED street ON  seed 1987: last tick 113921; both ce02366e72ee7eff; game alone d1abd424e7e25f96; talk alone 7c6d5602873140c6; 658 lines started; the talk asks for D2.r02 at 49619-49667; world.talk started D2.r02 or F1.01: D2.r02@49619-49667
+
+== READ 2 (merge.join.sh; 12:14:38 to 12:26:18 PM MT): the real merge of the sound's b45517e2 on 6189dcc7; his tests/talk.siren whole with the sound's row laid in (talk.siren.asmerged.ts.txt).
+on 6189dcc729475ea2d1216fefb7b10e18e972128c
+merge exit 1
+conflicts: kit/CLOCK.json kit/PROGRESS.md pipeline/faces/records/bake.json public/faces/index.json src/sound/PLAYED.md src/sound/player.ts tests/talk.siren.test.ts 
+row laid in: 8 lines of the const, 20 lines of the test
+merged tree (git write-tree): 16e6b7f7c5bb31a6c90c7a909daa2625983d2f54
+the merge's list of files = manifest.merged.json, byte for byte
+chains: vitest exit 0
+tests/talk.siren on the merge: vitest exit 1
+tests/men.rowswhole on the merge: vitest exit 1
+tsc on the merge: exit 0
+merge tree before it is taken away: 0 untracked
+merge --abort exit 0
+back on agent/pipeline-sound b45517e2645056c6dcbe8d7092722a914c537b16; tree: 0 lines
+MERGE  MEASURED street OFF seed 2: last tick 67059; both e2a102439332e890; game alone ea2edb93d2ecbb64; talk alone 4dadb9cf2beb47f7; 385 lines started; the talk asks for D2.r02 at no tick; world.talk started D2.r02 or F1.01: never
+MERGE  MEASURED street OFF seed 3: last tick 96413; both 8c4ef5b5d9933ec2; game alone a2783a54a580149d; talk alone df73028a170d4551; 523 lines started; the talk asks for D2.r02 at 72752-72800; world.talk started D2.r02 or F1.01: D2.r02@72752-72800
+MERGE  MEASURED street OFF seed 1987: last tick 113921; both ce02366e72ee7eff; game alone d1abd424e7e25f96; talk alone 7c6d5602873140c6; 658 lines started; the talk asks for D2.r02 at 49619-49667; world.talk started D2.r02 or F1.01: D2.r02@49619-49667
+MERGE  MEASURED street ON  seed 2: last tick 67059; both e2a102439332e890; game alone ea2edb93d2ecbb64; talk alone 4dadb9cf2beb47f7; 385 lines started; the talk asks for D2.r02 at no tick; world.talk started D2.r02 or F1.01: never
+MERGE  MEASURED street ON  seed 3: last tick 96413; both 8c4ef5b5d9933ec2; game alone a2783a54a580149d; talk alone df73028a170d4551; 523 lines started; the talk asks for D2.r02 at 72752-72800; world.talk started D2.r02 or F1.01: D2.r02@72752-72800
+MERGE  MEASURED street ON  seed 1987: last tick 113921; both ce02366e72ee7eff; game alone d1abd424e7e25f96; talk alone 7c6d5602873140c6; 658 lines started; the talk asks for D2.r02 at 49619-49667; world.talk started D2.r02 or F1.01: D2.r02@49619-49667
+-- tests/talk.siren on the merge:
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: seed 3, the chained hash: expected '8c4ef5b5d9933ec2' to be 'e29b0a4233f47c91' // Object.is equality
+AssertionError: seed 3, the chain of both, as the row above reads it: expected '8c4ef5b5d9933ec2' to be 'e29b0a4233f47c91' // Object.is equality
+AssertionError: seed 3, a room with no street: expected { chain: '8c4ef5b5d9933ec2', …(2) } to deeply equal { chain: 'e29b0a4233f47c91', …(2) }
+ Test Files  1 failed (1)
+      Tests  3 failed | 12 passed (15)
+   Duration  329.74s (transform 2.08s, setup 0ms, import 2.68s, tests 326.88s, environment 0ms)
+-- tests/men.rowswhole on the merge:
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: seed 3, the chained sha256 of world.game and world.talk: expected '8c4ef5b5d9933ec2' to be 'e29b0a4233f47c91' // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Duration  177.48s (transform 2.28s, setup 0ms, import 2.89s, tests 174.39s, environment 0ms)
+
+== READ 3 (street.join.sh; 12:27:15 to 12:39:47 PM MT): the street's c4161835a merged on 6189dcc7; the join's list (before), the merged list (after); then tests/room.street.nights whole with the merged list.
+on 6189dcc729475ea2d1216fefb7b10e18e972128c
+merge exit 0
+merged tree (git write-tree): 542728a94a4806a961628169333b37fdcdaeca57
+before: the list of files is the join's own
+before: vitest exit 0
+after: vitest exit 0
+tests/room.street.nights with the merged list: vitest exit 1
+list of files put back: exit 0
+merge tree before it is taken away: 0 untracked
+merge --abort exit 0
+back on agent/pipeline-sound b45517e2645056c6dcbe8d7092722a914c537b16; tree: 0 lines
+before MEASURED street OFF seed 2: last tick 67059; both e2a102439332e890; game alone ea2edb93d2ecbb64; talk alone 4dadb9cf2beb47f7; 385 lines started; the talk asks for D2.r02 at no tick; world.talk started D2.r02 or F1.01: never
+before MEASURED street OFF seed 3: last tick 96413; both e29b0a4233f47c91; game alone a2783a54a580149d; talk alone a45eaf6888f6c11a; 523 lines started; the talk asks for D2.r02 at 72752-72800; world.talk started D2.r02 or F1.01: never
+before MEASURED street OFF seed 1987: last tick 113921; both 17f7f3c7b2c59215; game alone d1abd424e7e25f96; talk alone f59a4ec329f3f68c; 658 lines started; the talk asks for D2.r02 at 49619-49667; world.talk started D2.r02 or F1.01: never
+before MEASURED street ON  seed 2: last tick 67079; both fd4397abb6f27e6c; game alone cd7186806c17a632; talk alone ed302454e3745a47; 387 lines started; the talk asks for D2.r02 at no tick; world.talk started D2.r02 or F1.01: never
+before MEASURED street ON  seed 3: last tick 96453; both e717324755d08cc6; game alone aa9f497f88c4f29a; talk alone 8b64aa13156659b3; 527 lines started; the talk asks for D2.r02 at 74862-74910; world.talk started D2.r02 or F1.01: never
+before MEASURED street ON  seed 1987: last tick 113921; both bb9ca9c57a656d0f; game alone 2372d4f4ac2a81b0; talk alone fdc605f3c66921d0; 661 lines started; the talk asks for D2.r02 at 49619-49667; world.talk started D2.r02 or F1.01: never
+before MEASURED the pin's form, street ON, seed 2: {"chain":"fd4397abb6f27e6c","lastTick":67079,"lines":387,"sirens":[[26481,31318,6,true],[65638,66452,13,false]]}
+before MEASURED the pin's form, street ON, seed 3: {"chain":"e717324755d08cc6","lastTick":96453,"lines":527,"sirens":[[21857,21929,5,true],[64899,64971,13,false]]}
+before MEASURED the pin's form, street ON, seed 1987: {"chain":"bb9ca9c57a656d0f","lastTick":113921,"lines":661,"sirens":[[28326,38108,8,true],[74895,74967,15,false]]}
+after MEASURED street OFF seed 2: last tick 67059; both e2a102439332e890; game alone ea2edb93d2ecbb64; talk alone 4dadb9cf2beb47f7; 385 lines started; the talk asks for D2.r02 at no tick; world.talk started D2.r02 or F1.01: never
+after MEASURED street OFF seed 3: last tick 96413; both 8c4ef5b5d9933ec2; game alone a2783a54a580149d; talk alone df73028a170d4551; 523 lines started; the talk asks for D2.r02 at 72752-72800; world.talk started D2.r02 or F1.01: D2.r02@72752-72800
+after MEASURED street OFF seed 1987: last tick 113921; both ce02366e72ee7eff; game alone d1abd424e7e25f96; talk alone 7c6d5602873140c6; 658 lines started; the talk asks for D2.r02 at 49619-49667; world.talk started D2.r02 or F1.01: D2.r02@49619-49667
+after MEASURED street ON  seed 2: last tick 67079; both fd4397abb6f27e6c; game alone cd7186806c17a632; talk alone ed302454e3745a47; 387 lines started; the talk asks for D2.r02 at no tick; world.talk started D2.r02 or F1.01: never
+after MEASURED street ON  seed 3: last tick 96453; both 1fe516d58ca5864c; game alone aa9f497f88c4f29a; talk alone 153f478cc95c4626; 527 lines started; the talk asks for D2.r02 at 74862-74910; world.talk started D2.r02 or F1.01: D2.r02@74862-74910
+after MEASURED street ON  seed 1987: last tick 113921; both bd7c4194c24e419f; game alone 2372d4f4ac2a81b0; talk alone 0e458a7b68d065de; 661 lines started; the talk asks for D2.r02 at 49619-49667; world.talk started D2.r02 or F1.01: D2.r02@49619-49667
+after MEASURED the pin's form, street ON, seed 2: {"chain":"fd4397abb6f27e6c","lastTick":67079,"lines":387,"sirens":[[26481,31318,6,true],[65638,66452,13,false]]}
+after MEASURED the pin's form, street ON, seed 3: {"chain":"1fe516d58ca5864c","lastTick":96453,"lines":527,"sirens":[[21857,21929,5,true],[64899,64971,13,false]]}
+after MEASURED the pin's form, street ON, seed 1987: {"chain":"bd7c4194c24e419f","lastTick":113921,"lines":661,"sirens":[[28326,38108,8,true],[74895,74967,15,false]]}
+-- tests/room.street.nights:
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: seed 3: the old chain: expected '8c4ef5b5d9933ec2' to be 'e29b0a4233f47c91' // Object.is equality
+Error: Test timed out in 30000ms.
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed (8)
+   Duration  237.00s (transform 2.04s, setup 0ms, import 2.67s, tests 234.14s, environment 0ms)
+
+== READ 4 (men.join.sh; 12:40:57 to 12:49:45 PM MT): read 3's merge with the men's two code lines of f81fe18e laid by hand (menlines.py).
+on 6189dcc729475ea2d1216fefb7b10e18e972128c
+merge exit 0
+merged tree (git write-tree): 542728a94a4806a961628169333b37fdcdaeca57
+the men's two lines laid
+ src/scenes/sal/puppet/system.ts | 2 +-
+ src/scenes/vince/parts.ts       | 1 +
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+tsc with the two lines: exit 0
+before: the list of files is the join's own
+before: vitest exit 0
+after: vitest exit 0
+list of files put back: exit 0
+merge tree before it is taken away: 0 untracked
+merge --abort exit 0
+back on agent/pipeline-sound b45517e2645056c6dcbe8d7092722a914c537b16; tree: 0 lines
+before MEASURED street OFF seed 2: last tick 67059; both e2a102439332e890; game alone ea2edb93d2ecbb64; talk alone 4dadb9cf2beb47f7; 385 lines started; the talk asks for D2.r02 at no tick; world.talk started D2.r02 or F1.01: never
+before MEASURED street OFF seed 3: last tick 96413; both e29b0a4233f47c91; game alone a2783a54a580149d; talk alone a45eaf6888f6c11a; 523 lines started; the talk asks for D2.r02 at 72752-72800; world.talk started D2.r02 or F1.01: never
+before MEASURED street OFF seed 1987: last tick 113921; both 17f7f3c7b2c59215; game alone d1abd424e7e25f96; talk alone f59a4ec329f3f68c; 658 lines started; the talk asks for D2.r02 at 49619-49667; world.talk started D2.r02 or F1.01: never
+before MEASURED street ON  seed 2: last tick 67079; both fd4397abb6f27e6c; game alone cd7186806c17a632; talk alone ed302454e3745a47; 387 lines started; the talk asks for D2.r02 at no tick; world.talk started D2.r02 or F1.01: never
+before MEASURED street ON  seed 3: last tick 96453; both e717324755d08cc6; game alone aa9f497f88c4f29a; talk alone 8b64aa13156659b3; 527 lines started; the talk asks for D2.r02 at 74862-74910; world.talk started D2.r02 or F1.01: never
+before MEASURED street ON  seed 1987: last tick 113921; both bb9ca9c57a656d0f; game alone 2372d4f4ac2a81b0; talk alone fdc605f3c66921d0; 661 lines started; the talk asks for D2.r02 at 49619-49667; world.talk started D2.r02 or F1.01: never
+before MEASURED the pin's form, street ON, seed 2: {"chain":"fd4397abb6f27e6c","lastTick":67079,"lines":387,"sirens":[[26481,31318,6,true],[65638,66452,13,false]]}
+before MEASURED the pin's form, street ON, seed 3: {"chain":"e717324755d08cc6","lastTick":96453,"lines":527,"sirens":[[21857,21929,5,true],[64899,64971,13,false]]}
+before MEASURED the pin's form, street ON, seed 1987: {"chain":"bb9ca9c57a656d0f","lastTick":113921,"lines":661,"sirens":[[28326,38108,8,true],[74895,74967,15,false]]}
+after MEASURED street OFF seed 2: last tick 67059; both e2a102439332e890; game alone ea2edb93d2ecbb64; talk alone 4dadb9cf2beb47f7; 385 lines started; the talk asks for D2.r02 at no tick; world.talk started D2.r02 or F1.01: never
+after MEASURED street OFF seed 3: last tick 96413; both 8c4ef5b5d9933ec2; game alone a2783a54a580149d; talk alone df73028a170d4551; 523 lines started; the talk asks for D2.r02 at 72752-72800; world.talk started D2.r02 or F1.01: D2.r02@72752-72800
+after MEASURED street OFF seed 1987: last tick 113921; both ce02366e72ee7eff; game alone d1abd424e7e25f96; talk alone 7c6d5602873140c6; 658 lines started; the talk asks for D2.r02 at 49619-49667; world.talk started D2.r02 or F1.01: D2.r02@49619-49667
+after MEASURED street ON  seed 2: last tick 67079; both fd4397abb6f27e6c; game alone cd7186806c17a632; talk alone ed302454e3745a47; 387 lines started; the talk asks for D2.r02 at no tick; world.talk started D2.r02 or F1.01: never
+after MEASURED street ON  seed 3: last tick 96453; both 1fe516d58ca5864c; game alone aa9f497f88c4f29a; talk alone 153f478cc95c4626; 527 lines started; the talk asks for D2.r02 at 74862-74910; world.talk started D2.r02 or F1.01: D2.r02@74862-74910
+after MEASURED street ON  seed 1987: last tick 113921; both bd7c4194c24e419f; game alone 2372d4f4ac2a81b0; talk alone 0e458a7b68d065de; 661 lines started; the talk asks for D2.r02 at 49619-49667; world.talk started D2.r02 or F1.01: D2.r02@49619-49667
+after MEASURED the pin's form, street ON, seed 2: {"chain":"fd4397abb6f27e6c","lastTick":67079,"lines":387,"sirens":[[26481,31318,6,true],[65638,66452,13,false]]}
+after MEASURED the pin's form, street ON, seed 3: {"chain":"1fe516d58ca5864c","lastTick":96453,"lines":527,"sirens":[[21857,21929,5,true],[64899,64971,13,false]]}
+after MEASURED the pin's form, street ON, seed 1987: {"chain":"bd7c4194c24e419f","lastTick":113921,"lines":661,"sirens":[[28326,38108,8,true],[74895,74967,15,false]]}
+
+== READ 5 (men2.join.sh; 12:51:08 PM MT): 6189dcc7 with the merged list, seed 1987, without and with the two src blobs of the men's patch (605d0620, 1f6a213e).
+on 6189dcc729475ea2d1216fefb7b10e18e972128c
+without: vitest exit 0
+the two files as laid: 605d06207360967bf15381ac7ea2b0d95b7733e0 1f6a213ebddc96affc17f66ba63ec68795afbe0d 
+with: vitest exit 0
+put back: exit 0
+back on agent/pipeline-sound b45517e2645056c6dcbe8d7092722a914c537b16; tree: 0 lines
+without MEASURED seed 1987: last tick 113921; both ce02366e72ee7eff; game alone d1abd424e7e25f96; talk alone 7c6d5602873140c6; said D2.78@29642-29714, D2.r04@29678-29726, D2.r02@49619-49667; Vince's action becomes laugh at ticks none
+with MEASURED seed 1987: last tick 113921; both ce02366e72ee7eff; game alone d1abd424e7e25f96; talk alone 7c6d5602873140c6; said D2.78@29642-29714, D2.r04@29678-29726, D2.r02@49619-49667; Vince's action becomes laugh at ticks 29680
+world.men.Vince, hashed each tick: 113921 ticks read each way; differs on 84242; first tick 29680, last tick 113921
+The patch file as received from the men's builder: 18,903 bytes, sha256 486a8d314521abcb49a4a661da160a8c0523472ea10268de16659bccf2356bcb.
+
+== READ 6 (nospan.join.sh; 12:53:44 to 12:55:14 PM MT): read 3's merge with the merged list, sirenNight(seed, [], null), the form tests/room.street.nights calls before.
+merge exit 0; tree 542728a94a4806a961628169333b37fdcdaeca57
+vitest exit 0
+merge --abort exit 0
+back on agent/pipeline-sound b45517e2645056c6dcbe8d7092722a914c537b16; tree: 0 lines
+MEASURED no span, seed 2: {"chain":"e2a102439332e890","lastTick":67059,"hands":13,"sirens":0}
+MEASURED no span, seed 3: {"chain":"8c4ef5b5d9933ec2","lastTick":96413,"hands":18,"sirens":0}
+MEASURED no span, seed 1987: {"chain":"ce02366e72ee7eff","lastTick":113921,"hands":23,"sirens":0}

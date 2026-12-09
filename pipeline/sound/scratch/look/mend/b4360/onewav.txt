@@ -1,0 +1,16 @@
+{
+ "file": "audio/trials/b4360/table.fingertap.take-then-cut.2.460s.wav",
+ "bytes": 472364,
+ "sha256": "c357d8639b7d734a62ecf69486b247c4723947d173d7c04974f7edfec102d80f",
+ "seconds": 2.46,
+ "rate": 48000,
+ "channels": 2,
+ "takeSeconds": 0.48,
+ "cutSeconds": 0.48,
+ "takeAt": 0.5,
+ "cutAt": 1.48,
+ "samplesNotAsWritten": 0,
+ "silenceBefore": true,
+ "silenceBetween": true,
+ "silenceAfter": true
+}

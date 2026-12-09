@@ -1,0 +1,14 @@
+import fs from "node:fs"; import crypto from "node:crypto";
+import * as R from "/home/user/workspace/VR-Poker/pipeline/sound/lib/retime.mjs";
+const id = process.argv[2];
+const cut = JSON.parse(fs.readFileSync(`audio/voice/cuts/${id}.json`, "utf8"));
+const wav = fs.readFileSync(`audio/voice/cuts/${id}.wav`);
+const sha = crypto.createHash("sha256").update(wav).digest("hex");
+const heard = JSON.parse(fs.readFileSync("audio/records/words-heard.json", "utf8")).heard ?? {};
+const keys = Object.keys(heard).filter((k) => k.startsWith(sha));
+console.log(id, "sound", JSON.stringify(cut.timing.sound), "state", cut.timing.state);
+const al = JSON.parse(fs.readFileSync("audio/records/aligned.json", "utf8"));
+const a = Object.entries(al.answers ?? al.files ?? al).find(([k]) => k.startsWith(sha));
+if (a) console.log("aligner:", JSON.stringify((a[1].words ?? []).map((w) => [w.w, w.start, w.end, w.score])));
+for (const k of keys) console.log(k.split(":")[1], JSON.stringify(heard[k].words.map((w) => [w.w, w.start, w.end])));
+console.log("exports", Object.keys(R).filter((k) => /fault|fit|sound/i.test(k)).join(" "));

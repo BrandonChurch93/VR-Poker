@@ -1,0 +1,137 @@
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { clockNumbers, config } from "../src/core/config";
+import { markStandIn } from "../src/core/parts";
+import { createRandom } from "../src/core/random";
+import type { Ctx, FrameInfo, Stage, World } from "../src/core/world";
+import { builtDonnie, builtDonnieState } from "../src/scenes/donnie/built";
+import { joinDonnie } from "../src/scenes/donnie/built/man";
+import { DONNIE } from "../src/scenes/donnie/character";
+import { builtSal, builtState as builtSalState } from "../src/scenes/sal/built";
+import { joinFromDisk as joinSalFromDisk, parseGlb } from "../src/scenes/sal/built/testing";
+import { SAL } from "../src/scenes/sal/character";
+import { system as tableSystem } from "../src/scenes/table";
+import { readTheList } from "../src/sound/testing/listread";
+import { builtState as builtVinceState, builtVince } from "../src/scenes/vince/built";
+import { joinVince } from "../src/scenes/vince/built/man";
+import { VINCE } from "../src/scenes/vince/character";
+
+const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
+const bodyFile = (man: string): string => join(repo, "public", "assets", "men", `${man}-body.rough.glb`);
+const MEN = ["Sal", "Vince", "Donnie"] as const;
+type Man = (typeof MEN)[number];
+/** The three built men and the table of the rough tier, built into one root as the page builds them. */
+const sceneOf = async () => {
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
+  const root = new THREE.Group();
+  const stage = { root, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30), tier: "rough", standIn: (id: string, o: THREE.Object3D) => markStandIn(id, o) } as Stage;
+  stage.scene.add(root);
+  const noStandIn = (): never => {
+    throw new Error("a stand-in was asked for: the built files did not load");
+  };
+  const sal = await builtSal({ standIn: noStandIn, load: () => joinSalFromDisk("rough") })(SAL, stage, ctx);
+  const vince = await builtVince({
+    standIn: noStandIn,
+    load: async () => {
+      const body = await parseGlb(bodyFile("vince"));
+      return joinVince({ config, body: body.scene, animations: body.animations, tier: "rough" });
+    },
+  })(VINCE, stage, ctx);
+  const donnie = await builtDonnie({
+    standIn: noStandIn,
+    load: async () => {
+      const body = await parseGlb(bodyFile("donnie"));
+      return joinDonnie({ config, body: body.scene, animations: body.animations });
+    },
+  })(DONNIE, stage, ctx);
+  expect([builtSalState().drawn, builtVinceState().drawn, builtDonnieState().drawn], "the three men are built").toEqual(["built", "built", "built"]);
+  await tableSystem.build!(stage, ctx);
+  let every: THREE.InstancedMesh | null = null;
+  root.traverse((o) => {
+    if ((o as THREE.InstancedMesh).isInstancedMesh && o.name === "every card") every = o as THREE.InstancedMesh;
+  });
+  expect(every, "the table's one mesh of cards").not.toBeNull();
+  return {
+    // The table's own group: its instanced meshes and the objects of the things that have one are its children.
+    root: (every! as THREE.InstancedMesh).parent as THREE.Object3D,
+    men(world: World, seed: number) {
+      const f: FrameInfo = { tick: world.tick, shutter: 0, next: null, frame: 0, seed, tier: "rough", diagnostic: "none", captions: false };
+      sal.draw(world, f);
+      vince.draw(world, f);
+      donnie.draw(world, f);
+    },
+    table(world: World, seed: number) {
+      const f: FrameInfo = { tick: world.tick, shutter: 0, next: null, frame: 0, seed, tier: "rough", diagnostic: "none", captions: false };
+      tableSystem.draw!(world, f);
+    },
+    dispose() {
+      sal.dispose?.();
+      vince.dispose?.();
+      donnie.dispose?.();
+    },
+  };
+};
+
+
+import { heldBy, mayCarryGlass, sipHomeTicks, type HeldBody } from "../src/scenes/men/holds";
+import { salSipGlassRow, tiltOf } from "../src/scenes/table/glass";
+const SEEDS = (process.env.ZZ_SEEDS ?? "2,3,5,9").split(",").map(Number);
+const ALL = process.env.ZZ_ALL === "1";
+describe("zz gate", () => {
+  it("counts", async () => {
+    await readTheList();
+    const scene = await sceneOf();
+    try {
+      for (const seed of SEEDS) {
+        const t0 = performance.now();
+        const n = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+        const world: World = n.engine.world;
+        let glassMesh: THREE.InstancedMesh | null = null;
+        const per: Record<string, { between: number; oldNot: number; newNot: number; rest: number; restOld: number; cond: number; lines: string[] }> = {};
+        for (const m of MEN) per[m] = { between: 0, oldNot: 0, newNot: 0, rest: 0, restOld: 0, cond: 0, lines: [] };
+        let ticks = 0;
+        let tableDraws = 0;
+        for (let i = 0; i < 400000 && !world.game.over; i++) {
+          n.engine.step(1);
+          scene.men(world, seed);
+          ticks++;
+          const reads: { m: Man; oldAsk: boolean; newAsk: boolean }[] = [];
+          for (const m of MEN) {
+            const man = (m === "Sal" ? builtSalState().man : heldBy(m)!.man) as unknown as HeldBody;
+            const now = man.drawAt(world as never, world.tick).now;
+            const row = m === "Sal" ? salSipGlassRow(now, man.clips.get(now.name)?.steps) : heldBy(m)!.glassRow(now, man.clips.get(now.name)?.steps);
+            if (!row || now.step <= row.grab || now.step >= row.back) continue;
+            const st = world.men[m];
+            const oldAsk = st.action === "sip" || (st.cut === true && st.cutOf?.action === "sip");
+            const newAsk = mayCarryGlass(st, world.tick, sipHomeTicks(m));
+            per[m]!.between++;
+            if (!oldAsk) { per[m]!.oldNot++; if (per[m]!.lines.length < 40) per[m]!.lines.push(`${world.tick}:${st.action}:${now.name}@${now.step}`); }
+            if (!newAsk) per[m]!.newNot++;
+            reads.push({ m, oldAsk, newAsk });
+          }
+          if (ALL || reads.length) {
+            scene.table(world, seed);
+            tableDraws++;
+            if (!glassMesh) scene.root.traverse((o) => { if ((o as THREE.InstancedMesh).isInstancedMesh && o.name === "every glass") glassMesh = o as THREE.InstancedMesh; });
+            for (const r of reads) {
+              const g = world.things.list.find((t) => t.id === `glass.${r.m}`)!;
+              const ok = g.where === "table" && g.data.on === "felt" && tiltOf(g) < 0.25;
+              if (!ok) continue;
+              per[r.m]!.cond++;
+              const rows = glassMesh!.userData.rows as string[];
+              const place = (glassMesh!.userData.place as (row: number) => number[])(rows.indexOf(g.id));
+              const d = Math.hypot(place[12]! - g.p[0], place[13]! - g.p[1], place[14]! - g.p[2]);
+              if (d === 0) { per[r.m]!.rest++; if (!r.oldAsk) per[r.m]!.restOld++; }
+            }
+          }
+        }
+        console.log(`ZZ seed ${seed}: ${ticks} ticks, over ${world.game.over}, ${tableDraws} table draws, ${((performance.now() - t0) / 1000).toFixed(1)} s; ` + MEN.map((m) => `${m}: between ${per[m]!.between}, old gate not asking ${per[m]!.oldNot}, new not asking ${per[m]!.newNot}, glass fit ${per[m]!.cond}, drawn at rest ${per[m]!.rest} (of those old not asking ${per[m]!.restOld}) [${per[m]!.lines.join(" ")}]`).join("; "));
+      }
+    } finally {
+      scene.dispose();
+    }
+  }, 3000000);
+});

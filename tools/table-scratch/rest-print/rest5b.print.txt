@@ -1,0 +1,57 @@
+ZZREST5
+the night's heads at their lowest over the table (7200 ticks, seed 1987): Sal 0.932 m, middle (-0.003, 1.149, -0.605), half (0.164, 0.243, 0.182), ticks with skin over the table under 1.17 m: 7180; Vince 1.172 m, middle (-0.700, 1.297, -0.001), half (0.137, 0.190, 0.156), ticks with skin over the table under 1.17 m: 0; Donnie 1.276 m, middle (0.755, 1.252, -0.016), half (0.128, 0.198, 0.142), ticks with skin over the table under 1.17 m: 0
+the night's heads at their lowest; each thing laid lying at 27 places by Sal's edge of the felt and marked let go
+  glass: 27 places, 19 went on by the rest step, highest top 0.920 m, not at home after 0; places that met a head 0, most ticks middle in a head 0, skin in outline 0
+  house_card: 27 places, 27 went on by the rest step, highest top 0.836 m, not at home after 0; places that met a head 0, most ticks middle in a head 0, skin in outline 0
+  ranking_card: 27 places, 27 went on by the rest step, highest top 0.836 m, not at home after 0; places that met a head 0, most ticks middle in a head 0, skin in outline 0
+  glass, a whiskey_bottle standing 0.25 of the way home: 27 places, 19 went on by the rest step, highest top 1.474 m, not at home after 0; places that met a head 3, most ticks middle in a head 7, skin in outline 12
+      (-0.15, -0.5): 0 in / 9 skin / top 1.474
+      (-0.10, -0.5): 7 in / 12 skin / top 1.474
+      (0.15, -0.5): 0 in / 9 skin / top 1.474
+  house_card, a whiskey_bottle standing 0.25 of the way home: 27 places, 27 went on by the rest step, highest top 1.390 m, not at home after 0; places that met a head 19, most ticks middle in a head 9, skin in outline 11
+      (-0.15, -0.44): 0 in / 3 skin / top 1.390
+      (-0.15, -0.47): 0 in / 4 skin / top 1.390
+      (-0.10, -0.44): 0 in / 7 skin / top 1.390
+      (-0.10, -0.47): 4 in / 8 skin / top 1.390
+      (-0.10, -0.5): 6 in / 9 skin / top 1.390
+  ranking_card, a whiskey_bottle standing 0.25 of the way home: 27 places, 27 went on by the rest step, highest top 1.389 m, not at home after 0; places that met a head 20, most ticks middle in a head 9, skin in outline 10
+      (-0.15, -0.44): 0 in / 2 skin / top 1.389
+      (-0.15, -0.47): 0 in / 4 skin / top 1.389
+      (-0.10, -0.44): 0 in / 5 skin / top 1.389
+      (-0.10, -0.47): 4 in / 7 skin / top 1.389
+      (-0.10, -0.5): 7 in / 9 skin / top 1.389
+  glass, a extinguisher standing 0.25 of the way home: 27 places, 19 went on by the rest step, highest top 1.474 m, not at home after 0; places that met a head 5, most ticks middle in a head 10, skin in outline 13
+      (-0.15, -0.5): 0 in / 9 skin / top 1.474
+      (-0.10, -0.5): 7 in / 12 skin / top 1.474
+      (-0.05, -0.5): 10 in / 13 skin / top 1.474
+      (0.10, -0.5): 6 in / 11 skin / top 1.474
+      (0.15, -0.5): 0 in / 9 skin / top 1.474
+  house_card, a extinguisher standing 0.25 of the way home: 27 places, 27 went on by the rest step, highest top 1.390 m, not at home after 0; places that met a head 19, most ticks middle in a head 9, skin in outline 11
+      (-0.15, -0.44): 0 in / 3 skin / top 1.390
+      (-0.15, -0.47): 0 in / 4 skin / top 1.390
+      (-0.10, -0.44): 0 in / 7 skin / top 1.390
+      (-0.10, -0.47): 4 in / 8 skin / top 1.390
+      (-0.10, -0.5): 6 in / 9 skin / top 1.390
+  ranking_card, a extinguisher standing 0.25 of the way home: 27 places, 27 went on by the rest step, highest top 1.389 m, not at home after 0; places that met a head 19, most ticks middle in a head 9, skin in outline 10
+      (-0.15, -0.44): 0 in / 2 skin / top 1.389
+      (-0.15, -0.47): 0 in / 4 skin / top 1.389
+      (-0.10, -0.44): 0 in / 5 skin / top 1.389
+      (-0.10, -0.47): 4 in / 7 skin / top 1.389
+      (-0.10, -0.5): 7 in / 9 skin / top 1.389
+  glass, a extinguisher standing 0.5 of the way home: 27 places, 19 went on by the rest step, highest top 1.474 m, not at home after 0; places that met a head 3, most ticks middle in a head 7, skin in outline 12
+      (-0.15, -0.5): 0 in / 9 skin / top 1.474
+      (-0.10, -0.5): 7 in / 12 skin / top 1.474
+      (0.15, -0.5): 0 in / 9 skin / top 1.474
+  house_card, a extinguisher standing 0.5 of the way home: 27 places, 27 went on by the rest step, highest top 1.390 m, not at home after 0; places that met a head 18, most ticks middle in a head 9, skin in outline 11
+      (-0.15, -0.44): 0 in / 3 skin / top 1.390
+      (-0.15, -0.47): 0 in / 4 skin / top 1.390
+      (-0.10, -0.44): 0 in / 7 skin / top 1.390
+      (-0.10, -0.47): 4 in / 8 skin / top 1.390
+      (-0.10, -0.5): 6 in / 9 skin / top 1.390
+  ranking_card, a extinguisher standing 0.5 of the way home: 27 places, 27 went on by the rest step, highest top 1.389 m, not at home after 0; places that met a head 15, most ticks middle in a head 9, skin in outline 10
+      (-0.15, -0.44): 0 in / 2 skin / top 1.389
+      (-0.15, -0.47): 0 in / 4 skin / top 1.389
+      (-0.10, -0.44): 0 in / 5 skin / top 1.389
+      (-0.10, -0.47): 4 in / 7 skin / top 1.389
+      (-0.10, -0.5): 7 in / 9 skin / top 1.389
+

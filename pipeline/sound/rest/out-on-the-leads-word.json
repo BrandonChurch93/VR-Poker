@@ -1,0 +1,13 @@
+{
+ "what": "Rows whose kept take is NOT MET by name and that the lead took out of the game's list by his own word. The ship (pipeline/sound/sound.mjs) reads this file: a row named here leaves the list of files and the game treats it as a stand-in; its cut under audio/voice/cuts/ and every take of it stay in the tree, and it goes on the listen-first list for Brandon (pipeline/sound/listenfirst.mjs). A row is named here by the lead alone. Each reason is a measured number (MEASURED) or the script's own words (STATED), never a judgement of how the row sounds: that is UNKNOWN until Brandon has heard it.",
+ "rows": [
+  {
+   "id": "F1.17",
+   "take": "F1.17.take1.fourth",
+   "by": "the lead's mail B4697 (3), Dec 8, 2026, 11:04 PM MT",
+   "said": "F1.17's take comes OUT of Vince's pool and D2.r04 stands in for it as before 1ea5109c",
+   "why": "the script asks \"one breath out through the nose\" and the take that shipped is pitched; NOT MET by name",
+   "ear": "audio/trials/b4697/D2.r04.then.F1.17.wav"
+  }
+ ]
+}

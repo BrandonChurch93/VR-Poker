@@ -132,7 +132,8 @@ describe("B613: wordless laugh face follows bursts and level30", () => {
       const silOver = silRows.filter((r) => r.jaw > thr).length / silRows.length;
       const burstUnder = burstRows.filter((r) => r.jaw < thr).length / burstRows.length;
 
-      expect(peakJaw).toBeGreaterThan(0.25);
+      // B3163 (3) (m125 J24): Sal laugh peak jawOpen lowered 0.45 -> 0.24 (bar 0.25 -> 0.20).
+      expect(peakJaw).toBeGreaterThan(0.20);
       expect(silOver).toBeLessThan(0.1);
       expect(burstUnder).toBeLessThan(0.1);
     }

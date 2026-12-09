@@ -269,7 +269,8 @@ export const createTalk = (options: TalkOptions): Talk => {
   const speaking: Voice[] = [];
   const queue: Play[] = [];
   let timers: Timer[] = [];
-  const unders: { at: number; play: Play; item: Planned }[] = [];
+  /** `from` and `lineEnd`: the start and the end of the line it is laid under, as they stood when `at` was made. */
+  const unders: { at: number; from: number; lineEnd: number; play: Play; item: Planned }[] = [];
 
   // The night's memory (kit/11-TALK.md, section 5). Cleared when a new night starts.
   let inNight = false;
@@ -387,6 +388,16 @@ export const createTalk = (options: TalkOptions): Talk => {
   const ready = (lineId: string) => !options.lineReady || options.lineReady(lineId);
   /** The one place a line's length is read: the voice file's measured length, or the silent length of kit/11, section 6. */
   const lengthTicks = (lineId: string, silent = false) => Math.max(1, ticks((silent ? undefined : options.lineSeconds?.(lineId)) ?? silentSeconds(lineId, cfg)));
+  /** The one place that says on which tick a sound "under the line" begins (the lead's B4741 and B4759 (2), Dec 9,
+   *  2026): the EARLIER of two ticks, the line's share TUNING.underLineAt and the tick that lets the sound end with
+   *  the line (the line's ticks less the sound's ticks in the talk), and never before the share
+   *  TUNING.underLineNotBefore of the line. A man's own sound under another's line does not hold his next row, so
+   *  a sound that outlasted its line stood in the talk beside that row (tests/talk.underline.test.ts). */
+  const underAt = (lineStart: number, lineEnd: number, cueId: string) => {
+    const line = lineEnd - lineStart;
+    const endsWithIt = line - lengthTicks(cueId, !ready(cueId));
+    return lineStart + Math.max(Math.ceil(line * TUNING.underLineNotBefore), Math.min(Math.round(line * TUNING.underLineAt), endsWithIt));
+  };
 
   // ---- conditions -------------------------------------------------------------------------
   let current: Happening = { tick: 0, kind: "night.end" };
@@ -846,9 +857,13 @@ export const createTalk = (options: TalkOptions): Talk => {
       said.endTick = end;
       delete said.notLoaded;
       if (!v.under && v.play.lastEnd === old) v.play.lastEnd = end;
-      // A sound under this line was set to come at a share of the line's length (tryStart()).
-      const underOld = v.start + Math.round((old - v.start) * TUNING.underLineAt);
-      for (const u of unders) if (u.play === v.play && u.at === underOld) u.at = v.start + Math.round((end - v.start) * TUNING.underLineAt);
+      // A sound under this line was set to come by the line's length (tryStart(), underAt()): its tick is made
+      // again from the line's new end, and the sound's own files are asked again with it.
+      for (const u of unders)
+        if (u.play === v.play && u.from === v.start && u.lineEnd === old) {
+          u.lineEnd = end;
+          u.at = underAt(v.start, end, u.item.lineId);
+        }
       newEnd.set(v, end);
       // The ante nudges count from the row's end: each timer that still waits is set again, in its place.
       if (s.ante)
@@ -1075,7 +1090,7 @@ export const createTalk = (options: TalkOptions): Talk => {
       head.idx++;
       // A reaction sound "under the line" plays beneath the line just started and never stops it.
       while (head.idx < head.items.length && head.items[head.idx].mode === "under" && !head.items[head.idx].actOnly) {
-        unders.push({ at: now + Math.round((head.lastEnd - now) * TUNING.underLineAt), play: head, item: head.items[head.idx] });
+        unders.push({ at: underAt(now, head.lastEnd, head.items[head.idx].lineId), from: now, lineEnd: head.lastEnd, play: head, item: head.items[head.idx] });
         head.idx++;
       }
       if (head.idx >= head.items.length) queue.splice(queue.indexOf(head), 1);

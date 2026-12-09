@@ -2,15 +2,15 @@
  "id": "F1.06",
  "man": "Sal",
  "route": "pulses",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 0.9,
+ "frames": 55,
  "timing": {
-  "from": "silent",
+  "from": "pulses",
   "checked": false,
   "field": null,
-  "file": null,
-  "sha": null
+  "file": "public/audio/opus/voice/F1.06.json",
+  "sha": "76e076a109091bc0"
  },
  "lead": {
   "seconds": 0,
@@ -27,7 +27,7 @@
    "sound": "groan",
    "size": 0.75,
    "from": 1,
-   "to": 71,
+   "to": 53,
    "pulses": 1
   }
  ],
@@ -41,5 +41,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/blender/sal/sal.json",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/F1.06.wav"
 }

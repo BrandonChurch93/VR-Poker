@@ -1,0 +1,48 @@
+{
+ "what": "the laugh's still of a trial pair (film: base s with upper_front.py's step laid into mouthSmileLeft and Right, read on this face; rough: base s's own file) as the page of the upper line's 2ac85fdf draws it (lip_crest_lit.sh's lit still: Vince, line C6.21, face laugh, preset hand.before-draw, the seat's eye, 13.3 degrees upright, 1280 by 720), cut to the px box named, film at left and rough at right, 1 px a px, nothing drawn on it",
+ "commit": "c9584faf64ececcb3927ec22d10314f9a01f6be3",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "theGamesCommit": "2ac85fdfe0f180e1d4c34d498e18201f89107541",
+ "cutPx": [
+  300,
+  330,
+  820,
+  650
+ ],
+ "laugh": "starts at tick 1,200, the still stands 60 ticks on; a blink of 0.057 stands in it",
+ "thePageLaysInHisLaughThere": {
+  "eyeBlinkLeft": 0.05721,
+  "eyeLookDownLeft": 0.09575,
+  "eyeLookInLeft": 0.13887,
+  "eyeSquintLeft": 0.57,
+  "eyeBlinkRight": 0.05721,
+  "eyeLookDownRight": 0.09575,
+  "eyeLookInRight": 0.03015,
+  "eyeSquintRight": 0.57,
+  "jawOpen": 0.28,
+  "mouthSmileLeft": 1,
+  "mouthSmileRight": 1,
+  "mouthStretchLeft": 0.45,
+  "mouthStretchRight": 0.45,
+  "mouthLowerDownLeft": 0.2,
+  "mouthLowerDownRight": 0.2,
+  "mouthUpperUpLeft": 0.14,
+  "mouthUpperUpRight": 0.14,
+  "browInnerUp": 0.9,
+  "cheekSquintLeft": 0.5,
+  "cheekSquintRight": 0.5,
+  "noseSneerLeft": 0.11,
+  "noseSneerRight": 0.11
+ },
+ "theToothpick": "the page holds it at its rest place: src/faces/names.ts of that tree does not name Vince in OWN_THING (pick_as_drawn's record of 2142e9cc92dc74224e1961a4b29e71e8f522fbde)",
+ "pair": {
+  "film": "c97cb5cb11dec746227aeae8552299299aafac91",
+  "rough": "8a8b419f0b25f33722ccd21276984643abbab22b"
+ },
+ "jpg": {
+  "quality": 90,
+  "sha256": "071160d5e4db25d505a90a12d59c816cfd138d26eca99e17e18ba7954e49ac42"
+ },
+ "gate": "read before any row: tsc 0; the tests read the five expected failures by name and no other (a first run stood beside a second page run of this builder on the same machine and one browser row ran out of its 60 s; run again alone, nothing changed, it read the five)"
+}

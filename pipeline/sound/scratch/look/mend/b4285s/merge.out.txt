@@ -1,0 +1,23 @@
+on bacbade66b4f63156c4f7c8211578025d28601bd; free 5063 MiB
+merge exit 1
+conflicts: kit/CLOCK.json kit/PROGRESS.md pipeline/faces/records/bake.json public/faces/index.json src/sound/PLAYED.md tests/livesound.loader.test.ts tests/livesound.played.test.ts tests/talk.siren.test.ts 
+tests/talk.siren: the join's, with the sound's row laid in
+merged tree (git write-tree): 414140c9a605d9c66fdfa2f9670eed3e554e68b6
+tsc on the merge: exit 0
+played.mjs on the merge: exit 0; sound:played: planned rows by unit (each unit counted in every row that names it; 10 rows name more than one): donnie 11, hands 1, room 4, sal 12, shop 1, table 46, vince 11. By phase: Phase 3: 3; Pha
+tests/table.dealjoin on the merge: vitest exit 0
+tests/shop.economy-stress on the merge: vitest exit 0
+tests/hands.playthrough on the merge: vitest exit 0
+tests/livesound.loader, livesound.played, sound.businessmark, sound.headcut on the merge: vitest exit 1
+free 5054 MiB with the merge standing
+error: Entry 'src/sound/PLAYED.md' not uptodate. Cannot merge.
+fatal: Could not reset index file to revision 'HEAD'.
+merge --abort exit 128
+error: Your local changes to the following files would be overwritten by checkout:
+	src/sound/loader.ts
+	src/sound/system.ts
+	tests/talk.siren.test.ts
+	tests/talk.wordtimes.test.ts
+Please commit your changes or stash them before you switch branches.
+Aborting
+back on HEAD bacbade66b4f63156c4f7c8211578025d28601bd; tree: 361 lines

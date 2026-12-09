@@ -10,6 +10,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { loadGlb } from "../../core/prefetch";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { config, look } from "../../core/config";
+import { sendIfChanged } from "../../core/sendonce";
 import { STAND_IN_COLOUR, standIn } from "../../core/parts";
 import { valueAt } from "../../core/random";
 import type { Ctx, FrameInfo, Stage, World } from "../../core/world";
@@ -669,7 +670,7 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
       hung.updateMatrix();
       curtain.setMatrixAt(i, hung.matrix);
     });
-    curtain.instanceMatrix.needsUpdate = true;
+    sendIfChanged(curtain.instanceMatrix);
 
     // A still of the bench shows the room and the bench alone: whatever else is on the stage is hidden for that still.
     // (Not when the still asked for heads at the men's places: then the stage stays as the game draws it.)

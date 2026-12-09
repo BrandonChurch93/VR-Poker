@@ -1,0 +1,47 @@
+{
+ "what": "The mouth's opening at the laugh's still against the copy's (lead's B3337 (1): what a trial does at the laugh's own weights, the opening's height against F2's). The bar is the lead's (B3798 (2)): the height at the middle over the width, at the laugh's peak, inside theBarHeightAtTheMiddleOverTheWidth on both tiers; \"met\" is written per tier and the tool ends with 1 where a tier is outside. The laugh's weights are not this tool's to set: the still it reads is the one lip_crest_lit.sh draws on the game's tree it is given, and that tree's commit stands in that still's own record.  On the pair's paint (the seat's eye, 13.3 degrees upright, 1280 by 720), both tiers: the opening is the px of the mouth's own parts and of the skin behind the line (the paint's colours for the upper row, the lower row, tongue, gums, lining, and blue). Its width is the count of columns that hold such px; its height in a column is from the topmost to the lowest such px; written: the greatest height, the height at the middle column of the upper row, and each as a share of the width. On the copy there is no paint: inside copyMouthBox the opening's px are the teeth (red less blue under teethRedLessBlueUnder, least of the three over teethLeastOver) and the dark (Lum under copyDarkUnderLum); the tongue between them needs no reading, since a column's height runs from its topmost to its lowest such px. On both, the opening is the one piece of such px that holds the upper row (the stick and stray px are left out). The copy is seen from the front and the still from the seat, 17.8 degrees to one side: the widths are not alike by that much (cos 17.8 degrees = 0.952), written beside. Writes \"zero +changes\" only when git status is empty. ",
+ "commit": "9a86e03e7b8197d47c910f65b327df79c66fae04",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "reads": {
+  "copyMouthBox": [
+   500,
+   525,
+   705,
+   612
+  ],
+  "copyDarkUnderLum": 90,
+  "theSeatStandsToOneSideDeg": 17.8,
+  "theBarHeightAtTheMiddleOverTheWidth": [
+   0.23,
+   0.29
+  ]
+ },
+ "theCopy": {
+  "widthPx": 196,
+  "greatestHeightPx": 58,
+  "heightAtTheUpperRowsMiddlePx": 51,
+  "greatestHeightAsAShareOfTheWidth": 0.296,
+  "heightAtTheMiddleAsAShareOfTheWidth": 0.26
+ },
+ "tiers": {
+  "film": {
+   "widthPx": 305,
+   "greatestHeightPx": 74,
+   "heightAtTheUpperRowsMiddlePx": 72,
+   "greatestHeightAsAShareOfTheWidth": 0.243,
+   "heightAtTheMiddleAsAShareOfTheWidth": 0.236
+  },
+  "rough": {
+   "widthPx": 301,
+   "greatestHeightPx": 57,
+   "heightAtTheUpperRowsMiddlePx": 39,
+   "greatestHeightAsAShareOfTheWidth": 0.189,
+   "heightAtTheMiddleAsAShareOfTheWidth": 0.13
+  }
+ },
+ "met": {
+  "film": true,
+  "rough": false
+ }
+}

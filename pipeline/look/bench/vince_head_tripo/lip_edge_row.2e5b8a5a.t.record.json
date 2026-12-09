@@ -1,0 +1,480 @@
+{
+ "what": "The upper lip's lower edge over the upper teeth at the laugh's still, as one curve (lead's B3312, from a reader's words on m171: a trial's \"lip's edge is stepped, with an angular notch\", the copy's \"one curve\", 3 steps in 117 columns by his count; lead's B3316 (2)).",
+ "commit": "2e5b8a5aa1fc0c096a8cd19318335c20df7c27bc",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "still": "Vince, line C6.21, face laugh, preset hand.before-draw, the seat's eye, 13.3 degrees upright, 1280 by 720; the laugh starts at tick 1,200 and the still stands 60 ticks on; whether a blink stands in it: UNKNOWN",
+ "reads": {
+  "stepPx": 2,
+  "medianAcrossColumns": 5,
+  "fallOverPx": 3,
+  "fallWindowUpPx": 12,
+  "ofUpperLipRow": {
+   "bandShareOfTheRowsWidth": 0.06,
+   "litShare": 0.6,
+   "darkUnderLum": 25,
+   "seamUnderLum": 40,
+   "teethRedLessBlueUnder": 45,
+   "teethLeastOver": 95,
+   "copyUpperRowBox": [
+    540,
+    535,
+    690,
+    582
+   ],
+   "cut": [
+    400,
+    330,
+    880,
+    690
+   ],
+   "paintSkin": [
+    208,
+    191,
+    191
+   ]
+  }
+ },
+ "work": "../../../../dev/shm/vh/work/2e5b8a5a/lit_t",
+ "theCopy": {
+  "theUpperRowsWidthPx": 134,
+  "columnByColumn": {
+   "columns": 132,
+   "steps": 20,
+   "stepsA100Columns": 15.15,
+   "theStepsAtXAndPx": [
+    [
+     548,
+     -2
+    ],
+    [
+     549,
+     13
+    ],
+    [
+     551,
+     -12
+    ],
+    [
+     555,
+     2
+    ],
+    [
+     556,
+     -3
+    ],
+    [
+     557,
+     3
+    ],
+    [
+     559,
+     -2
+    ],
+    [
+     560,
+     2
+    ],
+    [
+     561,
+     2
+    ],
+    [
+     570,
+     2
+    ],
+    [
+     571,
+     14
+    ],
+    [
+     572,
+     -15
+    ],
+    [
+     579,
+     2
+    ],
+    [
+     631,
+     -14
+    ],
+    [
+     644,
+     -2
+    ],
+    [
+     646,
+     -2
+    ],
+    [
+     647,
+     4
+    ],
+    [
+     648,
+     -3
+    ],
+    [
+     669,
+     6
+    ],
+    [
+     671,
+     -8
+    ]
+   ],
+   "offOneCurveGreatestPx": 13.4,
+   "offOneCurveGreatestAtX": 630,
+   "offOneCurveGreatestAsAShareOfTheColumns": 0.1017
+  },
+  "medianAcross": {
+   "columns": 132,
+   "steps": 3,
+   "stepsA100Columns": 2.27,
+   "theStepsAtXAndPx": [
+    [
+     561,
+     2
+    ],
+    [
+     644,
+     -2
+    ],
+    [
+     671,
+     -2
+    ]
+   ],
+   "offOneCurveGreatestPx": 2.2,
+   "offOneCurveGreatestAtX": 540,
+   "offOneCurveGreatestAsAShareOfTheColumns": 0.0164
+  }
+ },
+ "barStepsA100Columns": 2.27,
+ "barOffOneCurveGreatestAsAShareOfTheColumns": 0.0164,
+ "theCopysOffOneCurveGreatestPxNoBar": 2.2,
+ "tiers": {
+  "film": {
+   "theUpperRowsWidthPx": 272,
+   "columnByColumn": {
+    "columns": 272,
+    "steps": 13,
+    "stepsA100Columns": 4.78,
+    "theStepsAtXAndPx": [
+     [
+      466,
+      -5
+     ],
+     [
+      469,
+      2
+     ],
+     [
+      476,
+      2
+     ],
+     [
+      478,
+      2
+     ],
+     [
+      480,
+      2
+     ],
+     [
+      555,
+      2
+     ],
+     [
+      556,
+      2
+     ],
+     [
+      559,
+      -2
+     ],
+     [
+      560,
+      -2
+     ],
+     [
+      561,
+      -2
+     ],
+     [
+      566,
+      -2
+     ],
+     [
+      622,
+      -5
+     ],
+     [
+      690,
+      5
+     ]
+    ],
+    "offOneCurveGreatestPx": 9.8,
+    "offOneCurveGreatestAtX": 557,
+    "offOneCurveGreatestAsAShareOfTheColumns": 0.036
+   },
+   "medianAcross": {
+    "columns": 272,
+    "steps": 12,
+    "stepsA100Columns": 4.41,
+    "theStepsAtXAndPx": [
+     [
+      466,
+      -4
+     ],
+     [
+      469,
+      2
+     ],
+     [
+      476,
+      2
+     ],
+     [
+      478,
+      2
+     ],
+     [
+      480,
+      2
+     ],
+     [
+      555,
+      2
+     ],
+     [
+      556,
+      2
+     ],
+     [
+      560,
+      -2
+     ],
+     [
+      561,
+      -2
+     ],
+     [
+      566,
+      -2
+     ],
+     [
+      622,
+      -5
+     ],
+     [
+      690,
+      5
+     ]
+    ],
+    "offOneCurveGreatestPx": 8.9,
+    "offOneCurveGreatestAtX": 556,
+    "offOneCurveGreatestAsAShareOfTheColumns": 0.0328
+   }
+  },
+  "rough": {
+   "theUpperRowsWidthPx": 269,
+   "columnByColumn": {
+    "columns": 262,
+    "steps": 28,
+    "stepsA100Columns": 10.69,
+    "theStepsAtXAndPx": [
+     [
+      456,
+      -10
+     ],
+     [
+      457,
+      10
+     ],
+     [
+      458,
+      -9
+     ],
+     [
+      459,
+      9
+     ],
+     [
+      460,
+      -8
+     ],
+     [
+      461,
+      8
+     ],
+     [
+      467,
+      -6
+     ],
+     [
+      500,
+      3
+     ],
+     [
+      501,
+      -3
+     ],
+     [
+      512,
+      2
+     ],
+     [
+      517,
+      2
+     ],
+     [
+      522,
+      2
+     ],
+     [
+      561,
+      -16
+     ],
+     [
+      562,
+      17
+     ],
+     [
+      631,
+      2
+     ],
+     [
+      632,
+      -2
+     ],
+     [
+      633,
+      -2
+     ],
+     [
+      634,
+      -2
+     ],
+     [
+      635,
+      -2
+     ],
+     [
+      636,
+      -2
+     ],
+     [
+      700,
+      -5
+     ],
+     [
+      701,
+      4
+     ],
+     [
+      702,
+      -12
+     ],
+     [
+      703,
+      10
+     ],
+     [
+      718,
+      -2
+     ],
+     [
+      721,
+      -4
+     ],
+     [
+      722,
+      -4
+     ],
+     [
+      723,
+      -3
+     ]
+    ],
+    "offOneCurveGreatestPx": 15.2,
+    "offOneCurveGreatestAtX": 723,
+    "offOneCurveGreatestAsAShareOfTheColumns": 0.058
+   },
+   "medianAcross": {
+    "columns": 262,
+    "steps": 14,
+    "stepsA100Columns": 5.34,
+    "theStepsAtXAndPx": [
+     [
+      456,
+      -4
+     ],
+     [
+      457,
+      4
+     ],
+     [
+      458,
+      -8
+     ],
+     [
+      459,
+      8
+     ],
+     [
+      467,
+      -5
+     ],
+     [
+      633,
+      -2
+     ],
+     [
+      634,
+      -2
+     ],
+     [
+      635,
+      -2
+     ],
+     [
+      636,
+      -2
+     ],
+     [
+      701,
+      -2
+     ],
+     [
+      718,
+      -2
+     ],
+     [
+      721,
+      -4
+     ],
+     [
+      722,
+      -2
+     ],
+     [
+      723,
+      -2
+     ]
+    ],
+    "offOneCurveGreatestPx": 12.7,
+    "offOneCurveGreatestAtX": 723,
+    "offOneCurveGreatestAsAShareOfTheColumns": 0.0483
+   }
+  }
+ },
+ "met": false,
+ "notMet": [
+  "film: 4.41 steps of 2 px or more a 100 columns of the lip's lower edge against the copy's 2.27",
+  "film: the lip's lower edge stands 0.0328 of the row's width off one curve at the most (8.9 px) against the copy's 0.0164 (2.2 px)",
+  "rough: 5.34 steps of 2 px or more a 100 columns of the lip's lower edge against the copy's 2.27",
+  "rough: the lip's lower edge stands 0.0483 of the row's width off one curve at the most (12.7 px) against the copy's 0.0164 (2.2 px)"
+ ]
+}

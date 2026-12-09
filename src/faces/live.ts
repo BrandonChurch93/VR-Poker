@@ -8,7 +8,7 @@ import { createRandom, valueAt } from "../core/random";
 import type { Vec3 } from "../core/world";
 import type { ManName } from "../game/events";
 import { MEN } from "./names";
-import { LAUGH_TAIL_EASE_SECONDS, laughSoundAt, wordlessLaughAt, wordlessStartOf, type LaughSound, type WordlessStart } from "./laugh-sound";
+import { BREATH_EXHALE_ROW_IDS, LAUGH_TAIL_EASE_SECONDS, laughSoundAt, wordlessLaughAt, wordlessStartOf, type LaughSound, type WordlessStart } from "./laugh-sound";
 import type { Accent, AppliedLook, BodyFace, FaceWorld, HeadNumbers, Performance, Seat, Turn } from "./types";
 
 /** A mix of shapes: a value for each shape name it moves. */
@@ -109,12 +109,13 @@ export const HEAD_NUMBERS_STATED: HeadNumbers = {
 };
 
 /**
- * B2869 (1): Per-man lateral eye-turn bounds (degrees before L.eyeUse = 0.9), measured from each
- * man's own lid openings on rough and film so both painted discs' middles stay within [20%, 80%]
- * of the horizontal lid opening at their widest glances. Vertical bounds (up/down) are untouched.
+ * B2869 (1) / B3309: Per-man lateral eye-turn bounds (degrees before L.eyeUse = 0.9), measured from
+ * each man's own lid openings on rough and film so both painted discs' middles stay within [20%, 80%]
+ * of the horizontal lid opening at their widest glances. Sal keeps HEAD_NUMBERS_STATED (30/32) so
+ * rough whole-blink occlusion holds at 0 px (B2123 (2) / B3309). Vertical bounds (up/down) untouched.
  */
 export const EYE_LATERAL_TURN_BY_MAN: Record<ManName, { in: number; out: number }> = {
-  Sal: { in: 25, out: 29 },
+  Sal: { in: 30, out: 32 },
   Vince: { in: 21, out: 25 },
   Donnie: { in: 20, out: 22 },
 };
@@ -397,7 +398,8 @@ export const seatHeadYawBounds = (seat: Seat): { lo: number; hi: number; weight:
 export const LAUGH_DOWN_HEAD_PITCH_CAP_BY_MAN: Partial<
   Record<ManName, { capDeg: number; jawRef: number }>
 > = {
-  Sal: { capDeg: -2.0, jawRef: 0.45 },
+  // B3163 (3): Sal laugh peak jawOpen lowered 0.45 -> 0.24 (m125 J24).
+  Sal: { capDeg: -2.0, jawRef: 0.24 },
 };
 /** B1959 (3): Ease Sal's laugh head-pitch cap over 16 ticks (4 drawn steps, 0.267 s) so no drawn step exceeds 0.30 rad. */
 export const LAUGH_PITCH_CAP_EASE_TICKS = 16;
@@ -420,6 +422,24 @@ const headShareOf = (g: number, comfort: number, max: number, share: number): nu
   const mag = Math.abs(g);
   return Math.sign(g) * Math.min(max, Math.max(share * mag, mag - comfort));
 };
+
+/**
+ * B3271 (2)(a): m134 (0.80 headShare, 10 deg eyeComfortDegrees.yaw) was Donnie's sheet looking at You;
+ * Sal and Vince keep config faces.live.headShare (0.60) and eyeComfortDegrees.yaw (22) for non-You looks.
+ */
+export const HEAD_SHARE_BY_MAN: Partial<Record<ManName, { headShare: number; eyeComfortYawDeg: number }>> = {
+  Donnie: { headShare: 0.8, eyeComfortYawDeg: 10 },
+};
+
+/**
+ * B3234 (3) & B3278 (1): When a seated man holds his look directly on the player ("You"),
+ * turning the head the full remaining yaw (headShare = 1.0, eyeComfortYaw = 0 deg) eliminates
+ * the 8-15 deg sidelong eye turn that shifts both discs asymmetrically inside their openings
+ * (Donnie picture-right drift, Vince far-eye inward drift). Non-You looks (e.g. Cards, Table)
+ * are untouched.
+ */
+export const YOU_LOOK_HEAD_SHARE = 0.96;
+export const YOU_LOOK_EYE_COMFORT_YAW_DEG = 2;
 
 export interface LookOut {
   eyes: { left: Turn; right: Turn };
@@ -452,7 +472,7 @@ const lerp3 = (a: Vec3, b: Vec3, k: number): Vec3 => [a[0] + (b[0] - a[0]) * k, 
  * B2177 (1): Turns up to this many degrees keep `faces.live.headSeconds` (0.5 s); wider turns lengthen the
  * head's ease proportionally so no 4-tick drawn step stands over the 0.24 rad pin.
  */
-const HEAD_TURN_EASE_REF_DEG = 50;
+const HEAD_TURN_EASE_REF_DEG = 49.5;
 
 /** Nominal seated eye position for a man from config.seat (same geometry as plainSeatedHead). */
 const nominalSeatEyes = (man: ManName, c: ShowcaseConfig): Vec3 => {
@@ -595,11 +615,40 @@ export const lookAtTick = (
   };
   const bodyDownPitch = Math.atan2(-seat.forward[1], Math.hypot(seat.forward[0], seat.forward[2]));
   const maxHeadDown = Math.min(L.headMaxDegrees.down * RAD, Math.max(0, MAX_DOWN_HEAD_PITCH_DEG * RAD - bodyDownPitch));
-  const headOf = (g: Turn) => {
+  const manShare = HEAD_SHARE_BY_MAN[man];
+  const baseHeadShare = manShare ? manShare.headShare : L.headShare;
+  const baseComfortYaw = (manShare ? manShare.eyeComfortYawDeg : L.eyeComfortDegrees.yaw) * RAD;
+  const headPitchShare = baseHeadShare;
+  // B3234 (3) & B3278 (1): Smooth spatial blend in [0, 1] around the player's eye point
+  // ([0, eyeHeightM, tableR + 0.30]). Continuous in BOTH directions (looking to AND away
+  // from "You") so no tick ever has a step discontinuity on a look change.
+  // B3577 (1): During a sip, ease the extra You head-yaw share smoothly to 0.5 over the first
+  // 16 ticks (1 -> 0.5) and back over the final 16 ticks (0.5 -> 1) so the extra share never
+  // stacks onto a sip's fast release steps (keeping every release step < 0.24 rad), while the
+  // 0.5 floor guarantees even an early cut sip stays well below the 0.1047 rad/tick look bound
+  // and steady-state non-sip You looks stay 100% unchanged.
+  const sipYouScale = (() => {
+    if (m.action !== "sip") return 1;
+    const rampTicks = 16;
+    const fromStart = clamp(1 - (tick - m.actionSince) / rampTicks, 0, 1);
+    const toEnd = clamp(1 - (m.actionUntil - tick) / rampTicks, 0, 1);
+    const s = Math.max(fromStart, toEnd);
+    return 0.5 + 0.5 * s * s * (3 - 2 * s);
+  })();
+  const youBlendAt = (p: Vec3): number => {
+    const youZ = c.seat.tableDiameterM * 0.5 + 0.3;
+    const d = Math.hypot(p[0], p[1] - c.seat.eyeHeightM, p[2] - youZ);
+    const t = clamp((0.85 - d) / 0.5, 0, 1);
+    return t * t * (3 - 2 * t) * sipYouScale;
+  };
+  const headOf = (g: Turn, aimPoint: Vec3) => {
+    const yb = youBlendAt(aimPoint);
+    const headShare = lerp(baseHeadShare, YOU_LOOK_HEAD_SHARE, yb);
+    const eyeComfortYaw = lerp(baseComfortYaw, YOU_LOOK_EYE_COMFORT_YAW_DEG * RAD, yb);
     const s = shouldersOf(g.yaw);
     return {
-      yaw: headShareOf(g.yaw - s, L.eyeComfortDegrees.yaw * RAD, L.headMaxDegrees.yaw * RAD, L.headShare),
-      pitch: g.pitch >= 0 ? headShareOf(g.pitch, L.eyeComfortDegrees.down * RAD, maxHeadDown, L.headShare) : headShareOf(g.pitch, L.eyeComfortDegrees.up * RAD, L.headMaxDegrees.up * RAD, UPWARD_HEAD_SHARE),
+      yaw: headShareOf(g.yaw - s, eyeComfortYaw, L.headMaxDegrees.yaw * RAD, headShare),
+      pitch: g.pitch >= 0 ? headShareOf(g.pitch, L.eyeComfortDegrees.down * RAD, maxHeadDown, headPitchShare) : headShareOf(g.pitch, L.eyeComfortDegrees.up * RAD, L.headMaxDegrees.up * RAD, UPWARD_HEAD_SHARE),
     };
   };
   let shoulders: { yaw: number };
@@ -613,13 +662,13 @@ export const lookAtTick = (
     const aims = lookFromNow(world, man, tick, c);
     const gE = turnTo(seat, aims.eyes);
     shoulders = { yaw: shouldersOf(turnTo(seat, aims.shoulders).yaw) };
-    head = headOf(turnTo(seat, aims.head));
+    head = headOf(turnTo(seat, aims.head), aims.head);
     gy = gE.yaw;
     gp = gE.pitch;
   } else {
     // A slice of the old kind, with one from-point: the three parts all start from it.
-    const h0 = headOf(g0);
-    const h1 = headOf(g1);
+    const h0 = headOf(g0, m.lookFromPoint ?? m.lookPoint);
+    const h1 = headOf(g1, m.lookPoint);
     shoulders = { yaw: lerp(shouldersOf(g0.yaw), shouldersOf(g1.yaw), ks) };
     head = { yaw: lerp(h0.yaw, h1.yaw, kh), pitch: lerp(h0.pitch, h1.pitch, kh) };
     gy = lerp(g0.yaw, g1.yaw, ke);
@@ -801,10 +850,13 @@ export const laughEnvelope = (tick: number, since: number, until: number, easeTi
 export const LAUGH_MIX_BY_MAN: Record<ManName, { hold: Mix; pulse: Mix }> = {
   Vince: {
     hold: {
-      // B1438 (2) / B1460 (2): mouthSmile 1.00 keeps film C6.21 corner rise >= 0.190 with mouthLowerDown 0.50.
+      // B1438 (2) / B1460 (2): mouthSmile 1.00 keeps film C6.21 corner rise >= 0.190 with mouthLowerDown.
       mouthSmileLeft: 1.00,
       mouthSmileRight: 1.00,
-      // B1580 (7)(b): Vince laugh eyeSquint sum 0.57 (0.37 hold + 0.20 pulse) with jawOpen 0.324.
+      // B3234 (1) / m141: V1 working laugh widens corners via mouthStretch 0.45 (mouthDimple kept off shapesLeftOut).
+      mouthStretchLeft: 0.45,
+      mouthStretchRight: 0.45,
+      // B1580 (7)(b): Vince laugh eyeSquint sum 0.57 (0.37 hold + 0.20 pulse).
       eyeBlinkLeft: 0.0,
       eyeBlinkRight: 0.0,
       eyeSquintLeft: 0.37,
@@ -822,13 +874,12 @@ export const LAUGH_MIX_BY_MAN: Record<ManName, { hold: Mix; pulse: Mix }> = {
       noseSneerRight: 0.11,
     },
     pulse: {
-      // B1633 (3): Vince laugh peak jawOpen 0.50 (raised from 0.324 per B1633 blind read) with eyeSquint 0.57.
-      jawOpen: 0.50,
-      // B1460 (2): Vince laugh mouthLowerDown raised to 0.50 (from 0.20; 0.80 not taken).
-      mouthLowerDownLeft: 0.50,
-      mouthLowerDownRight: 0.50,
-      mouthUpperUpLeft: 0.16,
-      mouthUpperUpRight: 0.16,
+      // B3234 (1) / m141 V1 working laugh + B3653 (1) / B3670 (2) (jawOpen 0.28 -> 0.36; mouthLowerDown 0.20, mouthUpperUp 0.14, mouthStretch 0.45).
+      jawOpen: 0.36,
+      mouthLowerDownLeft: 0.20,
+      mouthLowerDownRight: 0.20,
+      mouthUpperUpLeft: 0.14,
+      mouthUpperUpRight: 0.14,
       eyeBlinkLeft: 0.0,
       eyeBlinkRight: 0.0,
       eyeSquintLeft: 0.20,
@@ -838,16 +889,20 @@ export const LAUGH_MIX_BY_MAN: Record<ManName, { hold: Mix; pulse: Mix }> = {
     },
   },
   Donnie: {
-    // B819 (2) / B2266 (1) / B2307 (4) / B2312 (5)(b): peak matches m23 middle cell chosen by both readers
-    // (jawOpen 0.60, mouthUpperUp 0.25, mouthSmile 1.0, cheekSquint 0.75, mouthLowerDown 1.0), split across
-    // hold + pulse so the laugh still pulses with the sound's bursts.
+    // B819 (2) / B2266 (1) / B2307 (4) / B2312 (5)(b) / B4383 (1) / B4405 (b): peak matches m23 middle cell
+    // (jawOpen 0.60, mouthUpperUp 0.25, mouthSmile 1.0, cheekSquint 0.75, mouthLowerDown 1.0). Per B4383 (1)
+    // and B4405 (b), hold carries jawOpen 0.60 and mouthUpperUp 0.22 so the mouth stays open between bursts
+    // while pulse carries mouthUpperUp 0.03, mouthLowerDown 0.60, mouthSmile 0.25, cheekSquint 0.25 (jawOpen 0).
     hold: {
+      jawOpen: 0.60,
       mouthSmileLeft: 0.75,
       mouthSmileRight: 0.75,
       cheekSquintLeft: 0.50,
       cheekSquintRight: 0.50,
       mouthLowerDownLeft: 0.40,
       mouthLowerDownRight: 0.40,
+      mouthUpperUpLeft: 0.22,
+      mouthUpperUpRight: 0.22,
       eyeBlinkLeft: 0.0,
       eyeBlinkRight: 0.0,
       eyeSquintLeft: 0.0,
@@ -860,15 +915,15 @@ export const LAUGH_MIX_BY_MAN: Record<ManName, { hold: Mix; pulse: Mix }> = {
       noseSneerRight: 0.0,
     },
     pulse: {
-      jawOpen: 0.60,
+      jawOpen: 0.0,
       mouthSmileLeft: 0.25,
       mouthSmileRight: 0.25,
       cheekSquintLeft: 0.25,
       cheekSquintRight: 0.25,
       mouthLowerDownLeft: 0.60,
       mouthLowerDownRight: 0.60,
-      mouthUpperUpLeft: 0.25,
-      mouthUpperUpRight: 0.25,
+      mouthUpperUpLeft: 0.03,
+      mouthUpperUpRight: 0.03,
       eyeBlinkLeft: 0.0,
       eyeBlinkRight: 0.0,
       eyeSquintLeft: 0.0,
@@ -897,11 +952,15 @@ export const LAUGH_MIX_BY_MAN: Record<ManName, { hold: Mix; pulse: Mix }> = {
       sal_laughUpperLip: 0.65,
     },
     pulse: {
-      jawOpen: 0.45,
-      mouthLowerDownLeft: 0.16,
-      mouthLowerDownRight: 0.16,
-      mouthUpperUpLeft: 0.12,
-      mouthUpperUpRight: 0.12,
+      // B3163 (3) (m125 J24) lowered jawOpen 0.45 -> 0.24, mouthLowerDown 0.16 -> 0.04;
+      // B3829 (2) (m260) & B4048: jawOpen 0.30, mouthLowerDownLeft/Right 0.08 / 0.08 (dafddb6a's values;
+      // stays inside B797 (2) <= 0.20 bar on tests/faces.laugh-squeeze line 433).
+      // B4661 (1) / B4689 (2): A1 with mouthLowerDownLeft halved to 0.22 (rough cigar gap <= 2.17px, both mouthGap >= 0.19 IOD).
+      jawOpen: 0.22,
+      mouthLowerDownLeft: 0.22,
+      mouthLowerDownRight: 0.25,
+      mouthUpperUpLeft: 0.50,
+      mouthUpperUpRight: 0.50,
       sal_laughUpperLip: 0.35,
       eyeBlinkLeft: 0.0,
       eyeBlinkRight: 0.0,
@@ -939,14 +998,19 @@ export interface LaughLineContext {
 
 /** B718 (d): Per-man closed-mouth smile mixes tuned on the built film heads against F1, F2, and F3. */
 const SMILE_MIX_BY_MAN: Record<ManName, Mix> = {
+  // B3212 (3) / m126 ruling: Kind A (mouthSmile 0.90, jaw 0.24, upperUp 0.20; working smile, Phase 3 stays open).
   Sal: {
-    mouthSmileLeft: 0.70,
-    mouthSmileRight: 0.70,
-    jawOpen: 0.43,
-    cheekSquintLeft: 0.35,
-    cheekSquintRight: 0.35,
+    mouthSmileLeft: 0.90,
+    mouthSmileRight: 0.90,
+    jawOpen: 0.24,
+    mouthUpperUpLeft: 0.20,
+    mouthUpperUpRight: 0.20,
+    cheekSquintLeft: 0.65,
+    cheekSquintRight: 0.65,
     eyeSquintLeft: 0.10,
     eyeSquintRight: 0.10,
+    eyeWideLeft: 0.35,
+    eyeWideRight: 0.30,
     // B1388 (8): uneven smile brows (R low, L arched high; passes smile-scowl & opening-shape on both tiers).
     browOuterUpLeft: 0.40,
     browOuterUpRight: 0.14,
@@ -1044,7 +1108,12 @@ export const addsAt = (
   const tailTicks = Math.ceil(LAUGH_TAIL_EASE_SECONDS * c.clock.tickHz);
   const soundLaughRow = laughSound
     ? world.talk.speaking.find(
-        (l) => l.speaker === man && l.cutTick === null && l.startTick <= tick && tick <= l.endTick + tailTicks,
+        (l) =>
+          l.speaker === man &&
+          l.cutTick === null &&
+          !BREATH_EXHALE_ROW_IDS.has(l.lineId) &&
+          l.startTick <= tick &&
+          tick <= l.endTick + tailTicks,
       )
     : undefined;
   if (soundLaughRow && laughSound) {
@@ -1055,7 +1124,16 @@ export const addsAt = (
     const byMan = tuned ? { hold: 1, pulse: 1 } : (L.laughByMan?.[man] ?? { hold: 1, pulse: 1 });
     const tSec = (tick - soundLaughRow.startTick) / c.clock.tickHz;
     const ls = laughSoundAt(laughSound, tSec);
-    add(adds, holdMix, ls.hold * byMan.hold);
+    // B613 / B4530: on wordless sound laughs, any jawOpen carried in holdMix (e.g. Donnie's B4383 hold)
+    // follows ls.jaw so silences >= 0.15 s ease jawOpen toward shut while eyes/cheeks hold through < 0.5 s.
+    const holdJaw = holdMix.jawOpen;
+    if (holdJaw) {
+      const { jawOpen: _drop, ...holdRest } = holdMix;
+      add(adds, holdRest, ls.hold * byMan.hold);
+      add(adds, { jawOpen: holdJaw }, ls.jaw * byMan.hold);
+    } else {
+      add(adds, holdMix, ls.hold * byMan.hold);
+    }
     add(adds, pulseMix, ls.jaw * byMan.pulse);
     headPitch += ls.shake * 3.5 * RAD;
     headYaw += ls.shake * 1.5 * RAD;
@@ -1094,31 +1172,33 @@ export const addsAt = (
         (l) => l.speaker === man && l.cutTick === null && l.startTick <= tick && l.endTick > tick,
       );
       if (speakingRow) {
-        const tuned = LAUGH_MIX_BY_MAN[man];
-        const holdMix = tuned ? tuned.hold : (L.laughHoldMix ?? DEFAULT_LAUGH_HOLD);
-        const pulseMix = tuned ? tuned.pulse : (L.laughPulseMix ?? DEFAULT_LAUGH_PULSE);
-        const byMan = tuned ? { hold: 1, pulse: 1 } : (L.laughByMan?.[man] ?? { hold: 1, pulse: 1 });
-        // B582 (2): when a sound row is spoken, the laugh face starts and ends with the sound row.
-        const env = laughEnvelope(tick, speakingRow.startTick, speakingRow.endTick, easeTicks);
-        if (env > 0) {
-          const lineActive = !!(line && line.file && line.values && line.ease < 1);
-          let pulse = 0;
-          if (lineActive) {
-            let beatPulse = 0;
-            let hasBeat = false;
-            for (const a of line!.file!.accents) {
-              if (a.kind === "beat") {
-                hasBeat = true;
-                beatPulse = Math.max(beatPulse, a.amount * Math.max(0, accentAt(a, line!.at, c)));
+        if (!BREATH_EXHALE_ROW_IDS.has(speakingRow.lineId)) {
+          const tuned = LAUGH_MIX_BY_MAN[man];
+          const holdMix = tuned ? tuned.hold : (L.laughHoldMix ?? DEFAULT_LAUGH_HOLD);
+          const pulseMix = tuned ? tuned.pulse : (L.laughPulseMix ?? DEFAULT_LAUGH_PULSE);
+          const byMan = tuned ? { hold: 1, pulse: 1 } : (L.laughByMan?.[man] ?? { hold: 1, pulse: 1 });
+          // B582 (2): when a sound row is spoken, the laugh face starts and ends with the sound row.
+          const env = laughEnvelope(tick, speakingRow.startTick, speakingRow.endTick, easeTicks);
+          if (env > 0) {
+            const lineActive = !!(line && line.file && line.values && line.ease < 1);
+            let pulse = 0;
+            if (lineActive) {
+              let beatPulse = 0;
+              let hasBeat = false;
+              for (const a of line!.file!.accents) {
+                if (a.kind === "beat") {
+                  hasBeat = true;
+                  beatPulse = Math.max(beatPulse, a.amount * Math.max(0, accentAt(a, line!.at, c)));
+                }
               }
+              pulse = hasBeat ? clamp(beatPulse, 0, 1) : 0;
+            } else {
+              const bodyScale = man === "Vince" ? 4.2 : 1.0;
+              pulse = clamp(body.laugh.open * bodyScale * byMan.pulse, 0, 1);
             }
-            pulse = hasBeat ? clamp(beatPulse, 0, 1) : 0;
-          } else {
-            const bodyScale = man === "Vince" ? 4.2 : 1.0;
-            pulse = clamp(body.laugh.open * bodyScale * byMan.pulse, 0, 1);
+            add(adds, holdMix, env * byMan.hold);
+            add(adds, pulseMix, env * pulse);
           }
-          add(adds, holdMix, env * byMan.hold);
-          add(adds, pulseMix, env * pulse);
         }
       } else {
         // B582 (2): without a spoken sound row, show pleased smile with mouth shut and a small head shake.

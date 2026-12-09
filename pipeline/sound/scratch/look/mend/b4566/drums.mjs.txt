@@ -1,0 +1,35 @@
+// SCRATCH (the lead's B4566): Donnie's "drum the rail" in the night of seed 2, the list read: each run of the action
+// (its start and end tick), its knock marks by the men's own table (actionMarks), and the taps the sound started.
+// Run from the clone's root:  node <this file> <out.json>
+import { join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+import { writeFileSync } from "node:fs";
+import { register } from "tsx/esm/api";
+const root = resolve(process.cwd());
+register();
+const { readTheList } = await import(pathToFileURL(join(root, "src/sound/testing/listread.ts")).href);
+const read = await readTheList();
+const { startNight } = await import(pathToFileURL(join(root, "src/capture/worldtake.ts")).href);
+const { actionMarks } = await import(pathToFileURL(join(root, "src/scenes/sal/puppet/api.ts")).href);
+const night = startNight({ preset: "night.first", seed: 2, mode: "capture", autoplay: true });
+const world = () => night.engine.world;
+const runs = new Map(); const actions = {}; let last = "";
+let t = 0; const LIMIT = 60 * 60 * 90;
+const look = () => {
+  const s = world().men.Donnie;
+  const k = `${s.action}@${s.actionSince}`;
+  if (k !== last) { last = k; actions[s.action] = (actions[s.action] ?? 0) + 1; }
+  if (s.action === "drum the rail" && !runs.has(s.actionSince)) runs.set(s.actionSince, { since: s.actionSince, until: s.actionUntil, variant: s.variant, marks: actionMarks(world(), "Donnie").filter((m) => m.mark === "knock").map((m) => m.tick), lastSeen: world().tick });
+  if (s.action === "drum the rail") runs.get(s.actionSince).lastSeen = world().tick;
+};
+look();
+while (!world().game.over && t < LIMIT) { night.engine.step(1); t++; look(); }
+const endedAt = t;
+for (let more = 0; more < 120; more++) { night.engine.step(1); t++; look(); }
+const taps = world().sound.events.filter((e) => e.id === "table.fingertap").map((e) => e.tick);
+const out = { endedAt, ticks: t, soundRows: world().sound.events.length, linesTimedFromList: read.linesTimed, donnieActions: actions, runs: [...runs.values()], taps };
+writeFileSync(process.argv[2], JSON.stringify(out));
+let marks = 0, heard = 0;
+for (const r of out.runs) { const h = r.marks.filter((m) => taps.includes(m)).length; marks += r.marks.length; heard += h; console.log(`drum the rail from tick ${r.since} to ${r.until} (held until tick ${r.lastSeen}): ${r.marks.length} knock marks at ${r.marks.join(", ")}; taps started on them ${h}${h < r.marks.length ? `; marks with no tap: ${r.marks.filter((m) => !taps.includes(m)).join(", ")}` : ""}`); }
+console.log(`night ends in tick ${endedAt}; ${out.soundRows} sound rows; Donnie drums the rail ${out.runs.length} times; knock marks ${marks}; taps started ${taps.length}; taps on a mark ${heard}; taps on no mark ${taps.filter((x) => !out.runs.some((r) => r.marks.includes(x))).length}`);
+console.log(`Donnie's actions started, by name: ${JSON.stringify(actions)}`);

@@ -1,0 +1,93 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ❯ |unit| tests/sound.slivers.test.ts (7 tests | 4 failed) 9069ms
+     × the rule's two numbers: 0.05 s, the kit's own number for a blip, and 30 dB under the take's loudest peak 6ms
+     × the third take of rocket.launch as it was bought reads a hole and fails, by name: 0.980 s where 0.75 s is allowed 168ms
+     × the words say plainly what is left out and that a sliver bounds no silence 156ms
+     ✓ beer.cap.1 still passes, at 0.550 s: its short part stands within 30 dB of the peak and counts 178ms
+     × a sliver at the head or at the tail bounds no silence; a sliver between two parts does not cut a silence in two 6ms
+     ✓ a short part near the peak counts, and so does a quiet part of 0.05 s or more 4ms
+     ✓ no shipped piece of kind one turns: each still passes, whole or with its stray ticks trimmed  8548ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/sound.slivers.test.ts > one sound, no hole: a sliver does not count (the lead's B3641 (1)) > the rule's two numbers: 0.05 s, the kit's own number for a blip, and 30 dB under the take's loudest peak
+AssertionError: expected undefined to be 30 // Object.is equality
+
+- Expected:
+30
+
++ Received:
+undefined
+
+ ❯ tests/sound.slivers.test.ts:42:43
+     40|   it("the rule's two numbers: 0.05 s, the kit's own number for a blip,…
+     41|     expect(PIECE_MIN_SECONDS).toBe(0.05);
+     42|     expect(audiochecks.PART_NEAR_PEAK_DB).toBe(30);
+       |                                           ^
+     43|   });
+     44|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |unit| tests/sound.slivers.test.ts > one sound, no hole: a sliver does not count (the lead's B3641 (1)) > the third take of rocket.launch as it was bought reads a hole and fails, by name: 0.980 s where 0.75 s is allowed
+AssertionError: 11 sounding parts; the longest silence between two is 0.730 s (allowed 0.75 s): expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/sound.slivers.test.ts:48:36
+     46|     const { d, checks } = oneOf("rocket.launch", "rocket.launch.take1.…
+     47|     const line = (checkSound(d.mono, d.rate, rowOf("rocket.launch"), c…
+     48|     expect(line.pass, line.detail).toBe(false);
+       |                                    ^
+     49|     expect(line.detail).toContain("the longest silence between two tha…
+     50|     // No stray tick mends it: the pop after the hole is no tick.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |unit| tests/sound.slivers.test.ts > one sound, no hole: a sliver does not count (the lead's B3641 (1)) > the words say plainly what is left out and that a sliver bounds no silence
+AssertionError: expected '11 sounding parts; the longest silenc…' to contain '3 sounding parts count; 8 slivers do …'
+
+Expected: "3 sounding parts count; 8 slivers do not"
+Received: "11 sounding parts; the longest silence between two is 0.730 s (allowed 0.75 s)"
+
+ ❯ tests/sound.slivers.test.ts:57:20
+     55|     const { d, checks } = oneOf("rocket.launch", "rocket.launch.take1.…
+     56|     const detail: string = checkOne(d.mono, d.rate, checks)[0].detail;
+     57|     expect(detail).toContain("3 sounding parts count; 8 slivers do not…
+       |                    ^
+     58|     expect(detail).toContain("a part counts only if it lasts at least …
+     59|     expect(detail).toContain("a sliver bounds no silence, at the head,…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |unit| tests/sound.slivers.test.ts > one sound, no hole: a sliver does not count (the lead's B3641 (1)) > a sliver at the head or at the tail bounds no silence; a sliver between two parts does not cut a silence in two
+AssertionError: 3 sounding parts; the longest silence between two is 1.300 s (allowed 0.75 s): expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/sound.slivers.test.ts:73:38
+     71|     // 0.01 s, 36 dB under the peak, at the head and at the tail of on…
+     72|     const edges = one(made(3, [[0.0, 0.01, under(36)], [1.0, 1.6, 0.8]…
+     73|     expect(edges.pass, edges.detail).toBe(true);
+       |                                      ^
+     74|     expect(edges.detail).toContain("1 sounding part counts; 2 slivers …
+     75|     expect(edges.detail).toContain("is 0.000 s");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 3 passed (7)
+   Start at  13:38:29
+   Duration  9.42s (transform 74ms, setup 0ms, import 138ms, tests 9.07s, environment 0ms)
+

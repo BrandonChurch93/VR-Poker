@@ -1,0 +1,56 @@
+{
+ "renderedFrom": {
+  "commit": "7edcc1463a9e52d6460f7a2786b51ef3ed9a77ea",
+  "changes": 0,
+  "how": "public/assets/men/vince-head.rough.glb and vince-head.film.glb of this commit, byte for byte (the rough file is the one of f56bb9a6, drawn when that commit was the clean tip), laid into a sparse worktree of whole-game e6807c57 (never pushed) and drawn by the game's page"
+ },
+ "filmBytes": 9521172,
+ "roughBytes": 2900228,
+ "headMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "bodyMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "camera": {
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimM": [
+   -0.83,
+   1.285,
+   0.0
+  ],
+  "fovDeg": 16.67,
+  "pixels": "960 x 960 frame"
+ },
+ "light": "the game's room as it stands at whole-game e6807c57, lamp on",
+ "face": "rest",
+ "layout": "top: rough; bottom: film; the same cut of the frame (cutOfTheFrame: x0, y0, x1, y1), not resized",
+ "cutOfTheFrame": [
+  60,
+  120,
+  560,
+  520
+ ],
+ "fileFormat": "JPEG at quality 90 (B906 (7)); no number in this record is read from this file's pixels",
+ "roughFileCounted": {
+  "points": 7522,
+  "triangles": 13952,
+  "hairsBorderInFrontOfTheEar": {
+   "edges": 64,
+   "lengthMm": 799,
+   "edgeMmMedian": 11.5,
+   "longestMm": 29.6,
+   "how": "edges of the hair's part with one triangle only, points welded by place, in front of y 0.11 m behind the eyes; his right side 30 edges over 380 mm, his left 30 over 383, the middle 4 over 36"
+  },
+  "earsOutlineFromHisRightSide": {
+   "edges": 78,
+   "lengthMm": 604,
+   "edgeMmMedian": 7.7,
+   "longestMm": 20.3,
+   "how": "skin edges between a triangle that faces his right and one that faces away, in the ear's box; inner folds' outlines are counted with the rim"
+  },
+  "halvingTheStep": "STATED by arithmetic, not built: one point more on each of those edges, moved onto film's line: about 64 points and 64 triangles for the hair's front border, about 80 points and 160 triangles an ear; both ears and the border about 224 points and 384 triangles"
+ },
+ "picture": "7edcc146_temple_ear_and_hairline_from_the_seat_x3_rest_lamp_on_top_rough_bottom_film.jpg",
+ "sha256": "ae4837c1c423760dfcbf85766296d3f0db34017bf042debf688d489ad7440c33"
+}

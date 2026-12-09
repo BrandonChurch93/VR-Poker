@@ -176,9 +176,31 @@ const PIN_WIDTH_RAD = 0.005;
 //     seed 3 Vince:    0.1727 (measured 0.1763, tick 15,304, show his cards)
 //     seed 2 Donnie:   0.1912 (measured 0.1912, tick 58,392, show his cards, line A9.11)
 //   Sal (reported against 0.60, not pinned): seed 2 0.2334 (tick 17,668), seed 1987 0.2236 (tick 54,972), seed 3 0.2236 (tick 94,468).
+// B3234 (3) & B3278 (1) (Dec 7, 2026): smooth spatial player-look head-yaw share (YOU_LOOK_HEAD_SHARE = 0.96,
+// YOU_LOOK_EYE_COMFORT_YAW_DEG = 2) in src/faces/live.ts eliminates the 8-15 deg sidelong eye turn on "You" looks.
+// Bar 0.30 rad and width 0.005 rad untouched (all six measured <= 0.2860 rad < 0.30 rad).
+// MEASURED on agent/faces-without-cap (silent lengths):
+//   Vince:  seed 2 0.1681 -> 0.2220 (tick 59,484, idle); seed 1987 0.1811 -> 0.2860 (tick 27,900, sip);
+//           seed 3 0.1727 -> 0.2398 (tick 95,972, smooth his jacket).
+//   Donnie: seed 2 0.1912 -> 0.2479 (tick 11,744, sip); seed 1987 0.1903 -> 0.2495 (tick 94,732, sip);
+//           seed 3 0.2055 -> 0.2560 (tick 77,316, idle).
+//   Sal (reported against 0.60, not pinned): seed 2 0.2236 (tick 47,264), seed 1987 0.2434 (tick 107,540), seed 3 0.2604 (tick 78,464).
+// B3577 (1) (Dec 8, 2026): smooth 16-tick ease of the extra You head-yaw share to 0.5 during a sip in
+// src/faces/live.ts keeps every sip-release step < 0.24 rad (tests/men.siprelease.test.ts 0 failed, largest 0.2306 rad)
+// and lowers Vince seed 1987's largest step from 0.2860 (tick 27,900, sip) to 0.2376 (tick 18,100, sip).
+// Bar 0.30 rad and width 0.005 rad untouched; the other five pins stay within 0.005 rad
+// (MEASURED: Vince s2 0.2202, s3 0.2398; Donnie s2 0.2450, s1987 0.2462, s3 0.2552).
+// B4332 (1) (Dec 8, 2026): Donnie's head and neck take the look off before the grab by a rise of their own, five
+// equal fifths (SIP_RELEASE.Donnie's `headRise`, src/scenes/men/sip.ts, commit 93d17924; the shoulders' list is
+// untouched). Seed 1987 Donnie's largest step was on that rise: tick 94,732, sip.3 step 3 (the head's share 0.220
+// to 0.500 by the shoulders' list), 0.2462 rad MEASURED on 0089def2 against the pin 0.2495. With the fifths that
+// step is no longer the night's largest: MEASURED on 03ebab73, 0.2214 rad at tick 79,936 (show his cards, line
+// A9.11). The pin moves 0.2495 -> 0.2214, downward. The other five stay within the width (MEASURED on 03ebab73:
+// Vince s2 0.2202, s1987 0.2376, s3 0.2398; Donnie s2 0.2450, s3 0.2552). Bar 0.30 rad and width 0.005 rad
+// untouched.
 const TODAY: Record<"Vince" | "Donnie", Record<number, number>> = {
-  Vince: { 2: 0.1681, 1987: 0.1811, 3: 0.1727 },
-  Donnie: { 2: 0.1912, 1987: 0.1903, 3: 0.2055 },
+  Vince: { 2: 0.2220, 1987: 0.2376, 3: 0.2398 },
+  Donnie: { 2: 0.2479, 1987: 0.2214, 3: 0.2560 },
 };
 
 const k = config.clock.tickHz / config.clock.puppetStepHz;

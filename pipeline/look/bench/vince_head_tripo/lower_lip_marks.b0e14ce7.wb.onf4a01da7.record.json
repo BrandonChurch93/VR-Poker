@@ -1,0 +1,190 @@
+{
+ "what": "The marks two readers named on the lower lip's trial alone (sheet m279, m2 and mo2, STATED there), counted in px at the laugh's still from the seat's eye (13.3 degrees upright, 1280 by 720), both tiers, so that a step on them has a count before and after. No bar is set here. The boxes are the readers' own, given by them in the sheet's cell (480 by 360, cut from the still at x 400, y 330) and laid here in the still's px.  The opening is read as lower_lip_row.py reads it. In every column from 0.3 of the width left of the upper row's middle to 0.3 right of it, the Lum is read from the row under the opening's lowest px downward over 0.3 of the width's rows. (1) THE SECOND LINE, read from the lowest px of the mouth's own parts in the column (teeth, gums, tongue, the dark inside; the lip's own pale inner rim is not counted into them, as the readers did not): a px is a dip px when it lies within \"dipToShare\" of the width under that px and its Lum is \"dipLum\" or more under the greatest Lum of the rows above it (from that px down) and under the greatest of the rows below it within \"dipToShare\" of the width. A column's dip px are the second line's when the darkest of them lies \"dipFromPx\" rows or more down (the readers: 6 to 7 px); a dip nearer is the seam of lip and teeth, which the placed pair and the copy carry too: counted apart. (2) THE CREASES: a px of the lip's body (from \"dipToShare\" of the width under the end down to its column's darkest row) is a kink px when the Lum two px left of it plus the Lum two px right of it less twice its own is \"kinkLum\" or more in size: a line where the shade's slope breaks along the row. (3) THE SHELF: in each column, between the lip's peak and the darkest row (as lower_lip_row.py finds them, on the column smoothed over 3 rows), the longest run of rows whose Lum stays within \"shelfShare\" of the peak's Lum less the darkest's (reader m2's rule, 9 %); a column is a shelf column when the run is over \"shelfOverShare\" of the width (the copy's longest by m2: 0.020). IN THE FALL ALONE, beside it: the same run, but only over rows whose Lum has already fallen \"fallFromShare\" of the peak's Lum less the darkest's under the peak, so that the lit peak's own level top, which the copy's broad lit band has too, is not counted for a shelf. (4) THE LUMP: in the lump's box, px whose Lum is \"lumpLum\" or more over the median Lum of the same row in the \"lumpBesidePx\" columns left of the box. Each count is written for the whole band of columns and for the readers' box. Writes \"zero +changes\" only when git status is empty. ",
+ "commit": "b0e14ce7c060d98b5fad0e6645a709f990f956de",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "reads": {
+  "columnsShareEachSide": 0.3,
+  "rowsShareOfTheWidth": 0.3,
+  "dipFromPx": 5,
+  "dipToShare": 0.05,
+  "dipLum": 10,
+  "kinkLum": 6,
+  "shelfShare": 0.09,
+  "shelfOverShare": 0.021,
+  "fallFromShare": 0.2,
+  "lumpLum": 10,
+  "lumpBesidePx": 12,
+  "skipRows": 3,
+  "boxesInTheStill": {
+   "rough": {
+    "theSecondLine": [
+     531,
+     540,
+     556,
+     558
+    ],
+    "theCreases": [
+     510,
+     552,
+     583,
+     593
+    ],
+    "theShelf": [
+     460,
+     549,
+     531,
+     570
+    ]
+   },
+   "film": {
+    "theShelf": [
+     450,
+     560,
+     601,
+     576
+    ],
+    "theLump": [
+     600,
+     542,
+     613,
+     555
+    ]
+   }
+  },
+  "theReaders": "m2 and mo2 on m279, STATED: rough close, a second line 6 to 7 px under the opening's end over x 131 to 155 and creases that meet in a V at about (146, 239), each arm about 30 px; a shelf at x 60 to 130, y 219 to 239; film close, a near-level shelf of 10 rows at y 234 to 243 and a pale lump at about (200 to 212, 212 to 224)"
+ },
+ "tiers": {
+  "film": {
+   "widthPx": 305,
+   "middleColumnInTheStill": 526,
+   "columnsRead": 185,
+   "rowsRead": 92,
+   "theSecondLine": {
+    "allColumns": {
+     "px": 17,
+     "columns": 2
+    },
+    "inTheReadersBox": null,
+    "theSeamNearerTheEnd": {
+     "px": 184,
+     "columns": 59
+    }
+   },
+   "theCreases": {
+    "allColumns": {
+     "px": 133,
+     "columns": 46
+    },
+    "inTheReadersBox": null
+   },
+   "theShelf": {
+    "allColumns": {
+     "columnsRead": 185,
+     "shelfColumns": 93,
+     "longestRunPx": 13,
+     "longestRunOverTheWidth": 0.043,
+     "medianRunPx": 7.0,
+     "rowsOverTheShelfBarSummed": 217
+    },
+    "inTheReadersBox": {
+     "columnsRead": 151,
+     "shelfColumns": 61,
+     "longestRunPx": 13,
+     "longestRunOverTheWidth": 0.043,
+     "medianRunPx": 6.0,
+     "rowsOverTheShelfBarSummed": 117
+    },
+    "inTheFallAlone": {
+     "allColumns": {
+      "columnsRead": 185,
+      "shelfColumns": 53,
+      "longestRunPx": 12,
+      "longestRunOverTheWidth": 0.039,
+      "medianRunPx": 5.0,
+      "rowsOverTheShelfBarSummed": 128
+     },
+     "inTheReadersBox": {
+      "columnsRead": 151,
+      "shelfColumns": 23,
+      "longestRunPx": 8,
+      "longestRunOverTheWidth": 0.026,
+      "medianRunPx": 5.0,
+      "rowsOverTheShelfBarSummed": 31
+     }
+    }
+   },
+   "theLump": {
+    "px": 60,
+    "columns": 13,
+    "greatestOverTheSkinBeside": 23.3
+   }
+  },
+  "rough": {
+   "widthPx": 301,
+   "middleColumnInTheStill": 527,
+   "columnsRead": 181,
+   "rowsRead": 90,
+   "theSecondLine": {
+    "allColumns": {
+     "px": 73,
+     "columns": 20
+    },
+    "inTheReadersBox": {
+     "px": 0,
+     "columns": 0
+    },
+    "theSeamNearerTheEnd": {
+     "px": 351,
+     "columns": 89
+    }
+   },
+   "theCreases": {
+    "allColumns": {
+     "px": 343,
+     "columns": 114
+    },
+    "inTheReadersBox": {
+     "px": 50,
+     "columns": 30
+    }
+   },
+   "theShelf": {
+    "allColumns": {
+     "columnsRead": 181,
+     "shelfColumns": 173,
+     "longestRunPx": 21,
+     "longestRunOverTheWidth": 0.07,
+     "medianRunPx": 10.0,
+     "rowsOverTheShelfBarSummed": 763
+    },
+    "inTheReadersBox": {
+     "columnsRead": 71,
+     "shelfColumns": 71,
+     "longestRunPx": 11,
+     "longestRunOverTheWidth": 0.037,
+     "medianRunPx": 10.0,
+     "rowsOverTheShelfBarSummed": 276
+    },
+    "inTheFallAlone": {
+     "allColumns": {
+      "columnsRead": 181,
+      "shelfColumns": 167,
+      "longestRunPx": 15,
+      "longestRunOverTheWidth": 0.05,
+      "medianRunPx": 9.0,
+      "rowsOverTheShelfBarSummed": 551
+     },
+     "inTheReadersBox": {
+      "columnsRead": 71,
+      "shelfColumns": 70,
+      "longestRunPx": 11,
+      "longestRunOverTheWidth": 0.037,
+      "medianRunPx": 10.0,
+      "rowsOverTheShelfBarSummed": 274
+     }
+    }
+   }
+  }
+ }
+}

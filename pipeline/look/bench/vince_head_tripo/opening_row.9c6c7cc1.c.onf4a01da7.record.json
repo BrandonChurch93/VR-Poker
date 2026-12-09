@@ -1,0 +1,51 @@
+{
+ "what": "The mouth's opening at the laugh's still against the copy's (lead's B3337 (1): what a trial does at the laugh's own weights, the opening's height against F2's). The bar is the lead's (B3798 (2)): the height at the middle over the width, at the laugh's peak, inside theBarHeightAtTheMiddleOverTheWidth on both tiers; \"met\" is written per tier and the tool ends with 1 where a tier is outside. The laugh's weights are not this tool's to set: the still it reads is the one lip_crest_lit.sh draws on the game's tree it is given, and that tree's commit stands in that still's own record.  On the pair's paint (the seat's eye, 13.3 degrees upright, 1280 by 720), both tiers: the opening is the px of the mouth's own parts and of the skin behind the line (the paint's colours for the upper row, the lower row, tongue, gums, lining, and blue). Its width is the count of columns that hold such px; its height in a column is from the topmost to the lowest such px; written: the greatest height, the height at the middle column of the upper row, and each as a share of the width. THE BLEND PX: where one triangle of the mouth's inside has corners of two parts the paint mixes their two colours across it, and such px are none of the colours above (on the rough tier a band of them 34 px tall lies between the tongue and the lower row at the middle column and cut the opening in two there: read without them the height at the middle was 41 px where the opening stands 84 px tall). So a px that lies in its column between two px of the opening, with no px of the skin before the line (paintSkin, give 6) between those two, is the opening's too; how many such px were taken in, and the height at the middle without them, are written beside. On the copy there is no paint: inside copyMouthBox the opening's px are the teeth (red less blue under teethRedLessBlueUnder, least of the three over teethLeastOver) and the dark (Lum under copyDarkUnderLum); the tongue between them needs no reading, since a column's height runs from its topmost to its lowest such px. On both, the opening is the one piece of such px that holds the upper row (the stick and stray px are left out). The copy is seen from the front and the still from the seat, 17.8 degrees to one side: the widths are not alike by that much (cos 17.8 degrees = 0.952), written beside. Writes \"zero +changes\" only when git status is empty. ",
+ "commit": "9c6c7cc1c41741147ac689756c99d95e926035ab",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "reads": {
+  "copyMouthBox": [
+   500,
+   525,
+   705,
+   612
+  ],
+  "copyDarkUnderLum": 90,
+  "theSeatStandsToOneSideDeg": 17.8,
+  "theBarHeightAtTheMiddleOverTheWidth": [
+   0.23,
+   0.29
+  ]
+ },
+ "theCopy": {
+  "widthPx": 196,
+  "greatestHeightPx": 58,
+  "heightAtTheUpperRowsMiddlePx": 51,
+  "greatestHeightAsAShareOfTheWidth": 0.296,
+  "heightAtTheMiddleAsAShareOfTheWidth": 0.26
+ },
+ "tiers": {
+  "film": {
+   "widthPx": 305,
+   "greatestHeightPx": 77,
+   "heightAtTheUpperRowsMiddlePx": 73,
+   "greatestHeightAsAShareOfTheWidth": 0.252,
+   "heightAtTheMiddleAsAShareOfTheWidth": 0.239,
+   "blendPxTakenIn": 4400,
+   "heightAtTheMiddleWithoutTheBlendPx": 73
+  },
+  "rough": {
+   "widthPx": 301,
+   "greatestHeightPx": 80,
+   "heightAtTheUpperRowsMiddlePx": 79,
+   "greatestHeightAsAShareOfTheWidth": 0.266,
+   "heightAtTheMiddleAsAShareOfTheWidth": 0.262,
+   "blendPxTakenIn": 5636,
+   "heightAtTheMiddleWithoutTheBlendPx": 41
+  }
+ },
+ "met": {
+  "film": true,
+  "rough": true
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "what": "The lower teeth's strip in the opening at the laugh's still (lead's B4221 (2), for reader y2's find on sheet m301: \"on the rough rows the placed pair alone shows the lower teeth's strip the copy shows\").  Counted as opening_form_row.py counts it: the px of the page's paint that are the lower teeth's and lie in the opening's piece, at the 13.3 degree still of the laugh, on each tier; beside it the same px a column and their rows under the opening's top in the middle columns. The bar is on rough alone and is the count of the pair that stood placed when the row was written (film 9a83d8be, rough 85eb304c): at least 157 px. It was set by the lead before any pair was read against it and is not moved after one. Film is printed without a bar (0 px on that pair: the film's lower teeth do not show in the opening at all, which is with the mouth's builder).",
+ "commit": "772136a56fb96b6d64916e177adca2b260a696e0",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "bar": {
+  "roughsLowerTeethPxInSightAtLeast": 157,
+  "ruledBy": "the lead's B4221 (2): the count on the pair placed then (film 9a83d8be, rough 85eb304c)"
+ },
+ "tiers": {
+  "film": {
+   "lowerTeethPxInSight": 236,
+   "inTheMiddleColumns": {
+    "pxAColumn": 0.4,
+    "rowsUnderTheTop": [
+     71,
+     72
+    ],
+    "lumMedian": 181.8
+   },
+   "inTheLeftQuartersColumns": null,
+   "theOpeningsWidthPx": 233
+  },
+  "rough": {
+   "lowerTeethPxInSight": 317,
+   "inTheMiddleColumns": {
+    "pxAColumn": 2.4,
+    "rowsUnderTheTop": [
+     69,
+     74
+    ],
+    "lumMedian": 190.6
+   },
+   "inTheLeftQuartersColumns": null,
+   "theOpeningsWidthPx": 231
+  }
+ },
+ "met": {
+  "rough": true
+ }
+}
