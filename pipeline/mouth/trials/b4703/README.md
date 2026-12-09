@@ -13,3 +13,16 @@ The two kinds:
 The sheet: branch sheets/mouth1, commit 7c53ebead2df9a1c5482f40237310aac4d2c4cf8, sheets/mouth1/vince_laugh_sheet_5.png (1,404,065 B, 1912 x 1556 px,
 sha256 7f829b65988f73d13fdac6716427a43c10ce36ca75b62fd9f3b418d9f099356b) and its copy's cut vince_laugh_sheet_5_copy_cuts.png (74,597 B, 290 x 168 px).
 The key is not here and not there: it went to the lead alone (B3711). The readers' answers: UNKNOWN until the clerk sends them.
+
+## B4735: the lead's word on that sheet, and the second sheet
+
+The lead (B4735 (1)): the head's pair x was not the state meant; it holds no mouth's fit at all, so the readers' pick between the lots on sheet 5 tells
+little; that sheet is taken for the trial read against the copy, row by row, and for that alone. My reading of "the landed state" was wrong.
+
+The sheet meant (B4735 (2)), by the same tool: VT78 against the carried pair (VT67 film sha256
+9a5a1185885d08d2f3691bdab5bfa822f08d5b2bc4bc6f36ac306177592d60b0, VT66 rough 7dbb0964b27b0b4f3e1edfaa8b06266eef15acd1cb03a357212cebbf2a8786bc, the two
+files of the scratch commit db815417), both fitted on pair x, the same four views and one null row. The carried pair's four stills were drawn again for it
+(the earlier ones had been cleared); MEASURED: each of the four has the sha256 that the same view's still had on the sheet of B4536 (8ba97f9dcd23899a,
+8ea352d578cb0bb3, f76d8a39afad46bf, 1dcc08248b1d8e17), so on these four views the draw gave the same bytes twice.
+The sheet: branch sheets/mouth1, commit 471bd9079248eaee97f5696129ce481738aea971, sheets/mouth1/vince_laugh_sheet_6.png (1,429,305 B, 1912 x 1556 px,
+sha256 38e542cfa8866a00e17060766036477d850733f2af962306ab0ce4e129e34541). Its key went to the lead alone. The readers' answers: UNKNOWN until the clerk sends them.
