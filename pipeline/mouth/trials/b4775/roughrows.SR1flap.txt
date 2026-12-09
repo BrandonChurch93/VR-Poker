@@ -1,0 +1,52 @@
+/home/user/workspace/VR-Poker/pipeline/mouth/trials/b4038/roughrows.py:31: RuntimeWarning: Mean of empty slice
+  print(f"  x {a:+3.0f} to {a + 4:+3.0f}: crest {np.nanmean(crest[m]):7.2f}  lower tops {np.nanmean(topL[m]):7.2f}  window's top {np.nanmean(win[m]):7.2f}  seen in {int(s.sum()):2d} of {int(m.sum())}  height " + (f"mean {np.nanmean(hl[s]):.2f} greatest {np.nanmax(hl[s]):.2f}" if s.any() else "-") + f"  tops under the crest by {np.nanmean((crest - topL)[m & ~seen & ~np.isnan(topL)]):.2f}" * int((m & ~seen & ~np.isnan(topL)).any()))
+/tmp/salB/SR1flap/sal-head.rough.glb: sha256 20a323a91d50a56c7af325527ba2d2c328d6a90557efbecae9a47464b5254cf6
+bars (B4002): width share 0.50 to 0.70, greatest height share 0.25 to 0.40
+
+== level (+0.0 degrees over the level): columns 180 of 0.50 mm; the upper row seen in 130, x -30.75 to +33.75; its greatest seen height 9.93 mm, median 6.00
+the lower strip seen in 86 columns, x -17.75 to +24.75; width share 0.662; greatest 2.64 mm at x +17.75 = share 0.266; median 1.59 mm = share 0.264
+seen columns stopped at their top by the window (the upper tips or the rim) and not by the lower row's own tops: 0 of 86
+by 4 mm of x: the mean of the crest, the lower tops, the window's top, the seen height (mm; '-' where no column is seen); v is up
+  x -32 to -28: crest  -84.81  lower tops  -91.33  window's top  -77.12  seen in  0 of 8  height -  tops under the crest by 5.76
+  x -28 to -24: crest  -86.79  lower tops  -89.61  window's top  -75.13  seen in  0 of 8  height -  tops under the crest by 2.82
+  x -24 to -20: crest  -86.86  lower tops  -87.97  window's top  -75.67  seen in  0 of 8  height -  tops under the crest by 1.11
+  x -20 to -16: crest  -87.09  lower tops  -87.01  window's top  -75.05  seen in  4 of 8  height mean 0.73 greatest 1.19  tops under the crest by 0.59
+  x -16 to -12: crest  -87.00  lower tops  -86.02  window's top  -75.00  seen in  8 of 8  height mean 0.97 greatest 1.31
+  x -12 to  -8: crest  -87.34  lower tops  -85.76  window's top  -75.65  seen in  8 of 8  height mean 1.58 greatest 1.82
+  x  -8 to  -4: crest  -87.33  lower tops  -85.63  window's top  -76.04  seen in  8 of 8  height mean 1.70 greatest 1.85
+  x  -4 to  +0: crest  -87.11  lower tops  -85.66  window's top  -76.04  seen in  8 of 8  height mean 1.45 greatest 1.56
+  x  +0 to  +4: crest  -87.03  lower tops  -85.56  window's top  -75.78  seen in  8 of 8  height mean 1.46 greatest 2.02
+  x  +4 to  +8: crest  -87.53  lower tops  -85.41  window's top  -75.94  seen in  8 of 8  height mean 2.12 greatest 2.55
+  x  +8 to +12: crest  -87.64  lower tops  -85.18  window's top  -75.94  seen in  8 of 8  height mean 2.46 greatest 2.52
+  x +12 to +16: crest  -87.29  lower tops  -85.11  window's top  -75.09  seen in  8 of 8  height mean 2.18 greatest 2.42
+  x +16 to +20: crest  -86.85  lower tops  -84.57  window's top  -75.06  seen in  8 of 8  height mean 2.28 greatest 2.64
+  x +20 to +24: crest  -86.70  lower tops  -86.02  window's top  -75.46  seen in  8 of 8  height mean 0.69 greatest 1.29
+  x +24 to +28: crest  -86.64  lower tops  -87.04  window's top  -75.42  seen in  2 of 8  height mean 0.36 greatest 0.42  tops under the crest by 0.65
+  x +28 to +32: crest  -86.60  lower tops  -88.99  window's top  -75.19  seen in  0 of 8  height -  tops under the crest by 2.38
+  x +32 to +36: crest  -86.26  lower tops  -92.60  window's top  -80.55  seen in  0 of 8  height -  tops under the crest by 6.24
+the lower row's tops raised straight up by d mm (a reckoning on the lines, not a fit):
+  d 0.00: strip 86 columns, width share 0.662 (in), greatest 2.64 mm = share 0.266 (in), median share 0.264; least room between the lower tops and the upper tips 9.08 mm
+
+== seat (+0.44 degrees over the level): columns 180 of 0.50 mm; the upper row seen in 135, x -30.75 to +36.25; its greatest seen height 10.58 mm, median 5.93
+the lower strip seen in 88 columns, x -17.75 to +25.75; width share 0.652; greatest 2.81 mm at x +17.75 = share 0.266; median 1.73 mm = share 0.293
+seen columns stopped at their top by the window (the upper tips or the rim) and not by the lower row's own tops: 0 of 88
+by 4 mm of x: the mean of the crest, the lower tops, the window's top, the seen height (mm; '-' where no column is seen); v is up
+  x -32 to -28: crest  -85.03  lower tops  -91.33  window's top  -77.20  seen in  0 of 8  height -  tops under the crest by 5.46
+  x -28 to -24: crest  -87.10  lower tops  -89.69  window's top  -75.29  seen in  0 of 8  height -  tops under the crest by 2.59
+  x -24 to -20: crest  -87.19  lower tops  -88.12  window's top  -75.88  seen in  0 of 8  height -  tops under the crest by 0.92
+  x -20 to -16: crest  -87.43  lower tops  -87.18  window's top  -75.29  seen in  4 of 8  height mean 0.90 greatest 1.35  tops under the crest by 0.40
+  x -16 to -12: crest  -87.36  lower tops  -86.23  window's top  -75.26  seen in  8 of 8  height mean 1.13 greatest 1.47
+  x -12 to  -8: crest  -87.72  lower tops  -85.99  window's top  -75.93  seen in  8 of 8  height mean 1.73 greatest 1.98
+  x  -8 to  -4: crest  -87.72  lower tops  -85.87  window's top  -76.33  seen in  8 of 8  height mean 1.85 greatest 2.01
+  x  -4 to  +0: crest  -87.50  lower tops  -85.90  window's top  -76.34  seen in  8 of 8  height mean 1.59 greatest 1.71
+  x  +0 to  +4: crest  -87.42  lower tops  -85.81  window's top  -76.08  seen in  8 of 8  height mean 1.61 greatest 2.16
+  x  +4 to  +8: crest  -87.92  lower tops  -85.65  window's top  -76.24  seen in  8 of 8  height mean 2.27 greatest 2.70
+  x  +8 to +12: crest  -88.02  lower tops  -85.41  window's top  -76.23  seen in  8 of 8  height mean 2.61 greatest 2.67
+  x +12 to +16: crest  -87.66  lower tops  -85.32  window's top  -75.37  seen in  8 of 8  height mean 2.34 greatest 2.59
+  x +16 to +20: crest  -87.21  lower tops  -84.76  window's top  -75.31  seen in  8 of 8  height mean 2.45 greatest 2.81
+  x +20 to +24: crest  -87.04  lower tops  -86.18  window's top  -75.69  seen in  8 of 8  height mean 0.87 greatest 1.46
+  x +24 to +28: crest  -86.97  lower tops  -87.16  window's top  -75.60  seen in  4 of 8  height mean 0.43 greatest 0.60  tops under the crest by 0.81
+  x +28 to +32: crest  -86.91  lower tops  -89.03  window's top  -75.31  seen in  0 of 8  height -  tops under the crest by 2.12
+  x +32 to +36: crest  -86.51  lower tops  -92.58  window's top  -74.92  seen in  0 of 8  height -  tops under the crest by 5.92
+the lower row's tops raised straight up by d mm (a reckoning on the lines, not a fit):
+  d 0.00: strip 88 columns, width share 0.652 (in), greatest 2.81 mm = share 0.266 (in), median share 0.293; least room between the lower tops and the upper tips 9.02 mm
