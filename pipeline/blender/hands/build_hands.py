@@ -445,7 +445,10 @@ BUTTON_METAL = 0.45
 # The tiers differ because the same sheet colour does not come out the same from the seat on both: on film a row's px
 # hold more of the light's sheen and less of the thread (the first trial, #85655c on rough and #ad7b71 on film, read
 # 1.45 and 1.18 on rough, 1.38 and 1.08 on film). tests/hands.cuff-stitch.test.ts holds the thread's colour.
-THREAD_COLOUR = {"film": "#ad7b79", "rough": "#7f656b"}
+THREAD_COLOUR = {"film": "#ad7b79", "rough": "#97716f"}
+# The room past the sleeve's far row on the rough sheet (far_room_pictures) holds the picture's first rows going on,
+# and the wrist's stitch row is among them: there the thread stays as it stood, so that room is as it was.
+ROOM_THREAD_COLOUR = {"rough": "#7f656b"}
 # Where in a texel the weave is read (shares of a texel from its place). The rough tier's tile is 512 texels across:
 # with 120 ribs round the arm and 134 along it a rib takes about 4 texels each way, the fourth overtone of the rib's
 # shape falls at (0.94, 1.05) of a turn a texel and, read at one place a texel, comes back as bands 13 texels apart
@@ -1059,11 +1062,14 @@ def far_room_pictures(level):
     TEX_DIR = os.path.join(keep, "far_room")
     os.makedirs(TEX_DIR, exist_ok=True)
     CUFF_WEAVE_TURNED = False
+    thread = dict(THREAD_COLOUR)
+    THREAD_COLOUR.update(ROOM_THREAD_COLOUR)
     try:
         paths = generate_textures(level)
     finally:
         TEX_DIR = keep
         CUFF_WEAVE_TURNED = True
+        THREAD_COLOUR.update(thread)
     return {k: paths[k] for k in ("denim_color", "denim_rough", "denim_normal")}
 
 
