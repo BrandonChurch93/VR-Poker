@@ -1,7 +1,15 @@
-// B2735 (3) (Dec 7, 2026): Binding row first for Sal's laugh peak iris visibility on both eyes
-// and both tiers (film & rough): at the close sheet size (320x240, 13.3 deg fov, seat eye to Sal),
-// both irises must still show 5 to 7 px tall (never wide-open 10-12 px, never squeezed shut < 5 px)
-// on both F1.03 (sound laugh) and D2.10 (performance laugh).
+// B5427 (2) & B5435 (1) (Dec 9, 2026): Ruled two-row iris bar for Sal's laugh peak on both eyes
+// and both tiers (film & rough), dark line as lid:
+//   Row 1 (opening height): 6.2 to 8.8 px at 94 px inter-ocular distance (IOD)
+//     - Derived from the two blind F1 copy readers (dark line as lid):
+//       * ka7_m465.txt: laugh iris 14.4, 14.8 px (pupils 187.7 px) -> 7.21, 7.41 px @ 94 px IOD;
+//         rest opening 25.0, 22.9 px (pupils 188.1 px).
+//       * ty8_m465.txt: laugh iris 15.58, 15.40 px (pupils 187.22 px) -> 7.82, 7.73 px @ 94 px IOD;
+//         rest opening 25.00, 22.31 px (pupils 187.87 px).
+//       * Span 7.2..7.8 px +/- 1.0 px from the 2 px dark-line edge limit -> 6.2..8.8 px @ 94 px IOD.
+//   Row 2 (ratio): visible laugh opening / rest opening in [0.536, 0.736] (B1230 (1) / B1231 (6)).
+//   History: old B2735 (3) bar 5.0..7.0 px @ 94 px IOD STRUCK on Dec 9, 2026 (B5421 (3) / B5427 (2));
+//     passes or fails no build.
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
@@ -12,10 +20,12 @@ import { SEAT, worldWith } from "./faces.helpers";
 import { deformMesh, loadHeadPictureReader } from "./faces.sheet-reader";
 
 const TIERS = ["film", "rough"] as const;
-// Close sheet cell (320x240, 13.3 deg fov, seat eye to Sal) measures IOD = 94 px on Sal's head.
+// Close sheet cell (320x240, 13.3 deg fov, seat eye to Sal) measures IOD = 94 px on Sal's head (B5427 (1)).
 const CLOSE_SHEET_IOD_PX = 94;
-const MIN_IRIS_PX = 5.0;
-const MAX_IRIS_PX = 7.0;
+const MIN_IRIS_PX = 6.2;
+const MAX_IRIS_PX = 8.8;
+const MIN_RATIO = 0.536;
+const MAX_RATIO = 0.736;
 
 const salSoundLaughShapes = (): Record<string, number> => {
   const world = worldWith(1988, "Sal", null, 100);
@@ -55,10 +65,17 @@ const salPerfLaughShapes = (): Record<string, number> => {
   };
 };
 
-describe("B2735 (3): Sal laugh peak shows 5..7 px of iris at close sheet size on both eyes, both tiers", () => {
-  // Unmet on current shipped weights (B2735 (3), faces' owner owes the step once the sheet is read:
-  // F1.03 is too open at ~9-10 px on cheekSquint 0.6 / eyeSquint 0; D2.10 squeezes shut on cheekSquint 1.0 + eyeSquint 0.39).
-  it.fails("F1.03 sound laugh and D2.10 performance laugh keep 5..7 px visible iris height on L and R, film and rough", () => {
+describe("B5427 (2) / B5435 (1): Sal laugh peak shows 6.2..8.8 px @ 94 px IOD and ratio 0.536..0.736 on both eyes, both tiers", () => {
+  // Unmet on current shipped heads and weights (B5427 (2), B5435 (2)):
+  //   - Built numbers on shipped ce45fe8e2 / b0c5eb430:
+  //     * film F1.03: L 7.96 px (ratio 0.538), R 9.10 px (> 8.8, ratio 0.615)
+  //     * rough F1.03: L 7.74 px (ratio 0.583), R 7.19 px (ratio 0.542)
+  //     * film D2.10: L 5.69 px (< 6.2, ratio 0.385), R 7.39 px (ratio 0.500 < 0.536)
+  //     * rough D2.10: L 6.63 px (ratio 0.500 < 0.536), R 6.63 px (ratio 0.500 < 0.536)
+  //   - Owners per B5435 (2): Sal's head's builder (/root/head_try2_depth_six) owes the rest lower-lid
+  //     pass first; faces' owner (/root/faces_owner_nine) owes the laugh weights second once the head's
+  //     rest opening stands.
+  it.fails("F1.03 sound laugh and D2.10 performance laugh keep 6.2..8.8 px @ 94 px IOD and ratio 0.536..0.736 on L and R, film and rough", () => {
     const f103 = salSoundLaughShapes();
     const d210 = salPerfLaughShapes();
     const outOfBand: string[] = [];
@@ -72,11 +89,15 @@ describe("B2735 (3): Sal laugh peak shows 5..7 px of iris at close sheet size on
         const res = pair.measureBothEyes(deformMesh(pair.head, shapes));
         for (const side of ["L", "R"] as const) {
           const px = res[side].expr.heightMm * pxPerMm;
+          const ratio = res[side].ratio;
           console.log(
-            `MEASURED B2735 (3) ${tier} ${label} ${side}: heightMm=${res[side].expr.heightMm.toFixed(2)}mm (${px.toFixed(2)}px @320x240, iod=${pair.iodMm.toFixed(1)}mm) irisCov=${res[side].expr.irisCovPct.toFixed(1)}%`,
+            `MEASURED B5427 (2) ${tier} ${label} ${side}: heightMm=${res[side].expr.heightMm.toFixed(2)}mm (${px.toFixed(2)}px @94px IOD, iod=${pair.iodMm.toFixed(1)}mm) ratio=${ratio.toFixed(3)} irisCov=${res[side].expr.irisCovPct.toFixed(1)}%`,
           );
           if (px < MIN_IRIS_PX || px > MAX_IRIS_PX) {
             outOfBand.push(`${tier} ${label} ${side}: ${px.toFixed(2)}px not in [${MIN_IRIS_PX}, ${MAX_IRIS_PX}]`);
+          }
+          if (ratio < MIN_RATIO || ratio > MAX_RATIO) {
+            outOfBand.push(`${tier} ${label} ${side}: ratio ${ratio.toFixed(3)} not in [${MIN_RATIO}, ${MAX_RATIO}]`);
           }
         }
       }
