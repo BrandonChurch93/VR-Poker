@@ -11,8 +11,8 @@ import { valueAt } from "../../core/random";
 import { LINE, REST_CLEAR_M, SEATS, TABLE, moneySpots, type Flat } from "./layout";
 import { footprintOf, gapBetween } from "./landing";
 import { kindOf, qLying, qTurn, qUnit, yawOf } from "./kinds";
-import { isLow, layAt, makeThing } from "./things";
-import { holdPointOf, startPath } from "./cards";
+import { halfOf, isLow, layAt, makeThing } from "./things";
+import { holdPointOf, pathAt, pathEnd, startPath } from "./cards";
 import { stampTop, type MoveBy } from "./handsteps";
 import { hyp2 } from "./hyp";
 
@@ -410,7 +410,7 @@ const readPot = (things: ThingsSlice, t: Thing, but?: readonly Thing[]): { piece
 };
 
 /** Where a stack sent to the pot goes, the n-th of the pot: on a pile or as a new one (see THE POT AS LOOSE PILES). */
-export const potPilePlace = (things: ThingsSlice, t: Thing, n: number, asked: { at: Flat; yaw: number } = potPlace(n), but?: readonly Thing[]): { at: Flat; yaw: number; pile: number; nth: number; overCap: boolean } => {
+export const potPilePlace = (things: ThingsSlice, t: Thing, n: number, asked: { at: Flat; yaw: number } = potPlace(n), but?: readonly Thing[], clearWay?: (at: Flat, yaw: number) => boolean): { at: Flat; yaw: number; pile: number; nth: number; overCap: boolean } => {
   const { pieces, bars } = readPot(things, t, but);
   const piles = new Map<number, PotPiece[]>();
   for (const p of pieces) {
@@ -462,13 +462,7 @@ export const potPilePlace = (things: ThingsSlice, t: Thing, n: number, asked: { 
     const last = lastOf(pile);
     return hyp2(last.x - asked.at[0], last.z - asked.at[1]);
   };
-  // 2. On a pile under the cap, the nearest first.
-  const open = [...piles.entries()].filter(([, pile]) => pile.length < POT_PILE_CAP && !pile[0].lone).sort((a, b) => farOf(a[1]) - farOf(b[1]) || a[0] - b[0]);
-  for (const [id, pile] of open) {
-    const place = drawOn(id, pile);
-    if (place) return { ...place, pile: id, nth: nthOn(pile), overCap: false };
-  }
-  // 3. A new pile: its number is the least no pile has.
+  // A new pile's number is the least no pile has.
   let fresh = 0;
   while (piles.has(fresh)) fresh++;
   const turned = (k: number): number => asked.yaw + k * PILE_TURN_STEP;
@@ -506,23 +500,47 @@ export const potPilePlace = (things: ThingsSlice, t: Thing, n: number, asked: { 
     }
     return false;
   };
-  for (let k = 0; k < PILE_TURNS; k++) {
-    if (surelyNear(asked.at[0], asked.at[1], k)) continue;
-    if (fits(asked.at[0], asked.at[1], stackOutline(asked.at[0], asked.at[1], turned(k)), -1)) return { at: asked.at, yaw: turned(k), pile: fresh, nth: 0, overCap: false };
-  }
-  const steps = stepsOfGrid();
-  const mostFar = LINE.radius - hz;
-  search: for (let s = 2; s < steps.length; s += 2) {
-    const x = asked.at[0] + steps[s] * PILE_GRID_M;
-    const z = asked.at[1] + steps[s + 1] * PILE_GRID_M;
-    // A stack whose middle is this far out has a corner outside the line at every turn.
-    if (hyp2(x, z) > mostFar) continue;
-    for (const p of pieces) if (hyp2(p.x - x, p.z - z) < SURELY_NEAR_M) continue search;
+  type Found = { at: Flat; yaw: number; pile: number; nth: number; overCap: boolean };
+  /** The free place nearest the asked one; with `way`, the nearest such that `way` says yes to. */
+  const freshPlace = (way?: (at: Flat, yaw: number) => boolean): Found | null => {
     for (let k = 0; k < PILE_TURNS; k++) {
-      if (surelyNear(x, z, k)) continue;
-      if (fits(x, z, stackOutline(x, z, turned(k)), -1)) return { at: [x, z], yaw: turned(k), pile: fresh, nth: 0, overCap: false };
+      if (surelyNear(asked.at[0], asked.at[1], k)) continue;
+      if (fits(asked.at[0], asked.at[1], stackOutline(asked.at[0], asked.at[1], turned(k)), -1) && (!way || way(asked.at, turned(k)))) return { at: asked.at, yaw: turned(k), pile: fresh, nth: 0, overCap: false };
     }
+    const steps = stepsOfGrid();
+    const mostFar = LINE.radius - hz;
+    search: for (let s = 2; s < steps.length; s += 2) {
+      const x = asked.at[0] + steps[s] * PILE_GRID_M;
+      const z = asked.at[1] + steps[s + 1] * PILE_GRID_M;
+      // A stack whose middle is this far out has a corner outside the line at every turn.
+      if (hyp2(x, z) > mostFar) continue;
+      for (const p of pieces) if (hyp2(p.x - x, p.z - z) < SURELY_NEAR_M) continue search;
+      for (let k = 0; k < PILE_TURNS; k++) {
+        if (surelyNear(x, z, k)) continue;
+        if (fits(x, z, stackOutline(x, z, turned(k)), -1) && (!way || way([x, z], turned(k)))) return { at: [x, z], yaw: turned(k), pile: fresh, nth: 0, overCap: false };
+      }
+    }
+    return null;
+  };
+  const open = [...piles.entries()].filter(([, pile]) => pile.length < POT_PILE_CAP && !pile[0].lone).sort((a, b) => farOf(a[1]) - farOf(b[1]) || a[0] - b[0]);
+  // 1b. One that goes in by itself (`clearWay`): the first of the places below, in their order, that it reaches
+  // through nothing; with none, the places below as they come.
+  if (clearWay) {
+    for (const [id, pile] of open) {
+      const place = drawOn(id, pile);
+      if (place && clearWay(place.at, place.yaw)) return { ...place, pile: id, nth: nthOn(pile), overCap: false };
+    }
+    const place = freshPlace(clearWay);
+    if (place) return place;
   }
+  // 2. On a pile under the cap, the nearest first.
+  for (const [id, pile] of open) {
+    const place = drawOn(id, pile);
+    if (place) return { ...place, pile: id, nth: nthOn(pile), overCap: false };
+  }
+  // 3. A new pile.
+  const place3 = freshPlace();
+  if (place3) return place3;
   // 4. The last resort: the lowest pile, over the cap.
   const lowest = [...piles.entries()].filter(([, pile]) => !pile[0].lone).sort((a, b) => a[1].length - b[1].length || farOf(a[1]) - farOf(b[1]) || a[0] - b[0])[0];
   if (!lowest) {
@@ -643,9 +661,72 @@ const markWhereItLies = (things: ThingsSlice, t: Thing, tick?: number, clock?: C
   const far = hyp2(at[0], at[1]);
   const r = LINE.radius - hyp2(STACK.size[0], STACK.size[2]) / 2;
   if (!inside && far > r) at = [(at[0] * r) / far, (at[1] * r) / far];
-  const place = markOnPile(things, t, potOf(things).length, { at, yaw }, but);
-  startPath(t, place.at, qLying(place.yaw), tick, clock, { slideOnly: true });
+  // First asked is a place it reaches through nothing, slid or flown (clearWays); with none it slides as before.
+  const ways = flat ? clearWays(things, t, tick, clock) : null;
+  const place = markOnPile(things, t, potOf(things).length, { at, yaw }, but, ways?.test);
+  const arc = ways ? ways.arc() : null;
+  startPath(t, place.at, qLying(place.yaw), tick, clock, { slideOnly: arc === null || arc === 0 });
+  if (arc !== null && arc > 0) t.data.arc = arc;
   return false;
+};
+/**
+ * THE WAY IN GOES THROUGH NOTHING WHERE A PLACE ALLOWS IT (the lead's B4891 (4), a row first). For a loose
+ * stack that lies flat and must go: `test` says whether a way to a place keeps its outline WAY_CLEAR_M from
+ * the outline of every other thing at rest on the table at every tick on which the two share a height (cards
+ * on the felt and the stacks of piles among them). The way is the path's own, read tick by tick from a copy
+ * of the stack (startPath, pathAt): the slide over the felt first, for one that lies on it; else the same
+ * way flown, as a man's pushed stack goes; else flown WAY_ARC_M high at its middle, over what stands near
+ * its start. `arc` says which was found (0: the slide). At the most WAY_TRIES places are read, none nearer
+ * than WAY_SPREAD_M to one that was read and failed.
+ * Before, it slid to the nearest pile under the cap whatever lay between (MEASURED by tests/table.potpiles on
+ * b8b3d8ea: 345.1 mm along the felt in 33 ticks, through dice.1, the ranking card and four stacks of the pile
+ * of 12). With no such place among those read it still goes as before: NOT MET for that case, by name.
+ */
+const WAY_CLEAR_M = 0.001;
+const WAY_TRIES = 96;
+const WAY_SPREAD_M = 0.01;
+const WAY_ARC_M = 0.1;
+const clearWays = (things: ThingsSlice, t: Thing, tick: number, clock: ClockNumbers): { test: (at: Flat, yaw: number) => boolean; arc: () => number | null } => {
+  const half = STACK.size[1] / 2;
+  const others: { poly: Flat[]; x: number; z: number; r: number; low: number; high: number }[] = [];
+  for (const g of things.list) {
+    if (!g || g === t || g.heldBy !== null || g.where !== "table" || g.data.path === true) continue;
+    const poly = footprintOf(g) as Flat[];
+    if (poly.length === 0) continue;
+    let r = 0;
+    for (const c of poly) r = Math.max(r, hyp2(c[0] - g.p[0], c[1] - g.p[2]));
+    others.push({ poly, x: g.p[0], z: g.p[2], r, low: g.p[1] - halfOf(g), high: g.p[1] + halfOf(g) });
+  }
+  const onFelt = Math.abs(t.p[1] - half - TABLE.feltY) < 1e-6;
+  /** The arc of the way that is clear: 0 for the slide, the path's own for `own`, else `arc`; -1 when it is not. */
+  const clearOn = (at: Flat, yaw: number, slideOnly: boolean, arc?: number): number => {
+    const copy: Thing = { ...t, p: [t.p[0], t.p[1], t.p[2]], q: [t.q[0], t.q[1], t.q[2], t.q[3]], data: { ...t.data } };
+    startPath(copy, at, qLying(yaw), tick, clock, { slideOnly });
+    if (arc !== undefined) copy.data.arc = arc;
+    const end = pathEnd(copy);
+    for (let n = tick + 1; n <= end; n++) {
+      const now = pathAt(things.list, copy, n);
+      const poly = stackOutline(now.p[0], now.p[2], yawOf(now.q));
+      for (const o of others) {
+        if (o.low > now.p[1] + half - 1e-6 || o.high < now.p[1] - half + 1e-6) continue;
+        if (hyp2(o.x - now.p[0], o.z - now.p[2]) <= o.r + STACK_REACH_M + WAY_CLEAR_M && gapBetween(poly, o.poly) < WAY_CLEAR_M) return -1;
+      }
+    }
+    return Number(copy.data.arc ?? 0);
+  };
+  const failed: Flat[] = [];
+  let found: number | null = null;
+  const test = (at: Flat, yaw: number): boolean => {
+    if (failed.length >= WAY_TRIES) return false;
+    for (const f of failed) if (hyp2(f[0] - at[0], f[1] - at[1]) < WAY_SPREAD_M) return false;
+    let arc = onFelt ? clearOn(at, yaw, true) : -1;
+    if (arc < 0) arc = clearOn(at, yaw, false);
+    if (arc < 0) arc = clearOn(at, yaw, false, WAY_ARC_M);
+    if (arc < 0) failed.push(at);
+    else found = arc;
+    return arc >= 0;
+  };
+  return { test, arc: () => found };
 };
 /** For markWhereItLies: mark it if it may stay where it lies, and find it no place yet. */
 const NONE_YET: readonly Thing[] = [];
@@ -737,8 +818,8 @@ export const settleLoosePot = (things: ThingsSlice, tick: number, clock: ClockNu
 };
 
 /** The place potPilePlace gives a stack, with the pile's mark written on it and a stack over the cap counted. */
-export const markOnPile = (things: ThingsSlice, t: Thing, n: number, asked?: { at: Flat; yaw: number }, but?: readonly Thing[]): { at: Flat; yaw: number } => {
-  const place = potPilePlace(things, t, n, asked, but);
+export const markOnPile = (things: ThingsSlice, t: Thing, n: number, asked?: { at: Flat; yaw: number }, but?: readonly Thing[], clearWay?: (at: Flat, yaw: number) => boolean): { at: Flat; yaw: number } => {
+  const place = potPilePlace(things, t, n, asked, but, clearWay);
   delete t.data.heapLone;
   t.data.heap = place.pile;
   t.data.heapN = place.nth;
