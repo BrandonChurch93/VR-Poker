@@ -3227,3 +3227,33 @@ describe("Donnie's mouth corners at the page's closed smile show no dark px of t
     });
   }
 });
+
+// B4516 (3), B4546, B4571: sheet m342's reader names a dotted pale line at Donnie's picture-right mouth corner on rough at the laugh.
+// By print (second_builder/thin_pale_line_px_by_part.py and line_px_points_colour_and_normal.py) the line px are the head's skin, not
+// paler by the paint nor by COLOR_0; the points there are lit by their normals at rest. This row reads thin_pale_line_px_by_part.py's
+// print of this builder's still of the carried hold: the px of box 858,530 to 893,558 whose Lum stands 12 or more over both
+// neighbours across, on the skin with both neighbours on the skin. THE BAR (4) is the film's own count, the tier on which no reader
+// names a line; it is this builder's proposal, the lead's to set before any mend. The box is of this pair's still (the reading must
+// be of the still the corner's reading names); a pair that moves the corner restates the box.
+describe("Donnie's picture-right mouth corner at the carried hold: no thin pale line on the skin (B4516 (3), B4546)", () => {
+  for (const tier of ["rough", "film"]) {
+    it(`${tier}, the hold, 26.3 handed to setCamera, gl: no more than 4 px of skin that stand 12 Lum or more over both neighbours across`, () => {
+      const file = `${DIR}/second_builder/right_corners_thin_pale_line_px_by_part_at_the_carried_hold_${tier}_gl.json`;
+      expect(existsSync(file), `no ${file}`).toBe(true);
+      const r = JSON.parse(readFileSync(file, "utf8"));
+      for (const [k, w] of Object.entries(CARRIED_HOLD)) expect(r.trace.shapesLaid?.[k], `the still's ${k}`).toBe(w);
+      const f = JSON.parse(readFileSync(`${DIR}/fitted_by_the_joins_fit_${tier}.json`, "utf8"));
+      const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
+      expect(f.raw.sha256, `the fitted file is made from this folder's ${tier} head`).toBe(own);
+      expect(r.trace.head.sha256, "the reading is of that fitted file").toBe(f.fitted.sha256);
+      const pit = JSON.parse(readFileSync(`${DIR}/second_builder/corner_pit_at_the_carried_hold_fitted.json`, "utf8")).stills?.[`${tier}_hold_gl`];
+      expect(pit && pit.sha256 === r.still.sha256, "the corner's reading (second_builder/corner_pit_at_the_carried_hold_fitted.json) is of the same still").toBeTruthy();
+      expect(r.box).toEqual([858, 530, 893, 558]);
+      expect(r.overLum).toBe(12);
+      expect(r.trace.camera.fovDeg).toBe(26.3);
+      const s = r.linePxOnTheSkinWithBothNeighboursOnTheSkin;
+      console.log(`donnie tripo head, ${tier} fitted ${r.trace.head.sha256.slice(0, 8)}, drawer gl, the carried hold, picture-right corner: ${r.linePx} line px, ${s.px} on the skin with both neighbours on the skin, drawn ${s.medianRiseOverTheirMeanAsDrawn} Lum over their mean, the paint ${s.medianPaintRiseOverTheirMean} over`);
+      expect(s.px).toBeLessThanOrEqual(4);
+    });
+  }
+});
