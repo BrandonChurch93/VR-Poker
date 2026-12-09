@@ -1,0 +1,80 @@
+A CAST, BY MY OWN ROAD, OF THE SECOND TABLE BUILDER'S COUNT: A STACK DRAWN ON ITS WAY INSIDE A POT STACK AT REST.
+table_builder_twenty, Dec 9, 2026. His print: stills/table_builder_twentyone d1a40464, b5317.2.wayheap-drawn.print.txt.
+Tool: zz_waycast.test.ts.txt beside this print. A read, no bar, no build. All MEASURED by me.
+
+MY ROAD. His checkout e08ada2440066655a8821a46396932c8e07e8653 (the game's code is ab14c7dc's), 0 changes, 0 zz
+before and after; night.first, the made-up player, the list read first, rough tier, the three men's real givers,
+drawn on every tick; the drawn rows of the mesh "every stack". His WORDS for what is counted are kept. The tool
+and the geometry are mine: two boxes 134 x 6 x 63 mm turned about the upright alone, the least push that parts
+them = the least of the overlap in height and of the overlaps along the four level face directions. His tool was
+read only for two things, after my first run differed: what "the world still moves" is (on a path or off the
+table) and how a move is keyed. Runs alone, one at a time: seed 2 3 min 25 s, seed 1987 5 min 55 s (this machine;
+headset UNKNOWN).
+
+                                                   seed 2: his / mine      seed 1987: his / mine
+  ticks of the night                               71,492 / 71,492         122,309 / 122,309
+  ticks with a pot stack at rest                   62,018 / 62,018         (not said) / 109,448
+  ticks with a stack on its way                     7,640 /  7,640         (not said) / 14,554
+  in a pot stack at rest by 0.50 mm or more           940 /    940           1,909 /  1,909
+  by more than 0.001 mm                               983 /    983           2,009 /  2,009
+  the deepest                                    6.00 mm / 6.00 mm         6.00 mm / 6.00 mm
+  the first ticks                                3789 on / 3789 on         3740 on / 3740 on
+  two on their way in one another, ticks            2,522 /  2,522           5,415 /  5,415
+  moves, keyed as his tool keys them                  635 /    635           1,272 /  1,272
+    in one by 0.50 mm or more                         126 /    126             237 /    237
+    by 3.00 mm or more                                118 /    118             224 /    224
+    by the whole 6.00 mm                               38 /     39              55 /     56
+  by kind, his key: ante, bet, call, raise, pot, top-up, no stamp: every pair the same as his on both nights.
+THE SAME but for the whole 6.00 mm, one move apart on each night: mine counts 5.995 mm or more as the whole.
+
+ONE THING HIS COUNT DOES NOT SAY RIGHT: THE MOVES. His key is (stack, mvSeat, mvKind, mvSince). mvSince is written
+after the stamp (handsteps.ts lines 416 to 435), so a move is counted once before it is written and once after.
+Keyed by the stamp's own tick (stack, mvFirst), a stack with no stamp counted as one run of ticks on its way:
+                                                   seed 2                  seed 1987
+  moves                                               424                     879
+    in one by 0.50 mm or more                         131                     268
+    by 3.00 mm or more                                122                     255
+    by the whole 6.00 mm                               43                      84
+  ante                                             0 / 36                  1 / 69
+  bet                                             27 / 30                 46 / 52
+  call                                            38 / 46                 84 / 99
+  raise                                           23 / 34                 56 / 70
+  the pot's going to the winner                    0 / 200                 0 / 388
+  top-up                                           0 / 18                  0 / 91
+  no stamp (runs)                                 43 / 60                 81 / 110
+  THE MEN'S BETS, CALLS AND RAISES TOGETHER       88 of 110               186 of 221
+His print says 88 of 203 and 186 of 414. The 88 and the 186 stand; the 203 and the 414 are about twice the
+moves there are. So four in five of the men's bets, calls and raises are drawn through a pot stack at rest,
+not two in five.
+
+BESIDE IT, a wider reading of "on its way" (also a stack whose place in the world changed in the tick, on no
+path): seed 2 972 ticks by 0.50 mm or more (1,015 by more than 0.001), 431 moves, 135 in one; seed 1987 1,982
+(2,082), 890 moves, 280 in one. Not his words; said so the two are not mixed.
+
+NOT READ: the film tier; any px; the third night.
+
+THE TOOL'S OWN LINES.
+WAYCAST seed 2, HIS WORDS (on a path or off the table): 71492 ticks; ticks with a pot stack at rest 62018, with a stack on its way 7640.
+  TICKS a stack on its way is in a pot stack at rest: by more than 0.001 mm 983; by 0.50 mm or more 940 (the first: 3789, 3790, 3791, 3792, 3793, 3794, 3795, 3796, 3797, 3798, 3799, 3800).
+  THE DEEPEST 6.00 mm at tick 3789, stack.You.14 on its way in stack.Vince.14 at rest.
+  MOVES keyed by the stamp's own tick (stack, mvFirst; a stack with no stamp: one run of ticks on its way): 424; in one by 0.50 mm or more 131; by 3.00 mm or more 122; by 6.00 mm 43. By kind, in one / moves (deepest mm): ante 0 / 36 (0.00); bet 27 / 30 (5.98); call 38 / 46 (6.00); no stamp 43 / 60 (6.00); pot 0 / 200 (0.00); raise 23 / 34 (5.97); top_up 0 / 18 (0.00).
+  MOVES keyed as his tool keys them (stack, mvSeat, mvKind, mvSince): 635; in one by 0.50 mm or more 126; by 3.00 mm or more 118; by 6.00 mm 39. By kind, in one / moves (deepest mm): ante 0 / 66 (0.00); bet 27 / 56 (5.98); call 38 / 86 (6.00); no stamp 38 / 49 (6.00); pot 0 / 299 (0.00); raise 23 / 61 (5.97); top_up 0 / 18 (0.00).
+  TWO ON THEIR WAY in one another by 0.50 mm or more: 2522 ticks. The most tilt of a stack on its way 0.00 degrees.
+WAYCAST seed 2, WIDER (also: its place in the world changed in the tick): 71492 ticks; ticks with a pot stack at rest 62018, with a stack on its way 7697.
+  TICKS a stack on its way is in a pot stack at rest: by more than 0.001 mm 1015; by 0.50 mm or more 972 (the first: 3789, 3790, 3791, 3792, 3793, 3794, 3795, 3796, 3797, 3798, 3799, 3800).
+  THE DEEPEST 6.00 mm at tick 3789, stack.You.14 on its way in stack.Vince.14 at rest.
+  MOVES keyed by the stamp's own tick (stack, mvFirst; a stack with no stamp: one run of ticks on its way): 431; in one by 0.50 mm or more 135; by 3.00 mm or more 126; by 6.00 mm 47. By kind, in one / moves (deepest mm): ante 2 / 36 (6.00); bet 27 / 30 (5.98); call 38 / 46 (6.00); no stamp 45 / 67 (6.00); pot 0 / 200 (0.00); raise 23 / 34 (5.97); top_up 0 / 18 (0.00).
+  MOVES keyed as his tool keys them (stack, mvSeat, mvKind, mvSince): 635; in one by 0.50 mm or more 130; by 3.00 mm or more 122; by 6.00 mm 43. By kind, in one / moves (deepest mm): ante 2 / 66 (6.00); bet 27 / 56 (5.98); call 38 / 86 (6.00); no stamp 40 / 49 (6.00); pot 0 / 299 (0.00); raise 23 / 61 (5.97); top_up 0 / 18 (0.00).
+  TWO ON THEIR WAY in one another by 0.50 mm or more: 2537 ticks. The most tilt of a stack on its way 0.00 degrees.
+WAYCAST seed 1987, HIS WORDS (on a path or off the table): 122309 ticks; ticks with a pot stack at rest 109448, with a stack on its way 14554.
+  TICKS a stack on its way is in a pot stack at rest: by more than 0.001 mm 2009; by 0.50 mm or more 1909 (the first: 3740, 3741, 3742, 3743, 3744, 3745, 3746, 3747, 3748, 3749, 3750, 3751).
+  THE DEEPEST 6.00 mm at tick 3740, stack.You.14 on its way in stack.Vince.14 at rest.
+  MOVES keyed by the stamp's own tick (stack, mvFirst; a stack with no stamp: one run of ticks on its way): 879; in one by 0.50 mm or more 268; by 3.00 mm or more 255; by 6.00 mm 84. By kind, in one / moves (deepest mm): ante 1 / 69 (5.38); bet 46 / 52 (5.99); call 84 / 99 (6.00); no stamp 81 / 110 (6.00); pot 0 / 388 (0.00); raise 56 / 70 (6.00); top_up 0 / 91 (0.00).
+  MOVES keyed as his tool keys them (stack, mvSeat, mvKind, mvSince): 1272; in one by 0.50 mm or more 237; by 3.00 mm or more 224; by 6.00 mm 56. By kind, in one / moves (deepest mm): ante 1 / 121 (5.38); bet 46 / 95 (5.99); call 84 / 181 (6.00); no stamp 50 / 64 (6.00); pot 0 / 582 (0.00); raise 56 / 138 (6.00); top_up 0 / 91 (0.00).
+  TWO ON THEIR WAY in one another by 0.50 mm or more: 5415 ticks. The most tilt of a stack on its way 0.00 degrees.
+WAYCAST seed 1987, WIDER (also: its place in the world changed in the tick): 122309 ticks; ticks with a pot stack at rest 109448, with a stack on its way 14677.
+  TICKS a stack on its way is in a pot stack at rest: by more than 0.001 mm 2082; by 0.50 mm or more 1982 (the first: 3740, 3741, 3742, 3743, 3744, 3745, 3746, 3747, 3748, 3749, 3750, 3751).
+  THE DEEPEST 6.00 mm at tick 3740, stack.You.14 on its way in stack.Vince.14 at rest.
+  MOVES keyed by the stamp's own tick (stack, mvFirst; a stack with no stamp: one run of ticks on its way): 890; in one by 0.50 mm or more 280; by 3.00 mm or more 268; by 6.00 mm 103. By kind, in one / moves (deepest mm): ante 8 / 69 (6.00); bet 46 / 52 (6.00); call 85 / 99 (6.00); no stamp 84 / 121 (6.00); pot 0 / 388 (0.00); raise 57 / 70 (6.00); top_up 0 / 91 (0.00).
+  MOVES keyed as his tool keys them (stack, mvSeat, mvKind, mvSince): 1275; in one by 0.50 mm or more 248; by 3.00 mm or more 236; by 6.00 mm 72. By kind, in one / moves (deepest mm): ante 8 / 121 (6.00); bet 46 / 95 (6.00); call 85 / 181 (6.00); no stamp 52 / 67 (6.00); pot 0 / 582 (0.00); raise 57 / 138 (6.00); top_up 0 / 91 (0.00).
+  TWO ON THEIR WAY in one another by 0.50 mm or more: 5443 ticks. The most tilt of a stack on its way 0.00 degrees.
