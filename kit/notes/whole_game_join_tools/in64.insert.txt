@@ -1,0 +1,12 @@
+L=/tmp/n20_chain.log
+LAST=""
+stamp "IN64 begins: the holds' link 709d0ee6 (no made file moved but audio/records/PHASE5-GATE.md's date line, left out): tests/men.headturn for the one pin, the record tool beside it in the side tree; then the faces' TEST 2a8b54de's browser file (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+echo 709d0ee6046552bb46e198a447b09057dc0dabc5 > /tmp/TL.sha
+rm -f /tmp/t_recordL.done
+( sh /tmp/rec_L.sh > /dev/null 2>&1 & )
+step 709d0ee6046552bb46e198a447b09057dc0dabc5 l_t47_headturn nights tests/men.headturn.test.ts
+while [ ! -f /tmp/t_recordL.done ]; do sleep 5; done
+stamp "IN64: record tool: $(cat /tmp/t_recordL.done)"
+sleep 10
+step 2a8b54de293d147f542db111d7562f84e8c6b2fd l_t47_faces_cap browser tests/faces.downward-head-cap.test.ts
+stamp "IN64 ends"
