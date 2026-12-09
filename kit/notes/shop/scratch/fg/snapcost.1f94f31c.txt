@@ -72,3 +72,111 @@ PRINT (B) [rough] the group "room.calendar" alone (1 shapes: room.calendar): 0 d
 PRINT (B) [rough] the group "shop.house-card" alone (1 shapes: shop.house-card.lit): 0 draws, 0 triangles, 1.30 ms
 PRINT (B) [rough] the groups' sum: 43 draws, 105498 triangles (the whole 43 and 105498)
 DONE
+MEASURED [film, 536.4 s] tree 1f94f31c, night.later seed 1987, 1360 by 765; notes: none
+PRINT (A) [film] THE SCENE'S OWN DRAW at the snap's tick + 2 (frame 301, world tick 602; 310 draws, 1715396 triangles): ms of 5 after one thrown away, set 1: 4100.50 4070.30 4103.40 4042.70 4075.90 (middle 4075.90, least 4042.70, greatest 4103.40, spread 60.70); set 2: 4025.70 4160.80 4092.10 4169.40 4129.80 (middle 4129.80, least 4025.70, greatest 4169.40, spread 143.70); SET 2's MIDDLE OVER SET 1's GREATEST 26.40 ms; set 2's middle less set 1's middle 53.90 ms
+PRINT (A) [film] THE SCENE'S OWN DRAW at the snap's tick + 120 (frame 360, world tick 720; 310 draws, 1715396 triangles): ms of 5 after one thrown away, set 1: 4003.10 3980.60 4025.20 4078.10 3981.70 (middle 4003.10, least 3980.60, greatest 4078.10, spread 97.50); set 2: 4029.60 4096.90 4075.20 4013.80 4088.80 (middle 4075.20, least 4013.80, greatest 4096.90, spread 83.10); SET 2's MIDDLE OVER SET 1's GREATEST -2.90 ms; set 2's middle less set 1's middle 72.10 ms
+PRINT (A) [film] THE SCENE'S OWN DRAW at the snap's tick + 300 (D + 60) (frame 450, world tick 900; 310 draws, 1715396 triangles): ms of 5 after one thrown away, set 1: 3961.00 4027.60 4068.70 4010.40 4194.20 (middle 4027.60, least 3961.00, greatest 4194.20, spread 233.20); set 2: 3913.20 4053.50 4077.60 4185.60 4110.10 (middle 4077.60, least 3913.20, greatest 4185.60, spread 272.40); SET 2's MIDDLE OVER SET 1's GREATEST -116.60 ms; set 2's middle less set 1's middle 50.00 ms
+PRINT (B) [film] THE LENS'S DRAW, whole, shadows not drawn again: 78 draws, 717599 triangles, 1129.20 ms; WITH THE SHADOWS DRAWN AGAIN: 252 draws, 1550778 triangles, 1443.00 ms; whole again 78 717599; whole after the groups 78 717599
+PRINT (B) [film] the group "left_hand_clay" alone (1 shapes: left_hand_clay): 1 draws, 133910 triangles, 40.70 ms
+PRINT (B) [film] the group "right_hand_clay" alone (1 shapes: right_hand_clay): 1 draws, 133544 triangles, 181.70 ms
+PRINT (B) [film] the group "room.crates" alone (1 shapes: room.crates): 1 draws, 88368 triangles, 58.10 ms
+PRINT (B) [film] the group "room.walls" alone (1 shapes: room.walls): 1 draws, 58142 triangles, 427.30 ms
+PRINT (B) [film] the group "head" alone (3 shapes: head): 1 draws, 49288 triangles, 111.80 ms
+PRINT (B) [film] the group "room.beads" alone (2 shapes: room.beads.strands, room.beads.rail): 1 draws, 34000 triangles, 50.60 ms
+PRINT (B) [film] the group "room.floor" alone (1 shapes: room.floor): 1 draws, 32450 triangles, 47.60 ms
+PRINT (B) [film] the group "sal_jacket" alone (1 shapes: sal_jacket): 1 draws, 19870 triangles, 91.80 ms
+PRINT (B) [film] the group "sal_shirt" alone (1 shapes: sal_shirt): 1 draws, 11688 triangles, 59.50 ms
+PRINT (B) [film] the group "room.kegs" alone (1 shapes: room.kegs): 1 draws, 11040 triangles, 48.70 ms
+PRINT (B) [film] the group "vince_jacket" alone (1 shapes: vince_jacket): 1 draws, 10788 triangles, 84.10 ms
+PRINT (B) [film] the group "left_denim_cuff" alone (1 shapes: left_denim_cuff): 1 draws, 7446 triangles, 3.70 ms
+PRINT (B) [film] the group "right_denim_cuff" alone (1 shapes: right_denim_cuff): 1 draws, 7446 triangles, 59.50 ms
+PRINT (B) [film] the group "donnie_jacket_body" alone (1 shapes: donnie_jacket_body): 1 draws, 7176 triangles, 4.80 ms
+PRINT (B) [film] the group "every stack" alone (1 shapes: every stack): 1 draws, 6480 triangles, 49.30 ms
+PRINT (B) [film] the group "tablerail" alone (1 shapes: tablerail): 1 draws, 6144 triangles, 17.90 ms
+PRINT (B) [film] the group "tablefelt" alone (1 shapes: tablefelt): 1 draws, 6016 triangles, 30.10 ms
+PRINT (B) [film] the group "every glass" alone (1 shapes: every glass): 2 draws, 5632 triangles, 184.30 ms
+PRINT (B) [film] the group "vince_turtleneck" alone (1 shapes: vince_turtleneck): 1 draws, 5240 triangles, 3.40 ms
+PRINT (B) [film] the group "every cap" alone (1 shapes: every cap): 1 draws, 5040 triangles, 2.70 ms
+PRINT (B) [film] the group "tabletable" alone (1 shapes: tabletable): 1 draws, 4728 triangles, 4.90 ms
+PRINT (B) [film] the group "donnie_jeans" alone (1 shapes: donnie_jeans): 1 draws, 4540 triangles, 2.80 ms
+PRINT (B) [film] the group "donnie_sleeves" alone (1 shapes: donnie_sleeves): 1 draws, 4480 triangles, 2.50 ms
+PRINT (B) [film] the group "vince_body" alone (1 shapes: vince_body): 1 draws, 4144 triangles, 55.90 ms
+PRINT (B) [film] the group "every peanut_bowl" alone (1 shapes: every peanut_bowl): 1 draws, 4048 triangles, 2.50 ms
+PRINT (B) [film] the group "sal_trousers" alone (1 shapes: sal_trousers): 1 draws, 3768 triangles, 3.40 ms
+PRINT (B) [film] the group "donnie_jacket_rib" alone (1 shapes: donnie_jacket_rib): 1 draws, 3448 triangles, 2.20 ms
+PRINT (B) [film] the group "sal_waistcoat" alone (1 shapes: sal_waistcoat): 1 draws, 3256 triangles, 2.50 ms
+PRINT (B) [film] the group "every liquid" alone (1 shapes: every liquid): 2 draws, 3200 triangles, 150.90 ms
+PRINT (B) [film] the group "every card" alone (1 shapes: every card): 1 draws, 3120 triangles, 4.40 ms
+PRINT (B) [film] the group "sal_body" alone (1 shapes: sal_body): 1 draws, 2840 triangles, 56.90 ms
+PRINT (B) [film] the group "donnie_sleeve_stripes" alone (1 shapes: donnie_sleeve_stripes): 1 draws, 2424 triangles, 1.50 ms
+PRINT (B) [film] the group "donnie_zipper" alone (1 shapes: donnie_zipper): 1 draws, 2408 triangles, 1.60 ms
+PRINT (B) [film] the group "vince_trousers" alone (1 shapes: vince_trousers): 1 draws, 2400 triangles, 3.40 ms
+PRINT (B) [film] the group "every whiskey_bottle" alone (1 shapes: every whiskey_bottle): 2 draws, 2304 triangles, 120.50 ms
+PRINT (B) [film] the group "left_hand_nails" alone (1 shapes: left_hand_nails): 1 draws, 1960 triangles, 2.60 ms
+PRINT (B) [film] the group "right_hand_nails" alone (1 shapes: right_hand_nails): 1 draws, 1960 triangles, 6.10 ms
+PRINT (B) [film] the group "every roll" alone (1 shapes: every roll): 1 draws, 1920 triangles, 2.00 ms
+PRINT (B) [film] the group "donnie_shoes" alone (1 shapes: donnie_shoes): 1 draws, 1704 triangles, 1.60 ms
+PRINT (B) [film] the group "every cigar_cutter" alone (1 shapes: every cigar_cutter): 1 draws, 1636 triangles, 2.20 ms
+PRINT (B) [film] the group "donnie_skin" alone (1 shapes: donnie_skin): 1 draws, 1488 triangles, 1.50 ms
+PRINT (B) [film] the group "sal_tie" alone (1 shapes: sal_tie): 1 draws, 1359 triangles, 57.90 ms
+PRINT (B) [film] the group "vince_shoes" alone (1 shapes: vince_shoes): 1 draws, 1320 triangles, 2.10 ms
+PRINT (B) [film] the group "sal_shoes" alone (1 shapes: sal_shoes): 1 draws, 1260 triangles, 2.30 ms
+PRINT (B) [film] the group "donnie_chain" alone (1 shapes: donnie_chain): 1 draws, 1160 triangles, 1.90 ms
+PRINT (B) [film] the group "donnie_tee" alone (1 shapes: donnie_tee): 1 draws, 1088 triangles, 1.20 ms
+PRINT (B) [film] the group "world.smoke" alone (2 shapes: world.smoke.sheets, world.smoke.threads): 4 draws, 1024 triangles, 56.10 ms
+PRINT (B) [film] the group "every lighter" alone (1 shapes: every lighter): 1 draws, 940 triangles, 2.20 ms
+PRINT (B) [film] the group "every keys" alone (1 shapes: every keys): 1 draws, 852 triangles, 2.20 ms
+PRINT (B) [film] the group "every cigar_box" alone (1 shapes: every cigar_box): 1 draws, 744 triangles, 1.20 ms
+PRINT (B) [film] the group "sal_buttons" alone (1 shapes: sal_buttons): 1 draws, 650 triangles, 2.00 ms
+PRINT (B) [film] the group "tablechairs" alone (1 shapes: tablechairs): 1 draws, 624 triangles, 61.50 ms
+PRINT (B) [film] the group "left_cuff_button" alone (1 shapes: left_cuff_button): 1 draws, 612 triangles, 2.60 ms
+PRINT (B) [film] the group "right_cuff_button" alone (1 shapes: right_cuff_button): 1 draws, 612 triangles, 2.80 ms
+PRINT (B) [film] the group "every bottle_opener" alone (1 shapes: every bottle_opener): 1 draws, 596 triangles, 0.90 ms
+PRINT (B) [film] the group "left_watch_case" alone (1 shapes: left_watch_case): 1 draws, 492 triangles, 1.70 ms
+PRINT (B) [film] the group "sal_pocket_square" alone (1 shapes: sal_pocket_square): 1 draws, 428 triangles, 2.00 ms
+PRINT (B) [film] the group "vince_buttons" alone (1 shapes: vince_buttons): 1 draws, 336 triangles, 1.30 ms
+PRINT (B) [film] the group "vince_belt" alone (1 shapes: vince_belt): 1 draws, 320 triangles, 50.60 ms
+PRINT (B) [film] the group "left_watch_strap" alone (1 shapes: left_watch_strap): 1 draws, 288 triangles, 56.60 ms
+PRINT (B) [film] the group "donnie_pockets" alone (1 shapes: donnie_pockets): 1 draws, 280 triangles, 1.30 ms
+PRINT (B) [film] the group "donnie_jeans_stitch" alone (1 shapes: donnie_jeans_stitch): 1 draws, 264 triangles, 0.90 ms
+PRINT (B) [film] the group "sal_ring" alone (1 shapes: sal_ring): 1 draws, 256 triangles, 1.30 ms
+PRINT (B) [film] the group "tableside-table" alone (1 shapes: tableside-table): 1 draws, 192 triangles, 8.00 ms
+PRINT (B) [film] the group "every die" alone (1 shapes: every die): 1 draws, 184 triangles, 1.70 ms
+PRINT (B) [film] the group "every matchbook" alone (1 shapes: every matchbook): 1 draws, 84 triangles, 1.30 ms
+PRINT (B) [film] the group "vince_buckle" alone (1 shapes: vince_buckle): 1 draws, 80 triangles, 1.80 ms
+PRINT (B) [film] the group "left_watch_dial" alone (1 shapes: left_watch_dial): 1 draws, 32 triangles, 55.20 ms
+PRINT (B) [film] the group "ui" alone (13 shapes: ui.caption.Sal, ui.caption.Sal.body, ui.watch.lug, ui.watch.case, ui.watch.bezel, ui.watch.crystal): 2 draws, 14 triangles, 36.50 ms
+PRINT (B) [film] the group "every print" alone (1 shapes: every print): 1 draws, 12 triangles, 23.20 ms
+PRINT (B) [film] the group "shop.prop" alone (7 shapes: (no name)): 1 draws, 12 triangles, 1.30 ms
+PRINT (B) [film] the group "tablerailtape" alone (1 shapes: tablerailtape): 0 draws, 0 triangles, 2.10 ms
+PRINT (B) [film] the group "tableside-crate" alone (1 shapes: tableside-crate): 0 draws, 0 triangles, 1.20 ms
+PRINT (B) [film] the group "tablethe-line" alone (1 shapes: tablethe-line): 0 draws, 0 triangles, 0.90 ms
+PRINT (B) [film] the group "tablethingashtray_1" alone (1 shapes: tablethingashtray_1): 0 draws, 0 triangles, 1.50 ms
+PRINT (B) [film] the group "tablethingashtray_2" alone (1 shapes: tablethingashtray_2): 0 draws, 0 triangles, 0.50 ms
+PRINT (B) [film] the group "tablethingbeer-case_1" alone (1 shapes: tablethingbeer-case_1): 0 draws, 0 triangles, 0.40 ms
+PRINT (B) [film] the group "tablethingbeer-case_2" alone (1 shapes: tablethingbeer-case_2): 0 draws, 0 triangles, 0.30 ms
+PRINT (B) [film] the group "ranking_card" alone (1 shapes: ranking_card): 0 draws, 0 triangles, 0.30 ms
+PRINT (B) [film] the group "ranking_card face" alone (1 shapes: ranking_card face): 0 draws, 0 triangles, 0.20 ms
+PRINT (B) [film] the group "cigar_1" alone (1 shapes: cigar_1): 0 draws, 0 triangles, 2.40 ms
+PRINT (B) [film] the group "cigar_2" alone (1 shapes: cigar_2): 0 draws, 0 triangles, 0.60 ms
+PRINT (B) [film] the group "cigar_3" alone (1 shapes: cigar_3): 0 draws, 0 triangles, 0.40 ms
+PRINT (B) [film] the group "cigar_4" alone (1 shapes: cigar_4): 0 draws, 0 triangles, 0.30 ms
+PRINT (B) [film] the group "eyeball_L" alone (3 shapes: eyeball_L): 0 draws, 0 triangles, 0.30 ms
+PRINT (B) [film] the group "eyeball_R" alone (3 shapes: eyeball_R): 0 draws, 0 triangles, 0.30 ms
+PRINT (B) [film] the group "toothpick" alone (1 shapes: toothpick): 0 draws, 0 triangles, 0.80 ms
+PRINT (B) [film] the group "hair" alone (1 shapes: hair): 0 draws, 0 triangles, 0.70 ms
+PRINT (B) [film] the group "teeth_upper" alone (1 shapes: teeth_upper): 0 draws, 0 triangles, 0.40 ms
+PRINT (B) [film] the group "teeth_lower" alone (1 shapes: teeth_lower): 0 draws, 0 triangles, 0.50 ms
+PRINT (B) [film] the group "room.door" alone (1 shapes: room.door): 0 draws, 0 triangles, 1.10 ms
+PRINT (B) [film] the group "room.shelf" alone (1 shapes: room.shelf): 0 draws, 0 triangles, 1.40 ms
+PRINT (B) [film] the group "room.lamp" alone (3 shapes: room.lamp, room.lamp.inside, room.lamp.bulb): 0 draws, 0 triangles, 0.80 ms
+PRINT (B) [film] the group "room.lamp-chain" alone (1 shapes: room.lamp-chain): 0 draws, 0 triangles, 1.10 ms
+PRINT (B) [film] the group "room.fan" alone (3 shapes: room.fan, room.fan.rotor, room.fan.tassel): 0 draws, 0 triangles, 0.30 ms
+PRINT (B) [film] the group "room.neon-sign" alone (2 shapes: room.neon-sign, room.neon-sign.tube): 0 draws, 0 triangles, 1.50 ms
+PRINT (B) [film] the group "room.dartboard" alone (1 shapes: room.dartboard): 0 draws, 0 triangles, 0.50 ms
+PRINT (B) [film] the group "room.radio" alone (1 shapes: room.radio): 0 draws, 0 triangles, 0.30 ms
+PRINT (B) [film] the group "room.phone" alone (2 shapes: room.phone, room.phone.cradle): 0 draws, 0 triangles, 0.50 ms
+PRINT (B) [film] the group "room.calendar" alone (1 shapes: room.calendar): 0 draws, 0 triangles, 0.20 ms
+PRINT (B) [film] the group "shop.house-card" alone (1 shapes: shop.house-card.lit): 0 draws, 0 triangles, 1.40 ms
+PRINT (B) [film] the groups' sum: 78 draws, 717599 triangles (the whole 78 and 717599)
+DONE

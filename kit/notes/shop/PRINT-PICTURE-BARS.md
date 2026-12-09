@@ -250,6 +250,23 @@ kit/notes/shop/NOT-MET.md. Three forms; the lead rules which stands. No headset 
 - FORM C: THINGS LEFT OUT OF THE PICTURE. Not offered: the picture is "what the camera saw" (kit/13-SHOP.md line
   68), and by the groups nothing short of the men, the hands and half the room brings one draw inside.
 
+## RULED: the lead's B5338 (b) and (c), 1:56 PM MT, Dec 9 (written here 2:02 PM MT by the clock)
+
+- P14: FORM A. "one whole lens draw on the snap's frame and at most one snap's draw in 180 ticks. It stands over
+  the rough budget on that one frame by 26 draws and 84,956 triangles (126 and 284,956 against 100 and 200,000);
+  that is carried by name on your NOT MET list with the headset's ms UNKNOWN, and a row holds that no second frame
+  in the 180 ticks goes over." Forms B and C are struck.
+- P9: "as you offer it": after the snap's frame, 0 lens's draws, and no more than 1 draw and 2 triangles a
+  pictured print over the commit before, at the same ticks, both tiers. The ms are printed, not barred.
+- "No picture before the bars' rows are seen failing."
+- THE SUBJECT (B5321, B5338 (c)): a snap with no man named names the man nearest the lens's line, 22.5 degrees
+  either way and 0.05 to 2.0 m ahead; a commit of its own, its rows seen failing first; the hands and the faces'
+  owner are told by mail when it is pushed.
+- ON FILM (snapcost.mjs 1f94f31c film, 1:52 to 2:01 PM MT, exit 0): one draw of the scene is 310 draws and
+  1,715,396 triangles at T + 2, T + 120 and D + 60; the lens's draw whole 78 and 717,599, 1129.20 ms beside a
+  middle of 4075.90 ms for one draw of the scene at T + 2 (0.28 of it); with the shadows drawn again 252 and
+  1,550,778.
+
 ## Order after this push
 
 1. The reads before the build: done, above.

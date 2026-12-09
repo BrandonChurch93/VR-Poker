@@ -78,6 +78,14 @@ Written 9:33 AM MT, Dec 9, 2026 (by the clock; the first print of this file gave
   its width 5.95 rough, with the glare at a quarter 7.81 (7.78). The shop's own means reach 4.
   THE BASELINE CHECKED (farwall2d.mjs, draw L, rough, 1:37 PM MT): the draw with no flare with the light's intensity
   also set to 0 before every render reads 0.00 from the draw that gives the light no layer, on all four boxes.
+  FILM (farwall2d.mjs on 1f94f31c, 1:40 to 1:51 PM MT, exit 0): the haze's colour at a quarter with the glare at
+  half its width 5.95 on film as on rough (wall +8.11, cloth +48.29, the stick's box +34.42); the same draw L
+  0.00 apart. The haze at a quarter of its colour moves 579,604 and 576,608 of 1,040,400 px by 2 levels or more.
+  RULED (B5338 (a), 1:56 PM MT): the trial is both shapes, the two numbers of FLARE_LOOK alone (the haze sheets'
+  colour at a quarter with alpha kept, glareM 1.6); H1's row seen failing and H5's two seen holding on a branch of
+  the shop's own, then ONE build on a scratch branch, H1 to H8 printed, ONE sheet through the clerk with a row
+  shown twice, its key to the lead alone; nothing named until both readers are in. The light's flare 1.6 to 0.56
+  is withdrawn (B5338 (d)). STILL NOT MET until the trial is built, read and named.
 - THE SNAP'S FRAME WOULD BE OVER budgets.rough WITH THE LENS'S DRAW IN IT (B5282 (4), B5305 (3); a forecast, the
   picture is not built). MEASURED (`node kit/notes/shop/scratch/fg/framecount.mjs 1f94f31c`, 1:07 to 1:19 PM MT,
   Dec 9; night.later, seed 1987, 1360 by 765, "eyes"; the camera bought on tick 30, snapped on tick 600; text in
@@ -108,8 +116,15 @@ Written 9:33 AM MT, Dec 9, 2026 (by the clock; the first print of this file gave
   five largest shapes (walls, beads, crates, kegs, floor) are 23,766 by themselves. NO LEAVING-OUT THAT STILL SHOWS
   THE ROOM PUTS THE SNAP'S FRAME INSIDE 100 AND 200,000. The one means found that keeps every frame inside is the
   lens's draw in parts over 6 frames or more (105,498 over 20,542 is 5.14), which is not P1's one draw of one
-  world. The bars as words for what the snap's frame may cost: kit/notes/shop/PRINT-PICTURE-BARS.md, P14. No
-  picture is built before the lead rules on them.
+  world. The bars as words for what the snap's frame may cost: kit/notes/shop/PRINT-PICTURE-BARS.md, P14.
+  ON FILM (snapcost.mjs 1f94f31c film, 1:52 to 2:01 PM MT, exit 0): the lens's draw whole 78 and 717,599; with the
+  shadows drawn again 252 and 1,550,778; by groups: the player's left hand 133,910 triangles, his right 133,544,
+  the crates 88,368, the walls 58,142, the head in view 49,288, the beads 34,000, the floor 32,450, Sal's jacket
+  19,870; the groups sum to the whole.
+  RULED (B5338 (b), 1:56 PM MT): FORM A. One whole lens's draw on the snap's frame and at most one snap's draw
+  in 180 ticks. THE SNAP'S FRAME ON ROUGH STANDS OVER budgets.rough BY 26 DRAWS AND 84,956 TRIANGLES (126 and
+  284,956 against 100 and 200,000), CARRIED HERE BY NAME; THE HEADSET'S MS UNKNOWN. A row holds that no second
+  frame in the 180 ticks goes over. Not built yet: no picture before the bars' rows are seen failing.
 - P9's 0.2 MS CANNOT BE TOLD ON THIS MACHINE (B5269 (5), B5305 (4)). MEASURED (snapcost.mjs, part A, rough, tree
   1f94f31c against itself in one page: the scene's own draw into a target of the still's size, shadows drawn, to
   after 1 px read back, 5 after one thrown away, twice over): at the snap's tick + 2 the middles 2886.90 and
@@ -118,6 +133,13 @@ Written 9:33 AM MT, Dec 9, 2026 (by the clock; the first print of this file gave
   -30.40 ms. The same commit is 7 to 51 ms from itself by its middles and spreads 121 to 319 ms in 5 draws: 600
   to 1,600 times the bar. What can be told exactly: draws and triangles (84 and 179,480 at all three ticks in the
   scene's own draw). The bar's form is the lead's to rule.
+  ON FILM (snapcost.mjs, part A, 1:52 to 2:01 PM MT): one draw of the scene 310 draws and 1,715,396 triangles at
+  all three ticks; the middles of the two sets 4075.90 and 4129.80 ms at T + 2 (spreads 60.70, 143.70), 4003.10
+  and 4075.20 at T + 120 (97.50, 83.10), 4027.60 and 4077.60 at D + 60 (233.20, 272.40): the same commit is 50
+  to 72 ms from itself by its middles.
+  RULED (B5338 (b)): P9's form is the shop's offer: after the snap's frame 0 lens's draws, and no more than 1
+  draw and 2 triangles a pictured print over the commit before, at the same ticks, both tiers. The ms are
+  printed and not barred; the headset's UNKNOWN.
 - THE 11 S MORE ON THE FLARE GLOW FILE (171.92 s alone by the joiner's read on Z92): UNKNOWN; no hunt (B5192 (1)).
 - THE RIM'S EDGE NEARLY RUNS INTO THE DARK RED BEYOND IT IN THE LOWER ROWS (with reader ka7's darker px: 10, 0, 19,
   8 px on the rail's outline in the lowest 20 rows, cols 258 to 265 and 1097 to 1102, greatest 1.0 / 2.9 / 3.2 Lum).
