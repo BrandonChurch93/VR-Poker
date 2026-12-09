@@ -31,6 +31,23 @@
 //
 // THE BAR, the lead's to turn (B4642): 1.0 a row step in each channel. ITS REASON: the readers' control on plain
 // cloth, where no sheet is cut, steps from -0.9 to +0.4 from one row to the next.
+//
+// THE SAME EDGE ON THE TABLE'S RIM (the lead's B4863, Dec 9, 2026). FOUND by the second reader of the sheet m382 in
+// the picture as it stands: an arch on the right of the rim (about x 1017 to 1105, rows 680 to 692 at tick 1500) and
+// a slant on the left of it. The rim is a ring, so the sheet's cut is not one whole level row of it as it is on the
+// cloth: it is a short level stretch here and another there. So the rim's row reads short runs, not whole rows.
+//   - A px is of the rim when the line from the lens through its middle comes down on the rail's top (TABLE.feltY
+//     and TABLE.railRise) outside the felt's round and inside the table's (TABLE.feltRadius, TABLE.radius), AND the
+//     rail is what is seen there: the BARE picture differs at that px from a fourth picture, BARE WITH THE RAIL LEFT
+//     OUT (the meshes RAIL_MESHES). A hand, a sleeve or a glass over the rail is not the rail and is not read (a
+//     first wording without this read a man's hand lying on the rail, rough, tick 950, row 523/524).
+//   - A px is read when the px straight below it is of the rim too and the picture WITHOUT THE SHEETS steps by no
+//     more than the bar between the two, as on the cloth.
+//   - A RUN is RIM_RUN_PX read px side by side in one row. Its step, in each channel, is the mean over the run of
+//     the hanging smoke's share above less the share below. No run steps by more than the same bar.
+//   - WHY RIM_RUN_PX IS WHAT IT IS: one px alone carries the picture's own rounding (a whole level either way); the
+//     shortest level stretch found over the bar as it stands was 12 px wide (film, tick 950, row 637, x 317 to 328,
+//     MEASURED Dec 9, 2026), and a run must lie whole inside a stretch to tell it.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 // @ts-expect-error plain JavaScript helpers shared with the tools
 import { openPage } from "../tools/lib/page.mjs";
@@ -47,15 +64,23 @@ const VIEW = { width: 1360, height: 765 } as const;
 const TIERS = ["rough", "film"] as const;
 type Tier = (typeof TIERS)[number];
 
+/** The rim's row: read px side by side in one row that make one run (see the head of this file for why this many). */
+const RIM_RUN_PX = 9;
+/** The meshes that are the rail in the table's own model (src/scenes/table/draw.ts names them so). */
+const RAIL_MESHES = ["tablerail", "tablerailtape"] as const;
+
 /** One pair of rows of px: `y` and the row below it. */
 interface RowPair { y: number; cloth: number; read: number; step: [number, number, number]; share: [number, number, number] }
-interface Read { tick: number; w: number; h: number; sheets: number; burning: boolean; rows: RowPair[] }
+/** One run of the rim: RIM_RUN_PX px from `x` in row `y`, and the same px one row below. */
+interface RimRun { y: number; x: number; step: [number, number, number] }
+interface Rim { found: string[]; ring: number; seen: number; read: number; runs: number; over: number; overRows: number[]; greatest: RimRun[] }
+interface Read { tick: number; w: number; h: number; sheets: number; burning: boolean; rows: RowPair[]; rim: Rim }
 
 const read = async (tier: Tier): Promise<Read[]> => {
   const { page, close } = await openPage({ width: VIEW.width, height: VIEW.height, tier, seed: config.seed, query: { preset: TAKE } });
   try {
     return (await page.evaluate(
-      async ({ seed, take, ticks, heights, across, feltY, feltRadius, most }: { seed: number; take: string; ticks: number[]; heights: number[]; across: number; feltY: number; feltRadius: number; most: number }) => {
+      async ({ seed, take, ticks, heights, across, feltY, feltRadius, most, railY, radius, run, rails }: { seed: number; take: string; ticks: number[]; heights: number[]; across: number; feltY: number; feltRadius: number; most: number; railY: number; radius: number; run: number; rails: string[] }) => {
         /* eslint-disable @typescript-eslint/no-explicit-any */
         const w = window as any;
         const v = w.vrPoker;
@@ -126,15 +151,26 @@ const read = async (tier: Tier): Promise<Read[]> => {
             }
           });
           const bareUrl = await v.still("eyes", frame);
+          // BARE WITH THE RAIL LEFT OUT: the rim's row reads only the px where the rail itself is seen.
+          const found: string[] = [];
+          scene.traverse((o: any) => {
+            if (!o.isMesh || !rails.includes(o.name)) return;
+            found.push(o.name);
+            hid.push([o, o.layers.mask]);
+            o.layers.mask = 0;
+          });
+          const noRailUrl = await v.still("eyes", frame);
           for (const [o, m] of hid) o.layers.mask = m;
           const A = await pxOf(drawn);
           const N = await pxOf(without);
           const B = await pxOf(bareUrl);
+          const R = await pxOf(noRailUrl);
           const W = A.w;
           const H = A.h;
           // The px whose line from the lens comes down on the table's top inside the felt's round.
           const L = lens!;
           const onFelt = new Uint8Array(W * H);
+          const onRing = new Uint8Array(W * H);
           const eye = [L.world[12], L.world[13], L.world[14]];
           const through = (m: number[], x: number, y: number, z: number, ww: number): [number, number, number, number] => [m[0] * x + m[4] * y + m[8] * z + m[12] * ww, m[1] * x + m[5] * y + m[9] * z + m[13] * ww, m[2] * x + m[6] * y + m[10] * z + m[14] * ww, m[3] * x + m[7] * y + m[11] * z + m[15] * ww];
           for (let y = 0; y < H; y++)
@@ -146,6 +182,9 @@ const read = async (tier: Tier): Promise<Read[]> => {
               const t = (feltY - eye[1]) / d[1];
               if (!(t > 0)) continue;
               if (Math.hypot(eye[0] + d[0] * t, eye[2] + d[2] * t) <= feltRadius) onFelt[y * W + x] = 1;
+              const tr = (railY - eye[1]) / d[1];
+              const rr = Math.hypot(eye[0] + d[0] * tr, eye[2] + d[2] * tr);
+              if (tr > 0 && rr > feltRadius && rr <= radius) onRing[y * W + x] = 1;
             }
           const green = new Uint8Array(W * H);
           for (let i = 0; i < W * H; i++) green[i] = onFelt[i] && B.d[i * 4 + 1] > B.d[i * 4] ? 1 : 0;
@@ -185,7 +224,62 @@ const read = async (tier: Tier): Promise<Read[]> => {
             }
             if (both > 0) rows.push({ y, cloth: both, read: n, step: step.map((q) => (n ? q / n : 0)), share: share.map((q) => (n ? q / n : 0)) });
           }
-          out.push({ tick, w: W, h: H, sheets, burning, rows });
+          // THE RIM: the px of the ring where the rail is seen; runs of read px side by side.
+          const rimPx = new Uint8Array(W * H);
+          let ring = 0;
+          let seen = 0;
+          for (let i = 0; i < W * H; i++) {
+            if (!onRing[i]) continue;
+            ring++;
+            if (B.d[i * 4] !== R.d[i * 4] || B.d[i * 4 + 1] !== R.d[i * 4 + 1] || B.d[i * 4 + 2] !== R.d[i * 4 + 2]) {
+              rimPx[i] = 1;
+              seen++;
+            }
+          }
+          let rimRead = 0;
+          let runs = 0;
+          let over = 0;
+          const overRows = new Set<number>();
+          const all: { y: number; x: number; step: number[]; g: number }[] = [];
+          for (let y = 0; y < H - 1; y++) {
+            let side = 0;
+            const sum = [0, 0, 0];
+            const steps: number[][] = [];
+            for (let x = 0; x < W; x++) {
+              const i = y * W + x;
+              const j = i + W;
+              let ok = rimPx[i] === 1 && rimPx[j] === 1;
+              if (ok) for (let c = 0; c < 3; c++) if (Math.abs(N.d[i * 4 + c] - N.d[j * 4 + c]) > most) ok = false;
+              if (!ok) {
+                side = 0;
+                sum[0] = sum[1] = sum[2] = 0;
+                steps.length = 0;
+                continue;
+              }
+              rimRead++;
+              const st = [0, 1, 2].map((c) => A.d[i * 4 + c] - N.d[i * 4 + c] - (A.d[j * 4 + c] - N.d[j * 4 + c]));
+              steps.push(st);
+              for (let c = 0; c < 3; c++) sum[c] += st[c];
+              side++;
+              if (side > run) {
+                const gone = steps.shift()!;
+                for (let c = 0; c < 3; c++) sum[c] -= gone[c];
+              }
+              if (side >= run) {
+                const step = sum.map((q) => q / run);
+                const g = Math.max(...step.map((q) => Math.abs(q)));
+                runs++;
+                if (g > most) {
+                  over++;
+                  overRows.add(y);
+                }
+                all.push({ y, x: x - run + 1, step, g });
+              }
+            }
+          }
+          all.sort((a, b) => b.g - a.g);
+          const rim = { found, ring, seen, read: rimRead, runs, over, overRows: [...overRows].sort((a, b) => a - b), greatest: all.slice(0, 6).map((q) => ({ y: q.y, x: q.x, step: q.step })) };
+          out.push({ tick, w: W, h: H, sheets, burning, rows, rim });
         }
         return out;
         /* eslint-enable @typescript-eslint/no-explicit-any */
@@ -200,6 +294,10 @@ const read = async (tier: Tier): Promise<Read[]> => {
         feltY: TABLE.feltY,
         feltRadius: TABLE.feltRadius,
         most: LEVEL_EDGE_STEP_MOST,
+        railY: TABLE.feltY + TABLE.railRise,
+        radius: TABLE.radius,
+        run: RIM_RUN_PX,
+        rails: [...RAIL_MESHES],
       },
     )) as Read[];
   } finally {
@@ -243,6 +341,22 @@ describe("the hanging smoke's sheets and the table's top: no level edge across t
         const line = `MEASURED ${tier}, ${TAKE}, tick ${tick}: pairs of rows over ${LEVEL_EDGE_STEP_MOST.toFixed(1)}: ${over.length} of ${r.rows.length}; the greatest steps (red green blue): ${worst.map((p) => `rows ${p.y}/${p.y + 1} [${told(p.step)}] on ${p.read} px of ${p.cloth}, the share above [${told(p.share)}]`).join(" | ")}`;
         console.log(line);
         for (const p of r.rows) for (const c of [0, 1, 2]) expect(Math.abs(p.step[c]), `${line} :: rows ${p.y}/${p.y + 1}, channel ${c}`).toBeLessThanOrEqual(LEVEL_EDGE_STEP_MOST);
+      });
+
+      it(`${tier}, tick ${tick}: THE RIM: the rail is found by its meshes' names, it is seen, and runs of it are read`, () => {
+        const m = reads.get(`${tier} ${tick}`)!.rim;
+        const line = `MEASURED ${tier}, ${TAKE}, tick ${tick}: the rail's meshes found: ${m.found.join(", ") || "NONE"}; px of the ring ${m.ring}, of them the rail is seen at ${m.seen}; px read ${m.read}; runs of ${RIM_RUN_PX} read ${m.runs}`;
+        console.log(line);
+        expect([...m.found].sort(), `THE ROW DID NOT FIND THE RAIL BY ITS MESHES' NAMES :: ${line}`).toEqual([...RAIL_MESHES].sort());
+        expect(m.seen, line).toBeGreaterThan(0);
+        expect(m.runs, line).toBeGreaterThan(0);
+      });
+
+      it(`${tier}, tick ${tick}: NO EDGE ON THE RIM: over no run of ${RIM_RUN_PX} px of the rail side by side does the hanging smoke's share step by more than ${LEVEL_EDGE_STEP_MOST.toFixed(1)} to the row below, in each channel`, () => {
+        const m = reads.get(`${tier} ${tick}`)!.rim;
+        const line = `MEASURED ${tier}, ${TAKE}, tick ${tick}: runs of the rim over ${LEVEL_EDGE_STEP_MOST.toFixed(1)}: ${m.over} of ${m.runs}${m.over ? ` (rows ${m.overRows.map((y) => `${y}/${y + 1}`).join(", ")})` : ""}; the greatest steps (red green blue): ${m.greatest.map((q) => `rows ${q.y}/${q.y + 1} x ${q.x} to ${q.x + RIM_RUN_PX - 1} [${told(q.step)}]`).join(" | ")}`;
+        console.log(line);
+        expect(m.over, line).toBe(0);
       });
     }
 });
