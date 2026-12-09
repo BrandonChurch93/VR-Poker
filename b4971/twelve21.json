@@ -1,0 +1,2642 @@
+{
+ "machine": {
+  "nvidia": "Tesla T4, 620.70.06, 15360 MiB, 4 MiB",
+  "libs": "libEGL.so.1 libEGL.so.1.1.0 libEGL_mesa.so.0 libEGL_mesa.so.0.0.0 libEGL_nvidia.so.0 libEGL_nvidia.so.620.70.06 libGLESv1_CM_nvidia.so.1 libGLESv1_CM_nvidia.so.620.70.06 libGLESv2_nvidia.so.2 libGLESv2_nvidia.so.620.70.06 libGLX_nvidia.so.0 libGLX_nvidia.so.620.70.06 libnvidia-allocator.so.1 libnvidia-allocator.so.620.70.06 libnvidia-cfg.so.1 libnvidia-cfg.so.620.70.06 libnvidia-eglcore.so.620.70.06 libnvidia-encode.so.1 libnvidia-encode.so.620.70.06 libnvidia-fbc.so.1 libnvidia-fbc.so.620.70.06 libnvidia-glcore.so.620.70.06 libnvidia-glsi.so.620.70.06 libnvidia-glvkspirv.so.620.70.06 libnvidia-gpucomp.so.620.70.06 libnvidia-ml.so.1 libnvidia-ml.so.620.70.06 libnvidia-ngx.so.1 libnvidia-ngx.so.620.70.06 libnvidia-nvvm.so.4 libnvidia-nvvm.so.620.70.06 libnvidia-opencl.so.1 libnvidia-opencl.so.620.70.06 libnvidia-opticalflow.so libnvidia-opticalflow.so.1 libnvidia-opticalflow.so.620.70.06 libnvidia-pkcs11-openssl3.so.620.70.06 libnvidia-pkcs11.so.620.70.06 libnvidia-ptxjitcompiler.so.1 libnvidia-ptxjitcompiler.so.620.70.06 libnvidia-rtcore.so.620.70.06 libnvidia-tls.so.620.70.06 libvdpau_nvidia.so.1 libvdpau_nvidia.so.620.70.06 libvulkan.so.1 libvulkan.so.1.3.239 libvulkan_intel.so libvulkan_intel_hasvk.so libvulkan_lvp.so libvulkan_radeon.so",
+  "vulkaninfo": "deviceName         = Tesla T4\n\tdriverName         = NVIDIA\n\tdeviceName         = llvmpipe (LLVM 15.0.6, 256 bits)\n\tdriverName         = llvmpipe",
+  "cpu": "4\nmodel name\t: unknown",
+  "folder": "index-Biq_BxHE.js\n{  \"commit\": \"cc39f4752\",  \"file\": \"lobby-still.png\",  \"tier",
+  "folderOfTheTip": "index-DZDizPLP.js\n{  \"commit\": \"3608ae26c950e1381eceb64bed16e3d76acd7bb0\",  \"changes\": \"\",  \"index\": \"eb4867f6c64831a11eff2a35d643147babe555532c346ebfd31b0c141a8ebdc0\",  \"lobbyStill\": true,  \"made\": \"Dec 9, 2026, 5:51",
+  "rowTree": "3608ae26c950e1381eceb64bed16e3d76acd7bb0\n1\naa259338aae4e3a2010e681e446ee179424094b3",
+  "browser": "/root/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome"
+ },
+ "startedUtc": "2026-12-09 13:07:34",
+ "limitS": 900,
+ "loads": [
+  {
+   "load": "film512a",
+   "atMinute": 0.04,
+   "line": {
+    "tier": "film",
+    "top": "as the game sets it",
+    "drawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+    "sitOfferedS": 21.653,
+    "seatedS": 0.495,
+    "givenBeforeTheSeat": 77,
+    "framesAtTheSeat": 132,
+    "lights": [
+     {
+      "who": "sal",
+      "firstDepthClearAtFrame": -18,
+      "firstDrawAtFrame": -18,
+      "framesWithCalls": 46,
+      "totals": [
+       736,
+       736,
+       0,
+       22816,
+       0,
+       280471200,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       262144,
+       0,
+       0
+      ],
+      "copyCleared": [
+       262144,
+       0,
+       0
+      ],
+      "copyOfOwnFramebuffer": [
+       262144,
+       0,
+       0
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     },
+     {
+      "who": "vince",
+      "firstDepthClearAtFrame": -18,
+      "firstDrawAtFrame": -18,
+      "framesWithCalls": 46,
+      "totals": [
+       736,
+       736,
+       0,
+       16928,
+       0,
+       231486720,
+       0,
+       0
+      ],
+      "px0At120": 262144,
+      "pxOver0At120": 0,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       262144,
+       0,
+       0
+      ],
+      "copyCleared": [
+       262144,
+       0,
+       0
+      ],
+      "copyOfOwnFramebuffer": [
+       262144,
+       0,
+       0
+      ],
+      "afterAClearOfTheReaders": [
+       262144,
+       0,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       262144,
+       0,
+       0
+      ],
+      "px0At132": 262144
+     },
+     {
+      "who": "donnie",
+      "firstDepthClearAtFrame": -18,
+      "firstDrawAtFrame": -18,
+      "framesWithCalls": 46,
+      "totals": [
+       736,
+       736,
+       0,
+       22080,
+       0,
+       231197472,
+       0,
+       0
+      ],
+      "px0At120": 262144,
+      "pxOver0At120": 0,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       262144,
+       0,
+       0
+      ],
+      "copyCleared": [
+       262144,
+       0,
+       0
+      ],
+      "copyOfOwnFramebuffer": [
+       262144,
+       0,
+       0
+      ],
+      "afterAClearOfTheReaders": [
+       262144,
+       0,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       262144,
+       0,
+       0
+      ],
+      "px0At132": 262144
+     }
+    ],
+    "ofTheReadersOwnPicture": {
+     "size": 512,
+     "source": [
+      262144,
+      0,
+      0
+     ],
+     "copyNotCleared": [
+      262144,
+      0,
+      0
+     ],
+     "errors": [],
+     "copyCleared": [
+      262144,
+      0,
+      0
+     ]
+    },
+    "pageErrorsBefore": [],
+    "depthFramebuffers": 4,
+    "snaps": 19,
+    "faults": {},
+    "middleMs22to120": 63.4,
+    "worstMs22to120": 217.1,
+    "readS": [
+     0.238,
+     0.026
+    ]
+   },
+   "seconds": 33.5,
+   "cardAfter": "4 MiB",
+   "browserStderr": "12 Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n      8 Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n      6 Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n      4 Failed to read /proc/sys/fs/inotify/max_user_watches\n      2 incorrect payload size 0"
+  },
+  {
+   "load": "film512b",
+   "atMinute": 0.62,
+   "line": {
+    "tier": "film",
+    "top": "as the game sets it",
+    "drawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+    "sitOfferedS": 9.42,
+    "seatedS": 0.285,
+    "givenBeforeTheSeat": 75,
+    "framesAtTheSeat": 132,
+    "lights": [
+     {
+      "who": "sal",
+      "firstDepthClearAtFrame": -19,
+      "firstDrawAtFrame": -19,
+      "framesWithCalls": 46,
+      "totals": [
+       736,
+       736,
+       0,
+       22816,
+       0,
+       280471200,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       262144,
+       0,
+       0
+      ],
+      "copyCleared": [
+       262144,
+       0,
+       0
+      ],
+      "copyOfOwnFramebuffer": [
+       262144,
+       0,
+       0
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     },
+     {
+      "who": "vince",
+      "firstDepthClearAtFrame": -19,
+      "firstDrawAtFrame": -19,
+      "framesWithCalls": 46,
+      "totals": [
+       736,
+       736,
+       0,
+       16928,
+       0,
+       231486720,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       262144,
+       0,
+       0
+      ],
+      "copyCleared": [
+       262144,
+       0,
+       0
+      ],
+      "copyOfOwnFramebuffer": [
+       262144,
+       0,
+       0
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     },
+     {
+      "who": "donnie",
+      "firstDepthClearAtFrame": -19,
+      "firstDrawAtFrame": -19,
+      "framesWithCalls": 46,
+      "totals": [
+       736,
+       736,
+       0,
+       22080,
+       0,
+       231197472,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       262144,
+       0,
+       0
+      ],
+      "copyCleared": [
+       262144,
+       0,
+       0
+      ],
+      "copyOfOwnFramebuffer": [
+       262144,
+       0,
+       0
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     }
+    ],
+    "ofTheReadersOwnPicture": {
+     "size": 512,
+     "source": [
+      262144,
+      0,
+      0
+     ],
+     "copyNotCleared": [
+      262144,
+      0,
+      0
+     ],
+     "errors": [],
+     "copyCleared": [
+      262144,
+      0,
+      0
+     ]
+    },
+    "pageErrorsBefore": [],
+    "depthFramebuffers": 4,
+    "snaps": 19,
+    "faults": {},
+    "middleMs22to120": 70.5,
+    "worstMs22to120": 201.1,
+    "readS": [
+     0.19,
+     0.025
+    ]
+   },
+   "seconds": 20.5,
+   "cardAfter": "4 MiB",
+   "browserStderr": "12 Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n      8 Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n      6 Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n      4 Failed to read /proc/sys/fs/inotify/max_user_watches\n      2 incorrect payload size 0"
+  },
+  {
+   "load": "film512c",
+   "atMinute": 0.98,
+   "line": {
+    "tier": "film",
+    "top": "as the game sets it",
+    "drawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+    "sitOfferedS": 9.639,
+    "seatedS": 0.285,
+    "givenBeforeTheSeat": 70,
+    "framesAtTheSeat": 132,
+    "lights": [
+     {
+      "who": "sal",
+      "firstDepthClearAtFrame": -14,
+      "firstDrawAtFrame": -14,
+      "framesWithCalls": 45,
+      "totals": [
+       720,
+       720,
+       0,
+       22320,
+       0,
+       274374000,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       262144,
+       0,
+       0
+      ],
+      "copyCleared": [
+       262144,
+       0,
+       0
+      ],
+      "copyOfOwnFramebuffer": [
+       262144,
+       0,
+       0
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     },
+     {
+      "who": "vince",
+      "firstDepthClearAtFrame": -14,
+      "firstDrawAtFrame": -14,
+      "framesWithCalls": 45,
+      "totals": [
+       720,
+       720,
+       0,
+       16560,
+       0,
+       226454400,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       262144,
+       0,
+       0
+      ],
+      "copyCleared": [
+       262144,
+       0,
+       0
+      ],
+      "copyOfOwnFramebuffer": [
+       262144,
+       0,
+       0
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     },
+     {
+      "who": "donnie",
+      "firstDepthClearAtFrame": -14,
+      "firstDrawAtFrame": -14,
+      "framesWithCalls": 45,
+      "totals": [
+       720,
+       720,
+       0,
+       21600,
+       0,
+       226171440,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       262144,
+       0,
+       0
+      ],
+      "copyCleared": [
+       262144,
+       0,
+       0
+      ],
+      "copyOfOwnFramebuffer": [
+       262144,
+       0,
+       0
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     }
+    ],
+    "ofTheReadersOwnPicture": {
+     "size": 512,
+     "source": [
+      262144,
+      0,
+      0
+     ],
+     "copyNotCleared": [
+      262144,
+      0,
+      0
+     ],
+     "errors": [],
+     "copyCleared": [
+      262144,
+      0,
+      0
+     ]
+    },
+    "pageErrorsBefore": [],
+    "depthFramebuffers": 4,
+    "snaps": 19,
+    "faults": {},
+    "middleMs22to120": 68.4,
+    "worstMs22to120": 198.5,
+    "readS": [
+     0.132,
+     0.026
+    ]
+   },
+   "seconds": 20.4,
+   "cardAfter": "4 MiB",
+   "browserStderr": "12 Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n      8 Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n      6 Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n      4 Failed to read /proc/sys/fs/inotify/max_user_watches\n      2 incorrect payload size 0"
+  },
+  {
+   "load": "film512d",
+   "atMinute": 1.34,
+   "line": {
+    "tier": "film",
+    "top": "as the game sets it",
+    "drawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+    "sitOfferedS": 9.831,
+    "seatedS": 0.008,
+    "givenBeforeTheSeat": 71,
+    "framesAtTheSeat": 132,
+    "lights": [
+     {
+      "who": "sal",
+      "firstDepthClearAtFrame": -15,
+      "firstDrawAtFrame": -15,
+      "framesWithCalls": 45,
+      "totals": [
+       720,
+       720,
+       0,
+       22320,
+       0,
+       274374000,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       262144,
+       0,
+       0
+      ],
+      "copyCleared": [
+       262144,
+       0,
+       0
+      ],
+      "copyOfOwnFramebuffer": [
+       262144,
+       0,
+       0
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     },
+     {
+      "who": "vince",
+      "firstDepthClearAtFrame": -15,
+      "firstDrawAtFrame": -15,
+      "framesWithCalls": 45,
+      "totals": [
+       720,
+       720,
+       0,
+       16560,
+       0,
+       226454400,
+       0,
+       0
+      ],
+      "px0At120": 262144,
+      "pxOver0At120": 0,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       262144,
+       0,
+       0
+      ],
+      "copyCleared": [
+       262144,
+       0,
+       0
+      ],
+      "copyOfOwnFramebuffer": [
+       262144,
+       0,
+       0
+      ],
+      "afterAClearOfTheReaders": [
+       262144,
+       0,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       262144,
+       0,
+       0
+      ],
+      "px0At132": 262144
+     },
+     {
+      "who": "donnie",
+      "firstDepthClearAtFrame": -15,
+      "firstDrawAtFrame": -15,
+      "framesWithCalls": 45,
+      "totals": [
+       720,
+       720,
+       0,
+       21600,
+       0,
+       226171440,
+       0,
+       0
+      ],
+      "px0At120": 262144,
+      "pxOver0At120": 0,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       262144,
+       0,
+       0
+      ],
+      "copyCleared": [
+       262144,
+       0,
+       0
+      ],
+      "copyOfOwnFramebuffer": [
+       262144,
+       0,
+       0
+      ],
+      "afterAClearOfTheReaders": [
+       262144,
+       0,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       262144,
+       0,
+       0
+      ],
+      "px0At132": 262144
+     }
+    ],
+    "ofTheReadersOwnPicture": {
+     "size": 512,
+     "source": [
+      262144,
+      0,
+      0
+     ],
+     "copyNotCleared": [
+      262144,
+      0,
+      0
+     ],
+     "errors": [],
+     "copyCleared": [
+      262144,
+      0,
+      0
+     ]
+    },
+    "pageErrorsBefore": [],
+    "depthFramebuffers": 4,
+    "snaps": 19,
+    "faults": {},
+    "middleMs22to120": 66.5,
+    "worstMs22to120": 215.3,
+    "readS": [
+     0.172,
+     0.026
+    ]
+   },
+   "seconds": 21.2,
+   "cardAfter": "4 MiB",
+   "browserStderr": "12 Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n      8 Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n      6 Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n      4 Failed to read /proc/sys/fs/inotify/max_user_watches\n      2 incorrect payload size 0"
+  },
+  {
+   "load": "film512e",
+   "atMinute": 1.72,
+   "line": {
+    "tier": "film",
+    "top": "as the game sets it",
+    "drawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+    "sitOfferedS": 10.134,
+    "seatedS": 0.285,
+    "givenBeforeTheSeat": 79,
+    "framesAtTheSeat": 132,
+    "lights": [
+     {
+      "who": "sal",
+      "firstDepthClearAtFrame": -20,
+      "firstDrawAtFrame": -20,
+      "framesWithCalls": 46,
+      "totals": [
+       736,
+       736,
+       0,
+       22816,
+       0,
+       280471200,
+       0,
+       0
+      ],
+      "px0At120": 262144,
+      "pxOver0At120": 0,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       262144,
+       0,
+       0
+      ],
+      "copyCleared": [
+       262144,
+       0,
+       0
+      ],
+      "copyOfOwnFramebuffer": [
+       262144,
+       0,
+       0
+      ],
+      "afterAClearOfTheReaders": [
+       262144,
+       0,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       262144,
+       0,
+       0
+      ],
+      "px0At132": 262144
+     },
+     {
+      "who": "vince",
+      "firstDepthClearAtFrame": -20,
+      "firstDrawAtFrame": -20,
+      "framesWithCalls": 46,
+      "totals": [
+       736,
+       736,
+       0,
+       16928,
+       0,
+       231486720,
+       0,
+       0
+      ],
+      "px0At120": 262144,
+      "pxOver0At120": 0,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       262144,
+       0,
+       0
+      ],
+      "copyCleared": [
+       262144,
+       0,
+       0
+      ],
+      "copyOfOwnFramebuffer": [
+       262144,
+       0,
+       0
+      ],
+      "afterAClearOfTheReaders": [
+       262144,
+       0,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       262144,
+       0,
+       0
+      ],
+      "px0At132": 262144
+     },
+     {
+      "who": "donnie",
+      "firstDepthClearAtFrame": -20,
+      "firstDrawAtFrame": -20,
+      "framesWithCalls": 46,
+      "totals": [
+       736,
+       736,
+       0,
+       22080,
+       0,
+       231197472,
+       0,
+       0
+      ],
+      "px0At120": 262144,
+      "pxOver0At120": 0,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       262144,
+       0,
+       0
+      ],
+      "copyCleared": [
+       262144,
+       0,
+       0
+      ],
+      "copyOfOwnFramebuffer": [
+       262144,
+       0,
+       0
+      ],
+      "afterAClearOfTheReaders": [
+       262144,
+       0,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       262144,
+       0,
+       0
+      ],
+      "px0At132": 262144
+     }
+    ],
+    "ofTheReadersOwnPicture": {
+     "size": 512,
+     "source": [
+      262144,
+      0,
+      0
+     ],
+     "copyNotCleared": [
+      262144,
+      0,
+      0
+     ],
+     "errors": [],
+     "copyCleared": [
+      262144,
+      0,
+      0
+     ]
+    },
+    "pageErrorsBefore": [],
+    "depthFramebuffers": 4,
+    "snaps": 19,
+    "faults": {},
+    "middleMs22to120": 68.2,
+    "worstMs22to120": 217.9,
+    "readS": [
+     0.214,
+     0.024
+    ]
+   },
+   "seconds": 21.5,
+   "cardAfter": "4 MiB",
+   "browserStderr": "12 Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n      8 Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n      6 Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n      4 Failed to read /proc/sys/fs/inotify/max_user_watches\n      2 incorrect payload size 0"
+  },
+  {
+   "load": "film512f",
+   "atMinute": 2.11,
+   "line": {
+    "tier": "film",
+    "top": "as the game sets it",
+    "drawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+    "sitOfferedS": 9.856,
+    "seatedS": 0.322,
+    "givenBeforeTheSeat": 74,
+    "framesAtTheSeat": 132,
+    "lights": [
+     {
+      "who": "sal",
+      "firstDepthClearAtFrame": -18,
+      "firstDrawAtFrame": -18,
+      "framesWithCalls": 45,
+      "totals": [
+       720,
+       720,
+       0,
+       22320,
+       0,
+       274374000,
+       0,
+       0
+      ],
+      "px0At120": 262144,
+      "pxOver0At120": 0,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       262144,
+       0,
+       0
+      ],
+      "copyCleared": [
+       262144,
+       0,
+       0
+      ],
+      "copyOfOwnFramebuffer": [
+       262144,
+       0,
+       0
+      ],
+      "afterAClearOfTheReaders": [
+       262144,
+       0,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       262144,
+       0,
+       0
+      ],
+      "px0At132": 262144
+     },
+     {
+      "who": "vince",
+      "firstDepthClearAtFrame": -18,
+      "firstDrawAtFrame": -18,
+      "framesWithCalls": 45,
+      "totals": [
+       720,
+       720,
+       0,
+       16560,
+       0,
+       226454400,
+       0,
+       0
+      ],
+      "px0At120": 262144,
+      "pxOver0At120": 0,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       262144,
+       0,
+       0
+      ],
+      "copyCleared": [
+       262144,
+       0,
+       0
+      ],
+      "copyOfOwnFramebuffer": [
+       262144,
+       0,
+       0
+      ],
+      "afterAClearOfTheReaders": [
+       262144,
+       0,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       262144,
+       0,
+       0
+      ],
+      "px0At132": 262144
+     },
+     {
+      "who": "donnie",
+      "firstDepthClearAtFrame": -18,
+      "firstDrawAtFrame": -18,
+      "framesWithCalls": 45,
+      "totals": [
+       720,
+       720,
+       0,
+       21600,
+       0,
+       226171440,
+       0,
+       0
+      ],
+      "px0At120": 262144,
+      "pxOver0At120": 0,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       262144,
+       0,
+       0
+      ],
+      "copyCleared": [
+       262144,
+       0,
+       0
+      ],
+      "copyOfOwnFramebuffer": [
+       262144,
+       0,
+       0
+      ],
+      "afterAClearOfTheReaders": [
+       262144,
+       0,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       262144,
+       0,
+       0
+      ],
+      "px0At132": 262144
+     }
+    ],
+    "ofTheReadersOwnPicture": {
+     "size": 512,
+     "source": [
+      262144,
+      0,
+      0
+     ],
+     "copyNotCleared": [
+      262144,
+      0,
+      0
+     ],
+     "errors": [],
+     "copyCleared": [
+      262144,
+      0,
+      0
+     ]
+    },
+    "pageErrorsBefore": [],
+    "depthFramebuffers": 4,
+    "snaps": 19,
+    "faults": {},
+    "middleMs22to120": 66.7,
+    "worstMs22to120": 225.2,
+    "readS": [
+     0.195,
+     0.026
+    ]
+   },
+   "seconds": 21.1,
+   "cardAfter": "4 MiB",
+   "browserStderr": "12 Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n      8 Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n      6 Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n      4 Failed to read /proc/sys/fs/inotify/max_user_watches\n      2 incorrect payload size 0"
+  },
+  {
+   "load": "film512g",
+   "atMinute": 2.48,
+   "line": {
+    "tier": "film",
+    "top": "as the game sets it",
+    "drawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+    "sitOfferedS": 9.897,
+    "seatedS": 0.268,
+    "givenBeforeTheSeat": 74,
+    "framesAtTheSeat": 132,
+    "lights": [
+     {
+      "who": "sal",
+      "firstDepthClearAtFrame": -19,
+      "firstDrawAtFrame": -19,
+      "framesWithCalls": 45,
+      "totals": [
+       720,
+       720,
+       0,
+       22320,
+       0,
+       274374000,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       262144,
+       0,
+       0
+      ],
+      "copyCleared": [
+       0,
+       157545,
+       104599,
+       14341486,
+       16777092
+      ],
+      "copyOfOwnFramebuffer": [
+       0,
+       157545,
+       104599,
+       14341486,
+       16777092
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     },
+     {
+      "who": "vince",
+      "firstDepthClearAtFrame": -19,
+      "firstDrawAtFrame": -19,
+      "framesWithCalls": 45,
+      "totals": [
+       720,
+       720,
+       0,
+       16560,
+       0,
+       226454400,
+       0,
+       0
+      ],
+      "px0At120": 262144,
+      "pxOver0At120": 0,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       262144,
+       0,
+       0
+      ],
+      "copyCleared": [
+       262144,
+       0,
+       0
+      ],
+      "copyOfOwnFramebuffer": [
+       262144,
+       0,
+       0
+      ],
+      "afterAClearOfTheReaders": [
+       262144,
+       0,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       262144,
+       0,
+       0
+      ],
+      "px0At132": 262144
+     },
+     {
+      "who": "donnie",
+      "firstDepthClearAtFrame": -19,
+      "firstDrawAtFrame": -19,
+      "framesWithCalls": 45,
+      "totals": [
+       720,
+       720,
+       0,
+       21600,
+       0,
+       226171440,
+       0,
+       0
+      ],
+      "px0At120": 262144,
+      "pxOver0At120": 0,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       262144,
+       0,
+       0
+      ],
+      "copyCleared": [
+       262144,
+       0,
+       0
+      ],
+      "copyOfOwnFramebuffer": [
+       262144,
+       0,
+       0
+      ],
+      "afterAClearOfTheReaders": [
+       262144,
+       0,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       262144,
+       0,
+       0
+      ],
+      "px0At132": 262144
+     }
+    ],
+    "ofTheReadersOwnPicture": {
+     "size": 512,
+     "source": [
+      0,
+      131328,
+      130816,
+      8388609,
+      8388609
+     ],
+     "copyNotCleared": [
+      262144,
+      0,
+      0
+     ],
+     "errors": [],
+     "copyCleared": [
+      0,
+      131328,
+      130816,
+      8388609,
+      8388609
+     ]
+    },
+    "pageErrorsBefore": [],
+    "depthFramebuffers": 4,
+    "snaps": 19,
+    "faults": {},
+    "middleMs22to120": 67.2,
+    "worstMs22to120": 228.8,
+    "readS": [
+     0.144,
+     0.026
+    ]
+   },
+   "seconds": 20.8,
+   "cardAfter": "4 MiB",
+   "browserStderr": "12 Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n      8 Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n      6 Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n      4 Failed to read /proc/sys/fs/inotify/max_user_watches\n      2 incorrect payload size 0"
+  },
+  {
+   "load": "film512h",
+   "atMinute": 2.85,
+   "line": {
+    "tier": "film",
+    "top": "as the game sets it",
+    "drawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+    "sitOfferedS": 9.722,
+    "seatedS": 0.256,
+    "givenBeforeTheSeat": 68,
+    "framesAtTheSeat": 132,
+    "lights": [
+     {
+      "who": "sal",
+      "firstDepthClearAtFrame": -12,
+      "firstDrawAtFrame": -12,
+      "framesWithCalls": 45,
+      "totals": [
+       720,
+       720,
+       0,
+       22320,
+       0,
+       274374000,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       262144,
+       0,
+       0
+      ],
+      "copyCleared": [
+       262144,
+       0,
+       0
+      ],
+      "copyOfOwnFramebuffer": [
+       262144,
+       0,
+       0
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     },
+     {
+      "who": "vince",
+      "firstDepthClearAtFrame": -12,
+      "firstDrawAtFrame": -12,
+      "framesWithCalls": 45,
+      "totals": [
+       720,
+       720,
+       0,
+       16560,
+       0,
+       226454400,
+       0,
+       0
+      ],
+      "px0At120": 262144,
+      "pxOver0At120": 0,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       262144,
+       0,
+       0
+      ],
+      "copyCleared": [
+       262144,
+       0,
+       0
+      ],
+      "copyOfOwnFramebuffer": [
+       262144,
+       0,
+       0
+      ],
+      "afterAClearOfTheReaders": [
+       262144,
+       0,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       262144,
+       0,
+       0
+      ],
+      "px0At132": 262144
+     },
+     {
+      "who": "donnie",
+      "firstDepthClearAtFrame": -12,
+      "firstDrawAtFrame": -12,
+      "framesWithCalls": 45,
+      "totals": [
+       720,
+       720,
+       0,
+       21600,
+       0,
+       226171440,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       262144,
+       0,
+       0
+      ],
+      "copyCleared": [
+       262144,
+       0,
+       0
+      ],
+      "copyOfOwnFramebuffer": [
+       262144,
+       0,
+       0
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     }
+    ],
+    "ofTheReadersOwnPicture": {
+     "size": 512,
+     "source": [
+      262144,
+      0,
+      0
+     ],
+     "copyNotCleared": [
+      262144,
+      0,
+      0
+     ],
+     "errors": [],
+     "copyCleared": [
+      262144,
+      0,
+      0
+     ]
+    },
+    "pageErrorsBefore": [],
+    "depthFramebuffers": 4,
+    "snaps": 19,
+    "faults": {},
+    "middleMs22to120": 67,
+    "worstMs22to120": 219.1,
+    "readS": [
+     0.177,
+     0.026
+    ]
+   },
+   "seconds": 20.5,
+   "cardAfter": "4 MiB",
+   "browserStderr": "12 Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n      8 Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n      6 Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n      4 Failed to read /proc/sys/fs/inotify/max_user_watches\n      2 incorrect payload size 0"
+  },
+  {
+   "load": "film512i",
+   "atMinute": 3.22,
+   "line": {
+    "tier": "film",
+    "top": "as the game sets it",
+    "drawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+    "sitOfferedS": 10.125,
+    "seatedS": 0.296,
+    "givenBeforeTheSeat": 80,
+    "framesAtTheSeat": 132,
+    "lights": [
+     {
+      "who": "sal",
+      "firstDepthClearAtFrame": -24,
+      "firstDrawAtFrame": -24,
+      "framesWithCalls": 46,
+      "totals": [
+       736,
+       736,
+       0,
+       22816,
+       0,
+       280471200,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       262144,
+       0,
+       0
+      ],
+      "copyCleared": [
+       0,
+       157674,
+       104470,
+       14135374,
+       16777161
+      ],
+      "copyOfOwnFramebuffer": [
+       0,
+       157674,
+       104470,
+       14135374,
+       16777161
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     },
+     {
+      "who": "vince",
+      "firstDepthClearAtFrame": -24,
+      "firstDrawAtFrame": -24,
+      "framesWithCalls": 46,
+      "totals": [
+       736,
+       736,
+       0,
+       16928,
+       0,
+       231486720,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       0,
+       205201,
+       56943,
+       13411845,
+       16777199
+      ],
+      "copyCleared": [
+       0,
+       205201,
+       56943,
+       13411845,
+       16777199
+      ],
+      "copyOfOwnFramebuffer": [
+       0,
+       205201,
+       56943,
+       13411845,
+       16777199
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     },
+     {
+      "who": "donnie",
+      "firstDepthClearAtFrame": -24,
+      "firstDrawAtFrame": -24,
+      "framesWithCalls": 46,
+      "totals": [
+       736,
+       736,
+       0,
+       22080,
+       0,
+       231197472,
+       0,
+       0
+      ],
+      "px0At120": 262144,
+      "pxOver0At120": 0,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       262144,
+       0,
+       0
+      ],
+      "copyCleared": [
+       262144,
+       0,
+       0
+      ],
+      "copyOfOwnFramebuffer": [
+       262144,
+       0,
+       0
+      ],
+      "afterAClearOfTheReaders": [
+       262144,
+       0,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       262144,
+       0,
+       0
+      ],
+      "px0At132": 262144
+     }
+    ],
+    "ofTheReadersOwnPicture": {
+     "size": 512,
+     "source": [
+      0,
+      131328,
+      130816,
+      8388609,
+      8388609
+     ],
+     "copyNotCleared": [
+      262144,
+      0,
+      0
+     ],
+     "errors": [],
+     "copyCleared": [
+      0,
+      131328,
+      130816,
+      8388609,
+      8388609
+     ]
+    },
+    "pageErrorsBefore": [],
+    "depthFramebuffers": 4,
+    "snaps": 19,
+    "faults": {},
+    "middleMs22to120": 68.1,
+    "worstMs22to120": 198.1,
+    "readS": [
+     0.171,
+     0.031
+    ]
+   },
+   "seconds": 21.1,
+   "cardAfter": "4 MiB",
+   "browserStderr": "12 Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n      8 Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n      6 Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n      4 Failed to read /proc/sys/fs/inotify/max_user_watches\n      2 incorrect payload size 0"
+  },
+  {
+   "load": "film1024",
+   "atMinute": 3.59,
+   "line": {
+    "tier": "film",
+    "top": 1024,
+    "drawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+    "sitOfferedS": 9.655,
+    "seatedS": 0.269,
+    "givenBeforeTheSeat": 62,
+    "framesAtTheSeat": 132,
+    "lights": [
+     {
+      "who": "sal",
+      "firstDepthClearAtFrame": -5,
+      "firstDrawAtFrame": -5,
+      "framesWithCalls": 45,
+      "totals": [
+       720,
+       720,
+       0,
+       22320,
+       0,
+       274374000,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 1048576,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       0,
+       630747,
+       417829,
+       14000989,
+       16777211
+      ],
+      "copyCleared": [
+       0,
+       630747,
+       417829,
+       14000989,
+       16777211
+      ],
+      "copyOfOwnFramebuffer": [
+       0,
+       630747,
+       417829,
+       14000989,
+       16777211
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       1048576,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       524800,
+       523776,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     },
+     {
+      "who": "vince",
+      "firstDepthClearAtFrame": -5,
+      "firstDrawAtFrame": -5,
+      "framesWithCalls": 45,
+      "totals": [
+       720,
+       720,
+       0,
+       16560,
+       0,
+       226454400,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 1048576,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       0,
+       820870,
+       227706,
+       13386812,
+       16777214
+      ],
+      "copyCleared": [
+       0,
+       820870,
+       227706,
+       13386812,
+       16777214
+      ],
+      "copyOfOwnFramebuffer": [
+       0,
+       820870,
+       227706,
+       13386812,
+       16777214
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       1048576,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       524800,
+       523776,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     },
+     {
+      "who": "donnie",
+      "firstDepthClearAtFrame": -5,
+      "firstDrawAtFrame": -5,
+      "framesWithCalls": 45,
+      "totals": [
+       720,
+       720,
+       0,
+       21600,
+       0,
+       226171440,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 1048576,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       0,
+       819023,
+       229553,
+       13704988,
+       16777213
+      ],
+      "copyCleared": [
+       0,
+       819023,
+       229553,
+       13704988,
+       16777213
+      ],
+      "copyOfOwnFramebuffer": [
+       0,
+       819023,
+       229553,
+       13704988,
+       16777213
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       1048576,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       524800,
+       523776,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     }
+    ],
+    "ofTheReadersOwnPicture": {
+     "size": 1024,
+     "source": [
+      0,
+      524800,
+      523776,
+      8388609,
+      8388609
+     ],
+     "copyNotCleared": [
+      0,
+      524800,
+      523776,
+      8388609,
+      8388609
+     ],
+     "errors": [],
+     "copyCleared": [
+      0,
+      524800,
+      523776,
+      8388609,
+      8388609
+     ]
+    },
+    "pageErrorsBefore": [],
+    "depthFramebuffers": 4,
+    "snaps": 19,
+    "faults": {},
+    "middleMs22to120": 69.3,
+    "worstMs22to120": 231.6,
+    "readS": [
+     0.359,
+     0.064
+    ]
+   },
+   "seconds": 21.1,
+   "cardAfter": "4 MiB",
+   "browserStderr": "12 Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n      8 Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n      6 Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n      4 Failed to read /proc/sys/fs/inotify/max_user_watches\n      2 incorrect payload size 0"
+  },
+  {
+   "load": "the row file",
+   "atMinute": 3.97,
+   "command": "npx vitest run --project browser tests/page.b3635-reload.test.ts --reporter=verbose --reporter=json --outputFile.json=/tmp/rowfile.json",
+   "exit": 0,
+   "stdoutTail": "stamp beside dist) 47ms\nstdout | tests/page.b3635-reload.test.ts > B3635 (4): a seated page reloaded takes the new document within 5 s (no worker, Cache-Control: no-store) > film: the reload of a seated page is committed within 5 s (red by name on the builder's machine under software drawing, over 60 s in every read; passes on a Tesla T4 card in every read drawn by the card; other cards UNKNOWN; the reads are in the head)\nB3635 (4) film: Sit offered 11.32 s after the address; reload of the seated page committed after 0.30 s (bar 5 s); drawn by: ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)\n\n \u2713 |browser| tests/page.b3635-reload.test.ts > B3635 (4): a seated page reloaded takes the new document within 5 s (no worker, Cache-Control: no-store) > film: the reload of a seated page is committed within 5 s (red by name on the builder's machine under software drawing, over 60 s in every read; passes on a Tesla T4 card in every read drawn by the card; other cards UNKNOWN; the reads are in the head) 14072ms\nstdout | tests/page.b3635-reload.test.ts > B3635 (4): a seated page reloaded takes the new document within 5 s (no worker, Cache-Control: no-store) > film and rough, no ask of the drawer between the press and the reload: the old page's own beforeunload and pagehide have each ended within 0.25 s of the reload being asked (B4478 (2); the commit is not judged here; the reads are in the head)\nB4478 (2) film: frames given before the press 77, between the press and the reload 48; after the reload was asked: beforeunload began 0.004 s, ended 0.004 s; pagehide began 0.012 s, ended 0.012 s (bar 0.25 s each); committed after 0.14 s (not judged here)\n\nstdout | tests/page.b3635-reload.test.ts > B3635 (4): a seated page reloaded takes the new document within 5 s (no worker, Cache-Control: no-store) > film and rough, no ask of the drawer between the press and the reload: the old page's own beforeunload and pagehide have each ended within 0.25 s of the reload being asked (B4478 (2); the commit is not judged here; the reads are in the head)\nB4478 (2) rough: frames given before the press 95, between the press and the reload 210; after the reload was asked: beforeunload began 0.007 s, ended 0.007 s; pagehide began 0.013 s, ended 0.013 s (bar 0.25 s each); committed after 0.08 s (not judged here)\n\n \u2713 |browser| tests/page.b3635-reload.test.ts > B3635 (4): a seated page reloaded takes the new document within 5 s (no worker, Cache-Control: no-store) > film and rough, no ask of the drawer between the press and the reload: the old page's own beforeunload and pagehide have each ended within 0.25 s of the reload being asked (B4478 (2); the commit is not judged here; the reads are in the head) 27654ms\nstdout | tests/page.b3635-reload.test.ts > B3635 (4): a seated page reloaded takes the new document within 5 s (no worker, Cache-Control: no-store) > film and rough: no shader program is first built in the first six frames given after the press (B4561 (2); first built: linked from two sources that no link before the press had; a program linked again from sources linked before is printed, not judged; the reads are in the head)\nB4561 (2) film: 110 programs linked before the press (87 frames given), 12 frames given after it when read; first built after the press: 0\n  linked again after the press from sources linked before it (not judged): 0\n\nstdout | tests/page.b3635-reload.test.ts > B3635 (4): a seated page reloaded takes the new document within 5 s (no worker, Cache-Control: no-store) > film and rough: no shader program is first built in the first six frames given after the press (B4561 (2); first built: linked from two sources that no link before the press had; a program linked again from sources linked before is printed, not judged; the reads are in the head)\nB4561 (2) rough: 66 programs linked before the press (82 frames given), 20 frames given after it when read; first built after the press: 0\n  linked again after the press from sources linked before it (not judged): 2\n    MeshDepthMaterial \"(none)\" [USE_SHADOWMAP OPAQUE DOUBLE_SIDED] after frame 1, 0.11 s after the press, the thread stood 0.001 s in its asks\n    MeshDepthMaterial \"(none)\" [USE_SKINNING USE_SHADOWMAP OPAQUE FLIP_SIDED] after frame 1, 0.12 s after the press, the thread stood 0.001 s in its asks\n\n \u2713 |browser| tests/page.b3635-reload.test.ts > B3635 (4): a seated page reloaded takes the new document within 5 s (no worker, Cache-Control: no-store) > film and rough: no shader program is first built in the first six frames given after the press (B4561 (2); first built: linked from two sources that no link before the press had; a program linked again from sources linked before is printed, not judged; the reads are in the head) 15406ms\nstdout | tests/page.b3635-reload.test.ts > B3635 (4): a seated page reloaded takes the new document within 5 s (no worker, Cache-Control: no-store) > rough: the reload of a seated page is committed within 5 s (at the bar on the builder's machine under software drawing, reads on both sides of 5 s; passes on a Tesla T4 card in every read drawn by the card; other cards UNKNOWN; the reads are in the head)\nB3635 (4) rough: Sit offered 4.66 s after the address; reload of the seated page committed after 0.07 s (bar 5 s); drawn by: ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)\n\n \u2713 |browser| tests/page.b3635-reload.test.ts > B3635 (4): a seated page reloaded takes the new document within 5 s (no worker, Cache-Control: no-store) > rough: the reload of a seated page is committed within 5 s (at the bar on the builder's machine under software drawing, reads on both sides of 5 s; passes on a Tesla T4 card in every read drawn by the card; other cards UNKNOWN; the reads are in the head) 6965ms\n\n Test Files  1 passed (1)\n      Tests  5 passed (5)\n   Start at  13:11:33\n   Duration  65.50s (transform 86ms, setup 0ms, import 605ms, tests 64.70s, environment 0ms)\n\nJSON report written to /tmp/rowfile.json\n",
+   "stderrTail": "",
+   "seconds": 66.8,
+   "browserStarted": "1796821894 /root/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disabl",
+   "treeAfter": "3608ae26c950e1381eceb64bed16e3d76acd7bb0\n?? dist"
+  },
+  {
+   "load": "tip512a",
+   "atMinute": 5.1,
+   "line": {
+    "tier": "film",
+    "top": "as the game sets it",
+    "drawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+    "sitOfferedS": 9.579,
+    "seatedS": 0.269,
+    "givenBeforeTheSeat": 61,
+    "framesAtTheSeat": 132,
+    "lights": [
+     {
+      "who": "sal",
+      "firstDepthClearAtFrame": -9,
+      "firstDrawAtFrame": -9,
+      "framesWithCalls": 45,
+      "totals": [
+       720,
+       720,
+       0,
+       22320,
+       0,
+       274374000,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       262144,
+       0,
+       0
+      ],
+      "copyCleared": [
+       262144,
+       0,
+       0
+      ],
+      "copyOfOwnFramebuffer": [
+       262144,
+       0,
+       0
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     },
+     {
+      "who": "vince",
+      "firstDepthClearAtFrame": -9,
+      "firstDrawAtFrame": -9,
+      "framesWithCalls": 45,
+      "totals": [
+       720,
+       720,
+       0,
+       16560,
+       0,
+       226454400,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       262144,
+       0,
+       0
+      ],
+      "copyCleared": [
+       262144,
+       0,
+       0
+      ],
+      "copyOfOwnFramebuffer": [
+       262144,
+       0,
+       0
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     },
+     {
+      "who": "donnie",
+      "firstDepthClearAtFrame": -9,
+      "firstDrawAtFrame": -9,
+      "framesWithCalls": 45,
+      "totals": [
+       720,
+       720,
+       0,
+       21600,
+       0,
+       226171440,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       262144,
+       0,
+       0
+      ],
+      "copyCleared": [
+       262144,
+       0,
+       0
+      ],
+      "copyOfOwnFramebuffer": [
+       262144,
+       0,
+       0
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     }
+    ],
+    "ofTheReadersOwnPicture": {
+     "size": 512,
+     "source": [
+      262144,
+      0,
+      0
+     ],
+     "copyNotCleared": [
+      262144,
+      0,
+      0
+     ],
+     "errors": [],
+     "copyCleared": [
+      262144,
+      0,
+      0
+     ]
+    },
+    "pageErrorsBefore": [],
+    "depthFramebuffers": 4,
+    "snaps": 19,
+    "faults": {},
+    "middleMs22to120": 68.2,
+    "worstMs22to120": 200.8,
+    "readS": [
+     0.213,
+     0.025
+    ]
+   },
+   "seconds": 20.4,
+   "cardAfter": "4 MiB",
+   "browserStderr": "12 Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n      8 Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n      6 Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n      4 Failed to read /proc/sys/fs/inotify/max_user_watches\n      2 incorrect payload size 0"
+  },
+  {
+   "load": "tip512b",
+   "atMinute": 5.47,
+   "line": {
+    "tier": "film",
+    "top": "as the game sets it",
+    "drawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+    "sitOfferedS": 9.682,
+    "seatedS": 0.268,
+    "givenBeforeTheSeat": 66,
+    "framesAtTheSeat": 132,
+    "lights": [
+     {
+      "who": "sal",
+      "firstDepthClearAtFrame": -8,
+      "firstDrawAtFrame": -8,
+      "framesWithCalls": 44,
+      "totals": [
+       704,
+       704,
+       0,
+       21824,
+       0,
+       268276800,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       262144,
+       0,
+       0
+      ],
+      "copyCleared": [
+       262144,
+       0,
+       0
+      ],
+      "copyOfOwnFramebuffer": [
+       262144,
+       0,
+       0
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     },
+     {
+      "who": "vince",
+      "firstDepthClearAtFrame": -8,
+      "firstDrawAtFrame": -8,
+      "framesWithCalls": 44,
+      "totals": [
+       704,
+       704,
+       0,
+       16192,
+       0,
+       221422080,
+       0,
+       0
+      ],
+      "px0At120": 262144,
+      "pxOver0At120": 0,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       262144,
+       0,
+       0
+      ],
+      "copyCleared": [
+       262144,
+       0,
+       0
+      ],
+      "copyOfOwnFramebuffer": [
+       262144,
+       0,
+       0
+      ],
+      "afterAClearOfTheReaders": [
+       262144,
+       0,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       262144,
+       0,
+       0
+      ],
+      "px0At132": 262144
+     },
+     {
+      "who": "donnie",
+      "firstDepthClearAtFrame": -8,
+      "firstDrawAtFrame": -8,
+      "framesWithCalls": 44,
+      "totals": [
+       704,
+       704,
+       0,
+       21120,
+       0,
+       221145408,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       262144,
+       0,
+       0
+      ],
+      "copyCleared": [
+       262144,
+       0,
+       0
+      ],
+      "copyOfOwnFramebuffer": [
+       262144,
+       0,
+       0
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     }
+    ],
+    "ofTheReadersOwnPicture": {
+     "size": 512,
+     "source": [
+      262144,
+      0,
+      0
+     ],
+     "copyNotCleared": [
+      262144,
+      0,
+      0
+     ],
+     "errors": [],
+     "copyCleared": [
+      262144,
+      0,
+      0
+     ]
+    },
+    "pageErrorsBefore": [],
+    "depthFramebuffers": 4,
+    "snaps": 19,
+    "faults": {},
+    "middleMs22to120": 63.9,
+    "worstMs22to120": 212.3,
+    "readS": [
+     0.131,
+     0.029
+    ]
+   },
+   "seconds": 20.1,
+   "cardAfter": "4 MiB",
+   "browserStderr": "12 Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n      8 Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n      6 Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n      4 Failed to read /proc/sys/fs/inotify/max_user_watches\n      2 incorrect payload size 0"
+  },
+  {
+   "load": "tip512c",
+   "atMinute": 5.82,
+   "line": {
+    "tier": "film",
+    "top": "as the game sets it",
+    "drawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+    "sitOfferedS": 9.559,
+    "seatedS": 0.009,
+    "givenBeforeTheSeat": 79,
+    "framesAtTheSeat": 132,
+    "lights": [
+     {
+      "who": "sal",
+      "firstDepthClearAtFrame": -22,
+      "firstDrawAtFrame": -22,
+      "framesWithCalls": 44,
+      "totals": [
+       704,
+       704,
+       0,
+       21824,
+       0,
+       268276800,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       262144,
+       0,
+       0
+      ],
+      "copyCleared": [
+       262144,
+       0,
+       0
+      ],
+      "copyOfOwnFramebuffer": [
+       262144,
+       0,
+       0
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     },
+     {
+      "who": "vince",
+      "firstDepthClearAtFrame": -22,
+      "firstDrawAtFrame": -22,
+      "framesWithCalls": 44,
+      "totals": [
+       704,
+       704,
+       0,
+       16192,
+       0,
+       221422080,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       262144,
+       0,
+       0
+      ],
+      "copyCleared": [
+       262144,
+       0,
+       0
+      ],
+      "copyOfOwnFramebuffer": [
+       262144,
+       0,
+       0
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     },
+     {
+      "who": "donnie",
+      "firstDepthClearAtFrame": -22,
+      "firstDrawAtFrame": -22,
+      "framesWithCalls": 44,
+      "totals": [
+       704,
+       704,
+       0,
+       21120,
+       0,
+       221145408,
+       0,
+       0
+      ],
+      "px0At120": 0,
+      "pxOver0At120": 262144,
+      "cast": 1,
+      "auto": 1,
+      "needs": 0,
+      "copyAsBefore": [
+       262144,
+       0,
+       0
+      ],
+      "copyCleared": [
+       262144,
+       0,
+       0
+      ],
+      "copyOfOwnFramebuffer": [
+       262144,
+       0,
+       0
+      ],
+      "afterAClearOfTheReaders": [
+       0,
+       262144,
+       0
+      ],
+      "afterAHalfDrawnByTheReader": [
+       0,
+       131328,
+       130816,
+       8388609,
+       8388609
+      ],
+      "px0At132": 0
+     }
+    ],
+    "ofTheReadersOwnPicture": {
+     "size": 512,
+     "source": [
+      262144,
+      0,
+      0
+     ],
+     "copyNotCleared": [
+      262144,
+      0,
+      0
+     ],
+     "errors": [],
+     "copyCleared": [
+      262144,
+      0,
+      0
+     ]
+    },
+    "pageErrorsBefore": [],
+    "depthFramebuffers": 4,
+    "snaps": 19,
+    "faults": {},
+    "middleMs22to120": 66.4,
+    "worstMs22to120": 218.7,
+    "readS": [
+     0.156,
+     0.024
+    ]
+   },
+   "seconds": 20.1,
+   "cardAfter": "4 MiB",
+   "browserStderr": "12 Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\")\n      8 Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: \n      6 Failed to connect to the bus: Failed to connect to socket /run/dbus/system_bus_socket: No such file or directory\n      4 Failed to read /proc/sys/fs/inotify/max_user_watches\n      2 incorrect payload size 0"
+  }
+ ],
+ "volumeBefore": [
+  [
+   "/cardparts7.json",
+   3548
+  ],
+  [
+   "/cardparts8.json",
+   42127
+  ],
+  [
+   "/cardread.json",
+   3870
+  ],
+  [
+   "/cardread2.json",
+   9124
+  ],
+  [
+   "/cardread3.json",
+   7969
+  ],
+  [
+   "/cardread4.json",
+   23372
+  ],
+  [
+   "/cardread5.json",
+   6633
+  ],
+  [
+   "/cardread6.json",
+   6635
+  ]
+ ],
+ "minutes": 6.18,
+ "browserStderr": "",
+ "endedUtc": "2026-12-09 13:13:44",
+ "secondsOnTheCard": 370.6,
+ "volumeRemoved": [
+  "/twelve21.json"
+ ],
+ "volumeAfter": [
+  [
+   "/cardparts7.json",
+   3548
+  ],
+  [
+   "/cardparts8.json",
+   42127
+  ],
+  [
+   "/cardread.json",
+   3870
+  ],
+  [
+   "/cardread2.json",
+   9124
+  ],
+  [
+   "/cardread3.json",
+   7969
+  ],
+  [
+   "/cardread4.json",
+   23372
+  ],
+  [
+   "/cardread5.json",
+   6633
+  ],
+  [
+   "/cardread6.json",
+   6635
+  ]
+ ],
+ "minutesWithCleanup": 6.19,
+ "secondsOnTheCardWithCleanup": 371.4
+}
