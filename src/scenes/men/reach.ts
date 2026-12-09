@@ -74,6 +74,16 @@ export const REACH = {
   wristOverM: 0.015,
   /** The hand's last step with a stack, toward the pot, to the clip's push pose: over the table's first step of a thing that goes on alone (0.05), under its most in a tick (0.06). Metres. */
   shoveM: 0.051,
+  /**
+   * TRIAL, the second form of the follow (the lead's B5155 (2), Dec 9, 2026; bars in
+   * kit/notes/men_follow_hand_bars2.txt): the hand goes on at once after its last let go. Where the clip's own
+   * wrist stands (a step under `stillM`) on one of the first two steps after the last let go of a move that
+   * takes a stack, the wrist's way from the let go's step to the step this many after it (fewer where the
+   * clip's wrist stands again from the third on, or where the reach's ease ends before) is gone in even shares
+   * of its length, along the clip's own path. The push pose, the let go, the giver's hold and the stack's way
+   * are not touched.
+   */
+  goOnSteps: 6,
   /** A stack further than this from both of his piles' spots, flat, lies on neither, metres. */
   pileM: 0.045,
   /** A hand's way in a tick, at most: the bar the lead set (B843 (2), B890 (3)), the table's own for a thing (STEPS.stepMostM). Metres. */
@@ -195,6 +205,8 @@ export interface Reach {
   clips: readonly string[];
   /** The grabs of a clip, in the order of its row of PUSH_STEPS. */
   grabsOf(clip: string): readonly Grab[];
+  /** TRIAL (`REACH.goOnSteps`): over how many steps after the let go of grab `grab` the wrist's way is gone in even shares (0: the clip's own steps). */
+  goOnOf(clip: string, grab: number): number;
   /**
    * Solves his right arm for what is drawn. Null: nothing was done (no push clip, no stack of his on a move, or
    * outside the eases). With `entered` (his played.ts's `enteredOf`) and `poseBefore` (writes the pose it is
@@ -567,6 +579,54 @@ export const makeReach = (
   const elsewhere = (x: number, z: number): Where =>
     Math.min(Math.hypot(x - spots[0]![0], z - spots[0]![1]), Math.hypot(x - spots[1]![0], z - spots[1]![1])) > REACH.pileM ? [x, z] : null;
 
+  /**
+   * TRIAL, the second form of the follow (`REACH.goOnSteps`): the wrist's own way after the let go of grab `last`.
+   * `at[i]`: the file's wrist on the step `i` after the let go; `cum[i]`: the way's length to it; `n`: the steps
+   * it is gone over in even shares. Null: the clip's wrist does not stand on the first two steps after that let
+   * go (or goes nowhere): the clip's own steps.
+   */
+  interface GoOn { n: number; at: THREE.Vector3[]; cum: number[] }
+  const goOns = new Map<string, GoOn | null>();
+  const goOnOf = (track: Track, name: string, last: number): GoOn | null => {
+    const key = `${name}|${last}`;
+    const kept = goOns.get(key);
+    if (kept !== undefined) return kept;
+    let way: GoOn | null = null;
+    const pair = track.pairs[last];
+    if (pair) {
+      const letGo = pair[1];
+      // The reach solves the arm up to the step before its ease ends: no retimed step lies after it.
+      const until = Math.min(track.steps - 1, track.pairs[track.pairs.length - 1]![1] + REACH.easeSteps);
+      const most = Math.min(REACH.goOnSteps, until - letGo);
+      const at: THREE.Vector3[] = [];
+      for (let i = 0; i <= most; i++) at.push(new THREE.Vector3().setFromMatrixPosition(track.hand[letGo + i]!));
+      const far = (i: number): number => at[i]!.distanceTo(at[i - 1]!);
+      if (most >= 3 && (far(1) < REACH.stillM || far(2) < REACH.stillM)) {
+        let n = 3;
+        while (n < most && far(n + 1) >= REACH.stillM) n++;
+        const cum = [0];
+        for (let i = 1; i <= n; i++) cum.push(cum[i - 1]! + far(i));
+        if (cum[n]! >= REACH.stillM) way = { n, at, cum };
+      }
+    }
+    goOns.set(key, way);
+    return way;
+  };
+  /** Where that way has the wrist `after` steps after the let go, less where the clip's own has it: what is laid on the wrist the body solves for. False: nothing. */
+  const goOnAt = (way: GoOn, after: number, out: THREE.Vector3): boolean => {
+    if (!(after > 0) || after >= way.n) return false;
+    const want = (way.cum[way.n]! * after) / way.n;
+    let i = 0;
+    while (i + 1 < way.n && way.cum[i + 1]! < want) i++;
+    const span = way.cum[i + 1]! - way.cum[i]!;
+    out.lerpVectors(way.at[i]!, way.at[i + 1]!, span > 0 ? (want - way.cum[i]!) / span : 0);
+    // (the clip's own on that step; a step between two, between them)
+    const f = Math.floor(after);
+    out.sub(_e.lerpVectors(way.at[f]!, way.at[Math.min(way.n, f + 1)]!, after - f));
+    return true;
+  };
+  const gOn = new THREE.Vector3();
+
   const g0 = new THREE.Vector3();
   const g1 = new THREE.Vector3();
   const t0 = new THREE.Quaternion();
@@ -611,11 +671,13 @@ export const makeReach = (
     return late <= 0 ? step : step <= first + late ? Math.round((step * first) / (first + late)) : step - late;
   };
   /** His stacks on the move of the action he is doing: the top one of each grab, and the place of the highest of the move as the stamps have it. Null: none. */
-  const onMove = (world: ThingsOf, s: Readonly<ManState>, track: Track): { tops: number[]; wheres: Where[]; top: Vec3 | null } | null => {
+  const onMove = (world: ThingsOf, s: Readonly<ManState>, track: Track): { tops: number[]; wheres: Where[]; top: Vec3 | null; last: number } | null => {
     const tops: number[] = track.pairs.map(() => NaN);
     const wheres: Where[] = track.pairs.map(() => null);
     let top: Vec3 | null = null;
     let any = false;
+    // The last grab of the move that takes a stack, as the stamps count the move's stacks (-1: none read).
+    let last = -1;
     const firstTick = world.tick === s.actionSince;
     for (const t of world.things?.list ?? []) {
       const d = t?.data;
@@ -629,11 +691,12 @@ export const makeReach = (
       any = true;
       if (!top && TOP.every((key) => typeof d[key] === "number" && Number.isFinite(d[key]))) top = [Number(d[TOP[0]]), Number(d[TOP[1]]), Number(d[TOP[2]])];
       const pair = pairOf(Number(d.mvNth), Number(d.mvOf), track.pairs.length);
+      last = Math.max(last, pairOf(Number(d.mvOf) - 1, Number(d.mvOf), track.pairs.length));
       if (Number(d.mvFy) <= tops[pair]!) continue;
       tops[pair] = Number(d.mvFy);
       wheres[pair] = elsewhere(Number(d.mvFx), Number(d.mvFz));
     }
-    return any ? { tops, wheres, top } : null;
+    return any ? { tops, wheres, top, last } : null;
   };
   /**
    * THE SLICE OF THE START WHOSE CLIP IS DRAWN (the lead's B2813 (2), Dec 7, 2026). A push that cut a sip is drawn
@@ -943,6 +1006,12 @@ export const makeReach = (
     // The wrist for that grip and turn: the grip hangs on the hand as it does now, turned with the hand.
     _a.copy(gNow).sub(wNow).applyQuaternion(_q.copy(qNow).invert()).applyQuaternion(t0);
     wrist.copy(g0).sub(_a);
+    // TRIAL, the second form of the follow: after the last let go of a move that takes a stack the wrist goes on
+    // at once, in even shares along the clip's own way (`REACH.goOnSteps`). The turn is the clip's own step's.
+    if (on.last >= 0 && step > track.pairs[on.last]![1]) {
+      const way = goOnOf(track, now.name, on.last);
+      if (way && goOnAt(way, step - track.pairs[on.last]![1], gOn)) wrist.add(gOn);
+    }
     const shortM = solveArm(upper, fore, hand, wrist, t0);
     return { share: shares.abs, shortM, late };
   };
@@ -1073,7 +1142,7 @@ export const makeReach = (
       clips,
     };
   };
-  return { seat, piles: spots, clips: names, grabsOf: (clip) => tracks.get(clip)?.grabs ?? [], apply, drawnOf, lateOf, clipStepOf, homeWrist: [homeAt.x, homeAt.y, homeAt.z], giver, namer, lateTable };
+  return { seat, piles: spots, clips: names, grabsOf: (clip) => tracks.get(clip)?.grabs ?? [], goOnOf: (clip, grab) => { const t = tracks.get(clip); return (t ? goOnOf(t, clip, grab)?.n : 0) ?? 0; }, apply, drawnOf, lateOf, clipStepOf, homeWrist: [homeAt.x, homeAt.y, homeAt.z], giver, namer, lateTable };
 };
 
 /** Registers a reach's giver and its namer of the touch with the table. Returns what takes both away again. */
