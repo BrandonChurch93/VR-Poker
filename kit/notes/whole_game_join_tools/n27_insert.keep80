@@ -1,0 +1,32 @@
+L=/tmp/n20_chain.log
+LAST=""
+stamp "IN79 begins: on 3b5bb935 the two files of tests/faces. that are on the browser list without the word browser in their names: tests/faces.downward-head-cap (STATED red by the faces' owner on his own base, not on my list) and tests/faces.sal-laugh-eye-arch (film row on the list) (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+sleep 10
+step 3b5bb93515d206d4b64b32f45d4c4f037d229391 l_t59_headcap browser tests/faces.downward-head-cap.test.ts
+sleep 10
+step 3b5bb93515d206d4b64b32f45d4c4f037d229391 l_t59_eyearch browser tests/faces.sal-laugh-eye-arch.test.ts
+stamp "IN79 ends (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+stamp "IN80 begins: tests/scene.sal.actions-props alone on 8fe04290 and on a7031c3e (the row that stopped the faces' link); then the shop's far wall over 8fe04290: TEST 02a0dcbc laid as f2f7deed (red by design), MEND cdef0924 laid as f37f95b1: tsc on each; the new browser file on each; the three in the side tree; tests/shop. unit and nights on the mend; the shop's other browser files each alone (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+step 8fe0429016da0429fdcc70a0376ad766f72d3a67 l_t60_props_z103 unit tests/scene.sal.actions-props.test.ts
+step a7031c3e33520b90a7c336105876d47abe1a518f l_t60_props_faces unit tests/scene.sal.actions-props.test.ts
+sleep 10
+step f2f7deedd05198bc72dbadfee3509ddadc927128 l_t60_wall_test browser tests/shop.flarewall.browser.test.ts
+sleep 10
+step f37f95b1fc39d84a144dffe11a1a9d3095a84efc l_t60_wall browser tests/shop.flarewall.browser.test.ts
+sleep 10
+step f37f95b1fc39d84a144dffe11a1a9d3095a84efc l_t60_glow browser tests/shop.flareglow.browser.test.ts
+sleep 10
+step f37f95b1fc39d84a144dffe11a1a9d3095a84efc l_t60_draws browser tests/shop.flaredraws.browser.test.ts
+sleep 10
+( sh /tmp/three_bis.sh > /dev/null 2>&1 & )
+step f37f95b1fc39d84a144dffe11a1a9d3095a84efc l_t60_shop_u unit tests/shop.
+step f37f95b1fc39d84a144dffe11a1a9d3095a84efc l_t60_shop_n nights tests/shop.
+while [ ! -f /tmp/three_bis.done ]; do sleep 5; done
+stamp "IN80: the three: $(cat /tmp/three_bis.done)"
+sleep 10
+step f37f95b1fc39d84a144dffe11a1a9d3095a84efc l_t60_canvas browser tests/shop.canvas.browser.test.ts
+sleep 10
+step f37f95b1fc39d84a144dffe11a1a9d3095a84efc l_t60_darts browser tests/shop.dartsapart.browser.test.ts
+sleep 10
+step f37f95b1fc39d84a144dffe11a1a9d3095a84efc l_t60_level browser tests/shop.leveledge.browser.test.ts
+stamp "IN80 ends (free $(df -m / | tail -1 | awk '{print $4}') MB)"
