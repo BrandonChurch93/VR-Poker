@@ -1,0 +1,66 @@
+THE BARS OF THE TRIAL "rest lips close" (film alone), written before its tool, its print and its make.
+
+What the trial is: ONE trial of my own on its own branch (lead's B5007). In pair n's film file (blob
+72111dd267045354bc5684d048816b2779a702a1, 9,989,532 B, 28,273 points) the place at rest of the skin points that the
+first mouth's closing of the lips moves is moved as his table says, along y alone, and nothing else. His table:
+pipeline/mouth/trials/b4553/closetable.vt69.txt (blob 8dbd69efc9697bdf1976f05927e62350f8dc9fb4) on
+agent/mouth-inside-trials at 049761655a5e5d1a545b8fa2a5b7bfe6a5f011e5: 27 rows of his fitted file, which name 29 rows
+of mine; MEASURED before this file was written: pair n's places at those 29 rows stand within 0.0005 mm of the places
+his table gives for pair x, and no other point of pair n stands on one of those places.
+STATED by him, not read by me: before the closing 32 columns with a slit, the largest 0.19 mm; after it 0.
+
+The lead's four bars (B5007, his words in quotes):
+L1  "the slit's columns 0 at rest from the proofs' eye and from the seat".
+    Read twice, and both readings must give 0:
+    (a) by the file alone: the head at rest, every triangle drawn with the nearest in front, 0.02 mm a px, once level
+        from the front (the proofs' eye: along the head's own z) and once along the line from the seat's eye (the
+        laugh still's eye and the head's place in the room as the page laid it) to the head. A px is the lips' face
+        when the nearest triangle is skin, turned to the eye, with no corner named behind the lips. A column holds a
+        slit when a px that is not the lips' face (a mouth's part, skin behind the lips, skin seen from behind, or
+        nothing) lies in it with the lips' face above and below it within 3 mm.
+    (b) on drawn stills of the parts' colours at rest, 1280 by 720, from the seat's eye (13.3 degrees) and from the
+        front: the columns in which a px of the mouth's parts' colours or of the skin behind the lips stands between
+        px of the lips' skin.
+L2  "no point moved over 0.40 mm": the greatest length of a point's move at rest, read from the two files' bytes.
+L3  "no other shape's move changed": the bytes of all 68 shapes' moves (place, and normal and tangent where a shape
+    holds them) are the same in both files, shape by shape. I read "other" strictly: jawOpen's too.
+L4  "your gate reads no row red that reads green now": gate5.sh on the trial pair; its red names against pair n's
+    (13 red, /tmp/vh/rr/gate5.nej.reds.txt; the same 13 with the new pins, gate5.pinsn). tsc 0.
+
+Mine, beside them:
+M1  Film's bytes stay 9,989,532 (spare 10,468 B, bound 10,000,000); its point count stays 28,273.
+M2  Byte for byte, the trial's film file differs from pair n's only inside the 12 bytes of each moved row's place at
+    rest; the file's list (JSON) is the same.
+M3  The rough file is pair n's own blob b8de1b3f95d5de4ba7b3567688b892013957f8fc, unchanged.
+M4  At the laugh's still (the seat's eye) the outline of the opening against pair n's: no more than 2.0 px on either
+    outline (outline_px.py, the lead's own bar there), so the mouth is not narrowed (B1083).
+M5  The 29 rows' normals at rest are not changed; what that leaves is said, not hidden: the angle between each moved
+    triangle's own face before and after is printed with no bar.
+
+If L1, L2, L3 or L4 is NOT MET the trial closes by name and nothing is placed. Nothing is placed before two readings,
+a mail to the faces' owner and the first mouth, and the lead's word; pins are made anew only after a placing.
+
+AMENDED before the tool's commit, the print and the make (the first text above is left as it was written).
+
+A1  By the lead's B5025 ("Your closing trial takes both parts, or its bars say before the draw why not"): the trial
+    takes BOTH parts of the first mouth's closing. His file: pipeline/mouth/trials/b5006/vince_film_lips27.json (blob
+    ecfb605248f2ced83b630382891f5777941e62ac) on agent/mouth-inside-trials at
+    8c0b03c963b5e3e091a55b4c53f1bb7b6fbe48ad, read on pair n as laid: 27 rows, each with its move at rest (y alone,
+    0.016 to 0.362 mm) and jawOpen's move there changed by minus 2.00 times that move (y alone, up to 0.724 mm). The
+    rows of my file that stand on the same place at rest as a named row and are not named (MEASURED: 6642 on 27952's
+    place, 6657 on 27964's; they hold the same jawOpen move as the row they stand on) take the same two changes, so
+    that no crack opens between them: 29 rows.
+    L3 therefore reads: the bytes of the 67 shapes other than jawOpen are the same in both files, shape by shape;
+    jawOpen's bytes differ only in the values of those 29 rows, in y alone, by minus 2.00 times the row's move at
+    rest to within 0.0001 mm. My strict reading above (jawOpen's too) is withdrawn by the lead's word, not by a number.
+    M2 therefore reads: byte for byte the file differs only inside the 12 bytes of each of the 29 rows' place at rest
+    and the 12 bytes of each of the 29 rows' jawOpen value; the file's list (JSON) is the same.
+    L2 is read at rest and beside it at every jawOpen from 0 to 1: a moved row stands (1 minus 2 times jawOpen) times
+    its move at rest from pair n's place, so the whole move at rest, none at 0.5 and the whole move the other way at
+    1.0 (up to 0.362 mm): from 0.5 on the rows do not stand where they stood but up to one move beyond. Said here
+    with no bar of its own beyond L2's 0.40 mm.
+A2  Said against myself: a run of the reader before its commit showed that L1 (a) as I worded it counts the skin
+    named behind the lips where it shows between the lips' faces (the lips' own seam): from the front it read 4,171
+    of 4,757 columns on pair n and the same with the move. I do not reword it after seeing a number: L1 (a) stands
+    as written and is printed as written. Beside it, with no bar, the same count over the px that show the inside
+    alone (a mouth's part or nothing) is printed. The lead's L1 is read on the stills by (b).

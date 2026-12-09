@@ -18,7 +18,7 @@ leftQuarter[0] to leftQuarter[1] of W, the same over middle[0] to middle[1], the
 column's place, and H over W at each tenth of W. Beside it, so that a reader can tell the lips' outline from what
 stands lit inside it: the outline's own share (a column's height from the opening's topmost to its lowest px, the
 same two places, with the columns and the top and lowest rows where it was read, in the px of the picture read: the
-copy's own, or the still's cut, which starts at x 400, y 330 of the still; on the copy the outline is opening_row.py's reading, teeth and px under its copyDarkUnderLum, which
+copy's own, or the still's cut, which starts at upper_lip_row.py's cut's x0, y0 of the still; on the copy the outline is opening_row.py's reading, teeth and px under its copyDarkUnderLum, which
 holds the lit tongue and the lower teeth between them), and on the tiers which parts' px stand in the column at the left quarter and at the middle (rows
 under the opening's top, median Lum), the px of the lower teeth in sight and the tongue's px with their median Lum.
 The copy is seen from the front and the still from the seat, 17.8 degrees to one side (opening_row.py says so too).
