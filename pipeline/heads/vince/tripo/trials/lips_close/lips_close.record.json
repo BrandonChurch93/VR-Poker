@@ -1,0 +1,96 @@
+{
+ "what": "the trial pair of lips_close.py: film's lip edge laid at its closed places at rest (lead's B4554 (2)), rough copied as it is",
+ "commit": "6cd16f0cbda4d581d4d75d6dc6fb2b828165414a",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "table": {
+  "file": "closetable.vt69.json",
+  "sha256": "ae60db3673fc8b0394f39cfcf5d1ea6e90336969c7e7196cdc6128c01e371820",
+  "places": 27
+ },
+ "film": {
+  "bytesBeforeAndAfter": [
+   9990576,
+   9990576
+  ],
+  "gitBlobBeforeAndAfter": [
+   "c7ad6fb56ad7a72bbd654e74c56d9d18592bdc81",
+   "0bdc567a683ff6f37a7bf4c49fa7552973fca704"
+  ],
+  "sha256After": "d9e4d7851c16a501e2a96d9b212f5f0a4dff9806009103cc01cc2df6c1f5224f",
+  "points": 28273,
+  "restPlacesMoved": [
+   5546,
+   5550,
+   5760,
+   5779,
+   5781,
+   5796,
+   5798,
+   5810,
+   5811,
+   5814,
+   5828,
+   5830,
+   5831,
+   5883,
+   5884,
+   5886,
+   5887,
+   5888,
+   5938,
+   6642,
+   6657,
+   27761,
+   27797,
+   27803,
+   27805,
+   27815,
+   27816,
+   27952,
+   27964
+  ],
+  "greatestRestMoveMm": 0.3617033362388611,
+  "shapesWhoseMovesChanged": [
+   "jawOpen"
+  ],
+  "rowsWhoseJawOpenMoveChanged": [
+   5546,
+   5550,
+   5760,
+   5779,
+   5781,
+   5796,
+   5798,
+   5810,
+   5811,
+   5814,
+   5828,
+   5830,
+   5831,
+   5883,
+   5884,
+   5886,
+   5887,
+   5888,
+   5938,
+   6642,
+   6657,
+   27761,
+   27797,
+   27803,
+   27805,
+   27815,
+   27816,
+   27952,
+   27964
+  ],
+  "greatestMoveOfAPlaceWithJawOpenAtHalfMm": 3.725290298461914e-06,
+  "trianglesChanged": 0
+ },
+ "rough": {
+  "bytes": 3540812,
+  "gitBlob": "83483fad785a2a51de3b094bd46f2ae5352e6b7e",
+  "sameAsBefore": true
+ }
+}
