@@ -1,0 +1,61 @@
+SKIN PAINT READS on the placed pair (film ce2108cb, rough b8de1b3f), no build, no draw. Tools: seam_read.py, flat_read.py (beside this file).
+Written 11:30:22 AM MT, Dec 9, 2026, by /root/vince_head_second. All MEASURED on the files' own points, texels and COLOR_0; no light, no tone map, no eye.
+Why: the first mouth's four traces on the skin at the widest speech (his print of 11:21 AM, on VT90L over pair n). His px are of his still; no still of mine holds that face, so no px of his is laid on a point here: what is read is the paint itself.
+== seam_read.py film
+public/assets/men/vince-head.film.glb: texture 2048x2048; skin points 16050; seam places 1617; COLOR_0 differs across a seam (over 0.004) at 520
+  places stepping by over 6 levels of luminance across the seam: 728
+  places stepping by over 12 levels of luminance across the seam: 571
+  places stepping by over 24 levels of luminance across the seam: 477
+  on the face's front half (z over 0): 1154 seam places; over 6: 571, over 12: 472, over 24: 399
+  on the cheeks beside the mouth (y -150..-50, x over 55 either side, past the teeth's ends, z over -20 mm): 27 seam places; stepping by over 6 levels: 4, over 12: 2; the greatest 14.5; they stand in x -74..73, y -99..-52, z 13..22
+  at the mouth (y -125..-95, x -50..50, z over 20 mm): 272 seam places; stepping by over 12 levels: 195; of those with the darker side within 3 levels of (157, 52, 44): 187
+    of the cheeks' places over 12 levels, with the darker side within 3 levels of (157, 52, 44): 0
+    at (-59, -88, 18) mm: step 13.7; brighter side (211, 129, 118), darker side (198, 116, 102)
+    at (-57, -86, 20) mm: step 14.5; brighter side (216, 134, 123), darker side (199, 120, 107)
+== flat_read.py film 157 52 44
+public/assets/men/vince-head.film.glb parts: [0, 1, 2, 3, 4, 5, 6, 7]
+  skin triangles 27395, area 218369 mm2; of them at the flat paint (157, 52, 44) within 3 levels: 3403, area 13583 mm2
+  the flat-painted skin stands in x -84..78, y -112..27, z -26..62 mm
+  part 0: 16050 points, x -137..137, y -195..146, z -179..95 mm
+  part 1: 1263 points, x -52..49, y -111..-75, z -44..53 mm
+  part 2: 1263 points, x -47..44, y -141..-107, z -41..51 mm
+  part 3: 230 points, x -36..33, y -130..-109, z -45..47 mm
+  part 4: 1117 points, x -56..53, y -144..-67, z -102..54 mm
+  part 5: 2105 points, x -55..52, y -148..-66, z -104..58 mm
+  part 6: 6039 points, x -125..125, y -120..185, z -243..30 mm
+  part 7: 206 points, x -100..96, y 29..63, z -4..52 mm
+  by bands of 20 mm of y: triangles, area mm2, x range, z range
+    y -120..-100: 178, 311, x -45..42, z 25..62
+    y -40..-20: 505, 2122, x -75..72, z -16..26
+    y -20..0: 937, 4560, x -84..76, z -26..32
+    y 0..20: 1311, 4878, x -84..78, z -25..34
+    y 20..40: 472, 1713, x -73..70, z -11..24
+  at the widest speech (viseme_aa 1, jawOpen 0.749): the flat-painted skin's area 13650 mm2 (at rest 13583)
+== seam_read.py rough
+public/assets/men/vince-head.rough.glb: texture 1024x1024; skin points 4203; seam places 474; COLOR_0 differs across a seam (over 0.004) at 97
+  places stepping by over 6 levels of luminance across the seam: 214
+  places stepping by over 12 levels of luminance across the seam: 154
+  places stepping by over 24 levels of luminance across the seam: 122
+  on the face's front half (z over 0): 287 seam places; over 6: 141, over 12: 111, over 24: 92
+  on the cheeks beside the mouth (y -150..-50, x over 55 either side, past the teeth's ends, z over -20 mm): 1 seam places; stepping by over 6 levels: 0, over 12: 0; the greatest 2.9; they stand in x -59..-59, y -52..-52, z 30..30
+  at the mouth (y -125..-95, x -50..50, z over 20 mm): 55 seam places; stepping by over 12 levels: 38; of those with the darker side within 3 levels of (157, 52, 44): 33
+    of the cheeks' places over 12 levels, with the darker side within 3 levels of (157, 52, 44): 0
+== flat_read.py rough 157 52 44
+public/assets/men/vince-head.rough.glb parts: [0, 1, 2, 3, 4, 5, 6, 7]
+  skin triangles 6795, area 212407 mm2; of them at the flat paint (157, 52, 44) within 3 levels: 919, area 19301 mm2
+  the flat-painted skin stands in x -84..77, y -110..27, z -26..61 mm
+  part 0: 4203 points, x -137..137, y -195..142, z -179..95 mm
+  part 1: 441 points, x -51..49, y -111..-75, z -43..52 mm
+  part 2: 441 points, x -47..45, y -141..-108, z -41..50 mm
+  part 3: 57 points, x -36..33, y -127..-109, z -23..42 mm
+  part 4: 322 points, x -57..53, y -143..-67, z -102..53 mm
+  part 5: 419 points, x -55..52, y -148..-66, z -104..58 mm
+  part 6: 1496 points, x -124..124, y -120..183, z -243..30 mm
+  part 7: 60 points, x -100..95, y 29..63, z -8..49 mm
+  by bands of 20 mm of y: triangles, area mm2, x range, z range
+    y -120..-100: 42, 401, x -42..38, z 31..61
+    y -40..-20: 158, 3735, x -75..68, z -15..24
+    y -20..0: 259, 5596, x -84..76, z -26..30
+    y 0..20: 316, 6956, x -84..77, z -25..33
+    y 20..40: 144, 2613, x -73..67, z -13..24
+  at the widest speech (viseme_aa 1, jawOpen 0.749): the flat-painted skin's area 19348 mm2 (at rest 19301)
