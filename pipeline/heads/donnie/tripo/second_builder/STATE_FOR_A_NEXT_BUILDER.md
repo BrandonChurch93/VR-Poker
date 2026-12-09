@@ -138,3 +138,36 @@ State at 12:29 PM MT, Dec 9:
   (3)): it waits on the fitted pair made over it, the others'
   records remade, and its three steps' readers (675c7a583,
   3e1e7bad7, 6027d941a).
+
+## State at 4:12 PM MT, Dec 9 (B5443: the lump's ONE trial, n1)
+
+- The lump (readers of s96): MEASURED the head's, from w7's rows
+  of mouthLowerDownLeft (8b5273ab6). B5443 (2): ONE trial, n1,
+  scratch, named to the lead alone. Bars L1 to L6 in NOT_MET.md.
+- n1: /dev/shm/t/n1.film.glb e0478455, made from the standing
+  raw film by loop_points_onto_a_line_in_one_shape.py (the
+  command is in trial_n1_film_report.json). Rough: the standing.
+  Fitted over fs1: /dev/shm/f/n1.fs1.n.film.glb 44514368, by
+  trial_n1_fit_stills_reads.sh (queue job 0971).
+- Read so far (MEASURED; proofs trial_n1_*.json): L1, L2, L3, L5
+  hold by their numbers. L4: trial_n1_chain_in_a_private_copy.sh
+  WHICH, queue jobs 0972 (chain 1, read: 0 rows red that pass on
+  the standing pair) to 0978; outputs /dev/shm/g/n1s
+  (n1.prog.afterN.txt, n1.rows.afterN.json, log.txt); the copy
+  /dev/shm/x/fold.n1. Print the rows with
+  suite_rows_against_the_standing_pairs_print.py.
+- The sheet for L6 is laid and NOT sent: /dev/shm/g/n1sheet
+  (rows, the png); key and record in /dev/shm/k/n1.sheet.*
+  (never pushed while an answer is out). It goes out only if L4
+  holds: one commit of the png alone on sheets/donnie_head_second,
+  the path to the clerk, the key to the lead alone.
+- h2 in its copy after chains 4 and 9 (28c0cb418): 235 red (156
+  with a reading, 79 unread). The eyes' chains 5, 6, 7, 7b have
+  not run on h2; the lead has been told.
+- The row "lips' skin beside the mouth corners at the laugh's
+  hold" has no reading on ANY film head fitted over fs1:
+  corner_slit_by_points.py stops (b9263f8a3). STATED by the
+  second mouth (mail 193): his knob edgeBack.film, 2.0 mm, six
+  piece points; on his NOT MET list. Nothing of it is mended here.
+- The saw-teeth of row 4 (B5443 (3)): mine by name; no build
+  before the lead's word.
