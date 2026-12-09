@@ -1,0 +1,484 @@
+{
+ "tool": "lip_loop_rows_of_two_heads_and_their_steps.py",
+ "toolSha256": "428d632e6b377cae98282f101d51adb5ccb972f77d059e915377456cff4be1a4",
+ "tree": "/tmp/w/fs",
+ "tier": "rough",
+ "a": {
+  "file": "w7.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd"
+ },
+ "b": {
+  "file": "h1b.rough.glb",
+  "sha256": "5f3c108bfbd4e8a8ba5656adf5bb2f4b52686e7d146bd3d2f17806814aeb6016"
+ },
+ "says": "MEASURED on the two files' points. The loop is the fit's own (its code run to loop_turns). The forecasts are sums of points in memory, not pictures; no file is written but this one.",
+ "lipLoop": {
+  "points": 35,
+  "closed": true,
+  "upperHalf": 16,
+  "lowerHalf": 19,
+  "rowsWeldedToALoopPoint": 72
+ },
+ "restPointsThatDiffer": 0,
+ "rowsThatDifferInAnyShape": {
+  "all": 83,
+  "onTheLoopUpperHalf": 0,
+  "onTheLoopLowerHalf": 14,
+  "offTheLoopUpperSide": 5,
+  "offTheLoopLowerSide": 64
+ },
+ "rowsOfTheLoopThatDiffer": {
+  "upperHalfOf": [
+   0,
+   16
+  ],
+  "lowerHalfOf": [
+   7,
+   19
+  ]
+ },
+ "shapesThatDiffer": {
+  "mouthSmileLeft": {
+   "rows": 83,
+   "onTheLoopLowerHalf": {
+    "rows": 14,
+    "mostMm": 0.932,
+    "yMm": [
+     0.001,
+     0.932
+    ],
+    "zMm": [
+     0.0,
+     0.0
+    ]
+   },
+   "offTheLoopUpperSide": {
+    "rows": 5,
+    "mostMm": 1.897,
+    "yMm": [
+     1.64,
+     1.897
+    ],
+    "zMm": [
+     0.0,
+     0.0
+    ]
+   },
+   "offTheLoopLowerSide": {
+    "rows": 64,
+    "mostMm": 2.137,
+    "yMm": [
+     0.007,
+     2.137
+    ],
+    "zMm": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "mouthSmileRight": {
+   "rows": 83,
+   "onTheLoopLowerHalf": {
+    "rows": 14,
+    "mostMm": 1.355,
+    "yMm": [
+     0.001,
+     1.355
+    ],
+    "zMm": [
+     0.0,
+     0.0
+    ]
+   },
+   "offTheLoopUpperSide": {
+    "rows": 5,
+    "mostMm": 0.673,
+    "yMm": [
+     0.441,
+     0.673
+    ],
+    "zMm": [
+     0.0,
+     0.0
+    ]
+   },
+   "offTheLoopLowerSide": {
+    "rows": 64,
+    "mostMm": 1.448,
+    "yMm": [
+     0.027,
+     1.448
+    ],
+    "zMm": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "mouthLowerDownLeft": {
+   "rows": 83,
+   "onTheLoopLowerHalf": {
+    "rows": 14,
+    "mostMm": 1.009,
+    "yMm": [
+     -1.009,
+     -0.001
+    ],
+    "zMm": [
+     0.0,
+     0.0
+    ]
+   },
+   "offTheLoopUpperSide": {
+    "rows": 5,
+    "mostMm": 1.826,
+    "yMm": [
+     -1.826,
+     -1.584
+    ],
+    "zMm": [
+     0.0,
+     0.0
+    ]
+   },
+   "offTheLoopLowerSide": {
+    "rows": 64,
+    "mostMm": 2.016,
+    "yMm": [
+     -2.016,
+     -0.007
+    ],
+    "zMm": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "mouthLowerDownRight": {
+   "rows": 83,
+   "onTheLoopLowerHalf": {
+    "rows": 14,
+    "mostMm": 1.311,
+    "yMm": [
+     -1.311,
+     -0.001
+    ],
+    "zMm": [
+     0.0,
+     0.0
+    ]
+   },
+   "offTheLoopUpperSide": {
+    "rows": 5,
+    "mostMm": 0.745,
+    "yMm": [
+     -0.745,
+     -0.497
+    ],
+    "zMm": [
+     0.0,
+     0.0
+    ]
+   },
+   "offTheLoopLowerSide": {
+    "rows": 64,
+    "mostMm": 1.371,
+    "yMm": [
+     -1.371,
+     -0.026
+    ],
+    "zMm": [
+     0.0,
+     0.0
+    ]
+   }
+  }
+ },
+ "theFitsReadingOfTheLoopsLowerHalf": {
+  "mouthLowerDownLeft": {
+   "share": 1.45,
+   "lipsEdgeYAtTheLowerHalfsMiddlePointMm": {
+    "a": -6.057,
+    "b": -6.556,
+    "bLessA": -0.499
+   },
+   "lipsEdgeYMostDownMm": {
+    "a": -6.609,
+    "b": -7.219
+   },
+   "bLessAAcrossTheLowerHalfYMm": [
+    -0.611,
+    0.0
+   ],
+   "bLessAAcrossTheLowerHalfZMm": [
+    0.0,
+    0.0
+   ],
+   "pointsOfTheLowerHalfWhereBDiffers": 7
+  },
+  "mouthLowerDownRight": {
+   "share": 1.45,
+   "lipsEdgeYAtTheLowerHalfsMiddlePointMm": {
+    "a": -5.918,
+    "b": -6.353,
+    "bLessA": -0.435
+   },
+   "lipsEdgeYMostDownMm": {
+    "a": -6.645,
+    "b": -7.164
+   },
+   "bLessAAcrossTheLowerHalfYMm": [
+    -0.609,
+    0.0
+   ],
+   "bLessAAcrossTheLowerHalfZMm": [
+    0.0,
+    0.0
+   ],
+   "pointsOfTheLowerHalfWhereBDiffers": 7
+  }
+ },
+ "openingBetweenTheLoopsHalvesAtPoses": {
+  "rest": {
+   "a": {
+    "mostMm": 17.551,
+    "leastMm": 0.701,
+    "meanOfTheOpenPartMm": 10.777,
+    "placesOpenBy0.2MmOrMoreOf41": 41,
+    "areaMm2": 791.48
+   },
+   "b": {
+    "mostMm": 17.551,
+    "leastMm": 0.701,
+    "meanOfTheOpenPartMm": 10.777,
+    "placesOpenBy0.2MmOrMoreOf41": 41,
+    "areaMm2": 791.48
+   },
+   "FORECAST bsStepsOnTheUpperSideAlone": {
+    "mostMm": 17.551,
+    "leastMm": 0.701,
+    "meanOfTheOpenPartMm": 10.777,
+    "placesOpenBy0.2MmOrMoreOf41": 41,
+    "areaMm2": 791.48
+   },
+   "FORECAST bsStepsOnTheLowerSideAlone": {
+    "mostMm": 17.551,
+    "leastMm": 0.701,
+    "meanOfTheOpenPartMm": 10.777,
+    "placesOpenBy0.2MmOrMoreOf41": 41,
+    "areaMm2": 791.48
+   }
+  },
+  "laughPeakA62f": {
+   "a": {
+    "mostMm": 54.631,
+    "leastMm": 2.084,
+    "meanOfTheOpenPartMm": 39.877,
+    "placesOpenBy0.2MmOrMoreOf41": 41,
+    "areaMm2": 3927.582
+   },
+   "b": {
+    "mostMm": 54.631,
+    "leastMm": 2.084,
+    "meanOfTheOpenPartMm": 39.877,
+    "placesOpenBy0.2MmOrMoreOf41": 41,
+    "areaMm2": 3927.582
+   },
+   "FORECAST bsStepsOnTheUpperSideAlone": {
+    "mostMm": 54.631,
+    "leastMm": 2.084,
+    "meanOfTheOpenPartMm": 39.877,
+    "placesOpenBy0.2MmOrMoreOf41": 41,
+    "areaMm2": 3927.582
+   },
+   "FORECAST bsStepsOnTheLowerSideAlone": {
+    "mostMm": 54.631,
+    "leastMm": 2.084,
+    "meanOfTheOpenPartMm": 39.877,
+    "placesOpenBy0.2MmOrMoreOf41": 41,
+    "areaMm2": 3927.582
+   }
+  },
+  "closedSmile": {
+   "a": {
+    "mostMm": 19.362,
+    "leastMm": 1.578,
+    "meanOfTheOpenPartMm": 12.613,
+    "placesOpenBy0.2MmOrMoreOf41": 41,
+    "areaMm2": 1181.972
+   },
+   "b": {
+    "mostMm": 19.221,
+    "leastMm": 1.578,
+    "meanOfTheOpenPartMm": 12.176,
+    "placesOpenBy0.2MmOrMoreOf41": 41,
+    "areaMm2": 1140.829
+   },
+   "FORECAST bsStepsOnTheUpperSideAlone": {
+    "mostMm": 19.362,
+    "leastMm": 1.578,
+    "meanOfTheOpenPartMm": 12.613,
+    "placesOpenBy0.2MmOrMoreOf41": 41,
+    "areaMm2": 1181.972
+   },
+   "FORECAST bsStepsOnTheLowerSideAlone": {
+    "mostMm": 19.221,
+    "leastMm": 1.578,
+    "meanOfTheOpenPartMm": 12.176,
+    "placesOpenBy0.2MmOrMoreOf41": 41,
+    "areaMm2": 1140.829
+   }
+  },
+  "jawOpen06Alone": {
+   "a": {
+    "mostMm": 36.816,
+    "leastMm": 2.09,
+    "meanOfTheOpenPartMm": 24.954,
+    "placesOpenBy0.2MmOrMoreOf41": 41,
+    "areaMm2": 1807.283
+   },
+   "b": {
+    "mostMm": 36.816,
+    "leastMm": 2.09,
+    "meanOfTheOpenPartMm": 24.954,
+    "placesOpenBy0.2MmOrMoreOf41": 41,
+    "areaMm2": 1807.283
+   },
+   "FORECAST bsStepsOnTheUpperSideAlone": {
+    "mostMm": 36.816,
+    "leastMm": 2.09,
+    "meanOfTheOpenPartMm": 24.954,
+    "placesOpenBy0.2MmOrMoreOf41": 41,
+    "areaMm2": 1807.283
+   },
+   "FORECAST bsStepsOnTheLowerSideAlone": {
+    "mostMm": 36.816,
+    "leastMm": 2.09,
+    "meanOfTheOpenPartMm": 24.954,
+    "placesOpenBy0.2MmOrMoreOf41": 41,
+    "areaMm2": 1807.283
+   }
+  },
+  "widestSpeech": {
+   "a": {
+    "mostMm": 66.163,
+    "leastMm": 7.007,
+    "meanOfTheOpenPartMm": 46.063,
+    "placesOpenBy0.2MmOrMoreOf41": 41,
+    "areaMm2": 3429.166
+   },
+   "b": {
+    "mostMm": 66.163,
+    "leastMm": 7.007,
+    "meanOfTheOpenPartMm": 46.063,
+    "placesOpenBy0.2MmOrMoreOf41": 41,
+    "areaMm2": 3429.166
+   },
+   "FORECAST bsStepsOnTheUpperSideAlone": {
+    "mostMm": 66.163,
+    "leastMm": 7.007,
+    "meanOfTheOpenPartMm": 46.063,
+    "placesOpenBy0.2MmOrMoreOf41": 41,
+    "areaMm2": 3429.166
+   },
+   "FORECAST bsStepsOnTheLowerSideAlone": {
+    "mostMm": 66.163,
+    "leastMm": 7.007,
+    "meanOfTheOpenPartMm": 46.063,
+    "placesOpenBy0.2MmOrMoreOf41": 41,
+    "areaMm2": 3429.166
+   }
+  },
+  "spokenFrameA679f171": {
+   "a": {
+    "mostMm": 41.947,
+    "leastMm": 4.286,
+    "meanOfTheOpenPartMm": 27.308,
+    "placesOpenBy0.2MmOrMoreOf41": 41,
+    "areaMm2": 2171.978
+   },
+   "b": {
+    "mostMm": 41.947,
+    "leastMm": 4.286,
+    "meanOfTheOpenPartMm": 27.308,
+    "placesOpenBy0.2MmOrMoreOf41": 41,
+    "areaMm2": 2171.978
+   },
+   "FORECAST bsStepsOnTheUpperSideAlone": {
+    "mostMm": 41.947,
+    "leastMm": 4.286,
+    "meanOfTheOpenPartMm": 27.308,
+    "placesOpenBy0.2MmOrMoreOf41": 41,
+    "areaMm2": 2171.978
+   },
+   "FORECAST bsStepsOnTheLowerSideAlone": {
+    "mostMm": 41.947,
+    "leastMm": 4.286,
+    "meanOfTheOpenPartMm": 27.308,
+    "placesOpenBy0.2MmOrMoreOf41": 41,
+    "areaMm2": 2171.978
+   }
+  },
+  "mouthSmileBothAlone": {
+   "a": {
+    "mostMm": 19.45,
+    "leastMm": 1.684,
+    "meanOfTheOpenPartMm": 12.606,
+    "placesOpenBy0.2MmOrMoreOf41": 41,
+    "areaMm2": 1237.41
+   },
+   "b": {
+    "mostMm": 19.301,
+    "leastMm": 1.684,
+    "meanOfTheOpenPartMm": 11.998,
+    "placesOpenBy0.2MmOrMoreOf41": 41,
+    "areaMm2": 1177.466
+   },
+   "FORECAST bsStepsOnTheUpperSideAlone": {
+    "mostMm": 19.45,
+    "leastMm": 1.684,
+    "meanOfTheOpenPartMm": 12.606,
+    "placesOpenBy0.2MmOrMoreOf41": 41,
+    "areaMm2": 1237.41
+   },
+   "FORECAST bsStepsOnTheLowerSideAlone": {
+    "mostMm": 19.301,
+    "leastMm": 1.684,
+    "meanOfTheOpenPartMm": 11.998,
+    "placesOpenBy0.2MmOrMoreOf41": 41,
+    "areaMm2": 1177.466
+   }
+  },
+  "mouthLowerDownBothAlone": {
+   "a": {
+    "mostMm": 29.712,
+    "leastMm": 0.701,
+    "meanOfTheOpenPartMm": 18.644,
+    "placesOpenBy0.2MmOrMoreOf41": 41,
+    "areaMm2": 1365.66
+   },
+   "b": {
+    "mostMm": 30.008,
+    "leastMm": 0.701,
+    "meanOfTheOpenPartMm": 19.241,
+    "placesOpenBy0.2MmOrMoreOf41": 41,
+    "areaMm2": 1409.427
+   },
+   "FORECAST bsStepsOnTheUpperSideAlone": {
+    "mostMm": 29.712,
+    "leastMm": 0.701,
+    "meanOfTheOpenPartMm": 18.644,
+    "placesOpenBy0.2MmOrMoreOf41": 41,
+    "areaMm2": 1365.66
+   },
+   "FORECAST bsStepsOnTheLowerSideAlone": {
+    "mostMm": 30.008,
+    "leastMm": 0.701,
+    "meanOfTheOpenPartMm": 19.241,
+    "placesOpenBy0.2MmOrMoreOf41": 41,
+    "areaMm2": 1409.427
+   }
+  }
+ }
+}

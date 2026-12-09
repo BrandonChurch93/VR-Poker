@@ -555,6 +555,49 @@ Nothing is built before the eye's trial has its rows.
   rows lie on the fit's lip loop, and how far the lower row
   stands from the standing pair's at the laugh over the same
   fit.
+- THE PRINT (tool 31ac5b686, the fit's own code run to its lip
+  loop on tree c72fe573a; lip_loop_rows_standing_against_h1b_
+  film.json and _rough.json), MEASURED:
+  film: the loop has 81 points, 38 on its upper half, 43 on its
+  lower. Of h1b's 247 rows 0 lie on the upper half or on the
+  upper side; 16 lie on the loop's lower half (16 of its 43
+  points) and 231 off the loop on the lower side. Every step is
+  in y alone (z 0.0): up in mouthSmileLeft and Right (most
+  1.706 and 1.610 mm), down by nearly as much in
+  mouthLowerDownLeft and Right (most 1.661 and 1.541 mm).
+  rough: the loop has 35 points (16 and 19). Of h1b's 83 rows 7
+  of the lower half's 19 points differ (14 rows with their
+  welded twins), 64 lie off the loop on the lower side and 5
+  off it over the loop's middle line; y alone.
+  What the fit reads there (the lip's edge in y at the lower
+  half's middle point, smoothed as the fit does, standing / h1b):
+  film mouthLowerDownLeft -4.859 / -5.895 mm, Right -5.774 /
+  -7.010; rough -6.057 / -6.556 and -5.918 / -6.353. The fit's
+  own reports over fs1 (/dev/shm/f/w7.fs1.fit.T.json against
+  h1b.fs1.fit.T.json), the lower teeth's step at most: film
+  Left -5.49 / -7.32 mm, Right -5.59 / -7.43; rough -6.05 /
+  -6.82 and -6.13 / -6.89. The same reports differ besides
+  only in the jaw's shares seen in the four shapes (film
+  mouthLowerDownLeft 0.0571 / 0.0601, mouthSmileLeft -0.0446 /
+  -0.0476; the two sum to 0.0125 on both files, by me; rough
+  0.0215 / 0.0213), in the room the fit makes for the row and
+  the gum (film: roomMade, 24 numbers; at mouthSmile both the
+  gum's farthest step 1.1 / 1.6 mm, 2 / 6 points), in the
+  bytes and in the order of one corner lining's points; rough:
+  in throughTheFlesh at the laugh (33 / 47 points).
+  The opening between the loop's own halves at the closed smile:
+  film 204.4 mm2 standing, 121.5 h1b; at rest 106.2 on both. So
+  the loop is not the seen line: it stands open at rest, behind
+  the lips' crests.
+- THE LEVER TAKEN after the print: (a), head files alone. Trial
+  h2 = h1b with the standing head's steps put back, in those
+  four shapes, on every row welded to a point of the loop's
+  lower half (film 16 rows, rough 14). The fit then reads the
+  standing head's lip edge and steps the lower row as on the
+  standing head. UNKNOWN until drawn: whether the closed line
+  still closes (J1) with the loop's rows left where they stood,
+  and what the strip between the loop and the lifted rows next
+  to it looks like at the closed smile.
 - BARS:
   J1 the closed line: at the page's closed smile the px of the
      mouth between the lips left of x 845 at most h1b's 2 on
