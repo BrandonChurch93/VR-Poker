@@ -1,0 +1,33 @@
+THE FIRST STACKS OF HIS BET, HOW CLEAR THEY LIE, LATER (ruling B5225, 2; a print beside (T2), no bar)
+
+Read by bet_clear.mts (beside this file; it reads only), hand.whole, 9300 ticks, seeds 1987, 2, 5, 9, every tick. MEASURED, Dec 9, 2026.
+mend: scratch/hands_unit_twentyfive-betturn 8e38b91a6342fc6fac128f2bdcaf58f5705dc0fd. base: 93ed14fdd2874b44e043933ee894b2014b4ad8b8 (src as on 57c8ea0c).
+clear: the least way, mm, from the stack's rectangle as it lies to the outline of every other thing that lies on the table
+  then (the port's all, where "table", within 0.45 m of the centre; the stacks laid on it as his pile, middles within 3 mm, left out).
+rest: the tick it has lain still 10 ticks. last: the last tick it lies at that place (9300: it still lies there at the read's end).
+under 5 mm: every thing that came under 5 mm of it at any tick between, with its first and last such tick and the count.
+
+MEND 8e38b91a
+seed | stack | rest tick | at mm | clear at rest (nearest) | least of all ticks (thing, tick) | last tick | clear at last (nearest) | under 5 mm at any tick
+1987 | stack.You.14 | 1755 | (105, 65) | 6.6 (stack.Donnie.14) | 0.0 (fan.You, 5303) | 6471 | 20.6 (ranking_card) | fan.You ticks 5303 to 5375 (73 ticks), least 0.0 mm
+1987 | stack.You.12 | 7187 | (105, 65) | 6.5 (stack.Donnie.10) | 6.5 (stack.Donnie.10, 7187) | 9300 | 6.5 (stack.Donnie.10) | none
+2 | stack.You.14 | 1824 | (105, 65) | 6.5 (stack.Donnie.14) | 0.0 (card.11, 4685) | 6862 | 20.4 (ranking_card) | card.11 ticks 4685 to 4789 (105 ticks), least 0.0 mm
+2 | stack.You.13 | 7509 | (105, 65) | 6.5 (stack.Donnie.13) | 6.5 (stack.Donnie.13, 7509) | 9300 | 6.5 (stack.Donnie.13) | none
+5 | stack.You.14 | 1858 | (105, 65) | 6.5 (stack.Donnie.14) | 0.0 (card.21, 5046) | 9300 | 6.5 (stack.Donnie.14) | card.21 ticks 5046 to 5144 (99 ticks), least 0.0 mm
+9 | stack.You.14 | 1899 | (105, 65) | 6.5 (stack.Donnie.14) | 0.0 (card.19, 4993) | 7999 | 20.4 (ranking_card) | card.19 ticks 4993 to 5092 (100 ticks), least 0.0 mm
+9 | stack.Donnie.14 | 8723 | (105, 65) | 6.5 (stack.Donnie.12) | 6.5 (stack.Donnie.12, 8723) | 9300 | 6.5 (stack.Donnie.12) | none
+
+BASE 93ed14fd
+seed | stack | rest tick | at mm | clear at rest (nearest) | least of all ticks (thing, tick) | last tick | clear at last (nearest) | under 5 mm at any tick
+1987 | stack.You.14 | 1756 | (110, 45) | 7.0 (stack.Vince.14) | 0.0 (fan.You, 5304) | 6472 | 41.1 (ranking_card) | fan.You ticks 5304 to 5376 (73 ticks), least 0.0 mm
+1987 | stack.You.12 | 7190 | (110, 40) | 3.4 (stack.Vince.12) | 3.4 (stack.Vince.12, 7190) | 9300 | 3.4 (stack.Vince.12) | stack.Vince.12 ticks 7191 to 9300 (2110 ticks), least 3.4 mm
+2 | stack.You.14 | 1826 | (110, 45) | 6.9 (stack.Vince.14) | 0.0 (card.11, 4686) | 6863 | 40.9 (ranking_card) | card.11 ticks 4686 to 4790 (105 ticks), least 0.0 mm
+2 | stack.You.13 | 7511 | (110, 40) | 3.4 (stack.Vince.12) | 3.4 (stack.Vince.12, 7511) | 9300 | 3.4 (stack.Vince.12) | stack.Vince.12 ticks 7512 to 9300 (1789 ticks), least 3.4 mm
+5 | stack.You.14 | 1859 | (110, 45) | 6.9 (stack.Vince.14) | 0.0 (card.21, 5047) | 9300 | 6.9 (stack.Vince.14) | card.21 ticks 5047 to 5145 (99 ticks), least 0.0 mm
+9 | stack.You.14 | 1900 | (110, 45) | 6.9 (stack.Vince.14) | 0.0 (card.19, 4994) | 8002 | 40.9 (ranking_card) | card.19 ticks 4994 to 5093 (100 ticks), least 0.0 mm
+9 | stack.Donnie.14 | 8727 | (110, 45) | 6.9 (stack.Vince.10) | 6.9 (stack.Vince.10, 8727) | 9300 | 6.9 (stack.Vince.10) | none
+
+On the mend no stack of any man comes under 5 mm of one of the 7 at any tick; on the base stack.Vince.12 lies 3.4 mm from two of them
+from their rest to the read's end. On both, one card of his own comes over the first stack's outline for 73 to 105 ticks in four of
+the seven (fan.You on seed 1987; card.11, card.21, card.19 on seeds 2, 5, 9), its middle 2 to 3 mm from the stack's middle in height,
+the same things over the same count of ticks on the base and on the mend, one tick earlier on the mend.
