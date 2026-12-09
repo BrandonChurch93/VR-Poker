@@ -1,0 +1,6 @@
+#!/bin/bash
+# $1 = out file
+cd /home/user/workspace/VR-Poker
+cp /home/user/probes/zz_ridetrace.test.ts tests/
+{ echo "HEAD $(git rev-parse HEAD) changes $(git status --short | grep -v 'tests/zz_' | wc -l) (the probe tests/zz_ridetrace.test.ts untracked beside, sha256 $(sha256sum tests/zz_ridetrace.test.ts | cut -c1-64))"; echo "COMMAND NO_COLOR=1 npx vitest run --project unit tests/zz_ridetrace.test.ts"; echo "START $(TZ=America/Boise date '+%-I:%M:%S %p')"; NO_COLOR=1 npx vitest run --project unit tests/zz_ridetrace.test.ts 2>&1 | grep -E "^ZZT|Error|Tests  "; echo "END $(TZ=America/Boise date '+%-I:%M:%S %p')"; } > $1 2>&1
+rm tests/zz_ridetrace.test.ts

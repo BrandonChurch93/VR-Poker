@@ -1,0 +1,9 @@
+HEAD 92f33020b38d7869a0dc3ec5c5225d3f000c596f changes 0 (the probe tests/zz_rideover.test.ts untracked beside, sha256 1ada60c6fc91c4b8b916fd2ff3eee654134738eb78557ea0c69e7028dc694171)
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/zz_rideover.test.ts -t strokes
+START 4:37:20 AM
+ZZRIDE seed 1987, 0.6 m/s, place 0: stack.You.14 (stack); lies with the cards at (-144.81, 126.86) mm; with no card at (-136.71, 115.45); its heading (-0.3225, -0.9466); past its line with no card false, with the cards false; the row's place on (-144.60, 92.30), 24.46 mm on, free by the row's reckoning true (in the way: ""); the row's place back (-44.79, 385.28), 285.05 mm back, free true (in the way: ""); the row asks on; from the place on 34.56 mm, from the place back 277.10 mm, from its place with no card 13.99 mm.
+ZZRIDE   nearest things, outline to outline, mm: where it lies: stack.You.10 0.00, stack.You.12 0.00, ranking_card 5.00, stack.You.8 13.90 | at the row's place on: stack.You.10 0.00, stack.You.12 0.00, ranking_card 5.00, stack.You.4 34.92 | at the row's place back: house_card 5.00, roll.You.0 52.47, stack.You.1 83.56, stack.You.9 83.74 | at its place with no card (the cards there): ranking_card 0.00, stack.You.10 0.00, stack.You.12 0.00, stack.You.8 23.89
+ZZRIDE   the keys lie at (-413.50, 208.60) mm, table; letGoRule on the thing: none; data: {"rest":6,"on":"felt","spot":"pile","pile":0,"path":false,"lastHitTick":28,"lastHitOn":"ashtray","edge":"","lastLandTick":43,"lastLandOn":"felt"}
+AssertionError: seed 1987, 0.6 m/s, place 0: stack.You.14 from the first place 5 mm clear of the cards on along its heading, mm: expected 34.56298854639735 to be less than or equal to 0.05
+      Tests  1 failed | 5 skipped (6)
+END 4:37:24 AM

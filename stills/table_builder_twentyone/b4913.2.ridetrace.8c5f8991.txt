@@ -1,0 +1,43 @@
+HEAD 8c5f8991e7ac47bacc568987056b33e36c912a5c changes 0 (the probe tests/zz_ridetrace.test.ts untracked beside, sha256 2fa793438d6df6338c18f898bbb29de4b57209b836ec44b2055b68b603124a60)
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/zz_ridetrace.test.ts
+START 4:38:51 AM
+ZZT WITH NEITHER CARD: seed 1987, 0.6 m/s, place 0 at (-327.46, 287.82) mm, 8 stacks (stack.You.0, stack.You.2, stack.You.4, stack.You.6, stack.You.8, stack.You.10, stack.You.12, stack.You.14); the hand goes from (-410.08, 360.44) along (0.7511, -0.6602) to (-75.11, 66.02); the keys at (-390.00, 200.00), 10.99 mm from the pile's lowest stack's outline
+ZZT   the stroke 45 ticks; at rest after 56 ticks. Every thing that moved 0.1 mm or more, in the order it first moved:
+ZZT   stack.You.0: the nearest it came, outline to outline, to things not of its pile over the whole run: You's pile 1 1.87 mm at tick 1, ashtray 3.00 mm at tick 13, keys 3.12 mm at tick 9, roll.You.0 7.45 mm at tick 13; to the keys 3.12 mm at tick 9
+ZZT   stack.You.0: first moved at stroke tick 5; from (-327.76, 288.23) to (-278.90, 253.50) mm, 59.95 mm, table; met: nothing named
+ZZT   stack.You.2: the nearest it came, outline to outline, to things not of its pile over the whole run: You's pile 1 1.78 mm at tick 1, ashtray 3.00 mm at tick 13, keys 3.18 mm at tick 6, roll.You.0 7.06 mm at tick 11; to the keys 3.18 mm at tick 6
+ZZT   stack.You.2: first moved at stroke tick 5; from (-326.67, 288.34) to (-278.81, 253.49) mm, 59.20 mm, table; met: nothing named
+ZZT   stack.You.4: the nearest it came, outline to outline, to things not of its pile over the whole run: keys 0.00 mm at tick 7, Vince's pile 1 0.00 mm at tick 16, You's pile 1 2.71 mm at tick 1, ashtray 3.17 mm at tick 16; to the keys 0.00 mm at tick 7
+ZZT   stack.You.4: first moved at stroke tick 5; from (-327.27, 287.40) to (-293.84, 192.06) mm, 101.04 mm, table; met: nothing named
+ZZT   stack.You.6: the nearest it came, outline to outline, to things not of its pile over the whole run: keys 0.00 mm at tick 7, Vince's pile 1 0.00 mm at tick 16, ashtray 1.95 mm at tick 21, You's pile 1 2.27 mm at tick 1; to the keys 0.00 mm at tick 7
+ZZT   stack.You.6: first moved at stroke tick 5; from (-327.29, 287.83) to (-291.09, 186.08) mm, 108.00 mm, table; met: nothing named
+ZZT   stack.You.8: the nearest it came, outline to outline, to things not of its pile over the whole run: keys 0.00 mm at tick 7, Vince's pile 1 0.00 mm at tick 16, You's pile 1 2.48 mm at tick 1, ashtray 2.73 mm at tick 17; to the keys 0.00 mm at tick 7
+ZZT   stack.You.8: first moved at stroke tick 5; from (-327.34, 287.63) to (-293.75, 185.56) mm, 107.46 mm, table; met: nothing named
+ZZT   stack.You.10: the nearest it came, outline to outline, to things not of its pile over the whole run: keys 0.00 mm at tick 7, ashtray 0.00 mm at tick 12, Vince's pile 1 0.00 mm at tick 18, You's pile 1 1.96 mm at tick 1; to the keys 0.00 mm at tick 7
+ZZT   stack.You.10: first moved at stroke tick 5; from (-327.47, 288.14) to (-246.24, 116.24) mm, 190.13 mm, table; met: nothing named
+ZZT   stack.You.12: the nearest it came, outline to outline, to things not of its pile over the whole run: keys 0.00 mm at tick 7, ashtray 0.00 mm at tick 12, Vince's pile 1 0.00 mm at tick 18, You's pile 1 2.92 mm at tick 1; to the keys 0.00 mm at tick 7
+ZZT   stack.You.12: first moved at stroke tick 5; from (-327.95, 287.16) to (-247.25, 111.25) mm, 193.54 mm, table; met: nothing named
+ZZT   stack.You.14: the nearest it came, outline to outline, to things not of its pile over the whole run: keys 0.00 mm at tick 7, ashtray 0.00 mm at tick 12, Vince's pile 1 0.00 mm at tick 18, You's pile 1 2.27 mm at tick 1; to the keys 0.00 mm at tick 7
+ZZT   stack.You.14: first moved at stroke tick 5; from (-327.94, 287.83) to (-164.38, 106.15) mm, 244.46 mm, table; met: nothing named
+ZZT   ashtray: first moved at stroke tick 21; from (-152.00, 182.00) to (22.19, 28.89) mm, 231.92 mm, table; met: nothing named
+ZZT WITH THE TWO CARDS: seed 1987, 0.6 m/s, place 0 at (-327.46, 287.82) mm, 8 stacks (stack.You.0, stack.You.2, stack.You.4, stack.You.6, stack.You.8, stack.You.10, stack.You.12, stack.You.14); the hand goes from (-410.08, 360.44) along (0.7511, -0.6602) to (-75.11, 66.02); the keys at (-390.00, 200.00), 10.99 mm from the pile's lowest stack's outline
+ZZT   the stroke 45 ticks; at rest after 56 ticks. Every thing that moved 0.1 mm or more, in the order it first moved:
+ZZT   stack.You.0: the nearest it came, outline to outline, to things not of its pile over the whole run: You's pile 1 1.87 mm at tick 1, ashtray 3.00 mm at tick 13, keys 3.12 mm at tick 9, roll.You.0 7.45 mm at tick 13; to the keys 3.12 mm at tick 9
+ZZT   stack.You.0: first moved at stroke tick 5; from (-327.76, 288.23) to (-278.90, 253.50) mm, 59.95 mm, table; met: nothing named
+ZZT   stack.You.2: the nearest it came, outline to outline, to things not of its pile over the whole run: You's pile 1 1.78 mm at tick 1, ashtray 3.00 mm at tick 13, keys 3.18 mm at tick 6, roll.You.0 7.06 mm at tick 11; to the keys 3.18 mm at tick 6
+ZZT   stack.You.2: first moved at stroke tick 5; from (-326.67, 288.34) to (-278.81, 253.49) mm, 59.20 mm, table; met: nothing named
+ZZT   stack.You.4: the nearest it came, outline to outline, to things not of its pile over the whole run: keys 0.00 mm at tick 7, Vince's pile 1 0.00 mm at tick 16, You's pile 1 2.71 mm at tick 1, ashtray 3.17 mm at tick 16; to the keys 0.00 mm at tick 7
+ZZT   stack.You.4: first moved at stroke tick 5; from (-327.27, 287.40) to (-293.84, 192.06) mm, 101.04 mm, table; met: nothing named
+ZZT   stack.You.6: the nearest it came, outline to outline, to things not of its pile over the whole run: keys 0.00 mm at tick 7, Vince's pile 1 0.00 mm at tick 16, ashtray 1.95 mm at tick 21, You's pile 1 2.27 mm at tick 1; to the keys 0.00 mm at tick 7
+ZZT   stack.You.6: first moved at stroke tick 5; from (-327.29, 287.83) to (-291.09, 186.08) mm, 108.00 mm, table; met: nothing named
+ZZT   stack.You.8: the nearest it came, outline to outline, to things not of its pile over the whole run: keys 0.00 mm at tick 7, Vince's pile 1 0.00 mm at tick 16, You's pile 1 2.48 mm at tick 1, ashtray 2.73 mm at tick 17; to the keys 0.00 mm at tick 7
+ZZT   stack.You.8: first moved at stroke tick 5; from (-327.34, 287.63) to (-293.75, 185.56) mm, 107.46 mm, table; met: nothing named
+ZZT   stack.You.10: the nearest it came, outline to outline, to things not of its pile over the whole run: keys 0.00 mm at tick 7, ashtray 0.00 mm at tick 12, Vince's pile 1 0.00 mm at tick 18, You's pile 1 1.96 mm at tick 1; to the keys 0.00 mm at tick 7
+ZZT   stack.You.10: first moved at stroke tick 5; from (-327.47, 288.14) to (-246.24, 116.24) mm, 190.13 mm, table; met: nothing named
+ZZT   stack.You.12: the nearest it came, outline to outline, to things not of its pile over the whole run: keys 0.00 mm at tick 7, ashtray 0.00 mm at tick 12, Vince's pile 1 0.00 mm at tick 18, You's pile 1 2.92 mm at tick 1; to the keys 0.00 mm at tick 7
+ZZT   stack.You.12: first moved at stroke tick 5; from (-327.95, 287.16) to (-247.25, 111.25) mm, 193.54 mm, table; met: nothing named
+ZZT   stack.You.14: the nearest it came, outline to outline, to things not of its pile over the whole run: keys 0.00 mm at tick 7, ashtray 0.00 mm at tick 12, Vince's pile 1 0.00 mm at tick 18, You's pile 1 2.27 mm at tick 1; to the keys 0.00 mm at tick 7
+ZZT   stack.You.14: first moved at stroke tick 5; from (-327.94, 287.83) to (-164.38, 106.15) mm, 244.46 mm, table; met: nothing named
+ZZT   ashtray: first moved at stroke tick 21; from (-152.00, 182.00) to (22.19, 28.89) mm, 231.92 mm, table; met: nothing named
+      Tests  1 passed (1)
+END 4:38:54 AM
