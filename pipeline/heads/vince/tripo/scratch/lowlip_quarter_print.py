@@ -6,8 +6,8 @@ The opening's form row (opening_form_row.py, lead's B4122 (2)) reads on the plac
 on film and 58 to 60 over 78 on rough (left quarter over middle 0.85 and 0.77; the copy 0.91); outline_points.py found
 rough's lowest row 4 px over film's at the left quarter. This print asks where in the file that stands.
 HOW: each tier is laid with the faces' own laugh (src/faces/live.ts LAUGH_MIX_BY_MAN.Vince of the merge 6ec74b97, hold
-and pulse summed; the row's still is of the film file laugh-v1's frame, whose weights are not these to the last
-digit) and looked at twice: from the still's eye (at_still.proj, 1280 by 720, in px; the head's place is a dump's and is
+and pulse summed; the row's still is the page's at line C6.21, face laugh, and that the page lays just these weights
+there is not read here: the still's own rows printed beside this print's are the check) and looked at twice: from the still's eye (at_still.proj, 1280 by 720, in px; the head's place is a dump's and is
 STATED by it) and from straight ahead (in mm). The showing skin
 (part 0 without extras.skinBehindTheLips; of it what stands no more than BACK mm behind the lips' line's hindmost
 point, so the back of the head is not in it) is laid in cells of CELL mm (CELL px from the still's eye); the opening is the piece of cells no showing
