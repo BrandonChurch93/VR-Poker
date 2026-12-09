@@ -1,0 +1,538 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/fitted_files_rest_rows_equal.py",
+ "toolSha256": "c0f6373026c5d736866eae554d11f178b6a15e8e5a943724ba73cb9210ca1fe9",
+ "how": "FOR EACH PAIR and each node that holds a mesh (by the node's name), each draw of it: the rows that differ in every attribute\n(POSITION, NORMAL, the paint coordinates and the rest), whether the triangles' rows are equal, and for every shape the rows\nwhose POSITION differs with the greatest difference in mm. Beside: the nodes' own lines (place, turn, size, children) equal or\nnot, and the count of pictures whose bytes differ. AT REST the page lays no shape, so two files that differ in shapes' rows\nalone draw the same rest: that sentence is the reader's rule, not a measure of a still. numpy; glbio.py.",
+ "says": "trial f1 (not landed): what differs between f1p and f1o, raw and fitted, and between f1p and the standing rough fitted",
+ "pairs": [
+  {
+   "pair": "f1pRawAgainstF1o",
+   "a": {
+    "file": "f1o.rough.glb",
+    "sha256": "dbb2e04bb8e08d91fad8478258f3a1f8eb856f087b0f929851ac60bebdd5a97b",
+    "bytes": 3535432
+   },
+   "b": {
+    "file": "f1p.rough.glb",
+    "sha256": "284b66f6f17595a37e5bf1aa14e3a79f211bbd2f28859c33eee1c640ad840178",
+    "bytes": 3536276
+   },
+   "nodesOwnLinesEqual": true,
+   "picturesWhoseBytesDiffer": 1,
+   "thingsThatDifferOtherThanShapesRows": 1,
+   "shapesThatDiffer": 0,
+   "meshes": [
+    {
+     "node": "eyeball_L",
+     "draw": 0,
+     "points": 110,
+     "rowsThatDifferByAttribute": {
+      "COLOR_0": 0,
+      "NORMAL": 0,
+      "POSITION": 0
+     },
+     "trianglesRowsEqual": true,
+     "shapes": 0,
+     "shapesThatDiffer": []
+    },
+    {
+     "node": "eyeball_R",
+     "draw": 0,
+     "points": 110,
+     "rowsThatDifferByAttribute": {
+      "COLOR_0": 0,
+      "NORMAL": 0,
+      "POSITION": 0
+     },
+     "trianglesRowsEqual": true,
+     "shapes": 0,
+     "shapesThatDiffer": []
+    },
+    {
+     "node": "head",
+     "draw": 0,
+     "points": 6677,
+     "rowsThatDifferByAttribute": {
+      "COLOR_0": 0,
+      "NORMAL": 0,
+      "POSITION": 0,
+      "TEXCOORD_0": 0,
+      "_FLOW": 0,
+      "_FLOWG": 0,
+      "_PART": 0
+     },
+     "trianglesRowsEqual": true,
+     "shapes": 57,
+     "shapesThatDiffer": []
+    },
+    {
+     "node": "mouth",
+     "draw": 0,
+     "points": 868,
+     "rowsThatDifferByAttribute": {
+      "COLOR_0": 0,
+      "NORMAL": 0,
+      "POSITION": 0,
+      "_PART": 0
+     },
+     "trianglesRowsEqual": true,
+     "shapes": 15,
+     "shapesThatDiffer": []
+    }
+   ]
+  },
+  {
+   "pair": "f1pFittedAgainstF1o",
+   "a": {
+    "file": "f1o.n.rough.glb",
+    "sha256": "1ec4da21f031dc568d9b3a2654466eb5a033eb7e84d09ebc0f8b4586a0db5865",
+    "bytes": 3474404
+   },
+   "b": {
+    "file": "f1p.n.rough.glb",
+    "sha256": "9e450e7731da65c01c7347f16416290f0b3a5dc09ee7b31ef444a0c744f302d9",
+    "bytes": 3475248
+   },
+   "nodesOwnLinesEqual": true,
+   "picturesWhoseBytesDiffer": 1,
+   "thingsThatDifferOtherThanShapesRows": 1,
+   "shapesThatDiffer": 0,
+   "meshes": [
+    {
+     "node": "eyeball_L",
+     "draw": 0,
+     "points": 110,
+     "rowsThatDifferByAttribute": {
+      "COLOR_0": 0,
+      "NORMAL": 0,
+      "POSITION": 0
+     },
+     "trianglesRowsEqual": true,
+     "shapes": 0,
+     "shapesThatDiffer": []
+    },
+    {
+     "node": "eyeball_R",
+     "draw": 0,
+     "points": 110,
+     "rowsThatDifferByAttribute": {
+      "COLOR_0": 0,
+      "NORMAL": 0,
+      "POSITION": 0
+     },
+     "trianglesRowsEqual": true,
+     "shapes": 0,
+     "shapesThatDiffer": []
+    },
+    {
+     "node": "head",
+     "draw": 0,
+     "points": 6785,
+     "rowsThatDifferByAttribute": {
+      "COLOR_0": 0,
+      "NORMAL": 0,
+      "POSITION": 0,
+      "TEXCOORD_0": 0,
+      "_FLOW": 0,
+      "_FLOWG": 0,
+      "_PART": 0
+     },
+     "trianglesRowsEqual": true,
+     "shapes": 57,
+     "shapesThatDiffer": []
+    },
+    {
+     "node": "teeth_lower",
+     "draw": 0,
+     "points": 154,
+     "rowsThatDifferByAttribute": {
+      "COLOR_0": 0,
+      "NORMAL": 0,
+      "POSITION": 0,
+      "TEXCOORD_0": 0,
+      "_FLOW": 0,
+      "_FLOWG": 0
+     },
+     "trianglesRowsEqual": true,
+     "shapes": 16,
+     "shapesThatDiffer": []
+    },
+    {
+     "node": "teeth_upper",
+     "draw": 0,
+     "points": 154,
+     "rowsThatDifferByAttribute": {
+      "COLOR_0": 0,
+      "NORMAL": 0,
+      "POSITION": 0,
+      "TEXCOORD_0": 0,
+      "_FLOW": 0,
+      "_FLOWG": 0
+     },
+     "trianglesRowsEqual": true,
+     "shapes": 2,
+     "shapesThatDiffer": []
+    }
+   ]
+  },
+  {
+   "pair": "f1pFittedAgainstStanding",
+   "a": {
+    "file": "w7.n.rough.glb",
+    "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+    "bytes": 3489212
+   },
+   "b": {
+    "file": "f1p.n.rough.glb",
+    "sha256": "9e450e7731da65c01c7347f16416290f0b3a5dc09ee7b31ef444a0c744f302d9",
+    "bytes": 3475248
+   },
+   "nodesOwnLinesEqual": false,
+   "picturesWhoseBytesDiffer": 1,
+   "thingsThatDifferOtherThanShapesRows": 5,
+   "shapesThatDiffer": 52,
+   "meshes": [
+    {
+     "node": "eyeball_L",
+     "draw": 0,
+     "points": 110,
+     "rowsThatDifferByAttribute": {
+      "COLOR_0": 0,
+      "NORMAL": 0,
+      "POSITION": 0
+     },
+     "trianglesRowsEqual": true,
+     "shapes": 0,
+     "shapesThatDiffer": []
+    },
+    {
+     "node": "eyeball_R",
+     "draw": 0,
+     "points": 110,
+     "rowsThatDifferByAttribute": {
+      "COLOR_0": 0,
+      "NORMAL": 0,
+      "POSITION": 0
+     },
+     "trianglesRowsEqual": true,
+     "shapes": 0,
+     "shapesThatDiffer": []
+    },
+    {
+     "node": "head",
+     "draw": 0,
+     "points": 6785,
+     "rowsThatDifferByAttribute": {
+      "COLOR_0": 0,
+      "NORMAL": 75,
+      "POSITION": 277,
+      "TEXCOORD_0": 5,
+      "_FLOW": 0,
+      "_FLOWG": 0,
+      "_PART": 0
+     },
+     "trianglesRowsEqual": true,
+     "shapes": 57,
+     "shapesThatDiffer": [
+      {
+       "shape": "jawOpen",
+       "rowsThatDiffer": 373,
+       "greatestMm": 0.695
+      },
+      {
+       "shape": "mouthFunnel",
+       "rowsThatDiffer": 8,
+       "greatestMm": 0.012
+      },
+      {
+       "shape": "mouthPucker",
+       "rowsThatDiffer": 8,
+       "greatestMm": 0.004
+      },
+      {
+       "shape": "mouthLeft",
+       "rowsThatDiffer": 9,
+       "greatestMm": 0.005
+      },
+      {
+       "shape": "mouthSmileLeft",
+       "rowsThatDiffer": 9,
+       "greatestMm": 0.013
+      },
+      {
+       "shape": "mouthSmileRight",
+       "rowsThatDiffer": 9,
+       "greatestMm": 0.003
+      },
+      {
+       "shape": "mouthFrownLeft",
+       "rowsThatDiffer": 8,
+       "greatestMm": 0.006
+      },
+      {
+       "shape": "mouthFrownRight",
+       "rowsThatDiffer": 8,
+       "greatestMm": 0.001
+      },
+      {
+       "shape": "mouthStretchLeft",
+       "rowsThatDiffer": 8,
+       "greatestMm": 0.006
+      },
+      {
+       "shape": "mouthStretchRight",
+       "rowsThatDiffer": 8,
+       "greatestMm": 0.002
+      },
+      {
+       "shape": "mouthRollLower",
+       "rowsThatDiffer": 8,
+       "greatestMm": 0.002
+      },
+      {
+       "shape": "mouthRollUpper",
+       "rowsThatDiffer": 4,
+       "greatestMm": 0.002
+      },
+      {
+       "shape": "mouthShrugLower",
+       "rowsThatDiffer": 8,
+       "greatestMm": 0.011
+      },
+      {
+       "shape": "mouthShrugUpper",
+       "rowsThatDiffer": 2,
+       "greatestMm": 0.0
+      },
+      {
+       "shape": "mouthPressLeft",
+       "rowsThatDiffer": 7,
+       "greatestMm": 0.001
+      },
+      {
+       "shape": "mouthPressRight",
+       "rowsThatDiffer": 7,
+       "greatestMm": 0.001
+      },
+      {
+       "shape": "mouthLowerDownLeft",
+       "rowsThatDiffer": 8,
+       "greatestMm": 0.004
+      },
+      {
+       "shape": "mouthLowerDownRight",
+       "rowsThatDiffer": 7,
+       "greatestMm": 0.003
+      },
+      {
+       "shape": "mouthUpperUpLeft",
+       "rowsThatDiffer": 7,
+       "greatestMm": 0.004
+      },
+      {
+       "shape": "mouthUpperUpRight",
+       "rowsThatDiffer": 6,
+       "greatestMm": 0.001
+      },
+      {
+       "shape": "cheekSquintLeft",
+       "rowsThatDiffer": 5,
+       "greatestMm": 0.001
+      },
+      {
+       "shape": "cheekSquintRight",
+       "rowsThatDiffer": 5,
+       "greatestMm": 0.0
+      },
+      {
+       "shape": "noseSneerLeft",
+       "rowsThatDiffer": 9,
+       "greatestMm": 0.01
+      },
+      {
+       "shape": "noseSneerRight",
+       "rowsThatDiffer": 8,
+       "greatestMm": 0.002
+      },
+      {
+       "shape": "viseme_PP",
+       "rowsThatDiffer": 137,
+       "greatestMm": 0.002
+      },
+      {
+       "shape": "viseme_FF",
+       "rowsThatDiffer": 8,
+       "greatestMm": 0.002
+      },
+      {
+       "shape": "viseme_TH",
+       "rowsThatDiffer": 137,
+       "greatestMm": 0.005
+      },
+      {
+       "shape": "viseme_DD",
+       "rowsThatDiffer": 137,
+       "greatestMm": 0.004
+      },
+      {
+       "shape": "viseme_kk",
+       "rowsThatDiffer": 137,
+       "greatestMm": 0.003
+      },
+      {
+       "shape": "viseme_CH",
+       "rowsThatDiffer": 137,
+       "greatestMm": 0.01
+      },
+      {
+       "shape": "viseme_SS",
+       "rowsThatDiffer": 137,
+       "greatestMm": 0.004
+      },
+      {
+       "shape": "viseme_nn",
+       "rowsThatDiffer": 137,
+       "greatestMm": 0.002
+      },
+      {
+       "shape": "viseme_RR",
+       "rowsThatDiffer": 137,
+       "greatestMm": 0.007
+      },
+      {
+       "shape": "viseme_aa",
+       "rowsThatDiffer": 137,
+       "greatestMm": 0.012
+      },
+      {
+       "shape": "viseme_E",
+       "rowsThatDiffer": 138,
+       "greatestMm": 0.006
+      },
+      {
+       "shape": "viseme_I",
+       "rowsThatDiffer": 137,
+       "greatestMm": 0.005
+      },
+      {
+       "shape": "viseme_O",
+       "rowsThatDiffer": 137,
+       "greatestMm": 0.012
+      },
+      {
+       "shape": "viseme_U",
+       "rowsThatDiffer": 137,
+       "greatestMm": 0.008
+      }
+     ]
+    },
+    {
+     "node": "teeth_lower",
+     "draw": 0,
+     "points": 154,
+     "rowsThatDifferByAttribute": {
+      "COLOR_0": 0,
+      "NORMAL": 0,
+      "POSITION": 0,
+      "TEXCOORD_0": 0,
+      "_FLOW": 0,
+      "_FLOWG": 0
+     },
+     "trianglesRowsEqual": true,
+     "shapes": 16,
+     "shapesThatDiffer": [
+      {
+       "shape": "jawOpen",
+       "rowsThatDiffer": 154,
+       "greatestMm": 0.001
+      },
+      {
+       "shape": "viseme_PP",
+       "rowsThatDiffer": 154,
+       "greatestMm": 0.0
+      },
+      {
+       "shape": "viseme_TH",
+       "rowsThatDiffer": 154,
+       "greatestMm": 0.0
+      },
+      {
+       "shape": "viseme_DD",
+       "rowsThatDiffer": 154,
+       "greatestMm": 0.0
+      },
+      {
+       "shape": "viseme_kk",
+       "rowsThatDiffer": 154,
+       "greatestMm": 0.0
+      },
+      {
+       "shape": "viseme_CH",
+       "rowsThatDiffer": 154,
+       "greatestMm": 0.0
+      },
+      {
+       "shape": "viseme_SS",
+       "rowsThatDiffer": 154,
+       "greatestMm": 0.0
+      },
+      {
+       "shape": "viseme_nn",
+       "rowsThatDiffer": 154,
+       "greatestMm": 0.0
+      },
+      {
+       "shape": "viseme_RR",
+       "rowsThatDiffer": 154,
+       "greatestMm": 0.0
+      },
+      {
+       "shape": "viseme_aa",
+       "rowsThatDiffer": 154,
+       "greatestMm": 0.001
+      },
+      {
+       "shape": "viseme_E",
+       "rowsThatDiffer": 154,
+       "greatestMm": 0.0
+      },
+      {
+       "shape": "viseme_I",
+       "rowsThatDiffer": 154,
+       "greatestMm": 0.0
+      },
+      {
+       "shape": "viseme_O",
+       "rowsThatDiffer": 154,
+       "greatestMm": 0.0
+      },
+      {
+       "shape": "viseme_U",
+       "rowsThatDiffer": 154,
+       "greatestMm": 0.0
+      }
+     ]
+    },
+    {
+     "node": "teeth_upper",
+     "draw": 0,
+     "points": 154,
+     "rowsThatDifferByAttribute": {
+      "COLOR_0": 0,
+      "NORMAL": 0,
+      "POSITION": 0,
+      "TEXCOORD_0": 0,
+      "_FLOW": 0,
+      "_FLOWG": 0
+     },
+     "trianglesRowsEqual": true,
+     "shapes": 2,
+     "shapesThatDiffer": []
+    }
+   ]
+  }
+ ],
+ "checkout": {
+  "commit": "4d7ec7f1ce6862356ae7cc8a2204c08eeb00052d",
+  "filesThatDifferFromTheCommit": 0
+ }
+}

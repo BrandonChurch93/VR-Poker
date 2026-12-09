@@ -1,0 +1,49 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/narrow_strips_shape_at_a_place.py",
+ "toolSha256": "b31689ac20ef15a3fd76c9ecc1b5367fa6c3e6433e114041ae8cf4584a1200c0",
+ "how": "The skin: the first fit.linings.trianglesThatOwnTexels triangles of the head draw (TIER.json must name the file's sha256). A\nNARROW STRIP: a skin triangle whose width at rest (twice its area over its longest edge) is under --thin-mm; one WITH A NORMAL\nOFF carries a point's rest normal over 30 deg from its own flat (0-long normals not counted): line_px_triangles_shape.py's two\nmeasures. FOR EACH HEAD AND PLACE, over the skin triangles whose middle lies within --within mm of the place: the triangles and\ntheir area; the narrow strips, and those with a normal off: how many, their area in all in mm2, the median and greatest of\ntheir longest edge in mm, the median width in mm; and THE FOLD of each strip with a normal off: the greatest angle in deg\nbetween its flat and the flat of a skin triangle that is NOT narrow and shares one of its edges (points at one place being\none): the median, how many over 30, 60 and 90 deg, and how many have no such neighbour. numpy, glbio.py (one folder up).",
+ "says": "trial f1 (not landed), kind f1p, the raw rough file, the picture-right corner at rest; bar 3: folds over 60 degrees 0. The sidecar is e1d's with the sha256 put to this file's",
+ "thinMm": 1.0,
+ "heads": {
+  "f1p": {
+   "file": "f1p.rough.glb",
+   "sha256": "284b66f6f17595a37e5bf1aa14e3a79f211bbd2f28859c33eee1c640ad840178",
+   "places": {
+    "right": {
+     "atMm": [
+      38.0,
+      -90.6,
+      16.2
+     ],
+     "withinMm": 10.0,
+     "skinTriangles": 92,
+     "skinAreaMm2": 430.0,
+     "narrow": {
+      "triangles": 43,
+      "areaMm2": 51.2
+     },
+     "narrowWithANormalOff": {
+      "triangles": 31,
+      "areaMm2": 34.5,
+      "longestEdgeMm": {
+       "median": 4.36,
+       "greatest": 9.1
+      },
+      "medianWidthMm": 0.59,
+      "foldFromAWiderNeighbourDeg": {
+       "median": 28.49,
+       "over30": 8,
+       "over60": 3,
+       "over90": 2,
+       "withNoWiderNeighbour": 14
+      }
+     }
+    }
+   }
+  }
+ },
+ "checkout": {
+  "commit": "4d7ec7f1ce6862356ae7cc8a2204c08eeb00052d",
+  "filesThatDifferFromTheCommit": 0
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/normal_picture_texels_take_another_files_under_triangles.py",
+ "toolSha256": "84fb719d6b341430720e68aebbfa56c83515416032357798fc7c54bd66eaf89c",
+ "how": "The three files' head draws must have the same count of points and the same triangles' rows (the tool stops if not), and the\nnormal picture must be an RGB PNG of one size in BASE and FROM. THE STATE of a point of BASE, by its rest place and rest normal\ntogether: 'opened again' = equal to FROM's and not to CARRIED's; 'kept' = equal to CARRIED's and not to FROM's; 'never moved' =\nequal to both; 'neither'. THE TRIANGLES TAKEN: those with at least one point 'opened again', no point 'kept' or 'neither', and\nthe same paint coordinates on their three points in BASE and FROM: every point of theirs stands as in FROM. Each is drawn into\na mask in the picture's texels (a point at u W - 0.5, v H - 0.5, filled with its outline) and the mask is grown by 1 texel, as\nrest_normals_and_normal_map_eased_at_a_corner.py laid its own. EVERY TEXEL OF THE MASK takes FROM's texel. The picture is\nwritten again as PNG and the buffer packed anew. NOTHING ELSE is written: no point, no normal, no paint coordinate, no shape,\nno other picture. COUNTED: the triangles taken, the mask's texels, the texels changed, those of them that a triangle with a\n'kept' point also covers (by its own filled outline, not grown), and the texels of the picture that still differ from FROM's\nbefore and after. It never writes BASE, FROM or CARRIED. numpy, PIL; glbio.py, glbedit.py.",
+ "landed": false,
+ "base": {
+  "file": "f1o.rough.glb",
+  "sha256": "dbb2e04bb8e08d91fad8478258f3a1f8eb856f087b0f929851ac60bebdd5a97b",
+  "bytes": 3535432
+ },
+ "from": {
+  "file": "w7.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+  "bytes": 3550244
+ },
+ "carried": {
+  "file": "e1d.rough.glb",
+  "sha256": "230a6363e3220ee7d46fc3a6e87d0b65d7a54986d51bcca76c7985cac3ad3c6b",
+  "bytes": 3535432
+ },
+ "out": {
+  "file": "f1p.rough.glb",
+  "sha256": "284b66f6f17595a37e5bf1aa14e3a79f211bbd2f28859c33eee1c640ad840178",
+  "bytes": 3536276
+ },
+ "pointsByState": {
+  "openedAgain": 23,
+  "kept": 68,
+  "neither": 0,
+  "neverMoved": 6586
+ },
+ "trianglesWithAnOpenedPointAndNoKeptPoint": 22,
+ "ofThemNotTakenForTheirPaintCoordinatesDiffer": 0,
+ "trianglesTaken": 22,
+ "trianglesTakenRows": [
+  1106,
+  1107,
+  1178,
+  1185,
+  1257,
+  3920,
+  3928,
+  3929,
+  3930,
+  3931,
+  3939,
+  3940,
+  3941,
+  3961,
+  3962,
+  3963,
+  4021,
+  4022,
+  4030,
+  4031,
+  6465,
+  6466
+ ],
+ "picture": {
+  "image": "donnie_clay_face-normal.rough",
+  "size": [
+   1024,
+   1024
+  ],
+  "texelsOfTheMask": 366,
+  "texelsChanged": 365,
+  "ofThemAlsoCoveredByATriangleWithAKeptPoint": 162,
+  "texelsThatDifferFromFROMBefore": 3097,
+  "texelsThatDifferFromFROMAfter": 2732,
+  "bytesBefore": 884787,
+  "bytesAfter": 885631,
+  "sha256After": "3d0f2ba33a7f83d283de1294dbc699b33ac3aabbed4bcc1414987db987a68617"
+ },
+ "bufferViewsOtherThanThePicturesThatDiffer": [],
+ "checkout": {
+  "commit": "4d7ec7f1ce6862356ae7cc8a2204c08eeb00052d",
+  "filesThatDifferFromTheCommit": 0
+ }
+}
