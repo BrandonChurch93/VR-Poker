@@ -1,0 +1,6 @@
+underLineAt 0.5; cues laid "under the line" in script/moments.json: 3
+{"cue":"D2.r01","speaker":"Vince","text":"a long slow breath out","kind":"cue","sound_id":"F1.27","moment":"D2.m01","under":"D2.02","underSpeaker":"Sal","cueSeconds":1.7,"cueSoundEnds":1.7,"lineSeconds":3.09,"lineTicks":185,"cueTicks":102,"beginsAt":93,"endsAfterLineBy":10,"roomTicks":92,"roomSeconds":1.533}
+{"cue":"D2.r02","speaker":"Sal","text":"a short laugh through the nose","kind":"cue","sound_id":"F1.01","moment":"D2.m02","under":"D2.33","underSpeaker":"Donnie","cueSeconds":1.74,"cueSoundEnds":1.62,"lineSeconds":3.095,"lineTicks":186,"cueTicks":104,"beginsAt":93,"endsAfterLineBy":11,"roomTicks":93,"roomSeconds":1.55}
+{"cue":"D2.r04","speaker":"Vince","text":"one breath out through the nose","kind":"cue","sound_id":"F1.17","moment":"D2.m04","under":"D2.78","underSpeaker":"Donnie","cueSeconds":0.74,"cueSoundEnds":0.74,"lineSeconds":1.95,"lineTicks":117,"cueTicks":44,"beginsAt":59,"endsAfterLineBy":-14,"roomTicks":58,"roomSeconds":0.967}
+end after their line: 2: D2.r01 under D2.02 by 10 ticks; D2.r02 under D2.33 by 11 ticks
+no file of their own in the manifest: none
