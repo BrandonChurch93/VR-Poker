@@ -1,0 +1,55 @@
+{
+ "what": "the paint trial's film of paint_strip.py: his_colour's texels in the lower lip's strip raised in green and blue; nothing else changes; rough copied as it is",
+ "commit": "ae586cccae8b91da24902f09447e3eb61c8dda94",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "base": "/dev/shm/vh/pairs/ne",
+ "rule": {
+  "overFace": 0.01,
+  "wFrom": 0.2,
+  "wFull": 0.6,
+  "gutter": 2,
+  "rounds": 4,
+  "passes": 12,
+  "mostStep": 2,
+  "keep": 4.0,
+  "free": 0.02,
+  "mostLift": 60,
+  "filmBound": 10000000,
+  "rows": [
+   -2,
+   -1
+  ],
+  "faceRow": 4,
+  "bar": 0.03,
+  "mostChange": 8
+ },
+ "goalShare": 0.377,
+ "texelsAsked": 2668,
+ "blocks16Changed": 89,
+ "texelsThatReadOtherwise": 18355,
+ "pictureBytesBeforeAndAfter": [
+  365762,
+  367246
+ ],
+ "fileBytesBeforeAndAfter": [
+  9989532,
+  9991016
+ ],
+ "gitBlobBeforeAndAfter": [
+  "72111dd267045354bc5684d048816b2779a702a1",
+  "b5720ca300c12a2bda1fd41fc07dc2539848df65"
+ ],
+ "sha256After": "d38a6995b463c4aeb2536843e9d1d8ffd8e11a86c8b812874ca0690bd1c7f534",
+ "forecastBars": {
+  "L1 row -2": false,
+  "M1 row -2": true,
+  "M2 row -2": true,
+  "L1 row -1": true,
+  "M1 row -1": true,
+  "M2 row -1": true,
+  "L2": false,
+  "M3": false
+ },
+ "drawnBars": null
+}
