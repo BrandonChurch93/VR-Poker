@@ -78,7 +78,7 @@ export const scriptFor = (c: ShowcaseConfig, port: TablePort, world: Readonly<Wo
   let pile: string | null = pastHisLine[0]?.id ?? null;
   let place: [number, number] | null = pastHisLine[0] ? [pastHisLine[0].p[0], pastHisLine[0].p[2]] : null;
   const spot = (id: string, but: ReadonlySet<string>): { at: [number, number]; on?: string } => {
-    place ??= betPlace(world, port, layout.lineRadius, but, port.shape(world, id));
+    place ??= betPlace(c, world, port, layout.lineRadius, but, port.shape(world, id));
     const on = pile;
     pile = id;
     if (laid && !laid.includes(id)) laid.push(id);
@@ -205,20 +205,28 @@ const roundOff = (c: Flat2, r: number, P: Flat2[]): number => {
   for (let i = 0; i < P.length; i++) d = Math.min(d, segOff(c, P[i]!, P[(i + 1) % P.length]!));
   return Math.max(0, d - r);
 };
-const betPlace = (world: Readonly<World>, port: TablePort, lineRadius: number, but: ReadonlySet<string>, stack: ThingShape | null): [number, number] => {
+/**
+ * The turns about the up axis, radians, the bet's place is searched in for `stack` at (x, z) on the felt: the stack's
+ * own rectangle is tried at each (betPlace). A turn is that of the stack's own x axis, atan2(-x.z, x.x).
+ * Read by tests/hands.betturn.test.ts beside the turn the stack then lies at.
+ */
+export const betTurnsAt = (_c: ShowcaseConfig, stack: ThingShape | null, _x: number, _z: number): number[] => {
+  const lies = stack ? rot(stack.q, [1, 0, 0]) : [1, 0, 0];
+  const yaw = Math.atan2(-lies[2]!, lies[0]!);
+  return BET_TURNS.map((d) => yaw + d);
+};
+const betPlace = (c: ShowcaseConfig, world: Readonly<World>, port: TablePort, lineRadius: number, but: ReadonlySet<string>, stack: ThingShape | null): [number, number] => {
   // (only what lies within BET_NEAR_M of the centre can come near a place past his line)
   const things = port.all(world).filter((o) => o.where === "table" && !but.has(o.id) && Math.hypot(o.p[0], o.p[2]) < BET_NEAR_M);
   const outlines = things.filter((o) => o.flat).map((o) => cornersAt(o.p[0], o.p[2], rot(o.q, [1, 0, 0]), rot(o.q, [0, 0, 1]), [o.flatHalf?.[0] ?? o.radius, o.flatHalf?.[1] ?? o.halfLength ?? o.radius]));
   const rounds = things.filter((o) => !o.flat);
   const half = stack?.flatHalf ?? BET_STACK_M;
-  const lies = stack ? rot(stack.q, [1, 0, 0]) : [1, 0, 0];
-  const yaw = Math.atan2(-lies[2]!, lies[0]!);
   const free = (x: number, z: number): boolean => {
     if (Math.hypot(x, z) > lineRadius - BET_INSIDE_M) return false;
-    for (const d of BET_TURNS) {
-      const c = Math.cos(yaw + d);
-      const s = Math.sin(yaw + d);
-      const P = cornersAt(x, z, [c, 0, -s], [s, 0, c], half);
+    for (const turn of betTurnsAt(c, stack, x, z)) {
+      const co = Math.cos(turn);
+      const s = Math.sin(turn);
+      const P = cornersAt(x, z, [co, 0, -s], [s, 0, co], half);
       if (!outlines.every((O) => outlinesOff(P, O) >= BET_CLEAR_M)) return false;
       if (!rounds.every((o) => roundOff([o.p[0], o.p[2]], o.radius, P) >= BET_CLEAR_M)) return false;
     }
