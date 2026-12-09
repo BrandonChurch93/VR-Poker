@@ -1,0 +1,21 @@
+L=/tmp/n20_chain.log
+LAST=""
+stamp "IN63 begins: the reads owed on the not-offered links: Sal's film link fb8e19e9, Sal's rough link 8eb759d7, the faces' TEST 2a8b54de, the shop's TEST 2fd85235 and MEND 4c7230e3, then the made files on the holds' link 709d0ee6 (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+step fb8e19e9771d3bc5788840f78653c6a0f949d65b l_t46_film_seat nights tests/world.hand.skin.seat.test.ts
+sleep 10
+step fb8e19e9771d3bc5788840f78653c6a0f949d65b l_t46_film_mask browser tests/world.sal.bodymask.test.ts
+sleep 10
+step 8eb759d7821f29cddad578be2c0daa014df30e4f l_t46_rough_seat nights tests/world.hand.skin.seat.test.ts
+sleep 10
+step 8eb759d7821f29cddad578be2c0daa014df30e4f l_t46_rough_mask browser tests/world.sal.bodymask.test.ts
+stamp "IN63: the browser reads are over; unit reads and made files from here (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+step 2a8b54de293d147f542db111d7562f84e8c6b2fd l_t46_faces_cap unit tests/faces.downward-head-cap.test.ts
+step 2fd852351b05af567415284b547e2f8c86f35de5 l_t46_shoptest_wait unit tests/shop.tablewait.test.ts tests/shop.waitcomes.test.ts
+step 4c7230e32aa5d98b130a28981a6363297a524701 l_t46_shopmend_wait unit tests/shop.tablewait.test.ts tests/shop.waitcomes.test.ts
+step 709d0ee6046552bb46e198a447b09057dc0dabc5 l_t46_holds_tsc none
+stamp "IN63: made files on 709d0ee6 begin (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+echo 709d0ee6046552bb46e198a447b09057dc0dabc5 > /tmp/RH.sha
+sh /tmp/made_h.sh
+stamp "IN63: made files: $(cat /tmp/made_h.done 2>/dev/null); status lines $(wc -l < /tmp/made_h.status2 2>/dev/null)"
+LAST=""
+stamp "IN63 ends"

@@ -1,0 +1,51 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/tmp/wt/bis[39m
+
+[90mstdout[2m | tests/pipeline.mouth.bytes.test.ts[2m > [22m[2mthe mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it[2m > [22m[2mdonnie rough: built again from the head pair of 9deed3b5, the sha256 is the record's and the landed file's
+[22m[39mdonnie rough: built 6d6ee6fb1cdd, the record 6d6ee6fb1cdd, the landed file 6d6ee6fb1cdd
+
+[90mstdout[2m | tests/pipeline.mouth.bytes.test.ts[2m > [22m[2mthe mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it[2m > [22m[2mdonnie film: built again from the head pair of 9deed3b5, the sha256 is the record's and the landed file's
+[22m[39mdonnie film: built db9ba1f1825a, the record db9ba1f1825a, the landed file db9ba1f1825a
+
+[90mstdout[2m | tests/pipeline.mouth.bytes.test.ts[2m > [22m[2mthe mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it[2m > [22m[2msal rough: built again from the head pair of 7396dda5, the sha256 is the record's and the landed file's
+[22m[39msal rough: built e9947cac015a, the record e9947cac015a, the landed file a25104b6fcfe
+
+[90mstdout[2m | tests/pipeline.mouth.bytes.test.ts[2m > [22m[2mthe mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it[2m > [22m[2msal film: built again from the head pair of 7396dda5, the sha256 is the record's and the landed file's
+[22m[39msal film: built 120129b402d5, the record 120129b402d5, the landed file 5356fb21a9c7
+
+ [31m❯[39m [30m[42m unit [49m[39m tests/pipeline.mouth.bytes.test.ts [2m([22m[2m4 tests[22m[2m | [22m[31m2 failed[39m[2m)[22m[33m 173225[2mms[22m[39m
+     [33m[2m✓[22m[39m donnie rough: built again from the head pair of 9deed3b5, the sha256 is the record's and the landed file's [33m 6749[2mms[22m[39m
+     [33m[2m✓[22m[39m donnie film: built again from the head pair of 9deed3b5, the sha256 is the record's and the landed file's [33m 55434[2mms[22m[39m
+[31m     [31m×[31m sal rough: built again from the head pair of 7396dda5, the sha256 is the record's and the landed file's[39m[33m 19754[2mms[22m[39m
+[31m     [31m×[31m sal film: built again from the head pair of 7396dda5, the sha256 is the record's and the landed file's[39m[33m 91286[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/pipeline.mouth.bytes.test.ts[2m > [22mthe mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it[2m > [22msal rough: built again from the head pair of 7396dda5, the sha256 is the record's and the landed file's
+[31m[1mAssertionError[22m: sal's landed rough file is what his fit builds: expected 'e9947cac015a56b8273123eb0056f75b7e12d…' to be 'a25104b6fcfe7a826bdc047ff6287a7fc4734…' // Object.is equality[39m
+
+Expected: [32m"a25104b6fcfe7a826bdc047ff6287a7fc4734a2a17c868cae6f0a95b5677bf8e"[39m
+Received: [31m"e9947cac015a56b8273123eb0056f75b7e12db1c74a22e1c514fedbe4b8a8434"[39m
+
+[36m [2m❯[22m tests/pipeline.mouth.bytes.test.ts:[2m78:94[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/pipeline.mouth.bytes.test.ts[2m > [22mthe mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it[2m > [22msal film: built again from the head pair of 7396dda5, the sha256 is the record's and the landed file's
+[31m[1mAssertionError[22m: sal's landed film file is what his fit builds: expected '120129b402d5b89f1dbf34081126acfec8a47…' to be '5356fb21a9c7558ccd6438ff29f1dc0c291e8…' // Object.is equality[39m
+
+Expected: [32m"5356fb21a9c7558ccd6438ff29f1dc0c291e8e3065c57fcfdaee19ff20dd6583"[39m
+Received: [31m"120129b402d5b89f1dbf34081126acfec8a47c426d7241ff1ff9c0257054727c"[39m
+
+[36m [2m❯[22m tests/pipeline.mouth.bytes.test.ts:[2m78:94[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m2 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 16:20:02
+[2m   Duration [22m 173.48s[2m (transform 34ms, setup 0ms, import 50ms, tests 173.23s, environment 0ms)[22m
+
