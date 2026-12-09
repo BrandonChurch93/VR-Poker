@@ -10,7 +10,7 @@ import { config } from "../../core/config";
 import { valueAt } from "../../core/random";
 import { LINE, REST_CLEAR_M, SEATS, TABLE, moneySpots, type Flat } from "./layout";
 import { footprintOf, gapBetween } from "./landing";
-import { kindOf, qLying, yawOf } from "./kinds";
+import { kindOf, qLying, qTurn, qUnit, yawOf } from "./kinds";
 import { isLow, layAt, makeThing } from "./things";
 import { holdPointOf, startPath } from "./cards";
 import { stampTop, type MoveBy } from "./handsteps";
@@ -402,8 +402,7 @@ const readPot = (things: ThingsSlice, t: Thing): { pieces: PotPiece[]; bars: Pot
 };
 
 /** Where a stack sent to the pot goes, the n-th of the pot: on a pile or as a new one (see THE POT AS LOOSE PILES). */
-export const potPilePlace = (things: ThingsSlice, t: Thing, n: number): { at: Flat; yaw: number; pile: number; nth: number; overCap: boolean } => {
-  const asked = potPlace(n);
+export const potPilePlace = (things: ThingsSlice, t: Thing, n: number, asked: { at: Flat; yaw: number } = potPlace(n)): { at: Flat; yaw: number; pile: number; nth: number; overCap: boolean } => {
   const { pieces, bars } = readPot(things, t);
   const piles = new Map<number, PotPiece[]>();
   for (const p of pieces) {
@@ -531,22 +530,76 @@ export const potPilePlace = (things: ThingsSlice, t: Thing, n: number): { at: Fl
 /** One piece of money becomes the pot's and goes to its place in the middle. */
 export const toPot = (things: ThingsSlice, t: Thing, tick: number, clock: ClockNumbers, delayTicks = 0, by?: MoveBy) => {
   const n = potOf(things).length;
-  const place = potPilePlace(things, t, n);
+  const place = markOnPile(things, t, n);
   t.data.spot = "pot";
   t.data.pile = -1;
   t.owner = null;
+  startPath(t, place.at, qLying(place.yaw), tick, clock, { slideOnly: true, delayTicks, ...(by ? { by } : {}) });
+};
+
+/**
+ * THE PLAYER'S STACK TAKEN WHERE IT LIES GETS THE MARK (the lead's B4795 (2): "a thrown stack onto the nearest
+ * pile under the cap or a free place 1 mm clear, with the mark for a pile's stacks"). A stack of his that the
+ * game takes past his line (takeWhereItLies), the lowest first:
+ *  - lying flat on a stack of a pile with PILE_HELD_LEAST of its outline on it, and PILE_APART_M from every
+ *    other pile's stacks: it is that pile's, where it lies;
+ *  - lying flat on the felt, PILE_APART_M from every pile's stacks: a pile of its own, where it lies;
+ *  - else it goes, as a stack sent to the pot does, onto the nearest pile under the cap or to a free place,
+ *    asked for where it lies (potPilePlace). Without a tick and a clock (a caller that gives none) it stays
+ *    and has no mark: what the pot did not lay, as before.
+ * Before, it had no mark wherever it lay: the men's stacks kept REST_CLEAR_M from it and no row asked what it
+ * lay in (MEASURED by tests/table.potpiles on 711aebdc: laid 0.5 mm from a pile's foot, and on a pile's top
+ * with 0.6 of it held, it stayed).
+ */
+const markWhereItLies = (things: ThingsSlice, t: Thing, tick?: number, clock?: ClockNumbers): void => {
+  const { pieces } = readPot(things, t);
+  const yaw = yawOf(t.q);
+  const poly = stackOutline(t.p[0], t.p[2], yaw);
+  // Lying flat, its top up (a stack on its edge or leaning is not).
+  const flat = qTurn(qUnit(t.q), [0, 1, 0])[1] > 0.9999;
+  const apartBut = (own: number): boolean => pieces.every((p) => p.pile === own || gapBetween(poly, p.poly) >= PILE_APART_M);
+  if (flat) {
+    let under: PotPiece | null = null;
+    let most = 0;
+    for (const p of pieces) {
+      if (p.way || Math.abs(p.t.p[1] + STACK.size[1] - t.p[1]) > 1e-6) continue;
+      const on = sharedArea(poly, p.poly);
+      if (on > most) {
+        most = on;
+        under = p;
+      }
+    }
+    if (under && most >= PILE_HELD_LEAST * STACK_AREA && apartBut(under.pile)) {
+      t.data.heap = under.pile;
+      t.data.heapN = pieces.reduce((n, p) => (p.pile === under.pile ? Math.max(n, p.nth + 1) : n), 0);
+      return;
+    }
+    if (Math.abs(t.p[1] - STACK.size[1] / 2 - TABLE.feltY) < 1e-6 && apartBut(-1)) {
+      let fresh = 0;
+      while (pieces.some((p) => p.pile === fresh)) fresh++;
+      t.data.heap = fresh;
+      t.data.heapN = 0;
+      return;
+    }
+  }
+  if (tick === undefined || !clock) return;
+  const place = markOnPile(things, t, potOf(things).length, { at: [t.p[0], t.p[2]], yaw });
+  startPath(t, place.at, qLying(place.yaw), tick, clock, { slideOnly: true });
+};
+
+/** The place potPilePlace gives a stack, with the pile's mark written on it and a stack over the cap counted. */
+export const markOnPile = (things: ThingsSlice, t: Thing, n: number, asked?: { at: Flat; yaw: number }): { at: Flat; yaw: number } => {
+  const place = potPilePlace(things, t, n, asked);
   t.data.heap = place.pile;
   t.data.heapN = place.nth;
   if (place.overCap) things.made["pot.overcap"] = (things.made["pot.overcap"] ?? 0) + 1;
-  startPath(t, place.at, qLying(place.yaw), tick, clock, { slideOnly: true, delayTicks, ...(by ? { by } : {}) });
+  return { at: place.at, yaw: place.yaw };
 };
 
 /** Money of the player's that lies past the line becomes the pot's where it lies (the game has taken the move). */
 export const takeWhereItLies = (things: ThingsSlice, seat: SeatName, stacks: number, tick?: number, clock?: ClockNumbers): number => {
-  // The tick and the clock: for the way of a taken stack that may not stay where it lies (not read yet).
-  void tick;
-  void clock;
   let left = stacks;
+  const taken: Thing[] = [];
   for (const t of moneyOf(things, seat)) {
     if (left <= 0) break;
     if (t.where !== "table" || t.heldBy !== null || !isPastTheLine([t.p[0], t.p[2]])) continue;
@@ -555,7 +608,11 @@ export const takeWhereItLies = (things: ThingsSlice, seat: SeatName, stacks: num
     t.data.pile = -1;
     t.owner = null;
     left -= stacksWorth(t);
+    if (t.kind === "stack" && t.data.path !== true) taken.push(t);
   }
+  // The mark for a pile's stacks, the lowest first: a stack of his that lies on another of this take finds it marked.
+  taken.sort((a, b) => a.p[1] - b.p[1] || (a.id < b.id ? -1 : 1));
+  for (const t of taken) markWhereItLies(things, t, tick, clock);
   return stacks - left;
 };
 

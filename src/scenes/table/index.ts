@@ -103,7 +103,7 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
       }
       if (e.stacks <= 0) break;
       // The player's own stacks already lie past the line where he pushed them; a man's are pushed for him.
-      const there = e.seat === "You" ? takeWhereItLies(things, "You", e.stacks) : 0;
+      const there = e.seat === "You" ? takeWhereItLies(things, "You", e.stacks, tick, clock) : 0;
       const how: HandMoveKind = e.kind === "ante_paid" ? "ante" : e.move === "raise" ? "raise" : e.move === "call" ? "call" : "bet";
       if (there < e.stacks) pushToPot(things, e.seat, e.stacks - there, tick, clock, e.seat === "You" ? undefined : { seat: e.seat, kind: how });
       if (e.kind === "move" && e.stacksSlidBack > 0) potTo(things, e.seat, e.stacksSlidBack, tick, clock, byOf(e.seat, "take_back"));

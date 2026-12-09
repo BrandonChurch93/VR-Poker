@@ -235,7 +235,18 @@ describe("the heap's places are free of what lies in the player's ring (the lead
       const gaps = sent.map((t) => gapBetween(footprintOf(t), outline));
       const said = sent.map((t, k) => `${t.id} ${mm(gaps[k]!)}`).join(", ");
       console.log(`[potfree] ${taken ? "taken where it lies" : "his own"}: his ${his.id} at (${mm(his.p[0])}, ${mm(his.p[2])}) mm; each piece's outline from his, mm: ${said}`);
-      expect(Math.min(...gaps), `the least gap from a piece's outline to his stack's, metres (${said})`).toBeGreaterThanOrEqual(REST_CLEAR_M - 1e-9);
+      // (D) His own stack is a thing the pot did not lay: REST_CLEAR_M, as it was. Taken where it lies clear on
+      // the felt it is a pile of the pot's (money.ts markWhereItLies): a man's stack is of its pile, or lies the
+      // piles' 1 mm from it. Before the mark both rows asked 3 mm of it (least read 3.7 mm and 3.0 mm); with the
+      // mark the least read is 1.2 mm and 1.1 mm. The lead was mailed the old and the new numbers first.
+      if (taken) {
+        expect(Number.isInteger(his.data.heap), "his stack taken where it lies carries a pile's mark").toBe(true);
+        const others = sent.filter((t) => t.data.heap !== his.data.heap).map((t) => gapBetween(footprintOf(t), outline));
+        expect(Math.min(...others), `the least gap from a stack of another pile to his stack's outline, metres (${said})`).toBeGreaterThanOrEqual(0.001 - 1e-9);
+        const withHis = readPiles([...sent, his]);
+        expect(withHis.apart, "stacks of different piles with his, the least gap by outline, metres").toBeGreaterThanOrEqual(0.001 - 1e-9);
+        expect(withHis.inOneAnother, "pairs of the sixteen in one another at rest").toBe(0);
+      } else expect(Math.min(...gaps), `the least gap from a piece's outline to his stack's, metres (${said})`).toBeGreaterThanOrEqual(REST_CLEAR_M - 1e-9);
       // each piece is a pile's (B), stacks of different piles lie 1 mm apart and none of the fifteen is in another (C)
       expect(to.length).toBe(15);
       for (const t of sent) expect(Number.isInteger(t.data.heap), `${t.id} carries a pile's mark`).toBe(true);
