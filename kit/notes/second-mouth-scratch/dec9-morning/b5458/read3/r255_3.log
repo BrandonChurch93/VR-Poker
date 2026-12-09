@@ -1,0 +1,18 @@
+tree c44b7a7d44d8ff12f647813f08b978f6297f89d7 donnie film 1b847a62d9b9 rough 695d329a6621 sal film a461f884fc73 rough b59581fc60e6
+
+ RUN  v4.1.12 /tmp/wtJ
+
+stdout | tests/world.donnie.laugh-lip-r255.browser.test.ts > B4517 (1): Donnie laugh-hold lower lip has 0 px at 255 on both tiers > Donnie rough laugh hold has 0 lower-lip px with a channel at 255
+[B4517 Donnie rough] lipPx=5077 at255=0 maxCh=254
+
+ ✓  browser  tests/world.donnie.laugh-lip-r255.browser.test.ts > B4517 (1): Donnie laugh-hold lower lip has 0 px at 255 on both tiers > Donnie rough laugh hold has 0 lower-lip px with a channel at 255 15951ms
+stdout | tests/world.donnie.laugh-lip-r255.browser.test.ts > B4517 (1): Donnie laugh-hold lower lip has 0 px at 255 on both tiers > Donnie film laugh hold has 0 lower-lip px with a channel at 255
+[B4517 Donnie film] lipPx=5353 at255=0 maxCh=250
+
+ ✓  browser  tests/world.donnie.laugh-lip-r255.browser.test.ts > B4517 (1): Donnie laugh-hold lower lip has 0 px at 255 on both tiers > Donnie film laugh hold has 0 lower-lip px with a channel at 255 68867ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  23:44:37
+   Duration  87.13s (transform 31ms, setup 0ms, import 361ms, tests 86.60s, environment 0ms)
+

@@ -1,0 +1,8 @@
+start 4:34:28 PM memory 7135 disk 3294 approved OK 15
+R c44b7a7d44d8ff12f647813f08b978f6297f89d7 parent bcbbbe7ce files pipeline/look/film-lab-record.json src/world/lights.ts 
+ * [new branch]          c44b7a7d44d8ff12f647813f08b978f6297f89d7 -> scratch/mouth_builder_second-b5458-read-lipknee-p135
+page film: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯ | CAP ended after 603 s; wtJ 4afd7ee6e stray 0 4:44:34 PM 4:44:34 PM
+before r255: memory 7157 disk 3291
+r255:       Tests  2 passed (2) | CAP ended after 93 s; wtJ 4afd7ee6e stray 0 4:46:08 PM 4:46:08 PM
+before rough page: memory 7143 disk 3291
+page rough: ⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯ | CAP ended after 93 s; wtJ 4afd7ee6e stray 0 4:47:42 PM 4:47:42 PM
