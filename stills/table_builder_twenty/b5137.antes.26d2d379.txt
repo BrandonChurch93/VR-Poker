@@ -1,0 +1,27 @@
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_probe.test.ts > probe
+[zz] seed 2 steps 3600..3775 (176 ticks) pot 3: stack.Donnie.14@(0.0,0.0,y743.0,yaw84.6)table stack.Vince.14@(-15.3,9.5,y749.0,yaw-136.1)table stack.Sal.14@(5.3,-24.9,y755.0,yaw33.2)table
+[zz] seed 2 steps 3808..8548 (4741 ticks) pot 0: stack.Donnie.14@(0.0,0.0,y743.0,yaw84.6)table stack.You.14@(10.7,29.3,y749.0,yaw127.6)table stack.Vince.14@(-15.3,9.5,y755.0,yaw-136.1)table stack.Sal.14@(5.3,-24.9,y761.0,yaw33.2)table
+[zz] seed 2 steps 8938..9151 (214 ticks) pot 3: stack.Donnie.12@(0.0,0.0,y743.0,yaw84.6)table stack.Donnie.14@(5.3,-24.9,y755.0,yaw33.2)table stack.Vince.12@(-15.3,9.5,y749.0,yaw-136.1)table
+[zz] seed 2 steps 9183..10826 (1644 ticks) pot 4: stack.Donnie.12@(0.0,0.0,y743.0,yaw84.6)table stack.Donnie.14@(5.3,-24.9,y755.0,yaw33.2)table stack.You.12@(10.7,29.3,y749.0,yaw127.6)table stack.Vince.12@(-15.3,9.5,y761.0,yaw-136.1)table
+[zz] seed 2 steps 10858..11022 (165 ticks) pot 5: stack.Donnie.12@(0.0,0.0,y743.0,yaw84.6)table stack.Donnie.14@(5.3,-24.9,y755.0,yaw33.2)table stack.You.12@(10.7,29.3,y749.0,yaw127.6)table stack.Vince.12@(-15.3,9.5,y761.0,yaw-136.1)table stack.Vince.13@(-35.3,-7.2,y767.0,yaw-81.0)table
+[zz] seed 2 steps 11057..11182 (126 ticks) pot 7: stack.Donnie.12@(0.0,0.0,y743.0,yaw84.6)table stack.Donnie.14@(5.3,-24.9,y755.0,yaw33.2)table stack.You.12@(10.7,29.3,y749.0,yaw127.6)table stack.You.14@(35.5,-18.9,y767.0,yaw-47.7)table stack.Vince.12@(-15.3,9.5,y761.0,yaw-136.1)table stack.Vince.13@(-35.3,-7.2,y767.0,yaw-81.0)table stack.Sal.14@(-33.2,29.0,y773.0,yaw142.9)table
+[zz] seed 2 keys version,tick,seed,mode,preset,game,things,hands,men,room,talk,sound,ui,shop
+[zz] seed 1987 steps 3600..3726 (127 ticks) pot 3: stack.Donnie.14@(0.0,0.0,y743.0,yaw84.6)table stack.Vince.14@(-15.3,9.5,y749.0,yaw-136.1)table stack.Sal.14@(5.3,-24.9,y755.0,yaw33.2)table
+[zz] seed 1987 steps 3759..4953 (1195 ticks) pot 4: stack.Donnie.14@(0.0,0.0,y743.0,yaw84.6)table stack.You.14@(10.7,29.3,y749.0,yaw127.6)table stack.Vince.14@(-15.3,9.5,y755.0,yaw-136.1)table stack.Sal.14@(5.3,-24.9,y761.0,yaw33.2)table
+[zz] seed 1987 steps 4984..5171 (188 ticks) pot 5: stack.Donnie.14@(0.0,0.0,y743.0,yaw84.6)table stack.You.12@(-35.3,-7.2,y767.0,yaw-81.0)table stack.You.14@(10.7,29.3,y749.0,yaw127.6)table stack.Vince.14@(-15.3,9.5,y755.0,yaw-136.1)table stack.Sal.14@(5.3,-24.9,y761.0,yaw33.2)table
+[zz] seed 1987 steps 5203..5317 (115 ticks) pot 6: stack.Donnie.14@(0.0,0.0,y743.0,yaw84.6)table stack.You.12@(-35.3,-7.2,y767.0,yaw-81.0)table stack.You.14@(10.7,29.3,y749.0,yaw127.6)table stack.Vince.12@(35.5,-18.9,y767.0,yaw-47.7)table stack.Vince.14@(-15.3,9.5,y755.0,yaw-136.1)table stack.Sal.14@(5.3,-24.9,y761.0,yaw33.2)table
+[zz] seed 1987 steps 5349..5507 (159 ticks) pot 7: stack.Donnie.14@(0.0,0.0,y743.0,yaw84.6)table stack.You.12@(-35.3,-7.2,y767.0,yaw-81.0)table stack.You.14@(10.7,29.3,y749.0,yaw127.6)table stack.Vince.12@(35.5,-18.9,y767.0,yaw-47.7)table stack.Vince.14@(-15.3,9.5,y755.0,yaw-136.1)table stack.Sal.12@(-33.2,29.0,y773.0,yaw142.9)table stack.Sal.14@(5.3,-24.9,y761.0,yaw33.2)table
+[zz] seed 1987 steps 5539..6907 (1369 ticks) pot 8: stack.Donnie.12@(-9.1,-46.7,y773.0,yaw-150.6)table stack.Donnie.14@(0.0,0.0,y743.0,yaw84.6)table stack.You.12@(-35.3,-7.2,y767.0,yaw-81.0)table stack.You.14@(10.7,29.3,y749.0,yaw127.6)table stack.Vince.12@(35.5,-18.9,y767.0,yaw-47.7)table stack.Vince.14@(-15.3,9.5,y755.0,yaw-136.1)table stack.Sal.12@(-33.2,29.0,y773.0,yaw142.9)table stack.Sal.14@(5.3,-24.9,y761.0,yaw33.2)table
+[zz] seed 1987 keys version,tick,seed,mode,preset,game,things,hands,men,room,talk,sound,ui,shop
+
+ ✓ |unit| tests/zz_probe.test.ts (1 test) 4790ms
+   ✓ probe  4789ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  16:54:06
+   Duration  7.18s (transform 1.75s, setup 0ms, import 2.23s, tests 4.79s, environment 0ms)
+

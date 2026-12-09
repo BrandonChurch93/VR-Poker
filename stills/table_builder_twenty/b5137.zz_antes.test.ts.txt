@@ -1,0 +1,24 @@
+import { it } from "vitest";
+import { readTheList } from "../src/sound/testing/listread";
+import { startNight } from "../src/capture/worldtake";
+it("probe", { timeout: 600_000 }, async () => {
+  await readTheList();
+  for (const seed of [2, 1987]) {
+    const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+    const w = night.engine.world as any;
+    let was = "";
+    let since = 0;
+    let lines = 0;
+    for (let t = 1; t <= 20000 && lines < 6; t++) {
+      night.engine.step(1);
+      const pot = w.things.list.filter((g: any) => g && g.data && g.data.spot === "pot");
+      const s = pot.map((g: any) => `${g.id}@(${(g.p[0] * 1000).toFixed(1)},${(g.p[2] * 1000).toFixed(1)},y${(g.p[1] * 1000).toFixed(1)},yaw${((Math.atan2(-2 * (g.q[0] * g.q[2] - g.q[3] * g.q[1]), 1 - 2 * (g.q[1] * g.q[1] + g.q[2] * g.q[2])) * 180) / Math.PI).toFixed(1)})${g.data.path === true ? "~" : ""}${g.where}`).join(" ");
+      if (s !== was) {
+        if (was && t - since > 30) { lines++; console.log(`[zz] seed ${seed} steps ${since}..${t - 1} (${t - since} ticks) pot ${pot.length ? was.split(" ").length : 0}: ${was}`); }
+        was = s;
+        since = t;
+      }
+    }
+    console.log(`[zz] seed ${seed} keys ${Object.keys(w).join(",")}`);
+  }
+});
