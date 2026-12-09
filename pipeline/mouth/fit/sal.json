@@ -161,7 +161,106 @@
   "lowerFollowsLipIn": {
    "viseme_aa": 1.0
   },
-  "lowerFollowsLipBack": 0.35
+  "lowerFollowsLipBack": 0.35,
+  "laughLowerRow": {
+   "name": "sal_laughLowerRow",
+   "atPose": {
+    "eyeLookDownLeft": 0.038,
+    "eyeLookInLeft": 0.034,
+    "eyeLookDownRight": 0.038,
+    "eyeLookOutRight": 0.032,
+    "jawOpen": 0.3,
+    "mouthSmileLeft": 0.78,
+    "mouthSmileRight": 0.78,
+    "mouthFrownLeft": 0.4,
+    "mouthFrownRight": 0.4,
+    "mouthShrugLower": 0.6,
+    "mouthLowerDownLeft": 0.08,
+    "mouthLowerDownRight": 0.08,
+    "mouthUpperUpLeft": 0.12,
+    "mouthUpperUpRight": 0.12,
+    "browInnerUp": 0.12,
+    "browOuterUpLeft": 0.52,
+    "browOuterUpRight": 0.11,
+    "cheekSquintLeft": 0.6,
+    "cheekSquintRight": 0.6,
+    "noseSneerLeft": 0.14,
+    "noseSneerRight": 0.14,
+    "sal_cigarClench": 1.0
+   },
+   "pitchDeg": 9.0,
+   "axisBehindFrontMm": 35.0,
+   "alongCrestMm": [
+    [
+     4,
+     0.02
+    ],
+    [
+     6,
+     0.1
+    ],
+    [
+     8,
+     0.34
+    ],
+    [
+     10,
+     0.69
+    ],
+    [
+     12,
+     1.2
+    ],
+    [
+     14,
+     1.65
+    ],
+    [
+     16,
+     1.95
+    ],
+    [
+     18,
+     2.17
+    ],
+    [
+     20,
+     2.23
+    ],
+    [
+     22,
+     2.24
+    ],
+    [
+     24,
+     2.25
+    ],
+    [
+     26,
+     2.24
+    ],
+    [
+     28,
+     2.18
+    ],
+    [
+     30,
+     2.09
+    ],
+    [
+     32,
+     1.92
+    ],
+    [
+     34,
+     1.92
+    ],
+    [
+     36,
+     0.0
+    ]
+   ]
+  }
  },
  "facesFrom": {
   "speechWidest": "public/faces/B12.12.json frame 207: of Sal's 272 lines the frame whose weights open the lip loop's middle the most (brows and eyes left out)"
@@ -181,7 +280,114 @@
   },
   "lowerFollowsLipBack": 0.35,
   "lowerRowUpAtJawOpenMm": -10.0,
-  "lowerRootsCutToMm": -7.0
+  "lowerRootsCutToMm": -7.0,
+  "laughLowerRow": {
+   "name": "sal_laughLowerRow",
+   "atPose": {
+    "eyeLookDownLeft": 0.038,
+    "eyeLookInLeft": 0.034,
+    "eyeLookDownRight": 0.038,
+    "eyeLookOutRight": 0.032,
+    "jawOpen": 0.3,
+    "mouthSmileLeft": 0.78,
+    "mouthSmileRight": 0.78,
+    "mouthFrownLeft": 0.4,
+    "mouthFrownRight": 0.4,
+    "mouthShrugLower": 0.6,
+    "mouthLowerDownLeft": 0.08,
+    "mouthLowerDownRight": 0.08,
+    "mouthUpperUpLeft": 0.12,
+    "mouthUpperUpRight": 0.12,
+    "browInnerUp": 0.12,
+    "browOuterUpLeft": 0.52,
+    "browOuterUpRight": 0.11,
+    "cheekSquintLeft": 0.6,
+    "cheekSquintRight": 0.6,
+    "noseSneerLeft": 0.14,
+    "noseSneerRight": 0.14,
+    "sal_cigarClench": 1.0
+   },
+   "pitchDeg": 9.0,
+   "axisBehindFrontMm": 26.0,
+   "alongCrestMm": [
+    [
+     4,
+     0.02
+    ],
+    [
+     6,
+     0.09
+    ],
+    [
+     8,
+     0.3
+    ],
+    [
+     10,
+     0.6
+    ],
+    [
+     12,
+     1.04
+    ],
+    [
+     14,
+     1.44
+    ],
+    [
+     16,
+     1.77
+    ],
+    [
+     18,
+     1.93
+    ],
+    [
+     20,
+     2.02
+    ],
+    [
+     22,
+     2.04
+    ],
+    [
+     24,
+     2.05
+    ],
+    [
+     26,
+     2.04
+    ],
+    [
+     28,
+     2.01
+    ],
+    [
+     30,
+     1.97
+    ],
+    [
+     32,
+     1.83
+    ],
+    [
+     34,
+     1.69
+    ],
+    [
+     36,
+     1.37
+    ],
+    [
+     38,
+     0.88
+    ],
+    [
+     40,
+     0.0
+    ]
+   ]
+  }
  },
  "teethLightNote": "On Sal's pale tooth swatch (249, 245, 233; his fd5e185a on): the teeth's point colours times teethLight, then their middle tones brought up by teethLift (fit_mouth.py), a tier each. The bar (B1471 (4)): the upper row's middle Y over the lit skin's middle Y by the nose's fold, the game's own laugh from the seat at 3x, within 15 percent of F1's 1.67 (1.42 to 1.92). MEASURED on trial stills: at 1.00 and no lift film reads 1.153 and rough 0.996; with every tooth point at 1 (the ceiling of a point colour) film reads 1.233 and rough 1.262: the band is out of the point colours' reach on this swatch under this light. Film stands at 1.00; rough is lifted to read as film does. 0f36c73d held 0.24 and 0.325 by the cheek's dark box and was ruled out (grey teeth).",
  "rings": {
@@ -335,5 +541,7 @@
  "lipsShapesSkinOnlyNote": "B3498 (b), lead, Dec 8, 2026: tests/scene.sal.sip-glass.test.ts read 2.018 mm against 2.0 with the fit alone (film, sal.action.sip.3, step 28, skin point 5875; no point of the piece within 16 mm of the glass). The sip sets the glass sideways by the means of two sets of the head's points, those mouthRollUpper and mouthRollLower move more than half as far as the point they move most; 35 and 15 of the hollow's rim points stood in them on film (34 and 15 on rough) and put the glass 0.34 mm to the side of where the skin alone puts it. With no step for the piece's points in the two shapes the sets hold skin alone: MEASURED on the pair of 5429ff370 in the join's tree (a copy of the row's file with prints, no check changed): film 1.874, 1.876, 1.898 mm on the three sips (before: 1.996, 1.998, 2.018), rough 1.125, 1.125, 1.119; nearest rim-to-lips 5.849 film and 4.519 rough against the row's 6.0; 0 points through the flesh on the 16 faces on both tiers. The two shapes are named in no file of public/faces and in no source file but the lips' readers: no face wears them. The row samples the rim at 128 places 1.7 mm apart; before, the nearest sample stood 0.864 mm to the side of the lip's point, half that spacing.",
  "pieceOptions": [],
  "tool": "fit_mouth_first.py",
- "toolNote": "B3056 (1), lead, Dec 7, 2026, 6:46 PM MT: the tool that fits this man. fit_mouth_first.py is the first mouth's builder's fit_mouth.py of agent/mouth-inside-trials (35920eb3c, blob 3f337d84, which holds lipsShapesSkinOnly, B3498 (b); before this commit it was that branch's 35be44d83, blob 7e1c5f55), laid beside pipeline/mouth/fit_mouth.py under a name of its own, so that it does not take that tool's place and no byte of another man's pair moves. From the pair of 8739fea96 it writes this man's landed pair byte for byte (film dd4b91b2, rough 4147d553; pipeline/mouth/built/bytes.json). build.sh and tests/pipeline.mouth.bytes.test.ts read this key; a recipe without it is fitted by fit_mouth.py."
+ "toolNote": "B3056 (1), lead, Dec 7, 2026, 6:46 PM MT: the tool that fits this man. fit_mouth_first.py is the first mouth's builder's fit_mouth.py of agent/mouth-inside-trials (35920eb3c, blob 3f337d84, which holds lipsShapesSkinOnly, B3498 (b); before this commit it was that branch's 35be44d83, blob 7e1c5f55), laid beside pipeline/mouth/fit_mouth.py under a name of its own, so that it does not take that tool's place and no byte of another man's pair moves. From the pair of 8739fea96 it writes this man's landed pair byte for byte (film dd4b91b2, rough 4147d553; pipeline/mouth/built/bytes.json). build.sh and tests/pipeline.mouth.bytes.test.ts read this key; a recipe without it is fitted by fit_mouth.py.",
+ "laughLowerRowNote": "B4038, a TRIAL on agent/mouth-inside-fit-b3852, not landed, not named to the joiner: a shape of the laugh's own for the lower row, sal_laughLowerRow, beside sal_laughUpperLip. At weight 1 on the laugh at its peak (atPose: the page's weights of dafddb6ae at F1.03 frame 124) the lower row and the jaw's side of the gum are turned as one stiff thing, the front teeth up 9 degrees about a level axis 26 mm (film) or 35 mm (rough) behind the row's front. One angle on both tiers; the axis differs because the two tiers' lower lips differ. Nothing else is in the shape: the lips' crest stays the faces' and the head's. No face names it until the faces' owner adds it to names.ts after the readers; the trial's draw drives it by the weight of sal_laughUpperLip.",
+ "laughLowerRowAlongCrestNote": "B4238, Sal's (B), a TRIAL: over the head pair a60d195ec the lower lip's crest stands higher in the laugh from x +6 to +39 mm (the B4149 halving in sal_cigarClench), up to 2.05 mm on film and 2.25 mm on rough. alongCrestMm is that rise, read by lowstrip.py's lines (level, the laugh's peak) as the crest on the fit over a60d195ec less the crest on the fit over 80da47003, the mean of each 2 mm of x; each lower tooth goes up whole by the rise at its own middle. Rough's crest is read to x +34.75 only; its value at x 34 is held at x 32's."
 }
