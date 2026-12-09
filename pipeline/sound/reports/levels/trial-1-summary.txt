@@ -1,0 +1,77 @@
+THE TRIAL OF THREE KINDS (the lead's B2963 (2)): 12 rows, 0 failed; 10 with the greatest reduction, 2 controls.
+The page's own offline render, the shipped files, the room on, each row alone in its take (tick 0 of night.later, seed 1987, the list read). All numbers are of the whole render (the line and the render's 1 s tail), both ears.
+K1 as it stands, the guard on. K2 the guard on, the row's own gain lower until the no-guard true peak reads -1.0 dB. K3 the guard on, -1.1 dB after the panner of a side man's line (the feed to the room not moved).
+The hunk of K3 does nothing when not asked: K1's no-guard and guarded true peak equal count 3's in 12 of 12 rows.
+
+ROW BY ROW (dB of full scale for true peak; LUFS for loudness; 'red' the limiter's greatest reduction in dB; 's' the seconds its gain is under 1):
+B12.06 (Donnie; worst 1; before B12.05 Sal -15.17 LUFS, after B12.07 Vince -15.35 LUFS)
+  K1: TP -0.901 (no guard +2.362), -16.50 LUFS, loudest 0.4 s -12.71, red -3.252, 0.6989 s; row minus before -1.33, minus after -1.15 (by the loudest 0.4 s: -0.99, +0.37); the difference signal -16.06 dB against the voice in the right ear (-29.71 dB RMS against -13.65), -16.35 dB both ears, over 2.7597 to 3.1597 s, lag 432
+  K2: gain lower by 3.403 dB; TP -1.003 (no guard -1.003), -19.29 LUFS, loudest 0.4 s -15.65, red 0.000, 0.0000 s; -2.79 dB against K1; row minus before -4.12, minus after -3.94 (by the loudest 0.4 s: -3.93, -2.57)
+  K3: TP -0.902 (no guard +1.267), -17.37 LUFS, loudest 0.4 s -13.79, red -2.159, 0.6076 s; -0.87 dB against K1; row minus before -2.20, minus after -0.97 (by the loudest 0.4 s: -2.07, +0.35) (neighbours with the place lower: before -15.17, after -16.40 LUFS)
+B6.r01 (Donnie; worst 2; before B6.08 Sal -17.81 LUFS, after B7.01 Vince -15.44 LUFS)
+  K1: TP -0.986 (no guard +2.119), -17.05 LUFS, loudest 0.4 s -12.65, red -3.115, 0.4907 s; row minus before +0.76, minus after -1.61 (by the loudest 0.4 s: +1.02, -0.60); the difference signal -13.25 dB against the voice in the right ear (-25.90 dB RMS against -12.65), -13.20 dB both ears, over 0.0251 to 0.4251 s, lag 432
+  K2: gain lower by 3.140 dB; TP -1.004 (no guard -1.004), -18.69 LUFS, loudest 0.4 s -14.00, red 0.000, 0.0000 s; -1.64 dB against K1; row minus before -0.88, minus after -3.25 (by the loudest 0.4 s: -0.33, -1.95)
+  K3: TP -0.986 (no guard +1.056), -17.50 LUFS, loudest 0.4 s -12.96, red -2.052, 0.4207 s; -0.45 dB against K1; row minus before +0.31, minus after -0.99 (by the loudest 0.4 s: +0.71, +0.16) (neighbours with the place lower: before -17.81, after -16.51 LUFS)
+D3.14 (Donnie; worst 3; before D3.10 Sal -17.54 LUFS, after D3.14a Vince -17.32 LUFS)
+  K1: TP -0.837 (no guard +1.968), -16.88 LUFS, loudest 0.4 s -12.01, red -2.773, 0.4380 s; row minus before +0.66, minus after +0.44 (by the loudest 0.4 s: +1.71, +0.51); the difference signal -15.41 dB against the voice in the right ear (-27.78 dB RMS against -12.37), -15.41 dB both ears, over 0.2026 to 0.6026 s, lag 432
+  K2: gain lower by 2.979 dB; TP -1.004 (no guard -1.004), -18.99 LUFS, loudest 0.4 s -13.72, red 0.000, 0.0000 s; -2.11 dB against K1; row minus before -1.45, minus after -1.67 (by the loudest 0.4 s: 0.00, -1.20)
+  K3: TP -0.837 (no guard +0.868), -17.61 LUFS, loudest 0.4 s -12.56, red -1.674, 0.3258 s; -0.73 dB against K1; row minus before -0.07, minus after +0.31 (by the loudest 0.4 s: +1.16, +0.37) (neighbours with the place lower: before -17.54, after -17.92 LUFS)
+A6.34 (Vince; worst 4; before A6.33 Sal -16.20 LUFS, after A6.38 Vince -14.96 LUFS)
+  K1: TP -0.972 (no guard +1.770), -19.69 LUFS, loudest 0.4 s -15.49, red -2.770, 0.4014 s; row minus before -3.49, minus after -4.73 (by the loudest 0.4 s: -2.35, -3.69); the difference signal -14.27 dB against the voice in the left ear (-29.08 dB RMS against -14.82), -14.28 dB both ears, over 0.003 to 0.403 s, lag 432
+  K2: gain lower by 2.748 dB; TP -1.004 (no guard -1.004), -21.64 LUFS, loudest 0.4 s -16.59, red 0.000, 0.0000 s; -1.95 dB against K1; row minus before -5.44, minus after -6.68 (by the loudest 0.4 s: -3.45, -4.79)
+  K3: TP -0.972 (no guard +0.674), -20.49 LUFS, loudest 0.4 s -15.83, red -1.674, 0.3289 s; -0.80 dB against K1; row minus before -4.29, minus after -4.48 (by the loudest 0.4 s: -2.69, -2.97) (neighbours with the place lower: before -16.20, after -16.01 LUFS)
+A10.39 (Vince; worst 5; before A10.38 Vince -18.32 LUFS, after A10.41 Donnie -16.44 LUFS)
+  K1: TP -0.980 (no guard +1.769), -16.40 LUFS, loudest 0.4 s -12.64, red -2.769, 0.7827 s; row minus before +1.92, minus after +0.04 (by the loudest 0.4 s: +1.37, -2.57); the difference signal -15.49 dB against the voice in the left ear (-27.77 dB RMS against -12.28), -15.52 dB both ears, over 0.8681 to 1.2681 s, lag 432
+  K2: gain lower by 2.884 dB; TP -1.004 (no guard -1.004), -18.66 LUFS, loudest 0.4 s -14.22, red 0.000, 0.0000 s; -2.26 dB against K1; row minus before -0.34, minus after -2.22 (by the loudest 0.4 s: -0.21, -4.15)
+  K3: TP -0.980 (no guard +0.739), -17.25 LUFS, loudest 0.4 s -13.19, red -1.739, 0.6477 s; -0.85 dB against K1; row minus before +2.44, minus after +0.14 (by the loudest 0.4 s: +1.89, -2.20) (neighbours with the place lower: before -19.69, after -17.39 LUFS)
+A12.09 (Donnie; worst 6; before A12.04 Vince -17.92 LUFS, after A12.10 Vince -16.08 LUFS)
+  K1: TP -0.868 (no guard +1.653), -16.25 LUFS, loudest 0.4 s -12.80, red -2.646, 0.4679 s; row minus before +1.67, minus after -0.17 (by the loudest 0.4 s: +1.41, -1.54); the difference signal -17.83 dB against the voice in the right ear (-32.84 dB RMS against -15.01), -17.95 dB both ears, over 2.6645 to 3.0645 s, lag 432
+  K2: gain lower by 2.721 dB; TP -1.002 (no guard -1.002), -18.85 LUFS, loudest 0.4 s -15.42, red 0.000, 0.0000 s; -2.60 dB against K1; row minus before -0.93, minus after -2.77 (by the loudest 0.4 s: -1.21, -4.16)
+  K3: TP -0.990 (no guard +0.593), -17.25 LUFS, loudest 0.4 s -13.81, red -1.583, 0.3005 s; -1.00 dB against K1; row minus before +1.90, minus after -0.10 (by the loudest 0.4 s: +1.47, -1.47) (neighbours with the place lower: before -19.15, after -17.15 LUFS)
+C6.07 (Vince; worst 7; before C6.04 Donnie -17.25 LUFS, after C6.09 Vince -17.26 LUFS)
+  K1: TP -0.983 (no guard +1.446), -16.38 LUFS, loudest 0.4 s -13.76, red -2.443, 0.6018 s; row minus before +0.87, minus after +0.88 (by the loudest 0.4 s: -1.01, -0.25); the difference signal -17.00 dB against the voice in the left ear (-30.97 dB RMS against -13.98), -17.00 dB both ears, over 1.91 to 2.31 s, lag 432
+  K2: gain lower by 2.496 dB; TP -1.003 (no guard -1.003), -18.25 LUFS, loudest 0.4 s -15.14, red 0.000, 0.0000 s; -1.87 dB against K1; row minus before -1.00, minus after -0.99 (by the loudest 0.4 s: -2.39, -1.63)
+  K3: TP -0.983 (no guard +0.410), -17.08 LUFS, loudest 0.4 s -14.18, red -1.406, 0.3455 s; -0.70 dB against K1; row minus before +1.16, minus after +1.13 (by the loudest 0.4 s: -0.53, +0.20) (neighbours with the place lower: before -18.24, after -18.21 LUFS)
+A5.16 (Donnie; worst 8; before A5.15 Donnie -15.40 LUFS, after A5.18 Donnie -16.01 LUFS)
+  K1: TP -0.863 (no guard +1.389), -16.04 LUFS, loudest 0.4 s -12.20, red -2.376, 0.7221 s; row minus before -0.64, minus after -0.03 (by the loudest 0.4 s: +1.52, +0.22); the difference signal -15.26 dB against the voice in the right ear (-27.37 dB RMS against -12.11), -15.18 dB both ears, over 1.4364 to 1.8364 s, lag 432
+  K2: gain lower by 2.457 dB; TP -1.002 (no guard -1.002), -17.56 LUFS, loudest 0.4 s -13.22, red 0.000, 0.0000 s; -1.52 dB against K1; row minus before -2.16, minus after -1.55 (by the loudest 0.4 s: +0.50, -0.80)
+  K3: TP -0.986 (no guard +0.327), -16.51 LUFS, loudest 0.4 s -12.59, red -1.313, 0.3336 s; -0.47 dB against K1; row minus before -0.04, minus after +0.32 (by the loudest 0.4 s: +2.21, +0.33) (neighbours with the place lower: before -16.47, after -16.83 LUFS)
+D5.08 (Vince; worst 9; before D5.05a Vince -14.92 LUFS, after D5.08a Donnie -16.74 LUFS)
+  K1: TP -0.970 (no guard +1.376), -15.49 LUFS, loudest 0.4 s -12.17, red -2.345, 0.6112 s; row minus before -0.57, minus after +1.25 (by the loudest 0.4 s: +0.78, +2.18); the difference signal -16.27 dB against the voice in the left ear (-28.45 dB RMS against -12.19), -16.23 dB both ears, over 0.8281 to 1.2281 s, lag 432
+  K2: gain lower by 2.448 dB; TP -1.002 (no guard -1.002), -17.28 LUFS, loudest 0.4 s -13.39, red 0.000, 0.0000 s; -1.79 dB against K1; row minus before -2.36, minus after -0.54 (by the loudest 0.4 s: -0.44, +0.96)
+  K3: TP -0.970 (no guard +0.325), -15.99 LUFS, loudest 0.4 s -12.56, red -1.294, 0.3430 s; -0.50 dB against K1; row minus before -0.38, minus after +1.79 (by the loudest 0.4 s: +0.95, +2.85) (neighbours with the place lower: before -15.61, after -17.78 LUFS)
+A6.39 (Donnie; worst 10; before A6.38 Vince -14.96 LUFS, after A6.43 Donnie -16.95 LUFS)
+  K1: TP -0.954 (no guard +1.388), -22.94 LUFS, loudest 0.4 s -16.30, red -2.340, 0.3347 s; row minus before -7.98, minus after -5.99 (by the loudest 0.4 s: -4.50, -2.42); the difference signal -15.83 dB against the voice in the right ear (-31.61 dB RMS against -15.78), -15.92 dB both ears, over 0 to 0.3461 s, lag 432
+  K2: gain lower by 2.367 dB; TP -1.004 (no guard -1.004), -24.26 LUFS, loudest 0.4 s -17.39, red 0.000, 0.0000 s; -1.32 dB against K1; row minus before -9.30, minus after -7.31 (by the loudest 0.4 s: -5.59, -3.51)
+  K3: TP -0.953 (no guard +0.267), -23.33 LUFS, loudest 0.4 s -16.74, red -1.220, 0.2790 s; -0.39 dB against K1; row minus before -7.32, minus after -5.64 (by the loudest 0.4 s: -3.88, -2.52) (neighbours with the place lower: before -16.01, after -17.69 LUFS)
+E4.05 (Vince; control; before E4.04 Sal -16.62 LUFS, after E4.06 Donnie -17.18 LUFS)
+  K1: TP -2.640 (no guard -2.640), -15.72 LUFS, loudest 0.4 s -13.48, red 0.000, 0.0000 s; row minus before +0.90, minus after +1.46 (by the loudest 0.4 s: +0.72, +1.99); the difference signal -127.11 dB against the voice in the left ear (-141.98 dB RMS against -14.87), -126.43 dB both ears, over 0.3166 to 0.7166 s, lag 432
+  K2: gain lower by 0.000 dB; TP -2.640 (no guard -2.640), -15.72 LUFS, loudest 0.4 s -13.48, red 0.000, 0.0000 s; 0.00 dB against K1; row minus before +0.90, minus after +1.46 (by the loudest 0.4 s: +0.72, +1.99)
+  K3: TP -3.701 (no guard -3.701), -16.78 LUFS, loudest 0.4 s -14.54, red 0.000, 0.0000 s; -1.06 dB against K1; row minus before -0.16, minus after +1.45 (by the loudest 0.4 s: -0.34, +1.99) (neighbours with the place lower: before -16.62, after -18.23 LUFS)
+B13.06 (Donnie; control; before B13.05 Sal -16.21 LUFS, after C1.01 Sal -17.69 LUFS)
+  K1: TP -1.337 (no guard -1.337), -17.12 LUFS, loudest 0.4 s -11.94, red 0.000, 0.0000 s; row minus before -0.91, minus after +0.57 (by the loudest 0.4 s: +0.85, +1.84); the difference signal -126.29 dB against the voice in the right ear (-143.11 dB RMS against -16.82), -125.08 dB both ears, over 1.2583 to 1.6583 s, lag 432
+  K2: gain lower by 0.000 dB; TP -1.337 (no guard -1.337), -17.12 LUFS, loudest 0.4 s -11.94, red 0.000, 0.0000 s; 0.00 dB against K1; row minus before -0.91, minus after +0.57 (by the loudest 0.4 s: +0.85, +1.84)
+  K3: TP -2.454 (no guard -2.454), -18.17 LUFS, loudest 0.4 s -13.02, red 0.000, 0.0000 s; -1.05 dB against K1; row minus before -1.96, minus after -0.48 (by the loudest 0.4 s: -0.23, +0.76) (neighbours with the place lower: before -16.21, after -17.69 LUFS)
+
+OVER THE 10 ROWS WITH THE GREATEST REDUCTION:
+K1: true peak -0.986 to -0.837 dB; the limiter's greatest reduction -3.252 to -2.340 dB; seconds under 1: +0.3347 to +0.7827; the difference signal against the voice, the ear of the highest sample: -17.83 to -13.25 dB; both ears: -17.95 to -13.20 dB.
+K1 again: the guarded render's loudness minus the no-guard render's (what the guard takes of the loudness): -3.38 to -0.13 dB.
+K2: the row's gain lower by -3.403 to -2.367 dB; true peak -1.004 to -1.002 dB; the limiter's gain under 1 in 0 rows; loudness against K1 -2.79 to -1.32 dB; against the line before -9.30 to -0.34 dB (K1: -7.98 to +1.92); against the line after -7.31 to -0.54 dB (K1: -5.99 to +1.25).
+K3: true peak -0.990 to -0.837 dB; the limiter's gain under 1 in 10 rows, its greatest reduction -2.159 to -1.220 dB, by 1 dB or more in 10; seconds under 1: +0.2790 to +0.6477; loudness against K1 -1.00 to -0.39 dB; against the line before -7.32 to +2.44 dB; against the line after -5.64 to +1.79 dB.
+By the loudest 0.4 s: K2 against K1 -2.94 to -1.02 dB; K3 against K1 -1.08 to -0.31 dB. The row minus the line before: K1 -4.50 to +1.71, K2 -5.59 to +0.50, K3 -3.88 to +2.21 dB; minus the line after: K1 -3.69 to +2.18, K2 -4.79 to +0.96, K3 -2.97 to +2.85 dB.
+Rows 3 dB or more under a neighbour (the loudest 0.4 s): K1 2 (A6.34, A6.39); K2 5 (B12.06, A6.34, A10.39, A12.09, A6.39); K3 1 (A6.39).
+Rows 6 dB or more under a neighbour (the loudest 0.4 s): K1 0 (none); K2 0 (none); K3 0 (none).
+THE INTEGRATED NUMBER ON A SHORT ROW IS MOVED BY ITS GATE, not only by the level: the 0.4 s blocks 10 LU under the mean are left out, and how many are kept changes with the row's level (the beds and the radio in the render do not move with the row). Rows under 1 s here: A6.34 (0.87 s; no guard, K1 -16.31 LUFS with 5 of 15 blocks kept over a gate of -30.91, K2 -21.77 LUFS with 10 of 15 kept over -33.42, for a gain 2.748 dB lower); A6.39 (0.75 s; no guard, K1 -21.10 LUFS with 9 of 14 blocks kept over a gate of -32.91, K2 -24.34 LUFS with 12 of 14 kept over -34.95, for a gain 2.367 dB lower). For those rows read the loudest 0.4 s.
+Rows 3 dB or more under a neighbour (integrated loudness): K1 2 (A6.34, A6.39); K2 4 (B12.06, B6.r01, A6.34, A6.39); K3 2 (A6.34, A6.39).
+Rows 6 dB or more under a neighbour (integrated loudness): K1 1 (A6.39); K2 2 (A6.34, A6.39); K3 1 (A6.39).
+
+THE CONTROLS:
+E4.05 (Vince): K1 TP -2.640, -15.72 LUFS, the limiter's gain under 1 for 0.0000 s; K2 gain lower by 0.000 dB, 0.00 dB against K1; K3 TP -3.701, -1.06 dB against K1.
+B13.06 (Donnie): K1 TP -1.337, -17.12 LUFS, the limiter's gain under 1 for 0.0000 s; K2 gain lower by 0.000 dB, 0.00 dB against K1; K3 TP -2.454, -1.05 dB against K1.
+
+THE FILES FOR BRANDON (16 bit, 48000 Hz, two channels; each part the whole guarded render, 0.005 s in and 0.02 s out, 0.6 s of silence between):
+VR Poker - Level Trial 01 - Donnie B12.06 - 1 As It Stands, 2 The Row's Own Gain Lower, 3 The Place Lower.wav: 16.6 s; the parts start at 0, 5.733, 11.467 s
+VR Poker - Level Trial 02 - Donnie B6.r01 - 1 As It Stands, 2 The Row's Own Gain Lower, 3 The Place Lower.wav: 9.05 s; the parts start at 0, 3.217, 6.433 s
+VR Poker - Level Trial 03 - Donnie D3.14 - 1 As It Stands, 2 The Row's Own Gain Lower, 3 The Place Lower.wav: 11.25 s; the parts start at 0, 3.95, 7.9 s
+
+How any kind sounds: UNKNOWN. Nobody in the build can hear.
