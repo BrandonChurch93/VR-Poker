@@ -1,0 +1,69 @@
+// A reading tool of table_builder_twenty's, no bar: a print made out of the camera while the player's hand
+// holds the camera (as tests/table.made writes a held thing: heldBy "right", where "hand", its place given).
+// Where each of 7 prints is made, 91 ticks apart, and where it lies 240 ticks after the last, against every
+// thing on the table, the fixed places (the pot's disc, the seats' card places) and the line.
+import { it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx, type Thing } from "../src/core/world";
+import { TABLE, footprintOf, gapBetween, kindOf, makeThing, system } from "../src/scenes/table";
+import * as landing from "../src/scenes/table/landing";
+// (On the line fixedBlockersOf is not handed out: the fixed places are then not read, and said so.)
+const fixedBlockersOf = (): { what: string; poly: [number, number][] }[] => (typeof (landing as { fixedBlockersOf?: unknown }).fixedBlockersOf === "function" ? (landing as unknown as { fixedBlockersOf: () => { what: string; poly: [number, number][] }[] }).fixedBlockersOf() : []);
+import { LINE } from "../src/scenes/table/layout";
+
+const clock = clockNumbers();
+const read = (name: string, x: number, up: number, z: number): string => {
+  const world = emptyWorld(config, config.seed);
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+  system.init(world, ctx);
+  let tick = 0;
+  const step = (ticks = 1) => { for (let i = 0; i < ticks; i++, tick++) { world.tick = tick; system.step(world, stillInputs(tick, config), tick, ctx); world.shop.gone = []; world.shop.made = []; } };
+  step(3);
+  const cam = makeThing(world.things, "camera", [0.21, TABLE.feltY + kindOf("camera").size[1] / 2, 0.13], { id: "bought.1", owner: "You", data: { bought: "bought.1", item: "camera" } });
+  step(10);
+  cam.heldBy = "right";
+  cam.where = "hand";
+  cam.p = [x, TABLE.feltY + up, z];
+  const say = (t: Thing): string => {
+    const o = footprintOf(t);
+    let thingGap = Infinity, thingWhat = "none";
+    for (const g of world.things.list) { if (!g || g === t || g === cam || g.where !== "table" || g.heldBy !== null || g.data?.from === cam.id) continue; const d = gapBetween(o, footprintOf(g)); if (d < thingGap) { thingGap = d; thingWhat = g.id; } }
+    let fixedGap = Infinity, fixedWhat = "none";
+    for (const f of fixedBlockersOf()) { const d = gapBetween(o, f.poly); if (d < fixedGap) { fixedGap = d; fixedWhat = f.what; } }
+    const mid = Math.hypot(t.p[0], t.p[2]);
+    return `(${t.p[0].toFixed(3)}, ${t.p[2].toFixed(3)}) ${((t.p[1] - TABLE.feltY) * 1000).toFixed(0)} mm over the felt, ${t.where}${mid > TABLE.feltRadius ? " OFF THE FELT" : ""}${mid < LINE.radius ? " PAST THE LINE" : ""}, ${(thingGap * 1000).toFixed(1)} mm from ${thingWhat}, ${(fixedGap * 1000).toFixed(1)} mm from ${fixedWhat}`;
+  };
+  const made: string[] = [];
+  for (let n = 1; n <= 7; n++) {
+    world.shop.made = [{ id: `made.${n}`, kind: "print", count: 1, from: "bought.1" }];
+    step(1);
+    const t = world.things.list.find((g) => g && g.id === `made.${n}`);
+    if (n === 1 || n === 7) made.push(t ? `made.${n} made at ${say(t)}` : `made.${n} not made`);
+    cam.heldBy = "right"; cam.where = "hand"; cam.p = [x, TABLE.feltY + up, z];
+    for (let i = 0; i < 90; i++) { step(1); cam.heldBy = "right"; cam.where = "hand"; cam.p = [x, TABLE.feltY + up, z]; }
+  }
+  for (let i = 0; i < 240; i++) { step(1); cam.heldBy = "right"; cam.where = "hand"; cam.p = [x, TABLE.feltY + up, z]; }
+  let inThing = 0, nearThing = 0, inFixed = 0, off = 0, notTable = 0;
+  const rests: string[] = [];
+  for (let n = 1; n <= 7; n++) {
+    const t = world.things.list.find((g) => g && g.id === `made.${n}`);
+    if (!t) continue;
+    const s = say(t);
+    rests.push(`made.${n} ${s}`);
+    if (t.where !== "table") notTable++;
+    const m = /, (-?[\d.]+|Infinity) mm from (\S+), (-?[\d.]+|Infinity) mm from/.exec(s)!;
+    if (t.where === "table") { if (Number(m[1]) <= 0) inThing++; else if (Number(m[1]) < 3) nearThing++; if (Number(m[3]) <= 0) inFixed++; }
+    if (s.includes("OFF THE FELT")) off++;
+  }
+  return `HELD ${name}, the camera at (${x}, ${z}) ${Math.round(up * 1000)} mm over the felt: ${made.join("; ")}. AT REST of 7: not on the table ${notTable}, off the felt ${off}, outline in a thing ${inThing}, nearer than 3 mm ${nearThing}, in a fixed place ${inFixed}.\n   ${rests.join("\n   ")}`;
+};
+it("heldmade", { timeout: 600_000 }, () => {
+  const eye = config.seat.eyeHeightM - TABLE.feltY;
+  console.log(read("right of the pot", 0.21, 0.25, 0.25));
+  console.log(read("over the player's glass", 0.238, 0.25, 0.328));
+  console.log(read("over the pot", 0, 0.25, 0));
+  console.log(read("over the player's cards", 0, 0.2, 0.42));
+  console.log(read("over the ashtray", -0.31, 0.2, 0.17));
+  console.log(read("before the player's eye", 0.1, eye - 0.05, 0.6));
+});

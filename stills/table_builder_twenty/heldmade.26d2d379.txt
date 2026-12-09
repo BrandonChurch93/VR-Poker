@@ -1,0 +1,49 @@
+HELD right of the pot, the camera at (0.21, 0.25) 250 mm over the felt: made.1 made at (0.210, 0.376) 248 mm over the felt, air, 0.0 mm from glass.You, Infinity mm from none; made.7 made at (0.210, 0.376) 248 mm over the felt, air, 0.0 mm from glass.You, Infinity mm from none. AT REST of 7: not on the table 0, off the felt 0, outline in a thing 0, nearer than 3 mm 0, in a fixed place 0.
+   made.1 (0.161, 0.410) 0 mm over the felt, table, 4.1 mm from glass.You, Infinity mm from none
+   made.2 (0.161, 0.410) 1 mm over the felt, table, 4.1 mm from glass.You, Infinity mm from none
+   made.3 (0.161, 0.410) 1 mm over the felt, table, 4.1 mm from glass.You, Infinity mm from none
+   made.4 (0.161, 0.410) 2 mm over the felt, table, 4.1 mm from glass.You, Infinity mm from none
+   made.5 (0.161, 0.410) 2 mm over the felt, table, 4.1 mm from glass.You, Infinity mm from none
+   made.6 (0.161, 0.410) 3 mm over the felt, table, 4.1 mm from glass.You, Infinity mm from none
+   made.7 (0.161, 0.410) 3 mm over the felt, table, 4.1 mm from glass.You, Infinity mm from none
+HELD over the player's glass, the camera at (0.238, 0.328) 250 mm over the felt: made.1 made at (0.238, 0.454) 248 mm over the felt, air, 32.2 mm from glass.You, Infinity mm from none; made.7 made at (0.238, 0.454) 248 mm over the felt, air, 32.2 mm from glass.You, Infinity mm from none. AT REST of 7: not on the table 0, off the felt 0, outline in a thing 7, nearer than 3 mm 0, in a fixed place 0.
+   made.1 (0.200, 0.397) 0 mm over the felt, table, 0.0 mm from glass.You, Infinity mm from none
+   made.2 (0.200, 0.397) 1 mm over the felt, table, 0.0 mm from glass.You, Infinity mm from none
+   made.3 (0.200, 0.397) 1 mm over the felt, table, 0.0 mm from glass.You, Infinity mm from none
+   made.4 (0.200, 0.397) 2 mm over the felt, table, 0.0 mm from glass.You, Infinity mm from none
+   made.5 (0.200, 0.397) 2 mm over the felt, table, 0.0 mm from glass.You, Infinity mm from none
+   made.6 (0.200, 0.397) 3 mm over the felt, table, 0.0 mm from glass.You, Infinity mm from none
+   made.7 (0.200, 0.397) 3 mm over the felt, table, 0.0 mm from glass.You, Infinity mm from none
+HELD over the pot, the camera at (0, 0) 250 mm over the felt: made.1 made at (0.000, 0.126) 248 mm over the felt, air PAST THE LINE, 0.0 mm from ranking_card, Infinity mm from none; made.7 made at (0.000, 0.126) 248 mm over the felt, air PAST THE LINE, 0.0 mm from ranking_card, Infinity mm from none. AT REST of 7: not on the table 0, off the felt 0, outline in a thing 0, nearer than 3 mm 0, in a fixed place 0.
+   made.1 (0.000, 0.052) 0 mm over the felt, table PAST THE LINE, 3.0 mm from ranking_card, Infinity mm from none
+   made.2 (0.000, 0.052) 1 mm over the felt, table PAST THE LINE, 3.0 mm from ranking_card, Infinity mm from none
+   made.3 (0.000, 0.052) 1 mm over the felt, table PAST THE LINE, 3.0 mm from ranking_card, Infinity mm from none
+   made.4 (0.000, 0.052) 2 mm over the felt, table PAST THE LINE, 3.0 mm from ranking_card, Infinity mm from none
+   made.5 (0.000, 0.052) 2 mm over the felt, table PAST THE LINE, 3.0 mm from ranking_card, Infinity mm from none
+   made.6 (0.000, 0.052) 3 mm over the felt, table PAST THE LINE, 3.0 mm from ranking_card, Infinity mm from none
+   made.7 (0.000, 0.052) 3 mm over the felt, table PAST THE LINE, 3.0 mm from ranking_card, Infinity mm from none
+HELD over the player's cards, the camera at (0, 0.42) 200 mm over the felt: made.1 made at (0.000, 0.545) 198 mm over the felt, air OFF THE FELT, 143.5 mm from house_card, Infinity mm from none; made.7 made at (0.000, 0.545) 198 mm over the felt, air OFF THE FELT, 143.5 mm from house_card, Infinity mm from none. AT REST of 7: not on the table 0, off the felt 0, outline in a thing 0, nearer than 3 mm 0, in a fixed place 0.
+   made.1 (0.000, 0.453) 0 mm over the felt, table, 51.2 mm from house_card, Infinity mm from none
+   made.2 (0.000, 0.453) 1 mm over the felt, table, 51.2 mm from house_card, Infinity mm from none
+   made.3 (0.000, 0.453) 1 mm over the felt, table, 51.2 mm from house_card, Infinity mm from none
+   made.4 (0.000, 0.453) 2 mm over the felt, table, 51.2 mm from house_card, Infinity mm from none
+   made.5 (0.000, 0.453) 2 mm over the felt, table, 51.2 mm from house_card, Infinity mm from none
+   made.6 (0.000, 0.455) 3 mm over the felt, table, 53.5 mm from house_card, Infinity mm from none
+   made.7 (0.000, 0.455) 3 mm over the felt, table, 53.5 mm from house_card, Infinity mm from none
+HELD over the ashtray, the camera at (-0.31, 0.17) 200 mm over the felt: made.1 made at (-0.310, 0.295) 198 mm over the felt, air, 0.0 mm from stack.You.0, Infinity mm from none; made.7 made at (-0.310, 0.295) 198 mm over the felt, air, 0.0 mm from stack.You.0, Infinity mm from none. AT REST of 7: not on the table 0, off the felt 0, outline in a thing 7, nearer than 3 mm 0, in a fixed place 0.
+   made.1 (-0.310, 0.295) 48 mm over the felt, table, 0.0 mm from stack.You.0, Infinity mm from none
+   made.2 (-0.310, 0.295) 49 mm over the felt, table, 0.0 mm from stack.You.0, Infinity mm from none
+   made.3 (-0.310, 0.295) 49 mm over the felt, table, 0.0 mm from stack.You.0, Infinity mm from none
+   made.4 (-0.310, 0.295) 50 mm over the felt, table, 0.0 mm from stack.You.0, Infinity mm from none
+   made.5 (-0.310, 0.295) 50 mm over the felt, table, 0.0 mm from stack.You.0, Infinity mm from none
+   made.6 (-0.310, 0.295) 51 mm over the felt, table, 0.0 mm from stack.You.0, Infinity mm from none
+   made.7 (-0.310, 0.295) 51 mm over the felt, table, 0.0 mm from stack.You.0, Infinity mm from none
+HELD before the player's eye, the camera at (0.1, 0.6) 410 mm over the felt: made.1 made at (0.100, 0.726) 408 mm over the felt, air OFF THE FELT, 317.2 mm from glass.You, Infinity mm from none; made.7 made at (0.100, 0.726) 408 mm over the felt, air OFF THE FELT, 317.2 mm from glass.You, Infinity mm from none. AT REST of 7: not on the table 7, off the felt 7, outline in a thing 0, nearer than 3 mm 0, in a fixed place 0.
+   made.1 (0.100, 0.726) -740 mm over the felt, floor OFF THE FELT, 317.2 mm from glass.You, Infinity mm from none
+   made.2 (0.100, 0.726) -739 mm over the felt, floor OFF THE FELT, 317.2 mm from glass.You, Infinity mm from none
+   made.3 (0.100, 0.726) -739 mm over the felt, floor OFF THE FELT, 317.2 mm from glass.You, Infinity mm from none
+   made.4 (0.100, 0.726) -738 mm over the felt, floor OFF THE FELT, 317.2 mm from glass.You, Infinity mm from none
+   made.5 (0.100, 0.726) -738 mm over the felt, floor OFF THE FELT, 317.2 mm from glass.You, Infinity mm from none
+   made.6 (0.100, 0.726) -737 mm over the felt, floor OFF THE FELT, 317.2 mm from glass.You, Infinity mm from none
+   made.7 (0.100, 0.726) -737 mm over the felt, floor OFF THE FELT, 317.2 mm from glass.You, Infinity mm from none
+      Tests  1 passed (1)

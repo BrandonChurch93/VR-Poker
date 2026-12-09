@@ -1,0 +1,49 @@
+HELD right of the pot, the camera at (0.21, 0.25) 250 mm over the felt: made.1 made at (0.210, 0.124) 248 mm over the felt, air, 24.7 mm from dice.1, 53.1 mm from the pot's disc; made.7 made at (0.210, 0.124) 248 mm over the felt, air, 24.7 mm from dice.1, 53.1 mm from the pot's disc. AT REST of 7: not on the table 0, off the felt 0, outline in a thing 0, nearer than 3 mm 0, in a fixed place 0.
+   made.1 (0.210, 0.124) 0 mm over the felt, table, 24.7 mm from dice.1, 53.1 mm from the pot's disc
+   made.2 (0.210, 0.124) 1 mm over the felt, table, 24.7 mm from dice.1, 53.1 mm from the pot's disc
+   made.3 (0.210, 0.124) 1 mm over the felt, table, 24.7 mm from dice.1, 53.1 mm from the pot's disc
+   made.4 (0.210, 0.124) 2 mm over the felt, table, 24.7 mm from dice.1, 53.1 mm from the pot's disc
+   made.5 (0.210, 0.124) 2 mm over the felt, table, 24.7 mm from dice.1, 53.1 mm from the pot's disc
+   made.6 (0.210, 0.124) 3 mm over the felt, table, 24.7 mm from dice.1, 53.1 mm from the pot's disc
+   made.7 (0.210, 0.124) 3 mm over the felt, table, 24.7 mm from dice.1, 53.1 mm from the pot's disc
+HELD over the player's glass, the camera at (0.238, 0.328) 250 mm over the felt: made.1 made at (0.228, 0.203) 248 mm over the felt, air, 9.1 mm from whiskey_bottle, 110.8 mm from the pot's disc; made.7 made at (0.228, 0.203) 248 mm over the felt, air, 9.1 mm from whiskey_bottle, 110.8 mm from the pot's disc. AT REST of 7: not on the table 0, off the felt 0, outline in a thing 0, nearer than 3 mm 0, in a fixed place 0.
+   made.1 (0.228, 0.203) 0 mm over the felt, table, 9.1 mm from whiskey_bottle, 110.8 mm from the pot's disc
+   made.2 (0.228, 0.203) 1 mm over the felt, table, 9.1 mm from whiskey_bottle, 110.8 mm from the pot's disc
+   made.3 (0.228, 0.203) 1 mm over the felt, table, 9.1 mm from whiskey_bottle, 110.8 mm from the pot's disc
+   made.4 (0.228, 0.203) 2 mm over the felt, table, 9.1 mm from whiskey_bottle, 110.8 mm from the pot's disc
+   made.5 (0.228, 0.203) 2 mm over the felt, table, 9.1 mm from whiskey_bottle, 110.8 mm from the pot's disc
+   made.6 (0.228, 0.203) 3 mm over the felt, table, 9.1 mm from whiskey_bottle, 110.8 mm from the pot's disc
+   made.7 (0.228, 0.203) 3 mm over the felt, table, 9.1 mm from whiskey_bottle, 110.8 mm from the pot's disc
+HELD over the pot, the camera at (0, 0) 250 mm over the felt: made.1 made at (0.178, 0.070) 248 mm over the felt, air, 11.2 mm from dice.1, 10.1 mm from the pot's disc; made.7 made at (0.178, 0.070) 248 mm over the felt, air, 11.2 mm from dice.1, 10.1 mm from the pot's disc. AT REST of 7: not on the table 0, off the felt 0, outline in a thing 0, nearer than 3 mm 0, in a fixed place 0.
+   made.1 (0.178, 0.070) 0 mm over the felt, table, 11.2 mm from dice.1, 10.1 mm from the pot's disc
+   made.2 (0.178, 0.070) 1 mm over the felt, table, 11.2 mm from dice.1, 10.1 mm from the pot's disc
+   made.3 (0.178, 0.070) 1 mm over the felt, table, 11.2 mm from dice.1, 10.1 mm from the pot's disc
+   made.4 (0.178, 0.070) 2 mm over the felt, table, 11.2 mm from dice.1, 10.1 mm from the pot's disc
+   made.5 (0.178, 0.070) 2 mm over the felt, table, 11.2 mm from dice.1, 10.1 mm from the pot's disc
+   made.6 (0.178, 0.070) 3 mm over the felt, table, 11.2 mm from dice.1, 10.1 mm from the pot's disc
+   made.7 (0.178, 0.070) 3 mm over the felt, table, 11.2 mm from dice.1, 10.1 mm from the pot's disc
+HELD over the player's cards, the camera at (0, 0.42) 200 mm over the felt: made.1 made at (0.150, 0.294) 198 mm over the felt, air, 4.2 mm from glass.You, 25.5 mm from You's card place 4; made.7 made at (0.150, 0.294) 198 mm over the felt, air, 4.2 mm from glass.You, 25.5 mm from You's card place 4. AT REST of 7: not on the table 0, off the felt 0, outline in a thing 0, nearer than 3 mm 0, in a fixed place 0.
+   made.1 (0.150, 0.294) 0 mm over the felt, table, 4.2 mm from glass.You, 25.5 mm from You's card place 4
+   made.2 (0.150, 0.294) 1 mm over the felt, table, 4.2 mm from glass.You, 25.5 mm from You's card place 4
+   made.3 (0.150, 0.294) 1 mm over the felt, table, 4.2 mm from glass.You, 25.5 mm from You's card place 4
+   made.4 (0.150, 0.294) 2 mm over the felt, table, 4.2 mm from glass.You, 25.5 mm from You's card place 4
+   made.5 (0.150, 0.294) 2 mm over the felt, table, 4.2 mm from glass.You, 25.5 mm from You's card place 4
+   made.6 (0.150, 0.294) 3 mm over the felt, table, 4.2 mm from glass.You, 25.5 mm from You's card place 4
+   made.7 (0.150, 0.294) 3 mm over the felt, table, 4.2 mm from glass.You, 25.5 mm from You's card place 4
+HELD over the ashtray, the camera at (-0.31, 0.17) 200 mm over the felt: made.1 made at (-0.192, 0.050) 198 mm over the felt, air, 5.9 mm from roll.Vince.0, 20.1 mm from the pot's disc; made.7 made at (-0.192, 0.050) 198 mm over the felt, air, 5.9 mm from roll.Vince.0, 20.1 mm from the pot's disc. AT REST of 7: not on the table 0, off the felt 0, outline in a thing 0, nearer than 3 mm 0, in a fixed place 0.
+   made.1 (-0.192, 0.050) 0 mm over the felt, table, 5.9 mm from roll.Vince.0, 20.1 mm from the pot's disc
+   made.2 (-0.192, 0.050) 1 mm over the felt, table, 5.9 mm from roll.Vince.0, 20.1 mm from the pot's disc
+   made.3 (-0.192, 0.050) 1 mm over the felt, table, 5.9 mm from roll.Vince.0, 20.1 mm from the pot's disc
+   made.4 (-0.192, 0.050) 2 mm over the felt, table, 5.9 mm from roll.Vince.0, 20.1 mm from the pot's disc
+   made.5 (-0.192, 0.050) 2 mm over the felt, table, 5.9 mm from roll.Vince.0, 20.1 mm from the pot's disc
+   made.6 (-0.192, 0.050) 3 mm over the felt, table, 5.9 mm from roll.Vince.0, 20.1 mm from the pot's disc
+   made.7 (-0.192, 0.050) 3 mm over the felt, table, 5.9 mm from roll.Vince.0, 20.1 mm from the pot's disc
+HELD before the player's eye, the camera at (0.1, 0.6) 410 mm over the felt: made.1 made at (0.030, 0.455) 408 mm over the felt, air, 52.5 mm from house_card, 0.0 mm from You's card place 2; made.7 made at (0.030, 0.455) 408 mm over the felt, air, 52.5 mm from house_card, 0.0 mm from You's card place 2. AT REST of 7: not on the table 0, off the felt 0, outline in a thing 0, nearer than 3 mm 0, in a fixed place 7.
+   made.1 (0.030, 0.455) 0 mm over the felt, table, 52.5 mm from house_card, 0.0 mm from You's card place 2
+   made.2 (0.030, 0.455) 1 mm over the felt, table, 52.5 mm from house_card, 0.0 mm from You's card place 2
+   made.3 (0.030, 0.455) 1 mm over the felt, table, 52.5 mm from house_card, 0.0 mm from You's card place 2
+   made.4 (0.030, 0.455) 2 mm over the felt, table, 52.5 mm from house_card, 0.0 mm from You's card place 2
+   made.5 (0.030, 0.455) 2 mm over the felt, table, 52.5 mm from house_card, 0.0 mm from You's card place 2
+   made.6 (0.030, 0.455) 3 mm over the felt, table, 52.5 mm from house_card, 0.0 mm from You's card place 2
+   made.7 (0.030, 0.455) 3 mm over the felt, table, 52.5 mm from house_card, 0.0 mm from You's card place 2
+      Tests  1 passed (1)
