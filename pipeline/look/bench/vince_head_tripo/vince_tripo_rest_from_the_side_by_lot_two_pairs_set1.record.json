@@ -1,0 +1,211 @@
+{
+ "what": "two pairs of Vince's head files at rest from the side, both tiers, beside a copy of P2's side cut; cells by lot; the key is in no file of the tree (lead's B4710 (2))",
+ "commit": "a4ccee2af85d5b6bd92ca2b2a835bbd1a910513e",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "gamesCommit": "f4a01da7e6992fd37b5ecf7b2c5b51cafe4bcb6c",
+ "drawer": {
+  "file": "the mouth's builder's proofb29.mjs, not in this tree",
+  "sha256": "1f6c3531f12a462a318e87678afbd0ca0ace9880c7592e7ec218ca78a7bc7ba1"
+ },
+ "still": {
+  "man": "Vince",
+  "face": "rest",
+  "line": "C6.21",
+  "preset": "hand.before-draw",
+  "w": 960,
+  "h": 960,
+  "cam": "-0.2556,1.3468,-0.6288,-0.8544,1.3199,0.0425,29.44",
+  "theEye": "0.9 m to his left along the head's own x axis as read at the laugh's still; the head's own facing in the resting face is not read: UNKNOWN"
+ },
+ "cells": {
+  "names": [
+   "1a",
+   "1b",
+   "2a",
+   "2b"
+  ],
+  "cut": "the still's own px x 40 to 600, y 440 to 920, not scaled"
+ },
+ "pairs": {
+  "p1": {
+   "film": {
+    "blob": "c7ad6fb56ad7a72bbd654e74c56d9d18592bdc81",
+    "bytes": 9990576
+   },
+   "rough": {
+    "blob": "83483fad785a2a51de3b094bd46f2ae5352e6b7e",
+    "bytes": 3540812
+   }
+  },
+  "p2": {
+   "film": {
+    "blob": "d05477e5e36cd5c3d7162058e17e67ed6d5ad50d",
+    "bytes": 9990576
+   },
+   "rough": {
+    "blob": "d4a8e3f4585fa9cc4ada71a4030b91c955118ccd",
+    "bytes": 3540812
+   }
+  }
+ },
+ "copyOfP2": {
+  "sha256": "cfe327a0123a4fe832da0b171d87c73899ef60c6a9cfc06a035128303ef86029",
+  "px": [
+   520,
+   580
+  ],
+  "cut": "x 52 to 332, y 220 to 460, drawn twice as large, Lanczos"
+ },
+ "reads": {
+  "film": {
+   "pxOver8InTheWholeStill": 202,
+   "theirBoxXYXY": [
+    186,
+    736,
+    203,
+    797
+   ],
+   "pxOver8InTheCut": 202,
+   "pxOver8OutsideTheCut": 0,
+   "theOutlineFromTheSide": {
+    "read": "the greatest z of the showing skin within 30 mm of the middle, by 0.5 mm of height under the lower lips' line (0 to 60 mm), pair two less pair one, mm",
+    "greatestForwardMm": 2.044,
+    "atMmUnderTheLine": 23.75,
+    "greatestBackMm": -0.92,
+    "movedFromToMmUnderTheLine": [
+     10.5,
+     47.5
+    ],
+    "byFiveMm": [
+     [
+      0,
+      0.0
+     ],
+     [
+      5,
+      0.0
+     ],
+     [
+      10,
+      0.0
+     ],
+     [
+      15,
+      0.247
+     ],
+     [
+      20,
+      1.303
+     ],
+     [
+      25,
+      1.865
+     ],
+     [
+      30,
+      1.084
+     ],
+     [
+      35,
+      -0.168
+     ],
+     [
+      40,
+      -0.92
+     ],
+     [
+      45,
+      -0.298
+     ],
+     [
+      50,
+      -0.002
+     ],
+     [
+      55,
+      0.0
+     ]
+    ],
+    "pxAMmAtTheHead": 2.03
+   }
+  },
+  "rough": {
+   "pxOver8InTheWholeStill": 214,
+   "theirBoxXYXY": [
+    177,
+    725,
+    205,
+    799
+   ],
+   "pxOver8InTheCut": 214,
+   "pxOver8OutsideTheCut": 0,
+   "theOutlineFromTheSide": {
+    "read": "the greatest z of the showing skin within 30 mm of the middle, by 0.5 mm of height under the lower lips' line (0 to 60 mm), pair two less pair one, mm",
+    "greatestForwardMm": 2.057,
+    "atMmUnderTheLine": 27.25,
+    "greatestBackMm": -0.483,
+    "movedFromToMmUnderTheLine": [
+     14.5,
+     51.0
+    ],
+    "byFiveMm": [
+     [
+      5,
+      0.0
+     ],
+     [
+      10,
+      0.0
+     ],
+     [
+      15,
+      0.023
+     ],
+     [
+      20,
+      0.541
+     ],
+     [
+      25,
+      1.671
+     ],
+     [
+      30,
+      1.492
+     ],
+     [
+      35,
+      0.608
+     ],
+     [
+      40,
+      -0.209
+     ],
+     [
+      45,
+      -0.388
+     ],
+     [
+      50,
+      -0.09
+     ],
+     [
+      55,
+      -0.0
+     ]
+    ],
+    "pxAMmAtTheHead": 2.03
+   }
+  }
+ },
+ "picture": {
+  "file": "vince_tripo_rest_from_the_side_by_lot_two_pairs_set1.jpg",
+  "bytes": 185106,
+  "px": [
+   1696,
+   1020
+  ],
+  "jpegQuality": 90
+ }
+}
