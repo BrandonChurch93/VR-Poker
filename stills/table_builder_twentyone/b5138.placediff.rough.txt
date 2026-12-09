@@ -1,0 +1,4 @@
+PLACEDIFF fanplace.26d2d379.t116.A.rough.png | fanplace.6114557f.t116.A.rough.png: 1316 px differ by more than 24 of 255; box (1154, 732, 1313, 750)
+PLACEDIFF fanplace.26d2d379.t121.A.rough.png | fanplace.6114557f.t121.A.rough.png: 125 px differ by more than 24 of 255; box (1296, 779, 1324, 785)
+PLACEDIFF fanplace.26d2d379.t116.B.rough.png | fanplace.6114557f.t116.B.rough.png: 4375 px differ by more than 24 of 255; box (1167, 729, 1314, 793)
+PLACEDIFF fanplace.26d2d379.t121.B.rough.png | fanplace.6114557f.t121.B.rough.png: 162 px differ by more than 24 of 255; box (1300, 748, 1314, 770)

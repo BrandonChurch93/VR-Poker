@@ -1,0 +1,84 @@
+#!/usr/bin/env node
+// Outside the tree, never committed. THE ROWS (made from still-file.paint.mjs, NO PAINT: nothing of the picture is changed; the hook only reads): every row of the mesh "every stack" printed with its id and the 16 numbers of its matrix as drawn. Was: still-file.mjs with A PAINT: one frame of a take read from a file, drawn
+// from the player's eyes as tools/still.mjs draws a still, with every stack of each POT PILE (a stack whose
+// data.spot is "pot"; its pile is its data.heap) drawn in one flat colour, a colour of its own for each pile.
+// The paint is made in the page, in this script only: the shader of the mesh "every stack" writes the colour
+// of the row's pile as the fragment's colour, with no light on it; a row of no pot pile is drawn as it was.
+//   node still-file.paint.mjs --take file.json --tier film --out file.png [--frame 0]
+import { readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { resolve } from "node:path";
+import { args, formatOf, openPage, pngOf, now, seconds, writeRecord } from "/home/user/workspace/VR-Poker/tools/lib/page.mjs";
+import { config, git } from "/home/user/workspace/VR-Poker/tools/lib/paths.mjs";
+const a = args();
+const cfg = config();
+const tier = a.flag("tier", "film");
+const format = formatOf(a.flag("format", "seatStill"), cfg);
+const file = resolve(a.flag("take"));
+const text = readFileSync(file, "utf8");
+const takeSha256 = createHash("sha256").update(text).digest("hex");
+const take = JSON.parse(text);
+const out = resolve(a.flag("out"));
+const opened = now();
+const { page, close, consoleLines } = await openPage({ width: format.width, height: format.height, tier, seed: take.seed, query: { preset: take.preset } });
+let code = 0;
+try {
+  const loadSeconds = seconds(opened);
+  const info = await page.evaluate(() => window.vrPoker.info());
+  const loaded = await page.evaluate(async (t) => window.vrPoker.loadTake(t), text);
+  const hooked = await page.evaluate(() => {
+    let top = window.vrPokerWorld?.lights?.group;
+    if (!top) return { top: null };
+    while (top.parent) top = top.parent;
+    const state = (window.__rows = { renders: 0, found: 0, rows: 0, visible: null, drawn: {} });
+    const before = top.onBeforeRender;
+    top.onBeforeRender = function (...given) {
+      before.apply(top, given);
+      state.renders++;
+      const mesh = top.getObjectByName("every stack");
+      if (!mesh) return;
+      state.found++;
+      state.visible = mesh.visible;
+      const rows = mesh.userData.rows;
+      state.rows = mesh.count;
+      state.drawn = {};
+      for (let i = 0; i < mesh.count; i++) {
+        const m = mesh.userData.place(i);
+        state.drawn[rows[i]] = Array.from(m.elements ?? m);
+      }
+    };
+    return { top: top.type };
+  });
+  if (!hooked.top) throw new Error("The page gave no scene to paint in.");
+  const frame = Number(a.flag("frame", "0"));
+  const started = now();
+  const dataUrl = await page.evaluate(({ frame }) => window.vrPoker.still("eyes", frame), { frame });
+  const drawSeconds = seconds(started);
+  writeFileSync(out, pngOf(dataUrl));
+  const read = await page.evaluate(() => window.__rows);
+  console.log(`ROWS top ${hooked.top}; ${JSON.stringify({ ...read, drawn: undefined })}; rows with a matrix ${Object.keys(read.drawn).length}`);
+  // Every row of the mesh "every stack" as drawn: its id and the 16 numbers of its matrix (column-major, as three.js holds them; 12, 13, 14 the place in m).
+  const byId = {};
+  for (const t of take.slices.things[0][1].list) if (t && t.kind === "stack") byId[t.id] = t;
+  const mm = (p) => p.map((v) => (v * 1000).toFixed(2)).join(", ");
+  let apartN = 0;
+  for (const [id, m] of Object.entries(read.drawn)) {
+    if (m.length !== 16) throw new Error(`The row ${id} gave ${m.length} numbers.`);
+    const t = byId[id];
+    const off = t ? Math.hypot(m[12] - t.p[0], m[13] - t.p[1], m[14] - t.p[2]) * 1000 : NaN;
+    console.log(`ROW ${id} matrix [${m.join(", ")}] | take: where ${t?.where} spot ${t?.data?.spot} heldBy ${t?.heldBy} path ${t?.data?.path === true} mvSince ${t?.data?.mvSince} mvCut ${t?.data?.mvCut} p (${t ? t.p.join(", ") : "none"}) q (${t ? t.q.join(", ") : "none"}) | apart ${off.toFixed(3)} mm`);
+    if (!(off <= 0.005)) { apartN++; console.log(`APART ${id}: the take holds it at (${t ? mm(t.p) : "none"}) mm, the row drew it at (${mm([m[12], m[13], m[14]])}) mm, ${off.toFixed(2)} mm apart`); }
+  }
+  console.log(`APART COUNT: ${apartN} of ${Object.keys(read.drawn).length} rows drawn over 0.005 mm from the take's place`);
+  if (!read.found || !Object.keys(read.drawn).length) throw new Error(`The rows were not read: ${JSON.stringify({ ...read, drawn: undefined })}`);
+  const head = take.slices.hands[0][1].head;
+  writeRecord(out, { commitFull: git("rev-parse", "HEAD"), changes: git("status", "--porcelain").split("\n").filter(Boolean).length, what: "still", view: "eyes", frame, frames: loaded?.frames ?? null, preset: take.preset, seed: take.seed, ticks: take.ticks, startTick: take.startTick, takeFile: file, takeSha256, takeMadeBy: take.standIns, head, tier, samples: info.samples, format, loadSeconds, drawSeconds, renderer: info.renderer, standIns: info.standIns });
+  console.log(`frame ${frame} of ${loaded?.frames} of the take ${file} (sha256 ${takeSha256.slice(0, 12)}, start tick ${take.startTick}), tier ${tier}, ${format.width}x${format.height}, loaded in ${loadSeconds.toFixed(1)} s, drawn in ${drawSeconds.toFixed(2)} s -> ${out}`);
+} catch (e) {
+  code = 1;
+  console.error(`Still failed: ${e.message}`);
+  for (const l of consoleLines.slice(-12)) console.error("  page " + l);
+} finally {
+  await close();
+}
+process.exit(code);

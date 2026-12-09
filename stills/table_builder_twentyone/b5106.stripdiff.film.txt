@@ -1,0 +1,7 @@
+PLACEDIFF fanstrip.26d2d379.t115.film.png | fanstrip.6114557f.t115.film.png: 3436 px differ by more than 24 of 255; box (1035, 728, 1220, 1180)
+PLACEDIFF fanstrip.26d2d379.t116.film.png | fanstrip.6114557f.t116.film.png: 3518 px differ by more than 24 of 255; box (1046, 731, 1254, 1158)
+PLACEDIFF fanstrip.26d2d379.t117.film.png | fanstrip.6114557f.t117.film.png: 3273 px differ by more than 24 of 255; box (1056, 735, 1263, 1142)
+PLACEDIFF fanstrip.26d2d379.t118.film.png | fanstrip.6114557f.t118.film.png: 1068 px differ by more than 24 of 255; box (1098, 736, 1231, 1135)
+PLACEDIFF fanstrip.26d2d379.t119.film.png | fanstrip.6114557f.t119.film.png: 1472 px differ by more than 24 of 255; box (1154, 739, 1264, 1105)
+PLACEDIFF fanstrip.26d2d379.t120.film.png | fanstrip.6114557f.t120.film.png: 297 px differ by more than 24 of 255; box (1197, 752, 1264, 945)
+PLACEDIFF fanstrip.26d2d379.t121.film.png | fanstrip.6114557f.t121.film.png: 8 px differ by more than 24 of 255; box (1223, 769, 1227, 771)

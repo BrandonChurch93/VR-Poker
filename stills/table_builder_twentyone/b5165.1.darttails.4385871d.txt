@@ -1,0 +1,42 @@
+HEAD 4385871d3680e553f37f3009217605b9d60180c7 changes 0 (the probes tests/zz_darttails.test.ts and tests/zz_asdrawn.ts untracked beside)
+PROBE /home/user/probes/zz_darttails.test.ts sha256 b8d15eb071334c6252ae781dca14d06459a69e2e890724ae27e9f94af8a9305e; /home/user/probes/zz_asdrawn.ts sha256 96b11695d1cb43ca40f97a5a23a85f39f283cc483755bbdf41ae5b221eab58c9
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/zz_darttails.test.ts
+START 9:37:05 AM free 3528 MB
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_darttails.test.ts > zz dart tails > print
+ZZW the kind dart 12.00 x 12.00 x 140.00 mm; BOUGHT.darts {"kind":"dart","count":3}; the eye (0, 1.2, 0.898) m; upright field of view 70 degrees; a seat still 2720x1530 px: 1092.53 px for a slope of 1
+ZZW the order's place (220.00, 150.00) mm, turn 0.000000 rad; the way ticks 2..80
+ZZW at rest: dart 1 bought.1 p (200.00, 746.00, 150.00) mm q (0.000000, 0.000000, 0.000000, 1.000000) where table; dart 2 bought.1.2 p (220.00, 746.00, 150.00) mm q (0.000000, 0.000000, 0.000000, 1.000000) where table; dart 3 bought.1.3 p (240.00, 746.00, 150.00) mm q (0.000000, 0.000000, 0.000000, 1.000000) where table
+ZZW at rest: from middle to middle, seen from above: 1-2 20.00 mm, 2-3 20.00 mm, 1-3 40.00 mm
+ZZW at rest, rough: dart 1: 132 triangles, 44 in its tail (own z -70.00..-40.00 mm, middles of triangles); the tail across (own x) 16.99 mm, up (room y) 16.99 mm; the other end across 6.27 mm; dart 2: 132 triangles, 44 in its tail (own z -70.00..-40.00 mm, middles of triangles); the tail across (own x) 16.99 mm, up (room y) 16.99 mm; the other end across 6.27 mm; dart 3: 132 triangles, 44 in its tail (own z -70.00..-40.00 mm, middles of triangles); the tail across (own x) 16.99 mm, up (room y) 16.99 mm; the other end across 6.27 mm
+ZZW at rest, rough: the middle of the three tails (220.00, 748.49, 94.87) mm, 947.25 mm from the eye, seen 28.47 degrees below level; there 1 mm across the line of sight is 1.153 px
+ZZW at rest, rough, THE TAILS: 1-2: from above 3.01 mm; from the seat 0.00 mm, 0.00 px | 2-3: from above 3.01 mm; from the seat 0.00 mm, 0.00 px | 1-3: from above 23.01 mm; from the seat 15.05 mm, 17.36 px || in the picture, px: dart 1 x 1323.9..1351.4 y 750.5..789.7; dart 2 x 1346.1..1374.0 y 747.7..786.6; dart 3 x 1368.1..1396.8 y 744.9..783.5
+ZZW at rest, rough, THE WHOLE DARTS: 1-2: from above 3.01 mm; from the seat 0.00 mm, 0.00 px | 2-3: from above 3.01 mm; from the seat 0.00 mm, 0.00 px | 1-3: from above 23.01 mm; from the seat 15.05 mm, 17.36 px || in the picture, px: dart 1 x 1323.9..1378.0 y 750.5..843.4; dart 2 x 1346.1..1402.9 y 747.7..839.7; dart 3 x 1368.1..1427.6 y 744.9..836.1
+ZZW at rest, film: dart 1: 132 triangles, 44 in its tail (own z -70.00..-40.00 mm, middles of triangles); the tail across (own x) 16.99 mm, up (room y) 16.99 mm; the other end across 6.27 mm; dart 2: 132 triangles, 44 in its tail (own z -70.00..-40.00 mm, middles of triangles); the tail across (own x) 16.99 mm, up (room y) 16.99 mm; the other end across 6.27 mm; dart 3: 132 triangles, 44 in its tail (own z -70.00..-40.00 mm, middles of triangles); the tail across (own x) 16.99 mm, up (room y) 16.99 mm; the other end across 6.27 mm
+ZZW at rest, film: the middle of the three tails (220.00, 748.49, 94.87) mm, 947.25 mm from the eye, seen 28.47 degrees below level; there 1 mm across the line of sight is 1.153 px
+ZZW at rest, film, THE TAILS: 1-2: from above 3.01 mm; from the seat 0.00 mm, 0.00 px | 2-3: from above 3.01 mm; from the seat 0.00 mm, 0.00 px | 1-3: from above 23.01 mm; from the seat 15.05 mm, 17.36 px || in the picture, px: dart 1 x 1323.9..1351.4 y 750.5..789.7; dart 2 x 1346.1..1374.0 y 747.7..786.6; dart 3 x 1368.1..1396.8 y 744.9..783.5
+ZZW at rest, film, THE WHOLE DARTS: 1-2: from above 3.01 mm; from the seat 0.00 mm, 0.00 px | 2-3: from above 3.01 mm; from the seat 0.00 mm, 0.00 px | 1-3: from above 23.01 mm; from the seat 15.05 mm, 17.36 px || in the picture, px: dart 1 x 1323.9..1378.0 y 750.5..843.4; dart 2 x 1346.1..1402.9 y 747.7..839.7; dart 3 x 1368.1..1427.6 y 744.9..836.1
+ZZW at rest and 180 ticks on: dart 1 bought.1 p (200.00, 746.00, 150.00) mm q (0.000000, 0.000000, 0.000000, 1.000000) where table; dart 2 bought.1.2 p (220.00, 746.00, 150.00) mm q (0.000000, 0.000000, 0.000000, 1.000000) where table; dart 3 bought.1.3 p (240.00, 746.00, 150.00) mm q (0.000000, 0.000000, 0.000000, 1.000000) where table
+ZZW at rest and 180 ticks on: from middle to middle, seen from above: 1-2 20.00 mm, 2-3 20.00 mm, 1-3 40.00 mm
+ZZW at rest and 180 ticks on, rough: dart 1: 132 triangles, 44 in its tail (own z -70.00..-40.00 mm, middles of triangles); the tail across (own x) 16.99 mm, up (room y) 16.99 mm; the other end across 6.27 mm; dart 2: 132 triangles, 44 in its tail (own z -70.00..-40.00 mm, middles of triangles); the tail across (own x) 16.99 mm, up (room y) 16.99 mm; the other end across 6.27 mm; dart 3: 132 triangles, 44 in its tail (own z -70.00..-40.00 mm, middles of triangles); the tail across (own x) 16.99 mm, up (room y) 16.99 mm; the other end across 6.27 mm
+ZZW at rest and 180 ticks on, rough: the middle of the three tails (220.00, 748.49, 94.87) mm, 947.25 mm from the eye, seen 28.47 degrees below level; there 1 mm across the line of sight is 1.153 px
+ZZW at rest and 180 ticks on, rough, THE TAILS: 1-2: from above 3.01 mm; from the seat 0.00 mm, 0.00 px | 2-3: from above 3.01 mm; from the seat 0.00 mm, 0.00 px | 1-3: from above 23.01 mm; from the seat 15.05 mm, 17.36 px || in the picture, px: dart 1 x 1323.9..1351.4 y 750.5..789.7; dart 2 x 1346.1..1374.0 y 747.7..786.6; dart 3 x 1368.1..1396.8 y 744.9..783.5
+ZZW at rest and 180 ticks on, rough, THE WHOLE DARTS: 1-2: from above 3.01 mm; from the seat 0.00 mm, 0.00 px | 2-3: from above 3.01 mm; from the seat 0.00 mm, 0.00 px | 1-3: from above 23.01 mm; from the seat 15.05 mm, 17.36 px || in the picture, px: dart 1 x 1323.9..1378.0 y 750.5..843.4; dart 2 x 1346.1..1402.9 y 747.7..839.7; dart 3 x 1368.1..1427.6 y 744.9..836.1
+ZZW at rest and 180 ticks on, film: dart 1: 132 triangles, 44 in its tail (own z -70.00..-40.00 mm, middles of triangles); the tail across (own x) 16.99 mm, up (room y) 16.99 mm; the other end across 6.27 mm; dart 2: 132 triangles, 44 in its tail (own z -70.00..-40.00 mm, middles of triangles); the tail across (own x) 16.99 mm, up (room y) 16.99 mm; the other end across 6.27 mm; dart 3: 132 triangles, 44 in its tail (own z -70.00..-40.00 mm, middles of triangles); the tail across (own x) 16.99 mm, up (room y) 16.99 mm; the other end across 6.27 mm
+ZZW at rest and 180 ticks on, film: the middle of the three tails (220.00, 748.49, 94.87) mm, 947.25 mm from the eye, seen 28.47 degrees below level; there 1 mm across the line of sight is 1.153 px
+ZZW at rest and 180 ticks on, film, THE TAILS: 1-2: from above 3.01 mm; from the seat 0.00 mm, 0.00 px | 2-3: from above 3.01 mm; from the seat 0.00 mm, 0.00 px | 1-3: from above 23.01 mm; from the seat 15.05 mm, 17.36 px || in the picture, px: dart 1 x 1323.9..1351.4 y 750.5..789.7; dart 2 x 1346.1..1374.0 y 747.7..786.6; dart 3 x 1368.1..1396.8 y 744.9..783.5
+ZZW at rest and 180 ticks on, film, THE WHOLE DARTS: 1-2: from above 3.01 mm; from the seat 0.00 mm, 0.00 px | 2-3: from above 3.01 mm; from the seat 0.00 mm, 0.00 px | 1-3: from above 23.01 mm; from the seat 15.05 mm, 17.36 px || in the picture, px: dart 1 x 1323.9..1378.0 y 750.5..843.4; dart 2 x 1346.1..1402.9 y 747.7..839.7; dart 3 x 1368.1..1427.6 y 744.9..836.1
+
+ ✓ |unit| tests/zz_darttails.test.ts (1 test) 539ms
+     ✓ print  537ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  16:37:06
+   Duration  1.85s (transform 844ms, setup 0ms, import 1.10s, tests 539ms, environment 0ms)
+
+EXIT 0
+END 9:37:08 AM
+Headset: UNKNOWN

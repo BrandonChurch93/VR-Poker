@@ -1,0 +1,10 @@
+#!/bin/bash
+# $1 = stem of the takes out (outside the tree), $2 = print out, $3 = the script ticks, comma between. The tree as checked out (clean).
+cd /home/user/workspace/VR-Poker
+[ "$(git status --short | wc -l)" = 0 ] || { echo "TREE NOT CLEAN"; exit 1; }
+[ "$(pgrep -af 'still-file|chrome|vitest' | grep -v pgrep | wc -l)" = 0 ] || { echo "SOMETHING RUNS"; exit 1; }
+cp /home/user/probes/zz_fanstrip.test.ts tests/
+{ echo "HEAD $(git rev-parse HEAD) changes $(git status --short | grep -v 'tests/zz_' | wc -l) (the probe tests/zz_fanstrip.test.ts untracked beside, sha256 $(sha256sum tests/zz_fanstrip.test.ts | cut -c1-64))"; echo "COMMAND ZZ_TICKS=$3 ZZ_OUT=$1 NO_COLOR=1 npx vitest run --project unit tests/zz_fanstrip.test.ts"; echo "START $(TZ=America/Boise date '+%-I:%M:%S %p')"; ZZ_TICKS=$3 ZZ_OUT=$1 NO_COLOR=1 npx vitest run --project unit tests/zz_fanstrip.test.ts 2>&1 | grep -E "^ZZS|^ZZT|Error|Tests  |Duration"; echo "END $(TZ=America/Boise date '+%-I:%M:%S %p')"; for f in $1.t*.take.json; do echo "TAKE $f $(stat -c %s $f) bytes sha256 $(sha256sum $f | cut -c1-64)"; done; echo "Headset: UNKNOWN"; } > $2 2>&1
+rm tests/zz_fanstrip.test.ts
+echo "after: status $(git status --short | wc -l) zz $(ls tests | grep -c '^zz_')"
+grep -v "^ZZT" $2 | cut -c1-500

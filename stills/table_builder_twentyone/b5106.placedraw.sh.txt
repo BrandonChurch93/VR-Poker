@@ -1,0 +1,12 @@
+#!/bin/bash
+# $1 = tier, $2 = the tree's short name (26d2d379 or 6114557f), $3 = the script tick, $4 = the place's letter. One seatStill; nothing else may run.
+cd /home/user/workspace/VR-Poker
+T=/home/user/stills/place/fanplace.$2.t$3.$4.take.json
+O=/home/user/stills/place/fanplace.$2.t$3.$4.$1
+[ "$(git rev-parse --short=8 HEAD)" = "$2" ] || { echo "WRONG HEAD"; exit 1; }
+[ "$(pgrep -af 'still-file|flat-file|chrome|vitest' | grep -v pgrep | wc -l)" = 0 ] || { echo "SOMETHING RUNS"; exit 1; }
+[ "$(git status --short | wc -l)" = 0 ] || { echo "TREE NOT CLEAN"; exit 1; }
+FREE=$(free -m | awk '/Mem/{print $4}'); [ "$FREE" -ge 1500 ] || { echo "free $FREE MB: under 1,500"; exit 1; }
+CMD="VRPOKER_AGENT=table_builder_twentyone node /home/user/probes/still-file.rows.mjs --take $T --tier $1 --format seatStill --out $O.png"
+{ echo "HEAD $(git rev-parse HEAD) changes: $(git status --short | wc -l)"; echo "COMMAND $CMD"; echo "PROBE /home/user/probes/still-file.rows.mjs sha256 $(sha256sum /home/user/probes/still-file.rows.mjs | cut -c1-64); TAKE $T $(stat -c %s $T) bytes sha256 $(sha256sum $T | cut -c1-64)"; echo "START $(TZ=America/Boise date '+%-I:%M:%S %p') load $(cat /proc/loadavg) free $FREE MB"; ( time VRPOKER_AGENT=table_builder_twentyone node /home/user/probes/still-file.rows.mjs --take $T --tier $1 --format seatStill --out $O.png ) 2>&1; echo "END $(TZ=America/Boise date '+%-I:%M:%S %p') load $(cat /proc/loadavg) free $(free -m | awk '/Mem/{print $4}') MB"; [ -f $O.png ] && echo "OUT $O.png $(stat -c %s $O.png) bytes sha256 $(sha256sum $O.png | cut -c1-64)"; echo "Headset: UNKNOWN"; } > $O.log 2>&1
+grep -E "^HEAD|^START|APART|^END|^OUT|^real|rror" $O.log | cut -c1-250

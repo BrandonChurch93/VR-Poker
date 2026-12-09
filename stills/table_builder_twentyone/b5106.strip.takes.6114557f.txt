@@ -1,0 +1,137 @@
+HEAD 6114557fc3855196d4bc74bc4ed5f6837ad3e94d changes 0 (the probe tests/zz_fanstrip.test.ts untracked beside, sha256 39d5f42696934963d328ca41b5078fc8b0afd6fcb39e2f1c7ed3843b3ded0749)
+COMMAND ZZ_TICKS=115,116,117,118,119,120,121 ZZ_OUT=/home/user/stills/strip/fanstrip.6114557f NO_COLOR=1 npx vitest run --project unit tests/zz_fanstrip.test.ts
+START 8:30:27 AM
+ZZS Donnie, 20 mm a tick, 0.35 m past: start tick 4271, LEAD 80, steps 53; his drawn head's middle then (0.859319, 1.266602, -0.002453); the take's head: p (0, 1.2, 0.898), q (0.024809, -0.371729, 0.009938, 0.927957)
+ZZT 80 (world tick 4351): the middle card (166.00, 1276.80, 188.00) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 687.0 mm; marks 0
+ZZT 81 (world tick 4352): the middle card (166.00, 1276.80, 188.00) mm, its step 0.00 mm; the script's hand's step 19.94 mm; from his drawn head's middle 687.0 mm; marks 0
+ZZT 82 (world tick 4353): the middle card (184.60, 1275.86, 180.88) mm, its step 19.94 mm; the script's hand's step 19.94 mm; from his drawn head's middle 667.2 mm; marks 0
+ZZT 83 (world tick 4354): the middle card (203.20, 1274.92, 173.76) mm, its step 19.94 mm; the script's hand's step 19.94 mm; from his drawn head's middle 647.3 mm; marks 0
+ZZT 84 (world tick 4355): the middle card (221.80, 1273.97, 166.63) mm, its step 19.94 mm; the script's hand's step 19.94 mm; from his drawn head's middle 627.5 mm; marks 0
+ZZT 85 (world tick 4356): the middle card (240.40, 1273.03, 159.51) mm, its step 19.94 mm; the script's hand's step 19.94 mm; from his drawn head's middle 607.6 mm; marks 0
+ZZT 86 (world tick 4357): the middle card (259.00, 1272.09, 152.39) mm, its step 19.94 mm; the script's hand's step 19.94 mm; from his drawn head's middle 587.8 mm; marks 0
+ZZT 87 (world tick 4358): the middle card (277.60, 1271.15, 145.27) mm, its step 19.94 mm; the script's hand's step 19.94 mm; from his drawn head's middle 568.0 mm; marks 0
+ZZT 88 (world tick 4359): the middle card (296.20, 1270.20, 138.15) mm, its step 19.94 mm; the script's hand's step 19.94 mm; from his drawn head's middle 548.1 mm; marks 0
+ZZT 89 (world tick 4360): the middle card (314.80, 1269.26, 131.02) mm, its step 19.94 mm; the script's hand's step 19.94 mm; from his drawn head's middle 528.3 mm; marks 0
+ZZT 90 (world tick 4361): the middle card (333.40, 1268.32, 123.90) mm, its step 19.94 mm; the script's hand's step 19.94 mm; from his drawn head's middle 508.5 mm; marks 0
+ZZT 91 (world tick 4362): the middle card (352.00, 1267.38, 116.78) mm, its step 19.94 mm; the script's hand's step 19.94 mm; from his drawn head's middle 488.7 mm; marks 0
+ZZT 92 (world tick 4363): the middle card (370.60, 1266.44, 109.66) mm, its step 19.94 mm; the script's hand's step 19.94 mm; from his drawn head's middle 469.0 mm; marks 0
+ZZT 93 (world tick 4364): the middle card (389.20, 1265.49, 102.54) mm, its step 19.94 mm; the script's hand's step 19.94 mm; from his drawn head's middle 449.2 mm; marks 0
+ZZT 94 (world tick 4365): the middle card (407.80, 1264.55, 95.41) mm, its step 19.94 mm; the script's hand's step 19.94 mm; from his drawn head's middle 429.5 mm; marks 0
+ZZT 95 (world tick 4366): the middle card (426.40, 1263.61, 88.29) mm, its step 19.94 mm; the script's hand's step 19.94 mm; from his drawn head's middle 409.7 mm; marks 0
+ZZT 96 (world tick 4367): the middle card (445.00, 1262.67, 81.17) mm, its step 19.94 mm; the script's hand's step 19.94 mm; from his drawn head's middle 390.0 mm; marks 0
+ZZT 97 (world tick 4368): the middle card (463.60, 1261.72, 74.05) mm, its step 19.94 mm; the script's hand's step 19.94 mm; from his drawn head's middle 370.4 mm; marks 0
+ZZT 98 (world tick 4369): the middle card (482.20, 1260.78, 66.93) mm, its step 19.94 mm; the script's hand's step 19.94 mm; from his drawn head's middle 350.7 mm; marks 0
+ZZT 99 (world tick 4370): the middle card (500.80, 1259.84, 59.80) mm, its step 19.94 mm; the script's hand's step 19.94 mm; from his drawn head's middle 331.1 mm; marks 0
+ZZT 100 (world tick 4371): the middle card (519.40, 1258.90, 52.68) mm, its step 19.94 mm; the script's hand's step 19.94 mm; from his drawn head's middle 311.6 mm; marks 0
+ZZT 101 (world tick 4372): the middle card (538.00, 1257.96, 45.56) mm, its step 19.94 mm; the script's hand's step 19.94 mm; from his drawn head's middle 292.1 mm; marks 0
+ZZT 102 (world tick 4373): the middle card (556.61, 1257.01, 38.44) mm, its step 19.94 mm; the script's hand's step 19.94 mm; from his drawn head's middle 272.6 mm; marks 0
+ZZT 103 (world tick 4374): the middle card (575.21, 1256.07, 31.32) mm, its step 19.94 mm; the script's hand's step 19.94 mm; from his drawn head's middle 253.2 mm; marks 0
+ZZT 104 (world tick 4375): the middle card (588.47, 1255.13, 25.45) mm, its step 14.53 mm; the script's hand's step 19.94 mm; from his drawn head's middle 239.4 mm; marks 11
+ZZT 105 (world tick 4376): the middle card (587.67, 1254.19, 22.42) mm, its step 3.27 mm; the script's hand's step 19.94 mm; from his drawn head's middle 239.9 mm; marks 11
+ZZT 106 (world tick 4377): the middle card (586.76, 1253.25, 18.52) mm, its step 4.11 mm; the script's hand's step 19.94 mm; from his drawn head's middle 240.5 mm; marks 11
+ZZT 107 (world tick 4378): the middle card (585.68, 1252.30, 13.37) mm, its step 5.35 mm; the script's hand's step 19.94 mm; from his drawn head's middle 241.3 mm; marks 11
+ZZT 108 (world tick 4379): the middle card (584.46, 1251.36, 6.26) mm, its step 7.27 mm; the script's hand's step 19.94 mm; from his drawn head's middle 242.2 mm; marks 11
+ZZT 109 (world tick 4380): the middle card (583.27, 1250.42, -4.09) mm, its step 10.47 mm; the script's hand's step 19.94 mm; from his drawn head's middle 243.4 mm; marks 11
+ZZT 110 (world tick 4381): the middle card (582.46, 1254.72, -19.77) mm, its step 16.27 mm; the script's hand's step 19.94 mm; from his drawn head's middle 244.6 mm; marks 11
+ZZT 111 (world tick 4382): the middle card (584.36, 1264.42, -43.58) mm, its step 25.79 mm; the script's hand's step 19.94 mm; from his drawn head's middle 245.3 mm; marks 11
+ZZT 112 (world tick 4383): the middle card (595.30, 1276.27, -78.89) mm, its step 38.81 mm; the script's hand's step 19.94 mm; from his drawn head's middle 243.5 mm; marks 11
+ZZT 113 (world tick 4384): the middle card (614.25, 1288.55, -111.05) mm, its step 39.30 mm; the script's hand's step 19.94 mm; from his drawn head's middle 239.3 mm; marks 11
+ZZT 114 (world tick 4385): the middle card (640.03, 1297.99, -139.14) mm, its step 39.27 mm; the script's hand's step 19.94 mm; from his drawn head's middle 233.3 mm; marks 11
+ZZT 115 (world tick 4386): the middle card (671.82, 1301.14, -161.91) mm, its step 39.23 mm; the script's hand's step 19.94 mm; from his drawn head's middle 224.9 mm; marks 11
+ZZS take at script tick 115 (world tick 4386): /home/user/stills/strip/fanstrip.6114557f.t115.take.json, 66882 bytes
+ZZT 116 (world tick 4387): the middle card (707.54, 1301.09, -178.13) mm, its step 39.23 mm; the script's hand's step 19.94 mm; from his drawn head's middle 215.2 mm; marks 11
+ZZS take at script tick 116 (world tick 4387): /home/user/stills/strip/fanstrip.6114557f.t116.take.json, 66878 bytes
+ZZT 117 (world tick 4388): the middle card (745.58, 1299.72, -187.61) mm, its step 39.23 mm; the script's hand's step 19.94 mm; from his drawn head's middle 205.0 mm; marks 11
+ZZS take at script tick 117 (world tick 4388): /home/user/stills/strip/fanstrip.6114557f.t117.take.json, 66872 bytes
+ZZT 118 (world tick 4389): the middle card (784.71, 1300.54, -190.25) mm, its step 39.23 mm; the script's hand's step 19.94 mm; from his drawn head's middle 195.7 mm; marks 11
+ZZS take at script tick 118 (world tick 4389): /home/user/stills/strip/fanstrip.6114557f.t118.take.json, 66879 bytes
+ZZT 119 (world tick 4390): the middle card (825.01, 1298.79, -190.25) mm, its step 40.34 mm; the script's hand's step 19.94 mm; from his drawn head's middle 191.0 mm; marks 11
+ZZS take at script tick 119 (world tick 4390): /home/user/stills/strip/fanstrip.6114557f.t119.take.json, 66911 bytes
+ZZT 120 (world tick 4391): the middle card (863.77, 1285.60, -190.14) mm, its step 40.94 mm; the script's hand's step 19.94 mm; from his drawn head's middle 192.9 mm; marks 11
+ZZS take at script tick 120 (world tick 4391): /home/user/stills/strip/fanstrip.6114557f.t120.take.json, 66858 bytes
+ZZT 121 (world tick 4392): the middle card (901.13, 1266.84, -188.46) mm, its step 41.84 mm; the script's hand's step 19.94 mm; from his drawn head's middle 201.1 mm; marks 11
+ZZS take at script tick 121 (world tick 4392): /home/user/stills/strip/fanstrip.6114557f.t121.take.json, 66867 bytes
+ZZT 122 (world tick 4393): the middle card (937.28, 1253.88, -180.72) mm, its step 39.18 mm; the script's hand's step 19.94 mm; from his drawn head's middle 211.0 mm; marks 11
+ZZT 123 (world tick 4394): the middle card (972.05, 1242.51, -166.67) mm, its step 39.18 mm; the script's hand's step 19.94 mm; from his drawn head's middle 221.5 mm; marks 11
+ZZT 124 (world tick 4395): the middle card (995.97, 1236.29, -152.81) mm, its step 28.34 mm; the script's hand's step 19.94 mm; from his drawn head's middle 229.4 mm; marks 11
+ZZT 125 (world tick 4396): the middle card (1004.80, 1235.34, -146.25) mm, its step 11.03 mm; the script's hand's step 19.94 mm; from his drawn head's middle 232.0 mm; marks 11
+ZZT 126 (world tick 4397): the middle card (1011.59, 1234.40, -140.55) mm, its step 8.92 mm; the script's hand's step 19.94 mm; from his drawn head's middle 234.0 mm; marks 11
+ZZT 127 (world tick 4398): the middle card (1021.61, 1233.46, -139.61) mm, its step 10.11 mm; the script's hand's step 19.94 mm; from his drawn head's middle 241.6 mm; marks 0
+ZZT 128 (world tick 4399): the middle card (1040.21, 1232.52, -146.74) mm, its step 19.94 mm; the script's hand's step 19.94 mm; from his drawn head's middle 260.9 mm; marks 0
+ZZT 129 (world tick 4400): the middle card (1058.81, 1231.57, -153.86) mm, its step 19.94 mm; the script's hand's step 19.94 mm; from his drawn head's middle 280.4 mm; marks 0
+ZZT 130 (world tick 4401): the middle card (1077.41, 1230.63, -160.98) mm, its step 19.94 mm; the script's hand's step 19.94 mm; from his drawn head's middle 299.8 mm; marks 0
+ZZT 131 (world tick 4402): the middle card (1096.01, 1229.69, -168.10) mm, its step 19.94 mm; the script's hand's step 19.94 mm; from his drawn head's middle 319.3 mm; marks 0
+ZZT 132 (world tick 4403): the middle card (1114.61, 1228.75, -175.22) mm, its step 19.94 mm; the script's hand's step 19.94 mm; from his drawn head's middle 338.9 mm; marks 0
+ZZT 133 (world tick 4404): the middle card (1133.21, 1227.81, -182.35) mm, its step 19.94 mm; the script's hand's step 19.94 mm; from his drawn head's middle 358.5 mm; marks 0
+ZZT 134 (world tick 4405): the middle card (1151.81, 1226.86, -189.47) mm, its step 19.94 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.2 mm; marks 0
+ZZT 135 (world tick 4406): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.2 mm; marks 0
+ZZT 136 (world tick 4407): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.2 mm; marks 0
+ZZT 137 (world tick 4408): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.2 mm; marks 0
+ZZT 138 (world tick 4409): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.2 mm; marks 0
+ZZT 139 (world tick 4410): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.2 mm; marks 0
+ZZT 140 (world tick 4411): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.2 mm; marks 0
+ZZT 141 (world tick 4412): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.2 mm; marks 0
+ZZT 142 (world tick 4413): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.2 mm; marks 0
+ZZT 143 (world tick 4414): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.2 mm; marks 0
+ZZT 144 (world tick 4415): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.2 mm; marks 0
+ZZT 145 (world tick 4416): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.3 mm; marks 0
+ZZT 146 (world tick 4417): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.3 mm; marks 0
+ZZT 147 (world tick 4418): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.3 mm; marks 0
+ZZT 148 (world tick 4419): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.3 mm; marks 0
+ZZT 149 (world tick 4420): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.3 mm; marks 0
+ZZT 150 (world tick 4421): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.3 mm; marks 0
+ZZT 151 (world tick 4422): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.3 mm; marks 0
+ZZT 152 (world tick 4423): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.3 mm; marks 0
+ZZT 153 (world tick 4424): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.3 mm; marks 0
+ZZT 154 (world tick 4425): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.3 mm; marks 0
+ZZT 155 (world tick 4426): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.3 mm; marks 0
+ZZT 156 (world tick 4427): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.3 mm; marks 0
+ZZT 157 (world tick 4428): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.3 mm; marks 0
+ZZT 158 (world tick 4429): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.3 mm; marks 0
+ZZT 159 (world tick 4430): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.3 mm; marks 0
+ZZT 160 (world tick 4431): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.3 mm; marks 0
+ZZT 161 (world tick 4432): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.3 mm; marks 0
+ZZT 162 (world tick 4433): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.3 mm; marks 0
+ZZT 163 (world tick 4434): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.3 mm; marks 0
+ZZT 164 (world tick 4435): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.3 mm; marks 0
+ZZT 165 (world tick 4436): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.3 mm; marks 0
+ZZT 166 (world tick 4437): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.3 mm; marks 0
+ZZT 167 (world tick 4438): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.3 mm; marks 0
+ZZT 168 (world tick 4439): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.3 mm; marks 0
+ZZT 169 (world tick 4440): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.3 mm; marks 0
+ZZT 170 (world tick 4441): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.3 mm; marks 0
+ZZT 171 (world tick 4442): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.3 mm; marks 0
+ZZT 172 (world tick 4443): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.3 mm; marks 0
+ZZT 173 (world tick 4444): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.3 mm; marks 0
+ZZT 174 (world tick 4445): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.3 mm; marks 0
+ZZT 175 (world tick 4446): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.3 mm; marks 0
+ZZT 176 (world tick 4447): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.3 mm; marks 0
+ZZT 177 (world tick 4448): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.2 mm; marks 0
+ZZT 178 (world tick 4449): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.2 mm; marks 0
+ZZT 179 (world tick 4450): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.2 mm; marks 0
+ZZT 180 (world tick 4451): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.2 mm; marks 0
+ZZT 181 (world tick 4452): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.2 mm; marks 0
+ZZT 182 (world tick 4453): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.2 mm; marks 0
+ZZT 183 (world tick 4454): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.2 mm; marks 0
+ZZT 184 (world tick 4455): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.2 mm; marks 0
+ZZT 185 (world tick 4456): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.2 mm; marks 0
+ZZT 186 (world tick 4457): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.2 mm; marks 0
+ZZT 187 (world tick 4458): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.2 mm; marks 0
+ZZT 188 (world tick 4459): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 378.2 mm; marks 0
+ZZT 189 (world tick 4460): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 380.3 mm; marks 0
+ZZT 190 (world tick 4461): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 380.3 mm; marks 0
+ZZT 191 (world tick 4462): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 380.3 mm; marks 0
+ZZT 192 (world tick 4463): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 380.3 mm; marks 0
+ZZT 193 (world tick 4464): the middle card (1151.81, 1226.86, -189.47) mm, its step 0.00 mm; the script's hand's step 0.00 mm; from his drawn head's middle 385.3 mm; marks 0
+ZZS the middle card's largest step 41.84 mm at script tick 121; the road's sha256 (every tick's places and turns of the fan's cards, full floats) b446debb5b2a4644a2e8ec69f8a02abfcecd8efdf24e74ebcc59118f25f0c7b6
+      Tests  1 passed (1)
+   Duration  4.46s (transform 1.87s, setup 0ms, import 2.43s, tests 1.85s, environment 0ms)
+END 8:30:33 AM
+TAKE /home/user/stills/strip/fanstrip.6114557f.t115.take.json 66882 bytes sha256 8aed60d127b8d4dc3160088e2c3820a1eeae77c47c64c9f6923dcb483f3246de
+TAKE /home/user/stills/strip/fanstrip.6114557f.t116.take.json 66878 bytes sha256 67283d47d31c06fbc6ef211017cbef5a31ff17f7f467d40a17fd2319b874be83
+TAKE /home/user/stills/strip/fanstrip.6114557f.t117.take.json 66872 bytes sha256 f270eb1f6f973d1b35ed93a7916747371b0de38478774e761bbe788d54e449f9
+TAKE /home/user/stills/strip/fanstrip.6114557f.t118.take.json 66879 bytes sha256 5099299333ab30584ecc7c86c099593bb9dcfcae76e2dafade570acbd1986cae
+TAKE /home/user/stills/strip/fanstrip.6114557f.t119.take.json 66911 bytes sha256 0f90a66658d67f6b14b6b403ad69a60ab9b44a239dbb8ef904bbee74b538741e
+TAKE /home/user/stills/strip/fanstrip.6114557f.t120.take.json 66858 bytes sha256 6404fb3d470e73eb69b994636c9f7c38084539683193f2e40f1a83c35efda53e
+TAKE /home/user/stills/strip/fanstrip.6114557f.t121.take.json 66867 bytes sha256 d50ee9e882d4961e98acac7c3ef06130510bca17d1d8efef654593806dac280f
+Headset: UNKNOWN

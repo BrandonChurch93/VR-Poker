@@ -1,0 +1,15 @@
+# How much of the two trees' difference a place shows: px of the 2720x1530 still whose colour differs by more than 24 of 255 in any channel
+# between the line's still and the trial's still of the same tick, tier and place, and the box that holds them. Outside the tree.
+# python3 /home/user/probes/placediff.py <line png> <trial png> ...pairs
+import sys
+import numpy as np
+from PIL import Image
+a = sys.argv[1:]
+for i in range(0, len(a), 2):
+    x = np.asarray(Image.open(a[i]).convert('RGB')).astype(int); y = np.asarray(Image.open(a[i + 1]).convert('RGB')).astype(int)
+    d = (np.abs(x - y).max(axis=2) > 24)
+    n = int(d.sum())
+    if n:
+        ys, xs = np.where(d); box = (int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1)
+    else: box = None
+    print(f"PLACEDIFF {a[i]} | {a[i+1]}: {n} px differ by more than 24 of 255; box {box}")

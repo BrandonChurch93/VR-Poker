@@ -1,0 +1,101 @@
+// PROBE, never committed (taken out again): the strip of the lead's B5106 (4). The carry of the row
+// "world.men.Donnie.headDrawn, nothing said by hand" of tests/table.throwman.test.ts at 20 mm a tick, 0.35 m
+// past (its fanInNight, copied line for line: hand.before-draw, the config's seed, the same script of inputs),
+// and on the script ticks named in ZZ_TICKS the world is written down as a take of one state. The world is not
+// touched: the take is made of a copy, and in the copy alone the head is set at the seat's eye, turned to where
+// Donnie's drawn head's middle was on the tick the carry was laid out (the same for every tick and both trees).
+import { writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { describe, expect, it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import type { Vec3 } from "../src/core/world";
+import { FAN_ID, HAND, spotOf } from "../src/scenes/table";
+import { eyesOf as playerEyes } from "../src/scenes/table/layout";
+import { TAKE_SLICES, startNight } from "../src/capture/worldtake";
+import { scriptedSource, type ScriptRow } from "../src/core/inputs";
+
+type Drawn = { p: number[]; q: number[]; halfM: number[] };
+const far3 = (a: readonly number[], b: readonly number[]) => Math.sqrt((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2);
+
+describe("zz fan strip", () => {
+  it("writes the takes", () => {
+    const man = "Donnie";
+    const speed = Number(process.env.ZZ_SPEED ?? 0.02);
+    const past = 0.35;
+    const want = new Set(String(process.env.ZZ_TICKS ?? "").split(",").filter((s) => s).map(Number));
+    const n = startNight({ preset: "hand.before-draw", seed: config.seed, mode: "capture", autoplay: false });
+    const world = n.engine.world as unknown as Record<string, unknown> & { things: { list: { kind: string; p: number[]; q: number[]; data: Record<string, unknown> }[] }; hands: { head: unknown; right: { holds: unknown } }; ui: { captionsOn: boolean }; tick: number; men: Record<string, unknown> };
+    const head = (): Drawn | undefined => (world.men[man] as unknown as { headDrawn?: Drawn }).headDrawn;
+    const d0 = head()!;
+    expect(d0).toBeTruthy();
+    const p0: Vec3 = [d0.p[0], d0.p[1], d0.p[2]];
+    const o = HAND.gripOffset;
+    const t0 = world.tick;
+    const LEAD = 80;
+    const from: Vec3 = [p0[0] < 0 ? -0.2 : 0.2, 1.3, 0.25];
+    const aim: Vec3 = p0;
+    const len = far3(from, aim);
+    const to: Vec3 = [aim[0] + ((aim[0] - from[0]) * past) / len, aim[1] + ((aim[1] - from[1]) * past) / len, aim[2] + ((aim[2] - from[2]) * past) / len];
+    const steps = Math.max(1, Math.ceil(far3(from, to) / speed));
+    const mine = world.things.list.filter((t) => t.kind === "card" && t.data.seat === "You");
+    const mid0: Vec3 = [0, 1, 2].map((k) => mine.reduce((sum, t) => sum + t.p[k], 0) / Math.max(1, mine.length)) as Vec3;
+    const at0: Vec3 = [mid0[0], mid0[1] + 0.01, mid0[2]];
+    const rows: ScriptRow[] = [];
+    const hand = (tick: number, p: Vec3) => rows.push({ tick: t0 + tick, right: { tracked: true, wrist: { p: [p[0] - o[0], p[1] - o[1], p[2] - o[2]], q: [0, 0, 0, 1] }, pinch: 1, holds: FAN_ID } });
+    const between = (a: Vec3, b: Vec3, u: number): Vec3 => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
+    hand(0, at0);
+    for (let i = 1; i <= 30; i++) hand(10 + i, between(at0, from, i / 30));
+    for (let i = 1; i <= steps; i++) hand(LEAD + i, between(from, to, i / steps));
+    n.setSource(scriptedSource(rows, config));
+    const fan = () => world.things.list.filter((t) => t.kind === "card" && t.data.seat === "You" && spotOf(t as never) === "fan").sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
+    // The head of the take: at the seat's eye, turned to p0.
+    const eye = [...playerEyes("You")] as number[];
+    const norm = (v: number[]) => { const l = Math.hypot(...v); return v.map((x) => x / l); };
+    const cross = (p: number[], q: number[]) => [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]];
+    const z = norm([eye[0] - p0[0], eye[1] - p0[1], eye[2] - p0[2]]);
+    const x = norm(cross([0, 1, 0], z));
+    const y = cross(z, x);
+    const mm = [x[0], y[0], z[0], x[1], y[1], z[1], x[2], y[2], z[2]];
+    const tr = mm[0] + mm[4] + mm[8];
+    let q: number[];
+    if (tr > 0) { const s = 0.5 / Math.sqrt(tr + 1); q = [(mm[7] - mm[5]) * s, (mm[2] - mm[6]) * s, (mm[3] - mm[1]) * s, 0.25 / s]; }
+    else if (mm[0] > mm[4] && mm[0] > mm[8]) { const s = 2 * Math.sqrt(1 + mm[0] - mm[4] - mm[8]); q = [0.25 * s, (mm[1] + mm[3]) / s, (mm[2] + mm[6]) / s, (mm[7] - mm[5]) / s]; }
+    else if (mm[4] > mm[8]) { const s = 2 * Math.sqrt(1 + mm[4] - mm[0] - mm[8]); q = [(mm[1] + mm[3]) / s, 0.25 * s, (mm[5] + mm[7]) / s, (mm[2] - mm[6]) / s]; }
+    else { const s = 2 * Math.sqrt(1 + mm[8] - mm[0] - mm[4]); q = [(mm[2] + mm[6]) / s, (mm[5] + mm[7]) / s, 0.25 * s, (mm[3] - mm[1]) / s]; }
+    console.log(`ZZS ${man}, ${(speed * 1000).toFixed(0)} mm a tick, ${past} m past: start tick ${t0}, LEAD ${LEAD}, steps ${steps}; his drawn head's middle then (${p0.map((v) => v.toFixed(6)).join(", ")}); the take's head: p (${eye.join(", ")}), q (${q.map((v) => v.toFixed(6)).join(", ")})`);
+    let was: number[] | null = null;
+    let handWas: number[] | null = null;
+    let most = 0;
+    let mostAt = -1;
+    const road = createHash("sha256");
+    for (let i = 1; i <= LEAD + steps + 60; i++) {
+      n.engine.step(1);
+      const c = fan();
+      const m = c[Math.floor(c.length / 2)];
+      const d = head();
+      if (!m || !d) { was = null; continue; }
+      const st = was ? far3(m.p, was) : 0;
+      if (was && i > LEAD + 1 && st > most) { most = st; mostAt = i; }
+      was = [m.p[0], m.p[1], m.p[2]];
+      road.update(`${i}:${c.map((t) => `${t.p.join(",")},${t.q.join(",")}`).join(";")}\n`);
+      const script = i > LEAD && i <= LEAD + steps ? between(from, to, (i - LEAD) / steps) : i > LEAD + steps ? to : from;
+      const hs = handWas ? far3(script, handWas) : 0;
+      handWas = [...script];
+      if (i >= LEAD) console.log(`ZZT ${i} (world tick ${world.tick}): the middle card (${m.p.map((v) => (v * 1000).toFixed(2)).join(", ")}) mm, its step ${(st * 1000).toFixed(2)} mm; the script's hand's step ${(hs * 1000).toFixed(2)} mm; from his drawn head's middle ${(far3(m.p, d.p) * 1000).toFixed(1)} mm; marks ${Object.keys(m.data).filter((k) => k.startsWith("round")).length}`);
+      if (want.has(i)) {
+        const slices = Object.fromEntries(TAKE_SLICES.map((s) => [s, [[0, JSON.parse(JSON.stringify(world[s]))]]])) as Record<string, [number, Record<string, unknown>][]>;
+        slices.hands[0][1].head = { ...(slices.hands[0][1].head as object), p: eye, q };
+        const take = {
+          format: "vr-poker-world-take", version: 1, preset: "hand.before-draw", seed: config.seed, mode: "capture", startTick: world.tick, ticks: 0, clock: clockNumbers(), autoplay: false, cards: null, line: null,
+          captions: world.ui.captionsOn, script: [],
+          slices,
+          sound: [], soundCount: [[0, 0]], disturbances: [], standIns: [`made by hand: hand.before-draw stepped ${i} ticks by the probe zz_fanstrip, the fan carried by the script of the row world.men.Donnie.headDrawn of tests/table.throwman.test.ts, the head set at the seat's eye turned to Donnie's drawn head`],
+        };
+        const out = `${process.env.ZZ_OUT!}.t${i}.take.json`;
+        writeFileSync(out, JSON.stringify(take) + "\n");
+        console.log(`ZZS take at script tick ${i} (world tick ${world.tick}): ${out}, ${JSON.stringify(take).length + 1} bytes`);
+      }
+    }
+    console.log(`ZZS the middle card's largest step ${(most * 1000).toFixed(2)} mm at script tick ${mostAt}; the road's sha256 (every tick's places and turns of the fan's cards, full floats) ${road.digest("hex")}`);
+  }, 120000);
+});

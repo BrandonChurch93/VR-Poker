@@ -1,0 +1,5 @@
+#!/bin/bash
+# $1 = tier, $2 = tree short name, $3 = the place's letter, rest = script ticks: seat stills one after another, never two at once.
+tier=$1; tree=$2; pl=$3; shift 3
+for t in "$@"; do /tmp/placedraw.sh $tier $tree $t $pl; done
+echo CHAIN DONE

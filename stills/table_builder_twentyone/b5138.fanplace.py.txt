@@ -1,0 +1,28 @@
+# A copy of a strip take with the player's head moved and turned to look at one point. Outside the tree.
+# python3 /home/user/probes/fanplace.py <take in> <take out> <eye x> <eye y> <eye z> <look x> <look y> <look z>
+# Only slices.hands[0][1].head.p and .q are changed; every other byte of the take's content is as it was (json loaded and dumped the same way).
+# The head looks along its own -Z with +Y up (three.js); q is (x, y, z, w).
+import sys, json, math, hashlib
+src, out = sys.argv[1:3]; e = list(map(float, sys.argv[3:6])); l = list(map(float, sys.argv[6:9]))
+t = json.load(open(src))
+h = t['slices']['hands'][0][1]['head']
+old = (list(h['p']), list(h['q']))
+f = [l[i] - e[i] for i in range(3)]; n = math.sqrt(sum(c * c for c in f)); f = [c / n for c in f]
+z = [-c for c in f]                                   # the head's +Z
+x = [z[2], 0.0, -z[0]]; n = math.hypot(x[0], x[2]); x = [c / n for c in x]   # up(0,1,0) cross z
+y = [z[1] * x[2] - z[2] * x[1], z[2] * x[0] - z[0] * x[2], z[0] * x[1] - z[1] * x[0]]
+m = [[x[0], y[0], z[0]], [x[1], y[1], z[1]], [x[2], y[2], z[2]]]
+tr = m[0][0] + m[1][1] + m[2][2]
+if tr > 0:
+    s = math.sqrt(tr + 1) * 2; q = [(m[2][1] - m[1][2]) / s, (m[0][2] - m[2][0]) / s, (m[1][0] - m[0][1]) / s, s / 4]
+elif m[0][0] > m[1][1] and m[0][0] > m[2][2]:
+    s = math.sqrt(1 + m[0][0] - m[1][1] - m[2][2]) * 2; q = [s / 4, (m[0][1] + m[1][0]) / s, (m[0][2] + m[2][0]) / s, (m[2][1] - m[1][2]) / s]
+elif m[1][1] > m[2][2]:
+    s = math.sqrt(1 + m[1][1] - m[0][0] - m[2][2]) * 2; q = [(m[0][1] + m[1][0]) / s, s / 4, (m[1][2] + m[2][1]) / s, (m[0][2] - m[2][0]) / s]
+else:
+    s = math.sqrt(1 + m[2][2] - m[0][0] - m[1][1]) * 2; q = [(m[0][2] + m[2][0]) / s, (m[1][2] + m[2][1]) / s, s / 4, (m[1][0] - m[0][1]) / s]
+h['p'] = e; h['q'] = q
+json.dump(t, open(out, 'w'))
+sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
+down = math.degrees(math.asin(-f[1]))
+print(f"PLACE {out}: head p {old[0]} -> {e}; q {old[1]} -> {[round(c, 7) for c in q]}; looks at {l}, {down:.2f} deg below level, {math.dist(e, l) * 1000:.1f} mm away; in {src} sha256 {sha(src)}; out {sha(out)}")

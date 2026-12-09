@@ -1,0 +1,3 @@
+PLACEDIFF fanplace.26d2d379.t116.B.film.png | fanplace.6114557f.t116.B.film.png: 9652 px differ by more than 24 of 255; box (1148, 729, 1337, 1171)
+PLACEDIFF fanplace.26d2d379.t120.B.film.png | fanplace.6114557f.t120.B.film.png: 1541 px differ by more than 24 of 255; box (1274, 732, 1348, 934)
+PLACEDIFF fanplace.26d2d379.t121.B.film.png | fanplace.6114557f.t121.B.film.png: 259 px differ by more than 24 of 255; box (1299, 749, 1350, 905)
