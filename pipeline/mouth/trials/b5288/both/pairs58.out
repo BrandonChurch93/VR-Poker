@@ -1,0 +1,17 @@
+the placed film file: 16050 skin rows; by the fit's rule kept 15910, not kept 140 (in no triangle 76; only in triangles with a row of the placed mouth's inside 64); the carried file's skin rows: 15910
+placed skin rows with a carried skin row at their place: 15975; of them NO carried row at that place holds the placed row's stored colour: 57; NO carried row there holds its jawOpen step (0.001 mm): 1
+== stored colour: 57 placed rows
+   rest x -45.3..+43.4, y -185.7..-102.5, z -29.2..+61.1 mm; row numbers 870..27999; placed stored colours: (20, 20, 20) on 29; (157, 52, 44) on 10; (255, 255, 255) on 18
+   by the fit's rule: kept 0, NOT KEPT 57 (in no triangle 1; only in triangles with a row of the placed inside 56); the parts of the other rows of their triangles: [0, 5]
+   with another placed skin row at the same place that IS kept: 57; and that kept row holds the carried row's colour: 57 of 57
+      placed row 870 (not kept, 0 triangles, 0 kept), colour (157, 52, 44), jawOpen step 44.5388 mm; other placed skin rows at its place: 11 (kept; (255, 255, 255); jawOpen 47.6038), 1848 (kept; (255, 255, 255); jawOpen 41.6969); carried rows there: 11 ((255, 255, 255); jawOpen 47.6038), 1847 ((255, 255, 255); jawOpen 41.6969)
+      placed row 6632 (not kept, 4 triangles, 0 kept), colour (255, 255, 255), jawOpen step 65.6011 mm; other placed skin rows at its place: 27945 (kept; (157, 52, 44); jawOpen 65.6011); carried rows there: 21890 ((157, 52, 44); jawOpen 65.6011)
+      placed row 6633 (not kept, 2 triangles, 0 kept), colour (20, 20, 20), jawOpen step 0.2876 mm; other placed skin rows at its place: 27946 (kept; (13, 4, 4); jawOpen 0.2876); carried rows there: 21891 ((13, 4, 4); jawOpen 0.2876)
+      placed row 6635 (not kept, 2 triangles, 0 kept), colour (255, 255, 255), jawOpen step 6.9503 mm; other placed skin rows at its place: 27947 (kept; (157, 52, 44); jawOpen 6.9503); carried rows there: 21892 ((157, 52, 44); jawOpen 6.9503)
+      ... and 53 more of the same form in the full list (not printed)
+== jawOpen: 1 placed rows
+   rest x -16.1..-16.1, y -185.7..-185.7, z -29.2..-29.2 mm; row numbers 870..870; placed stored colours: (157, 52, 44) on 1
+   by the fit's rule: kept 0, NOT KEPT 1 (in no triangle 1; only in triangles with a row of the placed inside 0); the parts of the other rows of their triangles: []
+   with another placed skin row at the same place that IS kept: 1; and that kept row holds the carried row's jawOpen: 1 of 1
+      placed row 870 (not kept, 0 triangles, 0 kept), colour (157, 52, 44), jawOpen step 44.5388 mm; other placed skin rows at its place: 11 (kept; (255, 255, 255); jawOpen 47.6038), 1848 (kept; (255, 255, 255); jawOpen 41.6969); carried rows there: 11 ((255, 255, 255); jawOpen 47.6038), 1847 ((255, 255, 255); jawOpen 41.6969)
+== the other way: of the carried file's 15910 skin rows, 0 have no KEPT placed skin row at their place; 0 have none there with their stored colour; 0 have none there with their jawOpen step. Kept placed skin rows 15910 against carried skin rows 15910.
