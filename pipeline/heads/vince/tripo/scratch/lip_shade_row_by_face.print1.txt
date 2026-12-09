@@ -1,0 +1,21 @@
+lip_shade_row.py with LIP_SHADE_ROW_BY_FACE=1: PRINT 1, bars S1 and S2 (no draw was made for it). Clock read: 1:45:15 PM Mountain, Dec 9.
+Tool: agent/head-vince-shade-row-by-face 8dc9094ffcfddcb9cd9280425b1b9b9fd87bbd5f (lip_shade_row.py alone, 10 lines in, 1 out).
+Bars: scratch/lip_shade_row_by_face.bars.txt at 36cb97a3aaf5bb2fe1da8b1b34983b4b0795434a, written before the tool.
+
+S1  without the word nothing changes. MEASURED on a made work folder (two made stills a tier, 1280 x 720, the after still
+    made to differ at about 1 px in 100; the placed pair public/assets/men named twice): the file of b79ccfcb and the
+    changed file, both run without the word, give records of 80 leaves; the leaves that differ are /changes and /commit
+    alone. Keys that differ but for commit and changes: 0. Bar 0. MET.
+    (the two records read alike: film 8,907 px changed outside the boxes, rough 8,784; the line's own points changed 0 of
+    424 film and 0 of 73 rough; a made still, not a reading of the row.)
+S2  on the first still a box comes back as laid. MEASURED: face_place.cut(box, FIRST[tier], FIRST[tier]):
+      film  theLeftCornersFold [430, 410, 560, 530] -> [430, 410, 560, 530]
+      film  theRightCornersFold [690, 410, 790, 530] -> [690, 410, 790, 530]
+      film  overTheUpperRow [560, 410, 690, 530] -> [560, 410, 690, 530]
+      film  underTheLowerRow [520, 520, 720, 640] -> [520, 520, 720, 640]
+      rough the same four, each back as laid.
+    Equal 8 of 8. Bar 8 of 8. MET.
+S3  NOT READ: it needs the two paints of the placed pair on today's game (two draws, one at a time; B5318 (4)).
+S4  the row's bars stand as written in the file (barPx 0, barPoints 0); the box under the lower row is left out of the three.
+S5  no draw was made for this print; lip_shade_row.sh and lip_crest_lit.sh were not run.
+S6  nothing placed; one file changed on the trial branch (lip_shade_row.py).
