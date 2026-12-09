@@ -1,0 +1,14 @@
+film: the fit's report, the refit VT82n against VT87: fields 1032, the same 1020, differing 12
+  /lowerBackSink/teethLoweredMm/x +12.1 z -10.5: 4.11 -> 6.0
+  /lowerBackSink/teethLoweredMm/x -12.1 z -10.2: 3.46 -> 6.0
+  /lowerBackSink/toZ: -12 -> -10
+  /roomMade/face jawOpen1/farthestIs: a gum -> a lower tooth
+  /roomMade/face jawOpen1/farthestToothMm: 0.0 -> 1.6
+  /roomMade/face jawOpen1/points: 14 -> 22
+  /roomMade/face jawOpen1/teeth/lower x +21.2 z +31.3: None -> 1.6
+  /roomMade/face jawOpen1/teeth/lower x -23.3 z +31.8: None -> 0.85
+  /roomMade/jawOpen/farthestToothMm: 0.85 -> 2.85
+  /roomMade/jawOpen/points: 14 -> 30
+  /roomMade/jawOpen/teeth/lower x +21.2 z +31.3: None -> 1.35
+  /roomMade/jawOpen/teeth/lower x -23.3 z +31.8: None -> 2.85
+rough: the fit's report, the refit VT82n against VT87: fields 634, the same 634, differing 0
