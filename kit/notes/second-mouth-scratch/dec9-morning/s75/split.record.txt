@@ -5,3 +5,5 @@ Run 1, the middle film first: e4ee031d (3e1e7bad7, after the steps 675c7a583 and
 - If it reads more than 0 px: the mover is 675c7a583 or 3e1e7bad7. Run 2 on e5d84f06 (675c7a583): 0 px names 3e1e7bad7; more than 0 names 675c7a583.
 A reading between 0 and 9 px is said as it reads. The mover's hash goes to Donnie's head and to the lead; the mend is his.
 Run 1's head: /tmp/pit/jm.film.glb sha256 313ed1042b94514f, built 9:38:50 AM from e4ee031d with the joined fit. Far run started 9:39:02 AM.
+Run 1 read (9:39:02 to 9:51:05 AM, jm 313ed104 on e4ee031d): clause (b) at tick 40 takes 10 px, the same px as on ecafd11e (440,375 438-441,376 438-442,377). So the mover is 675c7a583 or 3e1e7bad7.
+Run 2's head: /tmp/pit/jn.film.glb sha256 db9ba1f1825a6223, from e5d84f06 (675c7a583) with the joined fit. Started 9:52:43 AM. 0 px names 3e1e7bad7; more than 0 names 675c7a583.
