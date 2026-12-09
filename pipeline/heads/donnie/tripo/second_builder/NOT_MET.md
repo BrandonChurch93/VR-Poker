@@ -382,9 +382,23 @@ folder's own readings on the standing pair.
   T5 film at most 10,000,000 B, 30,000 points, 7 draws; the rough
      file is not changed.
   T6 the whole gate before any sheet; nothing named.
-  UNKNOWN whether T1 and T4 hold together: the same rows of
-  jawOpen bear on both (0.0875 and 0.6). No bar moves if they do
-  not; the row then stays NOT MET by name.
+  Trial t40a (337361ac7), PRINTS alone, no still, no far run,
+  no head file kept: the step's change of jawOpen taken back
+  around the 13 points of the 8 named skin triangles, laid times
+  0.749 into viseme_aa. MEASURED by the tool's print against the
+  standing film (trial_t40a_prints_six_settings.txt):
+  - k 1, reach 6 mm: the named points at tick 40 stand 0.000 mm
+    from e5d84f06's (0.618 before); widest speech 0.000 mm. At
+    the laugh's peak 229 rows over 1 mm off, most 5.117 mm, 30
+    faces turned over 90 degrees; at the carried hold 34.
+  - reach 12, 20, 30 mm: 33, 35, 39 faces turned at the peak.
+  - k 0.5: 4 faces; 0.309 mm left at tick 40. k 0.25: 1 face;
+    0.463 mm left.
+  So with this lever T1's near reading and T4 do not hold
+  together: the same rows of jawOpen bear on both (0.0875 and
+  0.6). UNKNOWN: how little taken back turns the far row itself.
+  No bar moves; the row stays NOT MET by name. Nothing more is
+  built on it before the lead's word (B4011 (5)).
 
 ## Rows that stay red by name
 
