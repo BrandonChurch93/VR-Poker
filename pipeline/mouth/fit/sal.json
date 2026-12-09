@@ -544,6 +544,79 @@
  "toolNote": "B3056 (1), lead, Dec 7, 2026, 6:46 PM MT: the tool that fits this man. fit_mouth_first.py is the first mouth's builder's fit_mouth.py of agent/mouth-inside-trials (35920eb3c, blob 3f337d84, which holds lipsShapesSkinOnly, B3498 (b); before this commit it was that branch's 35be44d83, blob 7e1c5f55), laid beside pipeline/mouth/fit_mouth.py under a name of its own, so that it does not take that tool's place and no byte of another man's pair moves. From the pair of 8739fea96 it writes this man's landed pair byte for byte (film dd4b91b2, rough 4147d553; pipeline/mouth/built/bytes.json). build.sh and tests/pipeline.mouth.bytes.test.ts read this key; a recipe without it is fitted by fit_mouth.py.",
  "laughLowerRowNote": "B4038, a TRIAL on agent/mouth-inside-fit-b3852, not landed, not named to the joiner: a shape of the laugh's own for the lower row, sal_laughLowerRow, beside sal_laughUpperLip. At weight 1 on the laugh at its peak (atPose: the page's weights of dafddb6ae at F1.03 frame 124) the lower row and the jaw's side of the gum are turned as one stiff thing, the front teeth up 9 degrees about a level axis 26 mm (film) or 35 mm (rough) behind the row's front. One angle on both tiers; the axis differs because the two tiers' lower lips differ. Nothing else is in the shape: the lips' crest stays the faces' and the head's. No face names it until the faces' owner adds it to names.ts after the readers; the trial's draw drives it by the weight of sal_laughUpperLip.",
  "laughLowerRowAlongCrestNote": "B4238, Sal's (B), a TRIAL: over the head pair a60d195ec the lower lip's crest stands higher in the laugh from x +6 to +39 mm (the B4149 halving in sal_cigarClench), up to 2.05 mm on film and 2.25 mm on rough. alongCrestMm is that rise, read by lowstrip.py's lines (level, the laugh's peak) as the crest on the fit over a60d195ec less the crest on the fit over 80da47003, the mean of each 2 mm of x; each lower tooth goes up whole by the rise at its own middle. Rough's crest is read to x +34.75 only; its value at x 34 is held at x 32's.",
- "turnEdges": {"film": [[1832, 1839], [1844, 1851]]},
- "turnEdgesNote": "B4829 (1) (the trial of B4787 (8), Reports 211 and 212): on FILM alone two diagonals of the mouth's own lower gum are turned, 4 triangles re-cut, no point added or moved. tests/scene.sal.lip-rim.test.ts reads every edge of the head's draw in its zone, the piece's too; the two diagonals (points 1832-1839 and 1844-1851 counted from the piece's first) part 3.18 and 3.19 mm at jawOpen against the row's 3.0 mm; the other diagonal of each quad parts 1.91 and 1.63 mm. Rough names none."
+ "turnEdges": {
+  "film": [
+   [
+    1832,
+    1839
+   ],
+   [
+    1844,
+    1851
+   ]
+  ]
+ },
+ "turnEdgesNote": "B4829 (1) (the trial of B4787 (8), Reports 211 and 212): on FILM alone two diagonals of the mouth's own lower gum are turned, 4 triangles re-cut, no point added or moved. tests/scene.sal.lip-rim.test.ts reads every edge of the head's draw in its zone, the piece's too; the two diagonals (points 1832-1839 and 1844-1851 counted from the piece's first) part 3.18 and 3.19 mm at jawOpen against the row's 3.0 mm; the other diagonal of each quad parts 1.91 and 1.63 mm. Rough names none.",
+ "jawHeld": {
+  "film": {
+   "R": [
+    [
+     0.9998207498612273,
+     -0.0004957658445478248,
+     -0.018926763145347
+    ],
+    [
+     -0.00018170118359554297,
+     0.999359830338603,
+     -0.03577564101839975
+    ],
+    [
+     0.018932383146676654,
+     0.03577266724504753,
+     0.999180604869091
+    ]
+   ],
+   "t": [
+    0.0007185233775513569,
+    -0.015143095456198824,
+    -0.0029479436966693764
+   ],
+   "share": {
+    "jawOpen": 1.0,
+    "viseme_PP": -0.09920271251909168,
+    "viseme_FF": 0.18894936785622385,
+    "viseme_TH": 0.48305544205079387,
+    "viseme_DD": 0.40430436054056723,
+    "viseme_kk": 0.6247691729475383,
+    "viseme_CH": 0.409228169081396,
+    "viseme_SS": 0.0849259651136168,
+    "viseme_nn": 0.27625575144958886,
+    "viseme_RR": 0.3841251792789665,
+    "viseme_aa": 1.2728094339501776,
+    "viseme_E": 0.6784073621010501,
+    "viseme_I": 0.2039452455245264,
+    "viseme_O": 0.9858600199475208,
+    "viseme_U": 0.30004645435441585
+   },
+   "slide": {
+    "jawForward": [
+     0.00039695210106084855,
+     -0.0011834595143125298,
+     0.008484722795278838
+    ],
+    "jawLeft": [
+     0.008183970173632496,
+     0.00021559125586841882,
+     0.0007071249563707395
+    ],
+    "jawRight": [
+     -0.006351020425202304,
+     0.0002217524674501312,
+     0.0002706133540761605
+    ]
+   },
+   "readFrom": "the film head of 7396dda57a3dfc869c8a2149048277dad556570c (sha256 d8ca9014976f5340...), as 1b57c7d04's fit read it: 634 points riding, 2.32 degrees at jawOpen 1, chin step (-0.01, -16.31, -7.05) mm"
+  }
+ },
+ "jawHeldNote": "B4881 (2), ONE trial, film alone: the jaw's reading (turn, step, shares, slides) is held at the numbers 1b57c7d04's fit read from 7396dda57's film, so that the head's change of its corner box (3fe18e02b on) does not move the lower row, the tongue and the floor. The reading of the head in hand is still written to the report (jawAsReadFromThisHead)."
 }

@@ -355,8 +355,22 @@ def order_rings(newP, new_shapes, names, fit, rk, report, n_old, ring, neck):
     return new_shapes
 
 
-def jaw_model(P, skin_rows, shapes, names, report):
-    """How the jaw moves: one turn and step for jawOpen from the skin that rides it, and each other shape's share of it."""
+def jaw_model(P, skin_rows, shapes, names, report, held=None):
+    """How the jaw moves: one turn and step for jawOpen from the skin that rides it, and each other shape's share of it.
+    `jawHeld` (B4881 (2); off unless a fit names it for the tier, and a fit without it is left byte for byte as it was):
+    {"R": 3 rows of 3, "t": 3, "share": {shape: share}, "slide": {shape: 3}, "readFrom": words}. The reading is still made from
+    this head's skin and written to the report (`jawAsReadFromThisHead`), but the turn, the step, the shares and the slides that
+    the lower row, the tongue and the floor ride are the held ones, so that a change of the head's skin where the reading stood
+    does not move the rows. Nothing of the skin is moved by it."""
+    if held:
+        seen = {}
+        jaw_model(P, skin_rows, shapes, names, seen)
+        report["jawAsReadFromThisHead"] = seen["jaw"]
+        R = np.array(held["R"], float); t = np.array(held["t"], float)
+        share = {k: float(v) for k, v in held["share"].items() if k in names}; slide = {k: [float(x) for x in v] for k, v in held["slide"].items() if k in names}
+        ang = math.degrees(math.acos(max(-1, min(1, (np.trace(R) - 1) / 2))))
+        report["jaw"] = {"held": True, "readFrom": held.get("readFrom"), "turnDegreesAtJawOpen1": round(ang, 2), "share": {k: round(v, 4) for k, v in share.items()}, "slide": slide}
+        return R, t, share, slide
     D = shapes[names.index("jawOpen")][skin_rows]
     mag = np.linalg.norm(D, axis=1)
     top = np.percentile(mag, 99.0)
@@ -498,7 +512,10 @@ def main():
                 "skinEdges": int(len(E)), "hisEdgesOverTheBar": int((his > float(keep_mm) * 0.001).sum())}
         Q = P[loop_rows]
     # 3. the jaw
-    R, t, share, slide = jaw_model(P, skin_rows, shapes, names, report)
+    _held = fit.get("jawHeld"); _held = _held.get(a.tier) if isinstance(_held, dict) and ("film" in _held or "rough" in _held) else _held
+    R, t, share, slide = jaw_model(P, skin_rows, shapes, names, report, _held)
+    if os.environ.get("JAW_DUMP"):   # the reading at full length for a recipe's jawHeld; no file of the head is written
+        json.dump({"R": R.tolist(), "t": t.tolist(), "share": share, "slide": slide, "asReported": report["jaw"]}, open(os.environ["JAW_DUMP"], "w"), indent=1); return
     # 3b. the closing of the rest lips is given back as the jaw opens: at jawOpen `giveBackClosingAtJawOpen` and
     # above, the lips stand where the head's builder left them (his smile's lip gap is a bar of the faces' tests and
     # his pair passes it by 0.03 mm; a rest closing left in at the smile fails it). Only jawOpen's delta is touched
