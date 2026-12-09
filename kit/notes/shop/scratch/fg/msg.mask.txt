@@ -1,0 +1,21 @@
+TEST (shop): the frame the glow's rows find the cloth in leaves out the flare's light too (the lead's B5162 (1))
+
+tests/shop.flareglow.browser.test.ts alone. The rows read the cloth where, "in the same frame drawn on the rough
+tier with no piece of the flare", a px and every px within 2 px of it is greener than red. The world's flare
+light (world.light.flare, the light's 34fcb834, on the upper line since 405266ee) came after the rows were written
+and stayed lit in that frame. MEASURED on 4385871d before this commit: of the ring's 7,536 px, 6,874 were not
+greener than red under it, 50 were left as cloth; rows (b) and (d) could not read (17 pairs of 110; 0 cloth px of
+25) and were red; row (c) passed on 50 px.
+
+What changes: the frame with no piece of the flare leaves out every light whose name carries "flare", as it
+leaves out the flare's shapes (no layer of the light is the camera's). The row prints what it left out. No bar and
+no number of any row moves; no file of the game changes.
+
+MEASURED with it on 4385871d, the file alone (npx vitest run --project browser
+tests/shop.flareglow.browser.test.ts): left out 2 shapes and 1 light (world.light.flare); 1 failed, 3 passed:
+(b) passes, 110 pairs of 110, the greatest step 3.3; (d) passes, 235.7 over 183.0, by 52.7; (c) IS RED: R over
+240 on 2,883 of the ring's 4,696 cloth px, 0.614 against at most 0.35 (above the bright end 585 of 2,324; below
+it 2,298 of 2,372). That red is the row's bar met by the light's level on film, and is the light's to mend
+(B5162 (2)).
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>

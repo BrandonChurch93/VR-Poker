@@ -1,0 +1,19 @@
+parts numbered 79 ; shapes left out of the numbering 0 ; materials swapped back by the game during the draws 0 ; parts named tablefelt [5]
+the ring 25 to 55 px about x 830, y 555: 7536 px; cloth by the row's rule 50; fail 7486: by the px's own term (not greener than red) 6874, by the 2 px about it alone 612
+median colour in the rough frame with no piece of the flare (the frame the rule reads): all that fail [239, 144, 90] ; own term [242, 146, 92] ; the 2 px alone [107, 117, 70] ; those that pass [103, 116, 70]
+median colour of the same px in the film still: all that fail [255, 157, 109] ; own term [255, 159, 110]
+own term, R over G in the rough frame: median 81 least 0 most 201
+ring px that no numbered part draws white with every part white: 0
+THE RING BY PART: part | px | cloth by the rule | fail own term | fail the 2 px alone | median rough-bare RGB | median film RGB
+  tablefelt | 5064 | 50 | 4402 | 612 | [225, 141, 88] | [254, 155, 107]
+  every stack | 1402 | 0 | 1402 | 0 | [247, 205, 168] | [252, 205, 171]
+  shop.things.still | 734 | 0 | 734 | 0 | [255, 84, 51] | [255, 106, 72]
+  every whiskey_bottle | 181 | 0 | 181 | 0 | [215, 63, 28] | [238, 70, 33]
+  (an edge px: two parts in it) | 147 | 0 | 147 | 0 | [243, 130, 76] | [255, 146, 99]
+  every glass | 8 | 0 | 8 | 0 | [253, 177, 137] | [255, 186, 148]
+the felt's own px of the ring: 5064; greener than red in the rough frame 662; R over G: median 81, least -29, most 119
+NO BAR, cloth counted by part (the px and every px within 2 px of it drawn by tablefelt): the ring's px 4666; with film R over 240: 2860, 0.613 of them (above the end 585 of 2317; below it 2275 of 2349); the row's bar is at most 0.35
+   film R of those px: median 254 least 186 most 255
+NO BAR, by part: pairs of neighbouring rows read 110 of 110; the greatest: 3.3 between y 535 and y 536 (R 234 and 237, 85 px); 3.0 between y 608 and y 609 (R 223 and 220, 98 px); 2.9 between y 531 and y 532 (R 223 and 226, 86 px); the row's bar is at most 12
+by the row's rule: the patch 25 px past the tip (x 818, y 533) mean film R nan over 0 of 25; 85 px (x 789, y 481) mean film R 183.0 over 25 of 25; the first over the second by nan; the row's bar is at least 12
+NO BAR, by part: the patch 25 px past the tip (x 818, y 533) mean film R 235.7 over 25 of 25; 85 px (x 789, y 481) mean film R 183.0 over 25 of 25; the first over the second by 52.7; the row's bar is at least 12

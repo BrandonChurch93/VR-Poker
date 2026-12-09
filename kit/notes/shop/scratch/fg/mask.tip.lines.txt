@@ -1,0 +1,17 @@
+MEASURED film still, tick 950: the drawer's light 0.960635010554733, the world's flare row since 350 until 1550; the tip in the world [0.25,0.759,0.0566], its point through the still's camera [830.4574499291565,554.9292321857182] of 1360x765
+MEASURED rough still with no piece of the flare, tick 950: left out of it 2 of the flare's shapes and 1 light named for the flare (world.light.flare)
+MEASURED film 1360x765, gag.use.flare.strike, tick 950: the flare's tip in the world (0.250, 0.759, 0.057) lies through the film still's camera at x 830.5, y 554.9; the end the rows read about: x 830, y 555; the glow's width x 744 to 915; the part read x 739 to 921, y 464 to 646
+MEASURED film 1360x765, gag.use.flare.strike, tick 950: the palest px within 12 px of x 830, y 555 is at x 834, y 545 (R 255, G 215, B 203)
+MEASURED film, tick 950: pairs of neighbouring rows read 110 of 110 (the others have no cloth px in the width); pairs that differ by more than 12: 0; the greatest: 3.3 between y 535 and y 536 (R 234 and 237, 85 cloth px); 3.0 between y 608 and y 609 (R 223 and 220, 98 cloth px); 3.0 between y 536 and y 537 (R 236 and 239, 88 cloth px)
+MEASURED film, tick 950: the ring's cloth px 4696; with R over 240: 2883, 0.614 of them (above the bright end 585 of 2324, 0.252; below it 2298 of 2372, 0.969)
+MEASURED film, tick 950, NO BAR: straight under the bright end, 25 px: mean R 255.0 over 1 cloth px of 25; 85 px: mean R NaN over 0 cloth px of 25; the first over the second by NaN
+MEASURED film, tick 950: the stick's line in the picture runs from its place at x 849.5, y 589.0 to its tip at x 830.5, y 554.9; past the tip, the cloth 25 px from the bright end (x 818, y 533): mean R 235.7 over 25 cloth px of 25; 85 px from it (x 789, y 481): mean R 183.0 over 25 cloth px of 25; the first over the second by 52.7, against at least 12
+     ✓ the two pictures are 1360 by 765, and the bright end is at the flare's own tip: within 12 px of the tip's point through the still's camera 4ms
+     ✓ (b) across any two neighbouring rows within 55 px of the bright end, the mean R over the glow's width on the cloth differs by at most 12 8ms
+     × (c) the falling-off: R is over 240 on at most 0.35 of the cloth px of the ring 25 to 55 px out from the bright end 5ms
+     ✓ (d) the floor: the cloth 25 px from the bright end, along the stick's line past the tip, reads at least 12 in R over the cloth 85 px from it 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+    282|     console.log(`MEASURED film, tick ${TICK}: ${told}`);
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Duration  167.11s (transform 117ms, setup 0ms, import 574ms, tests 166.33s, environment 0ms)

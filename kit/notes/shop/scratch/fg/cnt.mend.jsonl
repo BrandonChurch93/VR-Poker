@@ -1,0 +1,15 @@
+{"file":"tests/shop.nomoney.test.ts","engines":15,"steps":180425,"taken":5,"items":{"darts":5},"tableWaitAsks":0,"waitItems":{},"why":[]}
+{"file":"tests/shop.takeoff-table.test.ts","engines":16,"steps":215539,"taken":0,"items":{},"tableWaitAsks":0,"waitItems":{},"why":[]}
+{"file":"tests/shop.takeoff-night.test.ts","engines":11,"steps":168302,"taken":0,"items":{},"tableWaitAsks":0,"waitItems":{},"why":[]}
+{"file":"tests/shop.gags.test.ts","engines":129,"steps":166060,"taken":0,"items":{},"tableWaitAsks":0,"waitItems":{},"why":[]}
+{"file":"tests/shop.engine-integration.test.ts","engines":7,"steps":94010,"taken":0,"items":{},"tableWaitAsks":0,"waitItems":{},"why":[]}
+{"file":"tests/shop.through-game.test.ts","engines":98,"steps":131640,"taken":0,"items":{},"tableWaitAsks":0,"waitItems":{},"why":[]}
+{"file":"tests/shop.heldback.test.ts","engines":6,"steps":18992,"taken":0,"items":{},"tableWaitAsks":0,"waitItems":{},"why":[]}
+{"file":"tests/shop.wiring.test.ts","engines":5,"steps":54187,"taken":0,"items":{},"tableWaitAsks":0,"waitItems":{},"why":[]}
+{"file":"tests/shop.takeoff.test.ts","engines":19,"steps":76175,"taken":9,"items":{"lighter":5,"boombox":1,"darts":2,"beer":1},"tableWaitAsks":0,"waitItems":{},"why":[]}
+{"file":"tests/shop.tablewait.test.ts","engines":307,"steps":375513,"taken":0,"items":{},"tableWaitAsks":0,"waitItems":{},"why":[]}
+{"file":"tests/shop.vr-and-perf.test.ts","engines":2,"steps":10426,"taken":0,"items":{},"tableWaitAsks":0,"waitItems":{},"why":[]}
+{"file":"tests/shop.made.test.ts","engines":7,"steps":7470,"taken":0,"items":{},"tableWaitAsks":0,"waitItems":{},"why":[]}
+{"file":"tests/shop.waitcomes.test.ts","engines":2,"steps":1887,"taken":0,"items":{},"tableWaitAsks":0,"waitItems":{},"why":[]}
+{"file":"tests/shop.fuzz.test.ts","engines":4,"steps":2000,"taken":0,"items":{},"tableWaitAsks":0,"waitItems":{},"why":[]}
+{"file":"tests/shop.cap.test.ts","engines":7,"steps":1091889,"taken":5,"items":{"darts":2,"whiskey_bottle":1,"extinguisher":1,"camera":1},"tableWaitAsks":0,"waitItems":{},"why":[]}

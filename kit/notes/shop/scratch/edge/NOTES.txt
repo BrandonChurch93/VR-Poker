@@ -1,0 +1,7 @@
+LEVEL EDGE scratch, parked at 11:57 PM Dec 8 for B4730's order. Script /tmp/edge/row.mjs <tier> <ticks> save; pictures /dev/shm/edge/row.<tier>.<tick>.{all,nohaze,bare}.png; analysis /tmp/edge/same.py.
+Flare burns ticks 350..1550 in gag.use.flare.strike; haze gone by 2100. Late tick chosen: 1500 (edge walked from rows 645/646 to 690/691).
+Haze pieces found in the page by size >= 2.6*0.75 and y at a sheet's height: 7 of 7.
+Cloth = greener than red, 2 px about, in the bare picture, AND below the lens's horizon (row >= 285; ray goes down to the table's height) -> first cloth row 461, least 54 px a row pair. Without the horizon rule the lamp's green shade at rows 2..12 is read.
+Share step (all - nohaze), greatest: rough 950: 4.06 2.95 5.05 (645/646); rough 1500: 6.22 4.64 7.40 (690/691); film 950: 5.10 4.22 6.39; film 1500: 6.86 5.06 8.13.
+TRAP: rows 484/485 and 558/559 step in the BARE picture itself (rough G -6.3 and -10.3 over 209 and 281 px; the cloth's own level seams, not the shop's) and the veil scales them: share step 1.4..2.3 G there. Row must read only px whose no-haze picture is the same in both rows (within 0: median 12-19 px a pair; within 1: median 71-99 px), else it can never go green.
+With same-within-1: over 1.0 only the edge rows (645/644 or 690) and rows 598/599 at tick 1500 (film 1.3 1.15 1.73, rough 0.98 1.0 1.51): a second sheet's cut.

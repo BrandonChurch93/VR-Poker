@@ -1,0 +1,7 @@
+     × (b) across any two neighbouring rows within 55 px of the bright end, the mean R over the glow's width on the cloth differs by at most 12 5ms
+     × (d) the floor: the cloth 25 px from the bright end, along the stick's line past the tip, reads at least 12 in R over the cloth 85 px from it 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed | 79 passed (80)
+      Tests  2 failed | 991 passed | 8 expected fail (1001)
+   Duration  1390.62s (transform 11.67s, setup 0ms, import 50.69s, tests 2058.91s, environment 9ms)
+real	23m11.722s

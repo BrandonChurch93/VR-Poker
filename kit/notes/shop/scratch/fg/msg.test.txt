@@ -1,0 +1,34 @@
+TEST: RED BY NAME: no order of a pair waits at the table (B5108 (3), (4))
+
+The lead's ruling B5108 (Dec 9, 2026): a press on BUY with money is answered within 60 ticks by the serve
+beginning or by TABLE'S FULL; no order stands waiting while nothing moves. The table's wait (the trial of
+B4665 (2), bd9304c7a) is ruled out; its mend is the next commit. These rows are red on this commit (the engine
+of 2050c18ec, the wait in).
+
+tests/shop.waitcomes.test.ts (new, one row): the table's own first pair with no place, the second pressed
+with nothing under way, comes by the floor on that tick and is paid.
+  MEASURED red here: "tick 630: the serve is the order's ... (the order's phase waiting, paid false)".
+
+tests/shop.tablewait.test.ts: rows 1 to 3 pinned the wait and are TAKEN BACK under B5108 (4). Their names began:
+  1. "the limit is 1800 ticks and a plate says TABLE'S FULL for 180; THE ROW FINDS A PAIR THAT WAITS WHILE THE
+     LISTS STILL LEAVE ONE ..."
+  2. "IT WAITS UNDER THE TABLE AND THE GUARD COUNTS IT ..."
+  3. "THE PLACE IS MADE AND IT COMES TO THE FELT ..."
+Each is written anew to what stands, over every ordered pair of the 17 listed orders (289), the second pressed
+with the first at rest:
+  1. NO PAIR WAITS: the serve begun and paid for within 60 ticks, or told TABLE'S FULL within 60 ticks and
+     nothing paid; no tick as waiting.
+  2. IT COMES TO REST CLEAR OF EVERY OTHER THING AND IS PAID FOR ONCE: at rest, its outline touching that of no
+     other thing lying where it lies (the table's own footprintOf and gapBetween), every other thing where it
+     stood, served once, the dollars less by its price once.
+  3. WHERE IT COMES IS THE TABLE'S OWN ANSWER AT THE PRESS, AND THE PLATE SAYS SO: to the felt with a place,
+     by the floor with none; ORDERED to the serve's end, BUY after, never TABLE'S FULL, the guard takes none.
+  MEASURED red here, `npx vitest run tests/shop.tablewait.test.ts`: 3 failed, 1 passed, 9.08 s; each of the
+  three names the same 120 of 289 pairs (the pairs the lists leave with no place), left in the line.
+Old row 3's own matter (a place made later for an order that waited) has nothing left to state: no order of a
+pair waits for a place. Row 4 (THE OTHER PATH) is as it was, line for line; its FIRST is now taken as the first
+listed order that leaves a second with no place.
+The 60 is the lead's number (B5108 (1)); no number of the shop's is new. Two orders only: the cap's own count
+(B851), the take-off (B930) and the guard's limit are not these rows' matter.
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>

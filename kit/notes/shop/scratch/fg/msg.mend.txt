@@ -1,0 +1,19 @@
+MEND: the table's wait comes out whole: src/shop/engine.ts as at 883bf4ea1 (B5108 (3))
+
+The lead's ruling B5108 (3), Dec 9, 2026: if no case can be built in which the wait opens at all, the wait is
+dead and comes out whole. None can be built: while a take-off runs the line asks the cap for no order
+(src/shop/buying.ts, `takeOffRuns`), so an order pressed then stands queued behind it, not waiting; and the
+trial of B5075 (2) answered "waits" on 0 asks in every night read. So the trial of B4665 (2) (bd9304c7a) is
+taken out: a listed order with no clear place of its list comes by the floor on the tick Sal steps, paid, as it
+did before the trial. `git diff 883bf4ea1 -- src/shop/engine.ts` prints nothing.
+
+src/sound/PLAYED.md is made again by `npm run sound:played` in this same commit (it names lines of engine.ts),
+so that no commit stands with `node src/sound/testing/played.mjs --check` at exit 1; it too is as at 883bf4ea1.
+
+MEASURED on this tree: tests/shop.waitcomes.test.ts 1/1 and tests/shop.tablewait.test.ts 4/4 (289 pairs: serve
+begun within 60 ticks in 289, the latest 1 tick after the press; 120 by the floor, 169 to the felt; 0 pairs
+touching another thing, 0 with another thing moved; 0 ticks as waiting), tests/shop.wiring.test.ts 5/5.
+Not changed: src/shop/cap.ts, src/shop/takeoff.ts (the cap's own wait at a full table, the take-off and the
+guard stand as ruled, B851, B930; B5122 (1)). No new number.
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>
