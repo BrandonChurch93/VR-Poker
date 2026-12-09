@@ -1,4 +1,4 @@
-THE FILES OF tests/men (men.* and scene.men.*, 77 test files) ON THE SCRATCH MERGE fc23c30843ef760924d986ce9301de1c05a9bcfe (8f93f9a1 x Z94 963c2c052da1996f8885eb55832a4120b3353fe1), each file alone, clean tree. A count, not a proof.
+THE FILES OF tests/men (men.* and scene.men.*, 78 test files; an earlier print of this file said 77 and left out tests/men.test.ts, which my list's pattern missed; it is run C below) ON THE SCRATCH MERGE fc23c30843ef760924d986ce9301de1c05a9bcfe (8f93f9a1 x Z94 963c2c052da1996f8885eb55832a4120b3353fe1), each file alone, clean tree. A count, not a proof.
 Made 2026-12-09 15:32:28 Mountain Time by men_glass_holds_builder. No timeout lengthened, no bar moved, no pin retaken.
 
 RUN A (before the naming), 10 of the men's files and the three whole-night files:
@@ -92,6 +92,13 @@ men.wrists60 | Tests  6 passed (6) | 402 s | free 2190 -> 2190 MB
 men.wriststeps | Tests  6 passed (6) | 3 s | free 2190 -> 2190 MB
 scene.men.heads | Tests  12 passed (12) | 5 s | free 2190 -> 2190 MB
 END 15:31:08 HEAD 5b25f05531b308b4099f26964857a783298ea306 branch trial/donnie-headfall status lines 0 free 2235 MB
+
+RUN C, tests/men.test.ts, the one file runs A and B left out:
+start 15:32:47 HEAD 5b25f05531b308b4099f26964857a783298ea306 branch trial/donnie-headfall status lines 0 free 2235 MB pid 3833
+now HEAD fc23c30843ef760924d986ce9301de1c05a9bcfe status lines 0
+tsc | exit 0 | lines 0 | 5 s
+men | Tests  27 passed (27) | 176 s | free 2190 -> 2190 MB
+END 15:35:51 HEAD 5b25f05531b308b4099f26964857a783298ea306 branch trial/donnie-headfall status lines 0 free 2235 MB
 
 THE ONE RED FILE, tests/men.pacestep, on the merge:
      × Vince, cutting sip.1: the read is made, and its count is the one the row below says (64 of 549 drawn steps of the count) 1591ms
