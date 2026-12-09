@@ -1,0 +1,23 @@
+Where the print's slot is on the camera's model (B5268 (2)), a read by table_builder_twenty, no bar, no build. Tree d5ad94c932fe5dabbfd1d431e2dbbd5693188bf4, 0 changes.
+Command: NO_COLOR=1 npx vitest run --project unit tests/zz_slot.test.ts (the tool copied into tests/, taken out after).
+Space: the camera thing's own, mm; the origin is the thing's p (the middle of its kind's box 120 x 95 x 134); +z the lens's side; +y up.
+
+SLOT film: the kind's box 120 x 95 x 134 mm; the model's own box 78.0 x 62.0 x 87.0 mm, from (-39.0, 0.0, -29.0) to (39.0, 62.0, 58.0); one scale 1.5402 by axis z; drawn 120.1 x 95.5 x 134.0 mm
+SLOT film:   shape "" colour 0x282422, 24 triangles: in the thing's own space from (-60.1, -47.5, -67.0) to (60.1, 48.0, 22.3) mm, its middle (0.0, 0.2, -22.3)
+SLOT film:   shape "" colour 0x9a9892, 80 triangles: in the thing's own space from (-24.6, -10.5, -0.8) to (24.6, 38.8, 23.9) mm, its middle (0.0, 14.1, 11.6)
+SLOT film:   shape "" colour 0x16242c, 72 triangles: in the thing's own space from (-16.7, -2.8, -0.8) to (16.7, 31.1, 27.0) mm, its middle (0.0, 14.1, 13.1)
+SLOT film:   shape "" colour 0xb8ab94, 12 triangles: in the thing's own space from (15.4, 23.4, -0.8) to (46.2, 41.8, 11.6) mm, its middle (30.8, 32.6, 5.4)
+SLOT film:   shape "" colour 0xffffff, 36 triangles: in the thing's own space from (-9.2, -41.3, 20.0) to (9.2, -13.6, 24.6) mm, its middle (0.0, -27.5, 22.3)
+SLOT film:   shape "" colour 0xb4a994, 12 triangles: in the thing's own space from (-35.4, -39.8, 11.6) to (35.4, -36.7, 67.0) mm, its middle (0.0, -38.3, 39.3)
+SLOT film:   shape "" colour 0x3a4d3f, 12 triangles: in the thing's own space from (-29.3, -39.3, 17.7) to (29.3, -35.6, 57.8) mm, its middle (0.0, -37.5, 37.7)
+SLOT film:   by the model's written numbers: the slot (the paper's middle line where it leaves the base's front face, model (0, 6, 29) mm) lies in the thing's own space at (0.0, -38.3, 22.3) mm; the paper's far edge (model z 58) at (0.0, -38.3, 67.0); the paper 70.9 mm broad, 3.1 thick, 44.7 mm out of the body; the lens glass's middle (model (0, 40, 23)) at (0.0, 14.1, 13.1), its front face (model z 32) at (0.0, 14.1, 27.0)
+SLOT rough: the kind's box 120 x 95 x 134 mm; the model's own box 78.0 x 62.0 x 87.0 mm, from (-39.0, 0.0, -29.0) to (39.0, 62.0, 58.0); one scale 1.5402 by axis z; drawn 120.1 x 95.5 x 134.0 mm
+SLOT rough:   shape "" colour 0x282422, 24 triangles: in the thing's own space from (-60.1, -47.5, -67.0) to (60.1, 48.0, 22.3) mm, its middle (0.0, 0.2, -22.3)
+SLOT rough:   shape "" colour 0x9a9892, 80 triangles: in the thing's own space from (-24.6, -10.5, -0.8) to (24.6, 38.8, 23.9) mm, its middle (0.0, 14.1, 11.6)
+SLOT rough:   shape "" colour 0x16242c, 72 triangles: in the thing's own space from (-16.7, -2.8, -0.8) to (16.7, 31.1, 27.0) mm, its middle (0.0, 14.1, 13.1)
+SLOT rough:   shape "" colour 0xb8ab94, 12 triangles: in the thing's own space from (15.4, 23.4, -0.8) to (46.2, 41.8, 11.6) mm, its middle (30.8, 32.6, 5.4)
+SLOT rough:   shape "" colour 0xffffff, 36 triangles: in the thing's own space from (-9.2, -41.3, 20.0) to (9.2, -13.6, 24.6) mm, its middle (0.0, -27.5, 22.3)
+SLOT rough:   shape "" colour 0xb4a994, 12 triangles: in the thing's own space from (-35.4, -39.8, 11.6) to (35.4, -36.7, 67.0) mm, its middle (0.0, -38.3, 39.3)
+SLOT rough:   shape "" colour 0x3a4d3f, 12 triangles: in the thing's own space from (-29.3, -39.3, 17.7) to (29.3, -35.6, 57.8) mm, its middle (0.0, -37.5, 37.7)
+SLOT rough:   by the model's written numbers: the slot (the paper's middle line where it leaves the base's front face, model (0, 6, 29) mm) lies in the thing's own space at (0.0, -38.3, 22.3) mm; the paper's far edge (model z 58) at (0.0, -38.3, 67.0); the paper 70.9 mm broad, 3.1 thick, 44.7 mm out of the body; the lens glass's middle (model (0, 40, 23)) at (0.0, 14.1, 13.1), its front face (model z 32) at (0.0, 14.1, 27.0)
+      Tests  1 passed (1)

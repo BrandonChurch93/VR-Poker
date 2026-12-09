@@ -1,0 +1,9 @@
+A cast of the second builder's forecast print B5208 (6) (stills/table_builder_twentyone fe277a9a75c13cddd5872c1fd0105a2a5c359aad) by another road: money.ts's own potOf, the world alone, tree ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1, 0 changes.
+Command: NO_COLOR=1 npx vitest run --project unit tests/zz_potfull.test.ts
+POTFULL seed 2, the list read, 71492 ticks, over true: the most pieces in the pot with none on a path: 34, the last such tick 15661; kinds: stack; deep by height 12; the box of the outlines 2.44 along x by 2.08 along z (in long edges of 134 mm)
+POTFULL seed 1987, the list read, 122309 ticks, over true: the most pieces in the pot with none on a path: 36, the last such tick 62750; kinds: stack; deep by height 12; the box of the outlines 2.44 along x by 2.08 along z (in long edges of 134 mm)
+POTFULL the sum: 134 x 63 mm = 84.42 cm2; 0.65 of it 54.87; a box 2.1 x 134 = 281.4 mm square = 791.9 cm2; pieces at most 14.43; the ring's disc 804.2 cm2, pieces at most 14.66; 34 stacks 2870 cm2, 3.62 deep on the average
+      Tests  1 passed (1)
+   Duration  46.95s (transform 1.96s, setup 0ms, import 2.47s, tests 44.30s, environment 0ms)
+His: seed 2 71,492 ticks, 34 stacks at tick 15661, 12 deep by height, box 2.44 by 2.08; seed 1987 122,309 ticks, 36 at tick 62750, 12 deep, 2.44 by 2.08; 84.42 cm2, 791.9 cm2, 14.4, 804.2, 14.6, 2,870 cm2, 3.6 deep. The same.
+NOT CHECKED: deep by cover (15, 16), the shares out of sight, the widest turn, the hands' counts, the rows forecast to turn. The pairs (27, 26) and the lifts (21, 64) are his copy of my own rows' roads: the same road, not another.

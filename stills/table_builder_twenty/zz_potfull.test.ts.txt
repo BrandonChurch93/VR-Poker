@@ -1,0 +1,36 @@
+// A reading tool of table_builder_twenty's, no bar: a cast by another road of the second builder's forecast
+// print (B5208 (6)): the pot's fullest in whole nights of seeds 2 and 1987, the world alone. Counted with
+// money.ts's own potOf (his road: rows (6) and (4) of tests/table.potlay moved into his probe).
+import { it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { potOf } from "../src/scenes/table/money";
+import { footprintOf } from "../src/scenes/table";
+import { readTheList } from "../src/sound/testing/listread";
+import type { Thing } from "../src/core/world";
+
+it("potfull", { timeout: 600_000 }, async () => {
+  const read = await readTheList();
+  for (const seed of [2, 1987]) {
+    const n = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+    const world = n.engine.world;
+    let most = 0, mostTick = -1, deep = 0, box = "", kinds = "";
+    let ticks = 0;
+    for (let i = 0; i < 400000 && !world.game.over; i++) {
+      n.engine.step(1);
+      ticks++;
+      const pot = potOf(world.things) as Thing[];
+      if (pot.length < most || pot.length === 0) continue;
+      if (pot.some((t) => t.data.path || t.where !== "table")) continue;
+      most = pot.length;
+      mostTick = world.tick;
+      const ys = pot.map((t) => t.p[1]);
+      deep = Math.round((Math.max(...ys) - Math.min(...ys)) / 0.006) + 1;
+      let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
+      for (const t of pot) for (const c of footprintOf(t)) { x0 = Math.min(x0, c[0]); x1 = Math.max(x1, c[0]); z0 = Math.min(z0, c[1]); z1 = Math.max(z1, c[1]); }
+      box = `${((x1 - x0) / 0.134).toFixed(2)} along x by ${((z1 - z0) / 0.134).toFixed(2)} along z`;
+      kinds = [...new Set(pot.map((t) => t.kind))].join(", ");
+    }
+    console.log(`POTFULL seed ${seed}, ${read.timed}, ${ticks} ticks, over ${world.game.over}: the most pieces in the pot with none on a path: ${most}, the last such tick ${mostTick}; kinds: ${kinds}; deep by height ${deep}; the box of the outlines ${box} (in long edges of 134 mm)`);
+  }
+  console.log(`POTFULL the sum: 134 x 63 mm = ${(13.4 * 6.3).toFixed(2)} cm2; 0.65 of it ${(0.65 * 13.4 * 6.3).toFixed(2)}; a box 2.1 x 134 = ${(2.1 * 134).toFixed(1)} mm square = ${((2.1 * 13.4) ** 2).toFixed(1)} cm2; pieces at most ${(((2.1 * 13.4) ** 2) / (0.65 * 13.4 * 6.3)).toFixed(2)}; the ring's disc ${(Math.PI * 16 * 16).toFixed(1)} cm2, pieces at most ${((Math.PI * 256) / (0.65 * 13.4 * 6.3)).toFixed(2)}; 34 stacks ${(34 * 84.42).toFixed(0)} cm2, ${((34 * 84.42) / 791.9).toFixed(2)} deep on the average`);
+});

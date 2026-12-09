@@ -1,0 +1,37 @@
+// A reading tool of table_builder_twenty's, no bar (the lead's B5268 (2)): where the print's slot is on the
+// camera's model, in mm in the camera thing's own space (the thing's p is the middle of its kind's box; +z is
+// the lens's side, kinds.ts). The model is the shop's (src/shop/props3d.ts, buildCamera), read only; it is
+// scaled and placed here as src/shop/draw3d.ts buildThingModel does it (one scale by the kind's longest side;
+// the model's box's middle across and along and its foot at the box's foot). Both tiers.
+import * as THREE from "three";
+import { it } from "vitest";
+import { KINDS } from "../src/scenes/table/kinds";
+import { buildShopKindMesh } from "../src/shop/props3d";
+import { SHOP_MODEL_OF_KIND } from "../src/shop/things";
+
+it("slot", () => {
+  for (const rough of [false, true]) {
+    const row = KINDS.camera;
+    const model = buildShopKindMesh("camera", SHOP_MODEL_OF_KIND.camera as never, { shape: row.shape, size: row.size, colour: row.colour }, rough)!;
+    model.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(model);
+    const size = box.getSize(new THREE.Vector3()), centre = box.getCenter(new THREE.Vector3());
+    const want = row.size;
+    const axis = want[0] >= want[1] && want[0] >= want[2] ? 0 : want[1] >= want[2] ? 1 : 2;
+    const k = want[axis] / size.getComponent(axis);
+    const middle = [centre.x * k, box.min.y * k + want[1] / 2, centre.z * k];
+    const own = (v: THREE.Vector3) => [v.x * k - middle[0], v.y * k - middle[1], v.z * k - middle[2]].map((n) => (n * 1000).toFixed(1)).join(", ");
+    console.log(`SLOT ${rough ? "rough" : "film"}: the kind's box ${want.map((n) => n * 1000).join(" x ")} mm; the model's own box ${size.toArray().map((n) => (n * 1000).toFixed(1)).join(" x ")} mm, from (${box.min.toArray().map((n) => (n * 1000).toFixed(1)).join(", ")}) to (${box.max.toArray().map((n) => (n * 1000).toFixed(1)).join(", ")}); one scale ${k.toFixed(4)} by axis ${"xyz"[axis]}; drawn ${size.toArray().map((n) => (n * k * 1000).toFixed(1)).join(" x ")} mm`);
+    const parts: { name: string; colour: string; box: THREE.Box3; tris: number }[] = [];
+    model.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (!m.isMesh) return;
+      const mats = Array.isArray(m.material) ? m.material : [m.material];
+      const b = new THREE.Box3().setFromObject(m);
+      parts.push({ name: m.name, colour: mats.map((x) => "0x" + ((x as THREE.MeshStandardMaterial).color?.getHexString?.() ?? "?")).join("+"), box: b, tris: (m.geometry.index ? m.geometry.index.count : m.geometry.attributes.position.count) / 3 });
+    });
+    for (const p of parts) console.log(`SLOT ${rough ? "rough" : "film"}:   shape "${p.name}" colour ${p.colour}, ${p.tris} triangles: in the thing's own space from (${own(p.box.min)}) to (${own(p.box.max)}) mm, its middle (${own(p.box.getCenter(new THREE.Vector3()))})`);
+    // By the model's own numbers (props3d.ts lines 594 to 607): the lower base's front face z 0.029, the paper 0.046 x 0.002 x 0.036 at (0, 0.006, 0.040), the lens glass at (0, 0.040, 0.023).
+    console.log(`SLOT ${rough ? "rough" : "film"}:   by the model's written numbers: the slot (the paper's middle line where it leaves the base's front face, model (0, 6, 29) mm) lies in the thing's own space at (${own(new THREE.Vector3(0, 0.006, 0.029))}) mm; the paper's far edge (model z 58) at (${own(new THREE.Vector3(0, 0.006, 0.058))}); the paper ${(0.046 * k * 1000).toFixed(1)} mm broad, ${(0.002 * k * 1000).toFixed(1)} thick, ${((0.058 - 0.029) * k * 1000).toFixed(1)} mm out of the body; the lens glass's middle (model (0, 40, 23)) at (${own(new THREE.Vector3(0, 0.040, 0.023))}), its front face (model z 32) at (${own(new THREE.Vector3(0, 0.040, 0.032))})`);
+  }
+});
