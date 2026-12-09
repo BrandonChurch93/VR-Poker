@@ -23,7 +23,7 @@ face aaWidest farthestMm 2.5 to 4.0 and placesOutBefore 17 to 20; the neck's bac
 
 | bar (B5136's, the level trial in the refit's place) | VT89 | VT90L | |
 |---|---|---|---|
-| (E1) 13.3 degrees: greatest step of the row's top no greater than the joint's | 5 px (joint 5) | 5 px (joint 5, at column 437) | MET |
+| (E1) 13.3 degrees: greatest step of the row's top no greater than the joint's | 14 px at column 554, the row's end (joint 5) (`lowertop.vt89.json`) | 5 px (joint 5, at column 437) | MET |
 | (E2) 26.3 degrees: step 2 px or less and no greater than the joint's | 2 (joint 2) | 2 px (joint 2) | MET |
 | (E3) the lower row's paint past the joined row | 10 px (9 + 1) / 1 px | 0 px / 0 px | MET |
 | (E4) the joined row's px 2,670 / 631 or more | 2,670 / 631 | 2,670 / 631 | MET |
@@ -75,3 +75,6 @@ middle, the stick's tip standing in front of the gum.
 Five rows by lot: the four film views and one of them a second time with one kind in both cells; each kind at A in two of the four rows and at B in
 two. The laugh's cells are sheet 11's crops; the speech cells are 600 x 400 (close) and 300 x 200 (from the seat), chosen after the speech still was
 seen, because the mouth stands about 310 px tall there. The key is at /tmp/mi/b5160_vince_sheet.key.txt and goes to the lead alone; it is not here.
+
+MENDED after the first push of this file (d735cf25): (E1)'s cell for VT89 read "5 px (joint 5)", written from memory and wrong; lowertop on VT89's still
+gives 14 px at column 554 against the joint's 5. The cell is now the measured one.
