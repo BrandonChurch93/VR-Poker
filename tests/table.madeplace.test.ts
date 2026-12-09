@@ -7,8 +7,12 @@
 // THE READ. The table alone on the set table (system.init), the shop's slice written by hand as in
 // tests/table.made. The bought thing is laid at rest at each place of its served list in the place's turn
 // (src/scenes/table/serve-places.json through servePlacesOf). A place is read only where the bought thing stays
-// where it was laid on the set table (it moves less than 1 mm in 30 ticks): the serve takes no other. Seven uses,
-// 91 ticks apart, one thing made a use. Each made thing's outline from above (footprintOf) is read against the
+// where it was laid on the set table (it moves less than 1 mm in 30 ticks). NOT EVERY PLACE READ IS ONE THE
+// SERVE TAKES ON THE SET TABLE (MEASURED, firstClear asked for each place alone): the camera's first and fourth,
+// (0.21, 0.13) and (0.21, 0.15), and the string's first and sixth, (0.21, 0.15) and (0.22, 0.16), are; the rest
+// are the list's places for a felt the things of T's key have left (serve-list.ts, C and D), and on the set table
+// the keys, the ashtray, the bottle or a die stand in the way to them. They are read all the same: a bought
+// thing lies wherever the player's hand sets it down. Seven uses, 91 ticks apart, one thing made a use. Each made thing's outline from above (footprintOf) is read against the
 // outline of every thing on the table no hand holds that is not the bought thing and not made out of it
 // (gapBetween), on the tick it is made and again 240 ticks after the last use.
 //
@@ -17,7 +21,9 @@
 // at (-0.31, 0.17) turned 75: 7 of 7 made 0.00 mm from the ashtray and at rest 0.00 mm from stack.You.0 or the
 // ashtray; at (0.32, 0.17) turned 105: 20.70 mm from dice.1, clear. The string at (-0.33, 0.16) and
 // (0.34, 0.16): the first cracker made 10.12 and 9.09 mm clear, then two of seven at rest 0.00 mm from the
-// ashtray and from the whiskey bottle, pushed there by the crackers made on the same spot after them.
+// ashtray and from the whiskey bottle, pushed there by the crackers made on the same spot after them. At the two
+// places the serve takes on the set table the string's crackers were clear before the mend too (18.24 and
+// 8.24 mm the least): what the serve itself brings about on the set table is the camera's prints in the glass.
 import { describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
