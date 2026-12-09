@@ -1,7 +1,7 @@
 {
  "tool": "pipeline/heads/donnie/tripo/second_builder/hold_opening_by_points.py",
  "toolSha256": "80419320e86cebeb9322bfaebacefabf007db836b93fd0e5d55d426ae64a0da7",
- "says": "B4288 (4): the laugh's hold by points on the pair as it stands (film ecafd11e fitted 2da45963, rough 0ede6f9a fitted 6d6ee6fb): the hold as src/faces/live.ts on the join's tip 01cede1a lays it, the peak, the four lots of the jaw's trial (jawOpen 0.15 and 0.30, each with mouthUpperUp 0 and 0.25) and the two lots of sheets m313 and m314 (mouthUpperUp 0.5 and 0.75)",
+ "says": "B4288 (4) and B4383 (1): the laugh's hold by points on the pair as it stands (film ecafd11e fitted 2da45963, rough 0ede6f9a fitted 6d6ee6fb): the hold as src/faces/live.ts on the join's tip 01cede1a lays it, the peak, the four lots of the jaw's trial (jawOpen 0.15 and 0.30, each with mouthUpperUp 0 and 0.25), the two lots of sheets m313 and m314 (mouthUpperUp 0.5 and 0.75) and the hold the lead carried by B4383 (1) after two readers of sheet m331 (jawOpen 0.60, mouthUpperUp 0.22). The carried hold is not on the join's tip: the faces' file is the faces' owner's.",
  "faces": {
   "hold": {
    "mouthSmileLeft": 0.75,
@@ -198,10 +198,36 @@
     "mouthUpperUpLeft": -0.5,
     "mouthUpperUpRight": -0.5
    }
+  },
+  "carried_by_B4383_jaw_0.60_lift_0.22": {
+   "holdsJawOpen": 0.6,
+   "holdsMouthUpperUp": 0.22,
+   "shapes": {
+    "mouthSmileLeft": 0.75,
+    "mouthSmileRight": 0.75,
+    "cheekSquintLeft": 0.5,
+    "cheekSquintRight": 0.5,
+    "mouthLowerDownLeft": 0.4,
+    "mouthLowerDownRight": 0.4,
+    "jawOpen": 0.6,
+    "mouthUpperUpLeft": 0.22,
+    "mouthUpperUpRight": 0.22
+   },
+   "pulseThatKeepsThePeak": {
+    "jawOpen": 0.0,
+    "mouthSmileLeft": 0.25,
+    "mouthSmileRight": 0.25,
+    "cheekSquintLeft": 0.25,
+    "cheekSquintRight": 0.25,
+    "mouthLowerDownLeft": 0.6,
+    "mouthLowerDownRight": 0.6,
+    "mouthUpperUpLeft": 0.03,
+    "mouthUpperUpRight": 0.03
+   }
   }
  },
  "checkout": {
-  "commit": "c49d6c1a44ae0199b51dd5c41d13da525cd80cde",
+  "commit": "b33ffb7af513b4fdc0eefa758a7e0aabd71288de",
   "filesThatDifferFromTheCommit": 0
  },
  "heads": {
@@ -298,6 +324,17 @@
      "openingUnderTheUpperTeethMm": -1.91,
      "lowerTeethOverTheLowerLipMm": -5.92,
      "upperTeethBareUnderTheLipMm": 17.68
+    },
+    "carried_by_B4383_jaw_0.60_lift_0.22": {
+     "upperTeethsFootYMm": -91.29,
+     "lowerTeethsTopYMm": -107.76,
+     "lowerLipsTopYMm": -114.28,
+     "lowerLipsPoint": 1689,
+     "upperLipsFootYMm": -82.1,
+     "upperLipsPoint": 4351,
+     "openingUnderTheUpperTeethMm": 16.47,
+     "lowerTeethOverTheLowerLipMm": 6.52,
+     "upperTeethBareUnderTheLipMm": 9.18
     }
    }
   },
@@ -394,6 +431,17 @@
      "openingUnderTheUpperTeethMm": -0.74,
      "lowerTeethOverTheLowerLipMm": -5.32,
      "upperTeethBareUnderTheLipMm": 17.81
+    },
+    "carried_by_B4383_jaw_0.60_lift_0.22": {
+     "upperTeethsFootYMm": -90.79,
+     "lowerTeethsTopYMm": -107.03,
+     "lowerLipsTopYMm": -113.39,
+     "lowerLipsPoint": 487,
+     "upperLipsFootYMm": -82.36,
+     "upperLipsPoint": 979,
+     "openingUnderTheUpperTeethMm": 16.24,
+     "lowerTeethOverTheLowerLipMm": 6.36,
+     "upperTeethBareUnderTheLipMm": 8.42
     }
    }
   }
