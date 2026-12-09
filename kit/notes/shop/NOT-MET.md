@@ -54,6 +54,22 @@ Written 9:33 AM MT, Dec 9, 2026 (by the clock; the first print of this file gave
   numbers are each 3.5 to 3.6 over these (as drawn +34.59, no shapes +3.70) and his cloth numbers are these to
   0.01, so his draw with no flare is darker on the far wall than this one by about 3.5, of which his baked level
   is 1.76 by his mail and the other 1.8 is UNKNOWN here.
+  THE SHOP'S LINE BY THE LEAD'S B5269 (1), 12:39 PM MT, Dec 9: "The far wall is the shop's line, not the light's."
+  NOT MET BY NUMBER, on B5269 (2)'s draw with no flare (the glare, the pieces, world.light.flare AND the light's
+  baked flare level uFlareLevel all out; MEASURED, `node kit/notes/shop/scratch/fg/farwall2b.mjs b45d9627`, 12:56
+  to 1:05 PM MT, Dec 9, the level set to 0 before every render, 1 on rough and 16 on film; text in
+  scratch/fg/farwall2b.b45d9627.txt): CLOTH OVER WALL 1.57 ROUGH, 1.58 FILM, AGAINST AT LEAST 4. As drawn: wall
+  +34.73 (+34.94), ceiling +22.35 (+22.31), cloth +54.50 (+55.06). The 7 haze sheets out: wall +16.00 (+16.07),
+  cloth +49.98 (+50.70), 3.12 (3.15): THE HAZE WHOLLY OUT DOES NOT REACH 4. At half its alpha 1.97 (1.98), at a
+  quarter 2.36 (2.38). The haze and the glare out, rough: wall +7.66, cloth +42.46, 5.54.
+  The baked level (rough, farwall2.mjs): on the wall with no shape of the flare's over it +3.62; taken alone out
+  of the drawn picture -1.76 (the light's builder's 1.76). The light's builder's wall as drawn +34.59 rough and
+  +34.81 film against these +34.73 and +34.94: 0.14 and 0.13 apart. His to name by B5271.
+  THE TOOL'S TWO ERRORS, the shop's (farwall2.mjs, 12:43 to 12:56 PM): on film it set the baked level to 0 once in
+  a still of 16 renders, the room set it again before each, and its film lines are NOT TO BE USED; and its draws
+  "haze at half" and "at a quarter" scaled the colour with the alpha on both tiers, NOT TO BE USED. farwall2b.mjs
+  sets the level before every render (and counts 16) and scales the alpha alone.
+  THE BARS for one trial on the haze sheets alone (B5269 (4)): kit/notes/shop/FLARE-HAZE-BARS.md. No build.
 - THE 11 S MORE ON THE FLARE GLOW FILE (171.92 s alone by the joiner's read on Z92): UNKNOWN; no hunt (B5192 (1)).
 - THE RIM'S EDGE NEARLY RUNS INTO THE DARK RED BEYOND IT IN THE LOWER ROWS (with reader ka7's darker px: 10, 0, 19,
   8 px on the rail's outline in the lowest 20 rows, cols 258 to 265 and 1097 to 1102, greatest 1.0 / 2.9 / 3.2 Lum).
