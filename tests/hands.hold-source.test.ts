@@ -11,7 +11,16 @@
 //   (S3) a mouse's hand: its input names the hold on one tick or more, and the field stands on no tick
 //   (S4) a controller's hand that shuts on the keys: the hands' system holds them, and the field stands on no tick
 //   (S5) a tracked hand's input, made from joints: no named hold and no field
+//
+// WHAT READS THE FIELD (ruling B5363 B (4)): a hand that holds by the fist draws its index and thumb by the input's
+// own pinch (the one line of a306e2a7, for the press on a held camera) only when the hold carries the field. On
+// night.later, the camera bought by the shop's own press and held settled in the right hand, the input's pinch is
+// set to PRESS for PRESS_TICKS:
+//   (S6) the hold as the script gives it (the field stands): the drawn pinch rises to PRESS
+//   (S7) the same hold with the field taken off the input (a source that names its hold and is no script, as a
+//        mouse's does): the drawn pinch stays what the grip gives, to the last number
 import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import type { HandInput, HandSide, Inputs, InputSource, World } from "../src/core/world";
 import { handsBench, type Bench } from "../src/hands/bench";
@@ -20,6 +29,7 @@ import { GRIP_TO_WRIST, controllerHands, type ControllersFrame } from "../src/ha
 import { mouseHands } from "../src/hands/sources/mouse";
 import { scriptedHands } from "../src/hands/sources/scripted";
 import { trackedHand } from "../src/hands/sources/tracked";
+import { tablePort } from "../src/hands/table-port";
 
 /** The field's name in `HandInput`. */
 const FIELD = "byScript";
@@ -172,5 +182,72 @@ describe("one field in HandInput names the script as the source of a hold (rulin
       bench.tick();
     }
     console.log(`tracked: ${made} inputs made from joints, with a named hold 0, with the field 0`);
+  });
+
+  /** The input's pinch of the press, and for how many ticks. */
+  const PRESS = 0.7;
+  const PRESS_TICKS = 30;
+  /** The bought camera held settled in the right hand; then the input's pinch is PRESS, with the field or without. */
+  const pressHeld = (withField: boolean) => {
+    const run = startNight({ preset: "night.later", seed: 1987 });
+    const world = run.engine.world;
+    const hands = scriptedHands(config, tablePort, run.engine.ctx.random, []);
+    let n = 0;
+    let pressFrom = -1;
+    let carried = 0;
+    run.setSource({
+      name: "scripted",
+      at(tick, w) {
+        const inputs = hands.at(tick, w);
+        if (n === 30) inputs.presses.push("shop.buy:camera");
+        n++;
+        if (pressFrom >= 0 && n > pressFrom && n <= pressFrom + PRESS_TICKS) {
+          const h = { ...inputs.hands.right, pinch: PRESS };
+          if (hasField(h)) carried++;
+          if (!withField) delete (h as unknown as Record<string, unknown>)[FIELD];
+          return { ...inputs, hands: { ...inputs.hands, right: h } };
+        }
+        return inputs;
+      },
+    });
+    const before = new Set(world.things.list.map((t) => t.id));
+    let thing: string | null = null;
+    for (let i = 0; i < 2400 && thing === null; i++) {
+      run.engine.step(1);
+      const made = world.things.list.find((t) => !before.has(t.id) && t.id.startsWith("bought"));
+      if (made && made.asleep) thing = made.id;
+    }
+    expect(thing).not.toBeNull();
+    hands.add([{ do: "take", hand: "right", thing: thing! }, { do: "show", hand: "right", seconds: 3 }]);
+    for (let i = 0; i < 1500 && !(world.hands.right.holds === thing && world.hands.right.gripBlend === 1); i++) run.engine.step(1);
+    expect(world.hands.right.holds).toBe(thing);
+    run.engine.step(10);
+    const grip = world.hands.right.grip;
+    const settled = world.hands.right.pinch;
+    pressFrom = n;
+    let most = settled;
+    let least = settled;
+    for (let i = 0; i < PRESS_TICKS; i++) {
+      run.engine.step(1);
+      expect(world.hands.right.holds).toBe(thing);
+      most = Math.max(most, world.hands.right.pinch);
+      least = Math.min(least, world.hands.right.pinch);
+    }
+    return { grip, settled, most, least, carried };
+  };
+
+  it("(S6) a scripted hand's held fist draws the input's pinch", () => {
+    const r = pressHeld(true);
+    console.log(`with the field: grip ${r.grip}, the drawn pinch settled ${r.settled}, over ${PRESS_TICKS} ticks of input pinch ${PRESS}: ${r.least} to ${r.most}; ticks the script's input carried the field ${r.carried}`);
+    expect(r.carried).toBe(PRESS_TICKS);
+    expect(r.most).toBeCloseTo(PRESS, 6);
+  });
+
+  it("(S7) the same hold without the field draws the grip's own pinch and no more", () => {
+    const r = pressHeld(false);
+    console.log(`without the field: grip ${r.grip}, the drawn pinch settled ${r.settled}, over ${PRESS_TICKS} ticks of input pinch ${PRESS}: ${r.least} to ${r.most}; ticks the script's input carried the field ${r.carried}`);
+    expect(r.carried).toBe(PRESS_TICKS);
+    expect(r.most).toBe(r.settled);
+    expect(r.least).toBe(r.settled);
   });
 });
