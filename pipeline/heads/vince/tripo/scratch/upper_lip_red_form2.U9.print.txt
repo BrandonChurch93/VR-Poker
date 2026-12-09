@@ -1,0 +1,79 @@
+U9 of the upper lip's red at rest, the second form (film 9,989,532 B, +0 B). Read on a47f466e2f4d11cdef65c575f29c4b79b0c02634 (a local join, named to no one) with the form's pair laid; the tree put back after each run. Dec 9, MT.
+
+== gate5.sh form2 /tmp/vh/ulr2/pair, alone, started 3:24:04 PM
+blobs laid (film, rough, shape_pins.json, shape_pins.points.json):
+b0a8c409aab861e3e3d7443e3cef7aa0ee3d4c50
+cc2d3d04485c76c1e9ce502e6ee8f046c1ddd2ec
+96fd21dcb98b9a02664131b259581e6323e4e3a6
+b8fcc31cd8fa3b4cbf779434683b8fe496a5dc8e
+result:
+tsc 0 in 5 s
+vitest 1 in 1090 s
+tree back
+ Test Files  4 failed | 71 passed (75)
+      Tests  14 failed | 319 passed | 20 expected fail | 5 skipped (358)
+red rows (14); diff against the 14 held with the placed pair (gate5.pins_placed.reds.txt): no line differs
+ FAIL  |browser| tests/faces.downward-head-cap.test.ts > B1771 (3) / B1811 (4): downward head pitch cap (30.0 deg whole pitch) > B1815 (3): eases Sal downward head pitch cap to <= -2.0 deg at laugh peak jawOpen 0.55 (and lifts look with head)
+ FAIL  |browser| tests/faces.sal-laugh-eye-arch.test.ts > B2554: Sal laugh-peak eye opening arch share, lower-lid sag/width, and bright core (640x480 @ 13.3 deg) > film > arch share >= 0.65 and lower-lid sag/width <= 0.05 on both eyes
+ FAIL  |unit| tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead's B1718 (2), B1737 (1))
+ FAIL  |unit| tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's eye meets the head (lead's B3855 (2), in place of B1737 (2))
+ FAIL  |unit| tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > at rest none of the mouth's light parts shows between the lips: 0 cells of a tooth, the gums or the tongue, with no weight and in his resting face, from the front and from the proofs' eye (lead's B4554 (2))
+ FAIL  |unit| tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > in his closed faces the toothpick comes out between the lips: both lips' showing skin within its radius of its middle line, and past the lips it passes through no skin
+ FAIL  |unit| tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it
+ FAIL  |unit| tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > the toothpick beside F2's in each of its four cells: its thickness and its length outside the lips as shares of the mouth's width, and its slope, as the seat sees them
+ FAIL  |unit| tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead's B1718 (2), B1737 (1))
+ FAIL  |unit| tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's eye meets the head (lead's B3855 (2), in place of B1737 (2))
+ FAIL  |unit| tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > in his closed faces the toothpick comes out between the lips: both lips' showing skin within its radius of its middle line, and past the lips it passes through no skin
+ FAIL  |unit| tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it
+ FAIL  |unit| tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > the toothpick beside F2's in each of its four cells: its thickness and its length outside the lips as shares of the mouth's width, and its slope, as the seat sees them
+ FAIL  |unit| tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Vince: lips.measured.json is what is read from his head and body files now
+
+tests/faces.head.vince inside the gate: tests/faces.head.vince.test.ts (47 tests | 11 failed); its 47 rows, mark and name, against the placed pair's 47: the same, row for row
+
+== the joiner's three each alone (B446), then tests/faces.head.vince alone laid as the gate lays it; started 3:43:05 PM
+tree a47f466e2f4d11cdef65c575f29c4b79b0c02634; status before: ?? pipeline/mouth/page_weights.mjs ?? pipeline/mouth/proofb29.mjs 
+blobs laid: b0a8c409aab861e3e3d7443e3cef7aa0ee3d4c50 cc2d3d04485c76c1e9ce502e6ee8f046c1ddd2ec 
+== npx tsc --noEmit, start 3:43:05 PM
+tsc exit 0 in 5 s, end 3:43:10 PM
+== tests/table.dealjoin.test.ts alone, start 3:43:10 PM
+     ✓ the same night twice gives the same deal, tick for tick  1110ms
+     ✓ with no puppet at the dealer's seat (a stand-in man with no body) the cards are dealt on the tick the table is told, from the deck, as before  474ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  22:43:11
+   Duration  77.31s (transform 1.76s, setup 0ms, import 2.25s, tests 74.89s, environment 0ms)
+
+tests/table.dealjoin.test.ts exit 0 in 78 s, end 3:44:28 PM
+== tests/shop.economy-stress.test.ts alone, start 3:44:28 PM
+     ✓ the second of the two runs, night 2 of 3: the same night as the first run's, deeply equal  8349ms
+     ✓ achieves bit-exact determinism across two independent 3-night, 21+ hand runs of the same event stream  8788ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  22:44:29
+   Duration  84.21s (transform 1.84s, setup 0ms, import 2.36s, tests 81.67s, environment 0ms)
+
+tests/shop.economy-stress.test.ts exit 0 in 85 s, end 3:45:53 PM
+== tests/hands.playthrough.test.ts alone, start 3:45:53 PM
+     ✓ handles clean nightOver via watch.leave hold (KeyL) and resets cleanly on a new night  300ms
+     ✓ produces bit-exact identical poses, game events, moves, presses, and final table state across two independent 3-hand mouseHands playthroughs  32568ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  22:45:54
+   Duration  68.94s (transform 1.86s, setup 0ms, import 2.36s, tests 66.40s, environment 0ms)
+
+tests/hands.playthrough.test.ts exit 0 in 70 s, end 3:47:03 PM
+== tests/faces.head.vince.test.ts alone (laid as the gate lays it), start 3:47:03 PM
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  11 failed | 31 passed | 5 expected fail (47)
+   Start at  22:47:04
+   Duration  42.26s (transform 989ms, setup 0ms, import 1.29s, tests 40.79s, environment 0ms)
+
+tests/faces.head.vince.test.ts exit 1 in 44 s, end 3:47:47 PM
+status after: ?? pipeline/mouth/page_weights.mjs ?? pipeline/mouth/proofb29.mjs 
+DONE
