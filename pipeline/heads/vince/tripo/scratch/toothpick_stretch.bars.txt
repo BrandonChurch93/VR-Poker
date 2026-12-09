@@ -106,3 +106,25 @@ own commit, before any make or draw -> (if a pair forecasts 596) the make on a b
 -> T0 alone -> T1 alone -> the gate alone -> the stills, ONE draw at a time -> the sheet. Nothing is placed in
 public/assets/men/ or in pipeline/heads/vince/tripo/built/ before the gate and the sheet are both read and the lead
 has ruled; before any placing the faces' owner and the first mouth's builder are mailed.
+
+ADDED 10:48:27 AM MT Dec 9, 2026, words only, on the lead's B5214 (read 10:47 AM MT), BEFORE F2 has ended, before F4 is read and
+before any print: no number of F2, F3 or F4 is known to me as I write this (F1 is read: all 214 hold).
+F7 IS NARROWED by the lead ("Your default is narrowed before the print"). A pair is MADE only if, in its whole read of F4,
+    lines 585 and 596 are green on both tiers AND no line or cell that F1 reads green on the placed files reads red on
+    it: 585, 719, and line 540's rest, scowl and sideEye cells, both tiers. "What is red today and stays red (665, the
+    laugh cell of 540) is NOT MET on the made file by name. A pair that turns a green line red is not made."
+    The chosen pair is the first by F5's order among the pairs that pass this.
+F8  BETWEEN THE BEATS, read in the forecast before any make, no build (the lead: "the chosen pair at the hold with
+    mouthStretch 0.45 whole and jawOpen at a quarter, a half and three quarters of its way to the laugh's top, both
+    tiers, by the measures of lines 585 and 596; a red there closes the line unmade, and its numbers go in the print").
+    The three faces: src/faces/live.ts LAUGH_MIX_BY_MAN.Vince's hold whole plus its pulse times 0.25, 0.50, 0.75 (the
+    pulse holds jawOpen 0.36; its other shapes rise with it, as the page raises a pulse).
+    Line 596's measure there: the row's own code with that face in place of the faces' own laugh, read at the row's
+    last tenth (1.0, where the row lays the face whole): no crossing of the middle line through a tooth at a place
+    that shows from the seat or the front.
+    Line 585's measure there: the row's own code with that face in place of the laugh with jawOpen at 0.50: green by
+    the row's own expect lines (the stick within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it).
+    RED on either measure at any of the three faces on either tier on the chosen pair -> CLOSED UNMADE by name, the
+    numbers in the print. The same two measures are read on the placed pair as it stands and on the other pairs that
+    pass F7, for the side; they do not change the choice.
+IF NO PAIR PASSES F7 AS NARROWED, OR F8 IS RED: CLOSED UNMADE, on my list by its numbers.
