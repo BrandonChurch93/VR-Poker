@@ -1,0 +1,354 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/points_moved_and_outline_move.py",
+ "toolSha256": "70cd2d86cb7c0db9b7ae2ffeaeefe87f042ecc139abab6f681f91c13d33e38f9",
+ "how": "THE POINTS: the head's point rows of both files at rest (POSITION, mm); the rows whose place differs by more than 0.001 mm, their\ncount, the greatest and the median move, and each moved row's number with its move (at most 80 listed). The files must hold the\nsame count of rows.\nTHE OUTLINE: read on two traces of the same box (held_px_trace.py's, by trace_box.py: for each px of a still the draw and the\npoints that drew it). A px is SKIN if the head drew it with three points of part 0; any other px is NOT SKIN (the mouth's piece,\nteeth, anything else). The outline = the skin px that have a NOT SKIN px at a side, inside the box; the box = the px both traces hold. Its move = for each outline\npx of one trace the distance in px to the nearest outline px of the other, read both ways; the greatest and the mean of them.\nBeside it the px whose kind (skin or not) differs between the two traces. numpy.",
+ "says": "state d1f (B4751 (3), not landed) = e1's way laid on d1c; its files are those built and drawn as e1d: raw 230a6363, fitted 8f2e8280 (the copies' sha256 equal); B4751 (1): against the standing rough 0ede6f9a (raw files, at rest) and on the corner's trace boxes at the carried hold and the closed smile, gl, 26.3, the seat",
+ "thePoints": {
+  "standing": {
+   "file": "donnie-head.rough.glb",
+   "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd"
+  },
+  "trial": {
+   "file": "d1f.rough.glb",
+   "sha256": "230a6363e3220ee7d46fc3a6e87d0b65d7a54986d51bcca76c7985cac3ad3c6b"
+  },
+  "pointRows": 6677,
+  "rowsMoved": 59,
+  "greatestMoveMm": 0.915,
+  "medianMoveOfTheMovedMm": 0.628,
+  "movedOverHalfAMm": 37,
+  "movedOver1Mm": 0,
+  "theMovedRows": [
+   [
+    6511,
+    0.915
+   ],
+   [
+    6510,
+    0.915
+   ],
+   [
+    2843,
+    0.914
+   ],
+   [
+    641,
+    0.914
+   ],
+   [
+    2869,
+    0.914
+   ],
+   [
+    2864,
+    0.914
+   ],
+   [
+    2866,
+    0.898
+   ],
+   [
+    3066,
+    0.898
+   ],
+   [
+    2845,
+    0.898
+   ],
+   [
+    3076,
+    0.898
+   ],
+   [
+    6474,
+    0.876
+   ],
+   [
+    6473,
+    0.876
+   ],
+   [
+    3033,
+    0.867
+   ],
+   [
+    597,
+    0.867
+   ],
+   [
+    3068,
+    0.76
+   ],
+   [
+    2782,
+    0.76
+   ],
+   [
+    2865,
+    0.76
+   ],
+   [
+    6524,
+    0.744
+   ],
+   [
+    6487,
+    0.737
+   ],
+   [
+    3035,
+    0.716
+   ],
+   [
+    595,
+    0.716
+   ],
+   [
+    6498,
+    0.711
+   ],
+   [
+    6499,
+    0.711
+   ],
+   [
+    515,
+    0.697
+   ],
+   [
+    2868,
+    0.697
+   ],
+   [
+    6492,
+    0.645
+   ],
+   [
+    6649,
+    0.634
+   ],
+   [
+    438,
+    0.631
+   ],
+   [
+    2860,
+    0.631
+   ],
+   [
+    6494,
+    0.628
+   ],
+   [
+    6493,
+    0.628
+   ],
+   [
+    6528,
+    0.593
+   ],
+   [
+    6529,
+    0.593
+   ],
+   [
+    6621,
+    0.565
+   ],
+   [
+    553,
+    0.532
+   ],
+   [
+    3034,
+    0.532
+   ],
+   [
+    6520,
+    0.52
+   ],
+   [
+    377,
+    0.486
+   ],
+   [
+    2859,
+    0.486
+   ],
+   [
+    2857,
+    0.462
+   ],
+   [
+    348,
+    0.462
+   ],
+   [
+    3077,
+    0.448
+   ],
+   [
+    2847,
+    0.448
+   ],
+   [
+    598,
+    0.436
+   ],
+   [
+    6548,
+    0.379
+   ],
+   [
+    475,
+    0.339
+   ],
+   [
+    2849,
+    0.314
+   ],
+   [
+    5028,
+    0.314
+   ],
+   [
+    6632,
+    0.293
+   ],
+   [
+    3075,
+    0.268
+   ],
+   [
+    2795,
+    0.268
+   ],
+   [
+    3067,
+    0.268
+   ],
+   [
+    5029,
+    0.268
+   ],
+   [
+    6479,
+    0.226
+   ],
+   [
+    6480,
+    0.226
+   ],
+   [
+    6574,
+    0.176
+   ],
+   [
+    2858,
+    0.136
+   ],
+   [
+    378,
+    0.136
+   ],
+   [
+    6592,
+    0.122
+   ]
+  ]
+ },
+ "theOutline": [
+  {
+   "name": "hold",
+   "box": [
+    855,
+    525,
+    893,
+    558
+   ],
+   "standing": {
+    "trace": "k60.tr.rough.right.json",
+    "still": {
+     "file": "k60F.rough.hold.png",
+     "sha256": "b5e7bf293c52eb0d393c25ce2a4ad94325dd4acaa600a17365af7b874381144e"
+    },
+    "head": {
+     "file": "w7.n.rough.glb",
+     "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+     "tier": "rough"
+    },
+    "outlinePx": 38
+   },
+   "trial": {
+    "trace": "e1d.tr.rough.hold.json",
+    "still": {
+     "file": "e1dF.rough.hold.png",
+     "sha256": "54afda7251683bea0629879294771ad0d2ba2c3b820b185957b5f129e9d2478e"
+    },
+    "head": {
+     "file": "e1d.n.rough.glb",
+     "sha256": "8f2e82800740fa7cb16d7699d6d38199699e57251112a29272a784f3be7a0d4b",
+     "tier": "rough"
+    },
+    "outlinePx": 39
+   },
+   "outlinesGreatestMovePx": 1.0,
+   "meanMovePx": 0.558,
+   "outlinePxMovedOver1Px": 0,
+   "whereTheGreatestIs": [
+    855,
+    534
+   ],
+   "pxWhoseKindDiffers": 21,
+   "pxOfTheBox": 1326
+  },
+  {
+   "name": "smile",
+   "box": [
+    847,
+    505,
+    890,
+    545
+   ],
+   "standing": {
+    "trace": "w7.tr.rough.smile.json",
+    "still": {
+     "file": "w7F.rough.smile.png",
+     "sha256": "6ab93ab6055dcc475d71acfde59fb9c2f73b158b79474d6f299aaef000c6f820"
+    },
+    "head": {
+     "file": "w7.n.rough.glb",
+     "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+     "tier": "rough"
+    },
+    "outlinePx": 6
+   },
+   "trial": {
+    "trace": "d1f.tr.rough.smile.json",
+    "still": {
+     "file": "d1fF.rough.smile.png",
+     "sha256": "84918d3de603279045fe6fb6a9e95373479e474146efe2a6b090f0d6979127ac"
+    },
+    "head": {
+     "file": "d1f.n.rough.glb",
+     "sha256": "8f2e82800740fa7cb16d7699d6d38199699e57251112a29272a784f3be7a0d4b",
+     "tier": "rough"
+    },
+    "outlinePx": 6
+   },
+   "outlinesGreatestMovePx": 1.0,
+   "meanMovePx": 0.667,
+   "outlinePxMovedOver1Px": 0,
+   "whereTheGreatestIs": [
+    854,
+    526
+   ],
+   "pxWhoseKindDiffers": 2,
+   "pxOfTheBox": 1804
+  }
+ ],
+ "checkout": {
+  "commit": "cecb3aa3aa5a23c1f18a69cde9a636246d06790c",
+  "filesThatDifferFromTheCommit": 0
+ }
+}

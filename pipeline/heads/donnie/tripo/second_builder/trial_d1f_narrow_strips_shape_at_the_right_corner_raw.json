@@ -1,0 +1,49 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/narrow_strips_shape_at_a_place.py",
+ "toolSha256": "b31689ac20ef15a3fd76c9ecc1b5367fa6c3e6433e114041ae8cf4584a1200c0",
+ "how": "The skin: the first fit.linings.trianglesThatOwnTexels triangles of the head draw (TIER.json must name the file's sha256). A\nNARROW STRIP: a skin triangle whose width at rest (twice its area over its longest edge) is under --thin-mm; one WITH A NORMAL\nOFF carries a point's rest normal over 30 deg from its own flat (0-long normals not counted): line_px_triangles_shape.py's two\nmeasures. FOR EACH HEAD AND PLACE, over the skin triangles whose middle lies within --within mm of the place: the triangles and\ntheir area; the narrow strips, and those with a normal off: how many, their area in all in mm2, the median and greatest of\ntheir longest edge in mm, the median width in mm; and THE FOLD of each strip with a normal off: the greatest angle in deg\nbetween its flat and the flat of a skin triangle that is NOT narrow and shares one of its edges (points at one place being\none): the median, how many over 30, 60 and 90 deg, and how many have no such neighbour. numpy, glbio.py (one folder up).",
+ "says": "",
+ "thinMm": 1.0,
+ "heads": {
+  "d1f": {
+   "file": "d1f.rough.glb",
+   "sha256": "230a6363e3220ee7d46fc3a6e87d0b65d7a54986d51bcca76c7985cac3ad3c6b",
+   "places": {
+    "right": {
+     "atMm": [
+      38.0,
+      -90.6,
+      16.2
+     ],
+     "withinMm": 10.0,
+     "skinTriangles": 92,
+     "skinAreaMm2": 426.3,
+     "narrow": {
+      "triangles": 42,
+      "areaMm2": 55.08
+     },
+     "narrowWithANormalOff": {
+      "triangles": 25,
+      "areaMm2": 33.06,
+      "longestEdgeMm": {
+       "median": 5.17,
+       "greatest": 7.5
+      },
+      "medianWidthMm": 0.59,
+      "foldFromAWiderNeighbourDeg": {
+       "median": 20.64,
+       "over30": 2,
+       "over60": 0,
+       "over90": 0,
+       "withNoWiderNeighbour": 13
+      }
+     }
+    }
+   }
+  }
+ },
+ "checkout": {
+  "commit": "cecb3aa3aa5a23c1f18a69cde9a636246d06790c",
+  "filesThatDifferFromTheCommit": 0
+ }
+}
