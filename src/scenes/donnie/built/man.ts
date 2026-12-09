@@ -1,6 +1,7 @@
 // THE BUILT DONNIE, JOINED: his body GLB (with skeleton, seated/table actions, and Phase 4 clean clay
 // stand-in head mounted on `donnie_head_mount`), posed deterministically for any tick.
 // Three.js with no browser-only drawing so both the app and Node tests run it directly.
+import { makeFoldHand } from "../../men/foldhand";
 import { lookTickBefore, makeReach, type Reach, type Reached, type ThingsOf } from "../../men/reach";
 import * as THREE from "three";
 import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
@@ -57,6 +58,8 @@ export interface JoinDonnieOptions {
 
 export interface DrawDonnieOptions {
   play?: { name: string; step: number };
+  /** False: the fold's hand is not laid (src/scenes/men/foldhand.ts): the pose without it, for that hand's own read of the step before. */
+  foldHand?: false;
   face?: Face;
   /** False: the laugh is not laid over the action (src/scenes/men/laughover.ts): the action alone, for the tests. */
   laughOver?: false;
@@ -256,6 +259,10 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
   // The laugh's overlay is made here, at his making (the lead's B3772 (1), Dec 8, 2026): its home pose is read outside
   // any draw, and a step's turns the first time a draw lays that step (src/scenes/men/laughover.ts).
   const laughOverBody: LaughOverBody | null = makeLaughOver({ root, bones }, pose, new Map([...clips].filter(([n]) => isLaughClip(n)).map(([n, cl]) => [n, cl.steps])), { name: HOME_PERFORMANCE, step: 0 });
+
+  // The left hand that goes with the cards of a fold of his (the second trial, the lead's B5180 (1); src/scenes/men/foldhand.ts).
+  // It poses him on another tick through `drawAt` itself, this hand left out.
+  const foldHand = makeFoldHand({ root, bones }, "Donnie", k, (w, t) => void drawAt(w as unknown as Readonly<FaceWorld>, t, { foldHand: false }));
 
   const drawAt = (world: Readonly<FaceWorld>, tick: number, o: DrawDonnieOptions = {}): ShownDonnie => {
     const s = world.men.Donnie;
@@ -626,6 +633,10 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
       }
     }
     noteLaid(root, laughOver);
+
+    // His left wrist with the cards of a fold of his, on the steps after the stamp (src/scenes/men/foldhand.ts): 0 on
+    // the stamp's tick and before it, so the hand "as it was when the cards left it" is the same. Not on a bench's play.
+    if (foldHand && !o.play && o.foldHand !== false && foldHand.apply(world as ThingsOf, tick)) order.push("foldhand");
 
     // 5. Seat-side table props (card fan in left hand / table, whiskey glass on table / right hand).
     const propState = props.apply(drawn, clips);

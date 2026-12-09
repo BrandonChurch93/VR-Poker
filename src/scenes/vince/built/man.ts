@@ -2,6 +2,7 @@
 // head hung on `vince_head_mount` with the faces' reader driving its shapes, its eyes and the turn of `neck` and
 // `head` (the lead's ruling B480). Joined without a head (a test of the body alone), the body's stand-in ovoid stays.
 // three.js and no drawing: both browser and Node tests run it.
+import { makeFoldHand } from "../../men/foldhand";
 import { lookTickBefore, makeReach, type Reach, type Reached } from "../../men/reach";
 import * as THREE from "three";
 import { clockNumbers, type ShowcaseConfig, type Tier } from "../../../core/config";
@@ -63,6 +64,8 @@ export interface DrawOptions {
   play?: { name: string; step: number };
   /** For a bench or test: this face, whatever the reader would give. */
   face?: Face;
+  /** False: the fold's hand is not laid (src/scenes/men/foldhand.ts): the pose without it, for that hand's own read of the step before. */
+  foldHand?: false;
   /** False: the breath act is not laid (src/scenes/men/breathact.ts): the pose without it, for the tests (tests/men.breathact). */
   breathAct?: false;
   /** False: the look's turn of the shoulders is not paced after a change of action: the reader's own turn on this pose, for the tests (tests/men.secondturn). */
@@ -261,6 +264,9 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
   root.updateMatrixWorld(true);
 
   const poseDrawn = makePoser(bones, pose);
+  // The left hand that goes with the cards of a fold of his (the second trial, the lead's B5180 (1); src/scenes/men/foldhand.ts).
+  // It poses him on another tick through `drawAt` itself, this hand left out.
+  const foldHand = makeFoldHand({ root, bones }, "Vince", k, (w, t) => void drawAt(w as Readonly<World>, t, { foldHand: false }));
 
   const drawAt = (world: Readonly<World>, tick: number, o: DrawOptions = {}): Shown => {
     const s = world.men.Vince;
@@ -669,6 +675,10 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
           )
         : null;
     if (reached) order.push("reach");
+
+    // His left wrist with the cards of a fold of his, on the steps after the stamp (src/scenes/men/foldhand.ts): 0 on
+    // the stamp's tick and before it, so the hand "as it was when the cards left it" is the same. Not on a bench's play.
+    if (foldHand && !o.play && o.foldHand !== false && foldHand.apply(world, tick)) order.push("foldhand");
 
     // 4. Seat-side table props (card fan in left hand, whiskey glass on felt / lifted during sip).
     const holdingCards = world.game?.view ? world.game.view.stillIn.includes("Vince") : true;
