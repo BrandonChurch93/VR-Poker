@@ -1,0 +1,60 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/shape_normals_cost_at_a_turn.py",
+ "toolSha256": "c394cc95e660273a42810115ea3b574bf92d596255081b0ce8ea44fb22a14ede",
+ "says": "B4571: the film's two smile shapes' NORMAL rows counted with a least turn of 2 deg.",
+ "how": "For each named shape: the points its POSITION row moves (any part over 1e-9 m), and the points whose normal would turn: the\nnormal worked from the triangles (each triangle's flat normal times its area, summed at every point that stands at the same\nplace at rest, so a seam's twins share one) at rest and with the shape laid at weight 1; a point counts when the two stand\n--turn-deg (0.5) or more apart. The row a file would carry is that turn laid onto the file's own normal at rest (not worked here). Bytes of\none shape's NORMAL row, three ways: sparse float (12 B a point + 2 B an index when the draw has under 65,536 points, else 4 B),\nsparse signed bytes (KHR_mesh_quantization: 4 B a point, padded, + the index), whole float (12 B for every point of the draw).\nBeside them: the draw's shapes that would each need a NORMAL row of their own though empty (three's GLTFLoader gives a shape\nwith no NORMAL the draw's own normal as its row once any shape has one), counted at 200 B of JSON each (an estimate, not\nmeasured), and the file's bytes now against --limit. numpy and this folder's glbio.py (one folder up).",
+ "head": {
+  "file": "donnie-head.film.glb",
+  "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+  "bytes": 9909776
+ },
+ "limitBytes": 10000000,
+ "turnDeg": 2.0,
+ "bytesUnderTheLimitNow": 90224,
+ "headsDraw": {
+  "points": 15756,
+  "triangles": 26531,
+  "shapes": 67,
+  "shapesCarry": [
+   "POSITION"
+  ]
+ },
+ "shapes": [
+  {
+   "shape": "mouthSmileLeft",
+   "pointsItsPositionRowMoves": 8373,
+   "pointsWhoseNormalTurnsThatFarOrMore": 5482,
+   "greatestTurnDeg": 168.8,
+   "medianTurnOfThoseDeg": 7.3,
+   "bytesSparseFloat": 76748,
+   "bytesSparseSignedBytes": 32892,
+   "bytesWholeFloat": 189072
+  },
+  {
+   "shape": "mouthSmileRight",
+   "pointsItsPositionRowMoves": 8335,
+   "pointsWhoseNormalTurnsThatFarOrMore": 5408,
+   "greatestTurnDeg": 163.3,
+   "medianTurnOfThoseDeg": 7.0,
+   "bytesSparseFloat": 75712,
+   "bytesSparseSignedBytes": 32448,
+   "bytesWholeFloat": 189072
+  }
+ ],
+ "otherShapesThatWouldNeedAnEmptyNormalRow": 65,
+ "estimateBytesOfThoseEmptyRows": 13000,
+ "inAll": {
+  "sparseFloat": 165460,
+  "sparseSignedBytes": 78340,
+  "wholeFloat": 391144
+ },
+ "bytesUnderTheLimitAfter": {
+  "sparseFloat": -75236,
+  "sparseSignedBytes": 11884,
+  "wholeFloat": -300920
+ },
+ "checkout": {
+  "commit": "58883e6c35368f52d7429462b3dbf6303919e84d",
+  "filesThatDifferFromTheCommit": 0
+ }
+}
