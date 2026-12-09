@@ -102,6 +102,8 @@ if len(o):
         q_ = o[o[:, 2] == nsh]
         if len(q_): print(f"    {nm}: {len(q_) / 64:.2f} px in area (FLAT fill triangles {(q_[:, 0] != 3).sum() / 64:.2f}); unlit luma least {q_[:, 1].min():.0f}, middle {np.median(q_[:, 1]):.0f}, greatest {q_[:, 1].max():.0f}; x {int(q_[:, 3].min())}..{int(q_[:, 3].max())}, y {int(q_[:, 4].min())}..{int(q_[:, 4].max())}")
         else: print(f"    {nm}: 0 px")
+import os
+if os.environ.get("LMR_DUMP"): np.savez(os.environ["LMR_DUMP"], rgb=rgb, share=share, box=np.array(bx))  # the box's unlit R, G, B and shares, for a reader of redness (Report 47)
 if not TABLE: sys.exit(0)
 print(f"{glb}, {fname}: the unlit drawn colour (texel times COLOR_0, mean of 64 sub-px in linear light, written as sRGB of 255), px x {X0}..{X1}, y {Y0}..{Y1}; Rec. 709 luma a px:")
 print("      x " + " ".join(f"{x:3d}" for x in range(X0, X1 + 1)))
