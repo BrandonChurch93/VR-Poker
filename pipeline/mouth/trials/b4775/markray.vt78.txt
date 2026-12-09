@@ -1,0 +1,24 @@
+/tmp/vinB/VT78/vince-head.rough.glb; the draw's weights: {'eyeBlinkLeft': 0.062, 'eyeLookDownLeft': 0.104, 'eyeLookInLeft': 0.133, 'eyeSquintLeft': 0.57, 'eyeBlinkRight': 0.062, 'eyeLookDownRight': 0.104, 'eyeLookInRight': 0.034, 'eyeSquintRight': 0.57, 'jawOpen': 0.36, 'mouthSmileLeft': 1, 'mouthSmileRight': 1, 'mouthStretchLeft': 0.45, 'mouthStretchRight': 0.45, 'mouthLowerDownLeft': 0.2, 'mouthLowerDownRight': 0.2, 'mouthUpperUpLeft': 0.14, 'mouthUpperUpRight': 0.14, 'browInnerUp': 0.9, 'cheekSquintLeft': 0.5, 'cheekSquintRight': 0.5, 'noseSneerLeft': 0.11, 'noseSneerRight': 0.11}; the head stands at [-0.8069, 1.3238, 0.076] in the room
+  the upper row's points by this reckoning: x 421.0 to 589.0, y 524.5 to 586.8 px (all its points, seen or hidden)
+  px (511,551): first front under the 64 places: {'skin': 64}
+  px (512,551): first front under the 64 places: {'skin': 64}
+  px (513,551): first front under the 64 places: {'skin': 64}
+  px (511,552): first front under the 64 places: {'skin': 64}
+  px (512,552): first front under the 64 places: {'skin': 64}
+  px (513,552): first front under the 64 places: {'skin': 64}
+  px (511,553): first front under the 64 places: {'skin': 64}
+  px (512,553): first front under the 64 places: {'skin': 64}
+  px (513,553): first front under the 64 places: {'skin': 64}
+  px (511,554): first front under the 64 places: {'skin': 64}
+  px (512,554): first front under the 64 places: {'skin': 64}
+  px (513,554): first front under the 64 places: {'skin': 64}
+  px (511,555): first front under the 64 places: {'skin': 64}
+  px (512,555): first front under the 64 places: {'skin': 64}
+  px (513,555): first front under the 64 places: {'skin': 64}
+
+Every triangle under three places of the middle px (512, 553), nearest the eye first (part, side shown, mm from the eye along its aim, the triangle's points):
+  place (512.1, 553.5): skin front 1096.59 [57, 0, 827]; hollow back 1104.63 [6209, 6208, 6168]; upper row front 1105.13 [5768, 5774, 5773]; upper row front 1108.50 [5693, 5694, 5699]; upper row back 1113.42 [5772, 5773, 5777]; upper row back 1114.25 [5694, 5700, 5699]; hollow front 1189.22 [6196, 6197, 6207]; skin back 1328.23 [2392, 2438, 2437]; part 6 back 1334.65 [4202, 4287, 4240]
+  place (512.5, 553.5): skin front 1096.62 [57, 0, 827]; hollow back 1104.64 [6209, 6208, 6168]; upper row front 1105.11 [5768, 5774, 5773]; upper row front 1105.24 [5692, 5693, 5698]; upper row back 1112.00 [5772, 5773, 5777]; upper row back 1114.32 [5694, 5700, 5699]; hollow front 1189.26 [6195, 6196, 6207]; skin back 1328.23 [2392, 2438, 2437]; part 6 back 1334.73 [4202, 4287, 4240]
+  place (512.9, 553.5): skin front 1096.64 [57, 0, 827]; hollow back 1104.64 [6209, 6208, 6168]; upper row front 1105.29 [5692, 5693, 5698]; upper row back 1114.38 [5694, 5700, 5699]; hollow front 1189.31 [6195, 6196, 6207]; skin back 1328.24 [2392, 2438, 2437]; part 6 back 1334.76 [4287, 4202, 4175]
+The skin triangle that lies first, points 57, 0, 827, in px: (495.46, 525.25), (511.74, 560.08), (529.37, 540.61): on the px row y 553.5 it runs from x 508.7 to x 517.7, so the mark's column stands 3.8 px inside it; no edge of a skin, hollow or other head triangle nearer the eye than 1,120 mm passes within 1.2 px of (512.5, 553.5).
+The lip loop's point there (skin row 1697, its hollow copy 6209) stands at px (512.07, 556.43), 1104.69 mm from the eye.

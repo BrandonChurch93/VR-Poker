@@ -1,0 +1,419 @@
+{
+ "lights": [
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-top-sal",
+   "colour": [
+    1,
+    0.7912979403281551,
+    0.5394794890033748
+   ],
+   "strength": 6.2,
+   "visible": true,
+   "at": [
+    0,
+    2.5100000000000002,
+    -0.76
+   ],
+   "aim": [
+    0,
+    1.03,
+    -0.88
+   ],
+   "angle": 0.2792526803190927,
+   "penumbra": 0.35,
+   "decay": 0,
+   "distance": 0,
+   "castShadow": false
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-fill-sal",
+   "colour": [
+    1,
+    0.7912979403281551,
+    0.5394794890033748
+   ],
+   "strength": 1.88,
+   "visible": true,
+   "at": [
+    0,
+    1.27,
+    0.25
+   ],
+   "aim": [
+    0,
+    0.95,
+    -0.82
+   ],
+   "angle": 0.24434609527920614,
+   "penumbra": 0.45,
+   "decay": 0,
+   "distance": 0,
+   "castShadow": false
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-top-vince",
+   "colour": [
+    1,
+    0.7912979403281551,
+    0.5394794890033748
+   ],
+   "strength": 6.2,
+   "visible": true,
+   "at": [
+    -0.76,
+    2.5100000000000002,
+    0
+   ],
+   "aim": [
+    -0.88,
+    1.03,
+    0
+   ],
+   "angle": 0.2792526803190927,
+   "penumbra": 0.35,
+   "decay": 0,
+   "distance": 0,
+   "castShadow": false
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-fill-vince",
+   "colour": [
+    1,
+    0.7912979403281551,
+    0.5394794890033748
+   ],
+   "strength": 1.88,
+   "visible": true,
+   "at": [
+    0.25,
+    1.27,
+    0
+   ],
+   "aim": [
+    -0.82,
+    0.95,
+    0
+   ],
+   "angle": 0.24434609527920614,
+   "penumbra": 0.45,
+   "decay": 0,
+   "distance": 0,
+   "castShadow": false
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-top-donnie",
+   "colour": [
+    1,
+    0.7912979403281551,
+    0.5394794890033748
+   ],
+   "strength": 6.2,
+   "visible": true,
+   "at": [
+    0.76,
+    2.5100000000000002,
+    0
+   ],
+   "aim": [
+    0.88,
+    1.03,
+    0
+   ],
+   "angle": 0.2792526803190927,
+   "penumbra": 0.35,
+   "decay": 0,
+   "distance": 0,
+   "castShadow": false
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-fill-donnie",
+   "colour": [
+    1,
+    0.7912979403281551,
+    0.5394794890033748
+   ],
+   "strength": 1.88,
+   "visible": true,
+   "at": [
+    -0.25,
+    1.27,
+    0
+   ],
+   "aim": [
+    0.82,
+    0.95,
+    0
+   ],
+   "angle": 0.24434609527920614,
+   "penumbra": 0.45,
+   "decay": 0,
+   "distance": 0,
+   "castShadow": false
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.lamp",
+   "colour": [
+    1,
+    0.7912979403281551,
+    0.5394794890033748
+   ],
+   "strength": 4.10736,
+   "visible": true,
+   "at": [
+    0,
+    1.61,
+    0
+   ],
+   "aim": [
+    0,
+    0.6100000000000001,
+    0
+   ],
+   "angle": 0.6632251157578453,
+   "penumbra": 0.22,
+   "decay": 2,
+   "distance": 7,
+   "castShadow": true
+  },
+  {
+   "kind": "PointLight",
+   "name": "world.light.neon",
+   "colour": [
+    1,
+    0.04666508633021928,
+    0.26225065751888765
+   ],
+   "strength": 11.94,
+   "visible": true,
+   "at": [
+    1.27,
+    1.83,
+    -2.7700000000000005
+   ],
+   "decay": 2,
+   "distance": 1.65,
+   "castShadow": false
+  },
+  {
+   "kind": "HemisphereLight",
+   "name": "world.light.fill",
+   "colour": [
+    0.14412847084818123,
+    0.10224173307914941,
+    0.06847816983662762
+   ],
+   "strength": 1.5,
+   "visible": true,
+   "at": [
+    0,
+    1,
+    0
+   ],
+   "ground": [
+    0.006048833020386069,
+    0.0036765073221525194,
+    0.002428215868235294
+   ],
+   "castShadow": false
+  },
+  {
+   "kind": "HemisphereLight",
+   "name": "world.light.lamp-bounce",
+   "colour": [
+    1,
+    0.7912979403281551,
+    0.5394794890033748
+   ],
+   "strength": 1.176,
+   "visible": true,
+   "at": [
+    0,
+    1,
+    0
+   ],
+   "ground": [
+    0,
+    0,
+    0
+   ],
+   "castShadow": false
+  }
+ ],
+ "heads": [
+  {
+   "name": "head",
+   "skinned": false,
+   "matrixWorld": [
+    1.5499980212314006,
+    -3.080171589208524e-8,
+    -0.0024467054229377174,
+    0,
+    0.0002696063478347328,
+    1.5405633679449837,
+    0.1707778160469364,
+    0,
+    0.0024318231152235734,
+    -0.17078039389818944,
+    1.5405606680578487,
+    0,
+    -0.001360377048361294,
+    1.2824844248114184,
+    -0.6149511392190699,
+    1
+   ],
+   "weights": {
+    "eyeLookInLeft": 0.05755395033342465,
+    "eyeLookUpLeft": 0.15896896344615452,
+    "eyeLookInRight": 0.10681819334117505,
+    "eyeLookUpRight": 0.15896896344615452,
+    "mouthFrownLeft": 0.4,
+    "mouthFrownRight": 0.4,
+    "mouthShrugLower": 0.6,
+    "sal_cigarClench": 1
+   },
+   "material": [
+    {
+     "name": "clay_head.002",
+     "type": "MeshStandardMaterial",
+     "side": 0,
+     "envMapIntensity": 1,
+     "roughness": 1,
+     "metalness": 1,
+     "userData": [
+      "targetNames",
+      "mouthInside",
+      "name",
+      "castShadow"
+     ],
+     "parentUserData": []
+    }
+   ]
+  },
+  {
+   "name": "head",
+   "skinned": false,
+   "matrixWorld": [
+    0.6697342535341848,
+    -0.007637107450564406,
+    -0.7425615386055296,
+    0,
+    0.028565388521175433,
+    0.9994718667985135,
+    0.015484433848497976,
+    0,
+    0.7420510937822336,
+    -0.0315820154085586,
+    0.6695988182101015,
+    0,
+    -0.8069101783006833,
+    1.3237822885951518,
+    0.07603304797838409,
+    1
+   ],
+   "weights": {
+    "eyeBlinkLeft": 0.06204277142839297,
+    "eyeLookDownLeft": 0.10383857808114098,
+    "eyeLookInLeft": 0.13284731026874602,
+    "eyeSquintLeft": 0.5700000000000001,
+    "eyeBlinkRight": 0.06204277142839297,
+    "eyeLookDownRight": 0.10383857808114098,
+    "eyeLookInRight": 0.034202411259937365,
+    "eyeSquintRight": 0.5700000000000001,
+    "jawOpen": 0.36,
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1,
+    "mouthStretchLeft": 0.45,
+    "mouthStretchRight": 0.45,
+    "mouthLowerDownLeft": 0.2,
+    "mouthLowerDownRight": 0.2,
+    "mouthUpperUpLeft": 0.14,
+    "mouthUpperUpRight": 0.14,
+    "browInnerUp": 0.9,
+    "cheekSquintLeft": 0.5,
+    "cheekSquintRight": 0.5,
+    "noseSneerLeft": 0.11,
+    "noseSneerRight": 0.11
+   },
+   "material": [
+    {
+     "name": "clay_head",
+     "type": "MeshStandardMaterial",
+     "side": 0,
+     "envMapIntensity": 1,
+     "roughness": 1,
+     "metalness": 0,
+     "userData": [
+      "targetNames",
+      "mouthInside",
+      "name",
+      "eyeTurnDegrees",
+      "blinkShutAt",
+      "partNumbers",
+      "skinBehindTheLips",
+      "castShadow"
+     ],
+     "parentUserData": [
+      "name",
+      "mountStepM"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "head",
+   "skinned": false,
+   "matrixWorld": [
+    0.7022574203861315,
+    3.982847454429035e-9,
+    0.7119231039547154,
+    0,
+    -0.03409747605704663,
+    0.9988524998043935,
+    0.03363454293073415,
+    0,
+    -0.7111061569621553,
+    -0.047894909257939086,
+    0.7014515246612811,
+    0,
+    0.7971459717241809,
+    1.2869189064805677,
+    0.06365620628170005,
+    1
+   ],
+   "weights": {
+    "eyeBlinkLeft": 0.0775666115281225,
+    "eyeLookDownLeft": 0.09141668619138546,
+    "eyeLookInLeft": 0.03483670410846247,
+    "eyeBlinkRight": 0.0775666115281225,
+    "eyeLookDownRight": 0.09141668619138546,
+    "eyeLookInRight": 0.10587130874830987
+   },
+   "material": [
+    {
+     "name": "donnie_clay_face",
+     "type": "MeshStandardMaterial",
+     "side": 0,
+     "envMapIntensity": 1,
+     "roughness": 1,
+     "metalness": 0,
+     "userData": [
+      "castShadow",
+      "targetNames",
+      "mouthInside",
+      "name"
+     ],
+     "parentUserData": [
+      "name"
+     ]
+    }
+   ]
+  }
+ ]
+}

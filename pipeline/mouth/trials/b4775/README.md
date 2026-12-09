@@ -106,3 +106,18 @@ reads 196,201,177 on the skin's 208,191,191: toward the lower row's green. They 
 slivers of the lower row's paint on the lip's skin in the standing rough, of the same kind as Vince's mark; in the stills at 13.3 degrees no px on the
 lower lip leans to the lower row. The file lists every small piece of the kind near the mouth in all eight stills of each cell (other pieces lean to
 the upper row, the gums, the hollow's rim). What lets them into the still is UNKNOWN, as for Vince's.
+
+## The 3 px mark on Vince's upper lip in the draw's own face (1:09 to 1:13 AM MT, Dec 9)
+
+`markray.py`, `markray.vt78.txt`, `vt78.rough.seat.laugh.lights.json` (ONE rough draw of VT78 from the seat with proofP.mjs's --lights; its still is
+the earlier draw's px for px, 0 px differ; the still is cleared).
+MEASURED: the draw's weights are the recipe's laughNow to the number (jawOpen 0.36, mouthStretch 0.45, mouthLowerDown 0.2, mouthUpperUp 0.14 ...).
+With the head in those shapes and at its place in the room, seen from the seat's eye as proofP.mjs sets it, the upper row's points fall at x 421.0 to
+589.0 px (the parts picture's row: x 422 to 588). Under each of the 64 places of every px of x 511..513, y 551..555 the first triangle that shows its
+front is SKIN: the triangle of points 57, 0, 827, 1,096.6 mm from the eye, whose inside the mark's column stands 3.8 px within; no edge of the head
+passes within 1.2 px. Behind it lie the hollow's rim (back shown, 1,104.6 mm), then shell 5's front triangle 5768, 5774, 5773 at 1,105.1 mm, which
+ends at x 512.5 where shell 6's triangle 5692, 5693, 5698 begins (1,105.2 mm): the two middle teeth's meeting edge, 8.5 mm BEHIND the skin.
+So the mark is the paint of the two middle upper teeth's meeting edge in px where, by the file's points and the draw's weights, the upper lip's skin
+covers it. It is not a hole, a crack or a tooth standing through the skin by this reckoning. The rough tier alone is drawn with the canvas's own
+many-samples-a-px smoothing (src/capture/api.ts 362 to 363 on the scratch tree; film takes whole samples), and the marks are on rough alone and in
+px 1 wide: what in that draw lets a covered edge's paint into a px is UNKNOWN and is not the piece's shape.
