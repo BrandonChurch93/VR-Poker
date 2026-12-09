@@ -1,0 +1,74 @@
+B5070, Donnie's headDrawn row: (1) the read, files only; (2) the bars, written before any change.
+Written by table_builder_twentyone; clock read 7:24:51 AM MT, Dec 9, 2026. Headset: UNKNOWN.
+Checkout when written: 26d2d37919df26485372bdfb1c88aa85c82ca2a2, changes 0. Nothing is changed yet.
+Files read: src/scenes/table/cards.ts blob 53468328a61b37fa87fd779d524f3b1c1316ede4 (poseFan, lines 607-709),
+src/scenes/table/things.ts blob 71eb33e3950192afafa436892a1b92e9b96a13a3 (HELD_ROUND 850, heldRound 900-1046, keepOut 775-843).
+The same two blobs on 26d2d379, 0c9c5c51 and 9752b6f9 (MEASURED: git rev-parse <commit>:<path>, and
+"git diff --stat 0c9c5c51 9752b6f9 -- src/scenes/table/cards.ts src/scenes/table/things.ts" prints 0 lines).
+
+(1) WHY THE ROUND MARKS COME AND GO FROM TICK TO TICK. STATED from the files; nothing was run for it.
+The mark (roundX, roundZ, roundHx, roundHy, roundHz, roundSide on the fan's middle card) is written by poseFan
+only on a tick on which heldRound gave other than 0 (cards.ts 692-699) and is taken off on every tick on which
+it gave 0 (700-707). heldRound gives 0 by four doors:
+ D1 (things.ts 904-905): the distance SEEN FROM ABOVE from where the middle card was to where keepOut puts the
+    fan now is not over stepM (40 mm, or twice the hand's own step when lagging): keepOut's place is taken
+    whole. The height is not in that distance.
+ D2 (1036, "if (!lagging) return 0"): the mark is off and the head's branch is not taken. That branch wants
+    all of: level (935: the height to go within one step); the fan AT THE SKIN (944-947: one 40 mm step toward
+    the cut's middle is in the head); the straight way to keepOut's place THROUGH the head at one of n-1 points
+    (949-951); and its farthest try clear (963). Then keepOut's place is taken whole, with no bound on the step.
+ D3 (966-977): the place found round the head stands in another solid: keepOut's place is put back, then D2 or D4.
+ D4 (1037-1045): lagging, straight on by stepM, but that place stands in a solid: keepOut's place is put back.
+So a mark goes off on any tick on which the fan is within one step of keepOut's place seen from above (D1).
+On the next tick keepOut's place may be far again: for the fan it is the sum of up to 6 moves of the card
+moved most (cards.ts 646-673), and the nearest side it goes out to changes as the hand goes on through the
+head (the fan is 180 to 240 mm behind the script's hand in the print). With the mark off, the fan is taken up
+again only if it is at the skin by the 40 mm test; where keepOut left it is not the skin (it is where the sum
+of moves ended), so D2 can give keepOut's place whole: a step of any length.
+And with the mark ON the step is not bounded by stepM either: the TURN is bounded (957-959: an arc of stepM at
+the card's distance from the cut's middle), then the card is put at the skin along the new line by halving
+(962-969) and at the height ey (969): the step is the arc and the change of that distance and of the height.
+Against my tick print on 0c9c5c51 (3777eb41, b5054.3.donnieprint.0c9c5c51.txt; MEASURED there, 20 mm a tick):
+ marks held after ticks 113, 115, 116, 117, 120; off after 114, 118, 119, 121.
+ 114 (33.91 mm) and 118 (13.19 mm): steps under 40 mm, mark off: D1 by the size (STATED, not marked in a run).
+ 119 (60.76 mm, the mark off before and after): D2 or D3. 121 (70.98 mm, the mark on before, off after): D3 or D4.
+ 116 (56.80 mm, the mark on before and after): the arc and the change of distance, as above.
+ Which door on 119 and on 121: UNKNOWN from the files alone; the trial's first read marks them.
+Why 67.6 mm on 26d2d379 and 71.0 mm on 0c9c5c51 with the same two blobs: UNKNOWN (his head's place on the tick
+differs by other code: STATED, not read). The row at 40 mm a tick is 99.4 mm on 26d2d379 (under its 100) and
+107.0 mm on 0c9c5c51 (over): the mend is not to be tuned to one tree.
+
+(2) THE BARS OF THE ONE MEND TRIAL. Written before any change. Base: the table's line
+26d2d37919df26485372bdfb1c88aa85c82ca2a2. Lines changed: inside poseFan (cards.ts) and heldRound (things.ts)
+alone; "git diff --stat" names those two files and no other; no test file, no bar, no time limit touched.
+ (a) Donnie's row as written green at both speeds: the middle card's largest step not over 50 mm at 20 mm a
+     tick and not over 100 mm at 40 mm a tick, 0 ticks with a card's middle in his head, 5 cards, the fan in
+     the hand. On the table's line AND on the joined tip 9752b6f9 (the same patch laid on it locally for the
+     read only; a second local hash by need, named to no one).
+ (b) Vince's row (world.men.Vince.headDrawn, nothing said by hand) no worse than now: 20 mm a tick not over
+     49.6 mm; 40 mm a tick not over 96.7 mm (both MEASURED on 26d2d379 in the group of 6:29:45 AM, print
+     b4973.d.group.line.26d2d379.txt at 5632e544, lines 177-178).
+ (c) No card inside a drawn head by the row's own measure: 0 ticks on Vince's row and on Donnie's, both
+     speeds; the nearest printed beside the line's (Vince 1.296, 1.296; Donnie 1.315, 1.311 on 26d2d379).
+ (d) The fan held away from any head: one seat still a tier (rough, film) from a take made the same way on
+     the line and on the trial, the fan in the player's hand: the two takes the same bytes, and the stills 0 px
+     apart. If the takes are not the same bytes: NOT MET.
+ (e) npx tsc --noEmit exits 0. The table's whole group (NO_COLOR=1 npx vitest run --project unit --project
+     nights tests/table.): no row red that is not red on the line (the line: 1 failed | 1037 passed | 1
+     expected fail (1039), 82 files, the one red is Donnie's row); the same 1039 rows. The three long files
+     with their times beside the line's: tests/table.fansteps (335,961 ms), tests/table.loosesteps (246,706
+     ms), tests/table.twonights (202,098 ms) on the line (MEASURED there, same print). No time limit moved.
+ Bars of my own, added:
+ (f) tests/table.throwman.test.ts whole: every printed line with a bar that is green on the line is green on
+     the trial; the fan's and the held thing's lines by hand (largest step, behind, away, at the end) printed
+     side by side with the line's. A line that is worse and still under its bar is named, not hidden.
+ (g) A thing held alone (queries.ts carry, heldRound with no parts): if the change in heldRound moves any of
+     its printed numbers, each is named with before and after.
+ (h) No number of HELD_ROUND, of FAN_OUT_TRIES or of the row is moved. If the mend needs one moved: NOT MET,
+     and I say so before going on.
+READS. Four of the six are left and are the trial's. I count as a read a run of Donnie's row alone or of a
+probe of it. The group's and the file's runs for bars (e) and (f) hold the row and are the bars' own; I do
+not count them: say if they count. Read 1: a probe that marks the door on each tick and writes each tick's
+hold and heads to a file outside the tree; the mend is then worked on a replay of that file through poseFan
+(no night run, not a read of the row); read 2: the row on the trial; reads 3 and 4: spare.
+Not asked and not done: no mend of keepOut, of carry (queries.ts), of the hands, of the row.
