@@ -5,7 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { checkLoop, loopCut, crossfadeLoop, checkOne, strayTicks, STRAY_TAIL_SECONDS, checkReadBack, cutPerf, soundingParts, peak, db, NOT_SILENT_MIN_DB, PIECE_MIN_SECONDS } from "../../../tools/lib/audiochecks.mjs";
+import { checkLoop, loopCut, crossfadeLoop, checkOne, checkSound, strayTicks, STRAY_TAIL_SECONDS, checkReadBack, cutPerf, soundingParts, peak, db, NOT_SILENT_MIN_DB, PIECE_MIN_SECONDS } from "../../../tools/lib/audiochecks.mjs";
 import { decode, loudness, sha, wavHeader } from "./files.mjs";
 import { levelLufs, lufsAfterBand as mixerLufsAfterBand, RATE } from "../../../tools/lib/mixer.mjs";
 import { speakerBand } from "../../../tools/mix.mjs";
@@ -20,6 +20,8 @@ import { eventKind, keptOf, loudDb, brightHz, levelGains, rowLevelGains, ROW_LEV
 import { planWholeEvents, shortWords, EVENTS_SHORT, EVENT_FROM_REMAKE, WHOLE_EVENT_UNDER_LOUDEST_DB } from "./events.mjs";
 import { wordCutOf, makeWordCut, wordCutWav, kLevelDb, wordLoopOf, makeWordLoop, describedOf } from "./wordcuts.mjs";
 import { checkLoopEven, loopEvenness, crossfadeLevel } from "../../../tools/lib/audiochecks.mjs";
+import { thirdHold, thirdHoldWords, thirdCut, makeThirdCut, thirdCutWords } from "./thirdhold.mjs";
+import { HEAD_CUT, headCut, makeHeadCut, headCutWords } from "./headcut.mjs";
 
 /** The lead of a wrapped loop: the loop's last half second in front of it and its first half second behind. */
 export const WRAP_SECONDS = 0.5;
@@ -105,7 +107,9 @@ const fileFacts = (root, file, want, checks) => {
 export const readBackWords = (facts) => (facts.readBack.pass ? `read back from disk: PASS (${facts.readBack.lines.length} checks: decodes, length, sounds where its source does)` : `READ BACK FROM DISK NOT PASSED: ${facts.readBack.lines.filter((l) => l.startsWith("FAIL")).join("; ")}`);
 
 /** The kept take of a sound row's take: the remake if there is one. */
-export const keptTake = (sourceDir, id, take) => [`${id}.take${take}.remake.wav`, `${id}.take${take}.wav`].map((n) => path.join(sourceDir, n)).find((p) => fs.existsSync(p)) ?? null;
+// A third take on the lead's word (lib/thirdword.mjs; the ledger's row begins "third take of the row") is the
+// newest buy of its take and is read first: `<id>.take<n>.third.wav`, then the remake, then the first take.
+export const keptTake = (sourceDir, id, take) => [`${id}.take${take}.third.wav`, `${id}.take${take}.remake.wav`, `${id}.take${take}.wav`].map((n) => path.join(sourceDir, n)).find((p) => fs.existsSync(p)) ?? null;
 
 /**
  * The manager's call M31 and Decision B60 (the lead, Dec 2, 2026, 5:12 AM MT). The beds are the rows of group
@@ -725,13 +729,26 @@ export const shipSound = (row, ctx) => {
         src = firstFile;
       }
     }
+    // A third take the kit's checks passed and the lead holds (lib/thirdhold.mjs; B3628, Dec 8, 2026) ships nothing,
+    // whatever the ledger says of it: the hold is read ahead of the take's state.
+    {
+      const hold = thirdHold(row.id, take, src);
+      if (hold) {
+        const why = thirdHoldWords(take, hold);
+        notShipped.push({ row: row.id, take, why });
+        lines.push(`- Take ${take}: NOTHING SHIPS: ${why}`);
+        continue;
+      }
+    }
     // A take whose machine checks did not pass ships nothing (the lead, Dec 2, 2026, 1:31 AM MT): the take failed
     // and so did its one remake. The source stays under audio/ for Brandon to hear at Review stop 2.
     if (ctx.state && ctx.state(row.id, take) === "failed") {
       const described = ctx.byDescription ? ctx.byDescription(row.id, take) : [];
       const why = described.length
         ? `take ${take} and its one remake did not pass (failed two of three blind descriptions, kit/addenda/006: ${described.map((f) => `\`${f}\``).join(" and ")}): a take whose checks did not pass ships nothing (kit/12-SOUND.md, section 6; kit/addenda/008), the game treats the row as a stand-in, and the row is with the manager; no further call is made for it`
-        : `take ${take} (\`${path.basename(src)}\`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in`;
+        : src.endsWith(".third.wav")
+          ? `take ${take}, its one remake and its one third take on the lead's word (\`${path.basename(src)}\`) did not pass the machine checks: a take whose checks did not pass ships nothing, there is no fourth buy, and the game treats the row as a stand-in`
+          : `take ${take} (\`${path.basename(src)}\`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in`;
       notShipped.push({ row: row.id, take, why });
       lines.push(`- Take ${take}: NOTHING SHIPS: ${why}`);
       continue;
@@ -746,10 +763,87 @@ export const shipSound = (row, ctx) => {
       lines.push(`- Take ${take}: NOTHING SHIPS: ${why}`);
       continue;
     }
+    // A third take that ships as a cut (lib/thirdhold.mjs; the lead's B3654 B, Dec 8, 2026). The cut is made here
+    // from the kept take, at no call, and read by the kit's checks as they stand; it, and not the take, goes on
+    // down this road. A kept file of other bytes than the take the ruling was made on is not cut and ships nothing.
+    const takeSrc = src;
+    let thirdCutFlag = [];
+    let thirdCutFacts = null;
+    const cutDef = row.kind === "one" ? thirdCut(row.id, take, src) : null;
+    if (cutDef) {
+      const takeSha = sha(src);
+      const nothing = (why) => {
+        notShipped.push({ row: row.id, take, why });
+        lines.push(`- Take ${take}: NOTHING SHIPS: ${why}`);
+      };
+      if (takeSha !== cutDef.sha256) {
+        nothing(`take ${take}: the kept file \`${path.basename(src)}\` has other bytes (sha256 ${takeSha.slice(0, 16)}) than the take ${cutDef.rule} was made on (sha256 ${cutDef.sha256.slice(0, 16)}): it is not cut, and a take that is not the one ruled on ships nothing; the game treats the row as a stand-in`);
+        continue;
+      }
+      const own = checksFor(row, ctx.checks, path.basename(src));
+      const asBought = checkOne(d.mono, d.rate, own)[0];
+      const m = makeThirdCut(d.chans, d.rate, cutDef);
+      fs.mkdirSync(ctx.workDir, { recursive: true });
+      const cutWav = path.join(ctx.workDir, `${row.id}.take${take}.thirdcut.wav`);
+      fs.writeFileSync(cutWav, wordCutWav(m.chans, d.rate, wavHeader));
+      const cd = decode(cutWav);
+      const kit = checkSound(cd.mono, cd.rate, row, own).map((l) => `${l.pass ? "PASS" : "FAIL"}: ${l.name}: ${l.detail}`);
+      if (kit.some((l) => l.startsWith("FAIL"))) {
+        fs.rmSync(cutWav, { force: true });
+        nothing(`take ${take}: the cut of \`${path.basename(src)}\` by ${cutDef.rule} did not pass the kit's checks as they stand (${kit.filter((l) => l.startsWith("FAIL")).join("; ")}): a cut whose checks did not pass ships nothing, there is no fourth buy, and the game treats the row as a stand-in`);
+        continue;
+      }
+      thirdCutFacts = { by: cutDef.rule, held: cutDef.held, take: path.relative(ctx.root, src), takeSha256: takeSha, takeSeconds: r3(d.seconds), takeAsBought: `${asBought.pass ? "PASS" : "FAIL"}: ${asBought.name}: ${asBought.detail}`, out: { from: cutDef.out.from, to: cutDef.out.to }, fadeSeconds: cutDef.fadeSeconds, removedSeconds: r3(m.removedSeconds), cutSeconds: r3(m.cutSeconds), padSeconds: r3(m.padSeconds), seconds: r3(m.seconds), checks: kit };
+      thirdCutFlag = [thirdCutWords(cutDef, m, takeSha.slice(0, 16))];
+      lines.push(`- LISTEN TO FIRST at Review stop 2: \`${row.takes > 1 ? `${row.id}.${take}` : row.id}\` IS ${thirdCutFlag[0]}`);
+      lines.push(`- Take ${take}: the take as it was bought, by the check as it stands: ${thirdCutFacts.takeAsBought}`);
+      lines.push(`- Take ${take}: the kit's checks on the cut (${m.seconds.toFixed(3)} s): ${kit.join("; ")}`);
+      src = cutWav;
+      d = cd;
+    }
+    // A take that ships as a head cut (lib/headcut.mjs; the lead's B4321, Dec 8, 2026): its sound starts late in
+    // its file, and the game starts a file on the tick of the thing seen. The cut is made here from the kept take,
+    // at no call, and read by the kit's four checks as they stand; it, and not the take, goes on down this road.
+    // A kept file of other bytes than the take the ruling was made on is not cut and ships nothing; a cut that
+    // fails a check ships nothing (B4321 (2)). `ctx.headCuts`: a test gives its own table.
+    let headCutFacts = null;
+    const headDef = row.kind === "one" && !cutDef ? headCut(row.id, take, src, ctx.headCuts ?? HEAD_CUT) : null;
+    if (headDef) {
+      const takeSha = sha(src);
+      const nothing = (why) => {
+        notShipped.push({ row: row.id, take, why });
+        lines.push(`- Take ${take}: NOTHING SHIPS: ${why}`);
+      };
+      if (takeSha !== headDef.sha256) {
+        nothing(`take ${take}: the kept file \`${path.basename(src)}\` has other bytes (sha256 ${takeSha.slice(0, 16)}) than the take ${headDef.rule} was made on (sha256 ${headDef.sha256.slice(0, 16)}): its head is not cut, and a take that is not the one ruled on ships nothing; the game treats the row as a stand-in`);
+        continue;
+      }
+      const own = checksFor(row, ctx.checks, path.basename(src));
+      const say = (l) => `${l.pass ? "PASS" : "FAIL"}: ${l.name}: ${l.detail}`;
+      const takeChecks = checkSound(d.mono, d.rate, row, own).map(say);
+      const m = makeHeadCut(d.chans, d.rate, headDef);
+      fs.mkdirSync(ctx.workDir, { recursive: true });
+      const cutWav = path.join(ctx.workDir, `${row.id}.take${take}.headcut.wav`);
+      fs.writeFileSync(cutWav, wordCutWav(m.chans, d.rate, wavHeader));
+      const cd = decode(cutWav);
+      const kit = checkSound(cd.mono, cd.rate, row, own).map(say);
+      const words = headCutWords(headDef, m, takeSha.slice(0, 16));
+      if (kit.some((l) => l.startsWith("FAIL"))) {
+        fs.rmSync(cutWav, { force: true });
+        nothing(`take ${take}: ${words}. The kit's four checks on the cut (${m.seconds.toFixed(3)} s): ${kit.join("; ")}. A cut that fails a check ships nothing (${headDef.rule}, (2)): the id stays off the ship, there is no second call, and the game treats the row as a stand-in. The take as it was bought: ${takeChecks.join("; ")}`);
+        continue;
+      }
+      headCutFacts = { by: headDef.rule, take: path.relative(ctx.root, src), takeSha256: takeSha, takeSeconds: r3(d.seconds), takeChecks, from: headDef.from, riseSeconds: headDef.riseSeconds, removedSeconds: r3(m.removedSeconds), cutSeconds: r3(m.cutSeconds), padSeconds: r3(m.padSeconds), seconds: r3(m.seconds), checks: kit };
+      lines.push(`- \`${row.takes > 1 ? `${row.id}.${take}` : row.id}\` IS ${words}`);
+      lines.push(`- Take ${take}: the take as it was bought, by the kit's four checks: ${takeChecks.join("; ")}`);
+      lines.push(`- Take ${take}: the kit's four checks on the cut (${m.seconds.toFixed(3)} s): ${kit.join("; ")}`);
+      src = cutWav;
+      d = cd;
+    }
     const samplePeak = r1(db(peak(d.mono)));
     const g = gainFor(src, ctx.truePeakMaxDb, ctx.checks.peakMinDb, samplePeak);
     const gainNote = g.gainDb < 0 ? `turned down ${-g.gainDb} dB (true peak ${g.truePeak} dB, over ${ctx.truePeakMaxDb} dB)` : g.gainDb > 0 ? `TURNED UP ${g.gainDb} dB at no cost (a quiet take: its loudest sample is ${samplePeak} dB, under ${ctx.checks.peakMinDb} dB and not under ${NOT_SILENT_MIN_DB} dB; kit/addenda/007, M13)` : `not turned down or up (true peak ${g.truePeak} dB)`;
-    const base = { row: row.id, kind: row.kind, group: row.group, take, source: path.relative(ctx.root, src), machineChecks: ctx.state ? (ctx.state(row.id, take) === "failed" ? "NOT PASSED by the take or by its one remake: the row is marked failed; the file ships so that Brandon can hear it at Review stop 2" : ctx.state(row.id, take) === "remake due" ? "not passed: its one remake is due" : "passed") : "not read", gainDb: g.gainDb };
+    const base = { row: row.id, kind: row.kind, group: row.group, take, source: path.relative(ctx.root, takeSrc), machineChecks: ctx.state ? (ctx.state(row.id, take) === "failed" ? "NOT PASSED by the take or by its one remake: the row is marked failed; the file ships so that Brandon can hear it at Review stop 2" : ctx.state(row.id, take) === "remake due" ? "not passed: its one remake is due" : "passed") : "not read", gainDb: g.gainDb };
     if (row.kind === "perf") {
       const { all, kept } = keptPieces(d.mono, d.rate, row, ctx.checks);
       for (const p of all.filter((x) => x.leftOut)) lines.push(`- Take ${take}, piece ${p.n} (${p.start.toFixed(2)} to ${p.end.toFixed(2)} s): not kept, ${p.leftOut}`);
@@ -843,7 +937,7 @@ export const shipSound = (row, ctx) => {
         strayFlag = [`cut again at no cost (kit/addenda/008, section 3.2): ${stray.ticks.length} stray tick${stray.ticks.length === 1 ? "" : "s"} after the main sound trimmed away with the tail (${stray.ticks.map((k) => `${k.start.toFixed(2)} s for ${k.seconds.toFixed(3)} s`).join(", ")}); the main sound ends at ${stray.end.toFixed(2)} s, ${stray.hole.toFixed(2)} s of silence follow, and the file ships as 0 to ${cutSeconds.toFixed(2)} s of the take's ${d.seconds.toFixed(2)} s`];
         lines.push(`- LISTEN TO FIRST at Review stop 2: \`${id}\` ${strayFlag[0]}`);
       }
-      lines.push(`- \`${id}\`: take ${take}, the whole take (${d.seconds.toFixed(3)} s; its sound runs ${sounding ? `${sounding.start} to ${sounding.end} s` : "nowhere"}); ${gainNote}; ${ctx.sets.map((s) => `\`${files[s.name].file}\` (${files[s.name].bytes} bytes, decodes to ${files[s.name].seconds} s; ${readBackWords(files[s.name])})`).join("; ")}`);
+      lines.push(`- \`${id}\`: take ${take}, ${thirdCutFacts ? "the cut of the take" : headCutFacts ? "the head cut of the take" : "the whole take"} (${d.seconds.toFixed(3)} s; its sound runs ${sounding ? `${sounding.start} to ${sounding.end} s` : "nowhere"}); ${gainNote}; ${ctx.sets.map((s) => `\`${files[s.name].file}\` (${files[s.name].bytes} bytes, decodes to ${files[s.name].seconds} s; ${readBackWords(files[s.name])})`).join("; ")}`);
     } else {
       // The source's own loop check, then each set: as it is first (the first set only), wrapped if that fails.
       const n = d.mono.length;
@@ -919,10 +1013,10 @@ export const shipSound = (row, ctx) => {
     const own = ownChecks;
     const ownFlag = own.oneSilenceMaxSeconds !== ctx.checks.oneSilenceMaxSeconds ? [`passed "one sound, no hole" by the row's own number, ${own.oneSilenceMaxSeconds} s against the kit's ${ctx.checks.oneSilenceMaxSeconds} s (Decision B22; pipeline/sound/one-silence.json)`] : [];
     if (ownFlag.length) lines.push(`- LISTEN TO FIRST at Review stop 2: \`${id}\` ${ownFlag[0]}; the take is not cut inside`);
-    const flags = [...(restored ? [restored] : []), ...(managerFlag ? [managerFlag] : []), ...ownFlag, ...strayFlag, ...loopFlag];
-    if (loopFlag.length) fs.rmSync(src, { force: true });
-    lines.push(`- \`${id}\`: ${cutWords(ctx, ownCut, isLoop ? `the loop alone, ${loop.seconds} s, without the ${WRAP_SECONDS} s the shipped files carry in front and behind${loopFlag.length ? "; the crossfade of its two ends" : ""}; the level` : stray ? "the stretch, the fade out, the level" : "the whole take at the level that ships")}`);
-    entries.push({ id, ...base, source: path.relative(ctx.root, ownCut), take_file: path.basename(base.source), sounding: stray && sounding ? { start: sounding.start, end: r3(stray.end) } : sounding, seconds: r3(shippedSeconds), ...(loop ? { loop } : {}), ...(wordLoop ? { wordLoop } : {}), ...(flags.length ? { listenFirst: flags } : {}), files, ...heldOne });
+    const flags = [...thirdCutFlag, ...(restored ? [restored] : []), ...(managerFlag ? [managerFlag] : []), ...ownFlag, ...strayFlag, ...loopFlag];
+    if (loopFlag.length || thirdCutFacts || headCutFacts) fs.rmSync(src, { force: true });
+    lines.push(`- \`${id}\`: ${cutWords(ctx, ownCut, isLoop ? `the loop alone, ${loop.seconds} s, without the ${WRAP_SECONDS} s the shipped files carry in front and behind${loopFlag.length ? "; the crossfade of its two ends" : ""}; the level` : stray ? "the stretch, the fade out, the level" : thirdCutFacts ? "the cut of the take, with its silence after it, at the level that ships" : headCutFacts ? `the take from ${headCutFacts.from.toFixed(4)} s on${headCutFacts.padSeconds > 0 ? ", with its silence after it" : ""}, at the level that ships` : "the whole take at the level that ships")}`);
+    entries.push({ id, ...base, source: path.relative(ctx.root, ownCut), take_file: path.basename(base.source), sounding: stray && sounding ? { start: sounding.start, end: r3(stray.end) } : sounding, seconds: r3(shippedSeconds), ...(loop ? { loop } : {}), ...(wordLoop ? { wordLoop } : {}), ...(thirdCutFacts ? { thirdCut: thirdCutFacts } : {}), ...(headCutFacts ? { headCut: headCutFacts } : {}), ...(flags.length ? { listenFirst: flags } : {}), files, ...heldOne });
   }
   return { entries, lines, notShipped };
 };

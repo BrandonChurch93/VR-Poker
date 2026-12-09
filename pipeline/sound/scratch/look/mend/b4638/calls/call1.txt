@@ -1,0 +1,1 @@
+The speech-to-text tool is not set up on this machine, and a new voice take is heard and cut by it as it comes back (kit/addenda/009, sections 3 and 5). Set it up: python3 -m venv out/work/stt/venv && out/work/stt/venv/bin/pip install -r pipeline/sound/stt/requirements.txt (or SOUND_STT_PYTHON=<a python that has them>). Nothing was bought.

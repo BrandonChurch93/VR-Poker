@@ -1,0 +1,36 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ❯ |unit| tests/page.defer-load.test.ts (10 tests | 1 failed) 30779ms
+     ✓ defers faces/index.json and faces/*.json until beginDeferredFaces, gating isFaceLineReady until each file is in 29ms
+     ✓ defers queued sound clip fetches until beginLoading, keeping lineReady false until arrived 159ms
+     ✓ B2250 (3): live-page night with faces held back plays 0 voice sounds for silent rows and never overlaps a man's rows 180ms
+     ✓ B2250 (3): deferred faces fetch in the night's order (button share first) and facesButtonReady gates Sit down until button share is in 25ms
+     ✓ B2258 (3): a row held as silent whose voice file comes in during its silent length plays nothing of that file 100ms
+     ✓ B2264 (2)-(3): a line started silent plays nothing and is counted when sync() takes it up late after files arrive 67ms
+     ✓ B2286 (4): page order (night made before first frame, button share loaded, Sit down, first tick) plays E1.01 150ms
+     × B2309 (3): past the button decode bound, Sit down proceeds and the player's standing rule plays E1.01 when decode lands 30011ms
+     ✓ B2359 (6): waitForButtonLines re-wants pending ids on every poll so a line fetched after the 96 MB decoded budget is full decodes inside the bound 21ms
+     ✓ B2359 (6): later night opening (E3.02, E3.04, E3.07) re-wants pending ids on every poll until all three decode inside the bound 33ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/page.defer-load.test.ts > B2200 (2) live-page deferral: first drawn frame waits for no face or sound clip files > B2309 (3): past the button decode bound, Sit down proceeds and the player's standing rule plays E1.01 when decode lands
+Error: Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/page.defer-load.test.ts:603:3
+    601|   });
+    602|
+    603|   it("B2309 (3): past the button decode bound, Sit down proceeds and t…
+       |   ^
+    604|     const e101FaceRaw = readFileSync(join(ROOT, "public/faces/E1.01.js…
+    605|     const fetchSpy = vi.spyOn(globalThis, "fetch").mockImplementation(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  13:30:22
+   Duration  31.84s (transform 634ms, setup 0ms, import 798ms, tests 30.78s, environment 0ms)
+

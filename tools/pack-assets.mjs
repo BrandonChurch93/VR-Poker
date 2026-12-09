@@ -4,7 +4,7 @@
 // then writes dist/packs/manifest.json and a Cache Storage Service Worker (dist/sw.js) so a cold load
 // stays under 60 requests and a second load serves >= 90% of bytes from cache.
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 
 const MAX_AUDIO_PACK_BYTES = 8 * 1024 * 1024; // 8 MB (< 10 MB budgets.site.largestFileMb)
@@ -27,9 +27,51 @@ const walkFiles = (dir, pred) => {
   return out;
 };
 
-const swSource = (cacheName) => `// B2821 (3): Cache Storage Service Worker for static + content-hashed VR Poker assets.
+// B3850 (2): how long the built page holds its main script for a worker to take charge before asking directly.
+const HELD_MS = 4000;
+
+const swSource = (cacheName, entry) => `// B2821 (3): Cache Storage Service Worker for static + content-hashed VR Poker assets.
 const CACHE_NAME = ${JSON.stringify(cacheName)};
 const CACHE_PREFIX = "vr-poker-";
+// B3573 (2): the script this build's index.html names. When an index.html fetched here does not name it, the
+// folder on the host is a later one and this worker is still in charge of that load. It then empties its own
+// bucket, reads the later bucket's name out of the later sw.js, and for as long as it is in charge answers
+// from the server alone, writing each answer into the later bucket: no file of the older folder reaches the
+// later page, and the later worker finds its bucket filled. If the later name cannot be read it answers
+// nothing itself (the browser asks the server). An index.html that names this script again ends it.
+const ENTRY = ${JSON.stringify(entry)};
+const ASIDE = "-";
+let later = "";
+const isDocument = (url) => url.pathname.endsWith("/") || url.pathname.endsWith("/index.html");
+const bucket = () => caches.open(later || CACHE_NAME);
+// B3579 (1): on a first visit the document fetches the script before any worker is in charge, so the script
+// is in no bucket and the second visit would ask the server for it again. Once this worker is in charge (its
+// first fetch event, never the install's or the activation's wait) it asks for its own script one time, if
+// its bucket does not hold it, and keeps the answer. The ask is a plain one (the browser's own HTTP cache may
+// answer it where the host allows). A failed ask changes nothing and shows the visitor nothing.
+let askedForOwnScript = false;
+const ownScript = async () => {
+  try {
+    if (!isCurrent()) return;
+    const url = new URL("./" + ENTRY, self.location.href).href;
+    const cache = await caches.open(CACHE_NAME);
+    if (await cache.match(url)) return;
+    const res = await fetch(url);
+    if (res && res.ok && isCurrent()) await cache.put(url, res);
+  } catch (e) {
+    // as it was before: the second visit asks the server for the script
+  }
+};
+const laterName = async () => {
+  try {
+    const res = await fetch(new URL("./sw.js", self.location.href), { cache: "no-store" });
+    const found = res.ok ? (await res.text()).match(/const CACHE_NAME = "([^"]+)";/) : null;
+    if (found && found[1].startsWith(CACHE_PREFIX) && found[1] !== CACHE_NAME) return found[1];
+  } catch (e) {
+    // no later sw.js to be read now
+  }
+  return ASIDE;
+};
 
 self.addEventListener("install", (event) => {
   event.waitUntil(self.skipWaiting());
@@ -37,9 +79,11 @@ self.addEventListener("install", (event) => {
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE_NAME).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    self.clients.claim().then(() =>
+      caches.keys().then((keys) =>
+        Promise.all(keys.filter((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE_NAME).map((k) => caches.delete(k)))
+      )
+    )
   );
 });
 
@@ -54,19 +98,37 @@ const isNetworkFirst = (url) => {
   );
 };
 
+const isCurrent = () => !self.serviceWorker || self.serviceWorker.state !== "redundant";
+
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (later === ASIDE && !isDocument(url)) return;
+  // B3850 (2): the worker no longer asks for its own script (that brought the script over the wire a second
+  // time on a first visit: the host answers no-store). The built index.html asks for the script only once a
+  // worker is in charge, so the page's one ask passes through here and is kept. ownScript above is left
+  // unreached, not taken out, so that this change lays over the upper line's 2f9f4683 without a hand edit.
 
   if (isNetworkFirst(url)) {
     event.respondWith(
       fetch(req)
-        .then((res) => {
-          if (res && res.ok) {
+        .then(async (res) => {
+          if (res && res.ok && isCurrent()) {
+            if (ENTRY && isDocument(url)) {
+              if ((await res.clone().text()).includes(ENTRY)) {
+                later = "";
+              } else {
+                await caches.delete(CACHE_NAME);
+                later = await laterName();
+                if (later === ASIDE) return res;
+              }
+            }
             const copy = res.clone();
-            event.waitUntil(caches.open(CACHE_NAME).then((c) => c.put(req, copy)));
+            event.waitUntil(
+              isCurrent() ? bucket().then((c) => (isCurrent() ? c.put(req, copy) : undefined)) : Promise.resolve()
+            );
           }
           return res;
         })
@@ -76,15 +138,17 @@ self.addEventListener("fetch", (event) => {
   }
 
   event.respondWith(
-    caches.open(CACHE_NAME).then(async (cache) => {
+    (async () => {
+      if (!isCurrent()) return fetch(req);
+      const cache = await bucket();
       const hit = await cache.match(req);
       if (hit) return hit;
       const res = await fetch(req);
-      if (res && res.ok) {
+      if (res && res.ok && isCurrent()) {
         event.waitUntil(cache.put(req, res.clone()));
       }
       return res;
-    })
+    })()
   );
 });
 `;
@@ -93,36 +157,79 @@ export const packDistAssets = ({ distDir, commitSha }) => {
   const packsDir = join(distDir, "packs");
   mkdirSync(packsDir, { recursive: true });
 
-  // 1. Pack faces/*.json + audio/opus/**/*.json laugh-sound sidecars into 1 content-hashed JSON file.
+  const FIRST_NIGHT_PARTS = new Set(["A", "B", "C"]);
+  const FIRST_NIGHT_BLOCKS = new Set(["D1", "D5", "E1", "E2", "E9"]);
+  const isFirstNightId = (id) => {
+    const block = id.split(".")[0];
+    return FIRST_NIGHT_PARTS.has(block[0]) || FIRST_NIGHT_BLOCKS.has(block);
+  };
+
+  // 1. Pack faces/*.json + audio/opus/**/*.json laugh-sound sidecars into two content-hashed JSON packs:
+  //    - packs/faces.<hash>.json: index + first-night rows + first-night laugh sidecars (needed before Sit down)
+  //    - packs/faces-later.<hash>.json: later-night rows + later-night laugh sidecars (loaded after Sit down)
+  //    Strips non-laugh sidecars and unused provenance fields (readPerformance / readLaughSound parity preserved).
   const facesDir = join(distDir, "faces");
   const indexPath = join(facesDir, "index.json");
   let facesRel = null;
+  let facesLaterRel = null;
   let packedFaceCount = 0;
   let packedSidecarCount = 0;
   if (existsSync(indexPath)) {
     const index = JSON.parse(readFileSync(indexPath, "utf8"));
-    const rows = {};
+    const trimRow = (raw) => {
+      if (!raw || typeof raw !== "object") return raw;
+      const out = { ...raw };
+      delete out.made;
+      if (out.timing && typeof out.timing === "object") {
+        out.timing = {
+          from: out.timing.from,
+          checked: out.timing.checked,
+        };
+      }
+      return out;
+    };
+    const firstRows = {};
+    const laterRows = {};
     for (const file of walkFiles(facesDir, (p) => p.endsWith(".json"))) {
       const base = relative(facesDir, file);
       if (base === "index.json") continue;
       const id = base.replace(/\.json$/, "");
-      rows[id] = JSON.parse(readFileSync(file, "utf8"));
+      const row = trimRow(JSON.parse(readFileSync(file, "utf8")));
+      if (isFirstNightId(id)) firstRows[id] = row;
+      else laterRows[id] = row;
       packedFaceCount++;
     }
     const sidecars = {};
     const opusDir = join(distDir, "audio", "opus");
     for (const file of walkFiles(opusDir, (p) => p.endsWith(".json"))) {
-      const key = posix(relative(distDir, file)); // e.g. "audio/opus/voice/F1.01.ogg.json" or "audio/opus/voice/F1.01.json"
-      sidecars[key] = JSON.parse(readFileSync(file, "utf8"));
+      const raw = JSON.parse(readFileSync(file, "utf8"));
+      if (
+        !raw ||
+        typeof raw !== "object" ||
+        !Array.isArray(raw.bursts) ||
+        raw.bursts.length === 0 ||
+        !Array.isArray(raw.level30) ||
+        raw.level30.length === 0
+      ) {
+        continue;
+      }
+      const trimmed = { bursts: raw.bursts, level30: raw.level30 };
+      if (typeof raw.seconds === "number" && raw.seconds > 0) trimmed.seconds = raw.seconds;
+      const key = posix(relative(distDir, file)); // e.g. "audio/opus/voice/F1.01.json"
+      sidecars[key] = trimmed;
       packedSidecarCount++;
     }
-    const buf = Buffer.from(JSON.stringify({ v: 1, index, rows, sidecars }));
-    const hash = sha8(buf);
-    facesRel = `packs/faces.${hash}.json`;
-    writeFileSync(join(distDir, facesRel), buf);
-    // Remove unpacked duplicates from dist/ so dist/ stays lean.
-    for (const file of walkFiles(facesDir, (p) => p.endsWith(".json"))) rmSync(file);
-    for (const file of walkFiles(opusDir, (p) => p.endsWith(".json"))) rmSync(file);
+    const firstBuf = Buffer.from(JSON.stringify({ v: 1, index, rows: firstRows, sidecars }));
+    facesRel = `packs/faces.${sha8(firstBuf)}.json`;
+    writeFileSync(join(distDir, facesRel), firstBuf);
+
+    const laterBuf = Buffer.from(JSON.stringify({ v: 1, rows: laterRows, sidecars: {} }));
+    facesLaterRel = `packs/faces-later.${sha8(laterBuf)}.json`;
+    writeFileSync(join(distDir, facesLaterRel), laterBuf);
+
+    // B3687 (2): the single files stay in dist/ beside the packs (faces/*.json, faces/index.json and the
+    // audio/opus/**/*.json sidecars), as the .ogg files do below: the page before the packs asks for them by
+    // those paths, and a visitor may have it open across a publish. This page reads them from the packs.
   }
 
   // 2. Pack audio/opus/**/*.ogg into <= 8 MB content-hashed binary packs ordered by first need (B2939 (ii)):
@@ -212,14 +319,17 @@ export const packDistAssets = ({ distDir, commitSha }) => {
     const indexHash = sha8(indexBuf);
     audioIndexRel = `packs/audio-index.${indexHash}.json`;
     writeFileSync(join(distDir, audioIndexRel), indexBuf);
-    for (const file of oggFiles) rmSync(file);
+    // B3663 (2): the .ogg files stay where they are, as single files beside the packs. The page before the
+    // packs asks for every sound singly under audio/opus/, and a visitor may have it open across a publish;
+    // this page reads a sound from its pack and asks for the single file only when the pack does not give it.
   }
 
   const sizes = {};
   if (facesRel) sizes[facesRel] = statSync(join(distDir, facesRel)).size;
+  if (facesLaterRel) sizes[facesLaterRel] = statSync(join(distDir, facesLaterRel)).size;
   if (audioIndexRel) sizes[audioIndexRel] = statSync(join(distDir, audioIndexRel)).size;
   for (const rel of audioPacks) sizes[rel] = statSync(join(distDir, rel)).size;
-  // Expected cold-load bytes for the loading bar: faces + audioIndex + first-load audio packs (excluding deferred music/later-night).
+  // Expected cold-load bytes for the loading bar: first-night faces + audioIndex + first-load audio packs (excluding deferred music/later-night).
   const totalBytes =
     (facesRel ? sizes[facesRel] : 0) +
     (audioIndexRel ? sizes[audioIndexRel] : 0) +
@@ -229,6 +339,7 @@ export const packDistAssets = ({ distDir, commitSha }) => {
     v: 1,
     commit: commitSha,
     faces: facesRel,
+    facesLater: facesLaterRel,
     audioIndex: audioIndexRel,
     audioPacks,
     sizes,
@@ -249,9 +360,34 @@ export const packDistAssets = ({ distDir, commitSha }) => {
     }
   }
 
+  // B3850 (2): the main script is asked for once. A first visit used to fetch it before any worker was in
+  // charge, so it reached no bucket; the worker then asked for it again (f0750ca1), and behind the host's
+  // no-store that is the whole script over the wire twice. Now the script tag is held (a type the browser does
+  // not fetch; its src stays in the file as written, for the budget in tools/build.mjs and for ENTRY below) and
+  // a few lines at the end of the body add the real tag: at once when a worker is already in charge, with
+  // ?sw=0 or another mode, or where there are no workers; otherwise after sw.js is registered and its worker
+  // has taken charge (controllerchange), or after HELD_MS if none does (the script is then asked for directly,
+  // once, as before f0750ca1). The mode and sw=0 test is src/ui/boot.ts's own (its lines 13-14). Nothing in src
+  // changes.
+  // B3881 (1), the cold-load time of a first visit before (b470f6c0) and after (dc63e900), MEASURED Dec 8, 2026,
+  // 11:13 to 11:15 AM MT outside the repo, one machine, software drawing, rough tier, a new browser each time,
+  // the folders served no-store, read in turn (before, after, before, ...), seconds from the address to Sit down
+  // being offered: before 11.56, 11.67, 10.99 (middle 11.56); after 11.54, 10.96, 11.40 (middle 11.40).
+  if (existsSync(indexHtmlPath)) {
+    const html = readFileSync(indexHtmlPath, "utf8");
+    const tag = html.match(/<script type="module" crossorigin src="(\.\/assets\/index-[^"]+\.js)"><\/script>/);
+    if (tag && !html.includes('id="vr-poker-main"') && html.includes("</body>")) {
+      const held = `<script type="vr-poker/held" id="vr-poker-main" crossorigin src="${tag[1]}"></script>`;
+      const loader = `    <script>(function(){var h=document.getElementById("vr-poker-main"),go=function(){if(!h)return;var s=document.createElement("script");s.type="module";s.crossOrigin="anonymous";s.src=h.getAttribute("src");h=null;document.head.appendChild(s)};try{var p=new URLSearchParams(location.search),m=p.get("mode"),w=navigator.serviceWorker;if((m!==null&&m!=="live")||p.get("sw")==="0"||!w||w.controller)return go();w.addEventListener("controllerchange",go);w.register("./sw.js").catch(go);setTimeout(go,${HELD_MS})}catch(e){go()}})();</script>\n`;
+      writeFileSync(indexHtmlPath, html.replace(tag[0], held).replace("</body>", `${loader}  </body>`));
+    }
+  }
+
   // 3. Write dist/sw.js with commit-scoped cache name.
   const cacheName = `vr-poker-${(commitSha || "dev").slice(0, 12)}`;
-  writeFileSync(join(distDir, "sw.js"), swSource(cacheName));
+  // B3573 (2): the script's name as index.html writes it ("" if there is none: the worker then never looks).
+  const entry = existsSync(indexHtmlPath) ? (readFileSync(indexHtmlPath, "utf8").match(/src="\.\/(assets\/index-[^"]+\.js)"/)?.[1] ?? "") : "";
+  writeFileSync(join(distDir, "sw.js"), swSource(cacheName, entry));
 
   return {
     facesRel,

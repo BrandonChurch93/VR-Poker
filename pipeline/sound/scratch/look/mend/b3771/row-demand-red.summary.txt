@@ -1,0 +1,13 @@
+     ✓ is held by the player's rule, not skipped and not counted, and starts when the decode lands, at its own first sample: held 30 ticks here, it starts 0 ms into its file, 500 ms behind the night 139ms
+     ✓ the same man's next line waits by the held line's lag: held 12 ticks, the line plays to its own end and the next starts 12 ticks behind the night, at its own first sample 4ms
+     ✓ names the later lines by the row's own play: a sequence the lines after it, a pick the lines that answer, a who those and the other men's 1ms
+     × while the row's first line is speaking its next line is decoded, a line of no row is not, and the next line starts on its own tick, not held 10ms
+     ✓ is fetched at once, beside the four files on their way and not behind them 3ms
+     ✓ with no key starts at its first sample when its file comes, however late: on a line held to 0.35 files a second 14,286 ms after its row, and three rows of one piece start in the same instant (no latest time is set; the lead's to rule) 3ms
+     ✓ under a key is let go by its stop row: the file comes all the same and nothing starts (seen red on the hunk as it came: started 1) 2ms
+     ✓ under a key and not stopped starts when its file comes, at the place in its file the night has come to, as a loop held for its file does 3ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ 'loaded', 'fetched', 'fetched' ] to deeply equal [ 'loaded', 'loaded', 'fetched' ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Duration  834ms (transform 368ms, setup 0ms, import 463ms, tests 166ms, environment 0ms)

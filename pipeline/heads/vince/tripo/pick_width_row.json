@@ -1,0 +1,22 @@
+{
+ "what": "How thick the toothpick is against the copy's (lead's B3715 (2), STATED by the faces' owner's mail of 7:50 AM MT, 8 December, and the lead's B3730 (4): the stick's form is the head's builder's; one trial pair, the same 60 points, the five rings' radii scaled by one share so the middle reads the copy's 3.82 mm, bytes unchanged; a row red first on that width within 0.4 mm). Files only, both tiers: the stick's own points are read from the file, ring by ring along its long axis; its width at a place is twice the ring's radius, straight between two rings.",
+ "theCopy": {
+  "readBy": "the faces' owner (agent/tripo-heads-in-game c6afede2f05a744a56fac20bff3817c676bd317c), on F2's laughing face by the head's scale: the copy's eyes 158.74 px apart against the built head's 100.65 mm, so 0.6340 mm a px; the mouth 184 px, 116.66 mm wide. STATED to this builder by mail, not read by this file.",
+  "litWidthAtTheMiddleOfTheBrightShaftMm": 3.82,
+  "litWidthAtTheMiddleOfAllThatShowsMm": 4.0,
+  "withTheDarkerBandUnderItMm": 6.06,
+  "theDarkerBand": "blind reader m2 (sheet m239), STATED: a band of the skin's hue on the lip under the lit strip, not counted as toothpick; counted, the copy's would be about 0.040 of the mouth's width in place of 0.024",
+  "m2sCopyClose": {
+   "meanOverTheMouthsWidth": 0.0244,
+   "mostOverTheMouthsWidth": 0.0327,
+   "innerQuarterPx": 2.84,
+   "meanPx": 2.78
+  },
+  "m2sShape": "the copy near even along its length, ending in a short fine point; the built stick thickest at the inner end, narrowing evenly from the blunt end to the tip"
+ },
+ "bar": {
+  "widthAtTheMiddleOfItsLengthMm": 3.82,
+  "withinMm": 0.4,
+  "note": "the lead's B3730 (4). No bar on the shape: the inner quarter's mean width over the whole length's mean width, and the share of the length that stands at the full width, are printed beside it with the copy's 2.84 over 2.78 (STATED, reader m2)."
+ }
+}

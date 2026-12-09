@@ -1,0 +1,68 @@
+THE TEN TAKES of F1.01, F1.02, F1.05, F1.17, each whole as it came, MEASURED now by the check's own counter (burstsOf, lib/noword.mjs):
+  form A | F1.01.take1 (Dec 7, 2026, 12:16:40 PM MT) | sent "[a short laugh through the nose] ..." | settings {"stability":0.5} | heard by small.en: "Hahaha" | 1.760 s | 3 bursts of 0.07, 0.19, 0.07 s, gaps of 0.27, 0.27 s | loudest 10 ms slice -12.7 dB, peak -3.6 dB | NAMED by (d) bursts shorter than 0.25 s make 100 in 100 of the voiced time, over 15, and 3 of them stand in a row
+  form A | F1.01.take1.remake (Dec 7, 2026, 12:18:10 PM MT) | sent "[a short laugh through the nose] ..." | settings {"stability":0.5} | heard by small.en: "Heh heh heh heh." | 1.840 s | 3 bursts of 0.18, 0.09, 0.09 s, gaps of 0.39, 0.52 s | loudest 10 ms slice -11.7 dB, peak -2.6 dB | NAMED by (a) a silence of 0.52 s, 0.5 s or longer; (b) 2 silences of 0.3 s or longer (0.39, 0.52 s); (c) a silence of 0.39 s beside a burst of 0.09 s, shorter than 0.6 s; (d) bursts shorter than 0.25 s make 100 in 100 of the voiced time, over 15, and 3 of them stand in a row
+  form A | F1.02.take1 (Dec 7, 2026, 12:16:55 PM MT) | sent "[a real laugh, three or four beats] ..." | settings {"stability":0.5} | heard by small.en: "Hahahahahahahahahahahahahahahahahahahahahahahahahahahahahaha... (729 letters)" | 4.480 s | 8 bursts of 0.93, 0.09, 1.10, 0.10, 0.08, 0.02, 0.06, 0.08 s, gaps of 0.15, 0.18, 0.16, 0.19, 0.44, 0.17, 0.17 s | loudest 10 ms slice -14.5 dB, peak -1.7 dB | NAMED by (c) a silence of 0.44 s beside a burst of 0.02 s, shorter than 0.6 s; (d) bursts shorter than 0.25 s make 17 in 100 of the voiced time, over 15, and 5 of them stand in a row
+  form A | F1.02.take1.remake (Dec 7, 2026, 12:18:25 PM MT) | sent "[a real laugh, three or four beats] ..." | settings {"stability":0.5} | heard by small.en: "Ha ha ha ha! Three or four beats!" | 3.920 s | 5 bursts of 0.79, 0.09, 0.07, 0.24, 1.43 s, gaps of 0.16, 0.19, 0.20, 0.18 s | loudest 10 ms slice -10.4 dB, peak -2.9 dB | NAMED by (d) bursts shorter than 0.25 s make 15 in 100 of the voiced time, over 15, and 3 of them stand in a row
+  form C | F1.05.take1 (Dec 5, 2026, 4:03:45 AM MT) | sent "[a low chuckle to himself, quiet, pleased, mouth nearly shut] Hehehe." | settings none on the record | heard by small.en: "Hahaha" | 2.640 s | 3 bursts of 0.44, 0.28, 0.06 s, gaps of 0.90, 0.15 s | loudest 10 ms slice -12.3 dB, peak -2.5 dB | NAMED by (a) a silence of 0.90 s, 0.5 s or longer; (c) a silence of 0.90 s beside a burst of 0.28 s, shorter than 0.6 s
+  form C | F1.05.take1.fourth (Dec 7, 2026, 12:18:48 PM MT) | sent "[chuckles low, in one breath] Hehehehehe." | settings {"stability":0.5} | heard by small.en: "Hehehehehehehehehe" | 3.040 s | 3 bursts of 0.49, 0.07, 1.11 s, gaps of 0.17, 0.47 s | loudest 10 ms slice -13.7 dB, peak -4.2 dB | NAMED by (c) a silence of 0.47 s beside a burst of 0.07 s, shorter than 0.6 s
+  form C | F1.05.take1.remake (Dec 5, 2026, 5:15:21 AM MT) | sent "[chuckles low, in one breath] Hehehehehe." | settings none on the record | heard by small.en: "Hehehehehehehehehe" | 3.280 s | 6 bursts of 0.25, 0.08, 0.09, 0.05, 1.03, 0.04 s, gaps of 0.16, 0.15, 0.18, 0.44, 0.19 s | loudest 10 ms slice -13.1 dB, peak -4.1 dB | NAMED by (c) a silence of 0.44 s beside a burst of 0.05 s, shorter than 0.6 s; (d) bursts shorter than 0.25 s make 17 in 100 of the voiced time, over 15, and 3 of them stand in a row
+  form C | F1.05.take1.third (Dec 7, 2026, 12:17:22 PM MT) | sent "[chuckles low, in one breath] Hehehehehe." | settings {"stability":0.5} | heard by small.en: "Hehehehehehehehehe" | 3.040 s | 6 bursts of 0.25, 0.07, 0.08, 0.06, 1.01, 0.02 s, gaps of 0.15, 0.15, 0.16, 0.37, 0.18 s | loudest 10 ms slice -16.6 dB, peak -5.7 dB | NAMED by (c) a silence of 0.37 s beside a burst of 0.06 s, shorter than 0.6 s; (d) bursts shorter than 0.25 s make 15 in 100 of the voiced time, over 15, and 3 of them stand in a row
+  form A | F1.17.take1 (Dec 7, 2026, 12:17:37 PM MT) | sent "[one breath out through the nose] ..." | settings {"stability":0.5} | heard by small.en: "Phew, phew." | 2.240 s | 2 bursts of 0.72, 0.48 s, gaps of 0.60 s | loudest 10 ms slice -26.6 dB, peak -16.4 dB | NAMED by (a) a silence of 0.60 s, 0.5 s or longer; (c) a silence of 0.60 s beside a burst of 0.48 s, shorter than 0.6 s
+  form A | F1.17.take1.remake (Dec 7, 2026, 12:19:03 PM MT) | sent "[one breath out through the nose] ..." | settings {"stability":0.5} | heard by small.en: "Whew." | 2.240 s | 2 bursts of 0.75, 0.48 s, gaps of 0.65 s | loudest 10 ms slice -26.4 dB, peak -15.9 dB | NAMED by (a) a silence of 0.65 s, 0.5 s or longer; (c) a silence of 0.65 s beside a burst of 0.48 s, shorter than 0.6 s
+
+EVERY TAKE BOUGHT ALONE of a row with no word (25 rows, 43 takes with a wav on this disk), whole as it came, by the form of the words sent:
+
+A: a bracket and the filler " ..." (the kit's form for a row inside a scene): 6 takes, 0 not named, 6 named.
+  of them 0 came as one burst, 2 as two bursts, 4 as three or more.
+  F1.01.take1 | "[a short laugh through the nose] ..." | 1.76 s | 3 bursts of 0.07, 0.19, 0.07 s, gaps of 0.27, 0.27 s | NAMED (d)
+  F1.01.take1.remake | "[a short laugh through the nose] ..." | 1.84 s | 3 bursts of 0.18, 0.09, 0.09 s, gaps of 0.39, 0.52 s | NAMED (a, b, c, d)
+  F1.02.take1 | "[a real laugh, three or four beats] ..." | 4.48 s | 8 bursts of 0.93, 0.09, 1.10, 0.10, 0.08, 0.02, 0.06, 0.08 s, gaps of 0.15, 0.18, 0.16, 0.19, 0.44, 0.17, 0.17 s | NAMED (c, d)
+  F1.02.take1.remake | "[a real laugh, three or four beats] ..." | 3.92 s | 5 bursts of 0.79, 0.09, 0.07, 0.24, 1.43 s, gaps of 0.16, 0.19, 0.20, 0.18 s | NAMED (d)
+  F1.17.take1 | "[one breath out through the nose] ..." | 2.24 s | 2 bursts of 0.72, 0.48 s, gaps of 0.60 s | NAMED (a, c)
+  F1.17.take1.remake | "[one breath out through the nose] ..." | 2.24 s | 2 bursts of 0.75, 0.48 s, gaps of 0.65 s | NAMED (a, c)
+
+B: a bracket and ONE short syllable (Hm, Mm, Hah, Tsk, Huh, Ahem, Ugh): 17 takes, 6 not named, 11 named.
+  of them 6 came as one burst, 11 as two bursts, 0 as three or more.
+  F1.18.take1 | "[flat] Hm." | 0.80 s | 1 burst of 0.21 s, no gap | not named
+  F1.19.take1 | "[interested] Hm?" | 0.80 s | 1 burst of 0.41 s, no gap | not named
+  F1.20.take1 | "[agreeing] Mm." | 2.08 s | 2 bursts of 0.55, 0.56 s, gaps of 0.47 s | NAMED (c)
+  F1.20.take1.remake | "[agreeing] Mm." | 1.04 s | 1 burst of 0.55 s, no gap | not named
+  F1.22.take1 | "[sighs] Hah." | 1.84 s | 2 bursts of 0.47, 0.23 s, gaps of 0.66 s | NAMED (a, c, d)
+  F1.22.take1.remake | "[sighs] Hah." | 1.76 s | 2 bursts of 0.52, 0.27 s, gaps of 0.51 s | NAMED (a, c)
+  F1.23.take1 | "[quiet] Tsk." | 0.80 s | 1 burst of 0.30 s, no gap | not named
+  F1.24.take1 | "[surprised] Huh." | 0.88 s | 1 burst of 0.44 s, no gap | not named
+  F1.25.take1 | "[clears throat] Ahem." | 1.76 s | 2 bursts of 0.41, 0.46 s, gaps of 0.38 s | NAMED (c)
+  F1.25.take1.remake | "[clears throat] Ahem." | 1.52 s | 2 bursts of 0.30, 0.46 s, gaps of 0.38 s | NAMED (c)
+  F1.26.take1 | "[scoffs] Hah!" | 1.28 s | 2 bursts of 0.12, 0.24 s, gaps of 0.42 s | NAMED (c, d)
+  F1.26.take1.remake | "[scoffs] Hah!" | 1.28 s | 2 bursts of 0.12, 0.14 s, gaps of 0.54 s | NAMED (a, c, d)
+  F1.26.take1.third | "[dry] Hah!" | 0.88 s | 1 burst of 0.15 s, no gap | not named
+  F1.27.take1 | "[exhales] Hah." | 1.76 s | 2 bursts of 0.36, 0.11 s, gaps of 0.74 s | NAMED (a, c, d)
+  F1.27.take1.remake | "[exhales] Hah." | 1.68 s | 2 bursts of 0.36, 0.11 s, gaps of 0.68 s | NAMED (a, c, d)
+  F1.29.take1 | "[grunts] Ugh." | 2.08 s | 2 bursts of 0.49, 0.51 s, gaps of 0.57 s | NAMED (a, c)
+  F1.29.take1.remake | "[grunts] Ugh." | 2.16 s | 2 bursts of 0.35, 0.54 s, gaps of 0.66 s | NAMED (a, c)
+
+C: a bracket and a sound written out in repeated syllables (Hehehe, Hahaha, Hmhmhm): 20 takes, 10 not named, 10 named.
+  of them 3 came as one burst, 2 as two bursts, 15 as three or more.
+  F1.31.take1 | "[a quick giggle, light, it slips out of him] Hehehehe!" | 4.00 s | 4 bursts of 0.59, 1.47, 0.43, 0.03 s, gaps of 0.23, 0.36, 0.17 s | NAMED (c)
+  F1.31.take1.remake | "[giggles] Hehehehe!" | 2.24 s | 1 burst of 1.79 s, no gap | not named
+  F1.32.take1 | "[a big open laugh, loud, head thrown back] Hahahahahaha!" | 6.48 s | 4 bursts of 1.42, 1.06, 0.68, 2.06 s, gaps of 0.29, 0.15, 0.32 s | not named
+  F1.33.take1 | "[laughing hard, breathless, cannot stop, cannot get a word out] Ahahahahahahahaha!" | 8.16 s | 2 bursts of 7.32, 0.06 s, gaps of 0.18 s | not named
+  F1.34.take1 | "[a nervous laugh, thin and too quick] Ahehehehe." | 2.32 s | 1 burst of 2.04 s, no gap | not named
+  F1.35.take1 | "[laughing, with a snort through the nose in the middle] Hahahaha [snorts] hahahaha!" | 5.68 s | 5 bursts of 0.77, 0.19, 0.82, 1.42, 1.14 s, gaps of 0.16, 0.19, 0.40, 0.17 s | not named
+  F1.03.take1 | "[a big wheezing laugh, ending in a smoker's cough] Hahahahahaha [wheezing] hahaha [coughs]" | 9.12 s | 10 bursts of 1.10, 0.16, 0.14, 1.40, 1.47, 1.02, 0.58, 0.10, 0.18, 0.46 s, gaps of 0.18, 0.20, 0.19, 0.49, 0.25, 0.16, 0.18, 0.20, 0.15 s | not named
+  F1.04.take1 | "[laughing while trying to talk, breathless] Hahaha ah hahahaha!" | 3.68 s | 5 bursts of 1.29, 0.17, 0.90, 0.08, 0.04 s, gaps of 0.17, 0.15, 0.15, 0.19 s | not named
+  F1.05.take1 | "[a low chuckle to himself, quiet, pleased, mouth nearly shut] Hehehe." | 2.64 s | 3 bursts of 0.44, 0.28, 0.06 s, gaps of 0.90, 0.15 s | NAMED (a, c)
+  F1.05.take1.fourth | "[chuckles low, in one breath] Hehehehehe." | 3.04 s | 3 bursts of 0.49, 0.07, 1.11 s, gaps of 0.17, 0.47 s | NAMED (c)
+  F1.05.take1.remake | "[chuckles low, in one breath] Hehehehehe." | 3.28 s | 6 bursts of 0.25, 0.08, 0.09, 0.05, 1.03, 0.04 s, gaps of 0.16, 0.15, 0.18, 0.44, 0.19 s | NAMED (c, d)
+  F1.05.take1.third | "[chuckles low, in one breath] Hehehehehe." | 3.04 s | 6 bursts of 0.25, 0.07, 0.08, 0.06, 1.01, 0.02 s, gaps of 0.15, 0.15, 0.16, 0.37, 0.18 s | NAMED (c, d)
+  B2.r01.take1 | "[chuckles] Hmhmhm." | 1.68 s | 3 bursts of 0.50, 0.09, 0.09 s, gaps of 0.15, 0.16 s | NAMED (d)
+  B2.r01.take1.remake | "[chuckles] Hmhmhm." | 1.52 s | 2 bursts of 0.71, 0.07 s, gaps of 0.15 s | not named
+  D2.r02.take1 | "[snickers] Hmhmhmhm." | 2.08 s | 5 bursts of 0.26, 0.30, 0.10, 0.10, 0.02 s, gaps of 0.42, 0.15, 0.15, 0.23 s | NAMED (c, d)
+  D2.r02.take1.fifth | "[chuckles] Hmhmhmhm." | 2.00 s | 3 bursts of 0.92, 0.05, 0.04 s, gaps of 0.18, 0.21 s | not named
+  D2.r02.take1.fourth | "[snickers] Hmhmhmhm." | 1.84 s | 4 bursts of 0.23, 0.32, 0.09, 0.11 s, gaps of 0.37, 0.15, 0.17 s | NAMED (c, d)
+  D2.r02.take1.remake | "[snickers] Hmhmhmhm." | 2.08 s | 5 bursts of 0.37, 0.32, 0.10, 0.10, 0.02 s, gaps of 0.34, 0.15, 0.15, 0.22 s | NAMED (c, d)
+  D2.r02.take1.third | "[snickers] Hmhmhmhm." | 2.08 s | 5 bursts of 0.24, 0.08, 0.09, 0.08, 0.08 s, gaps of 0.34, 0.16, 0.17, 0.20 s | NAMED (c, d)
+  C10.r01.take1 | "[laughs] Hahahahaha!" | 2.48 s | 1 burst of 1.97 s, no gap | not named
+
+BRACKETS of four words or more: 17 takes, 11 named. Brackets of one or two words: 26 takes, 16 named.
+SETTINGS on the records: ["null","{\"stability\":0.5}"]. No take was sent with any other setting, so what another setting does is UNKNOWN.

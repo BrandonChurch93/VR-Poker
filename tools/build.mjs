@@ -9,10 +9,16 @@ import { join, relative } from "node:path";
 import { build, createServer } from "vite";
 import { root, config, at, workDir, commit, mountainTime } from "./lib/paths.mjs";
 import { diskFacts } from "./lib/facts.mjs";
+import { STAMP_NAME, clearDistStamp, treeMark, writeDistStamp } from "./lib/diststamp.mjs";
 import { captureLobbyStill } from "./lobby-still.mjs";
 import { packDistAssets } from "./pack-assets.mjs";
 
 const cfg = config();
+// B4837: the tree as it lies when the build begins. The stamp of an earlier build goes at once, so that a build
+// that stops half way leaves a dist no test takes for the tree's.
+const treeAtStart = treeMark(root);
+const stampPath = at(STAMP_NAME);
+clearDistStamp(stampPath);
 const t0 = process.hrtime.bigint();
 const secs = () => Number(process.hrtime.bigint() - t0) / 1e9;
 
@@ -31,6 +37,9 @@ if (problems) {
 }
 console.log("Config: valid with what is on disk.");
 
+// B4502 (2): the config check's createServer above leaves NODE_ENV at "development" in this process; left so,
+// vite builds the page as a development one (its env tables read DEV true, PROD false). This is the players' page.
+process.env.NODE_ENV = "production";
 await build({ root, logLevel: "warn" });
 
 const dist = at("dist");
@@ -91,5 +100,14 @@ writeFileSync(join(workDir("build"), "build.json"), JSON.stringify({ made: mount
 if (fails.length) {
   for (const f of fails) console.error(`Build failed: ${f}.`);
   process.exit(1);
+}
+// B4837: the stamp beside dist (outside the published folder, ignored by git): the commit and the uncommitted
+// changes this dist was built from. Not written when the tree changed while the build ran.
+const treeAtEnd = treeMark(root);
+if (treeAtStart.commit && treeAtStart.commit === treeAtEnd.commit && treeAtStart.changes === treeAtEnd.changes) {
+  writeDistStamp({ root, distDir: dist, stampPath, tree: treeAtStart, extra: { lobbyStill: process.env.VRP_SKIP_LOBBY_STILL !== "1", made: mountainTime() } });
+  console.log(`Stamp: ${STAMP_NAME}, commit ${treeAtStart.commit.slice(0, 12)}, ${treeAtStart.changes ? `uncommitted changes ${treeAtStart.changes.slice(0, 12)}` : "nothing uncommitted"}.`);
+} else {
+  console.log(`Stamp: none written (${treeAtStart.commit ? "the tree changed while the build ran" : "the tree's commit cannot be read"}); the next test that reads dist builds anew.`);
 }
 console.log(`Build done in ${secs().toFixed(1)} s.`);

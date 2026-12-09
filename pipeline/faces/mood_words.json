@@ -16,5 +16,5 @@
     "tired": ["tired", "bored", "patient", "patience", "sigh", "slow", "slower", "resigned"],
     "flat": ["flat", "plain", "call", "dealer", "fact", "facts", "report", "level", "routine", "offhand", "casual", "unbothered", "calm", "business", "businesslike", "mild", "mildly", "quiet", "final", "firm", "brisk", "prompt", "counting"]
   },
-  "wordless": { "laugh": ["amused", 0.7], "scoff": ["sceptical", 0.6], "sigh": ["tired", 0.6], "groan": ["grudging", 0.6], "gasp": ["alarmed", 0.7], "cough": ["plain", 0.5], "hum": ["plain", 0.5], "sound": ["plain", 0.5] }
+  "wordless": { "laugh": ["amused", 0.7], "scoff": ["sceptical", 0.6], "nose_breath": ["plain", 0.5], "sigh": ["tired", 0.6], "groan": ["grudging", 0.6], "gasp": ["alarmed", 0.7], "cough": ["plain", 0.5], "hum": ["plain", 0.5], "sound": ["plain", 0.5] }
 }

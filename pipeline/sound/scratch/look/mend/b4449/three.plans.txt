@@ -1,0 +1,113 @@
+THE THREE ROWS ON THE ROAD OF B4173, ON PAPER (the lead's B4472 (3), Dec 8, 2026). No call: every command below is --plan.
+Begun 7:57:53 PM MT on 0ac9479adeaa64910d0e0499356ba76eeadfd807; the ledger's sha256 before: 89ab15b1e28a589c
+
+== the change laid in the working tree for these prints alone (three.rows.py)
+laid: F1.01 '[amused] Hmhmhm.' / '[wry] Hmhmhmhm.' (a run), F1.02 '[warm] Hahahaha.' / '[hearty] Hahahaha.' (a run), F1.17 '[amused] Hm.' / '[faint] Hmm.' (one)
+aloneRule.rows: F1.05 F1.06 F1.08 F1.16 F1.45 F1.01 F1.02 F1.17 F1.15 F1.40
+git diff --stat:  1 file changed, 21 insertions(+), 10 deletions(-)
+
+== the plan's own check of the list (restplan.mjs reads firstFaults and aloneFaults)
+# The lines without a voice: the plan, with no call made
+
+Written Dec 8, 2026, 7:57:53 PM MT by `node pipeline/sound/restplan.mjs --write` (kit/notes/brief-sound-ninth-owner.md, Job 3). Every number here is MEASURED on the files named unless it is labelled otherwise. Nobody has heard a voice.
+
+## What it is counted from
+
+exit 0
+
+== F1.01: scene --rest F1.01 --b4173 --plan
+The lines without a voice, one unit on paper (the lines without a voice (kit/notes/brief-sound-ninth-owner.md, Job 3)). No call is made by this command.
+  the unit F1.01: one line alone; kept from it: F1.01
+  its place in the order: 0.0000 plays in a night for each credit, by its most played row F1.01; the rows kept are spoken 0.000 times in a night (the mean of the three kinds of night)
+  POST /v1/text-to-dialogue/with-timestamps, model eleven_v4, 1 row in the script's order:
+    F1.01 (Sal, 16 characters): "[amused] Hmhmhm."
+  characters sent: 16; price 0.4397 credits a character (the ledger's measured price of a voice call); planned 8 credits (rounded up)
+  this job so far: 14137 credits charged; with this call 14145 of the ceiling of 13670
+  the ledger's total: 25356 of 26400; with this call 25364
+  the guard (the order's next unit; one take of every unit before any second; the ceiling; no call after a charge more than 10 in 100 over its plan): open: "third take of the row: a wordless row bought alone by the rule, the row's first string (sent as [amused] Hmhmhm.), the row's voice and model as before, no setting; the lines without a voice (kit/notes/brief-sound-ninth-owner.md, Job 3): call 1 of at most 2 of the row on B4173 (3) and (4), under the cap at 25999 on the whole ledger (the lead's mails B4173 (3) and (4), B4155 (3) and B4117, Dec 8, 2026)"
+  the cap: not passed
+  settings: none sent (the service's own)
+  kept if bought: audio/voice/source/F1.01.take1.third.wav and .json; measured after the call with no second call, outside the wrapper: scene --rest F1.01 --measure
+
+== F1.01: scene --rest F1.01 --b4173 --miss "on paper" --plan
+The lines without a voice, one unit on paper (the lines without a voice (kit/notes/brief-sound-ninth-owner.md, Job 3)). No call is made by this command.
+  the unit F1.01: one line alone; kept from it: F1.01
+  its place in the order: 0.0000 plays in a night for each credit, by its most played row F1.01; the rows kept are spoken 0.000 times in a night (the mean of the three kinds of night)
+  POST /v1/text-to-dialogue/with-timestamps, model eleven_v4, 1 row in the script's order:
+    F1.01 (Sal, 15 characters): "[wry] Hmhmhmhm."
+  characters sent: 15; price 0.4397 credits a character (the ledger's measured price of a voice call); planned 7 credits (rounded up)
+  this job so far: 14137 credits charged; with this call 14144 of the ceiling of 13670
+  the ledger's total: 25356 of 26400; with this call 25363
+  the guard (the order's next unit; one take of every unit before any second; the ceiling; no call after a charge more than 10 in 100 over its plan): closed: F1.01 has no take of B4173 to make again: its first take is asked for with --b4173 alone (the lead's mails B4173 (3) and (4), B4155 (3) and B4117, Dec 8, 2026).
+  the cap: not passed
+  settings: none sent (the service's own)
+  kept if bought: audio/voice/source/F1.01.take1.wav and .json; measured after the call with no second call, outside the wrapper: scene --rest F1.01 --measure
+
+== F1.02: scene --rest F1.02 --b4173 --plan
+The lines without a voice, one unit on paper (the lines without a voice (kit/notes/brief-sound-ninth-owner.md, Job 3)). No call is made by this command.
+  the unit F1.02: one line alone; kept from it: F1.02
+  its place in the order: 0.0000 plays in a night for each credit, by its most played row F1.02; the rows kept are spoken 0.000 times in a night (the mean of the three kinds of night)
+  POST /v1/text-to-dialogue/with-timestamps, model eleven_v4, 1 row in the script's order:
+    F1.02 (Sal, 16 characters): "[warm] Hahahaha."
+  characters sent: 16; price 0.4397 credits a character (the ledger's measured price of a voice call); planned 8 credits (rounded up)
+  this job so far: 14137 credits charged; with this call 14145 of the ceiling of 13670
+  the ledger's total: 25356 of 26400; with this call 25364
+  the guard (the order's next unit; one take of every unit before any second; the ceiling; no call after a charge more than 10 in 100 over its plan): closed: F1.02: F1.01 goes first, the list's order (the lead's mails B4173 (3) and (4), B4155 (3) and B4117, Dec 8, 2026).
+  the cap: not passed
+  settings: none sent (the service's own)
+  kept if bought: audio/voice/source/F1.02.take1.wav and .json; measured after the call with no second call, outside the wrapper: scene --rest F1.02 --measure
+
+== F1.02: scene --rest F1.02 --b4173 --miss "on paper" --plan
+The lines without a voice, one unit on paper (the lines without a voice (kit/notes/brief-sound-ninth-owner.md, Job 3)). No call is made by this command.
+  the unit F1.02: one line alone; kept from it: F1.02
+  its place in the order: 0.0000 plays in a night for each credit, by its most played row F1.02; the rows kept are spoken 0.000 times in a night (the mean of the three kinds of night)
+  POST /v1/text-to-dialogue/with-timestamps, model eleven_v4, 1 row in the script's order:
+    F1.02 (Sal, 18 characters): "[hearty] Hahahaha."
+  characters sent: 18; price 0.4397 credits a character (the ledger's measured price of a voice call); planned 8 credits (rounded up)
+  this job so far: 14137 credits charged; with this call 14145 of the ceiling of 13670
+  the ledger's total: 25356 of 26400; with this call 25364
+  the guard (the order's next unit; one take of every unit before any second; the ceiling; no call after a charge more than 10 in 100 over its plan): closed: F1.02 has no take of B4173 to make again: its first take is asked for with --b4173 alone (the lead's mails B4173 (3) and (4), B4155 (3) and B4117, Dec 8, 2026).
+  the cap: not passed
+  settings: none sent (the service's own)
+  kept if bought: audio/voice/source/F1.02.take1.wav and .json; measured after the call with no second call, outside the wrapper: scene --rest F1.02 --measure
+
+== F1.17: scene --rest F1.17 --b4173 --plan
+The lines without a voice, one unit on paper (the lines without a voice (kit/notes/brief-sound-ninth-owner.md, Job 3)). No call is made by this command.
+  the unit F1.17: one line alone; kept from it: F1.17
+  its place in the order: 0.0000 plays in a night for each credit, by its most played row F1.17; the rows kept are spoken 0.000 times in a night (the mean of the three kinds of night)
+  POST /v1/text-to-dialogue/with-timestamps, model eleven_v4, 1 row in the script's order:
+    F1.17 (Vince, 12 characters): "[amused] Hm."
+  characters sent: 12; price 0.4397 credits a character (the ledger's measured price of a voice call); planned 6 credits (rounded up)
+  this job so far: 14137 credits charged; with this call 14143 of the ceiling of 13670
+  the ledger's total: 25356 of 26400; with this call 25362
+  the guard (the order's next unit; one take of every unit before any second; the ceiling; no call after a charge more than 10 in 100 over its plan): closed: F1.17: F1.01 goes first, the list's order (the lead's mails B4173 (3) and (4), B4155 (3) and B4117, Dec 8, 2026).
+  the cap: not passed
+  settings: none sent (the service's own)
+  kept if bought: audio/voice/source/F1.17.take1.wav and .json; measured after the call with no second call, outside the wrapper: scene --rest F1.17 --measure
+
+== F1.17: scene --rest F1.17 --b4173 --miss "on paper" --plan
+The lines without a voice, one unit on paper (the lines without a voice (kit/notes/brief-sound-ninth-owner.md, Job 3)). No call is made by this command.
+  the unit F1.17: one line alone; kept from it: F1.17
+  its place in the order: 0.0000 plays in a night for each credit, by its most played row F1.17; the rows kept are spoken 0.000 times in a night (the mean of the three kinds of night)
+  POST /v1/text-to-dialogue/with-timestamps, model eleven_v4, 1 row in the script's order:
+    F1.17 (Vince, 12 characters): "[faint] Hmm."
+  characters sent: 12; price 0.4397 credits a character (the ledger's measured price of a voice call); planned 6 credits (rounded up)
+  this job so far: 14137 credits charged; with this call 14143 of the ceiling of 13670
+  the ledger's total: 25356 of 26400; with this call 25362
+  the guard (the order's next unit; one take of every unit before any second; the ceiling; no call after a charge more than 10 in 100 over its plan): closed: F1.17 has no take of B4173 to make again: its first take is asked for with --b4173 alone (the lead's mails B4173 (3) and (4), B4155 (3) and B4117, Dec 8, 2026).
+  the cap: not passed
+  settings: none sent (the service's own)
+  kept if bought: audio/voice/source/F1.17.take1.wav and .json; measured after the call with no second call, outside the wrapper: scene --rest F1.17 --measure
+
+== the tests that read the list, with the change laid (16 files; vitest exit 1)
+ FAIL  |unit| tests/sound.noword.test.ts > the rows with no word that go first (B582 (1), B591) > the list on this branch: Donnie's five, then Sal's three that have no sound under another id, each a wordless sound of the script, read without a fault
+AssertionError: expected [ 'F1.31', 'F1.32', 'F1.33', …(27) ] to deeply equal [ 'F1.31', 'F1.32', 'F1.33', …(24) ]
+ FAIL  |unit| tests/sound.noword.test.ts > the rows with no word that go first (B582 (1), B591) > a row bought alone by the rule of B4173: the list's strings pass (i) to (iv), and each of the ten takes that missed is named by line
+AssertionError: expected [ 'F1.05', 'F1.06', 'F1.08', …(7) ] to deeply equal [ 'F1.05', 'F1.06', 'F1.08', …(4) ]
+ Test Files  1 failed | 15 passed (16)
+      Tests  2 failed | 254 passed (256)
+unhandled errors: 0
+files run:  tests/men.cuts.test.ts tests/scene.sal.serve.test.ts tests/scene.sal.smoke-stress.test.ts tests/scene.sal.smoke-track.test.ts tests/shop.cardhands.test.ts tests/shop.oneshadow.test.ts tests/shop.onestill.test.ts tests/sound.lines.test.ts tests/sound.noword.test.ts tests/sound.pieces.test.ts tests/sound.pitch.test.ts tests/sound.plan.test.ts tests/sound.rest.test.ts tests/sound.restbuy.test.ts tests/sound.roads.test.ts tests/tools.checks.test.ts 
+
+== taken away: git checkout -- pipeline/sound/rest/first.json; status lines 0; the ledger's sha256 after: 89ab15b1e28a589c
+Ended 8:02:13 PM MT

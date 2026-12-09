@@ -1,0 +1,252 @@
+{
+ "what": "Files only, at rest with no look and no shape, through lid_steps.py's own lenses, boxes, band and laying (lid_steps.json; this tool runs that file's own functions), each eye, both tiers. THE DOME'S TOP LINE is, column by column: between the upper lid's px nearest the lens and the px of the fold over it that stands deepest behind both the lid and the brow, the highest px going up from the lid that is still nearer the lens than shareOfTheFoldsDepth of the way from the one to the other; where the fold is under leastFoldM deep the column has no line. It is where the lid's dome has turned away into the fold, and it holds still where a surface is smooth. Read in the still's own rows, his file's line and the head's at the same columns (those in which both are read, less a tenth at each end). (1) THE DOME'S HEIGHT AT THE LID'S MIDDLE: the median, over the middle fifth of those columns, of how many px the head's line stands LOWER in the still than his (lead's B2710 (3): both readers, the dome lower and flatter than his file's, 3 to 7 px held on the player and 11 to 13 px at his cards). (2) THE DOME'S RISE: the line's row at the middle fifth over the mean of its rows in the two outer fifths, the head's as a share of his (flatter is under 1). (3) THE TOP LINE'S GREATEST STEP: the greatest change of the line's row between two neighbouring columns (the readers: the top line broken, tabs, holes, a 13 px step). Read beside and bound nowhere: how much lower than his the deepest px of the fold stands (lid_steps' crease). An eye that lid_steps does not bind (the far eye at his cards) is read and not bound.",
+ "commit": "c5aff0ff36cb4babb8e461c29b9df67ee83aff93",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "ran": "python3 -B pipeline/heads/vince/tripo/lid_dome.py <folder with the pair> <Brandon's file> <out json> <commit> <changes>",
+ "brandonsFile": {
+  "sha256": "7c04bca4309fc9b6ea906cec484fe2a6a7218127b398e6734cad4b255fb55af6",
+  "inGit": false
+ },
+ "pair": {
+  "pipeline/heads/vince/tripo/built/vince-head.film.glb": "72dc667ba9760e3dc0e1d44ab9902957f8870a54",
+  "pipeline/heads/vince/tripo/built/vince-head.rough.glb": "698bcd8c3a407065a70fa3d908d2f5cb967aa785"
+ },
+ "lensesFrom": "cards_cells.mjs (its json's lens) over the heads' 06199b4e5f4381e22c0ea5642d7374509c2456ea, hand.deal seed 2, place 0,1.32,0.9, aimHead 0,-0.002,0.03, 13.3 degrees upright, 1920 px: headToClip is the still's viewProjection times the head node's place in the room at that tick, written row by row; lensInTheHeadsAxes is the lens in the head node's own axes. The head's turn at a tick is the page's and does not hang on the head file. Read once from a trial draw with this cards_cells.mjs before its commit (the tool sets no shape and turns nothing for the lens). Checked against the page's own drawing: the disc px this head shows as counted here stand within 1 in 100 of the painted disc's px that show in the stills of no_look.f03f9668.rows.json (film 10,376 and 10,091 against 10,424 and 10,112 on the player, 1,131 and 4,187 against 1,136 and 4,147 at his cards)",
+ "noClockRuns": "files only: no tick is run and no blink can stand in it; the two lenses are those of ticks 4868 and 4980",
+ "bar": {
+  "lowerAtTheMiddleAtMostPx": 2.0,
+  "higherAtTheMiddleAtMostPx": 2.0,
+  "riseAtLeastOfHis": 0.9,
+  "greatestStepOverHisPx": 2
+ },
+ "barNote": "PROPOSED by the head's builder with the row, before any mend; the lead rules. A step bar, both tiers.",
+ "rows": {
+  "film": {
+   "left": {
+    "4868": {
+     "tick": 4868,
+     "look": "held on the player",
+     "bound": true,
+     "columns": 245,
+     "theHeadsLineLowerThanHisAtTheMiddlePx": 9.0,
+     "lowerOverAllColumnsPx": {
+      "mean": 4.3,
+      "most": 11,
+      "least": -10
+     },
+     "theDomesRisePx": {
+      "his": 22.4,
+      "thisHeads": 12.7,
+      "ofHis": 0.565
+     },
+     "theTopLinesGreatestStepPx": {
+      "his": 2,
+      "thisHeads": 2,
+      "bar": 4
+     },
+     "theDeepestPxOfTheFoldLowerThanHis_readBesidePx": 13.0,
+     "theOpeningsTopAtTheMiddleLowerThanHisPx": 0.0,
+     "notMet": [
+      "the dome's top line 9.0 px lower than his at the lid's middle against 2.0",
+      "the dome's rise 0.565 of his against 0.9"
+     ]
+    },
+    "4980": {
+     "tick": 4980,
+     "look": "at his cards",
+     "bound": false,
+     "columns": 35,
+     "theHeadsLineLowerThanHisAtTheMiddlePx": -1.0,
+     "lowerOverAllColumnsPx": {
+      "mean": -1.7,
+      "most": 2,
+      "least": -7
+     },
+     "theDomesRisePx": {
+      "his": 3.3,
+      "thisHeads": 4.4,
+      "ofHis": 1.348
+     },
+     "theTopLinesGreatestStepPx": {
+      "his": 2,
+      "thisHeads": 4,
+      "bar": 4
+     },
+     "theDeepestPxOfTheFoldLowerThanHis_readBesidePx": 1.0,
+     "theOpeningsTopAtTheMiddleLowerThanHisPx": 1.0,
+     "notMet": []
+    }
+   },
+   "right": {
+    "4868": {
+     "tick": 4868,
+     "look": "held on the player",
+     "bound": true,
+     "columns": 277,
+     "theHeadsLineLowerThanHisAtTheMiddlePx": 11.0,
+     "lowerOverAllColumnsPx": {
+      "mean": 11.8,
+      "most": 15,
+      "least": 8
+     },
+     "theDomesRisePx": {
+      "his": 16.8,
+      "thisHeads": 17.9,
+      "ofHis": 1.069
+     },
+     "theTopLinesGreatestStepPx": {
+      "his": 2,
+      "thisHeads": 2,
+      "bar": 4
+     },
+     "theDeepestPxOfTheFoldLowerThanHis_readBesidePx": 16.0,
+     "theOpeningsTopAtTheMiddleLowerThanHisPx": 1.0,
+     "notMet": [
+      "the dome's top line 11.0 px lower than his at the lid's middle against 2.0"
+     ]
+    },
+    "4980": {
+     "tick": 4980,
+     "look": "at his cards",
+     "bound": true,
+     "columns": 249,
+     "theHeadsLineLowerThanHisAtTheMiddlePx": 17.0,
+     "lowerOverAllColumnsPx": {
+      "mean": 16.3,
+      "most": 25,
+      "least": 11
+     },
+     "theDomesRisePx": {
+      "his": 8.2,
+      "thisHeads": 4.0,
+      "ofHis": 0.489
+     },
+     "theTopLinesGreatestStepPx": {
+      "his": 1,
+      "thisHeads": 3,
+      "bar": 3
+     },
+     "theDeepestPxOfTheFoldLowerThanHis_readBesidePx": 20.0,
+     "theOpeningsTopAtTheMiddleLowerThanHisPx": 0.0,
+     "notMet": [
+      "the dome's top line 17.0 px lower than his at the lid's middle against 2.0",
+      "the dome's rise 0.489 of his against 0.9"
+     ]
+    }
+   }
+  },
+  "rough": {
+   "left": {
+    "4868": {
+     "tick": 4868,
+     "look": "held on the player",
+     "bound": true,
+     "columns": 240,
+     "theHeadsLineLowerThanHisAtTheMiddlePx": 11.0,
+     "lowerOverAllColumnsPx": {
+      "mean": 7.1,
+      "most": 26,
+      "least": -14
+     },
+     "theDomesRisePx": {
+      "his": 21.5,
+      "thisHeads": 9.7,
+      "ofHis": 0.451
+     },
+     "theTopLinesGreatestStepPx": {
+      "his": 2,
+      "thisHeads": 2,
+      "bar": 4
+     },
+     "theDeepestPxOfTheFoldLowerThanHis_readBesidePx": 12.0,
+     "theOpeningsTopAtTheMiddleLowerThanHisPx": 0.0,
+     "notMet": [
+      "the dome's top line 11.0 px lower than his at the lid's middle against 2.0",
+      "the dome's rise 0.451 of his against 0.9"
+     ]
+    },
+    "4980": {
+     "tick": 4980,
+     "look": "at his cards",
+     "bound": false,
+     "columns": 35
+    }
+   },
+   "right": {
+    "4868": {
+     "tick": 4868,
+     "look": "held on the player",
+     "bound": true,
+     "columns": 276,
+     "theHeadsLineLowerThanHisAtTheMiddlePx": 20.0,
+     "lowerOverAllColumnsPx": {
+      "mean": 11.8,
+      "most": 41,
+      "least": -13
+     },
+     "theDomesRisePx": {
+      "his": 16.6,
+      "thisHeads": 5.2,
+      "ofHis": 0.315
+     },
+     "theTopLinesGreatestStepPx": {
+      "his": 2,
+      "thisHeads": 10,
+      "bar": 4
+     },
+     "theDeepestPxOfTheFoldLowerThanHis_readBesidePx": 14.0,
+     "theOpeningsTopAtTheMiddleLowerThanHisPx": 1.0,
+     "notMet": [
+      "the dome's top line 20.0 px lower than his at the lid's middle against 2.0",
+      "the dome's rise 0.315 of his against 0.9",
+      "the top line's greatest step 10 px against 4"
+     ]
+    },
+    "4980": {
+     "tick": 4980,
+     "look": "at his cards",
+     "bound": true,
+     "columns": 248,
+     "theHeadsLineLowerThanHisAtTheMiddlePx": 17.0,
+     "lowerOverAllColumnsPx": {
+      "mean": 38.0,
+      "most": 107,
+      "least": 10
+     },
+     "theDomesRisePx": {
+      "his": 7.9,
+      "thisHeads": 29.1,
+      "ofHis": 3.679
+     },
+     "theTopLinesGreatestStepPx": {
+      "his": 1,
+      "thisHeads": 8,
+      "bar": 3
+     },
+     "theDeepestPxOfTheFoldLowerThanHis_readBesidePx": 18.0,
+     "theOpeningsTopAtTheMiddleLowerThanHisPx": 4.0,
+     "notMet": [
+      "the dome's top line 17.0 px lower than his at the lid's middle against 2.0",
+      "the top line's greatest step 8 px against 3"
+     ]
+    }
+   }
+  }
+ },
+ "met": false,
+ "notMet": [
+  "film left held on the player: the dome's top line 9.0 px lower than his at the lid's middle against 2.0",
+  "film left held on the player: the dome's rise 0.565 of his against 0.9",
+  "film right held on the player: the dome's top line 11.0 px lower than his at the lid's middle against 2.0",
+  "film right at his cards: the dome's top line 17.0 px lower than his at the lid's middle against 2.0",
+  "film right at his cards: the dome's rise 0.489 of his against 0.9",
+  "rough left held on the player: the dome's top line 11.0 px lower than his at the lid's middle against 2.0",
+  "rough left held on the player: the dome's rise 0.451 of his against 0.9",
+  "rough right held on the player: the dome's top line 20.0 px lower than his at the lid's middle against 2.0",
+  "rough right held on the player: the dome's rise 0.315 of his against 0.9",
+  "rough right held on the player: the top line's greatest step 10 px against 4",
+  "rough right at his cards: the dome's top line 17.0 px lower than his at the lid's middle against 2.0",
+  "rough right at his cards: the top line's greatest step 8 px against 3"
+ ]
+}

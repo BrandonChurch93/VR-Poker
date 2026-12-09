@@ -1,0 +1,57 @@
+{
+ "what": "The lips' outline at the laugh's still, from the seat's eye at 13.3 degrees (lead's B3084 (2): it shifts by no more than 2 px anywhere). Read on the two paints, in the cut x 400-880, y 330-690: the opening is the px of the mouth's own parts (upper row, lower row, parts 3, 4 and 5 in the paint's colours). Two outlines, both written: the edge of that opening (the edge of all the head's skin against the mouth's parts, the skin behind the line counted as skin), and the edge of the opening with the px that have blue in them (the edge of the skin BEFORE the line). The shift is the greatest distance in px from a px of one still's edge to the nearest px of the other still's edge, both ways; the px of the edge that lie on the cut's rim are left out. The bar is the lead's: no more than barPx on either outline, both tiers.",
+ "commit": "62190004595f86f5bc610d412a49465344a69588",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "cutPx": [
+  400,
+  330,
+  880,
+  690
+ ],
+ "barPx": 2.0,
+ "laugh": "starts at tick 1,200, the still stands 60 ticks on; whether a blink stands in it: UNKNOWN",
+ "rows": {
+  "film": {
+   "allTheSkinAgainstTheMouthsParts": {
+    "shiftPx": 1.41,
+    "pxOfTheOpeningBeforeAndAfter": [
+     19003,
+     18968
+    ],
+    "pxThatDiffer": 65
+   },
+   "theSkinBeforeTheLine": {
+    "shiftPx": 3.16,
+    "pxBeforeAndAfter": [
+     20114,
+     20002
+    ],
+    "pxThatDiffer": 274
+   }
+  },
+  "rough": {
+   "allTheSkinAgainstTheMouthsParts": {
+    "shiftPx": 3.16,
+    "pxOfTheOpeningBeforeAndAfter": [
+     18466,
+     18595
+    ],
+    "pxThatDiffer": 183
+   },
+   "theSkinBeforeTheLine": {
+    "shiftPx": 15.81,
+    "pxBeforeAndAfter": [
+     19424,
+     19442
+    ],
+    "pxThatDiffer": 170
+   }
+  }
+ },
+ "notMet": [
+  "film theSkinBeforeTheLine: 3.16 px against 2.0",
+  "rough allTheSkinAgainstTheMouthsParts: 3.16 px against 2.0",
+  "rough theSkinBeforeTheLine: 15.81 px against 2.0"
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "what": "the near lower lid's kink at its lowest point at his cards (lead's B2030 (4)): on the flat-colour pictures lid_cards_px.sh draws (holes.mjs, face.probeEyes; 13.3 degrees upright, 1920 px, Vince at his cards), the lower edge of the near eye's opening is the lowest px of eyeball (white or disc) in each column left of nearEyeLeftOfPx. At the column of its lowest px the edge's turn is the angle between the chord of chordPx columns before it and the chord of chordPx columns after it, in degrees (0 is a straight edge; a smooth bowl turns a little; a corner turns much). The bar is the FILM tier's turn at the same face plus the floor (the difference between two runs of the tool on one tree, rough drawn twice). Rough is read against it at rest and at the two look-downs of lid_cards_px.json. Told beside: the largest turn anywhere along the lower edge and where, on both tiers (no bar: where the lower edge meets the upper lid's it turns on film too).",
+ "faces": ["rest", "d018", "d045"],
+ "nearEyeLeftOfPx": 950,
+ "chordPx": 12,
+ "chordPxAlsoTold": [8, 20]
+}

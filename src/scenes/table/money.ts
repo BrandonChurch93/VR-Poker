@@ -59,11 +59,27 @@ const nextPile = (things: ThingsSlice, seat: SeatName): number => {
   for (let i = 1; i < counts.length; i++) if (counts[i] < counts[least]) least = i;
   return least;
 };
+/**
+ * THE HALF TURN OF THE PLAYER'S STACKS (the lead's B4436 (1) and B4459 (1), Dec 8, 2026). In the built files
+ * the band on the stack's long side whose way out is the stack's own +z does not stand under the band on its
+ * top: its colour stands in two patches beside a bare strip (MEASURED, tests/table.stackband.test.ts: share
+ * of the top band's run 0.114 on film and 0.000 on rough; on the -z side 1.000 and 0.944). At T's turns the
+ * player's piles show his seat that +z side. One blind reader of a sheet measured on the approved picture
+ * R5 H5 the side band straight under the top band (0.92). So a stack laid at the player's piles is laid half
+ * a turn round about its own upright axis and shows the seat its -z side. Its place and its outline are those
+ * of before: the outline is a rectangle about its own middle. T's places in layout.ts stay as read from T.
+ * The three men's piles are laid as before: their fault is the built file's and is mended there (the lead:
+ * a turn would only hide it from the seat). With the turn the bill on the top turns half a turn too; the
+ * approved picture does not tell its way up (the same reader: no letter can be read in it). Headset: UNKNOWN.
+ */
+const HALF_TURN: Record<SeatName, number> = { You: Math.PI, Sal: 0, Vince: 0, Donnie: 0 };
+/** The turn of a seat's pile as its stacks are laid: T's turn of the spot and the half turn above. Given in two places: the piles here, and a stack's home (queries.ts, homeOf). */
+export const pileTurnOf = (seat: SeatName, pile: number): number => moneySpots(seat).stacks[pile].yaw + HALF_TURN[seat];
 const pileAt = (seat: SeatName, pile: number, n: number): { at: Flat; yaw: number } => {
   const spot = moneySpots(seat).stacks[pile];
   const dx = (valueAt(config.seed, pile, n, 1) - 0.5) * 2 * PILE_SCATTER_M;
   const dz = (valueAt(config.seed, pile, n, 2) - 0.5) * 2 * PILE_SCATTER_M;
-  return { at: [spot.at[0] + dx, spot.at[1] + dz], yaw: spot.yaw + (valueAt(config.seed, pile, n, 3) - 0.5) * 0.08 };
+  return { at: [spot.at[0] + dx, spot.at[1] + dz], yaw: pileTurnOf(seat, pile) + (valueAt(config.seed, pile, n, 3) - 0.5) * 0.08 };
 };
 
 /** Sets a seat's money down at T's places: the stacks in two piles, the rolls standing beside them. */

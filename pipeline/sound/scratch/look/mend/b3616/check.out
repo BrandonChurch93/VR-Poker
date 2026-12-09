@@ -1,0 +1,3 @@
+Ledger: 824 rows, 25290 of 26400 credits, 1306 kept files.
+  FAULT: the kept file untrimmed has no closed row in the ledger
+The ledger does not add up.

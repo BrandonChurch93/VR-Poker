@@ -1,0 +1,30 @@
+row | man | the script's direction (text; detail) | trigger list (ROWS, src/talk/triggers.ts) | can code or a cue say it today | characters sent | credits
+F1.01 | Sal | a short laugh through the nose | none | on REACTIVE_LAUGH_ROWS; with no file of its own the cue B2.r01 (1.37 s, has a file) is said in its place | 36 | 16
+F1.02 | Sal | a real laugh, three or four beats | none | on REACTIVE_LAUGH_ROWS; the cue D1.r03 (2.28 s) is said in its place | 39 | 18
+F1.05 | Sal | a low chuckle to himself; he thinks nobody notices he likes his cards | none | on REACTIVE_LAUGH_ROWS; no cue names it; in no pool, never said | 41 | 19
+F1.06 | Sal | a groan at a bad card | none | no: named by no code, no cue, no moment | 27 | 12
+F1.07 | Sal | a loud "bah" | none | no: named by no code, no cue, no moment | 18 | 8
+F1.08 | Sal | a long tired sigh | none | no: named by no code, no cue, no moment | 23 | 11
+F1.09 | Sal | "ohh", watching someone else lose | none | no: named by no code, no cue, no moment | 39 | 18
+F1.10 | Sal | clearing his throat before a big statement | none | no: named by no code, no cue, no moment | 48 | 22
+F1.11 | Sal | a short smoker's cough | none | no: named by no code, no cue, no moment | 28 | 13
+F1.12 | Sal | one slow puff and a long breath out | none | no: named by no code, no cue, no moment | 41 | 19
+F1.13 | Sal | three quick puffs; his tell when he bluffs | none | no: named by no code, no cue, no moment | 23 | 11
+F1.14 | Sal | a happy "ahh" after a drink | none | no: named by no code, no cue, no moment | 33 | 15
+F1.15 | Sal | humming a few notes, badly, while he shuffles | none | no: named by no code, no cue, no moment | 51 | 23
+F1.16 | Sal | a grunt as he leans across the table | none | no: named by no code, no cue, no moment | 42 | 19
+F1.17 | Vince | one breath out through the nose; this is Vince laughing | none | on REACTIVE_LAUGH_ROWS; the cue D2.r04 (0.74 s) is said in its place | 37 | 17
+F1.21 | Vince | a slow breath in through the teeth; at somebody's bad beat | none | no: named by no code, no cue, no moment | 40 | 18
+F1.28 | Vince | the toothpick clicking against his teeth | none | no: named by no code, no cue, no moment | 46 | 21
+F1.30 | Vince | a sip and a quiet swallow | none | no: named by no code, no cue, no moment | 31 | 14
+F1.36 | Donnie | a long "ohhh", watching a big pot go | none | no: named by no code, no cue, no moment | 42 | 19
+F1.37 | Donnie | "ooh", wincing | none | no: named by no code, no cue, no moment | 20 | 9
+F1.38 | Donnie | a low whistle, impressed | none | no: named by no code, no cue, no moment | 30 | 14
+F1.39 | Donnie | whistling a tune, off key | none | no: named by no code, no cue, no moment | 31 | 14
+F1.40 | Donnie | humming along with the radio | none | no: named by no code, no cue, no moment | 34 | 15
+F1.41 | Donnie | a groan with his head on the table | none | no: named by no code, no cue, no moment | 40 | 18
+F1.42 | Donnie | a gasp | none | no: named by no code, no cue, no moment | 12 | 6
+F1.43 | Donnie | "pff" | none | no: named by no code, no cue, no moment | 11 | 5
+F1.44 | Donnie | drumming on the table with two fingers | none | no: named by no code, no cue, no moment | 44 | 20
+F1.45 | Donnie | a happy sigh | none | no: named by no code, no cue, no moment | 18 | 8
+F1.46 | Donnie | a yawn he tries to hide; late | none | no: named by no code, no cue, no moment | 29 | 13

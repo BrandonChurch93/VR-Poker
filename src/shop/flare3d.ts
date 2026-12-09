@@ -17,6 +17,8 @@ import * as THREE from "three";
 import { config, type ShowcaseConfig } from "../core/config";
 import type { FrameInfo, World } from "../core/world";
 import { FLARE_TIP, flareLight, flarePuffs, flareSeconds, flareSmoke, hash01, HAZE, PLUME } from "./flare";
+import { groundYAt } from "../scenes/table/things";
+import { buildFlatPieces } from "./pieces3d";
 import { inTheRoom, workingEnd } from "./things";
 
 /** The look of it. Starting numbers, none judged. */
@@ -27,6 +29,12 @@ export const FLARE_LOOK = {
   lightReachM: 6,
   coreM: 0.045,
   glowM: 0.36,
+  /**
+   * The glow on the top the burning end lies over (the cloth): a level pool as wide as the glow, this much of the
+   * glow's own strength at its middle, lifted this far off the top so that the top does not cut it (B4064).
+   */
+  poolAlpha: 0.5,
+  poolLiftM: 0.002,
   glareM: 3.2,
   glareAlpha: 0.2,
   smokeGrey: [0.5, 0.48, 0.47] as const,
@@ -89,6 +97,8 @@ export interface FlareFx {
   draw(world: Readonly<World>, frame: FrameInfo | undefined): void;
   /** What was drawn last: for the capture tools and the tests. */
   last(): { light: number; smoke: number; puffs: number; sparks: number; tip: [number, number, number] | null };
+  /** Every piece drawn last, by its name (`shop.flare.glare`, `shop.flare.spark.3`, ...), where it is, how wide and how thin: for the tools and the tests. */
+  pieces(): readonly { name: string; at: [number, number, number]; size: number; alpha: number }[];
   dispose(): void;
 }
 
@@ -115,37 +125,41 @@ export const buildFlareFx = (parent: THREE.Object3D, feltY: number, cfg: Showcas
   // Every piece shares one square of this build's own, let go of in dispose (below).
   const square = THREE_SQUARE.clone();
   square.name = "shop.flare.square";
-  const sprite = (name: string, map: THREE.Texture, blending: THREE.Blending, depthTest = true): THREE.Sprite => {
-    const m = new THREE.SpriteMaterial({ map, color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, depthTest, blending, fog: false });
-    m.name = name;
-    const s = new THREE.Sprite(m);
-    s.geometry = square;
-    s.name = name;
-    s.visible = false;
-    s.frustumCulled = false;
-    group.add(s);
-    return s;
-  };
-  const glare = sprite("shop.flare.glare", soft, THREE.AdditiveBlending, false);
+  // THE GLARE is a sprite of its own: it alone is drawn over everything (no depth test, after every other
+  // see-through shape). Every other piece (the glow, the core, each spark, each puff, each sheet of haze) is in ONE
+  // shape, src/shop/pieces3d.ts: one draw for them all, each still placed, sized, tinted and ordered by itself.
+  // Before (to Dec 8, 2026) each was a sprite and a draw of its own, 52 at the worst (the lead's B4000 (2b)).
+  const glareMaterial = new THREE.SpriteMaterial({ map: soft, color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, fog: false });
+  glareMaterial.name = "shop.flare.glare";
+  const glare = new THREE.Sprite(glareMaterial);
+  glare.geometry = square;
+  glare.name = "shop.flare.glare";
+  glare.visible = false;
+  glare.frustumCulled = false;
   glare.renderOrder = 20;
-  const glow = sprite("shop.flare.glow", soft, THREE.AdditiveBlending);
-  const core = sprite("shop.flare.core", soft, THREE.AdditiveBlending);
-  const sparks = Array.from({ length: FLARE_LOOK.sparks }, (_, i) => sprite(`shop.flare.spark.${i}`, soft, THREE.AdditiveBlending));
-  const puffs = Array.from({ length: PLUME.puffs }, (_, i) => sprite(`shop.flare.puff.${i}`, lumpy, THREE.NormalBlending));
-  const haze = Array.from({ length: HAZE.sheets }, (_, i) => sprite(`shop.flare.haze.${i}`, lumpy, THREE.NormalBlending));
+  group.add(glare);
+  const SPOT = 0;
+  const SMOKE = 1;
+  const flat = buildFlatPieces("shop.flare.pieces", 3 + FLARE_LOOK.sparks + PLUME.puffs + HAZE.sheets, soft, lumpy);
+  group.add(flat.mesh);
   const red = new THREE.Color(FLARE_LOOK.colour);
   let drawn: ReturnType<FlareFx["last"]> = { light: 0, smoke: 0, puffs: 0, sparks: 0, tip: null };
-  const put = (s: THREE.Sprite, x: number, y: number, z: number, size: number, alpha: number, r: number, g: number, b: number): void => {
-    const m = s.material as THREE.SpriteMaterial;
-    s.visible = alpha > 0.002 && size > 0;
-    if (!s.visible) return;
-    s.position.set(x, y, z);
-    s.scale.set(size, size, 1);
-    m.opacity = Math.min(1, alpha);
-    m.color.setRGB(r, g, b);
+  let glareDrawn: { name: string; at: [number, number, number]; size: number; alpha: number } | null = null;
+  const putGlare = (x: number, y: number, z: number, size: number, alpha: number, r: number, g: number, b: number): void => {
+    glare.visible = alpha > 0.002 && size > 0;
+    glareDrawn = null;
+    if (!glare.visible) return;
+    glare.position.set(x, y, z);
+    glare.scale.set(size, size, 1);
+    glareMaterial.opacity = Math.min(1, alpha);
+    glareMaterial.color.setRGB(r, g, b);
+    glareDrawn = { name: "shop.flare.glare", at: [x, y, z], size, alpha: Math.min(1, alpha) };
   };
   const hideAll = (): void => {
-    for (const s of [glare, glow, core, ...sparks, ...puffs, ...haze]) s.visible = false;
+    glare.visible = false;
+    glareDrawn = null;
+    flat.begin([0, 0, 0]);
+    flat.end();
   };
 
   return {
@@ -169,41 +183,47 @@ export const buildFlareFx = (parent: THREE.Object3D, feltY: number, cfg: Showcas
       const lampLevel = Math.min(1, Math.max(0, Number(world.room?.lamp?.level ?? 1)));
       const grey = 0.22 + 0.78 * lampLevel;
 
-      put(glare, tip[0], tip[1], tip[2], FLARE_LOOK.glareM, FLARE_LOOK.glareAlpha * level, red.r, red.g * 0.6, red.b * 0.5);
-      put(glow, tip[0], tip[1] + 0.01, tip[2], FLARE_LOOK.glowM * (0.85 + 0.15 * level), 0.9 * level, red.r, red.g, red.b);
-      put(core, tip[0], tip[1] + 0.004, tip[2], FLARE_LOOK.coreM * (0.7 + 0.5 * level), Math.min(1, 1.4 * level), 1, 0.86, 0.8);
+      flat.begin(tip);
+      putGlare(tip[0], tip[1], tip[2], FLARE_LOOK.glareM, FLARE_LOOK.glareAlpha * level, red.r, red.g * 0.6, red.b * 0.5);
+      // THE GLOW (the lead's B4064, Dec 8, 2026). It was one round sheet facing the lens, 0.36 m wide about the
+      // burning end; with the flare lying on the cloth the table's top cut it along one level line (the readers of
+      // sheet m281: R fell by 50 to 56 across one row). Now the sheet that faces the lens is no wider than twice
+      // its middle's height over the top beneath it (the felt, the rail, the floor: the table's own groundYAt), so
+      // that top never cuts it; and what the sheet has lost lies ON that top as a level pool of the same width.
+      // Lifted clear (a flare in a hand), the sheet is whole and there is no pool.
+      const glowWide = FLARE_LOOK.glowM * (0.85 + 0.15 * level);
+      const top = groundYAt(tip[0], tip[2]);
+      const over = Math.max(0, tip[1] + 0.01 - top);
+      const sheetWide = Math.min(glowWide, 2 * over);
+      flat.put("shop.flare.glow", tip[0], tip[1] + 0.01, tip[2], sheetWide, 0.9 * level, red.r, red.g, red.b, SPOT, true);
+      flat.put("shop.flare.pool", tip[0], top + FLARE_LOOK.poolLiftM, tip[2], glowWide, FLARE_LOOK.poolAlpha * 0.9 * level * (1 - sheetWide / glowWide), red.r, red.g, red.b, SPOT, true, true);
+      flat.put("shop.flare.core", tip[0], tip[1] + 0.004, tip[2], FLARE_LOOK.coreM * (0.7 + 0.5 * level), Math.min(1, 1.4 * level), 1, 0.86, 0.8, SPOT, true);
 
       // Sparks: each is thrown from the burning end again and again, up and away from the flare's body, and falls.
       let sparkCount = 0;
       const life = FLARE_LOOK.sparkLifeSeconds;
-      sparks.forEach((sp, i) => {
-        const offset = (i / sparks.length) * life;
+      for (let i = 0; i < FLARE_LOOK.sparks; i++) {
+        const offset = (i / FLARE_LOOK.sparks) * life;
         const round = Math.floor((s.burnt - offset) / life);
         const age = s.burnt - offset - round * life;
         const bornBurning = round >= 0 && offset + round * life < s.burnt - Math.max(0, s.out);
-        if (!bornBurning || level <= 0) {
-          sp.visible = false;
-          return;
-        }
+        if (!bornBurning || level <= 0) continue;
         const a = hash01(i + 7, round) * Math.PI * 2;
         const out = 0.25 + 0.5 * hash01(i + 53, round);
         const up = 0.5 + 0.7 * hash01(i + 211, round);
         const part = age / life;
-        put(sp, tip[0] + Math.cos(a) * out * age, tip[1] + Math.max(0, up * age - 4.9 * age * age), tip[2] + Math.sin(a) * out * age, FLARE_LOOK.sparkM * (1 - 0.6 * part), (1 - part) * 0.95, 1, 0.75 - 0.4 * part, 0.45 - 0.35 * part);
-        if (sp.visible) sparkCount++;
-      });
+        if (flat.put(`shop.flare.spark.${i}`, tip[0] + Math.cos(a) * out * age, tip[1] + Math.max(0, up * age - 4.9 * age * age), tip[2] + Math.sin(a) * out * age, FLARE_LOOK.sparkM * (1 - 0.6 * part), (1 - part) * 0.95, 1, 0.75 - 0.4 * part, 0.45 - 0.35 * part, SPOT, true)) sparkCount++;
+      }
 
       // The plume.
       const list = end ? flarePuffs(flare, now, tip[1], cfg) : [];
-      puffs.forEach((p, i) => {
+      let puffCount = 0;
+      for (let i = 0; i < PLUME.puffs; i++) {
         const puff = list[i];
-        if (!puff) {
-          p.visible = false;
-          return;
-        }
+        if (!puff) continue;
         const lit = puff.lit * level;
-        put(
-          p,
+        const drawnPuff = flat.put(
+          `shop.flare.puff.${i}`,
           tip[0] + puff.x,
           tip[1] + puff.y,
           tip[2] + puff.z,
@@ -212,34 +232,46 @@ export const buildFlareFx = (parent: THREE.Object3D, feltY: number, cfg: Showcas
           FLARE_LOOK.smokeGrey[0] * grey * (1 - lit) + FLARE_LOOK.smokeLit[0] * lit,
           FLARE_LOOK.smokeGrey[1] * grey * (1 - lit) + FLARE_LOOK.smokeLit[1] * lit,
           FLARE_LOOK.smokeGrey[2] * grey * (1 - lit) + FLARE_LOOK.smokeLit[2] * lit,
+          SMOKE,
+          false,
         );
-      });
+        if (drawnPuff) puffCount++;
+      }
 
       // The hanging smoke: wide thin sheets under the ceiling that drift slowly, reddened a little while it burns.
-      haze.forEach((h, i) => {
+      // A sheet faces the lens and is wide enough to reach down through the table: its strength falls from whole at
+      // the lowest sheet's height (HAZE.lowY) to nothing at the table's top, so the top cuts no edge in it (B4642, a TRIAL).
+      for (let i = 0; i < HAZE.sheets; i++) {
         const a = hash01(i, 401) * Math.PI * 2;
         const far = 0.25 + 0.75 * hash01(i, 409);
         const drift = s.burnt * 0.035;
         const tint = 0.35 * level;
-        put(
-          h,
+        flat.put(
+          `shop.flare.haze.${i}`,
           tip[0] * 0.5 + Math.cos(a + drift) * far,
-          HAZE.lowY + ((HAZE.highY - HAZE.lowY) * (i + 0.5)) / haze.length,
+          HAZE.lowY + ((HAZE.highY - HAZE.lowY) * (i + 0.5)) / HAZE.sheets,
           tip[2] * 0.5 - 0.3 + Math.sin(a + drift) * far,
           HAZE.acrossM * (0.75 + 0.5 * hash01(i, 419)),
           FLARE_LOOK.hazeAlpha * smoke,
           FLARE_LOOK.smokeGrey[0] * grey * (1 - tint) + FLARE_LOOK.smokeLit[0] * tint,
           FLARE_LOOK.smokeGrey[1] * grey * (1 - tint) + FLARE_LOOK.smokeLit[1] * tint,
           FLARE_LOOK.smokeGrey[2] * grey * (1 - tint) + FLARE_LOOK.smokeLit[2] * tint,
+          SMOKE,
+          false,
+          false,
+          [feltY, HAZE.lowY],
         );
-      });
+      }
+      flat.end();
       group.updateMatrixWorld(true);
-      drawn = { light: level, smoke, puffs: puffs.filter((p) => p.visible).length, sparks: sparkCount, tip: end };
+      drawn = { light: level, smoke, puffs: puffCount, sparks: sparkCount, tip: end };
     },
     last: () => drawn,
+    pieces: () => (glareDrawn ? [glareDrawn, ...flat.list()] : flat.list()),
     dispose(): void {
       hideAll();
-      for (const s of [glare, glow, core, ...sparks, ...puffs, ...haze]) (s.material as THREE.SpriteMaterial).dispose();
+      glareMaterial.dispose();
+      flat.dispose();
       soft.dispose();
       lumpy.dispose();
       square.dispose();

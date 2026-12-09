@@ -65,7 +65,7 @@ describe("body laugh on the face (B534 / B538)", () => {
     const peakJaw: Record<ManName, number> = { Sal: 0, Vince: 0, Donnie: 0 };
     for (const man of ["Sal", "Vince", "Donnie"] as const) {
       const w = worldWith(1987, man, null);
-      addSpeaking(w, man, man === "Sal" ? "D1.r01" : man === "Vince" ? "D2.r04" : "F1.31", since, until);
+      addSpeaking(w, man, man === "Sal" ? "D1.r01" : man === "Vince" ? "F1.17" : "F1.31", since, until);
       const s = w.men[man];
       s.action = "laugh";
       s.actionSince = since;
@@ -93,10 +93,12 @@ describe("body laugh on the face (B534 / B538)", () => {
       const end = sample(until);
 
       // Mouth opens in pulses: peaks > dips > rest
-      expect(p1.shapes.jawOpen).toBeGreaterThan(d1.shapes.jawOpen!);
-      expect(p2.shapes.jawOpen).toBeGreaterThan(d1.shapes.jawOpen!);
-      expect(p2.shapes.jawOpen).toBeGreaterThan(d2.shapes.jawOpen!);
-      expect(p3.shapes.jawOpen).toBeGreaterThan(d2.shapes.jawOpen!);
+      // B4383 (1) / B4405 (b): Donnie holds jawOpen 0.60 across the laugh and pulses mouthLowerDown (+0.60).
+      const pulseShape = man === "Donnie" ? "mouthLowerDownLeft" : "jawOpen";
+      expect(p1.shapes[pulseShape]).toBeGreaterThan(d1.shapes[pulseShape]!);
+      expect(p2.shapes[pulseShape]).toBeGreaterThan(d1.shapes[pulseShape]!);
+      expect(p2.shapes[pulseShape]).toBeGreaterThan(d2.shapes[pulseShape]!);
+      expect(p3.shapes[pulseShape]).toBeGreaterThan(d2.shapes[pulseShape]!);
       expect(rest.shapes.jawOpen).toBeCloseTo(end.shapes.jawOpen!, 5);
       expect(p2.shapes.jawOpen).toBeGreaterThan(rest.shapes.jawOpen! + 0.05);
 
@@ -144,20 +146,24 @@ describe("body laugh on the face (B534 / B538)", () => {
       }
       peakJaw[man] = p2.shapes.jawOpen!;
     }
-    // B1493 (4) / B2266 (1): Vince's jaw stays smaller than Sal and Donnie (peak jawOpen cut 0.36 -> 0.25 to match F2 chin drop within 15%)
-    expect(peakJaw.Vince).toBeLessThan(peakJaw.Sal);
+    // B1493 (4) / B2266 (1) / B3163 (3): Donnie's laugh jaw stays largest; Sal's lowered to 0.24 (m125 J24).
+    expect(peakJaw.Sal).toBeLessThan(peakJaw.Donnie);
+    expect(peakJaw.Sal).toBeGreaterThanOrEqual(0.18);
     expect(peakJaw.Vince).toBeLessThan(peakJaw.Donnie);
     expect(peakJaw.Vince).toBeGreaterThanOrEqual(0.17);
   });
 
   it("follows the laugh sound's face file when a laugh sound plays (F1.01, F1.17, F1.31)", () => {
-    const cases: Array<[ManName, string, number]> = [
-      ["Sal", "F1.01", 12],
-      ["Vince", "F1.17", 16],
-      ["Donnie", "F1.31", 12],
+    const cases: Array<[ManName, string]> = [
+      ["Sal", "F1.01"],
+      ["Vince", "F1.17"],
+      ["Donnie", "F1.31"],
     ];
-    for (const [man, id, beatFrame] of cases) {
+    for (const [man, id] of cases) {
       const perf = loadFace(id);
+      const firstBeat = perf.accents.find((a) => a.kind === "beat");
+      if (!firstBeat) throw new Error(`missing beat accent in ${id}`);
+      const beatFrame = firstBeat.frame;
       const lineSince = since + 15;
       const w = worldWith(1987, man, perf, lineSince);
       addSpeaking(w, man, id, lineSince, until + 30);
@@ -323,9 +329,9 @@ describe("body laugh on the face (B534 / B538)", () => {
     }
   });
 
-  it("opens Vince's mouth visibly (>= 0.25) on his body laugh pulse when his laugh sound plays (B551 / B582)", () => {
+  it("opens Vince's mouth visibly on his body laugh pulse when his laugh sound plays (B551 / B582 / B3234 (1))", () => {
     const w = worldWith(1987, "Vince", null, 0);
-    addSpeaking(w, "Vince", "D2.r04", since, until);
+    addSpeaking(w, "Vince", "F1.17", since, until);
     w.men.Vince.action = "laugh";
     w.men.Vince.actionSince = since;
     w.men.Vince.actionUntil = until;
@@ -338,9 +344,9 @@ describe("body laugh on the face (B534 / B538)", () => {
       stepped: false,
       body: { laugh: { since, until, open: 0.18 } },
     });
-    // B1633 (3): Vince peak jawOpen raised to 0.50 (superseding B1493 (4) 0.25 and B1580 (7)(b) 0.324).
-    expect(f.shapes.jawOpen).toBeGreaterThanOrEqual(0.25);
-    expect(f.shapes.jawOpen).toBeLessThanOrEqual(0.55);
+    // B3234 (1) / m141: Vince peak jawOpen lowered 0.50 -> 0.28 (V1 working laugh); at body open=0.18 pulse gives 0.2117.
+    expect(f.shapes.jawOpen).toBeGreaterThanOrEqual(0.18);
+    expect(f.shapes.jawOpen).toBeLessThanOrEqual(0.32);
   });
 
   it("B582 (2): without a spoken sound row, body laugh shows pleased smile with mouth shut and small shake; with a sound row, laugh face starts and ends with the sound row", () => {
@@ -366,7 +372,7 @@ describe("body laugh on the face (B534 / B538)", () => {
       const wSound = worldWith(1987, man, null, 0);
       const soundStart = since + 10;
       const soundEnd = since + 50;
-      addSpeaking(wSound, man, man === "Sal" ? "D1.r01" : man === "Vince" ? "D2.r04" : "F1.31", soundStart, soundEnd);
+      addSpeaking(wSound, man, man === "Sal" ? "D1.r01" : man === "Vince" ? "F1.17" : "F1.31", soundStart, soundEnd);
       const during = faceAt({
         man,
         world: wSound,
@@ -385,7 +391,8 @@ describe("body laugh on the face (B534 / B538)", () => {
         stepped: false,
         body: { laugh: { since, until: since + 120, open: 0.5 } },
       });
-      expect(during.shapes.jawOpen ?? 0).toBeGreaterThan(0.15);
+      // B3163 (3) (m125 J24): Sal at open=0.5 reaches 0.12 (was 0.225 at 0.45); threshold 0.15 -> 0.10.
+      expect(during.shapes.jawOpen ?? 0).toBeGreaterThan(0.10);
       expect(afterSound.shapes.jawOpen ?? 0).toBe(0);
     }
   });

@@ -5,7 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { checkOne, strayTicks, soundingParts, STRAY_TAIL_SECONDS } from "../../../tools/lib/audiochecks.mjs";
+import { checkOne, strayTicks, countingParts, STRAY_TAIL_SECONDS } from "../../../tools/lib/audiochecks.mjs";
 
 /** The checks of a take's shape (tools/lib/audiochecks.mjs gives the names). */
 export const SHAPE_CHECKS = ["one sound, no hole", "the loop's two ends", "separate pieces"];
@@ -73,7 +73,8 @@ export const ROADS_TRIED = "the roads at no cost tried with no call";
  * `maxSeconds`). The blind description is the other half of that road and is never measured here.
  */
 export const oneRoads = (samples, rate, { checks, own = checks, named = false, several = named, maxSeconds = 1.5 }) => {
-  const parts = soundingParts(samples, rate, checks);
+  // The parts that count, as `checkOne` reads them (the lead's B3641 (1)): a sliver bounds no hole.
+  const parts = countingParts(samples, rate, checks).parts;
   const holes = parts.slice(1).map((p, i) => p.start - parts[i].end);
   const over = holes.filter((h) => h > checks.oneSilenceMaxSeconds + 1e-9);
   const whole = checkOne(samples, rate, checks)[0];

@@ -1,0 +1,74 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ❯ |unit| tests/livesound.heldlines.test.ts (3 tests | 3 failed) 193879ms
+     × seed 1987: at decode times x1, x4 and x10 no held line has a sample over -45 dB that is not played 90301ms
+     × seed 2: at decode times x1, x4 and x10 no held line has a sample over -45 dB that is not played 39329ms
+     × seed 3: at decode times x1, x4 and x10 no held line has a sample over -45 dB that is not played 64194ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/livesound.heldlines.test.ts > a held line of a night is played from its own first sample (B3745 (2)) > seed 1987: at decode times x1, x4 and x10 no held line has a sample over -45 dB that is not played
+AssertionError: seed 1987, decode x1: 6 of 117 held lines lose samples over -45 dB; the first: [{"id":"F1.33","tick":11863,"startsMsIn":16.7,"samplesOver":133},{"id":"F1.03","tick":24523,"startsMsIn":33.3,"samplesOver":25},{"id":"F1.35","tick":50267,"startsMsIn":16.7,"samplesOver":46}]: expected 237 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 237
+
+ ❯ tests/livesound.heldlines.test.ts:74:156
+     72|             .filter((h: { samplesOver: number }) => h.samplesOver > 0);
+     73|           const total = lose.reduce((n: number, h: { samplesOver: numb…
+     74|           expect(total, `${said}: ${lose.length} of ${r.held.length} h…
+       |                                                                                                                                                            ^
+     75|         }
+     76|       },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |unit| tests/livesound.heldlines.test.ts > a held line of a night is played from its own first sample (B3745 (2)) > seed 2: at decode times x1, x4 and x10 no held line has a sample over -45 dB that is not played
+AssertionError: seed 2, decode x1: 1 of 56 held lines lose samples over -45 dB; the first: [{"id":"B12.19","tick":71391,"startsMsIn":16.7,"samplesOver":1}]: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/livesound.heldlines.test.ts:74:156
+     72|             .filter((h: { samplesOver: number }) => h.samplesOver > 0);
+     73|           const total = lose.reduce((n: number, h: { samplesOver: numb…
+     74|           expect(total, `${said}: ${lose.length} of ${r.held.length} h…
+       |                                                                                                                                                            ^
+     75|         }
+     76|       },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |unit| tests/livesound.heldlines.test.ts > a held line of a night is played from its own first sample (B3745 (2)) > seed 3: at decode times x1, x4 and x10 no held line has a sample over -45 dB that is not played
+AssertionError: seed 3, decode x1: 5 of 97 held lines lose samples over -45 dB; the first: [{"id":"F1.35","tick":11423,"startsMsIn":16.7,"samplesOver":46},{"id":"F1.33","tick":27407,"startsMsIn":16.7,"samplesOver":133},{"id":"D3.08","tick":55278,"startsMsIn":16.7,"samplesOver":17}]: expected 224 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 224
+
+ ❯ tests/livesound.heldlines.test.ts:74:156
+     72|             .filter((h: { samplesOver: number }) => h.samplesOver > 0);
+     73|           const total = lose.reduce((n: number, h: { samplesOver: numb…
+     74|           expect(total, `${said}: ${lose.length} of ${r.held.length} h…
+       |                                                                                                                                                            ^
+     75|         }
+     76|       },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  15:24:53
+   Duration  196.04s (transform 1.53s, setup 0ms, import 1.98s, tests 193.88s, environment 0ms)
+
+exit 1

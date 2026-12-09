@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
 import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 // @ts-expect-error a plain module with no types
 import { HEAD_TRIM, headTrimRow, headTrimSeconds, moveCut } from "../pipeline/sound/lib/headtrim.mjs";
@@ -101,8 +101,15 @@ describe("the head of a voice row's cut, trimmed by the lead's word (B2689 (3), 
       const uJson = join(root, `${row.untrimmed}.json`);
       const tWav = join(root, `audio/voice/cuts/${id}.wav`);
       const tJson = join(root, `audio/voice/cuts/${id}.json`);
+      // The lead's B4117 (6), Dec 8, 2026: on a tree that leaves audio/**/*.wav out to save room each row here fails
+      // by name, with the missing wav's path, before it reads a sample.
+      const needWavs = () => {
+        const gone = [uWav, tWav].filter((f) => !existsSync(f)).map((f) => relative(root, f));
+        if (gone.length) throw new Error(`the row ${id}: this tree holds no ${gone.join(" and no ")} (the file is not on the disk); the row reads the untrimmed cut and the shipped cut sample for sample and cannot be read on a tree without them`);
+      };
 
       it(`${id}: the untrimmed cut is kept in source, the bytes the table names; the shipped cut is that cut from the trim on, sample for sample after its fade`, () => {
+        needWavs();
         expect(existsSync(uWav)).toBe(true);
         expect(existsSync(uJson)).toBe(true);
         expect(sha(uWav).slice(0, 16)).toBe(row.sha16);
@@ -127,6 +134,7 @@ describe("the head of a voice row's cut, trimmed by the lead's word (B2689 (3), 
       });
 
       it(`${id}: every word is where it stood less the trim's length; the file is silent before its first word; the game's list holds the same times`, () => {
+        needWavs();
         const cut = JSON.parse(readFileSync(tJson, "utf8")) as Cut;
         const uCut = JSON.parse(readFileSync(uJson, "utf8")) as Cut;
         const s = cut.timing.headTrim!.seconds;
@@ -159,6 +167,9 @@ describe("the head of a voice row's cut, trimmed by the lead's word (B2689 (3), 
     expect(config).toMatch(/publicDir: "public"/);
     expect(config).toMatch(/outDir: "dist"/);
     const kept = walk(join(root, "audio/voice/source/untrimmed"));
+    // B4117 (6): a kept file that is not on this disk is named, with its path, before the count is read.
+    const notKept = Object.values(HEAD_TRIM.rows as Record<string, { untrimmed: string }>).flatMap((row) => [`${row.untrimmed}.wav`, `${row.untrimmed}.json`]).filter((f) => !existsSync(join(root, f)));
+    expect(notKept, `kept untrimmed files that the table names and this tree does not hold (the file is not on the disk): ${notKept.join(", ") || "none"}; the row reads each kept file's bytes and cannot be read on a tree without them`).toEqual([]);
     expect(kept.length).toBe(Object.keys(HEAD_TRIM.rows).length * 2);
     const keptBy = new Map(kept.map((f) => [sha(f), f]));
     const sizes = new Set(kept.map((f) => statSync(f).size));

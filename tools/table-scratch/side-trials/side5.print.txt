@@ -1,0 +1,60 @@
+
+ RUN  v4.1.12 /dev/shm/wt3
+
+stdout | tests/zz_side5.test.ts > zz > side3
+ZZSIDE3
+cell: travel / ticks behind / side flips (all turns back) / whole rounds turned (net)
+as it stands
+  PART 3, 50 mm past his axis then back to 50 mm short of it, held 0 | 3 | 10 ticks between: 1869 mm / 38 t / 0 (0) / 1.00 rounds (net -1.00) | 1869 mm / 38 t / 0 (0) / 1.00 rounds (net -1.00) | 1869 mm / 38 t / 0 (0) / 1.00 rounds (net -1.00)
+  PART 3, 50 mm past his axis then back to 70 mm short of it, held 0 | 3 | 10 ticks between: 1869 mm / 38 t / 0 (0) / 1.00 rounds (net -1.00) | 1869 mm / 38 t / 0 (0) / 1.00 rounds (net -1.00) | 1869 mm / 38 t / 0 (0) / 1.00 rounds (net -1.00)
+  PART 3, 50 mm past his axis then back to 80 mm short of it, held 0 | 3 | 10 ticks between: 939 mm / 17 t / 1 (1) / 0.47 rounds (net -0.00) | 1214 mm / 23 t / 1 (1) / 0.63 rounds (net -0.00) | 1858 mm / 37 t / 1 (1) / 0.99 rounds (net -0.00)
+  to a stop 50 mm past | on his axis | side to side 50 to 50 mm | on through to 0.35 m past: 990 mm / 19 t / 0 (0) / 0.50 rounds (net -0.50) | 458 mm / 7 t / 0 (0) / 0.19 rounds (net 0.19) | 1336 mm / 24 t / 0 (0) / 0.73 rounds (net -0.73) | 994 mm / 20 t / 0 (0) / 0.50 rounds (net 0.50)
+  JITTER at his axis 120 ticks, within 2 mm: anywhere | hopping across the hand's way | hopping along it: 7059 mm / 149 t / 0 (5) / 3.95 rounds (net 0.71) | 6011 mm / 126 t / 0 (6) / 3.35 rounds (net 3.25) | 7288 mm / 154 t / 0 (4) / 4.08 rounds (net 4.00)
+  JITTER at his axis 120 ticks, within 5 mm: anywhere | hopping across the hand's way | hopping along it: 7059 mm / 149 t / 0 (5) / 3.95 rounds (net 0.71) | 6011 mm / 126 t / 0 (6) / 3.35 rounds (net 3.25) | 7288 mm / 154 t / 0 (4) / 4.08 rounds (net 4.00)
+  JITTER at his axis 120 ticks, within 20 mm: anywhere | hopping across the hand's way | hopping along it: 7011 mm / 134 t / 0 (8) / 3.92 rounds (net 2.71) | 5837 mm / 63 t / 0 (115) / 3.25 rounds (net 0.25) | 6918 mm / 84 t / 0 (110) / 3.87 rounds (net 1.00)
+  JITTER at his axis 120 ticks, within 50 mm: anywhere | hopping across the hand's way | hopping along it: 12275 mm / 133 t / 0 (9) / 6.96 rounds (net -2.29) | 6236 mm / 62 t / 0 (117) / 3.49 rounds (net 0.25) | 5861 mm / 61 t / 0 (119) / 3.27 rounds (net -0.00)
+margin 12 mm
+  PART 3, 50 mm past his axis then back to 50 mm short of it, held 0 | 3 | 10 ticks between: 1869 mm / 38 t / 0 (0) / 1.00 rounds (net -1.00) | 1869 mm / 38 t / 0 (0) / 1.00 rounds (net -1.00) | 1869 mm / 38 t / 0 (0) / 1.00 rounds (net -1.00)
+  PART 3, 50 mm past his axis then back to 70 mm short of it, held 0 | 3 | 10 ticks between: 1869 mm / 38 t / 0 (0) / 1.00 rounds (net -1.00) | 1869 mm / 38 t / 0 (0) / 1.00 rounds (net -1.00) | 1869 mm / 38 t / 0 (0) / 1.00 rounds (net -1.00)
+  PART 3, 50 mm past his axis then back to 80 mm short of it, held 0 | 3 | 10 ticks between: 939 mm / 17 t / 1 (1) / 0.47 rounds (net -0.00) | 1214 mm / 23 t / 1 (1) / 0.63 rounds (net -0.00) | 1858 mm / 37 t / 1 (1) / 0.99 rounds (net -0.00)
+  to a stop 50 mm past | on his axis | side to side 50 to 50 mm | on through to 0.35 m past: 990 mm / 19 t / 0 (0) / 0.50 rounds (net -0.50) | 127 mm / 201 t / 0 (0) / 0.00 rounds (net 0.00) END 318 mm OFF, -0 mm further from the hand | 1350 mm / 27 t / 0 (0) / 0.73 rounds (net -0.73) | 997 mm / 21 t / 0 (0) / 0.50 rounds (net 0.50)
+  JITTER at his axis 120 ticks, within 2 mm: anywhere | hopping across the hand's way | hopping along it: 264 mm / 314 t / 0 (5) / 0.08 rounds (net 0.01) END 458 mm OFF, 1 mm further from the hand | 127 mm / 321 t / 0 (0) / 0.00 rounds (net 0.00) END 396 mm OFF, 2 mm further from the hand | 127 mm / 61 t / 0 (0) / 0.00 rounds (net -0.00)
+  JITTER at his axis 120 ticks, within 5 mm: anywhere | hopping across the hand's way | hopping along it: 264 mm / 314 t / 0 (5) / 0.08 rounds (net 0.01) END 458 mm OFF, 2 mm further from the hand | 127 mm / 321 t / 0 (0) / 0.00 rounds (net 0.00) END 396 mm OFF, 5 mm further from the hand | 127 mm / 61 t / 0 (0) / 0.00 rounds (net 0.00)
+  JITTER at his axis 120 ticks, within 20 mm: anywhere | hopping across the hand's way | hopping along it: 6578 mm / 134 t / 0 (6) / 3.67 rounds (net 1.71) | 6722 mm / 82 t / 0 (113) / 3.75 rounds (net 0.25) | 5641 mm / 61 t / 0 (119) / 3.14 rounds (net 0.00)
+  JITTER at his axis 120 ticks, within 50 mm: anywhere | hopping across the hand's way | hopping along it: 11500 mm / 132 t / 0 (7) / 6.51 rounds (net 1.71) | 6768 mm / 80 t / 0 (117) / 3.78 rounds (net 0.25) | 5778 mm / 61 t / 0 (119) / 3.22 rounds (net -0.00)
+margin 20 mm
+  PART 3, 50 mm past his axis then back to 50 mm short of it, held 0 | 3 | 10 ticks between: 1869 mm / 38 t / 0 (0) / 1.00 rounds (net -1.00) | 1869 mm / 38 t / 0 (0) / 1.00 rounds (net -1.00) | 1869 mm / 38 t / 0 (0) / 1.00 rounds (net -1.00)
+  PART 3, 50 mm past his axis then back to 70 mm short of it, held 0 | 3 | 10 ticks between: 1869 mm / 38 t / 0 (0) / 1.00 rounds (net -1.00) | 1869 mm / 38 t / 0 (0) / 1.00 rounds (net -1.00) | 1869 mm / 38 t / 0 (0) / 1.00 rounds (net -1.00)
+  PART 3, 50 mm past his axis then back to 80 mm short of it, held 0 | 3 | 10 ticks between: 939 mm / 17 t / 1 (1) / 0.47 rounds (net -0.00) | 1214 mm / 23 t / 1 (1) / 0.63 rounds (net -0.00) | 1858 mm / 37 t / 1 (1) / 0.99 rounds (net -0.00)
+  to a stop 50 mm past | on his axis | side to side 50 to 50 mm | on through to 0.35 m past: 990 mm / 19 t / 0 (0) / 0.50 rounds (net -0.50) | 127 mm / 201 t / 0 (0) / 0.00 rounds (net 0.00) END 318 mm OFF, -0 mm further from the hand | 1357 mm / 28 t / 0 (0) / 0.73 rounds (net -0.73) | 997 mm / 21 t / 0 (0) / 0.50 rounds (net 0.50)
+  JITTER at his axis 120 ticks, within 2 mm: anywhere | hopping across the hand's way | hopping along it: 264 mm / 314 t / 0 (5) / 0.08 rounds (net 0.01) END 458 mm OFF, 1 mm further from the hand | 127 mm / 321 t / 0 (0) / 0.00 rounds (net 0.00) END 396 mm OFF, 2 mm further from the hand | 127 mm / 61 t / 0 (0) / 0.00 rounds (net -0.00)
+  JITTER at his axis 120 ticks, within 5 mm: anywhere | hopping across the hand's way | hopping along it: 264 mm / 314 t / 0 (5) / 0.08 rounds (net 0.01) END 458 mm OFF, 2 mm further from the hand | 127 mm / 321 t / 0 (0) / 0.00 rounds (net 0.00) END 396 mm OFF, 5 mm further from the hand | 127 mm / 61 t / 0 (0) / 0.00 rounds (net 0.00)
+  JITTER at his axis 120 ticks, within 20 mm: anywhere | hopping across the hand's way | hopping along it: 6680 mm / 142 t / 0 (2) / 3.73 rounds (net 3.71) | 6722 mm / 82 t / 0 (113) / 3.75 rounds (net 0.25) | 5641 mm / 61 t / 0 (119) / 3.14 rounds (net 0.00)
+  JITTER at his axis 120 ticks, within 50 mm: anywhere | hopping across the hand's way | hopping along it: 11500 mm / 133 t / 0 (7) / 6.51 rounds (net 1.71) | 6768 mm / 80 t / 0 (117) / 3.78 rounds (net 0.25) | 5778 mm / 61 t / 0 (119) / 3.22 rounds (net -0.00)
+margin 40 mm
+  PART 3, 50 mm past his axis then back to 50 mm short of it, held 0 | 3 | 10 ticks between: 1876 mm / 39 t / 0 (0) / 1.00 rounds (net -1.00) | 1876 mm / 39 t / 0 (0) / 1.00 rounds (net -1.00) | 1876 mm / 39 t / 0 (0) / 1.00 rounds (net -1.00)
+  PART 3, 50 mm past his axis then back to 70 mm short of it, held 0 | 3 | 10 ticks between: 1876 mm / 39 t / 0 (0) / 1.00 rounds (net -1.00) | 1876 mm / 39 t / 0 (0) / 1.00 rounds (net -1.00) | 1876 mm / 39 t / 0 (0) / 1.00 rounds (net -1.00)
+  PART 3, 50 mm past his axis then back to 80 mm short of it, held 0 | 3 | 10 ticks between: 854 mm / 16 t / 1 (1) / 0.42 rounds (net -0.00) | 1129 mm / 22 t / 1 (1) / 0.58 rounds (net -0.00) | 1772 mm / 36 t / 1 (1) / 0.94 rounds (net -0.00)
+  to a stop 50 mm past | on his axis | side to side 50 to 50 mm | on through to 0.35 m past: 997 mm / 20 t / 0 (0) / 0.50 rounds (net -0.50) | 127 mm / 201 t / 0 (0) / 0.00 rounds (net 0.00) END 318 mm OFF, -0 mm further from the hand | 796 mm / 19 t / 0 (1) / 0.41 rounds (net 0.27) | 997 mm / 21 t / 0 (0) / 0.50 rounds (net 0.50)
+  JITTER at his axis 120 ticks, within 2 mm: anywhere | hopping across the hand's way | hopping along it: 264 mm / 314 t / 0 (5) / 0.08 rounds (net 0.01) END 458 mm OFF, 1 mm further from the hand | 127 mm / 321 t / 0 (0) / 0.00 rounds (net 0.00) END 396 mm OFF, 2 mm further from the hand | 127 mm / 61 t / 0 (0) / 0.00 rounds (net -0.00)
+  JITTER at his axis 120 ticks, within 5 mm: anywhere | hopping across the hand's way | hopping along it: 264 mm / 314 t / 0 (5) / 0.08 rounds (net 0.01) END 458 mm OFF, 2 mm further from the hand | 127 mm / 321 t / 0 (0) / 0.00 rounds (net 0.00) END 396 mm OFF, 5 mm further from the hand | 127 mm / 61 t / 0 (0) / 0.00 rounds (net 0.00)
+  JITTER at his axis 120 ticks, within 20 mm: anywhere | hopping across the hand's way | hopping along it: 277 mm / 314 t / 0 (3) / 0.09 rounds (net -0.02) END 422 mm OFF, 8 mm further from the hand | 127 mm / 321 t / 0 (0) / 0.00 rounds (net 0.00) END 396 mm OFF, 21 mm further from the hand | 5641 mm / 61 t / 0 (119) / 3.14 rounds (net 0.00)
+  JITTER at his axis 120 ticks, within 50 mm: anywhere | hopping across the hand's way | hopping along it: 10115 mm / 309 t / 0 (6) / 5.72 rounds (net 2.49) END 344 mm OFF, 13 mm further from the hand | 6768 mm / 80 t / 0 (117) / 3.78 rounds (net 0.25) | 5778 mm / 61 t / 0 (119) / 3.22 rounds (net -0.00)
+margin 80 mm
+  PART 3, 50 mm past his axis then back to 50 mm short of it, held 0 | 3 | 10 ticks between: 1882 mm / 40 t / 0 (0) / 1.00 rounds (net -1.00) | 1882 mm / 40 t / 0 (0) / 1.00 rounds (net -1.00) | 1882 mm / 40 t / 0 (0) / 1.00 rounds (net -1.00)
+  PART 3, 50 mm past his axis then back to 70 mm short of it, held 0 | 3 | 10 ticks between: 1882 mm / 40 t / 0 (0) / 1.00 rounds (net -1.00) | 1882 mm / 40 t / 0 (0) / 1.00 rounds (net -1.00) | 1882 mm / 40 t / 0 (0) / 1.00 rounds (net -1.00)
+  PART 3, 50 mm past his axis then back to 80 mm short of it, held 0 | 3 | 10 ticks between: 768 mm / 15 t / 1 (1) / 0.37 rounds (net -0.00) | 1044 mm / 21 t / 1 (1) / 0.52 rounds (net -0.00) | 1687 mm / 35 t / 1 (1) / 0.89 rounds (net -0.00)
+  to a stop 50 mm past | on his axis | side to side 50 to 50 mm | on through to 0.35 m past: 1004 mm / 21 t / 0 (0) / 0.50 rounds (net -0.50) | 127 mm / 201 t / 0 (0) / 0.00 rounds (net 0.00) END 318 mm OFF, -0 mm further from the hand | 201 mm / 209 t / 0 (0) / 0.07 rounds (net -0.07) END 489 mm OFF, 79 mm further from the hand | 1002 mm / 22 t / 0 (0) / 0.50 rounds (net 0.50)
+  JITTER at his axis 120 ticks, within 2 mm: anywhere | hopping across the hand's way | hopping along it: 264 mm / 314 t / 0 (5) / 0.08 rounds (net 0.01) END 458 mm OFF, 1 mm further from the hand | 127 mm / 321 t / 0 (0) / 0.00 rounds (net 0.00) END 396 mm OFF, 2 mm further from the hand | 127 mm / 61 t / 0 (0) / 0.00 rounds (net -0.00)
+  JITTER at his axis 120 ticks, within 5 mm: anywhere | hopping across the hand's way | hopping along it: 264 mm / 314 t / 0 (5) / 0.08 rounds (net 0.01) END 458 mm OFF, 2 mm further from the hand | 127 mm / 321 t / 0 (0) / 0.00 rounds (net 0.00) END 396 mm OFF, 5 mm further from the hand | 127 mm / 61 t / 0 (0) / 0.00 rounds (net 0.00)
+  JITTER at his axis 120 ticks, within 20 mm: anywhere | hopping across the hand's way | hopping along it: 277 mm / 314 t / 0 (3) / 0.09 rounds (net -0.02) END 422 mm OFF, 8 mm further from the hand | 127 mm / 321 t / 0 (0) / 0.00 rounds (net 0.00) END 396 mm OFF, 21 mm further from the hand | 127 mm / 61 t / 0 (0) / 0.00 rounds (net 0.00)
+  JITTER at his axis 120 ticks, within 50 mm: anywhere | hopping across the hand's way | hopping along it: 7639 mm / 128 t / 0 (6) / 4.30 rounds (net -1.29) | 127 mm / 321 t / 0 (0) / 0.00 rounds (net 0.00) END 396 mm OFF, 54 mm further from the hand | 5778 mm / 61 t / 0 (119) / 3.22 rounds (net -0.00)
+
+ ✓  unit  tests/zz_side5.test.ts (1 test) 2220ms
+     ✓ side3  2219ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  14:19:34
+   Duration  3.24s (transform 688ms, setup 0ms, import 837ms, tests 2.22s, environment 0ms)
+

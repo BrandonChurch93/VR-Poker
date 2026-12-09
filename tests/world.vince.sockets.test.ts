@@ -10,10 +10,10 @@ describe("B1724 / B2765 / B2802 Vince brow-to-lid socket & fold fill (both tiers
     expect(tint![1]).toBeGreaterThan(tint![0]);
   });
 
-  it("sets Vince rough feltStrength = 0.161 (0.52x) and film feltStrengthFilm = 0.205 (0.66x) to clear all B2765 (2) floors", () => {
+  it("sets Vince rough feltStrength = 0.419 and film feltStrengthFilm = 0.533 (carried by B4244 in ace54397a)", () => {
     const vince = lights.MEN_SKIN_GRADE.vince;
-    expect(vince.feltStrength).toBe(0.161);
-    expect(vince.feltStrengthFilm).toBe(0.205);
+    expect(vince.feltStrength).toBe(0.419);
+    expect(vince.feltStrengthFilm).toBe(0.533);
   });
 
   it("exports B2765 (2) / B2802 lid-fold floors and rejects failing fold, brow-step, and over-disc readings on both tiers", () => {

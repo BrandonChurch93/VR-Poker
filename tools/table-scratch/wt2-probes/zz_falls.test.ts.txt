@@ -1,0 +1,48 @@
+import { it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx, type Thing, type Vec3, type World } from "../src/core/world";
+import { HAND, SEATS, system } from "../src/scenes/table";
+
+const clock = clockNumbers();
+const P: Vec3 = [SEATS.Vince.at[0] + 0.296 * SEATS.Vince.facing[0], 1.283, SEATS.Vince.at[1] + 0.296 * SEATS.Vince.facing[1]];
+const run = (from: Vec3, step: Vec3) => {
+  const world: World = emptyWorld(config, config.seed);
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+  system.init(world, ctx);
+  let tick = 0;
+  const go = (n = 1) => { for (let i = 0; i < n; i++, tick++) { world.tick = tick; system.step(world, stillInputs(tick, config), tick, ctx); } };
+  go(3);
+  const t = world.things.list.find((g) => g.kind === "keys") as Thing;
+  const o = HAND.gripOffset;
+  const at: Vec3 = [from[0] - o[0] - 20 * step[0], from[1] - o[1] - 20 * step[1], from[2] - o[2] - 20 * step[2]];
+  world.hands.right.pinch = 1;
+  world.hands.right.holds = t.id;
+  for (let i = 0; i < 20; i++) {
+    at[0] += step[0]; at[1] += step[1]; at[2] += step[2];
+    world.hands.right.wrist = { p: [at[0], at[1], at[2]], q: [0, 0, 0, 1] };
+    go(1);
+  }
+  world.hands.right.pinch = 0;
+  world.hands.right.holds = null;
+  (globalThis as any).__falls = [];
+  go(1);
+  const falls = (globalThis as any).__falls as { ticks: number; slow: number; air: number; end: string; v: number; still: number }[];
+  (globalThis as any).__falls = [];
+  return falls.map((f) => ({ ...f }));
+};
+it("falls", () => {
+  const out: string[] = [];
+  let ticks = 0, slow = 0, air = 0, n = 0, still = 0;
+  for (const idx of [566, 563, 0, 397, 564, 146]) {
+    const h = Math.floor(idx / 48), ri = Math.floor((idx % 48) / 12), a = idx % 12;
+    const rad = [0.05, 0.1, 0.2, 0.3][ri]!;
+    const from: Vec3 = [P[0] + rad * Math.cos((a * Math.PI) / 6), 1.0 + 0.05 * h, P[2] + rad * Math.sin((a * Math.PI) / 6)];
+    for (const [how, step] of [["still", [0, 0, 0]], ["5 mm down", [0, -0.005, 0]], ["5 mm toward the middle", [0.005, 0, 0]], ["20 mm toward the middle", [0.02, 0, 0]]] as [string, Vec3][]) {
+      const f = run(from, step);
+      for (const g of f) { ticks += g.ticks; slow += g.slow; air += g.air; still += g.still; n++; }
+      out.push(`place ${idx}, ${how}: ${f.length} falls, ${f.reduce((s, g) => s + g.ticks, 0)} ticks: ` + f.map((g) => `${g.v.toFixed(2)} m/s ${g.ticks}t (air ${g.air}, slow ${g.slow}, still ${g.still}) ${g.end.slice(0, 44)}`).join(" | "));
+    }
+  }
+  console.log("ZZF\n" + out.join("\n") + `\nSUM ${n} falls, ${ticks} ticks, in the air ${air}, slow ${slow}, wholly still ${still}`);
+}, 600000);

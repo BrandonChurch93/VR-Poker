@@ -1038,6 +1038,41 @@ def main():
         q_v = (1 - q_s) * pn[np.array(spread_rows)] + q_s * q_to
         pn[np.array(spread_rows)] = q_v / np.maximum(np.linalg.norm(q_v, axis=1), 1e-12)[:, None]
         report["tongueSpread"]["normalsToTop"] = {"share": q_s, "toward": [round(float(x), 3) for x in q_to], "pointsTurned": len(spread_rows)}
+    # rowNormals {part: share} (B3214 (5)(a): "three or four narrow grey slats with black slots" at the upper row's left end): each crown of
+    # a row is lit by its own corners' normals, so a back tooth seen from the side runs from black at its far corner to pale at its near one,
+    # tooth after tooth. With `rowNormals` the named row's points that face outward take, by `share`, the row's own outward direction at
+    # their place (the arch read as half an ellipse through the row's points: across (x - middle) / A^2, front to back (z - back) / B^2),
+    # keeping their own up-and-down share; points that face the tongue keep their own. A turn of the light, laid before normalsUp: no point
+    # moves and no stored colour changes. A dict by tier gives each tier its own; a part's value may be {"share", "from", "to"}: the share
+    # grows from none at z `from` to whole at `to` and behind. A fit without the knob is left as it was.
+    rn = fit.get("rowNormals")
+    if rn:
+        rn = rn.get(a.tier, rn) if isinstance(rn.get(a.tier), dict) else rn
+        said_rn = {}
+        for prt, shr in rn.items():
+            if prt in ("film", "rough"):
+                continue
+            ramp = shr if isinstance(shr, dict) else None; shr = float(ramp["share"]) if ramp else float(shr)
+            if not shr:
+                continue
+            sel = np.nonzero(pp == int(prt))[0]; Xs = np.concatenate([X, Qc])[sel].astype(float)
+            cx = 0.5 * (Xs[:, 0].min() + Xs[:, 0].max()); Ah = max(0.5 * (Xs[:, 0].max() - Xs[:, 0].min()), 1e-9); zb = Xs[:, 2].min(); Bd = max(Xs[:, 2].max() - zb, 1e-9)
+            out = np.stack([(Xs[:, 0] - cx) / Ah ** 2, np.zeros(len(sel)), (Xs[:, 2] - zb) / Bd ** 2], 1); out /= np.maximum(np.linalg.norm(out, axis=1), 1e-12)[:, None]
+            own = pn[sel]; faces_out = (own * out).sum(1) > 0.0; hor = np.linalg.norm(own[:, [0, 2]], axis=1)
+            # {"toward": [x, 0, z]} (B3269 (2): "the left end sinks into deep shade and stands as a blunt dark block"; "the last tooth's mean Lum at least 75"):
+            # the outward-facing points are turned toward this one direction (the front teeth's, [0, 0, 1]) in place of the row's own outward one, so that
+            # the back teeth stand in the front teeth's light; which points face outward is still read from the row's own outward direction.
+            if ramp and "toward" in ramp:
+                tw = np.array(ramp["toward"], float); tw[1] = 0.0; out = np.tile(tw / max(np.linalg.norm(tw), 1e-12), (len(sel), 1))
+            v = out * hor[:, None]; v[:, 1] = own[:, 1]
+            sh = np.full(len(sel), shr)
+            if ramp and "from" in ramp:  # {"share": s, "from": z, "to": z}: none at `from`, the whole share at `to` and behind it (the piece's own mm, 0 at the front teeth, as teethBackShade)
+                zt = np.clip((float(ramp["from"]) - piece["v"].astype(float)[sel, 2]) / (float(ramp["from"]) - float(ramp["to"])), 0, 1); sh = shr * zt * zt * (3 - 2 * zt)
+            v = (1 - sh)[:, None] * own + sh[:, None] * v; v /= np.maximum(np.linalg.norm(v, axis=1), 1e-12)[:, None]
+            faces_out &= sh > 0
+            pn[sel[faces_out]] = v[faces_out]
+            said_rn[str(prt)] = {"share": float(shr), **({"from": float(ramp["from"]), "to": float(ramp["to"])} if ramp and "from" in ramp else {}), **({"toward": [float(x) for x in ramp["toward"]]} if ramp and "toward" in ramp else {}), "points": int(len(sel)), "turned": int(faces_out.sum())}
+        report["rowNormals"] = said_rn
     # normalsUp (B1738 (3)): the upper row hangs with its faces to the front and down, away from the room's light,
     # so the game draws it 59 levels darker than the lower row from one colour (Vince, C6.21 tick 80, seat at 3x; the
     # two rows' stored colours differ by 2 levels). `normalsUp` {part: degrees} turns the named part's normals about
@@ -1150,6 +1185,27 @@ def main():
         hs_g = float(hs["bottom"]) + (float(hs["top"]) - float(hs["bottom"])) * hs_t
         pc[own5] *= hs_g[own5][:, None]
         report["hollowShade"] = {"top": float(hs["top"]), "bottom": float(hs["bottom"]), "fromMm": round(float(y0) * 1000, 1), "toMm": round(float(y1) * 1000, 1), "points": int(own5.sum())}
+    # hollowSides {"fromMm": a, "toMm": b, "cap": [r, g, b]} (B3080 (3), B3104, lead, Dec 7, 2026: "the three-cornered dark red piece at Vince's
+    # picture-left corner at the laugh is painted as part 5, the hollow ... no px of part 5 with red over 50 in the two corner boxes at the laugh's
+    # still"; off unless a fit names it): toward the two corners of the mouth the hollow's own colours (not the lip loop's copies) are brought down
+    # to `cap` (linear, before the texel, as hollowFloor's), a channel each: a point keeps its colour up to `fromMm` across from the hollow's
+    # middle (rest, the head's frame; the middle of its own points' reach across) and stands at min(its colour, cap) from `toMm` on, eased between.
+    # Laid after hollowShade, so that the lift B2296 (4) gave the hollow's floor stays at the middle, where the tongue and the lower row stand before
+    # it, and goes at the corners, where the cheek's wall and the floor beside the tongue are seen bare. MEASURED on VT28 (the room's still at the
+    # laugh's peak, lit beside unlit, pipeline/mouth/trials/hollowparts.py): the corner px with red over 50 are the hollow's own points, none the lip
+    # loop's copies; their paint is 162 to 217 red where the rest's is 86 to 150, and the light's share on the two groups is near alike. A dict by
+    # tier gives each tier its own.
+    if "hollowSides" in fit:
+        sd = fit["hollowSides"]; sd = sd.get(a.tier, sd) if isinstance(sd.get(a.tier), dict) else sd
+        own5 = np.concatenate([pp == 5, np.zeros(L, bool)]); xall = newP[n_old:n_old + n_new + L, 0].astype(float)
+        sd_cx = (xall[own5].min() + xall[own5].max()) / 2
+        sd_s = np.clip((np.abs(xall - sd_cx) - float(sd["fromMm"]) / 1000) / max((float(sd["toMm"]) - float(sd["fromMm"])) / 1000, 1e-9), 0, 1); sd_s = sd_s * sd_s * (3 - 2 * sd_s)
+        cap_c = np.array(sd["cap"], float) * gain / texel
+        was5 = pc[own5].copy()
+        pc[own5] = (1 - sd_s[own5])[:, None] * was5 + sd_s[own5][:, None] * np.minimum(was5, cap_c)
+        report["hollowSides"] = {"fromMm": float(sd["fromMm"]), "toMm": float(sd["toMm"]), "cap": [float(x) for x in sd["cap"]], "middleMm": round(float(sd_cx) * 1000, 1),
+                                 "points": int(own5.sum()), "pointsTouched": int((sd_s[own5] > 0).sum()), "pointsAtTheCap": int((sd_s[own5] >= 1).sum()),
+                                 "pointsBroughtDown": int((pc[own5] < was5 - 1e-12).any(1).sum())}
     # tongueDown {"back": g, "front": g} (B2396 (2), (3): both readers on sheet j34: "a lit salmon tongue with a hard edge
     # stands 14 to 31 px above the lower teeth against a flat dark hollow, where the copy of F1 shows no tongue shape at
     # all, only a soft dark hollow"): the tongue's own colours times a number that runs from `front` at the tongue's tip
@@ -1299,6 +1355,85 @@ def main():
         it = 5123
     prim["attributes"] = attrs
     prim["indices"] = rw.add(newF.reshape(-1, 1), "SCALAR", it, target=34963)
+    # lipsShapesSkinOnly (B3498 (b); off unless a fit names it, and a fit without it is left byte for byte as it was). The
+    # game finds a man's lips by a shape: every point of the head's draw that the shape moves more than half as far as the
+    # point it moves the most (src/scenes/sal/built/sip.ts, places.tool.ts, src/scenes/men/holds.tool.ts, cigarnight.tool.ts,
+    # glassnight.tool.ts: mouthRollUpper and mouthRollLower). The hollow's rim goes with the lip, so its points stood in
+    # those sets (Sal's film: 35 of 571 and 15 of 273) and drew the sets' means toward the inside of the mouth: the sip's
+    # glass stood 0.27 mm to the side of where the skin alone puts it. In the shapes named here the piece's points
+    # (_PART 1 to 5) get no step, so that a reader of the lips reads skin alone. MEASURED on the join's tree (0257ef0e6):
+    # the two shapes are named in no file of public/faces and in no source file but those readers; no face wears them.
+    lso = fit.get("lipsShapesSkinOnly")
+    if lso:
+        pc_rows = np.asarray(new_part).ravel().round().astype(int) != 0; said = {}
+        for nm_ in lso:
+            if nm_ in names:
+                si_ = names.index(nm_); new_shapes[si_] = np.array(new_shapes[si_], dtype=float)
+                far_ = np.linalg.norm(new_shapes[si_], axis=1); cut_ = far_.max() / 2
+                said[nm_] = {"piecePointsWithAStep": int((far_[pc_rows] > 0).sum()), "piecePointsOverHalfTheGreatest": int((far_[pc_rows] > cut_).sum()), "greatestMm": round(float(far_.max()) * 1000, 3)}
+                new_shapes[si_][pc_rows] = 0.0
+        report["lipsShapesSkinOnly"] = said
+    # laughLowerRow (B4038; a TRIAL; off unless a fit names it, and a fit without it is left byte for byte as it was):
+    # {"name": "sal_laughLowerRow", "atPose": {"<shape>": weight, ...}, "pitchDeg": b, "axisBehindFrontMm": d[, "rollDeg": a, "rollAtXMm": x]}.
+    # One more shape on the head's draw, the laugh's own, for the lower row: at weight 1 on the named pose (the laugh at its
+    # peak) the lower row and the jaw's side of the gum are turned as one stiff thing, the front teeth up, by b degrees about a
+    # level axis across the head, d mm behind the row's front at its tops' height (then a degrees about the line of sight
+    # through x, when named). No other point has a step in it: the skin, the lips' crest, the upper row, the tongue and the
+    # hollow stay. At a weight under 1 the step is the turn's step scaled (at 9 degrees a tooth is at most 0.3 percent short at
+    # weight 0.5). The game drives it; no face names it until the faces' owner adds it (the trial drives it by the weight of
+    # sal_laughUpperLip).
+    llr = fit.get("laughLowerRow")
+    if llr:
+        nm_new = llr.get("name", "sal_laughLowerRow")
+        if nm_new in names:
+            sys.exit(f"laughLowerRow: the head already carries a shape named {nm_new}")
+        Ppose = np.asarray(newP, float).copy()
+        for nm_, w_ in llr["atPose"].items():
+            if nm_ in names:
+                Ppose += float(w_) * np.asarray(new_shapes[names.index(nm_)], float)
+        npart_ = np.asarray(new_part).ravel().round().astype(int)
+        jaw_ = np.linalg.norm(np.asarray(new_shapes[names.index("jawOpen")], float), axis=1)
+        sel_ = (npart_ == 2) | ((npart_ == 4) & (jaw_ > 0.5 * float(np.median(jaw_[npart_ == 2]))))
+        row_ = Ppose[npart_ == 2]; b_ = np.radians(float(llr.get("pitchDeg", 0))); a_ = np.radians(float(llr.get("rollDeg", 0)))
+        piv_ = np.array([float(llr.get("rollAtXMm", 0)) * 0.001, row_[:, 1].max(), row_[:, 2].max() - float(llr.get("axisBehindFrontMm", 0)) * 0.001])
+        q_ = Ppose[sel_] - piv_
+        q1_ = np.stack([q_[:, 0], q_[:, 1] * np.cos(b_) + q_[:, 2] * np.sin(b_), -q_[:, 1] * np.sin(b_) + q_[:, 2] * np.cos(b_)], 1)
+        q2_ = np.stack([q1_[:, 0] * np.cos(a_) + q1_[:, 1] * np.sin(a_), -q1_[:, 0] * np.sin(a_) + q1_[:, 1] * np.cos(a_), q1_[:, 2]], 1)
+        d_new = np.zeros((len(newP), 3)); d_new[sel_] = q2_ - q_
+        # alongCrestMm [[x mm, lift mm], ...] (B4238, Sal's (B); off unless named): after the turn, each lower tooth as one whole thing
+        # (no tooth bends; a tooth is one joined lump of _PART 2) goes straight up by the table's lift at the tooth's own middle x
+        # at the pose, and each point of the jaw's side of the gum by the table's lift at its own x. The table is the rise of the
+        # lower lip's crest a head pair brought (measured by lowstrip.py's lines on the two fits), so the tops stand over the crest
+        # as they did before it.
+        ac_ = llr.get("alongCrestMm")
+        teeth_up_ = []
+        if ac_:
+            from scipy.sparse import coo_matrix as _coo
+            from scipy.sparse.csgraph import connected_components as _cc
+            xs_ = np.array([a for a, b in ac_], float); ys_ = np.array([b for a, b in ac_], float)
+            tf_ = np.asarray(newF)[(npart_[np.asarray(newF)] == 2).all(1)]
+            _, lump_ = _cc(_coo((np.ones(len(tf_) * 3), (tf_.reshape(-1), tf_[:, [1, 2, 0]].reshape(-1))), shape=(len(newP), len(newP))), directed=False)
+            posed_ = Ppose + d_new
+            for l_ in np.unique(lump_[npart_ == 2]):
+                m_ = (lump_ == l_) & (npart_ == 2); xm_ = 0.5 * (posed_[m_, 0].min() + posed_[m_, 0].max()) * 1000
+                up_ = float(np.interp(xm_, xs_, ys_, left=0.0, right=0.0)); d_new[m_, 1] += up_ * 0.001
+                teeth_up_.append([round(float(xm_), 2), round(up_, 3), int(m_.sum())])
+            g_ = sel_ & (npart_ == 4); d_new[g_, 1] += np.interp(posed_[g_, 0] * 1000, xs_, ys_, left=0.0, right=0.0) * 0.001
+            teeth_up_.sort()
+        new_shapes = list(new_shapes) + [d_new]; names = list(names) + [nm_new]
+        if shape_normals is not None:
+            shape_normals = list(shape_normals) + [None]
+        draw["mesh"].setdefault("extras", {})["targetNames"] = list(names)
+        if "weights" in draw["mesh"]:
+            draw["mesh"]["weights"] = list(draw["mesh"]["weights"]) + [0.0]
+        far_ = np.linalg.norm(d_new, axis=1)
+        report["laughLowerRow"] = {"name": nm_new, "atPose": llr["atPose"], "pitchDeg": float(llr.get("pitchDeg", 0)), "axisBehindFrontMm": float(llr.get("axisBehindFrontMm", 0)),
+                                   "rollDeg": float(llr.get("rollDeg", 0)), "rollAtXMm": float(llr.get("rollAtXMm", 0)),
+                                   "pointsWithAStep": int((far_ > 1e-9).sum()), "byPart": {int(p_): int(((far_ > 1e-9) & (npart_ == p_)).sum()) for p_ in np.unique(npart_)},
+                                   "greatestStepMm": round(float(far_.max()) * 1000, 3), "frontTopsUpMm": round(float(d_new[npart_ == 2][np.argmax(Ppose[npart_ == 2][:, 2]), 1]) * 1000, 3),
+                                   "shapesAfter": len(names)}
+        if ac_:
+            report["laughLowerRow"]["alongCrestMm"] = ac_; report["laughLowerRow"]["teethUp"] = teeth_up_
     prim["targets"] = [{"POSITION": rw.add_shape(d)} for d in new_shapes]
     if shape_normals is not None:
         zero = np.zeros((len(P), 3))

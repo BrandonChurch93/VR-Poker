@@ -1,0 +1,82 @@
+import { describe, it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx, type Pose, type Thing, type Vec3, type World } from "../src/core/world";
+import type { Card, SeatName } from "../src/game/events";
+import { FAN, FAN_ID, HAND, SEAT_NAMES, TABLE, cardOfThing, cardsAt, dealHands, deckCards, eyesOf, kindOf, spotOf, system } from "../src/scenes/table";
+import { startNight } from "../src/capture/worldtake";
+
+const clock = clockNumbers();
+const turn = (q: Pose["q"], v: Vec3): Vec3 => {
+  const [x, y, z, w] = q;
+  const tx = 2 * (y * v[2] - z * v[1]), ty = 2 * (z * v[0] - x * v[2]), tz = 2 * (x * v[1] - y * v[0]);
+  return [v[0] + w * tx + (y * tz - z * ty), v[1] + w * ty + (z * tx - x * tz), v[2] + w * tz + (x * ty - y * tx)];
+};
+const sub = (a: readonly number[], b: readonly number[]): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const len = (a: Vec3) => Math.hypot(a[0], a[1], a[2]);
+const ang = (a: Vec3, b: Vec3) => Math.acos(Math.max(-1, Math.min(1, (a[0] * b[0] + a[1] * b[1] + a[2] * b[2]) / (len(a) * len(b)))));
+const W = kindOf("card").size[0];
+const L = kindOf("card").size[2];
+/** A card's own z is its lower edge's way: the middle of its lower edge (its foot), and its two side edges' middles. */
+const foot = (t: Thing): Vec3 => { const d = turn(t.q, [0, 0, 1]); return [t.p[0] + (d[0] * L) / 2, t.p[1] + (d[1] * L) / 2, t.p[2] + (d[2] * L) / 2]; };
+const side = (t: Thing, s: number): Vec3 => { const d = turn(t.q, [1, 0, 0]); return [t.p[0] + (s * d[0] * W) / 2, t.p[1] + (s * d[1] * W) / 2, t.p[2] + (s * d[2] * W) / 2]; };
+const read = (fan: Thing[], eye: Vec3) => {
+  const a = foot(fan[0]), b = foot(fan[fan.length - 1]);
+  const m = fan[Math.floor(fan.length / 2)];
+  const flat = len(sub(a, b)) / W;
+  const seen = ang(sub(a, eye), sub(b, eye)) / ang(sub(side(m, -1), eye), sub(side(m, 1), eye));
+  let next = 0;
+  for (let i = 1; i < fan.length; i++) next = Math.max(next, len(sub(foot(fan[i]), foot(fan[i - 1]))));
+  const top = (t: Thing): Vec3 => { const d = turn(t.q, [0, 0, 1]); return [t.p[0] - (d[0] * L) / 2, t.p[1] - (d[1] * L) / 2, t.p[2] - (d[2] * L) / 2]; };
+  return { flat, seen, mid: m.p, far: len(sub(m.p, eye)), tops: len(sub(top(fan[0]), top(fan[fan.length - 1]))) / W, mids: len(sub(fan[0].p, fan[fan.length - 1].p)) / W };
+};
+const handsOf = (deck: readonly Card[]): Record<SeatName, Card[]> =>
+  Object.fromEntries(SEAT_NAMES.map((seat, s) => [seat, [0, 1, 2, 3, 4].map((n) => deck[n * SEAT_NAMES.length + s])])) as Record<SeatName, Card[]>;
+
+describe("zz", () => {
+  it("feet", () => {
+    const out: string[] = [];
+    const was = FAN.pivotM;
+    const values = (process.env.ZZV ?? "0.045,0.050,0.0543,0.058,0.0616,0.065,0.070,0.075,0.080,0.085,0.090").split(",").map(Number);
+    for (const v of values) {
+      (FAN as unknown as { pivotM: number }).pivotM = v;
+      // (a) the table alone, as tests/table.playerfan holds it: dealt, the fan in the left hand before the player.
+      const world: World = emptyWorld(config, config.seed);
+      const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+      system.init(world, ctx);
+      let tick = 0;
+      const step = (n = 1) => { for (let i = 0; i < n; i++, tick++) { world.tick = tick; system.step(world, stillInputs(tick, config), tick, ctx); } };
+      const end = dealHands(world.things, handsOf(deckCards(world.things).reverse().map(cardOfThing)), SEAT_NAMES, 0, clock, 1 / clock.tickHz);
+      step(end + 2);
+      const o = HAND.gripOffset;
+      const grip: Vec3 = [0, TABLE.feltY + 0.22, 0.42];
+      world.hands.left.wrist = { p: [grip[0] - o[0], grip[1] - o[1], grip[2] - o[2]], q: [0, 0, 0, 1] };
+      world.hands.left.holds = FAN_ID;
+      step(2);
+      const a = read(cardsAt(world.things, "fan", "You") as Thing[], eyesOf("You"));
+      // (b) a night of the page's own systems, the made-up player's own hands.
+      const n = startNight({ preset: (process.env.ZZP ?? "hand.whole") as "hand.before-draw", seed: config.seed, mode: "capture", autoplay: true });
+      const w = n.engine.world;
+      let b: ReturnType<typeof read> | null = null;
+      let bTick = -1;
+      let bMin = Infinity, bMax = 0, bTicks = 0;
+      const all: number[] = [];
+      for (let i = 0; i < 6000; i++) {
+        n.engine.step(1);
+        if (w.hands.left.holds !== FAN_ID && w.hands.right.holds !== FAN_ID) continue;
+        const fan = w.things.list.filter((t) => t.kind === "card" && t.data.seat === "You" && spotOf(t) === "fan").sort((x, y) => Number(x.data.slot) - Number(y.data.slot));
+        if (fan.length !== 5) continue;
+        const r = read(fan, w.head?.p ?? eyesOf("You"));
+        bTicks++;
+        all.push(r.seen);
+        bMin = Math.min(bMin, r.seen);
+        bMax = Math.max(bMax, r.seen);
+        if (b === null) { b = r; bTick = i; }
+      }
+      const arith = (2 * (v - L / 2) * Math.sin(2 * FAN.playerStep)) / W;
+      out.push(`  pivotM ${v.toFixed(4)}: by arithmetic ${arith.toFixed(3)}; the table alone: feet ${a.flat.toFixed(3)} of a card's width in the fan's own plane, ${a.seen.toFixed(3)} as the seat's eyes have it (the middle card ${a.far.toFixed(3)} m off), the middles ${a.mids.toFixed(3)}, the tops ${a.tops.toFixed(3)}; a night, the made-up player: ${b ? `${b.flat.toFixed(3)} in the plane; as the eyes have it ${bMin.toFixed(3)} to ${bMax.toFixed(3)} over ${bTicks} ticks held, the middle of them ${all.slice().sort((x, y) => x - y)[Math.floor(all.length / 2)].toFixed(3)} (first tick ${bTick}: ${b.seen.toFixed(3)}, ${b.far.toFixed(3)} m off)` : "the fan not in a hand in 6000 ticks"}`);
+    }
+    (FAN as unknown as { pivotM: number }).pivotM = was;
+    console.log("ZZFEET\n" + out.join("\n"));
+  }, 600000);
+});

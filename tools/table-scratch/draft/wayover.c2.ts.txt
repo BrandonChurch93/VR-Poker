@@ -1,0 +1,295 @@
+// A MAN'S CARD ON ITS WAY GOES OVER WHAT STANDS UNDER IT (the lead's B1206 (2c), Dec 5, 2026).
+//
+// A card of a man's fan goes between its place in his row and its place in his hand (cards.ts, `fanWayPose`:
+// the straight line, the turn by the way's own rule). In picture T each man's glass stands on that line.
+// MEASURED before, rough tier, the nights of seeds 2, 5 and 9 with the sound's list read
+// (kit/notes/cards-reach.json): card-ticks on the way with a point of the card over 2 mm inside a thing that
+// stood on the felt: Vince's cards in his glass 4,319, Sal's in his 3,173, Donnie's in a stack of his pile
+// 2,642; the deepest 32.4 mm.
+//
+// Here the way is a line pulled tight over what stands under it, walked at even speed:
+//   - seen from the side (how far across, how high) the card's middle goes from the row to the hand on the
+//     shortest line that is nowhere under what a thing asks for: where the card's own outline, turned as it
+//     is turned there, is over a standing thing's outline (or within WAY_BESIDE_M of it), its lowest corner
+//     is WAY_AIM_M or more over that thing's top;
+//   - the way is still FAN_WAY_TICKS ticks long and the card takes the same share of the line's length each
+//     tick, so a longer line is a longer step (the 60 mm step is measured by tests/table.wayover.test.ts);
+//   - the turn is the way's own, by the share of the ticks gone, as before;
+//   - the ends are where they are: where the card lies in the row or stands in the hand over a thing, or
+//     in it, the card goes straight up from that end, or comes straight down to it, and is over the thing
+//     between. No thing is left out for it: MEASURED with such things left out, the night of seed 5, rough,
+//     the list read, tick 25768: Vince's hand came over his glass in "show his cards" with his cards on
+//     their way down, the glass was dropped from the line on that tick, and card.12 went 71 mm in the tick
+//     and into the glass (19 card-ticks of his in his glass on the three nights);
+//   - with nothing under it the way is the straight line, to the last digit, as before.
+// Seen from above nothing changes: the card is over the same line on the felt.
+import type { Pose, Thing, Vec3 } from "../../core/world";
+import { hasKind, kindOf, qTurn, qUnit } from "./kinds";
+import { fanWayPose } from "./cards";
+import { footprintOf, gapBetween } from "./landing";
+import { TABLE, type Flat } from "./layout";
+
+/** The bar: a card on its way over a standing thing has its lowest corner this far over the thing's top, or more. */
+export const WAY_CLEAR_M = 0.01;
+/** What the line is laid for: the bar and 4 mm, for what lies between two of the places the line is read at. */
+export const WAY_AIM_M = 0.014;
+/** A card whose outline is this near a thing's outline, seen from above, counts as over it. */
+export const WAY_BESIDE_M = 0.004;
+/** A thing that stands less than this over the felt is not gone over (a bill, a card, the house card). */
+export const WAY_LOW_M = 0.004;
+/** The line is read at this many places between its ends. */
+const PLACES = 32;
+/** How far across (a share of the way) the card goes while it comes up over an end. */
+const END_M = 1e-4;
+/** Stacks of one pile: their middles within this of the pile's first, seen from above. */
+const PILE_M = 0.015;
+
+/** A thing that stands on the table, for a card's way: its outline from above, a circle round it, its top. */
+export interface Standing {
+  id: string;
+  poly: Flat[];
+  c: Flat;
+  r: number;
+  top: number;
+  /** A round thing that stands upright: its outline is the circle of `r` round `c`. */
+  round: boolean;
+}
+
+/**
+ * What stands on the table: every thing on it that nobody holds, cards and what lies lower than WAY_LOW_M
+ * left out. The stacks of one pile count once, with the pile's top.
+ */
+export const standingOf = (list: readonly Thing[]): Standing[] => {
+  const out: Standing[] = [];
+  for (const t of list) {
+    if (!t || !hasKind(t.kind) || t.kind === "card" || t.where !== "table" || t.heldBy !== null) continue;
+    if (Math.hypot(t.p[0], t.p[2]) > TABLE.radius) continue;
+    const k = kindOf(t.kind);
+    const upright = Math.abs(qTurn(qUnit(t.q), [0, 1, 0])[1]) > 0.99;
+    const top = t.p[1] + (upright ? k.size[1] : Math.max(k.size[0], k.size[1], k.size[2])) / 2;
+    if (top - TABLE.feltY < WAY_LOW_M) continue;
+    if (t.kind === "stack") {
+      const pile = out.find((o) => o.id.startsWith("stack") && Math.hypot(o.c[0] - t.p[0], o.c[1] - t.p[2]) <= PILE_M);
+      if (pile) {
+        if (top > pile.top) pile.top = top;
+        continue;
+      }
+    }
+    const poly = footprintOf(t);
+    const c: Flat = [t.p[0], t.p[2]];
+    const round = k.shape === "disc" && upright;
+    out.push({ id: t.id, poly, c, r: round ? k.size[0] / 2 : Math.max(...poly.map((p) => Math.hypot(p[0] - c[0], p[1] - c[1]))), top, round });
+  }
+  return out;
+};
+
+const CARD = kindOf("card").size;
+const CARD_REACH = Math.hypot(CARD[0], CARD[2]) / 2;
+const CORNERS: readonly Vec3[] = [
+  [-CARD[0] / 2, 0, -CARD[2] / 2],
+  [CARD[0] / 2, 0, -CARD[2] / 2],
+  [CARD[0] / 2, 0, CARD[2] / 2],
+  [-CARD[0] / 2, 0, CARD[2] / 2],
+];
+
+/** A card turned by `q` with its middle over `at`: its outline from above and how far its lowest corner is under its middle. */
+interface Sheet { poly: Flat[]; drop: number }
+const sheetAt = (q: Pose["q"], at: Flat): Sheet => {
+  const poly: Flat[] = [];
+  let drop = 0;
+  for (const corner of CORNERS) {
+    const c = qTurn(q, corner);
+    poly.push([at[0] + c[0], at[1] + c[2]]);
+    if (-c[1] > drop) drop = -c[1];
+  }
+  return { poly, drop };
+};
+
+/** How far a card's outline is from a standing thing's, seen from above; 0 where one is over the other. */
+const gapTo = (sheet: Flat[], o: Standing): number => {
+  if (!o.round) return gapBetween(sheet, o.poly);
+  // A circle: from its middle to the card's four edges, less its radius; 0 with the middle inside the card.
+  let least = Infinity;
+  let sign = 0;
+  let within = true;
+  for (let i = 0; i < 4; i++) {
+    const a = sheet[i]!;
+    const b = sheet[(i + 1) % 4]!;
+    const ex = b[0] - a[0];
+    const ez = b[1] - a[1];
+    const px = o.c[0] - a[0];
+    const pz = o.c[1] - a[1];
+    const side = ex * pz - ez * px;
+    if (side !== 0) {
+      if (sign === 0) sign = Math.sign(side);
+      else if (Math.sign(side) !== sign) within = false;
+    }
+    const len = ex * ex + ez * ez;
+    const f = len > 0 ? Math.min(1, Math.max(0, (px * ex + pz * ez) / len)) : 0;
+    const d = Math.hypot(px - ex * f, pz - ez * f);
+    if (d < least) least = d;
+  }
+  return within ? 0 : Math.max(0, least - o.r);
+};
+
+/** The line seen from the side: [how far across, how high], from the row to the hand. */
+type Side = [number, number];
+
+/** The shortest line from the first point to the last that is nowhere under a point between: the upper outline. */
+const pulledTight = (points: readonly Side[]): Side[] => {
+  const hull: Side[] = [];
+  for (const p of points) {
+    while (hull.length >= 2) {
+      const a = hull[hull.length - 2]!;
+      const b = hull[hull.length - 1]!;
+      // b is under the line from a to p (or on it): it is not a corner of the outline.
+      if ((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]) >= 0) hull.pop();
+      else break;
+    }
+    hull.push(p);
+  }
+  return hull;
+};
+
+/** How far along the line (its length from the start) the place `across` lies; the line's corners in `line`, their lengths in `lens`. */
+const lengthAt = (line: readonly Side[], lens: readonly number[], across: number): number => {
+  for (let i = 1; i < line.length; i++) {
+    const a = line[i - 1]!;
+    const b = line[i]!;
+    if (across <= b[0] || i === line.length - 1) {
+      const span = b[0] - a[0];
+      return lens[i - 1]! + (span > 1e-12 ? Math.min(1, Math.max(0, (across - a[0]) / span)) : 1) * (lens[i]! - lens[i - 1]!);
+    }
+  }
+  return 0;
+};
+
+/**
+ * A fan card on its way, gone over what stands under it: as `fanWayPose` (cards.ts) in every word of its call,
+ * with `standing` (from `standingOf`) the things to go over. The same pose as `fanWayPose` when nothing of
+ * `standing` is under the way.
+ */
+export const fanWayOver = (row: Pose, inHand: Pose, share: number, holdL: Readonly<Vec3>, open: boolean, standing: readonly Standing[]): Pose => {
+  const straight = fanWayPose(row, inHand, share, holdL, open);
+  const s = Math.min(1, Math.max(0, share));
+  if (s <= 0 || s >= 1 || standing.length === 0) return straight;
+  const laid = lineOf(row, inHand, holdL, open, standing);
+  return laid ? { p: walked(laid, row.p, inHand.p, s), q: straight.q } : straight;
+};
+
+/** The card's middle at the share `s` of the line's length, from where it lies (`from`) to the hand (`to`). */
+const walked = (laid: Laid, from: Readonly<Vec3>, to: Readonly<Vec3>, s: number): Vec3 => {
+  const { line, lens } = laid;
+  const gone = s * lens[lens.length - 1]!;
+  let i = 1;
+  while (i < line.length - 1 && lens[i]! < gone) i += 1;
+  const a = line[i - 1]!;
+  const b = line[i]!;
+  const span = lens[i]! - lens[i - 1]!;
+  const f = span > 1e-12 ? (gone - lens[i - 1]!) / span : 1;
+  const u = (a[0] + (b[0] - a[0]) * f) / laid.far;
+  return [from[0] + (to[0] - from[0]) * u, a[1] + (b[1] - a[1]) * f, from[2] + (to[2] - from[2]) * u];
+};
+
+/** A card that has this share of its way from the hand left, or more, is drawn as it is: it is still at the hand. */
+const RIDE_AT_HAND = 0.999;
+
+/**
+ * A CARD THAT LEFT THE HAND ON A PATH with some of its way from the hand still on it (cards.ts, `rideWayPose`:
+ * a fold, a discard, a gather out of the hand), gone over what stands under it. `pose` is where `rideWayPose`
+ * draws it with `share` of the way left, `inHand` where it stood in the hand, `turnAt` its turn at a share
+ * of the way. It is on the straight line from the hand to where it would lie with none of the way left (the
+ * line from the hand through where it is now, as far again as the way that is left says); that line is
+ * pulled tight over what stands under it and walked by the same share, as a card of the row's is
+ * (`fanWayOver`). The turn is `pose`'s. The same pose with nothing under the line.
+ */
+export const rideWayOver = (pose: Pose, inHand: Pose, share: number, turnAt: (share: number) => Pose["q"], standing: readonly Standing[]): Pose => {
+  const s = Math.min(1, Math.max(0, share));
+  if (s <= 0 || s >= RIDE_AT_HAND || standing.length === 0) return pose;
+  const k = 1 / (1 - s);
+  const lie: Vec3 = [inHand.p[0] + (pose.p[0] - inHand.p[0]) * k, inHand.p[1] + (pose.p[1] - inHand.p[1]) * k, inHand.p[2] + (pose.p[2] - inHand.p[2]) * k];
+  const laid = layLine({ p: lie, q: turnAt(0) }, inHand, turnAt, standing);
+  return laid ? { p: walked(laid, lie, inHand.p, s), q: pose.q } : pose;
+};
+
+/** A way's line seen from the side, its corners' lengths from the start, how far across it goes. */
+interface Laid { line: Side[]; lens: number[]; far: number }
+/** The last lines laid, by what they were laid from: a hand that holds still asks for the same line each frame. */
+const KEPT = 8;
+const kept: { key: number[]; laid: Laid | null }[] = [];
+let keptNext = 0;
+
+/** The line for a way, or null where the way is the straight one. Kept from one call to the next. */
+const lineOf = (row: Pose, inHand: Pose, holdL: Readonly<Vec3>, open: boolean, standing: readonly Standing[]): Laid | null => {
+  // What stands, as one number each for where and how high: a thing that moved is another line.
+  let where = standing.length;
+  let high = 0;
+  for (const o of standing) {
+    where += o.c[0] * 1.37 + o.c[1] * 2.11;
+    high += o.top;
+  }
+  const key = [where, high, row.p[0], row.p[1], row.p[2], row.q[0], row.q[1], row.q[2], row.q[3], inHand.p[0], inHand.p[1], inHand.p[2], inHand.q[0], inHand.q[1], inHand.q[2], inHand.q[3], holdL[0], holdL[1], holdL[2], open ? 1 : 0];
+  for (const k of kept) if (k.key.every((v, n) => v === key[n])) return k.laid;
+  const laid = layLine(row, inHand, (at) => fanWayPose(row, inHand, at, holdL, open).q, standing);
+  kept[keptNext] = { key, laid };
+  keptNext = (keptNext + 1) % KEPT;
+  return laid;
+};
+
+/** The line from where the card lies (`row`) to where it stands in the hand (`inHand`), with its turn at each share of the way from `turnAt`. */
+const layLine = (row: Pose, inHand: Pose, turnAt: (share: number) => Pose["q"], standing: readonly Standing[]): Laid | null => {
+  const dx = inHand.p[0] - row.p[0];
+  const dz = inHand.p[2] - row.p[2];
+  const far = Math.hypot(dx, dz);
+  if (!(far > 1e-6)) return null;
+  const flatAt = (u: number): Flat => [row.p[0] + dx * u, row.p[2] + dz * u];
+  // The things near the line on the felt.
+  const reach = CARD_REACH + WAY_BESIDE_M;
+  const near = standing.filter((o) => {
+    const t = Math.min(1, Math.max(0, ((o.c[0] - row.p[0]) * dx + (o.c[1] - row.p[2]) * dz) / (far * far)));
+    return Math.hypot(o.c[0] - (row.p[0] + dx * t), o.c[1] - (row.p[2] + dz * t)) <= o.r + reach;
+  });
+  if (near.length === 0) return null;
+  const rise = inHand.p[1] - row.p[1];
+  // Which share of the ticks the card is at each place of the line: the place's own share at first, then
+  // by the line's length up to it. The line is laid twice, the second time with the turns of the first.
+  let when: number[] = Array.from({ length: PLACES + 1 }, (_, j) => j / PLACES);
+  let line: Side[] = [[0, row.p[1]], [far, inHand.p[1]]];
+  let lens: number[] = [0, Math.hypot(far, rise)];
+  let lifted = false;
+  for (let lay = 0; lay < 2; lay++) {
+    // What each place asks for: where the card is over a thing (or beside it), its lowest corner over the top.
+    const asks: number[] = when.map((at, j) => {
+      const here = flatAt(j / PLACES);
+      let sheet: Sheet | null = null;
+      let ask = -Infinity;
+      for (const o of near) {
+        if (Math.hypot(o.c[0] - here[0], o.c[1] - here[1]) > o.r + reach) continue;
+        sheet ??= sheetAt(turnAt(at), here);
+        const need = o.top + WAY_AIM_M + sheet.drop;
+        if (need > ask && gapTo(sheet.poly, o) <= WAY_BESIDE_M) ask = need;
+      }
+      return ask;
+    });
+    // A place asks for what the places next to it ask for too: the card is not under it between two of them.
+    // The ends are where they are; what is asked for at an end is met straight over it (the card comes up
+    // off the felt, or down into the hand, before it goes across).
+    const points: Side[] = [];
+    lifted = false;
+    for (let j = 0; j <= PLACES; j++) {
+      const plain = row.p[1] + rise * (j / PLACES);
+      const ask = Math.max(asks[Math.max(0, j - 1)]!, asks[j]!, asks[Math.min(PLACES, j + 1)]!);
+      if (ask > plain) lifted = true;
+      if (j === 0) points.push([0, plain], [far * END_M, Math.max(plain, ask)]);
+      else if (j === PLACES) points.push([far * (1 - END_M), Math.max(plain, ask)], [far, plain]);
+      else points.push([(far * j) / PLACES, Math.max(plain, ask)]);
+    }
+    if (!lifted) break;
+    line = pulledTight(points);
+    lens = [0];
+    for (let i = 1; i < line.length; i++) lens.push(lens[i - 1]! + Math.hypot(line[i]![0] - line[i - 1]![0], line[i]![1] - line[i - 1]![1]));
+    const whole = lens[lens.length - 1]!;
+    when = when.map((_, j) => lengthAt(line, lens, (far * j) / PLACES) / whole);
+  }
+  return lifted ? { line, lens, far } : null;
+};

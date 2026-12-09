@@ -11,20 +11,20 @@ Order: 1 = beds, 2 = key events, 3 = life and secondary. Every take a row names 
 | Group | Sounds | Calls | Seconds | Credits |
 |---|---|---|---|---|
 | Always there | 10 | 11 | 149.0 | 5,960 |
-| Cards and money | 19 | 21 | 89.0 | 3,560 |
+| Cards and money | 20 | 22 | 89.5 | 3,580 |
 | Drinks and glass | 19 | 26 | 90.0 | 3,600 |
 | Fire and smoke | 9 | 9 | 36.0 | 1,440 |
 | Snacks, dice and small things | 14 | 15 | 58.0 | 2,320 |
 | The room and the men's clothes | 11 | 11 | 51.0 | 2,040 |
 | Hands on the men | 6 | 6 | 23.0 | 920 |
 | The buy menu and what it sells | 44 | 52 | 195.5 | 7,820 |
-| All sound effects | 132 | 151 | 691.5 | 27,660 |
+| All sound effects | 133 | 152 | 692.0 | 27,680 |
 
 | Order | Sounds | Calls | Seconds | Credits |
 |---|---|---|---|---|
 | 1 | 6 | 6 | 114.0 | 4,560 |
 | 2 | 70 | 87 | 345.0 | 13,800 |
-| 3 | 56 | 58 | 232.5 | 9,300 |
+| 3 | 57 | 59 | 233.0 | 9,320 |
 
 ## Music: none of it is generated
 
@@ -77,6 +77,7 @@ Any of them can be swapped for a file Brandon supplies.
 | `money.handle` | 3 | perf | 4 | 1 | 3 | the bills in a hand | a stack picked up, counted or riffled with a thumb | paper bills flicked and riffled with a thumb | crisp new-bill snapping that sounds staged | 160 |
 | `money.jacket` | 3 | perf | 5 | 1 | 2 | the man's jacket | a man pulls more cash from inside his jacket | a hand going inside a jacket, cloth and lining moving, paper coming out | zippers, velcro | 200 |
 | `table.knock` | 2 | perf | 5 | 1 | 4 | the player's or a man's knuckles | a check: two knuckles on the table | two knuckles rapping twice on a felt-covered wooden table: low and woody | a door knock, hollow box | 200 |
+| `table.fingertap` | 3 | one | 0.5 | 1 | 1 | Donnie's two fingers on the rail | each knock of Donnie's drumming (the script's row F1.44, "drumming on the table with two fingers"; his business `drum the rail`): one tap on the rail at each of its six knock marks | one fingertip tapped once on the padded leather rail of a card table: one light, dull tap | a knuckle knock, a drum, bare wood, a fingernail click, more than one tap | 20 |
 | `keys.drop` | 2 | perf | 4 | 1 | 2 | the car keys | the car keys dropped on the pile for a last hand | a small ring of 1980s metal car keys landing on paper money on felt: a short jingle and stop | a big janitor ring, a modern key fob beep | 160 |
 | `keys.handle` | 3 | perf | 4 | 1 | 2 | the car keys | keys picked up, shaken or dropped on the floor | a few keys jingling in a hand | sleigh bells | 160 |
 | `table.slap` | 3 | perf | 4 | 1 | 3 | a man's palm on the rail | Sal makes a point; a man laughs and hits the table | an open palm on the padded leather rail of a card table | a hard slap on bare wood, a drum | 160 |

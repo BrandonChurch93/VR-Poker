@@ -1,0 +1,97 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ |unit| tests/sound.thirdhold.test.ts (4 tests) 120ms
+ ✓ |unit| tests/sound.thirdbuy.test.ts (10 tests) 4587ms
+     ✓ a take with a hole: exit 3; the ledger's row and the record say so; a fourth buy is refused; the repo's own files are not written  1334ms
+     ✓ a take with no hole: exit 0, the ledger's row says the checks passed, and the plan reads the first take as bought  792ms
+     ✓ refused with nothing written: a row the lead did not name; no reason; the third buy beside another kind of call  2265ms
+ ✓ |unit| tests/livesound.held.test.ts (3 tests) 256ms
+ ✓ |unit| tests/sound.ship.test.ts (16 tests) 16662ms
+     ✓ a sound of one piece: both sets decode, hold the source's length and sound where it does  824ms
+     ✓ a row of several pieces: each piece's file is read back against its own cut of the source  1753ms
+     ✓ a take whose checks did not pass ships nothing (the lead, Dec 2, 2026, 1:31 AM MT)  730ms
+     ✓ a row bought one event a call: no row ships with fewer pieces than it keeps; its pieces ship within 1 dB of each other, each with its length and brightness (M15)  2292ms
+     ✓ a loop: the file that ships, wrapped or not, is read back against what it should hold  1116ms
+     ✓ a loop whose whole take fails only its two ends ships the stretch that passes, crossfaded, proven on both files, and is named to listen to first (kit/addenda/008, section 3.3)  1744ms
+     ✓ a voice cut: both sets are read back against the cut  711ms
+     ✓ a take that is turned down: the source is its cut in a folder named cuts, of the piece's length, at the level that ships  1948ms
+     ✓ a row of several pieces: one cut a piece, named <row>.piece<N>.wav, each with its two fades and of its piece's length  2984ms
+     ✓ a loop: the cut is the loop alone, of the loop's length, and a row shipped again leaves no cut of an earlier run behind  1286ms
+     ✓ a line: the cut under audio/voice/cuts is the source while it ships at its own level  834ms
+ ❯ |unit| tests/tools.sampler.test.ts (40 tests | 1 failed) 19681ms
+     ✓ one sampler for each group with a kept sound, numbered in the order of the groups 3ms
+     ✓ those to listen to first come first, in the list's order; then the rest by row and piece 1ms
+     ✓ the file played is the shipped one of the first set; a loop plays its stretch once 1ms
+     ✓ nothing that does not ship is in a sampler: a row without an item, a line, a group with nothing kept 1ms
+     ✓ the names are those of export.files.soundSampler 1ms
+     ✓ every group with a kept sound has one, in the order of sound/sounds.json, and no other 1ms
+     ✓ every shipped sound of a group is in its sampler once, and nothing that is not shipped 19ms
+     ✓ those the list names to listen to first are the head of each sampler, in the list's order 12ms
+     ✓ every card and every start is on a whole frame; no sound runs past its card 2ms
+     ✓ one gain for the whole video: the differences between the sounds are kept, and a bed is set by the mix  2303ms
+     ✓ a bed is levelled by the list's loudness of its piece, as in the take's mix; a list's number that is not of the sound as played is left out and named  3008ms
+     ✓ the opening card and the record say what was reached: the loudness, the gain, held by the peak, the beds 3ms
+     ✓ takes nothing off while the peak read back holds, and the overshoot with a margin when it does not 0ms
+     ✓ lowers the one gain of the whole sound until the peak read back after the coder is at or under the limit 208ms
+     ✓ the tool's words are the block that runs on, and the next card says whose words it carries on 1ms
+     ✓ the cards after the first take what the first could not hold, in order, until nothing is left 1ms
+     ✓ a sound with more cards is up for the least time of each of them; its time is shared among them to the frame 2ms
+     ✓ drawn by the real card drawer: every word of a long note is on the sound's cards, in order, and no card is shortened  2768ms
+     ✓ the samplers of the sounds that ship today: no card is shortened and every note is whole on its cards  9508ms
+     ✓ holds the eight delivered names and the ninth, with the sounds that ship today 3ms
+     ✓ gives a group the same number whichever other groups have kept sounds 4ms
+     ✓ fails when a new group would take a number: it has none until one is written for it 1ms
+     ✓ fails when two samplers would share a number, and when a number is not a whole number from 1 to 99 1ms
+     ✓ finds a held row: a row of the group with no piece in the list of what ships 0ms
+     × reads what a held row cost and which check it failed from the ledger's text 12ms
+     ✓ writes the row's words from the ledger alone: waiting, the check, the cost 1ms
+     ✓ draws one card for them, at the end, with every row named, and says so on the opening card 1ms
+     ✓ with the sounds that ship today: the shop's two held rows, read from the ledger, and none in the seven delivered groups 57ms
+     ✓ names the bought take on a card's foot where the list names one, and only there 6ms
+     ✓ has one line a card in the order played, with the numbers of the record, and the silent card last 4ms
+     ✓ is named Sound Sampler 11 - Remade Pieces and holds the seven named pieces, each once, in the order named 3ms
+     ✓ stops on a named piece that does not ship, and on a piece named twice 1ms
+     ✓ every card's foot names the file the piece was made from, and the opening card says what the film is 1ms
+     ✓ plays the pieces named, by name and in the list's order, each with the line of its record; no finder by the take's name 1ms
+     ✓ a piece with no line stops the tool: it names the piece, writes no line of its own and makes nothing 2ms
+     ✓ drawn by the real card drawer: a line that fits is on its card whole, character for character; a line too long stops the tool, which names the piece and how many characters fit  1078ms
+     ✓ the checks: every piece is one of the seven by name, every card shows its line whole, and the line is the record's character for character 160ms
+     ✓ the seven of tonight's rows, with made-up lines as long as a card is asked to hold: every card holds its line whole; with no line the tool stops and names all seven  420ms
+     ✓ M76: an answer of the blind tool that describes no sound is not printed; the card says so in the manager's words, and which answers those are is the record's mark or the tool's list, never read off the words 75ms
+     ✓ knows a take bought on a note by its name, and nothing else as one 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/tools.sampler.test.ts > the rows of a group with no kept file (M48): found by the tool, named on one silent card > reads what a held row cost and which check it failed from the ledger's text
+AssertionError: expected { Object (calls, takes, ...) } to deeply equal { Object (calls, takes, ...) }
+
+- Expected
++ Received
+
+@@ -9,6 +9,8 @@
+      2,
+      4,
+    ],
+    "remakes": 1,
+    "takes": 1,
++   "thirds": 0,
++   "thirdsFailed": 0,
+  }
+
+ ❯ tests/tools.sampler.test.ts:530:37
+    528|     expect(csvRows('a,"b, c",d\n"e ""f""",g\n')).toEqual([["a", "b, c"…
+    529|     const costs = heldCostsOf(ledger, ["cards.lost", "nobody"]);
+    530|     expect(costs.get("cards.lost")).toEqual({ calls: 2, takes: 1, rema…
+       |                                     ^
+    531|     expect(costs.get("nobody")!.calls).toBe(0);
+    532|     expect(() => heldCostsOf("a,b\n1,2\n", ["x"])).toThrow(/no column/…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 72 passed (73)
+   Start at  13:03:06
+   Duration  20.43s (transform 1.60s, setup 0ms, import 2.40s, tests 41.31s, environment 1ms)
+

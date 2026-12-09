@@ -1,0 +1,231 @@
+{
+ "what": "The black slivers between the upper lip and the upper teeth at the laugh's still (reader ka7 on sheet m290; lead's B4116), counted by the reader's rule and given to the triangle in front at each px; see the tool's own text.",
+ "theRow": "0 px under 0.40 of the lip's Lum at the junction of lip and teeth at this frame, both tiers",
+ "commit": "cbdc24e29fb4eda942137105514cc0947ddad431",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "thePair": {
+  "film": {
+   "blob": "ef76410c0cba3bf5b3345e9a9ae606b54948b41c",
+   "bytes": 9990576
+  },
+  "rough": {
+   "blob": "bccde0a3234853d324caaf8312631cbfdc6f3105",
+   "bytes": 3540812
+  }
+ },
+ "still": {
+  "spec": "dark_line.onf4a01da7.json",
+  "boxOfTheStill": [
+   440,
+   720,
+   430,
+   500
+  ],
+  "w": 1280,
+  "h": 720
+ },
+ "tiers": {
+  "film": {
+   "columnsWithUpperTeethUnderTheLip": 213,
+   "sliverPx": 0,
+   "sliverColumns": 0,
+   "leastLum": null,
+   "sliverPxByKind": {},
+   "pxBetweenTheLipsEdgeAndTheToothsTopByKind": {},
+   "rowsOfTheToothsTopTheLipHides": {
+    "without": {
+     "columns": 213,
+     "median": 12.0,
+     "least": 1
+    }
+   },
+   "theTrianglesOfThePxBetween": [],
+   "upperTeethPxHere": 5351,
+   "inThePagesPaint": 4889,
+   "both": 4889,
+   "barPx": 0,
+   "met": true
+  },
+  "rough": {
+   "columnsWithUpperTeethUnderTheLip": 215,
+   "sliverPx": 60,
+   "sliverColumns": 37,
+   "leastLum": 0.9,
+   "sliverPxByKind": {
+    "skin at the line (its edge triangles)": 10,
+    "the mouth's piece: mouth_interior (part 5)": 35,
+    "skin before the line": 15
+   },
+   "pxBetweenTheLipsEdgeAndTheToothsTopByKind": {
+    "the mouth's piece: mouth_interior (part 5)": 41
+   },
+   "rowsOfTheToothsTopTheLipHides": {
+    "withASliver": {
+     "columns": 37,
+     "median": 8.0,
+     "least": 0
+    },
+    "without": {
+     "columns": 178,
+     "median": 12.0,
+     "least": 0
+    }
+   },
+   "theTrianglesOfThePxBetween": [
+    {
+     "triangle": 9436,
+     "points": [
+      {
+       "point": 2622,
+       "kind": "mouth_interior",
+       "px": [
+        542.1,
+        474.1
+       ],
+       "upAtTheLaughMm": 4.47,
+       "ofThatJawOpenMm": -1.42
+      },
+      {
+       "point": 1697,
+       "kind": "skin behind the lips",
+       "px": [
+        539.5,
+        462.0
+       ],
+       "upAtTheLaughMm": 10.65,
+       "ofThatJawOpenMm": 0.02
+      },
+      {
+       "point": 1701,
+       "kind": "skin behind the lips",
+       "px": [
+        520.5,
+        466.8
+       ],
+       "upAtTheLaughMm": 7.92,
+       "ofThatJawOpenMm": -0.12
+      }
+     ]
+    },
+    {
+     "triangle": 9437,
+     "points": [
+      {
+       "point": 2622,
+       "kind": "mouth_interior",
+       "px": [
+        542.1,
+        474.1
+       ],
+       "upAtTheLaughMm": 4.47,
+       "ofThatJawOpenMm": -1.42
+      },
+      {
+       "point": 1701,
+       "kind": "skin behind the lips",
+       "px": [
+        520.5,
+        466.8
+       ],
+       "upAtTheLaughMm": 7.92,
+       "ofThatJawOpenMm": -0.12
+      },
+      {
+       "point": 2657,
+       "kind": "mouth_interior",
+       "px": [
+        505.4,
+        467.9
+       ],
+       "upAtTheLaughMm": 4.42,
+       "ofThatJawOpenMm": -1.55
+      }
+     ]
+    },
+    {
+     "triangle": 9736,
+     "points": [
+      {
+       "point": 1920,
+       "kind": "skin behind the lips",
+       "px": [
+        586.9,
+        458.3
+       ],
+       "upAtTheLaughMm": 7.97,
+       "ofThatJawOpenMm": -0.37
+      },
+      {
+       "point": 1697,
+       "kind": "skin behind the lips",
+       "px": [
+        539.5,
+        462.0
+       ],
+       "upAtTheLaughMm": 10.65,
+       "ofThatJawOpenMm": 0.02
+      },
+      {
+       "point": 2622,
+       "kind": "mouth_interior",
+       "px": [
+        542.1,
+        474.1
+       ],
+       "upAtTheLaughMm": 4.47,
+       "ofThatJawOpenMm": -1.42
+      }
+     ]
+    },
+    {
+     "triangle": 9737,
+     "points": [
+      {
+       "point": 2622,
+       "kind": "mouth_interior",
+       "px": [
+        542.1,
+        474.1
+       ],
+       "upAtTheLaughMm": 4.47,
+       "ofThatJawOpenMm": -1.42
+      },
+      {
+       "point": 2864,
+       "kind": "mouth_interior",
+       "px": [
+        575.5,
+        465.6
+       ],
+       "upAtTheLaughMm": 4.87,
+       "ofThatJawOpenMm": -1.53
+      },
+      {
+       "point": 1920,
+       "kind": "skin behind the lips",
+       "px": [
+        586.9,
+        458.3
+       ],
+       "upAtTheLaughMm": 7.97,
+       "ofThatJawOpenMm": -0.37
+      }
+     ]
+    }
+   ],
+   "upperTeethPxHere": 5034,
+   "inThePagesPaint": 4674,
+   "both": 4674,
+   "barPx": 0,
+   "met": false
+  }
+ },
+ "met": {
+  "film": true,
+  "rough": false
+ },
+ "notMet": [
+  "rough"
+ ]
+}

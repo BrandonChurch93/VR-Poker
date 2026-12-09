@@ -1,0 +1,39 @@
+{
+ "what": "The mouth's opening at the laugh's still against the copy's (lead's B3337 (1): what a trial does at the laugh's own weights, the opening's height against F2's). Printed, with no bar: the laugh's weights are not this tool's to set.  On the pair's paint (the seat's eye, 13.3 degrees upright, 1280 by 720), both tiers: the opening is the px of the mouth's own parts and of the skin behind the line (the paint's colours for the upper row, the lower row, tongue, gums, lining, and blue). Its width is the count of columns that hold such px; its height in a column is from the topmost to the lowest such px; written: the greatest height, the height at the middle column of the upper row, and each as a share of the width. On the copy there is no paint: inside copyMouthBox the opening's px are the teeth (red less blue under teethRedLessBlueUnder, least of the three over teethLeastOver) and the dark (Lum under copyDarkUnderLum); the tongue between them needs no reading, since a column's height runs from its topmost to its lowest such px. On both, the opening is the one piece of such px that holds the upper row (the stick and stray px are left out). The copy is seen from the front and the still from the seat, 17.8 degrees to one side: the widths are not alike by that much (cos 17.8 degrees = 0.952), written beside. Writes \"zero +changes\" only when git status is empty. ",
+ "commit": "7fbe83f5e1ea3bd34b6541990fd3636d7eaefd9a",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "reads": {
+  "copyMouthBox": [
+   500,
+   525,
+   705,
+   612
+  ],
+  "copyDarkUnderLum": 90,
+  "theSeatStandsToOneSideDeg": 17.8
+ },
+ "theCopy": {
+  "widthPx": 196,
+  "greatestHeightPx": 58,
+  "heightAtTheUpperRowsMiddlePx": 51,
+  "greatestHeightAsAShareOfTheWidth": 0.296,
+  "heightAtTheMiddleAsAShareOfTheWidth": 0.26
+ },
+ "tiers": {
+  "film": {
+   "widthPx": 306,
+   "greatestHeightPx": 108,
+   "heightAtTheUpperRowsMiddlePx": 99,
+   "greatestHeightAsAShareOfTheWidth": 0.353,
+   "heightAtTheMiddleAsAShareOfTheWidth": 0.324
+  },
+  "rough": {
+   "widthPx": 287,
+   "greatestHeightPx": 109,
+   "heightAtTheUpperRowsMiddlePx": 101,
+   "greatestHeightAsAShareOfTheWidth": 0.38,
+   "heightAtTheMiddleAsAShareOfTheWidth": 0.352
+  }
+ }
+}

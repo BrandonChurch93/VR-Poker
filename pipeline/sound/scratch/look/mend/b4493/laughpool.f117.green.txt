@@ -1,0 +1,11 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ |unit| tests/sound.laughpool.test.ts (2 tests) 2652ms
+     ✓ asked for a row six times, a man starts only rows that have a file; with the files of all his rows but one taken away he starts that one alone  2619ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  04:07:28
+   Duration  4.53s (transform 1.26s, setup 0ms, import 1.66s, tests 2.65s, environment 0ms)
+

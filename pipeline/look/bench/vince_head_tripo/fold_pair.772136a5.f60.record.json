@@ -1,0 +1,47 @@
+{
+ "what": "the trial pair of fold_pair.py, mend side:0.60: rough alone changes, film is copied as it is",
+ "commit": "772136a56fb96b6d64916e177adca2b260a696e0",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "mend": "side:0.60",
+ "plan": {
+  "thin": 4022,
+  "other": 4023,
+  "point": 1776,
+  "far": 1870,
+  "side": [
+   1689,
+   1767
+  ],
+  "alone": [
+   "jawOpen",
+   "mouthRollLower",
+   "viseme_PP",
+   "viseme_FF"
+  ]
+ },
+ "rough": {
+  "bytesBeforeAndAfter": [
+   3540812,
+   3540812
+  ],
+  "gitBlobBeforeAndAfter": [
+   "83483fad785a2a51de3b094bd46f2ae5352e6b7e",
+   "4bcbe9777972a07cf7bc558a46c97dd48e57a0af"
+  ],
+  "sha256After": "6b2abea0240622adcbe6a1f12ed5382c092ef96097b7693c12156475d653a0fa",
+  "restPlacesMoved": 0,
+  "shapesWhoseMovesChanged": [
+   "jawOpen"
+  ],
+  "pointsWhoseMoveChanged": [
+   1776
+  ],
+  "trianglesChanged": []
+ },
+ "film": {
+  "bytes": 9990576,
+  "gitBlob": "c7ad6fb56ad7a72bbd654e74c56d9d18592bdc81",
+  "sameAsBefore": true
+ }
+}

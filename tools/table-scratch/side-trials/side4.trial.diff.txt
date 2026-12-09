@@ -1,0 +1,24 @@
+diff --git a/src/scenes/table/things.ts b/src/scenes/table/things.ts
+index 4aee087d8..3aa07a9d4 100644
+--- a/src/scenes/table/things.ts
++++ b/src/scenes/table/things.ts
+@@ -787,6 +787,7 @@ export const keepOut = (p: Vec3, half: number, radius: number, headsSaid: HeadsS
+  * nearer the hand on every tick however fast the hand goes. The head's skin is found by `halvings`.
+  */
+ export const HELD_ROUND = { stepM: 0.04, gain: 2, halvings: 14, postPace: 1.15, sideHeldM: 0.072 } as const;
++export const SIDE_TRIAL = { n: 0, run: 0 };
+ /** heldRound's: is the thing at (x, y, z) in this head, with each of its `parts` (three numbers a part, from its own middle) read as the thing's own outline there. */
+ const partsMeet = (hd: Readonly<HeadSolid>, x: number, y: number, z: number, half: number, radius: number, parts: readonly number[] | null): boolean => {
+   if (parts === null) return headMeets(hd, x, z, y - half, y + half, radius, HEAD_SLACK);
+@@ -945,7 +946,10 @@ export const heldRound = (headsSaid: HeadsSaid, was: Readonly<Vec3>, out: Vec3,
+     if (turn > Math.PI) turn -= 2 * Math.PI;
+     else if (turn <= -Math.PI) turn += 2 * Math.PI;
+     // The side taken is held while the hand is at his seat's axis.
+-    if (side !== 0 && sits !== null && turn * side < 0 && hyp2(sits[0] - m.x, sits[2] - m.z) <= HELD_ROUND.sideHeldM) turn += side * 2 * Math.PI;
++    if (side !== 0 && sits !== null && turn * side < 0 && hyp2(sits[0] - m.x, sits[2] - m.z) <= HELD_ROUND.sideHeldM) {
++      if (SIDE_TRIAL.n > 0 && ++SIDE_TRIAL.run >= SIDE_TRIAL.n) SIDE_TRIAL.run = 0;
++      else turn += side * 2 * Math.PI;
++    } else SIDE_TRIAL.run = 0;
+     const way = turn < 0 ? 3 : 2;
+     const most = (stepM * HELD_ROUND.postPace) / dWas;
+     if (turn > most) turn = most;

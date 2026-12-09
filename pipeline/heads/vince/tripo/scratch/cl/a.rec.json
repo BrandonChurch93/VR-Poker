@@ -1,0 +1,41 @@
+{
+ "what": "A trial by places (lead's B3009 (2), B3084 (3), B3121 (7): rough's speechAa, in viseme_aa's move alone), made on a pair that is already built. With viseme_aa whole, on the tiers named, the points of the skin behind the lips that do not go with the jaw (jawOpen's move not under jawUnderM: the upper lip's fold) and stand under the upper lip's rim are lifted, in viseme_aa's move alone, to stand leaveM under it (a leaveM under 0: over it). The rim is the points of the skin before the line that share a triangle with the line's own and do not go with the jaw, as viseme_aa puts them, read across the mouth by x; a fold point outside the rim's width stays. Places are taken as one across a seam. No point is added, no rest place, no colour and no texel changes; each file keeps its count of bytes (the least and greatest written beside viseme_aa's moves in the file's text are left as they were). A point that is not in viseme_aa's list stays. A tier not named is copied byte for byte. A fourth word is a JSON of a trial's own numbers, laid over the ones below and written into the record.",
+ "commit": "de52c60a0b609323c649a03a765d9946e4fc4861",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "step": {
+  "tiers": [
+   "rough"
+  ],
+  "leaveM": -0.0005,
+  "jawUnderM": -0.008
+ },
+ "film": {
+  "copiedByteForByte": true,
+  "bytesBeforeAndAfter": [
+   9990576,
+   9990576
+  ],
+  "gitBlobBeforeAndAfter": [
+   "a748185e44bcb6a5ac592fcaf2717c27013f456d",
+   "a748185e44bcb6a5ac592fcaf2717c27013f456d"
+  ]
+ },
+ "rough": {
+  "theUpperRimsPlaces": 10,
+  "foldPoints": 71,
+  "pointsLifted": 57,
+  "pointsNotInVisemeAasListThatStay": 0,
+  "greatestLiftM": 0.0037133891879165266,
+  "coloursChanged": 0,
+  "bytesBeforeAndAfter": [
+   3540812,
+   3540812
+  ],
+  "gitBlobBeforeAndAfter": [
+   "1227c160da3d4cc28f4a0ba65684d27472723b43",
+   "6a79ccd97c10febef9435405316eb262c7d3b70d"
+  ],
+  "sha256After": "d716daafe333adf639e5fb995dd44dd1e2b0ca0323704087542cef067cda9921"
+ }
+}
