@@ -28,6 +28,32 @@ Written 9:33 AM MT, Dec 9, 2026 (by the clock; the first print of this file gave
   and by itself with no shape of the shop's it is 0.389, over 0.35. Not the room's lights, not the grade. The
   shop's own shapes read most R 239 with no flare light, where the least R that counts is 241 (2 under), and add
   1,051 px to the light's 1,832.
+- THE FLARE'S SHAPES OF THE SHOP'S LIGHT THE FAR WALL AND THE CEILING (B5253 (5): on the drawn picture the cloth
+  round the flare is to rise at least 4 times as much as the far wall; the glare and the pieces count; NO BUILD
+  before the lead rules the shop's share). MEASURED (`node kit/notes/shop/scratch/fg/farwall.mjs b8802e5d`, run on
+  0e1db94a, whose src is b8802e5d's; gag.use.flare.strike, seed 1987, tick 950, 1360 by 765, "eyes"; 12:08 to 12:22
+  PM MT, Dec 9; text in scratch/fg/farwall.b8802e5d.txt), mean Lum (0.2126 R + 0.7152 G + 0.0722 B of the still's
+  8-bit px) over a draw with shop.flare.glare, shop.flare.pieces and world.light.flare left out (the light's baked
+  level left in), rough (film): the far wall box (850,120)-(1050,260), the ceiling box (480,10)-(880,80), the
+  row's cloth ring (4,696 px rough, 4,689 film).
+  as drawn: wall +31.10 (+31.27), ceiling +20.62 (+20.60), cloth +54.50 (+55.06), cloth over wall 1.75 (1.76),
+  (c) 0.569 (0.614).
+  shop.flare.glare left out: wall +24.50 (+24.66), ceiling +17.75 (+17.73), cloth +47.76 (+48.67), 1.95 (1.97).
+  shop.flare.pieces left out whole: wall +8.69 (+8.72), ceiling +4.20 (+4.18), cloth +45.53 (+46.46), 5.24 (5.33).
+  the 7 haze sheets of the pieces left out (2.00 to 3.19 m wide, alpha 0.075 each): wall +12.38 (+12.40), ceiling
+  +11.43 (+11.38), cloth +49.98 (+50.70), 4.04 (4.09), (c) 0.571 (0.616).
+  the 29 smoke puffs left out: wall +28.90 (+29.08), ceiling +16.46 (+16.46), cloth +54.38 (+54.91), 1.88 (1.89).
+  the pool left out: wall and ceiling as drawn to 0.00; cloth +51.43 (+52.23); (c) 0.491 (0.562).
+  the glow, core and 12 sparks left out: wall and ceiling as drawn to 0.00; cloth +53.77 (+54.31).
+  both shapes left out (the light kept): wall +0.10 (+0.10), ceiling +0.02 (+0.02), cloth +36.85 (+38.31), (c)
+  0.364 (0.390). world.light.flare left out (shapes kept): wall +31.07 (+31.23), cloth +36.24 (+36.09), 1.17
+  (1.16), (c) 0.002 (0.000).
+  So of the far wall's +31.10 the shop's two shapes carry 31.01 (film 31.17 of 31.27): left out one at a time, the
+  haze 18.73, the glare 6.60, the puffs 2.21, the pool, glow, core and sparks 0.00; the parts do not add (27.54 one
+  at a time against 31.01 together). The light's builder's 30.89 for the same share agrees to 0.12; his wall
+  numbers are each 3.5 to 3.6 over these (as drawn +34.59, no shapes +3.70) and his cloth numbers are these to
+  0.01, so his draw with no flare is darker on the far wall than this one by about 3.5, of which his baked level
+  is 1.76 by his mail and the other 1.8 is UNKNOWN here.
 - THE 11 S MORE ON THE FLARE GLOW FILE (171.92 s alone by the joiner's read on Z92): UNKNOWN; no hunt (B5192 (1)).
 - THE RIM'S EDGE NEARLY RUNS INTO THE DARK RED BEYOND IT IN THE LOWER ROWS (with reader ka7's darker px: 10, 0, 19,
   8 px on the rail's outline in the lowest 20 rows, cols 258 to 265 and 1097 to 1102, greatest 1.0 / 2.9 / 3.2 Lum).
