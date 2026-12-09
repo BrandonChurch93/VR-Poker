@@ -4,6 +4,11 @@ draw (B5170 (2): which shape, how many points, how far). Read only; numpy and gl
 
     python3 -B second_builder/step_points_at_named_triangles.py --a BEFORE.glb --b AFTER.glb [--draw head] --triangles 10224,9868,..
         [--beside 9764,..] [--weights '{"jawOpen":0.6,..}'] [--says "words"] --out PRINT.json
+        [--by-points "10224=1705,1704,1845;9868=.."] [--beside-by-points "..."]
+
+--by-points, --beside-by-points: triangles given by their three points of THIS draw, under a name (for triangle numbers that are rows
+of another file's index, as the fitted file's, whose points under some number are this file's points of the same number); the print
+says for each whether those three points are a triangle of BEFORE and of AFTER.
 
 A triangle n is rows 3n, 3n+1, 3n+2 of the draw's index (the first primitive), read on BEFORE and on AFTER (the print says whether
 the two files hold the same three points there). For the points of the named triangles (--triangles, and --beside told apart):
@@ -18,7 +23,8 @@ import argparse, hashlib, json, numpy as np, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 import glbio
 ap = argparse.ArgumentParser()
-for k in ('a', 'b', 'triangles', 'out'): ap.add_argument('--' + k, required=True)
+for k in ('a', 'b', 'out'): ap.add_argument('--' + k, required=True)
+ap.add_argument('--triangles', default=''); ap.add_argument('--by-points', default=''); ap.add_argument('--beside-by-points', default='')
 ap.add_argument('--draw', default='head'); ap.add_argument('--beside', default=''); ap.add_argument('--weights', default=''); ap.add_argument('--says', default='')
 a = ap.parse_args()
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
@@ -28,7 +34,8 @@ def load(p):
     names = m.get('extras', {}).get('targetNames', []); sh = {names[i]: glbio.acc(J, B, t['POSITION']).astype(np.float64) for i, t in enumerate(q.get('targets', [])) if 'POSITION' in t}
     return pos, idx, sh
 PA, IA, SA = load(a.a); PB, IB, SB = load(a.b)
-T = [int(x) for x in a.triangles.split(',') if x]; Bs = [int(x) for x in a.beside.split(',') if x]; W = json.loads(a.weights) if a.weights else {}
+T = [int(x) for x in a.triangles.split(',') if x]; Bs = [int(x) for x in a.beside.split(',') if x]
+byp = lambda t: [(x.split('=')[0], [int(v) for v in x.split('=')[1].split(',')]) for x in t.split(';') if x]; TP, BP = byp(a.by_points), byp(a.beside_by_points); W = json.loads(a.weights) if a.weights else {}
 mm = lambda v: round(float(v) * 1000, 3); v3 = lambda v: [mm(x) for x in v]
 def nrm(P, tri):
     n = np.cross(P[tri[1]] - P[tri[0]], P[tri[2]] - P[tri[0]]); l = np.linalg.norm(n); return n / l if l > 0 else n
@@ -43,6 +50,14 @@ for kind, L in (('named', T), ('beside', Bs)):
         ta, tb = IA[t].tolist(), IB[t].tolist(); n = nrm(PA, ta); res['named'].append({'triangle': t, 'kind': kind, 'pointsBefore': ta, 'pointsAfter': tb, 'samePoints': ta == tb, 'restNormalBefore': [round(float(x), 4) for x in n], 'restMiddleMm': v3(PA[ta].mean(0))})
         if kind == 'named': meanN += n
         for p in ta: pts.setdefault(p, {'kind': kind, 'normal': n})
+for kind, L in (('named', TP), ('beside', BP)):
+    for name, tp in L:
+        if len(tp) != 3 or max(tp) >= len(PA): sys.exit(f'triangle {name}: three points of the draw are asked for')
+        n = nrm(PA, tp); res['named'].append({'triangle': name, 'kind': kind, 'givenByItsPoints': tp, 'isATriangleOfBefore': bool((np.sort(IA, 1) == np.sort(np.array(tp))).all(1).any()), 'isATriangleOfAfter': bool((np.sort(IB, 1) == np.sort(np.array(tp))).all(1).any()),
+                             'restNormalBefore': [round(float(x), 4) for x in n], 'restMiddleMm': v3(PA[tp].mean(0))})
+        if kind == 'named': meanN += n
+        for p in tp:
+            if p not in pts or (kind == 'named' and pts[p]['kind'] == 'beside'): pts[p] = {'kind': kind, 'normal': n}
 meanN = meanN / max(np.linalg.norm(meanN), 1e-12); res['meanRestNormalOfTheNamedTriangles'] = [round(float(x), 4) for x in meanN]
 P = sorted(pts); res['namedPoints'] = P; res['namedPointsCount'] = {'all': len(P), 'ofTheNamedTriangles': sum(1 for p in P if pts[p]['kind'] == 'named')}
 res['rest'] = [{'point': p, 'kind': pts[p]['kind'], 'beforeMm': v3(PA[p]), 'afterMm': v3(PB[p]), 'movedMm': mm(np.linalg.norm(PB[p] - PA[p]))} for p in P]
