@@ -1,0 +1,128 @@
+{
+ "trial": "r1",
+ "ruling": "B4934 (the next NOT MET row on your own list, bars before the draw, scratch, not placed)",
+ "writtenBeforeTheFirstDraw": true,
+ "landed": false,
+ "named": false,
+ "line": "the folder's row B2312 (6), red by value on the standing pair: the upper lip's band at the laugh's peak stands 0.744, 0.752, 0.630 and 0.743 of its rest height on rough and 0.874, 0.857, 0.831 and 1.094 on film (cuts x +6, -6, +15, -15 mm) against 0.90; on the page the rough's upper lip shows fewer rows at the laugh than the film's and the copy's, and more of the upper teeth",
+ "cause": "MEASURED by upper_lips_edge_by_points_on_files.py (tool c4ffa2f7d; print upper_lips_edge_by_points_standing_pair_and_film_before_its_three_steps_at_the_laughs_peak.json): at the laugh's peak mouthLowerDown carries the film's upper lip's lower edge by -3.72, -1.45, -0.06, -0.88 and -3.25 mm at rest x -15, -6, 0, +6 and +15 mm, and the rough's by -0.02, 0.0, 0.0, 0.0 and -0.03; the film file before its three steps (52097c355's parent, c79d6710) reads -0.01, 0.0, 0.0, 0.0 and -0.01. jawOpen and mouthSmile carry the two tiers' edges alike within 1.4 mm. The three steps (u2, v2, w7: 52097c355, 92beef09e, 47ee8bddd) were landed on film alone, each with the rough unchanged",
+ "what": "ONE trial, ROUGH alone: the y of POSITION of the shapes mouthLowerDownLeft and mouthLowerDownRight on points of the draw `head` on the upper lip's side, so that the rough's upper lip takes the step the film's three steps laid there. Tool: upper_lips_step_at_mouth_lower_down_carried_from_film_to_rough.py (its header holds the rule: the film's step, film less film-before, carried to each rough point from the three nearest film points; full at rest x of 22 mm or under, nothing at 27 mm or over; capped so that no point stands, at the laugh's peak, under the film's own foot line). No rest place, no normal, no x or z move, no other shape, no other draw, no picture, nothing in the mouth, no film file is written",
+ "kinds": {
+  "r1 rough": "over the standing rough 0ede6f9a (fitted 6d6ee6fb); the film beside it is the standing film ecafd11e (fitted 2da45963), unchanged"
+ },
+ "besideH1b": "r1 is built on the standing pair, not over h1b (a trial on sheet m407, not placed). h1b writes mouthLowerDown rows on the lower lip's side; r1 writes them on the upper side; whether any row is in both is read (bar 1) and said",
+ "faces": {
+  "the laugh": "laughPeakA62f (mouthLowerDown 1.0)",
+  "the carried hold": "laughHold_k60 (mouthLowerDown 0.4)",
+  "the closed smile": "pageSmileDonnie01cede1a (no mouthLowerDown)",
+  "rest": "no shape"
+ },
+ "drawer": "gl and, where a bar says so, ss; the camera at the seat, setCamera 26.3; stills 1600x900",
+ "bars": [
+  {
+   "n": 1,
+   "bar": "the one thing alone: 0 point rows' rest places differ from the base's; 0 rows of any shape but mouthLowerDownLeft and mouthLowerDownRight differ; 0 x or z moves; 0 rows with rest x of 27 mm or over differ; every row that differs is on the upper side; 0 rows written are rows h1b writes",
+   "read": "the tool's own report read back from the written file; head_files_rows_that_differ_by_rest_place.py --pair (and --x-over-mm 27)"
+  },
+  {
+   "n": 2,
+   "bar": "at rest and at the closed smile, gl: 0 px of the still differ from the standing rough's; the fitted file's rest rows equal the standing fitted file's",
+   "read": "stills_px_differing_where_and_joined.py --over 0; fitted_files_rest_rows_equal.py"
+  },
+  {
+   "n": 3,
+   "bar": "by points at the laugh's peak, cuts at rest x -15, -6, 0, +6, +15 mm: the lowest y in the face of the rough's upper side stands not under the film's by more than 0.10 mm and not over it by more than 0.30 mm",
+   "read": "upper_lips_edge_by_points_on_files.py",
+   "today": {
+    "rough": [
+     -77.6,
+     -79.5,
+     -80.2,
+     -78.3,
+     -77.2
+    ],
+    "film": [
+     -81.2,
+     -81.3,
+     -81.3,
+     -81.3,
+     -81.3
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "bar": "at the laugh, gl, from the seat: the upper teeth's seen height at the mouth's middle over W is nearer the copy's 0.098 than today's 0.123 (over 0.073 and under 0.123); from the front it is not farther from 0.098 than today's 0.106 (from 0.090 to 0.106)",
+   "read": "teeth_seen_heights_at_the_middle.py",
+   "today": {
+    "rough seat": 0.123,
+    "rough front": 0.106,
+    "film seat": 0.106
+   },
+   "copy": 0.098
+  },
+  {
+   "n": 5,
+   "bar": "at the laugh, gl: the upper lip's seen rows on the page in the three columns (middle, beside at +x, beside at -x) are none under today's 14, 9, 13, one at least over it, and none over the copy's 19, 19, 15 by more than 1",
+   "read": "lips_on_the_page.py --mustache-mm 111.25",
+   "today": {
+    "rough": [
+     14,
+     9,
+     13
+    ],
+    "film": [
+     16,
+     11,
+     15
+    ]
+   },
+   "copy": [
+    19,
+    19,
+    15
+   ]
+  },
+  {
+   "n": 6,
+   "bar": "at the laugh, in the box 700,515 to 885,615: the columns with a dark line above the tooth tops are not above today's: 72 on gl, 73 on ss",
+   "read": "line_above_the_tooth_tops.py",
+   "today": {
+    "rough gl": 72,
+    "rough ss": 73,
+    "of columns": 167
+   }
+  },
+  {
+   "n": 7,
+   "bar": "the row's own reading: the rough's upper lip's band at the laugh's peak over its rest height is on no cut under today's 0.744, 0.752, 0.630, 0.743 (cuts x +6, -6, +15, -15 mm); 0.90 is the row's bar and is printed beside, met or not",
+   "read": "lip_profile.py --head --mixes"
+  },
+  {
+   "n": 8,
+   "bar": "the slit's end: the rough's four counts are not above the standing file's (the pale line's row at the carried hold 15, at the closed smile 45, the blot's shade at rest 10, at the smile 2)",
+   "read": "the h1b bar 2 readers, same boxes"
+  },
+  {
+   "n": 9,
+   "bar": "the lower lip is not made worse: at the laugh its top band over its deeper box stays from 1.137 to 1.223 (today 1.147, copy 1.180); at the carried hold its edge steps of 2 px or more are at most today's 2; at the laugh the lower teeth's seen height over W is not farther from the copy's 0.054 than today's 0.006 (at most 0.048 off)",
+   "read": "lower_lip_lum_by_y.py cut 642,443,962,661; dark_over_lit_edge_by_part.py box 830,546,874,574; teeth_seen_heights_at_the_middle.py"
+  },
+  {
+   "n": 10,
+   "bar": "the files' bars stand: rough at most 14,000 triangles, 4 draws, 8,000 points",
+   "read": "head_files_counts_against_the_files_bars.py"
+  },
+  {
+   "n": 11,
+   "bar": "the whole gate on r1 rough beside the standing film before any sheet: no row that passes on the standing pair is red by value; the join's fit report is read and what the fit moves with mouthLowerDown is printed"
+  }
+ ],
+ "notBars": [
+  "the lip's level of light (the light's, B4789 (4))",
+  "the upper lip's dark border (HIS PAINT, B4605, B4613)",
+  "the whites (the light's, B2216)",
+  "the film file: not written, not read as a trial"
+ ],
+ "sheet": "if all bars are met: one sheet through the clerk by an even lot (B4714), the standing rough against r1 rough at the laugh's peak and the carried hold, from the seat, with one null row and the copy at left; the key to the lead alone. Nothing lands before two readers and the lead's word. If a bar is not met: NOT MET by name with the numbers, the line closes, the standing pair stays"
+}
