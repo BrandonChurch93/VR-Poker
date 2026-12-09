@@ -3,3 +3,13 @@ film: 368 skin points moved at rest, y alone, -1.00 to 1.00 mm
    jawOpen: delta differs on 368 points, greatest 2.326 mm (x 0.000, y 2.326, z 0.000); the share of the rest move it takes back at weight 1: median 2.326, 2.325 to 2.326; so the move is nil at weight 0.430
 rough: 206 skin points moved at rest, y alone, -1.00 to 1.00 mm
    jawOpen: delta differs on 206 points, greatest 2.326 mm (x 0.000, y 2.326, z 0.000); the share of the rest move it takes back at weight 1: median 2.326, 2.325 to 2.326; so the move is nil at weight 0.430
+
+The same for the pair in the join's link before (a9697fba: my earlier fits over the head's 7649f817d film and 8739fea96 rough), and the two fitted pairs against each other at the lips.
+film: the head's older file to the earlier fit over it: 368 skin points moved at rest, y -1.00 to 1.00 mm (x at most 0.000, z 0.000)
+   jawOpen: delta differs on 368 points, greatest 2.326 mm; nil at weight 0.430
+film: the lips' 368 points the fit moves, bd865c5d's pair less a9697fba's pair at the flap test's laugh (jawOpen 0.45, smile 0.78, squint 0.6, lower down 0.16, upper up 0.12): y -19.38 to 0.27 mm, median 0.00 (upper half of them median 0.00, lower half 0.00); x at most 0.00, z 0.02 mm
+film: the lips' 368 points the fit moves, bd865c5d's pair less a9697fba's pair at the same with jawOpen 0.30: y -16.98 to 0.18 mm, median 0.00 (upper half of them median 0.00, lower half 0.00); x at most 0.00, z 0.01 mm
+rough: the head's older file to the earlier fit over it: 205 skin points moved at rest, y -1.00 to 1.00 mm (x at most 0.000, z 0.000)
+   jawOpen: delta differs on 205 points, greatest 2.326 mm; nil at weight 0.430
+rough: the lips' 206 points the fit moves, bd865c5d's pair less a9697fba's pair at the flap test's laugh (jawOpen 0.45, smile 0.78, squint 0.6, lower down 0.16, upper up 0.12): y -17.01 to 0.14 mm, median 0.00 (upper half of them median 0.00, lower half 0.00); x at most 0.00, z 0.08 mm
+rough: the lips' 206 points the fit moves, bd865c5d's pair less a9697fba's pair at the same with jawOpen 0.30: y -15.42 to 0.10 mm, median 0.00 (upper half of them median 0.00, lower half 0.00); x at most 0.00, z 0.05 mm
