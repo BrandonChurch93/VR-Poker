@@ -74,7 +74,7 @@ it is Vince's light alone that is lost in the film page, which fits the map read
 | of it the page's own work / the drawer's wait, ms (medians) | 130.9 / 77.5; again 127.2 / 78.0 | 107.8 / 76.5 | 113.4 / 89.6 |
 
 Renderbuffers 15.9 MB and buffers 36.7 MB the same at every size. Read from it: +18 MB of textures and +8 to +24 MiB
-on the card at 1024; +90 MB and +80 to +94 MiB at 2048; the stills 0.02 to 0.06 s slower at 2048 after the first;
+on the card at 1024; +90 MB and +80 to +94 MiB at 2048; the second and third stills 0.74 to 0.79 s at 512, 0.76 to 0.82 s at 1024, 0.78 to 0.84 s at 2048;
 the seated frame's spread from frame to frame (about 100 ms) is wider than any step between the sizes, the drawer's
 wait 12 ms longer at 2048 in the one read. The cost on any other card: UNKNOWN.
 
