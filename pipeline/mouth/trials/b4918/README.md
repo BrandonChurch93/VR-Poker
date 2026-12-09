@@ -41,3 +41,19 @@ tilted rays and poses the rest face). MEASURED. The counter's soft surface is th
   Pushed 6 mm: 0 and 0 points odd. Pushed 12 mm: 54 and 13. Pushed 20 mm: 280 and 49.
 So on VT82 the row's 6 mm push ends in the lower gum, which the counter does not count, above the hollow's floor; the same counter reads points through at
 12 mm. Whether the row's 6 mm or the counter's soft parts are to be re-asked of a fitted piece is the row's owner's and the lead's; nothing was changed.
+
+## The readers' five finds on m393 (B4918 (4)), each by the part that draws it: a print, no mend, no draw
+
+On VT82's film laugh at 13.3 degrees (my still of the fit's draw, lit, and the flat part colours beside it). `finds.py` -> `finds.vt82.seat6.txt`;
+`cornerbox.py` -> `cornerbox.vt82.seat6.txt`. MEASURED; px are my still's, not the readers' cells'.
+
+| the readers' find | what draws it | whose |
+|---|---|---|
+| slivers with slits at the left corner | box x 206..240, y 528..572: 11 rows of px hold a dark run of 1 to 6 px between lighter px; all 37 px of those runs carry the SKIN's paint; the box holds skin 1,343 px, hollow 226 | the head's skin |
+| the corner shapes | the hollow's paint between the corner and the dark (VT81/VT82's `hollowSides.film.cap`, read in b4829/vt82) | the piece's hollow |
+| the lower teeth as blocks parted by dark lines, darker than the upper | lower row's median Lum 161.4 against the upper row's 175.7 (0.919); dark lines at x 440..441 (Lum 145), x 479..480 (139) and at the right end x 568..569 (67), every px of them the LOWER ROW's own paint | the piece's lower row |
+| a red strip under the lower teeth | one bright red piece (R 150 or more, G and B 80 or less) of 454 px, x 419..510, y 692..702, mean (163, 69, 51), under the lower row: 454 of 454 px carry the SKIN's paint | the head's skin (the lower lip's inside) |
+| a flat bright red shape inside the lip at lower left | one bright red piece of 856 px, x 216..297, y 541..621, mean (171, 65, 49): 848 px the SKIN's, 6 mixed, 2 the hollow's | the head's skin |
+
+Bright red px in the mouth's box: 1,534, of them skin 1,479, hollow 16, mixed 39. Pictures: stills/mouth1,
+`b4918_vince_vt82_film_laugh_13deg_the_readers_finds_by_part_4x.png` and `b4918_vince_vt82_film_laugh_13deg_left_corner_lit_and_parts_8x.png`.
