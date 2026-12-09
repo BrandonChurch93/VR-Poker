@@ -1,0 +1,39 @@
+// SCRATCH, the lead's B4781 (6): laid in tests/ for one run and removed. Seed 1987, the list read, as
+// tests/men.pacebefore starts the night: Sal's pool of rows he may say by himself (laughRowsFor) on the ticks
+// before his two such rows, and every row of his that is a sound with no word, with the moment it was said in.
+import { writeFileSync, mkdirSync } from "node:fs";
+import { describe, expect, test } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import type { World } from "../src/core/world";
+import { laughRowsFor } from "../src/scenes/sal/puppet/system";
+import { readTheList } from "../src/sound/testing/listread";
+
+const OUT = process.env.B4781_OUT ?? "/tmp/look/mend/b4781/out";
+describe("B4781 (6), scratch: Sal's pool in seed 1987", () => {
+  test("the pool and his wordless rows", { timeout: 900_000 }, async () => {
+    mkdirSync(OUT, { recursive: true });
+    const read = await readTheList();
+    const out: string[] = [read.said];
+    const night = startNight({ preset: "night.first", seed: 1987, mode: "capture", autoplay: true });
+    const world = night.engine.world as World;
+    const seen = new Set<string>();
+    const AT = new Set([1, 24522, 24523, 103590, 103591]);
+    while (!world.game.over && world.tick < 104_200) {
+      night.engine.step(1);
+      if (AT.has(world.tick)) {
+        const p = laughRowsFor(world, "Sal");
+        out.push(`tick ${world.tick}: Sal's pool, rows with a file ${JSON.stringify(p.shipped)}, planned only ${JSON.stringify(p.plannedOnly)}; his action ${JSON.stringify((world.men as unknown as Record<string, { action?: string }>).Sal?.action)}`);
+      }
+      for (const l of [...world.talk.started, ...world.talk.speaking, ...world.talk.coming]) {
+        if (l.speaker !== "Sal" || !/^(F1|[A-E]\d+\.r)/.test(l.lineId)) continue;
+        const key = `${l.lineId}|${l.startTick}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        out.push(`Sal's row ${l.lineId}: seen on tick ${world.tick}, from tick ${l.startTick} to ${l.endTick} (${l.endTick - l.startTick} ticks), moment ${JSON.stringify(l.momentId ?? null)}`);
+      }
+    }
+    writeFileSync(`${OUT}/pool.txt`, out.join("\n") + "\n");
+    console.log(out.join("\n"));
+    expect(out.length).toBeGreaterThan(1);
+  });
+});

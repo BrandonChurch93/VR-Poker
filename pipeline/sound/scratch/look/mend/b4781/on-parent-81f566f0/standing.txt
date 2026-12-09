@@ -1,0 +1,7 @@
+SILENT LENGTHS: no list is read, 0 of 657 lines are timed from the list; every line lasts its silent length (Node's old night, not the page's).
+STANDING seed 1987, read 1: last tick 113921, chained sha256 ce02366e72ee7eff (whole ce02366e72ee7effc8207f324514a67791b29714545c5926a00e1f3723a90a7d), 658 lines said, 23 hands, sirens 0
+STANDING seed 1987: the reads are THE SAME
+STANDING seed 2, read 1: last tick 67059, chained sha256 e2a102439332e890 (whole e2a102439332e8900b273f7526bd4f2a31f1a8a226876c0d3503e832f23379f4), 385 lines said, 13 hands, sirens 0
+STANDING seed 2: the reads are THE SAME
+STANDING seed 3, read 1: last tick 96413, chained sha256 8c4ef5b5d9933ec2 (whole 8c4ef5b5d9933ec25ad6d2e2ceb89305a56f7caf3fa77629018f7d2ed2062a7e), 523 lines said, 18 hands, sirens 0
+STANDING seed 3: the reads are THE SAME

@@ -1,0 +1,33 @@
+// SCRATCH, the lead's B4781 (3): laid in tests/ for one run and removed. The standing night (silent lengths, no
+// siren due, the room's street off), as tests/talk.siren and tests/men.rowswhole pin it: last tick and chained
+// sha256 of world.game and world.talk, each seed read twice.
+import { writeFileSync, mkdirSync } from "node:fs";
+import { describe, expect, test } from "vitest";
+import { sirenNight, sirenSpanOfTheList } from "../src/capture/testing/sirens";
+import { silentLengths } from "../src/sound/testing/listread";
+
+const OUT = process.env.B4781_OUT ?? "/tmp/look/mend/b4781/out";
+const SEEDS = (process.env.B4781_SEEDS ?? "1987,2,3").split(",").map(Number);
+const TIMES = Number(process.env.B4781_TIMES ?? "2");
+
+describe("B4781 (3), scratch: the standing night", () => {
+  test("silent lengths: last tick and chain, read " + TIMES + " times", { timeout: 900_000 }, () => {
+    mkdirSync(OUT, { recursive: true });
+    const said = silentLengths().said;
+    const span = sirenSpanOfTheList();
+    const out: string[] = [said];
+    for (const seed of SEEDS) {
+      const reads = [] as { lastTick: number; chain: string; lines: number }[];
+      for (let i = 0; i < TIMES; i++) {
+        const n = sirenNight(seed, [], span, false);
+        reads.push({ lastTick: n.lastTick, chain: n.chain, lines: n.lines.length });
+        out.push(`STANDING seed ${seed}, read ${i + 1}: last tick ${n.lastTick}, chained sha256 ${n.chain.slice(0, 16)} (whole ${n.chain}), ${n.lines.length} lines said, ${n.hands} hands, sirens ${n.sirens.length}`);
+        if (i === 0) writeFileSync(`${OUT}/standing.s${seed}.lines.jsonl`, n.lines.map((l) => JSON.stringify(l)).join("\n") + "\n");
+      }
+      out.push(`STANDING seed ${seed}: the reads are ${reads.every((r) => r.lastTick === reads[0].lastTick && r.chain === reads[0].chain) ? "THE SAME" : "NOT THE SAME"}`);
+    }
+    writeFileSync(`${OUT}/standing.txt`, out.join("\n") + "\n");
+    console.log(out.join("\n"));
+    expect(out.filter((l) => l.includes("NOT THE SAME"))).toEqual([]);
+  });
+});

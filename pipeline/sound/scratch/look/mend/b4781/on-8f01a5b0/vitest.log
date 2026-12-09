@@ -1,0 +1,37 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz.scratch.b4781.standing.test.ts > B4781 (3), scratch: the standing night > silent lengths: last tick and chain, read 2 times
+SILENT LENGTHS: no list is read, 0 of 657 lines are timed from the list; every line lasts its silent length (Node's old night, not the page's).
+STANDING seed 1987, read 1: last tick 113921, chained sha256 2d18a5ba95b4984a (whole 2d18a5ba95b4984aca262e51e95fb8f426de14dbc005dcdb617646feb2041abb), 658 lines said, 23 hands, sirens 0
+STANDING seed 1987, read 2: last tick 113921, chained sha256 2d18a5ba95b4984a (whole 2d18a5ba95b4984aca262e51e95fb8f426de14dbc005dcdb617646feb2041abb), 658 lines said, 23 hands, sirens 0
+STANDING seed 1987: the reads are THE SAME
+STANDING seed 2, read 1: last tick 67059, chained sha256 fb006ade283c9afd (whole fb006ade283c9afd0562ee62cb2d80b1a9d5d0de147f27b9a0caa427022021fd), 385 lines said, 13 hands, sirens 0
+STANDING seed 2, read 2: last tick 67059, chained sha256 fb006ade283c9afd (whole fb006ade283c9afd0562ee62cb2d80b1a9d5d0de147f27b9a0caa427022021fd), 385 lines said, 13 hands, sirens 0
+STANDING seed 2: the reads are THE SAME
+STANDING seed 3, read 1: last tick 96413, chained sha256 0ff70a0a381a3c5d (whole 0ff70a0a381a3c5de66dba390f0f685afa57f58e379070ae1f3c870172daa650), 523 lines said, 18 hands, sirens 0
+STANDING seed 3, read 2: last tick 96413, chained sha256 0ff70a0a381a3c5d (whole 0ff70a0a381a3c5de66dba390f0f685afa57f58e379070ae1f3c870172daa650), 523 lines said, 18 hands, sirens 0
+STANDING seed 3: the reads are THE SAME
+
+ ✓ |unit| tests/zz.scratch.b4781.standing.test.ts (1 test) 152289ms
+     ✓ silent lengths: last tick and chain, read 2 times  152288ms
+stdout | tests/zz.scratch.b4781.listread.test.ts > B4781 (3) and (6), scratch: the night with the list read > the list read: last tick and chain, read 2 times
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+LIST READ seed 1987, read 1: last tick 121180, chained sha256 96ed4cff7ace45d5 (whole 96ed4cff7ace45d583d6cefbfaad8d382bee562454158c4b712a3b48007dc6c3), 661 lines said
+LIST READ seed 1987, read 2: last tick 121180, chained sha256 96ed4cff7ace45d5 (whole 96ed4cff7ace45d583d6cefbfaad8d382bee562454158c4b712a3b48007dc6c3), 661 lines said
+LIST READ seed 1987: the reads are THE SAME
+LIST READ seed 2, read 1: last tick 71492, chained sha256 29ba2cbae1993c6e (whole 29ba2cbae1993c6e8ed46f653c9057042bd71fd5c87fe44e35e6939f5a9a1b43), 398 lines said
+LIST READ seed 2, read 2: last tick 71492, chained sha256 29ba2cbae1993c6e (whole 29ba2cbae1993c6e8ed46f653c9057042bd71fd5c87fe44e35e6939f5a9a1b43), 398 lines said
+LIST READ seed 2: the reads are THE SAME
+LIST READ seed 3, read 1: last tick 101814, chained sha256 b72e4a87a9b3aa5e (whole b72e4a87a9b3aa5e5fb7192fe59fd5b9797dcab8df4ff27ce7f2c5bbd1fa30af), 544 lines said
+LIST READ seed 3, read 2: last tick 101814, chained sha256 b72e4a87a9b3aa5e (whole b72e4a87a9b3aa5e5fb7192fe59fd5b9797dcab8df4ff27ce7f2c5bbd1fa30af), 544 lines said
+LIST READ seed 3: the reads are THE SAME
+
+ ✓ |unit| tests/zz.scratch.b4781.listread.test.ts (1 test) 157166ms
+     ✓ the list read: last tick and chain, read 2 times  157164ms
+
+ Test Files  2 passed (2)
+      Tests  2 passed (2)
+   Start at  08:37:58
+   Duration  159.88s (transform 3.86s, setup 0ms, import 5.03s, tests 309.46s, environment 0ms)
+

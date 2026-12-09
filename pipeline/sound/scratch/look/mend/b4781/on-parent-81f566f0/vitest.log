@@ -1,0 +1,31 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz.scratch.b4781.standing.test.ts > B4781 (3), scratch: the standing night > silent lengths: last tick and chain, read 1 times
+SILENT LENGTHS: no list is read, 0 of 657 lines are timed from the list; every line lasts its silent length (Node's old night, not the page's).
+STANDING seed 1987, read 1: last tick 113921, chained sha256 ce02366e72ee7eff (whole ce02366e72ee7effc8207f324514a67791b29714545c5926a00e1f3723a90a7d), 658 lines said, 23 hands, sirens 0
+STANDING seed 1987: the reads are THE SAME
+STANDING seed 2, read 1: last tick 67059, chained sha256 e2a102439332e890 (whole e2a102439332e8900b273f7526bd4f2a31f1a8a226876c0d3503e832f23379f4), 385 lines said, 13 hands, sirens 0
+STANDING seed 2: the reads are THE SAME
+STANDING seed 3, read 1: last tick 96413, chained sha256 8c4ef5b5d9933ec2 (whole 8c4ef5b5d9933ec25ad6d2e2ceb89305a56f7caf3fa77629018f7d2ed2062a7e), 523 lines said, 18 hands, sirens 0
+STANDING seed 3: the reads are THE SAME
+
+ ✓ |unit| tests/zz.scratch.b4781.standing.test.ts (1 test) 77183ms
+     ✓ silent lengths: last tick and chain, read 1 times  77180ms
+stdout | tests/zz.scratch.b4781.listread.test.ts > B4781 (3) and (6), scratch: the night with the list read > the list read: last tick and chain, read 1 times
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+LIST READ seed 1987, read 1: last tick 121180, chained sha256 441fbefdb3c0962d (whole 441fbefdb3c0962d1107435c9954892c59e828bfa52fcc00a388ef9a7659ee3c), 661 lines said
+LIST READ seed 1987: the reads are THE SAME
+LIST READ seed 2, read 1: last tick 71492, chained sha256 29ba2cbae1993c6e (whole 29ba2cbae1993c6e8ed46f653c9057042bd71fd5c87fe44e35e6939f5a9a1b43), 398 lines said
+LIST READ seed 2: the reads are THE SAME
+LIST READ seed 3, read 1: last tick 101814, chained sha256 62dda1d334d999e1 (whole 62dda1d334d999e1225b1ac953db1a809cc30b42568b57bb5fa1b28291d4d03a), 544 lines said
+LIST READ seed 3: the reads are THE SAME
+
+ ✓ |unit| tests/zz.scratch.b4781.listread.test.ts (1 test) 81488ms
+     ✓ the list read: last tick and chain, read 1 times  81486ms
+
+ Test Files  2 passed (2)
+      Tests  2 passed (2)
+   Start at  08:40:50
+   Duration  84.11s (transform 3.45s, setup 0ms, import 4.51s, tests 158.67s, environment 0ms)
+

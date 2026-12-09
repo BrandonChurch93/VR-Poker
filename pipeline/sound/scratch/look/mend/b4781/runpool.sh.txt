@@ -1,0 +1,14 @@
+cd /home/user/workspace/VR-Poker
+export VRPOKER_AGENT=sound_owner_ninth NO_COLOR=1 SOUND_STT_PYTHON=/dev/shm/held/stt/venv/bin/python SOUND_ALIGN_PYTHON=/dev/shm/held/align/venv/bin/python
+D=/tmp/look/mend/b4781; L=$D/$2; mkdir -p $L
+[ -n "$(git status --porcelain)" ] && { echo "tree not clean, stop"; exit 9; }
+pgrep -x git && { echo "git runs, stop"; exit 9; }
+git -c gc.auto=0 checkout -q --detach $1 || exit 8
+echo "on $(git rev-parse HEAD); free $(df -m /home/user | tail -1 | awk '{print $4}') MiB; begin $(TZ=America/Boise date '+%-I:%M:%S %p MT')" > $L/pool.run.txt
+cp $D/zz.scratch.b4781.pool.test.ts tests/
+B4781_OUT=$L npx vitest run --project unit tests/zz.scratch.b4781.pool > $L/pool.vitest.log 2>&1; echo "vitest exit $?" >> $L/pool.run.txt
+rm -f tests/zz.scratch.b4781.pool.test.ts
+echo "status lines after: $(git status --porcelain | wc -l); end $(TZ=America/Boise date '+%-I:%M:%S %p MT')" >> $L/pool.run.txt
+git -c gc.auto=0 checkout -q agent/pipeline-sound
+echo "back on $(git rev-parse --abbrev-ref HEAD) $(git rev-parse HEAD), status lines $(git status --porcelain | wc -l)" >> $L/pool.run.txt
+cat $L/pool.run.txt; cat $L/pool.txt 2>/dev/null; rg -n "Test Files|     Tests |Duration|Error" $L/pool.vitest.log | cut -c1-300 | head

@@ -1,0 +1,7 @@
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+LIST READ seed 1987, read 1: last tick 121180, chained sha256 441fbefdb3c0962d (whole 441fbefdb3c0962d1107435c9954892c59e828bfa52fcc00a388ef9a7659ee3c), 661 lines said
+LIST READ seed 1987: the reads are THE SAME
+LIST READ seed 2, read 1: last tick 71492, chained sha256 29ba2cbae1993c6e (whole 29ba2cbae1993c6e8ed46f653c9057042bd71fd5c87fe44e35e6939f5a9a1b43), 398 lines said
+LIST READ seed 2: the reads are THE SAME
+LIST READ seed 3, read 1: last tick 101814, chained sha256 62dda1d334d999e1 (whole 62dda1d334d999e1225b1ac953db1a809cc30b42568b57bb5fa1b28291d4d03a), 544 lines said
+LIST READ seed 3: the reads are THE SAME

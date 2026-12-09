@@ -1,0 +1,10 @@
+THE LIST READ (773 items, from public/audio/manifest.json on disk): 636 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 636 lines handed to the captions, 597 kept.
+tick 1: Sal's pool, rows with a file ["F1.01","F1.02","F1.03","F1.04","F1.05"], planned only []; his action "idle"
+Sal's row D1.r03: seen on tick 14541, from tick 14540 to 14677 (137 ticks), moment "D1.m04"
+tick 24522: Sal's pool, rows with a file ["F1.01","F1.02","F1.03","F1.04","F1.05"], planned only []; his action "push the pot"
+tick 24523: Sal's pool, rows with a file ["F1.01","F1.02","F1.03","F1.04","F1.05"], planned only []; his action "push the pot"
+Sal's row F1.03: seen on tick 24524, from tick 24523 to 25056 (533 ticks), moment null
+Sal's row B2.r01: seen on tick 40893, from tick 40892 to 40974 (82 ticks), moment "B2.m03"
+tick 103590: Sal's pool, rows with a file ["F1.01","F1.02","F1.03","F1.04","F1.05"], planned only []; his action "push the pot"
+tick 103591: Sal's pool, rows with a file ["F1.01","F1.02","F1.03","F1.04","F1.05"], planned only []; his action "push the pot"
+Sal's row F1.02: seen on tick 103592, from tick 103591 to 103689 (98 ticks), moment null

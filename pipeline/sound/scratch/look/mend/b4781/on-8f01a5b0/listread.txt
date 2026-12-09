@@ -1,0 +1,10 @@
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+LIST READ seed 1987, read 1: last tick 121180, chained sha256 96ed4cff7ace45d5 (whole 96ed4cff7ace45d583d6cefbfaad8d382bee562454158c4b712a3b48007dc6c3), 661 lines said
+LIST READ seed 1987, read 2: last tick 121180, chained sha256 96ed4cff7ace45d5 (whole 96ed4cff7ace45d583d6cefbfaad8d382bee562454158c4b712a3b48007dc6c3), 661 lines said
+LIST READ seed 1987: the reads are THE SAME
+LIST READ seed 2, read 1: last tick 71492, chained sha256 29ba2cbae1993c6e (whole 29ba2cbae1993c6e8ed46f653c9057042bd71fd5c87fe44e35e6939f5a9a1b43), 398 lines said
+LIST READ seed 2, read 2: last tick 71492, chained sha256 29ba2cbae1993c6e (whole 29ba2cbae1993c6e8ed46f653c9057042bd71fd5c87fe44e35e6939f5a9a1b43), 398 lines said
+LIST READ seed 2: the reads are THE SAME
+LIST READ seed 3, read 1: last tick 101814, chained sha256 b72e4a87a9b3aa5e (whole b72e4a87a9b3aa5e5fb7192fe59fd5b9797dcab8df4ff27ce7f2c5bbd1fa30af), 544 lines said
+LIST READ seed 3, read 2: last tick 101814, chained sha256 b72e4a87a9b3aa5e (whole b72e4a87a9b3aa5e5fb7192fe59fd5b9797dcab8df4ff27ce7f2c5bbd1fa30af), 544 lines said
+LIST READ seed 3: the reads are THE SAME

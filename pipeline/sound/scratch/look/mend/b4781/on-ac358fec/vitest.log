@@ -1,0 +1,16 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz.scratch.b4781.listread.test.ts > B4781 (3) and (6), scratch: the night with the list read > the list read: last tick and chain, read 1 times
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+LIST READ seed 1987, read 1: last tick 122309, chained sha256 385218e288b1e5ea (whole 385218e288b1e5ea3dc2f5af40f23d7dc62ad573d3a97277faf19ac1ef62b8e9), 666 lines said
+LIST READ seed 1987: the reads are THE SAME
+
+ ✓ |unit| tests/zz.scratch.b4781.listread.test.ts (1 test) 36003ms
+     ✓ the list read: last tick and chain, read 1 times  36001ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  08:42:32
+   Duration  38.45s (transform 1.77s, setup 0ms, import 2.28s, tests 36.00s, environment 0ms)
+

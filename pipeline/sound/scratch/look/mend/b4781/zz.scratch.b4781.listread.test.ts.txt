@@ -1,0 +1,56 @@
+// SCRATCH, the lead's B4781 (3) and (6): laid in tests/ for one run and removed. The night with THE LIST READ, as
+// tests/men.pacebefore starts it (startNight night.first, capture, autoplay; nothing else handed in): last tick and
+// chained sha256 of world.game and world.talk, each seed read twice; every line, wordless sound and cue said, with
+// its ticks, written to a file so that two trees can be laid side by side.
+import { createHash } from "node:crypto";
+import { writeFileSync, mkdirSync } from "node:fs";
+import { describe, expect, test } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import type { World } from "../src/core/world";
+import { readTheList } from "../src/sound/testing/listread";
+
+const OUT = process.env.B4781_OUT ?? "/tmp/look/mend/b4781/out";
+const SEEDS = (process.env.B4781_SEEDS ?? "1987,2,3").split(",").map(Number);
+const TIMES = Number(process.env.B4781_TIMES ?? "2");
+
+interface Said { lineId: string; speaker: string; startTick: number; endTick: number; level: number }
+const nightOf = (seed: number): { lastTick: number; chain: string; lines: Said[] } => {
+  const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+  const world = night.engine.world as World;
+  const lines: Said[] = [];
+  const seen = new Set<string>();
+  let chain = createHash("sha256").update(String(seed)).digest("hex");
+  while (!world.game.over && world.tick < 400_000) {
+    night.engine.step(1);
+    chain = createHash("sha256").update(chain).update(JSON.stringify(world.game)).update(JSON.stringify(world.talk)).digest("hex");
+    const talk = night.set.talk.talk()?.talk;
+    for (const v of talk?.saying() ?? []) {
+      const key = `${v.lineId}|${v.startTick}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      lines.push({ lineId: v.lineId, speaker: v.speaker, startTick: v.startTick, endTick: v.endTick, level: v.level });
+    }
+  }
+  return { lastTick: world.tick, chain, lines };
+};
+
+describe("B4781 (3) and (6), scratch: the night with the list read", () => {
+  test("the list read: last tick and chain, read " + TIMES + " times", { timeout: 900_000 }, async () => {
+    mkdirSync(OUT, { recursive: true });
+    const read = await readTheList();
+    const out: string[] = [read.said];
+    for (const seed of SEEDS) {
+      const reads = [] as { lastTick: number; chain: string }[];
+      for (let i = 0; i < TIMES; i++) {
+        const n = nightOf(seed);
+        reads.push({ lastTick: n.lastTick, chain: n.chain });
+        out.push(`LIST READ seed ${seed}, read ${i + 1}: last tick ${n.lastTick}, chained sha256 ${n.chain.slice(0, 16)} (whole ${n.chain}), ${n.lines.length} lines said`);
+        if (i === 0) writeFileSync(`${OUT}/listread.s${seed}.lines.jsonl`, n.lines.map((l) => JSON.stringify(l)).join("\n") + "\n");
+      }
+      out.push(`LIST READ seed ${seed}: the reads are ${reads.every((r) => r.lastTick === reads[0].lastTick && r.chain === reads[0].chain) ? "THE SAME" : "NOT THE SAME"}`);
+    }
+    writeFileSync(`${OUT}/listread.txt`, out.join("\n") + "\n");
+    console.log(out.join("\n"));
+    expect(out.filter((l) => l.includes("NOT THE SAME"))).toEqual([]);
+  });
+});

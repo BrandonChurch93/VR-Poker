@@ -1,0 +1,17 @@
+# usage: run.sh <commit> <label> <seeds> <times> <files: both|list>
+cd /home/user/workspace/VR-Poker
+export VRPOKER_AGENT=sound_owner_ninth NO_COLOR=1 SOUND_STT_PYTHON=/dev/shm/held/stt/venv/bin/python SOUND_ALIGN_PYTHON=/dev/shm/held/align/venv/bin/python
+D=/tmp/look/mend/b4781; L=$D/$2; mkdir -p $L
+[ -n "$(git status --porcelain)" ] && { echo "tree not clean, stop"; exit 9; }
+pgrep -x git && { echo "git runs, stop"; exit 9; }
+git -c gc.auto=0 checkout -q --detach $1 || exit 8
+echo "on $(git rev-parse HEAD); free $(df -m /home/user | tail -1 | awk '{print $4}') MiB; begin $(TZ=America/Boise date '+%-I:%M:%S %p MT')" > $L/run.txt
+cp $D/zz.scratch.b4781.listread.test.ts tests/
+F="tests/zz.scratch.b4781.listread"
+if [ "$5" = both ]; then cp $D/zz.scratch.b4781.standing.test.ts tests/; F="$F tests/zz.scratch.b4781.standing"; fi
+B4781_OUT=$L B4781_SEEDS=$3 B4781_TIMES=$4 npx vitest run --project unit $F > $L/vitest.log 2>&1; echo "vitest exit $?" >> $L/run.txt
+rm -f tests/zz.scratch.b4781.listread.test.ts tests/zz.scratch.b4781.standing.test.ts
+echo "status lines after: $(git status --porcelain | wc -l); end $(TZ=America/Boise date '+%-I:%M:%S %p MT')" >> $L/run.txt
+git -c gc.auto=0 checkout -q agent/pipeline-sound
+echo "back on $(git rev-parse --abbrev-ref HEAD) $(git rev-parse HEAD), status lines $(git status --porcelain | wc -l)" >> $L/run.txt
+cat $L/run.txt; cat $L/listread.txt $L/standing.txt 2>/dev/null; rg -n "Test Files|     Tests |Duration|Error" $L/vitest.log | cut -c1-300 | head

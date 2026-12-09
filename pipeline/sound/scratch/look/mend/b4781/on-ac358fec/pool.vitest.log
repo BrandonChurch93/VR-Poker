@@ -1,0 +1,23 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz.scratch.b4781.pool.test.ts > B4781 (6), scratch: Sal's pool in seed 1987 > the pool and his wordless rows
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+tick 1: Sal's pool, rows with a file ["B2.r01","F1.02","F1.03","F1.04","F1.05"], planned only []; his action "idle"
+Sal's row D1.r03: seen on tick 14541, from tick 14540 to 14677 (137 ticks), moment "D1.m04"
+tick 24522: Sal's pool, rows with a file ["B2.r01","F1.02","F1.03","F1.04","F1.05"], planned only []; his action "push the pot"
+tick 24523: Sal's pool, rows with a file ["B2.r01","F1.02","F1.03","F1.04","F1.05"], planned only []; his action "push the pot"
+Sal's row F1.03: seen on tick 24524, from tick 24523 to 25056 (533 ticks), moment null
+Sal's row B2.r01: seen on tick 40893, from tick 40892 to 40974 (82 ticks), moment "B2.m03"
+tick 103590: Sal's pool, rows with a file ["B2.r01","F1.02","F1.03","F1.04","F1.05"], planned only []; his action "push the pot"
+tick 103591: Sal's pool, rows with a file ["B2.r01","F1.02","F1.03","F1.04","F1.05"], planned only []; his action "push the pot"
+Sal's row F1.03: seen on tick 103592, from tick 103591 to 104124 (533 ticks), moment null
+
+ ✓ |unit| tests/zz.scratch.b4781.pool.test.ts (1 test) 24516ms
+     ✓ the pool and his wordless rows  24514ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  08:45:10
+   Duration  27.38s (transform 2.10s, setup 0ms, import 2.68s, tests 24.52s, environment 0ms)
+
