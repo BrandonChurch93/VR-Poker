@@ -1,6 +1,6 @@
 # Where the second builder's work stands (for a lost machine)
 
-Written 11:31 AM MT, Dec 9; the order rewritten 12:13 PM.
+Written 11:31 AM MT, Dec 9; the order rewritten 12:29 PM.
 STATED by me unless a line says
 MEASURED; the proofs are the commits named. Rewritten as parts
 end. The list of what is NOT MET is NOT_MET.md beside this file.
@@ -22,7 +22,7 @@ end. The list of what is NOT MET is NOT_MET.md beside this file.
 
 ## The order in hand (B5032, B5072, B5170, B5195, B5217)
 
-State at 12:13 PM MT, Dec 9:
+State at 12:29 PM MT, Dec 9:
 
 1. DONE. h1b's rows are at their end (123b9dd07, MEASURED): 362
    rows, 194 red, 179 by value, 15 unread. By name in
@@ -45,13 +45,20 @@ State at 12:13 PM MT, Dec 9:
    (af952c44e): 5 lone px beside the corners at the spoken
    frame; in NOT_MET.md; no line opened.
 4. IN HAND. The ONE proposal: bars E1 to E8 in NOT_MET.md
-   (72cd63ece), the film's lower lid at the laugh. Cause print
-   22b107e93. Trial e1's tool 5fe770983
-   (trial_e1_film_lower_lid_cheek_squint_scaled.py), prints
-   alone, scratch files in /dev/shm/e1, not placed, named to
-   no one. First print (k 0.9, MEASURED): eyeball_R's seen
-   area 151.6 mm2 against 144.6; the lower edge at the middle
-   0.2 mm lower. Whether any of it shows at 1 to 1: UNKNOWN.
+   (72cd63ece), the film's lower lid at the laugh; the lead's
+   B5258 (12:17 PM) rules the way: film toward the copy's 18,
+   ONE trial, prints first. Tool 5fe770983
+   (trial_e1_film_lower_lid_cheek_squint_scaled.py). Ten
+   settings printed (ce1deccf5, da2d99835, c694ad152): 18 is
+   reached at no k; the ONE trial by my sum is k 0.3 (film
+   b4d290c3; rebuild: the tool with --k 0.3 on the standing
+   film ecafd11e). Its rows: queue jobs 0956 (chain 5 film),
+   0957 (chain 5 rough), 0958 (chain 6 and suite_rows.py on
+   /dev/shm/x/fold.e1), written 12:27 PM; then chain 7 (lids
+   film, far eye). Outputs in /dev/shm/g/e1.
+5. m452's answers: mo2 came 12:27 PM (read by the key, mailed
+   to the lead 12:28 PM); w1 not yet. Key, record, rows and
+   answers are committed only after both are in.
 
 ## Not to be done without the lead's word
 

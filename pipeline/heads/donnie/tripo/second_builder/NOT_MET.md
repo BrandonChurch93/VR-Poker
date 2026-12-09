@@ -583,6 +583,26 @@ alone, not placed, named to no one.
   164 px of the still differ by over 8 at 26.3, 12 px at 70
   (largest joined piece 100 and 11). So 18 asks a far lower k:
   six more settings (0.5 to 0.0) are printed next.
+- e1 at six more settings (c694ad152), MEASURED on stills of
+  my own, 26.3 gl, the left eye's tallest column / opening px
+  (standing 13 / 397; rough 19 / 548; the copy 18): k 0.5 16 /
+  496; k 0.4 15 / 515; k 0.3 17 / 539; k 0.2 16 / 559; k 0.1
+  17 / 570; k 0.0 17 / 596. THE COPY'S 18 IS REACHED AT NO k
+  from 1 to 0 (k 0 takes the shape off that lid): NOT MET by
+  1 px by this lever. The reading is not even in k (a grain of
+  1 px). The film's right eye reads 17 at every setting.
+- The upper lid's fall at the laugh (5.3 to 3.5 mm at the
+  middle, the cause print) is not in this lever.
+- BY MY SUM the ONE trial is k 0.3 (film b4d290c3, scratch,
+  /dev/shm/t/e1.film.glb): the first setting that reads 17, its
+  opening 539 px against rough's 548. At k 0.3: E1 NOT MET
+  (197.1 mm2, over 167.6); E4's faces NOT MET as counted (18
+  at the laugh, 4 at the closed smile, 47 at cheekSquintRight
+  alone turn over 90 degrees against the standing file); E3 as
+  the lead's 18 NOT MET (17). E2, E4's px, E7: being read (the
+  eyes' stills and readings in a private copy of the folder,
+  then the lids and the blink). No sheet before the lead's
+  word, since bars stand NOT MET.
 
 ## Rows that stay red by name
 
