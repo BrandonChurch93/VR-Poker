@@ -98,11 +98,12 @@ export const throwsHeard = (world: Readonly<World>, tick: number, tickHz: number
 //      has been open (at or under releasePinch) while the same hand held the same thing settled in its grip. The
 //      closing that took the thing is no work. A hand that holds by the pinch alone cannot work a thing; one that holds by the last
 //      three fingers, or a controller's squeeze, can.
-//   2. A thing is AT A MAN while it is within HEAD_REACH_M of his eyes (src/scenes/table/layout.ts, eyesOf).
+//   2. A thing is AT A MAN while it is within HEAD_REACH_M of the middle of his head as drawn (world.men.<man>
+//      .headDrawn.p; Sal), or of his stand-in eyes where his system writes none (src/scenes/table/layout.ts, eyesOf).
 //   3. A fuse is lit, and a spray is through the flame, when the other hand holds the lit lighter within
 //      FLAME_REACH_M of the thing.
 
-/** How near a man's eyes a held thing is "at him", metres. */
+/** How near the middle of a man's head as drawn (or his stand-in eyes, see manAt) a held thing is "at him", metres. */
 export const HEAD_REACH_M = 0.4;
 /** How near the lit lighter in the other hand a held thing is in its flame, metres. */
 export const FLAME_REACH_M = 0.15;
@@ -111,12 +112,95 @@ const MEN: readonly ManName[] = ["Sal", "Vince", "Donnie"];
 const dist = (a: Vec3, b: readonly number[]) => Math.hypot(a[0] - b[0]!, a[1] - b[1]!, a[2] - b[2]!);
 const isPlace = (p: unknown): p is Vec3 => Array.isArray(p) && p.length === 3 && p.every((n) => typeof n === "number" && Number.isFinite(n));
 
-/** The man at whom a thing at this place is: the nearest whose eyes are within HEAD_REACH_M, or null. */
-export const manAt = (p: Vec3): ManName | null => {
+// ---- a man's head AS DRAWN (world.men.<man>.headDrawn; the lead's B2948 and B2949, Dec 7, 2026) ----
+//
+// world.men.<man>.head is the stand-in puppet's head, not where the built man's head is drawn (Sal's: a mean
+// 185.7 mm off, Sal's second's measure). A man whose system writes headDrawn = { p, q, halfM, radiusM } gives the
+// middle of his drawn head's skin, its turn, and the half sizes of the skin's box in the head's own axes (+x his
+// left, +y up, +z his forward). The shop reads that as an ellipsoid; a man who writes none (Vince and Donnie
+// today) is read as before, by world.men.<man>.head.
+interface DrawnHead {
+  p: Vec3;
+  q: readonly [number, number, number, number];
+  halfM: Vec3;
+}
+/**
+ * THE LEAN'S BOUND, metres (the lead's B3240 (1), Dec 7, 2026): the furthest the middle of a man's head as drawn is
+ * taken to stand from his eyes of the layout. MEASURED 405.5 mm at the most (Sal's take-off of a bought thing, tick
+ * 704, night.later seed 1987, Sal's second's a12e5c7c; 10:12 PM MT); in his serve less. 0.42 is over it by 14.5 mm.
+ */
+export const DRAWN_HEAD_LEAN_M = 0.42;
+/**
+ * HOW NEAR a place must be to a man before the shop asks for his head as drawn, metres: to his eyes of the layout
+ * (the hands' own measure) or to his stand-in head (world.men.<man>.head); either one opens the look.
+ * Why there is such a number: since Sal's second's 80f8c892 headDrawn is a read, and asking for its p or q makes
+ * his sum of that tick; asked for both hands on every tick it cost 34.7 s of a 104.8 s run of
+ * tests/table.dealjoin.test.ts (MEASURED Dec 7, 2026, 8:29 to 8:37 PM MT). halfM asks no sum.
+ * The number is held by two things, and must be over both.
+ * (1) NEVER SMALLER THAN THE HANDS' GATE (the lead's B3179 (1)): HEAD_GATE_M of src/hands/head-ball.ts, their
+ * d21d252d, a wrist within 0.76 m of the man's eyes of the layout (they MEASURED the hand 0.7512 m from those eyes
+ * at his serve and 0.7526 m at his take-off), in the hands' own measure, so the shop's look is open on every tick
+ * their gate lets a hand to his head. It was 0.75 from the stand-in head alone, then 0.76.
+ * (2) THE SHOP'S OWN REACH, A SUM (the lead's B3240 (1)): HEAD_REACH_M (0.4 m: a thing is at him within that of the
+ * middle of his head as drawn) plus DRAWN_HEAD_LEAN_M, a bound on how far that middle leans from his eyes of the
+ * layout. At 0.76 a thing 0.39 m from the middle was not at Sal on 58 ticks of his take-off (642 to 699; MEASURED
+ * Dec 7, 2026, 10:12 PM MT). The wrists' zones reach less: 242.9 + 85 mm from the middle (halfM's largest and
+ * HEAD_MARGIN_M), 733.4 mm from his eyes of the layout at the most.
+ * The second side, from world.men.<man>.head, is kept as it was: that point stands 175 mm from Sal's eyes of the
+ * layout (9:30 PM MT, tick 30) and moves with his stand-in in a serve (the middle 289.3 mm from it at the most
+ * there) but not in a take-off (434.7 mm).
+ * The wrists of a night at rest stood 998 mm from world.men.Sal.head at the nearest (8:39 PM MT, 600 ticks).
+ * UNKNOWN: any other move of his that leans his head further from his eyes of the layout than the take-off does;
+ * the row THE LEAN'S BOUND of tests/shop.drawnhead-asks.test.ts shows red if a staged move does. The gate-free
+ * road (a held thing asks with no first look) is the named fallback if a third move breaks the bound (B3240 (3)).
+ * tests/shop.drawnhead-asks.test.ts holds the hands' gate, both sides, the serve, the take-off and the bound.
+ */
+export const DRAWN_HEAD_ASK_M = HEAD_REACH_M + DRAWN_HEAD_LEAN_M;
+/** A man whose head is given as drawn, and the place asked about too far from him for it to matter: nothing was asked. */
+const FAR = "far" as const;
+const drawnHeadOf = (world: Readonly<World>, man: ManName, near: Vec3): DrawnHead | typeof FAR | null => {
+  const h = world.men?.[man]?.headDrawn;
+  if (!h || !isPlace(h.halfM) || !h.halfM.every((n) => n > 0)) return null;
+  const standIn = world.men?.[man]?.head;
+  if (dist(near, eyesOf(man)) > DRAWN_HEAD_ASK_M && !(isPlace(standIn) && dist(near, standIn) <= DRAWN_HEAD_ASK_M)) return FAR;
+  if (!isPlace(h.p) || !Array.isArray(h.q) || h.q.length !== 4) return null;
+  if (!h.q.every((n) => typeof n === "number" && Number.isFinite(n))) return null;
+  return h;
+}; /* scratch, never pushed */ const salOnly = (world: Readonly<World>, man: ManName, near: Vec3): DrawnHead | typeof FAR | null => (man === "Sal" ? drawnHeadOf(world, man, near) : null);
+/** A place of the room in the drawn head's own axes, metres from its middle (the turn `q` undone). */
+const inHeadsAxes = (h: DrawnHead, at: Vec3): Vec3 => {
+  const [x, y, z, w] = h.q;
+  const v: Vec3 = [at[0] - h.p[0], at[1] - h.p[1], at[2] - h.p[2]];
+  // v turned by the conjugate of q: v + 2 w (u x v) + 2 u x (u x v), with u = -(x, y, z).
+  const u: Vec3 = [-x, -y, -z];
+  const c1: Vec3 = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+  const c2: Vec3 = [u[1] * c1[2] - u[2] * c1[1], u[2] * c1[0] - u[0] * c1[2], u[0] * c1[1] - u[1] * c1[0]];
+  return [v[0] + 2 * (w * c1[0] + c2[0]), v[1] + 2 * (w * c1[1] + c2[1]), v[2] + 2 * (w * c1[2] + c2[2])];
+};
+/**
+ * How far out of the drawn head's ellipsoid, grown by `margin` metres on every axis, a place is: under 1 inside,
+ * 1 on it, over 1 outside.
+ */
+const outOfHead = (h: DrawnHead, at: Vec3, margin: number): number => {
+  const d = inHeadsAxes(h, at);
+  return Math.hypot(d[0] / (h.halfM[0] + margin), d[1] / (h.halfM[1] + margin), d[2] / (h.halfM[2] + margin));
+};
+
+/**
+ * The man at whom a thing at this place is: the nearest whose head is within HEAD_REACH_M, or null. A man's head
+ * here is the middle of his head AS DRAWN where his system writes one (headDrawn.p; Sal today), else the table's
+ * stand-in eyes (layout, eyesOf; Vince and Donnie today, 149 and 121 mm under the middle of their built heads on
+ * tick 30 of night.later, seed 1987). Sal's stand-in eyes stand 180 mm from the middle of his head as drawn (the
+ * same tick; 151 mm behind it), so a thing 0.19 m in front of his face was 457 mm from them and at no man
+ * (MEASURED Dec 7, 2026, 6:49 PM MT, tests/shop.by-hands.test.ts).
+ */
+export const manAt = (world: Readonly<World>, p: Vec3): ManName | null => {
   let best: ManName | null = null;
   let least = HEAD_REACH_M;
   for (const man of MEN) {
-    const d = dist(p, eyesOf(man));
+    const drawn = salOnly(world, man, p);
+    if (drawn === FAR) continue;
+    const d = dist(p, drawn?.p ?? eyesOf(man));
     if (d <= least) {
       least = d;
       best = man;
@@ -135,6 +219,8 @@ export interface WorkMemory {
   on: Set<string>;
   /** The man a thing was at on the last tick, by thing id. */
   at: Map<string, ManName | null>;
+  /** The zone of the hair the clippers were at on the last tick, by the thing; none while they are at no hair: a cut is heard when they come to his hair, and when they come to his mustache. */
+  zoneAt: Map<string, ClippersZone>;
   /** Pours already answered: "<thing>@<tick the hold began>@<man>". */
   poured: Set<string>;
   /** The man an empty hand is on, the tick it last came off one, and its speed on the tick before. */
@@ -152,6 +238,7 @@ export const newWorkMemory = (): WorkMemory => ({
   squeezing: { left: null, right: null },
   on: new Set(),
   at: new Map(),
+  zoneAt: new Map(),
   poured: new Set(),
   touching: { left: null, right: null },
   touchEndedAt: { left: -1e9, right: -1e9 },
@@ -161,8 +248,58 @@ export const newWorkMemory = (): WorkMemory => ({
   grabbedAt: new Map(),
 });
 
-/** The part of a man's hair the clippers find first (src/shop/items.ts, resolveClippersCut): where a zone is not yet read from the hand. */
-const zoneOf = (man: ManName, world: Readonly<World>): ClippersZone => (man === "Donnie" ? "mullet" : man === "Vince" ? "hair" : world.shop?.hair?.salBald === false ? "newhair" : "sides");
+/**
+ * HOW NEAR Donnie's mouth the clippers cut his mustache and not his mullet, metres (the lead's B2818 (2), B3259 (4), B3301 (1)).
+ * His mouth is world.men.Donnie.mouth, his own system's place (src/core/world.ts: exact while he acts, within 0.35 m
+ * as he turns his head while he idles; he has no head as drawn in the world today, so this is a STAND-IN until one
+ * is written: B3301 (1)(a), asked of the men's builder Dec 8, 12:28 AM MT). MEASURED Dec 7, 2026, 11:05 PM MT, night.later seed 1987 (tests/shop.by-hands.test.ts): clippers
+ * switched on under his nose were 26 mm from it; at the height of the top of his head 168 mm; under his chin (the
+ * old row's place, 0.07 m under his eyes of the layout) 152 mm. 0.1 lies between the first and the other two.
+ * A TRIAL'S BAR (the lead's B3301 (1)(b), Dec 8, 2026): the measure it is to come from is the distance from the
+ * underside of his nose to his lip on his head as built. GIVEN Dec 8, 1:54 AM MT by Donnie's head's builder
+ * (agent/head-donnie 5dc71b84, pipeline/heads/donnie/tripo/hair_box_and_nose_to_lip.json; the frame of the node
+ * donnie_head, metres, +x his left, +y up, +z out of the face): the nose's underside to the upper lip 17.7 mm
+ * (film), 14.3 mm (rough); to the mouth's line 26.3 and 24.5 mm; the mustache's box, film, from
+ * (-0.0552, -0.1000, 0.0078) to (0.0565, -0.0612, 0.0398), its middle (0.0006, -0.0806, 0.0238).
+ * THE NUMBER DOES NOT FOLLOW THAT MEASURE TODAY, old 0.1 to new 0.1: the measure is the height of the band his
+ * mustache sits in, on his skin; this number is how far the MIDDLE OF THE CLIPPERS may be from a loose stand-in
+ * mouth. MEASURED Dec 8, 2:09 AM MT with it tried at 0.0177 and at 0.0263: the two rows of the clippers under his
+ * nose fail (led there by the hands they cut 98 mm from his mouth). What follows the head is the rule itself: the
+ * mustache's box in the head's frame, grown by the blade (CLIPPERS_BLADE_M), read through his head as drawn in
+ * the world; that comes with the stand-ins' own commit (B3339 (2)), when his headDrawn is under the shop's tree.
+ */
+export const MUSTACHE_REACH_M = 0.1;
+
+/**
+ * Whether running clippers at `at` are AT A MAN'S HAIR (the lead's B3301 (4), B3370). A man whose head is given as
+ * drawn (world.men.<man>.headDrawn: Sal's today) has his hair on the skin of that head: the clippers are at it
+ * inside the ellipsoid of his head as drawn grown by the blade (CLIPPERS_BLADE_M) on every axis, asked for under the
+ * same gate as every other ask of it (drawnHeadOf, DRAWN_HEAD_ASK_M). The middle of his head as drawn will not do
+ * with CLIPPERS_CUT_REACH_M: his half sizes are 164.3, 242.9 and 182.1 mm (MEASURED Dec 7, 2026), so 0.19 m from
+ * the middle is 53 mm UNDER the top of his head and clippers on his crown would cut nothing.
+ * For the others a STAND-IN: within CLIPPERS_CUT_REACH_M of the middle of his built head, or of the layout's eyes
+ * for a man with no body.
+ */
+const atHairOf = (world: Readonly<World>, man: ManName, at: Vec3): boolean => {
+  const drawn = salOnly(world, man, at);
+  if (drawn === FAR) return false;
+  if (drawn !== null) return outOfHead(drawn, at, CLIPPERS_BLADE_M) <= 1;
+  const head = world.men?.[man]?.head;
+  return dist(at, isPlace(head) ? head : eyesOf(man)) <= CLIPPERS_CUT_REACH_M;
+};
+
+/**
+ * The part of a man's hair the clippers find (src/shop/items.ts, resolveClippersCut). Donnie's is read from where
+ * the clippers are when the cut is heard: within MUSTACHE_REACH_M of his mouth his mustache, else his mullet.
+ * Vince's and Sal's are not yet read from the hand.
+ */
+const zoneOf = (man: ManName, world: Readonly<World>, at: Vec3): ClippersZone => {
+  if (man === "Donnie") {
+    const mouth = world.men?.Donnie?.mouth;
+    return isPlace(mouth) && dist(at, mouth) <= MUSTACHE_REACH_M ? "mustache" : "mullet";
+  }
+  return man === "Vince" ? "hair" : world.shop?.hair?.salBald === false ? "newhair" : "sides";
+};
 
 const other = (side: HandSide): HandSide => (side === "left" ? "right" : "left");
 
@@ -206,7 +343,7 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
       mem.armed[side] = null;
     }
     const here = placeOf(side, thing);
-    const man = manAt(here);
+    const man = manAt(world, here);
     const came = man !== null && mem.at.get(id) !== man;
     const far = heldBy(other(side));
     const inFlame = far !== null && far.kind === "lighter" && world.shop?.lighterLit === true && dist(here, placeOf(other(side), far)) <= FLAME_REACH_M;
@@ -254,7 +391,18 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
           else mem.on.add(id);
           out.push({ item: "clippers", kind: mem.on.has(id) ? "switch_on" : "switch_off" });
         }
-        if (man !== null && mem.on.has(id) && (worked || came)) out.push({ item: "clippers", kind: "cut", man, zone: zoneOf(man, world) });
+        {
+          // A cut is heard when running clippers are AT HIS HAIR (within CLIPPERS_CUT_REACH_M of it, or at Donnie's
+          // mustache) and are switched on there, come there running, or come, running, from another part of him to
+          // his mustache (zoneOf). Clippers that are only near him (HEAD_REACH_M) cut nothing: B3301 (4).
+          const zone = man !== null ? zoneOf(man, world, here) : null;
+          const atHair = man !== null && zone !== null && (zone === "mustache" || atHairOf(world, man, here));
+          const cameToHair = atHair && !mem.zoneAt.has(id);
+          const toMustache = atHair && zone === "mustache" && mem.zoneAt.get(id) !== "mustache";
+          if (man !== null && zone !== null && atHair && mem.on.has(id) && (worked || cameToHair || toMustache)) out.push({ item: "clippers", kind: "cut", man, zone });
+          if (atHair && zone !== null) mem.zoneAt.set(id, zone);
+          else mem.zoneAt.delete(id);
+        }
         break;
       case "tonic":
         if (worked && !mem.on.has(id)) {
@@ -284,7 +432,7 @@ export const poursHeard = (world: Readonly<World>, mem: WorkMemory): { man: ManN
     const thing = world.things.list.find((t) => t.id === row.id);
     if (!thing) continue;
     const held = world.hands?.more?.[side]?.thing?.p;
-    const man = manAt(isPlace(held) ? held : thing.p);
+    const man = manAt(world, isPlace(held) ? held : thing.p);
     if (man === null) continue;
     const key = `${row.id}@${world.hands?.more?.[side]?.grabbedAt ?? -1}@${man}`;
     if (mem.poured.has(key)) continue;
@@ -299,12 +447,14 @@ export const poursHeard = (world: Readonly<World>, mem: WorkMemory): { man: ManN
 // The hands keep the clay hand out of a man: the upright solid round his seat (src/scenes/table/things.ts,
 // MEN_SOLIDS) and the balls of his head and body (src/hands/table-port.ts) stop it, and the hands say by whom
 // (world.hands.more[side].blockedBy.man, on the join since their 79d5ad54). The shop names the man: first by its own
-// measure, the player's real wrist (more.real) against the middle of each man's BUILT head (world.men.<man>.head,
-// by HEAD_TOUCH_M, held back or not: the lead's B2863, 4, and B2896); then, for the rest of him, by the hands'
-// word, taken as the witness that the hand met him and for nothing else: his part, the speed and the fist are the
-// shop's own to measure (the height against his built head, more.v, Inputs.hands[side].curl). The hands' ball of a
-// head stands at the layout's stand-in eyes today, 0.12 to 0.17 m under the built head, and moves up (B2867); until
-// then a hand on the built crown is held back by nothing, and HEAD_TOUCH_M alone hears it.
+// measure, the player's real wrist (more.real) against each man's head, held back or not (the lead's B2863, 4, and
+// B2896): the ellipsoid of his head AS DRAWN grown by HEAD_MARGIN_M where his system writes one (headDrawn, B2949),
+// else the stand-in ball of HEAD_TOUCH_M round the middle of his built head (world.men.<man>.head); then, for the
+// rest of him, by the hands' word, taken as the witness that the hand met him and for nothing else: his part, the
+// speed and the fist are the shop's own to measure (the height over the middle of his head, more.v,
+// Inputs.hands[side].curl). The hands' ball of a head stands at the layout's stand-in eyes today, 0.12 to 0.17 m
+// under the built head, and moves up (B2867); until then a hand on a crown is held back by nothing, and the
+// shop's own measure alone hears it.
 //
 // THE DEFAULTS TAKEN HERE (the shop's builder, Dec 7, 2026; each is the lead's to move):
 
@@ -313,29 +463,70 @@ export const HAND_LENGTH_M = 0.2;
 /** At or over this speed a hand that lands is a slap (open) or a fist (closed); under it, a pat. Metres a second. */
 export const FAST_HAND_MPS = 2;
 /**
- * A real wrist at least this far over a man's eyes is on the crown of his head; one no lower than
- * CHEEK_BELOW_EYES_M under them is at his cheek. The height of his eyes is the middle of his built head as his own
- * row gives it (world.men.<man>.head, src/core/world.ts), and the table's stand-in eyes (layout, eyesOf) only for a
- * man with no body: MEASURED Dec 7, 2026, the stand-in eyes lie 0.12 to 0.17 m under the built heads' middles, and
- * Sal's lie 0.107 m under his built mouth.
+ * A real wrist at least this far over the middle of a man's head is on the crown of his head; one no lower than
+ * CHEEK_BELOW_EYES_M under it is at his cheek. The middle and the way up are those of his head as drawn where his
+ * system writes one (overMiddle, below); else the middle of his built head as his own row gives it
+ * (world.men.<man>.head, src/core/world.ts) and the room's up, and the table's stand-in eyes (layout, eyesOf) only
+ * for a man with no body: MEASURED Dec 7, 2026, the stand-in eyes lie 0.12 to 0.17 m under the built heads'
+ * middles, and Sal's lie 0.107 m under his built mouth.
  */
 export const CROWN_OVER_EYES_M = 0.05;
 export const CHEEK_BELOW_EYES_M = 0.15;
-/** The height of a man's eyes: the middle of his built head, or the layout's stand-in for a man with no body. */
-const eyesHeight = (world: Readonly<World>, man: ManName): number => {
+/**
+ * How far over the middle of a man's head a place is, metres: along the drawn head's own up for a man whose head
+ * is given as drawn (headDrawn), else by the room's height over the middle of his built head, or over the layout's
+ * stand-in eyes for a man with no body.
+ */
+const overMiddle = (world: Readonly<World>, man: ManName, at: Vec3): number => {
+  const drawn = salOnly(world, man, at);
+  // Too far from his head for it to be asked for: over no part of it (a hand held back at the rest of him).
+  if (drawn === FAR) return -Infinity;
+  if (drawn) return inHeadsAxes(drawn, at)[1];
   const head = world.men?.[man]?.head;
-  return isPlace(head) ? head[1] : eyesOf(man)[1];
+  return at[1] - (isPlace(head) ? head[1] : eyesOf(man)[1]);
 };
 /**
- * A STAND-IN (the lead's B2911, 2), to be struck in the commit that takes the hands' head ball under the shop's
- * branch. A real wrist no further than this from the middle of a man's built head (world.men.<man>.head) is on his
- * head, held back or not. The number is the hands' OLD radius of a head's ball (src/hands/table-port.ts, r 0.13)
- * and must not live in two places: while the hands' ball stands at the layout's stand-in eyes, 0.12 to 0.17 m
- * under the built head, a hand on the built crown is held back by nothing and blockedBy names no man there. With
- * the hands' ball at the built head, blockedBy.man alone is the witness, and the two crown rows of
- * tests/shop.by-hands.test.ts pass with this out. src/shop/HEARS.md has the table of these constants.
+ * THE MARGIN OF THE TOUCH ZONE on a head given as drawn (the lead's B2949, 2), metres: a real wrist inside the
+ * drawn head's ellipsoid grown by this on every axis is on his head, held back or not. The reason for the number:
+ * the lead's rows say a wrist 20 mm from the drawn skin is said and one 150 mm from it is not. By the lead's
+ * B2948 the slice's middle may stand up to 15 mm from the drawn head's and the ellipsoid up to 20 mm from the
+ * drawn skin. So the margin must be over 20 + 15 + 20 = 55 mm for the near rows to be said with both bars
+ * against them, and under 150 - 15 - 20 = 115 mm for the far rows to stay unsaid: 85 mm is the middle of the two.
+ * tests/shop.drawnhead.test.ts holds the rows, at the crown, a temple and the nape, on both tiers.
+ * What the rows themselves hold (MEASURED Dec 7, 2026, by changing the number; rough 6:19 to 6:20 PM, film 6:51 to
+ * 6:58 PM MT, halfM 164.3, 242.9, 182.1 mm): at 0 two rows of each tier fail (crown and temple at 20 mm); at 0.03
+ * and at 0.14 none on either tier; at 0.2 four rough rows and five film rows fail. The true edges, between 0 and
+ * 0.03 below and between 0.14 and 0.2 above, are UNKNOWN (src/shop/HEARS.md).
+ */
+export const HEAD_MARGIN_M = 0.085;
+/**
+ * A STAND-IN (the lead's B2911, 2), for a man whose head is NOT given as drawn (Vince and Donnie on Dec 7, 2026;
+ * Sal is read by his headDrawn and HEAD_MARGIN_M and never by this). A real wrist no further than this from the
+ * middle of such a man's built head (world.men.<man>.head) is on his head, held back or not. The number is the
+ * hands' OLD radius of a head's ball (src/hands/table-port.ts, r 0.13) and must not live in two places: it is
+ * struck in the commit that takes the hands' head ball, or these two men's headDrawn, under the shop's branch.
+ * While the hands' ball stands at the layout's stand-in eyes, 0.12 to 0.17 m under the built head, a hand on the
+ * built crown is held back by nothing and blockedBy names no man there. src/shop/HEARS.md has the table of these
+ * constants.
  */
 export const HEAD_TOUCH_M = 0.13;
+/**
+ * THE CLIPPERS' BLADE, metres from the middle of the clippers to the far edge of the blade: MEASURED from
+ * src/shop/props3d.ts, buildClippers (the blade's box stands at z 0.050 and is 0.018 deep: 0.059).
+ */
+export const CLIPPERS_BLADE_M = 0.06;
+/**
+ * HOW NEAR A MAN'S HAIR running clippers cut it, metres, from the middle of the clippers to the place of his hair
+ * (the lead's B3301 (4), Dec 8, 2026: "no cut is heard until the blade is within reach of the hair it cuts on the
+ * head as drawn"). A sum, not a bare number: the ball of a head (HEAD_TOUCH_M) plus the blade (CLIPPERS_BLADE_M).
+ * The place of his hair is a STAND-IN today: the middle of his built head (world.men.<man>.head; the layout's eyes
+ * for a man with no body), until the head's builder gives the box of the hair in the head's frame and the men's
+ * builder writes where the head is drawn (asked of both Dec 8, 12:18 and 12:28 AM MT; UNKNOWN when).
+ * MEASURED Dec 8, 2026, 12:42 AM MT (night by hands, running clippers led over each man's head): a cut was heard
+ * 442 mm (Donnie), 416 mm (Vince) and 399 mm (Sal) from the middle of the built head, on the way in; the clippers
+ * then came as near as 78, 130 and 85 mm.
+ */
+export const CLIPPERS_CUT_REACH_M = HEAD_TOUCH_M + CLIPPERS_BLADE_M;
 /** A slow hand on a man has come to rest at or under this speed, metres a second: where it rests names the act. */
 export const REST_HAND_MPS = 0.1;
 /** A hand that let a thing go is not heard on a man for this long after, seconds: the follow-through of a throw is not a pat. */
@@ -344,8 +535,9 @@ export const FOLLOW_THROUGH_SECONDS = 1;
 export const TOUCH_AGAIN_SECONDS = 0.5;
 
 /**
- * The hands on a man of this tick: an empty hand of the player whose real wrist came within HEAD_TOUCH_M of the
- * middle of a man's built head, or that the hands began to hold back at a man's seat.
+ * The hands on a man of this tick: an empty hand of the player whose real wrist came inside a man's head as the
+ * shop measures it (his drawn head's ellipsoid grown by HEAD_MARGIN_M, or the stand-in ball of HEAD_TOUCH_M), or
+ * that the hands began to hold back at a man's seat.
  * A fast hand is named on the tick it lands: a closed fist is `fist` wherever it lands, an open hand at the cheek a
  * slap. A slow hand is named where it comes to rest on him, or where it was when it left him: on the crown it is
  * Sal's head or the man's hair, anywhere else a pat. Reads world.hands and the tick's inputs; writes `mem` alone.
@@ -363,32 +555,33 @@ export const touchesHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | 
     let man: ManName | null = null;
     const threw = more !== undefined && Number.isInteger(more.letGoAt) && more.letGoAt >= 0 && tick - more.letGoAt < FOLLOW_THROUGH_SECONDS * tickHz;
     if (st && more && st.holds === null && !threw && isPlace(real)) {
-      // On his head by the shop's own measure: the real wrist inside the ball round the middle of his built head,
-      // whether or not the hands hold the clay hand back there.
-      let least = HEAD_TOUCH_M;
+      // On his head by the shop's own measure, held back or not: the real wrist inside the ellipsoid of his head as
+      // drawn, grown by HEAD_MARGIN_M; or, for a man whose head is not given as drawn, inside the stand-in ball
+      // round the middle of his built head.
+      let least = 1;
       for (const name of MEN) {
+        const drawn = salOnly(world, name, real);
         const head = world.men?.[name]?.head;
-        if (!isPlace(head)) continue;
-        const d = dist(real, head);
-        if (d <= least) {
-          least = d;
+        const out = drawn === FAR ? Infinity : drawn ? outOfHead(drawn, real, HEAD_MARGIN_M) : isPlace(head) ? dist(real, head) / HEAD_TOUCH_M : Infinity;
+        if (out <= least) {
+          least = out;
           man = name;
         }
       }
       // On the rest of him: the hands' own word that a man holds the clay hand back (more.blockedBy), the witness.
       if (man === null && more.blockedBy && isManName(more.blockedBy.man)) man = more.blockedBy.man;
     }
-    const slow = (on: ManName, y: number): HandOnManAction => (y - eyesHeight(world, on) >= CROWN_OVER_EYES_M ? (on === "Sal" ? { kind: "head_pat", man: on } : { kind: "hair_ruffle", man: on }) : { kind: "pat", man: on });
+    const slow = (on: ManName, at: Vec3): HandOnManAction => (overMiddle(world, on, at) >= CROWN_OVER_EYES_M ? (on === "Sal" ? { kind: "head_pat", man: on } : { kind: "hair_ruffle", man: on }) : { kind: "pat", man: on });
     if (man !== null && mem.touching[side] === null && tick - mem.touchEndedAt[side] >= TOUCH_AGAIN_SECONDS * tickHz && isPlace(real)) {
       const curl = inputs?.hands?.[side]?.curl;
       const fist = Array.isArray(curl) && (Number(curl[2]) + Number(curl[3]) + Number(curl[4])) / 3 >= handsTuning.grabFist;
       if (fast >= FAST_HAND_MPS && fist) out.push({ kind: "fist", man });
-      else if (fast >= FAST_HAND_MPS && real[1] - eyesHeight(world, man) >= -CHEEK_BELOW_EYES_M && real[1] - eyesHeight(world, man) < CROWN_OVER_EYES_M) out.push({ kind: "slap", man });
+      else if (fast >= FAST_HAND_MPS && overMiddle(world, man, real) >= -CHEEK_BELOW_EYES_M && overMiddle(world, man, real) < CROWN_OVER_EYES_M) out.push({ kind: "slap", man });
       else mem.slowOn[side] = man;
     }
     const waits = mem.slowOn[side];
     if (waits !== null && isPlace(real) && (man === null || speed <= REST_HAND_MPS)) {
-      out.push(slow(waits, real[1]));
+      out.push(slow(waits, real));
       mem.slowOn[side] = null;
     }
     if (man === null && mem.touching[side] !== null) mem.touchEndedAt[side] = tick;
