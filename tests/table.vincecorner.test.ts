@@ -1,6 +1,8 @@
 /**
  * VINCE'S SECOND PILE IS 3 MM OR MORE FROM EVERY OTHER THING (the lead's B4843 (2), Dec 9, 2026: "The row first,
  * seen red on 26d2d379: Vince's second pile 3 mm or more from every other thing").
+ * WHAT COUNTS (the lead's B4892 (3), Dec 9, 2026): "3 mm of room" counts everything but a man's own first pile;
+ * that pair is read against the parting rule's own number, PARTED_LEAST_M below.
  *
  * THE ROAD (the second table builder's; the first builder's own count of this corner was made by a road he no
  * longer has, so this one is named whole):
@@ -18,7 +20,8 @@
  *        their outlines;
  *     c. every card place of every seat's row (`rowPlace`, `ROWS`), a card's own size.
  *   The felt's edge is printed beside, with no bar: it is not a thing.
- * Held: of the 200 stacks, none nearer than 3 mm to any of a, b, c, on either table.
+ * Held, on either table: of the 200 stacks, none nearer than 3 mm to any of a, b, c but the stacks of his own
+ * first pile; and none nearer to a stack of his own first pile than the parting has the two piles (1 mm).
  * Height is not read: a pile grows, and what stands beside it at the felt stands beside every stack of it.
  * Headset: UNKNOWN.
  */
@@ -31,6 +34,12 @@ import { ROWS, SEAT_NAMES, TABLE, footprintOf, gapBetween, hasKind, kindOf, make
 
 /** No stack of the pile nearer than this to any other thing (the lead's B4843 (2)). */
 const ROOM_LEAST_M = 0.003;
+/**
+ * No stack of the second pile nearer than this to a stack of his own first pile: the parting rule's own number
+ * (the first builder's 975afcd9, layout.ts: "At the scatter's cap (money.ts, PILE_CAP) the two piles' outlines
+ * lie 1 mm apart"; the lead's B4892 (3)).
+ */
+const PARTED_LEAST_M = 0.001;
 /** How many stacks of the second pile are laid and read. */
 const STACKS = 200;
 /** How far the model's own box is grown before it is measured against (as the second builder's counts of this corner were made). */
@@ -95,17 +104,20 @@ interface Read {
   table: string;
   /** The stacks of his second pile read. */
   stacks: number;
-  /** How many of them are nearer than the bar to some other thing. */
+  /** How many of them are nearer than 3 mm to some other thing that is not a stack of his own first pile. */
   near: number;
-  /** The least distance of any of them from any other thing, m, and to what, and which stack. */
+  /** The least distance of any of them from any such thing, m, and to what, and which stack. */
   least: number; leastTo: string; leastOf: string;
+  /** How many of them are nearer than the parting's number to a stack of his own first pile, and the least distance, m. */
+  nearFirst: number; leastFirst: number;
   /** The least by each class of neighbour, and how many stacks are nearer than the bar to it, for the print. */
   by: Record<string, number>; nearBy: Record<string, number>;
   /** The least distance of any of them from the felt's edge, m (no bar). */
   rail: number;
 }
+const FIRST = "his first pile";
 const classOf = (id: string): string =>
-  id.startsWith(`stack.${SEAT}.`) ? "his first pile" : id.startsWith("stack.") ? "another man's stack" : id.startsWith("row.") ? (id.startsWith(`row.${SEAT}.`) ? "his card places" : "another's card places") : id.replace(/^box:/, "the model's box of ").replace(/\.\d+$/, "");
+  id.startsWith(`stack.${SEAT}.`) ? FIRST : id.startsWith("stack.") ? "another man's stack" : id.startsWith("row.") ? (id.startsWith(`row.${SEAT}.`) ? "his card places" : "another's card places") : id.replace(/^box:/, "the model's box of ").replace(/\.\d+$/, "");
 
 const readTable = (table: string, init: (things: ReturnType<typeof emptyWorld>["things"]) => void): Read => {
   const world = emptyWorld(config, config.seed);
@@ -137,20 +149,24 @@ const readTable = (table: string, init: (things: ReturnType<typeof emptyWorld>["
   }
   const card = kindOf("card").size;
   for (const seat of SEAT_NAMES) for (let slot = 0; slot < 5; slot++) others.push({ id: `row.${seat}.${slot}`, poly: rect(rowPlace(seat, slot), ROWS[seat].yaw, card[0], card[2]) });
-  const r: Read = { table, stacks: his.length, near: 0, least: Infinity, leastTo: "", leastOf: "", by: {}, nearBy: {}, rail: Infinity };
+  const r: Read = { table, stacks: his.length, near: 0, nearFirst: 0, leastFirst: Infinity, least: Infinity, leastTo: "", leastOf: "", by: {}, nearBy: {}, rail: Infinity };
   for (const s of his) {
     const poly = footprintOf(s) as Flat[];
-    let least = Infinity, to = "";
+    let least = Infinity, to = "", first = Infinity;
     const nearTo = new Set<string>();
     for (const o of others) {
       const g = gapBetween(poly, o.poly);
       const c = classOf(o.id);
+      const own = c === FIRST;
       if (r.by[c] === undefined || g < r.by[c]) r.by[c] = g;
-      if (g < ROOM_LEAST_M - 1e-9) nearTo.add(c);
-      if (g < least) { least = g; to = o.id; }
+      if (g < (own ? PARTED_LEAST_M : ROOM_LEAST_M) - 1e-9) nearTo.add(c);
+      if (own) first = Math.min(first, g);
+      else if (g < least) { least = g; to = o.id; }
     }
     for (const c of nearTo) r.nearBy[c] = (r.nearBy[c] ?? 0) + 1;
     if (least < ROOM_LEAST_M - 1e-9) r.near++;
+    if (first < PARTED_LEAST_M - 1e-9) r.nearFirst++;
+    r.leastFirst = Math.min(r.leastFirst, first);
     if (least < r.least) { r.least = least; r.leastTo = to; r.leastOf = s.id; }
     r.rail = Math.min(r.rail, ...poly.map((c) => TABLE.feltRadius - Math.hypot(c[0], c[1])));
   }
@@ -161,12 +177,14 @@ describe("Vince's second pile is 3 mm or more from every other thing (the lead's
   const mm = (v: number) => (v * 1000).toFixed(2);
   const reads = ([["setTable (the start of a night)", setTable], ["setPictureT (T's key)", setPictureT]] as const).map(([name, init]) => readTable(name, init));
 
-  it.each(reads.map((r) => [r.table, r] as [string, Read]))(`%s: of ${STACKS} stacks laid on his second pile, none is nearer than ${ROOM_LEAST_M * 1000} mm to another thing`, (_name, r) => {
+  it.each(reads.map((r) => [r.table, r] as [string, Read]))(`%s: of ${STACKS} stacks laid on his second pile, none is nearer than ${ROOM_LEAST_M * 1000} mm to another thing, nor nearer than ${PARTED_LEAST_M * 1000} mm to a stack of his own first pile`, (_name, r) => {
     console.log(
-      `MEASURED ${SEAT}'s second pile, ${r.table}: ${r.stacks} stacks read; nearer than ${ROOM_LEAST_M * 1000} mm to another thing: ${r.near} of ${r.stacks}; the least ${mm(r.least)} mm (${r.leastOf} to ${r.leastTo}); ` +
-      `the least by neighbour: ${Object.entries(r.by).sort((a, b) => a[1] - b[1]).slice(0, 8).map(([k, g]) => `${k} ${mm(g)} (${r.nearBy[k] ?? 0} of ${r.stacks} nearer than the bar)`).join(", ")}; the felt's edge ${mm(r.rail)} mm (no bar)`,
+      `MEASURED ${SEAT}'s second pile, ${r.table}: ${r.stacks} stacks read; nearer than ${ROOM_LEAST_M * 1000} mm to another thing (his own first pile left out): ${r.near} of ${r.stacks}; the least ${mm(r.least)} mm (${r.leastOf} to ${r.leastTo}); ` +
+      `nearer than ${PARTED_LEAST_M * 1000} mm to a stack of his own first pile: ${r.nearFirst} of ${r.stacks}; the least ${mm(r.leastFirst)} mm; ` +
+      `the least by neighbour: ${Object.entries(r.by).sort((a, b) => a[1] - b[1]).slice(0, 8).map(([k, g]) => `${k} ${mm(g)} (${r.nearBy[k] ?? 0} of ${r.stacks} nearer than its bar)`).join(", ")}; the felt's edge ${mm(r.rail)} mm (no bar)`,
     );
     expect(r.stacks).toBe(STACKS);
     expect(r.near, `${r.table}: ${r.near} of ${r.stacks} stacks nearer than ${ROOM_LEAST_M * 1000} mm; the least ${mm(r.least)} mm, ${r.leastOf} to ${r.leastTo}`).toBe(0);
+    expect(r.nearFirst, `${r.table}: ${r.nearFirst} of ${r.stacks} stacks nearer than ${PARTED_LEAST_M * 1000} mm to a stack of his own first pile; the least ${mm(r.leastFirst)} mm`).toBe(0);
   });
 });
