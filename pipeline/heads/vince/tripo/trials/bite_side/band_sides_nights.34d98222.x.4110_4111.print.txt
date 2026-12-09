@@ -1,0 +1,55 @@
+/dev/shm/vh/pairs/x/vince-head.rough.glb: 3540812 B; the band: 26 points, 32 sides; the lips' line's W at rest 83.7 mm, its middle at x -0.9 mm
+WHERE: triangles 4110 [1875, 1871, 1863] and 4111 [1875, 1863, 1885] share the side of points [1863, 1875] (8.23 mm long); angle between them at rest 9.0 deg; areas 1.70 and 5.56 mm2; their own normals look 43.2 and 35.4 deg from straight ahead
+   point 1863: rest place (5.07, -109.64, 61.41) mm; 5.93 mm from the middle (x over 0, the picture's right), 0.68 mm under the lower lips' line; points at the same place: 1
+   point 1871: rest place (2.80, -109.55, 61.87) mm; 3.66 mm from the middle (x over 0, the picture's right), 0.59 mm under the lower lips' line; points at the same place: 1
+   point 1875: rest place (12.85, -108.85, 58.83) mm; 13.71 mm from the middle (x over 0, the picture's right), 1.33 mm under the lower lips' line; points at the same place: 1
+   point 1885: rest place (12.00, -110.10, 59.88) mm; 12.87 mm from the middle (x over 0, the picture's right), 2.58 mm under the lower lips' line; points at the same place: 1
+   the band's sides at rest, the six widest: 4051 and 4052: 48.1; 4041 and 4047: 44.3; 4106 and 4144: 44.2; 1609 and 4110: 42.8; 1603 and 4144: 41.7; 4143 and 4144: 35.3; median of all 32: 13.2
+SHAPES alone (the least weight with the side over 90; the angle at 1; the greatest on the way and its weight):
+   jawOpen: never over 90; 40.0 at 1; greatest 40.0 at 1.00
+   mouthClose: never over 90; 61.9 at 1; greatest 61.9 at 1.00
+   mouthLeft: never over 90; 15.0 at 1; greatest 24.2 at 0.43
+   mouthDimpleLeft: never over 90; 24.6 at 1; greatest 24.6 at 1.00
+   mouthDimpleRight: never over 90; 23.4 at 1; greatest 23.4 at 1.00
+   mouthRollLower: never over 90; 52.0 at 1; greatest 74.1 at 0.33
+   cheekPuff: never over 90; 28.3 at 1; greatest 28.3 at 1.00
+   tongueOut: never over 90; 58.7 at 1; greatest 58.7 at 1.00
+   viseme_PP: never over 90; 45.6 at 1; greatest 52.6 at 0.65
+   viseme_FF: never over 90; 44.4 at 1; greatest 65.1 at 0.41
+   viseme_TH: never over 90; 66.5 at 1; greatest 66.5 at 1.00
+   vince_toothpickBite: never over 90; 40.8 at 1; greatest 40.8 at 1.00
+NIGHTS: 174 files of Vince in /dev/shm/vh/g2/public/faces, 14951 frames; the side over 90 in 96 frames of 34 files; over all frames the angle's median 37.6, greatest 179.9; curves of the files this file has no shape for: none
+   in the frames over 90, by curve [frames carrying it over 0; its median weight there; frames where taking it out alone brings the side to 90 or under; frames where it alone at the frame's weight has the side over 90]:
+   viseme_TH: 96; 0.771; 96; 0
+   vince_toothpickBite: 96; 1.000; 96; 0
+   mouthFrownLeft: 93; 0.035; 1; 0
+   eyeSquintLeft: 94; 0.145; 0; 0
+   eyeSquintRight: 94; 0.165; 0; 0
+   jawOpen: 96; 0.124; 0; 0
+   mouthLeft: 87; 0.027; 0; 0
+   mouthFrownRight: 93; 0.035; 0; 0
+   browDownLeft: 21; 0.047; 0; 0
+   browDownRight: 91; 0.090; 0; 0
+   browOuterUpLeft: 91; 0.090; 0; 0
+   viseme_DD: 5; 0.027; 0; 0
+   viseme_kk: 5; 0.051; 0; 0
+   viseme_nn: 3; 0.063; 0; 0
+   viseme_aa: 29; 0.031; 0; 0
+   viseme_E: 8; 0.039; 0; 0
+   viseme_I: 11; 0.035; 0; 0
+   viseme_CH: 2; 0.061; 0; 0
+   viseme_SS: 4; 0.069; 0; 0
+   viseme_RR: 10; 0.073; 0; 0
+   eyeWideLeft: 5; 0.059; 0; 0
+   eyeWideRight: 5; 0.059; 0; 0
+   browInnerUp: 5; 0.180; 0; 0
+   browOuterUpRight: 4; 0.139; 0; 0
+   viseme_U: 5; 0.039; 0; 0
+   mouthPressLeft: 4; 0.047; 0; 0
+   mouthPressRight: 4; 0.047; 0; 0
+   noseSneerLeft: 4; 0.384; 0; 0
+   noseSneerRight: 4; 0.384; 0; 0
+   mouthSmileLeft: 3; 0.114; 0; 0
+   mouthSmileRight: 3; 0.114; 0; 0
+   cheekSquintLeft: 3; 0.098; 0; 0
+   cheekSquintRight: 3; 0.098; 0; 0

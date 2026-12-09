@@ -1,0 +1,4 @@
+commit 34d982226de230ac256bdfd3483100bdffd65de6, zero +changes; the game's commit f4a01da7e6992fd37b5ecf7b2c5b51cafe4bcb6c; drawer sha256 1f6c3531f12a462a318e87678afbd0ca0ace9880c7592e7ec218ca78a7bc7ba1; headMirrored false
+tier rough; one: /dev/shm/vh/pairs/x blob 83483fad785a2a51de3b094bd46f2ae5352e6b7e; two: /dev/shm/vh/pairs/bs blob d8915ff306c4b890691bc11256b064a4fc2dee4e; cam 0,1.25,0.898,-0.827,1.26,0,13.3, 1280 by 720
+rest: px over 8: 0; over 24: 0; box xyxy None; the greatest difference 0; px that differ at all 0
+laugh: px over 8: 0; over 24: 0; box xyxy None; the greatest difference 0; px that differ at all 0
