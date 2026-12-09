@@ -2,7 +2,18 @@
  "tool": "pipeline/heads/donnie/tripo/suite_reds_by_file.py",
  "now": {
   "rough": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+  "film": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+  "rows": 360,
+  "failed": 171,
+  "failedByWhy": {
+   "the reading in the folder is of another head file, or there is none": 3,
+   "by value": 168
+  }
+ },
+ "there": {
+  "rough": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
   "film": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+  "folderRead": "pipeline/heads/donnie/tripo",
   "rows": 276,
   "failed": 154,
   "failedByWhy": {
@@ -10,30 +21,19 @@
    "by value": 117
   }
  },
- "there": {
-  "rough": "4cc8fac78512552d56405ad63e772a076157d1a1f9454b86bfe8c2e7c7a16983",
-  "film": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
-  "folderRead": "/dev/shm/e3/pipeline/heads/donnie/tripo",
-  "rows": 276,
-  "failed": 216,
-  "failedByWhy": {
-   "the reading in the folder is of another head file, or there is none": 165,
-   "by value": 51
-  }
- },
- "redByValueNow": 117,
- "sameAmountThere": 49,
- "otherAmountThere": 2,
- "redThereOnAnOlderReading": 66,
- "notRedThere": 0,
+ "redByValueNow": 168,
+ "sameAmountThere": 104,
+ "otherAmountThere": 6,
+ "redThereOnAnOlderReading": 19,
+ "notRedThere": 39,
  "files": [
   {
    "file": "chin_before_the_body_on_the_page.json",
    "redByValue": 14,
    "worstTimesTheBar": 1177.0,
-   "sameAmountThere": 0,
+   "sameAmountThere": 14,
    "otherAmountThere": 0,
-   "redThereOnAnOlderReading": 14,
+   "redThereOnAnOlderReading": 0,
    "notRedThere": 0,
    "blocks": [
     "Donnie's chin on the page: the body is drawn before no px of the chin's skin and stands at least 2 mm behind it, at the widest speech and the laugh's widest face (B2103 (4))"
@@ -45,7 +45,7 @@
      "number": 1177.0,
      "bar": 0.0,
      "timesTheBar": 1177.0,
-     "there": "redThereOnAnOlderReading"
+     "there": "sameAmountThere"
     },
     {
      "row": "rough, the frame's own pitch, widest speech, 26.3 handed to setCamera: 0 px of the chin's box with the body first or less than 2 mm behind",
@@ -53,7 +53,7 @@
      "number": 821.0,
      "bar": 0.0,
      "timesTheBar": 821.0,
-     "there": "redThereOnAnOlderReading"
+     "there": "sameAmountThere"
     },
     {
      "row": "rough, the look at his cards, widest speech, 26.3 handed to setCamera: 0 px of the chin's box with the body first or less than 2 mm behind",
@@ -61,7 +61,7 @@
      "number": 806.0,
      "bar": 0.0,
      "timesTheBar": 806.0,
-     "there": "redThereOnAnOlderReading"
+     "there": "sameAmountThere"
     },
     {
      "row": "rough, held on the player, widest speech, 26.3 handed to setCamera: 0 px of the chin's box with the body first or less than 2 mm behind",
@@ -69,7 +69,7 @@
      "number": 800.0,
      "bar": 0.0,
      "timesTheBar": 800.0,
-     "there": "redThereOnAnOlderReading"
+     "there": "sameAmountThere"
     },
     {
      "row": "rough, the page's largest downward pitch, widest speech, 70 handed to setCamera: 0 px of the chin's box with the body first or less than 2 mm behind",
@@ -77,7 +77,7 @@
      "number": 133.0,
      "bar": 0.0,
      "timesTheBar": 133.0,
-     "there": "redThereOnAnOlderReading"
+     "there": "sameAmountThere"
     },
     {
      "row": "rough, the frame's own pitch, widest speech, 70 handed to setCamera: 0 px of the chin's box with the body first or less than 2 mm behind",
@@ -85,7 +85,7 @@
      "number": 93.0,
      "bar": 0.0,
      "timesTheBar": 93.0,
-     "there": "redThereOnAnOlderReading"
+     "there": "sameAmountThere"
     },
     {
      "row": "rough, the look at his cards, widest speech, 70 handed to setCamera: 0 px of the chin's box with the body first or less than 2 mm behind",
@@ -93,7 +93,7 @@
      "number": 90.0,
      "bar": 0.0,
      "timesTheBar": 90.0,
-     "there": "redThereOnAnOlderReading"
+     "there": "sameAmountThere"
     },
     {
      "row": "rough, held on the player, widest speech, 70 handed to setCamera: 0 px of the chin's box with the body first or less than 2 mm behind",
@@ -101,7 +101,7 @@
      "number": 89.0,
      "bar": 0.0,
      "timesTheBar": 89.0,
-     "there": "redThereOnAnOlderReading"
+     "there": "sameAmountThere"
     },
     {
      "row": "rough, held on the player, the laugh's widest face, 26.3 handed to setCamera: 0 px of the chin's box with the body first or less than 2 mm behind",
@@ -109,7 +109,7 @@
      "number": 35.0,
      "bar": 0.0,
      "timesTheBar": 35.0,
-     "there": "redThereOnAnOlderReading"
+     "there": "sameAmountThere"
     },
     {
      "row": "rough, the page's largest downward pitch, the laugh's widest face, 26.3 handed to setCamera: 0 px of the chin's box with the body first or less than 2 mm behind",
@@ -117,7 +117,7 @@
      "number": 34.0,
      "bar": 0.0,
      "timesTheBar": 34.0,
-     "there": "redThereOnAnOlderReading"
+     "there": "sameAmountThere"
     },
     {
      "row": "rough, held on the player, the laugh's widest face, 70 handed to setCamera: 0 px of the chin's box with the body first or less than 2 mm behind",
@@ -125,7 +125,7 @@
      "number": 5.0,
      "bar": 0.0,
      "timesTheBar": 5.0,
-     "there": "redThereOnAnOlderReading"
+     "there": "sameAmountThere"
     },
     {
      "row": "rough, the page's largest downward pitch, the laugh's widest face, 70 handed to setCamera: 0 px of the chin's box with the body first or less than 2 mm behind",
@@ -133,7 +133,7 @@
      "number": 3.0,
      "bar": 0.0,
      "timesTheBar": 3.0,
-     "there": "redThereOnAnOlderReading"
+     "there": "sameAmountThere"
     },
     {
      "row": "rough, the frame's own pitch, the laugh's widest face, 26.3 handed to setCamera: 0 px of the chin's box with the body first or less than 2 mm behind",
@@ -141,7 +141,7 @@
      "number": 2.0,
      "bar": 0.0,
      "timesTheBar": 2.0,
-     "there": "redThereOnAnOlderReading"
+     "there": "sameAmountThere"
     },
     {
      "row": "rough, the look at his cards, the laugh's widest face, 26.3 handed to setCamera: 0 px of the chin's box with the body first or less than 2 mm behind",
@@ -149,7 +149,7 @@
      "number": 2.0,
      "bar": 0.0,
      "timesTheBar": 2.0,
-     "there": "redThereOnAnOlderReading"
+     "there": "sameAmountThere"
     }
    ]
   },
@@ -157,8 +157,8 @@
    "file": "no reading file named in the block",
    "redByValue": 12,
    "worstTimesTheBar": 646.0,
-   "sameAmountThere": 10,
-   "otherAmountThere": 2,
+   "sameAmountThere": 12,
+   "otherAmountThere": 0,
    "redThereOnAnOlderReading": 0,
    "notRedThere": 0,
    "blocks": [
@@ -183,8 +183,7 @@
      "number": 146.0,
      "bar": 0.0,
      "timesTheBar": 146.0,
-     "there": "otherAmountThere",
-     "saysThere": "AssertionError: expected 145 to be +0 // Object.is equality"
+     "there": "sameAmountThere"
     },
     {
      "row": "film, jawOpen 0.678 alone: no skin triangle of the chin and the fold under the lower lip is turned over",
@@ -208,8 +207,7 @@
      "number": 44.0,
      "bar": 0.0,
      "timesTheBar": 44.0,
-     "there": "otherAmountThere",
-     "saysThere": "AssertionError: expected 43 to be +0 // Object.is equality"
+     "there": "sameAmountThere"
     },
     {
      "row": "rough eyeball_L: an iris of 12 points or more, 6 degrees or more from the axis, whose hue is within 5 degrees of F3's",
@@ -270,32 +268,40 @@
    ]
   },
   {
-   "file": "line_above_the_tooth_tops_on_the_page.json",
-   "redByValue": 2,
-   "worstTimesTheBar": 82.0,
-   "sameAmountThere": 2,
+   "file": "wedge_and_dash_px_rough.json",
+   "redByValue": 3,
+   "worstTimesTheBar": 142.0,
+   "sameAmountThere": 0,
    "otherAmountThere": 0,
-   "redThereOnAnOlderReading": 0,
+   "redThereOnAnOlderReading": 3,
    "notRedThere": 0,
    "blocks": [
-    "Donnie's laugh on the page: no dark line under Lum 40 stands in the 4 px above the tooth tops (B3227 (2))"
+    "Donnie's skin beside the hair's front edge before the ear: the wedge and the dash (B2711 (2)): rough, at rest, 26.3 handed to the page's camera, read on this head file"
    ],
    "rows": [
     {
-     "row": "film, his laugh's peak, 26.3 from the seat, both drawers: 0 columns hold a px under Lum 40 in the 4 px right above a tooth's top, read on this head file",
-     "says": "AssertionError: drawer gl: expected 82 to be +0 // Object.is equality",
-     "number": 82.0,
+     "row": "the texels: 0 skin texels 2.4 mm or more out from the hair stand over 8 degrees from the normal his file draws at the same place",
+     "says": "AssertionError: expected 142 to be +0 // Object.is equality",
+     "number": 142.0,
      "bar": 0.0,
-     "timesTheBar": 82.0,
-     "there": "sameAmountThere"
+     "timesTheBar": 142.0,
+     "there": "redThereOnAnOlderReading"
     },
     {
-     "row": "rough, his laugh's peak, 26.3 from the seat, both drawers: 0 columns hold a px under Lum 40 in the 4 px right above a tooth's top, read on this head file",
-     "says": "AssertionError: drawer gl: expected 48 to be +0 // Object.is equality",
-     "number": 48.0,
+     "row": "the dash and the bright bar beside it under the foot: the px under lum 60 in the box 1229,772 to 1247,775 and the px over lum 165 in the box 1219,772 to 1228,774 are each no more than his file's, both drawers (B2711 (2), B2807)",
+     "says": "AssertionError: the dash, drawer ss: expected 35 to be less than or equal to 0",
+     "number": 35.0,
      "bar": 0.0,
-     "timesTheBar": 48.0,
-     "there": "sameAmountThere"
+     "timesTheBar": 35.0,
+     "there": "redThereOnAnOlderReading"
+    },
+    {
+     "row": "the wedge: the mean lum of the box 1204,746 to 1214,762 is within 10 in 100 of his file's, both drawers",
+     "says": "AssertionError: drawer ss, not under: expected 0.7634 to be greater than or equal to 0.9",
+     "number": 0.7634,
+     "bar": 0.9,
+     "timesTheBar": 1.179,
+     "there": "redThereOnAnOlderReading"
     }
    ]
   },
@@ -303,9 +309,9 @@
    "file": "pale_px_edging_the_black_${tier}_laugh_${drawer}.json",
    "redByValue": 1,
    "worstTimesTheBar": 57.0,
-   "sameAmountThere": 0,
+   "sameAmountThere": 1,
    "otherAmountThere": 0,
-   "redThereOnAnOlderReading": 1,
+   "redThereOnAnOlderReading": 0,
    "notRedThere": 0,
    "blocks": [
     "Donnie's laugh on the page: no pale px of the head file edges the black of the open mouth (B2791 (2)(c))"
@@ -317,7 +323,38 @@
      "number": 57.0,
      "bar": 0.0,
      "timesTheBar": 57.0,
-     "there": "redThereOnAnOlderReading"
+     "there": "sameAmountThere"
+    }
+   ]
+  },
+  {
+   "file": "line_above_the_tooth_tops_on_the_page.json",
+   "redByValue": 2,
+   "worstTimesTheBar": 48.0,
+   "sameAmountThere": 1,
+   "otherAmountThere": 1,
+   "redThereOnAnOlderReading": 0,
+   "notRedThere": 0,
+   "blocks": [
+    "Donnie's laugh on the page: no dark line under Lum 40 stands in the 4 px above the tooth tops (B3227 (2))"
+   ],
+   "rows": [
+    {
+     "row": "rough, his laugh's peak, 26.3 from the seat, both drawers: 0 columns hold a px under Lum 40 in the 4 px right above a tooth's top, read on this head file",
+     "says": "AssertionError: drawer gl: expected 48 to be +0 // Object.is equality",
+     "number": 48.0,
+     "bar": 0.0,
+     "timesTheBar": 48.0,
+     "there": "sameAmountThere"
+    },
+    {
+     "row": "film, his laugh's peak, 26.3 from the seat, both drawers: 0 columns hold a px under Lum 40 in the 4 px right above a tooth's top, read on this head file",
+     "says": "AssertionError: drawer gl: expected 13 to be +0 // Object.is equality",
+     "number": 13.0,
+     "bar": 0.0,
+     "timesTheBar": 13.0,
+     "there": "otherAmountThere",
+     "saysThere": "AssertionError: drawer gl: expected 82 to be +0 // Object.is equality"
     }
    ]
   },
@@ -325,9 +362,9 @@
    "file": "box_px_what_${tier}_${tag}_${drawer}.json",
    "redByValue": 9,
    "worstTimesTheBar": 45.0,
-   "sameAmountThere": 4,
-   "otherAmountThere": 0,
-   "redThereOnAnOlderReading": 5,
+   "sameAmountThere": 8,
+   "otherAmountThere": 1,
+   "redThereOnAnOlderReading": 0,
    "notRedThere": 0,
    "blocks": [
     "Donnie's mouth corners on the page: no row of the head file is drawn over its own skin beside the mouth's opening (B2488 (3))",
@@ -341,7 +378,7 @@
      "number": 45.0,
      "bar": 0.0,
      "timesTheBar": 45.0,
-     "there": "redThereOnAnOlderReading"
+     "there": "sameAmountThere"
     },
     {
      "row": "film, the page's widest speech, 26.3 from the seat, both drawers: 0 px of the skin's front in runs of at most 10 px between two px of the opening's piece (groups of 3 px or more), read on this head file",
@@ -349,14 +386,6 @@
      "number": 45.0,
      "bar": 0.0,
      "timesTheBar": 45.0,
-     "there": "sameAmountThere"
-    },
-    {
-     "row": "film, his laugh's peak, 26.3 from the seat, both drawers: 0 px of the skin's front in runs of at most 10 px between two px of the opening's piece (groups of 3 px or more), read on this head file",
-     "says": "AssertionError: expected 35 to be +0 // Object.is equality",
-     "number": 35.0,
-     "bar": 0.0,
-     "timesTheBar": 35.0,
      "there": "sameAmountThere"
     },
     {
@@ -368,12 +397,21 @@
      "there": "sameAmountThere"
     },
     {
+     "row": "film, his laugh's peak, 26.3 from the seat, both drawers: 0 px of the skin's front in runs of at most 10 px between two px of the opening's piece (groups of 3 px or more), read on this head file",
+     "says": "AssertionError: expected 24 to be +0 // Object.is equality",
+     "number": 24.0,
+     "bar": 0.0,
+     "timesTheBar": 24.0,
+     "there": "otherAmountThere",
+     "saysThere": "AssertionError: expected 35 to be +0 // Object.is equality"
+    },
+    {
      "row": "rough, jawOpen 1, 26.3 from the seat, both drawers: 0 px of lum under 30 in the pieces beside the mouth's opening, read on this head file",
      "says": "AssertionError: expected 18 to be +0 // Object.is equality",
      "number": 18.0,
      "bar": 0.0,
      "timesTheBar": 18.0,
-     "there": "redThereOnAnOlderReading"
+     "there": "sameAmountThere"
     },
     {
      "row": "rough, the page's widest speech, 26.3 from the seat, both drawers: 0 px by a pair's row, a row under the skin at rest, or the head's lining outside the opening, read on this head file",
@@ -381,7 +419,7 @@
      "number": 14.0,
      "bar": 0.0,
      "timesTheBar": 14.0,
-     "there": "redThereOnAnOlderReading"
+     "there": "sameAmountThere"
     },
     {
      "row": "rough, his laugh's peak, 26.3 from the seat, both drawers: 0 px of the skin's front in runs of at most 10 px between two px of the opening's piece (groups of 3 px or more), read on this head file",
@@ -389,7 +427,7 @@
      "number": 10.0,
      "bar": 0.0,
      "timesTheBar": 10.0,
-     "there": "redThereOnAnOlderReading"
+     "there": "sameAmountThere"
     },
     {
      "row": "rough, the page's widest speech, 26.3 from the seat, both drawers: 0 px of the skin's front in runs of at most 10 px between two px of the opening's piece (groups of 3 px or more), read on this head file",
@@ -397,7 +435,7 @@
      "number": 5.0,
      "bar": 0.0,
      "timesTheBar": 5.0,
-     "there": "redThereOnAnOlderReading"
+     "there": "sameAmountThere"
     },
     {
      "row": "film, jawOpen 1, 26.3 from the seat, both drawers: 0 px by a pair's row, a row under the skin at rest, or the head's lining outside the opening, read on this head file",
@@ -413,9 +451,9 @@
    "file": "corner_black_on_the_page_26_3.json",
    "redByValue": 1,
    "worstTimesTheBar": 39.0,
-   "sameAmountThere": 0,
+   "sameAmountThere": 1,
    "otherAmountThere": 0,
-   "redThereOnAnOlderReading": 1,
+   "redThereOnAnOlderReading": 0,
    "notRedThere": 0,
    "blocks": [
     "Donnie's left mouth corner at the widest speech shape, 26.3 degrees from the seat (B1838 (5))"
@@ -427,15 +465,77 @@
      "number": 39.0,
      "bar": 0.0,
      "timesTheBar": 39.0,
-     "there": "redThereOnAnOlderReading"
+     "there": "sameAmountThere"
+    }
+   ]
+  },
+  {
+   "file": "corner_pit_at_the_carried_hold_fitted.json",
+   "redByValue": 6,
+   "worstTimesTheBar": 35.0,
+   "sameAmountThere": 0,
+   "otherAmountThere": 0,
+   "redThereOnAnOlderReading": 0,
+   "notRedThere": 6,
+   "blocks": [
+    "Donnie's mouth corners at the laugh's hold show no dark px of the mouth's piece (B4220 (5))"
+   ],
+   "rows": [
+    {
+     "row": "film, the laugh's hold, 26.3 handed to setCamera, drawer ss, the corner at picture left: none of the 60 px beside the corner is dark and drawn by the mouth's piece, read on this head file's fitted file",
+     "says": "AssertionError: expected 35 to be +0 // Object.is equality",
+     "number": 35.0,
+     "bar": 0.0,
+     "timesTheBar": 35.0,
+     "there": "notRedThere"
+    },
+    {
+     "row": "film, the laugh's hold, 26.3 handed to setCamera, drawer gl, the corner at picture right: none of the 60 px beside the corner is dark and drawn by the mouth's piece, read on this head file's fitted file",
+     "says": "AssertionError: expected 34 to be +0 // Object.is equality",
+     "number": 34.0,
+     "bar": 0.0,
+     "timesTheBar": 34.0,
+     "there": "notRedThere"
+    },
+    {
+     "row": "film, the laugh's hold, 26.3 handed to setCamera, drawer gl, the corner at picture left: none of the 60 px beside the corner is dark and drawn by the mouth's piece, read on this head file's fitted file",
+     "says": "AssertionError: expected 34 to be +0 // Object.is equality",
+     "number": 34.0,
+     "bar": 0.0,
+     "timesTheBar": 34.0,
+     "there": "notRedThere"
+    },
+    {
+     "row": "film, the laugh's hold, 26.3 handed to setCamera, drawer ss, the corner at picture right: none of the 60 px beside the corner is dark and drawn by the mouth's piece, read on this head file's fitted file",
+     "says": "AssertionError: expected 34 to be +0 // Object.is equality",
+     "number": 34.0,
+     "bar": 0.0,
+     "timesTheBar": 34.0,
+     "there": "notRedThere"
+    },
+    {
+     "row": "rough, the laugh's hold, 26.3 handed to setCamera, drawer gl, the corner at picture left: none of the 60 px beside the corner is dark and drawn by the mouth's piece, read on this head file's fitted file",
+     "says": "AssertionError: expected 21 to be +0 // Object.is equality",
+     "number": 21.0,
+     "bar": 0.0,
+     "timesTheBar": 21.0,
+     "there": "notRedThere"
+    },
+    {
+     "row": "rough, the laugh's hold, 26.3 handed to setCamera, drawer ss, the corner at picture left: none of the 60 px beside the corner is dark and drawn by the mouth's piece, read on this head file's fitted file",
+     "says": "AssertionError: expected 21 to be +0 // Object.is equality",
+     "number": 21.0,
+     "bar": 0.0,
+     "timesTheBar": 21.0,
+     "there": "notRedThere"
     }
    ]
   },
   {
    "file": "lip_inner_face_band_${tier}_laugh_${drawer}.json",
-   "redByValue": 1,
+   "redByValue": 2,
    "worstTimesTheBar": 22.0,
-   "sameAmountThere": 0,
+   "sameAmountThere": 1,
    "otherAmountThere": 0,
    "redThereOnAnOlderReading": 1,
    "notRedThere": 0,
@@ -449,6 +549,14 @@
      "number": 22.0,
      "bar": 0.0,
      "timesTheBar": 22.0,
+     "there": "sameAmountThere"
+    },
+    {
+     "row": "film, the laugh's widest face, 26.3 from the seat, both drawers: 0 px of the HEAD FILE'S OWN in the band over the upper teeth, read on this head file",
+     "says": "AssertionError: drawer gl: expected 14 to be +0 // Object.is equality",
+     "number": 14.0,
+     "bar": 0.0,
+     "timesTheBar": 14.0,
      "there": "redThereOnAnOlderReading"
     }
    ]
@@ -644,6 +752,185 @@
    ]
   },
   {
+   "file": "chin_px_at_line_A6.79_${tier}.json",
+   "redByValue": 10,
+   "worstTimesTheBar": 18.0,
+   "sameAmountThere": 0,
+   "otherAmountThere": 0,
+   "redThereOnAnOlderReading": 0,
+   "notRedThere": 10,
+   "blocks": [
+    "Donnie's chin at a spoken frame: at line A6.79's frame 171 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it (B3503 (2))",
+    "Donnie's chin at the spoken frame with the jaw open widest: at line A6.79's frame 119 the body is drawn before no px of the chin's skin and stands at least 2 mm behind it (B3542 (1))"
+   ],
+   "rows": [
+    {
+     "row": "rough, the page's largest downward pitch, line A6.79 frame 171, 26.3 handed to setCamera: 0 px of the chin's box with the body first or less than 2 mm behind",
+     "says": "AssertionError: expected 18 to be +0 // Object.is equality",
+     "number": 18.0,
+     "bar": 0.0,
+     "timesTheBar": 18.0,
+     "there": "notRedThere"
+    },
+    {
+     "row": "rough, the frame's own pitch, line A6.79 frame 171, 26.3 handed to setCamera: 0 px of the chin's box with the body first or less than 2 mm behind",
+     "says": "AssertionError: expected 6 to be +0 // Object.is equality",
+     "number": 6.0,
+     "bar": 0.0,
+     "timesTheBar": 6.0,
+     "there": "notRedThere"
+    },
+    {
+     "row": "rough, the look at his cards, line A6.79 frame 171, 26.3 handed to setCamera: 0 px of the chin's box with the body first or less than 2 mm behind",
+     "says": "AssertionError: expected 6 to be +0 // Object.is equality",
+     "number": 6.0,
+     "bar": 0.0,
+     "timesTheBar": 6.0,
+     "there": "notRedThere"
+    },
+    {
+     "row": "film, the page's largest downward pitch, line A6.79 frame 171, 26.3 handed to setCamera: 0 px of the chin's box with the body first or less than 2 mm behind",
+     "says": "AssertionError: expected 3 to be +0 // Object.is equality",
+     "number": 3.0,
+     "bar": 0.0,
+     "timesTheBar": 3.0,
+     "there": "notRedThere"
+    },
+    {
+     "row": "rough, the page's largest downward pitch, line A6.79 frame 171, 70 handed to setCamera: 0 px of the chin's box with the body first or less than 2 mm behind",
+     "says": "AssertionError: expected 3 to be +0 // Object.is equality",
+     "number": 3.0,
+     "bar": 0.0,
+     "timesTheBar": 3.0,
+     "there": "notRedThere"
+    },
+    {
+     "row": "rough, the page's largest downward pitch, line A6.79 frame 119, 26.3 handed to setCamera: 0 px of the chin's box with the body first or less than 2 mm behind",
+     "says": "AssertionError: expected 3 to be +0 // Object.is equality",
+     "number": 3.0,
+     "bar": 0.0,
+     "timesTheBar": 3.0,
+     "there": "notRedThere"
+    },
+    {
+     "row": "film, the page's largest downward pitch, line A6.79 frame 171, 70 handed to setCamera: 0 px of the chin's box with the body first or less than 2 mm behind",
+     "says": "AssertionError: expected 1 to be +0 // Object.is equality",
+     "number": 1.0,
+     "bar": 0.0,
+     "timesTheBar": 1.0,
+     "there": "notRedThere"
+    },
+    {
+     "row": "rough, the frame's own pitch, line A6.79 frame 171, 70 handed to setCamera: 0 px of the chin's box with the body first or less than 2 mm behind",
+     "says": "AssertionError: expected 1 to be +0 // Object.is equality",
+     "number": 1.0,
+     "bar": 0.0,
+     "timesTheBar": 1.0,
+     "there": "notRedThere"
+    },
+    {
+     "row": "rough, the look at his cards, line A6.79 frame 171, 70 handed to setCamera: 0 px of the chin's box with the body first or less than 2 mm behind",
+     "says": "AssertionError: expected 1 to be +0 // Object.is equality",
+     "number": 1.0,
+     "bar": 0.0,
+     "timesTheBar": 1.0,
+     "there": "notRedThere"
+    },
+    {
+     "row": "rough, the page's largest downward pitch, line A6.79 frame 119, 70 handed to setCamera: 0 px of the chin's box with the body first or less than 2 mm behind",
+     "says": "AssertionError: expected 1 to be +0 // Object.is equality",
+     "number": 1.0,
+     "bar": 0.0,
+     "timesTheBar": 1.0,
+     "there": "notRedThere"
+    }
+   ]
+  },
+  {
+   "file": "corner_slit_by_points_fitted.json",
+   "redByValue": 5,
+   "worstTimesTheBar": 10.15,
+   "sameAmountThere": 0,
+   "otherAmountThere": 0,
+   "redThereOnAnOlderReading": 0,
+   "notRedThere": 5,
+   "blocks": [
+    "Donnie's lips' skin beside the mouth corners at the laugh's hold stands open by no more than 0.6 mm (B4327 (4))"
+   ],
+   "rows": [
+    {
+     "row": "film, the laugh's hold as the join's tip lays it, the corner at picture right: the skin's own edge stands open by no more than 0.6 mm at 0.5, 1, 1.5 and 2 mm inside the corner, read by points on this head file's fitted file",
+     "says": "AssertionError: expected 6.09 to be less than or equal to 0.6",
+     "number": 6.09,
+     "bar": 0.6,
+     "timesTheBar": 10.15,
+     "there": "notRedThere"
+    },
+    {
+     "row": "rough, the page's closed smile of Donnie (mouthSmile 0.74, cheekSquint 0.48, no jaw), the corner at picture left: the skin's own edge stands open by no more than 0.6 mm at 0.5, 1, 1.5 and 2 mm inside the corner, read by points on this head file's fitted file",
+     "says": "AssertionError: expected 4.78 to be less than or equal to 0.6",
+     "number": 4.78,
+     "bar": 0.6,
+     "timesTheBar": 7.967,
+     "there": "notRedThere"
+    },
+    {
+     "row": "rough, the page's closed smile of Donnie (mouthSmile 0.74, cheekSquint 0.48, no jaw), the corner at picture right: the skin's own edge stands open by no more than 0.6 mm at 0.5, 1, 1.5 and 2 mm inside the corner, read by points on this head file's fitted file",
+     "says": "AssertionError: expected 4.53 to be less than or equal to 0.6",
+     "number": 4.53,
+     "bar": 0.6,
+     "timesTheBar": 7.55,
+     "there": "notRedThere"
+    },
+    {
+     "row": "film, the laugh's hold as the join's tip lays it, the corner at picture left: the skin's own edge stands open by no more than 0.6 mm at 0.5, 1, 1.5 and 2 mm inside the corner, read by points on this head file's fitted file",
+     "says": "AssertionError: expected 3.82 to be less than or equal to 0.6",
+     "number": 3.82,
+     "bar": 0.6,
+     "timesTheBar": 6.367,
+     "there": "notRedThere"
+    },
+    {
+     "row": "film, the page's closed smile of Donnie (mouthSmile 0.74, cheekSquint 0.48, no jaw), the corner at picture right: the skin's own edge stands open by no more than 0.6 mm at 0.5, 1, 1.5 and 2 mm inside the corner, read by points on this head file's fitted file",
+     "says": "AssertionError: expected 1.27 to be less than or equal to 0.6",
+     "number": 1.27,
+     "bar": 0.6,
+     "timesTheBar": 2.117,
+     "there": "notRedThere"
+    }
+   ]
+  },
+  {
+   "file": "lining_px_at_the_lower_lips_left_corner_at_the_carried_hold_film_gl_box_at_the_corner.json",
+   "redByValue": 2,
+   "worstTimesTheBar": 10.0,
+   "sameAmountThere": 0,
+   "otherAmountThere": 0,
+   "redThereOnAnOlderReading": 0,
+   "notRedThere": 2,
+   "blocks": [
+    "Donnie's lower lip's left corner at the hold on film, the mouth's piece behind the lip's skin (B3843 (1), B3857 (1))"
+   ],
+   "rows": [
+    {
+     "row": "film, the hold, 26.3 handed to setCamera, gl: 0 px of the skin's front with the mouth's piece within 0.5 mm behind it",
+     "says": "AssertionError: expected 10 to be +0 // Object.is equality",
+     "number": 10.0,
+     "bar": 0.0,
+     "timesTheBar": 10.0,
+     "there": "notRedThere"
+    },
+    {
+     "row": "film, the hold, 26.3 handed to setCamera, gl: 0 places where neighbour px of one triangle of the mouth's piece stand light and dark",
+     "says": "AssertionError: expected 4 to be +0 // Object.is equality",
+     "number": 4.0,
+     "bar": 0.0,
+     "timesTheBar": 4.0,
+     "there": "notRedThere"
+    }
+   ]
+  },
+  {
    "file": "eye_ring_and_middle_at_the_copys_size.json",
    "redByValue": 5,
    "worstTimesTheBar": 8.938,
@@ -704,27 +991,27 @@
    "worstTimesTheBar": 7.0,
    "sameAmountThere": 0,
    "otherAmountThere": 0,
-   "redThereOnAnOlderReading": 1,
-   "notRedThere": 0,
+   "redThereOnAnOlderReading": 0,
+   "notRedThere": 1,
    "blocks": [
     "Donnie's lids on the page: no counted px that touches no px whose middle lies on a ball, in two draws of three (B2013 (2))"
    ],
    "rows": [
     {
-     "row": "rough, the look at his cards: 0 counted px off the opening's edge in two draws of three",
+     "row": "rough, the look at his cards, on the software drawer (red by name on software drawing: it reads 7 px there): 0 counted px off the opening's edge in two draws of three",
      "says": "AssertionError: expected 7 to be +0 // Object.is equality",
      "number": 7.0,
      "bar": 0.0,
      "timesTheBar": 7.0,
-     "there": "redThereOnAnOlderReading"
+     "there": "notRedThere"
     }
    ]
   },
   {
    "file": "eye_aim_on_the_page.json",
-   "redByValue": 2,
+   "redByValue": 4,
    "worstTimesTheBar": 6.1,
-   "sameAmountThere": 0,
+   "sameAmountThere": 2,
    "otherAmountThere": 0,
    "redThereOnAnOlderReading": 2,
    "notRedThere": 0,
@@ -738,6 +1025,14 @@
      "number": 6.1,
      "bar": 1.0,
      "timesTheBar": 6.1,
+     "there": "sameAmountThere"
+    },
+    {
+     "row": "film: with no aim laid each eyeball's forward lies within 1 degree of the head's forward",
+     "says": "AssertionError: eyeball_L: expected 6.07 to be less than or equal to 1",
+     "number": 6.07,
+     "bar": 1.0,
+     "timesTheBar": 6.07,
      "there": "redThereOnAnOlderReading"
     },
     {
@@ -746,6 +1041,14 @@
      "number": 5.59,
      "bar": 1.0,
      "timesTheBar": 5.59,
+     "there": "sameAmountThere"
+    },
+    {
+     "row": "film: at the look held on the player each eye's forward lies within 1 degree of its line to the seat, read on this head file",
+     "says": "AssertionError: eyeball_L: expected 5.56 to be less than or equal to 1",
+     "number": 5.56,
+     "bar": 1.0,
+     "timesTheBar": 5.56,
      "there": "redThereOnAnOlderReading"
     }
    ]
@@ -754,9 +1057,9 @@
    "file": "line_px_on_the_join_by_part.json",
    "redByValue": 2,
    "worstTimesTheBar": 6.0,
-   "sameAmountThere": 0,
+   "sameAmountThere": 2,
    "otherAmountThere": 0,
-   "redThereOnAnOlderReading": 2,
+   "redThereOnAnOlderReading": 0,
    "notRedThere": 0,
    "blocks": [
     "Donnie's rough head on the join at the laugh's peak: no px of the dark line above the tooth tops lies on the head's skin (B3406 (2))"
@@ -768,7 +1071,7 @@
      "number": 6.0,
      "bar": 0.0,
      "timesTheBar": 6.0,
-     "there": "redThereOnAnOlderReading"
+     "there": "sameAmountThere"
     },
     {
      "row": "rough, fitted by the join's mouth fit, 26.3 from the seat, drawer ss: 0 px of the line above the tooth tops lie on the head's skin, read on this head file",
@@ -776,7 +1079,29 @@
      "number": 6.0,
      "bar": 0.0,
      "timesTheBar": 6.0,
-     "there": "redThereOnAnOlderReading"
+     "there": "sameAmountThere"
+    }
+   ]
+  },
+  {
+   "file": "corner_pit_at_the_pages_closed_smile_fitted_film_gl.json",
+   "redByValue": 1,
+   "worstTimesTheBar": 6.0,
+   "sameAmountThere": 0,
+   "otherAmountThere": 0,
+   "redThereOnAnOlderReading": 0,
+   "notRedThere": 1,
+   "blocks": [
+    "Donnie's mouth corners at the page's closed smile show no dark px of the mouth's piece (B4383 (1), B4220 (5)'s bar)"
+   ],
+   "rows": [
+    {
+     "row": "film, the page's closed smile of Donnie (mouthSmile 0.74, cheekSquint 0.48, no jaw), 26.3 handed to setCamera, drawer gl, the corner at picture right: none of the 60 px beside the corner is dark and drawn by the mouth's piece, read on this head file's fitted file",
+     "says": "AssertionError: expected 6 to be +0 // Object.is equality",
+     "number": 6.0,
+     "bar": 0.0,
+     "timesTheBar": 6.0,
+     "there": "notRedThere"
     }
    ]
   },
@@ -784,9 +1109,9 @@
    "file": "eye_dark_over_the_opening_at_the_laugh.json",
    "redByValue": 4,
    "worstTimesTheBar": 5.76,
-   "sameAmountThere": 2,
+   "sameAmountThere": 4,
    "otherAmountThere": 0,
-   "redThereOnAnOlderReading": 2,
+   "redThereOnAnOlderReading": 0,
    "notRedThere": 0,
    "blocks": [
     "Donnie's eyes at the laugh: the dark's share of the opening and the white's share at the left stand as the copy of F3's (B3297 (4), B3311 (2))"
@@ -798,7 +1123,7 @@
      "number": 0.288,
      "bar": 0.05,
      "timesTheBar": 5.76,
-     "there": "redThereOnAnOlderReading"
+     "there": "sameAmountThere"
     },
     {
      "row": "film, his laugh's peak, 26.3 from the seat, both drawers: each eye's dark px over the px of its opening are within 0.05 of the copy of F3's, read on this head file",
@@ -822,7 +1147,7 @@
      "number": 0.24,
      "bar": 0.1,
      "timesTheBar": 2.4,
-     "there": "redThereOnAnOlderReading"
+     "there": "sameAmountThere"
     }
    ]
   },
@@ -830,9 +1155,9 @@
    "file": "shape_normals_at_the_laugh_and_the_blink.json",
    "redByValue": 4,
    "worstTimesTheBar": 5.69,
-   "sameAmountThere": 0,
-   "otherAmountThere": 0,
-   "redThereOnAnOlderReading": 4,
+   "sameAmountThere": 3,
+   "otherAmountThere": 1,
+   "redThereOnAnOlderReading": 0,
    "notRedThere": 0,
    "blocks": [
     "Donnie's skin is shaded by the moved surface's normal under a face (B2266 (5))"
@@ -844,15 +1169,16 @@
      "number": 28.45,
      "bar": 5.0,
      "timesTheBar": 5.69,
-     "there": "redThereOnAnOlderReading"
+     "there": "sameAmountThere"
     },
     {
      "row": "film: in the lips' band at the laugh's peak the shaded normals stand a mean of 5 degrees or less off the moved surface's and no more than 5 in 100 of the moved skin points are off by over 20 degrees, read on this head file",
-     "says": "AssertionError: expected 25.63 to be less than or equal to 5",
-     "number": 25.63,
+     "says": "AssertionError: expected 27.62 to be less than or equal to 5",
+     "number": 27.62,
      "bar": 5.0,
-     "timesTheBar": 5.126,
-     "there": "redThereOnAnOlderReading"
+     "timesTheBar": 5.524,
+     "there": "otherAmountThere",
+     "saysThere": "AssertionError: expected 25.63 to be less than or equal to 5"
     },
     {
      "row": "film: over the whole head at the blink the shaded normals stand a mean of 5 degrees or less off the moved surface's and no more than 5 in 100 of the moved skin points are off by over 20 degrees, read on this head file",
@@ -860,7 +1186,7 @@
      "number": 21.14,
      "bar": 5.0,
      "timesTheBar": 4.228,
-     "there": "redThereOnAnOlderReading"
+     "there": "sameAmountThere"
     },
     {
      "row": "rough: over the whole head at the blink the shaded normals stand a mean of 5 degrees or less off the moved surface's and no more than 5 in 100 of the moved skin points are off by over 20 degrees, read on this head file",
@@ -868,15 +1194,15 @@
      "number": 18.8,
      "bar": 5.0,
      "timesTheBar": 3.76,
-     "there": "redThereOnAnOlderReading"
+     "there": "sameAmountThere"
     }
    ]
   },
   {
    "file": "eye_aim_at_the_held_look_row.json",
-   "redByValue": 1,
+   "redByValue": 2,
    "worstTimesTheBar": 5.59,
-   "sameAmountThere": 0,
+   "sameAmountThere": 1,
    "otherAmountThere": 0,
    "redThereOnAnOlderReading": 1,
    "notRedThere": 0,
@@ -890,6 +1216,116 @@
      "number": 5.59,
      "bar": 1.0,
      "timesTheBar": 5.59,
+     "there": "sameAmountThere"
+    },
+    {
+     "row": "film: each ball's forward no more than 1 degree from its line to the seat, on the page's own still",
+     "says": "AssertionError: expected 5.56 to be less than or equal to 1",
+     "number": 5.56,
+     "bar": 1.0,
+     "timesTheBar": 5.56,
+     "there": "redThereOnAnOlderReading"
+    }
+   ]
+  },
+  {
+   "file": "lower_lip_on_the_page.json",
+   "redByValue": 6,
+   "worstTimesTheBar": 5.588,
+   "sameAmountThere": 5,
+   "otherAmountThere": 1,
+   "redThereOnAnOlderReading": 0,
+   "notRedThere": 0,
+   "blocks": [
+    "Donnie's lower lip is redder than the skin under it (B2338 (8))",
+    "Donnie's lower lip's top rim is no brighter over the lip's body than F3's with a quarter's room (B2338 (8))"
+   ],
+   "rows": [
+    {
+     "row": "film, at the laugh's peak, on the page from the seat at 26.3 degrees upright: the lower lip's green over red is 0.095 or more under the skin's on the three columns, read on this head file",
+     "says": "AssertionError: expected 0.017 to be greater than or equal to 0.095",
+     "number": 0.017,
+     "bar": 0.095,
+     "timesTheBar": 5.588,
+     "there": "otherAmountThere",
+     "saysThere": "AssertionError: expected 0.086 to be greater than or equal to 0.095"
+    },
+    {
+     "row": "film, at rest, on the page from the seat at 26.3 degrees upright: the lower lip's green over red is 0.095 or more under the skin's on the three columns, read on this head file",
+     "says": "AssertionError: expected 0.042 to be greater than or equal to 0.095",
+     "number": 0.042,
+     "bar": 0.095,
+     "timesTheBar": 2.262,
+     "there": "sameAmountThere"
+    },
+    {
+     "row": "rough, at rest, on the page from the seat at 26.3 degrees upright: the lower lip's green over red is 0.095 or more under the skin's on the three columns, read on this head file",
+     "says": "AssertionError: expected 0.047 to be greater than or equal to 0.095",
+     "number": 0.047,
+     "bar": 0.095,
+     "timesTheBar": 2.021,
+     "there": "sameAmountThere"
+    },
+    {
+     "row": "rough, at the laugh's peak, on the page from the seat at 26.3 degrees upright: the lower lip's green over red is 0.095 or more under the skin's on the three columns, read on this head file",
+     "says": "AssertionError: expected 0.06 to be greater than or equal to 0.095",
+     "number": 0.06,
+     "bar": 0.095,
+     "timesTheBar": 1.583,
+     "there": "sameAmountThere"
+    },
+    {
+     "row": "rough, at rest, on the page from the seat at 26.3 degrees upright: the rim is no more than 1.29 of the lip's body and no more than lum 198 on the three columns, read on this head file",
+     "says": "AssertionError: expected 1.454 to be less than or equal to 1.29",
+     "number": 1.454,
+     "bar": 1.29,
+     "timesTheBar": 1.127,
+     "there": "sameAmountThere"
+    },
+    {
+     "row": "film, at rest, on the page from the seat at 26.3 degrees upright: the rim is no more than 1.29 of the lip's body and no more than lum 198 on the three columns, read on this head file",
+     "says": "AssertionError: expected 1.297 to be less than or equal to 1.29",
+     "number": 1.297,
+     "bar": 1.29,
+     "timesTheBar": 1.005,
+     "there": "sameAmountThere"
+    }
+   ]
+  },
+  {
+   "file": "pale_rim_line_by_line_26_3.json",
+   "redByValue": 3,
+   "worstTimesTheBar": 5.581,
+   "sameAmountThere": 0,
+   "otherAmountThere": 0,
+   "redThereOnAnOlderReading": 3,
+   "notRedThere": 0,
+   "blocks": [
+    "Donnie's pale rim at the hair's front edge, bar by bar (B2660 (1)): rough, at rest, 26.3 handed to the page's camera, both drawers, read on this head file"
+   ],
+   "rows": [
+    {
+     "row": "(iii) the line along the edge: the lines that carry it are 0.90 or more of his share, its step is 1.10 or less of his, and the columns read under the foot are no fewer than his",
+     "says": "AssertionError: drawer ss, the lines that carry the pale line: expected 0.1351 to be greater than or equal to 0.75402",
+     "number": 0.1351,
+     "bar": 0.75402,
+     "timesTheBar": 5.581,
+     "there": "redThereOnAnOlderReading"
+    },
+    {
+     "row": "(i) the rim's lum 1, 2 and 3 px out from the hair's edge is each within 10 in 100 of his file's",
+     "says": "AssertionError: drawer ss, rimLumAtPx1Out_mean, not under: expected 52.72 to be greater than or equal to 90.054",
+     "number": 52.72,
+     "bar": 90.054,
+     "timesTheBar": 1.708,
+     "there": "redThereOnAnOlderReading"
+    },
+    {
+     "row": "(ii) the far skin's lum 4 to 8 px out from the hair's edge is within 10 in 100 of his file's",
+     "says": "AssertionError: drawer ss, not under: expected 47.71 to be greater than or equal to 53.658",
+     "number": 47.71,
+     "bar": 53.658,
+     "timesTheBar": 1.125,
      "there": "redThereOnAnOlderReading"
     }
    ]
@@ -917,64 +1353,84 @@
    ]
   },
   {
-   "file": "lid_edge_on_the_page_26_3.json",
-   "redByValue": 5,
-   "worstTimesTheBar": 2.308,
-   "sameAmountThere": 1,
+   "file": "pale_rim_at_the_hairs_foot_26_3.json",
+   "redByValue": 1,
+   "worstTimesTheBar": 3.146,
+   "sameAmountThere": 0,
    "otherAmountThere": 0,
-   "redThereOnAnOlderReading": 4,
+   "redThereOnAnOlderReading": 1,
    "notRedThere": 0,
    "blocks": [
-    "Donnie's lids from the seat at 26.3 degrees upright: the edges at both looks and the shut eye (B1824 (1), (2))"
+    "Donnie's pale rim on the skin at the hair's front edge before the ear, by the light alone (B2571 (6))"
    ],
    "rows": [
     {
-     "row": "rough, the look held on the player: the lower and the upper lid's edge step under 1.3 px in every column and nothing crosses the ball, read on this head file",
-     "says": "AssertionError: expected 3 to be less than 1.3",
-     "number": 3.0,
-     "bar": 1.3,
-     "timesTheBar": 2.308,
+     "row": "rough, at rest, 26.3 handed to the page's camera, both drawers: the skin 1 to 3 px out from the hair's edge less the skin 4 to 8 px out is 0.90 or more of his file's, read on this head file",
+     "says": "AssertionError: drawer ss: expected 7.06 to be greater than or equal to 22.212",
+     "number": 7.06,
+     "bar": 22.212,
+     "timesTheBar": 3.146,
      "there": "redThereOnAnOlderReading"
+    }
+   ]
+  },
+  {
+   "file": "lip_point_off_middle_at_the_laugh_fitted_film.json",
+   "redByValue": 2,
+   "worstTimesTheBar": 2.5,
+   "sameAmountThere": 0,
+   "otherAmountThere": 0,
+   "redThereOnAnOlderReading": 0,
+   "notRedThere": 2,
+   "blocks": [
+    "Donnie's upper lip's point under the mustache stands at the mouth's middle at the laugh (B4088)"
+   ],
+   "rows": [
+    {
+     "row": "film, his laugh's peak, 26.3 handed to setCamera, drawer gl: the point of bare lip stands within 0.05 W of where the copy's stands against the midpoint between the mouth's corners, read on this head file's fitted file",
+     "says": "AssertionError: expected 0.125 to be less than or equal to 0.05",
+     "number": 0.125,
+     "bar": 0.05,
+     "timesTheBar": 2.5,
+     "there": "notRedThere"
     },
     {
-     "row": "rough, the look at his cards (frame 33): 0 px of the ball are seen away from the opening (a speck through or past the lid's skin), read on this head file",
-     "says": "AssertionError: expected 2 to be +0 // Object.is equality",
-     "number": 2.0,
-     "bar": 0.0,
-     "timesTheBar": 2.0,
-     "there": "redThereOnAnOlderReading"
-    },
+     "row": "film, his laugh's peak, 26.3 handed to setCamera, drawer ss: the point of bare lip stands within 0.05 W of where the copy's stands against the midpoint between the mouth's corners, read on this head file's fitted file",
+     "says": "AssertionError: expected 0.125 to be less than or equal to 0.05",
+     "number": 0.125,
+     "bar": 0.05,
+     "timesTheBar": 2.5,
+     "there": "notRedThere"
+    }
+   ]
+  },
+  {
+   "file": "shade_under_the_roll_at_the_laugh_on_the_page.json",
+   "redByValue": 1,
+   "worstTimesTheBar": 2.439,
+   "sameAmountThere": 0,
+   "otherAmountThere": 0,
+   "redThereOnAnOlderReading": 1,
+   "notRedThere": 0,
+   "blocks": [
+    "Donnie's shade under the temple end of the picture-right lower lid's roll at his laugh's peak (B2957 (3))"
+   ],
+   "rows": [
     {
-     "row": "film, the look held on the player: the lower and the upper lid's edge step under 1.3 px in every column and nothing crosses the ball, read on this head file",
-     "says": "AssertionError: expected 2 to be less than 1.3",
-     "number": 2.0,
-     "bar": 1.3,
-     "timesTheBar": 1.538,
-     "there": "sameAmountThere"
-    },
-    {
-     "row": "rough, the look at his cards (frame 33): the lower and the upper lid's edge step under 1.3 px in every column and nothing crosses the ball, read on this head file",
-     "says": "AssertionError: expected 2 to be less than 1.3",
-     "number": 2.0,
-     "bar": 1.3,
-     "timesTheBar": 1.538,
-     "there": "redThereOnAnOlderReading"
-    },
-    {
-     "row": "rough, eyeBlink 1: 0 px of the ball show from the seat, read on this head file",
-     "says": "AssertionError: expected 1 to be +0 // Object.is equality",
-     "number": 1.0,
-     "bar": 0.0,
-     "timesTheBar": 1.0,
+     "row": "13.3 from the seat, both drawers: rough draws no more px under Lum 120 in the box 775,288 to 816,305 than film, read on this pair",
+     "says": "AssertionError: drawer gl: expected 261 to be less than or equal to 107",
+     "number": 261.0,
+     "bar": 107.0,
+     "timesTheBar": 2.439,
      "there": "redThereOnAnOlderReading"
     }
    ]
   },
   {
    "file": "lid_edge_at_the_laugh_on_the_page.json",
-   "redByValue": 4,
+   "redByValue": 8,
    "worstTimesTheBar": 2.308,
-   "sameAmountThere": 0,
+   "sameAmountThere": 4,
    "otherAmountThere": 0,
    "redThereOnAnOlderReading": 4,
    "notRedThere": 0,
@@ -988,7 +1444,7 @@
      "number": 3.0,
      "bar": 1.3,
      "timesTheBar": 2.308,
-     "there": "redThereOnAnOlderReading"
+     "there": "sameAmountThere"
     },
     {
      "row": "rough, 13.3 degrees upright, drawer ss: the lower lid's edge steps under 1.3 px in every column and nothing crosses the ball, read on this head file",
@@ -996,7 +1452,7 @@
      "number": 3.0,
      "bar": 1.3,
      "timesTheBar": 2.308,
-     "there": "redThereOnAnOlderReading"
+     "there": "sameAmountThere"
     },
     {
      "row": "rough, 26.3 degrees upright, drawer gl: the lower lid's edge steps under 1.3 px in every column and nothing crosses the ball, read on this head file",
@@ -1004,7 +1460,7 @@
      "number": 2.0,
      "bar": 1.3,
      "timesTheBar": 1.538,
-     "there": "redThereOnAnOlderReading"
+     "there": "sameAmountThere"
     },
     {
      "row": "rough, 26.3 degrees upright, drawer ss: the lower lid's edge steps under 1.3 px in every column and nothing crosses the ball, read on this head file",
@@ -1012,17 +1468,49 @@
      "number": 2.0,
      "bar": 1.3,
      "timesTheBar": 1.538,
+     "there": "sameAmountThere"
+    },
+    {
+     "row": "rough against film, 26.3 degrees upright, drawer ss: each eye shows a count of ball px within 10 in 100 of film's, read on these two head files",
+     "says": "AssertionError: expected 1.180327868852459 to be less than or equal to 1.1",
+     "number": 1.180327868852459,
+     "bar": 1.1,
+     "timesTheBar": 1.073,
+     "there": "redThereOnAnOlderReading"
+    },
+    {
+     "row": "rough against film, 26.3 degrees upright, drawer gl: each eye shows a count of ball px within 10 in 100 of film's, read on these two head files",
+     "says": "AssertionError: expected 1.1630434782608696 to be less than or equal to 1.1",
+     "number": 1.1630434782608696,
+     "bar": 1.1,
+     "timesTheBar": 1.057,
+     "there": "redThereOnAnOlderReading"
+    },
+    {
+     "row": "rough against film, 13.3 degrees upright, drawer gl: each eye shows a count of ball px within 10 in 100 of film's, read on these two head files",
+     "says": "AssertionError: expected 1.154746423927178 to be less than or equal to 1.1",
+     "number": 1.154746423927178,
+     "bar": 1.1,
+     "timesTheBar": 1.05,
+     "there": "redThereOnAnOlderReading"
+    },
+    {
+     "row": "rough against film, 13.3 degrees upright, drawer ss: each eye shows a count of ball px within 10 in 100 of film's, read on these two head files",
+     "says": "AssertionError: expected 1.1471354166666667 to be less than or equal to 1.1",
+     "number": 1.1471354166666667,
+     "bar": 1.1,
+     "timesTheBar": 1.043,
      "there": "redThereOnAnOlderReading"
     }
    ]
   },
   {
    "file": "lips_on_the_page.json",
-   "redByValue": 8,
+   "redByValue": 6,
    "worstTimesTheBar": 2.273,
-   "sameAmountThere": 0,
+   "sameAmountThere": 6,
    "otherAmountThere": 0,
-   "redThereOnAnOlderReading": 8,
+   "redThereOnAnOlderReading": 0,
    "notRedThere": 0,
    "blocks": [
     "Donnie's upper lip is lit at the mouth's middle on the page (B2266 (5))",
@@ -1035,7 +1523,7 @@
      "number": 0.0264,
      "bar": 0.06,
      "timesTheBar": 2.273,
-     "there": "redThereOnAnOlderReading"
+     "there": "sameAmountThere"
     },
     {
      "row": "rough, at the laugh's peak, from the seat at 26.3 degrees upright: 0.15 of the mustache's rest width each side of the middle, the lit rows of the upper lip are 0.043 of that width or more, read on this head file",
@@ -1043,7 +1531,7 @@
      "number": 0.0211,
      "bar": 0.043,
      "timesTheBar": 2.038,
-     "there": "redThereOnAnOlderReading"
+     "there": "sameAmountThere"
     },
     {
      "row": "rough, at rest, from the seat at 26.3 degrees upright: the lit rows of the upper lip on the mouth's middle column are 0.060 of the mustache's rest width or more, read on this head file",
@@ -1051,23 +1539,7 @@
      "number": 0.0317,
      "bar": 0.06,
      "timesTheBar": 1.893,
-     "there": "redThereOnAnOlderReading"
-    },
-    {
-     "row": "film, at the laugh's peak, from the seat at 26.3 degrees upright: 0.15 of the mustache's rest width each side of the middle, the lit rows of the upper lip are 0.043 of that width or more, read on this head file",
-     "says": "AssertionError: expected 0.0262 to be greater than or equal to 0.043",
-     "number": 0.0262,
-     "bar": 0.043,
-     "timesTheBar": 1.641,
-     "there": "redThereOnAnOlderReading"
-    },
-    {
-     "row": "film, at the laugh's peak, from the seat at 26.3 degrees upright: the lit rows of the upper lip on the mouth's middle column are 0.060 of the mustache's rest width or more, read on this head file",
-     "says": "AssertionError: expected 0.0421 to be greater than or equal to 0.06",
-     "number": 0.0421,
-     "bar": 0.06,
-     "timesTheBar": 1.425,
-     "there": "redThereOnAnOlderReading"
+     "there": "sameAmountThere"
     },
     {
      "row": "film, at rest, from the seat at 26.3 degrees upright: 0.15 of the mustache's rest width each side of the middle, the lit rows of the upper lip are 0.043 of that width or more, read on this head file",
@@ -1075,7 +1547,7 @@
      "number": 0.0367,
      "bar": 0.043,
      "timesTheBar": 1.172,
-     "there": "redThereOnAnOlderReading"
+     "there": "sameAmountThere"
     },
     {
      "row": "rough, at rest, from the seat at 26.3 degrees upright: 0.15 of the mustache's rest width each side of the middle, the lit rows of the upper lip are 0.043 of that width or more, read on this head file",
@@ -1083,7 +1555,7 @@
      "number": 0.0368,
      "bar": 0.043,
      "timesTheBar": 1.168,
-     "there": "redThereOnAnOlderReading"
+     "there": "sameAmountThere"
     },
     {
      "row": "film, at rest, from the seat at 26.3 degrees upright: the lit rows of the upper lip on the mouth's middle column are 0.060 of the mustache's rest width or more, read on this head file",
@@ -1091,70 +1563,7 @@
      "number": 0.0577,
      "bar": 0.06,
      "timesTheBar": 1.04,
-     "there": "redThereOnAnOlderReading"
-    }
-   ]
-  },
-  {
-   "file": "lower_lip_on_the_page.json",
-   "redByValue": 6,
-   "worstTimesTheBar": 2.262,
-   "sameAmountThere": 0,
-   "otherAmountThere": 0,
-   "redThereOnAnOlderReading": 6,
-   "notRedThere": 0,
-   "blocks": [
-    "Donnie's lower lip is redder than the skin under it (B2338 (8))",
-    "Donnie's lower lip's top rim is no brighter over the lip's body than F3's with a quarter's room (B2338 (8))"
-   ],
-   "rows": [
-    {
-     "row": "film, at rest, on the page from the seat at 26.3 degrees upright: the lower lip's green over red is 0.095 or more under the skin's on the three columns, read on this head file",
-     "says": "AssertionError: expected 0.042 to be greater than or equal to 0.095",
-     "number": 0.042,
-     "bar": 0.095,
-     "timesTheBar": 2.262,
-     "there": "redThereOnAnOlderReading"
-    },
-    {
-     "row": "rough, at rest, on the page from the seat at 26.3 degrees upright: the lower lip's green over red is 0.095 or more under the skin's on the three columns, read on this head file",
-     "says": "AssertionError: expected 0.047 to be greater than or equal to 0.095",
-     "number": 0.047,
-     "bar": 0.095,
-     "timesTheBar": 2.021,
-     "there": "redThereOnAnOlderReading"
-    },
-    {
-     "row": "rough, at the laugh's peak, on the page from the seat at 26.3 degrees upright: the lower lip's green over red is 0.095 or more under the skin's on the three columns, read on this head file",
-     "says": "AssertionError: expected 0.06 to be greater than or equal to 0.095",
-     "number": 0.06,
-     "bar": 0.095,
-     "timesTheBar": 1.583,
-     "there": "redThereOnAnOlderReading"
-    },
-    {
-     "row": "rough, at rest, on the page from the seat at 26.3 degrees upright: the rim is no more than 1.29 of the lip's body and no more than lum 198 on the three columns, read on this head file",
-     "says": "AssertionError: expected 1.454 to be less than or equal to 1.29",
-     "number": 1.454,
-     "bar": 1.29,
-     "timesTheBar": 1.127,
-     "there": "redThereOnAnOlderReading"
-    },
-    {
-     "row": "film, at the laugh's peak, on the page from the seat at 26.3 degrees upright: the lower lip's green over red is 0.095 or more under the skin's on the three columns, read on this head file",
-     "says": "AssertionError: expected 0.086 to be greater than or equal to 0.095",
-     "number": 0.086,
-     "bar": 0.095,
-     "timesTheBar": 1.105,
-     "there": "redThereOnAnOlderReading"
-    },
-    {
-     "row": "film, at rest, on the page from the seat at 26.3 degrees upright: the rim is no more than 1.29 of the lip's body and no more than lum 198 on the three columns, read on this head file",
-     "says": "AssertionError: expected 1.297 to be less than or equal to 1.29",
-     "number": 1.297,
-     "bar": 1.29,
-     "timesTheBar": 1.005,
-     "there": "redThereOnAnOlderReading"
+     "there": "sameAmountThere"
     }
    ]
   },
@@ -1162,9 +1571,9 @@
    "file": "mustache_on_the_page.json",
    "redByValue": 5,
    "worstTimesTheBar": 2.221,
-   "sameAmountThere": 0,
-   "otherAmountThere": 0,
-   "redThereOnAnOlderReading": 5,
+   "sameAmountThere": 4,
+   "otherAmountThere": 1,
+   "redThereOnAnOlderReading": 0,
    "notRedThere": 0,
    "blocks": [
     "Donnie's mustache's colour against F3's (B2338 (9), B2488 (4))",
@@ -1177,7 +1586,7 @@
      "number": 32.6,
      "bar": 72.4,
      "timesTheBar": 2.221,
-     "there": "redThereOnAnOlderReading"
+     "there": "sameAmountThere"
     },
     {
      "row": "rough, at rest, on the page from the seat at 26.3 degrees upright: the mustache's px are drawn at lum 72.4 or more and green over red 0.524 or more, read on this head file",
@@ -1185,15 +1594,16 @@
      "number": 32.7,
      "bar": 72.4,
      "timesTheBar": 2.214,
-     "there": "redThereOnAnOlderReading"
+     "there": "sameAmountThere"
     },
     {
      "row": "film, at the laugh's peak, on the page from the seat at 26.3 degrees upright: the mustache's px are drawn at lum 62 or more and green over red 0.49 or more, read on this head file",
-     "says": "AssertionError: expected 36.9 to be greater than or equal to 62",
-     "number": 36.9,
+     "says": "AssertionError: expected 35.1 to be greater than or equal to 62",
+     "number": 35.1,
      "bar": 62.0,
-     "timesTheBar": 1.68,
-     "there": "redThereOnAnOlderReading"
+     "timesTheBar": 1.766,
+     "there": "otherAmountThere",
+     "saysThere": "AssertionError: expected 36.9 to be greater than or equal to 62"
     },
     {
      "row": "rough, at the laugh's peak, on the page from the seat at 26.3 degrees upright: the mustache's px are drawn at lum 62 or more and green over red 0.49 or more, read on this head file",
@@ -1201,7 +1611,7 @@
      "number": 37.0,
      "bar": 62.0,
      "timesTheBar": 1.676,
-     "there": "redThereOnAnOlderReading"
+     "there": "sameAmountThere"
     },
     {
      "row": "rough, at the laugh's peak, from the seat at 26.3 degrees upright: each end hangs no more than 0.094 of the mustache's width under the mouth's line, each tip is 0.025 of it wide or more, the middle half is no more than 0.137 high, read on this head file",
@@ -1209,7 +1619,123 @@
      "number": 0.0207,
      "bar": 0.025,
      "timesTheBar": 1.208,
-     "there": "redThereOnAnOlderReading"
+     "there": "sameAmountThere"
+    }
+   ]
+  },
+  {
+   "file": "chin_depth_and_dark_band_at_the_laugh_${tier}.json",
+   "redByValue": 8,
+   "worstTimesTheBar": 2.213,
+   "sameAmountThere": 0,
+   "otherAmountThere": 0,
+   "redThereOnAnOlderReading": 0,
+   "notRedThere": 8,
+   "blocks": [
+    "Donnie's chin at his laugh's peak from the seat, by reader ty8's rules for sheet m223 (the lead's 6:23 AM mail, Dec 8)"
+   ],
+   "rows": [
+    {
+     "row": "rough, drawer gl: the fold's darkest row over the chin's brightest row is at least the copy's - 0.04, read on this head file",
+     "says": "AssertionError: expected 0.235 to be greater than or equal to 0.52",
+     "number": 0.235,
+     "bar": 0.52,
+     "timesTheBar": 2.213,
+     "there": "notRedThere"
+    },
+    {
+     "row": "rough, drawer ss: the fold's darkest row over the chin's brightest row is at least the copy's - 0.04, read on this head file",
+     "says": "AssertionError: expected 0.235 to be greater than or equal to 0.52",
+     "number": 0.235,
+     "bar": 0.52,
+     "timesTheBar": 2.213,
+     "there": "notRedThere"
+    },
+    {
+     "row": "film, drawer gl: the fold's darkest row over the chin's brightest row is at least the copy's - 0.04, read on this head file",
+     "says": "AssertionError: expected 0.353 to be greater than or equal to 0.52",
+     "number": 0.353,
+     "bar": 0.52,
+     "timesTheBar": 1.473,
+     "there": "notRedThere"
+    },
+    {
+     "row": "film, drawer ss: the fold's darkest row over the chin's brightest row is at least the copy's - 0.04, read on this head file",
+     "says": "AssertionError: expected 0.362 to be greater than or equal to 0.52",
+     "number": 0.362,
+     "bar": 0.52,
+     "timesTheBar": 1.436,
+     "there": "notRedThere"
+    },
+    {
+     "row": "film, drawer ss: the chin's depth over the mouth's width is at most the copy's + 0.04, read on this head file",
+     "says": "AssertionError: expected 0.63 to be less than or equal to 0.552",
+     "number": 0.63,
+     "bar": 0.552,
+     "timesTheBar": 1.141,
+     "there": "notRedThere"
+    },
+    {
+     "row": "film, drawer gl: the chin's depth over the mouth's width is at most the copy's + 0.04, read on this head file",
+     "says": "AssertionError: expected 0.623 to be less than or equal to 0.552",
+     "number": 0.623,
+     "bar": 0.552,
+     "timesTheBar": 1.129,
+     "there": "notRedThere"
+    },
+    {
+     "row": "rough, drawer gl: the chin's depth over the mouth's width is at most the copy's + 0.04, read on this head file",
+     "says": "AssertionError: expected 0.613 to be less than or equal to 0.552",
+     "number": 0.613,
+     "bar": 0.552,
+     "timesTheBar": 1.111,
+     "there": "notRedThere"
+    },
+    {
+     "row": "rough, drawer ss: the chin's depth over the mouth's width is at most the copy's + 0.04, read on this head file",
+     "says": "AssertionError: expected 0.609 to be less than or equal to 0.552",
+     "number": 0.609,
+     "bar": 0.552,
+     "timesTheBar": 1.103,
+     "there": "notRedThere"
+    }
+   ]
+  },
+  {
+   "file": "lid_edge_on_the_page_26_3.json",
+   "redByValue": 3,
+   "worstTimesTheBar": 2.0,
+   "sameAmountThere": 1,
+   "otherAmountThere": 0,
+   "redThereOnAnOlderReading": 0,
+   "notRedThere": 2,
+   "blocks": [
+    "Donnie's lids from the seat at 26.3 degrees upright: the edges at both looks and the shut eye (B1824 (1), (2))"
+   ],
+   "rows": [
+    {
+     "row": "rough, the look at his cards (frame 33), on the software drawer (red by name on software drawing: it reads 2 px there): 0 px of the ball are seen away from the opening (a speck through or past the lid's skin), read on this head file",
+     "says": "AssertionError: expected 2 to be +0 // Object.is equality",
+     "number": 2.0,
+     "bar": 0.0,
+     "timesTheBar": 2.0,
+     "there": "notRedThere"
+    },
+    {
+     "row": "rough, the look at his cards (frame 33): the lower and the upper lid's edge step under 1.3 px in every column and nothing crosses the ball, read on this head file",
+     "says": "AssertionError: expected 2 to be less than 1.3",
+     "number": 2.0,
+     "bar": 1.3,
+     "timesTheBar": 1.538,
+     "there": "sameAmountThere"
+    },
+    {
+     "row": "rough, eyeBlink 1, on the software drawer (red by name on software drawing: it reads 1 and 0 px there): 0 px of the ball show from the seat, read on this head file",
+     "says": "AssertionError: expected 1 to be +0 // Object.is equality",
+     "number": 1.0,
+     "bar": 0.0,
+     "timesTheBar": 1.0,
+     "there": "notRedThere"
     }
    ]
   },
@@ -1217,9 +1743,9 @@
    "file": "lit_px_in_the_black_${tier}_laugh_${drawer}.json",
    "redByValue": 1,
    "worstTimesTheBar": 2.0,
-   "sameAmountThere": 0,
+   "sameAmountThere": 1,
    "otherAmountThere": 0,
-   "redThereOnAnOlderReading": 1,
+   "redThereOnAnOlderReading": 0,
    "notRedThere": 0,
    "blocks": [
     "Donnie's laugh on the page: no lit px hangs in the black of the open mouth (B2686 (2))"
@@ -1231,37 +1757,7 @@
      "number": 2.0,
      "bar": 0.0,
      "timesTheBar": 2.0,
-     "there": "redThereOnAnOlderReading"
-    }
-   ]
-  },
-  {
-   "file": "lips_bands_along_the_skin.json",
-   "redByValue": 2,
-   "worstTimesTheBar": 1.301,
-   "sameAmountThere": 0,
-   "otherAmountThere": 0,
-   "redThereOnAnOlderReading": 2,
-   "notRedThere": 0,
-   "blocks": [
-    "Donnie's upper lip keeps its height beside the middle in the laugh (B2312 (6))"
-   ],
-   "rows": [
-    {
-     "row": "film: at the laugh's peak the upper lip's painted band on the cuts x = +6, -6, +15 and -15 mm stands 0.90 of its rest height or more, read on this head file",
-     "says": "AssertionError: expected 0.692 to be greater than or equal to 0.9",
-     "number": 0.692,
-     "bar": 0.9,
-     "timesTheBar": 1.301,
-     "there": "redThereOnAnOlderReading"
-    },
-    {
-     "row": "rough: at the laugh's peak the upper lip's painted band on the cuts x = +6, -6, +15 and -15 mm stands 0.90 of its rest height or more, read on this head file",
-     "says": "AssertionError: expected 0.744 to be greater than or equal to 0.9",
-     "number": 0.744,
-     "bar": 0.9,
-     "timesTheBar": 1.21,
-     "there": "redThereOnAnOlderReading"
+     "there": "sameAmountThere"
     }
    ]
   },
@@ -1296,12 +1792,43 @@
    ]
   },
   {
+   "file": "lips_bands_along_the_skin.json",
+   "redByValue": 2,
+   "worstTimesTheBar": 1.21,
+   "sameAmountThere": 1,
+   "otherAmountThere": 1,
+   "redThereOnAnOlderReading": 0,
+   "notRedThere": 0,
+   "blocks": [
+    "Donnie's upper lip keeps its height beside the middle in the laugh (B2312 (6))"
+   ],
+   "rows": [
+    {
+     "row": "rough: at the laugh's peak the upper lip's painted band on the cuts x = +6, -6, +15 and -15 mm stands 0.90 of its rest height or more, read on this head file",
+     "says": "AssertionError: expected 0.744 to be greater than or equal to 0.9",
+     "number": 0.744,
+     "bar": 0.9,
+     "timesTheBar": 1.21,
+     "there": "sameAmountThere"
+    },
+    {
+     "row": "film: at the laugh's peak the upper lip's painted band on the cuts x = +6, -6, +15 and -15 mm stands 0.90 of its rest height or more, read on this head file",
+     "says": "AssertionError: expected 0.874 to be greater than or equal to 0.9",
+     "number": 0.874,
+     "bar": 0.9,
+     "timesTheBar": 1.03,
+     "there": "otherAmountThere",
+     "saysThere": "AssertionError: expected 0.692 to be greater than or equal to 0.9"
+    }
+   ]
+  },
+  {
    "file": "pupil_on_the_page.json",
    "redByValue": 1,
    "worstTimesTheBar": 1.036,
-   "sameAmountThere": 0,
+   "sameAmountThere": 1,
    "otherAmountThere": 0,
-   "redThereOnAnOlderReading": 1,
+   "redThereOnAnOlderReading": 0,
    "notRedThere": 0,
    "blocks": [
     "Donnie's round black middle on the page from the seat (B1787 (3) (a), B1803 (4))"
@@ -1313,29 +1840,83 @@
      "number": 1.45,
      "bar": 1.4,
      "timesTheBar": 1.036,
-     "there": "redThereOnAnOlderReading"
+     "there": "sameAmountThere"
+    }
+   ]
+  },
+  {
+   "file": "upper_row_under_the_lip.json",
+   "redByValue": 2,
+   "worstTimesTheBar": 0.53,
+   "sameAmountThere": 0,
+   "otherAmountThere": 0,
+   "redThereOnAnOlderReading": 0,
+   "notRedThere": 2,
+   "blocks": [
+    "Donnie's upper lip in the spoken frame: at line A6.79's frame 171 the upper lip's lower edge stands no lower than its place at rest (B3542 (3), bar B3551 (1))"
+   ],
+   "rows": [
+    {
+     "row": "film: the upper lip's lower edge within 10 mm of the middle, line A6.79 frame 171, is 0.0 mm or more above its place at rest, read on this head file",
+     "says": "AssertionError: expected -0.53 to be greater than or equal to 0",
+     "number": -0.53,
+     "bar": 0.0,
+     "timesTheBar": 0.53,
+     "there": "notRedThere"
+    },
+    {
+     "row": "rough: the upper lip's lower edge within 10 mm of the middle, line A6.79 frame 171, is 0.0 mm or more above its place at rest, read on this head file",
+     "says": "AssertionError: expected -0.52 to be greater than or equal to 0",
+     "number": -0.52,
+     "bar": 0.0,
+     "timesTheBar": 0.52,
+     "there": "notRedThere"
     }
    ]
   },
   {
    "file": "dark_part_of_each_eye_on_the_page.json",
-   "redByValue": 1,
+   "redByValue": 4,
    "worstTimesTheBar": null,
-   "sameAmountThere": 0,
+   "sameAmountThere": 1,
    "otherAmountThere": 0,
-   "redThereOnAnOlderReading": 1,
+   "redThereOnAnOlderReading": 3,
    "notRedThere": 0,
    "blocks": [
     "Donnie's eyes at rest: the dark part of each eye is one whole piece (B2902 (1))"
    ],
    "rows": [
     {
-     "row": "rough, close, at rest: each eye's dark part is 1 piece with 0 px in other pieces, read on this head file",
+     "row": "film, from the seat, rest 17 ss: each eye's dark part is 1 piece with 0 px in other pieces, read on this head file",
+     "says": "AssertionError: expected 3 to be 1 // Object.is equality",
+     "number": 3.0,
+     "bar": 1.0,
+     "timesTheBar": null,
+     "there": "redThereOnAnOlderReading"
+    },
+    {
+     "row": "film, from the seat, rest 13.3 gl: each eye's dark part is 1 piece with 0 px in other pieces, read on this head file",
      "says": "AssertionError: expected 4 to be 1 // Object.is equality",
      "number": 4.0,
      "bar": 1.0,
      "timesTheBar": null,
      "there": "redThereOnAnOlderReading"
+    },
+    {
+     "row": "film, close, at rest: each eye's dark part is 1 piece with 0 px in other pieces, read on this head file",
+     "says": "AssertionError: expected 8 to be 1 // Object.is equality",
+     "number": 8.0,
+     "bar": 1.0,
+     "timesTheBar": null,
+     "there": "redThereOnAnOlderReading"
+    },
+    {
+     "row": "rough, close, at rest: each eye's dark part is 1 piece with 0 px in other pieces, read on this head file",
+     "says": "AssertionError: expected 4 to be 1 // Object.is equality",
+     "number": 4.0,
+     "bar": 1.0,
+     "timesTheBar": null,
+     "there": "sameAmountThere"
     }
    ]
   }
