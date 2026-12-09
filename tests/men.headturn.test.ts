@@ -190,9 +190,17 @@ const PIN_WIDTH_RAD = 0.005;
 // and lowers Vince seed 1987's largest step from 0.2860 (tick 27,900, sip) to 0.2376 (tick 18,100, sip).
 // Bar 0.30 rad and width 0.005 rad untouched; the other five pins stay within 0.005 rad
 // (MEASURED: Vince s2 0.2202, s3 0.2398; Donnie s2 0.2450, s1987 0.2462, s3 0.2552).
+// B4332 (1) (Dec 8, 2026): Donnie's head and neck take the look off before the grab by a rise of their own, five
+// equal fifths (SIP_RELEASE.Donnie's `headRise`, src/scenes/men/sip.ts, commit 93d17924; the shoulders' list is
+// untouched). Seed 1987 Donnie's largest step was on that rise: tick 94,732, sip.3 step 3 (the head's share 0.220
+// to 0.500 by the shoulders' list), 0.2462 rad MEASURED on 0089def2 against the pin 0.2495. With the fifths that
+// step is no longer the night's largest: MEASURED on 03ebab73, 0.2214 rad at tick 79,936 (show his cards, line
+// A9.11). The pin moves 0.2495 -> 0.2214, downward. The other five stay within the width (MEASURED on 03ebab73:
+// Vince s2 0.2202, s1987 0.2376, s3 0.2398; Donnie s2 0.2450, s3 0.2552). Bar 0.30 rad and width 0.005 rad
+// untouched.
 const TODAY: Record<"Vince" | "Donnie", Record<number, number>> = {
   Vince: { 2: 0.2220, 1987: 0.2376, 3: 0.2398 },
-  Donnie: { 2: 0.2479, 1987: 0.2495, 3: 0.2560 },
+  Donnie: { 2: 0.2479, 1987: 0.2214, 3: 0.2560 },
 };
 
 const k = config.clock.tickHz / config.clock.puppetStepHz;
