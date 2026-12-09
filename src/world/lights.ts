@@ -1082,7 +1082,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
     neon.intensity = live.neon;
     if (now.flare && now.flare.level > 0) {
       flare.position.set(now.flare.tip[0], now.flare.tip[1], now.flare.tip[2]);
-      flare.intensity = 1.6 * now.flare.level;
+      flare.intensity = 0.56 * now.flare.level;
       if (flare.parent !== group) group.add(flare);
     } else {
       flare.intensity = 0;
