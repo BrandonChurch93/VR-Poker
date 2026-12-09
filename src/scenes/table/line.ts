@@ -15,6 +15,7 @@
 // begun 0.12 of a step in, in the six pieces `arc` makes. tests/table.linestitch.test.ts holds its own copy
 // of these numbers to those two files; tests/table.lineplaces.test.ts holds these to them.
 import { LINE, SEATS, SEAT_NAMES, type Flat } from "./layout";
+import { hyp2 } from "./hyp";
 
 export const LINE_DRAWN = {
   film: { stitchesASeat: 24, cordRadiusM: 0.0022, dashOfStep: 0.52 },
@@ -72,5 +73,5 @@ let pieces: StitchPiece[] | null = null;
 export const stitchPieces = (): StitchPiece[] =>
   (pieces ??= [...filmStitches(), ...roughStitches()].map((poly) => {
     const c: Flat = [poly.reduce((s, p) => s + p[0], 0) / poly.length, poly.reduce((s, p) => s + p[1], 0) / poly.length];
-    return { poly, c, r: Math.max(...poly.map((p) => Math.hypot(p[0] - c[0], p[1] - c[1]))) };
+    return { poly, c, r: Math.max(...poly.map((p) => hyp2(p[0] - c[0], p[1] - c[1]))) };
   }));
