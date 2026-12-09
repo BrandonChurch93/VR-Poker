@@ -1,0 +1,58 @@
+{
+ "file": "b4760.above.You.before-after-T.jpg",
+ "px": [
+  1402,
+  462
+ ],
+ "bytes": 123427,
+ "sha256": "d39bd947fe0aa31ceeb8e7a9da42da9f897829cdd4ddedae3d0a846e21295437",
+ "panels left to right": [
+  "before: the still of 26d2d37919df26485372bdfb1c88aa85c82ca2a2",
+  "after: the still of 3cfc66bf2b92f0d796d38ed774bddd4a52dd54ee",
+  "T's corner: a cut of a copy of references/approved/VR Poker - R4 T - 2720x1530.png made in /dev/shm, never the file itself"
+ ],
+ "view": "above",
+ "corner": "You",
+ "the corner middle on the felt (the middle of T's two stack middles), m": [
+  -0.3027,
+  0.3463
+ ],
+ "box in the 2720x1530 stills (x0, y0, x1, y1), the same for before and after": [
+  663,
+  1067,
+  1125,
+  1529
+ ],
+ "box in T (x0, y0, x1, y1)": [
+  536,
+  911,
+  704,
+  1079
+ ],
+ "scaling": "each panel resampled (LANCZOS) to 462x462: the stills' cut from 462 px, T's from 168 px; JPEG quality 90; an 8 px grey bar between panels; no label drawn",
+ "whole stills (not pushed: they hold heads)": {
+  "before": {
+   "sha256": "d9c44f94c09f4f14becb7a210fbf9206f4cba73aa0c7be465b79bb34a26490b9"
+  },
+  "after": {
+   "sha256": "70d57e4a7389a687082b62bf00f58976ffcb7a55aaf15d504f2522f8986bab6b"
+  }
+ },
+ "box slid by (px) so that no head is in the cut (B1181); 0, 0 is the box about the corner middle": [
+  0,
+  0
+ ],
+ "head of the take": {
+  "p": [
+   0,
+   1.45,
+   0
+  ],
+  "q": [
+   -0.7071067811865476,
+   0,
+   0,
+   0.7071067811865476
+  ]
+ }
+}
