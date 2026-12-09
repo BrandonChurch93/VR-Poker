@@ -25,8 +25,31 @@
 //   A fault of this file's own before that, said: its first read (3:11:33 to 3:15:27 AM MT, the same folder)
 //     waited for the first drawer the page made, not the game's, so the frames were given with no wait and two
 //     of three drew nothing (film 0, 650, 0 calls; rough 51, 0, 49); both rows fell on "no load in a frame".
-//     Mended in this file only (the drawer waited for is the one that last drew), before the read above.
-//   Reads after the change in src are added below, each with its tree and its time.
+//     Mended in this file only (the drawer waited for was then the one that last drew), before the read above.
+//   AFTER, first read, Dec 9, 2026, 3:23:05 to 3:28:08 AM MT, 9cf40934 (the change in src), its own folder:
+//     the film row FAILED, on a check of this file's own and not on the count: 14 calls for 14 loads, 5 for 5,
+//     then 0 for 0 in the third frame (this file asked for a load in every frame, and waited on one drawer
+//     only: 0.01 s there). Rough passed, 15, 13, 13 calls for 15, 13, 13 loads.
+//   This file's check changed after that read, the bar's two lines (the most for one load is 1; the calls are
+//     as many as the loads) left as they were: every drawer that has drawn is waited for; each frame must hold
+//     draw calls (counted while the frame is given); a frame with no load has a most of 0.
+//   AFTER, second read, the changed file, 3:33:03 to 3:39:07 AM MT, 9cf40934 and its own folder: 2 of 2
+//     passed. Film 14, 5, 5 calls for 14, 5, 5 loads, the most for one load 1; 5,637,636 B, then 14,624 B a
+//     frame; 4,654 to 4,656 draw calls a frame. Rough 15, 13, 13 calls for 15, 13, 13 loads; 81 draw calls.
+//   RED AGAIN with the changed file, 3:46:05 to 3:50:55 AM MT, the same tree, the folder built from f78e5764
+//     (no change in src in it), the film row alone: RED, 650, 641, 641 calls for 50, 41, 41 loads, the most
+//     for one load 16; 6,626,308 B, then 1,003,296 B a frame; 4,654 to 4,656 draw calls a frame.
+//
+// THE TRIAL'S OTHER TWO BARS (B4797 (3); MEASURED Dec 9, 2026, one machine, software drawing, each read alone).
+//   The seat stills, 2720x1530, the same px before and after on both tiers: film sha256 2faf2d241d2b...
+//     (folder of f78e5764, 12:41 to 12:46 AM MT) and 2faf2d241d2b... (folder of 9cf40934, 3:41:05 to
+//     3:45:23 AM MT); rough 46a14f539921... and 46a14f539921...; the px compared one by one, none differs.
+//   The film reload's seconds (tests/page.b3635-reload, its film row alone): before, folder of f78e5764,
+//     3:50:55 to 3:53:26 AM MT: 61.65 s; after, folder of 9cf40934, 3:53:26 to 3:55:56 AM MT: 61.82 s.
+//   WHAT THE TRIAL SHOWS AND DOES NOT: a seated film frame sends 5 calls where it sent 641, and 14,624 B
+//     where it sent 1,003,296 B; the frame's wait on the drawer is NOT shorter by it (59.50 to 61.47 s after,
+//     60.43 to 62.46 s before), and the film reload is NOT shorter (61.82 s against 61.65 s). The sending of
+//     loads is not where the seconds go under software drawing. Both reload rows stay NOT MET by name.
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import { extname, normalize, resolve } from "node:path";
@@ -53,6 +76,8 @@ const MIME: Record<string, string> = {
 };
 
 interface FrameRead {
+  /** The draw calls of the frame: the reader's own check that the page drew in it (no part of the bar). */
+  draws: number;
   calls: number;
   loads: number;
   bytes: number;
@@ -68,7 +93,8 @@ const watchSends = (): void => {
     rec: false,
     queue: [] as FrameRequestCallback[],
     calls: [] as Call[],
-    ctx: null as WebGL2RenderingContext | null,
+    drew: new Set<WebGL2RenderingContext>(),
+    draws: 0,
     ids: new WeakMap<object, number>(),
     next: 1,
     buf: new Map<number, object | null>(),
@@ -131,8 +157,9 @@ const watchSends = (): void => {
   for (const kind of ["drawElements", "drawArrays", "drawElementsInstanced", "drawArraysInstanced"]) {
     const f = P[kind];
     P[kind] = function (...a: unknown[]) {
-      // The drawer waited for is the one that last drew (the page makes others before the game's own).
-      S.ctx = this as WebGL2RenderingContext;
+      // Every context that has drawn is waited for (the page makes others beside the game's own).
+      S.drew.add(this as WebGL2RenderingContext);
+      if (S.rec) S.draws++;
       return f.apply(this, a);
     };
   }
@@ -188,10 +215,10 @@ describe("B4797 (3), a trial: in a seated frame no load is sent to the drawer mo
   /** Waits until the drawer has done all it was sent (an ask that it answers only then). */
   const waitForDrawer = (page: Page) =>
     page.evaluate(() => {
-      const S = (window as unknown as { __b4797: { hold: boolean; ctx: WebGL2RenderingContext | null } }).__b4797;
+      const S = (window as unknown as { __b4797: { hold: boolean; drew: Set<WebGL2RenderingContext> } }).__b4797;
       S.hold = true;
       const a = performance.now();
-      S.ctx?.getError();
+      for (const gl of S.drew) gl.getError();
       return (performance.now() - a) / 1000;
     });
 
@@ -220,8 +247,9 @@ describe("B4797 (3), a trial: in a seated frame no load is sent to the drawer mo
           () =>
             new Promise<FrameRead>((done) => {
               type Call = { key: string; kind: string; bytes: number };
-              const S = (window as unknown as { __b4797: { hold: boolean; rec: boolean; queue: FrameRequestCallback[]; calls: Call[]; given: number } }).__b4797;
+              const S = (window as unknown as { __b4797: { hold: boolean; rec: boolean; queue: FrameRequestCallback[]; calls: Call[]; given: number; draws: number } }).__b4797;
               S.calls = [];
+              S.draws = 0;
               S.rec = true;
               S.hold = false;
               for (const cb of S.queue.splice(0)) window.requestAnimationFrame(cb);
@@ -238,6 +266,7 @@ describe("B4797 (3), a trial: in a seated frame no load is sent to the drawer mo
                 }
                 const sorted = [...by.entries()].sort((a, b) => b[1].n - a[1].n || b[1].bytes - a[1].bytes);
                 done({
+                  draws: S.draws,
                   calls: S.calls.length,
                   loads: by.size,
                   bytes: S.calls.reduce((a, c) => a + c.bytes, 0),
@@ -251,7 +280,7 @@ describe("B4797 (3), a trial: in a seated frame no load is sent to the drawer mo
         waits.push(await waitForDrawer(page));
       }
       console.info(
-        `B4797 (3) ${tier}: three seated frames given one at a time: ${frames.map((f) => `${f.calls} calls for ${f.loads} loads, ${f.bytes} B, most for one load ${f.most}`).join("; ")}; ` +
+        `B4797 (3) ${tier}: three seated frames given one at a time: ${frames.map((f) => `${f.calls} calls for ${f.loads} loads, ${f.bytes} B, most for one load ${f.most}, ${f.draws} draw calls`).join("; ")}; ` +
           `the drawer waited for ${waits.map((w) => w.toFixed(2)).join(", ")} s; drawn by: ${machine}${frames[0]!.worst.length ? `; first frame's most sent: ${frames[0]!.worst.join(" | ")}` : ""}`,
       );
       return frames;
@@ -263,8 +292,9 @@ describe("B4797 (3), a trial: in a seated frame no load is sent to the drawer mo
   it("film: in each of three seated frames no load is sent more than once (the calls that send data are as many as the loads)", { timeout: 900_000 }, async () => {
     const frames = await read("film");
     expect(frames.length).toBe(FRAMES);
-    for (const f of frames) expect(f.loads).toBeGreaterThan(0);
-    expect(frames.map((f) => f.most)).toEqual(frames.map(() => 1));
+    // The reader's own check, no part of the bar: the page drew in each frame it was given.
+    for (const f of frames) expect(f.draws).toBeGreaterThan(0);
+    expect(frames.map((f) => f.most)).toEqual(frames.map((f) => (f.loads > 0 ? 1 : 0)));
     expect(frames.map((f) => f.calls)).toEqual(frames.map((f) => f.loads));
   });
 
@@ -272,8 +302,8 @@ describe("B4797 (3), a trial: in a seated frame no load is sent to the drawer mo
     try {
       const frames = await read("rough");
       expect(frames.length).toBe(FRAMES);
-      for (const f of frames) expect(f.loads).toBeGreaterThan(0);
-      expect(frames.map((f) => f.most)).toEqual(frames.map(() => 1));
+      for (const f of frames) expect(f.draws).toBeGreaterThan(0);
+      expect(frames.map((f) => f.most)).toEqual(frames.map((f) => (f.loads > 0 ? 1 : 0)));
       expect(frames.map((f) => f.calls)).toEqual(frames.map((f) => f.loads));
     } finally {
       await closeAll();
