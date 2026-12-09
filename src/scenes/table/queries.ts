@@ -593,6 +593,47 @@ export const releaseTo = (things: ThingsSlice, id: string, at: readonly [number,
   return sendTo(things, t, place, qLying(yawOf(t.q), faceUp), heads);
 };
 
+/**
+ * A STACK LET FALL OVER A PLACE THAT IS NOT FREE (the lead's B4927 (2), Dec 9, 2026: "the let-fall takes the
+ * nearest free place by the rule the put-down uses, with the dice among the things kept clear"). A stack is
+ * not one of letgo.ts's five kinds, so a hand's let-go of it was a bare fall (dropFree) wherever it was held.
+ * MEASURED before this (tests/table.letfall, "a stack the player lets fall onto a die"): the player's stack
+ * held still with 5 mm of its end over a die came to rest after 9 ticks with its underside on the felt, in
+ * the die's outline, the die not moved.
+ * Now: a stack let go slower than LAY_DOWN_SPEED over the felt is asked the put-down's own place for where it
+ * is (letGoPlace: every standing thing, the dice among them, and the other men's piles kept clear; its own
+ * man's piles and the pot's money are not read, as there). Where that is the place it is over, it falls as
+ * before, to the last bit. Where it is another place, the stack goes there as a put-down does (letgo.ts,
+ * sendTo), turned about the upright as the hand had it. Thrown faster, over the floor, or with no free
+ * place: the bare fall, as before. Only a stack: no other kind's fall is changed.
+ *
+ * NARROWED (the same day): asked of every let-fall, the put-down's rule (5 mm from every standing thing)
+ * took seven standing rows' stacks away from where their hands let them go (MEASURED on the pot piles' trial, bec0ad45:
+ * tests/table.cards 1, freeplace 2, moneydrop 2, rideover 2). The place is asked only where the stack, as it
+ * would lie under where the hand has it, shares outline with a die that lies on the table (`overADie`):
+ * the fall the red row names. Over a glass, a bottle or any other standing thing the stack falls as
+ * before (tests/table.freeplace's control asks that such a fall move the thing it falls into).
+ */
+const overADie = (things: ThingsSlice, t: Thing): boolean => {
+  const own = footprintOf({ ...t, q: qLying(yawOf(t.q), true) });
+  const list = things.list;
+  for (let i = 0; i < list.length; i++) {
+    const g = list[i];
+    if (!g || g === t || g.kind !== "die" || g.where !== "table" || g.heldBy !== null) continue;
+    const theirs = footprintOf(g);
+    if (theirs.length > 0 && gapBetween(own, theirs) <= 0) return true;
+  }
+  return false;
+};
+const letFallToFreePlace = (things: ThingsSlice, t: Thing, v: Vec3, heads?: HeadsSaid): boolean => {
+  if (t.kind !== "stack" || !(hyp3(v[0], v[1], v[2]) < LAY_DOWN_SPEED)) return false;
+  if (groundAt(t.p[0], t.p[2]).name !== "felt") return false;
+  if (!overADie(things, t)) return false;
+  const place = letGoPlace(things, t.id, [t.p[0], t.p[2]]);
+  if (!place || hyp2(place[0] - t.p[0], place[1] - t.p[2]) <= OWN_PLACE_M) return false;
+  return sendTo(things, t, place, qLying(yawOf(t.q), true), heads);
+};
+
 export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 0, 0], heads?: HeadsSaid): void => {
   const sv = clampVelocity(v, SIM.maxSpeed);
   const sw = sanitizeSpin(w);
@@ -633,6 +674,7 @@ export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 
   if (layRankingHome(things, t, sv)) return;
   // The roll, the keys, the two cards of words and the player's own glass (the lead's B1295, 3): letgo.ts.
   if (letGo(things, t, sv, sw, homeOf(things, t), undefined, heads)) return;
+  if (letFallToFreePlace(things, t, sv, heads)) return;
   dropFree(t, sv, sw);
 };
 

@@ -14,9 +14,9 @@ grade on, every switch of laugh_cut.mjs at its first value), FILM ALONE:
     what the parts' still names its px and which triangles of the file lie under them (the strip's: a lower fold
     line's point with a point of the lip's face; behind the lips: every point named behind the lips; the face's: the
     rest of the skin; none: tongue, gum, teeth, the hollow), and how many of its px still read bright red on the trial.
-THE CUT: without the seventh word it is upper_lip_row.py's own (x 400 to 880), which every reader of the lip's rows
-here uses; at this still the opening goes on to the left of x 400 (the corner at the picture's left), so px the
-trial changes there fall outside that cut and outside every row. With the seventh word the same rule is read on that
+THE CUT: without the seventh word it is upper_lip_row.py's own, which every reader of the lip's rows here uses. Till
+the lead's B4975 (1) that cut began at x 400 and the opening went on to the left of it (the corner at the picture's
+left), so px a trial changed there fell outside that cut and outside every row; it begins at x 300 now. With the seventh word the same rule is read on that
 cut instead, so those columns get rows too. With the eighth word the two stills are named by it in the print (the
 tool reads any two stills of one frame the same way: the flat colour pair as well as the lit)."""
 import hashlib, json, subprocess, sys, numpy as np

@@ -473,7 +473,17 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
         }
         poseDrawn(was);
         settle();
-        const before = faceOf(lookTickBefore(st), sip || entered.step > 0 ? 0 : lookOffsAt(sips, was, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince, SIP_RELEASE.Vince), heldNow ?? heldWas, paceWas).shoulders.yaw;
+        // THE TURN BEFORE IS READ AS IT WAS DRAWN (the lead's B4690 (1), Dec 8, 2026; Donnie's man.ts says the
+        // measure). `lookTickBefore` is a tick between two steps of his body; on it the drawing holds his shoulders
+        // at his face's yaw of his body's last whole step (below, `sinceBodyStep`), and joined smooth this read took
+        // the eased yaw of the tick itself, which was never drawn. MEASURED on 93d17924 (seed 3, rough, no list read,
+        // ticks 60,000 to 64,000, every tick drawn): this read's answer differed between his two joins on 124 ticks
+        // (60,376 to 60,499, most 0.000398 rad). Joined smooth it is now taken at his body's last whole step of
+        // then; joined in steps it is the tick it was. The row: tests/men.pacejoin.
+        const lookTick = lookTickBefore(st);
+        const stepFrom = lookTick >= st.actionSince ? st.actionSince : st.before ? st.before.since : lookTick;
+        const heldTick = man.stepped ? lookTick : lookTick - sinceBodyStep(lookTick, stepFrom, k);
+        const before = faceOf(heldTick, sip || entered.step > 0 ? 0 : lookOffsAt(sips, was, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince, SIP_RELEASE.Vince), heldNow ?? heldWas, paceWas).shoulders.yaw;
         backToDrawn();
         return before;
       };
@@ -546,7 +556,13 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
         const walkPace: Pace | null = out !== undefined ? out : bandWalk < SHOULDERS_BAND_MOST_RAD ? { before: paceBeforeOf(st, entered, sipWas, heldWalk, deep), band: bandWalk, sip: sipWas } : null;
         poseDrawn(d);
         settle();
-        const before = faceOf(lookTickBefore({ actionSince: st.actionSince + entered.step * k, lookSince: st.lookSince }), 0, heldWalk, walkPace).shoulders.yaw;
+        // The turn before the join's step is read as it was drawn too, as his sum reads it (the lead's B4834, Dec 9,
+        // 2026: "a sum that holds where the body does not is no twin of the body"; the hold is B4799 (3)'s, as in
+        // Donnie's man.ts, `joinedPaceOf`): joined smooth, at his body's last whole step of then. No number of his
+        // moved by it; tests/men.joinread holds his body's asks of his face to his sum's and says what was MEASURED.
+        const joinTick = lookTickBefore({ actionSince: st.actionSince + entered.step * k, lookSince: st.lookSince });
+        const heldJoinTick = man.stepped ? joinTick : joinTick - sinceBodyStep(joinTick, st.actionSince, k);
+        const before = faceOf(heldJoinTick, 0, heldWalk, walkPace).shoulders.yaw;
         backToDrawn();
         return { before, band: shouldersBandAt(steps - entered.step), sip };
       };

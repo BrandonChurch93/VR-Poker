@@ -1,0 +1,242 @@
+{
+ "what": "rest_slit_px.py, rest_lips_close.bars.txt A3",
+ "tier": "film",
+ "sizePx": [
+  1280,
+  720
+ ],
+ "lipsMiddleRoomM": [
+  -0.736934,
+  1.219256,
+  0.126761
+ ],
+ "boxHalfMm": [
+  55.0,
+  15.0
+ ],
+ "greyWithin": 3,
+ "views": {
+  "cam": {
+   "pairN": {
+    "camera": {
+     "from": [
+      0.383854,
+      1.23,
+      0.0
+     ],
+     "aim": [
+      -0.859,
+      1.23,
+      0.0
+     ],
+     "fovDegrees": 13.3126
+    },
+    "lipsMiddlePx": [
+     291.11,
+     389.57
+    ],
+    "mmAPxAtTheLips": 0.3633,
+    "pxThatHold3mm": 9,
+    "boxPx": [
+     139,
+     348,
+     443,
+     431
+    ],
+    "P": {
+     "still": "vince_film_cam_rest.png",
+     "flatGrey": [
+      208,
+      191,
+      191
+     ],
+     "pxOfTheSkinsLargestPiece": 217057,
+     "ownPxInTheBox": 4680,
+     "greyOwnPxInTheBox": 4481,
+     "STRICT partsAlone": {
+      "px": 0,
+      "columns": 0,
+      "byColour": {}
+     },
+     "noBar partsColourOnOwnPxInTheBoxWithoutTheAboveAndBelowTest": {
+      "px": 0,
+      "columns": 0,
+      "byColour": {}
+     },
+     "STRICT partsAndBlue": {
+      "px": 0,
+      "columns": 0
+     },
+     "STRICT blueAlone": {
+      "px": 0,
+      "columns": 0
+     },
+     "laying byTheBlue": {
+      "bluePxOnOwnPxInTheBox": 0,
+      "withinThreeBoxesReachOutsideIt": {
+       "px": 0,
+       "columns": 0
+      },
+      "onOwnPxAnywhere": {
+       "px": 0,
+       "columns": 0
+      },
+      "reads": "no blue px near: the blue cannot say"
+     },
+     "laying byTheEyes": {
+      "eyeball_L": {
+       "px": [
+        501,
+        97
+       ],
+       "colour": [
+        193,
+        166,
+        164
+       ],
+       "offTheGrey": true,
+       "ownPx": false
+      },
+      "eyeball_R": {
+       "px": [
+        329,
+        115
+       ],
+       "colour": [
+        208,
+        191,
+        191
+       ],
+       "offTheGrey": false,
+       "ownPx": false
+      }
+     }
+    }
+   },
+   "trial": {
+    "camera": {
+     "from": [
+      0.383854,
+      1.23,
+      0.0
+     ],
+     "aim": [
+      -0.859,
+      1.23,
+      0.0
+     ],
+     "fovDegrees": 13.3126
+    },
+    "lipsMiddlePx": [
+     291.11,
+     389.57
+    ],
+    "mmAPxAtTheLips": 0.3633,
+    "pxThatHold3mm": 9,
+    "boxPx": [
+     139,
+     348,
+     443,
+     431
+    ],
+    "P": {
+     "still": "vince_film_cam_rest.png",
+     "flatGrey": [
+      208,
+      191,
+      191
+     ],
+     "pxOfTheSkinsLargestPiece": 217058,
+     "ownPxInTheBox": 4681,
+     "greyOwnPxInTheBox": 4482,
+     "STRICT partsAlone": {
+      "px": 0,
+      "columns": 0,
+      "byColour": {}
+     },
+     "noBar partsColourOnOwnPxInTheBoxWithoutTheAboveAndBelowTest": {
+      "px": 0,
+      "columns": 0,
+      "byColour": {}
+     },
+     "STRICT partsAndBlue": {
+      "px": 0,
+      "columns": 0
+     },
+     "STRICT blueAlone": {
+      "px": 0,
+      "columns": 0
+     },
+     "laying byTheBlue": {
+      "bluePxOnOwnPxInTheBox": 0,
+      "withinThreeBoxesReachOutsideIt": {
+       "px": 0,
+       "columns": 0
+      },
+      "onOwnPxAnywhere": {
+       "px": 0,
+       "columns": 0
+      },
+      "reads": "no blue px near: the blue cannot say"
+     },
+     "laying byTheEyes": {
+      "eyeball_L": {
+       "px": [
+        501,
+        97
+       ],
+       "colour": [
+        193,
+        166,
+        164
+       ],
+       "offTheGrey": true,
+       "ownPx": false
+      },
+      "eyeball_R": {
+       "px": [
+        329,
+        115
+       ],
+       "colour": [
+        208,
+        191,
+        191
+       ],
+       "offTheGrey": false,
+       "ownPx": false
+      }
+     }
+    }
+   },
+   "pxThatDiffer pairN against trial": {
+    "P": {
+     "wholeStill": {
+      "px": 77,
+      "columns": 15,
+      "boxPx": [
+       278,
+       382,
+       300,
+       397
+      ],
+      "mostPxInAColumn": 9,
+      "greatestChannelDifference": 109
+     },
+     "inTheBox": {
+      "px": 77,
+      "columns": 15,
+      "boxPx": [
+       278,
+       382,
+       300,
+       397
+      ],
+      "mostPxInAColumn": 9,
+      "greatestChannelDifference": 109
+     }
+    }
+   }
+  }
+ }
+}
