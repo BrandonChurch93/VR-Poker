@@ -495,16 +495,44 @@ export const makeReach = (
   const gA = new THREE.Vector3();
   const gB = new THREE.Vector3();
   const tAB = new THREE.Quaternion();
+  const tS = new THREE.Quaternion();
+  const fB = new THREE.Vector3();
+  const fS = new THREE.Vector3();
+  const _fp = new THREE.Vector3();
+  const _fc = new THREE.Vector3();
+  const _fq = new THREE.Quaternion();
+  const _fs = new THREE.Vector3();
   const pot = placeOf("pot").at;
+  /** Which hold of a grab a shove is laid on: the foot of the pad over pile 0, of the pad over pile 1, or (null) the middle of the two. */
+  type ShoveOn = 0 | 1 | null;
+  /**
+   * Where the foot of a grab's pad stands from its grip on a whole step, flat, the hand turned `turn`: the pad
+   * hangs on the grip as in the hand's own frame on that step (the fingers curl and open through a clip), as
+   * the giver names the hold (`padAt`).
+   */
+  const footFrom = (track: Track, s: number, grab: Grab, on: ShoveOn, turn: THREE.Quaternion, out: THREE.Vector3): THREE.Vector3 => {
+    track.hand[s]!.decompose(_fc, _fq, _fs);
+    out.set(0, 0, 0);
+    const of = on === null ? grab.fingers : [grab.fingers[on]];
+    for (const f of of) out.add(_fp.copy(track.pad.get(f)![s]!).sub(grab.grip).multiply(_fs).applyQuaternion(turn));
+    out.multiplyScalar(1 / of.length);
+    out.y = 0;
+    return out;
+  };
   /**
    * The same with the shove. Up to a grab's touch: as `reachAt`. On the step of its let go: the clip's own
-   * push pose. On the step before: `shoveM` short of that pose, on the line from the pot, at its height, so
-   * the last step in the hand is a shove toward the pot and what the hand lets go leaves it no faster than the
-   * hand went. Between the touch and that step: straight from the one to the other. (The clips' push poses
-   * are at the arm's length: there is no room for a shove past them.) `tops` and `wheres` by grab; a grab that
-   * takes nothing (NaN) is the clip's own.
+   * push pose. On the step before: the HOLD (the foot of the pad the stack rides under, `on`: what the giver
+   * names, not the grip) stands `shoveM` short of its place at the let go, flat, on the line from the pot
+   * through the grip, the grip at the let go's height: the last step in the hand is a shove of `shoveM` toward
+   * the pot at either pile and with any grab, and what the hand lets go leaves it no faster than the hand
+   * went (the lead's B5051 (1): the grip stood `shoveM` short before, and a pad that stands far from the grip
+   * of a hand that turns in that step went further than the grip did). The drawn hand has one place for its
+   * two pads: the middle of the two feet (`on` null), or the second pad's where it reaches a stack off his
+   * piles. Between the touch and that step: straight from the one to the other. (The clips' push poses are at
+   * the arm's length: there is no room for a shove past them.) `tops` and `wheres` by grab; a grab that takes
+   * nothing (NaN) is the clip's own.
    */
-  const wantAt = (track: Track, step: number, tops: readonly number[], wheres: readonly Where[], grip_: THREE.Vector3, turn: THREE.Quaternion): void => {
+  const wantAt = (track: Track, step: number, tops: readonly number[], wheres: readonly Where[], grip_: THREE.Vector3, turn: THREE.Quaternion, on?: ShoveOn): void => {
     const s = Math.min(track.steps - 1, Math.max(0, step));
     const sh = sharesAt(track, s);
     const q = sh.pair;
@@ -514,14 +542,23 @@ export const makeReach = (
       reachAt(track, s, q, takes ? sh.to : 0, takes ? tops[q]! : 0, wheres[q] ?? null, grip_, turn);
       return;
     }
-    reachAt(track, touch, q, 1, tops[q]!, wheres[q] ?? null, gA, tAB);
-    reachAt(track, letGo, q, 0, tops[q]!, wheres[q] ?? null, gB, tAB);
+    const where = wheres[q] ?? null;
+    const hold: ShoveOn = on !== undefined ? on : where ? 1 : null;
+    reachAt(track, touch, q, 1, tops[q]!, where, gA, tAB);
+    // The hand's turn on the step before the let go, and at the let go.
+    reachAt(track, letGo - 1, q, sharesAt(track, letGo - 1).to, tops[q]!, where, gB, tS);
+    reachAt(track, letGo, q, 0, tops[q]!, where, gB, tAB);
+    footFrom(track, letGo, track.grabs[q]!, hold, tAB, fB);
+    footFrom(track, letGo - 1, track.grabs[q]!, hold, tS, fS);
     const far = Math.hypot(pot[0] - gB.x, pot[1] - gB.z) || 1;
-    gB.x -= ((pot[0] - gB.x) / far) * REACH.shoveM;
-    gB.z -= ((pot[1] - gB.z) / far) * REACH.shoveM;
+    const ux = (pot[0] - gB.x) / far;
+    const uz = (pot[1] - gB.z) / far;
+    // The grip on the step before the let go: its hold's foot `shoveM` short of the foot's place at the let go.
+    gB.x += fB.x - fS.x - ux * REACH.shoveM;
+    gB.z += fB.z - fS.z - uz * REACH.shoveM;
     gA.lerp(gB, letGo - 1 > touch ? (s - touch) / (letGo - 1 - touch) : 1);
     // The turn of this step, and the felt under it.
-    reachAt(track, s, q, sh.to, tops[q]!, wheres[q] ?? null, grip_, turn);
+    reachAt(track, s, q, sh.to, tops[q]!, where, grip_, turn);
     grip_.copy(gA);
     floorAt(track, s, grip_);
   };
@@ -929,7 +966,7 @@ export const makeReach = (
     const wheres = track.pairs.map((_, q) => (q === pair ? where : null));
     /** The pad over the stack's pile on a whole step, the reach whole. */
     const padAt = (step: number, out: THREE.Vector3): THREE.Vector3 => {
-      wantAt(track, step, tops, wheres, g1, t1);
+      wantAt(track, step, tops, wheres, g1, t1, where ? 1 : pile);
       m.copy(track.hand[Math.min(track.steps - 1, Math.max(0, step))]!).decompose(_c, qClip, _scale);
       // The pad hangs on the grip as in the hand's own frame on this step, turned with the hand.
       const s = Math.min(track.steps - 1, Math.max(0, step));
