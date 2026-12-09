@@ -1,0 +1,27 @@
+--- /tmp/vinB/pn/fit_mouth.before_lowerToothSink.py	2026-12-09 15:24:17.404347812 +0000
++++ pipeline/mouth/fit_mouth.py	2026-12-09 15:24:17.420347812 +0000
+@@ -575,6 +575,24 @@
+                 V[m_, 1] -= float(lbs["mm"]) * t_
+                 sunk[f"x {V[m_, 0].mean():+.1f} z {V[m_, 2].mean():.1f}"] = round(float(lbs["mm"]) * t_, 2)
+         report["lowerBackSink"] = {**lbs, "teethLoweredMm": sunk}
++    # lowerToothSink (B5112 (3); off unless a fit names it, and a fit without it is left byte for byte as it was): ONE lower tooth,
++    # named by its middle, lowered whole by `mm` more, after lowerBackSink. [{"x": x, "z": z, "mm": d}, ...] in the piece's own mm
++    # (x and z as lowerBackSink's report prints the tooth; the tooth whose middle stands within 1 mm of both is taken; a name that
++    # finds no tooth, or two, stops the fit). No tooth is bent; no other point of the piece is moved by it.
++    lts = fit.get("lowerToothSink")
++    if lts:
++        from scipy.sparse import coo_matrix
++        from scipy.sparse.csgraph import connected_components
++        pf = piece["f"].astype(int)
++        nc_, lab_ = connected_components(coo_matrix((np.ones(len(pf) * 3), (np.r_[pf[:, 0], pf[:, 1], pf[:, 2]], np.r_[pf[:, 1], pf[:, 2], pf[:, 0]])), shape=(len(V), len(V))), directed=False)
++        done_ = []
++        for e_ in lts:
++            hit_ = [c_ for c_ in np.unique(lab_[pp == 2]) if abs(V[lab_ == c_, 0].mean() - float(e_["x"])) <= 1.0 and abs(V[lab_ == c_, 2].mean() - float(e_["z"])) <= 1.0]
++            assert len(hit_) == 1, f"lowerToothSink: {e_} names {len(hit_)} lower teeth"
++            m_ = lab_ == hit_[0]
++            V[m_, 1] -= float(e_["mm"])
++            done_.append({"tooth": f"x {V[m_, 0].mean():+.1f} z {V[m_, 2].mean():.1f}", "points": int(m_.sum()), "loweredMoreMm": float(e_["mm"])})
++        report["lowerToothSink"] = done_
+     V[rides] += lower
+     upper_rows = (pp == 1) | ((pp == 4) & (pj <= 0.5))      # the upper row and its gum: `upperShiftMm`, the piece's own millimetres
+     if "upperShiftMm" in fit:                                # a fit without the knob is left byte for byte as it was
