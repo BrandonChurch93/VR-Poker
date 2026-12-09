@@ -8,10 +8,11 @@
 // knows a start's row by the puppet's record of the start, and the puppet writes into it "the line as it stands on
 // this action's first tick" (src/scenes/sal/puppet/system.ts, `lineAtStart`): the game's own laugh says its row on
 // that very step, so the record holds the row BEFORE it. The drawer therefore reads the row from his slice
-// (src/scenes/men/breathact.ts, `breathSliceOf`: the face's copy of his line from the tick after the row's first,
-// his own line from his next puppet step on). Two corners follow, and each is a row here:
+// (src/scenes/men/breathact.ts, `breathSliceOf`: his own line, written on his next puppet step; not the face's copy
+// of his line, which is written between two steps of his body). Two corners follow, and each is a row here:
 //
-//   1. THE LAUGH'S OWN FIRST TICK. His slice does not hold the row yet: the start reads as a laugh.
+//   1. THE LAUGH'S OWN FIRST TICK, and with it the laugh's whole first body step (4 ticks): his slice does not
+//      hold the row yet: the start reads as a laugh. A third row holds that each body step is played ONE way.
 //   2. HIS NEXT ROW. Once a row of his begins after the breath, his slice holds that row: a breath's laugh still
 //      under way (or still in his lists) reads as a laugh again.
 //
@@ -42,13 +43,14 @@ const K = config.clock.tickHz / config.clock.puppetStepHz;
 /** What his book plays for the action his slice holds; null: his home pose held (the breath). */
 const playedOf = (s: Readonly<ManState>): string | null => BOOK.nameOf(startOf(BOOK.sliceOf ? BOOK.sliceOf(s, K) : s), K, CLIP_NAMES);
 
-const read: { first: ManState | null; firstTick: number; later: ManState | null; laterTick: number; rowSince: number; onTicks: (string | null)[] } = {
+const read: { first: ManState | null; firstTick: number; later: ManState | null; laterTick: number; rowSince: number; onTicks: (string | null)[]; trail: { tick: number; played: string | null }[] } = {
   first: null,
   firstTick: -1,
   later: null,
   laterTick: -1,
   rowSince: -1,
   onTicks: [],
+  trail: [],
 };
 
 beforeAll(async () => {
@@ -61,13 +63,18 @@ beforeAll(async () => {
     const s = w.men.Vince, tick = w.tick;
     if (read.first === null) {
       // the first tick of a laugh of his: kept until his slice says which row it began with
-      if (s.action === "laugh" && s.actionSince === tick) held = { s: structuredClone(s) as ManState, tick };
+      if (s.action === "laugh" && s.actionSince === tick) {
+        held = { s: structuredClone(s) as ManState, tick };
+        read.trail = [];
+      }
       if (held && s.action === "laugh" && s.actionSince === held.tick && isBreathRow(s.lineId) && s.lineId === ROW && s.actionSince - s.lineSince >= 0 && s.actionSince - s.lineSince < 2 * K) {
         read.first = held.s;
         read.firstTick = held.tick;
         read.rowSince = s.lineSince;
       }
     }
+    // every tick of the laugh from its first, what his book plays (for the row of the body's whole step)
+    if (held && s.action === "laugh" && s.actionSince === held.tick && (read.first === null || tick - read.rowSince < 48)) read.trail.push({ tick, played: playedOf(s) });
     if (read.first !== null) {
       const t = tick - read.rowSince;
       if (s.action === "laugh" && s.actionSince === read.firstTick && t < 48) read.onTicks.push(playedOf(s));
@@ -97,7 +104,22 @@ describe("the two corners of the breath act's drawer: the row said with a start 
     expect(playedOf(read.later!), "what his book plays for the laugh under way, the slice as the puppet left it").toBeNull();
   });
 
-  it.fails("corner 1, the laugh's own first tick: his book plays no clip for the laugh [EXPECTED TO FAIL, the lead's B4170 (3): on that tick his slice does not hold the row yet; the mend is the row written by the puppet into the start's record, src/scenes/sal/puppet/system.ts]", () => {
+  it("the body's whole step (the lead's B2864): on every body step of that laugh, up to 48 ticks after the row's first, his book plays the same on each tick of the step", () => {
+    expect(read.trail.length, "ticks of the laugh read").toBeGreaterThanOrEqual(2 * K);
+    expect(read.trail[0]!.tick, "the read begins on the laugh's first tick").toBe(read.firstTick);
+    const steps = new Map<number, { tick: number; played: string | null }[]>();
+    for (const e of read.trail) {
+      const i = Math.floor((e.tick - read.firstTick) / K);
+      steps.set(i, [...(steps.get(i) ?? []), e]);
+    }
+    const mixed = [...steps.entries()]
+      .filter(([, list]) => new Set(list.map((e) => e.played)).size > 1)
+      .map(([i, list]) => `step ${i}: ${list.map((e) => `tick ${e.tick} ${e.played ?? "his home pose"}`).join(", ")}`);
+    console.log(`MEASURED seed ${SEED}: the laugh from tick ${read.firstTick}: ${read.trail.length} ticks read in ${steps.size} body steps; a clip played on ${read.trail.filter((e) => e.played !== null).length} of them (ticks ${read.trail.filter((e) => e.played !== null).map((e) => e.tick).join(", ") || "none"}); steps played two ways: ${mixed.length}`);
+    expect(mixed, "body steps of the laugh his book plays two ways on").toEqual([]);
+  });
+
+  it.fails("corner 1, the laugh's own first tick: his book plays no clip for the laugh [EXPECTED TO FAIL, the lead's B4170 (3): on that tick, and to the end of that body step, his slice does not hold the row yet; the mend is the row written by the puppet into the start's record, src/scenes/sal/puppet/system.ts]", () => {
     expect(playedOf(read.first!), "what his book plays for the laugh on its first tick").toBeNull();
   });
 

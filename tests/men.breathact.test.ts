@@ -118,7 +118,9 @@ const walk = async (seed: number): Promise<Read> => {
           t.open.splice(i, 1);
           continue;
         }
-        // (the ticks from the row's first to the puppet step his slice holds it on read nothing: nothing of it is drawn before)
+        // (the ticks from the row's first to the puppet step his slice holds it on read nothing of the ACT: its size is 0 on them.
+        // A laugh of the game begun with the row draws its clip on its first body step, 4 ticks, which this count does not read:
+        // tests/men.breathcorners, corner 1 and the row of the body's whole step.)
         while (e.chest.length < tick - e.since) { e.chest.push(0); e.head.push(0); e.dip.push(0); }
         // without the act: the bones, and a point 100 mm before the head along the way the man faces, kept in the head's own frame
         t.man.drawAt(w, tick, ALONE);
@@ -169,7 +171,7 @@ const steps = (v: readonly number[]): string => {
 describe("B4069 (4): the breath act under every saying of D2.r04 (night.first, the list read, the whole night; both tiers)", () => {
   for (const seed of SEEDS) {
     for (const tier of TIERS) {
-      it(`seed ${seed}, ${tier}: every saying of ${ROW}: the chest's travel over 0 and at most ${CHEST_MOST_MM} mm, the head's over 0 and at most ${HEAD_MOST_MM} mm, one pulse, its top drawn within ${WITHIN_MS} ms of the sound's pulse (${PULSE_MS} ms), no clip of his laugh drawn, the head dips`, async () => {
+      it(`seed ${seed}, ${tier}: every saying of ${ROW}: the chest's travel over 0 and at most ${CHEST_MOST_MM} mm, the head's over 0 and at most ${HEAD_MOST_MM} mm, one pulse, its top drawn within ${WITHIN_MS} ms of the sound's pulse (${PULSE_MS} ms), no clip of his laugh drawn from the body step his slice holds the row on (the laugh's first step is corner 1 of tests/men.breathcorners), the head dips`, async () => {
         const n = await nightOf(seed);
         const said = n.said[tier];
         const lines = said.map((e) => {

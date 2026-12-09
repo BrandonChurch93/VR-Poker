@@ -101,21 +101,30 @@ interface SliceLike {
  * and `line` of `before`, `befores`, `beforesLong`, `cutOf`), and the game's own laugh says its row on that very
  * step: the record holds the row BEFORE it (MEASURED Dec 8, 2026, 3:27 PM MT, tests/men.breathact on a tree with
  * `laughIsBreath` read from the record alone: a clip of his laugh drawn on 43 of 48 ticks under each of the 8
- * game's laughs of the three page nights). The slice itself holds the row he says: `faceLineId` and
- * `faceLineSince` from the tick after the row's first, `lineId` (then `lastLineId`) and `lineSince` from his next
- * puppet step on, and until his next row begins. A laugh begun on the row's first tick or within two puppet steps
- * after it (`laughIsBreath`) is that row's, whether it is the action he is doing or a start of his lists.
+ * game's laughs of the three page nights). The slice itself holds the row he says: `lineId` (then `lastLineId`)
+ * and `lineSince` from his next puppet step on, and until his next row begins. A laugh begun on the row's first
+ * tick or within two puppet steps after it (`laughIsBreath`) is that row's, whether it is the action he is doing
+ * or a start of his lists.
+ *
+ * THE ROW IS READ FROM HIS BODY'S STEP ALONE, NOT FROM HIS FACE'S COPY OF THE LINE (`faceLineId`). The face's copy
+ * is written on the tick after the row's first, between two steps of his body; read here, the laugh's clip was
+ * drawn on the laugh's first tick and his home pose from the tick after it, a change of pose between two body
+ * steps (MEASURED Dec 8, 2026, gate g22 on 6fb157b0, tests/scene.vince.body-wholestep.test.ts, the list read: his
+ * left hold 0.84 to 0.93 mm on the tick after each of the 8 game's laughs under D2.r04 of the three page nights;
+ * the lead's B2864: his body moves on its own steps alone). src/scenes/sal/puppet/system.ts says the same of
+ * `lineId` taken up between steps.
  *
  * WHAT IT DOES NOT HOLD (STATED, from the read of src/scenes/sal/puppet/system.ts): (1) on the laugh's own first
- * tick the slice does not hold the row yet; (2) once his NEXT row begins, the slice holds that one, and a breath's
- * laugh still under way or still in his lists reads as a laugh again. Exact for both would be the row written by
- * the puppet with the start; that file is not the men's builder's.
+ * step (4 ticks at 15 steps a second) the slice does not hold the row yet: the laugh's clip is drawn on that step
+ * and his home pose from his next step; the act's own size on that step is 0 (`breathActAt`); (2) once his NEXT
+ * row begins, the slice holds that one, and a breath's laugh still under way or still in his lists reads as a
+ * laugh again. Exact for both would be the row written by the puppet with the start; that file is not the men's
+ * builder's.
  *
  * The same slice is given back where nothing is written (no copy is made on a tick he says no breath).
  */
 export const breathSliceOf = <S extends SliceLike>(s: S, k: number): S => {
   const rows: { id: string; since: number }[] = [];
-  if (isBreathRow(s.faceLineId) && Number.isFinite(s.faceLineSince)) rows.push({ id: s.faceLineId!, since: s.faceLineSince! });
   const said = s.lineId ?? s.lastLineId ?? null;
   if (isBreathRow(said) && Number.isFinite(s.lineSince)) rows.push({ id: said!, since: s.lineSince });
   if (rows.length === 0) return s;
