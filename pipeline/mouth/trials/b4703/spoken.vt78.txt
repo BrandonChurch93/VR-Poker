@@ -1,0 +1,9 @@
+VT78 in a spoken frame (the jaw at its widest in his lines: C6.10's curves at frame 14, baked by b4482/vbake.sh), 1,080 px stills, against VT69's stills of the same frame
+lower teeth's px and gum px are counted in the parts picture's cell (close: 600 x 270 px; seat: 300 x 135 px), lower = the parts picture's green, gum = its magenta
+film close (13.3 degrees upright): vt78b: lower px 3672, columns 159, pieces along x 1, gum px 284; vt69b: lower px 4184, columns 205, pieces along x 1, gum px 0; px of the whole still that differ from VT69's by more than 8: 2608, box x 454..661 y 707..749; still sha256 13b37bcde461614e
+film from the seat (26.3 degrees upright): vt78b: lower px 904, columns 80, pieces along x 1, gum px 63; vt69b: lower px 1023, columns 102, pieces along x 1, gum px 0; px of the whole still that differ from VT69's by more than 8: 677, box x 497..600 y 623..644; still sha256 9ad0d77576d5dd5d
+rough close (13.3 degrees upright): vt78b: lower px 3631, columns 168, pieces along x 1, gum px 10; vt69b: lower px 3735, columns 198, pieces along x 1, gum px 0; px of the whole still that differ from VT69's by more than 8: 2986, box x 453..652 y 711..753; still sha256 6f3292e980ba84f5
+rough from the seat (26.3 degrees upright): vt78b: lower px 896, columns 84, pieces along x 1, gum px 2; vt69b: lower px 918, columns 98, pieces along x 2, gum px 0; px of the whole still that differ from VT69's by more than 8: 755, box x 497..595 y 625..646; still sha256 4614febe049d51ea
+SEEN in the four cells (no reader's word): an upper row of pale teeth, the tongue under it, the lower row under the tongue, in one piece on the four views; its
+ends stand 46, 22, 30 and 14 columns nearer the middle than VT69's. NOT MET in this frame: lower gum px show at the lower row's two ends on VT78 (film 284 and
+63 px, rough 10 and 2 px) where VT69 shows 0 on the four views. The bar (g) of Report 197 was said for the laugh alone; this is its like in the spoken frame.

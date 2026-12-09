@@ -1,0 +1,12 @@
+B4717 (4): my gate's 4th row read with the head's trial pins, Dec 8, 2026, 11:50 to 11:51 PM MT. Scratch commits, never pushed (B3599).
+M1b def0c1da9c0e0f55df9a64101d78b891594ddc0a = the fit branch 1b57c7d04 merged with agent/head-vince-trial-lips-close c11936c40, the two Vince head files the
+    trial pair (film: VT70's recipe fitted on the head's trial film, blob f533fbbb; rough: VT69's, blob e6b9f1bf).
+M1c 5016e21406ceba43fc5fcef85ab8c62b2219907f = M1b with ONE file changed: pipeline/heads/vince/tripo/shape_pins.points.json takes the blob of
+    7a1d1f8c5545db0a4fa4fc2f83faf3a1cd7b2763:pipeline/heads/vince/tripo/trials/lips_close/shape_pins.points.json (blob 89eaf40c).
+Laid in the scratch tree by files with M1c's own src/faces/head.ts (blob c577502a); files on disk differing from the commit by blob after that: 0.
+tests/faces.head.vince.test.ts alone, project unit (no browser file), no test file touched: exit 1, wall 41 s; 47 tests, 11 failed, 36 passed.
+The row "every shape but the ones the mend names moves every point, showing and hidden, as the pair before moved it": PASSED on film and on rough.
+    On M1b (the line's own pins) the same file: 47 tests, 12 failed; the film row failed on 27 points (5545, 5549, 5759, 5778, 5780, ...; gate.film.27points.txt).
+The 11 that fail on M1c are the same 11 that fail in this file on M0b (the head's pair x in place): on each tier the toothpick's five rows (lines 579, 593,
+    609, 680, 735) and on film the rest row at line 1011.
+UNKNOWN: the row on a later recipe than VT70 fitted on the head's trial film (VT75 and VT78 are fitted on pair x alone).
