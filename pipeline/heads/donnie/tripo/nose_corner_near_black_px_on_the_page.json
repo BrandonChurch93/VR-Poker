@@ -188,7 +188,7 @@
    }
   },
   "named.film": {
-   "sha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
+   "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
    "tier": "film",
    "stills": {
     "13.3": {
@@ -203,7 +203,7 @@
      "boxLaidOnTheEyeBy": {
       "markedStill": "wb13gl.film.png",
       "markedStillSha256": "dd090ab949213d0f9a6852b5bba368bb996987cc0d8a86881c5e0017f98e177d",
-      "markedCopySha256": "d25fe50f14cb797532434f41a34e00bd034543c0f03c95815b872670dcfb9bd2",
+      "markedCopySha256": "eb524cafcd7368b0c73d0d306b6f69de7f23385096cd7380dd845a1c91d1c901",
       "xEnd": 717,
       "yMid": 274,
       "picturesRightEyesBallBoxPx": [
@@ -284,7 +284,7 @@
      "boxLaidOnTheEyeBy": {
       "markedStill": "wb26gl.film.png",
       "markedStillSha256": "d59460c5753b3be8550bd5c19cb949c91dbc11e477fef606709e8ddb8097c51c",
-      "markedCopySha256": "d25fe50f14cb797532434f41a34e00bd034543c0f03c95815b872670dcfb9bd2",
+      "markedCopySha256": "eb524cafcd7368b0c73d0d306b6f69de7f23385096cd7380dd845a1c91d1c901",
       "xEnd": 679,
       "yMid": 317,
       "picturesRightEyesBallBoxPx": [
@@ -357,5 +357,5 @@
   }
  },
  "boxesNote": "the fixed boxes; a still read with --marked carries its own box, laid on the eye (see the tool)",
- "readAgain": "read again on rough sha256 22389dbb and film sha256 e4ee031d (head commits b4aebe5a and 3e1e7bad), stills of reread_eye_stills.sh on checkout b08c7556269a71fe35269a1b6f5a9b17aedc7ee8 with those two head files handed to ring_still.mjs by --head; the same reader and boxes. Before that: read again on checkout b08c7556269a71fe35269a1b6f5a9b17aedc7ee8 (the joiner's 2e3f4fe7 with this branch's two head files, rough sha256 205d9630 and film sha256 e5d84f06), the whole-ball counting copies with the pupil marked magenta (pupil_mark.py mark --pupil magenta). Every count reads as in the reading before (rough sha256 90406a6d, film sha256 657a61c8): 0 near-black px in the four stills. B2711 (1): rough read again on sha256 fa1c1f2c (the corner rows back, commit 86a104da), handed to the tools by --head on the same scratch checkout b08c7556; its counting copies were marked anew from that file. B3437 (2): read again on rough sha256 0ede6f9a and film sha256 c79d6710, handed to the tools by --head on the same scratch checkout b08c7556; the counting copies were marked anew from those two files. B3914: film read again on sha256 96e49972 (page tree 3ee7ed37, stills drawn from ced8e6516); the rough entry is as it stood. B3990: film read again on sha256 33b25fd1 (page tree 3ee7ed37, stills drawn by ring_still.mjs as of d852ec324); the rough entry is as it stood."
+ "readAgain": "read again on rough sha256 22389dbb and film sha256 e4ee031d (head commits b4aebe5a and 3e1e7bad), stills of reread_eye_stills.sh on checkout b08c7556269a71fe35269a1b6f5a9b17aedc7ee8 with those two head files handed to ring_still.mjs by --head; the same reader and boxes. Before that: read again on checkout b08c7556269a71fe35269a1b6f5a9b17aedc7ee8 (the joiner's 2e3f4fe7 with this branch's two head files, rough sha256 205d9630 and film sha256 e5d84f06), the whole-ball counting copies with the pupil marked magenta (pupil_mark.py mark --pupil magenta). Every count reads as in the reading before (rough sha256 90406a6d, film sha256 657a61c8): 0 near-black px in the four stills. B2711 (1): rough read again on sha256 fa1c1f2c (the corner rows back, commit 86a104da), handed to the tools by --head on the same scratch checkout b08c7556; its counting copies were marked anew from that file. B3437 (2): read again on rough sha256 0ede6f9a and film sha256 c79d6710, handed to the tools by --head on the same scratch checkout b08c7556; the counting copies were marked anew from those two files. B3914: film read again on sha256 96e49972 (page tree 3ee7ed37, stills drawn from ced8e6516); the rough entry is as it stood. B3990: film read again on sha256 33b25fd1 (page tree 3ee7ed37, stills drawn by ring_still.mjs as of d852ec324); the rough entry is as it stood. Film read again on ecafd11e (the landed w7) from the gl stills of 5:48 to 5:50 PM MT Dec 8 on the page tree 3ee7ed37."
 }
