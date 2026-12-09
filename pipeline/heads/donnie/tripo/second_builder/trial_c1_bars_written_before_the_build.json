@@ -1,0 +1,64 @@
+{
+ "trial": "c1",
+ "ruling": "B4673",
+ "writtenBeforeTheTrialIsBuilt": true,
+ "landed": false,
+ "what": "ONE trial, rough alone, on its own branch: at the picture-right corner only, within 10 mm of (38.0, -90.6, 16.2 mm), the rest places of the narrow strips' points are moved so that the strips lie in the skin as film's do. Every shape's rows are carried as they are (deltas unchanged), no triangle is added or taken out, no normal is written (B4600), film is untouched, no named file changes. A trial by name; nothing lands before a sheet, two readers and the lead's word.",
+ "bars": [
+  {
+   "bar": "(1) narrow strips with a normal off, folded over 60 deg from a wider neighbour, within 10 mm of the right corner",
+   "reader": "narrow_strips_shape_at_a_place.py on the trial's raw file (foldFromAWiderNeighbourDeg.over60)",
+   "atMost": 0,
+   "standingRough": 5,
+   "standingIsRed": true,
+   "standingReading": "narrow_strips_shape_at_the_corners_standing_pair.json"
+  },
+  {
+   "bar": "(2) the pale line row at the carried hold",
+   "reader": "thin_pale_line_px_by_part.py on the trace of the fitted trial (gl, 26.3), box 858,530,893,558; skin px standing 12 Lum or more over both neighbours, both on the skin",
+   "atMost": 4,
+   "standingRough": 15,
+   "standingIsRed": true,
+   "standingReading": "right_corners_thin_pale_line_px_by_part_at_the_carried_hold_rough_gl.json"
+  },
+  {
+   "bar": "(3) the pale line row at the closed smile",
+   "reader": "the same reader, box 850,508,890,545",
+   "atMost": 4,
+   "standingRough": 45,
+   "standingIsRed": true,
+   "note": "B4673 writes 'standing 15' for both; the closed smile's standing reading is 45 (trial b1's readings, 6c1401be1)"
+  },
+  {
+   "bar": "(4) px differing by more than 8 outside the row's box at rest, at the laugh and at the widest speech shape",
+   "reader": "stills_px_differing_outside_a_box.py, standing fitted rough's still against the fitted trial's (gl, 26.3): rest box 850,508,890,545; the laugh = the carried hold (laughHold_k60), box 858,530,893,558; the widest speech shape = viseme_aa 1 (the join's src/faces/HANDOVER.md), box 847,522,887,559 = the rest box moved by the step of the head draw's point nearest the corner under viseme_aa (-1.78, -8.46 mm at 1.70 px a mm: 3 px left, 14 px down), set here before any still of that shape is drawn",
+   "atMost": 0,
+   "note": "a bar on a difference: it cannot read red on the standing file against itself"
+  },
+  {
+   "bar": "(5) the mouth's piece's fit read on it",
+   "reader": "the join's fit_mouth.py report of the trial against the report of the standing shape (b1's report: b1 moved no place): restLipsClosed.movedOverOneMillimetre 0, columnsWithASlitLeft 0, lipLoop closed with 35 points, throughTheFlesh rest 0 and smile 0; every line of the report that differs from the standing's is printed by name",
+   "mine": true
+  },
+  {
+   "bar": "(6) the lips at rest within 1 mm",
+   "reader": "the build's own report: points of the head draw moved by more than 1.0 mm",
+   "atMost": 0,
+   "mine": true,
+   "note": "the standing rule 'lips at rest within 1 mm on two tiers'; the greatest move is said in mm"
+  },
+  {
+   "bar": "(7) the file's bytes",
+   "reader": "the raw trial's bytes within rough's bar 10,000,000 and said; the standing raw is 3,550,244 B",
+   "atMost": 10000000
+  },
+  {
+   "bar": "(8) nothing else changes",
+   "reader": "the build's own report: the head draw's indices equal byte for byte; every accessor of the file but the head draw's POSITION equal; no point outside the strips' points (and the points at their places) moved; triangles 0 added, 0 taken out",
+   "atMost": 0,
+   "mine": true
+  }
+ ],
+ "ifMet": "a two-lot sheet with a copy of F3 and one null row through the clerk, the key to the lead alone",
+ "ifThePlacesAloneCannotBringTheFoldsTo0": "said with the print; the re-cut proposed as a second trial"
+}
