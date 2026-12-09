@@ -1,0 +1,290 @@
+{
+ "sheet": "donnie_mouth_laughs_peak_and_closed_smile_film_and_rough_setCamera_26.3_and_70_from_the_seat_two_files_by_an_even_lot.png",
+ "sheetSha256": "98b31995487d26d4be6058d097355316f9ea69f2b05c11b6c35eeabd1328c078",
+ "theLotWasDrawnTimes": 1,
+ "tallyOfTheRowsThatAreNotNullKindByPlace": {
+  "standing": {
+   "place 1": 7,
+   "place 2": 5
+  },
+  "h1b": {
+   "place 2": 7,
+   "place 1": 5
+  }
+ },
+ "rows": [
+  {
+   "row": 1,
+   "says": "film, the laugh's peak, setCamera 26.3, the camera at the seat, close, 1 to 1",
+   "null": false,
+   "cellsFromLeftToRightAfterTheLeftPicture": [
+    {
+     "cell": 1,
+     "kind": "standing",
+     "still": "w7F.film.laugh.png",
+     "stillSha256": "130a8e1c2bd7177103c786b1a28a498a47aef5517dc6c72d3f2a76fc1a73e5d8",
+     "headSha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de"
+    },
+    {
+     "cell": 2,
+     "kind": "h1b",
+     "still": "h1bF.film.laugh.png",
+     "stillSha256": "69a82bce8de19aa4bc9b2ea3ad2652aec414ce66128d0d5fd29aa18c5b27f3e1",
+     "headSha256": "4f72633e4b74c8baf226711763a61c4ced8cf5acfab0cf2a62d04037770d91e4"
+    }
+   ]
+  },
+  {
+   "row": 2,
+   "says": "rough, the laugh's peak, setCamera 26.3, the camera at the seat, close, 1 to 1",
+   "null": false,
+   "cellsFromLeftToRightAfterTheLeftPicture": [
+    {
+     "cell": 1,
+     "kind": "h1b",
+     "still": "h1bF.rough.laugh.png",
+     "stillSha256": "1a06bed1ac9012b7dea0a5f8c1e5358b79ac2127eeafc53ff5d3c0bf5cf40903",
+     "headSha256": "c1edb24bf0eb89c3a589741c5338d993963fe36e529ca6744ba4fe44f7aafeec"
+    },
+    {
+     "cell": 2,
+     "kind": "standing",
+     "still": "w7F.rough.laugh.png",
+     "stillSha256": "3f468b65a60f2ab063cf5c5b280da92dd5d496b1df5a525e5a714f4ee69793ed",
+     "headSha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a"
+    }
+   ]
+  },
+  {
+   "row": 3,
+   "says": "film, the closed smile, setCamera 26.3, the camera at the seat, close, 1 to 1",
+   "null": false,
+   "cellsFromLeftToRightAfterTheLeftPicture": [
+    {
+     "cell": 1,
+     "kind": "standing",
+     "still": "w7F.film.smile.png",
+     "stillSha256": "7990c9af6f77d6be2fc84eb91af5a019813ff9a33ff8099579bf7a173b5895ab",
+     "headSha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de"
+    },
+    {
+     "cell": 2,
+     "kind": "h1b",
+     "still": "h1bF.film.smile.png",
+     "stillSha256": "a1ef6d7aad7788022b8b1c2bf1a397ee69d3056cd639b3982e595011b330d80a",
+     "headSha256": "4f72633e4b74c8baf226711763a61c4ced8cf5acfab0cf2a62d04037770d91e4"
+    }
+   ]
+  },
+  {
+   "row": 4,
+   "says": "rough, the closed smile, setCamera 26.3, the camera at the seat, close, 1 to 1",
+   "null": false,
+   "cellsFromLeftToRightAfterTheLeftPicture": [
+    {
+     "cell": 1,
+     "kind": "h1b",
+     "still": "h1bF.rough.smile.png",
+     "stillSha256": "a55a4fdda62a148d80613fe2586d9db1ab8e1f4055d4f1f731a42d5a01c6a389",
+     "headSha256": "c1edb24bf0eb89c3a589741c5338d993963fe36e529ca6744ba4fe44f7aafeec"
+    },
+    {
+     "cell": 2,
+     "kind": "standing",
+     "still": "w7F.rough.smile.png",
+     "stillSha256": "6ab93ab6055dcc475d71acfde59fb9c2f73b158b79474d6f299aaef000c6f820",
+     "headSha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a"
+    }
+   ]
+  },
+  {
+   "row": 5,
+   "says": "film, the laugh's peak, setCamera 70, the camera at the seat, 1 to 1",
+   "null": false,
+   "cellsFromLeftToRightAfterTheLeftPicture": [
+    {
+     "cell": 1,
+     "kind": "h1b",
+     "still": "h1bF.film.laugh.70.png",
+     "stillSha256": "10ffd3d1f4f23396b05e84cf19bce1cfc49f66ab3efd30e0bba64b595b0c6b6c",
+     "headSha256": "4f72633e4b74c8baf226711763a61c4ced8cf5acfab0cf2a62d04037770d91e4"
+    },
+    {
+     "cell": 2,
+     "kind": "standing",
+     "still": "w7F.film.laugh.70.png",
+     "stillSha256": "48e4087f560b4b18763db4b0b62d29bbe6a35d138b06523ebbf1b18890559c92",
+     "headSha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de"
+    }
+   ]
+  },
+  {
+   "row": 6,
+   "says": "film, the laugh's peak, setCamera 70, the camera at the seat, every px 3 by 3",
+   "null": false,
+   "cellsFromLeftToRightAfterTheLeftPicture": [
+    {
+     "cell": 1,
+     "kind": "standing",
+     "still": "w7F.film.laugh.70.png",
+     "stillSha256": "48e4087f560b4b18763db4b0b62d29bbe6a35d138b06523ebbf1b18890559c92",
+     "headSha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de"
+    },
+    {
+     "cell": 2,
+     "kind": "h1b",
+     "still": "h1bF.film.laugh.70.png",
+     "stillSha256": "10ffd3d1f4f23396b05e84cf19bce1cfc49f66ab3efd30e0bba64b595b0c6b6c",
+     "headSha256": "4f72633e4b74c8baf226711763a61c4ced8cf5acfab0cf2a62d04037770d91e4"
+    }
+   ]
+  },
+  {
+   "row": 7,
+   "says": "rough, the laugh's peak, setCamera 70, the camera at the seat, 1 to 1",
+   "null": false,
+   "cellsFromLeftToRightAfterTheLeftPicture": [
+    {
+     "cell": 1,
+     "kind": "standing",
+     "still": "w7F.rough.laugh.70.png",
+     "stillSha256": "19bfe16182eee48a23ce375943a70c6c00cf407100257e57092c427b6563daca",
+     "headSha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a"
+    },
+    {
+     "cell": 2,
+     "kind": "h1b",
+     "still": "h1bF.rough.laugh.70.png",
+     "stillSha256": "e43f3216a36293929ef8d42770dcd80ce2b894ddbde93d22370859d4e9231990",
+     "headSha256": "c1edb24bf0eb89c3a589741c5338d993963fe36e529ca6744ba4fe44f7aafeec"
+    }
+   ]
+  },
+  {
+   "row": 8,
+   "says": "rough, the laugh's peak, setCamera 70, the camera at the seat, every px 3 by 3",
+   "null": false,
+   "cellsFromLeftToRightAfterTheLeftPicture": [
+    {
+     "cell": 1,
+     "kind": "h1b",
+     "still": "h1bF.rough.laugh.70.png",
+     "stillSha256": "e43f3216a36293929ef8d42770dcd80ce2b894ddbde93d22370859d4e9231990",
+     "headSha256": "c1edb24bf0eb89c3a589741c5338d993963fe36e529ca6744ba4fe44f7aafeec"
+    },
+    {
+     "cell": 2,
+     "kind": "standing",
+     "still": "w7F.rough.laugh.70.png",
+     "stillSha256": "19bfe16182eee48a23ce375943a70c6c00cf407100257e57092c427b6563daca",
+     "headSha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a"
+    }
+   ]
+  },
+  {
+   "row": 9,
+   "says": "film, the closed smile, setCamera 70, the camera at the seat, 1 to 1",
+   "null": false,
+   "cellsFromLeftToRightAfterTheLeftPicture": [
+    {
+     "cell": 1,
+     "kind": "standing",
+     "still": "w7F.film.smile.70.png",
+     "stillSha256": "e4c94bc864b721f0321504df3078aa7440e4238918495e31b46cc9bacdfca8dc",
+     "headSha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de"
+    },
+    {
+     "cell": 2,
+     "kind": "h1b",
+     "still": "h1bF.film.smile.70.png",
+     "stillSha256": "07fbe610f4b846c8743a6731f57b36b6fede62fdd0394c370a97d11f4416f814",
+     "headSha256": "4f72633e4b74c8baf226711763a61c4ced8cf5acfab0cf2a62d04037770d91e4"
+    }
+   ]
+  },
+  {
+   "row": 10,
+   "says": "film, the closed smile, setCamera 70, the camera at the seat, every px 3 by 3",
+   "null": false,
+   "cellsFromLeftToRightAfterTheLeftPicture": [
+    {
+     "cell": 1,
+     "kind": "standing",
+     "still": "w7F.film.smile.70.png",
+     "stillSha256": "e4c94bc864b721f0321504df3078aa7440e4238918495e31b46cc9bacdfca8dc",
+     "headSha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de"
+    },
+    {
+     "cell": 2,
+     "kind": "h1b",
+     "still": "h1bF.film.smile.70.png",
+     "stillSha256": "07fbe610f4b846c8743a6731f57b36b6fede62fdd0394c370a97d11f4416f814",
+     "headSha256": "4f72633e4b74c8baf226711763a61c4ced8cf5acfab0cf2a62d04037770d91e4"
+    }
+   ]
+  },
+  {
+   "row": 11,
+   "says": "film, the laugh's peak, setCamera 26.3, the camera at the seat, close, 1 to 1",
+   "null": true,
+   "cellsFromLeftToRightAfterTheLeftPicture": [
+    {
+     "cell": 1,
+     "kind": "standingAgain",
+     "still": "w7F.film.laugh.png",
+     "stillSha256": "130a8e1c2bd7177103c786b1a28a498a47aef5517dc6c72d3f2a76fc1a73e5d8",
+     "headSha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de"
+    },
+    {
+     "cell": 2,
+     "kind": "standing",
+     "still": "w7F.film.laugh.png",
+     "stillSha256": "130a8e1c2bd7177103c786b1a28a498a47aef5517dc6c72d3f2a76fc1a73e5d8",
+     "headSha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de"
+    }
+   ]
+  },
+  {
+   "row": 12,
+   "says": "rough, the closed smile, setCamera 70, the camera at the seat, 1 to 1",
+   "null": false,
+   "cellsFromLeftToRightAfterTheLeftPicture": [
+    {
+     "cell": 1,
+     "kind": "standing",
+     "still": "w7F.rough.smile.70.png",
+     "stillSha256": "2a7320d2f31839ce909a10e88c7d5c7c01ef8c595b4c3a5f3deeba34bdc7a256",
+     "headSha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a"
+    },
+    {
+     "cell": 2,
+     "kind": "h1b",
+     "still": "h1bF.rough.smile.70.png",
+     "stillSha256": "c559ce598ab10f49e5dd5436f8a0e02f22b0efe0c3605147787c9736fad44849",
+     "headSha256": "c1edb24bf0eb89c3a589741c5338d993963fe36e529ca6744ba4fe44f7aafeec"
+    }
+   ]
+  },
+  {
+   "row": 13,
+   "says": "rough, the closed smile, setCamera 70, the camera at the seat, every px 3 by 3",
+   "null": false,
+   "cellsFromLeftToRightAfterTheLeftPicture": [
+    {
+     "cell": 1,
+     "kind": "h1b",
+     "still": "h1bF.rough.smile.70.png",
+     "stillSha256": "c559ce598ab10f49e5dd5436f8a0e02f22b0efe0c3605147787c9736fad44849",
+     "headSha256": "c1edb24bf0eb89c3a589741c5338d993963fe36e529ca6744ba4fe44f7aafeec"
+    },
+    {
+     "cell": 2,
+     "kind": "standing",
+     "still": "w7F.rough.smile.70.png",
+     "stillSha256": "2a7320d2f31839ce909a10e88c7d5c7c01ef8c595b4c3a5f3deeba34bdc7a256",
+     "headSha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a"
+    }
+   ]
+  }
+ ]
+}

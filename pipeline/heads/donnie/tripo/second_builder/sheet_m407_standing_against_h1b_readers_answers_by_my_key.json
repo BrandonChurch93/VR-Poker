@@ -1,0 +1,224 @@
+{
+ "says": "Sheet m407 (the standing pair against h1b, by an even lot, one null row; B4934, B4980): what the two blind readers wrote, read by my key. Their words are STATED by them; the hashes are MEASURED by me. No verdict here: the placing is the lead's word.",
+ "sheetSha256": "98b31995487d26d4be6058d097355316f9ea69f2b05c11b6c35eeabd1328c078",
+ "keyByMe": {
+  "row 1 film laugh close": "standing, h1b",
+  "row 2 rough laugh close": "h1b, standing",
+  "row 3 film closed smile close": "standing, h1b",
+  "row 4 rough closed smile close": "h1b, standing",
+  "row 5 film laugh 70 1x": "h1b, standing",
+  "row 6 film laugh 70 3x": "standing, h1b",
+  "row 7 rough laugh 70 1x": "standing, h1b",
+  "row 8 rough laugh 70 3x": "h1b, standing",
+  "row 9 film closed smile 70 1x": "standing, h1b",
+  "row 10 film closed smile 70 3x": "standing, h1b",
+  "row 11": "NULL: standing, standing",
+  "row 12 rough closed smile 70 1x": "standing, h1b",
+  "row 13 rough closed smile 70 3x": "h1b, standing"
+ },
+ "answers": {
+  "x2": {
+   "bytes": 121600,
+   "sha256": "de5c6cc7a205c5569a1f435724ef78e27f88f63f74d1f4611d4a569605aebd11"
+  },
+  "ka7": {
+   "bytes": 119595,
+   "sha256": "30994f5fb05da36e4ad5ca3f553d707ce72820fe7ace11fb03a021076970f53c"
+  }
+ },
+ "x2Stated": {
+  "closedRowsSeenFewerSpecksOnTheLine": {
+   "row 3": "cell 2",
+   "row 4": "cell 1",
+   "row 9": "no difference seen",
+   "row 10": "cell 2, slight",
+   "row 12": "no difference seen",
+   "row 13": "cell 1, slight"
+  },
+  "closedRowsTeethTonePxOnTheLineCell1Cell2": {
+   "row 3": [
+    92,
+    2
+   ],
+   "row 4": [
+    0,
+    118
+   ],
+   "row 9": [
+    5,
+    0
+   ],
+   "row 10 (px of blocks)": [
+    45,
+    0
+   ],
+   "row 12": [
+    8,
+    0
+   ],
+   "row 13 (px of blocks)": [
+    0,
+    72
+   ]
+  },
+  "openRowsSeenNearerTheCopy": {
+   "row 1": "cell 2, by little",
+   "row 2": "cell 2",
+   "row 5": "no difference seen",
+   "row 6": "cannot tell (the band may be a little fuller in cell 1)",
+   "row 7": "no difference seen",
+   "row 8": "cell 2",
+   "row 11": "no difference seen; no px differs"
+  },
+  "openRowsMeasuredNearerTheCopyAreaHeightLum": {
+   "row 1": [
+    2,
+    2,
+    2
+   ],
+   "row 2": [
+    2,
+    2,
+    1
+   ],
+   "row 5": [
+    1,
+    1,
+    2
+   ],
+   "row 6": [
+    2,
+    2,
+    1
+   ],
+   "row 7": [
+    1,
+    2,
+    2
+   ],
+   "row 8": [
+    2,
+    1,
+    1
+   ]
+  },
+  "whatDoesNotBelongThatOneCellAloneHas": [
+   "h1: row 3 cell 1 and row 4 cell 2: a thin pale streak of the teeth's tone on the line of the closed lips; the other cell does not show it",
+   "h3: row 2 cell 1 and row 8 cell 1: the lower teeth are all but gone, a broken pale thread on the lower lip's edge with the mouth's dark straight over it; cell 2 shows a thin row there",
+   "h6: row 10 cell 1 and row 13 cell 2: a few pale blocks on the closed lips' line (slight)"
+  ],
+  "awayFromTheMouth": "in no row does any px differ between 1 and 2 away from the mouth"
+ },
+ "ka7Stated": {
+  "closedRowsSeenFewerSpecksOnTheLine": {
+   "row 3": "cell 2 if the paler rim under cell 1's line is counted, else no difference seen",
+   "row 4": "cell 1",
+   "row 9": "no difference seen",
+   "row 10": "no difference seen",
+   "row 12": "no difference seen",
+   "row 13": "cell 1"
+  },
+  "closedRowsToothColouredPxOnTheLineTheOneCellAgainstTheOther": {
+   "row 4 cell 2": [
+    203,
+    36
+   ],
+   "row 13 cell 2 (blocks)": [
+    25,
+    4
+   ],
+   "row 3 cell 1": [
+    118,
+    29
+   ],
+   "row 12 cell 1": [
+    25,
+    4
+   ],
+   "rows 9 and 10 cell 1": [
+    7,
+    3
+   ]
+  },
+  "openRowsSeenNearerTheCopy": {
+   "row 1": "cell 2, by a little",
+   "row 2": "cannot tell",
+   "row 5": "no difference seen",
+   "row 6": "cell 2, by a little",
+   "row 7": "no difference seen",
+   "row 8": "cannot tell",
+   "row 11": "no difference seen; the same px for px"
+  },
+  "openRowsLowerTeethsHeightOverWCell1Cell2": {
+   "the copy": 0.039,
+   "row 1": [
+    0.054,
+    0.046
+   ],
+   "row 2": [
+    0.048,
+    0.061
+   ],
+   "row 5": [
+    0.05,
+    0.064
+   ],
+   "row 6": [
+    0.064,
+    0.05
+   ],
+   "row 7": [
+    0.068,
+    0.054
+   ],
+   "row 8": [
+    0.054,
+    0.068
+   ],
+   "row 11": [
+    0.054,
+    0.054
+   ]
+  },
+  "openRowsLowerTeethsPxCell1Cell2": {
+   "row 1": [
+    555,
+    448
+   ],
+   "row 2": [
+    480,
+    606
+   ],
+   "row 5": [
+    50,
+    67
+   ],
+   "row 6 (blocks)": [
+    67,
+    50
+   ],
+   "row 7": [
+    62,
+    47
+   ],
+   "row 8 (blocks)": [
+    47,
+    62
+   ],
+   "row 11": [
+    555,
+    555
+   ]
+  },
+  "said": "in every open row either cell stands much further from the copy than 1 stands from 2; every cell's ratio is over the copy's",
+  "awayFromTheMouth": "in no row does any px differ between 1 and 2 outside the mouth's box"
+ },
+ "byMyKey": {
+  "the null row 11": "both readers: no difference",
+  "film, closed smile (rows 3, 9, 10)": "the tooth-toned px on the line are counted in the standing's cell by both readers in all three rows; seen: x2 names h1b's cell the one with fewer at rows 3 and 10, ka7 at row 3 (if the paler rim is counted); row 9 (70, 1 to 1): no difference seen by either",
+  "rough, closed smile (rows 4, 12, 13)": "the tooth-toned px on the line are counted in the standing's cell by both readers in all three rows; seen: both readers name h1b's cell the one with fewer at rows 4 and 13; row 12 (70, 1 to 1): no difference seen by either",
+  "film, the laugh (rows 1, 5, 6)": "row 1: both readers name h1b's cell nearer the copy, by little; row 6: ka7 names h1b's cell by a little, x2 cannot tell; row 5 (70, 1 to 1): no difference seen by either",
+  "rough, the laugh (rows 2, 7, 8)": "rows 2 and 8: x2 names the STANDING's cell nearer the copy and names h1b's cell's lower teeth 'all but gone' as a thing that does not belong (h3); ka7 cannot tell (and counts the lower teeth's height over W nearer his copy's 0.039 in h1b's cell: 0.048 against 0.061, 0.054 against 0.068); row 7 (70, 1 to 1): no difference seen by either",
+  "against B4920 (3)": "by x2, h1b rough reads under the standing rough at the laugh's lower teeth (rows 2 and 8)"
+ }
+}

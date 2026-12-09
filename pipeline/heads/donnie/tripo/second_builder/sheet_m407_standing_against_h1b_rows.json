@@ -1,0 +1,328 @@
+[
+ {
+  "says": "film, the laugh's peak, setCamera 26.3, the camera at the seat, close, 1 to 1",
+  "box": [
+   650,
+   440,
+   950,
+   680
+  ],
+  "times": 1,
+  "face": "laugh",
+  "left": {
+   "still": "/tmp/ap/F3.png",
+   "box": [
+    1650,
+    400,
+    1950,
+    640
+   ],
+   "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot"
+  },
+  "cells": {
+   "standing": "/dev/shm/rr3/w/w7F.film.laugh.png",
+   "h1b": "/dev/shm/rr3/w/h1bF.film.laugh.png"
+  }
+ },
+ {
+  "says": "rough, the laugh's peak, setCamera 26.3, the camera at the seat, close, 1 to 1",
+  "box": [
+   650,
+   440,
+   950,
+   680
+  ],
+  "times": 1,
+  "face": "laugh",
+  "left": {
+   "still": "/tmp/ap/F3.png",
+   "box": [
+    1650,
+    400,
+    1950,
+    640
+   ],
+   "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot"
+  },
+  "cells": {
+   "standing": "/dev/shm/rr3/w/w7F.rough.laugh.png",
+   "h1b": "/dev/shm/rr3/w/h1bF.rough.laugh.png"
+  }
+ },
+ {
+  "says": "film, the closed smile, setCamera 26.3, the camera at the seat, close, 1 to 1",
+  "box": [
+   650,
+   440,
+   950,
+   680
+  ],
+  "times": 1,
+  "face": "smile",
+  "left": {
+   "still": "/tmp/ap/F3.png",
+   "box": [
+    1650,
+    400,
+    1950,
+    640
+   ],
+   "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot"
+  },
+  "cells": {
+   "standing": "/dev/shm/rr3/w/w7F.film.smile.png",
+   "h1b": "/dev/shm/rr3/w/h1bF.film.smile.png"
+  }
+ },
+ {
+  "says": "rough, the closed smile, setCamera 26.3, the camera at the seat, close, 1 to 1",
+  "box": [
+   650,
+   440,
+   950,
+   680
+  ],
+  "times": 1,
+  "face": "smile",
+  "left": {
+   "still": "/tmp/ap/F3.png",
+   "box": [
+    1650,
+    400,
+    1950,
+    640
+   ],
+   "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot"
+  },
+  "cells": {
+   "standing": "/dev/shm/rr3/w/w7F.rough.smile.png",
+   "h1b": "/dev/shm/rr3/w/h1bF.rough.smile.png"
+  }
+ },
+ {
+  "says": "film, the laugh's peak, setCamera 70, the camera at the seat, 1 to 1",
+  "box": [
+   657,
+   330,
+   957,
+   570
+  ],
+  "times": 1,
+  "face": "laugh",
+  "left": {
+   "still": "/tmp/ap/F3.png",
+   "box": [
+    1650,
+    400,
+    1950,
+    640
+   ],
+   "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot"
+  },
+  "cells": {
+   "standing": "/dev/shm/rr3/w/w7F.film.laugh.70.png",
+   "h1b": "/dev/shm/rr3/w/h1bF.film.laugh.70.png"
+  }
+ },
+ {
+  "says": "film, the laugh's peak, setCamera 70, the camera at the seat, every px 3 by 3",
+  "box": [
+   757,
+   440,
+   857,
+   520
+  ],
+  "times": 3,
+  "face": "laugh",
+  "left": {
+   "still": "/tmp/ap/F3.png",
+   "box": [
+    1650,
+    400,
+    1950,
+    640
+   ],
+   "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot"
+  },
+  "cells": {
+   "standing": "/dev/shm/rr3/w/w7F.film.laugh.70.png",
+   "h1b": "/dev/shm/rr3/w/h1bF.film.laugh.70.png"
+  }
+ },
+ {
+  "says": "rough, the laugh's peak, setCamera 70, the camera at the seat, 1 to 1",
+  "box": [
+   657,
+   330,
+   957,
+   570
+  ],
+  "times": 1,
+  "face": "laugh",
+  "left": {
+   "still": "/tmp/ap/F3.png",
+   "box": [
+    1650,
+    400,
+    1950,
+    640
+   ],
+   "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot"
+  },
+  "cells": {
+   "standing": "/dev/shm/rr3/w/w7F.rough.laugh.70.png",
+   "h1b": "/dev/shm/rr3/w/h1bF.rough.laugh.70.png"
+  }
+ },
+ {
+  "says": "rough, the laugh's peak, setCamera 70, the camera at the seat, every px 3 by 3",
+  "box": [
+   757,
+   440,
+   857,
+   520
+  ],
+  "times": 3,
+  "face": "laugh",
+  "left": {
+   "still": "/tmp/ap/F3.png",
+   "box": [
+    1650,
+    400,
+    1950,
+    640
+   ],
+   "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot"
+  },
+  "cells": {
+   "standing": "/dev/shm/rr3/w/w7F.rough.laugh.70.png",
+   "h1b": "/dev/shm/rr3/w/h1bF.rough.laugh.70.png"
+  }
+ },
+ {
+  "says": "film, the closed smile, setCamera 70, the camera at the seat, 1 to 1",
+  "box": [
+   657,
+   330,
+   957,
+   570
+  ],
+  "times": 1,
+  "face": "smile",
+  "left": {
+   "still": "/tmp/ap/F3.png",
+   "box": [
+    1650,
+    400,
+    1950,
+    640
+   ],
+   "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot"
+  },
+  "cells": {
+   "standing": "/dev/shm/rr3/w/w7F.film.smile.70.png",
+   "h1b": "/dev/shm/rr3/w/h1bF.film.smile.70.png"
+  }
+ },
+ {
+  "says": "film, the closed smile, setCamera 70, the camera at the seat, every px 3 by 3",
+  "box": [
+   757,
+   440,
+   857,
+   520
+  ],
+  "times": 3,
+  "face": "smile",
+  "left": {
+   "still": "/tmp/ap/F3.png",
+   "box": [
+    1650,
+    400,
+    1950,
+    640
+   ],
+   "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot"
+  },
+  "cells": {
+   "standing": "/dev/shm/rr3/w/w7F.film.smile.70.png",
+   "h1b": "/dev/shm/rr3/w/h1bF.film.smile.70.png"
+  }
+ },
+ {
+  "says": "rough, the closed smile, setCamera 70, the camera at the seat, 1 to 1",
+  "box": [
+   657,
+   330,
+   957,
+   570
+  ],
+  "times": 1,
+  "face": "smile",
+  "left": {
+   "still": "/tmp/ap/F3.png",
+   "box": [
+    1650,
+    400,
+    1950,
+    640
+   ],
+   "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot"
+  },
+  "cells": {
+   "standing": "/dev/shm/rr3/w/w7F.rough.smile.70.png",
+   "h1b": "/dev/shm/rr3/w/h1bF.rough.smile.70.png"
+  }
+ },
+ {
+  "says": "rough, the closed smile, setCamera 70, the camera at the seat, every px 3 by 3",
+  "box": [
+   757,
+   440,
+   857,
+   520
+  ],
+  "times": 3,
+  "face": "smile",
+  "left": {
+   "still": "/tmp/ap/F3.png",
+   "box": [
+    1650,
+    400,
+    1950,
+    640
+   ],
+   "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot"
+  },
+  "cells": {
+   "standing": "/dev/shm/rr3/w/w7F.rough.smile.70.png",
+   "h1b": "/dev/shm/rr3/w/h1bF.rough.smile.70.png"
+  }
+ },
+ {
+  "says": "film, the laugh's peak, setCamera 26.3, the camera at the seat, close, 1 to 1",
+  "box": [
+   650,
+   440,
+   950,
+   680
+  ],
+  "times": 1,
+  "face": "laugh",
+  "left": {
+   "still": "/tmp/ap/F3.png",
+   "box": [
+    1650,
+    400,
+    1950,
+    640
+   ],
+   "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot"
+  },
+  "null": true,
+  "cells": {
+   "standing": "/dev/shm/rr3/w/w7F.film.laugh.png",
+   "standingAgain": "/dev/shm/rr3/w/w7F.film.laugh.png"
+  }
+ }
+]
