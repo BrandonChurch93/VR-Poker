@@ -13,7 +13,7 @@ import { pathAt, pathEnd, wayLeftOf, wayShareOf } from "./cards";
 import { hyp2 } from "./hyp";
 import { kindOf, qLying, yawOf } from "./kinds";
 import type { ManName } from "../../game/events";
-import { aloneSteps, handStepsOf, hasGiver, landingTickOf, moveOf, placeOnMove, namedTouchOf, waitingForHisAction, type HandMove, type HandSteps, type MovePart } from "./handsteps";
+import { aloneSteps, handStepsOf, hasGiver, landingTickOf, moveOf, placeOnMove, namedTouchOf, waitingForHisAction, STEPS, type HandMove, type HandSteps, type MovePart } from "./handsteps";
 
 const fin = (v: unknown, fallback = 0): number => {
   const n = Number(v);
@@ -179,8 +179,12 @@ const ROAD = {
   clearM: 0.0005,
   /** A lying stack this near the going stack's outline is passed over too. */
   besideM: 0.001,
-  /** No step of the going stack as drawn is longer than this (under handsteps' `STEPS.stepMostM`). */
-  stepM: 0.058,
+  /**
+   * No step of the going stack as drawn is longer than this: the slide's own longest step
+   * (handsteps' `STEPS.goFirstStepM`, held as drawn by tests/table.touchlate.test.ts). Where the slide goes
+   * at that pace it does not rise at all; it rises as the slide slows.
+   */
+  stepM: STEPS.goFirstStepM,
   /** A way of more ticks than this is left on the line. */
   ticksMost: 600,
 };
