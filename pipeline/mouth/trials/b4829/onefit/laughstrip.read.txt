@@ -1,0 +1,6 @@
+== the control (no turn) film over 3fe18e02b:
+film level: width share 0.343 (bar 0.50 to 0.70), greatest share 0.231 (bar 0.25 to 0.40), median share 0.181; strip 48 of 140 columns
+film seat: width share 0.471 (bar 0.50 to 0.70), greatest share 0.253 (bar 0.25 to 0.40), median share 0.188; strip 66 of 140 columns
+== the fit before (1b57c7d04's pair, over 7396dda57):
+film level: width share 0.514 (bar 0.50 to 0.70), greatest share 0.261 (bar 0.25 to 0.40), median share 0.203; strip 72 of 140 columns
+film seat: width share 0.543 (bar 0.50 to 0.70), greatest share 0.285 (bar 0.25 to 0.40), median share 0.235; strip 76 of 140 columns

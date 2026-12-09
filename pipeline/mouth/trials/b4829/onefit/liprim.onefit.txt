@@ -1,0 +1,7 @@
+unfitted 3fe18e02b film: points in the zone 206 (of them part 0: 188), edges 422, greatest part 2.75 mm, over 3.0 mm: 0; over 2.7: 12
+the one fit film: points in the zone 585 (of them part 0: 128), edges 1466, greatest part 2.83 mm, over 3.0 mm: 0; over 2.7: 11
+unfitted 3fe18e02b rough: points in the zone 246 (of them part 0: 186), edges 518, greatest part 2.75 mm, over 3.0 mm: 0; over 2.7: 22
+the one fit rough: points in the zone 199 (of them part 0: 127), edges 402, greatest part 2.75 mm, over 3.0 mm: 0; over 2.7: 16
+the control (no turn) film: points in the zone 585 (of them part 0: 128), edges 1466, greatest part 3.29 mm, over 3.0 mm: 2; over 2.7: 13
+   edge 25687-25694 parts 3.176 mm: rest (-11.28, -96.74, 36.28) and (-3.96, -95.66, 27.78) mm, parts 4 and 4; jawOpen y -22.047 and -23.751, z -11.078 and -8.644 mm
+   edge 25699-25706 parts 3.292 mm: rest (-3.26, -96.06, 38.88) and (0.80, -94.98, 28.94) mm, parts 4 and 4; jawOpen y -22.616 and -24.520, z -10.958 and -8.300 mm

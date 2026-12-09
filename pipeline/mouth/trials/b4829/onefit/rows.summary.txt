@@ -1,0 +1,59 @@
+Sal's file-read rows (vitest project unit; no browser file) on agent/mouth-inside-fit-b3852 c48b27190, run in the fit's own sparse tree.
+No test file changed. Counts are of the json reporter's rows; a row marked it.fails in a test file is counted by it as passed (b2814 line 186; not mine).
+
+== rows.json: first run
+  head.sal-b2611-brow-clearance.test.ts                      2 of 2 passed
+  head.sal-b2814-l75-lid-split.test.ts                       4 of 5 passed
+      FAILED: 4: Sal l75_new open-eye vs squeeze lower-lid split film: F1.03 open-eye lower lid stays in [-1.0, +0.5] px arch and corners within 1.0 px of d568e754a
+        AssertionError: film R F1.03 archPx: expected -1.669220297858466 to be greater than or equal to -1
+  head.sal-b2889a-laugh-upper-lip.test.ts                    2 of 2 passed
+  head.sal-b2889b-lower-lip-step.test.ts                     2 of 2 passed
+  head.sal-b2936-roll-and-blots.test.ts                      8 of 8 passed
+  head.sal-b2953-scowl-upper-lid.test.ts                     NOT LOADED: Cannot find module '../../pipeline/blender/sal/sal.json' imported from /tmp/wtsr1/src/faces/rest.ts
+  head.sal-b2960-half-blink-slivers.test.ts                  2 of 2 passed
+  head.sal-b2960c-laugh-undereye-patches.test.ts             2 of 2 passed
+  head.sal-b2965-rough-roll-and-lid.test.ts                  3 of 3 passed
+  head.sal-b3004-forehead-unchanged.test.ts                  1 of 1 passed
+  head.sal-b3004-rough-undereye-crease-tone.test.ts          1 of 1 passed
+  head.sal-b3303-lower-lip-dip.test.ts                       2 of 2 passed
+  head.sal-b3384-undereye-ridges.test.ts                     1 of 1 passed
+  head.sal-b4038-laugh-lower-row.test.ts                     3 of 7 passed
+      FAILED: d, no draw) film, level: the strip's width over the upper row's within 0.50 to 0.70 and its greatest height over the upper teeth's within 0.25 to 0.40
+        AssertionError: film level: width share: expected 0.343 to be greater than or equal to 0.5
+      FAILED: rd, no draw) film, seat: the strip's width over the upper row's within 0.50 to 0.70 and its greatest height over the upper teeth's within 0.25 to 0.40
+        AssertionError: film seat: width share: expected 0.471 to be greater than or equal to 0.5
+      FAILED: , no draw) rough, level: the strip's width over the upper row's within 0.50 to 0.70 and its greatest height over the upper teeth's within 0.25 to 0.40
+        AssertionError: rough level: greatest height share: expected 0.207 to be greater than or equal to 0.25
+      FAILED: d, no draw) rough, seat: the strip's width over the upper row's within 0.50 to 0.70 and its greatest height over the upper teeth's within 0.25 to 0.40
+        AssertionError: rough seat: greatest height share: expected 0.226 to be greater than or equal to 0.25
+  head.sal-b4149-lower-lip-crest-fall.test.ts                2 of 2 passed
+  head.sal-b4186-speech-corner.test.ts                       2 of 2 passed
+  scene.sal.lip-rim.test.ts                                  6 of 6 passed
+  scene.sal.lip-seam-parity.test.ts                          NOT LOADED: Cannot find module '../../pipeline/blender/sal/sal.json' imported from /tmp/wtsr1/src/faces/rest.ts
+  scene.sal.mouth-drawn.test.ts                              NOT LOADED: Cannot find module '../../../sound/sounds.json' imported from /tmp/wtsr1/src/scenes/room/room.ts
+  scene.sal.rough-albedo-card.test.ts                        1 of 1 passed
+  scene.sal.rough-cull.test.ts                               1 of 1 passed
+  scene.sal.rough-lid-dots-and-crease.test.ts                3 of 3 passed
+  scene.sal.rough-shape-parity.test.ts                       2 of 2 passed
+
+== rows3.json: rerun after sal.json was laid (b2953, lip-seam-parity)
+  head.sal-b2953-scowl-upper-lid.test.ts                     2 of 2 passed
+  scene.sal.lip-seam-parity.test.ts                          2 of 2 passed
+  scene.sal.mouth-drawn.test.ts                              NOT LOADED: Cannot find module '../../script/lines.json' imported from /tmp/wtsr1/src/talk/data.ts
+
+== rowsm.json: rerun after sound/script/audio lists were laid (mouth-drawn)
+  scene.sal.mouth-drawn.test.ts                              4 of 4 passed
+
+== rows4.json: pipeline.mouth.bytes and faces.sal-
+  faces.sal-card-look.test.ts                                5 of 5 passed
+  faces.sal-laugh-iris.test.ts                               1 of 1 passed
+  faces.sal-laugh-nights.test.ts                             2 of 2 passed
+  faces.sal-laugh-pitch-ease.test.ts                         2 of 2 passed
+  faces.sal-spoken-jaw.test.ts                               NOT RUN here (public/faces not laid); see rows5.json
+  faces.sal-whole-blink.test.ts                              2 of 2 passed
+  pipeline.mouth.bytes.test.ts                               4 of 4 passed
+
+== rows5.json: rerun after public/faces was laid (faces.sal-spoken-jaw)
+  faces.sal-spoken-jaw.test.ts                               1 of 1 passed
+
+TOTAL rows 80: passed 75, failed 5

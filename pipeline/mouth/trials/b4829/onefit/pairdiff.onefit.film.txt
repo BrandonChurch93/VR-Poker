@@ -1,0 +1,29 @@
+PICTURES: cigar_ember_emit 19278 B the same bytes; cigar_ember_base 28308 B the same bytes; cigar_ash_base 20881 B the same bytes; eye_film 9760 B the same bytes; sal_mended_albedo_film 561936 B the same bytes; sal_normal_film 208522 B the same bytes; sal_mr_film 156908 B the same bytes
+   pictures whose bytes differ: 0 of 7; the materials', textures' and samplers' json: the same
+unfitted: points 37534, triangles 51778 (of them 247 that join two parts), shapes 69 (4 with a normals' delta); part 0: 24784 points, 45474 triangles, part 1: 1037 points, 504 triangles, part 2: 1029 points, 504 triangles, part 3: 384 points, 192 triangles, part 4: 2056 points, 835 triangles, part 5: 8244 points, 4022 triangles
+fitted: points 26221, triangles 49288 (of them 0 that join two parts), shapes 70 (70 with a normals' delta); part 0: 23855 points, 45057 triangles, part 1: 804 points, 1452 triangles, part 2: 804 points, 1452 triangles, part 3: 122 points, 240 triangles, part 4: 324 points, 536 triangles, part 5: 312 points, 551 triangles
+shape names only in the fitted: ['sal_laughLowerRow'] ; only in the unfitted: [] ; the shared names in the same order: True
+THE WHOLE SKIN: skin points unfitted 24784 at 23693 places, fitted 23855 at 23304 places
+   unfitted skin points at places the fitted skin has not: 1277: 128 in no triangle of the unfitted file (box x -39.6..91.6 y -93.1..-7.6 z -81.1..54.3 mm); 1149 in its triangles (box x -37.5..38.7 y -89.3..-35.8 z -57.6..56.6 mm)
+   fitted skin points at places the unfitted skin has not: 368 (box x -26.9..33.3 y -85.4..-75.7 z 39.1..56.6 mm)
+   fitted skin points at shared places 23487: with another uv than every unfitted twin 0 (box none); with a normal turned over 0.01 degree 0, greatest 0.00 degrees (box none); with another colour 0; places where the fitted holds fewer twins than the unfitted 16
+   the 69 shared shapes' deltas on those points: points with any delta differing 2, greatest 0.0006 mm, in ['jawOpen (2 points, 0.0006 mm)'] (box x -19.7..19.3 y -76.3..-75.8 z 50.1..51.4 mm); the normals' deltas differ at most 0.000000
+   skin triangles (all three points in the skin and in this box): unfitted 45474, fitted 45057; only in the unfitted 1304 (middles' box x -35.8..37.4 y -88.9..-36.4 z -52.9..56.9 mm); only in the fitted 887 (middles' box x -28.4..35.4 y -88.9..-74.2 z 37.9..56.9 mm)
+THE SKIN OUTSIDE THE MOUTH'S BOX (the box: |x| under 45 mm, y -105 to -15 mm, z over -60 mm): skin points unfitted 21214 at 20663 places, fitted 21208 at 20660 places
+   unfitted skin points at places the fitted skin has not: 4: 4 in no triangle of the unfitted file (box x 90.4..91.6 y -10.9..-7.6 z -81.1..-80.0 mm); 0 in its triangles (box none)
+   fitted skin points at places the unfitted skin has not: 0 (box none)
+   fitted skin points at shared places 21208: with another uv than every unfitted twin 0 (box none); with a normal turned over 0.01 degree 0, greatest 0.00 degrees (box none); with another colour 0; places where the fitted holds fewer twins than the unfitted 2
+   the 69 shared shapes' deltas on those points: points with any delta differing 0, greatest 0.0000 mm, in no shape (box none); the normals' deltas differ at most 0.000000
+   skin triangles (all three points in the skin and in this box): unfitted 39661, fitted 39661; only in the unfitted 0 (middles' box none); only in the fitted 0 (middles' box none)
+THE LEFT (x over 0) BROW'S BOX (the test's box widened by 20 mm each way): skin points unfitted 895 at 891 places, fitted 895 at 891 places
+   unfitted skin points at places the fitted skin has not: 0: 0 in no triangle of the unfitted file (box none); 0 in its triangles (box none)
+   fitted skin points at places the unfitted skin has not: 0 (box none)
+   fitted skin points at shared places 895: with another uv than every unfitted twin 0 (box none); with a normal turned over 0.01 degree 0, greatest 0.00 degrees (box none); with another colour 0; places where the fitted holds fewer twins than the unfitted 0
+   the 69 shared shapes' deltas on those points: points with any delta differing 0, greatest 0.0000 mm, in no shape (box none); the normals' deltas differ at most 0.000000
+   skin triangles (all three points in the skin and in this box): unfitted 1501, fitted 1501; only in the unfitted 0 (middles' box none); only in the fitted 0 (middles' box none)
+THE RIGHT (x under 0) BROW'S BOX (the test's box widened by 20 mm each way): skin points unfitted 912 at 910 places, fitted 912 at 910 places
+   unfitted skin points at places the fitted skin has not: 0: 0 in no triangle of the unfitted file (box none); 0 in its triangles (box none)
+   fitted skin points at places the unfitted skin has not: 0 (box none)
+   fitted skin points at shared places 912: with another uv than every unfitted twin 0 (box none); with a normal turned over 0.01 degree 0, greatest 0.00 degrees (box none); with another colour 0; places where the fitted holds fewer twins than the unfitted 0
+   the 69 shared shapes' deltas on those points: points with any delta differing 0, greatest 0.0000 mm, in no shape (box none); the normals' deltas differ at most 0.000000
+   skin triangles (all three points in the skin and in this box): unfitted 1539, fitted 1539; only in the unfitted 0 (middles' box none); only in the fitted 0 (middles' box none)

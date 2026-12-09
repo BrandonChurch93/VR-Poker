@@ -1,0 +1,49 @@
+B4829 (1) (r3): the fit without the turn (control, sha256 f424835e...) against the ONE fit (c48b27190's film, c2a9f322...). Film, 1,080 px stills, drawn 3:18 AM MT Dec 9.
+/tmp/mouth-proof/sal231/take/parts/mend/of_ctl/sal_film_seat6_F1.03_f124.png
+  against /tmp/mouth-proof/sal231/take/parts/mend/of_fit/sal_film_seat6_F1.03_f124.png
+  size 1080x1080; px differing at all 0; by over 8: 0; greatest difference 0
+  of the px over 8: in the lower gum 0; within 1 px of it 0; elsewhere 0
+    control part skin          0   fit part skin          0
+    control part upper row     0   fit part upper row     0
+    control part lower row     0   fit part lower row     0
+    control part tongue        0   fit part tongue        0
+    control part gums          0   fit part gums          0
+    control part hollow        0   fit part hollow        0
+    no part (mixed edge px) control 0, fit 0
+  parts stills: px whose part differs 0
+/tmp/mouth-proof/sal231/take/parts/mend/of_ctl/sal_film_seat_F1.03_f124.png
+  against /tmp/mouth-proof/sal231/take/parts/mend/of_fit/sal_film_seat_F1.03_f124.png
+  size 1080x1080; px differing at all 0; by over 8: 0; greatest difference 0
+  of the px over 8: in the lower gum 0; within 1 px of it 0; elsewhere 0
+    control part skin          0   fit part skin          0
+    control part upper row     0   fit part upper row     0
+    control part lower row     0   fit part lower row     0
+    control part tongue        0   fit part tongue        0
+    control part gums          0   fit part gums          0
+    control part hollow        0   fit part hollow        0
+    no part (mixed edge px) control 0, fit 0
+  parts stills: px whose part differs 0
+/tmp/mouth-proof/sal231/take/parts/mend/of_ctl/sal_film_seat6_speechWidest.png
+  against /tmp/mouth-proof/sal231/take/parts/mend/of_fit/sal_film_seat6_speechWidest.png
+  size 1080x1080; px differing at all 0; by over 8: 0; greatest difference 0
+  of the px over 8: in the lower gum 0; within 1 px of it 0; elsewhere 0
+    control part skin          0   fit part skin          0
+    control part upper row     0   fit part upper row     0
+    control part lower row     0   fit part lower row     0
+    control part tongue        0   fit part tongue        0
+    control part gums          0   fit part gums          0
+    control part hollow        0   fit part hollow        0
+    no part (mixed edge px) control 0, fit 0
+  parts stills: px whose part differs 0
+/tmp/mouth-proof/sal231/take/parts/mend/of_ctl/sal_film_seat_speechWidest.png
+  against /tmp/mouth-proof/sal231/take/parts/mend/of_fit/sal_film_seat_speechWidest.png
+  size 1080x1080; px differing at all 0; by over 8: 0; greatest difference 0
+  of the px over 8: in the lower gum 0; within 1 px of it 0; elsewhere 0
+    control part skin          0   fit part skin          0
+    control part upper row     0   fit part upper row     0
+    control part lower row     0   fit part lower row     0
+    control part tongue        0   fit part tongue        0
+    control part gums          0   fit part gums          0
+    control part hollow        0   fit part hollow        0
+    no part (mixed edge px) control 0, fit 0
+  parts stills: px whose part differs 0

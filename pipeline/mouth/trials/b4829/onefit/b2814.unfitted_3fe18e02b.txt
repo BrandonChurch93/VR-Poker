@@ -1,0 +1,23 @@
+ RUN  v4.1.12 /tmp/wtsr1
+ ❯  unit  tests/head.sal-b2814-l75-lid-split.test.ts (5 tests | 1 failed) 48ms
+     × film: F1.03 open-eye lower lid stays in [-1.0, +0.5] px arch and corners within 1.0 px of d568e754a 7ms
+     ✓ film: D2.10 f35 squeeze holds >= 9.5 px 3D rim gap (>= 5 px rendered disc) 5ms
+     ✓ rough: F1.03 open-eye lower lid stays in [-1.0, +0.5] px arch and corners within 1.0 px of d568e754a 1ms
+     ✓ rough: D2.10 f35 squeeze holds >= 9.5 px 3D rim gap (>= 5 px rendered disc) 0ms
+     ✓ NOT MET (B2844): at F1.03 frame 124 on film the lower lid line at each eye spreads no more than 0.60 px about its own straight (readers measured 1.42 px at viewer-left eye) 33ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL   unit  tests/head.sal-b2814-l75-lid-split.test.ts > B2814 (1) & B2844: Sal l75_new open-eye vs squeeze lower-lid split > film: F1.03 open-eye lower lid stays in [-1.0, +0.5] px arch and corners within 1.0 px of d568e754a
+AssertionError: film R F1.03 archPx: expected -1.669220297858466 to be greater than or equal to -1
+ ❯ tests/head.sal-b2814-l75-lid-split.test.ts:157:56
+    155|         const cornerDropPx = Math.min(ylo - base.lo, yhi - base.hi) * …
+    156|
+    157|         expect(archPx, `${tier} ${side} F1.03 archPx`).toBeGreaterThan…
+       |                                                        ^
+    158|         expect(archPx, `${tier} ${side} F1.03 archPx`).toBeLessThanOrE…
+    159|         expect(cornerDropPx, `${tier} ${side} F1.03 cornerDropPx`).toB…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed | 1 expected fail (5)
+   Start at  09:56:52
+   Duration  360ms (transform 42ms, setup 0ms, import 143ms, tests 48ms, environment 0ms)
+JSON report written to /tmp/salB/onefit/b2814.U.json
