@@ -1,0 +1,21 @@
+HEAD 78ef994cd95b2b3f28809e3a0307001f78c39417 changes: 0
+COMMAND VRPOKER_AGENT=table_builder_twentyone node /home/user/probes/still-file.paint.mjs --take /home/user/stills/sheet/piles.s1987.t5165.78ef994c.take.json --tier rough --format seatStill --out /home/user/stills/paint/piles.s1987.t5165.78ef994c.paint.rough.png
+START 6:01:19 AM load 1.35 2.37 2.15 2/170 25741 free 4031 MB
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+PAINT top Scene; {"renders":1,"found":1,"patched":1,"compiled":1,"rows":60,"painted":7,"perColour":{"1,0,0":7},"vertexHit":true,"materials":["MeshPhysicalMaterial"]}
+PAINT pile 0 colour (1, 0, 0) 7 stacks: stack.Donnie.14 stack.You.12 stack.You.14 stack.Vince.12 stack.Vince.14 stack.Sal.12 stack.Sal.14
+PAINT stack stack.Donnie.14 pile 0 nth 0 mvSince undefined mvCut undefined take (0.00, 743.00, 0.00) drawn (0.00, 743.00, 0.00) apart 0.00 mm
+PAINT stack stack.You.12 pile 0 nth 4 mvSince undefined mvCut undefined take (-6.25, 767.00, -9.12) drawn (-6.25, 767.00, -9.12) apart 0.00 mm
+PAINT stack stack.You.14 pile 0 nth 3 mvSince undefined mvCut undefined take (-4.50, 761.00, -4.09) drawn (-4.50, 761.00, -4.09) apart 0.00 mm
+PAINT stack stack.Vince.12 pile 0 nth 5 mvSince 5004 mvCut 5092 take (-2.12, 773.00, -5.54) drawn (-2.12, 773.00, -5.54) apart 0.00 mm
+PAINT stack stack.Vince.14 pile 0 nth 1 mvSince undefined mvCut undefined take (-2.00, 749.00, 1.68) drawn (-2.00, 749.00, 1.68) apart 0.00 mm
+PAINT stack stack.Sal.12 pile 0 nth 6 mvSince 5152 mvCut null take (-43.06, 779.00, -57.90) drawn (-279.59, 779.00, -326.53) apart 357.92 mm
+PAINT stack stack.Sal.14 pile 0 nth 2 mvSince undefined mvCut undefined take (-3.66, 755.00, -0.72) drawn (-3.66, 755.00, -0.72) apart 0.00 mm
+frame 0 of 1 of the take /home/user/stills/sheet/piles.s1987.t5165.78ef994c.take.json (sha256 607c902f68fc, start tick 5165), tier rough, 2720x1530, loaded in 5.3 s, drawn in 21.31 s -> /home/user/stills/paint/piles.s1987.t5165.78ef994c.paint.rough.png
+
+real	0m27.744s
+user	0m4.264s
+sys	0m1.518s
+END 6:01:47 AM load 2.33 2.52 2.21 1/166 26020 free 4017 MB
