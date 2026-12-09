@@ -312,6 +312,14 @@ folder's own readings on the standing pair.
   laugh x2 names h1b rough's lower teeth "all but gone" (rows 2,
   8), ka7 cannot tell.
 
+- The upper lip's lower edge at the laugh over the tooth tops at
+  the right, on the pair's film (still x 880 to 919): the head's
+  skin's line, the same in 167 of 167 columns with and without
+  the second mouth's fit (STATED by him, his read of 10:27 AM
+  MT, Dec 9, through the lead's B5195 (3); his px are to come by
+  mail; UNKNOWN to me until read). On this list by name; no
+  trial for it now (B5195 (3)).
+
 ## The far film row at tick 40 (handed by the second mouth)
 
 - tests/world.donnie.fardots, far film clause (b) (the pieces
@@ -399,6 +407,11 @@ folder's own readings on the standing pair.
   0.6). UNKNOWN: how little taken back turns the far row itself.
   No bar moves; the row stays NOT MET by name. Nothing more is
   built on it before the lead's word (B4011 (5)).
+  B5195 (1), 10:35 AM MT, Dec 9: the bars are taken as written;
+  t40a is CLOSED by its own prints; the row stays NOT MET by
+  name with those numbers; no second lever is opened now and no
+  shape is added to the head's list. Told to the second mouth in
+  one line at 10:36 AM.
 
 ## Rows that stay red by name
 
