@@ -1,0 +1,11 @@
+the rest face, film, the seat's eye at 13.3 degrees upright, 1,080 px: VT69 (pair x, the fit's closing on) against VT70's recipe on the head's trial film c11936c4 (closing off, sha256 5fef785b...)
+  vt69: upper row 0 px; lower row 0 px; tongue 0 px; gum 0 px; lining 0 px
+  vt70lc: upper row 0 px; lower row 0 px; tongue 0 px; gum 0 px; lining 0 px
+  px that differ between the two lit stills by more than 8 of 255: 0; by more than 2: 0; the greatest step 0
+  px lighter on vt70lc than on vt69 by more than 40 Lum: 0; darker by more than 40 Lum: 0
+for the size of the draw's own run-to-run step: the laugh, the same two files
+  vt69: upper row 14110 px; lower row 3537 px; tongue 4378 px; gum 0 px; lining 14736 px
+  vt70lc: upper row 14110 px; lower row 3536 px; tongue 4378 px; gum 0 px; lining 14736 px
+  px that differ between the two lit stills by more than 8 of 255: 7; by more than 2: 59; the greatest step 16; box x 373-663 y 568-689
+  px lighter on vt70lc than on vt69 by more than 40 Lum: 0; darker by more than 40 Lum: 0
+  of the px that differ by more than 2: inside the mouth's box (x 440 to 660, y 560 to 640): 0; outside it: 59; their Lum on vt69 median 165, on vt70lc median 161
