@@ -1,10 +1,10 @@
 {
  "note": "The parts register. Made by parts/make-parts.mjs from the planner's data; a row's state, files and history are edited by hand (src/core/CONTRACT.md, section F). Nothing is ever removed.",
- "made": "Dec 5, 2026, 1:47 AM MT",
+ "made": "Dec 8, 2026, 9:06 PM MT",
  "counts": {
-  "rows": 1837,
+  "rows": 1838,
   "byState": {
-   "stand-in": 1793,
+   "stand-in": 1794,
    "built": 44
   },
   "byUnit": {
@@ -16,7 +16,7 @@
    "hands": 27,
    "shop": 38,
    "code": 7,
-   "sound": 783
+   "sound": 784
   },
   "byGroup": {
    "material": 4,
@@ -29,7 +29,7 @@
    "grip": 19,
    "behaviour": 19,
    "code": 7,
-   "sound": 132,
+   "sound": 133,
    "music": 5,
    "voice": 645,
    "mix": 1
@@ -1872,6 +1872,7 @@
   {"id":"sound.voice.H2.07","unit":"sound","group":"voice","what":"Voice file of Donnie's line H2.07","from":"script/lines.json","state":"stand-in","files":[],"standInHash":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","history":[{"state":"stand-in","at":"Dec 2, 2026, 12:56 AM MT","by":"rules_builder"}]},
   {"id":"sound.voice.H2.08","unit":"sound","group":"voice","what":"Voice file of Donnie's line H2.08","from":"script/lines.json","state":"stand-in","files":[],"standInHash":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","history":[{"state":"stand-in","at":"Dec 2, 2026, 12:56 AM MT","by":"rules_builder"}]},
   {"id":"sound.mix","unit":"sound","group":"mix","what":"The mix: live placing and the offline mix of a take","from":"kit/03-METHOD.md, the parts table","state":"stand-in","files":[],"standInHash":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","history":[{"state":"stand-in","at":"Dec 2, 2026, 12:56 AM MT","by":"rules_builder"}]},
-  {"id":"code.made-up-player","unit":"code","group":"code","what":"Code: the made-up player of a night played by name","from":"the lead's ruling B483 (3), Dec 5, 2026","state":"stand-in","files":[],"standInHash":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","history":[{"state":"stand-in","at":"Dec 5, 2026, 1:47 AM MT","by":"whole_game_joiner"}]}
+  {"id":"code.made-up-player","unit":"code","group":"code","what":"Code: the made-up player of a night played by name","from":"the lead's ruling B483 (3), Dec 5, 2026","state":"stand-in","files":[],"standInHash":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","history":[{"state":"stand-in","at":"Dec 5, 2026, 1:47 AM MT","by":"whole_game_joiner"}]},
+  {"id":"sound.table.fingertap","unit":"sound","group":"sound","what":"Sound table.fingertap: each knock of Donnie's drumming (the script's row F1.44, \"drumming on the table with two fingers\"; his business `drum the rail`): one tap on the rail at each of its six knock marks","from":"sound/sounds.json","state":"stand-in","files":[],"standInHash":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","history":[{"state":"stand-in","at":"Dec 8, 2026, 9:06 PM MT","by":"whole_game_joiner"}]}
  ]
 }
