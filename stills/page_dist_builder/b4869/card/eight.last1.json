@@ -1,0 +1,1640 @@
+{
+ "mode": "game",
+ "moments": "last",
+ "folder": "/dist",
+ "w": 2720,
+ "h": 1530,
+ "started": "2026-12-09T10:33:04.215Z",
+ "card": [
+  {
+   "when": "before the browser",
+   "atS": 0.66,
+   "card": {
+    "usedMiB": 4,
+    "totalMiB": 15360
+   }
+  },
+  {
+   "when": "the browser open, no page",
+   "atS": 2.34,
+   "card": {
+    "usedMiB": 32,
+    "totalMiB": 15360
+   }
+  },
+  {
+   "when": "the browser closed",
+   "atS": 35.66,
+   "card": {
+    "usedMiB": 4,
+    "totalMiB": 15360
+   }
+  }
+ ],
+ "browser": "159.0.8154.6",
+ "readyS": 8.49,
+ "drawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+ "at": [
+  {
+   "label": "1 after ready",
+   "atMs": 8539,
+   "libraryCounts": {
+    "geometries": 0,
+    "textures": 0,
+    "programs": 0
+   },
+   "heldBefore": [
+    {
+     "context": 0,
+     "lost": true,
+     "canvas": [
+      0,
+      0
+     ],
+     "textures": 0,
+     "texturesMB": 0,
+     "renderbuffers": 0,
+     "renderbuffersMB": 0,
+     "buffers": 0,
+     "buffersMB": 0,
+     "formatsNotKnownToTheCount": {},
+     "largestTextures": [],
+     "largestRenderbuffers": []
+    },
+    {
+     "context": 1,
+     "lost": false,
+     "canvas": [
+      2720,
+      1530
+     ],
+     "textures": 4,
+     "texturesMB": 0,
+     "renderbuffers": 0,
+     "renderbuffersMB": 0,
+     "buffers": 0,
+     "buffersMB": 0,
+     "formatsNotKnownToTheCount": {},
+     "largestTextures": [
+      [
+       0,
+       1,
+       1,
+       "0x1908"
+      ],
+      [
+       0,
+       1,
+       1,
+       "0x1908"
+      ],
+      [
+       0,
+       1,
+       1,
+       "0x1908"
+      ],
+      [
+       0,
+       1,
+       1,
+       "0x1908"
+      ]
+     ],
+     "largestRenderbuffers": []
+    }
+   ],
+   "card": {
+    "usedMiB": 95,
+    "totalMiB": 15360
+   },
+   "atS": 10.95,
+   "cardAfterTheReads": {
+    "usedMiB": 95,
+    "totalMiB": 15360
+   }
+  },
+  {
+   "label": "2 right before the first still",
+   "atMs": 10121,
+   "libraryCounts": {
+    "geometries": 0,
+    "textures": 0,
+    "programs": 0
+   },
+   "heldBefore": [
+    {
+     "context": 0,
+     "lost": true,
+     "canvas": [
+      0,
+      0
+     ],
+     "textures": 0,
+     "texturesMB": 0,
+     "renderbuffers": 0,
+     "renderbuffersMB": 0,
+     "buffers": 0,
+     "buffersMB": 0,
+     "formatsNotKnownToTheCount": {},
+     "largestTextures": [],
+     "largestRenderbuffers": []
+    },
+    {
+     "context": 1,
+     "lost": false,
+     "canvas": [
+      2720,
+      1530
+     ],
+     "textures": 4,
+     "texturesMB": 0,
+     "renderbuffers": 0,
+     "renderbuffersMB": 0,
+     "buffers": 0,
+     "buffersMB": 0,
+     "formatsNotKnownToTheCount": {},
+     "largestTextures": [
+      [
+       0,
+       1,
+       1,
+       "0x1908"
+      ],
+      [
+       0,
+       1,
+       1,
+       "0x1908"
+      ],
+      [
+       0,
+       1,
+       1,
+       "0x1908"
+      ],
+      [
+       0,
+       1,
+       1,
+       "0x1908"
+      ]
+     ],
+     "largestRenderbuffers": []
+    }
+   ],
+   "card": {
+    "usedMiB": 95,
+    "totalMiB": 15360
+   },
+   "atS": 12.53,
+   "cardAfterTheReads": {
+    "usedMiB": 95,
+    "totalMiB": 15360
+   }
+  },
+  {
+   "label": "3 after the first still",
+   "atMs": 30590,
+   "libraryCounts": {
+    "geometries": 120,
+    "textures": 143,
+    "programs": 102
+   },
+   "heldBefore": [
+    {
+     "context": 0,
+     "lost": true,
+     "canvas": [
+      0,
+      0
+     ],
+     "textures": 0,
+     "texturesMB": 0,
+     "renderbuffers": 0,
+     "renderbuffersMB": 0,
+     "buffers": 0,
+     "buffersMB": 0,
+     "formatsNotKnownToTheCount": {},
+     "largestTextures": [],
+     "largestRenderbuffers": []
+    },
+    {
+     "context": 1,
+     "lost": false,
+     "canvas": [
+      2720,
+      1530
+     ],
+     "textures": 147,
+     "texturesMB": 820.6,
+     "renderbuffers": 1,
+     "renderbuffersMB": 15.9,
+     "buffers": 652,
+     "buffersMB": 36.7,
+     "formatsNotKnownToTheCount": {},
+     "largestTextures": [
+      [
+       69,
+       32768,
+       2,
+       "0x8814"
+      ],
+      [
+       63.5,
+       2720,
+       1530,
+       "0x8814"
+      ],
+      [
+       53.3,
+       4096,
+       2560,
+       "0x8c43"
+      ],
+      [
+       31.8,
+       2720,
+       1530,
+       "0x881a"
+      ],
+      [
+       29.3,
+       28273,
+       1,
+       "0x8814"
+      ],
+      [
+       21.3,
+       2048,
+       2048,
+       "0x8c43"
+      ]
+     ],
+     "largestRenderbuffers": [
+      [
+       15.9,
+       2720,
+       1530,
+       "0x81a6",
+       0
+      ]
+     ]
+    }
+   ],
+   "maps": {
+    "tops": [
+     {
+      "who": "sal",
+      "cast": true,
+      "visible": true,
+      "size": [
+       512,
+       512
+      ],
+      "depthType": 1014,
+      "compare": 515,
+      "tex": [
+       0,
+       157085,
+       105059,
+       14210571,
+       16777153
+      ],
+      "lit": [
+       262144,
+       0
+      ],
+      "copy": [
+       262144,
+       0,
+       0
+      ],
+      "is": "no px 0"
+     },
+     {
+      "who": "vince",
+      "cast": true,
+      "visible": true,
+      "size": [
+       512,
+       512
+      ],
+      "depthType": 1014,
+      "compare": 515,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "copy": [
+       262144,
+       0,
+       0
+      ],
+      "is": "empty (0 at every px)"
+     },
+     {
+      "who": "donnie",
+      "cast": true,
+      "visible": true,
+      "size": [
+       512,
+       512
+      ],
+      "depthType": 1014,
+      "compare": 515,
+      "tex": [
+       0,
+       202656,
+       59488,
+       13670051,
+       16777202
+      ],
+      "lit": [
+       262144,
+       0
+      ],
+      "copy": [
+       262144,
+       0,
+       0
+      ],
+      "is": "no px 0"
+     }
+    ]
+   },
+   "plainInTheGamesContext": {
+    "rows": [
+     {
+      "n": 1,
+      "kind": "three",
+      "size": 512,
+      "status": 36053,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "copy": [
+       262144,
+       0,
+       0
+      ],
+      "set": "alone"
+     },
+     {
+      "n": 3,
+      "kind": "noColour",
+      "size": 512,
+      "status": 36053,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "copy": [
+       262144,
+       0,
+       0
+      ],
+      "set": "alone"
+     },
+     {
+      "n": 5,
+      "kind": "d16",
+      "size": 512,
+      "status": 36053,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "copy": [
+       262144,
+       0,
+       0
+      ],
+      "set": "alone"
+     },
+     {
+      "n": 7,
+      "kind": "d32f",
+      "size": 512,
+      "status": 36053,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "copy": [
+       262144,
+       0,
+       0
+      ],
+      "set": "alone"
+     },
+     {
+      "n": 9,
+      "kind": "d24s8",
+      "size": 512,
+      "status": 36053,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "copy": [
+       262144,
+       0,
+       0
+      ],
+      "set": "alone"
+     },
+     {
+      "n": 11,
+      "kind": "noCompare",
+      "size": 512,
+      "status": 36053,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "copy": [
+       262144,
+       0,
+       0
+      ],
+      "set": "alone"
+     },
+     {
+      "n": 13,
+      "kind": "mutable",
+      "size": 512,
+      "status": 36053,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "copy": [
+       262144,
+       0,
+       0
+      ],
+      "set": "alone"
+     },
+     {
+      "n": 15,
+      "kind": "depthClear",
+      "size": 512,
+      "status": 36053,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "copy": [
+       262144,
+       0,
+       0
+      ],
+      "set": "alone"
+     },
+     {
+      "n": 17,
+      "kind": "three",
+      "size": 512,
+      "status": 36053,
+      "afterClear": [
+       262144,
+       0,
+       0
+      ],
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "copy": [
+       262144,
+       0,
+       0
+      ],
+      "set": "alone, read also between its clear and its draw"
+     },
+     {
+      "n": 19,
+      "kind": "three",
+      "size": 512,
+      "status": 36053,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "set": "3 alive at once"
+     },
+     {
+      "n": 20,
+      "kind": "three",
+      "size": 512,
+      "status": 36053,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "set": "3 alive at once"
+     },
+     {
+      "n": 21,
+      "kind": "three",
+      "size": 512,
+      "status": 36053,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "set": "3 alive at once"
+     },
+     {
+      "n": 22,
+      "kind": "three",
+      "size": 512,
+      "status": 36053,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "set": "8 alive at once"
+     },
+     {
+      "n": 23,
+      "kind": "three",
+      "size": 512,
+      "status": 36053,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "set": "8 alive at once"
+     },
+     {
+      "n": 24,
+      "kind": "three",
+      "size": 512,
+      "status": 36053,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "set": "8 alive at once"
+     },
+     {
+      "n": 25,
+      "kind": "three",
+      "size": 512,
+      "status": 36053,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "set": "8 alive at once"
+     },
+     {
+      "n": 26,
+      "kind": "three",
+      "size": 512,
+      "status": 36053,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "set": "8 alive at once"
+     },
+     {
+      "n": 27,
+      "kind": "three",
+      "size": 512,
+      "status": 36053,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "set": "8 alive at once"
+     },
+     {
+      "n": 28,
+      "kind": "three",
+      "size": 512,
+      "status": 36053,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "set": "8 alive at once"
+     },
+     {
+      "n": 29,
+      "kind": "three",
+      "size": 512,
+      "status": 36053,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "set": "8 alive at once"
+     },
+     {
+      "n": 30,
+      "kind": "three",
+      "size": 512,
+      "status": 36053,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "copy": [
+       262144,
+       0,
+       0
+      ],
+      "set": "three, each made at its first pass, sixteen passes"
+     },
+     {
+      "n": 31,
+      "kind": "three",
+      "size": 512,
+      "status": 36053,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "copy": [
+       262144,
+       0,
+       0
+      ],
+      "set": "three, each made at its first pass, sixteen passes"
+     },
+     {
+      "n": 32,
+      "kind": "three",
+      "size": 512,
+      "status": 36053,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "copy": [
+       262144,
+       0,
+       0
+      ],
+      "set": "three, each made at its first pass, sixteen passes"
+     },
+     {
+      "n": 36,
+      "kind": "three",
+      "size": 2048,
+      "status": 36053,
+      "tex": [
+       0,
+       2098176,
+       2096128,
+       8388609,
+       8388609
+      ],
+      "lit": [
+       2098176,
+       0
+      ],
+      "copy": [
+       0,
+       2098176,
+       2096128,
+       8388609,
+       8388609
+      ],
+      "set": "2048 alone"
+     }
+    ],
+    "made": 37,
+    "count": {
+     "pictures": 24,
+     "empty": 23,
+     "right": 1,
+     "other": 0,
+     "litAsked": 23,
+     "litRight": 1,
+     "copies": 13,
+     "copiesSame": 13,
+     "copiesEmpty": 12,
+     "notComplete": 0,
+     "rowErrors": 0,
+     "errorsBefore": [],
+     "errorsAfter": [],
+     "lost": false,
+     "ms": 506,
+     "guard": true
+    }
+   },
+   "plainInASecondContext": {
+    "rows": [
+     {
+      "n": 1,
+      "kind": "three",
+      "size": 512,
+      "status": 36053,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "copy": [
+       262144,
+       0,
+       0
+      ],
+      "set": "alone"
+     },
+     {
+      "n": 3,
+      "kind": "noColour",
+      "size": 512,
+      "status": 36053,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "copy": [
+       262144,
+       0,
+       0
+      ],
+      "set": "alone"
+     },
+     {
+      "n": 5,
+      "kind": "d16",
+      "size": 512,
+      "status": 36053,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "copy": [
+       262144,
+       0,
+       0
+      ],
+      "set": "alone"
+     },
+     {
+      "n": 7,
+      "kind": "d32f",
+      "size": 512,
+      "status": 36053,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "copy": [
+       262144,
+       0,
+       0
+      ],
+      "set": "alone"
+     },
+     {
+      "n": 9,
+      "kind": "d24s8",
+      "size": 512,
+      "status": 36053,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "copy": [
+       262144,
+       0,
+       0
+      ],
+      "set": "alone"
+     },
+     {
+      "n": 11,
+      "kind": "noCompare",
+      "size": 512,
+      "status": 36053,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "copy": [
+       262144,
+       0,
+       0
+      ],
+      "set": "alone"
+     },
+     {
+      "n": 13,
+      "kind": "mutable",
+      "size": 512,
+      "status": 36053,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "copy": [
+       262144,
+       0,
+       0
+      ],
+      "set": "alone"
+     },
+     {
+      "n": 15,
+      "kind": "depthClear",
+      "size": 512,
+      "status": 36053,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "copy": [
+       262144,
+       0,
+       0
+      ],
+      "set": "alone"
+     },
+     {
+      "n": 17,
+      "kind": "three",
+      "size": 512,
+      "status": 36053,
+      "afterClear": [
+       262144,
+       0,
+       0
+      ],
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "copy": [
+       262144,
+       0,
+       0
+      ],
+      "set": "alone, read also between its clear and its draw"
+     },
+     {
+      "n": 19,
+      "kind": "three",
+      "size": 512,
+      "status": 36053,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "set": "3 alive at once"
+     },
+     {
+      "n": 20,
+      "kind": "three",
+      "size": 512,
+      "status": 36053,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "set": "3 alive at once"
+     },
+     {
+      "n": 21,
+      "kind": "three",
+      "size": 512,
+      "status": 36053,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "set": "3 alive at once"
+     },
+     {
+      "n": 22,
+      "kind": "three",
+      "size": 512,
+      "status": 36053,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "set": "8 alive at once"
+     },
+     {
+      "n": 23,
+      "kind": "three",
+      "size": 512,
+      "status": 36053,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "set": "8 alive at once"
+     },
+     {
+      "n": 24,
+      "kind": "three",
+      "size": 512,
+      "status": 36053,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "set": "8 alive at once"
+     },
+     {
+      "n": 25,
+      "kind": "three",
+      "size": 512,
+      "status": 36053,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "set": "8 alive at once"
+     },
+     {
+      "n": 26,
+      "kind": "three",
+      "size": 512,
+      "status": 36053,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "set": "8 alive at once"
+     },
+     {
+      "n": 27,
+      "kind": "three",
+      "size": 512,
+      "status": 36053,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "set": "8 alive at once"
+     },
+     {
+      "n": 28,
+      "kind": "three",
+      "size": 512,
+      "status": 36053,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "set": "8 alive at once"
+     },
+     {
+      "n": 29,
+      "kind": "three",
+      "size": 512,
+      "status": 36053,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "set": "8 alive at once"
+     },
+     {
+      "n": 30,
+      "kind": "three",
+      "size": 512,
+      "status": 36053,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "copy": [
+       262144,
+       0,
+       0
+      ],
+      "set": "three, each made at its first pass, sixteen passes"
+     },
+     {
+      "n": 31,
+      "kind": "three",
+      "size": 512,
+      "status": 36053,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "copy": [
+       262144,
+       0,
+       0
+      ],
+      "set": "three, each made at its first pass, sixteen passes"
+     },
+     {
+      "n": 32,
+      "kind": "three",
+      "size": 512,
+      "status": 36053,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "copy": [
+       262144,
+       0,
+       0
+      ],
+      "set": "three, each made at its first pass, sixteen passes"
+     },
+     {
+      "n": 36,
+      "kind": "three",
+      "size": 2048,
+      "status": 36053,
+      "tex": [
+       0,
+       2098176,
+       2096128,
+       8388609,
+       8388609
+      ],
+      "lit": [
+       2098176,
+       0
+      ],
+      "copy": [
+       0,
+       2098176,
+       2096128,
+       8388609,
+       8388609
+      ],
+      "set": "2048 alone"
+     }
+    ],
+    "made": 37,
+    "count": {
+     "pictures": 24,
+     "empty": 23,
+     "right": 1,
+     "other": 0,
+     "litAsked": 23,
+     "litRight": 1,
+     "copies": 13,
+     "copiesSame": 13,
+     "copiesEmpty": 12,
+     "notComplete": 0,
+     "rowErrors": 0,
+     "errorsBefore": [],
+     "errorsAfter": [],
+     "lost": false,
+     "ms": 498,
+     "guard": false
+    }
+   },
+   "mapsAfterThePlainSets": {
+    "tops": [
+     {
+      "who": "sal",
+      "cast": true,
+      "visible": true,
+      "size": [
+       512,
+       512
+      ],
+      "depthType": 1014,
+      "compare": 515,
+      "tex": [
+       0,
+       157085,
+       105059,
+       14210571,
+       16777153
+      ],
+      "lit": [
+       262144,
+       0
+      ],
+      "copy": [
+       262144,
+       0,
+       0
+      ],
+      "is": "no px 0"
+     },
+     {
+      "who": "vince",
+      "cast": true,
+      "visible": true,
+      "size": [
+       512,
+       512
+      ],
+      "depthType": 1014,
+      "compare": 515,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "copy": [
+       262144,
+       0,
+       0
+      ],
+      "is": "empty (0 at every px)"
+     },
+     {
+      "who": "donnie",
+      "cast": true,
+      "visible": true,
+      "size": [
+       512,
+       512
+      ],
+      "depthType": 1014,
+      "compare": 515,
+      "tex": [
+       0,
+       202656,
+       59488,
+       13670051,
+       16777202
+      ],
+      "lit": [
+       262144,
+       0
+      ],
+      "copy": [
+       262144,
+       0,
+       0
+      ],
+      "is": "no px 0"
+     }
+    ]
+   },
+   "card": {
+    "usedMiB": 1569,
+    "totalMiB": 15360
+   },
+   "atS": 34.21,
+   "cardAfterTheReads": {
+    "usedMiB": 1570,
+    "totalMiB": 15360
+   }
+  },
+  {
+   "label": "4 after a second still",
+   "atMs": 32966,
+   "libraryCounts": {
+    "geometries": 120,
+    "textures": 143,
+    "programs": 102
+   },
+   "heldBefore": [
+    {
+     "context": 0,
+     "lost": true,
+     "canvas": [
+      0,
+      0
+     ],
+     "textures": 0,
+     "texturesMB": 0,
+     "renderbuffers": 0,
+     "renderbuffersMB": 0,
+     "buffers": 0,
+     "buffersMB": 0,
+     "formatsNotKnownToTheCount": {},
+     "largestTextures": [],
+     "largestRenderbuffers": []
+    },
+    {
+     "context": 1,
+     "lost": false,
+     "canvas": [
+      2720,
+      1530
+     ],
+     "textures": 147,
+     "texturesMB": 820.6,
+     "renderbuffers": 1,
+     "renderbuffersMB": 15.9,
+     "buffers": 652,
+     "buffersMB": 36.7,
+     "formatsNotKnownToTheCount": {},
+     "largestTextures": [
+      [
+       69,
+       32768,
+       2,
+       "0x8814"
+      ],
+      [
+       63.5,
+       2720,
+       1530,
+       "0x8814"
+      ],
+      [
+       53.3,
+       4096,
+       2560,
+       "0x8c43"
+      ],
+      [
+       31.8,
+       2720,
+       1530,
+       "0x881a"
+      ],
+      [
+       29.3,
+       28273,
+       1,
+       "0x8814"
+      ],
+      [
+       21.3,
+       2048,
+       2048,
+       "0x8c43"
+      ]
+     ],
+     "largestRenderbuffers": [
+      [
+       15.9,
+       2720,
+       1530,
+       "0x81a6",
+       0
+      ]
+     ]
+    },
+    {
+     "context": 2,
+     "lost": false,
+     "canvas": [
+      64,
+      64
+     ],
+     "textures": 0,
+     "texturesMB": 0,
+     "renderbuffers": 0,
+     "renderbuffersMB": 0,
+     "buffers": 0,
+     "buffersMB": 0,
+     "formatsNotKnownToTheCount": {},
+     "largestTextures": [],
+     "largestRenderbuffers": []
+    }
+   ],
+   "maps": {
+    "tops": [
+     {
+      "who": "sal",
+      "cast": true,
+      "visible": true,
+      "size": [
+       512,
+       512
+      ],
+      "depthType": 1014,
+      "compare": 515,
+      "tex": [
+       0,
+       157085,
+       105059,
+       14210571,
+       16777153
+      ],
+      "lit": [
+       262144,
+       0
+      ],
+      "copy": [
+       262144,
+       0,
+       0
+      ],
+      "is": "no px 0"
+     },
+     {
+      "who": "vince",
+      "cast": true,
+      "visible": true,
+      "size": [
+       512,
+       512
+      ],
+      "depthType": 1014,
+      "compare": 515,
+      "tex": [
+       262144,
+       0,
+       0
+      ],
+      "lit": [
+       0,
+       0
+      ],
+      "copy": [
+       262144,
+       0,
+       0
+      ],
+      "is": "empty (0 at every px)"
+     },
+     {
+      "who": "donnie",
+      "cast": true,
+      "visible": true,
+      "size": [
+       512,
+       512
+      ],
+      "depthType": 1014,
+      "compare": 515,
+      "tex": [
+       0,
+       202656,
+       59488,
+       13670051,
+       16777202
+      ],
+      "lit": [
+       262144,
+       0
+      ],
+      "copy": [
+       262144,
+       0,
+       0
+      ],
+      "is": "no px 0"
+     }
+    ]
+   },
+   "card": {
+    "usedMiB": 1570,
+    "totalMiB": 15360
+   },
+   "atS": 35.43,
+   "cardAfterTheReads": {
+    "usedMiB": 1570,
+    "totalMiB": 15360
+   }
+  }
+ ],
+ "first": {
+  "name": "first",
+  "sha256": "9630ea5497365a3ff2aba57fd6e47858fb45351812dc3c62653aa7e3552b9740",
+  "bytes": 6142110,
+  "drawS": 20.36
+ },
+ "second": {
+  "name": "second",
+  "sha256": "9630ea5497365a3ff2aba57fd6e47858fb45351812dc3c62653aa7e3552b9740",
+  "bytes": 6142110,
+  "drawS": 1.06
+ },
+ "countFault": null,
+ "pageLines": [],
+ "ended": "2026-12-09T10:33:40.000Z",
+ "seconds": 35.78
+}
