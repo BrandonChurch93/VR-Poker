@@ -1,0 +1,65 @@
+{
+ "pose": "the widest speech shape from the seat (seat1, 26.3 degrees upright), night.first, 1280 by 720 still",
+ "pair": {
+  "film": "1bcf299e135658b0c3a112890a797ad29be94d86d26b1ea7eaa3eb17e068fb79",
+  "rough": "ea4569594b0a2a62bd856a6f39cd512c3ea0bae2c374e547730f6b854eaa9fde"
+ },
+ "pairIs": "the recipe of 5ad445c5e over the head pair of 5f43d7ff4 (the first trial's recipe differs from it by the laugh's shape alone)",
+ "film": {
+  "box": [
+   565,
+   578,
+   576,
+   584
+  ],
+  "boxPx": 126,
+  "insidePx": 32,
+  "insideRedPx": 21,
+  "skinPx": 63,
+  "skinRedPx": 1,
+  "redPx": 22,
+  "insideRedMedian": [
+   81,
+   17,
+   12
+  ]
+ },
+ "rough": {
+  "box": [
+   560,
+   585,
+   570,
+   590
+  ],
+  "boxPx": 546,
+  "insidePx": 76,
+  "insideRedPx": 61,
+  "skinPx": 250,
+  "skinRedPx": 1,
+  "redPx": 62,
+  "insideRedMedian": [
+   99,
+   22,
+   16
+  ]
+ },
+ "the line's pair, film (for comparison)": {
+  "box": [
+   565,
+   578,
+   576,
+   584
+  ],
+  "boxPx": 126,
+  "insidePx": 21,
+  "insideRedPx": 15,
+  "skinPx": 82,
+  "skinRedPx": 0,
+  "redPx": 15,
+  "insideRedMedian": [
+   77,
+   17,
+   11
+  ]
+ }
+}

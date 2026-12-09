@@ -1,0 +1,356 @@
+{
+ "pair": {
+  "film": "d2ea45689477e9fdf2f5263ad996b98c6743cbdbfca99f65d1b96cede41b2059",
+  "rough": "82414e3eea3188ed103f29d01a8f38f8e0df73b74eb2fbc3e44e22c4cbd80296"
+ },
+ "copy": {
+  "still": "/tmp/apcopy/F1.png",
+  "stillSha256": "bb137d2b8b30864b535bd3002abfbdac223df0c54fc13c3c3a1e4eae45038dbd",
+  "view": "R",
+  "upperRow": {
+   "x": [
+    211,
+    508
+   ],
+   "width": 298,
+   "px": 7927
+  },
+  "cigarMeetsLip": [
+   458,
+   160
+  ],
+  "strip": {
+   "px": 1053,
+   "x": [
+    280,
+    458
+   ],
+   "endY": 173,
+   "greatestHeight": 11,
+   "tallPart": [
+    333,
+    458
+   ],
+   "last20": [
+    11,
+    11,
+    10,
+    10,
+    10,
+    9,
+    9,
+    9,
+    10,
+    10,
+    9,
+    9,
+    8,
+    8,
+    8,
+    8,
+    6,
+    6,
+    5,
+    6
+   ],
+   "gapPx": 0,
+   "gapOverUpperRowWidth": 0.0,
+   "stepPx": 3,
+   "stepAt": [
+    408,
+    419,
+    162,
+    159
+   ],
+   "stepOverHeight": 0.273,
+   "stepWholeStripPx": 4,
+   "stepWholeStripAt": [
+    301,
+    313,
+    161,
+    165
+   ],
+   "stepWholeStripOverHeight": 0.364
+  }
+ },
+ "film close": {
+  "still": "/tmp/mouth-proof/sal231/take/parts/mend/t1s/sal_film_seat6_F1.03_f124.png",
+  "stillSha256": "202442f312781a37a860afe3c7b7b7330bb29ee20835b99b101de7a6ea450159",
+  "view": "seat6",
+  "upperRow": {
+   "x": [
+    137,
+    413
+   ],
+   "width": 277,
+   "px": 7474
+  },
+  "cigarMeetsLip": [
+   454,
+   174
+  ],
+  "strip": {
+   "px": 907,
+   "x": [
+    208,
+    398
+   ],
+   "endY": 178,
+   "greatestHeight": 14,
+   "tallPart": [
+    313,
+    396
+   ],
+   "last20": [
+    5,
+    6,
+    6,
+    6,
+    6,
+    6,
+    7,
+    7,
+    7,
+    7,
+    7,
+    6,
+    7,
+    7,
+    6,
+    7,
+    6,
+    6,
+    5,
+    5
+   ],
+   "gapPx": 56,
+   "gapOverUpperRowWidth": 0.2022,
+   "stepPx": 11,
+   "stepAt": [
+    362,
+    373,
+    159,
+    170
+   ],
+   "stepOverHeight": 0.786,
+   "stepWholeStripPx": 11,
+   "stepWholeStripAt": [
+    362,
+    373,
+    159,
+    170
+   ],
+   "stepWholeStripOverHeight": 0.786
+  }
+ },
+ "film seat": {
+  "still": "/tmp/mouth-proof/sal231/take/parts/mend/t1s/sal_film_seat_F1.03_f124.png",
+  "stillSha256": "7cd9d6e830c44145be3d5778bd6c09f131c5800f7f7c521413db63f83255970e",
+  "view": "seat",
+  "upperRow": {
+   "x": [
+    88,
+    363
+   ],
+   "width": 276,
+   "px": 7413
+  },
+  "cigarMeetsLip": [
+   398,
+   178
+  ],
+  "strip": {
+   "px": 888,
+   "x": [
+    159,
+    348
+   ],
+   "endY": 176,
+   "greatestHeight": 14,
+   "tallPart": [
+    261,
+    346
+   ],
+   "last20": [
+    5,
+    5,
+    5,
+    6,
+    6,
+    6,
+    6,
+    6,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    6,
+    6,
+    6,
+    6,
+    4,
+    3
+   ],
+   "gapPx": 50,
+   "gapOverUpperRowWidth": 0.1812,
+   "stepPx": 12,
+   "stepAt": [
+    312,
+    324,
+    158,
+    170
+   ],
+   "stepOverHeight": 0.857,
+   "stepWholeStripPx": 12,
+   "stepWholeStripAt": [
+    312,
+    324,
+    158,
+    170
+   ],
+   "stepWholeStripOverHeight": 0.857
+  }
+ },
+ "rough close": {
+  "still": "/tmp/mouth-proof/sal231/take/parts/mend/t1s/sal_rough_seat6_F1.03_f124.png",
+  "stillSha256": "874cf6874fbec33a90c9eb6a589c31a7eb9b316dce03689de15d4385a22e3851",
+  "view": "seat6",
+  "upperRow": {
+   "x": [
+    132,
+    413
+   ],
+   "width": 282,
+   "px": 8469
+  },
+  "cigarMeetsLip": [
+   452,
+   161
+  ],
+  "strip": {
+   "px": 1016,
+   "x": [
+    207,
+    390
+   ],
+   "endY": 168,
+   "greatestHeight": 11,
+   "tallPart": [
+    234,
+    374
+   ],
+   "last20": [
+    6,
+    6,
+    5,
+    5,
+    4,
+    3,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "gapPx": 62,
+   "gapOverUpperRowWidth": 0.2199,
+   "stepPx": 7,
+   "stepAt": [
+    362,
+    374,
+    156,
+    163
+   ],
+   "stepOverHeight": 0.636,
+   "stepWholeStripPx": 11,
+   "stepWholeStripAt": [
+    366,
+    378,
+    157,
+    168
+   ],
+   "stepWholeStripOverHeight": 1.0
+  }
+ },
+ "rough seat": {
+  "still": "/tmp/mouth-proof/sal231/take/parts/mend/t1s/sal_rough_seat_F1.03_f124.png",
+  "stillSha256": "836afe3f8862a42e1119ed71a0e130d5bc61919c70e4739f56457bc1cad008d2",
+  "view": "seat",
+  "upperRow": {
+   "x": [
+    82,
+    362
+   ],
+   "width": 281,
+   "px": 8317
+  },
+  "cigarMeetsLip": [
+   387,
+   162
+  ],
+  "strip": {
+   "px": 980,
+   "x": [
+    159,
+    338
+   ],
+   "endY": 167,
+   "greatestHeight": 10,
+   "tallPart": [
+    181,
+    323
+   ],
+   "last20": [
+    8,
+    7,
+    6,
+    5,
+    4,
+    3,
+    3,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "gapPx": 49,
+   "gapOverUpperRowWidth": 0.1744,
+   "stepPx": 7,
+   "stepAt": [
+    311,
+    323,
+    155,
+    162
+   ],
+   "stepOverHeight": 0.7,
+   "stepWholeStripPx": 11,
+   "stepWholeStripAt": [
+    314,
+    326,
+    155,
+    166
+   ],
+   "stepWholeStripOverHeight": 1.1
+  }
+ }
+}

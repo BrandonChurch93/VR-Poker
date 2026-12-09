@@ -1,0 +1,25 @@
+120a121,140
+> // --parts (B4146, scratch): after each lit still the head's meshes are drawn again through the same camera with one flat colour a part (the file's _PART on each
+> // point; the lip loop's points of --loop <json list> in orange), unlit, the material's own side kept; saved beside the still as <name>.parts.png; then put back.
+> const PARTS_ON = argv.includes("--parts");
+> const LOOP = argv.includes("--loop") ? JSON.parse(readFileSync(argv[argv.indexOf("--loop") + 1], "utf8")) : {};
+> const partsStill = (page) => page.evaluate((loop) => {
+>   const T = globalThis.__THREE; const PAL = [[0.5, 0.5, 0.5], [1, 0, 0], [0, 1, 0], [1, 1, 0], [1, 0, 1], [1, 1, 1], [1, 0.5, 0]]; const was = []; let n = 0;
+>   for (const mesh of globalThis.__hm || []) {
+>     const part = mesh.geometry.getAttribute("_part"); if (!part) continue;
+>     const col = new Float32Array(part.count * 3);
+>     for (let i = 0; i < part.count; i++) col.set(PAL[Math.round(part.getX(i))] || [0, 0, 1], i * 3);
+>     for (const i of loop.skin || []) if (i < part.count && Math.round(part.getX(i)) === 0) col.set(PAL[6], i * 3);
+>     for (const i of loop.edge || []) if (i < part.count && Math.round(part.getX(i)) !== 0) col.set([0, 1, 1], i * 3);
+>     was.push([mesh, mesh.material, mesh.geometry.getAttribute("color")]);
+>     mesh.geometry.setAttribute("color", new T.BufferAttribute(col, 3));
+>     mesh.material = new T.MeshBasicMaterial({ vertexColors: true, toneMapped: false, fog: false, side: mesh.material.side }); n++;
+>   }
+>   const url = window.vrPoker.still("eyes");
+>   for (const [mesh, m, c] of was) { mesh.material.dispose(); mesh.material = m; if (c) mesh.geometry.setAttribute("color", c); else mesh.geometry.deleteAttribute("color"); }
+>   return { url, n };
+> }, LOOP);
+161a182
+>           if (PARTS_ON) { const p = await partsStill(page); writeFileSync(file.replace(/\.png$/, ".parts.png"), pngOf(p.url)); console.log(`parts: ${p.n} mesh(es) painted`); }
+201a223
+>         if (PARTS_ON) { const p = await partsStill(page); writeFileSync(file.replace(/\.png$/, ".parts.png"), pngOf(p.url)); console.log(`parts: ${p.n} mesh(es) painted`); }

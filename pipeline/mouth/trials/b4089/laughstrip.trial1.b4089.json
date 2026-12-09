@@ -1,0 +1,204 @@
+{
+ "pose": "the laugh's peak (take F1.03 frame 124, the trial tree's live.ts at k4)",
+ "seenFromMm": 0.2,
+ "bars": {
+  "widthShare": [
+   0.5,
+   0.7
+  ],
+  "greatestShare": [
+   0.25,
+   0.4
+  ]
+ },
+ "tiers": {
+  "film": {
+   "sha256": "ecf775221a606aa0956e73055a1c1ca8a967caa0033c73dfcb7cc4716a830632",
+   "weights": {
+    "eyeLookDownLeft": 0.038,
+    "eyeLookInLeft": 0.034,
+    "eyeLookDownRight": 0.038,
+    "eyeLookOutRight": 0.032,
+    "jawOpen": 0.3,
+    "mouthSmileLeft": 0.78,
+    "mouthSmileRight": 0.78,
+    "mouthFrownLeft": 0.4,
+    "mouthFrownRight": 0.4,
+    "mouthShrugLower": 0.6,
+    "mouthLowerDownLeft": 0.08,
+    "mouthLowerDownRight": 0.08,
+    "mouthUpperUpLeft": 0.12,
+    "mouthUpperUpRight": 0.12,
+    "browInnerUp": 0.12,
+    "browOuterUpLeft": 0.52,
+    "browOuterUpRight": 0.11,
+    "cheekSquintLeft": 0.6,
+    "cheekSquintRight": 0.6,
+    "noseSneerLeft": 0.14,
+    "noseSneerRight": 0.14,
+    "sal_cigarClench": 1.0,
+    "sal_laughLowerRow": 1.0
+   },
+   "views": {
+    "level": {
+     "degreesOverLevel": 0.0,
+     "upperColumns": 139,
+     "stripColumns": 72,
+     "widthShare": 0.518,
+     "greatestMm": 2.93,
+     "upperGreatestMm": 8.5,
+     "greatestShare": 0.345,
+     "medianShare": 0.205,
+     "slantDeg": 5.12,
+     "topSlantDeg": 3.87,
+     "crestSlantDeg": 6.35,
+     "upperTipsSlantDeg": -0.02,
+     "topStepMm": 1.16,
+     "stripXMm": [
+      -16.2,
+      26.2
+     ],
+     "tallXMm": [
+      9.2,
+      19.8
+     ],
+     "upperXMm": [
+      -32.8,
+      36.2
+     ],
+     "leftTailShare": 0.37,
+     "leftTailPieces": 4,
+     "rightEndMm": 0.48,
+     "rightEnd5mmBeforeMm": 1.08,
+     "mmPerFilmPx": 0.256
+    },
+    "seat": {
+     "degreesOverLevel": 0.44,
+     "upperColumns": 139,
+     "stripColumns": 76,
+     "widthShare": 0.547,
+     "greatestMm": 3.11,
+     "upperGreatestMm": 8.34,
+     "greatestShare": 0.373,
+     "medianShare": 0.233,
+     "slantDeg": 4.58,
+     "topSlantDeg": 3.27,
+     "crestSlantDeg": 5.88,
+     "upperTipsSlantDeg": -0.05,
+     "topStepMm": 1.13,
+     "stripXMm": [
+      -16.8,
+      26.2
+     ],
+     "tallXMm": [
+      8.8,
+      19.8
+     ],
+     "upperXMm": [
+      -32.8,
+      36.2
+     ],
+     "leftTailShare": 0.37,
+     "leftTailPieces": 4,
+     "rightEndMm": 0.69,
+     "rightEnd5mmBeforeMm": 1.28,
+     "mmPerFilmPx": 0.256
+    }
+   }
+  },
+  "rough": {
+   "sha256": "34fd45b609ec55f6827d0da8a27a34357c315eed829cbf9dab3790f9c4ba3326",
+   "weights": {
+    "eyeLookDownLeft": 0.038,
+    "eyeLookInLeft": 0.034,
+    "eyeLookDownRight": 0.038,
+    "eyeLookOutRight": 0.032,
+    "jawOpen": 0.3,
+    "mouthSmileLeft": 0.78,
+    "mouthSmileRight": 0.78,
+    "mouthFrownLeft": 0.4,
+    "mouthFrownRight": 0.4,
+    "mouthShrugLower": 0.6,
+    "mouthLowerDownLeft": 0.08,
+    "mouthLowerDownRight": 0.08,
+    "mouthUpperUpLeft": 0.12,
+    "mouthUpperUpRight": 0.12,
+    "browInnerUp": 0.12,
+    "browOuterUpLeft": 0.52,
+    "browOuterUpRight": 0.11,
+    "cheekSquintLeft": 0.6,
+    "cheekSquintRight": 0.6,
+    "noseSneerLeft": 0.14,
+    "noseSneerRight": 0.14,
+    "sal_cigarClench": 1.0,
+    "sal_laughLowerRow": 1.0
+   },
+   "views": {
+    "level": {
+     "degreesOverLevel": 0.0,
+     "upperColumns": 134,
+     "stripColumns": 83,
+     "widthShare": 0.619,
+     "greatestMm": 2.46,
+     "upperGreatestMm": 8.28,
+     "greatestShare": 0.297,
+     "medianShare": 0.21,
+     "slantDeg": 4.07,
+     "topSlantDeg": 3.4,
+     "crestSlantDeg": 4.73,
+     "upperTipsSlantDeg": -0.13,
+     "topStepMm": 0.64,
+     "stripXMm": [
+      -16.8,
+      25.8
+     ],
+     "tallXMm": [
+      -9.2,
+      23.8
+     ],
+     "upperXMm": [
+      -30.2,
+      36.2
+     ],
+     "leftTailShare": 0.113,
+     "leftTailPieces": 2,
+     "rightEndMm": 0.9,
+     "rightEnd5mmBeforeMm": 1.32,
+     "mmPerFilmPx": 0.256
+    },
+    "seat": {
+     "degreesOverLevel": 0.44,
+     "upperColumns": 136,
+     "stripColumns": 84,
+     "widthShare": 0.618,
+     "greatestMm": 2.63,
+     "upperGreatestMm": 7.94,
+     "greatestShare": 0.331,
+     "medianShare": 0.239,
+     "slantDeg": 3.94,
+     "topSlantDeg": 3.22,
+     "crestSlantDeg": 4.66,
+     "upperTipsSlantDeg": -0.2,
+     "topStepMm": 0.61,
+     "stripXMm": [
+      -16.8,
+      25.8
+     ],
+     "tallXMm": [
+      -9.8,
+      24.2
+     ],
+     "upperXMm": [
+      -30.8,
+      36.8
+     ],
+     "leftTailShare": 0.104,
+     "leftTailPieces": 2,
+     "rightEndMm": 1.09,
+     "rightEnd5mmBeforeMm": 1.51,
+     "mmPerFilmPx": 0.256
+    }
+   }
+  }
+ }
+}

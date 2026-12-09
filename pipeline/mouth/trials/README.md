@@ -2770,3 +2770,84 @@ B4046 (1): `b4046draw.sh`, `b4046chain.sh`, `b4046sheet.py`: the line's pair (ef
 the widest speech shape, close (13.3 degrees) and from the seat at 70 (view seat1, crop 200 x 90 px shown at three times its size).
 
 `stiffscan.py`: the default of `--axes` is parsed again (it failed when the option was not given).
+
+## B4089 / B4146 / B4159: Sal's second trial of the lower row (DROPPED), the prints by part masks (folder `b4089/`)
+
+THE SECOND TRIAL, DROPPED (B4159 (2)). Recipe `b4089/sal.trial2.dropped.json` (the first trial's stiff turn of 9 degrees, then the turned row rolled 4 degrees
+about the line of sight through x = +15 mm and let down 0.5 mm: `upMm_fit_mouth_first.patch` adds the fit's `upMm`), reports `sal.trial2.{film,rough}.report.json`,
+no-draw record `laughstrip.trial2.json` (the first trial's by the same tool: `laughstrip.trial1.b4089.json`). Never committed as a pair: film sha256 528a0a2aa9aa
+(5,389,708 B), rough 0f71a6221fd9 (3,353,868 B). MEASURED: its gate is NOT MET on film, 3 lower-tooth points through the flesh at the laugh with
+sal_laughLowerRow 1 (points 25566 to 25568; rough 0; the first trial 0 and 0); the piece 4,231 and 875 triangles. Drawn (tz4's rules, close / seat): width over
+the upper row 0.33 / 0.28 on film and 0.40 / 0.36 on rough (bar 0.50 to 0.70: NOT MET), px 0.069 / 0.067 and 0.077 / 0.074 (bar 0.11 to 0.20: NOT MET).
+Sheet m297 (four rows, the copy and three kinds by lot; key with the lead alone): both readers (w1, x2) name the first trial nearest the copy in all four rows
+and the pair as it stood furthest in all four; the second trial between. x2 on the first trial: slant over its upper row +9.2 / +9.4 on film and +4.9 / +4.5 on
+rough (the copy +2.7); one fall of 10 to 12 px in the top line (the copy at most 4, its thinning end); the right end 66 px short of the cigar in an upright cut
+(the copy 2 to 4 px, thinning); on film a tail in 4 pieces, 0.37 to 0.38 of the upper row's width (the copy 0.178). Not judged here; the readers' words.
+The bars of B4089 (a) to (d) as a no-draw row: `head.sal-b4089-laugh-lower-row-bars.test.ts` over `laugh_strip.py` (this folder's copy carries the metrics);
+`strip2.py`, `prof.py`, `slantread.py` are the reads that went with it; `ru3sheet.py` made the sheet.
+
+THE PRINTS BY PART MASKS (B4146). `proofP_over_proofT.diff`: the scratch drawer's `--parts --loop <json>`: after each lit still the head's meshes are drawn again
+through the same camera, unlit, one flat colour a part of the file's `_PART`, saved beside the still as `<name>.parts.png` (`scratch_head_ts_applyFace.txt`: what
+the scratch tree's head.ts exposes for it; a scratch driver, not committed as a driver, B4075 (3)). `partsdraw.sh`, `partschain.sh` run it; `partsprint.py <lit>
+<parts> x0,x1,y0,y1` gives each px of a box to a part and prints the counts for all px, for the readers' red rule and for px under Lum 40. MEASURED with it:
+- m292 row 13's shard over the cigar (rough, the laugh close): 104 of 104 px the head's skin, the same on the head before the fit: the head's (taken by its
+  builder; gone on his 5f43d7ff4: 170 of 170 px in the box are the cigar).
+- m292 row 8's red at the lower right corner (film, the widest speech shape from the seat, still x 565 to 578, y 576 to 584): the mouth's inside, 21 red px on
+  the fit over 360c225c3 (35 px of the inside), 15 on the line's pair (21 px), 21 over 5f43d7ff4 (32 px); rough (x 560 to 585, y 570 to 590) 58 and 61 red px.
+  It is the inside's wall between the lower row's last tooth and the lip's corner under the cigar. No draw: the lower lip's edge at 42 mm to his left stands at
+  y -89.6 mm on the line's pair and -97.5 to -100.1 mm on the new head at that shape. NOT MET, the mouth's.
+- the pale sliver on m288 1A: the lower teeth's tops 1 to 2 px over the lip's edge, 51 px, all lower teeth.
+- from the strip's right end to the cigar on the first trial (film close, still x 790 to 860, y 640 to 680): of 882 px under Lum 40 the inside 774, no lower teeth.
+- (f), the strip's tone: the teeth's paint is S 0.020 to 0.029 in the file; the cream on the still is the light's (with the light's owner).
+
+## B4171 (3): the row for the strip's right end and the top's step (folder `b4171/`)
+
+`rodread.py <out.json> [--pair <dir>] <name>=<still>:<view> ...`: the builder's count on reader x2's masks of two things on the laugh's drawn stills, cut as the
+sheets' cells: how far the strip's right end stands short of the point where the cigar meets the lip, over the upper row's width, and the top line's largest
+step over the strip's height (two columns 12 or fewer apart, both inside the tall part and both 20 columns or more left of the meeting point: the copy's
+thinning beside the cigar is not a step, B4188). The meeting point is found by a rule (the leftmost column of the cigar with lit lip within 8 px under it, held
+in 6 of the next 8 columns); it falls 4 to 11 px left of x2's own points in the five cells he names, so the row holds the gap to 0.02 where the readers' bar is
+0.05. `head.sal-b4171-laugh-lower-row-rod.test.ts` reads the record (`pipeline/mouth/built/sal.laughrod.json` when it goes to tests/ with a trial).
+MEASURED, `laughrod.trial1_over_5f43d7ff4.json` (the first trial's recipe over the head pair of 5f43d7ff4, stills drawn with the faces' mend of the upper lip):
+
+| cell | right end short of the cigar (bar 0.02) | largest step over the height (bar 0.3) |
+|---|---|---|
+| the copy | 0 px, 0.000 | 3 px of 11, 0.27 |
+| film close | 56 px, 0.202 NOT MET | 11 of 14, 0.79 NOT MET |
+| film seat | 50 px, 0.181 NOT MET | 12 of 14, 0.86 NOT MET |
+| rough close | 62 px, 0.220 NOT MET | 7 of 11, 0.64 NOT MET |
+| rough seat | 49 px, 0.174 NOT MET | 7 of 10, 0.70 NOT MET |
+
+Why the strip stops short, MEASURED on the same cells: the cigar meets the lip 41 px RIGHT of the upper row's right end on film close (x 454 against 413) and
+39 px right on rough, where on the copy it meets it 50 px LEFT of the upper row's end (x 458 against 508); so to reach the cigar the strip must run past the end
+of its own upper row.
+
+## B4213 (2): Vince, one fit of the recipe as it stands over his head's pair (folder `b4213/`)
+
+The recipe taken as standing is `vince.VT59.json` (B4238). The pair is the one his head placed as b164b0f12a22 (film blob 2a386830, rough blob bccde0a3; the same
+bytes at 7f5483af, `pipeline/heads/vince/tripo/trials/lower_lip/`). Nothing here is shipped.
+
+- `fitvin4.sh <out dir> <fit json> <in dir> <from commit> <tiers>`: the fit, one tier after another, the guard read before each.
+- `vparts.sh <label> <glb> <tier> <views>`: the laugh's still and its parts still from the scratch tree (no captions over the mouth).
+- `vopen.py "label=still.png" ... [--paint out]`: on a still and its parts still, the opening's px by kind, the px under Lum 10 and under Lum 15 in the whole
+  opening and in each corner's outer fifth, each kind's median Lum, and the piece's px that lie OUTSIDE the opening (through the skin).
+- `gumthrough.py <glb> <face json> [parts]`: no draw. The piece's points and seven places on each of its triangles in a face; a place counts when the skin
+  lies behind it along +z and no skin lies before it. Prints the count, the box and how far back the piece must go for 0.
+- `through.py <glb> <face json>`: the fit's own count of tooth points in the flesh, at one face.
+- `vince.laughNow.json`: the laugh the game draws today (src/faces/live.ts LAUGH_MIX_BY_MAN.Vince as the tree 1d81c7dae holds it).
+
+MEASURED, Dec 8 2026, the laugh at 13.3 degrees upright, the head's pair against VT59's fit over it:
+
+| | rough, head's pair | rough, VT59 | film, head's pair | film, VT59 |
+|---|---|---|---|---|
+| px under Lum 10 in the opening | 6,116 | 305 | 5,488 | 3,181 |
+| right corner's outer fifth, under Lum 10 | 3,386 | 17 | 3,012 | 1,334 |
+| left corner's outer fifth, under Lum 10 | 2,050 | 286 | 1,370 | 1,847 |
+| lining's median Lum | 0.4 | 12.5 | 0.2 | 12.5 |
+| lower row's px | 14 | 0 | 0 | 70 |
+| gum's px outside the opening | 0 | 0 | 0 | 831 NOT MET |
+
+Why the gum stood through the chin on film: the game's laugh of today (mouthStretch 0.45, jawOpen 0.36, mouthLowerDown 0.20) is not among VT59's faces, so the
+room-making never saw it. `gumthrough.py` at that face: VT59 film 34 places (the farthest 0.73 mm); VT59 with the film's lower gum depth 0.55 to 0.38 (dropped,
+VT61): 21 places (1.20 mm); `vince.VT62.json` (VT59 with that face added to `faces` and nothing else): rough 0 places and 0 tooth points in the flesh (VT59
+rough: 2), film 8 places (the farthest 0.52 mm) and 1 point in the flesh at the recipe's own `laugh`. NOT MET on film; not drawn.
