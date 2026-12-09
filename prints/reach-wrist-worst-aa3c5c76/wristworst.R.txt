@@ -1,0 +1,30 @@
+WRIST WORST R | rough, every tick of the window drawn up to the row's end, joined in steps and joined smooth on the same world, his reach made as in the row | LISTREAD THE LIST READ (763 items, from public/audio/manifest.json on disk): 627 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 627 lines handed to the captions, 597 kept.
+Donnie seed 1987 | THE WORST TICK 51908 | his right wrist (the bone hand_R) apart between the joins 0.1227 mm against the row's bar 0.0010 mm | his right hold apart 0.1281 mm
+Donnie | what the game has him do: action ante.1, begun on tick 51908 (0 ticks before); his look at pot, changed on tick 51884 (24 ticks before); hand phase ?
+Donnie | joined in steps: the clip donnie.action.push-a-bet.2 step 0 (PLAYS), drawn donnie.action.push-a-bet.2 step 0; the order of what is laid ["action","faceAt","applyFace","applyBody","shoulders","breath","reach","props"]; the reach share 0.2000, short 0.0000 mm, late 0, the way's start 0.596379 0.814355 -0.150333
+Donnie | joined smooth: the clip donnie.action.push-a-bet.2 step 0 (PLAYS), drawn donnie.action.push-a-bet.2 step 0; the order of what is laid ["action","faceAt","applyFace","applyBody","shoulders","breath","reach","props"]; the reach share 0.2000, short 0.0000 mm, late 0, the way's start 0.596456 0.814355 -0.150465
+Donnie | THE JOINTS, the hand first and up the arm to the root of the bones: bone | its place in the room apart between the joins, mm | its own turn (to its parent) apart, rad | its turn in the room apart, rad
+Donnie | hand_R | 0.1227 | 0.000000 | 0.000235
+Donnie | forearm_R | 0.1202 | 0.000000 | 0.000000
+Donnie | upper_arm_R | 0.0000 | 0.000400 | 0.000411
+Donnie | shoulder_R | 0.0000 | 0.000000 | 0.000000
+Donnie | chest | 0.0000 | 0.000000 | 0.000000
+Donnie | spine_2 | 0.0000 | 0.000000 | 0.000000
+Donnie | spine_1 | 0.0000 | 0.000000 | 0.000000
+Donnie | hips | 0.0000 | 0.000000 | 0.000000
+Donnie | root | 0.0000 | 0.000000 | 0.000000
+Donnie seed 1987, ticks 51880 to 51960: a reach on (a share told) from tick 51908 to tick 51960; his right wrist apart by more than 0.0010 mm on 16 ticks, tick: mm | 51908: 0.1227 | 51909: 0.1227 | 51910: 0.1227 | 51911: 0.1227 | 51912: 0.0920 | 51913: 0.0920 | 51914: 0.0920 | 51915: 0.0920 | 51916: 0.0613 | 51917: 0.0613 | 51918: 0.0613 | 51919: 0.0613 | 51920: 0.0307 | 51921: 0.0307 | 51922: 0.0307 | 51923: 0.0307
+Vince seed 3 | THE WORST TICK 52328 | his right wrist (the bone hand_R) apart between the joins 0.7881 mm against the row's bar 0.0010 mm | his right hold apart 0.9167 mm
+Vince | what the game has him do: action ante.0, begun on tick 52328 (0 ticks before); his look at pot, changed on tick 52300 (28 ticks before); hand phase ?
+Vince | joined in steps: the clip vince.action.push-a-bet.1 step 0 (PLAYS), drawn vince.action.push-a-bet.1 step 0; the order of what is laid ["action","faceAt","applyFace","applyBody","shoulders","breath","reach","props"]; the reach share 0.2000, short 0.0000 mm, late 1, the way's start -0.630111 0.813887 0.183338
+Vince | joined smooth: the clip vince.action.push-a-bet.1 step 0 (PLAYS), drawn vince.action.push-a-bet.1 step 0; the order of what is laid ["action","faceAt","applyFace","applyBody","shoulders","breath","reach","props"]; the reach share 0.2000, short 0.0000 mm, late 1, the way's start -0.629501 0.813887 0.182565
+Vince | THE JOINTS, the hand first and up the arm to the root of the bones: bone | its place in the room apart between the joins, mm | its own turn (to its parent) apart, rad | its turn in the room apart, rad
+Vince | hand_R | 0.7881 | 0.002370 | 0.002534
+Vince | forearm_R | 0.7874 | 0.002627 | 0.000400
+Vince | upper_arm_R | 0.0000 | 0.003032 | 0.003034
+Vince | shoulder_R | 0.0000 | 0.000000 | 0.000000
+Vince | chest | 0.0000 | 0.000000 | 0.000000
+Vince | spine_2 | 0.0000 | 0.000000 | 0.000002
+Vince | spine_1 | 0.0000 | 0.000000 | 0.000000
+Vince | hips | 0.0000 | 0.000000 | 0.000000
+Vince seed 3, ticks 52300 to 52380: a reach on (a share told) from tick 52328 to tick 52380; his right wrist apart by more than 0.0010 mm on 16 ticks, tick: mm | 52328: 0.7881 | 52329: 0.7881 | 52330: 0.7881 | 52331: 0.7881 | 52332: 0.5911 | 52333: 0.5911 | 52334: 0.5911 | 52335: 0.5911 | 52336: 0.3941 | 52337: 0.3941 | 52338: 0.3941 | 52339: 0.3941 | 52340: 0.1970 | 52341: 0.1970 | 52342: 0.1970 | 52343: 0.1970
