@@ -44,13 +44,13 @@ for side in (-1, 1):
     for k, kn in zip(mine, theirs): pz[k] = kn[1]; was[k] = kn[2]
 ok = ~np.isnan(pz); a = float(np.mean(hz[ok] - scale * pz[ok])); res = hz[ok] - (a + scale * pz[ok]); pz = np.where(ok, pz, (hz - a) / scale)
 def s(t): t = np.clip(t, 0, 1); return t * t * (3 - 2 * t)
-def sink(f): return mm * s((pz - f) / (tz - f))
+def sink(f, t=None): t = tz if t is None else t; return mm * s((pz - f) / (t - f))
 base = sink(fz)
 hasU = ~np.isnan(tipU) & (tipU < 1e8); cr = np.where(np.isnan(crest), -1e9, crest); rm = np.where(np.isnan(rim), 1e9, rim); tu = np.where(hasU, tipU, 1e9)
 seenU = hasU & (rm - tu >= h) & (rm > cr) & (rm - np.maximum(tu, cr) >= h); uh = np.where(seenU, rm - np.maximum(tu, cr), 0.0); HU = float(np.median(uh[seenU])); win = np.where(hasU & (tu < rm), np.maximum(tu, cr), rm)
 def strip(extra):
     t2 = (tops - (extra * scale)[:, None]).max(axis=0); hasL = t2 > -1e8; lh = np.where(hasL & (rm > cr) & (cr > -1e8), np.minimum(t2, win) - cr, 0.0); seen = lh >= h
-    return seen.sum() / seenU.sum(), float(np.median(lh[seen])), float(lh[seen].max()), lh[seen].sum() / uh.sum(), x[seen].min(), x[seen].max(), t2
+    return seen.sum() / seenU.sum(), float(np.median(lh[seen])), float(lh[seen].max()), lh[seen].sum() / uh.sum(), x[seen].min(), x[seen].max(), t2, seen
 r0 = strip(np.zeros(len(teeth)))
 print(f"{src}: {len(teeth)} lower teeth; the fit's sink fromZ {fz:g}, toZ {tz:g}, {mm:g} mm (the piece's mm; times {scale:g} in the head); head z = {a:.1f} + {scale:g} * piece z holds on the report's {int(ok.sum())} teeth within {np.abs(res).max():.2f} mm")
 print(f"   check against lowstrip.py's own lower tops: the greatest difference over its columns {np.nanmax(np.abs(np.where((topL > -1e8) & ~np.isnan(topL) & (r0[6] > -1e8), r0[6] - topL, 0))):.2f} mm; the upper row's median seen height {HU:.2f} mm")
@@ -63,3 +63,9 @@ print("   fromZ | each tooth's sink, piece mm, teeth 1 to 12 | width over the up
 for f in (fz, -7, -6, -5, -4, -3, -2):
     sk = sink(f); r = strip(sk - base)
     print(f"   {f:5g} | " + " ".join(f"{v:.2f}" for v in sk) + f" | {r[0]:.3f} | {r[4]:+.1f}, {r[5]:+.1f} | {r[1]:.2f} ({r[1] / HU:.3f}) | {r[2]:.2f} | {r[3]:.3f}")
+if '--grid' in sys.argv:   # --grid "fromZ,toZ;fromZ,toZ;...": other ramps of the same knob; and the lower gum's top (part 4 under the mouth's line) against the crest and the sunk tops
+    gumF = F[(part[F] == 4).all(axis=1)]; up_, lo_ = part == 1, part == 2; line = (R[up_, 1].min() + R[lo_, 1].max()) / 2; gumF = gumF[R[gumF, 1].mean(axis=1) < line]; gt = top_line(gumF)
+    print("   fromZ, toZ | each tooth's sink, piece mm, teeth 1 to 12 | width over the upper row's | x from, to | strip mm | median height mm (over the upper row's median) | greatest mm | area | columns in the opening where the lower gum's top stands 0.2 mm or more over both the crest and the sunk tops: mm, x from, to, greatest mm over")
+    for pair in sys.argv[sys.argv.index('--grid') + 1].split(';'):
+        f, t = [float(v) for v in pair.split(',')]; sk = sink(f, t); r = strip(sk - base); t2 = r[6]; g = (gt > -1e8) & (rm > cr) & (cr > -1e8) & (gt - np.maximum(cr, np.where(t2 > -1e8, t2, -1e9)) >= h) & (gt < win)
+        print(f"   {f:g}, {t:g} | " + " ".join(f"{v:.2f}" for v in sk) + f" | {r[0]:.3f} | {r[4]:+.1f}, {r[5]:+.1f} | {r[7].sum() * col:.1f} | {r[1]:.2f} ({r[1] / HU:.3f}) | {r[2]:.2f} | {r[3]:.3f} | " + (f"{g.sum() * col:.1f} mm, {x[g].min():+.1f}, {x[g].max():+.1f}, {(gt - np.maximum(cr, np.where(t2 > -1e8, t2, -1e9)))[g].max():.2f}" if g.any() else "none"))

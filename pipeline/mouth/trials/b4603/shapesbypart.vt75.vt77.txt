@@ -1,0 +1,31 @@
+VT75 against VT77, film: shapes whose place deltas differ 14; rows by part over all of them {2: 7840}
+   jawOpen {2: 560} greatest 0.49 mm
+   viseme_PP {2: 560} greatest 0.04 mm
+   viseme_TH {2: 560} greatest 0.18 mm
+   viseme_DD {2: 560} greatest 0.09 mm
+   viseme_kk {2: 560} greatest 0.13 mm
+   viseme_CH {2: 560} greatest 0.07 mm
+   viseme_SS {2: 560} greatest 0.03 mm
+   viseme_nn {2: 560} greatest 0.06 mm
+   viseme_RR {2: 560} greatest 0.07 mm
+   viseme_aa {2: 560} greatest 0.32 mm
+   viseme_E {2: 560} greatest 0.16 mm
+   viseme_I {2: 560} greatest 0.07 mm
+   viseme_O {2: 560} greatest 0.20 mm
+   viseme_U {2: 560} greatest 0.06 mm
+VT75 against VT77, rough: shapes whose place deltas differ 15; rows by part over all of them {2: 1626}
+   jawOpen {2: 114} greatest 0.53 mm
+   viseme_PP {2: 114} greatest 0.04 mm
+   viseme_FF {2: 30} greatest 0.21 mm
+   viseme_TH {2: 114} greatest 0.20 mm
+   viseme_DD {2: 114} greatest 0.09 mm
+   viseme_kk {2: 114} greatest 0.14 mm
+   viseme_CH {2: 114} greatest 0.08 mm
+   viseme_SS {2: 114} greatest 0.04 mm
+   viseme_nn {2: 114} greatest 0.07 mm
+   viseme_RR {2: 114} greatest 0.08 mm
+   viseme_aa {2: 114} greatest 0.34 mm
+   viseme_E {2: 114} greatest 0.17 mm
+   viseme_I {2: 114} greatest 0.07 mm
+   viseme_O {2: 114} greatest 0.22 mm
+   viseme_U {2: 114} greatest 0.07 mm

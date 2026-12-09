@@ -1,0 +1,16 @@
+VT69 against VT77, film-close: parts pictures: px that differ 1216; lower row's px 3703
+VT69 against VT77, film-close: lit stills: px that differ at all 4259 (inside the lower row's px 3682, outside 577); by more than 8 levels 2589 (inside 2213, outside 376)
+VT69 against VT77, film-close: outside, over 0 levels: box x 371..586, y 664..698, greatest difference 175; by part: skin 71; tongue 222; lining 33; other 251
+VT69 against VT77, film-close: outside, over 8 levels: box x 371..586, y 664..696, greatest difference 175; by part: skin 14; tongue 204; lining 33; other 125
+VT69 against VT77, film-seat: parts pictures: px that differ 361; lower row's px 912
+VT69 against VT77, film-seat: lit stills: px that differ at all 1106 (inside the lower row's px 904, outside 202); by more than 8 levels 690 (inside 550, outside 140)
+VT69 against VT77, film-seat: outside, over 0 levels: box x 455..563, y 602..619, greatest difference 154; by part: skin 23; tongue 89; lining 14; other 76
+VT69 against VT77, film-seat: outside, over 8 levels: box x 455..563, y 602..618, greatest difference 154; by part: skin 5; tongue 83; lining 14; other 38
+VT69 against VT77, rough-close: parts pictures: px that differ 880; lower row's px 3864
+VT69 against VT77, rough-close: lit stills: px that differ at all 4206 (inside the lower row's px 3852, outside 354); by more than 8 levels 3302 (inside 3056, outside 246)
+VT69 against VT77, rough-close: outside, over 0 levels: box x 364..593, y 660..694, greatest difference 172; by part: skin 76; tongue 96; lining 10; other 172
+VT69 against VT77, rough-close: outside, over 8 levels: box x 364..593, y 660..693, greatest difference 172; by part: skin 40; tongue 91; lining 10; other 105
+VT69 against VT77, rough-seat: parts pictures: px that differ 251; lower row's px 923
+VT69 against VT77, rough-seat: lit stills: px that differ at all 1092 (inside the lower row's px 918, outside 174); by more than 8 levels 843 (inside 730, outside 113)
+VT69 against VT77, rough-seat: outside, over 0 levels: box x 452..566, y 600..617, greatest difference 170; by part: skin 38; tongue 49; lining 4; other 83
+VT69 against VT77, rough-seat: outside, over 8 levels: box x 452..566, y 600..616, greatest difference 170; by part: skin 20; tongue 40; lining 4; other 49

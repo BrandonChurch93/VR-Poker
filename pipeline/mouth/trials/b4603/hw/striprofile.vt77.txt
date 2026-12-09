@@ -1,0 +1,64 @@
+vt77 film close: upper row x 310 to 635 (326), box 66 px tall, median column 45.0; lower strip x 382 to 580 (199), 2865 px, box 27, median column 16.0
+   as it stands: width 0.610, height by the box 0.409, by the median column 0.356, px 0.203 of the upper row's (R by rq3: 0.513, 0.423, 0.261)
+   ten runs left to right: columns | median top y | median bottom y | median height px
+    1: x 382 to 400 | 678 | 678 | 1.0
+    2: x 401 to 420 | 672 | 690 | 19.5
+    3: x 421 to 440 | 676 | 694 | 19.0
+    4: x 441 to 460 | 677 | 692 | 16.0
+    5: x 461 to 480 | 679 | 690 | 12.0
+    6: x 481 to 500 | 678 | 690 | 13.5
+    7: x 501 to 520 | 677 | 693 | 16.0
+    8: x 521 to 540 | 675 | 696 | 23.0
+    9: x 541 to 560 | 673 | 695 | 24.0
+   10: x 561 to 580 | 678 | 686 | 9.0
+   cut to 0.513 of the upper row's width, x 397 to 565 (169): 2740 px; height by the box 27 px = 0.409, by the median column 16.0 = 0.356; px 0.194; the window's median top y 677
+   left of the window: x 382 to 396 (15 columns), 7 px, tallest column 1, its highest top y 676 (+1 px over the window's median top), its lowest bottom y 680
+   right of the window: x 566 to 580 (15 columns), 118 px, tallest column 11, its highest top y 676 (+1 px over the window's median top), its lowest bottom y 688
+vt77 film seat: upper row x 425 to 587 (163), box 32 px tall, median column 22.0; lower strip x 461 to 559 (99), 705 px, box 13, median column 8.0
+   as it stands: width 0.607, height by the box 0.406, by the median column 0.364, px 0.204 of the upper row's (R by rq3: 0.513, 0.423, 0.261)
+   ten runs left to right: columns | median top y | median bottom y | median height px
+    1: x 461 to 469 | 608 | 608 | 1.0
+    2: x 470 to 479 | 606 | 614 | 9.0
+    3: x 480 to 489 | 608 | 616 | 9.5
+    4: x 490 to 499 | 608 | 616 | 8.0
+    5: x 500 to 509 | 610 | 615 | 6.5
+    6: x 510 to 519 | 609 | 615 | 7.0
+    7: x 520 to 529 | 609 | 616 | 8.0
+    8: x 530 to 539 | 608 | 618 | 11.0
+    9: x 540 to 549 | 606 | 617 | 12.0
+   10: x 550 to 559 | 609 | 612 | 4.5
+   cut to 0.513 of the upper row's width, x 468 to 552 (85): 677 px; height by the box 13 px = 0.406, by the median column 8.0 = 0.364; px 0.196; the window's median top y 609
+   left of the window: x 461 to 467 (7 columns), 1 px, tallest column 1, its highest top y 608 (+1 px over the window's median top), its lowest bottom y 608
+   right of the window: x 553 to 559 (7 columns), 27 px, tallest column 5, its highest top y 608 (+1 px over the window's median top), its lowest bottom y 613
+vt77 rough close: upper row x 304 to 637 (334), box 77 px tall, median column 44.0; lower strip x 397 to 586 (190), 3147 px, box 31, median column 18.0
+   as it stands: width 0.569, height by the box 0.403, by the median column 0.409, px 0.218 of the upper row's (R by rq3: 0.513, 0.423, 0.261)
+   ten runs left to right: columns | median top y | median bottom y | median height px
+    1: x 397 to 415 | 665 | 680 | 17.0
+    2: x 416 to 434 | 668 | 687 | 19.0
+    3: x 435 to 453 | 674 | 692 | 19.0
+    4: x 454 to 472 | 675 | 690 | 16.0
+    5: x 473 to 491 | 675 | 689 | 15.0
+    6: x 492 to 510 | 673 | 691 | 19.0
+    7: x 511 to 529 | 672 | 693 | 23.0
+    8: x 530 to 548 | 667 | 688 | 22.0
+    9: x 549 to 567 | 666 | 683 | 18.0
+   10: x 568 to 586 | 673 | 676 | 4.0
+   cut to 0.513 of the upper row's width, x 406 to 577 (172): 3005 px; height by the box 31 px = 0.403, by the median column 19.0 = 0.432; px 0.208; the window's median top y 672
+   left of the window: x 397 to 405 (9 columns), 115 px, tallest column 17, its highest top y 664 (+8 px over the window's median top), its lowest bottom y 680
+   right of the window: x 578 to 586 (9 columns), 27 px, tallest column 6, its highest top y 671 (+1 px over the window's median top), its lowest bottom y 676
+vt77 rough seat: upper row x 422 to 588 (167), box 38 px tall, median column 22.0; lower strip x 469 to 561 (93), 748 px, box 15, median column 9.0
+   as it stands: width 0.557, height by the box 0.395, by the median column 0.409, px 0.211 of the upper row's (R by rq3: 0.513, 0.423, 0.261)
+   ten runs left to right: columns | median top y | median bottom y | median height px
+    1: x 469 to 477 | 603 | 609 | 8.0
+    2: x 478 to 486 | 604 | 612 | 9.0
+    3: x 487 to 495 | 607 | 615 | 9.0
+    4: x 496 to 505 | 608 | 615 | 8.0
+    5: x 506 to 514 | 608 | 614 | 7.0
+    6: x 515 to 523 | 607 | 615 | 9.0
+    7: x 524 to 533 | 606 | 616 | 11.0
+    8: x 534 to 542 | 604 | 614 | 11.0
+    9: x 543 to 551 | 603 | 611 | 9.0
+   10: x 552 to 561 | 607 | 608 | 2.0
+   cut to 0.513 of the upper row's width, x 472 to 558 (87): 724 px; height by the box 15 px = 0.395, by the median column 9.0 = 0.409; px 0.204; the window's median top y 606
+   left of the window: x 469 to 471 (3 columns), 19 px, tallest column 8, its highest top y 602 (+4 px over the window's median top), its lowest bottom y 609
+   right of the window: x 559 to 561 (3 columns), 5 px, tallest column 2, its highest top y 606 (+0 px over the window's median top), its lowest bottom y 607

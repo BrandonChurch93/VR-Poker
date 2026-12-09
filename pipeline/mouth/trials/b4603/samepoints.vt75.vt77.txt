@@ -1,0 +1,28 @@
+VT75 against VT77, film: rows 24524 and 24524; keys of the draw ['attrs', 'idx', 'mesh', 'names', 'node', 'prim', 'targetKeys', 'targetNormals', 'targets']
+VT75 against VT77, film: COLOR_0: rows that differ 0, greatest difference 0
+VT75 against VT77, film: NORMAL: rows that differ 0, greatest difference 0
+VT75 against VT77, film: POSITION: rows that differ 560, greatest difference 0.00274815; by part {2: 560}
+VT75 against VT77, film: TEXCOORD_0: rows that differ 0, greatest difference 0
+VT75 against VT77, film: _PART: rows that differ 0, greatest difference 0
+VT75 against VT77, film: idx: the same
+VT75 against VT77, film: targetKeys: the same
+VT75 against VT77, film: targetNormals: the same
+VT75 against VT77, film: mesh: the same
+VT75 against VT77, film: prim: the same
+VT75 against VT77, film: node: the same
+VT75 against VT77, film: shapes 68; shapes whose place deltas differ 14 ['jawOpen', 'viseme_PP', 'viseme_TH', 'viseme_DD', 'viseme_kk', 'viseme_CH'], greatest difference 0.000494791 m
+VT75 against VT77, rough: rows 6240 and 6240; keys of the draw ['attrs', 'idx', 'mesh', 'names', 'node', 'prim', 'targetKeys', 'targetNormals', 'targets']
+VT75 against VT77, rough: COLOR_0: rows that differ 0, greatest difference 0
+VT75 against VT77, rough: NORMAL: rows that differ 0, greatest difference 0
+VT75 against VT77, rough: POSITION: rows that differ 114, greatest difference 0.00269497; by part {2: 114}
+VT75 against VT77, rough: TANGENT: rows that differ 0, greatest difference 0
+VT75 against VT77, rough: TEXCOORD_0: rows that differ 0, greatest difference 0
+VT75 against VT77, rough: TEXCOORD_1: rows that differ 0, greatest difference 0
+VT75 against VT77, rough: _PART: rows that differ 0, greatest difference 0
+VT75 against VT77, rough: idx: the same
+VT75 against VT77, rough: targetKeys: the same
+VT75 against VT77, rough: targetNormals: the same
+VT75 against VT77, rough: mesh: the same
+VT75 against VT77, rough: prim: the same
+VT75 against VT77, rough: node: the same
+VT75 against VT77, rough: shapes 68; shapes whose place deltas differ 15 ['jawOpen', 'viseme_PP', 'viseme_FF', 'viseme_TH', 'viseme_DD', 'viseme_kk'], greatest difference 0.000528287 m

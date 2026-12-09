@@ -1,0 +1,18 @@
+VT77 film-close: lower row's px box x 233..407 (175 columns), strip's median column Lum 162.8; darkest column 0.78 of it at x 309
+VT77 film-close: dips under 0.80: 1
+  dip x 309..309 (1 columns), lowest 0.78: lower row 3 px (0.33) mean Lum 139; tongue 5 px (0.56) mean Lum 118; other (the pick, the lit meshes without parts, mixed edge px) 1 px (0.11) mean Lum 134
+VT77 film-close: all dips together, 9 px: lower row 3 px (0.33) mean Lum 139; tongue 5 px (0.56) mean Lum 118; other (the pick, the lit meshes without parts, mixed edge px) 1 px (0.11) mean Lum 134
+VT77 film-close: the strip outside the dips, 2865 px: lower row 2814 px (0.98) mean Lum 162; tongue 40 px (0.01) mean Lum 114; other (the pick, the lit meshes without parts, mixed edge px) 11 px (0.00) mean Lum 148
+VT77 film-seat: lower row's px box x 118..202 (85 columns), strip's median column Lum 162.5; darkest column 0.74 of it at x 194
+VT77 film-seat: dips under 0.80: 1
+  dip x 194..194 (1 columns), lowest 0.74: lower row 4 px (0.57) mean Lum 153; tongue 3 px (0.43) mean Lum 76
+VT77 film-seat: all dips together, 7 px: lower row 4 px (0.57) mean Lum 153; tongue 3 px (0.43) mean Lum 76
+VT77 film-seat: the strip outside the dips, 700 px: skin 1 px (0.00) mean Lum 127; lower row 670 px (0.96) mean Lum 162; tongue 20 px (0.03) mean Lum 112; other (the pick, the lit meshes without parts, mixed edge px) 9 px (0.01) mean Lum 150
+VT77 rough-close: lower row's px box x 229..411 (183 columns), strip's median column Lum 156.9; darkest column 0.79 of it at x 269
+VT77 rough-close: dips under 0.80: 1
+  dip x 269..269 (1 columns), lowest 0.79: lower row 15 px (0.79) mean Lum 125; tongue 3 px (0.16) mean Lum 113; other (the pick, the lit meshes without parts, mixed edge px) 1 px (0.05) mean Lum 142
+VT77 rough-close: all dips together, 19 px: lower row 15 px (0.79) mean Lum 125; tongue 3 px (0.16) mean Lum 113; other (the pick, the lit meshes without parts, mixed edge px) 1 px (0.05) mean Lum 142
+VT77 rough-close: the strip outside the dips, 3135 px: lower row 3105 px (0.99) mean Lum 155; tongue 16 px (0.01) mean Lum 125; other (the pick, the lit meshes without parts, mixed edge px) 14 px (0.00) mean Lum 143
+VT77 rough-seat: lower row's px box x 116..203 (88 columns), strip's median column Lum 156.7; darkest column 0.82 of it at x 134
+VT77 rough-seat: dips under 0.80: 0
+VT77 rough-seat: the strip outside the dips, 742 px: skin 3 px (0.00) mean Lum 146; lower row 727 px (0.98) mean Lum 155; tongue 2 px (0.00) mean Lum 139; other (the pick, the lit meshes without parts, mixed edge px) 10 px (0.01) mean Lum 143
