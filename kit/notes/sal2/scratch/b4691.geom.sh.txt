@@ -1,0 +1,9 @@
+#!/bin/bash
+# geom.sh <name> <form json>: rough close, then film close, each with OUTGEOM=1 (the cloth's state after the form to <tier>.geom.json)
+cd /home/user/workspace/vr
+D=/tmp/k/thirteen/wide; F=/tmp/k/thirteen/form
+for t in rough film; do
+  OUTGEOM=1 PRE=1 FORM="$2" SEAT= timeout 400 node $F/draw24.mjs $D/$1_g_$t $t > $D/$1_g_$t.log 2>&1
+  echo "EXIT $? $(TZ=America/Boise date '+%-I:%M:%S %p')" >> $D/$1_g_$t.log; sleep 10
+done
+echo ALL > $D/$1.geom.done

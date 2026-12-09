@@ -46,6 +46,7 @@ const FORM = process.env.FORM ? JSON.parse(process.env.FORM) : null;
 await page.evaluate((n) => { window.__names = n; }, !!process.env.NAMES);
 await page.evaluate((n) => { window.__probe = n; }, !!process.env.PROBE);
 await page.evaluate((n) => { window.__pre = n; }, process.env.PRE !== "0"); // B4547: one still before the fitting, unless PRE=0
+await page.evaluate((n) => { window.__outgeom = n; }, !!process.env.OUTGEOM);
 await page.evaluate((n) => { window.__parts = n; }, process.env.PARTS ? JSON.parse(process.env.PARTS) : null);
 const GEOM = process.env.GEOM ? JSON.parse(fs.readFileSync(process.env.GEOM, "utf8")) : null;
 const got = await page.evaluate(({ tier, cam, form, geom }) => {
@@ -457,11 +458,16 @@ const got = await page.evaluate(({ tier, cam, form, geom }) => {
   let mn = [9, 9, 9], mx = [-9, -9, -9], c = 0;
   for (let i = 0; i < P.count; i++) { if (C && !cream(C, i)) continue; const p = [P.getX(i), P.getY(i), P.getZ(i)]; if (p[1] < 0.93 || p[2] < 0) continue; c++; for (let k = 0; k < 3; k++) { mn[k] = Math.min(mn[k], p[k]); mx[k] = Math.max(mx[k], p[k]); } }
   lines.push(`cream vertices over y 0.93, z > 0: ${c}; min ${mn.map((x) => x.toFixed(3))}; max ${mx.map((x) => x.toFixed(3))}`);
-  return { shots, lines, dump, parts, headMove, tick: v.state().tick };
+  // SCRATCH B4691 (e): the cloth's whole state after the form, for the row's 13 eyes in Node (OUTGEOM=1 -> <tier>.geom.json)
+  let outgeom = null;
+  if (window.__outgeom) { const G = shirt.geometry; const r6 = (a) => Array.from(a, (x) => +(+x).toFixed(6));
+    outgeom = { mesh: shirtName, form, wing: Array.from(wing), arrs: Object.fromEntries(Object.keys(G.attributes).map((k) => [k, { size: G.attributes[k].itemSize, data: r6(G.attributes[k].array) }])), morphs: Object.fromEntries(Object.keys(G.morphAttributes ?? {}).map((k) => [k, G.morphAttributes[k].map((A) => ({ size: A.itemSize, data: r6(A.array) }))])), index: G.index ? Array.from(G.index.array) : null }; }
+  return { shots, lines, dump, parts, headMove, outgeom, tick: v.state().tick };
 }, { tier, cam: { ...CAMS, w: W, h: H, dump: !!process.env.DUMP, seat: SEAT }, form: FORM, geom: GEOM });
 if (got.error) { console.log(got.error, got.lines); await browser.close(); stop(); process.exit(1); }
 for (const [k, url] of Object.entries(got.shots)) save(`${tier}.${k}.png`, url);
 console.log(`${tier}: tick ${got.tick}`);
+if (got.outgeom) fs.writeFileSync(path.join(out, `${tier}.geom.json`), JSON.stringify(got.outgeom));
 if (got.dump) fs.writeFileSync(path.join(out, `${tier}.wings.json`), JSON.stringify(got.dump));
 if (got.parts) fs.writeFileSync(path.join(out, `${tier}.parts.json`), JSON.stringify(got.parts));
 for (const l of got.lines) console.log(`${tier} ${l}`);

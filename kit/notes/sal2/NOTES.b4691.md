@@ -21,3 +21,23 @@ game. Files are in `kit/notes/sal2/scratch/` under the prefix `b4691.`. No sheet
   to 62 px; w3 and w4 taper the move to nothing over file height 1.045 to 1.078.
 - `b4691.sheet7.py.txt`: the sheet by lot (A, U, the new kind; 4 rows). The key file it writes is not here.
 - `b4691.bars.red3.print.txt`: the row file on the tree as it stands after B4696: 4 rows, 4 red.
+
+## Added 11:25 PM MT by the clock: the new kind from the row's 13 eyes
+
+- `b4691.draw24.mjs.txt` now also writes, with `OUTGEOM=1`, the cloth's whole state after the form
+  (`<tier>.geom.json`: every attribute, the morphs, the index, the list of wing points);
+  `b4691.geom.sh.txt` runs it for both tiers.
+- `b4691.zz.wingeyes.test.ts.txt`: a scratch copy of `tests/scene.sal.collar-wing-eyes.test.ts` that puts
+  that cloth into the man built in Node (`GEOMIN_ROUGH`, `GEOMIN_FILM`) and reads the row's own bars from
+  its 13 eyes. Copied into `tests/` as `zz.wingeyes.test.ts` for the run and removed after; never committed
+  as a test. The points outside the wings stand 0.8 um at most off this build's.
+- `b4691.w4.13eyes.print.txt`: its print for the form W4: 4 rows, the two of B4153 pass (run 0.30 / 0.24,
+  count 0.02), the two of B4614 red. Rough: run short on the right at 3 eyes (0.407 to 0.446 against 0.46),
+  width 0.183 to 0.204, gap 93 to 550 px at 13 eyes, step over the bar at 3 eyes (10, 11, 16.5 px), pale 13
+  to 93 px at 13. Film: run short on the right at 3 eyes (0.402 to 0.457), width under 0.177 at 4 eyes
+  (0.173 to 0.176), gap 106 to 513 px at 13, step over the bar at 5 eyes (6.5, 7, 10, 10.5, 41 px), pale 15
+  to 136 px at 13. At the close eye the Node read and the page's part masks agree (run and width alike to
+  0.002 W, gap 486 against 489 px, pale 74 against 75 px).
+- A fault in `b4691.trial.bars.print.txt`: its lines for A from the seat (`A_rough_seat`, `A_film_seat`) are
+  unsound: those draws' wing mask holds a close eye's px count (12334, 11881). The row's own print
+  (`b4691.bars.red3.print.txt`) is the read of A from the seat.
