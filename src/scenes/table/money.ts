@@ -73,11 +73,13 @@ const nextPile = (things: ThingsSlice, seat: SeatName): number => {
  * approved picture does not tell its way up (the same reader: no letter can be read in it). Headset: UNKNOWN.
  */
 const HALF_TURN: Record<SeatName, number> = { You: Math.PI, Sal: 0, Vince: 0, Donnie: 0 };
+/** The turn of a seat's pile as its stacks are laid: T's turn of the spot and the half turn above. Given in two places: the piles here, and a stack's home (queries.ts, homeOf). */
+export const pileTurnOf = (seat: SeatName, pile: number): number => moneySpots(seat).stacks[pile].yaw + HALF_TURN[seat];
 const pileAt = (seat: SeatName, pile: number, n: number): { at: Flat; yaw: number } => {
   const spot = moneySpots(seat).stacks[pile];
   const dx = (valueAt(config.seed, pile, n, 1) - 0.5) * 2 * PILE_SCATTER_M;
   const dz = (valueAt(config.seed, pile, n, 2) - 0.5) * 2 * PILE_SCATTER_M;
-  return { at: [spot.at[0] + dx, spot.at[1] + dz], yaw: spot.yaw + HALF_TURN[seat] + (valueAt(config.seed, pile, n, 3) - 0.5) * 0.08 };
+  return { at: [spot.at[0] + dx, spot.at[1] + dz], yaw: pileTurnOf(seat, pile) + (valueAt(config.seed, pile, n, 3) - 0.5) * 0.08 };
 };
 
 /** Sets a seat's money down at T's places: the stacks in two piles, the rolls standing beside them. */
