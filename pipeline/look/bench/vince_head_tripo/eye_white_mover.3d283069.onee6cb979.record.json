@@ -103,7 +103,7 @@
     ],
     "greatestChannelDifferenceFromF2": 14.1
    },
-   "tests": "1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+   "tests": "1 failed | 6 passed (7)",
    "blobs": [
     "c7ad6fb56ad7a72bbd654e74c56d9d18592bdc81",
     "83483fad785a2a51de3b094bd46f2ae5352e6b7e"
@@ -187,7 +187,7 @@
     ],
     "greatestChannelDifferenceFromF2": 14.3
    },
-   "tests": "1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+   "tests": "1 failed | 6 passed (7)",
    "blobs": [
     "871d17705b657218d60f0a960c0455240ba35400",
     "ca3365b78fec2fd3ab037fe566524b3598b8be92"
@@ -229,7 +229,7 @@
     ],
     "greatestChannelDifferenceFromF2": 14.0
    },
-   "tests": "1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+   "tests": "1 failed | 6 passed (7)",
    "blobs": [
     "23c86b3192adcd9e495d8cc0b9ccf69d1d7e9f9c",
     "b45100a7d7ac30764cca69c2feec617ead315277"
@@ -271,7 +271,7 @@
     ],
     "greatestChannelDifferenceFromF2": 13.0
    },
-   "tests": "1 \u23af\u23af\u23af\u23af\u23af\u23af\u23af",
+   "tests": "1 failed | 6 passed (7)",
    "blobs": [
     "8ab5b171f923ec2c90c8b4789c48aa223fc6e032",
     "9e4075af93b532b063b43b7f8b110e28587bc716"

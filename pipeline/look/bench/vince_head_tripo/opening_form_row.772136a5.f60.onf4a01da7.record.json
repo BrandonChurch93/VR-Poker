@@ -1,0 +1,351 @@
+{
+ "what": "Reader rq3 on sheet m290 (STATED there): H, the height from the opening's top down to the lower end of the dark (Lum = 0.2126 R + 0.7152 G + 0.0722 B under 40), is on the copy tallest at 0.23 of the dark's width from its left end and there 1.41 times H at the middle; in all eight cells that share was 0.73 to 0.86 and the tallest column lay at or right of the middle. On the copy \"under the dark stand a lit tongue and a row of lower teeth; they are not in H\". The bar is the lead's (B4122 (2)): H at the left quarter over H at the middle at least theBarAtLeast, both tiers; \"met\" is written per tier and the tool ends with 1 where a tier is under it.  The reading, the same on the copy and on both tiers' lit stills (the seat's eye, 13.3 degrees upright, 1280 by 720): the opening is read as opening_row.py reads it (on the copy the teeth and the dark inside copyMouthBox, on a tier the px of the mouth's own parts by the pair's paint; the one piece that holds the upper row). The dark is the largest one piece of px under darkUnderLum inside it; W is that piece's width in columns; H in a column is from the opening's topmost px there to the dark piece's lowest px there. Written: the median of H over the columns from leftQuarter[0] to leftQuarter[1] of W, the same over middle[0] to middle[1], their share (the row), the tallest column's place, and H over W at each tenth of W. Beside it, so that a reader can tell the lips' outline from what stands lit inside it: the outline's own share (a column's height from the opening's topmost to its lowest px, the same two places, with the columns and the top and lowest rows where it was read, in the px of the picture read: the copy's own, or the still's cut, which starts at x 400, y 330 of the still; on the copy the outline is opening_row.py's reading, teeth and px under its copyDarkUnderLum, which holds the lit tongue and the lower teeth between them), and on the tiers which parts' px stand in the column at the left quarter and at the middle (rows under the opening's top, median Lum), the px of the lower teeth in sight and the tongue's px with their median Lum. The copy is seen from the front and the still from the seat, 17.8 degrees to one side (opening_row.py says so too).  WHOSE THE ROW IS (lead's B4139 (2), as traced on the placed pair at c205415c, scratch/opening_form_points.py): the lips' outline does not make the difference at the middle (its own share: the copy 0.91, film 0.85, rough 0.77); the copy has a lit tongue and the lower row filling the lower half of the opening where the tiers are dark down to the lower lip. The tongue's place and the lower row's place are the first mouth's; the tongue's shade is the light's; the 0.2 of mouthLowerDown at the laugh is the faces'. The head's builder draws no trial for this row; his of it is the rough's outline at the left quarter (0.77 against film's 0.85). Writes \"zero +changes\" only when git status is empty. ",
+ "commit": "772136a56fb96b6d64916e177adca2b260a696e0",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "reads": {
+  "darkUnderLum": 40,
+  "leftQuarter": [
+   0.2,
+   0.26
+  ],
+  "middle": [
+   0.47,
+   0.53
+  ],
+  "theBarAtLeast": 1.2,
+  "theReaderOnM290": {
+   "theCopy": 1.41,
+   "theCells": [
+    0.73,
+    0.86
+   ],
+   "by": "rq3, STATED"
+  }
+ },
+ "theCopy": {
+  "theDarkPiecePx": 2704,
+  "widthPx": 177,
+  "hAtTheLeftQuarterPx": 34.0,
+  "hAtTheMiddlePx": 26.0,
+  "leftQuarterOverMiddle": 1.308,
+  "tallestPx": 36,
+  "tallestAtShareOfTheWidth": 0.256,
+  "hOverTheWidthAtEachTenth": [
+   0.085,
+   0.181,
+   0.181,
+   0.175,
+   0.147,
+   0.147,
+   0.119,
+   0.141,
+   0.127
+  ],
+  "theOutline": {
+   "heightAtTheLeftQuarterPx": 46.5,
+   "heightAtTheMiddlePx": 51.0,
+   "leftQuarterOverMiddle": 0.912,
+   "heightOverTheWidthAtEachTenth": [
+    0.141,
+    0.243,
+    0.277,
+    0.288,
+    0.288,
+    0.266,
+    0.22,
+    0.266,
+    0.144
+   ],
+   "inThePictureItWasReadOn": {
+    "leftQuarter": {
+     "columns": [
+      545,
+      556
+     ],
+     "topRow": 540.0,
+     "lowestRow": 585.5
+    },
+    "middle": {
+     "columns": [
+      593,
+      603
+     ],
+     "topRow": 546.0,
+     "lowestRow": 596.0
+    }
+   }
+  }
+ },
+ "tiers": {
+  "film": {
+   "theDarkPiecePx": 8625,
+   "widthPx": 234,
+   "hAtTheLeftQuarterPx": 62.0,
+   "hAtTheMiddlePx": 71.0,
+   "leftQuarterOverMiddle": 0.873,
+   "tallestPx": 75,
+   "tallestAtShareOfTheWidth": 0.755,
+   "hOverTheWidthAtEachTenth": [
+    0.184,
+    0.226,
+    0.282,
+    0.312,
+    0.303,
+    0.295,
+    0.299,
+    0.321,
+    0.282
+   ],
+   "theOutline": {
+    "heightAtTheLeftQuarterPx": 62.0,
+    "heightAtTheMiddlePx": 73.0,
+    "leftQuarterOverMiddle": 0.849,
+    "heightOverTheWidthAtEachTenth": [
+     0.188,
+     0.235,
+     0.286,
+     0.325,
+     0.312,
+     0.303,
+     0.312,
+     0.325,
+     0.286
+    ],
+    "inThePictureItWasReadOn": {
+     "leftQuarter": {
+      "columns": [
+       47,
+       61
+      ],
+      "topRow": 136.0,
+      "lowestRow": 197.0
+     },
+     "middle": {
+      "columns": [
+       110,
+       123
+      ],
+      "topRow": 144.0,
+      "lowestRow": 216.0
+     }
+    }
+   },
+   "byPart": {
+    "leftQuarter": {
+     "upperTeeth": {
+      "pxAColumn": 22.7,
+      "rowsUnderTheTop": [
+       2,
+       28
+      ],
+      "lumMedian": 139.0
+     },
+     "tongue": {
+      "pxAColumn": 5.1,
+      "rowsUnderTheTop": [
+       53,
+       63
+      ],
+      "lumMedian": 8.9
+     },
+     "gums": {
+      "pxAColumn": 13.6,
+      "rowsUnderTheTop": [
+       2,
+       43
+      ],
+      "lumMedian": 14.8
+     },
+     "skinBehindTheLine": {
+      "pxAColumn": 3.1,
+      "rowsUnderTheTop": [
+       0,
+       66
+      ],
+      "lumMedian": 85.7
+     }
+    },
+    "middle": {
+     "upperTeeth": {
+      "pxAColumn": 24.4,
+      "rowsUnderTheTop": [
+       0,
+       25
+      ],
+      "lumMedian": 176.1
+     },
+     "tongue": {
+      "pxAColumn": 6.8,
+      "rowsUnderTheTop": [
+       65,
+       72
+      ],
+      "lumMedian": 18.1
+     },
+     "gums": {
+      "pxAColumn": 33.4,
+      "rowsUnderTheTop": [
+       24,
+       58
+      ],
+      "lumMedian": 21.8
+     },
+     "skinBehindTheLine": {
+      "pxAColumn": 1.9,
+      "rowsUnderTheTop": [
+       71,
+       74
+      ],
+      "lumMedian": 100.6
+     }
+    }
+   },
+   "lowerTeethPxInSight": 0,
+   "tonguePxInSight": 1597,
+   "tongueLumMedian": 19.1,
+   "tonguePxNotDark": 51
+  },
+  "rough": {
+   "theDarkPiecePx": 4782,
+   "widthPx": 231,
+   "hAtTheLeftQuarterPx": 56.0,
+   "hAtTheMiddlePx": 73.0,
+   "leftQuarterOverMiddle": 0.767,
+   "tallestPx": 75,
+   "tallestAtShareOfTheWidth": 0.552,
+   "hOverTheWidthAtEachTenth": [
+    0.199,
+    0.229,
+    0.264,
+    0.294,
+    0.316,
+    0.312,
+    0.303,
+    0.299,
+    0.277
+   ],
+   "theOutline": {
+    "heightAtTheLeftQuarterPx": 58.0,
+    "heightAtTheMiddlePx": 75.0,
+    "leftQuarterOverMiddle": 0.773,
+    "heightOverTheWidthAtEachTenth": [
+     0.221,
+     0.247,
+     0.268,
+     0.299,
+     0.325,
+     0.316,
+     0.312,
+     0.303,
+     0.286
+    ],
+    "inThePictureItWasReadOn": {
+     "leftQuarter": {
+      "columns": [
+       46,
+       60
+      ],
+      "topRow": 135.0,
+      "lowestRow": 192.0
+     },
+     "middle": {
+      "columns": [
+       108,
+       122
+      ],
+      "topRow": 140.0,
+      "lowestRow": 213.0
+     }
+    }
+   },
+   "byPart": {
+    "leftQuarter": {
+     "upperTeeth": {
+      "pxAColumn": 23.6,
+      "rowsUnderTheTop": [
+       0,
+       25
+      ],
+      "lumMedian": 93.5
+     },
+     "gums": {
+      "pxAColumn": 19.7,
+      "rowsUnderTheTop": [
+       3,
+       53
+      ],
+      "lumMedian": 27.8
+     },
+     "skinBehindTheLine": {
+      "pxAColumn": 1.7,
+      "rowsUnderTheTop": [
+       55,
+       63
+      ],
+      "lumMedian": 168.1
+     }
+    },
+    "middle": {
+     "upperTeeth": {
+      "pxAColumn": 26.5,
+      "rowsUnderTheTop": [
+       1,
+       27
+      ],
+      "lumMedian": 168.3
+     },
+     "lowerTeeth": {
+      "pxAColumn": 0.3,
+      "rowsUnderTheTop": [
+       74,
+       74
+      ],
+      "lumMedian": 230.2
+     },
+     "tongue": {
+      "pxAColumn": 6.0,
+      "rowsUnderTheTop": [
+       67,
+       74
+      ],
+      "lumMedian": 32.4
+     },
+     "gums": {
+      "pxAColumn": 9.9,
+      "rowsUnderTheTop": [
+       28,
+       38
+      ],
+      "lumMedian": 41.2
+     },
+     "lining": {
+      "pxAColumn": 0.1,
+      "rowsUnderTheTop": [
+       1,
+       1
+      ],
+      "lumMedian": 97.8
+     },
+     "skinBehindTheLine": {
+      "pxAColumn": 0.9,
+      "rowsUnderTheTop": [
+       0,
+       75
+      ],
+      "lumMedian": 144.5
+     }
+    }
+   },
+   "lowerTeethPxInSight": 4,
+   "tonguePxInSight": 1157,
+   "tongueLumMedian": 32.6,
+   "tonguePxNotDark": 114
+  }
+ },
+ "met": {
+  "film": false,
+  "rough": false
+ },
+ "theBarIsReadOn": "the two medians in px as they stand, not on the share rounded to three places"
+}

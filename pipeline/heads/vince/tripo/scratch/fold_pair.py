@@ -2,7 +2,7 @@
 """scratch print and trial step (lead's B4193 (2) row A, (4)): the pair of triangles under the rough's lower lip that
 folds at the laugh, which shape folds it, and three ways to mend it, each read before anything is written.
    python3 fold_pair.py <pair folder> <spec json: shapes, world, cam>                      the print, writes nothing
-   python3 fold_pair.py <pair folder> <spec json> <out folder> jaw|swap|side|both [out json]         the trial's pair, film copied as it is
+   python3 fold_pair.py <pair folder> <spec json> <out folder> jaw|swap|side|side:<share>|both [out json]         the trial's pair, film copied as it is
 The band is row A's (tests/faces.head.vince.test.ts): the showing skin within 30 mm of the middle whose rest place
 lies from 0 to 10 mm under the lower lip's line; a side is one two of the band's triangles share; its angle is the
 angle between the two triangles.
@@ -89,19 +89,24 @@ for nm, w in [("the laugh", W)] + [("%s alone at 1" % k, {k: 1.0}) for k in ("ja
         X = lay(P, TT, w); m, n = bandmost(X, tr); row.append("%s %.1f (band %.1f, %d over 90)" % (tag, ang(X, tr, one)[0], m, n))
     print("     %s: %s" % (nm, "; ".join(row)))
 alone2 = {k: (float(ang(P + Tside[k], tri2, one)[0]), bandmost(P + Tside[k], tri2)[0]) for k in T}; print("     both: every shape alone at 1 that takes the band past 90 degrees: " + ("; ".join("%s %.1f" % (k, v[1]) for k, v in alone2.items() if v[1] > 90) or "none") + "; as it stands: " + ("; ".join("%s %.1f" % (k, bandmost(P + T[k], tri)[0]) for k in T if bandmost(P + T[k], tri)[0] > 90) or "none"))
+# the side's mend at smaller sizes (lead's B4411 A): the point goes a share of the way from its own move in jawOpen to the side's under it
+def sized(sv): Jz = T["jawOpen"].copy(); Jz[p] = T["jawOpen"][p] + sv * (Js[p] - T["jawOpen"][p]); return Jz.astype("<f4").astype(float)
+print("  mend side at a share of the way (side:<share>): the angle between the two triangles at the laugh, the band's greatest and its sides over 90, how far the point stands from where it stood at the laugh")
+for sv in (1.0, 0.9, 0.8, 0.75, 0.7, 0.65, 0.6, 0.55, 0.5, 0.25):
+    Tz = dict(T); Tz["jawOpen"] = sized(sv); X = lay(P, Tz, W); m, n = bandmost(X, tri); print("     %.2f: %.1f (band %.1f, %d over 90); %.2f mm; jawOpen alone at 1: %.1f" % (sv, ang(X, tri, one)[0], m, n, float(np.linalg.norm((X - lay(P, T, W))[p])) * 1000, ang(P + Tz["jawOpen"], tri, one)[0]))
 if len(sys.argv) < 5: sys.exit(0)
 # the trial's pair
 out, way = sys.argv[3:5]; os.makedirs(out, exist_ok=True); src = "%s/vince-head.rough.glb" % pair; raw = bytearray(open(src, "rb").read()); jl = struct.unpack_from("<I", raw, 12)[0]; G = json.loads(raw[20:20 + jl]); b0 = 20 + jl + 8
 head = [n for n in G["nodes"] if n.get("name") == "head"][0]; mesh = G["meshes"][head["mesh"]]; pr = mesh["primitives"][0]; names = list(mesh["extras"]["targetNames"])
-if way in ("jaw", "side", "both"):
-    Jn = Jn if way == "jaw" else Js
+if way in ("jaw", "side", "both") or way.startswith("side:"):
+    Jn = Jn if way == "jaw" else (sized(float(way.split(":")[1])) if ":" in way else Js)
     ac = G["accessors"][pr["targets"][names.index("jawOpen")]["POSITION"]]; assert "sparse" in ac and "bufferView" not in ac; sp = ac["sparse"]; bi = G["bufferViews"][sp["indices"]["bufferView"]]; bv = G["bufferViews"][sp["values"]["bufferView"]]
     ix = np.frombuffer(bytes(raw), DT[sp["indices"]["componentType"]], sp["count"], b0 + bi.get("byteOffset", 0) + sp["indices"].get("byteOffset", 0)).astype(int); slot = int(np.nonzero(ix == plan["point"])[0][0])
     o = b0 + bv.get("byteOffset", 0) + sp["values"].get("byteOffset", 0) + 12 * slot; raw[o:o + 12] = Jn[plan["point"]].astype("<f4").tobytes()
 if way in ("swap", "both"):
     ac = G["accessors"][pr["indices"]]; bv = G["bufferViews"][ac["bufferView"]]; dt = DT[ac["componentType"]]; w = np.dtype(dt).itemsize; o = b0 + bv.get("byteOffset", 0) + ac.get("byteOffset", 0)
     for t in (plan["thin"], plan["other"]): raw[o + 3 * t * w:o + 3 * t * w + 3 * w] = tri2[t].astype(dt).tobytes()
-if way not in ("jaw", "swap", "side", "both"): raise SystemExit("jaw, swap, side or both")
+if way not in ("jaw", "swap", "side", "both") and not way.startswith("side:"): raise SystemExit("jaw, swap, side, side:<share> or both")
 dst = "%s/vince-head.rough.glb" % out; open(dst, "wb").write(bytes(raw)); shutil.copyfile("%s/vince-head.film.glb" % pair, "%s/vince-head.film.glb" % out); g2 = LT.load(dst)
 blob = lambda p: subprocess.check_output(["git", "hash-object", os.path.abspath(p)]).decode().strip(); git = lambda *a: subprocess.run(["git", "-C", HERE, *a], capture_output=True, text=True).stdout.strip()
 rec = {"what": "the trial pair of fold_pair.py, mend %s: rough alone changes, film is copied as it is" % way, "commit": git("rev-parse", "HEAD"), "changes": "zero +changes" if not git("status", "--porcelain") else "+changes", "headMirrored": False, "mend": way, "plan": plan,
