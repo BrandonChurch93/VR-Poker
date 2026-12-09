@@ -1,0 +1,8 @@
+L=/tmp/n20_chain.log
+LAST=""
+stamp "IN72 begins: tests/scene.donnie.mouth-inside alone on four older commits of the line, to find where its rough lower-row row turned (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+step 34b2992a2beac29ed20b29956b20907c9faa6899 l_t53_dmi_34b2 unit tests/scene.donnie.mouth-inside.test.ts
+step b0f2ddb8d5444a3d901e489d796df8e103a6b2cb l_t53_dmi_b0f2 unit tests/scene.donnie.mouth-inside.test.ts
+step 4d28ef909b5b2942b2f833a203e045677d94c050 l_t53_dmi_4d28 unit tests/scene.donnie.mouth-inside.test.ts
+step 9752b6f9c16fddd3660f38813a9534418361f074 l_t53_dmi_9752 unit tests/scene.donnie.mouth-inside.test.ts
+stamp "IN72 ends"

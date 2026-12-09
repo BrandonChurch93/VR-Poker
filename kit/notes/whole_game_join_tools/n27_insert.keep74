@@ -1,0 +1,26 @@
+L=/tmp/n20_chain.log
+LAST=""
+stamp "IN74 begins: the page's three laid as f66277d2 (7bd3ac27), 34775d76 (TEST 1e7cdbe7), 4e2fcf66 (MEND 35f96926): tsc on each; the three on the first and the last in the side tree; then a build and the page's files on each (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+( sh /tmp/bis_run6.sh > /dev/null 2>&1 & )
+step f66277d2f36092f85d69252dc4f22f197cf297b4 l_t54_tsc_a none
+step 34775d76290efff17da3e982cd9a5988f923d120 l_t54_tsc_b none
+step 4e2fcf6663e0f87a4421a730f3e42c16102d1e15 l_t54_tsc_c none
+while [ ! -f /tmp/bis_run6.done ]; do sleep 5; done
+stamp "IN74: the three: $(cat /tmp/bis_run6.part | tr '\n' ';' | cut -c1-600)"
+step f66277d2f36092f85d69252dc4f22f197cf297b4 l_t54_tsc_a2 none
+npm run build > /tmp/n20_build_t54a.log 2>&1; stamp "npm run build on $(git rev-parse HEAD) exit $? (dist $(du -sm dist | cut -f1) MB, $(find dist -type f | wc -l) files, free $(df -m / | tail -1 | awk '{print $4}') MB)"
+sleep 10
+step f66277d2f36092f85d69252dc4f22f197cf297b4 l_t54_uploads_a browser tests/page.b4797-uploads.test.ts
+step 34775d76290efff17da3e982cd9a5988f923d120 l_t54_tsc_b2 none
+npm run build > /tmp/n20_build_t54b.log 2>&1; stamp "npm run build on $(git rev-parse HEAD) exit $? (dist $(du -sm dist | cut -f1) MB, $(find dist -type f | wc -l) files, free $(df -m / | tail -1 | awk '{print $4}') MB)"
+sleep 10
+step 34775d76290efff17da3e982cd9a5988f923d120 l_t54_held_b browser tests/page.b5071-heldframe.test.ts
+step 4e2fcf6663e0f87a4421a730f3e42c16102d1e15 l_t54_tsc_c2 none
+npm run build > /tmp/n20_build_t54c.log 2>&1; stamp "npm run build on $(git rev-parse HEAD) exit $? (dist $(du -sm dist | cut -f1) MB, $(find dist -type f | wc -l) files, free $(df -m / | tail -1 | awk '{print $4}') MB)"
+sleep 10
+step 4e2fcf6663e0f87a4421a730f3e42c16102d1e15 l_t54_held_c browser tests/page.b5071-heldframe.test.ts
+sleep 10
+step 4e2fcf6663e0f87a4421a730f3e42c16102d1e15 l_t54_uploads_c browser tests/page.b4797-uploads.test.ts
+sleep 10
+step 4e2fcf6663e0f87a4421a730f3e42c16102d1e15 l_t54_opaque_c browser tests/page.opaquesort.test.ts
+stamp "IN74 ends"

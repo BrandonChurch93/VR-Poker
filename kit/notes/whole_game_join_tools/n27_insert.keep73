@@ -1,0 +1,20 @@
+L=/tmp/n20_chain.log
+LAST=""
+stamp "IN73 begins: tests/scene.donnie.mouth-inside alone, halving the line's first-parent commits from df73fe09 to b0f2ddb8 (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+bq_lo=1
+bq_hi=$(wc -l < /tmp/dmi_list.txt)
+step $(sed -n "1p" /tmp/dmi_list.txt) l_t53_bq_first unit tests/scene.donnie.mouth-inside.test.ts
+bq_first=$(tail -1 /tmp/n20_B_l_t53_bq_first.log)
+echo "first $(sed -n 1p /tmp/dmi_list.txt) $bq_first" > /tmp/dmi_bisect.txt
+bq_i=0
+while [ $((bq_hi - bq_lo)) -gt 1 ]; do
+  bq_mid=$(( (bq_lo + bq_hi) / 2 ))
+  bq_i=$((bq_i + 1))
+  bq_sha=$(sed -n "${bq_mid}p" /tmp/dmi_list.txt)
+  step $bq_sha l_t53_bq_$bq_i unit tests/scene.donnie.mouth-inside.test.ts
+  bq_r=$(tail -1 /tmp/n20_B_l_t53_bq_$bq_i.log)
+  echo "$bq_mid $bq_sha $bq_r" >> /tmp/dmi_bisect.txt
+  if [ "$bq_r" = "exit 0" ]; then bq_lo=$bq_mid; else bq_hi=$bq_mid; fi
+done
+echo "last green line $bq_lo $(sed -n "${bq_lo}p" /tmp/dmi_list.txt); first red line $bq_hi $(sed -n "${bq_hi}p" /tmp/dmi_list.txt)" >> /tmp/dmi_bisect.txt
+stamp "IN73 ends: $(tail -1 /tmp/dmi_bisect.txt)"

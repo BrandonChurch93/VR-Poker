@@ -1,0 +1,5 @@
+L=/tmp/n20_chain.log
+LAST=""
+stamp "IN71 begins: the line's own read of Donnie's mouth unit files at f5032321, before any lay of the second mouth's fit (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+step f50323211251c0ebe251db5ad8f9fa10418f4a68 l_t53_donnie_mouth_u unit tests/scene.donnie.mouth-inside.test.ts tests/scene.donnie.mouth-neck.test.ts tests/scene.donnie.mouth-reach.test.ts tests/scene.donnie.mouth-rim.test.ts tests/scene.donnie.mouth-rows.test.ts tests/scene.donnie.mouth-tone.test.ts tests/scene.donnie.mouth-tongue-width.test.ts
+stamp "IN71 ends"
