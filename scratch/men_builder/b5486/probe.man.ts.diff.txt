@@ -1,0 +1,66 @@
+diff --git a/src/scenes/sal/built/man.ts b/src/scenes/sal/built/man.ts
+index f6f2158b4..58ffa2642 100644
+--- a/src/scenes/sal/built/man.ts
++++ b/src/scenes/sal/built/man.ts
+@@ -1247,6 +1247,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+           const cValid = !!cRow && clips.get(prev.name)?.steps === cRow.steps;
+           const glassOff = gValid && prev.step > gRow!.grab && prev.step < gRow!.back;
+           const cigarOff = cValid && prev.step >= cRow!.out && prev.step < cRow!.back;
++          ((globalThis as any).__MH_LOG as ((o: unknown) => void) | undefined)?.({ at: "walkHomeFrom 1243", prev, cutAt, paced, easeSteps, easeAlone, gValid, cValid, glassOff, cigarOff, gSteps: gRow?.steps, grab: gRow?.grab, back: gRow?.back, lastStepRule: gValid ? prev.step >= gRow!.steps - 1 : null });
+           if (!glassOff && !cigarOff) {
+             if (!easeAlone || !gValid || prev.step >= gRow!.steps - 1) return false;
+             const afterCut = Math.floor((safeTick - cutAt) / k) + 1;
+@@ -1347,6 +1348,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+         // A sip cut inside its own ease out of the action before it (its first TRANSITION_BLEND_STEPS steps: the
+         // glass is on the felt, the cigar in his mouth) was drawn as a mix with that action, which the field
+         // does not name: it is walked from `befores`, which holds both at the cut.
++        ((globalThis as any).__MH_LOG as ((o: unknown) => void) | undefined)?.({ at: "1346 state", tick: safeTick, action: s.action, variant: s.variant, since: s.actionSince, cut: (s as any).cut, cutOf: (s as any).cutOf, before: s.before, befores: s.befores, homing: homing ?? null, rawNow, conds1350: homing ? [Number.isFinite(homing.cutAt), homing.cutAt <= safeTick, homing.cutAt <= s.actionSince, homing.cutAt - homing.since >= TRANSITION_BLEND_STEPS * k] : null });
+         if (
+           homing &&
+           Number.isFinite(homing.cutAt) &&
+@@ -1363,7 +1365,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+           for (let hi = 0; hi < history.length; hi++) {
+             const entry = history[hi]!;
+             if (!Number.isFinite(nextStart) || !Number.isFinite(safeTick)) break;
+-            if (walkHomeFrom(beforeNowAt(entry, nextStart - k), nextStart, true, TRANSITION_BLEND_STEPS, false)) break;
++            const __r = walkHomeFrom(beforeNowAt(entry, nextStart - k), nextStart, true, TRANSITION_BLEND_STEPS, false);
++            ((globalThis as any).__MH_LOG as ((o: unknown) => void) | undefined)?.({ at: "1366 walk from befores", hi, entry, nextStart, prevAt: beforeNowAt(entry, nextStart - k), result: __r, cutSipEase: cutSipEase ? { backPose: cutSipEase.backPose, weight: cutSipEase.weight } : null, carryingCutSip });
++            if (__r) break;
+             nextStart = entry.since;
+           }
+         }
+@@ -1409,6 +1413,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+     }
+     if (!play && !carryingCutSip) {
+       const named = Number.isFinite(homingCutAt);
++      ((globalThis as any).__MH_LOG as ((o: unknown) => void) | undefined)?.({ at: "1408 chain begins", named, homingCutAt, cutSipEase: cutSipEase ? { backPose: cutSipEase.backPose, weight: cutSipEase.weight } : null, carryingCutSip, now });
+       if (cutSipEase && !named) {
+         blendBase = cutSipEase.backPose;
+         blendChain.push({ pose: now, weight: cutSipEase.weight });
+@@ -1429,8 +1434,10 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+                 ? Math.min(TRANSITION_BLEND_STEPS, Math.max(1, curCigar.out - 1))
+                 : TRANSITION_BLEND_STEPS;
+             const elapsed = Math.floor((curTick - curStart) / k);
++            ((globalThis as any).__MH_LOG as ((o: unknown) => void) | undefined)?.({ at: "1431 link", hi, curNow, curStart, curTick, elapsed, blendSteps, breaks1432: !Number.isFinite(elapsed) || elapsed < 0 || elapsed >= blendSteps });
+             if (!Number.isFinite(elapsed) || elapsed < 0 || elapsed >= blendSteps) break;
+             const prev = beforeNowAt(history[hi]!, curStart - k);
++            ((globalThis as any).__MH_LOG as ((o: unknown) => void) | undefined)?.({ at: "1433 prev", hi, entry: history[hi], prev, posesMatch1434: posesMatch(prev, { name: curNow.name, step: 0, as: curNow.as }) });
+             if (posesMatch(prev, { name: curNow.name, step: 0, as: curNow.as })) {
+               // He began this one in the pose the one before left him in: nothing to ease, UNLESS the one
+               // before was itself still easing out of the one before it on that step (a sip cut on its
+@@ -1445,6 +1452,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+                   : TRANSITION_BLEND_STEPS;
+               const belowElapsed = Math.floor((curStart - k - history[hi]!.since) / k);
+               const below = history[hi + 1];
++              ((globalThis as any).__MH_LOG as ((o: unknown) => void) | undefined)?.({ at: "1448 below", hi, belowElapsed, belowSteps, below: below ?? null, breaks1448: !below || !(belowElapsed >= 0 && belowElapsed < belowSteps) || (named && history[hi]!.since <= homingCutAt), belowPrev: below ? beforeNowAt(below, history[hi]!.since - k) : null, breaks1449: below ? posesMatch(beforeNowAt(below, history[hi]!.since - k), { name: prev.name, step: 0, as: prev.as }) : null });
+               if (!below || !(belowElapsed >= 0 && belowElapsed < belowSteps) || (named && history[hi]!.since <= homingCutAt)) break;
+               if (posesMatch(beforeNowAt(below, history[hi]!.since - k), { name: prev.name, step: 0, as: prev.as })) break;
+             }
+@@ -1542,6 +1550,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+       const steps = Math.floor((safeTick - since) / k) - back;
+       return steps >= 0 && steps <= CUT_HELD_STEPS;
+     };
++    ((globalThis as any).__MH_LOG as ((o: unknown) => void) | undefined)?.({ at: "1545 drawn", tick: safeTick, now, chain: blendChain.map((c) => ({ pose: c.pose, weight: c.weight })), blendBase, blendBaseAction, cutSipEase: cutSipEase ? { backPose: cutSipEase.backPose, weight: cutSipEase.weight } : null, carryingCutSip });
+     // 1. The action writes every bone (with smooth transition blending across clip boundaries / mid-clip cuts).
+     const restRightNow = now.name.includes(".idle-at-the-table.") ? 1 : restRightWeightAt(now.name, now.step);
+     let salStacksTopY = 0;

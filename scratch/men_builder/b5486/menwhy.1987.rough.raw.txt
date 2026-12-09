@@ -1,0 +1,18 @@
+HEAD ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1
+START 4:49:25 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_menwhy.test.ts > probe: the step of a man's hold on the tick he begins an action > rough, seed 1987
+MENWHY seed 1987 rough: to tick 107040, 260 rows, 254 log rows
+
+ ✓ |unit| tests/zz_menwhy.test.ts (1 test) 30875ms
+     ✓ rough, seed 1987  30873ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  23:49:26
+   Duration  34.18s (transform 2.51s, setup 0ms, import 3.13s, tests 30.87s, environment 0ms)
+
+EXIT 0
+END 4:50:00 PM
