@@ -1,0 +1,165 @@
+Table builder twenty. The lead's B4891 (1): the men's own giver in played hands, seeds 2, 5, 9, 10, 11: ticks from a move's first tick to the giver at its first thing.
+Read on ac204eb2e1b75703a19aec6f4c48b9740b1a0ff1 (the probe untracked beside, removed after), Dec 9, 2026, 3:54:34 to 3:55:09 AM MT, nothing else running. Headset: UNKNOWN.
+Command: NO_COLOR=1 npx vitest run --project unit tests/zz_owngiver.test.ts
+Preset hand.whole (the row's own), 6,840 ticks a seed; rough bodies from public/assets/men; Vince and Donnie seated by tests/men.reach.helpers' seatMen, Sal by sal/built/testing's joinFromDisk and registerSalHandSteps.
+Counted: for every stamped thing of a man's move (by id and first tick), the first steps stepsOnMove gave with a touch; of those the move's first thing (nth 0).
+
+ZZG seed 2, hand.whole, 6840 ticks, the men's own givers (Vince and Donnie: men/reach; Sal: sal/built/handsteps), rough bodies; no steps by seat and kind {"Vince fold":11,"Donnie discard":1}
+ZZG   seed 2 Donnie ante stack: first things with a hand's steps 1, touch less first: least 27, most 27 [27] (least: stack.Donnie.14:3509, "ante" since 3512, first 3509, touch 3536); things that went alone 0; with no steps 0
+ZZG   seed 2 Donnie call stack: first things with a hand's steps 1, touch less first: least 16, most 16 [16] (least: stack.Donnie.12:5940, "call" since 5940, first 5940, touch 5956); things that went alone 0; with no steps 0
+ZZG   seed 2 Donnie discard card: first things with a hand's steps 0; things that went alone 1; with no steps 0
+ZZG   seed 2 Sal ante stack: first things with a hand's steps 1, touch less first: least 23, most 23 [23] (least: stack.Sal.14:3569, "ante" since 3572, first 3569, touch 3592); things that went alone 0; with no steps 0
+ZZG   seed 2 Sal call stack: first things with a hand's steps 1, touch less first: least 20, most 20 [20] (least: stack.Sal.12:5760, "call" since 5760, first 5760, touch 5780); things that went alone 0; with no steps 0
+ZZG   seed 2 Sal deal card: first things with a hand's steps 4, touch less first: least 20, most 23 [20 21 23 23] (least: card.31:4484, "deal" since 4484, first 4484, touch 4504); things that went alone 0; with no steps 0
+ZZG   seed 2 Sal discard card: first things with a hand's steps 1, touch less first: least 23, most 23 [23] (least: card.51:7097, "dealer draws" since 7100, first 7097, touch 7120); things that went alone 0; with no steps 0
+ZZG   seed 2 Vince ante stack: first things with a hand's steps 1, touch less first: least 13, most 13 [13] (least: stack.Vince.14:3539, "ante" since 3540, first 3539, touch 3552); things that went alone 0; with no steps 0
+ZZG   seed 2 Vince fold card: first things with a hand's steps 0; things that went alone 5; with no steps 0
+ZZG seed 5, hand.whole, 6840 ticks, the men's own givers (Vince and Donnie: men/reach; Sal: sal/built/handsteps), rough bodies; no steps by seat and kind {"Vince fold":13,"Donnie discard":6}
+ZZG   seed 5 Donnie ante stack: first things with a hand's steps 1, touch less first: least 19, most 19 [19] (least: stack.Donnie.14:3509, "ante" since 3512, first 3509, touch 3528); things that went alone 0; with no steps 0
+ZZG   seed 5 Donnie bet stack: first things with a hand's steps 2, touch less first: least 17, most 27 [17 27] (least: stack.Donnie.12:4747, "push a bet" since 4748, first 4747, touch 4764); things that went alone 0; with no steps 0
+ZZG   seed 5 Donnie call stack: first things with a hand's steps 1, touch less first: least 16, most 16 [16] (least: stack.Donnie.13:5724, "call" since 5724, first 5724, touch 5740); things that went alone 0; with no steps 0
+ZZG   seed 5 Donnie discard card: first things with a hand's steps 0; things that went alone 0; with no steps 3
+ZZG   seed 5 Sal ante stack: first things with a hand's steps 1, touch less first: least 23, most 23 [23] (least: stack.Sal.14:3569, "ante" since 3572, first 3569, touch 3592); things that went alone 0; with no steps 0
+ZZG   seed 5 Sal deal card: first things with a hand's steps 4, touch less first: least 20, most 21 [20 20 20 21] (least: card.12:4252, "deal" since 4252, first 4252, touch 4272); things that went alone 0; with no steps 0
+ZZG   seed 5 Sal discard card: first things with a hand's steps 1, touch less first: least 21, most 21 [21] (least: card.1:7347, "dealer draws" since 7348, first 7347, touch 7368); things that went alone 0; with no steps 0
+ZZG   seed 5 Sal raise stack: first things with a hand's steps 1, touch less first: least 21, most 21 [21] (least: stack.Sal.12:5535, "raise" since 5536, first 5535, touch 5556); things that went alone 0; with no steps 0
+ZZG   seed 5 Vince ante stack: first things with a hand's steps 1, touch less first: least 13, most 13 [13] (least: stack.Vince.14:3539, "ante" since 3540, first 3539, touch 3552); things that went alone 0; with no steps 0
+ZZG   seed 5 Vince fold card: first things with a hand's steps 0; things that went alone 0; with no steps 5
+ZZG seed 9, hand.whole, 6840 ticks, the men's own givers (Vince and Donnie: men/reach; Sal: sal/built/handsteps), rough bodies; no steps by seat and kind {"Donnie discard":1,"Vince discard":7}
+ZZG   seed 9 Donnie ante stack: first things with a hand's steps 1, touch less first: least 19, most 19 [19] (least: stack.Donnie.14:3509, "ante" since 3512, first 3509, touch 3528); things that went alone 0; with no steps 0
+ZZG   seed 9 Donnie discard card: first things with a hand's steps 0; things that went alone 1; with no steps 0
+ZZG   seed 9 Sal ante stack: first things with a hand's steps 1, touch less first: least 23, most 23 [23] (least: stack.Sal.14:3569, "ante" since 3572, first 3569, touch 3592); things that went alone 0; with no steps 0
+ZZG   seed 9 Sal call stack: first things with a hand's steps 1, touch less first: least 20, most 20 [20] (least: stack.Sal.12:8820, "call" since 8820, first 8820, touch 8840); things that went alone 0; with no steps 0
+ZZG   seed 9 Sal deal card: first things with a hand's steps 5, touch less first: least 20, most 23 [20 20 22 22 23] (least: card.9:4760, "deal" since 4760, first 4760, touch 4780); things that went alone 0; with no steps 0
+ZZG   seed 9 Sal discard card: first things with a hand's steps 1, touch less first: least 23, most 23 [23] (least: card.12:7513, "dealer draws" since 7516, first 7513, touch 7536); things that went alone 0; with no steps 0
+ZZG   seed 9 Vince ante stack: first things with a hand's steps 1, touch less first: least 13, most 13 [13] (least: stack.Vince.14:3539, "ante" since 3540, first 3539, touch 3552); things that went alone 0; with no steps 0
+ZZG   seed 9 Vince call stack: first things with a hand's steps 1, touch less first: least 15, most 15 [15] (least: stack.Vince.12:8737, "call" since 8740, first 8737, touch 8752); things that went alone 0; with no steps 0
+ZZG   seed 9 Vince discard card: first things with a hand's steps 0; things that went alone 3; with no steps 0
+ZZG seed 10, hand.whole, 6840 ticks, the men's own givers (Vince and Donnie: men/reach; Sal: sal/built/handsteps), rough bodies; no steps by seat and kind {"Donnie discard":6,"Vince discard":4}
+ZZG   seed 10 Donnie ante stack: first things with a hand's steps 1, touch less first: least 27, most 27 [27] (least: stack.Donnie.14:3509, "ante" since 3512, first 3509, touch 3536); things that went alone 0; with no steps 0
+ZZG   seed 10 Donnie bet stack: first things with a hand's steps 2, touch less first: least 23, most 26 [23 26] (least: stack.Donnie.13:7693, "push a bet" since 7696, first 7693, touch 7716); things that went alone 0; with no steps 0
+ZZG   seed 10 Donnie discard card: first things with a hand's steps 0; things that went alone 3; with no steps 0
+ZZG   seed 10 Sal ante stack: first things with a hand's steps 1, touch less first: least 23, most 23 [23] (least: stack.Sal.14:3569, "ante" since 3572, first 3569, touch 3592); things that went alone 0; with no steps 0
+ZZG   seed 10 Sal call stack: first things with a hand's steps 1, touch less first: least 43, most 43 [43] (least: stack.Sal.12:5662, "call" since 5664, first 5662, touch 5705); things that went alone 0; with no steps 0
+ZZG   seed 10 Sal deal card: first things with a hand's steps 5, touch less first: least 20, most 23 [20 20 21 22 23] (least: card.21:4264, "deal" since 4264, first 4264, touch 4284); things that went alone 0; with no steps 0
+ZZG   seed 10 Sal discard card: first things with a hand's steps 1, touch less first: least 22, most 22 [22] (least: card.10:7222, "dealer draws" since 7224, first 7222, touch 7244); things that went alone 0; with no steps 0
+ZZG   seed 10 Vince ante stack: first things with a hand's steps 1, touch less first: least 13, most 13 [13] (least: stack.Vince.14:3539, "ante" since 3540, first 3539, touch 3552); things that went alone 0; with no steps 0
+ZZG   seed 10 Vince call stack: first things with a hand's steps 1, touch less first: least 15, most 15 [15] (least: stack.Vince.12:5461, "call" since 5464, first 5461, touch 5476); things that went alone 0; with no steps 0
+ZZG   seed 10 Vince discard card: first things with a hand's steps 0; things that went alone 3; with no steps 0
+ZZG seed 11, hand.whole, 6840 ticks, the men's own givers (Vince and Donnie: men/reach; Sal: sal/built/handsteps), rough bodies; no steps by seat and kind {"Donnie discard":5,"Vince discard":6}
+ZZG   seed 11 Donnie ante stack: first things with a hand's steps 1, touch less first: least 27, most 27 [27] (least: stack.Donnie.14:3509, "ante" since 3512, first 3509, touch 3536); things that went alone 0; with no steps 0
+ZZG   seed 11 Donnie bet stack: first things with a hand's steps 2, touch less first: least 17, most 21 [17 21] (least: stack.Donnie.12:5203, "push a bet" since 5204, first 5203, touch 5220); things that went alone 0; with no steps 0
+ZZG   seed 11 Donnie call stack: first things with a hand's steps 1, touch less first: least 20, most 20 [20] (least: stack.Donnie.13:6176, "call" since 6176, first 6176, touch 6196); things that went alone 0; with no steps 0
+ZZG   seed 11 Donnie discard card: first things with a hand's steps 0; things that went alone 3; with no steps 0
+ZZG   seed 11 Donnie raise stack: first things with a hand's steps 1, touch less first: least 17, most 17 [17] (least: stack.Donnie.8:7743, "raise" since 7744, first 7743, touch 7760); things that went alone 0; with no steps 0
+ZZG   seed 11 Sal ante stack: first things with a hand's steps 1, touch less first: least 20, most 20 [20] (least: stack.Sal.14:3768, "ante" since 3768, first 3768, touch 3788); things that went alone 0; with no steps 0
+ZZG   seed 11 Sal call stack: first things with a hand's steps 1, touch less first: least 23, most 23 [23] (least: stack.Sal.6:8173, "call" since 8176, first 8173, touch 8196); things that went alone 0; with no steps 0
+ZZG   seed 11 Sal deal card: first things with a hand's steps 4, touch less first: least 20, most 22 [20 20 22 22] (least: card.19:4612, "deal" since 4612, first 4612, touch 4632); things that went alone 0; with no steps 0
+ZZG   seed 11 Sal discard card: first things with a hand's steps 1, touch less first: least 22, most 22 [22] (least: card.12:7170, "dealer draws" since 7172, first 7170, touch 7192); things that went alone 0; with no steps 0
+ZZG   seed 11 Sal raise stack: first things with a hand's steps 2, touch less first: least 20, most 23 [20 23] (least: stack.Sal.10:7656, "raise" since 7656, first 7656, touch 7676); things that went alone 0; with no steps 0
+ZZG   seed 11 Vince ante stack: first things with a hand's steps 1, touch less first: least 13, most 13 [13] (least: stack.Vince.14:3539, "ante" since 3540, first 3539, touch 3552); things that went alone 0; with no steps 0
+ZZG   seed 11 Vince call stack: first things with a hand's steps 4, touch less first: least 12, most 16 [12 14 14 16] (least: stack.Vince.12:5868, "call" since 5868, first 5868, touch 5880); things that went alone 0; with no steps 0
+ZZG   seed 11 Vince discard card: first things with a hand's steps 0; things that went alone 0; with no steps 3
+ZZG ALL SEEDS, the first thing of a move, touch less first, by man, kind and thing:
+ZZG   Donnie ante stack: 5 moves, least 19, most 27, middle 27
+ZZG   Donnie bet stack: 6 moves, least 17, most 27, middle 23
+ZZG   Donnie call stack: 3 moves, least 16, most 20, middle 16
+ZZG   Donnie raise stack: 1 moves, least 17, most 17, middle 17
+ZZG   Sal ante stack: 5 moves, least 20, most 23, middle 23
+ZZG   Sal call stack: 4 moves, least 20, most 43, middle 23
+ZZG   Sal deal card: 22 moves, least 20, most 23, middle 21
+ZZG   Sal discard card: 5 moves, least 21, most 23, middle 22
+ZZG   Sal raise stack: 3 moves, least 20, most 23, middle 21
+ZZG   Vince ante stack: 5 moves, least 13, most 13, middle 13
+ZZG   Vince call stack: 6 moves, least 12, most 16, middle 15
+ZZG THE LEAST OF ALL: 12 ticks
+
+---- the probe
+import { describe, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { gamePresets } from "../src/capture/presets";
+import { clockNumbers, config } from "../src/core/config";
+import type { Thing } from "../src/core/world";
+import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { joinFromDisk } from "../src/scenes/sal/built/testing";
+import { forgetNoSteps, noSteps } from "../src/scenes/table/handsteps";
+import { stepsOnMove } from "../src/scenes/table/onmove";
+import { readTheList } from "../src/sound/testing/listread";
+import { seatMen } from "./men.reach.helpers";
+
+const clock = clockNumbers();
+const SEEDS = (process.env.ZZ_SEEDS ?? "2,5,9,10,11").split(",").map(Number);
+describe("zz own giver", () => {
+  it("print", async () => {
+    const seated = await seatMen("rough");
+    const sal = await joinFromDisk("rough");
+    seatSal(sal, config);
+    await readTheList();
+    const out: string[] = [];
+    const all = new Map<string, number[]>();
+    for (const seed of SEEDS) {
+      forgetNoSteps();
+      seated.enter();
+      const offSal = registerSalHandSteps(sal, config);
+      const night = startNight({ preset: "hand.whole", seed, mode: "capture" });
+      const world = night.engine.world;
+      const ticks = Math.round(gamePresets["hand.whole"].seconds * clock.tickHz);
+      const seen = new Map<string, { seat: string; kind: string; thing: string; nth: number; first: number; touch: number; alone: boolean; none: boolean; sawAt: number; action: string; since: number }>();
+      for (let n = 0; n < ticks; n++) {
+        night.engine.step(1);
+        const tick = world.tick;
+        for (const t of world.things.list as Thing[]) {
+          if (!t || typeof t.data.mvSeat !== "string" || t.where === "away") continue;
+          const first = Number(t.data.mvFirst);
+          const key = `${t.id}:${first}`;
+          let s = seen.get(key);
+          if (!s) {
+            s = { seat: String(t.data.mvSeat), kind: String(t.data.mvKind), thing: t.kind, nth: Number(t.data.mvNth ?? -1), first, touch: NaN, alone: false, none: true, sawAt: -1, action: "", since: NaN };
+            seen.set(key, s);
+          }
+          if (!Number.isNaN(s.touch)) continue;
+          const on = stepsOnMove(world.things.list, t);
+          if (!on) continue;
+          s.none = false;
+          s.nth = on.move.nth;
+          if (on.alone) { s.alone = true; continue; }
+          if (!Number.isFinite(on.steps.touch) || on.steps.touch >= Number.MAX_SAFE_INTEGER) continue;
+          s.alone = false;
+          s.touch = on.steps.touch;
+          s.sawAt = tick;
+          s.action = String(t.data.mvAction ?? "");
+          s.since = Number((on.move as { actionSince?: number }).actionSince ?? NaN);
+        }
+      }
+      offSal();
+      seated.leave();
+      const by = new Map<string, { n: number; least: number; most: number; leastIs: string; alone: number; none: number; list: number[] }>();
+      for (const [key, s] of seen) {
+        if (s.seat === "You") continue;
+        const k = `${s.seat} ${s.kind} ${s.thing}`;
+        const g = by.get(k) ?? { n: 0, least: Infinity, most: -Infinity, leastIs: "", alone: 0, none: 0, list: [] };
+        by.set(k, g);
+        if (Number.isNaN(s.touch)) { if (s.alone) g.alone++; else g.none++; continue; }
+        if (s.nth !== 0) continue;
+        const d = s.touch - s.first;
+        g.n++;
+        g.list.push(d);
+        (all.get(k) ?? all.set(k, []).get(k)!).push(d);
+        if (d < g.least) { g.least = d; g.leastIs = `${key}, "${s.action}" since ${s.since}, first ${s.first}, touch ${s.touch}`; }
+        g.most = Math.max(g.most, d);
+      }
+      out.push(`ZZG seed ${seed}, hand.whole, ${ticks} ticks, the men's own givers (Vince and Donnie: men/reach; Sal: sal/built/handsteps), rough bodies; no steps by seat and kind ${JSON.stringify(Object.fromEntries(noSteps))}`);
+      for (const [k, g] of [...by].sort()) out.push(`ZZG   seed ${seed} ${k}: first things with a hand's steps ${g.n}${g.n ? `, touch less first: least ${g.least}, most ${g.most} [${g.list.sort((a, b) => a - b).join(" ")}] (least: ${g.leastIs})` : ""}; things that went alone ${g.alone}; with no steps ${g.none}`);
+    }
+    out.push("ZZG ALL SEEDS, the first thing of a move, touch less first, by man, kind and thing:");
+    let least = Infinity;
+    for (const [k, l] of [...all].sort()) {
+      l.sort((a, b) => a - b);
+      least = Math.min(least, l[0]!);
+      out.push(`ZZG   ${k}: ${l.length} moves, least ${l[0]}, most ${l[l.length - 1]}, middle ${l[Math.floor(l.length / 2)]}`);
+    }
+    out.push(`ZZG THE LEAST OF ALL: ${least} ticks`);
+    console.log(out.join("\n"));
+  }, 900000);
+});
