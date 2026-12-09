@@ -1,0 +1,172 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/thin_pale_line_px_by_part.py",
+ "toolSha256": "a55515d0f01f07092e0a1c92f287ba1b2491112d16fb2272b8400ff37c8933bc",
+ "says": "trial d1, state d1e (B4698, not landed): d1c with triangle row 3959 drawn by its neighbours' rows; fitted rough 62ca024c of raw a8cf4761, the carried hold, gl, 26.3, the picture-right corner; draw 6 of at most 6",
+ "how": "Lum is 0.2126 R + 0.7152 G + 0.0722 B of the still's 8-bit px. The box is read as px_by_part_in_a_box.py reads one (x0 to x1 - 1,\ny0 to y1 - 1). A LINE PX is a px of the box whose Lum stands --over or more over BOTH its neighbours across: the px left and right\nof it, or the px above and under it (whichever pair gives the greater least rise). For each line px the trace (trace_box.py's, of\nthe same still) names what the page draws there (the head's skin, a mouth's piece by number, another draw), and the same for its\ntwo neighbours across; with the head's own picture's colour there (the paint, no light) at the px and at the two neighbours. Said\nin all: the line px by kind; of the line px on the head's skin with both neighbours on the head's skin: the median rise as drawn\nand the median rise of the PAINT (the px's paint Lum less the mean of the two neighbours'), how many have a paint rise of half\nthe drawn rise or more (the paint itself is paler there), how many lie on another triangle than both neighbours, how many have a\nchannel at 255, how the triangle faces the camera against its neighbours' (median difference of facesTheCamera).",
+ "still": {
+  "file": "d1eF.rough.hold.png",
+  "sha256": "d14d29b9328f2b9e2c02d6f86ee1f7ee7a9d4491ad922f31edc396df04f40efc"
+ },
+ "trace": {
+  "file": "d1e.tr.rough.hold.json",
+  "head": {
+   "file": "d1e.n.rough.glb",
+   "sha256": "62ca024cf0ede034f5db3f3415da09375466f22865c870ece13dfc02c304dfad",
+   "tier": "rough"
+  },
+  "shapesLaid": {
+   "mouthSmileLeft": 0.75,
+   "mouthSmileRight": 0.75,
+   "cheekSquintLeft": 0.5,
+   "cheekSquintRight": 0.5,
+   "mouthLowerDownLeft": 0.4,
+   "mouthLowerDownRight": 0.4,
+   "browOuterUpLeft": 0.34,
+   "browOuterUpRight": 0.38,
+   "browInnerUp": 0.36,
+   "jawOpen": 0.6,
+   "mouthUpperUpLeft": 0.22,
+   "mouthUpperUpRight": 0.22,
+   "eyeBlinkLeft": 0.0101,
+   "eyeLookDownLeft": 0.057,
+   "eyeLookOutLeft": 0.4317,
+   "eyeBlinkRight": 0.0101,
+   "eyeLookDownRight": 0.057,
+   "eyeLookInRight": 0.5954
+  },
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.827,
+    1.26,
+    0
+   ],
+   "fovDeg": 26.3
+  }
+ },
+ "box": [
+  858,
+  530,
+  893,
+  558
+ ],
+ "overLum": 12.0,
+ "pxOfTheBox": 980,
+ "linePx": 4,
+ "linePxByKind": {
+  "the head's skin": 4
+ },
+ "linePxOnTheSkinWithBothNeighboursOnTheSkin": {
+  "px": 2,
+  "pxXFromTo": [
+   865,
+   890
+  ],
+  "pxYFromTo": [
+   553,
+   557
+  ],
+  "medianDrawnLum": 166.2,
+  "medianRiseOverTheirMeanAsDrawn": 27.9,
+  "medianPaintLum": 128.3,
+  "medianPaintRiseOverTheirMean": 4.2,
+  "withAPaintRiseOfHalfTheDrawnRiseOrMore": 0,
+  "onAnotherTriangleThanBoth": 0,
+  "withAChannelAt255": 0,
+  "medianFacesTheCameraOverTheirMean": 0.042
+ },
+ "rows": [
+  {
+   "px": [
+    863,
+    547
+   ],
+   "across": "left and right",
+   "drawnLum": 119.7,
+   "riseOverBothAsDrawn": 12.8,
+   "riseOverTheirMeanAsDrawn": 51.3,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the mouth's piece 5",
+    "the head's skin"
+   ],
+   "triangle": "head 2918",
+   "channelAt255": false,
+   "paintLum": 127.6,
+   "paintRiseOverTheirMean": -57.9,
+   "onAnotherTriangleThanBoth": false,
+   "facesTheCameraOverTheirMean": -0.077
+  },
+  {
+   "px": [
+    863,
+    548
+   ],
+   "across": "left and right",
+   "drawnLum": 134.7,
+   "riseOverBothAsDrawn": 22.4,
+   "riseOverTheirMeanAsDrawn": 63.7,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the mouth's piece 5",
+    "the head's skin"
+   ],
+   "triangle": "head 2918",
+   "channelAt255": false,
+   "paintLum": 127.6,
+   "paintRiseOverTheirMean": -57.9,
+   "onAnotherTriangleThanBoth": true,
+   "facesTheCameraOverTheirMean": -0.159
+  },
+  {
+   "px": [
+    865,
+    553
+   ],
+   "across": "left and right",
+   "drawnLum": 185.8,
+   "riseOverBothAsDrawn": 17.2,
+   "riseOverTheirMeanAsDrawn": 18.4,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 3959",
+   "channelAt255": false,
+   "paintLum": 129.4,
+   "paintRiseOverTheirMean": 1.8,
+   "onAnotherTriangleThanBoth": false,
+   "facesTheCameraOverTheirMean": 0.083
+  },
+  {
+   "px": [
+    890,
+    557
+   ],
+   "across": "left and right",
+   "drawnLum": 146.6,
+   "riseOverBothAsDrawn": 12.2,
+   "riseOverTheirMeanAsDrawn": 37.4,
+   "kind": "the head's skin",
+   "neighbours": [
+    "the head's skin",
+    "the head's skin"
+   ],
+   "triangle": "head 2929",
+   "channelAt255": false,
+   "paintLum": 127.3,
+   "paintRiseOverTheirMean": 6.5,
+   "onAnotherTriangleThanBoth": false,
+   "facesTheCameraOverTheirMean": 0.0
+  }
+ ],
+ "checkout": {
+  "commit": "5f0384a932c320a40ff223315821d859340ff27d",
+  "filesThatDifferFromTheCommit": 0
+ }
+}

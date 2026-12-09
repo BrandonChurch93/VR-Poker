@@ -1,0 +1,244 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/thin_triangles_and_their_texels_at_a_place.py",
+ "toolSha256": "c95139760765039cb449b67793f5fe028583516e08617b68797a39db83f31984",
+ "says": "after trial d1 (B4698): the picture-right corner at rest, 10 mm; trial c1's places are trial d1's",
+ "how": "THE SKIN: the first fit.linings.trianglesThatOwnTexels triangles of the head draw (TIER.json must carry HEAD.glb's sha256).\nNEAR: skin triangles whose middle lies within --within mm of --at, at rest. A triangle's LENGTH is its longest edge in mm, its\nWIDTH its area's double over that edge. In the paint: TEXCOORD_0 times the base colour picture's size in px; TEXELS LONG is the\nsame edge there, TEXELS WIDE the paint triangle's area's double over it. MM A TEXEL ALONG = length over texels long, ACROSS =\nwidth over texels wide: where across is many times along, one texel of the paint is drawn out across the triangle's width.\nTHIN: length over 5 times width. numpy, PIL, glbio.py, glbedit.py (one folder up).",
+ "atMm": [
+  38.0,
+  -90.6,
+  16.2
+ ],
+ "withinMm": 10.0,
+ "heads": {
+  "roughStanding": {
+   "file": "donnie-head.rough.glb",
+   "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "paintPx": [
+    1024,
+    1024
+   ],
+   "skinTrianglesNear": 92,
+   "thin": 38,
+   "thinUnderOneTexelWide": 15,
+   "thinUnderTwoTexelsWide": 31,
+   "longestThinMm": 20.06,
+   "nearUnderOneTexelWide": 22,
+   "medianTexelsWideNear": 1.61,
+   "nearWithATexelDrawnOutOver4TimesAcross": 7,
+   "triangles": [
+    {
+     "triangleRow": 3959,
+     "lengthMm": 9.06,
+     "widthMm": 0.39,
+     "texelsLong": 90.78,
+     "texelsWide": 0.52,
+     "mmATexelAlong": 0.1,
+     "mmATexelAcross": 0.73
+    },
+    {
+     "triangleRow": 3970,
+     "lengthMm": 9.06,
+     "widthMm": 0.33,
+     "texelsLong": 18.3,
+     "texelsWide": 0.43,
+     "mmATexelAlong": 0.5,
+     "mmATexelAcross": 0.78
+    }
+   ],
+   "theFiveMostDrawnOutNear": [
+    {
+     "triangleRow": 3844,
+     "lengthMm": 2.25,
+     "widthMm": 0.8,
+     "texelsLong": 14.98,
+     "texelsWide": 0.32,
+     "mmATexelAlong": 0.15,
+     "mmATexelAcross": 2.5
+    },
+    {
+     "triangleRow": 3845,
+     "lengthMm": 2.85,
+     "widthMm": 0.63,
+     "texelsLong": 16.17,
+     "texelsWide": 0.29,
+     "mmATexelAlong": 0.18,
+     "mmATexelAcross": 2.13
+    },
+    {
+     "triangleRow": 3903,
+     "lengthMm": 5.67,
+     "widthMm": 0.89,
+     "texelsLong": 38.28,
+     "texelsWide": 0.57,
+     "mmATexelAlong": 0.15,
+     "mmATexelAcross": 1.57
+    },
+    {
+     "triangleRow": 3900,
+     "lengthMm": 5.67,
+     "widthMm": 0.89,
+     "texelsLong": 38.28,
+     "texelsWide": 0.57,
+     "mmATexelAlong": 0.15,
+     "mmATexelAcross": 1.57
+    },
+    {
+     "triangleRow": 3901,
+     "lengthMm": 6.02,
+     "widthMm": 0.84,
+     "texelsLong": 39.37,
+     "texelsWide": 0.55,
+     "mmATexelAlong": 0.15,
+     "mmATexelAcross": 1.53
+    }
+   ]
+  },
+  "filmStanding": {
+   "file": "donnie-head.film.glb",
+   "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+   "paintPx": [
+    2048,
+    2048
+   ],
+   "skinTrianglesNear": 185,
+   "thin": 12,
+   "thinUnderOneTexelWide": 8,
+   "thinUnderTwoTexelsWide": 11,
+   "longestThinMm": 2.94,
+   "nearUnderOneTexelWide": 11,
+   "medianTexelsWideNear": 5.13,
+   "nearWithATexelDrawnOutOver4TimesAcross": 2,
+   "triangles": [],
+   "theFiveMostDrawnOutNear": [
+    {
+     "triangleRow": 10477,
+     "lengthMm": 2.94,
+     "widthMm": 1.43,
+     "texelsLong": 12.81,
+     "texelsWide": 1.39,
+     "mmATexelAlong": 0.23,
+     "mmATexelAcross": 1.03
+    },
+    {
+     "triangleRow": 10491,
+     "lengthMm": 2.94,
+     "widthMm": 0.56,
+     "texelsLong": 10.51,
+     "texelsWide": 0.46,
+     "mmATexelAlong": 0.28,
+     "mmATexelAcross": 1.22
+    },
+    {
+     "triangleRow": 10478,
+     "lengthMm": 2.51,
+     "widthMm": 0.93,
+     "texelsLong": 9.33,
+     "texelsWide": 1.0,
+     "mmATexelAlong": 0.27,
+     "mmATexelAcross": 0.93
+    },
+    {
+     "triangleRow": 10480,
+     "lengthMm": 3.29,
+     "widthMm": 1.12,
+     "texelsLong": 15.27,
+     "texelsWide": 1.65,
+     "mmATexelAlong": 0.22,
+     "mmATexelAcross": 0.68
+    },
+    {
+     "triangleRow": 10782,
+     "lengthMm": 1.77,
+     "widthMm": 1.25,
+     "texelsLong": 8.64,
+     "texelsWide": 2.08,
+     "mmATexelAlong": 0.2,
+     "mmATexelAcross": 0.6
+    }
+   ]
+  },
+  "roughTrialC1": {
+   "file": "c1.rough.glb",
+   "sha256": "ec07a1f9ba10f3915ba5e5cacc4021689ae954db100efcfc5540fcc1c6745e60",
+   "paintPx": [
+    1024,
+    1024
+   ],
+   "skinTrianglesNear": 92,
+   "thin": 39,
+   "thinUnderOneTexelWide": 16,
+   "thinUnderTwoTexelsWide": 32,
+   "longestThinMm": 20.06,
+   "nearUnderOneTexelWide": 22,
+   "medianTexelsWideNear": 1.6,
+   "nearWithATexelDrawnOutOver4TimesAcross": 6,
+   "triangles": [
+    {
+     "triangleRow": 3959,
+     "lengthMm": 9.03,
+     "widthMm": 1.03,
+     "texelsLong": 90.78,
+     "texelsWide": 0.52,
+     "mmATexelAlong": 0.1,
+     "mmATexelAcross": 1.97
+    },
+    {
+     "triangleRow": 3970,
+     "lengthMm": 9.03,
+     "widthMm": 0.37,
+     "texelsLong": 18.3,
+     "texelsWide": 0.43,
+     "mmATexelAlong": 0.49,
+     "mmATexelAcross": 0.87
+    }
+   ],
+   "theFiveMostDrawnOutNear": [
+    {
+     "triangleRow": 3959,
+     "lengthMm": 9.03,
+     "widthMm": 1.03,
+     "texelsLong": 90.78,
+     "texelsWide": 0.52,
+     "mmATexelAlong": 0.1,
+     "mmATexelAcross": 1.97
+    },
+    {
+     "triangleRow": 3844,
+     "lengthMm": 2.42,
+     "widthMm": 0.91,
+     "texelsLong": 14.98,
+     "texelsWide": 0.32,
+     "mmATexelAlong": 0.16,
+     "mmATexelAcross": 2.87
+    },
+    {
+     "triangleRow": 3901,
+     "lengthMm": 6.63,
+     "widthMm": 0.84,
+     "texelsLong": 39.37,
+     "texelsWide": 0.55,
+     "mmATexelAlong": 0.17,
+     "mmATexelAcross": 1.52
+    },
+    {
+     "triangleRow": 3845,
+     "lengthMm": 2.6,
+     "widthMm": 0.28,
+     "texelsLong": 16.17,
+     "texelsWide": 0.29,
+     "mmATexelAlong": 0.16,
+     "mmATexelAcross": 0.94
+    },
+    {
+     "triangleRow": 3903,
+     "lengthMm": 5.17,
+     "widthMm": 0.4,
+     "texelsLong": 38.28,
+     "texelsWide": 0.57,
+     "mmATexelAlong": 0.14,
+     "mmATexelAcross": 0.71
+    }
+   ]
+  }
+ }
+}

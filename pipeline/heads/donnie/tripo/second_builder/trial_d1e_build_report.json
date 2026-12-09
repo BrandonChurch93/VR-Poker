@@ -1,0 +1,95 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/line_island_triangles_onto_their_neighbours_rows.py",
+ "toolSha256": "b1662c387200ebc97dce7ca65de9c61f7640dbd48393474a7da924db29f55843",
+ "how": "THE SKIN, AN ISLAND, A LINE ISLAND, NEAR: as paint_line_islands_at_a_place.py says them (islands of the paint coordinates by\nshared rows; a line island is under --across texels on its shorter side; near = the triangle's middle within --within mm of\n--at). THE TRIANGLES TAKEN: the near triangles of line islands (or those of --triangle among them). For each, at each of its\nthree places (points within 0.001 mm) the rows of islands that are not line islands are the choices; a triangle is changed\nonly if every place has a choice and every choice stands at the same place and moves alike in every shape (within 0.000001\nmm). Of the choices it takes the three rows whose paint triangle has the shortest way round, in the same turn as before.\nTHE REPORT: each triangle's rows before and after, its texels long and wide before and after, the paint's Lum at ten steps\nfrom its sharpest point to the far edge's middle before and after; the turn between a taken row's rest normal and the old\nrow's; rows that no triangle draws after; what else in the file differs. numpy, PIL, glbio.py, glbedit.py (one folder up).",
+ "landed": false,
+ "of": {
+  "file": "d1c.rough.glb",
+  "sha256": "b734f8923aaffdaaf72f46784e6d4c9ba67bc963f0b186de52e5589f4f884c11",
+  "bytes": 3535432
+ },
+ "out": {
+  "file": "d1e.rough.glb",
+  "sha256": "a8cf4761b7e743afb5fc1322aea98d0cd21f775c65cfe57e5070e06946558551",
+  "bytes": 3535432
+ },
+ "atMm": [
+  38.0,
+  -90.6,
+  16.2
+ ],
+ "withinMm": 10.0,
+ "acrossTexels": 1.5,
+ "nearTrianglesOfLineIslands": 7,
+ "taken": 1,
+ "changed": 1,
+ "triangles": [
+  {
+   "triangleRow": 3959,
+   "changed": true,
+   "rowsBefore": [
+    6480,
+    2860,
+    6473
+   ],
+   "rowsAfter": [
+    6479,
+    438,
+    6474
+   ],
+   "texelsLongBefore": 90.78,
+   "texelsWideBefore": 0.52,
+   "texelsLongAfter": 18.3,
+   "texelsWideAfter": 0.03,
+   "paintLumBefore": [
+    143,
+    143,
+    143,
+    143,
+    143,
+    120,
+    122,
+    125,
+    120,
+    122
+   ],
+   "paintLumAfter": [
+    128,
+    131,
+    123,
+    130,
+    120,
+    136,
+    124,
+    136,
+    125,
+    127
+   ],
+   "normalsTurnDeg": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "trianglesWhoseRowsDiffer": 1,
+ "rowsNoTriangleDrawsAfter": [
+  2860
+ ],
+ "pointsMoved": 0,
+ "whatElseDiffers": {
+  "accessorsThatDiffer": [
+   33
+  ],
+  "theIndicesAccessor": 33,
+  "imagesThatDiffer": [],
+  "points": [
+   6677,
+   6677
+  ],
+  "triangles": [
+   11891,
+   11891
+  ]
+ }
+}
