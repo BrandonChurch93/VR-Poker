@@ -25,7 +25,7 @@ import {
 import { sanitizeNonNegFinite, sanitizeNonNegInt, sanitizeShopBought } from "./memory";
 import { KINDS } from "../scenes/table/kinds";
 import { buildShopPropMesh, buildShopKindMesh, disposeObject3D } from "./props3d";
-import { ROUGH_THINGS_CAST_SHADOW, castersOf, makeRoughTable, makeShadowShape, makeStillShape, makeStillSheet, mergeThingForRough, oneShadowShapeAsked, oneStillShapeAsked, stillPartOf, type Casters, type OneShadowShape, type OneStillShape, type ShadowShape, type StillShape, type StillSheet } from "./roughthing";
+import { ROUGH_THINGS_CAST_SHADOW, castersOf, makeRoughTable, makeShadowShape, makeStillShape, makeStillSheet, makeWallShape, mergeThingForRough, oneShadowShapeAsked, oneStillShapeAsked, oneWallShapeAsked, stillPartOf, wallKeyOf, wallPartOf, type Casters, type OneShadowShape, type OneStillShape, type OneWallShape, type ShadowShape, type StillShape, type StillSheet, type WallShape } from "./roughthing";
 import { buildFlareFx } from "./flare3d";
 import { boughtUidOf, drawnThings, SHOP_MODEL_OF_KIND } from "./things";
 import { plateFromWorld, plateText, type ShopPlate } from "./plate";
@@ -1908,6 +1908,8 @@ export interface ShopSceneOptions {
   oneShadowShape?: OneShadowShape;
   /** The one shape in the frame for the resting plain bought things (src/shop/roughthing.ts, B394, B930): given here, it is used in place of the setting and the page's query. Rough tier only. */
   oneStillShape?: OneStillShape;
+  /** The one shape in the frame for the resting glasses' see-through walls (src/shop/roughthing.ts, B4070 (5), B4194 (2)): given here, it is used in place of the setting and the page's query. Rough tier only. */
+  oneWallShape?: OneWallShape;
 }
 
 /**
@@ -2346,6 +2348,10 @@ export const buildShopScene = (
   const oneShadow: OneShadowShape = stage.tier === "rough" && ROUGH_THINGS_CAST_SHADOW ? (options.oneShadowShape ?? oneShadowShapeAsked()) : "off";
   // The one shape in the frame for the resting plain things (B394, point 4; B930, point 7; src/shop/roughthing.ts). Off: none of this runs.
   const oneStill: OneStillShape = stage.tier === "rough" ? (options.oneStillShape ?? oneStillShapeAsked()) : "off";
+  // The one shape in the frame for the resting glasses' see-through walls (B4070 (5); B4194 (2); src/shop/roughthing.ts). Off: none of this runs.
+  const oneWalls: OneWallShape = stage.tier === "rough" ? (options.oneWallShape ?? oneWallShapeAsked()) : "off";
+  // The numbers of the first see-through wall built: the one shape has one material, so it holds the walls of these numbers.
+  let wallKey: string | null = null;
   // The one still shape's own copies of the pictures (B930 (7) step B; src/shop/roughthing.ts, STILL_SHEET): made the first
   // time a thing is asked whether it can stand in the one shape; null where there is no page with canvases.
   let stillSheet: StillSheet | null | undefined;
@@ -2399,6 +2405,13 @@ export const buildShopScene = (
       // The joined shape if it can stand in the one still shape, and whether it casts by itself: read before the
       // one shadow shape below takes any resting thing's own shapes out of the shadow pass.
       const still = oneStill !== "off" ? stillPartOf(done.merged, roughTable, sheetOfStill()) : null;
+      // The see-through wall if the one shape of the walls can hold it, and whether it casts by itself: read here too,
+      // before the one shadow shape takes a resting thing's own shapes out of the shadow pass.
+      const wall = oneWalls !== "off" ? wallPartOf(model) : null;
+      if (wall && wallKey === null) wallKey = wallKeyOf(wall);
+      model.userData.wallPart = wall && wallKeyOf(wall) === wallKey ? wall : null;
+      model.userData.wallCasts = wall ? wall.castShadow : false;
+      model.userData.inWallShape = false;
       model.userData.stillPart = still;
       model.userData.stillCasts = still ? still.castShadow : false;
       model.userData.inStillShape = false;
@@ -2506,6 +2519,44 @@ export const buildShopScene = (
     if (stillShape) stillShape.mesh.visible = activePropsGroup.visible && stillShape.count().triangles > 0;
   };
 
+  // The one shape of the walls: what puts a resting glass's see-through wall in it and takes it out.
+  let wallShape: WallShape | null = null;
+  const syncWallShape = (list: readonly Thing[], leftOne: boolean): void => {
+    let dirty = leftOne;
+    for (const t of list) {
+      const holder = thingModels.get(t.id);
+      if (!holder) continue;
+      const part = holder.userData.wallPart as THREE.Mesh | null;
+      if (!part) continue;
+      // Its shadow: the one shape of the walls casts none, so a wall that casts by itself is in it only while the one
+      // shadow shape casts for it.
+      const shadowKept = holder.userData.wallCasts === false || (oneShadow !== "off" && holder.userData.inShadowShape === true);
+      const inIt = holder.userData.restsNow === true && shadowKept;
+      if (inIt === holder.userData.inWallShape) continue;
+      holder.userData.inWallShape = inIt;
+      part.visible = !inIt;
+      dirty = true;
+    }
+    if (dirty) {
+      if (!wallShape) {
+        wallShape = makeWallShape();
+        group.add(wallShape.mesh);
+      }
+      group.updateWorldMatrix(true, false);
+      scratchInv.copy(group.matrixWorld).invert();
+      const parts: { part: THREE.Mesh; matrix: THREE.Matrix4 }[] = [];
+      for (const t of list) {
+        const holder = thingModels.get(t.id);
+        if (!holder || holder.userData.inWallShape !== true) continue;
+        const part = holder.userData.wallPart as THREE.Mesh;
+        part.updateWorldMatrix(true, false);
+        parts.push({ part, matrix: new THREE.Matrix4().multiplyMatrices(scratchInv, part.matrixWorld) });
+      }
+      wallShape.set(parts);
+    }
+    if (wallShape) wallShape.mesh.visible = activePropsGroup.visible && wallShape.count().triangles > 0;
+  };
+
   const syncThings = (world: Readonly<World>, hideForBench: boolean): void => {
     activePropsGroup.visible = !hideForBench;
     lastThings = Array.isArray(world.things?.list) ? world.things.list : [];
@@ -2514,11 +2565,13 @@ export const buildShopScene = (
     let changed = false;
     let leftShadowShape = false;
     let leftStillShape = false;
+    let leftWallShape = false;
     for (const t of list) {
       let holder: THREE.Group | undefined = thingModels.get(t.id);
       if (holder && holder.userData.kind !== t.kind) {
         if (holder.userData.inShadowShape === true) leftShadowShape = true;
         if (holder.userData.inStillShape === true) leftStillShape = true;
+        if (holder.userData.inWallShape === true) leftWallShape = true;
         activePropsGroup.remove(holder);
         disposeObject3D(holder);
         thingModels.delete(t.id);
@@ -2542,13 +2595,14 @@ export const buildShopScene = (
         if (list.some((t) => t.id === id)) continue;
         if (holder.userData.inShadowShape === true) leftShadowShape = true;
         if (holder.userData.inStillShape === true) leftStillShape = true;
+        if (holder.userData.inWallShape === true) leftWallShape = true;
         activePropsGroup.remove(holder);
         disposeObject3D(holder);
         thingModels.delete(id);
       }
     }
     if (changed) activePropsGroup.updateMatrixWorld(true);
-    if (oneShadow !== "off" || oneStill !== "off") {
+    if (oneShadow !== "off" || oneStill !== "off" || oneWalls !== "off") {
       // Whether each thing rests, read once a frame (the reading keeps where the thing was at the last draw).
       for (const t of list) {
         const holder = thingModels.get(t.id);
@@ -2557,6 +2611,7 @@ export const buildShopScene = (
     }
     if (oneShadow !== "off") syncShadowShape(list, leftShadowShape);
     if (oneStill !== "off") syncStillShape(list, leftStillShape);
+    if (oneWalls !== "off") syncWallShape(list, leftWallShape);
   };
 
   // The struck flare's light, glare, sparks and smoke (world.shop.flare).
@@ -2751,6 +2806,8 @@ export const buildShopScene = (
       shadowShape = null;
       if (stillShape) stillShape.dispose();
       stillShape = null;
+      if (wallShape) wallShape.dispose();
+      wallShape = null;
       if (stillSheet) stillSheet.dispose();
       stillSheet = undefined;
       delete stage.root.userData.shopDrawsBought;

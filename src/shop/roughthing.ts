@@ -931,3 +931,172 @@ export const makeStillShape = (table: RoughTable, cast: boolean, sheet: StillShe
     },
   };
 };
+
+/**
+ * One shape drawn in the frame for the see-through walls of the bought glasses that rest (the lead's B4070 (5) and
+ * B4194 (2)). The wall of a glass is see-through and drawn from both sides; three.js draws such a shape twice, the
+ * back and then the front (MEASURED by the renderer's count: 2 as it is, 1 from the front alone, 1 from the back
+ * alone), so four glasses' walls are 8 draws of the frame. In the one shape they are 2.
+ *   - "off": every glass is drawn by its own wall.
+ *   - "one": the wall of a glass at rest is not drawn by itself; its corners stand, where the wall stands, in one
+ *     shape with one material of the wall's own numbers. A glass that is held, moves or is on a path is drawn by its
+ *     own wall. Nothing is taken out of view: every corner and triangle of every wall is in the one shape.
+ * WHAT IS NOT THE SAME: three.js draws the see-through shapes of a frame from the farthest to the nearest, each
+ * glass's back and then its front. The one shape is drawn at ONE place in that order (where it stands: the middle
+ * of the walls in it), all the backs and then all the fronts. Where one glass is seen through another, or where
+ * another see-through thing (smoke, a spark) lies between two glasses, the frame can differ from "off".
+ * The one shape is made anew only when the set of walls in it changes. Rough tier only. The page reads
+ * `?shopOneWalls=off|one` over this, so the bench and a sheet can draw each.
+ */
+export type OneWallShape = "off" | "one";
+export const ROUGH_THINGS_ONE_WALL_SHAPE: OneWallShape = "one";
+const ONE_WALL_WORDS: readonly OneWallShape[] = ["off", "one"];
+
+/** What is asked for here: the page's `?shopOneWalls=` when it is one of the two words, else the setting above. */
+export const oneWallShapeAsked = (): OneWallShape => {
+  if (typeof window !== "undefined" && window.location && typeof window.location.search === "string") {
+    const said = new URLSearchParams(window.location.search).get("shopOneWalls");
+    if (said !== null && (ONE_WALL_WORDS as readonly string[]).includes(said)) return said as OneWallShape;
+  }
+  return ROUGH_THINGS_ONE_WALL_SHAPE;
+};
+
+export const WALL_SHAPE_NAME = "shop.things.walls";
+
+/**
+ * The see-through wall of a bought thing's model if the one shape can hold it, else null: the model's ONE
+ * see-through shape, a plain MeshStandardMaterial with no picture, and corners with normals that do not move. The
+ * one shape casts no shadow: the drawer puts a wall in it only while the wall's shadow is cast by the one shadow
+ * shape, or when the wall casts none.
+ */
+export const wallPartOf = (model: THREE.Object3D): THREE.Mesh | null => {
+  const found: THREE.Mesh[] = [];
+  model.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (m.isMesh && !Array.isArray(m.material) && (m.material as THREE.Material).transparent) found.push(m);
+  });
+  if (found.length !== 1) return null;
+  const mesh = found[0];
+  const mat = mesh.material as THREE.MeshStandardMaterial;
+  if (!mat.isMeshStandardMaterial || (mat as unknown as { isMeshPhysicalMaterial?: boolean }).isMeshPhysicalMaterial) return null;
+  if (mat.map || mat.vertexColors || mat.alphaTest !== 0 || !mat.visible) return null;
+  for (const k of OTHER_MAPS) if (mat[k]) return null;
+  const g = mesh.geometry;
+  if (!g.attributes.position || !g.attributes.normal || Object.keys(g.morphAttributes).length > 0) return null;
+  if (!mesh.visible) return null;
+  return mesh;
+};
+
+/** The numbers of a wall's material that the one shape's material must share: walls with the same words are one batch. */
+export const wallKeyOf = (mesh: THREE.Mesh): string => {
+  const m = mesh.material as THREE.MeshStandardMaterial;
+  return [m.color.getHex(), m.emissive.getHex(), m.roughness, m.metalness, m.opacity, m.side, m.depthWrite, m.depthTest, m.blending, m.forceSinglePass, m.flatShading, m.envMapIntensity, mesh.receiveShadow, mesh.renderOrder, mesh.layers.mask].join("|");
+};
+
+/** The one shape of the walls: the resting glasses' see-through walls, drawn in the frame as one shape. */
+export interface WallShape {
+  readonly mesh: THREE.Mesh;
+  /** Puts these walls in the one shape, each where its matrix (in the space of the one shape's parent) stands it. */
+  set(parts: readonly { part: THREE.Mesh; matrix: THREE.Matrix4 }[]): void;
+  /** How many walls, corners and triangles are in it. */
+  count(): { things: number; corners: number; triangles: number };
+  /** How many times it was made anew. */
+  made(): number;
+  dispose(): void;
+}
+
+export const makeWallShape = (): WallShape => {
+  const mesh = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshStandardMaterial());
+  mesh.name = WALL_SHAPE_NAME;
+  mesh.castShadow = false;
+  mesh.visible = false;
+  let things = 0;
+  let corners = 0;
+  let triangles = 0;
+  let made = 0;
+  let hasOwnMaterial = false;
+  const say = (): void => {
+    mesh.userData.things = things;
+    mesh.userData.corners = corners;
+    mesh.userData.triangles = triangles;
+    mesh.userData.made = made;
+  };
+  say();
+  const v = new THREE.Vector3();
+  const box = new THREE.Box3();
+  const turn = new THREE.Matrix3();
+  return {
+    mesh,
+    set(parts): void {
+      mesh.geometry.dispose();
+      const g = new THREE.BufferGeometry();
+      things = parts.length;
+      corners = parts.reduce((n, x) => n + x.part.geometry.attributes.position.count, 0);
+      const cornersOfTriangles = parts.reduce((n, x) => n + (x.part.geometry.index ? x.part.geometry.index.count : x.part.geometry.attributes.position.count), 0);
+      triangles = Math.floor(cornersOfTriangles / 3);
+      made += 1;
+      if (parts.length > 0) {
+        // The one material: the first wall's own numbers (the drawer puts only walls of the same numbers here).
+        if (!hasOwnMaterial) {
+          const first = parts[0].part;
+          (mesh.material as THREE.Material).dispose();
+          mesh.material = (first.material as THREE.MeshStandardMaterial).clone();
+          (mesh.material as THREE.Material).name = WALL_SHAPE_NAME;
+          mesh.receiveShadow = first.receiveShadow;
+          mesh.renderOrder = first.renderOrder;
+          mesh.layers.mask = first.layers.mask;
+          hasOwnMaterial = true;
+        }
+        // Where the shape stands: the middle of the walls in it. three.js sorts a see-through shape by that place.
+        const middle = new THREE.Vector3();
+        for (const { part, matrix } of parts) {
+          if (!part.geometry.boundingBox) part.geometry.computeBoundingBox();
+          box.copy(part.geometry.boundingBox as THREE.Box3).applyMatrix4(matrix);
+          middle.add(box.getCenter(v));
+        }
+        middle.divideScalar(parts.length);
+        mesh.position.copy(middle);
+        const position = new Float32Array(corners * 3);
+        const normal = new Float32Array(corners * 3);
+        const index = corners > 65535 ? new Uint32Array(cornersOfTriangles) : new Uint16Array(cornersOfTriangles);
+        let c = 0;
+        let at = 0;
+        for (const { part, matrix } of parts) {
+          const pos = part.geometry.attributes.position;
+          const nor = part.geometry.attributes.normal;
+          turn.getNormalMatrix(matrix);
+          for (let i = 0; i < pos.count; i++) {
+            v.fromBufferAttribute(pos, i).applyMatrix4(matrix).sub(middle);
+            position[(c + i) * 3] = v.x;
+            position[(c + i) * 3 + 1] = v.y;
+            position[(c + i) * 3 + 2] = v.z;
+            v.fromBufferAttribute(nor, i).applyMatrix3(turn).normalize();
+            normal[(c + i) * 3] = v.x;
+            normal[(c + i) * 3 + 1] = v.y;
+            normal[(c + i) * 3 + 2] = v.z;
+          }
+          const own = part.geometry.index;
+          const n = own ? own.count : pos.count;
+          for (let i = 0; i < n; i++) index[at + i] = c + (own ? own.getX(i) : i);
+          c += pos.count;
+          at += n;
+        }
+        g.setAttribute("position", new THREE.BufferAttribute(position, 3));
+        g.setAttribute("normal", new THREE.BufferAttribute(normal, 3));
+        g.setIndex(new THREE.BufferAttribute(index, 1));
+        g.computeBoundingSphere();
+        g.computeBoundingBox();
+      }
+      mesh.geometry = g;
+      mesh.updateMatrix();
+      say();
+    },
+    count: () => ({ things, corners, triangles }),
+    made: () => made,
+    dispose(): void {
+      mesh.geometry.dispose();
+      (mesh.material as THREE.Material).dispose();
+      mesh.removeFromParent();
+    },
+  };
+};
