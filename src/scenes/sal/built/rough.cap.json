@@ -2,8 +2,8 @@
  "about": "Made by `npm run sal:capdepth` (src/scenes/sal/built/cap.tool.ts) from the rough head and the rough body of the tree. Do not edit by hand. After any change of public/assets/men/sal-head.rough.glb run `npm run sal:cap` and commit this file, the rough body and rough.cloth.json with the head.",
  "head": {
   "file": "public/assets/men/sal-head.rough.glb",
-  "sha256": "a25104b6fcfe7a826bdc047ff6287a7fc4734a2a17c868cae6f0a95b5677bf8e",
-  "blob": "c647356eb05e7aeacd1eef87b5ed178d8dba9237"
+  "sha256": "ffcee66d0c2474eefa6616b4c713fdb3276b7f6dd5084ef7508c1f22024e1b9d",
+  "blob": "c52822d0fd919f34bb0aa49eddbab602648418bf"
  },
  "body": {
   "file": "public/assets/men/sal-body.rough.glb",
