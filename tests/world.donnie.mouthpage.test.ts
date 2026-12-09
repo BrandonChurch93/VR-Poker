@@ -153,6 +153,8 @@ import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
 import fs from "node:fs";
 import path from "node:path";
+// @ts-expect-error plain JavaScript helpers shared with the tools
+import { freePort } from "../tools/lib/page.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const require = createRequire(path.join(ROOT, "package.json"));
@@ -284,7 +286,9 @@ const runsOf = (xs: number[]): string => {
 };
 
 async function readTier(tier: "rough" | "film"): Promise<{ read: Read; seat: Read | null; head: string }> {
-  const port = 4900 + Math.floor(Math.random() * 400);
+  // B4417 (lead, Dec 8, 2026): the port is the one the machine hands out (freePort listens on port 0), not a number drawn from 4900
+  // to 5299: that range holds 5060 and 5061, which the browser refuses (a run died there on net::ERR_UNSAFE_PORT at 127.0.0.1:5061).
+  const port: number = await freePort();
   const srv = spawn("npx", ["vite", "--port", String(port), "--strictPort", "--bypass-lock"], { cwd: ROOT, stdio: "ignore", detached: true });
   const stopSrv = () => { try { if (srv.pid) process.kill(-srv.pid); } catch { /* gone */ } };
   const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] });
