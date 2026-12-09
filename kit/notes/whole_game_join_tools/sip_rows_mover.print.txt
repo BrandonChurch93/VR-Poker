@@ -1,0 +1,58 @@
+The made sip rows' mover, a print (B4945 (2)). Made by the joiner, Dec 9.
+Command, on each commit after its checkout: npx tsx src/scenes/men/siplooks.tool.ts --check (1 file compared: src/scenes/men/siplooks.rows.json; it holds 2 counts, Vince film and Donnie film).
+6a1c325aac7383367eca2a1f6578bf258951621d (under the men's link): exit 0 in 463 s, last line: same
+19c93e1203d5b21fd9ea2b83de9c4e0044b2939c (the men's a093d006 laid, six commits; the file as it was): exit 1 in 469 s, last line: DIFFERS
+afde116abcb44274a29e78e28e5e574b264e7032 (the join's made file): exit 0 in 527 s, last line: same
+
+Leaves of the file that differ, 19c93e12 (left) to afde116a (right): counts[0] is Vince film, counts[1] Donnie film; nights[n] is seed n+1.
+49 leaves differ
+/counts[0]/nights[0]/lookOwnYawInsideASip/least -14.98 -> -25.69
+/counts[0]/nights[0]/sipsWhereTheLookOwnYawPasses12 2 -> 3
+/counts[0]/nights[0]/ticks 101078 -> 101282
+/counts[0]/nights[0]/yawAtFirstStep/least -0.98 -> 0
+/counts[0]/nights[1]/sips 6 -> 4
+/counts[0]/nights[1]/sipsWhereTheLookOwnYawPasses12 3 -> 2
+/counts[0]/nights[1]/yawAtFirstStep/most 0.21 -> 0
+/counts[0]/nights[3]/ticks 133438 -> 133332
+/counts[0]/nights[5]/lookOwnYawInsideASip/most 1.08 -> 1.22
+/counts[0]/nights[5]/sips 12 -> 11
+/counts[0]/nights[5]/sipsWhereTheLookOwnYawPasses12 6 -> 4
+/counts[0]/nights[5]/ticks 101233 -> 101460
+/counts[0]/nights[5]/yawAtFirstStep/least -4.51 -> -4.59
+/counts[0]/nights[7]/lookOwnYawInsideASip/least -25.05 -> -25.65
+/counts[0]/nights[7]/sips 8 -> 6
+/counts[0]/nights[7]/sipsWhereTheLookOwnYawPasses12 3 -> 1
+/counts[0]/nights[7]/ticks 110201 -> 109909
+/counts[0]/nights[7]/yawAtFirstStep/least -4.51 -> -4.6
+/counts[0]/nights[9]/lookOwnYawInsideASip/least -25.05 -> -21.8
+/counts[0]/nights[9]/sips 4 -> 7
+/counts[0]/nights[9]/sipsWhereTheLookOwnYawPasses12 3 -> 4
+/counts[0]/nights[9]/ticks 99405 -> 100204
+/counts[0]/nights[9]/yawAtFirstStep/least -4.51 -> -3.14
+/counts[0]/sips 78 -> 76
+/counts[0]/sipsWhereTheLookOwnYawPasses12 34 -> 31
+/counts[0]/yawAtFirstStep/least -4.51 -> -4.6
+/counts[1]/lookOwnYawInsideASip/least -0.67 -> -0.78
+/counts[1]/nights[0]/sips 19 -> 16
+/counts[1]/nights[0]/ticks 101078 -> 101282
+/counts[1]/nights[0]/yawAtFirstStep/most 5.71 -> 5.64
+/counts[1]/nights[1]/lookOwnYawInsideASip/least -0.52 -> -0.47
+/counts[1]/nights[1]/sips 16 -> 19
+/counts[1]/nights[1]/yawAtFirstStep/least -0.52 -> -0.47
+/counts[1]/nights[1]/yawAtFirstStep/most 5.46 -> 5.64
+/counts[1]/nights[3]/lookOwnYawInsideASip/least -0.53 -> -0.47
+/counts[1]/nights[3]/sips 21 -> 26
+/counts[1]/nights[3]/ticks 133438 -> 133332
+/counts[1]/nights[5]/lookOwnYawInsideASip/most 7.62 -> 7.84
+/counts[1]/nights[5]/sips 19 -> 21
+/counts[1]/nights[5]/ticks 101233 -> 101460
+/counts[1]/nights[7]/lookOwnYawInsideASip/least -0.47 -> -0.78
+/counts[1]/nights[7]/sips 21 -> 20
+/counts[1]/nights[7]/ticks 110201 -> 109909
+/counts[1]/nights[7]/yawAtFirstStep/least -0.47 -> -0.78
+/counts[1]/nights[9]/lookOwnYawInsideASip/least -0.67 -> -0.47
+/counts[1]/nights[9]/sips 22 -> 18
+/counts[1]/nights[9]/ticks 99405 -> 100204
+/counts[1]/nights[9]/yawAtFirstStep/least -0.67 -> -0.55
+/counts[1]/sips 206 -> 208
+names: [('Vince', 'film'), ('Donnie', 'film')]
