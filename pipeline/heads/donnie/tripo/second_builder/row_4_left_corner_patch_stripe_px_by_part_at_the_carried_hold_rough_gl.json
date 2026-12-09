@@ -1,0 +1,150 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/px_by_part_in_a_box.py",
+ "toolSha256": "1c302cb09289d458d76a4a56c175ca553c3e7eb26367439da9739bd29cef395a",
+ "says": "B4535: sheet m343's row 4 (rough) left corner patch, its upper part (a mottled stripe), every px of the box by part, on this builder's still of the carried hold (jawOpen 0.60, mouthUpperUp 0.22; from the seat, 26.3, llvmpipe; the standing fitted pair).",
+ "still": {
+  "file": "k60F.rough.hold.png",
+  "sha256": "b5e7bf293c52eb0d393c25ce2a4ad94325dd4acaa600a17365af7b874381144e"
+ },
+ "head": {
+  "file": "w7.n.rough.glb",
+  "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a"
+ },
+ "shapesLaid": {
+  "mouthSmileLeft": 0.75,
+  "mouthSmileRight": 0.75,
+  "cheekSquintLeft": 0.5,
+  "cheekSquintRight": 0.5,
+  "mouthLowerDownLeft": 0.4,
+  "mouthLowerDownRight": 0.4,
+  "browOuterUpLeft": 0.34,
+  "browOuterUpRight": 0.38,
+  "browInnerUp": 0.36,
+  "jawOpen": 0.6,
+  "mouthUpperUpLeft": 0.22,
+  "mouthUpperUpRight": 0.22,
+  "eyeBlinkLeft": 0.0101,
+  "eyeLookDownLeft": 0.057,
+  "eyeLookOutLeft": 0.4317,
+  "eyeBlinkRight": 0.0101,
+  "eyeLookDownRight": 0.057,
+  "eyeLookInRight": 0.5954
+ },
+ "camera": {
+  "placeM": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aimM": [
+   0.827,
+   1.26,
+   0
+  ],
+  "fovDeg": 26.3
+ },
+ "box": [
+  727,
+  532,
+  733,
+  543
+ ],
+ "rule": "Lum over 0",
+ "pxOfTheBox": 66,
+ "pxThatPass": 66,
+ "pxThatPassByKind": {
+  "the head's skin": 42,
+  "the mouth's piece 5": 24
+ },
+ "thatPass": {
+  "the head's skin": {
+   "px": 42,
+   "pxXFromTo": [
+    727,
+    732
+   ],
+   "pxYFromTo": [
+    532,
+    542
+   ],
+   "medianDrawnLum": 82.2,
+   "medianPaintLum": 142.5,
+   "medianFacesTheCamera": 0.3,
+   "medianLeansUpDeg": -20.9,
+   "sideSeen": {
+    "front": 42
+   },
+   "restPlacesMm": {
+    "min": [
+     -43.5,
+     -99.0,
+     10.6
+    ],
+    "max": [
+     -26.8,
+     -87.5,
+     25.0
+    ]
+   },
+   "triangles": 21,
+   "trianglesWithTheMostPx": {
+    "head 1091": 7,
+    "head 3769": 6,
+    "head 3840": 3,
+    "head 3779": 3,
+    "head 1066": 2
+   },
+   "pxWithAChannelAt255": 0,
+   "nextBehindByKind": {
+    "the head's skin": 27,
+    "the mouth's piece 5": 15
+   }
+  },
+  "the mouth's piece 5": {
+   "px": 24,
+   "pxXFromTo": [
+    730,
+    732
+   ],
+   "pxYFromTo": [
+    533,
+    542
+   ],
+   "medianDrawnLum": 63.9,
+   "medianPaintLum": 245.0,
+   "medianFacesTheCamera": 0.9,
+   "medianLeansUpDeg": -18.5,
+   "sideSeen": {
+    "front": 24
+   },
+   "restPlacesMm": {
+    "min": [
+     -44.4,
+     -90.3,
+     -23.7
+    ],
+    "max": [
+     -27.5,
+     -72.1,
+     15.4
+    ]
+   },
+   "triangles": 3,
+   "trianglesWithTheMostPx": {
+    "head 11813": 11,
+    "head 11811": 7,
+    "head 11761": 6
+   },
+   "pxWithAChannelAt255": 0,
+   "nextBehindByKind": {
+    "the mouth's piece 5": 18,
+    "the head's skin": 6
+   }
+  }
+ },
+ "theBoxsOtherPx": {},
+ "checkout": {
+  "commit": "8d298521101e543ddfaa5abf4faa5acdb62a5682",
+  "filesThatDifferFromTheCommit": 0
+ }
+}

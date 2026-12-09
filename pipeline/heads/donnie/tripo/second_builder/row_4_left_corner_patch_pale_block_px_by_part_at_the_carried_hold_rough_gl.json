@@ -1,0 +1,234 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/px_by_part_in_a_box.py",
+ "toolSha256": "1c302cb09289d458d76a4a56c175ca553c3e7eb26367439da9739bd29cef395a",
+ "says": "B4535: sheet m343's row 4 (rough) left corner patch, its lower part (a hard-edged pale block), the px of Lum over 190 by part, on this builder's still of the carried hold (jawOpen 0.60, mouthUpperUp 0.22; from the seat, 26.3, llvmpipe; the standing fitted pair).",
+ "still": {
+  "file": "k60F.rough.hold.png",
+  "sha256": "b5e7bf293c52eb0d393c25ce2a4ad94325dd4acaa600a17365af7b874381144e"
+ },
+ "head": {
+  "file": "w7.n.rough.glb",
+  "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a"
+ },
+ "shapesLaid": {
+  "mouthSmileLeft": 0.75,
+  "mouthSmileRight": 0.75,
+  "cheekSquintLeft": 0.5,
+  "cheekSquintRight": 0.5,
+  "mouthLowerDownLeft": 0.4,
+  "mouthLowerDownRight": 0.4,
+  "browOuterUpLeft": 0.34,
+  "browOuterUpRight": 0.38,
+  "browInnerUp": 0.36,
+  "jawOpen": 0.6,
+  "mouthUpperUpLeft": 0.22,
+  "mouthUpperUpRight": 0.22,
+  "eyeBlinkLeft": 0.0101,
+  "eyeLookDownLeft": 0.057,
+  "eyeLookOutLeft": 0.4317,
+  "eyeBlinkRight": 0.0101,
+  "eyeLookDownRight": 0.057,
+  "eyeLookInRight": 0.5954
+ },
+ "camera": {
+  "placeM": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aimM": [
+   0.827,
+   1.26,
+   0
+  ],
+  "fovDeg": 26.3
+ },
+ "box": [
+  726,
+  543,
+  737,
+  554
+ ],
+ "rule": "Lum over 190",
+ "pxOfTheBox": 121,
+ "pxThatPass": 48,
+ "pxThatPassByKind": {
+  "the head's skin": 46,
+  "the mouth's piece 5": 2
+ },
+ "thatPass": {
+  "the head's skin": {
+   "px": 46,
+   "pxXFromTo": [
+    727,
+    735
+   ],
+   "pxYFromTo": [
+    543,
+    553
+   ],
+   "medianDrawnLum": 218.0,
+   "medianPaintLum": 142.7,
+   "medianFacesTheCamera": 0.5,
+   "medianLeansUpDeg": 26.3,
+   "sideSeen": {
+    "front": 46
+   },
+   "restPlacesMm": {
+    "min": [
+     -43.5,
+     -99.0,
+     10.6
+    ],
+    "max": [
+     -24.3,
+     -90.4,
+     27.3
+    ]
+   },
+   "triangles": 12,
+   "trianglesWithTheMostPx": {
+    "head 3800": 12,
+    "head 1167": 7,
+    "head 3778": 5,
+    "head 5768": 4,
+    "head 5909": 3
+   },
+   "pxWithAChannelAt255": 42,
+   "nextBehindByKind": {
+    "the mouth's piece 5": 9,
+    "the head's skin": 37
+   }
+  },
+  "the mouth's piece 5": {
+   "px": 2,
+   "pxXFromTo": [
+    735,
+    736
+   ],
+   "pxYFromTo": [
+    552,
+    553
+   ],
+   "medianDrawnLum": 204.4,
+   "medianPaintLum": 245.0,
+   "medianFacesTheCamera": 0.6,
+   "medianLeansUpDeg": 44.8,
+   "sideSeen": {
+    "front": 2
+   },
+   "restPlacesMm": {
+    "min": [
+     -35.8,
+     -91.8,
+     11.9
+    ],
+    "max": [
+     -29.0,
+     -90.3,
+     19.3
+    ]
+   },
+   "triangles": 1,
+   "trianglesWithTheMostPx": {
+    "head 11817": 2
+   },
+   "pxWithAChannelAt255": 0,
+   "nextBehindByKind": {
+    "the mouth's piece 5": 2
+   }
+  }
+ },
+ "theBoxsOtherPx": {
+  "the head's skin": {
+   "px": 33,
+   "pxXFromTo": [
+    726,
+    732
+   ],
+   "pxYFromTo": [
+    543,
+    553
+   ],
+   "medianDrawnLum": 156.7,
+   "medianPaintLum": 158.3,
+   "medianFacesTheCamera": 0.9,
+   "medianLeansUpDeg": -13.6,
+   "sideSeen": {
+    "front": 33
+   },
+   "restPlacesMm": {
+    "min": [
+     -49.1,
+     -99.0,
+     10.5
+    ],
+    "max": [
+     -33.2,
+     -90.9,
+     17.9
+    ]
+   },
+   "triangles": 8,
+   "trianglesWithTheMostPx": {
+    "head 264": 18,
+    "head 5909": 4,
+    "head 2429": 4,
+    "head 5768": 2,
+    "head 3750": 2
+   },
+   "pxWithAChannelAt255": 0,
+   "nextBehindByKind": {
+    "the mouth's piece 5": 7,
+    "the head's skin": 26
+   }
+  },
+  "the mouth's piece 5": {
+   "px": 40,
+   "pxXFromTo": [
+    731,
+    736
+   ],
+   "pxYFromTo": [
+    543,
+    552
+   ],
+   "medianDrawnLum": 34.6,
+   "medianPaintLum": 245.0,
+   "medianFacesTheCamera": 0.9,
+   "medianLeansUpDeg": 16.8,
+   "sideSeen": {
+    "front": 40
+   },
+   "restPlacesMm": {
+    "min": [
+     -44.4,
+     -107.0,
+     -23.7
+    ],
+    "max": [
+     -25.0,
+     -72.1,
+     19.3
+    ]
+   },
+   "triangles": 5,
+   "trianglesWithTheMostPx": {
+    "head 11761": 14,
+    "head 11817": 10,
+    "head 11764": 10,
+    "head 11763": 4,
+    "head 11816": 2
+   },
+   "pxWithAChannelAt255": 0,
+   "nextBehindByKind": {
+    "the head's skin": 28,
+    "the mouth's piece 5": 12
+   }
+  }
+ },
+ "checkout": {
+  "commit": "8d298521101e543ddfaa5abf4faa5acdb62a5682",
+  "filesThatDifferFromTheCommit": 0
+ }
+}
