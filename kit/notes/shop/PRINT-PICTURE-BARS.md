@@ -275,3 +275,20 @@ kit/notes/shop/NOT-MET.md. Three forms; the lead rules which stands. No headset 
    and not written.
 4. P9's print on both tiers; stills from the seat and at the reading pose on both tiers.
 5. ONE trial, not offered. One sheet after it, laid by lot, its key to the lead alone.
+
+## The rows in the page, seen failing (Dec 9, 2026, 3:08:51 to 3:19:05 PM MT)
+
+- TEST 61a002c3 on agent/shop-print-picture (tests/shop.printpicture.browser.test.ts and its line in
+  vite.config.ts), named to no one: 22 tests, 21 failed, 1 skipped (P10 is rough's alone), 612.41 s. 19 fail on
+  "window.vrPokerShop.printPictures() is not on the page"; the two not-on-nothing rows hold every line but the
+  last ("the fields given no layer at tick 604: expected 0 to be greater than 0").
+- Printed by the run: the snap's frame (tick 602) drawn twice, 0 px of 57,600 differ; the renderer's counts with
+  the snap against none: rough textures 128 / 125, geometries 79 / 77, programs 69 / 67; film 148 / 144,
+  130 / 129, 104 / 103.
+- THE COST (the lead's B5417 (2)): 10 minutes for one file is too dear for the whole run. With the build each
+  still's time is printed; rows that read one tick on one tier share one drawn still; if the file alone still
+  stands over 5 minutes, the times go to the lead, who rules what goes to the nights. No time limit is touched.
+- FORM A (B5338 (b), B5394 (3)): one whole lens's draw on the snap's frame, made when the eye's own draw of that
+  frame has ended; at most one snap's draw in 180 ticks. The snap's frame on rough is carried NOT MET: 126 draws
+  and 284,956 triangles against 100 and 200,000; headset ms UNKNOWN.
+- The drawer (src/shop/printpicture3d.ts) is NOT BUILT on any branch at 3:45 PM MT.

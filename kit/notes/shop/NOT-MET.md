@@ -298,6 +298,32 @@ Written 9:33 AM MT, Dec 9, 2026 (by the clock; the first print of this file gave
   the four nights: things 9.66 s, shop 3.54 s, moves 2.03 s, sal 1.37 s, ui 1.16 s, sound 0.99 s, game 0.80 s,
   room 0.78 s, the row's own reads and the engine 3.78 s. 29.16 s in the group at gate 3 (1cefb934).
 
+### Added Dec 9, 2026, 3:40 PM MT (mails 204 to 208)
+
+- THE SNAP BY AN UNTURNED WRIST NAMES NO ONE: the hands' by name (B5404 (2)); the shop touches nothing of the grip.
+- THE SNAP'S FRAME ON ROUGH: 126 draws and 284,956 triangles against 100 and 200,000 (FORM A, B5338 (b)); headset
+  ms UNKNOWN (no headset number is stated from this machine, B5305).
+- THE PRINT'S PICTURE: NOT BUILT. 21 rows red on agent/shop-print-picture 61a002c3 (22 tests, 1 skipped, 612.41 s:
+  10 minutes for one file, B5417 (2): each row's time is printed with the build and rows of one tick on one tier
+  share one still).
+- NO FLAME, SPARK OR SMOKE AT THE BURNING END, by two readers of m462; the two of m464 find puffs over the flare.
+  A row is owed.
+- THE PALE DOTS BY THE BURNING END (x 793-830, y 511-530; y1: x 725-828, y 513-587): every px there is tablefelt
+  in both flat layers on both tiers, so they are drawn by a thing the flat draw leaves out (shop.flare.pieces,
+  which holds the sparks, or the glare). Which piece: UNKNOWN.
+- THE STICK'S END SEEN THROUGH THE PLAYER'S GLASS: measured, behind it and 30.1 mm clear (flare bought.1 at
+  0.2500 0.7590 0.1600, ends at z 0.2600 and 0.0600; glass.You at 0.2380 0.7825 0.3280, 0.078 m across; 0 of
+  9,801 points of the flare's box inside the glass's disc; scratch/fg/flareglass.scratch.test.ts). One mail to
+  the table's builder for a forecast of a place (B5428 (1)); no build.
+- H7 as written does not hold smoke in sight (FLARE-HAZE-BARS.md).
+- NOT THE SHOP'S, named to their owners with the px (the flat part-colour draw, scratch/fg/flat.mjs, flat.txt,
+  flatread2.py; gag.use.flare.strike, seed 1987, tick 950, "eyes", 1360x765): the drop over Sal's hand is
+  sal_pocket_square on film (225 px, x 768-787, y 376-394) and sal_body in sal_clay_skin on rough; Donnie's
+  collar's upright edge (donnie_jacket_body at x 1300, rows 325-353 on film; donnie_body within x 1299-1301, rows
+  307-355 on rough); the forearm's line (donnie_sleeves against donnie_sleeve_stripes on film, donnie_body on
+  rough); the far hand behind the see-through whiskey_bottle (x 933-963, y 490-535); the hard white rims
+  (donnie_sleeves, donnie.built.satin, 1,071 / 1,209 px of Lum 200 or more).
+
 ## Off the list
 
 - THE 74 AGAINST 75 (B5192 (7)): struck 10:39 AM MT, Dec 9. The first table's 74 with the antes in the pot is the

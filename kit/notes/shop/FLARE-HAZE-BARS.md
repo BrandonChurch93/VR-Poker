@@ -166,3 +166,43 @@ THE SHEET: sheets/shop_wire_builder/flare_wall_04.png on branch sheets/shop_wire
 2f04e16bc5db8c96e06b4aa87d183e41db007d40, sha256 3b0b3c8cf802f1c7522aafc57b10ac66a79a0ab3f37db2a92f42d3a732a9d4ee;
 three groups of two whole frames, one tier shown twice, by lot. To the clerk at 2:36 PM MT. The key is in no repo.
 The readers: NOT IN. The look: judged by no one. The headset: UNKNOWN.
+
+## THE READERS, THE SMOKE'S COUNT, AND THE ROW H8 (Dec 9, 2026, 3:10 to 3:40 PM MT)
+
+- TWO SHEETS, four readers. flare_wall_04 (m462, the sheet that asked which is worse; it reads weak): both
+  readers named the picture as it stands under the wash in 3 of 3 groups. flare_wall_05 (m464, one null group, no
+  printed question): both readers found the null group the same px for px; in the other two groups both named
+  the picture as it stands as lying under a pale red veil over the whole picture; on the trial's pictures both
+  found smoke in sight (puffs over the flare, a cloud right of the lamp, wisps) with no edge, band or cut-off.
+  The keys are with the lead alone and are not here.
+- H7 AS WRITTEN DOES NOT HOLD "SMOKE IN SIGHT" (the shop's fault, said in mail 206): it counts px moved by 2
+  levels EITHER WAY; on the trial 338,475 px go up and 241,129 go down.
+- THE COUNT, by 8 levels of Lum or more, lifted only (MEASURED: `node kit/notes/shop/scratch/fg/smoke.mjs
+  rough,film`, 3:26 to 3:35:50 PM MT, exit 0, 9 m 47 s, on 61a002c3 whose flare is as it stands; then
+  `python3 kit/notes/shop/scratch/fg/both.py rough` and `film`; the trial's rows from farwall2e's kept draws).
+  Cloth = px greener than red in both draws without (92,981 rough, 86,833 film); the far wall's box 28,341 px.
+
+  | what lifts, against the same picture without it | frame rough / film | cloth | far wall's box | the wall's mean Lum |
+  |---|---|---|---|---|
+  | the room's own smoke, tick 60, before the strike | 119,313 / 119,778 | 3,103 / 3,024 | 5,909 / 5,929 | +5.84 / +5.80 |
+  | the room's own smoke, tick 950 | 91,517 / 91,846 | 3,030 / 3,072 | 2,594 / 2,613 | +2.04 / +2.03 |
+  | the flare's haze alone, as it stands | 635,409 / 638,605 | 18,494 / 16,338 | 23,537 / 23,592 | +18.73 / +18.86 |
+  | the haze and the glare, as it stands | 840,680 / 844,885 | 89,868 / 83,744 | 24,381 / 24,415 | +27.06 / +27.23 |
+  | the whole flare, as it stands | 895,401 / 900,474 | 92,926 / 86,745 | 25,392 / 25,376 | +34.73 / +34.94 |
+  | the flare's haze alone, the trial | 51,213 / 52,743 | 29 / 29 | 1,675 / 1,682 | -1.56 / -1.50 |
+  | the 29 puffs alone, the trial | 33,040 / 32,988 | 0 / 0 | 3,734 / 3,722 | +3.46 / +3.45 |
+  | the whole flare, the trial | 517,354 / 513,572 | 75,043 / 71,165 | 11,063 / 11,130 | +8.01 / +8.12 |
+
+  (Mail 206's cloth counts, 104,674 and 29, were on the cloth px of the tick-950 draw alone, 108,601 rough.)
+- THE ROW H8 (B5420 (2), B5428 (3)): the puffs lift no fewer px of the frame by 8 levels or more than in the
+  pictures in which the two readers of flare_wall_05 found the smoke in sight: 33,040 rough, 32,988 film.
+- ON THE TRIAL, the whole shop group: 1,008 of 1,009; the one red row (c) of flareglow (0.604 against 0.35),
+  the light's by B5269. H5 (b) HOLDS on the trial by 0.80 rough and 0.88 film (+34.17 against +33.37; +34.43
+  against +33.55); mails 204 to 207 set it under NOT MET in error.
+  SEEN FAILING as it stands (TEST 2006d1e7 on agent/shop-flare-wall, the file alone, 3:38:04 to 3:43:13 PM MT,
+  10 tests, 4 failed, 6 passed, 5 m 9 s): the puffs lift 29,421 px on rough and 29,393 on film; H1 1.57 and 1.58.
+  The row's number is the trial's own count: the trial meets it with nothing to spare.
+- THE TRIAL IS CARRIED (the lead's B5440 (2), 3:44 PM MT): named to the joiner as the wall file's tests and the
+  trial as their mend. The light's builder read flareglow (c) to its cause at 3:40 PM (the lead's words): the
+  room's flare light alone drives the lower half of the ring (0.725 of it over 240 with the shop's shapes out);
+  the shop's shapes without that light read 0.000.
