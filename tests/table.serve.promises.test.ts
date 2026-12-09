@@ -13,6 +13,10 @@
 // sets them down side by side. For the choice of a place the order is one outline (`orderKind`). Held here:
 // from the tick they are made to the tick they rest no two things of an order overlap; at rest they are
 // separate loose things 5 mm or more apart, in one turn (the darts parallel, the dice likewise).
+// A TRIAL (the lead's B4973 (d), Dec 9, 2026): the middle dart of an order lies half a turn about the upright
+// from the other two, where it lay (no box moved). ONE clause of the darts' rows is written for it: the turn.
+// The first and the third dart in one turn, the second half a turn from them (q and -q are one turn), each
+// number to the same 9 places. Every other clause, and the dice's rows, are word for word as they were.
 import { describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
@@ -294,7 +298,7 @@ describe("one order is one group: two dice, three darts (ruling B380, 3)", () =>
   // that one, then on the next it takes, and the next: four tables, four different places.
   // MEASURED: with three of the darts' places taken by a die each, a fourth three of darts has no place left
   // of its list and goes by the floor; so the darts are tried with none, one and two taken.
-  it.each(SEVERAL.flatMap((item) => (item === "darts" ? [0, 1, 2] : [0, 1, 2, 3]).map((taken) => [item, taken] as [string, number])))("%s with %i of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn", (item, taken) => {
+  it.each(SEVERAL.flatMap((item) => (item === "darts" ? [0, 1, 2] : [0, 1, 2, 3]).map((taken) => [item, taken] as [string, number])))("%s with %i of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn (of three darts the second half a turn from the others)", (item, taken) => {
     const n = night();
     n.step(2);
     const before: string[] = [];
@@ -334,7 +338,12 @@ describe("one order is one group: two dice, three darts (ruling B380, 3)", () =>
         expect(t.where, `${t.id} after ${settle}`).toBe("table");
         expect(t.data.path, `${t.id} after ${settle}`).not.toBe(true);
         expect(isFree(t), `${t.id} after ${settle}`).toBe(true);
-        for (let a = 0; a < 4; a++) expect(t.q[a], `${t.id} after ${settle}`).toBeCloseTo(made[0].q[a], 9);
+        // In one turn; of three darts the second half a turn about the upright from the first: (0, 1, 0, 0) times its q.
+        const turned = item === "darts" && made.indexOf(t) === 1;
+        const first = made[0].q;
+        const want = turned ? [first[2], first[3], -first[0], -first[1]] : first;
+        const sign = turned && want[0] * t.q[0] + want[1] * t.q[1] + want[2] * t.q[2] + want[3] * t.q[3] < 0 ? -1 : 1;
+        for (let a = 0; a < 4; a++) expect(t.q[a], `${t.id} after ${settle}${turned ? ", half a turn from the first" : ""}`).toBeCloseTo(sign * want[a], 9);
         const step = memberStep(item, made.indexOf(t), place.yaw);
         expect(Math.hypot(t.p[0] - (place.at[0] + step[0]), t.p[2] - (place.at[1] + step[1])), `${t.id} after ${settle}`).toBeLessThan(1e-6);
       }

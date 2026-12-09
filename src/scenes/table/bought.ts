@@ -248,6 +248,8 @@ export const memberStep = (item: string, n: number, yaw: number): Flat => {
   // As landing.ts turns a box (boxPoly): the box's own (a, 0) in the room.
   return [a * Math.cos(yaw), -a * Math.sin(yaw)];
 };
+/** The turn of thing `n` of an order from the turn of the order's outline: half a turn for every second thing of an order laid head to tail (the darts), else none. */
+export const memberTurn = (item: string, n: number): number => (BOUGHT[item]?.headToTail && n % 2 === 1 ? Math.PI : 0);
 
 /**
  * THE LIST OF PLACES of each order (ruling B371, 4): `serve-places.json`, made ahead of time by
@@ -315,7 +317,7 @@ export const serveOrder = (things: ThingsSlice, uid: string, item: string, since
   for (let n = 0; n < ids.length; n++) {
     const id = ids[n];
     const landing: Landing = found[n];
-    const q = landingQ(landing.yaw);
+    const q = landingQ(landing.yaw + memberTurn(item, n));
     const step = memberStep(item, n, landing.yaw);
     const data: Thing["data"] = { bought: uid, item, orderN: n, orderOf: ids.length, stepX: step[0], stepZ: step[1] };
     if (row.kind in SERVE.fill) data.fill = SERVE.fill[row.kind];
@@ -408,8 +410,8 @@ export const serveWayOf = (list: readonly Thing[], t: Thing): ServeWay | null =>
   let palm: Vec3 | null = null;
   if (side !== 0 && group) {
     const q = end.q;
-    // The turn about the upright axis of a thing that stands upright (landingQ).
-    const yaw = 2 * Math.atan2(q[1], q[3]);
+    // The turn about the upright axis of a thing that stands upright (landingQ); the order's, not this thing's own.
+    const yaw = 2 * Math.atan2(q[1], q[3]) - memberTurn(item, Number.isFinite(Number(t.data.orderN)) ? Number(t.data.orderN) : 0);
     // One palm for the whole order: on the order's outline as it comes down, the same point in the room for each of its things.
     const at = servePalm(group, side, [down[0] - stepX, down[2] - stepZ], yaw).at;
     palm = [at[0] - down[0], at[1] - down[1], at[2] - down[2]];

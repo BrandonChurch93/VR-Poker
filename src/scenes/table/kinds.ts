@@ -115,15 +115,18 @@ export const plainRadius = (kind: Kind): number => Math.min(kind.size[0], kind.s
  * it one order is. Seven are second copies of the table's own kinds; the rest are the rows above. The table's
  * reader of world.shop makes them (the lead's ruling B357): the first under the order's `uid`, the others under
  * `<uid>.2`, `<uid>.3`. The count of darts is config shop.dartsPerBuy (tests/shop.kinds.test.ts holds them equal).
+ * `headToTail` (A TRIAL, the lead's B4973 (d)): every second thing of the order lies turned half a turn about the
+ * upright, where it lies (no box is moved). The darts': a dart is drawn 22 mm across at its flights, so two side
+ * by side in one turn, 20 mm middle to middle, are drawn one in the other; head to tail they are not.
  */
-export const BOUGHT: Record<string, { kind: string; count: number }> = {
+export const BOUGHT: Record<string, { kind: string; count: number; headToTail?: boolean }> = {
   lighter: { kind: "lighter", count: 1 },
   whiskey_bottle: { kind: "whiskey_bottle", count: 1 },
   glass: { kind: "glass", count: 1 },
   beer: { kind: "beer_bottle", count: 1 },
   dice: { kind: "die", count: 2 },
   peanuts: { kind: "peanut_bowl", count: 1 },
-  darts: { kind: "dart", count: 3 },
+  darts: { kind: "dart", count: 3, headToTail: true },
   ball: { kind: "ball", count: 1 },
   quarters: { kind: "quarters", count: 1 },
   camera: { kind: "camera", count: 1 },
