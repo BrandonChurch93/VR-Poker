@@ -1,6 +1,6 @@
 # The buy menu's rows, read before they are bought
 
-Written Dec 8, 2026, 6:04:55 PM MT by `node pipeline/sound/shop-risk.mjs`. No call was made, no credential was read, nothing was bought, and `sound/sounds.json` was not changed: the build does not edit it. Nobody in the build can hear.
+Written Dec 8, 2026, 6:33:39 PM MT by `node pipeline/sound/shop-risk.mjs`. No call was made, no credential was read, nothing was bought, and `sound/sounds.json` was not changed: the build does not edit it. Nobody in the build can hear.
 
 What is what:
 

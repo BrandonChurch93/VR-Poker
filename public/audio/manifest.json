@@ -47399,14 +47399,38 @@
     "take_file": "table.fingertap.take1.wav",
     "sounding": {
      "start": 0,
-     "end": 0.34
+     "end": 0.13
     },
     "seconds": 0.48,
+    "headCut": {
+     "by": "the lead's ruling B4321, Dec 8, 2026",
+     "take": "audio/sfx/source/table.fingertap.take1.wav",
+     "takeSha256": "a0135b9f955ebc5be3219629450598ef58951b626c0f6b0c43f8742fadba3bef",
+     "takeSeconds": 0.48,
+     "takeChecks": [
+      "PASS: length: 0.480 s against the row's 0.5 s (off by 0.020 s; allowed 0.050 s)",
+      "PASS: no clipping: 0 runs of 3 or more samples at full scale",
+      "PASS: not silent: the loudest peak is -8.7 dB (silent is under -45 dB: kit/addenda/007, M13)",
+      "PASS: one sound, no hole: 2 sounding parts; the longest silence between two is 0.140 s (allowed 0.75 s)"
+     ],
+     "from": 0.215,
+     "riseSeconds": 0.002,
+     "removedSeconds": 0.215,
+     "cutSeconds": 0.265,
+     "padSeconds": 0.215,
+     "seconds": 0.48,
+     "checks": [
+      "PASS: length: 0.480 s against the row's 0.5 s (off by 0.020 s; allowed 0.050 s)",
+      "PASS: no clipping: 0 runs of 3 or more samples at full scale",
+      "PASS: not silent: the loudest peak is -8.7 dB (silent is under -45 dB: kit/addenda/007, M13)",
+      "PASS: one sound, no hole: 1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+     ]
+    },
     "files": {
      "opus": {
       "file": "public/audio/opus/sfx/table.fingertap.ogg",
-      "bytes": 8561,
-      "sha256": "b1f07954c8daa2bf",
+      "bytes": 5526,
+      "sha256": "facb17a3500d2f16",
       "seconds": 0.48,
       "channels": 2,
       "rate": 48000,
@@ -47416,14 +47440,14 @@
        "lines": [
         "PASS: the shipped file decodes: 23040 samples at 48000 Hz",
         "PASS: the shipped file's length: 0.480 s on disk against 0.480 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -8.8 dB against -8.7 dB in the source (allowed 3 dB under); read in 9 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.2 dB)"
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -8.8 dB against -8.7 dB in the source (allowed 3 dB under); read in 9 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
        ]
       }
      },
      "mp3": {
       "file": "public/audio/mp3/sfx/table.fingertap.mp3",
       "bytes": 12692,
-      "sha256": "6d927d2b8bf21d2a",
+      "sha256": "62774398d78a9960",
       "seconds": 0.48,
       "channels": 2,
       "rate": 48000,
@@ -47433,7 +47457,7 @@
        "lines": [
         "PASS: the shipped file decodes: 23040 samples at 48000 Hz",
         "PASS: the shipped file's length: 0.480 s on disk against 0.480 s of its source (off by 0.000 s; allowed 0.03 s)",
-        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -9.1 dB against -8.7 dB in the source (allowed 3 dB under); read in 9 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -9.0 dB against -8.7 dB in the source (allowed 3 dB under); read in 9 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
        ]
       }
      }

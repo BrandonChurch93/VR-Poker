@@ -13,6 +13,9 @@
 // sound starts 0.22 s in is heard 0.22 s late. What ships is the take from `from` on, made here from the kept take
 // every time the row ships, at no call. The take's file is not changed. The cut is pinned to the take's bytes: a
 // kept file of other bytes is not cut and ships nothing.
+// The pad (the lead's B4338 (1), Dec 8, 2026): "The pad: choice (b). The cut ships (head at 0.2150 s, rise 2 ms)
+// with digital silence after the tail to the take's own 0.480 s, the pad as a field of the row; the take as bought
+// is kept."
 // Nobody in the build can hear: how the cut sounds is UNKNOWN.
 import path from "node:path";
 
@@ -36,8 +39,12 @@ export const HEAD_CUT = Object.freeze({
     // What goes out with the head, as the lead's B4321 (2) has it.
     headHeld: "the take's first 0.03 s hold a sounding part of their own (peak -35.1 dB at 0.025 s, 26.4 dB under the loudest); it goes out with the head, and what it was stays UNKNOWN",
     // Digital silence (every sample 0) after the cut's end, up to this many seconds. null: none; the cut ends
-    // where the take ends. B4321 (1) says "and nothing else", so none is written here without the lead's word.
-    padToSeconds: null,
+    // where the take ends. The lead's B4338 (1), Dec 8, 2026: "The pad: choice (b). The cut ships (head at
+    // 0.2150 s, rise 2 ms) with digital silence after the tail to the take's own 0.480 s, the pad as a field of
+    // the row; the take as bought is kept." MEASURED before it: the bare cut is 0.265 s and the kit's check of
+    // length fails it (0.265 s against the row's 0.5 s, allowed 0.050 s).
+    padToSeconds: 0.48,
+    padRule: "the lead's ruling B4338 (1), Dec 8, 2026",
   }),
 });
 
@@ -71,4 +78,4 @@ export const makeHeadCut = (chans, rate, def) => {
 
 /** How the cut was made, in words, for the row's record and the game's list. Pure. */
 export const headCutWords = (def, m, takeSha16) =>
-  `${HEAD_CUT_FLAG} (${def.rule}): the take \`${def.file}\` (sha256 ${takeSha16}) holds its sound late (MEASURED: its first sample at or over -40 dB stands at ${def.firstSoundAt.toFixed(4)} s, its loudest at ${def.loudestAt.toFixed(4)} s), and the game starts a file on the tick of the thing seen. What ships is made from it at no call: the take's samples from ${def.from.toFixed(4)} s to its end; the ${m.removedSeconds.toFixed(4)} s before are left out; a straight rise from nothing over the first ${def.riseSeconds} s of the new head; no gain, no filter, the tail whole${m.padSeconds > 0 ? `; then ${m.padSeconds.toFixed(3)} s of digital silence (every sample 0) after the cut's end, to ${def.padToSeconds} s` : "; nothing is added after the tail"}. ${def.headHeld[0].toUpperCase()}${def.headHeld.slice(1)}. The take's file is not changed; no second call. How the cut sounds is UNKNOWN: nobody in the build can hear`;
+  `${HEAD_CUT_FLAG} (${def.rule}): the take \`${def.file}\` (sha256 ${takeSha16}) holds its sound late (MEASURED: its first sample at or over -40 dB stands at ${def.firstSoundAt.toFixed(4)} s, its loudest at ${def.loudestAt.toFixed(4)} s), and the game starts a file on the tick of the thing seen. What ships is made from it at no call: the take's samples from ${def.from.toFixed(4)} s to its end; the ${m.removedSeconds.toFixed(4)} s before are left out; a straight rise from nothing over the first ${def.riseSeconds} s of the new head; no gain, no filter, the tail whole${m.padSeconds > 0 ? `; then ${m.padSeconds.toFixed(3)} s of digital silence (every sample 0) after the cut's end, to ${def.padToSeconds} s, the take's own length${def.padRule ? ` (${def.padRule})` : ""}: bare, the cut is ${m.cutSeconds.toFixed(3)} s` : "; nothing is added after the tail"}. ${def.headHeld[0].toUpperCase()}${def.headHeld.slice(1)}. The take's file is not changed; no second call. How the cut sounds is UNKNOWN: nobody in the build can hear`;
