@@ -1,0 +1,20 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ |unit| tests/livesound.looprows.test.ts (126 tests) 26484ms
+     ✓ buy.card: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  677ms
+     ✓ buy.short: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  726ms
+     ✓ buy.again: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  367ms
+     ✓ buy.lighter: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  379ms
+     ✓ use.quarters.hit.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  314ms
+     ✓ use.flare.strike: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  419ms
+     ✓ use.clippers.newhair.sal: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  336ms
+     ✓ use.tonic.grow.donnie: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  346ms
+     ✓ use.tonic.grow.vince: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  358ms
+     ✓ use.tonic.shuffle: every play row of a list loop carries loop and a key, and a stop row under that key follows before the night ends  3297ms
+
+ Test Files  1 passed (1)
+      Tests  126 passed (126)
+   Start at  15:03:14
+   Duration  29.07s (transform 1.85s, setup 0ms, import 2.39s, tests 26.48s, environment 0ms)
+

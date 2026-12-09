@@ -19,7 +19,7 @@ import { DEAL_GAP_SECONDS, beginShowTurn, cardId, cardsAt, cardsOf, dealCard, de
 import { CHARACTERS, marksOf } from "../sal/puppet/api";
 import { poseOf } from "../sal/puppet/pose";
 import { breakRoll, bringStacks, potOf, potTo, pushToPot, stacksWorth, takeWhereItLies, toPot } from "./money";
-import { FAN_ID, bringBackStrays, carry, fanRowOutline, freePlaceNear, heldPoseOf, gripPointOf, gripPoseOf, hold, homeOf, pastTheLine, pushWith, readKnock, readStruck, release, releaseTo, knockAt, throwOf } from "./queries";
+import { FAN_ID, bringBackStrays, carry, fanRowOutline, freePlaceNear, heldPoseOf, gripPointOf, gripPoseOf, hold, homeOf, pastTheLine, pushWith, readKnock, readStruck, release, releaseTo, knockAt, putAtSeat, throwOf } from "./queries";
 import { sendRefusedHome, stepGoWays, stepLetGoRest } from "./letgo";
 // The one place of "no second knock from the same hand inside this time" is the hands unit's own number.
 import { handsTuning } from "../../hands/tuning";
@@ -29,6 +29,7 @@ import { stepLiquids } from "./glass";
 import { stepBought } from "./bought";
 import { stepTakenOff } from "./takeoff";
 import { stepPeanuts } from "./peanut";
+import { soundMoneyLanded } from "./moneydrop";
 import { forgetSteps, stampMen, type HandMoveKind, type MoveBy } from "./handsteps";
 
 export * from "./layout";
@@ -383,13 +384,15 @@ export const system: System = {
           const sent = sentPlaceOf(more, was.holds, safeTick);
           // (The men's drawn heads go with it: the way it is sent on does not pass through a head.)
           const heads = headsOf(world.men);
-          if (!sent || !releaseTo(things, was.holds, sent, heads)) release(things, was.holds, v, w, heads);
+          // (The bowl of peanuts let go over its seat by a hand that stood until this tick is put, not thrown: queries.ts, putAtSeat.)
+          if (!sent || !releaseTo(things, was.holds, sent, heads)) release(things, was.holds, putAtSeat(things, was.holds, v, thrown.record), w, heads);
         }
         if (hand.holds !== null) hold(things, hand.holds, side, grip);
       }
       // A held thing that meets the rail on this tick: one "struck" row (queries.ts, readStruck; B2817 (6)). Read before it is carried there.
       if (hand.holds !== null) readStruck(things, hand.holds, grip, safeTick, clock.tickHz, Math.round(handsTuning.knockAgainSeconds * clock.tickHz), was.holds !== hand.holds);
-      if (hand.holds !== null) carry(things, hand.holds, side, grip, headsOf(world.men));
+      // (The hand's own step on this tick goes with it: a hand that jitters at a man's seat's axis, things.ts, HELD_AT_AXIS.)
+      if (hand.holds !== null) carry(things, hand.holds, side, grip, headsOf(world.men), Math.sqrt((now[0] - was.p[0]) ** 2 + (now[1] - was.p[1]) ** 2 + (now[2] - was.p[2]) ** 2));
       else if (was.holds === null) {
         // A knock the hands unit read from the real knuckles comes first; the stand-in reading of the
         // wrist is for a hand nobody steps. One knock is one knock: none again from the same hand at once.
@@ -421,6 +424,8 @@ export const system: System = {
     stepLetGoRest(things, homeOf, headsOf(world.men));
     // Peanuts: one made when an empty hand closes in a bowl; eaten at the mouth; in a glass (peanut.ts; B2817, 3).
     stepPeanuts(world, safeTick);
+    // Money that landed on the felt on this tick sounds, once a landing (moneydrop.ts; B3282, B3724 (3)).
+    soundMoneyLanded(world, ctx);
 
     // 5. Liquids and strays.
     stepLiquids(things);

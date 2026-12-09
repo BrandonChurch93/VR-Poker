@@ -1,0 +1,70 @@
+import { it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx, type Thing, type Vec3, type World } from "../src/core/world";
+import { HAND, SEATS, system } from "../src/scenes/table";
+import { AHEAD_TALLY } from "../src/scenes/table/letgo";
+
+const clock = clockNumbers();
+const P: Vec3 = [SEATS.Vince.at[0] + 0.296 * SEATS.Vince.facing[0], 1.283, SEATS.Vince.at[1] + 0.296 * SEATS.Vince.facing[1]];
+const run = (from: Vec3, step: Vec3) => {
+  const world: World = emptyWorld(config, config.seed);
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+  system.init(world, ctx);
+  let tick = 0;
+  const go = (n = 1) => { for (let i = 0; i < n; i++, tick++) { world.tick = tick; system.step(world, stillInputs(tick, config), tick, ctx); } };
+  go(3);
+  const t = world.things.list.find((g) => g.kind === "keys") as Thing;
+  const o = HAND.gripOffset;
+  const at: Vec3 = [from[0] - o[0] - 20 * step[0], from[1] - o[1] - 20 * step[1], from[2] - o[2] - 20 * step[2]];
+  world.hands.right.pinch = 1;
+  world.hands.right.holds = t.id;
+  for (let i = 0; i < 20; i++) {
+    at[0] += step[0]; at[1] += step[1]; at[2] += step[2];
+    world.hands.right.wrist = { p: [at[0], at[1], at[2]], q: [0, 0, 0, 1] };
+    go(1);
+  }
+  world.hands.right.pinch = 0;
+  world.hands.right.holds = null;
+  const A = AHEAD_TALLY as any;
+  const a0 = { ...A };
+  (globalThis as any).__wf = { step: 0 };
+  const G = globalThis as any;
+  if (G.__keep) { G.__mp = G.__mp0 ?? { n: 0, men1: 0, table: 0, spots: 0, men2: 0, pile: 0, mid: 0, edge: 0, end: 0 }; G.__so = G.__so0 ?? { n: 0, rest: 0, body: 0, move: 0, tail: 0 }; }
+  const t0 = performance.now();
+  go(1);
+  const ms = performance.now() - t0;
+  const stepMs = (globalThis as any).__wf.step as number;
+  const whyMs = ((globalThis as any).__wf.why ?? 0) as number;
+  const whys = ((globalThis as any).__wf.whys ?? 0) as number;
+  if (G.__keep) { G.__mp0 = G.__mp; G.__so0 = G.__so; G.__tk = (G.__tk ?? 0) + (A.ticks - a0.ticks); G.__st = (G.__st ?? 0) + stepMs; }
+  G.__mp = { n: 0, men1: 0, table: 0, spots: 0, men2: 0, pile: 0, mid: 0, edge: 0, end: 0 }; G.__so = { n: 0, rest: 0, body: 0, move: 0, tail: 0 };
+  go(400);
+  return { ms, ro: ((globalThis as any).__wf.reachOff ?? 0) as number, rm: ((globalThis as any).__wf.reachMost ?? 0) as number, setup: ((globalThis as any).__wf.setup ?? 0) as number, clear: ((globalThis as any).__wf.clear ?? 0) as number, clears: ((globalThis as any).__wf.clears ?? 0) as number, why: whyMs, whys, rule: String(t.data.letGoRule ?? ""), step: stepMs, falls: A.falls - a0.falls, ticks: A.ticks - a0.ticks, things: A.things - a0.things, eT: A.edgeThings - a0.edgeThings, eW: A.edgeWalks - a0.edgeWalks, wk: A.walks - a0.walks, sA: A.sameAsks - a0.sameAsks, end: `${t.p[0]},${t.p[1]},${t.p[2]},${t.asleep},${t.where}` };
+};
+it("the ticks played ahead, timed", () => {
+  (globalThis as any).__trial = Number(process.env.TRIAL ?? 0);
+  const places: [string, Vec3][] = [];
+  for (const idx of [566, 563, 0, 397, 564, 146]) {
+    const h = Math.floor(idx / 48), ri = Math.floor((idx % 48) / 12), a = idx % 12;
+    const rad = [0.05, 0.1, 0.2, 0.3][ri]!;
+    places.push([`place ${idx}`, [P[0] + rad * Math.cos((a * Math.PI) / 6), 1.0 + 0.05 * h, P[2] + rad * Math.sin((a * Math.PI) / 6)]]);
+  }
+  const out: string[] = [];
+  let all6 = 0, clears6 = 0;
+  const all: number[] = [];
+  const per: number[] = [];
+  let ends = "";
+  for (let warm = 0; warm < 4; warm++) for (const [name, from] of places) for (const [how, step] of [["still", [0, 0, 0]], ["5 mm down", [0, -0.005, 0]], ["5 mm toward the middle", [0.005, 0, 0]], ["20 mm toward the middle", [0.02, 0, 0]]] as [string, Vec3][]) {
+    (globalThis as any).__keep = warm === 3;
+    const a = run(from, step);
+    if (warm === 3) { all6 += a.clear; clears6 += a.clears; (globalThis as any).__ro = ((globalThis as any).__ro ?? 0) + a.ro; (globalThis as any).__rm = Math.max((globalThis as any).__rm ?? 0, a.rm); }
+    if (warm < 2) continue;
+    if (warm === 3) { all.push(a.ms); per.push((1000 * a.step) / a.ticks); ends += a.end + ";"; out.push(`${name}, ${how}: tick ${a.ms.toFixed(2)} ms; ${a.whys} falls asked ${a.why.toFixed(2)} ms (set-up ${a.setup.toFixed(3)}, ${a.clears} clear() ${a.clear.toFixed(3)}), rule "${a.rule}"; ${a.falls} fall(s), ${a.ticks} ticks ahead ${a.step.toFixed(2)} ms (${((1000 * a.step) / a.ticks).toFixed(1)} us a tick), ${(a.things / a.ticks).toFixed(0)} things a tick; EDGE ${(a.eW / a.ticks).toFixed(2)} walks ${(a.eT / a.ticks).toFixed(1)} things a tick; PILE ${(a.wk / a.ticks).toFixed(2)} walks, ${(a.sA / a.ticks).toFixed(2)} at the same place`); }
+  }
+  all.sort((x, y) => x - y); per.sort((x, y) => x - y);
+  let hsh = 0; for (let i = 0; i < ends.length; i++) hsh = (hsh * 31 + ends.charCodeAt(i)) | 0;
+  const G = globalThis as any; const mp = G.__mp0, so = G.__so0, tk = G.__tk as number; const u = (v: number) => ((1000 * v) / tk).toFixed(2);
+  if (mp && so && so.n) console.log(`PARTS over ${tk} ticks ahead, ${u(G.__st)} us a tick in stepAlone: stepOne x${(so.n / tk).toFixed(2)}: restOf ${u(so.rest)}, body ${u(so.body)}, pieces ${u(so.move)}; tail ${u(so.tail)}. movePiece x${(mp.n / tk).toFixed(2)}: men1 ${u(mp.men1)}, table ${u(mp.table)}, spots ${u(mp.spots)}, men2 ${u(mp.men2)}, ground+pile ${u(mp.pile)}, mid ${u(mp.mid)}, edge ${u(mp.edge)}, end ${u(mp.end)}`);
+  console.log("ZZA\n" + out.join("\n") + `\nSUM 24 let-goes: tick median ${all[12]!.toFixed(2)} slowest ${all[23]!.toFixed(2)} ms, over 2.0 ms ${all.filter((v) => v > 2).length}; us a tick ahead: least ${per[0]!.toFixed(1)} median ${per[12]!.toFixed(1)} most ${per[23]!.toFixed(1)}; ends hash ${hsh}; clear() in all ${all6.toFixed(2)} ms of ${clears6} calls; reach off ${(globalThis as any).__ro ?? 0} times, most ${(globalThis as any).__rm ?? 0}`);
+}, 600000);

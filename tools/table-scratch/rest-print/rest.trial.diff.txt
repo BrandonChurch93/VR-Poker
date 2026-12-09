@@ -1,0 +1,22 @@
+diff --git a/src/scenes/table/letgo.ts b/src/scenes/table/letgo.ts
+index 4f6fbb3c3..c481daed1 100644
+--- a/src/scenes/table/letgo.ts
++++ b/src/scenes/table/letgo.ts
+@@ -2399,7 +2399,7 @@ export const stepLetGoRest = (things: ThingsSlice, homeOf: (things: ThingsSlice,
+       if (slideClear(standingOf(list, t), [t.p[0], t.p[2]], goal.at, r, LET_GO.standClearM)) startHomeWay(things, t, goal.at, goal.q);
+       else {
+         t.data.letGoLifted = Number(t.data.letGoLifted ?? 0) + 1;
+-        const over = liftedWay(list, t, standingOf(list, t), goal.at, goal.q);
++        const over = liftedWay(list, t, standingOf(list, t), goal.at, goal.q, heads);
+         startGoWay(things, t, over.pts, goal.q, over.turnOn);
+       }
+       continue;
+@@ -2410,7 +2410,7 @@ export const stepLetGoRest = (things: ThingsSlice, homeOf: (things: ThingsSlice,
+     if (way) startGoWay(things, t, way.map((p): Pt => [p[0], supportY(list, t, p[0], p[1]) + halfOf(there), p[1], 1]), goal.q);
+     else {
+       t.data.letGoLifted = Number(t.data.letGoLifted ?? 0) + 1;
+-      const over = liftedWay(list, t, standingOf(list, t), goal.at, goal.q);
++      const over = liftedWay(list, t, standingOf(list, t), goal.at, goal.q, heads);
+       startGoWay(things, t, over.pts, goal.q, over.turnOn);
+     }
+   }

@@ -1,0 +1,107 @@
+{
+ "what": "a sheet by lot of Vince's laugh for blind readers: a copy of F2's laugh at the left; four rows, each row one tier at one lens, its cells the same still of each pair of head files; rows and sides by lot; the key is in no file of the tree",
+ "commit": "abc",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "gamesCommit": "gamec",
+ "drawer": {
+  "file": "the mouth's builder's proofb29.mjs, not in this tree",
+  "sha256": "sha"
+ },
+ "still": {
+  "man": "Vince",
+  "line": "C6.21",
+  "face": "laugh",
+  "preset": "hand.before-draw",
+  "w": 1280,
+  "h": 720,
+  "from": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aim": [
+   -0.827,
+   1.26,
+   0
+  ],
+  "uprightDeg": [
+   13.3,
+   70
+  ],
+  "laughStartsAtTick": 1200,
+  "ticksAfterItsStart": 60,
+  "ticksReadBackFromThePage": [
+   60
+  ],
+  "stillsWithNoTickReadBack": [],
+  "blinkInIt": "UNKNOWN"
+ },
+ "cells": {
+  "names": [
+   "1a",
+   "1b",
+   "1c",
+   "2a",
+   "2b",
+   "2c",
+   "3a",
+   "3b",
+   "3c",
+   "4a",
+   "4b",
+   "4c"
+  ],
+  "13.3": "the still's own px, x 400 to 880, y 330 to 690",
+  "70": "the still's px x 560 to 720, y 300 to 420, each drawn 3 by 3 (nearest)",
+  "drawer": "every cell through the page's own material and light (the game's page), the same drawer"
+ },
+ "pairs": {
+  "p1": {
+   "film": {
+    "blob": "6063a20819e643cad7aebb14e1773e3e8e3b521d",
+    "bytes": 8454388
+   },
+   "rough": {
+    "blob": "da505135f9d0c30b62d9bb025a80ec06fc994d47",
+    "bytes": 3139976
+   }
+  },
+  "p2": {
+   "film": {
+    "blob": "130c4b5a9948ac82ac327baab43fabcfb8239abb",
+    "bytes": 8454388
+   },
+   "rough": {
+    "blob": "ed3955abc01f84aa415dd86ce555b74160eb4617",
+    "bytes": 3139976
+   }
+  },
+  "p3": {
+   "film": {
+    "blob": "130c4b5a9948ac82ac327baab43fabcfb8239abb",
+    "bytes": 8454388
+   },
+   "rough": {
+    "blob": "ed3955abc01f84aa415dd86ce555b74160eb4617",
+    "bytes": 3139976
+   }
+  }
+ },
+ "copyOfF2": {
+  "sha256": "867225425cad3b5038fe2e36291af5e59864e7825345c6904d2bd625e234ff50",
+  "px": [
+   1200,
+   896
+  ]
+ },
+ "picture": {
+  "file": "fake.jpg",
+  "bytes": 555010,
+  "px": [
+   2424,
+   1568
+  ],
+  "jpegQuality": 90
+ }
+}

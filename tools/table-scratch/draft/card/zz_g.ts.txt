@@ -1,0 +1,12 @@
+import { clockNumbers, config } from "./src/core/config";
+import { createRandom } from "./src/core/random";
+import { emptyWorld, type Ctx } from "./src/core/world";
+import { system, thingById, freePlaceNear } from "./src/scenes/table";
+const world = emptyWorld(config, config.seed);
+const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
+system.init(world, ctx);
+const h = thingById(world.things, "house_card")!;
+for (const x of [0.055, 0.045, 0.035, 0.03, 0.025, 0.02, 0.015, 0.01]) {
+  h.p[0] = x;
+  console.log(x, "asked own place:", JSON.stringify(freePlaceNear(world.things, "house_card", [h.p[0], h.p[2]])));
+}

@@ -1,0 +1,6 @@
+/dev/shm/held/held-lines.F1.33-D2.31.wav: 36.110 s, 3466604 bytes, 48 kHz, 16-bit, one channel, sha256 57914680a21ed0df23107e0cd1b1b647c912ce65f5168f3d73ee64648b1def54
+0.000 s to 7.930 s: F1.33 whole (the file 7.930 s; its head under -45 dB for 3.8 ms; over -45 dB not played 0.0 ms)
+8.930 s to 16.843 s: F1.33 started 1 tick (16.67 ms) inside its file, rising over 0.05 s (the file 7.930 s; its head under -45 dB for 3.8 ms; over -45 dB not played 12.9 ms, the loudest sample not played -34.4 dB)
+17.843 s to 25.707 s: F1.33 started 4 ticks (66.67 ms) inside its file, rising over 0.05 s (the file 7.930 s; its head under -45 dB for 3.8 ms; over -45 dB not played 62.9 ms, the loudest sample not played -29.0 dB)
+26.707 s to 30.942 s: D2.31 whole (the file 4.235 s; its head under -45 dB for 25.7 ms; over -45 dB not played 0.0 ms)
+31.942 s to 36.110 s: D2.31 started 4 ticks (66.67 ms) inside its file, rising over 0.05 s (the file 4.235 s; its head under -45 dB for 25.7 ms; over -45 dB not played 41.0 ms, the loudest sample not played -8.1 dB)

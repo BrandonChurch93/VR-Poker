@@ -1,0 +1,190 @@
+{
+ "note": "The hair in a seat picture: the pixels where the head's hair part (_PART 6) is the surface drawn in front\n(holes.mjs's parts picture). The mean step: of luma (0..255) between neighbouring pixels, across and down, both pixels\ninside the mask. Two masks: each picture's own hair shrunk by 2 px; and the pixels that are hair in BOTH pictures of a\npair shrunk by proof.hair.commonInPx (the reading the lead takes, B1054 (1)). Skin through the hair and the room inside\nthe hair: pixels of the head's skin part, and pixels that are not the head, inside the largest patch of hair closed over\nproof.hair.closePx and its holes filled: their count and the largest patch's smaller side in px. V1's Vince: the same\nmean step in a box wholly on his hair (proof.hair.v1Box). The x4 crop: the plain head on film turned to the player,\n160 px square about the largest patch of room pixels inside the hair's closed outline, each pixel drawn 4 x 4; beside\nit the same crop of holes.mjs's mask picture (the room is the flat dark grey there).",
+ "commit": "cc28500f92d889371887516d79a98a2e002e3b7e",
+ "changes": "0",
+ "files": {
+  "shell": {
+   "film": {
+    "file": "vince-head.film.glb",
+    "bytes": 9587724,
+    "sha256": "06b98c65083c00275bbcb301de303fbb4ecf82173947556ff1cae2aae5abe3a2",
+    "points": 28571,
+    "triangles": 51949,
+    "draws": 8,
+    "shapes": 68,
+    "hairNormal": null,
+    "normalBytes": 694990,
+    "roughnessBytes": 13641
+   },
+   "rough": {
+    "file": "vince-head.rough.glb",
+    "bytes": 3393832,
+    "sha256": "24dfc7cfecc333a1c55d5bd4093b67be6093cc4b6c5f39e919ef8779762eb437",
+    "points": 7986,
+    "triangles": 13664,
+    "draws": 4,
+    "shapes": 68,
+    "hairNormal": null,
+    "normalBytes": 1087465,
+    "roughnessBytes": 0
+   }
+  },
+  "strands": {
+   "film": {
+    "file": "vince-head.film.glb",
+    "bytes": 9578224,
+    "sha256": "c756988bc169209491a430c36563c99933a26643972454bd20cd3298013896ef",
+    "points": 28571,
+    "triangles": 51949,
+    "draws": 8,
+    "shapes": 68,
+    "hairNormal": {
+     "file": "vince_hair_normal_in_his_atlas.film.png",
+     "sha256": "38936e42ce87e2f9803e89929c570e293ab22b4e4300cca9d48f4c8ddd29f617",
+     "texelsLaidOver": 259745
+    },
+    "normalBytes": 685490,
+    "roughnessBytes": 13641
+   },
+   "rough": {
+    "file": "vince-head.rough.glb",
+    "bytes": 3385556,
+    "sha256": "2de5a2aa1d6f1f805df3fd6e89df500956253bd8e8f54ef771a4e4eaba9bacf2",
+    "points": 7986,
+    "triangles": 13664,
+    "draws": 4,
+    "shapes": 68,
+    "hairNormal": {
+     "file": "vince_hair_normal_in_his_atlas.rough.png",
+     "sha256": "d65ec3b45b37c5c29bddad176dcaa2ce730f959cd52d4d5e7d9b45ad53853500",
+     "texelsLaidOver": 175096
+    },
+    "normalBytes": 1079192,
+    "roughnessBytes": 0
+   }
+  }
+ },
+ "seat": {
+  "rough": {
+   "rest": {
+    "pixelsThatAreHairInBothShrunk": 64666,
+    "shell": {
+     "headTurnedDeg": 0.0,
+     "hairPixels": 79906,
+     "meanStepOfLumaOnThePixelsOfBoth": 4.189,
+     "meanStepOfLumaOnItsOwnHair": 4.307,
+     "skinInsideTheHairPixels": 0,
+     "skinInsideTheHairLargestPatchSmallerSidePx": 0,
+     "roomInsideTheHairPixels": 0,
+     "roomInsideTheHairLargestPatchSmallerSidePx": 0,
+     "backFirstPixels": 3080,
+     "ofThoseTheRoomShowsThrough": 0
+    },
+    "strands": {
+     "headTurnedDeg": 0.0,
+     "hairPixels": 79906,
+     "meanStepOfLumaOnThePixelsOfBoth": 3.074,
+     "meanStepOfLumaOnItsOwnHair": 3.194,
+     "skinInsideTheHairPixels": 0,
+     "skinInsideTheHairLargestPatchSmallerSidePx": 0,
+     "roomInsideTheHairPixels": 0,
+     "roomInsideTheHairLargestPatchSmallerSidePx": 0,
+     "backFirstPixels": 3080,
+     "ofThoseTheRoomShowsThrough": 0
+    }
+   },
+   "toPlayer": {
+    "pixelsThatAreHairInBothShrunk": 13258,
+    "shell": {
+     "headTurnedDeg": -49.3,
+     "hairPixels": 29263,
+     "meanStepOfLumaOnThePixelsOfBoth": 5.658,
+     "meanStepOfLumaOnItsOwnHair": 5.894,
+     "skinInsideTheHairPixels": 0,
+     "skinInsideTheHairLargestPatchSmallerSidePx": 0,
+     "roomInsideTheHairPixels": 13,
+     "roomInsideTheHairLargestPatchSmallerSidePx": 3,
+     "backFirstPixels": 286,
+     "ofThoseTheRoomShowsThrough": 0
+    },
+    "strands": {
+     "headTurnedDeg": -49.3,
+     "hairPixels": 29263,
+     "meanStepOfLumaOnThePixelsOfBoth": 4.833,
+     "meanStepOfLumaOnItsOwnHair": 4.856,
+     "skinInsideTheHairPixels": 0,
+     "skinInsideTheHairLargestPatchSmallerSidePx": 0,
+     "roomInsideTheHairPixels": 13,
+     "roomInsideTheHairLargestPatchSmallerSidePx": 3,
+     "backFirstPixels": 286,
+     "ofThoseTheRoomShowsThrough": 0
+    }
+   }
+  },
+  "film": {
+   "rest": {
+    "pixelsThatAreHairInBothShrunk": 69685,
+    "shell": {
+     "headTurnedDeg": 0.0,
+     "hairPixels": 84567,
+     "meanStepOfLumaOnThePixelsOfBoth": 2.823,
+     "meanStepOfLumaOnItsOwnHair": 2.965,
+     "skinInsideTheHairPixels": 15,
+     "skinInsideTheHairLargestPatchSmallerSidePx": 2,
+     "roomInsideTheHairPixels": 0,
+     "roomInsideTheHairLargestPatchSmallerSidePx": 0,
+     "backFirstPixels": 4261,
+     "ofThoseTheRoomShowsThrough": 0
+    },
+    "strands": {
+     "headTurnedDeg": 0.0,
+     "hairPixels": 84567,
+     "meanStepOfLumaOnThePixelsOfBoth": 2.819,
+     "meanStepOfLumaOnItsOwnHair": 2.928,
+     "skinInsideTheHairPixels": 15,
+     "skinInsideTheHairLargestPatchSmallerSidePx": 2,
+     "roomInsideTheHairPixels": 0,
+     "roomInsideTheHairLargestPatchSmallerSidePx": 0,
+     "backFirstPixels": 4261,
+     "ofThoseTheRoomShowsThrough": 0
+    }
+   },
+   "toPlayer": {
+    "pixelsThatAreHairInBothShrunk": 14781,
+    "shell": {
+     "headTurnedDeg": -49.3,
+     "hairPixels": 29766,
+     "meanStepOfLumaOnThePixelsOfBoth": 5.543,
+     "meanStepOfLumaOnItsOwnHair": 5.549,
+     "skinInsideTheHairPixels": 18,
+     "skinInsideTheHairLargestPatchSmallerSidePx": 5,
+     "roomInsideTheHairPixels": 15,
+     "roomInsideTheHairLargestPatchSmallerSidePx": 4,
+     "backFirstPixels": 1105,
+     "ofThoseTheRoomShowsThrough": 0
+    },
+    "strands": {
+     "headTurnedDeg": -49.3,
+     "hairPixels": 29766,
+     "meanStepOfLumaOnThePixelsOfBoth": 5.298,
+     "meanStepOfLumaOnItsOwnHair": 5.223,
+     "skinInsideTheHairPixels": 18,
+     "skinInsideTheHairLargestPatchSmallerSidePx": 5,
+     "roomInsideTheHairPixels": 15,
+     "roomInsideTheHairLargestPatchSmallerSidePx": 4,
+     "backFirstPixels": 1105,
+     "ofThoseTheRoomShowsThrough": 0
+    }
+   }
+  }
+ },
+ "v1": {
+  "box": [
+   415,
+   405,
+   525,
+   437
+  ],
+  "meanStepOfLuma": 13.995
+ }
+}

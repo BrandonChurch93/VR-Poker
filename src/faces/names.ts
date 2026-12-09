@@ -11,8 +11,15 @@ export const MEN: readonly ManName[] = ["Sal", "Vince", "Donnie"];
 /** The names of the head's parts (pipeline/blender/look/README.md). */
 export const PARTS = { head: "head", eyeLeft: "eyeball_L", eyeRight: "eyeball_R" } as const;
 
-/** The node of each man's own thing in his head file. Vince's and Donnie's are named when their heads exist. */
-export const OWN_THING: Readonly<Record<string, string>> = { Sal: "cigar" };
+/** The node of each man's own thing in his head file. */
+export const OWN_THING: Readonly<Record<string, string>> = { Sal: "cigar", Vince: "toothpick" };
+
+/** Carried pose offsets for a man's own thing (head-local metres & Z roll). B3962 (2): Vince pose c on pn. */
+export const OWN_POSE: Readonly<
+  Record<string, { readonly offsetM: readonly [number, number, number]; readonly turnZRad: number }>
+> = {
+  Vince: { offsetM: [-0.011, 0.001, -0.011], turnZRad: (9.5 * Math.PI) / 180 },
+};
 
 /** A man's own shapes (Sal's cigar, Vince's toothpick). */
 export const ownShapes = (man: string, c: ShowcaseConfig = defaultConfig): string[] =>

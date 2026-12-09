@@ -86,6 +86,80 @@ export const throwsHeard = (world: Readonly<World>, tick: number, tickHz: number
   return out;
 };
 
+// ---- a held thing brought down on the table's rail (kit/13-SHOP.md, section 5: the quarters) ----
+
+/** A roll of quarters struck on the rail: the thing's id in world.things and the id of its order (its `data.bought`). */
+export interface HeardStrike {
+  readonly thing: string;
+  readonly uid: string;
+}
+
+/**
+ * The rolls of quarters cracked on this tick ("Crack the paper roll on the table edge"; the lead's B3816 (3a), Dec
+ * 8, 2026): every row of world.things.happened that says a thing in the player's hand met the rail, what "struck",
+ * on "rail" (src/scenes/table/queries.ts, readStruck: brought down on the rail's top, or into one of its faces,
+ * no slower than the table's own least speed), where the thing is a bought roll of quarters a hand of the player
+ * holds. The table writes one row for a blow and none again for the same thing inside its own gap; the shop adds
+ * no bar of its own. Any other thing struck on the rail is not the shop's to answer.
+ */
+export const strikesHeard = (world: Readonly<World>): HeardStrike[] => {
+  const rows = Array.isArray(world.things?.happened) ? world.things.happened : [];
+  const out: HeardStrike[] = [];
+  for (const row of rows) {
+    if (!row || row.what !== "struck" || row.on !== "rail") continue;
+    const thing = world.things.list.find((t) => t.id === row.id);
+    if (!thing || thing.kind !== "quarters") continue;
+    if (!SIDES.some((side) => world.hands?.[side]?.holds === thing.id)) continue;
+    const uid = (thing.data as Record<string, unknown> | undefined)?.bought;
+    if (typeof uid !== "string" || uid.length === 0 || out.some((o) => o.thing === thing.id)) continue;
+    out.push({ thing: thing.id, uid });
+  }
+  return out;
+};
+
+// ---- a peanut that landed in a man's glass (the talk's row C6.m05) ----
+
+/** A peanut that landed in a man's own glass: the peanut's id in world.things and the man whose glass it is. */
+export interface HeardInGlass {
+  readonly thing: string;
+  readonly man: ManName;
+}
+
+/**
+ * The peanuts that landed in a man's glass on this tick (the lead's B3816 (3b), Dec 8, 2026): every row of
+ * world.things.happened that says a thing of kind "peanut" landed, what "landed", on the id of a glass whose owner
+ * is one of the three men (src/scenes/table/peanut.ts, IN A GLASS: free, not going up, at the mouth of a glass that
+ * stands open; the glass counts it and the peanut is sent away). The table writes one row for one peanut; the shop
+ * adds no bar of its own. A peanut that landed anywhere else (the felt, the player's own glass) is not heard here.
+ */
+export const peanutsInGlassHeard = (world: Readonly<World>): HeardInGlass[] => {
+  const rows = Array.isArray(world.things?.happened) ? world.things.happened : [];
+  const out: HeardInGlass[] = [];
+  for (const row of rows) {
+    if (!row || row.what !== "landed" || typeof row.on !== "string") continue;
+    const thing = world.things.list.find((t) => t.id === row.id);
+    if (!thing || thing.kind !== "peanut") continue;
+    const glass = world.things.list.find((t) => t.id === row.on);
+    const man = glass ? mansGlass(glass) : null;
+    if (man === null || out.some((o) => o.thing === thing.id)) continue;
+    out.push({ thing: thing.id, man });
+  }
+  return out;
+};
+
+// ---- a peanut the player ate (the talk's row C6.m01) ----
+
+/**
+ * The table's count of peanuts the player has eaten tonight (the lead's B3816 (3c), Dec 8, 2026: "write the
+ * happening from the table's count"): world.things.made["peanut.eaten"], which the table raises by one for a peanut
+ * in the player's hand that came within its own reach of his mouth (src/scenes/table/peanut.ts, EATEN). 0 where the
+ * table has counted none. The shop adds no bar of its own: it says one peanut.eat for each one the count goes up.
+ */
+export const peanutsEatenCount = (world: Readonly<World>): number => {
+  const n = world.things?.made?.["peanut.eaten"];
+  return typeof n === "number" && Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
+};
+
 // ---- a held thing worked by the hand that holds it (kit/13-SHOP.md, section 5: "What you do") ----
 //
 // The world's own hand does not say what the index finger does while a thing is held: world.hands[side].pinch is

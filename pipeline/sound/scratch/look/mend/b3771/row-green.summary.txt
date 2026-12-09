@@ -1,0 +1,7 @@
+ ✓ |unit| tests/livesound.heldlines.test.ts (9 tests) 138666ms
+     ✓ seed 1987: at decode times x1, x4 and x10 no held line has a sample over -45 dB that is not played  62279ms
+     ✓ seed 2: at decode times x1, x4 and x10 no held line has a sample over -45 dB that is not played  30938ms
+     ✓ seed 3: at decode times x1, x4 and x10 no held line has a sample over -45 dB that is not played  45388ms
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Duration  140.64s (transform 1.37s, setup 0ms, import 1.77s, tests 138.67s, environment 0ms)
