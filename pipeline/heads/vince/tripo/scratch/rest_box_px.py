@@ -15,7 +15,8 @@ magenta (gums) r > 150 and b > 150 and g < 110 and not blue; yellow (tongue) r >
 191. (4) A PART'S PX BETWEEN THE LIPS is a px of red, green, magenta or white with the flat grey or the blue above it
 and below it in its column inside the box. Yellow is printed and not counted as a part: in the faceFront box the
 only yellow px are the toothpick's wood at the box's right edge, which is no part of the mouth. (5) Printed for each
-still: px by colour, the part's px between the lips with their columns and their box, and the px that pass no test.
+still: px by colour, the part's px between the lips with their columns (all parts together, then each colour's own
+columns) and their box, and the px that pass no test.
 (6) Printed for each eye: the px that differ between pair n's still and the trial's over the whole still.
 No head's-own-px mask is laid: the box holds the head, the room behind it and the toothpick, and the tests in (4)
 ask for skin or blue above and below. Writes "zero +changes" only when git status is empty."""
@@ -43,7 +44,7 @@ def main():
             p = os.path.join(d, "%s.film.%s.rest.png" % (who, eye)); F = np.asarray(Image.open(p).convert("RGB")).astype(int); Fs.append(F); C = F[y0:y1, x0:x1]; k = tests(C); cover = k["grey"] | k["blue"]
             acc = np.logical_or.accumulate; between = acc(cover, 0) & acc(cover[::-1], 0)[::-1]; part = (k["red"] | k["green"] | k["magenta"] | k["white"]) & between; ys, xs = np.nonzero(part); none = ~np.any(list(k.values()), 0)
             print("%-9s | %-6s | box x %d to %d, y %d to %d | px by colour: %s; px that pass no test: %d" % (eye, who.replace("_", " "), x0, x1 - 1, y0, y1 - 1, {n: int(m.sum()) for n, m in k.items() if m.any()}, int(none.sum())))
-            print("%-9s | %-6s | a part's px between the lips: %d%s" % (eye, who.replace("_", " "), int(part.sum()), " in %d columns, x %d to %d, y %d to %d: %s" % (len(np.unique(xs)), xs.min() + x0, xs.max() + x0, ys.min() + y0, ys.max() + y0, {n: int((k[n] & part).sum()) for n in ("red", "green", "magenta", "white") if (k[n] & part).any()}) if len(ys) else ""))
+            print("%-9s | %-6s | a part's px between the lips: %d%s" % (eye, who.replace("_", " "), int(part.sum()), " in %d columns, x %d to %d, y %d to %d: %s" % (len(np.unique(xs)), xs.min() + x0, xs.max() + x0, ys.min() + y0, ys.max() + y0, {n: "%d px in %d columns" % (int((k[n] & part).sum()), len(np.unique(np.nonzero(k[n] & part)[1]))) for n in ("red", "green", "magenta", "white") if (k[n] & part).any()}) if len(ys) else ""))
         dd = (Fs[0] != Fs[1]).any(2); ys, xs = np.nonzero(dd)
         print("%-9s | px that differ between pair n's still and the trial's, whole still: %d%s" % (eye, int(dd.sum()), ", x %d to %d, y %d to %d" % (xs.min(), xs.max(), ys.min(), ys.max()) if len(ys) else ""))
 
