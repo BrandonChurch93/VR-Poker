@@ -154,13 +154,16 @@ describe("body laugh on the face (B534 / B538)", () => {
   });
 
   it("follows the laugh sound's face file when a laugh sound plays (F1.01, F1.17, F1.31)", () => {
-    const cases: Array<[ManName, string, number]> = [
-      ["Sal", "F1.01", 12],
-      ["Vince", "F1.17", 16],
-      ["Donnie", "F1.31", 12],
+    const cases: Array<[ManName, string]> = [
+      ["Sal", "F1.01"],
+      ["Vince", "F1.17"],
+      ["Donnie", "F1.31"],
     ];
-    for (const [man, id, beatFrame] of cases) {
+    for (const [man, id] of cases) {
       const perf = loadFace(id);
+      const firstBeat = perf.accents.find((a) => a.kind === "beat");
+      if (!firstBeat) throw new Error(`missing beat accent in ${id}`);
+      const beatFrame = firstBeat.frame;
       const lineSince = since + 15;
       const w = worldWith(1987, man, perf, lineSince);
       addSpeaking(w, man, id, lineSince, until + 30);
