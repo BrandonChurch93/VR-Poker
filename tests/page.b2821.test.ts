@@ -325,6 +325,29 @@ describe("B2821 (1)-(3): built site lobby still, full-width player layout, packe
     expect.soft(mainScriptAsks!.upgrade, "asks for the later folder's main script in an upgrade").toBe(1);
   });
 
+  // B4502 (2), the bar written before any mend (Dec 8, 2026): `npm run build` makes the page the players get, so
+  // every env table in the built main script (what `import.meta.env` is turned into where the code reads it
+  // whole) says a production page: DEV false and PROD true; and there is at least one table to read, so the row
+  // cannot pass on nothing. The row reads the built folder's files only (index.html, then the script it names).
+  // WHAT WAS READ BEFORE THE BAR (MEASURED, three folders built by tools/build.mjs on the builder's machine,
+  // the last 7:53:49 to 7:54:10 PM MT from the upper line's e2d1b74e): two tables, each DEV true, MODE
+  // "production", PROD false; a plain `npx vite build` of the same tree differs from it in those 4 bytes only.
+  // No line of src/ reads DEV or PROD from the table at e2d1b74e (searched), so no change in what the page does
+  // is claimed for this; what the tables say is what is judged. It speaks for the folder in dist/ as it stands
+  // when the row is read: a folder left from an older tools/build.mjs reads as that tool made it.
+  it("B4502 (2): every env table in the built main script says a production page (DEV false, PROD true), and there is at least one", () => {
+    const html = readFileSync(resolve(distDir, "index.html"), "utf8");
+    const src = /<script[^>]*\bsrc="([^"]+\.js)"/.exec(html)?.[1];
+    expect(src, "index.html names no script").toBeTruthy();
+    const code = readFileSync(resolve(distDir, src!), "utf8");
+    const truth = (v: string) => v === "!0" || v === "true";
+    const tables = [...code.matchAll(/\bDEV:(!0|!1|true|false),MODE:[`"']([^`"']*)[`"'],PROD:(!0|!1|true|false)/g)].map((m) => ({ DEV: truth(m[1]), MODE: m[2], PROD: truth(m[3]) }));
+    console.log(`B4502 (2) env tables in ${src}: ${tables.length} (bar: at least 1, each DEV false and PROD true): ${JSON.stringify(tables)}`);
+    expect.soft(tables.length, "env tables found in the built main script").toBeGreaterThanOrEqual(1);
+    expect.soft(tables.filter((t) => t.DEV).length, "env tables that say DEV true").toBe(0);
+    expect.soft(tables.filter((t) => !t.PROD).length, "env tables that say PROD false").toBe(0);
+  });
+
   it("B2881 (2) + B2907 (2a-c): loading label & brass bar cover whole wait without >1s stall, show on >0.5s warm loads, dim disabled Sit down, hide when ready, honour reduced-motion", async () => {
     try {
     const installObserver = async (page: import("playwright").Page) => {

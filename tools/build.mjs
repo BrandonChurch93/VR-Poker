@@ -31,6 +31,9 @@ if (problems) {
 }
 console.log("Config: valid with what is on disk.");
 
+// B4502 (2): the config check's createServer above leaves NODE_ENV at "development" in this process; left so,
+// vite builds the page as a development one (its env tables read DEV true, PROD false). This is the players' page.
+process.env.NODE_ENV = "production";
 await build({ root, logLevel: "warn" });
 
 const dist = at("dist");
