@@ -1,0 +1,25 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/probe_skin_without_its_normal_map.py",
+ "toolSha256": "0a606cce37cf3bb1fab90dc8ec6529f2625ef0afb296449ffe6a305c30a8a3f4",
+ "how": "It is drawn beside the file it was made of, to say whether px of a still are drawn by the normal map. glbio.py (one folder up).",
+ "landed": false,
+ "of": {
+  "file": "c1.n.rough.glb",
+  "sha256": "238903c0eddfbeb0e00e336a1674561a3e5c5fb1803263fdf9afb76f16702e16",
+  "bytes": 3489220
+ },
+ "out": {
+  "file": "n1.n.rough.glb",
+  "sha256": "d416048c2a2cf8d1ae8099838fa6648ff35eb51e016f9e27c9b96fd0c814fbe5",
+  "bytes": 3489192
+ },
+ "skinMaterial": "donnie_clay_face",
+ "normalTextureTakenOff": {
+  "index": 1
+ },
+ "otherMaterialsThatNameANormalMap": [
+  "donnie_clay_teeth"
+ ],
+ "jsonKeysEqualButThatLine": "12 of 12",
+ "bufferBytesEqual": true
+}
