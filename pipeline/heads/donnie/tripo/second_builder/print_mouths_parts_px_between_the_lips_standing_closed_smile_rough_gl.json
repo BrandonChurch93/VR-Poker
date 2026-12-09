@@ -1,0 +1,1088 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/mouths_parts_px_between_the_lips.py",
+ "toolSha256": "e2622df555582e5fae8f2cb9d6bf1bfa7f98bb5eae49559d7015d1adf535646a",
+ "says": "the standing fitted rough at the page's closed smile (mouthSmile 0.74, cheekSquint 0.48), gl, the seat, 26.3: the px between the lips that a part of the mouth draws",
+ "how": "mouths_parts_px_between_the_lips.py: a print, read-only: in a trace of a still over the mouth, the px that a part of the MOUTH\ndraws (not the head's skin): how many, of which part, in which columns and rows, how tall, how light against the skin px next\nabove and under. Written for the list's line \"the shut line's flecks\" (both readers of sheet m343), after this builder found\nthat the box of the print 483fc3d02 (712,512 to 894,532) ends above the middle of the shut line at the closed smile. It changes\nnothing and judges nothing.\n\n    python3 -B second_builder/mouths_parts_px_between_the_lips.py --still S.png --trace T.json [--box x0,y0,x1,y1] [--split-x 845]\n        [--says \"...\"] --out OUT.json\n\nT.json is trace_box.py's of S.png (the sha256 is checked). A px's KIND: the name of the draw that draws it; for the draw \"head\"\nthe greatest _PART of the triangle's three points (0 the head's skin, 1 teeth_upper, 2 teeth_lower, 3 tongue, 4 gums,\n5 mouth_interior, 6 hair). A MOUTH px: its kind is a draw whose name begins teeth, tongue, gums or mouth, or the head's part 1\nto 5. --box (x1, y1 outside) narrows the px read; without it the whole trace is read. Lum = 0.299 R + 0.587 G + 0.114 B of the\nstill's 8-bit px. Given: mouth px by kind; the columns that hold one; the runs of neighbour columns (first and last column, top\nand foot row, px); the tallest column; the px left of --split-x and at or right of it; the median Lum of the mouth px; for each\ncolumn's top mouth px the Lum less that of the px next above when that is the head's skin (the median of these), and the same\nfor the foot px and the px next under. numpy, PIL.",
+ "still": {
+  "file": "w7F.rough.smile.png",
+  "sha256": "6ab93ab6055dcc475d71acfde59fb9c2f73b158b79474d6f299aaef000c6f820"
+ },
+ "trace": {
+  "file": "smile.tr.rough.mouth.json",
+  "sha256": "c490560d98402102cd9b5738f37ce66d3770eac7987fa63c7e3eca31b86ab50c",
+  "head": {
+   "file": "w7.n.rough.glb",
+   "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+   "tier": "rough"
+  },
+  "shapesLaid": {
+   "mouthSmileLeft": 0.74,
+   "mouthSmileRight": 0.74,
+   "cheekSquintLeft": 0.48,
+   "cheekSquintRight": 0.48,
+   "eyeBlinkLeft": 0.0101,
+   "eyeLookDownLeft": 0.057,
+   "eyeLookOutLeft": 0.4317,
+   "eyeBlinkRight": 0.0101,
+   "eyeLookDownRight": 0.057,
+   "eyeLookInRight": 0.5954
+  },
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.827,
+    1.26,
+    0
+   ],
+   "fovDeg": 26.3
+  }
+ },
+ "boxAsked": null,
+ "pxRead": 11100,
+ "pxReadFromTo": {
+  "x": [
+   710,
+   894
+  ],
+  "y": [
+   490,
+   549
+  ]
+ },
+ "pxByKind": {
+  "the head's skin": 10982,
+  "the head's part 4 (gums)": 2,
+  "teeth_upper": 116
+ },
+ "mouthPx": 118,
+ "mouthPxByKind": {
+  "the head's part 4 (gums)": 2,
+  "teeth_upper": 116
+ },
+ "columnsWithAMouthPx": 68,
+ "tallestColumnPx": 3,
+ "splitX": 845,
+ "mouthPxLeftOfTheSplit": 116,
+ "mouthPxAtOrRightOfTheSplit": 2,
+ "medianLumOfTheMouthPx": 202.8,
+ "medianLumOfTheTopPxLessTheSkinPxAbove": 123.4,
+ "columnsReadForThat": 68,
+ "medianLumOfTheFootPxLessTheSkinPxUnder": -14.1,
+ "columnsReadForThis": 68,
+ "runsOfColumns": [
+  {
+   "columnsFromTo": [
+    757,
+    759
+   ],
+   "rowsFromTo": [
+    533,
+    533
+   ],
+   "px": 3,
+   "tallestColumnPx": 1
+  },
+  {
+   "columnsFromTo": [
+    761,
+    785
+   ],
+   "rowsFromTo": [
+    534,
+    537
+   ],
+   "px": 38,
+   "tallestColumnPx": 2
+  },
+  {
+   "columnsFromTo": [
+    787,
+    822
+   ],
+   "rowsFromTo": [
+    532,
+    537
+   ],
+   "px": 73,
+   "tallestColumnPx": 3
+  },
+  {
+   "columnsFromTo": [
+    824,
+    825
+   ],
+   "rowsFromTo": [
+    531,
+    531
+   ],
+   "px": 2,
+   "tallestColumnPx": 1
+  },
+  {
+   "columnsFromTo": [
+    855,
+    856
+   ],
+   "rowsFromTo": [
+    526,
+    526
+   ],
+   "px": 2,
+   "tallestColumnPx": 1
+  }
+ ],
+ "px": [
+  {
+   "at": [
+    757,
+    533
+   ],
+   "kind": "teeth_upper",
+   "lum": 206.7
+  },
+  {
+   "at": [
+    758,
+    533
+   ],
+   "kind": "teeth_upper",
+   "lum": 208.3
+  },
+  {
+   "at": [
+    759,
+    533
+   ],
+   "kind": "teeth_upper",
+   "lum": 142.6
+  },
+  {
+   "at": [
+    761,
+    534
+   ],
+   "kind": "teeth_upper",
+   "lum": 205.5
+  },
+  {
+   "at": [
+    762,
+    534
+   ],
+   "kind": "teeth_upper",
+   "lum": 208.0
+  },
+  {
+   "at": [
+    763,
+    534
+   ],
+   "kind": "teeth_upper",
+   "lum": 198.4
+  },
+  {
+   "at": [
+    764,
+    534
+   ],
+   "kind": "teeth_upper",
+   "lum": 190.1
+  },
+  {
+   "at": [
+    765,
+    534
+   ],
+   "kind": "teeth_upper",
+   "lum": 192.8
+  },
+  {
+   "at": [
+    765,
+    535
+   ],
+   "kind": "teeth_upper",
+   "lum": 222.3
+  },
+  {
+   "at": [
+    766,
+    534
+   ],
+   "kind": "teeth_upper",
+   "lum": 193.9
+  },
+  {
+   "at": [
+    766,
+    535
+   ],
+   "kind": "teeth_upper",
+   "lum": 217.1
+  },
+  {
+   "at": [
+    767,
+    535
+   ],
+   "kind": "teeth_upper",
+   "lum": 211.6
+  },
+  {
+   "at": [
+    768,
+    535
+   ],
+   "kind": "teeth_upper",
+   "lum": 209.5
+  },
+  {
+   "at": [
+    769,
+    535
+   ],
+   "kind": "teeth_upper",
+   "lum": 205.5
+  },
+  {
+   "at": [
+    769,
+    536
+   ],
+   "kind": "teeth_upper",
+   "lum": 220.5
+  },
+  {
+   "at": [
+    770,
+    535
+   ],
+   "kind": "teeth_upper",
+   "lum": 183.8
+  },
+  {
+   "at": [
+    770,
+    536
+   ],
+   "kind": "teeth_upper",
+   "lum": 205.3
+  },
+  {
+   "at": [
+    771,
+    535
+   ],
+   "kind": "teeth_upper",
+   "lum": 186.2
+  },
+  {
+   "at": [
+    771,
+    536
+   ],
+   "kind": "teeth_upper",
+   "lum": 193.0
+  },
+  {
+   "at": [
+    772,
+    535
+   ],
+   "kind": "teeth_upper",
+   "lum": 177.7
+  },
+  {
+   "at": [
+    772,
+    536
+   ],
+   "kind": "teeth_upper",
+   "lum": 199.2
+  },
+  {
+   "at": [
+    773,
+    535
+   ],
+   "kind": "teeth_upper",
+   "lum": 183.4
+  },
+  {
+   "at": [
+    773,
+    536
+   ],
+   "kind": "teeth_upper",
+   "lum": 203.3
+  },
+  {
+   "at": [
+    774,
+    536
+   ],
+   "kind": "teeth_upper",
+   "lum": 206.0
+  },
+  {
+   "at": [
+    774,
+    537
+   ],
+   "kind": "teeth_upper",
+   "lum": 211.8
+  },
+  {
+   "at": [
+    775,
+    536
+   ],
+   "kind": "teeth_upper",
+   "lum": 208.5
+  },
+  {
+   "at": [
+    775,
+    537
+   ],
+   "kind": "teeth_upper",
+   "lum": 213.5
+  },
+  {
+   "at": [
+    776,
+    536
+   ],
+   "kind": "teeth_upper",
+   "lum": 210.6
+  },
+  {
+   "at": [
+    776,
+    537
+   ],
+   "kind": "teeth_upper",
+   "lum": 213.4
+  },
+  {
+   "at": [
+    777,
+    536
+   ],
+   "kind": "teeth_upper",
+   "lum": 212.7
+  },
+  {
+   "at": [
+    777,
+    537
+   ],
+   "kind": "teeth_upper",
+   "lum": 215.5
+  },
+  {
+   "at": [
+    778,
+    536
+   ],
+   "kind": "teeth_upper",
+   "lum": 202.8
+  },
+  {
+   "at": [
+    778,
+    537
+   ],
+   "kind": "teeth_upper",
+   "lum": 217.5
+  },
+  {
+   "at": [
+    779,
+    536
+   ],
+   "kind": "teeth_upper",
+   "lum": 202.9
+  },
+  {
+   "at": [
+    779,
+    537
+   ],
+   "kind": "teeth_upper",
+   "lum": 217.6
+  },
+  {
+   "at": [
+    780,
+    537
+   ],
+   "kind": "teeth_upper",
+   "lum": 218.5
+  },
+  {
+   "at": [
+    781,
+    537
+   ],
+   "kind": "teeth_upper",
+   "lum": 218.5
+  },
+  {
+   "at": [
+    782,
+    537
+   ],
+   "kind": "teeth_upper",
+   "lum": 216.5
+  },
+  {
+   "at": [
+    783,
+    537
+   ],
+   "kind": "teeth_upper",
+   "lum": 202.8
+  },
+  {
+   "at": [
+    784,
+    537
+   ],
+   "kind": "teeth_upper",
+   "lum": 199.4
+  },
+  {
+   "at": [
+    785,
+    537
+   ],
+   "kind": "teeth_upper",
+   "lum": 173.3
+  },
+  {
+   "at": [
+    787,
+    537
+   ],
+   "kind": "teeth_upper",
+   "lum": 159.6
+  },
+  {
+   "at": [
+    788,
+    537
+   ],
+   "kind": "teeth_upper",
+   "lum": 204.0
+  },
+  {
+   "at": [
+    789,
+    537
+   ],
+   "kind": "teeth_upper",
+   "lum": 209.3
+  },
+  {
+   "at": [
+    790,
+    537
+   ],
+   "kind": "teeth_upper",
+   "lum": 210.3
+  },
+  {
+   "at": [
+    791,
+    537
+   ],
+   "kind": "teeth_upper",
+   "lum": 212.0
+  },
+  {
+   "at": [
+    792,
+    536
+   ],
+   "kind": "teeth_upper",
+   "lum": 175.5
+  },
+  {
+   "at": [
+    792,
+    537
+   ],
+   "kind": "teeth_upper",
+   "lum": 213.1
+  },
+  {
+   "at": [
+    793,
+    536
+   ],
+   "kind": "teeth_upper",
+   "lum": 198.4
+  },
+  {
+   "at": [
+    793,
+    537
+   ],
+   "kind": "teeth_upper",
+   "lum": 214.1
+  },
+  {
+   "at": [
+    794,
+    536
+   ],
+   "kind": "teeth_upper",
+   "lum": 211.7
+  },
+  {
+   "at": [
+    794,
+    537
+   ],
+   "kind": "teeth_upper",
+   "lum": 214.5
+  },
+  {
+   "at": [
+    795,
+    536
+   ],
+   "kind": "teeth_upper",
+   "lum": 212.4
+  },
+  {
+   "at": [
+    795,
+    537
+   ],
+   "kind": "teeth_upper",
+   "lum": 215.4
+  },
+  {
+   "at": [
+    796,
+    536
+   ],
+   "kind": "teeth_upper",
+   "lum": 212.7
+  },
+  {
+   "at": [
+    796,
+    537
+   ],
+   "kind": "teeth_upper",
+   "lum": 215.5
+  },
+  {
+   "at": [
+    797,
+    535
+   ],
+   "kind": "teeth_upper",
+   "lum": 176.2
+  },
+  {
+   "at": [
+    797,
+    536
+   ],
+   "kind": "teeth_upper",
+   "lum": 213.7
+  },
+  {
+   "at": [
+    797,
+    537
+   ],
+   "kind": "teeth_upper",
+   "lum": 216.4
+  },
+  {
+   "at": [
+    798,
+    535
+   ],
+   "kind": "teeth_upper",
+   "lum": 198.0
+  },
+  {
+   "at": [
+    798,
+    536
+   ],
+   "kind": "teeth_upper",
+   "lum": 213.4
+  },
+  {
+   "at": [
+    798,
+    537
+   ],
+   "kind": "teeth_upper",
+   "lum": 215.8
+  },
+  {
+   "at": [
+    799,
+    535
+   ],
+   "kind": "teeth_upper",
+   "lum": 208.9
+  },
+  {
+   "at": [
+    799,
+    536
+   ],
+   "kind": "teeth_upper",
+   "lum": 211.6
+  },
+  {
+   "at": [
+    799,
+    537
+   ],
+   "kind": "teeth_upper",
+   "lum": 214.4
+  },
+  {
+   "at": [
+    800,
+    535
+   ],
+   "kind": "teeth_upper",
+   "lum": 207.3
+  },
+  {
+   "at": [
+    800,
+    536
+   ],
+   "kind": "teeth_upper",
+   "lum": 210.5
+  },
+  {
+   "at": [
+    800,
+    537
+   ],
+   "kind": "teeth_upper",
+   "lum": 216.3
+  },
+  {
+   "at": [
+    801,
+    535
+   ],
+   "kind": "teeth_upper",
+   "lum": 205.8
+  },
+  {
+   "at": [
+    801,
+    536
+   ],
+   "kind": "teeth_upper",
+   "lum": 208.5
+  },
+  {
+   "at": [
+    802,
+    534
+   ],
+   "kind": "teeth_upper",
+   "lum": 159.9
+  },
+  {
+   "at": [
+    802,
+    535
+   ],
+   "kind": "teeth_upper",
+   "lum": 201.5
+  },
+  {
+   "at": [
+    802,
+    536
+   ],
+   "kind": "teeth_upper",
+   "lum": 203.5
+  },
+  {
+   "at": [
+    803,
+    534
+   ],
+   "kind": "teeth_upper",
+   "lum": 176.9
+  },
+  {
+   "at": [
+    803,
+    535
+   ],
+   "kind": "teeth_upper",
+   "lum": 195.3
+  },
+  {
+   "at": [
+    803,
+    536
+   ],
+   "kind": "teeth_upper",
+   "lum": 197.4
+  },
+  {
+   "at": [
+    804,
+    534
+   ],
+   "kind": "teeth_upper",
+   "lum": 167.7
+  },
+  {
+   "at": [
+    804,
+    535
+   ],
+   "kind": "teeth_upper",
+   "lum": 187.1
+  },
+  {
+   "at": [
+    804,
+    536
+   ],
+   "kind": "teeth_upper",
+   "lum": 188.5
+  },
+  {
+   "at": [
+    805,
+    534
+   ],
+   "kind": "teeth_upper",
+   "lum": 174.3
+  },
+  {
+   "at": [
+    805,
+    535
+   ],
+   "kind": "teeth_upper",
+   "lum": 176.3
+  },
+  {
+   "at": [
+    805,
+    536
+   ],
+   "kind": "teeth_upper",
+   "lum": 206.6
+  },
+  {
+   "at": [
+    806,
+    534
+   ],
+   "kind": "teeth_upper",
+   "lum": 161.7
+  },
+  {
+   "at": [
+    806,
+    535
+   ],
+   "kind": "teeth_upper",
+   "lum": 162.8
+  },
+  {
+   "at": [
+    807,
+    534
+   ],
+   "kind": "teeth_upper",
+   "lum": 144.7
+  },
+  {
+   "at": [
+    807,
+    535
+   ],
+   "kind": "teeth_upper",
+   "lum": 145.4
+  },
+  {
+   "at": [
+    808,
+    534
+   ],
+   "kind": "teeth_upper",
+   "lum": 188.2
+  },
+  {
+   "at": [
+    808,
+    535
+   ],
+   "kind": "teeth_upper",
+   "lum": 193.3
+  },
+  {
+   "at": [
+    809,
+    533
+   ],
+   "kind": "teeth_upper",
+   "lum": 153.0
+  },
+  {
+   "at": [
+    809,
+    534
+   ],
+   "kind": "teeth_upper",
+   "lum": 198.8
+  },
+  {
+   "at": [
+    809,
+    535
+   ],
+   "kind": "teeth_upper",
+   "lum": 210.5
+  },
+  {
+   "at": [
+    810,
+    533
+   ],
+   "kind": "teeth_upper",
+   "lum": 151.9
+  },
+  {
+   "at": [
+    810,
+    534
+   ],
+   "kind": "teeth_upper",
+   "lum": 198.2
+  },
+  {
+   "at": [
+    810,
+    535
+   ],
+   "kind": "teeth_upper",
+   "lum": 214.8
+  },
+  {
+   "at": [
+    811,
+    533
+   ],
+   "kind": "teeth_upper",
+   "lum": 176.3
+  },
+  {
+   "at": [
+    811,
+    534
+   ],
+   "kind": "teeth_upper",
+   "lum": 199.1
+  },
+  {
+   "at": [
+    812,
+    533
+   ],
+   "kind": "teeth_upper",
+   "lum": 179.6
+  },
+  {
+   "at": [
+    812,
+    534
+   ],
+   "kind": "teeth_upper",
+   "lum": 199.1
+  },
+  {
+   "at": [
+    813,
+    533
+   ],
+   "kind": "teeth_upper",
+   "lum": 193.3
+  },
+  {
+   "at": [
+    813,
+    534
+   ],
+   "kind": "teeth_upper",
+   "lum": 199.1
+  },
+  {
+   "at": [
+    814,
+    533
+   ],
+   "kind": "teeth_upper",
+   "lum": 192.6
+  },
+  {
+   "at": [
+    814,
+    534
+   ],
+   "kind": "teeth_upper",
+   "lum": 209.0
+  },
+  {
+   "at": [
+    815,
+    533
+   ],
+   "kind": "teeth_upper",
+   "lum": 191.5
+  },
+  {
+   "at": [
+    815,
+    534
+   ],
+   "kind": "teeth_upper",
+   "lum": 216.2
+  },
+  {
+   "at": [
+    816,
+    533
+   ],
+   "kind": "teeth_upper",
+   "lum": 186.4
+  },
+  {
+   "at": [
+    817,
+    532
+   ],
+   "kind": "teeth_upper",
+   "lum": 131.4
+  },
+  {
+   "at": [
+    817,
+    533
+   ],
+   "kind": "teeth_upper",
+   "lum": 180.6
+  },
+  {
+   "at": [
+    818,
+    532
+   ],
+   "kind": "teeth_upper",
+   "lum": 130.6
+  },
+  {
+   "at": [
+    818,
+    533
+   ],
+   "kind": "teeth_upper",
+   "lum": 172.4
+  },
+  {
+   "at": [
+    819,
+    532
+   ],
+   "kind": "teeth_upper",
+   "lum": 157.6
+  },
+  {
+   "at": [
+    819,
+    533
+   ],
+   "kind": "teeth_upper",
+   "lum": 193.7
+  },
+  {
+   "at": [
+    820,
+    532
+   ],
+   "kind": "teeth_upper",
+   "lum": 131.8
+  },
+  {
+   "at": [
+    821,
+    532
+   ],
+   "kind": "teeth_upper",
+   "lum": 95.5
+  },
+  {
+   "at": [
+    822,
+    532
+   ],
+   "kind": "teeth_upper",
+   "lum": 208.2
+  },
+  {
+   "at": [
+    824,
+    531
+   ],
+   "kind": "teeth_upper",
+   "lum": 158.2
+  },
+  {
+   "at": [
+    825,
+    531
+   ],
+   "kind": "teeth_upper",
+   "lum": 209.6
+  },
+  {
+   "at": [
+    855,
+    526
+   ],
+   "kind": "the head's part 4 (gums)",
+   "lum": 156.7
+  },
+  {
+   "at": [
+    856,
+    526
+   ],
+   "kind": "the head's part 4 (gums)",
+   "lum": 202.2
+  }
+ ],
+ "checkout": {
+  "commit": "dad9699610ae119995c17e8113ff6df7362bd2e1",
+  "filesThatDifferFromTheCommit": 0
+ }
+}
