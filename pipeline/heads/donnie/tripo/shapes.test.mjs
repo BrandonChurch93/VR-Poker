@@ -2902,6 +2902,51 @@ describe("Donnie's upper lip's edge at sound F1.32 frame 23 stands where it stoo
 });
 
 /**
+ * B4220 (5) and B4217, row first: blind readers of sheets m302 and m306 (film) at the laugh's hold between its bursts, 26.3 handed
+ * to setCamera, from the seat: the picture-right corner of the mouth is a dark pit with one light px (cell x 287 to 296, y 84 to 89 =
+ * still x 867 to 876, y 524 to 529), alike in every lot (STATED by the readers, as the lead gives it). second_builder/corner_pit.py
+ * names the 60 px beside each corner (the box goes with the corner's px, the corner as lip_edge_bow.py finds it on the fitted file)
+ * by trace_box.py's trace: on the film head ecafd11e as the join's fit lays the mouth in it, 8 of the box's px at picture right are
+ * dark (Lum under 40) and drawn by the fitted mouth's piece (6 its hollow, 2 its gums), seen where the loop in which the lips' skin
+ * ends stands open 2.5 px; at picture left 0, and 0 at both corners of rough 0ede6f9a (corner_pit_at_the_hold_fitted.json, 159740f1c).
+ * THE BAR IS THE SECOND BUILDER'S OFFER, written before any trial, for the lead to take or to set otherwise: no px of the box at
+ * either corner is both dark and drawn by the mouth's piece. The row stands on both tiers and both drawers and must be of the fitted
+ * file of this very head file; a drawer with no reading is red by absence. It does not say whose the mend is (the head's skin by the
+ * corner, or the join's fit that lays the loop and the piece: 66 of the film loop's 81 points are the fit's own) and not how the
+ * corner looks.
+ */
+describe("Donnie's mouth corners at the laugh's hold show no dark px of the mouth's piece (B4220 (5))", () => {
+  const file = `${DIR}/corner_pit_at_the_hold_fitted.json`;
+  const doc = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null;
+  for (const tier of ["film", "rough"]) {
+    for (const d of ["gl", "ss"]) {
+      for (const side of ["pictureRight", "pictureLeft"]) {
+        it(`${tier}, the laugh's hold, 26.3 handed to setCamera, drawer ${d}, the corner at ${side === "pictureRight" ? "picture right" : "picture left"}: none of the 60 px beside the corner is dark and drawn by the mouth's piece, read on this head file's fitted file`, () => {
+          expect(doc, `no ${file}`).toBeTruthy();
+          const rec = `${DIR}/fitted_by_the_joins_fit_${tier}.json`;
+          expect(existsSync(rec), `no ${rec}`).toBe(true);
+          const f = JSON.parse(readFileSync(rec, "utf8"));
+          const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.${tier}.glb`)).digest("hex");
+          expect(f.raw.sha256, `the fitted file is made from this folder's ${tier} head`).toBe(own);
+          const s = doc.stills?.[`${tier}_hold_${d}`];
+          expect(s && s.head?.sha256 === f.fitted.sha256 && s.headFileRead?.sha256 === f.fitted.sha256, `no reading of the fitted file ${f.fitted.sha256.slice(0, 8)} on drawer ${d} in ${file}`).toBeTruthy();
+          expect(s.drawerAsked).toBe(d);
+          expect(s.camera.fovDeg).toBe(26.3);
+          expect(s.face.shapes).toEqual({ mouthSmileLeft: 0.75, mouthSmileRight: 0.75, cheekSquintLeft: 0.5, cheekSquintRight: 0.5, mouthLowerDownLeft: 0.4, mouthLowerDownRight: 0.4, browOuterUpLeft: 0.34, browOuterUpRight: 0.38, browInnerUp: 0.36 });
+          expect(s.pageCheckout.filesThatDifferFromTheCommit).toBe(0);
+          expect(doc.checkout.filesThatDifferFromTheCommit).toBe(0);
+          expect(doc.darkIsLumUnder).toBe(40);
+          const r = s.reading[side];
+          expect(r.pxOfTheBox).toBe(60);
+          console.log(`donnie tripo head, ${tier} fitted ${s.head.sha256.slice(0, 8)}, drawer ${d}, the laugh's hold, ${side}: corner at ${JSON.stringify(r.cornerPx)}, dark px ${r.darkPx} (${JSON.stringify(r.darkPxByKind)}), of the mouth's piece ${r.darkPxOfTheMouthsPiece}; the loop's widest opening ${r.loopsWidestOpeningPx} px (bar: 0 dark px of the mouth's piece)`);
+          expect(r.darkPxOfTheMouthsPiece).toBe(0);
+        });
+      }
+    }
+  }
+});
+
+/**
  * B4151 (2), rows first: the lead asks, before any sheet of the trials for B4096 (1), for a row on the hold's mm under the corner
  * line (5.67 mm on the film ecafd11e) and for a row that PINS the laugh's peak edge where it stands, so that a trial which meets the
  * hold by lifting the lip in mouthSmile alone (x1: the peak's foot 6.90 mm higher) is red on it by name.
