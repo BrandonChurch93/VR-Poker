@@ -573,11 +573,10 @@ describe("B2295 (2), (3) & B2551 / B2575: Donnie & Vince drawn eye discs & gaze 
         }
       }, 180_000);
 
-      // B3059 (2c): film Donnie nose-sum is NOT MET (built 3.0 px vs <= 2.5 px bar on db9ba1f1:
-      // picL +9.0 px toward nose, picR -6.0 px away; threshold 7aff8c2ef and bar 2.5 stay;
-      // the aim, the faces' owner, B3059). Rough passes at 2.0 px.
-      const donnieNoseTest = tier === "film" ? it.fails : it;
-      donnieNoseTest(`Donnie (${tier}): two discs' steps toward the nose add up to <= 2.5 px (B2295 (2))`, () => {
+      // B3271 (2)(b): Donnie headShare 0.80 / eyeComfortYaw 10 (m134 Slot 1, b0fb0ddf / c1c16b694)
+      // turns Donnie's head further toward the seat, lowering film nose-sum from 3.0 px to 2.0 px (<= 2.5 px bar).
+      // Rough also passes. B3059 (2c) it.fails mark struck.
+      it(`Donnie (${tier}): two discs' steps toward the nose add up to <= 2.5 px (B2295 (2))`, () => {
         expect(donnie.picLeft.discW, `${tier} Donnie picL disc visible`).toBeGreaterThan(10);
         expect(donnie.picRight.discW, `${tier} Donnie picR disc visible`).toBeGreaterThan(10);
         expect(donnie.picLeft.discShare, `${tier} Donnie picL disc/open <= 0.7`).toBeLessThanOrEqual(0.7);
@@ -627,6 +626,36 @@ describe("B2295 (2), (3) & B2551 / B2575: Donnie & Vince drawn eye discs & gaze 
         expect(gRest.missRDeg, `${tier} Vince rest R miss deg`).toBeLessThanOrEqual(2);
         expect(g64.missLDeg, `${tier} Vince tick64 L miss deg`).toBeLessThanOrEqual(2);
         expect(g64.missRDeg, `${tier} Vince tick64 R miss deg`).toBeLessThanOrEqual(2);
+      });
+
+      // B3234 (3) & B3278 (1): With the look held on the seat (You), each disc's mirror-symmetric place
+      // in its opening (noseL = sharePicL - 0.5, noseR = 0.5 - sharePicR) must agree between the two eyes
+      // within <= 0.06 of opening width (no one-sided sidelong drift), and Donnie's discs must each sit
+      // within <= 0.06 of their opening middle.
+      it(`Donnie (${tier}): two eyes' disc places in their openings agree within <= 0.06 and sit near center with look on You (B3234 (3), B3278 (1))`, () => {
+        const sharePicL = (donnie.picLeft.discMid - donnie.picLeft.openLeft) / Math.max(1, donnie.picLeft.openW);
+        const sharePicR = (donnie.picRight.discMid - donnie.picRight.openLeft) / Math.max(1, donnie.picRight.openW);
+        const noseL = sharePicL - 0.5;
+        const noseR = 0.5 - sharePicR;
+        const asym = Math.abs(noseL - noseR);
+        console.log(
+          `MEASURED B3234 (3) Donnie ${tier} (look on You): sharePicL=${sharePicL.toFixed(3)} (noseL=${noseL.toFixed(3)}) | sharePicR=${sharePicR.toFixed(3)} (noseR=${noseR.toFixed(3)}) | asym=${asym.toFixed(3)} (bar <= 0.060)`,
+        );
+        expect(asym, `${tier} Donnie |noseL - noseR| (B3234 (3))`).toBeLessThanOrEqual(0.06);
+        expect(Math.abs(sharePicL - 0.5), `${tier} Donnie |sharePicL - 0.5| (B3278 (1))`).toBeLessThanOrEqual(0.06);
+        expect(Math.abs(sharePicR - 0.5), `${tier} Donnie |sharePicR - 0.5| (B3278 (1))`).toBeLessThanOrEqual(0.06);
+      });
+
+      it(`Vince (${tier}): two eyes' mirror-symmetric disc places in their openings agree within <= 0.06 with look on You (B3234 (3))`, () => {
+        const sharePicL = (vinceLook64.picLeft.discMid - vinceLook64.picLeft.openLeft) / Math.max(1, vinceLook64.picLeft.openW);
+        const sharePicR = (vinceLook64.picRight.discMid - vinceLook64.picRight.openLeft) / Math.max(1, vinceLook64.picRight.openW);
+        const noseL = sharePicL - 0.5;
+        const noseR = 0.5 - sharePicR;
+        const asym = Math.abs(noseL - noseR);
+        console.log(
+          `MEASURED B3234 (3) Vince ${tier} tick=64 (look on You): sharePicL=${sharePicL.toFixed(3)} (noseL=${noseL.toFixed(3)}) | sharePicR=${sharePicR.toFixed(3)} (noseR=${noseR.toFixed(3)}) | asym=${asym.toFixed(3)} (bar <= 0.060)`,
+        );
+        expect(asym, `${tier} Vince |noseL - noseR| (B3234 (3))`).toBeLessThanOrEqual(0.06);
       });
 
       // B3107: NOT MET — Vince's two eyes looking at You disagree horizontally: picR(L) disc sits toward the nose

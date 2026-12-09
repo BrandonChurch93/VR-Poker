@@ -2532,9 +2532,9 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
     refreshFrom = root;
     if (w < 0.15) {
       const qBlend = clamp(w / 0.15, 0, 1);
-      arm.upper.quaternion.slerpQuaternions(_savedUpper, arm.upper.quaternion, qBlend);
-      arm.fore.quaternion.slerpQuaternions(_savedFore, arm.fore.quaternion, qBlend);
-      arm.hand.quaternion.slerpQuaternions(_savedHand, arm.hand.quaternion, qBlend);
+      arm.upper.quaternion.slerpQuaternions(_savedUpper, arm.upper.quaternion.clone(), qBlend);
+      arm.fore.quaternion.slerpQuaternions(_savedFore, arm.fore.quaternion.clone(), qBlend);
+      arm.hand.quaternion.slerpQuaternions(_savedHand, arm.hand.quaternion.clone(), qBlend);
       if (afterWristGuard) afterWristGuard();
       root.updateMatrixWorld(true);
     }

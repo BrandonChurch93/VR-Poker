@@ -1,4 +1,4 @@
-# The Phase 5 gate, measured (Dec 7, 2026, 12:22 PM MT)
+# The Phase 5 gate, measured (Dec 8, 2026, 6:17 AM MT)
 
 Written by `node pipeline/sound/sound.mjs gate` from `sound/sounds.json`, `script/review_set.json`, `public/audio/manifest.json`, `audio/LEDGER.csv` and `audio/records/`. Every number is MEASURED by this run unless it says STATED. Nobody in the build has heard a file: listening is UNKNOWN for every one of them.
 
@@ -14,22 +14,22 @@ Written by `node pipeline/sound/sound.mjs gate` from `sound/sounds.json`, `scrip
 - Named not shipped by the manifest: `hand` take 1: the scene `hand` did not pass its machine checks: a take whose checks did not pass ships nothing; none of its rows ships, and the game treats them as stand-ins
 - Named not shipped by the manifest: `beer.cap` take 2: take 2 (`beer.cap.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in
 - Named not shipped by the manifest: `tape.load` take 1: take 1 (`tape.load.take1.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in
-- Named not shipped by the manifest: `rocket.launch` take 1: take 1 (`rocket.launch.take1.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in
+- Named not shipped by the manifest: `rocket.launch` take 1: take 1 and its one remake did not pass the machine checks; its one third take on the lead's word (`rocket.launch.take1.third.wav`) is held by the lead's ruling B3628, Dec 8, 2026: the check "one sound, no hole" passed it as the check stands (11 sounding parts; the longest silence between two is 0.730 s where 0.75 s is allowed), and the pass rests on one sounding part 0.01 s long at 1.59 s, 39.5 dB under the take's peak where the line of silence lies 40 dB under it (0.5 dB over the line); without that part the silence is 0.90 s (MEASURED). The lead: that is not one sound without a hole. A held take ships nothing, there is no fourth buy, and the game treats the row as a stand-in
 - Named not shipped by the manifest: `rocket.launch` take 2: take 2 (`rocket.launch.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in
 
 ## 2. Rows that wait, with their planned cost
 
 - The buy menu's sounds (group `shop`): 0 rows of 44, 0 calls (one call a take, or one event a call for a row of several pieces: Decision B19), 0.0 s. Not bought before Dec 2, 2026, 10:00 AM MT (STATED: the manager's call M7) and only on the lead's written word.
-- At the measured price, 11.05 credits a second (the ledger): 0 credits. Projection: 25257 + 0 = 25257 of 26400.
-- At the stated price, 40 credits a second (`config/showcase.json`, `elevenlabs.statedPrices.soundCreditsPerSecond`): 0 credits. Projection: 25257 + 0 = 25257 of 26400.
+- At the measured price, 11.05 credits a second (the ledger): 0 credits. Projection: 25290 + 0 = 25290 of 26400.
+- At the stated price, 40 credits a second (`config/showcase.json`, `elevenlabs.statedPrices.soundCreditsPerSecond`): 0 credits. Projection: 25290 + 0 = 25290 of 26400.
 - Each row with its calls and its cost at the measured price:
 
 | Row | Kind | Calls | Seconds in all | Credits at the measured price | At the stated price |
 | --- | --- | --- | --- | --- | --- |
 
-- Held and waiting in the buy menu's sounds: 2 rows (3 takes), 198 credits spent on them. Held means: both buys failed (the take and its one remake each failed a machine check, or its calls failed). Waiting means: for the manager's word. A third buy of any call comes to the manager before it is bought (the manager's call M48; kit/12-SOUND.md, section 4, gives no third buy), so no call is owed until then.
+- Held and waiting in the buy menu's sounds: 2 rows (3 takes), 231 credits spent on them. Held means: both buys failed (the take and its one remake each failed a machine check, or its calls failed), or a third take on the lead's word is held by the lead's ruling. Waiting means: for the manager's word. A third buy of any call comes to the manager before it is bought (the manager's call M48; kit/12-SOUND.md, section 4, gives no third buy), so no call is owed until then.
   - `tape.load`: held and waiting for the manager's word; take 1: the take and its one remake both failed a check; no call owed until then; cost 66 credits. No file of the row ships.
-  - `rocket.launch`: held and waiting for the manager's word; take 1: the take and its one remake both failed a check; take 2: the take and its one remake both failed a check; no call owed until then; cost 132 credits. No file of the row ships.
+  - `rocket.launch`: held and waiting for the manager's word; take 1: the take and its one remake both failed a check; its one third take on the lead's word passed the check as it stands and is held by the lead's ruling B3628, Dec 8, 2026: nothing of it ships; take 2: the take and its one remake both failed a check; no call owed until then; cost 165 credits. No file of the row ships.
 
 - Other calls above the stop that are not bought: 1.
   - `beer.cap` take 2: failed (the take and its one remake both failed a check); a call would cost 23. No call is owed: the take and its one remake both failed a check (kit/12, section 4); the manager is told and the order moved on.
@@ -71,9 +71,9 @@ Kept takes that ship: 298 source files of 130 rows; shipped files read: 1860 (tw
 
 ## 4. The ledger
 
-- Rows (calls): 823. Credits charged, summed row by row: 25257. The last row's running total: 25257. They agree. Cap: 26400; at or under it.
-- Rows that name a kept file: 821. Kept takes that ship and have no ledger row: 0.
-- Credits to takes not kept (a take is kept if a file cut from it ships; kit/addenda/007, section 3.5), by the buying command's own count: 4102 of the 25257 spent, in 108 ledger rows.
+- Rows (calls): 824. Credits charged, summed row by row: 25290. The last row's running total: 25290. They agree. Cap: 26400; at or under it.
+- Rows that name a kept file: 822. Kept takes that ship and have no ledger row: 0.
+- Credits to takes not kept (a take is kept if a file cut from it ships; kit/addenda/007, section 3.5), by the buying command's own count: 4135 of the 25290 spent, in 109 ledger rows.
 
 ## 5. The music lines
 

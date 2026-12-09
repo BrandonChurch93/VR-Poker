@@ -1,0 +1,190 @@
+From 2380140606c0023dc75efc8a32c6ff1aa8abb609 Mon Sep 17 00:00:00 2001
+From: Brandon Church <200545962+BrandonChurch93@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 06:51:15 +0000
+Subject: [PATCH] TRIAL (on the cigar trial, B3204 (4)): the shop reads where
+ Sal's cigar is drawn (headDrawn.cigar); a hand closed at his mouth while it
+ is in his own hand takes none
+
+Not named to the joiner. It needs Sal's second's 6b8f37b9 (the field
+world.men.Sal.headDrawn.cigar = { p, atMouth }), which is pushed and not yet
+named; on a tree without the field the shop reads his mouth as drawn, as
+before, but the two rows below do not hold there.
+
+src/shop/hears.ts, bySalsCigar: within HAND_LENGTH_M of headDrawn.cigar.p
+where his system writes it, else of headDrawn.mouth.
+
+tests/shop.by-hands.test.ts: the gap's two rows (a premise and a row marked
+NOT MET (B3179 (3))) become two plain rows that read when the cigar is in
+his hand from his field, not from the shop's reading of his tables; the
+mark is struck. night.later seed 1987, the hand closed on ticks 2179 to
+2218, his cigar drawn in his own hand on all 40:
+- closed at his mouth as drawn, 333 mm from the cigar: no hold of it. SEEN
+  FAILING 11:49 PM MT: hands.grab.cigar.sal on tick 2179. After: the shop
+  heard hands.pat.sal.
+- closed on the cigar where it is drawn: hands.grab.cigar.sal once. SEEN
+  FAILING 11:49 PM MT: the shop heard nothing. After: the hold on tick 2179.
+
+The file: 57 passed + 9 expected fail of 66, 40.7 s. tsc exit 0.
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>
+---
+ src/shop/hears.ts           | 16 +++++--
+ tests/shop.by-hands.test.ts | 83 ++++++++++++++++++++++---------------
+ 2 files changed, 63 insertions(+), 36 deletions(-)
+
+diff --git a/src/shop/hears.ts b/src/shop/hears.ts
+index d51d8c073..ac588cc94 100644
+--- a/src/shop/hears.ts
++++ b/src/shop/hears.ts
+@@ -125,6 +125,8 @@ interface DrawnHead {
+   halfM: Vec3;
+   /** His mouth as drawn, where the near end of his cigar sits (Sal's second's B3051); a man may give none. */
+   mouth?: Vec3;
++  /** Where his cigar is drawn (Sal's second's 6b8f37b9): its near end, and whether it is drawn at his mouth or in his own hand. */
++  cigar?: { p: Vec3; atMouth: boolean };
+ }
+ /**
+  * THE LEAN'S BOUND, metres (the lead's B3240 (1), Dec 7, 2026): the furthest the middle of a man's head as drawn is
+@@ -470,12 +472,20 @@ export const FOLLOW_THROUGH_SECONDS = 1;
+  * was heard as hands.pat.sal alone. The rows: tests/shop.by-hands.test.ts, "Sal's mouth as drawn".
+  */
+ export const CIGAR_WAIT_SECONDS = 0.5;
+-/** Is this place within a hand's length of Sal's mouth as drawn? Asks for his head as drawn only near him. */
++/**
++ * Is this place within a hand's length of Sal's cigar? The cigar is where his system draws it
++ * (world.men.Sal.headDrawn.cigar.p: at his mouth, or in his own hand while he holds it away); on a tree whose
++ * headDrawn names no cigar it is his mouth as drawn, as before. Asks for his head as drawn only near him.
++ * MEASURED Dec 7, 2026, 11:49 PM MT (night.later seed 1987, ticks 2179 to 2218, tests/shop.by-hands.test.ts): with
++ * his cigar in his own hand, 333 mm from his mouth as drawn, a hand closed at his mouth was still heard as a hold
++ * of it, and a hand closed on the cigar itself was heard as nothing. The cigar stood at most 492 mm from his eyes
++ * of the layout there, inside DRAWN_HEAD_ASK_M.
++ */
+ const bySalsCigar = (world: Readonly<World>, at: Vec3): boolean => {
+   const drawn = drawnHeadOf(world, "Sal", at);
+   if (drawn === null || drawn === FAR) return false;
+-  const mouth = drawn.mouth;
+-  return isPlace(mouth) && dist(at, mouth) <= HAND_LENGTH_M;
++  const cigar = isPlace(drawn.cigar?.p) ? drawn.cigar.p : drawn.mouth;
++  return isPlace(cigar) && dist(at, cigar) <= HAND_LENGTH_M;
+ };
+ 
+ /** A hand that came off a man is not heard on a man again for this long, seconds: one landing is one act. */
+diff --git a/tests/shop.by-hands.test.ts b/tests/shop.by-hands.test.ts
+index fc63edb95..f7cd38c97 100644
+--- a/tests/shop.by-hands.test.ts
++++ b/tests/shop.by-hands.test.ts
+@@ -29,9 +29,7 @@ import { qAxis, qMul, rot } from "../src/hands/math";
+ import { scriptedHands, type ScriptStep } from "../src/hands/sources/scripted";
+ import { tablePort } from "../src/hands/table-port";
+ import { SHOP_ITEMS } from "../src/shop/catalog";
+-import { FLIGHT_SECONDS, throwsHeard } from "../src/shop/hears";
+-import { headDrawnDeps } from "../src/scenes/sal/built/headdrawn";
+-import { performanceAt } from "../src/scenes/sal/built/played";
++import { FLIGHT_SECONDS, HAND_LENGTH_M, throwsHeard } from "../src/shop/hears";
+ 
+ type Man = "Sal" | "Vince" | "Donnie";
+ /** A wrist led to a place and back. `work`: while it stays there the index finger closes and opens twice and the hand then turns over (120 degrees about the way it points) for the last third. */
+@@ -578,51 +576,70 @@ describe("the hand closes on a thing a man wears or has in his mouth (kit/13-SHO
+     expect(leaving.heard.filter(onAMan), told).toEqual([]);
+   });
+ 
+-  // THE KNOWN GAP (the lead's B3179 (3), Dec 7, 2026; no mend of it by the shop). Sal's second's mouth point "stays
+-  // at his mouth while the cigar is in his hand" (src/scenes/sal/built/headdrawn.ts), and the world names no place
+-  // for the cigar itself: a hand closed at his mouth while he holds his cigar away is still heard as a hold of it.
+-  // WHEN IT IS IN HIS HAND is read from Sal's second's own tables, not from the shop: the performance he plays on
+-  // the tick (performanceAt) and its row of cigar.json (the step the cigar leaves his mouth, the step it is back).
+-  const cigarInHisHand = (w: World): { inHand: boolean; told: string } => {
+-    const deps = headDrawnDeps(config) as unknown as { k: number; names: ReadonlySet<string>; cigar: Readonly<Record<string, { out: number; back: number } | undefined>> };
+-    const now = performanceAt(w.men.Sal, w.tick, deps.k, deps.names);
+-    const row = deps.cigar[now.name];
+-    return { inHand: now.as === "PLAYS" && !!row && now.step >= row.out && now.step < row.back, told: `${now.name} step ${now.step}${row ? ` (out ${row.out}, back ${row.back})` : ""}` };
+-  };
+-  /** The night played to the first tick his cigar is in his own hand; then a hand led slowly to his mouth as drawn in 50 ticks, closed there 40 ticks and led back. */
+-  const closedWhileHeHoldsIt = () => {
++  // THE CIGAR IN HIS OWN HAND (the lead's B3179 (3), B3204 (4)). It stood as a known gap, a row red by name: his
++  // mouth as drawn stays at his mouth while his cigar is in his hand, so a hand closed at his mouth was still heard
++  // as a hold of his cigar. Sal's second now writes where the cigar is drawn (his 6b8f37b9, Dec 7, 2026):
++  // world.men.Sal.headDrawn.cigar = { p, atMouth }; atMouth false while it is drawn in his own hand, p its near end.
++  // The two rows read WHEN it is in his hand from that field alone.
++  type Cigar = { p: Vec3; atMouth: boolean };
++  const cigarOf = (w: World): Cigar | undefined => (w.men.Sal.headDrawn as unknown as { cigar?: Cigar } | undefined)?.cigar;
++  /**
++   * The night played to the first tick his cigar is drawn in his own hand; then the right hand is led slowly in 50
++   * ticks to a place, closed there 40 ticks and led back. `where` gives the place on each tick of the lead: his
++   * mouth as drawn, or the cigar itself where it is drawn (followed tick by tick).
++   */
++  const closedWhileHeHoldsIt = (where: "his mouth as drawn" | "his cigar as drawn") => {
+     const n = nightByHands(null);
+     let waited = 0;
+-    while (waited < 20000 && !cigarInHisHand(n.world).inHand) { n.night.engine.step(1); waited++; }
++    while (waited < 20000 && cigarOf(n.world)?.atMouth !== false) { n.night.engine.step(1); waited++; }
+     const from = n.world.tick;
+-    const began = cigarInHisHand(n.world);
+-    const to = mouthDrawn(n.world);
+-    n.leadAndClose("right", to, 50, 40);
++    const began = cigarOf(n.world)?.atMouth === false;
++    const place = (): Vec3 => { const c = cigarOf(n.world); return where === "his cigar as drawn" && c ? [c.p[0], c.p[1], c.p[2]] : mouthDrawn(n.world); };
++    const lead = n.leadAndClose("right", place(), 50, 40);
+     const heard: string[] = [];
+-    const grabsInHisHand: number[] = []; const grabsElse: number[] = [];
+-    let closedInHand = 0; let heldBack = 0; let lastInHand = from;
++    const grabs: string[] = [];
++    let heldBack = 0; let closedInHand = 0; let lastInHand = from; let nearest = Infinity; let furthest = 0; let atClosing = NaN; let fromEyes = 0;
++    const eyes = eyesOf(n.world, "Sal");
+     for (let k = 0; k < 50 + 40 + 50 + 120; k++) {
++      lead.to = place();
+       const got = play(n, 1, null, "right");
+-      const his = cigarInHisHand(n.world).inHand;
++      const c = cigarOf(n.world);
++      const his = c?.atMouth === false;
+       if (his) lastInHand = n.world.tick;
+       heard.push(...got.heard); heldBack += got.heldBack;
+-      if (k >= 50 && k < 50 + 40 && his) closedInHand++;
+-      for (const e of got.heard) if (e === "hands.grab.cigar.sal") (his ? grabsInHisHand : grabsElse).push(n.world.tick);
++      const real = n.world.hands.more?.right?.real?.p;
++      const d = c && real ? Math.hypot(real[0] - c.p[0], real[1] - c.p[1], real[2] - c.p[2]) : NaN;
++      if (k >= 50 && k < 50 + 40) {
++        if (his) closedInHand++;
++        if (k === 50) atClosing = d;
++        nearest = Math.min(nearest, d); furthest = Math.max(furthest, d);
++        if (c) fromEyes = Math.max(fromEyes, Math.hypot(c.p[0] - eyes[0], c.p[1] - eyes[1], c.p[2] - eyes[2]));
++      }
++      for (const e of got.heard) if (e === "hands.grab.cigar.sal") grabs.push(`tick ${n.world.tick} (his cigar ${his ? "in his own hand" : "at his mouth"})`);
+     }
+     return {
+-      began: began.inHand, closedInHand, grabsInHisHand, grabsElse,
+-      told: `his cigar in his own hand from tick ${from} (${began.inHand ? began.told : "NOT FOUND in 20,000 ticks"}) to tick ${lastInHand}; the hand closed at (${to.map((v) => v.toFixed(2)).join(", ")}), his mouth as drawn on tick ${from}, on ticks ${from + 51} to ${from + 90}, his cigar in his own hand on ${closedInHand} of the 40; held back on ${heldBack} ticks; the shop heard: ${heard.join(", ") || "nothing"}; hands.grab.cigar.sal with his cigar in his own hand on ticks [${grabsInHisHand.join(", ")}], with it not there on [${grabsElse.join(", ")}]`,
++      began, closedInHand, grabs, atClosing, heard: heard.filter(onAMan),
++      told: `his cigar drawn in his own hand from tick ${began ? from : "NEVER in 20,000 ticks"} to tick ${lastInHand}; the hand led to ${where} and closed on ticks ${from + 51} to ${from + 90}, his cigar in his own hand on ${closedInHand} of the 40; the real wrist ${(atClosing * 1000).toFixed(0)} mm from his cigar as drawn on the tick the fingers closed, ${(nearest * 1000).toFixed(0)} to ${(furthest * 1000).toFixed(0)} mm while closed; his cigar at most ${(fromEyes * 1000).toFixed(0)} mm from his eyes of the layout while the hand was closed; HAND_LENGTH_M ${HAND_LENGTH_M}; held back on ${heldBack} ticks; the shop heard: ${heard.filter(onAMan).join(", ") || "nothing"}; hands.grab.cigar.sal on [${grabs.join(", ")}]`,
+     };
+   };
+-  it("what the gap's row stands on: the night has a tick on which Sal's cigar is in his own hand, and the player's hand is closed at his mouth as drawn on at least one tick while it is there", () => {
+-    const got = closedWhileHeHoldsIt();
++  // The row that stood marked NOT MET (B3179 (3)). SEEN FAILING on Sal's second's e91cbc36 before the shop read his
++  // field, Dec 7, 2026, 11:49 PM MT: "hands.grab.cigar.sal on [tick 2179 (his cigar in his own hand)]", the wrist 333 mm from the cigar.
++  it("while Sal's cigar is drawn in his own hand, a hand closed at his mouth as drawn, more than a hand's length from the cigar, takes hold of no cigar", () => {
++    const got = closedWhileHeHoldsIt("his mouth as drawn");
+     console.log(`MEASURED ${got.told}`);
+     expect(got.began, got.told).toBe(true);
+-    expect(got.closedInHand, got.told).toBeGreaterThan(0);
++    expect(got.closedInHand, got.told).toBe(40);
++    expect(got.atClosing, got.told).toBeGreaterThan(HAND_LENGTH_M);
++    expect(got.grabs, got.told).toEqual([]);
+   });
+-  it.fails("while Sal's cigar is in his own hand, a hand closed at his mouth as drawn takes hold of no cigar: NOT MET (B3179 (3)): hands.grab.cigar.sal is still raised; his mouth as drawn stays at his mouth while the cigar is in his hand, and the world names no place for the cigar (owner: Sal's second)", () => {
+-    const got = closedWhileHeHoldsIt();
+-    expect(got.grabsInHisHand, got.told).toEqual([]);
++  // SEEN FAILING there too, 11:49 PM MT: "the shop heard: nothing" of a hand closed on the cigar in his hand.
++  it("while Sal's cigar is drawn in his own hand, a hand closed on the cigar where it is drawn takes hold of it: hands.grab.cigar.sal once", () => {
++    const got = closedWhileHeHoldsIt("his cigar as drawn");
++    console.log(`MEASURED ${got.told}`);
++    expect(got.began, got.told).toBe(true);
++    expect(got.closedInHand, got.told).toBe(40);
++    expect(got.atClosing, got.told).toBeLessThanOrEqual(HAND_LENGTH_M);
++    expect(got.heard.filter((e) => e === "hands.grab.cigar.sal"), got.told).toEqual(["hands.grab.cigar.sal"]);
+   });
+ 
+   // A HAND THAT COMES FAST TO HIS MOUTH AND CLOSES ON HIS CIGAR IS BOTH (the lead's B3229, Dec 7, 2026: "BOTH, as
+-- 
+2.53.0
+

@@ -1,0 +1,27 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ |unit| tests/page.defer-load.test.ts (10 tests) 1126ms
+stdout | tests/livesound.radio.test.ts > music is never in the first load > holds the shipped list's first load inside budgets.site.firstLoadMb with no music in it
+The first load of the shipped list (first set): 1.72 MB of the button's share, 1.88 MB fetched in all when the button's share was in; 20.81 MB when nothing was left to load; 5 music items on the list, 5 not fetched.
+
+stdout | tests/livesound.loader.test.ts > the list's timing of a voice line, handed through as the list carries it > gives every line of the shipped list its timing, the same numbers as the list's
+The list's timing: 627 lines on the list, 627 with a timing, 3488 words, 0 not passed.
+
+ ✓ |unit| tests/livesound.radio.test.ts (9 tests) 2663ms
+     ✓ gives the same order for the same seed and another for another seed  997ms
+     ✓ brings each of the four to mix.radioBelowVoiceDb under the voices by its own listed loudness, out of one speaker at the radio's place, sent to the room  801ms
+     ✓ holds the shipped list's first load inside budgets.site.firstLoadMb with no music in it  425ms
+ ✓ |unit| tests/livesound.loader.test.ts (22 tests) 2673ms
+     ✓ asks for every file of a played sound of rank 2 or 3 before every line but the nine of the night's opening: on the list as it ships, on a line held to 0.35 files a second, the last of them is asked for 162,857 ms after the first file (the lead's B2484 (2); 137,143 ms before the lead's B2946 (2))  346ms
+     ✓ gives the button its share up to budgets.site.firstLoadMb, and leaves the rest for the night  2149ms
+ ✓ |unit| tests/livesound.played.test.ts (17 tests) 1421ms
+     ✓ B2384 (3): the lines the lead ruled into the file are kept in src/sound/plan.json and printed by the tool under a heading of their own; a line that does not end on its ruling is a fault  324ms
+ ✓ |unit| tests/livesound.demand.test.ts (4 tests) 166ms
+ ✓ |unit| tests/livesound.player.test.ts (43 tests) 1104ms
+
+ Test Files  6 passed (6)
+      Tests  105 passed (105)
+   Start at  13:32:48
+   Duration  4.75s (transform 1.31s, setup 0ms, import 1.95s, tests 9.15s, environment 1ms)
+

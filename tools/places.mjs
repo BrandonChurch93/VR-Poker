@@ -19,7 +19,7 @@
 import { join, resolve } from "node:path";
 import { main, parse, shown, safeOutput, recordOf, writeJson, config, at as outAt } from "./lib/cli.mjs";
 import { RATE, OWN, placedDbOf, renderMix } from "./lib/mixer.mjs";
-import { SOUND_TUNING, bedIdsOf, classOf, fallsWithDistance, referenceDistanceM, speakerBand } from "./mix.mjs";
+import { SOUND_TUNING, bedIdsOf, classOf, fallsWithDistance, leastFadeArgs, referenceDistanceM, speakerBand } from "./mix.mjs";
 
 const USAGE = "npm run places -- [--no-gain] [--out <file.json>]";
 
@@ -77,6 +77,7 @@ export const mixerAt = (place, { cfg = config(), placedDb = placedDbOf, bedIds =
   const mixed = renderMix({
     events: [row], ticks: Math.round(PAGE.tone.seconds * tickHz), tickHz, mix: cfg.mix, load: () => tone, listener: () => PAGE.head, bedIds,
     reverb: false, gainOf: () => 0, classOfRow: classOf, fallsWithDistance, speakerBand, referenceDistanceM, placedDb,
+    ...leastFadeArgs(), // the player's least fade (the lead's B3621 (2)): a stopped key's fall and a loop's rise, as on the page
   });
   const from = Math.round(PAGE.window.fromSeconds * RATE);
   const to = Math.round(PAGE.window.toSeconds * RATE);

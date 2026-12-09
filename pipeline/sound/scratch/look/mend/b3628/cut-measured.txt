@@ -1,0 +1,33 @@
+rocket.launch.take1.third.wav: 3.000 s, 48000 Hz; loudest sample of the two channels mixed to one -2.2 dB
+  loudness and true peak (ffmpeg): {"lufs":-16.9,"truePeak":-1.2}
+  the kit's checks as they stand:
+    PASS: length: 3.000 s against the row's 3 s (off by 0.000 s; allowed 0.300 s)
+    PASS: no clipping: 0 runs of 3 or more samples at full scale
+    PASS: not silent: the loudest peak is -2.2 dB (silent is under -45 dB: kit/addenda/007, M13)
+    PASS: one sound, no hole: 11 sounding parts; the longest silence between two is 0.730 s (allowed 0.75 s)
+  sounding parts: 0.11-0.76 s (0.65 s, 6.5 dB under the peak); 0.78-0.82 s (0.04 s, 36.5 dB under the peak); 0.89-0.90 s (0.01 s, 40.0 dB under the peak); 0.96-0.97 s (0.01 s, 38.0 dB under the peak); 1.02-1.04 s (0.02 s, 32.8 dB under the peak); 1.17-1.18 s (0.01 s, 38.5 dB under the peak); 1.19-1.35 s (0.16 s, 35.9 dB under the peak); 1.36-1.39 s (0.03 s, 36.0 dB under the peak); 1.42-1.43 s (0.01 s, 39.1 dB under the peak); 1.59-1.60 s (0.01 s, 39.5 dB under the peak); 2.33-2.51 s (0.18 s, 0.0 dB under the peak)
+  proposed rule N 0.05 s, M 30 dB: 3 parts count; the longest silence between two is 0.980 s (allowed 0.75 s): FAIL
+  proposed rule N 0.02 s, M 30 dB: 6 parts count; the longest silence between two is 0.940 s (allowed 0.75 s): FAIL
+  proposed rule N 0.02 s, M 39 dB: 8 parts count; the longest silence between two is 0.940 s (allowed 0.75 s): FAIL
+rocket.launch.take1.third.cut.wav: 2.420 s, 48000 Hz; loudest sample of the two channels mixed to one -2.2 dB
+  loudness and true peak (ffmpeg): {"lufs":-16.9,"truePeak":-1.2}
+  the kit's checks as they stand:
+    FAIL: length: 2.420 s against the row's 3 s (off by 0.580 s; allowed 0.300 s)
+    PASS: no clipping: 0 runs of 3 or more samples at full scale
+    PASS: not silent: the loudest peak is -2.2 dB (silent is under -45 dB: kit/addenda/007, M13)
+    PASS: one sound, no hole: 11 sounding parts; the longest silence between two is 0.160 s (allowed 0.75 s)
+  sounding parts: 0.11-0.76 s (0.65 s, 6.5 dB under the peak); 0.78-0.82 s (0.04 s, 36.5 dB under the peak); 0.89-0.90 s (0.01 s, 40.0 dB under the peak); 0.96-0.97 s (0.01 s, 38.0 dB under the peak); 1.02-1.04 s (0.02 s, 32.8 dB under the peak); 1.17-1.18 s (0.01 s, 38.5 dB under the peak); 1.19-1.35 s (0.16 s, 35.9 dB under the peak); 1.36-1.39 s (0.03 s, 36.0 dB under the peak); 1.42-1.43 s (0.01 s, 39.1 dB under the peak); 1.59-1.60 s (0.01 s, 39.5 dB under the peak); 1.75-1.93 s (0.18 s, 0.0 dB under the peak)
+  proposed rule N 0.05 s, M 30 dB: 3 parts count; the longest silence between two is 0.430 s (allowed 0.75 s): PASS
+  proposed rule N 0.02 s, M 30 dB: 6 parts count; the longest silence between two is 0.360 s (allowed 0.75 s): PASS
+  proposed rule N 0.02 s, M 39 dB: 8 parts count; the longest silence between two is 0.360 s (allowed 0.75 s): PASS
+rocket.launch.take1.third.cut.padded.wav: 3.000 s, 48000 Hz; loudest sample of the two channels mixed to one -2.2 dB
+  loudness and true peak (ffmpeg): {"lufs":-16.9,"truePeak":-1.2}
+  the kit's checks as they stand:
+    PASS: length: 3.000 s against the row's 3 s (off by 0.000 s; allowed 0.300 s)
+    PASS: no clipping: 0 runs of 3 or more samples at full scale
+    PASS: not silent: the loudest peak is -2.2 dB (silent is under -45 dB: kit/addenda/007, M13)
+    PASS: one sound, no hole: 11 sounding parts; the longest silence between two is 0.160 s (allowed 0.75 s)
+  sounding parts: 0.11-0.76 s (0.65 s, 6.5 dB under the peak); 0.78-0.82 s (0.04 s, 36.5 dB under the peak); 0.89-0.90 s (0.01 s, 40.0 dB under the peak); 0.96-0.97 s (0.01 s, 38.0 dB under the peak); 1.02-1.04 s (0.02 s, 32.8 dB under the peak); 1.17-1.18 s (0.01 s, 38.5 dB under the peak); 1.19-1.35 s (0.16 s, 35.9 dB under the peak); 1.36-1.39 s (0.03 s, 36.0 dB under the peak); 1.42-1.43 s (0.01 s, 39.1 dB under the peak); 1.59-1.60 s (0.01 s, 39.5 dB under the peak); 1.75-1.93 s (0.18 s, 0.0 dB under the peak)
+  proposed rule N 0.05 s, M 30 dB: 3 parts count; the longest silence between two is 0.430 s (allowed 0.75 s): PASS
+  proposed rule N 0.02 s, M 30 dB: 6 parts count; the longest silence between two is 0.360 s (allowed 0.75 s): PASS
+  proposed rule N 0.02 s, M 39 dB: 8 parts count; the longest silence between two is 0.360 s (allowed 0.75 s): PASS

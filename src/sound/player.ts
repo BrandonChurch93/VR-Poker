@@ -114,7 +114,7 @@ export interface PlayerStats {
 
 export interface PlayerDeps {
   audio: AudioLike;
-  loader: Pick<Loader, "buffer" | "pieces" | "want" | "release" | "fileState">;
+  loader: Pick<Loader, "buffer" | "pieces" | "want" | "release" | "fileState"> & Partial<Pick<Loader, "demand">>;
   config: ShowcaseConfig;
   clock: ClockNumbers;
   /**
@@ -460,8 +460,14 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
   let cursor = 0;
   const keyed = new Map<string, Voice>();
   const loose = new Set<Voice>();
-  /** Loops and music whose file had not arrived when their row came: started as soon as it has. */
+  /** Loops, music, lines, and on-demand clips whose file had not arrived when their row came: started as soon as it has. */
   const waiting = new Map<string, SoundEvent>();
+  const ON_DEMAND_PREFIX = "__ondemand:";
+  let demandSeq = 0;
+  const pieceIndexOf = (row: SoundEvent): number => {
+    const pieces = loader.pieces(row.id);
+    return pieces.length ? ((row.take % pieces.length) + pieces.length) % pieces.length : 0;
+  };
   const counts = { started: 0, notLoaded: 0, late: 0, unknown: 0, noLevel: 0, heldByPeak: 0 };
   let ducked = false;
   const skipped: SkippedRow[] = [];
@@ -592,7 +598,10 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
       endsAt = now + (buffer.duration - into) / Math.max(row.rate, 1e-6);
     }
     // A sound that starts inside its file comes in over a short fade, so that it does not start on a step.
-    const fade = row.fadeTicks > 0 ? row.fadeTicks / clock.tickHz : into > 0 ? TUNING.stopFadeSeconds : 0;
+    // A loop comes in over no less than the least fade (the lead's B3593 (2)): three of the shop's five loop files
+    // are over -40 dBFS at the sample a loop starts on, and their rows ask for no rise. A longer rise in a row
+    // stands as written; a row that is no loop is as before.
+    const fade = row.loop ? Math.max(row.fadeTicks / clock.tickHz, TUNING.stopFadeSeconds) : row.fadeTicks > 0 ? row.fadeTicks / clock.tickHz : into > 0 ? TUNING.stopFadeSeconds : 0;
     ramp(gain.gain, row.gain * level, fade);
     source.start(now, offset);
     const voice: Voice = { row, source, gain, panner, nodes, level, bus, endsAt, moves: row.source !== null && (row.source.startsWith("thing:") || row.source.startsWith("hand:")) ? row.source : null };
@@ -631,9 +640,18 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
     if (begin(row, late ? lateTicks : 0)) return;
     // A loop, a piece of music or a line whose file is on its way, or is fetched and not decoded, is
     // held and started when it is here, at the place in the file the night has come to by then.
-    if (row.key !== null && long && canCome(row)) {
+    if (row.key !== null && (long || typeof loader.demand === "function") && canCome(row)) {
+      // Held under its own key, so that its stop row and its change rows reach it while it waits. A sound
+      // under a key that is no loop (the shop's blast, as its row is written) is held so too: held under a
+      // name of the player's own it would start after its stop row (tests/livesound.demand, seen red).
       waiting.set(row.key, row);
-      loader.want([row.id]);
+      if (long) loader.want([row.id]);
+      void loader.demand?.(row.id, pieceIndexOf(row));
+    } else if (canCome(row) && typeof loader.demand === "function") {
+      // B2946 (2): A clip asked for before it is decoded is decoded at once on demand and heard when ready.
+      const piece = pieceIndexOf(row);
+      waiting.set(`${ON_DEMAND_PREFIX}${row.tick}:${row.id}:${piece}:${++demandSeq}`, row);
+      void loader.demand(row.id, piece);
     } else skip(row);
   };
 
@@ -643,7 +661,9 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
     if (row.action === "stop") {
       waiting.delete(row.key);
       const v = keyed.get(row.key);
-      if (v && v.row.id === row.id) end(v, row.fadeTicks / clock.tickHz);
+      // The least fade of any stop row is TUNING.stopFadeSeconds (the lead's B3593 (2)(b)): a row that asks for
+      // none, or for less, ended its voice on a step. A longer fade in a row stands as written.
+      if (v && v.row.id === row.id) end(v, Math.max(row.fadeTicks / clock.tickHz, TUNING.stopFadeSeconds));
       return;
     }
     const v = keyed.get(row.key);
@@ -737,7 +757,18 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
       hear(world);
       for (; cursor < world.sound.events.length; cursor++) handle(world.sound.events[cursor], world);
       for (const [key, row] of [...waiting]) {
-        if (begin(row, Math.max(0, world.tick - row.tick - 1))) waiting.delete(key);
+        const isOnDemand = key.startsWith(ON_DEMAND_PREFIX);
+        const waitedTicks = Math.max(0, world.tick - row.tick - 1);
+        if (isOnDemand && waitedTicks / clock.tickHz > TUNING.lateSeconds) {
+          // A TRIAL for the lead's B3520 (4), not ruled. A sound with no key held for its file has the latest
+          // time of a sound whose file was here (`play`): past TUNING.lateSeconds it is counted late and not
+          // played, so it cannot start seconds after what it belongs to, nor beside the later rows of its
+          // piece. Its file goes on coming, for the next asking.
+          waiting.delete(key);
+          countLate(row, "came too late", ((row.offsetTicks + waitedTicks) / clock.tickHz) * row.rate, null);
+          continue;
+        }
+        if (begin(row, isOnDemand ? 0 : waitedTicks)) waiting.delete(key);
         else if (!canCome(row)) {
           // Its file turned out not to be on the site, or not to decode.
           waiting.delete(key);

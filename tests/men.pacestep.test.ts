@@ -119,7 +119,7 @@ const longClipsOf = (P: Played): { action: string; variant: number; name: string
   return out;
 };
 
-interface Read { seconds: number; cases: number; long: number; moved: number; movedMost: number; movedAt: string; reached: number; notInside: number; late: number; lateMost: number; lateAt: string; furthest: number; counted: number; fast: number; fastStarts: number; fastMost: number; fastAt: string; wide: number }
+interface Read { seconds: number; cases: number; long: number; moved: number; movedMost: number; movedAt: string; reached: number; notInside: number; late: number; lateMost: number; lateAt: string; furthest: number; counted: number; fast: number; fastStarts: number; fastMost: number; fastAt: string; wide: number; n0s: number[] }
 const reads = new Map<string, Promise<Read>>();
 /** `from`: "rest", or a sip's name (the clip begun as that sip's cutter). */
 const readOf = (who: Man, from: string): Promise<Read> => {
@@ -135,7 +135,7 @@ const readNow = async (who: Man, from: string): Promise<Read> => {
   const s = world.men[who.who] as ManState;
   const write = (o: object): void => { Object.assign(s, { lineId: null, lastLineId: null, lineAtStart: null, lineSinceAtStart: 0, carried: [], busyUntil: null }, o); };
   const rest = startOf("idle", 0, NIGHT_T0 - 400);
-  const out: Read = { seconds: 0, cases: 0, long: 0, moved: 0, movedMost: 0, movedAt: "", reached: 0, notInside: 0, late: 0, lateMost: 0, lateAt: "", furthest: 0, counted: 0, fast: 0, fastStarts: 0, fastMost: 0, fastAt: "", wide: 0 };
+  const out: Read = { seconds: 0, cases: 0, long: 0, moved: 0, movedMost: 0, movedAt: "", reached: 0, notInside: 0, late: 0, lateMost: 0, lateAt: "", furthest: 0, counted: 0, fast: 0, fastStarts: 0, fastMost: 0, fastAt: "", wide: 0, n0s: [] };
   // the starts: [the tick the clip's action begins, the state the step before it is drawn from, that step's tick, the action's `before` chain, a name]
   const starts: { since: number; was: object; wasTick: number; chain: Start[]; cut: boolean; said: string }[] = [];
   if (from === "rest") {
@@ -191,6 +191,7 @@ const readNow = async (who: Man, from: string): Promise<Read> => {
     if (n0 >= 0) n0 = Math.max(n0, lastLong);
     if (n0 < 0 || n0 + REACH_MORE_STEPS >= READ) { out.notInside++; continue; }
     out.reached++;
+    out.n0s.push(n0 + 1);
     let lateBy = 0, lateOff = 0;
     for (let j = n0 + REACH_MORE_STEPS; j < READ; j++) {
       const off = Math.abs(yaw[j]! - free[j]!) * DEG;
@@ -220,26 +221,76 @@ const saidOf = (who: Man, from: string, r: Read): string =>
   `MEASURED ${who.who}, ${from === "rest" ? "from his rest" : `cutting ${short(from)}`}: ${r.seconds.toFixed(1)} s, ${r.cases} starts read ${READ} drawn steps each; (i) THE HOLD: ${r.long} first drawings of a step with no room, the turn moved on ${r.moved}, the most ${r.movedMost.toFixed(3)} degrees${r.movedAt ? ` (${r.movedAt})` : ""}; (ii) THE TURN GOES ON: the pace alone reaches the look's own turn inside the read in ${r.reached} starts (not inside it in ${r.notInside}; the look's own turn stood up to ${r.furthest.toFixed(2)} degrees from the turn before the clip), late in ${r.late}${r.lateAt ? ` (${r.lateAt})` : ""}; THE BAND'S PACE: ${r.fast} of ${r.counted} drawn steps of the count move the turn more than the band widens on that step, in ${r.fastStarts} of ${r.reached} starts, the most ${r.fastMost.toFixed(3)} degrees over${r.fastAt ? ` (${r.fastAt})` : ""}; PRINTED, NO BAR: ${r.wide} of them move it more than 1.5 degrees`;
 
 // The counts as read on the line (agent/men-roadb-line), drawn steps of the count over the band's pace.
+//
+// WHAT A COUNT COUNTS: "A of B" = of the B drawn steps counted (a clip's first drawn step to the 10th after the drawn
+// step, "n0", by which the pace alone lets the turn stand on the look's own), the A on which the drawn turn moves
+// more than the band widens on that step. A higher A is worse; a higher B alone is more steps counted.
+//
+// MOVED BY THE FACES' LINE (src/faces/live.ts alone; MEASURED Dec 8, 2026, 5:17 to 5:20 AM MT, by laying that one file
+// of the merge of this line with each of the faces' commits that touch it): 85958ff03 moves no row; c1c16b694
+// (headShare 0.80 / eyeComfortYaw 10, Donnie only) moves Donnie's totals to 149, 600, 603, 600; 2bad8517 (the smooth
+// head-yaw share) moves them on to 151, 606, 609, 606 and Vince's counts over to 79 and 78.
+//
+// DONNIE, RE-PINNED (the lead's B3581 (3), B3598 (3): "where the new number is no worse by what it counts, the old
+// number beside the new"): the same steps over (17, 68, 65, 68; his list of steps over holds the same 218 lines on
+// both trees); n0 stands one drawn step later on 3 of 8, 11 of 32, 12 of 32 and 11 of 32 starts, so that many more
+// steps are counted. OLD: 17 of 148, 68 of 595, 65 of 597, 68 of 595. NOT COUNTED by these rows: on those starts the
+// turn stands on the look's own one drawn step (4 ticks) later; the rows of N0 below pin n0 itself, start by start,
+// so a further slip shows by name.
+//
+// VINCE, cutting sip.1 and sip.2: RED BY NAME, pushed so by the lead's order (B3598 (2)); the counts stay at 64 and
+// 63 and the rows fail until the faces' owner's mend in src/faces/live.ts (B3577) is read against them. READ: 79 of
+// 549 and 78 of 550, the totals and n0 the same (n0 moved on 0 of 81 starts). THE 15 STEPS over that were not over
+// before, the same for sip.1 and for sip.2:
+//   - the clip's drawn step 2 of call.1, call.2, push-a-bet.1, push-a-bet.2, push-a-bet.3, raise.1 and raise.2, each
+//     begun as the sip's cutter after the sip's step 8 and after its step 20 (14 steps): the drawn turn moves 0.281
+//     degrees against 0.25 (the look's own turn -5.375 -> -4.977 degrees, drawn -4.976);
+//   - the clip's drawn step 8 of raise.3 begun after the sip's step 44 (1 step): 0.310 degrees against 0.25 (the
+//     look's own -7.826 -> -6.280, drawn -7.515).
 const NOT_MET: Record<string, string> = {
   "Vince rest": "9 of 122",
   "Vince sip.1": "64 of 549",
   "Vince sip.2": "63 of 550",
-  "Donnie rest": "17 of 148",
-  "Donnie sip.1": "68 of 595",
-  "Donnie sip.2": "65 of 597",
-  "Donnie sip.3": "68 of 595",
+  "Donnie rest": "17 of 151",
+  "Donnie sip.1": "68 of 606",
+  "Donnie sip.2": "65 of 609",
+  "Donnie sip.3": "68 of 606",
 };
+/** The counts before the faces' c1c16b694 and 2bad8517, where a count is re-pinned: the old number stays in the row's title. */
+const OLD: Record<string, string> = { "Donnie rest": "17 of 148", "Donnie sip.1": "68 of 595", "Donnie sip.2": "65 of 597", "Donnie sip.3": "68 of 595" };
+/**
+ * n0 itself (the lead's B3598 (3)): for each start that reaches, in the read's order (clip by clip, start by start),
+ * the drawn step by which the pace alone lets the turn stand on the look's own and the clip's last step with no room
+ * is drawn. MEASURED with the counts above.
+ */
+const N0: Record<string, string> = {
+  "Vince rest": "9 starts: 3 3 3 3 3 3 3 3 8",
+  "Vince sip.1": "36 starts: 10 22 21 16 10 22 21 17 10 22 21 15 10 22 21 16 10 22 21 17 10 22 21 16 10 22 21 16 10 22 21 17 15 27 26 17",
+  "Vince sip.2": "36 starts: 10 22 21 16 10 22 21 17 10 22 21 15 10 22 21 16 10 22 21 17 10 22 21 16 10 22 21 16 10 22 21 17 15 27 27 17",
+  "Donnie rest": "8 starts: 7 9 7 9 8 9 9 13",
+  "Donnie sip.1": "32 starts: 12 20 20 13 14 22 22 14 12 20 20 13 14 22 22 14 13 21 21 13 14 22 22 14 14 22 22 14 18 26 26 18",
+  "Donnie sip.2": "32 starts: 12 20 19 13 14 22 21 13 12 20 19 13 14 22 21 13 13 21 20 13 14 22 21 13 14 22 21 13 18 26 25 17",
+  "Donnie sip.3": "32 starts: 12 21 21 13 14 23 23 14 12 21 21 13 14 23 23 14 13 22 22 13 14 23 23 14 14 23 23 14 18 27 27 18",
+};
+/** Where n0 moved with the faces' two commits: the starts on which it stands one drawn step later than before them. */
+const N0_LATER: Record<string, string> = { "Donnie rest": "3 of 8", "Donnie sip.1": "11 of 32", "Donnie sip.2": "12 of 32", "Donnie sip.3": "11 of 32" };
 
 describe("the pace of the shoulders' turn, step by step (the man as the page draws him, rough; the lead's B3281 (3), B3287 (3))", () => {
   for (const who of MEN) for (const from of ["rest", ...sipsOf(who.played).map((x) => x.name)]) {
     const title = `${who.who}, ${from === "rest" ? "from his rest" : `cutting ${short(from)}`}`;
-    const was = NOT_MET[`${who.who} ${from === "rest" ? "rest" : short(from)}`] ?? "no count said";
-    it(`${title}: the read is made, and its count is the one the row below says (${was} drawn steps of the count)`, async () => {
+    const key = `${who.who} ${from === "rest" ? "rest" : short(from)}`;
+    const was = NOT_MET[key] ?? "no count said";
+    const old = OLD[key] ? `; before the faces' c1c16b694 and 2bad8517: ${OLD[key]}` : "";
+    it(`${title}: the read is made, and its count is the one the row below says (${was} drawn steps of the count${old})`, async () => {
       const r = await readOf(who, from);
       console.log(saidOf(who, from, r));
       expect(r.reached).toBeGreaterThan(0);
       expect(`${r.late} of ${r.reached} starts late`).toBe(`0 of ${r.reached} starts late`);
       expect(`${r.fast} of ${r.counted}`).toBe(was);
+    }, 240_000);
+    it(`${title}: the drawn step by which the pace alone lets the turn stand on the look's own is, start by start, the one pinned (B3598 (3)${N0_LATER[key] ? `; one drawn step later than before the faces' c1c16b694 and 2bad8517 on ${N0_LATER[key]} starts` : ""})`, async () => {
+      const r = await readOf(who, from);
+      expect(`${r.n0s.length} starts: ${r.n0s.join(" ")}`).toBe(N0[key] ?? "no step said");
     }, 240_000);
     it.fails(`NOT MET (B3287 (3)): ${title}: no drawn step of the count moves the turn more than the band widens on that step (read on the line: ${was} drawn steps over)`, async () => {
       const r = await readOf(who, from);

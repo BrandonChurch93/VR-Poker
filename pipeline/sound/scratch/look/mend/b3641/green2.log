@@ -1,0 +1,40 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ |unit| tests/sound.thirdbuy.test.ts (10 tests) 4170ms
+     ✓ a take with a hole: exit 3; the ledger's row and the record say so; a fourth buy is refused; the repo's own files are not written  1219ms
+     ✓ a take with no hole: exit 0, the ledger's row says the checks passed, and the plan reads the first take as bought  835ms
+     ✓ refused with nothing written: a row the lead did not name; no reason; the third buy beside another kind of call  1919ms
+ ✓ |unit| tests/sound.buypath.test.ts (11 tests) 2859ms
+     ✓ the guard still refuses every other buy while a take is due its remake (the rule stands)  521ms
+ ✓ |unit| tests/sound.roads.test.ts (19 tests) 8701ms
+     ✓ read alone it writes nothing and says what the buyer types  536ms
+     ✓ --none with no reason is refused and writes nothing  479ms
+     ✓ --none with its reason: the ledger says no cut passes, the remake is due first in the order, and the guard lets it through; no money moves  479ms
+     ✓ run again: nothing more is written  606ms
+     ✓ read alone it names the trimmed sound and the road, and writes nothing  959ms
+     ✓ where the first road is open by the measure, --none is refused without the blind descriptions  469ms
+     ✓ the hole is over 1.5 s: --none makes the remake due, though the ledger said the checks passed  499ms
+     ✓ the hole is 1.2 s and the description fails: --none with the descriptions makes the remake due and keeps their words  481ms
+     ✓ a late tick on a row whose words name no late sound (coins.break, M47): the trim stands and no remake comes due  1124ms
+     ✓ a take that passes whole, a loop, a row that is not there and a take that is not there are refused  2259ms
+     ✓ a remake that passed only with a named late sound trimmed away: marked so, the take is failed and no second remake is due  639ms
+ ✓ |unit| tests/sound.gate.test.ts (9 tests) 648ms
+ ✓ |unit| tests/sound.slivers.test.ts (8 tests) 9787ms
+     ✓ no shipped piece of kind one turns: each still passes, whole or with its stray ticks trimmed  9035ms
+ ✓ |unit| tests/audiochecks.test.ts (31 tests) 289ms
+ ✓ |unit| tests/sound.headsounds.test.ts (2 tests) 188ms
+ ✓ |unit| tests/sound.described.test.ts (9 tests) 135ms
+ ✓ |unit| tests/sound.thirdhold.test.ts (4 tests) 125ms
+ ✓ |unit| tests/sound.recheck.test.ts (3 tests) 2616ms
+     ✓ with no reason: says what it needs, exit 1, and writes nothing  812ms
+     ✓ with a reason: the verdicts that changed are written in the ledger and the records, with no call, exit 0  887ms
+     ✓ run a second time: nothing changes, and the repo's own ledger was never written  861ms
+ ✓ |unit| tests/sound.pieces.test.ts (17 tests) 99ms
+ ✓ |unit| tests/sound.remakewords.test.ts (5 tests) 27ms
+
+ Test Files  12 passed (12)
+      Tests  128 passed (128)
+   Start at  13:40:43
+   Duration  11.45s (transform 1.16s, setup 0ms, import 2.02s, tests 29.64s, environment 1ms)
+

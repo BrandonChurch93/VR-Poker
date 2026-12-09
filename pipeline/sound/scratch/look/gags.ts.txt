@@ -1,0 +1,2 @@
+import { SHOP_GAGS, presetOfGag } from "/tmp/look/heads/src/shop/gags";
+for (const [k, g] of Object.entries(SHOP_GAGS)) if (/peanut/.test(k)) console.log(k, presetOfGag(k), g.seconds, g.what);
