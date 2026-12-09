@@ -884,12 +884,88 @@ for (const tier of ["film", "rough"] as const) {
     it.skipIf(!there)("every shape but the ones the mend names moves every point, showing and hidden, as the pair before moved it (lead's B1855 (4)(a))", () => {
       const bytes = readFileSync(file);
       const jsonLength = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getUint32(12, true);
-      const json = JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + jsonLength))) as { asset: { generator?: string } };
+      const json = JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + jsonLength))) as { asset: { generator?: string }; meshes?: { extras?: { mouthInside?: { by?: string; points?: number; triangles?: number } } }[] };
       if (!(json.asset.generator ?? "").endsWith("fit_head.py")) return;
       const pins = JSON.parse(readFileSync("pipeline/heads/vince/tripo/shape_pins.json", "utf8")) as { pairBefore: string; theMendNames: string[] } & Record<"film" | "rough", { points: number; shapes: Record<string, string> }>;
-      const { prim } = open();
+      const { prim, numbers } = open();
       const moved: string[] = [];
       const gone: string[] = [];
+      // A mouth fitted over the head (lead's B4483 (2)(a)). The mouth's builder's fit (pipeline/mouth/fit_mouth.py) takes the
+      // head's own teeth, gums, tongue and hollow out with some skin behind the lips, lays its piece in and marks the head's
+      // mesh with extras.mouthInside; the points left are renumbered, so a sha256 over the points in their order can be asked
+      // of no such file. The same question is asked point by point: pipeline/heads/vince/tripo/shape_pins.points.json
+      // (shape_pins_points.py) holds, for every pinned point of the pair the mouth is fitted over, its rest place and a short
+      // sha256 of its moves in every shape the mend does not name, and that tool wrote it only after each of those shapes
+      // read shape_pins.json's sha256 on that pair. A point of the fitted file is held when a pinned point stands within
+      // 0.01 mm of it at rest. Asked: every held point that is not of the mouth's piece (the file's parts teeth_upper,
+      // teeth_lower, tongue, gums, mouth_interior) moves, in every shape the mend does not name, as a pinned point at its
+      // place moves; no point of the skin, the hair or the brow stands where no pinned point stands (a skin point moved at
+      // rest is a point whose moves can be laid against none); the piece's points are as many as its mark says; no shape of
+      // the pair before is gone. The counts taken out and laid in are printed beside the pin. No bar is moved: a file without
+      // the mark is read as before, below.
+      const mark = (json.meshes ?? []).map((m) => m.extras?.mouthInside).find((m) => m);
+      if (mark) {
+        const pp = JSON.parse(readFileSync("pipeline/heads/vince/tripo/shape_pins.points.json", "utf8")) as { pairOf: string; shapePinsSha256: string; withinM: number; shapes: string[] } & Record<"film" | "rough", { points: number; rest: string; moves: string }>;
+        expect(pp.shapePinsSha256, "shape_pins.points.json is written from the shape_pins.json of this tree").toBe(createHash("sha256").update(readFileSync("pipeline/heads/vince/tripo/shape_pins.json")).digest("hex"));
+        expect(pp.shapes, "the shapes of shape_pins.points.json are the pin's that the mend does not name").toEqual(Object.keys(pins[tier].shapes).filter((name) => !pins.theMendNames.includes(name)));
+        expect(pp[tier].points, "the points of shape_pins.points.json are the pin's").toBe(pins[tier].points);
+        for (const name of Object.keys(pins[tier].shapes)) if (!prim.shapes.get(name)) gone.push(name);
+        expect(gone, "shapes of the pair before that this file does not carry").toEqual([]);
+        const restBytes = Buffer.from(pp[tier].rest, "base64");
+        const rest = new Float32Array(restBytes.buffer.slice(restBytes.byteOffset, restBytes.byteOffset + restBytes.byteLength));
+        const short = Buffer.from(pp[tier].moves, "base64").toString("hex");
+        const N = pp[tier].points;
+        const CELL = 4 * pp.withinM;
+        const cells = new Map<string, number[]>();
+        const cellOf = (x: number, y: number, z: number) => `${x},${y},${z}`;
+        for (let j = 0; j < N; j++) {
+          const k = cellOf(Math.floor(rest[3 * j]! / CELL), Math.floor(rest[3 * j + 1]! / CELL), Math.floor(rest[3 * j + 2]! / CELL));
+          (cells.get(k) ?? cells.set(k, []).get(k)!).push(j);
+        }
+        const P = prim.positions;
+        const pinnedAt = (i: number): number[] => {
+          const out: number[] = [];
+          const cx = Math.floor(P[3 * i]! / CELL), cy = Math.floor(P[3 * i + 1]! / CELL), cz = Math.floor(P[3 * i + 2]! / CELL);
+          for (let x = cx - 1; x <= cx + 1; x++) for (let y = cy - 1; y <= cy + 1; y++) for (let z = cz - 1; z <= cz + 1; z++)
+            for (const j of cells.get(cellOf(x, y, z)) ?? []) if (Math.hypot(P[3 * i]! - rest[3 * j]!, P[3 * i + 1]! - rest[3 * j + 1]!, P[3 * i + 2]! - rest[3 * j + 2]!) <= pp.withinM) out.push(j);
+          return out;
+        };
+        const unnamed = pp.shapes.map((name) => prim.shapes.get(name)!);
+        const one = new Float32Array(3 * unnamed.length);
+        const movesOf = (i: number): string => {
+          unnamed.forEach((d, s) => { one[3 * s] = d[3 * i]! + 0; one[3 * s + 1] = d[3 * i + 1]! + 0; one[3 * s + 2] = d[3 * i + 2]! + 0; });
+          return createHash("sha256").update(new Uint8Array(one.buffer)).digest("hex").slice(0, 16);
+        };
+        const part = prim.partOfPoint!;
+        const piece = new Set([numbers.teeth_upper, numbers.teeth_lower, numbers.tongue, numbers.gums, numbers.mouth_interior]);
+        const n = P.length / 3;
+        const heldPin = new Uint8Array(N);
+        const otherwise: number[] = [];
+        const noPlace: number[] = [];
+        let held = 0, pieceIn = 0, pieceAtAPin = 0, pieceAtAPinAlike = 0, piecePoints = 0;
+        for (let i = 0; i < n; i++) {
+          const at = pinnedAt(i);
+          for (const j of at) heldPin[j] = 1;
+          const ofPiece = piece.has(part[i]!);
+          if (ofPiece) piecePoints++;
+          const alike = at.length > 0 && (() => { const m = movesOf(i); return at.some((j) => short.slice(16 * j, 16 * j + 16) === m); })();
+          if (ofPiece) {
+            if (at.length) { pieceAtAPin++; if (alike) pieceAtAPinAlike++; } else pieceIn++;
+          } else if (!at.length) noPlace.push(i);
+          else { held++; if (!alike) otherwise.push(i); }
+        }
+        const out = N - heldPin.reduce((a, b) => a + b, 0);
+        console.log(
+          `faces: Vince's ${tier} head, a mouth fitted over the pair of ${pp.pairOf.slice(0, 8)} (mark: ${mark.by ?? "no maker named"}, ${mark.points} points, ${mark.triangles} triangles): ${n} points against the pin's ${N}; ` +
+            `of the pin's points taken out ${out} (no point of the file within 0.01 mm at rest); points of the skin, hair and brow held at a pinned point's place ${held}, of them moving otherwise than a pinned point there in a shape the mend does not name ${otherwise.length}; ` +
+            `points of the skin, hair or brow where no pinned point stands ${noPlace.length}${noPlace.length ? ` (${noPlace.slice(0, 40).join(", ")})` : ""}; ` +
+            `the mouth's piece ${piecePoints} points, laid in where no pinned point stands ${pieceIn}, at a pinned point's place ${pieceAtAPin} (${pieceAtAPinAlike} of them moving as it); the mend names ${pins.theMendNames.join(", ") || "no shape"}`,
+        );
+        expect(piecePoints, "points of the mouth's piece, as many as its mark says").toBe(mark.points);
+        expect(otherwise, `held points of the skin, hair and brow that move otherwise than on the pair of ${pins.pairBefore.slice(0, 8)} in a shape the mend does not name`).toEqual([]);
+        expect(noPlace, "points of the skin, hair or brow that stand where no pinned point stands within 0.01 mm at rest").toEqual([]);
+        return;
+      }
       for (const [name, was] of Object.entries(pins[tier].shapes)) {
         const now = prim.shapes.get(name);
         if (!now) { gone.push(name); continue; }
