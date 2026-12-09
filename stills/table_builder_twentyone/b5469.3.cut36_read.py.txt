@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+# /tmp/cut36_read.py <ticks file of the probe zz_cut36>: B5469 (3), ONE read and ONE forecast BY SUM. No build.
+import re, sys
+src = open(sys.argv[1]).read().split('\n')
+cuts = []
+cur = None
+for ln in src:
+    m = re.match(r'^CUT (\d+) (.+?); before it (.*); look (.*)$', ln)
+    if m:
+        cur = {'tick': int(m.group(1)), 'action': m.group(2), 'before': m.group(3), 'ticks': {}}
+        cuts.append(cur)
+        continue
+    m = re.match(r'^  tick (\d+) \(\+(\d+)\) body step (yes|no); hold L step ([\d.]+) mm; salFanUp ([\d.]+) \(was ([\d.]+)\); ?(.*)$', ln)
+    if m and cur is not None:
+        k = int(m.group(1)) - cur['tick']
+        cards = {}
+        for part in m.group(7).split(' | '):
+            c = re.match(r'^(card\.\d+) slot (\d+) (fan|row)( path)? step ([\d.]+) fanUp (none|[\d.]+) share ([\d.]+) way (\?|[\d.]+) toHand', part.strip())
+            if c:
+                cards[c.group(1)] = {'spot': c.group(3), 'path': bool(c.group(4)), 'step': float(c.group(5)), 'fanUp': c.group(6), 'share': float(c.group(7)), 'way': None if c.group(8) == '?' else float(c.group(8))}
+        if k not in cur['ticks']:
+            cur['ticks'][k] = {'body': m.group(3), 'hold': float(m.group(4)), 'play': float(m.group(5)), 'playWas': float(m.group(6)), 'cards': cards}
+print(f"CUTS READ {len(cuts)}: " + ', '.join(sorted(set(c['action'].split('.')[0] for c in cuts), key=lambda a: a)) )
+by = {}
+for c in cuts: by[c['action'].split('.')[0]] = by.get(c['action'].split('.')[0], 0) + 1
+print('BY ACTION ' + ', '.join(f'{n} "{a}"' for a, n in by.items()))
+rows = []
+for c in cuts:
+    t0 = c['ticks'][0]
+    ids = [i for i, r in t0['cards'].items() if r['spot'] == 'fan']
+    top = max(ids, key=lambda i: t0['cards'][i]['step'])
+    r0 = t0['cards'][top]
+    # The print keeps four places of a share; the shares are whole 36ths (twelfths and ninths of a way), so they are read back as such.
+    snap = lambda x: round(x * 36) / 36
+    own = (r0['way'] or 0) * max(0.0, min(1.0, snap(t0['playWas'])) - snap(r0['share']))
+    after = []
+    for k in (1, 2, 3):
+        tk = c['ticks'].get(k)
+        best = 0.0; bid = ''; pbest = 0.0
+        if tk:
+            for i in ids:
+                r = tk['cards'].get(i)
+                if not r: continue
+                if r['path']: pbest = max(pbest, r['step']); continue
+                if r['step'] > best: best = r['step']; bid = i
+        after.append((best, bid, tk['hold'] if tk else float('nan'), pbest))
+    rows.append({'tick': c['tick'], 'action': c['action'], 'H': t0['hold'], 'D0': r0['step'], 'id': top, 'W0': own, 'way': r0['way'], 'share': r0['share'], 'playWas': t0['playWas'], 'after': after, 'n': len(ids), 'body': t0['body']})
+print()
+print("PART 1, THE LINE AS READ. Per cut: tick, action; H the hold's step on the cut's tick; D0 the greatest step of a card of the fan AS DRAWN on that tick (the card);")
+print("W0 that card's OWN step of the way on that tick (its whole way x the share of the way it took, by what Sal plays); H+W0 their SUM; D0 less the sum;")
+print("D1, D2, D3 the greatest step as drawn of those cards (not on a path) on the three ticks after, with the hold's step on each in brackets. mm.")
+for r in rows:
+    a = r['after']
+    print(f"{r['tick']:>6} {r['action']:<18} H {r['H']:6.2f}  D0 {r['D0']:6.2f} ({r['id']}, of {r['n']})  W0 {r['W0']:6.2f} (way {r['way']:.2f}, share after {r['share']:.4f}, played before {r['playWas']:.4f})  SUM {r['H']+r['W0']:6.2f}  D0-SUM {r['D0']-(r['H']+r['W0']):+6.2f}  D1 {a[0][0]:6.2f} [{a[0][2]:.2f}]  D2 {a[1][0]:6.2f} [{a[1][2]:.2f}]  D3 {a[2][0]:6.2f} [{a[2][2]:.2f}]" + (f"  (on a path, beside: {max(x[3] for x in a):.2f})" if max(x[3] for x in a) > 0 else ''))
+H = [r['H'] for r in rows]
+print(f"\nCUTS WITH THE HOLD'S STEP OVER 12.12 mm: {sum(1 for h in H if h > 12.12)} of {len(rows)}: " + ', '.join(f"{r['tick']} {r['H']:.2f}" for r in rows if r['H'] > 12.12))
+print(f"THE HOLD'S STEP over the cuts: {min(H):.2f} to {max(H):.2f} mm; over 12 mm {sum(1 for h in H if h > 12)}, over 8 mm {sum(1 for h in H if h > 8)}, over 4 mm {sum(1 for h in H if h > 4)}")
+print(f"D0 AS DRAWN: {min(r['D0'] for r in rows):.2f} to {max(r['D0'] for r in rows):.2f} mm; over 60 mm on {sum(1 for r in rows if r['D0'] > 60)} cuts, over 50 mm on {sum(1 for r in rows if r['D0'] > 50)}")
+print(f"THE SUM H+W0: {min(r['H']+r['W0'] for r in rows):.2f} to {max(r['H']+r['W0'] for r in rows):.2f} mm; over 60 mm on {sum(1 for r in rows if r['H']+r['W0'] > 60)} cuts, over 50 mm on {sum(1 for r in rows if r['H']+r['W0'] > 50)}")
+print(f"D0 LESS THE SUM: {min(r['D0']-(r['H']+r['W0']) for r in rows):+.2f} to {max(r['D0']-(r['H']+r['W0']) for r in rows):+.2f} mm (what the plain sum puts on top of the drawn step)")
+for k in (0, 1, 2):
+    xs = [r['after'][k][0] for r in rows]
+    print(f"D{k+1} AS DRAWN, the cut's +{k+1}: {min(xs):.2f} to {max(xs):.2f} mm; over 60 mm on {sum(1 for x in xs if x > 60)}, over 50 mm on {sum(1 for x in xs if x > 50)}; the hold's step on that tick {min(r['after'][k][2] for r in rows):.2f} to {max(r['after'][k][2] for r in rows):.2f} mm")
+print()
+print("PART 2, THE FORECAST BY SUM (NOT MEASURED; nothing built, nothing drawn for it). The hold's step on the cut's tick held to CAP; what is over CAP spread on the")
+print("ticks after at CAP a tick at the most. F0 = W0 + min(H, CAP). F1, F2, F3 = D1, D2, D3 of the line + the part of the hold's step spread onto that tick.")
+for cap in (None, 12.0, 8.0, 4.0):
+    name = 'NO CAP (the line by the same sum, for the count beside)' if cap is None else f'CAP {cap:.0f} mm'
+    print(f"\n{name}")
+    o60 = 0; o50 = 0; c60 = 0; c50 = 0; left = 0; lines = []
+    per = [[0, 0] for _ in range(4)]
+    for r in rows:
+        h = r['H']
+        parts = []
+        if cap is None:
+            parts = [h, 0.0, 0.0, 0.0]; rest = 0.0
+        else:
+            rest = h
+            for k in range(4):
+                p = min(cap, rest); parts.append(p); rest -= p
+        F = [r['W0'] + parts[0]] + [r['after'][k][0] + parts[k + 1] for k in range(3)]
+        n60 = sum(1 for f in F if f > 60); n50 = sum(1 for f in F if f > 50)
+        o60 += n60; o50 += n50; c60 += 1 if n60 else 0; c50 += 1 if n50 else 0
+        for k in range(4):
+            per[k][0] += 1 if F[k] > 60 else 0; per[k][1] += 1 if F[k] > 50 else 0
+        if rest > 1e-9: left += 1
+        lines.append(f"{r['tick']:>6} {r['action']:<18} hold {parts[0]:5.2f} {parts[1]:5.2f} {parts[2]:5.2f} {parts[3]:5.2f}" + (f" (left for +4 on: {rest:.2f})" if rest > 1e-9 else '') + f"  F0 {F[0]:6.2f}  F1 {F[1]:6.2f}  F2 {F[2]:6.2f}  F3 {F[3]:6.2f}" + ('  OVER 60' if n60 else '  over 50' if n50 else ''))
+    print('\n'.join(lines))
+    print(f"COUNT {name}: of {len(rows) * 4} steps (36 cuts x 4 ticks) over 60 mm {o60} on {c60} cuts, over 50 mm {o50} on {c50} cuts; by tick (+0, +1, +2, +3) over 60: {', '.join(str(p[0]) for p in per)}; over 50: {', '.join(str(p[1]) for p in per)}; cuts with some of the hold's step left for +4 on: {left}")

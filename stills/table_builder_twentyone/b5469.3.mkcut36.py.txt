@@ -1,0 +1,53 @@
+# zz_cut36: zz_firsttick with the cut read as tests/table.loosesteps reads it (81b224a5, lines 289 to 341): a tick Sal begins
+# an action with cards standing in his fan, of which the world has laid one (a numeric data.fanUp) on the tick after.
+src = open('/home/user/probes/zz_firsttick.test.ts').read()
+def rep(a, b):
+    global src
+    assert src.count(a) == 1, a
+    src = src.replace(a, b)
+rep("""let zzOpen = 0;
+""", """let zzOpen = 0;
+let zzPend: { tick: number; header: string; line: string; ids: string[]; cut: { tick: number; action: string; hold: number; most: number; mostId: string; own: number; hand: number; way: number; share: number; fore: number } } | null = null;
+""")
+rep("""          const isCut = sal.actionSince === world.tick && (sal.action === "deal the draw" || sal.action === "dealer draws");
+          if (isCut) {
+            zzOpen = 14;
+            zzCut = world.tick;
+            ZZ.push(`CUT ${world.tick} ${String(sal.action)}.${String(sal.variant)}; before it ${JSON.stringify((sal.before as { action?: string; variant?: number; since?: number } | null) ?? null)}; look ${String(sal.lookAt)}.${String(sal.lookVariant)} since ${String(sal.lookSince)}`);
+          }
+          if (zzOpen > 0) {
+            zzOpen -= 1;
+""", """          // The tick before was a cut if the world has laid a card of that tick's standing fan on this one (tests/table.loosesteps).
+          if (zzPend) {
+            if (zzPend.ids.some((id) => rowsNow.get(id)?.fanUp !== null && rowsNow.get(id) !== undefined)) {
+              ZZ.push(zzPend.header);
+              ZZ.push(zzPend.line);
+              zzCuts.push(zzPend.cut);
+              zzOpen = 13;
+              zzCut = zzPend.tick;
+            }
+            zzPend = null;
+          }
+          const zzIds = sal.actionSince === world.tick ? [...rowsNow].filter(([id, r]) => r.spot === "fan" && r.fanUp === null && zzWas.has(id)).map(([id]) => id) : [];
+          const isCand = zzIds.length > 0;
+          if (zzOpen > 0 || isCand) {
+            const follows = zzOpen > 0;
+            if (follows) zzOpen -= 1;
+""")
+rep("""            ZZ.push(`  tick ${world.tick} (+${world.tick - zzCut}) body step ${world.tick % 4 === 0 ? "yes" : "no"}; hold L step ${hs.toFixed(2)} mm; salFanUp ${play.toFixed(4)} (was ${zzPlayWas.toFixed(4)}); ${parts.join(" | ")}`);
+            if (world.tick === zzCut) zzCuts.push({ tick: world.tick, action: String(sal.action), hold: hs, most: most * 1000, mostId, own: mostOwn * 1000, hand: mostHand * 1000, way: mostWay * 1000, share: mostShare, fore: mostFore * 1000 });
+""", """            const since = Number(sal.actionSince);
+            const tail = `body step ${Number.isFinite(since) && (((world.tick - since) % 4) + 4) % 4 === 0 ? "yes" : "no"}; hold L step ${hs.toFixed(2)} mm; salFanUp ${play.toFixed(4)} (was ${zzPlayWas.toFixed(4)}); ${parts.join(" | ")}`;
+            if (follows) ZZ.push(`  tick ${world.tick} (+${world.tick - zzCut}) ${tail}`);
+            if (isCand)
+              zzPend = {
+                tick: world.tick,
+                header: `CUT ${world.tick} ${String(sal.action)}.${String(sal.variant)}; before it ${JSON.stringify((sal.before as { action?: string; variant?: number; since?: number } | null) ?? null)}; look ${String(sal.lookAt)}.${String(sal.lookVariant)} since ${String(sal.lookSince)}`,
+                line: `  tick ${world.tick} (+0) ${tail}`,
+                ids: zzIds,
+                cut: { tick: world.tick, action: String(sal.action), hold: hs, most: most * 1000, mostId, own: mostOwn * 1000, hand: mostHand * 1000, way: mostWay * 1000, share: mostShare, fore: mostFore * 1000 },
+              };
+""")
+rep("if (d > 0.0005 || r.fanUp !== null) parts.push(", "if (d > 0.0005 || r.fanUp !== null || isCand) parts.push(")
+src = src.replace('zz_firsttick', 'zz_cut36')
+open('/home/user/probes/zz_cut36.test.ts', 'w').write(src)
