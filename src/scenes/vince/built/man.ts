@@ -2,6 +2,7 @@
 // head hung on `vince_head_mount` with the faces' reader driving its shapes, its eyes and the turn of `neck` and
 // `head` (the lead's ruling B480). Joined without a head (a test of the body alone), the body's stand-in ovoid stays.
 // three.js and no drawing: both browser and Node tests run it.
+import { makeFoldHand } from "../../men/foldhand";
 import { lookTickBefore, makeReach, type Reach, type Reached } from "../../men/reach";
 import * as THREE from "three";
 import { clockNumbers, type ShowcaseConfig, type Tier } from "../../../core/config";
@@ -261,6 +262,8 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
   root.updateMatrixWorld(true);
 
   const poseDrawn = makePoser(bones, pose);
+  // The left hand that goes with the cards of a fold of his (a trial, the lead's B5023; src/scenes/men/foldhand.ts).
+  const foldHand = makeFoldHand({ root, bones }, "Vince", k);
 
   const drawAt = (world: Readonly<World>, tick: number, o: DrawOptions = {}): Shown => {
     const s = world.men.Vince;
@@ -669,6 +672,10 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
           )
         : null;
     if (reached) order.push("reach");
+
+    // His left wrist with the cards of a fold of his, on the steps after the stamp (src/scenes/men/foldhand.ts): 0 on
+    // the stamp's tick and before it, so the hand "as it was when the cards left it" is the same. Not on a bench's play.
+    if (foldHand && !o.play && foldHand.apply(world, tick)) order.push("foldhand");
 
     // 4. Seat-side table props (card fan in left hand, whiskey glass on felt / lifted during sip).
     const holdingCards = world.game?.view ? world.game.view.stillIn.includes("Vince") : true;
