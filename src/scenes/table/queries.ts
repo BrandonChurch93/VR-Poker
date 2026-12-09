@@ -12,7 +12,7 @@ import { footprintOf, gapBetween, shapeAt } from "./landing";
 import { kindOf, qAxis, qLying, qMul, qTurn, qUnit, yawOf, type Kind } from "./kinds";
 import { BOWL_SEAT, HAND_FLAT, SIM, type HeadsSaid, clampInRoom, clampVelocity, groundAt, halfOf, HELD_AT_AXIS, HELD_ROUND, heldRound, inItsSeat, nearItsSeat, isFlat, isFree, keepOut, letFly, radiusOf, sanitizeEventSpeed, sanitizeSpin, thingById, tipOver, wake } from "./things";
 import { FAN, cardsOf, dropHomeWay, fanCardPose, holdPointOf, homeWayTicks, isCard, pathEnd, pinchOut, poseFan, spotOf, startHomeWay, startPath } from "./cards";
-import { dollarsWorth, isMoney, isPastLineOf, moneyOf, moneySpotOf, pileTurnOf, potPlace, stacksWorth } from "./money";
+import { dollarsWorth, isMoney, isPastLineOf, loosenFromPile, moneyOf, moneySpotOf, pileTurnOf, potPlace, stacksWorth } from "./money";
 import { moneySpots } from "./layout";
 import { SHORT_UNREAD, forgetLetGo, freeBesideStanding, isLetGoThing, letGo, letGoShortAt, sendTo, standingFor } from "./letgo";
 import { hyp2, hyp3 } from "./hyp";
@@ -228,6 +228,8 @@ export const hold = (things: ThingsSlice, id: string, side: HandSide, grip: Pose
   }
   t.heldBy = side;
   t.where = "hand";
+  // A stack of the pot in his hand is no pile's (money.ts, loosenFromPile; marked again where it comes to lie).
+  if (t.kind === "stack" && moneySpotOf(t) === "pot") loosenFromPile(things, t);
   t.data.path = false;
   dropHomeWay(t);
   forgetLetGo(t);

@@ -614,7 +614,9 @@ const markWhereItLies = (things: ThingsSlice, t: Thing, tick?: number, clock?: C
         under = p;
       }
     }
-    if (under && most >= PILE_HELD_LEAST * STACK_AREA && apartBut(under.pile, under.lone ? REST_CLEAR_M : PILE_APART_M)) {
+    // A pile at the cap takes no stack that way either: the cap stays one number (the else below finds it a place).
+    const full = under !== null && pieces.reduce((n, p) => (p.pile === under!.pile ? n + 1 : n), 0) >= POT_PILE_CAP;
+    if (under && !full && most >= PILE_HELD_LEAST * STACK_AREA && apartBut(under.pile, under.lone ? REST_CLEAR_M : PILE_APART_M)) {
       if (under.lone) t.data.heapLone = true;
       t.data.heap = under.pile;
       t.data.heapN = pieces.reduce((n, p) => (p.pile === under.pile ? Math.max(n, p.nth + 1) : n), 0);
@@ -632,6 +634,46 @@ const markWhereItLies = (things: ThingsSlice, t: Thing, tick?: number, clock?: C
   if (tick === undefined || !clock) return;
   const place = markOnPile(things, t, potOf(things).length, { at: [t.p[0], t.p[2]], yaw });
   startPath(t, place.at, qLying(place.yaw), tick, clock, { slideOnly: true });
+};
+
+/**
+ * A STACK OF THE POT IN THE PLAYER'S HAND IS NO PILE'S (the lead's B4827: "a pot's stack taken up and let go
+ * elsewhere", a row first). hold (queries.ts) calls this: the mark goes, and the stack is noted as loose.
+ * settleLoosePot, once a tick while one is noted, gives a loose stack that has come to rest on the table
+ * inside the line the mark for where it lies, as a stack of his taken there gets it (markWhereItLies): on a
+ * pile's top by PILE_HELD_LEAST it is that pile's, on the felt REST_CLEAR_M clear it is a pile of its own,
+ * else it goes to the nearest pile under the cap or a free place. At rest outside the line it has no mark.
+ * Before, it kept the mark of the pile it left wherever it came to lie (MEASURED by tests/table.potpiles on
+ * 7fd386ba: let go on the felt at (100, 60) mm, and on the other pile's top 72 mm up, with the old mark).
+ * NOT DONE: a stack taken from under others (those over it keep their marks and their heights); a pile's
+ * stack pushed by a hand that does not hold it keeps its mark.
+ */
+export const loosenFromPile = (things: ThingsSlice, t: Thing): void => {
+  if (t.kind !== "stack" || !Number.isInteger(t.data.heap)) return;
+  delete t.data.heap;
+  delete t.data.heapN;
+  delete t.data.heapLone;
+  t.data.potLoose = true;
+  things.made["pot.loose"] = 1;
+};
+export const settleLoosePot = (things: ThingsSlice, tick: number, clock: ClockNumbers): void => {
+  if (!things.made["pot.loose"]) return;
+  let waiting = 0;
+  for (const t of things.list) {
+    if (!t || t.data.potLoose !== true) continue;
+    // It went to a seat, or a man brought it back and it was marked there: no longer loose.
+    if (!isMoney(t) || moneySpotOf(t) !== "pot" || Number.isInteger(t.data.heap)) {
+      delete t.data.potLoose;
+      continue;
+    }
+    if (t.heldBy !== null || t.where !== "table" || !t.asleep || t.data.path === true || "goN" in t.data || t.data.letGo === true) {
+      waiting++;
+      continue;
+    }
+    delete t.data.potLoose;
+    if (isPastTheLine([t.p[0], t.p[2]])) markWhereItLies(things, t, tick, clock);
+  }
+  things.made["pot.loose"] = waiting > 0 ? 1 : 0;
 };
 
 /** The place potPilePlace gives a stack, with the pile's mark written on it and a stack over the cap counted. */
@@ -687,6 +729,7 @@ export const potTo = (things: ThingsSlice, seat: SeatName, stacks: number, tick:
     delete t.data.heap;
     delete t.data.heapN;
     delete t.data.heapLone;
+    delete t.data.potLoose;
     if (t.kind === "roll") {
       const spot = moneySpots(seat).roll;
       const have = moneyOf(things, seat).filter((x) => x.kind === "roll" && x !== t).length;
