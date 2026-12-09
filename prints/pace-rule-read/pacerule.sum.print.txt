@@ -1,0 +1,93 @@
+PRINT, a sum, nothing built (the lead's B5474 (2)). Written Dec 9, 2026, 4:34 PM MT.
+THE RULE LAID: the shoulders' drawn turn moves toward the look's own by no more than the pace of that drawn step (0.25
+degrees on the clip's drawn steps 1 to 8, 1.5 after), counted from where it was drawn on the step before.
+OVER WHAT: every start of tests/men.pacestep (185 starts, 48 drawn steps each), the drawn turn and the look's own turn
+as fc23c30843ef760924d986ce9301de1c05a9bcfe reads them (a scratch copy of the test that writes its arrays; run q475.sh,
+4:34 PM MT: 2 failed | 12 passed | 7 expected fail (21), 13 s, as the file itself reads there).
+WHAT THE SUM DOES NOT KNOW: the look's own turn is the one read on today's poses and ticks; the steps of a walk home
+before the clip's first drawn step stand as today's tree drew them; the step is counted from the clip's first drawn step
+as the row counts it. The sum's count by the band rule is the rows' own on every line (9, 79, 78; 17, 68, 65, 68).
+SUM Vince, from his rest | 9 starts | the row's window: 122 steps counted, over the pace by the band rule 9, by the rule 0 | all 432 read steps of the clips: lag over 0.5 degree on 1, the greatest lag 0.7087 degrees (push-a-bet.3 from his rest, clip step 8: the rule -4.5381, the band -5.2469, the look's own -5.2504) | reaches the look's own (within 0.01 degree to the read's end) by clip step: the band rule most 8, middle 1, not inside the read 0; the rule most 10, middle 9, not inside the read 0; later by the rule on 5 starts, the most 9 steps (push-a-bet.3 from his rest: clip step 10 by the rule, 1 by the band)
+SUM Vince, cutting sip.1 | 36 starts | the row's window: 549 steps counted, over the pace by the band rule 79, by the rule 0 | all 1278 read steps of the clips: lag over 0.5 degree on 6, the greatest lag 0.7123 degrees (push-a-bet.3 sip.1 cut after step 8, clip step 8: the rule -4.5381, the band -5.2504, the look's own -5.2504) | reaches the look's own (within 0.01 degree to the read's end) by clip step: the band rule most 11, middle 2, not inside the read 0; the rule most 11, middle 9, not inside the read 0; later by the rule on 23 starts, the most 9 steps (push-a-bet.3 sip.1 cut after step 32: clip step 10 by the rule, 1 by the band)
+SUM Vince, cutting sip.2 | 36 starts | the row's window: 550 steps counted, over the pace by the band rule 78, by the rule 0 | all 1278 read steps of the clips: lag over 0.5 degree on 3, the greatest lag 0.8438 degrees (push-a-bet.3 sip.2 cut after step 32, clip step 8: the rule -4.3968, the band -5.2406, the look's own -5.2504) | reaches the look's own (within 0.01 degree to the read's end) by clip step: the band rule most 11, middle 2, not inside the read 0; the rule most 11, middle 9, not inside the read 0; later by the rule on 22 starts, the most 9 steps (push-a-bet.3 sip.2 cut after step 32: clip step 10 by the rule, 1 by the band)
+SUM Donnie, from his rest | 8 starts | the row's window: 151 steps counted, over the pace by the band rule 17, by the rule 0 | all 384 read steps of the clips: lag over 0.5 degree on 0, the greatest lag 0.3750 degrees (fold.3 from his rest, clip step 7: the rule 7.0128, the band 7.3878, the look's own 7.8053) | reaches the look's own (within 0.01 degree to the read's end) by clip step: the band rule most 9, middle 8, not inside the read 0; the rule most 9, middle 9, not inside the read 0; later by the rule on 5 starts, the most 2 steps (push-a-bet.1 from his rest: clip step 9 by the rule, 7 by the band)
+SUM Donnie, cutting sip.1 | 32 starts | the row's window: 606 steps counted, over the pace by the band rule 68, by the rule 0 | all 1248 read steps of the clips: lag over 0.5 degree on 0, the greatest lag 0.4117 degrees (fold.3 sip.1 cut after step 30, clip step 8: the rule 7.2628, the band 7.6745, the look's own 7.9350) | reaches the look's own (within 0.01 degree to the read's end) by clip step: the band rule most 9, middle 8, not inside the read 0; the rule most 9, middle 9, not inside the read 0; later by the rule on 18 starts, the most 2 steps (push-a-bet.1 sip.1 cut after step 5: clip step 9 by the rule, 7 by the band)
+SUM Donnie, cutting sip.2 | 32 starts | the row's window: 609 steps counted, over the pace by the band rule 65, by the rule 0 | all 1264 read steps of the clips: lag over 0.5 degree on 4, the greatest lag 0.5727 degrees (fold.3 sip.2 cut after step 29, clip step 8: the rule 7.2628, the band 7.8355, the look's own 7.9350) | reaches the look's own (within 0.01 degree to the read's end) by clip step: the band rule most 9, middle 9, not inside the read 0; the rule most 9, middle 9, not inside the read 0; later by the rule on 15 starts, the most 2 steps (push-a-bet.1 sip.2 cut after step 5: clip step 9 by the rule, 7 by the band)
+SUM Donnie, cutting sip.3 | 32 starts | the row's window: 606 steps counted, over the pace by the band rule 68, by the rule 0 | all 1232 read steps of the clips: lag over 0.5 degree on 0, the greatest lag 0.4117 degrees (fold.3 sip.3 cut after step 32, clip step 8: the rule 7.2628, the band 7.6745, the look's own 7.9350) | reaches the look's own (within 0.01 degree to the read's end) by clip step: the band rule most 9, middle 8, not inside the read 0; the rule most 9, middle 9, not inside the read 0; later by the rule on 18 starts, the most 2 steps (push-a-bet.1 sip.3 cut after step 5: clip step 9 by the rule, 7 by the band)
+================ sum.py ================
+# B5474 (2): the lead's rule laid over the read arrays of tests/men.pacestep (fc23c308), nothing built.
+# The rule: D[j] = D[j-1] + clamp(F[j] - D[j-1], -pace(i), +pace(i)); pace(i) = 0.25 degrees on the clip's drawn steps 1 to 8,
+# 1.5 after (the band's widening on that step, i counted from the clip's first drawn step as the row counts it);
+# D before the clip's first drawn step = the turn drawn on the step before (as today's tree drew it).
+import json, math, sys, collections
+DEG = 180 / math.pi
+READ = 48; MORE = 10; REACHED = 0.01; WITHIN = 1e-6
+band = lambda i: 0 if i <= 0 else 0.25 * min(i, 8) + 1.5 * max(0, i - 8)   # degrees
+rows = [json.loads(l) for l in open('/tmp/scratch/p16/arrays.jsonl')]
+by = collections.OrderedDict()
+for r in rows:
+    key = (r['who'], r['from'])
+    t = by.setdefault(key, dict(starts=0, counted=0, overBand=0, overNew=0, lagMost=0.0, lagAt='', lagSteps=0, steps=0, reachBand=[], reachNew=[], notBand=0, notNew=0, later=0, laterMost=0, laterAt='', wristNote=0))
+    yaw = [y * DEG for y in r['yaw']]; free = [f * DEG for f in r['free']]; before = r['before'] * DEG
+    now = r['now']
+    j0 = next((j for j, n in enumerate(now) if n[0] == r['clip']), -1)
+    t['starts'] += 1
+    if j0 < 0: continue
+    b = yaw[j0 - 1] if j0 > 0 else before
+    # the row's own window
+    lastLong = -1
+    for j in range(j0, READ):
+        n = now[j]
+        if n[0] != r['clip'] or n[1] not in r['long']: continue
+        if j > 0 and now[j - 1][0] == n[0] and now[j - 1][1] == n[1]: continue
+        lastLong = j
+    n0 = -1
+    for j in range(READ - 1, j0 - 1, -1):
+        if abs(free[j] - b) > band(j - j0 + 1) + 1e-9 * DEG: break
+        n0 = j
+    if n0 >= 0: n0 = max(n0, lastLong)
+    inside = not (n0 < 0 or n0 + MORE >= READ)
+    # the rule
+    D = list(yaw)
+    prev = b
+    for j in range(j0, READ):
+        i = j - j0 + 1
+        pace = band(i) - band(i - 1)
+        prev = prev + max(-pace, min(pace, free[j] - prev))
+        D[j] = prev
+    if inside:
+        for j in range(j0, min(READ - 1, n0 + MORE) + 1):
+            i = j - j0 + 1
+            pace = band(i) - band(i - 1)
+            t['counted'] += 1
+            if abs(yaw[j] - (yaw[j - 1] if j > 0 else before)) - pace > WITHIN: t['overBand'] += 1
+            if abs(D[j] - (D[j - 1] if j > j0 else b)) - pace > WITHIN: t['overNew'] += 1
+    for j in range(j0, READ):
+        lag = abs(D[j] - yaw[j])
+        t['steps'] += 1
+        if lag > 0.5: t['lagSteps'] += 1
+        if lag > t['lagMost']: t['lagMost'] = lag; t['lagAt'] = '%s, clip step %d: the rule %.4f, the band %.4f, the look\'s own %.4f' % (r['start'], j - j0 + 1, D[j], yaw[j], free[j])
+    def reach(a):
+        k = -1
+        for j in range(READ - 1, j0 - 1, -1):
+            if abs(a[j] - free[j]) > REACHED: break
+            k = j
+        return k - j0 + 1 if k >= 0 else None
+    rb, rn = reach(yaw), reach(D)
+    if rb is None: t['notBand'] += 1
+    else: t['reachBand'].append(rb)
+    if rn is None: t['notNew'] += 1
+    else: t['reachNew'].append(rn)
+    if rb is not None and rn is not None and rn > rb:
+        t['later'] += 1
+        if rn - rb > t['laterMost']: t['laterMost'] = rn - rb; t['laterAt'] = '%s: clip step %d by the rule, %d by the band' % (r['start'], rn, rb)
+tot = dict(over=0, lagSteps=0, lagMost=0.0)
+for (who, frm), t in by.items():
+    med = lambda a: sorted(a)[len(a) // 2] if a else None
+    print('SUM %s, %s | %d starts | the row\'s window: %d steps counted, over the pace by the band rule %d, by the rule %d | all %d read steps of the clips: lag over 0.5 degree on %d, the greatest lag %.4f degrees (%s) | reaches the look\'s own (within 0.01 degree to the read\'s end) by clip step: the band rule most %s, middle %s, not inside the read %d; the rule most %s, middle %s, not inside the read %d; later by the rule on %d starts, the most %d steps (%s)' % (
+        who, 'from his rest' if frm == 'rest' else 'cutting ' + frm, t['starts'], t['counted'], t['overBand'], t['overNew'], t['steps'], t['lagSteps'], t['lagMost'], t['lagAt'],
+        max(t['reachBand']) if t['reachBand'] else None, med(t['reachBand']), t['notBand'], max(t['reachNew']) if t['reachNew'] else None, med(t['reachNew']), t['notNew'], t['later'], t['laterMost'], t['laterAt']))
+================ log ================
+start 16:34:11 HEAD 5b25f05531b308b4099f26964857a783298ea306 branch trial/donnie-headfall status lines 0 free 2229 MB pid 27055
+arrays on fc23c30843ef760924d986ce9301de1c05a9bcfe | Tests  2 failed | 12 passed | 7 expected fail (21) | 13 s | starts 185 | status lines 0 | free 2184 MB
+END 16:34:28 HEAD 5b25f05531b308b4099f26964857a783298ea306 branch trial/donnie-headfall status lines 0 free 2228 MB
