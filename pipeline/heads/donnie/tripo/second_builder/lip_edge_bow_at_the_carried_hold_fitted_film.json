@@ -1,0 +1,160 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/lip_edge_bow.py",
+ "toolSha256": "6ac90fa6d03bee06a181bd090a18571c58a1def9b01f5452591d22767a50cc90",
+ "says": "B4412: the bow's row (B4096 (1); film alone, as the row) printed at the hold the lead carried by B4383 (1) (jawOpen 0.60, mouthUpperUp 0.22), llvmpipe; the pair as it stands (film ecafd11e fitted 2da45963). Not the row's reading: the row reads lip_edge_bow_at_the_hold_fitted_film.json (the hold with no jaw) until the join's tip carries the hold. The swiftshader still is read into this file when it is drawn.",
+ "rules": "the second builder's, on the head's own points put where the still's record says they stood, as this tool's text writes them; the readers' own rule is not in hand",
+ "checkout": {
+  "commit": "01df4e03c3e6a8ab25f25cdb650bc3819d177b06",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "upMm": 25.0,
+ "downMm": 6.0,
+ "jawMm": 3.0,
+ "stills": {
+  "film_hold_gl": {
+   "still": "k60F.film.hold.png",
+   "sha256": "da68f724c88f40d6be78db2051564ff186eab6f028d3cf2bf948e91a30dc8f75",
+   "head": {
+    "file": "/dev/shm/f/w7.n.film.glb",
+    "sha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+    "timesAsked": 1
+   },
+   "headFileRead": {
+    "file": "w7.n.film.glb",
+    "sha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de"
+   },
+   "drawerAsked": "gl",
+   "pageCheckout": {
+    "commit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+    "parents": [
+     "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+    ],
+    "filesThatDifferFromTheCommit": 0
+   },
+   "face": {
+    "name": "laughHold_k60",
+    "shapes": {
+     "mouthSmileLeft": 0.75,
+     "mouthSmileRight": 0.75,
+     "cheekSquintLeft": 0.5,
+     "cheekSquintRight": 0.5,
+     "mouthLowerDownLeft": 0.4,
+     "mouthLowerDownRight": 0.4,
+     "browOuterUpLeft": 0.34,
+     "browOuterUpRight": 0.38,
+     "browInnerUp": 0.36,
+     "jawOpen": 0.6,
+     "mouthUpperUpLeft": 0.22,
+     "mouthUpperUpRight": 0.22
+    },
+    "shapesSetOnHowManyMeshes": {
+     "jawOpen": 2,
+     "mouthSmileLeft": 2,
+     "mouthSmileRight": 2,
+     "mouthLowerDownLeft": 2,
+     "mouthLowerDownRight": 2,
+     "mouthUpperUpLeft": 1,
+     "mouthUpperUpRight": 1,
+     "browInnerUp": 1,
+     "browOuterUpLeft": 1,
+     "browOuterUpRight": 1,
+     "cheekSquintLeft": 1,
+     "cheekSquintRight": 1
+    },
+    "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "px": [
+    1600,
+    900
+   ],
+   "reading": {
+    "loopPoints": 92,
+    "cornersPoints": [
+     2111,
+     2342
+    ],
+    "cornersAtRestMm": [
+     [
+      -36.5,
+      -91.2,
+      17.3
+     ],
+     [
+      37.4,
+      -91.0,
+      16.6
+     ]
+    ],
+    "cornersPx": [
+     [
+      728.4,
+      538.8
+     ],
+     [
+      873.8,
+      538.0
+     ]
+    ],
+    "W": 145.4,
+    "midpointPxX": 801.1,
+    "cornerLinePxYAtTheMidpoint": 538.4,
+    "upperLipPointsRead": 2,
+    "edgesPoint": 4471,
+    "edgesPointAtRestMm": [
+     5.8,
+     -89.6,
+     32.0
+    ],
+    "edgePx": [
+     800.4,
+     534.0
+    ],
+    "jawOpenMovesTheEdgesPointDownMm": 1.9,
+    "bowPx": -4.4,
+    "bowOverW": -0.03
+   }
+  }
+ },
+ "copy": {
+  "still": "F3.png",
+  "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+  "cell": [
+   1580,
+   400,
+   2020,
+   640
+  ],
+  "seed": [
+   1796,
+   525
+  ],
+  "rule": "the px rule of this tool's text (the copy has no points)",
+  "reading": {
+   "W": 168,
+   "cornerColumns": [
+    133,
+    300
+   ],
+   "cornerRows": [
+    99.2,
+    102.0
+   ],
+   "edgeRowAtTheMiddle": 101.0,
+   "bowPx": 0.4,
+   "bowOverW": 0.002
+  }
+ }
+}
