@@ -45,10 +45,12 @@
 // every tick of the whole nights of seeds 1987, 2 and 3 (122,309, 71,632 and 102,170 ticks) and the drawn yaw
 // as it was on both joins; with the sum's twin held in a scratch copy, its answer the same on those 501 ticks.
 // The two holds are in his man.ts and in headsum.ts with this row.
-// VINCE'S TWIN (`joinedPaceOf` in his man.ts) IS LEFT AS IT WAS, UNKNOWN: on the whole nights of seeds 3, 2 and
-// 1987 it was read on 224, 0 and 0 ticks and answered the same on his two joins on every one, and the same
-// with a hold in a scratch copy; those nights do not show the unheld read for him. The sum's line is one line
-// for both men: his sum now holds where his body's read does not, with no number of those nights changed.
+// VINCE'S TWIN (`joinedPaceOf` in his man.ts) WAS LEFT AS IT WAS in that commit: on the whole nights of seeds 3,
+// 2 and 1987 it was read on 224, 0 and 0 ticks and answered the same on his two joins on every one, and the
+// same with a hold in a scratch copy; those nights do not show the unheld read for him. The sum's line is one
+// line for both men, so his sum held where his body's read did not. IT IS HELD SINCE, in a commit of its own
+// (the lead's B4834, Dec 9, 2026: "a sum that holds where the body does not is no twin of the body"), with no
+// number of those nights changed; its rows are tests/men.joinread.
 // THE ROW: seed 1987, the list read first, ticks 56,300 to 56,800, the same bar as above (the shoulders' yaw
 // drawn the same on the two joins, both men). IT HAS NEVER BEEN SEEN RED: the drawn yaw was the same there
 // before the hold as after it, so the row does not show the hold; it guards what is drawn on those ticks.

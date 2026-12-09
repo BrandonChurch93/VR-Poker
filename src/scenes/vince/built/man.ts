@@ -546,7 +546,13 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
         const walkPace: Pace | null = out !== undefined ? out : bandWalk < SHOULDERS_BAND_MOST_RAD ? { before: paceBeforeOf(st, entered, sipWas, heldWalk, deep), band: bandWalk, sip: sipWas } : null;
         poseDrawn(d);
         settle();
-        const before = faceOf(lookTickBefore({ actionSince: st.actionSince + entered.step * k, lookSince: st.lookSince }), 0, heldWalk, walkPace).shoulders.yaw;
+        // The turn before the join's step is read as it was drawn too, as his sum reads it (the lead's B4834, Dec 9,
+        // 2026: "a sum that holds where the body does not is no twin of the body"; the hold is B4799 (3)'s, as in
+        // Donnie's man.ts, `joinedPaceOf`): joined smooth, at his body's last whole step of then. No number of his
+        // moved by it; tests/men.joinread holds his body's asks of his face to his sum's and says what was MEASURED.
+        const joinTick = lookTickBefore({ actionSince: st.actionSince + entered.step * k, lookSince: st.lookSince });
+        const heldJoinTick = man.stepped ? joinTick : joinTick - sinceBodyStep(joinTick, st.actionSince, k);
+        const before = faceOf(heldJoinTick, 0, heldWalk, walkPace).shoulders.yaw;
         backToDrawn();
         return { before, band: shouldersBandAt(steps - entered.step), sip };
       };
