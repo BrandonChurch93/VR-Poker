@@ -1,7 +1,9 @@
 {
  "what": "the moves of every shape of the pair before, by sha256 of its float32 moves point by point; written by shape_pins.py",
  "pairBefore": "5c7a3ad2de018f5a61a430ba6a591a2c9ce3bf3b",
- "theMendNames": [],
+ "theMendNames": [
+  "jawOpen"
+ ],
  "film": {
   "points": 28273,
   "shapes": {
