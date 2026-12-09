@@ -1,0 +1,116 @@
+men: the follow, the read before a third form (the lead's B5309 (2), B5331). No file of the game changed.
+Written Wed Dec  9 13:59:57 MST 2026 (Mountain Time). Every number below is MEASURED by a probe unless it says otherwise.
+
+HOW IT WAS READ
+- Two probes, each one test file laid in a scratch as tests/zz_*.test.ts and taken out after:
+  zz_follow3.test.ts (part A, and a first count B that is too broad, see the end) and zz_follow3b.test.ts (count B).
+  Kept on scratch/generated_men_builder-workfiles under scratch/generated_men_builder/follow3/ with their prints.
+- Two trees, read side by side: the LINE = merge 37413905 (258346c3 with the join's top cc321ab3; src/scenes/men/reach.ts b9b655fe)
+  and the SHOVE = merge fabce558 (aa526493 with cc321ab3; reach.ts 88cee1a8). Both merges are local, pushed nowhere.
+  Each scratch hashed against its tree before the start: 44 files off each (audio 5, pipeline 39), 0 under src or tests.
+- Tier rough; three nights, seeds 2, 1987, 3, ended on ticks 71,492, 122,309, 101,814. Men drawn on whole steps (4 ticks).
+- "FILE's wrist" = the right wrist with the clip's step set and the reach not laid; "DRAWN wrist" = as the man is drawn.
+- Runs: A with the first B 1,202 s and 1,207 s (two lanes at once); B alone 409 s and 410 s (two lanes at once). 1 test passed each.
+
+(A) THE TWO ANTES OF THE SHEET m447 (seed 2), EVERY DRAWN STEP. Other antes were not read step by step.
+Vince, ante since tick 3,540, clip vince.action.push-a-bet.3, wad stack.Vince.14, touch 3,552, let go 3,576. LINE tree:
+  tick  clip step  FILE way mm  DRAWN way mm  drawn less file mm  wad's way mm  wad's part
+  3,556     4          0.00        10.76           86.36            17.26       rides
+  3,560     5          0.00        10.68           76.89            17.06       rides
+  3,564     6          9.31        12.72           60.21            17.74       rides
+  3,568     7         18.62        15.19           45.90            24.55       rides
+  3,572     8         16.42        15.06           51.94            23.69       rides
+  3,576     9          6.84        55.73            0.00            52.37       rides, the LET GO
+  3,580    10          0.00         0.00            0.00           168.25       goes
+  3,584    11          0.00         0.00            0.00           116.48       goes
+  3,588    12          6.84         6.84            0.00            64.71       goes
+  3,592    13         16.42        12.59            9.05            14.56       at rest from here
+  3,596    14         18.62        16.00           28.36             0.00
+  3,600    15          9.31         7.92           37.76             0.00
+  3,604    16          0.00         0.00           37.76             0.00
+  3,608    17          9.31         7.92           28.36             0.00
+  3,612    18         18.62        16.00            9.05             0.00
+  3,616    19         16.42        12.59            0.00             0.00
+  3,620    20          6.84         6.84            0.00             0.00
+  then the way home: 2.84, 8.18, 13.54, 19.35, 47.93, 57.79, 48.75 (file), drawn within 4.0 mm of it.
+- The FILE's wrist goes 51.19 mm from the touch to the let go (0, 0, 9.31, 18.62, 16.42, 6.84).
+- The DRAWN wrist on the ride is 86.4 to 45.9 mm from the file's, and on the let go's step it goes 55.73 mm in one step back onto the file.
+- Along the wad's flat way (let go to rest, 362.1 mm) the drawn wrist goes -6.05, -5.52, -7.14, -9.31, -8.88 mm on the ride
+  (against the wad), then +55.56 mm on the let go's step.
+- After the let go the FILE stands 2 drawn steps (clip steps 10 and 11, ticks 3,580 and 3,584) while the wad goes 168.25 and 116.48 mm.
+  The drawn wrist is the file's there (0.00 apart). So the hand standing on m447's tiles 2 to 4 is the file's own stand.
+- Clip steps 12 to 20 are the file's push played back and again without a wad (6.84, 16.42, 18.62, 9.31, 0, 9.31, 18.62, 16.42, 6.84 mm):
+  the wad is at rest from tick 3,592 and the hand makes the pushing move 8 more drawn steps.
+- The wad at the let go lies 164.7 mm flat from the drawn wrist; at rest 442.4 mm.
+- SHOVE tree: the ride's steps 10.89, 10.87, 12.89, 15.30, 15.19, the let go's step 53.05 mm; apart 85.9 to 49.0 mm on the ride;
+  from the let go on every number is the line's.
+
+Donnie, ante since tick 3,512, clip donnie.action.push-a-bet.3, wad stack.Donnie.14, touch 3,536, let go 3,564. LINE tree:
+  tick  clip step  FILE way mm  DRAWN way mm  drawn less file mm  wad's way mm  wad's part
+  3,540     7          3.19        10.35           69.59             8.74       rides
+  3,544     8          7.86        11.32           58.00             7.94       rides
+  3,548     9          9.94        11.73           47.35             7.48       rides
+  3,552    10          9.91        11.68           41.86             7.35       rides
+  3,556    11          8.37        11.30           43.36             7.54       rides
+  3,560    12          5.74        10.68           49.76             8.02       rides
+  3,564    13          2.15        49.19            0.00            50.66       rides, the LET GO
+  3,568    14          7.11         8.27            1.25           161.37       goes
+  3,572    15          7.38         8.54            2.48           107.58       goes
+  3,576    16          5.42         5.50            3.65            53.79       goes
+  3,580    17          5.37         5.43            4.73             6.72       at rest from here
+  3,584    18          2.39         2.57            4.53             0.00
+  then home: 43.80, 43.80, 47.24, 47.24, 47.24 (file), drawn within 4.3 mm of it.
+- The FILE's wrist goes 47.16 mm from the touch to the let go; it does not stand after the let go (7.11, 7.38, 5.42, 5.37, 2.39 mm).
+- The DRAWN wrist goes 49.19 mm on the let go's step (SHOVE tree 47.99 mm).
+- The "other man's wad going with no hand at it" on m447's tiles 1 to 3 (ticks 3,572 to 3,580) is this ante on its last steps
+  (107.58, 53.79, 6.72 mm). His hand is drawn and moving on those ticks; whether it is in the sheet's frame was not read.
+
+(B) THE COUNT OVER THE THREE NIGHTS (probe zz_follow3b)
+What is counted: on every tick of a push action of the man (ante, call, raise, push a bet) the 508 vertices of Vince's right
+fingers (15 bones) and the 528 of Donnie's, each against the box 134.0 x 6.0 x 63.0 mm of every stack that stands (not held,
+not hidden) and is not a stack of his own on a hand's move in that action. A drawn step is counted when a vertex lies inside.
+                 drawn steps of a push   with a vertex inside    share    most vertices in on a tick
+  Vince  seed 2          695                    450              64.7 %          412
+  Donnie seed 2          892                    405              45.4 %          458
+  Vince  seed 1987     1,392                    810              58.2 %          417
+  Donnie seed 1987     1,649                    985              59.7 %          521
+  Vince  seed 3        1,240                    723              58.3 %          411
+  Donnie seed 3        1,386                    834              60.2 %          522
+  (LINE tree. SHOVE tree: the same but Vince seed 1987 807 steps, and most on a tick 391 for Vince seed 3.)
+By part (a step that spans two parts is in both, so the parts sum over the count):
+  Vince  seed 2:    no stack of his on a move 5; before the first touch 49; touch to the last let go 236; after the last let go 179
+  Donnie seed 2:    before 38; touch to let go 208; after 184
+  Vince  seed 1987: none 44; before 100; touch to let go 381; after 314
+  Donnie seed 1987: before 97; touch to let go 492; after 458
+  Vince  seed 3:    none 9; before 86; touch to let go 366; after 286
+  Donnie seed 3:    before 84; touch to let go 435; after 367
+By finger, seed 2, drawn steps: Vince index 334, middle 355, thumb 292, ring 273, little 208; Donnie middle 376, ring 403, index 274, pinky 291, thumb 145.
+Deepest: 31.5 mm flat on every night and man, which is the box's half depth: a vertex at the stack's middle line.
+Where: in every line the probe prints (8 worst a man a night, and all of seed 2's antes) the stack named deepest lies in the man's
+  own pile (Vince x -398.9 to -346.5, z 22.5 to 91.9 mm; Donnie x 339.1 to 391.7, z 3.5 to 73.9 mm), whatever seat its name carries
+  (a won stack keeps its first name). For the steps not printed the place was not read.
+The sheet's tile 6 (tick 3,592): caught. Vince, clip step 13, after the let go: 109 vertices in (little 60, ring 42, thumb 7),
+  11 stacks of his pile, deepest 26.3 mm. It is not one step: on that ante a vertex is inside on 1 step before the touch,
+  5 steps from touch to let go (ticks 3,556 to 3,572: 48, 85, 87, 148, 60 vertices) and 14 steps after the let go
+  (3,588 to 3,616 and 3,628 to 3,648; 247, 257, 257, 247 vertices on ticks 3,596 to 3,608).
+Seed 2's antes alone: Vince 12 antes with a step inside, 211 steps (before 21, touch to let go 105, after 82, none 3);
+  Donnie 11 antes, 132 steps (before 15, touch to let go 76, after 41). How many antes each man made on the night was not counted.
+
+WHAT THE READ DOES NOT SAY (UNKNOWN)
+- Whether an eye from the seat sees any of the count: a vertex inside a box is not a pixel. Only tile 6 of m447 has a reader's word.
+- How much of the count is the hand's skin against the pile's top stack and how much is deep in the pile: the depth read is flat only.
+- Whether the box is the drawn wad's shape to the mm; the box's sides were taken from the stack's kind, not from the drawn mesh.
+- The first count B of zz_follow3 is too broad and is not to be used: it read every tick with a stack of his on a hand's move, whatever
+  the action, and counted his own stacks being taken (seed 2: Vince 551 of 7,427 drawn steps, Donnie 593 of 10,629).
+
+B5349's ONE LINE (added Wed Dec  9 14:01:18 MST 2026; the first table builder's numbers are his, STATED, not read by me)
+- The wad rides the hold that src/scenes/men/reach.ts names (holdAt, line 948 on the line's tree: the pad's place as the reach wants it
+  on each whole step). MEASURED on Vince's ante of tick 3,540: that way goes 89.3 mm flat from [-398.6, 26.2] to [-370.9, -58.7] mm
+  (x, z), 14.5 degrees off the line to his glass's middle [-390, -112] and 69.4 degrees off the line to the wad's rest [-15.3, 9.5];
+  it ends 56.6 mm flat from the glass's middle (138.5 mm at the touch). The stack's half length is 67.0 mm.
+- The straight line from the touch to the rest passes 137.7 mm from the glass's middle and 12.8 mm from the roll's middle [-275, 8],
+  124.3 mm along. So the way that clears the glass by itself meets the roll unless it goes over it; the roll's height was not read.
+- So: in form yes (the hold's path is the men's to name), in numbers UNKNOWN: no way was built or tried.
+- The bar that would say so: his Bar 2 read on the riding part alone (touch to let go), for each man's own pushes over the same
+  two nights: 0 wads with any of the wad's box inside a standing thing's solid; said beside it, the hand's drawn steps on the ride
+  (now 10.68 to 15.19 mm, then 55.73 mm on the let go's step). Sal's 11 and 10 are in his own scene's files, not mine.
