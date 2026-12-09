@@ -1,0 +1,127 @@
+tree 9752b6f9c16fddd3660f38813a9534418361f074 + donnie film db9ba1f1825a6223 rough 6d6ee6fb1cdd56d6
+9:29:37 AM
+tsc exit 0
+9:29:42 AM
+[31m[1mAssertionError[22m: expected { laugh: { eye: true, …(4) }, …(3) } to deeply equal { laugh: { eye: true, …(4) }, …(3) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -1,17 +1,17 @@[39m
+[2m  {[22m
+[2m    "laugh": {[22m
+[2m      "eye": true,[22m
+[2m      "face": true,[22m
+[32m-     "outside": true,[39m
+[31m+     "outside": false,[39m
+[2m      "slope": true,[22m
+[2m      "thick": true,[22m
+[2m    },[22m
+[2m    "rest": {[22m
+[2m      "eye": true,[22m
+[2m      "face": true,[22m
+[32m-     "outside": true,[39m
+[31m+     "outside": false,[39m
+[2m      "slope": true,[22m
+[2m      "thick": true,[22m
+[2m    },[22m
+[2m    "scowl": {[22m
+[2m      "eye": true,[22m
+[33m@@ -21,10 +21,10 @@[39m
+[2m      "thick": true,[22m
+[2m    },[22m
+[2m    "sideEye": {[22m
+[2m      "eye": true,[22m
+[2m      "face": true,[22m
+[32m-     "outside": true,[39m
+[31m+     "outside": false,[39m
+[2m      "slope": true,[22m
+[2m      "thick": true,[22m
+[2m    },[22m
+[2m  }[22m
+
+[36m [2m❯[22m tests/faces.head.vince.test.ts:[2m579:20[22m[39m
+    [90m577|[39m         rows[name] = { eye: true, face: true, thick: Math.abs(thick - …
+    [90m578|[39m       }
+    [90m579|[39m       expect(rows).toEqual(Object.fromEntries(Object.keys(rows).map((k…
+    [90m   |[39m                    [31m^[39m
+    [90m580|[39m     });
+    [90m581|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/faces.head.vince.test.ts[2m > [22mVince's rough head, as shipped (public/assets/men/vince-head.rough.glb)[2m > [22mat every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead's B1718 (2), B1737 (1))
+[31m[1mAssertionError[22m: expected { …(11) } to deeply equal { …(11) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -7,11 +7,11 @@[39m
+[2m      "lowerTeeth": 0,[22m
+[2m      "upperTeeth": 0,[22m
+[2m    },[22m
+[2m    "0.2": {[22m
+[2m      "lowerTeeth": 0,[22m
+[32m-     "upperTeeth": 0,[39m
+[31m+     "upperTeeth": 2,[39m
+[2m    },[22m
+[2m    "0.3": {[22m
+[2m      "lowerTeeth": 0,[22m
+[2m      "upperTeeth": 0,[22m
+[2m    },[22m
+
+[36m [2m❯[22m tests/faces.head.vince.test.ts:[2m659:23[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/faces.head.vince.test.ts[2m > [22mVince's rough head, as shipped (public/assets/men/vince-head.rough.glb)[2m > [22mat every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's eye meets the head (lead's B3855 (2), in place of B1737 (2))
+[31m[1mAssertionError[22m: expected { '0.0': +0, '0.1': +0, …(9) } to deeply equal { '0.0': +0, '0.1': +0, …(9) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "0.0": 0,[22m
+[2m    "0.1": 0,[22m
+[2m    "0.2": 0,[22m
+[32m-   "0.3": 0,[39m
+[32m-   "0.4": 0,[39m
+[32m-   "0.5": 0,[39m
+[32m-   "0.6": 0,[39m
+[32m-   "0.7": 0,[39m
+[32m-   "0.8": 0,[39m
+[32m-   "0.9": 0,[39m
+[32m-   "1.0": 0,[39m
+[31m+   "0.3": 5,[39m
+[31m+   "0.4": 9,[39m
+[31m+   "0.5": 13,[39m
+[31m+   "0.6": 13,[39m
+[31m+   "0.7": 13,[39m
+[31m+   "0.8": 13,[39m
+[31m+   "0.9": 13,[39m
+[31m+   "1.0": 13,[39m
+[2m  }[22m
+
+[36m [2m❯[22m tests/faces.head.vince.test.ts:[2m713:20[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/scene.donnie.mouth-inside.test.ts[2m > [22mwhat fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture)[2m > [22mfilm: his lower row is no more than 0.58 as tall as his upper row in the middle third of his upper row (the copy of F3: 0.37 by the band, 0.46 by the reader ka7)
+[31m[1mAssertionError[22m: his lower row stands 12 px rows tall against his upper row's 19 (0.63): expected 0.631578947368421 to be less than or equal to 0.58[39m
+[36m [2m❯[22m tests/scene.donnie.mouth-inside.test.ts:[2m324:124[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[2m | [22m[1m[32m71 passed[39m[22m[90m (73)[39m
+[2m      Tests [22m [1m[31m7 failed[39m[22m[2m | [22m[1m[32m330 passed[39m[22m[2m | [22m[36m14 expected fail[39m[90m (351)[39m
+[2m   Start at [22m 16:29:44
+[2m   Duration [22m 312.46s[2m (transform 6.28s, setup 0ms, import 24.63s, tests 661.38s, environment 7ms)[22m
+
+JSON report written to /tmp/don/gate_donnie.json
+vitest exit 1
+9:34:56 AM
+GATEDONE wtJ 4afd7ee6e stray 0 9:37:47 AM

@@ -1,0 +1,7 @@
+The split of B5169 (2), written 9:25:17 AM MT before any build. The joined fit (/tmp/pit/line.fit.json, the tip's pipeline/mouth/fit/donnie.json) with my copy of the tool on the head's films between 657a61c8 and ecafd11e; the far film rows on 0750577ce under the cap; at most 2 far runs.
+Known: on 657a61c8 clause (b) at tick 40 reads 0 px; on ecafd11e 10 px.
+Run 1, the middle film first: e4ee031d (3e1e7bad7, after the steps 675c7a583 and 3e1e7bad7).
+- If it reads 0 px: the mover is after it (6027d941a's 33 added points, or the mouthLowerDown steps 52097c355, 92beef09e, 47ee8bddd). Run 2 on c79d6710 (6027d941a): 0 px names the mouthLowerDown steps; more than 0 names 6027d941a.
+- If it reads more than 0 px: the mover is 675c7a583 or 3e1e7bad7. Run 2 on e5d84f06 (675c7a583): 0 px names 3e1e7bad7; more than 0 names 675c7a583.
+A reading between 0 and 9 px is said as it reads. The mover's hash goes to Donnie's head and to the lead; the mend is his.
+Run 1's head: /tmp/pit/jm.film.glb sha256 313ed1042b94514f, built 9:38:50 AM from e4ee031d with the joined fit. Far run started 9:39:02 AM.

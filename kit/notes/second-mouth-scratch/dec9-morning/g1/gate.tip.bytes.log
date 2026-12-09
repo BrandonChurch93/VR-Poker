@@ -1,0 +1,51 @@
+
+ RUN  v4.1.12 /tmp/wtJ
+
+stdout | tests/pipeline.mouth.bytes.test.ts > the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it > donnie rough: built again from the head pair of 9deed3b5, the sha256 is the record's and the landed file's
+donnie rough: built 6d6ee6fb1cdd, the record 6d6ee6fb1cdd, the landed file 6d6ee6fb1cdd
+
+stdout | tests/pipeline.mouth.bytes.test.ts > the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it > donnie film: built again from the head pair of 9deed3b5, the sha256 is the record's and the landed file's
+donnie film: built db9ba1f1825a, the record db9ba1f1825a, the landed file db9ba1f1825a
+
+stdout | tests/pipeline.mouth.bytes.test.ts > the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it > sal rough: built again from the head pair of 7396dda5, the sha256 is the record's and the landed file's
+sal rough: built e9947cac015a, the record e9947cac015a, the landed file a25104b6fcfe
+
+stdout | tests/pipeline.mouth.bytes.test.ts > the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it > sal film: built again from the head pair of 7396dda5, the sha256 is the record's and the landed file's
+sal film: built 120129b402d5, the record 120129b402d5, the landed file 5356fb21a9c7
+
+ ❯  unit  tests/pipeline.mouth.bytes.test.ts (4 tests | 2 failed) 168001ms
+     ✓ donnie rough: built again from the head pair of 9deed3b5, the sha256 is the record's and the landed file's  6392ms
+     ✓ donnie film: built again from the head pair of 9deed3b5, the sha256 is the record's and the landed file's  55136ms
+     × sal rough: built again from the head pair of 7396dda5, the sha256 is the record's and the landed file's 18897ms
+     × sal film: built again from the head pair of 7396dda5, the sha256 is the record's and the landed file's 87574ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/pipeline.mouth.bytes.test.ts > the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it > sal rough: built again from the head pair of 7396dda5, the sha256 is the record's and the landed file's
+AssertionError: sal's landed rough file is what his fit builds: expected 'e9947cac015a56b8273123eb0056f75b7e12d…' to be 'a25104b6fcfe7a826bdc047ff6287a7fc4734…' // Object.is equality
+
+Expected: "a25104b6fcfe7a826bdc047ff6287a7fc4734a2a17c868cae6f0a95b5677bf8e"
+Received: "e9947cac015a56b8273123eb0056f75b7e12db1c74a22e1c514fedbe4b8a8434"
+
+ ❯ tests/pipeline.mouth.bytes.test.ts:78:94
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL   unit  tests/pipeline.mouth.bytes.test.ts > the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it > sal film: built again from the head pair of 7396dda5, the sha256 is the record's and the landed file's
+AssertionError: sal's landed film file is what his fit builds: expected '120129b402d5b89f1dbf34081126acfec8a47…' to be '5356fb21a9c7558ccd6438ff29f1dc0c291e8…' // Object.is equality
+
+Expected: "5356fb21a9c7558ccd6438ff29f1dc0c291e8e3065c57fcfdaee19ff20dd6583"
+Received: "120129b402d5b89f1dbf34081126acfec8a47c426d7241ff1ff9c0257054727c"
+
+ ❯ tests/pipeline.mouth.bytes.test.ts:78:94
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Start at  16:34:57
+   Duration  168.24s (transform 29ms, setup 0ms, import 44ms, tests 168.00s, environment 0ms)
+
