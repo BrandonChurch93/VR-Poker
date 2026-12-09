@@ -396,3 +396,41 @@ CASES=fold:1:1,fold:2:1 LAST=9): the sip's steps 6 and 7 out of a young idle 72.
 `gen_strip3.py` makes `zz.foldstrip3.test.ts` from zz.foldstrip (three ways by env PLAN: today, least, rise; steps
 4 to 11); `strip3_film.sh` draws film in six runs of four stills (the tool's own limit is 10 minutes);
 `compose_strip3.py` makes the sheet (0a74d544 on sheets/sal-wrist, not here).
+
+`why_hook.py` (man.ts: the name of the part a guard's call follows, and the mix read at its half) with
+`zz.foldwhy.test.ts` (B4791): what the guard reads on steps 8 and 12 with the table of zz.foldrise. MEASURED: the
+clip alone with that table on step 8: his wrist (203.5, 887.6, -470.9) mm, hand 12.6 mm from the wall on rough,
+10.7 mm on film. `run_e71.sh`: the seed 3 rows of scene.sal.body-wholestep on the join's e71f625f, a detached
+checkout.
+
+`gen_rise4.py` makes `zz.foldrise4.test.ts` (B4791, the third way: the rise begun on step 4). MEASURED with the
+table baked (FINAL=1), steps 4 to 11: 22.0 / 33.0 / 40.5 / 47.5 / 63.0 / 46.5 / 48.0 / 50.5 mm. The row's numbers
+on the clip alone: 0 missed on both tiers. The guard's calls on steps 0 to 11: variant 0: 0; variants 1 and 2: 1
+each, both tiers. The most any step 4 to 12 is longer than the file's: 13.5 mm at step 4. Even rises tried, mm a
+step as drawn, steps 4 and 8 over the file's: 10.0: 12.5 / 14.7; 10.5: 13.1 / 13.8; 11.0: 13.7 / 12.9; 11.5: 14.4
+/ 12.1; 12.0: 15.0 / 11.3. The table's making at the join: 2.372 ms rough, 1.727 ms film (one reading each). The
+sip's steps 6 and 7 out of a young idle (zz.sipstart as above): 72.3 and 79.0 mm (today 67.7 and 80.5).
+
+`mend_foldmove.py` (after mend_foldlift.py: a move in the felt's plane for each step of the table, a two-bone solve
+about his shoulder), `grow_hook.py` (sip.ts: the guard's cylinder wider by a switch) and `gen_move.py`, which makes
+`zz.foldmove.test.ts` (B4807, the fourth way; ALL=1 tries every move, FINAL=1 reads the baked table). MEASURED on
+step 8, away from the axis by (-0.574, -0.819): the guard's calls as it is / with its cylinder 1 mm wider: 0 to 2
+mm: 1 / 1; 3 and 4 mm: 0 / 1; 5 to 12 mm: 0 / 0. With 5 mm baked (x -2.9, z -4.1 mm): calls on steps 0 to 11: 0
+on the three variants, both tiers; the most any step 4 to 12 is longer than the file's: 14.8 mm at step 8; the
+row's numbers on the clip alone: 0 missed; on the pose as drawn: rough step 8 hand 7.0 mm (today 4.2), film step 8
+1.0 mm (today 4.9) and step 9 6.4 mm (today 2.4). The table's making: 2.330 ms rough, 1.915 ms film. The sip's
+steps 6 and 7: 72.3 and 79.0 mm. With step 8's lift at 67.0 mm in place of 63.0 (one reading): film's step 8 hand
+4.9 mm, rough's 10.9 mm, 0 calls, and step 8 16.7 mm longer than the file's.
+
+`gen_strip4.py` makes `zz.foldstrip4.test.ts` (steps 6 to 13 from the seat, today and the fourth way);
+`strip4_all.sh` draws rough in one run and film in four runs of four stills; `compose_strip4.py` makes the sheet
+(55692e76 on sheets/sal-wrist, not here).
+
+`layers_hook.py` (man.ts: switches that leave out the look on his body, the shoulders' turn and the breath) and
+`gen_layers.py`, which makes `zz.foldlayers.test.ts` (B4822 (3)): step 8 of variants 1 and 2, both tiers, the
+fourth way baked. MEASURED, rough / film, the hand from the wall: the clip alone 14.7 / 10.7 mm; after the mix
+with the idle before (the fold's share 0.978) 12.2 / 6.3; after the breath's rise on his chest (-5.24 mm) 7.0 /
+1.0, as drawn. The look, the shoulders' turn (0.00 degrees), the half's shed, the hold's correction and the
+standing glass's guard move the hand 0.0 mm. The two tiers' bones are 0.00 mm apart; the nearest drawn point is
+92.0 mm over the felt on rough and 86.0 mm on film. `glass_glb.py` reads the drawn glass out of the two
+table_props files: 85.0 mm tall and 78.0 mm across x on both; across z 76.8 mm rough, 78.0 mm film.
