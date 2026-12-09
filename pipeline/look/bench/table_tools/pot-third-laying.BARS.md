@@ -38,7 +38,8 @@ on which that many lie in the pot and all of them are at rest. Seen from straigh
    pieces, taken from 0 to 90 degrees, is 60 or more.
 4. The box 1.6 to 2.1 broad. The box about all the outlines along the room's x and z; its broader side over
    one long edge of a stack (134 mm) is 1.6 to 2.1, which is 214.4 to 281.4 mm.
-5. 0 pairs of stacks in one another. The road of row (6) of tests/table.potlay (the first builder's c73fa9d3):
+5. 0 pairs of stacks in one another. The road of row (6) of tests/table.potlay (a row of the closed
+   trial 3172ea94, not on the line):
    two outlines over one another in plan by more than 0.05 mm and in height by more than 0.05 mm.
 6. No stack at rest lifted in a tick. The road of row (4) of the same file, over the whole night: a pot stack
    at rest does not change its place from one tick to the next.
@@ -137,8 +138,8 @@ Rows (none is touched before the lead's word; each is seen red first):
 - tests/table.potfree, lines 97 and 76: the table's.
 - tests/table.steady-alloc, lines 1072 and 1209: the table's.
 - tests/table.layout, lines 203 and 217, unless the antes keep 6.0 mm from the ranking card: the table's.
-- tests/table.potlay, rows (4) and (6), the roads of bars 5 and 6: the first builder's file, on his c73fa9d3
-  and not on the line. A row for bar 7 is new and goes in a file of my own.
+- tests/table.potlay, rows (4) and (6), the roads of bars 5 and 6: rows of the closed trial 3172ea94, not on
+  the line (the first builder's word, 12:58 PM MT). A row for bar 7 is new and goes in a file of my own.
 - tests/hands.betpile-men, 1 row: the hands' owner's. I do not touch it; he is told the number.
 - tests/men.moneyhand and tests/men.moneyfar, if a man's hand carries a roll: the men's builder's.
 - tests/table.throwman line 1040 is the line's own red (Donnie's head) and is not of this trial.
