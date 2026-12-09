@@ -1,0 +1,38 @@
+ONE READ, NO BUILD: WHY THE POT'S PUSH TO SAL FALLS 42 mm ACROSS THE ASHTRAY.
+table_builder_twenty, Dec 9, 2026. The lead's B5337 (6). No bar, no build.
+
+THE ROAD. The line's tree e7f5dc47e7924beb1ebb36baf521b3757c7fcd5a, 0 changes, 0 zz before and after; seed 2,
+night.first, the made-up player, rough tier, the three men's real givers, drawn on every tick, ticks 15655 to
+15700; tool zz_wadin.test.ts.txt (on this branch, c8260051). Height is the drawn middle of a bundle above the
+floor; a bundle is 6 mm tall; the felt is at 740 mm. Headset: UNKNOWN.
+
+THE CAUSE, STATED from the code and then MEASURED.
+  money.ts potTo (lines 277 to 314) gives every piece of the pot ONE landing place in the winner's piles
+  (pileAt) and sends it there by startPath. handsteps.ts goAt (line 253) draws that way as ONE STRAIGHT LINE
+  from where the piece lay to where it lands: across, along and HEIGHT all by the same share of the way, the
+  share slowing to the end. Nothing lifts it, nothing goes round what stands between, and the height is not
+  kept apart from the level way. So a bundle that lay tenth deep in the heap (740 + 9 x 6 + 3 = 797 mm) and
+  lands third in a pile (740 + 2 x 6 + 3 = 755 mm) falls 42 mm evenly over its whole level way, and the
+  ashtray (138 mm across, its top at 770 mm, at (-152, 182) mm) stands on the line between the heap and
+  Sal's piles. The 42 mm is the heap's depth less the pile's depth; it is not a fall of its own.
+
+MEASURED, the push of ticks 15666 on, all 34 bundles of the pot:
+  every one goes a straight line: the share of the way across, along and in height differ by 0.008 at the most;
+  heights before: 743 to 809 mm (first to twelfth in the heap); after: 755 mm (19 bundles) or 761 mm (15);
+  the change of height: from 54 mm down (stack.Vince.7, 809 to 755) to 18 mm UP (stack.Donnie.12, 743 to 761);
+    42 mm down on 5 (stack.Donnie.4, Donnie.7, Vince.4, Vince.9, Vince.11); 3 bundles rise, 1 stays level;
+  level way 349.1 to 529.5 mm, in 14 to 21 ticks;
+  IN THE ASHTRAY: 34 of 34 bundles, 216 bundle-ticks, the deepest 14.98 mm (stack.You.12), corners inside up
+    to 4 of 8; stack.Donnie.4 itself on one tick only (15671) by 2.88 mm, one corner;
+  IN THE PLAYER'S ROLL (roll.You.0): 27 of 34 bundles, 186 bundle-ticks, the deepest 26.70 mm.
+  stack.Donnie.4 tick by tick, drawn (x, height, z) mm: 15665 (-91.8, 797.0, 18.0); 15666 (-121.5, 791.6, 53.7);
+    15668 (-174.8, 781.9, 117.9); 15671 (-239.3, 770.1, 195.6); 15675 (-296.7, 759.7, 264.7);
+    15680 (-322.3, 755.0, 295.5). Steps 46.82 mm, then 3.23 mm less each tick.
+
+A FIND BESIDE IT, MEASURED: all 34 drawn bundles first move on the SAME tick, 15666. The code's words are "the
+highest first", 3 ticks apart (delayTicks k x 3). Why the drawn way does not keep the 3 ticks: UNKNOWN, not read.
+
+WHAT WOULD END IT, in words only (no build, the lead's to rule): the height kept apart from the level way (stay
+at the heap's layer or over the tallest thing on the line, come down at the end), or a way round the ashtray and
+the roll, or landing places whose line from the middle misses them. Each is a new way of going and would need
+its bars first.
