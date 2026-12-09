@@ -1,0 +1,263 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/hold_opening_by_points.py",
+ "toolSha256": "80419320e86cebeb9322bfaebacefabf007db836b93fd0e5d55d426ae64a0da7",
+ "says": "B4327 (2): the three lots of the next sheet, read by points before any print; a reader, it lays no bar",
+ "faces": {
+  "hold": {
+   "mouthSmileLeft": 0.75,
+   "mouthSmileRight": 0.75,
+   "cheekSquintLeft": 0.5,
+   "cheekSquintRight": 0.5,
+   "mouthLowerDownLeft": 0.4,
+   "mouthLowerDownRight": 0.4
+  },
+  "peak": {
+   "jawOpen": 0.6,
+   "mouthSmileLeft": 1,
+   "mouthSmileRight": 1,
+   "cheekSquintLeft": 0.75,
+   "cheekSquintRight": 0.75,
+   "mouthLowerDownLeft": 1,
+   "mouthLowerDownRight": 1,
+   "mouthUpperUpLeft": 0.25,
+   "mouthUpperUpRight": 0.25
+  }
+ },
+ "theHoldAsTheJoinsTipLaysIt": {
+  "joinsCommit": "01cede1a",
+  "holdsJawOpen": 0.0,
+  "holdsMouthUpperUp": 0.0,
+  "shapes": {
+   "mouthSmileLeft": 0.75,
+   "mouthSmileRight": 0.75,
+   "cheekSquintLeft": 0.5,
+   "cheekSquintRight": 0.5,
+   "mouthLowerDownLeft": 0.4,
+   "mouthLowerDownRight": 0.4
+  },
+  "pulseThatKeepsThePeak": {
+   "jawOpen": 0.6,
+   "mouthSmileLeft": 0.25,
+   "mouthSmileRight": 0.25,
+   "cheekSquintLeft": 0.25,
+   "cheekSquintRight": 0.25,
+   "mouthLowerDownLeft": 0.6,
+   "mouthLowerDownRight": 0.6,
+   "mouthUpperUpLeft": 0.25,
+   "mouthUpperUpRight": 0.25
+  }
+ },
+ "faceXMm": 0,
+ "lots": {
+  "jaw_0.30_lift_0.18": {
+   "holdsJawOpen": 0.3,
+   "holdsMouthUpperUp": 0.18,
+   "shapes": {
+    "mouthSmileLeft": 0.75,
+    "mouthSmileRight": 0.75,
+    "cheekSquintLeft": 0.5,
+    "cheekSquintRight": 0.5,
+    "mouthLowerDownLeft": 0.4,
+    "mouthLowerDownRight": 0.4,
+    "jawOpen": 0.3,
+    "mouthUpperUpLeft": 0.18,
+    "mouthUpperUpRight": 0.18
+   },
+   "pulseThatKeepsThePeak": {
+    "jawOpen": 0.3,
+    "mouthSmileLeft": 0.25,
+    "mouthSmileRight": 0.25,
+    "cheekSquintLeft": 0.25,
+    "cheekSquintRight": 0.25,
+    "mouthLowerDownLeft": 0.6,
+    "mouthLowerDownRight": 0.6,
+    "mouthUpperUpLeft": 0.07,
+    "mouthUpperUpRight": 0.07
+   }
+  },
+  "jaw_0.45_lift_0.20": {
+   "holdsJawOpen": 0.45,
+   "holdsMouthUpperUp": 0.2,
+   "shapes": {
+    "mouthSmileLeft": 0.75,
+    "mouthSmileRight": 0.75,
+    "cheekSquintLeft": 0.5,
+    "cheekSquintRight": 0.5,
+    "mouthLowerDownLeft": 0.4,
+    "mouthLowerDownRight": 0.4,
+    "jawOpen": 0.45,
+    "mouthUpperUpLeft": 0.2,
+    "mouthUpperUpRight": 0.2
+   },
+   "pulseThatKeepsThePeak": {
+    "jawOpen": 0.15,
+    "mouthSmileLeft": 0.25,
+    "mouthSmileRight": 0.25,
+    "cheekSquintLeft": 0.25,
+    "cheekSquintRight": 0.25,
+    "mouthLowerDownLeft": 0.6,
+    "mouthLowerDownRight": 0.6,
+    "mouthUpperUpLeft": 0.05,
+    "mouthUpperUpRight": 0.05
+   }
+  },
+  "jaw_0.60_lift_0.22": {
+   "holdsJawOpen": 0.6,
+   "holdsMouthUpperUp": 0.22,
+   "shapes": {
+    "mouthSmileLeft": 0.75,
+    "mouthSmileRight": 0.75,
+    "cheekSquintLeft": 0.5,
+    "cheekSquintRight": 0.5,
+    "mouthLowerDownLeft": 0.4,
+    "mouthLowerDownRight": 0.4,
+    "jawOpen": 0.6,
+    "mouthUpperUpLeft": 0.22,
+    "mouthUpperUpRight": 0.22
+   },
+   "pulseThatKeepsThePeak": {
+    "jawOpen": 0.0,
+    "mouthSmileLeft": 0.25,
+    "mouthSmileRight": 0.25,
+    "cheekSquintLeft": 0.25,
+    "cheekSquintRight": 0.25,
+    "mouthLowerDownLeft": 0.6,
+    "mouthLowerDownRight": 0.6,
+    "mouthUpperUpLeft": 0.03,
+    "mouthUpperUpRight": 0.03
+   }
+  }
+ },
+ "checkout": {
+  "commit": "c6b481b9682d290422fd7146a3b6d184e2458179",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "heads": {
+  "film": {
+   "file": "w7.n.film.glb",
+   "sha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+   "bytes": 7733064,
+   "tier": "film",
+   "theHoldAsTheJoinsTipLaysIt": {
+    "upperTeethsFootYMm": -91.29,
+    "lowerTeethsTopYMm": -95.3,
+    "lowerLipsTopYMm": -89.83,
+    "lowerLipsPoint": 1689,
+    "upperLipsFootYMm": -84.38,
+    "upperLipsPoint": 4351,
+    "openingUnderTheUpperTeethMm": -1.46,
+    "lowerTeethOverTheLowerLipMm": -5.47,
+    "upperTeethBareUnderTheLipMm": 6.91
+   },
+   "thePeak": {
+    "upperTeethsFootYMm": -91.29,
+    "lowerTeethsTopYMm": -113.83,
+    "lowerLipsTopYMm": -119.42,
+    "lowerLipsPoint": 1689,
+    "upperLipsFootYMm": -81.31,
+    "upperLipsPoint": 3943,
+    "openingUnderTheUpperTeethMm": 22.54,
+    "lowerTeethOverTheLowerLipMm": 5.59,
+    "upperTeethBareUnderTheLipMm": 9.98
+   },
+   "lots": {
+    "jaw_0.30_lift_0.18": {
+     "upperTeethsFootYMm": -91.29,
+     "lowerTeethsTopYMm": -101.53,
+     "lowerLipsTopYMm": -102.01,
+     "lowerLipsPoint": 1689,
+     "upperLipsFootYMm": -82.24,
+     "upperLipsPoint": 4351,
+     "openingUnderTheUpperTeethMm": 10.24,
+     "lowerTeethOverTheLowerLipMm": 0.48,
+     "upperTeethBareUnderTheLipMm": 9.05
+    },
+    "jaw_0.45_lift_0.20": {
+     "upperTeethsFootYMm": -91.29,
+     "lowerTeethsTopYMm": -104.64,
+     "lowerLipsTopYMm": -108.15,
+     "lowerLipsPoint": 1689,
+     "upperLipsFootYMm": -82.17,
+     "upperLipsPoint": 4351,
+     "openingUnderTheUpperTeethMm": 13.35,
+     "lowerTeethOverTheLowerLipMm": 3.5,
+     "upperTeethBareUnderTheLipMm": 9.12
+    },
+    "jaw_0.60_lift_0.22": {
+     "upperTeethsFootYMm": -91.29,
+     "lowerTeethsTopYMm": -107.76,
+     "lowerLipsTopYMm": -114.28,
+     "lowerLipsPoint": 1689,
+     "upperLipsFootYMm": -82.1,
+     "upperLipsPoint": 4351,
+     "openingUnderTheUpperTeethMm": 16.47,
+     "lowerTeethOverTheLowerLipMm": 6.52,
+     "upperTeethBareUnderTheLipMm": 9.18
+    }
+   }
+  },
+  "rough": {
+   "file": "w7.n.rough.glb",
+   "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+   "bytes": 3489212,
+   "tier": "rough",
+   "theHoldAsTheJoinsTipLaysIt": {
+    "upperTeethsFootYMm": -90.79,
+    "lowerTeethsTopYMm": -95.37,
+    "lowerLipsTopYMm": -90.61,
+    "lowerLipsPoint": 2781,
+    "upperLipsFootYMm": -83.98,
+    "upperLipsPoint": 979,
+    "openingUnderTheUpperTeethMm": -0.17,
+    "lowerTeethOverTheLowerLipMm": -4.75,
+    "upperTeethBareUnderTheLipMm": 6.81
+   },
+   "thePeak": {
+    "upperTeethsFootYMm": -90.79,
+    "lowerTeethsTopYMm": -113.97,
+    "lowerLipsTopYMm": -118.66,
+    "lowerLipsPoint": 487,
+    "upperLipsFootYMm": -80.16,
+    "upperLipsPoint": 979,
+    "openingUnderTheUpperTeethMm": 23.18,
+    "lowerTeethOverTheLowerLipMm": 4.7,
+    "upperTeethBareUnderTheLipMm": 10.63
+   },
+   "lots": {
+    "jaw_0.30_lift_0.18": {
+     "upperTeethsFootYMm": -90.79,
+     "lowerTeethsTopYMm": -101.2,
+     "lowerLipsTopYMm": -101.48,
+     "lowerLipsPoint": 487,
+     "upperLipsFootYMm": -82.14,
+     "upperLipsPoint": 979,
+     "openingUnderTheUpperTeethMm": 10.41,
+     "lowerTeethOverTheLowerLipMm": 0.28,
+     "upperTeethBareUnderTheLipMm": 8.64
+    },
+    "jaw_0.45_lift_0.20": {
+     "upperTeethsFootYMm": -90.79,
+     "lowerTeethsTopYMm": -104.12,
+     "lowerLipsTopYMm": -107.43,
+     "lowerLipsPoint": 487,
+     "upperLipsFootYMm": -82.25,
+     "upperLipsPoint": 979,
+     "openingUnderTheUpperTeethMm": 13.33,
+     "lowerTeethOverTheLowerLipMm": 3.32,
+     "upperTeethBareUnderTheLipMm": 8.53
+    },
+    "jaw_0.60_lift_0.22": {
+     "upperTeethsFootYMm": -90.79,
+     "lowerTeethsTopYMm": -107.03,
+     "lowerLipsTopYMm": -113.39,
+     "lowerLipsPoint": 487,
+     "upperLipsFootYMm": -82.36,
+     "upperLipsPoint": 979,
+     "openingUnderTheUpperTeethMm": 16.24,
+     "lowerTeethOverTheLowerLipMm": 6.36,
+     "upperTeethBareUnderTheLipMm": 8.42
+    }
+   }
+  }
+ }
+}
