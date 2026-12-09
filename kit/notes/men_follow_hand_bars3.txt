@@ -1,0 +1,72 @@
+THE FOLLOW, THIRD FORM: bars as words, written Wed Dec  9 14:07:31 MST 2026 (Mountain Time), before any build and before any draw.
+(the lead's B5241 (3), B5309 (2) and (3): both numbers laid from the FILE's wrist; the forecast laid on the quantity the build moves.)
+No file of the game is changed by this commit. No build is made before the lead's word; then ONE trial.
+
+WHY A THIRD FORM
+The second form (scratch/generated_men_builder-follow-trial2 041a1329; bars kit/notes/men_follow_hand_bars2.txt on fad26ff6) is
+CLOSED by its bar G1: asked 6 drawn steps of 6.9 to 7.3 mm, built 8.53, 8.53, 8.53, 7.42, 15.28, 7.63 mm (MEASURED), 6 of 6 over.
+The cause, now MEASURED by the read (kit/notes/men_follow_hand_read3.txt on scratch/generated_men_builder-follow-read3 179a0c08):
+that forecast was laid on the DRAWN wrist's way (43.4 mm in 6 steps), the build retimed the FILE's wrist (51.19 mm) and left the
+reach's own lift over the felt on the tick it was on. The same arithmetic as below, run for the second form, gives 8.54, 8.54,
+8.54, 7.41, 15.27, 7.63 mm: the built numbers within 0.02 mm. G1 is not moved and stays NOT MET for that form.
+
+WHAT THE READ FOUND AT THIS PLACE (Vince's ante since tick 3,540, seed 2, rough, clip vince.action.push-a-bet.3, let go 3,576)
+- The FILE's wrist on the 6 steps after the let go: 0.00, 0.00, 6.84, 16.42, 18.62, 9.31 mm = 51.19 mm. It stands 2 steps.
+- The DRAWN wrist on those steps: 0.00, 0.00, 6.84, 12.59, 16.00, 7.92 mm = 43.35 mm. It is the file's on the first three; on the
+  4th to 6th the reach keeps it over the felt (drawn less file 9.05, 28.36, 37.76 mm, upward).
+- The wad goes 168.25, 116.48, 64.71, 14.56 mm on the first four of them and is at rest from tick 3,592.
+
+THE THIRD FORM, in words
+Where the clip's own wrist stands (a step under REACH.stillM, 4 mm) on one of the first two steps after the last let go of a move
+that takes a stack: let n be 6 (fewer where the clip's wrist stands again from the third step on, or where the reach's ease ends
+before), and L the length of the FILE's wrist's way from the let go's step to the step n after it. On the step j after the let
+go (0 < j < n) the wrist the body solves for is the reach's OWN wanted wrist (the file's with the reach's lift over the felt, as
+it is drawn today on each whole step) read at the point of that way that lies j * L / n along the FILE's way: between two whole
+steps, the straight line between their two wanted wrists. On the let go's step and from step n on the wrist is as today.
+The difference from the second form is one thing: the lift goes with the place on the way, not with the tick.
+The hand's turn and the fingers are the clip's own step's. The giver's hold (holdAt), the let go, the wad's way and every stack
+are not written in. Built over src/scenes/men/reach.ts b9b655fe (the join's; the shove trial aa526493 is NOT under it), on a
+branch of my own over 02b28626, named to no one.
+
+FORECAST (arithmetic alone, from the read's print out.h19n.txt, places to 0.1 mm; scratch/generated_men_builder-workfiles
+3cea0dc3, follow3/; script fc3.py is added to that branch with these bars). No build.
+- NUMBER ONE, on the quantity the build moves: the point on the FILE's way. L = 51.19 mm, n = 6: it goes 8.53 mm of the file's
+  way on each of the 6 steps (8.53, 17.06, 25.60, 34.13, 42.66, 51.19 mm from the let go's place).
+- NUMBER TWO, what is drawn of it: the wrist's 6 drawn steps after the let go 7.96, 6.57, 6.53, 7.34, 7.33, 7.24 mm (42.97 mm;
+  today 0.00, 0.00, 6.84, 12.59, 16.00, 7.92). The wrist is ahead of today's on those steps by 7.96, 14.09, 14.34, 9.35, 0.68, 0.00 mm.
+- Against G1's old 6.9 to 7.3 mm: 1 of the 6 forecast steps lies inside (7.24); 7.96 is over by 0.66, 6.57 and 6.53 are under by
+  0.33 and 0.37, 7.34 and 7.33 are over by 0.04 and 0.03. Said before the build: this form does not meet G1's numbers either.
+- Donnie's ante since 3,512: his file's wrist does not stand after the let go (7.11, 7.38, 5.42, 5.37, 2.39 mm): the form does
+  NOTHING on it. His wad going beside a hand that goes 8 mm a step stays as it is.
+
+BARS (numbers not moved after a build or a draw)
+K1. Vince's ante of seed 2: the file's way from the let go's step to the 6th after it reads 51.19 mm within 0.05 mm, n reads 6,
+    and the point on the file's way goes 8.43 to 8.63 mm on each of the 6 steps (8.53 within 0.1).
+K2. The same ante, the wrist's 6 DRAWN steps after the let go, each within 0.30 mm of its forecast: 7.66 to 8.26, 6.27 to 6.87,
+    6.23 to 6.83, 7.04 to 7.64, 7.03 to 7.63, 6.94 to 7.54 mm. (0.30: the print's places are read to 0.1 mm.)
+K3. Vince: drawn steps of the wrist under 4 mm among the first two after the let go: 0 (today 2).
+K4. The wrist on every drawn step up to and with the let go's, and from the 6th after it on, against the same tree without the
+    change: the same within 0.05 mm, both men, every tick of the print (3,140 to 16,397).
+K5. The wad and every stack: every drawn place on every tick of the print the same as without the change (0.00 mm).
+K6. Donnie: every drawn step of his wrist in the print the same within 0.05 mm.
+K7. No step of a wrist over 60 mm: tests/men.wrists60 and tests/men.moneyhand whole, the row that fell the first form among them
+    with its largest step printed against 54.4 mm; tests/men.reach lines 112 and 115 at 0; the six reach rows are not written in.
+K8. 0 pins moved: the whole of tests/men and the scenes' rows as on the merge of 02b28626 with the join's top cc321ab3 (gate g33,
+    MEASURED: 73 files, 592 rows: 565 passed, 25 expected fail, 2 failed, RED BY NAME, tests/men.pacestep Vince sip.1 and sip.2).
+    A pin that moves closes the form by name.
+
+NOT BARRED, READ AND MAILED (the form's cost; UNKNOWN before the run)
+E1. The way after the let go is the clip's way BACK toward his pile (its second pass with no wad): the form has the hand leave
+    at once, it does not have it go with the wad. On those steps the wad goes 168 and 116 mm a step, the hand 6.5 to 8.0 mm.
+    Whether an eye reads that as the stand gone is UNKNOWN; a strip by lot through the clerk only if K1 to K8 are met.
+E2. The count of the read's part (B) (fingers' vertices inside a standing stack's box on a push action) with and without the
+    form, by man, night and part; today Vince seed 2: 450 of 695 drawn steps, after the last let go 179. The form brings the
+    hand over his pile up to 2 steps sooner; which way the count goes is not forecast.
+E3. Where a later start cuts the push's clip on one of the 5 retimed steps the wrist is up to 14.34 mm from today's, so the
+    step into the next clip may be longer or shorter by as much. Read in K7's rows; no bar moved for it.
+E4. The turn and the fingers are not retimed (as in the second form).
+E5. Other push clips and grabs: which have a stand after the last let go, their n and L, printed by clip after the build.
+E6. The clip's second pass itself (steps 12 to 20: the pushing move made again with no wad, 8 drawn steps after the wad is at
+    rest) is NOT touched by this form. It is the clip of two grabs on my NOT MET list.
+E7. The jump of 55.73 mm on the let go's step (the drawn wrist goes back onto the file in one step; shove tree 53.05) and the
+    ride against the wad's way (-5.52 to -9.31 mm a step) are NOT touched by this form.
