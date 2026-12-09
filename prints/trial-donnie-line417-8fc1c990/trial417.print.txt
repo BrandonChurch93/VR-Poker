@@ -1,0 +1,87 @@
+THE TRIAL'S ONE CHANGE (a scratch copy of src/scenes/donnie/built/man.ts at 8fc1c990, never in the file): line 416, in paceBeforeOf's branch 'if (!exact)'
+416c416,420
+<           const at = Math.min(lookTickBefore(st), lookTickBefore({ actionSince: cameIn.since, lookSince: st.lookSince }));
+---
+>           const at0 = Math.min(lookTickBefore(st), lookTickBefore({ actionSince: cameIn.since, lookSince: st.lookSince }));
+>           // THE TRIAL (scratch only, B5223 (b)): joined smooth the read's tick is taken at his body's last whole step of then
+>           let from417 = -Infinity;
+>           for (const sn of [st.actionSince, cameIn.since, ...(st.befores ?? []).map((x) => x.since), ...(st.beforesLong ?? []).map((x) => x.since)]) if (sn <= at0 && sn > from417) from417 = sn;
+>           const at = man.stepped || from417 === -Infinity ? at0 : at0 - sinceBodyStep(at0, from417, k);
+418c422
+---
+
+RUN (MEASURED): on clean 8fc1c9908f1bf8c9c91203e0f50a52bfa0dd1823, tsc exit 0, 3 passed of 3, 754 s. A count, not a proof.
+
+TRIAL 417 Donnie | LISTREAD THE LIST READ (763 items, from public/audio/manifest.json on disk): 627 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 627 lines handed to the captions, 597 kept.
+T seed 2 | Donnie, rough, his reach made | ticks 0 to 71631: 71632 drawn on the three (steps = the file as it is joined in steps; smooth = the file as it is joined smooth; trial = the trial's copy joined smooth)
+T seed 2 | the trial's line 417: 12344 reads | the read's tick moved back on 516 (most 3 ticks) | the step's start taken from: this action 132, the action before 10588, a start under it 1624, none in the slice 0
+T seed 2 | line 417 | reads: steps 12344, smooth 12344 | steps against smooth: the answer apart on 232 ticks in 2 runs, most 0.015392 rad (tick 21704), runs begin 21704 (laugh), 48108 (idle)
+T seed 2 | line 417 | reads: steps 12344, trial 12344 | steps against trial: the answer apart on 0 ticks in 0 runs
+T seed 2 | line 417 | reads: smooth 12344, trial 12344 | smooth against trial: the answer apart on 232 ticks in 2 runs, most 0.015392 rad (tick 21704), runs begin 21704 (laugh), 48108 (idle)
+T seed 2 | line 434 | reads: steps 66088, smooth 66088 | steps against smooth: the answer apart on 0 ticks in 0 runs
+T seed 2 | line 434 | reads: steps 66088, trial 66088 | steps against trial: the answer apart on 0 ticks in 0 runs
+T seed 2 | line 434 | reads: smooth 66088, trial 66088 | smooth against trial: the answer apart on 0 ticks in 0 runs
+T seed 2 | line 472 | reads: steps 0, smooth 0 | steps against smooth: the answer apart on 0 ticks in 0 runs
+T seed 2 | line 472 | reads: steps 0, trial 0 | steps against trial: the answer apart on 0 ticks in 0 runs
+T seed 2 | line 472 | reads: smooth 0, trial 0 | smooth against trial: the answer apart on 0 ticks in 0 runs
+T seed 2 | line 514 | reads: steps 0, smooth 0 | steps against smooth: the answer apart on 0 ticks in 0 runs
+T seed 2 | line 514 | reads: steps 0, trial 0 | steps against trial: the answer apart on 0 ticks in 0 runs
+T seed 2 | line 514 | reads: smooth 0, trial 0 | smooth against trial: the answer apart on 0 ticks in 0 runs
+T seed 2 | line 635 walk known | reads: steps 0, smooth 0 | steps against smooth: the answer apart on 0 ticks in 0 runs
+T seed 2 | line 635 walk known | reads: steps 0, trial 0 | steps against trial: the answer apart on 0 ticks in 0 runs
+T seed 2 | line 635 walk known | reads: smooth 0, trial 0 | smooth against trial: the answer apart on 0 ticks in 0 runs
+T seed 2 | line 635 else | reads: steps 948, smooth 948 | steps against smooth: the answer apart on 0 ticks in 0 runs
+T seed 2 | line 635 else | reads: steps 948, trial 948 | steps against trial: the answer apart on 0 ticks in 0 runs
+T seed 2 | line 635 else | reads: smooth 948, trial 948 | smooth against trial: the answer apart on 0 ticks in 0 runs
+T seed 2 | DRAWN | steps against smooth: the shoulders' yaw apart on 0 ticks in 0 runs | pace.before apart on 0 ticks in 0 runs
+T seed 2 | DRAWN | steps against trial: the shoulders' yaw apart on 0 ticks in 0 runs | pace.before apart on 0 ticks in 0 runs
+T seed 2 | DRAWN | smooth against trial: the shoulders' yaw apart on 0 ticks in 0 runs | pace.before apart on 0 ticks in 0 runs
+T seed 2 | DRAWN, every bone (51), its own turn and place | trial against smooth: apart (over 1e-9) on 0 ticks
+T seed 1987 | Donnie, rough, his reach made | ticks 0 to 122308: 122309 drawn on the three (steps = the file as it is joined in steps; smooth = the file as it is joined smooth; trial = the trial's copy joined smooth)
+T seed 1987 | the trial's line 417: 23184 reads | the read's tick moved back on 884 (most 3 ticks) | the step's start taken from: this action 132, the action before 20012, a start under it 3040, none in the slice 0
+T seed 1987 | line 417 | reads: steps 23184, smooth 23184 | steps against smooth: the answer apart on 100 ticks in 1 runs, most 0.003877 rad (tick 118624), runs begin 118624 (lean back)
+T seed 1987 | line 417 | reads: steps 23184, trial 23184 | steps against trial: the answer apart on 0 ticks in 0 runs
+T seed 1987 | line 417 | reads: smooth 23184, trial 23184 | smooth against trial: the answer apart on 100 ticks in 1 runs, most 0.003877 rad (tick 118624), runs begin 118624 (lean back)
+T seed 1987 | line 434 | reads: steps 122217, smooth 122217 | steps against smooth: the answer apart on 0 ticks in 0 runs
+T seed 1987 | line 434 | reads: steps 122217, trial 122217 | steps against trial: the answer apart on 0 ticks in 0 runs
+T seed 1987 | line 434 | reads: smooth 122217, trial 122217 | smooth against trial: the answer apart on 0 ticks in 0 runs
+T seed 1987 | line 472 | reads: steps 132, smooth 132 | steps against smooth: the answer apart on 0 ticks in 0 runs
+T seed 1987 | line 472 | reads: steps 132, trial 132 | steps against trial: the answer apart on 0 ticks in 0 runs
+T seed 1987 | line 472 | reads: smooth 132, trial 132 | smooth against trial: the answer apart on 0 ticks in 0 runs
+T seed 1987 | line 514 | reads: steps 288, smooth 288 | steps against smooth: the answer apart on 0 ticks in 0 runs
+T seed 1987 | line 514 | reads: steps 288, trial 288 | steps against trial: the answer apart on 0 ticks in 0 runs
+T seed 1987 | line 514 | reads: smooth 288, trial 288 | smooth against trial: the answer apart on 0 ticks in 0 runs
+T seed 1987 | line 635 walk known | reads: steps 0, smooth 0 | steps against smooth: the answer apart on 0 ticks in 0 runs
+T seed 1987 | line 635 walk known | reads: steps 0, trial 0 | steps against trial: the answer apart on 0 ticks in 0 runs
+T seed 1987 | line 635 walk known | reads: smooth 0, trial 0 | smooth against trial: the answer apart on 0 ticks in 0 runs
+T seed 1987 | line 635 else | reads: steps 1824, smooth 1824 | steps against smooth: the answer apart on 20 ticks in 1 runs, most 0.000515 rad (tick 51908), runs begin 51908 (ante)
+T seed 1987 | line 635 else | reads: steps 1824, trial 1824 | steps against trial: the answer apart on 20 ticks in 1 runs, most 0.000515 rad (tick 51908), runs begin 51908 (ante)
+T seed 1987 | line 635 else | reads: smooth 1824, trial 1824 | smooth against trial: the answer apart on 0 ticks in 0 runs
+T seed 1987 | DRAWN | steps against smooth: the shoulders' yaw apart on 0 ticks in 0 runs | pace.before apart on 0 ticks in 0 runs
+T seed 1987 | DRAWN | steps against trial: the shoulders' yaw apart on 0 ticks in 0 runs | pace.before apart on 0 ticks in 0 runs
+T seed 1987 | DRAWN | smooth against trial: the shoulders' yaw apart on 0 ticks in 0 runs | pace.before apart on 0 ticks in 0 runs
+T seed 1987 | DRAWN, every bone (51), its own turn and place | trial against smooth: apart (over 1e-9) on 0 ticks
+T seed 3 | Donnie, rough, his reach made | ticks 0 to 102169: 102170 drawn on the three (steps = the file as it is joined in steps; smooth = the file as it is joined smooth; trial = the trial's copy joined smooth)
+T seed 3 | the trial's line 417: 21040 reads | the read's tick moved back on 820 (most 3 ticks) | the step's start taken from: this action 132, the action before 18704, a start under it 2204, none in the slice 0
+T seed 3 | line 417 | reads: steps 21040, smooth 21040 | steps against smooth: the answer apart on 0 ticks in 0 runs
+T seed 3 | line 417 | reads: steps 21040, trial 21040 | steps against trial: the answer apart on 0 ticks in 0 runs
+T seed 3 | line 417 | reads: smooth 21040, trial 21040 | smooth against trial: the answer apart on 0 ticks in 0 runs
+T seed 3 | line 434 | reads: steps 102268, smooth 102268 | steps against smooth: the answer apart on 0 ticks in 0 runs
+T seed 3 | line 434 | reads: steps 102268, trial 102268 | steps against trial: the answer apart on 0 ticks in 0 runs
+T seed 3 | line 434 | reads: smooth 102268, trial 102268 | smooth against trial: the answer apart on 0 ticks in 0 runs
+T seed 3 | line 472 | reads: steps 252, smooth 252 | steps against smooth: the answer apart on 0 ticks in 0 runs
+T seed 3 | line 472 | reads: steps 252, trial 252 | steps against trial: the answer apart on 0 ticks in 0 runs
+T seed 3 | line 472 | reads: smooth 252, trial 252 | smooth against trial: the answer apart on 0 ticks in 0 runs
+T seed 3 | line 514 | reads: steps 928, smooth 928 | steps against smooth: the answer apart on 0 ticks in 0 runs
+T seed 3 | line 514 | reads: steps 928, trial 928 | steps against trial: the answer apart on 0 ticks in 0 runs
+T seed 3 | line 514 | reads: smooth 928, trial 928 | smooth against trial: the answer apart on 0 ticks in 0 runs
+T seed 3 | line 635 walk known | reads: steps 0, smooth 0 | steps against smooth: the answer apart on 0 ticks in 0 runs
+T seed 3 | line 635 walk known | reads: steps 0, trial 0 | steps against trial: the answer apart on 0 ticks in 0 runs
+T seed 3 | line 635 walk known | reads: smooth 0, trial 0 | smooth against trial: the answer apart on 0 ticks in 0 runs
+T seed 3 | line 635 else | reads: steps 1524, smooth 1524 | steps against smooth: the answer apart on 0 ticks in 0 runs
+T seed 3 | line 635 else | reads: steps 1524, trial 1524 | steps against trial: the answer apart on 0 ticks in 0 runs
+T seed 3 | line 635 else | reads: smooth 1524, trial 1524 | smooth against trial: the answer apart on 0 ticks in 0 runs
+T seed 3 | DRAWN | steps against smooth: the shoulders' yaw apart on 0 ticks in 0 runs | pace.before apart on 0 ticks in 0 runs
+T seed 3 | DRAWN | steps against trial: the shoulders' yaw apart on 0 ticks in 0 runs | pace.before apart on 0 ticks in 0 runs
+T seed 3 | DRAWN | smooth against trial: the shoulders' yaw apart on 0 ticks in 0 runs | pace.before apart on 0 ticks in 0 runs
+T seed 3 | DRAWN, every bone (51), its own turn and place | trial against smooth: apart (over 1e-9) on 0 ticks
