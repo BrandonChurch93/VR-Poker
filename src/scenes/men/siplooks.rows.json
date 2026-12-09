@@ -2,7 +2,7 @@
  "about": "Made by `npx tsx src/scenes/men/siplooks.tool.ts [--tier film|rough] --write`. Do not edit by hand. A COUNT, NOT A PROOF: over walked nights (the engine alone, startNight night.first, autoplay, the sound's list read; not the night tool's night), for every sip that ran, the look's shoulders' yaw in degrees at the sip's first drawn step, the look's own yaw farthest from 0 on any step where some of it is on (the sip's share put back), and the glass hand's points more than 2 mm inside his standing glass up to the grab. One row a night in `nights`.",
  "list": {
   "file": "public/audio/manifest.json",
-  "sha256": "764e44d73663152c52678bd84499f0e73fa9a14673acc4cea131bace18d6c446"
+  "sha256": "bc50e88a3afeac2dd5b2301fecd6fa8ffcace8b0ac6d6fbbf0ec003d90c1df89"
  },
  "counts": [
   {
@@ -24,7 +24,7 @@
     9,
     10
    ],
-   "sips": 81,
+   "sips": 77,
    "yawAtFirstStep": {
     "least": -4.51,
     "most": 1.08
@@ -71,14 +71,14 @@
     },
     {
      "seed": 3,
-     "ticks": 101846,
-     "sips": 7,
+     "ticks": 101810,
+     "sips": 3,
      "yawAtFirstStep": {
       "least": 0,
       "most": 1.08
      },
      "lookOwnYawInsideASip": {
-      "least": -16.02,
+      "least": -14.98,
       "most": 1.08
      },
      "sipsWhereTheLookOwnYawPasses12": 2,
@@ -87,7 +87,7 @@
     },
     {
      "seed": 4,
-     "ticks": 133486,
+     "ticks": 133450,
      "sips": 14,
      "yawAtFirstStep": {
       "least": -4.51,
@@ -119,7 +119,7 @@
     },
     {
      "seed": 6,
-     "ticks": 101269,
+     "ticks": 101239,
      "sips": 12,
      "yawAtFirstStep": {
       "least": -4.51,
@@ -151,7 +151,7 @@
     },
     {
      "seed": 8,
-     "ticks": 110166,
+     "ticks": 110126,
      "sips": 8,
      "yawAtFirstStep": {
       "least": -4.51,
@@ -218,7 +218,7 @@
     9,
     10
    ],
-   "sips": 205,
+   "sips": 202,
    "yawAtFirstStep": {
     "least": -0.78,
     "most": 5.73
@@ -265,7 +265,7 @@
     },
     {
      "seed": 3,
-     "ticks": 101846,
+     "ticks": 101810,
      "sips": 28,
      "yawAtFirstStep": {
       "least": -0.66,
@@ -281,7 +281,7 @@
     },
     {
      "seed": 4,
-     "ticks": 133486,
+     "ticks": 133450,
      "sips": 24,
      "yawAtFirstStep": {
       "least": -0.47,
@@ -313,15 +313,15 @@
     },
     {
      "seed": 6,
-     "ticks": 101269,
-     "sips": 22,
+     "ticks": 101239,
+     "sips": 19,
      "yawAtFirstStep": {
       "least": -0.47,
       "most": 5.64
      },
      "lookOwnYawInsideASip": {
       "least": -0.47,
-      "most": 7.84
+      "most": 7.62
      },
      "sipsWhereTheLookOwnYawPasses12": 0,
      "sipsWithAHandPointInTheStandingGlass": 0,
@@ -345,7 +345,7 @@
     },
     {
      "seed": 8,
-     "ticks": 110166,
+     "ticks": 110126,
      "sips": 18,
      "yawAtFirstStep": {
       "least": -0.47,
