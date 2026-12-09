@@ -1,0 +1,13 @@
+the grade by rows, a read of the held stills (today's, grade [0.38, 0.84, 1.11]) and the measuring stills (grade line set back to [0.54, 0.76, 0.86]); q = 100 (R - G) / (R + G + B), mean of the px q; no draw
+film, today, 11 middle columns x 637..647: rows 6 over .. 1 under the line's row y 366: 9.4, 8.9, 9.6, 11.5, 14.7, 16.8, 20.9, 14.7; rise on rows 3, 2, 1 over against 6 over: +2.1, +5.3, +7.5
+film, today, 28 columns x 624..651: rows 6 over .. 1 under the line's row y 366: 9.4, 9.6, 10.6, 12.9, 15.7, 18.6, 17.6, 13.2; rise on rows 3, 2, 1 over against 6 over: +3.4, +6.2, +9.2
+film, set back, 11 middle columns x 637..647: rows 6 over .. 1 under the line's row y 366: 16.3, 15.6, 16.6, 19.8, 25.4, 28.5, 33.6, 22.3; rise on rows 3, 2, 1 over against 6 over: +3.6, +9.1, +12.3
+film, set back, 28 columns x 624..651: rows 6 over .. 1 under the line's row y 366: 16.5, 17.1, 18.8, 22.5, 26.9, 30.5, 28.0, 20.2; rise on rows 3, 2, 1 over against 6 over: +5.9, +10.3, +14.0
+rough, today, 11 middle columns x 637..647: rows 6 over .. 1 under the line's row y 365: 9.0, 8.4, 8.8, 10.5, 12.9, 15.0, 18.1, 17.6; rise on rows 3, 2, 1 over against 6 over: +1.5, +3.8, +6.0
+rough, today, 28 columns x 624..651: rows 6 over .. 1 under the line's row y 365: 9.4, 9.1, 9.6, 11.2, 13.5, 16.4, 19.2, 15.6; rise on rows 3, 2, 1 over against 6 over: +1.8, +4.2, +7.0
+rough, set back, 11 middle columns x 637..647: rows 6 over .. 1 under the line's row y 365: 15.6, 14.3, 15.1, 18.1, 22.4, 25.4, 30.2, 27.4; rise on rows 3, 2, 1 over against 6 over: +2.5, +6.8, +9.8
+rough, set back, 28 columns x 624..651: rows 6 over .. 1 under the line's row y 365: 16.2, 15.8, 16.7, 19.6, 23.5, 27.6, 30.9, 23.7; rise on rows 3, 2, 1 over against 6 over: +3.4, +7.3, +11.4
+film, today, the reader's own rows over the 28 columns: skin q over middle 12, peak q over middle 14, peak less skin middle 3, least -4, columns where it is under 2 (as printed, whole numbers) 12; columns with no upper lip 12
+film, set back, the reader's own rows over the 28 columns: skin q over middle 20, peak q over middle 25, peak less skin middle 6, least -7, columns where it is under 2 (as printed, whole numbers) 7; columns with no upper lip 9
+rough, today, the reader's own rows over the 28 columns: skin q over middle 12, peak q over middle 14, peak less skin middle 2, least -4, columns where it is under 2 (as printed, whole numbers) 14; columns with no upper lip 18
+rough, set back, the reader's own rows over the 28 columns: skin q over middle 21, peak q over middle 25, peak less skin middle 4, least -5, columns where it is under 2 (as printed, whole numbers) 10; columns with no upper lip 11
