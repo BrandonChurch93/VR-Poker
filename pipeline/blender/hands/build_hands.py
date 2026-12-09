@@ -468,8 +468,15 @@ CUFF_RIBS_ALONG = 128.0
 CUFF_WEAVE_UNDER_V = 0.196
 
 
+# The room past the sleeve's far row on the rough sheet is made from the pictures as they stand with this off
+# (far_room_pictures): there the weave runs on as the sleeve's.
+CUFF_WEAVE_TURNED = True
+
+
 def cuff_weave_place(us, vs, vv):
     """Where the weave is read for the texels at (us, vs): where they lie on the sleeve, turned on the cuff's rows."""
+    if not CUFF_WEAVE_TURNED:
+        return us, vs
     cuff = vv < CUFF_WEAVE_UNDER_V
     return np.where(cuff, -us * (CUFF_RIBS_ROUND / 120.0), us), np.where(cuff, vs * (CUFF_RIBS_ALONG / TWILL_RIBS_V), vs)
 
@@ -1042,6 +1049,44 @@ def _shine(ior, level):
     return srgb, strength
 
 
+def far_room_pictures(level):
+    """
+    The denim's three pictures as they stand with the cuff's rows woven as the sleeve is, for the room past the
+    sleeve's far row on the rough sheet (_sheet_far_room). They are written beside the tier's own, in far_room/.
+    """
+    global TEX_DIR, CUFF_WEAVE_TURNED
+    keep = TEX_DIR
+    TEX_DIR = os.path.join(keep, "far_room")
+    os.makedirs(TEX_DIR, exist_ok=True)
+    CUFF_WEAVE_TURNED = False
+    try:
+        paths = generate_textures(level)
+    finally:
+        TEX_DIR = keep
+        CUFF_WEAVE_TURNED = True
+    return {k: paths[k] for k in ("denim_color", "denim_rough", "denim_normal")}
+
+
+def _sheet_far_room(sheet, src, where, change=None, rows_in=0):
+    """
+    Lays `src` into the room past the far row (v 1) of a picture's place on the sheet, and into the picture's last
+    `rows_in` rows before it, and nowhere else.
+
+    The denim's picture comes round, so _sheet_fill puts its first rows into that room: the cuff's rows, whose weave
+    is turned a quarter against the sleeve's. A read at the sleeve's far ring took them, and from the seat a 1 px
+    line of the cuff's weave stood across the sleeve there (tests/hands.sleeve-far-room.test.ts). `src` is the same
+    picture with the cuff's rows woven as the sleeve is, so the room carries the sleeve's weave on.
+
+    The bend picture's far row is made from the heights on both sides of it, so it too held the cuff's turned ribs:
+    `rows_in` = 1 takes that one row from `src` as well.
+    """
+    x0, y0, w, h = where
+    pad = ROUGH_SHEET_PAD + rows_in
+    whole = np.zeros_like(sheet)
+    _sheet_fill(whole, src, where, (1.0, 1.0), change)
+    sheet[y0 + h - pad:y0 + h, x0:x0 + w, :] = whole[y0 + h - pad:y0 + h, x0:x0 + w, :]
+
+
 def generate_rough_sheet(tex_paths):
     """
     The four pictures of the rough tier's one material, from the parts' own pictures and numbers (make_materials):
@@ -1052,11 +1097,13 @@ def generate_rough_sheet(tex_paths):
     A = ROUGH_SHEET_AT
     rgb = lambda k: read_png(tex_paths[k])[..., :3]
     one = lambda k: read_png(tex_paths[k])[..., :1]
+    far_room = far_room_pictures("rough")
 
     colour = np.zeros((H, W, 3))
     colour[...] = _hex_srgb("#808080")
     _sheet_fill(colour, rgb("clay_color"), A["clay"], (1.4, 1.4))
     _sheet_fill(colour, rgb("denim_color"), A["cuff"], (1.0, 1.0))
+    _sheet_far_room(colour, read_png(far_room["denim_color"])[..., :3], A["cuff"])
     _sheet_fill(colour, rgb("leather_color"), A["strap"], (2.0, 1.0))
     _sheet_fill(colour, rgb("nail_color"), A["nails"], (1.0, 1.0))
     _sheet_flat(colour, A["button"], _hex_srgb(BUTTON_COLOUR))
@@ -1068,6 +1115,7 @@ def generate_rough_sheet(tex_paths):
     rough_of = lambda got: np.concatenate([np.ones_like(got), got, np.zeros_like(got)], axis=2)
     _sheet_fill(orm, one("clay_rough"), A["clay"], (1.4, 1.4), rough_of)
     _sheet_fill(orm, one("denim_rough"), A["cuff"], (1.0, 1.0), rough_of)
+    _sheet_far_room(orm, read_png(far_room["denim_rough"])[..., :1], A["cuff"], rough_of)
     _sheet_flat(orm, A["strap"], (1.0, 0.62, 0.0))
     _sheet_flat(orm, A["nails"], (1.0, 0.88, 0.0))
     _sheet_flat(orm, A["button"], (1.0, BUTTON_ROUGH, BUTTON_METAL))
@@ -1085,6 +1133,7 @@ def generate_rough_sheet(tex_paths):
     normal[...] = (0.0, 0.0, 1.0)
     _sheet_fill(normal, rgb("clay_normal"), A["clay"], (1.4, 1.4), bend(0.20))
     _sheet_fill(normal, rgb("denim_normal"), A["cuff"], (1.0, 1.0), bend(0.95))
+    _sheet_far_room(normal, read_png(far_room["denim_normal"])[..., :3], A["cuff"], bend(0.95), rows_in=1)
     _sheet_fill(normal, rgb("leather_normal"), A["strap"], (2.0, 1.0), bend(0.65))
     normal = normal / np.maximum(1e-9, np.linalg.norm(normal, axis=2, keepdims=True))
     normal = normal * 0.5 + 0.5
