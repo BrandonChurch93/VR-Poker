@@ -1,0 +1,22 @@
+import { openPage } from "/home/user/workspace/VR-Poker/tools/lib/page.mjs";
+const { page, close } = await openPage({ width: 320, height: 180, tier: "rough", seed: 2, query: { preset: "night.first" } });
+try {
+  await page.evaluate(() => void window.vrPoker.reset(2, "night.first"));
+  await page.evaluate(() => window.vrPoker.ready);
+  console.log("autoplay", await page.evaluate(() => window.vrPoker.setAutoplay(true)));
+  const out = await page.evaluate(() => {
+    const rows = [];
+    let last = "";
+    for (let i = 0; i < 9000; i++) {
+      window.vrPoker.step(1);
+      const w = window.vrPoker.state();
+      const c = w.things.list.filter((t) => t.kind === "card" && t.data.seat === "Sal" && typeof t.data.fanUp === "number");
+      const key = `${w.men.Sal.action}|${c.length}`;
+      if (key !== last) rows.push(`${w.tick} ${key} ${c.map((t) => t.data.spot + ":" + t.data.fanUp).join(",")}`);
+      last = key;
+    }
+    return rows;
+  });
+  console.log(out.slice(0, 60).join("\n"));
+} finally { await close(); }
+process.exit(0);

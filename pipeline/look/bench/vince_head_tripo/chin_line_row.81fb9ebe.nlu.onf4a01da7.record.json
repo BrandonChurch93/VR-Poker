@@ -1,0 +1,517 @@
+{
+ "what": "The climb from the dark under the lower lip to the chin's light at the laugh's still against the copy's (the readers of the laugh's sheet m279, both: \"the chin's light band begins at a sharp line ... about 0.50 of W long. In the copy the chin's light comes on softly with no line\"; and MEASURED there at the middle: the climb takes 0.068 of the width in the copy, 0.043 to 0.053 in the cells).  The opening, the width and the middle column are read as lower_lip_row.py reads them, on the pair's paint and on the copy. In each column from \"fromShare\" to \"toShare\" of the width beside the middle (the stick's side is left out past \"toShare\"), from the row under the opening's lowest px, the Lum of \"rowsShareOfTheWidth\" of the width's rows downward, smoothed over 3 rows: the dark floor is the least within \"floorWithinShare\" of the width after \"skipRows\", the chin's light the greatest after it; a column whose climb between the two is under \"leastClimbLum\" is left out. Read in each column: the rows the climb takes from a tenth to nine tenths of its way, over the width (theClimbsRows); and the steepest step between two rows of the still's own Lum (not smoothed) on that way, as a share of the climb, times the width (theSteepestStep: how many times the whole climb would fit into the width at that step). The row gives the median over the columns. Bars: theClimbsRows at least the copy's own and theSteepestStep at most the copy's own, both read here the same way. Writes \"zero +changes\" only when git status is empty. ",
+ "commit": "81fb9ebedd8353b956092cf5cd28e7e1fed08d14",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "reads": {
+  "fromShare": -0.17,
+  "toShare": 0.17,
+  "rowsShareOfTheWidth": 0.45,
+  "floorWithinShare": 0.3,
+  "skipRows": 3,
+  "leastClimbLum": 20
+ },
+ "theCopy": {
+  "widthPx": 196,
+  "middleColumn": 606,
+  "columnsRead": 67,
+  "theClimbLumMedian": 88.4,
+  "theClimbsRowsPxMedian": 15.0,
+  "theClimbsRowsOverTheWidth": 0.0765,
+  "theSteepestStepLumMedian": 11.6,
+  "theSteepestStepLumGreatest": 19.8,
+  "theSteepestStep": 26.7,
+  "theFloorsRowMedian": 623.0,
+  "theChinsLightRowMedian": 654.0,
+  "byColumn": [
+   [
+    573,
+    621,
+    652,
+    91.2,
+    15,
+    13.7
+   ],
+   [
+    578,
+    621,
+    653,
+    93.4,
+    14,
+    10.2
+   ],
+   [
+    583,
+    622,
+    653,
+    91.2,
+    13,
+    13.4
+   ],
+   [
+    588,
+    623,
+    651,
+    91.9,
+    12,
+    14.2
+   ],
+   [
+    593,
+    623,
+    651,
+    92.1,
+    13,
+    11.5
+   ],
+   [
+    598,
+    624,
+    655,
+    92.6,
+    14,
+    12.9
+   ],
+   [
+    603,
+    623,
+    655,
+    90.8,
+    14,
+    16.4
+   ],
+   [
+    608,
+    628,
+    656,
+    86.8,
+    13,
+    11.2
+   ],
+   [
+    613,
+    626,
+    655,
+    85.7,
+    15,
+    11.0
+   ],
+   [
+    618,
+    625,
+    649,
+    84.0,
+    13,
+    11.0
+   ],
+   [
+    623,
+    621,
+    656,
+    76.9,
+    18,
+    8.9
+   ],
+   [
+    628,
+    620,
+    655,
+    71.3,
+    16,
+    11.6
+   ],
+   [
+    633,
+    619,
+    651,
+    76.5,
+    15,
+    8.7
+   ],
+   [
+    638,
+    617,
+    650,
+    79.4,
+    17,
+    12.2
+   ]
+  ]
+ },
+ "tiers": {
+  "film": {
+   "widthPx": 305,
+   "middleColumn": 126,
+   "columnsRead": 105,
+   "theClimbLumMedian": 105.5,
+   "theClimbsRowsPxMedian": 29.0,
+   "theClimbsRowsOverTheWidth": 0.0951,
+   "theSteepestStepLumMedian": 12.2,
+   "theSteepestStepLumGreatest": 19.3,
+   "theSteepestStep": 35.7,
+   "theFloorsRowMedian": 241.0,
+   "theChinsLightRowMedian": 296.0,
+   "byColumn": [
+    [
+     74,
+     233,
+     290,
+     98.5,
+     39,
+     7.6
+    ],
+    [
+     79,
+     234,
+     293,
+     99.0,
+     37,
+     9.8
+    ],
+    [
+     84,
+     235,
+     292,
+     102.6,
+     36,
+     11.5
+    ],
+    [
+     89,
+     237,
+     295,
+     105.8,
+     35,
+     13.7
+    ],
+    [
+     94,
+     238,
+     297,
+     106.1,
+     35,
+     11.1
+    ],
+    [
+     99,
+     239,
+     295,
+     107.0,
+     32,
+     9.6
+    ],
+    [
+     104,
+     240,
+     296,
+     107.8,
+     30,
+     17.4
+    ],
+    [
+     109,
+     240,
+     297,
+     109.2,
+     29,
+     14.1
+    ],
+    [
+     114,
+     241,
+     278,
+     109.4,
+     29,
+     9.9
+    ],
+    [
+     119,
+     242,
+     283,
+     108.5,
+     28,
+     14.5
+    ],
+    [
+     124,
+     242,
+     278,
+     108.6,
+     16,
+     10.9
+    ],
+    [
+     129,
+     242,
+     283,
+     108.2,
+     15,
+     11.8
+    ],
+    [
+     134,
+     242,
+     282,
+     109.0,
+     17,
+     13.4
+    ],
+    [
+     139,
+     242,
+     281,
+     107.3,
+     29,
+     10.0
+    ],
+    [
+     144,
+     242,
+     305,
+     105.0,
+     28,
+     11.5
+    ],
+    [
+     149,
+     242,
+     306,
+     103.7,
+     29,
+     11.3
+    ],
+    [
+     154,
+     242,
+     305,
+     101.7,
+     18,
+     12.1
+    ],
+    [
+     159,
+     242,
+     307,
+     101.1,
+     21,
+     11.5
+    ],
+    [
+     164,
+     241,
+     308,
+     101.1,
+     14,
+     13.1
+    ],
+    [
+     169,
+     241,
+     307,
+     100.6,
+     29,
+     12.4
+    ],
+    [
+     174,
+     240,
+     308,
+     101.2,
+     36,
+     16.6
+    ]
+   ]
+  },
+  "rough": {
+   "widthPx": 301,
+   "middleColumn": 127,
+   "columnsRead": 103,
+   "theClimbLumMedian": 127.2,
+   "theClimbsRowsPxMedian": 24.0,
+   "theClimbsRowsOverTheWidth": 0.0797,
+   "theSteepestStepLumMedian": 18.2,
+   "theSteepestStepLumGreatest": 30.8,
+   "theSteepestStep": 43.7,
+   "theFloorsRowMedian": 241.0,
+   "theChinsLightRowMedian": 295.0,
+   "byColumn": [
+    [
+     76,
+     233,
+     291,
+     133.3,
+     32,
+     12.5
+    ],
+    [
+     81,
+     235,
+     293,
+     133.7,
+     30,
+     17.7
+    ],
+    [
+     86,
+     237,
+     293,
+     134.3,
+     27,
+     18.4
+    ],
+    [
+     91,
+     238,
+     294,
+     133.2,
+     26,
+     21.1
+    ],
+    [
+     96,
+     239,
+     296,
+     133.5,
+     22,
+     13.9
+    ],
+    [
+     101,
+     239,
+     293,
+     133.6,
+     23,
+     11.9
+    ],
+    [
+     106,
+     240,
+     296,
+     133.4,
+     20,
+     23.1
+    ],
+    [
+     111,
+     241,
+     295,
+     131.3,
+     20,
+     13.5
+    ],
+    [
+     116,
+     242,
+     284,
+     129.0,
+     20,
+     13.3
+    ],
+    [
+     121,
+     242,
+     291,
+     128.0,
+     18,
+     18.7
+    ],
+    [
+     126,
+     242,
+     290,
+     127.2,
+     18,
+     15.9
+    ],
+    [
+     131,
+     243,
+     282,
+     126.2,
+     17,
+     19.2
+    ],
+    [
+     136,
+     243,
+     281,
+     124.5,
+     22,
+     13.4
+    ],
+    [
+     141,
+     243,
+     303,
+     122.6,
+     23,
+     16.4
+    ],
+    [
+     146,
+     243,
+     304,
+     121.0,
+     23,
+     22.3
+    ],
+    [
+     151,
+     243,
+     305,
+     120.1,
+     28,
+     20.9
+    ],
+    [
+     156,
+     243,
+     305,
+     118.6,
+     29,
+     17.6
+    ],
+    [
+     161,
+     242,
+     306,
+     118.6,
+     32,
+     18.1
+    ],
+    [
+     166,
+     241,
+     308,
+     117.9,
+     33,
+     21.6
+    ],
+    [
+     171,
+     241,
+     308,
+     117.1,
+     33,
+     22.6
+    ],
+    [
+     176,
+     240,
+     306,
+     116.9,
+     34,
+     28.6
+    ]
+   ]
+  }
+ },
+ "bars": {
+  "theClimbsRowsOverTheWidthAtLeast": 0.0765,
+  "theSteepestStepAtMost": 26.7
+ },
+ "met": {
+  "film": false,
+  "rough": false
+ }
+}

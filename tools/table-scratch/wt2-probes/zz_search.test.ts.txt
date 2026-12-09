@@ -1,0 +1,61 @@
+import { it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx, type Thing, type Vec3, type World } from "../src/core/world";
+import { HAND, SEATS, SEAT_NAMES, cardOfThing, dealHands, deckCards, system } from "../src/scenes/table";
+
+const clock = clockNumbers();
+const HALF: Vec3 = [0.1, 0.125, 0.11];
+const run = (kind: "glass" | "keys", from: Vec3, heads: boolean, dealt: boolean) => {
+  const world: World = emptyWorld(config, config.seed);
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+  if (heads) (world.men.Vince as any).headDrawn = { p: [-0.563, 1.283, 0], q: [0, 0, 0, 1], halfM: HALF, radiusM: HALF[0] };
+  system.init(world, ctx);
+  let tick = 0;
+  const go = (n = 1) => { for (let i = 0; i < n; i++, tick++) { world.tick = tick; system.step(world, stillInputs(tick, config), tick, ctx); } };
+  go(3);
+  if (dealt) {
+    const deck = deckCards(world.things).reverse().map(cardOfThing);
+    const hands = Object.fromEntries(SEAT_NAMES.map((seat, s) => [seat, [0, 1, 2, 3, 4].map((n) => deck[n * SEAT_NAMES.length + s])])) as any;
+    go(dealHands(world.things, hands, SEAT_NAMES, 0, clock, 1 / clock.tickHz) + 2);
+  }
+  const t = world.things.list.find((g) => g.kind === kind && (kind !== "glass" || g.owner === "You")) as Thing;
+  const o = HAND.gripOffset;
+  world.hands.right.wrist = { p: [from[0] - o[0], from[1] - o[1], from[2] - o[2]], q: [0, 0, 0, 1] };
+  world.hands.right.pinch = 1;
+  world.hands.right.holds = t.id;
+  go(20);
+  world.hands.right.pinch = 0;
+  world.hands.right.holds = null;
+  const G = ((globalThis as any).__fg ??= { calls: 0, build: 0, walk: 0, cells: 0, onfelt: 0, gaps: 0, free: 0, mays: 0, mayMs: 0, blockers: 0, rings: 0, looks: 0, gapCalls: 0, sure: 0, ends: 0, who: {} });
+  const c0 = G.calls;
+  const t0 = performance.now();
+  go(1);
+  const ms = performance.now() - t0;
+  return { ms, calls: G.calls - c0 };
+};
+it("where the search's time goes", () => {
+  let turn = 0;
+  const out: string[] = [];
+  for (const [kind, heads, dealt] of [["glass", true, true], ["glass", true, true]] as ["glass" | "keys", boolean, boolean][]) {
+    turn++;
+    for (let warm = 0; warm < 2; warm++) {
+      (globalThis as any).__fg = { calls: 0, build: 0, walk: 0, cells: 0, onfelt: 0, gaps: 0, free: 0, mays: 0, mayMs: 0, blockers: 0, rings: 0, looks: 0, gapCalls: 0, sure: 0, ends: 0, who: {} };
+      const all: number[] = [];
+      const withCall: number[] = [];
+      let n = 0;
+      for (let ix = -5; ix <= 5; ix++) for (let iz = -5; iz <= 5; iz++) {
+        const x = ix * 0.1, z = iz * 0.1;
+        if (Math.hypot(x, z) > 0.55) continue;
+        n++;
+        const r = run(kind, [x, 1.05, z], heads, dealt);
+        all.push(r.ms);
+        if (r.calls > 0) withCall.push(r.ms);
+      }
+      const G = (globalThis as any).__fg;
+      const med = (a: number[]) => (a.length ? [...a].sort((p, q) => p - q)[Math.floor(a.length / 2)]!.toFixed(2) : "-");
+      if (warm) out.push(`${kind}, heads ${heads}, dealt ${dealt}: ${n} places; let-go tick median ${med(all)} ms, slowest ${Math.max(...all).toFixed(2)}; ${withCall.length} places call the search (their tick median ${med(withCall)}, slowest ${withCall.length ? Math.max(...withCall).toFixed(2) : "-"}); ${G.calls} calls: a call ${(G.walk / Math.max(1, G.calls)).toFixed(3)} ms; ends ${G.ends}`);
+    }
+  }
+  console.log("ZZQ\n" + out.join("\n"));
+}, 600000);

@@ -164,6 +164,13 @@ export const faceAt = (input: FaceInput): Face => {
   // normally, and ease smoothly to LAUGH_DOWN_HEAD_PITCH_CAP_BY_MAN[man] (-2.0 deg for Sal) over the laugh window so no
   // drawn step snaps > 0.30 rad while the laugh's peak pose remains untouched.
   const laughActive = laughSoundActive || Boolean(input.body?.laugh) || world.men[man]?.action === "laugh";
+  const wmCap = world.men[man];
+  const cutLaughStop =
+    !laughActive &&
+    Boolean(wmCap?.cut && wmCap.cutOf?.action === "laugh") &&
+    typeof wmCap.actionSince === "number" &&
+    tick >= wmCap.actionSince &&
+    tick < wmCap.actionSince + LAUGH_PITCH_CAP_EASE_TICKS;
   if (input.seat) {
     const sf = input.seat.forward;
     const bodyDownPitch = Math.atan2(-sf[1], Math.hypot(sf[0], sf[2]));
@@ -193,6 +200,12 @@ export const faceAt = (input: FaceInput): Face => {
       if (winUntil > winSince) {
         laughEase = laughEnvelope(tick, winSince, winUntil, LAUGH_PITCH_CAP_EASE_TICKS);
       }
+    } else if (cutLaughStop && wmCap) {
+      // B4405 (a): When a laugh is cut early before its ease window begins (e.g. F1.04 beat stop),
+      // ease the down-head-pitch cap out over LAUGH_PITCH_CAP_EASE_TICKS from the stop tick so
+      // face.head.pitch does not snap back in a single step.
+      const u = (tick - wmCap.actionSince) / LAUGH_PITCH_CAP_EASE_TICKS;
+      laughEase = 1 - u * u * (3 - 2 * u);
     }
     // Keep the head-bone pitch cap constant across the 4-tick puppet step [tick, tick + per - 1]
     // even when a spoken line's B2125 (4) 15 Hz grid is offset from the puppet step, using the
@@ -206,7 +219,7 @@ export const faceAt = (input: FaceInput): Face => {
       const liveJaw = (rest.jawOpen ?? 0) + (adds.jawOpen ?? 0);
       capJaw = Math.max(liveJaw, j0, j1);
     }
-    const capDeg = downHeadPitchCapDeg(man, capJaw, laughActive, laughEase);
+    const capDeg = downHeadPitchCapDeg(man, capJaw, laughActive || cutLaughStop, laughEase);
     const maxDown = capDeg * RAD - bodyDownPitch;
     if (capDeg < MAX_DOWN_HEAD_PITCH_DEG) {
       if (pitch > maxDown) pitch = maxDown;

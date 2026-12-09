@@ -77,6 +77,12 @@ for (const px of [512, 1024]) {
 }
 
 // 2. Dartboard x 2 tiers (256 rough, 512 film)
+// For the next reader of the flat files (the lead's B4364 (2), Dec 8, 2026; a comment only, no code moved):
+// dartboard.256.webp and dartboard.512.webp are the board as drawn flipped top to bottom, and not flipped
+// left to right. The maker's first row is the board's foot and the rows are written here as they are, while
+// a WebP's first row is its top. So in the file alone the top group's 2 reads as a 5; on the board it is a
+// 2. MEASURED on the 512 file, Dec 8: with the file flipped top to bottom the top group's first digit
+// matches the 2's glyph in 34 of 35 cells (the 5's in 18); as stored it matches the 5's in 28, the 2's in 24.
 for (const tier of ["rough", "film"] as const) {
   const size = tier === "rough" ? 256 : 512;
   const file = `dartboard.${size}.webp`;

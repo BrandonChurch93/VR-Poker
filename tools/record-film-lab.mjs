@@ -4,12 +4,11 @@
 // hashes of every film asset and light-setting file they depend on.
 // Run outside `npm test`:
 //   node tools/record-film-lab.mjs
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { frozenSite, serveDirs } from "./lib/frozen.mjs";
 import { launch } from "./lib/browser.mjs";
 
 const ROOT = process.cwd();
@@ -69,9 +68,48 @@ for (const relPath of TRACKED_INPUTS) {
 }
 
 const workDir = mkdtempSync(join(tmpdir(), "b2230-film-record-"));
-const site = await frozenSite();
-const served = await serveDirs([site.dir, site.publicDir]);
+const port = 4810 + Math.floor(Math.random() * 150);
+const srv = spawn(
+  join(ROOT, "node_modules/.bin/vite"),
+  ["--host", "127.0.0.1", "--port", String(port), "--strictPort", "--bypass-lock"],
+  { cwd: ROOT, stdio: "ignore", detached: true },
+);
+let ready = false;
+for (let i = 0; i < 150; i++) {
+  try {
+    const r = await fetch(`http://127.0.0.1:${port}/`);
+    if (r.ok) {
+      ready = true;
+      break;
+    }
+  } catch {
+    // waiting for Vite dev server
+  }
+  await new Promise((r) => setTimeout(r, 250));
+}
+if (!ready) throw new Error(`Vite server did not start on port ${port}`);
+const served = {
+  address: `http://127.0.0.1:${port}/`,
+  close: async () => {
+    if (srv.pid) {
+      try {
+        process.kill(-srv.pid);
+      } catch {
+        // already exited
+      }
+    }
+  },
+};
 const { browser, page } = await launch({ width: 1280, height: 720 });
+await page.route("**/src/world/lights.ts*", async (route) => {
+  const resp = await route.fetch();
+  let body = await resp.text();
+  body = body.replaceAll(
+    "while (rootObj.parent) rootObj = rootObj.parent;",
+    "while (rootObj.parent) rootObj = rootObj.parent; window.__WORLD_ROOT = rootObj; window.__THREE_REF = THREE;",
+  );
+  await route.fulfill({ response: resp, body });
+});
 
 try {
   const sampleSalLab = async (tier) => {
@@ -142,18 +180,77 @@ try {
     waitUntil: "domcontentloaded",
   });
   await page.waitForFunction(() => "vrPoker" in window, null, { timeout: 60000 });
-  const handDataUrl = await page.evaluate(async () => {
-    const api = window.vrPoker;
+  const { handDataUrl, cuffMaskDataUrl } = await page.evaluate(async () => {
+    const win = window;
+    const api = win.vrPoker;
     await api.ready;
     api.step(30);
-    return api.still("eyes");
+    const frameUrl = api.still("eyes");
+    // B3999 (1): GPU sleeve/cuff mark pass (left_denim_cuff / right_denim_cuff on film, _part == 1 on rough)
+    const root = win.__WORLD_ROOT;
+    const T = win.__THREE_REF;
+    const saved = [];
+    const whiteMat = new T.MeshBasicMaterial({ color: 0xffffff, toneMapped: false });
+    const blackMat = new T.MeshBasicMaterial({ color: 0x000000, toneMapped: false });
+    const vcolMat = new T.MeshBasicMaterial({ vertexColors: true, toneMapped: false });
+    root.traverse((o) => {
+      if (!o.isMesh) return;
+      let p = o;
+      let isPlayerHand = false;
+      while (p) {
+        if (p.name === "hands.built.left" || p.name === "hands.built.right") {
+          isPlayerHand = true;
+          break;
+        }
+        p = p.parent;
+      }
+      if (!isPlayerHand) {
+        saved.push({ o, mat: o.material });
+        o.material = blackMat;
+        return;
+      }
+      const partAttr = o.geometry?.getAttribute?.("_part");
+      if (o.name === "left_denim_cuff" || o.name === "right_denim_cuff") {
+        saved.push({ o, mat: o.material });
+        o.material = whiteMat;
+      } else if (partAttr) {
+        const origColor = o.geometry.getAttribute("color");
+        const arr = new Float32Array(partAttr.count * 3);
+        for (let i = 0; i < partAttr.count; i++) {
+          const v = Math.round(partAttr.getX(i)) === 1 ? 1 : 0;
+          arr[i * 3] = v;
+          arr[i * 3 + 1] = v;
+          arr[i * 3 + 2] = v;
+        }
+        o.geometry.setAttribute("color", new T.BufferAttribute(arr, 3));
+        saved.push({ o, mat: o.material, origColor, restoreColor: true });
+        o.material = vcolMat;
+      } else {
+        saved.push({ o, mat: o.material });
+        o.material = blackMat;
+      }
+    });
+    const maskUrl = api.still("eyes");
+    for (const s of saved) {
+      s.o.material = s.mat;
+      if (s.restoreColor) {
+        if (s.origColor) s.o.geometry.setAttribute("color", s.origColor);
+        else s.o.geometry.deleteAttribute("color");
+      }
+    }
+    whiteMat.dispose();
+    blackMat.dispose();
+    vcolMat.dispose();
+    return { handDataUrl: frameUrl, cuffMaskDataUrl: maskUrl };
   });
   const handPng = join(workDir, "seat_film.png");
+  const cuffMaskPng = join(workDir, "seat_film_cuff_mask.png");
   writeFileSync(handPng, Buffer.from(handDataUrl.replace(/^data:image\/png;base64,/, ""), "base64"));
+  writeFileSync(cuffMaskPng, Buffer.from(cuffMaskDataUrl.replace(/^data:image\/png;base64,/, ""), "base64"));
   const handFilm = runSkinMeasure([
     `${handPng}|left_hand|${SEAT_BOXES.left_hand}|skin`,
     `${handPng}|right_hand|${SEAT_BOXES.right_hand}|skin`,
-    `${handPng}|cuffs|${SEAT_BOXES.cuffs}|cuff`,
+    `${handPng}|cuffs|${SEAT_BOXES.cuffs}|cuff|${cuffMaskPng}`,
   ]);
   console.log("RECORDED handSkinSeat.film:", JSON.stringify(handFilm));
 

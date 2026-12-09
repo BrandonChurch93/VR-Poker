@@ -1,0 +1,49 @@
+seed 1987, decode x1: the night 122428 ticks (over at 122309); before tick 0: 560 files decoded, 371 lines fetched and not decoded; line rows 665, HELD 117, never started 0; player {"started":3355,"late":0,"notLoaded":0}; files with no measured decode 0.
+  NOT PLAYED: held lines that start inside their file 0 of 117 (most 0.0 ms in); lose samples over -45 dB: 0 of 117, 0 samples in all; over 10 ms of it 0, over 50 ms 0, over 100 ms 0.
+  LAG behind the night: worst 33.3 ms (F1.03, tick 24523, held 2 ticks, its decode 18 ms); median 16.7 ms; over 50 ms 0, over 100 ms 0, over 250 ms 0.
+  ENDED BEFORE THEIR OWN END by the next row under their key: 9 of 117; the most cut 1443.3 ms (D5.05, by a stop row).
+  ROWS UNDER WAY: of the 117 held, 56 are a later line of a row already under way, 54 are the first line of their row, 7 carry no row (momentId null). Ticks between the row's first line and theirs: least 64, median 523, most 4037; with fewer ms between than their own decode takes: 0.
+seed 1987, decode x4: the night 122428 ticks (over at 122309); before tick 0: 560 files decoded, 371 lines fetched and not decoded; line rows 665, HELD 117, never started 0; player {"started":3355,"late":0,"notLoaded":0}; files with no measured decode 0.
+  NOT PLAYED: held lines that start inside their file 0 of 117 (most 0.0 ms in); lose samples over -45 dB: 0 of 117, 0 samples in all; over 10 ms of it 0, over 50 ms 0, over 100 ms 0.
+  LAG behind the night: worst 83.3 ms (F1.03, tick 24523, held 5 ticks, its decode 73 ms); median 33.3 ms; over 50 ms 7, over 100 ms 0, over 250 ms 0.
+  ENDED BEFORE THEIR OWN END by the next row under their key: 9 of 117; the most cut 1460.0 ms (D5.05, by a stop row).
+  ROWS UNDER WAY: of the 117 held, 56 are a later line of a row already under way, 54 are the first line of their row, 7 carry no row (momentId null). Ticks between the row's first line and theirs: least 64, median 523, most 4037; with fewer ms between than their own decode takes: 0.
+seed 1987, decode x10: the night 122428 ticks (over at 122309); before tick 0: 560 files decoded, 371 lines fetched and not decoded; line rows 665, HELD 117, never started 0; player {"started":3355,"late":0,"notLoaded":0}; files with no measured decode 0.
+  NOT PLAYED: held lines that start inside their file 0 of 117 (most 0.0 ms in); lose samples over -45 dB: 0 of 117, 0 samples in all; over 10 ms of it 0, over 50 ms 0, over 100 ms 0.
+  LAG behind the night: worst 183.3 ms (F1.03, tick 24523, held 11 ticks, its decode 182 ms); median 50.0 ms; over 50 ms 51, over 100 ms 18, over 250 ms 0.
+  ENDED BEFORE THEIR OWN END by the next row under their key: 9 of 117; the most cut 1493.3 ms (D5.05, by a stop row).
+  ROWS UNDER WAY: of the 117 held, 56 are a later line of a row already under way, 54 are the first line of their row, 7 carry no row (momentId null). Ticks between the row's first line and theirs: least 64, median 523, most 4037; with fewer ms between than their own decode takes: 0.
+  (seed 1987: 90.7 s on this machine)
+seed 2, decode x1: the night 71751 ticks (over at 71632); before tick 0: 560 files decoded, 371 lines fetched and not decoded; line rows 398, HELD 56, never started 0; player {"started":1932,"late":0,"notLoaded":0}; files with no measured decode 0.
+  NOT PLAYED: held lines that start inside their file 0 of 56 (most 0.0 ms in); lose samples over -45 dB: 0 of 56, 0 samples in all; over 10 ms of it 0, over 50 ms 0, over 100 ms 0.
+  LAG behind the night: worst 16.7 ms (E2.01, tick 3220, held 1 ticks, its decode 14 ms); median 16.7 ms; over 50 ms 0, over 100 ms 0, over 250 ms 0.
+  ENDED BEFORE THEIR OWN END by the next row under their key: 3 of 56; the most cut 23.3 ms (E2.03, by the same man's next line B1.07).
+  ROWS UNDER WAY: of the 56 held, 27 are a later line of a row already under way, 24 are the first line of their row, 5 carry no row (momentId null). Ticks between the row's first line and theirs: least 100, median 587, most 2711; with fewer ms between than their own decode takes: 0.
+seed 2, decode x4: the night 71751 ticks (over at 71632); before tick 0: 560 files decoded, 371 lines fetched and not decoded; line rows 398, HELD 56, never started 0; player {"started":1932,"late":0,"notLoaded":0}; files with no measured decode 0.
+  NOT PLAYED: held lines that start inside their file 0 of 56 (most 0.0 ms in); lose samples over -45 dB: 0 of 56, 0 samples in all; over 10 ms of it 0, over 50 ms 0, over 100 ms 0.
+  LAG behind the night: worst 66.7 ms (E2.01, tick 3220, held 4 ticks, its decode 56 ms); median 33.3 ms; over 50 ms 2, over 100 ms 0, over 250 ms 0.
+  ENDED BEFORE THEIR OWN END by the next row under their key: 3 of 56; the most cut 56.7 ms (E2.03, by the same man's next line B1.07).
+  ROWS UNDER WAY: of the 56 held, 27 are a later line of a row already under way, 24 are the first line of their row, 5 carry no row (momentId null). Ticks between the row's first line and theirs: least 100, median 587, most 2711; with fewer ms between than their own decode takes: 0.
+seed 2, decode x10: the night 71751 ticks (over at 71632); before tick 0: 560 files decoded, 371 lines fetched and not decoded; line rows 398, HELD 56, never started 0; player {"started":1932,"late":0,"notLoaded":0}; files with no measured decode 0.
+  NOT PLAYED: held lines that start inside their file 0 of 56 (most 0.0 ms in); lose samples over -45 dB: 0 of 56, 0 samples in all; over 10 ms of it 0, over 50 ms 0, over 100 ms 0.
+  LAG behind the night: worst 150.0 ms (E2.01, tick 3220, held 9 ticks, its decode 140 ms); median 50.0 ms; over 50 ms 27, over 100 ms 7, over 250 ms 0.
+  ENDED BEFORE THEIR OWN END by the next row under their key: 3 of 56; the most cut 140.0 ms (E2.03, by the same man's next line B1.07).
+  ROWS UNDER WAY: of the 56 held, 27 are a later line of a row already under way, 24 are the first line of their row, 5 carry no row (momentId null). Ticks between the row's first line and theirs: least 100, median 587, most 2711; with fewer ms between than their own decode takes: 0.
+  (seed 2: 40.5 s on this machine)
+seed 3, decode x1: the night 102545 ticks (over at 102426); before tick 0: 560 files decoded, 371 lines fetched and not decoded; line rows 544, HELD 97, never started 0; player {"started":2779,"late":0,"notLoaded":0}; files with no measured decode 0.
+  NOT PLAYED: held lines that start inside their file 0 of 97 (most 0.0 ms in); lose samples over -45 dB: 0 of 97, 0 samples in all; over 10 ms of it 0, over 50 ms 0, over 100 ms 0.
+  LAG behind the night: worst 33.3 ms (F1.03, tick 81659, held 2 ticks, its decode 18 ms); median 16.7 ms; over 50 ms 0, over 100 ms 0, over 250 ms 0.
+  ENDED BEFORE THEIR OWN END by the next row under their key: 4 of 97; the most cut 23.3 ms (E2.03, by the same man's next line B1.13).
+  ROWS UNDER WAY: of the 97 held, 51 are a later line of a row already under way, 39 are the first line of their row, 7 carry no row (momentId null). Ticks between the row's first line and theirs: least 64, median 467, most 2911; with fewer ms between than their own decode takes: 0.
+seed 3, decode x4: the night 102545 ticks (over at 102426); before tick 0: 560 files decoded, 371 lines fetched and not decoded; line rows 544, HELD 97, never started 0; player {"started":2779,"late":0,"notLoaded":0}; files with no measured decode 0.
+  NOT PLAYED: held lines that start inside their file 0 of 97 (most 0.0 ms in); lose samples over -45 dB: 0 of 97, 0 samples in all; over 10 ms of it 0, over 50 ms 0, over 100 ms 0.
+  LAG behind the night: worst 83.3 ms (F1.03, tick 81659, held 5 ticks, its decode 73 ms); median 33.3 ms; over 50 ms 4, over 100 ms 0, over 250 ms 0.
+  ENDED BEFORE THEIR OWN END by the next row under their key: 4 of 97; the most cut 56.7 ms (E2.03, by the same man's next line B1.13).
+  ROWS UNDER WAY: of the 97 held, 51 are a later line of a row already under way, 39 are the first line of their row, 7 carry no row (momentId null). Ticks between the row's first line and theirs: least 64, median 467, most 2911; with fewer ms between than their own decode takes: 0.
+seed 3, decode x10: the night 102545 ticks (over at 102426); before tick 0: 560 files decoded, 371 lines fetched and not decoded; line rows 544, HELD 97, never started 0; player {"started":2779,"late":0,"notLoaded":0}; files with no measured decode 0.
+  NOT PLAYED: held lines that start inside their file 0 of 97 (most 0.0 ms in); lose samples over -45 dB: 0 of 97, 0 samples in all; over 10 ms of it 0, over 50 ms 0, over 100 ms 0.
+  LAG behind the night: worst 183.3 ms (F1.03, tick 81659, held 11 ticks, its decode 182 ms); median 50.0 ms; over 50 ms 47, over 100 ms 17, over 250 ms 0.
+  ENDED BEFORE THEIR OWN END by the next row under their key: 4 of 97; the most cut 140.0 ms (E2.03, by the same man's next line B1.13).
+  ROWS UNDER WAY: of the 97 held, 51 are a later line of a row already under way, 39 are the first line of their row, 7 carry no row (momentId null). Ticks between the row's first line and theirs: least 64, median 467, most 2911; with fewer ms between than their own decode takes: 0.
+  (seed 3: 66.0 s on this machine)
+exit 0

@@ -1,0 +1,80 @@
+import { openPage } from "/tmp/wg/tools/lib/page.mjs";
+const tier = process.argv[2] ?? "rough";
+const [w, h] = (process.argv[3] ?? "640x360").split("x").map(Number);
+const t0 = Date.now();
+const { page, close } = await openPage({ width: w, height: h, tier, seed: 1987, query: { preset: "hand.before-draw" } });
+try {
+  const out = await page.evaluate(async () => {
+    const game = window.vrPoker;
+    const made = await game.makeTake({ preset: "hand.before-draw", seed: 1987 });
+    await game.loadTake(made.text);
+    const FRAME = 33;
+    game.still("room.v1", FRAME);
+    let scene = window.vrPokerWorld.lights.group;
+    while (scene.parent) scene = scene.parent;
+    const line = scene.getObjectByName("tablethe-line");
+    const shot = async () => {
+      const url = await game.still("room.v1", FRAME);
+      const img = new Image();
+      img.src = url;
+      await img.decode();
+      const c = document.createElement("canvas");
+      c.width = img.width; c.height = img.height;
+      const g = c.getContext("2d", { willReadFrequently: true });
+      g.drawImage(img, 0, 0);
+      return { d: g.getImageData(0, 0, c.width, c.height).data, w: c.width, h: c.height };
+    };
+    const differ = (a, b, over) => {
+      const m = new Uint8Array(a.w * a.h);
+      for (let i = 0; i < m.length; i++) {
+        const k = i * 4;
+        if (Math.abs(a.d[k] - b.d[k]) > over || Math.abs(a.d[k + 1] - b.d[k + 1]) > over || Math.abs(a.d[k + 2] - b.d[k + 2]) > over) m[i] = 1;
+      }
+      return m;
+    };
+    const eroded = (m, w, h, n) => {
+      let cur = m;
+      for (let s = 0; s < n; s++) {
+        const nx = new Uint8Array(cur.length);
+        for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+          const i = y * w + x;
+          if (cur[i] && cur[i - 1] && cur[i + 1] && cur[i - w] && cur[i + w]) nx[i] = 1;
+        }
+        cur = nx;
+      }
+      return cur;
+    };
+    const count = (m) => { let n = 0; for (let i = 0; i < m.length; i++) n += m[i]; return n; };
+    const both = (a, b) => { let n = 0; for (let i = 0; i < a.length; i++) n += a[i] & b[i]; return n; };
+    const rows = [];
+    for (const c of [{ what: "ranking card", names: ["ranking_card"], k: 1 }, { what: "house card", names: ["shop.house-card.lit"], k: 0.29 / 0.16 }, { what: "playing cards", names: ["every card"], k: 0.418 / 0.16 }]) {
+      const things = [];
+      scene.traverse((o) => { if (c.names.includes(o.name)) things.push(o); });
+      const meshes = [];
+      for (const t of things) t.traverse((o) => { if (o.isMesh) meshes.push({ o, casts: o.castShadow, mask: o.layers.mask }); });
+      for (const m of meshes) m.o.castShadow = false;
+      line.scale.set(c.k, 1, c.k);
+      line.updateMatrixWorld(true);
+      const t1 = performance.now();
+      const a = await shot();
+      const lineMask = line.layers.mask;
+      line.layers.mask = 0;
+      const b = await shot();
+      for (const m of meshes) m.o.layers.mask = 0;
+      const bare = await shot();
+      line.layers.mask = lineMask;
+      const lineBare = await shot();
+      for (const m of meshes) { m.o.castShadow = m.casts; m.o.layers.mask = m.mask; }
+      line.scale.set(1, 1, 1);
+      line.updateMatrixWorld(true);
+      const thing = differ(b, bare, 2);
+      const lineShows = differ(a, b, 2);
+      const lineUnder = differ(lineBare, bare, 2);
+      const e = [0, 1, 2, 3, 4].map((n) => { const m = eroded(thing, a.w, a.h, n); return `${n}:${both(lineShows, m)}/${both(lineUnder, m)}/${count(m)}`; });
+      rows.push(`${c.what} (${things.length} shapes, line x${c.k.toFixed(3)}): line shows ${count(lineShows)} px in the frame; by erosion n: shows on the thing / lies under the thing / thing px: ${e.join("  ")}; ${(performance.now() - t1).toFixed(0)} ms for 4 draws`);
+    }
+    return rows;
+  });
+  console.log(`${tier} ${w}x${h}, ${((Date.now() - t0) / 1000).toFixed(0)} s in all`);
+  console.log(out.join("\n"));
+} finally { await close(); }

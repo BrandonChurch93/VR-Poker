@@ -31,6 +31,9 @@ import { scriptedHands, type ScriptStep } from "../src/hands/sources/scripted";
 import { BOUND, REACH } from "../src/hands/reach";
 import { shoulderOf } from "../src/hands/sleeve";
 import { tablePort } from "../src/hands/table-port";
+import { TABLE } from "../src/scenes/table/layout";
+import { mouthOf } from "../src/scenes/table/peanut";
+import { gripPointOf } from "../src/scenes/table/queries";
 import donnieHead from "../src/scenes/donnie/built/head.json";
 import { SHOP_ITEMS } from "../src/shop/catalog";
 import { DONNIE_HEAD_NODE_Z_M, DONNIE_MULLET_BOX_M, DONNIE_MUSTACHE_BOX_M, FLIGHT_SECONDS, throwsHeard } from "../src/shop/hears";
@@ -103,7 +106,7 @@ const nightByHands = (press: string | null) => {
     /** A wrist led to a place, shaken between it and another while it stays, and led back. */
     leadAndShake: (side: HandSide, to: Vec3, ticks: number, hold: number, shake: { to: Vec3; ticks: number }) => (lead = { side, from: n, ticks, hold, to, work: false, shake }),
     /** A wrist led slowly to a place, the hand closed while it stays there, opened, and led back. */
-    leadAndClose: (side: HandSide, to: Vec3, ticks: number, hold: number) => (lead = { side, from: n, ticks, hold, to, work: false, close: true }),
+    leadAndClose: (side: HandSide, to: Vec3, ticks: number, hold: number, via?: Vec3) => (lead = { side, from: n, ticks, hold, to, work: false, close: true, via }),
     /** The hand that holds a thing is led to the place and works the thing there. */
     leadAndWork: (side: HandSide, to: Vec3, ticks: number, hold: number) => (lead = { side, from: n, ticks, hold, to, work: true }),
     /** The hand that holds a thing is led to the place and closes its index finger on the thing ONCE there (a switch thrown once). */
@@ -128,6 +131,28 @@ const play = (n: ReturnType<typeof nightByHands>, ticks: number, thing: string |
   }
   const events = night.set.shop.dispatchedEvents().slice(eventsBefore).map((e) => e.event);
   return { heard: [...presses, ...events], held, heldBack, tableRows: [...new Set(tableRows)] };
+};
+
+/**
+ * The left hand, holding `id`, is led so that the thing comes over the top of the table's rail 0.25 m up and then
+ * down to 0.05 m under that top, and back (8 ticks each leg, 30 held), and 60 ticks more are played. The way is the
+ * table's builder's own (his probe of Dec 8, 2026, agent/blender-table c8bb4324, tools/table-scratch/shop-three,
+ * P3): the table then writes its row, what "struck", on "rail" (src/scenes/table/queries.ts, readStruck).
+ */
+const downOnTheRail = (n: ReturnType<typeof nightByHands>, id: string) => {
+  const { world } = n;
+  const t = world.things.list.find((x) => x.id === id)!;
+  const wrist = world.hands.left.wrist.p;
+  const d = Math.hypot(t.p[0], t.p[2]);
+  const r = (TABLE.radius + TABLE.feltRadius) / 2;
+  const top = TABLE.feltY + TABLE.railRise;
+  const dx = (t.p[0] / d) * r - t.p[0];
+  const dz = (t.p[2] / d) * r - t.p[2];
+  const via: Vec3 = [wrist[0] + dx, wrist[1] + (top + 0.25 - t.p[1]), wrist[2] + dz];
+  const to: Vec3 = [wrist[0] + dx, wrist[1] + (top - 0.05 - t.p[1]), wrist[2] + dz];
+  n.leadTo("left", to, 16, 30, via);
+  const ticks = 2 * 16 + 30 + 60;
+  return { ...play(n, ticks, id, "left"), ticks };
 };
 
 /** An event of a hand or a thing on a man: what the men answer. */
@@ -362,7 +387,8 @@ describe("a held thing worked at Vince: the hand takes it, is led to within a fo
     ["whiskey_bottle", "poured on him: hands.drink.vince", did("hands.drink.vince")],
     ["beer", "poured on him: hands.drink.vince", did("hands.drink.vince")],
     ["glass", "the drink thrown in his face: hands.drink.vince", did("hands.drink.vince")],
-    ["quarters", "the roll cracked: loose quarters are made, or use.quarters", (g) => g.quartersMade > 0 || did("use.quarters.")(g)],
+    // The roll is not worked at Vince: it is brought down on the table's rail (THE ROLL ON THE RAIL in `act` below).
+    ["quarters", "brought down on the table's rail, the roll cracks: loose quarters are made, or use.quarters", (g) => g.quartersMade > 0 || did("use.quarters.")(g)],
     ["camera", "pointed and pressed: the flash (world.shop.flashTick)", (g) => g.world.shop.flashTick !== null],
     ["boombox", "play pressed: the tape plays (world.shop.boomboxPlaying, or use.boombox.play where the second closing stopped it)", (g) => g.world.shop.boomboxPlaying || did("use.boombox.play")(g)],
     ["hairspray", "sprayed at him: use.hairspray", did("use.hairspray.")],
@@ -371,10 +397,16 @@ describe("a held thing worked at Vince: the hand takes it, is led to within a fo
     ["clippers", "switched on and run through his hair: use.clippers", did("use.clippers.")],
     ["tonic", "opened and shaken on his head: use.tonic", did("use.tonic.")],
   ];
-  // NOT MET today, each for a cause outside the shop's files (named in the row's own words below).
-  const notMet: Record<string, string> = {
-    quarters: "nothing says a held thing struck the rail",
-  };
+  // NOT MET today: none. The marked rows of this list are made from it; while it is empty there is none.
+  const notMet: Record<string, string> = {};
+  // The quarters stood here. Until Dec 8, 2026 the mark said "nothing says a held thing struck the rail" and the row
+  // worked the roll at Vince. The table does say it (its builder's print of Dec 8, 9:44 AM MT: `{ what: "struck",
+  // id, at, speed, on: "rail" }` in world.things.happened), so the row brings the roll down on the rail (the lead's
+  // B3816 (3a)) and what was not met was the shop's own: "the shop does not hear the table's row struck on rail".
+  // SEEN FAILING so, with the mark off, Dec 8, 2026, 11:32 AM MT: "the roll of quarters struck the rail and nothing
+  // came of it. The hand held the roll 104 of 150 ticks at the take and 122 of 122 while it was brought down on the
+  // rail; the table's rows for it: struck on rail; the shop heard: nothing; loose quarters made: 0". The shop hears
+  // the row now (src/shop/hears.ts, strikesHeard) and the row is plain.
   // The beer stood here ("the table gives a bought beer no drink … so it says no spill") until the table's 56e9a407
   // (the bought beer made full): the row passed under its mark on the join b9939e9f (MEASURED Dec 7, 2026, 3:49 PM
   // MT) and is a plain row now, as it was.
@@ -395,6 +427,17 @@ describe("a held thing worked at Vince: the hand takes it, is led to within a fo
     night.engine.step(120);
     hands.add([{ do: "take", hand: "left", thing: id! }]);
     const taken = play(n, 150, id, "left");
+    if (item === "quarters") {
+      // THE ROLL ON THE RAIL (kit/13-SHOP.md, section 5: "Crack the paper roll on the table edge"; the lead's B3816
+      // (3a), Dec 8, 2026: "bring the roll to the rail in the row and hear the table's row"). The roll is at no man.
+      const down = downOnTheRail(n, id!);
+      const made = (night.set.shop.engine() as unknown as { looseQuartersMade?: number }).looseQuartersMade ?? 0;
+      const said = `The hand held the roll ${taken.held} of 150 ticks at the take and ${down.held} of ${down.ticks} while it was brought down on the rail; the table's rows for it: ${down.tableRows.join(", ") || "none"}; the shop heard: ${down.heard.join(", ") || "nothing"}; loose quarters made: ${made}`;
+      expect(down.tableRows, `the table wrote no row for the roll struck on the rail. ${said}`).toContain("struck on rail");
+      expect(worked({ events: [...taken.heard, ...down.heard], world, quartersMade: made }), `the roll of quarters struck the rail and nothing came of it. ${said}`).toBe(true);
+      expect([...taken.heard, ...down.heard].filter(onAMan).filter((e) => !e.startsWith("use.quarters.")), "the roll brought down on the rail raised events that are not its own").toEqual([]);
+      return;
+    }
     const eyes = eyesOf(world, "Vince");
     // A forearm short of his face, on the line from the player's own head.
     const head = world.hands.head.p;
@@ -418,6 +461,83 @@ describe("a held thing worked at Vince: the hand takes it, is led to within a fo
   };
   it.each(rows.filter(([item]) => !(item in notMet)))("%s, %s", (item, _what, worked) => act(item, worked));
   it.fails.each(rows.filter(([item]) => item in notMet).map(([item, what, worked]) => [item, what, notMet[item]!, worked] as const))("%s, %s: NOT MET (B2793): %s", (item, _what, _why, worked) => act(item, worked));
+
+  // THE TABLE'S PART OF THE ROLL ON THE RAIL, held by itself: the marked row above is an expected failure, and an
+  // expected failure passes whatever fails in it. This row is plain and says the roll was held and the table wrote
+  // its row, so the marked row cannot stand for a roll that never reached the rail.
+  it("quarters: the roll brought down on the table's rail by the hand that holds it: the table writes its own row, struck on rail", () => {
+    const n = nightByHands("shop.buy:quarters");
+    const { night, world, hands } = n;
+    const before = new Set(world.things.list.map((t) => t.id));
+    let id: string | null = null;
+    for (let i = 0; i < 2400 && id === null; i++) {
+      night.engine.step(1);
+      const t = world.things.list.find((x) => !before.has(x.id) && x.id.startsWith("bought"));
+      if (t && t.asleep) id = t.id;
+    }
+    expect(id, "the quarters were not served in 2,400 ticks").not.toBeNull();
+    night.engine.step(120);
+    hands.add([{ do: "take", hand: "left", thing: id! }]);
+    const taken = play(n, 150, id, "left");
+    expect(taken.held, "the left hand never held the roll at the take").toBeGreaterThan(0);
+    const down = downOnTheRail(n, id!);
+    expect(down.tableRows, `the table's rows for the roll while it was brought down (held ${down.held} of ${down.ticks} ticks)`).toContain("struck on rail");
+  });
+  // WHAT COMES OF THE CRACK, held by itself (the hearing of Dec 8, 2026: src/shop/hears.ts, strikesHeard). The row
+  // of the list above asks only that loose quarters were made; this one asks that one blow is one crack and that the
+  // roll is spent by it.
+  it("quarters: the roll cracked on the rail is heard once (by strike), the paper roll is sent away, the hand holds nothing, coins.break is asked for once, and the loose quarters lie still on the table", () => {
+    const n = nightByHands("shop.buy:quarters");
+    const { night, world, hands } = n;
+    const before = new Set(world.things.list.map((t) => t.id));
+    let id: string | null = null;
+    for (let i = 0; i < 2400 && id === null; i++) {
+      night.engine.step(1);
+      const t = world.things.list.find((x) => !before.has(x.id) && x.id.startsWith("bought"));
+      if (t && t.asleep) id = t.id;
+    }
+    expect(id, "the quarters were not served in 2,400 ticks").not.toBeNull();
+    night.engine.step(120);
+    hands.add([{ do: "take", hand: "left", thing: id! }]);
+    play(n, 150, id, "left");
+    const had = new Set(world.things.list.map((t) => t.id));
+    const heardBefore = night.set.shop.heardByHands().length;
+    // The rail is struck as in downOnTheRail, then the night goes on 240 ticks more.
+    const { world: w } = n;
+    const t = w.things.list.find((x) => x.id === id)!;
+    const wrist = w.hands.left.wrist.p;
+    const d = Math.hypot(t.p[0], t.p[2]);
+    const r = (TABLE.radius + TABLE.feltRadius) / 2;
+    const top = TABLE.feltY + TABLE.railRise;
+    const dx = (t.p[0] / d) * r - t.p[0];
+    const dz = (t.p[2] / d) * r - t.p[2];
+    n.leadTo("left", [wrist[0] + dx, wrist[1] + (top - 0.05 - t.p[1]), wrist[2] + dz], 16, 30, [wrist[0] + dx, wrist[1] + (top + 0.25 - t.p[1]), wrist[2] + dz]);
+    const soundsBefore = world.sound.events.length;
+    // The steps (counted from the lead's first) on which the table wrote its row, and on which the shop's list grew.
+    const struck: number[] = [];
+    const heardOn: number[] = [];
+    for (let i = 0; i < 2 * 16 + 30 + 60 + 240; i++) {
+      const heardSoFar = night.set.shop.heardByHands().length;
+      night.engine.step(1);
+      for (const h of world.things.happened) if (h.id === id && h.what === "struck" && h.on === "rail") struck.push(i);
+      if (night.set.shop.heardByHands().length > heardSoFar) heardOn.push(i);
+    }
+    const heard = night.set.shop.heardByHands().slice(heardBefore);
+    // world.sound.events is the night's whole log of sounds asked for: the rows added since the blow began.
+    const coins = world.sound.events.slice(soundsBefore).filter((ev) => ev.id.startsWith("coins.")).map((ev) => ev.id);
+    const said = `the table's rows struck on rail on steps ${struck.join(", ") || "none"}; the shop heard by hands: ${heard.map((h) => `${h.by} ${h.what}`).join(", ") || "nothing"}, on steps ${heardOn.join(", ") || "none"}`;
+    expect(struck.length, `the table wrote no row for the roll. ${said}`).toBeGreaterThan(0);
+    expect(heard.map((h) => `${h.by} ${h.what}`), said).toEqual(["strike quarters.crack_roll"]);
+    expect(heardOn, `the crack is heard on the step of the table's first row. ${said}`).toEqual([struck[0]]);
+    expect(world.things.list.find((x) => x.id === id)?.where, "the cracked paper roll").toBe("away");
+    expect(world.hands.left.holds, "the hand that held the roll").toBeNull();
+    expect(coins.filter((c) => c === "coins.break"), `the sounds of coins asked for: ${coins.join(", ") || "none"}`).toEqual(["coins.break"]);
+    const quarters = world.things.list.filter((x) => !had.has(x.id) && x.kind === "quarter");
+    const made = (night.set.shop.engine() as unknown as { looseQuartersMade?: number }).looseQuartersMade ?? 0;
+    expect(made, "loose quarters the shop made").toBeGreaterThan(0);
+    expect(quarters.length, "the quarters among the world's things are as many as the shop made").toBe(made);
+    expect(quarters.filter((q) => q.where !== "table" || q.asleep !== true).map((q) => `${q.id} ${q.where}${q.asleep ? "" : " awake"}`), "quarters that do not lie still on the table 240 ticks on").toEqual([]);
+  });
 });
 
 describe("the clippers' zone (the lead's B2818, 2)", () => {
@@ -1336,33 +1456,135 @@ describe("the hand closes on a thing a man wears or has in his mouth (kit/13-SHO
 describe("a peanut by hands (the talk's rows C6.m01 peanut.eat and C6.m05 peanut.in_glass)", () => {
   const peanuts = (world: World) => world.things.list.filter((t) => t.kind === "peanut" && t.where !== "away").map((t) => t.id);
 
-  it.fails("a peanut is taken out of the bowl and let go over Sal's glass: peanut.in_glass is sent: NOT MET (B2793)", () => {
+  /**
+   * A night in which the right hand is led so that its grip point comes 0.02 m over the middle of the bowl of
+   * peanuts, from 0.25 m above it, closes there 40 ticks, opens and goes back, and 60 ticks more are played. The way
+   * is the table's builder's own (his probe of Dec 8, 2026, agent/blender-table c8bb4324, tools/table-scratch/
+   * shop-three, P1 with the wrist led from above): the table then makes one thing of kind "peanut"
+   * (src/scenes/table/peanut.ts). Until Dec 8, 2026 these rows named the bowl to a take of the hands' script; the
+   * hand then took hold of the bowl and no peanut was made (his print: "peanuts none; the bowl where floor").
+   */
+  const peanutOutOfTheBowl = () => {
     const n = nightByHands(null);
     n.night.engine.step(30);
-    // The hand goes into the bowl and closes: the bowl is the only thing there for a take to name today.
-    n.hands.add([{ do: "take", hand: "right", thing: "peanut_bowl" }, { do: "rest", hand: "right" }]);
-    play(n, 240, "peanut_bowl", "right");
-    const ids = peanuts(n.world);
-    expect(ids, "no thing of kind peanut is in the room after the hand went into the bowl: there is no peanut for a hand to take").not.toEqual([]);
-    const glass = n.world.things.list.find((t) => t.id === "glass.Sal")!;
-    n.hands.add([{ do: "take", hand: "left", thing: ids[0] }, { do: "put", hand: "left", at: [glass.p[0], glass.p[2]], on: "glass.Sal" }, { do: "rest", hand: "left" }]);
-    const got = play(n, 480, ids[0], "left");
-    expect(got.heard, `the shop heard nothing of the peanut in Sal's glass; the table's rows for it: ${got.tableRows.join(", ") || "none"}`).toContain("peanut.in_glass");
+    const bowl = n.world.things.list.find((t) => t.kind === "peanut_bowl")!;
+    const wrist = n.world.hands.right.wrist;
+    const g = gripPointOf(wrist);
+    const to: Vec3 = [bowl.p[0] - (g[0] - wrist.p[0]), bowl.p[1] + 0.02 - (g[1] - wrist.p[1]), bowl.p[2] - (g[2] - wrist.p[2])];
+    n.leadAndClose("right", to, 50, 40, [to[0], to[1] + 0.25, to[2]]);
+    n.night.engine.step(2 * 50 + 40 + 60);
+    return { n, ids: peanuts(n.world) };
+  };
+
+  /**
+   * The peanut is taken by the left hand (180 ticks), the wrist is led in 60 ticks so that the peanut stands 0.2 m
+   * over the middle of Sal's glass and held there, the hand lets go on the 90th tick, and 300 ticks more are played
+   * (the table's builder's probe P4, "drop": the table's row "landed on glass.Sal").
+   */
+  const letGoOverSalsGlass = (n: ReturnType<typeof nightByHands>, id: string) => {
+    const w = n.world;
+    const glass = w.things.list.find((t) => t.id === "glass.Sal")!;
+    const t = w.things.list.find((x) => x.id === id)!;
+    n.hands.add([{ do: "take", hand: "left", thing: id }]);
+    const taken = play(n, 180, id, "left");
+    const wrist = w.hands.left.wrist.p;
+    n.leadTo("left", [wrist[0] + glass.p[0] - t.p[0], wrist[1] + glass.p[1] + 0.2 - t.p[1], wrist[2] + glass.p[2] - t.p[2]], 60, 60);
+    const led = play(n, 90, id, "left");
+    n.hands.add([{ do: "drop", hand: "left" }]);
+    const got = play(n, 300, id, "left");
+    const said = `The left hand held the peanut ${taken.held} of 180 ticks at the take and ${led.held} of 90 while it was led over the glass; the table's rows for it: ${[...led.tableRows, ...got.tableRows].join(", ") || "none"}; glass.Sal counts ${String(glass.data.peanuts)}; the shop heard: ${[...taken.heard, ...led.heard, ...got.heard].join(", ") || "nothing"}`;
+    return { heard: [...taken.heard, ...led.heard, ...got.heard], tableRows: [...led.tableRows, ...got.tableRows], counted: glass.data.peanuts, said };
+  };
+
+  // Until Dec 8, 2026 the mark said only "NOT MET (B2793)" and the row failed before the shop was asked anything: "no
+  // thing of kind peanut is in the room after the hand went into the bowl". The table does make the peanut and does
+  // say where it landed (its builder's print of Dec 8, 9:47 AM MT, P1 and P4), so the row takes the peanut and lets
+  // it go the table's way now (the lead's B3816 (3b)) and what was not met was the shop's own: "the shop does not
+  // hear the table's row landed on glass.Sal". SEEN FAILING so, with the mark off, Dec 8, 2026, 11:51 AM MT: "the peanut landed in Sal's glass and the shop did not send
+  // peanut.in_glass alone. The left hand held the peanut 97 of 180 ticks at the take and 90 of 90 while it was led
+  // over the glass; the table's rows for it: landed on glass.Sal; glass.Sal counts 1; the shop heard: nothing". The
+  // shop hears the row now (src/shop/hears.ts, peanutsInGlassHeard) and the row is plain.
+  it("a peanut is taken out of the bowl by a closed hand, led over Sal's glass and let go: peanut.in_glass is sent, once, and nothing else", () => {
+    const { n, ids } = peanutOutOfTheBowl();
+    expect(ids, "no thing of kind peanut is in the room after the hand closed in the bowl").not.toEqual([]);
+    const got = letGoOverSalsGlass(n, ids[0]!);
+    expect(got.tableRows, `the table wrote no row for the peanut in Sal's glass. ${got.said}`).toContain("landed on glass.Sal");
+    expect(got.heard.filter(onAMan).concat(got.heard.filter((e) => e.startsWith("peanut."))), `the peanut landed in Sal's glass and the shop did not send peanut.in_glass alone. ${got.said}`).toEqual(["peanut.in_glass"]);
   });
 
-  it.fails("a peanut is taken out of the bowl and brought to the player's mouth: peanut.eat is sent: NOT MET (B2793)", () => {
-    const n = nightByHands(null);
-    n.night.engine.step(30);
-    n.hands.add([{ do: "take", hand: "right", thing: "peanut_bowl" }, { do: "rest", hand: "right" }]);
-    play(n, 240, "peanut_bowl", "right");
-    const ids = peanuts(n.world);
-    expect(ids, "no thing of kind peanut is in the room after the hand went into the bowl: there is no peanut for a hand to take").not.toEqual([]);
-    n.hands.add([{ do: "take", hand: "right", thing: ids[0] }]);
-    play(n, 180, ids[0], "right");
-    const head = n.world.hands.head.p;
-    n.leadRight([head[0], head[1] - 0.07, head[2] - 0.06], 40, 20);
-    const got = play(n, 240, ids[0], "right");
-    const things = n.world.game.happenings.filter((h) => (h as { name?: string }).name === "peanut.eat").length;
-    expect(things, `nothing sent peanut.eat; the shop heard: ${got.heard.join(", ") || "nothing"}`).toBe(1);
+  // THE TABLE'S PART OF THE PEANUT IN SAL'S GLASS, held by itself (written while the row above was an expected
+  // failure, which passes whatever fails in it): a peanut was made, taken, and landed in the glass by the table's
+  // own row and count.
+  it("a peanut out of the bowl, let go over Sal's glass: the table makes the peanut, writes its own row, landed on glass.Sal, and the glass counts 1", () => {
+    const { n, ids } = peanutOutOfTheBowl();
+    expect(ids, "no thing of kind peanut is in the room after the hand closed in the bowl").toHaveLength(1);
+    const got = letGoOverSalsGlass(n, ids[0]!);
+    expect(got.tableRows, got.said).toContain("landed on glass.Sal");
+    expect(got.counted, got.said).toBe(1);
+  });
+
+  /**
+   * The peanut is taken by the right hand (180 ticks), the wrist is led in 40 ticks so that the peanut comes to the
+   * player's mouth as the table reads it (src/scenes/table/peanut.ts, mouthOf: under the eyes of the head), stays 20
+   * ticks and goes back, and 240 ticks are played in all (the table's builder's probe P5, "the wrist led so the
+   * peanut comes to the mouth"). Until Dec 8, 2026 the row led the wrist to a place 70 mm under and 60 mm before the
+   * eyes; his print: there the peanut comes no nearer the mouth than 165 mm, and the table eats one within 100 mm.
+   */
+  const broughtToTheMouth = (n: ReturnType<typeof nightByHands>, id: string) => {
+    const w = n.world;
+    const t = w.things.list.find((x) => x.id === id)!;
+    n.hands.add([{ do: "take", hand: "right", thing: id }]);
+    const taken = play(n, 180, id, "right");
+    const wrist = w.hands.right.wrist.p;
+    const m = mouthOf(w);
+    n.leadRight([wrist[0] + m[0] - t.p[0], wrist[1] + m[1] - t.p[1], wrist[2] + m[2] - t.p[2]], 40, 20);
+    const eventsBefore = n.night.set.shop.dispatchedEvents().length;
+    const tableRows: string[] = [];
+    /** The game's happenings named peanut.eat, each with the man it names. */
+    const told: string[] = [];
+    let held = 0;
+    for (let i = 0; i < 240; i++) {
+      n.night.engine.step(1);
+      if (w.hands.right.holds === id) held++;
+      for (const h of w.things.happened) if (h.id === id) tableRows.push(`${h.what} on ${h.on}`);
+      for (const h of w.game.happenings) {
+        const g = h as { kind: string; name?: string; man?: string | null };
+        if (g.kind === "thing_done" && g.name === "peanut.eat") told.push(String(g.man));
+      }
+    }
+    const heard = [...taken.heard, ...n.night.set.shop.dispatchedEvents().slice(eventsBefore).map((e) => e.event)];
+    const counted = w.things.made["peanut.eaten"];
+    const said = `The right hand held the peanut ${taken.held} of 180 ticks at the take and ${held} of 240 while it was led to the mouth; the table's rows for it: ${tableRows.join(", ") || "none"}; world.things.made["peanut.eaten"] ${String(counted)}; the peanut where "${t.where}"; the shop sent: ${heard.join(", ") || "nothing"}; the game's happenings named peanut.eat: ${told.length}`;
+    return { heard, tableRows, told, counted, where: t.where, said };
+  };
+
+  // Until Dec 8, 2026 the mark said only "NOT MET (B2793)" and the row failed before the shop was asked anything: "no
+  // thing of kind peanut is in the room after the hand went into the bowl". The table does make the peanut and does
+  // count one eaten (its builder's print of Dec 8, 9:47 AM MT, P1 and P5), so the row takes the peanut and brings it
+  // to the mouth the table's way now (the lead's B3816 (3c)) and what was not met was the shop's own: "the shop does
+  // not write the happening from the table's count of peanuts eaten". SEEN FAILING so, with the mark off, Dec 8,
+  // 2026, 11:53 AM MT: "the peanut was eaten and the shop did not send peanut.eat alone.
+  // The right hand held the peanut 114 of 180 ticks at the take and 36 of 240 while it was led to the mouth; the
+  // table's rows for it: eaten on You; world.things.made["peanut.eaten"] 1; the peanut where "away"; the shop sent:
+  // nothing; the game's happenings named peanut.eat: 0". The shop reads the count now (src/shop/hears.ts,
+  // peanutsEatenCount) and the row is plain.
+  it("a peanut is taken out of the bowl by a closed hand and brought to the player's mouth: peanut.eat is sent, once, and the game says it once, of no man", () => {
+    const { n, ids } = peanutOutOfTheBowl();
+    expect(ids, "no thing of kind peanut is in the room after the hand closed in the bowl").not.toEqual([]);
+    const got = broughtToTheMouth(n, ids[0]!);
+    expect(got.tableRows, `the table wrote no row for the peanut eaten. ${got.said}`).toContain("eaten on You");
+    expect(got.heard.filter(onAMan).concat(got.heard.filter((e) => e.startsWith("peanut."))), `the peanut was eaten and the shop did not send peanut.eat alone. ${got.said}`).toEqual(["peanut.eat"]);
+    expect(got.told, `the game's happenings named peanut.eat, each with its man. ${got.said}`).toEqual(["null"]);
+  });
+
+  // THE TABLE'S PART OF THE PEANUT EATEN, held by itself (written while the row above was an expected failure,
+  // which passes whatever fails in it): a peanut was made, taken, and eaten by the table's own row and count.
+  it("a peanut out of the bowl, brought to the player's mouth: the table makes the peanut, writes its own row, eaten on You, counts 1 eaten, and the peanut is away", () => {
+    const { n, ids } = peanutOutOfTheBowl();
+    expect(ids, "no thing of kind peanut is in the room after the hand closed in the bowl").toHaveLength(1);
+    const got = broughtToTheMouth(n, ids[0]!);
+    expect(got.tableRows, got.said).toEqual(["eaten on You"]);
+    expect(got.counted, got.said).toBe(1);
+    expect(got.where, got.said).toBe("away");
   });
 });

@@ -121,9 +121,21 @@ describe("B3531 (3): the built page's worker behind Cache-Control: no-store (war
     await launched.page.close();
   }, 240_000);
 
-  afterAll(async () => {
+  // B4241 (1), a TEST change, the same as tests/page.contextlost's (fc4f7f78) and tests/page.soundlist's
+  // (d3731cbf): the browser and the server are closed inside the last case's own body and its own limit when the
+  // file is read whole; this hook then has nothing left to close. No limit is changed. Why: files of this shape
+  // fell on "Hook timed out in 10000ms" in whole reads of the page group (Dec 8, 2026, the third reader's,
+  // STATED by the lead); this file has not been seen to fall that way. A read that leaves the last case out
+  // still closes here, under the hook's own 10 s.
+  let closed = false;
+  const closeAll = async () => {
+    if (closed) return;
+    closed = true;
     await browser?.close();
     if (server) await new Promise<void>((r) => server.close(() => r()));
+  };
+  afterAll(async () => {
+    await closeAll();
   });
 
   /** One load in a tab of its own (the tab before it is closed by the caller): the address opened, the page's
@@ -364,6 +376,8 @@ describe("B3531 (3): the built page's worker behind Cache-Control: no-store (war
     } finally {
       folder = new Map();
       await context.close();
+      // The last case: the close is inside this body and this case's limit (B4241 (1)).
+      await closeAll();
     }
   }, 420_000);
 });

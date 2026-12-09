@@ -1,0 +1,97 @@
+// SCRATCH (not for commit): the fingers' largest step in the hand's own frame over a whole take-off.
+import { describe, expect, it } from "vitest";
+import * as THREE from "three";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { Inputs, InputSource, World } from "../src/core/world";
+import { scriptedHands } from "../src/hands/sources/scripted";
+import { tablePort } from "../src/hands/table-port";
+import { readTheList } from "../src/sound/testing/listread";
+import { joinFromDisk } from "../src/scenes/sal/built/testing";
+
+const TICKS = Number(process.env.FING_TICKS ?? 220);
+const NAMES = ["thumb", "index", "middle", "ring", "little"];
+describe("scratch fingers", () => {
+  for (const tier of (process.env.FING_TIERS ?? "rough,film").split(",") as ("rough" | "film")[]) {
+    it(`${tier}`, async () => {
+      await readTheList();
+      const man = await joinFromDisk(tier);
+      try {
+        man.stepped = false;
+        const night = startNight({ preset: "night.later", seed: 1987 });
+        const world = night.engine.world as World;
+        const hands = scriptedHands(config, tablePort, night.engine.ctx.random, []) as unknown as {
+          at(tick: number, w: Readonly<World>): Inputs;
+        };
+        let n = 0;
+        night.setSource({
+          name: "scripted",
+          gripBlend: 1,
+          at(tick: number, w: Readonly<World>): Inputs {
+            const inputs = hands.at(tick, w);
+            if (n === 30) inputs.presses.push("shop.buy:clippers");
+            n++;
+            return inputs;
+          },
+        } as unknown as InputSource);
+        for (let i = 0; i < 600; i++) night.engine.step(1);
+        const thing = world.things.list.find((t) => typeof t.data?.bought === "string" && t.where === "table");
+        expect(thing).toBeDefined();
+        const since = world.tick + 1;
+        const named = { thing: thing!.id, since };
+        const side = thing!.p[0] < 0 ? "R" : "L";
+        const tips = NAMES.map((nm) => man.root.getObjectByName(`${nm}_3_${side}`)!);
+        const handNode = man.root.getObjectByName(`index_1_${side}`)!.parent!;
+        const was = NAMES.map(() => new THREE.Vector3());
+        const now = new THREE.Vector3();
+        const most = NAMES.map(() => [0, 0] as [number, number]);
+        const steps: number[][] = [];
+        const read = (first: boolean, age: number): void => {
+          man.root.updateMatrixWorld(true);
+          const row: number[] = [];
+          tips.forEach((t, k) => {
+            t.getWorldPosition(now);
+            handNode.worldToLocal(now);
+            // the hand's frame may be scaled: back to metres by the hand's world scale
+            const sc = new THREE.Vector3().setFromMatrixScale(handNode.matrixWorld);
+            now.multiply(sc);
+            const d = first ? 0 : now.distanceTo(was[k]!);
+            was[k]!.copy(now);
+            row.push(d);
+            if (d > most[k]![0]) most[k] = [d, age];
+          });
+          steps.push(row);
+        };
+        man.drawAt(world as never, world.tick);
+        read(true, 0);
+        const wheres: string[] = [];
+        for (let i = 0; i < TICKS; i++) {
+          night.engine.step(1);
+          const age = world.tick - since;
+          (world.shop as { takeOff: unknown }).takeOff = { ...named };
+          man.drawAt(world as never, world.tick);
+          read(false, age);
+          const w = world.things.list.find((t) => t.id === thing!.id)?.where ?? "gone";
+          if (wheres[wheres.length - 1]?.split("@")[0] !== w) wheres.push(`${w}@${age}`);
+        }
+        console.log(
+          `FINGROWS ${tier} [thumb index middle ring little] mm by age: ` +
+            [0, 1, 2, 3, 59, 60, 61, 62, 63, 64, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 195, 196]
+              .map((a) => `${a}:[${steps[a + 1]!.map((d) => (d * 1000).toFixed(0)).join(" ")}]`)
+              .join(" "),
+        );
+        console.log(
+          `FING ${tier} side ${side} (${TICKS} ticks; the thing: ${wheres.join(", ")}): the tips' largest step in one tick in the hand's own frame, mm (into age): ` +
+            NAMES.map((nm, k) => `${nm} ${(most[k]![0] * 1000).toFixed(1)} (${most[k]![1]})`).join("; ") +
+            `. Ticks with any tip over 10 mm: ${steps
+              .map((r, i) => [i, Math.max(...r)] as [number, number])
+              .filter(([, d]) => d > 0.01)
+              .map(([i, d]) => `${i}:${(d * 1000).toFixed(1)}`)
+              .join(" ")}`,
+        );
+      } finally {
+        man.dispose();
+      }
+    }, 300_000);
+  }
+});

@@ -10,7 +10,7 @@ import { valueAt } from "../../core/random";
 import { REST_CLEAR_M, ROWS, SEATS, TABLE, placeOf, rowPlace, type Flat } from "./layout";
 import { footprintOf, gapBetween, shapeAt } from "./landing";
 import { kindOf, qAxis, qLying, qMul, qTurn, qUnit, yawOf, type Kind } from "./kinds";
-import { SIM, type HeadsSaid, clampInRoom, clampVelocity, groundAt, halfOf, HELD_ROUND, heldRound, isFlat, isFree, keepOut, letFly, radiusOf, sanitizeEventSpeed, sanitizeSpin, thingById, tipOver, wake } from "./things";
+import { BOWL_SEAT, HAND_FLAT, SIM, type HeadsSaid, clampInRoom, clampVelocity, groundAt, halfOf, HELD_AT_AXIS, HELD_ROUND, heldRound, inItsSeat, nearItsSeat, isFlat, isFree, keepOut, letFly, radiusOf, sanitizeEventSpeed, sanitizeSpin, thingById, tipOver, wake } from "./things";
 import { FAN, cardsOf, dropHomeWay, fanCardPose, holdPointOf, homeWayTicks, isCard, pathEnd, pinchOut, poseFan, spotOf, startHomeWay, startPath } from "./cards";
 import { dollarsWorth, isMoney, isPastLineOf, moneyOf, moneySpotOf, potPlace, stacksWorth } from "./money";
 import { moneySpots } from "./layout";
@@ -27,8 +27,8 @@ export const HAND = {
   /** How near a thing must be to the grip point to be grabbed, metres. */
   grabRadiusM: 0.07,
   /** The flat of the hand as a pusher: a circle of this radius, this far under the grip point. */
-  pushRadiusM: 0.045,
-  palmBelowM: 0.025,
+  pushRadiusM: HAND_FLAT.radiusM,
+  palmBelowM: HAND_FLAT.belowM,
   /** A push faster than this puts a tall thing on its side. */
   tipPushSpeed: 1.2,
   /**
@@ -259,8 +259,12 @@ export const heldPoseOf = (things: ThingsSlice, id: string, thing: Pose): Pose =
   return { p: [thing.p[0] + d[0], thing.p[1] + d[1], thing.p[2] + d[2]], q: qMul(thing.q, qAxis([1, 0, 0], -Math.PI / 2)) };
 };
 
-/** What a hand holds goes where the hand is. */
-export const carry = (things: ThingsSlice, id: string, side: HandSide, grip: Pose, heads?: HeadsSaid) => {
+/**
+ * What a hand holds goes where the hand is. `handStepM`: how far the hand itself went on this tick, when the
+ * caller knows it (the table's step); under HELD_AT_AXIS.stillStepM a hand at a man's seat's axis leaves the
+ * thing on the side of his post it is on (things.ts, HELD_AT_AXIS).
+ */
+export const carry = (things: ThingsSlice, id: string, side: HandSide, grip: Pose, heads?: HeadsSaid, handStepM?: number) => {
   const safeGrip: Pose = { p: grip.p, q: qUnit(grip.q) };
   if (id === FAN_ID) return void poseFan(things, "You", safeGrip, side, heads);
   const t = thingById(things, id);
@@ -270,7 +274,7 @@ export const carry = (things: ThingsSlice, id: string, side: HandSide, grip: Pos
   // A tall thing held leaning is as wide as it is tall for this: nothing held is ever in a solid.
   const half = kindOf(t.kind).tips ? Math.max(kindOf(t.kind).size[0], kindOf(t.kind).size[1]) / 2 : halfOf(t);
   // With the men's drawn heads handed on by the step, a man is his head over his shoulders (things.ts, keepOut).
-  const out = keepOut(pose.p, half, radiusOf(t), heads);
+  const out = keepOut(pose.p, half, radiusOf(t), heads, handStepM !== undefined && handStepM < HELD_AT_AXIS.stillStepM ? t.p : undefined);
   // The hand through his head's middle: the thing goes round his head to the far side, not there in one tick.
   // (`roundX`, `roundZ`: where it was put on its way round, on the tick before; `roundHx`, `roundHy`, `roundHz`:
   // where the hand had it then. They hold only while it is still there.)
@@ -648,6 +652,28 @@ export const throwOf = (was: readonly Vec3[] | undefined, now: Vec3): { v: Vec3;
   return { v, record };
 };
 
+/**
+ * The bowl of peanuts put into its seat, not thrown (things.ts, BOWL_SEAT, PUT, NOT THROWN): the speed it is
+ * let go with. `v` is the let-go's speed (throwOf's mean), `record` the hand's record with this tick's motion
+ * last. For any other thing, for the bowl farther than `takesM` from its seat, and for a hand whose ticks
+ * before this one moved faster than `slideSpeed` in the mean, it is `v`.
+ */
+export const putAtSeat = (things: ThingsSlice, id: string, v: Vec3, record: readonly Vec3[]): Vec3 => {
+  const last = record[record.length - 1];
+  const t = thingById(things, id);
+  if (!last || !t || !nearItsSeat(t)) return v;
+  let x = 0;
+  let y = 0;
+  let z = 0;
+  for (let i = 0; i < record.length - 1; i++) {
+    x += record[i]![0] / HAND.throwTicks;
+    y += record[i]![1] / HAND.throwTicks;
+    z += record[i]![2] / HAND.throwTicks;
+  }
+  if (hyp2(x, z) > BOWL_SEAT.slideSpeed) return v;
+  return [x, y, z];
+};
+
 // ---- a knock ----
 /**
  * A knock: the knuckles of an empty hand come down onto the felt or the rail faster than KNOCK.minSpeed.
@@ -771,7 +797,8 @@ export const pushWith = (things: ThingsSlice, was: Vec3, now: Vec3, holds: strin
   const uz = mz / moved;
   const pushed: string[] = [];
   for (const t of things.list) {
-    if (!isFree(t) || t.where === "air") continue;
+    // The bowl of peanuts in its seat takes no push (things.ts, BOWL_SEAT): a hand reaches level into it.
+    if (!isFree(t) || t.where === "air" || inItsSeat(t)) continue;
     if (t.p[1] + halfOf(t) < palm || t.p[1] - halfOf(t) > now[1] + HAND.palmBelowM) continue;
     const dx = t.p[0] - now[0];
     const dz = t.p[2] - now[2];
@@ -790,6 +817,10 @@ export const pushWith = (things: ThingsSlice, was: Vec3, now: Vec3, holds: strin
     wake(t);
     // For slipOffCard (things.ts): a thing a hand pushes on this tick goes as the hand pushes it.
     t.data.pushed = true;
+    // And where the hand stood as it pushed: a thing on its way off a card does not go back through the
+    // hand that pushed it and stands there still (things.ts, standersFor; the lead's B4055).
+    t.data.byX = now[0];
+    t.data.byZ = now[2];
     if (kindOf(t.kind).tips && speed > HAND.tipPushSpeed) tipOver(things, t);
     pushed.push(t.id);
   }

@@ -1,0 +1,117 @@
+{
+ "renderedFrom": {
+  "commit": "f56bb9a6559ab9c4a097da88f7fdcca7c15979c0",
+  "changes": 0,
+  "how": "public/assets/men/vince-head.rough.glb of this commit, byte for byte, laid into a sparse worktree of whole-game e6807c57 (never pushed) and drawn by the game's page; the top half is the rough file of 2a01806db5f5df5f0c2d00ca11076ab402cafc81 drawn the same way from that clean commit"
+ },
+ "filmBytes": 9521172,
+ "roughBytes": 2900228,
+ "headMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "bodyMirrored": "false is a setting of the Blender proof stills only; this picture is the game's page, which has no such setting",
+ "tier": "rough",
+ "camera": {
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimM": [
+   -0.83,
+   1.285,
+   0.0
+  ],
+  "fovDeg": 16.67,
+  "pixels": "960 x 960 each half"
+ },
+ "fileFormat": "JPEG at quality 90 (B906 (7)); every number in this record is read from the frames as drawn, before the JPEG was written",
+ "light": "the game's room as it stands at whole-game e6807c57, lamp on",
+ "face": "rest",
+ "layout": "top: before; bottom: after; same camera, face and light",
+ "caption": "top: rough file of 2a01806d, mean level of the whole half 75.79, of the head's pixels 80.73; bottom: rough file of f56bb9a6, mean level of the whole half 75.55, of the head's pixels 80.38",
+ "meanLevels": {
+  "topWholeHalf": 75.79,
+  "bottomWholeHalf": 75.55,
+  "topHeadPixels": 80.73,
+  "bottomHeadPixels": 80.38
+ },
+ "skinsPixels": {
+  "skinPixels": 466068,
+  "meanBefore": 89.285,
+  "meanAfter": 89.282,
+  "changedByMoreThan2Levels": 105,
+  "in1000": 0.225,
+  "largestChange": 16.4
+ },
+ "angleToFilmsShadedNormalDeg": {
+  "before": {
+   "pixels": 466068,
+   "roughSkin": 572225,
+   "filmSkin": 466394,
+   "median": 0.56,
+   "mean": 1.24,
+   "p90": 2.25,
+   "p99": 12.62
+  },
+  "after": {
+   "pixels": 466068,
+   "roughSkin": 572225,
+   "filmSkin": 466394,
+   "median": 0.56,
+   "mean": 1.24,
+   "p90": 2.25,
+   "p99": 12.62
+  }
+ },
+ "outline": {
+  "roughBeforeVsAfterPixelsThatDiffer": 0,
+  "overlapWithFilmBefore": 0.99831,
+  "overlapWithFilmAfter": 0.99831,
+  "headPixelsBefore": 635627,
+  "headPixelsAfter": 635627
+ },
+ "hairPixels": {
+  "before": {
+   "hairPixels": 80725,
+   "inner": 70281,
+   "angleToFilmDeg": {
+    "median": 12.84,
+    "p90": 30.88
+   },
+   "rough": {
+    "levelMean": 17.9,
+    "brightest1In100": 69.0,
+    "levelRmsAgainst15PxMean": 10.94,
+    "normalRmsAgainst15PxMeanDeg": 11.07
+   },
+   "film": {
+    "levelMean": 15.4,
+    "brightest1In100": 87.0,
+    "levelRmsAgainst15PxMean": 10.43,
+    "normalRmsAgainst15PxMeanDeg": 12.76
+   }
+  },
+  "after": {
+   "hairPixels": 80725,
+   "inner": 70281,
+   "angleToFilmDeg": {
+    "median": 12.84,
+    "p90": 30.88
+   },
+   "rough": {
+    "levelMean": 15.2,
+    "brightest1In100": 101.6,
+    "levelRmsAgainst15PxMean": 9.94,
+    "normalRmsAgainst15PxMeanDeg": 11.07
+   },
+   "film": {
+    "levelMean": 15.4,
+    "brightest1In100": 87.0,
+    "levelRmsAgainst15PxMean": 10.43,
+    "normalRmsAgainst15PxMeanDeg": 12.76
+   }
+  }
+ },
+ "barOfTheHairsRoughness": "said at 9c066921 before the bake, with the lead's two conditions of B906 (2): the hair's brightest 1 in 100 within 20 in 100 of film's through the same camera on both faces (69.6 to 104.4 at rest, 122.1 to 183.1 at the laugh's peak); the skin's mean level within 0.3 and no more than 1 pixel in 1,000 changing by more than 2 levels; the skin's angle to film unchanged to two places; outline 0 pixels differ",
+ "picture": "f56bb9a6_rough_in_the_games_scene_from_the_seat_x3_rest_lamp_on_top_file_of_2a01806d_bottom_file_of_f56bb9a6.jpg",
+ "sha256": "9e7015a4dd898b70a6a4cd8b74144e1953da35f484d94c19337c5ecf61f215b2"
+}

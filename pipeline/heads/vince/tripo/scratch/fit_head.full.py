@@ -1,0 +1,888 @@
+"""Vince's moving head laid onto Brandon's file (lead's B987 (1)).
+
+The built head's points (8d815493's two tiers: sockets, lids, lip seam, the mouth's inside, teeth, tongue, eyeballs,
+the 68 shapes, the toothpick) are carried onto the file's surface: a smooth bend of space found from the 478 places of
+the face on both heads (landmarks.py) and then from the nearest places of his surface, the points that show pressed
+onto his surface, the points that do not show (inside the eye openings, behind the lips, under the hair) carried by
+the bend and their neighbours, the shapes carried as offsets through the bend's own local frame. A fresh unwrapping,
+his colour unchanged and a normal picture drawn by nearest places of his surface. The brow's own piece of the old
+head is left out (his brows are on his skin); the seams' copies come after the old points, whose order is kept.
+
+usage: python3 fit_head.py <vince_head_tripo_e754451b.glb> <old film glb> <old rough glb> <still film glb> <out folder> [cache folder] [--piece <folder>] [--hairnormal <folder>]
+With --hairnormal the hair builder's normal picture of his hair, drawn into this head's atlas (tripo.json fit.hairNormal),
+is laid over the normal picture's texels he drew.
+With --piece the old head's hair shell is left out and the hair builder's piece of his hair (tripo.json fit.hairPiece,
+never in git) stands in its place, inside the head's one primitive and one atlas (lead's B1018).
+System Python: numpy, scipy, Pillow, xatlas. No Blender, no paid call. The file is never in git.
+"""
+import hashlib, json, os, struct, sys, time, io
+import numpy as np
+from PIL import Image
+from scipy.spatial import cKDTree
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
+from scipy import ndimage
+from scipy.interpolate import RBFInterpolator
+import xatlas
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+T = json.load(open(os.path.join(HERE, "tripo.json")))
+K = T["fit"]
+if os.environ.get("FIT_TRY"):                                           # a trial's numbers, never a proof's
+    for k__, v__ in json.loads(os.environ["FIT_TRY"]).items():
+        if isinstance(v__, dict):
+            K[k__].update(v__)
+        else:
+            K[k__] = v__
+PIECE = None                                                            # the hair builder's piece, a folder outside the tree
+if "--piece" in sys.argv:
+    i__ = sys.argv.index("--piece"); PIECE = sys.argv[i__ + 1]; del sys.argv[i__:i__ + 2]
+HAIRN = None                                                            # the hair builder's normal picture of his hair in this head's atlas, a folder outside the tree
+if "--hairnormal" in sys.argv:
+    i__ = sys.argv.index("--hairnormal"); HAIRN = sys.argv[i__ + 1]; del sys.argv[i__:i__ + 2]
+SRC, OLD_FILM, OLD_ROUGH, STILL, OUT = sys.argv[1:6]
+CACHE = sys.argv[6] if len(sys.argv) > 6 else None
+os.makedirs(OUT, exist_ok=True)
+t0 = time.time()
+REC = {"source": {"file": os.path.basename(SRC), "sha256": T["sha256"]}, "kinds": T["fit"]["kinds"]}
+CT = {5120: np.int8, 5121: np.uint8, 5122: np.int16, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}
+NC = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
+
+
+def lap(s):
+    print(f"[{time.time() - t0:6.1f}s] {s}", flush=True)
+
+
+def unit(v):
+    return v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-20)
+
+
+def sha(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for blk in iter(lambda: f.read(1 << 24), b""):
+            h.update(blk)
+    return h.hexdigest()
+
+
+# ------------------------------------------------------------------ his surface
+def read_his():
+    """his head above the collar in the game head's frame: places, facings, colours, kinds, height over the cut."""
+    if CACHE and os.path.exists(os.path.join(CACHE, "his.npz")):
+        z = np.load(os.path.join(CACHE, "his.npz"))
+        return z["H"], z["N"], z["C"], z["kind"], z["above"]
+    assert sha(SRC) == T["sha256"], "not the file Brandon sent"
+    f = open(SRC, "rb"); f.read(12); jl, _ = struct.unpack("<II", f.read(8)); J = json.loads(f.read(jl)); f.read(8); off = f.tell()
+    mm = np.memmap(SRC, dtype=np.uint8, mode="r", offset=off)
+
+    def acc(i, dt, n):
+        a = J["accessors"][i]; bv = J["bufferViews"][a["bufferView"]]; o = bv.get("byteOffset", 0) + a.get("byteOffset", 0)
+        return np.frombuffer(mm[o:o + a["count"] * n * np.dtype(dt).itemsize].tobytes(), dtype=dt).reshape(-1, n)
+    pr = J["meshes"][0]["primitives"][0]
+    P0 = acc(pr["attributes"]["POSITION"], "<f4", 3).astype(np.float64); UV0 = acc(pr["attributes"]["TEXCOORD_0"], "<f4", 2)
+    I0 = acc(pr["indices"], "<u4", 1).reshape(-1, 3).astype(np.int64)
+    bv = J["bufferViews"][J["images"][J["textures"][J["materials"][0]["pbrMetallicRoughness"]["baseColorTexture"]["index"]]["source"]]["bufferView"]]
+    PIC = np.asarray(Image.open(io.BytesIO(mm[bv.get("byteOffset", 0):bv.get("byteOffset", 0) + bv["byteLength"]].tobytes())).convert("RGB")).astype(np.float32)
+    u = np.clip((UV0[:, 0] * PIC.shape[1]).astype(int), 0, PIC.shape[1] - 1); v = np.clip((UV0[:, 1] * PIC.shape[0]).astype(int), 0, PIC.shape[0] - 1)
+    C0 = PIC[v, u]
+    kind_t = np.load(os.path.join(HERE, K["kinds"]["file"]))["kind"]
+    assert len(kind_t) == len(I0), "the kinds are not this file's triangles"
+    _, first, inv = np.unique(P0, axis=0, return_index=True, return_inverse=True)
+    inv = inv.reshape(-1)
+    P, C = P0[first], C0[first]; I = inv[I0]
+    kind = np.ones(len(P), dtype=np.int8)
+    for k_ in (3, 6, 7, 2, 5):                                       # the later named win where two kinds meet at a point
+        kind[np.unique(I[kind_t == k_])] = k_
+    I = I[(I[:, 0] != I[:, 1]) & (I[:, 1] != I[:, 2]) & (I[:, 0] != I[:, 2])]
+    Kc = T["collar"]
+    rg = C[:, 0] - C[:, 1]
+    is_collar = (C[:, 0] > Kc["redOver"]) & (rg >= Kc["redLessGreen"][0]) & (rg <= Kc["redLessGreen"][1]) & (P[:, 1] < Kc["underY"])
+    axis = np.array([np.median(P[is_collar, 0]), np.median(P[is_collar, 2])])
+    ang = np.arctan2(P[:, 0] - axis[0], P[:, 2] - axis[1])
+    n_s = Kc["sectors"]
+    sec = np.minimum(((ang + np.pi) / (2 * np.pi) * n_s).astype(int), n_s - 1)
+    top = np.full(n_s, np.nan)
+    for s in range(n_s):
+        m = is_collar & (sec == s)
+        if m.sum() > 50:
+            top[s] = np.percentile(P[m, 1], Kc["percentile"])
+    ok = ~np.isnan(top)
+    top = np.interp(np.arange(n_s), np.where(ok)[0], top[ok], period=n_s)
+    top = ndimage.median_filter(top, 5, mode="wrap"); top = ndimage.gaussian_filter1d(top, 1.5, mode="wrap")
+    edge = np.interp((ang + np.pi) / (2 * np.pi) * n_s - 0.5, np.arange(n_s), top, period=n_s) + Kc["aboveBy"]
+    keep_p = P[:, 1] > edge
+    tri = I[keep_p[I].all(1)]
+    g = coo_matrix((np.ones(len(tri) * 2, dtype=np.int8), (np.r_[tri[:, 0], tri[:, 1]], np.r_[tri[:, 1], tri[:, 2]])), shape=(len(P), len(P)))
+    lab = connected_components(g, directed=False)[1]
+    tri = tri[lab[tri[:, 0]] == lab[int(np.argmax(P[:, 2]))]]
+    used = np.unique(tri); re = -np.ones(len(P), dtype=np.int64); re[used] = np.arange(len(used))
+    Ph, Th = P[used], re[tri]
+    fn = np.cross(Ph[Th[:, 1]] - Ph[Th[:, 0]], Ph[Th[:, 2]] - Ph[Th[:, 0]])
+    Nh = np.zeros_like(Ph)
+    for c in range(3):
+        np.add.at(Nh, Th[:, c], fn)
+    Nh = unit(Nh)
+    F = T["frame"]; s = F["metresAUnit"]
+    origin = np.array([F["middleX"], F["eyeLineY"], F["irisFrontZ"] - F["eyeballRadiusM"] / s])
+    out = ((Ph - origin) * s).astype(np.float32), Nh.astype(np.float32), C[used].astype(np.float32), kind[used], ((P[used, 1] - edge[used]) * s).astype(np.float32)
+    if CACHE:
+        np.savez(os.path.join(CACHE, "his.npz"), H=out[0], N=out[1], C=out[2], kind=out[3], above=out[4])
+    return out
+
+
+# ------------------------------------------------------------------ a glb, read whole
+def read_glb(path):
+    b = open(path, "rb").read(); jl = struct.unpack("<I", b[12:16])[0]; j = json.loads(b[20:20 + jl]); bin_ = b[20 + jl + 8:]
+
+    def acc(i):
+        a = j["accessors"][i]; n = NC[a["type"]]; dt = CT[a["componentType"]]
+        if "bufferView" in a:
+            bv = j["bufferViews"][a["bufferView"]]; o = bv.get("byteOffset", 0) + a.get("byteOffset", 0)
+            assert not bv.get("byteStride") or bv["byteStride"] == np.dtype(dt).itemsize * n
+            arr = np.frombuffer(bin_, dt, a["count"] * n, o).reshape(a["count"], n).copy()
+        else:
+            arr = np.zeros((a["count"], n), dt)
+        if "sparse" in a:
+            sp = a["sparse"]; bi = j["bufferViews"][sp["indices"]["bufferView"]]
+            idx = np.frombuffer(bin_, CT[sp["indices"]["componentType"]], sp["count"], bi.get("byteOffset", 0) + sp["indices"].get("byteOffset", 0))
+            bv = j["bufferViews"][sp["values"]["bufferView"]]
+            arr[idx] = np.frombuffer(bin_, dt, sp["count"] * n, bv.get("byteOffset", 0) + sp["values"].get("byteOffset", 0)).reshape(sp["count"], n)
+        return arr
+
+    def image(i):
+        bv = j["bufferViews"][j["images"][i]["bufferView"]]
+        return bin_[bv.get("byteOffset", 0):bv.get("byteOffset", 0) + bv["byteLength"]]
+    return j, acc, image
+
+
+def old_head(path):
+    """the old head's own mesh as one list of points: places, facings, part numbers, colours, triangles, the shapes' moves; the brow's piece left out."""
+    j, acc, _ = read_glb(path)
+    node = {n["name"]: n for n in j["nodes"]}
+    mesh = j["meshes"][node["head"]["mesh"]]
+    names = mesh["extras"]["targetNames"]
+    P, N, PART, COL, TRI = [], [], [], [], []
+    TG = [[] for _ in names]
+    off = 0
+    for p in mesh["primitives"]:
+        if j["materials"][p["material"]]["name"] == "clay_brow":
+            continue
+        pos = acc(p["attributes"]["POSITION"]).astype(np.float64)
+        P.append(pos); N.append(acc(p["attributes"]["NORMAL"]).astype(np.float64)); PART.append(np.round(acc(p["attributes"]["_PART"]).ravel()).astype(int))
+        COL.append(acc(p["attributes"]["COLOR_0"])); TRI.append(acc(p["indices"]).reshape(-1, 3).astype(np.int64) + off)
+        for k_, tg in enumerate(p["targets"]):
+            d = acc(tg["POSITION"]).astype(np.float64)
+            ix = np.where(np.abs(d).max(1) > 0)[0]
+            TG[k_].append((ix + off, d[ix]))
+        off += len(pos)
+    P, N, PART, COL, TRI = np.vstack(P), np.vstack(N), np.concatenate(PART), np.vstack(COL), np.vstack(TRI)
+    TG = [(np.concatenate([a for a, _ in t]), np.vstack([b for _, b in t])) for t in TG]
+    # the brow's piece inside a one-piece head (the rough tier): its triangles and points go
+    brow = PART == 7
+    if brow.any():
+        TRI = TRI[~brow[TRI].any(1)]
+        keep = ~brow; re = -np.ones(len(P), dtype=np.int64); re[keep] = np.arange(keep.sum())
+        P, N, PART, COL, TRI = P[keep], N[keep], PART[keep], COL[keep], re[TRI]
+        TG = [(re[a][re[a] >= 0], b[re[a] >= 0]) for a, b in TG]
+    return {"j": j, "acc": acc, "node": node, "names": names, "P": P, "N": N, "part": PART, "col": COL, "tri": TRI, "tg": TG, "mesh": mesh}
+
+
+# ------------------------------------------------------------------ which old points show
+def ray_hits(orig, dirn, V, tri, reach):
+    """does the ray from each orig along dirn meet a triangle within reach."""
+    a, e1, e2 = V[tri[:, 0]], V[tri[:, 1]] - V[tri[:, 0]], V[tri[:, 2]] - V[tri[:, 0]]
+    hit = np.zeros(len(orig), dtype=bool)
+    for c0 in range(0, len(orig), 64):
+        o = orig[c0:c0 + 64][:, None, :]; d = dirn[c0:c0 + 64][:, None, :]
+        pv = np.cross(d, e2[None]); det = (e1[None] * pv).sum(2)
+        ok = np.abs(det) > 1e-14; inv = 1.0 / np.where(ok, det, 1.0)
+        tv = o - a[None]; u = (tv * pv).sum(2) * inv
+        qv = np.cross(tv, e1[None]); v = (d * qv).sum(2) * inv; tt = (e2[None] * qv).sum(2) * inv
+        hit[c0:c0 + 64] = (ok & (u >= 0) & (v >= 0) & (u + v <= 1) & (tt > 1e-5) & (tt < reach)).any(1)
+    return hit
+
+
+def shows(H, balls_old, lips_old):
+    """per point of the old head: 0 shows; 1 inside an eye opening; 2 behind the lips; 3 skin under the hair; 4 the mouth's own parts. And which showing points are lids."""
+    P, N, part, tri = H["P"], H["N"], H["part"], H["tri"]
+    st = np.zeros(len(P), dtype=int); st[(part >= 1) & (part <= 5)] = 4
+    lid = np.zeros(len(P), dtype=bool)
+    skin = part == 0
+    for c in balls_old:
+        d = P - c; r = np.linalg.norm(d, axis=1)
+        near = skin & (r < K["oldEyeballRadiusM"] + K["socketReachM"])
+        facing = (unit(N) * d).sum(1) / np.maximum(r, 1e-9)
+        st[near & (facing < K["socketFacing"])] = 1
+        lid |= near & (facing >= K["socketFacing"])
+    box = skin & (np.abs(P[:, 0] - lips_old[0]) < K["mouthBoxM"][0]) & (np.abs(P[:, 1] - lips_old[1]) < K["mouthBoxM"][1]) & (P[:, 2] > lips_old[2] - K["mouthBoxM"][2])
+    tb = tri[((np.abs(P[tri][:, :, 0] - lips_old[0]) < 2 * K["mouthBoxM"][0]) & (np.abs(P[tri][:, :, 1] - lips_old[1]) < 2.5 * K["mouthBoxM"][1])).all(1) & (part[tri[:, 0]] <= 5)]
+    ix = np.where(box)[0]
+    hit = ray_hits(P[ix] + unit(N[ix]) * 3e-4, unit(N[ix]), P, tb, K["lipRayReachM"])
+    st[ix[hit]] = 2
+    hair = np.where(part == 6)[0]
+    if len(hair):
+        th = cKDTree(P[hair]); sk = np.where(skin & (st == 0))[0]
+        for i, nb in zip(sk, th.query_ball_point(P[sk], K["underHairReachM"])):
+            if nb:
+                v = P[hair[nb]] - P[i]; l = np.linalg.norm(v, axis=1)
+                if ((v @ unit(N[i])) > K["underHairCone"] * l).any():
+                    st[i] = 3
+    return st, lid
+
+
+# ------------------------------------------------------------------ run
+H_, Nh, Ch, Kh, above = read_his()
+H_ = H_.astype(np.float64); Nh = Nh.astype(np.float64); Ch = Ch.astype(np.float64)
+lap(f"his surface above the collar: {len(H_)} places; kinds " + json.dumps({str(k_): int((Kh == k_).sum()) for k_ in np.unique(Kh)}))
+
+# the neck under the cut, as still_head.py hangs it: sampled as places with the colour of his own skin over the cut
+js, accs, _ = read_glb(STILL)
+sp = accs(js["meshes"][0]["primitives"][0]["attributes"]["POSITION"]).astype(np.float64); sn = accs(js["meshes"][0]["primitives"][0]["attributes"]["NORMAL"]).astype(np.float64)
+nk = json.load(open(os.path.join(os.path.dirname(STILL), "still_head.json")))["tiers"]["film"]["neckPoints"] // 2
+top_r, low_r = sp[-2 * nk:-nk], sp[-nk:]
+rows = K["neckRows"]
+tt_ = np.linspace(0, 1, rows)[:, None, None]
+neck_P = (top_r[None] * (1 - tt_) + low_r[None] * tt_).reshape(-1, 3)
+rad = unit(np.c_[low_r[:, 0] - T["neck"]["ringMiddleXZM"][0], np.zeros(nk), low_r[:, 2] - T["neck"]["ringMiddleXZM"][1]])
+neck_N = np.repeat(rad[None], rows, axis=0).reshape(-1, 3)
+# (6) the neck's colour: from his own skin just above the cut, by the angle round the neck; the band right over the cut takes it too
+tree_all = cKDTree(H_)
+band = (above > K["neckColourFromM"][0]) & (above < K["neckColourFromM"][1]) & (Kh == 1)
+tb_ = cKDTree(H_[band])
+_, nb = tb_.query(top_r + np.array([0, 0.5 * sum(K["neckColourFromM"]), 0]), k=K["neckColourNearest"])
+col_ring = np.median(Ch[band][nb], axis=1)
+col_ring = ndimage.gaussian_filter1d(col_ring, K["neckColourEvenPoints"], axis=0, mode="wrap")
+neck_C = np.repeat(col_ring[None], rows, axis=0).reshape(-1, 3)
+low_band = np.where(above < K["neckColourFromM"][0])[0]
+_, nr = cKDTree(top_r).query(H_[low_band])
+w_ = np.clip(above[low_band] / K["neckColourFromM"][0], 0, 1)[:, None] ** 2
+C_all = Ch.copy(); C_all[low_band] = Ch[low_band] * w_ + col_ring[nr] * (1 - w_)
+SKIN_RGB = np.median(col_ring, axis=0)
+REC["neck"] = {"how": "the neck's colour is taken from the file's own skin %g to %g mm above the cut, by the angle round the neck (middle colour of the %d nearest places, evened over %g points of the ring); the band under %g mm over the cut is drawn toward it too"
+               % (K["neckColourFromM"][0] * 1e3, K["neckColourFromM"][1] * 1e3, K["neckColourNearest"], K["neckColourEvenPoints"], K["neckColourFromM"][0] * 1e3),
+               "ringRgbLowestHighest": [[round(float(x)) for x in col_ring.min(0)], [round(float(x)) for x in col_ring.max(0)]], "stillHeadNeckRgb": [203, 120, 111]}
+# everything his: the surface and the neck
+A_P = np.vstack([H_, neck_P]); A_N = np.vstack([Nh, neck_N]); A_C = np.vstack([C_all, neck_C]); A_K = np.r_[Kh, np.ones(len(neck_P), dtype=np.int8)]
+tree_A = cKDTree(A_P)
+not_eye = np.where(A_K != 5)[0]; tree_ne = cKDTree(A_P[not_eye])
+hair_places = np.where(A_K == 2)[0]; tree_hair = cKDTree(A_P[hair_places])
+lap(f"the neck: {len(neck_P)} places under the cut; " + REC["neck"]["how"])
+
+# ---- the eyeballs: by the lids' openings (the eye kind's patch), each in the middle of its own opening
+R_old = K["oldEyeballRadiusM"]
+balls_new, eye_rec = [], {}
+for name, sgn in (("left", 1), ("right", -1)):
+    Q = H_[(Kh == 5) & (np.sign(H_[:, 0]) == sgn)]
+    lo, hi = np.percentile(Q, 0.5, axis=0), np.percentile(Q, 99.5, axis=0)
+    mid = 0.5 * (lo + hi)
+    eye_rec[name] = {"openingMm": {"x": [round(float(lo[0] * 1e3), 1), round(float(hi[0] * 1e3), 1)], "y": [round(float(lo[1] * 1e3), 1), round(float(hi[1] * 1e3), 1)]}, "byRadius": {}}
+    skin_near = H_[(Kh != 5) & (np.linalg.norm(H_[:, :2] - mid[:2], axis=1) < 0.03) & (H_[:, 2] > 0)]
+    for R in K["eyeballRadiiTriedM"]:
+        # the ball of this radius that lies best in the painted eye's own surface (the lids were shaped round it)
+        c = Q.mean(0) - np.array([0, 0, R]); use = np.ones(len(Q), dtype=bool)
+        for it in range(120):
+            d = Q[use] - c; r = np.linalg.norm(d, axis=1); c = c + ((r - R)[:, None] * d / r[:, None]).mean(0)
+            if it == 60:
+                off_ = np.abs(np.linalg.norm(Q - c, axis=1) - R); use = off_ < np.percentile(off_, K["eyeFitKeepPercent"])
+        pen = R - np.linalg.norm(skin_near - c, axis=1)                 # how far his lids' skin lies inside such a ball
+        gapq = np.linalg.norm(Q - c, axis=1) - R
+        eye_rec[name]["byRadius"]["%g" % (R * 1e3)] = {"middleMm": [round(float(x * 1e3), 2) for x in c], "lidSkinInsideTheBallMm": {"most": round(float(pen.max() * 1e3), 2), "p99": round(float(np.percentile(pen, 99) * 1e3), 2), "placesOver0.3": int((pen > 3e-4).sum())},
+                                                    "paintedEyeOffTheBallMm": {"rms": round(float(np.sqrt((gapq ** 2).mean()) * 1e3), 2), "lowest": round(float(gapq.min() * 1e3), 2), "highest": round(float(gapq.max() * 1e3), 2)}}
+    eye_rec[name]["openingMiddleMm"] = [round(float(mid[0] * 1e3), 2), round(float(mid[1] * 1e3), 2)]
+    balls_new.append(mid)
+R_new = K["eyeballRadiusM"]
+balls_new = [np.array(eye_rec[n]["byRadius"]["%g" % (R_new * 1e3)]["middleMm"]) * 1e-3 for n in ("left", "right")]
+REC["eyeballs"] = {"radiusM": R_new, "oldRadiusM": R_old, "left": eye_rec["left"], "right": eye_rec["right"], "middlesMm": {"left": [round(float(x * 1e3), 2) for x in balls_new[0]], "right": [round(float(x * 1e3), 2) for x in balls_new[1]]}}
+lap("eyeballs: " + json.dumps(REC["eyeballs"]))
+
+film = old_head(OLD_FILM); rough = old_head(OLD_ROUGH)
+balls_old = [np.array(film["node"]["eyeball_L"]["translation"]), np.array(film["node"]["eyeball_R"]["translation"])]
+LO = json.load(open(os.path.join(HERE, K["landmarks"]["old"]))); LH = json.load(open(os.path.join(HERE, K["landmarks"]["his"])))
+pairs = [(i, a, b) for i, (a, b) in enumerate(zip(LO["placesM"], LH["placesM"])) if i < 468 and a is not None and b is not None and i not in set(K["landmarks"]["leftOut"])]
+lm_src = np.array([a for _, a, _ in pairs]); lm_dst = np.array([b for _, _, b in pairs])
+# The pairs are sieved: a pair that a very even bend through the others misses by much is a place the finder put on two
+# different things (the nose's edge on one head, the cheek behind it on the other) and is left out.
+lm_keep = np.ones(len(lm_src), dtype=bool)
+for _ in range(K["landmarks"]["sieveRounds"]):
+    f_ = RBFInterpolator(lm_src[lm_keep] * 10.0, (lm_dst - lm_src)[lm_keep] * 10.0, kernel=K["kernel"], smoothing=K["landmarks"]["sieveSmoothing"], degree=1)
+    r_ = np.linalg.norm(f_(lm_src * 10.0) / 10.0 - (lm_dst - lm_src), axis=1)
+    lm_keep = r_ < max(K["landmarks"]["sieveAtLeastM"], K["landmarks"]["sieveTimesMiddle"] * np.median(r_[lm_keep]))
+REC["landmarks"] = {"pairs": int(len(lm_src)), "kept": int(lm_keep.sum()), "leftOutBySieve": [int(pairs[i][0]) for i in np.where(~lm_keep)[0]]}
+lm_src, lm_dst = lm_src[lm_keep], lm_dst[lm_keep]
+lips_old = np.mean([LO["placesM"][13], LO["placesM"][14]], axis=0)
+for Hd in (film, rough):
+    Hd["st"], Hd["lid"] = shows(Hd, balls_old, lips_old)
+lap("old film head: %d points; show %d, in the eye openings %d, behind the lips %d, skin under the hair %d, the mouth's parts %d; lids %d" % ((len(film["P"]),) + tuple(int((film["st"] == k_).sum()) for k_ in range(5)) + (int(film["lid"].sum()),)))
+
+# ---- the bend of space
+S_ = 10.0                                                                # the bend is solved in tenths of a metre
+fP, fN, fst = film["P"], unit(film["N"]), film["st"]
+vis = np.where(fst == 0)[0]
+# farthest-point choice of the points the bend is asked at
+ch = [int(vis[0])]; dmin = np.linalg.norm(fP[vis] - fP[ch[0]], axis=1)
+for _ in range(K["askedPoints"] - 1):
+    k_ = int(np.argmax(dmin)); ch.append(int(vis[k_])); dmin = np.minimum(dmin, np.linalg.norm(fP[vis] - fP[vis[k_]], axis=1))
+ch = np.array(ch)
+is_hair = film["part"][ch] == 6
+sub = np.arange(0, len(A_P), K["nearestEvery"])
+sub = np.unique(np.r_[sub, np.arange(len(H_), len(A_P))])
+t_hair = sub[A_K[sub] == 2]; t_skin = sub[(A_K[sub] != 2) & (A_K[sub] != 5) & (A_K[sub] != 7)]
+tr_h, tr_s = cKDTree(A_P[t_hair]), cKDTree(A_P[t_skin])
+# fixed: the ring at the neck's foot stays; the eyeballs' fronts go to the new eyeballs
+ring = np.where((film["part"] == 0) & (fP[:, 1] < K["ringStaysUnderYM"]))[0]
+g = np.array([[np.sin(a) * np.cos(b), np.sin(a) * np.sin(b), np.cos(a)] for a in np.radians([0, 20, 40, 60]) for b in np.radians(np.arange(0, 360, 45))])
+cap_src = np.vstack([c + R_old * g for c in balls_old]); cap_dst = np.vstack([c + R_new * g for c in balls_new])
+
+
+def bend_of(src, dst, smooth):
+    f = RBFInterpolator(src * S_, (dst - src) * S_, kernel=K["kernel"], smoothing=smooth, degree=1)
+    return lambda X: np.vstack([f(X[c0:c0 + 4000] * S_) for c0 in range(0, len(X), 4000)]) / S_
+
+
+base_src = np.vstack([lm_src, cap_src, fP[ring[::K["ringEvery"]]]]); base_dst = np.vstack([lm_dst, cap_dst, fP[ring[::K["ringEvery"]]]])
+base_sm = np.r_[np.full(len(lm_src), K["smoothing"]["landmarks"]), np.full(len(cap_src), K["smoothing"]["eyeballs"]), np.full(len(ring[::K["ringEvery"]]), K["smoothing"]["ring"])]
+D = bend_of(base_src, base_dst, base_sm)
+steps = []
+for r_, (sm, reach) in enumerate(zip(K["smoothing"]["nearest"], K["nearestReachM"])):
+    X = fP[ch] + D(fP[ch]); tgt = np.zeros_like(X); ok = np.zeros(len(ch), dtype=bool)
+    for m_, tr, ti in ((is_hair, tr_h, t_hair), (~is_hair, tr_s, t_skin)):
+        ii = np.where(m_)[0]
+        d, nb = tr.query(X[ii], k=8, workers=-1)
+        fits = ((A_N[ti[nb]] * fN[ch[ii]][:, None, :]).sum(2) > K["facingAgrees"]) & (d < reach)
+        firstfit = np.argmax(fits, axis=1); has = fits.any(1)
+        q = ti[nb[np.arange(len(ii)), firstfit]]
+        # onto the plane through his nearest place, so the points keep their spacing along the surface
+        tgt[ii] = X[ii] - ((X[ii] - A_P[q]) * A_N[q]).sum(1)[:, None] * A_N[q]; ok[ii] = has
+    ok &= fP[ch][:, 1] >= K["ringStaysUnderYM"]
+    off_ = np.linalg.norm(tgt[ok] - X[ok], axis=1)
+    steps.append({"asked": int(len(ch)), "found": int(ok.sum()), "offBeforeMm": {"middle": round(float(np.median(off_) * 1e3), 2), "p95": round(float(np.percentile(off_, 95) * 1e3), 2)}, "smoothing": sm, "reachMm": reach * 1e3})
+    lap("bend step %d: " % r_ + json.dumps(steps[-1]))
+    D = bend_of(np.vstack([base_src, fP[ch[ok]]]), np.vstack([base_dst, tgt[ok]]), np.r_[base_sm, np.full(int(ok.sum()), sm)])
+REC["bend"] = {"landmarkPairs": int(len(lm_src)), "eyeballFrontPlaces": int(len(cap_src)), "ringPlaces": int(len(ring[::K["ringEvery"]])), "kernel": K["kernel"], "steps": steps}
+
+
+def jacobian(X, h=5e-4):
+    J = np.zeros((len(X), 3, 3))
+    for a in range(3):
+        e = np.zeros(3); e[a] = h
+        J[:, :, a] = (D(X + e) - D(X - e)) / (2 * h)
+    return J + np.eye(3)[None]
+
+
+def lay(Hd, name):
+    """one tier's points onto his surface."""
+    P, N, part, st, lid = Hd["P"], unit(Hd["N"]), Hd["part"], Hd["st"], Hd["lid"]
+    X = P + D(P)
+    Hd["X"] = X.copy()
+    J = jacobian(P)
+    Nw = unit(np.einsum("nij,nj->ni", np.linalg.inv(J).transpose(0, 2, 1), N))
+    out_kind = np.ones(len(P), dtype=np.int8)
+    groups = [(np.where((st == 0) & ~lid)[0], tree_A, None), (np.where((st == 0) & lid)[0], tree_ne, not_eye), (np.where(st == 3)[0], tree_A, None)]
+
+    def press(Z0, rounds, reach):
+        """along each point's own bent facing to his surface: the step toward his nearest place, its part along the facing
+        only, taken again from where it lands; so the points keep their places beside each other. Lids only onto what is
+        not his painted eye."""
+        Z = Z0.copy(); got = np.zeros(len(P), dtype=bool)
+        for ii, tr, ti in groups:
+            if not len(ii):
+                continue
+            for it in range(rounds):
+                d, nb = tr.query(Z[ii], k=6, workers=-1)
+                q0 = nb if ti is None else ti[nb]
+                fits = ((A_N[q0] * Nw[ii][:, None, :]).sum(2) > K["facingAgrees"]) & (d < K["pressReachM"])
+                firstfit = np.argmax(fits, axis=1); ok_ = fits.any(1) | (d[:, 0] < K["pressReachM"])
+                q = q0[np.arange(len(ii)), firstfit]
+                cs = (Nw[ii] * A_N[q]).sum(1)
+                along = ((A_P[q] - Z[ii]) * A_N[q]).sum(1) / np.maximum(np.abs(cs), K["pressSlant"]) * np.where(cs < 0, -1.0, 1.0)
+                along = np.clip(along, -reach, reach)
+                Z[ii[ok_]] += (Nw[ii] * along[:, None])[ok_]
+                got[ii[ok_]] = True; out_kind[ii[ok_]] = A_K[q[ok_]]
+        return Z, got
+
+    def carried(res, got):
+        """the rest (in the eye openings, behind the lips, the mouth's parts, any point with no place found): the mean of the nearest pressed points' steps."""
+        src = np.where(got & (st == 0))[0]; rest = np.where(~got | (st == 1) | (st == 2) | (st == 4))[0]
+        d, nb = cKDTree(P[src]).query(P[rest], k=K["carriedByNearest"])
+        wt = 1.0 / np.maximum(d, 1e-6) ** 2; wt /= wt.sum(1, keepdims=True)
+        res = res.copy(); res[rest] = (res[src][nb] * wt[:, :, None]).sum(1) * np.exp(-d[:, :1] / K["carriedFadeM"])
+        return res
+    # the skin's and hair's own net, one knot a place, to even the press's steps over
+    outer = np.isin(part, (0, 6))
+    _, winv = np.unique(np.round(P, 6), axis=0, return_inverse=True); winv = winv.reshape(-1); nW = int(winv.max()) + 1
+    to_ = Hd["tri"][outer[Hd["tri"][:, 0]]]; ew = np.unique(np.sort(winv[np.r_[to_[:, [0, 1]], to_[:, [1, 2]], to_[:, [2, 0]]]], axis=1), axis=0); ew = ew[ew[:, 0] != ew[:, 1]]
+    Aw = coo_matrix((np.ones(len(ew) * 2), (np.r_[ew[:, 0], ew[:, 1]], np.r_[ew[:, 1], ew[:, 0]])), shape=(nW, nW)).tocsr(); degw = np.maximum(np.asarray(Aw.sum(1)).ravel(), 1)
+    cntw = np.maximum(np.bincount(winv, minlength=nW), 1)
+
+    def evened(res, n):
+        rw = np.stack([np.bincount(winv, weights=res[:, c], minlength=nW) for c in range(3)], 1) / cntw[:, None]
+        for _ in range(n):
+            rw = 0.5 * rw + 0.5 * (Aw @ rw) / degw[:, None]
+        out = res.copy(); out[outer] = rw[winv[outer]]
+        return out
+    Z, got = press(X, K["pressRounds"], K["pressReachM"])
+    res = carried(Z - X, got)
+    # The press's steps are evened over the net and the press taken again with a shorter reach. MEASURED on the film tier
+    # without this: 1,287 of 30,551 showing triangles turned over by the press (ears, hair, the brows' inner ends).
+    for reach in K["pressAgainReachM"]:
+        res = evened(res, K["pressEvenings"])
+        Z, g2 = press(X + res, 1, reach)
+        res = carried(Z - X, got | g2)
+    res_before_dip = res.copy()
+    ii = groups[2][0]
+    if len(ii):
+        # skin under the hair: under his surface by a little, more the deeper it lies under the hair
+        shown = np.where(st == 0)[0]
+        dd, _ = cKDTree(P[shown][part[shown] == 0]).query(P[ii])
+        res[ii] -= Nw[ii] * (K["underHairDipM"] * np.clip(dd / K["underHairDipOverM"], 0, 1))[:, None]
+    # the hair's shell stands a hair over his surface
+    hair = (part == 6) & got
+    res[hair] += Nw[hair] * K["hairLiftM"]
+    # the ring at the neck's foot stays where the body's collar was built round it
+    w = np.clip((P[:, 1] - K["ringStaysUnderYM"]) / K["ringBlendM"], 0, 1)
+    res *= w[:, None]; X = P + (X - P) * w[:, None]
+    Y = X + res
+    # nothing of the skin inside an eyeball
+    pushed = 0
+    for c in balls_new:
+        v = Y - c; r = np.linalg.norm(v, axis=1); m = (r < R_new + K["lidClearM"]) & (part == 0)
+        Y[m] = c + v[m] / r[m, None] * (R_new + K["lidClearM"]); pushed += int(m.sum())
+    # the mouth's parts and the skin behind the lips stay under his surface
+    inn = np.where((st == 4) | (st == 2))[0]
+    d, nb = tree_A.query(Y[inn]); sd = ((Y[inn] - A_P[nb]) * A_N[nb]).sum(1)
+    need = np.where(st[inn] == 4, K["mouthUnderM"], K["lipBackUnderM"])
+    m = (d < 0.02) & (sd > -need)
+    Y[inn[m]] -= A_N[nb[m]] * (sd[m] + need[m])[:, None]
+    off = np.linalg.norm(res, axis=1)
+    tri_ = Hd["tri"]; tsh = tri_[(st[tri_] == 0).all(1)]
+    f0 = np.cross(P[tsh[:, 1]] - P[tsh[:, 0]], P[tsh[:, 2]] - P[tsh[:, 0]])
+    turned = {k_: int(((np.cross(Q_[tsh[:, 1]] - Q_[tsh[:, 0]], Q_[tsh[:, 2]] - Q_[tsh[:, 0]]) * f0).sum(1) < 0).sum()) for k_, Q_ in (("afterTheBend", Hd["X"]), ("afterThePress", Y))}
+    rec = {"points": int(len(P)), "showingTriangles": int(len(tsh)), "showingTrianglesTurnedOver": turned, "pressedOntoHisSurface": int((got & ((st == 0) | (st == 3))).sum()), "noPlaceFound": int((~got & ((st == 0) | (st == 3))).sum()),
+           "pressStepMm": {"middle": round(float(np.median(off[got]) * 1e3), 2), "p95": round(float(np.percentile(off[got], 95) * 1e3), 2), "most": round(float(off[got].max() * 1e3), 2)},
+           "skinPushedOutOfTheEyeballs": pushed, "mouthPointsPushedUnderHisSurface": int(m.sum()),
+           "show": int((st == 0).sum()), "inTheEyeOpenings": int((st == 1).sum()), "behindTheLips": int((st == 2).sum()), "skinUnderTheHair": int((st == 3).sum()), "mouthParts": int((st == 4).sum())}
+    # the shapes: each move through the bend's local frame; the hair's own shell stays still (skin that lies on his
+    # painted hair or cloth moves as the old head's skin did: stilled, it tore from its neighbours)
+    still_pts = part == 6
+    # the bend's local frame evened over the skin's net (shapeFrameEvenings rounds), so that two neighbours carry one
+    # move alike. MEASURED on the film tier without this: 14 skin edges at the chin whose two ends part by over 4 mm in
+    # jawOpen where the old head's parted by under 1.5 mm.
+    Jw = np.stack([np.bincount(winv, weights=J.reshape(-1, 9)[:, c], minlength=nW) for c in range(9)], 1) / cntw[:, None]
+    for _ in range(K["shapeFrameEvenings"]):
+        Jw = 0.5 * Jw + 0.5 * (Aw @ Jw) / degw[:, None]
+    Js = J.copy(); Js[outer] = Jw[winv[outer]].reshape(-1, 3, 3)
+    tg = []; zeroed = 0; most_zeroed = 0.0; left_out = 0; stored = 0
+    eo = np.unique(np.sort(np.r_[tri_[:, [0, 1]], tri_[:, [1, 2]], tri_[:, [2, 0]]], axis=1), axis=0); torn = {}; most_move = [0.0, 0.0]
+    for (ix, d_), nm_ in zip(Hd["tg"], Hd["names"]):
+        nd = np.einsum("nij,nj->ni", Js[ix], d_)
+        # torn: an edge of the head whose two ends part by over shapeTornOverM in this shape and by over twice what
+        # the old head's parted by plus shapeTornOverOldM
+        a_ = np.zeros((len(P), 3)); b_ = np.zeros((len(P), 3)); a_[ix] = d_; b_[ix] = np.where(still_pts[ix][:, None], 0.0, nd)
+        jo_ = np.linalg.norm(a_[eo[:, 0]] - a_[eo[:, 1]], axis=1); jn_ = np.linalg.norm(b_[eo[:, 0]] - b_[eo[:, 1]], axis=1)
+        bad_ = (jn_ > K["shapeTornOverM"]) & (jn_ > 2 * jo_ + K["shapeTornOverOldM"]) & ~still_pts[eo].any(1)
+        if bad_.any():
+            torn[nm_] = [int(bad_.sum()), round(float(jn_[bad_].max() * 1e3), 1)]
+        if nm_ == "jawOpen":
+            most_move = [round(float(np.linalg.norm(a_, axis=1).max() * 1e3), 2), round(float(np.linalg.norm(b_, axis=1).max() * 1e3), 2)]
+        z = still_pts[ix]
+        if z.any():
+            zeroed += int(z.sum()); most_zeroed = max(most_zeroed, float(np.linalg.norm(nd[z], axis=1).max()))
+        small = np.linalg.norm(nd, axis=1) < K["leastMoveStoredM"]
+        left_out += int((small & ~z).sum()); stored += int((~small & ~z).sum())
+        tg.append((ix[~z & ~small], nd[~z & ~small]))
+    rec["shapes"] = {"names": len(tg), "tornEdges": torn, "tornEdgesOfAllShapes": int(sum(v_[0] for v_ in torn.values())), "jawOpenLargestMoveMmOldAndNew": most_move, "movesOfTheHairsShellStilled": zeroed, "largestStilledMoveMm": round(most_zeroed * 1e3, 2), "movesStored": stored, "movesUnder%gMmLeftOut" % (K["leastMoveStoredM"] * 1e3): left_out}
+    lap(f"{name} laid: " + json.dumps(rec))
+    return Y, J, out_kind, tg, rec
+
+
+def put_piece(Hd, Y, out_kind, tg, name):
+    """the hair builder's piece of his hair in the place of the old head's hair shell: the shell's points go, the piece's
+    come after the rest (no shape moves them); the skin is under his hair, or shows, by his surface's kind where it lies."""
+    HP = K["hairPiece"]; f = os.path.join(PIECE, HP[name]["file"])
+    assert sha(f) == HP[name]["sha256"], "not the piece named in tripo.json"
+    z = np.load(f); F = T["frame"]; s = F["metresAUnit"]
+    origin = np.array([F["middleX"], F["eyeLineY"], F["irisFrontZ"] - F["eyeballRadiusM"] / s])
+    co = (z["co"].astype(np.float64) - origin) * s; no = unit(z["no"].astype(np.float64)); ptri = z["tri"].astype(np.int64); puv = z["uv"].astype(np.float64)
+    part, st, tri = Hd["part"], Hd["st"].copy(), Hd["tri"]
+    Y = Y.copy(); out_kind = out_kind.copy()
+    sk = np.where((part == 0) & np.isin(st, (0, 3)))[0]
+    d, nb = tree_A.query(Y[sk]); n_ = A_N[nb]
+    on = Y[sk] + ((A_P[nb] - Y[sk]) * n_).sum(1)[:, None] * n_
+    near = d < HP["skinWithinM"]
+    under = (A_K[nb] == 2) & near
+    not_hair = np.where(A_K != 2)[0]
+    dd, _ = cKDTree(A_P[not_hair]).query(on[under])
+    dip = HP["skinUnderAtTheEdgeM"] + K["underHairDipM"] * np.clip(dd / K["underHairDipOverM"], 0, 1)
+    Y[sk[under]] = on[under] - n_[under] * dip[:, None]
+    shows_now = (st[sk] == 3) & ~under & near
+    Y[sk[shows_now]] = on[shows_now]
+    st[sk[under]] = 3; st[sk[shows_now]] = 0
+    out_kind[sk[near]] = A_K[nb[near]]
+    # skin deep under his hair (hairPiece.deepFromM in from the hair's edge; the piece's rim turns in 1.4 mm) is never seen under the piece: left out
+    deep = np.zeros(len(part), dtype=bool); deep[sk[under]] = dd >= HP["deepFromM"]
+    keep = part != 6
+    keep_t = keep[tri].all(1) & ~deep[tri].all(1)
+    usedp = np.zeros(len(part), dtype=bool); usedp[tri[keep_t]] = True
+    keep &= ~deep | usedp
+    re = -np.ones(len(part), dtype=np.int64); re[keep] = np.arange(int(keep.sum())); n0 = int(keep.sum())
+    tri2 = re[tri[keep_t]]
+    H2 = dict(Hd)
+    H2["P"] = np.vstack([Hd["P"][keep], co]); H2["N"] = np.vstack([Hd["N"][keep], no]); H2["X"] = np.vstack([Hd["X"][keep], co])
+    H2["tri"] = np.vstack([tri2, ptri + n0]); H2["part"] = np.r_[part[keep], np.full(len(co), 6, dtype=part.dtype)]; H2["st"] = np.r_[st[keep], np.zeros(len(co), dtype=st.dtype)]
+    white = np.zeros((len(co), Hd["col"].shape[1]), dtype=Hd["col"].dtype); white[:] = np.iinfo(white.dtype).max if white.dtype.kind == "u" else 1.0
+    H2["col"] = np.vstack([Hd["col"][keep], white])
+    H2["pieceUV"] = np.vstack([np.full((n0, 2), np.nan), puv])
+    tg2 = []
+    for ix, d_ in tg:
+        m = re[ix] >= 0
+        tg2.append((re[ix][m], d_[m]))
+    rec = {"file": HP[name]["file"], "sha256": HP[name]["sha256"], "points": int(len(co)), "triangles": int(len(ptri)), "shellPointsLeftOut": int((part == 6).sum()), "shellTrianglesLeftOut": int((part[tri] == 6).any(1).sum()),
+           "skinPointsDeepUnderHisHairLeftOut": int((deep & ~keep).sum()), "skinTrianglesDeepUnderHisHairLeftOut": int((deep[tri].all(1)).sum()),
+           "skinPointsUnderHisHair": int(under.sum()), "skinPointsTheShellHidThatShowNow": int(shows_now.sum())}
+    return H2, np.vstack([Y[keep], co]), np.r_[out_kind[keep], np.full(len(co), 2, dtype=out_kind.dtype)], tg2, rec
+
+
+def unwrap_and_draw(Hd, Y, out_kind, tg, name):
+    spec = K["tiers"][name]
+    part, st, tri = Hd["part"], Hd["st"], Hd["tri"]
+    outer_t = np.isin(part[tri[:, 0]], (0, 6))
+    # skin wholly out of sight (all three corners in an eye opening, behind the lips or under the hair) takes no room in the pictures
+    allhid = np.isin(st[tri], (1, 2, 3)).all(1) & outer_t
+    Fo = tri[outer_t & ~allhid]; Fm = tri[~outer_t | allhid]
+    used = np.unique(Fo); re = -np.ones(len(Y), dtype=np.int64); re[used] = np.arange(len(used))
+    V = Y[used]; Fc = re[Fo]
+    # The unwrapping. MEASURED: xatlas's own charts cut the old film head's skin and hair (19,858 places) into 745 to
+    # 1,181 charts however much the copy was evened, and their seams' copies (5,700 to 7,500) took the file over
+    # 30,000 points. So the charts are made here: each triangle goes to the one of the six sides of a box its evened
+    # copy faces most, a chart is the triangles of one side joined by their edges, small charts go over to the side
+    # round them, each chart is laid flat by looking along its side; xatlas only packs them.
+    _, wfirst, winv = np.unique(np.round(Hd["P"][used], 6), axis=0, return_index=True, return_inverse=True); winv = winv.reshape(-1)
+    Fw = winv[Fc]
+    nW = len(wfirst)
+    e_ = np.unique(np.sort(np.r_[Fw[:, [0, 1]], Fw[:, [1, 2]], Fw[:, [2, 0]]], axis=1), axis=0)
+    e_ = e_[e_[:, 0] != e_[:, 1]]
+    A_ = coo_matrix((np.ones(len(e_) * 2), (np.r_[e_[:, 0], e_[:, 1]], np.r_[e_[:, 1], e_[:, 0]])), shape=(nW, nW)).tocsr()
+    deg = np.maximum(np.asarray(A_.sum(1)).ravel(), 1)
+    Vs = V[wfirst].copy()
+    for _ in range(spec["unwrapSmoothings"]):
+        Vs = 0.5 * Vs + 0.5 * (A_ @ Vs) / deg[:, None]
+    fnS = unit(np.cross(Vs[Fw[:, 1]] - Vs[Fw[:, 0]], Vs[Fw[:, 2]] - Vs[Fw[:, 0]]))
+    AX = np.array([[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]], dtype=float)
+    UA = np.array([[0, 0, -1], [0, 0, 1], [1, 0, 0], [1, 0, 0], [1, 0, 0], [-1, 0, 0]], dtype=float)
+    VA = np.array([[0, -1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1], [0, -1, 0], [0, -1, 0]], dtype=float)
+    label = np.argmax(fnS @ AX.T, axis=1)
+    # the hair's piece comes with its own flat laying: one chart of its own, never joined to another
+    pu = Hd.get("pieceUV")
+    piece_t = ~np.isnan(pu[used[Fc[:, 0]], 0]) if pu is not None else np.zeros(len(Fc), dtype=bool)
+    label[piece_t] = 6
+    UA = np.vstack([UA, [0, 0, 0]]); VA = np.vstack([VA, [0, 0, 0]])
+    # which triangles meet at an edge
+    ek = np.sort(np.r_[Fw[:, [0, 1]], Fw[:, [1, 2]], Fw[:, [2, 0]]], axis=1); et = np.tile(np.arange(len(Fw)), 3)
+    o_ = np.lexsort((ek[:, 1], ek[:, 0])); ek, et = ek[o_], et[o_]
+    same = (ek[1:] == ek[:-1]).all(1)
+    ta, tb2 = et[:-1][same], et[1:][same]
+
+    def charts_of(label):
+        m = label[ta] == label[tb2]
+        g = coo_matrix((np.ones(int(m.sum())), (ta[m], tb2[m])), shape=(len(Fw), len(Fw)))
+        return connected_components(g, directed=False)[1]
+    for _ in range(spec["smallChartRounds"]):
+        comp = charts_of(label); size = np.bincount(comp)
+        small = (size[comp] < spec["smallChart"]) & ~piece_t
+        if not small.any():
+            break
+        votes = np.zeros((len(Fw), 7))
+        for x_, y_ in ((ta, tb2), (tb2, ta)):
+            np.add.at(votes, (x_, label[y_]), np.where(small[y_], 0.25, 1.0))
+        votes[np.arange(len(Fw)), label] *= 0.5
+        label = np.where(small & (votes.sum(1) > 0), np.argmax(votes, axis=1), label)
+    comp = charts_of(label)
+    # each chart's own points, laid flat along its side
+    key = comp[:, None] * np.int64(nW) + Fw
+    uk, kinv = np.unique(key.reshape(-1), return_inverse=True)
+    Fx = kinv.reshape(-1, 3); cx = uk // nW; px_ = uk % nW
+    lab_c = np.zeros(int(comp.max()) + 1, dtype=int); lab_c[comp] = label
+    uv_in = np.c_[(Vs[px_] * UA[lab_c[cx]]).sum(1), (Vs[px_] * VA[lab_c[cx]]).sum(1)]
+    # the old point each corner is: the chart's point takes the old point of the first corner that uses it
+    old_of = np.zeros(len(uk), dtype=np.int64); old_of[Fx.reshape(-1)[::-1]] = Fc.reshape(-1)[::-1]
+    if piece_t.any():
+        pm = lab_c[cx] == 6; uvp = pu[used[old_of[pm]]]
+        a3 = 0.5 * np.linalg.norm(np.cross(Vs[Fw[piece_t][:, 1]] - Vs[Fw[piece_t][:, 0]], Vs[Fw[piece_t][:, 2]] - Vs[Fw[piece_t][:, 0]]), axis=1).sum()
+        q = pu[used[Fc[piece_t]]]; a2 = 0.5 * np.abs((q[:, 1, 0] - q[:, 0, 0]) * (q[:, 2, 1] - q[:, 0, 1]) - (q[:, 2, 0] - q[:, 0, 0]) * (q[:, 1, 1] - q[:, 0, 1])).sum()
+        uv_in[pm] = uvp * np.sqrt(a3 / a2)
+    atlas = xatlas.Atlas(); atlas.add_mesh(Vs[px_].astype(np.float32), Fx.astype(np.uint32), uvs=uv_in.astype(np.float32))
+    co = xatlas.ChartOptions(); co.use_input_mesh_uvs = True
+    po = xatlas.PackOptions(); po.padding = spec["padding"]; po.resolution = spec["picture"]; po.bilinear = True; po.rotate_charts = False
+    atlas.generate(co, po)
+    vmap, ind, uv = atlas[0]
+    ind = ind.astype(np.int64).reshape(-1, 3)
+    # a triangle's corners as the old points they are (two old points at one place stay two)
+    corner_old = np.zeros((len(ind), 3), dtype=np.int64)
+    # xatlas keeps the triangles' order
+    assert len(ind) == len(Fc)
+    vm_old = -np.ones(len(vmap), dtype=np.int64)
+    vm_old[ind.reshape(-1)] = used[Fc.reshape(-1)]
+    clash = (vm_old[ind] != used[Fc]).any(1)
+    vmap = vm_old
+    S = spec["picture"]; pa = spec["patch"]
+    uv = uv * (1 - pa / S)
+    # the old points keep their numbers; the seams' copies come after them
+    n = len(Y)
+    slot = -np.ones(len(vmap), dtype=np.int64); taken = np.zeros(n, dtype=bool); extra_of = []
+    for k_, o in enumerate(vmap):
+        if not taken[o]:
+            taken[o] = True; slot[k_] = o
+        else:
+            slot[k_] = n + len(extra_of); extra_of.append(int(o))
+    src_of = np.r_[np.arange(n), np.array(extra_of, dtype=np.int64)]
+    UV = np.tile(np.array([1 - 0.5 * pa / S, 1 - 0.5 * pa / S]), (len(src_of), 1))
+    UV[slot] = uv
+    tris = np.vstack([slot[ind], Fm])
+    pos = Y[src_of]
+    # facings: of the laid surface, one a place
+    fn = np.cross(Y[tri[:, 1]] - Y[tri[:, 0]], Y[tri[:, 2]] - Y[tri[:, 0]])
+    nrm = np.zeros_like(Y)
+    for c in range(3):
+        np.add.at(nrm, tri[:, c], fn)
+    old_n = unit(Hd["N"])
+    flat = np.linalg.norm(nrm, axis=1) < 1e-14
+    nrm[flat] = old_n[flat]; nrm = unit(nrm)
+    NRM = nrm[src_of]
+    # the pictures: every texel of a triangle of the skin and hair takes his surface nearest to its place
+    S2 = spec["normalPicture"]
+    xs, ys, ws, ts = [], [], [], []
+    px = UV[slot] * S                                                   # per atlas point
+    for t_i, t in enumerate(ind):
+        p = px[t]
+        x0, x1 = max(int(np.floor(p[:, 0].min())) - 1, 0), min(int(np.ceil(p[:, 0].max())) + 1, S - 1); y0, y1 = max(int(np.floor(p[:, 1].min())) - 1, 0), min(int(np.ceil(p[:, 1].max())) + 1, S - 1)
+        gx, gy = np.meshgrid(np.arange(x0, x1 + 1) + 0.5, np.arange(y0, y1 + 1) + 0.5)
+        d = (p[1, 1] - p[2, 1]) * (p[0, 0] - p[2, 0]) + (p[2, 0] - p[1, 0]) * (p[0, 1] - p[2, 1])
+        if abs(d) < 1e-12:
+            continue
+        w0 = ((p[1, 1] - p[2, 1]) * (gx - p[2, 0]) + (p[2, 0] - p[1, 0]) * (gy - p[2, 1])) / d
+        w1 = ((p[2, 1] - p[0, 1]) * (gx - p[2, 0]) + (p[0, 0] - p[2, 0]) * (gy - p[2, 1])) / d
+        w2 = 1 - w0 - w1
+        e = -0.6 / max(np.sqrt(abs(d)), 1.0)
+        m = (w0 >= e) & (w1 >= e) & (w2 >= e)
+        if m.any():
+            xs.append(gx[m].astype(int)); ys.append(gy[m].astype(int)); ws.append(np.stack([w0[m], w1[m], w2[m]], 1)); ts.append(np.full(int(m.sum()), t_i))
+    xs = np.concatenate(xs); ys = np.concatenate(ys); ws = np.vstack(ws); ts = np.concatenate(ts)
+    wc = np.clip(ws, 0, 1); wc /= wc.sum(1, keepdims=True)
+    tv = slot[ind[ts]]                                                  # the three points of each texel's triangle
+    place = (pos[tv] * wc[:, :, None]).sum(1)
+    hidden = (np.isin(st[src_of[tv]], (1, 2))).any(1)                   # texels in the eye openings or behind the lips
+    dist, near = tree_A.query(place, k=3, workers=-1)
+    eye_t = (A_K[near] == 5).any(1) | hidden
+    d2, n2 = tree_ne.query(place[eye_t], k=3, workers=-1)
+    near[eye_t] = not_eye[n2]; dist[eye_t] = d2
+    if pu is not None:                                                  # the piece's texels take his hair's places only
+        ptx = ~np.isnan(pu[src_of[tv[:, 0]], 0])
+        d3, n3 = tree_hair.query(place[ptx], k=3, workers=-1)
+        near[ptx] = hair_places[n3]; dist[ptx] = d3
+    wt = 1.0 / np.maximum(dist, 1e-7); wt /= wt.sum(1, keepdims=True)
+    pic = np.zeros((S, S, 3), dtype=np.float32); done = np.zeros((S, S), dtype=bool)
+    # the roughness picture: his hair's own number where a texel lies on his hair, the clay's elsewhere
+    S3 = spec["roughnessPicture"]
+    rpic = np.full((S, S), T["roughness"], dtype=np.float32); rpic[ys, xs] = np.where(A_K[near[:, 0]] == 2, K["hairRoughness"], T["roughness"])
+    pic[ys, xs] = (A_C[near] * wt[:, :, None]).sum(1); done[ys, xs] = True
+    _, (iy, ix) = ndimage.distance_transform_edt(~done, return_indices=True)
+    pic = pic[iy, ix]
+    rpic = rpic[iy, ix]; rpic[S - pa:, S - pa:] = T["roughness"]
+    rb_ = io.BytesIO()
+    if S3:                                                              # 0: no roughness picture, one roughness for the whole head (the rough tier, lead's B1054 (4))
+        k3 = S // S3; rsmall = rpic.reshape(S3, k3, S3, k3).mean(axis=(1, 3))
+        r8 = np.zeros((S3, S3, 3), dtype=np.uint8); r8[:, :, 0] = 255; r8[:, :, 1] = np.clip(rsmall * 255 + 0.5, 0, 255).astype(np.uint8)
+        Image.fromarray(r8).save(rb_, format="PNG", optimize=True)
+    pic[S - pa:, S - pa:] = 255.0                                       # the mouth's parts carry their own colours over white
+    # the normal picture, in the frame the page builds at each pixel (no tangents in the file; the picture's green flipped)
+    sc = S2 / S
+    want = unit((A_N[near] * wt[:, :, None]).sum(1))
+    No = unit((NRM[tv] * wc[:, :, None]).sum(1))
+    e1 = pos[tv[:, 1]] - pos[tv[:, 0]]; e2 = pos[tv[:, 2]] - pos[tv[:, 0]]
+    d1 = UV[tv[:, 1]] - UV[tv[:, 0]]; d2_ = UV[tv[:, 2]] - UV[tv[:, 0]]
+    q1p = np.cross(e2, No); q0p = np.cross(No, e1)
+    Tt = q1p * d1[:, :1] + q0p * d2_[:, :1]; Bt = q1p * d1[:, 1:] + q0p * d2_[:, 1:]
+    det = np.maximum((Tt * Tt).sum(1), (Bt * Bt).sum(1)); sdet = np.where(det > 0, 1.0 / np.sqrt(np.where(det > 0, det, 1.0)), 0.0)
+    Tt *= sdet[:, None]; Bt *= sdet[:, None]
+    M = np.stack([Tt, Bt, No], axis=2)
+    good = (np.abs(np.linalg.det(M)) > 1e-6) & ~hidden
+    abc = np.zeros((len(tv), 3)); abc[:, 2] = 1.0
+    abc[good] = np.linalg.solve(M[good], want[good][:, :, None])[:, :, 0]
+    abc[:, 1] *= -1.0
+    over = abc[:, 2] < 0.1
+    abc[over] = (0.0, 0.0, 1.0); abc = unit(abc)
+    turn = np.degrees(np.arccos(np.clip((No * want).sum(1), -1, 1)))
+    # drawn at the colour picture's size, then brought to the normal picture's size by the mean of each block
+    npic = np.zeros((S, S, 3), dtype=np.float32); npic[:, :] = (0, 0, 1)
+    npic[ys, xs] = abc
+    npic = npic[iy, ix]
+    npic[S - pa:, S - pa:] = (0, 0, 1)
+    if sc != 1:
+        k_ = S // S2
+        npic = npic.reshape(S2, k_, S2, k_, 3).mean(axis=(1, 3))
+    npic = unit(npic) * 0.5 + 0.5
+    hair_normal = None
+    if HAIRN:
+        # the hair's strands as the hair builder drew them into this atlas (lead's B1054 (5)): laid over the texels he drew
+        f_ = os.path.join(HAIRN, K["hairNormal"]["file"] % name)
+        if sha(f_) != K["hairNormal"]["sha256"][name]:
+            raise SystemExit("the hair's normal picture is not the one named in tripo.json: " + f_)
+        hn = np.asarray(Image.open(f_).convert("RGBA")).astype(np.float32) / 255.0
+        if hn.shape[0] != S2 or hn.shape[1] != S2:
+            raise SystemExit("the hair's normal picture is not the atlas's size")
+        m_ = hn[:, :, 3] > 0.5; npic[m_] = hn[m_][:, :3]; hair_normal = {"file": os.path.basename(f_), "sha256": sha(f_), "texelsLaidOver": int(m_.sum())}
+    cb = io.BytesIO(); Image.fromarray(np.clip(pic + 0.5, 0, 255).astype(np.uint8)).save(cb, format="JPEG", quality=spec["jpegQuality"])
+    nb_ = io.BytesIO()
+    if spec["normalFormat"] == "JPEG":
+        Image.fromarray(np.clip(npic * 255 + 0.5, 0, 255).astype(np.uint8)).save(nb_, format="JPEG", quality=spec["normalJpegQuality"], subsampling=0)
+    else:
+        Image.fromarray(np.clip(npic * 255 + 0.5, 0, 255).astype(np.uint8)).save(nb_, format="PNG", optimize=True)
+    # the shapes with the seams' copies
+    where = {}
+    for k_, o in enumerate(extra_of):
+        where.setdefault(o, []).append(n + k_)
+    tg2 = []
+    for ix_, d_ in tg:
+        add_i = [c for i in ix_ for c in where.get(int(i), [])]; add_d = [d_[k_] for k_, i in enumerate(ix_) for _ in where.get(int(i), [])]
+        if add_i:
+            ix2 = np.r_[ix_, np.array(add_i, dtype=np.int64)]; dd = np.vstack([d_, np.array(add_d)])
+            o_ = np.argsort(ix2); tg2.append((ix2[o_], dd[o_]))
+        else:
+            tg2.append((ix_, d_))
+    partn = part[src_of].astype(np.float32)
+    showing = (st[src_of] == 0) & (part[src_of] == 0)
+    kk = out_kind[src_of]
+    partn[showing & (kk == 2)] = 6; partn[showing & (kk == 3)] = 7
+    col = Hd["col"][src_of].copy()
+    full = np.iinfo(col.dtype).max if col.dtype.kind == "u" else 1.0
+    col[np.isin(part[src_of], (0, 6))] = full
+    # a hidden point with no place in the pictures: his skin's middle colour over the white patch
+    nopic = np.isin(part[src_of], (0, 6)) & ~np.isin(np.arange(len(src_of)), slot)
+    lin = np.where(SKIN_RGB / 255 <= 0.04045, SKIN_RGB / 255 / 12.92, ((SKIN_RGB / 255 + 0.055) / 1.055) ** 2.4)
+    col[nopic, :3] = (lin * full).astype(col.dtype) if col.dtype.kind == "u" else lin
+    rec = {"charts": int(atlas.chart_count), "chartsMadeHere": int(comp.max()) + 1, "trianglesWhoseCornersShareAnAtlasPointWithAnotherOldPoint": int(clash.sum()), "seamCopies": int(len(extra_of)), "headPoints": int(len(pos)), "headTriangles": int(len(tris)), "colourPicture": S, "colourBytes": len(cb.getvalue()), "normalPicture": S2, "normalBytes": len(nb_.getvalue()), "roughnessPicture": S3, "roughnessBytes": len(rb_.getvalue()), "hairTexels": int((A_K[near[:, 0]] == 2).sum()),
+           "hairNormal": hair_normal, "texelsDrawn": int(done.sum()), "texelsInTheEyeOpeningsOrBehindTheLips": int(hidden.sum()), "texelsLeftFlat": int((~good).sum() + over.sum()),
+           "turnFromTheLaidSurfaceToHisDegrees": {"middle": round(float(np.median(turn[good])), 2), "p95": round(float(np.percentile(turn[good], 95)), 2)},
+           "farthestHisSurfaceFromATexelMm": round(float(dist[:, 0].max() * 1e3), 2)}
+    lap(f"{name} unwrapped and drawn: " + json.dumps(rec))
+    return {"pos": pos, "nrm": NRM, "uv": UV, "tris": tris, "part": partn, "col": col, "tg": tg2, "colour": cb.getvalue(), "normal": nb_.getvalue(), "roughness": rb_.getvalue(), "src_of": src_of}, rec
+
+
+# ------------------------------------------------------------------ writing
+def write(Hd, G, name, toothpick_t, ride):
+    j, acc = Hd["j"], Hd["acc"]
+    blobs, views, accs = [], [], []
+
+    def view(b, target=None):
+        o = sum(len(x) for x in blobs)
+        blobs.append(b + b"\0" * ((-len(b)) % 4))
+        views.append({"buffer": 0, "byteOffset": o, "byteLength": len(b)} | ({"target": target} if target else {}))
+        return len(views) - 1
+
+    def put(arr, ctype, typ, target=34962, normalized=False, minmax=False):
+        a = {"bufferView": view(np.ascontiguousarray(arr).tobytes(), target), "componentType": ctype, "count": int(len(arr)) if typ != "SCALAR" else int(arr.size), "type": typ}
+        if normalized:
+            a["normalized"] = True
+        if minmax:
+            a["min"] = [float(x) for x in arr.min(0)]; a["max"] = [float(x) for x in arr.max(0)]
+        accs.append(a); return len(accs) - 1
+
+    def copy_acc(i, scale=None):
+        a = j["accessors"][i]; arr = acc(i)
+        if scale is not None:
+            arr = (arr * scale).astype(arr.dtype)
+        is_idx = a["type"] == "SCALAR" and a["componentType"] in (5121, 5123, 5125)
+        return put(arr, a["componentType"], a["type"], 34963 if is_idx else 34962, a.get("normalized", False), "min" in a)
+    mats = j["materials"]; keep_m = {}; new_mats = []
+
+    def mat(i):
+        if i not in keep_m:
+            keep_m[i] = len(new_mats); new_mats.append(mats[i])
+        return keep_m[i]
+    # the head's own material: his colour, the normal picture
+    head_m = {"name": "clay_head", "pbrMetallicRoughness": {"baseColorTexture": {"index": 0}, "metallicFactor": 0.0, "roughnessFactor": 1.0, "metallicRoughnessTexture": {"index": 2}}, "normalTexture": {"index": 1}}
+    if not G["roughness"]:
+        head_m["pbrMetallicRoughness"] = {"baseColorTexture": {"index": 0}, "metallicFactor": 0.0, "roughnessFactor": T["roughness"]}
+    new_mats.append(head_m)
+    meshes, nodes = [], []
+    for nm, c in (("eyeball_L", balls_new[0]), ("eyeball_R", balls_new[1])):
+        m = j["meshes"][Hd["node"][nm]["mesh"]]
+        prims = []
+        for p in m["primitives"]:
+            q = {"attributes": {k_: copy_acc(v, R_new / R_old if k_ == "POSITION" else None) for k_, v in p["attributes"].items()}, "indices": copy_acc(p["indices"]), "material": mat(p["material"])}
+            prims.append(q)
+        meshes.append({k_: v for k_, v in m.items() if k_ != "primitives"} | {"primitives": prims})
+        nodes.append({"name": nm, "mesh": len(meshes) - 1, "translation": [float(x) for x in c]})
+    m = j["meshes"][Hd["node"]["toothpick"]["mesh"]]
+    meshes.append({k_: v for k_, v in m.items() if k_ != "primitives"} | {"primitives": [{"attributes": {k_: copy_acc(v) for k_, v in p["attributes"].items()}, "indices": copy_acc(p["indices"]), "material": mat(p["material"])} for p in m["primitives"]]})
+    tp = dict(Hd["node"]["toothpick"]); tp["mesh"] = len(meshes) - 1; tp["translation"] = [float(x) for x in toothpick_t]; tp["extras"] = dict(tp["extras"]); tp["extras"]["rideM"] = ride
+    nodes.append(tp)
+    pos32 = G["pos"].astype("<f4")
+    idx = G["tris"].astype("<u2" if len(pos32) < 65536 else "<u4")
+    att = {"POSITION": put(pos32, 5126, "VEC3", minmax=True), "NORMAL": put(G["nrm"].astype("<f4"), 5126, "VEC3"), "TEXCOORD_0": put(G["uv"].astype("<f4"), 5126, "VEC2"),
+           "COLOR_0": put(G["col"], {np.dtype("uint16"): 5123, np.dtype("uint8"): 5121, np.dtype("float32"): 5126}[G["col"].dtype], "VEC4" if G["col"].shape[1] == 4 else "VEC3", normalized=G["col"].dtype.kind == "u"),
+           "_PART": put(G["part"].astype("<f4")[:, None], 5126, "SCALAR")}
+    accs[att["_PART"]]["count"] = len(pos32)
+    ind_a = put(idx, 5123 if idx.dtype.itemsize == 2 else 5125, "SCALAR", 34963)
+    targets = []
+    for ix, d_ in G["tg"]:
+        if not len(ix):
+            accs.append({"componentType": 5126, "count": len(pos32), "type": "VEC3", "min": [0.0, 0.0, 0.0], "max": [0.0, 0.0, 0.0]})
+        else:
+            d32 = d_.astype("<f4"); full_min = np.minimum(d32.min(0), 0); full_max = np.maximum(d32.max(0), 0)
+            accs.append({"componentType": 5126, "count": len(pos32), "type": "VEC3", "min": [float(x) for x in full_min], "max": [float(x) for x in full_max],
+                         "sparse": {"count": int(len(ix)), "indices": {"bufferView": view(ix.astype("<u2" if len(pos32) < 65536 else "<u4").tobytes()), "componentType": 5123 if len(pos32) < 65536 else 5125}, "values": {"bufferView": view(d32.tobytes())}}})
+        targets.append({"POSITION": len(accs) - 1})
+    hm = {k_: v for k_, v in Hd["mesh"].items() if k_ != "primitives"}
+    hm["primitives"] = [{"attributes": att, "indices": ind_a, "material": 0, "targets": targets}]
+    hm["weights"] = [0.0] * len(targets)
+    meshes.append(hm)
+    hn = dict(Hd["node"]["head"]); hn["mesh"] = len(meshes) - 1; hn["children"] = [0, 1, 2]
+    nodes.append(hn)
+    root = dict(Hd["node"]["vince_head"]); root["children"] = [3]
+    nodes.append(root)
+    g = {"asset": {"version": "2.0", "generator": "pipeline/heads/vince/tripo/fit_head.py"}, "scene": 0, "scenes": [{"nodes": [4]}], "nodes": nodes, "meshes": meshes, "materials": new_mats,
+         "textures": [{"source": 0, "sampler": 0}, {"source": 1, "sampler": 0}] + ([{"source": 2, "sampler": 0}] if G["roughness"] else []), "samplers": [{"magFilter": 9729, "minFilter": 9987, "wrapS": 33071, "wrapT": 33071}],
+         "images": [{"name": "his_colour", "bufferView": view(G["colour"]), "mimeType": "image/jpeg"}, {"name": "his_normal", "bufferView": view(G["normal"]), "mimeType": "image/jpeg" if G["normal"][:2] == b"\xff\xd8" else "image/png"}] + ([{"name": "his_roughness", "bufferView": view(G["roughness"]), "mimeType": "image/png"}] if G["roughness"] else []),
+         "accessors": accs, "bufferViews": views, "buffers": [{"byteLength": sum(len(x) for x in blobs)}]}
+    for k_ in ("extensionsUsed", "extensionsRequired"):
+        if k_ in j:
+            g[k_] = j[k_]
+    js_ = json.dumps(g, separators=(",", ":")).encode(); js_ += b" " * ((-len(js_)) % 4)
+    binb = b"".join(blobs)
+    path = os.path.join(OUT, f"vince-head.{name}.glb")
+    with open(path, "wb") as fo:
+        fo.write(struct.pack("<III", 0x46546C67, 2, 12 + 8 + len(js_) + 8 + len(binb)))
+        fo.write(struct.pack("<II", len(js_), 0x4E4F534A)); fo.write(js_)
+        fo.write(struct.pack("<II", len(binb), 0x004E4942)); fo.write(binb)
+    other = sum(int(j["accessors"][p["attributes"]["POSITION"]]["count"]) for nm in ("eyeball_L", "eyeball_R", "toothpick") for p in j["meshes"][Hd["node"][nm]["mesh"]]["primitives"])
+    return {"file": os.path.basename(path), "bytes": os.path.getsize(path), "sha256": sha(path), "points": int(len(pos32)) + other, "triangles": int(len(idx)) + sum(int(j["accessors"][p["indices"]]["count"]) // 3 for nm in ("eyeball_L", "eyeball_R", "toothpick") for p in j["meshes"][Hd["node"][nm]["mesh"]]["primitives"]),
+            "draws": 1 + sum(len(j["meshes"][Hd["node"][nm]["mesh"]]["primitives"]) for nm in ("eyeball_L", "eyeball_R", "toothpick")), "shapes": len(targets)}
+
+
+REC["tiers"] = {}
+for name, Hd in (("film", film), ("rough", rough)):
+    if os.environ.get("ONLY_TIER", name) != name:                       # a trial, never a proof
+        continue
+    Y, J, out_kind, tg, rec = lay(Hd, name)
+    if CACHE:
+        np.savez(os.path.join(CACHE, f"laid_{name}.npz"), X=Hd["X"], Y=Y, tri=Hd["tri"], part=Hd["part"], st=Hd["st"], P=Hd["P"])
+    if os.environ.get("ONLY_LAY"):
+        continue
+    Hd_u, Y_u, kind_u, tg_u, rec3 = put_piece(Hd, Y, out_kind, tg, name) if PIECE else (Hd, Y, out_kind, tg, None)
+    G, rec2 = unwrap_and_draw(Hd_u, Y_u, kind_u, tg_u, name)
+    if rec3:
+        rec2["hairPiece"] = rec3
+    # the toothpick: carried with the lips' corner it is bitten at; its rides through the bend's frame there
+    t_old = np.array(Hd["node"]["toothpick"]["translation"])
+    st_ok = np.where(Hd["st"] == 0)[0]
+    d, nb = cKDTree(Hd["P"][st_ok]).query(t_old, k=6)
+    wt = 1.0 / np.maximum(d, 1e-6); wt /= wt.sum()
+    t_new = t_old + ((Y[st_ok[nb]] - Hd["P"][st_ok[nb]]) * wt[:, None]).sum(0)
+    Jt = jacobian(t_old[None])[0]
+    ride = {k_: [round(float(x), 6) for x in Jt @ np.array(v)] for k_, v in Hd["node"]["toothpick"]["extras"]["rideM"].items()}
+    w = write(Hd_u, G, name, t_new, ride)
+    REC["tiers"][name] = {"written": w, "laid": rec, "drawn": rec2, "toothpickM": [round(float(x), 5) for x in t_new]}
+    lap(f"{name} written: " + json.dumps(w))
+json.dump(REC, open(os.path.join(OUT, "fit_head.json"), "w"), indent=1)
+lap("written")

@@ -1,0 +1,79 @@
+{
+ "what": "the faces' owner's drawn row tests/faces.eye-disc-drawn.test.ts, read on Vince's third eye trial pair laid into public/assets/men of a scratch tree at his commit; nothing of his changed; 640x480 at 13.3 degrees upright, held on the player, preset hand.before-draw seed 1987, tick 60",
+ "readAt": {
+  "thisBranchCommit": "97033c7ceb2340c9367a47e574d33d5c1f10a56a",
+  "changes": "zero +changes",
+  "theFacesOwnersCommit": "8f02ff39abe2471ee0ecea7be8af4dc1f7c0f053"
+ },
+ "headMirrored": false,
+ "barPx": 7,
+ "pair": {
+  "builtFrom": "97033c7ceb2340c9367a47e574d33d5c1f10a56a",
+  "pipeline/heads/vince/tripo/built/vince-head.film.glb": "72dc667ba9760e3dc0e1d44ab9902957f8870a54",
+  "pipeline/heads/vince/tripo/built/vince-head.rough.glb": "698bcd8c3a407065a70fa3d908d2f5cb967aa785",
+  "named": false
+ },
+ "vitestExit": 1,
+ "tiers": {
+  "rough": {
+   "tick": 60,
+   "hisRightEyePictureLeft": {
+    "openingPx": [
+     255,
+     343
+    ],
+    "discPx": [
+     281,
+     316
+    ],
+    "stepTowardPictureLeftPx": 0.5
+   },
+   "hisLeftEyePictureRight": {
+    "openingPx": [
+     459,
+     531
+    ],
+    "discPx": [
+     467,
+     505
+    ],
+    "stepTowardPictureLeftPx": 9.0
+   },
+   "mostPx": 9.0,
+   "met": false
+  },
+  "film": {
+   "tick": 60,
+   "hisRightEyePictureLeft": {
+    "openingPx": [
+     256,
+     343
+    ],
+    "discPx": [
+     281,
+     316
+    ],
+    "stepTowardPictureLeftPx": 1.0
+   },
+   "hisLeftEyePictureRight": {
+    "openingPx": [
+     457,
+     531
+    ],
+    "discPx": [
+     467,
+     505
+    ],
+    "stepTowardPictureLeftPx": 8.0
+   },
+   "mostPx": 8.0,
+   "met": false
+  }
+ },
+ "testsLine": [
+  "Test Files  1 failed (1)",
+  "Tests  1 failed | 2 passed | 1 expected fail (4)"
+ ],
+ "blinkStandsInIt": "UNKNOWN: his test does not say",
+ "againstTheSecondTrialPairOf6089d453": "the four openings' px are the same; his left eye's disc ends 1 px further to the picture's right on both tiers (504 to 505) and film's right eye's disc 1 px further (315 to 316): the most is 9.0 px on rough against 9.5 and 8.0 px on film against 8.5; the bar 7 px is not met on either tier"
+}

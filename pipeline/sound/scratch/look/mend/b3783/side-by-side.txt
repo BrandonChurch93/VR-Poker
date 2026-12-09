@@ -1,0 +1,19 @@
+seed factor | want       | later held | firsts held | held in all | never started | most decoded MB | decodes in the night | for nothing | worst lag ms | over 100 ms | let go speaking
+1987 x1     | by the play  |   0 |  56 |  63 | 0 | 96.00 |  183 |   64 |   33.3 |  0 | 0
+1987 x1     | whole moment |   0 |  55 |  62 | 0 | 96.00 |  337 |  217 |   33.3 |  0 | 0
+1987 x4     | by the play  |   0 |  56 |  63 | 0 | 96.00 |  183 |   64 |   83.3 |  0 | 0
+1987 x4     | whole moment |   0 |  55 |  62 | 0 | 96.00 |  336 |  216 |   83.3 |  0 | 0
+1987 x10    | by the play  |   0 |  56 |  63 | 0 | 96.00 |  183 |   64 |  183.3 | 17 | 0
+1987 x10    | whole moment |   0 |  55 |  62 | 0 | 96.00 |  336 |  216 |  183.3 | 16 | 0
+   2 x1     | by the play  |   0 |  28 |  33 | 0 | 95.99 |   80 |   23 |   16.7 |  0 | 0
+   2 x1     | whole moment |   0 |  32 |  37 | 0 | 95.99 |  115 |   55 |   16.7 |  0 | 0
+   2 x4     | by the play  |   0 |  28 |  33 | 0 | 95.99 |   80 |   23 |   66.7 |  0 | 0
+   2 x4     | whole moment |   0 |  32 |  37 | 0 | 95.99 |  115 |   55 |   66.7 |  0 | 0
+   2 x10    | by the play  |   0 |  28 |  33 | 0 | 95.99 |   80 |   23 |    150 |  9 | 0
+   2 x10    | whole moment |   0 |  32 |  37 | 0 | 95.99 |  115 |   55 |    150 |  9 | 0
+   3 x1     | by the play  |   0 |  42 |  49 | 0 | 96.00 |  148 |   49 |   33.3 |  0 | 0
+   3 x1     | whole moment |   0 |  40 |  47 | 0 | 95.99 |  221 |  122 |   33.3 |  0 | 0
+   3 x4     | by the play  |   0 |  42 |  49 | 0 | 96.00 |  148 |   49 |   83.3 |  0 | 0
+   3 x4     | whole moment |   0 |  40 |  47 | 0 | 95.99 |  221 |  122 |   83.3 |  0 | 0
+   3 x10    | by the play  |   0 |  42 |  49 | 0 | 96.00 |  148 |   49 |  183.3 | 14 | 0
+   3 x10    | whole moment |   0 |  40 |  47 | 0 | 95.99 |  221 |  122 |  183.3 | 13 | 0

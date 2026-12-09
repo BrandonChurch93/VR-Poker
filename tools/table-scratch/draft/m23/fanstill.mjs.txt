@@ -1,0 +1,85 @@
+// Scratch: the fan carried through the middle of Vince's drawn head, in the page. Not committed.
+// node fanstill.mjs <tier> <outPrefix> <upright|leaning> <tickOrFind> [said=1]
+import { writeFileSync } from "node:fs";
+import { openPage, pngOf, formatOf, writeRecord, now, seconds } from "/tmp/wt/tools/lib/page.mjs";
+import { config } from "/tmp/wt/tools/lib/paths.mjs";
+const [tier, outPrefix, pose, tickArg, saidArg] = process.argv.slice(2);
+const cfg = config();
+const format = formatOf(process.env.FORMAT ?? "seatStill", cfg);
+const seed = cfg.seed;
+const preset = "hand.before-draw";
+const opened = now();
+const { page, close, consoleLines } = await openPage({ width: format.width, height: format.height, tier, seed, query: { preset } });
+let code = 0;
+try {
+  const res = await page.evaluate(async ({ seed, preset, pose, tickArg, said }) => {
+    const api = window.vrPoker;
+    api.reset(seed, preset);
+    await api.ready;
+    const w0 = api.state();
+    const o = [0, -0.02, -0.08];
+    const from = [-0.2, 1.3, 0.25];
+    const HALF = [0.137, 0.1892, 0.1687];
+    const s = Math.SQRT1_2;
+    const ACROSS = [0, s, 0, s];
+    const qMul = (a, b) => [a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0], a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3], a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]];
+    const lean = (-25 * Math.PI) / 180;
+    const D = pose === "leaning" ? { p: [-0.859 + 0.296, 1.283, 0], q: qMul([0, 0, Math.sin(lean / 2), Math.cos(lean / 2)], ACROSS), halfM: HALF, radiusM: HALF[0] } : { p: [-0.859, 1.346, 0], q: ACROSS, halfM: HALF, radiusM: HALF[0] };
+    const LEAD = 80;
+    const speed = 0.02;
+    const past = 0.35;
+    const len = Math.hypot(D.p[0] - from[0], D.p[1] - from[1], D.p[2] - from[2]);
+    const to = [0, 1, 2].map((k) => D.p[k] + ((D.p[k] - from[k]) * past) / len);
+    const n = Math.ceil(Math.hypot(to[0] - from[0], to[1] - from[1], to[2] - from[2]) / speed);
+    const rows = [];
+    const hand = (tick, p) => rows.push({ tick, right: { tracked: true, wrist: { p: [p[0] - o[0], p[1] - o[1], p[2] - o[2]], q: [0, 0, 0, 1] }, pinch: 1, holds: "fan.You" } });
+    // The hand goes to the player's row, takes the fan by name, and lifts it to over the felt in 30 ticks.
+    const row = w0.things.list.filter((t) => t.kind === "card" && t.data.seat === "You");
+    const mid = [0, 1, 2].map((k) => row.reduce((s, t) => s + t.p[k], 0) / Math.max(1, row.length));
+    const at0 = [mid[0], mid[1] + 0.01, mid[2]];
+    hand(0, at0);
+    for (let i = 1; i <= 30; i++) hand(10 + i, [0, 1, 2].map((k) => at0[k] + ((from[k] - at0[k]) * i) / 30));
+    for (let i = 1; i <= n; i++) hand(LEAD + i, [0, 1, 2].map((k) => from[k] + ((to[k] - from[k]) * i) / n));
+    api.hands(rows);
+    const fan = () => api.state().things.list.filter((t) => t.kind === "card" && t.data.seat === "You" && t.data.spot === "fan").sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
+    const sayHead = () => { if (said) api.state().men.Vince.headDrawn = D; };
+    const log = [];
+    const mids = [];
+    let was = null;
+    let worst = { step: 0, i: -1 };
+    let kept = true;
+    const stopAt = tickArg === "find" ? n + LEAD : Number(tickArg);
+    for (let i = 1; i <= stopAt; i++) {
+      sayHead();
+      api.step(1);
+      if (said && api.state().men.Vince.headDrawn !== D) kept = false;
+      const c = fan();
+      const m = c[Math.floor(c.length / 2)];
+      if (m) {
+        const st = was ? Math.hypot(m.p[0] - was[0], m.p[1] - was[1], m.p[2] - was[2]) : 0;
+        if (i > LEAD + 1 && st > worst.step) worst = { step: st, i };
+        if (i > LEAD + 1 && st > 0.03) log.push(`${i}: ${(st * 1000).toFixed(1)} mm`);
+        was = [m.p[0], m.p[1], m.p[2]];
+        mids.push([i, m.p[0], m.p[1], m.p[2]]);
+      }
+    }
+    const c = fan();
+    const png = api.still("eyes");
+    const drawn = api.drawn ? api.drawn() : null;
+    const info = api.info();
+    return { png, mids, worst, log: log.slice(0, 40), cards: c.length, holds: api.state().hands.right.holds, kept, drawn, standIns: info.standIns, samples: info.samples, renderer: info.renderer, tick: api.state().tick, mid: c.length ? c[Math.floor(c.length / 2)].p : null, spots: api.state().things.list.filter((t) => t.kind === "card" && t.data.seat === "You").map((t) => t.data.spot).join(",") };
+  }, { seed, preset, pose, tickArg, said: saidArg !== "0" });
+  const out = `${outPrefix}.png`;
+  writeFileSync(out, pngOf(res.png));
+  writeRecord(out, { what: "scratch still: the fan carried through the middle of Vince's drawn head; his head said to the table by hand in the page", pose, tier, preset, seed, format, stepTicks: tickArg, worst: res.worst, drawn: res.drawn, standIns: res.standIns, samples: res.samples, renderer: res.renderer });
+  if (process.env.MIDS) writeFileSync(process.env.MIDS, JSON.stringify(res.mids));
+  console.log(JSON.stringify({ ...res, png: undefined, mids: undefined, seconds: seconds(opened) }));
+  for (const l of consoleLines.filter((l) => /^(warning|error|pageerror)/.test(l)).slice(-6)) console.log("  page " + l);
+} catch (e) {
+  code = 1;
+  console.error("failed: " + e.message);
+  for (const l of consoleLines.slice(-10)) console.error("  page " + l);
+} finally {
+  await close();
+}
+process.exit(code);
