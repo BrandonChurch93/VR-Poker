@@ -1,0 +1,78 @@
+THE UPPER LIP'S RED AT REST: BARS AS WORDS, A DRAFT. NOT IN FORCE until the lead rules on them (B5311 (5): "Its bars as
+words come after the boxes"; the boxes were read in Reports 53 to 55). Clock read: 2:04:47 PM Mountain, Dec 9, 2026.
+Vince's second head builder. No tool for these bars is made by this commit, no trial exists, no build, no draw, nothing
+placed. The numbers of the placed pair below were read BEFORE this file (after Report 46), so the bars bind a trial's result
+only; no bar here is reworded after a trial's number is read.
+
+WHAT IS MEASURED ALREADY (read before this file)
+  The picture: the page's lit still at rest from seat1 (camera 0,1.25,0.898 at -0.859,1.23,0, fov 70, 1280 x 720; B5066:
+  seat1 at 1280 x 720 decides), ONE draw a tier, on game a47f466e (the joiner's 704ab234 with b79ccfcb, a local merge).
+  The reader: scratch skin_paint/lips_rest_outline.py (its recipe written before any px was read): the redness q of a px
+  is 100 (R - G) / (R + G + B); 40 columns x 624..663, the 28 free of the stick x 624..651, the 11 middle x 637..647; a
+  lip's height in a column is the count of px from the line outward whose q stays at or over half way between the skin's
+  redness and that side's peak; a column whose peak stands less than 2.0 over the skin's redness has no lip read.
+  The copy: F2's rest panel, a copy in /dev/shm deleted after, its box brought to the same 40 by 28 px.
+                                                    film     rough    the copy of F2
+  upper lip px high, 28 columns free of the stick
+    middle value                                    2.0      0.0      3.0
+    least                                           0        0        2
+    columns with no upper lip read                  12       18       0
+  upper lip px high, 11 middle columns
+    middle value                                    0.0      0.0      2.0
+    columns with no upper lip read                  7        9        0
+  lower lip px high, 28 columns, middle value       1.0      1.0      1.0
+  In the paint itself (film, the unlit drawn colour, texel times COLOR_0, scratch lip_mid_read.py, column x 642): q is
+  15.2, 15.1, 15.6, 16.9 on the four rows over the line's two rows (y 361..364) and 17.7 and 22.7 on y 365 and 366: the
+  paint holds no band of red over the line there; the red stands on the line's own rows.
+  The placed files' head mesh by COLOR_0 (read at this file's writing): film 28,273 points, (255,255,255) 19,780,
+  (157,52,44) 2,093, (13,4,4) 393; rough 7,439 points, (255,255,255) 5,116, (157,52,44) 598, (13,4,4) 45. Which of the
+  upper lip's showing points hold which, and whether (157,52,44) stands on any showing point at all, is NOT YET READ.
+  STATED by the joiner (2:00 PM, his read by git): the light's MEN_SKIN_GRADE.vince in src/world/lights.ts went from
+  [0.54, 0.76, 0.86] to [0.38, 0.84, 1.11] ("drop Vince cheek redness"). What share of the short red on the lit still
+  is the grade's and what the paint's is UNKNOWN; the grade is the light's, not this builder's.
+
+THE BARS (each read on ONE draw a tier of the same picture by the same reader; the copy's numbers stand as above)
+  U1  the upper lip stands across the mouth. On each tier, of the 28 columns free of the stick, the columns with no upper
+      lip read are no more than 4 (the copy: 0). As the placed pair stands: film 12 NOT MET, rough 18 NOT MET.
+  U2  its height. On each tier the middle value of the upper lip's px high over the 28 columns free of the stick is no
+      less than 2.0 and no more than 4.0 (the copy's 3.0, 1 px either way). As the placed pair stands: film 2.0 MET,
+      rough 0.0 NOT MET.
+  U3  the middle of the mouth. On each tier, of the 11 middle columns, the columns with no upper lip read are no more
+      than 2 (the copy: 0), and their middle value is no less than 1.0 (the copy's 2.0 less 1 px). As the placed pair
+      stands: film 7 and 0.0 NOT MET, rough 9 and 0.0 NOT MET.
+  U4  the lower lip is not paid for it. On each tier the lower lip's middle value over the 28 columns stays 1.0 and its
+      greatest no more than today's 9.
+  U5  the lips' line is not paid for it. By the committed reader lips_line_rest.py: R1's share on each tier is no less
+      than today's (film 0.583, rough 0.484) and R2's number no greater than today's (film 56, rough 13). R1 on rough and
+      R2 on film stay NOT MET by name as they are; this trial may not claim them.
+  U6  the rulings that stand are kept. B2956 (4) and B3058 (1): the line's own points (film 424, rough 73) and the
+      points kept at the lower middle keep their COLOR_0 to the byte; no point behind the lips changes; lip_shade_row.py
+      with LIP_SHADE_ROW_BY_FACE=1 reads 0 px changed outside its boxes and 0 of the line's own points changed (R4).
+  U7  the open mouth is not paid for it. lip_crest_lit.py with LIP_CREST_BY_FACE=1 on the laugh's lit still (C6.21, tick
+      60): each of the eight counts no greater than the placed pair's (film left 391, right 305, under and upper no
+      reading; rough left 390, right 327, under 2, upper 6), the made case read first.
+  U8  files. If the means is colour by COLOR_0 alone: no POSITION, no shape row, no triangle, no texel changes; the film
+      file stays 9,989,532 B (+0 B; limit 10,000,000 B, spare 10,468 B) and rough 3,539,896 B. If the means is the
+      skin's picture: the film file's bytes after are said against the spare of 10,468 B BEFORE the make, the file is
+      not over 10,000,000 B, and no other picture, place or shape changes.
+  U9  the tests. npx tsc --noEmit exit 0; tests/faces.head.vince reads the same 11 red rows and none new (47 rows, 31
+      passed, 5 expected fail, 11 failed); gate5.sh the same 14 red and none new; the joiner's three (B446) each alone
+      with its time. No timeout is lengthened.
+  U10 the stick rows 540, 585, 596, 665, 719, line 996, L1, Find A, point 5830 and every other item NOT MET by name
+      today stay as they are: the trial may not claim one and may not move one unsaid.
+
+THE MEANS, for the lead to open ONE or none
+  a  COLOR_0 on the upper lip's showing points next over the line, set to a redder value than their (255,255,255):
+     colour alone, +0 B, both tiers. The value is UNKNOWN today and is not chosen here. Before any tool: a read of
+     which showing points stand in the 1 to 3 px over the line from seat1 and what they hold today; none of them may
+     be a line's own point or a point behind the lips (U6).
+  b  the skin's colour picture (his_colour: film 365,762 B, rough 113,215 B, jpeg): texels over the line made red. It changes the film file's
+     bytes; the spare is 10,468 B and is said first.
+  c  the light's grade: the light's, not this builder's.
+  If none is opened, the item stays NOT MET by name: the upper lip's red at rest.
+
+THE ORDER, if a means is opened
+  these bars in force (a commit of words) -> the reader's commit (lips_rest_outline.py brought from scratch as it is,
+  no recipe changed) -> the print on the placed pair (a second commit) -> the trial on its own branch -> ONE draw a tier
+  -> the gate and a blind sheet through the clerk (cells by lot, a null row) -> the mails of rule (i) -> the lead's
+  ruling. Nothing is placed before that.
