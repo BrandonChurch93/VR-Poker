@@ -7,9 +7,16 @@ The row of lip_shade.py (lead's B3009 (1)), red when a count is over its bar of 
   (by place, so both sides of a seam count) whose vertex colour differs between the two files (lead's B2956 (4)).
 Also read, with no bar: the px that differ in each box, and the points changed that the file does not name as skin behind.
 The picture, if asked for: a tier a row, before, after, and the px that differ at all in white on black. No word on it."""
+# With LIP_SHADE_ROW_BY_FACE=1 (lead's B3669 (1) and B5318 (3), which take the place of B2934 and B2884 for this row) the boxes
+# are not the json's as laid: each is cut again, a tier, by the face's own place on the still that is read (face_place.py: the
+# mouth's corners and the upper row's ends found on <work>/paint/vince_<tier>_cam_laugh.png, the paint of the pair after the
+# shade; lip_shade.py moves no point), and the places and the boxes as cut are written into the record. The row's bars do not
+# move. Without the word nothing changes. Bars: scratch/lip_shade_row_by_face.bars.txt.
 import sys, os, json, glob, struct, subprocess, numpy as np
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); K = json.load(open(os.path.join(HERE, 'lip_crest_lit.json')))
+BYFACE = os.environ.get('LIP_SHADE_ROW_BY_FACE') == '1'; CUT = {}; NAMES4 = ('theLeftCornersFold', 'theRightCornersFold', 'overTheUpperRow', 'underTheLowerRow')
+if BYFACE: sys.dont_write_bytecode = True; sys.path.insert(0, HERE); import face_place as FP
 DT = {5126: '<f4', 5121: 'u1', 5123: '<u2', 5125: '<u4'}; W = {'SCALAR': 1, 'VEC3': 3, 'VEC4': 4, 'VEC2': 2}
 
 
@@ -39,8 +46,9 @@ if __name__ == '__main__':
     for t in ('film', 'rough'):
         fa = sorted(glob.glob('%s/a/vince_%s_cam_laugh*.png' % (work, t))); fb = sorted(glob.glob('%s/b/vince_%s_cam_laugh*.png' % (work, t))); assert len(fa) == 1 and len(fb) == 1, (fa, fb)
         A = np.asarray(Image.open(fa[0]).convert('RGB')).astype(int); B = np.asarray(Image.open(fb[0]).convert('RGB')).astype(int); d = np.abs(A - B).max(2); inb = np.zeros(d.shape, bool); per = {}
+        here = FP.places('%s/paint/vince_%s_cam_laugh.png' % (work, t)) if BYFACE else None; BX = {nm: (FP.cut(K[nm]['boxPx'], here, FP.FIRST[t]) if BYFACE else K[nm]['boxPx']) for nm in NAMES4}; CUT[t] = {'places': here, 'boxes': BX}
         for nm in ('theLeftCornersFold', 'theRightCornersFold', 'overTheUpperRow', 'underTheLowerRow'):
-            x0, y0, x1, y1 = K[nm]['boxPx']; per[nm] = int((d[y0:y1, x0:x1] > 0).sum())
+            x0, y0, x1, y1 = BX[nm]; per[nm] = int((d[y0:y1, x0:x1] > 0).sum())
             if nm != 'underTheLowerRow': inb[y0:y1, x0:x1] = True
         o = (d > 0) & ~inb; ys, xs = np.nonzero(o)
         fpa, fpb = ('%s/vince-head.%s.glb' % (p, t) for p in (pa, pb)); P, part, tris, sb, ca = read(fpa); cb = read(fpb)[4]; lo = lines_own(P, part, tris, sb); chg = (ca != cb).any(1)
@@ -58,6 +66,7 @@ if __name__ == '__main__':
     rec = {'what': __doc__.split('\n', 1)[1].strip().replace('\n', ' '), 'commit': commit, 'changes': 'zero +changes' if str(changes) == '0' else '%s +changes' % changes, 'headMirrored': False, 'gamesCommit': gamec,
            'drawer': {'file': "the mouth's builder's proofb29.mjs, as mailed, copied into the scratch worktree's pipeline/mouth", 'sha256': sha}, 'still': K['still'], 'laugh': 'start tick 1,200, the still 60 ticks on; whether a blink stands in it: UNKNOWN',
            'boxesPx': {nm: K[nm]['boxPx'] for nm in ('theLeftCornersFold', 'theRightCornersFold', 'overTheUpperRow')}, 'pictureCutPx': list(c), 'rows': rows, 'notMet': red}
+    if BYFACE: rec['boxesPx'] = {t: {nm: CUT[t]['boxes'][nm] for nm in NAMES4[:3]} for t in CUT}; rec['theBoxesCutAgainByTheFacesOwnPlaceOnTheStillRead'] = {'why': "lead's B3669 (1), B5318 (3); face_place.py", 'firstPlaces': FP.FIRST, **CUT}
     json.dump(rec, open(recp, 'w'), indent=1)
     for t in rows: print('lip_shade_row', t, 'px changed outside the boxes:', rows[t]['pxChangedOutsideTheBoxes'], '(by more than 8:', rows[t]['ofThemByMoreThan8Of255'], ') box', rows[t]['theirBoxPx'], "| the line's own points changed:", rows[t]['theLinesOwnPointsChanged'], 'of', rows[t]['theLinesOwnPoints'], '| in each box', rows[t]['noBar']['pxChangedInEachBox'])
     print('lip_shade_row: NOT MET: ' + '; '.join(red) if red else 'lip_shade_row: met'); sys.exit(1 if red else 0)
