@@ -442,6 +442,26 @@
    29.49
   ]
  },
+ "upperRowEdge": {
+  "tier": "film",
+  "underMm": 1.6,
+  "teeth": 6,
+  "notchMm": 0.6,
+  "wideMm": 0.8,
+  "stepMm": 1.2,
+  "flatMm": 0.0,
+  "teethRead": 6,
+  "edgePoints": 150,
+  "pointMoves": 120,
+  "levelsMm": [
+   1.6,
+   1.98,
+   0.11,
+   0.22,
+   1.87,
+   1.61
+  ]
+ },
  "upperRow": {
   "y": 1.4,
   "rootsByTier": {
@@ -462,6 +482,16 @@
      "toMm": 18,
      "upMm": 1.5
     }
+   }
+  },
+  "edgeByTier": {
+   "film": {
+    "underMm": 1.6,
+    "teeth": 6,
+    "notchMm": 0.6,
+    "wideMm": 0.8,
+    "stepMm": 1.2,
+    "flatMm": 0.0
    }
   }
  },
