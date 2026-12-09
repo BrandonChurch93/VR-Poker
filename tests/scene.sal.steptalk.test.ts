@@ -20,12 +20,7 @@
 import { describe, expect, it } from "vitest";
 import type { ManState, SpokenLine } from "../src/core/world";
 import type { ManName } from "../src/game/events";
-
-// The place is named in a value, not in an import statement, so that this file can be laid before the place is
-// there (a row first, seen failing) with the types' check still at 0; the shape asked of it is said here.
-type SpeakingOnStep = (speaking: readonly SpokenLine[], men: Readonly<Record<ManName, ManState>>, stepTick: number, tick: number) => SpokenLine[];
-const PLACE = "../src/scenes/sal/built/steptalk";
-const { speakingOnStep } = (await import(/* @vite-ignore */ PLACE)) as { speakingOnStep: SpeakingOnStep };
+import { speakingOnStep } from "../src/scenes/sal/built/steptalk";
 
 const row = (speaker: ManName, lineId: string, startTick: number, endTick: number, cutTick: number | null = null, momentId: string | null = null): SpokenLine => ({ lineId, speaker, what: "line", startTick, endTick, cutTick, momentId });
 /** A man's body's row, the four values `speakingOnStep` reads of him. */
