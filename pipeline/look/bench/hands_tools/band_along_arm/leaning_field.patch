@@ -1,0 +1,40 @@
+--- a/pipeline/blender/hands/build_hands.py
++++ b/pipeline/blender/hands/build_hands.py
+@@ -353,6 +353,25 @@
+     return (grid[j0, i0] * (1.0 - su) + grid[j0, i1] * su) * (1.0 - sv) + (grid[j1, i0] * (1.0 - su) + grid[j1, i1] * su) * sv
+ 
+ 
++def leaning_noise_uv(res, cells_u, cells_v, lean, seed):
++    """tileable_noise_uv with its rows of cells leaning: once round the sheet (u 0 to 1) the cells climb `lean` whole
++    cells up it, so the field still closes round the arm. lean 0 is tileable_noise_uv, value for value."""
++    rng = np.random.default_rng(seed)
++    grid = rng.random((cells_v, cells_u), dtype=np.float64)
++    uu, vv = np.meshgrid(np.linspace(0.0, cells_u, res, endpoint=False), np.linspace(0.0, cells_v, res, endpoint=False))
++    if lean:
++        vv = vv + lean * (uu / cells_u)
++    i0 = np.floor(uu).astype(np.int64) % cells_u
++    j0 = np.floor(vv).astype(np.int64) % cells_v
++    i1 = (i0 + 1) % cells_u
++    j1 = (j0 + 1) % cells_v
++    fu = uu - np.floor(uu)
++    fv = vv - np.floor(vv)
++    su = fu * fu * (3.0 - 2.0 * fu)
++    sv = fv * fv * (3.0 - 2.0 * fv)
++    return (grid[j0, i0] * (1.0 - su) + grid[j0, i1] * su) * (1.0 - sv) + (grid[j1, i0] * (1.0 - su) + grid[j1, i1] * su) * sv
++
++
+ def height_to_normal_png(height, strength, out_path):
+     """Convert 2D height field [0..1] to tangent-space normal map PNG (Non-Color). The maths and the sign of its green
+     are normal_picture.py's, beside this file (tests/hands.normal-sign.test.ts holds the sign)."""
+@@ -630,8 +649,10 @@
+     # multiplied: a float keeps one of its three steps and the thread's width moves by whole steps of the weave's own
+     # phase (1/256 of a rib), so the sheet's PNG stays the size it was (the left film file has 25 kB to spare under
+     # 10 MB; the same patches multiplied into the colour cost 465 kB). tests/hands.denim-weave.test.ts holds the number.
+-    broad = 0.7 * tileable_noise_uv(res, 18, 10, SEED + 107) + 0.3 * tileable_noise_uv(res, 9, 5, SEED + 108)
++    _bw = [int(x) for x in os.environ.get("HANDS_BROAD_WAY", "18,10,0,9,5,0").split(",")]   # sums only (BARS.md)
++    broad = 0.7 * leaning_noise_uv(res, _bw[0], _bw[1], _bw[2], SEED + 107) + 0.3 * leaning_noise_uv(res, _bw[3], _bw[4], _bw[5], SEED + 108)
+     broad = (broad - broad.mean()) / broad.std()
++    broad = broad * float(os.environ.get("HANDS_BROAD_GAIN", "1.0"))   # sums only (BARS.md)
+     above_band = np.clip((vv - 0.20) / 0.06, 0.0, 1.0)
+     # (the patches with their fade above the hem come round under the elbow's ring: come_round, above)
+     broad = come_round(broad * (above_band * above_band * (3.0 - 2.0 * above_band)))

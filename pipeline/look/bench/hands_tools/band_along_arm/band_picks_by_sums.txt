@@ -1,0 +1,96 @@
+THE BAND'S PICKS BY SUMS, NO DRAW, NO BUILD (BARS.md; rulings B5259 (2), B5272 (4)). Dec 9, 2026.
+
+How a row is made (sim.py, grid.py, leaning_field.patch): the colour picture of a candidate is made outside Blender from
+the chain's source with the field `broad` leaning (leaning_noise_uv: cells round the arm, cells along it, whole cells
+climbed once round; twice, weights 0.7 and 0.3 as today; a seventh number, where given, multiplies the field). It is put
+into the standing rough still of seed 1987, frame 833, 2720 x 1530 from two draws that stand: the draw with the colour
+picture out (one flat colour) and the catch of the cloth's faces on the screen; each px of the cloth = the flat draw's
+px in linear light times (the picture's colour there over the flat colour) to the power 1.45. The power is set once so
+that the chain's own picture, put back this way, reads as the standing still on the right sleeve. Then the still is read
+as the bars read it (fold_way_b.py), and the picture's tile by the two reads of tests/hands.denim-weave.test.ts (in
+numpy; on the chain's tile they give the test's own printed numbers: fine 0.347, coarse 0.038, mottle 0.0264, dark 2.47 %).
+
+THE CHECK, MEASURED: the standing still reads right 6.2, 9.4, 0.26, 0.30; band 5.8 | left 35.3, 8.7, 0.45, 0.31; band 3.5.
+The chain's picture put back by sums (row 18,10,0,9,5,0) reads right 6.7, 9.3, 0.26, 0.30; band 5.8 | left 29.0, 9.4,
+0.41, 0.31; band 4.3. So the sums stand within 0.5 degrees and 0.1 % rms on the right sleeve; on the left they read the
+way 6.3 degrees lower, the light and shade 0.7 % rms higher and the band 0.8 higher than the draw (the left sleeve is
+811 mm from the eye and drawn smaller than the picture's texels; the sums do not smooth for that).
+
+THE BARS a row is held against: (B1) band at most 2.3 on each sleeve; (F1) way 51.9 to 63.8; (F2) share along 0.54 to
+0.68; (F3) light and shade 9.0 to 12.2 % rms; (F4) narrow share 0.37 to 0.48; the test's own: coarse 0.034 to 0.044,
+mottle at most 0.027, dark at most 3.00 %.
+
+ROWS (candidate | each sleeve: way, % rms, share along, narrow share; band % rms | the tile by the test's reads):
+18,10,0,9,5,0 | right: 6.7, 9.3, 0.26, 0.30; band 5.8 | left: 29.0, 9.4, 0.41, 0.31; band 4.3
+10,18,9,5,9,5 | right: 40.1, 8.4, 0.47, 0.30; band 3.0 | left: 67.6, 8.6, 0.70, 0.37; band 1.5
+10,18,-9,5,9,-5 | right: 55.3, 9.3, 0.57, 0.31; band 2.9 | left: 72.9, 8.7, 0.65, 0.32; band 2.1
+10,18,13,5,9,7 | right: 35.5, 8.1, 0.43, 0.32; band 2.8 | left: 61.0, 9.0, 0.67, 0.35; band 1.1
+10,18,-13,5,9,-7 | right: 49.1, 8.8, 0.53, 0.35; band 3.5 | left: 54.6, 8.4, 0.56, 0.32; band 1.9
+10,18,18,5,9,9 | right: 28.9, 9.5, 0.32, 0.37; band 1.9 | left: 50.3, 9.8, 0.56, 0.35; band 2.0
+10,18,-18,5,9,-9 | right: 40.3, 9.9, 0.45, 0.31; band 2.4 | left: 40.3, 8.6, 0.47, 0.33; band 1.4
+8,16,8,4,8,4 | right: 32.1, 7.5, 0.40, 0.34; band 2.8 | left: 61.3, 7.5, 0.64, 0.36; band 2.1
+8,16,-8,4,8,-4 | right: 50.5, 7.3, 0.52, 0.31; band 2.0 | left: 72.5, 7.6, 0.66, 0.35; band 1.2
+8,16,12,4,8,6 | right: 28.3, 8.2, 0.36, 0.32; band 2.3 | left: 55.8, 7.8, 0.62, 0.38; band 1.5
+8,16,-12,4,8,-6 | right: 41.5, 7.7, 0.48, 0.34; band 2.7 | left: 55.2, 8.2, 0.56, 0.32; band 0.8
+8,16,16,4,8,8 | right: 26.4, 8.6, 0.33, 0.31; band 2.5 | left: 52.6, 8.4, 0.59, 0.40; band 1.2
+8,16,-16,4,8,-8 | right: 39.1, 9.6, 0.44, 0.34; band 3.7 | left: 42.4, 8.4, 0.48, 0.33; band 1.3
+6,18,9,3,9,5 | right: 41.3, 6.5, 0.48, 0.36; band 2.2 | left: 65.7, 7.1, 0.71, 0.40; band 1.2
+6,18,-9,3,9,-5 | right: 60.3, 8.2, 0.62, 0.37; band 2.6 | left: 70.3, 8.4, 0.70, 0.33; band 0.9
+6,18,13,3,9,7 | right: 37.7, 8.0, 0.44, 0.32; band 2.5 | left: 59.5, 8.2, 0.67, 0.38; band 1.0
+6,18,-13,3,9,-7 | right: 49.5, 7.0, 0.54, 0.42; band 2.1 | left: 57.2, 7.9, 0.60, 0.35; band 1.3
+12,14,7,6,7,4 | right: 5.7, 7.5, 0.32, 0.30; band 3.6 | left: 53.5, 8.4, 0.58, 0.34; band 2.0
+12,14,-7,6,7,-4 | right: 30.8, 7.8, 0.43, 0.32; band 1.6 | left: 79.2, 9.2, 0.62, 0.30; band 1.1
+12,14,10,6,7,5 | right: 14.7, 9.1, 0.28, 0.31; band 3.2 | left: 50.9, 8.7, 0.55, 0.33; band 1.6
+12,14,-10,6,7,-5 | right: 32.0, 8.4, 0.42, 0.31; band 2.9 | left: 52.6, 8.8, 0.53, 0.31; band 1.4
+12,14,14,6,7,7 | right: 15.0, 8.7, 0.24, 0.33; band 2.5 | left: 47.3, 9.3, 0.52, 0.32; band 1.5
+12,14,-14,6,7,-7 | right: 25.4, 8.5, 0.35, 0.34; band 2.7 | left: 37.4, 7.7, 0.47, 0.33; band 1.3
+18,10,0,9,5,0 | right: 6.7, 9.3, 0.26, 0.30; band 5.8 | left: 29.0, 9.4, 0.41, 0.31; band 4.3 | sheet: fine 0.347, coarse 0.0382, mottle 0.0264, dark 2.47 %
+6,18,-9,3,9,-5 | right: 60.3, 8.2, 0.62, 0.37; band 2.6 | left: 70.3, 8.4, 0.70, 0.33; band 0.9 | sheet: fine 0.348, coarse 0.0367, mottle 0.0271, dark 3.19 %
+6,18,-9,3,9,-5,1.15 | right: 60.2, 8.9, 0.63, 0.36; band 2.7 | left: 69.8, 9.3, 0.71, 0.32; band 0.9 | sheet: fine 0.350, coarse 0.0411, mottle 0.0277, dark 3.46 %
+7,20,-10,4,10,-5 | right: 57.4, 9.9, 0.60, 0.30; band 2.5 | left: 73.4, 8.0, 0.65, 0.35; band 0.5 | sheet: fine 0.345, coarse 0.0421, mottle 0.0286, dark 3.70 %
+6,20,-10,3,10,-5 | right: 57.5, 8.1, 0.59, 0.37; band 2.7 | left: 67.7, 8.9, 0.70, 0.35; band 0.6 | sheet: fine 0.348, coarse 0.0428, mottle 0.0292, dark 4.00 %
+8,20,-10,4,10,-5 | right: 52.7, 7.8, 0.55, 0.34; band 2.1 | left: 64.0, 7.7, 0.64, 0.37; band 1.8 | sheet: fine 0.347, coarse 0.0378, mottle 0.0275, dark 3.11 %
+6,22,-11,3,11,-6 | right: 62.9, 8.1, 0.64, 0.37; band 2.6 | left: 71.8, 8.8, 0.73, 0.38; band 0.6 | sheet: fine 0.349, coarse 0.0414, mottle 0.0294, dark 4.12 %
+8,22,-11,4,11,-6 | right: 53.1, 7.8, 0.54, 0.33; band 2.3 | left: 67.0, 7.3, 0.66, 0.38; band 1.7 | sheet: fine 0.344, coarse 0.0373, mottle 0.0279, dark 3.34 %
+6,18,-8,3,9,-4 | right: 59.6, 7.8, 0.59, 0.35; band 2.3 | left: 76.8, 8.1, 0.73, 0.33; band 0.7 | sheet: fine 0.349, coarse 0.0366, mottle 0.0271, dark 3.12 %
+6,18,-10,3,9,-5 | right: 60.0, 8.5, 0.61, 0.35; band 3.0 | left: 66.9, 8.5, 0.67, 0.32; band 1.1 | sheet: fine 0.349, coarse 0.0375, mottle 0.0274, dark 3.24 %
+5,18,-9,3,9,-5 | right: 45.9, 6.1, 0.50, 0.35; band 2.8 | left: 74.3, 7.2, 0.68, 0.32; band 1.2 | sheet: fine 0.347, coarse 0.0345, mottle 0.0263, dark 2.68 %
+7,18,-9,4,9,-5 | right: 61.1, 10.2, 0.62, 0.28; band 2.6 | left: 71.2, 7.8, 0.64, 0.33; band 0.7 | sheet: fine 0.345, coarse 0.0399, mottle 0.0274, dark 3.21 %
+6,14,-7,3,7,-4 | right: 52.2, 6.4, 0.53, 0.37; band 2.4 | left: 74.1, 7.5, 0.66, 0.33; band 1.2 | sheet: fine 0.340, coarse 0.0311, mottle 0.0252, dark 2.25 %
+7,14,-7,4,7,-4 | right: 47.9, 8.5, 0.51, 0.28; band 3.4 | left: 74.1, 6.5, 0.60, 0.33; band 1.5 | sheet: fine 0.345, coarse 0.0357, mottle 0.0255, dark 2.36 %
+8,14,-7,4,7,-4 | right: 42.5, 7.5, 0.49, 0.29; band 1.5 | left: 61.2, 7.0, 0.57, 0.34; band 1.1 | sheet: fine 0.351, coarse 0.0317, mottle 0.0252, dark 2.18 %
+6,12,-6,3,6,-3 | right: 8.4, 5.1, 0.46, 0.37; band 3.0 | left: 80.6, 6.4, 0.61, 0.33; band 1.0 | sheet: fine 0.341, coarse 0.0300, mottle 0.0251, dark 2.11 %
+7,12,-6,4,6,-3 | right: 30.5, 7.1, 0.45, 0.30; band 2.9 | left: 84.4, 6.1, 0.56, 0.33; band 1.6 | sheet: fine 0.344, coarse 0.0321, mottle 0.0250, dark 2.03 %
+8,12,-6,4,6,-3 | right: 37.5, 7.1, 0.47, 0.31; band 1.4 | left: 78.3, 7.2, 0.59, 0.31; band 0.9 | sheet: fine 0.349, coarse 0.0283, mottle 0.0250, dark 2.20 %
+6,16,-8,3,8,-4 | right: 59.6, 7.9, 0.59, 0.33; band 2.9 | left: 69.0, 8.0, 0.66, 0.31; band 1.1 | sheet: fine 0.345, coarse 0.0360, mottle 0.0263, dark 2.72 %
+7,16,-8,4,8,-4 | right: 59.6, 10.1, 0.60, 0.26; band 3.3 | left: 70.6, 7.1, 0.60, 0.30; band 0.9 | sheet: fine 0.344, coarse 0.0416, mottle 0.0267, dark 2.70 %
+6,14,-6,3,7,-3 | right: 57.2, 7.3, 0.55, 0.33; band 2.7 | left: 78.5, 7.6, 0.68, 0.32; band 1.0 | sheet: fine 0.343, coarse 0.0308, mottle 0.0252, dark 2.37 %
+7,14,-6,4,7,-3 | right: 59.3, 8.8, 0.56, 0.26; band 3.3 | left: 75.8, 6.4, 0.59, 0.32; band 1.4 | sheet: fine 0.347, coarse 0.0353, mottle 0.0254, dark 2.34 %
+6,14,-7,3,7,-4,1.1 | right: 53.8, 6.8, 0.54, 0.36; band 2.4 | left: 73.7, 8.0, 0.67, 0.32; band 1.3 | sheet: fine 0.340, coarse 0.0337, mottle 0.0254, dark 2.35 %
+7,16,-8,4,8,-4,0.95 | right: 58.5, 9.7, 0.59, 0.27; band 3.2 | left: 70.7, 6.8, 0.60, 0.31; band 0.9 | sheet: fine 0.343, coarse 0.0399, mottle 0.0265, dark 2.60 %
+
+(The first grid was read before the tile's reads were added; its tiles: see the rows of the same cells in the later grids.)
+
+WHAT THE 46 ROWS SAY, by sums:
+- Every leaning field takes the right sleeve's way off the arm's line: from 6.7 to between 25 and 63 degrees, the share
+  along from 0.26 to between 0.32 and 0.64, the band from 5.8 to between 1.4 and 3.7.
+- NO ROW meets all the bars. The rows that meet (F1) and (F2) on the right sleeve and the test's three reads:
+    7,16,-8,4,8,-4: right 59.6, 10.1, 0.60, narrow 0.26; band 3.3 | left 70.6, 7.1, 0.60, 0.30; band 0.9. Not met: (B1)
+      on the right (3.3), (F3) on the left (7.1), (F4) on both (0.26, 0.30).
+    6,16,-8,3,8,-4: right 59.6, 7.9, 0.59, 0.33; band 2.9 | left 69.0, 8.0, 0.66, 0.31; band 1.1. Not met: (B1) on the
+      right (2.9), (F3) on both (7.9, 8.0), (F4) on both.
+    7,14,-6,4,7,-3: right 59.3, 8.8, 0.56, 0.26; band 3.3 | left 75.8, 6.4, 0.59, 0.32; band 1.4. Not met: (B1) right,
+      (F3) both, (F4) both.
+    6,14,-6,3,7,-3 and 6,14,-7,3,7,-4: coarse 0.0308 and 0.0311, under the test's 0.034.
+- The rows that meet (B1) on both sleeves with (F1) and (F2) on the right: 8,20,-10,4,10,-5 (band 2.1 and 1.8; way 52.7;
+  share 0.55) and 6,18,-8,3,9,-4 (band 2.3 and 0.7): both read mottle 0.0275 and 0.0271, dark 3.11 and 3.12 %: over the
+  test's bars (0.027, 3.00 %), and (F3) 7.8 and 7.7 / 7.8 and 8.1.
+- (F4): the narrow share is 0.26 to 0.37 on the right in every row (today 0.30) and reaches 0.37 where the tile's
+  mottle is over or the coarse part under. The narrow share is read at the screen's scales that the test's mottle reads
+  on the tile (blurs of 6 to 15 px on the screen against 1.5 to 7.5 texels of the tile at 1.8 px a texel): a colour
+  picture cannot hold (F4) and the spots' bar together. It would have to come from the cloth's shape or its normal
+  picture (creases), which the spots' bar does not read.
+- (F3): the standing still's left sleeve reads 8.7 today, under 9.0; the leaning rows read it 6.1 to 9.8 by sums.
+
+SO: by sums no pick of this kind meets the bars pushed in BARS.md. Nothing is built on my word. The pick that comes
+nearest with the test's reads green is 7,16,-8,4,8,-4 (then 6,16,-8,3,8,-4).
