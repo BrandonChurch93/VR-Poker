@@ -1,0 +1,19 @@
+B4829 (4) bar 4: Vince at rest, film, the carried base (VT78) against VT81; drawn 3:31 AM MT Dec 9.
+/tmp/mouth-proof/vparts/vt78r/vince_film_seat6_rest.png
+  against /tmp/mouth-proof/vparts/vt81r/vince_film_seat6_rest.png
+  size 1080x1080; px differing at all 0; by over 8: 0; greatest difference 0; parts stills: px differing 0
+    upper row  px in the base's parts still     0, in the trial's     0
+    lower row  px in the base's parts still     0, in the trial's     0
+    tongue     px in the base's parts still     0, in the trial's     0
+    gums       px in the base's parts still     0, in the trial's     0
+    hollow     px in the base's parts still    18, in the trial's    18
+  the mouth's box: x 363..798, y 126..138; px over 8 inside it 0, OUTSIDE it 0
+/tmp/mouth-proof/vparts/vt78r/vince_film_seat_rest.png
+  against /tmp/mouth-proof/vparts/vt81r/vince_film_seat_rest.png
+  size 1080x1080; px differing at all 0; by over 8: 0; greatest difference 0; parts stills: px differing 0
+    upper row  px in the base's parts still     0, in the trial's     0
+    lower row  px in the base's parts still     0, in the trial's     0
+    tongue     px in the base's parts still     0, in the trial's     0
+    gums       px in the base's parts still     0, in the trial's     0
+    hollow     px in the base's parts still     7, in the trial's     7
+  the mouth's box: x 452..669, y 334..339; px over 8 inside it 0, OUTSIDE it 0

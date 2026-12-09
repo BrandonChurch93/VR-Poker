@@ -1,0 +1,10 @@
+VT82 spoken C610f14 seat6: upper row x 434..702, y 592..619; hollow px 14781 (x 398..737, y 602..699), median [40, 5, 3], red over 70: 187, over 50: 1337, red 85 to 95: 34
+   gums' px in the parts still: 235, of them below the upper row's lower edge (y over 619): 235
+   against the base's still: px differing at all 627, by over 8: 0; outside the hollow's px and 1 px of rim: differing at all 249, by over 8: 0; the parts stills: px differing 0
+VT81 spoken C610f14 seat6: upper row x 434..702, y 592..619; hollow px 14781 (x 398..737, y 602..699), median [40, 5, 3], red over 70: 187, over 50: 1338, red 85 to 95: 34
+   gums' px in the parts still: 235, of them below the upper row's lower edge (y over 619): 235
+VT82 spoken C610f14 seat: upper row x 488..620, y 566..579; hollow px 3628 (x 469..638, y 571..617), median [40, 5, 3], red over 70: 58, over 50: 308, red 85 to 95: 8
+   gums' px in the parts still: 51, of them below the upper row's lower edge (y over 579): 51
+   against the base's still: px differing at all 163, by over 8: 0; outside the hollow's px and 1 px of rim: differing at all 89, by over 8: 0; the parts stills: px differing 0
+VT81 spoken C610f14 seat: upper row x 488..620, y 566..579; hollow px 3628 (x 469..638, y 571..617), median [40, 5, 3], red over 70: 58, over 50: 308, red 85 to 95: 8
+   gums' px in the parts still: 51, of them below the upper row's lower edge (y over 579): 51

@@ -1,0 +1,4 @@
+a /tmp/vinB/VT81/vince-head.film.glb (8416676 B of buffer), b /tmp/vinB/VT82/vince-head.film.glb (8416676 B)
+accessors 85 and 85; meshes 4 and 4; the json less its accessors' min and max the same: True
+accessor 14 (mesh 3 prim 0 COLOR_0): differs
+accessors that differ: 1
