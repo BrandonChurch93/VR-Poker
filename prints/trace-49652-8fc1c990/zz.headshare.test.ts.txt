@@ -1,0 +1,42 @@
+// SCRATCH PRINT, never committed (the lead's B4994 (2)): what begins the turn of Donnie's face about tick 49,652 of
+// seed 1987, on the night with the list read first. A print, no bar: the head's share of the look per tick, read
+// from lookFromNow's own answer (how far its head aim stands along the line from lookFromPoint to lookPoint).
+import { writeFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { World } from "../src/core/world";
+import { lookFromNow } from "../src/faces/live";
+import { readTheList } from "../src/sound/testing/listread";
+
+const SEED = Number(process.env.TRACE_SEED ?? 1987), FROM = Number(process.env.TRACE_FROM ?? 49620), TO = Number(process.env.TRACE_TO ?? 49664), LABEL = process.env.TRACE ?? "x";
+type V = [number, number, number];
+const d = (a: V, b: V): number => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+const v = (a: V | undefined): string => (a ? a.map((n) => n.toFixed(3)).join(" ") : "-");
+
+describe("B4994 (2): the head's share of Donnie's look per tick about tick 49,652 of seed 1987", () => {
+  it("prints it", async () => {
+    const read = await readTheList();
+    const played = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
+    const L = config.faces.live as unknown as Record<string, number>;
+    const out: string[] = [`HEADSHARE ${LABEL} | seed ${SEED} | LISTREAD ${read.said}`,
+      `config: tickHz ${config.clock.tickHz}, puppetStepHz ${config.clock.puppetStepHz}, faces.live eyeSeconds ${L.eyeSeconds}, headDelaySeconds ${L.headDelaySeconds}, headSeconds ${L.headSeconds}, shoulderDelaySeconds ${L.shoulderDelaySeconds}, shoulderSeconds ${L.shoulderSeconds}`,
+      "tick | action since | lookAt, lookSince, ticks since it | lookFromPoint -> lookPoint (m) | the head's share of the way (lookFromNow's head aim along that line) | the share's step from the tick before | the eyes' share | the shoulders' share"];
+    let was: number | null = null;
+    for (;;) {
+      const w = played.engine.world as World;
+      if (w.game.over || w.tick >= TO) break;
+      played.engine.step(1);
+      if (w.tick < FROM) continue;
+      const m = w.men.Donnie as unknown as { action: string; actionSince: number; lookAt?: string; lookSince?: number; lookPoint?: V; lookFromPoint?: V; lookFromEyes?: V | null; lookFromShoulders?: V | null };
+      const to = m.lookPoint, from = m.lookFromPoint;
+      const aims = lookFromNow(w as never, "Donnie", w.tick, config) as unknown as { eyes: V; head: V; shoulders: V };
+      const part = (a: V, f: V | null | undefined): number => (to && f && d(f, to) > 1e-9 ? d(f, a) / d(f, to) : NaN);
+      const head = part(aims.head, from);
+      out.push(`${w.tick}${w.tick % (config.clock.tickHz / config.clock.puppetStepHz) === 0 ? " DRAWN" : ""} | ${m.action} since ${m.actionSince} | ${String(m.lookAt)}, ${String(m.lookSince)}, ${w.tick - (m.lookSince ?? 0)} | ${v(from)} -> ${v(to)} | ${head.toFixed(4)} | ${was === null ? "-" : (head - was).toFixed(4)} | ${part(aims.eyes, m.lookFromEyes ?? from).toFixed(4)} | ${part(aims.shoulders, m.lookFromShoulders ?? from).toFixed(4)}`);
+      was = head;
+    }
+    writeFileSync(`/tmp/scratch/p5/headshare.${LABEL}.txt`, out.join("\n") + "\n");
+    expect(out.length).toBeGreaterThan(3);
+  });
+});
