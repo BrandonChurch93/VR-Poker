@@ -1,0 +1,146 @@
+# /home/user/probes/heapbox.py: the first table's find (B5297 (4)): which stacks lie in the readers' box of the
+# heap's cut at seed 2, tick 13710, on 26d2d379. Outside the tree, never committed. No draw: sums from the take
+# and from the places the paint draw's log printed; checked against the painted film still's own red px.
+#   python3 /home/user/probes/heapbox.py
+import json, math, re, itertools, hashlib
+import numpy as np
+from PIL import Image, ImageDraw
+TAKE = '/home/user/stills/sheet/heap.s2.t13710.26d2d379.take.json'
+LOG = '/home/user/stills/paint/heap.s2.t13710.26d2d379.paint.film.log'
+PAINT = '/home/user/stills/paint/heap.s2.t13710.26d2d379.paint.film.png'
+W, H, FOV = 2720, 1530, 70.0
+CUT = (1165, 672, 1552, 923)
+SIZE = (0.134, 0.006, 0.063)   # the stack's box as my B4984 print holds it: 134 x 6 x 63 mm (own x, y, z)
+P = print
+sha = lambda f: hashlib.sha256(open(f, 'rb').read()).hexdigest()
+take = json.load(open(TAKE))
+head = take['slices']['hands'][0][1]['head']
+def find_things(o):
+    if isinstance(o, dict):
+        if isinstance(o.get('id'), str) and o['id'].startswith('stack.') and 'p' in o and 'q' in o: yield o
+        for v in o.values(): yield from find_things(v)
+    elif isinstance(o, list):
+        for v in o: yield from find_things(v)
+stacks = {}
+for t in find_things(take):
+    if t.get('data', {}).get('spot') == 'pot': stacks.setdefault(t['id'], t)
+P(f"take {TAKE} sha256 {sha(TAKE)}; head p {head['p']} q {head['q']}; pot stacks {len(stacks)}")
+drawn = {}
+for line in open(LOG):
+    m = re.match(r'PAINT stack (\S+) .* take \(([^)]*)\) drawn \(([^)]*)\) apart ([\d.]+) mm', line)
+    if m: drawn[m.group(1)] = (np.array([float(v) for v in m.group(3).split(',')]) / 1000, float(m.group(4)))
+P(f"log {LOG} sha256 {sha(LOG)}; stacks printed {len(drawn)}; drawn apart from the take by 0.005 mm or more: " + ', '.join(f"{k} {v[1]:.2f} mm" for k, v in drawn.items() if v[1] >= 0.005))
+def qrot(q, v):
+    x, y, z, w = q; u = np.array([x, y, z]); v = np.array(v, float)
+    return v + 2 * np.cross(u, np.cross(u, v) + w * v)
+qc = np.array(head['q'], float); qc /= np.linalg.norm(qc); qci = np.array([-qc[0], -qc[1], -qc[2], qc[3]]); eye = np.array(head['p'], float)
+f = H / 2 / math.tan(math.radians(FOV) / 2)
+def px(p):
+    c = qrot(qci, np.array(p) - eye)
+    return (W / 2 + f * c[0] / -c[2], H / 2 - f * c[1] / -c[2])
+def corners(p, q):
+    out = []
+    for sx, sy, sz in itertools.product((-1, 1), repeat=3):
+        out.append(np.array(p) + qrot(q, [sx * SIZE[0] / 2, sy * SIZE[1] / 2, sz * SIZE[2] / 2]))
+    return out
+def hull(pts):
+    pts = sorted(set((round(x, 4), round(y, 4)) for x, y in pts))
+    cr = lambda o, a, b: (a[0]-o[0])*(b[1]-o[1]) - (a[1]-o[1])*(b[0]-o[0])
+    lo = []
+    for p in pts:
+        while len(lo) >= 2 and cr(lo[-2], lo[-1], p) <= 0: lo.pop()
+        lo.append(p)
+    up = []
+    for p in reversed(pts):
+        while len(up) >= 2 and cr(up[-2], up[-1], p) <= 0: up.pop()
+        up.append(p)
+    return lo[:-1] + up[:-1]
+def mask(p, q):
+    im = Image.new('1', (W, H), 0); ImageDraw.Draw(im).polygon(hull([px(c) for c in corners(p, q)]), fill=1)
+    return np.array(im, bool)
+place = {}
+for sid, t in stacks.items():
+    q = np.array(t['q'], float); held = np.array(t['p'], float)
+    d = drawn.get(sid)
+    place[sid] = {'held': held, 'drawn': d[0] if d and d[1] >= 0.005 else held, 'q': q, 'apart': d[1] if d else 0.0}
+# CHECK: the sum's outline against the painted still's own red px, in the cut.
+img = np.array(Image.open(PAINT).convert('RGB')).astype(int)
+red = (img[..., 0] > 200) & (img[..., 1] < 60) & (img[..., 2] < 60)
+x0, y0, x1, y1 = CUT
+for name in ('drawn', 'held'):
+    u = np.zeros((H, W), bool)
+    for sid, s in place.items(): u |= mask(s[name], s['q'])
+    a, b = u[y0:y1, x0:x1], red[y0:y1, x0:x1]
+    P(f"CHECK of the sum against the painted film still {PAINT} (sha256 {sha(PAINT)[:12]}), in the cut {CUT}: red px of the still (r > 200, g < 60, b < 60) {int(b.sum())}; the sum's px with every stack at its {name} place {int(a.sum())}; in both {int((a & b).sum())}; in the still alone {int((b & ~a).sum())}; in the sum alone {int((a & ~b).sum())}")
+# 3D: how far two boxes lie in one another (the least push that parts them, along the 15 axes; 0 if apart).
+def depth(pa, qa, pb, qb):
+    A = [qrot(qa, e) for e in np.eye(3)]; B = [qrot(qb, e) for e in np.eye(3)]
+    ha, hb = np.array(SIZE) / 2, np.array(SIZE) / 2; d = np.array(pb) - np.array(pa); best = None
+    axes = A + B + [np.cross(a, b) for a in A for b in B]
+    for ax in axes:
+        n = np.linalg.norm(ax)
+        if n < 1e-9: continue
+        ax = ax / n
+        ra = sum(ha[i] * abs(np.dot(A[i], ax)) for i in range(3)); rb = sum(hb[i] * abs(np.dot(B[i], ax)) for i in range(3))
+        o = ra + rb - abs(np.dot(d, ax))
+        if o <= 0: return 0.0, None
+        if best is None or o < best[0]: best = (o, ax)
+    return best
+
+# WHO IS SEEN: a ray from the eye through each px's middle; the first box it enters is the stack seen there.
+def seen(ix, iy):
+    c = np.array([(ix + 0.5 - W / 2) / f, -(iy + 0.5 - H / 2) / f, -1.0]); d = qrot(qc, c); d /= np.linalg.norm(d)
+    best = None
+    for sid, s in place.items():
+        qi = np.array([-s['q'][0], -s['q'][1], -s['q'][2], s['q'][3]])
+        o = qrot(qi, eye - s['drawn']); dd = qrot(qi, d); t0, t1 = -1e9, 1e9
+        for i in range(3):
+            h = SIZE[i] / 2
+            if abs(dd[i]) < 1e-12:
+                if abs(o[i]) > h: t0, t1 = 1, 0; break
+                continue
+            a, b = (-h - o[i]) / dd[i], (h - o[i]) / dd[i]
+            if a > b: a, b = b, a
+            t0, t1 = max(t0, a), min(t1, b)
+        if t0 <= t1 and t0 > 0 and (best is None or t0 < best[0]): best = (t0, sid)
+    return best[1] if best else None
+def seen_in(ix0, ix1, iy0, iy1):
+    cnt = {}
+    for iy in range(iy0, iy1):
+        for ix in range(ix0, ix1):
+            k = seen(ix, iy); cnt[k] = cnt.get(k, 0) + 1
+    return sorted(cnt.items(), key=lambda r: -r[1])
+def said(sid): s = place[sid]; return f"{sid} (drawn at ({', '.join(f'{v*1000:.2f}' for v in s['drawn'])}) mm" + (f", {s['apart']:.2f} mm from where the take holds it, drawn ON ITS WAY" if s['apart'] >= 0.005 else ", where the take holds it") + ")"
+for label, k in (('the drawn-size cell 387 x 251 (1 px of the cut = 1 px of the still)', 1), ('the sheet cut 774 x 502 (2 px of the cut = 1 px of the still)', 2)):
+    for bname, (bx0, bx1, by0, by1) in (('the two bundles, x 244 to 258, y 104 to 120', (244, 258, 104, 120)), ('the dark strip, x 322 to 338, y 61 to 73', (322, 338, 61, 73))):
+        sx0, sx1, sy0, sy1 = x0 + bx0 / k, x0 + (bx1 + 1) / k, y0 + by0 / k, y0 + (by1 + 1) / k
+        ix0, ix1, iy0, iy1 = int(math.floor(sx0)), int(math.ceil(sx1)), int(math.floor(sy0)), int(math.ceil(sy1))
+        n = (ix1 - ix0) * (iy1 - iy0)
+        P(f"\nIF THE READER'S BOX IS IN PX OF {label}: {bname} = x {ix0} to {ix1 - 1}, y {iy0} to {iy1 - 1} of the seat still ({n} px)")
+        inbox = []
+        for sid, s in place.items():
+            m = mask(s['drawn'], s['q'])[iy0:iy1, ix0:ix1]
+            if m.any(): inbox.append((sid, int(m.sum()), float(np.linalg.norm(s['drawn'] - eye))))
+        inbox.sort(key=lambda r: r[2])
+        P(f"  stacks whose drawn outline covers a px of it, the nearest the eye first ({len(inbox)}): " + '; '.join(f"{sid} {c} of {n} px, y {place[sid]['drawn'][1]*1000:.2f} mm, {dist*1000:.1f} mm from the eye" + (' ON ITS WAY' if place[sid]['apart'] >= 0.005 else '') for sid, c, dist in inbox))
+        P(f"  THE STACK SEEN at each of its {n} px (the first box a ray from the eye enters, every stack at its drawn place): " + '; '.join(f"{k} {c} px" + (' ON ITS WAY' if k and place[k]['apart'] >= 0.005 else '') for k, c in seen_in(ix0, ix1, iy0, iy1)))
+        rows = []
+        for (a, _, _), (b, _, _) in itertools.combinations(inbox, 2):
+            o, ax = depth(place[a]['drawn'], place[a]['q'], place[b]['drawn'], place[b]['q'])
+            if o > 0: rows.append((o, a, b, ax))
+        rows.sort(reverse=True)
+        P(f"  pairs of those whose boxes (134 x 6 x 63 mm) lie in one another AS DRAWN ({len(rows)}):")
+        for o, a, b, ax in rows:
+            oh, _ = depth(place[a]['held'], place[a]['q'], place[b]['held'], place[b]['q'])
+            P(f"    {said(a)} and {said(b)}: {o*1000:.2f} mm in one another as drawn (the least push that parts them, along ({', '.join(f'{v:.2f}' for v in ax)})); as the take holds them {oh*1000:.2f} mm")
+# every pair of the 34 as drawn and as held
+for name in ('drawn', 'held'):
+    rows = []
+    for a, b in itertools.combinations(place, 2):
+        o, ax = depth(place[a][name], place[a]['q'], place[b][name], place[b]['q'])
+        if o > 1e-6: rows.append((o, a, b))
+    rows.sort(reverse=True)
+    way = [r for r in rows if place[r[1]]['apart'] >= 0.005 or place[r[2]]['apart'] >= 0.005]
+    P(f"\nALL 34, every pair, each at its {name} place: {len(rows)} pairs lie in one another by more than 0.001 mm; the deepest {rows[0][0]*1000:.2f} mm ({rows[0][1]}, {rows[0][2]})" + (f"; {len(way)} of them have a stack drawn on its way: " + '; '.join(f"{a} and {b} {o*1000:.2f} mm" for o, a, b in way) if name == 'drawn' else '') if rows else f"\nALL 34 at {name}: 0 pairs")
+P("\nThe turn of a stack drawn on its way is taken as the take's own q for it (the draw's log prints its place, not its turn): its turn as drawn is UNKNOWN.")
+P("Headset: UNKNOWN")

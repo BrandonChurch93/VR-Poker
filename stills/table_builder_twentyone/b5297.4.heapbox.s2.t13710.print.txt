@@ -1,0 +1,68 @@
+B5297 (4), THE FIRST TABLE'S FIND: WHICH STACKS LIE IN THE READERS' BOX, seed 2, tick 13710, the line's heap 26d2d379.
+From the table's second builder. No build, no draw, no row, no picture. Every number MEASURED by me, NOT CHECKED
+by the first table builder until he says so. Headset: UNKNOWN.
+COMMAND, whole (1:26 PM MT, about 2 s, exit 0; sums alone, no game run, no draw):
+  python3 /home/user/probes/heapbox.py > /home/user/prints/b5297.4.heapbox.s2.t13710.raw.txt 2>&1
+It reads the take I hold of that tick (the heap's sheet's own), the places the painted draw of B4984 printed in its
+log, and the painted film still of B4984 for a check of the sum's outline. heapbox.py is beside as .txt.
+
+IN SHORT
+- Under either reading of the reader's px, the stack SEEN in the box is one DRAWN ON ITS WAY, not where the take
+  holds it: the take holds all 34 at rest, but three of Vince's call (mvSince 13660) are drawn 103.92, 103.11 and
+  7.95 mm from their places on that tick (stack.Vince.4, .6, .7), as my B4984 print said.
+- If the box is in the drawn-size cell's px (x 1409 to 1423, y 776 to 792 of the still): seen there are
+  stack.Vince.4 ON ITS WAY 105 of 255 px, stack.Vince.11 72, stack.You.7 46, stack.Donnie.11 22, stack.Vince.14 10.
+  stack.Vince.4 as drawn lies 4.31 mm in stack.Donnie.9 (under it) and 1.69 mm in stack.Vince.11 (over it); the take
+  holds it 0.00 mm in Donnie.9. At rest in the same box: stack.You.7 and stack.Donnie.9 lie in one layer
+  (y 788 to 794 mm) 6.00 mm in one another, as the take holds them.
+- If the box is in the 2-times cut's px (x 1287 to 1294, y 724 to 732): seen there are stack.Vince.6 ON ITS WAY
+  63 of 72 px and stack.Vince.7 ON ITS WAY 9; the two lie 1.08 mm in one another as drawn, 0.00 mm as held.
+- All 34: 27 pairs lie in one another as the take holds them (the deepest 6.00 mm: one layer, crossing in plan);
+  39 as drawn, 13 of them with a stack on its way (the deepest of those 5.66 mm).
+- The dark strip (x 1487 to 1503, y 733 to 745 at drawn size): stack.Vince.11 over 138 of 221 px, no stack
+  over 81, stack.You.9 2. Which card lies there: NOT READ (the sum holds stacks alone).
+- The check: the sum's outline with the three at their drawn places differs from the painted still's red px by
+  91 + 386 px of 42,143 in the cut; with all at the take's places by 184 + 1,701.
+- UNKNOWN: the turn of a stack drawn on its way (the sum uses the take's turn for it); which reading of the px
+  the reader meant; what the reader saw.
+
+THE RAW PRINT
+take /home/user/stills/sheet/heap.s2.t13710.26d2d379.take.json sha256 82874dd7568bd9579294eaeca4474a6104e8ca700c5419a785ecef09a8343328; head p [0, 1.2, 0.898] q [-0.2111089662701525, -0.0006225931238875912, -0.00013446553110135252, 0.9774623259528576]; pot stacks 34
+log /home/user/stills/paint/heap.s2.t13710.26d2d379.paint.film.log sha256 8be9939a38462131a0b7146a96a9cd02203848897da241b3b238ed24ec1101c3; stacks printed 34; drawn apart from the take by 0.005 mm or more: stack.Vince.4 103.92 mm, stack.Vince.6 103.11 mm, stack.Vince.7 7.95 mm
+CHECK of the sum against the painted film still /home/user/stills/paint/heap.s2.t13710.26d2d379.paint.film.png (sha256 836b93d8a02e), in the cut (1165, 672, 1552, 923): red px of the still (r > 200, g < 60, b < 60) 42143; the sum's px with every stack at its drawn place 42438; in both 42052; in the still alone 91; in the sum alone 386
+CHECK of the sum against the painted film still /home/user/stills/paint/heap.s2.t13710.26d2d379.paint.film.png (sha256 836b93d8a02e), in the cut (1165, 672, 1552, 923): red px of the still (r > 200, g < 60, b < 60) 42143; the sum's px with every stack at its held place 43660; in both 41959; in the still alone 184; in the sum alone 1701
+
+IF THE READER'S BOX IS IN PX OF the drawn-size cell 387 x 251 (1 px of the cut = 1 px of the still): the two bundles, x 244 to 258, y 104 to 120 = x 1409 to 1423, y 776 to 792 of the seat still (255 px)
+  stacks whose drawn outline covers a px of it, the nearest the eye first (12): stack.You.7 156 of 255 px, y 791.00 mm, 957.7 mm from the eye; stack.Vince.4 118 of 255 px, y 792.69 mm, 967.8 mm from the eye ON ITS WAY; stack.Donnie.10 255 of 255 px, y 773.00 mm, 976.9 mm from the eye; stack.Vince.14 171 of 255 px, y 785.00 mm, 979.2 mm from the eye; stack.Donnie.9 134 of 255 px, y 791.00 mm, 988.6 mm from the eye; stack.Vince.12 74 of 255 px, y 761.00 mm, 991.2 mm from the eye; stack.Donnie.11 255 of 255 px, y 779.00 mm, 1000.9 mm from the eye; stack.Vince.11 93 of 255 px, y 797.00 mm, 1014.5 mm from the eye; stack.You.14 255 of 255 px, y 767.00 mm, 1014.6 mm from the eye; stack.You.10 9 of 255 px, y 785.00 mm, 1021.8 mm from the eye; stack.Donnie.14 255 of 255 px, y 755.00 mm, 1024.6 mm from the eye; stack.You.11 47 of 255 px, y 779.00 mm, 1052.1 mm from the eye
+  THE STACK SEEN at each of its 255 px (the first box a ray from the eye enters, every stack at its drawn place): stack.Vince.4 105 px ON ITS WAY; stack.Vince.11 72 px; stack.You.7 46 px; stack.Donnie.11 22 px; stack.Vince.14 10 px
+  pairs of those whose boxes (134 x 6 x 63 mm) lie in one another AS DRAWN (5):
+    stack.You.7 (drawn at (86.17, 791.00, 36.28) mm, where the take holds it) and stack.Donnie.9 (drawn at (91.74, 791.00, 2.71) mm, where the take holds it): 6.00 mm in one another as drawn (the least push that parts them, along (0.00, 1.00, 0.00)); as the take holds them 6.00 mm
+    stack.Vince.14 (drawn at (81.14, 785.00, 14.84) mm, where the take holds it) and stack.You.10 (drawn at (45.17, 785.00, -34.63) mm, where the take holds it): 6.00 mm in one another as drawn (the least push that parts them, along (0.00, 1.00, 0.00)); as the take holds them 6.00 mm
+    stack.Donnie.11 (drawn at (64.44, 779.00, -7.72) mm, where the take holds it) and stack.You.11 (drawn at (22.64, 779.00, -65.93) mm, where the take holds it): 6.00 mm in one another as drawn (the least push that parts them, along (0.00, 1.00, 0.00)); as the take holds them 6.00 mm
+    stack.Vince.4 (drawn at (-18.24, 792.69, 20.31) mm, 103.92 mm from where the take holds it, drawn ON ITS WAY) and stack.Donnie.9 (drawn at (91.74, 791.00, 2.71) mm, where the take holds it): 4.31 mm in one another as drawn (the least push that parts them, along (0.00, 1.00, 0.00)); as the take holds them 0.00 mm
+    stack.Vince.4 (drawn at (-18.24, 792.69, 20.31) mm, 103.92 mm from where the take holds it, drawn ON ITS WAY) and stack.Vince.11 (drawn at (70.05, 797.00, -30.41) mm, where the take holds it): 1.69 mm in one another as drawn (the least push that parts them, along (0.00, 1.00, 0.00)); as the take holds them 6.00 mm
+
+IF THE READER'S BOX IS IN PX OF the drawn-size cell 387 x 251 (1 px of the cut = 1 px of the still): the dark strip, x 322 to 338, y 61 to 73 = x 1487 to 1503, y 733 to 745 of the seat still (221 px)
+  stacks whose drawn outline covers a px of it, the nearest the eye first (2): stack.Vince.11 142 of 221 px, y 797.00 mm, 1014.5 mm from the eye; stack.You.9 2 of 221 px, y 803.00 mm, 1023.5 mm from the eye
+  THE STACK SEEN at each of its 221 px (the first box a ray from the eye enters, every stack at its drawn place): stack.Vince.11 138 px; None 81 px; stack.You.9 2 px
+  pairs of those whose boxes (134 x 6 x 63 mm) lie in one another AS DRAWN (0):
+
+IF THE READER'S BOX IS IN PX OF the sheet cut 774 x 502 (2 px of the cut = 1 px of the still): the two bundles, x 244 to 258, y 104 to 120 = x 1287 to 1294, y 724 to 732 of the seat still (72 px)
+  stacks whose drawn outline covers a px of it, the nearest the eye first (7): stack.Vince.6 72 of 72 px, y 803.34 mm, 1012.9 mm from the eye ON ITS WAY; stack.You.8 12 of 72 px, y 785.00 mm, 1013.0 mm from the eye; stack.Vince.10 36 of 72 px, y 779.00 mm, 1041.9 mm from the eye; stack.You.6 72 of 72 px, y 797.00 mm, 1051.4 mm from the eye; stack.Sal.10 72 of 72 px, y 791.00 mm, 1051.5 mm from the eye; stack.Vince.8 32 of 72 px, y 785.00 mm, 1054.5 mm from the eye; stack.Vince.7 13 of 72 px, y 808.26 mm, 1062.3 mm from the eye ON ITS WAY
+  THE STACK SEEN at each of its 72 px (the first box a ray from the eye enters, every stack at its drawn place): stack.Vince.6 63 px ON ITS WAY; stack.Vince.7 9 px ON ITS WAY
+  pairs of those whose boxes (134 x 6 x 63 mm) lie in one another AS DRAWN (2):
+    stack.You.8 (drawn at (-70.42, 785.00, -23.44) mm, where the take holds it) and stack.Vince.8 (drawn at (-38.53, 785.00, -70.68) mm, where the take holds it): 6.00 mm in one another as drawn (the least push that parts them, along (0.00, 1.00, 0.00)); as the take holds them 6.00 mm
+    stack.Vince.6 (drawn at (-13.47, 803.34, -33.86) mm, 103.11 mm from where the take holds it, drawn ON ITS WAY) and stack.Vince.7 (drawn at (-24.83, 808.26, -89.10) mm, 7.95 mm from where the take holds it, drawn ON ITS WAY): 1.08 mm in one another as drawn (the least push that parts them, along (0.00, 1.00, 0.00)); as the take holds them 0.00 mm
+
+IF THE READER'S BOX IS IN PX OF the sheet cut 774 x 502 (2 px of the cut = 1 px of the still): the dark strip, x 322 to 338, y 61 to 73 = x 1326 to 1334, y 702 to 708 of the seat still (63 px)
+  stacks whose drawn outline covers a px of it, the nearest the eye first (3): stack.Vince.7 63 of 63 px, y 808.26 mm, 1062.3 mm from the eye ON ITS WAY; stack.You.4 63 of 63 px, y 803.00 mm, 1068.0 mm from the eye; stack.Donnie.7 63 of 63 px, y 797.00 mm, 1068.2 mm from the eye
+  THE STACK SEEN at each of its 63 px (the first box a ray from the eye enters, every stack at its drawn place): stack.Vince.7 63 px ON ITS WAY
+  pairs of those whose boxes (134 x 6 x 63 mm) lie in one another AS DRAWN (1):
+    stack.Vince.7 (drawn at (-24.83, 808.26, -89.10) mm, 7.95 mm from where the take holds it, drawn ON ITS WAY) and stack.You.4 (drawn at (0.55, 803.00, -93.50) mm, where the take holds it): 0.74 mm in one another as drawn (the least push that parts them, along (0.00, 1.00, 0.00)); as the take holds them 0.00 mm
+
+ALL 34, every pair, each at its drawn place: 39 pairs lie in one another by more than 0.001 mm; the deepest 6.00 mm (stack.You.8, stack.Vince.8); 13 of them have a stack drawn on its way: stack.You.9 and stack.Vince.6 5.66 mm; stack.You.4 and stack.Vince.6 5.66 mm; stack.Vince.4 and stack.Sal.12 4.31 mm; stack.Vince.4 and stack.Sal.10 4.31 mm; stack.Donnie.9 and stack.Vince.4 4.31 mm; stack.You.6 and stack.Vince.4 1.69 mm; stack.Vince.4 and stack.Vince.9 1.69 mm; stack.Vince.4 and stack.Vince.11 1.69 mm; stack.Donnie.6 and stack.Vince.4 1.69 mm; stack.Donnie.4 and stack.Vince.4 1.69 mm; stack.Vince.6 and stack.Vince.7 1.08 mm; stack.You.4 and stack.Vince.7 0.74 mm; stack.Vince.4 and stack.Sal.13 0.59 mm
+
+ALL 34, every pair, each at its held place: 27 pairs lie in one another by more than 0.001 mm; the deepest 6.00 mm (stack.You.8, stack.Vince.8)
+
+The turn of a stack drawn on its way is taken as the take's own q for it (the draw's log prints its place, not its turn): its turn as drawn is UNKNOWN.
+Headset: UNKNOWN
