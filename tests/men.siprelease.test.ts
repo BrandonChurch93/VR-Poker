@@ -357,14 +357,20 @@ describe("the head's step while a sip gives the look back, over whole nights of 
     for (let s = tight.grab; s < tight.steps; s++) expect(sipShareAt(tight, s, own)).toBe(sipShareAt(tight, s));
   });
 
-  it("Donnie's head and neck give the look back by a list of their own, five equal fifths after `back`; his shoulders' shares are not changed by it; Vince has none (B3804 (2))", () => {
+  it("Donnie's head and neck give the look back by a list of their own, five equal fifths after `back`, and take it off by five equal fifths before the grab; his shoulders' shares are not changed by either; Vince has none (B3804 (2), B4332 (1))", () => {
     const own = SIP_RELEASE.Donnie!;
     expect(own.headFall).toEqual([0.2, 0.2, 0.2, 0.2, 0.2]);
+    expect(own.headRise).toEqual([0.2, 0.2, 0.2, 0.2, 0.2]);
+    // The shoulders' rise is the wrists' (tests/men.farwrists.test.ts) and is not the head's to move (B4332 (1)).
+    expect(own.riseByStep).toEqual([0.1, 0.12, 0.28, 0.28, 0.22]);
+    expect(SIP_RELEASE.Vince!.headRise).toBeUndefined();
     expect(SIP_RELEASE.Vince!.headFall).toBeUndefined();
     expect(headReleaseOf(SIP_RELEASE.Vince)).toBeNull();
     const headOwn = headReleaseOf(own)!;
     expect(headReleaseOf(own)).toBe(headOwn);
-    expect(headOwn.riseByStep).toBe(own.riseByStep);
+    // Until B4332 (1) this read `toBe(own.riseByStep)`: the head and neck rose by the shoulders' list.
+    expect(headOwn.riseByStep).toBe(own.headRise);
+    expect(headReleaseOf({ fall: [1], headFall: [1], riseByStep: own.riseByStep! })!.riseByStep).toBe(own.riseByStep);
     const his = Object.entries((JSON.parse(readFileSync(new URL("../src/scenes/donnie/built/seconds.json", import.meta.url), "utf8")) as { sips: Record<string, SipRow> }).sips);
     expect(his.length).toBe(3);
     for (const [name, row] of his) {
@@ -376,11 +382,16 @@ describe("the head's step while a sip gives the look back, over whole nights of 
         expect(both.off, `${name} step ${s}`).toBe(lookOffAt(rows, d, own));
         expect(both.plus).toBe(both.off);
         expect(both.minus).toBeUndefined();
-        // The head and neck's: the same up to `back`, then a fifth less on each of five steps, then none.
+        // The head and neck's: a fifth more on each of the clip's first five steps (every sip of his grabs at
+        // step 5 or later), all off from there to `back`, then a fifth less on each of five steps, then none.
+        // (Until B4332 (1): "the same up to `back`", `toBe(both.off)` on every step up to it.)
         const after = s - row.back;
-        if (after <= 0) expect(both.head, `${name} step ${s}`).toBe(both.off);
+        expect(row.grab).toBeGreaterThanOrEqual(5);
+        if (s < row.grab) expect(both.head, `${name} step ${s}`).toBeCloseTo(Math.min(1, 0.2 * s), 12);
+        else if (after <= 0) expect(both.head, `${name} step ${s}`).toBe(both.off);
         else expect(both.head, `${name} step ${s}`).toBeCloseTo(Math.max(0, 1 - 0.2 * after), 12);
         if (s > 0) expect(lookOffsAt(rows, { as: "PLAYS", name: "sip", step: s - 1 } as never, undefined, undefined, own).head! - both.head!, `${name} step ${s}`).toBeLessThanOrEqual(0.2 + 1e-12 + (s <= row.grab ? 1 : 0));
+        if (s > 0) expect(both.head! - lookOffsAt(rows, { as: "PLAYS", name: "sip", step: s - 1 } as never, undefined, undefined, own).head!, `${name} step ${s}, the rise`).toBeLessThanOrEqual(0.2 + 1e-12);
       }
       expect(lookOffsAt(rows, { as: "PLAYS", name: "sip", step: row.steps - 1 } as never, undefined, undefined, own).head).toBe(0);
     }
