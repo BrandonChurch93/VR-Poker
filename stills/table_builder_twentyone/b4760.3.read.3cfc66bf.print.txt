@@ -1,0 +1,202 @@
+B4760 (3): the opening's pairs at a start, the pot's rows and the serve's places read on the trial
+HEAD 3cfc66bf2b92f0d796d38ed774bddd4a52dd54ee, changes but the probe: 0; the probe tests/zz_pilesbody.test.ts is untracked, never committed, taken out after
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/table.pilespart.test.ts tests/table.potfree.test.ts tests/table.serve.places.test.ts tests/table.serve.arcs.test.ts tests/table.serve.promises.test.ts tests/zz_pilesbody.test.ts
+START 1:38:43 AM MT, free 4507 MB
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_pilesbody.test.ts > no stack lies in another stack's body (T1 of the trial proposed for B4674) > night.first: at its start and after its first tick
+ZZB night.first: tick 0: 60 stacks at rest, 0 pairs (no pair) | tick 1: 60 stacks at rest, 0 pairs (no pair)
+
+stdout | tests/zz_pilesbody.test.ts > no stack lies in another stack's body (T1 of the trial proposed for B4674) > night.later: at its start and after its first tick
+ZZB night.later: tick 0: 60 stacks at rest, 0 pairs (no pair) | tick 1: 60 stacks at rest, 0 pairs (no pair)
+
+stdout | tests/zz_pilesbody.test.ts > no stack lies in another stack's body (T1 of the trial proposed for B4674) > night.later-after-bust: at its start and after its first tick
+ZZB night.later-after-bust: tick 0: 60 stacks at rest, 0 pairs (no pair) | tick 1: 60 stacks at rest, 0 pairs (no pair)
+
+stdout | tests/zz_pilesbody.test.ts > no stack lies in another stack's body (T1 of the trial proposed for B4674) > a played night (night.first, seed 2) at every 30th tick through its first three pots pushed
+ZZB played night.first seed 2, autoplay true: 20954 ticks, 3 pots pushed, read at 698 ticks; the most pairs at one read 27 (tick 13710); pairs summed over the reads 2757; the count changed at 59 reads (the first 60 printed); at the end 60 stacks at rest, 9 pairs (null pot + null pot: 9 pairs, deepest 63.00 mm)
+ZZB   tick 30: 60 stacks at rest, 0 pairs (no pair)
+ZZB   tick 3390: 59 stacks at rest, 0 pairs (no pair)
+ZZB   tick 3480: 60 stacks at rest, 0 pairs (no pair)
+ZZB   tick 3660: 59 stacks at rest, 0 pairs (no pair)
+ZZB   tick 3690: 60 stacks at rest, 0 pairs (no pair)
+ZZB   pot pushed at tick 8187
+ZZB   tick 8190: 56 stacks at rest, 0 pairs (no pair)
+ZZB   tick 8220: 57 stacks at rest, 0 pairs (no pair)
+ZZB   tick 8250: 60 stacks at rest, 0 pairs (no pair)
+ZZB   tick 8520: 59 stacks at rest, 0 pairs (no pair)
+ZZB   tick 8610: 60 stacks at rest, 0 pairs (no pair)
+ZZB   tick 8820: 59 stacks at rest, 0 pairs (no pair)
+ZZB   tick 8850: 60 stacks at rest, 0 pairs (no pair)
+ZZB   tick 10230: 59 stacks at rest, 0 pairs (no pair)
+ZZB   tick 10290: 60 stacks at rest, 0 pairs (no pair)
+ZZB   tick 10440: 58 stacks at rest, 0 pairs (no pair)
+ZZB   tick 10470: 60 stacks at rest, 1 pairs (null pot + null pot: 1 pairs, deepest 22.89 mm)
+ZZB   tick 10590: 58 stacks at rest, 1 pairs (null pot + null pot: 1 pairs, deepest 22.89 mm)
+ZZB   tick 10620: 60 stacks at rest, 4 pairs (null pot + null pot: 4 pairs, deepest 30.54 mm)
+ZZB   tick 11130: 58 stacks at rest, 4 pairs (null pot + null pot: 4 pairs, deepest 30.54 mm)
+ZZB   tick 11160: 60 stacks at rest, 4 pairs (null pot + null pot: 4 pairs, deepest 30.54 mm)
+ZZB   tick 11310: 59 stacks at rest, 4 pairs (null pot + null pot: 4 pairs, deepest 30.54 mm)
+ZZB   tick 11340: 60 stacks at rest, 6 pairs (null pot + null pot: 6 pairs, deepest 46.04 mm)
+ZZB   tick 12510: 58 stacks at rest, 6 pairs (null pot + null pot: 6 pairs, deepest 46.04 mm)
+ZZB   tick 12540: 60 stacks at rest, 7 pairs (null pot + null pot: 7 pairs, deepest 30.97 mm)
+ZZB   tick 12690: 58 stacks at rest, 7 pairs (null pot + null pot: 7 pairs, deepest 30.97 mm)
+ZZB   tick 12720: 60 stacks at rest, 10 pairs (null pot + null pot: 10 pairs, deepest 62.08 mm)
+ZZB   tick 12900: 58 stacks at rest, 10 pairs (null pot + null pot: 10 pairs, deepest 62.08 mm)
+ZZB   tick 12930: 60 stacks at rest, 13 pairs (null pot + null pot: 13 pairs, deepest 62.08 mm)
+ZZB   tick 13050: 56 stacks at rest, 13 pairs (null pot + null pot: 13 pairs, deepest 62.08 mm)
+ZZB   tick 13080: 60 stacks at rest, 17 pairs (null pot + null pot: 17 pairs, deepest 62.08 mm)
+ZZB   tick 13200: 56 stacks at rest, 17 pairs (null pot + null pot: 17 pairs, deepest 62.08 mm)
+ZZB   tick 13230: 60 stacks at rest, 19 pairs (null pot + null pot: 19 pairs, deepest 62.08 mm)
+ZZB   tick 13470: 56 stacks at rest, 19 pairs (null pot + null pot: 19 pairs, deepest 62.08 mm)
+ZZB   tick 13500: 60 stacks at rest, 23 pairs (null pot + null pot: 23 pairs, deepest 63.00 mm)
+ZZB   tick 13680: 56 stacks at rest, 23 pairs (null pot + null pot: 23 pairs, deepest 63.00 mm)
+ZZB   tick 13710: 60 stacks at rest, 27 pairs (null pot + null pot: 27 pairs, deepest 63.00 mm)
+ZZB   pot pushed at tick 14749
+ZZB   tick 14760: 26 stacks at rest, 0 pairs (no pair)
+ZZB   tick 14790: 29 stacks at rest, 0 pairs (no pair)
+ZZB   tick 14820: 40 stacks at rest, 0 pairs (no pair)
+ZZB   tick 14850: 50 stacks at rest, 0 pairs (no pair)
+ZZB   tick 14880: 60 stacks at rest, 0 pairs (no pair)
+ZZB   tick 15090: 59 stacks at rest, 0 pairs (no pair)
+ZZB   tick 15180: 60 stacks at rest, 0 pairs (no pair)
+ZZB   tick 15360: 59 stacks at rest, 0 pairs (no pair)
+ZZB   tick 15390: 60 stacks at rest, 1 pairs (null pot + null pot: 1 pairs, deepest 63.00 mm)
+ZZB   tick 16320: 59 stacks at rest, 1 pairs (null pot + null pot: 1 pairs, deepest 63.00 mm)
+ZZB   tick 16350: 60 stacks at rest, 1 pairs (null pot + null pot: 1 pairs, deepest 63.00 mm)
+ZZB   tick 16650: 59 stacks at rest, 1 pairs (null pot + null pot: 1 pairs, deepest 63.00 mm)
+ZZB   tick 16680: 60 stacks at rest, 2 pairs (null pot + null pot: 2 pairs, deepest 63.00 mm)
+ZZB   tick 16980: 58 stacks at rest, 2 pairs (null pot + null pot: 2 pairs, deepest 63.00 mm)
+ZZB   tick 17010: 60 stacks at rest, 3 pairs (null pot + null pot: 3 pairs, deepest 63.00 mm)
+ZZB   tick 17100: 59 stacks at rest, 3 pairs (null pot + null pot: 3 pairs, deepest 63.00 mm)
+ZZB   tick 17130: 60 stacks at rest, 5 pairs (null pot + null pot: 5 pairs, deepest 63.00 mm)
+ZZB   tick 17370: 59 stacks at rest, 5 pairs (null pot + null pot: 5 pairs, deepest 63.00 mm)
+ZZB   tick 17400: 60 stacks at rest, 5 pairs (null pot + null pot: 5 pairs, deepest 63.00 mm)
+ZZB   tick 19620: 58 stacks at rest, 5 pairs (null pot + null pot: 5 pairs, deepest 63.00 mm)
+ZZB   tick 19650: 60 stacks at rest, 7 pairs (null pot + null pot: 7 pairs, deepest 63.00 mm)
+ZZB   tick 19860: 58 stacks at rest, 7 pairs (null pot + null pot: 7 pairs, deepest 63.00 mm)
+ZZB   pot pushed at tick 20954
+
+ ❯ |unit| tests/zz_pilesbody.test.ts (4 tests | 1 failed) 6649ms
+     ✓ night.first: at its start and after its first tick  610ms
+     ✓ night.later: at its start and after its first tick 17ms
+     ✓ night.later-after-bust: at its start and after its first tick 24ms
+     × a played night (night.first, seed 2) at every 30th tick through its first three pots pushed 5995ms
+ ✓ |unit| tests/table.serve.places.test.ts (56 tests) 9527ms
+     ✓ lighter: the list in the file is the list its maker makes now  2009ms
+     ✓ glass: the list in the file is the list its maker makes now  432ms
+     ✓ beer: the list in the file is the list its maker makes now  406ms
+     ✓ dice: the list in the file is the list its maker makes now  1475ms
+     ✓ darts: the list in the file is the list its maker makes now  570ms
+     ✓ ball: the list in the file is the list its maker makes now  387ms
+     ✓ quarters: the list in the file is the list its maker makes now  474ms
+     ✓ hairspray: the list in the file is the list its maker makes now  433ms
+     ✓ flare: the list in the file is the list its maker makes now  472ms
+     ✓ clippers: the list in the file is the list its maker makes now  344ms
+     ✓ tonic: the list in the file is the list its maker makes now  797ms
+stdout | tests/table.pilespart.test.ts > a man's two piles are parted, corner by corner (the lead's B4743 (2), B4760) > Donnie: no two stacks of his piles lie in one another at the three starts, after their first tick and over a played night
+PILESPART Donnie: night.first tick 0: 15 stacks, 0 pairs, air under more than half 0, the most air under one 13.9 in 100 | night.first tick 1: 15 stacks, 0 pairs, air under more than half 0, the most air under one 13.9 in 100 | night.later tick 0: 15 stacks, 0 pairs, air under more than half 0, the most air under one 13.9 in 100 | night.later tick 1: 15 stacks, 0 pairs, air under more than half 0, the most air under one 13.9 in 100 | night.later-after-bust tick 0: 15 stacks, 0 pairs, air under more than half 0, the most air under one 13.9 in 100 | night.later-after-bust tick 1: 15 stacks, 0 pairs, air under more than half 0, the most air under one 13.9 in 100
+PILESPART Donnie: played night.first seed 2, autoplay true: 20954 ticks, 3 pots pushed, 698 reads; the most stacks at rest in his piles 15; pairs: the most at one read 0, summed over the reads 0; air under more than half: the most at one read 0, the most air under one 13.9 in 100
+
+stdout | tests/table.pilespart.test.ts > a man's two piles are parted, corner by corner (the lead's B4743 (2), B4760) > You: no two stacks of his piles lie in one another at the three starts, after their first tick and over a played night
+PILESPART You: night.first tick 0: 15 stacks, 0 pairs, air under more than half 0, the most air under one 13.9 in 100 | night.first tick 1: 15 stacks, 0 pairs, air under more than half 0, the most air under one 13.9 in 100 | night.later tick 0: 15 stacks, 0 pairs, air under more than half 0, the most air under one 13.9 in 100 | night.later tick 1: 15 stacks, 0 pairs, air under more than half 0, the most air under one 13.9 in 100 | night.later-after-bust tick 0: 15 stacks, 0 pairs, air under more than half 0, the most air under one 13.9 in 100 | night.later-after-bust tick 1: 15 stacks, 0 pairs, air under more than half 0, the most air under one 13.9 in 100
+PILESPART You: played night.first seed 2, autoplay true: 20954 ticks, 3 pots pushed, 698 reads; the most stacks at rest in his piles 39; pairs: the most at one read 0, summed over the reads 0; air under more than half: the most at one read 0, the most air under one 13.9 in 100
+
+stdout | tests/table.pilespart.test.ts > a man's two piles are parted, corner by corner (the lead's B4743 (2), B4760) > Vince: no two stacks of his piles lie in one another at the three starts, after their first tick and over a played night
+PILESPART Vince: night.first tick 0: 15 stacks, 0 pairs, air under more than half 0, the most air under one 13.9 in 100 | night.first tick 1: 15 stacks, 0 pairs, air under more than half 0, the most air under one 13.9 in 100 | night.later tick 0: 15 stacks, 0 pairs, air under more than half 0, the most air under one 13.9 in 100 | night.later tick 1: 15 stacks, 0 pairs, air under more than half 0, the most air under one 13.9 in 100 | night.later-after-bust tick 0: 15 stacks, 0 pairs, air under more than half 0, the most air under one 13.9 in 100 | night.later-after-bust tick 1: 15 stacks, 0 pairs, air under more than half 0, the most air under one 13.9 in 100
+PILESPART Vince: played night.first seed 2, autoplay true: 20954 ticks, 3 pots pushed, 698 reads; the most stacks at rest in his piles 15; pairs: the most at one read 0, summed over the reads 0; air under more than half: the most at one read 0, the most air under one 13.9 in 100
+
+stdout | tests/table.pilespart.test.ts > a man's two piles are parted, corner by corner (the lead's B4743 (2), B4760) > Sal: no two stacks of his piles lie in one another at the three starts, after their first tick and over a played night
+PILESPART Sal: night.first tick 0: 15 stacks, 0 pairs, air under more than half 0, the most air under one 13.9 in 100 | night.first tick 1: 15 stacks, 0 pairs, air under more than half 0, the most air under one 13.9 in 100 | night.later tick 0: 15 stacks, 0 pairs, air under more than half 0, the most air under one 13.9 in 100 | night.later tick 1: 15 stacks, 0 pairs, air under more than half 0, the most air under one 13.9 in 100 | night.later-after-bust tick 0: 15 stacks, 0 pairs, air under more than half 0, the most air under one 13.9 in 100 | night.later-after-bust tick 1: 15 stacks, 0 pairs, air under more than half 0, the most air under one 13.9 in 100
+PILESPART Sal: played night.first seed 2, autoplay true: 20954 ticks, 3 pots pushed, 698 reads; the most stacks at rest in his piles 18; pairs: the most at one read 0, summed over the reads 0; air under more than half: the most at one read 0, the most air under one 13.9 in 100
+
+ ✓ |unit| tests/table.pilespart.test.ts (4 tests) 9469ms
+     ✓ Donnie: no two stacks of his piles lie in one another at the three starts, after their first tick and over a played night  9465ms
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > with nothing of the player's in the ring each piece goes to potPlace(n), or from there on to the first place clear of the two low cards that no piece before it took
+[potfree] 15 pieces from the heap's place 0 on: 11 went to their own place potPlace(n), 4 to a later one
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no piece is sent to a place where it would lie nearer than 3 mm to the ranking card or the house card: the heap's first 60 places asked for a stack
+[potfree] of the heap's first 60 places 13 put a stack's outline nearer than 3 mm to one of the two cards; asked, 0 of the 60 answers are that near; the least gap of an answer 5.5 mm
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > the men's fifteen stacks pushed on the table as it is set up: none is sent to a place nearer than 3 mm to either card, and no two to one place
+[potfree] each piece's outline where it was sent, from the nearer of the two cards, mm: stack.Donnie.14 38.9, stack.Donnie.12 29.9, stack.Donnie.13 70.3, stack.Donnie.10 6.9, stack.Donnie.11 44.6, stack.Vince.14 56.7, stack.Vince.12 13.9, stack.Vince.13 94.9, stack.Vince.10 14.4, stack.Vince.11 37.2, stack.Sal.14 78.9, stack.Sal.12 102.2, stack.Sal.13 43.4, stack.Sal.10 17.0, stack.Sal.11 100.4
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > with the keys staked in the heap's middle and no place free of them, no piece is sent nearer than 3 mm to the ranking card or the house card: the men push 45 stacks
+[potfree] the keys staked in the middle, 45 stacks pushed by the men: 0 sent nearer than 3 mm to one of the two cards; the least gap 5.5 mm
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no man's stack comes to lie into a stack of the player's that lies in the ring at (0, 0.09)
+[potfree] his own: his stack.You.14 at (0.0, 90.0) mm; each piece's outline from his, mm: stack.Donnie.14 20.3, stack.Donnie.12 6.7, stack.Donnie.13 44.9, stack.Donnie.10 28.9, stack.Donnie.11 52.2, stack.Vince.14 50.4, stack.Vince.12 14.4, stack.Vince.13 17.4, stack.Vince.10 89.1, stack.Vince.11 68.2, stack.Sal.14 88.1, stack.Sal.12 26.2, stack.Sal.13 75.6, stack.Sal.10 30.5, stack.Sal.11 58.0
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no man's stack comes to lie into a stack of the player's that lies in the ring at (0, 0.09) and is the pot's where it lies
+[potfree] taken where it lies: his stack.You.14 at (0.0, 90.0) mm; each piece's outline from his, mm: stack.Donnie.14 20.3, stack.Donnie.12 6.7, stack.Donnie.13 44.9, stack.Donnie.10 28.9, stack.Donnie.11 52.2, stack.Vince.14 50.4, stack.Vince.12 14.4, stack.Vince.13 17.4, stack.Vince.10 89.1, stack.Vince.11 68.2, stack.Sal.14 88.1, stack.Sal.12 26.2, stack.Sal.13 75.6, stack.Sal.10 30.5, stack.Sal.11 58.0
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no man's stack comes to lie into a stack of the player's that lies in the ring at (0.11, 0.045)
+[potfree] his own: his stack.You.14 at (110.0, 45.0) mm; each piece's outline from his, mm: stack.Donnie.14 12.6, stack.Donnie.12 11.8, stack.Donnie.13 21.3, stack.Donnie.10 36.7, stack.Donnie.11 3.7, stack.Vince.14 46.6, stack.Vince.12 33.0, stack.Vince.13 6.7, stack.Vince.10 30.5, stack.Vince.11 37.0, stack.Sal.14 13.0, stack.Sal.12 71.3, stack.Sal.13 67.6, stack.Sal.10 59.4, stack.Sal.11 25.0
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no man's stack comes to lie into a stack of the player's that lies in the ring at (0.11, 0.045) and is the pot's where it lies
+[potfree] taken where it lies: his stack.You.14 at (110.0, 45.0) mm; each piece's outline from his, mm: stack.Donnie.14 11.8, stack.Donnie.12 21.3, stack.Donnie.13 36.7, stack.Donnie.10 3.7, stack.Donnie.11 46.6, stack.Vince.14 33.0, stack.Vince.12 6.7, stack.Vince.13 30.5, stack.Vince.10 37.0, stack.Vince.11 13.0, stack.Sal.14 71.3, stack.Sal.12 67.6, stack.Sal.13 59.4, stack.Sal.10 25.0, stack.Sal.11 76.4
+
+ ✓ |unit| tests/table.potfree.test.ts (8 tests) 717ms
+     ✓ with nothing of the player's in the ring each piece goes to potPlace(n), or from there on to the first place clear of the two low cards that no piece before it took  496ms
+stdout | tests/table.serve.promises.test.ts > one order is one group: two dice, three darts (ruling B380, 3) > dice with 0 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn
+MEASURED, dice: least gap between two of the order over 79 ticks of the way 8.00 mm; at rest 8.00 mm (no hand on it: the table draws none)
+
+stdout | tests/table.serve.promises.test.ts > one order is one group: two dice, three darts (ruling B380, 3) > darts with 0 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn
+MEASURED, darts: least gap between two of the order over 79 ticks of the way 8.00 mm; at rest 8.00 mm (no hand on it: the table draws none)
+
+stdout | tests/table.serve.promises.test.ts > promise 2 where only the hands' boxes hold it (ruling B380, 5) > a felt with room left only under a resting hand: the search does not land a die there, and sends it by the floor
+MEASURED, a felt taken everywhere but under the right hand at rest (the most room there, hands left out: 25.5 mm at 0.11,0.34): the die lands on the floor
+
+ ✓ |unit| tests/table.serve.promises.test.ts (140 tests) 1616ms
+stdout | tests/table.serve.arcs.test.ts > the arc of a served thing (ruling B411, 5) > in the ten played nights, each read at six ticks, no lifted arc rises over the top of what it clears plus 50 mm: every clear place of every list, and the place each order takes
+MEASURED over 60 tables (seeds 1 to 10, ticks 600, 1200, 1800, 2400, 3000, 3600): 7746 clear places and taken places weighed, 0 of them reached by a lifted arc, 0 of those over the top of what it clears plus 50 mm
+
+stdout | tests/table.serve.arcs.test.ts > the arc of a served thing (ruling B411, 5) > a place that only a higher arc reaches is out for that thing, and the next place of the list is taken
+MEASURED over 60 tables: 204 places that only a higher arc reaches; after 145 of them a later place of the list is taken
+
+ ✓ |unit| tests/table.serve.arcs.test.ts (4 tests) 6976ms
+     ✓ in the ten played nights, each read at six ticks, no lifted arc rises over the top of what it clears plus 50 mm: every clear place of every list, and the place each order takes  2667ms
+     ✓ a place that only a higher arc reaches is out for that thing, and the next place of the list is taken  4303ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/zz_pilesbody.test.ts > no stack lies in another stack's body (T1 of the trial proposed for B4674) > a played night (night.first, seed 2) at every 30th tick through its first three pots pushed
+AssertionError: expected 27 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 27
+
+ ❯ tests/zz_pilesbody.test.ts:74:19
+     72|     for (const row of at) console.log(`ZZB   ${row}`);
+     73|     expect(pots, "pots pushed").toBe(3);
+     74|     expect(worst).toBe(0);
+       |                   ^
+     75|   }, 600000);
+     76| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 215 passed (216)
+   Start at  08:38:44
+   Duration  26.18s (transform 4.31s, setup 0ms, import 16.95s, tests 34.95s, environment 1ms)
+
+END 1:39:10 AM MT
+
+SUMS (made by hand from the lines above and from the same probe's print on 26d2d379, /home/user/prints/pilesbody.red.txt)
+- The opening's pairs at a start, all 60 stacks: 0 at tick 0 and tick 1 of night.first, night.later and
+  night.later-after-bust on 3cfc66bf (27 on 26d2d379: Donnie 7, Sal 6, Vince 7, You 7).
+- tests/table.pilespart: 4 of 4 green on 3cfc66bf; over the played night the pairs inside each man's piles: 0.
+- The pot's heap over the played night (night.first seed 2, 20,954 ticks, 3 pots pushed, 698 reads): the most
+  pairs at one read 27 (tick 13710), all of them pot + pot, deepest 63.00 mm; summed over the reads 2,757; at
+  the end 9. On 26d2d379 the same probe read 38 the most and 19,818 summed, of which the men's own piles
+  were 3,125 + 6,666 + 3,395 + 3,875 = 17,061 and the pot 2,757: the pot's sum is the same on both. The
+  trial does not touch the heap; the probe's one red row is the heap's.
+- tests/table.potfree: 8 of 8 green. tests/table.serve.places: 56 of 56 green. tests/table.serve.arcs: 4 of 4.
+  tests/table.serve.promises: 140 of 140.
+- The run: 6 files, 1 failed (the probe) | 5 passed; 216 rows, 1 failed | 215 passed; 26.18 s. Headset: UNKNOWN.

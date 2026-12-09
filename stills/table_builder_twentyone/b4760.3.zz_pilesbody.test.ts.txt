@@ -1,0 +1,76 @@
+// PROBE, never committed: T1 of the trial proposed for B4674, written to be SEEN RED on 26d2d379; nothing is
+// built. No stack lies in another stack's body: on the three nights at their start and after the first
+// tick, and at every 30th tick of a played night through its first three pots pushed, every pair of stacks
+// at rest on the table (any owners) whose outlines lie in one another by 0.001 mm or more AND whose heights
+// overlap is counted. The bar: 0.
+import { describe, expect, it } from "vitest";
+import type { Thing } from "../src/core/world";
+import { makeWorldTake, startNight, worldAt } from "../src/capture/worldtake";
+import { footprintOf, kindOf } from "../src/scenes/table";
+
+type Flat = readonly [number, number];
+const inOneAnother = (a: readonly Flat[], b: readonly Flat[]): number => {
+  let least = Infinity;
+  for (const poly of [a, b]) for (let i = 0; i < poly.length; i++) {
+    const p = poly[i], q = poly[(i + 1) % poly.length];
+    const nx = -(q[1] - p[1]), nz = q[0] - p[0], len = Math.hypot(nx, nz);
+    if (len === 0) continue;
+    const along = (pts: readonly Flat[]) => pts.map((v) => (v[0] * nx + v[1] * nz) / len);
+    const pa = along(a), pb = along(b);
+    const over = Math.min(Math.max(...pa), Math.max(...pb)) - Math.max(Math.min(...pa), Math.min(...pb));
+    if (over <= 0) return 0;
+    least = Math.min(least, over);
+  }
+  return least;
+};
+const tall = kindOf("stack").size[1];
+const count = (list: readonly Thing[]) => {
+  const stacks = list.filter((t) => Boolean(t) && t.kind === "stack" && t.where === "table" && t.heldBy === null && t.data?.path !== true);
+  const by: Record<string, { pairs: number; deepest: number }> = {};
+  let all = 0;
+  for (let i = 0; i < stacks.length; i++) for (let j = i + 1; j < stacks.length; j++) {
+    const a = stacks[i], b = stacks[j];
+    if (tall - Math.abs(a.p[1] - b.p[1]) <= 1e-6) continue;
+    if (Math.abs(a.p[0] - b.p[0]) > 0.2 || Math.abs(a.p[2] - b.p[2]) > 0.2) continue;
+    const deep = inOneAnother(footprintOf(a) as readonly Flat[], footprintOf(b) as readonly Flat[]);
+    if (deep < 1e-6) continue;
+    const spot = (t: Thing) => `${String(t.owner)}${t.data?.spot === "pile" ? ` pile ${String(t.data?.pile)}` : ` ${String(t.data?.spot)}`}`;
+    const key = [spot(a), spot(b)].sort().join(" + ");
+    const row = (by[key] ??= { pairs: 0, deepest: 0 });
+    row.pairs++; row.deepest = Math.max(row.deepest, deep); all++;
+  }
+  return { all, stacks: stacks.length, say: Object.keys(by).sort().map((k) => `${k}: ${by[k].pairs} pairs, deepest ${(by[k].deepest * 1000).toFixed(2)} mm`).join("; ") || "no pair" };
+};
+describe("no stack lies in another stack's body (T1 of the trial proposed for B4674)", () => {
+  for (const night of ["night.first", "night.later", "night.later-after-bust"]) {
+    it(`${night}: at its start and after its first tick`, () => {
+      const take = makeWorldTake({ preset: night, ticks: 1 });
+      const rows = [0, 1].map((tick) => ({ tick, ...count(worldAt(take, tick).things.list as Thing[]) }));
+      console.log(`ZZB ${night}: ${rows.map((r) => `tick ${r.tick}: ${r.stacks} stacks at rest, ${r.all} pairs (${r.say})`).join(" | ")}`);
+      expect(rows.reduce((s, r) => s + r.all, 0)).toBe(0);
+    });
+  }
+  it("a played night (night.first, seed 2) at every 30th tick through its first three pots pushed", () => {
+    const n = startNight({ preset: "night.first", seed: 2, autoplay: true });
+    let pots = 0, worst = 0, worstAt = 0, sum = 0, read = 0, firstPot = -1;
+    const at: string[] = [];
+    let lastSay = "", changes = 0;
+    let tick = 0;
+    const CAP = Number(process.env.ZZ_CAP ?? 30000);
+    while (pots < 3 && tick < CAP) {
+      n.engine.step(1); tick++;
+      for (const e of n.engine.world.game.happenings) if (e.kind === "pot_pushed") { pots++; if (firstPot < 0) firstPot = tick; at.push(`pot pushed at tick ${tick}`); }
+      if (tick % 30 !== 0) continue;
+      const c = count(n.engine.world.things.list as Thing[]);
+      read++; sum += c.all;
+      if (c.all > worst) { worst = c.all; worstAt = tick; }
+      const say = `${c.stacks} stacks at rest, ${c.all} pairs (${c.say})`;
+      if (say !== lastSay) { lastSay = say; if (at.length < 60) at.push(`tick ${tick}: ${say}`); changes++; }
+    }
+    const end = count(n.engine.world.things.list as Thing[]);
+    console.log(`ZZB played night.first seed 2, autoplay ${n.autoplay}: ${tick} ticks, ${pots} pots pushed, read at ${read} ticks; the most pairs at one read ${worst} (tick ${worstAt}); pairs summed over the reads ${sum}; the count changed at ${changes} reads (the first 60 printed); at the end ${end.stacks} stacks at rest, ${end.all} pairs (${end.say})`);
+    for (const row of at) console.log(`ZZB   ${row}`);
+    expect(pots, "pots pushed").toBe(3);
+    expect(worst).toBe(0);
+  }, 600000);
+});
