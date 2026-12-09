@@ -129,13 +129,16 @@ def main():
     for tier in ("film", "rough"):
         for side in ("right", "left"):
             rings, caps, capv = rings_of(os.path.join(HANDS, f"{side}-hand.{tier}.glb"))
-            senses = [np.sign(round(b[2] - a[2], 4)) for a, b in zip(rings, rings[1:]) if a[0] >= 190 or b[0] > 190]
-            turns = [f"{a[0]} to {b[0]} mm" for a, b in zip(rings, rings[1:]) if (a[0] >= 190 or b[0] > 190)]
+            # a doubled ring's two sides are two rings; the step between them is not a span
+            pairs = [(a, b) for a, b in zip(rings, rings[1:]) if (a[0] >= 185 or b[0] > 185) and a[0] != b[0]]
+            senses = [np.sign(round(b[2] - a[2], 4)) for a, b in pairs]
+            turns = [f"{a[0]} to {b[0]} mm" for a, b in pairs]
+            doubled = [int(b[0]) for a, b in zip(rings, rings[1:]) if a[0] == b[0]]
             first = senses[0] if senses else 0
             against = [t for t, s in zip(turns, senses) if s != first]
             print(f"{side} {tier}: {len(rings)} rings from 15 cm; " + " | ".join(f"{r[0]}: {r[1]}, v {r[2]:.3f}" + (f" (round the arm {r[3]:.3f})" if r[3] > 5e-4 else "") for r in rings)[:1400])
             print(f"   the end's cap: {caps} points of its own, v {capv[0]:.3f} to {capv[1]:.3f}; the end ring's own v varies by {rings[-1][3]:.4f} round the arm; "
-                  f"from the 19 cm ring up, {len(senses)} spans, {len(against)} against the first's sense" + (f": {against[0]} to {against[-1].split(' to ')[1]}" if against else ""))
+                  f"doubled rings at {doubled} mm; from the 19 cm ring up, {len(senses)} spans, {len(against)} against the first's sense" + (f": {against[0]} to {against[-1].split(' to ')[1]}" if against else ""))
     if "--rows" in sys.argv:
         from PIL import Image
         v0 = float(sys.argv[sys.argv.index("--rows") + 1])
