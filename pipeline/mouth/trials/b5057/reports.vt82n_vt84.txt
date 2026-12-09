@@ -1,0 +1,23 @@
+film: the fit's report, the refit VT82n against VT84: fields 1028, the same 1020, differing 8
+  /after/bytes: 8458108 -> 8458068
+  /gumKeptBehindTheSkinByItsTriangles/mouthDimple both/farthestMm: 0.5 -> None
+  /gumKeptBehindTheSkinByItsTriangles/mouthDimple both/into: mouthDimpleLeft -> None
+  /gumKeptBehindTheSkinByItsTriangles/mouthDimple both/placesOutAfter: 0 -> None
+  /gumKeptBehindTheSkinByItsTriangles/mouthDimple both/placesOutBefore: 3 -> None
+  /gumKeptBehindTheSkinByItsTriangles/mouthDimple both/points: 4 -> None
+  /roomMade/face jawOpen1/gumPoints: 14 -> 13
+  /roomMade/face jawOpen1/points: 14 -> 13
+rough: the fit's report, the refit VT82n against VT84: fields 634, the same 621, differing 13
+  /after/bytes: 3142148 -> 3142132
+  /roomMade/vince_toothpickBite/farthestIs: a gum -> None
+  /roomMade/vince_toothpickBite/farthestMm: 0.85 -> None
+  /roomMade/vince_toothpickBite/farthestToothMm: 0.0 -> None
+  /roomMade/vince_toothpickBite/gumFarthestMm: 0.85 -> None
+  /roomMade/vince_toothpickBite/gumPoints: 1 -> None
+  /roomMade/vince_toothpickBite/into: vince_toothpickBite -> None
+  /roomMade/vince_toothpickBite/notCleared: 0 -> None
+  /roomMade/vince_toothpickBite/points: 1 -> None
+  /roomMade/viseme_FF/farthestMm: 4.85 -> 4.6
+  /roomMade/viseme_FF/gumFarthestMm: 4.85 -> 4.6
+  /roomMade/viseme_PP/farthestMm: 2.35 -> 2.1
+  /roomMade/viseme_PP/gumFarthestMm: 2.35 -> 2.1
