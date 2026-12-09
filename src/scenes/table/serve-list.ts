@@ -131,6 +131,17 @@ export const LEAVES: Readonly<Record<string, readonly string[]>> = { flare: ["bo
  * leave as few, the roomiest. The other places keep their order.
  */
 export const FEWEST_OUT = true;
+/**
+ * G. A FLOOR UNDER F's FIRST PLACE, in the trial alone (the lead's B4272: "the floor is 8 mm for now"; B4302,
+ * 3: "put on the gap to the things"). MEASURED before it (Dec 8, 2026, tests/table.serve.pairs.test.ts): F
+ * put the darts' first place 2.01 mm from the ashtray on T's table, the clippers' 6.94 mm, the glass's 7.31 mm
+ * and the whiskey bottle's 7.49 mm from what stands there. With this on, F chooses among the A and B places
+ * that have this much room on T's table by the search's own measure (`roomAt`, the `roomT` of a place: the
+ * felt's edge, everything that stands or lies there, and what the thing sweeps coming down); an order none of
+ * whose places has it chooses among them all, as before. The room is NOT the fourth number of a row of the
+ * file, which is read on an empty table.
+ */
+export const FIRST_ROOM_M = 0.008;
 const listFirsts = new Map<string, { at: Flat; yaw: number } | null>();
 const listFirst = (item: string, onT: readonly Thing[]): { at: Flat; yaw: number } | null => {
   if (!listFirsts.has(item)) {
@@ -151,7 +162,10 @@ const listFirst = (item: string, onT: readonly Thing[]): { at: Flat; yaw: number
       };
       let leastNamed = FEWEST_OUT ? Infinity : 1;
       let least = Infinity;
-      for (const p of onTableList(item, onT, searchFirsts(onT)).out) {
+      const all = onTableList(item, onT, searchFirsts(onT)).out;
+      // G: in the trial, the places with the floor's room, where any has it.
+      const roomy = FEWEST_OUT ? all.filter((p) => p.roomT >= FIRST_ROOM_M) : all;
+      for (const p of roomy.length > 0 ? roomy : all) {
         const here = [shapeAt(kind, p.at[0], p.at[1], p.yaw)];
         const n = outOf(named, here, Infinity);
         if (n > leastNamed || (!FEWEST_OUT && n > 0)) continue;
