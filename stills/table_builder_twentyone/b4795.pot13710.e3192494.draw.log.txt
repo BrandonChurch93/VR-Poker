@@ -1,0 +1,12 @@
+HEAD e3192494e5dd7a6c56a042727317a8b4bca1b915 changes: 0
+COMMAND VRPOKER_AGENT=table_builder_twentyone node /home/user/probes/still-file.mjs --take /home/user/stills/b4795pot/cap8.e3192494.take.json --tier film --format seatStill --out /home/user/stills/b4795pot/cap8.e3192494.film.png
+START 2:22:54 AM load 0.44 1.71 1.68 2/163 8228 free 4344 MB
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+frame 0 of 1 of the take /home/user/stills/b4795pot/cap8.e3192494.take.json (sha256 4bbd775394f5, start tick 13710), tier film, 2720x1530, loaded in 10.7 s, drawn in 195.64 s -> /home/user/stills/b4795pot/cap8.e3192494.film.png
+
+real	3m27.321s
+user	0m4.345s
+sys	0m1.809s
+END 2:26:22 AM load 3.92 2.80 2.12 1/163 8854 free 4333 MB
