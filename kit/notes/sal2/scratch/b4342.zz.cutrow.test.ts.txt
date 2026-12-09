@@ -1,0 +1,70 @@
+// scratch: F1.04 said by Sal at rest; the head's mount's turn by drawn step
+import { readFileSync } from "node:fs";
+import * as THREE from "three";
+import { expect, it } from "vitest";
+import { config } from "../src/core/config";
+import { createEngine } from "../src/core/engine";
+import { makeSystems } from "../src/core/systems";
+import { gameSystem } from "../src/game/system";
+import { laidSizeOf } from "../src/scenes/men/laughover";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { joinFromDisk } from "../src/scenes/sal/built/testing";
+import { safeActionOf } from "../src/scenes/sal/puppet/actions";
+import { lineSecondsFrom, readManifest } from "../src/sound/manifest";
+import { sayLine, talkJoin } from "../src/talk/system";
+
+const K = config.clock.tickHz / config.clock.puppetStepHz;
+const { manifest } = readManifest(JSON.parse(readFileSync("public/audio/manifest.json", "utf8")));
+const manifestSeconds = lineSecondsFrom(manifest);
+const night = (seed: number) => {
+  const talk = talkJoin({ lineSeconds: manifestSeconds });
+  const game = gameSystem({ hook: talk.hook });
+  const systems = makeSystems().systems.map((s) => (s.name === "game" ? game : s.slot === "talk" ? talk.system : s));
+  const engine = createEngine({ seed, mode: "capture", preset: "night.first", config, systems, autoplay: false });
+  const w = engine.world;
+  const rest = (): void => {
+    let still = 0;
+    for (let i = 0; i < 40_000 && still < 180; i++) {
+      engine.step(1);
+      const T = w.tick;
+      const busy = w.talk.speaking.some((l) => l.cutTick === null && l.endTick > T) || w.talk.coming.some((l) => l.cutTick === null) || (["Sal", "Vince", "Donnie"] as const).some((m) => safeActionOf(w.men[m].action).kind === "game");
+      still = busy ? 0 : still + 1;
+    }
+    expect(still).toBe(180);
+  };
+  return { engine, w, rest };
+};
+it("cut row", async () => {
+  const ID = process.env.ID ?? "F1.04";
+  for (const tier of (process.env.TIERS ?? "film").split(",") as ("film" | "rough")[]) {
+    const sal = await joinFromDisk(tier);
+    seatSal(sal, config);
+    for (const seed of (process.env.SEEDS ?? "1987,2,3,5,9").split(",").map(Number)) {
+      const t0 = performance.now();
+      const { engine, w, rest } = night(seed);
+      rest();
+      const m = w.men.Sal;
+      const said = sayLine(w, ID);
+      let was: THREE.Quaternion | null = null, most = 0, mostRow = "";
+      const rows: string[] = [];
+      let seenLine = false;
+      for (let i = 0; i < 600; i++) {
+        engine.step(1);
+        if (m.lineId === ID) seenLine = true;
+        const shown = sal.drawAt(w as never, w.tick);
+        if (w.tick % K !== 0) continue;
+        sal.root.updateMatrixWorld(true);
+        const q = sal.body.mount.getWorldQuaternion(new THREE.Quaternion());
+        if (was) {
+          const a = was.angleTo(q);
+          const row = `+${w.tick - m.lineSince} ${shown.now.name.replace("sal.action.", "")}.${shown.now.step} "${m.action}" v${m.variant} laid ${laidSizeOf(sal.root).toFixed(2)}: ${a.toFixed(4)}`;
+          if (a > 0.15) rows.push(row);
+          if (a > most) { most = a; mostRow = row; }
+        }
+        was = q;
+        if (seenLine && m.lineId === null && w.tick > m.lineUntil + 6 * K) break;
+      }
+      console.log(`CUTROW ${tier} seed ${seed} ${ID} said ${said}: rest at tick ${m.lineSince}, the most ${most.toFixed(4)} rad (${mostRow}); over 0.15: ${rows.join(" | ")}; ${((performance.now() - t0) / 1000).toFixed(1)} s`);
+    }
+  }
+}, 600_000);

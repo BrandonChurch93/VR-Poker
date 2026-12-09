@@ -1,0 +1,67 @@
+// scratch (never committed): Sal's head's mount's turn in the room by drawn step, a whole night.
+import { writeFileSync } from "node:fs";
+import * as THREE from "three";
+import { it } from "vitest";
+import { config } from "../src/core/config";
+import { startNight } from "../src/capture/worldtake";
+import type { World } from "../src/core/world";
+import { readTheList } from "../src/sound/testing/listread";
+import { joinFromDisk } from "../src/scenes/sal/built/testing";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { laidSizeOf } from "../src/scenes/men/laughover";
+
+const TIER = (process.env.TIER ?? "film") as "film" | "rough";
+const SEED = Number(process.env.SEED ?? 2);
+const FROM = Number(process.env.FROM ?? 0); // the first tick drawn
+const TO = Number(process.env.TO ?? 1e9);
+const BAR = Number(process.env.BAR ?? 0.2);
+const LAUGHOVER = process.env.LAUGHOVER !== "0";
+const NEAR = (process.env.NEAR ?? "").split(",").filter(Boolean).map(Number);
+it("head steps", async () => {
+  await readTheList();
+  const man = await joinFromDisk(TIER);
+  seatSal(man, config);
+  const night = startNight({ preset: (process.env.PRESET ?? "night.first") as never, seed: SEED, mode: "capture", autoplay: true });
+  const q = new THREE.Quaternion(), was = new THREE.Quaternion(), e = new THREE.Euler();
+  let have = false, steps = 0, most = 0, mostAt = -1;
+  const over: string[] = [], near: string[] = [];
+  let last = 0;
+  const t0 = performance.now();
+  for (let n = 0; n < 90000 && !(night.engine.world as World).game.over; n++) {
+    night.engine.step(1);
+    const w = night.engine.world as World;
+    last = w.tick;
+    if (w.tick > TO) break;
+    if (process.env.DUMP && process.env.DUMP.split(',').map(Number).includes(w.tick)) console.log(`DUMP ${w.tick} Sal ${JSON.stringify(w.men.Sal)} SPEAKING ${JSON.stringify(w.talk.speaking)} STARTED ${JSON.stringify(w.talk.started)} HAPP ${JSON.stringify(w.game.happenings)}`);
+    if (w.tick < FROM) continue;
+    const shown = LAUGHOVER ? man.drawAt(w as never, w.tick) : man.drawAt(w as never, w.tick, { laughOver: false });
+    if (w.tick % 4 !== 0) continue;
+    man.root.updateMatrixWorld(true);
+    man.body.mount.getWorldQuaternion(q);
+    const s = w.men.Sal;
+    e.setFromQuaternion(q, "YXZ");
+    const row = `tick ${w.tick} ${shown.now.name} step ${shown.now.step} action "${s.action}" v${s.variant} since ${s.actionSince} until ${s.actionUntil} look ${JSON.stringify((s as never as { look?: unknown }).look)} mount pitch ${e.x.toFixed(4)} yaw ${e.y.toFixed(4)} roll ${e.z.toFixed(4)} mix ${shown.mix ? `${shown.mix.base.name}.${shown.mix.base.step} + ${shown.mix.chain.map((c) => `${c.pose.name}.${c.pose.step}@${c.weight.toFixed(3)}`).join(" + ")}` : "none"}`;
+    const pitchOf = (o: THREE.Object3D | undefined) => { if (!o) return "none"; const qq = o.getWorldQuaternion(new THREE.Quaternion()); const f = new THREE.Vector3(0, 0, 1).applyQuaternion(qq); return Math.atan2(-f.y, Math.hypot(f.x, f.z)).toFixed(4); };
+    const bone = (n: string) => man.bones.find((b) => b.name === n);
+    const parts = ` || fwd pitch: spine_1 ${pitchOf(bone("spine_1"))} spine_2 ${pitchOf(bone("spine_2"))} chest ${pitchOf(bone("chest"))} neck ${pitchOf(bone("neck"))} head ${pitchOf(bone("head"))} mount ${pitchOf(man.body.mount)}; local head x ${bone("head")!.rotation.x.toFixed(4)} neck x ${bone("neck")!.rotation.x.toFixed(4)}; face.head pitch ${shown.face.head.pitch.toFixed(4)} yaw ${shown.face.head.yaw.toFixed(4)}; look ${shown.look.toFixed(3)}; laid ${laidSizeOf(man.root).toFixed(4)}; lineId ${s.lineId ?? "none"} order ${shown.order.join(",")}`;
+    if (have) {
+      const a = 2 * Math.acos(Math.min(1, Math.abs(q.dot(was))));
+      steps++;
+      if (a > most) { most = a; mostAt = w.tick; }
+      if (a > BAR) over.push(`${a.toFixed(4)} rad | ${row}`);
+      if (NEAR.some((t) => Math.abs(w.tick - t) <= 24)) near.push(`${a.toFixed(4)} rad | ${row}${parts}`);
+    }
+    was.copy(q); have = true;
+  }
+  console.log(`HEADSTEP ${TIER} ${process.env.PRESET ?? "night.first"} seed ${SEED}: drawn from tick ${FROM}, last tick ${last}, ${steps} steps read, over ${BAR} rad: ${over.length}, the most ${most.toFixed(4)} at tick ${mostAt}; ${((performance.now() - t0) / 1000).toFixed(0)} s`);
+  for (const o of over) console.log("OVER " + o);
+  for (const o of near) console.log("NEAR " + o);
+  // the clips alone, after the night: the head's forward pitch in the room with the performance's pose alone on every bone
+  for (const [name, step] of [["sal.action.laugh.2", 17], ["sal.action.laugh.2", 18], ["sal.action.laugh.2", 19], ["sal.action.idle-at-the-table.1", 0], ["sal.action.idle-at-the-table.1", 1]] as const) {
+    man.pose(name, step); man.root.updateMatrixWorld(true);
+    const f = new THREE.Vector3(0, 0, 1).applyQuaternion(man.body.mount.getWorldQuaternion(new THREE.Quaternion()));
+    const g = new THREE.Vector3(0, 0, 1).applyQuaternion(man.bones.find((b) => b.name === "chest")!.getWorldQuaternion(new THREE.Quaternion()));
+    console.log(`POSE ${name} step ${step}: mount fwd pitch ${Math.atan2(-f.y, Math.hypot(f.x, f.z)).toFixed(4)}, chest ${Math.atan2(-g.y, Math.hypot(g.x, g.z)).toFixed(4)}`);
+  }
+  writeFileSync(`/tmp/k/thirteen/headstep.${TIER}.${SEED}.${FROM}.${LAUGHOVER ? "lo" : "nolo"}.txt`, over.join("\n") + "\n--\n" + near.join("\n") + "\n");
+}, 1_200_000);
