@@ -1,0 +1,16 @@
+fs1_laugh.png: box [642, 443, 962, 661]; opening W 167 px on x 111-277 (still x 753-919); dark 3068 px, tooth-coloured 2473 px
+  break at cell x 132 (still x 774), y 95 (still y 538), depth -2 px; share across the opening 0.127; Lum of its px 113 119 126; mean RGB (144, 115, 87)
+  break at cell x 137 (still x 779), y 95 (still y 538), depth -2 px; share across the opening 0.157; Lum of its px 117 119 126; mean RGB (146, 116, 88)
+  break at cell x 146 (still x 788), y 96 (still y 539), depth -2 px; share across the opening 0.211; Lum of its px 113 121 139; mean RGB (150, 120, 91)
+  break at cell x 192 (still x 834), y 97 (still y 540), depth -2 px; share across the opening 0.488; Lum of its px 109 115 121; mean RGB (140, 111, 83)
+  break at cell x 212 (still x 854), y 99 (still y 542), depth -4 px; share across the opening 0.608; Lum of its px 100 106 116 123 133; mean RGB (140, 111, 83)
+  break at cell x 238 (still x 880), y 99 (still y 542), depth -4 px; share across the opening 0.765; Lum of its px 117 123 126 129 132; mean RGB (152, 121, 92)
+  break at cell x 239 (still x 881), y 104 (still y 547), depth -9 px; share across the opening 0.771; Lum of its px 109 113 115 116 115 114 111 107 105 129; mean RGB (138, 109, 81)
+  break at cell x 240 (still x 882), y 101 (still y 544), depth -6 px; share across the opening 0.777; Lum of its px 78 77 94 94 112 122 143; mean RGB (126, 99, 73)
+  break at cell x 248 (still x 890), y 108 (still y 551), depth -10 px; share across the opening 0.825; Lum of its px 87 89 107 108 108 106 99 104 80 54 28; mean RGB (111, 84, 61)
+  break at cell x 249 (still x 891), y 107 (still y 550), depth -9 px; share across the opening 0.831; Lum of its px 155 158 162 165 166 161 155 150 97 42; mean RGB (166, 137, 109)
+  break at cell x 250 (still x 892), y 107 (still y 550), depth -9 px; share across the opening 0.837; Lum of its px 152 156 159 162 163 158 155 150 98 41; mean RGB (165, 135, 107)
+jx_laugh.png: box [642, 443, 962, 661]; opening W 167 px on x 111-277 (still x 753-919); dark 3382 px, tooth-coloured 2432 px
+  break at cell x 240 (still x 882), y 97 (still y 540), depth -3 px; share across the opening 0.777; Lum of its px 107 125 126 143; mean RGB (152, 121, 92)
+  break at cell x 248 (still x 890), y 97 (still y 540), depth -5 px; share across the opening 0.825; Lum of its px 110 118 123 125 126 128; mean RGB (148, 117, 89)
+line_laugh.png: box [642, 443, 962, 661]; opening W 167 px on x 111-277 (still x 753-919); dark 3940 px, tooth-coloured 3077 px

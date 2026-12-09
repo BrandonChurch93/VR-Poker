@@ -1,0 +1,6 @@
+stops 22 from 10.0 to 27.1 mm; the comb as built by this reckoning: (2, 0.18468538284276265) columns [373 379] ; right side unshaded: (0, 0.30910341466447405)
+page band: columns 123, band 20 (from 18.5 mm), my read as built right 195.1 over middle 218.2 = 0.894 (the page's own 0.884); the middle third reaches to 8.7 mm
+check: the as-built curve by this rule gives right 0.886; right side unshaded 1.116
+page row 2 by my read of the seat's still as built: columns inside under 0.8 of the median 0 (the page's own on its front still: 0)
+with the page's row 2 kept, gain never rising outward: the least right band found 0.875 (bar 0.72); comb 0 columns, least inside 0.251; curve, mm:gain 10.0:1.00 11.0:1.00 12.0:1.00 13.0:1.00 14.0:1.00 15.0:1.00 16.0:1.00 17.0:1.00 18.0:0.82 19.0:0.82 20.0:0.82 21.0:0.82 22.0:0.82 23.0:0.82 24.0:0.82 25.0:0.82 25.2:0.82 25.5:0.82 25.8:0.02 26.0:0.02 27.0:0.02 27.1:0.02
+with the page's row 2 kept, any shape of curve: the least right band found 0.738 (bar 0.72); comb 0 columns, least inside 0.251; curve, mm:gain 10.0:1.00 11.0:1.00 12.0:1.00 13.0:1.00 14.0:1.00 15.0:1.00 16.0:1.00 17.0:1.00 18.0:0.65 19.0:0.50 20.0:0.53 21.0:0.47 22.0:0.47 23.0:0.94 24.0:0.65 25.0:0.02 25.2:0.77 25.5:1.00 25.8:0.02 26.0:0.02 27.0:0.02 27.1:0.02

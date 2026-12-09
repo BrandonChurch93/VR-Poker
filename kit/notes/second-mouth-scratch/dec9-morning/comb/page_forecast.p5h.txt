@@ -1,0 +1,9 @@
+upper row on the still: columns 772 to 894 (123), px 2126; piece x -27.5 to 27.0 mm; 0.446 mm a column
+pair w4 (share 0.25): my read of the still: left 177.0, right 146.1, middle 206.7: 0.856 and 0.707; row 192.3; band 20 of 123 columns. The page's own: 163.4, 145.2, 203.9: 0.801 and 0.712; row 186.9
+p5h (share 0.5): my read of the still: left 209.5, right 195.1, middle 218.2: 0.960 and 0.894; row 213.5; band 20 of 123 columns. The page's own: 198.6, 189.7, 214.6: 0.925 and 0.884; row 208.3
+check of the rule on built curves, pair w4 -> w2: forecast right band x 1.0223; the page's own 147.6 / 145.2 = x 1.0165
+check of the rule on built curves, pair w4 -> w3: forecast right band x 0.9781; the page's own 142.6 / 145.2 = x 0.9821
+forecasts on p5h (share 0.5), right band over the middle third (bar 0.72), left (bar 0.84), row over 208.3 (bar 186.9 / 208.3 = 0.897):
+  c0.json: right 0.884 (x 1.000), left 0.925, row x 1.000 -> 208.3; middle x 1.000
+  lp_mono_1.0.json: right 0.875 (x 0.990), left 0.925, row x 1.004 -> 209.2; middle x 1.000
+  lp_any_0.5_row2.json: right 0.702 (x 0.794), left 0.925, row x 0.977 -> 203.5; middle x 1.000

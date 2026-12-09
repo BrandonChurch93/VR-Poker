@@ -1,0 +1,39 @@
+points 154; the draw's x against the piece's x in mm, point for point in order: slope 0.001250 per mm, offset 0.00000, worst residue 0.000 mm
+px of upper teeth 2223, of the draw teeth_upper 2223; paint by the points again against the test's: worst difference 4.12e-08
+as built: 129 columns, 121 inside; lit under 0.25 of the median: 2 (373 379); under 0.35: 8; least inside 0.185; stand-in for the page (paint x light, linear): left band 1.043, right band 0.387 of the middle third; whole row over the middle 0.908
+  the right end, column: x, share of the median, mean mm of its px, least and most mm, mean old gain of its px
+   354 in  0.436  mm   14.3 ( 14.2 to  14.4)  gain 0.97  px 17  light alone 0.423
+   355 in  1.018  mm   14.7 ( 14.6 to  14.8)  gain 0.94  px 17  light alone 1.000
+   356 in  0.943  mm   15.1 ( 15.0 to  15.3)  gain 0.92  px 18  light alone 0.914
+   357 in  0.887  mm   15.6 ( 15.4 to  15.7)  gain 0.88  px 18  light alone 0.860
+   358 in  0.832  mm   16.0 ( 15.9 to  16.1)  gain 0.85  px 18  light alone 0.811
+   359 in  0.780  mm   16.4 ( 16.3 to  16.5)  gain 0.82  px 18  light alone 0.765
+   360 in  0.730  mm   16.9 ( 16.7 to  17.0)  gain 0.79  px 19  light alone 0.718
+   361 in  0.673  mm   17.3 ( 17.1 to  17.4)  gain 0.76  px 18  light alone 0.672
+   362 in  0.593  mm   17.7 ( 17.6 to  17.8)  gain 0.74  px 17  light alone 0.606
+   363 in  0.478  mm   18.1 ( 18.0 to  18.2)  gain 0.73  px 18  light alone 0.508
+   364 in  0.374  mm   18.5 ( 18.4 to  18.6)  gain 0.72  px 17  light alone 0.411
+   365 in  0.270  mm   19.0 ( 18.8 to  19.1)  gain 0.72  px 17  light alone 0.310
+   366 in  0.338  mm   19.4 ( 19.3 to  19.5)  gain 0.72  px 17  light alone 0.375
+   367 in  0.441  mm   19.8 ( 19.7 to  19.9)  gain 0.71  px 17  light alone 0.474
+   368 in  0.580  mm   20.2 ( 20.1 to  20.4)  gain 0.71  px 17  light alone 0.630
+   369 in  0.677  mm   20.7 ( 20.5 to  20.8)  gain 0.70  px 17  light alone 0.776
+   370 in  0.644  mm   21.1 ( 21.0 to  21.2)  gain 0.70  px 17  light alone 0.775
+   371 in  0.488  mm   21.5 ( 21.4 to  21.7)  gain 0.70  px 17  light alone 0.591
+   372 in  0.326  mm   22.0 ( 21.8 to  22.1)  gain 0.70  px 17  light alone 0.401
+   373 in  0.237  mm   22.4 ( 22.3 to  22.5)  gain 0.70  px 16  light alone 0.296
+   374 in  0.284  mm   22.8 ( 22.7 to  22.9)  gain 0.70  px 15  light alone 0.350
+   375 in  0.696  mm   23.2 ( 23.1 to  23.3)  gain 0.71  px 16  light alone 0.886
+   376 in  0.676  mm   23.7 ( 23.5 to  23.8)  gain 0.70  px 16  light alone 0.861
+   377 in  0.509  mm   24.1 ( 24.0 to  24.2)  gain 0.66  px 16  light alone 0.677
+   378 in  0.276  mm   24.5 ( 24.4 to  24.6)  gain 0.60  px 16  light alone 0.410
+   379 in  0.185  mm   25.0 ( 24.8 to  25.1)  gain 0.53  px 15  light alone 0.334
+   380 end 0.265  mm   25.4 ( 25.3 to  25.5)  gain 0.43  px 15  light alone 0.760
+   381 end 0.254  mm   25.8 ( 25.7 to  26.0)  gain 0.40  px 16  light alone 0.754
+   382 end 0.135  mm   26.3 ( 26.2 to  26.4)  gain 0.36  px 15  light alone 0.447
+   383 end 0.054  mm   26.7 ( 26.6 to  26.8)  gain 0.32  px 15  light alone 0.215
+no ends' shade at all: 129 columns, 121 inside; lit under 0.25 of the median: 0 (); under 0.35: 4; least inside 0.287; stand-in for the page (paint x light, linear): left band 1.366, right band 0.585 of the middle third; whole row over the middle 1.000
+curve lp_mono_1.0.json {"left": [[16, 1.0], [19, 0.85], [27, 0.6]], "right": [[9.0, 1.0], [10.0, 1.0], [11.0, 1.0], [12.0, 1.0], [13.0, 1.0], [14.0, 1.0], [15.0, 1.0], [16.0, 1.0], [17.0, 1.0], [18.0, 0.8242], [19.0, 0.8242], [20.0, 0.8242], [21.0, 0.8242], [22.0, 0.8242], [23.0, 0.8242], [24.0, 0.8242], [25.0, 0.8242], [25.25, 0.8242], [25.5, 0.8242], [25.75, 0.02], [26.0, 0.02], [27.0, 0.02], [27.1, 0.02]]}: 129 columns, 121 inside; lit under 0.25 of the median: 0 (); under 0.35: 5; least inside 0.251; stand-in for the page (paint x light, linear): left band 1.043, right band 0.435 of the middle third; whole row over the middle 0.922
+curve lp_any_0.5_row2.json {"left": [[16, 1.0], [19, 0.85], [27, 0.6]], "right": [[9.5, 1.0], [10.0, 1.0], [10.5, 1.0], [11.0, 1.0], [11.5, 1.0], [12.0, 1.0], [12.5, 1.0], [13.0, 1.0], [13.5, 1.0], [14.0, 1.0], [14.5, 1.0], [15.0, 1.0], [15.5, 1.0], [16.0, 1.0], [16.5, 1.0], [17.0, 1.0], [17.5, 1.0], [18.0, 1.0], [18.5, 0.445], [19.0, 0.4697], [19.5, 0.521], [20.0, 0.5283], [20.5, 0.5097], [21.0, 0.4633], [21.5, 0.4741], [22.0, 0.4667], [22.5, 0.4488], [23.0, 0.8532], [23.5, 1.0], [24.0, 1.0], [24.5, 0.1547], [25.0, 0.02], [25.25, 0.02], [25.5, 1.0], [25.75, 0.02], [26.0, 0.1934], [26.5, 0.02], [27.0, 0.02], [27.1, 0.02]]}: 129 columns, 121 inside; lit under 0.25 of the median: 0 (); under 0.35: 7; least inside 0.251; stand-in for the page (paint x light, linear): left band 1.043, right band 0.398 of the middle third; whole row over the middle 0.917
+floor_any (stops at the points' own x from 9 mm out; right side, mm: gain) 8.9:1.00 10.5:0.25 10.8:0.02 10.9:0.02 11.3:0.89 11.6:0.89 11.7:0.53 12.1:0.02 12.8:0.02 13.1:0.45 13.7:0.61 13.9:0.89 14.3:0.61 14.5:0.89 14.5:0.89 14.6:0.27 14.7:0.02 15.1:0.61 15.1:0.02 15.3:0.02 15.7:0.29 16.4:0.02 16.6:0.59 17.0:0.73 17.1:0.02 17.2:0.02 17.2:0.02 17.6:0.42 17.7:0.02 17.7:0.02 18.1:0.73 18.3:0.02 18.4:0.02 19.2:0.68 19.3:0.73 19.4:0.79 19.9:0.02 20.2:0.02 20.2:0.73 20.6:0.82 20.7:0.73 20.7:0.45 21.1:0.82 22.4:0.82 22.8:0.82 23.2:0.82 23.6:0.37 23.7:0.79 24.0:0.79 24.9:0.79 25.0:0.79 25.4:0.79 25.6:0.79 26.0:0.79 26.9:0.02 27.0:0.02: 129 columns, 121 inside; lit under 0.25 of the median: 0 (); under 0.35: 0; least inside 0.457; stand-in for the page (paint x light, linear): left band 0.265, right band 0.449 of the middle third; whole row over the middle 0.642
+floor_monotone (stops at the points' own x from 9 mm out; right side, mm: gain) 8.9:1.00 10.5:0.89 10.8:0.89 10.9:0.89 11.3:0.89 11.6:0.89 11.7:0.89 12.1:0.89 12.8:0.89 13.1:0.89 13.7:0.89 13.9:0.89 14.3:0.89 14.5:0.89 14.5:0.89 14.6:0.82 14.7:0.82 15.1:0.82 15.1:0.82 15.3:0.82 15.7:0.82 16.4:0.82 16.6:0.82 17.0:0.82 17.1:0.82 17.2:0.82 17.2:0.82 17.6:0.82 17.7:0.82 17.7:0.82 18.1:0.82 18.3:0.82 18.4:0.82 19.2:0.82 19.3:0.82 19.4:0.82 19.9:0.82 20.2:0.82 20.2:0.82 20.6:0.82 20.7:0.82 20.7:0.82 21.1:0.82 22.4:0.82 22.8:0.82 23.2:0.82 23.6:0.79 23.7:0.79 24.0:0.79 24.9:0.79 25.0:0.79 25.4:0.79 25.6:0.79 26.0:0.79 26.9:0.02 27.0:0.02: 129 columns, 121 inside; lit under 0.25 of the median: 0 (); under 0.35: 0; least inside 0.461; stand-in for the page (paint x light, linear): left band 0.268, right band 0.468 of the middle third; whole row over the middle 0.659
