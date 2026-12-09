@@ -1,0 +1,238 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/line_islands_rows_take_their_twins_paint_coordinates.py",
+ "toolSha256": "7c161f54c7c59c36913e8793576f96dd57006c4329eec322c6caef600f3b6afb",
+ "how": "THE SKIN, AN ISLAND, A LINE ISLAND: as paint_line_islands_at_a_place.py says them (islands of the paint coordinates by shared\nrows; a line island is under --across texels on its shorter side). THE ISLANDS TAKEN: those of the --triangle rows, whole\n(a row of an island is shared by its triangles, so one triangle cannot take other coordinates alone without a new row).\nA row's TWIN: the one skin row of an island that is not a line island at the same place (within 0.001 mm). An island is\nchanged only if each of its rows has exactly one twin and the twin moves as the row in every shape (within 0.000001 mm);\nthen each row takes its twin's paint coordinates.\nTHE REPORT: each island's triangles and rows, each row's twin, mm from --at; each triangle's texels long and wide and the\npaint's Lum at ten steps from its sharpest point to the far edge's middle, before and after; what else in the file differs.\nnumpy, PIL, glbio.py, glbedit.py (one folder up).",
+ "landed": false,
+ "of": {
+  "file": "d1c.rough.glb",
+  "sha256": "b734f8923aaffdaaf72f46784e6d4c9ba67bc963f0b186de52e5589f4f884c11",
+  "bytes": 3535432
+ },
+ "out": {
+  "file": "e1d.rough.glb",
+  "sha256": "230a6363e3220ee7d46fc3a6e87d0b65d7a54986d51bcca76c7985cac3ad3c6b",
+  "bytes": 3535432
+ },
+ "atMm": [
+  38.0,
+  -90.6,
+  16.2
+ ],
+ "acrossTexels": 1.5,
+ "asked": [
+  3959
+ ],
+ "islands": [
+  {
+   "triangles": [
+    3958,
+    3959,
+    3960
+   ],
+   "changed": true,
+   "rows": [
+    {
+     "row": 2860,
+     "twins": [
+      438
+     ],
+     "mmFromThePlace": 2.47,
+     "texelBefore": [
+      969.05,
+      100.0
+     ],
+     "texelAfter": [
+      534.61,
+      173.01
+     ]
+    },
+    {
+     "row": 2861,
+     "twins": [
+      527
+     ],
+     "mmFromThePlace": 19.56,
+     "texelBefore": [
+      969.05,
+      281.55
+     ],
+     "texelAfter": [
+      499.89,
+      184.6
+     ]
+    },
+    {
+     "row": 2862,
+     "twins": [
+      488
+     ],
+     "mmFromThePlace": 18.06,
+     "texelBefore": [
+      968.0,
+      264.74
+     ],
+     "texelAfter": [
+      503.13,
+      183.58
+     ]
+    },
+    {
+     "row": 6473,
+     "twins": [
+      6474
+     ],
+     "mmFromThePlace": 10.49,
+     "texelBefore": [
+      969.05,
+      190.78
+     ],
+     "texelAfter": [
+      517.25,
+      178.8
+     ]
+    },
+    {
+     "row": 6480,
+     "twins": [
+      6479
+     ],
+     "mmFromThePlace": 9.8,
+     "texelBefore": [
+      968.52,
+      182.37
+     ],
+     "texelAfter": [
+      518.87,
+      178.29
+     ]
+    }
+   ],
+   "before": [
+    {
+     "triangleRow": 3958,
+     "texelsLong": 82.37,
+     "texelsWide": 0.58,
+     "paintLum": [
+      126,
+      126,
+      127,
+      127,
+      127,
+      124,
+      124,
+      125,
+      124,
+      120
+     ]
+    },
+    {
+     "triangleRow": 3959,
+     "texelsLong": 90.78,
+     "texelsWide": 0.52,
+     "paintLum": [
+      143,
+      143,
+      143,
+      143,
+      143,
+      120,
+      122,
+      125,
+      120,
+      122
+     ]
+    },
+    {
+     "triangleRow": 3960,
+     "texelsLong": 90.78,
+     "texelsWide": 1.05,
+     "paintLum": [
+      122,
+      125,
+      124,
+      124,
+      126,
+      127,
+      127,
+      126,
+      126,
+      127
+     ]
+    }
+   ],
+   "mmOfTheTrianglesMiddlesFromThePlace": [
+    12.76,
+    7.35,
+    16.03
+   ],
+   "after": [
+    {
+     "triangleRow": 3958,
+     "texelsLong": 16.6,
+     "texelsWide": 0.03,
+     "paintLum": [
+      130,
+      132,
+      128,
+      127,
+      124,
+      127,
+      121,
+      124,
+      120,
+      124
+     ]
+    },
+    {
+     "triangleRow": 3959,
+     "texelsLong": 18.3,
+     "texelsWide": 0.03,
+     "paintLum": [
+      128,
+      131,
+      123,
+      130,
+      120,
+      136,
+      124,
+      136,
+      125,
+      127
+     ]
+    },
+    {
+     "triangleRow": 3960,
+     "texelsLong": 18.3,
+     "texelsWide": 0.05,
+     "paintLum": [
+      132,
+      124,
+      134,
+      127,
+      127,
+      127,
+      122,
+      132,
+      130,
+      127
+     ]
+    }
+   ]
+  }
+ ],
+ "paintCoordinateRowsWritten": 5,
+ "pointsMoved": 0,
+ "rowsAdded": 0,
+ "trianglesWhoseRowsChange": 0,
+ "whatElseDiffers": {
+  "accessorsThatDiffer": [
+   30
+  ],
+  "thePaintCoordinatesAccessor": 30,
+  "imagesThatDiffer": [],
+  "points": [
+   6677,
+   6677
+  ]
+ }
+}

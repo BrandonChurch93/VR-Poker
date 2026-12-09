@@ -1,0 +1,52 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/fit_reports_lines_that_differ.py",
+ "toolSha256": "375044a8db9d9f8ed7fc83e33b7b0b1e5437323add19a45508afc9956a96bde2",
+ "how": "Each report is laid out as lines (the path of keys to a leaf, and the leaf); lists of numbers are leaves. The lines 'in',\n'inSha256' and 'after.bytes' are named apart, as they differ by the file alone. PRINTED: both reports' sha256, the lines in all,\nthe lines that differ with both leaves, the lines in one report alone, and BY NAME from the trial's report: restLipsClosed's\nlargestMoveMm, movedOverOneMillimetre and columnsWithASlitLeft, lipLoop's points and closed, throughTheFlesh's rest and smile\npoints, after's triangles, points and bytes.",
+ "says": "trial e1 kind e1d against trial c1 (whose places it has)",
+ "standing": {
+  "file": "c1.fit.rough.json",
+  "sha256": "7656c738f24f216f76fdc5601d0b7b44abf2e456ccca01db3b34a051e564382c"
+ },
+ "trial": {
+  "file": "e1d.fit.rough.json",
+  "sha256": "a83cd65f2a1f00d53f01717e33e0664913e41d2d358a5e689331ba530af8f8d2"
+ },
+ "linesInAll": 324,
+ "linesThatDiffer": 0,
+ "differing": {},
+ "inTheStandingAlone": [],
+ "inTheTrialAlone": [],
+ "namedApart": {
+  "in": {
+   "standing": "c1.rough.glb",
+   "trial": "e1d.rough.glb"
+  },
+  "inSha256": {
+   "standing": "ec07a1f9ba10f3915ba5e5cacc4021689ae954db100efcfc5540fcc1c6745e60",
+   "trial": "230a6363e3220ee7d46fc3a6e87d0b65d7a54986d51bcca76c7985cac3ad3c6b"
+  },
+  "after.bytes": {
+   "standing": 3486932,
+   "trial": 3472120
+  }
+ },
+ "byName": {
+  "restLipsClosed.largestMoveMm": 0.585,
+  "restLipsClosed.movedOverOneMillimetre": 0,
+  "restLipsClosed.columnsWithASlitLeft": 0,
+  "restLipsClosed.skinPointsMoved": 230,
+  "lipLoop.points": 35,
+  "lipLoop.closed": true,
+  "lipLoop.openEdgesOfTheSkin": 9,
+  "throughTheFlesh.rest.points": 0,
+  "throughTheFlesh.smile.points": 0,
+  "throughTheFlesh.laugh.points": 30,
+  "after.triangles": 12300,
+  "after.points": 7093,
+  "after.bytes": 3472120
+ },
+ "checkout": {
+  "commit": "40afa782ea718593094001e7ef648bc246f886e3",
+  "filesThatDifferFromTheCommit": 0
+ }
+}

@@ -1,0 +1,221 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/stills_px_differing_where_and_joined.py",
+ "toolSha256": "b1f86f1408dea1305c72e405204717166850da988cfeb0b1096b608e32380ac2",
+ "how": "THE BAR (B4742, the lead's, written here before the px are read): they pass if none differs by more than --greatest-bar (24)\nand no --joined-bar (4) of them are joined.\nA px's difference: the greatest of the differences of its red, green and blue (0 to 255). The box is x0,y0 to x1,y1, both\nedges inside. PER PAIR: both stills' sha256; every differing px outside the box as [x, y, difference] (at most 400 listed);\nthe greatest difference; the groups of joined px, read twice: joined by a side alone, and joined by a side or a corner; the\nsize of the largest group either way and each group's box. A bar on joined px is read on the wider kind (side or corner).\nnumpy and PIL.",
+ "says": "B4742: the px of state d1e that differ from state d1c at the carried hold outside the 12 mm box; and, of the two stills of B4732's e1 drawn before B4742 was read, kind e1d against d1c",
+ "pairs": [
+  {
+   "pair": "d1e_d1c",
+   "a": {
+    "file": "d1cF.rough.hold.png",
+    "sha256": "e4f77bbcc066ccb9cbcdfa18411d9a571035b3ad3713bda22a9b6892d18b163f"
+   },
+   "b": {
+    "file": "d1eF.rough.hold.png",
+    "sha256": "d14d29b9328f2b9e2c02d6f86ee1f7ee7a9d4491ad922f31edc396df04f40efc"
+   },
+   "px": [
+    1600,
+    900
+   ],
+   "box": [
+    855,
+    523,
+    896,
+    565
+   ],
+   "overThe": 8,
+   "pxDifferingOutsideTheBox": 15,
+   "thePx": [
+    [
+     768,
+     571,
+     16
+    ],
+    [
+     793,
+     574,
+     11
+    ],
+    [
+     795,
+     574,
+     78
+    ],
+    [
+     798,
+     568,
+     9
+    ],
+    [
+     799,
+     574,
+     13
+    ],
+    [
+     801,
+     574,
+     10
+    ],
+    [
+     805,
+     568,
+     9
+    ],
+    [
+     805,
+     574,
+     9
+    ],
+    [
+     808,
+     574,
+     10
+    ],
+    [
+     808,
+     581,
+     10
+    ],
+    [
+     811,
+     568,
+     9
+    ],
+    [
+     813,
+     573,
+     11
+    ],
+    [
+     819,
+     573,
+     15
+    ],
+    [
+     825,
+     573,
+     11
+    ],
+    [
+     826,
+     572,
+     87
+    ]
+   ],
+   "greatestDifference": 87,
+   "joinedByASide": {
+    "groups": 15,
+    "largest": 1,
+    "groupsOfTwoOrMore": []
+   },
+   "joinedByASideOrACorner": {
+    "groups": 14,
+    "largest": 2,
+    "groupsOfTwoOrMore": [
+     {
+      "px": 2,
+      "box": [
+       825,
+       572,
+       826,
+       573
+      ]
+     }
+    ]
+   },
+   "bar": {
+    "noneOver": 24,
+    "noGroupOf": 4,
+    "greatestIsOverTheBar": true,
+    "aGroupOfTheBarOrMore": false
+   }
+  },
+  {
+   "pair": "e1d_d1c",
+   "a": {
+    "file": "d1cF.rough.hold.png",
+    "sha256": "e4f77bbcc066ccb9cbcdfa18411d9a571035b3ad3713bda22a9b6892d18b163f"
+   },
+   "b": {
+    "file": "e1dF.rough.hold.png",
+    "sha256": "54afda7251683bea0629879294771ad0d2ba2c3b820b185957b5f129e9d2478e"
+   },
+   "px": [
+    1600,
+    900
+   ],
+   "box": [
+    855,
+    523,
+    896,
+    565
+   ],
+   "overThe": 8,
+   "pxDifferingOutsideTheBox": 4,
+   "thePx": [
+    [
+     847,
+     564,
+     12
+    ],
+    [
+     849,
+     563,
+     10
+    ],
+    [
+     852,
+     561,
+     15
+    ],
+    [
+     852,
+     562,
+     16
+    ]
+   ],
+   "greatestDifference": 16,
+   "joinedByASide": {
+    "groups": 3,
+    "largest": 2,
+    "groupsOfTwoOrMore": [
+     {
+      "px": 2,
+      "box": [
+       852,
+       561,
+       852,
+       562
+      ]
+     }
+    ]
+   },
+   "joinedByASideOrACorner": {
+    "groups": 3,
+    "largest": 2,
+    "groupsOfTwoOrMore": [
+     {
+      "px": 2,
+      "box": [
+       852,
+       561,
+       852,
+       562
+      ]
+     }
+    ]
+   },
+   "bar": {
+    "noneOver": 24,
+    "noGroupOf": 4,
+    "greatestIsOverTheBar": false,
+    "aGroupOfTheBarOrMore": false
+   }
+  }
+ ],
+ "checkout": {
+  "commit": "e4fa1d038a7af208b329307daae872a0f080852e",
+  "filesThatDifferFromTheCommit": 0
+ }
+}
