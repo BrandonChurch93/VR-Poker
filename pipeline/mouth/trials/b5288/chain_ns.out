@@ -1,0 +1,26 @@
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+fitted_ns rough laugh before: root 416 MB, /dev/shm 3200 MB, load 0.09, mem 6009 MB, 1:11:22 PM; head ad91a0d7e99d
+guard ok load 0.08 mem 6005 20:11:28
+guard ok load 0.08 mem 6004 20:11:28
+fitted_ns rough laugh: 35 s; /dev/shm/mi/lit/fitted_ns/vince_rough_cam_laugh.png 
+145 log.rough.laugh.txt;1296334 vince_rough_cam_laugh.png;
+fitted_ns rough laugh after: root 416 MB, /dev/shm 3199 MB, 1:11:57 PM
+fitted_ns rough wide before: root 416 MB, /dev/shm 3199 MB, load 0.82, mem 5994 MB, 1:11:57 PM; head ad91a0d7e99d
+guard ok load 0.77 mem 5992 20:12:05
+guard ok load 0.77 mem 5992 20:12:05
+fitted_ns rough wide: 37 s; /dev/shm/mi/lit/fitted_ns/vince_rough_cam_aaWidest.png 
+192 bake.rough.note;145 log.rough.laugh.txt;148 log.rough.wide.txt;1294652 vince_rough_cam_aaWidest.png;1296334 vince_rough_cam_laugh.png;
+fitted_ns rough wide after: root 416 MB, /dev/shm 3198 MB, 1:12:34 PM
+placed_ns rough laugh before: root 416 MB, /dev/shm 3198 MB, load 1.54, mem 6004 MB, 1:12:34 PM; head cf2fda54cd23
+guard ok load 1.42 mem 5999 20:12:40
+guard ok load 1.42 mem 5997 20:12:40
+placed_ns rough laugh: 35 s; /dev/shm/mi/lit/placed_ns/vince_rough_cam_laugh.png 
+145 log.rough.laugh.txt;1295998 vince_rough_cam_laugh.png;
+placed_ns rough laugh after: root 416 MB, /dev/shm 3197 MB, 1:13:09 PM
+placed_ns rough wide before: root 416 MB, /dev/shm 3197 MB, load 1.98, mem 5991 MB, 1:13:09 PM; head cf2fda54cd23
+guard ok load 1.83 mem 5997 20:13:17
+guard ok load 1.83 mem 5997 20:13:17
+placed_ns rough wide: 35 s; /dev/shm/mi/lit/placed_ns/vince_rough_cam_aaWidest.png 
+217 bake.rough.note;145 log.rough.laugh.txt;148 log.rough.wide.txt;1294704 vince_rough_cam_aaWidest.png;1295998 vince_rough_cam_laugh.png;
+placed_ns rough wide after: root 416 MB, /dev/shm 3195 MB, 1:13:44 PM
+api.ts put back: ?? pipeline/mouth/proofb29.mjs 
