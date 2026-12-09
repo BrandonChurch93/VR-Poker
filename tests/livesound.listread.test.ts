@@ -118,7 +118,16 @@ describe("sound:nightguard makes the page's night by default, and Node's old nig
   // of Donnie; he drums 26 times on 2c8605bd and 20 on the join, where the laugh begun on a laughing row's beats
   // (src/scenes/men/laughs.ts, read by src/scenes/sal/puppet/system.ts) takes the drum's place; every other row is
   // equal one for one. Silent lengths: 1,989 on the join too (STATED by the sound's owner; this row's second half).
-  it("seed 2: the list read ends in tick 71,492 with 2,061 sound rows; silent lengths in tick 67,059 with 1,989; each says which in its first line and in its kept take, under two names", async () => {
+  //
+  // THE MEN'S MEND (the joiner, Dec 9, 2026, 5:36 AM MT; the lead's B4936 (3), B4958): from the men's ab14c7dc
+  // (src/scenes/sal/puppet/system.ts: a laugh heard through a cue counts as said) the list read holds 2,072 sound rows,
+  // not 2,061; the same end tick, the same lines. MEASURED by this row, alone, with the audio on disk: 5 of 5 on
+  // 6a1c325a, the link before his merge, with 2,061; 2,072 on 6ac6bfae and twice on 85afb534. The men's builder's
+  // print by the row's own tool (nightguard.mjs --seeds 2 --take-only, the mend in and out), the rows by name:
+  // table.fingertap of Donnie 129 for 117 (+12; he drums 22 times for 20), F1.33 of Donnie's mouth 1 for 0 (+1),
+  // F1.32 0 for 1 (-1), F1.34 1 for 2 (-1): net +11; no other id's count differs; the rows are equal one for one up
+  // to tick 21,483, where the pick of his laugh leaves out the row counted as his last. The silent lengths' 1,989 is not touched here.
+  it("seed 2: the list read ends in tick 71,492 with 2,072 sound rows; silent lengths in tick 67,059 with 1,989; each says which in its first line and in its kept take, under two names", async () => {
     const [list, silent] = await Promise.all([tool(), tool("--silent-lengths")]);
     const first = (out: string) => out.split("\n")[0];
     expect(first(list)).toContain("NIGHT OF SEED 2, THE LIST READ");
@@ -132,7 +141,7 @@ describe("sound:nightguard makes the page's night by default, and Node's old nig
     // The kept takes: two files, so one way never overwrites the other; each carries how its lines were timed.
     const a = JSON.parse(readFileSync(join(dir, "night.first.s2.take.json"), "utf8")) as { endedAt: number; over: boolean; linesTimed: string; linesTimedFromList: number; lines: number; sound: unknown[] };
     const b = JSON.parse(readFileSync(join(dir, "night.first.s2.silent.take.json"), "utf8")) as typeof a;
-    expect({ endedAt: a.endedAt, over: a.over, linesTimed: a.linesTimed, linesTimedFromList: a.linesTimedFromList, lines: a.lines, rows: a.sound.length }).toEqual({ endedAt: 71492, over: true, linesTimed: "the list read", linesTimedFromList: timedOnDisk, lines: lines.length, rows: 2061 });
+    expect({ endedAt: a.endedAt, over: a.over, linesTimed: a.linesTimed, linesTimedFromList: a.linesTimedFromList, lines: a.lines, rows: a.sound.length }).toEqual({ endedAt: 71492, over: true, linesTimed: "the list read", linesTimedFromList: timedOnDisk, lines: lines.length, rows: 2072 });
     expect({ endedAt: b.endedAt, over: b.over, linesTimed: b.linesTimed, linesTimedFromList: b.linesTimedFromList, lines: b.lines, rows: b.sound.length }).toEqual({ endedAt: 67059, over: true, linesTimed: "silent lengths", linesTimedFromList: 0, lines: lines.length, rows: 1989 });
   }, 240_000);
 });
