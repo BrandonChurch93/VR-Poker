@@ -1,0 +1,92 @@
+// SCRATCH PROBE, never committed to a line (the lead's B5223 (a)): ONE print for each red row of tests/men.reachjoins.test.ts
+// at its worst tick: the clip and its step, the tick, the joints of the right arm with each one's difference between the two
+// joins, the wrist's number against the row's bar, and what the hand does there. The men are made as in the row.
+import { writeFileSync } from "node:fs";
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { World } from "../src/core/world";
+import { headOf } from "../src/faces/head";
+import { joinDonnie, reachDonnie, seatDonnie } from "../src/scenes/donnie/built/man";
+import { registerReach } from "../src/scenes/men/reach";
+import { lineOnDisk, parseGlb, repoPath } from "../src/scenes/sal/built/testing";
+import { joinVince, reachVince, seatVince } from "../src/scenes/vince/built/man";
+import { readTheList } from "../src/sound/testing/listread";
+
+const LABEL = process.env.TRACE ?? "x";
+const SAME_M = 1e-6;
+const CASES = [
+  { name: "Donnie", seed: 1987, from: 51880, to: 51960, worst: 51908 },
+  { name: "Vince", seed: 3, from: 52300, to: 52380, worst: 52328 },
+] as const;
+type Reached = { share: number; shortM?: number; late?: number; from?: readonly [number, number, number] } | null | undefined;
+interface Shown { now?: { name: string; step: number; as: string }; drawn?: { name: string; step: number }; reached?: Reached; order?: string[] }
+interface Man { stepped: boolean; drawAt(world: World, tick: number): Shown; root: THREE.Object3D; body: { holds: { R: THREE.Object3D } } }
+const mm = (m: number): string => (m * 1000).toFixed(4);
+const chainOf = (man: Man): THREE.Object3D[] => {
+  const hands: THREE.Object3D[] = [];
+  man.root.traverse((o) => { if ((o as THREE.Bone).isBone && o.name === "hand_R") hands.push(o); });
+  if (hands.length === 0) throw new Error("no bone hand_R");
+  const out: THREE.Object3D[] = [];
+  for (let o: THREE.Object3D | null = hands[0]!; o && (o as THREE.Bone).isBone; o = o.parent) out.push(o);
+  return out;
+};
+
+describe("B5223 (a): the red wrist rows at their worst tick", () => {
+  it("prints the two", async () => {
+    const read = await readTheList();
+    const out: string[] = [`WRIST WORST ${LABEL} | rough, every tick of the window drawn up to the row's end, joined in steps and joined smooth on the same world, his reach made as in the row | LISTREAD ${read.said}`];
+    for (const c of CASES) {
+      const night = startNight({ preset: "night.first", seed: c.seed, mode: "capture", autoplay: true });
+      const held = new Map<string, unknown>();
+      const lines = { get: (id: string | null | undefined) => { if (!id) return null; if (!held.has(id)) held.set(id, lineOnDisk(id)); return (held.get(id) ?? null) as never; } };
+      const offs: (() => void)[] = [];
+      const make = async (stepped: boolean): Promise<Man> => {
+        const f = c.name.toLowerCase();
+        const b = await parseGlb(repoPath("public", "assets", "men", `${f}-body.rough.glb`));
+        const h = await parseGlb(repoPath("public", "assets", "men", `${f}-head.rough.glb`));
+        const o = { config, body: b.scene, animations: b.animations, tier: "rough", head: headOf(c.name, "rough", h.scene), lines, stepped } as never;
+        if (c.name === "Donnie") { const m = joinDonnie(o); seatDonnie(m, config); const r = reachDonnie(m, config); if (!r) throw new Error("no reach"); if (stepped) offs.push(registerReach(r)); return m as unknown as Man; }
+        const m = joinVince(o); seatVince(m, config); const r = reachVince(m, config); if (!r) throw new Error("no reach"); if (stepped) offs.push(registerReach(r)); return m as unknown as Man;
+      };
+      const men = { steps: await make(true), smooth: await make(false) };
+      const chain = { steps: chainOf(men.steps), smooth: chainOf(men.smooth) };
+      expect(chain.steps.map((o) => o.name)).toEqual(chain.smooth.map((o) => o.name));
+      const w = night.engine.world as World;
+      while (w.tick < c.from && !w.game.over) night.engine.step(Math.min(500, c.from - w.tick));
+      expect(w.tick).toBe(c.from);
+      const a = new THREE.Vector3(), b2 = new THREE.Vector3(), qa = new THREE.Quaternion(), qb = new THREE.Quaternion();
+      const apart: string[] = [];
+      let firstOn = -1, lastOn = -1;
+      for (; w.tick <= c.to && !w.game.over; night.engine.step(1)) {
+        const shown = { steps: men.steps.drawAt(w, w.tick), smooth: men.smooth.drawAt(w, w.tick) };
+        men.steps.root.updateMatrixWorld(true); men.smooth.root.updateMatrixWorld(true);
+        if (shown.steps.reached || shown.smooth.reached) { if (firstOn < 0) firstOn = w.tick; lastOn = w.tick; }
+        const d = chain.steps[0]!.getWorldPosition(a).distanceTo(chain.smooth[0]!.getWorldPosition(b2));
+        if (d > SAME_M) apart.push(`${w.tick}: ${mm(d)}`);
+        if (w.tick !== c.worst) continue;
+        const s = w.men[c.name] as unknown as { action: string; variant: number; actionSince?: number; lookAt?: string; lookSince?: number; cut?: boolean; lineId?: string | null };
+        out.push(`${c.name} seed ${c.seed} | THE WORST TICK ${w.tick} | his right wrist (the bone hand_R) apart between the joins ${mm(d)} mm against the row's bar ${mm(SAME_M)} mm | his right hold apart ${mm(men.steps.body.holds.R.getWorldPosition(new THREE.Vector3()).distanceTo(men.smooth.body.holds.R.getWorldPosition(new THREE.Vector3())))} mm`);
+        out.push(`${c.name} | what the game has him do: action ${s.action}.${s.variant}, begun on tick ${s.actionSince ?? "?"} (${s.actionSince === undefined ? "?" : w.tick - s.actionSince} ticks before)${s.cut ? ", a cut" : ""}${s.lineId ? `, line ${s.lineId}` : ""}; his look at ${String(s.lookAt)}, changed on tick ${s.lookSince ?? "?"} (${s.lookSince === undefined ? "?" : w.tick - s.lookSince} ticks before); hand phase ${String((w as unknown as { hand?: { phase?: string } }).hand?.phase ?? "?")}`);
+        for (const j of ["steps", "smooth"] as const) {
+          const sh = shown[j], r = sh.reached;
+          out.push(`${c.name} | joined ${j === "steps" ? "in steps" : "smooth"}: the clip ${sh.now ? `${sh.now.name} step ${sh.now.step} (${sh.now.as})` : "?"}, drawn ${sh.drawn ? `${sh.drawn.name} step ${sh.drawn.step}` : "?"}; the order of what is laid ${JSON.stringify(sh.order ?? [])}; the reach ${r ? `share ${r.share.toFixed(4)}, short ${r.shortM === undefined ? "?" : mm(r.shortM)} mm, late ${String(r.late)}, the way's start ${r.from ? r.from.map((x) => x.toFixed(6)).join(" ") : "none"}` : "none"}`);
+        }
+        out.push(`${c.name} | THE JOINTS, the hand first and up the arm to the root of the bones: bone | its place in the room apart between the joins, mm | its own turn (to its parent) apart, rad | its turn in the room apart, rad`);
+        for (let i = 0; i < chain.steps.length; i++) {
+          const x = chain.steps[i]!, y = chain.smooth[i]!;
+          const dp = x.getWorldPosition(a).distanceTo(y.getWorldPosition(b2));
+          const own = x.quaternion.angleTo(y.quaternion);
+          const room = x.getWorldQuaternion(qa).angleTo(y.getWorldQuaternion(qb));
+          out.push(`${c.name} | ${x.name} | ${mm(dp)} | ${own.toFixed(6)} | ${room.toFixed(6)}`);
+        }
+      }
+      for (const off of offs) off();
+      out.push(`${c.name} seed ${c.seed}, ticks ${c.from} to ${c.to}: a reach on (a share told) from tick ${firstOn} to tick ${lastOn}; his right wrist apart by more than ${mm(SAME_M)} mm on ${apart.length} ticks, tick: mm | ${apart.join(" | ")}`);
+    }
+    for (const l of out) console.log(l.slice(0, 300));
+    writeFileSync(`/tmp/scratch/p9/wristworst.${LABEL}.txt`, out.join("\n") + "\n");
+    expect(out.length).toBeGreaterThan(10);
+  }, 300_000);
+});
