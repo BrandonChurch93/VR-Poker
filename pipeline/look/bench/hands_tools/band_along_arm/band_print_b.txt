@@ -1,0 +1,88 @@
+THE BAND ALONG THE RIGHT SLEEVE: PRINT (b), no build (ruling B5259 (2b)). Chain's tip 93ed14fd, rough tier, seed 1987, frame 833, eyes, 2720 x 1530.
+Every draw is made on the page alone: nothing of the light's files is touched, nothing of it committed. The first draw of each run is byte for byte the standing still.
+
+1. THE PAGE'S LIGHTS (lights_one.mjs): each light of the scene alone (the others made unseen for the draw), and none.
+scene true; environment false; 10 lights
+  world.light.man-top-sal | SpotLight | intensity 6.2000 | seen true | shadow false
+  world.light.man-fill-sal | SpotLight | intensity 1.8800 | seen true | shadow false
+  world.light.man-top-vince | SpotLight | intensity 6.2000 | seen true | shadow false
+  world.light.man-fill-vince | SpotLight | intensity 1.8800 | seen true | shadow false
+  world.light.man-top-donnie | SpotLight | intensity 6.2000 | seen true | shadow false
+  world.light.man-fill-donnie | SpotLight | intensity 1.8800 | seen true | shadow false
+  world.light.lamp | SpotLight | intensity 4.1074 | seen true | shadow true
+  world.light.neon | PointLight | intensity 11.9400 | seen true | shadow false
+  world.light.fill | HemisphereLight | intensity 1.5000 | seen true | shadow false
+  world.light.lamp-bounce | HemisphereLight | intensity 1.1760 | seen true | shadow false
+THE RIGHT SLEEVE (light | mean luma on the body | as the bars read it: way, % rms, share along | the band along the arm alone, % rms | its shape across the arm: lowest and highest %)
+  as_it_stands | 68.9 | 6.2, 9.4, 0.26 | 5.8 | -9.0, 10.0
+  hook_set_nothing_changed | 68.9 | 6.2, 9.4, 0.26 | 5.8 | -9.0, 10.0
+  only__none_ | 50.1 | 7.5, 11.3, 0.26 | 6.9 | -14.1, 12.3
+  only_world_light_fill | 53.1 | 7.3, 10.9, 0.26 | 6.7 | -12.9, 11.8
+  only_world_light_lamp | 50.1 | 7.5, 11.3, 0.26 | 6.9 | -13.8, 12.3
+  only_world_light_lamp-bounce | 66.4 | 6.3, 9.6, 0.26 | 5.9 | -9.7, 10.3
+  only_world_light_man-fill-donnie | 50.1 | 7.5, 11.3, 0.26 | 6.9 | -14.1, 12.3
+  only_world_light_man-fill-sal | 50.1 | 7.5, 11.3, 0.26 | 6.9 | -14.1, 12.3
+  only_world_light_man-fill-vince | 50.1 | 7.5, 11.3, 0.26 | 6.9 | -14.1, 12.3
+  only_world_light_man-top-donnie | 50.1 | 7.5, 11.3, 0.26 | 6.9 | -14.1, 12.3
+  only_world_light_man-top-sal | 50.1 | 7.5, 11.3, 0.26 | 6.9 | -14.1, 12.3
+  only_world_light_man-top-vince | 50.1 | 7.5, 11.3, 0.26 | 6.9 | -14.1, 12.3
+  only_world_light_neon | 50.1 | 7.5, 11.3, 0.26 | 6.9 | -14.1, 12.3
+  after_all_back | 68.9 | 6.2, 9.4, 0.26 | 5.8 | -9.0, 10.0
+THE LEFT SLEEVE (light | mean luma on the body | as the bars read it: way, % rms, share along | the band along the arm alone, % rms | its shape across the arm: lowest and highest %)
+  as_it_stands | 74.4 | 35.3, 8.7, 0.45 | 3.5 | -7.9, 5.3
+  hook_set_nothing_changed | 74.4 | 35.3, 8.7, 0.45 | 3.5 | -7.9, 5.3
+  only__none_ | 18.8 | 32.5, 14.1, 0.43 | 6.4 | -15.4, 9.5
+  only_world_light_fill | 23.1 | 32.1, 13.2, 0.43 | 5.9 | -14.2, 8.9
+  only_world_light_lamp | 55.0 | 35.1, 9.9, 0.45 | 3.9 | -8.7, 5.2
+  only_world_light_lamp-bounce | 41.7 | 32.1, 11.0, 0.43 | 4.8 | -11.1, 7.4
+  only_world_light_man-fill-donnie | 18.8 | 32.5, 14.1, 0.43 | 6.4 | -15.4, 9.5
+  only_world_light_man-fill-sal | 18.8 | 32.5, 14.1, 0.43 | 6.4 | -15.4, 9.5
+  only_world_light_man-fill-vince | 18.8 | 32.5, 14.1, 0.43 | 6.4 | -15.4, 9.5
+  only_world_light_man-top-donnie | 18.8 | 32.5, 14.1, 0.43 | 6.4 | -15.4, 9.5
+  only_world_light_man-top-sal | 18.8 | 32.5, 14.1, 0.43 | 6.4 | -15.4, 9.5
+  only_world_light_man-top-vince | 18.8 | 32.5, 14.1, 0.43 | 6.4 | -15.4, 9.5
+  only_world_light_neon | 18.8 | 32.5, 14.1, 0.43 | 6.4 | -15.4, 9.5
+  after_all_back | 74.4 | 35.3, 8.7, 0.45 | 3.5 | -7.9, 5.3
+
+2. THE HANDS' OWN FILL TERMS OF THE LIGHT'S SHADER, by their uniforms (lights_two.mjs): fill_colour_zero = no cuff key, no cuff fill, no cuff lift; bulb_overhead = the cuff key off, the fill and the lift on; no_lights = the key and the fill alone; no_lights_bulb_overhead = the cuff fill alone.
+THE RIGHT SLEEVE (light | mean luma on the body | as the bars read it: way, % rms, share along | the band along the arm alone, % rms | its shape across the arm: lowest and highest %)
+  as_it_stands | 68.9 | 6.2, 9.4, 0.26 | 5.8 | -9.0, 10.0
+  hook_set_nothing_changed | 68.9 | 6.2, 9.4, 0.26 | 5.8 | -9.0, 10.0
+  bulb_overhead | 41.9 | 5.2, 10.5, 0.26 | 6.2 | -11.1, 10.4
+  fill_colour_zero | 34.0 | 5.5, 11.5, 0.26 | 6.9 | -12.2, 11.6
+  no_lights | 50.1 | 7.5, 11.3, 0.26 | 6.9 | -14.1, 12.3
+  no_lights_bulb_overhead | 16.2 | 5.1, 14.2, 0.28 | 8.6 | -15.3, 14.1
+  after_all_back | 68.9 | 6.2, 9.4, 0.26 | 5.8 | -9.0, 10.0
+THE LEFT SLEEVE (light | mean luma on the body | as the bars read it: way, % rms, share along | the band along the arm alone, % rms | its shape across the arm: lowest and highest %)
+  as_it_stands | 74.4 | 35.3, 8.7, 0.45 | 3.5 | -7.9, 5.3
+  hook_set_nothing_changed | 74.4 | 35.3, 8.7, 0.45 | 3.5 | -7.9, 5.3
+  bulb_overhead | 73.7 | 35.2, 8.7, 0.45 | 3.6 | -7.8, 5.4
+  fill_colour_zero | 73.6 | 35.2, 9.2, 0.45 | 3.6 | -7.9, 5.1
+  no_lights | 18.8 | 32.5, 14.1, 0.43 | 6.4 | -15.4, 9.5
+  no_lights_bulb_overhead | 17.8 | 32.1, 14.1, 0.43 | 6.5 | -14.9, 9.7
+  after_all_back | 74.4 | 35.3, 8.7, 0.45 | 3.5 | -7.9, 5.3
+
+3. THE CLOTH'S COLOUR PICTURE OUT (lights_three.mjs): the hands draw one flat colour (the sleeve's mean, linear 0.05958, 0.12107, 0.25150) in place of their colour picture.
+THE RIGHT SLEEVE (light | mean luma on the body | as the bars read it: way, % rms, share along | the band along the arm alone, % rms | its shape across the arm: lowest and highest %)
+  as_it_stands | 68.9 | 6.2, 9.4, 0.26 | 5.8 | -9.0, 10.0
+  hook_set_nothing_changed | 68.9 | 6.2, 9.4, 0.26 | 5.8 | -9.0, 10.0
+  colour_picture_out | 72.1 | 16.4, 3.2, 0.44 | 2.1 | 0.1, 3.3
+  colour_picture_out_fill_colour_zero | 35.3 | 3.6, 2.2, 0.14 | 1.8 | -3.1, 6.6
+  colour_picture_out_no_lights_bulb_overhead | 16.4 | 60.5, 3.2, 0.53 | 2.1 | 0.0, 9.4
+  after_all_back | 68.9 | 6.2, 9.4, 0.26 | 5.8 | -9.0, 10.0
+THE LEFT SLEEVE (light | mean luma on the body | as the bars read it: way, % rms, share along | the band along the arm alone, % rms | its shape across the arm: lowest and highest %)
+  as_it_stands | 74.4 | 35.3, 8.7, 0.45 | 3.5 | -7.9, 5.3
+  hook_set_nothing_changed | 74.4 | 35.3, 8.7, 0.45 | 3.5 | -7.9, 5.3
+  colour_picture_out | 75.6 | 43.8, 2.1, 0.49 | 0.9 | -1.3, 1.6
+  colour_picture_out_fill_colour_zero | 75.2 | 42.0, 2.7, 0.48 | 1.1 | -2.3, 2.1
+  colour_picture_out_no_lights_bulb_overhead | 17.5 | 72.2, 2.9, 0.73 | 1.1 | 0.3, 1.9
+  after_all_back | 74.4 | 35.3, 8.7, 0.45 | 3.5 | -7.9, 5.3
+
+4. THE COLOUR PICTURE ITSELF, no draw (picture_round.py; pictures made outside Blender from the chain's source with one part out): colour_out = the wear and the worn patches out; broad_out = the sleeve's broad light and dark (the field 'broad' of ruling B2256 (5): 18 cells round the arm by 10 along it, and 9 by 5) out.
+chain: light and shade 6.6 % rms; the band round the arm alone 2.1 % rms (lowest -3.5 % at u 0.56, highest 5.7 % at u 0.46); share of the change along the arm 0.34
+as_is: light and shade 6.6 % rms; the band round the arm alone 2.1 % rms (lowest -3.5 % at u 0.56, highest 5.7 % at u 0.46); share of the change along the arm 0.34
+colour_out: light and shade 8.7 % rms; the band round the arm alone 2.6 % rms (lowest -5.0 % at u 0.56, highest 6.8 % at u 0.46); share of the change along the arm 0.32
+broad_out: light and shade 1.5 % rms; the band round the arm alone 0.4 % rms (lowest -0.6 % at u 0.20, highest 0.9 % at u 0.46); share of the change along the arm 0.60
+both_out: light and shade 0.5 % rms; the band round the arm alone 0.1 % rms (lowest -0.3 % at u 0.48, highest 0.3 % at u 0.87); share of the change along the arm 0.65
+
+Also seen: after the lights come back one small picture on a caption card (x 107 to 278, y 1256 to 1413) is drawn darker than before (19,352 px over 8, largest 51); on the sleeves 0 px (right) and 218 px, none over 8 (left).

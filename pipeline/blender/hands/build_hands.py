@@ -641,6 +641,8 @@ def generate_textures(level):
     above_band = np.clip((vv - 0.20) / 0.06, 0.0, 1.0)
     # (the patches with their fade above the hem come round under the elbow's ring: come_round, above)
     broad = come_round(broad * (above_band * above_band * (3.0 - 2.0 * above_band)))
+    if "broad" in PARTS_OUT:
+        broad = broad * 0.0   # the band's print: the sleeve's broad light and dark out
     # (BROAD_FLOATS_LESS keeps the sheet's mean where it stood: the three steps do not take the patches evenly)
     rib_wider = np.round(BROAD_THREAD * broad * 256.0) / 256.0
     thread_from, thread_edge, thread_pale = PALE_THREAD["film" if level == "film" else "rough"]
