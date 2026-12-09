@@ -1,0 +1,52 @@
+public/assets/men/vince-head.rough.glb: fill points behind the lips: the line's own 34, off the line 26; FLAT triangles behind the lips with every fill corner the line's own 1, with a fill corner off the line 41
+public/assets/men/vince-head.rough.glb, jawOpen 0.5 alone over the page's head at the look straight ahead (-0.15, 1.26, 0), the faces' owner's camera: camera eye [0.0, 1.25, 0.898], aim [-0.859, 1.23, 0.0], 20.0 degrees, 640 x 640; box x 250..620, y 300..620; 1 px is 0.62 mm at the lips
+  the opening (mouth parts nearest the eye): 1940.53 px in area; columns with any 87.5 px; rows with any 38.9 px
+  the head's skin inside the opening: 35.80 px in area; by its triangle's kind: showing skin, its own paint 0.11; skin behind the lips, its own paint 30.52; skin behind the lips, FLAT paint (a fill corner off the line) 5.17
+  by its corners' kind, px in area by weight: shaded 12.84; the line's own (not at the lower middle) 8.39; kept at the lower middle (not the line's own) 4.20; both the line's own and at the lower middle 7.09; skin before the lips 3.27; of all these the unshaded fill points 14.97
+  unlit drawn luma of those sub-px: over 60: 30.81 px in area; over 100: 24.56; least 40, middle 124, greatest 162; they touch 55 px, x 510..515, y 350..363
+  the greatest run of such sub-px: down one column 12.88 px, across one row 5.00 px
+  the same of those over luma 60 alone: down one column 12.88 px, across one row 3.62 px
+  px in area a column, x 510..: 0.5 2.3 7.5 9.2 10.5 5.9
+  the head's own front (the file's +z as the page turns it) stands 49.6 degrees of yaw off the line to the eye
+  the skin behind the lips nearest the eye, anywhere in the box: 753.42 px in area; of it unlit luma over 60: 747.28; over 100: 591.81
+  the part over luma 60: box x 433..541, y 343..386; by its corners' kind, px in area by weight: shaded 14.58; the line's own (not at the lower middle) 205.07; kept at the lower middle (not the line's own) 74.00; both the line's own and at the lower middle 140.39; skin before the lips 313.23; of these the unshaded fill points 123.02
+  of it inside the box of the opening (x 437..526, y 346..385): 632.66 px in area
+public/assets/men/vince-head.rough.glb: fill points behind the lips: the line's own 34, off the line 26; FLAT triangles behind the lips with every fill corner the line's own 1, with a fill corner off the line 41
+public/assets/men/vince-head.rough.glb, the widest speech over the page's head at the look straight ahead, the faces' owner's camera: camera eye [0.0, 1.25, 0.898], aim [-0.859, 1.23, 0.0], 20.0 degrees, 640 x 640; box x 250..620, y 300..620; 1 px is 0.63 mm at the lips
+  the opening (mouth parts nearest the eye): 5522.19 px in area; columns with any 111.1 px; rows with any 116.8 px
+  the head's skin inside the opening: 606.94 px in area; by its triangle's kind: showing skin, its own paint 576.98; skin behind the lips, its own paint 13.05; skin behind the lips, FLAT paint (a fill corner off the line) 16.91
+  by its corners' kind, px in area by weight: shaded 4.06; the line's own (not at the lower middle) 0.02; kept at the lower middle (not the line's own) 13.88; both the line's own and at the lower middle 11.91; skin before the lips 577.07; of all these the unshaded fill points 24.65
+  unlit drawn luma of those sub-px: over 60: 605.16 px in area; over 100: 604.94; least 40, middle 150, greatest 165; they touch 682 px, x 446..490, y 374..492
+  the greatest run of such sub-px: down one column 47.62 px, across one row 14.50 px
+  the same of those over luma 60 alone: down one column 47.62 px, across one row 14.50 px
+  px in area a column, x 446..: 23.7 46.4 45.1 43.9 42.9 41.9 40.8 39.8 38.7 37.7 36.9 36.1 35.3 34.4 33.4 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.8 12.2 15.6 1.3
+  the head's own front (the file's +z as the page turns it) stands 49.6 degrees of yaw off the line to the eye
+  the skin behind the lips nearest the eye, anywhere in the box: 1213.45 px in area; of it unlit luma over 60: 1158.69; over 100: 1021.98
+  the part over luma 60: box x 417..540, y 346..460; by its corners' kind, px in area by weight: shaded 66.49; the line's own (not at the lower middle) 295.37; kept at the lower middle (not the line's own) 167.48; both the line's own and at the lower middle 201.10; skin before the lips 428.24; of these the unshaded fill points 312.45
+  of it inside the box of the opening (x 418..529, y 346..492): 1102.73 px in area
+public/assets/men/vince-head.film.glb: fill points behind the lips: the line's own 170, off the line 82; FLAT triangles behind the lips with every fill corner the line's own 18, with a fill corner off the line 160
+public/assets/men/vince-head.film.glb, jawOpen 0.5 alone over the page's head at the look straight ahead (-0.15, 1.26, 0), the faces' owner's camera: camera eye [0.0, 1.25, 0.898], aim [-0.859, 1.23, 0.0], 20.0 degrees, 640 x 640; box x 250..620, y 300..620; 1 px is 0.63 mm at the lips
+  the opening (mouth parts nearest the eye): 1975.11 px in area; columns with any 99.1 px; rows with any 41.0 px
+  the head's skin inside the opening: 215.72 px in area; by its triangle's kind: showing skin, its own paint 7.45; skin behind the lips, its own paint 204.80; skin behind the lips, FLAT paint (the line's own points alone) 3.47
+  by its corners' kind, px in area by weight: shaded 114.29; the line's own (not at the lower middle) 69.75; skin before the lips 31.68; of all these the unshaded fill points 34.71
+  unlit drawn luma of those sub-px: over 60: 127.14 px in area; over 100: 105.83; least 40, middle 97, greatest 162; they touch 258 px, x 505..521, y 349..374
+  the greatest run of such sub-px: down one column 18.88 px, across one row 16.38 px
+  the same of those over luma 60 alone: down one column 11.88 px, across one row 14.12 px
+  px in area a column, x 505..: 5.7 8.1 9.7 10.6 11.6 12.5 13.5 14.7 16.1 17.4 18.2 16.4 14.9 13.8 13.4 12.8 6.2
+  the head's own front (the file's +z as the page turns it) stands 49.6 degrees of yaw off the line to the eye
+  the skin behind the lips nearest the eye, anywhere in the box: 567.27 px in area; of it unlit luma over 60: 467.38; over 100: 357.89
+  the part over luma 60: box x 429..542, y 346..390; by its corners' kind, px in area by weight: shaded 37.65; the line's own (not at the lower middle) 187.44; kept at the lower middle (not the line's own) 25.96; both the line's own and at the lower middle 48.17; skin before the lips 168.16; of these the unshaded fill points 88.27
+  of it inside the box of the opening (x 435..535, y 347..388): 401.14 px in area
+public/assets/men/vince-head.film.glb: fill points behind the lips: the line's own 170, off the line 82; FLAT triangles behind the lips with every fill corner the line's own 18, with a fill corner off the line 160
+public/assets/men/vince-head.film.glb, the widest speech over the page's head at the look straight ahead, the faces' owner's camera: camera eye [0.0, 1.25, 0.898], aim [-0.859, 1.23, 0.0], 20.0 degrees, 640 x 640; box x 250..620, y 300..620; 1 px is 0.63 mm at the lips
+  the opening (mouth parts nearest the eye): 5181.64 px in area; columns with any 115.1 px; rows with any 113.1 px
+  the head's skin inside the opening: 603.97 px in area; by its triangle's kind: showing skin, its own paint 59.69; skin behind the lips, its own paint 532.30; skin behind the lips, FLAT paint (the line's own points alone) 11.98
+  by its corners' kind, px in area by weight: shaded 264.22; the line's own (not at the lower middle) 178.46; kept at the lower middle (not the line's own) 0.04; skin before the lips 161.24; of all these the unshaded fill points 73.51
+  unlit drawn luma of those sub-px: over 60: 384.03 px in area; over 100: 349.80; least 40, middle 127, greatest 162; they touch 728 px, x 452..530, y 350..490
+  the greatest run of such sub-px: down one column 50.62 px, across one row 13.62 px
+  the same of those over luma 60 alone: down one column 40.75 px, across one row 11.62 px
+  px in area a column, x 452..: 25.2 24.7 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 6.9 23.8 30.9 34.7 36.8 40.5 44.4 48.1 49.2 44.9 42.4 40.2 38.6 35.8 32.9 3.9 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.1
+  the head's own front (the file's +z as the page turns it) stands 49.6 degrees of yaw off the line to the eye
+  the skin behind the lips nearest the eye, anywhere in the box: 1464.69 px in area; of it unlit luma over 60: 1098.95; over 100: 939.09
+  the part over luma 60: box x 413..540, y 349..462; by its corners' kind, px in area by weight: shaded 88.78; the line's own (not at the lower middle) 482.06; kept at the lower middle (not the line's own) 104.16; both the line's own and at the lower middle 52.60; skin behind, none of these 0.02; skin before the lips 371.34; of these the unshaded fill points 259.30
+  of it inside the box of the opening (x 416..535, y 349..490): 1058.86 px in area

@@ -138,3 +138,24 @@ if lums is not None and len(lums) and "where" in sys.argv:
     def bb(m): r_, c_ = np.nonzero(m); return f"x {(c_.min() + ca + x0b) // S}..{(c_.max() + ca + x0b) // S}, y {(r_.min() + ra + y0b) // S}..{(r_.max() + ra + y0b) // S}" if len(r_) else "none"
     print(f"  mouth parts nearest the eye UNDER the counted skin in its columns: {und.sum() / 64:.2f} px in area ({bb(und)}): " + "; ".join(f"{NAMES[k]} {((sub == k) & und).sum() / 64:.2f}" for k in (5, 6, 7, 8, 9) if ((sub == k) & und).any()) + f" | OVER it: {ovr.sum() / 64:.2f} px ({bb(ovr)}): " + "; ".join(f"{NAMES[k]} {((sub == k) & ovr).sum() / 64:.2f}" for k in (5, 6, 7, 8, 9) if ((sub == k) & ovr).any()))
     print(f"  the whole opening by part, px in area: " + "; ".join(f"{NAMES[k]} {(sub == k).sum() / 64:.2f}" for k in (5, 6, 7, 8, 9)) + f"; its box {bb(mouth)}")
+if "behind" in sys.argv:
+    # the skin BEHIND the lips nearest the eye anywhere in the box (not only between mouth parts), by its unlit luma and its corners' kind
+    bsub = np.isin(sub, (3, 4, 12)); accb = np.zeros(6); lb_ = []; cells = []; flb = 0.0
+    for rr, cc in zip(*np.nonzero(bsub)):
+        ti = tsub[rr, cc]; a_, b_, c_ = T[ti]; pxs = ca + cc + 0.5; pys = ra + rr + 0.5
+        den = (Y[b_] - Y[c_]) * (X[a_] - X[c_]) + (X[c_] - X[b_]) * (Y[a_] - Y[c_])
+        la = ((Y[b_] - Y[c_]) * (pxs - X[c_]) + (X[c_] - X[b_]) * (pys - Y[c_])) / den; lb2 = ((Y[c_] - Y[a_]) * (pxs - X[c_]) + (X[a_] - X[c_]) * (pys - Y[c_])) / den
+        wq = np.array([la / Z[a_], lb2 / Z[b_], (1 - la - lb2) / Z[c_]]); wq /= wq.sum(); uv = wq @ UV[[a_, b_, c_]]; cvx = wq @ C[[a_, b_, c_]][:, :3]
+        one = enc(lin(img[min(max(int(uv[1] * Hh), 0), Hh - 1), min(max(int(uv[0] * Ww), 0), Ww - 1)]) * cvx); lu = float(one @ [0.2126, 0.7152, 0.0722]); lb_.append(lu); cells.append((rr, cc))
+        if lu > 60:
+            for w_, p_ in zip(wq, (a_, b_, c_)): accb[cls[p_]] += w_ / 64; flb += w_ / 64 * bool(fillP[p_])
+    lb_ = np.array(lb_); fwd = Mw[:3, :3] @ np.array([0, 0, 1.0]); fwd /= np.linalg.norm(fwd); te = eye - Mw[:3, 3]; yaw = math.degrees(math.atan2(fwd[0], fwd[2]) - math.atan2(te[0], te[2]))
+    print(f"  the head's own front (the file's +z as the page turns it) stands {abs((yaw + 180) % 360 - 180):.1f} degrees of yaw off the line to the eye")
+    print(f"  the skin behind the lips nearest the eye, anywhere in the box: {bsub.sum() / 64:.2f} px in area; of it unlit luma over 60: {(lb_ > 60).sum() / 64:.2f}; over 100: {(lb_ > 100).sum() / 64:.2f}")
+    if (lb_ > 60).any():
+        br = np.zeros_like(bsub); 
+        for (rr, cc), lu in zip(cells, lb_): br[rr, cc] = lu > 60
+        r_, c_ = np.nonzero(br); print(f"  the part over luma 60: box x {(c_.min() + ca + x0b) // S}..{(c_.max() + ca + x0b) // S}, y {(r_.min() + ra + y0b) // S}..{(r_.max() + ra + y0b) // S}; by its corners' kind, px in area by weight: " + "; ".join(f"{CN[k]} {accb[k]:.2f}" for k in range(6) if accb[k] > 0.005) + f"; of these the unshaded fill points {flb:.2f}")
+        # inside the opening's box only (between the opening's first and last column and row)
+        mr, mc = np.nonzero(mouth)
+        if len(mr): inb = br[mr.min():mr.max() + 1, mc.min():mc.max() + 1]; print(f"  of it inside the box of the opening (x {(mc.min() + ca + x0b) // S}..{(mc.max() + ca + x0b) // S}, y {(mr.min() + ra + y0b) // S}..{(mr.max() + ra + y0b) // S}): {inb.sum() / 64:.2f} px in area")
