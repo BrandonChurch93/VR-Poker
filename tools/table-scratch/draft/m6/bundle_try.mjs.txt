@@ -1,0 +1,9 @@
+import esbuild from "esbuild";
+const t0 = Date.now();
+const r = await esbuild.build({ entryPoints: ["/tmp/wt/src/capture/worldtake.ts"], bundle: true, format: "esm", platform: "node", target: "es2022", outfile: "/tmp/draft/m6/wt_bundle.mjs", logLevel: "warning", loader: { ".json": "json" } });
+console.log("built", Date.now() - t0, "ms", r.errors.length, r.warnings.length);
+const m = await import("/tmp/draft/m6/wt_bundle.mjs");
+const night = m.startNight({ preset: "night.first", seed: 2, autoplay: true, mode: "capture" });
+const t1 = Date.now();
+night.engine.step(7200);
+console.log("7200 ticks", Date.now() - t1, "ms", night.engine.world.tick);

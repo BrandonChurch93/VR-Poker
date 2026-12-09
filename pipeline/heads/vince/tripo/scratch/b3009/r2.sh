@@ -1,0 +1,5 @@
+cd /home/user/workspace/VR-Poker
+bash pipeline/heads/vince/tripo/lip_shade_row.sh /tmp/vh/join /home/user/.perplexity/attachments/94bb9bd8bd9c4d5d85e7e975ce37fedf/proofb29.mjs out/work/vince_tripo/404d780a/trial /tmp/vh/fl/sh/m2 /tmp/vh/mail156/lip_shade_row.d4972071.b.record.json /tmp/vh/mail156/lip_shade_row.d4972071.b.jpg > /tmp/vh/b3009/r2.log 2>&1
+LIP_CREST_WORK=$PWD/out/work/vince_tripo/d4972071/lit_m bash pipeline/heads/vince/tripo/lip_crest_lit.sh /tmp/vh/join /home/user/.perplexity/attachments/94bb9bd8bd9c4d5d85e7e975ce37fedf/proofb29.mjs /tmp/vh/fl/sh/m2 /tmp/vh/mail156/lip_crest_lit.d4972071.b.record.json > /tmp/vh/b3009/r2lit.log 2>&1
+FAR_FRAME_WORK=$PWD/out/work/vince_tripo/d4972071/far_m bash pipeline/heads/vince/tripo/far_frame.sh /tmp/vh/join /tmp/vh/fl/sh/m2 2 3998 /tmp/vh/mail156/far_frame.d4972071.b.record.json /tmp/vh/mail156/far_frame.d4972071.b.jpg 768,461 > /tmp/vh/b3009/r2far.log 2>&1
+rm -rf pipeline/heads/vince/tripo/__pycache__; echo done > /tmp/vh/b3009/done_r2

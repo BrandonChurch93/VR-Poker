@@ -229,6 +229,10 @@ export const makeWorldTake = (o: TakeOptions = {}): WorldTake => {
   const { engine } = night;
   const clock = clockNumbers(config);
   const ticks = Math.max(0, Math.floor(o.ticks ?? gamePresets[night.preset].seconds * clock.tickHz));
+  // Tell the shop the take's last stepped tick (inclusive: src/core/engine.ts passes world.tick to each system
+  // before raising it, so t = 1..ticks steps startTick .. startTick + ticks - 1). Running loops stop there
+  // instead of at a gag's own length (B3605 (2), B3633).
+  if (ticks > 0) night.set.shop.takeEndsAt(night.startTick + ticks - 1);
   const slices = Object.fromEntries(TAKE_SLICES.map((s) => [s, [] as [number, unknown][]])) as WorldTake["slices"];
   const last: Partial<Record<TakeSlice, string>> = {};
   const soundCount: [number, number][] = [];

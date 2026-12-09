@@ -1,0 +1,148 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ❯ |unit| tests/sound.thirdhold.test.ts (7 tests | 6 failed) 373ms
+     × no take is held any more: the hold's name is out, and the cut names the row, its take, its file, the take's bytes and the lead's ruling 11ms
+     × the cut, on a take made by arithmetic: the samples before and after the stretch as they were, a straight fade of 0.05 s each side of the join, then silence to 3 s 14ms
+     × the take as it was bought fails "one sound, no hole" as the check stands, and the cut made from it passes every check of the kit 253ms
+     × the ship step ships the cut as the row's piece, and its entry and its lines say it is a cut and how; the take's file is not changed 7ms
+     × a kept file of other bytes than the take the ruling was made on is not cut and ships nothing 8ms
+     × on the tree: the ledger reads the third take as passed, the game's list holds the row's one piece and says it is a cut, and take 2 stays not shipped 55ms
+     ✓ the ledger's count of the row is what it was: five calls, 165 credits, one of them the third take; no call was made for the cut 19ms
+ ❯ |unit| tests/livesound.gagids.test.ts (3 tests | 2 failed) 29ms
+     ✓ the gags ask for sounds, rocket.launch among them 6ms
+     × unknown 0: no gag asks for an id the game's list has no file for 18ms
+     × rocket.launch, asked by two gags, has one shipped piece; its second take stays not shipped and the list says why 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/livesound.gagids.test.ts > every id a gag of the shop asks for has a shipped file (B3601 (2)) > unknown 0: no gag asks for an id the game's list has no file for
+AssertionError: ids a gag asks for with no shipped file: rocket.launch (asked by use.bottle_rocket.launch, use.bottle_rocket.spent; the list says: take 1 and its one remake did not pass the machine checks; its one third take on the lead's word (`rocket.launch.take1.third.wav`) is held by the lead's ruling B3628, Dec 8, 2026: the check "one sound, no hole" passed it as the check stands (11 sounding parts; the longest silence between two is 0.730 s where 0.75 s is allowed), and the pass rests on one sounding part 0.01 s long at 1.59 s, 39.5 dB under the take's peak where the line of silence lies 40 dB under it (0.5 dB over the line); without that part the silence is 0.90 s (MEASURED). The lead: that is not one sound without a hole. A held take ships nothing, there is no fourth buy, and the game treats the row as a stand-in | take 2 (`rocket.launch.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in): expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "rocket.launch (asked by use.bottle_rocket.launch, use.bottle_rocket.spent; the list says: take 1 and its one remake did not pass the machine checks; its one third take on the lead's word (`rocket.launch.take1.third.wav`) is held by the lead's ruling B3628, Dec 8, 2026: the check \"one sound, no hole\" passed it as the check stands (11 sounding parts; the longest silence between two is 0.730 s where 0.75 s is allowed), and the pass rests on one sounding part 0.01 s long at 1.59 s, 39.5 dB under the take's peak where the line of silence lies 40 dB under it (0.5 dB over the line); without that part the silence is 0.90 s (MEASURED). The lead: that is not one sound without a hole. A held take ships nothing, there is no fourth buy, and the game treats the row as a stand-in | take 2 (`rocket.launch.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in)",
++ ]
+
+ ❯ tests/livesound.gagids.test.ts:54:83
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  |unit| tests/livesound.gagids.test.ts > every id a gag of the shop asks for has a shipped file (B3601 (2)) > rocket.launch, asked by two gags, has one shipped piece; its second take stays not shipped and the list says why
+AssertionError: expected undefined to deeply equal [ 'sfx/rocket.launch.1' ]
+
+- Expected:
+[
+  "sfx/rocket.launch.1",
+]
+
++ Received:
+undefined
+
+ ❯ tests/livesound.gagids.test.ts:59:68
+     57|   it("rocket.launch, asked by two gags, has one shipped piece; its sec…
+     58|     expect([...(by.get("rocket.launch") ?? [])].sort()).toEqual(["use.…
+     59|     expect(list.items["rocket.launch"]?.pieces.map((p) => p.file)).toE…
+       |                                                                    ^
+     60|     expect((list.notShipped ?? []).filter((x) => x.row === "rocket.lau…
+     61|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  |unit| tests/sound.thirdhold.test.ts > the third take of rocket.launch ships as a cut (B3654 B) > no take is held any more: the hold's name is out, and the cut names the row, its take, its file, the take's bytes and the lead's ruling
+AssertionError: expected [ 'rocket.launch' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "rocket.launch",
++ ]
+
+ ❯ tests/sound.thirdhold.test.ts:57:37
+     55| describe("the third take of rocket.launch ships as a cut (B3654 B)", (…
+     56|   it("no take is held any more: the hold's name is out, and the cut na…
+     57|     expect(Object.keys(THIRD_HELD)).toEqual([]);
+       |                                     ^
+     58|     expect(thirdHold(ID, 1, join("x", FILE))).toBeNull();
+     59|     expect(Object.keys(THIRD_CUT)).toEqual([ID]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  |unit| tests/sound.thirdhold.test.ts > the third take of rocket.launch ships as a cut (B3654 B) > the cut, on a take made by arithmetic: the samples before and after the stretch as they were, a straight fade of 0.05 s each side of the join, then silence to 3 s
+TypeError: Cannot read properties of undefined (reading 'rocket.launch')
+ ❯ tests/sound.thirdhold.test.ts:75:17
+     73|     // Every sample is its own place in the take, so the cut says wher…
+     74|     const ramp = Float32Array.from({ length: n }, (_, i) => (i + 1) / …
+     75|     const def = THIRD_CUT[ID];
+       |                 ^
+     76|     const m = makeThirdCut([ramp, ramp], rate, def);
+     77|     const a = Math.round(1.675 * rate);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  |unit| tests/sound.thirdhold.test.ts > the third take of rocket.launch ships as a cut (B3654 B) > the take as it was bought fails "one sound, no hole" as the check stands, and the cut made from it passes every check of the kit
+TypeError: Cannot read properties of undefined (reading 'rocket.launch')
+ ❯ tests/sound.thirdhold.test.ts:105:45
+    103|     const d = decode(TAKE);
+    104|     expect(checkOne(d.mono, d.rate, config.elevenlabs.checks)[0].pass)…
+    105|     const m = makeThirdCut(d.chans, d.rate, THIRD_CUT[ID]);
+       |                                             ^
+    106|     const mono = Float32Array.from(m.chans[0], (v: number, i: number) …
+    107|     const kit = checkSound(mono, d.rate, ROW, config.elevenlabs.checks…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  |unit| tests/sound.thirdhold.test.ts > the third take of rocket.launch ships as a cut (B3654 B) > the ship step ships the cut as the row's piece, and its entry and its lines say it is a cut and how; the take's file is not changed
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/sound.thirdhold.test.ts:117:32
+    115|     const before = readFileSync(join(ctx.sourceDir, FILE));
+    116|     const got = shipSound(ROW, ctx) as Shipped;
+    117|     expect(got.entries.length).toBe(1);
+       |                                ^
+    118|     const e = got.entries[0];
+    119|     expect([e.id, e.row, e.take, e.seconds, e.take_file]).toEqual(["ro…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  |unit| tests/sound.thirdhold.test.ts > the third take of rocket.launch ships as a cut (B3654 B) > a kept file of other bytes than the take the ruling was made on is not cut and ships nothing
+AssertionError: expected 'take 1 and its one remake did not pas…' to contain 'other bytes'
+
+Expected: "other bytes"
+Received: "take 1 and its one remake did not pass the machine checks; its one third take on the lead's word (`rocket.launch.take1.third.wav`) is held by the lead's ruling B3628, Dec 8, 2026: the check "one sound, no hole" passed it as the check stands (11 sounding parts; the longest silence between two is 0.730 s where 0.75 s is allowed), and the pass rests on one sounding part 0.01 s long at 1.59 s, 39.5 dB under the take's peak where the line of silence lies 40 dB under it (0.5 dB over the line); without that part the silence is 0.90 s (MEASURED). The lead: that is not one sound without a hole. A held take ships nothing, there is no fourth buy, and the game treats the row as a stand-in"
+
+ ❯ tests/sound.thirdhold.test.ts:152:35
+    150|     expect(got.entries).toEqual([]);
+    151|     expect(got.notShipped.map((n) => n.take)).toEqual([1, 2]);
+    152|     expect(got.notShipped[0].why).toContain("other bytes");
+       |                                   ^
+    153|     expect(got.notShipped[0].why).toContain("ships nothing");
+    154|   }, FFMPEG_MS);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  |unit| tests/sound.thirdhold.test.ts > the third take of rocket.launch ships as a cut (B3654 B) > on the tree: the ledger reads the third take as passed, the game's list holds the row's one piece and says it is a cut, and take 2 stays not shipped
+TypeError: Cannot read properties of undefined (reading 'pieces')
+ ❯ tests/sound.thirdhold.test.ts:160:27
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  8 failed | 2 passed (10)
+   Start at  14:03:25
+   Duration  52.60s (transform 2.62s, setup 0ms, import 53.37s, tests 402ms, environment 0ms)
+

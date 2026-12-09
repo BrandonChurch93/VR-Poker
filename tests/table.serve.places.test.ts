@@ -2,7 +2,9 @@
 // ahead of time by src/scenes/table/serve-list.ts with the search, read while the game plays by
 // `servePlacesOf` and `firstClear`. Held here:
 //   the file is what its maker makes now (one test an order of the menu);
-//   on T's table the first place of every list is the place the whole search finds;
+//   on T's table the first place of every list is the place the whole search finds; but the first place of
+//   an order named in the maker's `LEAVES` (the flare and the bottle rocket, the lead's B4071, 2) leaves each
+//   order named beside it a felt place by the search, and no place of its list with more room does;
 //   every place of every list, measured here without the maker: inside the reach line, within Sal's reach,
 //   its room on the felt with nothing loose on it as the file says and LANDING.clearLeastM or more, and not
 //   under a resting hand (promise 2 of tests/table.serve.promises.test.ts, for every place there is).
@@ -12,7 +14,7 @@ import { emptyWorld } from "../src/core/world";
 import {
   BOUGHT, LANDING, SAL_REACH, comeDownOf, gapBetween, insideReach, landingFor, orderChoice, orderKind, roomAt, serveCarry, servePalm, servePlacesOf, serveSide, serveStart, setPictureT, shapeAt, type Flat,
 } from "../src/scenes/table";
-import { makeServePlaces, serveFileText } from "../src/scenes/table/serve-list";
+import { LEAVES, makeServePlaces, serveFileText } from "../src/scenes/table/serve-list";
 import file from "../src/scenes/table/serve-places.json";
 
 const ITEMS = Object.keys(BOUGHT);
@@ -53,7 +55,26 @@ describe("the file of places (src/scenes/table/serve-places.json)", () => {
 describe("the places of the lists, measured one by one", () => {
   const onT = pictureT();
 
-  it.each(ITEMS)("%s: on T's table the first place is the place the whole search finds", (item) => {
+  it.each(ITEMS.filter((item) => LEAVES[item]))("%s: on T's table the first place leaves each order named beside it in LEAVES a felt place by the search, and no place of its list with more room on T's table does", (item) => {
+    // MEASURED before the rule (Dec 8, 2026, tests/table.rocketflare.test.ts): the flare's first place was the
+    // whole search's, (0.2, 0.16) turned 105, and with the flare on it the search found the rocket no felt place.
+    const kind = orderKind(item)!;
+    const places = servePlacesOf(item);
+    const leaves = (p: { at: Flat; yaw: number }) => LEAVES[item].every((other) => {
+      const k = orderKind(other)!;
+      return landingFor(onT, k, serveCarry(k), [shapeAt(kind, p.at[0], p.at[1], p.yaw)]).on === "felt";
+    });
+    const roomOnT = (p: { at: Flat; yaw: number }) => roomAt(onT, kind, p.at, p.yaw, serveStart(kind, serveSide(p.at[0])));
+    expect(leaves(places[0])).toBe(true);
+    const first = roomOnT(places[0]);
+    expect(first).toBeGreaterThanOrEqual(LANDING.clearLeastM);
+    for (const p of places.slice(1)) if (roomOnT(p) > first + 1e-9) expect(leaves(p), `(${p.at[0]}, ${p.at[1]})`).toBe(false);
+    const choice = orderChoice(onT, item)!;
+    expect(choice.tried).toBe(1);
+    expect(choice.landing.at).toEqual(places[0].at);
+  });
+
+  it.each(ITEMS.filter((item) => !LEAVES[item]))("%s: on T's table the first place is the place the whole search finds", (item) => {
     const kind = orderKind(item)!;
     const whole = landingFor(onT, kind, serveCarry(kind));
     const places = servePlacesOf(item);

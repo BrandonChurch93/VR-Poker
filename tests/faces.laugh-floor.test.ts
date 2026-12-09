@@ -58,11 +58,27 @@ describe("B1580 (1), (3), (7)(b): laugh beat lower lids, between-beat floor, and
     expect(f70.shapes.eyeSquintRight).toBeGreaterThanOrEqual(0.25);
   });
 
-  it("B1633 (3): Vince laugh mix holds jawOpen 0.50 at C6.21 peak and eyeSquint sum 0.57", () => {
+  it("B3234 (1) / B3670 (2): Vince laugh mix holds V1 peak (jawOpen 0.36, mouthLowerDown 0.20, mouthUpperUp 0.14, mouthStretch 0.45) and eyeSquint sum 0.57", () => {
     const v = LAUGH_MIX_BY_MAN.Vince;
-    expect(v.pulse.jawOpen).toBeCloseTo(0.50, 3);
+    expect(v.pulse.jawOpen).toBeCloseTo(0.36, 3);
+    expect(v.pulse.mouthLowerDownLeft).toBeCloseTo(0.20, 3);
+    expect(v.pulse.mouthLowerDownRight).toBeCloseTo(0.20, 3);
+    expect(v.pulse.mouthUpperUpLeft).toBeCloseTo(0.14, 3);
+    expect(v.pulse.mouthUpperUpRight).toBeCloseTo(0.14, 3);
+    expect(v.hold.mouthStretchLeft).toBeCloseTo(0.45, 3);
+    expect(v.hold.mouthStretchRight).toBeCloseTo(0.45, 3);
     expect((v.hold.eyeSquintLeft ?? 0) + (v.pulse.eyeSquintLeft ?? 0)).toBeCloseTo(0.57, 3);
     expect((v.hold.eyeSquintRight ?? 0) + (v.pulse.eyeSquintRight ?? 0)).toBeCloseTo(0.57, 3);
+  });
+
+  // B3163 (3) (m125 J24) / B3829 (2) (m260) / B4048:
+  // Sal laugh pulse holds jawOpen 0.30, mouthLowerDownLeft/Right 0.08 / 0.08 (dafddb6a's values).
+  it("B3163 (3) / B3829 (2) / B4048: Sal laugh mix holds peak (jawOpen 0.30, mouthLowerDown 0.08, sal_laughUpperLip sum 1.0)", () => {
+    const s = LAUGH_MIX_BY_MAN.Sal;
+    expect(s.pulse.jawOpen).toBeCloseTo(0.30, 3);
+    expect(s.pulse.mouthLowerDownLeft).toBeCloseTo(0.08, 3);
+    expect(s.pulse.mouthLowerDownRight).toBeCloseTo(0.08, 3);
+    expect((s.hold.sal_laughUpperLip ?? 0) + (s.pulse.sal_laughUpperLip ?? 0)).toBeCloseTo(1.0, 3);
   });
 
   // B1667 (2): Sal's D2.10 laugh brows land in the high-arc band (browInnerUp 0.90, browOuterUp L/R 0.65)

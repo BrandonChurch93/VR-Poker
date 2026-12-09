@@ -46,7 +46,7 @@ import { clockNumbers } from "../../core/config";
 import { LINE, REST_CLEAR_M, SEATS, TABLE, type Flat } from "./layout";
 import { type Kind, hasKind, kindOf, qLying, qTurn, qUnit, yawOf } from "./kinds";
 import { LANDING, blockersOf, depthBetween, footprintInto, footprintOf, gapBetween, keptFoot, keptOutlineOf, type Blocker, type KeptFoot } from "./landing";
-import { type HeadsSaid, MEN_SOLIDS, OFF_THE_CARD, SIM, clampVelocity, clearOfCard, deepInCard, depthInCard, footprintHolds, gapToCard, groundAt, groundYAt, halfOf, headTopOnLeg, isFlat, isLow, layAt, letFly, pileAt, radiusOf, standsYet, stepAlone, wake } from "./things";
+import { type HeadsSaid, MEN_SOLIDS, OFF_THE_CARD, PILE_TALLY, SIM, aheadBegins, aheadEnds, stepAloneInAir, topsBegin, clampVelocity, clearOfCard, deepInCard, depthInCard, footprintHolds, gapToCard, groundAt, groundYAt, halfOf, headTopOnLeg, isFlat, isLow, layAt, letFly, pileAt, radiusOf, standsYet, stepAlone, wake } from "./things";
 import { GO_WAY_KEYS, HOME_WAY, startHomeWay } from "./cards";
 import { isPastLineOf } from "./money";
 import { unstampMove } from "./handsteps";
@@ -112,8 +112,36 @@ export const LET_GO = {
  * tick"): `falls` by the let-go's own rule inside a tick (whyNoFall, one for each share of the hand's speed
  * tried), `rests` by restOfLetGo (ahead.ts), which is asked from outside. A count for whoever measures; the
  * table reads neither.
+ *
+ * `ticks`: the ticks those falls played ahead (stepAlone or stepAloneInAir, one a tick). `walks` and `things`: how often the
+ * pile's rule walked a list inside those ticks, and how many things the lists walked held (things.ts,
+ * PILE_TALLY; the lead's B3211 (3), Dec 7, 2026). `edgeWalks` and `edgeThings`: the same of the walk a falling
+ * piece makes for a standing thing's edge to come down on. `sameAsks` and `sameLooks`: how often the pile's
+ * rule was asked at the very place it was last asked at, and how often of those it looked through the things again.
+ * `talls` and `gaps`: in the fall's own rule, read before every tick played ahead (whyNoFall, `clear`), how often
+ * the height of the thing as it is turned was worked out, and how often a standing thing's outline was asked
+ * for its gap to the thing's middle (the lead's B3211 (3)). `reaches`: in that rule, how often the thing's reach
+ * (the farthest of its outline's corners from its middle) was worked out (the lead's B3282 (1)).
+ * `engine`: how many of `ticks` the engine stepped (things.ts, stepAlone; the lead's B3331 (2), Dec 8, 2026);
+ * the others are the thing's own sums in the air (stepAloneInAir).
  */
-export const AHEAD_TALLY = { falls: 0, rests: 0 };
+export const AHEAD_TALLY = { falls: 0, rests: 0, ticks: 0, engine: 0, walks: 0, things: 0, edgeWalks: 0, edgeThings: 0, sameAsks: 0, sameLooks: 0, talls: 0, gaps: 0, reaches: 0 };
+/**
+ * A TRIAL, OFF (the lead's B3150 (4), Dec 7, 2026: "a trial that spreads those falls over the ticks that
+ * follow"). With `spread` on, a let-go plays one fall ahead in a tick and no more: the first share's on the
+ * tick the hand lets go; if that fall is not let, the thing stays where it was let go, still, and the next
+ * share's fall is played on the next tick, and so on (stepLetGoRest), until a fall is let or the last is
+ * refused and it goes home. At the most LET_GO.shares.length - 1 ticks more. Off, the night is as it was.
+ */
+export const LET_GO_TRIAL = { spread: false };
+/**
+ * THE IN-AIR STRETCH OF A FALL PLAYED AHEAD (the lead's B3331 (2), Dec 8, 2026: "(no engine tick until the first
+ * touch) and the refusal checks run on those points"). A tick played ahead on which the thing can meet nothing
+ * is stepped by its own sums alone (things.ts, stepAloneInAir: the engine's sums in the engine's order, so the
+ * same to the last bit); the fall's own rule (`clear`) is asked before every tick as before. ON in the game; a
+ * row turns it off to read the same falls by the engine's tick.
+ */
+export const AHEAD_IN_AIR = { on: true };
 
 const KINDS_LET_GO: ReadonlySet<string> = new Set(["roll", "keys", "house_card", "ranking_card", "glass"]);
 /** The things of B1295 (3): the roll, the keys, the two cards of words, and the player's own glass. */
@@ -162,6 +190,8 @@ const standingOf = (list: readonly Thing[], t: Thing, piles = false): Standing[]
   }
   return out;
 };
+/** Counted for the rows: the times a standing thing's outline was asked for its gap to a point (clearanceAt, clearOfOne). */
+let outlineGaps = 0;
 /** The least gap, seen from above, from a circle of radius `r` at (x, z) to the outlines of the standing things whose tops are over `under`. */
 const clearanceAt = (st: readonly Standing[], x: number, z: number, r: number, under = -Infinity): number => {
   let least = Infinity;
@@ -169,6 +199,7 @@ const clearanceAt = (st: readonly Standing[], x: number, z: number, r: number, u
     if (under >= g.top - 1e-6) continue;
     // Never nearer than its circle says: the outline is asked only where the circle could tell.
     if (hyp2(x - g.x, z - g.z) - g.r - r >= least) continue;
+    outlineGaps++;
     const d = gapBetween(g.poly, [[x, z], [x + 1e-7, z], [x, z + 1e-7]]) - r;
     if (d < least) least = d;
   }
@@ -231,6 +262,7 @@ const clearOfOne = (g: Standing, x: number, z: number, r: number, need: number, 
   const d = pointGap(g.poly, x, z) - r;
   if (d >= need + POINT_GAP_SLACK_M) return true;
   if (d < need - POINT_GAP_SLACK_M) return false;
+  outlineGaps++;
   return !(gapBetween(g.poly, [[x, z], [x + 1e-7, z], [x, z + 1e-7]]) - r < need);
 };
 
@@ -365,15 +397,46 @@ const whyNoFall = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, st: readonly
     : [];
   const laid = (): Thing => ghostAt(copy, [copy.p[0], copy.p[2]], qLying(yawOf(copy.q)));
   const mm = `${LET_GO.standClearM * 1000} mm`;
+  const tallQ: [number, number, number, number] = [NaN, NaN, NaN, NaN];
+  let tallOnSide = false;
+  let tall = 0;
+  let reach = 0;
   const clear = (atRest = false): string | null => {
-    const r = flat ? Math.max(reachOf(copy), reachOf(laid())) : reachOf(copy);
-    const under = copy.p[1] - halfTallOf(copy);
+    // How tall it is as it is turned: halfTallOf reads its kind, its turn and whether it lies on its side, and
+    // nothing else. Worked out when one of those is new; else the number of the tick before, which is the same.
+    // Its reach with it (the lead's B3282 (1)): the farthest of its outline's corners from its middle, and for
+    // a flat thing the wider of that and the same as it will lie. The outline of a thing that has not turned
+    // is the same outline at another place, so the reach kept is the reach worked out again but for the last
+    // bit of the sum (each corner is the middle and a part added, and the middle is taken off again). MEASURED
+    // on the 24 let-goes of the keys of tests/table.letgo.test.ts's row, read twice: of 3,806 askings 468 differ
+    // from the reach worked out again, by 3.5e-17 m at the most; the 24 ends are the same.
+    const cq = copy.q;
+    const onSide = copy.data?.tip === true;
+    if (!(cq[0] === tallQ[0] && cq[1] === tallQ[1] && cq[2] === tallQ[2] && cq[3] === tallQ[3] && onSide === tallOnSide)) {
+      tallQ[0] = cq[0];
+      tallQ[1] = cq[1];
+      tallQ[2] = cq[2];
+      tallQ[3] = cq[3];
+      tallOnSide = onSide;
+      AHEAD_TALLY.talls++;
+      tall = halfTallOf(copy);
+      AHEAD_TALLY.reaches++;
+      reach = flat ? Math.max(reachOf(copy), reachOf(laid())) : reachOf(copy);
+    }
+    const r = reach;
+    const under = copy.p[1] - tall;
     // At rest the whole of it lies on the felt: a round thing by its circle, a card by its own outline (the rail's slip leaves its far corners at the felt's edge).
     const whole = (): boolean => (flat ? footprintOf(copy).every((p) => hyp2(p[0], p[1]) <= TABLE.feltRadius + 1e-6) : onFelt(copy.p[0], copy.p[2], r));
     if (atRest ? !whole() : hyp2(copy.p[0], copy.p[2]) > TABLE.radius - LET_GO.edgeM) return atRest ? "it would not lie wholly on the felt" : "its middle would leave the table";
     let mine: Flat[][] | null = null;
     if (!flat) {
-      if (clearanceAt(st, copy.p[0], copy.p[2], r, under) < LET_GO.standClearM) {
+      // clearBy says whether clearanceAt's least gap is under the margin, the same answer on every asking, and
+      // asks an outline only where the thing's circle cannot tell (clearanceAt asked the first standing thing's
+      // outline on every tick, whatever its circle said).
+      const gaps = outlineGaps;
+      const near = !clearBy(st, copy.p[0], copy.p[2], r, LET_GO.standClearM, under);
+      AHEAD_TALLY.gaps += outlineGaps - gaps;
+      if (near) {
         // Which one: read only now that the fall is refused.
         let which = "";
         let least = Infinity;
@@ -399,12 +462,39 @@ const whyNoFall = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, st: readonly
     }
     return null;
   };
-  for (let n = 0; n < LET_GO.mostTicks; n++) {
-    const why = clear();
-    if (why !== null) return why;
-    if (stepAlone(list, copy, clock)) return clear(true) ?? (copy.where === "table" ? null : "it would not come to lie on the table");
+  // Nothing but the copy moves from here to the end of the fall: the pile's rule reads the things near it (things.ts, aheadBegins).
+  aheadBegins(list, copy);
+  topsBegin(list, copy);
+  try {
+    for (let n = 0; n < LET_GO.mostTicks; n++) {
+      const why = clear();
+      if (why !== null) return why;
+      const walks = PILE_TALLY.walks;
+      const read = PILE_TALLY.things;
+      const edgeWalks = PILE_TALLY.edgeWalks;
+      const edgeRead = PILE_TALLY.edgeThings;
+      const sameAsks = PILE_TALLY.sameAsks;
+      const sameLooks = PILE_TALLY.sameLooks;
+      // In the air and clear of every top, wall and man for the whole tick: its own sums, the engine's to the bit.
+      if (AHEAD_IN_AIR.on && stepAloneInAir(copy, clock)) {
+        AHEAD_TALLY.ticks++;
+        continue;
+      }
+      AHEAD_TALLY.engine++;
+      const lies = stepAlone(list, copy, clock);
+      AHEAD_TALLY.sameAsks += PILE_TALLY.sameAsks - sameAsks;
+      AHEAD_TALLY.sameLooks += PILE_TALLY.sameLooks - sameLooks;
+      AHEAD_TALLY.ticks++;
+      AHEAD_TALLY.walks += PILE_TALLY.walks - walks;
+      AHEAD_TALLY.things += PILE_TALLY.things - read;
+      AHEAD_TALLY.edgeWalks += PILE_TALLY.edgeWalks - edgeWalks;
+      AHEAD_TALLY.edgeThings += PILE_TALLY.edgeThings - edgeRead;
+      if (lies) return clear(true) ?? (copy.where === "table" ? null : "it would not come to lie on the table");
+    }
+    return `it would not lie within ${LET_GO.mostTicks} ticks`;
+  } finally {
+    aheadEnds();
   }
-  return `it would not lie within ${LET_GO.mostTicks} ticks`;
 };
 
 // ---- a computed way: a line of points, eased, by the thing's own count ----
@@ -828,8 +918,127 @@ export const letGoShortAt = (list: readonly Thing[], t: Thing, roomM = 0, ready?
     return 0;
   };
 };
-/** The free place nearest `near` for `t` turned `q`: on the grid, the whole of it on the felt, LANDING.clearM (and a little) clear of everything. */
-const freeGridPlaceNear = (list: readonly Thing[], t: Thing, q: Quat, near: Flat, mostM = Infinity, may?: (x: number, z: number) => boolean): Flat | null => {
+/**
+ * The widest round about (x, z) that lies wholly in an outline, a hair under it; under nothing when (x, z) is
+ * not in the outline (or the outline has no three corners). (x, z) in the outline and no nearer its line than
+ * this: the round about it of this reach does not come to the line, so the whole of it is in the outline.
+ */
+const innerOf = (poly: readonly Flat[], x: number, z: number): number => {
+  if (poly.length < 3) return -Infinity;
+  let inIt = false;
+  let least = Infinity;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const a = poly[i]!;
+    const b = poly[j]!;
+    if (a[1] > z !== b[1] > z && x < ((b[0] - a[0]) * (z - a[1])) / (b[1] - a[1]) + a[0]) inIt = !inIt;
+    const dx = b[0] - a[0];
+    const dz = b[1] - a[1];
+    const len2 = dx * dx + dz * dz;
+    const u0 = len2 > 0 ? ((x - a[0]) * dx + (z - a[1]) * dz) / len2 : 0;
+    const u = u0 < 0 ? 0 : u0 > 1 ? 1 : u0;
+    const ex = x - a[0] - dx * u;
+    const ez = z - a[1] - dz * u;
+    const d = Math.sqrt(ex * ex + ez * ez);
+    if (!(d >= least)) least = d;
+  }
+  return inIt && least < Infinity ? least * (1 - 1e-9) : -Infinity;
+};
+/**
+ * Counted for the rows: `cells`, the grid's cells whose distance from the asked place a search for a free place
+ * worked out; `asked`, those of them whose gap to the things was asked; `gaps`, the times the gap between two
+ * outlines was worked out corner by corner (landing.ts, gapBetween).
+ */
+export const SEARCH_TALLY = { cells: 0, asked: 0, gaps: 0 };
+/**
+ * The free place nearest `near` for `t` turned `q`: on the grid, the whole of it on the felt, LANDING.clearM
+ * (and a little) clear of everything; of equally near cells the first in x, then z.
+ *
+ * The grid's cells are read in square rings out from the asked place, so a near free cell ends the search
+ * (the lead's B3172 (3), Dec 7, 2026). A cell of ring k is no nearer the asked place than (k - 1) cells, so no
+ * ring past the nearest free cell found (or past `mostM`) is read. The place given is the one the whole grid
+ * laid out and put in order gave (freeGridPlaceByRows).
+ *
+ * Whether a cell is taken (the lead's B3211 (5)). It is taken when the gap from the thing's outline there to a
+ * blocker's is under the room wanted; leastGapTo worked that gap out corner by corner for every cell. Each
+ * outline holds a round about its own middle (innerOf), so the gap between two outlines is no more than the
+ * gap between their two rounds: where that is under the room wanted (by a millionth of a millimetre and more,
+ * far over what the sums can be out by) the cell is taken and no outline is read. The blocker that took the
+ * last cell is asked first: the cell beside a taken cell is mostly taken by the same thing. A cell is taken or
+ * not whichever blocker says so first, so the place given is leastGapTo's (the row reads it against
+ * freeGridPlaceByRows, which still asks leastGapTo). The thing's outline at a cell is made only where a gap is
+ * worked out.
+ */
+export const freeGridPlaceNear = (list: readonly Thing[], t: Thing, q: Quat, near: Flat, mostM = Infinity, may?: (x: number, z: number) => boolean): Flat | null => {
+  const blockers = blockersOf(list, false, new Set([t.id]));
+  const base = footprintOf(ghostAt(t, [0, 0], q));
+  let r = 0;
+  for (const p of base) r = Math.max(r, hyp2(p[0], p[1]));
+  const want = LANDING.clearM + 0.0005;
+  const inA = innerOf(base, 0, 0);
+  // Each blocker's round, worked out when it is first asked for (no number before).
+  const inner: number[] = [];
+  for (let i = 0; i < blockers.length; i++) inner.push(NaN);
+  let lastAt = -1;
+  const g = LET_GO.gridM;
+  const n = Math.ceil(TABLE.feltRadius / g);
+  const cx = Math.round(near[0] / g);
+  const cz = Math.round(near[1] / g);
+  if (!Number.isFinite(cx) || !Number.isFinite(cz)) return null;
+  let least = Infinity;
+  let bx = 0;
+  let bz = 0;
+  // The first ring that reaches the grid, and the last that has a cell of it.
+  const first = Math.max(0, Math.abs(cx) - n, Math.abs(cz) - n);
+  const last = n + Math.max(Math.abs(cx), Math.abs(cz));
+  for (let k = first; k <= last && (k - 1) * g <= least && (k - 1) * g <= mostM; k++) {
+    const x0 = Math.max(cx - k, -n);
+    const x1 = Math.min(cx + k, n);
+    for (let ix = x0; ix <= x1; ix++) {
+      const edge = ix === cx - k || ix === cx + k;
+      for (let iz = cz - k; iz <= cz + k; iz += edge || k === 0 ? 1 : 2 * k) {
+        if (iz < -n || iz > n) continue;
+        const x = ix * g;
+        const z = iz * g;
+        const d = hyp2(x - near[0], z - near[1]);
+        SEARCH_TALLY.cells++;
+        if (d > mostM || d > least || (d === least && (ix > bx || (ix === bx && iz >= bz)))) continue;
+        if (!onFelt(x, z, r)) continue;
+        SEARCH_TALLY.asked++;
+        let taken = false;
+        let poly: Flat[] | null = null;
+        for (let bi = -1; bi < blockers.length; bi++) {
+          if (bi < 0 ? lastAt < 0 : bi === lastAt) continue;
+          const at = bi < 0 ? lastAt : bi;
+          const b = blockers[at]!;
+          const far = hyp2(x - b.c[0], z - b.c[1]);
+          if (far - r - b.r >= want) continue;
+          let inB = inner[at]!;
+          if (inB !== inB) inB = inner[at] = innerOf(b.poly, b.c[0], b.c[1]);
+          if (!(far - inA - inB < want - 1e-9)) {
+            SEARCH_TALLY.gaps++;
+            if (poly === null) poly = base.map((p): Flat => [p[0] + x, p[1] + z]);
+            if (!(gapBetween(poly, b.poly) < want)) continue;
+          }
+          taken = true;
+          lastAt = at;
+          break;
+        }
+        if (taken) continue;
+        // The caller's rule last, of free cells alone: it can be dear (a man's head read down a whole leg).
+        if (may && !may(x, z)) continue;
+        least = d;
+        bx = ix;
+        bz = iz;
+      }
+    }
+  }
+  return least < Infinity ? [bx * g, bz * g] : null;
+};
+/**
+ * The search as it was, by the whole grid laid out and put in order (nearest first; of equally near cells the
+ * first in x, then z). Called by nothing in the night: the row reads freeGridPlaceNear against it.
+ */
+export const freeGridPlaceByRows = (list: readonly Thing[], t: Thing, q: Quat, near: Flat, mostM = Infinity, may?: (x: number, z: number) => boolean): Flat | null => {
   const blockers = blockersOf(list, false, new Set([t.id]));
   const base = footprintOf(ghostAt(t, [0, 0], q));
   let r = 0;
@@ -844,6 +1053,7 @@ const freeGridPlaceNear = (list: readonly Thing[], t: Thing, q: Quat, near: Flat
     if (!onFelt(x, z, r)) continue;
     cells.push({ x, z, d: hyp2(x - near[0], z - near[1]) });
   }
+  SEARCH_TALLY.cells += cells.length;
   cells.sort((a, b) => a.d - b.d || a.x - b.x || a.z - b.z);
   for (const c of cells) {
     if (c.d > mostM) break;
@@ -1690,6 +1900,8 @@ const liftedWay = (list: readonly Thing[], t: Thing, st: readonly Standing[], to
   }
   return { pts, turnOn };
 };
+/** A place under a man's head, for the glass's way down: read every `stepM` from the felt up to `topM` (over any seated head). */
+const UNDER_HEAD = { topM: 1.8, stepM: 0.02 } as const;
 /** The places aside a way is tried from when it would go through a head: `ways` round, every `stepM` out to `rings` of them. */
 const WAY_ASIDE = { ways: 8, stepM: 0.04, rings: 8 } as const;
 /** True when a way from `from` through `pts` would carry the thing (`r` wide, `half` tall from its middle) through a drawn head. */
@@ -1703,6 +1915,90 @@ const wayMeetsAHead = (heads: HeadsSaid, from: Vec3, pts: readonly Pt[], half: n
     py = p[1];
     pz = p[2];
   }
+  return false;
+};
+/**
+ * THE REST STEP'S WAY FROM UNDER A HEAD (the lead's B3724 (2), Dec 8, 2026). A thing let go that lies where it
+ * may not stay under a man's leaning head (Sal's is over the felt at 0.93 m in a night), with a bought thing
+ * standing between it and its home, was lifted over that thing straight up through his head (MEASURED: your
+ * glass, the two cards and the refused keys, up to 19 of 27 places by Sal's edge, 6 ticks with the middle in
+ * his head). Its way is found from a place aside: at its own height, then from up to `lifts` lifts of `stepM`
+ * at its place, none into a head; a leg aside begun nearer a standing thing than a leg may come goes no nearer
+ * than it began (as at a man's post). The search is spread over the ticks after the one that found the way
+ * meets a head (asideStep: one lift a tick, and at most one way on from a place aside read in a tick), the
+ * thing lying where it is until a clear way is found; with none at any lift it lies there and the rest step
+ * tries again (LET_GO.tries). "A way that lifts a thing straight up through a head is never the answer."
+ */
+const REST_ASIDE = { lifts: 6, stepM: 0.03 } as const;
+const REST_ASIDE_PER = WAY_ASIDE.ways * WAY_ASIDE.rings;
+/** What a way takes the thing as (liftedWay's own reading): its reach and half height, and those the heads are read with. */
+const wayDimsOf = (t: Thing, to: Flat, endQ: Quat, heads: HeadsSaid): { r: number; half: number; hr: number; hh: number } => {
+  const ghost = ghostAt(t, to, endQ);
+  const turns = turnBetween(qUnit(t.q), qUnit(endQ)) > 1;
+  const size = kindOf(t.kind).size;
+  const ball = hyp3(size[0], size[1], size[2]) / 2;
+  const r = turns ? ball : Math.max(reachOf(t), reachOf(ghost));
+  const half = turns ? ball : Math.max(halfTallOf(t), halfOf(ghost));
+  const tight = headTopOnLeg(heads, t.p[0], t.p[1], t.p[2], t.p[0], t.p[1], t.p[2], half, r, LET_GO.sampleM) !== -Infinity;
+  return { r, half, hr: tight ? radiusOf(t) : r, hh: tight ? halfOf(t) : half };
+};
+/**
+ * One tick of the search from place number `c` on (a lift's `REST_ASIDE_PER` places, lift after lift). `way`:
+ * the clear way found. Else `next`: the place to go on from on the next tick, or -1 when no lift is left.
+ */
+const asideStep = (list: readonly Thing[], t: Thing, st: readonly Standing[], to: Flat, endQ: Quat, heads: HeadsSaid, c: number): { way: { pts: Pt[]; turnOn: number } | null; next: number } => {
+  const { r, half, hr, hh } = wayDimsOf(t, to, endQ, heads);
+  const from = t.p;
+  const railY = TABLE.feltY + TABLE.railRise;
+  const pass = Math.floor(c / REST_ASIDE_PER);
+  if (!(pass >= 0) || pass > REST_ASIDE.lifts) return { way: null, next: -1 };
+  const ay = from[1] + pass * REST_ASIDE.stepM;
+  if (pass > 0 && headTopOnLeg(heads, from[0], from[1], from[2], from[0], ay, from[2], hh, hr, LET_GO.sampleM) !== -Infinity) return { way: null, next: -1 };
+  const c0 = clearanceAt(st, from[0], from[2], r, ay - half);
+  for (let n = c - pass * REST_ASIDE_PER; n < REST_ASIDE_PER; n++) {
+    const k = Math.floor(n / WAY_ASIDE.ways) + 1;
+    const d = k * WAY_ASIDE.stepM;
+    const a = (2 * Math.PI * (n % WAY_ASIDE.ways)) / WAY_ASIDE.ways;
+    const q: Vec3 = [from[0] + d * Math.cos(a), ay, from[2] + d * Math.sin(a)];
+    if (MEN_SOLIDS.some((m) => farFromLeg([m.x, m.z], [from[0], from[2]], [q[0], q[2]]) < Math.min(m.r + r + LET_GO.manClearM, hyp2(from[0] - m.x, from[2] - m.z)) - 1e-9)) continue;
+    if (headTopOnLeg(heads, from[0], ay, from[2], q[0], q[1], q[2], hh, hr, LET_GO.sampleM) !== -Infinity) continue;
+    let clear = true;
+    for (let i = 1; i <= k && clear; i++) {
+      const x = from[0] + (q[0] - from[0]) * (i / k);
+      const z = from[2] + (q[2] - from[2]) * (i / k);
+      if (c0 >= LET_GO.standClearM ? !clearBy(st, x, z, r, LET_GO.standClearM, ay - half) : clearanceAt(st, x, z, r, ay - half) < c0 - 1e-9) clear = false;
+      else if (!onFelt(x, z, r) && hyp2(x, z) - r < TABLE.radius && ay - half < railY + LET_GO.liftClearM) clear = false;
+    }
+    if (!clear) continue;
+    // The one way on read in this tick.
+    const on = liftedWay(list, t, st, to, endQ, heads, -Infinity, q);
+    if (wayMeetsAHead(heads, q, on.pts, half, r)) return { way: null, next: pass * REST_ASIDE_PER + n + 1 };
+    on.pts.unshift([q[0], q[1], q[2], 0]);
+    if (pass > 0) on.pts.unshift([from[0], ay, from[2], 0]);
+    return { way: { pts: on.pts, turnOn: on.turnOn < 0 ? -1 : on.turnOn + (pass > 0 ? 2 : 1) }, next: -1 };
+  }
+  return { way: null, next: pass < REST_ASIDE.lifts ? (pass + 1) * REST_ASIDE_PER : -1 };
+};
+/**
+ * The rest step's way over what stands between: begun now where it meets no head (and with no heads handed
+ * on, as ever). Where it would carry the thing through a head, no way is begun: the place it is to go to is
+ * kept (`letGoAside`) and stepLetGoRest searches from the next tick on. True when a way was begun.
+ */
+const startRestOver = (things: ThingsSlice, list: readonly Thing[], t: Thing, goal: { at: Flat; q: Quat }, heads: HeadsSaid | undefined): boolean => {
+  const st = standingOf(list, t);
+  if (!heads) {
+    const over = liftedWay(list, t, st, goal.at, goal.q);
+    startGoWay(things, t, over.pts, goal.q, over.turnOn);
+    return true;
+  }
+  // (`start` at its own place: over the heads on its level stretch, with no search aside in this tick.)
+  const over = liftedWay(list, t, st, goal.at, goal.q, heads, -Infinity, [t.p[0], t.p[1], t.p[2]]);
+  const dims = wayDimsOf(t, goal.at, goal.q, heads);
+  if (!wayMeetsAHead(heads, t.p, over.pts, dims.hh, dims.hr)) {
+    startGoWay(things, t, over.pts, goal.q, over.turnOn);
+    return true;
+  }
+  t.data.letGoAside = JSON.stringify({ at: goal.at, q: goal.q, c: 0 });
   return false;
 };
 
@@ -1725,40 +2021,74 @@ const goalOf = (list: readonly Thing[], t: Thing, home: Home): { at: Flat; q: Qu
   return at ? { at, q } : null;
 };
 
+/**
+ * Whether a place on the felt is under a man's drawn head, for a thing `r` wide and `tall` half high: read from
+ * the felt to the head's own top (UNDER_HEAD), as a leg straight down onto the place goes.
+ */
+const isUnderAHead = (heads: HeadsSaid | undefined, x: number, z: number, r: number, tall: number): boolean => {
+  if (heads === undefined) return false;
+  // First by the head's middle alone: farther from it, flat, than its longest half size and the thing's reach, no part of it is over the place.
+  let near = false;
+  for (let i = 0; i < heads.length && !near; i++) {
+    const h = heads[i];
+    if (!h || !h.p || !h.halfM) continue;
+    near = hyp2(x - h.p[0], z - h.p[2]) < Math.max(h.halfM[0], h.halfM[1], h.halfM[2]) + r + LET_GO.manClearM;
+  }
+  return near && headTopOnLeg(heads, x, TABLE.feltY + tall, z, x, UNDER_HEAD.topM, z, tall, r, UNDER_HEAD.stepM) !== -Infinity;
+};
 /** The glass let go: upright on that tick, down to the felt under the hand, and on from there, on the felt, to the nearest free place if that one is not free. */
-const glassDown = (things: ThingsSlice, t: Thing): void => {
+const glassDown = (things: ThingsSlice, t: Thing, heads?: HeadsSaid): void => {
   t.data.tip = false;
   const up = qLying(yawOf(t.q));
   t.q = up;
   const list = things.list;
   const st = standingOf(list, t);
   const r = reachOf(t);
+  // A place under a man's drawn head (the lead's B3132, (c), Dec 7, 2026): the leg down onto it would carry the
+  // glass through his head, so the glass does not go down there but on the nearest place that is not under one.
+  // Read from the felt to the head's own top, as wide and as tall as the glass stands.
+  const tall = halfOf(ghostAt(t, [t.p[0], t.p[2]], up));
+  const underAHead = (x: number, z: number): boolean => isUnderAHead(heads, x, z, r, tall);
   // Under the hand, on the felt.
   let down: Flat = [t.p[0], t.p[2]];
   const far = hyp2(down[0], down[1]);
   const most = TABLE.feltRadius - r - LET_GO.edgeM - 1e-6;
   if (far > most) down = [(down[0] * most) / far, (down[1] * most) / far];
-  // Not onto a standing thing: the nearest place beside it.
-  if (clearanceAt(st, down[0], down[1], r) < LET_GO.standClearM) {
+  // Not onto a standing thing, and not under a man's head: the nearest place beside it.
+  if (clearanceAt(st, down[0], down[1], r) < LET_GO.standClearM || underAHead(down[0], down[1])) {
+    // The grid's cells in square rings out from the place, so that a near free cell ends the search: the cell it
+    // gives is the one the whole grid read in rows gave (the nearest; of equally near ones the first in x, then z).
     const g = LET_GO.gridM;
-    let best: Flat | null = null;
+    let bx = 0;
+    let bz = 0;
     let least = Infinity;
     const n = Math.ceil(TABLE.feltRadius / g);
-    for (let ix = -n; ix <= n; ix++) for (let iz = -n; iz <= n; iz++) {
-      const x = ix * g;
-      const z = iz * g;
-      const d = hyp2(x - down[0], z - down[1]);
-      if (d >= least || !onFelt(x, z, r) || clearanceAt(st, x, z, r) < LET_GO.routeClearM) continue;
-      least = d;
-      best = [x, z];
+    const cx = Math.round(down[0] / g);
+    const cz = Math.round(down[1] / g);
+    for (let k = 0; k <= 2 * n + 1 && (k - 1) * g <= least; k++) {
+      for (let ix = cx - k; ix <= cx + k; ix++) {
+        if (ix < -n || ix > n) continue;
+        const edge = ix === cx - k || ix === cx + k;
+        for (let iz = cz - k; iz <= cz + k; iz += edge || k === 0 ? 1 : 2 * k) {
+          if (iz < -n || iz > n) continue;
+          const x = ix * g;
+          const z = iz * g;
+          const d = hyp2(x - down[0], z - down[1]);
+          if (d > least || (d === least && (ix > bx || (ix === bx && iz >= bz)))) continue;
+          if (!onFelt(x, z, r) || clearanceAt(st, x, z, r) < LET_GO.routeClearM || underAHead(x, z)) continue;
+          least = d;
+          bx = ix;
+          bz = iz;
+        }
+      }
     }
-    if (best) down = best;
+    if (least < Infinity) down = [bx * g, bz * g];
   }
-  const pts: Pt[] = liftedWay(list, t, st, down, up).pts;
+  const pts: Pt[] = liftedWay(list, t, st, down, up, heads).pts;
   const there = ghostAt(t, down, up);
   there.p[1] = supportY(list, t, down[0], down[1]) + halfOf(there);
   if (!liesFree(list, there)) {
-    const free = freeGridPlaceNear(list, t, up, down);
+    const free = freeGridPlaceNear(list, t, up, down, Infinity, heads ? (x, z) => !underAHead(x, z) : undefined);
     if (free) {
       const way = slideWay(standingOf(list, there, true), down, free, r);
       if (way) for (const p of way) pts.push([p[0], supportY(list, t, p[0], p[1]) + halfOf(there), p[1], 1]);
@@ -1766,11 +2096,38 @@ const glassDown = (things: ThingsSlice, t: Thing): void => {
         // No way on the felt: over what stands between, from where it is.
         t.data.letGoLifted = Number(t.data.letGoLifted ?? 0) + 1;
         pts.length = 0;
-        pts.push(...liftedWay(list, t, st, free, up).pts);
+        pts.push(...liftedWay(list, t, st, free, up, heads).pts);
       }
     }
   }
   startGoWay(things, t, pts, up);
+};
+
+/**
+ * The trial (LET_GO_TRIAL): the thing stays where it is, still, on a way of no length (so no fall steps it and
+ * no hand's push moves it), with the number of the share whose fall is owed and the speed the hand gave it.
+ */
+const stayOwed = (things: ThingsSlice, t: Thing, next: number, said: string): void => {
+  t.heldBy = null;
+  t.v = [0, 0, 0];
+  t.w = [0, 0, 0];
+  startGoWay(things, t, [[t.p[0], t.p[1], t.p[2], 0]], t.q);
+  t.data.goN = LET_GO.shares.length + 2;
+  t.where = "air";
+  t.data.letGoOwed = next;
+  t.data.letGoOwedV = said;
+};
+/** No speed keeps it on the felt and off what stands there: it goes to its home, over what stands between. */
+const goHomeUnlet = (things: ThingsSlice, t: Thing, why: string | null, home: Home, st: readonly Standing[], heads?: HeadsSaid): void => {
+  t.data.letGoRule = `no fall is let: let go with no speed, ${why}`;
+  const goal = goalOf(things.list, t, home);
+  if (!goal) {
+    dropAs(t, [0, 0, 0], [0, 0, 0]);
+    return;
+  }
+  const way = liftedWay(things.list, t, st, goal.at, goal.q, heads);
+  if (kindOf(t.kind).tips) t.data.tip = false;
+  startGoWay(things, t, way.pts, goal.q, way.turnOn);
 };
 
 /**
@@ -1783,31 +2140,33 @@ export const letGo = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, home: Hom
   t.data.letGoTries = 0;
   if ("letGoRule" in t.data) delete t.data.letGoRule;
   if (t.kind === "glass") {
-    glassDown(things, t);
+    glassDown(things, t, heads);
     return true;
   }
   const st = standingOf(things.list, t);
   const most = clampVelocity(v, SIM.letGoSpeed);
+  // Let go with no speed and no spin, every share is the same fall: it is played once, as the last share.
+  const still = most[0] === 0 && most[1] === 0 && most[2] === 0 && w[0] === 0 && w[1] === 0 && w[2] === 0;
   // Why the last share, a fall with no speed, is not let fall: the rule that sends it home (B1865, 2).
   let why: string | null = null;
-  for (const share of LET_GO.shares) {
+  for (let i = still ? LET_GO.shares.length - 1 : 0; i < LET_GO.shares.length; i++) {
+    const share = LET_GO.shares[i]!;
     const tryV: Vec3 = [most[0] * share, most[1] * share, most[2] * share];
     const tryW: Vec3 = [w[0] * share, w[1] * share, w[2] * share];
     why = whyNoFall(things, t, tryV, tryW, st, clock);
-    if (why !== null) continue;
+    if (why !== null) {
+      // The trial (LET_GO_TRIAL): the next share's fall is owed to the next tick; the thing stays where it is.
+      if (LET_GO_TRIAL.spread && i + 1 < LET_GO.shares.length) {
+        stayOwed(things, t, i + 1, `${most[0]},${most[1]},${most[2]},${w[0]},${w[1]},${w[2]}`);
+        t.data.letGoOwedNew = true;
+        return true;
+      }
+      continue;
+    }
     dropAs(t, tryV, tryW);
     return true;
   }
-  // No speed keeps it on the felt and off what stands there: it goes to its home, over what stands between.
-  t.data.letGoRule = `no fall is let: let go with no speed, ${why}`;
-  const goal = goalOf(things.list, t, home);
-  if (!goal) {
-    dropAs(t, [0, 0, 0], [0, 0, 0]);
-    return true;
-  }
-  const way = liftedWay(things.list, t, st, goal.at, goal.q, heads);
-  if (kindOf(t.kind).tips) t.data.tip = false;
-  startGoWay(things, t, way.pts, goal.q, way.turnOn);
+  goHomeUnlet(things, t, why, home, st, heads);
   return true;
 };
 
@@ -1823,10 +2182,23 @@ export const letGo = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, home: Hom
  * of the five let-go things keeps the rule of the rest (stepLetGoRest) as after any let-go. False, with
  * nothing written, when `to` is not on the felt.
  */
-export const sendTo = (things: ThingsSlice, t: Thing, to: Flat, q: Quat, heads?: HeadsSaid): boolean => {
-  if (!t || !hasKind(t.kind) || !Number.isFinite(to[0]) || !Number.isFinite(to[1]) || groundAt(to[0], to[1]).name !== "felt") return false;
+export const sendTo = (things: ThingsSlice, t: Thing, asked: Flat, q: Quat, heads?: HeadsSaid): boolean => {
+  if (!t || !hasKind(t.kind) || !Number.isFinite(asked[0]) || !Number.isFinite(asked[1]) || groundAt(asked[0], asked[1]).name !== "felt") return false;
   const list = things.list;
   const endQ = qUnit(q);
+  // THE LEG DOWN ONTO A PLACE UNDER A HEAD (the lead's B3172 (6), Dec 7, 2026). The leg straight down onto a place
+  // under a man's drawn head goes through his head. As your glass is not stood under one (glassDown): the thing
+  // is sent to the nearest free place that is not under a head. With no such place, to the place asked.
+  let to: Flat = asked;
+  if (heads) {
+    const lying = ghostAt(t, asked, endQ);
+    const wide = turnBetween(qUnit(t.q), endQ) > 1 ? hyp3(kindOf(t.kind).size[0], kindOf(t.kind).size[1], kindOf(t.kind).size[2]) / 2 : Math.max(reachOf(t), reachOf(lying));
+    const tall = halfOf(lying);
+    if (isUnderAHead(heads, asked[0], asked[1], wide, tall)) {
+      const free = freeGridPlaceNear(list, t, endQ, asked, Infinity, (x, z) => !isUnderAHead(heads, x, z, wide, tall));
+      if (free) to = free;
+    }
+  }
   const ghost = ghostAt(t, to, endQ);
   const turns = turnBetween(qUnit(t.q), endQ) > 1;
   const size = kindOf(t.kind).size;
@@ -1834,44 +2206,96 @@ export const sendTo = (things: ThingsSlice, t: Thing, to: Flat, q: Quat, heads?:
   const r = turns ? ball : Math.max(reachOf(t), reachOf(ghost));
   const half = turns ? ball : Math.max(halfTallOf(t), halfOf(ghost));
   const endY = supportY(list, t, to[0], to[1]) + halfOf(ghost);
-  const from: Flat = [t.p[0], t.p[2]];
-  const legs: Flat[] = [from, ...roundMen(from, to, r)];
-  let most = TABLE.feltY + LET_GO.pileM;
-  for (const g of list) {
-    if (!g || g === t || !hasKind(g.kind) || g.where !== "table" || g.heldBy !== null) continue;
-    const top = g.p[1] + halfOf(g);
-    if (top <= most) continue;
-    const reach = radiusOf(g) + r + LET_GO.standClearM;
-    for (let i = 1; i < legs.length; i++) {
-      if (farFromLeg([g.p[0], g.p[2]], legs[i - 1]!, legs[i]!) >= reach) continue;
-      most = top;
-      break;
+  // The way from a place (where the thing is, or a place aside of it), and whether it meets a head.
+  const wayFrom = (sx: number, sy: number, sz: number): { pts: Pt[]; turnOn: number; meets: boolean } => {
+    const from: Flat = [sx, sz];
+    const legs: Flat[] = [from, ...roundMen(from, to, r)];
+    let most = TABLE.feltY + LET_GO.pileM;
+    for (const g of list) {
+      if (!g || g === t || !hasKind(g.kind) || g.where !== "table" || g.heldBy !== null) continue;
+      const top = g.p[1] + halfOf(g);
+      if (top <= most) continue;
+      const reach = radiusOf(g) + r + LET_GO.standClearM;
+      for (let i = 1; i < legs.length; i++) {
+        if (farFromLeg([g.p[0], g.p[2]], legs[i - 1]!, legs[i]!) >= reach) continue;
+        most = top;
+        break;
+      }
     }
-  }
-  let high = Math.max(t.p[1], most + half + LET_GO.liftClearM, endY);
-  // A man's drawn head on the level stretch (the lead's B3087 (4)): it goes over the head's top, as over a
-  // thing that stands between. Once for each man at the most: only a higher head lifts it again. Read as
-  // liftedWay reads it (as the hand kept it, where the wider reading has it in a head at its start). The legs
-  // up from where it is and down on its place are not read here: NOT MET, not measured.
-  if (heads) {
-    const tight = headTopOnLeg(heads, from[0], t.p[1], from[1], from[0], t.p[1], from[1], half, r, LET_GO.sampleM) !== -Infinity;
+    let high = Math.max(sy, most + half + LET_GO.liftClearM, endY);
+    // A man's drawn head on the level stretch (the lead's B3087 (4)): it goes over the head's top, as over a
+    // thing that stands between. Once for each man at the most: only a higher head lifts it again. Read as
+    // liftedWay reads it (as the hand kept it, where the wider reading has it in a head at its start).
+    let hr = r;
+    let hh = half;
+    if (heads) {
+      const tight = headTopOnLeg(heads, sx, sy, sz, sx, sy, sz, half, r, LET_GO.sampleM) !== -Infinity;
+      if (tight) {
+        hr = radiusOf(t);
+        hh = halfOf(t);
+      }
+      for (let k = 0; k < MEN_SOLIDS.length; k++) {
+        let top = -Infinity;
+        for (let i = 1; i < legs.length; i++) {
+          const met = headTopOnLeg(heads, legs[i - 1]![0], high, legs[i - 1]![1], legs[i]![0], high, legs[i]![1], hh, hr, LET_GO.sampleM);
+          if (met > top) top = met;
+        }
+        if (top === -Infinity) break;
+        high = top + hh + LET_GO.liftClearM;
+      }
+    }
+    const pts: Pt[] = [];
+    if (high > sy + 1e-6) pts.push([sx, high, sz, 0]);
+    for (let i = 1; i < legs.length; i++) pts.push([legs[i]![0], high, legs[i]![1], 0]);
+    const turnOn = pts.length - 1;
+    if (high > endY + 1e-6) pts.push([to[0], endY, to[1], 0]);
+    // Whether it meets a head before its leg down. (The leg down onto a place under a head is not what sends the
+    // thing aside: no place aside mends it. The place itself is chosen above so that it is not under one.)
+    const down = heads !== undefined && high > endY + 1e-6 && headTopOnLeg(heads, to[0], high, to[1], to[0], endY, to[1], hh, hr, LET_GO.sampleM) !== -Infinity;
+    return { pts, turnOn, meets: heads !== undefined && wayMeetsAHead(heads, [sx, sy, sz], down ? pts.slice(0, -1) : pts, hh, hr) };
+  };
+  let way = wayFrom(t.p[0], t.p[1], t.p[2]);
+  // THE LEG UP THROUGH A HEAD (the lead's B3132, (c), Dec 7, 2026). Sent from under a head's bulge, the level
+  // stretch is lifted over that head and the leg straight up to it goes through the head. As liftedWay does for a
+  // thing that goes home: it first goes aside, level, to the nearest of WAY_ASIDE's places from which the
+  // way, up to its leg down, is clear of every head, no nearer a man's post than a way comes (or than it is), over nothing that
+  // stands as high as its underside and not into the table's side. With no such place the way stays as it is.
+  if (way.meets && heads) {
+    const railY = TABLE.feltY + TABLE.railRise;
+    const sx = t.p[0];
+    const sy = t.p[1];
+    const sz = t.p[2];
+    const tight = headTopOnLeg(heads, sx, sy, sz, sx, sy, sz, half, r, LET_GO.sampleM) !== -Infinity;
     const hr = tight ? radiusOf(t) : r;
     const hh = tight ? halfOf(t) : half;
-    for (let k = 0; k < MEN_SOLIDS.length; k++) {
-      let top = -Infinity;
-      for (let i = 1; i < legs.length; i++) {
-        const met = headTopOnLeg(heads, legs[i - 1]![0], high, legs[i - 1]![1], legs[i]![0], high, legs[i]![1], hh, hr, LET_GO.sampleM);
-        if (met > top) top = met;
+    aside: for (let k = 1; k <= WAY_ASIDE.rings; k++) {
+      const d = k * WAY_ASIDE.stepM;
+      for (let j = 0; j < WAY_ASIDE.ways; j++) {
+        const a = (2 * Math.PI * j) / WAY_ASIDE.ways;
+        const qx = sx + d * Math.cos(a);
+        const qz = sz + d * Math.sin(a);
+        if (MEN_SOLIDS.some((m) => farFromLeg([m.x, m.z], [sx, sz], [qx, qz]) < Math.min(m.r + r + LET_GO.manClearM, hyp2(sx - m.x, sz - m.z)) - 1e-9)) continue;
+        if (headTopOnLeg(heads, sx, sy, sz, qx, sy, qz, hh, hr, LET_GO.sampleM) !== -Infinity) continue;
+        if (!onFelt(qx, qz, r) && hyp2(qx, qz) - r < TABLE.radius && sy - half < railY + LET_GO.liftClearM) continue;
+        let clear = true;
+        for (const g of list) {
+          if (!g || g === t || !hasKind(g.kind) || g.where !== "table" || g.heldBy !== null) continue;
+          if (g.p[1] + halfOf(g) <= sy - half) continue;
+          if (farFromLeg([g.p[0], g.p[2]], [sx, sz], [qx, qz]) >= radiusOf(g) + r + LET_GO.standClearM) continue;
+          clear = false;
+          break;
+        }
+        if (!clear) continue;
+        const on = wayFrom(qx, sy, qz);
+        if (on.meets) continue;
+        on.pts.unshift([qx, sy, qz, 0]);
+        way = { pts: on.pts, turnOn: on.turnOn + 1, meets: false };
+        break aside;
       }
-      if (top === -Infinity) break;
-      high = top + hh + LET_GO.liftClearM;
     }
   }
-  const pts: Pt[] = [];
-  if (high > t.p[1] + 1e-6) pts.push([from[0], high, from[1], 0]);
-  for (let i = 1; i < legs.length; i++) pts.push([legs[i]![0], high, legs[i]![1], 0]);
-  const turnOn = pts.length - 1;
-  if (high > endY + 1e-6) pts.push([to[0], endY, to[1], 0]);
+  const pts = way.pts;
+  const turnOn = way.turnOn;
   if (isLetGoThing(t)) {
     t.data.letGo = true;
     t.data.letGoTries = 0;
@@ -1944,7 +2368,7 @@ const slideHomeOf = (list: readonly Thing[], t: Thing, goal: { at: Flat; q: Quat
   return slideWay(st, [t.p[0], t.p[2]], goal.at, r);
 };
 const forget = (t: Thing) => {
-  for (const key of ["letGo", "letGoTries", "letGoRest", "letGoRefused", "letGoPlan", "letGoStamp"]) if (key in t.data) delete t.data[key];
+  for (const key of ["letGo", "letGoTries", "letGoRest", "letGoRefused", "letGoPlan", "letGoStamp", "letGoOwed", "letGoOwedV", "letGoOwedNew", "letGoAside"]) if (key in t.data) delete t.data[key];
 };
 /**
  * The game refused what lies past the player's line (B1370, 1): each of his rolls (`what` "roll") or the keys
@@ -1974,7 +2398,7 @@ export const forgetLetGo = (t: Thing): void => forget(t);
  * free place nearest it), the two cards by the way home of cards.ts where that
  * way passes no standing thing, the others by a slide on the felt. After `stepFreeThings`. The ids that went on.
  */
-export const stepLetGoRest = (things: ThingsSlice, homeOf: (things: ThingsSlice, t: Thing) => Home): string[] => {
+export const stepLetGoRest = (things: ThingsSlice, homeOf: (things: ThingsSlice, t: Thing) => Home, heads?: HeadsSaid): string[] => {
   const went: string[] = [];
   // Walked by its number and asked for its kind first: only the five kinds are ever marked let go (letGo,
   // liftedWay's caller, sendRefusedHome), and asking every thing of the list for `data.letGo` made 82 MB a
@@ -1983,13 +2407,53 @@ export const stepLetGoRest = (things: ThingsSlice, homeOf: (things: ThingsSlice,
   for (let i = 0; i < all.length; i++) {
     const t = all[i];
     if (!t || !KINDS_LET_GO.has(t.kind) || t.data?.letGo !== true || !hasKind(t.kind)) continue;
+    // The trial (LET_GO_TRIAL): a fall is owed. One a tick, none on the tick it was let go (its first was played in it).
+    if (t.data.letGoOwed !== undefined) {
+      if (t.data.letGoOwedNew === true) {
+        delete t.data.letGoOwedNew;
+        continue;
+      }
+      const next = Number(t.data.letGoOwed);
+      const said = String(t.data.letGoOwedV).split(",").map(Number);
+      delete t.data.letGoOwed;
+      delete t.data.letGoOwedV;
+      // Taken again, or no longer on its way of no length: nothing is owed, it is as it is.
+      if (t.heldBy !== null || t.where !== "air" || !t.data.path || typeof t.data.goN !== "number" || !(next >= 1) || !(next < LET_GO.shares.length) || said.length !== 6 || !said.every(Number.isFinite)) continue;
+      dropGoWay(t);
+      t.data.path = false;
+      const share = LET_GO.shares[next]!;
+      const tryV: Vec3 = [said[0]! * share, said[1]! * share, said[2]! * share];
+      const tryW: Vec3 = [said[3]! * share, said[4]! * share, said[5]! * share];
+      const st = standingOf(all, t);
+      const why = whyNoFall(things, t, tryV, tryW, st, clockNumbers());
+      if (why === null) dropAs(t, tryV, tryW);
+      else if (next + 1 < LET_GO.shares.length) stayOwed(things, t, next + 1, said.join(","));
+      else goHomeUnlet(things, t, why, homeOf(things, t), st, heads);
+      continue;
+    }
     if (t.heldBy !== null || t.where === "hand" || t.data.path || !t.asleep) {
       if ("letGoRest" in t.data) delete t.data.letGoRest;
       if ("letGoPlan" in t.data) delete t.data.letGoPlan;
       if ("letGoStamp" in t.data) delete t.data.letGoStamp;
+      if ("letGoAside" in t.data) delete t.data.letGoAside;
       continue;
     }
     if (t.where !== "table") { forget(t); continue; } // on the floor: the rule of the strays (queries.ts, bringBackStrays)
+    // Its way would go through a head (startRestOver): one tick of the search from a place aside (asideStep).
+    // It lies where it is until a clear way is found; with none at any lift, the next try begins after its rest.
+    if (typeof t.data.letGoAside === "string") {
+      const kept = JSON.parse(t.data.letGoAside) as { at: Flat; q: Quat; c: number };
+      const got = heads ? asideStep(things.list, t, standingOf(things.list, t), kept.at, kept.q, heads, kept.c) : null;
+      if (got && got.way) {
+        delete t.data.letGoAside;
+        went.push(t.id);
+        startGoWay(things, t, got.way.pts, kept.q, got.way.turnOn);
+      } else if (got && got.next >= 0) {
+        kept.c = got.next;
+        t.data.letGoAside = JSON.stringify(kept);
+      } else delete t.data.letGoAside;
+      continue;
+    }
     const home = homeOf(things, t);
     const atHome = home !== null && hyp2(t.p[0] - home.at[0], t.p[2] - home.at[1]) < 1e-4;
     const pastHisLine = (t.kind === "roll" || t.kind === "keys") && isPastLineOf("You", [t.p[0], t.p[2]]);
@@ -2028,26 +2492,27 @@ export const stepLetGoRest = (things: ThingsSlice, homeOf: (things: ThingsSlice,
     if (!goal) { forget(t); continue; }
     t.data.letGoTries = tries + 1;
     t.data.letGoRule = refused ? "the game refused it past the player's line" : `it may not stay where it lay: ${whyNotFree(list, t) ?? "it lies free"}`;
-    went.push(t.id);
     if (isFlat(t)) {
       // The two cards: the way home of cards.ts, where it passes under no standing thing; else over them.
       const r = Math.max(reachOf(t), reachOf(ghostAt(t, goal.at, goal.q)));
-      if (slideClear(standingOf(list, t), [t.p[0], t.p[2]], goal.at, r, LET_GO.standClearM)) startHomeWay(things, t, goal.at, goal.q);
-      else {
+      if (slideClear(standingOf(list, t), [t.p[0], t.p[2]], goal.at, r, LET_GO.standClearM)) {
+        went.push(t.id);
+        startHomeWay(things, t, goal.at, goal.q);
+      } else {
         t.data.letGoLifted = Number(t.data.letGoLifted ?? 0) + 1;
-        const over = liftedWay(list, t, standingOf(list, t), goal.at, goal.q);
-        startGoWay(things, t, over.pts, goal.q, over.turnOn);
+        if (startRestOver(things, list, t, goal, heads)) went.push(t.id);
       }
       continue;
     }
     const way = plan && plan.way !== undefined ? plan.way : slideHomeOf(list, t, goal, tipsUp);
     if (tipsUp) t.data.tip = false;
     const there = ghostAt(t, goal.at, goal.q);
-    if (way) startGoWay(things, t, way.map((p): Pt => [p[0], supportY(list, t, p[0], p[1]) + halfOf(there), p[1], 1]), goal.q);
-    else {
+    if (way) {
+      went.push(t.id);
+      startGoWay(things, t, way.map((p): Pt => [p[0], supportY(list, t, p[0], p[1]) + halfOf(there), p[1], 1]), goal.q);
+    } else {
       t.data.letGoLifted = Number(t.data.letGoLifted ?? 0) + 1;
-      const over = liftedWay(list, t, standingOf(list, t), goal.at, goal.q);
-      startGoWay(things, t, over.pts, goal.q, over.turnOn);
+      if (startRestOver(things, list, t, goal, heads)) went.push(t.id);
     }
   }
   return went;

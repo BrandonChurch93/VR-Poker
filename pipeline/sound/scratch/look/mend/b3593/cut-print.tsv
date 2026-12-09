@@ -1,0 +1,21 @@
+id	set	rate Hz	channels	samples read	region	share of samples over -40 dBFS	median |sample| dBFS	largest |sample| dBFS	first sample dBFS	largest step between neighbours in the first 5 ms, dBFS
+clip.buzz	first	48000	2	432000	whole file, from sample 0 (9.000 s decoded)	46.2 %	-40.5	-26.3	-33.2	-38.1
+clip.buzz	first	48000	2	384000	the loop 0.5 to 8.5 s, from its first sample (where the player starts a loop)	46.1 %	-40.5	-26.3	-36.9	-38.1
+clip.buzz	second	48000	2	432000	whole file, from sample 0 (9.000 s decoded)	44.3 %	-40.7	-26.2	-33.9	-38.0
+clip.buzz	second	48000	2	384000	the loop 0.5 to 8.5 s, from its first sample (where the player starts a loop)	44.2 %	-40.7	-26.2	-35.7	-37.4
+clip.cut	first	48000	2	336000	whole file, from sample 0 (7.000 s decoded)	31.3 %	-42.6	-26.1	-60.4	-34.9
+clip.cut	first	48000	2	288000	the loop 0.5 to 6.5 s, from its first sample (where the player starts a loop)	29.2 %	-42.9	-26.1	-34.4	-34.7
+clip.cut	second	48000	2	336000	whole file, from sample 0 (7.000 s decoded)	29.7 %	-42.8	-26.5	-66.9	-35.8
+clip.cut	second	48000	2	288000	the loop 0.5 to 6.5 s, from its first sample (where the player starts a loop)	27.6 %	-43.1	-26.8	-32.7	-36.0
+ext.blast	first	48000	2	432000	whole file, from sample 0 (9.000 s decoded)	99.8 %	-13.6	-0.5	-11.7	-9.9
+ext.blast	first	48000	2	384000	the loop 0.5 to 8.5 s, from its first sample (where the player starts a loop)	99.8 %	-13.6	-0.5	-9.1	-11.0
+ext.blast	second	48000	2	432000	whole file, from sample 0 (9.000 s decoded)	99.8 %	-13.8	-1.1	-11.1	-10.0
+ext.blast	second	48000	2	384000	the loop 0.5 to 8.5 s, from its first sample (where the player starts a loop)	99.8 %	-13.8	-1.1	-13.4	-11.7
+tape.hiss	first	48000	2	350400	whole file, from sample 0 (7.300 s decoded)	0.4 %	-51.1	-34.4	-56.9	-44.6
+tape.hiss	first	48000	2	302400	the loop 0.5 to 6.8 s, from its first sample (where the player starts a loop)	0.4 %	-51.0	-34.4	-49.6	-51.3
+tape.hiss	second	48000	2	350400	whole file, from sample 0 (7.300 s decoded)	0.4 %	-51.2	-34.4	-56.2	-44.5
+tape.hiss	second	48000	2	302400	the loop 0.5 to 6.8 s, from its first sample (where the player starts a loop)	0.4 %	-51.2	-34.4	-53.3	-51.6
+flare.burn	first	48000	2	528000	whole file, from sample 0 (11.000 s decoded)	35.2 %	-42.0	-23.3	-37.5	-36.2
+flare.burn	first	48000	2	480000	the loop 0.5 to 10.5 s, from its first sample (where the player starts a loop)	34.1 %	-42.1	-23.3	-50.1	-36.9
+flare.burn	second	48000	2	528000	whole file, from sample 0 (11.000 s decoded)	33.6 %	-42.2	-24.2	-38.9	-38.0
+flare.burn	second	48000	2	480000	the loop 0.5 to 10.5 s, from its first sample (where the player starts a loop)	32.5 %	-42.4	-24.2	-45.6	-35.5

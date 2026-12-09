@@ -1,0 +1,636 @@
+{
+ "what": "the streaks under the front hairline, read from the files alone (lead's B2055, B2361 (5), B2439 (6)): places are laid on the triangles of the head's own draw every placeEveryM along a triangle's sides; a place is read where his nearest place lies within reachM, above the eye line by aboveEyeLineM or more and before the head's middle (z over frontOfZM). His kinds (1 skin, 2 hair, the kinds' file) say what his file shows there. UNDER THE HAIRLINE: his nearest place is skin, his nearest hair place lies no further than bandM from it and no nearer than clearM (so the border's own blur of one or two texels is not counted). The colour the head file's picture holds at the place through the file's UVs is set against his colour at his nearest place (lead's B1185 (3)); the tone the build gives his colour is taken out by the middle of the difference over all the places under the hairline. A STREAK PLACE is darker than his by darkBy of 255 or more. A STRETCHED TRIANGLE holds under stretchedUnderTexelsAMm texels a mm the least way across it (the smaller singular value of its unwrapping): one texel of it runs 2 mm or more over the head, so a colour of the picture is drawn out into a streak. The bound reading is the area of the streak places that lie in stretched triangles, in mm2 (each place stands for its triangle's area over its triangle's count of places). Told beside, no bar: all the streak places' area and the area in the other triangles (where the hair's edge of the net stands lower than his, or a row was laid as hair on purpose), the area of places that stand beyond reachM of his surface beside his hairline, the same the other way in his hair (a place whose nearest place of his is hair, clearM or more from his skin and no further than bandM, paler than his by darkBy or more), the triangles that hold the most streak area with their texels a mm the least way, and how many triangles hold 0.5 mm2 or more.",
+ "commit": "87c51507e106793c3bc97d33870e669945d922d5",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "ran": "python3 -B pipeline/heads/vince/tripo/hairline_streaks.py <folder with the pair> <Brandon's file> <out json> <commit> <changes> <the folder of hairline_streaks_seat.sh's holes.mjs run>",
+ "brandonsFile": {
+  "sha256": "7c04bca4309fc9b6ea906cec484fe2a6a7218127b398e6734cad4b255fb55af6",
+  "inGit": false
+ },
+ "pairsBlobs": {
+  "film": "02dce9943b354864f1bc4c030d4d304075f59957",
+  "rough": "72bde5e93e9774e32b5ad219ef5def5f6a61df3e"
+ },
+ "read": {
+  "placeEveryM": 0.00025,
+  "reachM": 0.004,
+  "aboveEyeLineM": 0.03,
+  "frontOfZM": -0.02,
+  "bandM": 0.012,
+  "clearM": 0.0015,
+  "darkBy": 30,
+  "stretchedUnderTexelsAMm": 0.5
+ },
+ "bar": {
+  "film": 10.0,
+  "rough": 10.0
+ },
+ "barNote": "mm2 of streak in stretched triangles, at most, each tier. Set in the commit that carries the first reading (read from c4508dfe with zero +changes on the pairs of 85191cf9 and of 138bdecc alike: film 271.66 mm2 in 71 stretched triangles with 0.5 mm2 or more, rough 257.31 mm2 in 33), before any trial of a mend is read. His file reads 0 by the row's own making: it is what the places are set against. 10 mm2 is under 4 in 100 of either reading; along the 150 mm of the front hairline it is a strip 0.07 mm high, under a fifth of a px at 26.3 degrees upright from the seat (0.39 mm a px). A bar is not widened to pass.",
+ "rows": {
+  "film": {
+   "placesRead": 1940902,
+   "underTheHairline": {
+    "places": 132152,
+    "areaMm2": 2468.7,
+    "theBuildsToneLum": -1.07
+   },
+   "streakMm2InStretchedTriangles": 271.66,
+   "stretchedTrianglesWithHalfAMm2OrMore": 71,
+   "bar": 10.0,
+   "met": false,
+   "noBar": {
+    "streakMm2": 319.33,
+    "streakShareOfTheBand": 0.1293,
+    "streakMm2InTheOtherTriangles": 47.66,
+    "otherTrianglesWithHalfAMm2OrMore": 40,
+    "placesBeyondReachOfHisSurfaceMm2": 327.8,
+    "trianglesWithHalfAMm2OrMore": 111,
+    "trianglesWithAnyStreak": 146,
+    "theTrianglesWithTheMost": [
+     {
+      "triangle": 21481,
+      "streakMm2": 17.85,
+      "areaMm2": 128.66,
+      "longestSideMm": 29.66,
+      "texelsAMmMostAndLeast": [
+       2.36,
+       0.12
+      ],
+      "stretched": true,
+      "middleMm": [
+       -44.7,
+       128.1,
+       1.6
+      ]
+     },
+     {
+      "triangle": 21535,
+      "streakMm2": 16.69,
+      "areaMm2": 67.95,
+      "longestSideMm": 24.34,
+      "texelsAMmMostAndLeast": [
+       2.69,
+       0.1
+      ],
+      "stretched": true,
+      "middleMm": [
+       42.6,
+       125.1,
+       1.1
+      ]
+     },
+     {
+      "triangle": 21888,
+      "streakMm2": 12.73,
+      "areaMm2": 144.08,
+      "longestSideMm": 31.8,
+      "texelsAMmMostAndLeast": [
+       1.89,
+       0.21
+      ],
+      "stretched": true,
+      "middleMm": [
+       54.3,
+       132.2,
+       -13.5
+      ]
+     },
+     {
+      "triangle": 21819,
+      "streakMm2": 11.65,
+      "areaMm2": 138.85,
+      "longestSideMm": 30.64,
+      "texelsAMmMostAndLeast": [
+       2.37,
+       0.24
+      ],
+      "stretched": true,
+      "middleMm": [
+       -62.0,
+       131.4,
+       -16.7
+      ]
+     },
+     {
+      "triangle": 21648,
+      "streakMm2": 10.62,
+      "areaMm2": 85.69,
+      "longestSideMm": 25.06,
+      "texelsAMmMostAndLeast": [
+       2.94,
+       0.18
+      ],
+      "stretched": true,
+      "middleMm": [
+       -51.4,
+       128.1,
+       -6.3
+      ]
+     },
+     {
+      "triangle": 21708,
+      "streakMm2": 10.47,
+      "areaMm2": 81.35,
+      "longestSideMm": 25.16,
+      "texelsAMmMostAndLeast": [
+       2.1,
+       0.12
+      ],
+      "stretched": true,
+      "middleMm": [
+       49.1,
+       127.4,
+       -6.4
+      ]
+     },
+     {
+      "triangle": 21202,
+      "streakMm2": 9.48,
+      "areaMm2": 52.44,
+      "longestSideMm": 21.67,
+      "texelsAMmMostAndLeast": [
+       2.16,
+       0.16
+      ],
+      "stretched": true,
+      "middleMm": [
+       -23.0,
+       113.9,
+       20.6
+      ]
+     },
+     {
+      "triangle": 21644,
+      "streakMm2": 8.92,
+      "areaMm2": 37.4,
+      "longestSideMm": 17.88,
+      "texelsAMmMostAndLeast": [
+       4.12,
+       0.13
+      ],
+      "stretched": true,
+      "middleMm": [
+       -57.1,
+       124.4,
+       -11.6
+      ]
+     },
+     {
+      "triangle": 21334,
+      "streakMm2": 8.9,
+      "areaMm2": 56.05,
+      "longestSideMm": 24.66,
+      "texelsAMmMostAndLeast": [
+       3.95,
+       0.14
+      ],
+      "stretched": true,
+      "middleMm": [
+       -33.5,
+       120.8,
+       13.0
+      ]
+     },
+     {
+      "triangle": 21375,
+      "streakMm2": 8.57,
+      "areaMm2": 41.57,
+      "longestSideMm": 14.9,
+      "texelsAMmMostAndLeast": [
+       2.19,
+       0.15
+      ],
+      "stretched": true,
+      "middleMm": [
+       35.6,
+       119.1,
+       8.1
+      ]
+     },
+     {
+      "triangle": 21536,
+      "streakMm2": 7.34,
+      "areaMm2": 33.87,
+      "longestSideMm": 23.27,
+      "texelsAMmMostAndLeast": [
+       3.76,
+       0.1
+      ],
+      "stretched": true,
+      "middleMm": [
+       40.7,
+       124.5,
+       3.3
+      ]
+     },
+     {
+      "triangle": 21372,
+      "streakMm2": 7.13,
+      "areaMm2": 61.09,
+      "longestSideMm": 25.44,
+      "texelsAMmMostAndLeast": [
+       3.61,
+       0.2
+      ],
+      "stretched": true,
+      "middleMm": [
+       29.8,
+       120.7,
+       14.4
+      ]
+     }
+    ],
+    "streakMm2ByDarkerThan": {
+     "20": 438.23,
+     "30": 319.33,
+     "45": 161.81,
+     "60": 44.93
+    },
+    "streakMm2ByHisRightAndHisLeft": [
+     160.81,
+     158.52
+    ],
+    "inHisHair": {
+     "places": 199999,
+     "areaMm2": 3065.5,
+     "theBuildsToneLum": 0.58,
+     "paleMm2": 297.64
+    },
+    "fromTheSeat": {
+     "what": "the streaks as the player sees them (lead's B2541 (3)), told beside the bound reading and with no bar: Vince as the page holds him at rest turned to the seat (holes.mjs, the game's bone turn yawDeg -30, neckShare 0.4, the page's rest face of hairline_px.json), the lens at the seat's place 0,1.2,0.9 aimed at -0.83,1.285,0.0. The head's points as the page held them are drawn again through that lens into the px grid of a picture pxOfAPicture px wide and high with the upright angle over its height; each px whose nearest triangle is one the row reads is judged at the place its middle sees as the row judges a place. Counted: the px that are a streak in a stretched triangle; beside them all streak px and the px under the hairline that show. 70 degrees upright is the seat at 1x, 26.3 at 3x, 13.3 at 6x (lead's B1821). At 13.3 degrees the hairline stands over the picture's upper edge with this aim: the count is of the lens' own px grid, and how many of the px lie inside the frame is said.",
+     "pxOfAPicture": [
+      1920,
+      1080
+     ],
+     "lens": {
+      "placeM": [
+       0,
+       1.2,
+       0.9
+      ],
+      "aimM": [
+       -0.83,
+       1.285,
+       0
+      ]
+     },
+     "gameTurn": {
+      "root": "vince.built",
+      "rootsUprightInTheRoom": [
+       0,
+       1,
+       0
+      ],
+      "headYawInTheRoomDeg": -30,
+      "headTurnDeg": 30
+     },
+     "face": "rest",
+     "views": {
+      "at70": {
+       "uprightDeg": 70,
+       "mmAPxAtTheHairline": 1.468,
+       "pxUnderTheHairlineThatShow": 453,
+       "streakPx": 53,
+       "streakPxInStretchedTriangles": 48,
+       "ofThoseInsideThePicturesFrame": 48,
+       "joinedBodies": 11,
+       "largestJoinedBodyPx": 10,
+       "pxColumnsWithAStreakPx": 39,
+       "tallestRunInOneColumnPx": 2
+      },
+      "at26p3": {
+       "uprightDeg": 26.3,
+       "mmAPxAtTheHairline": 0.49,
+       "pxUnderTheHairlineThatShow": 4013,
+       "streakPx": 452,
+       "streakPxInStretchedTriangles": 405,
+       "ofThoseInsideThePicturesFrame": 405,
+       "joinedBodies": 13,
+       "largestJoinedBodyPx": 106,
+       "pxColumnsWithAStreakPx": 144,
+       "tallestRunInOneColumnPx": 7
+      },
+      "at13p3": {
+       "uprightDeg": 13.3,
+       "mmAPxAtTheHairline": 0.244,
+       "pxUnderTheHairlineThatShow": 16149,
+       "streakPx": 1791,
+       "streakPxInStretchedTriangles": 1611,
+       "ofThoseInsideThePicturesFrame": 0,
+       "joinedBodies": 13,
+       "largestJoinedBodyPx": 538,
+       "pxColumnsWithAStreakPx": 307,
+       "tallestRunInOneColumnPx": 13
+      }
+     }
+    }
+   }
+  },
+  "rough": {
+   "placesRead": 1740001,
+   "underTheHairline": {
+    "places": 94188,
+    "areaMm2": 2125.4,
+    "theBuildsToneLum": -1.82
+   },
+   "streakMm2InStretchedTriangles": 257.31,
+   "stretchedTrianglesWithHalfAMm2OrMore": 33,
+   "bar": 10.0,
+   "met": false,
+   "noBar": {
+    "streakMm2": 596.52,
+    "streakShareOfTheBand": 0.2807,
+    "streakMm2InTheOtherTriangles": 339.2,
+    "otherTrianglesWithHalfAMm2OrMore": 24,
+    "placesBeyondReachOfHisSurfaceMm2": 827.6,
+    "trianglesWithHalfAMm2OrMore": 57,
+    "trianglesWithAnyStreak": 69,
+    "theTrianglesWithTheMost": [
+     {
+      "triangle": 5860,
+      "streakMm2": 79.21,
+      "areaMm2": 224.72,
+      "longestSideMm": 28.66,
+      "texelsAMmMostAndLeast": [
+       1.37,
+       1.37
+      ],
+      "stretched": false,
+      "middleMm": [
+       -55.8,
+       127.4,
+       -10.7
+      ]
+     },
+     {
+      "triangle": 5848,
+      "streakMm2": 59.48,
+      "areaMm2": 173.78,
+      "longestSideMm": 26.75,
+      "texelsAMmMostAndLeast": [
+       2.21,
+       0.05
+      ],
+      "stretched": true,
+      "middleMm": [
+       43.8,
+       125.1,
+       0.9
+      ]
+     },
+     {
+      "triangle": 5770,
+      "streakMm2": 55.8,
+      "areaMm2": 116.68,
+      "longestSideMm": 21.07,
+      "texelsAMmMostAndLeast": [
+       1.36,
+       1.35
+      ],
+      "stretched": false,
+      "middleMm": [
+       13.2,
+       111.1,
+       23.3
+      ]
+     },
+     {
+      "triangle": 5817,
+      "streakMm2": 46.65,
+      "areaMm2": 190.22,
+      "longestSideMm": 33.12,
+      "texelsAMmMostAndLeast": [
+       1.37,
+       1.37
+      ],
+      "stretched": false,
+      "middleMm": [
+       -49.5,
+       126.5,
+       -1.9
+      ]
+     },
+     {
+      "triangle": 5798,
+      "streakMm2": 31.14,
+      "areaMm2": 98.56,
+      "longestSideMm": 29.65,
+      "texelsAMmMostAndLeast": [
+       1.36,
+       1.36
+      ],
+      "stretched": false,
+      "middleMm": [
+       25.6,
+       118.1,
+       18.1
+      ]
+     },
+     {
+      "triangle": 5872,
+      "streakMm2": 26.29,
+      "areaMm2": 215.87,
+      "longestSideMm": 32.6,
+      "texelsAMmMostAndLeast": [
+       2.15,
+       0.14
+      ],
+      "stretched": true,
+      "middleMm": [
+       53.0,
+       128.7,
+       -10.4
+      ]
+     },
+     {
+      "triangle": 5766,
+      "streakMm2": 19.69,
+      "areaMm2": 59.65,
+      "longestSideMm": 19.94,
+      "texelsAMmMostAndLeast": [
+       1.4,
+       1.35
+      ],
+      "stretched": false,
+      "middleMm": [
+       2.2,
+       109.9,
+       24.7
+      ]
+     },
+     {
+      "triangle": 1719,
+      "streakMm2": 17.53,
+      "areaMm2": 48.33,
+      "longestSideMm": 14.84,
+      "texelsAMmMostAndLeast": [
+       2.2,
+       0.13
+      ],
+      "stretched": true,
+      "middleMm": [
+       12.5,
+       110.9,
+       21.2
+      ]
+     },
+     {
+      "triangle": 5806,
+      "streakMm2": 15.65,
+      "areaMm2": 78.94,
+      "longestSideMm": 17.66,
+      "texelsAMmMostAndLeast": [
+       2.31,
+       0.14
+      ],
+      "stretched": true,
+      "middleMm": [
+       36.1,
+       120.0,
+       8.4
+      ]
+     },
+     {
+      "triangle": 4982,
+      "streakMm2": 14.86,
+      "areaMm2": 90.28,
+      "longestSideMm": 19.12,
+      "texelsAMmMostAndLeast": [
+       1.41,
+       1.34
+      ],
+      "stretched": false,
+      "middleMm": [
+       -21.5,
+       114.9,
+       21.3
+      ]
+     },
+     {
+      "triangle": 5802,
+      "streakMm2": 14.77,
+      "areaMm2": 73.74,
+      "longestSideMm": 20.61,
+      "texelsAMmMostAndLeast": [
+       1.84,
+       0.16
+      ],
+      "stretched": true,
+      "middleMm": [
+       31.7,
+       118.0,
+       12.4
+      ]
+     },
+     {
+      "triangle": 5785,
+      "streakMm2": 13.78,
+      "areaMm2": 127.93,
+      "longestSideMm": 27.82,
+      "texelsAMmMostAndLeast": [
+       1.36,
+       1.35
+      ],
+      "stretched": false,
+      "middleMm": [
+       -31.2,
+       120.1,
+       16.8
+      ]
+     }
+    ],
+    "streakMm2ByDarkerThan": {
+     "20": 684.05,
+     "30": 596.52,
+     "45": 463.32,
+     "60": 346.98
+    },
+    "streakMm2ByHisRightAndHisLeft": [
+     253.97,
+     342.55
+    ],
+    "inHisHair": {
+     "places": 136790,
+     "areaMm2": 2684.5,
+     "theBuildsToneLum": 0.29,
+     "paleMm2": 290.33
+    },
+    "fromTheSeat": {
+     "what": "the streaks as the player sees them (lead's B2541 (3)), told beside the bound reading and with no bar: Vince as the page holds him at rest turned to the seat (holes.mjs, the game's bone turn yawDeg -30, neckShare 0.4, the page's rest face of hairline_px.json), the lens at the seat's place 0,1.2,0.9 aimed at -0.83,1.285,0.0. The head's points as the page held them are drawn again through that lens into the px grid of a picture pxOfAPicture px wide and high with the upright angle over its height; each px whose nearest triangle is one the row reads is judged at the place its middle sees as the row judges a place. Counted: the px that are a streak in a stretched triangle; beside them all streak px and the px under the hairline that show. 70 degrees upright is the seat at 1x, 26.3 at 3x, 13.3 at 6x (lead's B1821). At 13.3 degrees the hairline stands over the picture's upper edge with this aim: the count is of the lens' own px grid, and how many of the px lie inside the frame is said.",
+     "pxOfAPicture": [
+      1920,
+      1080
+     ],
+     "lens": {
+      "placeM": [
+       0,
+       1.2,
+       0.9
+      ],
+      "aimM": [
+       -0.83,
+       1.285,
+       0
+      ]
+     },
+     "gameTurn": {
+      "root": "vince.built",
+      "rootsUprightInTheRoom": [
+       0,
+       1,
+       0
+      ],
+      "headYawInTheRoomDeg": -30,
+      "headTurnDeg": 30
+     },
+     "face": "rest",
+     "views": {
+      "at70": {
+       "uprightDeg": 70,
+       "mmAPxAtTheHairline": 1.468,
+       "pxUnderTheHairlineThatShow": 402,
+       "streakPx": 60,
+       "streakPxInStretchedTriangles": 12,
+       "ofThoseInsideThePicturesFrame": 12,
+       "joinedBodies": 6,
+       "largestJoinedBodyPx": 3,
+       "pxColumnsWithAStreakPx": 11,
+       "tallestRunInOneColumnPx": 2
+      },
+      "at26p3": {
+       "uprightDeg": 26.3,
+       "mmAPxAtTheHairline": 0.49,
+       "pxUnderTheHairlineThatShow": 3679,
+       "streakPx": 557,
+       "streakPxInStretchedTriangles": 101,
+       "ofThoseInsideThePicturesFrame": 101,
+       "joinedBodies": 7,
+       "largestJoinedBodyPx": 55,
+       "pxColumnsWithAStreakPx": 38,
+       "tallestRunInOneColumnPx": 5
+      },
+      "at13p3": {
+       "uprightDeg": 13.3,
+       "mmAPxAtTheHairline": 0.244,
+       "pxUnderTheHairlineThatShow": 14780,
+       "streakPx": 2244,
+       "streakPxInStretchedTriangles": 405,
+       "ofThoseInsideThePicturesFrame": 0,
+       "joinedBodies": 17,
+       "largestJoinedBodyPx": 201,
+       "pxColumnsWithAStreakPx": 79,
+       "tallestRunInOneColumnPx": 9
+      }
+     }
+    }
+   }
+  }
+ },
+ "notMet": [
+  "film: 271.66 mm2 of streak under the hairline in 71 stretched triangles, bar 10.0",
+  "rough: 257.31 mm2 of streak under the hairline in 33 stretched triangles, bar 10.0"
+ ],
+ "theHeadsCommitDrawnOn": "06199b4e5f4381e22c0ea5642d7374509c2456ea",
+ "ranThrough": "bash pipeline/heads/vince/tripo/hairline_streaks_seat.sh <game worktree> <folder with the pair> <Brandon's file> <out json> <work dir>"
+}

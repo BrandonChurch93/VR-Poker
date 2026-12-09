@@ -1,0 +1,29 @@
+REPORT 156 (Vince's head's builder) — B3009 (1) and trial d, 01:33 UTC. Branch agent/head-vince.
+No pair is named: 85191cf9's stays the named one (film 94558afb, rough f12b7c71, in pipeline/heads/vince/tripo/built/); the old head stays in public/assets/men (film 4810ec7f, rough b0ede468). Spare 9,424 B on every film file below (9,990,576 B, 28,273 points); rough 3,540,812 B, 7,981 points. No head file in git changed. Gate (tsc, faces' tests) NOT RUN: nothing is named.
+Code commits (full): 5d0e666d4e3a1aed300cfbde8a396c137aa6b95f (row lip_shade_row.sh 1,822 B and .py 6,643 B, new); d4972071d53d422d79ca42e055a9c4da9ba4161f (lip_shade.py 4,305 -> 4,867 B: the line's own points keep their colour; tripo.json 74,448 -> 74,529 B, a note alone); 31cc6566d9c702ac84ff2d24cbb3df7651eadda9 (lip_shade.py 4,867 -> 5,523 B: a trial's numbers as a fourth word, and a tier's own keep, off unless named; lot_sheet_far.py new, 4,681 B). Earlier 878365e3f556d8920603ec532fe8959ed6f04142 (lip_band.py 6,072 -> 7,244 B, lip_band_apply.py 4,273 -> 4,438 B: the wall's fall, off unless the step names it).
+Proof commit: NOT YET MADE. The drawing chain is still running from 31cc6566 and I write nothing into the tree beside it; the records and pictures below are attached and go into one proofs commit when it ends (about 01:45 UTC).
+
+(1) lip_shade.py's row (bars: 0 px changed outside the two corner boxes and the strip over the upper row; 0 of the line's own points changed). All MEASURED on the laugh's still, own inside, pair of the shelf at share 2.
+- row "a", red first, old tool, from 5d0e666d: film 0 px outside, 327 of 424 line's points changed; rough 20 px outside (10 by more than 8 levels), 57 of 73. NOT MET.
+- row "b", line's points kept, from d4972071: film 0 px, 0 of 424; rough 14 px outside (8 by more than 8) inside px x 705-716, y 530-549, 0 of 73. NOT MET on rough.
+- row "c", from 31cc6566, with rough alone also keeping the points whose jawOpen move goes down by more than 25 mm (9 points: the lower lip's own wall out to the corners): film 0 px, 0 of 424; rough 0 px, 0 of 73. MET, both tiers. That number is still a trial's word, not yet in tripo.json; it goes in with the next code commit unless you rule otherwise.
+What the mend moves (laugh's still, lit px of my skin over Lum 60, order: under the lower row, left corner, right corner, over the upper row; bars 0; corners' trial bars under 100 film, under 60 rough):
+- old tool (as read in m82): film 21, 105, 146, 5; rough 35, 130, 247, 10.
+- line's points kept (b): film 21, 340, 273, 52; rough 35, 216, 264, 11.
+- with rough's keep (c): film the same file as b (blob a748185e); rough's count is being drawn now: UNKNOWN.
+So keeping the line's own points takes back most of what the shade did in the corners on film (105 -> 340, 146 -> 273) and over the upper row (5 -> 52). The corners' trial bars are NOT MET by more than before. Unshaded pair's counts on my own inside: UNKNOWN (not drawn).
+Far frame (seed 2, tick 3,998, D5.08) on b: band film 13, rough 0; 70 degrees: 0, empty; over the upper row film 7 (was 6), rough 16 (was 12); corners 0 and 0.
+
+Trial d (share 2 + the wall behind the first ring falling toward the hollow by places: slope 1.0, most 5 mm, whole at 6 mm, none at 12 mm behind the shelf's front edge; old shade; drawn from 878365e3; film f3725844, rough ca55a11d; 59 film points' and 16 rough points' jawOpen move differ from share 2's):
+- far frame band: film 13 (unchanged), rough 0. Over the upper row film 6, rough 12 (unchanged).
+- laugh's still: film 14, 105, 146, 5 (under the lower row 21 -> 14); rough 2, 130, 247, 10 (35 -> 2).
+- opening: film 109 px on 306 (unchanged); rough 110 on 294 (1 px deeper, column 646). Rest: 0 px differ, both tiers.
+Trial e (d's places + the wall's vertex colour at the lower middle on film, none on the line's points; mended shade; rough's keep as in c; film c145bb6f, rough e7bee525; from 31cc6566): laugh's still film 14, 335, 272, 52; rough 2, 216, 381, 11; opening film 109 on 306, rough 110 on 294. So on the laugh's still the wall's colour adds nothing under the lower row over d's places (14 and 14). Its far frame is being drawn: UNKNOWN until then. One thing to say plainly: the wall's colour at the lower middle changes px under the lower row, which the row counts as outside its three boxes, so the row as written will read red on e; I will give you the count.
+Rough's keep costs the right corner on rough: 264 (b) -> 381 (e, same shade as c there).
+
+B3009 (2), rough's speechAa 3,991 against 2,855: I had named no default. Road taken: the rest places of the upper fold's points on rough alone (29 points, most 3.72 mm up, where they stand under the rim in viseme_aa at 1). It changes no shape's move, no count and not lip_sides.json; more lift inside the shape is shut by the tear rule, new points would change the count, lowering the rim narrows the mouth. Scratch pair made; px NOT YET COUNTED (the render slots are full); the row stays red. Nothing asked of the mouth piece's fit.
+
+Sheet by lot (B3023): the base's rough with row c's shade must be drawn first (its film stills exist). The chain ends about 01:45 UTC, so the sheet reaches you a few minutes after 01:45, not by it. Base on the sheet = share 2 with the mended shade (c); trial = e unless its far frame reads worse than d's.
+
+Three things that differ most from the sheet, in my eyes (worst first): 1. both corners carry a wide lit red wall (film 340 and 273 px over Lum 60), where F2's corners are dark; 2. the opening is deeper for its width than F2's (your count in B2964: 164 px on 545 against the copy's 81 on 460; my opening_px reads 109 on 306, another measure) with the lower row low inside it; 3. a red strip shows between the upper lip's edge and the tooth tops (52 px film).
+Disk: 1,266 MB free at 01:27 UTC. Next: far frame of e, base's rough, proofs commit, the sheet, then rough's speechAa count.

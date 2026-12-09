@@ -1,0 +1,93 @@
+{
+ "what": "Every number that went through far_band_row.py, read again with the tree's reader (lead's B3533 (3): after the reader's colour fault is mended, read again every number that went through it and say which changed and by how much). The stills are the ones the record names (the far frame, or its list of stills with their own paths under the work); nothing is drawn. A fourth word names the skin's paint for a record whose stills were painted by holes.mjs and that names none. Written out: for each still and tier every number before and after, and the list of the ones that changed with the amount. No bar: a print. Writes \"zero +changes\" only when git status is empty.",
+ "commit": "9281633bc5a0e60673699341177f46f0fb3fb5be",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "theRecordReadAgain": {
+  "file": "far_band_row.107e97b9.w.record.json",
+  "itsCommit": "107e97b9b80334c98ff26e8584eb68664150e1bc",
+  "itsChanges": "zero +changes",
+  "pair": {
+   "film": {
+    "blob": "46bc3d4f2dbb1e3cc9ae5dffe5ce627e9a45913a",
+    "bytes": 9990576
+   },
+   "rough": {
+    "blob": "4ba5290a5fb8c4de73be66a9f1e9794781969650",
+    "bytes": 3540812
+   }
+  }
+ },
+ "theReader": {
+  "blob": "455bd8c74df137d84846815deb9ec48f7df6047a"
+ },
+ "rows": {
+  "theFarFrame": {
+   "film": {
+    "before": {
+     "columnsWithTheUpperRow": 96,
+     "columnsRead": 96,
+     "columnsThatHoldPxOfTheHeadsOwn": 85,
+     "theHeadsOwnPx": 541,
+     "tallMeanPx": 6.36,
+     "tallGreatestPx": 11,
+     "theTeethsOwnHeightInThoseColumnsMeanPx": 11.68,
+     "columnsThatHoldPxOfTheFirstMouthsPieces": 21,
+     "mixedPx": 72,
+     "pxByPart.theHeadsSkinBehindTheLips": 110,
+     "pxByPart.theHeadsSkinBeforeTheLine": 431,
+     "pxByPart.gums": 21,
+     "pxByPart.mixed": 72
+    },
+    "after": {
+     "columnsWithTheUpperRow": 96,
+     "columnsRead": 96,
+     "columnsThatHoldPxOfTheHeadsOwn": 85,
+     "theHeadsOwnPx": 541,
+     "tallMeanPx": 6.36,
+     "tallGreatestPx": 11,
+     "theTeethsOwnHeightInThoseColumnsMeanPx": 11.68,
+     "columnsThatHoldPxOfTheFirstMouthsPieces": 21,
+     "mixedPx": 72,
+     "pxByPart.theHeadsSkinBehindTheLips": 110,
+     "pxByPart.theHeadsSkinBeforeTheLine": 431,
+     "pxByPart.gums": 21,
+     "pxByPart.mixed": 72
+    },
+    "changed": {}
+   },
+   "rough": {
+    "before": {
+     "columnsWithTheUpperRow": 85,
+     "columnsRead": 85,
+     "columnsThatHoldPxOfTheHeadsOwn": 85,
+     "theHeadsOwnPx": 542,
+     "tallMeanPx": 6.38,
+     "tallGreatestPx": 11,
+     "theTeethsOwnHeightInThoseColumnsMeanPx": 7.02,
+     "columnsThatHoldPxOfTheFirstMouthsPieces": 22,
+     "mixedPx": 199,
+     "pxByPart.mixed": 199,
+     "pxByPart.theHeadsSkinBehindTheLips": 542,
+     "pxByPart.gums": 22
+    },
+    "after": {
+     "columnsWithTheUpperRow": 85,
+     "columnsRead": 85,
+     "columnsThatHoldPxOfTheHeadsOwn": 85,
+     "theHeadsOwnPx": 542,
+     "tallMeanPx": 6.38,
+     "tallGreatestPx": 11,
+     "theTeethsOwnHeightInThoseColumnsMeanPx": 7.02,
+     "columnsThatHoldPxOfTheFirstMouthsPieces": 22,
+     "mixedPx": 199,
+     "pxByPart.mixed": 199,
+     "pxByPart.theHeadsSkinBehindTheLips": 542,
+     "pxByPart.gums": 22
+    },
+    "changed": {}
+   }
+  }
+ },
+ "changed": []
+}

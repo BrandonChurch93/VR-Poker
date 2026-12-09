@@ -8,7 +8,7 @@ import type { ManName } from "../game/events";
 import { roughHeadCastsNone } from "./headcast";
 import { applyStrandTile } from "./strand-tile";
 import { HEAD_NUMBERS_STATED } from "./live";
-import { OWN_THING, PARTS, headNumbersOf, rideMOf, rideOf } from "./names";
+import { OWN_POSE, OWN_THING, PARTS, headNumbersOf, rideMOf, rideOf } from "./names";
 import type { Face, HeadNumbers } from "./types";
 import headsOwn from "./heads.own.json";
 
@@ -82,6 +82,61 @@ export const headOf = (man: ManName, set: "film" | "rough", root: THREE.Object3D
   const eyeOwn = eyeOwnDegreesOf(man, set);
   // The own thing, by the name of its node. Its ride comes from the file (`extras.rideM` of that node) or not at all.
   const thing = OWN_THING[man] ? root.getObjectByName(OWN_THING[man]!) ?? null : null;
+  if (thing && OWN_POSE[man]) {
+    const pose = OWN_POSE[man]!;
+    thing.position.set(
+      thing.position.x + pose.offsetM[0],
+      thing.position.y + pose.offsetM[1],
+      thing.position.z + pose.offsetM[2]
+    );
+    thing.rotateZ(pose.turnZRad);
+    if (pose.taperInner && (thing as THREE.Mesh).isMesh) {
+      const mesh = thing as THREE.Mesh;
+      const posAttr = mesh.geometry?.attributes?.position;
+      if (posAttr && posAttr.count > 0) {
+        const { axis, tipScale, ring1SlideM } = pose.taperInner;
+        const [ax, ay, az] = axis;
+        const arr = posAttr.array as Float32Array;
+        const n = posAttr.count;
+        const projs = new Float32Array(n);
+        let sMin = Infinity;
+        for (let i = 0; i < n; i++) {
+          const p = arr[i * 3] * ax + arr[i * 3 + 1] * ay + arr[i * 3 + 2] * az;
+          projs[i] = p;
+          if (p < sMin) sMin = p;
+        }
+        let cx = 0, cy = 0, cz = 0, cnt = 0;
+        for (let i = 0; i < n; i++) {
+          const s = projs[i] - sMin;
+          if (s >= -0.001 && s < 0.0005) {
+            cx += arr[i * 3];
+            cy += arr[i * 3 + 1];
+            cz += arr[i * 3 + 2];
+            cnt++;
+          }
+        }
+        if (cnt > 0) {
+          cx /= cnt;
+          cy /= cnt;
+          cz /= cnt;
+          for (let i = 0; i < n; i++) {
+            const s = projs[i] - sMin;
+            if (s < 0.0005) {
+              arr[i * 3] = cx + (arr[i * 3] - cx) * tipScale;
+              arr[i * 3 + 1] = cy + (arr[i * 3 + 1] - cy) * tipScale;
+              arr[i * 3 + 2] = cz + (arr[i * 3 + 2] - cz) * tipScale;
+            } else if (s < 0.005) {
+              arr[i * 3] += ax * ring1SlideM;
+              arr[i * 3 + 1] += ay * ring1SlideM;
+              arr[i * 3 + 2] += az * ring1SlideM;
+            }
+          }
+          posAttr.needsUpdate = true;
+          mesh.geometry.computeVertexNormals();
+        }
+      }
+    }
+  }
   return {
     man,
     set,

@@ -1,0 +1,196 @@
+From a618769cd6f2e14696520db86f47332526165ad9 Mon Sep 17 00:00:00 2001
+From: Brandon Church <200545962+BrandonChurch93@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 09:07:36 +0000
+Subject: [PATCH] TRIAL (B3179 (3), not named to the joiner): a hand closed at
+ Sal's mouth as drawn takes hold of his cigar: hands.grab.cigar.sal, and no
+ pat
+
+A trial by the lead's B3179 (3), Dec 7, 2026; not named to the joiner.
+grabsHeard hears a closing with the real wrist within HAND_LENGTH_M (0.2 m)
+of world.men.Sal.headDrawn.mouth, where no man's glass is nearer, as
+hands.grab.cigar.sal. A slow hand at rest by the cigar waits
+CIGAR_WAIT_SECONDS (0.5, a number of the shop's, its reason beside it; no bar
+of the lead's) before it is named, so a closing is one act.
+
+tests/shop.by-hands.test.ts, the rows at Sal's mouth as drawn, each seen
+failing first:
+(a) a hand closed there: hands.grab.cigar.sal once and no pat.
+    Red 8:57 PM MT before the shop heard the cigar: hands.pat.sal alone.
+    Red 9:32 PM MT with the wait at 0: hands.pat.sal, hands.grab.cigar.sal.
+(b) an open hand resting there 60 ticks: hands.pat.sal once while it still
+    rests there, and nothing as it leaves.
+    Red 9:33 PM MT with the wait at 1.5: nothing while it rested,
+    hands.pat.sal as it left.
+The file after (9:36 PM MT): 54 passed + 9 expected fail of 63, 42.1 s. The
+marks of the file go ten to nine: Sal's cigar is no longer among the rows of
+B2842 that the world names no place for. tsc exit 0.
+
+Known gap, not mended here: Sal's second's mouth point stays at his mouth
+while the cigar is in his hand.
+
+Co-authored-by: Perplexity <noreply@perplexity.ai>
+---
+ src/shop/hears.ts           | 53 +++++++++++++++++++++++++++++++++++--
+ tests/shop.by-hands.test.ts | 33 +++++++++++++++++++++--
+ 2 files changed, 82 insertions(+), 4 deletions(-)
+
+diff --git a/src/shop/hears.ts b/src/shop/hears.ts
+index bf0d36af6..145c1988d 100644
+--- a/src/shop/hears.ts
++++ b/src/shop/hears.ts
+@@ -123,6 +123,8 @@ interface DrawnHead {
+   p: Vec3;
+   q: readonly [number, number, number, number];
+   halfM: Vec3;
++  /** His mouth as drawn, where the near end of his cigar sits (Sal's second's B3051); a man may give none. */
++  mouth?: Vec3;
+ }
+ /**
+  * THE LEAN'S BOUND, metres (the lead's B3240 (1), Dec 7, 2026): the furthest the middle of a man's head as drawn is
+@@ -229,6 +231,8 @@ export interface WorkMemory {
+   speedWas: Record<HandSide, number>;
+   /** The man a slow hand has landed on and not yet come to rest on: the act is named where it rests. */
+   slowOn: Record<HandSide, ManName | null>;
++  /** The tick a slow hand came to rest by Sal's cigar and began to wait for its fingers to close (CIGAR_WAIT_SECONDS). */
++  cigarWaitFrom: Record<HandSide, number | null>;
+   /** What each hand held on the last tick, and the tick each man's thing was last heard taken hold of, by thing id. */
+   heldWas: Record<HandSide, string | null>;
+   grabbedAt: Map<string, number>;
+@@ -244,6 +248,7 @@ export const newWorkMemory = (): WorkMemory => ({
+   touchEndedAt: { left: -1e9, right: -1e9 },
+   speedWas: { left: 0, right: 0 },
+   slowOn: { left: null, right: null },
++  cigarWaitFrom: { left: null, right: null },
+   heldWas: { left: null, right: null },
+   grabbedAt: new Map(),
+ });
+@@ -522,6 +527,29 @@ export const CLIPPERS_CUT_REACH_M = HEAD_TOUCH_M + CLIPPERS_BLADE_M;
+ export const REST_HAND_MPS = 0.1;
+ /** A hand that let a thing go is not heard on a man for this long after, seconds: the follow-through of a throw is not a pat. */
+ export const FOLLOW_THROUGH_SECONDS = 1;
++/**
++ * A slow hand at rest on Sal within HAND_LENGTH_M of his mouth as drawn is not named for this long, seconds: if its
++ * fingers close meanwhile it has taken hold of his cigar, and that is the one act heard (hands.grab.cigar.sal and
++ * no pat). If they do not, it is named as any hand at rest, this much later, while it still rests there.
++ * A TRIAL (the lead's B3179 (3), Dec 7, 2026): a number of the shop's and no bar of the lead's; Brandon's own
++ * hands try it at Review stop 3. THE REASON FOR 0.5: it must be over 0 and under the time a hand stays.
++ *   - at 0 the closing was heard as two acts, hands.pat.sal then hands.grab.cigar.sal (seen 9:32 PM MT): the hand
++ *     comes to rest a tick before the shop hears its fingers closed;
++ *   - at 1.5 an open hand that rested there one second was not named until it left (seen 9:33 PM MT);
++ *   - 0.5 is TOUCH_AGAIN_SECONDS, the shop's one other half second on a man. UNKNOWN: how long a headset hand
++ *     takes to close once it has come to rest; the rows close the fingers on the tick the wrist arrives.
++ * Before the shop heard the cigar at all (8:57 PM MT) a hand led to world.men.Sal.headDrawn.mouth and closed there
++ * was heard as hands.pat.sal alone. The rows: tests/shop.by-hands.test.ts, "Sal's mouth as drawn".
++ */
++export const CIGAR_WAIT_SECONDS = 0.5;
++/** Is this place within a hand's length of Sal's mouth as drawn? Asks for his head as drawn only near him. */
++const bySalsCigar = (world: Readonly<World>, at: Vec3): boolean => {
++  const drawn = drawnHeadOf(world, "Sal", at);
++  if (drawn === null || drawn === FAR) return false;
++  const mouth = drawn.mouth;
++  return isPlace(mouth) && dist(at, mouth) <= HAND_LENGTH_M;
++};
++
+ /** A hand that came off a man is not heard on a man again for this long, seconds: one landing is one act. */
+ export const TOUCH_AGAIN_SECONDS = 0.5;
+ 
+@@ -572,8 +600,16 @@ export const touchesHeard = (world: Readonly<World>, inputs: Readonly<Inputs> |
+     }
+     const waits = mem.slowOn[side];
+     if (waits !== null && isPlace(real) && (man === null || speed <= REST_HAND_MPS)) {
+-      out.push(slow(waits, real));
+-      mem.slowOn[side] = null;
++      // At rest by Sal's cigar: the hand waits CIGAR_WAIT_SECONDS for its fingers to close (grabsHeard) before it
++      // is named as a hand at rest.
++      const byCigar = waits === "Sal" && man === "Sal" && bySalsCigar(world, real);
++      if (byCigar && mem.cigarWaitFrom[side] === null) mem.cigarWaitFrom[side] = tick;
++      const from = mem.cigarWaitFrom[side];
++      if (!(byCigar && from !== null && tick - from < CIGAR_WAIT_SECONDS * tickHz)) {
++        out.push(slow(waits, real));
++        mem.slowOn[side] = null;
++        mem.cigarWaitFrom[side] = null;
++      }
+     }
+     if (man === null && mem.touching[side] !== null) mem.touchEndedAt[side] = tick;
+     mem.touching[side] = man;
+@@ -618,6 +654,19 @@ export const grabsHeard = (world: Readonly<World>, tick: number, tickHz: number,
+         }
+       }
+       if (best) hear(best, mansGlass(best)!);
++      else {
++        // No glass of a man's in the hand's length: his cigar, where his mouth is drawn (Sal alone gives one). The
++        // place of the hand is its real wrist, as for a hand on his head (the clay hand is held back at a man).
++        const real = world.hands?.more?.[side]?.real?.p;
++        if (bySalsCigar(world, isPlace(real) ? real : st.wrist.p)) {
++          const last = mem.grabbedAt.get("cigar.Sal");
++          mem.grabbedAt.set("cigar.Sal", tick);
++          if (last === undefined || tick - last >= TOUCH_AGAIN_SECONDS * tickHz) out.push({ kind: "grab", man: "Sal", thing: "cigar" });
++          // The one act is the hold of his cigar: the hand at rest that waited for it is not named.
++          mem.slowOn[side] = null;
++          mem.cigarWaitFrom[side] = null;
++        }
++      }
+     }
+     mem.heldWas[side] = holds;
+   }
+diff --git a/tests/shop.by-hands.test.ts b/tests/shop.by-hands.test.ts
+index aac29eab6..5bc6de23c 100644
+--- a/tests/shop.by-hands.test.ts
++++ b/tests/shop.by-hands.test.ts
+@@ -759,7 +759,9 @@ describe("a bare hand on a man is placed by the built man's own head, not by the
+ });
+ 
+ describe("the hand closes on a thing a man wears or has in his mouth (kit/13-SHOP.md, section 6: \"Takes hold of a man's own things: cigar, toothpick, chain\"; script/shop_events.json: hands.jacket.vince; the lead's B2842, 4)", () => {
+-  // None of the four is a thing of world.things, and the world names no place for any of them: a man's row gives
++  // SAL'S CIGAR is no longer among them (Dec 7, 2026): Sal's second gives his mouth as drawn, world.men.Sal.headDrawn
++  // .mouth (B3051), and the shop hears a hand closed within HAND_LENGTH_M of it; its rows stand after these three.
++  // None of the three (four, with Sal's cigar, when this was written) is a thing of world.things, and the world names no place for any of them: a man's row gives
+   // the middle of his head, his mouth and his two hands (src/core/world.ts, head, mouth, handL, handR), the mouth
+   // within 0.35 m while he idles. The places below are this file's own stand-ins, read from that row alone (the
+   // lead's B2911, 3: from the built head, not the table's eyes): the cigar and the toothpick at his mouth, the
+@@ -767,7 +769,6 @@ describe("the hand closes on a thing a man wears or has in his mouth (kit/13-SHO
+   // by bone. (Sal's row stands 0.19 m off his head as drawn, the lead's B2932: tests/shop.drawnhead.test.ts.) The right wrist is led there in 50 ticks, the hand
+   // closes for 40 ticks, opens and goes back.
+   const rows: readonly [string, Man, (w: World) => Vec3, string][] = [
+-    ["Sal's cigar", "Sal", (w) => { const m = w.men.Sal.mouth ?? eyesOf(w, "Sal"); return [m[0], m[1], m[2] + 0.05]; }, "hands.grab.cigar.sal"],
+     ["Vince's toothpick", "Vince", (w) => { const m = w.men.Vince.mouth ?? eyesOf(w, "Vince"); return [m[0] + 0.04, m[1], m[2]]; }, "hands.grab.toothpick.vince"],
+     ["Donnie's chain", "Donnie", (w) => { const h = w.men.Donnie.head ?? eyesOf(w, "Donnie"); return [h[0] - 0.08, h[1] - 0.3, h[2]]; }, "hands.grab.chain.donnie"],
+     ["Vince's jacket", "Vince", (w) => { const h = w.men.Vince.head ?? eyesOf(w, "Vince"); return [h[0] + 0.1, h[1] - 0.45, h[2]]; }, "hands.jacket.vince"],
+@@ -785,6 +786,34 @@ describe("the hand closes on a thing a man wears or has in his mouth (kit/13-SHO
+       `the hand closed at (${to.map((v) => v.toFixed(2)).join(", ")}) on ${man} is to raise ${event} once. The hands held the clay hand back on ${got.heldBack} ticks; the shop heard: ${got.heard.join(", ") || "nothing"}`,
+     ).toEqual([event]);
+   });
++
++  // Sal's cigar, at his mouth as drawn (the point itself, as Sal's second gave it; no stand-in of this file's).
++  // (a) of the lead's B3179 (3): a closing at his mouth is heard as the grab once, and not as a pat then a grab.
++  // RED Dec 7, 2026, 8:57 PM MT, before the shop heard it: "the shop heard: hands.pat.sal" and no grab. RED again
++  // 9:32 PM MT with the shop hearing it and the wait (CIGAR_WAIT_SECONDS) at 0: "hands.pat.sal, hands.grab.cigar.sal".
++  const mouthDrawn = (w: World): Vec3 => { const m = w.men.Sal.headDrawn!.mouth!; return [m[0], m[1], m[2]]; };
++  it("the hand closes on Sal's cigar, at his mouth as drawn (world.men.Sal.headDrawn.mouth): the shop raises hands.grab.cigar.sal once, and no pat of that hand", () => {
++    const n = nightByHands(null);
++    n.night.engine.step(30);
++    const to = mouthDrawn(n.world);
++    n.leadAndClose("right", to, 50, 40);
++    const got = play(n, 2 * 50 + 40 + 120, null, "right");
++    expect(got.heard.filter(onAMan), `the hand closed at (${to.map((v) => v.toFixed(2)).join(", ")}), Sal's mouth as drawn. The hands held the clay hand back on ${got.heldBack} ticks; the shop heard: ${got.heard.join(", ") || "nothing"}`).toEqual(["hands.grab.cigar.sal"]);
++  });
++  // (b) of the lead's B3179 (3). The wait by his cigar (CIGAR_WAIT_SECONDS) must not swallow the open hand's pat nor
++  // hold it until the hand leaves. RED Dec 7, 2026, 9:33 PM MT with the wait at 1.5 s: nothing heard while it rested, hands.pat.sal as it left.
++  it("an open hand led to Sal's mouth as drawn that rests there 60 ticks and does not close: hands.pat.sal once WHILE IT STILL RESTS THERE, no grab, and nothing more as it leaves", () => {
++    const n = nightByHands(null);
++    n.night.engine.step(30);
++    const to = mouthDrawn(n.world);
++    n.leadTo("right", to, 50, 60);
++    // The lead takes 50 ticks and the hand stays 60: 108 ticks in, it has two ticks of its rest left.
++    const resting = play(n, 50 + 58, null, "right");
++    const leaving = play(n, 2 + 50 + 120, null, "right");
++    const told = `the open hand rested at (${to.map((v) => v.toFixed(2)).join(", ")}), Sal's mouth as drawn. The hands held the clay hand back on ${resting.heldBack + leaving.heldBack} ticks; the shop heard while it rested: ${resting.heard.join(", ") || "nothing"}; as it left and after: ${leaving.heard.join(", ") || "nothing"}`;
++    expect(resting.heard.filter(onAMan), told).toEqual(["hands.pat.sal"]);
++    expect(leaving.heard.filter(onAMan), told).toEqual([]);
++  });
+ });
+ 
+ describe("a peanut by hands (the talk's rows C6.m01 peanut.eat and C6.m05 peanut.in_glass)", () => {
+-- 
+2.53.0
+

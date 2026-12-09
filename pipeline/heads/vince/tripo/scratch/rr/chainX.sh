@@ -1,0 +1,1 @@
+bash /tmp/vh/rr/ph.sh x gate; bash /tmp/vh/rr/ph.sh x far; LAUGH_JAW=0.36 C_WORK=/dev/shm/vh/work/6a95e2c5/lit_c36.at0.36 S_WORK=/dev/shm/vh/work/6a95e2c5/lit_s36.at0.36 bash /tmp/vh/rr/ph.sh x laugh; bash /tmp/vh/rr/ph.sh x rest; touch /tmp/vh/rr/x_all

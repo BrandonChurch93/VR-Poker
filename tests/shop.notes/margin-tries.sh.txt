@@ -1,0 +1,10 @@
+#!/bin/bash
+cd /home/user/workspace/VR-Poker
+cp src/shop/hears.ts /tmp/ask/hears.film-keep.ts
+for v in 0 0.03 0.14 0.2; do
+  sed -i -E "s/^(export const HEAD_MARGIN_M = )[0-9.]+;/\1$v;/" src/shop/hears.ts
+  echo "== HEAD_MARGIN_M $v: $(rg -n '^export const HEAD_MARGIN_M' src/shop/hears.ts)"
+  npx vitest run --project unit tests/shop.drawnhead.test.ts -t "film files" 2>&1 | sed 's/\x1b\[[0-9;]*m//g' | rg "×|Tests |Duration"
+  cp /tmp/ask/hears.film-keep.ts src/shop/hears.ts
+done
+echo "== put back: $(rg -n '^export const HEAD_MARGIN_M' src/shop/hears.ts)"

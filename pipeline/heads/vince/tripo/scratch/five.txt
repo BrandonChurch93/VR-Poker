@@ -1,0 +1,5 @@
+ FAIL  |unit| tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > every shape but the ones the mend names moves every point, showing and hidden, as the pair before moved it (lead's B1855 (4)(a))
+ FAIL  |unit| tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > every shape but the ones the mend names moves every point, showing and hidden, as the pair before moved it (lead's B1855 (4)(a))
+ FAIL  |unit| tests/scene.men.heads.test.ts > each man joined with his built head > Donnie: with his look on the player, his eyes aim at the player's seat
+ FAIL  |unit| tests/scene.men.heads.test.ts > each man joined with his built head > Vince: with his look on the player, his eyes aim at the player's seat
+ FAIL  |unit| tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Vince: lips.measured.json is what is read from his head and body files now

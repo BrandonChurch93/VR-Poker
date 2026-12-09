@@ -164,6 +164,13 @@ export const faceAt = (input: FaceInput): Face => {
   // normally, and ease smoothly to LAUGH_DOWN_HEAD_PITCH_CAP_BY_MAN[man] (-2.0 deg for Sal) over the laugh window so no
   // drawn step snaps > 0.30 rad while the laugh's peak pose remains untouched.
   const laughActive = laughSoundActive || Boolean(input.body?.laugh) || world.men[man]?.action === "laugh";
+  const wmCap = world.men[man];
+  const cutLaughStop =
+    !laughActive &&
+    Boolean(wmCap?.cut && wmCap.cutOf?.action === "laugh") &&
+    typeof wmCap.actionSince === "number" &&
+    tick >= wmCap.actionSince &&
+    tick < wmCap.actionSince + LAUGH_PITCH_CAP_EASE_TICKS;
   if (input.seat) {
     const sf = input.seat.forward;
     const bodyDownPitch = Math.atan2(-sf[1], Math.hypot(sf[0], sf[2]));
@@ -193,6 +200,12 @@ export const faceAt = (input: FaceInput): Face => {
       if (winUntil > winSince) {
         laughEase = laughEnvelope(tick, winSince, winUntil, LAUGH_PITCH_CAP_EASE_TICKS);
       }
+    } else if (cutLaughStop && wmCap) {
+      // B4405 (a): When a laugh is cut early before its ease window begins (e.g. F1.04 beat stop),
+      // ease the down-head-pitch cap out over LAUGH_PITCH_CAP_EASE_TICKS from the stop tick so
+      // face.head.pitch does not snap back in a single step.
+      const u = (tick - wmCap.actionSince) / LAUGH_PITCH_CAP_EASE_TICKS;
+      laughEase = 1 - u * u * (3 - 2 * u);
     }
     // Keep the head-bone pitch cap constant across the 4-tick puppet step [tick, tick + per - 1]
     // even when a spoken line's B2125 (4) 15 Hz grid is offset from the puppet step, using the
@@ -206,7 +219,7 @@ export const faceAt = (input: FaceInput): Face => {
       const liveJaw = (rest.jawOpen ?? 0) + (adds.jawOpen ?? 0);
       capJaw = Math.max(liveJaw, j0, j1);
     }
-    const capDeg = downHeadPitchCapDeg(man, capJaw, laughActive, laughEase);
+    const capDeg = downHeadPitchCapDeg(man, capJaw, laughActive || cutLaughStop, laughEase);
     const maxDown = capDeg * RAD - bodyDownPitch;
     if (capDeg < MAX_DOWN_HEAD_PITCH_DEG) {
       if (pitch > maxDown) pitch = maxDown;
@@ -297,6 +310,149 @@ export const reaimFaceEyes = (
   }
   const { eyesOwn: _was, ...rest } = face;
   return { ...rest, eyes: look.eyes, ...(look.eyesOwn ? { eyesOwn: look.eyesOwn } : {}), shapes };
+};
+
+/** B3302: Post-bound head and shoulders turn without computing lids, shapes, darts, or mouth. */
+export interface FaceTurn {
+  readonly head: Face["head"];
+  readonly shoulders: Face["shoulders"];
+}
+
+/**
+ * B3302: Read only the post-bound `head` and `shoulders` turn at one tick (no lids, shapes, breath, or mouth).
+ * Matches `faceAt(input).head` and `faceAt(input).shoulders` while avoiding full face evaluation for pace reads.
+ */
+export const turnAt = (input: FaceInput): FaceTurn => {
+  const { man, world, config: c } = input;
+  const clock = clockNumbers(c);
+  const per = clock.tickHz / clock.faceStepHz;
+  const stepped = input.stepped !== false;
+  const step = faceStep(clock, input.tick);
+  const tick = stepped ? step * per : input.tick;
+  const numbers = input.head ?? HEAD_NUMBERS_STATED;
+  const look = lookAtTick(world, man, tick, c, input.seat, numbers, input.appliedLook);
+
+  if (input.appliedLook && input.appliedLook.headPitch !== undefined) {
+    return {
+      head: { yaw: input.appliedLook.headYaw, pitch: input.appliedLook.headPitch, roll: 0 },
+      shoulders: look.shoulders,
+    };
+  }
+
+  const line = lineAt(input, c);
+  const laughSound = input.laughSound ?? input.performance?.sound ?? line.file?.sound ?? input.lastPerformance?.sound ?? null;
+  const { adds, headYaw, headPitch, laughSoundActive } = addsAt(world, man, tick, c, input.body, line, laughSound, input.wordlessStart);
+
+  let pitch = look.head.pitch + headPitch;
+  const headLine = stepped && input.tick !== tick ? lineAt({ ...input, tick }, c) : line;
+  const accentsOf = headLine.file && (headLine.state === "playing" || headLine.state === "over") ? headLine.file : null;
+  if (accentsOf) {
+    const at = stepped ? tick - (world.men[man]?.lineSince ?? 0) : headLine.at;
+    if (at >= 0) {
+      for (const a of accentsOf.accents) {
+        if (a.kind === "nod") pitch += a.amount * RAD * accentAt(a, at, c);
+        else if (a.kind === "lift") pitch -= a.amount * RAD * accentAt(a, at, c);
+      }
+    }
+  }
+
+  const laughActive = laughSoundActive || Boolean(input.body?.laugh) || world.men[man]?.action === "laugh";
+  if (input.seat) {
+    const sf = input.seat.forward;
+    const bodyDownPitch = Math.atan2(-sf[1], Math.hypot(sf[0], sf[2]));
+    let laughEase: number | undefined;
+    if (laughActive) {
+      let winSince = Infinity;
+      let winUntil = -Infinity;
+      const bl = input.body?.laugh;
+      if (bl && typeof bl.since === "number" && typeof bl.until === "number" && bl.until > bl.since) {
+        if (bl.since < winSince) winSince = bl.since;
+        if (bl.until > winUntil) winUntil = bl.until;
+      }
+      const wm = world.men[man];
+      if (wm?.action === "laugh" && typeof wm.actionSince === "number" && typeof wm.actionUntil === "number" && wm.actionUntil > wm.actionSince) {
+        if (wm.actionSince < winSince) winSince = wm.actionSince;
+        if (wm.actionUntil > winUntil) winUntil = wm.actionUntil;
+      }
+      if (laughSoundActive && world.talk?.speaking) {
+        for (const sp of world.talk.speaking) {
+          if (sp.speaker === man && sp.startTick <= tick && (sp.cutTick ?? sp.endTick) >= tick) {
+            const spEnd = sp.cutTick ?? sp.endTick;
+            if (sp.startTick < winSince) winSince = sp.startTick;
+            if (spEnd > winUntil) winUntil = spEnd;
+          }
+        }
+      }
+      if (winUntil > winSince) {
+        laughEase = laughEnvelope(tick, winSince, winUntil, LAUGH_PITCH_CAP_EASE_TICKS);
+      }
+    }
+
+    const rest = input.rest ?? restOf(man, c);
+    const liveJaw = (rest.jawOpen ?? 0) + (adds.jawOpen ?? 0);
+    let capJaw = liveJaw;
+    if (!laughSoundActive && line.values && line.ease < 1) {
+      let beatFloorJaw = 0;
+      if (line.file && line.frame >= 0) {
+        const perf = line.file;
+        const firstWord = perf.words.length > 0 ? perf.words[0]![0] : perf.frames;
+        const beats = perf.accents.filter((a) => a.kind === "beat" && a.frame < firstWord);
+        if (beats.length >= 2) {
+          const firstBeat = beats[0]!.frame;
+          const lastBeat = beats[beats.length - 1]!.frame;
+          const tailEnd = Math.min(firstWord - 10, lastBeat + 40);
+          if (line.frame >= firstBeat && line.frame < tailEnd) {
+            let best = beats[0]!;
+            for (const b of beats) if (Math.abs(b.frame - line.frame) < Math.abs(best.frame - line.frame)) best = b;
+            const nb = valuesAt(perf, best.frame);
+            const dt = line.frame - lastBeat;
+            const kJaw = line.frame <= lastBeat ? 1 : dt < 12 ? 0.5 * (1 + Math.cos((Math.PI * dt) / 12)) : 0;
+            if (kJaw > 0) beatFloorJaw = kJaw * 0.35 * (nb.jawOpen ?? 0);
+          }
+        }
+      }
+      let mine = Math.max(line.values.jawOpen ?? 0, beatFloorJaw);
+      if (mine > 0) {
+        if (man === "Donnie") mine *= DONNIE_SPEECH_JAW_SCALE;
+        else if (man === "Sal") mine = Math.max(mine * SAL_SPEECH_JAW_SCALE, beatFloorJaw);
+      }
+      capJaw = mine + (liveJaw - mine) * line.ease;
+    }
+    const wmForCap = world.men[man];
+    if (stepped && wmForCap && wmForCap.lineSince % per !== 0 && (headLine.file || line.file)) {
+      const l1 = lineAt({ ...input, tick: tick + per - 1 }, c);
+      const j0 = headLine.values && headLine.ease < 1 ? (headLine.values.jawOpen ?? 0) : 0;
+      const j1 = l1.values && l1.ease < 1 ? (l1.values.jawOpen ?? 0) : 0;
+      capJaw = Math.max(liveJaw, j0, j1);
+    }
+    const capDeg = downHeadPitchCapDeg(man, capJaw, laughActive, laughEase);
+    const maxDown = capDeg * RAD - bodyDownPitch;
+    if (capDeg < MAX_DOWN_HEAD_PITCH_DEG) {
+      if (pitch > maxDown) pitch = maxDown;
+    } else if (pitch > 0) {
+      const clampedMax = Math.max(0, maxDown);
+      if (pitch > clampedMax) pitch = clampedMax;
+    }
+  }
+
+  let finalHeadYaw = input.appliedLook ? input.appliedLook.headYaw : look.head.yaw + headYaw;
+  if (!input.appliedLook && input.seat && headYaw !== 0) {
+    const bounds = seatHeadYawBounds(input.seat);
+    if (bounds) {
+      const total = finalHeadYaw + look.shoulders.yaw;
+      if (total < bounds.lo || total > bounds.hi) {
+        const clamped = total < bounds.lo ? bounds.lo : bounds.hi;
+        const targetTotal = total + (clamped - total) * bounds.weight;
+        finalHeadYaw = targetTotal - look.shoulders.yaw;
+      }
+    }
+  }
+  const finalPitch = input.appliedLook?.headPitch !== undefined ? input.appliedLook.headPitch : pitch;
+
+  return {
+    head: { yaw: finalHeadYaw, pitch: finalPitch, roll: 0 },
+    shoulders: look.shoulders,
+  };
 };
 
 /** The lids of a blink alone, for a test or a still: every shape at rest, the lids at their shut value. */

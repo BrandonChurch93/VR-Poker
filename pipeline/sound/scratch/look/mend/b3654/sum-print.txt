@@ -1,0 +1,63 @@
+=== rocket.sum page guard
+THE TAKE'S LINES: NO LINE IN IT (MADE UP FOR THE PRINT OF B3654 B) (the take says so). (ending: no standUp (sound left standing through the tail))
+Take rocket.sum, seed 1987, 600 ticks, 2 sound rows, 2 files loaded, 0 ids not on the list, 0 files not fetched.
+The player: 2 started, 0 too late to start, 0 rows of ids not on the list, 0 skipped, 0 played with no listed level.
+Highest sample: left -3.94 dB, right -3.58 dB of full scale, in tick 458 of the take, while these sounded: nothing keyed.
+The guard: as the page has it (the limiter, then the fixed curve); the limiter is on. The count (M37): 0 holds, 0 ms, deepest 0.00 dB.
+True peak -3.57 dB; mix.truePeakMaxDb -1 dB (the take's and the finished video's number): under by 2.57 dB. Loudness of the whole render -18.9 LUFS (integrated, gated (BS.1770)).
+The page's limits (M41): true peak at or under -0.1 dB (point 3): held, under by 3.47 dB. No sample over -1 dB (point 4): highest sample -3.576085 dB, 0 over.
+No fault (the page's guard: the true peak against the page's limit, the highest sample against mix.truePeakMaxDb).
+Record: /home/user/workspace/VR-Poker/out/work/sound/takepeak.rocket.sum.s1987.json. 3.9 s.
+exit 0
+=== rocket.sum --no-guard
+THE TAKE'S LINES: NO LINE IN IT (MADE UP FOR THE PRINT OF B3654 B) (the take says so). (ending: no standUp (sound left standing through the tail))
+Take rocket.sum, seed 1987, 600 ticks, 2 sound rows, 2 files loaded, 0 ids not on the list, 0 files not fetched.
+The player: 2 started, 0 too late to start, 0 rows of ids not on the list, 0 skipped, 0 played with no listed level.
+Highest sample: left -3.94 dB, right -3.58 dB of full scale, in tick 458 of the take, while these sounded: nothing keyed.
+The guard: none; the limiter is off (the player was made without it). The count (M37): 0 holds, 0 ms, deepest 0.00 dB.
+True peak -3.57 dB; mix.truePeakMaxDb -1 dB (the take's and the finished video's number): under by 2.57 dB. Loudness of the whole render -18.9 LUFS (integrated, gated (BS.1770)).
+No fault (a measure of one guard: the true peak against mix.truePeakMaxDb).
+Record: /home/user/workspace/VR-Poker/out/work/sound/takepeak.rocket.sum.s1987.noguard.json. 3.4 s.
+exit 0
+=== rocket.launch.alone page guard
+THE TAKE'S LINES: NO LINE IN IT (MADE UP FOR THE PRINT OF B3654 B) (the take says so). (ending: no standUp (sound left standing through the tail))
+Take rocket.launch.alone, seed 1987, 600 ticks, 1 sound rows, 1 files loaded, 0 ids not on the list, 0 files not fetched.
+The player: 1 started, 0 too late to start, 0 rows of ids not on the list, 0 skipped, 0 played with no listed level.
+Highest sample: left -3.86 dB, right -3.64 dB of full scale, in tick 458 of the take, while these sounded: nothing keyed.
+The guard: as the page has it (the limiter, then the fixed curve); the limiter is on. The count (M37): 0 holds, 0 ms, deepest 0.00 dB.
+True peak -3.64 dB; mix.truePeakMaxDb -1 dB (the take's and the finished video's number): under by 2.64 dB. Loudness of the whole render -19.8 LUFS (integrated, gated (BS.1770)).
+The page's limits (M41): true peak at or under -0.1 dB (point 3): held, under by 3.54 dB. No sample over -1 dB (point 4): highest sample -3.644534 dB, 0 over.
+No fault (the page's guard: the true peak against the page's limit, the highest sample against mix.truePeakMaxDb).
+Record: /home/user/workspace/VR-Poker/out/work/sound/takepeak.rocket.launch.alone.s1987.json. 3.6 s.
+exit 0
+=== rocket.launch.alone --no-guard
+THE TAKE'S LINES: NO LINE IN IT (MADE UP FOR THE PRINT OF B3654 B) (the take says so). (ending: no standUp (sound left standing through the tail))
+Take rocket.launch.alone, seed 1987, 600 ticks, 1 sound rows, 1 files loaded, 0 ids not on the list, 0 files not fetched.
+The player: 1 started, 0 too late to start, 0 rows of ids not on the list, 0 skipped, 0 played with no listed level.
+Highest sample: left -3.86 dB, right -3.64 dB of full scale, in tick 458 of the take, while these sounded: nothing keyed.
+The guard: none; the limiter is off (the player was made without it). The count (M37): 0 holds, 0 ms, deepest 0.00 dB.
+True peak -3.64 dB; mix.truePeakMaxDb -1 dB (the take's and the finished video's number): under by 2.64 dB. Loudness of the whole render -19.8 LUFS (integrated, gated (BS.1770)).
+No fault (a measure of one guard: the true peak against mix.truePeakMaxDb).
+Record: /home/user/workspace/VR-Poker/out/work/sound/takepeak.rocket.launch.alone.s1987.noguard.json. 3.4 s.
+exit 0
+=== rocket.skitter.alone page guard
+THE TAKE'S LINES: NO LINE IN IT (MADE UP FOR THE PRINT OF B3654 B) (the take says so). (ending: no standUp (sound left standing through the tail))
+Take rocket.skitter.alone, seed 1987, 600 ticks, 1 sound rows, 1 files loaded, 0 ids not on the list, 0 files not fetched.
+The player: 1 started, 0 too late to start, 0 rows of ids not on the list, 0 skipped, 0 played with no listed level.
+Highest sample: left -9.39 dB, right -8.52 dB of full scale, in tick 396 of the take, while these sounded: nothing keyed.
+The guard: as the page has it (the limiter, then the fixed curve); the limiter is on. The count (M37): 0 holds, 0 ms, deepest 0.00 dB.
+True peak -8.37 dB; mix.truePeakMaxDb -1 dB (the take's and the finished video's number): under by 7.37 dB. Loudness of the whole render -22 LUFS (integrated, gated (BS.1770)).
+The page's limits (M41): true peak at or under -0.1 dB (point 3): held, under by 8.27 dB. No sample over -1 dB (point 4): highest sample -8.522812 dB, 0 over.
+No fault (the page's guard: the true peak against the page's limit, the highest sample against mix.truePeakMaxDb).
+Record: /home/user/workspace/VR-Poker/out/work/sound/takepeak.rocket.skitter.alone.s1987.json. 5.3 s.
+exit 0
+=== rocket.skitter.alone --no-guard
+THE TAKE'S LINES: NO LINE IN IT (MADE UP FOR THE PRINT OF B3654 B) (the take says so). (ending: no standUp (sound left standing through the tail))
+Take rocket.skitter.alone, seed 1987, 600 ticks, 1 sound rows, 1 files loaded, 0 ids not on the list, 0 files not fetched.
+The player: 1 started, 0 too late to start, 0 rows of ids not on the list, 0 skipped, 0 played with no listed level.
+Highest sample: left -9.39 dB, right -8.52 dB of full scale, in tick 395 of the take, while these sounded: nothing keyed.
+The guard: none; the limiter is off (the player was made without it). The count (M37): 0 holds, 0 ms, deepest 0.00 dB.
+True peak -8.37 dB; mix.truePeakMaxDb -1 dB (the take's and the finished video's number): under by 7.37 dB. Loudness of the whole render -22 LUFS (integrated, gated (BS.1770)).
+No fault (a measure of one guard: the true peak against mix.truePeakMaxDb).
+Record: /home/user/workspace/VR-Poker/out/work/sound/takepeak.rocket.skitter.alone.s1987.noguard.json. 3.3 s.
+exit 0

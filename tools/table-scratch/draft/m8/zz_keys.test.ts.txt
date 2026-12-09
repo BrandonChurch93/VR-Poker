@@ -1,0 +1,222 @@
+import { describe, expect, it } from "vitest";
+import { PerformanceObserver } from "node:perf_hooks";
+import v8 from "node:v8";
+import { readFileSync } from "node:fs";
+const SCHED = process.env.ZZ_SCHED === "1";
+/** ms this thread has stood ready with no processor given to it (the kernel's run_delay). */
+const waited = (): number => (SCHED ? Number(readFileSync("/proc/thread-self/schedstat", "utf8").split(" ")[1]) / 1e6 : 0);
+const owns: number[][] = [];
+import vm from "node:vm";
+const fullGc: (() => void) | null = process.env.ZZ_GC === "1" ? (v8.setFlagsFromString("--expose-gc"), vm.runInNewContext("gc") as () => void) : null;
+const gcTook: number[] = [];
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx, type Quat, type Thing, type Vec3, type World } from "../src/core/world";
+import type { Card, SeatName } from "../src/game/events";
+import * as table from "../src/scenes/table";
+import { HAND, LET_GO, SEAT_NAMES, TABLE, cardOfThing, dealHands, deckCards, freePlaceNear, halfOf, hasKind, homeOf, letGoStampOf, sendRefusedHome, system, thingById } from "../src/scenes/table";
+
+const clock = clockNumbers();
+const SEEDS = [1987, 2, 5, 9];
+/** The bar (B1972, 4): no tick over this, ms. */
+const TICK_MS = 2.0;
+const READS = 3;
+const TICKS = 200;
+/** The places the hands' builder sent the keys to (6:29 PM MT). */
+const ASKED: [number, number][] = [[0.44, 0], [0.3, -0.33]];
+const STROKE = { ticks: 5, stepM: 2.0 / 60, overM: 0.03 };
+/** The keys' own home (layout.ts). */
+const HOME: [number, number] = [-0.39, 0.2];
+
+const work = (n: number) => {
+  let x = 0;
+  for (let i = 0; i < n; i++) x += Math.sin(i * 0.001) * Math.cos(x);
+  return x;
+};
+
+const setUp = (seed: number) => {
+  const world: World = emptyWorld(config, seed);
+  const ctx: Ctx = { config, random: createRandom(seed), clock };
+  system.init(world, ctx);
+  let tick = 0;
+  const step = (ticks = 1) => {
+    for (let i = 0; i < ticks; i++, tick++) {
+      world.tick = tick;
+      system.step(world, stillInputs(tick, config), tick, ctx);
+    }
+  };
+  step(5);
+  const deck = deckCards(world.things).reverse().map(cardOfThing);
+  const hands = Object.fromEntries(SEAT_NAMES.map((seat, s) => [seat, [0, 1, 2, 3, 4].map((k) => deck[k * SEAT_NAMES.length + s])])) as Record<SeatName, Card[]>;
+  step(dealHands(world.things, hands, SEAT_NAMES, 0, clock, 1 / clock.tickHz) + 2);
+  return { world, things: world.things, step, tick: () => tick };
+};
+
+interface Zz { on: boolean; mem: boolean; t: Record<string, number>; b: Record<string, number>; n: Record<string, number> }
+const zz: Zz = ((globalThis as unknown as { __zz?: Zz }).__zz = { on: true, mem: process.env.ZZ_MEM === "1", t: {}, b: {}, n: {} });
+interface Gc { t0: number; ms: number; kind: number }
+const gcs: Gc[] = [];
+const obs = new PerformanceObserver((list) => {
+  for (const e of list.getEntries()) gcs.push({ t0: e.startTime, ms: e.duration, kind: (e as unknown as { detail?: { kind?: number } }).detail?.kind ?? -1 });
+});
+obs.observe({ entryTypes: ["gc"] });
+interface Span { t0: number; t1: number; what: string; ms: number; wait: number; cpu: number }
+const spans: Span[] = [];
+let label = "";
+interface Read { ms: number[]; ctlAll: number[]; parts: Record<string, number>[]; bytes: Record<string, number>[]; heap: number[]; worst: number; worstTick: number; over: string[]; rested: number; refusedAt: number; leftAt: number; ends: [number, number]; where: string; ctl: { mid: number; worst: number; over: number }; named: [number, number] }
+const oneRead = (seed: number, asked: [number, number]): Read => {
+  const n = setUp(seed);
+  const t = thingById(n.things, "keys")!;
+  const y = TABLE.feltY + STROKE.overM + halfOf(t);
+  const seat: [number, number] = [0, 0.3];
+  const far = Math.hypot(asked[0] - seat[0], asked[1] - seat[1]);
+  const u: [number, number] = [(asked[0] - seat[0]) / far, (asked[1] - seat[1]) / far];
+  const at = (k: number): Vec3 => [seat[0] + u[0] * (0.02 + k * STROKE.stepM), y, seat[1] + u[1] * (0.02 + k * STROKE.stepM)];
+  const grip = (p: Vec3) => {
+    const o = HAND.gripOffset;
+    n.world.hands.right.wrist = { p: [p[0] - o[0], p[1] - o[1], p[2] - o[2]], q: [0, 0, 0, 1] as Quat };
+  };
+  grip(at(0));
+  n.world.hands.right.holds = "keys";
+  n.step(12);
+  expect(t.heldBy, "the keys are in his right hand").toBe("right");
+  for (let k = 1; k < STROKE.ticks; k++) { grip(at(k)); n.step(); }
+  const own = (table as unknown as { letGoPlace?: typeof freePlaceNear }).letGoPlace ?? freePlaceNear;
+  const named = own(n.things, "keys", asked) ?? asked;
+  // The button comes up: the place named for that one tick.
+  grip(at(STROKE.ticks));
+  n.world.hands.right.holds = null;
+  const more = n.world.hands.more.right as unknown as { sentTo?: unknown };
+  more.sentTo = { id: "keys", at: [named[0], named[1]], tick: n.tick() };
+  if (fullGc) { const g0 = performance.now(); fullGc(); gcTook.push(performance.now() - g0); }
+  const ownMs: number[] = [];
+  owns.push(ownMs);
+  const ms: number[] = [];
+  const parts: Record<string, number>[] = [];
+  const bytes: Record<string, number>[] = [];
+  const heap: number[] = [];
+  const ctl: number[] = [];
+  let rested = -1;
+  let refusedAt = -1;
+  let leftAt = -1;
+  for (let k = 0; k < TICKS; k++) {
+    if (k === 1) delete more.sentTo;
+    if (rested < 0 && k > 0 && t.asleep && t.data.path !== true && t.where === "table") rested = k;
+    if (rested >= 0 && k === rested + Math.round(config.game.commitSeconds * clock.tickHz)) {
+      // The game refuses them (index.ts, show, on `move_refused` for stake_keys).
+      expect(sendRefusedHome(n.things, "keys"), "the keys are marked as refused").toEqual(["keys"]);
+      refusedAt = k;
+    }
+    zz.t = {}; zz.b = {}; zz.n = {};
+    const h0 = zz.mem ? process.memoryUsage().heapUsed : 0;
+    const w0 = waited();
+    const u0 = process.cpuUsage();
+    const t0 = performance.now();
+    n.step();
+    const t1 = performance.now();
+    const u1 = process.cpuUsage(u0);
+    const w1 = waited();
+    ms.push(t1 - t0);
+    ownMs.push(t1 - t0 - (w1 - w0));
+    spans.push({ t0, t1, what: `${label} tick ${k}${refusedAt >= 0 && k - refusedAt >= 4 && k - refusedAt <= 6 ? " (keys " + (k - refusedAt) + ")" : ""}`, ms: t1 - t0, wait: w1 - w0, cpu: (u1.user + u1.system) / 1000 });
+    heap.push(zz.mem ? process.memoryUsage().heapUsed - h0 : 0);
+    parts.push(zz.t); bytes.push(zz.b);
+    if (refusedAt >= 0 && leftAt < 0 && t.data.path === true) leftAt = k;
+    const cw0 = waited();
+    const c0 = performance.now();
+    work(12000);
+    const c1 = performance.now();
+    const cw1 = waited();
+    ctl.push(c1 - c0);
+    spans.push({ t0: c0, t1: c1, what: `${label} control ${k}`, ms: c1 - c0, wait: cw1 - cw0, cpu: 0 });
+  }
+  const worst = Math.max(...ms);
+  const sorted = [...ctl].sort((a, b) => a - b);
+  return {
+    ms, ctlAll: ctl, parts, bytes, heap,
+    worst, worstTick: ms.indexOf(worst), over: ms.map((m, k) => `${k}: ${m.toFixed(2)}`).filter((_, k) => ms[k] > TICK_MS), rested, refusedAt, leftAt,
+    ends: [t.p[0], t.p[2]], where: t.where, named,
+    ctl: { mid: sorted[sorted.length >> 1], worst: sorted[sorted.length - 1], over: ctl.filter((m) => m > TICK_MS).length },
+  };
+};
+
+
+const f2 = (x: number | undefined): string => (x ?? 0).toFixed(2);
+describe("zz keys", () => {
+  it("parts", { timeout: 120_000 }, async () => {
+    for (let i = 0; i < 300; i++) work(12000);
+    const out: string[] = [];
+    for (const seed of SEEDS) for (const asked of ASKED) {
+      const all: Read[] = [];
+      for (let k = 0; k < (Number(process.env.ZZ_READS) || READS); k++) {
+        label = `seed ${seed} (${asked}) read ${k + 1}`;
+        const r = oneRead(seed, asked);
+        all.push(r);
+        const tick = (i: number, what: string): string => {
+          const p = r.parts[i]!;
+          const inner = Object.entries(p).filter(([n]) => n !== "stepLetGoRest").map(([n, v]) => `${n} ${f2(v)}`).join(", ");
+          const mem = zz.mem ? `; KB: step ${(r.heap[i]! / 1024).toFixed(0)}, ${Object.entries(r.bytes[i]!).map(([n, v]) => `${n} ${(v / 1024).toFixed(0)}`).join(", ")}` : "";
+          return `${what} tick ${i}: step ${f2(r.ms[i])} ms, stepLetGoRest ${f2(p.stepLetGoRest)} (${inner}), the step's other parts ${f2(r.ms[i]! - (p.stepLetGoRest ?? 0))}, control after ${f2(r.ctlAll[i])}${mem}`;
+        };
+        const others = r.ms.map((m, i) => ({ m, i })).filter((x) => x.i < r.leftAt - 2 || x.i > r.leftAt);
+        const ow = others.reduce((a, b) => (b.m > a.m ? b : a));
+        const sorted = [...others.map((x) => x.m)].sort((a, b) => a - b);
+        out.push(`ZZ seed ${seed} (${asked}) read ${k + 1}: worst ${f2(r.worst)} at ${r.worstTick}; ${tick(r.leftAt - 2, "goal")} | ${tick(r.leftAt - 1, "way")} | ${tick(r.leftAt, "leave")} | the other 197 ticks: middle ${f2(sorted[sorted.length >> 1])}, worst ${f2(ow.m)} at ${ow.i} (stepLetGoRest ${f2(r.parts[ow.i]!.stepLetGoRest)}, control after ${f2(r.ctlAll[ow.i])}); over 2.0: [${r.over.join(", ")}]; control middle ${f2(r.ctl.mid)}, worst ${f2(r.ctl.worst)}, over 2.0 ${r.ctl.over}`);
+      }
+      const three = all.slice(0, 3);
+      const perTick = three[0]!.ms.map((_, i) => Math.min(...three.map((r) => r.ms[i]!)));
+      const pw = Math.max(...perTick);
+      const perTickAll = all[0]!.ms.map((_, i) => Math.min(...all.map((r) => r.ms[i]!)));
+      const pwa = Math.max(...perTickAll);
+      out.push(`ZZP seed ${seed} (${asked}): worsts ${all.map((r) => f2(r.worst)).join(" ")}; least of the first three worsts ${f2(Math.min(...three.map((r) => r.worst)))}; least of all ${f2(Math.min(...all.map((r) => r.worst)))}; per tick least of three, its worst ${f2(pw)} at ${perTick.indexOf(pw)}; per tick least of all, its worst ${f2(pwa)} at ${perTickAll.indexOf(pwa)}; control worsts ${all.map((r) => f2(r.ctl.worst)).join(" ")}; control over 2.0 ${all.map((r) => r.ctl.over).join(" ")}`);
+      if (SCHED) {
+        const mine = owns.slice(owns.length - all.length);
+        const g = mine.slice(0, 3);
+        const pt = g[0]!.map((_, i) => Math.min(...g.map((r) => r[i]!)));
+        out.push(`ZZW seed ${seed} (${asked}) with the waiting taken off: worsts ${mine.map((r) => f2(Math.max(...r))).join(" ")}; least of the first three worsts ${f2(Math.min(...g.map((r) => Math.max(...r))))}; per tick least of three, its worst ${f2(Math.max(...pt))}`);
+      }
+      for (let w = 0; w + 3 <= all.length; w++) {
+        const g = all.slice(w, w + 3);
+        const pt = g[0]!.ms.map((_, i) => Math.min(...g.map((r) => r.ms[i]!)));
+        out.push(`ZZQ seed ${seed} (${asked}) after ${w} reads thrown away: least of three worsts ${f2(Math.min(...g.map((r) => r.worst)))}; per tick least of three, its worst ${f2(Math.max(...pt))}`);
+      }
+      for (const n of [5, 7]) if (all.length >= n) {
+        const g = all.slice(0, n);
+        const pt = g[0]!.ms.map((_, i) => Math.min(...g.map((r) => r.ms[i]!)));
+        out.push(`ZZQ seed ${seed} (${asked}) first ${n} reads: least of worsts ${f2(Math.min(...g.map((r) => r.worst)))}; per tick least, its worst ${f2(Math.max(...pt))}`);
+      }
+    }
+    await new Promise((r) => setTimeout(r, 200));
+    obs.disconnect();
+    const KIND: Record<number, string> = { 1: "scavenge", 2: "minor mark-sweep", 4: "mark-sweep-compact", 8: "incremental marking", 16: "weak callbacks" };
+    let inTick = 0, inCtl = 0, outside = 0;
+    const hit = new Map<Span, Gc[]>();
+    for (const g of gcs) {
+      const sp = spans.find((x) => g.t0 < x.t1 && g.t0 + g.ms > x.t0);
+      if (!sp) { outside++; continue; }
+      if (sp.what.includes("control")) inCtl++; else inTick++;
+      hit.set(sp, [...(hit.get(sp) ?? []), g]);
+    }
+    const ticks = spans.filter((x) => !x.what.includes("control"));
+    const ctls = spans.filter((x) => x.what.includes("control"));
+    const overT = ticks.filter((x) => x.ms > TICK_MS);
+    const overC = ctls.filter((x) => x.ms > TICK_MS);
+    const gcMs = (x: Span) => (hit.get(x) ?? []).reduce((a, g) => a + g.ms, 0);
+    const kinds: Record<string, number> = {};
+    for (const g of gcs) kinds[KIND[g.kind] ?? String(g.kind)] = (kinds[KIND[g.kind] ?? String(g.kind)] ?? 0) + 1;
+    out.push(`ZZK kinds of all collections: ${JSON.stringify(kinds)}; a whole collection asked before each read's ticks: ${fullGc ? `yes, ${gcTook.length} times, middle ${f2([...gcTook].sort((a, b) => a - b)[gcTook.length >> 1])} ms, worst ${f2(Math.max(...gcTook))} ms` : "no"}; heap used at the end ${(process.memoryUsage().heapUsed / 1048576).toFixed(0)} MB`);
+    out.push(`ZZG collections: ${gcs.length} (in a tick ${inTick}, in a control piece ${inCtl}, outside both ${outside}); ticks over 2.0: ${overT.length} of ${ticks.length}, with a collection inside ${overT.filter((x) => hit.has(x)).length}, and still over 2.0 with the collection's ms taken off ${overT.filter((x) => x.ms - gcMs(x) > TICK_MS).length}; control pieces over 2.0: ${overC.length} of ${ctls.length}, with a collection inside ${overC.filter((x) => hit.has(x)).length}`);
+    if (SCHED) {
+      const keys = (x: Span) => x.what.includes("(keys");
+      const still = overT.filter((x) => x.ms - x.wait > TICK_MS);
+      const stillNoGc = still.filter((x) => x.ms - x.wait - gcMs(x) > TICK_MS);
+      const sorted = (v: number[]) => [...v].sort((a, b) => a - b);
+      const mid = (v: number[]) => (v.length ? sorted(v)[v.length >> 1]! : 0);
+      out.push(`ZZS ticks over 2.0: ${overT.length} (in the keys' three ticks ${overT.filter(keys).length}); the waiting for a processor inside them: middle ${f2(mid(overT.map((x) => x.wait)))} ms, most ${f2(Math.max(0, ...overT.map((x) => x.wait)))}; with no waiting at all ${overT.filter((x) => x.wait === 0).length}; still over 2.0 with the waiting taken off ${still.length} (keys' three ${still.filter(keys).length}; read 1 of the file's first line ${still.filter((x) => x.what.startsWith(`seed ${SEEDS[0]} (${ASKED[0]}) read 1 `)).length}); still over with the waiting and the collection taken off ${stillNoGc.length}; the process's processor time in those still over: middle ${f2(mid(still.map((x) => x.cpu)))} ms; control pieces over 2.0: ${overC.length}, still over with the waiting taken off ${overC.filter((x) => x.ms - x.wait > TICK_MS).length}; waiting in all ticks ${f2(ticks.reduce((a, x) => a + x.wait, 0))} ms of ${f2(ticks.reduce((a, x) => a + x.ms, 0))}, in all control pieces ${f2(ctls.reduce((a, x) => a + x.wait, 0))} ms of ${f2(ctls.reduce((a, x) => a + x.ms, 0))}`);
+      for (const x of still) out.push(`ZZT ${x.what}: ${f2(x.ms)} ms, waiting ${f2(x.wait)}, the process's processor time ${f2(x.cpu)}; ${(hit.get(x) ?? []).map((g) => `${KIND[g.kind] ?? g.kind} ${f2(g.ms)}`).join(", ") || "no collection"}`);
+    }
+    for (const x of overT) out.push(`ZZG ${x.what}: ${f2(x.ms)} ms; ${(hit.get(x) ?? []).map((g) => `${KIND[g.kind] ?? g.kind} ${f2(g.ms)}`).join(", ") || "no collection"}`);
+    for (const [x, gs] of hit) if (x.ms <= TICK_MS && !x.what.includes("control")) out.push(`ZZH ${x.what}: ${f2(x.ms)} ms; ${gs.map((g) => `${KIND[g.kind] ?? g.kind} ${f2(g.ms)}`).join(", ")}`);
+    console.log(out.join("\n"));
+  });
+});

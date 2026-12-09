@@ -3488,6 +3488,21 @@
     }
    ]
   },
+  "rocket.launch": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/rocket.launch.1",
+     "seconds": 3,
+     "loop": null,
+     "peakDb": -1,
+     "index": 0,
+     "id": "rocket.launch.1",
+     "take": 1,
+     "source": "audio/sfx/cuts/rocket.launch.piece1.wav"
+    }
+   ]
+  },
   "rocket.skitter": {
    "kind": "sound",
    "pieces": [
@@ -39016,11 +39031,6 @@
   },
   {
    "row": "rocket.launch",
-   "take": 1,
-   "why": "take 1 (`rocket.launch.take1.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
-  },
-  {
-   "row": "rocket.launch",
    "take": 2,
    "why": "take 2 (`rocket.launch.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
   }
@@ -39573,6 +39583,14 @@
    "why": [
     "a voice row held by its peak (Decision B50): the file that ships measures -20.5 LUFS with its loudest sample at -1.2 dB. To reach mix.voiceLufs (-19) it would be turned up 1.5 dB; mix.truePeakMaxDb (-1) lets it be turned up 0.2 dB. It plays 1.3 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again",
     "the first word starts late after the file's first sound (Decision B48): \"Ha!\" starts at 0.382 s, the file sounds from 0.01 s, 0.372 s apart, more than 0.1 s. UNKNOWN whether the sound before the word is breath or the word; not failed, not made again"
+   ]
+  },
+  {
+   "row": "rocket.launch",
+   "id": "rocket.launch.1",
+   "order": "a row with a failed take",
+   "why": [
+    "A CUT, not the take as it was bought (the lead's ruling B3654 B, Dec 8, 2026): the one third take `rocket.launch.take1.third.wav` (sha256 8d718036776d0eb1) was held by the lead's ruling B3628, Dec 8, 2026, and by the check as it stands since the lead's B3641 (1) the take as bought FAILS \"one sound, no hole\". What ships is made from it at no call: the take's samples from 0 to 1.675 s, then its samples from 2.255 s to its end; the 0.580 s between, all inside the take's own silence, are taken out; a straight fade down to nothing over the 0.05 s before the join and a straight fade up from nothing over the 0.05 s after it; then 0.580 s of digital silence (every sample 0) after the cut's end, to the row's 3 s. The take's file is not changed; there is no fourth buy. How the cut sounds is UNKNOWN: nobody in the build can hear"
    ]
   },
   {
@@ -62189,6 +62207,84 @@
         "PASS: the shipped file decodes: 24960 samples at 48000 Hz",
         "PASS: the shipped file's length: 0.520 s on disk against 0.520 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -8.7 dB against -8.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "rocket.launch.1",
+    "row": "rocket.launch",
+    "kind": "one",
+    "group": "shop",
+    "take": 1,
+    "source": "audio/sfx/cuts/rocket.launch.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "take_file": "rocket.launch.take1.third.wav",
+    "sounding": {
+     "start": 0.11,
+     "end": 1.93
+    },
+    "seconds": 3,
+    "thirdCut": {
+     "by": "the lead's ruling B3654 B, Dec 8, 2026",
+     "held": "the lead's ruling B3628, Dec 8, 2026",
+     "take": "audio/sfx/source/rocket.launch.take1.third.wav",
+     "takeSha256": "8d718036776d0eb15ad1d2d1cb6c46acf87e55ffae55f5beee81dc4341645c0a",
+     "takeSeconds": 3,
+     "takeAsBought": "FAIL: one sound, no hole: 3 sounding parts count; 8 slivers do not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.980 s (allowed 0.75 s)",
+     "out": {
+      "from": 1.675,
+      "to": 2.255
+     },
+     "fadeSeconds": 0.05,
+     "removedSeconds": 0.58,
+     "cutSeconds": 2.42,
+     "padSeconds": 0.58,
+     "seconds": 3,
+     "checks": [
+      "PASS: length: 3.000 s against the row's 3 s (off by 0.000 s; allowed 0.300 s)",
+      "PASS: no clipping: 0 runs of 3 or more samples at full scale",
+      "PASS: not silent: the loudest peak is -2.2 dB (silent is under -45 dB: kit/addenda/007, M13)",
+      "PASS: one sound, no hole: 3 sounding parts count; 8 slivers do not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.430 s (allowed 0.75 s)"
+     ]
+    },
+    "listenFirst": [
+     "A CUT, not the take as it was bought (the lead's ruling B3654 B, Dec 8, 2026): the one third take `rocket.launch.take1.third.wav` (sha256 8d718036776d0eb1) was held by the lead's ruling B3628, Dec 8, 2026, and by the check as it stands since the lead's B3641 (1) the take as bought FAILS \"one sound, no hole\". What ships is made from it at no call: the take's samples from 0 to 1.675 s, then its samples from 2.255 s to its end; the 0.580 s between, all inside the take's own silence, are taken out; a straight fade down to nothing over the 0.05 s before the join and a straight fade up from nothing over the 0.05 s after it; then 0.580 s of digital silence (every sample 0) after the cut's end, to the row's 3 s. The take's file is not changed; there is no fourth buy. How the cut sounds is UNKNOWN: nobody in the build can hear"
+    ],
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/rocket.launch.1.ogg",
+      "bytes": 39561,
+      "sha256": "17b724f2cc72986e",
+      "seconds": 3,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 144000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.2 dB against -2.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/rocket.launch.1.mp3",
+      "bytes": 73172,
+      "sha256": "07eb0f151c07bdf3",
+      "seconds": 3,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -1.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 144000 samples at 48000 Hz",
+        "PASS: the shipped file's length: 3.000 s on disk against 3.000 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.7 dB against -2.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
        ]
       }
      }
@@ -129413,11 +129509,6 @@
     "row": "tape.load",
     "take": 1,
     "why": "take 1 (`tape.load.take1.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
-   },
-   {
-    "row": "rocket.launch",
-    "take": 1,
-    "why": "take 1 (`rocket.launch.take1.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in"
    },
    {
     "row": "rocket.launch",

@@ -1,0 +1,91 @@
+{
+ "what": "A sheet by lot for blind readers (lead's B3023): a copy of F2's laughing mouth at the left; four rows, each one tier in one frame, one cell a pair: the laugh's still (lip_crest_lit.sh's lit still) and the far frame (far_frame.sh's lit still at 13.3 degrees), film and rough. The rows' order and each row's sides are by lot. Each cell is the still's own px, 480 by 360: the laugh's still x 400 to 880, y 330 to 690; the far frame x 400 to 880, y 360 to 720. Cell names 1a, 1b, ... stand under each cell and nothing else is written on the picture. The key goes to its own file. No still is drawn here: each was drawn by its own tool from a commit with nothing changed, as its own record says. Where LOT_SHEET_SAYS names a JSON file, what it holds is written into the record under \"says\" and nowhere on the picture (lead's B3504 (2): what the page lays in a still that the page's own source does not lay).",
+ "commit": "53d4a9bda9d561def3baa264f28528a740f3cd09",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "frames": {
+  "theLaughsStill": "Vince, line C6.21, face laugh, preset hand.before-draw, the seat's eye, 13.3 degrees upright, 1280 by 720; the laugh starts at tick 1,200 and the still stands 60 ticks on; whether a blink stands in it: UNKNOWN",
+  "theFarFrame": "the page's night.open, seed 2, tick 3,998, line D5.08, the seat's eye, 13.3 degrees upright, 1280 by 720; blink UNKNOWN"
+ },
+ "cells": {
+  "names": [
+   "1a",
+   "1b",
+   "2a",
+   "2b",
+   "3a",
+   "3b",
+   "4a",
+   "4b"
+  ],
+  "theLaughsStill": "the still's own px, x 400 to 880, y 330 to 690",
+  "theFarFrame": "the still's own px, x 400 to 880, y 360 to 720"
+ },
+ "stills": {
+  "p1": {
+   "film": {
+    "laugh": "93f86f71554493bc64ee402cc9b78bfe23cda614a9cd1c097cdaa9068bdf51c4",
+    "far": "b171a7c1a0b90a538d67825e31304a925ade9bb565368c612d23af06e9c12378"
+   },
+   "rough": {
+    "laugh": "b45f408986d4c6c6059023876b784c186b871db5ab7d567903fe5dde1f044175",
+    "far": "20a200ee1bcc30f8377597975a4c119ce2c96a1b4b504c6c3ba4ae0fb5ce0846"
+   }
+  },
+  "p2": {
+   "film": {
+    "laugh": "a321563d077156df993d10e3a092531b753b271bf815fb0c922ddc9dc8ce2d78",
+    "far": "b13165cd9dc2eab326e787c077e9d92aed8c7f024fe4c9c2dfb4d720e572cec7"
+   },
+   "rough": {
+    "laugh": "b98c353e64a9ffb44462342fd53804850b8ff9cf27df5f2da8fd5f3aa459c70f",
+    "far": "cd97175f81acf2d96beb117ddc51815b0b8cfc1027d454e35c20141d55b9d4f8"
+   }
+  }
+ },
+ "says": {
+  "thePagesOwnSource": "at the heads' commit b09bcdfe52a3adfe6f39c46996284419596c6aed the page's own source lays jawOpen 0.50 in Vince's laugh (src/faces/live.ts, LAUGH_MIX_BY_MAN.Vince.pulse)",
+  "p1": "its laugh's still is drawn with the page's own 0.50",
+  "p2": "its laugh's still is drawn with jawOpen 0.36 laid in his laugh: one line of src/faces/live.ts changed in the scratch worktree alone for the draw and put back after it. 0.36 is the faces' owner's weight for this trial (his mail of 2:56 AM MT, his branch agent/tripo-heads-in-game at c6afede2f05a744a56fac20bff3817c676bd317c); it is not landed in the page's source",
+  "theFarFrame": "the page's own night for both pairs; the page lays jawOpen 0.32941 in that frame",
+  "theLaughsStill": "a blink of 0.053 stands in it (eyeBlinkLeft and Right 0.0534)"
+ },
+ "pairs": {
+  "p1": {
+   "film": {
+    "blob": "9a42574320bb29b28731a0e3b805aec720f54071",
+    "bytes": 9990576
+   },
+   "rough": {
+    "blob": "8a8b419f0b25f33722ccd21276984643abbab22b",
+    "bytes": 3540812
+   }
+  },
+  "p2": {
+   "film": {
+    "blob": "b5a05a38f5673e8ef14d0e5bf17ce9e6a7a40bed",
+    "bytes": 9990576
+   },
+   "rough": {
+    "blob": "b6ec76158018aebbdd3ee16e12fe6e858987b4cc",
+    "bytes": 3540812
+   }
+  }
+ },
+ "copyOfF2": {
+  "sha256": "867225425cad3b5038fe2e36291af5e59864e7825345c6904d2bd625e234ff50",
+  "px": [
+   1200,
+   896
+  ]
+ },
+ "picture": {
+  "file": "laugh_far_by_lot.53d4a9bd.uw.png",
+  "bytes": 1828241,
+  "px": [
+   1936,
+   1568
+  ],
+  "png": "written without loss"
+ }
+}

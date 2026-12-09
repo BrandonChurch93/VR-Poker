@@ -1,0 +1,4 @@
+import { SHOP_GAGS, presetOfGag } from "/home/user/workspace/VR-Poker/src/shop/gags";
+const out: Record<string, number> = {};
+for (const [name, g] of Object.entries(SHOP_GAGS)) out[presetOfGag(name)] = g.seconds * 60;
+console.log(JSON.stringify(out));

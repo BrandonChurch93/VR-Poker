@@ -1,0 +1,7 @@
+tsc exit 0 in 4 s
+faces.eye-disc-drawn: vitest exit 0, 3:56:14 AM to 3:58:42 AM MT, 148 s |  Test Files 1 passed (1); Tests 5 passed | 5 expected fail (10); Duration 146.47s (transform 171ms, setup 0ms, import 623ms, tests 145.65s, environment 0ms); unhandled: 0 | free 5839 MiB
+scene.men.heads: vitest exit 0, 3:58:42 AM to 3:58:47 AM MT, 5 s |  Test Files 1 passed (1); Tests 12 passed (12); Duration 4.18s (transform 884ms, setup 0ms, import 1.27s, tests 2.73s, environment 0ms); unhandled: 0 | free 5839 MiB
+table.dealjoin: vitest exit 0, 3:58:47 AM to 3:59:53 AM MT, 66 s |  Test Files 1 passed (1); Tests 5 passed (5); Duration 64.84s (transform 1.77s, setup 0ms, import 2.28s, tests 62.38s, environment 0ms); unhandled: 0 | free 5839 MiB
+shop.economy-stress: vitest exit 0, 3:59:53 AM to 4:01:13 AM MT, 80 s |  Test Files 1 passed (1); Tests 12 passed (12); Duration 78.56s (transform 1.95s, setup 0ms, import 2.45s, tests 75.93s, environment 0ms); unhandled: 0 | free 5839 MiB
+hands.playthrough: vitest exit 0, 4:01:13 AM to 4:02:05 AM MT, 52 s |  Test Files 1 passed (1); Tests 6 passed (6); Duration 51.51s (transform 1.82s, setup 0ms, import 2.29s, tests 49.04s, environment 0ms); unhandled: 0 | free 5839 MiB
+my five: vitest exit 0, 4:02:05 AM to 4:02:10 AM MT, 5 s |  Test Files 5 passed (5); Tests 95 passed (95); Duration 3.83s (transform 1.01s, setup 0ms, import 1.46s, tests 8.67s, environment 0ms); unhandled: 0

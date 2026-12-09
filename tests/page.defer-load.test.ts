@@ -765,7 +765,21 @@ describe("B2200 (2) live-page deferral: first drawn frame waits for no face or s
       lineSeconds: (id: string) => (id in fetchDelayMs ? 4.0 : undefined),
     };
 
-    const res = await waitForButtonLines(world, soundStub, { boundMs: 250, pollMs: 5 });
+    // B4198 (3b), a TEST change: this row's stub and the wait's poll run on the test's own clock (fake timers),
+    // so the fetches come due at 8, 16 and 24 ms and the polls at 5, 10, 15, ... ms of that clock whatever the
+    // machine is doing. No expectation is touched and no limit is changed. Why: on real timers a poll that came
+    // late, after both the 16 ms and the 24 ms fetch were due, re-wanted E3.04 and E3.07 in one call, and the
+    // last line below failed ("expected [ 'E3.04', 'E3.07' ] to deeply equal [ 'E3.07' ]"): once in six reads
+    // of the unit page files together (Dec 8, 2026), and once more when the poll was made late on purpose.
+    vi.useFakeTimers();
+    let res: Awaited<ReturnType<typeof waitForButtonLines>>;
+    try {
+      const waiting = waitForButtonLines(world, soundStub, { boundMs: 250, pollMs: 5 });
+      await vi.advanceTimersByTimeAsync(250);
+      res = await waiting;
+    } finally {
+      vi.useRealTimers();
+    }
     expect(res.wanted).toEqual(["E3.02", "E3.04", "E3.07"]);
     expect(res.timedOut).toBe(false);
     expect(["E3.02", "E3.04", "E3.07"].every((id) => decoded.has(id))).toBe(true);

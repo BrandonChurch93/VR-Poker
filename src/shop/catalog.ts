@@ -42,6 +42,14 @@ export interface ShopSoundHook {
   readonly kind?: "sound" | "music" | "line";
   readonly action?: "play" | "stop" | "set";
   readonly key?: string;
+  /** True: it plays round until a "stop" row under the same key (SoundEvent.loop, src/core/world.ts). A looped row carries a key. */
+  readonly loop?: boolean;
+  /**
+   * Why a stop row was written, where the shop says it: "night ended" on the stop rows of the loops that were
+   * still running when the night was over (the lead's B3553 (1)). The shop's own; the world's row of the sound's
+   * log (SoundEvent, src/core/world.ts) has no place for it and gets the stop row under the key.
+   */
+  readonly cause?: "night ended";
 }
 
 export interface RaisedShopEvent {
@@ -84,9 +92,12 @@ export const SHOP_EVENT_BY_NAME: ReadonlyMap<string, ShopEvent> = new Map(
  * is the talk's own row (src/talk/triggers.ts), so `moment` is null on the record. The shop gives each to the game
  * as it gives its own events (src/shop/system.ts, the giver): one event, one happening, one moment.
  *   `peanut.in_glass`: a peanut lands in Sal's glass (row C6.m05).
+ *   `peanut.eat`: the player eats a peanut (row C6.m01). It is about no man: its `man` is null. No use of a thing
+ *     stands for it; the shop raises it from the table's count of peanuts eaten (ShopEngine.raiseTableName).
  */
-export const TABLE_NAMES_THE_SHOP_RAISES: ReadonlyMap<string, { readonly man: ManName }> = new Map([
-  ["peanut.in_glass", { man: "Sal" as ManName }],
+export const TABLE_NAMES_THE_SHOP_RAISES: ReadonlyMap<string, { readonly man: ManName | null }> = new Map<string, { readonly man: ManName | null }>([
+  ["peanut.in_glass", { man: "Sal" }],
+  ["peanut.eat", { man: null }],
 ]);
 
 /** Every event name declared in script/shop_events.json (125 events). */

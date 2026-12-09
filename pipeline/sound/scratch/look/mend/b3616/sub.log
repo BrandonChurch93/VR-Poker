@@ -1,0 +1,36 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ |unit| tests/sound.thirdbuy.test.ts (10 tests) 4268ms
+     ✓ a take with a hole: exit 3; the ledger's row and the record say so; a fourth buy is refused; the repo's own files are not written  1212ms
+     ✓ a take with no hole: exit 0, the ledger's row says the checks passed, and the plan reads the first take as bought  716ms
+     ✓ refused with nothing written: a row the lead did not name; no reason; the third buy beside another kind of call  2121ms
+ ✓ |unit| tests/sound.notebuy.test.ts (24 tests) 6102ms
+     ✓ a piece Brandon did not name is refused, and nothing is written  1552ms
+     ✓ a take that misses the marks: exit 3, the ledger says which, and only the one remake is let through  2005ms
+     ✓ a take that passes: exit 0; the prompt sent is the row's own as written; planned by the ledger's price; the record holds the marks and the take's own level  748ms
+     ✓ the watch's piece is asked for 0.5 s and planned at 6  597ms
+     ✓ only the piece of the laugh is open on the note, as two rows, never one line of it and never a second cut  1101ms
+ ✓ |unit| tests/sound.plan.test.ts (27 tests) 144ms
+ ✓ |unit| tests/sound.recheck.test.ts (3 tests) 2680ms
+     ✓ with no reason: says what it needs, exit 1, and writes nothing  723ms
+     ✓ with a reason: the verdicts that changed are written in the ledger and the records, with no call, exit 0  1016ms
+     ✓ run a second time: nothing changes, and the repo's own ledger was never written  896ms
+ ✓ |unit| tests/sound.roads.test.ts (19 tests) 9078ms
+     ✓ read alone it writes nothing and says what the buyer types  591ms
+     ✓ --none with no reason is refused and writes nothing  526ms
+     ✓ --none with its reason: the ledger says no cut passes, the remake is due first in the order, and the guard lets it through; no money moves  528ms
+     ✓ run again: nothing more is written  491ms
+     ✓ read alone it names the trimmed sound and the road, and writes nothing  973ms
+     ✓ where the first road is open by the measure, --none is refused without the blind descriptions  709ms
+     ✓ the hole is over 1.5 s: --none makes the remake due, though the ledger said the checks passed  550ms
+     ✓ the hole is 1.2 s and the description fails: --none with the descriptions makes the remake due and keeps their words  522ms
+     ✓ a late tick on a row whose words name no late sound (coins.break, M47): the trim stands and no remake comes due  1030ms
+     ✓ a take that passes whole, a loop, a row that is not there and a take that is not there are refused  2368ms
+     ✓ a remake that passed only with a named late sound trimmed away: marked so, the take is failed and no second remake is due  664ms
+
+ Test Files  5 passed (5)
+      Tests  83 passed (83)
+   Start at  12:53:27
+   Duration  9.54s (transform 1.02s, setup 0ms, import 1.48s, tests 22.27s, environment 0ms)
+

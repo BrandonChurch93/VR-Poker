@@ -1,0 +1,1855 @@
+diff --git a/pipeline/sound/mouthsound.mjs b/pipeline/sound/mouthsound.mjs
+new file mode 100644
+index 000000000..140b9b8c0
+--- /dev/null
++++ b/pipeline/sound/mouthsound.mjs
+@@ -0,0 +1,108 @@
++#!/usr/bin/env node
++// The mouth against the sound, from the jaw of the DRAWN mesh (the lead's B1856 (4), Dec 6, 2026).
++//
++//   node pipeline/sound/mouthsound.mjs --record <clip>.mp4.record.json --man Sal --audio <file> [--audio-from-frame N]
++//
++// Reads the clip record's field `mouths` (tools/clip.mjs writes it from window.vrPoker.info().mouths: the man's
++// jawOpen as the mesh of each frame held it) and a sound file (the row's voice file, or the clip itself), and
++// prints how long the jaw rests while the file sounds, the longest such rest, and how the jaw follows the
++// loudness. The same reading as the numbers first taken from the mouths' files under public/faces: rest is the
++// lowest jaw and anything within 5 of 255 above it; a step sounds when it is within 30 dB of the loudest step.
++// One step is one frame of the clip (the files' numbers were read at 60 steps a second, so the two differ by
++// up to a frame at each edge). --audio-from-frame: the clip's frame at which the sound file's first sample
++// lies; left out, it is the record's first frame (right for the clip's own sound and for a line said at the
++// clip's start).
++// It measures; it never says how a mouth looks or how a voice sounds. Nobody in the build can hear.
++import { spawnSync } from "node:child_process";
++import { readFileSync } from "node:fs";
++import { pathToFileURL } from "node:url";
++
++const round = (v, places = 2) => Math.round(v * 10 ** places) / 10 ** places;
++
++/** The loudness (dB of the mean square, full scale 0) of each whole step of `per` 16-bit mono samples, from step `from`, at most `most` steps. Pure. */
++export const loudDbOf = (pcm, per, from = 0, most = Infinity) => {
++  const db = [];
++  for (let t = from; db.length < most && 2 * (t + 1) * per <= pcm.length; t++) {
++    let sum = 0;
++    for (let i = 0; i < per; i++) {
++      const v = pcm.readInt16LE(2 * (t * per + i)) / 32768;
++      sum += v * v;
++    }
++    db.push(10 * Math.log10(sum / per + 1e-12));
++  }
++  return db;
++};
++
++/**
++ * The jaw beside the loudness, step by step. `jaw`: the man's jawOpen in each step, 0 to 1. `loudDb`: the
++ * file's loudness in the same steps. Fails loudly on a step with no jaw (his head was not seen). Pure.
++ */
++export const mouthAgainstSoundOf = ({ jaw, loudDb, stepSeconds, restBand = 5 / 255, withinDb = 30 }) => {
++  const steps = Math.min(jaw.length, loudDb.length);
++  if (!steps) throw new Error("mouthsound: nothing to read (no step holds both a jaw and a loudness)");
++  for (let t = 0; t < steps; t++) if (typeof jaw[t] !== "number") throw new Error(`mouthsound: the man's head was not read at step ${t}`);
++  const j = jaw.slice(0, steps);
++  const db = loudDb.slice(0, steps);
++  const peak = Math.max(...db);
++  const rest = Math.min(...j);
++  let sounding = 0, shut = 0, run = 0, longest = 0;
++  for (let t = 0; t < steps; t++) {
++    const sounds = db[t] > peak - withinDb;
++    if (sounds) sounding++;
++    if (sounds && j[t] <= rest + restBand + 1e-9) {
++      shut++;
++      run++;
++      longest = Math.max(longest, run);
++    } else run = 0;
++  }
++  const lin = db.map((d) => 10 ** (d / 20));
++  const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
++  const mj = mean(j), ml = mean(lin);
++  let a = 0, b = 0, c = 0;
++  for (let t = 0; t < steps; t++) {
++    a += (j[t] - mj) * (lin[t] - ml);
++    b += (j[t] - mj) ** 2;
++    c += (lin[t] - ml) ** 2;
++  }
++  const widest = Math.max(...j);
++  return {
++    steps,
++    stepSeconds,
++    soundsSeconds: round(sounding * stepSeconds),
++    restWhileSoundsSeconds: round(shut * stepSeconds),
++    longestRestWhileSoundsSeconds: round(longest * stepSeconds),
++    correlation: b > 0 && c > 0 ? round(a / Math.sqrt(b * c)) : null,
++    jawRest: round(rest, 4),
++    widest: { step: j.indexOf(widest), jaw: round(widest, 4) },
++  };
++};
++
++const main = () => {
++  const args = process.argv.slice(2);
++  const opt = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : null);
++  const recordPath = opt("--record"), man = opt("--man"), audio = opt("--audio");
++  if (!recordPath || !man || !audio) {
++    console.error("usage: node pipeline/sound/mouthsound.mjs --record <clip>.mp4.record.json --man <Sal|Vince|Donnie> --audio <file> [--audio-from-frame N]");
++    process.exit(2);
++  }
++  const record = JSON.parse(readFileSync(recordPath, "utf8"));
++  const jaw = record.mouths?.jaw?.[man];
++  if (!Array.isArray(jaw)) {
++    console.log(`NOT MEASURED: ${recordPath} holds no drawn jaw of ${man} (${record.mouths?.what ?? "the record has no field mouths: it was drawn before tools/clip.mjs read window.vrPoker.info().mouths"})`);
++    process.exit(1);
++  }
++  const fps = record.fps;
++  const first = record.mouths.first;
++  const audioFrom = opt("--audio-from-frame") === null ? first : Number(opt("--audio-from-frame"));
++  if (!Number.isInteger(audioFrom) || audioFrom > first) throw new Error(`mouthsound: --audio-from-frame must be a whole frame at or before the record's first frame ${first}`);
++  const got = spawnSync("ffmpeg", ["-v", "error", "-i", audio, "-vn", "-ac", "1", "-ar", "48000", "-f", "s16le", "-"], { maxBuffer: 1 << 29 });
++  if (got.status !== 0) throw new Error(`mouthsound: ffmpeg could not read ${audio}: ${String(got.stderr).trim()}`);
++  const per = Math.round(48000 / fps);
++  const loudDb = loudDbOf(got.stdout, per, first - audioFrom, jaw.length);
++  const r = mouthAgainstSoundOf({ jaw, loudDb, stepSeconds: 1 / fps });
++  console.log(`MEASURED from the drawn mesh (${recordPath}, commit ${record.commit}, tier ${record.tier}, frames ${first} to ${first + r.steps - 1} of ${man}; sound ${audio} from frame ${audioFrom}):`);
++  console.log(`  the jaw at rest while the file sounds: ${r.restWhileSoundsSeconds} s of ${r.soundsSeconds} s sounding; the longest such rest ${r.longestRestWhileSoundsSeconds} s; the jaw with the loudness: correlation ${r.correlation}; widest jaw ${r.widest.jaw} at frame ${first + r.widest.step}; jaw at rest ${r.jawRest} (the lowest jaw in these frames: read a whole row, or rest is not his rest)`);
++  console.log(JSON.stringify({ record: recordPath, man, audio, audioFromFrame: audioFrom, firstFrame: first, ...r }));
++};
++
++if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) main();
+diff --git a/src/capture/api.ts b/src/capture/api.ts
+index 9b325d4f4..3b9b85474 100644
+--- a/src/capture/api.ts
++++ b/src/capture/api.ts
+@@ -21,6 +21,8 @@ import { lensForEyes } from "./focus";
+ import type { Card } from "../game/events";
+ import { buildGameScene, type GameScene } from "./gamescene";
+ import { assetsOf, builtUnits, manInfoOf, type ManInfo } from "./meninfo";
++import { mouthsIn, type Mouth } from "./mouths";
++import { plateBoxesIn, platesIn, type PlateBox } from "./plates";
+ import { tierScenes } from "./tierscenes";
+ import { builtState } from "../scenes/sal/built";
+ import { menDrawn } from "../scenes/sal/puppet/limit";
+@@ -102,6 +104,12 @@ export const createStage = (o: StageOptions) => {
+   let worldTake: WorldTake | null = null;
+   let remembered = false;
+   let gameScene: GameScene | null = null;
++  /** `info().plates`: set by every capture frame's draw; null before the first. */
++  let platesDrawn: number | null = null;
++  /** `info().plateBoxes`: where each plate lay in the last capture frame, px, and the share of it inside the frame; null before the first. */
++  let plateBoxesDrawn: PlateBox[] | null = null;
++  /** `info().mouths`: each seen head's jawOpen as the mesh of the last capture frame held it; null before the first. */
++  let mouthsDrawn: Mouth[] | null = null;
+   /** What info() says of the men of the scene in use (B208, 4c). */
+   let gameMen: Record<string, ManInfo> | null = null;
+   /** Live play waits for "Sit down" (kit/02): the first view is drawn, and no tick is stepped until sit(). Autopilot plays by itself. */
+@@ -229,6 +237,8 @@ export const createStage = (o: StageOptions) => {
+     const msaaSamples = tier === "rough" ? config.tiers.rough.samples : 0;
+     const info = { tick: world.tick, shutter: 0, next: game.next, frame: game.frame, seed: world.seed, tier, diagnostic, captions };
+     g.draw(world, { ...info, wristsBefore: game.wristsBefore });
++    // The plates of the page's words this frame is drawn with, read from the scene (info().plates; B1730 (1)).
++    platesDrawn = platesIn(g.scene);
+     let unpaint = g.paint(diagnostic);
+     const turn = Math.max(0, Math.floor(world.tick / ticksPerFrame(clock)));
+     sampler.setSize(width, height);
+@@ -251,6 +261,10 @@ export const createStage = (o: StageOptions) => {
+           : undefined,
+     });
+     unpaint();
++    // Where each plate lies in this frame and how much of it is inside the frame (info().plateBoxes; B1856 (2)); read after the draw, when the world matrices are current.
++    plateBoxesDrawn = plateBoxesIn(g.scene, g.camera, width, height);
++    // Each seen head's jaw as the mesh this frame was drawn with holds it (info().mouths; B1856 (4)).
++    mouthsDrawn = mouthsIn(g.scene);
+     count(samples);
+   };
+ 
+@@ -449,6 +463,12 @@ export const createStage = (o: StageOptions) => {
+       puppetStepHz: clock.puppetStepHz,
+       faceStepHz: clock.faceStepHz,
+       captions,
++      /** How many plates of the page's words the last capture frame was drawn with (src/capture/plates.ts); null before any. */
++      plates: platesDrawn,
++      /** Each such plate's box in the frame, px from the top left, and the share of its area inside the frame (src/capture/plates.ts); null before any. */
++      plateBoxes: plateBoxesDrawn,
++      /** Each seen head's `jawOpen` (0 to 1) as the mesh of the last capture frame held it (src/capture/mouths.ts); null before any. */
++      mouths: mouthsDrawn,
+       diagnostic,
+       diagnostics,
+       versions: { three: THREE.REVISION, sdk: facts.sdk },
+diff --git a/src/capture/mouths.ts b/src/capture/mouths.ts
+new file mode 100644
+index 000000000..aa3792366
+--- /dev/null
++++ b/src/capture/mouths.ts
+@@ -0,0 +1,44 @@
++/**
++ * `info().mouths`: how wide each seen head's jaw is in the mesh the frame was drawn with, read from the scene
++ * itself after a capture frame's draw: for every head hung under a node named `<man>_head_mount`
++ * (src/faces/body.ts), the shape `jawOpen` as its skins hold it (src/faces/head.ts applyFace sets it), 0 to 1.
++ * A head of several skins gives one row, the widest jaw among them. A head that is not seen, or lies under a
++ * group that is not seen, gives no row. Null: there is no scene to read, so it was not read (never [] for that).
++ *
++ * Why: the sound's check of the mouth against the sound (how long the jaw rests while the voice's file sounds;
++ * the lead's B1856 (4)) read the mouth's file under public/faces, not the head in the picture. With this the
++ * recorder (tools/clip.mjs) writes the drawn jaw of every frame into the clip's record.
++ */
++interface Skin {
++  readonly name: string;
++  readonly visible: boolean;
++  readonly children: readonly Skin[];
++  readonly morphTargetDictionary?: Record<string, number>;
++  readonly morphTargetInfluences?: readonly number[];
++}
++
++/** One seen head's jaw in a drawn frame. */
++export interface Mouth {
++  /** The man, from the mount's name: `sal_head_mount` gives "Sal". */
++  readonly man: string;
++  /** `jawOpen` as the drawn mesh holds it, 0 (at rest) to 1. */
++  readonly jawOpen: number;
++}
++
++const MOUNT = /^([a-z]+)_head_mount$/;
++
++export const mouthsIn = (root: Skin | null | undefined): Mouth[] | null => {
++  if (!root) return null;
++  const widest = new Map<string, number>();
++  const walk = (o: Skin, man: string | null): void => {
++    if (!o.visible) return;
++    const named = MOUNT.exec(o.name);
++    const under = named ? named[1]!.charAt(0).toUpperCase() + named[1]!.slice(1) : man;
++    const at = o.morphTargetDictionary?.jawOpen;
++    const value = at === undefined ? undefined : o.morphTargetInfluences?.[at];
++    if (under !== null && typeof value === "number") widest.set(under, Math.max(widest.get(under) ?? 0, value));
++    for (const child of o.children) walk(child, under);
++  };
++  walk(root, null);
++  return [...widest].map(([man, jawOpen]) => ({ man, jawOpen }));
++};
+diff --git a/src/capture/plates.ts b/src/capture/plates.ts
+new file mode 100644
+index 000000000..dc9e10187
+--- /dev/null
++++ b/src/capture/plates.ts
+@@ -0,0 +1,119 @@
++/**
++ * `info().plates`: how many plates of the page's words (the in-world captions) the scene is drawn with, read
++ * from the scene itself after a capture frame's draw: the sheets named `ui.caption.<man>` (src/ui/words3d.ts)
++ * that are seen, with every group above them seen. A plate's body (`ui.caption.<man>.body`) is not a second
++ * plate. Null: there is no scene to read, so it was not read (never 0 for that).
++ *
++ * Why: the recorder (tools/clip.mjs) wrote captions: false for a take drawn with a plate in the frame, since it
++ * knew only its own switch (the lead's B1730 (1)). With this count it names the frames that hold a plate.
++ * On the rough tier the sheet is a proxy whose `visible` the words' draw sets the same way.
++ */
++interface Seen {
++  readonly name: string;
++  readonly visible: boolean;
++  readonly children: readonly Seen[];
++}
++
++const PLATE = /^ui\.caption\.[^.]+$/;
++
++export const platesIn = (root: Seen | null | undefined): number | null => {
++  if (!root) return null;
++  let n = 0;
++  const walk = (o: Seen): void => {
++    if (!o.visible) return;
++    if (PLATE.test(o.name)) n++;
++    for (const child of o.children) walk(child);
++  };
++  walk(root);
++  return n;
++};
++
++/** One plate of the page's words in a drawn frame (`info().plateBoxes`). */
++export interface PlateBox {
++  /** The sheet's own name, `ui.caption.<man>`. The page uses its sheets in order, so the name is the sheet's place in that order and NOT the speaker (MEASURED: Vince's row C6.21 is drawn on `ui.caption.Sal`). */
++  readonly sheet: string;
++  /** The plate's whole box in the frame, px from the top left: [left, top, right, bottom]. It may lie outside the frame. Null: a corner is behind the camera. */
++  readonly box: readonly [number, number, number, number] | null;
++  /** The share of the plate's own area that lies inside the frame, 0 to 1. What stands in front of the plate is NOT read. */
++  readonly seen: number;
++}
++
++interface Placed extends Seen {
++  readonly matrixWorld: { readonly elements: ArrayLike<number> };
++  readonly children: readonly Placed[];
++}
++interface Lens {
++  readonly matrixWorldInverse: { readonly elements: ArrayLike<number> };
++  readonly projectionMatrix: { readonly elements: ArrayLike<number> };
++}
++
++type P4 = [number, number, number, number];
++const times = (m: ArrayLike<number>, [x, y, z, w]: P4): P4 => [
++  m[0] * x + m[4] * y + m[8] * z + m[12] * w,
++  m[1] * x + m[5] * y + m[9] * z + m[13] * w,
++  m[2] * x + m[6] * y + m[10] * z + m[14] * w,
++  m[3] * x + m[7] * y + m[11] * z + m[15] * w,
++];
++const areaOf = (q: readonly (readonly [number, number])[]): number => {
++  let a = 0;
++  for (let i = 0; i < q.length; i++) {
++    const [x0, y0] = q[i];
++    const [x1, y1] = q[(i + 1) % q.length];
++    a += x0 * y1 - x1 * y0;
++  }
++  return Math.abs(a) / 2;
++};
++/** A polygon cut to the frame 0..width by 0..height (Sutherland-Hodgman, one edge of the frame at a time). */
++const cutToFrame = (q: readonly (readonly [number, number])[], width: number, height: number): [number, number][] => {
++  let out = q.map(([x, y]) => [x, y] as [number, number]);
++  const edges: [0 | 1, number, 1 | -1][] = [[0, 0, 1], [0, width, -1], [1, 0, 1], [1, height, -1]];
++  for (const [axis, at, sign] of edges) {
++    const inside = (p: [number, number]) => (p[axis] - at) * sign >= 0;
++    const next: [number, number][] = [];
++    for (let i = 0; i < out.length; i++) {
++      const a = out[i];
++      const b = out[(i + 1) % out.length];
++      if (inside(a)) next.push(a);
++      if (inside(a) !== inside(b)) {
++        const t = (at - a[axis]) / (b[axis] - a[axis]);
++        next.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]);
++      }
++    }
++    out = next;
++    if (!out.length) break;
++  }
++  return out;
++};
++
++/**
++ * `info().plateBoxes`: where each plate of the page's words that is seen lies in a frame of width by height px,
++ * read from the scene and the camera the frame was drawn with: the four corners of the sheet (a unit square
++ * under its own world matrix) through the camera, the box that holds them, and the share of the plate's area
++ * inside the frame. Null: no scene or no camera, so it was not read. The lead's B1856 (2): a record may say
++ * captions true only where the whole plate is in the picture.
++ */
++export const plateBoxesIn = (root: Placed | null | undefined, camera: Lens | null | undefined, width: number, height: number): PlateBox[] | null => {
++  if (!root || !camera) return null;
++  const list: PlateBox[] = [];
++  const walk = (o: Placed): void => {
++    if (!o.visible) return;
++    if (PLATE.test(o.name)) {
++      const corners = ([[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]] as const).map(([x, y]) => times(camera.projectionMatrix.elements, times(camera.matrixWorldInverse.elements, times(o.matrixWorld.elements, [x, y, 0, 1]))));
++      const sheet = o.name;
++      if (corners.some((c) => !(c[3] > 0))) list.push({ sheet, box: null, seen: 0 });
++      else {
++        const px = corners.map((c) => [((c[0] / c[3] + 1) / 2) * width, ((1 - c[1] / c[3]) / 2) * height] as [number, number]);
++        const whole = areaOf(px);
++        const round = (v: number) => Math.round(v * 10) / 10;
++        list.push({
++          sheet,
++          box: [round(Math.min(...px.map((p) => p[0]))), round(Math.min(...px.map((p) => p[1]))), round(Math.max(...px.map((p) => p[0]))), round(Math.max(...px.map((p) => p[1])))],
++          seen: whole > 0 ? Math.round((areaOf(cutToFrame(px, width, height)) / whole) * 1000) / 1000 : 0,
++        });
++      }
++    }
++    for (const child of o.children) walk(child);
++  };
++  walk(root);
++  return list;
++};
+diff --git a/tests/capture.mouths.test.ts b/tests/capture.mouths.test.ts
+new file mode 100644
+index 000000000..55367403f
+--- /dev/null
++++ b/tests/capture.mouths.test.ts
+@@ -0,0 +1,62 @@
++import { describe, expect, it } from "vitest";
++import * as THREE from "three";
++import { mouthsIn } from "../src/capture/mouths";
++
++// The mouth against the sound, read from the mesh a frame was drawn with (the lead's B1856 (4)). Before this row
++// the sound's numbers (how long the jaw rests while the file sounds) were read from the mouth's file under
++// public/faces, not from the head in the picture. info().mouths is each seen head's jawOpen as the mesh holds it.
++const skin = (name: string, shapes: Record<string, number>) => {
++  const mesh = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial());
++  mesh.name = name;
++  mesh.morphTargetDictionary = {};
++  mesh.morphTargetInfluences = [];
++  for (const [shape, value] of Object.entries(shapes)) {
++    mesh.morphTargetDictionary[shape] = mesh.morphTargetInfluences.length;
++    mesh.morphTargetInfluences.push(value);
++  }
++  return mesh;
++};
++const mount = (man: string, ...under: THREE.Object3D[]) => {
++  const o = new THREE.Group();
++  o.name = `${man}_head_mount`;
++  if (under.length) o.add(...under);
++  return o;
++};
++
++describe("mouthsIn: each seen head's jaw, as the drawn mesh holds it", () => {
++  it("reads jawOpen off the skin under <man>_head_mount and names the man", () => {
++    const root = new THREE.Group();
++    root.add(mount("sal", skin("head", { browInnerUp: 0.6, jawOpen: 0.31 })), mount("donnie", skin("head", { jawOpen: 0 })));
++    expect(mouthsIn(root)).toEqual([
++      { man: "Sal", jawOpen: 0.31 },
++      { man: "Donnie", jawOpen: 0 },
++    ]);
++  });
++  it("a head of several skins gives one row: the widest jaw among them", () => {
++    const head = new THREE.Group();
++    head.add(skin("face", { jawOpen: 0.2 }), skin("teeth", { jawOpen: 0.45 }), skin("tongue", { jawOpen: 0.4 }));
++    const root = new THREE.Group();
++    root.add(mount("vince", head));
++    expect(mouthsIn(root)).toEqual([{ man: "Vince", jawOpen: 0.45 }]);
++  });
++  it("a head that is not seen, or lies under a group that is not seen, is left out", () => {
++    const hidden = mount("sal", skin("head", { jawOpen: 0.5 }));
++    hidden.visible = false;
++    const group = new THREE.Group();
++    group.visible = false;
++    group.add(mount("vince", skin("head", { jawOpen: 0.5 })));
++    const root = new THREE.Group();
++    root.add(hidden, group, mount("donnie", skin("head", { jawOpen: 0.12 })));
++    expect(mouthsIn(root)).toEqual([{ man: "Donnie", jawOpen: 0.12 }]);
++  });
++  it("a mesh with no jawOpen shape, and a skin under no head mount, are not mouths", () => {
++    const root = new THREE.Group();
++    root.add(mount("sal", skin("cigar", { sal_cigarClench: 1 })), skin("loose", { jawOpen: 0.9 }));
++    expect(mouthsIn(root)).toEqual([]);
++  });
++  it("no scene to read: null, never an empty list", () => {
++    expect(mouthsIn(null)).toBeNull();
++    expect(mouthsIn(undefined)).toBeNull();
++    expect(mouthsIn(new THREE.Group())).toEqual([]);
++  });
++});
+diff --git a/tests/capture.plates.test.ts b/tests/capture.plates.test.ts
+new file mode 100644
+index 000000000..7b3eb8ccc
+--- /dev/null
++++ b/tests/capture.plates.test.ts
+@@ -0,0 +1,93 @@
++import { describe, expect, it } from "vitest";
++import * as THREE from "three";
++import { plateBoxesIn, platesIn } from "../src/capture/plates";
++
++// The record of a clip says which frames hold a plate of the page's words (the lead's B1730 (1), B1735 (4)).
++// MEASURED before this row: Sal, D2.10, frames 76 to 104 were drawn with a plate's lower edge across the top
++// while the record said captions: false. info().plates is this count, read from the scene after a capture frame.
++const sheet = (name: string, visible: boolean) => {
++  const o = new THREE.Object3D();
++  o.name = name;
++  o.visible = visible;
++  return o;
++};
++
++describe("platesIn: the plates of the page's words that a scene is drawn with", () => {
++  it("counts the caption sheets that are seen, by their names ui.caption.<man>", () => {
++    const root = new THREE.Group();
++    const ui = new THREE.Group();
++    root.add(ui);
++    ui.add(sheet("ui.caption.Sal", true), sheet("ui.caption.Vince", false), sheet("ui.caption.Donnie", true));
++    expect(platesIn(root)).toBe(2);
++  });
++  it("a plate's body, the hand's name and every other sheet are not plates", () => {
++    const root = new THREE.Group();
++    root.add(sheet("ui.caption.Sal.body", true), sheet("ui.handName", true), sheet("ui.captionX", true), sheet("", true));
++    expect(platesIn(root)).toBe(0);
++  });
++  it("a sheet under a group that is not seen is not drawn, so it is not counted", () => {
++    const root = new THREE.Group();
++    const ui = new THREE.Group();
++    ui.visible = false;
++    root.add(ui);
++    ui.add(sheet("ui.caption.Sal", true));
++    expect(platesIn(root)).toBe(0);
++    ui.visible = true;
++    expect(platesIn(root)).toBe(1);
++  });
++  it("no scene: null, which says it was not read (never 0)", () => {
++    expect(platesIn(null)).toBeNull();
++  });
++});
++
++// The lead's B1856 (2): a record said captions true while no plate was in the picture (Test Talk 21, the seat at
++// 3x). info().plateBoxes is each seen plate's box in the frame in px and the share of its area inside the frame.
++describe("plateBoxesIn: where each plate lies in the frame, and how much of it is inside", () => {
++  const camera = () => {
++    const c = new THREE.PerspectiveCamera(90, 1280 / 720, 0.1, 100);
++    c.position.set(0, 0, 0);
++    c.lookAt(0, 0, -1);
++    c.updateMatrixWorld(true);
++    return c;
++  };
++  const plate = (man: string, at: [number, number, number], w: number, h: number) => {
++    const o = sheet(`ui.caption.${man}`, true);
++    o.position.set(...at);
++    o.scale.set(w, h, 1);
++    return o;
++  };
++  const scene = (...plates: THREE.Object3D[]) => {
++    const root = new THREE.Group();
++    if (plates.length) root.add(...plates);
++    root.updateMatrixWorld(true);
++    return root;
++  };
++  it("a plate in the middle of the picture: its box in px, all of it seen", () => {
++    // At 90 degrees upright the picture is 2 m high at 1 m: 360 px a metre. A plate 1 m by 0.5 m is 360 by 180 px.
++    const [b] = plateBoxesIn(scene(plate("Sal", [0, 0, -1], 1, 0.5)), camera(), 1280, 720)!;
++    expect(b.sheet).toBe("ui.caption.Sal");
++    expect(b.box).toEqual([460, 270, 820, 450]);
++    expect(b.seen).toBe(1);
++  });
++  it("a plate whose lower eighth alone is inside the top edge: an eighth seen, the box runs above the frame", () => {
++    // Middle 1.1875 m up: it spans 0.9375 to 1.4375 m; the frame's top is at 1 m.
++    const [b] = plateBoxesIn(scene(plate("Sal", [0, 1.1875, -1], 1, 0.5)), camera(), 1280, 720)!;
++    expect(b.box![1]).toBeLessThan(0);
++    expect(b.seen).toBe(0.125);
++  });
++  it("a plate wholly above the frame: none of it seen", () => {
++    const [b] = plateBoxesIn(scene(plate("Vince", [0, 2, -1], 1, 0.5)), camera(), 1280, 720)!;
++    expect(b.seen).toBe(0);
++  });
++  it("a plate behind the camera: no box, none seen", () => {
++    expect(plateBoxesIn(scene(plate("Donnie", [0, 0, 1], 1, 0.5)), camera(), 1280, 720)).toEqual([{ sheet: "ui.caption.Donnie", box: null, seen: 0 }]);
++  });
++  it("a sheet that is not seen, a plate's body and other sheets give no box; no scene or no camera: null", () => {
++    const hidden = plate("Sal", [0, 0, -1], 1, 0.5);
++    hidden.visible = false;
++    const body = plate("Sal.body", [0, 0, -1], 1, 0.5);
++    expect(plateBoxesIn(scene(hidden, body), camera(), 1280, 720)).toEqual([]);
++    expect(plateBoxesIn(null, camera(), 1280, 720)).toBeNull();
++    expect(plateBoxesIn(scene(), null, 1280, 720)).toBeNull();
++  });
++});
+diff --git a/tests/tools.clip-captions.test.ts b/tests/tools.clip-captions.test.ts
+new file mode 100644
+index 000000000..e736a67cb
+--- /dev/null
++++ b/tests/tools.clip-captions.test.ts
+@@ -0,0 +1,263 @@
++// The clip's record and the page's in-world words (the lead's B1730 (1), Dec 6, 2026).
++// MEASURED before this: tools/clip.mjs wrote captions: false into the record of a clip whose frames 76 to 104
++// carry the dark lower edge of a plate of the page's words (Sal, D2.10, the heads' merge 21, 1280x720: the top 24
++// rows' mean brightness 17.0 of 255 with the plate, 138.8 with window.vrPoker.setCaptions(false) before the
++// draw). The field was the tool's own --captions switch, which only turns the page's switch on; the page has it
++// on unless it is switched off, and a take replays with its own.
++import { readFileSync } from "node:fs";
++import { dirname, join } from "node:path";
++import { fileURLToPath } from "node:url";
++import { describe, expect, it } from "vitest";
++// @ts-expect-error tools/clip.mjs is plain ESM without a .d.ts file
++import { USAGE, captionsAskedOf, captionsRecordOf, platesOfChunks, signatureOf, wordSpansOf, wordSpansReader, wordsLineOf, wordsRowOf, wordsSeenOf } from "../tools/clip.mjs";
++
++const root = join(dirname(fileURLToPath(import.meta.url)), "..");
++// Since B1856 (2) the record says true only with the plate measured whole in the picture; the older rows pin the switches, so they carry this.
++// Since B1870 (i) it says true only where the words owed were shown whole (state), so they carry that too.
++const WHOLE = { atLeast: 0.98, voicedFrames: 29, plateFrames: 29, wholeFrames: 29, voicedWithoutPlate: 0, leastSeen: { frame: 76, man: "Sal", seen: 1 }, whole: true, state: "words shown whole", wordsOwedFrames: 20, wordsShownFrames: 20, wordsNotShown: { frames: 0, first: null, last: null }, voicedNoWordFrames: 7 };
++
++describe("what the clip's record says of the page's words (captions)", () => {
++  it("a take drawn with the page's switch on and its own switch on says captions: true, though --captions was not given", () => {
++    const r = captionsRecordOf({ asked: null, pageFirst: true, pageLast: true, take: true, words: WHOLE });
++    expect(r.captions).toBe(true);
++    expect(r.captionsRead).toMatchObject({ asked: null, pageFirst: true, pageLast: true, take: true });
++    expect(r.captionsRead.what).toContain("MEASURED by the recorder");
++    expect(r.captionsRead.what).toContain("window.vrPoker.info().captions");
++  });
++  it("says false when the page's switch was off at both ends, or the take's own switch is off", () => {
++    expect(captionsRecordOf({ asked: "off", pageFirst: false, pageLast: false, take: true })).toMatchObject({ captions: false, captionsRead: { asked: "off", pageFirst: false, pageLast: false, take: true } });
++    expect(captionsRecordOf({ asked: null, pageFirst: true, pageLast: true, take: false }).captions).toBe(false);
++  });
++  it("says true when the switch was on at either end, and keeps both readings", () => {
++    expect(captionsRecordOf({ asked: "off", pageFirst: true, pageLast: false, take: true, words: WHOLE })).toMatchObject({ captions: true, captionsRead: { pageFirst: true, pageLast: false } });
++    expect(captionsRecordOf({ asked: "on", pageFirst: true, pageLast: true, take: null, words: WHOLE })).toMatchObject({ captions: true, captionsRead: { take: null } });
++  });
++  it("a page that does not say its switch: the record says NOT READ and falls back to what was asked", () => {
++    const r = captionsRecordOf({ asked: null, pageFirst: undefined, pageLast: undefined, take: true });
++    expect(r.captions).toBe(false);
++    expect(r.captionsRead.what).toContain("NOT READ");
++    expect(captionsRecordOf({ asked: "on", pageFirst: undefined, pageLast: undefined, take: true, words: WHOLE }).captions).toBe(true);
++  });
++  it("says it reads the switches, not the plates of a frame", () => {
++    expect(captionsRecordOf({ asked: null, pageFirst: true, pageLast: true, take: true }).captionsRead.what).toContain("not which frames hold a plate");
++  });
++});
++
++describe("the frames that hold a plate, where the page says how many plates a frame was drawn with (info().plates)", () => {
++  it("platesOfChunks: the frames with a plate over every chunk; null where a chunk was drawn by a page that does not say", () => {
++    expect(platesOfChunks([{ plates: [] }, { plates: [76, 77, 78] }, { plates: [104, 90] }])).toEqual({ frames: 5, first: 76, last: 104 });
++    expect(platesOfChunks([{ plates: [] }, { plates: [] }])).toEqual({ frames: 0, first: null, last: null });
++    expect(platesOfChunks([{ plates: [3] }, {}])).toBeNull();
++    expect(platesOfChunks([{ plates: [3] }, { plates: null }])).toBeNull();
++    expect(platesOfChunks([])).toBeNull();
++  });
++  it("the record carries them and says how they were read", () => {
++    const r = captionsRecordOf({ asked: null, pageFirst: true, pageLast: true, take: true, plates: { frames: 29, first: 76, last: 104 }, words: WHOLE });
++    expect(r.captions).toBe(true);
++    expect(r.captionsRead.plates).toEqual({ frames: 29, first: 76, last: 104 });
++    expect(r.captionsRead.what).toContain("window.vrPoker.info().plates after each frame");
++    expect(r.captionsRead.what).not.toContain("not which frames hold a plate");
++    // The switches on and no plate in any frame of the clip: both are said; since B1856 (2) the record does not say true for it.
++    expect(captionsRecordOf({ asked: null, pageFirst: true, pageLast: true, take: true, plates: { frames: 0, first: null, last: null } })).toMatchObject({ captions: false, captionsRead: { plates: { frames: 0 } } });
++    expect(captionsRecordOf({ asked: null, pageFirst: true, pageLast: true, take: true }).captionsRead.plates).toBeNull();
++  });
++});
++
++describe("the switch --no-captions", () => {
++  it("reads what was asked, and refuses both at once", () => {
++    expect(captionsAskedOf({})).toBeNull();
++    expect(captionsAskedOf({ captions: true })).toBe("on");
++    expect(captionsAskedOf({ "no-captions": true })).toBe("off");
++    expect(() => captionsAskedOf({ captions: true, "no-captions": true })).toThrow(/--captions and --no-captions/);
++  });
++  it("is named in the usage and is one of the tool's switches, and the page's switch is set off before the draw", () => {
++    expect(USAGE).toContain("[--captions | --no-captions]");
++    const text = readFileSync(join(root, "tools/clip.mjs"), "utf8");
++    expect(text).toMatch(/switches: \[[^\]]*"no-captions"/);
++    expect(text).toContain("window.vrPoker.setCaptions(false)");
++  });
++  it("a clip asked with the plates off never uses a chunk drawn with them on; a clip asked as before keeps its signature", () => {
++    const before = { take: "t", view: "eyes", captions: false, from: 0 };
++    expect(signatureOf({ ...before, ...(captionsAskedOf({}) === "off" ? { captionsOff: true } : {}) })).toBe(signatureOf(before));
++    expect(signatureOf({ ...before, ...(captionsAskedOf({ "no-captions": true }) === "off" ? { captionsOff: true } : {}) })).not.toBe(signatureOf(before));
++  });
++});
++
++// The lead's B1856 (2), Dec 6, 2026: Test Talk 21's three records said captions true while no plate of words was
++// in the picture (the seat at 3x: the plate hangs where the player's eyes look, above this frame). A record that
++// says so does not read what it names. Now the tool prints, for each drawn frame in which a line sounds, the
++// plate's box in px inside the frame and the share of it that is seen (the page's info().plateBoxes), and the
++// record says captions true only when that share is 0.98 or more.
++describe("captions true only when the whole plate is in the picture (B1856 (2))", () => {
++  const on = { asked: "on", pageFirst: true, pageLast: true, take: true };
++  const whole = { man: "Sal", box: [400, 40, 880, 120], seen: 1 };
++  const edge = { man: "Sal", box: [400, -70, 880, 6], seen: 0.079 };
++  it("wordsRowOf: a frame's row where a line sounds or a plate is drawn; none for a silent frame; null where the page gives no boxes", () => {
++    expect(wordsRowOf(76, { speaking: 1, boxes: [whole] })).toEqual({ frame: 76, sounds: 1, plates: [whole] });
++    expect(wordsRowOf(9, { speaking: 1, boxes: [] })).toEqual({ frame: 9, sounds: 1, plates: [] });
++    // The page's sheets are used in order whoever speaks: the plate is named by the caption's speaker, not the sheet.
++    expect(wordsRowOf(8, { speaking: 1, speakers: ["Vince"], boxes: [{ sheet: "ui.caption.Sal", box: [1, 2, 3, 4], seen: 1 }] })).toEqual({ frame: 8, sounds: 1, plates: [{ man: "Vince", box: [1, 2, 3, 4], seen: 1 }] });
++    expect(wordsRowOf(8, { speaking: 1, boxes: [{ sheet: "ui.caption.Sal", box: [1, 2, 3, 4], seen: 1 }] })!.plates[0].man).toBe("ui.caption.Sal");
++    expect(wordsRowOf(3, { speaking: 0, boxes: [] })).toBeUndefined();
++    expect(wordsRowOf(3, { speaking: 1, boxes: undefined })).toBeNull();
++    expect(wordsRowOf(3, { speaking: 1, boxes: null })).toBeNull();
++  });
++  it("wordsLineOf prints the plate's box in px and the share of it that is seen", () => {
++    expect(wordsLineOf({ frame: 76, sounds: 1, plates: [edge] })).toBe("  frame 76: a line sounds; Sal's plate at [400, -70, 880, 6] px, 0.079 of it in the picture");
++    expect(wordsLineOf({ frame: 9, sounds: 1, plates: [] })).toBe("  frame 9: a line sounds; no plate is drawn");
++    expect(wordsLineOf({ frame: 80, sounds: 0, plates: [{ man: "Vince", box: null, seen: 0 }] })).toBe("  frame 80: no line sounds; Vince's plate behind the camera, 0 of it in the picture");
++  });
++  it("wordsSeenOf: over every chunk, the frames with a plate, the least share seen and where; null where a chunk was not read", () => {
++    const done = [{ words: [{ frame: 9, sounds: 1, plates: [] }] }, { words: [{ frame: 76, sounds: 1, plates: [whole] }, { frame: 77, sounds: 1, plates: [edge] }] }];
++    expect(wordsSeenOf(done)).toEqual({ atLeast: 0.98, voicedFrames: 3, plateFrames: 2, wholeFrames: 1, voicedWithoutPlate: 1, leastSeen: { frame: 77, man: "Sal", seen: 0.079 }, whole: false, state: "words not read", wordsOwedFrames: null, wordsShownFrames: null, wordsNotShown: null, voicedNoWordFrames: null });
++    expect(wordsSeenOf([{ words: [{ frame: 76, sounds: 1, plates: [whole] }] }])).toMatchObject({ plateFrames: 1, wholeFrames: 1, whole: true });
++    expect(wordsSeenOf([{ words: [{ frame: 76, sounds: 1, plates: [{ ...whole, seen: 0.98 }] }] }]).whole).toBe(true);
++    expect(wordsSeenOf([{ words: [{ frame: 76, sounds: 1, plates: [{ ...whole, seen: 0.979 }] }] }]).whole).toBe(false);
++    // No plate in any frame: nothing is seen whole.
++    expect(wordsSeenOf([{ words: [] }])).toMatchObject({ plateFrames: 0, leastSeen: null, whole: false });
++    expect(wordsSeenOf([{ words: [] }, {}])).toBeNull();
++    expect(wordsSeenOf([{ words: null }])).toBeNull();
++    expect(wordsSeenOf([])).toBeNull();
++  });
++  it("the record: true only with the switches on AND every plate 0.98 or more inside the frame", () => {
++    // Since B1870 (i) the rows carry the word owed at the frame (wordsRowOf makes them so where the page gives its tick and lines).
++    const owes = { tick: 160, wordNow: true, rowWords: true, owed: [{ lineId: "D2.10", speaker: "Sal", w: "Allergies!" }], namedBy: "speaker" };
++    const seen = wordsSeenOf([{ words: [{ frame: 80, sounds: 1, plates: [whole], ...owes }] }]);
++    const cut = wordsSeenOf([{ words: [{ frame: 76, sounds: 1, plates: [edge], ...owes }] }]);
++    expect(captionsRecordOf({ ...on, words: seen })).toMatchObject({ captions: true, captionsRead: { words: { whole: true } } });
++    // Test Talk 21 as it was drawn: the switches on, the plate's lower edge alone in the picture.
++    expect(captionsRecordOf({ ...on, words: cut })).toMatchObject({ captions: false, captionsRead: { pageFirst: true, pageLast: true, take: true, words: { whole: false, leastSeen: { frame: 76, seen: 0.079 } } } });
++    expect(captionsRecordOf({ ...on, words: cut }).captionsRead.what).toContain("0.98");
++    // The switch off: false, whatever the boxes say.
++    expect(captionsRecordOf({ asked: "off", pageFirst: false, pageLast: false, take: true, words: seen }).captions).toBe(false);
++  });
++  it("a page that gives no boxes: NOT MEASURED, so the record does not say true", () => {
++    const r = captionsRecordOf({ ...on, words: null });
++    expect(r.captions).toBe(false);
++    expect(r.captionsRead.words).toBeNull();
++    expect(r.captionsRead.what).toContain("NOT MEASURED");
++    expect(captionsRecordOf(on).captions).toBe(false);
++  });
++});
++
++// The lead's B1870 (i) and (ii), Dec 6, 2026: two kinds of voiced frame without a plate. A frame inside the span
++// of a word the script gives the row, with no whole plate in the picture: captions false. A frame in which the
++// file sounds and the script gives no word at that time: counted apart, and it does not make captions false. The
++// plate may come up to 2 frames after a word begins. The record tells three states apart: the words shown whole,
++// the words not shown whole, no words in the row. Nobody writes words into a wordless row to earn a plate.
++describe("the words the script gives a row, and the frames that owe them a plate (B1870 (i), (ii))", () => {
++  const on = { asked: "on", pageFirst: true, pageLast: true, take: true };
++  // The checked lists as they stand (MEASURED Dec 6, 2026): script/lines.json and items[row].timing of public/audio/manifest.json.
++  const d210 = { kind: "line", spoken: "Allergies!" };
++  const d210Timing = { sound: { from: 0.02, to: 3.45 }, words: [{ w: "Allergies!", start: 2.494, end: 3.238 }] };
++  const c621 = { kind: "line", spoken: "Heh." };
++  const c621Timing = { sound: { from: 0.03, to: 3.83 }, words: [] };
++  const f133 = { kind: "sound", spoken: "" };
++  const f133Timing = { sound: { from: 0, to: 7.81 }, words: [] };
++  const spans: Record<string, unknown> = { "D2.10": wordSpansOf(d210, d210Timing), "C6.21": wordSpansOf(c621, c621Timing), "F1.33": wordSpansOf(f133, f133Timing) };
++  const spansOf = (id: string) => spans[id] ?? null;
++  const sal = { lineId: "D2.10", speaker: "Sal", startTick: 0, endTick: 210 };
++  const donnie = { lineId: "F1.33", speaker: "Donnie", startTick: 0, endTick: 474 };
++  const plate = (man: string, seen = 1) => ({ sheet: "ui.caption.Sal", box: [400, 40, 880, 120], seen, man });
++  // A row made up as the tool makes it: frame n is tick 2n.
++  const rowAt = (frame: number, line: typeof sal, boxes: { sheet: string; box: number[]; seen: number; man: string }[]) =>
++    wordsRowOf(frame, { speaking: 1, tick: frame * 2, lines: [line], speakers: boxes.map((b) => b.man), boxes }, { spansOf });
++
++  it("wordSpansOf: the word times of the checked list in the row's own ticks; one span over the file where the script gives words and the list no times; none for a row with no words", () => {
++    expect(wordSpansOf(d210, d210Timing)).toEqual([{ w: "Allergies!", from: 150, to: 194, timed: true }]);
++    expect(wordSpansOf(c621, c621Timing)).toEqual([{ w: "Heh.", from: 2, to: 230, timed: false }]);
++    expect(wordSpansOf(c621, undefined)).toEqual([{ w: "Heh.", from: 0, to: null, timed: false }]);
++    // B1870 (ii): a row of kind sound has no words, whatever its text says; so has a line with nothing spoken.
++    expect(wordSpansOf(f133, f133Timing)).toEqual([]);
++    expect(wordSpansOf({ kind: "sound", spoken: "", text: "laughing so hard he cannot finish the sentence" }, f133Timing)).toEqual([]);
++    expect(wordSpansOf({ kind: "line", spoken: " " }, d210Timing)).toEqual([]);
++    // A row the script does not hold: not known.
++    expect(wordSpansOf(undefined, d210Timing)).toBeNull();
++  });
++  it("wordsRowOf: the words owed at a frame, after 2 frames' slack from the word's start; the frames of a file with no word at that time say so", () => {
++    // Before the word (D2.10 sounds from tick 0, its word from tick 150): the file sounds, no word at that time.
++    expect(rowAt(40, sal, [])).toMatchObject({ frame: 40, sounds: 1, tick: 80, wordNow: false, rowWords: true, owed: [], plates: [] });
++    // The word's first two frames: inside the span, not yet owed.
++    expect(rowAt(75, sal, [])).toMatchObject({ wordNow: true, owed: [] });
++    expect(rowAt(76, sal, [])).toMatchObject({ wordNow: true, owed: [] });
++    expect(rowAt(77, sal, [])).toMatchObject({ wordNow: true, owed: [{ lineId: "D2.10", speaker: "Sal", w: "Allergies!" }] });
++    expect(rowAt(96, sal, [plate("Sal")])).toMatchObject({ wordNow: true, owed: [{ w: "Allergies!" }], namedBy: "speaker" });
++    // The word has ended (tick 194): the plate may stay as long as the page keeps it; nothing is owed.
++    expect(rowAt(97, sal, [plate("Sal")])).toMatchObject({ wordNow: false, owed: [] });
++    // A row with no words: nothing owed in any frame.
++    expect(rowAt(100, donnie, [])).toMatchObject({ sounds: 1, wordNow: false, rowWords: false, owed: [] });
++    // A page that gives no tick or no lines, or a row the script does not hold: the words are not read, and the row says so by carrying no owed.
++    expect(wordsRowOf(77, { speaking: 1, boxes: [] }, { spansOf })).toEqual({ frame: 77, sounds: 1, plates: [] });
++    expect(wordsRowOf(77, { speaking: 1, tick: 154, lines: [{ ...sal, lineId: "X9.99" }], boxes: [] }, { spansOf })).toEqual({ frame: 77, sounds: 1, plates: [] });
++  });
++  it("wordsLineOf says the word owed and whether the row has words", () => {
++    expect(wordsLineOf(rowAt(77, sal, []))).toBe('  frame 77: a line sounds, the word "Allergies!" owed; no plate is drawn');
++    expect(wordsLineOf(rowAt(40, sal, []))).toBe("  frame 40: a line sounds, no word at this time; no plate is drawn");
++    expect(wordsLineOf(rowAt(100, donnie, []))).toBe("  frame 100: a line sounds, no words in the row; no plate is drawn");
++  });
++  it("ROW FIRST: a made-up record with a word's span and no plate in it comes out false", () => {
++    const rows = [];
++    for (let f = 0; f < 105; f++) rows.push(rowAt(f, sal, []));
++    const seen = wordsSeenOf([{ words: rows }]);
++    expect(seen).toMatchObject({ state: "words not shown whole", wordsOwedFrames: 20, wordsShownFrames: 0, wordsNotShown: { frames: 20, first: 77, last: 96 }, voicedNoWordFrames: 83 });
++    expect(captionsRecordOf({ ...on, words: seen })).toMatchObject({ captions: false, words: "not shown whole" });
++    // The same with the plate cut by the frame's edge in the word's span, and with another man's plate whole.
++    const cut = wordsSeenOf([{ words: rows.map((r, f) => (f >= 75 ? rowAt(f, sal, [plate("Sal", 0.5)]) : r)) }]);
++    expect(captionsRecordOf({ ...on, words: cut })).toMatchObject({ captions: false, words: "not shown whole" });
++    const other = wordsSeenOf([{ words: rows.map((r, f) => (f >= 75 ? rowAt(f, sal, [plate("Vince")]) : r)) }]);
++    expect(other).toMatchObject({ state: "words not shown whole", wordsShownFrames: 0 });
++    // One frame of the word's span without the plate is enough.
++    const oneShort = wordsSeenOf([{ words: rows.map((r, f) => (f >= 75 && f !== 90 ? rowAt(f, sal, [plate("Sal")]) : r)) }]);
++    expect(oneShort).toMatchObject({ state: "words not shown whole", wordsOwedFrames: 20, wordsShownFrames: 19, wordsNotShown: { frames: 1, first: 90, last: 90 } });
++    expect(captionsRecordOf({ ...on, words: oneShort }).captions).toBe(false);
++  });
++  it("ROW FIRST: one with a wordless sound alone comes out with no words owed, neither true nor false", () => {
++    const rows = [];
++    for (let f = 0; f < 237; f++) rows.push(rowAt(f, donnie, []));
++    const seen = wordsSeenOf([{ words: rows }]);
++    expect(seen).toMatchObject({ state: "no words in the row", wordsOwedFrames: 0, wordsShownFrames: 0, wordsNotShown: { frames: 0, first: null, last: null }, voicedNoWordFrames: 237, voicedWithoutPlate: 237 });
++    const r = captionsRecordOf({ ...on, words: seen });
++    expect(r).toMatchObject({ captions: null, words: "none in the row" });
++    expect(r.captionsRead.what).toContain("no words in the row");
++    // The switch off stays false.
++    expect(captionsRecordOf({ asked: "off", pageFirst: false, pageLast: false, take: true, words: seen }).captions).toBe(false);
++  });
++  it("the words shown whole: the plate up within 2 frames of the word's start and whole to the word's end; the frames before the word do not make it false", () => {
++    const rows = [];
++    for (let f = 0; f < 105; f++) rows.push(rowAt(f, sal, f >= 77 ? [plate("Sal")] : []));
++    const seen = wordsSeenOf([{ words: rows }]);
++    expect(seen).toMatchObject({ state: "words shown whole", wordsOwedFrames: 20, wordsShownFrames: 20, wordsNotShown: { frames: 0 }, voicedNoWordFrames: 83, voicedWithoutPlate: 77, whole: true });
++    expect(captionsRecordOf({ ...on, words: seen })).toMatchObject({ captions: true, words: "shown whole" });
++    // The plate one frame later than the slack allows: false.
++    const late = wordsSeenOf([{ words: rows.map((r, f) => (f === 77 ? rowAt(f, sal, []) : r)) }]);
++    expect(captionsRecordOf({ ...on, words: late })).toMatchObject({ captions: false, words: "not shown whole" });
++  });
++  it("a piece of a row with words, cut before its word: none owed in these frames, and it is not called a row with no words", () => {
++    const rows = [];
++    for (let f = 0; f < 40; f++) rows.push(rowAt(f, sal, []));
++    const seen = wordsSeenOf([{ words: rows }]);
++    expect(seen).toMatchObject({ state: "no word owed in these frames", wordsOwedFrames: 0 });
++    expect(captionsRecordOf({ ...on, words: seen })).toMatchObject({ captions: null, words: "none owed in these frames" });
++  });
++  it("words not read (a page that gives no tick or lines, or a row the script does not hold): the record does not say true", () => {
++    const seen = wordsSeenOf([{ words: [wordsRowOf(80, { speaking: 1, speakers: ["Sal"], boxes: [plate("Sal")] })] }]);
++    expect(seen).toMatchObject({ state: "words not read", wordsOwedFrames: null, whole: true });
++    expect(captionsRecordOf({ ...on, words: seen })).toMatchObject({ captions: false, words: "not read" });
++    expect(captionsRecordOf({ ...on, words: null })).toMatchObject({ captions: false, words: "not read" });
++  });
++  it("the tool reads the script's rows and the checked list's word times, and asks the page its tick and its lines", () => {
++    const text = readFileSync(join(root, "tools/clip.mjs"), "utf8");
++    expect(text).toContain("script/lines.json");
++    expect(text).toContain("public/audio/manifest.json");
++    expect(text).toMatch(/tick: world\?\.tick/);
++    expect(text).toMatch(/lines: Array\.isArray\(speaking\)/);
++    // The lists in the tree: the three rows of Test Talk 22 as the tool will read them.
++    const lines = JSON.parse(readFileSync(join(root, "script/lines.json"), "utf8"));
++    const list = JSON.parse(readFileSync(join(root, "public/audio/manifest.json"), "utf8"));
++    const of = wordSpansReader(lines, list);
++    expect(of("D2.10")).toEqual([{ w: "Allergies!", from: 150, to: 194, timed: true }]);
++    expect(of("C6.21")).toEqual([{ w: "Heh.", from: 2, to: 230, timed: false }]);
++    expect(of("F1.33")).toEqual([]);
++    expect(of("X9.99")).toBeNull();
++  });
++});
+diff --git a/tools/_scratch_clip21.mjs b/tools/_scratch_clip21.mjs
+new file mode 100644
+index 000000000..9a2ec7c0a
+--- /dev/null
++++ b/tools/_scratch_clip21.mjs
+@@ -0,0 +1,654 @@
++#!/usr/bin/env node
++// npm run clip -- [--take FILE.take.json | --preset p [--seed n]] [--from FRAME] [--seconds S] [--view eyes]
++//                 [--tier preview] [--format preview|WIDTHxHEIGHT] [--captions | --no-captions] [--sounds DIR] [--chunk N]
++//                 [--name NAME] [--dir DIR] [--attached | --detached] [--max-chunks N] [--fresh]
++//                 --status NAME
++// Run it as: node tools/clip.mjs --preset phase0.throw --seconds 4
++// A video drawn frame by frame from a take, with its mixed sound (kit/05-ARCHITECTURE.md, The helper
++// commands; Previews and clips):
++//   - every frame is drawn alone in capture (the same frame is the same picture whatever was drawn before);
++//   - the frame count is the length times the rate (clock.captureFps), checked before a frame is drawn and
++//     again on the finished file;
++//   - the sound is the offline mix of the same stretch of the take (tools/mix.mjs); with no sound file yet the
++//     clip carries silence, and the record lists what was skipped;
++//   - H.264 in MP4 with AAC sound, 4:2:0, the index at the front: playable on a phone;
++//   - free disk is checked against work.freeDiskGb before each chunk, and a chunk's frames are deleted once
++//     the chunk is encoded and its frame count checked;
++//   - it draws from its own built copy of the site, made when the clip begins (tools/lib/frozen.mjs): a
++//     change in the working tree while it draws neither stops it nor reaches a frame;
++//   - it works in chunks and can be stopped and run again: a finished chunk is never drawn twice. The same
++//     asking carries on from the site and the take the clip began with; --fresh starts over. Once a clip is
++//     done, the same asking makes it again only if the site now builds to something else;
++//   - when the second frame's time says the whole clip will outrun one step (work.stepMinutes) it carries on detached,
++//     with a log, and says so; --attached keeps it here, --detached sends it off at once;
++//   - no more clips are drawn at once on one machine than work.renderProcessesPerMachine;
++//     --status NAME says how far a clip is; --max-chunks N draws at most N chunks in this run and stops.
++// The clip is out/work/clips/<name>.mp4 with its record; its working folder is out/work/clips/<name>/
++// (--dir DIR puts both somewhere else).
++// Only `keep` writes to a tracked folder.
++import { spawn } from "node:child_process";
++import { existsSync, mkdirSync, openSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
++import { basename, dirname, join, resolve } from "node:path";
++import { fileURLToPath } from "node:url";
++import { UsageError, main, parse, whole, ffmpeg, probe, safeOutput, sha256, sha256Of, shown, safeName, needDisk, recordOf, writeJson, config, at, root } from "./lib/cli.mjs";
++import { mountainTime } from "./lib/paths.mjs";
++import { mixTake } from "./mix.mjs";
++import { RATE } from "./lib/mixer.mjs";
++import { holdPeak } from "./lib/cardvideo.mjs";
++
++// The name under which a kept take is served to the page, beside the site.
++export const HANDED_TAKE = "clip-take.json";
++
++export const USAGE = "Usage: node tools/clip.mjs [--take FILE | --preset p [--seed n]] [--from FRAME] [--seconds S] [--view v] [--tier t] [--format f] [--captions | --no-captions] [--sounds DIR] [--chunk N] [--name NAME] [--dir DIR] [--attached | --detached] [--max-chunks N] [--fresh]\n       node tools/clip.mjs --status NAME [--dir DIR]";
++
++/** The chunks of a run of frames. Pure. */
++export const chunksOf = (from, frames, chunk) => {
++  const list = [];
++  for (let done = 0, index = 0; done < frames; done += chunk, index++) list.push({ index, from: from + done, count: Math.min(chunk, frames - done) });
++  return list;
++};
++
++/** What will be drawn: the frame count is the length times the rate, and all of it is inside the take. Pure. */
++export const planOf = ({ ticks, tickHz, fps, from = 0, seconds = null, chunk = null, width, height }) => {
++  if (!Number.isInteger(tickHz / fps)) throw new Error(`The take's ${tickHz} ticks a second do not divide evenly by ${fps} frames a second.`);
++  const ticksPerFrame = tickHz / fps;
++  if (width % 2 || height % 2) throw new UsageError(`H.264 as a phone plays it needs an even width and height; ${width}x${height} is not.`);
++  const length = seconds ?? (ticks - from * ticksPerFrame) / tickHz;
++  const exact = length * fps;
++  const frames = Math.round(exact);
++  if (!(length > 0) || Math.abs(exact - frames) > 1e-9 || frames < 1) throw new UsageError(`${length} s at ${fps} frames a second is not a whole number of frames.`);
++  if ((from + frames) * ticksPerFrame > ticks) throw new UsageError(`The take is ${ticks / tickHz} s long (${ticks / ticksPerFrame} frames of sound and motion); frames ${from} to ${from + frames - 1} are not all inside it.`);
++  // Half a second of clip to a chunk, unless told: at preview size in software a frame takes seconds, and a
++  // chunk is what is lost when a run is stopped.
++  const size = chunk ?? Math.max(1, Math.round(fps / 2));
++  return { from, frames, fps, seconds: frames / fps, ticksPerFrame, fromTick: from * ticksPerFrame, ticks: frames * ticksPerFrame, chunk: size, chunks: chunksOf(from, frames, size) };
++};
++
++/** Whether the work stays in this process. Pure: the seconds come from the first frame's timing. */
++export const whereOf = ({ estimateSeconds, stepMinutes, attached = false, detached = false }) => {
++  if (attached && detached) throw new UsageError("Give --attached or --detached, not both.");
++  if (attached) return "here";
++  if (detached) return "detached";
++  return estimateSeconds > stepMinutes * 60 ? "detached" : "here";
++};
++
++/** What must be the same for a finished chunk to be used again. */
++export const signatureOf = (parts) => sha256(JSON.stringify(parts));
++
++/** Union of units drawn as stand-ins at the clip's first and last frames, in canonical unit order (B1333 (4)). Pure. */
++export const mergeStandInUnits = (first, last, order = []) => {
++  const seen = new Set([...(first ?? []), ...(last ?? [])]);
++  const ordered = order.filter((u) => seen.has(u));
++  for (const u of seen) if (!ordered.includes(u)) ordered.push(u);
++  return ordered;
++};
++
++/** What was asked of the page's in-world words: "on" (--captions), "off" (--no-captions) or null (neither: the page's own switch stands). */
++export const captionsAskedOf = (o) => {
++  if (o.captions && o["no-captions"]) throw new Error("Give one of --captions and --no-captions, not both.");
++  return o.captions ? "on" : o["no-captions"] ? "off" : null;
++};
++
++/**
++ * What the record says of the page's in-world words (the lead's B1730 (1)). Before this the record's field was
++ * the tool's own --captions switch, which only turns the page's switch on: a take drawn with the plates in the
++ * frame was recorded captions: false (MEASURED: Sal, D2.10, frames 76 to 104, a plate's dark lower edge across
++ * the top). Now it is read at the draw: `pageFirst` and `pageLast` are window.vrPoker.info().captions just after
++ * the clip's first and last frames were drawn (the switch a frame is drawn with), `take` the take's own switch
++ * (its field captions: the world's ui.captionsOn when it was made; null where the take does not say). A plate is
++ * drawn where a man speaks while both are on (src/ui/words3d.ts). Pure.
++ */
++/** The record's field words, for each state of wordsSeenOf (B1870 (ii): three states told apart, and two more that are neither). */
++const WORDS_SAID = { "words shown whole": "shown whole", "words not shown whole": "not shown whole", "no words in the row": "none in the row", "no word owed in these frames": "none owed in these frames", "words not read": "not read" };
++export const captionsRecordOf = ({ asked = null, pageFirst, pageLast, take = null, plates = null, words = null }) => {
++  const read = typeof pageFirst === "boolean" || typeof pageLast === "boolean";
++  const page = read ? pageFirst === true || pageLast === true : asked === "on";
++  // B1856 (2): true only when the plate was MEASURED whole in the picture; the switches alone do not say it.
++  const state = words?.state ?? "words not read";
++  const seenWords = words
++    ? ` The plates in the picture: MEASURED from window.vrPoker.info().plateBoxes after each frame. The words owed (B1870 (i)): a frame inside the span of a word the script gives the row (script/lines.json, the word times of public/audio/manifest.json), from 2 frames after the word begins, owes the speaker's plate ${words.atLeast} or more inside the frame (what stands in front of a plate is not read). The field words says one of: "shown whole" (captions true: the switches on, every owed frame has it, and no plate drawn is cut), "not shown whole" (captions false), "none in the row" (no words in the row: the lines that sound have none in the script; captions null, neither true nor false), "none owed in these frames" (a piece of a row cut clear of its words; captions null), "not read" (captions false). A frame in which a file sounds and the script gives no word at that time is counted apart (voicedNoWordFrames) and does not make captions false. This clip: ${words.state ?? "words not read"}.`
++    : " The plates in the picture: NOT MEASURED (this page gives no info().plateBoxes, or a chunk was drawn before the tool read them), so captions is not said true (B1856 (2)).";
++  return {
++    captions: !(page && take !== false) ? false : state === "words shown whole" ? true : state === "no words in the row" || state === "no word owed in these frames" ? null : false,
++    words: WORDS_SAID[state],
++    captionsRead: {
++      what: (read
++        ? "MEASURED by the recorder: window.vrPoker.info().captions just after the clip's first and last frames were drawn (the page's switch a frame is drawn with), and the take's own switch (its field captions). true: the plates of the page's words are drawn wherever a man speaks in the clip. " + (plates ? "The frames that hold a plate are counted from window.vrPoker.info().plates after each frame was drawn." : "It reads the switches, not which frames hold a plate (this page gives no info().plates).")
++        : "NOT READ: the page gave no switch; this is what the command asked, and the take's own switch.") + seenWords,
++      asked,
++      pageFirst: typeof pageFirst === "boolean" ? pageFirst : null,
++      pageLast: typeof pageLast === "boolean" ? pageLast : null,
++      take: typeof take === "boolean" ? take : null,
++      plates,
++      words,
++    },
++  };
++};
++
++/**
++ * The jaw of the drawn mesh in one frame (the lead's B1856 (4)). `read` is window.vrPoker.info().mouths just
++ * after the frame was drawn: each seen head's jawOpen, 0 to 1, as its mesh held it (src/capture/mouths.ts).
++ * Null: the page gives no such reading, so the frame was not read (never an empty row for that). Pure.
++ */
++export const mouthsRowOf = (frame, read) =>
++  Array.isArray(read) ? { frame, jaw: Object.fromEntries(read.map((m) => [m.man, Math.round(m.jawOpen * 1e4) / 1e4])) } : null;
++
++/**
++ * The record's field `mouths`: every man's drawn jaw, frame by frame over all chunks in frame order, for the
++ * sound's check of the mouth against the sound (pipeline/sound/mouthsound.mjs). A frame in which a man's head
++ * was not seen holds null for him, not 0. NOT MEASURED, with no numbers, when any chunk carries no rows. Pure.
++ */
++export const mouthsRecordOf = (done) => {
++  if (!done.length || done.some((d) => !Array.isArray(d.mouths)))
++    return { what: "NOT MEASURED: this page gives no window.vrPoker.info().mouths, or a chunk was drawn before the tool read it, so the jaw of the drawn mesh is not in this record (B1856 (4)).", frames: null, first: null, last: null, jaw: null };
++  const rows = done.flatMap((d) => d.mouths).sort((a, b) => a.frame - b.frame);
++  const men = [...new Set(rows.flatMap((r) => Object.keys(r.jaw)))];
++  return {
++    what: "MEASURED by the recorder: window.vrPoker.info().mouths just after each frame was drawn: each seen head's jawOpen (0 at rest, to 1) as the mesh of that frame held it (src/capture/mouths.ts); null where a man's head was not seen. One number a frame, from frame first to frame last.",
++    frames: rows.length,
++    first: rows.length ? rows[0].frame : null,
++    last: rows.length ? rows[rows.length - 1].frame : null,
++    jaw: Object.fromEntries(men.map((man) => [man, rows.map((r) => r.jaw[man] ?? null)])),
++  };
++};
++
++/**
++ * The clip's frames that hold a plate of the page's words, over every chunk: how many, the first and the last.
++ * A chunk's `plates` is the list of its frames drawn with one or more plates (window.vrPoker.info().plates after
++ * each frame). Null: a chunk was drawn by a page that does not give the field, so it was not read. Pure.
++ */
++export const platesOfChunks = (done) => {
++  if (!done.length || done.some((d) => !Array.isArray(d.plates))) return null;
++  const all = done.flatMap((d) => d.plates);
++  return { frames: all.length, first: all.length ? Math.min(...all) : null, last: all.length ? Math.max(...all) : null };
++};
++
++/**
++ * The words in the picture, frame by frame (the lead's B1856 (2)). `read` is what the page said just after the
++ * frame was drawn: `speaking`, how many lines sound at its tick (state().talk.speaking), and `boxes`, the page's
++ * info().plateBoxes (each seen plate's box in px and the share of its area inside the frame). A row for a frame
++ * in which a line sounds or a plate is drawn; undefined for a silent frame; null where the page gives no boxes.
++ * `speakers`: who speaks each caption of the page's list at that tick (state().ui.captions), in the sheets' order.
++ */
++export const wordsRowOf = (frame, read, { spansOf = null, ticksPerFrame = 2, slackFrames = 2 } = {}) => {
++  if (!read || !Array.isArray(read.boxes)) return null;
++  const sounds = Number(read.speaking) || 0;
++  if (!sounds && !read.boxes.length) return undefined;
++  // The page uses its sheets in order, whoever speaks (MEASURED: Vince's C6.21 is drawn on the sheet ui.caption.Sal),
++  // so a plate is named by the speaker of the caption at its place in the page's list, where the page says them.
++  const speakers = Array.isArray(read.speakers) && read.speakers.length === read.boxes.length ? read.speakers : null;
++  const row = { frame, sounds, plates: read.boxes.map((b, i) => ({ man: speakers ? speakers[i] : (b.sheet ?? b.man ?? null), box: b.box ?? null, seen: b.seen })) };
++  // B1870 (i): the words the script gives the lines that sound at this frame's tick. Not read (no field owed) where
++  // the page gives no tick or no lines, or a line that sounds is not a row the tool holds.
++  if (typeof spansOf !== "function" || typeof read.tick !== "number" || !Array.isArray(read.lines)) return row;
++  const owed = [];
++  let wordNow = false;
++  let rowWords = false;
++  for (const l of read.lines) {
++    const spans = spansOf(l.lineId);
++    if (!Array.isArray(spans)) return row;
++    if (spans.length) rowWords = true;
++    for (const s of spans) {
++      const from = l.startTick + s.from;
++      const to = s.to === null || s.to === undefined ? l.endTick : Math.min(l.startTick + s.to, l.endTick);
++      if (read.tick < from || read.tick >= to) continue;
++      wordNow = true;
++      // The plate may come up to `slackFrames` frames after the word begins.
++      if (read.tick >= from + slackFrames * ticksPerFrame) owed.push({ lineId: l.lineId, speaker: l.speaker, w: s.w });
++    }
++  }
++  return { ...row, tick: read.tick, wordNow, rowWords, owed, namedBy: speakers ? "speaker" : "sheet" };
++};
++
++/**
++ * The words the script gives a row, in the row's own ticks (B1870 (i), (ii)). `row` is the row of
++ * script/lines.json, `timing` its items[row].timing in the list of what ships (public/audio/manifest.json).
++ * A row has words when its kind is "line" and something is spoken; a row of kind "sound" has none, whatever its
++ * text says, and nobody writes words into one to earn a plate. Where the checked list times the words, each
++ * word's span; where it holds none (C6.21: "Heh." with no word timed), one span over the file's sound, or to the
++ * line's end where the list does not say the sound. Null: the script does not hold the row. Pure.
++ */
++export const wordSpansOf = (row, timing, tickHz = 60) => {
++  if (!row) return null;
++  const spoken = String(row.spoken ?? "").trim();
++  if (row.kind !== "line" || !spoken) return [];
++  const words = Array.isArray(timing?.words) ? timing.words.filter((w) => typeof w.start === "number" && typeof w.end === "number") : [];
++  if (words.length) return words.map((w) => ({ w: w.w, from: Math.round(w.start * tickHz), to: Math.round(w.end * tickHz), timed: true }));
++  const s = timing?.sound;
++  return [{ w: spoken, from: typeof s?.from === "number" ? Math.round(s.from * tickHz) : 0, to: typeof s?.to === "number" ? Math.round(s.to * tickHz) : null, timed: false }];
++};
++
++/** `spansOf(lineId)` over the script's rows (script/lines.json) and the list of what ships (public/audio/manifest.json). */
++export const wordSpansReader = (lines, list, tickHz = 60) => {
++  const rows = new Map((Array.isArray(lines) ? lines : []).map((r) => [r.id, r]));
++  const kept = new Map();
++  return (lineId) => {
++    if (!kept.has(lineId)) kept.set(lineId, wordSpansOf(rows.get(lineId), list?.items?.[lineId]?.timing, tickHz));
++    return kept.get(lineId);
++  };
++};
++
++/** The line the tool prints for such a frame: the plate's box in px inside the frame and the share of it seen. */
++export const wordsLineOf = (row) =>
++  `  frame ${row.frame}: ${row.sounds ? "a line sounds" : "no line sounds"}${!row.sounds || !Array.isArray(row.owed) ? "" : row.owed.length ? `, the word ${row.owed.map((o) => JSON.stringify(o.w)).join(" and ")} owed` : row.wordNow ? ", a word begun, its plate not yet owed" : row.rowWords ? ", no word at this time" : ", no words in the row"}; ` +
++  (row.plates.length ? row.plates.map((b) => `${b.man}'s plate ${b.box ? `at [${b.box.join(", ")}] px` : "behind the camera"}, ${b.seen} of it in the picture`).join("; ") : "no plate is drawn");
++
++/**
++ * Over every chunk: the frames in which a line sounds, those with a plate, those whose every plate is `atLeast`
++ * or more inside the frame, the least share and where. `whole` is what lets a record say captions true: one
++ * plate or more, and none under `atLeast`. Frames in which a line sounds and the page draws no plate are counted
++ * apart (a sound with no words has none to show). Null: a chunk carries no rows, so it was not read. Pure.
++ */
++export const wordsSeenOf = (done, atLeast = 0.98) => {
++  if (!done.length || done.some((d) => !Array.isArray(d.words))) return null;
++  const rows = done.flatMap((d) => d.words);
++  const withPlate = rows.filter((r) => r.plates.length);
++  let leastSeen = null;
++  for (const r of withPlate) for (const b of r.plates) if (!leastSeen || b.seen < leastSeen.seen) leastSeen = { frame: r.frame, man: b.man, seen: b.seen };
++  const wholeFrames = withPlate.filter((r) => r.plates.every((b) => b.seen >= atLeast)).length;
++  // B1870 (i): the frames inside a word's span (after the slack) and those of them with the speaker's plate whole.
++  const read = rows.every((r) => Array.isArray(r.owed));
++  const owedRows = read ? rows.filter((r) => r.owed.length) : [];
++  const shown = (r) => r.owed.every((o) => r.plates.some((b) => b.seen >= atLeast && (r.namedBy !== "speaker" || b.man === o.speaker)));
++  const notShown = owedRows.filter((r) => !shown(r));
++  const cutPlate = withPlate.length !== wholeFrames;
++  const state = !read
++    ? "words not read"
++    : owedRows.length
++      ? (notShown.length || cutPlate ? "words not shown whole" : "words shown whole")
++      : rows.some((r) => r.rowWords) ? "no word owed in these frames" : "no words in the row";
++  return {
++    atLeast,
++    voicedFrames: rows.filter((r) => r.sounds).length,
++    plateFrames: withPlate.length,
++    wholeFrames,
++    voicedWithoutPlate: rows.filter((r) => r.sounds && !r.plates.length).length,
++    leastSeen,
++    whole: withPlate.length > 0 && wholeFrames === withPlate.length,
++    state,
++    wordsOwedFrames: read ? owedRows.length : null,
++    wordsShownFrames: read ? owedRows.length - notShown.length : null,
++    wordsNotShown: read ? { frames: notShown.length, first: notShown[0]?.frame ?? null, last: notShown[notShown.length - 1]?.frame ?? null } : null,
++    voicedNoWordFrames: read ? rows.filter((r) => r.sounds && !r.wordNow).length : null,
++  };
++};
++
++const frameName = (i) => `f${String(i).padStart(6, "0")}.png`;
++const chunkName = (c) => `chunk-${String(c.index).padStart(4, "0")}`;
++let clipsAt = at("out", "work", "clips");
++const clipsDir = () => clipsAt;
++const alive = (pid) => {
++  try {
++    process.kill(pid, 0);
++    return true;
++  } catch {
++    return false;
++  }
++};
++const readState = (dir) => {
++  try {
++    return JSON.parse(readFileSync(join(dir, "clip.state.json"), "utf8"));
++  } catch {
++    return null;
++  }
++};
++
++/** The clips other than this one that a living process is drawing now. */
++export const busyClips = (dir, but = null, isAlive = alive) => {
++  if (!existsSync(dir)) return [];
++  return readdirSync(dir).filter((n) => n !== but).filter((n) => {
++    const s = readState(join(dir, n));
++    return !!s && !s.finished && Number.isInteger(s.pid) && isAlive(s.pid);
++  });
++};
++
++/** When the file at a path of the repo was last written, in Mountain Time; null when it is not there. */
++const fileTime = (path) => {
++  try {
++    return mountainTime(statSync(resolve(root, path)).mtime);
++  } catch {
++    return null;
++  }
++};
++
++/**
++ * The start and the true finish of a finished clip, for --status. The finish is when the clip's file was
++ * written; without the file, the finish the state holds. (A state written before `finishedAt` existed holds
++ * the START under `finished`: that is never shown as the finish when the file's own time can be read.) Pure.
++ */
++export const whenOf = (s, written = null) => {
++  const finished = written ?? s.finishedAt ?? null;
++  const started = s.started ?? (s.finishedAt ? null : s.finished) ?? null;
++  return `${started ? `started at ${started}, ` : ""}${finished ? `finished at ${finished}` : "finished, at a time that is not known (the clip's file is not there)"}`;
++};
++
++const status = (name) => {
++  const dir = join(clipsDir(), safeName(name));
++  const s = readState(dir);
++  if (!s) {
++    const log = existsSync(join(dir, "clip.log"));
++    console.log(log ? `Clip ${name}: sent off, the page is not ready yet and no frame is drawn. Log: ${shown(join(dir, "clip.log"))}` : `Clip ${name}: nothing has been started under ${shown(dir)}.`);
++    return log ? 0 : 1;
++  }
++  const done = s.done.length, all = s.plan ? s.plan.chunks.length : null;
++  const frames = s.done.reduce((a, d) => a + d.frames, 0) + (s.now && !s.finished ? s.now.frames : 0);
++  const state = s.finished ? `${whenOf(s, fileTime(s.output))}: ${s.output}` : s.failed ? `stopped with a failure: ${s.failed}. The same command carries on` : s.pid && alive(s.pid) ? `running, process ${s.pid}` : "not running; the same command carries on from the last finished chunk";
++  console.log(all === null ? `Clip ${name}: the site is built, no frame is drawn yet; ${state}.` : `Clip ${name}: ${done} of ${all} chunks, ${frames} of ${s.plan.frames} frames; ${state}.`);
++  if (s.log) console.log(`Log: ${s.log}`);
++  return 0;
++};
++
++const run = async (argv) => {
++  const o = parse(argv, { valued: ["take", "preset", "seed", "from", "seconds", "view", "tier", "format", "sounds", "chunk", "name", "status", "max-chunks", "dir"], switches: ["captions", "no-captions", "attached", "detached", "fresh"] });
++  if (o._.length) throw new UsageError(`Unknown word ${o._[0]}.`);
++  // --dir: another folder than out/work/clips for the clip and its working folder (never an approved one).
++  if (o.dir) clipsAt = dirname(safeOutput(join(resolve(o.dir), "x")));
++  if (o.status) return status(o.status);
++  if (o.take && (o.preset || o.seed)) throw new UsageError("Give --take, or --preset with --seed, not both.");
++  if (o.attached && o.detached) throw new UsageError("Give --attached or --detached, not both.");
++  if (o.captions && o["no-captions"]) throw new UsageError("Give --captions or --no-captions, not both.");
++  const cfg = config();
++  const tier = o.tier ?? "preview";
++  if (!cfg.tiers[tier]) throw new UsageError(`No tier is named ${tier}. The tiers are ${Object.keys(cfg.tiers).join(", ")}.`);
++  const from = o.from ? whole(o.from, "from") : 0;
++  const secondsAsked = o.seconds !== undefined ? Number(o.seconds) : null;
++  if (secondsAsked !== null && !(secondsAsked > 0)) throw new UsageError("--seconds must be a number over 0.");
++  const chunk = o.chunk ? whole(o.chunk, "chunk", 1) : null;
++  const maxChunks = o["max-chunks"] ? whole(o["max-chunks"], "max-chunks", 1) : null;
++  const seed = o.seed ? whole(o.seed, "seed") : cfg.seed;
++  const preset = o.preset ?? "phase0.throw";
++  const view = o.view ?? "eyes";
++  const sounds = o.sounds ? resolve(o.sounds) : null;
++  if (sounds && !existsSync(sounds)) throw new UsageError(`--sounds ${o.sounds} is not a folder that exists.`);
++  if (o.take && !existsSync(o.take)) throw new Error(`Take not found: ${o.take}`);
++  const { formatOf, pngOf, now, seconds } = await import("./lib/page.mjs");
++  const { buildSite, openSite, siteHash } = await import("./lib/frozen.mjs");
++  let format;
++  try {
++    format = formatOf(o.format ?? "preview", cfg);
++  } catch (e) {
++    throw new UsageError(e.message);
++  }
++  if (format.width % 2 || format.height % 2) throw new UsageError(`H.264 as a phone plays it needs an even width and height; ${format.width}x${format.height} is not.`);
++  const freeGb = needDisk(cfg);
++  const self = fileURLToPath(import.meta.url);
++  const sendOff = (name, dir, why) => {
++    mkdirSync(dir, { recursive: true });
++    const log = join(dir, "clip.log");
++    const fd = openSync(log, "a");
++    const rest = argv.filter((a) => a !== "--detached" && a !== "--attached");
++    const child = spawn(process.execPath, [self, ...rest, ...(o.name ? [] : ["--name", name]), "--attached"], { cwd: process.cwd(), detached: true, stdio: ["ignore", fd, fd], env: { ...process.env, VRPOKER_CLIP_DETACHED: "1" } });
++    child.unref();
++    console.log(`Clip ${name}: ${why}; it carries on detached as process ${child.pid}.`);
++    console.log(`Log: ${shown(log)}`);
++    console.log(`Ask how far it is with: node tools/clip.mjs --status ${name}${o.dir ? ` --dir ${o.dir}` : ""}`);
++    return 0;
++  };
++  // The name comes from what was asked, so the working folder is known before anything is built or drawn.
++  const takeText = o.take ? readFileSync(resolve(o.take), "utf8") : null;
++  const name = safeName(o.name ?? `${o.take ? basename(o.take).replace(/\.take\.json$/, "") : `${preset}${o.seed ? `.s${seed}` : ""}`}.${view}.${tier}.${format.width}x${format.height}${o.captions ? ".captions" : o["no-captions"] ? ".nocaptions" : ""}.f${from}.${secondsAsked !== null ? `${secondsAsked}s` : "whole"}`);
++  const dir = join(clipsDir(), name);
++  const out = join(clipsDir(), `${name}.mp4`);
++  const site = join(dir, "site");
++  if (o.detached) return sendOff(name, dir, "--detached was given");
++
++  const started = now();
++  const base = await recordOf(import.meta.url, {}, { browser: true });
++  const code = { ...base.code, "tools/lib/frozen.mjs": sha256Of(at("tools", "lib", "frozen.mjs")) };
++  const mixCode = { "tools/mix.mjs": sha256Of(at("tools", "mix.mjs")), "tools/lib/mixer.mjs": sha256Of(at("tools", "lib", "mixer.mjs")) };
++  // What was asked. A clip that was stopped carries on only for the same asking, from the site and the take
++  // it began with; what the pictures are made of is the built site, kept by its hash.
++  const request = signatureOf({ take: takeText ? sha256(takeText) : null, preset: o.take ? null : preset, seed: o.take ? null : o.seed ? seed : null, view, tier, width: format.width, height: format.height, captions: !!o.captions, ...(captionsAskedOf(o) === "off" ? { captionsOff: true } : {}), from, seconds: secondsAsked, chunk, code, browser: base.browser });
++  let state = readState(dir);
++  const save = () => writeJson(join(dir, "clip.state.json"), state);
++  if (state && !state.finished && state.pid && state.pid !== process.pid && alive(state.pid)) throw new Error(`Clip ${name} is being made by process ${state.pid}; ask with --status ${name}.`);
++  // No more clips at once on one machine than work.renderProcessesPerMachine.
++  const others = busyClips(clipsDir(), name);
++  if (others.length >= cfg.work.renderProcessesPerMachine) throw new Error(`${others.length} clips are being made on this machine already (${others.join(", ")}); work.renderProcessesPerMachine is ${cfg.work.renderProcessesPerMachine}. This one carries on with the same command once one of them is done.`);
++  const resumed = !!state && !o.fresh && !state.finished && state.request === request && !!state.plan && existsSync(join(dir, "take.json")) && existsSync(site) && siteHash(site).sha256 === state.site?.sha256;
++  if (!resumed) {
++    mkdirSync(dir, { recursive: true });
++    const fresh = join(dir, "site.new");
++    const built = await buildSite(fresh);
++    if (state && !o.fresh && state.finished && state.request === request && state.site?.sha256 === built.sha256 && existsSync(out) && sha256Of(out) === state.outputSha256) {
++      rmSync(fresh, { recursive: true, force: true });
++      console.log(`Clip: ${shown(out)} is already made from the same asking and the same built site (${state.plan.frames} frames).`);
++      return 0;
++    }
++    // Start over: everything of an older run goes, but for the log a detached run is writing.
++    for (const f of readdirSync(dir)) if (f !== "clip.log" && f !== "site.new") rmSync(join(dir, f), { recursive: true, force: true });
++    rmSync(out, { force: true });
++    rmSync(`${out}.record.json`, { force: true });
++    renameSync(fresh, site);
++    state = { name, request, site: { ...built, commit: base.commit, built: base.made }, plan: null, done: [], now: null, started: base.made, pid: null, log: null, finished: null, failed: null, output: null, drawSeconds: 0 };
++  } else console.log(`Clip ${name}: carrying on, ${state.done.length} of ${state.plan.chunks.length} chunks are done; the site is the one built at commit ${state.site.commit} when the clip began.`);
++  Object.assign(state, { pid: process.pid, now: null, finished: null, failed: null, log: existsSync(join(dir, "clip.log")) ? shown(join(dir, "clip.log")) : null });
++  save();
++
++  let opened = null;
++  let consoleLines = [];
++  const close = async () => {
++    const o2 = opened;
++    opened = null;
++    if (o2) await o2.close();
++  };
++  try {
++    // A clip that carries on draws the take it began with, whatever the code would make of the preset now.
++    const kept = resumed ? readFileSync(join(dir, "take.json"), "utf8") : takeText;
++    // A kept take is big: the whole hand is 182 MB of text. Handed to the page as an argument it closed
++    // the browser after about 37 s (MEASURED three times, Dec 2, 2026). So the page reads it as a file,
++    // served beside the site, and says how long the text it read is.
++    const handed = join(dir, "handed");
++    rmSync(handed, { recursive: true, force: true });
++    if (kept !== null) {
++      mkdirSync(handed, { recursive: true });
++      writeFileSync(join(handed, HANDED_TAKE), kept);
++    }
++    opened = await openSite(site, { width: format.width, height: format.height, tier, seed, query: { preset }, beside: kept !== null ? [handed] : [] });
++    const { page } = opened;
++    consoleLines = opened.consoleLines;
++    const info = await page.evaluate(() => window.vrPoker.info());
++    const made = await page.evaluate(async ({ file, preset, seed }) => {
++      const text = file ? await (await fetch(`/${file}`, { cache: "no-store" })).text() : (await window.vrPoker.makeTake({ preset, seed })).text;
++      const loaded = await window.vrPoker.loadTake(text);
++      return { text: file ? null : text, length: text.length, frames: loaded.frames };
++    }, { file: kept !== null ? HANDED_TAKE : null, preset, seed });
++    rmSync(handed, { recursive: true, force: true });
++    if (kept !== null && made.length !== kept.length) throw new Error(`The page read ${made.length} characters of the take; the take has ${kept.length}.`);
++    const madeText = kept ?? made.text;
++    const take = JSON.parse(madeText);
++    const takeSha256 = sha256(madeText);
++    const fps = take.clock.captureFps;
++    const plan = planOf({ ticks: take.ticks, tickHz: take.clock.tickHz, fps, from, seconds: secondsAsked, chunk, width: format.width, height: format.height });
++    if (plan.from + plan.frames > made.frames) throw new Error(`The page has ${made.frames} frames of this take; frames ${plan.from} to ${plan.from + plan.frames - 1} are not all there.`);
++    if (resumed && JSON.stringify(state.plan) !== JSON.stringify(plan)) throw new Error("The clip that was begun has another plan than this asking gives; run it with --fresh to start over.");
++    state.plan = plan;
++    // B1870 (i): the words the script gives each row, and their checked times (script/lines.json and
++    // public/audio/manifest.json of this tree). A tree without one of them: the words are not read.
++    let spansOf = null;
++    try {
++      const tree = join(dirname(self), "..");
++      spansOf = wordSpansReader(JSON.parse(readFileSync(join(tree, "script/lines.json"), "utf8")), JSON.parse(readFileSync(join(tree, "public/audio/manifest.json"), "utf8")), take.clock.tickHz);
++    } catch {
++      spansOf = null;
++    }
++    state.take = { preset: take.preset, seed: take.seed, sha256: takeSha256 };
++    // A chunk counts as done only while its file is there as it was written.
++    state.done = state.done.filter((d) => existsSync(join(dir, d.file)) && sha256Of(join(dir, d.file)) === d.sha256);
++    if (!resumed) writeFileSync(join(dir, "take.json"), madeText);
++    save();
++    const usedAgain = state.done.length;
++    if (o.captions) await page.evaluate(() => window.vrPoker.setCaptions(true));
++    // --no-captions (B1730 (1)): the page's own switch off before any frame is drawn, so no plate of its words lies in a frame.
++    if (o["no-captions"]) await page.evaluate(() => window.vrPoker.setCaptions(false));
++
++    // SCRATCH (never pushed): a free camera from env CLIP21_CAM {"place":[..],"aim":[..],"fov":n}; without it the view asked for stands.
++    const cam21 = JSON.parse(process.env.CLIP21_CAM ?? "null");
++    if (cam21) console.log("Free camera: " + JSON.stringify(await page.evaluate(({ place, aim, fov }) => window.vrPoker.setCamera(place, aim, fov), cam21)));
++
++    const draw = async (i) => pngOf(await page.evaluate(({ view, i }) => window.vrPoker.still(view, i), { view, i }));
++    let where = null;
++    let frameSeconds = null;
++    let drawnNow = 0;
++    for (const c of plan.chunks) {
++      if (state.done.some((d) => d.index === c.index)) continue;
++      if (maxChunks !== null && drawnNow >= maxChunks) {
++        state.pid = null;
++        save();
++        console.log(`Clip ${name}: stopped after ${drawnNow} chunks as --max-chunks asked; ${state.done.length} of ${plan.chunks.length} chunks are done. The same command carries on.`);
++        return 0;
++      }
++      drawnNow++;
++      needDisk(cfg);
++      const frames = join(dir, chunkName(c));
++      rmSync(frames, { recursive: true, force: true });
++      mkdirSync(frames, { recursive: true });
++      const t0 = now();
++      // The chunk's frames drawn with a plate of the page's words (B1730 (1)); null once the page gives no count.
++      let withPlate = [];
++      let wordsRows = [];
++      // B1856 (4): the jaw of the drawn mesh in each frame; null once the page gives no reading.
++      let mouthRows = [];
++      for (let k = 0; k < c.count; k++) {
++        const f0 = now();
++        const frameIdx = c.from + k;
++        const bytes = await draw(frameIdx);
++        writeFileSync(join(frames, frameName(k)), bytes);
++        const seenNow = await page.evaluate(() => {
++          const i = window.vrPoker.info();
++          const world = window.vrPoker.state?.();
++          const speaking = world?.talk?.speaking;
++          const said = world?.ui?.captions;
++          return { mouths: i.mouths, plates: i.plates, boxes: i.plateBoxes, speaking: Array.isArray(speaking) ? speaking.length : null, speakers: Array.isArray(said) ? said.filter((c) => c.place).map((c) => c.speaker) : null, tick: world?.tick, lines: Array.isArray(speaking) ? speaking.map((l) => ({ lineId: l.lineId, speaker: l.speaker, startTick: l.startTick, endTick: l.endTick })) : null };
++        });
++        const mouthRow = mouthsRowOf(frameIdx, seenNow.mouths);
++        if (mouthRow === null) mouthRows = null;
++        else if (mouthRows) mouthRows.push(mouthRow);
++        const plates = seenNow.plates;
++        if (typeof plates !== "number") withPlate = null;
++        else if (withPlate && plates > 0) withPlate.push(frameIdx);
++        // B1856 (2): each frame in which a line sounds, with the plate's box in px and the share of it in the picture.
++        const wordsRow = wordsRowOf(frameIdx, seenNow, { spansOf, ticksPerFrame: plan.ticksPerFrame });
++        if (wordsRow === null) wordsRows = null;
++        else if (wordsRows && wordsRow) {
++          wordsRows.push(wordsRow);
++          console.log(wordsLineOf(wordsRow));
++        }
++        if (frameIdx === plan.from) {
++          state.firstFrameSha256 = sha256(bytes);
++          state.standInsFirst = await page.evaluate(() => {
++            const i = window.vrPoker.info();
++            return i.standInUnits ?? i.standIns;
++          });
++          state.captionsFirst = await page.evaluate(() => window.vrPoker.info().captions);
++        }
++        if (frameIdx === plan.from + plan.frames - 1) {
++          state.captionsLast = await page.evaluate(() => window.vrPoker.info().captions);
++          state.standInsLast = await page.evaluate(() => {
++            const i = window.vrPoker.info();
++            return i.standInUnits ?? i.standIns;
++          });
++        }
++        state.now = { chunk: c.index, frames: k + 1, of: c.count };
++        save();
++        if (where === null && k === Math.min(1, c.count - 1)) {
++          // The second frame drawn says how long the rest will take (the first one also warms the page up).
++          frameSeconds = seconds(f0);
++          const left = plan.frames - state.done.reduce((a, d) => a + d.frames, 0);
++          const estimateSeconds = seconds(started) + frameSeconds * left * 1.2;
++          where = whereOf({ estimateSeconds, stepMinutes: cfg.work.stepMinutes, attached: o.attached, detached: o.detached });
++          state.estimateSeconds = Number(estimateSeconds.toFixed(1));
++          if (where === "detached") {
++            rmSync(frames, { recursive: true, force: true });
++            state.pid = null;
++            save();
++            await close();
++            return sendOff(name, dir, o.detached ? "--detached was given" : `a frame took ${frameSeconds.toFixed(2)} s, so ${left} frames would take about ${(estimateSeconds / 60).toFixed(1)} minutes, over one step of ${cfg.work.stepMinutes}`);
++          }
++        }
++      }
++      const file = `${chunkName(c)}.mp4`;
++      ffmpeg(["-framerate", String(fps), "-start_number", "0", "-i", join(frames, "f%06d.png"), "-frames:v", String(c.count), "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-bf", "0", "-g", String(fps), "-r", String(fps), "-video_track_timescale", String(fps * 512), "-an", join(dir, file)]);
++      const got = probe(join(dir, file)).video;
++      if (!got || got.frames !== c.count) throw new Error(`Chunk ${c.index} was encoded with ${got?.frames ?? 0} frames, not ${c.count}; its frames are kept in ${shown(frames)}.`);
++      rmSync(frames, { recursive: true, force: true });
++      state.now = null;
++      state.done.push({ index: c.index, from: c.from, frames: c.count, file, sha256: sha256Of(join(dir, file)), plates: withPlate, words: wordsRows, mouths: mouthRows });
++      state.done.sort((a, b) => a.index - b.index);
++      state.drawSeconds = Number((state.drawSeconds + seconds(t0)).toFixed(2));
++      save();
++      console.log(`  chunk ${c.index + 1} of ${plan.chunks.length}: frames ${c.from} to ${c.from + c.count - 1}, ${seconds(t0).toFixed(1)} s`);
++    }
++    const stats = await page.evaluate(() => window.vrPoker.stats()).catch(() => null);
++    const endInfo = await page.evaluate(() => window.vrPoker.info()).catch(() => info);
++    // Measure drawnAlone (B1337 (4)): re-draw the clip's first frame after its last frame via window.vrPoker.still and compare PNG sha256 byte-for-byte.
++    const firstFrameSha256 = state.firstFrameSha256 ?? sha256(await draw(plan.from));
++    const recheckSha256 = sha256(await draw(plan.from));
++    const drawnAlone = recheckSha256 === firstFrameSha256;
++    const drawnAloneMeasured = {
++      what: "MEASURED by the recorder: re-drew the clip's first frame after its last frame via window.vrPoker.still(view, from) and compared PNG sha256 byte-for-byte",
++      frame: plan.from,
++      afterFrame: plan.from + plan.frames - 1,
++      firstSha256: firstFrameSha256,
++      recheckSha256,
++    };
++    const standIns = mergeStandInUnits(
++      state.standInsFirst ?? endInfo.standInUnits ?? endInfo.standIns,
++      state.standInsLast ?? endInfo.standInUnits ?? endInfo.standIns,
++      Object.keys(cfg.units ?? {}),
++    );
++    await close();
++
++    // The sound: the mix of the same stretch of the same take.
++    const m = mixTake(take, cfg, { sounds, fromTick: plan.fromTick, ticks: plan.ticks });
++    const wav = join(dir, "sound.wav");
++    // The limit is the finished file's (Decision B49): the sound is tried through the coder and the one gain of
++    // the whole clip lowered until the true peak read back holds. No limiter.
++    const held = holdPeak({ left: m.left, right: m.right, maxDb: cfg.mix.truePeakMaxDb, wav, kbps: 192 });
++    if (m.left.length !== (plan.frames * RATE) / fps) throw new Error(`The mix is ${m.left.length} samples; ${plan.frames} frames at ${fps} a second are ${(plan.frames * RATE) / fps}.`);
++    const list = join(dir, "chunks.txt");
++    writeFileSync(list, state.done.map((d) => `file '${d.file}'\n`).join(""));
++    ffmpeg(["-f", "concat", "-safe", "0", "-i", list, "-i", wav, "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", String(RATE), "-ac", "2", "-movflags", "+faststart", out], { cwd: dir });
++    const p = probe(out);
++    const faults = [];
++    if (!p.video || p.video.frames !== plan.frames) faults.push(`${p.video?.frames ?? 0} frames, not ${plan.frames}`);
++    if (p.video?.codec !== "h264") faults.push(`video ${p.video?.codec}, not h264`);
++    if (p.video?.pixFmt !== "yuv420p") faults.push(`pixels ${p.video?.pixFmt}, not yuv420p`);
++    if (p.video && (p.video.width !== format.width || p.video.height !== format.height)) faults.push(`${p.video.width}x${p.video.height}, not ${format.width}x${format.height}`);
++    if (p.video && Math.abs(p.video.fps - fps) > 1e-6) faults.push(`${p.video.fps} frames a second, not ${fps}`);
++    if (p.audio?.codec !== "aac") faults.push(`sound ${p.audio?.codec ?? "missing"}, not aac`);
++    if (!/mp4/.test(p.format)) faults.push(`container ${p.format}, not mp4`);
++    if (faults.length) throw new Error(`The clip is not what was asked: ${faults.join("; ")}.`);
++    for (const d of state.done) rmSync(join(dir, d.file), { force: true });
++    rmSync(list, { force: true });
++    rmSync(site, { recursive: true, force: true }); // its hash stays in the record
++    const outSha256 = sha256Of(out);
++    writeJson(`${out}.record.json`, {
++      ...base, what: "clip", name,
++      take: { preset: take.preset, seed: take.seed, sha256: takeSha256, file: o.take ? resolve(o.take) : null, kept: shown(join(dir, "take.json")), ticks: take.ticks, tickHz: take.clock.tickHz },
++      view, tier, samples: info.samples, format, ...captionsRecordOf({ asked: captionsAskedOf(o), pageFirst: state.captionsFirst ?? endInfo.captions, pageLast: state.captionsLast ?? endInfo.captions, take: typeof take.captions === "boolean" ? take.captions : null, plates: platesOfChunks(state.done), words: wordsSeenOf(state.done) }), from: plan.from, frames: plan.frames, fps, seconds: plan.seconds, frameCountIsLengthTimesRate: p.video.frames === plan.seconds * fps,
++      drawnAlone, drawnAloneMeasured, chunk: plan.chunk, chunks: plan.chunks.length, chunksUsedAgain: usedAgain, site: { ...state.site, what: "a built copy of the site (vite build), made when the clip began and kept until it was done; every frame was drawn from it" }, where: process.env.VRPOKER_CLIP_DETACHED ? "detached" : "here", frameSeconds, estimateSeconds: state.estimateSeconds ?? null, drawSeconds: state.drawSeconds, secondsThisRun: Number(seconds(started).toFixed(1)), freeDiskGb: freeGb, framesDeleted: !readdirSync(dir).some((f) => f.startsWith("chunk-")),
++      renderer: endInfo.renderer, standIns, stats, mouths: mouthsRecordOf(state.done),
++      sound: { mixCode, mix: cfg.mix, stats: m.stats, levelRule: m.rule,
++        finished: { what: "MEASURED on the sound read back out of the AAC coder at 192 kb/s, the coder of this clip (Decision B49); trimDb is what the one gain of the whole clip was lowered by to hold mix.truePeakMaxDb; stats above are of the mix before the coder and before the trim", truePeakMaxDb: cfg.mix.truePeakMaxDb, trimDb: held.trimDb, marginDb: held.marginDb, tries: held.tries, readBack: { lufs: Number(held.readBack.lufs.toFixed(2)), truePeakDb: Number(held.readBack.truePeakDb.toFixed(3)) } }, used: m.used, played: m.played.length, skipped: m.skipped, notes: m.notes, heard: "UNKNOWN: nobody in the build can hear (mix.note)" },
++      output: { path: shown(out), bytes: statSync(out).size, sha256: outSha256, probe: p },
++    });
++    Object.assign(state, { pid: null, finished: base.made, finishedAt: mountainTime(statSync(out).mtime), output: shown(out), outputSha256: outSha256 });
++    save();
++    const missing = new Set(m.skipped.map((k) => `${k.kind} ${k.id}`)).size;
++    console.log(`Clip: ${shown(out)}, ${p.video.frames} frames = ${plan.seconds} s x ${fps}, ${format.width}x${format.height}, ${p.video.codec} ${p.video.pixFmt} with ${p.audio.codec}, ${(statSync(out).size / 1e6).toFixed(2)} MB; take ${take.preset} seed ${take.seed} (${takeSha256.slice(0, 12)}), view ${view}, tier ${tier}${usedAgain ? `; ${usedAgain} chunks used again` : ""}; ${seconds(started).toFixed(1)} s this run.`);
++    console.log(m.stats.silent ? `Sound: silence${missing ? `, ${missing} sounds have no file yet (in the record)` : ", the take has no sound"}.` : `Sound: ${m.stats.played} played, ${m.stats.skipped} skipped for a missing file; ${m.stats.lufs} LUFS, true peak ${m.stats.truePeakDb} dB over the whole take.`);
++    return 0;
++  } catch (e) {
++    if (state && existsSync(dir)) {
++      Object.assign(state, { pid: null, failed: String(e?.message ?? e).split("\n")[0] });
++      save();
++    }
++    for (const l of consoleLines.slice(-8)) console.error("  page " + l);
++    throw e;
++  } finally {
++    await close();
++  }
++};
++
++await main(import.meta.url, "Clip", USAGE, run);
+diff --git a/tools/_scratch_take_line.mjs b/tools/_scratch_take_line.mjs
+new file mode 100644
+index 000000000..b1aa76af9
+--- /dev/null
++++ b/tools/_scratch_take_line.mjs
+@@ -0,0 +1,22 @@
++#!/usr/bin/env node
++// SCRATCH, committed only on the scratch merge for Test Talk 21, never pushed: a take with one row said on request at the preset's start (the take's own `line`, the
++// door the address's `line` uses: src/capture/worldtake.ts). node tools/_scratch_take_line.mjs <row> [ticks] [preset]
++import { mkdirSync, writeFileSync } from "node:fs";
++import { dirname, join, relative } from "node:path";
++import { openPage, now, seconds, writeRecord } from "./lib/page.mjs";
++import { root, config, workDir } from "./lib/paths.mjs";
++const cfg = config();
++const line = process.argv[2], ticks = Number(process.argv[3] ?? 420), preset = process.argv[4] ?? "night.later", seed = cfg.seed;
++const started = now();
++const { page, close, consoleLines } = await openPage({ width: 64, height: 36, tier: "rough", seed, query: { preset } });
++let code = 0;
++try {
++  const made = await page.evaluate(({ preset, seed, line, ticks }) => window.vrPoker.makeTake({ preset, seed, line, ticks }), { preset, seed, line, ticks });
++  const out = join(workDir("takes"), `line.${line}.${preset}.s${seed}.take.json`);
++  mkdirSync(dirname(out), { recursive: true });
++  writeFileSync(out, made.text);
++  writeRecord(out, { what: "take", preset, seed, line, ticks: made.ticks, bytes: made.bytes, takeSha256: made.sha256 });
++  console.log(`Take: ${relative(root, out)}; ${made.ticks} ticks, ${made.bytes} characters, ${seconds(started).toFixed(1)} s; sha256 ${made.sha256}`);
++  for (const l of consoleLines.filter((l) => /VR Poker:/.test(l)).slice(-4)) console.log("  page " + l.slice(0, 200));
++} catch (e) { code = 1; console.error(`Take failed: ${e.message}`); for (const l of consoleLines.slice(-12)) console.error("  page " + l); } finally { await close(); }
++process.exit(code);
+diff --git a/tools/clip.mjs b/tools/clip.mjs
+index 16394ee26..e1027d98d 100644
+--- a/tools/clip.mjs
++++ b/tools/clip.mjs
+@@ -1,6 +1,6 @@
+ #!/usr/bin/env node
+ // npm run clip -- [--take FILE.take.json | --preset p [--seed n]] [--from FRAME] [--seconds S] [--view eyes]
+-//                 [--tier preview] [--format preview|WIDTHxHEIGHT] [--captions] [--sounds DIR] [--chunk N]
++//                 [--tier preview] [--format preview|WIDTHxHEIGHT] [--captions | --no-captions] [--sounds DIR] [--chunk N]
+ //                 [--name NAME] [--dir DIR] [--attached | --detached] [--max-chunks N] [--fresh]
+ //                 --status NAME
+ // Run it as: node tools/clip.mjs --preset phase0.throw --seconds 4
+@@ -39,7 +39,7 @@ import { holdPeak } from "./lib/cardvideo.mjs";
+ // The name under which a kept take is served to the page, beside the site.
+ export const HANDED_TAKE = "clip-take.json";
+ 
+-export const USAGE = "Usage: node tools/clip.mjs [--take FILE | --preset p [--seed n]] [--from FRAME] [--seconds S] [--view v] [--tier t] [--format f] [--captions] [--sounds DIR] [--chunk N] [--name NAME] [--dir DIR] [--attached | --detached] [--max-chunks N] [--fresh]\n       node tools/clip.mjs --status NAME [--dir DIR]";
++export const USAGE = "Usage: node tools/clip.mjs [--take FILE | --preset p [--seed n]] [--from FRAME] [--seconds S] [--view v] [--tier t] [--format f] [--captions | --no-captions] [--sounds DIR] [--chunk N] [--name NAME] [--dir DIR] [--attached | --detached] [--max-chunks N] [--fresh]\n       node tools/clip.mjs --status NAME [--dir DIR]";
+ 
+ /** The chunks of a run of frames. Pure. */
+ export const chunksOf = (from, frames, chunk) => {
+@@ -75,6 +75,204 @@ export const whereOf = ({ estimateSeconds, stepMinutes, attached = false, detach
+ /** What must be the same for a finished chunk to be used again. */
+ export const signatureOf = (parts) => sha256(JSON.stringify(parts));
+ 
++/** Union of units drawn as stand-ins at the clip's first and last frames, in canonical unit order (B1333 (4)). Pure. */
++export const mergeStandInUnits = (first, last, order = []) => {
++  const seen = new Set([...(first ?? []), ...(last ?? [])]);
++  const ordered = order.filter((u) => seen.has(u));
++  for (const u of seen) if (!ordered.includes(u)) ordered.push(u);
++  return ordered;
++};
++
++/** What was asked of the page's in-world words: "on" (--captions), "off" (--no-captions) or null (neither: the page's own switch stands). */
++export const captionsAskedOf = (o) => {
++  if (o.captions && o["no-captions"]) throw new Error("Give one of --captions and --no-captions, not both.");
++  return o.captions ? "on" : o["no-captions"] ? "off" : null;
++};
++
++/**
++ * What the record says of the page's in-world words (the lead's B1730 (1)). Before this the record's field was
++ * the tool's own --captions switch, which only turns the page's switch on: a take drawn with the plates in the
++ * frame was recorded captions: false (MEASURED: Sal, D2.10, frames 76 to 104, a plate's dark lower edge across
++ * the top). Now it is read at the draw: `pageFirst` and `pageLast` are window.vrPoker.info().captions just after
++ * the clip's first and last frames were drawn (the switch a frame is drawn with), `take` the take's own switch
++ * (its field captions: the world's ui.captionsOn when it was made; null where the take does not say). A plate is
++ * drawn where a man speaks while both are on (src/ui/words3d.ts). Pure.
++ */
++/** The record's field words, for each state of wordsSeenOf (B1870 (ii): three states told apart, and two more that are neither). */
++const WORDS_SAID = { "words shown whole": "shown whole", "words not shown whole": "not shown whole", "no words in the row": "none in the row", "no word owed in these frames": "none owed in these frames", "words not read": "not read" };
++export const captionsRecordOf = ({ asked = null, pageFirst, pageLast, take = null, plates = null, words = null }) => {
++  const read = typeof pageFirst === "boolean" || typeof pageLast === "boolean";
++  const page = read ? pageFirst === true || pageLast === true : asked === "on";
++  // B1856 (2): true only when the plate was MEASURED whole in the picture; the switches alone do not say it.
++  const state = words?.state ?? "words not read";
++  const seenWords = words
++    ? ` The plates in the picture: MEASURED from window.vrPoker.info().plateBoxes after each frame. The words owed (B1870 (i)): a frame inside the span of a word the script gives the row (script/lines.json, the word times of public/audio/manifest.json), from 2 frames after the word begins, owes the speaker's plate ${words.atLeast} or more inside the frame (what stands in front of a plate is not read). The field words says one of: "shown whole" (captions true: the switches on, every owed frame has it, and no plate drawn is cut), "not shown whole" (captions false), "none in the row" (no words in the row: the lines that sound have none in the script; captions null, neither true nor false), "none owed in these frames" (a piece of a row cut clear of its words; captions null), "not read" (captions false). A frame in which a file sounds and the script gives no word at that time is counted apart (voicedNoWordFrames) and does not make captions false. This clip: ${words.state ?? "words not read"}.`
++    : " The plates in the picture: NOT MEASURED (this page gives no info().plateBoxes, or a chunk was drawn before the tool read them), so captions is not said true (B1856 (2)).";
++  return {
++    captions: !(page && take !== false) ? false : state === "words shown whole" ? true : state === "no words in the row" || state === "no word owed in these frames" ? null : false,
++    words: WORDS_SAID[state],
++    captionsRead: {
++      what: (read
++        ? "MEASURED by the recorder: window.vrPoker.info().captions just after the clip's first and last frames were drawn (the page's switch a frame is drawn with), and the take's own switch (its field captions). true: the plates of the page's words are drawn wherever a man speaks in the clip. " + (plates ? "The frames that hold a plate are counted from window.vrPoker.info().plates after each frame was drawn." : "It reads the switches, not which frames hold a plate (this page gives no info().plates).")
++        : "NOT READ: the page gave no switch; this is what the command asked, and the take's own switch.") + seenWords,
++      asked,
++      pageFirst: typeof pageFirst === "boolean" ? pageFirst : null,
++      pageLast: typeof pageLast === "boolean" ? pageLast : null,
++      take: typeof take === "boolean" ? take : null,
++      plates,
++      words,
++    },
++  };
++};
++
++/**
++ * The jaw of the drawn mesh in one frame (the lead's B1856 (4)). `read` is window.vrPoker.info().mouths just
++ * after the frame was drawn: each seen head's jawOpen, 0 to 1, as its mesh held it (src/capture/mouths.ts).
++ * Null: the page gives no such reading, so the frame was not read (never an empty row for that). Pure.
++ */
++export const mouthsRowOf = (frame, read) =>
++  Array.isArray(read) ? { frame, jaw: Object.fromEntries(read.map((m) => [m.man, Math.round(m.jawOpen * 1e4) / 1e4])) } : null;
++
++/**
++ * The record's field `mouths`: every man's drawn jaw, frame by frame over all chunks in frame order, for the
++ * sound's check of the mouth against the sound (pipeline/sound/mouthsound.mjs). A frame in which a man's head
++ * was not seen holds null for him, not 0. NOT MEASURED, with no numbers, when any chunk carries no rows. Pure.
++ */
++export const mouthsRecordOf = (done) => {
++  if (!done.length || done.some((d) => !Array.isArray(d.mouths)))
++    return { what: "NOT MEASURED: this page gives no window.vrPoker.info().mouths, or a chunk was drawn before the tool read it, so the jaw of the drawn mesh is not in this record (B1856 (4)).", frames: null, first: null, last: null, jaw: null };
++  const rows = done.flatMap((d) => d.mouths).sort((a, b) => a.frame - b.frame);
++  const men = [...new Set(rows.flatMap((r) => Object.keys(r.jaw)))];
++  return {
++    what: "MEASURED by the recorder: window.vrPoker.info().mouths just after each frame was drawn: each seen head's jawOpen (0 at rest, to 1) as the mesh of that frame held it (src/capture/mouths.ts); null where a man's head was not seen. One number a frame, from frame first to frame last.",
++    frames: rows.length,
++    first: rows.length ? rows[0].frame : null,
++    last: rows.length ? rows[rows.length - 1].frame : null,
++    jaw: Object.fromEntries(men.map((man) => [man, rows.map((r) => r.jaw[man] ?? null)])),
++  };
++};
++
++/**
++ * The clip's frames that hold a plate of the page's words, over every chunk: how many, the first and the last.
++ * A chunk's `plates` is the list of its frames drawn with one or more plates (window.vrPoker.info().plates after
++ * each frame). Null: a chunk was drawn by a page that does not give the field, so it was not read. Pure.
++ */
++export const platesOfChunks = (done) => {
++  if (!done.length || done.some((d) => !Array.isArray(d.plates))) return null;
++  const all = done.flatMap((d) => d.plates);
++  return { frames: all.length, first: all.length ? Math.min(...all) : null, last: all.length ? Math.max(...all) : null };
++};
++
++/**
++ * The words in the picture, frame by frame (the lead's B1856 (2)). `read` is what the page said just after the
++ * frame was drawn: `speaking`, how many lines sound at its tick (state().talk.speaking), and `boxes`, the page's
++ * info().plateBoxes (each seen plate's box in px and the share of its area inside the frame). A row for a frame
++ * in which a line sounds or a plate is drawn; undefined for a silent frame; null where the page gives no boxes.
++ * `speakers`: who speaks each caption of the page's list at that tick (state().ui.captions), in the sheets' order.
++ */
++export const wordsRowOf = (frame, read, { spansOf = null, ticksPerFrame = 2, slackFrames = 2 } = {}) => {
++  if (!read || !Array.isArray(read.boxes)) return null;
++  const sounds = Number(read.speaking) || 0;
++  if (!sounds && !read.boxes.length) return undefined;
++  // The page uses its sheets in order, whoever speaks (MEASURED: Vince's C6.21 is drawn on the sheet ui.caption.Sal),
++  // so a plate is named by the speaker of the caption at its place in the page's list, where the page says them.
++  const speakers = Array.isArray(read.speakers) && read.speakers.length === read.boxes.length ? read.speakers : null;
++  const row = { frame, sounds, plates: read.boxes.map((b, i) => ({ man: speakers ? speakers[i] : (b.sheet ?? b.man ?? null), box: b.box ?? null, seen: b.seen })) };
++  // B1870 (i): the words the script gives the lines that sound at this frame's tick. Not read (no field owed) where
++  // the page gives no tick or no lines, or a line that sounds is not a row the tool holds.
++  if (typeof spansOf !== "function" || typeof read.tick !== "number" || !Array.isArray(read.lines)) return row;
++  const owed = [];
++  let wordNow = false;
++  let rowWords = false;
++  for (const l of read.lines) {
++    const spans = spansOf(l.lineId);
++    if (!Array.isArray(spans)) return row;
++    if (spans.length) rowWords = true;
++    for (const s of spans) {
++      const from = l.startTick + s.from;
++      const to = s.to === null || s.to === undefined ? l.endTick : Math.min(l.startTick + s.to, l.endTick);
++      if (read.tick < from || read.tick >= to) continue;
++      wordNow = true;
++      // The plate may come up to `slackFrames` frames after the word begins.
++      if (read.tick >= from + slackFrames * ticksPerFrame) owed.push({ lineId: l.lineId, speaker: l.speaker, w: s.w });
++    }
++  }
++  return { ...row, tick: read.tick, wordNow, rowWords, owed, namedBy: speakers ? "speaker" : "sheet" };
++};
++
++/**
++ * The words the script gives a row, in the row's own ticks (B1870 (i), (ii)). `row` is the row of
++ * script/lines.json, `timing` its items[row].timing in the list of what ships (public/audio/manifest.json).
++ * A row has words when its kind is "line" and something is spoken; a row of kind "sound" has none, whatever its
++ * text says, and nobody writes words into one to earn a plate. Where the checked list times the words, each
++ * word's span; where it holds none (C6.21: "Heh." with no word timed), one span over the file's sound, or to the
++ * line's end where the list does not say the sound. Null: the script does not hold the row. Pure.
++ */
++export const wordSpansOf = (row, timing, tickHz = 60) => {
++  if (!row) return null;
++  const spoken = String(row.spoken ?? "").trim();
++  if (row.kind !== "line" || !spoken) return [];
++  const words = Array.isArray(timing?.words) ? timing.words.filter((w) => typeof w.start === "number" && typeof w.end === "number") : [];
++  if (words.length) return words.map((w) => ({ w: w.w, from: Math.round(w.start * tickHz), to: Math.round(w.end * tickHz), timed: true }));
++  const s = timing?.sound;
++  return [{ w: spoken, from: typeof s?.from === "number" ? Math.round(s.from * tickHz) : 0, to: typeof s?.to === "number" ? Math.round(s.to * tickHz) : null, timed: false }];
++};
++
++/** `spansOf(lineId)` over the script's rows (script/lines.json) and the list of what ships (public/audio/manifest.json). */
++export const wordSpansReader = (lines, list, tickHz = 60) => {
++  const rows = new Map((Array.isArray(lines) ? lines : []).map((r) => [r.id, r]));
++  const kept = new Map();
++  return (lineId) => {
++    if (!kept.has(lineId)) kept.set(lineId, wordSpansOf(rows.get(lineId), list?.items?.[lineId]?.timing, tickHz));
++    return kept.get(lineId);
++  };
++};
++
++/** The line the tool prints for such a frame: the plate's box in px inside the frame and the share of it seen. */
++export const wordsLineOf = (row) =>
++  `  frame ${row.frame}: ${row.sounds ? "a line sounds" : "no line sounds"}${!row.sounds || !Array.isArray(row.owed) ? "" : row.owed.length ? `, the word ${row.owed.map((o) => JSON.stringify(o.w)).join(" and ")} owed` : row.wordNow ? ", a word begun, its plate not yet owed" : row.rowWords ? ", no word at this time" : ", no words in the row"}; ` +
++  (row.plates.length ? row.plates.map((b) => `${b.man}'s plate ${b.box ? `at [${b.box.join(", ")}] px` : "behind the camera"}, ${b.seen} of it in the picture`).join("; ") : "no plate is drawn");
++
++/**
++ * Over every chunk: the frames in which a line sounds, those with a plate, those whose every plate is `atLeast`
++ * or more inside the frame, the least share and where. `whole` is what lets a record say captions true: one
++ * plate or more, and none under `atLeast`. Frames in which a line sounds and the page draws no plate are counted
++ * apart (a sound with no words has none to show). Null: a chunk carries no rows, so it was not read. Pure.
++ */
++export const wordsSeenOf = (done, atLeast = 0.98) => {
++  if (!done.length || done.some((d) => !Array.isArray(d.words))) return null;
++  const rows = done.flatMap((d) => d.words);
++  const withPlate = rows.filter((r) => r.plates.length);
++  let leastSeen = null;
++  for (const r of withPlate) for (const b of r.plates) if (!leastSeen || b.seen < leastSeen.seen) leastSeen = { frame: r.frame, man: b.man, seen: b.seen };
++  const wholeFrames = withPlate.filter((r) => r.plates.every((b) => b.seen >= atLeast)).length;
++  // B1870 (i): the frames inside a word's span (after the slack) and those of them with the speaker's plate whole.
++  const read = rows.every((r) => Array.isArray(r.owed));
++  const owedRows = read ? rows.filter((r) => r.owed.length) : [];
++  const shown = (r) => r.owed.every((o) => r.plates.some((b) => b.seen >= atLeast && (r.namedBy !== "speaker" || b.man === o.speaker)));
++  const notShown = owedRows.filter((r) => !shown(r));
++  const cutPlate = withPlate.length !== wholeFrames;
++  const state = !read
++    ? "words not read"
++    : owedRows.length
++      ? (notShown.length || cutPlate ? "words not shown whole" : "words shown whole")
++      : rows.some((r) => r.rowWords) ? "no word owed in these frames" : "no words in the row";
++  return {
++    atLeast,
++    voicedFrames: rows.filter((r) => r.sounds).length,
++    plateFrames: withPlate.length,
++    wholeFrames,
++    voicedWithoutPlate: rows.filter((r) => r.sounds && !r.plates.length).length,
++    leastSeen,
++    whole: withPlate.length > 0 && wholeFrames === withPlate.length,
++    state,
++    wordsOwedFrames: read ? owedRows.length : null,
++    wordsShownFrames: read ? owedRows.length - notShown.length : null,
++    wordsNotShown: read ? { frames: notShown.length, first: notShown[0]?.frame ?? null, last: notShown[notShown.length - 1]?.frame ?? null } : null,
++    voicedNoWordFrames: read ? rows.filter((r) => r.sounds && !r.wordNow).length : null,
++  };
++};
++
+ const frameName = (i) => `f${String(i).padStart(6, "0")}.png`;
+ const chunkName = (c) => `chunk-${String(c.index).padStart(4, "0")}`;
+ let clipsAt = at("out", "work", "clips");
+@@ -141,13 +339,14 @@ const status = (name) => {
+ };
+ 
+ const run = async (argv) => {
+-  const o = parse(argv, { valued: ["take", "preset", "seed", "from", "seconds", "view", "tier", "format", "sounds", "chunk", "name", "status", "max-chunks", "dir"], switches: ["captions", "attached", "detached", "fresh"] });
++  const o = parse(argv, { valued: ["take", "preset", "seed", "from", "seconds", "view", "tier", "format", "sounds", "chunk", "name", "status", "max-chunks", "dir"], switches: ["captions", "no-captions", "attached", "detached", "fresh"] });
+   if (o._.length) throw new UsageError(`Unknown word ${o._[0]}.`);
+   // --dir: another folder than out/work/clips for the clip and its working folder (never an approved one).
+   if (o.dir) clipsAt = dirname(safeOutput(join(resolve(o.dir), "x")));
+   if (o.status) return status(o.status);
+   if (o.take && (o.preset || o.seed)) throw new UsageError("Give --take, or --preset with --seed, not both.");
+   if (o.attached && o.detached) throw new UsageError("Give --attached or --detached, not both.");
++  if (o.captions && o["no-captions"]) throw new UsageError("Give --captions or --no-captions, not both.");
+   const cfg = config();
+   const tier = o.tier ?? "preview";
+   if (!cfg.tiers[tier]) throw new UsageError(`No tier is named ${tier}. The tiers are ${Object.keys(cfg.tiers).join(", ")}.`);
+@@ -187,7 +386,7 @@ const run = async (argv) => {
+   };
+   // The name comes from what was asked, so the working folder is known before anything is built or drawn.
+   const takeText = o.take ? readFileSync(resolve(o.take), "utf8") : null;
+-  const name = safeName(o.name ?? `${o.take ? basename(o.take).replace(/\.take\.json$/, "") : `${preset}${o.seed ? `.s${seed}` : ""}`}.${view}.${tier}.${format.width}x${format.height}${o.captions ? ".captions" : ""}.f${from}.${secondsAsked !== null ? `${secondsAsked}s` : "whole"}`);
++  const name = safeName(o.name ?? `${o.take ? basename(o.take).replace(/\.take\.json$/, "") : `${preset}${o.seed ? `.s${seed}` : ""}`}.${view}.${tier}.${format.width}x${format.height}${o.captions ? ".captions" : o["no-captions"] ? ".nocaptions" : ""}.f${from}.${secondsAsked !== null ? `${secondsAsked}s` : "whole"}`);
+   const dir = join(clipsDir(), name);
+   const out = join(clipsDir(), `${name}.mp4`);
+   const site = join(dir, "site");
+@@ -199,7 +398,7 @@ const run = async (argv) => {
+   const mixCode = { "tools/mix.mjs": sha256Of(at("tools", "mix.mjs")), "tools/lib/mixer.mjs": sha256Of(at("tools", "lib", "mixer.mjs")) };
+   // What was asked. A clip that was stopped carries on only for the same asking, from the site and the take
+   // it began with; what the pictures are made of is the built site, kept by its hash.
+-  const request = signatureOf({ take: takeText ? sha256(takeText) : null, preset: o.take ? null : preset, seed: o.take ? null : o.seed ? seed : null, view, tier, width: format.width, height: format.height, captions: !!o.captions, from, seconds: secondsAsked, chunk, code, browser: base.browser });
++  const request = signatureOf({ take: takeText ? sha256(takeText) : null, preset: o.take ? null : preset, seed: o.take ? null : o.seed ? seed : null, view, tier, width: format.width, height: format.height, captions: !!o.captions, ...(captionsAskedOf(o) === "off" ? { captionsOff: true } : {}), from, seconds: secondsAsked, chunk, code, browser: base.browser });
+   let state = readState(dir);
+   const save = () => writeJson(join(dir, "clip.state.json"), state);
+   if (state && !state.finished && state.pid && state.pid !== process.pid && alive(state.pid)) throw new Error(`Clip ${name} is being made by process ${state.pid}; ask with --status ${name}.`);
+@@ -264,6 +463,15 @@ const run = async (argv) => {
+     if (plan.from + plan.frames > made.frames) throw new Error(`The page has ${made.frames} frames of this take; frames ${plan.from} to ${plan.from + plan.frames - 1} are not all there.`);
+     if (resumed && JSON.stringify(state.plan) !== JSON.stringify(plan)) throw new Error("The clip that was begun has another plan than this asking gives; run it with --fresh to start over.");
+     state.plan = plan;
++    // B1870 (i): the words the script gives each row, and their checked times (script/lines.json and
++    // public/audio/manifest.json of this tree). A tree without one of them: the words are not read.
++    let spansOf = null;
++    try {
++      const tree = join(dirname(self), "..");
++      spansOf = wordSpansReader(JSON.parse(readFileSync(join(tree, "script/lines.json"), "utf8")), JSON.parse(readFileSync(join(tree, "public/audio/manifest.json"), "utf8")), take.clock.tickHz);
++    } catch {
++      spansOf = null;
++    }
+     state.take = { preset: take.preset, seed: take.seed, sha256: takeSha256 };
+     // A chunk counts as done only while its file is there as it was written.
+     state.done = state.done.filter((d) => existsSync(join(dir, d.file)) && sha256Of(join(dir, d.file)) === d.sha256);
+@@ -271,6 +479,8 @@ const run = async (argv) => {
+     save();
+     const usedAgain = state.done.length;
+     if (o.captions) await page.evaluate(() => window.vrPoker.setCaptions(true));
++    // --no-captions (B1730 (1)): the page's own switch off before any frame is drawn, so no plate of its words lies in a frame.
++    if (o["no-captions"]) await page.evaluate(() => window.vrPoker.setCaptions(false));
+ 
+     const draw = async (i) => pngOf(await page.evaluate(({ view, i }) => window.vrPoker.still(view, i), { view, i }));
+     let where = null;
+@@ -290,9 +500,51 @@ const run = async (argv) => {
+       rmSync(frames, { recursive: true, force: true });
+       mkdirSync(frames, { recursive: true });
+       const t0 = now();
++      // The chunk's frames drawn with a plate of the page's words (B1730 (1)); null once the page gives no count.
++      let withPlate = [];
++      let wordsRows = [];
++      // B1856 (4): the jaw of the drawn mesh in each frame; null once the page gives no reading.
++      let mouthRows = [];
+       for (let k = 0; k < c.count; k++) {
+         const f0 = now();
+-        writeFileSync(join(frames, frameName(k)), await draw(c.from + k));
++        const frameIdx = c.from + k;
++        const bytes = await draw(frameIdx);
++        writeFileSync(join(frames, frameName(k)), bytes);
++        const seenNow = await page.evaluate(() => {
++          const i = window.vrPoker.info();
++          const world = window.vrPoker.state?.();
++          const speaking = world?.talk?.speaking;
++          const said = world?.ui?.captions;
++          return { mouths: i.mouths, plates: i.plates, boxes: i.plateBoxes, speaking: Array.isArray(speaking) ? speaking.length : null, speakers: Array.isArray(said) ? said.filter((c) => c.place).map((c) => c.speaker) : null, tick: world?.tick, lines: Array.isArray(speaking) ? speaking.map((l) => ({ lineId: l.lineId, speaker: l.speaker, startTick: l.startTick, endTick: l.endTick })) : null };
++        });
++        const mouthRow = mouthsRowOf(frameIdx, seenNow.mouths);
++        if (mouthRow === null) mouthRows = null;
++        else if (mouthRows) mouthRows.push(mouthRow);
++        const plates = seenNow.plates;
++        if (typeof plates !== "number") withPlate = null;
++        else if (withPlate && plates > 0) withPlate.push(frameIdx);
++        // B1856 (2): each frame in which a line sounds, with the plate's box in px and the share of it in the picture.
++        const wordsRow = wordsRowOf(frameIdx, seenNow, { spansOf, ticksPerFrame: plan.ticksPerFrame });
++        if (wordsRow === null) wordsRows = null;
++        else if (wordsRows && wordsRow) {
++          wordsRows.push(wordsRow);
++          console.log(wordsLineOf(wordsRow));
++        }
++        if (frameIdx === plan.from) {
++          state.firstFrameSha256 = sha256(bytes);
++          state.standInsFirst = await page.evaluate(() => {
++            const i = window.vrPoker.info();
++            return i.standInUnits ?? i.standIns;
++          });
++          state.captionsFirst = await page.evaluate(() => window.vrPoker.info().captions);
++        }
++        if (frameIdx === plan.from + plan.frames - 1) {
++          state.captionsLast = await page.evaluate(() => window.vrPoker.info().captions);
++          state.standInsLast = await page.evaluate(() => {
++            const i = window.vrPoker.info();
++            return i.standInUnits ?? i.standIns;
++          });
++        }
+         state.now = { chunk: c.index, frames: k + 1, of: c.count };
+         save();
+         if (where === null && k === Math.min(1, c.count - 1)) {
+@@ -317,13 +569,30 @@ const run = async (argv) => {
+       if (!got || got.frames !== c.count) throw new Error(`Chunk ${c.index} was encoded with ${got?.frames ?? 0} frames, not ${c.count}; its frames are kept in ${shown(frames)}.`);
+       rmSync(frames, { recursive: true, force: true });
+       state.now = null;
+-      state.done.push({ index: c.index, from: c.from, frames: c.count, file, sha256: sha256Of(join(dir, file)) });
++      state.done.push({ index: c.index, from: c.from, frames: c.count, file, sha256: sha256Of(join(dir, file)), plates: withPlate, words: wordsRows, mouths: mouthRows });
+       state.done.sort((a, b) => a.index - b.index);
+       state.drawSeconds = Number((state.drawSeconds + seconds(t0)).toFixed(2));
+       save();
+       console.log(`  chunk ${c.index + 1} of ${plan.chunks.length}: frames ${c.from} to ${c.from + c.count - 1}, ${seconds(t0).toFixed(1)} s`);
+     }
+     const stats = await page.evaluate(() => window.vrPoker.stats()).catch(() => null);
++    const endInfo = await page.evaluate(() => window.vrPoker.info()).catch(() => info);
++    // Measure drawnAlone (B1337 (4)): re-draw the clip's first frame after its last frame via window.vrPoker.still and compare PNG sha256 byte-for-byte.
++    const firstFrameSha256 = state.firstFrameSha256 ?? sha256(await draw(plan.from));
++    const recheckSha256 = sha256(await draw(plan.from));
++    const drawnAlone = recheckSha256 === firstFrameSha256;
++    const drawnAloneMeasured = {
++      what: "MEASURED by the recorder: re-drew the clip's first frame after its last frame via window.vrPoker.still(view, from) and compared PNG sha256 byte-for-byte",
++      frame: plan.from,
++      afterFrame: plan.from + plan.frames - 1,
++      firstSha256: firstFrameSha256,
++      recheckSha256,
++    };
++    const standIns = mergeStandInUnits(
++      state.standInsFirst ?? endInfo.standInUnits ?? endInfo.standIns,
++      state.standInsLast ?? endInfo.standInUnits ?? endInfo.standIns,
++      Object.keys(cfg.units ?? {}),
++    );
+     await close();
+ 
+     // The sound: the mix of the same stretch of the same take.
+@@ -353,9 +622,9 @@ const run = async (argv) => {
+     writeJson(`${out}.record.json`, {
+       ...base, what: "clip", name,
+       take: { preset: take.preset, seed: take.seed, sha256: takeSha256, file: o.take ? resolve(o.take) : null, kept: shown(join(dir, "take.json")), ticks: take.ticks, tickHz: take.clock.tickHz },
+-      view, tier, samples: info.samples, format, captions: !!o.captions, from: plan.from, frames: plan.frames, fps, seconds: plan.seconds, frameCountIsLengthTimesRate: p.video.frames === plan.seconds * fps,
+-      drawnAlone: true, chunk: plan.chunk, chunks: plan.chunks.length, chunksUsedAgain: usedAgain, site: { ...state.site, what: "a built copy of the site (vite build), made when the clip began and kept until it was done; every frame was drawn from it" }, where: process.env.VRPOKER_CLIP_DETACHED ? "detached" : "here", frameSeconds, estimateSeconds: state.estimateSeconds ?? null, drawSeconds: state.drawSeconds, secondsThisRun: Number(seconds(started).toFixed(1)), freeDiskGb: freeGb, framesDeleted: !readdirSync(dir).some((f) => f.startsWith("chunk-")),
+-      renderer: info.renderer, standIns: info.standIns, stats,
++      view, tier, samples: info.samples, format, ...captionsRecordOf({ asked: captionsAskedOf(o), pageFirst: state.captionsFirst ?? endInfo.captions, pageLast: state.captionsLast ?? endInfo.captions, take: typeof take.captions === "boolean" ? take.captions : null, plates: platesOfChunks(state.done), words: wordsSeenOf(state.done) }), from: plan.from, frames: plan.frames, fps, seconds: plan.seconds, frameCountIsLengthTimesRate: p.video.frames === plan.seconds * fps,
++      drawnAlone, drawnAloneMeasured, chunk: plan.chunk, chunks: plan.chunks.length, chunksUsedAgain: usedAgain, site: { ...state.site, what: "a built copy of the site (vite build), made when the clip began and kept until it was done; every frame was drawn from it" }, where: process.env.VRPOKER_CLIP_DETACHED ? "detached" : "here", frameSeconds, estimateSeconds: state.estimateSeconds ?? null, drawSeconds: state.drawSeconds, secondsThisRun: Number(seconds(started).toFixed(1)), freeDiskGb: freeGb, framesDeleted: !readdirSync(dir).some((f) => f.startsWith("chunk-")),
++      renderer: endInfo.renderer, standIns, stats, mouths: mouthsRecordOf(state.done),
+       sound: { mixCode, mix: cfg.mix, stats: m.stats, levelRule: m.rule,
+         finished: { what: "MEASURED on the sound read back out of the AAC coder at 192 kb/s, the coder of this clip (Decision B49); trimDb is what the one gain of the whole clip was lowered by to hold mix.truePeakMaxDb; stats above are of the mix before the coder and before the trim", truePeakMaxDb: cfg.mix.truePeakMaxDb, trimDb: held.trimDb, marginDb: held.marginDb, tries: held.tries, readBack: { lufs: Number(held.readBack.lufs.toFixed(2)), truePeakDb: Number(held.readBack.truePeakDb.toFixed(3)) } }, used: m.used, played: m.played.length, skipped: m.skipped, notes: m.notes, heard: "UNKNOWN: nobody in the build can hear (mix.note)" },
+       output: { path: shown(out), bytes: statSync(out).size, sha256: outSha256, probe: p },

@@ -6,19 +6,19 @@
   ],
   "sha256": {
     "public/assets/men/sal-body.film.glb": "e173dd0daae5b4510e950cfd788098faef8c12c88d55c11b00e3438412981162",
-    "public/assets/men/sal-head.film.glb": "0fb384302f32b50a918fbb2520a53258983621dc817e988a1b517ff4346bb38f",
+    "public/assets/men/sal-head.film.glb": "120129b402d5b89f1dbf34081126acfec8a47c426d7241ff1ff9c0257054727c",
     "public/models/hands/left-hand.film.glb": "aec8fd1cebc68f5d06a617e2fdfde6cc7a61d167808946a273849e5d5c074d37",
     "public/models/hands/right-hand.film.glb": "f1c925cdecab1d1681121beede83590f374bd4e00fa70ebd5837503e2fd05c35",
     "public/models/room/room.film.glb": "109a419a8fa2e3a243cd3ba45c5369548715c2597934d609095a9b9e3c7edfd6",
     "public/models/table/table.film.glb": "c0df122f56c6d8476bfd0a913fd83db4bc7431df40f66a8a41afa8cad8e6ebec",
     "config/look.json": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
-    "src/world/lights.ts": "77ce8a1d689e083439fb7ac24c8556e5a99a3f16612243405fd11e1b21edf577",
+    "src/world/lights.ts": "8f1ef7e41f2c8b0924ab100c49eaf835f8be91f5883d669c689aaff5020a0a60",
     "src/world/look.ts": "46d47b227862ed8559d7bb13de6b95a763e35111aa49d0725acc7b89c2d725f9",
     "src/world/materials.ts": "6a57d3d8812451aa31779c05dfffd7d72cc9c49a69895d47babf7bb4c95e60bd",
     "src/hands/built.ts": "b1fd060ad9c4d52f65ea4387aadbfe5adf8c747d31d9f4212e5ee56e2db97bce",
     "src/hands/sleeve.ts": "fe493903a43f9caae89dd7abc1346c33adc8537ebb63c098f114c10007e9b4bb",
-    "src/scenes/sal/built/man.ts": "a2137269567f6e6e1095e66a0de70f335dca6d7fa31c3d45efa37e90c1faed25",
-    "src/scenes/sal/puppet/system.ts": "61f6265fa930b07c75070e1247e4c632d0412f5edeb20d1467676cbd01cb9ed6",
+    "src/scenes/sal/built/man.ts": "a52bdadd91bfa3a130aed3b2bd0da6ed6d7a671d7fa22951853a906d93563274",
+    "src/scenes/sal/puppet/system.ts": "2b2cc8c204e5b341aacc0062a57175f18b1f54e69542c9e63832212c7ffe0054",
     "src/capture/focus.ts": "8200c0bed1534ca11d8d44df15cf7fc86947b559a1c23b76dfd688614712d5eb"
   },
   "salBodymask": {
@@ -38,31 +38,31 @@
         18.586096481900753
       ],
       "vest": [
-        50.544673938600404,
-        24.101354223387837,
-        17.016670486246102
+        51.19621218974435,
+        24.46540374799804,
+        17.09474063061185
       ],
       "handL": [
-        68.40352781991781,
-        26.141180726575104,
-        27.574579819135614
+        68.94802694782764,
+        26.64367753195262,
+        27.730327577959375
       ],
       "handR": [
-        45.242218559922904,
-        25.042887036087315,
-        15.883172747202863
+        48.66922478514266,
+        28.277322182588208,
+        16.976703504161193
       ]
     },
     "roughHands": {
       "handL": [
-        66.07813159180331,
-        25.103579914564605,
-        26.79730777011074
+        67.39482234968746,
+        26.232245219356813,
+        27.19146731500206
       ],
       "handR": [
-        42.56561849302797,
-        24.97408640003759,
-        15.705177440851257
+        46.35705905244495,
+        28.541814470116716,
+        16.946410290605677
       ]
     }
   },
@@ -73,13 +73,13 @@
     "camera": "eyes",
     "film": {
       "left_hand": {
-        "pixels": 8315,
+        "pixels": 8381,
         "median": [
           218,
           159,
           127
         ],
-        "over240RedPercent": 9,
+        "over240RedPercent": 8.9,
         "saturation": 0.41,
         "luma5_50_95": [
           93,
@@ -89,36 +89,36 @@
         "lumaSpread": 118
       },
       "right_hand": {
-        "pixels": 7549,
+        "pixels": 7576,
         "median": [
-          211,
-          150,
+          210,
+          149,
           118
         ],
         "over240RedPercent": 3.2,
-        "saturation": 0.44,
+        "saturation": 0.43,
         "luma5_50_95": [
           73,
           159,
           179
         ],
-        "lumaSpread": 106
+        "lumaSpread": 105
       },
       "cuffs": {
-        "pixels": 10678,
+        "pixels": 12928,
         "median": [
-          87,
+          93,
           94,
-          112
+          105
         ],
         "over240RedPercent": 0,
-        "saturation": 0.23,
+        "saturation": 0.12,
         "luma5_50_95": [
-          61,
-          93,
-          120
+          49,
+          94,
+          123
         ],
-        "lumaSpread": 58
+        "lumaSpread": 73
       }
     }
   }

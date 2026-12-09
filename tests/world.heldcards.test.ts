@@ -64,13 +64,13 @@ describe("B1292 (4) / B1280 (3) held-card fills and player hand cuff lift", () =
     lights.set(now(1), frame("film"));
 
     for (const name of HAND_FILL_NAMES) {
-      expect(mats[name].customProgramCacheKey()).toContain("handFillV1");
+      expect(mats[name].customProgramCacheKey()).toContain("handFillV2");
     }
     for (const name of HAND_CUFF_LIFT_NAMES) {
       expect(mats[name].customProgramCacheKey()).toContain("handCuffLiftV1");
     }
     for (const name of HAND_EXEMPT_NAMES) {
-      expect(mats[name].customProgramCacheKey()).not.toContain("handFillV1");
+      expect(mats[name].customProgramCacheKey()).not.toContain("handFillV2");
       expect(mats[name].customProgramCacheKey()).not.toContain("handCuffLiftV1");
     }
   });

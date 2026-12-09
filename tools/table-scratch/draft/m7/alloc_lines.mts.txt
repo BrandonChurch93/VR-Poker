@@ -1,0 +1,29 @@
+import inspector from "node:inspector";
+import fs from "node:fs";
+import esbuild from "esbuild";
+import { startNight } from "/tmp/wt/src/capture/worldtake";
+function post(session: inspector.Session, method: string, params: Record<string, unknown> = {}): Promise<any> {
+  return new Promise((resolve, reject) => session.post(method, params, (err, res) => (err ? reject(err) : resolve(res))));
+}
+const session = new inspector.Session();
+session.connect();
+await post(session, "HeapProfiler.enable");
+const start = () => post(session, "HeapProfiler.startSampling", { samplingInterval: 4096, includeObjectsCollectedByMajorGC: true, includeObjectsCollectedByMinorGC: true });
+if (process.argv[3] !== "after") await start();
+const { engine } = startNight({ preset: "night.first", seed: 2, autoplay: true, mode: "capture" });
+if (process.argv[3] === "after") await start();
+for (let i = 0; i < 7200; i++) engine.step(1);
+const { profile } = await post(session, "HeapProfiler.stopSampling");
+session.disconnect();
+const want = process.argv[2] ?? "scenes/table/letgo.ts";
+const byLine = new Map<string, number>();
+const walk = (n: any) => {
+  const url: string = n.callFrame.url || "";
+  if (url.endsWith(want)) { const k = `${n.callFrame.lineNumber + 1}:${n.callFrame.columnNumber + 1}`; byLine.set(k, (byLine.get(k) || 0) + n.selfSize); }
+  for (const c of n.children || []) walk(c);
+};
+walk(profile.head);
+console.log(`${want}, sampling from ${process.argv[3] === "after" ? "after" : "before"} the night is made: ${([...byLine.values()].reduce((x, y) => x + y, 0) / 1048576).toFixed(2)} MB`);
+const mb = (b: number) => (b / 1048576).toFixed(2);
+const out = (await esbuild.transform(fs.readFileSync("/tmp/wt/src/" + want, "utf8"), { loader: "ts", keepNames: true, format: "esm", target: "node22" })).code.split("\n");
+for (const [k, v] of [...byLine.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6)) { const [l, c] = k.split(":").map(Number); console.log(`${mb(v).padStart(7)} MB at ${k}: ${(out[l - 1] ?? "").slice(Math.max(0, c - 60), c + 100)}`); }

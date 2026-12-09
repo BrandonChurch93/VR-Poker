@@ -1,0 +1,142 @@
+rows 627; ids apart 627
+mix true peak before the clip tool's gain: over 0 dB 55; over -1 dB 129; -1 to -2: 101; -2 to -3: 170; -3 to -6: 212; at or under -6: 15
+heldByPeak (the clip tool's gain held): 98: E3.07 B9.05 D2.09 D2.35 A12.09 C9.04 D2.98 F1.34 C10.05 D2.113 B12.06 E8.05 D1.15 G4.01 F1.35 D1.154 D1.156 D2.33 A5.16 A6.05 A9.05 D4.05 E1.08 A10.39 D3.30 A12.04 D5.08 D2.29 B9.07 A6.43 A6.63 B7.07 G4.03 B6.r01 A11.04 D2.58 C3.06 D2.63 A9.36 C6.09 C8.r01 B7.17 A6.18 D1.157 A9.03 H2.07 B12.16 B2.04 D2.37 E1.03 D2.107 B6.06 A6.70 D1.03 C6.07 B5.04 G3.15 D3.14 E8.02 D3.14a B3.01 G3.23 G5.14 A5.18 D3.23 B13.02 A9.27 D2.104 D1.43 C14.07 A10.06 A10.41 G3.16 G3.08 A9.17 G5.11 B2.03 F1.23 A6.39 D1.01 D2.05 D2.07 C9.01 D2.39 C7.09 A6.08 A9.09 G1.02 C4.03 H1.01 D1.r01 B6.04 E1.21 A7.07 D1.81 G3.13 B2.15 A10.37
+highest sample by a voice: 627; in the line: 627; side left 346 right 281
+level rule held by the file's listed peak: 125 rows; row gain not 0: 0; falls with distance: 0; placedDb values: 1.55
+file true peak measured minus listed peak: min -0.92 max 1.34; over +0.1: 259; over +0.2: 151; over +0.5: 27; under -0.1: 162
+after the level rule (file's measured true peak + rule): over -1 dB 69; over -0.9: 39; over 0: 0
+file's own measured true peak: over -1 dB 11; over 0: 0; sources by road: {"a":627}
+rows with a kept page-made take: 27; sound rows equal 27; same ticks 27; not equal: none
+speakers: {"Vince":170,"Donnie":178,"Sal":279}
+over -1 by speaker: {"Vince":54,"Donnie":75}
+other lines in the take: 8; stand-ins: {"moves":627}
+--- the rows over -1 dB before the gain, highest first
+E3.07 Vince mix 0.59 at 0.7899s left "back." | file -2.41 (listed -2.6, lufs -21) cuts/E3.07.wav | rule 1.6 held 0.4 -> -0.81 | ear L -0.46 R -9.96 | dry 0.21 room 0.38 | clip gain -1.6 held true
+B9.05 Vince mix 0.57 at 0.235s left "Lou" | file -3.28 (listed -3.4, lufs -21.2) cuts/B9.05.wav | rule 2.2 held 0 -> -1.08 | ear L -0.46 R -9.96 | dry -0.03 room 0.33 | clip gain -1.58 held true
+D2.09 Donnie mix 0.54 at 0.334s right "got" | file -6.58 (listed -6.9, lufs -25.9) cuts/D2.09.wav | rule 5.9 held 1 -> -0.68 | ear L -10.07 R -0.45 | dry 0.42 room 0.56 | clip gain -1.55 held true
+D2.35 Donnie mix 0.47 at 1.6935s right "wasn't" | file -3.1 (listed -3.6, lufs -21.3) cuts/D2.35.wav | rule 2.3 held 0 -> -0.8 | ear L -10.07 R -0.45 | dry 0.26 room 0.44 | clip gain -1.48 held true
+A12.09 Donnie mix 0.45 at 2.836s right "Okay," | file -1.43 (listed -1.5, lufs -19.6) cuts/A12.09.wav | rule 0.5 held 0.1 -> -0.93 | ear L -10.07 R -0.45 | dry 0.08 room 0.35 | clip gain -1.46 held true
+C9.04 Vince mix 0.44 at 0.2625s left "I" | file -5.61 (listed -5.8, lufs -23.6) cuts/C9.04.wav | rule 4.6 held 0 -> -1.01 | ear L -0.46 R -9.96 | dry 0.03 room 0.21 | clip gain -1.45 held true
+D2.98 Donnie mix 0.44 at 0.897s right "What" | file -4.25 (listed -4.9, lufs -22.4) cuts/D2.98.wav | rule 3.4 held 0 -> -0.85 | ear L -10.07 R -0.45 | dry -0.17 room 0.22 | clip gain -1.45 held true
+F1.34 Donnie mix 0.44 at 1.1474s right "null" | file -1.48 (listed -1.5, lufs -20.4) cuts/F1.34.wav | rule 0.5 held 0.9 -> -0.98 | ear L -10.07 R -0.45 | dry 0.07 room 0.48 | clip gain -1.45 held true
+C10.05 Vince mix 0.41 at 0.9081s left "debt." | file -2.1 (listed -2.3, lufs -20.4) cuts/C10.05.wav | rule 1.3 held 0.1 -> -0.8 | ear L -0.46 R -9.96 | dry 0.19 room 0.46 | clip gain -1.42 held true
+D2.113 Donnie mix 0.37 at 1.2875s right "tells" | file -1.35 (listed -1.2, lufs -20.9) cuts/levelled/D2.113.wav | rule 0.2 held 1.7 -> -1.15 | ear L -10.07 R -0.45 | dry -0.06 room 0.22 | clip gain -1.38 held true
+B12.06 Donnie mix 0.37 at 3.6137s right "don't." | file -1.24 (listed -1.5, lufs -20.1) cuts/B12.06.wav | rule 0.5 held 0.6 -> -0.74 | ear L -10.07 R -0.45 | dry 0.37 room 0.32 | clip gain -1.38 held true
+E8.05 Vince mix 0.36 at 0.528s left "puffing." | file -3.41 (listed -3.5, lufs -21.6) cuts/E8.05.wav | rule 2.5 held 0.1 -> -0.91 | ear L -0.46 R -9.96 | dry 0.16 room 0.27 | clip gain -1.37 held true
+D1.15 Donnie mix 0.33 at 2.7688s right "do?" | file -1.11 (listed -1.3, lufs -21.1) cuts/D1.15.wav | rule 0.3 held 1.8 -> -0.81 | ear L -10.07 R -0.45 | dry 0.28 room 0.33 | clip gain -1.34 held true
+G4.01 Donnie mix 0.33 at 0.4149s right "that" | file -3.27 (listed -3.6, lufs -21.9) cuts/G4.01.wav | rule 2.6 held 0.3 -> -0.67 | ear L -10.07 R -0.45 | dry 0.23 room 0.43 | clip gain -1.34 held true
+F1.35 Donnie mix 0.33 at 0.6226s right "null" | file -0.97 (listed -1.2, lufs -18.9) cuts/levelled/F1.35.wav | rule -0.1 held 0 -> -1.07 | ear L -10.07 R -0.45 | dry 0.03 room 0.2 | clip gain -1.34 held true
+D1.154 Donnie mix 0.32 at 2.2866s right "taught" | file -1.46 (listed -1.7, lufs -20.4) cuts/D1.154.wav | rule 0.7 held 0.7 -> -0.76 | ear L -10.07 R -0.45 | dry 0.19 room 0.25 | clip gain -1.33 held true
+D1.156 Donnie mix 0.31 at 1.8246s right "a" | file -1.1 (listed -1.4, lufs -20.1) cuts/levelled/D1.156.wav | rule 0.4 held 0.7 -> -0.7 | ear L -10.07 R -0.45 | dry 0.15 room 0.45 | clip gain -1.32 held true
+D2.33 Donnie mix 0.31 at 1.6789s right "anniversary" | file -3.54 (listed -3.7, lufs -21.6) cuts/D2.33.wav | rule 2.6 held 0 -> -0.94 | ear L -10.07 R -0.45 | dry 0.16 room 0.28 | clip gain -1.32 held true
+A5.16 Donnie mix 0.3 at 0.3196s right "Gimme" | file -2.44 (listed -2.6, lufs -21.6) cuts/A5.16.wav | rule 1.6 held 1 -> -0.84 | ear L -10.07 R -0.45 | dry 0.1 room 0.25 | clip gain -1.31 held true
+A6.05 Vince mix 0.3 at 0.3123s left "Check." | file -3.96 (listed -4.1, lufs -23.1) cuts/A6.05.wav | rule 3.1 held 1 -> -0.86 | ear L -0.46 R -9.96 | dry 0.2 room 0.33 | clip gain -1.31 held true
+A9.05 Donnie mix 0.3 at 0.1968s right "I" | file -1.41 (listed -1.6, lufs -19.6) cuts/A9.05.wav | rule 0.6 held 0 -> -0.81 | ear L -10.07 R -0.45 | dry 0.3 room 0.32 | clip gain -1.31 held true
+D4.05 Donnie mix 0.29 at 0.9856s right "doesn't" | file -2.04 (listed -2.3, lufs -20.2) cuts/D4.05.wav | rule 1.2 held 0 -> -0.84 | ear L -10.07 R -0.45 | dry 0.1 room 0.21 | clip gain -1.3 held true
+E1.08 Donnie mix 0.29 at 0.3125s right "Uncle" | file -4.4 (listed -4.8, lufs -22.7) cuts/E1.08.wav | rule 3.7 held 0 -> -0.7 | ear L -10.07 R -0.45 | dry 0.27 room 0.37 | clip gain -1.3 held true
+A10.39 Vince mix 0.27 at 1.1417s left "Well" | file -4.57 (listed -4.7, lufs -22.6) cuts/A10.39.wav | rule 3.6 held 0 -> -0.97 | ear L -0.46 R -9.96 | dry 0.03 room 0.31 | clip gain -1.28 held true
+D3.30 Donnie mix 0.27 at 0.956s right "I" | file -1.33 (listed -1.4, lufs -19.4) cuts/D3.30.wav | rule 0.4 held 0 -> -0.93 | ear L -10.07 R -0.45 | dry 0.17 room 0.23 | clip gain -1.28 held true
+A12.04 Vince mix 0.27 at 0.1897s left "Don't" | file -1.09 (listed -1.2, lufs -21.4) cuts/A12.04.wav | rule 0.2 held 2.2 -> -0.89 | ear L -0.46 R -9.96 | dry 0.19 room 0.21 | clip gain -1.28 held true
+D5.08 Vince mix 0.26 at 0.9564s left "Kid," | file -3.37 (listed -3.6, lufs -21.3) cuts/D5.08.wav | rule 2.3 held 0 -> -1.07 | ear L -0.46 R -9.96 | dry -0.02 room 0.13 | clip gain -1.27 held true
+D2.29 Donnie mix 0.25 at 4.1341s right "Hammer." | file -2.3 (listed -2.5, lufs -20.6) cuts/D2.29.wav | rule 1.5 held 0.1 -> -0.8 | ear L -10.07 R -0.45 | dry 0.17 room 0.28 | clip gain -1.26 held true
+B9.07 Vince mix 0.24 at 1.5308s left "counted" | file -4.74 (listed -4.8, lufs -23.5) cuts/B9.07.wav | rule 3.8 held 0.7 -> -0.94 | ear L -0.46 R -9.96 | dry 0.15 room 0.17 | clip gain -1.25 held true
+A6.43 Donnie mix 0.22 at 1.3285s right "can't" | file -2.58 (listed -2.9, lufs -20.5) cuts/A6.43.wav | rule 1.5 held 0 -> -1.08 | ear L -10.07 R -0.45 | dry 0.02 room 0.18 | clip gain -1.23 held true
+A6.63 Donnie mix 0.22 at 0.5951s right "again," | file -3.32 (listed -3.5, lufs -21.3) cuts/A6.63.wav | rule 2.3 held 0 -> -1.02 | ear L -10.07 R -0.45 | dry 0.08 room 0.26 | clip gain -1.23 held true
+B7.07 Donnie mix 0.2 at 3.3791s right "okay," | file -1.21 (listed -1.1, lufs -19.7) cuts/levelled/B7.07.wav | rule 0.1 held 0.6 -> -1.11 | ear L -10.07 R -0.45 | dry -0.03 room 0.1 | clip gain -1.21 held true
+G4.03 Donnie mix 0.19 at 3.3258s right "perfect." | file -1.9 (listed -2, lufs -21.3) cuts/G4.03.wav | rule 1 held 1.3 -> -0.9 | ear L -10.07 R -0.45 | dry 0.21 room 0.22 | clip gain -1.2 held true
+B6.r01 Donnie mix 0.16 at 0.2001s right "null" | file -3.99 (listed -3.8, lufs -23.4) cuts/B6.r01.wav | rule 2.8 held 1.6 -> -1.19 | ear L -10.07 R -0.45 | dry -0.11 room 0.12 | clip gain -1.17 held true
+A11.04 Donnie mix 0.15 at 1.9779s right "that" | file -5.08 (listed -5, lufs -23) cuts/A11.04.wav | rule 4 held 0 -> -1.08 | ear L -10.07 R -0.45 | dry 0.01 room 0.1 | clip gain -1.16 held true
+D2.58 Vince mix 0.15 at 1.83s left "comes." | file -6.57 (listed -6.8, lufs -24.8) cuts/D2.58.wav | rule 5.8 held 0 -> -0.77 | ear L -0.46 R -9.96 | dry 0.29 room 0.38 | clip gain -1.16 held true
+C3.06 Vince mix 0.15 at 0.4123s left "health." | file -1.97 (listed -1.9, lufs -20) cuts/C3.06.wav | rule 0.9 held 0.1 -> -1.07 | ear L -0.46 R -9.96 | dry -0.01 room 0.2 | clip gain -1.16 held true
+D2.63 Vince mix 0.15 at 0.1115s left "Bank" | file -1.53 (listed -1.3, lufs -19.4) cuts/D2.63.wav | rule 0.3 held 0.1 -> -1.23 | ear L -0.46 R -9.96 | dry -0.17 room -0.07 | clip gain -1.16 held true
+A9.36 Donnie mix 0.12 at 3.4473s right "these" | file -5.86 (listed -5.8, lufs -24.9) cuts/A9.36.wav | rule 4.8 held 1.1 -> -1.06 | ear L -10.07 R -0.45 | dry -0.18 room 0.17 | clip gain -1.13 held true
+C6.09 Vince mix 0.1 at 0.4323s left "That's" | file -5.13 (listed -5.1, lufs -24.4) cuts/C6.09.wav | rule 4.1 held 1.3 -> -1.03 | ear L -0.46 R -9.96 | dry -0.56 room 0.02 | clip gain -1.11 held true
+C8.r01 Vince mix 0.1 at 0.2579s left "null" | file -6.02 (listed -6, lufs -24.1) cuts/C8.r01.wav | rule 5 held 0.1 -> -1.02 | ear L -0.46 R -9.96 | dry 0.04 room -0.02 | clip gain -1.11 held true
+B7.17 Vince mix 0.09 at 0.1402s left "Raise." | file -1.31 (listed -1.2, lufs -20.2) cuts/levelled/B7.17.wav | rule 0.2 held 1 -> -1.11 | ear L -0.46 R -9.96 | dry -0.02 room 0.09 | clip gain -1.1 held true
+A6.18 Vince mix 0.08 at 0.3261s left "Bet." | file -3.09 (listed -3.2, lufs -20.7) cuts/A6.18.wav | rule 1.7 held 0 -> -1.39 | ear L -0.46 R -9.96 | dry -0.42 room -0.37 | clip gain -1.09 held true
+D1.157 Vince mix 0.08 at 0.18s left "Jag" | file -8.01 (listed -7.8, lufs -26.1) cuts/D1.157.wav | rule 6.8 held 0.3 -> -1.21 | ear L -0.46 R -9.96 | dry -0.15 room -0.03 | clip gain -1.09 held true
+A9.03 Vince mix 0.05 at 0.3008s left "Nothing." | file -1.47 (listed -1.3, lufs -20.5) cuts/A9.03.wav | rule 0.3 held 1.2 -> -1.17 | ear L -0.46 R -9.96 | dry -0.08 room 0.02 | clip gain -1.06 held true
+H2.07 Donnie mix 0.05 at 0.4878s right "Ha!" | file -0.99 (listed -1.2, lufs -20.5) cuts/levelled/H2.07.wav | rule 0.2 held 1.3 -> -0.79 | ear L -10.07 R -0.45 | dry 0.31 room 0.15 | clip gain -1.06 held true
+B12.16 Donnie mix 0.05 at 0.1893s right "I'll" | file -1.9 (listed -1.8, lufs -21.7) cuts/B12.16.wav | rule 0.8 held 1.9 -> -1.1 | ear L -10.07 R -0.45 | dry -0.05 room 0.04 | clip gain -1.06 held true
+B2.04 Donnie mix 0.04 at 0.9463s right "pal." | file -1.83 (listed -1.8, lufs -20.4) cuts/B2.04.wav | rule 0.8 held 0.6 -> -1.03 | ear L -10.07 R -0.45 | dry 0.07 room 0.12 | clip gain -1.05 held true
+D2.37 Donnie mix 0.04 at 2.5371s right "up" | file -2.86 (listed -2.7, lufs -22.4) cuts/D2.37.wav | rule 1.7 held 1.7 -> -1.16 | ear L -10.07 R -0.45 | dry -0.19 room 0.02 | clip gain -1.05 held true
+E1.03 Donnie mix 0.03 at 1.6976s right "yeah," | file -2.62 (listed -2.7, lufs -22.2) cuts/E1.03.wav | rule 1.7 held 1.5 -> -0.92 | ear L -10.07 R -0.45 | dry -0.03 room 0.01 | clip gain -1.04 held true
+D2.107 Donnie mix 0.03 at 0.1512s right "Wait," | file -1.13 (listed -1.1, lufs -19.6) cuts/levelled/D2.107.wav | rule 0.1 held 0.5 -> -1.03 | ear L -10.07 R -0.45 | dry 0.07 room 0.11 | clip gain -1.04 held true
+B6.06 Vince mix 0.03 at 1.2948s left "cards" | file -2.74 (listed -2.8, lufs -22.1) cuts/B6.06.wav | rule 1.8 held 1.3 -> -0.94 | ear L -0.46 R -9.96 | dry 0.15 room 0.12 | clip gain -1.04 held true
+A6.70 Vince mix 0.01 at 0.2661s left "Fold." | file -1.84 (listed -1.6, lufs -19.4) cuts/A6.70.wav | rule 0.4 held 0 -> -1.44 | ear L -0.46 R -9.96 | dry -0.35 room -0.21 | clip gain -1.02 held true
+D1.03 Donnie mix 0.01 at 0.782s right "right," | file -1.18 (listed -1.2, lufs -19.1) cuts/levelled/D1.03.wav | rule 0.1 held 0 -> -1.08 | ear L -10.07 R -0.45 | dry -0.02 room -0.07 | clip gain -1.02 held true
+C6.07 Vince mix 0.01 at 2.0289s left "Don't." | file -5.7 (listed -5.7, lufs -25) cuts/C6.07.wav | rule 4.7 held 1.3 -> -1 | ear L -0.46 R -9.96 | dry 0.06 room 0.1 | clip gain -1.02 held true
+B5.04 Vince mix 0 at 0.1387s left "Brave." | file -2.6 (listed -2.7, lufs -20.2) cuts/B5.04.wav | rule 1.2 held 0 -> -1.4 | ear L -0.46 R -9.96 | dry -0.34 room -0.29 | clip gain -1.01 held true
+G3.15 Vince mix 0 at 0.7808s left "hold" | file -2.04 (listed -2.3, lufs -19.9) cuts/G3.15.wav | rule 0.9 held 0 -> -1.14 | ear L -0.46 R -9.96 | dry -0.09 room 0.06 | clip gain -1.01 held true
+D3.14 Donnie mix 0 at 0.3778s right "finish" | file -2.21 (listed -2.4, lufs -20.4) cuts/D3.14.wav | rule 1.4 held 0 -> -0.81 | ear L -10.07 R -0.45 | dry 0.15 room 0.11 | clip gain -1.01 held true
+E8.02 Donnie mix -0.01 at 0.4747s right "Vince's" | file -5.59 (listed -5.6, lufs -23.4) cuts/E8.02.wav | rule 4.4 held 0 -> -1.19 | ear L -10.07 R -0.45 | dry -0.79 room -0.02 | clip gain -1 held true
+D3.14a Vince mix -0.02 at 0.4028s left "It" | file -0.98 (listed -1, lufs -20.2) cuts/levelled/D3.14a.wav | rule 0 held 1.2 -> -0.98 | ear L -0.46 R -9.96 | dry 0.09 room 0.08 | clip gain -0.99 held true
+B3.01 Donnie mix -0.03 at 0.7456s right "break," | file -3.46 (listed -3.3, lufs -23.6) cuts/B3.01.wav | rule 2.3 held 2.3 -> -1.16 | ear L -10.07 R -0.45 | dry -0.14 room -0.05 | clip gain -0.98 held true
+G3.23 Vince mix -0.03 at 0.625s left "good" | file -3 (listed -3.1, lufs -20.9) cuts/G3.23.wav | rule 1.9 held 0 -> -1.1 | ear L -0.46 R -9.96 | dry -0.08 room -0.05 | clip gain -0.98 held true
+G5.14 Donnie mix -0.03 at 0.4375s right "Sal..." | file -5.05 (listed -5.1, lufs -23) cuts/G5.14.wav | rule 4 held 0 -> -1.05 | ear L -10.07 R -0.45 | dry 0.05 room -0.07 | clip gain -0.98 held true
+A5.18 Donnie mix -0.06 at 0.1469s right "I'm" | file -2.15 (listed -2.3, lufs -20.1) cuts/A5.18.wav | rule 1.1 held 0 -> -1.05 | ear L -10.07 R -0.45 | dry 0.05 room 0.01 | clip gain -0.95 held true
+D3.23 Donnie mix -0.08 at 0.1482s right "Pal," | file -2.4 (listed -2.5, lufs -20.2) cuts/D3.23.wav | rule 1.2 held 0 -> -1.2 | ear L -10.07 R -0.45 | dry -0.1 room 0.01 | clip gain -0.93 held true
+B13.02 Donnie mix -0.09 at 1.0026s right "He" | file -0.96 (listed -1, lufs -18.7) cuts/B13.02.wav | rule -0.3 held 0 -> -1.26 | ear L -10.07 R -0.45 | dry -0.15 room -0.23 | clip gain -0.92 held true
+A9.27 Donnie mix -0.09 at 1.0097s right "Count" | file -1.79 (listed -1.4, lufs -19.7) cuts/levelled/A9.27.wav | rule 0.4 held 0.3 -> -1.39 | ear L -10.07 R -0.45 | dry -0.29 room -0.19 | clip gain -0.92 held true
+D2.104 Donnie mix -0.1 at 1.6871s right "don't" | file -2.01 (listed -1.7, lufs -21.9) cuts/D2.104.wav | rule 0.7 held 2.2 -> -1.31 | ear L -10.07 R -0.45 | dry -0.21 room -0.04 | clip gain -0.91 held true
+D1.43 Vince mix -0.11 at 0.2674s left "Handled." | file -1.06 (listed -1.3, lufs -18.8) cuts/levelled/D1.43.wav | rule -0.2 held 0 -> -1.26 | ear L -0.46 R -9.96 | dry -0.2 room -0.2 | clip gain -0.9 held true
+C14.07 Vince mix -0.12 at 0.2353s left "jacket." | file -6.32 (listed -5.9, lufs -25) cuts/C14.07.wav | rule 4.9 held 1.1 -> -1.42 | ear L -0.46 R -9.96 | dry -0.47 room -0.43 | clip gain -0.89 held true
+A10.06 Vince mix -0.17 at 0.6349s left "that." | file -2.1 (listed -2.5, lufs -19.9) cuts/A10.06.wav | rule 0.9 held 0 -> -1.2 | ear L -0.46 R -9.96 | dry -0.25 room -0.24 | clip gain -0.84 held true
+A10.41 Donnie mix -0.17 at 0.3659s right "Damn!" | file -4.47 (listed -4.5, lufs -22.2) cuts/A10.41.wav | rule 3.2 held 0 -> -1.27 | ear L -10.07 R -0.45 | dry -0.23 room -0.16 | clip gain -0.84 held true
+G3.16 Donnie mix -0.17 at 3.027s right "I'll" | file -1.38 (listed -1.1, lufs -19.1) cuts/levelled/G3.16.wav | rule 0.1 held 0 -> -1.28 | ear L -10.07 R -0.45 | dry -0.19 room -0.1 | clip gain -0.84 held true
+G3.08 Donnie mix -0.2 at 0.1969s right "Got" | file -1.71 (listed -1.6, lufs -20.7) cuts/levelled/G3.08.wav | rule 0.6 held 1.1 -> -1.11 | ear L -10.07 R -0.45 | dry -0.03 room -0.16 | clip gain -0.81 held true
+A9.17 Donnie mix -0.2 at 0.5162s right "pair," | file -2.43 (listed -2.6, lufs -20.2) cuts/A9.17.wav | rule 1.2 held 0 -> -1.23 | ear L -10.07 R -0.45 | dry -0.13 room -0.18 | clip gain -0.81 held true
+G5.11 Donnie mix -0.23 at 5.1504s right "It's" | file -1.52 (listed -1.7, lufs -19.4) cuts/G5.11.wav | rule 0.4 held 0 -> -1.12 | ear L -10.07 R -0.45 | dry -0.35 room -0.22 | clip gain -0.78 held true
+B2.03 Vince mix -0.24 at 1.5922s left "luck." | file -1.22 (listed -1.1, lufs -19.5) cuts/levelled/B2.03.wav | rule 0.1 held 0.4 -> -1.12 | ear L -0.46 R -9.96 | dry -0.04 room -0.21 | clip gain -0.77 held true
+F1.23 Vince mix -0.25 at 0.089s left "null" | file -8.93 (listed -8.9, lufs -26.8) cuts/F1.23.wav | rule 7.8 held 0 -> -1.13 | ear L -0.46 R -9.96 | dry -0.03 room -0.05 | clip gain -0.76 held true
+A6.39 Donnie mix -0.26 at 0.1301s right "Call." | file -2.44 (listed -2.1, lufs -20.4) cuts/A6.39.wav | rule 1.1 held 0.3 -> -1.34 | ear L -10.07 R -0.45 | dry -0.24 room -0.38 | clip gain -0.75 held true
+D1.01 Donnie mix -0.3 at 0.3189s right "Vince," | file -2.57 (listed -2.3, lufs -21.2) cuts/D1.01.wav | rule 1.3 held 0.9 -> -1.27 | ear L -10.07 R -0.45 | dry -0.2 room -0.27 | clip gain -0.71 held true
+C2.10 Vince mix -0.32 at 0.2907s left "Obliged." | file -2.34 (listed -2.5, lufs -19.9) cuts/C2.10.wav | rule 0.9 held 0 -> -1.44 | ear L -0.46 R -9.96 | dry -0.44 room -0.28 | clip gain -0.72 held false
+D2.05 Donnie mix -0.32 at 0.1152s right "Like" | file -3.98 (listed -3.6, lufs -21.8) cuts/D2.05.wav | rule 2.6 held 0.2 -> -1.38 | ear L -10.07 R -0.45 | dry -0.33 room -0.3 | clip gain -0.69 held true
+D3.27 Donnie mix -0.33 at 0.6686s right "believe" | file -1.92 (listed -2.5, lufs -19.5) cuts/D3.27.wav | rule 0.5 held 0 -> -1.42 | ear L -10.07 R -0.45 | dry -0.6 room -0.26 | clip gain -0.67 held false
+D2.07 Donnie mix -0.33 at 0.2664s right "That's" | file -9.88 (listed -9.1, lufs -27.5) cuts/D2.07.wav | rule 8.1 held 0.4 -> -1.78 | ear L -10.07 R -0.45 | dry -0.8 room -0.33 | clip gain -0.68 held true
+C11.06 Vince mix -0.33 at 0.2478s left "Help" | file -3.03 (listed -3, lufs -20.5) cuts/C11.06.wav | rule 1.5 held 0 -> -1.53 | ear L -0.46 R -9.96 | dry -0.47 room -0.26 | clip gain -0.77 held false
+B13.06 Donnie mix -0.34 at 0.1501s right "Gutsy," | file -2.15 (listed -2.6, lufs -19.5) cuts/B13.06.wav | rule 0.5 held 0 -> -1.65 | ear L -10.07 R -0.45 | dry -0.55 room -0.55 | clip gain -0.66 held false
+C9.01 Donnie mix -0.36 at 2.9629s right "hairspray" | file -6.06 (listed -5.9, lufs -23.6) cuts/C9.01.wav | rule 4.6 held 0 -> -1.46 | ear L -10.07 R -0.45 | dry -0.98 room -0.47 | clip gain -0.65 held true
+A6.34 Vince mix -0.38 at 0.1975s left "Call." | file -1.19 (listed -1.2, lufs -18.7) cuts/A6.34.wav | rule -0.3 held 0 -> -1.49 | ear L -0.46 R -9.96 | dry -0.41 room -0.22 | clip gain -0.78 held false
+D4.03 Vince mix -0.39 at 0.3389s left "didn't" | file -3.41 (listed -3.4, lufs -20.7) cuts/D4.03.wav | rule 1.7 held 0 -> -1.71 | ear L -0.46 R -9.96 | dry -0.68 room -0.39 | clip gain -0.75 held false
+A9.26 Vince mix -0.39 at 0.3534s left "Straight." | file -1.39 (listed -1.4, lufs -18.8) cuts/A9.26.wav | rule -0.2 held 0 -> -1.59 | ear L -0.46 R -9.96 | dry -0.52 room -0.2 | clip gain -0.67 held false
+C8.03 Vince mix -0.4 at 1.482s left "cards," | file -1.26 (listed -1.2, lufs -18.7) cuts/levelled/C8.03.wav | rule -0.3 held 0 -> -1.56 | ear L -0.46 R -9.96 | dry -0.48 room -0.5 | clip gain -0.69 held false
+G3.02 Vince mix -0.41 at 0.5551s left "bad." | file -1.26 (listed -1.3, lufs -18.6) cuts/G3.02.wav | rule -0.4 held 0 -> -1.66 | ear L -0.46 R -9.96 | dry -0.67 room -0.45 | clip gain -0.82 held false
+H1.03 Donnie mix -0.41 at 3.1479s right "this" | file -3.46 (listed -3.6, lufs -20.9) cuts/H1.03.wav | rule 1.9 held 0 -> -1.56 | ear L -10.07 R -0.45 | dry -0.45 room -0.42 | clip gain -0.69 held false
+E4.09 Donnie mix -0.47 at 2.9424s right "peanuts." | file -4.47 (listed -4.1, lufs -22.2) cuts/E4.09.wav | rule 3.1 held 0.1 -> -1.37 | ear L -10.07 R -0.45 | dry -0.5 room -0.49 | clip gain -0.59 held false
+D2.r04 Vince mix -0.47 at 0.2064s left "null" | file -11.76 (listed -11.4, lufs -29.4) cuts/D2.r04.wav | rule 10.4 held 0 -> -1.36 | ear L -0.46 R -9.96 | dry -0.27 room -0.26 | clip gain -0.78 held false
+C14.02 Donnie mix -0.49 at 2.6908s right "head," | file -1.27 (listed -1.4, lufs -18.8) cuts/C14.02.wav | rule -0.2 held 0 -> -1.47 | ear L -10.07 R -0.45 | dry -0.41 room -0.55 | clip gain -0.66 held false
+D2.39 Donnie mix -0.54 at 1.2311s right "ground" | file -1.11 (listed -1.2, lufs -18.3) cuts/D2.39.wav | rule -0.7 held 0 -> -1.81 | ear L -10.07 R -0.45 | dry -0.77 room -0.55 | clip gain -0.47 held true
+A6.56 Donnie mix -0.55 at 1.1893s right "That's" | file -0.99 (listed -1.1, lufs -18.3) cuts/A6.56.wav | rule -0.7 held 0 -> -1.69 | ear L -10.07 R -0.45 | dry -0.59 room -0.66 | clip gain -0.66 held false
+A10.27 Vince mix -0.59 at 0.2474s left "Hm." | file -5.73 (listed -5.7, lufs -22.7) cuts/A10.27.wav | rule 3.7 held 0 -> -2.03 | ear L -0.46 R -9.96 | dry -0.95 room -0.67 | clip gain -0.84 held false
+B8.01 Vince mix -0.59 at 0.1752s left "Private." | file -2.06 (listed -1.9, lufs -19.8) cuts/B8.01.wav | rule 0.8 held 0 -> -1.26 | ear L -0.46 R -9.96 | dry -0.23 room -0.44 | clip gain -0.7 held false
+C7.09 Donnie mix -0.59 at 0.1838s right "I'll" | file -1.78 (listed -1.5, lufs -19.1) cuts/C7.09.wav | rule 0.1 held 0 -> -1.68 | ear L -10.07 R -0.45 | dry -0.6 room -0.58 | clip gain -0.42 held true
+E1.19 Vince mix -0.6 at 0.4759s left "don't" | file -1.07 (listed -1.1, lufs -18.3) cuts/levelled/E1.19.wav | rule -0.7 held 0 -> -1.77 | ear L -0.46 R -9.96 | dry -0.7 room -0.62 | clip gain -0.7 held false
+B7.02 Vince mix -0.61 at 3.3883s left "bad." | file -2.42 (listed -2.3, lufs -19.8) cuts/B7.02.wav | rule 0.8 held 0 -> -1.62 | ear L -0.46 R -9.96 | dry -0.56 room -0.5 | clip gain -0.72 held false
+A5.13 Donnie mix -0.62 at 0.165s right "One." | file -2.38 (listed -2.7, lufs -19.6) cuts/A5.13.wav | rule 0.6 held 0 -> -1.78 | ear L -10.07 R -0.45 | dry -0.67 room -0.63 | clip gain -0.7 held false
+C6.04 Donnie mix -0.62 at 2.5796s right "off" | file -1.37 (listed -1.3, lufs -18.6) cuts/levelled/C6.04.wav | rule -0.4 held 0 -> -1.77 | ear L -10.07 R -0.45 | dry -0.71 room -0.52 | clip gain -0.7 held false
+C11.10 Donnie mix -0.62 at 0.741s right "Something" | file -1.21 (listed -1.5, lufs -18.6) cuts/C11.10.wav | rule -0.4 held 0 -> -1.61 | ear L -10.07 R -0.45 | dry -0.56 room -0.57 | clip gain -0.56 held false
+H1.12 Donnie mix -0.62 at 2.5522s right "Okay," | file -1.41 (listed -1.3, lufs -18.6) cuts/levelled/H1.12.wav | rule -0.4 held 0 -> -1.81 | ear L -10.07 R -0.45 | dry -0.8 room -0.64 | clip gain -0.56 held false
+A9.35 Vince mix -0.65 at 0.3294s left "not" | file -4.28 (listed -4.5, lufs -21.3) cuts/A9.35.wav | rule 2.3 held 0 -> -1.98 | ear L -0.46 R -9.96 | dry -1.03 room -0.79 | clip gain -0.67 held false
+D2.31 Donnie mix -0.66 at 0.1392s right "I'm" | file -1.19 (listed -1, lufs -18.5) cuts/D2.31.wav | rule -0.5 held 0 -> -1.69 | ear L -10.07 R -0.45 | dry -0.59 room -0.65 | clip gain -0.6 held false
+D1.127 Vince mix -0.66 at 0.4579s left "testified." | file -3.05 (listed -3.2, lufs -20.2) cuts/D1.127.wav | rule 1.2 held 0 -> -1.85 | ear L -0.46 R -9.96 | dry -0.76 room -0.6 | clip gain -0.77 held false
+D2.03 Donnie mix -0.67 at 0.2547s right "True" | file -5.18 (listed -6, lufs -22.3) cuts/D2.03.wav | rule 3.3 held 0 -> -1.88 | ear L -10.07 R -0.45 | dry -1.19 room -0.61 | clip gain -0.63 held false
+D2.80 Vince mix -0.67 at 0.6617s left "fifty" | file -3.41 (listed -3.4, lufs -20.5) cuts/D2.80.wav | rule 1.5 held 0 -> -1.91 | ear L -0.46 R -9.96 | dry -0.95 room -0.62 | clip gain -0.77 held false
+A6.11 Donnie mix -0.68 at 2.0936s right "forget" | file -2.02 (listed -2.3, lufs -19.1) cuts/A6.11.wav | rule 0.1 held 0 -> -1.92 | ear L -10.07 R -0.45 | dry -0.87 room -0.81 | clip gain -0.62 held false
+D2.78 Donnie mix -0.68 at 0.8636s right "The" | file -1.34 (listed -1.4, lufs -18.7) cuts/D2.78.wav | rule -0.3 held 0 -> -1.64 | ear L -10.07 R -0.45 | dry -0.54 room -0.64 | clip gain -0.62 held false
+D1.04 Vince mix -0.73 at 0.5035s left "know." | file -1.82 (listed -2.1, lufs -18.9) cuts/D1.04.wav | rule -0.1 held 0 -> -1.92 | ear L -0.46 R -9.96 | dry -0.87 room -0.77 | clip gain -0.77 held false
+D5.05a Vince mix -0.73 at 0.6771s left "ruin" | file -6.1 (listed -6.2, lufs -23.4) cuts/D5.05a.wav | rule 4.4 held 0 -> -1.7 | ear L -0.46 R -9.96 | dry -0.65 room -0.5 | clip gain -0.67 held false
+E1.20 Donnie mix -0.75 at 1.1752s right "guy" | file -5.53 (listed -6.1, lufs -22.8) cuts/E1.20.wav | rule 3.8 held 0 -> -1.73 | ear L -10.07 R -0.45 | dry -1.2 room -0.7 | clip gain -0.54 held false
+A6.08 Donnie mix -0.77 at 0.1126s right "Check." | file -3.2 (listed -3.6, lufs -20.4) cuts/A6.08.wav | rule 1.4 held 0 -> -1.8 | ear L -10.07 R -0.45 | dry -0.74 room -0.79 | clip gain -0.24 held true
+C5.05 Vince mix -0.78 at 1.6629s left "another." | file -6 (listed -6.2, lufs -23.1) cuts/C5.05.wav | rule 4.1 held 0 -> -1.9 | ear L -0.46 R -9.96 | dry -0.97 room -0.69 | clip gain -0.74 held false
+G5.17 Vince mix -0.78 at 0.1941s left "I" | file -4.44 (listed -4.5, lufs -21.3) cuts/G5.17.wav | rule 2.3 held 0 -> -2.14 | ear L -0.46 R -9.96 | dry -1.08 room -0.97 | clip gain -0.82 held false
+A5.07 Vince mix -0.8 at 0.2869s left "One." | file -2.21 (listed -2.3, lufs -18.9) cuts/A5.07.wav | rule -0.1 held 0 -> -2.31 | ear L -0.46 R -9.96 | dry -1.27 room -1.07 | clip gain -0.85 held false
+B3.07 Vince mix -0.8 at 1.9129s left "folded." | file -2.69 (listed -2.4, lufs -20) cuts/B3.07.wav | rule 1 held 0 -> -1.69 | ear L -0.46 R -9.96 | dry -0.64 room -0.75 | clip gain -0.64 held false
+H2.05 Vince mix -0.82 at 0.7006s left "back" | file -1.85 (listed -2.1, lufs -18.7) cuts/H2.05.wav | rule -0.3 held 0 -> -2.15 | ear L -0.46 R -9.96 | dry -1.09 room -0.87 | clip gain -0.65 held false
+D1.11 Donnie mix -0.89 at 1.2701s right "mustache" | file -3.01 (listed -2.5, lufs -19.8) cuts/D1.11.wav | rule 0.8 held 0 -> -2.21 | ear L -10.07 R -0.45 | dry -1.12 room -1.05 | clip gain -0.63 held false
+G4.16 Donnie mix -0.9 at 0.396s right "down!" | file -1.78 (listed -2.2, lufs -18.7) cuts/G4.16.wav | rule -0.3 held 0 -> -2.08 | ear L -10.07 R -0.45 | dry -1.06 room -0.85 | clip gain -0.52 held false
+C7.05 Donnie mix -0.91 at 2.1212s right "Bet" | file -1.35 (listed -1.2, lufs -18.1) cuts/C7.05.wav | rule -0.9 held 0 -> -2.25 | ear L -10.07 R -0.45 | dry -1.15 room -0.9 | clip gain -0.7 held false
+H1.09 Donnie mix -0.91 at 0.7375s right "pal," | file -6.25 (listed -6.6, lufs -23.4) cuts/H1.09.wav | rule 4.4 held 0 -> -1.85 | ear L -10.07 R -0.45 | dry -0.93 room -0.83 | clip gain -0.59 held false
+D1.r02 Donnie mix -0.91 at 0.0597s right "null" | file -3.71 (listed -4.2, lufs -20.6) cuts/D1.r02.wav | rule 1.6 held 0 -> -2.11 | ear L -10.07 R -0.45 | dry -1.01 room -0.96 | clip gain -0.52 held false
+D1.18 Vince mix -0.93 at 0.9177s left "ask" | file -6.56 (listed -6.5, lufs -23.1) cuts/D1.18.wav | rule 4.1 held 0 -> -2.46 | ear L -0.46 R -9.96 | dry -1.44 room -1.26 | clip gain -0.72 held false

@@ -1,0 +1,44 @@
+// B3641 (1): the two reads of read.mjs side by side: before the rule (the tree at 6ac1b3335b, the rows red) and after it.
+import fs from "node:fs";
+const D = "/tmp/look/mend/b3641";
+const a = JSON.parse(fs.readFileSync(`${D}/before.json`, "utf8"));
+const b = JSON.parse(fs.readFileSync(`${D}/after.json`, "utf8"));
+const num = (d) => Number(/is ([0-9.]+) s \(allowed/.exec(d)[1]);
+const words = (r) => (r.pass ? "PASS" : r.keptPass ? `PASS with ${r.strayTicks} stray tick${r.strayTicks === 1 ? "" : "s"} trimmed (main sound ends ${r.strayEnd.toFixed(2)} s)` : "FAIL");
+const count = (r) => { const m = /^(\d+) sounding parts? counts?; (\d+) slivers?/.exec(r.detail); return m ? `${m[1]} count, ${m[2]} slivers` : `${/^(\d+)/.exec(r.detail)[1]} count, 0 slivers`; };
+const rows = a.map((x, i) => {
+  const y = b[i];
+  if (x.label !== y.label || x.file !== y.file) throw new Error(`the two reads differ in order at ${x.label}`);
+  const turned = (x.pass || x.keptPass) !== (y.pass || y.keptPass);
+  const cutMoved = (x.strayEnd ?? -1) !== (y.strayEnd ?? -1) || x.strayTicks !== y.strayTicks;
+  return { x, y, turned, cutMoved, otherwise: Math.abs(num(x.detail) - num(y.detail)) > 1e-9 };
+});
+const shipped = rows.filter((r) => r.x.label.startsWith("shipped"));
+const not = rows.filter((r) => !r.x.label.startsWith("shipped"));
+const out = [];
+out.push("# One sound, no hole: every shipped piece of kind one and the seven unshipped takes, before the rule and under it (the lead's B3641 (1))");
+out.push("");
+out.push(`MEASURED ${process.argv[2]} by \`read.mjs\` (this folder) with the kit's own checkOne, checkOneKept and strayTicks of \`tools/lib/audiochecks.mjs\`, each take decoded as the check decodes it and each row with its own allowed silence; once on the tree before the rule (commit 6ac1b3335b, the rows red) and once with the rule in. No call, no credits. Nobody in the build can hear: these are readings of silence, not of how a take sounds.`);
+out.push("");
+out.push("The rule (setting (B)): a sounding part counts only if it lasts at least 0.05 s (the kit's M14) or stands within 30 dB of the take's loudest peak. A part that does not count is a sliver; it bounds no silence, at the head, at the tail or between two parts. Stray ticks after the main sound are trimmed as before (kit/addenda/008, section 3.2), read on the parts that count.");
+out.push("");
+out.push(`- Shipped pieces of kind one read: ${shipped.length}. TURNED (pass to fail, or fail to pass): ${shipped.filter((r) => r.turned).length}.`);
+out.push(`- Shipped pieces whose longest silence reads otherwise under the rule: ${shipped.filter((r) => r.otherwise).length}.`);
+out.push(`- Shipped pieces whose trim of stray ticks would fall elsewhere (so that a ship made again would cut another file): ${shipped.filter((r) => r.cutMoved).length}.`);
+out.push(`- Unshipped takes read: ${not.length}. Turned: ${not.filter((r) => r.turned).length}${not.filter((r) => r.turned).length ? ` (${not.filter((r) => r.turned).map((r) => r.x.file).join(", ")})` : ""}.`);
+out.push("");
+const table = (list) => {
+  out.push("| piece | take file | allowed, s | parts over the line | before: longest silence, reads | under the rule: parts, longest silence, reads | turned |");
+  out.push("|---|---|---|---|---|---|---|");
+  for (const { x, y, turned } of list) out.push(`| ${x.label.replace(/^(not )?shipped /, "")} | ${x.file} | ${x.allowed} | ${x.partsOverTheLine} | ${num(x.detail).toFixed(3)} s ${words(x)} | ${count(y)}; ${num(y.detail).toFixed(3)} s ${words(y)} | ${turned ? "TURNED" : "no"} |`);
+  out.push("");
+};
+out.push("## Shipped");
+out.push("");
+table(shipped);
+out.push("## Not shipped (held or failed takes)");
+out.push("");
+table(not);
+fs.writeFileSync(`${D}/slivers-under-B.md`, out.join("\n") + "\n");
+console.log(out.slice(6, 10).join("\n"));
+for (const r of rows.filter((r) => r.turned || r.cutMoved)) console.log("NOTE", r.x.label, r.x.file, JSON.stringify({ before: [r.x.pass, r.x.keptPass, r.x.strayEnd], after: [r.y.pass, r.y.keptPass, r.y.strayEnd] }));

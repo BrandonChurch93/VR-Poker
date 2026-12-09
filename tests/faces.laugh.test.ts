@@ -144,8 +144,9 @@ describe("body laugh on the face (B534 / B538)", () => {
       }
       peakJaw[man] = p2.shapes.jawOpen!;
     }
-    // B1493 (4) / B2266 (1): Vince's jaw stays smaller than Sal and Donnie (peak jawOpen cut 0.36 -> 0.25 to match F2 chin drop within 15%)
-    expect(peakJaw.Vince).toBeLessThan(peakJaw.Sal);
+    // B1493 (4) / B2266 (1) / B3163 (3): Donnie's laugh jaw stays largest; Sal's lowered to 0.24 (m125 J24).
+    expect(peakJaw.Sal).toBeLessThan(peakJaw.Donnie);
+    expect(peakJaw.Sal).toBeGreaterThanOrEqual(0.18);
     expect(peakJaw.Vince).toBeLessThan(peakJaw.Donnie);
     expect(peakJaw.Vince).toBeGreaterThanOrEqual(0.17);
   });
@@ -323,7 +324,7 @@ describe("body laugh on the face (B534 / B538)", () => {
     }
   });
 
-  it("opens Vince's mouth visibly (>= 0.25) on his body laugh pulse when his laugh sound plays (B551 / B582)", () => {
+  it("opens Vince's mouth visibly on his body laugh pulse when his laugh sound plays (B551 / B582 / B3234 (1))", () => {
     const w = worldWith(1987, "Vince", null, 0);
     addSpeaking(w, "Vince", "D2.r04", since, until);
     w.men.Vince.action = "laugh";
@@ -338,9 +339,9 @@ describe("body laugh on the face (B534 / B538)", () => {
       stepped: false,
       body: { laugh: { since, until, open: 0.18 } },
     });
-    // B1633 (3): Vince peak jawOpen raised to 0.50 (superseding B1493 (4) 0.25 and B1580 (7)(b) 0.324).
-    expect(f.shapes.jawOpen).toBeGreaterThanOrEqual(0.25);
-    expect(f.shapes.jawOpen).toBeLessThanOrEqual(0.55);
+    // B3234 (1) / m141: Vince peak jawOpen lowered 0.50 -> 0.28 (V1 working laugh); at body open=0.18 pulse gives 0.2117.
+    expect(f.shapes.jawOpen).toBeGreaterThanOrEqual(0.18);
+    expect(f.shapes.jawOpen).toBeLessThanOrEqual(0.32);
   });
 
   it("B582 (2): without a spoken sound row, body laugh shows pleased smile with mouth shut and small shake; with a sound row, laugh face starts and ends with the sound row", () => {
@@ -385,7 +386,8 @@ describe("body laugh on the face (B534 / B538)", () => {
         stepped: false,
         body: { laugh: { since, until: since + 120, open: 0.5 } },
       });
-      expect(during.shapes.jawOpen ?? 0).toBeGreaterThan(0.15);
+      // B3163 (3) (m125 J24): Sal at open=0.5 reaches 0.12 (was 0.225 at 0.45); threshold 0.15 -> 0.10.
+      expect(during.shapes.jawOpen ?? 0).toBeGreaterThan(0.10);
       expect(afterSound.shapes.jawOpen ?? 0).toBe(0);
     }
   });
