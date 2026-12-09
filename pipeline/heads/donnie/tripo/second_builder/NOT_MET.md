@@ -183,15 +183,26 @@ folder's own readings on the standing pair.
   peak stands 0.744, 0.752, 0.630 and 0.743 of its rest height on
   rough and 0.874, 0.857, 0.831 and 1.094 on film (cuts x +6, -6,
   +15, -15 mm) against 0.90, the first builder's own bar, not
-  ruled. By the same print (lips_bands_along_the_skin.json) the
-  copy's upper lip is 0.0588 of the mustache's width at rest and
-  in the laugh; at the peak film stands 0.0609, 0.0592, 0.0546
-  and 0.0738 and rough 0.0688, 0.0605, 0.0444 and 0.0483; at rest
-  rough stands 0.0926, 0.0800, 0.0701 and 0.0647. A mend toward
-  0.90 of rest takes the rough's band at +6 mm from 0.069 toward
-  0.083 against the copy's 0.059 (that sum by me). So no trial
-  toward 0.90; the row stays red by name until the lead rules on
-  its bar.
+  ruled.
+  SET RIGHT (de9a53163 was wrong here): that commit set the
+  copy's 0.0588 of the mustache's width against the files' bands
+  and said "no trial toward 0.90". The two do not measure the
+  same thing: 0.0588 is the copy's 11 LIT red rows of 187, the
+  files' numbers are the whole painted band along the skin. The
+  inference is taken back. What reads the same thing on the copy
+  and the page (lips_on_the_page.json, seen rows of the upper lip
+  at the laugh, columns middle, +x, -x): copy 19, 19, 15; film
+  16, 11, 15; rough 14, 9, 13. Upper teeth's seen height at the
+  laugh's middle (trial_h1b_read_bar9_teeth_seen_heights.json):
+  copy 0.098 W, film 0.106 W, rough 0.123 W.
+  CAUSE by the files' history (MEASURED on the two film files,
+  ad hoc, by me): three steps landed on film alone, each with
+  the rough unchanged (52097c355, 92beef09e, 47ee8bddd), differ
+  from the film before them in the y of mouthLowerDownLeft (311
+  rows) and mouthLowerDownRight (285 rows) and in nothing else;
+  they carry the film's upper lip down at the laugh. The rough
+  holds no such step. A trial that carries it to the rough alone
+  is the next line: bars before the draw, scratch, not placed.
 - B2686 (3) at the laugh's peak (mix laughPeak), red by value,
   gl and ss alike: film 24 px of skin inside the opening in four
   groups, 7 px at 871,529 to 877,531 and 5 at 869,549 to 872,553
