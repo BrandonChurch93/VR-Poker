@@ -1,0 +1,482 @@
+{
+ "tool": "skin_edge_points_off_the_piece_at_rest.py",
+ "says": "film: the standing head ecafd11e fitted by the join (2da45963) and three raw heads fitted over the tree fs1 of the mouths, and fs1e; a scratch read, nothing placed",
+ "checkout": {
+  "commit": "00b8ca708536d8ad9d1746af2166d54043bcb567",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "how": "welding by places rounded to 0.01 mm; the loop: the skin's open edges (an edge of one skin triangle alone) whose two ends each share a place with a point of the piece (_PART over 0); mm in the head's own frame at rest, +x picture right",
+ "heads": {
+  "standing_fit_of_the_join": {
+   "sha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+   "points": 12499,
+   "loopPoints": 81,
+   "loopPointsWithNotTwoNeighbours": 0,
+   "walks": []
+  },
+  "w7_over_fs1": {
+   "sha256": "c2ba657f49d23ba8bab35cf5374efac51be12cceac0d84590ec04ce7a81b9a7f",
+   "points": 12499,
+   "loopPoints": 75,
+   "loopPointsWithNotTwoNeighbours": 2,
+   "walks": [
+    {
+     "from": {
+      "point": 1705,
+      "mm": [
+       -35.43,
+       -91.45,
+       17.56
+      ],
+      "loopNeighbours": 1
+     },
+     "to": {
+      "point": 2343,
+      "mm": [
+       -35.19,
+       -90.37,
+       19.11
+      ],
+      "loopNeighbours": 1
+     },
+     "skinEdgePointsBetweenThatShareNoPlaceWithThePiece": [
+      {
+       "point": 1846,
+       "mm": [
+        -36.38,
+        -91.55,
+        16.89
+       ],
+       "nearestPointOfThePieceMm": 1.169,
+       "thatPointFromItMm": [
+        0.953,
+        0.101,
+        0.668
+       ]
+      },
+      {
+       "point": 7688,
+       "mm": [
+        -35.21,
+        -91.82,
+        17.15
+       ],
+       "nearestPointOfThePieceMm": 0.591,
+       "thatPointFromItMm": [
+        -0.211,
+        0.367,
+        0.412
+       ]
+      },
+      {
+       "point": 7689,
+       "mm": [
+        -35.86,
+        -91.28,
+        17.58
+       ],
+       "nearestPointOfThePieceMm": 0.463,
+       "thatPointFromItMm": [
+        0.431,
+        -0.169,
+        -0.018
+       ]
+      },
+      {
+       "point": 2158,
+       "mm": [
+        -35.86,
+        -91.28,
+        17.57
+       ],
+       "nearestPointOfThePieceMm": 0.465,
+       "thatPointFromItMm": [
+        0.434,
+        -0.168,
+        -0.012
+       ]
+      },
+      {
+       "point": 2111,
+       "mm": [
+        -36.48,
+        -91.23,
+        17.26
+       ],
+       "nearestPointOfThePieceMm": 1.119,
+       "thatPointFromItMm": [
+        1.057,
+        -0.215,
+        0.298
+       ]
+      },
+      {
+       "point": 2227,
+       "mm": [
+        -36.15,
+        -91.01,
+        17.78
+       ],
+       "nearestPointOfThePieceMm": 0.874,
+       "thatPointFromItMm": [
+        0.719,
+        -0.443,
+        -0.225
+       ]
+      }
+     ],
+     "theirGreatestMm": 1.169,
+     "theirLeastMm": 0.463
+    }
+   ]
+  },
+  "h1b_over_fs1": {
+   "sha256": "11516828f9207791708cce9cbb33f05df20eda92fe22b156772df2708eacae57",
+   "points": 12499,
+   "loopPoints": 75,
+   "loopPointsWithNotTwoNeighbours": 2,
+   "walks": [
+    {
+     "from": {
+      "point": 1705,
+      "mm": [
+       -35.43,
+       -91.45,
+       17.56
+      ],
+      "loopNeighbours": 1
+     },
+     "to": {
+      "point": 2343,
+      "mm": [
+       -35.19,
+       -90.37,
+       19.11
+      ],
+      "loopNeighbours": 1
+     },
+     "skinEdgePointsBetweenThatShareNoPlaceWithThePiece": [
+      {
+       "point": 1846,
+       "mm": [
+        -36.38,
+        -91.55,
+        16.89
+       ],
+       "nearestPointOfThePieceMm": 1.169,
+       "thatPointFromItMm": [
+        0.953,
+        0.101,
+        0.668
+       ]
+      },
+      {
+       "point": 7688,
+       "mm": [
+        -35.21,
+        -91.82,
+        17.15
+       ],
+       "nearestPointOfThePieceMm": 0.591,
+       "thatPointFromItMm": [
+        -0.211,
+        0.367,
+        0.412
+       ]
+      },
+      {
+       "point": 7689,
+       "mm": [
+        -35.86,
+        -91.28,
+        17.58
+       ],
+       "nearestPointOfThePieceMm": 0.463,
+       "thatPointFromItMm": [
+        0.431,
+        -0.169,
+        -0.018
+       ]
+      },
+      {
+       "point": 2158,
+       "mm": [
+        -35.86,
+        -91.28,
+        17.57
+       ],
+       "nearestPointOfThePieceMm": 0.465,
+       "thatPointFromItMm": [
+        0.434,
+        -0.168,
+        -0.012
+       ]
+      },
+      {
+       "point": 2111,
+       "mm": [
+        -36.48,
+        -91.23,
+        17.26
+       ],
+       "nearestPointOfThePieceMm": 1.119,
+       "thatPointFromItMm": [
+        1.057,
+        -0.215,
+        0.298
+       ]
+      },
+      {
+       "point": 2227,
+       "mm": [
+        -36.15,
+        -91.01,
+        17.78
+       ],
+       "nearestPointOfThePieceMm": 0.874,
+       "thatPointFromItMm": [
+        0.719,
+        -0.443,
+        -0.225
+       ]
+      }
+     ],
+     "theirGreatestMm": 1.169,
+     "theirLeastMm": 0.463
+    }
+   ]
+  },
+  "h2_over_fs1": {
+   "sha256": "eb038ac57506ffc018f4abc645e0ae5fa3cbfe561334b3c6c43fb530a908189d",
+   "points": 12499,
+   "loopPoints": 75,
+   "loopPointsWithNotTwoNeighbours": 2,
+   "walks": [
+    {
+     "from": {
+      "point": 1705,
+      "mm": [
+       -35.43,
+       -91.45,
+       17.56
+      ],
+      "loopNeighbours": 1
+     },
+     "to": {
+      "point": 2343,
+      "mm": [
+       -35.19,
+       -90.37,
+       19.11
+      ],
+      "loopNeighbours": 1
+     },
+     "skinEdgePointsBetweenThatShareNoPlaceWithThePiece": [
+      {
+       "point": 1846,
+       "mm": [
+        -36.38,
+        -91.55,
+        16.89
+       ],
+       "nearestPointOfThePieceMm": 1.169,
+       "thatPointFromItMm": [
+        0.953,
+        0.101,
+        0.668
+       ]
+      },
+      {
+       "point": 7688,
+       "mm": [
+        -35.21,
+        -91.82,
+        17.15
+       ],
+       "nearestPointOfThePieceMm": 0.591,
+       "thatPointFromItMm": [
+        -0.211,
+        0.367,
+        0.412
+       ]
+      },
+      {
+       "point": 7689,
+       "mm": [
+        -35.86,
+        -91.28,
+        17.58
+       ],
+       "nearestPointOfThePieceMm": 0.463,
+       "thatPointFromItMm": [
+        0.431,
+        -0.169,
+        -0.018
+       ]
+      },
+      {
+       "point": 2158,
+       "mm": [
+        -35.86,
+        -91.28,
+        17.57
+       ],
+       "nearestPointOfThePieceMm": 0.465,
+       "thatPointFromItMm": [
+        0.434,
+        -0.168,
+        -0.012
+       ]
+      },
+      {
+       "point": 2111,
+       "mm": [
+        -36.48,
+        -91.23,
+        17.26
+       ],
+       "nearestPointOfThePieceMm": 1.119,
+       "thatPointFromItMm": [
+        1.057,
+        -0.215,
+        0.298
+       ]
+      },
+      {
+       "point": 2227,
+       "mm": [
+        -36.15,
+        -91.01,
+        17.78
+       ],
+       "nearestPointOfThePieceMm": 0.874,
+       "thatPointFromItMm": [
+        0.719,
+        -0.443,
+        -0.225
+       ]
+      }
+     ],
+     "theirGreatestMm": 1.169,
+     "theirLeastMm": 0.463
+    }
+   ]
+  },
+  "fs1e": {
+   "sha256": "1b847a62d9b9b9ce50b893218debac781aaa76a0521e8597c22513367f866e17",
+   "points": 12499,
+   "loopPoints": 75,
+   "loopPointsWithNotTwoNeighbours": 2,
+   "walks": [
+    {
+     "from": {
+      "point": 1705,
+      "mm": [
+       -35.43,
+       -91.45,
+       17.56
+      ],
+      "loopNeighbours": 1
+     },
+     "to": {
+      "point": 2343,
+      "mm": [
+       -35.19,
+       -90.37,
+       19.11
+      ],
+      "loopNeighbours": 1
+     },
+     "skinEdgePointsBetweenThatShareNoPlaceWithThePiece": [
+      {
+       "point": 1846,
+       "mm": [
+        -36.38,
+        -91.55,
+        16.89
+       ],
+       "nearestPointOfThePieceMm": 1.169,
+       "thatPointFromItMm": [
+        0.953,
+        0.101,
+        0.668
+       ]
+      },
+      {
+       "point": 7688,
+       "mm": [
+        -35.21,
+        -91.82,
+        17.15
+       ],
+       "nearestPointOfThePieceMm": 0.591,
+       "thatPointFromItMm": [
+        -0.211,
+        0.367,
+        0.412
+       ]
+      },
+      {
+       "point": 7689,
+       "mm": [
+        -35.86,
+        -91.28,
+        17.58
+       ],
+       "nearestPointOfThePieceMm": 0.463,
+       "thatPointFromItMm": [
+        0.431,
+        -0.169,
+        -0.018
+       ]
+      },
+      {
+       "point": 2158,
+       "mm": [
+        -35.86,
+        -91.28,
+        17.57
+       ],
+       "nearestPointOfThePieceMm": 0.465,
+       "thatPointFromItMm": [
+        0.434,
+        -0.168,
+        -0.012
+       ]
+      },
+      {
+       "point": 2111,
+       "mm": [
+        -36.48,
+        -91.23,
+        17.26
+       ],
+       "nearestPointOfThePieceMm": 1.119,
+       "thatPointFromItMm": [
+        1.057,
+        -0.215,
+        0.298
+       ]
+      },
+      {
+       "point": 2227,
+       "mm": [
+        -36.15,
+        -91.01,
+        17.78
+       ],
+       "nearestPointOfThePieceMm": 0.874,
+       "thatPointFromItMm": [
+        0.719,
+        -0.443,
+        -0.225
+       ]
+      }
+     ],
+     "theirGreatestMm": 1.169,
+     "theirLeastMm": 0.463
+    }
+   ]
+  }
+ }
+}
