@@ -1,0 +1,52 @@
+4c4
+< import { lookTickBefore, makeReach, type Reach, type Reached, type ThingsOf } from "../../men/reach";
+---
+> import { lookTickBefore, makeReach, type Reach, type Reached, type ThingsOf } from "../src/scenes/men/reach";
+6,22c6,22
+< import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
+< import { applyBody, bodyOf, mountHead, type Body } from "../../../faces/body";
+< import { faceAt } from "../../../faces/face";
+< import { applyFace, type Head } from "../../../faces/head";
+< import type { ManState } from "../../../core/world";
+< import type { Face, FaceWorld, Performance } from "../../../faces/types";
+< import { DONNIE } from "../character";
+< import { faceBodyOf, frameOf, poseOf } from "../../sal/puppet/pose";
+< import { enteredBeforeOf, enteredOf, drawnCutOfStart, HOME_PERFORMANCE, lateOfStart, performanceAt, playedFor, type Now } from "./played";
+< import { SHOULDERS_BAND_MOST_RAD, shouldersBandAt } from "../../men/drawn";
+< import { cardOnWay, riseInsideEase, sinceBodyStep, withShouldersHeld } from "../../men/lookhold";
+< import { makePoser } from "../../men/mix";
+< import { faceRowWorld, withBodyBreath } from "../../men/facerow";
+< import { laidOverOf, makeLaughOver, noteLaid, type LaughOverBody } from "../../men/laughover";
+< import { ACT_OF_LINE, BOOK } from "./played";
+< import { lookEased, lookOffAt, lookOffsAt, lookPaced, SIP_RELEASE, sipRowOf, type HoldPose, type LookOff, type SipRow } from "../../men/sip";
+< import { attachDonnieProps, type DonnieProps, type DonniePropState } from "./props";
+---
+> import { clockNumbers, type ShowcaseConfig } from "../src/core/config";
+> import { applyBody, bodyOf, mountHead, type Body } from "../src/faces/body";
+> import { faceAt } from "../src/faces/face";
+> import { applyFace, type Head } from "../src/faces/head";
+> import type { ManState } from "../src/core/world";
+> import type { Face, FaceWorld, Performance } from "../src/faces/types";
+> import { DONNIE } from "../src/scenes/donnie/character";
+> import { faceBodyOf, frameOf, poseOf } from "../src/scenes/sal/puppet/pose";
+> import { enteredBeforeOf, enteredOf, drawnCutOfStart, HOME_PERFORMANCE, lateOfStart, performanceAt, playedFor, type Now } from "../src/scenes/donnie/built/played";
+> import { SHOULDERS_BAND_MOST_RAD, shouldersBandAt } from "../src/scenes/men/drawn";
+> import { cardOnWay, riseInsideEase, sinceBodyStep, withShouldersHeld } from "../src/scenes/men/lookhold";
+> import { makePoser } from "../src/scenes/men/mix";
+> import { faceRowWorld, withBodyBreath } from "../src/scenes/men/facerow";
+> import { laidOverOf, makeLaughOver, noteLaid, type LaughOverBody } from "../src/scenes/men/laughover";
+> import { ACT_OF_LINE, BOOK } from "../src/scenes/donnie/built/played";
+> import { lookEased, lookOffAt, lookOffsAt, lookPaced, SIP_RELEASE, sipRowOf, type HoldPose, type LookOff, type SipRow } from "../src/scenes/men/sip";
+> import { attachDonnieProps, type DonnieProps, type DonniePropState } from "../src/scenes/donnie/built/props";
+417a418
+>           (globalThis as { __rd?: unknown[] }).__rd?.push({ site: "417", tick, at: at, answer: paceWas.before });
+434a436
+>       (globalThis as { __rd?: unknown[] }).__rd?.push({ site: "434", tick, at: heldTick, answer: before });
+472a475
+>       (globalThis as { __rd?: unknown[] }).__rd?.push({ site: "472", tick, at: at, answer: before });
+514a518
+>       (globalThis as { __rd?: unknown[] }).__rd?.push({ site: "514", tick, at: heldJoinTick, answer: before });
+576a581
+>     (globalThis as { __pace?: unknown[] }).__pace?.push({ tick, yaw: face.shoulders.yaw, pace });
+635a641
+>                 (globalThis as { __rd?: unknown[] }).__rd?.push({ site: known ? "635 walk known" : "635 else", tick, at: known ? walkTick : lookTickBefore(s), answer: yaw });

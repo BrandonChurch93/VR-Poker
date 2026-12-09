@@ -1,0 +1,118 @@
+REACH Donnie P | rough, every tick drawn, joined in steps and joined smooth on the same world | LISTREAD THE LIST READ (763 items, from public/audio/manifest.json on disk): 627 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 627 lines handed to the captions, 597 kept.
+H seed 2 | Donnie, src/scenes/donnie/built/man.ts on 8fc1c990, his reach made | ticks 0 to 71631: 71632 drawn on both joins | the shoulders' yaw drawn differs between the joins on 0 ticks in 0 runs | pace.before differs on 0 ticks in 0 runs
+H seed 2 | smooth | 417 | read on 12344 ticks (12344 calls) in 56 runs, first tick 0, last 69851 | on this join alone on 0 ticks | the answer differs from the other join's on 232 ticks, most 0.015392 rad (tick 21704) | differs from the yaw this join drew on the read's tick on 981 ticks, most 0.099833 rad (tick 10684) | the read's tick with no drawn yaw: 0 calls
+H seed 2 | smooth | 417 | differs from the other join's: ticks 21704 to 21803 | laugh | the read's tick 21495 | this join 0.057913, the other 0.073305
+H seed 2 | smooth | 417 | differs from the other join's: ticks 48108 to 48239 | idle | the read's tick 47979 | this join 0.057913, the other 0.073305
+H seed 2 | smooth | 434 | read on 40224 ticks (66088 calls) in 155 runs, first tick 0, last 71631 | on this join alone on 0 ticks | the answer differs from the other join's on 0 ticks | differs from the yaw this join drew on the read's tick on 3064 ticks, most 0.099833 rad (tick 10684) | the read's tick with no drawn yaw: 0 calls
+H seed 2 | smooth | 472 | read on 0 ticks (0 calls) in 0 runs | on this join alone on 0 ticks | the answer differs from the other join's on 0 ticks | differs from the yaw this join drew on the read's tick on 0 ticks | the read's tick with no drawn yaw: 0 calls
+H seed 2 | smooth | 514 | read on 0 ticks (0 calls) in 0 runs | on this join alone on 0 ticks | the answer differs from the other join's on 0 ticks | differs from the yaw this join drew on the read's tick on 0 ticks | the read's tick with no drawn yaw: 0 calls
+H seed 2 | smooth | 635 else | read on 948 ticks (948 calls) in 40 runs, first tick 3512, last 68243 | on this join alone on 0 ticks | the answer differs from the other join's on 0 ticks | differs from the yaw this join drew on the read's tick on 28 ticks, most 0.000026 rad (tick 3512) | the read's tick with no drawn yaw: 0 calls
+H seed 2 | smooth | 635 else | runs by his action: push a bet 15, ante 12, call 9, raise 4
+H seed 2 | smooth | 635 else | run ticks 3512 to 3539 | ante | the read's tick 3512 | answer in steps 0.098398, smooth 0.098398
+H seed 2 | smooth | 635 else | run ticks 8848 to 8871 | ante | the read's tick 8848 | answer in steps -0.007397, smooth -0.007397
+H seed 2 | smooth | 635 else | run ticks 11184 to 11207 | call | the read's tick 11183 | answer in steps 0.000000, smooth 0.000000
+H seed 2 | smooth | 635 else | run ticks 13104 to 13127 | push a bet | the read's tick 13104 | answer in steps 0.000000, smooth 0.000000
+H seed 2 | smooth | 635 else | run ticks 13796 to 13815 | raise | the read's tick 13796 | answer in steps 0.000000, smooth 0.000000
+H seed 2 | smooth | 635 else | run ticks 16028 to 16047 | ante | the read's tick 16028 | answer in steps -0.008162, smooth -0.008162
+H seed 2 | smooth | 635 else | run ticks 17316 to 17335 | push a bet | the read's tick 17315 | answer in steps 0.000000, smooth 0.000000
+H seed 2 | smooth | 635 else | run ticks 18156 to 18183 | call | the read's tick 18156 | answer in steps 0.000000, smooth 0.000000
+H seed 2 | smooth | 635 else | (32 runs more, not listed)
+H seed 2 | smooth | 635 walk known | read on 0 ticks (0 calls) in 0 runs | on this join alone on 0 ticks | the answer differs from the other join's on 0 ticks | differs from the yaw this join drew on the read's tick on 0 ticks | the read's tick with no drawn yaw: 0 calls
+H seed 2 | steps | 417 | read on 12344 ticks (12344 calls) in 56 runs, first tick 0, last 69851 | on this join alone on 0 ticks | the answer differs from the other join's on 232 ticks, most 0.015392 rad (tick 21704) | differs from the yaw this join drew on the read's tick on 749 ticks, most 0.099833 rad (tick 10684) | the read's tick with no drawn yaw: 0 calls
+H seed 2 | steps | 417 | differs from the other join's: ticks 21704 to 21803 | laugh | the read's tick 21495 | this join 0.073305, the other 0.057913
+H seed 2 | steps | 417 | differs from the other join's: ticks 48108 to 48239 | idle | the read's tick 47979 | this join 0.073305, the other 0.057913
+H seed 2 | steps | 434 | read on 40224 ticks (66088 calls) in 155 runs, first tick 0, last 71631 | on this join alone on 0 ticks | the answer differs from the other join's on 0 ticks | differs from the yaw this join drew on the read's tick on 3064 ticks, most 0.099833 rad (tick 10684) | the read's tick with no drawn yaw: 0 calls
+H seed 2 | steps | 472 | read on 0 ticks (0 calls) in 0 runs | on this join alone on 0 ticks | the answer differs from the other join's on 0 ticks | differs from the yaw this join drew on the read's tick on 0 ticks | the read's tick with no drawn yaw: 0 calls
+H seed 2 | steps | 514 | read on 0 ticks (0 calls) in 0 runs | on this join alone on 0 ticks | the answer differs from the other join's on 0 ticks | differs from the yaw this join drew on the read's tick on 0 ticks | the read's tick with no drawn yaw: 0 calls
+H seed 2 | steps | 635 else | read on 948 ticks (948 calls) in 40 runs, first tick 3512, last 68243 | on this join alone on 0 ticks | the answer differs from the other join's on 0 ticks | differs from the yaw this join drew on the read's tick on 28 ticks, most 0.000026 rad (tick 3512) | the read's tick with no drawn yaw: 0 calls
+H seed 2 | steps | 635 else | runs by his action: push a bet 15, ante 12, call 9, raise 4
+H seed 2 | steps | 635 else | run ticks 3512 to 3539 | ante | the read's tick 3512 | answer in steps 0.098398, smooth 0.098398
+H seed 2 | steps | 635 else | run ticks 8848 to 8871 | ante | the read's tick 8848 | answer in steps -0.007397, smooth -0.007397
+H seed 2 | steps | 635 else | run ticks 11184 to 11207 | call | the read's tick 11183 | answer in steps 0.000000, smooth 0.000000
+H seed 2 | steps | 635 else | run ticks 13104 to 13127 | push a bet | the read's tick 13104 | answer in steps 0.000000, smooth 0.000000
+H seed 2 | steps | 635 else | run ticks 13796 to 13815 | raise | the read's tick 13796 | answer in steps 0.000000, smooth 0.000000
+H seed 2 | steps | 635 else | run ticks 16028 to 16047 | ante | the read's tick 16028 | answer in steps -0.008162, smooth -0.008162
+H seed 2 | steps | 635 else | run ticks 17316 to 17335 | push a bet | the read's tick 17315 | answer in steps 0.000000, smooth 0.000000
+H seed 2 | steps | 635 else | run ticks 18156 to 18183 | call | the read's tick 18156 | answer in steps 0.000000, smooth 0.000000
+H seed 2 | steps | 635 else | (32 runs more, not listed)
+H seed 2 | steps | 635 walk known | read on 0 ticks (0 calls) in 0 runs | on this join alone on 0 ticks | the answer differs from the other join's on 0 ticks | differs from the yaw this join drew on the read's tick on 0 ticks | the read's tick with no drawn yaw: 0 calls
+H seed 1987 | Donnie, src/scenes/donnie/built/man.ts on 8fc1c990, his reach made | ticks 0 to 122308: 122309 drawn on both joins | the shoulders' yaw drawn differs between the joins on 0 ticks in 0 runs | pace.before differs on 0 ticks in 0 runs
+H seed 1987 | smooth | 417 | read on 23184 ticks (23184 calls) in 105 runs, first tick 0, last 121703 | on this join alone on 0 ticks | the answer differs from the other join's on 100 ticks, most 0.003877 rad (tick 118624) | differs from the yaw this join drew on the read's tick on 1782 ticks, most 0.012488 rad (tick 81540) | the read's tick with no drawn yaw: 0 calls
+H seed 1987 | smooth | 417 | differs from the other join's: ticks 118624 to 118723 | lean back | the read's tick 118471 | this join -0.005217, the other -0.001340
+H seed 1987 | smooth | 434 | read on 73685 ticks (122217 calls) in 279 runs, first tick 0, last 122308 | on this join alone on 0 ticks | the answer differs from the other join's on 0 ticks | differs from the yaw this join drew on the read's tick on 5022 ticks, most 0.014209 rad (tick 119564) | the read's tick with no drawn yaw: 0 calls
+H seed 1987 | smooth | 472 | read on 132 ticks (132 calls) in 1 runs, first tick 81112, last 81243 | on this join alone on 0 ticks | the answer differs from the other join's on 0 ticks | differs from the yaw this join drew on the read's tick on 0 ticks | the read's tick with no drawn yaw: 0 calls
+H seed 1987 | smooth | 472 | runs by his action: idle 1
+H seed 1987 | smooth | 472 | run ticks 81112 to 81243 | idle | the read's tick 81112 | answer in steps 0.000000, smooth 0.000000
+H seed 1987 | smooth | 514 | read on 288 ticks (288 calls) in 2 runs, first tick 56584, last 81243 | on this join alone on 0 ticks | the answer differs from the other join's on 0 ticks | differs from the yaw this join drew on the read's tick on 0 ticks | the read's tick with no drawn yaw: 0 calls
+H seed 1987 | smooth | 635 else | read on 1824 ticks (1824 calls) in 74 runs, first tick 3512, last 120543 | on this join alone on 0 ticks | the answer differs from the other join's on 20 ticks, most 0.000515 rad (tick 51908) | differs from the yaw this join drew on the read's tick on 124 ticks, most 0.000515 rad (tick 51908) | the read's tick with no drawn yaw: 0 calls
+H seed 1987 | smooth | 635 else | differs from the other join's: ticks 51908 to 51927 | ante | the read's tick 51907 | this join -0.008618, the other -0.008103
+H seed 1987 | smooth | 635 else | runs by his action: push a bet 29, ante 23, call 17, raise 5
+H seed 1987 | smooth | 635 else | run ticks 3512 to 3539 | ante | the read's tick 3512 | answer in steps 0.000519, smooth 0.000519
+H seed 1987 | smooth | 635 else | run ticks 5508 to 5527 | call | the read's tick 5508 | answer in steps 0.000000, smooth 0.000000
+H seed 1987 | smooth | 635 else | run ticks 6908 to 6931 | push a bet | the read's tick 6908 | answer in steps 0.000000, smooth 0.000000
+H seed 1987 | smooth | 635 else | run ticks 8804 to 8827 | ante | the read's tick 8804 | answer in steps 0.089595, smooth 0.089595
+H seed 1987 | smooth | 635 else | run ticks 9832 to 9859 | push a bet | the read's tick 9832 | answer in steps 0.000000, smooth 0.000000
+H seed 1987 | smooth | 635 else | run ticks 11332 to 11355 | push a bet | the read's tick 11332 | answer in steps 0.000000, smooth 0.000000
+H seed 1987 | smooth | 635 else | run ticks 13056 to 13083 | ante | the read's tick 13056 | answer in steps -0.003626, smooth -0.003626
+H seed 1987 | smooth | 635 else | run ticks 16308 to 16331 | raise | the read's tick 16308 | answer in steps 0.000000, smooth 0.000000
+H seed 1987 | smooth | 635 else | (66 runs more, not listed)
+H seed 1987 | smooth | 635 walk known | read on 0 ticks (0 calls) in 0 runs | on this join alone on 0 ticks | the answer differs from the other join's on 0 ticks | differs from the yaw this join drew on the read's tick on 0 ticks | the read's tick with no drawn yaw: 0 calls
+H seed 1987 | steps | 417 | read on 23184 ticks (23184 calls) in 105 runs, first tick 0, last 121703 | on this join alone on 0 ticks | the answer differs from the other join's on 100 ticks, most 0.003877 rad (tick 118624) | differs from the yaw this join drew on the read's tick on 1682 ticks, most 0.012488 rad (tick 81540) | the read's tick with no drawn yaw: 0 calls
+H seed 1987 | steps | 417 | differs from the other join's: ticks 118624 to 118723 | lean back | the read's tick 118471 | this join -0.001340, the other -0.005217
+H seed 1987 | steps | 434 | read on 73685 ticks (122217 calls) in 279 runs, first tick 0, last 122308 | on this join alone on 0 ticks | the answer differs from the other join's on 0 ticks | differs from the yaw this join drew on the read's tick on 5022 ticks, most 0.014209 rad (tick 119564) | the read's tick with no drawn yaw: 0 calls
+H seed 1987 | steps | 472 | read on 132 ticks (132 calls) in 1 runs, first tick 81112, last 81243 | on this join alone on 0 ticks | the answer differs from the other join's on 0 ticks | differs from the yaw this join drew on the read's tick on 0 ticks | the read's tick with no drawn yaw: 0 calls
+H seed 1987 | steps | 472 | runs by his action: idle 1
+H seed 1987 | steps | 472 | run ticks 81112 to 81243 | idle | the read's tick 81112 | answer in steps 0.000000, smooth 0.000000
+H seed 1987 | steps | 514 | read on 288 ticks (288 calls) in 2 runs, first tick 56584, last 81243 | on this join alone on 0 ticks | the answer differs from the other join's on 0 ticks | differs from the yaw this join drew on the read's tick on 0 ticks | the read's tick with no drawn yaw: 0 calls
+H seed 1987 | steps | 635 else | read on 1824 ticks (1824 calls) in 74 runs, first tick 3512, last 120543 | on this join alone on 0 ticks | the answer differs from the other join's on 20 ticks, most 0.000515 rad (tick 51908) | differs from the yaw this join drew on the read's tick on 104 ticks, most 0.000032 rad (tick 45488) | the read's tick with no drawn yaw: 0 calls
+H seed 1987 | steps | 635 else | differs from the other join's: ticks 51908 to 51927 | ante | the read's tick 51907 | this join -0.008103, the other -0.008618
+H seed 1987 | steps | 635 else | runs by his action: push a bet 29, ante 23, call 17, raise 5
+H seed 1987 | steps | 635 else | run ticks 3512 to 3539 | ante | the read's tick 3512 | answer in steps 0.000519, smooth 0.000519
+H seed 1987 | steps | 635 else | run ticks 5508 to 5527 | call | the read's tick 5508 | answer in steps 0.000000, smooth 0.000000
+H seed 1987 | steps | 635 else | run ticks 6908 to 6931 | push a bet | the read's tick 6908 | answer in steps 0.000000, smooth 0.000000
+H seed 1987 | steps | 635 else | run ticks 8804 to 8827 | ante | the read's tick 8804 | answer in steps 0.089595, smooth 0.089595
+H seed 1987 | steps | 635 else | run ticks 9832 to 9859 | push a bet | the read's tick 9832 | answer in steps 0.000000, smooth 0.000000
+H seed 1987 | steps | 635 else | run ticks 11332 to 11355 | push a bet | the read's tick 11332 | answer in steps 0.000000, smooth 0.000000
+H seed 1987 | steps | 635 else | run ticks 13056 to 13083 | ante | the read's tick 13056 | answer in steps -0.003626, smooth -0.003626
+H seed 1987 | steps | 635 else | run ticks 16308 to 16331 | raise | the read's tick 16308 | answer in steps 0.000000, smooth 0.000000
+H seed 1987 | steps | 635 else | (66 runs more, not listed)
+H seed 1987 | steps | 635 walk known | read on 0 ticks (0 calls) in 0 runs | on this join alone on 0 ticks | the answer differs from the other join's on 0 ticks | differs from the yaw this join drew on the read's tick on 0 ticks | the read's tick with no drawn yaw: 0 calls
+H seed 3 | Donnie, src/scenes/donnie/built/man.ts on 8fc1c990, his reach made | ticks 0 to 102169: 102170 drawn on both joins | the shoulders' yaw drawn differs between the joins on 0 ticks in 0 runs | pace.before differs on 0 ticks in 0 runs
+H seed 3 | smooth | 417 | read on 21040 ticks (21040 calls) in 103 runs, first tick 0, last 101899 | on this join alone on 0 ticks | the answer differs from the other join's on 0 ticks | differs from the yaw this join drew on the read's tick on 1769 ticks, most 0.099833 rad (tick 13584) | the read's tick with no drawn yaw: 0 calls
+H seed 3 | smooth | 434 | read on 61676 ticks (102268 calls) in 229 runs, first tick 0, last 102063 | on this join alone on 0 ticks | the answer differs from the other join's on 0 ticks | differs from the yaw this join drew on the read's tick on 4464 ticks, most 0.121730 rad (tick 88760) | the read's tick with no drawn yaw: 0 calls
+H seed 3 | smooth | 472 | read on 252 ticks (252 calls) in 2 runs, first tick 4656, last 88891 | on this join alone on 0 ticks | the answer differs from the other join's on 0 ticks | differs from the yaw this join drew on the read's tick on 32 ticks, most 0.098398 rad (tick 88772) | the read's tick with no drawn yaw: 0 calls
+H seed 3 | smooth | 472 | runs by his action: idle 2
+H seed 3 | smooth | 472 | run ticks 4656 to 4787 | idle | the read's tick 4656 | answer in steps 0.000000, smooth 0.000000
+H seed 3 | smooth | 472 | run ticks 88772 to 88891 | idle | the read's tick 88760 | answer in steps 0.098398, smooth 0.098398
+H seed 3 | smooth | 514 | read on 824 ticks (928 calls) in 4 runs, first tick 4668, last 88891 | on this join alone on 0 ticks | the answer differs from the other join's on 0 ticks | differs from the yaw this join drew on the read's tick on 16 ticks, most 0.000026 rad (tick 88876) | the read's tick with no drawn yaw: 0 calls
+H seed 3 | smooth | 635 else | read on 1524 ticks (1524 calls) in 63 runs, first tick 3512, last 98835 | on this join alone on 0 ticks | the answer differs from the other join's on 0 ticks | differs from the yaw this join drew on the read's tick on 68 ticks, most 0.000026 rad (tick 57156) | the read's tick with no drawn yaw: 0 calls
+H seed 3 | smooth | 635 else | runs by his action: push a bet 28, ante 17, call 15, raise 2, match the keys 1
+H seed 3 | smooth | 635 else | run ticks 3512 to 3535 | ante | the read's tick 3512 | answer in steps -0.008162, smooth -0.008162
+H seed 3 | smooth | 635 else | run ticks 4848 to 4867 | push a bet | the read's tick 4848 | answer in steps 0.098398, smooth 0.098398
+H seed 3 | smooth | 635 else | run ticks 6304 to 6327 | push a bet | the read's tick 6303 | answer in steps 0.000000, smooth 0.000000
+H seed 3 | smooth | 635 else | run ticks 7960 to 7979 | ante | the read's tick 7960 | answer in steps -0.005014, smooth -0.005014
+H seed 3 | smooth | 635 else | run ticks 9112 to 9131 | push a bet | the read's tick 9111 | answer in steps 0.000000, smooth 0.000000
+H seed 3 | smooth | 635 else | run ticks 10684 to 10711 | push a bet | the read's tick 10683 | answer in steps 0.000000, smooth 0.000000
+H seed 3 | smooth | 635 else | run ticks 12316 to 12343 | ante | the read's tick 12316 | answer in steps -0.008162, smooth -0.008162
+H seed 3 | smooth | 635 else | run ticks 13420 to 13443 | push a bet | the read's tick 13420 | answer in steps 0.000000, smooth 0.000000
+H seed 3 | smooth | 635 else | (55 runs more, not listed)
+H seed 3 | smooth | 635 walk known | read on 0 ticks (0 calls) in 0 runs | on this join alone on 0 ticks | the answer differs from the other join's on 0 ticks | differs from the yaw this join drew on the read's tick on 0 ticks | the read's tick with no drawn yaw: 0 calls
+H seed 3 | steps | 417 | read on 21040 ticks (21040 calls) in 103 runs, first tick 0, last 101899 | on this join alone on 0 ticks | the answer differs from the other join's on 0 ticks | differs from the yaw this join drew on the read's tick on 1769 ticks, most 0.099833 rad (tick 13584) | the read's tick with no drawn yaw: 0 calls
+H seed 3 | steps | 434 | read on 61676 ticks (102268 calls) in 229 runs, first tick 0, last 102063 | on this join alone on 0 ticks | the answer differs from the other join's on 0 ticks | differs from the yaw this join drew on the read's tick on 4464 ticks, most 0.121730 rad (tick 88760) | the read's tick with no drawn yaw: 0 calls
+H seed 3 | steps | 472 | read on 252 ticks (252 calls) in 2 runs, first tick 4656, last 88891 | on this join alone on 0 ticks | the answer differs from the other join's on 0 ticks | differs from the yaw this join drew on the read's tick on 32 ticks, most 0.098398 rad (tick 88772) | the read's tick with no drawn yaw: 0 calls
+H seed 3 | steps | 472 | runs by his action: idle 2
+H seed 3 | steps | 472 | run ticks 4656 to 4787 | idle | the read's tick 4656 | answer in steps 0.000000, smooth 0.000000
+H seed 3 | steps | 472 | run ticks 88772 to 88891 | idle | the read's tick 88760 | answer in steps 0.098398, smooth 0.098398
+H seed 3 | steps | 514 | read on 824 ticks (928 calls) in 4 runs, first tick 4668, last 88891 | on this join alone on 0 ticks | the answer differs from the other join's on 0 ticks | differs from the yaw this join drew on the read's tick on 16 ticks, most 0.000026 rad (tick 88876) | the read's tick with no drawn yaw: 0 calls
+H seed 3 | steps | 635 else | read on 1524 ticks (1524 calls) in 63 runs, first tick 3512, last 98835 | on this join alone on 0 ticks | the answer differs from the other join's on 0 ticks | differs from the yaw this join drew on the read's tick on 68 ticks, most 0.000026 rad (tick 57156) | the read's tick with no drawn yaw: 0 calls
+H seed 3 | steps | 635 else | runs by his action: push a bet 28, ante 17, call 15, raise 2, match the keys 1
+H seed 3 | steps | 635 else | run ticks 3512 to 3535 | ante | the read's tick 3512 | answer in steps -0.008162, smooth -0.008162
+H seed 3 | steps | 635 else | run ticks 4848 to 4867 | push a bet | the read's tick 4848 | answer in steps 0.098398, smooth 0.098398
+H seed 3 | steps | 635 else | run ticks 6304 to 6327 | push a bet | the read's tick 6303 | answer in steps 0.000000, smooth 0.000000
+H seed 3 | steps | 635 else | run ticks 7960 to 7979 | ante | the read's tick 7960 | answer in steps -0.005014, smooth -0.005014
+H seed 3 | steps | 635 else | run ticks 9112 to 9131 | push a bet | the read's tick 9111 | answer in steps 0.000000, smooth 0.000000
+H seed 3 | steps | 635 else | run ticks 10684 to 10711 | push a bet | the read's tick 10683 | answer in steps 0.000000, smooth 0.000000
+H seed 3 | steps | 635 else | run ticks 12316 to 12343 | ante | the read's tick 12316 | answer in steps -0.008162, smooth -0.008162
+H seed 3 | steps | 635 else | run ticks 13420 to 13443 | push a bet | the read's tick 13420 | answer in steps 0.000000, smooth 0.000000
+H seed 3 | steps | 635 else | (55 runs more, not listed)
+H seed 3 | steps | 635 walk known | read on 0 ticks (0 calls) in 0 runs | on this join alone on 0 ticks | the answer differs from the other join's on 0 ticks | differs from the yaw this join drew on the read's tick on 0 ticks | the read's tick with no drawn yaw: 0 calls
