@@ -1,0 +1,15 @@
+// THE TALK HANDED TO HIS STEP'S FACE (the lead's B2905 (C)). Between two steps of his body his left hand is laid
+// by his face as it stood on his last step (man.ts, `stepFaceAt`); that face is asked of the face player at the
+// step's tick with the talk of the tick drawn. This is that hand-over as it stands today, in a place of its own
+// so that a row can read it: the list of the tick drawn, as it is. tests/scene.sal.steptalk is red on it (a row
+// run out since his step is not told again; a row begun since his step is not left out). Nothing calls it yet.
+import type { ManState, SpokenLine } from "../../../core/world";
+import type { ManName } from "../../../game/events";
+
+/** `speaking` as his step's face is handed it for `stepTick`, from the world of `tick` (stepTick < tick). */
+export const speakingOnStep = (
+  speaking: readonly SpokenLine[],
+  _men: Readonly<Record<ManName, ManState>>,
+  _stepTick: number,
+  _tick: number,
+): SpokenLine[] => speaking.slice();

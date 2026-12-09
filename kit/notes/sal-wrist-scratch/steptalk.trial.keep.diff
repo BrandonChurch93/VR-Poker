@@ -1,0 +1,91 @@
+diff --git a/src/scenes/sal/built/man.ts b/src/scenes/sal/built/man.ts
+index a57f92cc4..96a72d1fd 100644
+--- a/src/scenes/sal/built/man.ts
++++ b/src/scenes/sal/built/man.ts
+@@ -11,6 +11,7 @@
+ import * as THREE from "three";
+ import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
+ import type { ShopServe, Thing } from "../../../core/world";
++import { speakingOnStep } from "./steptalk";
+ import { applyBody, bodyOf, mountHead, moveOwnThing, type Body } from "../../../faces/body";
+ import { faceAt } from "../../../faces/face";
+ import { applyFace, type Head } from "../../../faces/head";
+@@ -2052,13 +2053,18 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+         const gone = sinceBodyStep(safeTick, s.actionSince, k);
+         if (gone > 0 && cardOnWay(safeWorld, "Sal")) face = withShouldersHeld(face, shouldersYawAt(faceWorld, "Sal", Math.max(0, faceTick - gone), c, seat, head.numbers), head.numbers, c);
+       }
++      /** The world his step's face is read from: this tick's, with the talk as it stood on his step (steptalk.ts; B2905 (C)). */
++      const stepWorldAt = (gone: number): Readonly<FaceWorld> => {
++        const told = { ...safeWorld, talk: { ...safeWorld.talk, speaking: speakingOnStep(safeWorld.talk.speaking, safeWorld.men, safeTick - gone, safeTick) } };
++        return faceShift === 0 ? told : { ...told, men: { ...told.men, Sal: shiftManTicks(told.men.Sal, faceShift) } };
++      };
+       /** His face as it stood on his body's last step, `gone` ticks ago, on the row his body plays. */
+       const stepFaceAt = (gone: number): Face => {
+         const toldThen = faceBodyOf(s, safeTick - gone, safeWorld.seed, SAL, c, man.stepped);
+         return sanitizeFace(
+           faceAt({
+             man: "Sal",
+-            world: faceShift === 0 ? safeWorld : { ...safeWorld, men: { ...safeWorld.men, Sal: shiftManTicks(safeWorld.men.Sal, faceShift) } },
++            world: stepWorldAt(gone),
+             tick: faceTick - gone,
+             config: c,
+             performance: options.lines?.get(s.lineId) ?? null,
+@@ -2087,7 +2093,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+           // the rim's aim does not move between two steps of his body with the quiet face either.
+           if (rimAimed && (options.lines?.get(s.lineId) || options.lines?.get(s.lastLineId))) {
+             quietShapes = quietRead(
+-              faceShift === 0 ? safeWorld : { ...safeWorld, men: { ...safeWorld.men, Sal: shiftManTicks(safeWorld.men.Sal, faceShift) } },
++              stepWorldAt(gone),
+               faceTick - gone,
+               {
+                 puff: Math.max(toldThen.puff, builtPuffAt(now)),
+diff --git a/src/scenes/sal/built/steptalk.ts b/src/scenes/sal/built/steptalk.ts
+new file mode 100644
+index 000000000..429c611ee
+--- /dev/null
++++ b/src/scenes/sal/built/steptalk.ts
+@@ -0,0 +1,44 @@
++// THE TALK AS IT STOOD ON HIS BODY'S LAST STEP, told again from the world of the tick drawn (the lead's B2905 (C),
++// Dec 7, 2026: "the step's face of B2350 (4) is read from this tick's world, not from his last step's").
++//
++// Between two steps of his body his left hand is laid by his face as it stood on his last step (man.ts,
++// `stepFaceAt`). That face is asked of the face player at the step's tick, but the world it is handed is the tick
++// drawn's, and world.talk.speaking holds the rows of that tick alone: a row that has run out since his step is
++// gone from it, and a row begun since his step is in it with a startTick one below the tick it was first drawn
++// on. MEASURED (seed 1987, tick 110,119, in a sip, 3 ticks after his step): Donnie's row A6.23 (ticks 110,070 to
++// 110,118) left the list on that tick, the step's face was read without the listening it had on the step, and
++// his left hold went 0.0234 mm.
++//
++// Nothing is kept between two draws (the lead's B3246 (2)). What is told again comes from the world of the tick
++// drawn alone:
++//   - a row whose startTick is at or after the step's tick was not in the list on the step: left out;
++//   - a man with no row found at the step's tick whose body's row (lineId or lastLineId, lineSince, lineUntil)
++//     ran out since the step (the step's tick < lineUntil <= the tick drawn - 1): that row, put back.
++// WHAT IT DOES NOT TELL (MEASURED by a scratch on seeds 2, 1987 and 3, 222,075 off-step ticks of his: the finds
++// at the step's tick differ from the finds on the list as it stood on the step on 10 ticks with this, on 2,334
++// without it): a row cut since the step (a cut is written ahead of its tick and the row does not say when it was
++// written), a row cut earlier whose first length runs out since the step, and his own row taken over by a new
++// one between two steps. Those need the world to carry the step's talk.
++import type { ManState, SpokenLine } from "../../../core/world";
++import type { ManName } from "../../../game/events";
++
++const MEN: readonly ManName[] = ["Sal", "Vince", "Donnie"];
++
++/** `speaking` as it stood on `stepTick`, told from the world of `tick` (stepTick < tick). */
++export const speakingOnStep = (
++  speaking: readonly SpokenLine[],
++  men: Readonly<Record<ManName, ManState>>,
++  stepTick: number,
++  tick: number,
++): SpokenLine[] => {
++  const rows = speaking.filter((r) => r.startTick < stepTick);
++  for (const name of MEN) {
++    const s = men[name];
++    const id = s?.lineId ?? s?.lastLineId ?? null;
++    if (!s || !id) continue;
++    if (!(s.lineSince < stepTick && stepTick < s.lineUntil && s.lineUntil <= tick - 1)) continue;
++    if (rows.some((r) => r.speaker === name && r.cutTick === null && r.startTick <= stepTick && r.endTick > stepTick)) continue;
++    rows.push({ lineId: id, speaker: name, what: "line", startTick: s.lineSince, endTick: s.lineUntil, cutTick: null, momentId: null });
++  }
++  return rows;
++};

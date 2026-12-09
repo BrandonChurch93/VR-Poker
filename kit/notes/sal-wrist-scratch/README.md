@@ -183,3 +183,38 @@ if a later bar on Sal's draw cost stands red by less than this saving, it is nam
   same as 4bbe573d. `px_mx.sh`: px_still.mjs at tick 40,062; the "before" still failed in the page with
   "RangeError: Invalid string length" and no count of pixels was made (UNKNOWN, not 0).
 - `b446_wt.sh`: B446's three night files, one at a time, on a scratch merge with the upper's tip.
+
+## The talk on his body's last step (B2905 (C), B4343 to B4427), Dec 8, 2026
+
+The mend is in the tree: `src/scenes/sal/built/steptalk.ts`, rows `tests/scene.sal.steptalk` (commits 0dd95600
+the row, db5ca9a3 the mend, a28c4291 the plain import). What was used to find and to try it:
+
+- `zz.talk.test.ts`: the talk around one tick of a night, and his left hold drawn with this tick's talk and
+  with the tick before's (seed 1987, tick 110,119: Donnie's A6.23, ticks 110,070 to 110,118, leaves the list).
+- `zz.talkback.test.ts`: on every off-step tick of his, the face player's finds at his step's tick on the list
+  as it stood on the step (kept by the scratch alone), on the list of the tick drawn, and on the list told
+  again from the tick's world. Its last log (seeds 2 and 1987, read again for this note): finds that differ on
+  the list of the tick drawn, the other men 232 and 365, Sal 352 and 604; told again, 5 and 2, 0 and 3. Seed 3
+  as said in Report 190 and not read again here: 321 and 460; told again 0 and 0. The 10 ticks left are named
+  in the head of steptalk.ts.
+- `mend_steptalk.py`, `steptalk.trial.keep.diff`: the edit as it was laid uncommitted on a local branch for the
+  trial, and its diff as it was mailed to Sal's second (his statements stand with it; read by him, not run).
+  The script copies a steptalk.ts from /tmp/zz that is not kept here: the one in the tree is the same but for
+  its head note.
+- `steptalk.asitstands.ts.txt`: a steptalk.ts that hands the list on as it is, which is what man.ts did. Laid
+  beside the red row for one run and taken out again: the row read "3 failed | 4 passed | 2 expected fail (9)",
+  red on values ("expected '-' to be 'A6.23:110070-110118'", "tick 361: expected 'E1.03:360-533' to be '-'").
+  Named .txt so that nothing takes it for a module.
+- `chain_ts.sh`: with the edit laid uncommitted, zz.bones on seeds 2, 1987, 3 and both tiers, then zz.pot bare
+  turn about (film, seed 2). As said in Report 192 and not read again here: one tick of 122,309 differs in the
+  bones (seed 1987, tick 110,119), none on seeds 2 and 3.
+- `carry_talk.sh`: the carry of the three commits alone to agent/sal-wrist-lay, the approved check and tsc
+  before each (B4109).
+
+MEASURED on db5ca9a3, a clean committed tree, one command at a time: the whole Sal set 61 files, 309 passed,
+7 expected fail, 732.71 s; tests/men.salholdstands 3 passed, 302.70 s (a finished log was read beside the
+next run); tests/men.salglassbetween 3 passed, 378.69 s. On the unpushed scratch merge b277038c (db5ca9a3 onto
+the upper's e2d1b74e, the two import lines of ./serve and ./takeoff in man.ts as the upper has them): tsc 0,
+tests/table.dealjoin 5 passed 81.04 s, tests/shop.economy-stress 12 passed 93.73 s, tests/hands.playthrough
+6 passed 70.97 s. NOT COVERED: the shoulders' yaw one statement above stepFaceAt (cardOnWay) asks the tick's
+world of the step's tick too (Sal's second's note); UNKNOWN whether a row misses by it.
