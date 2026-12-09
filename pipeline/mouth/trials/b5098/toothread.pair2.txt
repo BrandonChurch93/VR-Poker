@@ -1,0 +1,7 @@
+the lit stills: px that differ at all 0
+the parts pictures: px that differ at all 2053
+  they stand at x 400..558, y 667..698; their paint in the painted picture, the commonest: [((162, 220, 219), 1706), ((237, 219, 143), 27), ((202, 219, 207), 20)]
+  piece 1: 967 px, x 400..441, y 667..695
+  piece 2: 1086 px, x 517..558, y 667..698
+the refit's row px past the joined row: 10; in the painted picture they read: [((156, 221, 86), 10)]; of them changed 0
+the refit's joined row: 2670 px; of them changed in the painted picture 1740

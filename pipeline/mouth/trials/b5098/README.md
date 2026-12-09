@@ -37,3 +37,22 @@ SEEN on the picture (stills/mouth1/b5098_vt87_lower_row_end_refit_above_vt87_bel
 in the mouth's corner between the hollow and the lip, a thin grey-green sliver stands along the lip's edge with a dark red wedge over it.
 
 NOT MET and closed: (E1), (E3), (R). Nothing placed, nothing named. No second trial was begun.
+
+## B5112 (2): the print: which lower tooth the 10 px are. Dec 9, 8:09 to 8:19 AM MT
+
+No recipe and no file changed: the refit's film head (/tmp/vinB/VT82n, blob 63c6845b) drawn at the laugh at 13.3 degrees with one pair of lower teeth painted
+cyan a draw in the parts picture (`toothpaint.sh`: proofP.mjs --parts --loop; the rows from `toothrows.py`, `toothrows.vt82n.txt`; read by `toothread.py`).
+The lit still: 0 px changed in each draw. Five draws of one still each, begun at 913, 911, 909, 907 and 905 MB free.
+
+| painted | px of the parts picture changed | of the 10 px | file |
+|---|---|---|---|
+| pair 4 (x +26.9 z +21.7; x -29.0 z +21.4) | 0 | 0 | `toothread.pair4.txt` |
+| pair 2 (x -14.8 z +38.8; x +12.7 z +38.3), the tool's control | 2,053 in two pieces, x 400..441 and x 517..558; 1,740 of the joined row's 2,670 px | 0 | `toothread.pair2.txt` |
+| pair 5 (x -31.1 z +9.9; x +29.4 z +9.8) | 0 | 0 | `toothread.pair5.txt` |
+| pair 6 (x -31.8 z -5.4; x +30.0 z -5.8) | 56 in one piece, x 566..580, y 681..689 | 10 | `toothread.pair6.txt` |
+| the +x tooth of pair 6 alone (rows 23462..23522) | the same 56 | 10 | `toothread.pair6_plus_x_alone.txt` |
+
+MEASURED: the 10 px lie on ONE tooth, the rearmost lower tooth of the +x side (head file x +30.0, z -5.8, 61 rows; the fit's report's lower tooth
+"x +16.8 z -30.7", lowered the knob's whole 6 mm; in the refit's report it is also the one lower tooth named under roomMade, face aaWidest, 0.85 mm).
+The seen row is the four front teeth (pairs 1 and 2); pair 3 is the pair VT87 moved (0 px). Pairs 4 and 5 are not seen on this still.
+Picture: stills/mouth1/b5112_print_which_lower_tooth_is_seen_past_the_rows_end.png.

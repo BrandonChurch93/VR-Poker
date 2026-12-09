@@ -1,0 +1,4 @@
+the lit stills: px that differ at all 0
+the parts pictures: px that differ at all 0
+the refit's row px past the joined row: 10; in the painted picture they read: [((156, 221, 86), 10)]; of them changed 0
+the refit's joined row: 2670 px; of them changed in the painted picture 0
