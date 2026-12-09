@@ -2745,6 +2745,8 @@ describe("Donnie's chin at his laugh's peak from the seat, by reader ty8's rules
  * within 0.5 mm behind them. The bars are the lead's (B3857 (1)): 0 changes and 0 such px. That the hollow shows at the opening's
  * corner is no fault and is held to no bar (the mouth is open at the hold). The mend is the second mouth's, not the head's: no head
  * file is changed for this row. The row reads one drawer (gl) and does not say how the lip looks.
+ * B4435, 7:23 PM MT, Dec 8: the box follows the lower lip's left corner (see read()), so that the row keeps reading the corner
+ * when the hold's weights move it; on the hold with no jaw it is the same box and the same 18 px.
  */
 describe("Donnie's lower lip's left corner at the hold on film, the mouth's piece behind the lip's skin (B3843 (1), B3857 (1))", () => {
   const read = () => {
@@ -2753,7 +2755,13 @@ describe("Donnie's lower lip's left corner at the hold on film, the mouth's piec
     const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.film.glb`)).digest("hex");
     expect(f.raw.sha256, "the fitted file is made from this folder's film head").toBe(own);
     expect(r.head.sha256, "the reading is of that fitted file").toBe(f.fitted.sha256);
-    expect(r.box).toEqual([715, 520, 750, 540]);
+    // B4435: the box follows the lower lip's left corner. corner_pit.py's box at picture left on the SAME still starts at the
+    // corner's px (cx - 3, cy - 1); this row's box is that start less 3, 6 and plus 32, 14: 715,520 to 750,540 on the hold with no
+    // jaw (corner box 718,526), the box the row has always read there. No bar moves.
+    const pit = JSON.parse(readFileSync(`${DIR}/corner_pit_at_the_hold_fitted.json`, "utf8")).stills?.film_hold_gl;
+    expect(pit && pit.sha256 === r.still.sha256, "the corner's reading (corner_pit_at_the_hold_fitted.json, film_hold_gl) is of the same still").toBeTruthy();
+    const [bx0, by0] = pit.reading.pictureLeft.box;
+    expect(r.box).toEqual([bx0 - 3, by0 - 6, bx0 + 32, by0 + 14]);
     expect(r.camera.fovDeg).toBe(26.3);
     expect(r.darkIsLumUnder).toBe(100);
     return r;
