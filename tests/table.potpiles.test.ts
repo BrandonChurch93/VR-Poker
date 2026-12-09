@@ -9,10 +9,18 @@
 //   in one another: two of them whose outlines cross (more than 0.01 mm2) and whose heights overlap.
 //   held: of a stack that does not lie on the felt, the share of its outline over the tops right under it.
 //   inside the line: every corner of every such stack no further from the middle than the stitched ring.
+//
+// A PART OF THE POT TAKEN (the same word: "then the part take from the pile tops down"). The last rows: the
+// three men push fifteen stacks on a table as it is set up, and 1 to 14 of them go back to a man (potTo, as
+// stacks slid back do). Read on the tick of the take: a stack left in the pot that lies higher than a taken
+// stack and over its outline. Owed 0. Before, the take was by the stacks' names: MEASURED on 6a028443, 13 of 14
+// takes left a stack over a taken one (the most 10 such stacks, at a take of 5).
 import { describe, expect, it } from "vitest";
-import type { Thing } from "../src/core/world";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx, type Thing, type World } from "../src/core/world";
 import { startNight } from "../src/capture/worldtake";
-import { footprintOf, kindOf } from "../src/scenes/table";
+import { footprintOf, kindOf, potOf, potTo, pushToPot, system } from "../src/scenes/table";
 import { LINE, TABLE } from "../src/scenes/table/layout";
 
 type Flat = [number, number];
@@ -179,5 +187,50 @@ describe("the pot's stacks in a played night (the lead's B4795 (2))", () => {
   it.each(SEEDS)("night.first, seed %i, to its third pot: no corner of a stack of the pot at rest lies outside the line", (seed) => {
     const r = readOf(seed);
     expect(r.farthest, `the farthest corner from the middle, metres (${r.farthestAt})`).toBeLessThanOrEqual(LINE.radius + 1e-9);
+  });
+});
+
+describe("a part of the pot taken (the lead's B4795 (2): from the pile tops down)", () => {
+  const clock = clockNumbers();
+  /** The three men push five stacks each on a table as it is set up; `take` of them then go to Sal. */
+  const takeOf = (take: number): { went: number; over: number; said: string } => {
+    const world: World = emptyWorld(config, 7);
+    const ctx: Ctx = { config, random: createRandom(7), clock };
+    system.init(world, ctx);
+    let tick = 0;
+    const step = () => {
+      world.tick = tick;
+      system.step(world, stillInputs(tick, config), tick, ctx);
+      tick++;
+    };
+    for (let i = 0; i < 5; i++) step();
+    for (const man of ["Sal", "Vince", "Donnie"] as const) pushToPot(world.things, man, 5, tick, clock);
+    for (let i = 0; i < 600 && potOf(world.things).some((t) => t.data.path === true); i++) step();
+    for (let i = 0; i < 30; i++) step();
+    const pot = potOf(world.things);
+    expect(pot.length, "stacks of the pot").toBe(15);
+    expect(pot.some((t) => t.data.path === true), "a stack still on its way").toBe(false);
+    const outlines = new Map(pot.map((t) => [t.id, (footprintOf(t) as Flat[]).map((c) => [c[0], c[1]] as Flat)]));
+    const height = new Map(pot.map((t) => [t.id, t.p[1]]));
+    const went = potTo(world.things, "Sal", take, tick, clock);
+    const left = potOf(world.things);
+    const taken = pot.filter((t) => !left.includes(t));
+    const over = left.filter((b) => taken.some((a) => height.get(b.id)! > height.get(a.id)! + 1e-6 && shared(outlines.get(a.id)!, outlines.get(b.id)!) > CROSS_M2));
+    return { went, over: over.length, said: over.map((t) => t.id).join(", ") };
+  };
+
+  it("fifteen stacks pushed by the men, then 1 to 14 of them taken back: no stack left in the pot lies over a taken one", () => {
+    const rows: string[] = [];
+    let bad = 0;
+    let most = 0;
+    for (let take = 1; take <= 14; take++) {
+      const r = takeOf(take);
+      expect(r.went, `stacks that went at a take of ${take}`).toBe(take);
+      if (r.over > 0) bad++;
+      most = Math.max(most, r.over);
+      rows.push(`${take}: ${r.over}`);
+    }
+    console.log(`MEASURED fifteen stacks in the pot, a take of 1 to 14: stacks left over a taken one, by the take: ${rows.join(", ")}; takes with one or more ${bad} of 14, the most ${most}`);
+    expect(bad, `takes that left a stack over a taken one (${rows.join(", ")})`).toBe(0);
   });
 });
