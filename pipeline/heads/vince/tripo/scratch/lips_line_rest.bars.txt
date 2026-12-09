@@ -1,4 +1,8 @@
 THE LIPS' LINE AT REST: BARS AS WORDS FOR ONE TRIAL. IN FORCE by the lead's B5270 (12:39 PM MT, Dec 9, 2026).
+B5285 (1) (the lead, 1:09 PM MT by his last clock read; written in here at 1:09 PM MT by mine): means (d) is SHUT and R9 is
+STRUCK; NO TRIAL IS MADE on these bars. R1 to R8 stand word for word. As the placed pair stands by the committed
+reader (lips_line_rest.py, e5573889; print e14f4a0a): R1 film 0.583 MET, rough 0.484 NOT MET against no less than
+0.51; R2 film 56 NOT MET against no more than 20, rough 13 MET. This commit changes words alone: no bar's wording.
 Vince's second head builder, by the lead's B5247 (4). The draft was this file at bb356ec2 (12:25 PM); what B5270 ruled is
 written in below and marked B5270; no other word of a bar is changed. No tool for these bars exists at this commit, no
 trial, no build. The numbers of the placed pair below were read before the bars; they are said as the pair stands.
@@ -68,7 +72,9 @@ THE ONE TRIAL: WHICH MEANS (B5270 (5))
      behind the line are kept by B2956 (4) AND by B3058 (1) at once).
   b  the head's skin, the lips brought together at rest: NOT OPENED.
   c  the light: the light's, not this builder's.
-  d  COLOR_0 on the showing lips' own edge points at the middle, on film, for R2, by colour alone, +0 B: the lead's
+  d  SHUT by B5285 (1): "five of its six places are the lower lip's showing edge at the laugh, R4's bar of 0 px changed
+     outside the three boxes stands as written, and I move no bar to let a means through." What stood here, struck:
+     COLOR_0 on the showing lips' own edge points at the middle, on film, for R2, by colour alone, +0 B: the lead's
      means for the ONE trial IF it is open. Read before this commit (scratch skin_paint/edge_points.py, 62cf120d):
      the showing lips' share of film's bit at x 641..644, y 366 is 6 places of the first ring before the line (5 go
      down with the jaw, 1 does not), none kept by B2956 (4) or B3058 (1), none a seam's twin of a point behind the
@@ -77,12 +83,13 @@ THE ONE TRIAL: WHICH MEANS (B5270 (5))
      laugh's lit still changed outside lip_shade_row's three boxes) is taken as written, and on lip_crest_lit.json's
      still 5 of the 6 places stand at px (523..559, 543..545), under those boxes (their rows end at y 530), so (d)
      on those 5 turns that bar red by its make. Until the lead rules on this, NO TRIAL IS MADE.
-  d's own limits, if it goes (the lead's words as bars, written before any tool):
-  R9  only the places the lead allows of those 6 change; COLOR_0 alone; ONE value, lip_shade.py's own shaded value
+     RULED since: B5285 (1), (d) shut, no trial.
+  d's own limits, if it goes (the lead's words as bars, written before any tool): STRUCK by B5285 (1), never used.
+  R9  STRUCK, never used (no trial was made, no number was read against it). What stood here: only the places the lead allows of those 6 change; COLOR_0 alone; ONE value, lip_shade.py's own shaded value
       from full, (20,20,20) (no new number); film alone, rough's file untouched to the byte; no point behind the lips
       changes; the film file stays 9,989,532 B (+0 B; spare 10,468 B). Whose part: the head's skin, the shade's tool.
 
-THE ORDER
+THE ORDER (as written at c94f893c; it stopped after the print: B5285 (1), no trial)
   bars in force (this commit) -> the reader's commit -> the print on the placed pair (a second commit, R5's four
   counts in it) -> the trial on its own branch -> ONE draw a tier -> the gate and a blind sheet (B5270 (5): 4 and 4 by
   lot plus a row with the same picture twice) -> the mails of rule (i) -> the lead's ruling. Nothing is placed before
