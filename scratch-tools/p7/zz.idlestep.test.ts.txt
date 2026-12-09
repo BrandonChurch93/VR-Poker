@@ -1,0 +1,74 @@
+// SCRATCH PRINT, never a test of the line (the lead's B5158 (3) (e)): Donnie's idle step of 0.2331 rad at tick 49,652 of
+// seed 1987: which clip, which bones, which ticks, the drawn steps on both tiers. A print, no bar.
+import { writeFileSync } from "node:fs";
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { World } from "../src/core/world";
+import { headOf } from "../src/faces/head";
+import { lookFromNow } from "../src/faces/live";
+import { joinDonnie, seatDonnie } from "../src/scenes/donnie/built/man";
+import { lineOnDisk, parseGlb, repoPath } from "../src/scenes/sal/built/testing";
+import { readTheList } from "../src/sound/testing/listread";
+
+const SEED = Number(process.env.TRACE_SEED ?? 1987), FROM = Number(process.env.TRACE_FROM ?? 49616), TO = Number(process.env.TRACE_TO ?? 49688), LABEL = process.env.TRACE ?? "x";
+const k = config.clock.tickHz / config.clock.puppetStepHz;
+interface Shown { now: { name: string; step: number; as: string }; drawn: { name: string; step: number }; face: { head: { yaw: number; pitch: number; roll: number }; shoulders: { yaw: number } }; sipOff: number }
+interface Drawer { drawAt(world: World, tick: number): Shown; root: THREE.Object3D; body: { mount: THREE.Object3D }; bones: readonly THREE.Object3D[]; stepped: boolean }
+const TIERS = ["rough", "film"] as const;
+const f4 = (n: number): string => (n >= 0 ? "+" : "") + n.toFixed(4);
+
+describe("B5158 (3) (e): the print of Donnie's idle step at tick 49652 of seed 1987, the list read first", () => {
+  it("prints the drawn steps about it on both tiers", async () => {
+    const read = await readTheList();
+    const played = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
+    const held = new Map<string, unknown>();
+    const lines = { get: (id: string | null | undefined) => { if (!id) return null; if (!held.has(id)) held.set(id, lineOnDisk(id)); return (held.get(id) ?? null) as never; } };
+    const men: Drawer[] = [];
+    for (const tier of TIERS) {
+      const b = await parseGlb(repoPath("public", "assets", "men", `donnie-body.${tier}.glb`)), h = await parseGlb(repoPath("public", "assets", "men", `donnie-head.${tier}.glb`));
+      const joined = joinDonnie({ config, body: b.scene, animations: b.animations, head: headOf("Donnie", tier, h.scene), lines } as never);
+      seatDonnie(joined, config);
+      men.push(joined as unknown as Drawer);
+    }
+    const live = config.faces.live as unknown as Record<string, unknown>;
+    const out: string[] = [`IDLE STEP ${LABEL} | seed ${SEED} | drawn ticks ${FROM} to ${TO} | LISTREAD ${read.said}`,
+      `config: tickHz ${config.clock.tickHz}, puppetStepHz ${config.clock.puppetStepHz} (a drawn step every ${k} ticks); faces.live ${Object.keys(live).filter((key) => typeof live[key] === "number").map((key) => `${key} ${String(live[key])}`).join(", ")}`,
+      `joined: ${TIERS.map((t, i) => `${t} stepped ${String(men[i]!.stepped)}, ${men[i]!.bones.length} bones`).join("; ")}`,
+      "tick | his action, variant, since | lookAt and the look's tick fields | his line | the head's aim by lookFromNow (m) | then for each tier: drawn clip step (as) | sipOff | face: head yaw pitch roll, shoulders yaw (rad) | THE HEAD'S STEP (mount, world, rad) | every bone whose own (local) turn on this step is over 0.0005 rad: name local/world"];
+    let was: { mount: THREE.Quaternion; local: THREE.Quaternion[]; world: THREE.Quaternion[] }[] | null = null;
+    const largest = TIERS.map(() => ({ rad: 0, tick: 0 }));
+    for (;;) {
+      const w = played.engine.world as World;
+      if (w.game.over || w.tick >= TO) break;
+      played.engine.step(1);
+      if (w.tick % k !== 0) continue;
+      const nowAll: { mount: THREE.Quaternion; local: THREE.Quaternion[]; world: THREE.Quaternion[] }[] = [];
+      const parts: string[] = [];
+      men.forEach((man, i) => {
+        const shown = man.drawAt(w, w.tick);
+        man.root.updateMatrixWorld(true);
+        const cur = { mount: man.body.mount.getWorldQuaternion(new THREE.Quaternion()), local: man.bones.map((b) => b.quaternion.clone()), world: man.bones.map((b) => b.getWorldQuaternion(new THREE.Quaternion())) };
+        nowAll.push(cur);
+        if (was && w.tick >= FROM) {
+          const before = was[i]!;
+          const rad = before.mount.angleTo(cur.mount);
+          if (rad > largest[i]!.rad) largest[i] = { rad, tick: w.tick };
+          const bones = man.bones.map((b, j) => ({ name: b.name, local: before.local[j]!.angleTo(cur.local[j]!), world: before.world[j]!.angleTo(cur.world[j]!) })).filter((x) => x.local > 0.0005).map((x) => `${x.name} ${x.local.toFixed(4)}/${x.world.toFixed(4)}`).join(", ");
+          parts.push(`${TIERS[i]}: ${shown.drawn.name} ${shown.drawn.step} (${shown.now.as}) | ${shown.sipOff.toFixed(3)} | ${f4(shown.face.head.yaw)} ${f4(shown.face.head.pitch)} ${f4(shown.face.head.roll)}, ${f4(shown.face.shoulders.yaw)} | ${rad.toFixed(4)} | ${bones || "none"}`);
+        }
+      });
+      if (was && w.tick >= FROM) {
+        const d = w.men.Donnie as unknown as Record<string, unknown>;
+        const looks = Object.keys(d).filter((key) => /^look/i.test(key) && typeof d[key] !== "object").map((key) => `${key} ${String(d[key])}`).join(", ");
+        const aim = lookFromNow(w as never, "Donnie", w.tick, config).head as readonly number[];
+        out.push(`${w.tick} | ${w.men.Donnie.action}.${w.men.Donnie.variant} since ${w.men.Donnie.actionSince} | ${looks} | ${w.men.Donnie.lineId ?? "no line"} | ${aim.map((n) => n.toFixed(3)).join(" ")} | ${parts.join(" || ")}`);
+      }
+      was = nowAll;
+    }
+    out.push(TIERS.map((t, i) => `${t}: the largest head's step of the printed ticks ${largest[i]!.rad.toFixed(4)} rad at tick ${largest[i]!.tick}`).join("; "));
+    writeFileSync(`/tmp/scratch/p7/idlestep.${LABEL}.txt`, out.join("\n") + "\n");
+    expect(out.length).toBeGreaterThan(5);
+  }, 600_000);
+});

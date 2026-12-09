@@ -1,0 +1,84 @@
+// SCRATCH PRINT, never a test of the line (the lead's B5158 (3) (f)): the share's part of Donnie's head's step in a
+// sip's rise, thin by 0.015 rad under its bar 0.20: on which steps, of which standing turn. A print, no bar.
+import { readFileSync, writeFileSync } from "node:fs";
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { World } from "../src/core/world";
+import { headOf } from "../src/faces/head";
+import { joinDonnie, seatDonnie } from "../src/scenes/donnie/built/man";
+import { riseInsideEase } from "../src/scenes/men/lookhold";
+import { lookOffsAt, SIP_RELEASE, type SipRow } from "../src/scenes/men/sip";
+import { lineOnDisk, parseGlb, repoPath } from "../src/scenes/sal/built/testing";
+import { readTheList } from "../src/sound/testing/listread";
+
+const LABEL = process.env.TRACE ?? "x";
+const k = config.clock.tickHz / config.clock.puppetStepHz;
+interface Turned { head: { yaw: number; pitch: number; roll: number }; shoulders: { yaw: number } }
+interface Shown { now: { name: string; step: number; as: string }; drawn: { name: string; step: number }; face: Turned; sipOff: number }
+interface Drawer { drawAt(world: World, tick: number, options?: { face: Turned }): Shown; root: THREE.Object3D; body: { mount: THREE.Object3D } }
+interface Row { headPart: number; shPart: number; offFrom: number; offTo: number; shYaw: number; seed: number; tick: number; clip: string; from: number; to: number; share: number; whole: number; stand: number; yaw: number; pitch: number; inside: boolean; look: string; since: number; first: number }
+const SIPS = new Map(Object.entries((JSON.parse(readFileSync(new URL("../src/scenes/donnie/built/seconds.json", import.meta.url), "utf8")) as { sips: Record<string, SipRow> }).sips));
+const copy = (f: Turned): Turned => ({ ...f, head: { ...f.head }, shoulders: { ...f.shoulders } });
+const f4 = (n: number): string => (n >= 0 ? "+" : "") + n.toFixed(4);
+
+describe("B5158 (3) (f): the share's part of Donnie's head's step in a sip's rise, three nights, the list read first", () => {
+  it("prints the rises' steps", async () => {
+    const read = await readTheList();
+    const out: string[] = [`THIN SHARE ${LABEL} | rough, joined in steps, a drawn step every ${k} ticks | LISTREAD ${read.said}`,
+      `SIP_RELEASE.Donnie: ${JSON.stringify(SIP_RELEASE.Donnie)}`];
+    const all: Row[] = [];
+    for (const seed of [2, 1987, 3]) {
+      const played = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+      const held = new Map<string, unknown>();
+      const lines = { get: (id: string | null | undefined) => { if (!id) return null; if (!held.has(id)) held.set(id, lineOnDisk(id)); return (held.get(id) ?? null) as never; } };
+      const b = await parseGlb(repoPath("public", "assets", "men", "donnie-body.rough.glb")), h = await parseGlb(repoPath("public", "assets", "men", "donnie-head.rough.glb"));
+      const joined = joinDonnie({ config, body: b.scene, animations: b.animations, head: headOf("Donnie", "rough", h.scene), lines } as never);
+      seatDonnie(joined, config);
+      const man = joined as unknown as Drawer;
+      const mountOf = (w: World, face: Turned): THREE.Quaternion => { man.drawAt(w, w.tick, { face }); man.root.updateMatrixWorld(true); return man.body.mount.getWorldQuaternion(new THREE.Quaternion()); };
+      let was: { q: THREE.Quaternion; head: number; off: number } | null = null;
+      for (;;) {
+        const w = played.engine.world as World;
+        if (w.game.over) break;
+        played.engine.step(1);
+        if (w.tick % k !== 0) continue;
+        const shown = man.drawAt(w, w.tick);
+        man.root.updateMatrixWorld(true);
+        const q = man.body.mount.getWorldQuaternion(new THREE.Quaternion());
+        const offs = lookOffsAt(SIPS, shown.now as never, undefined, undefined, SIP_RELEASE.Donnie) as { off: number; head?: number };
+        const head = offs.head ?? offs.off;
+        const d = w.men.Donnie as unknown as { action: string; actionSince: number; lookAt?: string; lookSince?: number };
+        const row = SIPS.get(shown.now.name);
+        if (was && d.action === "sip" && shown.now.as === "PLAYS" && row && shown.now.step < row.grab && head > was.head && head < 1) {
+          const face = copy(shown.face);
+          const off = shown.sipOff; const kh = (1 - was.head) / (1 - head), ks = off < 1 ? (1 - was.off) / (1 - off) : 1, full = 1 / (1 - head), fullS = off < 1 ? 1 / (1 - off) : 1;
+          const heldFace: Turned = { ...face, head: { yaw: face.head.yaw * kh, pitch: face.head.pitch * kh, roll: face.head.roll * kh }, shoulders: { yaw: face.shoulders.yaw * ks } };
+          const heldHead: Turned = { ...face, head: heldFace.head };
+          const heldShoulders: Turned = { ...face, shoulders: heldFace.shoulders };
+          const standing: Turned = { ...face, head: { yaw: face.head.yaw * full, pitch: face.head.pitch * full, roll: face.head.roll * full }, shoulders: { yaw: face.shoulders.yaw * fullS } };
+          const none: Turned = { ...face, head: { yaw: 0, pitch: 0, roll: 0 }, shoulders: { yaw: 0 } };
+          const mNow = mountOf(w, face);
+          all.push({ seed, tick: w.tick, clip: `${shown.now.name.replace("donnie.action.", "")} step ${shown.now.step}`, from: was.head, to: head, share: mNow.angleTo(mountOf(w, heldFace)), headPart: mNow.angleTo(mountOf(w, heldHead)), shPart: mNow.angleTo(mountOf(w, heldShoulders)), offFrom: was.off, offTo: off, shYaw: face.shoulders.yaw * fullS, whole: was.q.angleTo(q), stand: mountOf(w, none).angleTo(mountOf(w, standing)), yaw: face.head.yaw * full, pitch: face.head.pitch * full,
+            inside: riseInsideEase(w as never, "Donnie", d, shown.now.step, row, config), look: String(d.lookAt), since: w.tick - (d.lookSince ?? 0), first: d.actionSince });
+          man.drawAt(w, w.tick);
+        }
+        was = { q, head, off: shown.sipOff };
+      }
+      const mine = all.filter((r) => r.seed === seed);
+      out.push(`MEASURED seed ${seed} Donnie: ${mine.length} drawn steps of a rise on which the head's share goes on short of the whole; the share's part over 0.20 rad on ${mine.filter((r) => r.share > 0.2).length}, over 0.18 on ${mine.filter((r) => r.share > 0.18).length}, over 0.17 on ${mine.filter((r) => r.share > 0.17).length}, over 0.15 on ${mine.filter((r) => r.share > 0.15).length}; the largest standing turn (the mount with the look's whole turn of head, neck and shoulders against the mount with none) ${Math.max(...mine.map((r) => r.stand)).toFixed(4)} rad`);
+    }
+    const fifths = new Map<string, { n: number; share: number; stand: number }>();
+    for (const r of all) { const key = `${r.from.toFixed(3)} to ${r.to.toFixed(3)} (the shoulders' ${r.offFrom.toFixed(3)} to ${r.offTo.toFixed(3)})`; const e = fifths.get(key) ?? { n: 0, share: 0, stand: 0 }; e.n += 1; e.share = Math.max(e.share, r.share); e.stand = Math.max(e.stand, r.stand); fifths.set(key, e); }
+    out.push(`MEASURED over the three nights, by the head's share's step: ${[...fifths.entries()].map(([key, e]) => `${key}: ${e.n} steps, the largest share's part ${e.share.toFixed(4)} rad, the largest standing turn ${e.stand.toFixed(4)} rad`).join("; ")}`);
+    const top = [...all].sort((a, c) => c.share - a.share);
+    const biggest = [...all].sort((a, c) => c.stand - a.stand)[0]!;
+    out.push(`MEASURED the largest standing turn over the three nights: ${biggest.stand.toFixed(4)} rad (seed ${biggest.seed} tick ${biggest.tick}, ${biggest.clip}; the look's whole turn of the head yaw ${f4(biggest.yaw)} pitch ${f4(biggest.pitch)}); a fifth of the share on it: its largest share's part ${Math.max(...all.filter((r) => r.seed === biggest.seed && r.first === biggest.first).map((r) => r.share)).toFixed(4)} rad`);
+    out.push(`the share's part per rad of standing turn on the 20 largest: ${top.slice(0, 20).map((r) => (r.share / r.stand).toFixed(4)).join(" ")}`);
+    out.push("THE 20 LARGEST share's parts: seed | tick | clip step | the head's share from to; the shoulders' share from to | THE SHARE'S PART (rad) | of it the head and neck's alone; the shoulders' alone (rad) | the whole step (rad) | the standing turn (rad) | the look's whole turn: the head's yaw pitch, the shoulders' yaw (rad) | a sip begun inside a look's ease (the hunk's gate) | lookAt, ticks since the look changed | the sip's first tick");
+    for (const r of top.slice(0, 20)) out.push(`${r.seed} | ${r.tick} | ${r.clip} | ${r.from.toFixed(3)} to ${r.to.toFixed(3)}; ${r.offFrom.toFixed(3)} to ${r.offTo.toFixed(3)} | ${r.share.toFixed(4)} | ${r.headPart.toFixed(4)}; ${r.shPart.toFixed(4)} | ${r.whole.toFixed(4)} | ${r.stand.toFixed(4)} | ${f4(r.yaw)} ${f4(r.pitch)}, ${f4(r.shYaw)} | ${String(r.inside)} | ${r.look}, ${r.since} | ${r.first}`);
+    writeFileSync(`/tmp/scratch/p7/thinshare.${LABEL}.txt`, out.join("\n") + "\n");
+    expect(out.length).toBeGreaterThan(6);
+  }, 600_000);
+});

@@ -1,0 +1,68 @@
+// SCRATCH PRINT, never a test of the line (the lead's B5158 (3) (e)): how often Donnie's head steps over 0.20 rad on a
+// drawn step outside a sip, over the whole nights of seeds 2, 1987 and 3, the list read first. A count, no bar.
+import { writeFileSync } from "node:fs";
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { World } from "../src/core/world";
+import { headOf } from "../src/faces/head";
+import { joinDonnie, seatDonnie } from "../src/scenes/donnie/built/man";
+import { headOnItsWay } from "../src/scenes/men/lookhold";
+import { lineOnDisk, parseGlb, repoPath } from "../src/scenes/sal/built/testing";
+import { readTheList } from "../src/sound/testing/listread";
+
+const LABEL = process.env.TRACE ?? "x";
+const k = config.clock.tickHz / config.clock.puppetStepHz;
+interface Shown { now: { name: string; step: number; as: string }; drawn: { name: string; step: number }; sipOff: number }
+interface Drawer { drawAt(world: World, tick: number): Shown; root: THREE.Object3D; body: { mount: THREE.Object3D } }
+interface Row { seed: number; tick: number; rad: number; action: string; clip: string; sip: boolean; way: boolean; look: string; since: number }
+
+describe("B5158 (3) (e): the count of Donnie's head's steps over 0.20 rad outside a sip, three nights, the list read first", () => {
+  it("prints the count", async () => {
+    const read = await readTheList();
+    const out: string[] = [`IDLE COUNT ${LABEL} | rough, joined in steps, a drawn step every ${k} ticks | LISTREAD ${read.said}`];
+    const all: Row[] = [];
+    for (const seed of [2, 1987, 3]) {
+      const played = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+      const held = new Map<string, unknown>();
+      const lines = { get: (id: string | null | undefined) => { if (!id) return null; if (!held.has(id)) held.set(id, lineOnDisk(id)); return (held.get(id) ?? null) as never; } };
+      const b = await parseGlb(repoPath("public", "assets", "men", "donnie-body.rough.glb")), h = await parseGlb(repoPath("public", "assets", "men", "donnie-head.rough.glb"));
+      const joined = joinDonnie({ config, body: b.scene, animations: b.animations, head: headOf("Donnie", "rough", h.scene), lines } as never);
+      seatDonnie(joined, config);
+      const man = joined as unknown as Drawer;
+      let was: THREE.Quaternion | null = null, drawn = 0, outside = 0;
+      const bands = [0.15, 0.18, 0.2, 0.21, 0.22, 0.23, 0.24, 0.25], over = bands.map(() => 0), overWay = bands.map(() => 0);
+      for (;;) {
+        const w = played.engine.world as World;
+        if (w.game.over) break;
+        played.engine.step(1);
+        if (w.tick % k !== 0) continue;
+        const shown = man.drawAt(w, w.tick);
+        man.root.updateMatrixWorld(true);
+        const q = man.body.mount.getWorldQuaternion(new THREE.Quaternion());
+        if (was) {
+          drawn += 1;
+          const d = w.men.Donnie as unknown as { action: string; variant: number; lookAt?: string; lookSince?: number };
+          const sip = d.action === "sip" || shown.sipOff > 0;
+          if (!sip) {
+            outside += 1;
+            const rad = was.angleTo(q);
+            const way = headOnItsWay(w as never, "Donnie", w.tick, config);
+            bands.forEach((bar, i) => { if (rad > bar) { over[i] += 1; if (way) overWay[i] += 1; } });
+            if (rad > 0.2) all.push({ seed, tick: w.tick, rad, action: `${d.action}.${d.variant}`, clip: `${shown.drawn.name} ${shown.drawn.step} (${shown.now.as})`, sip, way, look: String(d.lookAt), since: w.tick - (d.lookSince ?? 0) });
+          }
+        }
+        was = q;
+      }
+      out.push(`MEASURED seed ${seed} Donnie: ${drawn} drawn steps, ${outside} of them outside a sip (his action not "sip" and no share of a sip on); the head's step (mount, world) over ${bands.map((bar, i) => `${bar.toFixed(2)} rad on ${over[i]} (${overWay[i]} with the head's aim of the look on its way)`).join(", over ")}`);
+    }
+    const by = new Map<string, number>();
+    for (const r of all) by.set(r.action.replace(/\.\d+$/, ""), (by.get(r.action.replace(/\.\d+$/, "")) ?? 0) + 1);
+    out.push(`MEASURED over the three nights: ${all.length} drawn steps outside a sip over 0.20 rad; ${all.filter((r) => r.way).length} of them with the head's aim of the look on its way, ${all.filter((r) => !r.way).length} without; by his action: ${[...by.entries()].sort((a, c) => c[1] - a[1]).map(([name, n]) => `${name} ${n}`).join(", ")}`);
+    out.push("EACH, the largest first: seed | tick | rad | his action | drawn clip step (as) | the head's aim on its way | lookAt, ticks since the look changed");
+    for (const r of [...all].sort((a, c) => c.rad - a.rad)) out.push(`${r.seed} | ${r.tick} | ${r.rad.toFixed(4)} | ${r.action} | ${r.clip} | ${String(r.way)} | ${r.look}, ${r.since}`);
+    writeFileSync(`/tmp/scratch/p7/idlecount.${LABEL}.txt`, out.join("\n") + "\n");
+    expect(out.length).toBeGreaterThan(4);
+  }, 600_000);
+});
