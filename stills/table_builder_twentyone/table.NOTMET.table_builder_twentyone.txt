@@ -1,4 +1,4 @@
-THE TABLE'S NOT MET LIST, kept by the second builder (table_builder_twentyone). Written 8:27:28 AM MT, Dec 9, 2026; written again 9:39:21 AM MT (items 1 d-f, 2, 3 are new or changed).
+THE TABLE'S NOT MET LIST, kept by the second builder (table_builder_twentyone). Written 8:27:28 AM MT, Dec 9, 2026; written again 9:39:21 AM MT (items 1 d-f, 2, 3 are new or changed). Written again 10:13:14 AM MT (items 1, 1 e, 1 g are new or changed).
 Every number is MEASURED by me on my machine (the print is named) unless marked. Headset: UNKNOWN against every ms and seconds number.
 CHECKED means the first builder has said so; where it is not written the number is mine, NOT CHECKED.
 
@@ -7,7 +7,9 @@ CHECKED means the first builder has said so; where it is not written the number 
    The bar is unchanged (50 mm at 20 mm a tick; 100 mm at 40 mm a tick).
    The ONE trial is a local commit, not pushed, not named beyond the lead and the first builder: 6114557fc3855196d4bc74bc4ed5f6837ad3e94d
    (the tree of 952c31b1, 52371c3b; the message alone differs). On it the row reads 41.8 and 76.6 mm; over 9752b6f9 41.3 and 73.9 mm.
-   It stays on this list until the first builder has said CHECKED and the lead's strip (B5106 (4)) is read.
+   The first builder said CHECKED at 10:08:48 AM (STATED by him: the group 82 files, 1038 passed, 1 expected fail, 0 failed; 24 carries on
+   each tree by a probe of his own, none over on the trial, 9 over on the line; no picture and no px number checked by him).
+   The strip is read by both readers (e, g): the trial STAYS A TRIAL, NOT OFFERED, until the lead rules on the jump a reader names (g).
    Against loss (the lead's B5165 (3)) the commit is on the branch twentyone/local-donnie-fan, unnamed and not offered.
    TWO THIN MARGINS of the trial, by name, no bar moved (the lead's B5106 (2)):
    a. "upright, 40 mm a tick, 0.35 m past": the fan from where it sits by the hand at the most 385.4 mm against the row's 400 (379.7 on the line).
@@ -21,10 +23,21 @@ CHECKED means the first builder has said so; where it is not written the number 
    d. NOT MET by name, no mend in this trial (B5138 (4)): THE FAN'S SHORT STEPS on script ticks 105 to 109, on BOTH trees alike:
       3.27, 4.11, 5.35, 7.27, 10.47 mm a tick while the hand goes 19.94 mm a tick (b5106.strip.takes.6114557f.txt, .26d2d379.txt).
    e. The strip for two readers (B5106 (4), B5138 (1)) went to the clerk at 9:38:06 AM: sheets/table_builder_twentyone, commit
-      be6e150a4f8dc83b942c8dc42fbde7d05aab87cf, sheet.fan-road-two-parts.png. The readers' rows: not yet in. The key is with the lead alone.
+      be6e150a4f8dc83b942c8dc42fbde7d05aab87cf, sheet.fan-road-two-parts.png (the clerk's m435). Both readers' rows are in (g). The key is with the lead alone.
    f. From any place a player can take (the seat's eye; the eye 0.25 m toward the middle; that eye standing at 1.70 m) the fan at script
       tick 121 is behind Donnie's head on both trees: px of the film seat still differing between the trees there: 8 from the seat, 259
       from the standing eye. A reader has next to nothing to read at 121.
+   g. THE READERS OF THE STRIP (sheet m435; their words, STATED by them; read by my key). Both: a STALL in the line's row between script
+      ticks 117 and 118; like steps sideways in the trial's rows; a pass through a head, hair or a hand in no row and no cell.
+      Reader rq3 besides: a JUMP in the line's row between ticks 118 and 119, AND IN THE TRIAL'S ROWS A DOWNWARD JUMP BETWEEN TICKS 119 AND
+      120 (the fan's top edge at y 100 then 113 px, against 1 to 4 px a step before), where the line's cell has no fan in sight.
+      By B5106 (4) as written that is a jump named in a trial cell that the line's cell lacks: NOT MET BY NAME until the lead rules.
+      What I measured after (b5106.4.fanworld.txt, b5106.4.fanhid.txt; the y steps and the 37.6 mm CHECKED by the first builder's own probe,
+      the rest mine): the fan's step in world y over ticks 115 to 121: line -0.0, -1.4, +0.8, -3.2, -11.7, -18.8 mm; trial -0.0, -1.4,
+      +0.8, -1.8, -13.2, -18.8 mm; it is the WORLD's wrist (world.hands.right) that comes down by those steps on both trees (the first
+      builder; the script's hand goes down 0.9 mm a tick). At tick 120 the line's fan is 37.6 mm further on and its five cards' middles
+      cast onto the head's px, 1373 to 1432 mm from the eye against the head's middle at 1239 mm; the trial's stub is still in sight.
+      No mend of that drop is in this trial; whose it is (the world's hand, not the table's fan rule): the first builder's word.
 
 2. THE DARTS. The third way (922ffe2b; on twentyone/local-darts-thirdway against loss, not offered) is CLOSED BY NAME by the lead's
    B5138 (2), with both readers' rows (STATED by the lead; the rows are his and the clerk's). B1, B5, B7 of it CHECKED by the first
