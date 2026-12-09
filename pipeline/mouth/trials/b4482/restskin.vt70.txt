@@ -1,0 +1,7 @@
+pair x /tmp/vinB/inx/vince-head.film.glb: 28273 points; parts 0 and over 5: 22295
+vt69film: 24524 points; not of the piece (parts 0 and over 5): 22155; farther than 0.01 mm from every point of pair x: 27; farthest 0.362 mm, median 0.191; box x -8.2 to -5.2, y -109.7 to -105.5, z 54.6 to 62.4; rows [5545, 5549, 5759, 5778, 5780, 5795, 5797, 5809, 5810, 5813, 5827, 5829, 5830, 5882, 5883, 5885, 5886, 5887, 5937, 21706, 21742, 21748, 21750, 21760, 21761, 21897, 21905]; NOT MET
+   the other way: points of pair x (parts 0 and over 5) with no such point of the fitted file within 0.01 mm: 104 of 22295; box x -8.2 to -2.0, y -192.6 to -105.4, z -107.2 to 62.4
+vt70film: 24524 points; not of the piece (parts 0 and over 5): 22155; farther than 0.01 mm from every point of pair x: 0; 0.01 mm: MET
+   the other way: points of pair x (parts 0 and over 5) with no such point of the fitted file within 0.01 mm: 75 of 22295; box x -2.0 to -2.0, y -192.6 to -192.6, z -107.2 to -107.2
+vt67film: 24524 points; not of the piece (parts 0 and over 5): 22155; farther than 0.01 mm from every point of pair x: 27; farthest 0.362 mm, median 0.191; box x -8.2 to -5.2, y -109.7 to -105.5, z 54.6 to 62.4; rows [5545, 5549, 5759, 5778, 5780, 5795, 5797, 5809, 5810, 5813, 5827, 5829, 5830, 5882, 5883, 5885, 5886, 5887, 5937, 21706, 21742, 21748, 21750, 21760, 21761, 21897, 21905]; NOT MET
+   the other way: points of pair x (parts 0 and over 5) with no such point of the fitted file within 0.01 mm: 104 of 22295; box x -8.2 to -2.0, y -192.6 to -105.4, z -107.2 to 62.4
