@@ -34,7 +34,10 @@
 // named as such. MEASURED before this row, on the line ab14c7dc: the tick after a cut took a third of a twelfth
 // of the way and each tick between two steps of his body four thirds of a twelfth, a ninth of the way, to
 // 54.82 mm. The fan's rest (bar 4) is printed for every cut and held by no bar: how many ticks after the cut no
-// card of the fan has a way left, and how many after it no card that no path moves has one.
+// card of the fan has a way left, and how many after it no card that no path moves has one; and BY PLACE, the
+// last tick after the cut on which a card of the fan that no path moves went more than LIES_STEP_M as drawn
+// (read of cards.ts on the line: a way of nine steps of 4/3 of a tick is rounded to 1e-6 a step, so `data.fanUp` is
+// kept two ticks after the card lies).
 // No browser and nothing rendered: the scene's own objects are read, as tests/table.fansteps.test.ts reads them.
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -73,6 +76,8 @@ const WITH_HOLD_M = 0.3;
 const CUT_STEP_MOST_M = 0.05;
 /** B5261 (2): the largest step of a card of Sal's fan on any tick from the cut to the fan's rest, metres. */
 const WAY_STEP_MOST_M = 0.05;
+/** A card of the fan lies when its step as drawn is no more than this, metres (the fan's rest by place, printed, held by no bar). */
+const LIES_STEP_M = 0.00001;
 /** The night holds cuts enough to say so: MEASURED 27 on ab14c7dc; a night with fewer than this is not this bar's night. */
 const CUTS_AT_LEAST = 20;
 
@@ -171,7 +176,7 @@ describe("no loose thing of the table goes over 60 mm in a tick as drawn (B528, 
       let cutWas: { tick: number; doing: string; hold: number; steps: Map<string, number> } | null = null;
       const cuts: { tick: number; doing: string; hold: number; most: number; id: string; after: number }[] = [];
       // The ways after the cuts (B5261, 2): each cut's cards, followed until none of them has a way left.
-      interface Follow { tick: number; ids: string[]; way: Set<string>; ticks: number; most: number; mostAt: string; over: string[]; rest: number | null; restRow: number | null }
+      interface Follow { tick: number; ids: string[]; way: Set<string>; ticks: number; most: number; mostAt: string; over: string[]; rest: number | null; restRow: number | null; lay: number }
       const follows: Follow[] = [];
       const mm = (x: number) => (x * 1000).toFixed(2);
       for (let i = 0; i < 400000 && !world.game.over; i++) {
@@ -267,6 +272,7 @@ describe("no loose thing of the table goes over 60 mm in a tick as drawn (B528, 
             if (!at || !was) continue;
             read = true;
             const d = Math.hypot(at[0] - was[0], at[1] - was[1], at[2] - was[2]);
+            if (!t.data.path && d > LIES_STEP_M) f.lay = world.tick - f.tick;
             const where = `tick ${world.tick} (the cut's +${world.tick - f.tick}), ${id}${t.data.path ? ", on a path" : ""}`;
             if (d > f.most) {
               f.most = d;
@@ -300,12 +306,13 @@ describe("no loose thing of the table goes over 60 mm in a tick as drawn (B528, 
             cuts.push({ tick: cutWas.tick, doing: cutWas.doing, hold: cutWas.hold, most, id, after });
             // Followed from here: the cut's own tick and this one, the tick after it, are its first two.
             const ids = [...cutWas.steps.keys()].filter((k) => typeof world.things.list.find((x) => x.id === k)?.data.fanUp === "number");
-            const f: Follow = { tick: cutWas.tick, ids, way: new Set(ids), ticks: 2, most: 0, mostAt: "", over: [], rest: null, restRow: null };
+            const f: Follow = { tick: cutWas.tick, ids, way: new Set(ids), ticks: 2, most: 0, mostAt: "", over: [], rest: null, restRow: null, lay: 0 };
             for (const k of ids) {
               const d0 = cutWas.steps.get(k)!;
               const at = now.get(k);
               const was = before.get(k);
               const d1 = at && was ? Math.hypot(at[0] - was[0], at[1] - was[1], at[2] - was[2]) : 0;
+              if (d1 > LIES_STEP_M && !world.things.list.find((x) => x.id === k)?.data.path) f.lay = 1;
               if (d0 > f.most) {
                 f.most = d0;
                 f.mostAt = `tick ${cutWas.tick} (the cut), ${k}`;
@@ -357,7 +364,7 @@ describe("no loose thing of the table goes over 60 mm in a tick as drawn (B528, 
       );
       // The ways after the cuts (B5261, 2), bars 1 and 4.
       const wayOver = follows.filter((f) => f.over.length > 0);
-      const wayMost = follows.reduce((a, f) => (f.most > a.most ? f : a), { tick: -1, ids: [], way: new Set<string>(), ticks: 0, most: 0, mostAt: "", over: [], rest: null, restRow: null } as Follow);
+      const wayMost = follows.reduce((a, f) => (f.most > a.most ? f : a), { tick: -1, ids: [], way: new Set<string>(), ticks: 0, most: 0, mostAt: "", over: [], rest: null, restRow: null, lay: 0 } as Follow);
       const tally = (xs: (number | null)[]): string => {
         const by = new Map<string, number>();
         for (const x of xs) by.set(x === null ? "not come to rest in the night" : `+${x}`, (by.get(x === null ? "not come to rest in the night" : `+${x}`) ?? 0) + 1);
@@ -367,7 +374,7 @@ describe("no loose thing of the table goes over 60 mm in a tick as drawn (B528, 
         `MEASURED the same night, EVERY TICK FROM A CUT TO THE FAN'S REST (B5261 (2), the bar ${WAY_STEP_MOST_M * 1000} mm): ${follows.length} cuts followed, ${follows.reduce((a, f) => a + f.ticks, 0)} ticks read (${follows.length ? `${Math.min(...follows.map((f) => f.ticks))} to ${Math.max(...follows.map((f) => f.ticks))}` : "0"} a cut); the largest step of a card of the fan on such a tick ${follows.length ? `${mm(Math.min(...follows.map((f) => f.most)))} to ${mm(wayMost.most)}` : "none"} mm by cut, the largest at ${wayMost.mostAt}; over ${WAY_STEP_MOST_M * 1000} mm on ${follows.reduce((a, f) => a + f.over.length, 0)} steps of ${wayOver.length} of ${follows.length} cuts${wayOver.length ? `: ${wayOver.map((f) => `cut ${f.tick}: ${f.over.join(", ")}`).join("; ")}` : ""}`,
       );
       console.log(
-        `MEASURED the same night, THE FAN'S REST (bar 4, held by no bar), in ticks after the cut: no card that no path moves has a way left: ${tally(follows.map((f) => f.restRow))}; no card of the fan has a way left: ${tally(follows.map((f) => f.rest))}; by cut: ${follows.map((f) => `${f.tick} +${f.restRow ?? "none"}/+${f.rest ?? "none"}`).join(", ")}`,
+        `MEASURED the same night, THE FAN'S REST (bar 4, held by no bar), in ticks after the cut: no card that no path moves has a way left: ${tally(follows.map((f) => f.restRow))}; no card of the fan has a way left: ${tally(follows.map((f) => f.rest))}; BY PLACE, the last tick a card of the fan that no path moves went more than ${LIES_STEP_M * 1000} mm as drawn: ${tally(follows.map((f) => f.lay))}; by cut (way left of the row's cards / of all / by place): ${follows.map((f) => `${f.tick} +${f.restRow ?? "none"}/+${f.rest ?? "none"}/+${f.lay}`).join(", ")}`,
       );
       expect.soft(wayMost.most, `B5261 (2), bar 1: the largest step of a card of Sal's fan on a tick from a cut to the fan's rest, at ${wayMost.mostAt}; over ${WAY_STEP_MOST_M * 1000} mm on ${follows.reduce((a, f) => a + f.over.length, 0)} steps of ${wayOver.length} of ${follows.length} cuts`).toBeLessThanOrEqual(WAY_STEP_MOST_M);
       expect(onPath, "things were drawn on paths in this night").toBeGreaterThan(10000);
