@@ -337,7 +337,7 @@ export const SAL_EYE_SCLERA_TARGET: readonly [number, number, number] | null = n
  */
 /** Linear diffuse radiance target `[R, G, B]` for Donnie's shade-gated sclera fill (B2262 (4) / B5109 (5)). */
 export const DONNIE_EYE_SCLERA_TARGET: readonly [number, number, number] = [0.76, 0.56, 0.40];
-export const DONNIE_EYE_SCLERA_TARGET_L: readonly [number, number, number] = [1.06, 0.78, 0.56];
+export const DONNIE_EYE_SCLERA_TARGET_L: readonly [number, number, number] = [1.22, 0.77, 0.51];
 export const DONNIE_EYE_SCLERA_FILL: readonly [number, number, number] = [0.33, 0.08, 0.035];
 
 const EYE_PARS_ANCHOR = "#include <lights_pars_begin>";
