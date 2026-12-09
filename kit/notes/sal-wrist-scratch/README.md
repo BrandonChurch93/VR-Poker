@@ -218,3 +218,27 @@ the upper's e2d1b74e, the two import lines of ./serve and ./takeoff in man.ts as
 tests/table.dealjoin 5 passed 81.04 s, tests/shop.economy-stress 12 passed 93.73 s, tests/hands.playthrough
 6 passed 70.97 s. NOT COVERED: the shoulders' yaw one statement above stepFaceAt (cardOnWay) asks the tick's
 world of the step's tick too (Sal's second's note); UNKNOWN whether a row misses by it.
+
+## The shoulders' yaw of his step, the cardOnWay statement (Sal's second's note 2; the lead's B4470), Dec 8, 2026
+
+A print only; no code. One statement above `stepFaceAt` in man.ts, while a card of his is on its way and his
+body is between two steps, his shoulders are held at the yaw of his step's tick, and that yaw is asked of the
+world and the seat of the tick drawn (`shouldersYawAt(faceWorld, "Sal", faceTick - gone, c, seat, numbers)`).
+
+- `yaw_hook.py`: lays a hook in man.ts that hands that statement's inputs to `globalThis.__zzYaw` on every
+  draw (reverted after the read, never committed).
+- `zz.yawstep.test.ts`: on every off-step tick of his in night.first, that yaw against the same asked of the
+  world as it stood on his step (a copy kept by the scratch on each step tick), with the tick's seat and with
+  the step's seat. Env `SEEDS`, `TO`.
+
+MEASURED on 96160a97 with the hook laid, rough tier, seeds 2, 1987, 3 (71,632, 122,309 and 102,170 ticks
+drawn; 53,724, 91,732 and 76,628 off-step ticks, 3 on each with no step kept and so not read; taken to be the night's first ticks, not checked):
+- the statement acts on 875, 1,338 and 1,432 off-step ticks (a card of his on its way on 911, 1,410, 1,495);
+- the yaw it asks differs from the yaw asked of the step's world on 0 of them, on each seed, with the tick's
+  seat and with the step's seat; and on 0 of all the off-step ticks, whether the statement acts or not;
+- the yaw is not 0 on 16,890, 28,387 and 23,070 off-step ticks (323, 504 and 524 where the statement acts),
+  13.895 deg at most, and it does not change from one off-step tick to the next of the same step on any.
+THE CONTROL (seed 2 alone, a second run), so that the 0 is not a blind 0: his own row of the tick's world
+differs from the step's on 859 off-step ticks; the seat on 0; the yaw asked of the world and seat of the
+step BEFORE his last differs from the yaw asked now on 3,354 of 53,718, 5.9491 deg at most.
+NOT read: the film tier; other seeds; a night that is not night.first; play (the statement stands off).
