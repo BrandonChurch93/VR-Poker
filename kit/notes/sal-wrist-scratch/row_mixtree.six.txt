@@ -1,0 +1,24 @@
+// THE WHOLE MAN'S TREE IN THE MIX (the lead's B4222 (4)). Where his hands go a straight way, mixPoses (man.ts)
+// reads the two hands' places after the base pose and after each pose of the chain, and built the whole man's
+// tree before each read. The read is getWorldPosition, which builds the hand's own chain of parents itself; the
+// whole tree built before it is built for nothing that is read. This row counts, on the night the row above
+// reads (the night is drawn once for both), how often the whole man's tree is built in his draws: the body
+// object's updateMatrixWorld called inside a call on one of its parents.
+// THE NUMBER (as B4204 and B4222 rule for the row above): the mended tree's own count on seed 2 with no room.
+// MEASURED, Dec 8, 2026, film, seed 2's whole night, 71,632 draws:
+//   over the night: mended 479,751 (6.697 a draw); unmended 483,791 (6.754 a draw); 4,040 fewer.
+//   on the 72 draws of the shuffle cut in within the 1,000 draws from tick 57,484: mended 37.14 a draw;
+//     unmended 50.36.
+//   the most in one draw: 235 on both trees (tick 9,668, the draw a sip cuts into his idle). It tells the two
+//     trees apart by nothing, so the row asks nothing of one draw; it is printed.
+// NOT MET on this commit, by design: the row is seen failing here, and the mend comes in the commit after it.
+describe("the whole man's tree built in his draws (B4222 (4))", () => {
+  const OVER_THE_NIGHT_AT_MOST = 479_751;
+  it(`film: on night.first seed ${TREE_SEED} the whole man's tree is built no more than ${OVER_THE_NIGHT_AT_MOST} times over the night`, async () => {
+    const { said, linesTimed, draws, aboveAll, aboveMost, aboveMostAt } = await treeNight();
+    expect(linesTimed, "the list is read: this is the page's night").toBeGreaterThan(0);
+    console.log(`THE WHOLE MAN'S TREE BUILT, film: seed ${TREE_SEED}, ${draws} draws (${said}); built ${aboveAll} times in all, ${(aboveAll / draws).toFixed(3)} a draw; the most in one draw ${aboveMost} at ${aboveMostAt}`);
+    expect(aboveAll, "builds of the whole man's tree counted: with fewer than one a draw nothing was counted").toBeGreaterThan(draws);
+    expect(aboveAll, `builds of the whole man's tree over the night (${draws} draws; the most in one draw ${aboveMost} at ${aboveMostAt})`).toBeLessThanOrEqual(OVER_THE_NIGHT_AT_MOST);
+  }, 300_000);
+});

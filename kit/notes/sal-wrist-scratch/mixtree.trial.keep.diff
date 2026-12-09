@@ -1,0 +1,20 @@
+diff --git a/src/scenes/sal/built/man.ts b/src/scenes/sal/built/man.ts
+index a57f92cc4..da73845b8 100644
+--- a/src/scenes/sal/built/man.ts
++++ b/src/scenes/sal/built/man.ts
+@@ -1663,7 +1663,6 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+       const mixPoses = (newest: number | null): void => {
+         posed(base);
+         if (straight) {
+-          root.updateMatrixWorld(true);
+           for (const arm of reachArms) arm.hand?.getWorldPosition(arm.at);
+         }
+         for (let bi = blendChain.length - 1; bi >= 0; bi--) {
+@@ -1677,7 +1676,6 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
+           posed(seg.pose);
+           const w = newest !== null && bi === 0 ? newest : seg.weight;
+           if (straight) {
+-            root.updateMatrixWorld(true);
+             for (const arm of reachArms) if (arm.hand) arm.at.lerp(arm.hand.getWorldPosition(_v), w);
+           }
+           for (let i = 0; i < bones.length; i++) {

@@ -160,3 +160,26 @@ Not put here: whole trial copies of man.ts (four files, about 490 kB), which are
   approved check and tsc before each). `chain_wt.sh`: the night row alone, the scratch merge with the pushed
   upper, tsc, B446's three and the Sal set on the lay tip, one at a time. `notes_wt.sh`: this folder's own
   additions.
+
+## The mix's tree trial (B4222 (4), B4319: not laid; Dec 8, 2026)
+
+The trial took the two `root.updateMatrixWorld(true)` calls out of mixPoses (src/scenes/sal/built/man.ts,
+lines 1666 and 1680 of 4bbe573d). By the lead's B4319 (1) it is not laid and its count row is not written;
+if a later bar on Sal's draw cost stands red by less than this saving, it is named again.
+
+- `mend_mixtree.py` and `mixtree.trial.keep.diff`: the two-line edit. `row_mixtree.py` and
+  `row_mixtree.six.txt`: the count row that was written for it and seen failing on a local commit that is
+  not pushed ("expected 483791 to be less than or equal to 479751", on a value).
+- `zz.mantree.test.ts` with `mantree.sh`, `mantree_ab.sh`, `mantree_ticks.sh`: counts how often the whole
+  man's tree is built from above in each draw of night.first. Film, seed 2: over the night 483,791 builds
+  (6.754 a draw) before, 479,751 (6.697) after, 4,040 fewer. The 72 draws of "shuffle (cut in)" in the
+  1,000 ticks from 57,484: 50.36 a draw before, 37.14 after. Most in one draw 235 at tick 9,668 on both.
+  512 draws differ; the largest drop in one draw is 16 (for one, 60 to 44 at tick 16,101, "ante (cut in)").
+- `potab_mixtree.sh`: bare timing turn about, film, seed 2. The 76 draws from tick 57,487: after 2.568,
+  2.570, 2.564 ms a draw; before 2.720, 2.700, 3.622. All 645 draws of the act: after 1.360, 1.325, 1.331;
+  before 1.358, 1.499, 1.577. The dearest 1,000 ticks: after 1.609, 1.513, 1.568 ms a tick; before 1.540,
+  1.615, 1.743. No saving shown over the dearest 1,000 ticks.
+- `bones_mx.sh`: zz.bones on seeds 2, 1987, 3 and both tiers with the edit: six of six byte for byte the
+  same as 4bbe573d. `px_mx.sh`: px_still.mjs at tick 40,062; the "before" still failed in the page with
+  "RangeError: Invalid string length" and no count of pixels was made (UNKNOWN, not 0).
+- `b446_wt.sh`: B446's three night files, one at a time, on a scratch merge with the upper's tip.
