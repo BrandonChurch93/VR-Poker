@@ -7,8 +7,11 @@
 // folder of the machine's own, and the sha256 of what is written is held to pipeline/mouth/built/bytes.json.
 //
 // Donnie: `out` is the landed file in public/assets/men, and the row holds the two to one another as well, so that
-// his fit and his pair cannot drift apart. His head pair before the mouth is read at dbbcddf7d, a commit of this
-// branch's own history that holds the bytes his built record names (3304148b).
+// his fit and his pair cannot drift apart. His head pair before the mouth is read at 47ee8bddd (Dec 8, 2026, the lead's
+// B4128: Donnie's second's film ecafd11e, his carry w7F, with his rough 0ede6f9a), the commit his built record names. It is a
+// commit of agent/head-donnie-second and NOT of this branch's own history (until then the pair of 3304148b was read at dbbcddf7d,
+// which is): in a clone that does not hold it his two rows fail, as the last paragraph here says; fetch it with
+// git fetch origin agent/head-donnie-second. No mark is added for it.
 // Sal: `out` is what the tool wrote at this row's first commit from the pair of 11b96c55, the commit his built
 // record names. It is NOT the landed sal-head pair: the tool at that commit no longer writes Sal's landed bytes
 // (film 0a5dfc27 built, ed95a212 landed; rough 5f7840a3 built, 7e9b950c landed), which is told in the row's print
