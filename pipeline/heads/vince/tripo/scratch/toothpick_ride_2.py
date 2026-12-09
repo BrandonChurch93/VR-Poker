@@ -46,6 +46,8 @@ THE STAND-IN (S5), on the named steps and on every candidate that qualifies: pla
   python3 toothpick_ride_2.py gen <game tree>
   python3 toothpick_ride_2.py run <game tree> <pair folder> <work dir> --part closed|laugh|fine_closed|fine_laugh|chosen
   python3 toothpick_ride_2.py print <work dir>
+  python3 toothpick_ride_2.py run <game tree> <pair folder> <work dir> --part p596    (lead's B5185 (5); after laugh and fine_laugh)
+  python3 toothpick_ride_2.py print596 <work dir>
 """
 import sys, os, json, subprocess, itertools, math, glob, collections
 
@@ -572,6 +574,39 @@ def print596(work):
             P(f"        {fmt(r['step'])}: film {shows(r, 'film')}, rough {shows(r, 'rough')}; 585 clear film {r['clear']['film']:+.2f} rough {r['clear']['rough']:+.2f} mm; 585 green on both {'yes' if r['g585'] else 'no'}")
     one = [r for r in recs if g(r, "film") != g(r, "rough")]
     P(f"596 green on one tier alone: {len(one)} (film alone {sum(g(r, 'film') for r in one)}, rough alone {sum(g(r, 'rough') for r in one)})")
+    NAMES = ["translation x", "translation y", "translation z", "rideM.jawOpen x", "rideM.jawOpen y", "rideM.jawOpen z"]
+    for t in ("film", "rough"):
+        sel = [r for r in one if g(r, t)]
+        if sel:
+            P(f"    green on {t} alone, {len(sel)}: " + "; ".join(f"{NAMES[i]} {min(r['step'][i] for r in sel):+g} to {max(r['step'][i] for r in sel):+g}" for i in range(6)) + " mm")
+            o = "film" if t == "rough" else "rough"
+            c = collections.Counter(shows(r, o) for r in sel)
+            P(f"        on them {o} counts: " + ", ".join(f"{k} on {v}" for k, v in sorted(c.items())))
+            P(f"        on them line 585 clears: film {min(r['clear']['film'] for r in sel):+.2f} to {max(r['clear']['film'] for r in sel):+.2f} mm, rough {min(r['clear']['rough'] for r in sel):+.2f} to {max(r['clear']['rough'] for r in sel):+.2f} mm")
+    P("WHICH TEETH AND WHICH TENTHS (the row's own counts where it is red; a candidate is counted once at each tenth it is crossed):")
+    for t in ("film", "rough"):
+        up = lo = 0
+        tenth = collections.Counter()
+        for r in recs:
+            a = r["src"]["rows"][t + ".596"].get("actual")
+            if not isinstance(a, dict):
+                continue
+            up += any(v["upperTeeth"] for v in a.values()); lo += any(v["lowerTeeth"] for v in a.values())
+            for k, v in a.items():
+                if v["upperTeeth"] + v["lowerTeeth"]:
+                    tenth[k] += 1
+        P(f"    {t}: candidates crossing upper teeth {up}, lower teeth {lo}; by tenth of the rise: " + ", ".join(f"{k}: {v}" for k, v in sorted(tenth.items())))
+    P("THE LATTICE AS IT WAS READ (steps from pair n's own entries, mm; no candidate lies outside it):")
+    for name, sel in (("coarse", [r for r in recs if r["id"].startswith("l")]), ("finer", [r for r in recs if r["id"].startswith("f")])):
+        P(f"    {name}, {len(sel)}: " + "; ".join((lambda vs: f"{NAMES[i]} " + (", ".join(f"{v:+g}" for v in vs) if len(vs) <= 3 else f"{vs[0]:+g} to {vs[-1]:+g} ({len(vs)} values)"))(sorted(set(r["step"][i] for r in sel))) for i in range(6)))
+    P("    The translation's values are the ones the closed pass left (lines 719 and 540 at rest); at any other translation line 596 is NOT READ.")
+    for r in load(work, "laugh"):
+        if r["id"].startswith("named:"):
+            bits = []
+            for t in ("film", "rough"):
+                a = r["rows"].get(t + ".596", {}).get("actual")
+                bits.append(f"{t} " + ("green" if r["rows"].get(t + ".596", {}).get("ok") else ", ".join(f"{k}: {v['upperTeeth']} upper {v['lowerTeeth']} lower" for k, v in a.items() if v["upperTeeth"] + v["lowerTeeth"]) if isinstance(a, dict) else "not read"))
+            P(f"    for the side: {r['id'][6:]} ({fmt(r['step'])}), line 596: " + "; ".join(bits))
 
 
 if __name__ == "__main__":
