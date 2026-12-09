@@ -28,6 +28,7 @@ import { buildShopPropMesh, buildShopKindMesh, disposeObject3D } from "./props3d
 import { ROUGH_THINGS_CAST_SHADOW, castersOf, makeRoughTable, makeShadowShape, makeStillShape, makeStillSheet, mergeThingForRough, oneShadowShapeAsked, oneStillShapeAsked, stillPartOf, type Casters, type OneShadowShape, type OneStillShape, type ShadowShape, type StillShape, type StillSheet } from "./roughthing";
 import { buildFlareFx } from "./flare3d";
 import { boughtUidOf, drawnThings, SHOP_MODEL_OF_KIND } from "./things";
+import { dartNumberOf, layDart } from "./dartlay";
 import { plateFromWorld, plateText, type ShopPlate } from "./plate";
 
 export {
@@ -2381,6 +2382,9 @@ export const buildShopScene = (
     const axis = want[0] >= want[1] && want[0] >= want[2] ? 0 : want[1] >= want[2] ? 1 : 2;
     const have = size.getComponent(axis);
     const k = have > 1e-6 ? want[axis] / have : 1;
+    // TRIAL (B4576 (3)): the darts of one order are laid apart within their own shapes (src/shop/dartlay.ts). The
+    // box, the scale and the middle above are the maker's dart's: the thing stands where the table has it.
+    if (t.kind === "dart") layDart(model, dartNumberOf(t.id), k);
     model.scale.setScalar(k);
     model.userData.thing = t.id;
     model.userData.thingId = t.id;
