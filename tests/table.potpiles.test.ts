@@ -657,5 +657,151 @@ describe("what comes to the pot another way, or leaves a pile (the lead's B4827)
       expect(outside.map((o) => o.id), "stacks of the pot at rest with a corner outside the line").toEqual([]);
       owed(r);
     });
+
+    // THE THREE STILL NOT DONE (the lead's B4891 (4), Dec 9, 2026: "your three not-done cases each written as a
+    // row, red or green, by name"; "for the slide, the greatest step of a stack in one tick printed in mm (no
+    // jump) and what it slides through read once").
+    //   4. ON ITS WAY TO A PUSHED PILE: the men push fifteen more; while stacks are on their way, the empty hand
+    //      goes 20 mm over the felt through the pile at rest that the most of them are marked for (as row 1's
+    //      low read: 3 mm a tick, from 90 mm before its middle to 60 mm past it, toward the other pile).
+    //   5. A CORNER OUTSIDE: the player takes up the top stack of the smaller pile and lets it go at rest over
+    //      clear felt 150 mm from the middle: its middle inside the line (160 mm), a corner outside it. Owed as
+    //      row 3: 3 s after it has come to rest no stack of the pot has a corner outside the line.
+    //   6. THE SLIDE IN: row 3's let-go again, read tick by tick from the let-go to the end: the stack's greatest
+    //      step in one tick (the world's place, not the drawn one; the bar is B528's of tests/table.loosesteps,
+    //      60 mm), and every tick on which its outline lies in the outline of another thing on the table at a
+    //      height they share.
+    /** A clear place for `t` on a ring `ring` metres from the middle, from the player's side round, 20 mm from every thing's outline. */
+    const clearOnRing = (n: Night, t: Thing, ring: number): Flat | null => {
+      const others = (n.things.list as Thing[]).filter((o) => o && o !== t && o.where === "table").map((o) => footprintOf(o) as Flat[]).filter((o) => o.length > 0);
+      const yaw = yawOf(t.q);
+      const [hx, hz] = [kindOf("stack").size[0] / 2, kindOf("stack").size[2] / 2];
+      for (let k = 0; k < 72; k++) {
+        const a = Math.PI / 2 + ((k % 2 ? -1 : 1) * Math.ceil(k / 2) * Math.PI) / 36;
+        const c: Flat = [ring * Math.cos(a), ring * Math.sin(a)];
+        const poly = ([[-hx, -hz], [hx, -hz], [hx, hz], [-hx, hz]] as Flat[]).map(([x, z]) => [c[0] + x * Math.cos(yaw) + z * Math.sin(yaw), c[1] - x * Math.sin(yaw) + z * Math.cos(yaw)] as Flat);
+        if (others.every((o) => gapBetween(poly, o) >= 0.02)) return c;
+      }
+      return null;
+    };
+    const cornersOf = (t: Thing) => (footprintOf(t) as Flat[]).map((c) => Math.hypot(c[0], c[1]));
+
+    it("stacks on their way to a pile of the pot while an empty hand pushes that pile's stacks: every stack of the pot lies in the pile its mark names", () => {
+      const n = setUp();
+      for (const man of ["Sal", "Vince", "Donnie"] as const) pushToPot(n.things, man, 5, n.tick(), clock);
+      const onWay = () => potOf(n.things).filter((t) => t.kind === "stack" && t.data.path === true);
+      const lying = () => n.stacks().filter((t) => t.data.path !== true);
+      const by = new Map<number, number>();
+      for (const t of onWay()) by.set(Number(t.data.heap), (by.get(Number(t.data.heap)) ?? 0) + 1);
+      const marks = [...by.entries()].map(([pile, count]) => `${count} for pile ${pile}`).join(", ");
+      const piles = new Map<number, Thing[]>();
+      for (const t of lying()) piles.set(Number(t.data.heap), [...(piles.get(Number(t.data.heap)) ?? []), t]);
+      // The pile at rest that the most stacks on their way are marked for.
+      const pile = [...piles.keys()].sort((a, b) => (by.get(b) ?? 0) - (by.get(a) ?? 0) || a - b)[0]!;
+      const full = piles.get(pile)!.sort((a, b) => a.p[1] - b.p[1]);
+      const other = [...piles.entries()].filter(([k]) => k !== pile).map(([, v]) => v.sort((a, b) => a.p[1] - b.p[1]))[0]!;
+      const from0: Flat = [full[0]!.p[0], full[0]!.p[2]];
+      const to0: Flat = [other[0]!.p[0], other[0]!.p[2]];
+      const far = Math.hypot(to0[0] - from0[0], to0[1] - from0[1]);
+      const u: Flat = [(to0[0] - from0[0]) / far, (to0[1] - from0[1]) / far];
+      const before = new Map(full.map((t) => [t.id, [t.p[0], t.p[1], t.p[2]] as Vec3]));
+      const o = HAND.gripOffset;
+      const hand = n.world.hands.right;
+      const y = FELT + 0.02;
+      let firstMoved = -1;
+      let onWayThen = 0;
+      const steps = Math.ceil(0.15 / 0.003);
+      for (let i = 0; i <= steps; i++) {
+        const along = -0.09 + (0.15 * i) / steps;
+        hand.wrist = { p: [from0[0] + u[0] * along - o[0], y - o[1], from0[1] + u[1] * along - o[2]], q: [0, 0, 0, 1] };
+        hand.holds = null;
+        n.step();
+        if (firstMoved < 0 && full.some((t) => Math.hypot(t.p[0] - before.get(t.id)![0], t.p[1] - before.get(t.id)![1], t.p[2] - before.get(t.id)![2]) > 1e-4)) {
+          firstMoved = i;
+          onWayThen = onWay().filter((t) => Number(t.data.heap) === pile).length;
+        }
+      }
+      hand.wrist = { p: [-0.6 - o[0], FELT + 0.5 - o[1], 0.9 - o[2]], q: [0, 0, 0, 1] };
+      const onWayAfter = onWay().length;
+      const waited = n.restAll();
+      const moved = full.filter((t) => Math.hypot(t.p[0] - before.get(t.id)![0], t.p[1] - before.get(t.id)![1], t.p[2] - before.get(t.id)![2]) > 1e-4).length;
+      const r = read(`fifteen more pushed by the men (on their way at the start: ${marks}); the empty hand 20 mm over the felt through pile ${pile} of ${full.length} at rest (${steps + 1} ticks, toward the pile of ${other.length} ${mm(far)} mm off): a stack of the pile first moved on the hand's tick ${firstMoved}, with ${onWayThen} still on their way marked for that pile; ${onWayAfter} of the pot's on their way when the hand left; ${moved} of the pile's ${full.length} moved; at rest after ${waited} ticks`, n);
+      expect(moved, "stacks of the pile the hand moved (else this row reads nothing)").toBeGreaterThan(0);
+      expect(onWayThen, "stacks on their way marked for the pile when its first stack moved (else this row reads nothing)").toBeGreaterThan(0);
+      expect(r.count, "stacks of the pot on the table").toBe(30);
+      owed(r);
+    });
+
+    it("a stack of the pot the player lets go at rest on clear felt with its middle inside the line and a corner outside it: every stack of the pot lies in the pile its mark names, and none has a corner outside the line", () => {
+      const n = setUp();
+      const piles = pilesOf(n);
+      const small = piles[piles.length - 1]!;
+      const t = small[small.length - 1]!;
+      const at = clearOnRing(n, t, 0.15);
+      expect(at, "a clear place on the ring 0.15 m from the middle").not.toBeNull();
+      n.carryAndLetGo(t, [at![0], FELT + 0.04, at![1]]);
+      const ticks = n.rest(t);
+      const then = { at: [t.p[0], t.p[2]] as Flat, far: Math.max(...cornersOf(t)) };
+      n.step(Math.ceil(config.shop.returnSeconds * clock.tickHz));
+      n.restAll();
+      const outside = n.stacks().filter((o) => cornersOf(o).some((c) => c > LINE.radius + 1e-9));
+      const farthest = n.stacks().reduce((m, o) => Math.max(m, ...cornersOf(o)), 0);
+      const r = read(`${t.id}, the top of the pile of ${small.length}, taken up and let go at rest over clear felt at (${mm(at![0])}, ${mm(at![1])}) mm, its middle ${mm(Math.hypot(at![0], at![1]))} mm from the table's middle (the line ${mm(LINE.radius)}); the rule: ${String(t.data.letGoRule)}; at rest after ${ticks} ticks at (${mm(then.at[0])}, ${mm(then.at[1])}) mm, its farthest corner ${mm(then.far)} mm from the middle; read ${config.shop.returnSeconds} s later: it lies at ${where(t)}; the farthest corner of a stack of the pot ${mm(farthest)} mm from the middle; with a corner outside the line ${outside.length}${outside.length ? ` (${outside.map((o) => o.id).join(", ")})` : ""}`, n);
+      expect(then.far, "its farthest corner from the middle when it first lay at rest, metres (else this row reads nothing)").toBeGreaterThan(LINE.radius);
+      expect(r.count, "stacks of the pot on the table").toBe(15);
+      expect(outside.map((o) => o.id), "stacks of the pot at rest with a corner outside the line").toEqual([]);
+      owed(r);
+    });
+
+    it("a stack of the pot that slides in from outside the line: it goes no further than 60 mm in a tick and through no other thing on the table", () => {
+      const n = setUp();
+      const piles = pilesOf(n);
+      const small = piles[piles.length - 1]!;
+      const t = small[small.length - 1]!;
+      const at = clearOnRing(n, t, 0.25);
+      expect(at, "a clear place on the ring 0.25 m from the middle").not.toBeNull();
+      n.carryAndLetGo(t, [at![0], FELT + 0.04, at![1]]);
+      let last: Vec3 = [t.p[0], t.p[1], t.p[2]];
+      let most = 0;
+      let mostAt = 0;
+      let ticks = 0;
+      let slid = 0;
+      let slidTicks = 0;
+      const through = new Map<string, { ticks: number; deepest: number }>();
+      const tick = () => {
+        n.step();
+        ticks++;
+        const far = Math.hypot(t.p[0] - last[0], t.p[1] - last[1], t.p[2] - last[2]);
+        if (far > most) [most, mostAt] = [far, ticks];
+        if (t.data.path === true) {
+          slid += Math.hypot(t.p[0] - last[0], t.p[2] - last[2]);
+          slidTicks++;
+        }
+        last = [t.p[0], t.p[1], t.p[2]];
+        const mine = (footprintOf(t) as Flat[]).map((c) => [c[0], c[1]] as Flat);
+        for (const other of n.things.list as Thing[]) {
+          if (!other || other === t || other.where !== "table" || other.heldBy !== null) continue;
+          if (Math.abs(other.p[1] - t.p[1]) >= halfOf(other) + TALL / 2 - 1e-6) continue;
+          const theirs = (footprintOf(other) as Flat[]).map((c) => [c[0], c[1]] as Flat);
+          if (theirs.length === 0) continue;
+          const area = shared(mine, theirs);
+          if (area <= CROSS_M2) continue;
+          const was = through.get(other.id) ?? { ticks: 0, deepest: 0 };
+          through.set(other.id, { ticks: was.ticks + 1, deepest: Math.max(was.deepest, area) });
+        }
+      };
+      const resting = () => t.where === "table" && t.asleep && t.data.path !== true && !("goN" in t.data) && t.data.letGo !== true;
+      for (let i = 0; i < 900 && !resting(); i++) tick();
+      const first: Flat = [t.p[0], t.p[2]];
+      for (let i = 0; i < Math.ceil(config.shop.returnSeconds * clock.tickHz) + 60; i++) tick();
+      for (let i = 0; i < 900 && !resting(); i++) tick();
+      const named = [...through.entries()].map(([id, x]) => `${id} on ${x.ticks} ticks, ${(x.deepest * 1e6).toFixed(1)} mm2 of outline shared at the most`);
+      const r = read(`${t.id} let go at rest over clear felt at (${mm(at![0])}, ${mm(at![1])}) mm, outside the line, read on each of ${ticks} ticks from the let-go: it first lay at rest at (${mm(first[0])}, ${mm(first[1])}) mm and lies at ${where(t)}; on a path ${slidTicks} ticks, ${mm(slid)} mm along the felt; its greatest step in one tick ${mm(most)} mm (tick ${mostAt} after the let-go; the world's place); in the outline of another thing on the table at a height they share: ${named.length ? named.join("; ") : "none"}`, n);
+      expect(slid, "how far it slid on its path, metres (else this row reads nothing)").toBeGreaterThan(0.05);
+      expect(Math.max(...cornersOf(t)), "its farthest corner from the middle at the end, metres").toBeLessThanOrEqual(LINE.radius + 1e-9);
+      expect(most, "its greatest step in one tick, metres").toBeLessThanOrEqual(0.06);
+      expect(named, "things on the table it slid through").toEqual([]);
+      owed(r);
+    });
   });
 });
