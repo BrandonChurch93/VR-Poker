@@ -1,0 +1,72 @@
+rough_brow_normal.bars.txt: THE BARS OF THE TRIAL "rough brow normal" (lead's brief of 7:03 AM MT Dec 9, item 6:
+"rough normal map's paler patch between the eyes: bars first, ONE trial as own commit on rough file"; his B5167 (3)).
+Written by /root/vince_head_second on Dec 9, 2026 before any tool of the trial exists, before any make, and before
+any still of rough's brow has been drawn or looked at by me.
+
+WHAT IS KNOWN WHEN THIS IS WRITTEN, with its label.
+  MEASURED by the first builder (print normal_map_patch.65e215c0.rough.pair_x_against_pair_n.print.txt, commit
+    6480b9b0, lead's B4998 (3)): the patch is that tool's own box between the eyes' nodes, |x + 0.0025| under 0.0279,
+    y -0.0300 to 0.0539, z over -0.0252: 287 points, 429 triangles with all three corners there, 24,859 texels (rim
+    of about 1.5) in x 19-812, y 59-560 of rough's 1024 normal picture; over them pair n's rough picture tilts the
+    normal 8.3 degrees at the median, 30.0 at the 90th in a hundred, over 10 degrees on 0.423; normalTexture scale 1.0.
+  STATED by the first builder (mail of 9:23 AM MT): his carried note reads "paler patch between the eyes on rough
+    (light: +35.6, +43.6, +38.4 Lum; normal off +9.7, +7.1, +6.4)"; the numbers are the light's owner's.
+  STATED by the light's owner (/root/world_light_m193, mail of 9:28 AM MT): the still, the boxes, what the three are
+    three of, how the normal picture was taken off and the script are all UNKNOWN to him now; "measure fresh".
+  UNKNOWN: whether the normal picture is the cause; whether the first builder's box holds the patch that was seen;
+    whether film shows it. So the first bar below is the cause's, and it is read before anything is made.
+
+THE MEASURE (fixed here; the same for every file it is read on).
+  Stills: the game's page as pipeline/mouth/proofb29.mjs draws it on my one tree (c697548f), --man Vince, preset
+    hand.before-draw, face rest, tier rough, the room's light as that tree gives it; the eye seat1 at 1280 x 720
+    (lead's B5066: this one decides) and, as a print without a bar, the close eye
+    (0.025355,1.210721,0.873585,-0.736934,1.219256,0.126761,13.3) at 1280 x 720. One draw at a time.
+  The files read: ON = pair n's rough file as it is (blob b8de1b3f). OFF = a copy of it in /tmp whose JSON has the
+    head material's normalTexture taken out and nothing else (never placed). TRIAL = the trial's rough file.
+  The px: from ONE painted draw per eye of a copy in /tmp of pair n's rough file whose colour picture is flat
+    (255,0,255) on the texels of the PATCH's triangles and flat (0,255,255) on the texels of the RING's triangles
+    (never placed). PATCH = the 429 triangles above. RING = the head mesh's triangles that are not of the patch and
+    have all three corners in the box widened by 0.0200 at both ends of x and of y (z bound the same). A px is of
+    the patch when in the painted still G is under 0.4 of the lesser of R and B; of the ring when R is under 0.4 of
+    the lesser of G and B; a px that has a neighbour (of its 8) not of its own kind is left out of both.
+  Lum = 0.2126 R + 0.7152 G + 0.0722 B of the still's own 8-bit values.
+  D(file) = mean Lum of the patch's px minus mean Lum of the ring's px, on that file's still, the same px for all.
+  SHARE = D(ON) - D(OFF): what the normal picture adds to the patch's paleness by this measure.
+
+WHAT THE ONE TRIAL CHANGES, AND NOTHING ELSE. In the rough file's normal picture (a PNG; its texels are written as
+  they are), the texels of the patch's triangles with the tool's rim: each texel's tilt is eased toward the flat
+  texel: its x and y (off 127.5, over 127.5) are multiplied by (1 - 0.70 w) and its z set so the length is 1.
+  w is 0 at the box's sides and rises by a smooth step (3t^2 - 2t^3) to 1 at 0.0080 inside the nearest of the
+  box's five sides (x both, y both, z back), read at each point and carried over each triangle by its three corners;
+  a rim texel takes its triangle's w carried outward, held to 0..1. No point, no normal or tangent of a point, no
+  other picture, no other material entry, no node changes. Film's file is not touched: film stays blob 72111dd2,
+  9,989,532 B (spare 10,468 B), no byte added. One step, one strength (0.70); there is no second form.
+
+THE BARS, each MET or NOT MET; none is reworded after its number is read.
+B0  THE CAUSE, read on pair n before anything is made: SHARE at seat1 1280 x 720 is 5.0 Lum or more.
+    NOT MET: nothing is made on the normal picture; the rows go to the lead (the paleness is not the normal
+    picture's by this measure) and this trial is closed unmade.
+B1  THE LOOK, seat1 1280 x 720: D(TRIAL) - D(OFF) is at most 0.50 of SHARE.
+B2  NOTHING ELSE IN THE FILE: against pair n's rough file, every accessor's bytes and every picture but the normal
+    picture are the same byte for byte; in the normal picture 0 texels differ outside the patch's texels (rim
+    counted in); the JSON differs in the pictures' byte counts and offsets alone.
+B3  NOTHING ELSE ON THE STILL, seat1 1280 x 720: px that are not of the patch and not within 3 px of a patch px
+    (before the leaving-out of edge px) and differ from ON's still by more than 2 in any channel: 0.
+B4  NO NEW RED: scratch/rr_dec8b/gate5.sh, alone, with pair n's film and the trial's rough, names no red row that
+    pair n's gate on the same tree does not name (its 13 reds: gate.pair_n.c697548f.reds.txt). The rows red on
+    pair n stay red by name; this trial is not their mend.
+B5  THE BLIND SHEET, through /root/sheet_clerk, one PNG at drawn size, cells by lot, one row the same cell twice:
+    ON beside TRIAL at seat1 and at the close eye, tier rough, face rest and the laugh's peak (C6.21, tick 60). The
+    trial is named only if neither reader names in a trial cell a fault that ON's cell lacks; and the readers are
+    asked, with no word of what was changed, whether a patch between the eyes is paler than the skin round it, and
+    in which cell.
+Printed with no bar: D and SHARE at the close eye; the Lum's standard deviation over the patch's px on ON, OFF and
+    TRIAL (how much of the furrows' shading stays); the same on pair n's film still through rough's px (said so:
+    film's own patch is not painted); the trial file's bytes against pair n's 3,539,896 B.
+
+ORDER (rule (e)): this file; the tool (one commit); its print on pair n's file, no draw (one commit): the patch's
+  and ring's triangle and texel counts, and the tilt over the patch's texels before and as the trial will write it;
+  then the draws of ON, OFF and the paint, one at a time, and B0's number to the lead before any make; then, if B0
+  is MET, the make on its own branch agent/head-vince-rough-brow-normal under
+  pipeline/heads/vince/tripo/trials/rough_brow_normal/; the gate alone; the sheet. Nothing is placed in
+  public/assets/men/ or tripo/built/ before the gate's rows and the readers' answers are with the lead (rule (i)).
