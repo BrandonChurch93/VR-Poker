@@ -194,17 +194,15 @@ describe("the askings left out of a draw check themselves (B3926)", () => {
 // It asks that in no draw of the night that is more than IN_ONE_DRAW_AT_MOST, that over the night it is no more
 // than BY_ITSELF_A_DRAW_AT_MOST a draw, and, so that it cannot pass on nothing counted, that it is over 0 on more
 // than DRAWS_WITH_AT_LEAST draws.
-// THE TWO NUMBERS (the lead's B4204): each is the mended tree's greatest on seeds 2, 1987 and 3, with no room over
-// it (the mean is written to three places, rounded up). MEASURED on scratch, Dec 8, 2026, film, the whole nights
-// (71,632 / 122,309 / 102,170 draws), seeds 2 / 1987 / 3:
-//   the most in one draw:  mended 111 / 111 / 110;        unmended 400 / 383 / 382.
-//   a draw over the night: mended 0.3602 / 0.3707 / 0.3701 (25,805 / 45,344 / 37,810 in all);
-//                          unmended 2.051 / 2.136 / 2.124 (146,897 / 261,244 / 217,053 in all).
-//   draws with more than 16: mended 1 / 1 / 1; unmended 2,643 / 4,785 / 4,065.
-// The row reads seed 2 alone; seeds 1987 and 3 were read on scratch and are not read by a row.
-// The one draw with more than 16 on the mended tree is the tick a sip cuts into his idle (tick 9,668 on seed 2,
-// 14,612 on seed 1987, 47,764 on seed 3): that draw calls the guard 110 or 111 times, each call building the
-// body once. That is not this row's and is not mended here; it is why the first number is 111 and not 11.
+// THE TWO NUMBERS (the lead's B4204, B4222): each is the mended tree's own count on seed 2, the seed this row
+// reads, with no room over it (the mean is written to three places, rounded up). MEASURED, Dec 8, 2026, film,
+// seed 2's whole night, 71,632 draws:
+//   the most in one draw:  mended 111;    unmended 400.
+//   a draw over the night: mended 0.3602 (25,805 in all); unmended 2.051 (146,897 in all).
+//   draws with more than 16: mended 1; unmended 2,643.
+// The one draw with more than 16 on the mended tree is the tick a sip cuts into his idle (tick 9,668): that draw
+// calls the guard 111 times, each call building the body once. That is not this row's and is not mended here; it
+// is why the first number is 111 and not 10, the next largest count of a draw.
 // SEEN FAILING, Dec 8, 2026:
 //   on the tree before the mend (the row's first commit, f2cd33c9, where it asked 0.5 a draw and nothing of one
 //     draw): 2.051 a draw (146,897 in 71,632 draws) against 0.5; red on a value, in 86.6 s of the row's 300 (the
@@ -215,7 +213,7 @@ describe("the askings left out of a draw check themselves (B3926)", () => {
 describe("the body's tree built by itself in a draw (B4187)", () => {
   const SEED = 2;
   const IN_ONE_DRAW_AT_MOST = 111;
-  const BY_ITSELF_A_DRAW_AT_MOST = 0.371;
+  const BY_ITSELF_A_DRAW_AT_MOST = 0.361;
   const DRAWS_WITH_AT_LEAST = 1_000;
   it(`film: on night.first seed ${SEED} the body's tree is built by itself no more than ${IN_ONE_DRAW_AT_MOST} times in one draw and ${BY_ITSELF_A_DRAW_AT_MOST} times a draw over the night`, async () => {
     const read = await readTheList();
