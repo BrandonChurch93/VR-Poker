@@ -1,0 +1,130 @@
+// B4334 (3): D2.r04 ("[one breath out through the nose] ...", Vince, kind: "cue", one beat at frame 11)
+// is a single-beat nose-exhale cue, NOT an open-mouth laugh. On m323 (seed 1987, tick 19695),
+// loadPerformance attached public/audio/opus/voice/D2.r04.json as perf.sound (readLaughSound), which set
+// laughSoundActive = true, discarded public/faces/D2.r04.json's own curves, held Vince's open-mouth
+// laugh (mouthSmile 1.00, jawOpen ~0.50, mouthLowerDown ~0.50) across all nine tiles, and drove
+// laughSoundAt's 5.2 Hz headPitch shake (three lifts ~192 ms apart, first lift ~39 ms before the mark).
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { config } from "../src/core/config";
+import { faceAt } from "../src/faces/face";
+import { readLaughSound } from "../src/faces/laugh-sound";
+import { readPerformance } from "../src/faces/performance";
+import type { FaceWorld } from "../src/faces/types";
+import { readManifest } from "../src/sound/manifest";
+import { loadPerformance } from "../src/faces/store";
+
+const RAD_TO_DEG = 180 / Math.PI;
+
+function worldForD2r04(startTick: number, endTick: number): FaceWorld {
+  return {
+    tick: startTick,
+    seed: 1987,
+    men: {
+      Sal: { action: "idle", actionSince: 0, lookAt: "Vince", lineId: null, lineSince: 0, temper: 0, tells: [] },
+      Vince: {
+        action: "laugh",
+        actionSince: startTick + 1,
+        actionUntil: startTick + 97,
+        lookAt: "You",
+        lineId: "D2.r04",
+        lineSince: startTick,
+        temper: 0,
+        tells: [],
+      },
+      Donnie: { action: "idle", actionSince: 0, lookAt: "Vince", lineId: null, lineSince: 0, temper: 0, tells: [] },
+    },
+    talk: {
+      speaking: [
+        {
+          id: 1,
+          lineId: "D2.r04",
+          speaker: "Vince",
+          startTick,
+          endTick,
+          cutTick: null,
+        },
+      ],
+    },
+  } as unknown as FaceWorld;
+}
+
+describe("B4334 (3): Vince D2.r04 nose-exhale cue is not played as an open-mouth laugh", () => {
+  it("does not attach laughSound to D2.r04 and keeps its single-beat mouth and head pitch", async () => {
+    const { manifest } = readManifest(JSON.parse(readFileSync("public/audio/manifest.json", "utf8")));
+    const origFetch = globalThis.fetch;
+    globalThis.fetch = (async (input: RequestInfo | URL) => {
+      const url = String(input);
+      const rel = url.startsWith("/") ? url.slice(1) : url;
+      const body = readFileSync(`public/${rel}`, "utf8");
+      return new Response(body, { status: 200, headers: { "content-type": "application/json" } });
+    }) as typeof fetch;
+
+    let perf;
+    try {
+      perf = await loadPerformance("/faces", "D2.r04", { manifest, set: "first" });
+    } finally {
+      globalThis.fetch = origFetch;
+    }
+
+    expect(perf).not.toBeNull();
+    // 1. D2.r04 is a nose-exhale cue, not a laugh: loadPerformance must not attach laughSound.
+    expect(perf!.sound).toBeUndefined();
+
+    // 2. Even with body.laugh active (Vince's reactive laugh action), D2.r04 must follow its own
+    // single-beat performance rather than standing open-mouthed with Vince's laugh mix or 5.2 Hz pitch shake.
+    const startTick = 19695;
+    const endTick = 19739;
+    const world = worldForD2r04(startTick, endTick);
+
+    let maxJaw = 0;
+    let maxSmile = 0;
+    let maxLowerDown = 0;
+    let maxPitchAbsDeg = 0;
+    let jawAtMark = 0;
+    let funnelAtMark = 0;
+    let maxJawLate = 0;
+
+    for (let t = startTick; t < endTick; t++) {
+      const f = faceAt({
+        man: "Vince",
+        world,
+        tick: t,
+        config,
+        performance: perf,
+        body: { laugh: { since: startTick + 1, until: startTick + 97, open: 0.25 } },
+      });
+      const jaw = f.shapes.jawOpen ?? 0;
+      const smile = Math.max(f.shapes.mouthSmileLeft ?? 0, f.shapes.mouthSmileRight ?? 0);
+      const lower = Math.max(f.shapes.mouthLowerDownLeft ?? 0, f.shapes.mouthLowerDownRight ?? 0);
+      const pitchDeg = Math.abs(f.head.pitch * RAD_TO_DEG);
+      if (jaw > maxJaw) maxJaw = jaw;
+      if (smile > maxSmile) maxSmile = smile;
+      if (lower > maxLowerDown) maxLowerDown = lower;
+      if (pitchDeg > maxPitchAbsDeg) maxPitchAbsDeg = pitchDeg;
+      if (t === startTick + 11) {
+        jawAtMark = jaw;
+        funnelAtMark = f.shapes.mouthFunnel ?? 0;
+      }
+      if (t >= startTick + 24) {
+        if (jaw > maxJawLate) maxJawLate = jaw;
+      }
+    }
+
+    expect(maxJaw).toBeLessThanOrEqual(0.12);
+    expect(maxSmile).toBeLessThanOrEqual(0.2);
+    expect(maxLowerDown).toBeLessThanOrEqual(0.15);
+    expect(jawAtMark).toBeGreaterThan(0.03);
+    expect(funnelAtMark).toBeGreaterThan(0.08);
+    expect(maxJawLate).toBeLessThanOrEqual(0.02);
+    expect(maxPitchAbsDeg).toBeLessThan(1.5);
+  });
+
+  it("sanity: raw D2.r04 sidecar currently parses as a LaughSound (confirming the cause)", () => {
+    const rawSidecar = JSON.parse(readFileSync("public/audio/opus/voice/D2.r04.json", "utf8"));
+    const perf = readPerformance(JSON.parse(readFileSync("public/faces/D2.r04.json", "utf8")));
+    expect(perf).not.toBeNull();
+    expect(rawSidecar.kind).toBe("cue");
+    expect(readLaughSound(rawSidecar)).not.toBeNull();
+  });
+});

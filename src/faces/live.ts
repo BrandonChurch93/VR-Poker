@@ -8,7 +8,7 @@ import { createRandom, valueAt } from "../core/random";
 import type { Vec3 } from "../core/world";
 import type { ManName } from "../game/events";
 import { MEN } from "./names";
-import { LAUGH_TAIL_EASE_SECONDS, laughSoundAt, wordlessLaughAt, wordlessStartOf, type LaughSound, type WordlessStart } from "./laugh-sound";
+import { BREATH_EXHALE_ROW_IDS, LAUGH_TAIL_EASE_SECONDS, laughSoundAt, wordlessLaughAt, wordlessStartOf, type LaughSound, type WordlessStart } from "./laugh-sound";
 import type { Accent, AppliedLook, BodyFace, FaceWorld, HeadNumbers, Performance, Seat, Turn } from "./types";
 
 /** A mix of shapes: a value for each shape name it moves. */
@@ -1103,7 +1103,12 @@ export const addsAt = (
   const tailTicks = Math.ceil(LAUGH_TAIL_EASE_SECONDS * c.clock.tickHz);
   const soundLaughRow = laughSound
     ? world.talk.speaking.find(
-        (l) => l.speaker === man && l.cutTick === null && l.startTick <= tick && tick <= l.endTick + tailTicks,
+        (l) =>
+          l.speaker === man &&
+          l.cutTick === null &&
+          !BREATH_EXHALE_ROW_IDS.has(l.lineId) &&
+          l.startTick <= tick &&
+          tick <= l.endTick + tailTicks,
       )
     : undefined;
   if (soundLaughRow && laughSound) {
