@@ -1,0 +1,62 @@
+{
+ "what": "The row of the upper lip's red at rest: bars U1 to U4 of scratch/upper_lip_red_rest.bars.txt (in force by the lead's B5358 (4) and B5365 (1)), both tiers. Red (exit 1) while a number is on the wrong side of its bar.  The still: the page's lit still at rest from seat1, ONE draw a tier, nothing beside it (lips_line_rest.py's own still):   node pipeline/mouth/proofb29.mjs --man Vince --tiers <tier> --faces rest --views cam --preset hand.before-draw        --cam 0,1.25,0.898,-0.859,1.23,0,70 --w 1280 --h 720 --head <vince-head.<tier>.glb> --out <folder> The reader is lips_rest_outline.py, beside this file, byte for byte as it stood on scratch (its recipe was written before any px was read); this tool runs it as  lips_rest_outline.py <still> <tier> 624 363 369  and judges two of its printed lines. It changes no recipe and reads no px itself. U1: of the 28 columns free of the stick (x 624..651) the columns with no upper lip read are no more than 4 (the copy: 0; the 4     is the lead's allowance with no measured basis beyond the copy's 0, B5358). U2: the middle value of the upper lip's px high over those 28 columns is no less than 2.0 and no more than 4.0. U3: of the 11 middle columns (x 637..647) the columns with no upper lip read are no more than 2 (the copy: 0; the 2 is the     lead's allowance, as U1's) and their middle value is no less than 1.0. U4: the lower lip's middle value over the 28 columns is 1.0 and its greatest no more than 9. U5 is lips_line_rest.py's to read on the same two stills; U6 to U10 are other tools'. Written at 2:21:02 PM MT, Dec 9, 2026, after the bars (88113c80); the placed pair's numbers by lips_rest_outline.py were read before the bars and are said in them. No picture inside references/approved/ is ever named to it.",
+ "commit": "7b3191f6",
+ "changes": "the made pair of means (a): COLOR_0 (255,204,204) on the whole set, film fd91f019, rough ce369312 +changes",
+ "rows": {
+  "film": {
+   "still": {
+    "sha256": "bea189d6bf4ecaa57777f311fa53f5a15c26460757d6740df613b8ccddc4a0b1",
+    "bytes": 1246543
+   },
+   "theLinesRowY": 366,
+   "U1_columnsWithNoUpperLipOfThe28": 6,
+   "U1_bar": "no more than 4 (the lead's allowance, B5358)",
+   "U1": "NOT MET",
+   "U2_upperLipsMiddlePxHighOverThe28": 3.0,
+   "U2_bar": "no less than 2.0 and no more than 4.0",
+   "U2": "MET",
+   "U3_columnsWithNoUpperLipOfThe11Middle": 4,
+   "U3_middlePxHighOverThe11Middle": 2.0,
+   "U3_bar": "no more than 2 (the lead's allowance, B5358) and no less than 1.0",
+   "U3": "NOT MET",
+   "U4_lowerLipsMiddlePxHighOverThe28": 1.5,
+   "U4_lowerLipsGreatestOverThe28": 9,
+   "U4_bar": "1.0 and no more than 9",
+   "U4": "NOT MET",
+   "upperLipLeastAndGreatestOverThe28_noBar": [
+    0,
+    4
+   ]
+  },
+  "rough": {
+   "still": {
+    "sha256": "eee1c5701f4ad0b7b84a673eba6de4c6f5506ced29aff556c5734c503144d0ef",
+    "bytes": 1296811
+   },
+   "theLinesRowY": 365,
+   "U1_columnsWithNoUpperLipOfThe28": 1,
+   "U1_bar": "no more than 4 (the lead's allowance, B5358)",
+   "U1": "MET",
+   "U2_upperLipsMiddlePxHighOverThe28": 3.0,
+   "U2_bar": "no less than 2.0 and no more than 4.0",
+   "U2": "MET",
+   "U3_columnsWithNoUpperLipOfThe11Middle": 1,
+   "U3_middlePxHighOverThe11Middle": 2.0,
+   "U3_bar": "no more than 2 (the lead's allowance, B5358) and no less than 1.0",
+   "U3": "MET",
+   "U4_lowerLipsMiddlePxHighOverThe28": 1.0,
+   "U4_lowerLipsGreatestOverThe28": 9,
+   "U4_bar": "1.0 and no more than 9",
+   "U4": "MET",
+   "upperLipLeastAndGreatestOverThe28_noBar": [
+    0,
+    4
+   ]
+  }
+ },
+ "notMet": [
+  "film U1",
+  "film U3",
+  "film U4"
+ ]
+}
