@@ -15,10 +15,11 @@
 // by him from a read of src/sound/player.ts). How it sounds: UNKNOWN.
 //
 // THE ACT. A size from 0 to 1 by the body's whole step (the puppet's step: the body moves on its own steps alone,
-// the lead's B2864): one step up, the top on the step nearest the sound's pulse, three steps down. At 15 steps a
-// second: half its size 67 ms before the top, the top, then 0.6, 0.3 and 0.1 of it, and nothing after: under way
-// from about 100 ms to 430 ms after the row's first tick, where the sound is over half its top from about 95 ms to
-// 280 ms. The drawer lays on that size (Vince's built/man.ts and, for his drawn head's sum, src/scenes/men/headsum.ts: the same numbers):
+// the lead's B2864). TRIAL (the lead's B4677, Dec 8, 2026): nothing before the pulse's tick, the top on the first
+// body step at or after it, then 0.3 and 0.08 of it on the two steps after, and nothing from the third. At 15 steps
+// a second the pulse of 165 ms lies in the row's tenth tick; the top is drawn on that tick or up to 3 ticks after.
+// (Before the trial: one step up at half its size, the top on the step nearest the pulse, then 0.6, 0.3 and 0.1.)
+// The drawer lays on that size (Vince's built/man.ts and, for his drawn head's sum, src/scenes/men/headsum.ts: the same numbers):
 //   the chest sinks by BREATH_ACT_CHEST_M (what hangs over it goes with it: the arms and the head, as with his
 //   idle breath), and the head dips by BREATH_ACT_DIP_RAD on top of the face's own pitch (the neck takes its share).
 // The two sizes are STATED choices of the men's builder inside the lead's bars (5 mm, 10 mm); how they read from the
@@ -34,18 +35,31 @@ export const BREATH_ROWS: Readonly<Record<string, { pulseMs: number }>> = {
 
 /** The chest's rise at the act's top, metres (under 0: it sinks as he breathes out). */
 export const BREATH_ACT_CHEST_M = -0.008;
-/** The head's pitch at the act's top on top of the face's own, radians (over 0: the face points lower). */
-export const BREATH_ACT_DIP_RAD = 0.1;
-/** The act's size by the body's steps, from the step before its top. */
-export const BREATH_ACT_SHAPE: readonly number[] = [0.5, 1, 0.6, 0.3, 0.1];
+/**
+ * The head's pitch at the act's top on top of the face's own, radians (over 0: the face points lower).
+ * TRIAL (the lead's B4677 (a), Dec 8, 2026: "the head drops at most 1.5 times the chest"): 0.02, was 0.1 on the
+ * middle size. MEASURED on the middle size as it stood (tests/men.breathshape.test.ts, Dec 8, 11:05 PM MT): with the
+ * chest 8.00 mm lower a point 200 mm before the head stood 25.35 mm lower (3.17 times), 17.35 mm of it the dip's.
+ */
+export const BREATH_ACT_DIP_RAD = 0.02;
+/**
+ * The act's size by the body's steps, from the step of its top.
+ * TRIAL (B4677 (b), (c)): nothing before the top (was half the size one step before it), and back sooner: 0.3 and
+ * 0.08 of it on the two steps after, nothing from the third (was 0.6, 0.3, 0.1). A STATED choice inside the bars.
+ */
+export const BREATH_ACT_SHAPE: readonly number[] = [1, 0.3, 0.08];
 
 /** True: the row is a breath. */
 export const isBreathRow = (lineId: string | null | undefined): boolean => !!lineId && Object.prototype.hasOwnProperty.call(BREATH_ROWS, lineId);
 
-/** The first tick of the body's step the act's top is drawn on, for a row begun on `lineSince`: the step nearest the sound's pulse. Null: the row is no breath. */
+/**
+ * The first tick of the body's step the act's top is drawn on, for a row begun on `lineSince`. Null: the row is no breath.
+ * TRIAL (B4677 (b): "nothing of the dip before the pulse's tick"): the first step at or after the tick the sound's
+ * pulse lies in (was the step nearest the pulse, which can lie before it).
+ */
 export const breathActTopTick = (lineId: string | null | undefined, lineSince: number, k: number, tickHz: number): number | null => {
   if (!isBreathRow(lineId) || !Number.isFinite(lineSince) || !(k > 0) || !(tickHz > 0)) return null;
-  return Math.round((lineSince + (BREATH_ROWS[lineId!]!.pulseMs * tickHz) / 1000) / k) * k;
+  return Math.ceil((lineSince + Math.floor((BREATH_ROWS[lineId!]!.pulseMs * tickHz) / 1000)) / k) * k;
 };
 
 /** The act's size on `tick`, 0 to 1, read on the body's step the tick lies in; 0: none (he says no breath row, or the tick is outside its pulse). */
@@ -54,7 +68,7 @@ export const breathActAt = (lineId: string | null | undefined, lineSince: number
   if (top === null) return 0;
   const T = Math.floor(tick / k) * k;
   if (T < lineSince) return 0;
-  const i = (T - top) / k + 1;
+  const i = (T - top) / k;
   return i >= 0 && i < BREATH_ACT_SHAPE.length ? BREATH_ACT_SHAPE[i]! : 0;
 };
 
