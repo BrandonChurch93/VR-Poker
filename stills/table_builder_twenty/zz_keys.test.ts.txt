@@ -1,0 +1,34 @@
+// A reading tool of table_builder_twenty's, no bar: where the keys lie in whole nights, the world alone, and
+// every tick their state changes (in a hand, on a way, at rest somewhere else).
+import { it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { readTheList } from "../src/sound/testing/listread";
+import type { Thing } from "../src/core/world";
+
+it("keys", { timeout: 600_000 }, async () => {
+  await readTheList();
+  for (const seed of String(process.env.ZZ_SEEDS ?? "2,1987,5").split(",").map(Number)) {
+    const n = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+    const world = n.engine.world;
+    const out: string[] = [];
+    let was = "", ticks = 0, restFrom = -1;
+    const rests = new Map<string, number>();
+    for (let i = 0; i < 400000 && !world.game.over; i++) {
+      n.engine.step(1);
+      ticks++;
+      for (const h of world.game.happenings as { kind: string }[]) if (h.kind.startsWith("keys_") || h.kind === "pot_pushed" && world.tick > 50100 && world.tick < 52500) out.push(`  tick ${world.tick}: HAPPENING ${JSON.stringify(h).slice(0, 200)}`);
+      const k = (world.things.list as Thing[]).find((t) => t && (t.kind === "keys" || t.id === "keys"));
+      if (!k) { if (was !== "none") { out.push(`  tick ${world.tick}: no keys in the world`); was = "none"; } continue;
+      }
+      const moving = k.heldBy !== null || k.where !== "table" || k.data?.path === true;
+      const at = `(${k.p.map((x) => (x * 1000).toFixed(1)).join(", ")})`;
+      const state = moving ? `moving: where ${k.where}, held by ${String(k.heldBy)}, path ${k.data?.path === true}` : `at rest ${at}, owner ${String(k.owner)}`;
+      if (!moving) rests.set(at, (rests.get(at) ?? 0) + 1);
+      if (state !== was) {
+        out.push(`  tick ${world.tick}: ${state}${moving ? `, at ${at}` : ""}; data ${JSON.stringify(Object.fromEntries(Object.entries(k.data ?? {}).filter(([key]) => !key.startsWith("from") && !key.startsWith("path"))))}`.slice(0, 420));
+        was = state;
+      }
+    }
+    console.log(`KEYS seed ${seed}: ${ticks} ticks; changes of state ${out.length}; places at rest (ticks there): ${[...rests.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([p, c]) => `${p} ${c}`).join("; ")}\n${out.slice(0, 40).join("\n")}${out.length > 40 ? `\n  ... ${out.length - 40} more` : ""}`);
+  }
+});

@@ -1,0 +1,46 @@
+B5371 (4) and (5), two reads by table_builder_twenty. Tree e7f5dc47e7924beb1ebb36baf521b3757c7fcd5a, 0 changes.
+Headset: UNKNOWN. No bar here; reads only; no build.
+
+A. THE KEYS (MEASURED, the world alone, whole nights, tests/zz_keys.test.ts, 1 passed, 1 min 7 s and 54.5 s)
+seed 2    71,632 ticks: at rest at (-390.0, 744.0, 200.0) mm, owner You, on all 71,632 ticks. 0 moves.
+seed 1987 122,309 ticks: at rest at (-390.0, 744.0, 200.0) mm, owner You, on all 122,309 ticks. 0 moves.
+seed 5    97,740 ticks:
+  ticks 1 to 50,121      at rest at (-390.0, 744.0, 200.0) mm, owner You (50,121 ticks)
+  tick 49,714 (hand 9)   the game's happening keys_offered, holdSeconds 20
+  tick 50,120            the game's happening keys_staked (the night is autoplay: the made-up player staked them)
+  tick 50,122            the keys on a path, where air, held by nobody, to toX 0, toZ 0, spot "pot"
+  tick 50,164            at rest at (0.0, 744.0, 0.0) mm, owner null
+  ticks 50,210 / 50,300 / 50,742   keys_matched by Donnie, Vince, Sal, 5 stacks each
+  tick 53,709            keys_won, 15 stacks (the pot pushed to You)
+  ticks 50,164 to 97,740 at rest at (0.0, 744.0, 0.0) mm, owner null: 47,577 ticks, to the night's end.
+    After keys_won the keys do not move again.
+WHO PUT THEM THERE (STATED, from the code): the table itself. src/scenes/table/index.ts lines 174 to 177: on
+  keys_staked, if nobody holds the keys and they are not past the player's line, toPot(things, keys, tick, clock).
+  The place is the pot's middle (0, 0). In src/scenes/table no line names keys_won or keys_lost (rg: the one
+  keys_ happening named there is keys_staked), so nothing sends them home when the player wins them back.
+  src/game/game.ts line 902 sets hasKeys true on keys_won.
+THE WADS IN THEM (MEASURED, from /tmp/wadnight.s5.e7f5dc47.raw.txt): 50 wad rows name the keys (47 going, 3 riding);
+  50 of 50 first move at tick 50,232 or later, 0 before tick 50,164. By push: Sal's pot 18, Donnie's ante 9,
+  Vince's ante 9, Donnie's bet 7, Donnie's call 4, Vince's pot 3.
+  Seed 1987 (keys at home all night): 4 going (Vince's top_up at tick 93,681, deepest 1.77 mm) and 1 riding (0.15 mm).
+NOT READ: whether stacks at rest in the pot lie in the keys' box from tick 50,164 on; a night where the keys are lost.
+
+B. WHY ALL OF THE POT GOES ON ONE TICK (STATED from the code; the ticks MEASURED from the two raw prints)
+MEASURED: seed 2, 34 pieces stamped "Sal's pot" (the pot to You; index.ts line 52 names the dealer for the
+  player's seat): first printed with a stamp on tick 15,662; 34 of 34 "steps alone"; 34 of 34 first off their
+  place on tick 15,666. Seed 1987, 36 pieces "Donnie's pot": stamped by tick 62,751; 36 of 36 "steps alone";
+  36 of 36 first off their place on tick 62,753.
+The code:
+  1. money.ts line 312: startPath(piece, ..., { delayTicks: k * 3, by: { ...by, nth: k, of: 0 } }).
+     cards.ts startPath: the WORLD's path starts at pathT0 = tick + delay, so in the world piece k starts 3 k ticks on.
+  2. handsteps.ts stampMove: the stamp's mvFirst is the tick of the call for every piece alike; nth is kept as mvNth.
+  3. handsteps.ts stampMen (lines 406 to 438): a pot is a NAMED move. When the man is not doing the pot's action,
+     the stamp waits waitTicks (60 / 15 = 4 ticks) and is then written with mvKnown = that tick and mvAlone = true,
+     on one tick for every piece of the list.
+  4. onmove.ts stepsOnMove (line 30): with mvAlone no giver is asked; the piece is drawn by aloneSteps(move, mvKnown).
+     handsteps.ts aloneSteps (line 456): cutAt = known, touch and let go never. placeOnMove (line 296): the piece
+     stands until the cut and goes alone from the cut. Neither aloneSteps nor placeOnMove reads nth, mvOf or pathT0.
+  So: the 3 ticks apart are in the world's path and in the count handed to a giver's steps; the drawn way of a
+  piece that goes alone starts from mvKnown, which is one tick for the whole pot.
+NOT READ: how far the drawn place is from the world's place on those ticks; which pots of a night go by a hand's
+  steps and which alone.
