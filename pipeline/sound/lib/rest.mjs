@@ -799,6 +799,12 @@ export const b4173Guard = (rows, unit, planned, { list = null, sent = null, miss
   if (open) return no(`${open}: its last take is not measured yet (scene --rest ${open} --b4173 --measure).`);
   if (row.sound === "a hum" && !R.humCheck) return no(`${unit.key} is a hum, a kind of its own: none is bought before the check holds the rule of the kind, seen red on three takes that are no hum (the lead's mail B4173 (5)).`);
   if (row.sound === "a hum" && !(Number(row.seconds) > 0)) return no(`${unit.key} is a hum and its row has no length written (\`seconds\` in the list): the rule of the kind reads the whole inside the row's length, so the take could only miss. It is not bought until the lead gives the length (the lead's mail B4173 (5)).`);
+  // The lead's mail B4243 (b), Dec 8, 2026: "If it reads 3 notes or more, it ships as F1.15 in a commit of its own and
+  // F1.40 is bought, one call. If under 3: no further call of a hum". A row of the list that names another in `after`
+  // is not bought until that row has a take of this ruling that passed its checks.
+  const passedOf = (id) => mineOf(id).some((r) => says(r) === "passed");
+  const waitsOn = (id) => { const o = list.byId?.[id]?.after; return o && !passedOf(o) ? o : null; };
+  if (waitsOn(unit.key)) return no(`${unit.key} is bought only after ${waitsOn(unit.key)} has a take that passed its checks, and it has none: no call (the lead's mail B4243 (b), Dec 8, 2026).`);
   const good = goodOf(unit.key);
   const mine = mineOf(unit.key);
   if (mine.some((r) => says(r) === "passed")) return no(`${unit.key} has a take of ${R.tag} that passed its checks: it is not bought again (${R.rule}).`);
@@ -812,7 +818,8 @@ export const b4173Guard = (rows, unit, planned, { list = null, sent = null, miss
   } else {
     // The lead's mail B4192 (a): "The two hums (F1.15, F1.40) wait for (5)'s rule in the check." A hum that may not
     // be bought yet does not hold the other rows' takes again.
-    const waits = (id) => list.byId?.[id]?.sound === "a hum" && (!R.humCheck || !(Number(list.byId[id].seconds) > 0));
+    // B4243 (b): nor does a row that waits on another row's take.
+    const waits = (id) => (list.byId?.[id]?.sound === "a hum" && (!R.humCheck || !(Number(list.byId[id].seconds) > 0))) || Boolean(waitsOn(id));
     const unbought = ids.find((id) => !mineOf(id).length && !waits(id));
     if (unbought) return no(`${unit.key}: every row is bought once before any take again, and ${unbought} has no take of ${R.tag} yet (${R.rule}).`);
     const before = ids.slice(0, at).find((id) => { const m = mineOf(id); return m.length === 1 && says(m[0]) === "not passed"; });

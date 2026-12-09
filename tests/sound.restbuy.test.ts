@@ -114,7 +114,7 @@ describe("scene --rest: the lines without a voice, before any call", () => {
         continue;
       }
       expect(r.out, id).toContain(`characters): "${row.sentAs}"`);
-      expect(r.out, id).toMatch(/the guard \([^)]*\): (open: "[^"]*on B4173 \(3\) and \(4\), under the cap at 25999|closed: [^\n]*B41(73|55|17))/);
+      expect(r.out, id).toMatch(/the guard \([^)]*\): (open: "[^"]*on B4173 \(3\) and \(4\), under the cap at 25999|closed: [^\n]*B4(173|155|117|243))/);
       expect([0, 7], id).toContain(r.code);
       const again = run("--rest", id, "--b4173", "--miss", "the wordless check named it stop-start", "--plan");
       expect(again.out, id).toContain(`characters): "${row.again}"`);

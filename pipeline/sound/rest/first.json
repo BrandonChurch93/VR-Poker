@@ -253,7 +253,9 @@
    "sound": "a hum",
    "ordered": "the lead's mail B4173 (2), Dec 8, 2026: the first string is the string to send, `again` the one take again",
    "seconds": 4.0,
-   "secondsBy": "STATED by the lead, mail B4214 (B), Dec 8, 2026: \"F1.40: 4.00 s, my number (no act fits it; it is the length of Sal's middle shuffle clip).\" MEASURED: the script gives the row no length (\"humming along with the radio\") and no action of Donnie's names it; sal.action.shuffle.1 is 60 steps at 15 a second, 4.000 s (src/scenes/sal/built/seconds.json), the middle of Sal's three by length"
+   "secondsBy": "STATED by the lead, mail B4214 (B), Dec 8, 2026: \"F1.40: 4.00 s, my number (no act fits it; it is the length of Sal's middle shuffle clip).\" MEASURED: the script gives the row no length (\"humming along with the radio\") and no action of Donnie's names it; sal.action.shuffle.1 is 60 steps at 15 a second, 4.000 s (src/scenes/sal/built/seconds.json), the middle of Sal's three by length",
+   "after": "F1.15",
+   "afterBy": "STATED by the lead, mail B4243 (b), Dec 8, 2026: \"One call more for F1.15 with the second string, [idle] Hmmhmmhmm., by the guard's road. If it reads 3 notes or more, it ships as F1.15 in a commit of its own and F1.40 is bought, one call. If under 3: no further call of a hum; both takes kept, none shipped\". The guard buys no take of this row until F1.15 has a take that passed its checks (lib/rest.mjs, b4173Guard)"
   }
  ],
  "held_why": "The lead's mail B597 (3), Dec 5, 2026, 3:49 AM MT: F1.01, F1.02 and F1.17 are not bought. The script's cue rows D1.r01, D1.r03 and D2.r04 name them as their sound (`sound_id` in script/lines.json) and each has a file on this branch, made inside its scene; none of the three reads as separate bursts with pauses (MEASURED, pipeline/sound/HANDOVER.md). The faces speak those three ids. A row here is bought only if the lead says so.",

@@ -1022,6 +1022,39 @@ describe("a wordless row bought alone by the rule: the list's rows in its order,
     // with the kind's check named, the hum is a row as any other and is bought once first
     expect(b4173Guard(b, unit("F1.05"), 6, { list, sent: "[low] Hmhmhm.", miss: "line (d)", rule: hum }).why).toContain("every row is bought once");
   });
+  // The lead's mail B4243 (b), Dec 8, 2026: "One call more for F1.15 with the second string, [idle] Hmmhmmhmm., by the
+  // guard's road. If it reads 3 notes or more, it ships as F1.15 in a commit of its own and F1.40 is bought, one call.
+  // If under 3: no further call of a hum; both takes kept, none shipped".
+  it("a hum that waits on another hum: F1.40 is not bought until F1.15 has a take that passed, and does not hold F1.15's take again (B4243 (b))", () => {
+    const f140 = { sentAs: "[cheerful] Hmmhmmhmmhmm.", again: "[easy] Hmmhmmhmmhmm.", sound: "a hum", seconds: 4 as number | null };
+    const two = { rows: [...list.rows, "F1.40"], byId: { ...list.byId, "F1.40": { ...f140, after: "F1.15" } } };
+    const a = bought(old, "F1.05", 8, 7, tail("F1.05.take1.fifth", true), b4173Guard(old, unit("F1.05"), 8, { list: two, sent: "[chuckles] Hmhm." }).note);
+    const b = bought(a, "F1.06", 6, 6, tail("F1.06.take1", true), b4173Guard(a, unit("F1.06"), 6, { list: two, sent: "[pained] Ugh." }).note);
+    const c = bought(b, "F1.15", 10, 9, tail("F1.15.take1", false), b4173Guard(b, unit("F1.15"), 10, { list: two, sent: "[tuneless] Hmmhmmhmm.", rule: hum }).note);
+    // F1.15's first take missed: F1.40 is refused, and it does not close F1.15's take again
+    expect(b4173Guard(c, unit("F1.40"), 11, { list: two, sent: f140.sentAs, rule: hum }).why).toContain("B4243 (b)");
+    const g = b4173Guard(c, unit("F1.15"), 8, { list: two, sent: "[idle] Hmmhmmhmm.", miss: "the hum rule: 2 notes, under 3", rule: hum });
+    expect(g.ok, g.why).toBe(true);
+    expect(g.note).toContain("call 2 of at most 2");
+    // the take again a miss too: no further call of a hum
+    const d = bought(c, "F1.15", 8, 7, tail(g.stem!, false), g.note);
+    expect(b4173Guard(d, unit("F1.40"), 11, { list: two, sent: f140.sentAs, rule: hum }).why).toContain("B4243 (b)");
+    expect(b4173Guard(d, unit("F1.15"), 8, { list: two, sent: "[idle] Hmmhmmhmm.", miss: "the hum rule", rule: hum }).why).toContain("third call");
+    // the take again passed: F1.40 is open with its first string
+    const e = bought(c, "F1.15", 8, 7, tail(g.stem!, true), g.note);
+    const g40 = b4173Guard(e, unit("F1.40"), 11, { list: two, sent: f140.sentAs, rule: hum });
+    expect(g40.ok, g40.why).toBe(true);
+    expect(g40.stem).toBe("F1.40.take1");
+    // a row that names no other waits on none: B4173 (3) as before, every row once before any take again
+    const plain = { ...two, byId: { ...two.byId, "F1.40": f140 } };
+    expect(b4173Guard(c, unit("F1.15"), 8, { list: plain, sent: "[idle] Hmmhmmhmm.", miss: "the hum rule", rule: hum }).why).toContain("every row is bought once");
+    // the list itself names it
+    const file = JSON.parse(readFileSync(join(root, "pipeline/sound/rest/first.json"), "utf8")) as { rows: { id: string; after?: string; afterBy?: string }[] };
+    const row = file.rows.find((r) => r.id === "F1.40")!;
+    expect(row.after).toBe("F1.15");
+    expect(row.afterBy).toContain("B4243 (b)");
+    expect(file.rows.filter((r) => r.after).map((r) => r.id)).toEqual(["F1.40"]);
+  });
   it("a row's sixth take is read as its other later takes are: by the plan's state, by the take that is cut, and by the name of its file", () => {
     const rows = [
       ["F1.05.take1", `${REST9.reason}: take 1 of 1`],
