@@ -1,0 +1,3 @@
+start memory 7161 disk 3294 4:20:17 PM
+tree bcbbbe7cec31e2bd19432646fd0917d77837c39b film 1b847a62; differs: ?? tests/zz.corner6.scratch.test.ts  4:20:20 PM
+vitest exit 0:       Tests  1 passed (1) 4:20:26 PM
