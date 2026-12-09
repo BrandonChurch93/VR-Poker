@@ -93,10 +93,12 @@ describe("body laugh on the face (B534 / B538)", () => {
       const end = sample(until);
 
       // Mouth opens in pulses: peaks > dips > rest
-      expect(p1.shapes.jawOpen).toBeGreaterThan(d1.shapes.jawOpen!);
-      expect(p2.shapes.jawOpen).toBeGreaterThan(d1.shapes.jawOpen!);
-      expect(p2.shapes.jawOpen).toBeGreaterThan(d2.shapes.jawOpen!);
-      expect(p3.shapes.jawOpen).toBeGreaterThan(d2.shapes.jawOpen!);
+      // B4383 (1) / B4405 (b): Donnie holds jawOpen 0.60 across the laugh and pulses mouthLowerDown (+0.60).
+      const pulseShape = man === "Donnie" ? "mouthLowerDownLeft" : "jawOpen";
+      expect(p1.shapes[pulseShape]).toBeGreaterThan(d1.shapes[pulseShape]!);
+      expect(p2.shapes[pulseShape]).toBeGreaterThan(d1.shapes[pulseShape]!);
+      expect(p2.shapes[pulseShape]).toBeGreaterThan(d2.shapes[pulseShape]!);
+      expect(p3.shapes[pulseShape]).toBeGreaterThan(d2.shapes[pulseShape]!);
       expect(rest.shapes.jawOpen).toBeCloseTo(end.shapes.jawOpen!, 5);
       expect(p2.shapes.jawOpen).toBeGreaterThan(rest.shapes.jawOpen! + 0.05);
 
