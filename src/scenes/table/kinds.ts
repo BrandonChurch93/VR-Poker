@@ -119,15 +119,17 @@ export const plainRadius = (kind: Kind): number => Math.min(kind.size[0], kind.s
  * the darts' alone (the lead's B4843 (1)): a dart's box is 12 mm across and the dart is drawn 22 mm across at its
  * flights, so side by side in one turn the drawn darts are 1 mm apart when their middles are 23 mm apart: 11 mm
  * from box to box (tests/table.dartflights). The dice keep SERVE.besideM.
+ * `drawnAcrossM`: how broad one thing of the order is drawn, where that is more than its box: the order's
+ * outline, by which its place is chosen, is as wide as the things as drawn (the darts: 22 mm, so 68 mm).
  */
-export const BOUGHT: Record<string, { kind: string; count: number; besideM?: number }> = {
+export const BOUGHT: Record<string, { kind: string; count: number; besideM?: number; drawnAcrossM?: number }> = {
   lighter: { kind: "lighter", count: 1 },
   whiskey_bottle: { kind: "whiskey_bottle", count: 1 },
   glass: { kind: "glass", count: 1 },
   beer: { kind: "beer_bottle", count: 1 },
   dice: { kind: "die", count: 2 },
   peanuts: { kind: "peanut_bowl", count: 1 },
-  darts: { kind: "dart", count: 3, besideM: 0.011 },
+  darts: { kind: "dart", count: 3, besideM: 0.011, drawnAcrossM: 0.022 },
   ball: { kind: "ball", count: 1 },
   quarters: { kind: "quarters", count: 1 },
   camera: { kind: "camera", count: 1 },

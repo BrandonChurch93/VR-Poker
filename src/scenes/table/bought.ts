@@ -237,7 +237,8 @@ export const orderKind = (item: string): Kind | null => {
   const kind = kindOf(row.kind);
   const count = Math.max(1, Math.floor(row.count));
   if (count === 1) return kind;
-  return { ...kind, shape: "box", size: [count * kind.size[0] + (count - 1) * besideOf(item), kind.size[1], kind.size[2]] };
+  // From the first thing's middle to the last's, and half a thing as it is drawn at either end.
+  return { ...kind, shape: "box", size: [(count - 1) * (kind.size[0] + besideOf(item)) + (row.drawnAcrossM ?? kind.size[0]), kind.size[1], kind.size[2]] };
 };
 /** How far apart, box to box, the things of one order are laid: the order's own where BOUGHT names it (the darts), else SERVE.besideM. */
 export const besideOf = (item: string): number => BOUGHT[item]?.besideM ?? SERVE.besideM;
