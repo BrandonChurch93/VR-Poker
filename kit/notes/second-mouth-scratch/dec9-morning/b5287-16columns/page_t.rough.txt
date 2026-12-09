@@ -1,0 +1,281 @@
+tree 9419bc99652ca1848d08708e9c4416d6c3bff0d8 donnie film 1b847a62d9b9 rough 78d986d3935c sal film a461f884fc73 rough b59581fc60e6
+
+ RUN  v4.1.12 /tmp/wtJ
+
+stdout | tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > rough: no dark px stands between his lip's edge and the tops of his upper teeth (the copy of F3: 0; reader ka7 on sheet m110 counts 199 to 510)
+[mouthpage] rough eye: his face's front, -0.0431, 1.25, 0.8563: the seat's eye turned 2.8 degrees about the aim onto his head's forward line, his look left on the seat's eye; the seat's numbers beside: printed with each row, no bar
+Donnie rough, the page's still (the tree's own head), laugh's peak, close: upper row 125 columns, x 775 to 899, outline 2266 px (5 meshes drawn with paint alone, 17 shapes set); the dark over the tooth tops 111 px in 71 columns, the tallest run 3 px (px under lum 70 right above the first px of the tooth at lum 90 or more; bar 0); above the outline's own top 113 px. Beside it, reader ka7 on sheet m110: rough 510, 416, 398; film 275, 199, 212; the copy 0
+[mouthpage] rough the dark over the tooth tops by parts, no bar (B3627 (4)): of the 111 px, by the parts' picture: skin 111; 0 of them inside the outline's own column run; as lit and with the paint alone (mean Lum): skin 64.2 and 154.6; right above each dark run stands: skin 71
+[mouthpage] rough beside, from the seat's eye, no bar: the dark over the tooth tops 138 px in 79 of 125 columns, the tallest run 19 px
+
+stdout | tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > rough: no column inside his upper row (the 6 at each end left out) is lit under 0.8 of the row's median on the page's still (B3108 (ii), the page's count of the slits between his teeth)
+Donnie rough, the page's still (the tree's own head), laugh's peak, close: the page's count of the slits: 0 columns of 125 lit under 0.8 of the row's median (none, counted from the box's left edge at x 642); under 0.7: 0; the row's light 0.817 of white as a mean, 0.838 as the columns' median; bar 0
+[mouthpage] rough beside, from the seat's eye, no bar: 0 columns of 125 lit under 0.8 of the row's median (none)
+
+stdout | tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > rough: the end bands of his upper row are no lighter against its middle third than the copy's (0.84 at the picture's left, 0.72 at its right; reader ka7 on sheet m110; their builder's proposal, the lead's to set)
+Donnie rough, the page's still (the tree's own head), laugh's peak, close: the ends of his upper row (21 columns at each end against the middle third): light, lum of 255, left 198.6, right 189.7, middle 214.6: 0.925 and 0.884 of the middle (bars 0.84 and 0.72, the copy's 133 and 114 against 158); no bar: the bands' height in px, left 15.9, right 17.8, middle 19.4 (the copy's first tooth about 9 px by the same reader)
+[mouthpage] rough beside, from the seat's eye, no bar: the ends' light 0.926 and 0.862 of the middle's
+
+stdout | tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > rough: the lower edge of his upper row runs level for no more px than the copy's (14 px; reader mo2 on sheet m122 counts 37 px in every column of the lot; B3141)
+[mouthpage] rough outline: the teeth_upper draw in flat white, 2266 px in 125 columns
+[mouthpage] rough by the node outline, the rows' own: outline 2266 px in 125 columns; level run 38 px; ends' height 0.820 and 0.918; outer 8 in 100 0.737 and 0.881; fall 0.729 and 0.671; row's light 208.3; dark over the tops 111 px in 71 columns; slits 0 columns; ends' light 0.925 and 0.884
+[mouthpage] rough inside on the tree's own head, no bar (B3304 (1)): 619 px of the box stand at exactly 0, 0, 0 as lit; the same px with the paint alone are a mean 1.7, 0.5, 0.6 of 255, 601 of them at exactly 0, 0, 0 there too; as a share (B3314 (4)): the dark inside (the px under Lum 70 that hang together with the px straight under the row's middle column) is 4114 px, 1 of them at exactly 0, 0, 0: 0.000; by the parts' own draws the black px are none of his head's draws 601, tongue 1, skin 17, and they stand on x 35 to 319, y 142 to 217 of the box (320 x 218; the row on x 133 to 257); the whole dark inside is hollow 3215, tongue 524, another draw of his head 71, skin 304, its median colour as lit 56, 21, 17 (readers on the copy's inside: 56, 18, 17)
+[mouthpage] rough lower edge on the tree's own head: longest level run 38 px (x 180 to 217, y 109), 3 low points, 125 columns
+[mouthpage] rough lower edge by column on the tree's own head, no bar (B4301 (4): which px make a low point): from x 133, the last tooth px's y in each column: 86 100 100 101 101 101 101 101 101 101 101 102 102 102 102 103 103 103 103 103 103 103 103 104 105 105 105 105 105 104 104 104 104 104 105 105 105 105 105 105 106 106 106 106 106 106 108 109 109 109 109 109 109 109 109 109 109 109 109 109 109 109 109 109 109 109 109 109 109 109 109 109 109 109 109 109 109 109 109 109 109 109 109 109 109 108 106 106 106 106 106 106 105 105 105 105 105 104 104 104 104 105 105 105 105 104 104 103 103 103 103 103 103 103 103 103 101 101 101 101 101 101 101 101 100
+[mouthpage] rough beside, from the seat's eye, no bar: the longest level run 38 px; the rows' own: outline 2266 px in 125 columns; level run 38 px; ends' height 0.839 and 0.912; outer 8 in 100 0.782 and 0.876; fall 0.732 and 0.629; row's light 208.3; dark over the tops 138 px in 79 columns; slits 0 columns; ends' light 0.926 and 0.862
+
+stdout | tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > rough: the end bands of his upper row stand no taller against its middle third than the copy's (0.61 at the picture's left, 0.76 at its right; B3197's addition; their builder's read of the copy, the lead's to set)
+[mouthpage] rough ends' height on the tree's own head: left 15.9 px, right 17.8 px, middle 19.4 px: 0.82 and 0.918 of the middle (bars 0.61 and 0.76), 21 columns a band; no bar: the outermost 10 columns (8 in 100 of the row) 14.3 and 17.1 px: 0.74 and 0.88 of the middle (the lead's aim for the trial 0.45 to 0.55, B3215 (4)(a); the copy by their builder's read 0.39 and 0.64 to 0.65)
+[mouthpage] rough beside, from the seat's eye, no bar: the ends' height 0.839 and 0.912 of the middle's
+
+stdout | tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > rough: over the last 20 px into each corner the light of his upper row falls as far as the copy's (the outermost 5 columns over the 5 that stand 20 px further in: 0.78 at the picture's left, 0.75 at its right; B3197's addition; their builder's read of the copy, the lead's to set)
+[mouthpage] rough fall into the corners on the tree's own head: light, lum of 255, left 158.4 over 217.2, right 144.7 over 215.8: 0.729 and 0.671 (bars 0.78 and 0.75); no bar: the outer columns' height over the inner ones' 0.72 and 0.89 (12.6 over 17.6 px, 16.8 over 18.8 px; the copy 0.44 to 0.45 and 0.49 to 0.53)
+[mouthpage] rough beside, from the seat's eye, no bar: the fall into the corners 0.732 and 0.629
+
+stdout | tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > rough: his upper row as lit stands at the copy's light, no lighter and not far darker (a mean Lum of 140 to 155 over the row's outline; readers ka7 and tz4 on sheets m140 and m145; B3215 (4)(b), B3270 (2))
+[mouthpage] rough row's light on the tree's own head: as lit a mean Lum of 208.3 over 2266 px (bars 140 to 155); no bar: the same px with the paint alone 196.3, the lit over the paint 1.06
+[mouthpage] rough beside, from the seat's eye, no bar: the row's light as lit a mean Lum of 208.3 over 2266 px
+[mouthpage] rough teeth over lip on the tree's own head, no bar on this tier (the row of B3747 (2) is film's): 1.344 (teeth 210.1, lip 156.4; the lip's top at y 155, under a run of teeth-coloured px in 7 of the 7 middle columns; the crease at y 180; the parts' picture in those columns from the lip's top down the crease's reach: code 7: 385 px at 239,219,219)
+
+stdout | tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > rough: the outermost 8 in 100 of his upper row's columns at each end stand within 0.06 of the copy's height against its middle third (0.39 at the picture's left, 0.64 at its right; B3270 (3)(a))
+[mouthpage] rough outer 8 in 100 on the tree's own head: the outermost 10 columns 14.3 and 17.1 px against the middle's 19.4 px: 0.737 and 0.881 (the copy 0.39 and 0.64, within 0.06)
+[mouthpage] rough beside, from the seat's eye, no bar: the outer 8 in 100 0.782 and 0.876 of the middle's height
+
+stdout | tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > rough: the lower edge of his upper row has 6 to 8 low points, a tooth's tip between two notches each (the copy 7 by this rule, 6 by reader mo2's; B3270 (5), B3292 (1))
+[mouthpage] rough notches on the tree's own head: 3 low points along the lower edge (x 157 to 161 at y 105; x 180 to 217 at y 109; x 234 to 237 at y 105; the row stands on x 133 to 257; bars 6 to 8)
+[mouthpage] rough beside, from the seat's eye, no bar: 3 low points (x 151 to 155 at y 105; x 173 to 210 at y 109; x 227 to 232 at y 105; the row stands on x 129 to 253)
+
+stdout | tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > rough: inside his upper row (the outermost 8 in 100 of its columns at each end left out) its lower edge has no step of 3 px or more and no low point of 4 columns or fewer, a tip hanging as a point (the copy: 0 and 0; B3292 (2))
+[mouthpage] rough steps and points on the tree's own head: inside the row (the outermost 10 columns at each end left out) 0 steps of 3 px or more; 1 low points of 4 columns or fewer (x 234 to 237 at y 105); the copy 0 and 0; no bar: the largest step of the whole edge 14 px
+[mouthpage] rough beside, from the seat's eye, no bar: 0 steps of 3 px or more, 0 low points of 4 columns or fewer
+
+stdout | tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > rough: his upper row as lit thins toward its ends as the copy's does: the mean height of a tenth of its columns at each end over the middle tenth stands within 0.06 of the copy's 0.443 at the picture's left and 0.697 at its right (B3304, B3314 (5); the within is their builder's proposal, the lead's to set)
+[mouthpage] rough taper on the tree's own head: the row as lit on x 134 to 256, a tenth 12 columns: left 15.7 px, right 16.8 px, middle 18.6 px: 0.844 and 0.903 (the copy 7.4 and 11.7 px over 16.8 px: 0.443 and 0.697, within 0.06); no bar: the end columns 15 and 16 px (the copy 2 and 8 px)
+[mouthpage] rough beside, from the seat's eye, no bar: the taper 0.88 and 0.918, the row as lit on x 130 to 252
+
+stdout | tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > rough: the dark between each end of his upper row and his mouth's corner, as a share of the mouth's width, stands within 0.04 of the copy's 0.097 at the picture's left and 0.168 at its right, and his row's width within 0.04 of the copy's 0.735 of the mouth's (B3270 (3)(b), B3292 (3), B3314 (1) and (2))
+[mouthpage] rough corners on the tree's own head: the row as lit (Lum over 100, green over 0.7 of red, 2206 px) stands on x 134 to 256, 123 px (the node's outline on x 133 to 257); the dark (Lum under 70) outward of its ends 14 and 25 px of a mouth of 162 px: 0.086 and 0.154 (bars 0.097 and 0.168, each within 0.04; the copy 15.5 and 27 px of 160.5); the row 0.759 of the mouth (the copy 118 of 160.5 px: 0.735, within 0.04); no bar: the gaps by the dark cut, left and right: 14 and 16 px at 60, 14 and 25 px at 70, 15 and 26 px at 80; the copy 14.5 and 0 px at 60, 15.5 and 27 at 70, 16.5 and 30.5 at 80
+[mouthpage] rough beside, from the seat's eye, no bar: the dark at the corners 0.097 and 0.11 of a mouth of 155 px, the row 0.794 of it
+
+stdout | tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > rough: no px the outline of his upper row takes stands outside his head's draws (a px the same in the outline picture and in that picture with his upper teeth black as well is lit by no tooth; B3495 (3))
+[mouthpage] rough outline's px outside his head on the tree's own head: 0 px in 0 columns, of an outline of 2266 px in 125 columns on x 133 to 257 (bar 0; each channel within 8 between the outline picture and the same picture with his upper teeth black); no bar: the outline leaves out 264 px over the cut in 23 other pieces of the box, 0 of them lit by an upper tooth
+[mouthpage] rough beside, from the seat's eye, no bar: the outline's px outside his head 0 px in 0 columns, of 2266 px in 125 columns on x 129 to 253; left out 299 px in 32 pieces, 0 of them lit by an upper tooth
+
+ ×  browser  tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > rough: no dark px stands between his lip's edge and the tops of his upper teeth (the copy of F3: 0; reader ka7 on sheet m110 counts 199 to 510) 58580ms
+   → dark px over the tooth tops in 71 of 125 columns, the tallest run 3 px: expected 111 to be less than or equal to 0
+ ✓  browser  tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > rough: no column inside his upper row (the 6 at each end left out) is lit under 0.8 of the row's median on the page's still (B3108 (ii), the page's count of the slits between his teeth) 3ms
+ ×  browser  tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > rough: the end bands of his upper row are no lighter against its middle third than the copy's (0.84 at the picture's left, 0.72 at its right; reader ka7 on sheet m110; their builder's proposal, the lead's to set) 5ms
+   → the end bands stand at 0.925 (left) and 0.884 (right) of the middle's light: expected { left: false, right: false } to deeply equal { left: true, right: true }
+ ×  browser  tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > rough: the lower edge of his upper row runs level for no more px than the copy's (14 px; reader mo2 on sheet m122 counts 37 px in every column of the lot; B3141) 1ms
+   → the lower edge runs level for 38 px from x 180 at y 109, with 3 low points along the row: expected 38 to be less than or equal to 14
+ ×  browser  tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > rough: the end bands of his upper row stand no taller against its middle third than the copy's (0.61 at the picture's left, 0.76 at its right; B3197's addition; their builder's read of the copy, the lead's to set) 1ms
+   → the end bands stand 0.82 (left) and 0.918 (right) of the middle's height: expected { left: false, right: false } to deeply equal { left: true, right: true }
+ ✓  browser  tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > rough: over the last 20 px into each corner the light of his upper row falls as far as the copy's (the outermost 5 columns over the 5 that stand 20 px further in: 0.78 at the picture's left, 0.75 at its right; B3197's addition; their builder's read of the copy, the lead's to set) 1ms
+ ×  browser  tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > rough: his upper row as lit stands at the copy's light, no lighter and not far darker (a mean Lum of 140 to 155 over the row's outline; readers ka7 and tz4 on sheets m140 and m145; B3215 (4)(b), B3270 (2)) 2ms
+   → the upper row as lit stands at a mean Lum of 208.3 (its paint alone 196.3): expected { lit: 208.3, notLighter: false, …(1) } to deeply equal { lit: 208.3, notLighter: true, …(1) }
+ ×  browser  tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > rough: the outermost 8 in 100 of his upper row's columns at each end stand within 0.06 of the copy's height against its middle third (0.39 at the picture's left, 0.64 at its right; B3270 (3)(a)) 2ms
+   → the outermost 8 in 100 stand 0.737 (left) and 0.881 (right) of the middle's height: expected { left: false, right: false } to deeply equal { left: true, right: true }
+ ×  browser  tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > rough: the lower edge of his upper row has 6 to 8 low points, a tooth's tip between two notches each (the copy 7 by this rule, 6 by reader mo2's; B3270 (5), B3292 (1)) 1ms
+   → the lower edge has 3 low points: x 157 to 161 at y 105; x 180 to 217 at y 109; x 234 to 237 at y 105: expected { lowPoints: 3, enough: false, …(1) } to deeply equal { lowPoints: 3, enough: true, …(1) }
+ ×  browser  tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > rough: inside his upper row (the outermost 8 in 100 of its columns at each end left out) its lower edge has no step of 3 px or more and no low point of 4 columns or fewer, a tip hanging as a point (the copy: 0 and 0; B3292 (2)) 1ms
+   → steps: none; points: x 234 to 237 at y 105: expected { steps: +0, points: 1 } to deeply equal { steps: +0, points: +0 }
+ ×  browser  tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > rough: his upper row as lit thins toward its ends as the copy's does: the mean height of a tenth of its columns at each end over the middle tenth stands within 0.06 of the copy's 0.443 at the picture's left and 0.697 at its right (B3304, B3314 (5); the within is their builder's proposal, the lead's to set) 1ms
+   → the end tenths stand 0.844 (left) and 0.903 (right) of the middle tenth's height: expected { left: false, right: false } to deeply equal { left: true, right: true }
+ ✓  browser  tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > rough: the dark between each end of his upper row and his mouth's corner, as a share of the mouth's width, stands within 0.04 of the copy's 0.097 at the picture's left and 0.168 at its right, and his row's width within 0.04 of the copy's 0.735 of the mouth's (B3270 (3)(b), B3292 (3), B3314 (1) and (2)) 1ms
+ ✓  browser  tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > rough: no px the outline of his upper row takes stands outside his head's draws (a px the same in the outline picture and in that picture with his upper teeth black as well is lit by no tooth; B3495 (3)) 3ms
+ ↓  browser  tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > film: no dark px stands between his lip's edge and the tops of his upper teeth (the copy of F3: 0; reader ka7 on sheet m110 counts 199 to 510)
+ ↓  browser  tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > film: the reading with no bar (B3108 (ii), until a reader sees slits on film) of the columns inside his upper row (the 6 at each end left out) lit under 0.8 of the row's median on the page's still
+ ↓  browser  tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > film: the end bands of his upper row are no lighter against its middle third than the copy's (0.84 at the picture's left, 0.72 at its right; reader ka7 on sheet m110; their builder's proposal, the lead's to set)
+ ↓  browser  tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > film: the lower edge of his upper row runs level for no more px than the copy's (14 px; reader mo2 on sheet m122 counts 37 px in every column of the lot; B3141)
+ ↓  browser  tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > film: the end bands of his upper row stand no taller against its middle third than the copy's (0.61 at the picture's left, 0.76 at its right; B3197's addition; their builder's read of the copy, the lead's to set)
+ ↓  browser  tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > film: over the last 20 px into each corner the light of his upper row falls as far as the copy's (the outermost 5 columns over the 5 that stand 20 px further in: 0.78 at the picture's left, 0.75 at its right; B3197's addition; their builder's read of the copy, the lead's to set)
+ ↓  browser  tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > film: his upper teeth as lit stand over the top band of his lower lip as the copy's do: the mean Lum (0.299 R + 0.587 G + 0.114 B, the readers' weights) over the teeth_upper node's outline, over the mean Lum of the lip's top band (the middle fifth of the opening's width, round(0.05 W) rows high, from the third row under the lower teeth's last row: the band readers w1, tz4, mo2 and x1 took on sheets m371 and m372), within 0.05 of the copy's 0.986 read by the same boxes with the copy's teeth found by their colour (pipeline/mouth/teethlip.py's second rule; B4766 (1)(a), the lead; a GUARD row, never seen red: B4788 (3); by the page's weights the copy reads 1.017, printed beside as data, no bar; the row this one is split from asked 1.163 within 0.05 by the lip's deeper box)
+ ↓  browser  tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > film: his lower lip's light falls from its top band to its box as the copy's does: the mean Lum (the readers' weights) of the lip's top band over the mean Lum of the lip's box (the middle fifth of the opening's width, the middle 0.7 of the lip's height from its top to its crease: the box of the row this one is split from), within 0.05 of the copy's 1.18 (B4766 (1)(b), the lead: the lip is the head's skin and the head's light, not the mouth's; named to Donnie's head; by the page's weights the copy reads 1.183, no bar; the history of this row is TEETH_OVER_LIP_OLD_TITLE above)
+ ↓  browser  tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > film: the outermost 8 in 100 of his upper row's columns at each end stand within 0.06 of the copy's height against its middle third (0.39 at the picture's left, 0.64 at its right; B3270 (3)(a))
+ ↓  browser  tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > film: the lower edge of his upper row has 6 to 8 low points, a tooth's tip between two notches each (the copy 7 by this rule, 6 by reader mo2's; B3270 (5), B3292 (1))
+ ↓  browser  tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > film: inside his upper row (the outermost 8 in 100 of its columns at each end left out) its lower edge has no step of 3 px or more and no low point of 4 columns or fewer, a tip hanging as a point (the copy: 0 and 0; B3292 (2))
+ ↓  browser  tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > film: his upper row as lit thins toward its ends as the copy's does: the mean height of a tenth of its columns at each end over the middle tenth stands within 0.06 of the copy's 0.443 at the picture's left and 0.697 at its right (B3304, B3314 (5); the within is their builder's proposal, the lead's to set)
+ ↓  browser  tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > film: the dark between each end of his upper row and his mouth's corner, as a share of the mouth's width, stands within 0.04 of the copy's 0.097 at the picture's left and 0.168 at its right, and his row's width within 0.04 of the copy's 0.735 of the mouth's (B3270 (3)(b), B3292 (3), B3314 (1) and (2))
+ ↓  browser  tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > film: no px the outline of his upper row takes stands outside his head's draws (a px the same in the outline picture and in that picture with his upper teeth black as well is lit by no tooth; B3495 (3))
+stdout | tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's mouth at his laugh's hold, close from the seat's eye (jawOpen 0.6, the upper lip's lift 0.22; 1600 x 900 at 26.3 degrees; B4443) > rough, the hold: no px under Lum 40 of the mouth's piece stands in the box at either corner of his mouth (10 x 6 px from the lip loop's corner point; bar 0, Donnie's second's pit row)
+[mouthhold] rough, the tree's own head, the hold, the corner at the picture's right: loop point 2850 at px 909.9, 531.1, box x 904 to 913, y 530 to 535; px by the parts' picture: skin 60; under Lum 40: skin 8; dark px of the mouth's piece 0 (mean Lum 0); the box's least Lum 1.1
+[mouthhold] rough, the tree's own head, the hold, the corner at the picture's left: loop point 2808 at px 759, 547, box x 756 to 765, y 546 to 551; px by the parts' picture: hollow 18, skin 42; under Lum 40: hollow 18; dark px of the mouth's piece 18 (mean Lum 31.7); the box's least Lum 31.5
+
+stdout | tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's mouth at his laugh's hold, close from the seat's eye (jawOpen 0.6, the upper lip's lift 0.22; 1600 x 900 at 26.3 degrees; B4443) > rough, the hold: the line above the tops of his upper teeth holds no px of the mouth's piece (the 4 px right above each tooth's top under Lum 40; bar 0; the line's px on his skin printed with no bar)
+[mouthhold] rough, the tree's own head, the hold, the line above the tooth tops: box x 739 to 930, y 506 to 606; 144 columns with a tooth's top, 6 with a line, 6 px; by the parts' picture: skin 6; of the mouth's piece 0
+
+ ×  browser  tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's mouth at his laugh's hold, close from the seat's eye (jawOpen 0.6, the upper lip's lift 0.22; 1600 x 900 at 26.3 degrees; B4443) > rough, the hold: no px under Lum 40 of the mouth's piece stands in the box at either corner of his mouth (10 x 6 px from the lip loop's corner point; bar 0, Donnie's second's pit row) 26286ms
+   → dark px of the mouth's piece in the boxes at the picture's right and left corners (none; hollow 18): expected [ +0, 18 ] to deeply equal [ +0, +0 ]
+ ✓  browser  tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's mouth at his laugh's hold, close from the seat's eye (jawOpen 0.6, the upper lip's lift 0.22; 1600 x 900 at 26.3 degrees; B4443) > rough, the hold: the line above the tops of his upper teeth holds no px of the mouth's piece (the 4 px right above each tooth's top under Lum 40; bar 0; the line's px on his skin printed with no bar) 1ms
+ ↓  browser  tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's mouth at his laugh's hold, close from the seat's eye (jawOpen 0.6, the upper lip's lift 0.22; 1600 x 900 at 26.3 degrees; B4443) > film, the hold: no px under Lum 40 of the mouth's piece stands in the box at either corner of his mouth (10 x 6 px from the lip loop's corner point; bar 0, Donnie's second's pit row)
+ ↓  browser  tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's mouth at his laugh's hold, close from the seat's eye (jawOpen 0.6, the upper lip's lift 0.22; 1600 x 900 at 26.3 degrees; B4443) > film, the hold: the line above the tops of his upper teeth holds no px of the mouth's piece (the 4 px right above each tooth's top under Lum 40; bar 0; the line's px on his skin printed with no bar)
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   browser  tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > rough: no dark px stands between his lip's edge and the tops of his upper teeth (the copy of F3: 0; reader ka7 on sheet m110 counts 199 to 510)
+AssertionError: dark px over the tooth tops in 71 of 125 columns, the tallest run 3 px: expected 111 to be less than or equal to 0
+ ❯ tests/world.donnie.mouthpage.test.ts:780:142
+    778|       expect(r.columns, "the picture holds his upper row").toBeGreater…
+    779|       expect(r.shapesSet, "the laugh's shapes were set on his head").t…
+    780|       expect(r.darkOverTops, `dark px over the tooth tops in ${r.darkC…
+       |                                                                                                                                              ^
+    781|     }, 480_000);
+    782|     it(tier === "rough"
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL   browser  tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > rough: the end bands of his upper row are no lighter against its middle third than the copy's (0.84 at the picture's left, 0.72 at its right; reader ka7 on sheet m110; their builder's proposal, the lead's to set)
+AssertionError: the end bands stand at 0.925 (left) and 0.884 (right) of the middle's light: expected { left: false, right: false } to deeply equal { left: true, right: true }
+
+- Expected
++ Received
+
+  {
+-   "left": true,
+-   "right": true,
++   "left": false,
++   "right": false,
+  }
+
+ ❯ tests/world.donnie.mouthpage.test.ts:798:173
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL   browser  tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > rough: the lower edge of his upper row runs level for no more px than the copy's (14 px; reader mo2 on sheet m122 counts 37 px in every column of the lot; B3141)
+AssertionError: the lower edge runs level for 38 px from x 180 at y 109, with 3 low points along the row: expected 38 to be less than or equal to 14
+ ❯ tests/world.donnie.mouthpage.test.ts:809:195
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL   browser  tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > rough: the end bands of his upper row stand no taller against its middle third than the copy's (0.61 at the picture's left, 0.76 at its right; B3197's addition; their builder's read of the copy, the lead's to set)
+AssertionError: the end bands stand 0.82 (left) and 0.918 (right) of the middle's height: expected { left: false, right: false } to deeply equal { left: true, right: true }
+
+- Expected
++ Received
+
+  {
+-   "left": true,
+-   "right": true,
++   "left": false,
++   "right": false,
+  }
+
+ ❯ tests/world.donnie.mouthpage.test.ts:818:169
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL   browser  tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > rough: his upper row as lit stands at the copy's light, no lighter and not far darker (a mean Lum of 140 to 155 over the row's outline; readers ka7 and tz4 on sheets m140 and m145; B3215 (4)(b), B3270 (2))
+AssertionError: the upper row as lit stands at a mean Lum of 208.3 (its paint alone 196.3): expected { lit: 208.3, notLighter: false, …(1) } to deeply equal { lit: 208.3, notLighter: true, …(1) }
+
+- Expected
++ Received
+
+  {
+    "lit": 208.3,
+    "notFarDarker": true,
+-   "notLighter": true,
++   "notLighter": false,
+  }
+
+ ❯ tests/world.donnie.mouthpage.test.ts:857:173
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL   browser  tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > rough: the outermost 8 in 100 of his upper row's columns at each end stand within 0.06 of the copy's height against its middle third (0.39 at the picture's left, 0.64 at its right; B3270 (3)(a))
+AssertionError: the outermost 8 in 100 stand 0.737 (left) and 0.881 (right) of the middle's height: expected { left: false, right: false } to deeply equal { left: true, right: true }
+
+- Expected
++ Received
+
+  {
+-   "left": true,
+-   "right": true,
++   "left": false,
++   "right": false,
+  }
+
+ ❯ tests/world.donnie.mouthpage.test.ts:866:244
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL   browser  tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > rough: the lower edge of his upper row has 6 to 8 low points, a tooth's tip between two notches each (the copy 7 by this rule, 6 by reader mo2's; B3270 (5), B3292 (1))
+AssertionError: the lower edge has 3 low points: x 157 to 161 at y 105; x 180 to 217 at y 109; x 234 to 237 at y 105: expected { lowPoints: 3, enough: false, …(1) } to deeply equal { lowPoints: 3, enough: true, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "enough": true,
++   "enough": false,
+    "lowPoints": 3,
+    "notTooMany": true,
+  }
+
+ ❯ tests/world.donnie.mouthpage.test.ts:874:209
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL   browser  tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > rough: inside his upper row (the outermost 8 in 100 of its columns at each end left out) its lower edge has no step of 3 px or more and no low point of 4 columns or fewer, a tip hanging as a point (the copy: 0 and 0; B3292 (2))
+AssertionError: steps: none; points: x 234 to 237 at y 105: expected { steps: +0, points: 1 } to deeply equal { steps: +0, points: +0 }
+
+- Expected
++ Received
+
+  {
+-   "points": 0,
++   "points": 1,
+    "steps": 0,
+  }
+
+ ❯ tests/world.donnie.mouthpage.test.ts:883:146
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL   browser  tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's upper teeth at his laugh's peak, close from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the seat is drawn; B3429 (2), B3495 (2)) (1600 x 900 at 26.3 degrees; B3074 (3), B3108) > rough: his upper row as lit thins toward its ends as the copy's does: the mean height of a tenth of its columns at each end over the middle tenth stands within 0.06 of the copy's 0.443 at the picture's left and 0.697 at its right (B3304, B3314 (5); the within is their builder's proposal, the lead's to set)
+AssertionError: the end tenths stand 0.844 (left) and 0.903 (right) of the middle tenth's height: expected { left: false, right: false } to deeply equal { left: true, right: true }
+
+- Expected
++ Received
+
+  {
+-   "left": true,
+-   "right": true,
++   "left": false,
++   "right": false,
+  }
+
+ ❯ tests/world.donnie.mouthpage.test.ts:893:222
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL   browser  tests/world.donnie.mouthpage.test.ts > the page's own counts on Donnie's mouth at his laugh's hold, close from the seat's eye (jawOpen 0.6, the upper lip's lift 0.22; 1600 x 900 at 26.3 degrees; B4443) > rough, the hold: no px under Lum 40 of the mouth's piece stands in the box at either corner of his mouth (10 x 6 px from the lip loop's corner point; bar 0, Donnie's second's pit row)
+AssertionError: dark px of the mouth's piece in the boxes at the picture's right and left corners (none; hollow 18): expected [ +0, 18 ] to deeply equal [ +0, +0 ]
+
+- Expected
++ Received
+
+  [
+    0,
+-   0,
++   18,
+  ]
+
+ ❯ tests/world.donnie.mouthpage.test.ts:1117:235
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  10 failed | 5 passed | 16 skipped (31)
+   Start at  20:58:58
+   Duration  85.73s (transform 137ms, setup 0ms, import 561ms, tests 84.89s, environment 0ms)
+

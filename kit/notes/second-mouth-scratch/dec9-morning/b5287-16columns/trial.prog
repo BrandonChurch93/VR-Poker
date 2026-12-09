@@ -1,0 +1,23 @@
+start 1:54:32 PM memory 7142 disk 3229 base bcbbbe7cec31e2bd19432646fd0917d77837c39b approved OK 15
+fit: 2 lines differ
+S 9f23c5abc99378be02b6a19d6b00832d1867b149 files 1
+build.sh exit 0 after 56 s
+donnie film: 1b847a62d9b9b9ce50b893218debac781aaa76a0521e8597c22513367f866e17 7732964 B
+donnie rough: 78d986d3935c994944495ca955ef107ba3d3a04f61a7c51847a02bee5c420d89 3489212 B
+bytes_record.py exit 0 after 57 s
+donnie film: in ecafd11e3a5d, the tool fit_mouth.py writes 1b847a62d9b9, the file in public/assets/men 1b847a62d9b9
+donnie rough: in 0ede6f9a0444, the tool fit_mouth.py writes 78d986d3935c, the file in public/assets/men 78d986d3935c
+donnie: from and readAt 708fd2123fe4a05a212e9d5a2f9f4d2c3c24ca4a, landed true; written to pipeline/mouth/built/bytes.json
+ M pipeline/mouth/built/bytes.json
+ M pipeline/mouth/built/donnie.rough.json
+ M public/assets/men/donnie-head.rough.glb
+made pipeline/mouth/built/bytes.json 1833 B 334034af89635cdd5ca0d2e7d53c9866a0cf4045377233d3cbe9c10783a9d9ef
+made pipeline/mouth/built/donnie.rough.json 12718 B b21baf36251be55c63a690d718a74ebe0580ee762a0c6133e8fc65e8c396aaa3
+made public/assets/men/donnie-head.rough.glb 3489212 B 78d986d3935c994944495ca955ef107ba3d3a04f61a7c51847a02bee5c420d89
+DONE wtJ 4afd7ee6e stray 0 1:56:30 PM
+T 9419bc99652ca1848d08708e9c4416d6c3bff0d8 parent 9f23c5abc files pipeline/mouth/built/bytes.json pipeline/mouth/built/donnie.rough.json pipeline/mouth/fit/donnie.json public/assets/men/donnie-head.rough.glb 
+ * [new branch]          9419bc99652ca1848d08708e9c4416d6c3bff0d8 -> scratch/mouth_builder_second-trial-onelight-rough-half
+rows: tree 9419bc99652ca1848d08708e9c4416d6c3bff0d8 film 1b847a62 rough 78d986d3; differs:  1:56:38 PM
+rows: vitest exit 1: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯    Duration  37.63s (transform 1:57:17 PM
+page base ⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯ | CAP ended after 97 s; wtJ 4afd7ee6e stray 0 1:58:55 PM
+page T ⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯ | CAP ended after 91 s; wtJ 4afd7ee6e stray 0 2:00:26 PM
