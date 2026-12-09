@@ -715,7 +715,7 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
     bakedUniforms.uBulb.value.set(lampNow.bulb[0], lampNow.bulb[1], lampNow.bulb[2]);
     const flareTip = flareTipOf(world);
     const flareLvl = flareTip ? flareLight(world.shop?.flare, safeTick + s) : 0;
-    bakedUniforms.uFlareLevel.value = flareLvl * FLARE_LOOK.lightStrength;
+    bakedUniforms.uFlareLevel.value = flareLvl * FLARE_LOOK.bakedStrength;
     if (flareTip) bakedUniforms.uFlarePos.value.set(flareTip[0], flareTip[1], flareTip[2]);
     lights.set(
       {
