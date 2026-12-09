@@ -1,0 +1,38 @@
+08:32:55 IN60 begins: the shop's level edge link's gate on 4385871d3680e553f37f3009217605b9d60180c7 (free 2263 MB)
+08:33:02 tsc on 4385871d3680e553f37f3009217605b9d60180c7 exit 0 (free 2256 MB)
+08:34:26 l_t43_446a on 4385871d3680e553f37f3009217605b9d60180c7 [unit tests/table.dealjoin.test.ts] exit 0:  Test Files 1 passed (1); Tests 5 passed (5); Duration 83.24s ;
+08:36:01 l_t43_446b on 4385871d3680e553f37f3009217605b9d60180c7 [unit tests/shop.economy-stress.test.ts] exit 0:  Test Files 1 passed (1); Tests 12 passed (12); Duration 93.34s ;
+08:37:21 l_t43_446c on 4385871d3680e553f37f3009217605b9d60180c7 [unit tests/hands.playthrough.test.ts] exit 0:  Test Files 1 passed (1); Tests 6 passed (6); Duration 79.61s ;
+08:48:22 l_t43_leveledge on 4385871d3680e553f37f3009217605b9d60180c7 [browser tests/shop.leveledge.browser.test.ts] exit 0:  Test Files 1 passed (1); Tests 16 passed (16); Duration 649.58s ;
+08:48:22 IN60 ends
+08:48:22 insert end
+08:48:28 tsc on 7c35cf9c29ad555cb4e4b15d3aea7002e241f2f0 exit 0 (free 2261 MB)
+08:49:57 l_wl_2617 on 7c35cf9c29ad555cb4e4b15d3aea7002e241f2f0 [browser tests/scene.sal.b2617-laugh-eye-opening.browser.test.ts] exit 0:  Test Files 1 passed (1); Tests 4 passed (4); Duration 88.01s ;
+08:50:07 insert begin (/tmp/n27_insert.run.1796831407)
+08:50:07 IN61 begins: the hunt for the mover of tests/table.loosesteps rough seed 2 (red off the list on af02f5e7 by the back reader): the file alone on the tip 9752b6f9, then on ce45fe8e (free 2260 MB)
+08:50:14 tsc on 9752b6f9c16fddd3660f38813a9534418361f074 exit 0 (free 2254 MB)
+08:54:05 l_t44_loose_z57 on 9752b6f9c16fddd3660f38813a9534418361f074 [unit tests/table.loosesteps.test.ts] exit 1:  Test Files 1 failed (1); Tests 1 failed (1); Duration 230.18s ;
+08:54:15 tsc on ce45fe8e27fffa90695959c2e96e2e76efb367b6 exit 0 (free 2247 MB)
+08:58:01 l_t44_loose_z74 on ce45fe8e27fffa90695959c2e96e2e76efb367b6 [unit tests/table.loosesteps.test.ts] exit 1:  Test Files 1 failed (1); Tests 1 failed (1); Duration 224.43s ;
+08:58:01 IN61 ends
+08:58:01 insert end
+08:58:09 tsc on 7c35cf9c29ad555cb4e4b15d3aea7002e241f2f0 exit 0 (free 2259 MB)
+09:00:39 l_wl_lls on 7c35cf9c29ad555cb4e4b15d3aea7002e241f2f0 [browser tests/scene.sal.lower-lip-step.browser.test.ts] exit 1:  Test Files 1 failed (1); Tests 1 failed (1); Duration 149.46s ;
+09:00:49 P87 ends
+09:00:49 P88 the light's 04ee3cfb (b5cf9163de05573cfb98d268e1048d85e079d2eb): tsc, his new browser file, face-lift, the eye whites, the mask
+09:00:49 insert begin (/tmp/n27_insert.run.1796832049)
+09:00:49 IN62 begins: tests/table.fansteps alone on the tip 9752b6f9, then the halving for the first red link of tests/table.loosesteps between ea8d3151 (green in the back reader's table whole, STATED) and 9752b6f9 (red, read 8:54 AM), 56 first-parent links (free 2259 MB)
+09:00:56 tsc on 9752b6f9c16fddd3660f38813a9534418361f074 exit 0 (free 2252 MB)
+09:06:23 l_t45_fan_z57 on 9752b6f9c16fddd3660f38813a9534418361f074 [unit tests/table.fansteps.test.ts] exit 1:  Test Files 1 failed (1); Tests 1 failed | 5 passed (6); Duration 326.43s ;
+09:06:23 halving list: 57 lines, line 1 9752b6f9 red, last line ea8d3151 green by the back reader
+09:06:30 tsc on 6a1c325aac7383367eca2a1f6578bf258951621d exit 0 (free 2245 MB)
+09:10:28 l_t45_bis_5 on 6a1c325aac7383367eca2a1f6578bf258951621d [unit tests/table.loosesteps.test.ts] exit 0:  Test Files 1 passed (1); Tests 1 passed (1); Duration 236.41s ;
+09:10:28 halving: line 5 6a1c325aac7383367eca2a1f6578bf258951621d exit 0; red at line 1, green at line 5
+09:10:35 tsc on 6ac6bfaec938bcbc2d1bb3b831b051cbff8b2fd9 exit 0 (free 2236 MB)
+09:14:25 l_t45_bis_3 on 6ac6bfaec938bcbc2d1bb3b831b051cbff8b2fd9 [unit tests/table.loosesteps.test.ts] exit 1:  Test Files 1 failed (1); Tests 1 failed (1); Duration 228.61s ;
+09:14:25 halving: line 3 6ac6bfaec938bcbc2d1bb3b831b051cbff8b2fd9 exit 1; red at line 3, green at line 5
+09:14:32 tsc on 19c93e1203d5b21fd9ea2b83de9c4e0044b2939c exit 0 (free 2237 MB)
+09:18:17 l_t45_bis_4 on 19c93e1203d5b21fd9ea2b83de9c4e0044b2939c [unit tests/table.loosesteps.test.ts] exit 1:  Test Files 1 failed (1); Tests 1 failed (1); Duration 223.97s ;
+09:18:17 halving: line 4 19c93e1203d5b21fd9ea2b83de9c4e0044b2939c exit 1; red at line 4, green at line 5
+09:18:17 IN62 halving ends: first red link 19c93e1203d5b21fd9ea2b83de9c4e0044b2939c (line 4), last green 6a1c325aac7383367eca2a1f6578bf258951621d (line 5)
+09:18:22 tsc on 6a1c325aac7383367eca2a1f6578bf258951621d exit 0 (free 2249 MB)

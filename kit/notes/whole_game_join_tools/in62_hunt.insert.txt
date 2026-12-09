@@ -1,0 +1,22 @@
+L=/tmp/n20_chain.log
+LAST=""
+stamp "IN62 begins: tests/table.fansteps alone on the tip 9752b6f9, then the halving for the first red link of tests/table.loosesteps between ea8d3151 (green in the back reader's table whole, STATED) and 9752b6f9 (red, read 8:54 AM), 56 first-parent links (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+step 9752b6f9c16fddd3660f38813a9534418361f074 l_t45_fan_z57 unit tests/table.fansteps.test.ts
+git rev-list --first-parent ea8d3151..9752b6f9c16fddd3660f38813a9534418361f074 > /tmp/bisL.txt
+git rev-parse ea8d3151 >> /tmp/bisL.txt
+stamp "halving list: $(wc -l < /tmp/bisL.txt) lines, line 1 $(sed -n 1p /tmp/bisL.txt | cut -c1-8) red, last line $(tail -1 /tmp/bisL.txt | cut -c1-8) green by the back reader"
+BLO=1
+BHI=$(wc -l < /tmp/bisL.txt)
+BM=5
+while [ $((BHI-BLO)) -gt 1 ]; do
+  BC=$(sed -n "${BM}p" /tmp/bisL.txt)
+  step $BC l_t45_bis_$BM unit tests/table.loosesteps.test.ts
+  BR=$rc
+  if [ $BR -eq 0 ]; then BHI=$BM; else BLO=$BM; fi
+  stamp "halving: line $BM $BC exit $BR; red at line $BLO, green at line $BHI"
+  BM=$(( (BLO+BHI)/2 ))
+done
+stamp "IN62 halving ends: first red link $(sed -n "${BLO}p" /tmp/bisL.txt) (line $BLO), last green $(sed -n "${BHI}p" /tmp/bisL.txt) (line $BHI)"
+step $(sed -n "${BHI}p" /tmp/bisL.txt) l_t45_fan_green unit tests/table.fansteps.test.ts
+step $(sed -n "${BLO}p" /tmp/bisL.txt) l_t45_fan_red unit tests/table.fansteps.test.ts
+stamp "IN62 ends"

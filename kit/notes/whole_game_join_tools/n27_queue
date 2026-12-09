@@ -1,0 +1,81 @@
+stamp "P28 Sal's wrist's lay 51255446 (a1ac4604, sip.ts): tsc, the record's two rows, its 5 unit importers, tests/scene.sal.sip-glass"
+step 512554467cfcc274b56011542495264eeb27418f l_w9_seat nights tests/world.hand.skin.seat
+sleep 10
+step 512554467cfcc274b56011542495264eeb27418f l_w9_mask browser tests/world.sal.bodymask
+sleep 10
+step 512554467cfcc274b56011542495264eeb27418f l_w9_unit unit tests/faces.shapes-left-out.test.ts tests/men.salholdstands.test.ts tests/scene.sal.body-wholestep.test.ts tests/scene.sal.head-seat.test.ts tests/scene.sal.head-slice.test.ts tests/men.salglassbetween.test.ts
+step 512554467cfcc274b56011542495264eeb27418f l_w9_sip nights tests/scene.sal.sip-glass
+stamp "P28 ends"
+stamp "P26 Sal's second's take-off lay dfd75a58 (2b803ae4), the local top: tsc, the record's two rows, its importers, B446's three"
+step dfd75a580d962c86599fdf1294b23e0147a8a893 l_t9_seat nights tests/world.hand.skin.seat
+sleep 10
+step dfd75a580d962c86599fdf1294b23e0147a8a893 l_t9_mask browser tests/world.sal.bodymask
+sleep 10
+step dfd75a580d962c86599fdf1294b23e0147a8a893 l_t9_unit unit tests/scene.sal.cigar-drawn.test.ts tests/scene.sal.head-cost.test.ts tests/scene.sal.head-nod.test.ts tests/scene.sal.head-serve.test.ts tests/scene.sal.head-slice.test.ts tests/scene.sal.head-takeoff-calledoff.test.ts tests/scene.sal.head-takeoff.test.ts tests/scene.sal.headsteps.test.ts tests/scene.sal.headsum-once.test.ts tests/scene.sal.mouth-drawn.test.ts tests/scene.sal.slerp-alias.test.ts tests/scene.sal.takeoff-fingers.test.ts tests/scene.sal.takeoff-onehold.test.ts tests/scene.sal.takeoff.test.ts tests/shop.cap.test.ts tests/table.takeoff.test.ts tests/scene.sal.transitions tests/scene.sal.wrist.test.ts
+step dfd75a580d962c86599fdf1294b23e0147a8a893 l_t9_serve nights tests/scene.sal.serve tests/scene.sal.b798-holdsteps
+step dfd75a580d962c86599fdf1294b23e0147a8a893 l_t9_446a unit tests/table.dealjoin.test.ts
+step dfd75a580d962c86599fdf1294b23e0147a8a893 l_t9_446b unit tests/shop.economy-stress.test.ts
+step dfd75a580d962c86599fdf1294b23e0147a8a893 l_t9_446c unit tests/hands.playthrough.test.ts
+stamp "P26 ends"
+stamp "P30 the faces' lay 184bca6e397aaba74026791098ef94550a59b1a3 (dafddb6a, src/faces/live.ts): tsc, tests/faces., tests/head., the eye whites, the lid rim, the eye arch, b2617"
+step 184bca6e397aaba74026791098ef94550a59b1a3 l_g9_faces unit tests/faces.
+step 184bca6e397aaba74026791098ef94550a59b1a3 l_g9_head unit tests/head.
+sleep 10
+step 184bca6e397aaba74026791098ef94550a59b1a3 l_g9_eyes browser tests/scene.sal.lid-rim.browser.test.ts tests/world.vince.eyewhite.test.ts tests/world.donnie.eyewhite.test.ts tests/scene.sal.eyewhite-film.browser.test.ts tests/faces.sal-laugh-eye-arch.test.ts tests/scene.sal.b2617-laugh-eye-opening.browser.test.ts
+sleep 10
+stamp "P30 ends"
+stamp "P32 the light's lay e1e12ac9 (4d9b2f47, src/world/lights.ts): tsc and its rows (the record's tool gave no moved number on a53da6b5, whose 14 other named files are the same)"
+step e1e12ac95d675e331ee554364978671716f33277 l_l9_seat nights tests/world.hand.skin.seat
+sleep 10
+step e1e12ac95d675e331ee554364978671716f33277 l_l9_brow browser tests/world.sal.bodymask tests/world.hand.sleeve.near.test.ts tests/world.vince.eyewhite.test.ts tests/world.hand.fan-skin.browser.test.ts
+sleep 10
+step e1e12ac95d675e331ee554364978671716f33277 l_l9_unit unit tests/world.lights.test.ts tests/world.handnames.test.ts tests/world.hand.skin.test.ts
+stamp "P32 ends"
+stamp "P33 the page's lay d2843fb478cea407962c5f064d0e00c76577bb76 (34209cd1, tools/pack-assets.mjs and two tests): tsc, a build, its rows"
+step d2843fb478cea407962c5f064d0e00c76577bb76 l_q9_none none
+npm run build > /tmp/n20_build_q9.log 2>&1; stamp "npm run build on $(git rev-parse HEAD) exit $? (dist $(du -sm dist | cut -f1) MB, $(find dist -type f | wc -l) files, free $(df -m / | tail -1 | awk '{print $4}') MB)"
+step d2843fb478cea407962c5f064d0e00c76577bb76 l_q9_opus unit tests/page.b3663-opusfiles.test.ts
+sleep 10
+step d2843fb478cea407962c5f064d0e00c76577bb76 l_q9_b2821 browser tests/page.b2821.test.ts
+sleep 10
+step d2843fb478cea407962c5f064d0e00c76577bb76 l_q9_reload browser tests/page.b3635-reload.test.ts
+sleep 10
+step d2843fb478cea407962c5f064d0e00c76577bb76 l_q9_worker browser tests/page.b3531-worker.test.ts
+sleep 10
+stamp "P33 ends"
+stamp "P34 Sal's second's lay 2a5611b4af821f27318e1156a4486275f890ad06 (40e1d2d0, the b2611 mark off): tsc and the file alone"
+sleep 10
+step 2a5611b4af821f27318e1156a4486275f890ad06 l_b9_brow browser tests/scene.sal.b2611-brow-holes.browser.test.ts
+sleep 10
+step 2a5611b4af821f27318e1156a4486275f890ad06 l_b9_446a unit tests/table.dealjoin.test.ts
+step 2a5611b4af821f27318e1156a4486275f890ad06 l_b9_446b unit tests/shop.economy-stress.test.ts
+step 2a5611b4af821f27318e1156a4486275f890ad06 l_b9_446c unit tests/hands.playthrough.test.ts
+stamp "P34 ends"
+stamp "P35 the table's lay efd8ddfc703d96e0eda6c594fe5b0784694bccac (8d21e79f, the bowl's seat): tsc, its importers (19 unit files, 1 nights file), tests/table.peanut, tests/table.moneydrop"
+step efd8ddfc703d96e0eda6c594fe5b0784694bccac l_tb9_unit unit tests/hands.bowl-opening.test.ts tests/hands.letgo-named.test.ts tests/hands.mouse-freeplace.test.ts tests/hands.mouse-reach-two.test.ts tests/scene.sal.head-cost.test.ts tests/shop.flare.test.ts tests/shop.fuzz.test.ts tests/shop.onecopy.test.ts tests/shop.things3d.test.ts tests/table.edgefall.test.ts tests/table.far.test.ts tests/table.grabbed.test.ts tests/table.letgo.test.ts tests/table.onemaking.test.ts tests/table.peanutreach.test.ts tests/table.restcast.test.ts tests/table.steady-alloc.test.ts tests/table.throwman.test.ts tests/table.twonights.test.ts tests/table.peanut.test.ts tests/table.moneydrop.test.ts
+step efd8ddfc703d96e0eda6c594fe5b0784694bccac l_tb9_serve nights tests/scene.sal.serve.test.ts
+stamp "P35 ends"
+stamp "P38 the men's lay 9d21e287 with the join's record commit a53da6b56605dcccd33b9e65af50b078ef668c81 (dee28196): tsc, the record's two rows, tests/men.laughbuild and the importers of laughover.ts, tests/men.headturn"
+step a53da6b56605dcccd33b9e65af50b078ef668c81 l_n9_seat nights tests/world.hand.skin.seat
+sleep 10
+step a53da6b56605dcccd33b9e65af50b078ef668c81 l_n9_mask browser tests/world.sal.bodymask
+sleep 10
+step a53da6b56605dcccd33b9e65af50b078ef668c81 l_n9_unit unit tests/men.actlaugh.test.ts tests/men.headdrawn.test.ts tests/men.laughbuild.test.ts tests/men.laughover.test.ts
+step a53da6b56605dcccd33b9e65af50b078ef668c81 l_n9_turn nights tests/men.headturn.test.ts
+stamp "P38 ends"
+stamp "P39 the shop's lay 01cede1ac5ce7d2877d7fc5b482f8de1a0744fc8 (6071c187): tsc, tests/shop. (unit), tests/hands.buycard, tests/shop.takeoff-table (nights)"
+step 01cede1ac5ce7d2877d7fc5b482f8de1a0744fc8 l_h9_shop unit tests/shop.
+step 01cede1ac5ce7d2877d7fc5b482f8de1a0744fc8 l_h9_buy unit tests/hands.buycard.test.ts
+step 01cede1ac5ce7d2877d7fc5b482f8de1a0744fc8 l_h9_stt nights tests/shop.takeoff-table.test.ts
+stamp "P39 ends"
+stamp "P40 the faces' lay 8ddecc251864ffa70c647221dc7943f227fc069f (791aad6e, src/faces/live.ts): tsc, tests/faces., tests/head., B3841 (4)'s rows, its two other browser importers, tests/men.headturn, B446's three"
+step 8ddecc251864ffa70c647221dc7943f227fc069f l_f9_faces unit tests/faces.
+step 8ddecc251864ffa70c647221dc7943f227fc069f l_f9_head unit tests/head.
+sleep 10
+step 8ddecc251864ffa70c647221dc7943f227fc069f l_f9_eyes browser tests/scene.sal.lid-rim.browser.test.ts tests/world.vince.eyewhite.test.ts tests/world.donnie.eyewhite.test.ts tests/scene.sal.eyewhite-film.browser.test.ts tests/faces.sal-laugh-eye-arch.test.ts tests/scene.sal.b2617-laugh-eye-opening.browser.test.ts tests/faces.downward-head-cap.test.ts tests/faces.eye-disc-drawn.test.ts
+sleep 10
+step 8ddecc251864ffa70c647221dc7943f227fc069f l_f9_turn nights tests/men.headturn.test.ts
+step 8ddecc251864ffa70c647221dc7943f227fc069f l_f9_446a unit tests/table.dealjoin.test.ts
+step 8ddecc251864ffa70c647221dc7943f227fc069f l_f9_446b unit tests/shop.economy-stress.test.ts
+step 8ddecc251864ffa70c647221dc7943f227fc069f l_f9_446c unit tests/hands.playthrough.test.ts
+stamp "P40 ends"
