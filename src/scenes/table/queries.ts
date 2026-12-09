@@ -9,7 +9,7 @@ import { config } from "../../core/config";
 import { valueAt } from "../../core/random";
 import { REST_CLEAR_M, ROWS, SEATS, TABLE, placeOf, rowPlace, type Flat } from "./layout";
 import { footprintOf, gapBetween, shapeAt } from "./landing";
-import { hasKind, kindOf, qAxis, qLying, qMul, qTurn, qUnit, yawOf, type Kind } from "./kinds";
+import { kindOf, qAxis, qLying, qMul, qTurn, qUnit, yawOf, type Kind } from "./kinds";
 import { BOWL_SEAT, HAND_FLAT, SIM, type HeadsSaid, clampInRoom, clampVelocity, groundAt, halfOf, HELD_AT_AXIS, HELD_ROUND, heldRound, inItsSeat, nearItsSeat, isFlat, isFree, keepOut, letFly, radiusOf, sanitizeEventSpeed, sanitizeSpin, thingById, tipOver, wake } from "./things";
 import { FAN, cardsOf, dropHomeWay, fanCardPose, holdPointOf, homeWayTicks, isCard, pathEnd, pinchOut, poseFan, spotOf, startHomeWay, startPath } from "./cards";
 import { dollarsWorth, isMoney, isPastLineOf, loosenFromPile, loosenPushed, markOnPile, moneyOf, moneySpotOf, pileTurnOf, potLoosePlace, potOf, potPlace, stacksWorth } from "./money";
@@ -612,16 +612,16 @@ export const releaseTo = (things: ThingsSlice, id: string, at: readonly [number,
  * NARROWED (the same day): asked of every let-fall, the put-down's rule (5 mm from every standing thing)
  * took seven standing rows' stacks away from where their hands let them go (MEASURED, the group on bec0ad45:
  * tests/table.cards 1, freeplace 2, moneydrop 2, rideover 2). The place is asked only where the stack, as it
- * would lie under where the hand has it, shares outline with a thing that stands on the table
- * (`overAStandingThing`): the fall that ends in a standing thing's outline. Nearer than 5 mm and not over
- * it, the stack falls as before.
+ * would lie under where the hand has it, shares outline with a die that lies on the table (`overADie`):
+ * the fall the red row names. Over a glass, a bottle or any other standing thing the stack falls as
+ * before (tests/table.freeplace's control asks that such a fall move the thing it falls into).
  */
-const overAStandingThing = (things: ThingsSlice, t: Thing): boolean => {
+const overADie = (things: ThingsSlice, t: Thing): boolean => {
   const own = footprintOf({ ...t, q: qLying(yawOf(t.q), true) });
   const list = things.list;
   for (let i = 0; i < list.length; i++) {
     const g = list[i];
-    if (!g || g === t || !hasKind(g.kind) || isFlat(g) || g.where !== "table" || g.heldBy !== null) continue;
+    if (!g || g === t || g.kind !== "die" || g.where !== "table" || g.heldBy !== null) continue;
     const theirs = footprintOf(g);
     if (theirs.length > 0 && gapBetween(own, theirs) <= 0) return true;
   }
@@ -630,7 +630,7 @@ const overAStandingThing = (things: ThingsSlice, t: Thing): boolean => {
 const letFallToFreePlace = (things: ThingsSlice, t: Thing, v: Vec3, heads?: HeadsSaid): boolean => {
   if (t.kind !== "stack" || !(hyp3(v[0], v[1], v[2]) < LAY_DOWN_SPEED)) return false;
   if (groundAt(t.p[0], t.p[2]).name !== "felt") return false;
-  if (!overAStandingThing(things, t)) return false;
+  if (!overADie(things, t)) return false;
   const place = letGoPlace(things, t.id, [t.p[0], t.p[2]]);
   if (!place || hyp2(place[0] - t.p[0], place[1] - t.p[2]) <= OWN_PLACE_M) return false;
   return sendTo(things, t, place, qLying(yawOf(t.q), true), heads);
