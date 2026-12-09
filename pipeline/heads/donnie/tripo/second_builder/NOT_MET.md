@@ -628,6 +628,13 @@ Nothing is built before the eye's trial has its rows.
      expected NOT MET by any trial that keeps h1b's closed line
      by this lever; it is read and said by its number, and
      whether that row counts is the lead's.
+     THE LEAD'S B5292 (4) (1:14 PM MT, Dec 9), said before the
+     build, for this one trial: no number of J5 changes; J5's
+     hold part is printed for h1b and for h2 side by side; h2
+     fails that part only if it reads worse than h1b on the
+     count or on the greatest distance. h1b's own shortfall
+     stays NOT MET here by those numbers (film 245 points,
+     0.797 mm; rough 81, 1.071 mm).
   J6 the bars of the tiers (rough 14,000 triangles, 4 draws,
      8,000 points; film 30,000 points, 10,000,000 B, 7 draws);
      no rest point, no normal, no paint, no ball point moved.
@@ -758,6 +765,30 @@ alone, not placed, named to no one.
   eyes' stills and readings in a private copy of the folder,
   then the lids and the blink). No sheet before the lead's
   word, since bars stand NOT MET.
+- e1 at k 0.3, the eyes' readings on the page (chains 5 and
+  6, ended 1:14 PM MT, Dec 9; suite_rows_e1_k03_in_the_copy_
+  after_chain_6.json, trial_e1_k03_lid_edge_at_the_laugh_on_
+  the_page.json), MEASURED:
+  - the suite on the copy: 362 rows, 248 red: 116 by value,
+    132 with no reading of this file yet. Against the standing
+    pair (172 red, 169 by value): 0 rows green there are red
+    by value here; 0 rows red there are green here; the 74
+    more red have no reading of this file.
+  - E2 NOT MET by value, the other way: the far eye's ball px
+    on film / rough at the laugh (standing film): 26.3 gl 267
+    / 214 (184); 13.3 gl 1,126 / 888 (769); 26.3 ss 266 / 216
+    (183); 13.3 ss 1,125 / 881 (768). Film now shows more of
+    the ball than rough; the four rows rough against film
+    stay red. The other eye is as it was (247 / 251).
+  - E4's px MET at that lid: the lower edge's greatest step
+    0.0 px at 26.3 and 1.0 at 13.3 (bar under 1.3), 0 px of
+    the lid cross the ball. Not asked by a bar, said by
+    number: that eye's upper edge at 26.3 reads 3 steps (most
+    3.0 px) against the standing 1 (2.0 px); dark px on the
+    lower lid 48 against 21 (gl).
+  So at k 0.3 E1, E2, E3 (17 for 18) and E4's faces stand NOT
+  MET; no sheet (B5258 (4): bars met first). The far eye and
+  the lids run next in the queue (jobs 0959, 0960).
 
 ## Rows that stay red by name
 
