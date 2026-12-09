@@ -174,6 +174,39 @@ print_lips_measured_with_a_trial_laid_f1p_and_standing.json.
   nothing; the rough's loop lies behind the lips' roll. STATED
   from that note. They stay red by name.
 
+## Rows of the folder read for a next trial (Dec 9, 6:08 AM MT)
+
+No trial is drawn on any line here. Numbers are MEASURED by the
+folder's own readings on the standing pair.
+
+- B2312 (6), red by value: the upper lip's band at the laugh's
+  peak stands 0.744, 0.752, 0.630 and 0.743 of its rest height on
+  rough and 0.874, 0.857, 0.831 and 1.094 on film (cuts x +6, -6,
+  +15, -15 mm) against 0.90, the first builder's own bar, not
+  ruled. By the same print (lips_bands_along_the_skin.json) the
+  copy's upper lip is 0.0588 of the mustache's width at rest and
+  in the laugh; at the peak film stands 0.0609, 0.0592, 0.0546
+  and 0.0738 and rough 0.0688, 0.0605, 0.0444 and 0.0483; at rest
+  rough stands 0.0926, 0.0800, 0.0701 and 0.0647. A mend toward
+  0.90 of rest takes the rough's band at +6 mm from 0.069 toward
+  0.083 against the copy's 0.059 (that sum by me). So no trial
+  toward 0.90; the row stays red by name until the lead rules on
+  its bar.
+- B2686 (3) at the laugh's peak (mix laughPeak), red by value,
+  gl and ss alike: film 24 px of skin inside the opening in four
+  groups, 7 px at 871,529 to 877,531 and 5 at 869,549 to 872,553
+  (the slit's end), 7 at 733,543 to 737,550 and 5 at 724,530 to
+  728,532 (picture left); rough 10 px in one group at 780,530 to
+  790,531.
+- The lip's fall: trial f1's kinds read at the laugh a band over
+  box of 1.112 and 1.108 on film and 1.180 and 1.170 on rough
+  (f1a 3.0 mm, f1b 1.5 mm; the copy 1.180; standing 1.102 and
+  1.147), and a lip's height of 27 and 25 px on film and 26 and
+  24 on rough against the standing 23 and 22 and the copy's 29
+  (trial_f1_read_bar1_2_lower_lip_lum_by_y.json). They were NOT
+  MET by bar 4 (the hold at 70: 91 and 50 px against 35). That
+  lever has had five kinds: no sixth (B4840 (2)).
+
 ## The mouth, by the readers' sheets
 
 - No cell has the copy's mouth. Film's opening 0.190 against
