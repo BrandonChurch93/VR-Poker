@@ -71,13 +71,13 @@ describe("B1580 (1), (3), (7)(b): laugh beat lower lids, between-beat floor, and
     expect((v.hold.eyeSquintRight ?? 0) + (v.pulse.eyeSquintRight ?? 0)).toBeCloseTo(0.57, 3);
   });
 
-  // B3163 (3) (m125 J24) / B3829 (2) (m260) / B4048:
-  // Sal laugh pulse holds jawOpen 0.30, mouthLowerDownLeft/Right 0.08 / 0.08 (dafddb6a's values).
-  it("B3163 (3) / B3829 (2) / B4048: Sal laugh mix holds peak (jawOpen 0.30, mouthLowerDown 0.08, sal_laughUpperLip sum 1.0)", () => {
+  // B3163 (3) (m125 J24) / B3829 (2) (m260) / B4048 / B4661 (1) / B4689 (2) (A1, 1c900686):
+  // Sal laugh pulse holds jawOpen 0.22, mouthLowerDownLeft/Right 0.22 / 0.25 (A1 values).
+  it("B3163 (3) / B3829 (2) / B4048 / B4661 (1) / B4689 (2): Sal laugh mix holds A1 peak (jawOpen 0.22, mouthLowerDown 0.22/0.25, sal_laughUpperLip sum 1.0)", () => {
     const s = LAUGH_MIX_BY_MAN.Sal;
-    expect(s.pulse.jawOpen).toBeCloseTo(0.30, 3);
-    expect(s.pulse.mouthLowerDownLeft).toBeCloseTo(0.08, 3);
-    expect(s.pulse.mouthLowerDownRight).toBeCloseTo(0.08, 3);
+    expect(s.pulse.jawOpen).toBeCloseTo(0.22, 3);
+    expect(s.pulse.mouthLowerDownLeft).toBeCloseTo(0.22, 3);
+    expect(s.pulse.mouthLowerDownRight).toBeCloseTo(0.25, 3);
     expect((s.hold.sal_laughUpperLip ?? 0) + (s.pulse.sal_laughUpperLip ?? 0)).toBeCloseTo(1.0, 3);
   });
 
