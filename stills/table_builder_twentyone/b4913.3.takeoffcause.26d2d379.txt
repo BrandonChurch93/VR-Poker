@@ -1,0 +1,33 @@
+HEAD 26d2d37919df26485372bdfb1c88aa85c82ca2a2 changes 0 (the probe tests/zz_takeoffcause.test.ts untracked beside, sha256 426a720982f2fe22cfa77d4bf41bf4364f37e084659597845185bf5464f94f2c)
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/zz_takeoffcause.test.ts
+START 4:44:57 AM
+ZZK NOT TOUCHED: the darts served: bought.1 at (200.0000, 6.0000, 150.0000) mm, yaw 0.00 deg, table; bought.1.2 at (220.0000, 6.0000, 150.0000) mm, yaw 0.00 deg, table; bought.1.3 at (240.0000, 6.0000, 150.0000) mm, yaw 0.00 deg, table; the first dart's top 12.0000 mm over the felt; the lighter put at (200.0000, 76.7000, 150.0000)
+ZZK   10 ticks to the lift; the darts' greatest move from where they lay when it was put in the air: bought.1 0.001524 mm (tick 7); bought.1.2 10.934567 mm (tick 10); bought.1.3 2.934567 mm (tick 10); the lighter at the end (218.4714, 150.0000) mm, edge 
+ZZK TOUCHED: the darts served: bought.1 at (200.0000, 6.0000, 150.0000) mm, yaw 0.00 deg, table, path; bought.1.2 at (220.0000, 6.0000, 150.0000) mm, yaw 0.00 deg, table; bought.1.3 at (240.0000, 6.0000, 150.0000) mm, yaw 0.00 deg, table; the first dart's top 12.0000 mm over the felt; the lighter put at (200.0000, 76.7000, 150.0000)
+ZZK   10 ticks to the lift; the darts' greatest move from where they lay when it was put in the air: bought.1 0.000000 mm (tick 0); bought.1.2 10.934251 mm (tick 10); bought.1.3 2.934251 mm (tick 10); the lighter at the end (218.4711, 150.0000) mm, edge 
+ZZK OFF: the greatest 0.000409 mm at tick 7 of 10; the first tick the two ways differ by more than 1e-9 mm: 7
+ZZK   not touched 4: (200.0000, 17.4750, 150.0000) air edge none hit none@ land none; outline from the darts' mm: 1 0.0000 2 0.0000 3 0.0000
+ZZK   touched     4: (200.0000, 17.4750, 150.0000) air edge none hit none@ land none; outline from the darts' mm: 1 0.0000 2 0.0000 3 0.0000
+ZZK   off at tick 4: 0.000000 mm (x 0.000000, y 0.000000, z 0.000000)
+ZZK   not touched 5: (202.4996, 12.0001, 150.0000) air edge bought.1 hit bought.1@228 land none; outline from the darts' mm: 1 0.0000 2 0.0000 3 0.0000
+ZZK   touched     5: (202.4996, 12.0001, 150.0000) air edge bought.1 hit bought.1@228 land none; outline from the darts' mm: 1 0.0000 2 0.0000 3 0.0000
+ZZK   off at tick 5: 0.000000 mm (x 0.000000, y 0.000000, z 0.000000)
+ZZK   not touched 6: (207.4988, 12.0001, 150.0000) air edge bought.1 hit bought.1@228 land none; outline from the darts' mm: 1 0.0000 2 0.0000 3 0.0000
+ZZK   touched     6: (207.4988, 12.0001, 150.0000) air edge bought.1 hit bought.1@228 land none; outline from the darts' mm: 1 0.0000 2 0.0000 3 0.0000
+ZZK   off at tick 6: 0.000000 mm (x 0.000000, y 0.000000, z 0.000000)
+ZZK   not touched 7: (211.1574, 11.3188, 150.0000) air edge  hit bought.1@228 land none; outline from the darts' mm: 1 0.0000 2 0.0000 3 0.0000
+ZZK   touched     7: (211.1570, 11.3188, 150.0000) air edge  hit bought.1@228 land none; outline from the darts' mm: 1 0.0000 2 0.0000 3 0.0000
+ZZK   off at tick 7: 0.000409 mm (x -0.000409, y 0.000000, z 0.000000)
+ZZK   not touched 8: (214.4122, 7.9126, 150.0000) air edge  hit bought.1@228 land none; outline from the darts' mm: 1 0.0000 2 0.0000 3 0.0000
+ZZK   touched     8: (214.4118, 7.9126, 150.0000) air edge  hit bought.1@228 land none; outline from the darts' mm: 1 0.0000 2 0.0000 3 0.0000
+ZZK   off at tick 8: 0.000409 mm (x -0.000409, y 0.000000, z 0.000000)
+ZZK   not touched 9: (217.2208, 1.7813, 150.0000) air edge  hit bought.1@228 land none; outline from the darts' mm: 1 0.0000 2 0.0000 3 0.0000
+ZZK   touched     9: (217.2205, 1.7813, 150.0000) air edge  hit bought.1@228 land none; outline from the darts' mm: 1 0.0000 2 0.0000 3 0.0000
+ZZK   off at tick 9: 0.000354 mm (x -0.000354, y 0.000000, z 0.000000)
+ZZK   not touched 10: (218.4714, 0.0000, 150.0000) table edge  hit bought.1@228 land felt; outline from the darts' mm: 1 0.0000 2 0.0000 3 0.0000
+ZZK   touched     10: (218.4711, 0.0000, 150.0000) table edge  hit bought.1@228 land felt; outline from the darts' mm: 1 0.0000 2 0.0000 3 0.0000
+ZZK   off at tick 10: 0.000327 mm (x -0.000327, y 0.000000, z 0.000000)
+ZZK   the last tick: not touched 10: (218.4714, 0.0000, 150.0000) table edge  hit bought.1@228 land felt; outline from the darts' mm: 1 0.0000 2 0.0000 3 0.0000
+ZZK   the last tick: touched     10: (218.4711, 0.0000, 150.0000) table edge  hit bought.1@228 land felt; outline from the darts' mm: 1 0.0000 2 0.0000 3 0.0000
+      Tests  1 passed (1)
+END 4:44:59 AM

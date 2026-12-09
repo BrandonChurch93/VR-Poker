@@ -1,0 +1,101 @@
+// zz_takeoffcause: the cause of the one red row of tests/table.takeoff.test.ts on way (b) (darts head to tail):
+// "darts: the keys, a roll and the lighter put in the air over it at since + 50 fall the same to the lift", the
+// lighter. The head (imports, night, topOf) is the row file's own lines 4 to 40; the two runs are the row's own
+// `run` with every tick printed.
+import { describe, expect, it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx, type Thing, type Vec3, type World } from "../src/core/world";
+import {
+  BOUGHT, LET_GO, SAL_REACH, SIM, TABLE, TAKE_WAY, footprintOf, gapBetween, grabbable, hasKind, hold, isFlat, isLetGoThing, isTakenOff, kindOf, mayTakeOff, release, standsYet, stepTakenOff, supportOf, system, takeHoldOffset, takeSide, thingById,
+} from "../src/scenes/table";
+import { TAKE_OFF, takeOffChoice } from "../src/shop/takeoff";
+import { TAKE_OFF_TICKS, takeOffPlanAtAge } from "../src/scenes/sal/built/takeoff";
+
+const clock = clockNumbers();
+const slideTicks = Math.max(1, Math.round(config.shop.slideAcrossSeconds * clock.tickHz));
+const mm = (a: readonly number[], b: readonly number[]): number => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) * 1000;
+
+const night = () => {
+  const world = emptyWorld(config, config.seed);
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+  system.init(world, ctx);
+  let tick = 0;
+  const step = (ticks = 1) => { for (let i = 0; i < ticks; i++, tick++) { world.tick = tick; system.step(world, stillInputs(tick, config), tick, ctx); world.shop.gone = []; } };
+  /** One order served as the shop serves it, to rest. */
+  const buy = (uid: string, item: string): Thing[] => {
+    world.shop.serve = { uid, item, phase: "sliding", since: tick - 1 };
+    step(slideTicks + 2);
+    world.shop.serve = null;
+    world.shop.bought.push({ uid, item, tick: tick - 1 });
+    step(90);
+    return world.things.list.filter((t) => t.data?.bought === uid);
+  };
+  /** The shop names a thing on this tick: the table reads it from the next. */
+  const name = (id: string): number => { world.shop.takeOff = { thing: id, since: tick }; return tick; };
+  return { world, step, buy, name, tick: () => tick };
+};
+const others = (world: World, id: string): Map<string, Vec3> => new Map(world.things.list.filter((t) => t.id !== id && t.where !== "away").map((t) => [t.id, [t.p[0], t.p[1], t.p[2]] as Vec3]));
+const topOf = (t: Thing): number => t.p[1] + kindOf(t.kind).size[1] / 2;
+/** The items the serve puts on the felt within Sal's reach on the table as a night sets it. */
+const ITEMS = Object.keys(BOUGHT);
+const TABLE_FELT = TABLE.feltY;
+
+describe("zz takeoff cause", () => {
+  it("the lighter over the first dart, touched and not", () => {
+    const f = (v: number) => (v * 1000).toFixed(4);
+    const run = (taken: boolean) => {
+      const n = night();
+      n.step(3);
+      const bought = n.buy("bought.1", "darts");
+      const t = bought[0]!;
+      const g = n.world.things.list.find((x) => x.kind === "lighter" && x !== t && x.where === "table" && x.heldBy === null)!;
+      const top = topOf(t);
+      const since = taken ? n.name(t.id) : n.tick();
+      n.step(TAKE_WAY.touchTicks + 2);
+      const said = [`ZZK ${taken ? "TOUCHED" : "NOT TOUCHED"}: the darts served: ${bought.map((d) => `${d.id} at (${f(d.p[0])}, ${f(d.p[1] - TABLE_FELT)}, ${f(d.p[2])}) mm, yaw ${((2 * Math.atan2(d.q[1], d.q[3]) * 180) / Math.PI).toFixed(2)} deg, ${d.where}${d.data.path ? ", path" : ""}`).join("; ")}; the first dart's top ${f(top - TABLE_FELT)} mm over the felt; the lighter put at (${f(t.p[0])}, ${f(top + 0.03 + kindOf(g.kind).size[1] / 2 - TABLE_FELT)}, ${f(t.p[2])})`];
+      g.p = [t.p[0], top + 0.03 + kindOf(g.kind).size[1] / 2, t.p[2]];
+      g.v = [0, 0, 0];
+      g.w = [0, 0, 0];
+      g.where = "air";
+      g.asleep = false;
+      const way: Vec3[] = [];
+      const lines: string[] = [];
+      const dartWas = new Map(bought.map((d) => [d.id, [d.p[0], d.p[1], d.p[2]] as Vec3]));
+      const dartMost = new Map<string, [number, number]>();
+      let i = 0;
+      while (n.tick() - since < TAKE_WAY.liftTicks) {
+        n.step(1);
+        i++;
+        way.push([g.p[0], g.p[1], g.p[2]]);
+        for (const d of bought) {
+          const m = mm(d.p, dartWas.get(d.id)!);
+          if (m > (dartMost.get(d.id)?.[0] ?? 0)) dartMost.set(d.id, [m, i]);
+        }
+        const gaps = bought.map((d) => `${d.id.replace(/^.*\./, "")} ${f(gapBetween(footprintOf(g), footprintOf(d)))}`).join(" ");
+        lines.push(`${i}: (${f(g.p[0])}, ${f(g.p[1] - kindOf(g.kind).size[1] / 2 - TABLE_FELT)}, ${f(g.p[2])}) ${g.where}${g.asleep ? " asleep" : ""} edge ${String(g.data.edge ?? "none")} hit ${String(g.data.lastHitOn ?? "none")}@${String(g.data.lastHitTick ?? "")} land ${String(g.data.lastLandOn ?? "none")}; outline from the darts' mm: ${gaps}`);
+      }
+      said.push(`ZZK   ${way.length} ticks to the lift; the darts' greatest move from where they lay when it was put in the air: ${bought.map((d) => `${d.id} ${(dartMost.get(d.id)?.[0] ?? 0).toFixed(6)} mm (tick ${dartMost.get(d.id)?.[1] ?? 0})`).join("; ")}; the lighter at the end (${f(g.p[0])}, ${f(g.p[2])}) mm, edge ${String(g.data.edge ?? "none")}`);
+      return { way, lines, said };
+    };
+    const plain = run(false);
+    const taken = run(true);
+    console.log(plain.said.join("\n"));
+    console.log(taken.said.join("\n"));
+    let off = 0, offAt = 0, first = -1;
+    for (let i = 0; i < plain.way.length; i++) {
+      const m = mm(taken.way[i]!, plain.way[i]!);
+      if (m > off) [off, offAt] = [m, i + 1];
+      if (first < 0 && m > 1e-9) first = i + 1;
+    }
+    console.log(`ZZK OFF: the greatest ${off.toFixed(6)} mm at tick ${offAt} of ${plain.way.length}; the first tick the two ways differ by more than 1e-9 mm: ${first}`);
+    const from = Math.max(1, first - 3);
+    for (let i = from; i <= Math.min(plain.way.length, first + 14); i++) {
+      console.log(`ZZK   not touched ${plain.lines[i - 1]}`);
+      console.log(`ZZK   touched     ${taken.lines[i - 1]}`);
+      console.log(`ZZK   off at tick ${i}: ${mm(taken.way[i - 1]!, plain.way[i - 1]!).toFixed(6)} mm (x ${((taken.way[i - 1]![0] - plain.way[i - 1]![0]) * 1000).toFixed(6)}, y ${((taken.way[i - 1]![1] - plain.way[i - 1]![1]) * 1000).toFixed(6)}, z ${((taken.way[i - 1]![2] - plain.way[i - 1]![2]) * 1000).toFixed(6)})`);
+    }
+    console.log(`ZZK   the last tick: not touched ${plain.lines[plain.lines.length - 1]}`);
+    console.log(`ZZK   the last tick: touched     ${taken.lines[taken.lines.length - 1]}`);
+  }, 120000);
+});
