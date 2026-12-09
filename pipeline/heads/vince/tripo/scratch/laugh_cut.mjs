@@ -4,7 +4,7 @@
 //
 //   node pipeline/mouth/laugh_cut.mjs --tier film|rough --head <glb> --faces laugh[,rest] --line C6.21
 //        --preset hand.before-draw --w 1280 --h 720 --cam fromX,fromY,fromZ,aimX,aimY,aimZ,fov --out <folder>
-//        [--shadows on|off] [--cut none|flat] [--mouthbox on|off] [--normals on|off]
+//        [--shadows on|off] [--cut none|flat] [--mouthbox on|off] [--normals on|off] [--mengrade on|off]
 //
 // THE FACE: the block that lays the laugh (the world's tick, the line spoken, the man's action, where he looks) is
 // the one of proofb29.mjs (sha256 1f6c3531f12a462a...), word for word, so that a still with every switch at its
@@ -20,6 +20,9 @@
 //   stops if a shader of a patched material holds neither.
 // --normals off: the normals' picture of the head's materials is laid with no weight (normalScale 0, 0): the light
 //   reads the file's stored normals alone. The run says how many materials held such a picture and stops at none.
+// --mengrade off (lead's B4831 (4)): the page is opened with its own word mengrade=0, by which src/world/lights.ts
+//   leaves the men's skin grade off; nothing in the page is patched for it. The run stops if the game's tree's
+//   src/world/lights.ts does not name that word; the back.json says how many of its lines do.
 // Each still's file: <out>/vince_<tier>_cam_<face>.png; <out>/<tier>.back.json says what was switched and counted.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -28,9 +31,12 @@ import { openPage, pngOf } from "../../tools/lib/page.mjs";
 const argv = process.argv.slice(2);
 const flag = (n, d = null) => { const i = argv.indexOf(`--${n}`); return i >= 0 && argv[i + 1] ? argv[i + 1] : d; };
 const tier = flag("tier", "film"); const HEAD = flag("head"); const OUT = resolve(flag("out")); const FACES = flag("faces", "laugh").split(",");
-const shadows = flag("shadows", "on"); const cut = flag("cut", "none"); const mouthbox = flag("mouthbox", "on"); const normals = flag("normals", "on"); const LINE = flag("line", "C6.21");
+const shadows = flag("shadows", "on"); const cut = flag("cut", "none"); const mouthbox = flag("mouthbox", "on"); const normals = flag("normals", "on"); const LINE = flag("line", "C6.21"); const mengrade = flag("mengrade", "on");
 const c = flag("cam").split(",").map(Number); const cam = { from: c.slice(0, 3), aim: c.slice(3, 6), fov: c[6] };
 if (!["on", "off"].includes(shadows) || !["none", "flat"].includes(cut) || !["on", "off"].includes(mouthbox) || !["on", "off"].includes(normals)) throw new Error("--shadows on|off, --cut none|flat, --mouthbox on|off, --normals on|off");
+if (!["on", "off"].includes(mengrade)) throw new Error("--mengrade on|off");
+const gradeLines = readFileSync("src/world/lights.ts", "utf8").split("\n").filter((l) => /["']mengrade["']/.test(l)).length;
+if (mengrade === "off" && !gradeLines) throw new Error("the game's src/world/lights.ts names no word mengrade: the grade cannot be left off by the page's own word");
 const SEAT_EYE = [0, 1.25, 0.898];
 const PEAK_SOUND = { seconds: 4.0, bursts: [[0.1, 3.5]], level30: Array(120).fill(-10) };
 const lay = (expr) => ({ man: "Vince", lineId: LINE, cam, expr, look: SEAT_EYE, T: null });
@@ -57,7 +63,7 @@ const draw = ({ man, lineId, cam, expr, look, T }) => {
   return window.vrPoker.still("eyes");
 };
 mkdirSync(OUT, { recursive: true });
-const { page, close } = await openPage({ width: Number(flag("w", "1280")), height: Number(flag("h", "720")), tier, seed: 1987, query: { preset: flag("preset", "night.open") } });
+const { page, close } = await openPage({ width: Number(flag("w", "1280")), height: Number(flag("h", "720")), tier, seed: 1987, query: mengrade === "off" ? { preset: flag("preset", "night.open"), mengrade: "0" } : { preset: flag("preset", "night.open") } });
 try {
   const patch = cut !== "none" || mouthbox === "off" || normals === "off"; const switched = shadows === "off" || patch;
   await page.route("**/audio/*/voice/*.json", (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(PEAK_SOUND) }));
@@ -72,7 +78,7 @@ try {
   await page.waitForFunction(() => Boolean(window.vrPoker && window.vrPoker.ready), null, { timeout: 600000 });
   await page.evaluate(() => window.vrPoker.ready);
   await page.evaluate(() => window.vrPoker.step(60));
-  const back = { tier, head: HEAD, faces: FACES, line: LINE, cam, shadows, cut, mouthbox, normals };
+  const back = { tier, head: HEAD, faces: FACES, line: LINE, cam, shadows, cut, mouthbox, normals, mengrade, linesOfTheGamesLightsThatNameTheWordMengrade: gradeLines };
   if (shadows === "off") {
     back.drawersWithTheShadowPassTurnedOff = await page.evaluate(() => { const r = window.__cutRenderers || []; for (const x of r) { x.shadowMap.enabled = false; x.shadowMap.needsUpdate = true; } return r.length; });
     if (!back.drawersWithTheShadowPassTurnedOff) throw new Error("the page gave no drawer to turn the shadow pass off on");
