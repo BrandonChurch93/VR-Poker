@@ -93,7 +93,6 @@ for yy in range(Y0, Y1 + 1):
         r0 = yy * S - y0b; c0 = xx * S - x0b; acc_ = np.zeros(6); fl = 0.0
         for sy in range(S):
             for sx in range(S):
-                ti = tid[r0 + sy, c0 + sx]
                 if r0 < 0 or c0 < 0 or r0 + sy >= tid.shape[0] or c0 + sx >= tid.shape[1]: continue
                 ti = tid[r0 + sy, c0 + sx]
                 if ti < 0 or T[ti].max() >= nHead or not (part[T[ti]] == sk_).all(): continue
