@@ -49,7 +49,18 @@ export const isPastLineOf = (seat: SeatName, at: Flat): boolean => {
 const STACK = kindOf("stack");
 const ROLL = kindOf("roll");
 /** How far from a pile's own spot the next stack may lie, so a pile looks set down by a hand and not ruled. */
-const PILE_SCATTER_M = 0.004;
+/**
+ * THE SCATTER'S CAP, A TRIAL (the lead's B4760 (3), Dec 9, 2026). Before: 4 mm along x and along z and 0.08 rad
+ * of turn (0.04 either way), by which a stack could lie 5.21 mm past a short side and 6.65 mm past a long side
+ * of its pile's bare outline. At that scatter three of the four corners part by no move along T's own step
+ * that stays on the felt and out of the keys, a roll, a glass and the card rows (MEASURED on 26d2d379, the
+ * print of B4760 (2)). With both scaled by PILE_CAP no stack lies more than 1.5 mm past the bare outline
+ * (0.95 mm past a short side, 1.20 mm past a long side): 0.72 mm along x and z, 0.41 degrees either way.
+ */
+const PILE_CAP = 0.1800224407;
+const PILE_SCATTER_M = 0.004 * PILE_CAP;
+/** The whole spread of a stack's turn about its pile's own turn, in rad. */
+const PILE_TURN_RAD = 0.08 * PILE_CAP;
 
 /** The spot of a seat's pile where the next stack goes: the lower of T's two. */
 const nextPile = (things: ThingsSlice, seat: SeatName): number => {
@@ -79,7 +90,7 @@ const pileAt = (seat: SeatName, pile: number, n: number): { at: Flat; yaw: numbe
   const spot = moneySpots(seat).stacks[pile];
   const dx = (valueAt(config.seed, pile, n, 1) - 0.5) * 2 * PILE_SCATTER_M;
   const dz = (valueAt(config.seed, pile, n, 2) - 0.5) * 2 * PILE_SCATTER_M;
-  return { at: [spot.at[0] + dx, spot.at[1] + dz], yaw: pileTurnOf(seat, pile) + (valueAt(config.seed, pile, n, 3) - 0.5) * 0.08 };
+  return { at: [spot.at[0] + dx, spot.at[1] + dz], yaw: pileTurnOf(seat, pile) + (valueAt(config.seed, pile, n, 3) - 0.5) * PILE_TURN_RAD };
 };
 
 /** Sets a seat's money down at T's places: the stacks in two piles, the rolls standing beside them. */

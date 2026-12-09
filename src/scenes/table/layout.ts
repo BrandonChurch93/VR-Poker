@@ -207,8 +207,12 @@ export const PLACES: Place[] = [
     key: 4, id: "money.You", name: "Player's money (banded stacks, one roll)", colour: "amber", at: [-0.29, 0.335], on: "felt", seat: "You", madeBy: "table", inT: true,
     read: "two banded stacks, middles at pixels (608, 977.5) and (633, 1012.5), the second turned 15 degrees; one roll at pixel (675, 968); each stack 0.134 by 0.063 m as drawn (Pass 10: nudged inward within layoutToleranceM so neither stack pile clips the padded leather rail and the roll stays clear of ashtray and stacks)",
     parts: [
-      { kind: "stack", at: [-0.32, 0.298], yaw: 0 },
-      { kind: "stack", at: [-0.27, 0.344], yaw: deg(15) },
+      // THE PARTING, A TRIAL (the lead's B4760 (3), Dec 9, 2026): T is a flat plan; the build keeps T's side and order of
+      // the two piles and gives up the overlap. Both piles moved along T's own step, the first back, the second on,
+      // 13.64 mm each (0.217 of a stack's breadth): at the scatter's cap (money.ts, PILE_CAP) the two piles'
+      // outlines lie 1 mm apart. Before: (-0.32, 0.298) and (-0.27, 0.344). The read above stays T's.
+      { kind: "stack", at: [-0.3279, 0.2869], yaw: 0 },
+      { kind: "stack", at: [-0.2621, 0.3551], yaw: deg(15) },
       { kind: "roll", at: [-0.172, 0.292], yaw: 0 },
     ],
   },
@@ -268,8 +272,12 @@ export const PLACES: Place[] = [
     key: 14, id: "money.Sal", name: "Boss's money", colour: "white", at: [-0.245, -0.3], on: "felt", seat: "Sal", madeBy: "table", inT: true,
     read: "two banded stacks, middles at pixels (635.5, 619) and (661.5, 654), the second turned 14 degrees; one roll at pixel (703, 609.5)",
     parts: [
-      { kind: "stack", at: [-0.276, -0.323], yaw: 0 },
-      { kind: "stack", at: [-0.23, -0.26], yaw: deg(14) },
+      // THE PARTING, A TRIAL (the lead's B4760 (3), Dec 9, 2026): T is a flat plan; the build keeps T's side and order of
+      // the two piles and gives up the overlap. Both piles moved along T's own step, the first back, the second on,
+      // 5.23 mm each (0.083 of a stack's breadth): at the scatter's cap (money.ts, PILE_CAP) the two piles'
+      // outlines lie 1 mm apart. Before: (-0.276, -0.323) and (-0.23, -0.26). The read above stays T's.
+      { kind: "stack", at: [-0.2791, -0.3272], yaw: 0 },
+      { kind: "stack", at: [-0.2269, -0.2558], yaw: deg(14) },
       { kind: "roll", at: [-0.155, -0.34], yaw: 0 },
     ],
   },
@@ -287,8 +295,12 @@ export const PLACES: Place[] = [
     key: 17, id: "money.Vince", name: "Slick older man's money", colour: "amber", at: [-0.36, 0.045], on: "felt", seat: "Vince", madeBy: "table", inT: true,
     read: "two banded stacks standing lengthways, middles at pixels (568.5, 815) and (594, 850), the second turned 15 degrees; one roll at pixel (636, 805); the place is the end of the number's leader, between the two stacks",
     parts: [
-      { kind: "stack", at: [-0.395, 0.026], yaw: deg(90) },
-      { kind: "stack", at: [-0.35, 0.088], yaw: deg(105) },
+      // THE PARTING, A TRIAL (the lead's B4760 (3), Dec 9, 2026): T is a flat plan; the build keeps T's side and order of
+      // the two piles and gives up the overlap. Both piles moved along T's own step, the first back, the second on,
+      // 31.92 mm each (0.507 of a stack's breadth), OVER the 0.40 the lead named: this corner parts by no less: at the scatter's cap (money.ts, PILE_CAP) the two piles'
+      // outlines lie 1 mm apart. Before: (-0.395, 0.026) and (-0.35, 0.088). The read above stays T's.
+      { kind: "stack", at: [-0.4138, 0.0002], yaw: deg(90) },
+      { kind: "stack", at: [-0.3312, 0.1138], yaw: deg(105) },
       { kind: "roll", at: [-0.275, 0.008], yaw: 0 },
     ],
   },
@@ -301,8 +313,13 @@ export const PLACES: Place[] = [
     key: 19, id: "money.Donnie", name: "The kid's money", colour: "amber", at: [0.377, 0.02], on: "felt", seat: "Donnie", madeBy: "table", inT: true,
     read: "two banded stacks standing lengthways, middles at pixels (983, 804.5) and (1008.5, 840), the second turned 14 degrees; one roll at pixel (1050, 794); the place is the end of the number's leader. MEASURED: the roll alone lies 3 cm outside the dashed line; the group's place is inside it",
     parts: [
-      { kind: "stack", at: [0.343, 0.007], yaw: deg(90) },
-      { kind: "stack", at: [0.388, 0.07], yaw: deg(104) },
+      // THE PARTING, A TRIAL (the lead's B4760 (3), Dec 9, 2026): T is a flat plan; the build keeps T's side and order of
+      // the two piles and gives up the overlap. Both piles moved along T's own step, the first back, the second on,
+      // 17.99 mm each (0.286 of a stack's breadth), and the second turned 15 degrees back
+      // (104 to 89: with T's turn kept the first lies in his card row before the piles part): at the scatter's cap (money.ts, PILE_CAP) the two piles'
+      // outlines lie 1 mm apart. Before: (0.343, 0.007) and (0.388, 0.07), the second turned 104. The read above stays T's.
+      { kind: "stack", at: [0.3325, -0.0076], yaw: deg(90) },
+      { kind: "stack", at: [0.3985, 0.0846], yaw: deg(89) },
       { kind: "roll", at: [0.462, -0.012], yaw: 0 },
     ],
   },
