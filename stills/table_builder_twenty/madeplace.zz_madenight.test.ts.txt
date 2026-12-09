@@ -1,0 +1,55 @@
+// A reading tool, not a row: in night.later with the shop's own engine, a camera (or a string) bought, served and
+// used seven times; each made thing's outline read against every thing on the table not made out of it.
+import { it } from "vitest";
+import { config } from "../src/core/config";
+import { startNight } from "../src/capture/worldtake";
+import { footprintOf, gapBetween } from "../src/scenes/table";
+import type { Thing } from "../src/core/world";
+
+const use = (action: Record<string, unknown>): string => `shop.use:${JSON.stringify(action)}`;
+for (const [item, kind, more] of [["camera", "snap", { centerMan: null }], ["firecrackers", "throw_single", { man: "Sal" }]] as const) {
+  it(`${item} in night.later`, () => {
+    const script = [{ tick: 30, presses: [`shop.buy:${item}`] }];
+    for (let n = 0; n < 7; n++) script.push({ tick: 900 + n * 200, presses: [use({ item, kind, ...more })] });
+    const play = startNight({ preset: "night.later", script });
+    const w = play.engine.world;
+    const lines: string[] = [];
+    const made: { t: Thing; from: string }[] = [];
+    const nearest = (t: Thing, from: string): { gap: number; id: string } => {
+      let best = { gap: Infinity, id: "none" };
+      const mine = footprintOf(t);
+      for (const g of w.things.list) {
+        if (!g || g === t || g.id === from || g.where !== "table" || g.heldBy !== null || g.data?.from === from) continue;
+        const gap = gapBetween(mine, footprintOf(g));
+        if (gap < best.gap) best = { gap, id: g.id };
+      }
+      return best;
+    };
+    const waiting: { id: string; from: string; since: number }[] = [];
+    let slowest = 0, slowestMade = 0;
+    for (let i = 0; i < 30 * config.clock.tickHz; i++) {
+      const t0 = performance.now();
+      play.engine.step(1);
+      const ms = performance.now() - t0;
+      if (w.shop.made.length > 0) slowestMade = Math.max(slowestMade, ms); else if (i > 600) slowest = Math.max(slowest, ms);
+      for (const row of w.shop.made) waiting.push({ id: row.id, from: row.from, since: w.tick });
+      for (let k = waiting.length - 1; k >= 0; k--) {
+        const row = waiting[k]!;
+        const found = w.things.list.filter((t) => t && t.data?.made === row.id);
+        if (found.length === 0) { if (w.tick - row.since > 5) { lines.push(`${row.id}: no thing in world.things 5 ticks after tick ${row.since}; ${item} ${row.from} where ${w.things.list.find((g) => g && g.id === row.from)?.where}`); waiting.splice(k, 1); } continue; }
+        waiting.splice(k, 1);
+        for (const t of found) {
+          const from = w.things.list.find((g) => g && g.id === row.from);
+          const near = nearest(t, row.from);
+          made.push({ t, from: row.from });
+          lines.push(`tick ${w.tick} ${t.id} ${t.kind} made at (${(t.p[0] * 1000).toFixed(1)}, ${(t.p[2] * 1000).toFixed(1)}) y ${(t.p[1] * 1000).toFixed(1)}; ${item} at (${from ? (from.p[0] * 1000).toFixed(1) : "?"}, ${from ? (from.p[2] * 1000).toFixed(1) : "?"}) where ${from?.where}; nearest ${near.id} ${(near.gap * 1000).toFixed(2)} mm`);
+        }
+      }
+    }
+    for (const m of made) {
+      const near = nearest(m.t, m.from);
+      lines.push(`at the end ${m.t.id} where ${m.t.where} at (${(m.t.p[0] * 1000).toFixed(1)}, ${(m.t.p[2] * 1000).toFixed(1)}) y ${(m.t.p[1] * 1000).toFixed(1)}; nearest ${near.id} ${(near.gap * 1000).toFixed(2)} mm`);
+    }
+    console.log(`MADENIGHT ${item}: ${made.length} made; slowest made tick ${slowestMade.toFixed(2)} ms, slowest other tick after 600 ${slowest.toFixed(2)} ms\n  ${lines.join("\n  ")}`);
+  });
+}

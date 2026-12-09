@@ -1,0 +1,38 @@
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_madenight.test.ts > camera in night.later
+MADENIGHT camera: 5 made; slowest made tick 1.62 ms, slowest other tick after 600 27.10 ms
+  tick 902 made.1 print made at (210.0, 255.5) y 785.5; camera at (210.0, 130.0) where table; nearest glass.You 0.00 mm
+  tick 1102 made.2 print made at (210.0, 255.5) y 785.5; camera at (210.0, 130.0) where table; nearest glass.You 0.00 mm
+  tick 1302 made.3 print made at (210.0, 255.5) y 785.5; camera at (210.0, 130.0) where table; nearest glass.You 0.00 mm
+  tick 1502 made.4 print made at (210.0, 255.5) y 785.5; camera at (210.0, 130.0) where table; nearest glass.You 0.00 mm
+  tick 1702 made.5 print made at (210.0, 255.5) y 785.5; camera at (210.0, 130.0) where table; nearest glass.You 0.00 mm
+  at the end made.1 where table at (210.0, 255.5) y 740.3; nearest glass.You 0.00 mm
+  at the end made.2 where table at (210.0, 255.5) y 740.7; nearest glass.You 0.00 mm
+  at the end made.3 where table at (210.0, 255.5) y 741.2; nearest glass.You 0.00 mm
+  at the end made.4 where table at (210.0, 255.5) y 741.7; nearest glass.You 0.00 mm
+  at the end made.5 where table at (210.0, 255.5) y 742.2; nearest glass.You 0.00 mm
+
+stdout | tests/zz_madenight.test.ts > firecrackers in night.later
+MADENIGHT firecrackers: 5 made; slowest made tick 0.77 ms, slowest other tick after 600 5.34 ms
+  tick 902 made.1 firecracker made at (210.0, 250.0) y 745.1; firecrackers at (210.0, 150.0) where table; nearest glass.You 23.01 mm
+  tick 1102 made.2 firecracker made at (214.0, 250.0) y 745.1; firecrackers at (210.0, 150.0) where table; nearest glass.You 21.79 mm
+  tick 1302 made.3 firecracker made at (209.8, 250.0) y 745.1; firecrackers at (210.0, 150.0) where table; nearest glass.You 23.10 mm
+  tick 1502 made.4 firecracker made at (214.0, 250.0) y 745.1; firecrackers at (210.0, 150.0) where table; nearest glass.You 21.79 mm
+  tick 1702 made.5 firecracker made at (209.2, 250.0) y 745.1; firecrackers at (210.0, 150.0) where table; nearest glass.You 23.30 mm
+  at the end made.1 where table at (194.0, 250.0) y 744.0; nearest glass.You 31.45 mm
+  at the end made.2 where table at (226.0, 250.0) y 744.0; nearest glass.You 19.45 mm
+  at the end made.3 where table at (202.0, 250.0) y 744.0; nearest glass.You 27.00 mm
+  at the end made.4 where table at (218.0, 250.0) y 744.0; nearest glass.You 21.01 mm
+  at the end made.5 where table at (210.0, 250.0) y 744.0; nearest glass.You 23.01 mm
+
+ ✓ |unit| tests/zz_madenight.test.ts (2 tests) 1587ms
+   ✓ camera in night.later  1041ms
+   ✓ firecrackers in night.later  544ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  17:29:52
+   Duration  3.77s (transform 1.59s, setup 0ms, import 2.03s, tests 1.59s, environment 0ms)
+
