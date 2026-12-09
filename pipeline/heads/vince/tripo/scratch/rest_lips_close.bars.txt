@@ -39,3 +39,28 @@ M5  The 29 rows' normals at rest are not changed; what that leaves is said, not 
 
 If L1, L2, L3 or L4 is NOT MET the trial closes by name and nothing is placed. Nothing is placed before two readings,
 a mail to the faces' owner and the first mouth, and the lead's word; pins are made anew only after a placing.
+
+AMENDED before the tool's commit, the print and the make (the first text above is left as it was written).
+
+A1  By the lead's B5025 ("Your closing trial takes both parts, or its bars say before the draw why not"): the trial
+    takes BOTH parts of the first mouth's closing. His file: pipeline/mouth/trials/b5006/vince_film_lips27.json (blob
+    ecfb605248f2ced83b630382891f5777941e62ac) on agent/mouth-inside-trials at
+    8c0b03c963b5e3e091a55b4c53f1bb7b6fbe48ad, read on pair n as laid: 27 rows, each with its move at rest (y alone,
+    0.016 to 0.362 mm) and jawOpen's move there changed by minus 2.00 times that move (y alone, up to 0.724 mm). The
+    rows of my file that stand on the same place at rest as a named row and are not named (MEASURED: 6642 on 27952's
+    place, 6657 on 27964's; they hold the same jawOpen move as the row they stand on) take the same two changes, so
+    that no crack opens between them: 29 rows.
+    L3 therefore reads: the bytes of the 67 shapes other than jawOpen are the same in both files, shape by shape;
+    jawOpen's bytes differ only in the values of those 29 rows, in y alone, by minus 2.00 times the row's move at
+    rest to within 0.0001 mm. My strict reading above (jawOpen's too) is withdrawn by the lead's word, not by a number.
+    M2 therefore reads: byte for byte the file differs only inside the 12 bytes of each of the 29 rows' place at rest
+    and the 12 bytes of each of the 29 rows' jawOpen value; the file's list (JSON) is the same.
+    L2 is read at rest and beside it at every jawOpen from 0 to 1: a moved row stands (1 minus 2 times jawOpen) times
+    its move at rest from pair n's place, so the whole move at rest, none at 0.5 and the whole move the other way at
+    1.0 (up to 0.362 mm): from 0.5 on the rows do not stand where they stood but up to one move beyond. Said here
+    with no bar of its own beyond L2's 0.40 mm.
+A2  Said against myself: a run of the reader before its commit showed that L1 (a) as I worded it counts the skin
+    named behind the lips where it shows between the lips' faces (the lips' own seam): from the front it read 4,171
+    of 4,757 columns on pair n and the same with the move. I do not reword it after seeing a number: L1 (a) stands
+    as written and is printed as written. Beside it, with no bar, the same count over the px that show the inside
+    alone (a mouth's part or nothing) is printed. The lead's L1 is read on the stills by (b).
