@@ -1,0 +1,10 @@
+The refit's (VT82n) lower row on its kept stills /tmp/mouth-proof/vparts/vt82n, by the parts (B5040's proposal line; a print, nothing changed):
+vince_film_seat6_laugh: W 491; lower row px 2680, columns 402..575; seen height median 15 px = 0.031 W, greatest 27 px = 0.055 W; lower over upper median Lum 0.920
+  top row of the lower row, every 4th column: [676, 668, 669, 669, 670, 671, 672, 673, 674, 677, 682, 679, 679, 679, 679, 680, 680, 681, 682, 688, 682, 680, 679, 679, 678, 678, 678, 678, 678, 679, 674, 673, 672, 671, 670, 670, 669, 669, 670, 685, 684]
+  steps of 3 px or more between neighbouring columns (column, px): [(403, -5), (440, 4), (478, 3), (480, -3), (481, -3), (556, 5), (568, 10)]
+vince_film_seat_laugh: W 244; lower row px 632, columns 471..555; seen height median 8 px = 0.033 W, greatest 13 px = 0.053 W; lower over upper median Lum 0.920
+  top row of the lower row, every 4th column: [607, 605, 605, 606, 607, 611, 610, 610, 610, 611, 610, 610, 609, 609, 610, 607, 606, 605, 605, 612]
+  steps of 3 px or more between neighbouring columns (column, px): [(490, 3), (555, 6)]
+vince_rough_seat6_laugh: W 499; lower row px 3251, columns 396..561; seen height median 20 px = 0.040 W, greatest 26 px = 0.052 W; lower over upper median Lum 0.871
+  top row of the lower row, every 4th column: [676, 662, 662, 663, 663, 664, 665, 666, 667, 668, 669, 674, 673, 673, 674, 674, 675, 675, 675, 676, 676, 683, 674, 674, 674, 673, 673, 672, 672, 672, 672, 670, 668, 667, 666, 665, 664, 664, 663, 662, 662, 670]
+  steps of 3 px or more between neighbouring columns (column, px): [(397, -4), (398, -3), (399, -3), (400, -4), (438, 3), (479, 6), (481, -8), (559, 3), (560, 4), (561, 3)]

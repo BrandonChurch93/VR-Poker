@@ -1,0 +1,292 @@
+{
+ "copy": {
+  "lit": "/tmp/apcopy/F1.png",
+  "crop": [
+   1600,
+   440,
+   1846,
+   630
+  ],
+  "byTheRule": {
+   "T50": {
+    "W": 150,
+    "openingColumns": [
+     96,
+     245
+    ],
+    "firstUpperToothColumn": 130,
+    "darkColumns": 34,
+    "darkColumnsOverW": 0.227,
+    "px": 385,
+    "medianLum": 5.0,
+    "meanRgb": [
+     25.9,
+     9.3,
+     8.1
+    ],
+    "pxUnderLum20": 290,
+    "pxUnderLum10": 257,
+    "edge1px": {
+     "outside": 55.5,
+     "inside": 39.1,
+     "step": 16.4,
+     "pxOutside": 94
+    },
+    "edge3px": {
+     "outside": 87.8,
+     "inside": 5.4,
+     "step": 82.4
+    },
+    "openingPx": 4953,
+    "upperTeethPx": 1482,
+    "lowerTeethPx": 208
+   },
+   "T40": {
+    "W": 147,
+    "openingColumns": [
+     99,
+     245
+    ],
+    "firstUpperToothColumn": 130,
+    "darkColumns": 31,
+    "darkColumnsOverW": 0.211,
+    "px": 343,
+    "medianLum": 4.1,
+    "meanRgb": [
+     19.7,
+     5.9,
+     5.1
+    ],
+    "pxUnderLum20": 290,
+    "pxUnderLum10": 257,
+    "edge1px": {
+     "outside": 50.5,
+     "inside": 23.5,
+     "step": 27.0,
+     "pxOutside": 86
+    },
+    "edge3px": {
+     "outside": 86.8,
+     "inside": 5.0,
+     "step": 81.8
+    },
+    "openingPx": 4901,
+    "upperTeethPx": 1482,
+    "lowerTeethPx": 208
+   },
+   "T60": {
+    "W": 153,
+    "openingColumns": [
+     93,
+     245
+    ],
+    "firstUpperToothColumn": 130,
+    "darkColumns": 37,
+    "darkColumnsOverW": 0.242,
+    "px": 486,
+    "medianLum": 8.3,
+    "meanRgb": [
+     39.2,
+     17.1,
+     14.9
+    ],
+    "pxUnderLum20": 290,
+    "pxUnderLum10": 257,
+    "edge1px": {
+     "outside": 64.1,
+     "inside": 54.7,
+     "step": 9.4,
+     "pxOutside": 106
+    },
+    "edge3px": {
+     "outside": 74.5,
+     "inside": 18.4,
+     "step": 56.1
+    },
+    "openingPx": 5077,
+    "upperTeethPx": 1482,
+    "lowerTeethPx": 208
+   }
+  }
+ },
+ "film13": {
+  "lit": "/tmp/mouth-proof/sal231/take/parts/mend/join_peak/sal_film_seat6_F1.03_f124.png",
+  "crop": [
+   400,
+   470,
+   900,
+   700
+  ],
+  "byTheParts": {
+   "W": 369,
+   "openingColumns": [
+    75,
+    443
+   ],
+   "firstUpperToothColumn": 127,
+   "darkColumns": 52,
+   "darkColumnsOverW": 0.141,
+   "px": 891,
+   "medianLum": 1.5,
+   "meanRgb": [
+    12.3,
+    2.3,
+    1.3
+   ],
+   "pxUnderLum20": 829,
+   "pxUnderLum10": 809,
+   "edge1px": {
+    "outside": 54.3,
+    "inside": 3.5,
+    "step": 50.8,
+    "pxOutside": 182
+   },
+   "edge3px": {
+    "outside": 117.9,
+    "inside": 1.5,
+    "step": 116.4
+   },
+   "gumPx": 0,
+   "openingPx": 21951,
+   "pxLeftOfTheToothByPart": {
+    "hollow": 891
+   }
+  },
+  "byTheRule": {}
+ },
+ "film26": {
+  "lit": "/tmp/mouth-proof/sal231/take/parts/mend/join_peak/sal_film_seat_F1.03_f124.png",
+  "crop": [
+   470,
+   505,
+   720,
+   620
+  ],
+  "byTheParts": {
+   "W": 184,
+   "openingColumns": [
+    37,
+    220
+   ],
+   "firstUpperToothColumn": 64,
+   "darkColumns": 27,
+   "darkColumnsOverW": 0.147,
+   "px": 227,
+   "medianLum": 1.5,
+   "meanRgb": [
+    12.1,
+    2.4,
+    1.3
+   ],
+   "pxUnderLum20": 210,
+   "pxUnderLum10": 208,
+   "edge1px": {
+    "outside": 70.0,
+    "inside": 2.9,
+    "step": 67.1,
+    "pxOutside": 97
+   },
+   "edge3px": {
+    "outside": 136.3,
+    "inside": 2.0,
+    "step": 134.3
+   },
+   "gumPx": 0,
+   "openingPx": 5395,
+   "pxLeftOfTheToothByPart": {
+    "hollow": 227
+   }
+  },
+  "byTheRule": {}
+ },
+ "rough13": {
+  "lit": "/tmp/mouth-proof/sal231/take/parts/mend/join_peak/sal_rough_seat6_F1.03_f124.png",
+  "crop": [
+   400,
+   470,
+   900,
+   700
+  ],
+  "byTheParts": {
+   "W": 332,
+   "openingColumns": [
+    79,
+    410
+   ],
+   "firstUpperToothColumn": 122,
+   "darkColumns": 43,
+   "darkColumnsOverW": 0.13,
+   "px": 1162,
+   "medianLum": 0.6,
+   "meanRgb": [
+    22.6,
+    7.6,
+    5.0
+   ],
+   "pxUnderLum20": 951,
+   "pxUnderLum10": 932,
+   "edge1px": {
+    "outside": 51.5,
+    "inside": 3.5,
+    "step": 48.0,
+    "pxOutside": 168
+   },
+   "edge3px": {
+    "outside": 72.1,
+    "inside": 1.1,
+    "step": 71.0
+   },
+   "gumPx": 0,
+   "openingPx": 22115,
+   "pxLeftOfTheToothByPart": {
+    "hollow": 1162
+   }
+  },
+  "byTheRule": {}
+ },
+ "rough26": {
+  "lit": "/tmp/mouth-proof/sal231/take/parts/mend/join_peak/sal_rough_seat_F1.03_f124.png",
+  "crop": [
+   470,
+   505,
+   720,
+   620
+  ],
+  "byTheParts": {
+   "W": 162,
+   "openingColumns": [
+    40,
+    201
+   ],
+   "firstUpperToothColumn": 61,
+   "darkColumns": 21,
+   "darkColumnsOverW": 0.13,
+   "px": 279,
+   "medianLum": 0.6,
+   "meanRgb": [
+    20.6,
+    6.5,
+    4.2
+   ],
+   "pxUnderLum20": 231,
+   "pxUnderLum10": 226,
+   "edge1px": {
+    "outside": 66.2,
+    "inside": 3.2,
+    "step": 63.0,
+    "pxOutside": 80
+   },
+   "edge3px": {
+    "outside": 65.6,
+    "inside": 0.6,
+    "step": 65.0
+   },
+   "gumPx": 0,
+   "openingPx": 5360,
+   "pxLeftOfTheToothByPart": {
+    "hollow": 279
+   }
+  },
+  "byTheRule": {}
+ }
+}

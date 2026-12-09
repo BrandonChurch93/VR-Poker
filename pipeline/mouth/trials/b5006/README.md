@@ -45,3 +45,23 @@ at c6d8dcd4). Reader `holetrace.py`, out `sal_rough_d210_f9_hole.json`; picture 
 
 `glbsame.join_flap52ec8e49.rough.txt`: 2 accessors differ, jawOpen (21 rows) and sal_laughUpperLip (27 rows), all of part 0; parts 1 to 5 the same in
 every accessor. `laughstrip.join_09ad72e7.txt` and `laughstrip.flap_52ec8e49.txt`: rough level 0.575 / 0.207, seat 0.569 / 0.226 on both. No fit was run.
+
+## B5024 (4): the corner's dark on the copy and at Sal's laugh's peak (a print; no fit, no trial drawn)
+
+`peakdraw.sh` drew the join's pair (film blob c5fdc601, rough blob c647356e) at the game's take F1.03 frame 124 (night.first), 13.3 and 26.3 degrees
+upright, each lit still with its flat part colours (`sal_peak_f124.frames.jsonl`, `sal_peak_f124.stills.sha256`; the stills are outside the tree).
+`cornerdark.py` reads them BY THE PARTS and reads a copy of F1's laughing mouth (/tmp/apcopy/F1.png, a copy; cut 1600,440,1846,630, ended by hand at
+the stick's left end) BY A RULE OF COLOUR, which is written at the head of the file; `sal_peak_and_copy_cornerdark.json` is its whole print.
+
+| | W px | dark's columns over W | px | median Lum | px under Lum 10 | step 1 px | step 3 px | gum px |
+|---|---|---|---|---|---|---|---|---|
+| copy of F1 (rule, T 50; 40 / 60 beside) | 150 (147 / 153) | 0.227 (0.211 / 0.242) | 385 | 5.0 (4.1 / 8.3) | 257 | 16.4 (27.0 / 9.4) | 82.4 (81.8 / 56.1) | none SEEN at 4x; the rule does not part gum from lip |
+| Sal film 13.3 | 369 | 0.141 | 891, all hollow | 1.5 | 809 | 50.8 | 116.4 | 0 |
+| Sal film 26.3 | 184 | 0.147 | 227, all hollow | 1.5 | 208 | 67.1 | 134.3 | 0 |
+| Sal rough 13.3 | 332 | 0.130 | 1,162, all hollow | 0.6 | 932 | 48.0 | 71.0 | 0 |
+| Sal rough 26.3 | 162 | 0.130 | 279, all hollow | 0.6 | 226 | 63.0 | 65.0 | 0 |
+
+W ends at the stick or cigar at the right in every row, so it is not the whole mouth's width; the copy's view is not the stills' (how far apart: UNKNOWN).
+On the stills the 1 px ring's outside px are the 1 px blends at the parts' borders; the 3 px ring is past them.
+
+`vt82n_lower_row.print.txt`: the refit's lower row on its kept stills, for B5040's proposal line (seen height, the top's steps, lower over upper Lum).
