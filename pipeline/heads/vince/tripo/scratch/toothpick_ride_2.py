@@ -328,6 +328,12 @@ def load(work, part):
     recs = []
     for p in sorted(glob.glob(os.path.join(work, f"{part}.out.*.jsonl"))):
         recs += [json.loads(l) for l in open(p) if l.strip()]
+    # the carrier writes id, step and rows only: a candidate's V and its V's id are taken back from the part's own spec
+    said = {c["id"]: c for p in sorted(glob.glob(os.path.join(work, f"{part}.spec.*.json"))) for c in json.load(open(p))["cands"]}
+    for r in recs:
+        for k in ("v", "vid"):
+            if k in said.get(r["id"], {}):
+                r.setdefault(k, said[r["id"]][k])
     return recs
 
 
