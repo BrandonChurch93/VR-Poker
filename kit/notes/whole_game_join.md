@@ -4659,3 +4659,13 @@ All MEASURED here unless marked.
 - MEASURED. tests/page.b3635-reload on b22f4515 (1 file, browser, alone, 8:16 PM): 2 failed of 2: film 64.4 s against 5 (named); rough 5.176 s against 5 (NOT on the list; a time row; three more reads alone with uptime are queued, B3332 (4)).
 - STATED by the back reader: END J (9f13659d): nothing red off the list; tests/table. 82 files, 1 failed (throwman 0.07098 against 0.05).
 - The tip `agent/whole-game-upper` stays e2d1b74e6b9e80d33c3e07d9a65ca411e8f63b90.
+
+### 8:38 PM MT, Dec 8, 2026 (heartbeat)
+
+- MEASURED. PUSHED 8:37 PM: `agent/whole-game-upper` = db4297607e926ba09668e4b87fd790d6b40698f1 (read back by `git ls-remote`): b22f4515 (the page's a9dfe80b, six browser test files; tree 7f47f85e8cdd84816938a017ab9db576db2e0866) and db429760 (Vince's head.json made again; tree 8049688b01a08e4176c66fc596f1eb7203bf81b8). Marks 43 on both, record rows differ 0, trailer once.
+- MEASURED. tests/page.b3635-reload on b22f4515 (1 file, browser, alone), four reads: rough 5.176 s RED (8:16 PM), passed (8:25 PM), passed (8:27 PM), 5.482 s RED (8:30 PM), bar 5; film 64.4, 66.5, 60.3, 63.0 s. Beside read 1 and the last seconds of read 4 I ran git merges and fetches in another tree. The rough row is the page's builder's by name (the lead's B4513 (1)).
+- The head.json row of tests/men.headdrawn is off the list at db429760 (STATED by the back reader, 14 rows, 0 failed).
+- MEASURED. The unread line `agent/whole-game-upper-unread-2` = a3d40e9cee3c51894638ac6f9f4a21921196970d. Over 7c35cf9c, each a merge of its own: b5cf9163 (the light's 04ee3cfb), 6001d585 (the shop's df61ff23, TEST, red on that link by his word), d220e1ff (the shop's fdf46319), 33f65033 (Sal's second's 49c6e273), 7f79e497 (Vince's head's 904b13a9, 130 files of tests, tools, prints and records), 226560f6 (the table's 26d2d379, the stacks' half turn), a3d40e9c (the page's 314410de). Marks 48, record rows differ 0 on a3d40e9c.
+- MEASURED. The record's tool on a3d40e9c against its run on 7c35cf9c: handSkinSeat film left_hand pixels 8381 -> 8390, lumaSpread 118 -> 117; local commit b1dd10143c4099e64279c79bc41c94f1737e6779, not pushed; cause UNKNOWN among the links between.
+- STATED by the back reader: END K (c54d3e26), END L (0c9c5c51): nothing red off the list. END M (b0f2ddb8, the faces' 2d234794): tests/faces.laugh-bursts.test.ts:137 RED OFF THE LIST, 0.4286 against under 0.1; green on K. Its hash went to the faces' owner and to the lead (1578). b0f2ddb8 and the links over it stay off the tip.
+- Vince's pair x (be506651; film c7ad6fb5, rough 83483fad) lies on the unread line from 656a2c3f up; the tip db429760 holds film 962f9717 and rough c8eaaa7a (MEASURED, git ls-tree).
