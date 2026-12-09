@@ -62,6 +62,9 @@ rest. The other hand stays at rest unless the lead rules form (b) of (C6).
 - (C8) The way: on the lift and the setting down the hand and the camera clear every solid by the script's own
   rule; the table records no hit of the camera on anything; every other thing on the table rests within 1 mm (mine)
   of where it stood.
+  NOTE (ruling B5320 (4)): the row reads the player's things and nobody's things on his side of the table. The men's
+  things are out of it, since the men play on while the hand works: MEASURED on the red test 757b2b31, stack.Sal.14
+  went 413.3 mm on seed 1987 and 351.5 mm on seed 5, stack.Donnie.14 338.2 mm on seed 9, each a man's own bet.
 - (C9) Set down: the camera stands again within 10 mm of where it stood and within 5 degrees of upright (both mine);
   the hand comes back to rest in the rest pose as B3142 (5) left it, to the last number.
 - (C10) Nothing else moves: line_ticks for seeds 1987, 2, 5 and 9 as they stand (B1105, B1116: the new step draws no
@@ -77,3 +80,16 @@ rest. The other hand stays at rest unless the lead rules form (b) of (C6).
 - Whether a played night lets the hands lift a thing while a move of the game is asked (the move reader's rules).
 - Who calls the script on a played night (the night's player buys nothing today).
 - What the men do at a snap with no man named.
+
+## Rulings since (B5312, B5320)
+
+- (C6): form (a). The hand: the right. The offered numbers stand as the bars and none moves after a build.
+- Who calls the script: the hands' own test, with the scripted hands' `add`.
+- NOT BUILT, kept as a note: the way the whole hand's script would call it on a played night is one more option on
+  `playerHands` (src/hands/player-script.ts: PlayerHandsOptions, and `think`, which would lay the camera's lines at
+  a named step when the hands are idle and the right hand is empty), passed by whoever makes the night's hands
+  (src/capture/worldtake.ts line 128, read only for the hands, B794). A night that does not pass it draws no number
+  more and lays no line more.
+- (C5), a find passed to the shop by the lead: MEASURED on the red test, the camera held up before the chest stands
+  0.830 to 0.885 m from Donnie's drawn head, 0.979 to 1.037 m from Vince's, 1.060 to 1.075 m from Sal's, against the
+  shop's 0.4 m.
