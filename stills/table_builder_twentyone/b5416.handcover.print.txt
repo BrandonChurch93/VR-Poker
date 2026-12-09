@@ -1,0 +1,60 @@
+B5416 (4): ONE MEASURE, NO BUILD: a roll's outline from above, and a hand's cover over the pot's disc from above
+and from the player's eyes. A print of the second table's builder, written 3:34:02 PM MT, Dec 9, 2026.
+Every number MEASURED by me by the one command below; NOT CHECKED by the first builder. Headset: UNKNOWN.
+No picture; read by no eye.
+
+CHECKOUT 81b224a50209800f7904fcb3a3b79527220c65d8 (the line's game code, that of ab14c7dc), 0 changes; the probe
+  tests/zz_handcover.test.ts untracked beside it and taken out again (after: 0 changes, 0 zz).
+PROBE   zz_handcover.test.ts.txt beside this print, sha256
+        8f8793dac165b15f62803526d2dbf1eb5ac584741a515c09b2b3ddf593449745
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/zz_handcover.test.ts
+        by: /tmp/handcover.sh /home/user/prints/b5416.handcover.81b224a5.raw.txt   (handcover.sh.txt beside)
+START 3:28:47 PM MT (free 4,813 MB), END 3:32:20 PM MT, EXIT 0, 1 passed. Raw: b5416.handcover.81b224a5.raw.txt
+
+HOW IT IS READ (mine; each a choice of mine, none ruled)
+  The scene: the first builder's road of zz_wayheap3k: the three built men from the rough files, the table built,
+  every man and the table drawn on EVERY tick; night.first to its end by the made-up player, the list read, seed 2.
+  A hand: the points of a man's skin whose heaviest bone is his hand's or a finger's (R or L); his forearm likewise.
+  OVER THE POT'S DISC: some point of the HAND (not the forearm) lies, from straight above, inside the disc of 125 mm
+  about (0, 0) and under 300 mm over the felt.
+  From the eyes: the eye point (0, 1.2, 0.898) m, the seat's eye of my seat stills. A point of a piece is hidden when
+  the hand's or forearm's skin, thrown from the eye onto the level of that point, covers it and is higher than it.
+  A grid of 2 mm. A stack's top is read at 45 points; a standing roll at 64 (its top and the half side to the eye).
+  NOT READ: the player's own hand (none is in this scene); seed 1987; any tier but rough.
+
+(1) THE ROLL'S OUTLINE FROM ABOVE
+  By the world (footprintOf of roll.Donnie.0 as it stands at tick 1, upright): 16 corners, 34.66 cm2, 67.29 mm by
+  67.29 mm; drawn around a circle of radius 33.00 mm, 34.21 cm2. It stands 54.00 mm high (a stack is 6.00 mm).
+  In the file public/models/table/table_props.rough.glb the thing "tablethingroll": its box 66.00 x 54.00 x 52.65 mm
+  (x, up, z, the file's own frame), its skin from above 34.1 cm2. How draw.ts sizes and turns it was not read.
+  A stack from above 84.42 cm2; five of them 422.10 cm2. The pot's disc 490.9 cm2.
+
+(2) WHOSE HAND IS OVER THE POT'S DISC, the whole night of seed 2 (71,492 ticks)
+  Vince:  0 ticks.     Donnie:  0 ticks.     (How near their hands come was not printed: UNKNOWN.)
+  Sal:    1,328 ticks in 31 visits; a stamped stack of his own was on its way in 5 of them, each of kind "pot".
+  So on no tick of the night is a hand of the two men who bet over the disc; no bet, call or raise of any man has
+  a hand over it. The player's own hand: not read.
+
+(3) WHAT SAL'S HAND AND FOREARM COVER, the most over his 1,328 ticks
+  the disc from straight above            129.3 cm2 of 490.2 (tick 15148)
+  the disc from the eyes, on the felt      22.8 cm2 of 490.2 (tick 52332)
+  the hand's lowest point over the felt   least 7.22 mm, middle 40.93 mm, most 175.86 mm (a roll stands 54.00 mm)
+  pot stacks at rest hidden by half or more of their top:
+     from the eyes  6 at once at the most (of 34 at rest, tick 15152); 5 or more on 4 ticks, in 1 of 31 visits
+     from above     13 at once at the most (of 34 at rest, tick 15148)
+     ticks with 5 or more stacks at rest: 868; visits with 5 or more at rest: 12
+     visits by the most hidden by half from the eyes: none 28, one 1, three 1, five or more 1
+     the most of one stack hidden from the eyes: 0.800 (stack.Donnie.7, tick 15148)
+  a roll standing on the felt, the share hidden from the eyes:
+     at the disc's middle     0.109 at the most (tick 15152); 0.5 or more on 0 ticks
+     under the hand itself    0.500 at the most (tick 15152, at (45.36, -35.29) mm, the hand 39.25 mm over the
+                              felt); 0.5 or more on 4 ticks, in 1 of 31 visits; in 0 of the 5 visits with a put
+
+(4) WHAT IT SAYS OF MY PROPOSED BARS (pot-fifties-under-hand.BARS.md, 6ee8abea), mine
+  N2 (a change only on a tick a hand is over the pot's disc): by this reading only Sal's hand is ever there, 31
+     times in the night, 12 of them with five or more stacks at rest. A change on a man's bet has no such tick.
+  N3 (each piece that goes or comes hidden by 0.5 or more from the eyes): NOT HOLDABLE with the hands as they move
+     on the line. Five stacks hidden by half at once: 4 ticks of one visit in the night. A roll hidden by half:
+     the same 4 ticks, at exactly 0.500, and only where the hand is, not at the disc's middle.
+  This is the line's motion, one night, rough. A build that brought a hand over the pot would be the men's
+  builder's and Sal's scene's, not the table's; none is proposed here.

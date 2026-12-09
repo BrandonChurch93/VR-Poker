@@ -1,0 +1,40 @@
+HEAD 81b224a50209800f7904fcb3a3b79527220c65d8 changes 0 (the probe tests/zz_handcover.test.ts untracked beside)
+PROBE /home/user/probes/zz_handcover.test.ts sha256 8f8793dac165b15f62803526d2dbf1eb5ac584741a515c09b2b3ddf593449745
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/zz_handcover.test.ts   (by /tmp/handcover.sh /home/user/prints/b5416.handcover.81b224a5.raw.txt)
+START 3:28:47 PM free 4813 MB
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_handcover.test.ts > zz_handcover > seed 2: a roll's outline, and a hand's cover over the pot's disc from above and from the player's eyes
+HANDCOVER KINDS (src/scenes/table/kinds.ts): roll shape disc, size 66.00 x 54.00 x 54.00 mm; stack shape box, size 134.00 x 6.00 x 63.00 mm; the pot's disc 125.00 mm about (0, 0): 490.9 cm2 (490.2 cm2 by the grid of 2.00 mm); the felt at 740.00 mm; the eye (0, 1.2, 0.898) m
+
+stdout | tests/zz_handcover.test.ts > zz_handcover > seed 2: a roll's outline, and a hand's cover over the pot's disc from above and from the player's eyes
+HANDCOVER THE ROLL IN THE FILE public/models/table/table_props.rough.glb, things named with "roll": "tablethingroll" (Mesh): its box 66.00 x 54.00 x 52.65 mm (x, up, z, in the file's own frame); from above its skin covers 34.1 cm2 (280 triangles). How src/scenes/table/draw.ts sizes and turns it was NOT read.
+HANDCOVER A MAN: Sal (his wrist 462.14 mm from that seat's middle at tick 1); 2 skinned meshes with a hand or forearm; points of hands 805, of forearms 694, triangles 1325; wrist bones hand_L, hand_R
+HANDCOVER A MAN: Vince (his wrist 313.80 mm from that seat's middle at tick 1); 2 skinned meshes with a hand or forearm; points of hands 1438, of forearms 836, triangles 3053; wrist bones hand_L, hand_R
+HANDCOVER A MAN: Donnie (his wrist 357.26 mm from that seat's middle at tick 1); 2 skinned meshes with a hand or forearm; points of hands 1181, of forearms 842, triangles 2521; wrist bones hand_L, hand_R
+HANDCOVER THE ROLL'S OUTLINE FROM ABOVE BY THE WORLD (footprintOf, tick 1, roll.Donnie.0, its own up 1.0000 of the room's up, its middle 27.00 mm over the felt): 16 corners, 34.66 cm2, 67.29 mm along x by 67.29 mm along z; the circle it is drawn around: radius 33.00 mm, 34.21 cm2; it stands 54.00 mm high. A stack from above: 84.42 cm2, five of them 422.10 cm2.
+HANDCOVER THE NIGHT seed 2: 71492 ticks (last world.tick 71492), over true
+HANDCOVER Sal: ticks with his hand over the pot's disc 1328, in 31 visits (5 of them with a stamped stack of his own on its way: pot). THE DISC UNDER HAND AND FOREARM, the most: from above 129.3 cm2 (tick 15148); from the eyes, thrown on the felt, 22.8 cm2 (tick 52332); of the disc's 490.2 cm2. The hand's lowest point over the felt on those ticks: least 7.22 mm, middle 40.93 mm, most 175.86 mm (a roll stands 54.00 mm).
+HANDCOVER Sal: THE POT'S STACKS AT REST HIDDEN BY HALF OR MORE OF THEIR TOP (45 points each): from the eyes the most at once 6 (of 34 at rest, tick 15152); from above the most 13 (of 34 at rest, tick 15148); ticks with 5 or more at rest 868, ticks with 5 or more hidden by half from the eyes 4; the most of one stack hidden from the eyes 0.800 (stack.Donnie.7, tick 15148). BY VISIT: with 5 or more at rest 12; with 5 or more hidden by half on some tick 1; with 1 or more 3; the most by visit: 0: 28, 1: 1, 2: 0, 3: 1, 4: 0, 5 or more: 1
+HANDCOVER Sal: A ROLL STANDING ON THE FELT (its top and the half of its side to the eyes, 64 points), the share hidden from the eyes by his hand and forearm: at the disc's middle the most 0.109 (tick 15152), 0.5 or more on 0 ticks, in 0 of 31 visits; UNDER THE HAND (the middle of the hand's points over the disc, kept inside the disc) the most 0.500 (tick 15152, at (45.36, -35.29) mm, the hand's lowest point 39.25 mm over the felt), 0.5 or more on 4 ticks, in 1 of 31 visits (of the 5 with a put of his: 0)
+HANDCOVER Vince: ticks with his hand over the pot's disc 0, in 0 visits (0 of them with a stamped stack of his own on its way: none). THE DISC UNDER HAND AND FOREARM, the most: from above -0.0 cm2 (tick 0); from the eyes, thrown on the felt, -0.0 cm2 (tick 0); of the disc's 490.2 cm2. The hand's lowest point over the felt on those ticks: least none mm, middle NaN mm, most none mm (a roll stands 54.00 mm).
+HANDCOVER Vince: THE POT'S STACKS AT REST HIDDEN BY HALF OR MORE OF THEIR TOP (45 points each): from the eyes the most at once -1 (, tick 0); from above the most -1 (, tick 0); ticks with 5 or more at rest 0, ticks with 5 or more hidden by half from the eyes 0; the most of one stack hidden from the eyes -1.000 (, tick 0). BY VISIT: with 5 or more at rest 0; with 5 or more hidden by half on some tick 0; with 1 or more 0; the most by visit: 0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5 or more: 0
+HANDCOVER Vince: A ROLL STANDING ON THE FELT (its top and the half of its side to the eyes, 64 points), the share hidden from the eyes by his hand and forearm: at the disc's middle the most -1.000 (tick 0), 0.5 or more on 0 ticks, in 0 of 0 visits; UNDER THE HAND (the middle of the hand's points over the disc, kept inside the disc) the most -1.000 (tick 0, ), 0.5 or more on 0 ticks, in 0 of 0 visits (of the 0 with a put of his: 0)
+HANDCOVER Donnie: ticks with his hand over the pot's disc 0, in 0 visits (0 of them with a stamped stack of his own on its way: none). THE DISC UNDER HAND AND FOREARM, the most: from above -0.0 cm2 (tick 0); from the eyes, thrown on the felt, -0.0 cm2 (tick 0); of the disc's 490.2 cm2. The hand's lowest point over the felt on those ticks: least none mm, middle NaN mm, most none mm (a roll stands 54.00 mm).
+HANDCOVER Donnie: THE POT'S STACKS AT REST HIDDEN BY HALF OR MORE OF THEIR TOP (45 points each): from the eyes the most at once -1 (, tick 0); from above the most -1 (, tick 0); ticks with 5 or more at rest 0, ticks with 5 or more hidden by half from the eyes 0; the most of one stack hidden from the eyes -1.000 (, tick 0). BY VISIT: with 5 or more at rest 0; with 5 or more hidden by half on some tick 0; with 1 or more 0; the most by visit: 0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5 or more: 0
+HANDCOVER Donnie: A ROLL STANDING ON THE FELT (its top and the half of its side to the eyes, 64 points), the share hidden from the eyes by his hand and forearm: at the disc's middle the most -1.000 (tick 0), 0.5 or more on 0 ticks, in 0 of 0 visits; UNDER THE HAND (the middle of the hand's points over the disc, kept inside the disc) the most -1.000 (tick 0, ), 0.5 or more on 0 ticks, in 0 of 0 visits (of the 0 with a put of his: 0)
+
+ ✓ |unit| tests/zz_handcover.test.ts (1 test) 209671ms
+     ✓ seed 2: a roll's outline, and a hand's cover over the pot's disc from above and from the player's eyes  209670ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  22:28:48
+   Duration  212.50s (transform 2.23s, setup 0ms, import 2.65s, tests 209.67s, environment 0ms)
+
+EXIT 0
+END 3:32:20 PM
+Headset: UNKNOWN
+after: changes 0, zz 0
+HANDCOVER DONE
