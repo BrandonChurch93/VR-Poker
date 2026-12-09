@@ -1,0 +1,35 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.rowswhole.test.ts > the rows whole: config.game.orderedRowsWhole > with the key false the three nights are the standing ones, no step waits at the gate and nothing of it is written
+MEASURED key false, seed 2: last tick 67059, chained sha256 e2a102439332e890…, the standing reading; 13 hands, 88.5 s a hand between starts (mean); steps held at the gate 0
+
+ ❯ |unit| tests/men.rowswhole.test.ts (3 tests | 1 failed | 2 skipped) 61171ms
+     ↓ the key is false today
+     × with the key false the three nights are the standing ones, no step waits at the gate and nothing of it is written 61170ms
+     ↓ with the key true: Sal's ordered rows run whole, no order is dropped, the player's step is never held, and a row holds no step longer than its own length
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/men.rowswhole.test.ts > the rows whole: config.game.orderedRowsWhole > with the key false the three nights are the standing ones, no step waits at the gate and nothing of it is written
+AssertionError: seed 3, the chained sha256 of world.game and world.talk: expected 'a62cb5907cf039ee' to be '661d1469c24b88b1' // Object.is equality
+
+Expected: "661d1469c24b88b1"
+Received: "a62cb5907cf039ee"
+
+ ❯ tests/men.rowswhole.test.ts:145:101
+    143|       const n = read(seed, false);
+    144|       expect(n.lastTick, `seed ${seed}, last tick`).toBe(STANDING[seed…
+    145|       expect(n.chain.slice(0, 16), `seed ${seed}, the chained sha256 o…
+       |                                                                                                     ^
+    146|       expect(n.gate, `seed ${seed}: the gate's count`).toEqual({ rows:…
+    147|       expect(n.engineUntilSeen, `seed ${seed}: engineUntil is not writ…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 skipped (3)
+   Start at  01:29:47
+   Duration  63.34s (transform 1.45s, setup 0ms, import 1.97s, tests 61.17s, environment 0ms)
+

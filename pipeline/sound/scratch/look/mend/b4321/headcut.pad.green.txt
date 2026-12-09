@@ -1,0 +1,13 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ |unit| tests/sound.headcut.test.ts (8 tests) 2919ms
+     ✓ the ship step ships a cut that passes the kit's checks as the row's piece; its entry and its lines say it is a head cut, its two numbers and the ruling; the take's file is not changed  910ms
+     ✓ as the table stands (B4338 (1), choice (b)): the ship step, given no table of a test's, ships the cut with 0.215 s of silence after its tail, 0.480 s in all, and what the tree ships is that cut  979ms
+     ✓ with no row of the table for it, a take ships whole as before: the table is the one way a head is cut  555ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  01:32:44
+   Duration  4.03s (transform 677ms, setup 0ms, import 866ms, tests 2.92s, environment 0ms)
+
