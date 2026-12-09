@@ -219,9 +219,18 @@ const PIN_WIDTH_RAD = 0.005;
 // 0.2163, 0.2214 -> 0.2618, 0.2560 -> 0.2377. Bar 0.30 rad and width 0.005 rad untouched. Donnie's 0.2618 at
 // tick 6,064 is a sip's rise begun inside the ease of a look's turn (traced: the lead's B4861 (3)); it is
 // pinned as it reads and stands on the list to mend (B4922), not held to be right.
+//
+// DONNIE'S SEED 1987 PIN RETAKEN, 0.2618 -> 0.2331 (the lead's B4933 (3), Dec 9, 2026: "ONE TEST commit of its own
+// that retakes Donnie's seed 1987 pin from 0.2618 to 0.2331, naming this ruling and both ticks. The bar 0.30 is not
+// moved. No other pin is touched"). The cause: the head and neck's turn of the look stands through the rise of a
+// sip begun inside a look's ease (src/scenes/men/lookhold.ts, `riseInsideEase`; B4922 (3)). The 0.2618 was the
+// step at tick 6,064 (sip.3 step 1 of the sip begun on tick 6,060, the look changed on tick 6,036); his largest
+// step of that night is now 0.2331 rad at tick 49,652 (idle). SEEN RED on the scratch commit with the hunk
+// (1 failed | 1 passed (2): "seed 1987 Donnie: 0.2331 rad at tick 49652, pinned 0.2618"); the other five pins and
+// Sal's three read as before.
 const TODAY: Record<"Vince" | "Donnie", Record<number, number>> = {
   Vince: { 2: 0.2388, 1987: 0.2597, 3: 0.2389 },
-  Donnie: { 2: 0.2163, 1987: 0.2618, 3: 0.2377 },
+  Donnie: { 2: 0.2163, 1987: 0.2331, 3: 0.2377 },
 };
 
 const k = config.clock.tickHz / config.clock.puppetStepHz;
