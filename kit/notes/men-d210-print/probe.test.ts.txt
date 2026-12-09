@@ -1,0 +1,55 @@
+// SCRATCH PROBE, never committed (the lead's B4323 (1)): Sal on D2.10 as the night plays it. Per tick: the game's
+// action, the pose drawn (clip and step), how far head and chest bones went since the step before, and the face's
+// laugh shapes; beside the row's beats (src/scenes/men/laughbeats.json). Nothing of Sal's files is changed.
+import type * as THREE from "three";
+import { writeFileSync } from "node:fs";
+import { describe, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { World } from "../src/core/world";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { joinFromDisk } from "../src/scenes/sal/built/testing";
+import beatsFile from "../src/scenes/men/laughbeats.json";
+import { readTheList } from "../src/sound/testing/listread";
+
+const SEED = Number(process.env.SEED ?? 3), ROW = process.env.ROW ?? "D2.10", SINCE = Number(process.env.SINCE ?? 57254);
+const LEAD = 12, TAIL = 24;
+const OUT = process.env.OUT ?? "/tmp/gen/wr/d210/out.tsv";
+describe("probe: Sal on a row with its own performance", () => {
+  it(`seed ${SEED} ${ROW} since ${SINCE}`, async () => {
+    await readTheList();
+    const row = (beatsFile as unknown as { rows: Record<string, { beats: number[]; end: number }> }).rows[ROW]!;
+    const night = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
+    const w = night.engine.world as World;
+    const man = await joinFromDisk((process.env.TIER ?? "rough") as "rough", { lines: [ROW] });
+    seatSal(man, config);
+    const bones: Record<string, THREE.Object3D | undefined> = {};
+    man.root.traverse((o) => { for (const n of ["head", "neck", "chest", "spine_2"]) if (o.name === n && !bones[n]) bones[n] = o; });
+    console.log(`D210 bones: ${Object.entries(bones).map(([n, o]) => `${n} ${o ? "yes" : "NO"}`).join(", ")}; beats ${JSON.stringify(row.beats)} end ${row.end}`);
+    const at = (o: THREE.Object3D | undefined): number[] => { if (!o) return [NaN, NaN, NaN]; const e = o.matrixWorld.elements; return [e[12]!, e[13]!, e[14]!]; };
+    const elev = (o: THREE.Object3D | undefined): number => { if (!o) return NaN; const e = o.matrixWorld.elements; return Math.asin(e[9]! / Math.hypot(e[8]!, e[9]!, e[10]!)) * 180 / Math.PI; };
+    const from = SINCE - LEAD, to = SINCE + row.end + TAIL;
+    while (w.tick < from) night.engine.step(Math.min(500, from - w.tick));
+    const rows = ["tick\toff\tbeat\taction\taction_off\tline\tclip.step\thead_step_mm\tchest_step_mm\thead_y_mm\tchest_y_mm\thead_elev_deg\tchest_elev_deg\tjawOpen\tsmile\tsal_laughUpperLip\tcheekSquint\tface_head_pitch_deg\tlaugh_shapes"];
+    let wasHead: number[] | null = null, wasChest: number[] | null = null, wasPose = "";
+    const steps: { off: number; pose: string; head: number; chest: number; action: string }[] = [];
+    for (; w.tick <= to; night.engine.step(1)) {
+      const shown = man.drawAt(w as never, w.tick);
+      man.root.updateMatrixWorld(true);
+      const s = w.men.Sal, off = w.tick - SINCE;
+      const h = at(bones.head), c = at(bones.chest ?? bones.spine_2);
+      const dh = wasHead ? Math.hypot(h[0]! - wasHead[0]!, h[1]! - wasHead[1]!, h[2]! - wasHead[2]!) * 1000 : 0;
+      const dc = wasChest ? Math.hypot(c[0]! - wasChest[0]!, c[1]! - wasChest[1]!, c[2]! - wasChest[2]!) * 1000 : 0;
+      const sh = shown.face.shapes as Record<string, number>;
+      const pose = `${shown.now.name}.${shown.now.step}`;
+      const smile = ((sh.mouthSmileLeft ?? 0) + (sh.mouthSmileRight ?? 0)) / 2, squint = ((sh.cheekSquintLeft ?? 0) + (sh.cheekSquintRight ?? 0)) / 2;
+      const named = Object.entries(sh).filter(([n, v]) => /laugh/i.test(n) && v > 0.0005).map(([n, v]) => `${n} ${v.toFixed(3)}`).join(", ");
+      rows.push([w.tick, off, row.beats.includes(off) ? "BEAT" : "", s.action, w.tick - s.actionSince, s.lineId ?? "-", pose, dh.toFixed(2), dc.toFixed(2), (h[1]! * 1000).toFixed(1), (c[1]! * 1000).toFixed(1), elev(bones.head).toFixed(2), elev(bones.chest ?? bones.spine_2).toFixed(2), (sh.jawOpen ?? 0).toFixed(3), smile.toFixed(3), (sh.sal_laughUpperLip ?? 0).toFixed(3), squint.toFixed(3), (shown.face.head.pitch * 180 / Math.PI).toFixed(2), named].join("\t"));
+      if (dh > 0.005 || dc > 0.005 || pose !== wasPose) steps.push({ off, pose, head: dh, chest: dc, action: s.action });
+      wasHead = h; wasChest = c; wasPose = pose;
+    }
+    writeFileSync(OUT, rows.join("\n") + "\n");
+    console.log(`D210 rows ${rows.length - 1} to ${OUT}; ticks on which head or chest went or the pose changed: ${steps.length}`);
+    for (const st of steps) console.log(`D210 step off ${st.off} ${st.action} ${st.pose} head ${st.head.toFixed(2)} mm chest ${st.chest.toFixed(2)} mm`);
+  }, 900_000);
+});
