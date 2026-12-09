@@ -1,0 +1,10 @@
+THE DARTS' SHORT SHEET: three rows, two cuts in each (a and b). The same cut for every one: box (1160, 615, 1560, 915) (x0, y0, x1, y1) in a 2720x1530 seat still, at its drawn size (400 x 300 px, no enlargement), PNG, no label drawn. Which cut is which is not written here.
+command: python3 /home/user/probes/darts3sheet.py /home/user/stills/darts3sheet /home/user/prints/b4973.d.sheet.neutral.txt /home/user/prints/b4973.d.sheet.KEY.local.txt
+darts3.row1.a.png: 400x300 px
+darts3.row1.b.png: 400x300 px
+darts3.row2.a.png: 400x300 px
+darts3.row2.b.png: 400x300 px
+darts3.row3.a.png: 400x300 px
+darts3.row3.b.png: 400x300 px
+The cuts' bytes and sha256, the script named in the command and the key are not on this branch while the sheet is read.
+Headset: UNKNOWN
