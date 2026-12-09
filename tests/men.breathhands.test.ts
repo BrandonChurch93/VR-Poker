@@ -21,7 +21,8 @@
 //      drawings' rounding, said below).
 //   3. the lead, B4779: "the fan's cards against the left hand (0 mm apart, as before)": the place of his fan's
 //      frame (`fanHoldOf` of his left hold, src/scenes/men/holds.ts) in the left hand's own frame is the same with
-//      the act as without, to FLOAT_MM.
+//      the act as without, to FLOAT_MM. Both drawings are read with every bone from hand_L up to the root at length
+//      1 (THE FAN'S MEASURE, below).
 //   4. the lead, B4779: "the head's and the shoulders' travel unmoved to 0.01 mm": each shoulder's travel is the
 //      chest's on every tick, to 0.01 mm (the shoulders hang on the chest: MEASURED so before the mend, on the red
 //      run of this file). The head's travel is printed at the act's greatest tick to 0.001 mm and read against the
@@ -31,6 +32,21 @@
 // "TRAVEL" is tests/men.breathact.test.ts's: the way a bone stands, on one tick, from where the same tick draws
 // it with the breath act left out (`breathAct: false`). The wrists are the bones hand_L and hand_R, the elbows
 // forearm_L and forearm_R, the shoulders upper_arm_L and upper_arm_R (each bone's own origin), in the room.
+//
+// THE FAN'S MEASURE, WRITTEN ANEW (the lead's B4801 (2) and B4808 (A), Dec 9, 2026). The bar is 1e-6 mm and is not
+// moved. As first written the row took the fan's frame on the bones as each drawing left them, and with both wrists
+// held (the trial's 1f2fbecf) it read the fan 5.54e-6 to 5.59e-6 mm from its place in the left hand: red on this
+// bar alone. MEASURED on that tree, 18 sayings (seeds 1987, 2, 3; both tiers), every barred tick, mm:
+//   5.54e-6 to 5.59e-6  as first written;
+//   1.79e-6 to 1.80e-6  with the reference's hand_L alone at length 1 (the drawing without the act);
+//   1.72e-6 to 1.77e-6  with both drawings' hand_L at length 1;
+//   2.75e-9 to 2.79e-8  with every bone from hand_L up to the root at length 1 on both drawings.
+// WHY: the first measure read the clip's own quaternions, which are off length 1 by up to 5.81e-8 (hand_L without
+// the act, on all 18), while the solve writes its bones anew (hand_L 0 to 3.2e-9 off after it). The two drawings'
+// frames are then not of one size to the last digits; the fan has not moved in the hand. The measure now brings
+// every bone from hand_L up to the root to length 1 on both drawings before the fan's frame is taken, and puts the
+// bones back after. Nothing else of the row is changed: the wrists, the elbows, the shoulders and the head are read
+// on the bones as drawn.
 //
 // NOT HELD HERE, by name: whether a forearm touches the rail (UNKNOWN, not read); what Sal's hands hold (UNKNOWN:
 // the holds' flags cover Vince and Donnie); the hands under Donnie's and Sal's laugh clips (a clip's own moves).
@@ -100,14 +116,26 @@ const walk = async (seed: number): Promise<Read> => {
   }));
   type T = (typeof tiers)[number];
   const q = new THREE.Quaternion();
-  /** His fan's frame in the room, and in the left hand's own frame. */
+  /**
+   * His fan's frame in the room, and in the left hand's own frame, read with every bone from hand_L up to the root
+   * at length 1 (the head: THE FAN'S MEASURE). The bones are put back as they were drawn after the read.
+   */
   const fanOf = (t: T): { room: THREE.Vector3; inHand: THREE.Vector3 } => {
+    const kept: { o: THREE.Object3D; q: THREE.Quaternion }[] = [];
+    for (let o: THREE.Object3D | null = t.wrist.L; o; o = o.parent) {
+      kept.push({ o, q: o.quaternion.clone() });
+      o.quaternion.normalize();
+    }
+    t.man.root.updateMatrixWorld(true);
     const hold = t.man.body.holds.L;
     const p = at(hold);
     hold.getWorldQuaternion(q);
     const fan = fanHoldOf("Vince", { p: [p.x, p.y, p.z], q: [q.x, q.y, q.z, q.w] } as never) as unknown as { p: [number, number, number] };
     const room = new THREE.Vector3(fan.p[0], fan.p[1], fan.p[2]);
-    return { room, inHand: t.wrist.L.worldToLocal(room.clone()) };
+    const inHand = t.wrist.L.worldToLocal(room.clone());
+    for (const k of kept) k.o.quaternion.copy(k.q);
+    t.man.root.updateMatrixWorld(true);
+    return { room, inHand };
   };
   const read = (t: T) => ({
     chest: at(t.chest), head: at(t.head),
