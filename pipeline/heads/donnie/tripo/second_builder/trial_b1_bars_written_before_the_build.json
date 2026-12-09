@@ -1,0 +1,61 @@
+{
+ "trial": "b1",
+ "ruling": "B4655",
+ "writtenBeforeTheTrialIsBuilt": true,
+ "landed": false,
+ "what": "ONE trial, rough alone: rest normals written anew on the points of the narrow strips alone (skin triangles narrower than 1 mm that carry a point's rest normal over 30 deg off their own flat), in the row's box at both corners. No place moved, no triangle changed, no shape changed, film untouched. A trial by name; nothing lands before a sheet, two readers and the lead's word.",
+ "bars": [
+  {
+   "bar": "(1) the pale line row at the carried hold",
+   "reader": "thin_pale_line_px_by_part.py on the trace of the fitted trial (gl, 26.3), box 858,530,893,558; skin px standing 12 Lum or more over both neighbours, both on the skin",
+   "atMost": 4,
+   "standingRough": 15,
+   "standingIsRed": true,
+   "standingReading": "right_corners_thin_pale_line_px_by_part_at_the_carried_hold_rough_gl.json"
+  },
+  {
+   "bar": "(2) the pale line row at the closed smile",
+   "reader": "the same reader, box 850,508,890,545",
+   "atMost": 4,
+   "standingRough": 45,
+   "standingIsRed": true,
+   "standingReading": "right_corners_thin_pale_line_px_by_part_at_the_closed_smile_rough_gl.json"
+  },
+  {
+   "bar": "(3) px differing by more than 8 outside the boxes at the hold, the smile and rest",
+   "reader": "standing still against trial still (gl, 26.3), outside the row box at the picture-right corner and the same box 143 px to the left at the picture-left corner (hold 858,530,893,558 and 715,530,750,558; smile and rest 850,508,890,545 and 707,508,747,545)",
+   "atMost": 0,
+   "note": "a bar on a difference: it cannot read red on the standing file against itself"
+  },
+  {
+   "bar": "(4) skin px of the trace box at the hold drawn from a narrow strip",
+   "reader": "line_px_triangles_shape.py, allSkinPxOfTheTracesBox.narrowAndOver30, trace box 855,525,894,559 on the fitted trial",
+   "atMost": 16,
+   "whyThisNumber": "MY OWN BAR, named before the fit: the count the standing fitted film reads in the same box at the same hold (16 of 1054 skin px)",
+   "standingRough": 164,
+   "standingRoughSkinPx": 1203,
+   "standingIsRed": true,
+   "standingReading": "pale_lines_px_triangles_shape_right_corner_at_the_carried_hold_rough_gl.json"
+  },
+  {
+   "bar": "(5) the file bytes",
+   "reader": "the trial file bytes",
+   "atMost": 10000000,
+   "standingRoughBytes": 3550244,
+   "note": "no file the page loads over 10 MB; the normals are written into the rows the file has, so the bytes are expected not to change"
+  },
+  {
+   "bar": "(6) what the change may touch and no more",
+   "reader": "the trial tool report on the built file",
+   "mustBeZero": [
+    "points whose place differs",
+    "triangle rows that differ",
+    "shape rows that differ",
+    "points outside the named strips whose normal differs",
+    "bytes by which the file differs in length"
+   ]
+  }
+ ],
+ "standingRough": "0ede6f9a (fitted 6d6ee6fb)",
+ "standingFilm": "ecafd11e (fitted 2da45963), untouched"
+}
