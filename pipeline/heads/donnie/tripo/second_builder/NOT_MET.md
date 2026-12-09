@@ -153,8 +153,19 @@ print_lips_measured_with_a_trial_laid_f1p_and_standing.json.
   skin drawn at Lum 82.2 against 142.5 in the paint, leaning down
   20.9 degrees, 27 of them with the head's skin next behind
   (MEASURED, 445430a5, row_4_left_corner_patch_stripe_px_by_part_
-  at_the_carried_hold_rough_gl.json). Not the slit's end. No trial
-  drawn yet. The pale block under it is the light's.
+  at_the_carried_hold_rough_gl.json). Not the slit's end. The pale
+  block under it is the light's.
+- The same box on both tiers (MEASURED, Dec 9, 6:11 AM MT): the
+  head's skin rough 42 px at Lum 82.2, film 33 px at Lum 94.1
+  (paint 142.5 and 144.1; leaning down 20.9 and 27.1 degrees);
+  the mouth's piece 5 rough 24 px at Lum 63.9, film 33 px at Lum
+  23.2. So the tiers differ by 9 px and 12 levels on the skin and
+  by 41 levels on the mouth's piece 5 (the second mouth's). By
+  points: the skin's own edge between two points at the corner is
+  1 mm long at rest and 8 px (about 5 mm) at the hold (that
+  count ad hoc, by me). No lever of one shape is found yet; no
+  trial is drawn. Prints:
+  row_4_stripes_box_727_532_733_543_every_px_by_part_*_dec_9.json.
 - The folder's rows of B4327 (4) at picture left are red by value
   (film at the laugh's hold 3.82 mm, rough at the closed smile
   4.78 mm against 0.6 mm) but, by the rows' own note in
