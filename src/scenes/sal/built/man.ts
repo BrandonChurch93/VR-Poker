@@ -2468,6 +2468,14 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
             _clearWas[k] = _clearNow[k]!;
           }
         }
+        // The things on a way the mix already reads whole (a share by step of 1: a stack coming from his last step
+        // before its path ends, a stack leaving until his first step after its path begins). The guard below asks
+        // of them as of the standing things (the lead's B4620): read by the guard only once it stood, a stack that
+        // landed between two steps brought the guard's taking on that tick, and his elbow swivelled with his hold
+        // standing (seed 3 with the sound's list of Dec 8, 2026, tick 81,919: stack.Vince.4, its path's end 81,918,
+        // the mix 3.95 mm in its box against 2.40, taken 0.2422 of the way, his right elbow 7.43 mm in the tick).
+        // `way` is sorted, the most read first.
+        const wholeOnWay = way[0]!.share >= 1 ? way.filter((m) => m.share >= 1) : undefined;
         // Lays six numbers on the pose as it came; the last word is whether his arm then stands in a standing thing.
         const lay = (m: readonly number[], t: number): boolean => {
           came();
@@ -2478,7 +2486,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           sipRig.poseRightClear(Math.min(1, Math.max(0, at(1))), Math.max(0, at(2)), have1);
           wristGuard.apply();
           if (have2 > 0) sipRig.poseRightClear(Math.min(1, Math.max(0, at(4))), Math.max(0, at(5)), have2);
-          sipRig.clearRightStandingProps(safeWorld, undefined, _clearSeen);
+          sipRig.clearRightStandingProps(safeWorld, wholeOnWay, _clearSeen);
           return _clearSeen.pen > CLEAR_GUARD_M;
         };
         // Numbers between two answers that are each clear of the standing things may not be: the hand is among
