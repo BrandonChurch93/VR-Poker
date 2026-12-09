@@ -22,7 +22,7 @@
 // tick that look began on. Holds other than the sip's (the cigar's take has its own stillness, LOOK_STILL)
 // are not in it.
 import type { ShowcaseConfig } from "../../core/config";
-import { lookAtTick } from "../../faces/live";
+import { lookAtTick, lookFromNow } from "../../faces/live";
 import type { FaceWorld, HeadNumbers, Seat } from "../../faces/types";
 import type { ManName } from "../../game/events";
 
@@ -35,6 +35,33 @@ export const shouldersYawAt = (world: Readonly<FaceWorld>, man: ManName, firstTi
   const yaw = lookAtTick(world, man, firstTick, c, seat, numbers).shoulders.yaw;
   return Number.isFinite(yaw) ? yaw : 0;
 };
+
+/**
+ * True where the head's aim of the man's look, as the faces' own `lookFromNow` gives it from his slice, is still
+ * on its way at `tick`: not yet where that same function says it ends. No number of the faces' is read: the aim
+ * on its way against the aim at the end.
+ */
+export const headOnItsWay = (world: Readonly<FaceWorld>, man: ManName, tick: number, c: ShowcaseConfig): boolean => {
+  const at = lookFromNow(world, man, tick, c).head;
+  const end = lookFromNow(world, man, Number.POSITIVE_INFINITY, c).head;
+  return at[0] !== end[0] || at[1] !== end[1] || at[2] !== end[2];
+};
+
+/**
+ * A SIP BEGUN INSIDE A LOOK'S EASE (a trial in scratch, the lead's B4922 (3), Dec 9, 2026). True on a step of a
+ * sip before its `grab` (the rise) where the look changed on or before the sip's own first tick and the head's
+ * aim was still on its way at that tick. The drawer then lets the head and neck's turn of the look stand where
+ * the sip's first tick has it, and the rise's fifths are taken off that standing turn: the look's own turn and
+ * the rise's fifth no longer fall on the same drawn step.
+ */
+export const riseInsideEase = (
+  world: Readonly<FaceWorld>,
+  man: ManName,
+  s: { readonly action: string; readonly actionSince: number; readonly lookSince?: number },
+  step: number,
+  row: { readonly grab: number } | undefined,
+  c: ShowcaseConfig,
+): boolean => s.action === "sip" && onHoldsWay(step, row) && (s.lookSince ?? 0) <= s.actionSince && headOnItsWay(world, man, s.actionSince, c);
 
 interface Turn { yaw: number; pitch: number }
 /**
