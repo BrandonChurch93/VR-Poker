@@ -99,10 +99,6 @@ Written 9:33 AM MT, Dec 9, 2026 (by the clock; the first print of this file gave
   firecrackers.throw_single (src/shop/engine.ts lines 681 to 682) is given only by a use press
   (src/shop/gags.ts line 243); src/shop/hears.ts gives light_string alone (lines 508 to 511) and has no cracker
   in its thrown list (lines 42 to 54). NOT BUILT; no row.
-- A SHOT HOLDS AN ORDER'S TAKING BY UP TO 16 TICKS (same print): an order pressed the tick before, on, or after a
-  shot's tick (1859, 1860, 1861) is taken at tick 1876 each time, against 1 tick with no shot; under the 60 of
-  ANSWERED_WITHIN. STATED from src/shop/buying.ts:528: no serve begins while a level-1 line is said or Sal
-  deals; UNKNOWN by measure which of the two holds it here.
 - THE TABLE'S WAIT (2050c18ec, agent/shop-table-wait) is NOT TAKEN until the wait's MEND a031351a is on the line.
 - The lower round closed NOT MET.
 - The variant's band above the old cut.
@@ -178,6 +174,17 @@ Written 9:33 AM MT, Dec 9, 2026 (by the clock; the first print of this file gave
 - THE 74 AGAINST 75 (B5192 (7)): struck 10:39 AM MT, Dec 9. The first table's 74 with the antes in the pot is the
   shop's 74; the shop holds no count of the table before the antes.
 - THE GLOW'S ROWS (b), (d) on the line: passed on Z92 b8802e5d by the joiner's read and at the shop's gate 4.
+- "A SHOT HOLDS AN ORDER'S TAKING BY UP TO 16 TICKS" (was Open, with "UNKNOWN by measure which of the two holds
+  it"): ended 12:02 PM MT, Dec 9, by a scratch print on 0e1db94a (scratch/fg/shothold.scratch.test.ts, text
+  scratch/fg/shothold.0e1db94a.txt; night.later seed 1987, lighter and beer, 7 nights each, 8.71 s). MEASURED:
+  the order pressed at tick 1859, 1860, 1861 with the 7th shot at 1860 has its serve begun at tick 1876; the
+  SAME press at 1860 with no 7th shot (6 shots) and with the camera bought and never shot: 1876 as well; with no
+  camera bought: 1861 (1 tick); pressed 600 ticks later: 1 tick. On every tick it waited but the gate's own one,
+  a level-1 line (moment A1.m03) is being said (13 to 15 ticks; it ends at tick 1874); Sal deals on none. So no
+  shot holds it: the order waits for the end of a level-1 line, as src/shop/buying.ts line 528 is written, and
+  the line is said at those ticks in every night where the camera was bought at tick 30. Not a fault by this
+  print. MY ERROR by name: the line was laid on the shot from one comparison with a press 600 ticks later; the
+  night with no shot was not run before the line was written.
 - HAND.WHOLE WITH NO CAMERA (was UNKNOWN by name, B5192 (4)): ended 11:42 AM MT, Dec 9, by a scratch print (text
   scratch/fg/nocam.log; the scratch test file was taken out of tests/ and not kept): on hand.whole seeds 1987
   and 2 the press shop.buy:camera leaves orders [] and refusedPresses() [] over 1,530 ticks; on hand.deal seed
@@ -192,7 +199,7 @@ Written 9:33 AM MT, Dec 9, 2026 (by the clock; the first print of this file gave
   slide begun after, on and before it; and the press 600 ticks after), 119 nights, 90.19 s. In all 119: 7 prints
   made, made.1 sent away at tick 1861, 6 prints kept; the order paid once, served once, the plate's words ORDERED
   1 then BUY 0; the order's things touch nothing; the room still at the end. The six nights about the shot read
-  as the night long after it but for the taking's tick (see Open).
+  as the night long after it but for the taking's tick (the level-1 line's end: the line above).
 - The fringe on c90ca14b (B5099 (2)).
 - THE BROKEN PALE LINE (B5122): the pale px are drawn by `donnie_body`; named to the light's builder and the men's.
 - THE GLOW'S ROWS (b), (d) CANNOT READ THE CLOTH UNDER THE WORLD'S FLARE LIGHT: met by the mask commit 99a0c2ee

@@ -1,0 +1,109 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz.shothold.scratch.test.ts > SCRATCH PRINT, NO BAR: what holds an order's taking about a shot > lighter pressed about the 7th shot, and with no 7th shot
+PRINT the press the tick before the shot (lighter pressed at tick 1859, 7 shots, the last at 1860): the order asked and not yet taken from tick 1860; its serve begun at tick 1876 (17 ticks after the press); of the ticks it waited: a level-1 line alone on 15, Sal dealing alone on 0, both on 0, neither on 1
+  tick 1857: said [A1.m03 L1] level-1 true; Sal idle, stage ante, dealing false; order none, serve none; flashTick 1650
+  tick 1860: said [A1.m03 L1] level-1 true; Sal idle, stage ante, dealing false; order asked, serve none; flashTick 1650
+  tick 1861: said [A1.m03 L1] level-1 true; Sal idle, stage ante, dealing false; order asked, serve none; flashTick 1860
+  tick 1875: said [nothing] level-1 false; Sal idle, stage ante, dealing false; order asked, serve none; flashTick 1860
+  tick 1876: said [nothing] level-1 false; Sal idle, stage ante, dealing false; order none, serve taking_payment; flashTick 1860
+  tick 1877: said [nothing] level-1 false; Sal idle, stage ante, dealing false; order none, serve reaching_under; flashTick 1860
+  tick 1880: said [nothing] level-1 false; Sal serve, stage ante, dealing false; order none, serve reaching_under; flashTick 1860
+PRINT the press on the shot's tick (lighter pressed at tick 1860, 7 shots, the last at 1860): the order asked and not yet taken from tick 1861; its serve begun at tick 1876 (16 ticks after the press); of the ticks it waited: a level-1 line alone on 14, Sal dealing alone on 0, both on 0, neither on 1
+  tick 1858: said [A1.m03 L1] level-1 true; Sal idle, stage ante, dealing false; order none, serve none; flashTick 1650
+  tick 1861: said [A1.m03 L1] level-1 true; Sal idle, stage ante, dealing false; order asked, serve none; flashTick 1860
+  tick 1875: said [nothing] level-1 false; Sal idle, stage ante, dealing false; order asked, serve none; flashTick 1860
+  tick 1876: said [nothing] level-1 false; Sal idle, stage ante, dealing false; order none, serve taking_payment; flashTick 1860
+  tick 1877: said [nothing] level-1 false; Sal idle, stage ante, dealing false; order none, serve reaching_under; flashTick 1860
+  tick 1880: said [nothing] level-1 false; Sal serve, stage ante, dealing false; order none, serve reaching_under; flashTick 1860
+PRINT the press the tick after the shot (lighter pressed at tick 1861, 7 shots, the last at 1860): the order asked and not yet taken from tick 1862; its serve begun at tick 1876 (15 ticks after the press); of the ticks it waited: a level-1 line alone on 13, Sal dealing alone on 0, both on 0, neither on 1
+  tick 1859: said [A1.m03 L1] level-1 true; Sal idle, stage ante, dealing false; order none, serve none; flashTick 1650
+  tick 1861: said [A1.m03 L1] level-1 true; Sal idle, stage ante, dealing false; order none, serve none; flashTick 1860
+  tick 1862: said [A1.m03 L1] level-1 true; Sal idle, stage ante, dealing false; order asked, serve none; flashTick 1860
+  tick 1875: said [nothing] level-1 false; Sal idle, stage ante, dealing false; order asked, serve none; flashTick 1860
+  tick 1876: said [nothing] level-1 false; Sal idle, stage ante, dealing false; order none, serve taking_payment; flashTick 1860
+  tick 1877: said [nothing] level-1 false; Sal idle, stage ante, dealing false; order none, serve reaching_under; flashTick 1860
+  tick 1880: said [nothing] level-1 false; Sal serve, stage ante, dealing false; order none, serve reaching_under; flashTick 1860
+PRINT the same press, no 7th shot (lighter pressed at tick 1860, 6 shots, the last at 1650): the order asked and not yet taken from tick 1861; its serve begun at tick 1876 (16 ticks after the press); of the ticks it waited: a level-1 line alone on 14, Sal dealing alone on 0, both on 0, neither on 1
+  tick 1858: said [A1.m03 L1] level-1 true; Sal idle, stage ante, dealing false; order none, serve none; flashTick 1650
+  tick 1861: said [A1.m03 L1] level-1 true; Sal idle, stage ante, dealing false; order asked, serve none; flashTick 1650
+  tick 1875: said [nothing] level-1 false; Sal idle, stage ante, dealing false; order asked, serve none; flashTick 1650
+  tick 1876: said [nothing] level-1 false; Sal idle, stage ante, dealing false; order none, serve taking_payment; flashTick 1650
+  tick 1877: said [nothing] level-1 false; Sal idle, stage ante, dealing false; order none, serve reaching_under; flashTick 1650
+  tick 1880: said [nothing] level-1 false; Sal serve, stage ante, dealing false; order none, serve reaching_under; flashTick 1650
+PRINT the same press, the camera bought and never shot (lighter pressed at tick 1860, 0 shots): the order asked and not yet taken from tick 1861; its serve begun at tick 1876 (16 ticks after the press); of the ticks it waited: a level-1 line alone on 14, Sal dealing alone on 0, both on 0, neither on 1
+  tick 1858: said [A1.m03 L1] level-1 true; Sal idle, stage ante, dealing false; order none, serve none; flashTick null
+  tick 1861: said [A1.m03 L1] level-1 true; Sal idle, stage ante, dealing false; order asked, serve none; flashTick null
+  tick 1875: said [nothing] level-1 false; Sal idle, stage ante, dealing false; order asked, serve none; flashTick null
+  tick 1876: said [nothing] level-1 false; Sal idle, stage ante, dealing false; order none, serve taking_payment; flashTick null
+  tick 1877: said [nothing] level-1 false; Sal idle, stage ante, dealing false; order none, serve reaching_under; flashTick null
+  tick 1880: said [nothing] level-1 false; Sal serve, stage ante, dealing false; order none, serve reaching_under; flashTick null
+PRINT the same press, no camera bought (lighter pressed at tick 1860, 0 shots): the order asked and not yet taken from tick 0; its serve begun at tick 1861 (1 ticks after the press); of the ticks it waited: a level-1 line alone on 0, Sal dealing alone on 0, both on 0, neither on 0
+  tick 1858: said [nothing] level-1 false; Sal idle, stage ante, dealing false; order none, serve none; flashTick null
+  tick 1861: said [nothing] level-1 false; Sal idle, stage ante, dealing false; order none, serve taking_payment; flashTick null
+  tick 1862: said [nothing] level-1 false; Sal idle, stage ante, dealing false; order none, serve reaching_under; flashTick null
+  tick 1864: said [nothing] level-1 false; Sal serve, stage ante, dealing false; order none, serve reaching_under; flashTick null
+  tick 1873: said [G1.m01 L2] level-1 false; Sal serve, stage ante, dealing false; order none, serve reaching_under; flashTick null
+PRINT the press 600 ticks after the shot (lighter pressed at tick 2460, 7 shots, the last at 1860): the order asked and not yet taken from tick 0; its serve begun at tick 2461 (1 ticks after the press); of the ticks it waited: a level-1 line alone on 0, Sal dealing alone on 0, both on 0, neither on 0
+  tick 2458: said [nothing] level-1 false; Sal puff his cigar, stage ante, dealing false; order none, serve none; flashTick 1860
+  tick 2461: said [nothing] level-1 false; Sal puff his cigar, stage ante, dealing false; order none, serve taking_payment; flashTick 1860
+  tick 2462: said [nothing] level-1 false; Sal puff his cigar, stage ante, dealing false; order none, serve reaching_under; flashTick 1860
+  tick 2464: said [nothing] level-1 false; Sal serve, stage ante, dealing false; order none, serve reaching_under; flashTick 1860
+PRINT the press the tick before the shot (beer pressed at tick 1859, 7 shots, the last at 1860): the order asked and not yet taken from tick 1860; its serve begun at tick 1876 (17 ticks after the press); of the ticks it waited: a level-1 line alone on 15, Sal dealing alone on 0, both on 0, neither on 1
+  tick 1857: said [A1.m03 L1] level-1 true; Sal idle, stage ante, dealing false; order none, serve none; flashTick 1650
+  tick 1860: said [A1.m03 L1] level-1 true; Sal idle, stage ante, dealing false; order asked, serve none; flashTick 1650
+  tick 1861: said [A1.m03 L1] level-1 true; Sal idle, stage ante, dealing false; order asked, serve none; flashTick 1860
+  tick 1875: said [nothing] level-1 false; Sal idle, stage ante, dealing false; order asked, serve none; flashTick 1860
+  tick 1876: said [nothing] level-1 false; Sal idle, stage ante, dealing false; order none, serve taking_payment; flashTick 1860
+  tick 1877: said [nothing] level-1 false; Sal idle, stage ante, dealing false; order none, serve reaching_under; flashTick 1860
+  tick 1880: said [nothing] level-1 false; Sal serve, stage ante, dealing false; order none, serve reaching_under; flashTick 1860
+PRINT the press on the shot's tick (beer pressed at tick 1860, 7 shots, the last at 1860): the order asked and not yet taken from tick 1861; its serve begun at tick 1876 (16 ticks after the press); of the ticks it waited: a level-1 line alone on 14, Sal dealing alone on 0, both on 0, neither on 1
+  tick 1858: said [A1.m03 L1] level-1 true; Sal idle, stage ante, dealing false; order none, serve none; flashTick 1650
+  tick 1861: said [A1.m03 L1] level-1 true; Sal idle, stage ante, dealing false; order asked, serve none; flashTick 1860
+  tick 1875: said [nothing] level-1 false; Sal idle, stage ante, dealing false; order asked, serve none; flashTick 1860
+  tick 1876: said [nothing] level-1 false; Sal idle, stage ante, dealing false; order none, serve taking_payment; flashTick 1860
+  tick 1877: said [nothing] level-1 false; Sal idle, stage ante, dealing false; order none, serve reaching_under; flashTick 1860
+  tick 1880: said [nothing] level-1 false; Sal serve, stage ante, dealing false; order none, serve reaching_under; flashTick 1860
+PRINT the press the tick after the shot (beer pressed at tick 1861, 7 shots, the last at 1860): the order asked and not yet taken from tick 1862; its serve begun at tick 1876 (15 ticks after the press); of the ticks it waited: a level-1 line alone on 13, Sal dealing alone on 0, both on 0, neither on 1
+  tick 1859: said [A1.m03 L1] level-1 true; Sal idle, stage ante, dealing false; order none, serve none; flashTick 1650
+  tick 1861: said [A1.m03 L1] level-1 true; Sal idle, stage ante, dealing false; order none, serve none; flashTick 1860
+  tick 1862: said [A1.m03 L1] level-1 true; Sal idle, stage ante, dealing false; order asked, serve none; flashTick 1860
+  tick 1875: said [nothing] level-1 false; Sal idle, stage ante, dealing false; order asked, serve none; flashTick 1860
+  tick 1876: said [nothing] level-1 false; Sal idle, stage ante, dealing false; order none, serve taking_payment; flashTick 1860
+  tick 1877: said [nothing] level-1 false; Sal idle, stage ante, dealing false; order none, serve reaching_under; flashTick 1860
+  tick 1880: said [nothing] level-1 false; Sal serve, stage ante, dealing false; order none, serve reaching_under; flashTick 1860
+PRINT the same press, no 7th shot (beer pressed at tick 1860, 6 shots, the last at 1650): the order asked and not yet taken from tick 1861; its serve begun at tick 1876 (16 ticks after the press); of the ticks it waited: a level-1 line alone on 14, Sal dealing alone on 0, both on 0, neither on 1
+  tick 1858: said [A1.m03 L1] level-1 true; Sal idle, stage ante, dealing false; order none, serve none; flashTick 1650
+  tick 1861: said [A1.m03 L1] level-1 true; Sal idle, stage ante, dealing false; order asked, serve none; flashTick 1650
+  tick 1875: said [nothing] level-1 false; Sal idle, stage ante, dealing false; order asked, serve none; flashTick 1650
+  tick 1876: said [nothing] level-1 false; Sal idle, stage ante, dealing false; order none, serve taking_payment; flashTick 1650
+  tick 1877: said [nothing] level-1 false; Sal idle, stage ante, dealing false; order none, serve reaching_under; flashTick 1650
+  tick 1880: said [nothing] level-1 false; Sal serve, stage ante, dealing false; order none, serve reaching_under; flashTick 1650
+PRINT the same press, the camera bought and never shot (beer pressed at tick 1860, 0 shots): the order asked and not yet taken from tick 1861; its serve begun at tick 1876 (16 ticks after the press); of the ticks it waited: a level-1 line alone on 14, Sal dealing alone on 0, both on 0, neither on 1
+  tick 1858: said [A1.m03 L1] level-1 true; Sal idle, stage ante, dealing false; order none, serve none; flashTick null
+  tick 1861: said [A1.m03 L1] level-1 true; Sal idle, stage ante, dealing false; order asked, serve none; flashTick null
+  tick 1875: said [nothing] level-1 false; Sal idle, stage ante, dealing false; order asked, serve none; flashTick null
+  tick 1876: said [nothing] level-1 false; Sal idle, stage ante, dealing false; order none, serve taking_payment; flashTick null
+  tick 1877: said [nothing] level-1 false; Sal idle, stage ante, dealing false; order none, serve reaching_under; flashTick null
+  tick 1880: said [nothing] level-1 false; Sal serve, stage ante, dealing false; order none, serve reaching_under; flashTick null
+PRINT the same press, no camera bought (beer pressed at tick 1860, 0 shots): the order asked and not yet taken from tick 0; its serve begun at tick 1861 (1 ticks after the press); of the ticks it waited: a level-1 line alone on 0, Sal dealing alone on 0, both on 0, neither on 0
+  tick 1858: said [nothing] level-1 false; Sal idle, stage ante, dealing false; order none, serve none; flashTick null
+  tick 1861: said [nothing] level-1 false; Sal idle, stage ante, dealing false; order none, serve taking_payment; flashTick null
+  tick 1862: said [nothing] level-1 false; Sal idle, stage ante, dealing false; order none, serve reaching_under; flashTick null
+  tick 1864: said [nothing] level-1 false; Sal serve, stage ante, dealing false; order none, serve reaching_under; flashTick null
+  tick 1873: said [G1.m01 L2] level-1 false; Sal serve, stage ante, dealing false; order none, serve reaching_under; flashTick null
+PRINT the press 600 ticks after the shot (beer pressed at tick 2460, 7 shots, the last at 1860): the order asked and not yet taken from tick 0; its serve begun at tick 2461 (1 ticks after the press); of the ticks it waited: a level-1 line alone on 0, Sal dealing alone on 0, both on 0, neither on 0
+  tick 2458: said [nothing] level-1 false; Sal puff his cigar, stage ante, dealing false; order none, serve none; flashTick 1860
+  tick 2461: said [nothing] level-1 false; Sal puff his cigar, stage ante, dealing false; order none, serve taking_payment; flashTick 1860
+  tick 2462: said [nothing] level-1 false; Sal puff his cigar, stage ante, dealing false; order none, serve reaching_under; flashTick 1860
+  tick 2464: said [nothing] level-1 false; Sal serve, stage ante, dealing false; order none, serve reaching_under; flashTick 1860
+
+ ✓  unit  tests/zz.shothold.scratch.test.ts (1 test) 5991ms
+     ✓ lighter pressed about the 7th shot, and with no 7th shot  5989ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  19:02:23
+   Duration  8.71s (transform 2.01s, setup 0ms, import 2.54s, tests 5.99s, environment 0ms)
+
