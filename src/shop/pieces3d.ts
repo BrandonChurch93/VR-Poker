@@ -16,6 +16,10 @@
 // (the colour, plus what is behind times one less the alpha) is the sprite's blend for both kinds.
 // WHAT IS NOT KEPT: against a see-through shape that is not of the set (a glass, the room's smoke) the whole set
 // takes ONE place in the order, that of `at` (the set's shape is put there), where each sprite took its own.
+//
+// A PIECE MAY LIE FLAT (the lead's B4064, Dec 8, 2026): its square is then level, in the room's own x and z about
+// its middle, and does not turn to the lens. For light that falls on a level top (the flare's glow on the cloth):
+// a sheet that faces the lens was cut by the top it stood on, along one level line across the picture.
 import * as THREE from "three";
 
 export interface FlatPieces {
@@ -25,13 +29,14 @@ export interface FlatPieces {
   /**
    * One piece. Drawn when its alpha is over 0.002 and it has a size, as a sprite of the flare's was; its alpha is
    * no more than 1. `picture` is 0 for the set's first picture and 1 for its second; `adds` is true for a piece
-   * that adds its light and false for one that covers. Says whether it is drawn.
+   * that adds its light and false for one that covers; `lies` is true for a piece that lies level (seen from
+   * above) and left out for one that faces the lens. Says whether it is drawn.
    */
-  put(name: string, x: number, y: number, z: number, size: number, alpha: number, r: number, g: number, b: number, picture: 0 | 1, adds: boolean): boolean;
+  put(name: string, x: number, y: number, z: number, size: number, alpha: number, r: number, g: number, b: number, picture: 0 | 1, adds: boolean, lies?: boolean): boolean;
   /** Hands the frame's pieces to the shape. How many are drawn. */
   end(): number;
   /** The pieces of the frame last ended, in the order they were put: for the tools and the tests. */
-  list(): readonly { name: string; at: [number, number, number]; size: number; alpha: number; adds: boolean }[];
+  list(): readonly { name: string; at: [number, number, number]; size: number; alpha: number; adds: boolean; lies: boolean }[];
   dispose(): void;
 }
 
@@ -39,7 +44,7 @@ const VERTEX = /* glsl */ `
 attribute vec2 corner;
 attribute float aSize;
 attribute vec4 aColor;
-attribute vec2 aKind;
+attribute vec3 aKind;
 varying vec2 vUv;
 varying vec4 vColor;
 varying vec2 vKind;
@@ -49,10 +54,13 @@ varying vec2 vKind;
 void main() {
 	vUv = uv;
 	vColor = aColor;
-	vKind = aKind;
-	vec4 mvPosition = modelViewMatrix * vec4( position, 1.0 );
-	// As a sprite's: its width is its own times the scale of the frame it hangs in.
-	mvPosition.xy += corner * aSize * vec2( length( modelMatrix[ 0 ].xyz ), length( modelMatrix[ 1 ].xyz ) );
+	vKind = aKind.xy;
+	// A piece that lies: its corners are set off level, in the shape's own x and z (z turned, so that it faces up).
+	vec3 middle = position;
+	if ( aKind.z > 0.5 ) middle.xz += vec2( corner.x, - corner.y ) * aSize;
+	vec4 mvPosition = modelViewMatrix * vec4( middle, 1.0 );
+	// A piece that faces the lens, as a sprite's: its width is its own times the scale of the frame it hangs in.
+	if ( aKind.z < 0.5 ) mvPosition.xy += corner * aSize * vec2( length( modelMatrix[ 0 ].xyz ), length( modelMatrix[ 1 ].xyz ) );
 	gl_Position = projectionMatrix * mvPosition;
 	#include <logdepthbuf_vertex>
 	#include <clipping_planes_vertex>
@@ -95,7 +103,7 @@ export const buildFlatPieces = (name: string, most: number, first: THREE.Texture
   const uv = new THREE.BufferAttribute(new Float32Array(most * 4 * 2), 2);
   const size = new THREE.BufferAttribute(new Float32Array(most * 4), 1);
   const colour = new THREE.BufferAttribute(new Float32Array(most * 4 * 4), 4);
-  const kind = new THREE.BufferAttribute(new Float32Array(most * 4 * 2), 2);
+  const kind = new THREE.BufferAttribute(new Float32Array(most * 4 * 3), 3);
   for (let i = 0; i < most * 4; i++) {
     corner.setXY(i, CORNERS[(i % 4) * 2], CORNERS[(i % 4) * 2 + 1]);
     uv.setXY(i, UVS[(i % 4) * 2], UVS[(i % 4) * 2 + 1]);
@@ -137,7 +145,7 @@ export const buildFlatPieces = (name: string, most: number, first: THREE.Texture
   mesh.receiveShadow = false;
 
   let n = 0;
-  const kept: { name: string; at: [number, number, number]; size: number; alpha: number; adds: boolean }[] = [];
+  const kept: { name: string; at: [number, number, number]; size: number; alpha: number; adds: boolean; lies: boolean }[] = [];
   const origin: [number, number, number] = [0, 0, 0];
   const depth = new Float64Array(most);
   const order = new Uint16Array(most);
@@ -186,7 +194,7 @@ export const buildFlatPieces = (name: string, most: number, first: THREE.Texture
       origin[2] = at[2];
       mesh.position.set(at[0], at[1], at[2]);
     },
-    put(pieceName, x, y, z, width, alpha, r, g, b, picture, adds): boolean {
+    put(pieceName, x, y, z, width, alpha, r, g, b, picture, adds, lies = false): boolean {
       if (!(alpha > 0.002 && width > 0) || n >= most) return false;
       const a = Math.min(1, alpha);
       for (let c = 0; c < 4; c++) {
@@ -194,9 +202,9 @@ export const buildFlatPieces = (name: string, most: number, first: THREE.Texture
         position.setXYZ(v, x - origin[0], y - origin[1], z - origin[2]);
         size.setX(v, width);
         colour.setXYZW(v, r, g, b, a);
-        kind.setXY(v, picture, adds ? 1 : 0);
+        kind.setXYZ(v, picture, adds ? 1 : 0, lies ? 1 : 0);
       }
-      kept.push({ name: pieceName, at: [x, y, z], size: width, alpha: a, adds });
+      kept.push({ name: pieceName, at: [x, y, z], size: width, alpha: a, adds, lies });
       n++;
       return true;
     },

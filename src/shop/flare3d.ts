@@ -17,6 +17,7 @@ import * as THREE from "three";
 import { config, type ShowcaseConfig } from "../core/config";
 import type { FrameInfo, World } from "../core/world";
 import { FLARE_TIP, flareLight, flarePuffs, flareSeconds, flareSmoke, hash01, HAZE, PLUME } from "./flare";
+import { groundYAt } from "../scenes/table/things";
 import { buildFlatPieces } from "./pieces3d";
 import { inTheRoom, workingEnd } from "./things";
 
@@ -28,6 +29,12 @@ export const FLARE_LOOK = {
   lightReachM: 6,
   coreM: 0.045,
   glowM: 0.36,
+  /**
+   * The glow on the top the burning end lies over (the cloth): a level pool as wide as the glow, this much of the
+   * glow's own strength at its middle, lifted this far off the top so that the top does not cut it (B4064).
+   */
+  poolAlpha: 0.5,
+  poolLiftM: 0.002,
   glareM: 3.2,
   glareAlpha: 0.2,
   smokeGrey: [0.5, 0.48, 0.47] as const,
@@ -133,7 +140,7 @@ export const buildFlareFx = (parent: THREE.Object3D, feltY: number, cfg: Showcas
   group.add(glare);
   const SPOT = 0;
   const SMOKE = 1;
-  const flat = buildFlatPieces("shop.flare.pieces", 2 + FLARE_LOOK.sparks + PLUME.puffs + HAZE.sheets, soft, lumpy);
+  const flat = buildFlatPieces("shop.flare.pieces", 3 + FLARE_LOOK.sparks + PLUME.puffs + HAZE.sheets, soft, lumpy);
   group.add(flat.mesh);
   const red = new THREE.Color(FLARE_LOOK.colour);
   let drawn: ReturnType<FlareFx["last"]> = { light: 0, smoke: 0, puffs: 0, sparks: 0, tip: null };
@@ -178,7 +185,18 @@ export const buildFlareFx = (parent: THREE.Object3D, feltY: number, cfg: Showcas
 
       flat.begin(tip);
       putGlare(tip[0], tip[1], tip[2], FLARE_LOOK.glareM, FLARE_LOOK.glareAlpha * level, red.r, red.g * 0.6, red.b * 0.5);
-      flat.put("shop.flare.glow", tip[0], tip[1] + 0.01, tip[2], FLARE_LOOK.glowM * (0.85 + 0.15 * level), 0.9 * level, red.r, red.g, red.b, SPOT, true);
+      // THE GLOW (the lead's B4064, Dec 8, 2026). It was one round sheet facing the lens, 0.36 m wide about the
+      // burning end; with the flare lying on the cloth the table's top cut it along one level line (the readers of
+      // sheet m281: R fell by 50 to 56 across one row). Now the sheet that faces the lens is no wider than twice
+      // its middle's height over the top beneath it (the felt, the rail, the floor: the table's own groundYAt), so
+      // that top never cuts it; and what the sheet has lost lies ON that top as a level pool of the same width.
+      // Lifted clear (a flare in a hand), the sheet is whole and there is no pool.
+      const glowWide = FLARE_LOOK.glowM * (0.85 + 0.15 * level);
+      const top = groundYAt(tip[0], tip[2]);
+      const over = Math.max(0, tip[1] + 0.01 - top);
+      const sheetWide = Math.min(glowWide, 2 * over);
+      flat.put("shop.flare.glow", tip[0], tip[1] + 0.01, tip[2], sheetWide, 0.9 * level, red.r, red.g, red.b, SPOT, true);
+      flat.put("shop.flare.pool", tip[0], top + FLARE_LOOK.poolLiftM, tip[2], glowWide, FLARE_LOOK.poolAlpha * 0.9 * level * (1 - sheetWide / glowWide), red.r, red.g, red.b, SPOT, true, true);
       flat.put("shop.flare.core", tip[0], tip[1] + 0.004, tip[2], FLARE_LOOK.coreM * (0.7 + 0.5 * level), Math.min(1, 1.4 * level), 1, 0.86, 0.8, SPOT, true);
 
       // Sparks: each is thrown from the burning end again and again, up and away from the flare's body, and falls.
