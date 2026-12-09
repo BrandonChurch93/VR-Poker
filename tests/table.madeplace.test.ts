@@ -179,4 +179,63 @@ describe("where a thing made out of a bought thing that stays is made", () => {
     }
     expect(inThing, "places where a print is nearer than 3 mm to a thing").toBe(0);
   });
+
+  it("the camera in the player's hand, which is how a real player shoots (the shop's builder's reading of src/shop/hears.ts, Dec 9, 2026): every print of 7 comes to rest on the felt, 3 mm or more from every thing", () => {
+    // The camera written as held, as tests/table.made writes a held thing (heldBy, where "hand", its place), at
+    // six places of the hand. MEASURED on the line 26d2d379, where the print is made 126 mm from the camera's
+    // middle toward the player and falls: over the player's glass 7 of 7 at rest with the outline in glass.You;
+    // over the ashtray 7 of 7 on the player's stack; before the player's eye 7 of 7 on the floor. No bar is made
+    // here for how far from the camera a print first shows (MEASURED with the search: 125 to 196 mm from its
+    // middle), nor for a print at rest on a card place of the player's (before the eye: 7 of 7); both printed.
+    const eye = config.seat.eyeHeightM - TABLE.feltY;
+    const HANDS: readonly (readonly [string, number, number, number])[] = [["right of the pot", 0.21, 0.25, 0.25], ["over the player's glass", 0.238, 0.25, 0.328], ["over the pot", 0, 0.25, 0], ["over the player's cards", 0, 0.2, 0.42], ["over the ashtray", -0.31, 0.2, 0.17], ["before the player's eye", 0.1, eye - 0.05, 0.6]];
+    const lines: string[] = [];
+    for (const [name, x, up, z] of HANDS) {
+      const world = emptyWorld(config, config.seed);
+      const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+      system.init(world, ctx);
+      let tick = 0;
+      const camera = (): Thing | undefined => world.things.list.find((g) => g && g.id === "bought.1");
+      // The hand keeps it: written again after every step, as the things' step leaves a thing a hand holds.
+      const keep = (): void => { const c = camera(); if (c) { c.heldBy = "right"; c.where = "hand"; c.p = [x, TABLE.feltY + up, z]; } };
+      const step = (ticks = 1) => { for (let i = 0; i < ticks; i++, tick++) { world.tick = tick; system.step(world, stillInputs(tick, config), tick, ctx); world.shop.gone = []; world.shop.made = []; keep(); } };
+      step(3);
+      makeThing(world.things, "camera", [0.21, TABLE.feltY + kindOf("camera").size[1] / 2, 0.13], { id: "bought.1", owner: "You", data: { bought: "bought.1", item: "camera" } });
+      keep();
+      step(10);
+      let farMade = 0;
+      const made: Thing[] = [];
+      for (let n = 1; n <= USES; n++) {
+        world.shop.made = [{ id: `made.${n}`, kind: "print", count: 1, from: "bought.1" }];
+        step(1);
+        const t = world.things.list.find((g) => g && g.id === `made.${n}`);
+        if (t) {
+          made.push(t);
+          farMade = Math.max(farMade, Math.hypot(t.p[0] - x, t.p[2] - z));
+        }
+        step(90);
+      }
+      step(240);
+      let offFelt = 0, near = 0, least = Infinity, leastAt = "none", onCards = 0;
+      for (const t of made) {
+        const mine = footprintOf(t);
+        if (t.where !== "table" || Math.abs(t.p[1] - kindOf("print").size[1] / 2 - TABLE.feltY) > 0.02 || mine.some((c) => Math.hypot(c[0], c[1]) > TABLE.feltRadius)) offFelt++;
+        for (const g of world.things.list) {
+          if (!g || g === t || g.id === "bought.1" || g.where !== "table" || g.heldBy !== null || g.data?.from === "bought.1") continue;
+          const gap = gapBetween(mine, footprintOf(g));
+          if (gap < least) { least = gap; leastAt = g.id; }
+          if (gap < REST_CLEAR_M - 1e-9) near++;
+        }
+        for (let slot = 0; slot < 5; slot++) {
+          const at = rowPlace("You", slot);
+          if (gapBetween(mine, shapeAt(kindOf("card"), at[0], at[1], ROWS.You.yaw)) < REST_CLEAR_M - 1e-9) { onCards++; break; }
+        }
+      }
+      lines.push(`${name}, the camera at (${x}, ${z}) ${Math.round(up * 1000)} mm over the felt: ${made.length} made, the farthest ${(farMade * 1000).toFixed(0)} mm from the camera's middle seen from above; at rest not on the felt ${offFelt}, pairs nearer than 3 mm to a thing ${near} (the least ${(least * 1000).toFixed(2)} mm, ${leastAt}), on a card place of the player's ${onCards}`);
+      expect(made.length, `${name}: prints made`).toBe(USES);
+      expect(offFelt, `${name}: prints at rest not on the felt`).toBe(0);
+      expect(near, `${name}: pairs of a print and a thing nearer than 3 mm at rest (the least ${(least * 1000).toFixed(2)} mm, ${leastAt})`).toBe(0);
+    }
+    console.log(`MEASURED the table alone, the set table, the camera held:\n  ${lines.join("\n  ")}`);
+  });
 });
