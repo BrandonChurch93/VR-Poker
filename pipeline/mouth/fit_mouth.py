@@ -1276,6 +1276,26 @@ def main():
             pn[sel, 1] = y; pn[sel, 2] = z
             said[str(prt)] = {"degrees": float(deg), "points": int(len(sel))}
         report["normalsUp"] = said
+    # cornerBand {tier: {"turns": w, "fade": f, "normalShare": s, "colourTimes": g, "rings": [1]}} (B4443, the hold's corner pits; off unless
+    # a fit names it for the tier, and a fit without it is left byte for byte as it was). The first band of the hollow runs from the lip
+    # loop's copies to ring 1. The copies carry the skin's own normals, which at a corner face down and away from the room's light, so the
+    # band draws darker there than its colours (film, the hold, candidate 5a0f4a69: 7 to 19 where the hollow's floor draws 24). Within
+    # `turns` of a corner (and falling to nothing over `fade` more) the copies' normals are turned by `normalShare` toward oneLight's
+    # direction, as the hollow's are; and with `colourTimes` the copies' colours are multiplied by it and the points of `rings` take that
+    # colour too (the mean of the copies inside `turns`, times g), so the band at the corner is one colour to ring 1. Positions are not touched.
+    cb = (fit.get("cornerBand") or {}).get(a.tier)
+    if cb:
+        cb_w = float(cb["turns"]); cb_f = float(cb.get("fade", 0.0))
+        def cb_weight(u):
+            u = np.asarray(u, float) % 1.0; d = np.minimum(np.minimum(u, 1.0 - u), np.abs(u - 0.5))
+            return np.clip(1.0 - (d - cb_w) / cb_f, 0.0, 1.0) if cb_f > 0 else (d <= cb_w + 1e-9).astype(float)
+        cb_wl = cb_weight(turn)
+        cb_ol = fit.get("oneLight") or {}; cb_ol = cb_ol.get(a.tier, cb_ol) if isinstance(cb_ol.get(a.tier), dict) else cb_ol
+        cb_to = np.array(cb_ol.get("toward", [0.0, 0.5, 1.0]), float); cb_to /= np.linalg.norm(cb_to)
+        s_ = float(cb.get("normalShare", 0.0)) * cb_wl
+        v = (1 - s_)[:, None] * loopN + s_[:, None] * cb_to
+        loopN = v / np.maximum(np.linalg.norm(v, axis=1), 1e-12)[:, None]
+        report["cornerBand"] = {"turns": cb_w, "fade": cb_f, "normalShare": float(cb.get("normalShare", 0.0)), "loopCopiesTurned": int((s_ > 0).sum()), "ofLoopCopies": int(L)}
     newN = np.concatenate([A["NORMAL"][used_rows], pn[:n_new], loopN])
     # colour: the head's own colour picture at one texel, times the point's colour
     old_teeth = np.nonzero(part == 1)[0]
@@ -1496,6 +1516,13 @@ def main():
         report["tongueEdge"] = {**te, "tonguePointsFaded": int((w_ > 0).sum()), "ofTonguePoints": int(tg.sum())}
     if "tongueStepIn" in fit:
         report["tongueStepIn"] = fit["tongueStepIn"]
+    if cb and "colourTimes" in cb:
+        g_ = float(cb["colourTimes"]); lc = pc[n_new:n_new + L].copy(); inside = cb_wl >= 1.0
+        tgt = g_ * lc[inside].mean(0)
+        pc[n_new:n_new + L] = lc * (1.0 + (g_ - 1.0) * cb_wl)[:, None]
+        wr = np.where((pp == 5) & np.isin(ring, cb.get("rings", [1])), cb_weight(pturn), 0.0)
+        pc[:n_new] += (tgt - pc[:n_new]) * wr[:, None]
+        report["cornerBand"].update({"colourTimes": g_, "rings": [int(x) for x in cb.get("rings", [1])], "theBandsColour": [round(float(x), 4) for x in tgt], "loopCopiesLifted": int((cb_wl > 0).sum()), "ringPointsLifted": int((wr > 0).sum())})
     pc = np.clip(pc, 0.0, 1.0)
     report["colourOverOne"] = int((pc > 1.0).any(1).sum())
     new_attrs = {}
