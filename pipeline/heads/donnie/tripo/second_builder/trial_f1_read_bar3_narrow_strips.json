@@ -1,0 +1,121 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/narrow_strips_shape_at_a_place.py",
+ "toolSha256": "b31689ac20ef15a3fd76c9ecc1b5367fa6c3e6433e114041ae8cf4584a1200c0",
+ "how": "The skin: the first fit.linings.trianglesThatOwnTexels triangles of the head draw (TIER.json must name the file's sha256). A\nNARROW STRIP: a skin triangle whose width at rest (twice its area over its longest edge) is under --thin-mm; one WITH A NORMAL\nOFF carries a point's rest normal over 30 deg from its own flat (0-long normals not counted): line_px_triangles_shape.py's two\nmeasures. FOR EACH HEAD AND PLACE, over the skin triangles whose middle lies within --within mm of the place: the triangles and\ntheir area; the narrow strips, and those with a normal off: how many, their area in all in mm2, the median and greatest of\ntheir longest edge in mm, the median width in mm; and THE FOLD of each strip with a normal off: the greatest angle in deg\nbetween its flat and the flat of a skin triangle that is NOT narrow and shares one of its edges (points at one place being\none): the median, how many over 30, 60 and 90 deg, and how many have no such neighbour. numpy, glbio.py (one folder up).",
+ "says": "trial f1 (not landed), raw rough files, the picture-right corner at rest; bar 3: folds over 60 degrees 0",
+ "thinMm": 1.0,
+ "heads": {
+  "f1o": {
+   "file": "f1o.rough.glb",
+   "sha256": "dbb2e04bb8e08d91fad8478258f3a1f8eb856f087b0f929851ac60bebdd5a97b",
+   "places": {
+    "right": {
+     "atMm": [
+      38.0,
+      -90.6,
+      16.2
+     ],
+     "withinMm": 10.0,
+     "skinTriangles": 92,
+     "skinAreaMm2": 430.0,
+     "narrow": {
+      "triangles": 43,
+      "areaMm2": 51.2
+     },
+     "narrowWithANormalOff": {
+      "triangles": 31,
+      "areaMm2": 34.5,
+      "longestEdgeMm": {
+       "median": 4.36,
+       "greatest": 9.1
+      },
+      "medianWidthMm": 0.59,
+      "foldFromAWiderNeighbourDeg": {
+       "median": 28.49,
+       "over30": 8,
+       "over60": 3,
+       "over90": 2,
+       "withNoWiderNeighbour": 14
+      }
+     }
+    }
+   }
+  },
+  "f1a": {
+   "file": "f1a.rough.glb",
+   "sha256": "e86b7d33e27a4ab9f2ed6f644790917b5df287a4ef69080623ba98450ed1b61c",
+   "places": {
+    "right": {
+     "atMm": [
+      38.0,
+      -90.6,
+      16.2
+     ],
+     "withinMm": 10.0,
+     "skinTriangles": 92,
+     "skinAreaMm2": 430.0,
+     "narrow": {
+      "triangles": 43,
+      "areaMm2": 51.2
+     },
+     "narrowWithANormalOff": {
+      "triangles": 31,
+      "areaMm2": 34.5,
+      "longestEdgeMm": {
+       "median": 4.36,
+       "greatest": 9.1
+      },
+      "medianWidthMm": 0.59,
+      "foldFromAWiderNeighbourDeg": {
+       "median": 28.49,
+       "over30": 8,
+       "over60": 3,
+       "over90": 2,
+       "withNoWiderNeighbour": 14
+      }
+     }
+    }
+   }
+  },
+  "f1b": {
+   "file": "f1b.rough.glb",
+   "sha256": "2d1f6f3451e7d13d484eb3d3b4b4dc3f708647d79aae5ead9bbb99547c50f06f",
+   "places": {
+    "right": {
+     "atMm": [
+      38.0,
+      -90.6,
+      16.2
+     ],
+     "withinMm": 10.0,
+     "skinTriangles": 92,
+     "skinAreaMm2": 430.0,
+     "narrow": {
+      "triangles": 43,
+      "areaMm2": 51.2
+     },
+     "narrowWithANormalOff": {
+      "triangles": 31,
+      "areaMm2": 34.5,
+      "longestEdgeMm": {
+       "median": 4.36,
+       "greatest": 9.1
+      },
+      "medianWidthMm": 0.59,
+      "foldFromAWiderNeighbourDeg": {
+       "median": 28.49,
+       "over30": 8,
+       "over60": 3,
+       "over90": 2,
+       "withNoWiderNeighbour": 14
+      }
+     }
+    }
+   }
+  }
+ },
+ "checkout": {
+  "commit": "d42343a2f9beb2054a39c283ad24343ee4b05a74",
+  "filesThatDifferFromTheCommit": 0
+ }
+}

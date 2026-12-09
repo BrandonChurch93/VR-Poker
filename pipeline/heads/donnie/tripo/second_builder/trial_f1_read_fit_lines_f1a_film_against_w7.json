@@ -1,0 +1,77 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/fit_reports_lines_that_differ.py",
+ "toolSha256": "375044a8db9d9f8ed7fc83e33b7b0b1e5437323add19a45508afc9956a96bde2",
+ "how": "Each report is laid out as lines (the path of keys to a leaf, and the leaf); lists of numbers are leaves. The lines 'in',\n'inSha256' and 'after.bytes' are named apart, as they differ by the file alone. PRINTED: both reports' sha256, the lines in all,\nthe lines that differ with both leaves, the lines in one report alone, and BY NAME from the trial's report: restLipsClosed's\nlargestMoveMm, movedOverOneMillimetre and columnsWithASlitLeft, lipLoop's points and closed, throughTheFlesh's rest and smile\npoints, after's triangles, points and bytes.",
+ "says": "trial f1 (not landed): the join's fit on f1a film against its base w7",
+ "standing": {
+  "file": "w7.fit.film.json",
+  "sha256": "96d4a0a72158495c8b676879649ac8bd9c41b7a4787b8711a05cb990c2a9ee76"
+ },
+ "trial": {
+  "file": "f1a.fit.film.json",
+  "sha256": "431f70a6020daba8aed967a27f9ba53baa88379ffdee73c4b9edbb375cd845c6"
+ },
+ "linesInAll": 591,
+ "linesThatDiffer": 3,
+ "differing": {
+  "jawSharesSeen.mouthLowerDownLeft": {
+   "standing": [
+    0.0571,
+    0.727
+   ],
+   "trial": [
+    0.0636,
+    0.728
+   ]
+  },
+  "jawSharesSeen.mouthLowerDownRight": {
+   "standing": [
+    0.0549,
+    0.73
+   ],
+   "trial": [
+    0.0615,
+    0.734
+   ]
+  },
+  "roomMade.mouthLowerDown both.into": {
+   "standing": "mouthLowerDownRight",
+   "trial": "mouthLowerDownLeft"
+  }
+ },
+ "inTheStandingAlone": [],
+ "inTheTrialAlone": [],
+ "namedApart": {
+  "in": {
+   "standing": "w7.film.glb",
+   "trial": "f1a.film.glb"
+  },
+  "inSha256": {
+   "standing": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+   "trial": "af753f7ae181a92d6a265ff71f5b1582cf5d475f4b763f4c4b5410d393d91486"
+  },
+  "after.bytes": {
+   "standing": 7761312,
+   "trial": 7761316
+  }
+ },
+ "byName": {
+  "restLipsClosed.largestMoveMm": 1.0,
+  "restLipsClosed.movedOverOneMillimetre": 0,
+  "restLipsClosed.columnsWithASlitLeft": null,
+  "restLipsClosed.skinPointsMoved": 200,
+  "lipLoop.points": 81,
+  "lipLoop.closed": true,
+  "lipLoop.openEdgesOfTheSkin": 7,
+  "throughTheFlesh.rest.points": 0,
+  "throughTheFlesh.smile.points": 0,
+  "throughTheFlesh.laugh.points": 0,
+  "after.triangles": 25237,
+  "after.points": 14107,
+  "after.bytes": 7761316
+ },
+ "checkout": {
+  "commit": "d42343a2f9beb2054a39c283ad24343ee4b05a74",
+  "filesThatDifferFromTheCommit": 0
+ }
+}
