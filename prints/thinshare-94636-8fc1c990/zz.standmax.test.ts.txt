@@ -1,0 +1,64 @@
+// SCRATCH PRINT, never a test of the line (the lead's B5158 (3) (f)): how far the look turns Donnie's head, neck and
+// shoulders outside a sip over the three nights, by what he looks at: the standing turn a sip could begin on. No bar.
+import { writeFileSync } from "node:fs";
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { World } from "../src/core/world";
+import { headOf } from "../src/faces/head";
+import { joinDonnie, seatDonnie } from "../src/scenes/donnie/built/man";
+import { lineOnDisk, parseGlb, repoPath } from "../src/scenes/sal/built/testing";
+import { readTheList } from "../src/sound/testing/listread";
+
+const LABEL = process.env.TRACE ?? "x";
+const k = config.clock.tickHz / config.clock.puppetStepHz;
+interface Turned { head: { yaw: number; pitch: number; roll: number }; shoulders: { yaw: number } }
+interface Shown { now: { name: string; step: number; as: string }; face: Turned; sipOff: number }
+interface Drawer { drawAt(world: World, tick: number, options?: { face: Turned }): Shown; root: THREE.Object3D; body: { mount: THREE.Object3D } }
+interface Best { size: number; stand: number; seed: number; tick: number; yaw: number; pitch: number; sh: number; action: string; n: number }
+const f4 = (n: number): string => (n >= 0 ? "+" : "") + n.toFixed(4);
+
+describe("B5158 (3) (f): the look's largest turn of Donnie's head outside a sip, three nights, the list read first", () => {
+  it("prints it by what he looks at", async () => {
+    const read = await readTheList();
+    const out: string[] = [`STANDING TURN ${LABEL} | rough, joined in steps, a drawn step every ${k} ticks | LISTREAD ${read.said}`];
+    const best = new Map<string, Best>();
+    for (const seed of [2, 1987, 3]) {
+      const played = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+      const held = new Map<string, unknown>();
+      const lines = { get: (id: string | null | undefined) => { if (!id) return null; if (!held.has(id)) held.set(id, lineOnDisk(id)); return (held.get(id) ?? null) as never; } };
+      const b = await parseGlb(repoPath("public", "assets", "men", "donnie-body.rough.glb")), h = await parseGlb(repoPath("public", "assets", "men", "donnie-head.rough.glb"));
+      const joined = joinDonnie({ config, body: b.scene, animations: b.animations, head: headOf("Donnie", "rough", h.scene), lines } as never);
+      seatDonnie(joined, config);
+      const man = joined as unknown as Drawer;
+      const mountOf = (w: World, face: Turned): THREE.Quaternion => { man.drawAt(w, w.tick, { face }); man.root.updateMatrixWorld(true); return man.body.mount.getWorldQuaternion(new THREE.Quaternion()); };
+      for (;;) {
+        const w = played.engine.world as World;
+        if (w.game.over) break;
+        played.engine.step(1);
+        if (w.tick % k !== 0) continue;
+        const shown = man.drawAt(w, w.tick);
+        const d = w.men.Donnie as unknown as { action: string; lookAt?: string };
+        if (d.action === "sip" || shown.sipOff > 0) continue;
+        const f = shown.face, size = Math.hypot(f.head.yaw, f.head.pitch) + Math.abs(f.shoulders.yaw);
+        const key = String(d.lookAt);
+        const e = best.get(key) ?? { size: 0, stand: 0, seed: 0, tick: 0, yaw: 0, pitch: 0, sh: 0, action: "", n: 0 };
+        e.n += 1;
+        if (size > e.size + 0.002) {
+          const face: Turned = { ...f, head: { ...f.head }, shoulders: { ...f.shoulders } };
+          const stand = mountOf(w, { ...face, head: { yaw: 0, pitch: 0, roll: 0 }, shoulders: { yaw: 0 } }).angleTo(mountOf(w, face));
+          man.drawAt(w, w.tick);
+          e.size = size;
+          if (stand > e.stand) { e.stand = stand; e.seed = seed; e.tick = w.tick; e.yaw = f.head.yaw; e.pitch = f.head.pitch; e.sh = f.shoulders.yaw; e.action = d.action; }
+        }
+        best.set(key, e);
+      }
+    }
+    out.push("what he looks at | drawn steps outside a sip | THE LARGEST STANDING TURN found (the mount with the face's turns of head, neck and shoulders against the mount with none, rad) | seed, tick, his action | the face: head yaw pitch, shoulders yaw (rad) | 0.2110 of it (COMPUTED, not drawn: what the share's part of a rise's last step would be on that turn, by the largest ratio read in thinshare)");
+    for (const [key, e] of [...best.entries()].sort((a, c) => c[1].stand - a[1].stand)) out.push(`${key} | ${e.n} | ${e.stand.toFixed(4)} | seed ${e.seed}, tick ${e.tick}, ${e.action} | ${f4(e.yaw)} ${f4(e.pitch)}, ${f4(e.sh)} | ${(e.stand * 0.211).toFixed(4)}`);
+    out.push("HOW IT WAS SOUGHT: on each drawn step outside a sip the face's size (the head's yaw and pitch together, plus the shoulders' yaw) was read; the mount was drawn twice only where that size passed the largest so far for what he looked at by 0.002 rad. So each number is a turn that was drawn, and may be short of the largest by a little.");
+    writeFileSync(`/tmp/scratch/p7/standmax.${LABEL}.txt`, out.join("\n") + "\n");
+    expect(out.length).toBeGreaterThan(3);
+  }, 600_000);
+});
