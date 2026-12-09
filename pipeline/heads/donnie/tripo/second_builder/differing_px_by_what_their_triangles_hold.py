@@ -29,7 +29,8 @@ def head(glb):
         im = J['images'][J['textures'][i]['source']]; bv = J['bufferViews'][im['bufferView']]; o = bv.get('byteOffset', 0); return np.asarray(Image.open(io.BytesIO(bytes(B[o:o + bv['byteLength']]))).convert('RGB')).astype(int)
     return glbio.acc(J, B, t['POSITION']).astype(float) * 1000, glbio.acc(J, B, t['NORMAL']).astype(float), glbio.acc(J, B, t['TEXCOORD_0']).astype(float), img(mat['normalTexture']['index']), img(mat['pbrMetallicRoughness']['baseColorTexture']['index'])
 Ps, Ns, Us, Ms, Cs = head(a.standing); Pt, Nt, Ut, Mt, Ct = head(a.trial); assert Ps.shape == Pt.shape, 'the files hold different counts of point rows'
-mv = np.linalg.norm(Pt - Ps, axis=1); ln = np.linalg.norm(Ns, axis=1) * np.linalg.norm(Nt, axis=1); ang = np.where(ln > 1e-9, np.degrees(np.arccos(np.clip((Ns * Nt).sum(1) / np.maximum(ln, 1e-9), -1, 1))), 0.0)   # a row with no normal in a file reads 0; nd = np.abs(Ms - Mt).max(2); H, Wd = nd.shape
+mv = np.linalg.norm(Pt - Ps, axis=1); ln = np.linalg.norm(Ns, axis=1) * np.linalg.norm(Nt, axis=1); ang = np.where(ln > 1e-9, np.degrees(np.arccos(np.clip((Ns * Nt).sum(1) / np.maximum(ln, 1e-9), -1, 1))), 0.0)
+nd = np.abs(Ms - Mt).max(2); H, Wd = nd.shape   # a row with no normal in a file reads 0 degrees
 files = dict(standing=dict(file=os.path.basename(a.standing), sha256=sha(a.standing)), trial=dict(file=os.path.basename(a.trial), sha256=sha(a.trial)), pointRows=int(len(Ps)), rowsMovedOver005Mm=int((mv > 0.05).sum()), greatestMoveMm=round(float(mv.max()), 3),
              rowsWhoseNormalTurnedOver1Deg=int((ang > 1).sum()), paintCoordinateRowsThatDiffer=int((np.abs(Ut - Us).max(1) > 1e-6).sum()), normalMapTexelsThatDiffer=int((nd > 0).sum()), colourPictureTexelsThatDiffer=int((np.abs(Cs - Ct).max(2) > 0).sum()))
 faces = []
