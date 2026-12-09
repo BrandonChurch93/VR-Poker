@@ -1,0 +1,19 @@
+#!/bin/bash
+# /tmp/dartsight.sh <out txt>: the probe zz_dartsight alone on the checkout as it stands; the probes are taken out again.
+cd /home/user/workspace/VR-Poker
+OUT=$1
+cp /home/user/probes/zz_dartsight.test.ts tests/zz_dartsight.test.ts
+cp /home/user/probes/zz_asdrawn.ts tests/zz_asdrawn.ts
+{
+echo "HEAD $(git rev-parse HEAD) changes $(git status --short | grep -v '^?? tests/zz_' | wc -l) (the probes tests/zz_dartsight.test.ts and tests/zz_asdrawn.ts untracked beside)"
+echo "PROBE /home/user/probes/zz_dartsight.test.ts sha256 $(sha256sum /home/user/probes/zz_dartsight.test.ts | cut -c1-64); /home/user/probes/zz_asdrawn.ts sha256 $(sha256sum /home/user/probes/zz_asdrawn.ts | cut -c1-64)"
+echo "COMMAND NO_COLOR=1 npx vitest run --project unit tests/zz_dartsight.test.ts   (by /tmp/dartsight.sh $OUT)"
+echo "START $(TZ=America/Boise date '+%-I:%M:%S %p') free $(free -m | awk 'NR==2{print $4}') MB"
+NO_COLOR=1 npx vitest run --project unit tests/zz_dartsight.test.ts 2>&1
+echo "EXIT $?"
+echo "END $(TZ=America/Boise date '+%-I:%M:%S %p')"
+echo "Headset: UNKNOWN"
+} > $OUT
+rm -f tests/zz_dartsight.test.ts tests/zz_asdrawn.ts
+echo "after: changes $(git status --short | wc -l), zz $(ls tests | grep -c '^zz_')" >> $OUT
+echo DARTSIGHT DONE >> $OUT
