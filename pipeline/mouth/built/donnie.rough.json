@@ -632,6 +632,50 @@
   "upperTeethPointsShaded": 64,
   "ofUpperTeethPoints": 154
  },
+ "teethEndsShade": {
+  "left": {
+   "stops": [
+    [
+     16.0,
+     1.0
+    ],
+    [
+     19.0,
+     0.85
+    ],
+    [
+     27.0,
+     0.6
+    ]
+   ],
+   "upperTeethPointsShaded": 37,
+   "ofUpperTeethPointsAtThatSide": 77,
+   "leastGain": 0.6
+  },
+  "right": {
+   "stops": [
+    [
+     14.0,
+     1.0
+    ],
+    [
+     18.0,
+     0.7
+    ],
+    [
+     24.0,
+     0.7
+    ],
+    [
+     26.5,
+     0.3
+    ]
+   ],
+   "upperTeethPointsShaded": 45,
+   "ofUpperTeethPointsAtThatSide": 77,
+   "leastGain": 0.3
+  }
+ },
  "tongueShade": {
   "from": -20,
   "to": -42,
