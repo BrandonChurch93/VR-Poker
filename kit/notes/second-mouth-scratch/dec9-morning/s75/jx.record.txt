@@ -1,0 +1,5 @@
+jx, written 8:53:15 AM MT before the build (B5141 (1)). ONE build: the joined fit (pipeline/mouth/fit/donnie.json of the line's tip 9752b6f9c, /tmp/pit/line.fit.json) on the head's film ecafd11e (/tmp/pit/in/donnie-head.film.glb). ONE far run: tests/world.donnie.fardots -t "film, tick" on 0750577ce under the cap of 1,200 s.
+The line: if clause (b) at ticks 40 and 100 reads on jx as the pair reads (9 px; 1 and 1 px), the row is the head's skin shapes' and goes to Donnie's head's second builder with the table of the shape steps (jawOpen 7.362 mm, mouthLowerDownLeft 6.783, mouthLowerDownRight 6.64, viseme_aa 12.118). If it reads 0, the px are the pair's fit's own and stay on my list.
+A reading between (not 0, not the pair's numbers) is said as it reads, with no word on whose it is.
+Beside it, no head for a row: the same tool with the same fit on 657a61c8 (/tmp/g1/in657.film.glb), to see whether my copy of the tool writes db9ba1f1. If it does not, the build compares two tools as well, and that is said.
+No trial on edgeBack.film (B5115 (4), B5141 (3)).

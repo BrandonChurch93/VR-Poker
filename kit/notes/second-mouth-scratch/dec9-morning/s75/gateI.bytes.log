@@ -1,0 +1,55 @@
+
+ RUN  v4.1.12 /tmp/wtJ
+
+stdout | tests/pipeline.donnie.room.test.ts > the room step on Donnie's film piece at rest (B3603 (2)) > film: at rest the room step moves no tooth point, and no gum point farther than 5.35 mm (the base b48f5f03's own)
+[room] film, report pipeline/mouth/built/donnie.film.json (as committed): at rest the room step moved 22 points, 22 of them gum, the farthest gum point 2.85 mm (bar 5.35); teeth moved 0 (bar 0), the farthest tooth point 0 mm; the ends key of his upper row: "none"; his rough report holds no roomMade
+
+ ✓  unit  tests/pipeline.donnie.room.test.ts (1 test) 6ms
+stdout | tests/pipeline.mouth.bytes.test.ts > the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it > donnie rough: built again from the head pair of 47ee8bdd, the sha256 is the record's and the landed file's
+donnie rough: built 695d329a6621, the record 695d329a6621, the landed file 695d329a6621
+
+stdout | tests/pipeline.mouth.bytes.test.ts > the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it > donnie film: built again from the head pair of 47ee8bdd, the sha256 is the record's and the landed file's
+donnie film: built c2ba657f49d2, the record c2ba657f49d2, the landed file c2ba657f49d2
+
+stdout | tests/pipeline.mouth.bytes.test.ts > the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it > sal rough: built again from the head pair of 7396dda5, the sha256 is the record's and the landed file's
+sal rough: built e9947cac015a, the record e9947cac015a, the landed file a25104b6fcfe
+
+stdout | tests/pipeline.mouth.bytes.test.ts > the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it > sal film: built again from the head pair of 7396dda5, the sha256 is the record's and the landed file's
+sal film: built 120129b402d5, the record 120129b402d5, the landed file 5356fb21a9c7
+
+ ❯  unit  tests/pipeline.mouth.bytes.test.ts (4 tests | 2 failed) 164226ms
+     ✓ donnie rough: built again from the head pair of 47ee8bdd, the sha256 is the record's and the landed file's  6953ms
+     ✓ donnie film: built again from the head pair of 47ee8bdd, the sha256 is the record's and the landed file's  48302ms
+     × sal rough: built again from the head pair of 7396dda5, the sha256 is the record's and the landed file's 19322ms
+     × sal film: built again from the head pair of 7396dda5, the sha256 is the record's and the landed file's 89646ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/pipeline.mouth.bytes.test.ts > the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it > sal rough: built again from the head pair of 7396dda5, the sha256 is the record's and the landed file's
+AssertionError: sal's landed rough file is what his fit builds: expected 'e9947cac015a56b8273123eb0056f75b7e12d…' to be 'a25104b6fcfe7a826bdc047ff6287a7fc4734…' // Object.is equality
+
+Expected: "a25104b6fcfe7a826bdc047ff6287a7fc4734a2a17c868cae6f0a95b5677bf8e"
+Received: "e9947cac015a56b8273123eb0056f75b7e12db1c74a22e1c514fedbe4b8a8434"
+
+ ❯ tests/pipeline.mouth.bytes.test.ts:81:94
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL   unit  tests/pipeline.mouth.bytes.test.ts > the mouth's tool writes each man's pair byte for byte as pipeline/mouth/built/bytes.json holds it > sal film: built again from the head pair of 7396dda5, the sha256 is the record's and the landed file's
+AssertionError: sal's landed film file is what his fit builds: expected '120129b402d5b89f1dbf34081126acfec8a47…' to be '5356fb21a9c7558ccd6438ff29f1dc0c291e8…' // Object.is equality
+
+Expected: "5356fb21a9c7558ccd6438ff29f1dc0c291e8e3065c57fcfdaee19ff20dd6583"
+Received: "120129b402d5b89f1dbf34081126acfec8a47c426d7241ff1ff9c0257054727c"
+
+ ❯ tests/pipeline.mouth.bytes.test.ts:81:94
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 3 passed (5)
+   Start at  15:47:39
+   Duration  164.50s (transform 103ms, setup 0ms, import 129ms, tests 164.23s, environment 0ms)
+

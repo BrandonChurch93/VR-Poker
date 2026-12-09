@@ -1,0 +1,5 @@
+#!/bin/bash
+# SCRATCH shim: python3 as it stands, but when the far rows call piece_before_skin.py the pose file is copied to $POSE_OUT (or /tmp/g1/pose) first.
+# Nothing of the row, of the tool or of the tree is changed by it; it prints nothing.
+for a in "$@"; do case "$a" in */pose.*.json) cp "$a" "${POSE_OUT:-/tmp/g1/pose}/" 2>/dev/null;; esac; done
+exec /usr/local/bin/python3 "$@"

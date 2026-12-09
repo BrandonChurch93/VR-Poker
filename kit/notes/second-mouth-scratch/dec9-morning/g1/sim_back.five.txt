@@ -1,0 +1,6 @@
+copies between turns 0.495 and 0.52: 6 (loop points [75, 76, 77, 78, 79, 80]); each stands [2.0, 2.0, 2.0, 2.0, 2.0, 2.0] mm from its own skin point in the pose; the other 75 copies at most 0.0 mm; the mean step 2.0 mm long (the fit says 2.0)
+0.0 mm back: shows 1683 px in pieces of [1675, 8]; apart from the largest 8 px: 438,376 439,376 440,376 441,376 439,377 440,377 441,377 442,377; before the skin 2 px, of them left of x 520: 2: 438,376 439,377
+1.0 mm back: shows 1682 px in pieces of [1675, 7]; apart from the largest 7 px: 439,376 440,376 441,376 439,377 440,377 441,377 442,377; before the skin 1 px, of them left of x 520: 1: 439,377
+2.0 mm back: shows 1681 px in pieces of [1675, 6]; apart from the largest 6 px: 439,376 440,376 441,376 440,377 441,377 442,377; before the skin 0 px, of them left of x 520: 0: 
+3.0 mm back: shows 1681 px in pieces of [1675, 6]; apart from the largest 6 px: 439,376 440,376 441,376 440,377 441,377 442,377; before the skin 0 px, of them left of x 520: 0: 
+4.0 mm back: shows 1681 px in pieces of [1675, 6]; apart from the largest 6 px: 439,376 440,376 441,376 440,377 441,377 442,377; before the skin 0 px, of them left of x 520: 0: 

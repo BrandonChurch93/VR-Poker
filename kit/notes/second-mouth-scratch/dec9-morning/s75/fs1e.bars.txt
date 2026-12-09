@@ -1,0 +1,12 @@
+Bars of the ONE mend trial fs1e, written 7:29:40 AM MT, before its head is built or drawn (B5077 (3)).
+The one thing changed, named: fs1's fit + upperRow.edgeByTier.film = {"underMm": 1.6, "teeth": 6, "notchMm": 0.6, "wideMm": 0.8, "stepMm": 1.2, "flatMm": 0.0} (the knob of B3292, film alone; rough's file must stay 695d329a byte for byte).
+Rows seen red first: film page rows 10 and 11 on c72fe573a (merge 0750577ce): low points 5; points 2.
+(a) film page rows 10 and 11 green: low points 6 to 8; steps 0 and points 0.
+(b) film page rows 4 and 6 still green: level run no more than 14 px; fall no more than 0.78 left, 0.75 right.
+(c) no page row green on the joined head red on fs1e: film 2, 7, 10, 11, 14, 16; rough 3, 6, 13 (rough unchanged).
+(d) the gate's rows as they stand on 0750577ce: 8 failed | 352 passed | 14 expected fail, the same 8.
+(e) film page row 1's dark px no more than 33.
+Beside, no bar of mine: the far film rows; the hold rows.
+No bar moved, no timeout touched.
+Added 7:37:17 AM MT by B5088 (the lead's, arrived 7:34 AM, after the build and the page run's start, before any far row is read on fs1e):
+(f) no far row green on the joined head red on fs1e, film and rough. Film green on joined: dots ticks 40, 71, 100; clause (b) ticks 40, 71, 100. Rough green on joined: piece before the skin ticks 40, 125 (rough unchanged).

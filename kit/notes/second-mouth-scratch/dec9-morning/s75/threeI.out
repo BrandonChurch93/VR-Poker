@@ -1,0 +1,15 @@
+== tests/table.dealjoin.test.ts start 8:50:41 AM
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Duration  81.20s (transform 2.04s, setup 0ms, import 2.59s, tests 78.42s, environment 0ms)
+== tests/table.dealjoin.test.ts end 8:52:03 AM, 83 s
+== tests/shop.economy-stress.test.ts start 8:52:03 AM
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Duration  91.43s (transform 2.11s, setup 0ms, import 2.69s, tests 88.56s, environment 0ms)
+== tests/shop.economy-stress.test.ts end 8:53:35 AM, 92 s
+== tests/hands.playthrough.test.ts start 8:53:35 AM
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Duration  70.05s (transform 1.83s, setup 0ms, import 2.31s, tests 67.55s, environment 0ms)
+== tests/hands.playthrough.test.ts end 8:54:46 AM, 71 s
