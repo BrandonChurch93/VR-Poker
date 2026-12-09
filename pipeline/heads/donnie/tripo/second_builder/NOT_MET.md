@@ -151,10 +151,24 @@ print_lips_measured_with_a_trial_laid_f1p_and_standing.json.
   *.json): after chain 1 (the files alone) 36 red by value, 146
   unread rows that pass on the standing pair; after chain 3's
   readers (the mouth on the page, both tiers; 7:48 AM MT, Dec 9)
-  85 red by value, 114 such unread rows. Red by value on h1b and
-  not on the standing pair: 0 so far. The boxes, the fitted pair,
-  the chin, the eyes and the lids are read next; this line is
-  written again at their end.
+  85 red by value, 114 such unread rows; after the boxes 94 and
+  105; after the fitted pair (chain 8) 129 and 83; after the
+  chin (chain 4; 8:54 AM MT, Dec 9) 153 red by value and 43 such
+  unread rows (eyes and lids, and two rows named below). 19 rows
+  are red on h1b in the copy and not by value on the standing
+  pair: each stops at "expected N to be +0", N 65 to 75, the
+  reader's count of the clone's files that differ from the
+  commit, which a private copy cannot hold at 0. A PRINT, not the
+  folder's rows (print_h1b_rows_after_chain_8_*.json): with that
+  one leaf set to 0 in a second copy, 0 of the 19 are red by
+  value. Red on h1b by a VALUE and not on the standing pair: 0 so
+  far. Outside chains 1 to 8 and passing on the standing pair:
+  the left mouth corner's bag at the widest speech (B1838 (5))
+  and film's thin pale line at the carried hold (B4516 (3)); a
+  chain 9 reads them. Two rows hold a record alone (each head
+  file is the file its json names) and stay red by the record,
+  not by a value. The eyes and the lids are read next; this line
+  is written again at their end.
 
 ## The picture-left mouth corner
 
