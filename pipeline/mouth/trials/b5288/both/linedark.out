@@ -1,0 +1,28 @@
+== film: placed blob ce2108cb, trial blob 30fa0047, carried blob fe4297a9
+  (1) trial against placed: rows 28273 / 28273; rest places differ by at most 0.000000 mm; triangles the same True; parts the same True; rows whose stored colour differs 333 (parts [0]); new over old, middle 0.20
+      stored (13, 4, 4) -> (3, 1, 1) on 117 rows
+      stored (20, 20, 20) -> (4, 4, 4) on 3 rows
+      stored (157, 52, 44) -> (31, 10, 9) on 86 rows
+      stored (255, 255, 255) -> (51, 51, 51) on 127 rows
+  (2) the placed file's loop (skin rows in a triangle with the lining): 127 rows; darkened among them 11 (rows 6645 6654 6660 6673 6682 6690 6696 27954 27962 27983 27991; rest x -41.4..+38.6, y -109.1..-103.8, z +27.8..+37.2 mm)
+      the carried file: 15910 skin rows, 15910 with a placed skin row within 0.01 mm; darkened by the trial (any placed row at its place) 335, (every placed row at its place) 325; carried stored colour of those now: (13, 4, 4) on 117; (157, 52, 44) on 89; (255, 255, 255) on 129
+      the carried file's loop: 0 skin rows in a triangle with its lining, 94 skin rows at a lining row's own place; darkened among the 94: 8
+== rough: placed blob b8de1b3f, trial blob 22bf4dea, carried blob 7ed77f3c
+  (1) trial against placed: rows 7439 / 7439; rest places differ by at most 0.000000 mm; triangles the same True; parts the same True; rows whose stored colour differs 66 (parts [0]); new over old, middle 0.45
+      stored (13, 4, 4) -> (6, 2, 2) on 10 rows
+      stored (157, 52, 44) -> (71, 23, 20) on 27 rows
+      stored (255, 255, 255) -> (115, 115, 115) on 29 rows
+  (2) the placed file's loop (skin rows in a triangle with the lining): 32 rows; darkened among them 8 (rows 1702 1734 1754 1822 1839 1851 1919 7331; rest x -42.8..+40.9, y -108.4..-104.0, z +28.0..+61.2 mm)
+      the carried file: 4135 skin rows, 4135 with a placed skin row within 0.01 mm; darkened by the trial (any placed row at its place) 71, (every placed row at its place) 61; carried stored colour of those now: (13, 4, 4) on 10; (157, 52, 44) on 32; (255, 255, 255) on 29
+      the carried file's loop: 0 skin rows in a triangle with its lining, 33 skin rows at a lining row's own place; darkened among the 33: 9
+  (2) what the fit's code reads (pipeline/mouth/fit_mouth.py, the names COLOR_0 stands at): line 432 (the colour of `oldInsideRows`, printed only), lines 1122 to 1123 (the loop rows' colour, inside `if leo:`, that is only when the fit's recipe names lipEdgeOwn), lines 1323 to 1325 (every kept row's stored colour copied to the new file as it is).
+      vince.VT90L.json: lipEdgeOwn not named; oldInsideRows not named; lipEdgeColour not named (the code gives 0.22, 0.045, 0.04)
+      vince.VT90R.json: lipEdgeOwn not named; oldInsideRows not named; lipEdgeColour not named (the code gives 0.22, 0.045, 0.04)
+      vince.VT94f.json: lipEdgeOwn not named; oldInsideRows not named; lipEdgeColour not named (the code gives 0.22, 0.045, 0.04)
+      vince.VT94fR.json: lipEdgeOwn not named; oldInsideRows not named; lipEdgeColour not named (the code gives 0.22, 0.045, 0.04)
+  (3) the bright orange-red px of both.py on the close laugh still of the carried film file: 461
+      the left corner (cell x under 320): 363 px, skin under 363; rows under them 64, with a placed row at their place 64, darkened by the trial 35; px by the count of darkened rows in their triangle: none 94, one 149, two 89, three 31; the triangle's darkening at the px's middle: least 0.20, middle 0.77, greatest 1.00; R as drawn middle 200; FORECAST (STATED): R middle 180, px still over R 180: 179
+      the right corner (cell x 440 and over): 5 px, skin under 5; rows under them 13, with a placed row at their place 13, darkened by the trial 8; px by the count of darkened rows in their triangle: none 1, one 1, two 1, three 2; the triangle's darkening at the px's middle: least 0.20, middle 0.37, greatest 1.00; R as drawn middle 187; FORECAST (STATED): R middle 121, px still over R 180: 2
+      the line under the middle lower teeth (cell x 336..399, y 268..278): 93 px, skin under 93; rows under them 13, with a placed row at their place 13, darkened by the trial 12; px by the count of darkened rows in their triangle: none 0, one 0, two 34, three 59; the triangle's darkening at the px's middle: least 0.20, middle 0.20, greatest 0.68; R as drawn middle 202; FORECAST (STATED): R middle 101, px still over R 180: 0
+      elsewhere: 0 px
+      all: px none of whose rows is darkened 95 of 461; px with a darkened row 366; FORECAST (STATED): px still bright orange-red by the rule (R over 180; R over G is not changed by a darkening of all three colours alike) 181 of 461
