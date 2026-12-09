@@ -446,6 +446,26 @@ folder's own readings on the standing pair.
   shape is added to the head's list. Told to the second mouth in
   one line at 10:36 AM.
 
+## Finds on the standing face by the readers of sheet m440
+
+STATED by the faces' owner (his mail of 11:16 AM MT, Dec 9; two
+readers, x1 and w1; sheet m440, 544865bf6, drawn on 4385871d3,
+the page's film 402b8286 and rough f233a81f; not read by me; no
+trial is opened before the lead's word; whose each find is, is
+the lead's word and UNKNOWN to me until then):
+- rough, rows 1 to 8: flat single-tone irises with no pupil (0
+  to 3 pure-black px against 36 to 176 on film), stepped rims,
+  pure-black corner spikes at row 3 (422-437,266-272), row 4
+  (355-361,277-279), row 7 (433,267).
+- rough, laugh rows 5 and 6: the upper end teeth broken into
+  thin upright slivers with dark gaps (row 5 x 260..273 and
+  359..382, y 409..425; row 6 x 265..276 and 341..376, y
+  403..420); film even.
+- film, rows 1 to 7: a small dark mark under the eye (row 1,
+  (212,281)-(220,284), 22 px).
+- both tiers, row 8 (side talk): a dark gap at the front teeth
+  in the open mouth (w1).
+
 ## Rows that stay red by name
 
 bytes.json; the holds' lips.measured.json on Donnie's film; the
