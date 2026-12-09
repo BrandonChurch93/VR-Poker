@@ -35,6 +35,12 @@ const U_STEPS = 56;
 const MOST_STEP_M = 0.0025;
 /** The middle strip's step is at least this, metres. */
 const LEAST_MEDIAN_STEP_M = 0.0008;
+/**
+ * No strip's step is under this, metres: the band is a turned-back one, two layers of denim with a thick edge (ruling
+ * B2522, 4: "the copy has a turned-back band with thick edges ... ours has a flat band"). Before this bar the strips
+ * read 1.51 to 1.68 mm.
+ */
+const LEAST_STEP_M = 0.002;
 /** The rough tier's one mesh says which part each vertex is in `_PART`; 1 is the cloth (pipeline/blender/hands/build_hands.py, PART_NUMBER). */
 const CLOTH_PART = 1;
 
@@ -114,6 +120,10 @@ describe("the cuff's hem over the sleeve", () => {
       console.log(`MEASURED ${name}: the hem's step down to the sleeve, ${r.strips} strips round: least ${(r.least * 1000).toFixed(2)} mm, the middle strip's ${(r.median * 1000).toFixed(2)} mm, most ${(r.most * 1000).toFixed(2)} mm; the hem's widest ring ${(r.hemAtM * 1000).toFixed(1)} mm up the arm`);
     }
     for (const [name, r] of reads) expect(r.most, `${name}: the largest step, metres`).toBeLessThanOrEqual(MOST_STEP_M);
+  });
+
+  it("the band's edge is thick: no strip's step is under 2.0 mm, both hands, both tiers (ruling B2522, 4)", () => {
+    for (const [name, r] of reads) expect(r.least, `${name}: the least step, metres`).toBeGreaterThanOrEqual(LEAST_STEP_M);
   });
 
   it("the hem still stands proud of the sleeve: the middle strip's step is 0.8 mm or more", () => {

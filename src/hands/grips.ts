@@ -340,6 +340,26 @@ export const wrapAxis = (side: HandSide, q: Quat): { q: Quat; angle: number } =>
   const about = norm(cross(axis, want));
   return { q: qMul(qAxis(about, angle), q), angle };
 };
+/**
+ * A HELD CAMERA'S TURN IN THE HAND (the lead's B5342 (3), B5363 B (1); bar (C12) of pipeline/look/bench/hands_tools/
+ * camera_script/BARS.md). `q` is the camera's turn in the hand. Given back: the least turn about the camera's own up
+ * that lays its lens (its own +z), the part of it across that up, along the hand's own +x; the up stays where it is.
+ * Why: a camera keeps in the hand the turn it had when taken, and taken off the table as it is bought its lens lies
+ * along the forearm; MEASURED by sums, no place of the wrist inside the arm's bars then points it at a man with the
+ * print falling on clear felt (0 of 44 places, either hand), and with the lens along the hand's +x the right hand
+ * holds in 44 of 44. From the stand as bought the turn is a quarter; a camera that stands so turned is turned no more.
+ */
+export const lensAcross = (q: Quat): { q: Quat; angle: number } => {
+  const up = norm(rot(q, [0, 1, 0]));
+  const across = (v: Vec3): Vec3 => sub(v, scale(up, dot(v, up)));
+  const lens = across(rot(q, [0, 0, 1]));
+  const want = across([1, 0, 0]);
+  if (Math.hypot(...lens) < 1e-6 || Math.hypot(...want) < 1e-6) return { q, angle: 0 };
+  const a = norm(lens);
+  const angle = Math.atan2(dot(cross(a, norm(want)), up), dot(a, norm(want)));
+  if (Math.abs(angle) < 1e-6) return { q, angle: 0 };
+  return { q: qMul(qAxis(up, angle), q), angle };
+};
 /** How far each finger (thumb first) can close on a held thing where it is in the hand now, by its real shape where the grip is authored. */
 export const closeLimitsHeld = (side: HandSide, held: Pose, shape: Pick<ThingShape, "kind" | "radius" | "halfHeight" | "flat">, around = 1): FiveFingers => {
   if (!isWrapped(shape)) return closeLimits(side, held.p, shape);
