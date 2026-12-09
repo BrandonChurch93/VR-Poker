@@ -1,0 +1,76 @@
+THE LIPS' LINE AT REST: BARS AS WORDS FOR ONE TRIAL. A DRAFT, NOT IN FORCE.
+Vince's second head builder, Dec 9, 2026, by the lead's B5247 (4). No tool for these bars exists, no trial, no build.
+The draft is in force only when the lead says so; until then nothing here is MET or NOT MET.
+
+WHAT IS MEASURED ALREADY (Report 38; read BEFORE this file was written, so the bars below bind a trial's result only)
+  The picture: the page's lit still at rest (proofb29.mjs --faces rest, preset hand.before-draw, tick 1,260, idle),
+  seat1's camera 0,1.25,0.898 at -0.859,1.23,0, fov 70, 1280 x 720, ONE draw a tier (scratch skin_paint/draw3.sh).
+  The reader: scratch skin_paint/lit_line.py as pushed at a24cb4d8 (its recipe was pushed before the first draw):
+  40 columns x 624..663, the 11 middle x 637..647; the line's row is the row of y 363..369 whose mean luma over the
+  11 middle columns is least; a column's line px is its darkest px within 2 rows of that row; the lips beside are the
+  px 2 rows over and 2 rows under it; the column's number is their mean less the line's luma (Rec. 709, 8 bit).
+  The copy: F2's rest face (the sheet's left upper panel), a copy made in /dev/shm and deleted after, its box
+  (530.3, 547.3, 668.1, 588.7) brought to 40 by 12 px (the mouth 155 px across on it BY MY EYE, 45 px at the seat).
+                                         film     rough    the copy of F2
+  the number, 11 middle columns, middle  61.9     54.6     72.1
+  the number, 40 columns, middle         59.8     63.8     74.3
+  the line's share under the lips, 11    0.58     0.48     0.56     (1 less line over lips; added after the recipe)
+  on the line's row, 11 middle columns:
+    the greatest luma less the middle    56       13       14       (film 99 less 43; rough 76 less 63; copy 72 less 58)
+  the lips beside, 11 middle, middle     112      116      133
+  Finds by px: film row y 366 reads 43, 33, 34 at x 637..639 and 36, 25, 40 at x 645..647 with 83, 99, 84, 76 between
+  them at x 641..644; rough holds four px on the line's rows as bright as the lips or brighter, (643,366) 173,
+  (642,364) 143, (641,366) 139, (648,365) 128, and what they are is UNKNOWN.
+
+THE BARS (each read on ONE draw a tier of the same picture by the same reader; the copy's numbers stand as above)
+  R1  the line's depth. On each tier the number's middle value over the 11 middle columns is no less than the copy's
+      less 5 levels: no less than 67.1.
+      Whose part it touches: the light (the lips' own luma and the shadow that falls in the line); the shade's tool
+      (which points behind the line are dark); the head's skin (how far the lips stand apart at rest).
+      As the placed pair stands: film 61.9 and rough 54.6, both short of it.
+      THE LEAD'S TO SET: 5 levels is mine. If the bar is to be by share and not by levels (the game's lips are darker
+      than the copy's), it reads: the line's share under the lips over the 11 middle columns no less than 0.51 (the
+      copy's 0.56 less 0.05); film 0.58 stands over it, rough 0.48 short of it. ONE of the two is kept, the other struck,
+      before any tool exists.
+  R2  no pale bit in the line. On each tier, on the line's row, no px of the 11 middle columns reads more than 20
+      levels over the middle value of those 11 px (the copy: 14).
+      Whose part: the shade's tool (the px whose triangles have one or two shaded corners); the head's skin (the kept
+      band of the lower lip standing in the gap at rest).
+      As the placed pair stands: film 56 (over it), rough 13 (under it).
+  R3  rough's four bright px on the line. NO BAR IS WRITTEN: what they are is UNKNOWN (the page draws the stick, the
+      body, the light and the mouth's fitted piece; the unlit read of the head's own mesh holds no bright px there).
+      A bar needs one draw of rough with the parts painted flat first; whose part it touches is UNKNOWN until then.
+  R4  the rulings that stand are kept. B2956 (4) and B3058 (1) are not lifted: the line's own points (film 424, rough
+      73) and the points kept at the lower middle keep their COLOR_0 to the byte; lip_shade_row.py's two bars of 0
+      hold (px of the laugh's lit still changed outside its boxes; the line's own points changed).
+      Whose part: the shade's tool.
+  R5  the open mouth is not paid for it. At the laugh's top (C6.21, tick 60) nothing is read
+      worse: lip_crest_lit.json's four counts on the laugh's lit still (px of the skin behind the lips lit over luma 60
+      in its four boxes) are each no greater than on the placed pair. The placed pair's four counts are UNKNOWN today
+      and are read first, as the print, before any trial is drawn.
+      Whose part: the shade's tool, the head's skin, the light.
+  R6  files. If the trial changes colour alone: no POSITION, no shape row, no triangle, no texel changes; the film
+      file stays 9,989,532 B (+0 B; the limit 10,000,000 B, spare 10,468 B) and rough 3,539,896 B. If the trial
+      changes a place: the film file's bytes after are said against the spare of 10,468 B BEFORE the build, the pins
+      are made anew (pins.py) and the guard row reads 0 / 0.
+      Whose part: the head's skin.
+  R7  the tests. npx tsc --noEmit exit 0; tests/faces.head.vince reads the same 11 red rows and none new (47 rows, 31
+      passed, 5 expected fail, 11 failed); gate5.sh reads the same 14 red and none new; the joiner's three (B446)
+      each alone with its time. No timeout is lengthened.
+      Whose part: the head's skin, the shade's tool.
+  R8  the stick rows 540, 585, 596, 665, 719, line 996, Find A and every other item NOT MET by name today stay as
+      they are: the trial is not allowed to claim any of them and is not allowed to move one of them unsaid.
+
+THE ONE TRIAL: WHICH MEANS (not chosen here; the lead rules)
+  a  the shade's tool: more of the skin behind the lips made dark. It is shut by R4 as the rulings stand: every point
+     that is still bright behind the line is one that B2956 (4) or B3058 (1) keeps.
+  b  the head's skin: the lips brought together at rest at the middle (film x 637..647, where 3.17 px of the wholly
+     shaded skin and the kept band show between them), by rest places alone. It moves "the lips at rest against F2"
+     and the no-weight face, both NOT MET today, and every shape row that starts from those places; the heaviest.
+  c  the light: the shadow that falls between the lips at rest. Not this builder's part; the world light's.
+  What I would do first, for one draw and no build: rough with the parts painted flat, to name R3's four px.
+
+THE ORDER, IF THE LEAD SAYS GO
+  bars in force (this file, mended as ruled) -> the reader's commit -> the print on the placed pair (a second commit,
+  R5's four counts in it) -> the trial on its own branch -> ONE draw a tier -> the gate and a blind sheet -> the mails
+  of rule (i) -> the lead's ruling. Nothing is placed before that.
