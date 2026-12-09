@@ -19,6 +19,10 @@
 // The first check below also makes a 1 px checker and a flat sheet by hand and reads every corner on the one, none on
 // the other.
 //
+// A SECOND ROW, RED BY NAME (the lead's B4226): the same view with the page itself drawn at 640x360, nothing scaled,
+// against the copy brought to 640x360 (0.47 in 100). The page reads 0.89 there on rough. At 1920x1080 the page reads
+// 0.13 against the copy's 0.22 and has no row.
+//
 // In the workspace's headless browser (a desktop browser drawing in software, NOT a headset). Headset: UNKNOWN.
 import { inflateSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
@@ -64,6 +68,13 @@ const decodePng = (buf: Buffer): Picture => {
 const CHECKER_LUM = 2;
 /** The bar: corners of a 1 px checker in 100 px of the lower left sleeve, the copy of R5 H5 at 1280x720. */
 const COPY_CORNERS_IN_100 = 0.34;
+/**
+ * The same for the page drawn at 640x360 (the lead's B4226): the copy of R5 H5 brought to 640x360 by Lanczos reads 11
+ * corners in 2,339 px, 0.47 in 100. RED when the row was written: the page reads 27 of 3,030 px = 0.89 in 100 on rough
+ * by the tool, 26 of 3,030 = 0.86 by this row's own read (film, by the tool, 5 of 3,013 = 0.17). The 27 are faint: 7 stand at a threshold of 4 of 255 (the copy 4), none at 8.
+ * No mend is in: the lead rules after a print of the candidate.
+ */
+const COPY_CORNERS_IN_100_AT_640 = 0.47;
 
 /** The sleeve's blue, as the tool reads it. */
 const isBlue = (r: number, g: number, b: number) => b > r * 1.25 && b > g * 1.05 && b > 40;
@@ -119,30 +130,46 @@ describe("the lower left sleeve as the page draws it holds no 1 px checker beyon
     expect(checkerCorners(make((x, y) => ((x + y) % 4 < 2 ? 200 : 120)), all).corners).toBe(0); // a 2 px twill line at 45 degrees is no checker
   });
 
+  /** The page's own still of the sheet's view at one size, rough, nothing scaled: the count on the lower left sleeve. */
+  const readAt = async (width: number, height: number): Promise<{ px: number; corners: number; in100: number }> => {
+    const opened = await openPage({ width, height, tier: "rough", seed: 1987, query: { preset: "hand.whole" } });
+    try {
+      /* eslint-disable @typescript-eslint/no-explicit-any */
+      const still: string = await opened.page.evaluate(async () => {
+        const v = (window as any).vrPoker;
+        await v.ready;
+        for (let done = 0; done < 2065; done += 100) v.step(Math.min(100, 2065 - done));
+        return v.still("eyes");
+      });
+      /* eslint-enable @typescript-eslint/no-explicit-any */
+      const pic = decodePng(pngOf(still));
+      expect([pic.width, pic.height]).toEqual([width, height]);
+      const read = checkerCorners(pic, lowerLeftSleeve(pic));
+      const in100 = (100 * read.corners) / read.px;
+      console.log(`the lower left sleeve as drawn at ${width}x${height}, rough: ${read.corners} corners of a 1 px checker in ${read.px} px = ${in100.toFixed(2)} in 100`);
+      return { ...read, in100 };
+    } finally {
+      await opened.close();
+    }
+  };
+
   it(
     "hand.whole, seed 1987, 2065 ticks, rough, 1280x720 as drawn: corners of a 1 px checker on the lower left sleeve at most the copy's 0.34 in 100",
     async () => {
-      const opened = await openPage({ width: 1280, height: 720, tier: "rough", seed: 1987, query: { preset: "hand.whole" } });
-      try {
-        /* eslint-disable @typescript-eslint/no-explicit-any */
-        const still: string = await opened.page.evaluate(async () => {
-          const v = (window as any).vrPoker;
-          await v.ready;
-          for (let done = 0; done < 2065; done += 100) v.step(Math.min(100, 2065 - done));
-          return v.still("eyes");
-        });
-        /* eslint-enable @typescript-eslint/no-explicit-any */
-        const pic = decodePng(pngOf(still));
-        expect([pic.width, pic.height]).toEqual([1280, 720]);
-        const read = checkerCorners(pic, lowerLeftSleeve(pic));
-        const in100 = (100 * read.corners) / read.px;
-        console.log(`the lower left sleeve as drawn at 1280x720, rough: ${read.corners} corners of a 1 px checker in ${read.px} px = ${in100.toFixed(2)} in 100 (the copy's ${COPY_CORNERS_IN_100})`);
-        // the sleeve is in the still at the size the print read it (11,882 px there): a sleeve gone from the view would pass by having nothing to count
-        expect(read.px).toBeGreaterThan(8000);
-        expect(in100).toBeLessThanOrEqual(COPY_CORNERS_IN_100);
-      } finally {
-        await opened.close();
-      }
+      const read = await readAt(1280, 720);
+      // the sleeve is in the still at the size the print read it (11,882 px there): a sleeve gone from the view would pass by having nothing to count
+      expect(read.px).toBeGreaterThan(8000);
+      expect(read.in100).toBeLessThanOrEqual(COPY_CORNERS_IN_100);
+    },
+    300_000,
+  );
+
+  it(
+    "the same view drawn at 640x360, rough: at most the copy's 0.47 in 100 (NOT MET by name: the lead's B4226)",
+    async () => {
+      const read = await readAt(640, 360);
+      expect(read.px).toBeGreaterThan(2000); // 3,030 px in the print
+      expect(read.in100).toBeLessThanOrEqual(COPY_CORNERS_IN_100_AT_640);
     },
     300_000,
   );
