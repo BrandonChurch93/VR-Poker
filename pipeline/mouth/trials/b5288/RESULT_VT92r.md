@@ -1,6 +1,6 @@
 # Trial VT92r (B5288 (3), B5308 (3)): the numbers against BARS_m.md as pushed at 6149ee2c
 
-Fitted and read 1:25 to 1:33 PM MT, Dec 9 (by the clock). ONE fit, rough alone, into /dev/shm: `fit92.sh`, `fit92.out`. Recipe `../vince.VT92r.json`
+Fitted and read 1:25 to 1:32 PM MT, Dec 9 (by the tools' own clock prints; this line first said 1:33, written without a read). ONE fit, rough alone, into /dev/shm: `fit92.sh`, `fit92.out`. Recipe `../vince.VT92r.json`
 (VT90L's with hollowShade's top 1.0 -> 2.5 for the rough tier alone), pushed at 0f955c68 before the fit. The made file: sha256
 6331d24e64845ed0036c2b22da3f4b8ad3bfcb57c69e688c365231bdb7b578a6, 3,142,148 B. Nothing is laid, nothing is named. All below MEASURED.
 
@@ -32,4 +32,5 @@ under the upper teeth; at the laugh the red between the rows is lighter than on 
 Tools and prints here: `g1.py`, `g1.out`; `chain92.sh`, `drawlit92.sh`, `chain92.out` (six draws, 29 to 33 s each, 1:27 to 1:30 PM); `mask92.sh`,
 `mask92.out` (the made file's one-sided masks are ad91a0d7's px for px); `w1.py`, `w1.out`; `gate92.sh`, `gate92.out`; the fit's report
 `vince.rough.VT92r.report.json`. The head's builder's read tool (scratch/vince_head_second-tools 7007b60b, d42f18f6) is used from a copy and not committed.
+The made file is off this machine as carried/mouth1/VT92r/ on agent/mouth-inside-carried at cde934107d400a2d5898f068f3602b9e174e96c3 (a trial's file: NOT carried, not named, not offered).
 Root 416 MB before and after; /dev/shm 3,203 MB before the fit, 3,190 MB after the gate.
