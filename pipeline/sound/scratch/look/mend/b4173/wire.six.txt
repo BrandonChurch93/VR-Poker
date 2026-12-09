@@ -1,0 +1,39 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ |unit| tests/sound.noword.test.ts (23 tests) 9534ms
+     ✓ the rows the check names that stand on the lead's word: D1.r03, measured from its cut, named by (d), not cut  612ms
+     ✓ every kept row of the list that goes first is not named by the four lines, as its cut measures now  2766ms
+     ✓ versions A, B and C, measured again from the files made for Brandon's ear, read as the numbers printed beside every take  507ms
+     ✓ every row with no word that has a cut carries them, in its record and in the copy beside its file in each set  4353ms
+     ✓ every row the list of rows not kept names has no file and no cut, and the plan holds a scene left with only such rows  671ms
+ ✓ |unit| tests/sound.restbuy.test.ts (7 tests) 15432ms
+     ✓ a real call is refused outside the saved credential's wrapper, and the ledger is not written  399ms
+     ✓ a unit that is not among the lines without a voice is refused on paper too  531ms
+     ✓ --rest stands alone: no piece, no line, no note beside it  1367ms
+     ✓ the plan's table counts what the ceiling still buys as the buyer's guard does: units never bought, from what is charged  392ms
+     ✓ --b4173 on paper: each row of the list is read with its first string under that ruling's guard, with --miss its second; a row off the list is refused; nothing is written  12737ms
+ ✓ |unit| tests/sound.noplace.test.ts (21 tests) 5222ms
+     ✓ every such row: the listed number equals BS.1770 over both channels of the shipped file within 0.1 dB  717ms
+     ✓ bed.room_tone: -37.23 over both channels and -40.36 folded, as the tools' owner measured; the list says -37.2  822ms
+     ✓ a piece with no place and two channels carries `lufsChannels: 2` and `foldLufs`, the one-channel number within 0.05 dB  679ms
+     ✓ the list's record has the same on each set's file  513ms
+     ✓ bed.fan_motor is placed, its shipped file has two channels, and its number is the one-channel one as before  447ms
+     ✓ every other bed piece of the list: the listed number is the one-channel one, to the last digit  1529ms
+ ✓ |unit| tests/sound.rest.test.ts (60 tests) 641ms
+ ✓ |unit| tests/sound.secondnow.test.ts (21 tests) 50ms
+ ✓ |unit| tests/sound.restloop.test.ts (8 tests) 18284ms
+     ✓ two units down the order: each its plan, its call, its ledger row and its measuring; the loop stops at the calls asked for and at the mark of credits given  5004ms
+     ✓ the mark read before the call: a unit whose planned charge would carry the job past the mark is not begun (B997 (3))  2352ms
+     ✓ the guard refuses a unit that is not the order's next, on paper and at the call, and writes no row  1154ms
+     ✓ a charge more than 10 in 100 over the plan stops the loop at once, and the guard then refuses every later call (B514)  6238ms
+     ✓ the stop at the ceiling: with one credit of the job left no unit fits, no call is made and no row is written  1384ms
+     ✓ a dry loop with no made-up answer for the order's next unit stops before anything, and a real loop refuses to start without the saved credential's handle  521ms
+     ✓ a one-word take that holds its word twice is a miss at its measuring, though the hearings' rule alone passes it (B559 (3))  1497ms
+
+ Test Files  6 passed (6)
+      Tests  140 passed (140)
+   Start at  23:04:35
+   Duration  18.73s (transform 1.20s, setup 0ms, import 2.78s, tests 49.16s, environment 1ms)
+
+exit 0
