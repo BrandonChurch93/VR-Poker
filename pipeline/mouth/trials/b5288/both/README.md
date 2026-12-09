@@ -1,0 +1,31 @@
+# B5446 (4): what the readers of sheet m466 find in both cells and not in the copy
+
+One read, no build, no draw. `both.py d` (print `both.out`) lays the carried film file (e681627e) drawn by part from the close camera, files alone,
+on the close laugh still in hand (sheet 13's row 2 A and row 4), and reads the code for the shadow passes. `pic_both.py` makes the picture.
+`../lining/lin2.py` got one line: with a folder as its argument it also saves the rows that stand before the skin at the laugh; its print is the same
+byte for byte as `lin2.out` (cmp).
+
+How well the part drawing sits on the still, MEASURED: 0.944 of the px drawn as teeth are tooth-coloured; 0.991 of the tooth-coloured px are drawn as teeth.
+
+| thing | part nearest the eye there, MEASURED | whose |
+| --- | --- | --- |
+| (a) bright orange-red px (R over 180, R over G over 1.9): 461 in the cell | skin 461 of 461; 362 in the readers' left place (rows' rest place x -45.6..-31.6, z +27.7..+50.3 mm: the skin of the mouth's corner turning in), 5 at the right, 93 in the line of (c), 1 elsewhere | part 0, the head's; base colour picture there R over G 1.86 middle |
+| (b) the checker's place, cell x 330..400, y 240..252 | tongue 917 of 923 px, lining 6 | the mouth's (part 3) |
+| (c) the line under the middle lower teeth: 93 px, cell x 344..383, y 272..275 | skin 93 of 93, 13 rows 5511..6448 at rest y -109.1..-106.4, z +59.7..+62.1 mm (the lower lip's inner edge); stored colour white; base colour picture there (174, 92, 85), R over G 1.91 | part 0, the head's |
+
+(b) further, MEASURED: the tongue's 122 rows all sit on one place of the head's pictures (one value in each of the three pictures), so the pattern is
+not from a picture. The luma is smooth in the place's two top lines (steps of 0 to 1) and from the third line down steps 2 to 5 levels px to px
+(85 89 84 88; 87 90 87 90 84). STATED from the code, not proved by a draw: three 0.185's PCF shadow turns its five taps by a noise of the px's own
+place (`interleavedGradientNoise( gl_FragCoord.xy )`, shadowmap_pars_fragment.glsl.js), which gives a px-fine grain wherever a shadow's edge falls.
+Whether that is the cause here: UNKNOWN.
+
+(d) the shadow passes, STATED from the code: WebGLShadowMap.js draws a one-sided material's BACK side into a shadow picture unless `shadowSide` is
+set; src/ sets none; capture/api.ts sets PCFShadowMap; on film the head casts (headcast.ts lifts it on rough alone) and two lights cast on Vince: the
+lamp (2048 px, bias -0.0002, normalBias 0.012) and his top light (512 px, bias -0.0008, normalBias 0.024, strength 0.55). MEASURED on the file: of the
+lining's 554 triangles, 38 have all rows among the 42 that stand before the skin at the laugh; the lamp at rest (0, 1.61, 0) sees 28 of them from the
+back and 10 from the front; his top light at rest (-0.76, 2.51, 0) sees 2 from the back and 36 from the front. So by the rule 28 are drawn into the
+lamp's shadow picture and 2 into the top light's. Whether a shadow from them shows on the skin: UNKNOWN (no draw; the receiver is pushed 12 mm and
+24 mm along its normal before the look-up, the lining stands out 6.47 mm at most). The lamp's swing at the laugh's tick is not read.
+
+Slips: the first run took the lights' places by guess; it is not kept and nothing was reported from it. Which tool wrote the stored colour on the
+skin's 2,401 rows that are not white is not read here.

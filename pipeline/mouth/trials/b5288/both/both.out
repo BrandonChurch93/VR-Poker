@@ -1,0 +1,39 @@
+the close cell 720 x 450 (still px = cell px + (235, 195)); how well the drawing by part sits on the still: of the px drawn as teeth (8036) tooth-coloured by rq3's rule (Lum over 172, R-B under 65): 0.944; of the tooth-coloured px inside x 240..470, y 185..280 (7655) drawn as teeth: 0.991
+== (a) bright orange-red px by rq3's rule (R over 180 and R over G over 1.9), the whole cell: 461 px
+   cell x 60..519, y 48..275; middle colour (201, 89, 66), middle luma 111.6
+   skin: 461 px (1.000), cell x 60..519, y 48..275; lit middle colour (201, 89, 66); rows 90 (5511..21856), rest place mm x -112.6..+42.0, y -109.6..-44.3, z -122.8..+62.1; stored colour middle (255, 255, 255), least (13, 4, 4), greatest (255, 255, 255); the head's base colour picture at those rows' places: middle (193, 106, 98), R over G middle 1.80
+== (a) the same, the picture's left of cell x 320 (the left corner): 363 px
+   cell x 60..234, y 48..226; middle colour (200, 87, 65), middle luma 110.1
+   skin: 363 px (1.000), cell x 60..234, y 48..226; lit middle colour (200, 87, 65); rows 64 (5647..21782), rest place mm x -112.6..-31.6, y -109.6..-44.3, z -122.8..+50.3; stored colour middle (255, 255, 255), least (13, 4, 4), greatest (255, 255, 255); the head's base colour picture at those rows' places: middle (188, 103, 97), R over G middle 1.85
+== (a) the same, right of cell x 440 (the right corner): 5 px
+   cell x 514..519, y 167..180; middle colour (187, 92, 68), middle luma 110.5
+   skin: 5 px (1.000), cell x 514..519, y 167..180; lit middle colour (187, 92, 68); rows 13 (6207..21856), rest place mm x +38.2..+42.0, y -107.3..-105.8, z +24.6..+34.2; stored colour middle (13, 4, 4), least (13, 4, 4), greatest (157, 52, 44); the head's base colour picture at those rows' places: middle (255, 255, 255), R over G middle 1.00
+== (a) the same, the readers' left place alone (cell x 180..235, y 172..228): 362 px
+   cell x 181..234, y 175..226; middle colour (200, 87, 65), middle luma 110.1
+   skin: 362 px (1.000), cell x 181..234, y 175..226; lit middle colour (200, 87, 65); rows 61 (5647..21782), rest place mm x -45.6..-31.6, y -109.6..-103.6, z +27.7..+50.3; stored colour middle (255, 255, 255), least (13, 4, 4), greatest (255, 255, 255); the head's base colour picture at those rows' places: middle (185, 100, 95), R over G middle 1.86
+== (a) the same, the readers' right place alone (cell x 500..525, y 162..192): 5 px
+   cell x 514..519, y 167..180; middle colour (187, 92, 68), middle luma 110.5
+   skin: 5 px (1.000), cell x 514..519, y 167..180; lit middle colour (187, 92, 68); rows 13 (6207..21856), rest place mm x +38.2..+42.0, y -107.3..-105.8, z +24.6..+34.2; stored colour middle (13, 4, 4), least (13, 4, 4), greatest (157, 52, 44); the head's base colour picture at those rows' places: middle (255, 255, 255), R over G middle 1.00
+== (c) the line under the middle lower teeth: bright orange-red px by the same rule in cell x 336..399, y 268..278: 93 px
+   cell x 344..383, y 272..275; middle colour (202, 92, 70), middle luma 113.3
+   skin: 93 px (1.000), cell x 344..383, y 272..275; lit middle colour (202, 92, 70); rows 13 (5511..6448), rest place mm x -7.9..+5.5, y -109.1..-106.4, z +59.7..+62.1; stored colour middle (255, 255, 255), least (255, 255, 255), greatest (255, 255, 255); the head's base colour picture at those rows' places: middle (174, 92, 85), R over G middle 1.91
+== (c) the same box, a wider rule said here (R over 140 and R over G over 1.9): 93 px
+   cell x 344..383, y 272..275; middle colour (202, 92, 70), middle luma 113.3
+   skin: 93 px (1.000), cell x 344..383, y 272..275; lit middle colour (202, 92, 70); rows 13 (5511..6448), rest place mm x -7.9..+5.5, y -109.1..-106.4, z +59.7..+62.1; stored colour middle (255, 255, 255), least (255, 255, 255), greatest (255, 255, 255); the head's base colour picture at those rows' places: middle (174, 92, 85), R over G middle 1.91
+== (b) the checker's place, the tongue's back: every px of cell x 330..400, y 240..252: 923 px
+   cell x 330..400, y 240..252; middle colour (133, 75, 62), middle luma 86.0
+   tongue: 917 px (0.993), cell x 330..400, y 240..252; lit middle colour (133, 75, 62); rows 15 (24124..24163), rest place mm x -15.8..+22.0, y -106.4..-97.4, z -31.1..+5.3; stored colour middle (16, 8, 9), least (4, 2, 2), greatest (96, 50, 56)
+   lining: 6 px (0.007), cell x 397..400, y 240..241; lit middle colour (79, 19, 12); rows 3 (24447..24449), rest place mm x -1.0..+39.2, y -121.0..-114.5, z -44.2..-34.8; stored colour middle (31, 8, 7), least (29, 7, 6), greatest (38, 10, 8)
+   grain, the checker's place (cell x 330..400, y 240..252): mean luma step to the next px sideways 1.22, two px sideways 1.37 (ratio 0.89); to the next px down 3.70, two px down 6.61 (ratio 0.56); to the next px diagonally 3.55. A checker of one px gives a ratio well over 1 and a small diagonal step.
+   grain, the tongue's front beside it (cell x 330..400, y 256..266): mean luma step to the next px sideways 3.24, two px sideways 6.17 (ratio 0.52); to the next px down 10.78, two px down 22.70 (ratio 0.47); to the next px diagonally 11.85. A checker of one px gives a ratio well over 1 and a small diagonal step.
+   grain, the lower lip's skin under it (cell x 330..400, y 282..292): mean luma step to the next px sideways 0.70, two px sideways 1.32 (ratio 0.53); to the next px down 1.10, two px down 2.03 (ratio 0.54); to the next px diagonally 1.10. A checker of one px gives a ratio well over 1 and a small diagonal step.
+   the checker's place, luma of cell x 352..375, y 242..249 (one line a row): 75 76 76 76 76 76 76 76 76 76 76 75 75 75 75 75 75 75 74 74 74 74 74 74 | 82 83 83 83 83 83 83 83 83 83 83 82 82 82 82 82 82 80 81 81 80 80 80 79 | 88 88 89 88 89 89 89 89 89 89 88 86 85 88 85 88 87 86 86 86 85 83 85 82 | 91 95 93 94 94 94 93 92 92 92 95 91 94 93 92 90 86 90 90 89 85 89 84 88 | 96 95 94 95 95 96 94 96 93 96 92 93 94 92 92 89 89 89 92 87 89 88 87 88 | 97 94 96 97 95 93 99 94 96 95 93 95 94 92 91 95 89 89 91 87 90 87 90 84 | 96 97 93 96 95 95 97 96 96 94 96 93 95 91 93 94 92 92 87 90 87 89 87 90 | 96 96 95 96 94 98 92 94 95 92 95 94 94 94 95 90 92 91 90 91 91 90 90 90
+   the tongue's 122 rows' place on the head's pictures (TEXCOORD_0): u 0.9941..0.9941, v 0.9941..0.9941; different places 1
+      the base colour picture 2048 x 2048 (image/jpeg): the tongue's place is px x 2036..2037, y 2036..2037 (2 x 2 px); values there least (255, 255, 255), greatest (255, 255, 255), different values 1
+      the normal picture 2048 x 2048 (image/jpeg): the tongue's place is px x 2036..2037, y 2036..2037 (2 x 2 px); values there least (128, 127, 254), greatest (128, 127, 254), different values 1
+      the metal and roughness picture 512 x 512 (image/png): the tongue's place is px x 509..510, y 509..510 (2 x 2 px); values there least (255, 199, 0), greatest (255, 199, 0), different values 1
+== (d) the lining's triangles all of whose rows are among the 42 rows that stand before the skin at the laugh (lin2.py): 38 of 554
+   seen from the lamp, at rest (0, 1.61, 0): from their back 28 (drawn into that light's shadow picture by the rule), from their front 10
+   seen from Vince's top light, at rest (-0.76, 2.51, 0): from their back 2 (drawn into that light's shadow picture by the rule), from their front 36
+   seen from seat 1's eye: from their back 38 (drawn into that light's shadow picture by the rule), from their front 0
+== the skin's rows whose stored colour is not white: 2401 of 15910; rest place mm x -84.8..+77.8, y -113.0..+27.5, z -26.8..+62.3; rows 1538..22154; stored colour middle (157, 52, 44). Which tool wrote them is not read here.
