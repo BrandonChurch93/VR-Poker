@@ -1,0 +1,93 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/fit_reports_lines_that_differ.py",
+ "toolSha256": "375044a8db9d9f8ed7fc83e33b7b0b1e5437323add19a45508afc9956a96bde2",
+ "how": "Each report is laid out as lines (the path of keys to a leaf, and the leaf); lists of numbers are leaves. The lines 'in',\n'inSha256' and 'after.bytes' are named apart, as they differ by the file alone. PRINTED: both reports' sha256, the lines in all,\nthe lines that differ with both leaves, the lines in one report alone, and BY NAME from the trial's report: restLipsClosed's\nlargestMoveMm, movedOverOneMillimetre and columnsWithASlitLeft, lipLoop's points and closed, throughTheFlesh's rest and smile\npoints, after's triangles, points and bytes.",
+ "says": "trial h2 (B5275 (4), not placed): the second mouth's fit c72fe573a on h2 rough against the same fit on the standing rough",
+ "standing": {
+  "file": "w7.fs1.fit.rough.json",
+  "sha256": "1bdc43edaaefc0e7013d06903e61f8b6e834787f0f326e8ea1b21b86c114a860"
+ },
+ "trial": {
+  "file": "h2.fs1.fit.rough.json",
+  "sha256": "519c4d258931944ffbf11350732aa5ed4ea90d4f654baeb0b03b39cd3d3ddc14"
+ },
+ "linesInAll": 355,
+ "linesThatDiffer": 4,
+ "differing": {
+  "jawSharesSeen.mouthSmileLeft": {
+   "standing": [
+    -0.0587,
+    0.888
+   ],
+   "trial": [
+    -0.0684,
+    0.872
+   ]
+  },
+  "jawSharesSeen.mouthSmileRight": {
+   "standing": [
+    -0.0553,
+    0.877
+   ],
+   "trial": [
+    -0.0624,
+    0.86
+   ]
+  },
+  "jawSharesSeen.mouthLowerDownLeft": {
+   "standing": [
+    0.0802,
+    0.674
+   ],
+   "trial": [
+    0.0896,
+    0.69
+   ]
+  },
+  "jawSharesSeen.mouthLowerDownRight": {
+   "standing": [
+    0.0773,
+    0.661
+   ],
+   "trial": [
+    0.0847,
+    0.669
+   ]
+  }
+ },
+ "inTheStandingAlone": [],
+ "inTheTrialAlone": [],
+ "namedApart": {
+  "in": {
+   "standing": "w7.rough.glb",
+   "trial": "h2.rough.glb"
+  },
+  "inSha256": {
+   "standing": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "trial": "3247caca44ffdbda6ecb7278202144f908e007f1324d8cbe1096996b7bff6150"
+  },
+  "after.bytes": {
+   "standing": 3486932,
+   "trial": 3486932
+  }
+ },
+ "byName": {
+  "restLipsClosed.largestMoveMm": 0.583,
+  "restLipsClosed.movedOverOneMillimetre": 0,
+  "restLipsClosed.columnsWithASlitLeft": 0,
+  "restLipsClosed.skinPointsMoved": 218,
+  "lipLoop.points": 35,
+  "lipLoop.closed": true,
+  "lipLoop.openEdgesOfTheSkin": 9,
+  "throughTheFlesh.rest.points": 0,
+  "throughTheFlesh.smile.points": 0,
+  "throughTheFlesh.laugh.points": 33,
+  "after.triangles": 12300,
+  "after.points": 7093,
+  "after.bytes": 3486932
+ },
+ "checkout": {
+  "commit": "18ece08d6727c8c32085315ec4d4f7133f8f4f33",
+  "filesThatDifferFromTheCommit": 0
+ }
+}

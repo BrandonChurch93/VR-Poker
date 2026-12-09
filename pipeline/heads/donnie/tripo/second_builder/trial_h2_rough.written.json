@@ -1,0 +1,124 @@
+{
+ "tool": "trial_h2_loop_rows_put_back.py",
+ "toolSha256": "a860a66190c29450359e699944eff26a33c35fce87422fe007d9dac045f385e4",
+ "tree": "/dev/shm/fs1",
+ "tier": "rough",
+ "says": "MEASURED on the three files. A trial file in scratch; placed nowhere; no look is judged here.",
+ "standing": {
+  "file": "w7.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd"
+ },
+ "trial": {
+  "file": "h1b.rough.glb",
+  "sha256": "5f3c108bfbd4e8a8ba5656adf5bb2f4b52686e7d146bd3d2f17806814aeb6016"
+ },
+ "out": {
+  "file": "h2.rough.glb",
+  "sha256": "3247caca44ffdbda6ecb7278202144f908e007f1324d8cbe1096996b7bff6150",
+  "bytes": 3550244
+ },
+ "lipLoop": {
+  "points": 35,
+  "lowerHalf": 19,
+  "rowsWeldedToTheLowerHalf": 40
+ },
+ "rowsWrittenByShape": {
+  "mouthSmileLeft": {
+   "POSITION": 14
+  },
+  "mouthSmileRight": {
+   "POSITION": 14
+  },
+  "mouthLowerDownLeft": {
+   "POSITION": 14
+  },
+  "mouthLowerDownRight": {
+   "POSITION": 14
+  }
+ },
+ "restAndIndicesAndEveryOtherAttributeAsInTheTrialFile": true,
+ "byShape": {
+  "mouthSmileLeft POSITION": {
+   "rowsOutDiffersFromTheTrialFile": 14,
+   "rowsOutDiffersFromTheStandingFile": 69,
+   "outFromTheStandingFileMostMm": 2.137
+  },
+  "mouthSmileRight POSITION": {
+   "rowsOutDiffersFromTheTrialFile": 14,
+   "rowsOutDiffersFromTheStandingFile": 69,
+   "outFromTheStandingFileMostMm": 1.448
+  },
+  "mouthLowerDownLeft POSITION": {
+   "rowsOutDiffersFromTheTrialFile": 14,
+   "rowsOutDiffersFromTheStandingFile": 69,
+   "outFromTheStandingFileMostMm": 2.016
+  },
+  "mouthLowerDownRight POSITION": {
+   "rowsOutDiffersFromTheTrialFile": 14,
+   "rowsOutDiffersFromTheStandingFile": 69,
+   "outFromTheStandingFileMostMm": 1.371
+  }
+ },
+ "atPoses": {
+  "rest": {
+   "pointsOver0.001MmFromTheStandingFile": 0,
+   "mostFromTheStandingFileMm": 0.0,
+   "pointsOver0.001MmFromTheTrialFile": 0,
+   "mostFromTheTrialFileMm": 0.0
+  },
+  "laughPeakA62f": {
+   "pointsOver0.001MmFromTheStandingFile": 0,
+   "mostFromTheStandingFileMm": 0.0,
+   "pointsOver0.001MmFromTheTrialFile": 0,
+   "mostFromTheTrialFileMm": 0.0
+  },
+  "closedSmile": {
+   "pointsOver0.001MmFromTheStandingFile": 69,
+   "mostFromTheStandingFileMm": 2.265,
+   "pointsOver0.001MmFromTheTrialFile": 14,
+   "mostFromTheTrialFileMm": 1.679
+  },
+  "jawOpen06Alone": {
+   "pointsOver0.001MmFromTheStandingFile": 0,
+   "mostFromTheStandingFileMm": 0.0,
+   "pointsOver0.001MmFromTheTrialFile": 0,
+   "mostFromTheTrialFileMm": 0.0
+  },
+  "widestSpeech": {
+   "pointsOver0.001MmFromTheStandingFile": 0,
+   "mostFromTheStandingFileMm": 0.0,
+   "pointsOver0.001MmFromTheTrialFile": 0,
+   "mostFromTheTrialFileMm": 0.0
+  },
+  "spokenFrameA679f171": {
+   "pointsOver0.001MmFromTheStandingFile": 0,
+   "mostFromTheStandingFileMm": 0.0,
+   "pointsOver0.001MmFromTheTrialFile": 0,
+   "mostFromTheTrialFileMm": 0.0
+  },
+  "mouthSmileBothAlone": {
+   "pointsOver0.001MmFromTheStandingFile": 69,
+   "mostFromTheStandingFileMm": 3.061,
+   "pointsOver0.001MmFromTheTrialFile": 14,
+   "mostFromTheTrialFileMm": 2.269
+  },
+  "mouthLowerDownBothAlone": {
+   "pointsOver0.001MmFromTheStandingFile": 69,
+   "mostFromTheStandingFileMm": 3.061,
+   "pointsOver0.001MmFromTheTrialFile": 14,
+   "mostFromTheTrialFileMm": 2.269
+  }
+ },
+ "lipsEdgeYAtTheLowerHalfsMiddlePointMm": {
+  "mouthLowerDownLeft": {
+   "standing": -6.057,
+   "trial": -6.556,
+   "out": -6.057
+  },
+  "mouthLowerDownRight": {
+   "standing": -5.918,
+   "trial": -6.353,
+   "out": -5.918
+  }
+ }
+}

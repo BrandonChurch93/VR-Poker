@@ -1,0 +1,84 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/head_points_of_two_files_at_poses.py",
+ "toolSha256": "b4e9344a7984295d5328196f98027d9763a4b9c9ecde29db105382267aaac6a0",
+ "says": "read-only print: the points of the draw \"head\" of two files at each pose; over 0.001 mm counted as apart",
+ "files": {
+  "standing": {
+   "file": "w7.film.glb",
+   "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e"
+  },
+  "h2": {
+   "file": "h2.film.glb",
+   "sha256": "ab6a58025e994955310ebbd50d666836517be843d47298b19b2ed109135450b4"
+  }
+ },
+ "points": 15756,
+ "shapes": 67,
+ "restPointsApart": 0,
+ "shapesThatDiffer": {
+  "mouthSmileLeft": {
+   "rowsThatDiffer": 229,
+   "greatestMm": 1.706
+  },
+  "mouthSmileRight": {
+   "rowsThatDiffer": 228,
+   "greatestMm": 1.61
+  },
+  "mouthLowerDownLeft": {
+   "rowsThatDiffer": 229,
+   "greatestMm": 1.661
+  },
+  "mouthLowerDownRight": {
+   "rowsThatDiffer": 228,
+   "greatestMm": 1.539
+  }
+ },
+ "poses": {
+  "carriedHold": {
+   "weights": {
+    "mouthSmileLeft": 0.75,
+    "mouthSmileRight": 0.75,
+    "cheekSquintLeft": 0.5,
+    "cheekSquintRight": 0.5,
+    "mouthLowerDownLeft": 0.4,
+    "mouthLowerDownRight": 0.4,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36,
+    "jawOpen": 0.6,
+    "mouthUpperUpLeft": 0.22,
+    "mouthUpperUpRight": 0.22
+   },
+   "pointsApart": 229,
+   "greatestMm": 0.797,
+   "restPlaceMmOfThePointFurthestApart": [
+    -12.0,
+    -91.0,
+    31.6
+   ]
+  },
+  "midwayHoldToPeak": {
+   "weights": {
+    "mouthSmileLeft": 0.875,
+    "mouthSmileRight": 0.875,
+    "cheekSquintLeft": 0.625,
+    "cheekSquintRight": 0.625,
+    "mouthLowerDownLeft": 0.7,
+    "mouthLowerDownRight": 0.7,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36,
+    "jawOpen": 0.6,
+    "mouthUpperUpLeft": 0.235,
+    "mouthUpperUpRight": 0.235
+   },
+   "pointsApart": 229,
+   "greatestMm": 0.398,
+   "restPlaceMmOfThePointFurthestApart": [
+    -12.0,
+    -91.0,
+    31.6
+   ]
+  }
+ }
+}

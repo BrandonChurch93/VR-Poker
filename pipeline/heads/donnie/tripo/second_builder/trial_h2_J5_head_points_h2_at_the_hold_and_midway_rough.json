@@ -1,0 +1,84 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/head_points_of_two_files_at_poses.py",
+ "toolSha256": "b4e9344a7984295d5328196f98027d9763a4b9c9ecde29db105382267aaac6a0",
+ "says": "read-only print: the points of the draw \"head\" of two files at each pose; over 0.001 mm counted as apart",
+ "files": {
+  "standing": {
+   "file": "w7.rough.glb",
+   "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd"
+  },
+  "h2": {
+   "file": "h2.rough.glb",
+   "sha256": "3247caca44ffdbda6ecb7278202144f908e007f1324d8cbe1096996b7bff6150"
+  }
+ },
+ "points": 6677,
+ "shapes": 57,
+ "restPointsApart": 0,
+ "shapesThatDiffer": {
+  "mouthSmileLeft": {
+   "rowsThatDiffer": 69,
+   "greatestMm": 2.137
+  },
+  "mouthSmileRight": {
+   "rowsThatDiffer": 69,
+   "greatestMm": 1.448
+  },
+  "mouthLowerDownLeft": {
+   "rowsThatDiffer": 69,
+   "greatestMm": 2.016
+  },
+  "mouthLowerDownRight": {
+   "rowsThatDiffer": 69,
+   "greatestMm": 1.371
+  }
+ },
+ "poses": {
+  "carriedHold": {
+   "weights": {
+    "mouthSmileLeft": 0.75,
+    "mouthSmileRight": 0.75,
+    "cheekSquintLeft": 0.5,
+    "cheekSquintRight": 0.5,
+    "mouthLowerDownLeft": 0.4,
+    "mouthLowerDownRight": 0.4,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36,
+    "jawOpen": 0.6,
+    "mouthUpperUpLeft": 0.22,
+    "mouthUpperUpRight": 0.22
+   },
+   "pointsApart": 69,
+   "greatestMm": 1.071,
+   "restPlaceMmOfThePointFurthestApart": [
+    6.8,
+    -90.3,
+    29.6
+   ]
+  },
+  "midwayHoldToPeak": {
+   "weights": {
+    "mouthSmileLeft": 0.875,
+    "mouthSmileRight": 0.875,
+    "cheekSquintLeft": 0.625,
+    "cheekSquintRight": 0.625,
+    "mouthLowerDownLeft": 0.7,
+    "mouthLowerDownRight": 0.7,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36,
+    "jawOpen": 0.6,
+    "mouthUpperUpLeft": 0.235,
+    "mouthUpperUpRight": 0.235
+   },
+   "pointsApart": 69,
+   "greatestMm": 0.536,
+   "restPlaceMmOfThePointFurthestApart": [
+    6.8,
+    -90.3,
+    29.6
+   ]
+  }
+ }
+}

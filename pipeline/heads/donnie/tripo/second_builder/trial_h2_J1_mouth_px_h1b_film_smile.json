@@ -1,0 +1,410 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/mouths_parts_px_between_the_lips.py",
+ "toolSha256": "e2622df555582e5fae8f2cb9d6bf1bfa7f98bb5eae49559d7015d1adf535646a",
+ "says": "bar J1 (B5275 (4)): h1b film over the second mouth's fit c72fe573a at the page's closed smile, the seat, 26.3, still smile: the px between the lips drawn by a part of the mouth, left of x 845",
+ "how": "mouths_parts_px_between_the_lips.py: a print, read-only: in a trace of a still over the mouth, the px that a part of the MOUTH\ndraws (not the head's skin): how many, of which part, in which columns and rows, how tall, how light against the skin px next\nabove and under. Written for the list's line \"the shut line's flecks\" (both readers of sheet m343), after this builder found\nthat the box of the print 483fc3d02 (712,512 to 894,532) ends above the middle of the shut line at the closed smile. It changes\nnothing and judges nothing.\n\n    python3 -B second_builder/mouths_parts_px_between_the_lips.py --still S.png --trace T.json [--box x0,y0,x1,y1] [--split-x 845]\n        [--says \"...\"] --out OUT.json\n\nT.json is trace_box.py's of S.png (the sha256 is checked). A px's KIND: the name of the draw that draws it; for the draw \"head\"\nthe greatest _PART of the triangle's three points (0 the head's skin, 1 teeth_upper, 2 teeth_lower, 3 tongue, 4 gums,\n5 mouth_interior, 6 hair). A MOUTH px: its kind is a draw whose name begins teeth, tongue, gums or mouth, or the head's part 1\nto 5. --box (x1, y1 outside) narrows the px read; without it the whole trace is read. Lum = 0.299 R + 0.587 G + 0.114 B of the\nstill's 8-bit px. Given: mouth px by kind; the columns that hold one; the runs of neighbour columns (first and last column, top\nand foot row, px); the tallest column; the px left of --split-x and at or right of it; the median Lum of the mouth px; for each\ncolumn's top mouth px the Lum less that of the px next above when that is the head's skin (the median of these), and the same\nfor the foot px and the px next under. numpy, PIL.",
+ "still": {
+  "file": "h1bS.film.smile.png",
+  "sha256": "60ad4f9fddd5c6e5473c89fc0c284b1ec28599f9f98b8e1bd511d4849c31e1ed"
+ },
+ "trace": {
+  "file": "h1b.tr.film.smile.json",
+  "sha256": "84ffff60e803af8084286b1d6864195410ca39a88378bf08d6d647f4020f05ff",
+  "head": {
+   "file": "h1b.fs1.n.film.glb",
+   "sha256": "11516828f9207791708cce9cbb33f05df20eda92fe22b156772df2708eacae57",
+   "tier": "film"
+  },
+  "shapesLaid": {
+   "mouthSmileLeft": 0.74,
+   "mouthSmileRight": 0.74,
+   "cheekSquintLeft": 0.48,
+   "cheekSquintRight": 0.48,
+   "eyeBlinkLeft": 0.0101,
+   "eyeLookDownLeft": 0.057,
+   "eyeLookOutLeft": 0.4317,
+   "eyeBlinkRight": 0.0101,
+   "eyeLookDownRight": 0.057,
+   "eyeLookInRight": 0.5954
+  },
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.827,
+    1.26,
+    0
+   ],
+   "fovDeg": 26.3
+  }
+ },
+ "boxAsked": null,
+ "pxRead": 11100,
+ "pxReadFromTo": {
+  "x": [
+   710,
+   894
+  ],
+  "y": [
+   490,
+   549
+  ]
+ },
+ "pxByKind": {
+  "the head's skin": 11061,
+  "the head's part 5 (mouth_interior)": 5,
+  "the head's part 4 (gums)": 25,
+  "teeth_upper": 9
+ },
+ "mouthPx": 39,
+ "mouthPxByKind": {
+  "the head's part 5 (mouth_interior)": 5,
+  "the head's part 4 (gums)": 25,
+  "teeth_upper": 9
+ },
+ "columnsWithAMouthPx": 24,
+ "tallestColumnPx": 3,
+ "splitX": 845,
+ "mouthPxLeftOfTheSplit": 0,
+ "mouthPxAtOrRightOfTheSplit": 39,
+ "medianLumOfTheMouthPx": 39.5,
+ "medianLumOfTheTopPxLessTheSkinPxAbove": -29.7,
+ "columnsReadForThat": 24,
+ "medianLumOfTheFootPxLessTheSkinPxUnder": -93.9,
+ "columnsReadForThis": 24,
+ "runsOfColumns": [
+  {
+   "columnsFromTo": [
+    849,
+    872
+   ],
+   "rowsFromTo": [
+    525,
+    529
+   ],
+   "px": 39,
+   "tallestColumnPx": 3
+  }
+ ],
+ "px": [
+  {
+   "at": [
+    849,
+    528
+   ],
+   "kind": "the head's part 4 (gums)",
+   "lum": 28.5
+  },
+  {
+   "at": [
+    850,
+    528
+   ],
+   "kind": "the head's part 4 (gums)",
+   "lum": 24.4
+  },
+  {
+   "at": [
+    850,
+    529
+   ],
+   "kind": "teeth_upper",
+   "lum": 97.3
+  },
+  {
+   "at": [
+    851,
+    528
+   ],
+   "kind": "the head's part 4 (gums)",
+   "lum": 21.8
+  },
+  {
+   "at": [
+    851,
+    529
+   ],
+   "kind": "teeth_upper",
+   "lum": 90.8
+  },
+  {
+   "at": [
+    852,
+    528
+   ],
+   "kind": "the head's part 4 (gums)",
+   "lum": 18.7
+  },
+  {
+   "at": [
+    852,
+    529
+   ],
+   "kind": "teeth_upper",
+   "lum": 124.3
+  },
+  {
+   "at": [
+    853,
+    528
+   ],
+   "kind": "the head's part 4 (gums)",
+   "lum": 22.8
+  },
+  {
+   "at": [
+    853,
+    529
+   ],
+   "kind": "teeth_upper",
+   "lum": 123.7
+  },
+  {
+   "at": [
+    854,
+    528
+   ],
+   "kind": "teeth_upper",
+   "lum": 42.2
+  },
+  {
+   "at": [
+    854,
+    529
+   ],
+   "kind": "teeth_upper",
+   "lum": 179.8
+  },
+  {
+   "at": [
+    855,
+    528
+   ],
+   "kind": "teeth_upper",
+   "lum": 45.1
+  },
+  {
+   "at": [
+    856,
+    527
+   ],
+   "kind": "the head's part 4 (gums)",
+   "lum": 37.8
+  },
+  {
+   "at": [
+    856,
+    528
+   ],
+   "kind": "the head's part 4 (gums)",
+   "lum": 60.9
+  },
+  {
+   "at": [
+    857,
+    527
+   ],
+   "kind": "the head's part 4 (gums)",
+   "lum": 35.8
+  },
+  {
+   "at": [
+    857,
+    528
+   ],
+   "kind": "the head's part 4 (gums)",
+   "lum": 113.1
+  },
+  {
+   "at": [
+    858,
+    527
+   ],
+   "kind": "the head's part 4 (gums)",
+   "lum": 36.0
+  },
+  {
+   "at": [
+    859,
+    527
+   ],
+   "kind": "the head's part 4 (gums)",
+   "lum": 69.7
+  },
+  {
+   "at": [
+    860,
+    527
+   ],
+   "kind": "the head's part 4 (gums)",
+   "lum": 103.0
+  },
+  {
+   "at": [
+    861,
+    527
+   ],
+   "kind": "the head's part 4 (gums)",
+   "lum": 30.0
+  },
+  {
+   "at": [
+    861,
+    528
+   ],
+   "kind": "the head's part 4 (gums)",
+   "lum": 166.4
+  },
+  {
+   "at": [
+    862,
+    527
+   ],
+   "kind": "the head's part 4 (gums)",
+   "lum": 28.4
+  },
+  {
+   "at": [
+    862,
+    528
+   ],
+   "kind": "the head's part 4 (gums)",
+   "lum": 22.6
+  },
+  {
+   "at": [
+    862,
+    529
+   ],
+   "kind": "teeth_upper",
+   "lum": 144.6
+  },
+  {
+   "at": [
+    863,
+    527
+   ],
+   "kind": "the head's part 4 (gums)",
+   "lum": 19.7
+  },
+  {
+   "at": [
+    863,
+    528
+   ],
+   "kind": "teeth_upper",
+   "lum": 66.5
+  },
+  {
+   "at": [
+    864,
+    527
+   ],
+   "kind": "the head's part 4 (gums)",
+   "lum": 14.6
+  },
+  {
+   "at": [
+    864,
+    528
+   ],
+   "kind": "the head's part 4 (gums)",
+   "lum": 135.5
+  },
+  {
+   "at": [
+    865,
+    527
+   ],
+   "kind": "the head's part 4 (gums)",
+   "lum": 89.3
+  },
+  {
+   "at": [
+    866,
+    527
+   ],
+   "kind": "the head's part 4 (gums)",
+   "lum": 144.4
+  },
+  {
+   "at": [
+    867,
+    526
+   ],
+   "kind": "the head's part 5 (mouth_interior)",
+   "lum": 39.5
+  },
+  {
+   "at": [
+    868,
+    526
+   ],
+   "kind": "the head's part 4 (gums)",
+   "lum": 25.4
+  },
+  {
+   "at": [
+    869,
+    525
+   ],
+   "kind": "the head's part 5 (mouth_interior)",
+   "lum": 22.2
+  },
+  {
+   "at": [
+    869,
+    526
+   ],
+   "kind": "the head's part 4 (gums)",
+   "lum": 25.4
+  },
+  {
+   "at": [
+    870,
+    525
+   ],
+   "kind": "the head's part 5 (mouth_interior)",
+   "lum": 32.8
+  },
+  {
+   "at": [
+    870,
+    526
+   ],
+   "kind": "the head's part 4 (gums)",
+   "lum": 37.9
+  },
+  {
+   "at": [
+    871,
+    525
+   ],
+   "kind": "the head's part 4 (gums)",
+   "lum": 39.5
+  },
+  {
+   "at": [
+    871,
+    526
+   ],
+   "kind": "the head's part 5 (mouth_interior)",
+   "lum": 54.7
+  },
+  {
+   "at": [
+    872,
+    525
+   ],
+   "kind": "the head's part 5 (mouth_interior)",
+   "lum": 64.1
+  }
+ ],
+ "checkout": {
+  "commit": "80158b787f7036ec170b6a87f18491668c17290d",
+  "filesThatDifferFromTheCommit": 0
+ }
+}

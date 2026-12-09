@@ -1,0 +1,72 @@
+built film ab6a58025e994955310ebbd50d666836517be843d47298b19b2ed109135450b4 9909776 B 1:31:30 PM
+built rough 3247caca44ffdbda6ecb7278202144f908e007f1324d8cbe1096996b7bff6150 3550244 B 1:31:31 PM
+fit exit 0 tree's pipeline/mouth before 533f922d976c after 533f922d976c 1:32:25 PM
+fit lines film exit 0 1:32:26 PM
+fit lines rough exit 0 1:32:26 PM
+kept w7S.film.laugh 8f68470f
+kept w7S.film.laugh.70 1c7b508b
+kept w7S.film.smile 5674a246
+kept w7S.film.smile.70 bcdfcbef
+kept w7S.rough.laugh cb826337
+kept w7S.rough.laugh.70 8a4e51e1
+kept w7S.rough.laugh.ss 40c3d998
+kept w7S.rough.smile b9d1617e
+kept w7S.rough.smile.70 3d62dfe0
+fs tree c72fe573a differs 0; to draw 33 1:32:26 PM
+h2S.film.laugh exit 0 1:32:57 PM
+h2S.film.laugh.70 exit 0 1:33:32 PM
+h2S.film.laugh.ss exit 0 1:35:58 PM
+h2S.film.smile exit 0 1:36:29 PM
+h2S.film.smile.70 exit 0 1:37:04 PM
+h2S.film.smile.ss exit 0 1:39:31 PM
+h2S.film.rest exit 0 1:39:53 PM
+h2S.film.hold exit 0 1:40:24 PM
+h2S.film.wide exit 0 1:40:54 PM
+w7S.film.laugh.ss exit 0 1:43:22 PM
+w7S.film.smile.ss exit 0 1:45:47 PM
+w7S.film.rest exit 0 1:46:10 PM
+w7S.film.hold exit 0 1:46:41 PM
+w7S.film.wide exit 0 1:47:12 PM
+h2S.rough.laugh exit 0 1:47:23 PM
+h2S.rough.laugh.70 exit 0 1:47:35 PM
+h2S.rough.laugh.ss exit 0 1:47:58 PM
+h2S.rough.smile exit 0 1:48:09 PM
+h2S.rough.smile.70 exit 0 1:48:20 PM
+h2S.rough.smile.ss exit 0 1:48:43 PM
+h2S.rough.rest exit 0 1:48:54 PM
+h2S.rough.hold exit 0 1:49:04 PM
+h2S.rough.wide exit 0 1:49:15 PM
+w7S.rough.smile.ss exit 0 1:49:38 PM
+w7S.rough.rest exit 0 1:49:48 PM
+w7S.rough.hold exit 0 1:49:59 PM
+w7S.rough.wide exit 0 1:50:09 PM
+h1bS.film.rest exit 0 1:50:32 PM
+h1bS.film.hold exit 0 1:51:03 PM
+h1bS.film.wide exit 0 1:51:34 PM
+h1bS.rough.rest exit 0 1:51:45 PM
+h1bS.rough.hold exit 0 1:51:56 PM
+h1bS.rough.wide exit 0 1:52:06 PM
+stills done
+stills h2S 18, fs differs 0 1:52:06 PM
+J1 h2 film smile trace 0 read 0 1:53:39 PM
+J1 h2 film smile.ss trace 0 read 0 1:55:10 PM
+J1 w7 film smile trace 0 read 0 1:56:44 PM
+J1 w7 film smile.ss trace 0 read 0 1:58:15 PM
+J1 h1b film smile trace 0 read 0 1:59:47 PM
+J1: no h1bS.film.smile.ss 1:59:47 PM
+J2 J3 film laugh exit 0 1:59:47 PM
+J2 J3 film laugh.ss exit 0 1:59:47 PM
+J1 h2 rough smile trace 0 read 0 2:00:19 PM
+J1 h2 rough smile.ss trace 0 read 0 2:00:50 PM
+J1 w7 rough smile trace 0 read 0 2:01:21 PM
+J1 w7 rough smile.ss trace 0 read 0 2:01:52 PM
+J1 h1b rough smile trace 0 read 0 2:02:23 PM
+J1: no h1bS.rough.smile.ss 2:02:23 PM
+J2 J3 rough laugh exit 0 2:02:23 PM
+J2 J3 rough laugh.ss exit 0 2:02:24 PM
+J5 exit 0 2:02:25 PM
+beside exit 0 2:02:27 PM
+J5 h1b exit 0 2:02:29 PM
+J5 head points h2 film exit 1 2:02:29 PM
+J5 head points h2 rough exit 1 2:02:29 PM
+reads done 2:02:29 PM
