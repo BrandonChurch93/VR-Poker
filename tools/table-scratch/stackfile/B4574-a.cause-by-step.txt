@@ -1,0 +1,53 @@
+B4574 (a). The film making of table_props.film.glb, by step: where the forms part. No mend.
+Script as it is in 45b1725c (pipeline/blender/table/build_props.py, not changed). Blender 5.3.0 (hash 02f0899d78e3), 4 cores.
+Tool: tools/table-scratch/stackfile/cause_wrap.py runs the script with each of its three bmesh.ops.bevel calls
+wrapped: it prints what the mesh holds before and after the call. The film command is the one of make_props.sh:
+  ZZ_OUT=<dir> ZZ_RUN=<n> blender -b --factory-startup --python tools/table-scratch/stackfile/cause_wrap.py -- \
+    --src pipeline/blender/table/build_props.py --set film --layout pipeline/blender/table/props.layout.json \
+    --print-tex <dir> --out <dir>/<n>.film.glb --stats <dir>/<n>.stats.json
+All numbers MEASURED by me on my machine, 9:17 to 9:20 PM MT, Tuesday 8 December 2026. Headset: UNKNOWN.
+
+26 makings: 8 plain, 6 with -t 0, 6 with -t 1 (one thread), 6 under setarch -R (address layout held: the stack
+at one address twice).
+
+THE STEP
+The script calls the bevel three times, film detail alone: build_lighter (92 edges, 2 segments), build_dice
+(12 edges, 3 segments), build_bottle_opener (12 edges, 3 segments). The rough tier calls none.
+Before each call (read in 18 of the 26 makings, the 8 plain ones were made before this line was in the tool):
+  lighter  300 points, one form of 18; picture corners to the bit, one form of 18
+  die        8 points, one form of 18; corners one form of 18
+  opener     8 points, one form of 18; corners one form of 18
+After each call (26 makings):
+  the points in order, to the bit:           lighter 1 form, die 1, opener 1
+  the faces' point numbers, in order:        lighter 1 form, die 1, opener 1
+  the picture corners in order, to the bit:  lighter 18 forms, die 1, opener 4
+  the picture corners at 6 decimals:         lighter 3 forms (17, 5 and 4 makings), die 1, opener 1
+  each face's (point, corner at 4 decimals): lighter 1 form, die 1, opener 1
+So the forms part INSIDE the bevel call, in the picture corners it writes, and nowhere before it.
+  lighter: 110 of 1,984 corners differ in some making, by 1.86e-09 to 1.19e-07
+  opener:   28 of 384 corners differ in some making, by 7.45e-09 to 5.96e-08
+  die:       0 of 192
+
+WHAT FOLLOWS FROM IT IN THE FILE
+20 pairs of (lighter corners, opener corners) in the 26 makings gave 18 files. No pair gave two files:
+the corners the bevel writes decide the file. (Twice, two pairs gave one file: a difference that the
+writing-out rounds away.) The 5 views that differ in the file (lighter TEXCOORD_0 and indices; opener
+TEXCOORD_0, TANGENT and indices; a502f4a2's print) are these corners, and the joining of equal corners
+at the writing-out, which joins a different few when the last bit differs.
+
+BY THE WAY OF RUNNING
+  plain        8 makings: lighter 6 forms, die 1, opener 4; 8 files
+  -t 0         6 makings: lighter 5 forms, die 1, opener 2; 5 files
+  -t 1         6 makings: lighter 3 forms, die 1, opener 1; 2 files
+  setarch -R   6 makings: lighter 4 forms, die 1, opener 2; 4 files
+One thread and a held address layout each still give more than one form.
+
+UNKNOWN
+  What inside Blender's bevel makes its corner numbers differ in the last bits from run to run. Not the
+  threads alone (3 forms on one thread), not the address layout alone (4 forms with it held).
+  Why the die's bevel (a box, 12 edges, 3 segments, as the opener's) comes out one form of 26.
+  Whether another Blender version does the same: one version read.
+
+NOT BEGUN (no mend ordered)
+  A rounding of the corners after the bevel does not close it as it stands: at 6 decimals the lighter
+  still has 3 forms (a number at a rounding edge). The film props file stays a laying-in.
