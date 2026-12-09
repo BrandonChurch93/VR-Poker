@@ -5,10 +5,10 @@
 // (0.4 or under) while the same hand holds the camera settled in its grip (src/shop/hears.ts). The scripted hands
 // had no step that does it: a hand that holds by the fist gave the input pinch 0 for the whole hold.
 //
-// THE LINES. `linesOf` below is the one place this file is given the script. Until the step exists it lays the
-// nearest script today's steps allow (take, hold it up to the men for two seconds, put it back, rest), so every row
-// that asks for a press is red for its own reason: no press was made. The build puts the built lines there and
-// changes no row and no number of this file.
+// THE LINES. `linesOf` below is the one place this file is given the script: the built lines (the step `work` and
+// `cameraLines` of src/hands/sources/scripted.ts). Before the step existed it laid the nearest script the steps
+// then allowed (take, hold it up to the men for two seconds, put it back, rest), and every row that asks for a
+// press was red for its own reason. The build put the built lines there and changed no row and no number.
 //
 // THE ROWS, on night.later, each seed of SEEDS, the right hand (B5312 (3)), the camera bought by the shop's own press:
 //   (C1)  the take moves the camera no more than 1 mm before the hand holds it, and from the first held tick to the
@@ -47,7 +47,7 @@ import type { FiveFingers, Inputs, InputSource, Quat, Vec3, World } from "../src
 import { REACH } from "../src/hands/reach";
 import { dist, rot, sub } from "../src/hands/math";
 import { handPoints } from "../src/hands/skeleton";
-import { scriptedHands, type ScriptStep } from "../src/hands/sources/scripted";
+import { cameraLines, scriptedHands, type ScriptStep } from "../src/hands/sources/scripted";
 import { elbowFor, shoulderOf } from "../src/hands/sleeve";
 import { tablePort } from "../src/hands/table-port";
 import { MADE } from "../src/scenes/table/bought";
@@ -78,13 +78,8 @@ const WRIST_BEND_DEG = 75;
 const SETTLE_TICKS = 360;
 const MOST_TICKS = 2400;
 
-/** The script. Until the step exists: the nearest that today's steps allow, which presses nothing. */
-const linesOf = (thing: string, stood: Vec3): ScriptStep[] => [
-  { do: "take", hand: SIDE, thing },
-  { do: "show", hand: SIDE, seconds: 2 },
-  { do: "put", hand: SIDE, at: [stood[0], stood[2]] },
-  { do: "rest", hand: SIDE },
-];
+/** The script: the built lines (src/hands/sources/scripted.ts, cameraLines). */
+const linesOf = (thing: string, stood: Vec3): ScriptStep[] => cameraLines(SIDE, thing, [stood[0], stood[2]], ASKED);
 
 const deg = (a: Vec3, b: Vec3): number => {
   const la = Math.hypot(...a);

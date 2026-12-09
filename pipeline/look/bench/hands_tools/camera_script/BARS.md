@@ -168,3 +168,37 @@ Ways to keep it to scripted hands alone:
   (iii) the turn asked by the pose alone, no word of the source: the camera turns in the grip only while the hand
        that holds it stands in the script's own camera pose (the wrist within a named angle of it), which no other
        source's hand takes by its own lines; a second gate of the same kind as a306e2a7's.
+
+## The step as built (B5320 (6), B5363 B): `work` in src/hands/sources/scripted.ts, the lines' maker `cameraLines`
+
+MEASURED on night.later, seeds 1987, 2, 5 and 9, the right hand, tests/hands.camera-press.test.ts (2 of 2):
+
+| | 1987 | 2 | 5 | 9 | bar |
+| --- | --- | --- | --- | --- | --- |
+| (C1) moved before held, mm; ticks not held | 0.0; 0 | 0.0; 0 | 0.0; 0 | 0.0; 0 | 1; 0 |
+| (C2) closings; flashes; on the same tick | 1; 1; yes | 1; 1; yes | 1; 1; yes | 1; 1; yes | 1; 1; yes |
+| (C4) lens off Donnie's head; up off upright, degrees | 5.8; 5.4 | 6.0; 5.4 | 6.7; 5.5 | 5.3; 5.7 | 10; 10 |
+| (C5) camera to Donnie's head at the press, m | 0.716 | 0.722 | 0.702 | 0.726 | none (the shop names a man at 0.4) |
+| (C6) prints; at rest on the felt; room round its circle, mm | 1; yes; 7.5 | 1; yes; 10.0 | 1; yes; 10.0 | 1; yes; 10.0 | 1; yes; over 0 |
+| (C7) the drawn index's tip moved, mm | 17.1 | 17.1 | 17.1 | 17.1 | 8 at the least |
+| (C8) his things moved over 1 mm; hits of the camera | 0; 0 | 0; 0 | 0; 0 | 0; 0 | 0; 0 |
+| (C9) back, mm; off upright, degrees; rest pose the same | 0.7; 0.0; yes | 0.7; 0.0; yes | 0.7; 0.0; yes | 9.0; 0.0; yes | 10; 5; yes |
+| (C11) the script's time, s | 4.60 | 4.62 | 4.78 | 4.95 | none yet |
+| (C13) the wrist's bend at the most, degrees; reach at the press, m | 48.7; 0.512 | 49.0; 0.507 | 49.0; 0.507 | 49.0; 0.507 | 75; 0.54 |
+
+Finds, said to the lead, nothing of the table's moved for them:
+
+- (C6) holds only where the right hand rests. With every thing's outline and the print's taken as circles, as the bar
+  reads them, the room round the print is 7.5 to 8.8 mm at the most by the script's sums (places 5 mm apart), with the
+  print's middle at (0.151, 0.408 to 0.412): between the house card's circle (0.005, 0.286, radius 114 mm) and the
+  felt's rim. With the right hand's own rest place counted as a thing, no place has room: -8.2 to -7.7 mm at the
+  most. As built the script does not count the holding hand's rest place. MEASURED after the script, seeds 1987 and
+  9: the print lies where it fell (moved 0.0 mm), and the right hand at rest stands over it: four fingertips and
+  three knuckles over the print in plan, 55.1 to 92.2 mm over the felt (their middles; the skin is 9.5 mm).
+- (C13)'s reach is read at the press. Over the whole script the wrist stands 0.727 m at the most from the shoulder's
+  place over the seat: that is the take of a camera that stands at (0.21, 0.13), as tests/hands.take-standing.test.ts
+  takes it today; the script's own pose is 0.507 to 0.512 m.
+- (C9) on seed 9 the camera stands 9.0 mm from where it stood, against 10: the put's own way, not changed here.
+- (C7), second half, NOT MET by name: not read again after the turn.
+- The tick of a closing in the test was counted one late as first written (world.tick after the step); corrected in
+  the test's own commit before the build, said there.
