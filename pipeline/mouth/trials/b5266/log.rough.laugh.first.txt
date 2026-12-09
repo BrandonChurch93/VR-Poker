@@ -1,0 +1,60 @@
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+file:///dev/shm/c79/tools/lib/frozen.mjs:145
+    throw new Error(`The built page did not get ready: ${e.message}\n  ${tail}`);
+          ^
+
+Error: The built page did not get ready: page.waitForFunction: Error: config/showcase.json failed its startup check (14):
+- config: the approved picture P1 is missing (references/approved/VR Poker - R4 P1 - 2400x1792.png)
+- config: the approved picture P2 is missing (references/approved/VR Poker - R4 P2 - 2400x1792.png)
+- config: the approved picture P3 is missing (references/approved/VR Poker - R4 P3 - 2400x1792.png)
+- config: the approved picture F1 is missing (references/approved/VR Poker - R4 F1 - 2400x1792.png)
+- config: the approved picture F2 is missing (references/approved/VR Poker - R4 F2 - 2400x1792.png)
+- config: the approved picture F3 is missing (references/approved/VR Poker - R4 F3 - 2400x1792.png)
+- config: the approved picture L is missing (references/approved/VR Poker - R4 L - 2400x1792.png)
+- config: the approved picture V1 is missing (references/approved/VR Poker - R4 V1 - 2720x1530.png)
+- config: the approved picture V2 is missing (references/approved/VR Poker - R4 V2 - 2720x1530.png)
+- config: the approved picture V3 is missing (references/approved/VR Poker - R4 V3 - 2720x1530.png)
+- config: the approved picture T is missing (references/approved/VR Poker - R4 T - 2720x1530.png)
+- config: the approved picture H3 is missing (references/approved/VR Poker - R5 H3 - 2752x1536.png)
+- config: the approved picture H4 is missing (references/approved/VR Poker - R5 H4 - 2752x1536.png)
+- config: the approved picture H5 is missing (references/approved/VR Poker - R5 H5 - 2720x1530.png)
+    at lje (http://127.0.0.1:42105/assets/index-eNP_mS4N.js:7382:22567)
+    at http://127.0.0.1:42105/assets/index-eNP_mS4N.js:7382:22680
+  pageerror: config/showcase.json failed its startup check (14):
+- config: the approved picture P1 is missing (references/approved/VR Poker - R4 P1 - 2400x1792.png)
+- config: the approved picture P2 is missing (references/approved/VR Poker - R4 P2 - 2400x1792.png)
+- config: the approved picture P3 is missing (references/approved/VR Poker - R4 P3 - 2400x1792.png)
+- config: the approved picture F1 is missing (references/approved/VR Poker - R4 F1 - 2400x1792.png)
+- config: the approved picture F2 is missing (references/approved/VR Poker - R4 F2 - 2400x1792.png)
+- config: the approved picture F3 is missing (references/approved/VR Poker - R4 F3 - 2400x1792.png)
+- config: the approved picture L is missing (references/approved/VR Poker - R4 L - 2400x1792.png)
+- config: the approved picture V1 is missing (references/approved/VR Poker - R4 V1 - 2720x1530.png)
+- config: the approved picture V2 is missing (references/approved/VR Poker - R4 V2 - 2720x1530.png)
+- config: the approved picture V3 is missing (references/approved/VR Poker - R4 V3 - 2720x1530.png)
+- config: the approved picture T is missing (references/approved/VR Poker - R4 T - 2720x1530.png)
+- config: the approved picture H3 is missing (references/approved/VR Poker - R5 H3 - 2752x1536.png)
+- config: the approved picture H4 is missing (references/approved/VR Poker - R5 H4 - 2752x1536.png)
+- config: the approved picture H5 is missing (references/approved/VR Poker - R5 H5 - 2720x1530.png)
+  pageerror: config/showcase.json failed its startup check (14):
+- config: the approved picture P1 is missing (references/approved/VR Poker - R4 P1 - 2400x1792.png)
+- config: the approved picture P2 is missing (references/approved/VR Poker - R4 P2 - 2400x1792.png)
+- config: the approved picture P3 is missing (references/approved/VR Poker - R4 P3 - 2400x1792.png)
+- config: the approved picture F1 is missing (references/approved/VR Poker - R4 F1 - 2400x1792.png)
+- config: the approved picture F2 is missing (references/approved/VR Poker - R4 F2 - 2400x1792.png)
+- config: the approved picture F3 is missing (references/approved/VR Poker - R4 F3 - 2400x1792.png)
+- config: the approved picture L is missing (references/approved/VR Poker - R4 L - 2400x1792.png)
+- config: the approved picture V1 is missing (references/approved/VR Poker - R4 V1 - 2720x1530.png)
+- config: the approved picture V2 is missing (references/approved/VR Poker - R4 V2 - 2720x1530.png)
+- config: the approved picture V3 is missing (references/approved/VR Poker - R4 V3 - 2720x1530.png)
+- config: the approved picture T is missing (references/approved/VR Poker - R4 T - 2720x1530.png)
+- config: the approved picture H3 is missing (references/approved/VR Poker - R5 H3 - 2752x1536.png)
+- config: the approved picture H4 is missing (references/approved/VR Poker - R5 H4 - 2752x1536.png)
+- config: the approved picture H5 is missing (references/approved/VR Poker - R5 H5 - 2720x1530.png)
+    at openSite (file:///dev/shm/c79/tools/lib/frozen.mjs:145:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async openPage (file:///dev/shm/c79/tools/lib/page.mjs:47:18)
+    at async file:///dev/shm/c79/pipeline/mouth/proofb29.mjs:107:27
+
+Node.js v20.20.2

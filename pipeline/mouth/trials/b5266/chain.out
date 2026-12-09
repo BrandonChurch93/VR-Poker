@@ -1,0 +1,48 @@
+placed rough laugh before: root 416 MB, /dev/shm 3222 MB, load 0.92, mem 6032 MB, 12:43:22 PM; head cf2fda54cd23
+guard ok load 0.84 mem 6032 19:43:28
+guard ok load 0.84 mem 6032 19:43:28
+placed rough laugh: 51 s; /dev/shm/mi/lit/placed/vince_rough_cam_laugh.png 
+142 log.rough.laugh.txt;1297886 vince_rough_cam_laugh.png;
+placed rough laugh after: root 416 MB, /dev/shm 3221 MB, 12:44:13 PM
+fitted rough laugh before: root 416 MB, /dev/shm 3221 MB, load 2.00, mem 6015 MB, 12:44:13 PM; head ad91a0d7e99d
+guard ok load 1.84 mem 6020 19:44:19
+guard ok load 1.84 mem 6020 19:44:19
+fitted rough laugh: 47 s; /dev/shm/mi/lit/fitted/vince_rough_cam_laugh.png 
+142 log.rough.laugh.txt;1298294 vince_rough_cam_laugh.png;
+fitted rough laugh after: root 416 MB, /dev/shm 3220 MB, 12:45:00 PM
+placed rough wide before: root 416 MB, /dev/shm 3220 MB, load 2.62, mem 6033 MB, 12:45:00 PM; head cf2fda54cd23
+guard ok load 2.29 mem 6024 19:45:09
+guard ok load 2.29 mem 6024 19:45:09
+placed rough wide: 48 s; /dev/shm/mi/lit/placed/vince_rough_cam_aaWidest.png 
+217 bake.rough.note;142 log.rough.laugh.txt;145 log.rough.wide.txt;1296031 vince_rough_cam_aaWidest.png;1297886 vince_rough_cam_laugh.png;
+placed rough wide after: root 416 MB, /dev/shm 3213 MB, 12:45:48 PM
+fitted rough wide before: root 416 MB, /dev/shm 3213 MB, load 2.77, mem 6013 MB, 12:45:48 PM; head ad91a0d7e99d
+guard ok load 2.34 mem 6015 19:45:57
+guard ok load 2.34 mem 6015 19:45:57
+fitted rough wide: 46 s; /dev/shm/mi/lit/fitted/vince_rough_cam_aaWidest.png 
+192 bake.rough.note;142 log.rough.laugh.txt;145 log.rough.wide.txt;1296019 vince_rough_cam_aaWidest.png;1298294 vince_rough_cam_laugh.png;
+fitted rough wide after: root 416 MB, /dev/shm 3212 MB, 12:46:34 PM
+placed film laugh before: root 416 MB, /dev/shm 3212 MB, load 2.61, mem 5998 MB, 12:46:34 PM; head e46e8164da9b
+guard ok load 2.41 mem 5998 19:46:40
+guard ok load 2.41 mem 5997 19:46:40
+placed film laugh: 105 s; /dev/shm/mi/lit/placed/vince_film_cam_laugh.png 
+217 bake.rough.note;141 log.film.laugh.txt;142 log.rough.laugh.txt;145 log.rough.wide.txt;1248691 vince_film_cam_laugh.png;1296031 vince_rough_cam_aaWidest.png;1297886 vince_rough_cam_laugh.png;
+placed film laugh after: root 416 MB, /dev/shm 3211 MB, 12:48:19 PM
+fitted film laugh before: root 416 MB, /dev/shm 3211 MB, load 3.34, mem 5998 MB, 12:48:19 PM; head e681627ed0d4
+guard ok load 3.07 mem 5996 19:48:25
+guard ok load 3.07 mem 5996 19:48:25
+fitted film laugh: 95 s; /dev/shm/mi/lit/fitted/vince_film_cam_laugh.png 
+192 bake.rough.note;141 log.film.laugh.txt;142 log.rough.laugh.txt;145 log.rough.wide.txt;1249342 vince_film_cam_laugh.png;1296019 vince_rough_cam_aaWidest.png;1298294 vince_rough_cam_laugh.png;
+fitted film laugh after: root 416 MB, /dev/shm 3210 MB, 12:49:54 PM
+placed film wide before: root 416 MB, /dev/shm 3210 MB, load 3.52, mem 5998 MB, 12:49:54 PM; head e46e8164da9b
+guard ok load 2.98 mem 5995 19:50:03
+guard ok load 2.98 mem 5994 19:50:03
+placed film wide: 99 s; /dev/shm/mi/lit/placed/vince_film_cam_aaWidest.png 
+217 bake.film.note;217 bake.rough.note;141 log.film.laugh.txt;144 log.film.wide.txt;142 log.rough.laugh.txt;145 log.rough.wide.txt;1246185 vince_film_cam_aaWidest.png;1248691 vince_film_cam_laugh.png;1296031 vince_rough_cam_aaWidest.png;1297886 vince_rough_cam_laugh.png;
+placed film wide after: root 416 MB, /dev/shm 3208 MB, 12:51:33 PM
+fitted film wide before: root 416 MB, /dev/shm 3208 MB, load 3.43, mem 6018 MB, 12:51:33 PM; head e681627ed0d4
+guard ok load 3.16 mem 6002 19:51:42
+guard ok load 3.16 mem 6001 19:51:42
+fitted film wide: 96 s; /dev/shm/mi/lit/fitted/vince_film_cam_aaWidest.png 
+192 bake.film.note;192 bake.rough.note;141 log.film.laugh.txt;144 log.film.wide.txt;142 log.rough.laugh.txt;145 log.rough.wide.txt;1246427 vince_film_cam_aaWidest.png;1249342 vince_film_cam_laugh.png;1296019 vince_rough_cam_aaWidest.png;1298294 vince_rough_cam_laugh.png;
+fitted film wide after: root 416 MB, /dev/shm 3207 MB, 12:53:10 PM

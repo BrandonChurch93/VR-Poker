@@ -1,0 +1,8 @@
+placed rough laugh before: root 416 MB, /dev/shm 3371 MB, load 0.06, mem 6166 MB, 12:42:16 PM; head cf2fda54cd23
+guard ok load 0.05 mem 6178 19:42:22
+guard ok load 0.05 mem 6178 19:42:22
+FAILED draw placed rough laugh
+placed rough laugh: 32 s;     at async file:///dev/shm/c79/pipeline/mouth/proofb29.mjs:107:27 Node.js v20.20.2 
+5114 log.rough.laugh.txt;
+placed rough laugh after: root 416 MB, /dev/shm 3371 MB, 12:42:48 PM
+NO STILL from placed rough laugh: the chain stops here (no second try)
