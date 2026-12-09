@@ -1,0 +1,66 @@
+{
+ "what": "the first builder's two pairs of rest stills of the trial \"rest lips close\": a first reading and no proof (lead's B5069 (1))",
+ "notAProof": "drawn two side by side, which overloaded the machine (it answered no command from 13:28:57 to 14:08 UTC, Dec 9); both draws ended with exit 0 and wrote their stills at 13:57 to 13:58 UTC; no record was written by the drawer; no gate has read the trial",
+ "headMirrored": false,
+ "tier": "film",
+ "size": "1280 by 720",
+ "how": "each film file painted by pipeline/heads/vince/tripo/lip_crest_paint.py (as at d5206ac33708400487c5ddb18493e0feed8c4111 of agent/head-vince), then drawn in a tree of the game at f4a01da7e6992fd37b5ecf7b2c5b51cafe4bcb6c by proofb29.mjs (blob 0062428fce5052cc0a308b20e8c2af97173381bd, not tracked in that tree) with --man Vince --tiers film --views cam,faceFront --faces rest --head <painted file> --preset hand.before-draw --w 1280 --h 720 --cam 0,1.25,0.898,-0.827,1.26,0,13.3; seed 1987",
+ "changes": "the branch's tree read 0 lines of git status one command before the draws were started; the reader rest_slit_px.py was written into the tree, untracked, while they ran",
+ "tick": "1260 by the drawer's own lines (it sets the world's tick to 1200 + 60 for a face with no tick named, after 60 steps of the page); no ticks.jsonl is written for the rest face, so the tick was not read back",
+ "state": "by the drawer's own lines: action idle, no line, temper 0, no tells, the man looks at the seat's eye",
+ "eyes": {
+  "cam": {
+   "from": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aim": [
+    -0.827,
+    1.26,
+    0
+   ],
+   "fov": 13.3,
+   "says": "the seat's eye, zoomed; the man looks at this eye, so it sees the lips nearly straight"
+  },
+  "faceFront": {
+   "from": "the drawer's fromFace(0) with no --faceTurn and no --faceAim: MEN.mouth [-0.859, 1.23, 0] moved along the seat's facing [1, 0, 0] by the seat's distance hypot(0.859, 0.898) m, about [0.384, 1.23, 0]",
+   "aim": [
+    -0.859,
+    1.23,
+    0
+   ],
+   "fov": "zoom(6) of 70, about 13.3",
+   "says": "the same as the drawer's view front; the man looks at the seat's eye, not at this one, so it sees the lips from the side"
+  }
+ },
+ "files": {
+  "pair n's film": {
+   "blob": "72111dd267045354bc5684d048816b2779a702a1",
+   "bytes": 9989532
+  },
+  "the trial's film": {
+   "blob": "ce2108cbbc380eef25c1ad16bf692e433231bf95",
+   "bytes": 9989532,
+   "madeBy": "scratch/rest_lips_close.py make at clean d5206ac33708400487c5ddb18493e0feed8c4111"
+  }
+ },
+ "stills": {
+  "pair_n.film.cam.rest.png": {
+   "bytes": 536223,
+   "sha256": "b316bc09d655bfedd8a6f23a04e98c4f84c393ca650a0c44e4cd4e05214d04f7"
+  },
+  "pair_n.film.faceFront.rest.png": {
+   "bytes": 709883,
+   "sha256": "45d08b156413b2cc9cd39270cd9c1bffa4dbcf24563eaa3f844217c2f7558a74"
+  },
+  "trial.film.cam.rest.png": {
+   "bytes": 536154,
+   "sha256": "08538d6a522ffa4841c88f61161c5f0a570ee7cc9d0951d4a08a99b00c286959"
+  },
+  "trial.film.faceFront.rest.png": {
+   "bytes": 709789,
+   "sha256": "9a1a65867d8ffbcf35d9091af975ce89b388f84cf58d61c6eccdd173f6e79d80"
+  }
+ }
+}
