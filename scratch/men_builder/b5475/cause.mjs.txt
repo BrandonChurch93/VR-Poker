@@ -1,0 +1,45 @@
+import { readFileSync } from "node:fs";
+const cases = [["1987", "Sal", 106988, "R"], ["1987", "Donnie", 56572, "R"], ["3", "Vince", 28648, "R"]];
+const d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) * 1000;
+const f3 = (p) => p.map((x) => x.toFixed(3)).join(",");
+for (const [seed, man, T, side] of cases) {
+  const out = {};
+  for (const tier of ["rough", "film"]) {
+    const j = JSON.parse(readFileSync(new URL(`./mencause.${seed}.${tier}.json`, import.meta.url)));
+    const rows = j.rows.filter((r) => r.target.man === man && r.target.tick === T);
+    out[tier] = rows;
+    const key = "hold" + side;
+    console.log(`\n=== ${man} ${side}, seed ${seed}, begin ${T}, ${tier}`);
+    const b = rows.find((r) => r.tick === T);
+    console.log(`begin: ${b.action}.${b.variant} args ${JSON.stringify(b.args)} until ${b.actionUntil} busyUntil ${b.busyUntil} cut ${b.cut} cutOf ${JSON.stringify(b.cutOf)} carried ${JSON.stringify(b.carried)} marks ${JSON.stringify(b.marks)}`);
+    // ticks on which the hold moved at all in the window
+    const moved = rows.filter((r, i) => i > 0 && d(r[key], rows[i - 1][key]) > 0.01).map((r) => r.tick);
+    console.log(`ticks the hold moved, T-16..T+24: ${moved.filter((t) => t <= T + 24).map((t) => t - T).join(" ")}`);
+    let prev = null;
+    for (const r of rows) {
+      if (r.tick % 4 !== 0 || r.tick < T - 12 || r.tick > T + (tier === "rough" ? 48 : 8)) { if (r.tick % 4 === 0) prev = r; continue; }
+      const g = r.glass[0];
+      const pk = r.puppet ? JSON.stringify(r.puppet).slice(0, 0) : "";
+      console.log(`${r.tick} (${r.tick - T >= 0 ? "+" : ""}${(r.tick - T) / 4} st) ${r.action}.${r.variant} since ${r.actionSince} cut ${r.cut} | hold${side} ${f3(r[key])} step ${prev ? d(r[key], prev[key]).toFixed(2) : "-"} mm | other ${prev ? d(r[side === "R" ? "holdL" : "holdR"], prev[side === "R" ? "holdL" : "holdR"]).toFixed(2) : "-"} | glass ${g ? `${g.id} where ${g.where} ${JSON.stringify(g.data).slice(0, 150)}` : "none"} | look ${r.lookAt}`);
+      prev = r;
+    }
+    if (tier === "rough") {
+      // The sum: from where the hold was drawn on the step before the begin, at no more than 12 mm a drawn step toward where it is drawn on each later step.
+      const steps = rows.filter((r) => r.tick % 4 === 0 && r.tick >= T - 4);
+      let p = steps[0][key].slice(); let n = 0, reached = null;
+      for (let i = 1; i < steps.length; i++) {
+        const t = steps[i][key]; const gap = d(p, t) / 1000;
+        n += 1;
+        if (gap <= 0.012) { reached = { n, tick: steps[i].tick, action: `${steps[i].action}.${steps[i].variant}` }; break; }
+        p = p.map((x, k) => x + ((t[k] - x) * 0.012) / gap);
+      }
+      console.log(`SUM at 12 mm a drawn step, chasing the drawn hold: ${reached ? `reached on drawn step ${reached.n} (tick ${reached.tick}, +${reached.tick - T} ticks, he is in ${reached.action})` : `not reached within ${n} steps (window end)`}; the gap on the begin ${d(steps[0][key], steps[1][key]).toFixed(2)} mm => ${Math.ceil(d(steps[0][key], steps[1][key]) / 12)} steps if the place stood still`);
+      // action changes in the window after T
+      const ch = rows.filter((r) => r.actionSince === r.tick).map((r) => `${r.tick} ${r.action}.${r.variant} cut ${r.cut} marks ${JSON.stringify(r.marks)}`);
+      console.log(`begins in the window: ${ch.join(" ; ")}`);
+    }
+  }
+  const A = out.rough, B = out.film; const key = "hold" + side;
+  const iT = A.findIndex((r) => r.tick === T);
+  console.log(`film against rough on the begin: step ${d(A[iT][key], A[iT - 1][key]).toFixed(2)} rough, ${d(B[iT][key], B[iT - 1][key]).toFixed(2)} film; places apart ${d(A[iT][key], B[iT][key]).toFixed(2)} mm on the begin, ${d(A[iT - 1][key], B[iT - 1][key]).toFixed(2)} mm the tick before`);
+}

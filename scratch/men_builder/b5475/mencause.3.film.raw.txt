@@ -1,0 +1,18 @@
+HEAD ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1
+START 4:32:00 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_mencause.test.ts > probe: the step of a man's hold on the tick he begins an action > film, seed 3
+MENCAUSE seed 3 film: to tick 28900, 177 rows
+
+ ✓ |unit| tests/zz_mencause.test.ts (1 test) 66502ms
+     ✓ film, seed 3  66500ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  23:32:01
+   Duration  71.80s (transform 4.11s, setup 0ms, import 5.02s, tests 66.50s, environment 0ms)
+
+EXIT 0
+END 4:33:13 PM

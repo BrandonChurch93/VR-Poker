@@ -1,0 +1,9 @@
+import { readFileSync } from "node:fs";
+import { marksOf } from "../../../src/scenes/sal/puppet/api";
+for (const [seed, man, T] of [["1987", "Sal", 106988], ["1987", "Donnie", 56572], ["3", "Vince", 28648]] as [string, string, number][]) {
+  const j = JSON.parse(readFileSync(`out/work/men/holds/mencause.${seed}.rough.json`, "utf8"));
+  const r = j.rows.find((x: any) => x.target.man === man && x.tick === T - 4);
+  const first = j.rows.find((x: any) => x.target.man === man);
+  console.log(man, "window's first tick", first.tick, first.action + "." + first.variant, "since", first.actionSince, "cutOf", JSON.stringify(first.cutOf));
+  console.log(man, T - 4, r.action + "." + r.variant, "since", r.actionSince, "until", r.actionUntil, "busyUntil", r.busyUntil, "marks", JSON.stringify(marksOf(r, man as never).map((m) => `${m.mark}@${m.tick}`)));
+}
