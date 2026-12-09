@@ -1,0 +1,32 @@
+7396dda57.film d8ca9014976f 9,426,848 B
+   mesh head rows 37534 _PART rows {0: 24784, 1: 1037, 2: 1029, 3: 384, 4: 2056, 5: 8244} shapes 69 sal_* ['sal_cigarClench', 'sal_laughUpperLip']
+7396dda57.rough c48cb2a35a49 3,890,096 B
+   mesh head.001 rows 6975 _PART rows {0: 6068, 1: 232, 2: 244, 3: 100, 4: 227, 5: 104} shapes 69 sal_* ['sal_cigarClench', 'sal_laughUpperLip']
+a523cca8b.film 120129b402d5 5,378,748 B
+   mesh head rows 26221 _PART rows {0: 23855, 1: 804, 2: 804, 3: 122, 4: 324, 5: 312} shapes 70 sal_* ['sal_cigarClench', 'sal_laughUpperLip', 'sal_laughLowerRow']
+a523cca8b.rough e9947cac015a 3,354,136 B
+   mesh head.001 rows 6525 _PART rows {0: 5942, 1: 154, 2: 154, 3: 62, 4: 104, 5: 109} shapes 70 sal_* ['sal_cigarClench', 'sal_laughUpperLip', 'sal_laughLowerRow']
+173fd3f9a.film 120129b402d5 5,378,748 B
+   mesh head rows 26221 _PART rows {0: 23855, 1: 804, 2: 804, 3: 122, 4: 324, 5: 312} shapes 70 sal_* ['sal_cigarClench', 'sal_laughUpperLip', 'sal_laughLowerRow']
+173fd3f9a.rough a25104b6fcfe 3,359,724 B
+   mesh head.001 rows 6525 _PART rows {0: 5942, 1: 154, 2: 154, 3: 62, 4: 104, 5: 109} shapes 70 sal_* ['sal_cigarClench', 'sal_laughUpperLip', 'sal_laughLowerRow']
+aabb19bd0.film 5356fb21a9c7 5,451,236 B
+   mesh head rows 26221 _PART rows {0: 23855, 1: 804, 2: 804, 3: 122, 4: 324, 5: 312} shapes 70 sal_* ['sal_cigarClench', 'sal_laughUpperLip', 'sal_laughLowerRow']
+aabb19bd0.rough a25104b6fcfe 3,359,724 B
+   mesh head.001 rows 6525 _PART rows {0: 5942, 1: 154, 2: 154, 3: 62, 4: 104, 5: 109} shapes 70 sal_* ['sal_cigarClench', 'sal_laughUpperLip', 'sal_laughLowerRow']
+5f2a92a9c.film 5356fb21a9c7 5,451,236 B
+   mesh head rows 26221 _PART rows {0: 23855, 1: 804, 2: 804, 3: 122, 4: 324, 5: 312} shapes 70 sal_* ['sal_cigarClench', 'sal_laughUpperLip', 'sal_laughLowerRow']
+5f2a92a9c.rough ffcee66d0c24 3,397,200 B
+   mesh head.001 rows 6525 _PART rows {0: 5942, 1: 154, 2: 154, 3: 62, 4: 104, 5: 109} shapes 70 sal_* ['sal_cigarClench', 'sal_laughUpperLip', 'sal_laughLowerRow']
+3596bfb5e.film 5ca16388881d 5,451,236 B
+   mesh head rows 26221 _PART rows {0: 23855, 1: 804, 2: 804, 3: 122, 4: 324, 5: 312} shapes 70 sal_* ['sal_cigarClench', 'sal_laughUpperLip', 'sal_laughLowerRow']
+3596bfb5e.rough ffcee66d0c24 3,397,200 B
+   mesh head.001 rows 6525 _PART rows {0: 5942, 1: 154, 2: 154, 3: 62, 4: 104, 5: 109} shapes 70 sal_* ['sal_cigarClench', 'sal_laughUpperLip', 'sal_laughLowerRow']
+023fffa22.film a461f884fc73 5,451,236 B
+   mesh head rows 26221 _PART rows {0: 23855, 1: 804, 2: 804, 3: 122, 4: 324, 5: 312} shapes 70 sal_* ['sal_cigarClench', 'sal_laughUpperLip', 'sal_laughLowerRow']
+023fffa22.rough ffcee66d0c24 3,397,200 B
+   mesh head.001 rows 6525 _PART rows {0: 5942, 1: 154, 2: 154, 3: 62, 4: 104, 5: 109} shapes 70 sal_* ['sal_cigarClench', 'sal_laughUpperLip', 'sal_laughLowerRow']
+a09de3770.film 5ca16388881d 5,451,236 B
+   mesh head rows 26221 _PART rows {0: 23855, 1: 804, 2: 804, 3: 122, 4: 324, 5: 312} shapes 70 sal_* ['sal_cigarClench', 'sal_laughUpperLip', 'sal_laughLowerRow']
+a09de3770.rough b59581fc60e6 3,397,200 B
+   mesh head.001 rows 6525 _PART rows {0: 5942, 1: 154, 2: 154, 3: 62, 4: 104, 5: 109} shapes 70 sal_* ['sal_cigarClench', 'sal_laughUpperLip', 'sal_laughLowerRow']

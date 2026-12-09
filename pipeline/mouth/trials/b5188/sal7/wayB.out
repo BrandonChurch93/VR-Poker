@@ -1,0 +1,21 @@
+start 18:35:44 load 0.51 mem 6606 MB
+sal film: in d8ca9014976f, the tool fit_mouth_first.py writes 120129b402d5, the file in public/assets/men a461f884fc73
+sal rough: in c48cb2a35a49, the tool fit_mouth_first.py writes e9947cac015a, the file in public/assets/men b59581fc60e6
+sal: from and readAt 7396dda57a3dfc869c8a2149048277dad556570c, landed false; written to pipeline/mouth/built/bytes.json
+bytes_record exit 0 18:37:21
+ M pipeline/mouth/built/bytes.json
+ pipeline/mouth/built/bytes.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+diff --git a/pipeline/mouth/built/bytes.json b/pipeline/mouth/built/bytes.json
+index a5f14d5a6..b7e114430 100644
+--- a/pipeline/mouth/built/bytes.json
++++ b/pipeline/mouth/built/bytes.json
+@@ -17,7 +17,7 @@
+   "sal": {
+    "from": "7396dda57a3dfc869c8a2149048277dad556570c",
+    "readAt": "7396dda57a3dfc869c8a2149048277dad556570c",
+-   "landed": true,
++   "landed": false,
+    "whereMissing": "skip",
+    "film": {
+     "in": "d8ca9014976f53408dfd19e462cf0fc80789f165d39059f50c7575bd9d47224c",

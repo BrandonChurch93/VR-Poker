@@ -1,0 +1,16 @@
+start 18:28:25 load 0.37 mem 6657 MB root 420 MB
+laughLowerRow: the head already carries a shape named sal_laughLowerRow
+build exit 1 18:29:47
+laughLowerRow: the head already carries a shape named sal_laughLowerRow
+Traceback (most recent call last):
+  File "/dev/shm/wtsal/pipeline/mouth/bytes_record.py", line 31, in <module>
+    subprocess.run(['python3', os.path.join(here, tool), '--man', man, '--tier', tier, '--in', src, '--out', out, '--report', os.path.join(tmp, f'report.{tier}.json'), '--from', commit],
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                   check=True, stdout=subprocess.DEVNULL, env=env, cwd=root)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['python3', '/dev/shm/wtsal/pipeline/mouth/fit_mouth_first.py', '--man', 'sal', '--tier', 'film', '--in', '/tmp/mouth-bytes-record-trhzhylj/sal-head.film.glb', '--out', '/tmp/mouth-bytes-record-trhzhylj/fitted.film.glb', '--report', '/tmp/mouth-bytes-record-trhzhylj/report.film.json', '--from', 'e6e3f29d8f539410bb0c638b17ff86de4d10ab18']' returned non-zero exit status 1.
+bytes_record exit 1 18:31:12
+end root 415 MB

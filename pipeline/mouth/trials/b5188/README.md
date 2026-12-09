@@ -101,3 +101,48 @@ paint within 3 px. At 26.3 degrees: 5 px (still 658..659, 562..564), up to 0.53.
 (69, 25, 16) than both neighbours. So at the widest speech the hollow's paint shows on the cheek at 16 / 5 px, blended. UNKNOWN: whether the hollow stands through
 the skin there or is seen past the skin's fold; a print cannot tell. Bar 4 (nothing of the piece through lips, cheeks or chin): NOT MET at the widest speech by these
 16 and 5 px, by name, on VT90L. UNKNOWN for the refit and for the sets before VT90L (no speech stills of theirs on disk).
+
+## (7) Sal's two bytes rows: STOPPED, three scratch reads, nothing built (B5188 (7), B5238)
+
+All of it in a scratch worktree in /dev/shm at the unread line's top f29e4959a0feebf65bb6a2e65d31d17ae25ffed1; no commit, no branch, no file named.
+Files under `sal7/`.
+
+**The fit by its command stops** (`fit.sh`, `fit.out`): `bash pipeline/mouth/build.sh sal e6e3f29d public/assets/men` exit 1 after 82 s,
+"laughLowerRow: the head already carries a shape named sal_laughLowerRow"; `bytes_record.py sal e6e3f29d ...` exit 1, the same. The tree unchanged.
+
+**The landed pair against the pair my fit wrote from 7396dda5** (`glbsame.built_landed.*.txt`): film a461f884 against 120129b4: attributes and triangles the same;
+mouthSmileLeft 107 skin rows (0.1577 mm), mouthSmileRight 109 skin rows (0.5692 mm); 2 pictures. Rough b59581fc against e9947cac: attributes and triangles the
+same; jawOpen 37 skin rows (13.3766 mm), sal_laughUpperLip 19 skin rows (3.0322 mm); 1 picture. No row of the piece differs.
+
+**Way A, a scratch read** (`wayA.patch`, `fitA.sh`, `fitA.out`, `A.*.json`, `cmp.A_landed.*.txt`): the tool patched in the scratch worktree alone (the old
+sal_laughLowerRow taken out with the old inside), the fit over the landed pair. It does NOT write the landed bytes:
+
+| | file written | against the landed file |
+|---|---|---|
+| film | sha256 3d5cd6d3ca5d2a33, 5,451,240 B (landed 5,451,236 B) | triangles differ; rest POSITION 113 rows (skin 44, tongue 5, gums 44, hollow 20), greatest 0.81547 mm; NORMAL 99 gum rows; COLOR_0 10 rows; 49 of 70 shapes (jawOpen 1,311 rows, 44 of them skin, greatest 1.8964 mm; visemes about 1,260 rows each, up to 0.98 mm, viseme_O 1.8273 mm; sal_laughLowerRow 966 rows, 0.0359 mm); pictures the same |
+| rough | sha256 dc48af81faea93ef, 3,354,388 B (landed 3,397,200 B) | triangles the same; rest POSITION 64 rows (skin 28, tongue 7, gums 22, hollow 7), greatest 1.0 mm; 47 of 70 shapes (jawOpen 329 rows, 28 of them skin, greatest 2.3256 mm; sal_laughUpperLip 7 hollow rows, 2.8775 mm; visemes about 300 rows, up to 0.75 mm); pictures, nodes, extras, weights the same |
+
+So way A moves skin and piece: a change of the head files, not a mend of the record alone.
+
+**Way B, a scratch read** (`wayB.sh`, `wayB.out`): `bytes_record.py sal 7396dda5... public/assets/men`, the tool as committed, exit 0 in 97 s. It changes ONE
+line of bytes.json: sal `landed` true to false; `in` and `out` unchanged (film 120129b4 written against a461f884 in the tree; rough e9947cac against b59581fc).
+The worktree's bytes.json was put back after the read (`git status --short` there: nothing). STARTED 11:35 AM, before the lead's B5238 (11:37 AM: "B is not
+taken") reached me; it stays a read and is not taken.
+
+**Which base Sal's head's build takes** (B5238 (2); `baseread.py`, `baseread.txt`; a read and no build): the FITTED pair, edited in place.
+
+| commit (parent) | files it changes | film: sha256, B, rows | rough: sha256, B, rows | the piece's rows (_PART 1..5) | sal_laughLowerRow |
+|---|---|---|---|---|---|
+| 7396dda57 (his pair my fit was laid over) | | d8ca9014, 9,426,848, 37,534 | c48cb2a3, 3,890,096, 6,975 | film 1037/1029/384/2056/8244, rough 232/244/100/227/104 (the old inside) | no |
+| a523cca8b (my fit) | | 120129b4, 5,378,748, 26,221 | e9947cac, 3,354,136, 6,525 | film 804/804/122/324/312, rough 154/154/62/104/109 | yes |
+| 173fd3f9a (4dde93261) | rough glb, one test | 120129b4 | a25104b6, 3,359,724, 6,525 | as my fit's | yes |
+| aabb19bd0 (10e7613ef) | film glb | 5356fb21, 5,451,236, 26,221 | a25104b6 | as my fit's | yes |
+| 5f2a92a9c (c9b42fb5e, a merge of the unread line) | rough glb, sal.laughstrip.json | 5356fb21 | ffcee66d, 3,397,200, 6,525 | as my fit's | yes |
+| 3596bfb5e (5f2a92a9c) | film glb, sal.laughstrip.json | 5ca16388, 5,451,236 | ffcee66d | as my fit's | yes |
+| 023fffa22 (05d52798f) | film glb | a461f884, 5,451,236 | ffcee66d | as my fit's | yes |
+| a09de3770 (32f9bf546) | rough glb | 5ca16388 | b59581fc, 3,397,200 | as my fit's | yes |
+
+Named lines: `pipeline/heads/b5097_b2518_browL_bars.md` line 3 at 023fffa22: "Base commit: `3596bfb5...` (`public/assets/men/sal-head.film.glb`, `5,451,236` B ...";
+`pipeline/heads/b5111_b2518_rough_browL_bars.md` line 3 at a09de3770: "Base: `3596bfb5...` (`sal-head.rough.glb`, `3,397,200` B)". The commits' subjects say
+"in-place" and "over 5f2a92a9" / "over c9b42fb5". None of the six commits holds a tool or a recipe for its mend (their file lists are the table's third column),
+and none holds a pair without the fitted piece. UNKNOWN: his branches after a09de3770 (b5121, b5134, b5153, b5179): not on this machine and not fetched (root at 420 MB).

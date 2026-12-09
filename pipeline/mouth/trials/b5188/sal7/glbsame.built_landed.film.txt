@@ -1,0 +1,38 @@
+built from 7396dda5 (film) against landed on the unread line (film)
+ 1. asset: the same: True
+ 1. extensionsUsed: 2 and 2; the same: True
+ 1. materials: 6 and 6; the same: True
+ 1. nodes 6 and 6; in A alone []; in B alone []; of the same name with another place, turn, size or extras: 0 []
+ 1. samplers: 1 and 1; the same: True
+ 1. scene: the same: True
+ 1. scenes: 1 and 1; the same: True
+ 1. textures: 7 and 7; the same: True
+ 1. pictures 7 and 7; bytes the same: False; [('71c14003f3cf', '71c14003f3cf'), ('9d3f7b74fe2a', '9d3f7b74fe2a'), ('d0b1b548c4cc', 'd0b1b548c4cc'), ('6900333b5704', '6900333b5704'), ('be0fff35a3a9', '8286ed7aded9'), ('4ae1c84eb15a', '26dc7331422e'), ('24c5d61a1ef9', '24c5d61a1ef9')]
+ 2. draw cigar#0: points 288 and 288, triangles 478 and 478; every attribute, the triangles and every shape the same bytes
+ 2. draw cigar#1: points 192 and 192, triangles 320 and 320; every attribute, the triangles and every shape the same bytes
+ 2. draw cigar#2: points 129 and 129, triangles 224 and 224; every attribute, the triangles and every shape the same bytes
+ 2. draw cigar#3: points 132 and 132, triangles 192 and 192; every attribute, the triangles and every shape the same bytes
+ 2. draw eyeball_L#0: points 456 and 456, triangles 768 and 768; every attribute, the triangles and every shape the same bytes
+ 2. draw eyeball_R#0: points 456 and 456, triangles 768 and 768; every attribute, the triangles and every shape the same bytes
+ 2. draw head#0: points 26221 and 26221, triangles 49288 and 49288; differs in []; shapes 70 and 70, differing 2; mesh extras ['mouthInside', 'targetNames'] and ['mouthInside', 'targetNames']
+ 3. the eyeballs' middles in the file, mm: A [[41.324, 0.243, 6.983], [-41.313, -0.3, 6.917]]; B [[41.324, 0.243, 6.983], [-41.313, -0.3, 6.917]]
+ 3. the draw `head`: rows 26221 and 26221; rows by part A {0: 23855, 1: 804, 2: 804, 3: 122, 4: 324, 5: 312}; B {0: 23855, 1: 804, 2: 804, 3: 122, 4: 324, 5: 312}
+ 3. the two draws hold the same places row for row: rows are laid over each other by their number
+ 3. rows of the head's parts of A: 23855; with a row of B that stands the same within 0.0001: 23855; without: 0
+ 3. the eyeballs' middles in the draw's own frame, mm: [[41.32, 0.24, 6.98], [-41.31, -0.3, 6.92]]; rows of A within 45 mm of either: 3130, of the head's parts 3130, of the mouth's piece 0
+ 3. round the eyes (45 mm): rows 3130, standing the same 3130, moved, turned or gone 0
+      COLOR_0: rows that differ 0, greatest step 0
+      NORMAL: rows that differ 0, greatest step 0
+      TEXCOORD_0: rows that differ 0, greatest step 0
+      _PART: rows that differ 0, greatest step 0
+      shapes in A alone []; in B alone []
+      shapes of the same name: with a place delta differing over 0.0001 mm on these rows: 2, greatest 0.5692 mm [('mouthSmileLeft', 107, 0.1577), ('mouthSmileRight', 109, 0.5692)]; with a normal delta differing: 0, greatest 0
+ 3. the whole head's parts: rows 23855, standing the same 23855, moved, turned or gone 0
+      COLOR_0: rows that differ 0, greatest step 0
+      NORMAL: rows that differ 0, greatest step 0
+      TEXCOORD_0: rows that differ 0, greatest step 0
+      _PART: rows that differ 0, greatest step 0
+      shapes in A alone []; in B alone []
+      shapes of the same name: with a place delta differing over 0.0001 mm on these rows: 2, greatest 0.5692 mm [('mouthSmileLeft', 107, 0.1577), ('mouthSmileRight', 109, 0.5692)]; with a normal delta differing: 0, greatest 0
+ 4. picture 4 (sal_mended_albedo_film, image/jpeg), used by ['clay_head:baseColorTexture']: 2048 by 2048 px; px that differ 19822 (0.473 percent), greatest step 65 of 255, over 2: 660, over 8: 82; their box x 15-2047 y 31-1968
+ 4. picture 5 (sal_normal_film, image/jpeg), used by ['clay_head:normalTexture']: 1024 by 1024 px; px that differ 583798 (55.675 percent), greatest step 93 of 255, over 2: 148118, over 8: 328; their box x 0-1023 y 0-1023

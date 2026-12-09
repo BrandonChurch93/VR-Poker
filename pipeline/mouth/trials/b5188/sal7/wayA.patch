@@ -1,0 +1,24 @@
+diff --git a/pipeline/mouth/fit_mouth_first.py b/pipeline/mouth/fit_mouth_first.py
+index 35ff9ff03..855a4da2e 100644
+--- a/pipeline/mouth/fit_mouth_first.py
++++ b/pipeline/mouth/fit_mouth_first.py
+@@ -411,6 +411,19 @@ def main():
+     # the lip loop's copies take their loop point's, the piece's own points have none (their normals do not turn)
+     assert draw["targetKeys"] in (["POSITION"], [], ["NORMAL", "POSITION"]), draw["targetKeys"]
+     shape_normals = draw["targetNormals"] if "NORMAL" in draw["targetKeys"] else None
++    # SCRATCH (B5188 (7), way A, unruled, never committed): a head that already carries the fit's own laughLowerRow shape (a fitted
++    # pair mended in place): the old shape goes out with the old inside, if it has a step on no point of the skin.
++    _llr0 = fit.get("laughLowerRow")
++    if _llr0 and _llr0.get("name", "sal_laughLowerRow") in names:
++        _i0 = names.index(_llr0.get("name", "sal_laughLowerRow"))
++        assert not (np.abs(np.asarray(shapes[_i0], float))[part == 0] > 0).any(), "the head's laughLowerRow shape has a step on the skin"
++        if shape_normals is not None:
++            assert shape_normals[_i0] is None or not (np.abs(np.asarray(shape_normals[_i0], float))[part == 0] > 0).any()
++            shape_normals = [x for j, x in enumerate(shape_normals) if j != _i0]
++        names = [x for j, x in enumerate(names) if j != _i0]; shapes = [x for j, x in enumerate(shapes) if j != _i0]
++        if "weights" in draw["mesh"]:
++            draw["mesh"]["weights"] = [x for j, x in enumerate(draw["mesh"]["weights"]) if j != _i0]
++        report["laughLowerRowTakenOutFirst"] = {"index": int(_i0), "shapesLeft": len(names)}
+     rw = glbio.Rewriter(g, bin_)
+ 
+     # 0. a head whose old inside is not marked by _PART: its lining is the named rows of triangles inside the

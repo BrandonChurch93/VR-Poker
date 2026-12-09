@@ -1,0 +1,62 @@
+file sha256 3d5cd6d3ca5d a461f884fc73
+rows 26221 26221 | triangles 49288 49288 | shapes 70 70 | names the same and in the same order True
+triangles the same False | _PART the same True | rows by part {0: 23855, 1: 804, 2: 804, 3: 122, 4: 324, 5: 312}
+ attribute _PART rows that differ 0 by part {} greatest 0.0 
+ attribute POSITION rows that differ 113 by part {0: 44, 3: 5, 4: 44, 5: 20} greatest 0.81547 mm
+ attribute NORMAL rows that differ 99 by part {4: 99} greatest 1e-05 
+ attribute TEXCOORD_0 rows that differ 0 by part {} greatest 0.0 
+ attribute COLOR_0 rows that differ 10 by part {3: 2, 5: 8} greatest 0.00185 
+ shape eyeSquintLeft rows that differ 7 by part {5: 7} greatest mm 0.0052 | over 0.01 mm {} | over 0.1 mm {}
+ shape eyeSquintRight rows that differ 7 by part {5: 7} greatest mm 0.0052 | over 0.01 mm {} | over 0.1 mm {}
+ shape jawForward rows that differ 1251 by part {2: 804, 3: 122, 4: 162, 5: 163} greatest mm 0.3436 | over 0.01 mm {2: 804, 3: 122, 4: 162, 5: 126} | over 0.1 mm {2: 804, 3: 122, 4: 162, 5: 120}
+ shape jawLeft rows that differ 1267 by part {2: 804, 3: 122, 4: 162, 5: 179} greatest mm 0.5315 | over 0.01 mm {2: 804, 3: 122, 4: 162, 5: 124} | over 0.1 mm {2: 804, 3: 122, 4: 162, 5: 116}
+ shape jawRight rows that differ 1269 by part {2: 804, 3: 122, 4: 162, 5: 181} greatest mm 0.1588 | over 0.01 mm {2: 804, 3: 122, 4: 162, 5: 125} | over 0.1 mm {2: 804, 3: 122, 4: 162, 5: 82}
+ shape jawOpen rows that differ 1311 by part {0: 44, 2: 804, 3: 122, 4: 162, 5: 179} greatest mm 1.8964 | over 0.01 mm {0: 44, 2: 804, 3: 122, 4: 162, 5: 147} | over 0.1 mm {0: 43, 2: 745, 3: 122, 4: 135, 5: 105}
+ shape mouthClose rows that differ 114 by part {5: 114} greatest mm 0.3561 | over 0.01 mm {5: 33} | over 0.1 mm {5: 4}
+ shape mouthFunnel rows that differ 114 by part {5: 114} greatest mm 0.0591 | over 0.01 mm {5: 18} | over 0.1 mm {}
+ shape mouthPucker rows that differ 114 by part {5: 114} greatest mm 0.0607 | over 0.01 mm {5: 22} | over 0.1 mm {}
+ shape mouthLeft rows that differ 116 by part {5: 116} greatest mm 0.0701 | over 0.01 mm {5: 20} | over 0.1 mm {}
+ shape mouthRight rows that differ 116 by part {5: 116} greatest mm 0.2478 | over 0.01 mm {5: 34} | over 0.1 mm {5: 4}
+ shape mouthSmileLeft rows that differ 87 by part {3: 20, 5: 67} greatest mm 0.0766 | over 0.01 mm {5: 25} | over 0.1 mm {}
+ shape mouthSmileRight rows that differ 73 by part {3: 8, 5: 65} greatest mm 0.0368 | over 0.01 mm {5: 12} | over 0.1 mm {}
+ shape mouthFrownLeft rows that differ 69 by part {5: 69} greatest mm 0.027 | over 0.01 mm {5: 10} | over 0.1 mm {}
+ shape mouthFrownRight rows that differ 68 by part {5: 68} greatest mm 0.0112 | over 0.01 mm {5: 1} | over 0.1 mm {}
+ shape mouthDimpleLeft rows that differ 72 by part {5: 72} greatest mm 0.0152 | over 0.01 mm {5: 6} | over 0.1 mm {}
+ shape mouthDimpleRight rows that differ 60 by part {5: 60} greatest mm 0.0107 | over 0.01 mm {5: 1} | over 0.1 mm {}
+ shape mouthStretchLeft rows that differ 85 by part {5: 85} greatest mm 0.0296 | over 0.01 mm {5: 12} | over 0.1 mm {}
+ shape mouthStretchRight rows that differ 70 by part {5: 70} greatest mm 0.0566 | over 0.01 mm {5: 6} | over 0.1 mm {}
+ shape mouthShrugLower rows that differ 7 by part {5: 7} greatest mm 0.0154 | over 0.01 mm {5: 3} | over 0.1 mm {}
+ shape mouthShrugUpper rows that differ 80 by part {5: 80} greatest mm 0.0367 | over 0.01 mm {5: 4} | over 0.1 mm {}
+ shape mouthPressLeft rows that differ 55 by part {5: 55} greatest mm 0.0263 | over 0.01 mm {5: 2} | over 0.1 mm {}
+ shape mouthPressRight rows that differ 56 by part {5: 56} greatest mm 0.0574 | over 0.01 mm {5: 1} | over 0.1 mm {}
+ shape mouthLowerDownLeft rows that differ 65 by part {5: 65} greatest mm 0.0621 | over 0.01 mm {5: 12} | over 0.1 mm {}
+ shape mouthLowerDownRight rows that differ 65 by part {5: 65} greatest mm 0.0258 | over 0.01 mm {5: 8} | over 0.1 mm {}
+ shape mouthUpperUpLeft rows that differ 7 by part {5: 7} greatest mm 0.0206 | over 0.01 mm {5: 3} | over 0.1 mm {}
+ shape mouthUpperUpRight rows that differ 20 by part {5: 20} greatest mm 0.0145 | over 0.01 mm {5: 2} | over 0.1 mm {}
+ shape browDownLeft rows that differ 4 by part {5: 4} greatest mm 0.0018 | over 0.01 mm {} | over 0.1 mm {}
+ shape browDownRight rows that differ 4 by part {5: 4} greatest mm 0.0018 | over 0.01 mm {} | over 0.1 mm {}
+ shape cheekPuff rows that differ 103 by part {5: 103} greatest mm 0.1637 | over 0.01 mm {5: 17} | over 0.1 mm {5: 2}
+ shape cheekSquintLeft rows that differ 68 by part {5: 68} greatest mm 0.0553 | over 0.01 mm {5: 3} | over 0.1 mm {}
+ shape cheekSquintRight rows that differ 66 by part {5: 66} greatest mm 0.0066 | over 0.01 mm {} | over 0.1 mm {}
+ shape viseme_PP rows that differ 1263 by part {2: 804, 3: 122, 4: 162, 5: 175} greatest mm 0.0641 | over 0.01 mm {2: 688, 3: 122, 4: 132, 5: 100} | over 0.1 mm {}
+ shape viseme_FF rows that differ 1261 by part {2: 804, 3: 122, 4: 162, 5: 173} greatest mm 0.1106 | over 0.01 mm {2: 621, 3: 122, 4: 136, 5: 110} | over 0.1 mm {5: 7}
+ shape viseme_TH rows that differ 1258 by part {2: 804, 3: 122, 4: 162, 5: 170} greatest mm 0.7003 | over 0.01 mm {2: 804, 3: 122, 4: 162, 5: 127} | over 0.1 mm {2: 804, 3: 122, 4: 162, 5: 123}
+ shape viseme_DD rows that differ 1258 by part {2: 804, 3: 122, 4: 162, 5: 170} greatest mm 0.6449 | over 0.01 mm {2: 804, 3: 122, 4: 162, 5: 126} | over 0.1 mm {2: 804, 3: 122, 4: 162, 5: 122}
+ shape viseme_kk rows that differ 1265 by part {2: 804, 3: 122, 4: 162, 5: 177} greatest mm 0.7693 | over 0.01 mm {2: 804, 3: 122, 4: 162, 5: 127} | over 0.1 mm {2: 804, 3: 122, 4: 162, 5: 123}
+ shape viseme_CH rows that differ 1270 by part {2: 804, 3: 122, 4: 162, 5: 182} greatest mm 0.9816 | over 0.01 mm {2: 804, 3: 122, 4: 162, 5: 131} | over 0.1 mm {2: 804, 3: 122, 4: 162, 5: 124}
+ shape viseme_SS rows that differ 1271 by part {2: 804, 3: 122, 4: 162, 5: 183} greatest mm 0.4153 | over 0.01 mm {2: 804, 3: 122, 4: 162, 5: 128} | over 0.1 mm {2: 804, 3: 122, 4: 162, 5: 118}
+ shape viseme_nn rows that differ 1251 by part {2: 804, 3: 122, 4: 162, 5: 163} greatest mm 0.4437 | over 0.01 mm {2: 804, 3: 122, 4: 162, 5: 126} | over 0.1 mm {2: 804, 3: 122, 4: 162, 5: 117}
+ shape viseme_RR rows that differ 1270 by part {2: 804, 3: 122, 4: 162, 5: 182} greatest mm 0.7882 | over 0.01 mm {2: 804, 3: 122, 4: 162, 5: 130} | over 0.1 mm {2: 804, 3: 122, 4: 162, 5: 124}
+ shape viseme_aa rows that differ 1269 by part {2: 804, 3: 122, 4: 162, 5: 181} greatest mm 0.9017 | over 0.01 mm {2: 804, 3: 122, 4: 162, 5: 136} | over 0.1 mm {2: 473, 3: 117, 4: 124, 5: 99}
+ shape viseme_E rows that differ 1272 by part {2: 804, 3: 122, 4: 162, 5: 184} greatest mm 0.9847 | over 0.01 mm {2: 804, 3: 122, 4: 162, 5: 134} | over 0.1 mm {2: 804, 3: 122, 4: 162, 5: 124}
+ shape viseme_I rows that differ 1273 by part {2: 804, 3: 122, 4: 162, 5: 185} greatest mm 0.8321 | over 0.01 mm {2: 804, 3: 122, 4: 162, 5: 132} | over 0.1 mm {2: 804, 3: 122, 4: 162, 5: 120}
+ shape viseme_O rows that differ 1271 by part {2: 804, 3: 122, 4: 162, 5: 183} greatest mm 1.8273 | over 0.01 mm {2: 804, 3: 122, 4: 162, 5: 136} | over 0.1 mm {2: 804, 3: 122, 4: 162, 5: 126}
+ shape viseme_U rows that differ 1273 by part {2: 804, 3: 122, 4: 162, 5: 185} greatest mm 0.7781 | over 0.01 mm {2: 804, 3: 122, 4: 162, 5: 134} | over 0.1 mm {2: 804, 3: 122, 4: 162, 5: 124}
+ shape sal_cigarClench rows that differ 58 by part {5: 58} greatest mm 0.0852 | over 0.01 mm {5: 14} | over 0.1 mm {}
+ shape sal_laughUpperLip rows that differ 18 by part {5: 18} greatest mm 0.0153 | over 0.01 mm {5: 2} | over 0.1 mm {}
+ shape sal_laughLowerRow rows that differ 966 by part {2: 804, 4: 162} greatest mm 0.0359 | over 0.01 mm {2: 27, 4: 16} | over 0.1 mm {}
+shapes with a row that differs 49 of 70
+shapes whose normal steps differ 0
+pictures 7 7 differing []
+json outside accessors, bufferViews, buffers, meshes the same True
+mesh extras the same True | mesh weights the same True
