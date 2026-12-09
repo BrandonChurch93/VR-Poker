@@ -381,14 +381,20 @@ BROAD_THREAD = 0.035
 TWILL_RIBS_V = 134.0
 FAR_STRIP_FROM = 28.0 / TWILL_RIBS_V
 STRIP_ROUND_V = 0.10
+# The worn patches' field comes round over half of that. MEASURED on the film's picture by
+# tests/hands.denim-weave.test.ts' measure: brought round over 0.10 that field by itself lifts the sheet's fine part
+# from 0.3786 to 0.3801, past the row's bar of 0.38 (the rows under the ring lose a patch, and a patch fades the
+# threads); over 0.05, with the other fields over 0.10, the sheet reads 0.3791 and the seam's step +1.1 (rms 2.6) on
+# film, +1.2 (rms 2.7) on rough.
+PATCH_ROUND_V = 0.05
 
 
-def come_round(field):
+def come_round(field, over=STRIP_ROUND_V):
     """A slow field of the cloth's picture (row 0 is v = 1), brought round so that v 1 carries the row at FAR_STRIP_FROM."""
     res = field.shape[0]
     rows = np.arange(res, dtype=np.float64)
     v = 1.0 - rows / float(res)
-    w = np.clip((v - (1.0 - STRIP_ROUND_V)) / STRIP_ROUND_V, 0.0, 1.0)
+    w = np.clip((v - (1.0 - over)) / over, 0.0, 1.0)
     w = w * w * (3.0 - 2.0 * w)
     at = rows + (1.0 - FAR_STRIP_FROM) * res          # the row one strip's length below
     j0 = np.floor(at).astype(np.int64)
@@ -567,7 +573,7 @@ def generate_textures(level):
         + np.exp(-((vv - 0.186) / 0.011) ** 2) * 0.36
     )
     # Worn patches a third of the sheet across, as the sleeves of H3 and H4 carry
-    patch_n = come_round(tileable_noise_2d(res, 3, SEED + 106))
+    patch_n = come_round(tileable_noise_2d(res, 3, SEED + 106), over=PATCH_ROUND_V)
     worn = np.clip((patch_n - 0.42) / 0.40, 0.0, 1.0)
     fade_mix = np.clip(0.15 * wear + 0.30 * worn + cuff_edge_fade, 0.0, 0.60)[..., None]
     denim_lin = denim_lin * (1.0 - fade_mix) + denim_fade[None, None, :] * fade_mix
