@@ -1,0 +1,9 @@
+rough ready 7.1 s; patched api.ts 1, body.ts 1, man.ts 1
+rough found: cigar true, eyeball_L true, eyeball_R true
+rough cigar: 635 points, 153.2 mm along its principal axis at the first read
+rough state: tick 0; Sal action "idle" since 0; lookAt "You"; lookPoint [0,1.2,0.9]; lineId null
+rough the point between his eyes -0.0009,1.2598,-0.5815; from it to the look's point: 2.31 deg below level, 1.483 m away
+rough the seat handed to the look (man.ts, const seat): eyes -0.0012,1.2689,-0.5884; forward 0.00204,-0.17365,0.98481 = 10.00 deg below level; up 0.00036,0.98481,0.17365
+rough camera: at 0.0000,1.2000,0.9000, looks along 0.00000,-0.17540,-0.98450, fov 70, aspect 1.3333
+rough {"tag":"rest as it stands","tick":0,"headPitchDown":11.6,"headYaw":0.12,"cigarMm":153.2,"cigarRootPx":[652.4,390.2],"cigarTipPx":[712.2,410.5],"cigarSlope2D":18.79,"cigarDown3D":13.99,"cigarLenPx":63.2,"eyeLeftOnPicturePx":[608.4,329.4],"eyeRightOnPicturePx":[670.8,328.9],"eyeLineSlope2D":-0.46,"eyeGapPx":62.4,"rec":{"mountBefore":[10,0.12],"faceHead":[1.6,0,0],"add":0,"neckShare":0.4,"chain":[["head",10,0.12],["neck",10,0.12],["chest",10,0.12],["spine_2",3.3,0.12],["spine_1",0,0.12],["hips",0,0.12],["root",0,0.12]],"calls":1}}
+EXIT 0 10:28:02 AM

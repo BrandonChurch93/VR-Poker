@@ -1,0 +1,40 @@
+# restpose.py <glb>: the body file's own rest stand of the bones hips..head (the nodes' own turns, no action) against the skin's bind:
+# for each bone the turn (node's world matrix x inverse bind matrix) laid on the file's front (0,0,1); degrees below level.
+# And step 0 of the animation named in argv[2], the same way.
+import sys, json, struct, numpy as np
+b=open(sys.argv[1],'rb').read(); jl=struct.unpack('<I',b[12:16])[0]; J=json.loads(b[20:20+jl]); bin0=20+jl+8; B=b[bin0:]
+def acc(i):
+    a=J['accessors'][i]; bv=J['bufferViews'][a['bufferView']]; n={'SCALAR':1,'VEC3':3,'VEC4':4,'MAT4':16}[a['type']]
+    off=bv.get('byteOffset',0)+a.get('byteOffset',0); dt={5126:'<f4',5123:'<u2',5125:'<u4'}[a['componentType']]
+    return np.frombuffer(B,dtype=dt,count=a['count']*n,offset=off).reshape(a['count'],n)
+N=J['nodes']; par={}
+for i,n in enumerate(N):
+    for c in n.get('children',[]): par[c]=i
+def qm(q):
+    x,y,z,w=q; return np.array([[1-2*(y*y+z*z),2*(x*y-z*w),2*(x*z+y*w)],[2*(x*y+z*w),1-2*(x*x+z*z),2*(y*z-x*w)],[2*(x*z-y*w),2*(y*z+x*w),1-2*(x*x+y*y)]])
+def local(i,over):
+    n=N[i]
+    if 'matrix' in n: return np.array(n['matrix']).reshape(4,4).T
+    t=np.array(over.get((i,'translation'),n.get('translation',[0,0,0]))); r=np.array(over.get((i,'rotation'),n.get('rotation',[0,0,0,1]))); s=np.array(over.get((i,'scale'),n.get('scale',[1,1,1])))
+    M=np.eye(4); M[:3,:3]=qm(r)*s; M[:3,3]=t; return M
+def world(i,over):
+    M=local(i,over)
+    while i in par: i=par[i]; M=local(i,over)@M
+    return M
+sk=J['skins'][0]; ibm=acc(sk['inverseBindMatrices']).reshape(-1,4,4).transpose(0,2,1); joints=sk['joints']
+name={N[j].get('name'):k for k,j in enumerate(joints)}
+def show(tag,over):
+    out=[]
+    for nm in ('hips','spine_1','spine_2','chest','neck','head'):
+        if nm not in name: continue
+        k=name[nm]; D=world(joints[k],over)@ibm[k]; f=D[:3,:3]@np.array([0,0,1.0]); f/=np.linalg.norm(f); out.append(f"{nm} {np.degrees(np.arcsin(-f[1])):.2f}")
+    print(tag+': '+', '.join(out))
+show("the file's own rest stand (no action)",{})
+if len(sys.argv)>2:
+    for a in J.get('animations',[]):
+        if a.get('name')==sys.argv[2]:
+            over={}
+            for ch in a['channels']:
+                s=a['samplers'][ch['sampler']]; over[(ch['target']['node'],ch['target']['path'])]=acc(s['output'])[0]
+            show(f"step 0 of {sys.argv[2]} ({len(a['channels'])} channels)",over)
+print('animations:',len(J.get('animations',[])))
