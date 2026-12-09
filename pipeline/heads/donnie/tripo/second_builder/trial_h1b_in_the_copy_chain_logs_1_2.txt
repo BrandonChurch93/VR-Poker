@@ -1,0 +1,52 @@
+chain 1 on rough 5f3c108b film 23ceac88, git says 2 files differ, 13:53:00
+laid lid_teeth_on_the_file
+laid lid_paint_line_on_the_file
+laid lid_looks_on_the_file
+laid disc_against_his_on_the_file
+laid points_that_share_a_place
+laid teeth_rows_side_to_side
+laid eye_opening entries ['rough_sha256_5f3c108b', 'film_sha256_23ceac88']
+gap_at_one_rest_place_jaw_open leaves 3087 differ 2 of them sha256 2 only in one 0 others: []
+upper_lip_by_parts files.film leaves 86 differ 1 of them sha256 1 only in one 0 others: []
+upper_lip_by_parts files.rough leaves 86 differ 1 of them sha256 1 only in one 0 others: []
+upper_row_under_the_lip files.film leaves 90 differ 1 of them sha256 1 only in one 0 others: []
+upper_row_under_the_lip files.rough leaves 90 differ 1 of them sha256 1 only in one 0 others: []
+file rows exit 0
+lid_teeth exit 0 13:53:10
+lid_paint exit 0 13:53:20
+lid_looks exit 0 13:53:30
+disc exit 0 13:53:30
+eye_opening exit 0 13:53:32
+split_points exit 0 13:53:34
+teeth_row exit 0 13:53:34
+r1 done 13:53:34
+chain 1 done 13:53:35
+chain 2 on rough 5f3c108b film 23ceac88, j2 differs 0, 13:55:19
+chain 2 done, stills 26, j2 differs 0, 14:21:47
+stills of chain 2, sha256 (first 12) and name:
+3ae6089f7c9f film.jaw1.gl.png
+82751568421d film.jaw1.ss.png
+2c3fa7195a0b film.laugh.13.png
+a585adfef371 film.laugh.13.ss.png
+0c96a7c1b6c2 film.laugh.b.png
+0c96a7c1b6c2 film.laugh.c.png
+0c96a7c1b6c2 film.laugh.png
+c15e9f9b499a film.laugh.ss.b.png
+c15e9f9b499a film.laugh.ss.c.png
+c15e9f9b499a film.laugh.ss.png
+09e830223abe film.rest.png
+0c1ab04031fe film.widest.gl.png
+ddb03caed007 film.widest.ss.png
+97b4f6ba89c1 rough.jaw1.gl.png
+52de320b9085 rough.jaw1.ss.png
+224093178fbd rough.laugh.13.png
+26086f055b49 rough.laugh.13.ss.png
+14714e0f49ed rough.laugh.b.png
+14714e0f49ed rough.laugh.c.png
+14714e0f49ed rough.laugh.png
+b1d596271b89 rough.laugh.ss.b.png
+b1d596271b89 rough.laugh.ss.c.png
+b1d596271b89 rough.laugh.ss.png
+01f72b903190 rough.rest.png
+723ae3c3164f rough.widest.gl.png
+669719306a11 rough.widest.ss.png
