@@ -1,0 +1,1 @@
+w7S.film.a679f171|film|/dev/shm/f/w7.fs1.n.film.glb|gl|26.3|line A6.79 frame 171|{"eyeWideLeft":0.251,"eyeWideRight":0.251,"mouthFrownLeft":0.302,"mouthFrownRight":0.302,"browInnerUp":0.8353,"browOuterUpLeft":0.2588,"browOuterUpRight":0.2588,"viseme_aa":1}

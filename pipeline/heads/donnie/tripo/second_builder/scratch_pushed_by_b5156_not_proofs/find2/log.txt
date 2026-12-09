@@ -1,0 +1,5 @@
+fs tree c72fe573a differs 0; head c2ba657f; free 3711 MB
+w7S.film.a679f171 exit 0 11:55:24 AM
+stills done
+trace exit 0 11:56:03 AM
+trace2 exit 0 12:03:14 PM
