@@ -1,0 +1,7 @@
+base 597ff2d5e4daf6989fb4f097b7711af4b9e1e416, other 1ea5109cc6d2007f395d3ba29ea710590160f1c7; free 5478 MiB; begin 3:13:02 AM MT
+merge exit 1; unmerged paths: 2
+pipeline/faces/records/bake.json
+public/faces/index.json
+abort exit 0
+status lines after the abort: 0; head 597ff2d5e4daf6989fb4f097b7711af4b9e1e416; end 3:13:02 AM MT
+back on agent/pipeline-sound 7827935df67844a496d45338dd1102e4a2299fdf, status lines 0

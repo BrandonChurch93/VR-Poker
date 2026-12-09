@@ -1,0 +1,20 @@
+# usage: mergeone.sh <base> <other> <label> <test file> : a scratch merge of <other> into a detached <base>, NEVER committed;
+# one test file alone on it; the merge aborted; back on agent/pipeline-sound after.
+cd /home/user/workspace/VR-Poker
+export VRPOKER_AGENT=sound_owner_ninth NO_COLOR=1 SOUND_STT_PYTHON=/dev/shm/held/stt/venv/bin/python SOUND_ALIGN_PYTHON=/dev/shm/held/align/venv/bin/python
+D=/tmp/look/mend/b4855; L=$D/$3; mkdir -p $L
+[ -n "$(git status --porcelain)" ] && { echo "tree not clean, stop"; exit 9; }
+pgrep -x git && { echo "git runs, stop"; exit 9; }
+git -c gc.auto=0 checkout -q --detach $1 || exit 8
+echo "base $(git rev-parse HEAD), other $(git rev-parse $2); free $(df -m /home/user | tail -1 | awk '{print $4}') MiB; begin $(TZ=America/Boise date '+%-I:%M:%S %p MT')" > $L/run.txt
+git -c gc.auto=0 merge --no-commit --no-ff $5 $2 > $L/merge.log 2>&1; M=$?
+echo "merge option: ${5:-none}; merge exit $M; unmerged paths: $(git diff --name-only --diff-filter=U | wc -l)" >> $L/run.txt
+git diff --name-only --diff-filter=U >> $L/run.txt
+if [ $M -eq 0 ]; then
+  npx vitest run --project unit $4 > $L/vitest.log 2>&1; echo "vitest exit $?" >> $L/run.txt
+fi
+git -c gc.auto=0 merge --abort >> $L/merge.log 2>&1; echo "abort exit $?" >> $L/run.txt
+echo "status lines after the abort: $(git status --porcelain | wc -l); head $(git rev-parse HEAD); end $(TZ=America/Boise date '+%-I:%M:%S %p MT')" >> $L/run.txt
+git -c gc.auto=0 checkout -q agent/pipeline-sound
+echo "back on $(git rev-parse --abbrev-ref HEAD) $(git rev-parse HEAD), status lines $(git status --porcelain | wc -l)" >> $L/run.txt
+cat $L/run.txt; [ -f $L/vitest.log ] && rg -n "Test Files|     Tests |Duration|Unhandled|MEASURED seed|expected|received|✓|×|FAIL" $L/vitest.log | cut -c1-600 | head -16

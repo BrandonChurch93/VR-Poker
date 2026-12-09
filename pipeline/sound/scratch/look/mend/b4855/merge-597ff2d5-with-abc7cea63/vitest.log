@@ -1,0 +1,13 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/scene.sal.laugh-line-at-start.test.ts
+MEASURED seed 1987, night.first to tick 33000: 15 laughs begun (Sal 7, Vince 1, Donnie 7); 2 begun on the tick after a row of his own began: Vince tick 19696 with D2.r04 (from 19695): the start's record D2.r04 from 19695; Donnie tick 32408 with F1.34 (from 32407): the start's record F1.34 from 32407
+
+ ✓ |unit| tests/scene.sal.laugh-line-at-start.test.ts (3 tests) 8123ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  10:12:47
+   Duration  10.96s (transform 2.07s, setup 0ms, import 2.64s, tests 8.12s, environment 0ms)
+

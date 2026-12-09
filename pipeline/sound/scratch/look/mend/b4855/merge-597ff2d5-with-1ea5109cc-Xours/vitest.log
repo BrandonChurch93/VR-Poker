@@ -1,0 +1,41 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/scene.sal.laugh-line-at-start.test.ts
+MEASURED seed 1987, night.first to tick 33000: 15 laughs begun (Sal 7, Vince 1, Donnie 7); 2 begun on the tick after a row of his own began: Vince tick 19696 with F1.17 (from 19695): the start's record F1.17 from 19695; Donnie tick 32408 with F1.34 (from 32407): the start's record F1.34 from 32407
+
+ ❯ |unit| tests/scene.sal.laugh-line-at-start.test.ts (3 tests | 1 failed) 8025ms
+     × the read is made: Vince's laugh of tick 19,696 begins with D2.r04 and Donnie's of tick 32,408 with F1.34, each row from the tick before 9ms
+     ✓ a laugh begun with a row of his own holds that row in the start's record: lineAtStart the row, lineSinceAtStart the row's first tick 1ms
+     ✓ every other laugh's record of its start is the line as his own copy holds it on that tick 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/scene.sal.laugh-line-at-start.test.ts > the row said with a laugh is in the puppet's record of the laugh's start (B4170 (3)) > the read is made: Vince's laugh of tick 19,696 begins with D2.r04 and Donnie's of tick 32,408 with F1.34, each row from the tick before
+AssertionError: Vince's laugh of tick 19,696: expected { lineId: 'F1.17', startTick: 19695 } to deeply equal { lineId: 'D2.r04', startTick: 19695 }
+
+- Expected
++ Received
+
+  {
+-   "lineId": "D2.r04",
++   "lineId": "F1.17",
+    "startTick": 19695,
+  }
+
+ ❯ tests/scene.sal.laugh-line-at-start.test.ts:78:62
+     76|     const vince = starts.find((x) => x.man === "Vince" && x.tick === 1…
+     77|     const donnie = starts.find((x) => x.man === "Donnie" && x.tick ===…
+     78|     expect(vince?.rowWithIt, "Vince's laugh of tick 19,696").toEqual({…
+       |                                                              ^
+     79|     expect(donnie?.rowWithIt, "Donnie's laugh of tick 32,408").toEqual…
+     80|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  10:13:15
+   Duration  10.88s (transform 2.00s, setup 0ms, import 2.67s, tests 8.03s, environment 0ms)
+
