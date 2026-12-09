@@ -1,0 +1,5 @@
+Sal rough, take F1.03 frame 124 (night.first, takeSha256 67d4f57e...), parts stills, 1080 x 1080; rule: lower row px = G > R + 40 and G > B + 40; upper row px = R > 200, G < 60, B < 60
+seat6 (13.3 deg upright)   sr_ctl  lower px   921, columns 175 (x 598..779), greatest column 10 px | upper px  8623, columns 282, greatest column 39 px | lower columns / upper columns 0.621, greatest lower / greatest upper 0.256
+seat6 (13.3 deg upright)   sr_SR1  lower px  1461, columns 195 (x 593..787), greatest column 13 px | upper px  8623, columns 282, greatest column 39 px | lower columns / upper columns 0.691, greatest lower / greatest upper 0.333
+seat (26.3 deg upright)    sr_ctl  lower px   204, columns  79 (x 570..652), greatest column  5 px | upper px  2099, columns 141, greatest column 19 px | lower columns / upper columns 0.560, greatest lower / greatest upper 0.263
+seat (26.3 deg upright)    sr_SR1  lower px   344, columns  96 (x 567..662), greatest column  6 px | upper px  2099, columns 141, greatest column 19 px | lower columns / upper columns 0.681, greatest lower / greatest upper 0.316

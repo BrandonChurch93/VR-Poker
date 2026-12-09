@@ -1,0 +1,5 @@
+a /tmp/salB/ctl/sal-head.rough.glb (3314972 B of buffer), b /tmp/salB/SR1/sal-head.rough.glb (3314972 B)
+accessors 95 and 95; meshes 5 and 5; the json less its accessors' min and max the same: True
+accessor 94 (mesh 3 prim 0 shape sal_laughLowerRow POSITION): differs; rows 206 of 6525; by part {2: 154, 4: 52}; x +0.0000 to +0.0000, y +0.6257 to +0.6257, z -0.0492 to -0.0492 mm
+accessors that differ: 1
+--stiff sal_laughLowerRow: part 2 holds 154 points; the greatest change of a distance between two of them, a to b, at weight 1: 0.00000 mm; against the rest place: a 1.8396 mm, b 1.8396 mm
