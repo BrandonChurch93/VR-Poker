@@ -13,7 +13,7 @@ import { footprintOf, gapBetween } from "./landing";
 import { kindOf, qLying } from "./kinds";
 import { isLow, layAt, makeThing } from "./things";
 import { holdPointOf, startPath } from "./cards";
-import { stampTop, type MoveBy } from "./handsteps";
+import { POT_APART_TICKS, stampTop, type MoveBy } from "./handsteps";
 import { hyp2 } from "./hyp";
 
 const game = config.game;
@@ -309,7 +309,7 @@ export const potTo = (things: ThingsSlice, seat: SeatName, stacks: number, tick:
   // above; only the order of going is by height. With a hand's steps that do not come earlier for a later
   // piece, no stack then stands drawn in the air over a gap (the lead's B844, 2).
   const byHeight = sends.map((s, i) => ({ s, i })).sort((a, b) => b.s.t.p[1] - a.s.t.p[1] || a.i - b.i);
-  byHeight.forEach(({ s }, k) => startPath(s.t, s.to, s.q, tick, clock, { delayTicks: k * 3, ...(by ? { by: { ...by, nth: k, of: 0 } } : {}) }));
+  byHeight.forEach(({ s }, k) => startPath(s.t, s.to, s.q, tick, clock, { delayTicks: k * POT_APART_TICKS, ...(by ? { by: { ...by, nth: k, of: 0 } } : {}) }));
   if (by) for (const t of went) t.data.mvOf = went.length;
   if (by) stampTop(went);
   return stacks - left;
