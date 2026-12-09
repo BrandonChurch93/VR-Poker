@@ -1,0 +1,35 @@
+The line dark trial (scratch/line_dark.bars.txt, opened by the lead's B5471 (3)), read on its draws. MEASURED; clock read 4:43:17 PM MT, Dec 9, 2026. Nothing placed. D5 (U9) NOT READ at this print.
+Made pair: film 30fa00474149e74cdbb9292a4fc8c3285e49c6c3, rough 22bf4dea732cf8c861e4ccc55b25edebe6cfa383 (print 1). Game a47f466e, drawer proofb29.mjs 1f6c3531..., 1280 x 720, four draws, one at a time (rest film 4:32:28 PM, rest rough 4:33:46 PM, laugh film 4:34:14 PM, laugh rough 4:35:20 PM), scratch emptied before each.
+
+REST from seat1, lips_line_rest.py (unrounded in lips_line_rest.linedark.json):
+  D1 film's second line 18.7 against no more than 20: MET, by 1.3 (today 56.1574; the sum said 8.6).
+  D2 rough's first line 0.645 against no less than 0.51: MET (today 0.484035; the sum said 0.567).
+  D3 film's first line 0.792 against no less than 0.582537: MET. rough's second line 6.0 against no more than 12.8556: MET. The line's row film y 366, rough y 365, as before: MET.
+  D4, U1 to U4 by upper_lip_red_row.py: film U1 12, U2 2.0, U3 7 and 0.0, U4 1.0 and 9; rough U1 18, U2 0.0, U3 9 and 0.0, U4 1.0 and 9: the placed pair's own numbers, each one; the placed
+      pair's NOT MET by name stand as they were (film U1, U3; rough U1, U2, U3; U1's 4 and U3's 2 are the lead's allowances with no measured basis beyond the copy's 0). U5: MET (D1 to D3 above).
+  The sum against the draw on the px the draw changed at rest: film 44 px, greatest 19 levels, mean 4.17; rough 87 px, greatest 32, mean 4.43; 0 px changed outside the sum's box.
+
+LAUGH, C6.21, the 13.3 degree camera. The paint stills are the placed pair's held ones, not drawn again (the second form's, COLOR_0 alone changed, were byte for byte the placed pair's; this make changes COLOR_0 alone).
+  D7 and U7, lip_crest_lit.py by face, placed -> trial: film left 391 -> 153, right 305 -> 230, under and upper no reading on this still (as before);
+     rough left 390 -> 380, right 327 -> 283, under 2 -> 2, upper 6 -> 6. Eight no greater: MET. The row itself stays NOT MET against its bar of 0, by name.
+     Made case (on these same paints): six rows read red; film under and upper have no reading on this still.
+  U6 and R4, lip_shade_row.py by face (blob 1065606c), the placed pair against the trial's pair: NOT MET by name, by design of the means; not reworded.
+     film: px changed outside the boxes 506 (by more than 8: 390; box x 478..601, y 536..548), the line's own points changed 202 of 424; in the boxes left 760, right 472, upper 2, under 506.
+     rough: px changed outside the boxes 345 (by more than 8: 197; box x 454..614, y 522..545), the line's own points changed 49 of 73; in the boxes left 760, right 481, upper 60, under 344.
+     On the files: points behind the lips changed film 329, rough 66 (print 1).
+  The bright skin behind the lips (no bar of mine; read by line_dark_laugh_read.py on the px of my stills that show the first mouth's builder's three places):
+  == film | k 0.2 | laugh: px that differ on the whole still 1740 box x 349..705 y 420..548 | greatest difference 108
+     the left corner (his 362 px on 61 rows) : 2002 px | lit mean (137,89,76) to (124,81,69) | luma mean 97.9 to 89.0 | px (R over 180 and R/G over 1.9; R over 160 and R/G over 1.7; R over 180): (0, 0, 32) to (0, 0, 23) | px made lighter in luma by more than 2: 0 | px that changed 760
+     the right corner, the mirror box (his 5 px) : 1177 px | lit mean (171,123,106) to (157,111,96) | luma mean 132.0 to 119.9 | px (R over 180 and R/G over 1.9; R over 160 and R/G over 1.7; R over 180): (0, 0, 800) to (0, 0, 606) | px made lighter in luma by more than 2: 0 | px that changed 461
+     the lower lip's inner edge (his 93 px on 13 rows) : 465 px | lit mean (158,100,85) to (117,70,58) | luma mean 111.2 to 79.4 | px (R over 180 and R/G over 1.9; R over 160 and R/G over 1.7; R over 180): (0, 0, 72) to (0, 0, 28) | px made lighter in luma by more than 2: 0 | px that changed 459
+     the laugh's box x 380..860 y 330..650: px by the three rules (0, 0, 37804) to (0, 0, 37562)
+     rest: px the trial's draw differs from the placed pair's in 44 | the sum's forecast against the draw on them: greatest 19 mean 4.17 | px the draw changes outside the sum's box 0
+  == rough | k 0.45 | laugh: px that differ on the whole still 1646 box x 353..704 y 421..545 | greatest difference 159
+     the left corner (his 362 px on 61 rows) : 1791 px | lit mean (153,102,88) to (146,97,84) | luma mean 111.6 to 106.3 | px (R over 180 and R/G over 1.9; R over 160 and R/G over 1.7; R over 180): (0, 170, 770) to (0, 32, 673) | px made lighter in luma by more than 2: 2 | px that changed 737
+     the right corner, the mirror box (his 5 px) : 1625 px | lit mean (181,134,118) to (175,129,113) | luma mean 143.0 to 137.9 | px (R over 180 and R/G over 1.9; R over 160 and R/G over 1.7; R over 180): (0, 0, 1115) to (0, 0, 1038) | px made lighter in luma by more than 2: 13 | px that changed 481
+     the lower lip's inner edge (his 93 px on 13 rows) : 410 px | lit mean (190,132,114) to (179,121,103) | luma mean 143.4 to 132.0 | px (R over 180 and R/G over 1.9; R over 160 and R/G over 1.7; R over 180): (0, 1, 332) to (0, 0, 247) | px made lighter in luma by more than 2: 8 | px that changed 337
+     the laugh's box x 380..860 y 330..650: px by the three rules (0, 69, 42024) to (0, 30, 41786)
+     rest: px the trial's draw differs from the placed pair's in 87 | the sum's forecast against the draw on them: greatest 32 mean 4.43 | px the draw changes outside the sum's box 0
+  the lines (row y, first, second) by the sum at the trial's k: {'film': (366, 0.689, 8.6), 'rough': (365, 0.567, 1.6)}
+  His rule (R over 180 and R over G over 1.9) reads 0 px before and 0 after on my stills; his 461 px are on his still and are his to read (D8).
+D6 and U8: MET on the files (print 1). D8: the pair is pushed (acab055b) and the first mouth's builder is mailed, 4:38 PM. D9, U10: no item claimed or moved besides the two lines.
