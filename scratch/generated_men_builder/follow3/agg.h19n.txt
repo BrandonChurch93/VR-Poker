@@ -1,0 +1,55 @@
+FILE outb.h19n.txt
+Vince seed 2: push ticks 2780, drawn steps 695; in: 1794 ticks, 450 steps (64.7%); most 412; deep 31.5
+   part: {'no stack of his on a move': 5, 'before the first touch': 49, 'touch to the last let go': 236, 'after the last let go': 179} sum 469
+   act: {'ante': 219, 'push a bet': 35, 'call': 212, 'raise': 3}
+    drawn steps by finger: index 334, middle 355, thumb 292, ring 273, little 208; by whose stack: his own 436, Donnie's 288, Sal's 272, You's 261
+   antes with a step in: 12
+      (3540, 'vince.action.push-a-bet.3') {'no stack of his on a move': 1, 'before the first touch': 1, 'touch to the last let go': 5, 'little in': 11, 'after the last let go': 14}
+      (8880, 'vince.action.push-a-bet.2') {'no stack of his on a move': 1, 'before the first touch': 2, 'touch to the last let go': 12, 'little in': 6, 'after the last let go': 5}
+      (16060, 'vince.action.push-a-bet.3') {'before the first touch': 1, 'touch to the last let go': 3, 'after the last let go': 7, 'little in': 2}
+      (23120, 'vince.action.push-a-bet.1') {'before the first touch': 1, 'touch to the last let go': 5, 'after the last let go': 3, 'little in': 1}
+      (29068, 'vince.action.push-a-bet.3') {'before the first touch': 1, 'touch to the last let go': 1, 'after the last let go': 6}
+      (33984, 'vince.action.push-a-bet.2') {'no stack of his on a move': 1, 'before the first touch': 2, 'touch to the last let go': 12, 'little in': 10, 'after the last let go': 7}
+   antes total by part: {'no stack of his on a move': 3, 'before the first touch': 21, 'touch to the last let go': 105, 'little in': 104, 'after the last let go': 82}
+   deepest-stack places: x -398.9..-346.5, y 743.0..839.0, z 22.5..91.9; names by owner {'Vince': 126, 'Donnie': 33, 'You': 19, 'Sal': 41}
+Donnie seed 2: push ticks 3568, drawn steps 892; in: 1619 ticks, 405 steps (45.4%); most 458; deep 31.5
+   part: {'before the first touch': 38, 'touch to the last let go': 208, 'after the last let go': 184} sum 430
+   act: {'ante': 139, 'call': 91, 'push a bet': 164, 'raise': 36}
+    drawn steps by finger: middle 376, ring 403, index 274, pinky 291, thumb 145; by whose stack: his own 376, Sal's 79, Vince's 165, You's 65
+   antes with a step in: 11
+      (3512, 'donnie.action.push-a-bet.3') {'before the first touch': 3, 'touch to the last let go': 7, 'little in': 11, 'after the last let go': 5}
+      (8848, 'donnie.action.push-a-bet.1') {'before the first touch': 2, 'touch to the last let go': 7, 'little in': 11, 'after the last let go': 5}
+      (16028, 'donnie.action.push-a-bet.2') {'touch to the last let go': 6, 'after the last let go': 5, 'little in': 3}
+      (29036, 'donnie.action.push-a-bet.2') {'before the first touch': 2, 'little in': 12, 'touch to the last let go': 7, 'after the last let go': 5}
+      (33956, 'donnie.action.push-a-bet.3') {'before the first touch': 1, 'touch to the last let go': 4, 'after the last let go': 5, 'little in': 4}
+      (39748, 'donnie.action.push-a-bet.2') {'before the first touch': 1, 'touch to the last let go': 4}
+   antes total by part: {'before the first touch': 15, 'touch to the last let go': 76, 'little in': 86, 'after the last let go': 41}
+   deepest-stack places: x 339.1..391.7, y 743.0..833.0, z 3.5..73.9; names by owner {'Donnie': 106, 'Sal': 17, 'Vince': 12, 'You': 5}
+Vince seed 1987: push ticks 5568, drawn steps 1392; in: 3214 ticks, 810 steps (58.2%); most 417; deep 31.5
+   part: {'no stack of his on a move': 44, 'before the first touch': 100, 'touch to the last let go': 381, 'after the last let go': 314} sum 839
+   act: {'ante': 413, 'call': 287, 'push a bet': 77, 'raise': 62}
+    drawn steps by finger: index 509, middle 594, thumb 462, ring 418, little 290; by whose stack: his own 759, You's 359, Donnie's 252, Sal's 118
+   antes with a step in: 0
+   antes total by part: {}
+   deepest-stack places: x -350.8..-346.9, y 761.0..797.0, z 87.2..91.4; names by owner {'You': 1, 'Vince': 7}
+Donnie seed 1987: push ticks 6596, drawn steps 1649; in: 3939 ticks, 985 steps (59.7%); most 521; deep 31.5
+   part: {'before the first touch': 97, 'touch to the last let go': 492, 'after the last let go': 458} sum 1047
+   act: {'ante': 307, 'call': 231, 'push a bet': 443, 'raise': 66}
+    drawn steps by finger: middle 966, ring 981, index 815, pinky 859, thumb 389; by whose stack: his own 925, You's 648, Vince's 715, Sal's 623
+   antes with a step in: 0
+   antes total by part: {}
+   deepest-stack places: x 388.6..390.1, y 797.0..821.0, z 72.7..73.5; names by owner {'Sal': 2, 'Donnie': 6}
+Vince seed 3: push ticks 4960, drawn steps 1240; in: 2886 ticks, 723 steps (58.3%); most 411; deep 31.5
+   part: {'before the first touch': 86, 'touch to the last let go': 366, 'after the last let go': 286, 'no stack of his on a move': 9} sum 747
+   act: {'ante': 259, 'call': 350, 'raise': 138}
+    drawn steps by finger: middle 567, thumb 447, index 511, ring 427, little 311; by whose stack: his own 703, You's 426, Sal's 317, Donnie's 145
+   antes with a step in: 0
+   antes total by part: {}
+   deepest-stack places: x -391.8..-347.9, y 761.0..869.0, z 29.6..90.1; names by owner {'Vince': 7, 'You': 1}
+Donnie seed 3: push ticks 5544, drawn steps 1386; in: 3333 ticks, 834 steps (60.2%); most 522; deep 31.5
+   part: {'before the first touch': 84, 'touch to the last let go': 435, 'after the last let go': 367} sum 886
+   act: {'ante': 245, 'push a bet': 427, 'call': 208, 'raise': 6}
+    drawn steps by finger: middle 814, ring 830, index 694, pinky 727, thumb 334; by whose stack: his own 618, Sal's 605, Vince's 697, You's 513
+   antes with a step in: 0
+   antes total by part: {}
+   deepest-stack places: x 387.7..387.7, y 773.0..773.0, z 72.1..72.1; names by owner {'Donnie': 8}
