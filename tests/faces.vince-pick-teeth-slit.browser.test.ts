@@ -1,7 +1,9 @@
-// B3962 (2) (Dec 8, 2026, m263 — pn 67+0 mm carried over pq 67+21 mm):
+// B3962 (2) (Dec 8, 2026, m263 — pn 67+0 mm carried over pq 67+21 mm) & B4923 (2) (Dec 9, 2026):
 // At pose c of C6.21 frame 40 on both tiers (film, rough) and both cameras (close, seat):
-//   1. Lit stick px lying on upper-tooth px === 0.
+//   1. Lit stick px lying on upper-tooth px (_PART === 1, teeth_upper) === 0.
 //   2. Px lighter than the slit's dark inside the slit between two upper teeth === 0.
+// Mask restated per B4923 (2) to read upper teeth by flat _PART colour (_PART === 1) so skin under
+// Vince's light grade (2afd8001) is never taken for teeth; no bar number moved.
 import { beforeAll, describe, expect, it } from "vitest";
 // @ts-expect-error plain JavaScript helper command
 import { openPage } from "../tools/lib/page.mjs";
@@ -45,14 +47,17 @@ const measureTier = async (tier: "film" | "rough"): Promise<ViewRead[]> => {
         let root = (window as unknown as { vrPokerWorld: { lights: { group: Record<string, unknown> } } }).vrPokerWorld
           .lights.group as {
           parent?: unknown;
+          background?: unknown;
           updateMatrixWorld: (f: boolean) => void;
           getObjectByName: (n: string) => unknown;
+          traverse: (fn: (o: unknown) => void) => void;
         };
         while (root && root.parent) root = root.parent as typeof root;
         root.updateMatrixWorld(true);
 
         const mount = root.getObjectByName("vince_head_mount") as {
           getObjectByName: (n: string) => unknown;
+          traverse: (fn: (o: unknown) => void) => void;
           matrixWorld: { elements: number[] };
         };
         const tpObj = mount.getObjectByName("toothpick") as {
@@ -72,6 +77,56 @@ const measureTier = async (tier: "film" | "rough"): Promise<ViewRead[]> => {
             mat.colorWrite = on;
             mat.depthWrite = on;
           }
+        };
+
+        // Find Vince's head mesh carrying _part (0 skin, 1 teeth_upper, ...) for flat part-ID mask.
+        type HeadMesh = {
+          isMesh?: boolean;
+          material: {
+            clone: () => Record<string, unknown>;
+          };
+          geometry: {
+            getAttribute: (name: string) => {
+              count: number;
+              getX: (i: number) => number;
+              constructor: new (arr: Float32Array, itemSize: number) => unknown;
+            } | undefined;
+            setAttribute: (name: string, attr: unknown) => void;
+            deleteAttribute: (name: string) => void;
+          };
+        };
+        let foundHeadMesh: HeadMesh | null = null;
+        mount.traverse((o: unknown) => {
+          const m = o as HeadMesh | null;
+          if (m && m.isMesh && m.geometry?.getAttribute?.("_part")) foundHeadMesh = m;
+        });
+        if (!foundHeadMesh) throw new Error("Vince head mesh with _part attribute not found");
+        const headMesh: HeadMesh = foundHeadMesh;
+
+        const partAttr = headMesh.geometry.getAttribute("_part")!;
+        const partCount = partAttr.count;
+        const partColArr = new Float32Array(partCount * 3);
+        for (let i = 0; i < partCount; i++) {
+          // Flat white for _PART === 1 (teeth_upper), black for all other parts.
+          const isUpperTeeth = Math.round(partAttr.getX(i)) === 1 ? 1 : 0;
+          partColArr[i * 3] = isUpperTeeth;
+          partColArr[i * 3 + 1] = isUpperTeeth;
+          partColArr[i * 3 + 2] = isUpperTeeth;
+        }
+        const BufAttrCtor = headMesh.geometry.getAttribute("position")!.constructor;
+        const partColAttr = new BufAttrCtor(partColArr, 3);
+        const origHeadMat = headMesh.material;
+        const origHeadCol = headMesh.geometry.getAttribute("color");
+        const flatPartMat = origHeadMat.clone();
+        flatPartMat.vertexColors = true;
+        flatPartMat.toneMapped = false;
+        flatPartMat.fog = false;
+        flatPartMat.customProgramCacheKey = () => "b4923_teeth_part_mask_v1";
+        flatPartMat.onBeforeCompile = (shader: { fragmentShader: string }) => {
+          shader.fragmentShader = shader.fragmentShader.replace(
+            "#include <dithering_fragment>",
+            "gl_FragColor = vec4(vColor.rgb, 1.0);"
+          );
         };
 
         const eL = (mount.getObjectByName("eyeball_L") as { matrixWorld: { elements: number[] } }).matrixWorld.elements;
@@ -113,102 +168,68 @@ const measureTier = async (tier: "film" | "rough"): Promise<ViewRead[]> => {
 
         const lum = (r: number, g: number, b: number) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
 
-        const analyze = (withPx: Uint8ClampedArray, noPx: Uint8ClampedArray) => {
-          // Restrict search to central mouth band so eyes/background never mix into upper teeth.
+        const analyze = (
+          withPx: Uint8ClampedArray,
+          noPx: Uint8ClampedArray,
+          partPx: Uint8ClampedArray
+        ) => {
+          // Restrict search to central mouth band.
           const x0 = Math.floor(W * 0.25);
           const x1 = Math.ceil(W * 0.75);
           const y0 = Math.floor(H * 0.35);
           const y1 = Math.ceil(H * 0.75);
 
-          const isTooth = new Uint8Array(W * H);
-          for (let y = y0; y < y1; y++) {
-            for (let x = x0; x < x1; x++) {
-              const i = (y * W + x) * 4;
-              const r = noPx[i]!;
-              const g = noPx[i + 1]!;
-              const b = noPx[i + 2]!;
-              if (lum(r, g, b) >= 70 && g >= 0.7 * r) {
-                isTooth[y * W + x] = 1;
-              }
-            }
-          }
-
-          // Largest 4-connected component of tooth px = upper teeth (rq3 rule).
-          const visited = new Uint8Array(W * H);
-          let bestComp: number[] = [];
-          const q: number[] = [];
-          for (let y = y0; y < y1; y++) {
-            for (let x = x0; x < x1; x++) {
-              const idx = y * W + x;
-              if (!isTooth[idx] || visited[idx]) continue;
-              visited[idx] = 1;
-              q.length = 0;
-              q.push(idx);
-              const comp: number[] = [];
-              let head = 0;
-              while (head < q.length) {
-                const cur = q[head++]!;
-                comp.push(cur);
-                const cx = cur % W;
-                const cy = (cur - cx) / W;
-                const nbrs = [
-                  cx > x0 ? cur - 1 : -1,
-                  cx + 1 < x1 ? cur + 1 : -1,
-                  cy > y0 ? cur - W : -1,
-                  cy + 1 < y1 ? cur + W : -1,
-                ];
-                for (const n of nbrs) {
-                  if (n >= 0 && isTooth[n] && !visited[n]) {
-                    visited[n] = 1;
-                    q.push(n);
-                  }
-                }
-              }
-              if (comp.length > bestComp.length) bestComp = comp;
-            }
-          }
-
-          const upperTooth = new Uint8Array(W * H);
+          // Upper teeth strictly from _PART === 1 (flat white in partPx); brightTooth excludes dark crevices
+          // so inter-tooth slits between bright tooth surfaces are still counted in slitPx.
+          const upperToothPart = new Uint8Array(W * H);
+          const brightTooth = new Uint8Array(W * H);
+          let upperToothPx = 0;
+          let litStickOnTeethPx = 0;
           let tyMin = H;
           let tyMax = 0;
           let txMin = W;
           let txMax = 0;
-          for (const idx of bestComp) {
-            upperTooth[idx] = 1;
-            const x = idx % W;
-            const y = (idx - x) / W;
-            if (y < tyMin) tyMin = y;
-            if (y > tyMax) tyMax = y;
-            if (x < txMin) txMin = x;
-            if (x > txMax) txMax = x;
-          }
 
-          let litStickOnTeethPx = 0;
-          for (const idx of bestComp) {
-            const i = idx * 4;
-            const rw = withPx[i]!,
-              gw = withPx[i + 1]!,
-              bw = withPx[i + 2]!;
-            const rn = noPx[i]!,
-              gn = noPx[i + 1]!,
-              bn = noPx[i + 2]!;
-            const maxDiff = Math.max(Math.abs(rw - rn), Math.abs(gw - gn), Math.abs(bw - bn));
-            if (maxDiff > 8 && lum(rw, gw, bw) >= 100 && gw >= 0.68 * rw) {
-              litStickOnTeethPx++;
+          for (let y = y0; y < y1; y++) {
+            for (let x = x0; x < x1; x++) {
+              const idx = y * W + x;
+              const i = idx * 4;
+              if (lum(partPx[i]!, partPx[i + 1]!, partPx[i + 2]!) < 128) continue;
+              upperToothPart[idx] = 1;
+              upperToothPx++;
+              if (y < tyMin) tyMin = y;
+              if (y > tyMax) tyMax = y;
+              if (x < txMin) txMin = x;
+              if (x > txMax) txMax = x;
+
+              const rn = noPx[i]!,
+                gn = noPx[i + 1]!,
+                bn = noPx[i + 2]!;
+              if (lum(rn, gn, bn) >= 70) {
+                brightTooth[idx] = 1;
+              }
+
+              const rw = withPx[i]!,
+                gw = withPx[i + 1]!,
+                bw = withPx[i + 2]!;
+              const maxDiff = Math.max(Math.abs(rw - rn), Math.abs(gw - gn), Math.abs(bw - bn));
+              if (maxDiff > 8 && lum(rw, gw, bw) >= 100 && gw >= 0.68 * rw) {
+                litStickOnTeethPx++;
+              }
             }
           }
 
-          // Slit between two upper teeth: non-tooth px in [tyMin, tyMax] with upperTooth px on both left and right
-          // within 20 px on the same scanline, and dark in the no-stick render (Lum < 75).
+          // Slit between two upper teeth: non-bright-tooth px in [tyMin, tyMax] with bright upper-tooth px on
+          // both left and right within 20 px on the same scanline, and dark in the no-stick render (Lum < 75).
           let slitPx = 0;
           let slitLighterPx = 0;
           for (let y = tyMin; y <= tyMax; y++) {
             for (let x = txMin; x <= txMax; x++) {
               const idx = y * W + x;
-              if (upperTooth[idx]) continue;
+              if (brightTooth[idx]) continue;
               let hasLeft = false;
               for (let dx = 1; dx <= 20 && x - dx >= txMin; dx++) {
-                if (upperTooth[idx - dx]) {
+                if (brightTooth[idx - dx]) {
                   hasLeft = true;
                   break;
                 }
@@ -216,7 +237,7 @@ const measureTier = async (tier: "film" | "rough"): Promise<ViewRead[]> => {
               if (!hasLeft) continue;
               let hasRight = false;
               for (let dx = 1; dx <= 20 && x + dx <= txMax; dx++) {
-                if (upperTooth[idx + dx]) {
+                if (brightTooth[idx + dx]) {
                   hasRight = true;
                   break;
                 }
@@ -241,7 +262,7 @@ const measureTier = async (tier: "film" | "rough"): Promise<ViewRead[]> => {
           }
 
           return {
-            upperToothPx: bestComp.length,
+            upperToothPx,
             slitPx,
             litStickOnTeethPx,
             slitLighterPx,
@@ -262,9 +283,31 @@ const measureTier = async (tier: "film" | "rough"): Promise<ViewRead[]> => {
           setStickDraw(false);
           await api.frame(40);
           const noPx = await readPixels(asUrl(await api.png()));
+
+          // Flat _PART === 1 (teeth_upper) mask render with stick and non-head meshes hidden.
+          const hidden: { visible: boolean }[] = [];
+          root.traverse((o: unknown) => {
+            const m = o as { isMesh?: boolean; visible?: boolean };
+            if (m.isMesh && m !== headMesh && m.visible) {
+              m.visible = false;
+              hidden.push(m as { visible: boolean });
+            }
+          });
+          const origBg = root.background;
+          root.background = null;
+          headMesh.material = flatPartMat as typeof origHeadMat;
+          headMesh.geometry.setAttribute("color", partColAttr);
+          await api.frame(40);
+          const partPx = await readPixels(asUrl(await api.png()));
+
+          headMesh.material = origHeadMat;
+          if (origHeadCol) headMesh.geometry.setAttribute("color", origHeadCol);
+          else headMesh.geometry.deleteAttribute("color");
+          root.background = origBg;
+          for (const m of hidden) m.visible = true;
           setStickDraw(true);
 
-          const m = analyze(withPx, noPx);
+          const m = analyze(withPx, noPx, partPx);
           out.push({
             tier,
             camera,
