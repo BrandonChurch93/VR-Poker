@@ -22,3 +22,20 @@ Not here: the keys of sheets by lot; the records and stills of trial pairs (thos
 Trial pairs stand outside git but for base s, which is in `pipeline/look/bench/vince_head_tripo/base_s/` as a proof,
 named for no join. s is made from c by `upper_front.py` (share 2.0, laughJawOpen 0.5,
 lowestEdgeOfTheLipsSkinAlone true, theLinesEdgesTooBetweenAcrossM [-0.015, -0.0085]).
+
+## Found on Dec 9 and kept here so the next print does not repeat it
+
+- THE READERS' CUT HOLDS ONLY PART OF THE OPENING. `upper_lip_row.py`'s `K["cut"]` is x 400 to 880, y 330 to 690 of
+  the 1280 by 720 laugh still. On the placed pair n (5c7a3ad2) the opening reads x 349 to 704 by the parts' still: its
+  corner at the picture's left lies outside the cut, so no row of a tool that reads `U.K["cut"]` holds it. The paint
+  trial (branch `agent/head-vince-paint-strip-trial`, b548afe7, closed, placed nowhere) changed 335 px there by more
+  than 8 on the flat colour still and no bar's row said so until `paint_strip_lit_print.py` was given a cut by word
+  (89ae82b8). Lead's B4975 (1): every later print of the opening reads the whole opening; the tool's own cut is set
+  right in ONE tool commit, with every row tool's numbers before and after beside it.
+- A BAR OF MY OWN GOES INTO A FILE, NOT ONLY INTO A MAIL. The paint trial's bars L1 to L4 and M1 to M6 were mailed;
+  the tool's head (`paint_strip.py`) carries L1 to L4 and M1 to M4 alone, and a sent mail cannot be read back on this
+  machine. From now a trial's bars are committed as `<trial>.bars.txt` beside its tool before the make, and the mail
+  quotes that file.
+- A HASH IS NEVER TYPED. Take it from `git rev-parse` into the command and into the mail. (A typed "5c7a3ad2ddb0"
+  went into one pin file's making and one mail before it was caught; neither was committed.)
+- `corner_print.py`: the opening's corner on one laugh still by triangle and texel (prints at 1eee30c4).
