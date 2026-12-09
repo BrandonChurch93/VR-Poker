@@ -26,6 +26,18 @@
 //   2 failed | 2 passed (4), 1.12 s. Both pins passed. Film 512 px: the zero of 20, 29 lit of 137 px inside
 //   (124 of 124 on the ring); the zero of 10, 29 lit of 133 (121 of 121). Rough 256 px: the zero of 20, 8
 //   lit of 33 (24 of 24); the zero of 10, 6 lit of 29 (23 of 23).
+// - After the mend (the zero's glyph alone: 01110 10001 10001 10001 10001 10001 01110), ended 6:50:44 PM:
+//   4 passed (4), 0.96 s.
+// - The stored files' pin, tests/page.prebake alone (`npx vitest run --project browser tests/page.prebake`),
+//   with the glyph mended and the files not yet made again, ended 6:51:51 PM: 1 failed | 3 passed (4),
+//   50.59 s; row (a) red by name, "dartboard rough byte mismatch". Then the two files made again by
+//   tools/bake-pictures.ts (ended 6:52:46 PM; of its 40 files only the two dartboards changed).
+// - On the mend's tree (51a9ea03, the join's 6c54a09f under it; these lines alone were added after), one at
+//   a time: tsc exit 0 6:53:11 PM; this file 4 passed (4), 0.89 s, ended 6:53:12 PM; tests/table.dealjoin
+//   5 passed (5), 81.36 s, ended 6:54:35 PM; tests/shop.economy-stress 12 passed (12), 91.54 s, ended
+//   6:56:07 PM; tests/hands.playthrough 6 passed (6), 70.79 s, ended 6:57:19 PM; tests/page.prebake alone
+//   4 passed (4), 74.63 s, ended 6:58:35 PM (software drawing).
+// Never seen red: the pin (no read has had the maker's numbers moved under it).
 import { describe, expect, it } from "vitest";
 import { dartboardTexture } from "../src/scenes/room/dartboard";
 
