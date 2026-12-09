@@ -7,8 +7,9 @@ step a8ca7184af0804c458646462113379e1cef6a21f l_t49_mouthbytes unit tests/pipeli
 step f387fc86254e64357a47420f06934f78202132e2 l_t49_captest unit tests/scene.sal.collar-cap.test.ts tests/scene.sal.rough-cull.test.ts tests/scene.sal.collar.test.ts
 step 544f1c2cb9d5171c5370e9cb7ad49f4a883a8569 l_t49_capmend unit tests/scene.sal.collar-cap.test.ts tests/scene.sal.rough-cull.test.ts tests/scene.sal.collar.test.ts
 step 151b11637792eb41ad386fec65c66255140a4d83 l_t49_capwords unit tests/scene.sal.collar-cap.test.ts tests/scene.sal.rough-cull.test.ts tests/scene.sal.collar.test.ts
+step b8802e5d0a104063ec30605b29b1f86af05ce748 l_t49_glowtsc none
 step 151b11637792eb41ad386fec65c66255140a4d83 l_t49_capseat nights tests/world.hand.skin.seat.test.ts
-while [ ! -f /tmp/bis_run3.done ]; do sleep 5; done
+while [ ! -f /tmp/bis_run4.done ]; do sleep 5; done
 stamp "IN66: the side tree is idle; browser reads from here"
 sleep 10
 step 151b11637792eb41ad386fec65c66255140a4d83 l_t49_capmask browser tests/world.sal.bodymask.test.ts
@@ -16,4 +17,6 @@ sleep 10
 step 151b11637792eb41ad386fec65c66255140a4d83 l_t49_capcollar browser tests/scene.sal.collar.browser.test.ts
 sleep 10
 step 151b11637792eb41ad386fec65c66255140a4d83 l_t49_capfold browser tests/scene.sal.collar-fold-dark.browser.test.ts
+sleep 10
+step b8802e5d0a104063ec30605b29b1f86af05ce748 l_t49_glow browser tests/shop.flareglow.browser.test.ts
 stamp "IN66 ends"
