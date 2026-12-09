@@ -1,0 +1,81 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/rest_points_trial_bars.py",
+ "toolSha256": "b03ed44a50c36901e7438aed171c3ab798dca8d5e1e8251a2dd1241b77b8036b",
+ "how": "THE SIX BARS as the lead wrote them (B4646):\n(1) within 10 mm of the line's middle no edge of rough's skin folds over 90 degrees at rest. READ HERE: the edges counted as\n    fold_at_a_place_his_and_the_heads.py counts them (skin = the first fit.linings.trianglesThatOwnTexels triangles of the head\n    draw; two skin triangles sharing two places; one of them with its middle within --within mm of --at). Bar: 0.\n(2) the pale line's row at or under its bar at the hold and at the smile. Reader: thin_pale_line_px_by_part.py on the trace of\n    the fitted trial's still (gl, 26.3), box 858,530,893,558 at the carried hold and 850,508,890,545 at the page's closed smile;\n    px of skin standing 12 Lum or more over both neighbours, both on the skin. Bar: 4 (shapes.test.mjs, 46638f817).\n(3) no moved point ends farther from his file's nearest point than it began, and none moves over 4.07 mm. READ HERE on every\n    point of the head draw whose rest place differs between the two files. Bars: 0 and 0.\n(4) px differing by more than 8 outside the corner's box: 0 at rest, at the hold and at the smile. Reader:\n    stills_px_differing_outside_a_box.py, standing against trial (gl, 26.3). Bar: 0.\n(5) the mouth's rows at that corner (the hold's pits and the peak's rows of the second mouth's page) no redder than on the\n    standing rough. Reader: gate_on_trial.sh's rows on the fitted trial against the standing pair's.\n(6) the file's bytes inside its limit. READ HERE: the trial's bytes against --bytes-limit (no file the page loads over 10 MB).\nALSO READ HERE, what the change may touch and no more (each must be 0 but the first): the head draw's NORMAL rows that differ\non moved points; NORMAL rows that differ on points NOT moved; the head draw's triangles that differ; shape rows (every target,\nevery attribute) that differ; every other accessor of the file whose bytes differ. numpy, scipy, glbio.py, his_surface.py.",
+ "says": "the standing rough read as its own trial, before a point moves: bar (1) red first",
+ "atMm": [
+  38.0,
+  -90.6,
+  16.2
+ ],
+ "withinMm": 10.0,
+ "his": {
+  "file": "donnie_head_tripo_5b6fceb5.glb",
+  "sha256": "dbde8338161b2ef76e50a7e5f307a5318f1b0a9f79d34a70b9ca32ac0e890e03",
+  "points": 2547792,
+  "triangles": 4995584,
+  "placedBy": {
+   "mmAUnit": 529.262,
+   "rollDeg": -0.089,
+   "yawDeg": -0.041,
+   "originInTheFilesUnits": [
+    -0.0012,
+    0.51888,
+    0.2155
+   ],
+   "irisFrontMm": 6.0
+  }
+ },
+ "standing": {
+  "file": "donnie-head.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd"
+ },
+ "trial": {
+  "file": "donnie-head.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd"
+ },
+ "bar1_noEdgeFoldingOver90AtRest": {
+  "bar": 0,
+  "standing": {
+   "edges": 151,
+   "foldOver60": 19,
+   "foldOver90": 6,
+   "foldOver120": 3,
+   "greatestFoldDeg": 171.9
+  },
+  "trial": {
+   "edges": 151,
+   "foldOver60": 19,
+   "foldOver90": 6,
+   "foldOver120": 3,
+   "greatestFoldDeg": 171.9
+  },
+  "met": false
+ },
+ "bar3_movedPointsAgainstHisSurface": {
+  "pointsMoved": 0,
+  "endFartherFromHisNearestPoint": 0,
+  "moveOverTheBar": 0,
+  "mostMoveMmBar": 4.07,
+  "met": true
+ },
+ "bar6_bytes": {
+  "bytes": 3550244,
+  "standingBytes": 3550244,
+  "limit": 10000000,
+  "met": true
+ },
+ "bars2_4_5": "read on stills and gates by the readers named in how",
+ "whatTheChangeTouched": {
+  "normalRowsThatDifferOnMovedPoints": 0,
+  "normalRowsThatDifferOnPointsNotMoved": 0,
+  "headTrianglesThatDiffer": 0,
+  "shapes": 57,
+  "shapeRowsThatDiffer": 0,
+  "otherAccessorsWhoseBytesDiffer": 0
+ },
+ "checkout": {
+  "commit": "72a19693bf23b6fb155d26d46dd2ad767dedf151",
+  "filesThatDifferFromTheCommit": 0
+ }
+}
