@@ -1,0 +1,34 @@
+
+ RUN  v4.1.12 /tmp/wtJ
+
+stdout | tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Donnie: lips.measured.json is what is read from his head and body files now
+MEASURED Donnie rough donnie.action.sip.1 (head 6d6ee6fb1cdd): lips' step 15; the rim's lowest point 0.5 mm from the lips' point, its nearest 0.5 mm; tilt 53.3 degrees; nearest pad 1.7 mm, the hand's deepest 1.1 mm; build frame, m: lips [0.0019,-0.1587,1.1936], rim's lowest [0.0016,-0.1587,1.194], move [0.0003,0,-0.0004]
+MEASURED Donnie rough donnie.action.sip.2 (head 6d6ee6fb1cdd): lips' step 14; the rim's lowest point 0.5 mm from the lips' point, its nearest 0.5 mm; tilt 53.3 degrees; nearest pad 1.7 mm, the hand's deepest 1.1 mm; build frame, m: lips [0.0019,-0.1587,1.1936], rim's lowest [0.0016,-0.1587,1.194], move [0.0003,0,-0.0004]
+MEASURED Donnie rough donnie.action.sip.3 (head 6d6ee6fb1cdd): lips' step 15; the rim's lowest point 0.5 mm from the lips' point, its nearest 0.5 mm; tilt 53.3 degrees; nearest pad 1.7 mm, the hand's deepest 1.1 mm; build frame, m: lips [0.0019,-0.1587,1.1936], rim's lowest [0.0016,-0.1587,1.194], move [0.0003,0,-0.0004]
+
+stdout | tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Donnie: lips.measured.json is what is read from his head and body files now
+MEASURED Donnie film donnie.action.sip.1 (head db9ba1f1825a): lips' step 15; the rim's lowest point 1.5 mm from the lips' point, its nearest 0.8 mm; tilt 53.3 degrees; nearest pad 1.7 mm, the hand's deepest 1 mm; build frame, m: lips [0.0026,-0.1586,1.1935], rim's lowest [0.0013,-0.1586,1.1943], move [0.0013,0,-0.0008]
+MEASURED Donnie film donnie.action.sip.2 (head db9ba1f1825a): lips' step 14; the rim's lowest point 1.5 mm from the lips' point, its nearest 0.8 mm; tilt 53.3 degrees; nearest pad 1.7 mm, the hand's deepest 1 mm; build frame, m: lips [0.0026,-0.1586,1.1935], rim's lowest [0.0013,-0.1586,1.1943], move [0.0013,0,-0.0008]
+MEASURED Donnie film donnie.action.sip.3 (head db9ba1f1825a): lips' step 17; the rim's lowest point 1.5 mm from the lips' point, its nearest 0.8 mm; tilt 53.3 degrees; nearest pad 1.7 mm, the hand's deepest 1 mm; build frame, m: lips [0.0026,-0.1586,1.1935], rim's lowest [0.0013,-0.1586,1.1943], move [0.0013,0,-0.0008]
+
+ ↓  unit  tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Vince: glass.json is what his two body files give (rows, hand, sha256)
+ ↓  unit  tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Vince: holds.measured.json is what is measured on his files now
+ ↓  unit  tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Vince: lips.measured.json is what is read from his head and body files now
+ ↓  unit  tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Donnie: glass.json is what his two body files give (rows, hand, sha256)
+ ↓  unit  tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Donnie: holds.measured.json is what is measured on his files now
+ ✓  unit  tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Donnie: lips.measured.json is what is read from his head and body files now 1221ms
+ ↓  unit  tests/scene.men.holds.test.ts > a triangle against the glass's solid is read directly, not by its corners > a triangle whose three corners are outside and whose face crosses the glass reads inside by its deepest point
+ ↓  unit  tests/scene.men.holds.test.ts > a triangle against the glass's solid is read directly, not by its corners > on 400 triangles about the glass it is never above the least of 1,326 points across each, and under it by less than 0.6 mm (what the points' spacing leaves)
+ ↓  unit  tests/scene.men.holds.test.ts > the rows are read as Sal's are: carried while grab < step < back of a sip that plays > Vince: every row of his glass.json
+ ↓  unit  tests/scene.men.holds.test.ts > the rows are read as Sal's are: carried while grab < step < back of a sip that plays > Donnie: every row of his glass.json
+ ↓  unit  tests/scene.men.holds.test.ts > when a man is asked whether he carries his glass: in his sip, and on his way home after it (B708, 3) > the way home is one drawn step for each step between grab and back of his longest row, and one more
+ ↓  unit  tests/scene.men.holds.test.ts > when a man is asked whether he carries his glass: in his sip, and on his way home after it (B708, 3) > he is asked through his sip, and for the way home after the start that followed it, whatever has started since
+ ↓  unit  tests/scene.men.holds.test.ts > when a man is asked whether he carries his glass: in his sip, and on his way home after it (B708, 3) > he is asked while the puppet says he homes out of a sip, though the sip has left the starts before him
+ ↓  unit  tests/scene.men.holds.test.ts > how long ago a man's fan was laid down or taken up (B787): the ticks since `fanDown` changed > Vince: 0 on the tick an action of the game lays his fan down, one more each tick, 16 at the most; and the same over a start that takes it up again
+ ↓  unit  tests/scene.men.holds.test.ts > how long ago a man's fan was laid down or taken up (B787): the ticks since `fanDown` changed > Donnie: 0 on the tick an action of the game lays his fan down, one more each tick, 16 at the most; and the same over a start that takes it up again
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 14 skipped (15)
+   Start at  23:32:24
+   Duration  2.83s (transform 1.12s, setup 0ms, import 1.43s, tests 1.22s, environment 0ms)
+

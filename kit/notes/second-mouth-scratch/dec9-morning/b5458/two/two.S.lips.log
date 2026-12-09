@@ -1,0 +1,58 @@
+
+ RUN  v4.1.12 /tmp/wtJ
+
+ ↓  unit  tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Vince: glass.json is what his two body files give (rows, hand, sha256)
+ ↓  unit  tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Vince: holds.measured.json is what is measured on his files now
+ ↓  unit  tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Vince: lips.measured.json is what is read from his head and body files now
+ ↓  unit  tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Donnie: glass.json is what his two body files give (rows, hand, sha256)
+ ↓  unit  tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Donnie: holds.measured.json is what is measured on his files now
+ ×  unit  tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Donnie: lips.measured.json is what is read from his head and body files now 689ms
+   → Donnie rough: expected { …(6) } to deeply equal { …(6) }
+ ↓  unit  tests/scene.men.holds.test.ts > a triangle against the glass's solid is read directly, not by its corners > a triangle whose three corners are outside and whose face crosses the glass reads inside by its deepest point
+ ↓  unit  tests/scene.men.holds.test.ts > a triangle against the glass's solid is read directly, not by its corners > on 400 triangles about the glass it is never above the least of 1,326 points across each, and under it by less than 0.6 mm (what the points' spacing leaves)
+ ↓  unit  tests/scene.men.holds.test.ts > the rows are read as Sal's are: carried while grab < step < back of a sip that plays > Vince: every row of his glass.json
+ ↓  unit  tests/scene.men.holds.test.ts > the rows are read as Sal's are: carried while grab < step < back of a sip that plays > Donnie: every row of his glass.json
+ ↓  unit  tests/scene.men.holds.test.ts > when a man is asked whether he carries his glass: in his sip, and on his way home after it (B708, 3) > the way home is one drawn step for each step between grab and back of his longest row, and one more
+ ↓  unit  tests/scene.men.holds.test.ts > when a man is asked whether he carries his glass: in his sip, and on his way home after it (B708, 3) > he is asked through his sip, and for the way home after the start that followed it, whatever has started since
+ ↓  unit  tests/scene.men.holds.test.ts > when a man is asked whether he carries his glass: in his sip, and on his way home after it (B708, 3) > he is asked while the puppet says he homes out of a sip, though the sip has left the starts before him
+ ↓  unit  tests/scene.men.holds.test.ts > how long ago a man's fan was laid down or taken up (B787): the ticks since `fanDown` changed > Vince: 0 on the tick an action of the game lays his fan down, one more each tick, 16 at the most; and the same over a start that takes it up again
+ ↓  unit  tests/scene.men.holds.test.ts > how long ago a man's fan was laid down or taken up (B787): the ticks since `fanDown` changed > Donnie: 0 on the tick an action of the game lays his fan down, one more each tick, 16 at the most; and the same over a start that takes it up again
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Donnie: lips.measured.json is what is read from his head and body files now
+AssertionError: Donnie rough: expected { …(6) } to deeply equal { …(6) }
+
+- Expected
++ Received
+
+@@ -2,11 +2,11 @@
+    "eyesM": [
+      -0.0006,
+      -0.1116,
+      1.2486,
+    ],
+-   "head": "695d329a66214251ee7bea1022577c12644bd7ce55bb0608359d02f200631653",
++   "head": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+    "lipsAtHomeM": [
+      -0.0006,
+      -0.1273,
+      1.1408,
+    ],
+
+ ❯ tests/scene.men.holds.test.ts:59:51
+     57|       for (const set of SETS) {
+     58|         const now = await measureLips(who, set, rows);
+     59|         expect(onDisk[who][set], `${who} ${set}`).toEqual(JSON.parse(J…
+       |                                                   ^
+     60|         expect(now.head, `${who} ${set}: the head's sha256`).toBe(JSON…
+     61|         for (const [name, a] of Object.entries(now.sips)) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 skipped (15)
+   Start at  23:32:34
+   Duration  1.97s (transform 868ms, setup 0ms, import 1.10s, tests 690ms, environment 0ms)
+

@@ -1,0 +1,11 @@
+start memory 7151 disk 3294 4:32:21 PM
+J tree b8802e5d0a104063ec30605b29b1f86af05ce748 donnie rough 6d6ee6fb film db9ba1f1 lips.measured.json blob d0a74cab 4:32:23 PM
+J lips row:       Tests  1 passed | 14 skipped (15) |  4:32:27 PM
+J differs before the mouth row:  M tests/scene.donnie.mouth-inside.test.ts 
+J columns row: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯ | AssertionError: columns lit under 0.25 of the row's median: 337+4 349+6 363+4 371+4 378+2: expected 20 to be +0 // Object.is equality 4:32:33 PM
+S tree 57f50911acc45875f7f8eefc5b3d2de307e2a9b9 donnie rough 695d329a film 1b847a62 lips.measured.json blob d0a74cab 4:32:33 PM
+S lips row: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯ | AssertionError: Donnie rough: expected { …(6) } to deeply equal { …(6) } 4:32:36 PM
+S differs before the mouth row: 
+S columns row: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯ | AssertionError: columns lit under 0.25 of the row's median: 338+3 351+3 363+4 371+4 378+2: expected 16 to be +0 // Object.is equality 4:32:42 PM
+H tree 708fd2123fe4a05a212e9d5a2f9f4d2c3c24ca4a donnie rough 0ede6f9a film ecafd11e lips.measured.json blob 357330e4 4:32:43 PM
+H lips row: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯ | AssertionError: Donnie rough: expected { …(6) } to deeply equal { …(6) } 4:32:46 PM

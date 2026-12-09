@@ -1,0 +1,69 @@
+Donnie's lips as measureLips reads them now, beside lips.measured.json of the same tree. J b8802e5d, S 57f50911a, H 708fd2123 (the newer head without the piece). 70 keys each.
+J rough keys that differ, now against the file: 0 ; other than the head sha256: 0
+J film keys that differ, now against the file: 0 ; other than the head sha256: 0
+S rough keys that differ, now against the file: 1 ; other than the head sha256: 0
+    /head file 6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a now 695d329a66214251ee7bea1022577c12644bd7ce55bb0608359d02f200631653
+S film keys that differ, now against the file: 1 ; other than the head sha256: 0
+    /head file db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c now 1b847a62d9b9b9ce50b893218debac781aaa76a0521e8597c22513367f866e17
+H rough keys that differ, now against the file: 27 ; other than the head sha256: 26
+    /head file 6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a now 0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd
+    /lipsAtHomeM[0] file -0.0006 now -0.0008
+    /lipsAtHomeM[1] file -0.1273 now -0.1274
+    /lipsAtHomeM[2] file 1.1408 now 1.1409
+    /lipsFromEyesM[0] file 0 now -0.0002
+    /lipsFromEyesM[1] file -0.0157 now -0.0158
+    /lipsFromEyesM[2] file -0.1078 now -0.1077
+    /lipsInHeadMm[0] file -0.7 now -0.9
+    /lipsInHeadMm[1] file -90.7 now -90.5
+    /sips/donnie.action.sip.1/lipsM[0] file 0.0019 now 0.0016
+    /sips/donnie.action.sip.1/lipsM[2] file 1.1936 now 1.1937
+    /sips/donnie.action.sip.1/moveM[0] file 0.0003 now 0
+    /sips/donnie.action.sip.1/moveM[2] file -0.0004 now -0.0003
+    /sips/donnie.action.sip.1/rimLowestToLipsMm file 0.5 now 0.3
+    /sips/donnie.action.sip.1/rimNearestToLipsMm file 0.5 now 0.3
+    /sips/donnie.action.sip.2/lipsM[0] file 0.0019 now 0.0016
+    /sips/donnie.action.sip.2/lipsM[2] file 1.1936 now 1.1937
+    /sips/donnie.action.sip.2/moveM[0] file 0.0003 now 0
+    /sips/donnie.action.sip.2/moveM[2] file -0.0004 now -0.0003
+    /sips/donnie.action.sip.2/rimLowestToLipsMm file 0.5 now 0.3
+    /sips/donnie.action.sip.2/rimNearestToLipsMm file 0.5 now 0.3
+    /sips/donnie.action.sip.3/lipsM[0] file 0.0019 now 0.0016
+    /sips/donnie.action.sip.3/lipsM[2] file 1.1936 now 1.1937
+    /sips/donnie.action.sip.3/moveM[0] file 0.0003 now 0
+    /sips/donnie.action.sip.3/moveM[2] file -0.0004 now -0.0003
+    /sips/donnie.action.sip.3/rimLowestToLipsMm file 0.5 now 0.3
+    /sips/donnie.action.sip.3/rimNearestToLipsMm file 0.5 now 0.3
+H film keys that differ, now against the file: 27 ; other than the head sha256: 26
+    /head file db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c now ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e
+    /lipsAtHomeM[0] file 0.0001 now -0.0014
+    /lipsAtHomeM[1] file -0.1271 now -0.1274
+    /lipsAtHomeM[2] file 1.1408 now 1.1414
+    /lipsFromEyesM[0] file 0.0007 now -0.0008
+    /lipsFromEyesM[1] file -0.0155 now -0.0158
+    /lipsFromEyesM[2] file -0.1078 now -0.1072
+    /lipsInHeadMm[0] file 0 now -1.5
+    /lipsInHeadMm[1] file -90.8 now -90.1
+    /sips/donnie.action.sip.1/lipsM[0] file 0.0026 now 0.001
+    /sips/donnie.action.sip.1/lipsM[2] file 1.1935 now 1.1942
+    /sips/donnie.action.sip.1/moveM[0] file 0.0013 now -0.0003
+    /sips/donnie.action.sip.1/moveM[2] file -0.0008 now -0.0001
+    /sips/donnie.action.sip.1/rimLowestToLipsMm file 1.5 now 0.3
+    /sips/donnie.action.sip.1/rimNearestToLipsMm file 0.8 now 0.3
+    /sips/donnie.action.sip.2/lipsM[0] file 0.0026 now 0.001
+    /sips/donnie.action.sip.2/lipsM[2] file 1.1935 now 1.1942
+    /sips/donnie.action.sip.2/moveM[0] file 0.0013 now -0.0003
+    /sips/donnie.action.sip.2/moveM[2] file -0.0008 now -0.0001
+    /sips/donnie.action.sip.2/rimLowestToLipsMm file 1.5 now 0.3
+    /sips/donnie.action.sip.2/rimNearestToLipsMm file 0.8 now 0.3
+    /sips/donnie.action.sip.3/lipsM[0] file 0.0026 now 0.001
+    /sips/donnie.action.sip.3/lipsM[2] file 1.1935 now 1.1942
+    /sips/donnie.action.sip.3/moveM[0] file 0.0013 now -0.0003
+    /sips/donnie.action.sip.3/moveM[2] file -0.0008 now -0.0001
+    /sips/donnie.action.sip.3/rimLowestToLipsMm file 1.5 now 0.3
+    /sips/donnie.action.sip.3/rimNearestToLipsMm file 0.8 now 0.3
+now J against now S rough : numbers that differ 0
+now J against now H rough : numbers that differ 26
+now H against now S rough : numbers that differ 26
+now J against now S film : numbers that differ 0
+now J against now H film : numbers that differ 26
+now H against now S film : numbers that differ 26
