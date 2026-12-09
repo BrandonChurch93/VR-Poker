@@ -1,0 +1,54 @@
+{
+  "sheet_id": "m388",
+  "sheet_path": "sheets/faces_owner_nine/sal_laugh_sheet_b4824.png",
+  "sheet_commit": "60a1650695a639a08197d0d2e43e96a2c71b03eb",
+  "sheet_sha256": "2b9e269e150863650f1ecaf36109df3eb40d6d651e45cf7a6daec2b2561cb1bc",
+  "closed_by": "B4884 (1)",
+  "status": "NOT CARRIED; landed kind a1 stays",
+  "readers": {
+    "tz4": {
+      "file": "tz4_m388.txt",
+      "bytes": 96301,
+      "sha256_prefix": "c8f47738435e1fa5",
+      "null_R09": "TIED",
+      "overall_1to1": "CANNOT TELL (all 16 non-null rows)",
+      "overall_enlarged": "CANNOT TELL (all 16 non-null rows; lower-teeth area orders earlier > halfway > a1 on 8/8 close rows, upper-teeth area orders exact reverse)",
+      "choices_by_place": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      },
+      "choices_by_kind": {
+        "a1": 0,
+        "earlier": 0,
+        "halfway": 0
+      },
+      "seat_rows": "CANNOT TELL (8/8)"
+    },
+    "ty8": {
+      "file": "ty8_m388.txt",
+      "bytes": 135414,
+      "sha256_prefix": "b747a7803ef808ad",
+      "null_R09": "TIED",
+      "overall_1to1": "CANNOT TELL (all 16 non-null rows)",
+      "overall_enlarged": "earlier > halfway > a1 on 8/8 close rows at 4x only, set by lower teeth (notes upper teeth reverse); seat 8/8 CANNOT TELL",
+      "choices_by_place": {
+        "A": 1,
+        "B": 6,
+        "C": 1
+      },
+      "choices_by_kind": {
+        "a1": 0,
+        "earlier": 8,
+        "halfway": 0
+      },
+      "outside_rows_earlier": {
+        "earlier": 2,
+        "a1": 0,
+        "halfway": 0,
+        "CANNOT_TELL": 3
+      },
+      "seat_rows": "CANNOT TELL (8/8)"
+    }
+  }
+}
