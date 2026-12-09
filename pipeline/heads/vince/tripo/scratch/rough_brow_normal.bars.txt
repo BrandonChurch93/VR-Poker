@@ -34,11 +34,12 @@ THE MEASURE (fixed here; the same for every file it is read on).
   SHARE = D(ON) - D(OFF): what the normal picture adds to the patch's paleness by this measure.
 
 WHAT THE ONE TRIAL CHANGES, AND NOTHING ELSE. In the rough file's normal picture (a PNG; its texels are written as
-  they are), the texels of the patch's triangles with the tool's rim: each texel's tilt is eased toward the flat
+  they are), the texels of the head's triangles that have at least one corner in the box (the EASED triangles: the
+  patch's 429 and those that cross the box's sides), with the tool's rim: each texel's tilt is eased toward the flat
   texel: its x and y (off 127.5, over 127.5) are multiplied by (1 - 0.70 w) and its z set so the length is 1.
-  w is 0 at the box's sides and rises by a smooth step (3t^2 - 2t^3) to 1 at 0.0080 inside the nearest of the
-  box's five sides (x both, y both, z back), read at each point and carried over each triangle by its three corners;
-  a rim texel takes its triangle's w carried outward, held to 0..1. No point, no normal or tangent of a point, no
+  w is 0 at a point on or outside the box's sides and rises by a smooth step (3t^2 - 2t^3) to 1 at 0.0080 inside
+  the nearest of the box's five sides (x both, y both, z back), read at each point and carried over each triangle
+  by its three corners; a rim texel takes its triangle's w carried outward, held to 0..1. No point, no normal or tangent of a point, no
   other picture, no other material entry, no node changes. Film's file is not touched: film stays blob 72111dd2,
   9,989,532 B (spare 10,468 B), no byte added. One step, one strength (0.70); there is no second form.
 
@@ -48,10 +49,11 @@ B0  THE CAUSE, read on pair n before anything is made: SHARE at seat1 1280 x 720
     picture's by this measure) and this trial is closed unmade.
 B1  THE LOOK, seat1 1280 x 720: D(TRIAL) - D(OFF) is at most 0.50 of SHARE.
 B2  NOTHING ELSE IN THE FILE: against pair n's rough file, every accessor's bytes and every picture but the normal
-    picture are the same byte for byte; in the normal picture 0 texels differ outside the patch's texels (rim
-    counted in); the JSON differs in the pictures' byte counts and offsets alone.
-B3  NOTHING ELSE ON THE STILL, seat1 1280 x 720: px that are not of the patch and not within 3 px of a patch px
-    (before the leaving-out of edge px) and differ from ON's still by more than 2 in any channel: 0.
+    picture are the same byte for byte; in the normal picture 0 texels differ outside the eased triangles' texels
+    (rim counted in); the JSON differs in the pictures' byte counts and offsets alone.
+B3  NOTHING ELSE ON THE STILL, seat1 1280 x 720: px that are neither of the patch nor of the ring and not within
+    3 px of a px of either (before the leaving-out of edge px) and differ from ON's still by more than 2 in any
+    channel: 0. (The ring holds the triangles that cross the box's sides, where w runs down to 0.)
 B4  NO NEW RED: scratch/rr_dec8b/gate5.sh, alone, with pair n's film and the trial's rough, names no red row that
     pair n's gate on the same tree does not name (its 13 reds: gate.pair_n.c697548f.reds.txt). The rows red on
     pair n stay red by name; this trial is not their mend.
@@ -70,3 +72,8 @@ ORDER (rule (e)): this file; the tool (one commit); its print on pair n's file, 
   is MET, the make on its own branch agent/head-vince-rough-brow-normal under
   pipeline/heads/vince/tripo/trials/rough_brow_normal/; the gate alone; the sheet. Nothing is placed in
   public/assets/men/ or tripo/built/ before the gate's rows and the readers' answers are with the lead (rule (i)).
+
+AMENDED ONCE, before any tool, print, still or number of this trial exists (the commit after the bars' first): the
+  eased texels are those of every head triangle with a corner in the box, not of the patch's 429 alone, so that w
+  runs to 0 across the triangles that cross the box's sides and the box has no edge of its own; B2 and B3 follow
+  that wording. The measure, the strength, the ramp, B0, B1, B4 and B5 are as first written.
