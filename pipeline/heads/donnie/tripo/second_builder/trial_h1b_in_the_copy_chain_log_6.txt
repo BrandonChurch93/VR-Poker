@@ -1,0 +1,19 @@
+chain 6 steps page,page2,aim,shade,nose tiers film rough film 23ceac88 rough 5f3c108b 16:45:50
+reread_eye_page film exit 0: 5 lines exit 0 of 5 16:46:05
+four jsons laid film exit 0 16:46:05
+reread_eye_page rough exit 0: 10 lines exit 0 of 10 16:46:21
+four jsons laid rough exit 0 16:46:21
+reread_eye_page2 film exit 0: 7 lines exit 0 of 7 16:46:43
+reread_eye_page2 rough exit 0: 14 lines exit 0 of 14 16:47:05
+eye_aim film exit 0 16:47:05
+reread_eye_aim film exit 0 16:47:06
+eye_aim rough exit 0 16:47:06
+reread_eye_aim rough exit 0 16:47:06
+reread_shade_under_the_roll film exit 0 16:47:06
+reread_shade_under_the_roll rough exit 0 16:47:07
+reread_eye_page2 both exit 0 16:47:08
+chain 6 done 16:47:08
+chain 6 steps aim tiers rough film 23ceac88 rough 5f3c108b 17:05:11
+eye_aim rough exit 0, NaN in it: 0 17:05:12
+reread_eye_aim rough exit 0 17:05:12
+chain 6 done 17:05:12
