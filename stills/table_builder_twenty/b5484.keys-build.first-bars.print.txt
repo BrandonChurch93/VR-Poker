@@ -1,0 +1,84 @@
+THE KEYS' ONE SCRATCH BUILD: THE FIRST BARS, as read (the lead's B5470 (1), B5482 (1), B5484).
+table_builder_twenty, Dec 9, 2026. Headset: UNKNOWN. Every run alone on the machine, one at a time.
+Branch agent/blender-table-trial-keysend (a scratch trial, named to no one), over b9900872ba2a90b99eda6d3fe15d7028958f4c46:
+  TEST   342a5d5956173b6bc2df203035dac6f361b09619  red 3 failed of 3 (53.47 s)
+  TEST 2 0f22bc1a286bee7a72d7eb3c49c597675f9e49f0  red 3 failed of 3 (54.62 s). WHY A SECOND: the first form read
+         "at rest" as on the table, in no hand, on no way AND no step that tick, which is one tick later than the
+         42 ticks of the words (the stake's own way: on a way from 98,721, at rest from 98,763). The second reads
+         rest by state alone. No bar's number is changed. Said plainly: this is a change to a row after a build's
+         try had run against it (the try was taken out of the tree and the changed row seen red on the old code).
+  MEND   cae444a21db8e75cea4fe5829c2e4189136ed31a  the row 3 passed of 3 (54.28 s); tsc 0; new WeakMap 4.
+         src/scenes/table/keysend.ts (new), handsteps.ts (kind "keys", his action "take the keys"), index.ts.
+
+THE ONE TICK (B5484 (4)), MEASURED from the print keys2.e7f5dc47 of the words' probe: the happening carries its own
+tick field, {"kind":"keys_staked","tick":50120} and {"kind":"keys_won","tick":53709}, and is in world.game.happenings
+on the step after which world.tick reads 50,121 and 53,710. The words file wrote the happening's own tick; the row
+reads world.tick on the step that shows it. One number each, one tick apart, the same step. The row's bars count
+from the tick shown (world.tick), as K2 words it ("the tick after keys_won is shown").
+
+THE ROW (MEASURED on cae444a2, the world alone, the test's ticks):
+K1 MET  seed 5: at the night's last tick 97,740 the keys at (-390.0, 744.0, 200.0) mm, owner You, no spot: the
+        same row as before the stake. Nights with a thing on the home: 0 of this 1.
+K2 MET  on a way from 53,711 (keys_won shown 53,710); at rest 53,753 (the bar: by 53,753).
+K7 MET  won: 42 steps, the largest 20.62 mm, the last 0.25 mm. Lost, after the let go: 10 steps, the largest
+        44.82 mm, the last 2.36 mm.
+K3 MET  seed 3: at the night's last tick 102,170 at (-153.6, 744.0, -363.0) mm, on the table, in no hand, owner Sal;
+        111.0 mm from the dealer's money's place, 394.1 mm from the middle.
+K4 MET  the world's place first off the middle 101,549 (the grab mark 101,549); at rest 101,586 (the action's last
+        tick 101,592).
+B5466's two, read with a giver made from the puppet's own marks and right hand (NOT the built Sal): drawn first off
+        the middle 101,552; ticks from the touch to the let go 30, drawn riding 30; riding steps longer than the
+        hold's own 0. NAMED, the men's: the largest riding step 240.56 mm in one tick (the puppet's own hand's
+        step); the hold 96.9 mm from the keys at the touch.
+K9 MET as first worded (taken up 100 ticks after the stake, held: on keys_won sent nowhere, owner You). By B5484 (2)
+        this row is to be rewritten as the refusal's row; not done yet.
+
+K8 NOT MET ON SEED 5 BY ITS WORDS. Tool zz_worldsha2 (the world alone, whole nights; sha256 of every happening, of
+the table's told things, and thing by thing of every tick's row), 0f22bc1a against cae444a2:
+  seed     ticks    happenings (sha the same?)   things differing of all   told things, line / trial
+  1        100,694  1,404  the same              0 of 192                  2,429 / 2,429
+  2         71,632  1,009  the same              0 of 172                  1,668 / 1,668
+  1987     122,309  1,740  the same              0 of 257                  3,262 / 3,262
+  3        102,170  1,404  the same              1 of 197 (the keys)       2,618 / 2,619
+  5         97,740  1,443  the same              66 of 172                 2,511 / 2,509
+  (seeds 2 and 1987 of the line: the run on b9900872 of earlier today, the same three sha256; seeds 1, 3, 5: 0f22bc1a.)
+Seed 5's 66 (tool zz_worldfirst, the running sha thing by thing every 10 ticks): the keys first differ in the span
+ending 53,720; the other 65 are 60 stacks and 5 cards; the first of them stack.You.14 in the span ending 54,200
+(490 ticks after keys_won), the last card.38/43/51 at 96,450; every one of the 65 is in the air (on a way) in its
+first differing span, 4.6 to 99.7 mm from the line's place then. NOT READ: why (my reckoning, not measured: on
+the line the keys lie at the middle for 47,577 ticks and the ways and places of later pots are laid round them).
+The happenings are the same to the byte on all five seeds.
+
+K5 seed 5 (tool zz_wadnight, as drawn, the three men built, 312.88 s): rows naming the keys WITH THE KEYS AT THE
+MIDDLE after their rest tick 53,753: 0 (the line, read on e7f5dc47: 50). Printed beside, not this bar's: 3 rows
+before keys_won with the keys staked at the middle (Donnie's call, first drawn moving 50,232; 3.99, 3.98, 3.83 mm;
+the line has the same three among its 50); 2 rows naming the keys AT HOME (the pot pushed by Sal, first drawn moving
+88,005, stack.Vince.33 and stack.You.19, each deepest in the ashtray 14.81 and 10.50 mm; depth in the keys not
+printed by the tool); the line's night has 0 rows naming the keys at home on this seed.
+Whole night, line / trial: Bar 1 168 / 147 wads; Bar 2 188 / 163 wads in 79 / 59 pushes; over 2.0 mm 184 / 161.
+NOT READ YET: K5 on seed 3; K6; K10 (the group, the joiner's three); K11.
+
+THE BUILT SAL (his scene's second builder's one mail, 4:54 PM, STATED, NOT CAST): S1 to S6 yes; the hold is
+body.holds.R; his palm does NOT reach the pot's middle: 65.6 mm short by sum at a 25 degree lean (35.6 mm outside
+the 30 mm), nearest clip 152.3 mm; at (0, 744, -70) mm the sum is inside 30 mm. He holds the 30 mm bar (his A1) in
+his part's row; his giver answers moves stamped seat "Sal" (the build stamps the dealer, "Sal" on these nights); his
+hold's way in and home no more than 60 mm a tick (his A3). Nothing built by him yet. The keys' place at the stake
+is the lead's to rule.
+
+THE POT'S STACKS AND THE PLAYER'S HAND (B5484 (3)), BY THE CODE AND THE WORDS; the one probe NOT RUN YET:
+- src/scenes/table/money.ts lines 251 to 258 (toPot) and 262 to 274 (takeWhereItLies): a piece that becomes the
+  pot's has owner null, spot "pot".
+- src/hands/table-port.ts lines 216 to 230 (grabbableBy): every free thing is listed (isFree: of a known kind, in
+  no hand, on the table, floor or in the air, on no way), and a thing on a way in the air; no line leaves out the
+  pot's. src/hands/system.ts lines 150 and 431: only a thing whose owner is Donnie, Vince or Sal is refused.
+- src/scenes/table/queries.ts lines 222 to 241 (hold): refused only if away, on a man, or being taken.
+  So by the code a pot stack at rest can be taken up by the player's hand during a hand. SEEN on the keys' probe
+  (seed 3): two pot stacks listed to his hand nearer than the keys at the middle.
+- The script, script/VR Poker - Script.md lines 670 to 676, block "B9 Hands off the money": "The money always goes
+  back where it was, so the game cannot be broken. The fun is in getting caught." and B9.01 "You take money out of
+  the pot | Sal to you | Hey, hey! Hands out of the pot." (B9.04 2nd time, B9.05 and B9.06 3rd time).
+- The kit, kit/02-SUBJECT.md line 153: "Takes money from the pot or from a man's pile. The man takes it back | B9".
+- src/talk/triggers.ts line 355: row B9.m01 on the fact "money.take.pot"; rg "money.take" under src: 3 lines, all
+  under src/talk (facts.ts 56, triggers.ts 355, list.ts 37): no code outside the talk raises it.
+  So the kit and the script are NOT silent: the player's hand in the pot is a written moment, and the money goes
+  back. NOT READ: whether anything puts a taken pot stack back today.

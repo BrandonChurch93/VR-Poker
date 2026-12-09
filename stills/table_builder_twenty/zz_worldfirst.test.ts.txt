@@ -1,0 +1,37 @@
+// A reading tool of table_builder_twenty's, no bar: the world alone, a whole night of ZZ_SEED: for every thing,
+// on every tick, one line "tick id sha-of-row" is folded into a running sha256 per thing, and the running value
+// is written every ZZ_EVERY ticks to ZZ_OUT, so that two trees' files show the first span in which a thing differs.
+import { createHash, type Hash } from "node:crypto";
+import { writeFileSync } from "node:fs";
+import { it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import type { Thing } from "../src/core/world";
+import { readTheList } from "../src/sound/testing/listread";
+
+it("worldfirst", { timeout: 900_000 }, async () => {
+  await readTheList();
+  const seed = Number(process.env.ZZ_SEED ?? 5), every = Number(process.env.ZZ_EVERY ?? 50);
+  const n = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+  const world = n.engine.world;
+  const each = new Map<string, Hash>();
+  const f = new Float64Array(7);
+  const bytes = new Uint8Array(f.buffer);
+  const out: string[] = [];
+  for (let i = 0; i < 400000 && !world.game.over; i++) {
+    n.engine.step(1);
+    for (const t of world.things.list as Thing[]) {
+      if (!t) continue;
+      f[0] = t.p[0]; f[1] = t.p[1]; f[2] = t.p[2]; f[3] = t.q[0]; f[4] = t.q[1]; f[5] = t.q[2]; f[6] = t.q[3];
+      let h = each.get(t.id);
+      if (!h) { h = createHash("sha256"); each.set(t.id, h); }
+      h.update(`${t.where}|${String(t.heldBy)}|${String(t.owner)}|`);
+      h.update(bytes);
+    }
+    if (world.tick % every === 0) for (const t of world.things.list as Thing[]) {
+      if (!t) continue;
+      out.push(`${world.tick} ${t.id} ${each.get(t.id)!.copy().digest("hex").slice(0, 16)} ${t.where} ${(t.p[0] * 1000).toFixed(1)},${(t.p[1] * 1000).toFixed(1)},${(t.p[2] * 1000).toFixed(1)}`);
+    }
+  }
+  writeFileSync(String(process.env.ZZ_OUT), out.join("\n") + "\n");
+  console.log(`WORLDFIRST seed ${seed}: ${world.tick} ticks, ${each.size} things, ${out.length} lines`);
+});

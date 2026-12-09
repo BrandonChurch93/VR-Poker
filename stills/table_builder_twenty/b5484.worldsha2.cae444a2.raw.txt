@@ -1,0 +1,18 @@
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_worldsha2.test.ts > worldsha2
+WORLDSHA2 seed 1: 100694 ticks, over true; happenings 1404, sha256 9ba8bef64bed424f3cb41a674b4146b81557768695cca8e3d507703363956edb; told things 2429, sha256 784a463fcfc7f8a9bc86fbe09b8ebb49e65a153c8ba40d55fe7e59a66fd29131; thing rows 17390168, sha256 ba5de3bc37d13068de7e93f4a489a2ff18bcd514b367f5734e2f9522e4a354b0; things 192
+WORLDSHA2 seed 2: 71632 ticks, over true; happenings 1009, sha256 645a8ea21a7e693adfbbcf520b8cae4cdebc6554737713f28d2990256257223a; told things 1668, sha256 f56fdbc5b3bbdcf8845dd995b3087b6d45cee163c0e1e80cee5c539d74980819; thing rows 10666704, sha256 7588f4d7aecec332125c3863cc099940ebd6bfd7184e325be3f356c65df4158a; things 172
+WORLDSHA2 seed 1987: 122309 ticks, over true; happenings 1740, sha256 6ad62b7ec519512af0248cdc7a4f173ed59e244dd3fa7d814dd17a7bd3a9103c; told things 3262, sha256 f42fa55b91dfc095d90f25c76c1f41b8e49be2cc5b6221b2156c611bdfc1ef39; thing rows 23604023, sha256 caf097f49167166f4836b24447359a32a3a4dace0d2f52216f552fa5a2aca7ed; things 257
+WORLDSHA2 seed 3: 102170 ticks, over true; happenings 1404, sha256 10c15f02730c43e308bfb13c4b84af6219582d3242cc099666260fa8f311a84d; told things 2619, sha256 b3d95b51a6cb8ffb1d0c49a2cfd90709f8cda93db57512723177b85cf6706a5d; thing rows 16835870, sha256 b90db5c31481daa08641837ca460ffd49141d68790b35cdae9c8a6e65c9a4247; things 197
+WORLDSHA2 seed 5: 97740 ticks, over true; happenings 1443, sha256 d35d696d968cd310d2cb8aa3ad332cf4ecad7ffcc55f3ce2b487f4ae719f8632; told things 2509, sha256 d3dbc86f72f85d5227b8f0e6fb0472111a90cd71de308b62cb24d4cf446c324a; thing rows 15233185, sha256 25dca23d353913ba8c32577c27e43372fdfe5ca30eab8f4c7136a53baea81bc6; things 172
+
+ ✓ |unit| tests/zz_worldsha2.test.ts (1 test) 182185ms
+   ✓ worldsha2  182183ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  23:45:09
+   Duration  184.52s (transform 1.66s, setup 0ms, import 2.13s, tests 182.18s, environment 0ms)
+

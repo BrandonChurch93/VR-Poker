@@ -1,0 +1,44 @@
+// A reading tool of table_builder_twenty's, no bar: the world alone, whole nights of ZZ_SEEDS: the sha256 of
+// every happening in order, of the table's told things, of every thing's row on every tick (id, where, holder,
+// owner, place, turn), and the same sha256 thing by thing, written to ZZ_OUT.<seed>.txt for a diff of two trees.
+import { createHash, type Hash } from "node:crypto";
+import { writeFileSync } from "node:fs";
+import { it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import type { Thing } from "../src/core/world";
+import { readTheList } from "../src/sound/testing/listread";
+
+it("worldsha2", { timeout: 900_000 }, async () => {
+  await readTheList();
+  for (const seed of String(process.env.ZZ_SEEDS ?? "1,2").split(",").map(Number)) {
+    const n = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+    const world = n.engine.world;
+    const hap = createHash("sha256"), things = createHash("sha256"), told = createHash("sha256");
+    const each = new Map<string, { h: Hash; rows: number }>();
+    let ticks = 0, haps = 0, rows = 0, tolds = 0;
+    const f = new Float64Array(7);
+    const bytes = new Uint8Array(f.buffer);
+    for (let i = 0; i < 400000 && !world.game.over; i++) {
+      n.engine.step(1);
+      ticks++;
+      for (const h of world.game.happenings) { hap.update(JSON.stringify(h)); hap.update("\n"); haps++; }
+      for (const h of (world.things as unknown as { happened?: unknown[] }).happened ?? []) { told.update(`${world.tick} ${JSON.stringify(h)}\n`); tolds++; }
+      for (const t of world.things.list as Thing[]) {
+        if (!t) continue;
+        f[0] = t.p[0]; f[1] = t.p[1]; f[2] = t.p[2]; f[3] = t.q[0]; f[4] = t.q[1]; f[5] = t.q[2]; f[6] = t.q[3];
+        const head = `${t.id}|${t.where}|${String(t.heldBy)}|${String(t.owner)}|`;
+        things.update(head);
+        things.update(bytes);
+        let e = each.get(t.id);
+        if (!e) { e = { h: createHash("sha256"), rows: 0 }; each.set(t.id, e); }
+        e.h.update(`${world.tick}|${head}`);
+        e.h.update(bytes);
+        e.rows++;
+        rows++;
+      }
+    }
+    const lines = [...each.entries()].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([id, e]) => `${id} ${e.rows} ${e.h.digest("hex")}`);
+    if (process.env.ZZ_OUT) writeFileSync(`${process.env.ZZ_OUT}.${seed}.txt`, lines.join("\n") + "\n");
+    console.log(`WORLDSHA2 seed ${seed}: ${ticks} ticks, over ${world.game.over}; happenings ${haps}, sha256 ${hap.digest("hex")}; told things ${tolds}, sha256 ${told.digest("hex")}; thing rows ${rows}, sha256 ${things.digest("hex")}; things ${each.size}`);
+  }
+});
