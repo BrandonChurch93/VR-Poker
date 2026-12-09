@@ -1,0 +1,5 @@
+fitted_record film exit 0, leaves 20 differ 6 of them sha256, checkout, says, bytes or file 6 others 0
+fitted_record rough exit 0, leaves 20 differ 4 of them sha256, checkout, says, bytes or file 4 others 0
+hold_opening_by_points exit 0, leaves 346 differ 72 of them sha256, checkout, says, bytes or file 16 others 56
+corner_slit_by_points exit 1 /dev/shm/f/h2.fs1.n.film.glb: the skin edge on the piece is not one plain loop 
+lip_foot_by_points exit 0, leaves 101 differ 5 of them sha256, checkout, says, bytes or file 5 others 0
