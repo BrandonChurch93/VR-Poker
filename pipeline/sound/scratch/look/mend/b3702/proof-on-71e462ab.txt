@@ -1,0 +1,7 @@
+tsc exit 0 in 5 s
+page.defer-load: vitest exit 0, 7:33:43 AM to 7:33:46 AM MT, 3 s |  Test Files 1 passed (1); Tests 10 passed (10); Duration 1.98s (transform 584ms, setup 0ms, import 722ms, tests 1.05s, environment 0ms); unhandled: 0
+table.dealjoin: vitest exit 0, 7:36:11 AM to 7:37:34 AM MT, 83 s |  Test Files 1 passed (1); Tests 5 passed (5); Duration 81.74s (transform 1.83s, setup 0ms, import 2.32s, tests 79.10s, environment 0ms); unhandled: 0 | free 5617 MiB
+shop.economy-stress: vitest exit 0, 7:37:34 AM to 7:39:06 AM MT, 92 s |  Test Files 1 passed (1); Tests 12 passed (12); Duration 90.81s (transform 1.99s, setup 0ms, import 2.55s, tests 88.07s, environment 0ms); unhandled: 0 | free 5617 MiB
+hands.playthrough: vitest exit 0, 7:39:06 AM to 7:40:18 AM MT, 72 s |  Test Files 1 passed (1); Tests 6 passed (6); Duration 71.01s (transform 2.06s, setup 0ms, import 2.59s, tests 68.23s, environment 0ms); unhandled: 0 | free 5617 MiB
+my eight: vitest exit 0, 7:40:18 AM to 7:40:52 AM MT, 34 s |  Test Files 8 passed (8); Tests 119 passed (119); Duration 32.74s (transform 3.23s, setup 0ms, import 30.27s, tests 11.39s, environment 1ms); unhandled: 0
+played.mjs --check exit 0

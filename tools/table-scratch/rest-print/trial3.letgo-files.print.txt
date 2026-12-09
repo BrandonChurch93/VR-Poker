@@ -1,0 +1,104 @@
+ ✓  unit  tests/table.letgo.test.ts (37 tests) 22003ms
+     ✓ the five things are on the table at the start of a night, each with a home  485ms
+     ✓ THE BAR, the roll: 120 let-goes; each ends at rest on the felt, at its home or clear of every kept place; no step over 60 mm a tick; no standing thing touched  2092ms
+     ✓ THE BAR, the keys: 120 let-goes; each ends at rest on the felt, at its home or clear of every kept place; no step over 60 mm a tick; no standing thing touched  1515ms
+     ✓ THE BAR, the house card: 120 let-goes; each ends at rest on the felt, at its home or clear of every kept place; no step over 60 mm a tick; no standing thing touched  1329ms
+     ✓ the house card let go beside and behind the three men: 24 let-goes; the same bar, and it is inside no man and no wall at any tick  333ms
+     ✓ THE BAR, the ranking card: 120 let-goes; each ends at rest on the felt, at its home or clear of every kept place; no step over 60 mm a tick; no standing thing touched  1333ms
+     ✓ THE BAR, the player's glass: 120 let-goes; each ends at rest on the felt, at its home or clear of every kept place; no step over 60 mm a tick; no standing thing touched; never over 15 degrees
+     ✓ the fall's own rule works out the thing's reach once a fall while it does not turn: the keys let go at those six places from a still hand, a hand 5 mm a tick down, 5 mm a tick toward the midd
+     ✓ a tick played ahead on which the thing can meet nothing is not stepped by the engine: of the ticks played ahead for the keys let go at those six places from a still hand, a hand 5 mm a tick d
+     ✓ the keys' 24 let-goes end the same with the in-air sums off and on: where the keys are, asleep or not, on what, and by which rule, number for number  971ms
+     ✓ a tick the in-air sums take is the engine's tick to the last bit, and a tick they do not take is left untouched: the keys, the roll and the house card at 6,000 places over the table with spee
+     ✓ a falling piece of a fall played ahead walks the standing things near it for an edge, not all of them: the keys let go from a still hand, from a hand 5 mm a tick down and from a hand 20 mm a 
+     ✓ the pile's rule works out a lying thing's turn only where the place is no farther from its middle than its corner: the keys let go from a hand 5 mm and 20 mm a tick toward the middle at those
+     ✓ a lying box's outline holds a place or not as the turn worked out says, at every place asked: seven kinds of box at 41 turns, over a grid of 5 mm about each and at its four corners, a hair in
+     ✓ a fall stepped alone comes out the same, tick for tick and to the last bit, read from the things near as from the whole list: the keys, a die, the player's glass, a card and the house card dr
+     ✓ a search works out the distance of no more cells than the square that holds the circle from the asked place to the place it gives, a cell wider on each side  538ms
+     ✓ a cell that lies well in a thing is found taken with no gap between two outlines worked out: over those searches, by kind, the gaps worked out are fewer than half the cells asked  436ms
+     ✓ every one of those searches gives the place the whole grid laid out and put in order gives, to the last bit, or none where it gives none  3174ms
+ ✓  unit  tests/table.steady-alloc.test.ts (22 tests) 28958ms
+     ✓ night.first of seed 2, while the night is made: warmFreePlace runs, and Math.hypot makes 0 bytes under it  1707ms
+     ✓ night.first of seed 2, 7200 ticks: changedSince is called, makes 0 arrays, 0 objects and 0 pushes, and under 7.3 MB; stepLetGoRest makes under 8.3 MB  4097ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: freeBesideStanding makes at most 4 empty lists a call, and under 1.36 MB in its own frame  1536ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: footprintOf makes at most 8 lists with something in them a call, and under 8.1 MB in its own frame and in the walks i
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: the frames a number of hyp2 comes back in (hyp2, segDist, gapBetween, depthBetween, shortOfGap) make under 2.56 MB  1
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: lack asks hyp2 at most 4.9 times a call where it is written  1369ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: farthestCorner asks hyp2 0 times where it is written  963ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: lack asks footprintOf 0 times for the laid thing's outline  1342ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: gapBetween asks segDist 0 times where it is written  1119ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: what letGoShortAt gives back asks reachOf at most once for each call of letGoShortAt  1159ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: what letGoShortAt gives back asks groundAt 0 times  1121ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: what letGoShortAt gives back starts no walk with for...of and asks hyp2 at most 6.4 times a place  1210ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: hullOf writes no list and no push, and makes under 1.56 MB in its own frame and in all it starts  1385ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: standingFor makes at most 4 objects a call, none for a thing it reads, and under 0.65 MB in its own frame  1268ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: blockersOf asks blocker for no fixed place (under 21 askings a call), and blocker makes under 0.08 MB under it  1275m
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: laid makes no object and no list at a place where it is written, and under 0.72 MB in its own frame  1249ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: lack makes no list and starts no walk with for...of at a place, and makes under 0.28 MB in its own frame  1263ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: the function letGoShortAt gives back makes no list at a place, asks hyp2 at most 2.2 times a place, and makes under 0
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: blockersOf makes at most 2 lists and objects a call where it is written, starts no walk with for...of, and makes unde
+     ✓ night.first of seed 2, from the night's start to the end of one pass of the warm calls, in a process of its own: the engine makes lack fast and throws that fast code away 0 times  1648ms
+ ✓  unit  tests/table.restahead.test.ts (3 tests) 2147ms
+     ✓ 60 let-goes of the keys, the roll, the house card and a stack: the answer is where the real table brings the thing to rest, to 0.01 mm, flown or taken by a way, and asking writes nothing  210
+ ✓  unit  tests/table.refusedhome.test.ts (9 tests) 1223ms
+     ✓ the keys, staked while he has money: left past the line until the game refuses it, then home, no step over 60 mm, through no standing thing, nothing else moved  675ms
+ ✓  unit  tests/table.restcast.test.ts (7 tests) 10007ms
+     ✓ picture T at rest: none of the five kinds is a draw of the lamp's pass, each says its shadow is the caster's, and the caster holds every triangle of every one  1370ms
+     ✓ with the five asked off (?tableRestInCaster=none) the lamp's pass is 5 draws more: the count before the change  1623ms
+     ✓ every corner of every one of the five kinds is in the caster where the thing lies  868ms
+     ✓ one of a kind in a hand: the kind's shape casts by itself, one draw more, and is out of the caster; let lie again, it is back  868ms
+     ✓ a stack the world moves is out of the caster from its first moving tick to the tick it sleeps, and is in it again where it came to lie  1066ms
+     ✓ a thing put somewhere else while it sleeps is written again where it lies, and a frame with nothing changed writes nothing  1116ms
+     ✓ film: no caster is built and the five kinds cast by themselves  3094ms
+ ✓  unit  tests/table.letgorule.test.ts (4 tests) 575ms
+     ✓ the keys let go with no speed where the hands' row lets them go: they go home, and the result names the rule and the die that stands within their circle; the table itself says the same  380ms
+     ✓ a thing that meets a man's post and the table's side in one piece of its way is said hit on the man: an extinguisher thrown level from before the chest at 9 m/s, and a boombox at 6 m/s, each 
+     ✓ by parts: thrown from before the chest along the line to his head at 6, 9 and 14 m/s both reach his post with a hit row on Vince of the throw's own speed to within a tenth; thrown level at 2 
+     ✓ upright (his head over his seat's axis at 1.346 m): an extinguisher and a boombox thrown level at the ball's middle at 9 m/s are stopped with a hit row on Vince at the ball's radius and their
+     ✓ leaning (his head 0.296 m before his seat's axis at 1.283 m): the same two are stopped at the ball's radius and their own, within 10 mm, on the thrower's side: NOT MET (B2925) 106ms
+     ✓ upright (over his seat's axis at 1.346 m): a boombox, a camera and a roll of quarters thrown level at the head's middle at 9 m/s from over the chest are stopped with a hit row on Vince at the
+     ✓ upright, at a temple (thrown along his ear-to-ear line from 0.9 m to his side): the same three are stopped at the head's skin, within 10 mm: his post is 83 mm and a ball of the hands' stand-i
+     ✓ leaning (0.296 m before his seat's axis at 1.283 m, bowed 25 degrees): an extinguisher, a boombox and a roll of quarters thrown at the head's middle from over the chest, and from 0.9 m to his
+     ✓ the post under his head stays: an extinguisher thrown at the upright head's middle reaches under the head's underside and is stopped at his post and its own radius, within 10 mm, as before 74
+     ✓ a thing that comes down on him, upright: an extinguisher, a boombox, a camera and a roll of quarters let fall from 2.0 m over 117 places about his seat are never moved sideways more than 50 m
+     ✓ a thing that comes down on him, leaning and bowed: the same  10862ms
+     ✓ a thing that comes down on him, upright: never moved sideways more than 50 mm in a tick at any height (the bar as it stood, B3006 (2)) 1ms
+     ✓ a thing that comes down on him, leaning and bowed: never moved sideways more than 50 mm in a tick at any height (the bar as it stood, B3006 (2)) 6ms
+     ✓ held into his head's middle, leaning and upright: a camera and a roll of quarters are kept at the head's skin, within 10 mm 274ms
+     ✓ held over his upright head at 1.9 m, and beside his temple 20 mm clear of the skin: the thing stays in the hand, within 1 mm 242ms
+     ✓ pressed 30 mm down into his upright crown from above: the thing lies on his head, not put out to his side 134ms
+     ✓ under his shoulders the post stays to a held thing: carried to 0.1 m from his seat's axis at 0.9 m it is kept at his post and its own radius, within 1 mm 163ms
+     ✓ carried through the middle of his drawn head and out at the far side, 20 mm a tick: a camera and a roll of quarters never go more than 50 mm in a tick, and are in the hand again at the far si
+     ✓ carried through the middle of his drawn head at 20, 40, 80 and 160 mm a tick, 0.35 m and 1.0 m on past it: a camera never goes more than 50 mm or 2.5 times the hand's own step in a tick, is n
+     ✓ carried through his post under his shoulders, through his seat's axis at 0.9 m and 1.0 m, at 20, 40, 80 and 160 mm a tick, 0.35 m on past it: a camera never goes more than 50 mm or 2.5 times 
+     × lowered through his shoulders' line inside his post, through his seat's axis at 1.1 m under an upright and a leaning head and at 1.0 m under a leaning head, at 20, 40, 80 and 160 mm a tick, 0.
+     × the camera's whole box, its width and depth as well as its height: lowered through his shoulders' line inside his post, through his seat's axis at 1.1 m under an upright and a leaning head and
+     ✓ the fan held over his upright head at 1.9 m: each of its five cards stays where it sits by the hand, within 1 mm 22ms
+     ✓ the fan held into his leaning head's middle: no card's middle is in his head; under his shoulders at 0.9 m the post stays to each card 42ms
+     ✓ the fan put out of a man stays one fan: held into his leaning head's middle, into his upright head's middle, and into his post at 0.9 m, no card parts from the middle card by more than 5 mm 6
+     ✓ the fan carried through the middle of his drawn head and on past it goes round his head, not to its far side in one tick: at 20, 40, 80 and 160 mm a tick, upright and leaning, 0.35 m and 1.0 
+     ✓ the fan carried through his post under his shoulders and on past it goes round his post, not to its far side in one tick: through his seat's axis at 0.9 m and 1.0 m, at 20, 40, 80 and 160 mm 
+     ✓ the fan lowered through his shoulders' line inside his post, through his seat's axis at 1.1 m under an upright and a leaning head and at 1.0 m under a leaning head, at 20, 40, 80 and 160 mm a
+     ✓ on the night's own tick, with his head as the world says it (world.men.Vince.headDrawn, nothing said by hand): the fan carried through the middle of Vince's head at 20 and 40 mm a tick and 0.
+     × on the night's own tick, with his head as the world says it (world.men.Donnie.headDrawn, nothing said by hand): the fan carried through the middle of Donnie's head at 20 and 40 mm a tick and 0
+     × on the night's own tick, with his head as the world says it (nothing said by hand): the fan carried through Vince's post under his shoulders, through his seat's axis at 0.9 and 1.0 m, at 20 an
+     ✓ a print, no bar: the same carry in a night at 80 and 160 mm a tick through Vince's head, and at 20, 40, 80 and 160 mm a tick through Donnie's, each as the world says it  4018ms
+     ✓ on the night's own tick: the script's hand jumps while the fan is behind, 3 and 8 ticks past Vince's seat's axis at 1.0 m and at 1.346 m, to his far side and back over the felt: from the jump
+     × a hand that jitters at his seat's axis: a camera carried straight to Vince's seat's axis at 1.0 m and then, for 120 ticks, the hand at a new place each tick anywhere within 5 mm of the axis: f
+     ✓ the keys let go beside his leaning head go home on a way that does not pass through his head: at 12 places round it and 3 heights, no tick with their middle in his head and none with his skin
+     ✓ (c1) your glass let go behind and over each man's leaning head: no tick with its middle in a head and none with a head's skin inside its outline 188ms
+     ✓ (c2) the keys sent from under each man's leaning head's bulge: no tick with their middle in a head and none with a head's skin inside their outline 180ms
+     ✓ (c3) the keys sent to a place on the felt under each man's leaning head: no tick with their middle in a head and none with a head's skin inside their outline 139ms
+     ✓ a held thing is put out of a head past its skin: your glass and the keys held at 576 places about Vince's leaning head, at none is a head's skin inside the held thing's outline  3872ms
+     ✓ the night's own world says each man's drawn head (world.men.<man>.headDrawn, a middle, a turn and three half sizes) after its first 200 ticks 39ms
+ ✓  nights  tests/table.firstcall.test.ts (4 tests) 4466ms
+     ✓ THE BAR: the first call inside a tick costs no more than twice the median of 200 calls, one in each tick: the keys in the hand asked for (0.44, 0), in processes of their own  2934ms
+     ✓ the first call of each other form in this process, printed with its median; no bar is in these lines  1478ms
+ ✓  nights  tests/table.refusedkeys.test.ts (3 tests) 2332ms
+     ✓ no tick over 2.0 ms in the 200 ticks after a button-up with the keys, the game refusing them: the least of three reads' worst ticks, each tick less what the thread stood waiting for a process
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed | 8 passed (9)
+      Tests  5 failed | 122 passed | 1 expected fail (128)
+   Duration  61.92s (transform 4.63s, setup 0ms, import 6.34s, tests 121.53s, environment 1ms)
+start 08:04:46 load 1.61 head cbe5d6c2c37a4a1c68e8e9512358054ad410ad6b +trial3
+end 08:05:49

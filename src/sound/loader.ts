@@ -149,6 +149,7 @@ export const PLAYED_AHEAD: readonly string[] = [
   "cards.slide",
   "money.push",
   "money.rake",
+  "money.drop",
   "table.knock",
   "keys.drop",
   "lamp.chain",

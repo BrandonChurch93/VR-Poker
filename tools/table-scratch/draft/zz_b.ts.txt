@@ -1,0 +1,15 @@
+const R = `${process.cwd()}/`;
+const { startNight } = await import(`${R}src/capture/worldtake`);
+const T = await import(`${R}src/scenes/table`);
+const night: any = startNight({ preset: "hand.whole", seed: 5 });
+const w: any = night.engine.world;
+const f = (v: number[], n = 4) => v.map((x) => x.toFixed(n)).join(", ");
+let at: number[] | null = null; let letT = 0; let most = 0;
+for (let t = 1; t <= 6480; t++) {
+  night.engine.step(1);
+  if (t < 6400) continue;
+  const s = w.things.list.find((x: any) => x.id === "stack.You.8");
+  if (s.where === "table" && s.heldBy === null && !at) { at = [...s.p]; letT = t; const hc = w.things.list.find((x: any) => x.id === "house_card"); console.log(`landed t${t} (${f(s.p)}) gap to the house card ${(T.gapBetween(T.footprintOf(s), T.footprintOf(hc)) * 1000).toFixed(1)} mm`); }
+  if (at && t <= letT + 60) most = Math.max(most, Math.hypot(s.p[0] - at[0], s.p[2] - at[2]));
+  if (at && t === letT + 60) console.log(`60 ticks after: (${f(s.p)}) moved at most ${(most * 1000).toFixed(2)} mm`);
+}

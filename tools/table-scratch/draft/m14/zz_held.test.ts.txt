@@ -1,0 +1,49 @@
+import { it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx, type Quat, type Thing, type Vec3, type World } from "../src/core/world";
+import { HAND, SEATS, TABLE, kindOf, makeThing, system } from "../src/scenes/table";
+import { qAxis, qMul } from "../src/scenes/table/kinds";
+
+const clock = clockNumbers();
+const SEAT = SEATS.Vince.at;
+const HALF: Vec3 = [0.137, 0.1892, 0.1687];
+const ACROSS: Quat = qAxis([0, 1, 0], Math.PI / 2);
+const LEANING = { p: [SEAT[0] + 0.296 * SEATS.Vince.facing[0], 1.283, SEAT[1] + 0.296 * SEATS.Vince.facing[1]] as Vec3, q: qMul(qAxis([0, 0, 1], (-25 * Math.PI) / 180), ACROSS), halfM: HALF, radiusM: HALF[0] };
+const med = (a: number[]) => [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)]!;
+
+it("held cost", () => {
+  const lines: string[] = [];
+  for (let round = 0; round < 3; round++) {
+    for (const [said, path] of [["clear of him, over the felt, at rest", (_i: number): Vec3 => [-0.2, 1.3, 0.25]], ["in the leaning head's middle, at rest", (_i: number): Vec3 => [LEANING.p[0], LEANING.p[1], LEANING.p[2]]], ["through the leaning head's middle and back, 20 mm a tick", (i: number): Vec3 => { const u = Math.abs(((i % 60) / 30) - 1) * 2 - 1; return [LEANING.p[0] + 0.3 * u * 0.83, LEANING.p[1], LEANING.p[2] + 0.3 * u * 0.56]; }]] as const) {
+      const world: World = emptyWorld(config, config.seed);
+      const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+      (world.men.Vince as unknown as { headDrawn?: unknown }).headDrawn = LEANING;
+      system.init(world, ctx);
+      let tick = 0;
+      const step = () => { world.tick = tick; system.step(world, stillInputs(tick, config), tick, ctx); tick++; };
+      for (let i = 0; i < 3; i++) step();
+      const t: Thing = makeThing(world.things, "camera", [0.2, TABLE.feltY + kindOf("camera").size[1] / 2, 0.1], { id: "bought.1", owner: "You", data: { bought: "bought.1", item: "camera" } });
+      for (let i = 0; i < 5; i++) step();
+      const o = HAND.gripOffset;
+      const hand = (at: Vec3) => { world.hands.right.wrist = { p: [at[0] - o[0], at[1] - o[1], at[2] - o[2]], q: [0, 0, 0, 1] }; };
+      hand(path(0));
+      world.hands.right.pinch = 1;
+      world.hands.right.holds = t.id;
+      for (let i = 0; i < 200; i++) { hand(path(i)); step(); }
+      const ms: number[] = [];
+      let most = 0;
+      let was = [...t.p];
+      for (let i = 200; i < 6200; i++) {
+        hand(path(i));
+        const a = performance.now();
+        step();
+        ms.push(performance.now() - a);
+        most = Math.max(most, Math.hypot(t.p[0] - was[0]!, t.p[1] - was[1]!, t.p[2] - was[2]!));
+        was = [...t.p];
+      }
+      lines.push(`ZZ round ${round} ${said}: median ${med(ms).toFixed(4)} ms, slowest ${Math.max(...ms).toFixed(2)} ms, largest step ${(most * 1000).toFixed(1)} mm`);
+    }
+  }
+  console.log(lines.join("\n"));
+}, 600000);

@@ -1,0 +1,145 @@
+// SCRATCH (B3387 (3)): numbers for (a) the shoulders taking a share of the head's yaw and (b) the rim lowered by steps.
+import * as THREE from "three";
+import { it } from "vitest";
+import { makeWorldTake, worldAt } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { joinFromDisk } from "../src/scenes/sal/built/testing";
+import { readTheList } from "../src/sound/testing/listread";
+
+const W = 512, H = 384, FOV = 18;
+const EYE = [0, 1.25, 0.9], AIM = [0.04, 1.01, -0.58];
+const CLOTH: Record<string, string> = { rough: "sal_body", film: "sal_shirt" };
+const Y0 = 1.03, Y1 = 1.05, X0 = 0.02, X1 = 0.05;
+const clamp01 = (u: number): number => Math.max(0, Math.min(1, u));
+
+it("sheet numbers", async () => {
+  await readTheList();
+  const take = makeWorldTake({ preset: "night.later", seed: 1987, line: "D2.10", captions: false });
+  const out: string[] = [];
+  for (const tier of ["rough", "film"] as const) {
+    const man = await joinFromDisk(tier);
+    seatSal(man, config);
+    const cam = new THREE.PerspectiveCamera(FOV, W / H, 0.05, 30);
+    cam.position.set(EYE[0]!, EYE[1]!, EYE[2]!); cam.lookAt(AIM[0]!, AIM[1]!, AIM[2]!); cam.updateMatrixWorld(true);
+    const meshes: THREE.Mesh[] = []; const bones = new Map<string, THREE.Object3D>();
+    man.root.traverse((o) => {
+      if ((o as THREE.Mesh).isMesh && o.visible) meshes.push(o as THREE.Mesh);
+      if ((o as THREE.Bone).isBone) bones.set(o.name.toLowerCase(), o);
+    });
+    const head = meshes.find((m) => m.name === "head")!; const cloth = meshes.find((m) => m.name === CLOTH[tier])!;
+    const chest = bones.get("chest")!, neck = bones.get("neck")!, headBone = bones.get("head")!;
+    const chain: string[] = []; for (let p: THREE.Object3D | null = headBone; p; p = p.parent) chain.push(p.name || "?");
+    out.push(`${tier} bones up from head: ${chain.slice(0, 8).join(" < ")}`);
+    const v = new THREE.Vector3(), n = new THREE.Vector3();
+    const toPx = (p: THREE.Vector3): [number, number] => { const q = p.clone().project(cam); return [(q.x * 0.5 + 0.5) * W, (1 - (q.y * 0.5 + 0.5)) * H]; };
+    const filePos = cloth.geometry.getAttribute("position") as THREE.BufferAttribute;
+    const stood = new Float32Array(filePos.array as Float32Array);
+    const colour = cloth.geometry.getAttribute("color");
+    const isCream = (i: number): boolean => tier === "film" || (!!colour && colour.getX(i) > 0.55 && colour.getY(i) > 0.4);
+    // SCRATCH form "the band raised": every cream point of the rim (weight as before) goes up by `mm` and is drawn in
+    // towards the rim's inner edge at its own angle about the neck's axis, keeping `keep` of its distance from that edge.
+    let z0 = 0; { let lo = Infinity, hi = -Infinity; for (let i = 0; i < filePos.count; i++) { if (!isCream(i) || stood[i * 3 + 1]! < 1.05 || stood[i * 3 + 1]! > 1.075) continue; const z = stood[i * 3 + 2]!; lo = Math.min(lo, z); hi = Math.max(hi, z); } z0 = (lo + hi) / 2; }
+    const RMAX = +(process.env.RMAX ?? 0.15); const BINS = 48; const inner = new Float32Array(BINS).fill(Infinity);
+    const binOf = (x: number, z: number): number => Math.min(BINS - 1, Math.floor(((Math.atan2(x, z - z0) + Math.PI) / (2 * Math.PI)) * BINS));
+    for (let i = 0; i < filePos.count; i++) { const x = stood[i * 3]!, y = stood[i * 3 + 1]!, z = stood[i * 3 + 2]!; if (!isCream(i) || y < 1.05 || y > 1.075) continue; const k = binOf(x, z); inner[k] = Math.min(inner[k]!, Math.hypot(x, z - z0)); }
+    const lower = (mm: number, keep = 1): number => {
+      let moved = 0;
+      for (let i = 0; i < filePos.count; i++) {
+        const x = stood[i * 3]!, y = stood[i * 3 + 1]!, z = stood[i * 3 + 2]!;
+        const w = isCream(i) ? clamp01((y - Y0) / (Y1 - Y0)) * clamp01((Math.abs(x) - X0) / (X1 - X0)) * clamp01((RMAX - Math.hypot(x, z - z0)) / 0.02) : 0;
+        let nx = x, nz = z;
+        if (w > 0 && keep < 1) {
+          const r = Math.hypot(x, z - z0), rin = inner[binOf(x, z)]!;
+          if (Number.isFinite(rin) && r > rin) { const nr = rin + (r - rin) * (1 - (1 - keep) * w); nx = (x * nr) / r; nz = z0 + ((z - z0) * nr) / r; }
+        }
+        filePos.setXYZ(i, nx, y - (mm / 1000) * w, nz);
+        if (w > 0 && (mm !== 0 || keep < 1)) moved++;
+      }
+      filePos.needsUpdate = true;
+      return moved;
+    };
+    const update = (): void => { man.root.updateMatrixWorld(true); for (const m of meshes) (m as THREE.SkinnedMesh).skeleton?.update(); };
+    const pose = (tick: number): void => { man.drawAt(worldAt(take, tick), tick); update(); };
+    pose(0);
+    const restTurn = new Map<THREE.Object3D, THREE.Quaternion>();
+    for (const b of [chest, neck, headBone]) restTurn.set(b, b.getWorldQuaternion(new THREE.Quaternion()).invert());
+    const yawOf = (b: THREE.Object3D): number => (new THREE.Euler().setFromQuaternion(b.getWorldQuaternion(new THREE.Quaternion()).multiply(restTurn.get(b)!), "YXZ").y * 180) / Math.PI;
+    const x0 = Math.floor(W * 0.6), x1 = Math.floor(W * 0.68), y0 = Math.floor(H * 0.25), y1 = Math.floor(H * 0.44);
+    const normals = head.geometry.getAttribute("normal"); const nm = new THREE.Matrix3().getNormalMatrix(head.matrixWorld);
+    let jaw = -1, nearest = Infinity;
+    for (let i = 0; i < normals.count; i++) {
+      head.getVertexPosition(i, v).applyMatrix4(head.matrixWorld); n.fromBufferAttribute(normals, i).applyMatrix3(nm);
+      if (n.dot(v.clone().sub(cam.position)) >= 0) continue;
+      const [x, y] = toPx(v); const d = Math.hypot(x - (x0 + x1) / 2, y - (y0 + y1) / 2);
+      if (d < nearest) { nearest = d; jaw = i; }
+    }
+    const jawPx = (): [number, number] => toPx(head.getVertexPosition(jaw, v).applyMatrix4(head.matrixWorld));
+    const restPx = jawPx();
+    // (a): the chest takes `share` of the head's yaw from tick 0 about the world's up; the neck and head keep their world turn.
+    const shoulders = (share: number): void => {
+      if (share === 0) return;
+      const yaw = (yawOf(headBone) * Math.PI) / 180;
+      const R = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), yaw * share);
+      const neckWorld = neck.getWorldQuaternion(new THREE.Quaternion());
+      const chestWorld = chest.getWorldQuaternion(new THREE.Quaternion());
+      const parentWorld = chest.parent!.getWorldQuaternion(new THREE.Quaternion());
+      chest.quaternion.copy(parentWorld.clone().invert().multiply(R.clone().multiply(chestWorld)));
+      man.root.updateMatrixWorld(true);
+      const neckParent = neck.parent!.getWorldQuaternion(new THREE.Quaternion());
+      neck.quaternion.copy(neckParent.invert().multiply(neckWorld));
+      update();
+    };
+    const A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3();
+    const count = (tick: number, share: number, mm: number, keep = 1): string => {
+      lower(mm, keep); pose(tick); shoulders(share);
+      const at = jawPx(); const dx = Math.round(at[0] - restPx[0]), dy = Math.round(at[1] - restPx[1]);
+      const bx0 = x0 + dx, bx1 = x1 + dx, by0 = y0 + dy, by1 = y1 + dy;
+      const cut: { mesh: THREE.Mesh; kinds: string[] }[] = [];
+      for (const m of meshes) {
+        const file = m.geometry.getAttribute("position");
+        const world = new Float32Array(file.count * 3), sx = new Float32Array(file.count), sy = new Float32Array(file.count);
+        for (let i = 0; i < file.count; i++) { m.getVertexPosition(i, v).applyMatrix4(m.matrixWorld); world.set([v.x, v.y, v.z], i * 3); const [x, y] = toPx(v); sx[i] = x; sy[i] = y; }
+        const index = m.geometry.index; const faces = (index ? index.count : file.count) / 3;
+        const kept: number[] = [], kinds: string[] = [];
+        for (let f = 0; f < faces; f++) {
+          const a = index ? index.getX(f * 3) : f * 3, b = index ? index.getX(f * 3 + 1) : f * 3 + 1, c = index ? index.getX(f * 3 + 2) : f * 3 + 2;
+          if (Math.max(sx[a]!, sx[b]!, sx[c]!) < bx0 - 1 || Math.min(sx[a]!, sx[b]!, sx[c]!) > bx1 + 1) continue;
+          if (Math.max(sy[a]!, sy[b]!, sy[c]!) < by0 - 1 || Math.min(sy[a]!, sy[b]!, sy[c]!) > by1 + 1) continue;
+          kept.push(a, b, c);
+          let kind = m.name;
+          if (m === cloth) {
+            if (isCream(a) || isCream(b) || isCream(c)) {
+              // kinds by the file as the form leaves it
+              A.fromBufferAttribute(filePos, a); B.fromBufferAttribute(filePos, b); C.fromBufferAttribute(filePos, c);
+              const up = Math.abs(B.clone().sub(A).cross(C.clone().sub(A)).normalize().y);
+              const low = Math.min(A.y, B.y, C.y);
+              kind = up > Math.SQRT1_2 ? (low >= 1.05 ? "upper" : "closing") : "standing";
+            } else kind = "body";
+          }
+          kinds.push(kind);
+        }
+        if (kept.length === 0) continue;
+        const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(world, 3)); g.setIndex(kept);
+        cut.push({ mesh: new THREE.Mesh(g, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })), kinds });
+      }
+      const ray = new THREE.Raycaster(); const first = new Map<string, number>();
+      for (let y = by0; y < by1; y++) for (let x = bx0; x < bx1; x++) {
+        ray.setFromCamera(new THREE.Vector2(((x + 0.5) / W) * 2 - 1, 1 - ((y + 0.5) / H) * 2), cam);
+        let best = Infinity, kind = "nothing";
+        for (const part of cut) { const hit = ray.intersectObject(part.mesh, false)[0]; if (hit && hit.distance < best) { best = hit.distance; kind = part.kinds[hit.faceIndex!]!; } }
+        first.set(kind, (first.get(kind) ?? 0) + 1);
+      }
+      for (const part of cut) { part.mesh.geometry.dispose(); (part.mesh.material as THREE.Material).dispose(); }
+      const g = (k: string): number => first.get(k) ?? 0;
+      lower(0, 1);
+      return `${tier} tick ${tick} share ${share} raise ${-mm} mm keep ${keep}: upper ${g("upper")} standing ${g("standing")} closing ${g("closing")} | head ${g("head")} jacket ${g("sal_jacket")} other ${2952 - g("upper") - g("standing") - g("closing") - g("head") - g("sal_jacket")} | box ${dx},${dy} | yaw chest ${yawOf(chest).toFixed(1)} neck ${yawOf(neck).toFixed(1)} head ${yawOf(headBone).toFixed(1)}`;
+    };
+    out.push(`${tier}: z0 ${z0.toFixed(3)}; the form moves ${lower(-10, 0.5)} points of ${filePos.count}`);
+    for (const [share, up, keep] of [[0.25, 45, 0.25], [0.25, 55, 0.25], [0.25, 60, 0.25], [0.25, 60, 0], [0.25, 70, 0.25], [0, 70, 0.25], [0, 80, 0.25]] as const) out.push(count(124, share, -up, keep));
+    for (const tick of [0, 58, 148]) { out.push(count(tick, 0, 0, 1)); out.push(count(tick, 0.25, -60, 0.25)); }
+    lower(0);
+    man.dispose();
+  }
+  console.log("SHEETNUMBERS\n" + out.join("\n"));
+}, 600000);

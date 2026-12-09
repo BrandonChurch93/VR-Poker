@@ -1,0 +1,72 @@
+{
+ "what": "The lips' outline at the laugh's still, from the seat's eye at 13.3 degrees (lead's B3084 (2): it shifts by no more than 2 px anywhere). Read on the two paints, in the cut x 400-880, y 330-690: the opening is the px of the mouth's own parts (upper row, lower row, parts 3, 4 and 5 in the paint's colours). Two outlines, both written: the edge of that opening (the edge of all the head's skin against the mouth's parts, the skin behind the line counted as skin), and the edge of the opening with the px that have blue in them (the edge of the skin BEFORE the line). The shift is the greatest distance in px from a px of one still's edge to the nearest px of the other still's edge, both ways; the px of the edge that lie on the cut's rim are left out. The bar is the lead's: no more than barPx on either outline, both tiers. With a sixth word (lead's B3121 (7): a corner trial with the limit lifted inside the two corner boxes alone) the bar is read on the px of the edges outside the boxes named, and the shift inside the boxes is written beside it with no bar; the boxes are written into the record. With a seventh word, a JSON of {outline's name: px} (lead's B3316 (1): where a point of the line hangs and the mend is meant to move it, the outline of the skin before the line may read up to 6.0 px inside the box x 557 to 576 of the still, on both tiers; outside it 2.0 stands; the first outline stays 2.0 everywhere): an outline named there is read outside the boxes against the bar and inside the boxes against the px named; an outline not named there is read whole against the bar, the boxes or no.",
+ "commit": "a623004f6c9ab39b334716a29243368b17e3e16e",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "cutPx": [
+  400,
+  330,
+  880,
+  690
+ ],
+ "barPx": 2.0,
+ "theBarIsReadOutsideTheseBoxesPx": [
+  [
+   557,
+   330,
+   577,
+   690
+  ]
+ ],
+ "barsPxInsideTheBoxesByOutline": {
+  "theSkinBeforeTheLine": 6.0
+ },
+ "laugh": "starts at tick 1,200, the still stands 60 ticks on; whether a blink stands in it: UNKNOWN",
+ "rows": {
+  "film": {
+   "allTheSkinAgainstTheMouthsParts": {
+    "shiftPx": 2.0,
+    "pxOfTheOpeningBeforeAndAfter": [
+     19003,
+     18957
+    ],
+    "pxThatDiffer": 60
+   },
+   "theSkinBeforeTheLine": {
+    "shiftPx": 3.0,
+    "pxBeforeAndAfter": [
+     20114,
+     20000
+    ],
+    "pxThatDiffer": 128,
+    "shiftPxOfTheWholeOutline": 5.83,
+    "shiftPxInsideTheBoxes": 5.83,
+    "barPxInsideTheBoxes": 6.0
+   }
+  },
+  "rough": {
+   "allTheSkinAgainstTheMouthsParts": {
+    "shiftPx": 1.0,
+    "pxOfTheOpeningBeforeAndAfter": [
+     18466,
+     18459
+    ],
+    "pxThatDiffer": 7
+   },
+   "theSkinBeforeTheLine": {
+    "shiftPx": 1.0,
+    "pxBeforeAndAfter": [
+     19424,
+     19413
+    ],
+    "pxThatDiffer": 15,
+    "shiftPxOfTheWholeOutline": 1.0,
+    "shiftPxInsideTheBoxes": 1.0,
+    "barPxInsideTheBoxes": 6.0
+   }
+  }
+ },
+ "notMet": [
+  "film theSkinBeforeTheLine: 3.0 px against 2.0"
+ ]
+}

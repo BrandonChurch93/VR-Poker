@@ -1,0 +1,21 @@
+import { startNight } from "/home/user/workspace/VR-Poker/src/capture/worldtake";
+import { drawnOnMove } from "/home/user/workspace/VR-Poker/src/scenes/table/onmove";
+const seed = Number(process.env.SEED ?? 2);
+const want = (process.env.IDS ?? "stack.Donnie.18").split(",");
+const from = Number(process.env.FROM ?? 45030), to = Number(process.env.TO ?? 45080);
+const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+const world = night.engine.world as any;
+const was = new Map<string, number[]>();
+while (!world.game.over && world.tick < to) {
+  night.engine.step(1);
+  if (world.tick < from - 1) continue;
+  for (const t of world.things.list) {
+    if (!want.includes(t.id)) continue;
+    const d = drawnOnMove(world, t, world.tick);
+    const p = d?.p ?? t.p;
+    const w = was.get(t.id);
+    const step = w ? Math.hypot(p[0] - w[0], p[1] - w[1], p[2] - w[2]) * 1000 : 0;
+    was.set(t.id, [...p]);
+    console.log(world.tick, t.id, "p", t.p.map((v: number) => v.toFixed(4)).join(","), "drawn", d ? d.p.map((v: number) => v.toFixed(4)).join(",") + " " + d.part : "-", "step", step.toFixed(1), t.where, t.data.on, "path", !!t.data.path, t.data.pathT0, t.data.pathFly, t.data.pathSlide, "mv", t.data.mvSeat, t.data.mvKind, t.data.mvAction, t.data.mvFirst, t.data.mvKnown, "men", world.men.Donnie.action, world.men.Vince.action, world.men.Sal.action);
+  }
+}

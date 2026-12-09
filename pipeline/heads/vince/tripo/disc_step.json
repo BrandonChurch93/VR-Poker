@@ -1,0 +1,12 @@
+{
+ "what": "the straight step across each ball's painted disc where his lid's edge stood (lead's B2300 (3) (a)). His file paints the disc only under his upper lid's edge; what the lid hides is filled by the build. Read on the files: each ball's own picture on the ball's own points, in the ball's own frame, beside his file's painted eye (the eye kind's triangles, his own colour picture) turned into that frame about the ball's middle. A place of the ball is his where a place of his painted eye lies within coverWithinDeg of it, else it is fill. Inside the disc (within the painted disc's half angle, as the pair's fit_head.json states it, less insideRimDeg, about the ball's +z): the fill from fillBandDeg[0] to fillBandDeg[1] over his lid's line (the angle to the nearest place of his) against his file's own texels from hisBandDeg[0] to hisBandDeg[1] under it (the angle to the nearest place of fill; nearer the line his lid's skin bleeds into his texels), the mean of each by channel of 255, in each of thirds stretches across the disc along the ball's x (the first toward his right) and over the whole line.",
+ "placesASide": {"ball": 24, "his": 5},
+ "ballWithinDegOfFront": 40,
+ "coverWithinDeg": 0.35,
+ "insideRimDeg": 3.0,
+ "fillBandDeg": [0.5, 3.0],
+ "hisBandDeg": [2.0, 4.5],
+ "thirds": 3,
+ "bar": {"eachChannelInEachStretchWithin": 4.0},
+ "barNote": "said before any mend was built: the fill over the line stands within 4.0 of 255 of his texels under it on every channel in every stretch, each eye, both tiers. 4.0 is the bar lid_groove_texels holds for a texel against his file. The whole line's mean and his own run over the same gap (his texels from hisBandDeg[0] to hisBandDeg[1] under the line less his texels as far again under it) are readings with no bar."
+}
