@@ -1,0 +1,70 @@
+# SCRATCH B4614/B4691: the bars of tests/scene.sal.collar-wing-eyes.test.ts read on the draw tool's part masks
+# (wing.png = the wings seen, head.png = the head seen, shirt.png = the cloth mesh's cream seen, headalone.png green = head-file height).
+# python3 bars.py <draw dir> <tier> ...   one line a draw
+import sys, numpy as np
+from PIL import Image
+NOSE=0.513; KNOT=0.08; STEPK=0.10; NEAR=6
+def read(d,tier):
+    g=lambda n: np.asarray(Image.open(f'{d}/{tier}.{n}.png').convert('RGB')).astype(int)
+    wing=g('wing')[:,:,0]>127; head=g('head')[:,:,0]>127; shirt=g('shirt')[:,:,0]>127; ha=g('headalone')
+    H,W=wing.shape; kind=np.zeros((H,W),int); kind[shirt&~wing]=4; kind[head]=2; kind[wing]=1
+    high=ha[:,:,1]/255.0; alone=ha[:,:,0]>127
+    w2=0
+    for y in range(H):
+        xs=np.nonzero(kind[y]==2)[0]
+        if len(xs)==0: continue
+        l,r=xs[0],xs[-1]; m=(l+r)>>1
+        if kind[y,m]!=2 or not alone[y,m] or high[y,m]>NOSE: continue
+        w2=r-l+1; mid=(l+r)/2; nose=y; break
+    if not w2: return None
+    knot=KNOT*w2; jaw=-1
+    for y in range(H-1,-1,-1):
+        if (kind[y,int(np.ceil(mid-knot)):int(mid+knot)+1]==2).any(): jaw=y; break
+    cols=np.arange(W); left=cols<mid
+    top=[H,H]; tip=[-1,-1]
+    for s,sel in ((0,left),(1,~left)):
+        for y in range(jaw+1):
+            xs=np.nonzero((kind[y]==1)&sel)[0]
+            if len(xs): top[s]=y; tip[s]=xs[0]; break
+    run=[(jaw-top[s])/w2 if top[s]<=jaw else 0 for s in (0,1)]
+    width=[]
+    for s,sel in ((0,left),(1,~left)):
+        if top[s]>jaw: width.append(0); continue
+        y=int(round((top[s]+jaw)/2)); width.append(((kind[y]==1)&sel).sum()/w2)
+    gap=0
+    for y in range(min(top),jaw+1):
+        row=kind[y]; x=1
+        while x<W-1:
+            if row[x] in (1,2): x+=1; continue
+            e=x
+            while e<W-1 and row[e+1] not in (1,2): e+=1
+            a=row[x-1]; b=row[e+1] if e+1<W else 0
+            if e-x+1<=NEAR and {a,b}=={1,2}: gap+=sum(1 for q in range(x,e+1) if abs(q+0.5-mid)>knot)
+            x=e+1
+    step=0; at=''
+    for s in (0,1):
+        if tip[s]<0: continue
+        dr=1 if s==0 else -1; tops=[]; cs=[]; x=tip[s]
+        while 0<=x<W and abs(x+0.5-mid)>STEPK*w2:
+            ys=np.nonzero(kind[:min(H,jaw+13),x]==1)[0]
+            if len(ys)==0: break
+            tops.append(ys[0]); cs.append(x); x+=dr
+        j=[tops[i+1]-tops[i] for i in range(len(tops)-1)]
+        for i in range(3,len(j)):
+            near=sorted(j[max(0,i-5):i]+j[i+1:i+6])
+            if len(near)<4: continue
+            med=(near[(len(near)-1)>>1]+near[len(near)>>1])/2; off=abs(j[i]-med)
+            if off>=2 and off>step: step=off; at=f'({cs[i]}, {tops[i]}) {j[i]:+d} against {med}'
+    pale=0; hy,hx=np.nonzero(kind==2)
+    hm=np.zeros((H,W),bool); 
+    for dy in range(-NEAR,NEAR+1):
+        for dx in range(-NEAR,NEAR+1):
+            if dx*dx+dy*dy>NEAR*NEAR: continue
+            yy=np.clip(hy+dy,0,H-1); xx=np.clip(hx+dx,0,W-1); hm[yy,xx]=True
+    sel=(kind==4)&hm; sel[jaw+1:]=False; sel[:,np.abs(cols+0.5-mid)<=knot]=False; pale=int(sel.sum())
+    return dict(w2=int(w2),jaw=int(jaw),run=run,width=width,gap=gap,step=step,at=at,pale=pale,wingpx=int((kind==1).sum()))
+if __name__=='__main__':
+    tier=sys.argv[2]
+    for d in sys.argv[1:2]+sys.argv[3:]:
+        r=read(d,tier)
+        print(f"{d.split('/')[-1]:22s} W2 {r['w2']} px, jaw row {r['jaw']}; run {r['run'][0]:.3f}, {r['run'][1]:.3f}; width {r['width'][0]:.3f}, {r['width'][1]:.3f}; gap {r['gap']} px; step {r['step']} px ({r['step']/r['w2']:.3f} W){' at '+r['at'] if r['at'] else ''}; pale {r['pale']} px; wing px {r['wingpx']}")

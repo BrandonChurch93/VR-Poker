@@ -1,0 +1,326 @@
+
+ RUN  v4.1.12 /home/user/workspace/vr
+
+stdout | tests/scene.sal.collar-wing-eyes.test.ts > Sal's collar wings from 13 eyes (B4210 (2), B4246) > rough: from each eye the wings' top edge runs up beside the head (0.30 W left, 0.24 W right) with at most 0.02 of their px over the face
+rough: wings 2 islands (266 points, x 0.003 to 0.115, y 0.940 to 1.077; 264 points, x -0.115 to -0.003, y 0.940 to 1.076)
+   close        count    10 of  12363 = 0.0008; run 0.142 W left, 0.146 W right; W 212 px
+   seat         count     2 of   2789 = 0.0007; run 0.149 W left, 0.139 W right; W 101 px
+   eL           count    10 of  12465 = 0.0008; run 0.136 W left, 0.141 W right; W 213 px
+   eR           count    13 of  12450 = 0.0010; run 0.141 W left, 0.136 W right; W 213 px
+   x-0.15_y1.1  count    13 of  12413 = 0.0010; run 0.131 W left, 0.126 W right; W 214 px
+   x0_y1.1      count     9 of  12557 = 0.0007; run 0.130 W left, 0.126 W right; W 215 px
+   x0.15_y1.1   count     7 of  12325 = 0.0006; run 0.131 W left, 0.122 W right; W 213 px
+   x-0.15_y1.2  count    10 of  12323 = 0.0008; run 0.137 W left, 0.142 W right; W 212 px
+   x0_y1.2      count     9 of  12467 = 0.0007; run 0.136 W left, 0.136 W right; W 213 px
+   x0.15_y1.2   count     8 of  12237 = 0.0007; run 0.142 W left, 0.133 W right; W 211 px
+   x-0.15_y1.3  count    13 of  12104 = 0.0011; run 0.143 W left, 0.157 W right; W 210 px
+   x0_y1.3      count     9 of  12206 = 0.0007; run 0.148 W left, 0.157 W right; W 210 px
+   x0.15_y1.3   count     7 of  12014 = 0.0006; run 0.152 W left, 0.143 W right; W 210 px
+
+stdout | tests/scene.sal.collar-wing-eyes.test.ts > Sal's collar wings from 13 eyes (B4210 (2), B4246) > film: from each eye the wings' top edge runs up beside the head (0.30 W left, 0.24 W right) with at most 0.02 of their px over the face
+film: wings 2 islands (2202 points, x 0.003 to 0.116, y 0.939 to 1.079; 2197 points, x -0.116 to -0.003, y 0.939 to 1.079)
+   close        count    35 of  11233 = 0.0031; run 0.190 W left, 0.185 W right; W 211 px
+   seat         count     6 of   2532 = 0.0024; run 0.178 W left, 0.178 W right; W 101 px
+   eL           count    34 of  11360 = 0.0030; run 0.178 W left, 0.178 W right; W 213 px
+   eR           count    37 of  11338 = 0.0033; run 0.179 W left, 0.175 W right; W 212 px
+   x-0.15_y1.1  count    37 of  11329 = 0.0033; run 0.170 W left, 0.179 W right; W 212 px
+   x0_y1.1      count    35 of  11466 = 0.0031; run 0.173 W left, 0.178 W right; W 214 px
+   x0.15_y1.1   count    33 of  11293 = 0.0029; run 0.175 W left, 0.170 W right; W 212 px
+   x-0.15_y1.2  count    37 of  11221 = 0.0033; run 0.180 W left, 0.180 W right; W 211 px
+   x0_y1.2      count    32 of  11349 = 0.0028; run 0.188 W left, 0.178 W right; W 213 px
+   x0.15_y1.2   count    35 of  11187 = 0.0031; run 0.194 W left, 0.171 W right; W 211 px
+   x-0.15_y1.3  count    34 of  10977 = 0.0031; run 0.182 W left, 0.191 W right; W 209 px
+   x0_y1.3      count    32 of  11101 = 0.0029; run 0.186 W left, 0.186 W right; W 210 px
+   x0.15_y1.3   count    33 of  10921 = 0.0030; run 0.202 W left, 0.183 W right; W 208 px
+
+stdout | tests/scene.sal.collar-wing-eyes.test.ts > Sal's collar wings against the readers' bars of sheet m354 (B4614) > rough: from each eye the wings run 0.53 W left and 0.46 W right over the jaw line, stand 0.177 to 0.21 W broad half way up, with no gap to the head, no step over 5 px in the edge against the face and no pale cloth beside the head
+rough: B4614's bars
+   close        W2 256 px, jaw row 562; run 0.211, 0.207; width 0.340, 0.316; gap 0 px; step 2 px at (449, 516) -2 against 0; pale 129 px
+   seat         W2 124 px, jaw row 463; run 0.202, 0.194; width 0.387, 0.323; gap 0 px; step 2 px at (594, 439) -1 against 1; pale 33 px
+   eL           W2 257 px, jaw row 564; run 0.206, 0.202; width 0.370, 0.319; gap 0 px; step 2 px at (451, 516) +2 against 0; pale 129 px
+   eR           W2 257 px, jaw row 564; run 0.210, 0.198; width 0.339, 0.350; gap 0 px; step 2 px at (449, 517) -2 against 0; pale 116 px
+   x-0.15_y1.1  W2 259 px, jaw row 566; run 0.201, 0.189; width 0.351, 0.386; gap 0 px; step 0 px; pale 177 px
+   x0_y1.1      W2 258 px, jaw row 567; run 0.202, 0.190; width 0.376, 0.388; gap 0 px; step 0 px; pale 110 px
+   x0.15_y1.1   W2 257 px, jaw row 567; run 0.206, 0.191; width 0.401, 0.397; gap 0 px; step 0 px; pale 66 px
+   x-0.15_y1.2  W2 258 px, jaw row 564; run 0.205, 0.205; width 0.368, 0.341; gap 0 px; step 2.5 px at (441, 515) -2 against 0.5; pale 176 px
+   x0_y1.2      W2 257 px, jaw row 564; run 0.206, 0.198; width 0.366, 0.346; gap 0 px; step 2.5 px at (448, 517) -2 against 0.5; pale 121 px
+   x0.15_y1.2   W2 255 px, jaw row 563; run 0.212, 0.196; width 0.345, 0.329; gap 0 px; step 0 px; pale 102 px
+   x-0.15_y1.3  W2 255 px, jaw row 559; run 0.208, 0.216; width 0.333, 0.286; gap 0 px; step 3 px at (442, 511) -2 against 1; pale 163 px
+   x0_y1.3      W2 254 px, jaw row 559; run 0.213, 0.213; width 0.315, 0.260; gap 0 px; step 2 px at (451, 511) +2 against 0; pale 122 px
+   x0.15_y1.3   W2 253 px, jaw row 558; run 0.217, 0.202; width 0.332, 0.304; gap 0 px; step 0 px; pale 112 px
+
+stdout | tests/scene.sal.collar-wing-eyes.test.ts > Sal's collar wings against the readers' bars of sheet m354 (B4614) > film: from each eye the wings run 0.53 W left and 0.46 W right over the jaw line, stand 0.177 to 0.21 W broad half way up, with no gap to the head, no step over 5 px in the edge against the face and no pale cloth beside the head
+film: B4614's bars
+   close        W2 256 px, jaw row 562; run 0.215, 0.207; width 0.207, 0.195; gap 0 px; step 0 px; pale 128 px
+   seat         W2 124 px, jaw row 463; run 0.202, 0.194; width 0.218, 0.194; gap 0 px; step 0 px; pale 19 px
+   eL           W2 257 px, jaw row 564; run 0.210, 0.206; width 0.206, 0.195; gap 0 px; step 2 px at (278, 523) +2 against 0; pale 79 px
+   eR           W2 257 px, jaw row 564; run 0.210, 0.202; width 0.206, 0.195; gap 0 px; step 0 px; pale 89 px
+   x-0.15_y1.1  W2 260 px, jaw row 567; run 0.204, 0.204; width 0.227, 0.192; gap 2 px; step 0 px; pale 88 px
+   x0_y1.1      W2 258 px, jaw row 568; run 0.209, 0.205; width 0.213, 0.202; gap 0 px; step 0 px; pale 70 px
+   x0.15_y1.1   W2 257 px, jaw row 567; run 0.210, 0.202; width 0.202, 0.202; gap 0 px; step 0 px; pale 136 px
+   x-0.15_y1.2  W2 259 px, jaw row 564; run 0.208, 0.208; width 0.212, 0.185; gap 5 px; step 0 px; pale 72 px
+   x0_y1.2      W2 257 px, jaw row 564; run 0.210, 0.202; width 0.206, 0.195; gap 0 px; step 0 px; pale 76 px
+   x0.15_y1.2   W2 256 px, jaw row 563; run 0.215, 0.199; width 0.199, 0.203; gap 0 px; step 0 px; pale 125 px
+   x-0.15_y1.3  W2 256 px, jaw row 559; run 0.207, 0.211; width 0.211, 0.188; gap 1 px; step 2 px at (425, 517) +3 against 1; pale 130 px
+   x0_y1.3      W2 254 px, jaw row 559; run 0.213, 0.205; width 0.205, 0.197; gap 0 px; step 0 px; pale 194 px
+   x0.15_y1.3   W2 252 px, jaw row 558; run 0.222, 0.202; width 0.194, 0.202; gap 0 px; step 2 px at (273, 505) +3 against 1; pale 207 px
+
+ ❯  unit  tests/scene.sal.collar-wing-eyes.test.ts (4 tests | 4 failed) 9100ms
+     × rough: from each eye the wings' top edge runs up beside the head (0.30 W left, 0.24 W right) with at most 0.02 of their px over the face 2507ms
+     × film: from each eye the wings' top edge runs up beside the head (0.30 W left, 0.24 W right) with at most 0.02 of their px over the face 2499ms
+     × rough: from each eye the wings run 0.53 W left and 0.46 W right over the jaw line, stand 0.177 to 0.21 W broad half way up, with no gap to the head, no step over 5 px in the edge against the face and no pale cloth beside the head 1718ms
+     × film: from each eye the wings run 0.53 W left and 0.46 W right over the jaw line, stand 0.177 to 0.21 W broad half way up, with no gap to the head, no step over 5 px in the edge against the face and no pale cloth beside the head 2374ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/scene.sal.collar-wing-eyes.test.ts > Sal's collar wings from 13 eyes (B4210 (2), B4246) > rough: from each eye the wings' top edge runs up beside the head (0.30 W left, 0.24 W right) with at most 0.02 of their px over the face
+AssertionError: rough: eyes whose run is under 0.3 W left or 0.24 W right: expected [ 'close 0.142, 0.146', …(12) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "close 0.142, 0.146",
++   "seat 0.149, 0.139",
++   "eL 0.136, 0.141",
++   "eR 0.141, 0.136",
++   "x-0.15_y1.1 0.131, 0.126",
++   "x0_y1.1 0.130, 0.126",
++   "x0.15_y1.1 0.131, 0.122",
++   "x-0.15_y1.2 0.137, 0.142",
++   "x0_y1.2 0.136, 0.136",
++   "x0.15_y1.2 0.142, 0.133",
++   "x-0.15_y1.3 0.143, 0.157",
++   "x0_y1.3 0.148, 0.157",
++   "x0.15_y1.3 0.152, 0.143",
++ ]
+
+ ❯ tests/scene.sal.collar-wing-eyes.test.ts:365:125
+    363|         const short = reads.filter((r) => r.runLeft < RUN_LEFT_AT_LEAS…
+    364|         const over = reads.filter((r) => r.count > COUNT_AT_MOST).map(…
+    365|         expect.soft(short, `${tier}: eyes whose run is under ${RUN_LEF…
+       |                                                                                                                             ^
+    366|         expect.soft(over, `${tier}: eyes whose count is over ${COUNT_A…
+    367|       } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL   unit  tests/scene.sal.collar-wing-eyes.test.ts > Sal's collar wings from 13 eyes (B4210 (2), B4246) > film: from each eye the wings' top edge runs up beside the head (0.30 W left, 0.24 W right) with at most 0.02 of their px over the face
+AssertionError: film: eyes whose run is under 0.3 W left or 0.24 W right: expected [ 'close 0.190, 0.185', …(12) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "close 0.190, 0.185",
++   "seat 0.178, 0.178",
++   "eL 0.178, 0.178",
++   "eR 0.179, 0.175",
++   "x-0.15_y1.1 0.170, 0.179",
++   "x0_y1.1 0.173, 0.178",
++   "x0.15_y1.1 0.175, 0.170",
++   "x-0.15_y1.2 0.180, 0.180",
++   "x0_y1.2 0.188, 0.178",
++   "x0.15_y1.2 0.194, 0.171",
++   "x-0.15_y1.3 0.182, 0.191",
++   "x0_y1.3 0.186, 0.186",
++   "x0.15_y1.3 0.202, 0.183",
++ ]
+
+ ❯ tests/scene.sal.collar-wing-eyes.test.ts:365:125
+    363|         const short = reads.filter((r) => r.runLeft < RUN_LEFT_AT_LEAS…
+    364|         const over = reads.filter((r) => r.count > COUNT_AT_MOST).map(…
+    365|         expect.soft(short, `${tier}: eyes whose run is under ${RUN_LEF…
+       |                                                                                                                             ^
+    366|         expect.soft(over, `${tier}: eyes whose count is over ${COUNT_A…
+    367|       } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL   unit  tests/scene.sal.collar-wing-eyes.test.ts > Sal's collar wings against the readers' bars of sheet m354 (B4614) > rough: from each eye the wings run 0.53 W left and 0.46 W right over the jaw line, stand 0.177 to 0.21 W broad half way up, with no gap to the head, no step over 5 px in the edge against the face and no pale cloth beside the head
+AssertionError: rough: eyes whose run over the jaw line is under 0.53 W left or 0.46 W right: expected [ 'close 0.211, 0.207', …(12) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "close 0.211, 0.207",
++   "seat 0.202, 0.194",
++   "eL 0.206, 0.202",
++   "eR 0.210, 0.198",
++   "x-0.15_y1.1 0.201, 0.189",
++   "x0_y1.1 0.202, 0.190",
++   "x0.15_y1.1 0.206, 0.191",
++   "x-0.15_y1.2 0.205, 0.205",
++   "x0_y1.2 0.206, 0.198",
++   "x0.15_y1.2 0.212, 0.196",
++   "x-0.15_y1.3 0.208, 0.216",
++   "x0_y1.3 0.213, 0.213",
++   "x0.15_y1.3 0.217, 0.202",
++ ]
+
+ ❯ tests/scene.sal.collar-wing-eyes.test.ts:384:269
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL   unit  tests/scene.sal.collar-wing-eyes.test.ts > Sal's collar wings against the readers' bars of sheet m354 (B4614) > rough: from each eye the wings run 0.53 W left and 0.46 W right over the jaw line, stand 0.177 to 0.21 W broad half way up, with no gap to the head, no step over 5 px in the edge against the face and no pale cloth beside the head
+AssertionError: rough: eyes whose wing is under 0.177 W or over 0.21 W broad half way up: expected [ 'close 0.340, 0.316', …(12) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "close 0.340, 0.316",
++   "seat 0.387, 0.323",
++   "eL 0.370, 0.319",
++   "eR 0.339, 0.350",
++   "x-0.15_y1.1 0.351, 0.386",
++   "x0_y1.1 0.376, 0.388",
++   "x0.15_y1.1 0.401, 0.397",
++   "x-0.15_y1.2 0.368, 0.341",
++   "x0_y1.2 0.366, 0.346",
++   "x0.15_y1.2 0.345, 0.329",
++   "x-0.15_y1.3 0.333, 0.286",
++   "x0_y1.3 0.315, 0.260",
++   "x0.15_y1.3 0.332, 0.304",
++ ]
+
+ ❯ tests/scene.sal.collar-wing-eyes.test.ts:385:316
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL   unit  tests/scene.sal.collar-wing-eyes.test.ts > Sal's collar wings against the readers' bars of sheet m354 (B4614) > rough: from each eye the wings run 0.53 W left and 0.46 W right over the jaw line, stand 0.177 to 0.21 W broad half way up, with no gap to the head, no step over 5 px in the edge against the face and no pale cloth beside the head
+AssertionError: rough: eyes with pale cloth that is no wing beside the head: expected [ 'close 129 px', 'seat 33 px', …(11) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "close 129 px",
++   "seat 33 px",
++   "eL 129 px",
++   "eR 116 px",
++   "x-0.15_y1.1 177 px",
++   "x0_y1.1 110 px",
++   "x0.15_y1.1 66 px",
++   "x-0.15_y1.2 176 px",
++   "x0_y1.2 121 px",
++   "x0.15_y1.2 102 px",
++   "x-0.15_y1.3 163 px",
++   "x0_y1.3 122 px",
++   "x0.15_y1.3 112 px",
++ ]
+
+ ❯ tests/scene.sal.collar-wing-eyes.test.ts:388:173
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL   unit  tests/scene.sal.collar-wing-eyes.test.ts > Sal's collar wings against the readers' bars of sheet m354 (B4614) > film: from each eye the wings run 0.53 W left and 0.46 W right over the jaw line, stand 0.177 to 0.21 W broad half way up, with no gap to the head, no step over 5 px in the edge against the face and no pale cloth beside the head
+AssertionError: film: eyes whose run over the jaw line is under 0.53 W left or 0.46 W right: expected [ 'close 0.215, 0.207', …(12) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "close 0.215, 0.207",
++   "seat 0.202, 0.194",
++   "eL 0.210, 0.206",
++   "eR 0.210, 0.202",
++   "x-0.15_y1.1 0.204, 0.204",
++   "x0_y1.1 0.209, 0.205",
++   "x0.15_y1.1 0.210, 0.202",
++   "x-0.15_y1.2 0.208, 0.208",
++   "x0_y1.2 0.210, 0.202",
++   "x0.15_y1.2 0.215, 0.199",
++   "x-0.15_y1.3 0.207, 0.211",
++   "x0_y1.3 0.213, 0.205",
++   "x0.15_y1.3 0.222, 0.202",
++ ]
+
+ ❯ tests/scene.sal.collar-wing-eyes.test.ts:384:269
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL   unit  tests/scene.sal.collar-wing-eyes.test.ts > Sal's collar wings against the readers' bars of sheet m354 (B4614) > film: from each eye the wings run 0.53 W left and 0.46 W right over the jaw line, stand 0.177 to 0.21 W broad half way up, with no gap to the head, no step over 5 px in the edge against the face and no pale cloth beside the head
+AssertionError: film: eyes whose wing is under 0.177 W or over 0.21 W broad half way up: expected [ 'seat 0.218, 0.194', …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "seat 0.218, 0.194",
++   "x-0.15_y1.1 0.227, 0.192",
++   "x0_y1.1 0.213, 0.202",
++   "x-0.15_y1.2 0.212, 0.185",
++   "x-0.15_y1.3 0.211, 0.188",
++ ]
+
+ ❯ tests/scene.sal.collar-wing-eyes.test.ts:385:316
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL   unit  tests/scene.sal.collar-wing-eyes.test.ts > Sal's collar wings against the readers' bars of sheet m354 (B4614) > film: from each eye the wings run 0.53 W left and 0.46 W right over the jaw line, stand 0.177 to 0.21 W broad half way up, with no gap to the head, no step over 5 px in the edge against the face and no pale cloth beside the head
+AssertionError: film: eyes with gap px between the head and a wing: expected [ 'x-0.15_y1.1 2 px', …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "x-0.15_y1.1 2 px",
++   "x-0.15_y1.2 5 px",
++   "x-0.15_y1.3 1 px",
++ ]
+
+ ❯ tests/scene.sal.collar-wing-eyes.test.ts:386:162
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL   unit  tests/scene.sal.collar-wing-eyes.test.ts > Sal's collar wings against the readers' bars of sheet m354 (B4614) > film: from each eye the wings run 0.53 W left and 0.46 W right over the jaw line, stand 0.177 to 0.21 W broad half way up, with no gap to the head, no step over 5 px in the edge against the face and no pale cloth beside the head
+AssertionError: film: eyes with pale cloth that is no wing beside the head: expected [ 'close 128 px', 'seat 19 px', …(11) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "close 128 px",
++   "seat 19 px",
++   "eL 79 px",
++   "eR 89 px",
++   "x-0.15_y1.1 88 px",
++   "x0_y1.1 70 px",
++   "x0.15_y1.1 136 px",
++   "x-0.15_y1.2 72 px",
++   "x0_y1.2 76 px",
++   "x0.15_y1.2 125 px",
++   "x-0.15_y1.3 130 px",
++   "x0_y1.3 194 px",
++   "x0.15_y1.3 207 px",
++ ]
+
+ ❯ tests/scene.sal.collar-wing-eyes.test.ts:388:173
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  06:16:05
+   Duration  12.28s (transform 2.36s, setup 0ms, import 2.98s, tests 9.10s, environment 0ms)
+
+EXIT 1

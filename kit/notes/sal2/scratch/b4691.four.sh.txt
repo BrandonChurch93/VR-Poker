@@ -1,0 +1,8 @@
+#!/bin/bash
+# four.sh <name> <form json>: rough close, film close, rough seat, film seat; one at a time, 10 s between
+D=/tmp/k/thirteen/wide
+$D/one.sh $1_rough_close rough "" "$2"; sleep 10
+$D/one.sh $1_film_close film "" "$2"; sleep 10
+$D/one.sh $1_rough_seat rough 1 "$2"; sleep 10
+$D/one.sh $1_film_seat film 1 "$2"
+echo ALL > $D/$1.four.done

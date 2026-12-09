@@ -1,0 +1,38 @@
+w1_rough_close         W2 256 px, jaw row 562; run 0.578, 0.586; width 0.145, 0.137; gap 490 px; step 54.0 px (0.211 W) at (482, 415) +54 against 0.0; pale 74 px; wing px 16813
+w2_rough_close         W2 256 px, jaw row 562; run 0.547, 0.602; width 0.172, 0.176; gap 444 px; step 52.0 px (0.203 W) at (486, 471) -52 against 0.0; pale 76 px; wing px 18444
+w3_rough_close         W2 256 px, jaw row 562; run 0.570, 0.574; width 0.211, 0.215; gap 515 px; step 7.0 px (0.027 W) at (227, 429) +10 against 3.0; pale 77 px; wing px 21305
+w4_rough_close         W2 256 px, jaw row 562; run 0.570, 0.570; width 0.191, 0.195; gap 489 px; step 4.5 px (0.018 W) at (227, 429) +8 against 3.5; pale 75 px; wing px 20222
+w4_rough_seat          W2 124 px, jaw row 463; run 0.540, 0.556; width 0.185, 0.194; gap 92 px; step 3.0 px (0.024 W) at (698, 416) +0 against 3.0; pale 13 px; wing px 4606
+w2_film_close          W2 255 px, jaw row 562; run 0.620, 0.624; width 0.169, 0.165; gap 430 px; step 62.5 px (0.245 W) at (494, 409) +63 against 0.5; pale 88 px; wing px 18887
+w3_film_close          W2 255 px, jaw row 562; run 0.576, 0.580; width 0.204, 0.200; gap 479 px; step 4.0 px (0.016 W) at (478, 468) -1 against 3.0; pale 85 px; wing px 21687
+w4_film_close          W2 255 px, jaw row 562; run 0.576, 0.580; width 0.188, 0.180; gap 481 px; step 4.0 px (0.016 W) at (478, 468) -1 against 3.0; pale 86 px; wing px 20510
+w4_film_seat           W2 124 px, jaw row 463; run 0.556, 0.548; width 0.185, 0.177; gap 104 px; step 3.0 px (0.024 W) at (602, 446) +3 against 0.0; pale 14 px; wing px 4663
+A_rough_close          W2 256 px, jaw row 562; run 0.211, 0.203; width 0.340, 0.316; gap 0 px; step 2.0 px (0.008 W) at (449, 516) -2 against 0.0; pale 129 px; wing px 12361
+Up_rough_close         W2 256 px, jaw row 562; run 0.520, 0.375; width 0.070, 0.086; gap 425 px; step 2.5 px (0.010 W) at (454, 519) +4 against 1.5; pale 79 px; wing px 13162
+A_film_close           W2 255 px, jaw row 562; run 0.216, 0.208; width 0.200, 0.196; gap 0 px; step 0 px (0.000 W); pale 129 px; wing px 11236
+Up_film_close          W2 255 px, jaw row 562; run 0.463, 0.373; width 0.067, 0.067; gap 399 px; step 3.0 px (0.012 W) at (432, 527) +3 against 0.0; pale 123 px; wing px 13412
+A_rough_seat           W2 124 px, jaw row 463; run 0.202, 0.194; width 0.323, 0.323; gap 0 px; step 2.0 px (0.016 W) at (594, 439) -1 against 1.0; pale 33 px; wing px 12334
+Up_rough_seat          W2 124 px, jaw row 463; run 0.508, 0.379; width 0.065, 0.081; gap 81 px; step 2.5 px (0.020 W) at (589, 447) -1 against 1.5; pale 13 px; wing px 2991
+A_film_seat            W2 124 px, jaw row 463; run 0.202, 0.194; width 0.202, 0.194; gap 0 px; step 0 px (0.000 W); pale 18 px; wing px 11881
+Up_film_seat           W2 124 px, jaw row 463; run 0.452, 0.371; width 0.065, 0.065; gap 84 px; step 3.0 px (0.024 W) at (602, 446) +3 against 0.0; pale 15 px; wing px 3041
+
+film stop: face masks 1600 px a side, 0.24 mm a px at the face, grown 8 px; 1600 px a side, 0.24 mm a px at the face, grown 8 px
+film stop: face mesh 47916 triangles; 5254 wing triangles wholly before the face dropped; 0 points before the face as they stand held where they stand; 3 rounds, 18227 points added (26784 in the mesh, 7205 wing points used), triangles 11688 -> 15287; 1902 wing points pushed out from the middle to the face's outline, the most 13.6 mm; 216747 looks
+film normals (B4614, by leaf): 10031 wing triangles in 357 leaves (the largest 828, 824, 822, 806, 463, 378, 335, 264 triangles; 111 of 1 or 2), joined over 11873 edges and split at 456 (facings 45 deg or more apart in the file); 20504 places; 6 rounds of the neighbours' mean; 7205 wing points given a normal (1241 on the border of two leaves take both by area; 15421 left, in no wing triangle); against the file's own: 483 points turned over 30 deg, the most 136 deg; 0 triangles without area in the file
+film fit (B4547): the head's points moved 0.000 mm at most between the fitting and the still
+EXIT 0 11:11:26 PM
+film stop: face masks 1600 px a side, 0.24 mm a px at the face, grown 8 px; 1600 px a side, 0.24 mm a px at the face, grown 8 px
+film stop: face mesh 47916 triangles; 5254 wing triangles wholly before the face dropped; 0 points before the face as they stand held where they stand; 3 rounds, 18227 points added (26784 in the mesh, 7205 wing points used), triangles 11688 -> 15287; 1902 wing points pushed out from the middle to the face's outline, the most 13.6 mm; 216747 looks
+film normals (B4614, by leaf): 10031 wing triangles in 357 leaves (the largest 828, 824, 822, 806, 463, 378, 335, 264 triangles; 111 of 1 or 2), joined over 11873 edges and split at 456 (facings 45 deg or more apart in the file); 20504 places; 6 rounds of the neighbours' mean; 7205 wing points given a normal (1241 on the border of two leaves take both by area; 15421 left, in no wing triangle); against the file's own: 483 points turned over 30 deg, the most 136 deg; 0 triangles without area in the file
+film fit (B4547): the head's points moved 0.000 mm at most between the fitting and the still
+EXIT 0 11:15:18 PM
+rough stop: face masks 1600 px a side, 0.22 mm a px at the face, grown 9 px; 1600 px a side, 0.22 mm a px at the face, grown 9 px
+rough stop: face mesh 11637 triangles; 458 wing triangles wholly before the face dropped; 0 points before the face as they stand held where they stand; 3 rounds, 1877 points added (9478 in the mesh, 979 wing points used), triangles 2646 -> 3310; 231 wing points pushed out from the middle to the face's outline, the most 17.3 mm; 22397 looks
+rough normals (B4614, by leaf): 1013 wing triangles in 81 leaves (the largest 113, 71, 59, 48, 40, 39, 32, 32 triangles; 28 of 1 or 2), joined over 1049 edges and split at 78 (facings 45 deg or more apart in the file); 2033 places; 6 rounds of the neighbours' mean; 979 wing points given a normal (153 on the border of two leaves take both by area; 1428 left, in no wing triangle); against the file's own: 63 points turned over 30 deg, the most 68 deg; 0 triangles without area in the file
+rough fit (B4547): the head's points moved 0.000 mm at most between the fitting and the still
+EXIT 0 11:09:35 PM
+rough stop: face masks 1600 px a side, 0.22 mm a px at the face, grown 9 px; 1600 px a side, 0.22 mm a px at the face, grown 9 px
+rough stop: face mesh 11637 triangles; 458 wing triangles wholly before the face dropped; 0 points before the face as they stand held where they stand; 3 rounds, 1877 points added (9478 in the mesh, 979 wing points used), triangles 2646 -> 3310; 231 wing points pushed out from the middle to the face's outline, the most 17.3 mm; 22397 looks
+rough normals (B4614, by leaf): 1013 wing triangles in 81 leaves (the largest 113, 71, 59, 48, 40, 39, 32, 32 triangles; 28 of 1 or 2), joined over 1049 edges and split at 78 (facings 45 deg or more apart in the file); 2033 places; 6 rounds of the neighbours' mean; 979 wing points given a normal (153 on the border of two leaves take both by area; 1428 left, in no wing triangle); against the file's own: 63 points turned over 30 deg, the most 68 deg; 0 triangles without area in the file
+rough fit (B4547): the head's points moved 0.000 mm at most between the fitting and the still
+EXIT 0 11:12:06 PM
