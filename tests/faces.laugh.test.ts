@@ -65,7 +65,7 @@ describe("body laugh on the face (B534 / B538)", () => {
     const peakJaw: Record<ManName, number> = { Sal: 0, Vince: 0, Donnie: 0 };
     for (const man of ["Sal", "Vince", "Donnie"] as const) {
       const w = worldWith(1987, man, null);
-      addSpeaking(w, man, man === "Sal" ? "D1.r01" : man === "Vince" ? "D2.r04" : "F1.31", since, until);
+      addSpeaking(w, man, man === "Sal" ? "D1.r01" : man === "Vince" ? "F1.17" : "F1.31", since, until);
       const s = w.men[man];
       s.action = "laugh";
       s.actionSince = since;
@@ -328,7 +328,7 @@ describe("body laugh on the face (B534 / B538)", () => {
 
   it("opens Vince's mouth visibly on his body laugh pulse when his laugh sound plays (B551 / B582 / B3234 (1))", () => {
     const w = worldWith(1987, "Vince", null, 0);
-    addSpeaking(w, "Vince", "D2.r04", since, until);
+    addSpeaking(w, "Vince", "F1.17", since, until);
     w.men.Vince.action = "laugh";
     w.men.Vince.actionSince = since;
     w.men.Vince.actionUntil = until;
@@ -369,7 +369,7 @@ describe("body laugh on the face (B534 / B538)", () => {
       const wSound = worldWith(1987, man, null, 0);
       const soundStart = since + 10;
       const soundEnd = since + 50;
-      addSpeaking(wSound, man, man === "Sal" ? "D1.r01" : man === "Vince" ? "D2.r04" : "F1.31", soundStart, soundEnd);
+      addSpeaking(wSound, man, man === "Sal" ? "D1.r01" : man === "Vince" ? "F1.17" : "F1.31", soundStart, soundEnd);
       const during = faceAt({
         man,
         world: wSound,
