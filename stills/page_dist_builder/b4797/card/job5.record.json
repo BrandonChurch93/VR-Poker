@@ -1,0 +1,1677 @@
+{
+ "machine": {
+  "nvidia": "Tesla T4, 620.70.06, 15360 MiB",
+  "libs": "libEGL.so.1 libEGL.so.1.1.0 libEGL_mesa.so.0 libEGL_mesa.so.0.0.0 libEGL_nvidia.so.0 libEGL_nvidia.so.620.70.06 libGLESv1_CM_nvidia.so.1 libGLESv1_CM_nvidia.so.620.70.06 libGLESv2_nvidia.so.2 libGLESv2_nvidia.so.620.70.06 libGLX_nvidia.so.0 libGLX_nvidia.so.620.70.06 libnvidia-allocator.so.1 libnvidia-allocator.so.620.70.06 libnvidia-cfg.so.1 libnvidia-cfg.so.620.70.06 libnvidia-eglcore.so.620.70.06 libnvidia-encode.so.1 libnvidia-encode.so.620.70.06 libnvidia-fbc.so.1 libnvidia-fbc.so.620.70.06 libnvidia-glcore.so.620.70.06 libnvidia-glsi.so.620.70.06 libnvidia-glvkspirv.so.620.70.06 libnvidia-gpucomp.so.620.70.06 libnvidia-ml.so.1 libnvidia-ml.so.620.70.06 libnvidia-ngx.so.1 libnvidia-ngx.so.620.70.06 libnvidia-nvvm.so.4 libnvidia-nvvm.so.620.70.06 libnvidia-opencl.so.1 libnvidia-opencl.so.620.70.06 libnvidia-opticalflow.so libnvidia-opticalflow.so.1 libnvidia-opticalflow.so.620.70.06 libnvidia-pkcs11-openssl3.so.620.70.06 libnvidia-pkcs11.so.620.70.06 libnvidia-ptxjitcompiler.so.1 libnvidia-ptxjitcompiler.so.620.70.06 libnvidia-rtcore.so.620.70.06 libnvidia-tls.so.620.70.06 libvdpau_nvidia.so.1 libvdpau_nvidia.so.620.70.06 libvulkan.so.1 libvulkan.so.1.3.239 libvulkan_intel.so libvulkan_intel_hasvk.so libvulkan_lvp.so libvulkan_radeon.so",
+  "vulkaninfo": "deviceName         = Tesla T4\n\tdriverName         = NVIDIA\n\tdeviceName         = llvmpipe (LLVM 15.0.6, 256 bits)\n\tdriverName         = llvmpipe",
+  "cpu": "4\nmodel name\t: unknown",
+  "folder": "index-Biq_BxHE.js",
+  "browser": "/root/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+  "browsersDir": "chromium-1148 chromium-1255 chromium_headless_shell-1148 chromium_headless_shell-1255 ffmpeg-1010 ffmpeg-1013"
+ },
+ "startedUtc": "2026-12-09 08:52:38",
+ "steps": [
+  {
+   "step": "A probe",
+   "probe": {
+    "browser": "159.0.8154.6",
+    "afterS": 2.66,
+    "state": {
+     "vrPoker": true,
+     "keys": [
+      "contextHold",
+      "ready",
+      "drawn",
+      "info",
+      "setFormat",
+      "setTier",
+      "setDiagnostic",
+      "setCaptions",
+      "redraw",
+      "loadTake"
+     ],
+     "failed": null,
+     "seatedIsFunction": true,
+     "note": "VR Poker, still being built.",
+     "sit": {
+      "disabled": true,
+      "busy": "true"
+     }
+    },
+    "sitFirstReadOffered": null,
+    "gl": {
+     "webgl2": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+     "webgl": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)"
+    },
+    "pageNamesDrawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+    "errs": []
+   },
+   "flags": "--use-angle=vulkan --enable-gpu",
+   "launcherStarted": "1796806363 /root/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOver",
+   "seconds": 4.8,
+   "atMinute": 0.15
+  },
+  {
+   "step": "first load, the list, the maps, each group left out",
+   "load": {
+    "load": 1,
+    "atMinute": 0.2,
+    "seconds": 105.7,
+    "first": "9630ea549736",
+    "firstDrawS": 20.17,
+    "listed": "9630ea549736",
+    "listedDrawS": 0.99,
+    "afterMaps": "9630ea549736",
+    "afterMapsDrawS": 0.99,
+    "is": "usual",
+    "readyS": 9.47,
+    "pageLines": [],
+    "shapesSeen": 193,
+    "drawn": {
+     "sal": 31,
+     "vince": 23,
+     "donnie": 30
+    },
+    "listDigest": "bdf4e7d57400",
+    "drawnHereNotUnderSoftware": [],
+    "drawnUnderSoftwareNotHere": [],
+    "drawnInOnlySomeCalls": [],
+    "notFinite": [],
+    "maps": {
+     "sal": {
+      "size": [
+       512,
+       512
+      ],
+      "type": 1014,
+      "compare": 515,
+      "reversed": false,
+      "fb": true,
+      "glError": 0,
+      "sha": "19360299c5fe",
+      "sameBytesAsSoftware": false,
+      "covered": 105059,
+      "coveredSoftware": 105066,
+      "nearest": 0.84702,
+      "nearestSoftware": 0.84702,
+      "pxApartOver0.0005": 190,
+      "pxApartOver0.005": 122,
+      "pxNearerHereOver0.005": 64,
+      "pxFartherHereOver0.005": 58,
+      "largestApart": 0.12952
+     },
+     "vince": {
+      "size": [
+       512,
+       512
+      ],
+      "type": 1014,
+      "compare": 515,
+      "reversed": false,
+      "fb": true,
+      "glError": 0,
+      "sha": "599c1bb5ffd4",
+      "sameBytesAsSoftware": false,
+      "covered": 262144,
+      "coveredSoftware": 55879,
+      "nearest": 0.0,
+      "nearestSoftware": 0.801,
+      "pxApartOver0.0005": 262144,
+      "pxApartOver0.005": 262144,
+      "pxNearerHereOver0.005": 262144,
+      "pxFartherHereOver0.005": 0,
+      "largestApart": 1.0
+     },
+     "donnie": {
+      "size": [
+       512,
+       512
+      ],
+      "type": 1014,
+      "compare": 515,
+      "reversed": false,
+      "fb": true,
+      "glError": 0,
+      "sha": "9102ca40099b",
+      "sameBytesAsSoftware": false,
+      "covered": 59488,
+      "coveredSoftware": 59484,
+      "nearest": 0.8148,
+      "nearestSoftware": 0.81478,
+      "pxApartOver0.0005": 96,
+      "pxApartOver0.005": 33,
+      "pxNearerHereOver0.005": 12,
+      "pxFartherHereOver0.005": 21,
+      "largestApart": 0.15303
+     }
+    },
+    "cast": {
+     "map": "vince",
+     "last": "9630ea549736",
+     "groups": [
+      {
+       "leftOut": "vince.built/vince_belt",
+       "still": "9630ea549736",
+       "drawS": 0.98,
+       "differ": 0,
+       "over8": 0,
+       "brighterOfOver8": 0,
+       "over8ByColumn": null,
+       "againstSoftwareOver8": 193899,
+       "againstSoftwareOver8AtXUnder680": 170337
+      },
+      {
+       "leftOut": "vince.built/vince_body",
+       "still": "9630ea549736",
+       "drawS": 0.95,
+       "differ": 0,
+       "over8": 0,
+       "brighterOfOver8": 0,
+       "over8ByColumn": null,
+       "againstSoftwareOver8": 193899,
+       "againstSoftwareOver8AtXUnder680": 170337
+      },
+      {
+       "leftOut": "vince.built/vince_buckle",
+       "still": "9630ea549736",
+       "drawS": 0.92,
+       "differ": 0,
+       "over8": 0,
+       "brighterOfOver8": 0,
+       "over8ByColumn": null,
+       "againstSoftwareOver8": 193899,
+       "againstSoftwareOver8AtXUnder680": 170337
+      },
+      {
+       "leftOut": "vince.built/vince_buttons",
+       "still": "9630ea549736",
+       "drawS": 0.93,
+       "differ": 0,
+       "over8": 0,
+       "brighterOfOver8": 0,
+       "over8ByColumn": null,
+       "againstSoftwareOver8": 193899,
+       "againstSoftwareOver8AtXUnder680": 170337
+      },
+      {
+       "leftOut": "vince.built/vince_jacket",
+       "still": "9630ea549736",
+       "drawS": 0.88,
+       "differ": 0,
+       "over8": 0,
+       "brighterOfOver8": 0,
+       "over8ByColumn": null,
+       "againstSoftwareOver8": 193899,
+       "againstSoftwareOver8AtXUnder680": 170337
+      },
+      {
+       "leftOut": "vince.built/vince_shoes",
+       "still": "9630ea549736",
+       "drawS": 0.91,
+       "differ": 0,
+       "over8": 0,
+       "brighterOfOver8": 0,
+       "over8ByColumn": null,
+       "againstSoftwareOver8": 193899,
+       "againstSoftwareOver8AtXUnder680": 170337
+      },
+      {
+       "leftOut": "vince.built/vince_trousers",
+       "still": "9630ea549736",
+       "drawS": 0.93,
+       "differ": 0,
+       "over8": 0,
+       "brighterOfOver8": 0,
+       "over8ByColumn": null,
+       "againstSoftwareOver8": 193899,
+       "againstSoftwareOver8AtXUnder680": 170337
+      },
+      {
+       "leftOut": "vince.built/vince_turtleneck",
+       "still": "9630ea549736",
+       "drawS": 0.92,
+       "differ": 0,
+       "over8": 0,
+       "brighterOfOver8": 0,
+       "over8ByColumn": null,
+       "againstSoftwareOver8": 193899,
+       "againstSoftwareOver8AtXUnder680": 170337
+      },
+      {
+       "leftOut": "vince.built/head",
+       "still": "9630ea549736",
+       "drawS": 0.91,
+       "differ": 0,
+       "over8": 0,
+       "brighterOfOver8": 0,
+       "over8ByColumn": null,
+       "againstSoftwareOver8": 193899,
+       "againstSoftwareOver8AtXUnder680": 170337
+      },
+      {
+       "leftOut": "table/every card",
+       "still": "9630ea549736",
+       "drawS": 0.92,
+       "differ": 0,
+       "over8": 0,
+       "brighterOfOver8": 0,
+       "over8ByColumn": null,
+       "againstSoftwareOver8": 193899,
+       "againstSoftwareOver8AtXUnder680": 170337
+      },
+      {
+       "leftOut": "table/every stack",
+       "still": "9630ea549736",
+       "drawS": 0.91,
+       "differ": 0,
+       "over8": 0,
+       "brighterOfOver8": 0,
+       "over8ByColumn": null,
+       "againstSoftwareOver8": 193899,
+       "againstSoftwareOver8AtXUnder680": 170337
+      },
+      {
+       "leftOut": "table/every roll",
+       "still": "9630ea549736",
+       "drawS": 0.94,
+       "differ": 0,
+       "over8": 0,
+       "brighterOfOver8": 0,
+       "over8ByColumn": null,
+       "againstSoftwareOver8": 193899,
+       "againstSoftwareOver8AtXUnder680": 170337
+      },
+      {
+       "leftOut": "table/every glass",
+       "still": "9630ea549736",
+       "drawS": 0.92,
+       "differ": 0,
+       "over8": 0,
+       "brighterOfOver8": 0,
+       "over8ByColumn": null,
+       "againstSoftwareOver8": 193899,
+       "againstSoftwareOver8AtXUnder680": 170337
+      },
+      {
+       "leftOut": "table/every whiskey_bottle",
+       "still": "9630ea549736",
+       "drawS": 0.91,
+       "differ": 0,
+       "over8": 0,
+       "brighterOfOver8": 0,
+       "over8ByColumn": null,
+       "againstSoftwareOver8": 193899,
+       "againstSoftwareOver8AtXUnder680": 170337
+      },
+      {
+       "leftOut": "table/every lighter",
+       "still": "9630ea549736",
+       "drawS": 0.93,
+       "differ": 0,
+       "over8": 0,
+       "brighterOfOver8": 0,
+       "over8ByColumn": null,
+       "againstSoftwareOver8": 193899,
+       "againstSoftwareOver8AtXUnder680": 170337
+      },
+      {
+       "leftOut": "table/every die",
+       "still": "9630ea549736",
+       "drawS": 0.83,
+       "differ": 0,
+       "over8": 0,
+       "brighterOfOver8": 0,
+       "over8ByColumn": null,
+       "againstSoftwareOver8": 193899,
+       "againstSoftwareOver8AtXUnder680": 170337
+      },
+      {
+       "leftOut": "table/every keys",
+       "still": "9630ea549736",
+       "drawS": 0.92,
+       "differ": 0,
+       "over8": 0,
+       "brighterOfOver8": 0,
+       "over8ByColumn": null,
+       "againstSoftwareOver8": 193899,
+       "againstSoftwareOver8AtXUnder680": 170337
+      },
+      {
+       "leftOut": "table/every cigar_box",
+       "still": "9630ea549736",
+       "drawS": 0.9,
+       "differ": 0,
+       "over8": 0,
+       "brighterOfOver8": 0,
+       "over8ByColumn": null,
+       "againstSoftwareOver8": 193899,
+       "againstSoftwareOver8AtXUnder680": 170337
+      },
+      {
+       "leftOut": "table/every cigar_cutter",
+       "still": "9630ea549736",
+       "drawS": 0.92,
+       "differ": 0,
+       "over8": 0,
+       "brighterOfOver8": 0,
+       "over8ByColumn": null,
+       "againstSoftwareOver8": 193899,
+       "againstSoftwareOver8AtXUnder680": 170337
+      },
+      {
+       "leftOut": "table/every matchbook",
+       "still": "9630ea549736",
+       "drawS": 0.91,
+       "differ": 0,
+       "over8": 0,
+       "brighterOfOver8": 0,
+       "over8ByColumn": null,
+       "againstSoftwareOver8": 193899,
+       "againstSoftwareOver8AtXUnder680": 170337
+      },
+      {
+       "leftOut": "table/every peanut_bowl",
+       "still": "9630ea549736",
+       "drawS": 0.91,
+       "differ": 0,
+       "over8": 0,
+       "brighterOfOver8": 0,
+       "over8ByColumn": null,
+       "againstSoftwareOver8": 193899,
+       "againstSoftwareOver8AtXUnder680": 170337
+      },
+      {
+       "leftOut": "table/every bottle_opener",
+       "still": "9630ea549736",
+       "drawS": 0.9,
+       "differ": 0,
+       "over8": 0,
+       "brighterOfOver8": 0,
+       "over8ByColumn": null,
+       "againstSoftwareOver8": 193899,
+       "againstSoftwareOver8AtXUnder680": 170337
+      },
+      {
+       "leftOut": "table/every cap",
+       "still": "9630ea549736",
+       "drawS": 0.9,
+       "differ": 0,
+       "over8": 0,
+       "brighterOfOver8": 0,
+       "over8ByColumn": null,
+       "againstSoftwareOver8": 193899,
+       "againstSoftwareOver8AtXUnder680": 170337
+      },
+      {
+       "leftOut": "(every shape)",
+       "still": "9630ea549736",
+       "drawS": 0.89,
+       "differ": 0,
+       "over8": 0,
+       "brighterOfOver8": 0,
+       "over8ByColumn": null,
+       "againstSoftwareOver8": 193899,
+       "againstSoftwareOver8AtXUnder680": 170337
+      },
+      {
+       "leftOut": "(nothing; bias of -0.0008 times 5)",
+       "still": "10f083bd59f6",
+       "drawS": 0.83,
+       "differ": 21819,
+       "over8": 2038,
+       "brighterOfOver8": 0,
+       "over8ByColumn": [
+        1225,
+        800,
+        13,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "againstSoftwareOver8": 196475,
+       "againstSoftwareOver8AtXUnder680": 172897
+      },
+      {
+       "leftOut": "(nothing; normalBias of 0.024 times 3)",
+       "still": "74f680204cbd",
+       "drawS": 0.91,
+       "differ": 22365,
+       "over8": 1723,
+       "brighterOfOver8": 19,
+       "over8ByColumn": [
+        1225,
+        479,
+        19,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "againstSoftwareOver8": 195959,
+       "againstSoftwareOver8AtXUnder680": 172416
+      },
+      {
+       "leftOut": "(nothing; lights kept from casting: world.light.man-top-sal, world.light.man-top-vince, world.light.man-top-donnie, world.light.lamp)",
+       "still": "cb06f39f61ec",
+       "drawS": 14.52,
+       "differ": 711277,
+       "over8": 459975,
+       "brighterOfOver8": 459835,
+       "over8ByColumn": [
+        145580,
+        99214,
+        25229,
+        21980,
+        19549,
+        45043,
+        80216,
+        23164
+       ],
+       "againstSoftwareOver8": 306861,
+       "againstSoftwareOver8AtXUnder680": 80570
+      },
+      {
+       "leftOut": "(nothing; lights kept from casting: world.light.man-top-sal, world.light.man-top-donnie, world.light.lamp)",
+       "still": "d4577b44f8d8",
+       "drawS": 15.46,
+       "differ": 384547,
+       "over8": 239680,
+       "brighterOfOver8": 219045,
+       "over8ByColumn": [
+        20495,
+        9326,
+        19907,
+        21980,
+        19549,
+        45043,
+        80216,
+        23164
+       ],
+       "againstSoftwareOver8": 431517,
+       "againstSoftwareOver8AtXUnder680": 199945
+      },
+      {
+       "leftOut": "(nothing; lights kept from casting: world.light.lamp)",
+       "still": "45f15971232d",
+       "drawS": 16.63,
+       "differ": 225228,
+       "over8": 126642,
+       "brighterOfOver8": 126558,
+       "over8ByColumn": [
+        0,
+        9326,
+        19907,
+        18072,
+        7888,
+        45028,
+        26421,
+        0
+       ],
+       "againstSoftwareOver8": 319363,
+       "againstSoftwareOver8AtXUnder680": 179532
+      }
+     ],
+     "vinceTopShadowAlone": {
+      "over8": 261149,
+      "over8ByColumn": [
+       165974,
+       89888,
+       5287,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "over32": 66187
+     },
+     "noLightCastsAgainstSoftwareUsualOver8ByColumn": [
+      28500,
+      52070,
+      23588,
+      26945,
+      22508,
+      46601,
+      81732,
+      24917
+     ]
+    }
+   },
+   "seconds": 127.9,
+   "atMinute": 2.33
+  },
+  {
+   "step": "more loads, the list and the maps",
+   "loads": [
+    {
+     "load": 2,
+     "atMinute": 2.39,
+     "seconds": 18.8,
+     "first": "9630ea549736",
+     "firstDrawS": 5.25,
+     "listed": "9630ea549736",
+     "listedDrawS": 0.96,
+     "afterMaps": "9630ea549736",
+     "afterMapsDrawS": 0.98,
+     "is": "usual",
+     "readyS": 8.94,
+     "pageLines": [],
+     "shapesSeen": 193,
+     "drawn": {
+      "sal": 31,
+      "vince": 23,
+      "donnie": 30
+     },
+     "listDigest": "bdf4e7d57400",
+     "drawnHereNotUnderSoftware": [],
+     "drawnUnderSoftwareNotHere": [],
+     "drawnInOnlySomeCalls": [],
+     "notFinite": [],
+     "maps": {
+      "sal": {
+       "size": [
+        512,
+        512
+       ],
+       "type": 1014,
+       "compare": 515,
+       "reversed": false,
+       "fb": true,
+       "glError": 0,
+       "sha": "19360299c5fe",
+       "sameBytesAsSoftware": false,
+       "covered": 105059,
+       "coveredSoftware": 105066,
+       "nearest": 0.84702,
+       "nearestSoftware": 0.84702,
+       "pxApartOver0.0005": 190,
+       "pxApartOver0.005": 122,
+       "pxNearerHereOver0.005": 64,
+       "pxFartherHereOver0.005": 58,
+       "largestApart": 0.12952
+      },
+      "vince": {
+       "size": [
+        512,
+        512
+       ],
+       "type": 1014,
+       "compare": 515,
+       "reversed": false,
+       "fb": true,
+       "glError": 0,
+       "sha": "599c1bb5ffd4",
+       "sameBytesAsSoftware": false,
+       "covered": 262144,
+       "coveredSoftware": 55879,
+       "nearest": 0.0,
+       "nearestSoftware": 0.801,
+       "pxApartOver0.0005": 262144,
+       "pxApartOver0.005": 262144,
+       "pxNearerHereOver0.005": 262144,
+       "pxFartherHereOver0.005": 0,
+       "largestApart": 1.0
+      },
+      "donnie": {
+       "size": [
+        512,
+        512
+       ],
+       "type": 1014,
+       "compare": 515,
+       "reversed": false,
+       "fb": true,
+       "glError": 0,
+       "sha": "9102ca40099b",
+       "sameBytesAsSoftware": false,
+       "covered": 59488,
+       "coveredSoftware": 59484,
+       "nearest": 0.8148,
+       "nearestSoftware": 0.81478,
+       "pxApartOver0.0005": 96,
+       "pxApartOver0.005": 33,
+       "pxNearerHereOver0.005": 12,
+       "pxFartherHereOver0.005": 21,
+       "largestApart": 0.15303
+      }
+     }
+    },
+    {
+     "load": 3,
+     "atMinute": 2.7,
+     "seconds": 19.4,
+     "first": "9630ea549736",
+     "firstDrawS": 5.42,
+     "listed": "9630ea549736",
+     "listedDrawS": 1.01,
+     "afterMaps": "9630ea549736",
+     "afterMapsDrawS": 0.95,
+     "is": "usual",
+     "readyS": 9.16,
+     "pageLines": [],
+     "shapesSeen": 193,
+     "drawn": {
+      "sal": 31,
+      "vince": 23,
+      "donnie": 30
+     },
+     "listDigest": "bdf4e7d57400",
+     "drawnHereNotUnderSoftware": [],
+     "drawnUnderSoftwareNotHere": [],
+     "drawnInOnlySomeCalls": [],
+     "notFinite": [],
+     "maps": {
+      "sal": {
+       "size": [
+        512,
+        512
+       ],
+       "type": 1014,
+       "compare": 515,
+       "reversed": false,
+       "fb": true,
+       "glError": 0,
+       "sha": "19360299c5fe",
+       "sameBytesAsSoftware": false,
+       "covered": 105059,
+       "coveredSoftware": 105066,
+       "nearest": 0.84702,
+       "nearestSoftware": 0.84702,
+       "pxApartOver0.0005": 190,
+       "pxApartOver0.005": 122,
+       "pxNearerHereOver0.005": 64,
+       "pxFartherHereOver0.005": 58,
+       "largestApart": 0.12952
+      },
+      "vince": {
+       "size": [
+        512,
+        512
+       ],
+       "type": 1014,
+       "compare": 515,
+       "reversed": false,
+       "fb": true,
+       "glError": 0,
+       "sha": "599c1bb5ffd4",
+       "sameBytesAsSoftware": false,
+       "covered": 262144,
+       "coveredSoftware": 55879,
+       "nearest": 0.0,
+       "nearestSoftware": 0.801,
+       "pxApartOver0.0005": 262144,
+       "pxApartOver0.005": 262144,
+       "pxNearerHereOver0.005": 262144,
+       "pxFartherHereOver0.005": 0,
+       "largestApart": 1.0
+      },
+      "donnie": {
+       "size": [
+        512,
+        512
+       ],
+       "type": 1014,
+       "compare": 515,
+       "reversed": false,
+       "fb": true,
+       "glError": 0,
+       "sha": "9102ca40099b",
+       "sameBytesAsSoftware": false,
+       "covered": 59488,
+       "coveredSoftware": 59484,
+       "nearest": 0.8148,
+       "nearestSoftware": 0.81478,
+       "pxApartOver0.0005": 96,
+       "pxApartOver0.005": 33,
+       "pxNearerHereOver0.005": 12,
+       "pxFartherHereOver0.005": 21,
+       "largestApart": 0.15303
+      }
+     }
+    },
+    {
+     "load": 4,
+     "atMinute": 3.02,
+     "seconds": 18.8,
+     "first": "9630ea549736",
+     "firstDrawS": 5.26,
+     "listed": "9630ea549736",
+     "listedDrawS": 1,
+     "afterMaps": "9630ea549736",
+     "afterMapsDrawS": 0.93,
+     "is": "usual",
+     "readyS": 9.02,
+     "pageLines": [],
+     "shapesSeen": 193,
+     "drawn": {
+      "sal": 31,
+      "vince": 23,
+      "donnie": 30
+     },
+     "listDigest": "bdf4e7d57400",
+     "drawnHereNotUnderSoftware": [],
+     "drawnUnderSoftwareNotHere": [],
+     "drawnInOnlySomeCalls": [],
+     "notFinite": [],
+     "maps": {
+      "sal": {
+       "size": [
+        512,
+        512
+       ],
+       "type": 1014,
+       "compare": 515,
+       "reversed": false,
+       "fb": true,
+       "glError": 0,
+       "sha": "19360299c5fe",
+       "sameBytesAsSoftware": false,
+       "covered": 105059,
+       "coveredSoftware": 105066,
+       "nearest": 0.84702,
+       "nearestSoftware": 0.84702,
+       "pxApartOver0.0005": 190,
+       "pxApartOver0.005": 122,
+       "pxNearerHereOver0.005": 64,
+       "pxFartherHereOver0.005": 58,
+       "largestApart": 0.12952
+      },
+      "vince": {
+       "size": [
+        512,
+        512
+       ],
+       "type": 1014,
+       "compare": 515,
+       "reversed": false,
+       "fb": true,
+       "glError": 0,
+       "sha": "599c1bb5ffd4",
+       "sameBytesAsSoftware": false,
+       "covered": 262144,
+       "coveredSoftware": 55879,
+       "nearest": 0.0,
+       "nearestSoftware": 0.801,
+       "pxApartOver0.0005": 262144,
+       "pxApartOver0.005": 262144,
+       "pxNearerHereOver0.005": 262144,
+       "pxFartherHereOver0.005": 0,
+       "largestApart": 1.0
+      },
+      "donnie": {
+       "size": [
+        512,
+        512
+       ],
+       "type": 1014,
+       "compare": 515,
+       "reversed": false,
+       "fb": true,
+       "glError": 0,
+       "sha": "9102ca40099b",
+       "sameBytesAsSoftware": false,
+       "covered": 59488,
+       "coveredSoftware": 59484,
+       "nearest": 0.8148,
+       "nearestSoftware": 0.81478,
+       "pxApartOver0.0005": 96,
+       "pxApartOver0.005": 33,
+       "pxNearerHereOver0.005": 12,
+       "pxFartherHereOver0.005": 21,
+       "largestApart": 0.15303
+      }
+     }
+    },
+    {
+     "load": 5,
+     "atMinute": 3.34,
+     "seconds": 18.8,
+     "first": "9630ea549736",
+     "firstDrawS": 5.23,
+     "listed": "9630ea549736",
+     "listedDrawS": 0.98,
+     "afterMaps": "9630ea549736",
+     "afterMapsDrawS": 0.93,
+     "is": "usual",
+     "readyS": 8.98,
+     "pageLines": [],
+     "shapesSeen": 193,
+     "drawn": {
+      "sal": 31,
+      "vince": 23,
+      "donnie": 30
+     },
+     "listDigest": "bdf4e7d57400",
+     "drawnHereNotUnderSoftware": [],
+     "drawnUnderSoftwareNotHere": [],
+     "drawnInOnlySomeCalls": [],
+     "notFinite": [],
+     "maps": {
+      "sal": {
+       "size": [
+        512,
+        512
+       ],
+       "type": 1014,
+       "compare": 515,
+       "reversed": false,
+       "fb": true,
+       "glError": 0,
+       "sha": "19360299c5fe",
+       "sameBytesAsSoftware": false,
+       "covered": 105059,
+       "coveredSoftware": 105066,
+       "nearest": 0.84702,
+       "nearestSoftware": 0.84702,
+       "pxApartOver0.0005": 190,
+       "pxApartOver0.005": 122,
+       "pxNearerHereOver0.005": 64,
+       "pxFartherHereOver0.005": 58,
+       "largestApart": 0.12952
+      },
+      "vince": {
+       "size": [
+        512,
+        512
+       ],
+       "type": 1014,
+       "compare": 515,
+       "reversed": false,
+       "fb": true,
+       "glError": 0,
+       "sha": "599c1bb5ffd4",
+       "sameBytesAsSoftware": false,
+       "covered": 262144,
+       "coveredSoftware": 55879,
+       "nearest": 0.0,
+       "nearestSoftware": 0.801,
+       "pxApartOver0.0005": 262144,
+       "pxApartOver0.005": 262144,
+       "pxNearerHereOver0.005": 262144,
+       "pxFartherHereOver0.005": 0,
+       "largestApart": 1.0
+      },
+      "donnie": {
+       "size": [
+        512,
+        512
+       ],
+       "type": 1014,
+       "compare": 515,
+       "reversed": false,
+       "fb": true,
+       "glError": 0,
+       "sha": "9102ca40099b",
+       "sameBytesAsSoftware": false,
+       "covered": 59488,
+       "coveredSoftware": 59484,
+       "nearest": 0.8148,
+       "nearestSoftware": 0.81478,
+       "pxApartOver0.0005": 96,
+       "pxApartOver0.005": 33,
+       "pxNearerHereOver0.005": 12,
+       "pxFartherHereOver0.005": 21,
+       "largestApart": 0.15303
+      }
+     }
+    },
+    {
+     "load": 6,
+     "atMinute": 3.65,
+     "seconds": 18.6,
+     "first": "9630ea549736",
+     "firstDrawS": 5.27,
+     "listed": "9630ea549736",
+     "listedDrawS": 0.96,
+     "afterMaps": "9630ea549736",
+     "afterMapsDrawS": 0.92,
+     "is": "usual",
+     "readyS": 8.88,
+     "pageLines": [],
+     "shapesSeen": 193,
+     "drawn": {
+      "sal": 31,
+      "vince": 23,
+      "donnie": 30
+     },
+     "listDigest": "bdf4e7d57400",
+     "drawnHereNotUnderSoftware": [],
+     "drawnUnderSoftwareNotHere": [],
+     "drawnInOnlySomeCalls": [],
+     "notFinite": [],
+     "maps": {
+      "sal": {
+       "size": [
+        512,
+        512
+       ],
+       "type": 1014,
+       "compare": 515,
+       "reversed": false,
+       "fb": true,
+       "glError": 0,
+       "sha": "19360299c5fe",
+       "sameBytesAsSoftware": false,
+       "covered": 105059,
+       "coveredSoftware": 105066,
+       "nearest": 0.84702,
+       "nearestSoftware": 0.84702,
+       "pxApartOver0.0005": 190,
+       "pxApartOver0.005": 122,
+       "pxNearerHereOver0.005": 64,
+       "pxFartherHereOver0.005": 58,
+       "largestApart": 0.12952
+      },
+      "vince": {
+       "size": [
+        512,
+        512
+       ],
+       "type": 1014,
+       "compare": 515,
+       "reversed": false,
+       "fb": true,
+       "glError": 0,
+       "sha": "599c1bb5ffd4",
+       "sameBytesAsSoftware": false,
+       "covered": 262144,
+       "coveredSoftware": 55879,
+       "nearest": 0.0,
+       "nearestSoftware": 0.801,
+       "pxApartOver0.0005": 262144,
+       "pxApartOver0.005": 262144,
+       "pxNearerHereOver0.005": 262144,
+       "pxFartherHereOver0.005": 0,
+       "largestApart": 1.0
+      },
+      "donnie": {
+       "size": [
+        512,
+        512
+       ],
+       "type": 1014,
+       "compare": 515,
+       "reversed": false,
+       "fb": true,
+       "glError": 0,
+       "sha": "9102ca40099b",
+       "sameBytesAsSoftware": false,
+       "covered": 59488,
+       "coveredSoftware": 59484,
+       "nearest": 0.8148,
+       "nearestSoftware": 0.81478,
+       "pxApartOver0.0005": 96,
+       "pxApartOver0.005": 33,
+       "pxNearerHereOver0.005": 12,
+       "pxFartherHereOver0.005": 21,
+       "largestApart": 0.15303
+      }
+     }
+    },
+    {
+     "load": 7,
+     "atMinute": 3.96,
+     "seconds": 18.9,
+     "first": "9630ea549736",
+     "firstDrawS": 5.32,
+     "listed": "9630ea549736",
+     "listedDrawS": 0.96,
+     "afterMaps": "9630ea549736",
+     "afterMapsDrawS": 0.95,
+     "is": "usual",
+     "readyS": 9.1,
+     "pageLines": [],
+     "shapesSeen": 193,
+     "drawn": {
+      "sal": 31,
+      "vince": 23,
+      "donnie": 30
+     },
+     "listDigest": "bdf4e7d57400",
+     "drawnHereNotUnderSoftware": [],
+     "drawnUnderSoftwareNotHere": [],
+     "drawnInOnlySomeCalls": [],
+     "notFinite": [],
+     "maps": {
+      "sal": {
+       "size": [
+        512,
+        512
+       ],
+       "type": 1014,
+       "compare": 515,
+       "reversed": false,
+       "fb": true,
+       "glError": 0,
+       "sha": "19360299c5fe",
+       "sameBytesAsSoftware": false,
+       "covered": 105059,
+       "coveredSoftware": 105066,
+       "nearest": 0.84702,
+       "nearestSoftware": 0.84702,
+       "pxApartOver0.0005": 190,
+       "pxApartOver0.005": 122,
+       "pxNearerHereOver0.005": 64,
+       "pxFartherHereOver0.005": 58,
+       "largestApart": 0.12952
+      },
+      "vince": {
+       "size": [
+        512,
+        512
+       ],
+       "type": 1014,
+       "compare": 515,
+       "reversed": false,
+       "fb": true,
+       "glError": 0,
+       "sha": "599c1bb5ffd4",
+       "sameBytesAsSoftware": false,
+       "covered": 262144,
+       "coveredSoftware": 55879,
+       "nearest": 0.0,
+       "nearestSoftware": 0.801,
+       "pxApartOver0.0005": 262144,
+       "pxApartOver0.005": 262144,
+       "pxNearerHereOver0.005": 262144,
+       "pxFartherHereOver0.005": 0,
+       "largestApart": 1.0
+      },
+      "donnie": {
+       "size": [
+        512,
+        512
+       ],
+       "type": 1014,
+       "compare": 515,
+       "reversed": false,
+       "fb": true,
+       "glError": 0,
+       "sha": "9102ca40099b",
+       "sameBytesAsSoftware": false,
+       "covered": 59488,
+       "coveredSoftware": 59484,
+       "nearest": 0.8148,
+       "nearestSoftware": 0.81478,
+       "pxApartOver0.0005": 96,
+       "pxApartOver0.005": 33,
+       "pxNearerHereOver0.005": 12,
+       "pxFartherHereOver0.005": 21,
+       "largestApart": 0.15303
+      }
+     }
+    },
+    {
+     "load": 8,
+     "atMinute": 4.28,
+     "seconds": 18.7,
+     "first": "9630ea549736",
+     "firstDrawS": 5.17,
+     "listed": "9630ea549736",
+     "listedDrawS": 0.98,
+     "afterMaps": "9630ea549736",
+     "afterMapsDrawS": 0.95,
+     "is": "usual",
+     "readyS": 8.9,
+     "pageLines": [],
+     "shapesSeen": 193,
+     "drawn": {
+      "sal": 31,
+      "vince": 23,
+      "donnie": 30
+     },
+     "listDigest": "bdf4e7d57400",
+     "drawnHereNotUnderSoftware": [],
+     "drawnUnderSoftwareNotHere": [],
+     "drawnInOnlySomeCalls": [],
+     "notFinite": [],
+     "maps": {
+      "sal": {
+       "size": [
+        512,
+        512
+       ],
+       "type": 1014,
+       "compare": 515,
+       "reversed": false,
+       "fb": true,
+       "glError": 0,
+       "sha": "19360299c5fe",
+       "sameBytesAsSoftware": false,
+       "covered": 105059,
+       "coveredSoftware": 105066,
+       "nearest": 0.84702,
+       "nearestSoftware": 0.84702,
+       "pxApartOver0.0005": 190,
+       "pxApartOver0.005": 122,
+       "pxNearerHereOver0.005": 64,
+       "pxFartherHereOver0.005": 58,
+       "largestApart": 0.12952
+      },
+      "vince": {
+       "size": [
+        512,
+        512
+       ],
+       "type": 1014,
+       "compare": 515,
+       "reversed": false,
+       "fb": true,
+       "glError": 0,
+       "sha": "599c1bb5ffd4",
+       "sameBytesAsSoftware": false,
+       "covered": 262144,
+       "coveredSoftware": 55879,
+       "nearest": 0.0,
+       "nearestSoftware": 0.801,
+       "pxApartOver0.0005": 262144,
+       "pxApartOver0.005": 262144,
+       "pxNearerHereOver0.005": 262144,
+       "pxFartherHereOver0.005": 0,
+       "largestApart": 1.0
+      },
+      "donnie": {
+       "size": [
+        512,
+        512
+       ],
+       "type": 1014,
+       "compare": 515,
+       "reversed": false,
+       "fb": true,
+       "glError": 0,
+       "sha": "9102ca40099b",
+       "sameBytesAsSoftware": false,
+       "covered": 59488,
+       "coveredSoftware": 59484,
+       "nearest": 0.8148,
+       "nearestSoftware": 0.81478,
+       "pxApartOver0.0005": 96,
+       "pxApartOver0.005": 33,
+       "pxNearerHereOver0.005": 12,
+       "pxFartherHereOver0.005": 21,
+       "largestApart": 0.15303
+      }
+     }
+    },
+    {
+     "load": 9,
+     "atMinute": 4.59,
+     "seconds": 18.6,
+     "first": "9630ea549736",
+     "firstDrawS": 5.28,
+     "listed": "9630ea549736",
+     "listedDrawS": 0.99,
+     "afterMaps": "9630ea549736",
+     "afterMapsDrawS": 0.94,
+     "is": "usual",
+     "readyS": 8.82,
+     "pageLines": [],
+     "shapesSeen": 193,
+     "drawn": {
+      "sal": 31,
+      "vince": 23,
+      "donnie": 30
+     },
+     "listDigest": "bdf4e7d57400",
+     "drawnHereNotUnderSoftware": [],
+     "drawnUnderSoftwareNotHere": [],
+     "drawnInOnlySomeCalls": [],
+     "notFinite": [],
+     "maps": {
+      "sal": {
+       "size": [
+        512,
+        512
+       ],
+       "type": 1014,
+       "compare": 515,
+       "reversed": false,
+       "fb": true,
+       "glError": 0,
+       "sha": "19360299c5fe",
+       "sameBytesAsSoftware": false,
+       "covered": 105059,
+       "coveredSoftware": 105066,
+       "nearest": 0.84702,
+       "nearestSoftware": 0.84702,
+       "pxApartOver0.0005": 190,
+       "pxApartOver0.005": 122,
+       "pxNearerHereOver0.005": 64,
+       "pxFartherHereOver0.005": 58,
+       "largestApart": 0.12952
+      },
+      "vince": {
+       "size": [
+        512,
+        512
+       ],
+       "type": 1014,
+       "compare": 515,
+       "reversed": false,
+       "fb": true,
+       "glError": 0,
+       "sha": "599c1bb5ffd4",
+       "sameBytesAsSoftware": false,
+       "covered": 262144,
+       "coveredSoftware": 55879,
+       "nearest": 0.0,
+       "nearestSoftware": 0.801,
+       "pxApartOver0.0005": 262144,
+       "pxApartOver0.005": 262144,
+       "pxNearerHereOver0.005": 262144,
+       "pxFartherHereOver0.005": 0,
+       "largestApart": 1.0
+      },
+      "donnie": {
+       "size": [
+        512,
+        512
+       ],
+       "type": 1014,
+       "compare": 515,
+       "reversed": false,
+       "fb": true,
+       "glError": 0,
+       "sha": "9102ca40099b",
+       "sameBytesAsSoftware": false,
+       "covered": 59488,
+       "coveredSoftware": 59484,
+       "nearest": 0.8148,
+       "nearestSoftware": 0.81478,
+       "pxApartOver0.0005": 96,
+       "pxApartOver0.005": 33,
+       "pxNearerHereOver0.005": 12,
+       "pxFartherHereOver0.005": 21,
+       "largestApart": 0.15303
+      }
+     }
+    },
+    {
+     "load": 10,
+     "atMinute": 4.9,
+     "seconds": 18.6,
+     "first": "9630ea549736",
+     "firstDrawS": 5.27,
+     "listed": "9630ea549736",
+     "listedDrawS": 1,
+     "afterMaps": "9630ea549736",
+     "afterMapsDrawS": 0.94,
+     "is": "usual",
+     "readyS": 8.79,
+     "pageLines": [],
+     "shapesSeen": 193,
+     "drawn": {
+      "sal": 31,
+      "vince": 23,
+      "donnie": 30
+     },
+     "listDigest": "bdf4e7d57400",
+     "drawnHereNotUnderSoftware": [],
+     "drawnUnderSoftwareNotHere": [],
+     "drawnInOnlySomeCalls": [],
+     "notFinite": [],
+     "maps": {
+      "sal": {
+       "size": [
+        512,
+        512
+       ],
+       "type": 1014,
+       "compare": 515,
+       "reversed": false,
+       "fb": true,
+       "glError": 0,
+       "sha": "19360299c5fe",
+       "sameBytesAsSoftware": false,
+       "covered": 105059,
+       "coveredSoftware": 105066,
+       "nearest": 0.84702,
+       "nearestSoftware": 0.84702,
+       "pxApartOver0.0005": 190,
+       "pxApartOver0.005": 122,
+       "pxNearerHereOver0.005": 64,
+       "pxFartherHereOver0.005": 58,
+       "largestApart": 0.12952
+      },
+      "vince": {
+       "size": [
+        512,
+        512
+       ],
+       "type": 1014,
+       "compare": 515,
+       "reversed": false,
+       "fb": true,
+       "glError": 0,
+       "sha": "599c1bb5ffd4",
+       "sameBytesAsSoftware": false,
+       "covered": 262144,
+       "coveredSoftware": 55879,
+       "nearest": 0.0,
+       "nearestSoftware": 0.801,
+       "pxApartOver0.0005": 262144,
+       "pxApartOver0.005": 262144,
+       "pxNearerHereOver0.005": 262144,
+       "pxFartherHereOver0.005": 0,
+       "largestApart": 1.0
+      },
+      "donnie": {
+       "size": [
+        512,
+        512
+       ],
+       "type": 1014,
+       "compare": 515,
+       "reversed": false,
+       "fb": true,
+       "glError": 0,
+       "sha": "9102ca40099b",
+       "sameBytesAsSoftware": false,
+       "covered": 59488,
+       "coveredSoftware": 59484,
+       "nearest": 0.8148,
+       "nearestSoftware": 0.81478,
+       "pxApartOver0.0005": 96,
+       "pxApartOver0.005": 33,
+       "pxNearerHereOver0.005": 12,
+       "pxFartherHereOver0.005": 21,
+       "largestApart": 0.15303
+      }
+     }
+    },
+    {
+     "load": 11,
+     "atMinute": 5.21,
+     "seconds": 18.9,
+     "first": "9630ea549736",
+     "firstDrawS": 5.37,
+     "listed": "9630ea549736",
+     "listedDrawS": 0.99,
+     "afterMaps": "9630ea549736",
+     "afterMapsDrawS": 0.93,
+     "is": "usual",
+     "readyS": 8.9,
+     "pageLines": [],
+     "shapesSeen": 193,
+     "drawn": {
+      "sal": 31,
+      "vince": 23,
+      "donnie": 30
+     },
+     "listDigest": "bdf4e7d57400",
+     "drawnHereNotUnderSoftware": [],
+     "drawnUnderSoftwareNotHere": [],
+     "drawnInOnlySomeCalls": [],
+     "notFinite": [],
+     "maps": {
+      "sal": {
+       "size": [
+        512,
+        512
+       ],
+       "type": 1014,
+       "compare": 515,
+       "reversed": false,
+       "fb": true,
+       "glError": 0,
+       "sha": "19360299c5fe",
+       "sameBytesAsSoftware": false,
+       "covered": 105059,
+       "coveredSoftware": 105066,
+       "nearest": 0.84702,
+       "nearestSoftware": 0.84702,
+       "pxApartOver0.0005": 190,
+       "pxApartOver0.005": 122,
+       "pxNearerHereOver0.005": 64,
+       "pxFartherHereOver0.005": 58,
+       "largestApart": 0.12952
+      },
+      "vince": {
+       "size": [
+        512,
+        512
+       ],
+       "type": 1014,
+       "compare": 515,
+       "reversed": false,
+       "fb": true,
+       "glError": 0,
+       "sha": "599c1bb5ffd4",
+       "sameBytesAsSoftware": false,
+       "covered": 262144,
+       "coveredSoftware": 55879,
+       "nearest": 0.0,
+       "nearestSoftware": 0.801,
+       "pxApartOver0.0005": 262144,
+       "pxApartOver0.005": 262144,
+       "pxNearerHereOver0.005": 262144,
+       "pxFartherHereOver0.005": 0,
+       "largestApart": 1.0
+      },
+      "donnie": {
+       "size": [
+        512,
+        512
+       ],
+       "type": 1014,
+       "compare": 515,
+       "reversed": false,
+       "fb": true,
+       "glError": 0,
+       "sha": "9102ca40099b",
+       "sameBytesAsSoftware": false,
+       "covered": 59488,
+       "coveredSoftware": 59484,
+       "nearest": 0.8148,
+       "nearestSoftware": 0.81478,
+       "pxApartOver0.0005": 96,
+       "pxApartOver0.005": 33,
+       "pxNearerHereOver0.005": 12,
+       "pxFartherHereOver0.005": 21,
+       "largestApart": 0.15303
+      }
+     }
+    },
+    {
+     "load": 12,
+     "atMinute": 5.53,
+     "seconds": 18.4,
+     "first": "9630ea549736",
+     "firstDrawS": 5.14,
+     "listed": "9630ea549736",
+     "listedDrawS": 0.93,
+     "afterMaps": "9630ea549736",
+     "afterMapsDrawS": 0.93,
+     "is": "usual",
+     "readyS": 8.81,
+     "pageLines": [],
+     "shapesSeen": 193,
+     "drawn": {
+      "sal": 31,
+      "vince": 23,
+      "donnie": 30
+     },
+     "listDigest": "bdf4e7d57400",
+     "drawnHereNotUnderSoftware": [],
+     "drawnUnderSoftwareNotHere": [],
+     "drawnInOnlySomeCalls": [],
+     "notFinite": [],
+     "maps": {
+      "sal": {
+       "size": [
+        512,
+        512
+       ],
+       "type": 1014,
+       "compare": 515,
+       "reversed": false,
+       "fb": true,
+       "glError": 0,
+       "sha": "19360299c5fe",
+       "sameBytesAsSoftware": false,
+       "covered": 105059,
+       "coveredSoftware": 105066,
+       "nearest": 0.84702,
+       "nearestSoftware": 0.84702,
+       "pxApartOver0.0005": 190,
+       "pxApartOver0.005": 122,
+       "pxNearerHereOver0.005": 64,
+       "pxFartherHereOver0.005": 58,
+       "largestApart": 0.12952
+      },
+      "vince": {
+       "size": [
+        512,
+        512
+       ],
+       "type": 1014,
+       "compare": 515,
+       "reversed": false,
+       "fb": true,
+       "glError": 0,
+       "sha": "599c1bb5ffd4",
+       "sameBytesAsSoftware": false,
+       "covered": 262144,
+       "coveredSoftware": 55879,
+       "nearest": 0.0,
+       "nearestSoftware": 0.801,
+       "pxApartOver0.0005": 262144,
+       "pxApartOver0.005": 262144,
+       "pxNearerHereOver0.005": 262144,
+       "pxFartherHereOver0.005": 0,
+       "largestApart": 1.0
+      },
+      "donnie": {
+       "size": [
+        512,
+        512
+       ],
+       "type": 1014,
+       "compare": 515,
+       "reversed": false,
+       "fb": true,
+       "glError": 0,
+       "sha": "9102ca40099b",
+       "sameBytesAsSoftware": false,
+       "covered": 59488,
+       "coveredSoftware": 59484,
+       "nearest": 0.8148,
+       "nearestSoftware": 0.81478,
+       "pxApartOver0.0005": 96,
+       "pxApartOver0.005": 33,
+       "pxNearerHereOver0.005": 12,
+       "pxFartherHereOver0.005": 21,
+       "largestApart": 0.15303
+      }
+     }
+    }
+   ],
+   "seconds": 207.0,
+   "atMinute": 5.84
+  }
+ ],
+ "minutes": 5.9,
+ "browserStderr": "",
+ "endedUtc": "2026-12-09 08:58:32",
+ "volume": {
+  "before": [
+   [
+    "/cardparts7.json",
+    3548
+   ],
+   [
+    "/cardparts8.json",
+    42127
+   ],
+   [
+    "/cardread.json",
+    3870
+   ],
+   [
+    "/cardread2.json",
+    9124
+   ],
+   [
+    "/cardread3.json",
+    7969
+   ],
+   [
+    "/cardread4.json",
+    23372
+   ],
+   [
+    "/cardread5.json",
+    6633
+   ],
+   [
+    "/cardread6.json",
+    6635
+   ],
+   [
+    "/tops14.json",
+    40383
+   ]
+  ],
+  "removed": [
+   "/tops14/",
+   "/tops14.json"
+  ],
+  "failed": [],
+  "committed": true,
+  "after": [
+   [
+    "/cardparts7.json",
+    3548
+   ],
+   [
+    "/cardparts8.json",
+    42127
+   ],
+   [
+    "/cardread.json",
+    3870
+   ],
+   [
+    "/cardread2.json",
+    9124
+   ],
+   [
+    "/cardread3.json",
+    7969
+   ],
+   [
+    "/cardread4.json",
+    23372
+   ],
+   [
+    "/cardread5.json",
+    6633
+   ],
+   [
+    "/cardread6.json",
+    6635
+   ]
+  ],
+  "bytesBefore": 143661,
+  "bytesAfter": 103278
+ },
+ "minutesWithCleanup": 5.92,
+ "picBytes": {
+  "map.load1.sal.card-software-apart.png": 38476,
+  "map.load1.sal.rgb24": 786432,
+  "map.load1.vince.card-software-apart.png": 12461,
+  "map.load1.vince.rgb24": 786432,
+  "map.load1.donnie.card-software-apart.png": 25685,
+  "map.load1.donnie.rgb24": 786432,
+  "list.load1.json": 59875,
+  "hold.no-light-casts.men.1360.jpg": 156415,
+  "hold.only-vince-top-casts.men.1360.jpg": 153374,
+  "hold.only-the-three-tops-cast.men.1360.jpg": 152951,
+  "cast.bias-times-5.men.1360.jpg": 153469,
+  "cast.normal-bias-times-3.men.1360.jpg": 153512,
+  "first.load1.men.1360.jpg": 174824
+ }
+}
