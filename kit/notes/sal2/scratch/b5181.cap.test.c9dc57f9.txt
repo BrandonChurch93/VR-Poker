@@ -1,0 +1,20 @@
+TREE 9e8c0cb42f87c4ec149b0859b7619a8bb9261d1f 1 changed; START 10:50:39 AM
+B5181_CAP_CLOSE rough tick 0 (sal_body, the cap's level 1.009 m): the cap 8 px (x 457 to 458, y 507 to 513); level faces of the shirt's top 22 px; the facing's kept end 68 px (x 467 to 472, y 467 to 480); the wings 4566 px; the head 6331 px: the face's piece 6331, the dark part 0 (none), other pieces 0; the head's px with paint red under 140: 0 (none)
+B5181_CAP_CLOSE rough tick 124 (sal_body, the cap's level 1.009 m): the cap 69 px (x 455 to 461, y 505 to 522); level faces of the shirt's top 88 px; the facing's kept end 265 px (x 449 to 474, y 469 to 485); the wings 6105 px; the head 4650 px: the face's piece 4485, the dark part 163 (x 450 to 459, y 482 to 508), other pieces 2; the head's px with paint red under 140: 229 (x 446 to 459, y 457 to 508)
+B5181_CAP_CLOSE film tick 0 (sal_shirt): the cap 0 px (none); level faces of the shirt's top 0 px; the facing's kept end 0 px (none); the wings 0 px; the head 6843 px: the face's piece 6843, the dark part 0 (none), other pieces 0; the head's px with paint red under 140: 0 (none)
+B5181_CAP_CLOSE film tick 124 (sal_shirt): the cap 0 px (none); level faces of the shirt's top 0 px; the facing's kept end 0 px (none); the wings 0 px; the head 5085 px: the face's piece 4726, the dark part 359 (x 450 to 464, y 481 to 521), other pieces 0; the head's px with paint red under 140: 359 (x 450 to 464, y 481 to 521)
+     ✓ rough at rest: the cap, at most 8 px  25102ms
+     ✓ rough at rest: the facing's kept end, at most 68 px 2ms
+     × rough at tick 124: the cap, at most 8 px 1ms
+     ✓ rough at tick 124: the facing's kept end, at most 265 px 0ms
+     ✓ rough at tick 124: the head's dark part, at most 163 px 0ms
+     ✓ rough at rest: the head's dark paint (red under 140 with no light), at most 0 px 0ms
+     ✓ rough at tick 124: the head's dark paint (red under 140 with no light), at most 229 px 0ms
+     ✓ film at rest: level faces of the shirt's top, at most 8 px  107415ms
+     ✓ film at tick 124: level faces of the shirt's top, at most 8 px 2ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: rough at tick 124: the cap 69 px (x 455 to 461, y 505 to 522): expected 69 to be less than or equal to 8
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+   Duration  135.29s (transform 55ms, setup 0ms, import 405ms, tests 134.69s, environment 0ms)
+EXIT 1 10:52:55 AM

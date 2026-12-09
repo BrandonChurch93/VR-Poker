@@ -70,6 +70,9 @@ const rows = await page.evaluate(({ eye, aim, fov, w, h, win, tick, depths }: an
   const box = (at: number[]) => { if (!at.length) return "none"; let x0 = 1e9, x1 = -1, y0 = 1e9, y1 = -1; for (const k of at) { const x = k % bw, y = (k - x) / bw; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } return `x ${win.x0 + x0}..${win.x0 + x1} y ${win.y0 + y0}..${win.y0 + y1}`; };
   const read = (mm: number) => { const level = put(mm); const lv = capLevels();
     const keptP = all.map((m) => m.material); const bgP = s.scene.background, fogP = s.scene.fog; s.scene.background = new T.Color(0, 0, 0); s.scene.fog = null;
+    for (let j = 0; j < all.length; j++) { const m = all[j], k0 = keptP[j]; const mk = (mat: any) => { const x = new T.MeshBasicMaterial({ side: mat.side, transparent: false, depthWrite: true, fog: false, toneMapped: false, color: mat.color ? mat.color.clone() : new T.Color(1, 1, 1), map: mat.map ?? null, vertexColors: !!mat.vertexColors }); if (!usable(m, mat)) x.visible = false; return x; }; m.material = Array.isArray(k0) ? k0.map(mk) : mk(k0); }
+    renderer.setRenderTarget(null); renderer.autoClear = true; renderer.render(s.scene, s.camera);
+    const cv = document.createElement("canvas"); cv.width = bw; cv.height = bh; const c2 = cv.getContext("2d")!; c2.drawImage(renderer.domElement, win.x0, win.y0, bw, bh, 0, 0, bw, bh); const paint = c2.getImageData(0, 0, bw, bh).data;
     const keptCol = G.getAttribute("color"); const c = new Float32Array(N * 3); for (let i = 0; i < N; i++) { const o = of[i] + 1; c[i * 3] = 10 / 255; c[i * 3 + 1] = (o >> 8) / 255; c[i * 3 + 2] = (o & 255) / 255; }
     G.setAttribute("color", new T.BufferAttribute(c, 3));
     const ids = pass(keptP, (m, mat) => (m === shirt ? raw(m, mat, "vcol", { vertexColors: true }) : raw(m, mat, "flat", { color: new T.Color().setRGB((m === head ? 1 : 2) / 255, 0, 0) })));
@@ -77,8 +80,8 @@ const rows = await page.evaluate(({ eye, aim, fov, w, h, win, tick, depths }: an
     const vcol = pass(keptP, (m, mat) => (m === shirt ? raw(m, mat, "vcol", { vertexColors: true }) : raw(m, mat, "flat", { color: black })));
     const bY = pass(keptP, (m, mat) => raw(m, mat, "y")); const bX = pass(keptP, (m, mat) => raw(m, mat, "x"));
     all.forEach((m, j) => { m.material = keptP[j]; }); s.scene.background = bgP; s.scene.fog = fogP;
-    const cap: number[] = [], facing: number[] = []; let wing = 0; const isHead = new Uint8Array(bw * bh); let none = 0;
-    for (let i = 0; i < bw * bh; i++) { const r = ids[i * 4]; if (r === 0) none++; if (r === 1) isHead[i] = 1; if (r !== 10) continue; const q = tab[ids[i * 4 + 1] * 256 + ids[i * 4 + 2] - 1]; if (q.wing) { wing++; continue; }
+    const cap: number[] = [], facing: number[] = []; let wing = 0; const isHead = new Uint8Array(bw * bh); let none = 0; let darkPaint = 0;
+    for (let i = 0; i < bw * bh; i++) { const r = ids[i * 4]; if (r === 0) none++; if (r === 1) { isHead[i] = 1; if (paint[i * 4] < 140) darkPaint++; } if (r !== 10) continue; const q = tab[ids[i * 4 + 1] * 256 + ids[i * 4 + 2] - 1]; if (q.wing) { wing++; continue; }
       const y = ((bY[i * 4] * 256 + bY[i * 4 + 1]) / 65535) * 3 - 1, x = ((bX[i * 4] * 256 + bX[i * 4 + 1]) / 65535) * 2 - 1;
       const cream = Math.abs(vcol[i * 4] - 181) <= 6 && Math.abs(vcol[i * 4 + 1] - 153) <= 6 && Math.abs(vcol[i * 4 + 2] - 94) <= 6;
       if (cream && lv.some((l) => Math.abs(y - l) < 6e-5) && x > 0.085) { cap.push(i); continue; }
@@ -86,7 +89,7 @@ const rows = await page.evaluate(({ eye, aim, fov, w, h, win, tick, depths }: an
     const seenPx = new Uint8Array(bw * bh); const pieces: number[][] = [];
     for (let i = 0; i < bw * bh; i++) { if (!isHead[i] || seenPx[i]) continue; const st = [i]; const pc: number[] = []; seenPx[i] = 1; while (st.length) { const k = st.pop()!; pc.push(k); const x = k % bw, y = (k - x) / bw; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= bw || yy >= bh) continue; const n = yy * bw + xx; if (isHead[n] && !seenPx[n]) { seenPx[n] = 1; st.push(n); } } } pieces.push(pc); }
     pieces.sort((a, b) => b.length - a.length); const headPx = pieces.reduce((a, q) => a + q.length, 0);
-    return { tick: v.state().tick, mm, level: +level.toFixed(5), levelsTold: lv, cap: cap.length, capBox: box(cap), facing: facing.length, wing, head: headPx, face: pieces[0]?.length ?? 0, dark: pieces[1]?.length ?? 0, darkBox: box(pieces[1] ?? []), other: headPx - (pieces[0]?.length ?? 0) - (pieces[1]?.length ?? 0), noMesh: none };
+    return { tick: v.state().tick, mm, level: +level.toFixed(5), levelsTold: lv, cap: cap.length, capBox: box(cap), facing: facing.length, wing, head: headPx, face: pieces[0]?.length ?? 0, dark: pieces[1]?.length ?? 0, darkBox: box(pieces[1] ?? []), other: headPx - (pieces[0]?.length ?? 0) - (pieces[1]?.length ?? 0), noMesh: none, darkPaint };
   };
   const out: any[] = [];
   for (const mm of depths) out.push(read(mm));
@@ -95,5 +98,5 @@ const rows = await page.evaluate(({ eye, aim, fov, w, h, win, tick, depths }: an
   return { capPts: capPts.length, lv0, rows: out };
 }, { eye: EYE, aim: AIM, fov: FOV, w: W, h: H, win: WIN, tick: TICK, depths: DEPTHS });
 console.log(`cap points ${rows.capPts}; level as loaded ${rows.lv0}`);
-for (const r of rows.rows) console.log(`tick ${r.tick} depth ${r.mm} mm (level ${r.level}; told ${JSON.stringify(r.levelsTold)}): cap ${r.cap} px (${r.capBox}); kept end ${r.facing}; wings ${r.wing}; head ${r.head}: face ${r.face}, dark ${r.dark} (${r.darkBox}), other ${r.other}; no mesh ${r.noMesh}`);
+for (const r of rows.rows) console.log(`tick ${r.tick} depth ${r.mm} mm (level ${r.level}; told ${JSON.stringify(r.levelsTold)}): cap ${r.cap} px (${r.capBox}); kept end ${r.facing}; wings ${r.wing}; head ${r.head}: face ${r.face}, dark ${r.dark} (${r.darkBox}), other ${r.other}; no mesh ${r.noMesh}; dark paint ${r.darkPaint}`);
 await browser.close(); stop(); process.exit(0);

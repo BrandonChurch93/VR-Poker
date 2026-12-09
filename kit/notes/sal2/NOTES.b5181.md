@@ -136,3 +136,33 @@ At 34 mm and 36 mm the copy gives the built files' own numbers (80 / 153 and 69 
 - Film (B5216 (2), a find by its numbers; what it is: UNKNOWN): at tick 124 from the close eye film's head has a
   piece of 359 px under the collar, x 450 to 464, y 481 to 521 of the 768 still, parted from the face's piece
   (4,726 px); 0 px at rest. One print by parts after the cap trial, no build.
+
+## B5216 (1): the head's dark paint, printed and barred; the depths again with it (10:50 to 10:54 AM)
+STATED by the lead (B5216): the three defaults stand; the paint count gets a bar of 229 at tick 124 and 0 at rest on
+rough; film's 359 px piece goes on the NOT MET list.
+TEST c9dc57f9ce28893071c6d417298557fd85852a2f on agent/sal2-cap-close-bars (over 9e8c0cb4): the test file alone.
+On it (`bash b5181.cap.run.sh t2`, 10:50:39 to 10:52:55 AM, 135.29 s; tsc exit 0 at 10:50:39 AM): 1 failed, 8 passed
+of 9: as on 9e8c0cb4, and rough's dark paint 0 px at rest, 229 px at tick 124 (x 446 to 459, y 457 to 508). Printed
+with no bar: film's dark paint 0 px at rest, 359 px at tick 124: every px of film's piece under the collar has paint
+red under 140.
+
+The depths with the paint count (`bash b5181.cap.sweep.sh all2 0,1,...,100`, 10:53:25 to 10:54:52 AM, on c9dc57f9;
+lines in `scratch/b5181.cap.sweep.all2.txt`); rest: the dark paint is 0 px at every depth:
+
+| depth mm | tick 124: cap | dark part | dark paint | cap + dark paint |
+|---|---|---|---|---|
+| 0 | 198 | 142 | 208 | 406 |
+| 20 | 140 | 86 | 197 | 337 |
+| 34 | 80 | 153 | 221 | 301 |
+| 36 (as it stands) | 69 | 163 | 229 | 298 |
+| 38 | 56 | 172 | 238 | 294 |
+| 40 | 46 | 180 | 246 | 292 |
+| 48 | 16 | 204 | 275 | 291 |
+| 51 | 8 | 217 | 283 | 291 |
+| 56 to 100 | 0 | 225 | 291 | 291 |
+
+- The dark paint is at most 229 px from 0 to 36 mm and at no depth below; the cap is at most 8 px from 51 mm down
+  and at no depth above. NO DEPTH FROM 0 TO 100 MM MEETS THE SEVEN BARS (4 mm is no depth: the cap cannot be told
+  there). CLOSED UNMADE stands.
+- From 40 mm down the opening holds 291 to 292 px that are the cap or the head's dark paint; lowering the cap turns
+  cap px into dark-paint px one for one.
