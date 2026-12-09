@@ -1,0 +1,9 @@
+#!/bin/bash
+# $1 = print out. The probe zz_donnieprint (the tree's own tests/table.throwman.test.ts with a print added in fanInNight, nothing else), Donnie's row alone.
+cd /home/user/workspace/VR-Poker
+[ "$(git status --short | wc -l)" = 0 ] || { echo "TREE NOT CLEAN"; exit 1; }
+[ "$(pgrep -af 'still-file|chrome|vitest' | grep -v pgrep | wc -l)" = 0 ] || { echo "SOMETHING RUNS"; exit 1; }
+cp /home/user/probes/zz_donnieprint.test.ts tests/
+{ echo "HEAD $(git rev-parse HEAD) changes $(git status --short | grep -v 'tests/zz_' | wc -l) (the probe tests/zz_donnieprint.test.ts untracked beside, sha256 $(sha256sum tests/zz_donnieprint.test.ts | cut -c1-64); made from tests/table.throwman.test.ts blob $(git rev-parse HEAD:tests/table.throwman.test.ts))"; echo "COMMAND NO_COLOR=1 npx vitest run --project unit tests/zz_donnieprint.test.ts -t \"world.men.Donnie.headDrawn, nothing said by hand\""; echo "START $(TZ=America/Boise date '+%-I:%M:%S %p')"; NO_COLOR=1 npx vitest run --project unit tests/zz_donnieprint.test.ts -t "world.men.Donnie.headDrawn, nothing said by hand" 2>&1 | grep -v "^     ↓"; echo "END $(TZ=America/Boise date '+%-I:%M:%S %p')"; echo "Headset: UNKNOWN"; } > $1 2>&1
+rm tests/zz_donnieprint.test.ts
+echo "after: status $(git status --short | wc -l) zz $(ls tests | grep -c '^zz_')"

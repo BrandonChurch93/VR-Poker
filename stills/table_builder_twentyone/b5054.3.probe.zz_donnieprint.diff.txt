@@ -1,0 +1,37 @@
+--- tests/table.throwman.test.ts	2026-12-09 04:39:17.077335109 +0000
++++ /home/user/probes/zz_donnieprint.test.ts	2026-12-09 14:07:58.237335109 +0000
+@@ -971,6 +971,8 @@
+     let headMoved = 0;
+     let least = Infinity;
+     let cards = 0;
++    const ZZ: string[] = [];
++    let ZZH: { p: number[]; q: number[] } | null = null;
+     for (let i = 1; i <= LEAD + steps + 60; i++) {
+       n.engine.step(1);
+       const c = fan();
+@@ -978,6 +980,17 @@
+       const d = head();
+       if (world.hands.right.holds === FAN_ID) held = true;
+       if (!m || !d) { was = null; continue; }
++      {
++        const hp = i > LEAD ? between(from, to, Math.min(1, (i - LEAD) / steps)) : from;
++        const hpWas = i - 1 > LEAD ? between(from, to, Math.min(1, (i - 1 - LEAD) / steps)) : from;
++        const invZ: Quat = [-d.q[0], -d.q[1], -d.q[2], d.q[3]];
++        const ownZ = turned(invZ, [m.p[0] - d.p[0], m.p[1] - d.p[1], m.p[2] - d.p[2]]);
++        const atZ = Math.sqrt((ownZ[0] / d.halfM[0]) ** 2 + (ownZ[1] / d.halfM[1]) ** 2 + (ownZ[2] / d.halfM[2]) ** 2);
++        const dot = ZZH ? Math.abs(d.q[0] * ZZH.q[0] + d.q[1] * ZZH.q[1] + d.q[2] * ZZH.q[2] + d.q[3] * ZZH.q[3]) : 1;
++        const mm = (v: readonly number[]) => v.map((x) => (x * 1000).toFixed(1)).join(", ");
++        ZZ[i] = `ZZD tick ${i} of the script (world.tick ${world.tick}): the middle card's step ${was ? (far3(m.p, was) * 1000).toFixed(2) : "none"} mm; the script's hand's step ${(far3(hp, hpWas) * 1000).toFixed(2)} mm; his head's middle's step ${ZZH ? (far3(d.p, ZZH.p) * 1000).toFixed(2) : "none"} mm, its turn ${((2 * Math.acos(Math.min(1, dot)) * 180) / Math.PI).toFixed(3)} deg; the card at (${mm(m.p)}) mm, ${atZ.toFixed(3)} of the way from his head's middle to its skin, ${(far3(m.p, hp) * 1000).toFixed(1)} mm from the script's hand; on the card: roundSide ${String(m.data.roundSide)}, roundX held ${"roundX" in m.data}; his head's middle (${mm(d.p)}) mm`;
++        ZZH = { p: [d.p[0], d.p[1], d.p[2]], q: [d.q[0], d.q[1], d.q[2], d.q[3]] };
++      }
+       cards = c.length;
+       if (was && i > LEAD + 1) {
+         const st = far3(m.p, was);
+@@ -999,6 +1012,7 @@
+     const c = fan();
+     const m = c[Math.floor(c.length / 2)];
+     const end = between(from, to, 1);
++    console.log(`ZZD ${man}, ${(speed * 1000).toFixed(0)} mm a tick: the carry begins at tick ${LEAD + 1} of the script, ${steps} steps; the largest step ${(most * 1000).toFixed(2)} mm at tick ${mostAt}; the ticks ${Math.max(1, mostAt - 10)} to ${mostAt + 5}:\n` + ZZ.slice(Math.max(1, mostAt - 10), mostAt + 6).filter(Boolean).join("\n"));
+     return { said: true, n: cards, held, most, mostAt, inHead, ticks: LEAD + steps + 60, headMoved, off: m ? far3(m.p, end) : Infinity, least };
+   };
+   it("on the night's own tick, with his head as the world says it (world.men.Vince.headDrawn, nothing said by hand): the fan carried through the middle of Vince's head at 20 and 40 mm a tick and 0.35 m past goes round it: no step of the middle card over 50 mm or 2.5 times the hand's, and no card's middle in his head on any tick", () => {

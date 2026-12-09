@@ -1,0 +1,7 @@
+#!/bin/bash
+# $1 = print out. Donnie's headDrawn row of tests/table.throwman.test.ts ALONE, on the tree as checked out (clean), nothing beside.
+cd /home/user/workspace/VR-Poker
+[ "$(git status --short | wc -l)" = 0 ] || { echo "TREE NOT CLEAN"; exit 1; }
+[ "$(pgrep -af 'still-file|chrome|vitest' | grep -v pgrep | wc -l)" = 0 ] || { echo "SOMETHING RUNS"; exit 1; }
+{ echo "HEAD $(git rev-parse HEAD) changes $(git status --short | wc -l); tests/table.throwman.test.ts blob $(git rev-parse HEAD:tests/table.throwman.test.ts)"; echo "COMMAND NO_COLOR=1 npx vitest run --project unit tests/table.throwman.test.ts -t \"world.men.Donnie.headDrawn, nothing said by hand\""; echo "START $(TZ=America/Boise date '+%-I:%M:%S %p')"; NO_COLOR=1 npx vitest run --project unit tests/table.throwman.test.ts -t "world.men.Donnie.headDrawn, nothing said by hand" 2>&1; echo "EXIT $?"; echo "END $(TZ=America/Boise date '+%-I:%M:%S %p')"; echo "Headset: UNKNOWN"; } > $1 2>&1
+grep -E "^HEAD|^START|^END|^EXIT|MEASURED|mm a tick|FAIL|AssertionError|Test Files|Tests  |Duration|No test" $1 | cut -c1-600
