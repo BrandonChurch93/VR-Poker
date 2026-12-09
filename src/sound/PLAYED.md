@@ -6,7 +6,7 @@ MADE BY A TOOL, never by hand: `npm run sound:played` (src/sound/testing/played.
 
 "The unit and phase that will": the code names no unit and no phase for a sound that nothing plays (in `parts/PARTS.json` every sound's unit is `sound`). So the cell is the lead's ruling for the row, read from `src/sound/plan.json`: the unit (or, where the row's thing is "the man", the units) of config/showcase.json's seven that builds the thing which makes the sound, the phase of kit/08-BUILD-ORDER.md that builds it, and the number of the lead's decision. A row with no ruled entry says UNKNOWN. It is RULED by the lead, not read in the code and not MEASURED. The list's own words for the source and the moment are beside it; they are STATED by the list.
 
-Rows: 88. Played today by a line of the code: 19. UNKNOWN: 0. Planned (nothing plays it today; the lead ruled its unit and phase): 69.
+Rows: 89. Played today by a line of the code: 20. UNKNOWN: 0. Planned (nothing plays it today; the lead ruled its unit and phase): 69.
 
 The column before the last is what the kit and the script STATE of a row nothing plays, found by this tool: the lines of `kit/NN-*.md` and `script/moments.json` that name the id, and a phase of `kit/08-BUILD-ORDER.md` where a kit file that names the id is in that phase's "Read first" line or where the name of the row's group stands in that phase's heading. It is what those pages say, not what the code does, and it is not an order to anyone. No page names a unit for a sound. The addenda are not read (they speak of how files are bought and cut).
 
@@ -16,7 +16,7 @@ THE PLAN, in a column of its own (the lead's rulings B206, B215 and B234): `src/
 
 Plan entries: 69. RULED: 69 (donnie 1, hands 1, room 4, sal 4, sal and vince and donnie 8, shop 1, table 47, vince 1, vince and donnie 2); of them 68 with their words in the kit's table and 1 with them in config/showcase.json only. PROPOSED: 0. UNKNOWN unit: 0. Faults of the plan: 0.
 
-THE COUNTS of the table (the manager's call M49). Rows played today: 19. Rows planned: 69. Planned rows by unit, each unit counted in every row that names it: donnie 11, hands 1, room 4, sal 12, shop 1, table 47, vince 11 (10 rows name more than one unit, so the sum is 87). Planned rows by phase: Phase 3: 3; Phase 4: 54; Phase 6: 8; sal Phase 3, vince Phase 4, donnie Phase 4: 4.
+THE COUNTS of the table (the manager's call M49). Rows played today: 20. Rows planned: 69. Planned rows by unit, each unit counted in every row that names it: donnie 11, hands 1, room 4, sal 12, shop 1, table 47, vince 11 (10 rows name more than one unit, so the sum is 87). Planned rows by phase: Phase 3: 3; Phase 4: 54; Phase 6: 8; sal Phase 3, vince Phase 4, donnie Phase 4: 4.
 
 | sound | group | plays it today (file:line, how) | the unit and phase that will | lines that name it and play nothing | the list's own words: source; when | what the kit and the script state of it | the plan (RULED by the lead; never "plays today") |
 |---|---|---|---|---|---|---|---|
@@ -45,6 +45,7 @@ THE COUNTS of the table (the manager's call M49). Rows played today: 19. Rows pl
 | money.handle | cards | nothing | table, Phase 4 (RULED B234) | none | the bills in a hand; a stack picked up, counted or riffled with a thumb | nothing found | RULED (B234). Thing: the bills in a hand. Unit: table. Phase: 4. Holds "money": the kit's table (kit/03-METHOD.md:52). Why: the row says "the bills in a hand"; the bills are the table's; the hand is the player's or a man's |
 | money.jacket | cards | nothing | sal Phase 3, vince Phase 4, donnie Phase 4 (RULED B234) | none | the man's jacket; a man pulls more cash from inside his jacket | nothing found | RULED (B234). Thing: the man's jacket. Units: sal, vince, donnie. Phase: sal 3, vince 4, donnie 4. Holds "every action": the kit's table (sal: kit/03-METHOD.md:48; vince: kit/03-METHOD.md:48, by "the same" of line 49; donnie: kit/03-METHOD.md:48, by "the same" of line 49). Why: the row says "the man's jacket" and "a man pulls more cash from inside his jacket": an action of a man; the row does not say which man, so all three are named (B215) |
 | table.knock | cards | src/sound/system.ts:200 (returned by soundOfHappening; stepGame hands it to `sounding`) | plays today | src/sound/loader.ts:152 | the player's or a man's knuckles; a check: two knuckles on the table |  |  |
+| table.fingertap | cards | src/sound/system.ts:247 (a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark of the man's action) | plays today | src/sound/loader.ts:163 | Donnie's two fingers on the rail; each knock of Donnie's drumming (the script's row F1.44, "drumming on the table with two fingers"; his business `drum the rail`): one tap on the rail at each of its six knock marks |  |  |
 | keys.drop | cards | src/sound/system.ts:210 (returned by soundOfHappening; stepGame hands it to `sounding`) | plays today | src/sound/loader.ts:153 | the car keys; the car keys dropped on the pile for a last hand |  |  |
 | keys.handle | cards | nothing | table, Phase 4 (RULED B234) | none | the car keys; keys picked up, shaken or dropped on the floor | nothing found | RULED (B234). Thing: the car keys. Unit: table. Phase: 4. Holds "keys": the kit's table (kit/03-METHOD.md:52). Why: the row says "the car keys" |
 | table.slap | cards | nothing | table, Phase 4 (RULED B234) | none | a man's palm on the rail; Sal makes a point; a man laughs and hits the table | nothing found | RULED (B234). Thing: a man's palm on the rail. Unit: table. Phase: 4. Holds "rail": the kit's table (kit/03-METHOD.md:51). Why: the row says "a man's palm on the rail"; the rail is the table's; the palm is a man's, and the row does not say which man |
@@ -143,7 +144,7 @@ Each is a call whose id is not a string or a name the tool can follow (a variabl
 - src/sound/system.ts:166 `addSound(world, { id: lineId, kind: "line", action: "stop", key, gain: 0, fadeTicks: cutFa`
 - src/sound/system.ts:183 `addSound(world, { id: line.lineId, kind: "line", source, at: placeOf(source, world, ctx.co`
 - src/sound/system.ts:219 `sounding(world, ctx, s);`
-- src/sound/system.ts:267 `sounding(world, ctx, s);`
+- src/sound/system.ts:269 `sounding(world, ctx, s);`
 
 ## Functions that write a row and wait for a caller
 

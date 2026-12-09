@@ -240,10 +240,12 @@ export interface MarkSound {
 }
 /**
  * F1.44, Donnie "drumming on the table with two fingers": the business `drum the rail`, six keys marked "knock".
- * THE ID IS NOT ON THE LIST (sound/sounds.json is the lead's alone): until he writes the row nothing starts.
- * No list of levels is written here: the six numbers are the lead's to give.
+ * The row `table.fingertap` is one tap of 0.5 s (sound/sounds.json, written on the lead's word B4285 (3), Dec 8, 2026).
+ * The six levels are the lead's, "named now before any take exists: 0.40, 0.50, 0.45, 0.55, 0.45, 0.35" (B4285 (3)).
  */
-export const MARK_SOUNDS: readonly MarkSound[] = [{ action: "drum the rail", mark: "knock", id: "table.fingertap" }];
+export const MARK_SOUNDS: readonly MarkSound[] = [
+  { action: "drum the rail", mark: "knock", id: "table.fingertap", forces: [0.4, 0.5, 0.45, 0.55, 0.45, 0.35] },
+];
 
 /** The sounds the men's marks make on this very tick: which row, at whose seat, how hard. Pure. */
 export const soundsOfMarks = (world: Readonly<World>, table: readonly MarkSound[] = MARK_SOUNDS): { id: string; source: string; force: number }[] => {

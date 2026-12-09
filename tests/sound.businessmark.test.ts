@@ -25,6 +25,8 @@ const dbOf = (gain: number) => 20 * Math.log10(gain);
 /** A row of the list that nothing in a night plays at Donnie's seat: the keys are staked at the player's alone. */
 const STAND_IN = "keys.drop";
 const FORCES = [1, 0.8, 0.6, 0.45, 0.3, 0.2];
+// The lead's six levels for the six knocks of one drumming (B4285 (3), Dec 8, 2026), in the order of the marks.
+const LEVELS = [0.4, 0.5, 0.45, 0.55, 0.45, 0.35];
 
 /** A night with the sound system given, and every start of the business as the men's engine holds it on its first tick. */
 const night = (sound: System) => {
@@ -46,16 +48,26 @@ const night = (sound: System) => {
 };
 
 describe("a business's mark starts a thing's sound (B4173 (7))", () => {
-  it("the table names the drumming's six knocks, and its id is not on the lead's list yet: the game asks and nothing starts", () => {
-    expect(MARK_SOUNDS.map((r) => [r.action, r.mark, r.id])).toEqual([[BUSINESS, "knock", "table.fingertap"]]);
-    // The day sound/sounds.json holds the id this line fails, and the row below it is the one to read.
-    expect(SOUND.has("table.fingertap")).toBe(false);
+  // Until the lead's B4285 (3) (Dec 8, 2026) the id was not on sound/sounds.json, and this row held that the game
+  // asked for it and nothing started. He took the row and named the six levels "before any take exists".
+  it("the table names the drumming's six knocks with the lead's six levels (B4285 (3)), and its id is on the list: a night gains one tap on each knock at Donnie's seat, each at its level, and no other row moves", () => {
+    expect(MARK_SOUNDS).toEqual([{ action: BUSINESS, mark: "knock", id: "table.fingertap", forces: LEVELS }]);
+    expect(LEVELS).toEqual([0.4, 0.5, 0.45, 0.55, 0.45, 0.35]);
+    expect(SOUND.has("table.fingertap")).toBe(true);
     const plain = night(createSoundSystem({ markSounds: [] }));
     const mine = night(createSoundSystem());
+    const taps = mine.rows.filter((e) => e.id === "table.fingertap");
+    expect(plain.rows.filter((e) => e.id === "table.fingertap")).toEqual([]);
     expect(mine.starts.length).toBeGreaterThanOrEqual(2);
     expect(mine.starts.every((s) => s.man === "Donnie" && s.marks.length === 6)).toBe(true);
-    expect(JSON.stringify(mine.rows)).toBe(JSON.stringify(plain.rows));
-    expect(unknownSoundIds()).toContain("table.fingertap");
+    expect(taps.map((e) => e.tick)).toEqual(mine.starts.flatMap((s) => s.marks));
+    expect(taps.every((e) => e.source === "seat:Donnie" && e.action === "play" && e.kind === "sound")).toBe(true);
+    taps.forEach((e, i) => {
+      const over = dbOf(e.gain) - dbOf(gainOfForce(LEVELS[i % 6]));
+      expect(Math.abs(over), `tap ${i} at tick ${e.tick}`).toBeLessThanOrEqual(TUNING.levelSpreadDb + 1e-4);
+    });
+    expect(JSON.stringify(mine.rows.filter((e) => e.id !== "table.fingertap"))).toBe(JSON.stringify(plain.rows));
+    expect(unknownSoundIds()).not.toContain("table.fingertap");
   }, 30000);
 
   it("with a row that is on the list: one start on the tick of each knock, at the man's seat, each at its own level by the fixed list", () => {
