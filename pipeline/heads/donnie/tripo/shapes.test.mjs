@@ -3137,3 +3137,39 @@ describe("Donnie's lips' skin beside the mouth corners at the laugh's hold stand
     });
   }
 });
+
+/**
+ * B4383 (1) / B4412, rows first: once the laugh's hold carries a jaw the pit's row at the hold (B4220 (5)) reads the open mouth.
+ * The face of the page that still lays the smile with no jaw is Donnie's closed smile (SMILE_MIX_BY_MAN.Donnie in
+ * src/faces/live.ts on 01cede1a, STATED: mouthSmile 0.74, cheekSquint 0.48). The pit's own bar on that face, film, from the seat,
+ * 26.3 handed to setCamera: none of the 60 px beside each corner (corner_pit.py's box, which goes with the corner) is dark (Lum
+ * under 40) and drawn by the mouth's piece. One drawer (gl) until the swiftshader still is drawn; the reading must be of this very
+ * head file's fitted file. It does not say how the corner looks. (A slip to set right: commit 359420b84's message says rough's
+ * mouthSmile lifts the lip's middle 0.25 mm more than film's; by its own numbers it is 0.70 mm: 5.55 against 4.85.)
+ */
+describe("Donnie's mouth corners at the page's closed smile show no dark px of the mouth's piece (B4383 (1), B4220 (5)'s bar)", () => {
+  const file = `${DIR}/second_builder/corner_pit_at_the_pages_closed_smile_fitted_film_gl.json`;
+  const doc = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null;
+  for (const side of ["pictureRight", "pictureLeft"]) {
+    it(`film, the page's closed smile of Donnie (mouthSmile 0.74, cheekSquint 0.48, no jaw), 26.3 handed to setCamera, drawer gl, the corner at ${side === "pictureRight" ? "picture right" : "picture left"}: none of the 60 px beside the corner is dark and drawn by the mouth's piece, read on this head file's fitted file`, () => {
+      expect(doc, `no ${file}`).toBeTruthy();
+      const rec = `${DIR}/fitted_by_the_joins_fit_film.json`;
+      expect(existsSync(rec), `no ${rec}`).toBe(true);
+      const f = JSON.parse(readFileSync(rec, "utf8"));
+      const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.film.glb`)).digest("hex");
+      expect(f.raw.sha256, "the fitted file is made from this folder's film head").toBe(own);
+      const s = doc.stills?.film_pages_closed_smile_gl;
+      expect(s && s.head?.sha256 === f.fitted.sha256 && s.headFileRead?.sha256 === f.fitted.sha256, `no reading of the fitted file ${f.fitted.sha256.slice(0, 8)} in ${file}`).toBeTruthy();
+      expect(s.drawerAsked).toBe("gl");
+      expect(s.camera.fovDeg).toBe(26.3);
+      expect(s.face.shapes).toEqual({ mouthSmileLeft: 0.74, mouthSmileRight: 0.74, cheekSquintLeft: 0.48, cheekSquintRight: 0.48 });
+      expect(s.pageCheckout.filesThatDifferFromTheCommit).toBe(0);
+      expect(doc.checkout.filesThatDifferFromTheCommit).toBe(0);
+      expect(doc.darkIsLumUnder).toBe(40);
+      const r = s.reading[side];
+      expect(r.pxOfTheBox).toBe(60);
+      console.log(`donnie tripo head, film fitted ${s.head.sha256.slice(0, 8)}, drawer gl, the page's closed smile, ${side}: corner at ${JSON.stringify(r.cornerPx)}, dark px ${r.darkPx} (${JSON.stringify(r.darkPxByKind)}), of the mouth's piece ${r.darkPxOfTheMouthsPiece} (bar: 0)`);
+      expect(r.darkPxOfTheMouthsPiece).toBe(0);
+    });
+  }
+});
