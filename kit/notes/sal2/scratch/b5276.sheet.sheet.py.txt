@@ -7,16 +7,16 @@ from PIL import Image, ImageDraw, ImageFont
 D='/tmp/k/gap/sheet'; DR='/tmp/k/gap/d'
 font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',13)
 KINDS=['base','trial']
-# the window of the row tests/scene.sal.gap.browser.test.ts on the base (x0, y0, x1, y1), its middle the crop's middle
-WIN={('rough','close',0):(396,411,509,536),('rough','close',58):(394,361,499,478),('rough','close',124):(398,419,511,544),('rough','seat',124):(660,396,714,456),
-     ('film','close',0):(398,412,509,536),('film','close',58):(395,365,500,482),('film','close',124):(399,419,511,544),('film','seat',124):(661,396,715,456)}
+# the crop's middle: the middle of the box of G1's runs on the base draw of that cell (the print's r44c_*, r44s_*, f44c_*, f44s_* .gap.json), one for both cells
+CEN={('rough','close',0):(452,512),('rough','close',58):(446,436),('rough','close',124):(454,495),('rough','seat',124):(687,430),
+     ('film','close',0):(452,514),('film','close',58):(435,435),('film','close',124):(457,501),('film','seat',124):(689,435)}
 def crop(tier,eye,tick,zoom):
-    x0,y0,x1,y1=WIN[(tier,eye,tick)]; cx,cy=(x0+x1)//2,(y0+y1)//2
+    cx,cy=CEN[(tier,eye,tick)]
     return (cx-73,cy-66,cx+73,cy+67) if zoom==3 else (cx-160,cy-140,cx+160,cy+140)
 K=json.load(open(D+'/sheet_key.json')); rows=K['rows']
 src=lambda r,k: f"{DR}/s_null/{r['tier']}.still.png" if r.get('null') else f"{DR}/s_{k}_{r['tier']}_{r['eye']}_t{r['tick']}/{r['tier']}.still.png"
-TICK={0:'at rest',58:'tick 58 of the hand (he laughs)',124:'tick 124 of the hand (the head turned)'}
-say=lambda r: f"{r['tier']} tier, close, {TICK[r['tick']]}, at 3 times" if r['zoom']==3 else f"{r['tier']} tier, from the seat, {TICK[r['tick']]}"
+TICK={0:'at rest',58:'tick 58 (he laughs)',124:'tick 124 (head turned)'}
+say=lambda r: f"{r['tier']}, close at 3 times, {TICK[r['tick']]}" if r['zoom']==3 else f"{r['tier']}, from the seat, {TICK[r['tick']]}"
 PAD,LAB,TOP=8,28,34
 def size(r): return (438,399) if r['zoom']==3 else (320,280)
 Wd=PAD+2*(440+PAD); Ht=TOP+sum(size(r)[1]+LAB+PAD for r in rows)
