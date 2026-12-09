@@ -85,7 +85,7 @@
 // head stands, which the two men look at. No head turns over 0.30; the bar 0.30 rad is asserted first and does not
 // move; the width stays 0.005 rad.
 import * as THREE from "three";
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import type { World } from "../src/core/world";
@@ -94,6 +94,7 @@ import { joinDonnie, seatDonnie } from "../src/scenes/donnie/built/man";
 import { seatSal } from "../src/scenes/sal/built/man";
 import { joinFromDisk, lineOnDisk, parseGlb, repoPath } from "../src/scenes/sal/built/testing";
 import { joinVince, seatVince } from "../src/scenes/vince/built/man";
+import { readTheList } from "../src/sound/testing/listread";
 
 const SEEDS = [2, 1987, 3] as const;
 type Man = "Sal" | "Vince" | "Donnie";
@@ -198,9 +199,29 @@ const PIN_WIDTH_RAD = 0.005;
 // A9.11). The pin moves 0.2495 -> 0.2214, downward. The other five stay within the width (MEASURED on 03ebab73:
 // Vince s2 0.2202, s1987 0.2376, s3 0.2398; Donnie s2 0.2450, s3 0.2552). Bar 0.30 rad and width 0.005 rad
 // untouched.
+//
+// THE NIGHTS ARE THE PAGE'S (the lead's B4861 (2), Dec 9, 2026: "the three files should read the nights the page
+// plays ... headturn's pins set to the list's nights"). The sound's list is read first
+// (src/sound/testing/listread.ts): a line lasts its voice file's length, as on the page in a capture, so the
+// nights fall otherwise and every number above is of nights the page does not play. SEEN RED first (a scratch
+// copy with the list read, on cf3cf59d and again on d46192fa, line for line the same: 1 failed | 1 passed (2)):
+// the bar 0.30 held on all six, five pins further off than the width. MEASURED (rough, Node), no list read
+// (cf3cf59d) -> the list read first (d46192fa):
+//   Vince:  seed 2 0.2202 (tick 59,484, idle) -> 0.2388 (tick 5,036, lean in); seed 1987 0.2376 (tick 18,100,
+//           sip) -> 0.2597 (tick 96,348, idle); seed 3 0.2398 (tick 95,972, smooth his jacket) -> 0.2389 (tick
+//           15,028, idle).
+//   Donnie: seed 2 0.2450 (tick 44,756, lean back, a cut) -> 0.2163 (tick 47,984, laugh, line F1.34); seed 1987
+//           0.2214 (tick 79,936, show his cards, line A9.11) -> 0.2618 (tick 6,064, sip); seed 3 0.2552 (tick
+//           77,316, idle) -> 0.2377 (tick 20,188, idle).
+//   Sal with the list read (reported against 0.60, not pinned): seed 2 0.3030 (tick 57,712), seed 1987 0.4256
+//           (tick 40,956), seed 3 0.4255 (tick 47,764).
+// The six pins are set to the list's nights: 0.2220 -> 0.2388, 0.2376 -> 0.2597, 0.2398 -> 0.2389; 0.2479 ->
+// 0.2163, 0.2214 -> 0.2618, 0.2560 -> 0.2377. Bar 0.30 rad and width 0.005 rad untouched. Donnie's 0.2618 at
+// tick 6,064 is a sip's rise begun inside the ease of a look's turn (traced: the lead's B4861 (3)); it is
+// pinned as it reads and stands on the list to mend (B4922), not held to be right.
 const TODAY: Record<"Vince" | "Donnie", Record<number, number>> = {
-  Vince: { 2: 0.2220, 1987: 0.2376, 3: 0.2398 },
-  Donnie: { 2: 0.2479, 1987: 0.2214, 3: 0.2560 },
+  Vince: { 2: 0.2388, 1987: 0.2597, 3: 0.2389 },
+  Donnie: { 2: 0.2163, 1987: 0.2618, 3: 0.2377 },
 };
 
 const k = config.clock.tickHz / config.clock.puppetStepHz;
@@ -247,6 +268,9 @@ const night = (seed: number, drawn: Record<Man, Drawn>): Record<Man, Most> => {
   }
   return most;
 };
+
+// The page's nights (the lead's B4861 (2)): the sound's list is read before any night of this file is played.
+beforeAll(async () => { const read = await readTheList(); console.log(`LISTREAD ${read.said}`); });
 
 describe("the built heads: the largest turn between two drawn steps over whole nights of seeds 2, 1987 and 3 (B667 (b))", () => {
   it("a drawn step is 4 ticks", () => {

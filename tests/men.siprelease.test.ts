@@ -152,9 +152,26 @@
 // The other list read once (0.1 then four of 0.225, a scratch tree): the share's part over on 0 of 277 (largest
 // 0.1899), the whole step over 0.20 rad on 5 (largest 0.2555), tick 31,040 at 0.2154; by the lead's rule (no more
 // than 2 whole steps over) the five fifths stay (B4402 (1)).
+// THE NIGHTS ARE THE PAGE'S (the lead's B4861 (2), Dec 9, 2026: "the three files should read the nights the page
+// plays"). The sound's list is read first (src/sound/testing/listread.ts), so a line lasts its voice file's
+// length as on the page in a capture and the nights fall otherwise: every number above this paragraph is of
+// nights with no list read, which the page does not play, and the ticks named above are those nights' ticks.
+// No bar moved (0.24 for the release, 0.20 for the share's part; the rise's whole steps over 0.20 stay named
+// NOT MET and not failed, and their count over the three nights is printed).
+// MEASURED on d46192fa with the list read first (a scratch copy, rough, Node: 9 passed (9), 240 s; line for line
+// what cf3cf59d read), against no list read (cf3cf59d, 9 passed (9)):
+//   the release (bar 0.24): 0 steps not under it both ways; the largest whole step 0.2391 -> 0.1902 rad (seed 3
+//     Donnie tick 76,420). Seed 2 tick 31,040 (0.2391, the thin one) is no release step of the list's night, and
+//     no sip gives the look back at tick 111,320 of seed 1987 there (the named tick's line says so).
+//   the rise: 277 -> 340 drawn steps; the share's part over 0.20 on 0 both ways (the largest 0.1725 both ways);
+//     THE WHOLE STEP OVER 0.20, NOT MET: 2 steps -> 7: seed 1987 Donnie ticks 6,064 (0.2618 rad, the look's own
+//     turn 0.1890), 93,548 (0.2166) and 93,552 (0.2336); seed 3 ticks 70,552 (0.2257), 70,556 (0.2304), 77,536
+//     (0.2166) and 77,540 (0.2336). The largest whole step in the rise 0.2304 -> 0.2618 rad.
+//   steps on which a sip gives the look back: Vince 48, 72, 6 -> 24, 48, 18 (seeds 2, 1987, 3); Donnie 50, 139,
+//     122 -> 102, 148, 132. The sum against the head root as drawn: over 0.0001 rad on 0 steps both ways.
 import { readFileSync } from "node:fs";
 import * as THREE from "three";
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import type { World } from "../src/core/world";
@@ -163,6 +180,7 @@ import { joinDonnie, seatDonnie } from "../src/scenes/donnie/built/man";
 import { headReleaseOf, lookEased, lookOffAt, lookOffsAt, SIP_EASE_MINUS, SIP_EASE_PLUS, releaseFallOf, SIP_EASE_STEPS, SIP_RELEASE, sipShareAt, type SipRow } from "../src/scenes/men/sip";
 import { lineOnDisk, parseGlb, repoPath } from "../src/scenes/sal/built/testing";
 import { joinVince, seatVince } from "../src/scenes/vince/built/man";
+import { readTheList } from "../src/sound/testing/listread";
 
 const SEEDS = [2, 1987, 3] as const;
 type Man = "Vince" | "Donnie";
@@ -379,6 +397,9 @@ const nights = (): Promise<Record<number, Record<Man, Read>>> =>
     return all;
   })());
 
+// The page's nights (the lead's B4861 (2)): the sound's list is read before any night of this file is played.
+beforeAll(async () => { const read = await readTheList(); console.log(`LISTREAD ${read.said}`); });
+
 describe("the head's step while a sip gives the look back, over whole nights of seeds 2, 1987 and 3 (B2145 (3))", () => {
   it("a drawn step is 4 ticks", () => {
     expect(k).toBe(4);
@@ -543,9 +564,10 @@ describe("the head's step while a sip gives the look back, over whole nights of 
   it("the share's part of Donnie's head's step is at most 0.20 rad on every drawn step on which a sip's share goes on (the rise before the grab), over the three nights; on a step that ends at a full share the look's own turn is read with it; a whole step over 0.20 rad is named with its tick and does not fail here (the lead's B4332 (1))", async () => {
     const all = await nights();
     const over: string[] = [];
-    let steps = 0, most = 0, whole = 0, apart = 0;
+    let steps = 0, most = 0, whole = 0, apart = 0, wholeOver = 0;
     for (const seed of SEEDS) {
       const g = all[seed]!.Donnie.rise;
+      wholeOver += g.wholeOver.length;
       console.log(`MEASURED seed ${seed} Donnie: ${g.steps} drawn steps on which a sip's share goes on (${g.full} of them end at a full share); the share's part over ${DONNIE_AT_MOST_RAD.toFixed(2)} rad on ${g.partOver.length}; the whole step over it on ${g.wholeOver.length}; the largest share's part: ${g.partAt}`);
       for (const o of g.partOver) console.log(`OVER IN THE RISE ${o}`);
       for (const o of g.wholeOver) console.log(`NOT MET, named and not failed here (B4332 (1), B4380 (3)): THE WHOLE STEP OVER ${DONNIE_AT_MOST_RAD.toFixed(2)} rad in the rise: ${o}`);
@@ -556,7 +578,7 @@ describe("the head's step while a sip gives the look back, over whole nights of 
       whole = Math.max(whole, g.whole);
       apart = Math.max(apart, g.apart);
     }
-    console.log(`MEASURED Donnie over the three nights, in a sip's rise: ${steps} drawn steps; the share's part over ${DONNIE_AT_MOST_RAD.toFixed(2)} rad on ${over.length}, the largest ${most.toFixed(4)} rad; the largest whole step ${whole.toFixed(4)} rad`);
+    console.log(`MEASURED Donnie over the three nights, in a sip's rise: ${steps} drawn steps; the share's part over ${DONNIE_AT_MOST_RAD.toFixed(2)} rad on ${over.length}, the largest ${most.toFixed(4)} rad; the largest whole step ${whole.toFixed(4)} rad; the whole step over ${DONNIE_AT_MOST_RAD.toFixed(2)} rad on ${wholeOver} (NOT MET, each named above, not failed)`);
     console.log(`MEASURED the reader's own check in the rise: the mount drawn with the drawn face handed in stands at most ${apart.toFixed(6)} rad from the mount as drawn`);
     expect(over).toEqual([]);
   }, 900_000);

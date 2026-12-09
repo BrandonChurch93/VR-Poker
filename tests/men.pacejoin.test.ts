@@ -10,8 +10,8 @@
 // which was never drawn. So on the page a turn began from a yaw his shoulders had not stood at.
 //
 // THE ROW. The night of night.first at seed 3 in capture with autoplay, played twice: with no list read (as
-// tests/men.siprelease, men.headturn and men.sip play it) and with the sound's list read first (as the page plays
-// it). On each, both men joined in steps and joined smooth on the one world, rough, EVERY tick of 60,000 to 64,000
+// tests/men.siprelease, men.headturn and men.sip played it until the lead's B4861 (2) gave them the page's
+// nights) and with the sound's list read first (as the page plays it). On each, both men joined in steps and joined smooth on the one world, rough, EVERY tick of 60,000 to 64,000
 // drawn. The bar: the shoulders' yaw of the face `drawAt` returns is the same on the two joins (to 1e-9 rad) on
 // every one of those ticks. Printed with no bar: the head's yaw on the ticks his body steps on.
 // What the row cannot read: `pace.before` itself, which `drawAt` does not return. It was read by a scratch hook
