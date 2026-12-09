@@ -1,0 +1,17 @@
+vt69film: the opening 38130 px, x 226 to 717 (W 492), y 538 to 697 (160); under Lum 15: 10887 px, under Lum 10: 2615 px
+   upper row         14143 px, Lum median 175.7; under Lum 15: 0, under Lum 10: 0
+   lower row          3777 px, Lum median 167.7; under Lum 15: 0, under Lum 10: 0
+   tongue             4544 px, Lum median  65.7; under Lum 15: 0, under Lum 10: 0
+   lining            15204 px, Lum median  13.0; under Lum 15: 10887, under Lum 10: 2615
+   a mix at an edge    462 px, Lum median 133.5; under Lum 15: 0, under Lum 10: 0
+   corner at the picture's left (x 226 to 324): 4066 px; under Lum 10: 1743; under Lum 15: 2759 (lining 2759); dark share over W squared 0.0114; its Lum median 10.2
+   corner at the picture's right (x 619 to 717): 5180 px; under Lum 10: 872; under Lum 15: 2893 (lining 2893); dark share over W squared 0.0120; its Lum median 13.4
+vt69rough: the opening 39185 px, x 222 to 719 (W 498), y 539 to 694 (156); under Lum 15: 14835 px, under Lum 10: 303 px
+   upper row         14441 px, Lum median 178.7; under Lum 15: 0, under Lum 10: 0
+   lower row          3975 px, Lum median 175.7; under Lum 15: 0, under Lum 10: 0
+   tongue             3990 px, Lum median  69.0; under Lum 15: 0, under Lum 10: 0
+   lining            16481 px, Lum median  12.3; under Lum 15: 14835, under Lum 10: 303
+   a mix at an edge    298 px, Lum median 135.2; under Lum 15: 0, under Lum 10: 0
+   corner at the picture's left (x 222 to 321): 4960 px; under Lum 10: 286; under Lum 15: 3696 (lining 3696); dark share over W squared 0.0149; its Lum median 12.3
+   corner at the picture's right (x 620 to 719): 5631 px; under Lum 10: 17; under Lum 15: 4725 (lining 4725); dark share over W squared 0.0191; its Lum median 12.5
+   OUTSIDE the opening, lining: 15 px in 2 patches; the largest: 13 px at x 719 to 720, y 562 to 571; 2 px at x 721 to 721, y 559 to 560
