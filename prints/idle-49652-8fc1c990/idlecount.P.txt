@@ -1,0 +1,388 @@
+IDLE COUNT P | rough, joined in steps, a drawn step every 4 ticks | LISTREAD THE LIST READ (763 items, from public/audio/manifest.json on disk): 627 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 627 lines handed to the captions, 597 kept.
+MEASURED seed 2 Donnie: 17907 drawn steps, 17259 of them outside a sip (his action not "sip" and no share of a sip on); the head's step (mount, world) over 0.15 rad on 569 (569 with the head's aim of the look on its way), over 0.18 rad on 304 (304 with the head's aim of the look on its way), over 0.20 rad on 93 (93 with the head's aim of the look on its way), over 0.21 rad on 7 (7 with the head's aim of the look on its way), over 0.22 rad on 0 (0 with the head's aim of the look on its way), over 0.23 rad on 0 (0 with the head's aim of the look on its way), over 0.24 rad on 0 (0 with the head's aim of the look on its way), over 0.25 rad on 0 (0 with the head's aim of the look on its way)
+MEASURED seed 1987 Donnie: 30576 drawn steps, 29643 of them outside a sip (his action not "sip" and no share of a sip on); the head's step (mount, world) over 0.15 rad on 1048 (1048 with the head's aim of the look on its way), over 0.18 rad on 562 (562 with the head's aim of the look on its way), over 0.20 rad on 171 (171 with the head's aim of the look on its way), over 0.21 rad on 20 (20 with the head's aim of the look on its way), over 0.22 rad on 1 (1 with the head's aim of the look on its way), over 0.23 rad on 1 (1 with the head's aim of the look on its way), over 0.24 rad on 0 (0 with the head's aim of the look on its way), over 0.25 rad on 0 (0 with the head's aim of the look on its way)
+MEASURED seed 3 Donnie: 25541 drawn steps, 24727 of them outside a sip (his action not "sip" and no share of a sip on); the head's step (mount, world) over 0.15 rad on 803 (803 with the head's aim of the look on its way), over 0.18 rad on 415 (415 with the head's aim of the look on its way), over 0.20 rad on 118 (118 with the head's aim of the look on its way), over 0.21 rad on 10 (10 with the head's aim of the look on its way), over 0.22 rad on 3 (3 with the head's aim of the look on its way), over 0.23 rad on 2 (2 with the head's aim of the look on its way), over 0.24 rad on 0 (0 with the head's aim of the look on its way), over 0.25 rad on 0 (0 with the head's aim of the look on its way)
+MEASURED over the three nights: 382 drawn steps outside a sip over 0.20 rad; 382 of them with the head's aim of the look on its way, 0 without; by his action: idle 318, eat a peanut 20, fix his hair 9, look at his cards 9, play with his chain 8, drum the rail 7, laugh 4, pull in the pot 4, push a bet 3
+EACH, the largest first: seed | tick | rad | his action | drawn clip step (as) | the head's aim on its way | lookAt, ticks since the look changed
+3 | 20188 | 0.2377 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 49652 | 0.2331 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | You, 24
+3 | 20184 | 0.2313 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+3 | 29264 | 0.2220 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | table, 28
+1987 | 78744 | 0.2179 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | You, 28
+3 | 34780 | 0.2166 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | You, 24
+2 | 47984 | 0.2163 | laugh.1 | donnie.action.laugh.2 1 (PLAYS) | true | Sal, 32
+2 | 58504 | 0.2156 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | You, 32
+1987 | 86764 | 0.2144 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | You, 24
+2 | 21500 | 0.2132 | laugh.2 | donnie.action.laugh.3 1 (PLAYS) | true | Sal, 32
+1987 | 117184 | 0.2132 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+2 | 42184 | 0.2123 | eat a peanut.0 | donnie.action.idle-at-the-table.1 15 (PLAYS) | true | Sal, 32
+1987 | 71936 | 0.2123 | play with his chain.0 | donnie.action.idle-at-the-table.3 7 (PLAYS) | true | Sal, 32
+1987 | 52192 | 0.2119 | fix his hair.1 | donnie.action.idle-at-the-table.2 5 (PLAYS) | true | deck, 28
+3 | 93116 | 0.2118 | fix his hair.2 | donnie.action.idle-at-the-table.2 5 (PLAYS) | true | Sal, 32
+1987 | 62276 | 0.2115 | play with his chain.0 | donnie.action.idle-at-the-table.3 11 (PLAYS) | true | Sal, 32
+2 | 57112 | 0.2110 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 118440 | 0.2109 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 44356 | 0.2109 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 109192 | 0.2109 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+3 | 41680 | 0.2109 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+2 | 34240 | 0.2107 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+3 | 46260 | 0.2105 | eat a peanut.0 | donnie.action.idle-at-the-table.1 2 (PLAYS) | true | Sal, 32
+3 | 99772 | 0.2105 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | cards, 0
+1987 | 21156 | 0.2104 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 63524 | 0.2103 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 73176 | 0.2103 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 73340 | 0.2103 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 79988 | 0.2103 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+3 | 32992 | 0.2103 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+2 | 18340 | 0.2102 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 20772 | 0.2102 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 107528 | 0.2102 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+3 | 65072 | 0.2101 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 108452 | 0.2101 | play with his chain.0 | donnie.action.idle-at-the-table.3 4 (PLAYS) | true | Sal, 32
+1987 | 58616 | 0.2100 | look at his cards.1 | donnie.action.look-at-his-cards.2 7 (PLAYS) | true | cards, 28
+1987 | 43260 | 0.2100 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+2 | 58500 | 0.2099 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | You, 28
+1987 | 8644 | 0.2099 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+3 | 6492 | 0.2099 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+3 | 19504 | 0.2099 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 72520 | 0.2098 | drum the rail.0 | donnie.action.idle-at-the-table.1 7 (PLAYS) | true | Sal, 32
+2 | 27272 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+2 | 6472 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+2 | 19336 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 1264 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 2332 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 14604 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 15244 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 118024 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+3 | 920 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+3 | 52640 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | You, 0
+3 | 59000 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+2 | 900 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+2 | 5056 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+2 | 5204 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+2 | 6188 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+2 | 8660 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+2 | 9112 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+2 | 20972 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+2 | 23516 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+2 | 28588 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+2 | 28856 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+2 | 47088 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+2 | 56788 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+2 | 61964 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+2 | 65836 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 11532 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 15920 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 16516 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 20156 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 37340 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 45976 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 48336 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 50028 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 57088 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 57704 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 65152 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 69704 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 71376 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 72088 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 74356 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 74948 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 76400 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 76852 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 77304 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 78156 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 80168 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 80392 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 90452 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 99268 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 108932 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 114000 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 120148 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+3 | 2260 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+3 | 2692 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+3 | 3020 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+3 | 3436 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+3 | 5184 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+3 | 8224 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+3 | 22408 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+3 | 34308 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+3 | 34528 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+3 | 36536 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+3 | 37284 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+3 | 40632 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+3 | 47060 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+3 | 52768 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+3 | 52928 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+3 | 53248 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+3 | 78280 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+3 | 86860 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+3 | 89068 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+3 | 92324 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+3 | 69684 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | deck, 28
+2 | 20304 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 104796 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | deck, 28
+3 | 11864 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+2 | 15260 | 0.2097 | fix his hair.0 | donnie.action.idle-at-the-table.2 8 (PLAYS) | true | Sal, 32
+3 | 91724 | 0.2097 | fix his hair.2 | donnie.action.idle-at-the-table.2 8 (PLAYS) | true | Sal, 32
+1987 | 3816 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | deck, 28
+1987 | 41252 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | deck, 28
+1987 | 99716 | 0.2097 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | deck, 28
+1987 | 44820 | 0.2096 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | deck, 28
+1987 | 86524 | 0.2096 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | deck, 28
+3 | 59540 | 0.2096 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | deck, 28
+2 | 28020 | 0.2096 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+2 | 46396 | 0.2096 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 13780 | 0.2096 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 56848 | 0.2096 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 67936 | 0.2096 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+3 | 23008 | 0.2096 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+3 | 101396 | 0.2096 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+2 | 15816 | 0.2096 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+2 | 26444 | 0.2096 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+2 | 68668 | 0.2096 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 25592 | 0.2096 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 28204 | 0.2096 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 34924 | 0.2096 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 40332 | 0.2096 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 43160 | 0.2096 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 79416 | 0.2096 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 111504 | 0.2096 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 121000 | 0.2096 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 121740 | 0.2096 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+3 | 12544 | 0.2096 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+3 | 76460 | 0.2096 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+3 | 77312 | 0.2096 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+2 | 53016 | 0.2095 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | deck, 28
+1987 | 85852 | 0.2095 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+3 | 4040 | 0.2094 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | deck, 28
+2 | 34476 | 0.2094 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | deck, 28
+1987 | 9104 | 0.2094 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | deck, 28
+1987 | 33568 | 0.2094 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | deck, 28
+3 | 34996 | 0.2094 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | deck, 28
+1987 | 119652 | 0.2094 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | deck, 28
+1987 | 73936 | 0.2094 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | deck, 28
+2 | 29244 | 0.2094 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | deck, 28
+2 | 22836 | 0.2094 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+3 | 82924 | 0.2094 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | deck, 28
+1987 | 80496 | 0.2094 | eat a peanut.0 | donnie.action.idle-at-the-table.1 13 (PLAYS) | true | deck, 28
+1987 | 68812 | 0.2094 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | deck, 28
+2 | 3864 | 0.2094 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | deck, 28
+3 | 75456 | 0.2094 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | deck, 28
+3 | 28976 | 0.2094 | drum the rail.0 | donnie.action.idle-at-the-table.1 11 (PLAYS) | true | deck, 28
+3 | 48056 | 0.2093 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | deck, 28
+1987 | 113016 | 0.2093 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | deck, 28
+2 | 58440 | 0.2093 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | deck, 28
+3 | 93236 | 0.2093 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | deck, 28
+2 | 53256 | 0.2093 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | deck, 28
+1987 | 109364 | 0.2093 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | deck, 28
+1987 | 25772 | 0.2093 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | deck, 28
+1987 | 90588 | 0.2093 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | deck, 28
+3 | 8356 | 0.2093 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | deck, 28
+3 | 12736 | 0.2093 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | deck, 28
+2 | 7264 | 0.2093 | eat a peanut.0 | donnie.action.idle-at-the-table.1 7 (PLAYS) | true | Sal, 32
+1987 | 30136 | 0.2093 | eat a peanut.0 | donnie.action.idle-at-the-table.1 6 (PLAYS) | true | Sal, 32
+3 | 79864 | 0.2093 | drum the rail.0 | donnie.action.idle-at-the-table.1 6 (PLAYS) | true | Sal, 32
+2 | 5436 | 0.2093 | eat a peanut.0 | donnie.action.idle-at-the-table.1 1 (PLAYS) | true | Sal, 32
+3 | 98540 | 0.2093 | eat a peanut.0 | donnie.action.idle-at-the-table.1 5 (PLAYS) | true | Sal, 32
+2 | 59880 | 0.2093 | eat a peanut.0 | donnie.action.idle-at-the-table.1 4 (PLAYS) | true | Sal, 32
+3 | 32784 | 0.2093 | drum the rail.0 | donnie.action.idle-at-the-table.1 4 (PLAYS) | true | Sal, 32
+3 | 39676 | 0.2093 | eat a peanut.0 | donnie.action.idle-at-the-table.1 2 (PLAYS) | true | Sal, 32
+2 | 44472 | 0.2092 | eat a peanut.0 | donnie.action.idle-at-the-table.1 5 (PLAYS) | true | deck, 28
+1987 | 73028 | 0.2092 | play with his chain.0 | donnie.action.idle-at-the-table.3 4 (PLAYS) | true | Sal, 32
+3 | 90928 | 0.2091 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+2 | 33076 | 0.2091 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+2 | 49096 | 0.2089 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | deck, 28
+2 | 23836 | 0.2087 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | deck, 28
+1987 | 31028 | 0.2086 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | deck, 28
+2 | 62900 | 0.2085 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+3 | 33264 | 0.2085 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+3 | 41140 | 0.2085 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 77764 | 0.2081 | eat a peanut.0 | donnie.action.idle-at-the-table.1 2 (PLAYS) | true | Sal, 32
+3 | 53388 | 0.2080 | look at his cards.0 | donnie.action.look-at-his-cards.1 7 (PLAYS) | true | cards, 28
+1987 | 63984 | 0.2078 | look at his cards.2 | donnie.action.look-at-his-cards.3 7 (PLAYS) | true | cards, 28
+1987 | 71940 | 0.2078 | play with his chain.0 | donnie.action.idle-at-the-table.3 8 (PLAYS) | true | Sal, 36
+1987 | 73032 | 0.2077 | play with his chain.0 | donnie.action.idle-at-the-table.3 5 (PLAYS) | true | Sal, 36
+2 | 44980 | 0.2074 | look at his cards.2 | donnie.action.look-at-his-cards.3 7 (PLAYS) | true | cards, 28
+1987 | 71932 | 0.2073 | play with his chain.0 | donnie.action.idle-at-the-table.3 6 (PLAYS) | true | Sal, 28
+2 | 34236 | 0.2069 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 62272 | 0.2069 | play with his chain.0 | donnie.action.idle-at-the-table.3 10 (PLAYS) | true | Sal, 28
+3 | 17784 | 0.2066 | fix his hair.1 | donnie.action.idle-at-the-table.2 17 (PLAYS) | true | deck, 28
+3 | 4544 | 0.2059 | look at his cards.0 | donnie.action.look-at-his-cards.1 7 (PLAYS) | true | cards, 28
+3 | 93112 | 0.2059 | fix his hair.2 | donnie.action.idle-at-the-table.2 4 (PLAYS) | true | Sal, 28
+3 | 90924 | 0.2059 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+2 | 42180 | 0.2056 | eat a peanut.0 | donnie.action.idle-at-the-table.1 14 (PLAYS) | true | Sal, 28
+3 | 8860 | 0.2055 | look at his cards.2 | donnie.action.look-at-his-cards.3 7 (PLAYS) | true | cards, 28
+1987 | 58620 | 0.2053 | look at his cards.1 | donnie.action.look-at-his-cards.2 8 (PLAYS) | true | cards, 32
+3 | 65068 | 0.2053 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+2 | 57108 | 0.2046 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 118436 | 0.2045 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+2 | 38340 | 0.2045 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | You, 24
+3 | 41676 | 0.2045 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 44352 | 0.2045 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 109188 | 0.2045 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 21152 | 0.2044 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+3 | 91720 | 0.2044 | fix his hair.2 | donnie.action.idle-at-the-table.2 7 (PLAYS) | true | Sal, 28
+2 | 15256 | 0.2044 | fix his hair.0 | donnie.action.idle-at-the-table.2 7 (PLAYS) | true | Sal, 28
+2 | 21496 | 0.2044 | laugh.2 | donnie.action.laugh.3 0 (PLAYS) | true | Sal, 28
+2 | 47980 | 0.2044 | laugh.1 | donnie.action.laugh.2 0 (PLAYS) | true | Sal, 28
+3 | 99768 | 0.2043 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 73172 | 0.2043 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 73336 | 0.2043 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 79984 | 0.2043 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+3 | 32988 | 0.2043 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+3 | 46256 | 0.2043 | eat a peanut.0 | donnie.action.idle-at-the-table.1 1 (PLAYS) | true | Sal, 28
+1987 | 72516 | 0.2042 | drum the rail.0 | donnie.action.idle-at-the-table.1 6 (PLAYS) | true | Sal, 28
+1987 | 63520 | 0.2041 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+2 | 18336 | 0.2040 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 20768 | 0.2040 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 107524 | 0.2040 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 43256 | 0.2039 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+2 | 12892 | 0.2038 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 32
+1987 | 8640 | 0.2037 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+3 | 6488 | 0.2037 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+3 | 19500 | 0.2037 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 52552 | 0.2037 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 36
+2 | 27268 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+2 | 28016 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+2 | 46392 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 13776 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 56844 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 67932 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+3 | 23004 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+3 | 101392 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+2 | 15812 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+2 | 26440 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+2 | 68664 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 25588 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 28200 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 34920 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 40328 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 43156 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 79412 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 111500 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 120996 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 121736 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+3 | 12540 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+3 | 76456 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+3 | 77308 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+2 | 6184 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+2 | 6468 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+2 | 9108 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+2 | 19332 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+2 | 20968 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+2 | 22832 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+2 | 23512 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+2 | 47084 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+2 | 56784 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+2 | 61960 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 1260 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 2328 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 11528 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 14600 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 15240 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 15916 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 16512 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 20152 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 37336 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 45972 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 48332 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 50024 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 57700 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 65148 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 69700 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 71372 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 72084 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 74352 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 74944 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 76396 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 76848 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 77300 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 78152 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 80388 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 90448 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 99264 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 108928 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 118020 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+3 | 916 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+3 | 2688 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+3 | 3016 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+3 | 3432 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+3 | 5180 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+3 | 8220 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+3 | 22404 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+3 | 34304 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+3 | 34524 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+3 | 37280 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+3 | 40628 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+3 | 47056 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+3 | 52636 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+3 | 52764 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+3 | 52924 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+3 | 58996 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+3 | 74264 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Vince, 0
+3 | 78276 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+3 | 89064 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+3 | 92320 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+2 | 896 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+2 | 5052 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+2 | 5200 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+2 | 8656 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+2 | 28584 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+2 | 28852 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+2 | 65832 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 57084 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 80164 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 120144 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+3 | 2256 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+3 | 36532 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+3 | 53244 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+3 | 86856 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+2 | 20300 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+3 | 11860 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 113996 | 0.2036 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+2 | 7260 | 0.2036 | eat a peanut.0 | donnie.action.idle-at-the-table.1 6 (PLAYS) | true | Sal, 28
+1987 | 117180 | 0.2035 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 30132 | 0.2035 | eat a peanut.0 | donnie.action.idle-at-the-table.1 5 (PLAYS) | true | Sal, 28
+3 | 79860 | 0.2035 | drum the rail.0 | donnie.action.idle-at-the-table.1 5 (PLAYS) | true | Sal, 28
+1987 | 85848 | 0.2035 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+2 | 5432 | 0.2034 | eat a peanut.0 | donnie.action.idle-at-the-table.1 0 (PLAYS) | true | Sal, 28
+3 | 98536 | 0.2034 | eat a peanut.0 | donnie.action.idle-at-the-table.1 4 (PLAYS) | true | Sal, 28
+2 | 12888 | 0.2034 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+2 | 33072 | 0.2034 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+2 | 59876 | 0.2034 | eat a peanut.0 | donnie.action.idle-at-the-table.1 3 (PLAYS) | true | Sal, 28
+3 | 32780 | 0.2034 | drum the rail.0 | donnie.action.idle-at-the-table.1 3 (PLAYS) | true | Sal, 28
+3 | 39672 | 0.2033 | eat a peanut.0 | donnie.action.idle-at-the-table.1 1 (PLAYS) | true | Sal, 28
+2 | 62896 | 0.2030 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+3 | 33260 | 0.2030 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+3 | 41136 | 0.2030 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 28
+1987 | 77760 | 0.2028 | eat a peanut.0 | donnie.action.idle-at-the-table.1 1 (PLAYS) | true | Sal, 28
+1987 | 32908 | 0.2027 | pull in the pot.0 | donnie.action.pull-in-the-pot.1 7 (PLAYS) | true | pot, 28
+2 | 17044 | 0.2027 | look at his cards.0 | donnie.action.look-at-his-cards.1 7 (PLAYS) | true | cards, 28
+3 | 57180 | 0.2023 | push a bet.0 | donnie.action.push-a-bet.1 6 (PLAYS) | true | pot, 24
+1987 | 51612 | 0.2022 | pull in the pot.0 | donnie.action.pull-in-the-pot.1 7 (PLAYS) | true | pot, 28
+3 | 47996 | 0.2021 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | You, 28
+1987 | 89956 | 0.2018 | pull in the pot.2 | donnie.action.pull-in-the-pot.3 6 (PLAYS) | true | pot, 24
+2 | 48488 | 0.2017 | pull in the pot.0 | donnie.action.pull-in-the-pot.1 7 (PLAYS) | true | pot, 28
+3 | 4872 | 0.2017 | push a bet.1 | donnie.action.push-a-bet.2 6 (PLAYS) | true | pot, 24
+3 | 23896 | 0.2015 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | deck, 28
+2 | 34608 | 0.2014 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | table, 28
+1987 | 3492 | 0.2014 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | table, 28
+2 | 2688 | 0.2014 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | table, 28
+2 | 52928 | 0.2014 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | You, 0
+2 | 71628 | 0.2014 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | table, 28
+1987 | 2688 | 0.2014 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | table, 28
+1987 | 20560 | 0.2014 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | table, 28
+1987 | 21028 | 0.2014 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | table, 28
+1987 | 21576 | 0.2014 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | table, 28
+1987 | 58212 | 0.2014 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | table, 28
+1987 | 62564 | 0.2014 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | table, 28
+1987 | 86724 | 0.2014 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | table, 28
+1987 | 90740 | 0.2014 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | table, 28
+1987 | 108292 | 0.2014 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | table, 28
+3 | 17012 | 0.2014 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | table, 28
+3 | 92572 | 0.2014 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | table, 28
+1987 | 86272 | 0.2010 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | table, 28
+1987 | 81332 | 0.2009 | push a bet.2 | donnie.action.push-a-bet.3 7 (PLAYS) | true | pot, 28
+3 | 81284 | 0.2008 | fix his hair.1 | donnie.action.idle-at-the-table.2 0 (PLAYS) | true | table, 28
+1987 | 63988 | 0.2002 | look at his cards.2 | donnie.action.look-at-his-cards.3 8 (PLAYS) | true | cards, 32
+3 | 90932 | 0.2000 | idle.0 | donnie.action.idle-at-the-table.1 0 (HOLD) | true | Sal, 36
