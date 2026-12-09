@@ -579,13 +579,16 @@ for (const tier of ["film", "rough"] as const) {
       expect(rows).toEqual(Object.fromEntries(Object.keys(rows).map((k) => [k, { eye: true, face: true, thick: true, outside: true, slope: true }])));
     });
 
+    // The stick where the page lays it (lead's B4411 B): this row and the closed faces' row below read the stick at the
+    // faces' own pose, taken from the page's own code (FACES_OWN_POSE: src/faces/names.ts OWN_POSE.Vince) and from no copied
+    // number; until then both read it as the head file lays it, which the page does not draw. The bars are not moved.
     it.skipIf(!there)("in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it", () => {
       const seat = seatOfTheStick();
       if (!seat) return;
-      const stick = stickOf(seat.glb, LAUGH_AT_JAW_050);
+      const stick = stickOf(seat.glb, LAUGH_AT_JAW_050, FACES_OWN_POSE);
       const near = nearestTo(stick.along, posed(seat.prim, LAUGH_AT_JAW_050), seat.kinds.lowerJaw!);
       const clear = near.m - stick.radius;
-      console.log(`faces: Vince's ${tier} head, the laugh with jawOpen 0.50: the toothpick (${mm(stick.length)} mm long, radius ${mm(stick.radius)} mm) stands ${mm(clear)} mm clear of the lower jaw's skin at ${(near.at * 0.5).toFixed(1)} mm along from its inner end`);
+      console.log(`faces: Vince's ${tier} head, the laugh with jawOpen 0.50: the toothpick (${mm(stick.length)} mm long, radius ${mm(stick.radius)} mm) ${poseSaid} stands ${mm(clear)} mm clear of the lower jaw's skin at ${(near.at * 0.5).toFixed(1)} mm along from its inner end`);
       expect(clear).toBeLessThanOrEqual(0.0005);
       expect(clear).toBeGreaterThanOrEqual(-0.0003);
     });
@@ -719,14 +722,14 @@ for (const tier of ["film", "rough"] as const) {
       const rows: Record<string, { upper: boolean; lower: boolean; free: boolean }> = {};
       for (const name of ["rest", "scowl", "sideEye", "smile"]) {
         const face = FACES[name]!;
-        const stick = stickOf(seat.glb, face);
+        const stick = stickOf(seat.glb, face, FACES_OWN_POSE);
         const P = posed(seat.prim, face);
         const upper = nearestTo(stick.along, P, seat.kinds.upperShowing!);
         const lower = nearestTo(stick.along, P, seat.kinds.lowerShowing!);
         // past the lips: from 4 mm beyond where the stick is nearest to a lip's showing skin, out to its outer end
         const from = Math.max(upper.at, lower.at) + 8;
         const past = nearestTo(stick.along.slice(from), P, seat.kinds.skin!);
-        console.log(`faces: Vince's ${tier} head, ${name}: the toothpick's middle line comes within ${mm(upper.m)} mm of the upper lip's showing skin (at ${(upper.at * 0.5).toFixed(1)} mm along) and ${mm(lower.m)} mm of the lower lip's (at ${(lower.at * 0.5).toFixed(1)} mm); radius ${mm(stick.radius)} mm; past the lips it stays ${mm(past.m - stick.radius)} mm clear of all skin`);
+        console.log(`faces: Vince's ${tier} head, ${name}: the toothpick ${poseSaid}: its middle line comes within ${mm(upper.m)} mm of the upper lip's showing skin (at ${(upper.at * 0.5).toFixed(1)} mm along) and ${mm(lower.m)} mm of the lower lip's (at ${(lower.at * 0.5).toFixed(1)} mm); radius ${mm(stick.radius)} mm; past the lips it stays ${mm(past.m - stick.radius)} mm clear of all skin`);
         rows[name] = { upper: upper.m <= stick.radius, lower: lower.m <= stick.radius, free: past.m - stick.radius >= 0 };
       }
       expect(rows).toEqual(Object.fromEntries(Object.keys(rows).map((k) => [k, { upper: true, lower: true, free: true }])));
