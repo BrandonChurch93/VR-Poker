@@ -1,0 +1,25 @@
+public/assets/men/vince-head.film.glb: fill points behind the lips: the line's own 170, off the line 82; FLAT triangles behind the lips with every fill corner the line's own 18, with a fill corner off the line 160
+public/assets/men/vince-head.film.glb, the rest's still as the page lays it, the pale bit: px x 641..644, y 366..366
+  (641,366) the showing lips' points: ring 1 30; ring 2 0; further 0 | behind the lips 70
+  (642,366) the showing lips' points: ring 1 57; ring 2 0; further 0 | behind the lips 43
+  (643,366) the showing lips' points: ring 1 56; ring 2 0; further 0 | behind the lips 44
+  (644,366) the showing lips' points: ring 1 33; ring 2 0; further 0 | behind the lips 67
+  ring 1: 6 places under the box, 0 of them also the place of a point behind the lips; COLOR_0 as the file has it on them: 1 values, first [(255, 255, 255)]
+  ring 2: 0 places under the box, 0 of them also the place of a point behind the lips; COLOR_0 as the file has it on them: 0 values, first []
+  further: 0 places under the box, 0 of them also the place of a point behind the lips; COLOR_0 as the file has it on them: 0 values, first []
+    place 5334: point 5521 (of 1 at the place), the file's x -1.31 mm, y -107.36 mm, z +61.48 mm; its move at jawOpen 1: down 53.60 mm
+    place 5349: point 5536 (of 1 at the place), the file's x -1.27 mm, y -109.14 mm, z +62.14 mm; its move at jawOpen 1: down 50.37 mm
+    place 5350: point 5537 (of 1 at the place), the file's x -1.29 mm, y -108.25 mm, z +61.76 mm; its move at jawOpen 1: down 51.97 mm
+    place 5756: point 5943 (of 1 at the place), the file's x -4.98 mm, y -107.26 mm, z +61.44 mm; its move at jawOpen 1: down 55.01 mm
+    place 6098: point 6285 (of 1 at the place), the file's x +2.52 mm, y -105.70 mm, z +62.25 mm; its move at jawOpen 1: down 4.03 mm
+    place 6261: point 6448 (of 1 at the place), the file's x +2.36 mm, y -107.49 mm, z +61.09 mm; its move at jawOpen 1: down 55.06 mm
+  D = ring 1 and ring 2 places under the box: 6, written to /tmp/vh/seam/D.film.json
+public/assets/men/vince-head.film.glb: fill points behind the lips: the line's own 170, off the line 82; FLAT triangles behind the lips with every fill corner the line's own 18, with a fill corner off the line 160
+public/assets/men/vince-head.film.glb, the rest's still as the page lays it: px x 600..685, y 356..376
+  D (6 places): weight 3.49 px in area, on 15 px, 2 px more than half, the fullest px 0.57
+public/assets/men/vince-head.film.glb: fill points behind the lips: the line's own 170, off the line 82; FLAT triangles behind the lips with every fill corner the line's own 18, with a fill corner off the line 160
+public/assets/men/vince-head.film.glb, the laugh's still as the page lays it (C6.21, tick 60 of the laugh): px x 590..672, y 350..385
+  D (6 places): weight 2.32 px in area, on 16 px, 0 px more than half, the fullest px 0.39
+public/assets/men/vince-head.film.glb: fill points behind the lips: the line's own 170, off the line 82; FLAT triangles behind the lips with every fill corner the line's own 18, with a fill corner off the line 160
+public/assets/men/vince-head.film.glb, the widest speech laid over the rest's still: px x 600..690, y 356..410
+  D (6 places): weight 0.18 px in area, on 3 px, 0 px more than half, the fullest px 0.09
