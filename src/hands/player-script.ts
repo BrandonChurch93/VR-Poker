@@ -16,7 +16,9 @@ import type { TableView } from "../game/events";
 import type { PlayerInput, Step } from "../game/game";
 import { gameNumbers, ticksOf } from "../game/numbers";
 import { madeUpNightPlayer } from "../game/player";
-import { rot } from "./math";
+import { gripFor } from "./grips";
+import { qMul, rot } from "./math";
+import { carryPose } from "./poses";
 import type { TablePort, ThingShape } from "./port";
 import { scriptedHands, type ScriptedHands, type ScriptedOptions, type ScriptStep } from "./sources/scripted";
 
@@ -159,6 +161,8 @@ const BET_CLEAR_M = 0.005;
 const BET_NEAR_M = 0.45;
 const BET_STACK_M = [0.067, 0.0315];
 const BET_TURNS = [-0.1745, 0, 0.1745, 0.3491];
+/** The hand that lays his bet (scriptFor, push_stacks). */
+const BET_HAND = "left" as const;
 type Flat2 = [number, number];
 const cornersAt = (x: number, z: number, ax: readonly number[], az: readonly number[], half: readonly number[]): Flat2[] =>
   ([[1, 1], [1, -1], [-1, -1], [-1, 1]] as Flat2[]).map(([a, b]): Flat2 => [x + a * half[0]! * ax[0]! + b * half[1]! * az[0]!, z + a * half[0]! * ax[2]! + b * half[1]! * az[2]!]);
@@ -209,9 +213,16 @@ const roundOff = (c: Flat2, r: number, P: Flat2[]): number => {
  * The turns about the up axis, radians, the bet's place is searched in for `stack` at (x, z) on the felt: the stack's
  * own rectangle is tried at each (betPlace). A turn is that of the stack's own x axis, atan2(-x.z, x.x).
  * Read by tests/hands.betturn.test.ts beside the turn the stack then lies at.
+ *
+ * THE TURNS ARE ABOUT HOW THE LAYING HAND HAS THE STACK AT THAT PLACE, NOT HOW IT LIES IN HIS PILES (the lead's B5190,
+ * Dec 9, 2026). The put lays a stack turned as the hand is: the left hand's carry pose at the place, its fingers
+ * from the shoulder toward it, the stack in its grip (sources/scripted.ts, the put). MEASURED before this, hand.whole,
+ * seeds 1987, 2, 5 and 9: searched about the stack's turn in his piles (-1.9 to 13.2 degrees), laid at -19.9 or
+ * -19.8 at (110, 45) and (110, 40) mm: outside the searched turns on 7 first stacks of 7 by 8.0 to 23.0 degrees,
+ * 2 of the 7 lying 3.4 mm from stack.Vince.12 where the search asks 5.
  */
-export const betTurnsAt = (_c: ShowcaseConfig, stack: ThingShape | null, _x: number, _z: number): number[] => {
-  const lies = stack ? rot(stack.q, [1, 0, 0]) : [1, 0, 0];
+export const betTurnsAt = (c: ShowcaseConfig, stack: ThingShape | null, x: number, z: number): number[] => {
+  const lies = stack ? rot(qMul(carryPose(BET_HAND, c, stack, [x, stack.p[1], z]).q, gripFor(BET_HAND, stack).thingInHand.q), [1, 0, 0]) : [1, 0, 0];
   const yaw = Math.atan2(-lies[2]!, lies[0]!);
   return BET_TURNS.map((d) => yaw + d);
 };
