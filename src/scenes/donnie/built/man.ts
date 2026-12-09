@@ -419,7 +419,19 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
       }
       poseDrawn(was);
       settle();
-      const before = faceOf(lookTickBefore(st), sip || entered.step > 0 ? 0 : lookOffAt(sips, was, SIP_RELEASE.Donnie), paceWas).shoulders.yaw;
+      // THE TURN BEFORE IS READ AS IT WAS DRAWN (the lead's B4690 (1), Dec 8, 2026: "Line 422: the read is to be HELD.
+      // A turn begins from what was drawn"). `lookTickBefore` is a tick between two steps of his body; on it the
+      // drawing holds his shoulders at his face's yaw of his body's last whole step (below, `sinceBodyStep`), and
+      // joined smooth this read took the eased yaw of the tick itself, which was never drawn. MEASURED on 93d17924
+      // (seed 3, rough, no list read, every tick drawn): on tick 61,703 both joins drew 0.059713 rad and this read
+      // answered 0.059713 joined in steps, 0.037225 joined smooth; the sip begun on 61,704 was drawn up to 0.022489
+      // rad apart on the two joins for 12 ticks. Joined smooth the read is now taken at his body's last whole step
+      // of then: the action before's own steps where the tick lies before this action, this action's where the
+      // look began inside it. Joined in steps it is the tick it was. The row: tests/men.pacejoin.
+      const lookTick = lookTickBefore(st);
+      const stepFrom = lookTick >= st.actionSince ? st.actionSince : st.before ? st.before.since : lookTick;
+      const heldTick = man.stepped ? lookTick : lookTick - sinceBodyStep(lookTick, stepFrom, k);
+      const before = faceOf(heldTick, sip || entered.step > 0 ? 0 : lookOffAt(sips, was, SIP_RELEASE.Donnie), paceWas).shoulders.yaw;
       backToDrawn();
       return before;
     };

@@ -443,7 +443,11 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
           paceWas = { before: faceOn(laidOf(cameIn.before), tickAt, wasSip ? 0 : offsOf(cameIn.before), heldWas).shoulders.yaw, band: cameIn.band, sip: wasSip };
         }
       }
-      return faceOn(laidOf(was), lookTickBeforeOf(st), sip || entered.step > 0 ? 0 : offsOf(was), heldNow ?? heldWas, paceWas).shoulders.yaw;
+      // The turn before is read as it was drawn (the lead's B4690 (1), Dec 8, 2026; the men's man.ts, `paceBeforeOf`): joined smooth, at his body's last whole step of then.
+      const lookTick = lookTickBeforeOf(st);
+      const stepFrom = lookTick >= st.actionSince ? st.actionSince : st.before ? st.before.since : lookTick;
+      const heldTick = stepped ? lookTick : lookTick - sinceBodyStep(lookTick, stepFrom, k);
+      return faceOn(laidOf(was), heldTick, sip || entered.step > 0 ? 0 : offsOf(was), heldNow ?? heldWas, paceWas).shoulders.yaw;
     };
     const walkOutPaceOf = (st: Readonly<ManState>, entered: Entered, d: Readonly<Drawn>): Pace | null | undefined => {
       const was = entered.from;
