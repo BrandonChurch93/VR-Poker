@@ -1,0 +1,18 @@
+HEAD ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1
+START 4:18:55 PM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_menholds.test.ts > probe: the step of a man's hold on the tick he begins an action > film, seed 2
+MENHOLDS seed 2 film: 71492 ticks, 1172 begins
+
+ ✓ |unit| tests/zz_menholds.test.ts (1 test) 146031ms
+     ✓ film, seed 2  146029ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  23:18:57
+   Duration  151.23s (transform 4.23s, setup 0ms, import 5.00s, tests 146.03s, environment 0ms)
+
+EXIT 0
+END 4:21:28 PM

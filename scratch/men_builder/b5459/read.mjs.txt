@@ -1,0 +1,29 @@
+import { readFileSync } from "node:fs";
+const files = ["2.rough", "2.film", "1987.rough", "3.rough"];
+const all = [];
+for (const f of files) {
+  const j = JSON.parse(readFileSync(new URL(`./menholds.${f}.json`, import.meta.url)));
+  const b = j.begins.map((r) => ({ ...r, night: f }));
+  all.push(...b);
+  console.log(`\n== seed ${j.seed} ${j.tier}: ticks ${j.ticks} (first ${j.firstTick}, last ${j.lastTick}); list ${j.list}; begins by man ${["Sal","Vince","Donnie"].map((m) => m + " " + b.filter((r) => r.man === m && r.side === "L").length).join(", ")}`);
+  for (const man of ["Sal", "Vince", "Donnie"]) for (const side of ["L", "R"]) {
+    const rows = b.filter((r) => r.man === man && r.side === side).sort((x, y) => y.mm - x.mm);
+    const cut = rows.filter((r) => r.cut);
+    const t = rows[0];
+    const bef = (r) => { const w = r.cutOf ?? r.wasBefore; return w ? `${w.action}.${w.variant} since ${w.since}` : "none"; };
+    const a = j.anyTick[`${man}.${side}`];
+    console.log(`${man} ${side}: greatest on a begin ${t.mm.toFixed(2)} mm, tick ${t.tick}, ${t.action}.${t.variant}${t.cut ? " (cut:true)" : " (cut:false)"}, before ${bef(t)}; over 20 mm ${rows.filter((r) => r.mm > 20).length}, over 26.53 ${rows.filter((r) => r.mm > 26.53).length}, over 60 ${rows.filter((r) => r.mm > 60).length} of ${rows.length}; cut:true ${cut.length}, greatest ${cut[0] ? cut[0].mm.toFixed(2) : "-"}; any tick of the night ${a.mm.toFixed(2)} mm at ${a.tick} (${a.doing}${a.onBegin ? ", a begin" : ""})`);
+  }
+  const d = b.filter((r) => r.man === "Sal" && r.side === "L" && (r.action === "deal the draw" || r.action === "dealer draws"));
+  const mm = d.map((r) => r.mm);
+  console.log(`Sal L on his ${d.length} begins of "deal the draw"/"dealer draws": ${Math.min(...mm).toFixed(2)} to ${Math.max(...mm).toFixed(2)} mm; at 31056: ${(d.find((r) => r.tick === 31056)?.mm ?? NaN).toFixed(2)}`);
+}
+const bef = (r) => { const w = r.cutOf ?? r.wasBefore; return w ? `${w.action}.${w.variant} since ${w.since}` : "none"; };
+for (const pick of [["rough only", (r) => r.night.endsWith("rough")], ["film seed 2", (r) => r.night === "2.film"]]) {
+  console.log(`\nTOP of ${pick[0]}`);
+  for (const r of all.filter(pick[1]).sort((x, y) => y.mm - x.mm).slice(0, 8)) console.log(`${r.mm.toFixed(2)} mm ${r.man} ${r.side} night ${r.night} tick ${r.tick} begins ${r.action}.${r.variant} cut:${r.cut} before ${bef(r)} look ${r.lookAt}.${r.lookVariant} since ${r.lookSince}`);
+}
+// rough vs film, seed 2
+const A = all.filter((r) => r.night === "2.rough"), B = all.filter((r) => r.night === "2.film");
+let most = 0; for (let i = 0; i < A.length; i++) most = Math.max(most, Math.abs(A[i].mm - B[i].mm));
+console.log(`\nseed 2 rough against film: ${A.length} and ${B.length} rows, same ticks ${A.every((r, i) => r.tick === B[i].tick && r.man === B[i].man)}, greatest difference of a step ${most.toFixed(3)} mm`);

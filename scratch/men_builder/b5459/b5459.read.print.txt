@@ -1,0 +1,58 @@
+
+== seed 2 rough: ticks 71492 (first 0, last 71492); list the list read (THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.); begins by man Sal 543, Vince 226, Donnie 403
+Sal L: greatest on a begin 47.31 mm, tick 47156, idle.0 (cut:true), before sip.0 since 47056; over 20 mm 30, over 26.53 15, over 60 0 of 543; cut:true 56, greatest 47.31; any tick of the night 241.34 mm at 40216 (shuffle.1)
+Sal R: greatest on a begin 36.51 mm, tick 47156, idle.0 (cut:true), before sip.0 since 47056; over 20 mm 12, over 26.53 5, over 60 0 of 543; cut:true 56, greatest 36.51; any tick of the night 298.30 mm at 34636 (deal.2)
+Vince L: greatest on a begin 9.78 mm, tick 8188, show his cards.0 (cut:false), before idle.0 since 8008; over 20 mm 0, over 26.53 0, over 60 0 of 226; cut:true 0, greatest -; any tick of the night 74.39 mm at 52528 (pull in the pot.2)
+Vince R: greatest on a begin 47.01 mm, tick 33984, ante.1 (cut:false), before idle.0 since 33752; over 20 mm 27, over 26.53 27, over 60 0 of 226; cut:true 0, greatest -; any tick of the night 67.82 mm at 45740 (fold.1)
+Donnie L: greatest on a begin 10.46 mm, tick 71344, play with his chain.0 (cut:false), before idle.0 since 70444; over 20 mm 0, over 26.53 0, over 60 0 of 403; cut:true 5, greatest 7.21; any tick of the night 72.00 mm at 21340 (show his cards.2)
+Donnie R: greatest on a begin 50.26 mm, tick 47408, call.2 (cut:true), before top up.0 since 47384; over 20 mm 40, over 26.53 39, over 60 0 of 403; cut:true 5, greatest 50.26; any tick of the night 74.70 mm at 58332 (sip.0)
+Sal L on his 39 begins of "deal the draw"/"dealer draws": 5.07 to 26.53 mm; at 31056: 26.53
+
+== seed 2 film: ticks 71492 (first 0, last 71492); list the list read (THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.); begins by man Sal 543, Vince 226, Donnie 403
+Sal L: greatest on a begin 47.24 mm, tick 47156, idle.0 (cut:true), before sip.0 since 47056; over 20 mm 33, over 26.53 13, over 60 0 of 543; cut:true 56, greatest 47.24; any tick of the night 241.63 mm at 40216 (shuffle.1)
+Sal R: greatest on a begin 36.51 mm, tick 47156, idle.0 (cut:true), before sip.0 since 47056; over 20 mm 12, over 26.53 5, over 60 0 of 543; cut:true 56, greatest 36.51; any tick of the night 298.30 mm at 34636 (deal.2)
+Vince L: greatest on a begin 9.78 mm, tick 8188, show his cards.0 (cut:false), before idle.0 since 8008; over 20 mm 0, over 26.53 0, over 60 0 of 226; cut:true 0, greatest -; any tick of the night 74.39 mm at 52528 (pull in the pot.2)
+Vince R: greatest on a begin 46.81 mm, tick 33984, ante.1 (cut:false), before idle.0 since 33752; over 20 mm 27, over 26.53 27, over 60 0 of 226; cut:true 0, greatest -; any tick of the night 67.82 mm at 45740 (fold.1)
+Donnie L: greatest on a begin 10.46 mm, tick 71344, play with his chain.0 (cut:false), before idle.0 since 70444; over 20 mm 0, over 26.53 0, over 60 0 of 403; cut:true 5, greatest 7.21; any tick of the night 72.00 mm at 21340 (show his cards.2)
+Donnie R: greatest on a begin 50.26 mm, tick 47408, call.2 (cut:true), before top up.0 since 47384; over 20 mm 40, over 26.53 39, over 60 0 of 403; cut:true 5, greatest 50.26; any tick of the night 74.70 mm at 58332 (sip.0)
+Sal L on his 39 begins of "deal the draw"/"dealer draws": 5.02 to 26.60 mm; at 31056: 26.60
+
+== seed 1987 rough: ticks 122309 (first 0, last 122309); list the list read (THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.); begins by man Sal 917, Vince 398, Donnie 743
+Sal L: greatest on a begin 100.94 mm, tick 106988, idle.0 (cut:true), before sip.2 since 106984; over 20 mm 55, over 26.53 20, over 60 1 of 917; cut:true 100, greatest 100.94; any tick of the night 241.32 mm at 14352 (shuffle.1)
+Sal R: greatest on a begin 185.06 mm, tick 106988, idle.0 (cut:true), before sip.2 since 106984; over 20 mm 28, over 26.53 8, over 60 3 of 917; cut:true 100, greatest 185.06; any tick of the night 299.22 mm at 74292 (deal.1)
+Vince L: greatest on a begin 9.78 mm, tick 19536, show his cards.2 (cut:false), before idle.0 since 19100; over 20 mm 0, over 26.53 0, over 60 0 of 398; cut:true 2, greatest 0.20; any tick of the night 74.34 mm at 20040 (pull in the pot.2)
+Vince R: greatest on a begin 64.16 mm, tick 93704, call.2 (cut:true), before top up.0 since 93680; over 20 mm 51, over 26.53 51, over 60 2 of 398; cut:true 2, greatest 64.16; any tick of the night 68.02 mm at 55704 (fold.1)
+Donnie L: greatest on a begin 12.93 mm, tick 32408, laugh.0 (cut:false), before idle.0 since 31992; over 20 mm 0, over 26.53 0, over 60 0 of 743; cut:true 11, greatest 8.05; any tick of the night 72.47 mm at 29692 (show his cards.2)
+Donnie R: greatest on a begin 71.27 mm, tick 56572, lean back.0 (cut:true), before sip.1 since 56448; over 20 mm 86, over 26.53 86, over 60 1 of 743; cut:true 11, greatest 71.27; any tick of the night 75.53 mm at 93556 (sip.1)
+Sal L on his 66 begins of "deal the draw"/"dealer draws": 3.04 to 35.16 mm; at 31056: NaN
+
+== seed 3 rough: ticks 101814 (first 0, last 101814); list the list read (THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.); begins by man Sal 785, Vince 365, Donnie 622
+Sal L: greatest on a begin 48.17 mm, tick 1072, idle.0 (cut:true), before sip.2 since 964; over 20 mm 43, over 26.53 20, over 60 0 of 785; cut:true 73, greatest 48.17; any tick of the night 241.29 mm at 98848 (shuffle.1)
+Sal R: greatest on a begin 54.01 mm, tick 31220, deal the draw.0 (cut:true), before sip.1 since 31152; over 20 mm 23, over 26.53 10, over 60 0 of 785; cut:true 73, greatest 54.01; any tick of the night 298.29 mm at 53196 (deal.2)
+Vince L: greatest on a begin 36.72 mm, tick 74476, laugh.1 (cut:true), before sip.1 since 74452; over 20 mm 1, over 26.53 1, over 60 0 of 365; cut:true 2, greatest 36.72; any tick of the night 74.28 mm at 64380 (pull in the pot.1)
+Vince R: greatest on a begin 64.33 mm, tick 28648, ante.1 (cut:true), before top up.0 since 28624; over 20 mm 50, over 26.53 49, over 60 1 of 365; cut:true 2, greatest 64.33; any tick of the night 65.04 mm at 28656 (ante.1)
+Donnie L: greatest on a begin 10.34 mm, tick 54656, idle.0 (cut:false), before fix his hair.2 since 54572; over 20 mm 0, over 26.53 0, over 60 0 of 622; cut:true 10, greatest 7.63; any tick of the night 72.44 mm at 6908 (show his cards.2)
+Donnie R: greatest on a begin 71.25 mm, tick 4656, idle.0 (cut:true), before sip.0 since 4640; over 20 mm 71, over 26.53 70, over 60 1 of 622; cut:true 10, greatest 71.25; any tick of the night 75.64 mm at 77508 (sip.2)
+Sal L on his 62 begins of "deal the draw"/"dealer draws": 5.56 to 28.35 mm; at 31056: NaN
+
+TOP of rough only
+185.06 mm Sal R night 1987.rough tick 106988 begins idle.0 cut:true before sip.2 since 106984 look You.0 since 106988
+146.97 mm Sal R night 1987.rough tick 81780 begins call.0 cut:false before top up.0 since 81756 look pot.2 since 81780
+146.37 mm Sal R night 1987.rough tick 63156 begins ante.1 cut:false before top up.0 since 63132 look pot.1 since 63156
+100.94 mm Sal L night 1987.rough tick 106988 begins idle.0 cut:true before sip.2 since 106984 look You.0 since 106988
+71.27 mm Donnie R night 1987.rough tick 56572 begins lean back.0 cut:true before sip.1 since 56448 look You.0 since 56572
+71.25 mm Donnie R night 3.rough tick 4656 begins idle.0 cut:true before sip.0 since 4640 look You.1 since 4656
+64.33 mm Vince R night 3.rough tick 28648 begins ante.1 cut:true before top up.0 since 28624 look pot.2 since 28648
+64.16 mm Vince R night 1987.rough tick 93704 begins call.2 cut:true before top up.0 since 93680 look pot.0 since 93704
+
+TOP of film seed 2
+50.26 mm Donnie R night 2.film tick 47408 begins call.2 cut:true before top up.0 since 47384 look pot.2 since 47408
+47.24 mm Sal L night 2.film tick 47156 begins idle.0 cut:true before sip.0 since 47056 look You.0 since 47156
+46.81 mm Vince R night 2.film tick 33984 begins ante.1 cut:false before idle.0 since 33752 look pot.0 since 33984
+46.10 mm Vince R night 2.film tick 36472 begins call.1 cut:false before idle.0 since 35592 look pot.0 since 36472
+45.46 mm Vince R night 2.film tick 37948 begins push a bet.1 cut:false before idle.0 since 37556 look pot.0 since 37948
+44.61 mm Donnie R night 2.film tick 48844 begins ante.1 cut:false before idle.0 since 48772 look pot.0 since 48844
+44.13 mm Vince R night 2.film tick 3540 begins ante.2 cut:false before idle.0 since 1068 look pot.0 since 3540
+44.07 mm Vince R night 2.film tick 8880 begins ante.1 cut:false before idle.0 since 8668 look pot.1 since 8880
+
+seed 2 rough against film: 2344 and 2344 rows, same ticks true, greatest difference of a step 16.524 mm

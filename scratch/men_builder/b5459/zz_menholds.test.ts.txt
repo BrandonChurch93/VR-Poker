@@ -1,0 +1,104 @@
+// PROBE of the men's builder (the lead's B5459, Dec 9, 2026), never committed: put beside the tests for one run and taken out again.
+// One whole night (night.first, the made-up player, the sound's list read first), stepped tick by tick; the three built men are
+// drawn on every tick (no table: the holds are the men's own objects); each hold's world place is read against the tick before.
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { writeFileSync } from "node:fs";
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { clockNumbers, config } from "../src/core/config";
+import { markStandIn } from "../src/core/parts";
+import { createRandom } from "../src/core/random";
+import type { Ctx, FrameInfo, Stage, World } from "../src/core/world";
+import { builtDonnie, builtDonnieState } from "../src/scenes/donnie/built";
+import { joinDonnie } from "../src/scenes/donnie/built/man";
+import { DONNIE } from "../src/scenes/donnie/character";
+import { builtSal, builtState as builtSalState } from "../src/scenes/sal/built";
+import { joinFromDisk as joinSalFromDisk, parseGlb } from "../src/scenes/sal/built/testing";
+import { SAL } from "../src/scenes/sal/character";
+import { readTheList } from "../src/sound/testing/listread";
+import { builtState as builtVinceState, builtVince } from "../src/scenes/vince/built";
+import { joinVince } from "../src/scenes/vince/built/man";
+import { VINCE } from "../src/scenes/vince/character";
+
+const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
+const SEED = Number(process.env.MH_SEED ?? 2);
+const TIER = (process.env.MH_TIER ?? "rough") as "rough" | "film";
+const OUT = process.env.MH_OUT ?? `/tmp/menholds.${SEED}.${TIER}.json`;
+const bodyFile = (man: string): string => join(repo, "public", "assets", "men", `${man}-body.${TIER}.glb`);
+const MEN = ["Sal", "Vince", "Donnie"] as const;
+type Man = (typeof MEN)[number];
+
+describe("probe: the step of a man's hold on the tick he begins an action", () => {
+  it(`${TIER}, seed ${SEED}`, async () => {
+    const read = await readTheList();
+    const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
+    const root = new THREE.Group();
+    const stage = { root, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30), tier: TIER, standIn: (id: string, o: THREE.Object3D) => markStandIn(id, o) } as Stage;
+    stage.scene.add(root);
+    const noStandIn = (): never => {
+      throw new Error("a stand-in was asked for: the built files did not load");
+    };
+    const sal = await builtSal({ standIn: noStandIn, load: () => joinSalFromDisk(TIER) })(SAL, stage, ctx);
+    const vince = await builtVince({
+      standIn: noStandIn,
+      load: async () => {
+        const body = await parseGlb(bodyFile("vince"));
+        return joinVince({ config, body: body.scene, animations: body.animations, tier: TIER });
+      },
+    })(VINCE, stage, ctx);
+    const donnie = await builtDonnie({
+      standIn: noStandIn,
+      load: async () => {
+        const body = await parseGlb(bodyFile("donnie"));
+        return joinDonnie({ config, body: body.scene, animations: body.animations });
+      },
+    })(DONNIE, stage, ctx);
+    expect([builtSalState().drawn, builtVinceState().drawn, builtDonnieState().drawn]).toEqual(["built", "built", "built"]);
+    const n = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
+    const world: World = n.engine.world;
+    const bodies: Record<Man, { holds: { L: unknown; R: unknown } }> = { Sal: builtSalState().man!.body, Vince: builtVinceState().man!.body, Donnie: builtDonnieState().man!.body };
+    const holds: { man: Man; side: "L" | "R"; at: THREE.Object3D }[] = [];
+    for (const man of MEN) for (const side of ["L", "R"] as const) holds.push({ man, side, at: bodies[man].holds[side] as THREE.Object3D });
+    let holdWas: THREE.Vector3[] | null = null;
+    const was: Record<string, { action: string; variant: number; since: number }> = {};
+    const begins: unknown[] = [];
+    const anyTick: Record<string, { mm: number; tick: number; doing: string; onBegin: boolean }> = {};
+    const firstTick = world.tick;
+    let ticks = 0;
+    for (let i = 0; i < 400000 && !world.game.over; i++) {
+      n.engine.step(1);
+      const f: FrameInfo = { tick: world.tick, shutter: 0, next: null, frame: 0, seed: SEED, tier: TIER, diagnostic: "none", captions: false };
+      sal.draw(world, f);
+      vince.draw(world, f);
+      donnie.draw(world, f);
+      ticks += 1;
+      const holdNow = holds.map((h) => h.at.getWorldPosition(new THREE.Vector3()));
+      for (const man of MEN) {
+        const m = world.men[man] as unknown as { action: string; variant: number; actionSince: number; cut?: boolean; cutOf?: unknown; lookAt: string | null; lookVariant?: number; lookSince?: number; before?: unknown };
+        const begin = m.actionSince === world.tick;
+        for (const side of ["L", "R"] as const) {
+          const k = holds.findIndex((h) => h.man === man && h.side === side);
+          const mm = holdWas ? holdNow[k]!.distanceTo(holdWas[k]!) * 1000 : 0;
+          const key = `${man}.${side}`;
+          if (!anyTick[key] || mm > anyTick[key].mm) anyTick[key] = { mm, tick: world.tick, doing: `${m.action}.${m.variant}`, onBegin: begin };
+          if (begin && holdWas) begins.push({ man, side, mm, tick: world.tick, action: m.action, variant: m.variant, cut: m.cut === true, cutOf: m.cutOf ?? null, before: m.before ?? null, wasBefore: was[man] ?? null, lookAt: m.lookAt, lookVariant: m.lookVariant ?? null, lookSince: m.lookSince ?? null });
+        }
+        if (!begin) was[man] = { action: m.action, variant: m.variant, since: m.actionSince };
+      }
+      // The action before a begin is the one he was in on the tick before it.
+      for (const man of MEN) {
+        const m = world.men[man];
+        was[man] = { action: m.action, variant: m.variant, since: m.actionSince };
+      }
+      holdWas = holdNow;
+    }
+    expect(world.game.over, "the night was played to its end").toBe(true);
+    writeFileSync(OUT, JSON.stringify({ seed: SEED, tier: TIER, list: `${read.timed} (${read.said})`, firstTick, ticks, lastTick: world.tick, begins, anyTick }));
+    console.log(`MENHOLDS seed ${SEED} ${TIER}: ${ticks} ticks, ${begins.length / 2} begins`);
+    sal.dispose?.();
+    vince.dispose?.();
+    donnie.dispose?.();
+  }, 900000);
+});

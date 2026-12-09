@@ -1,0 +1,11 @@
+#!/bin/bash
+# out/work/men/menholds.sh <seed> <tier>: one night of the probe on the checkout as it stands.
+cd /home/user/workspace/VR-Poker
+S=$1; T=$2; O=out/work/men/holds
+{
+echo "HEAD $(git rev-parse HEAD)"
+echo "START $(TZ=America/Boise date '+%-I:%M:%S %p')"
+MH_SEED=$S MH_TIER=$T MH_OUT=$PWD/$O/menholds.$S.$T.json NO_COLOR=1 npx vitest run --project unit tests/zz_menholds.test.ts 2>&1 | tail -25
+echo "EXIT ${PIPESTATUS[0]}"
+echo "END $(TZ=America/Boise date '+%-I:%M:%S %p')"
+} > $O/menholds.$S.$T.raw.txt 2>&1
