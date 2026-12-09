@@ -1,0 +1,150 @@
+// A reading tool of table_builder_twenty's, no bar (the lead's B5310): a moving wad (a stack on a man's hand's way) AS
+// DRAWN with the real men's givers against the standing things, in mm in the room, tick by tick from ZZ_FROM to
+// ZZ_TO of night.first, seed ZZ_SEED (the made-up player playing, the list read first), rough tier, the men and the
+// table drawn on every tick from the first. The wad is the box 134 x 6 x 63 mm at the place and turn of its drawn
+// row; a standing thing is its kind's solid where the world holds it (an upright round, a round lying along its
+// own x, or a box). DEPTH: the wad's box is sampled every 2 mm (its faces and corners among the points); a
+// point's depth in a solid is its least distance to the solid's faces; the deepest point is printed.
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import * as THREE from "three";
+import { expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { clockNumbers, config } from "../src/core/config";
+import { markStandIn } from "../src/core/parts";
+import { createRandom } from "../src/core/random";
+import type { Ctx, FrameInfo, Stage, Thing, World } from "../src/core/world";
+import { builtDonnie, builtDonnieState } from "../src/scenes/donnie/built";
+import { joinDonnie } from "../src/scenes/donnie/built/man";
+import { DONNIE } from "../src/scenes/donnie/character";
+import { builtSal, builtState as builtSalState } from "../src/scenes/sal/built";
+import { joinFromDisk as joinSalFromDisk, parseGlb } from "../src/scenes/sal/built/testing";
+import { SAL } from "../src/scenes/sal/character";
+import { system as tableSystem } from "../src/scenes/table";
+import { yawOf } from "../src/scenes/table/kinds";
+import { KINDS } from "../src/scenes/table/kinds";
+import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
+import { readTheList } from "../src/sound/testing/listread";
+import { builtState as builtVinceState, builtVince } from "../src/scenes/vince/built";
+import { joinVince } from "../src/scenes/vince/built/man";
+import { VINCE } from "../src/scenes/vince/character";
+
+const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
+const bodyFile = (man: string): string => join(repo, "public", "assets", "men", `${man}-body.rough.glb`);
+const SEED = Number(process.env.ZZ_SEED ?? 2);
+const ARC_DEG = 0.02;
+const HALF_DEG = 0.01;
+const deg = (r: number) => (r * 180) / Math.PI;
+const wrap = (d: number) => { const w = ((d % 360) + 540) % 360 - 180; return w === -180 ? 180 : w; };
+const num = (v: unknown) => (Number.isFinite(Number(v)) ? Number(v) : 0);
+
+const sceneOf = async () => {
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
+  const root = new THREE.Group();
+  const stage = { root, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30), tier: "rough", standIn: (id: string, o: THREE.Object3D) => markStandIn(id, o) } as Stage;
+  stage.scene.add(root);
+  const noStandIn = (): never => { throw new Error("a stand-in was asked for: the built files did not load"); };
+  const sal = await builtSal({ standIn: noStandIn, load: () => joinSalFromDisk("rough") })(SAL, stage, ctx);
+  const vince = await builtVince({ standIn: noStandIn, load: async () => { const body = await parseGlb(bodyFile("vince")); return joinVince({ config, body: body.scene, animations: body.animations, tier: "rough" }); } })(VINCE, stage, ctx);
+  const donnie = await builtDonnie({ standIn: noStandIn, load: async () => { const body = await parseGlb(bodyFile("donnie")); return joinDonnie({ config, body: body.scene, animations: body.animations }); } })(DONNIE, stage, ctx);
+  expect([builtSalState().drawn, builtVinceState().drawn, builtDonnieState().drawn]).toEqual(["built", "built", "built"]);
+  await tableSystem.build!(stage, ctx);
+  let every: THREE.InstancedMesh | null = null;
+  root.traverse((o) => { if ((o as THREE.InstancedMesh).isInstancedMesh && o.name === "every card") every = o as THREE.InstancedMesh; });
+  return {
+    root: (every! as THREE.InstancedMesh).parent as THREE.Object3D,
+    draw(world: World, seed: number) {
+      const f: FrameInfo = { tick: world.tick, shutter: 0, next: null, frame: 0, seed, tier: "rough", diagnostic: "none", captions: false };
+      sal.draw(world, f); vince.draw(world, f); donnie.draw(world, f); tableSystem.draw!(world, f);
+    },
+    dispose() { sal.dispose?.(); vince.dispose?.(); donnie.dispose?.(); },
+  };
+};
+
+const WAD = [0.134, 0.006, 0.063] as const;
+const hyp = (a: number, b: number, c = 0) => Math.sqrt(a * a + b * b + c * c);
+
+it("wadin", { timeout: 900_000 }, async () => {
+  await readTheList();
+  const scene = await sceneOf();
+  try {
+    const FROM = Number(process.env.ZZ_FROM), TO = Number(process.env.ZZ_TO);
+    const n = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
+    const world: World = n.engine.world;
+    const m = new THREE.Matrix4(), p = new THREE.Vector3(), q = new THREE.Quaternion(), s = new THREE.Vector3(), v = new THREE.Vector3(), qi = new THREE.Quaternion();
+    const mm = (a: readonly number[]) => a.map((x) => (x * 1000).toFixed(1)).join(", ");
+    const was = new Map<string, { p: number[]; yaw: number; hold: number[] | null }>();
+    // The wad's sample points in its own space.
+    const pts: number[][] = [];
+    for (let i = 0; i <= 67; i++) for (let j = 0; j <= 3; j++) for (let k = 0; k <= 32; k++) {
+      if (!(i === 0 || i === 67 || j === 0 || j === 3 || k === 0 || k === 32)) continue;
+      pts.push([-WAD[0] / 2 + (WAD[0] * i) / 67, -WAD[1] / 2 + (WAD[1] * j) / 3, -WAD[2] / 2 + (WAD[2] * k) / 32]);
+    }
+    const corners = [-1, 1].flatMap((a) => [-1, 1].flatMap((b) => [-1, 1].map((c) => [(a * WAD[0]) / 2, (b * WAD[1]) / 2, (c * WAD[2]) / 2])));
+    const depthIn = (g: Thing, at: THREE.Vector3): number => {
+      const kind = KINDS[g.kind]!;
+      qi.set(g.q[0], g.q[1], g.q[2], g.q[3]).invert();
+      v.set(at.x - g.p[0], at.y - g.p[1], at.z - g.p[2]).applyQuaternion(qi);
+      const [sx, sy, sz] = kind.size;
+      if (kind.shape === "box") return Math.min(sx / 2 - Math.abs(v.x), sy / 2 - Math.abs(v.y), sz / 2 - Math.abs(v.z));
+      // A round: upright when its own y is its long or equal side across (x = z), lying along its own x otherwise.
+      if (Math.abs(sx - sz) < 1e-9) return Math.min(sx / 2 - hyp(v.x, v.z), sy / 2 - Math.abs(v.y));
+      return Math.min(sy / 2 - hyp(v.y, v.z), sx / 2 - Math.abs(v.x));
+    };
+    while (world.tick < TO) {
+      n.engine.step(1);
+      scene.draw(world, SEED);
+      if (world.tick < FROM) continue;
+      const list = world.things.list as Thing[];
+      const drawnAt = new Map<string, { p: number[]; q: number[] }>();
+      for (const o of scene.root.children) {
+        const mesh = o as THREE.InstancedMesh;
+        if (!mesh.isInstancedMesh || mesh.name !== "every stack" || !mesh.visible) continue;
+        const rows = mesh.userData.rows as string[];
+        for (let r = 0; r < mesh.count; r++) {
+          if (!rows[r]) continue;
+          mesh.getMatrixAt(r, m);
+          m.premultiply(mesh.matrixWorld);
+          const e = m.elements;
+          if (hyp(e[4]!, e[5]!, e[6]!) <= 0) continue;
+          m.decompose(p, q, s);
+          drawnAt.set(rows[r]!, { p: [p.x, p.y, p.z], q: [q.x, q.y, q.z, q.w] });
+        }
+      }
+      const stands = list.filter((g) => g && g.where === "table" && g.heldBy === null && !g.data?.path && g.kind !== "card" && g.kind !== "stack" && g.kind !== "bill" && KINDS[g.kind]);
+      for (const t of list) {
+        if (!t || t.kind !== "stack" || !t.data || typeof t.data.mvSeat !== "string" || t.where === "away") continue;
+        const d = drawnOnMove(world, t, world.tick);
+        if (!d) { was.delete(t.id); continue; }
+        const row = drawnAt.get(t.id);
+        const on = stepsOnMove(list, t);
+        const hold = on && !on.alone ? on.steps.holdAt(world.tick) : null;
+        const before = was.get(t.id);
+        const yaw = row ? deg(yawOf(row.q as never)) : NaN;
+        let line = `WADIN seed ${SEED} tick ${world.tick}: ${t.id} ${String(t.data.mvSeat)}'s ${String(t.data.mvKind)}, part ${d.part}${d.hidden ? " (hidden)" : ""}; steps ${on ? (on.alone ? "alone" : `touch ${on.steps.touch} letGo ${on.steps.letGo}`) : "none"}; `;
+        if (!row) { console.log(line + "no drawn row"); was.delete(t.id); continue; }
+        line += `drawn p (${mm(row.p)}) yaw ${yaw.toFixed(1)}`;
+        if (before) line += `, step ${(hyp(row.p[0]! - before.p[0]!, row.p[1]! - before.p[1]!, row.p[2]! - before.p[2]!) * 1000).toFixed(2)} mm, turn ${wrap(yaw - before.yaw).toFixed(1)}`;
+        if (hold && hold.length === 3) {
+          line += `; the hand's hold (${mm(hold)})`;
+          if (before?.hold) line += `, its step ${(hyp(hold[0]! - before.hold[0]!, hold[1]! - before.hold[1]!, hold[2]! - before.hold[2]!) * 1000).toFixed(2)} mm`;
+          line += `, the wad from the hold ${(hyp(row.p[0]! - hold[0]!, row.p[1]! - hold[1]!, row.p[2]! - hold[2]!) * 1000).toFixed(2)} mm`;
+        }
+        was.set(t.id, { p: row.p, yaw, hold: hold && hold.length === 3 ? [...hold] : null });
+        if (d.part !== "stands") {
+          q.set(row.q[0]!, row.q[1]!, row.q[2]!, row.q[3]!);
+          const ins: string[] = [];
+          for (const g of stands) {
+            if (hyp(g.p[0] - row.p[0]!, g.p[2] - row.p[2]!) > 0.3) continue;
+            let deep = 0, deepAt: number[] = [], cornersIn = 0, cornerDeep = 0;
+            for (const c of corners) { p.set(c[0]!, c[1]!, c[2]!).applyQuaternion(q); p.x += row.p[0]!; p.y += row.p[1]!; p.z += row.p[2]!; const dd = depthIn(g, p); if (dd > 0) { cornersIn++; cornerDeep = Math.max(cornerDeep, dd); } }
+            for (const c of pts) { p.set(c[0]!, c[1]!, c[2]!).applyQuaternion(q); p.x += row.p[0]!; p.y += row.p[1]!; p.z += row.p[2]!; const dd = depthIn(g, p); if (dd > deep) { deep = dd; deepAt = [p.x, p.y, p.z]; } }
+            if (deep > 0) ins.push(`${g.id} (${g.kind} at (${mm(g.p)})): deepest ${(deep * 1000).toFixed(2)} mm at (${mm(deepAt)}), corners inside ${cornersIn} of 8${cornersIn ? `, the deepest corner ${(cornerDeep * 1000).toFixed(2)} mm` : ""}`);
+          }
+          line += ins.length ? `; IN: ${ins.join("; ")}` : "; in no standing thing";
+        }
+        console.log(line);
+      }
+    }
+  } finally { scene.dispose(); }
+});
