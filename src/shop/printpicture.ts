@@ -2,10 +2,10 @@
 // what the camera saw"; the lead's B5253 (4), Dec 9, 2026). The bars are words in
 // kit/notes/shop/PRINT-PICTURE-BARS.md on the shop's notes branch, pushed before any line here.
 //
-// NOT BUILT. This file holds the names the rows of tests/shop.printpicture.test.ts ask for, each with an answer
-// that says "not built" (no pair, no share, no slot, no lens, never in time), so that the rows are SEEN FAILING on
-// what they ask and not on a name that is not there. The numbers are the bars' own, each said there with where it
-// comes from; a number marked DEFAULT there is the shop's and stands until the lead strikes it.
+// What is here needs no page: which thing is which row, how far the picture has come up, whether a row was met in
+// time, where the lens is, and which target a print's picture is in. The draw itself is NOT BUILT (the rows of
+// tests/shop.printpicture.browser.test.ts ask for it). The numbers are the bars' own, each said there with where it
+// comes from.
 import { config, type ShowcaseConfig } from "../core/config";
 import type { Quat, ShopPrint, Thing, Vec3, World } from "../core/world";
 
@@ -29,17 +29,75 @@ export const PRINT_PICTURE = {
   thingLateTicks: 2,
 } as const;
 
-/** The thing of a print's row in the room, or null: from the newest back, out of the world alone (the lead's B5282 (2)). */
-export const thingOfPrint = (_world: Readonly<World>, _row: Readonly<ShopPrint>): Thing | null => null;
+/** The number N of a made thing `made.N`, or -1. */
+const madeNumber = (thing: Readonly<Thing>): number => {
+  const made = (thing.data as { made?: unknown } | undefined)?.made;
+  const n = typeof made === "string" && made.startsWith("made.") ? Number(made.slice(5)) : Number.NaN;
+  return Number.isFinite(n) ? n : -1;
+};
+
+/**
+ * The thing of a print's row in the room, or null (the lead's B5282 (2): from the newest back, out of the world
+ * alone). The rows are oldest first; a row's thing is in the room `thingLateTicks` after the snap's tick, so a row
+ * younger than that has none yet. The rows that are due are paired with the print things in the room, the newest
+ * row with the thing made last, and so back; a due row with no thing left for it has none.
+ */
+export const thingOfPrint = (world: Readonly<World>, row: Readonly<ShopPrint>): Thing | null => {
+  const rows = world.shop.prints;
+  // How many due rows are as new as this one or newer (1 for the newest due row).
+  let fromNewest = 0, met = false;
+  for (let i = rows.length - 1; i >= 0; i--) {
+    if (world.tick < rows[i].tick + PRINT_PICTURE.thingLateTicks) continue;
+    fromNewest++;
+    if (rows[i] === row || (rows[i].id === row.id && rows[i].tick === row.tick)) { met = true; break; }
+  }
+  if (!met) return null;
+  // The thing made `fromNewest`-th from the last: found with no list made, by walking down from the greatest number.
+  const list = world.things.list;
+  let under = Number.POSITIVE_INFINITY, found: Thing | null = null;
+  for (let k = 0; k < fromNewest; k++) {
+    let best = -1;
+    found = null;
+    for (let i = 0; i < list.length; i++) {
+      const thing = list[i];
+      if (!thing || thing.kind !== "print" || thing.where === "away") continue;
+      const n = madeNumber(thing);
+      if (n > best && n < under) { best = n; found = thing; }
+    }
+    if (!found) return null;
+    under = best;
+  }
+  return found;
+};
 
 /** How far the picture has come up at a tick, 0 (the plain face) to 1 (the picture), by the row's own two ticks (bar P6). */
-export const developShare = (_tick: number, _row: Readonly<Pick<ShopPrint, "tick" | "developedAt">>): number => 0;
+export const developShare = (tick: number, row: Readonly<Pick<ShopPrint, "tick" | "developedAt">>): number => {
+  const span = row.developedAt - row.tick;
+  if (!Number.isFinite(tick) || !Number.isFinite(span) || !(span > 0)) return 0;
+  const share = (tick - row.tick) / span;
+  return share <= 0 ? 0 : share >= 1 ? 1 : share;
+};
 
 /** Was the row first met by a drawn sample in time for the lens's draw to be the snap's (bar P2). */
-export const snapInTime = (_sampleTick: number, _snapTick: number, _live: boolean, _c: ShowcaseConfig = config): boolean => false;
+export const snapInTime = (sampleTick: number, snapTick: number, live: boolean, c: ShowcaseConfig = config): boolean => {
+  const late = sampleTick - snapTick;
+  // The row is first in the world the tick after the snap's; a sample of the snap's own tick has not met it.
+  return Number.isFinite(late) && late >= 1 && late <= (live ? c.clock.maxCatchUpTicks : PRINT_PICTURE.captureLateTicks);
+};
 
 /** The lens of a camera thing in the room: where the draw is made from, and its turn (the draw looks down its own -z). */
-export const lensOf = (_camera: Readonly<Pick<Thing, "p" | "q">>): { p: Vec3; q: Quat } | null => null;
+export const lensOf = (camera: Readonly<Pick<Thing, "p" | "q">>): { p: Vec3; q: Quat } | null => {
+  const [x, y, z, w] = camera.q;
+  const [ax, ay, az] = PRINT_PICTURE.lensAt;
+  // The lens's place: the thing's turn of `lensAt`, from the thing's middle.
+  const tx = 2 * (y * az - z * ay), ty = 2 * (z * ax - x * az), tz = 2 * (x * ay - y * ax);
+  const p: Vec3 = [camera.p[0] + ax + w * tx + (y * tz - z * ty), camera.p[1] + ay + w * ty + (z * tx - x * tz), camera.p[2] + az + w * tz + (x * ty - y * tx)];
+  // The lens's turn: the thing's, then half a turn about its own upright, so the draw's -z is the thing's +z.
+  const q: Quat = [-z, w, x, -y];
+  for (let k = 0; k < 3; k++) if (!Number.isFinite(p[k])) return null;
+  for (let k = 0; k < 4; k++) if (!Number.isFinite(q[k])) return null;
+  return { p, q };
+};
 
 /**
  * Which target a kept print's picture is in (bar P10): at most `cap` are ever made; a print that is no longer kept
@@ -48,17 +106,35 @@ export const lensOf = (_camera: Readonly<Pick<Thing, "p" | "q">>): { p: Vec3; q:
 export class PictureSlots {
   /** How many targets have been made since the night's drawer came up. */
   made = 0;
+  private readonly prints: (string | null)[] = [];
   constructor(readonly cap: number) {}
   /** The slot of a print, or null when it has none. */
-  slotOf(_print: string): number | null {
-    return null;
+  slotOf(print: string): number | null {
+    const at = this.prints.indexOf(print);
+    return at < 0 ? null : at;
   }
   /** Gives the print a slot, letting go the slots of prints not in `kept`. Null when none can be had. */
-  take(_print: string, _kept: readonly string[]): { slot: number; made: boolean } | null {
-    return null;
+  take(print: string, kept: readonly string[]): { slot: number; made: boolean } | null {
+    const has = this.prints.indexOf(print);
+    if (has >= 0) return { slot: has, made: false };
+    for (let i = 0; i < this.prints.length; i++) {
+      const held = this.prints[i];
+      if (held !== null && !kept.includes(held)) this.prints[i] = null;
+    }
+    const free = this.prints.indexOf(null);
+    if (free >= 0) {
+      this.prints[free] = print;
+      return { slot: free, made: false };
+    }
+    if (this.made >= this.cap) return null;
+    this.prints.push(print);
+    this.made++;
+    return { slot: this.prints.length - 1, made: true };
   }
   /** How many slots hold a print now. */
   get held(): number {
-    return 0;
+    let n = 0;
+    for (let i = 0; i < this.prints.length; i++) if (this.prints[i] !== null) n++;
+    return n;
   }
 }
