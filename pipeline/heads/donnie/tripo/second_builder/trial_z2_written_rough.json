@@ -1,0 +1,49 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/shape_normal_rows_as_floats.py",
+ "toolSha256": "eb3e3e7a0c05e3f468809ebafc862d54365864aef29d1a4dbf0428c48f6a887a",
+ "how": "WHY: the join's pipeline/mouth/fit_mouth.py (tree 01cede1a) reads a normalized signed byte as a whole number (-127 to 127), not\nas c/127, and writes the shape's NORMAL back as floats (MEASURED by shape_normals_after_the_fit.py on trial z1). A trial whose\nrows are floats is read by it as written.\nWHAT IT WRITES into a copy of --glb: for each shape of the draw \"head\" the NORMAL entry --rows has for it: the same sparse rows\n(the same indices in the same order), each part c/127 (not less than -1) as a 32-bit float; shapes that share one accessor in\n--rows share one here. No extension is added (--glb's extensionsUsed and extensionsRequired are kept as they are). The new bytes\nare added after the file's own. NOTHING ELSE changes. It asserts first that --rows' draw has --glb's points, rest normals,\ntriangles and shapes' POSITION.\nTHE REPORT: per shape with rows the rows held and the bytes of its indices and values; the accessors and bufferViews added; the\nbytes of both files, the bytes added; and a check read back from the written file: every accessor --glb had reads the same, and\neach shape's NORMAL read back equals --rows' as c/127 to the last bit of a 32-bit float. numpy and this folder's glbio.py (one\nfolder up).",
+ "read": {
+  "file": "donnie-head.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+  "bytes": 3550244
+ },
+ "rowsFrom": {
+  "file": "z1.rough.glb",
+  "sha256": "39ff55c46ae182271f0cb70bdaccc6d97c5d1dc940e5b97e4934c405f7ce4895",
+  "bytes": 3559904
+ },
+ "written": {
+  "file": "z2.rough.glb",
+  "sha256": "34f8fbfc58731fa6c74157727fb4c673c4bbec14a71b18c012c38877162d4d47",
+  "bytes": 3574352
+ },
+ "bytesAdded": 24108,
+ "bytesOverTheFileWithSignedBytes": 14448,
+ "shapes": [
+  {
+   "shape": "mouthSmileLeft",
+   "rowsHeld": 772,
+   "bytesOfItsIndicesAndValues": 10808
+  },
+  {
+   "shape": "mouthSmileRight",
+   "rowsHeld": 846,
+   "bytesOfItsIndicesAndValues": 11844
+  }
+ ],
+ "otherShapesPointingAtTheOneEmptyRow": 55,
+ "accessorsAdded": 3,
+ "bufferViewsAdded": 6,
+ "extensionsUsed": [
+  "KHR_materials_clearcoat"
+ ],
+ "extensionsRequired": [],
+ "readBack": {
+  "everyAccessorTheFileHadReadsTheSame": true,
+  "everyShapesNormalReadsAsTheSignedBytesOver127": true
+ },
+ "checkout": {
+  "commit": "613047165c4ed0eeb3d3a02565d3b980f0b3ed42",
+  "filesThatDifferFromTheCommit": 0
+ }
+}
