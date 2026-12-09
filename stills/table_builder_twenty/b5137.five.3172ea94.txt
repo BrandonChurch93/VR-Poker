@@ -1,0 +1,1063 @@
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > with nothing of the player's in the ring each piece goes to potPlace(n), or from there on to the first place clear of the two low cards that no piece before it took
+[potfree] 15 pieces from the heap's place 0 on: 15 went to their own place potPlace(n), 0 to a later one
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no piece is sent to a place where it would lie nearer than 3 mm to the ranking card or the house card: the heap's first 60 places asked for a stack
+[potfree] of the heap's first 60 places 0 put a stack's outline nearer than 3 mm to one of the two cards; asked, 0 of the 60 answers are that near; the least gap of an answer 92.3 mm
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > the men's fifteen stacks pushed on the table as it is set up: none is sent to a place nearer than 3 mm to either card, and no two to one place
+[potfree] each piece's outline where it was sent, from the nearer of the two cards, mm: stack.Donnie.14 92.3, stack.Donnie.12 38.4, stack.Donnie.13 107.9, stack.Donnie.10 6.9, stack.Donnie.11 91.3, stack.Vince.14 44.5, stack.Vince.12 112.9, stack.Vince.13 7.2, stack.Vince.10 90.8, stack.Vince.11 47.7, stack.Sal.14 115.6, stack.Sal.12 7.4, stack.Sal.13 92.3, stack.Sal.10 38.3, stack.Sal.11 107.7
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > with the keys staked in the heap's middle and no place free of them, no piece is sent nearer than 3 mm to the ranking card or the house card: the men push 45 stacks
+[potfree] the keys staked in the middle, 45 stacks pushed by the men: 0 sent nearer than 3 mm to one of the two cards; the least gap 6.9 mm
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no man's stack comes to lie into a stack of the player's that lies in the ring at (0, 0.09)
+[potfree] his own: his stack.You.14 at (0.0, 90.0) mm; each piece's outline from his, mm: stack.Donnie.14 42.3, stack.Donnie.12 62.7, stack.Donnie.13 41.3, stack.Donnie.10 67.3, stack.Donnie.11 40.8, stack.Vince.14 69.7, stack.Vince.12 42.3, stack.Vince.13 62.6, stack.Vince.10 40.0, stack.Vince.11 73.5, stack.Sal.14 40.4, stack.Sal.12 71.5, stack.Sal.13 45.0, stack.Sal.10 50.9, stack.Sal.11 42.2
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no man's stack comes to lie into a stack of the player's that lies in the ring at (0, 0.09) and is the pot's where it lies
+[potfree] taken where it lies: his stack.You.14 at (0.0, 90.0) mm; each piece's outline from his, mm: stack.Donnie.14 42.3, stack.Donnie.12 62.7, stack.Donnie.13 41.3, stack.Donnie.10 67.3, stack.Donnie.11 40.8, stack.Vince.14 69.7, stack.Vince.12 42.3, stack.Vince.13 62.6, stack.Vince.10 40.0, stack.Vince.11 73.5, stack.Sal.14 40.4, stack.Sal.12 71.5, stack.Sal.13 45.0, stack.Sal.10 50.9, stack.Sal.11 42.2
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no man's stack comes to lie into a stack of the player's that lies in the ring at (0.11, 0.045)
+[potfree] his own: his stack.You.14 at (110.0, 45.0) mm; each piece's outline from his, mm: stack.Donnie.14 8.7, stack.Donnie.12 40.3, stack.Donnie.13 74.4, stack.Donnie.10 7.0, stack.Donnie.11 41.6, stack.Vince.14 72.6, stack.Vince.12 6.0, stack.Vince.13 42.3, stack.Vince.10 71.7, stack.Vince.11 8.8, stack.Sal.14 40.2, stack.Sal.12 74.4, stack.Sal.13 4.4, stack.Sal.10 43.4, stack.Sal.11 70.1
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no man's stack comes to lie into a stack of the player's that lies in the ring at (0.11, 0.045) and is the pot's where it lies
+[potfree] taken where it lies: his stack.You.14 at (110.0, 45.0) mm; each piece's outline from his, mm: stack.Donnie.14 8.7, stack.Donnie.12 40.3, stack.Donnie.13 74.4, stack.Donnie.10 7.0, stack.Donnie.11 41.6, stack.Vince.14 72.6, stack.Vince.12 6.0, stack.Vince.13 42.3, stack.Vince.10 71.7, stack.Vince.11 8.8, stack.Sal.14 40.2, stack.Sal.12 74.4, stack.Sal.13 4.4, stack.Sal.10 43.4, stack.Sal.11 70.1
+
+ ❯ |unit| tests/table.potfree.test.ts (8 tests | 1 failed) 706ms
+     ✓ with nothing of the player's in the ring each piece goes to potPlace(n), or from there on to the first place clear of the two low cards that no piece before it took  500ms
+     × no piece is sent to a place where it would lie nearer than 3 mm to the ranking card or the house card: the heap's first 60 places asked for a stack 30ms
+     ✓ the men's fifteen stacks pushed on the table as it is set up: none is sent to a place nearer than 3 mm to either card, and no two to one place 31ms
+     ✓ with the keys staked in the heap's middle and no place free of them, no piece is sent nearer than 3 mm to the ranking card or the house card: the men push 45 stacks 74ms
+     ✓ no man's stack comes to lie into a stack of the player's that lies in the ring at (0, 0.09) 16ms
+     ✓ no man's stack comes to lie into a stack of the player's that lies in the ring at (0, 0.09) and is the pot's where it lies 17ms
+     ✓ no man's stack comes to lie into a stack of the player's that lies in the ring at (0.11, 0.045) 21ms
+     ✓ no man's stack comes to lie into a stack of the player's that lies in the ring at (0.11, 0.045) and is the pot's where it lies 16ms
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, while the night is made: warmFreePlace runs, and Math.hypot makes 0 bytes under it
+MEASURED night.first, seed 2, while the night is made: by V8's sampling 186.62 MB in all, 91.29 MB under warmFreePlace, 0.00 MB of those in Math.hypot (0 bytes); Math.hypot in the whole making 1.79 MB. Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, 7200 ticks: changedSince is called, makes 0 arrays, 0 objects and 0 pushes, and under 7.3 MB; stepLetGoRest makes under 8.3 MB
+MEASURED night.first, seed 2, 7200 ticks (silent lengths, captions off; the counters in changedSince are in the code while the MB are read): changedSince called 7200 times; it made 0 arrays, 0 objects, 0 pushes; by V8's sampling the night made 565.18 MB, 2.28 MB of them in changedSince and 0.86 MB in stepLetGoRest. Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: freeBesideStanding makes at most 4 empty lists a call, and under 1.36 MB in its own frame
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up (the counters in freeBesideStanding are in the code while the MB are read): 48 free-place calls in 47 ms, freeBesideStanding called 86 times; it made 172 empty lists (2.0 a call); by V8's sampling the pass made 7.16 MB, 0.34 MB of them in freeBesideStanding's own frame. Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: footprintOf makes at most 8 lists with something in them a call, and under 8.1 MB in its own frame and in the walks it starts
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up (the counters in footprintOf are in the code while the MB are read): 48 free-place calls, footprintOf called 3822 times; it made 3568 lists with something in them (0.9 a call) and 446 empty; by V8's sampling the pass made 7.04 MB, 0.63 MB of them in footprintOf's own frame and 0.00 MB in the walks it starts. Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: the frames a number of hyp2 comes back in (hyp2, segDist, gapBetween, depthBetween, shortOfGap) make under 2.56 MB
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up: 48 free-place calls; the frames a number of hyp2 comes back in made 0.72 MB (hyp2 0.35, segDist 0.00, gapBetween 0.07, depthBetween 0.05, shortOfGap 0.24), by V8's sampling (the bar: under 2.56 MB); the pass made 7.03 MB in all (Headset: UNKNOWN)
+
+ ❯ |unit| tests/table.serve.places.test.ts (56 tests | 10 failed) 12185ms
+     ✓ has a list for every order of the menu and for nothing else, none longer than config.table.serve.placesTriedMost 7ms
+     × lighter: the list in the file is the list its maker makes now 3020ms
+     ✓ whiskey_bottle: the list in the file is the list its maker makes now  317ms
+     × glass: the list in the file is the list its maker makes now 338ms
+     × beer: the list in the file is the list its maker makes now 511ms
+     × dice: the list in the file is the list its maker makes now 1868ms
+     ✓ peanuts: the list in the file is the list its maker makes now 185ms
+     × darts: the list in the file is the list its maker makes now 642ms
+     × ball: the list in the file is the list its maker makes now 544ms
+     × quarters: the list in the file is the list its maker makes now 493ms
+     ✓ camera: the list in the file is the list its maker makes now 227ms
+     ✓ boombox: the list in the file is the list its maker makes now 92ms
+     × hairspray: the list in the file is the list its maker makes now 575ms
+     ✓ flare: the list in the file is the list its maker makes now  539ms
+     ✓ firecrackers: the list in the file is the list its maker makes now 251ms
+     × bottle_rocket: the list in the file is the list its maker makes now 467ms
+     ✓ extinguisher: the list in the file is the list its maker makes now  301ms
+     ✓ clippers: the list in the file is the list its maker makes now  454ms
+     × tonic: the list in the file is the list its maker makes now 992ms
+     ✓ the file is written as the maker writes it 2ms
+     ✓ flare: on T's table the first place leaves each order named beside it in LEAVES a felt place by the search, and no place of its list with more room on T's table does 53ms
+     ✓ bottle_rocket: on T's table the first place leaves each order named beside it in LEAVES a felt place by the search, and no place of its list with more room on T's table does 12ms
+     ✓ lighter: on T's table the first place is the place the whole search finds 18ms
+     ✓ whiskey_bottle: on T's table the first place is the place the whole search finds 8ms
+     ✓ glass: on T's table the first place is the place the whole search finds 6ms
+     ✓ beer: on T's table the first place is the place the whole search finds 6ms
+     ✓ dice: on T's table the first place is the place the whole search finds 31ms
+     ✓ peanuts: on T's table the first place is the place the whole search finds 5ms
+     ✓ darts: on T's table the first place is the place the whole search finds 9ms
+     ✓ ball: on T's table the first place is the place the whole search finds 8ms
+     ✓ quarters: on T's table the first place is the place the whole search finds 10ms
+     ✓ camera: on T's table the first place is the place the whole search finds 14ms
+     ✓ boombox: on T's table the first place is the place the whole search finds 3ms
+     ✓ hairspray: on T's table the first place is the place the whole search finds 6ms
+     ✓ firecrackers: on T's table the first place is the place the whole search finds 6ms
+     ✓ extinguisher: on T's table the first place is the place the whole search finds 8ms
+     ✓ clippers: on T's table the first place is the place the whole search finds 7ms
+     ✓ tonic: on T's table the first place is the place the whole search finds 15ms
+     ✓ lighter: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 7ms
+     ✓ whiskey_bottle: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 8ms
+     ✓ glass: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 8ms
+     ✓ beer: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 14ms
+     ✓ dice: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 4ms
+     ✓ peanuts: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 3ms
+     ✓ darts: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 3ms
+     ✓ ball: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 8ms
+     ✓ quarters: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 7ms
+     ✓ camera: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 1ms
+     ✓ boombox: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 0ms
+     ✓ hairspray: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 9ms
+     ✓ flare: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 2ms
+     ✓ firecrackers: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 1ms
+     ✓ bottle_rocket: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 2ms
+     ✓ extinguisher: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 4ms
+     ✓ clippers: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 24ms
+     ✓ tonic: every place is on the felt inside the reach line, within Sal's reach, as roomy as the file says, and not under a resting hand 4ms
+ ✓ |unit| tests/table.layout.test.ts (11 tests) 148ms
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: lack asks hyp2 at most 4.9 times a call where it is written
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up (the counters in lack are in the code while the MB are read): 48 free-place calls, lack called 3328 times; where it is written it asked hyp2 3015 times (0.9 a call; the bar: at most 4.9) and made 0 lists with something in them; by V8's sampling in Node the pass made 6.81 MB, 0.90 MB of them in lack's own frame (printed, not bound: see the head). Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: farthestCorner asks hyp2 0 times where it is written
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up: 48 free-place calls, farthestCorner called 8261 times; where it is written it asked hyp2 0 times (the bar: 0) and made 0 lists and 0 objects. No MB are read by this row (see the head). Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: lack asks footprintOf 0 times for the laid thing's outline
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up: 48 free-place calls, lack called 3328 times; it asked footprintOf 0 times (the bar: 0). No MB are read by this row (see the head). Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: gapBetween asks segDist 0 times where it is written
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up: 48 free-place calls, gapBetween called 6550 times; where it is written it asked segDist 0 times (the bar: 0) and made 0 lists and 0 objects. No MB are read by this row (see the head). Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: what letGoShortAt gives back asks reachOf at most once for each call of letGoShortAt
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up: 48 free-place calls, letGoShortAt called 39 times; inside it and the function it gives back reachOf was asked 24 times (the bar: at most 1 a call of letGoShortAt). No MB are read by this row (see the head). Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: what letGoShortAt gives back asks groundAt 0 times
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up: 48 free-place calls, letGoShortAt called 39 times; inside it and the function it gives back groundAt was asked 0 times (the bar: 0). No MB are read by this row (see the head). Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: what letGoShortAt gives back starts no walk with for...of and asks hyp2 at most 6.4 times a place
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up: 48 free-place calls, letGoShortAt called 39 times and the function it gives back 1932 times; inside them 0 walks were started with for...of (the bar: 0) and hyp2 was asked 283 times (0.1 a place; the bar: at most 6.4). No MB are read by this row (see the head). Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: hullOf writes no list and no push, and makes under 1.56 MB in its own frame and in all it starts
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up (the counters in hullOf are in the code while the MB are read): 48 free-place calls, hullOf called 2330 times; where it is written it made 0 lists with something in them, 0 empty lists, 0 objects and 0 pushes; by V8's sampling the pass made 6.10 MB, 0.00 MB of them in hullOf's own frame and 0.03 MB in all it starts (0.00 MB of those in V8's sort). Headset: UNKNOWN.
+
+stdout | tests/table.potlay.test.ts > where the pot's stacks are laid (B5086 (3), B5105 (4), B5126 (2), B5137 (3)) > seed 2, the whole night: (1) no stack is given a place under a stack already at rest whose outline overlaps its own
+MEASURED the world alone, night.first to its end, seed 2, 71632 ticks: 200 stacks given a place in the pot (0 more became the pot's where they lay); (1) given a place under a stack already at rest whose outline overlaps its own: 0 (the deepest: none); (2) 12 hands read with the antes alone and at rest on the last tick before the first bet: in more than one layer 0 (none), pairs of antes sharing space 0 (none), antes not 50 to 80 mm from the disc's middle 0 (none); (3) times an ante at rest changed place or turn before the pot was taken 0 (none), ticks an ante was no stack 0. (4), (5), (6): times any pot stack at rest changed its place while it lay 0 (the furthest: none); the most stacks in the pot at rest at once 34, then 9 layers and 0 pairs sharing space.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: standingFor makes at most 4 objects a call, none for a thing it reads, and under 0.65 MB in its own frame
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up (the counters in standingFor are in the code while the MB are read): 48 free-place calls, standingFor called 60 times; where it is written it made 240 objects (4.0 a call), 180 empty lists, 120 lists with something in them, and pushed 9408 times (156.8 a call); in its own frame 0.38 MB of 7.49 MB in all (V8's sampling, every 4096 bytes). Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: blockersOf asks blocker for no fixed place (under 21 askings a call), and blocker makes under 0.08 MB under it
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up (the counters in blockersOf are in the code while the MB are read): 48 free-place calls, blockersOf called 39 times; where it is written it asked blocker 13 times (0.3 a call), made 13 objects, 39 empty lists, 13 lists with something in them, and pushed 1990 times; blocker made 0.02 MB in its own frame under it, and blockersOf 0.05 MB in its own, of 5.88 MB in all (V8's sampling, every 4096 bytes). Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: laid makes no object and no list at a place where it is written, and under 0.72 MB in its own frame
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up (the counters in laid are in the code while the MB are read): 48 free-place calls, laid called 3328 times; where it is written it made 0 objects (0.0 a call), 0 empty lists and 0 lists with something in them (0.0 a call); in its own frame 0.00 MB of 7.14 MB in all (V8's sampling, every 4096 bytes). Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: lack makes no list and starts no walk with for...of at a place, and makes under 0.28 MB in its own frame
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up (the counters in lack are in the code while the MB are read): 48 free-place calls, lack called 3328 times; where it is written it made 0 lists with something in them (0.0 a call), 0 empty lists and 0 objects, and started 0 walks with for...of (0.0 a call); in its own frame 1.00 MB of 7.31 MB in all (V8's sampling, every 4096 bytes). Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: the function letGoShortAt gives back makes no list at a place, asks hyp2 at most 2.2 times a place, and makes under 0.14 MB in its own frame and hyp2's under it
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up (the counters in the function letGoShortAt gives back are in the code while the MB are read): 48 free-place calls, letGoShortAt called 39 times and the function it gives back 1893 times; where that one is written it made 0 lists with something in them (0.0 a place), 0 empty lists and 0 objects, and asked hyp2 267 times (0.1 a place; the bar: at most 2.2); by V8's sampling in Node the pass made 7.11 MB, 0.06 MB of them in its own frame and 0.00 MB in hyp2's under it, 0.07 MB the two (the bar: under 0.14). Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: blockersOf makes at most 2 lists and objects a call where it is written, starts no walk with for...of, and makes under 0.1 MB in its own frame
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up (the counters in blockersOf are in the code while the MB are read): 48 free-place calls, blockersOf called 39 times; where it is written it made 13 lists with something in them, 39 empty lists and 13 objects (a function written there counts as one each time it is made), 65 in all (1.7 a call; the bar: at most 2), pushed 1990 times, and started 0 walks with for...of (0.0 a call; the bar: 0); by V8's sampling in Node the pass made 6.78 MB, 0.04 MB of them in blockersOf's own frame (the bar: under 0.1). Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, from the night's start to the end of one pass of the warm calls, in a process of its own: the engine makes lack fast and throws that fast code away 0 times
+MEASURED night.first, seed 2, the night's start and one pass of the warm calls in a process of its own, nothing counted in the code, by V8's own trace: 48 free-place calls in the pass; lack made fast 2 times and its fast code thrown away 1 times (not a Smi at bytecode offset 1300). Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the same process and trace: the engine makes standingFor fast and throws that fast code away 0 times
+MEASURED night.first, seed 2, the night's start and one pass of the warm calls in a process of its own, nothing counted in the code, by V8's own trace: 48 free-place calls in the pass; standingFor made fast 1 times and its fast code thrown away 0 times. Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > when the rows above are done, this file's worker holds under half of the heap Node gives it
+MEASURED this file's worker when the rows above are done: 19 of the one files loaded, 448 MB of heap in use, of 2096 MB that Node gives it (the bar: under half, 1048 MB). Headset: UNKNOWN.
+
+ ❯ |unit| tests/table.steady-alloc.test.ts (22 tests | 2 failed) 33632ms
+     ✓ night.first of seed 2, while the night is made: warmFreePlace runs, and Math.hypot makes 0 bytes under it  2021ms
+     ✓ night.first of seed 2, 7200 ticks: changedSince is called, makes 0 arrays, 0 objects and 0 pushes, and under 7.3 MB; stepLetGoRest makes under 8.3 MB  4563ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: freeBesideStanding makes at most 4 empty lists a call, and under 1.36 MB in its own frame  1430ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: footprintOf makes at most 8 lists with something in them a call, and under 8.1 MB in its own frame and in the walks it starts  1314ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: the frames a number of hyp2 comes back in (hyp2, segDist, gapBetween, depthBetween, shortOfGap) make under 2.56 MB  1613ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: lack asks hyp2 at most 4.9 times a call where it is written  1291ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: farthestCorner asks hyp2 0 times where it is written  1056ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: lack asks footprintOf 0 times for the laid thing's outline  984ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: gapBetween asks segDist 0 times where it is written  1063ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: what letGoShortAt gives back asks reachOf at most once for each call of letGoShortAt  1089ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: what letGoShortAt gives back asks groundAt 0 times  958ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: what letGoShortAt gives back starts no walk with for...of and asks hyp2 at most 6.4 times a place  1000ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: hullOf writes no list and no push, and makes under 1.56 MB in its own frame and in all it starts  1120ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: standingFor makes at most 4 objects a call, none for a thing it reads, and under 0.65 MB in its own frame  1248ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: blockersOf asks blocker for no fixed place (under 21 askings a call), and blocker makes under 0.08 MB under it  1497ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: laid makes no object and no list at a place where it is written, and under 0.72 MB in its own frame  1129ms
+     × night.first of seed 2, the warm pass's calls made again after the set-up: lack makes no list and starts no walk with for...of at a place, and makes under 0.28 MB in its own frame 1243ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: the function letGoShortAt gives back makes no list at a place, asks hyp2 at most 2.2 times a place, and makes under 0.14 MB in its own frame and hyp2's under it  1438ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: blockersOf makes at most 2 lists and objects a call where it is written, starts no walk with for...of, and makes under 0.1 MB in its own frame  1246ms
+     × night.first of seed 2, from the night's start to the end of one pass of the warm calls, in a process of its own: the engine makes lack fast and throws that fast code away 0 times 6323ms
+     ✓ night.first of seed 2, the same process and trace: the engine makes standingFor fast and throws that fast code away 0 times 1ms
+     ✓ when the rows above are done, this file's worker holds under half of the heap Node gives it 2ms
+stdout | tests/table.potlay.test.ts > where the pot's stacks are laid (B5086 (3), B5105 (4), B5126 (2), B5137 (3)) > seed 1987, the whole night: (1) no stack is given a place under a stack already at rest whose outline overlaps its own
+MEASURED the world alone, night.first to its end, seed 1987, 122309 ticks: 388 stacks given a place in the pot (0 more became the pot's where they lay); (1) given a place under a stack already at rest whose outline overlaps its own: 0 (the deepest: none); (2) 23 hands read with the antes alone and at rest on the last tick before the first bet: in more than one layer 0 (none), pairs of antes sharing space 0 (none), antes not 50 to 80 mm from the disc's middle 0 (none); (3) times an ante at rest changed place or turn before the pot was taken 0 (none), ticks an ante was no stack 0. (4), (5), (6): times any pot stack at rest changed its place while it lay 0 (the furthest: none); the most stacks in the pot at rest at once 36, then 9 layers and 0 pairs sharing space.
+
+stdout | tests/table.potlay.test.ts > where the pot's stacks are laid (B5086 (3), B5105 (4), B5126 (2), B5137 (3)) > seed 3, the whole night: (1) no stack is given a place under a stack already at rest whose outline overlaps its own
+MEASURED the world alone, night.first to its end, seed 3, 102170 ticks: 314 stacks given a place in the pot (0 more became the pot's where they lay); (1) given a place under a stack already at rest whose outline overlaps its own: 0 (the deepest: none); (2) 17 hands read with the antes alone and at rest on the last tick before the first bet: in more than one layer 0 (none), pairs of antes sharing space 0 (none), antes not 50 to 80 mm from the disc's middle 0 (none); (3) times an ante at rest changed place or turn before the pot was taken 0 (none), ticks an ante was no stack 0. (4), (5), (6): times any pot stack at rest changed its place while it lay 0 (the furthest: none); the most stacks in the pot at rest at once 28, then 7 layers and 0 pairs sharing space.
+
+ ✓ |unit| tests/table.potlay.test.ts (18 tests) 73729ms
+     ✓ seed 2, the whole night: (1) no stack is given a place under a stack already at rest whose outline overlaps its own  19729ms
+     ✓ seed 1987, the whole night: (1) no stack is given a place under a stack already at rest whose outline overlaps its own  30507ms
+     ✓ seed 3, the whole night: (1) no stack is given a place under a stack already at rest whose outline overlaps its own  23486ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no piece is sent to a place where it would lie nearer than 3 mm to the ranking card or the house card: the heap's first 60 places asked for a stack
+AssertionError: places of the first 60 that lie over a card (else this row reads nothing): expected 0 to be greater than 0
+ ❯ tests/table.potfree.test.ts:113:95
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  |unit| tests/table.serve.places.test.ts > the file of places (src/scenes/table/serve-places.json) > lighter: the list in the file is the list its maker makes now
+AssertionError: expected [ [ 0.23, 0.12, 30, 46.64 ], …(18) ] to deeply equal [ [ 0.23, 0.12, 30, 46.64 ], …(19) ]
+
+- Expected
++ Received
+
+@@ -4,58 +4,22 @@
+      0.12,
+      30,
+      46.64,
+    ],
+    [
+-     0.18,
+-     0.11,
+-     105,
+-     39.58,
+-   ],
+-   [
+-     0.25,
+-     0.12,
+-     90,
+-     35.34,
+-   ],
+-   [
+-     0.25,
+-     0.12,
+-     105,
+-     34.82,
+-   ],
+-   [
+-     0.17,
+-     0.08,
++     -0.17,
++     0.04,
+      90,
+-     31.56,
++     36.24,
+    ],
+    [
+      0.17,
+      0.07,
+      90,
+      31.52,
+    ],
+    [
+-     0.17,
+-     0.06,
+-     90,
+-     31.48,
+-   ],
+-   [
+-     0.17,
+-     0.05,
+-     90,
+-     31.44,
+-   ],
+-   [
+-     -0.18,
+-     0.05,
+-     90,
+-     27.65,
+-   ],
+-   [
+      -0.22,
+      0.09,
+      75,
+      19.65,
+    ],
+@@ -70,32 +34,32 @@
+      0.11,
+      105,
+      25.36,
+    ],
+    [
+-     0.14,
+-     0.09,
+-     90,
+-     10.64,
++     0.15,
++     0.02,
++     75,
++     11.25,
+    ],
+    [
+-     0.16,
++     -0.2,
+      0.01,
+-     60,
+-     11.91,
++     90,
++     9.16,
+    ],
+    [
+-     -0.17,
+-     -0.01,
+-     0,
+-     8.44,
++     -0.14,
++     0.07,
++     90,
++     9.08,
+    ],
+    [
+-     0.2,
+-     0.05,
+-     90,
+-     4.54,
++     0.19,
++     0.03,
++     105,
++     7.8,
+    ],
+    [
+      -0.37,
+      0.13,
+      135,
+@@ -116,7 +80,37 @@
+    [
+      0.42,
+      0.03,
+      150,
+      60.92,
++   ],
++   [
++     -0.42,
++     0.03,
++     45,
++     60.01,
++   ],
++   [
++     0.3,
++     0.13,
++     45,
++     52.13,
++   ],
++   [
++     -0.18,
++     0.12,
++     105,
++     55.1,
++   ],
++   [
++     0.21,
++     0.11,
++     15,
++     44.15,
++   ],
++   [
++     -0.22,
++     0.1,
++     75,
++     29.63,
+    ],
+  ]
+
+ ❯ tests/table.serve.places.test.ts:45:26
+     43|
+     44|   it.each(ITEMS)("%s: the list in the file is the list its maker makes…
+     45|     expect(listed[item]).toEqual(makeServePlaces(item));
+       |                          ^
+     46|   });
+     47|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  |unit| tests/table.serve.places.test.ts > the file of places (src/scenes/table/serve-places.json) > glass: the list in the file is the list its maker makes now
+AssertionError: expected [ [ 0.22, 0.13, +0, 39.55 ], …(14) ] to deeply equal [ [ 0.22, 0.13, +0, 39.55 ], …(14) ]
+
+- Expected
++ Received
+
+@@ -22,26 +22,26 @@
+      0.11,
+      0,
+      19.89,
+    ],
+    [
+-     0.17,
+-     0.09,
++     0.26,
++     0.1,
+      0,
+-     8.98,
++     9.9,
+    ],
+    [
+      0.17,
+-     0.08,
++     0.09,
+      0,
+-     7.07,
++     8.98,
+    ],
+    [
+-     -0.19,
++     -0.18,
+      0.07,
+      0,
+-     3.57,
++     8.64,
+    ],
+    [
+      -0.37,
+      0.14,
+      0,
+
+ ❯ tests/table.serve.places.test.ts:45:26
+     43|
+     44|   it.each(ITEMS)("%s: the list in the file is the list its maker makes…
+     45|     expect(listed[item]).toEqual(makeServePlaces(item));
+       |                          ^
+     46|   });
+     47|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  |unit| tests/table.serve.places.test.ts > the file of places (src/scenes/table/serve-places.json) > beer: the list in the file is the list its maker makes now
+AssertionError: expected [ [ 0.22, 0.13, +0, 48.73 ], …(19) ] to deeply equal [ [ 0.22, 0.13, +0, 48.73 ], …(19) ]
+
+- Expected
++ Received
+
+@@ -22,26 +22,26 @@
+      0.11,
+      0,
+      29.07,
+    ],
+    [
+-     0.17,
+-     0.09,
++     0.26,
++     0.1,
+      0,
+-     17.98,
++     19.08,
+    ],
+    [
+      0.17,
+-     0.08,
++     0.09,
+      0,
+-     16.07,
++     17.98,
+    ],
+    [
+-     -0.19,
++     -0.18,
+      0.07,
+      0,
+-     12.57,
++     17.82,
+    ],
+    [
+      0.17,
+      0.07,
+      0,
+
+ ❯ tests/table.serve.places.test.ts:45:26
+     43|
+     44|   it.each(ITEMS)("%s: the list in the file is the list its maker makes…
+     45|     expect(listed[item]).toEqual(makeServePlaces(item));
+       |                          ^
+     46|   });
+     47|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  |unit| tests/table.serve.places.test.ts > the file of places (src/scenes/table/serve-places.json) > dice: the list in the file is the list its maker makes now
+AssertionError: expected [ [ 0.18, 0.09, 120, 36.95 ], …(19) ] to deeply equal [ [ 0.18, 0.09, 120, 36.95 ], …(19) ]
+
+- Expected
++ Received
+
+@@ -10,92 +10,74 @@
+      0.09,
+      90,
+      35.75,
+    ],
+    [
+-     0.17,
+-     0.09,
+-     60,
+-     33.51,
++     -0.17,
++     0.05,
++     90,
++     34.94,
+    ],
+    [
+      0.25,
+      0.1,
+      30,
+      32.63,
+    ],
+    [
+-     0.26,
+-     0.1,
+-     30,
+-     32.74,
+-   ],
+-   [
+      0.17,
+-     0.06,
++     0.01,
+      90,
+-     29.98,
++     29.75,
+    ],
+    [
+      -0.17,
+      -0.01,
+-     75,
+-     29.74,
+-   ],
+-   [
+-     0.17,
+-     0.02,
+-     90,
+-     29.8,
++     0,
++     22.63,
+    ],
+    [
+      -0.22,
+      0.1,
+      75,
+      42.93,
+    ],
+    [
+-     0.17,
+-     -0.02,
+-     0,
+-     17.58,
+-   ],
+-   [
+      0.22,
+      0.08,
+      30,
+      12.4,
+    ],
+    [
+-     0.29,
+-     0.09,
+-     105,
+-     18.75,
+-   ],
+-   [
+-     -0.2,
++     0.19,
+      0.04,
+      90,
+-     8.36,
++     12.37,
+    ],
+    [
+-     -0.2,
++     0.19,
+      -0.01,
+      90,
+-     7.57,
++     12.36,
++   ],
++   [
++     0.29,
++     0.09,
++     105,
++     18.75,
+    ],
+    [
+-     -0.14,
+-     0,
++     0.14,
++     0.08,
+      90,
+-     4.55,
++     9.57,
+    ],
+    [
+-     -0.23,
+-     0.06,
+-     75,
+-     3.01,
++     0.14,
++     0.03,
++     90,
++     5.44,
+    ],
+    [
+      -0.4,
+      0.1,
+      120,
+@@ -116,7 +98,25 @@
+    [
+      -0.31,
+      0.11,
+      120,
+      54.12,
++   ],
++   [
++     -0.23,
++     0.1,
++     150,
++     47.45,
++   ],
++   [
++     0.4,
++     0.01,
++     165,
++     53.63,
++   ],
++   [
++     0.33,
++     0.1,
++     15,
++     45.14,
+    ],
+  ]
+
+ ❯ tests/table.serve.places.test.ts:45:26
+     43|
+     44|   it.each(ITEMS)("%s: the list in the file is the list its maker makes…
+     45|     expect(listed[item]).toEqual(makeServePlaces(item));
+       |                          ^
+     46|   });
+     47|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  |unit| tests/table.serve.places.test.ts > the file of places (src/scenes/table/serve-places.json) > darts: the list in the file is the list its maker makes now
+AssertionError: expected [ [ 0.22, 0.15, +0, 29.31 ], …(14) ] to deeply equal [ [ 0.22, 0.15, +0, 29.31 ], …(15) ]
+
+- Expected
++ Received
+
+@@ -23,19 +23,19 @@
+      0,
+      29.43,
+    ],
+    [
+      0.17,
+-     0.06,
++     0.05,
+      0,
+-     11.98,
++     11.94,
+    ],
+    [
+-     0.17,
++     0.16,
+      0.05,
+      0,
+-     11.94,
++     6.55,
+    ],
+    [
+      0.16,
+      0.06,
+      165,
+@@ -86,13 +86,7 @@
+    [
+      -0.17,
+      0.04,
+      0,
+      16.55,
+-   ],
+-   [
+-     0.16,
+-     0.05,
+-     0,
+-     6.55,
+    ],
+  ]
+
+ ❯ tests/table.serve.places.test.ts:45:26
+     43|
+     44|   it.each(ITEMS)("%s: the list in the file is the list its maker makes…
+     45|     expect(listed[item]).toEqual(makeServePlaces(item));
+       |                          ^
+     46|   });
+     47|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  |unit| tests/table.serve.places.test.ts > the file of places (src/scenes/table/serve-places.json) > ball: the list in the file is the list its maker makes now
+AssertionError: expected [ [ 0.24, 0.12, +0, 38.86 ], …(17) ] to deeply equal [ [ 0.24, 0.12, +0, 38.86 ], …(17) ]
+
+- Expected
++ Received
+
+@@ -22,26 +22,32 @@
+      0.11,
+      0,
+      29.07,
+    ],
+    [
++     0.26,
++     0.1,
++     0,
++     19.08,
++   ],
++   [
+      0.17,
+      0.09,
+      0,
+      17.98,
+    ],
+    [
+-     0.17,
+-     0.08,
++     -0.18,
++     0.07,
+      0,
+-     16.07,
++     17.82,
+    ],
+    [
+-     -0.19,
+-     0.07,
++     0.17,
++     0.08,
+      0,
+-     12.57,
++     16.07,
+    ],
+    [
+      -0.17,
+      0,
+      0,
+@@ -98,13 +104,7 @@
+    [
+      0.38,
+      0.03,
+      0,
+      27.34,
+-   ],
+-   [
+-     0.17,
+-     0.02,
+-     0,
+-     7.21,
+    ],
+  ]
+
+ ❯ tests/table.serve.places.test.ts:45:26
+     43|
+     44|   it.each(ITEMS)("%s: the list in the file is the list its maker makes…
+     45|     expect(listed[item]).toEqual(makeServePlaces(item));
+       |                          ^
+     46|   });
+     47|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  |unit| tests/table.serve.places.test.ts > the file of places (src/scenes/table/serve-places.json) > quarters: the list in the file is the list its maker makes now
+AssertionError: expected [ [ 0.25, 0.12, +0, 33.85 ], …(16) ] to deeply equal [ [ 0.25, 0.12, +0, 33.85 ], …(14) ]
+
+- Expected
++ Received
+
+@@ -22,26 +22,32 @@
+      0.11,
+      0,
+      23.97,
+    ],
+    [
++     0.26,
++     0.1,
++     0,
++     13.98,
++   ],
++   [
+      0.17,
+      0.09,
+      0,
+      12.98,
+    ],
+    [
+-     0.17,
+-     0.08,
++     -0.18,
++     0.07,
+      0,
+-     11.07,
++     12.72,
+    ],
+    [
+-     -0.19,
+-     0.07,
++     0.17,
++     0.01,
+      0,
+-     7.57,
++     2.06,
+    ],
+    [
+      -0.39,
+      0.12,
+      0,
+@@ -86,7 +92,13 @@
+    [
+      -0.38,
+      0.03,
+      0,
+      17.24,
++   ],
++   [
++     -0.17,
++     0.07,
++     0,
++     9.33,
+    ],
+  ]
+
+ ❯ tests/table.serve.places.test.ts:45:26
+     43|
+     44|   it.each(ITEMS)("%s: the list in the file is the list its maker makes…
+     45|     expect(listed[item]).toEqual(makeServePlaces(item));
+       |                          ^
+     46|   });
+     47|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  |unit| tests/table.serve.places.test.ts > the file of places (src/scenes/table/serve-places.json) > hairspray: the list in the file is the list its maker makes now
+AssertionError: expected [ [ 0.22, 0.13, +0, 51.27 ], …(17) ] to deeply equal [ [ 0.22, 0.13, +0, 51.27 ], …(18) ]
+
+- Expected
++ Received
+
+@@ -22,26 +22,26 @@
+      0.11,
+      0,
+      31.62,
+    ],
+    [
+-     0.17,
+-     0.09,
++     0.26,
++     0.1,
+      0,
+-     20.48,
++     21.63,
+    ],
+    [
+      0.17,
+-     0.08,
++     0.09,
+      0,
+-     18.57,
++     20.48,
+    ],
+    [
+-     -0.19,
++     -0.18,
+      0.07,
+      0,
+-     15.07,
++     20.37,
+    ],
+    [
+      0.17,
+      0.07,
+      0,
+@@ -104,13 +104,7 @@
+    [
+      -0.31,
+      0.09,
+      0,
+      27.48,
+-   ],
+-   [
+-     0.28,
+-     0.11,
+-     0,
+-     31.88,
+    ],
+  ]
+
+ ❯ tests/table.serve.places.test.ts:45:26
+     43|
+     44|   it.each(ITEMS)("%s: the list in the file is the list its maker makes…
+     45|     expect(listed[item]).toEqual(makeServePlaces(item));
+       |                          ^
+     46|   });
+     47|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL  |unit| tests/table.serve.places.test.ts > the file of places (src/scenes/table/serve-places.json) > bottle_rocket: the list in the file is the list its maker makes now
+AssertionError: expected [ [ 0.18, 0.15, 90, 9.35 ], …(7) ] to deeply equal [ [ 0.18, 0.15, 90, 9.35 ], …(6) ]
+
+- Expected
++ Received
+
+@@ -4,10 +4,16 @@
+      0.15,
+      90,
+      9.35,
+    ],
+    [
++     0.2,
++     0.14,
++     105,
++     14.15,
++   ],
++   [
+      0.17,
+      0.15,
+      90,
+      9.99,
+    ],
+
+ ❯ tests/table.serve.places.test.ts:45:26
+     43|
+     44|   it.each(ITEMS)("%s: the list in the file is the list its maker makes…
+     45|     expect(listed[item]).toEqual(makeServePlaces(item));
+       |                          ^
+     46|   });
+     47|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+ FAIL  |unit| tests/table.serve.places.test.ts > the file of places (src/scenes/table/serve-places.json) > tonic: the list in the file is the list its maker makes now
+AssertionError: expected [ [ 0.22, 0.14, 75, 52.7 ], …(16) ] to deeply equal [ [ 0.22, 0.14, 75, 52.7 ], …(19) ]
+
+- Expected
++ Received
+
+@@ -22,50 +22,38 @@
+      0.1,
+      90,
+      17.56,
+    ],
+    [
+-     0.18,
+-     0.09,
+-     45,
+-     16.44,
++     -0.17,
++     0.06,
++     90,
++     16.98,
+    ],
+    [
+      0.17,
+-     0.09,
+-     75,
+-     15.82,
++     0.06,
++     90,
++     11.98,
+    ],
+    [
+-     0.16,
+-     0.09,
+-     75,
+-     11.26,
+-   ],
+-   [
+-     -0.2,
+-     0.08,
+-     105,
+-     15.03,
++     -0.17,
++     0,
++     0,
++     10.55,
+    ],
+    [
+      0.17,
+-     0.01,
+-     90,
+-     11.75,
++     0,
++     0,
++     5.69,
+    ],
+    [
+      0.27,
+      0.08,
+      0,
+      3.83,
+-   ],
+-   [
+-     -0.17,
+-     0.01,
+-     75,
+-     9.35,
+    ],
+    [
+      -0.35,
+      0.15,
+      150,
+@@ -110,13 +98,7 @@
+    [
+      -0.17,
+      0.05,
+      90,
+      16.94,
+-   ],
+-   [
+-     -0.18,
+-     0.07,
+-     90,
+-     8.5,
+    ],
+  ]
+
+ ❯ tests/table.serve.places.test.ts:45:26
+     43|
+     44|   it.each(ITEMS)("%s: the list in the file is the list its maker makes…
+     45|     expect(listed[item]).toEqual(makeServePlaces(item));
+       |                          ^
+     46|   });
+     47|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯
+
+ FAIL  |unit| tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: lack makes no list and starts no walk with for...of at a place, and makes under 0.28 MB in its own frame
+AssertionError: MB made in lack's own frame in the pass, by V8's sampling: expected 1.0019683837890625 to be less than 0.28
+ ❯ tests/table.steady-alloc.test.ts:1072:99
+    1070|       expect(tally.arrays + tally.empty + tally.objects, `lists and ob…
+    1071|       expect(walks, `walks started with for...of in ${LACK} over ${tal…
+    1072|       expect(own / (1024 * 1024), `MB made in ${LACK}'s own frame in t…
+       |                                                                                                   ^
+    1073|     } finally {
+    1074|       session.disconnect();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/13]⎯
+
+ FAIL  |unit| tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, from the night's start to the end of one pass of the warm calls, in a process of its own: the engine makes lack fast and throws that fast code away 0 times
+AssertionError: times the engine threw lack's fast code away, with its reason: expected [ 'not a Smi at bytecode offset 1300' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "not a Smi at bytecode offset 1300",
++ ]
+
+ ❯ tests/table.steady-alloc.test.ts:1209:88
+    1207|     expect(asked, "free-place calls in the pass (6 things, 4 places, 2…
+    1208|     expect(made, `times the trace says ${LACK} was made fast (the coun…
+    1209|     expect(thrown, `times the engine threw ${LACK}'s fast code away, w…
+       |                                                                                        ^
+    1210|   });
+    1211|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/13]⎯
+
+
+ Test Files  3 failed | 2 passed (5)
+      Tests  13 failed | 102 passed (115)
+   Start at  16:31:23
+   Duration  76.90s (transform 3.89s, setup 0ms, import 5.32s, tests 120.40s, environment 0ms)
+
