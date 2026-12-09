@@ -4,8 +4,16 @@
 # their middle colour twin -> made, their rest depth (from the cells of the carried file), and what kind lies next to them in the picture.
 import numpy as np, importlib.util
 from PIL import Image
-spec = importlib.util.spec_from_file_location("s4", "/dev/shm/mi/roof/sum4.py"); s = importlib.util.module_from_spec(spec); spec.loader.exec_module(s)
-CF, PF = s.glbcol("/dev/shm/mi/v79/VT90Rp/vince-head.film.glb"); z = PF[:, 2] * 1000; W = np.array([0.2126, 0.7152, 0.0722]); LIT = "/dev/shm/mi/lit"
+def glbcol(p):
+    import json, struct
+    b = open(p, 'rb').read(); n = struct.unpack('<I', b[12:16])[0]; j = json.loads(b[20:20 + n]); o = 20 + n; bn = b[o + 8:]
+    m = [x for x in j['meshes'] if x.get('name') == 'head'][0]; pr = m['primitives'][0]
+    def acc(i):
+        a = j['accessors'][i]; v = j['bufferViews'][a['bufferView']]; dt = {5121: 'u1', 5123: '<u2', 5126: '<f4'}[a['componentType']]; nc = {'VEC3': 3, 'VEC4': 4}[a['type']]
+        assert not v.get('byteStride') or v['byteStride'] == np.dtype(dt).itemsize * nc
+        return np.frombuffer(bn, dt, count=a['count'] * nc, offset=v.get('byteOffset', 0) + a.get('byteOffset', 0)).reshape(a['count'], nc)
+    return acc(pr['attributes']['COLOR_0'])[:, :3].astype(float), acc(pr['attributes']['POSITION']).astype(float)
+CF, PF = glbcol("/dev/shm/mi/v79/VT90Rp/vince-head.film.glb"); z = PF[:, 2] * 1000; W = np.array([0.2126, 0.7152, 0.0722]); LIT = "/dev/shm/mi/lit"
 KN = {5: "upper teeth", 6: "lower teeth", 7: "gums", 8: "tongue", 9: "lining"}
 def still(d, fn): return np.asarray(Image.open(f"{LIT}/{d}/vince_film_cam_{fn}.png").convert("RGB")).astype(float)
 def sat(F): return (F.max(-1) - F.min(-1)) / np.maximum(F.max(-1), 1)
