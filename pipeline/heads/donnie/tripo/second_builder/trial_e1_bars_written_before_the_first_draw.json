@@ -1,0 +1,67 @@
+{
+ "trial": "e1",
+ "ruling": "B4732",
+ "writtenBeforeTheFirstDraw": true,
+ "landed": false,
+ "what": "rough alone, the picture-right corner alone: the sliver at the seam of the paint coordinates (triangle row 3959's line island: triangle rows 3958, 3959, 3960; point rows 2860, 2861, 2862, 6473, 6480) takes its neighbours' paint coordinates. By line_islands_rows_take_their_twins_paint_coordinates.py: TEXCOORD_0 of the island's rows alone is written; no new row, no triangle's rows change (so no row falls out of use and the fit meets the same points), no repaint, no point moved. Film is not touched.",
+ "kinds": {
+  "e1s": "e1 on the standing rough 0ede6f9a",
+  "e1d": "e1 over trial state d1c (raw b734f892: c1 places, the corner rest normals eased, the normal map eased toward flat)"
+ },
+ "bars": [
+  {
+   "n": 1,
+   "bar": "the pale line's row at the carried hold at most 4 px (the row's own bar, not moved)",
+   "read": "thin_pale_line_px_by_part.py, box 858,530,893,558, gl, 26.3, the seat",
+   "standing": 15
+  },
+  {
+   "n": 2,
+   "bar": "the closed smile's row no more than d1c's 23 px",
+   "read": "thin_pale_line_px_by_part.py, box 850,508,890,545",
+   "standing": 45,
+   "d1c": 23
+  },
+  {
+   "n": 3,
+   "bar": "folds 0: strips folded over 60 degrees from a wider neighbour, on the raw trial",
+   "read": "narrow_strips_shape_at_a_place.py",
+   "standing": 5,
+   "d1c": 0
+  },
+  {
+   "n": 4,
+   "bar": "0 points moved",
+   "read": "the tool's report: points moved by e1's tool; beside it the points that differ from the standing rough's"
+  },
+  {
+   "n": 5,
+   "bar": "outside a box of 12 mm round the corner 0 px over 8 against the standing rough at rest, at the closed smile, at the carried hold and at the widest speech shape (viseme_aa 1), at 26.3 and from the seat",
+   "read": "stills_px_differing_outside_a_box.py; the box at each face = 21 px to each side of the middle of the row's own box there (1.70 px a mm at 26.3, STATED): hold 855,523,896,565; smile and rest 849,506,891,547; widest speech 846,520,888,561",
+   "standingStills": [
+    "k60F.rough.hold.png",
+    "w7F.rough.smile.png",
+    "w7F.rough.rest.png",
+    "w7F.rough.aa.png"
+   ]
+  },
+  {
+   "n": 6,
+   "bar": "bytes printed"
+  },
+  {
+   "n": 7,
+   "bar": "at most 6 draws; a draw = one still of a trial state (gl, 26.3, the seat)"
+  }
+ ],
+ "choice": "of the two kinds the one that meets the bars with the fewest changed rows goes on",
+ "knownBeforeTheFirstDraw": {
+  "MEASURED": [
+   "the standing rough's places have 5 folds (bar 3), so e1s cannot meet bar 3 by its making",
+   "d1c differs from the standing rough in 59 moved points (c1's places) and its stills differ from standing's over 8 outside the ROW's box in 254 px at the smile and 599 at the hold (trial_d1c_stills_px_differing_outside_the_rows_box.json)",
+   "state d1e (d1c with triangle row 3959 on its neighbours' rows by index) read 2 px at the hold; its gate's counts equal trial y1's gate's"
+  ]
+ },
+ "ifMet": "the gate, then ONE sheet by commit on branch sheets/donnie_head_second (B4714): the corner at the hold at 8x and from the seat, the standing rough against the trial, one null row, lots drawn row by row, key to the lead alone; nothing named before the readers",
+ "ifNotMet": "the row stays red by name with the cause as printed; next the slit at the hold (B4442)"
+}

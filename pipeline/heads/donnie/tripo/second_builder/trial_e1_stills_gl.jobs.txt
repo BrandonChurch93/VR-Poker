@@ -1,0 +1,4 @@
+e1F.rough.hold|rough|/dev/shm/f/e1.n.rough.glb|gl|26.3|laughHold_k60|{"mouthSmileLeft":0.75,"mouthSmileRight":0.75,"cheekSquintLeft":0.5,"cheekSquintRight":0.5,"mouthLowerDownLeft":0.4,"mouthLowerDownRight":0.4,"browOuterUpLeft":0.34,"browOuterUpRight":0.38,"browInnerUp":0.36,"jawOpen":0.6,"mouthUpperUpLeft":0.22,"mouthUpperUpRight":0.22}
+e1F.rough.smile|rough|/dev/shm/f/e1.n.rough.glb|gl|26.3|pageSmileDonnie01cede1a|{"mouthSmileLeft":0.74,"mouthSmileRight":0.74,"cheekSquintLeft":0.48,"cheekSquintRight":0.48}
+e1F.rough.rest|rough|/dev/shm/f/e1.n.rough.glb|gl|26.3||
+e1F.rough.aa|rough|/dev/shm/f/e1.n.rough.glb|gl|26.3|widestSpeech_viseme_aa1|{"viseme_aa":1}

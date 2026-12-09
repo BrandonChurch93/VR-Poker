@@ -1,0 +1,13 @@
+tip 01cede1ac5ce7d2877d7fc5b482f8de1a0744fc8, differ 0, skip-worktree 5333, start 11:49:58 PM MT, free 5085 MB
+fitted rough raw a8cf4761 fitted 62ca024cf0ede034f5db3f3415da09375466f22865c870ece13dfc02c304dfad 3473908 B
+fitted film raw ecafd11e fitted 2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de 7733064 B
+laid:  M public/assets/men/donnie-head.film.glb  M public/assets/men/donnie-head.rough.glb 
+tsc exit 0 4 s
+pipeline/heads/donnie/tripo/rough_mouth_on_the_join.test.mjs exit 1 2 s rows 1 passed 0 failed 1 skipped 0
+tests/scene.donnie.mouth-neck.test.ts exit 0 17 s rows 6 passed 6 failed 0 skipped 0
+tests/scene.men.holds.test.ts exit 1 8 s rows 15 passed 14 failed 1 skipped 0
+tests/pipeline.mouth.bytes.test.ts exit 1 160 s rows 4 passed 2 failed 2 skipped 0
+tests/table.dealjoin.test.ts exit 0 82 s rows 5 passed 5 failed 0 skipped 0
+tests/shop.economy-stress.test.ts exit 0 90 s rows 12 passed 12 failed 0 skipped 0
+tests/hands.playthrough.test.ts exit 0 67 s rows 6 passed 6 failed 0 skipped 0
+gate done 11:57:10 PM MT free 5085 MB, differ after 0, skip-worktree 5333
