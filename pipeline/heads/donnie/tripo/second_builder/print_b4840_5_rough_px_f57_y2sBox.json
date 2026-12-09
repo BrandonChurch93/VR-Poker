@@ -1,0 +1,399 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/rough_px_in_a_box_by_part_and_points.py",
+ "toolSha256": "3dfabba9c0fef655e47154004c6c7ecaf75194b4de37c588d3ad0f1b94b0eafe",
+ "says": "B4840 (5): the standing rough (fitted 6d6ee6fb) drawn in the way of sheet m383's rough close row at f57 (ss, 360x270; not the faces' owner's still: this tool's state and light, 0.59 m), the box y2sBox laid by the opening's right end and top",
+ "how": "rough_px_in_a_box_by_part_and_points.py: a print, read-only (B4840 (5)): the \"rough px\" of a blind reader's rule in a box of a\nstill, each by the part that draws it, with the triangles and points under them, laid beside the points under the line px of\nother prints of this builder. It changes nothing and judges nothing.\n\n    python3 -B second_builder/rough_px_in_a_box_by_part_and_points.py --still S.png --trace T.json --box x0,y0,x1,y1 [--over 30]\n        [--line NAME=ROWPRINT.json,TRACE.json ...] [--points NAME=n,n,n ...] [--says \"...\"] --out OUT.json\n\nTHE RULE (reader y2 on sheet m383, as the faces' owner mailed it, STATED): a px is rough when its Lum (0.299 R + 0.587 G + 0.114 B)\ndiffers from the median of its 3x3 neighbourhood by more than --over. The median is taken on the whole still (scipy's median_filter,\nsize 3, edges mirrored); px of the box are counted, x1 and y1 not in it. Beside it the PALE rough px (Lum over the median) and the\nDARK ones (under it) are told apart.\nTHE PART: from T.json (trace_box.py's): the draw's name, or for the draw head the greatest _PART of the triangle's three points\n(0: \"the head's skin\"; N: \"the mouth's piece N\"). A px the trace does not hold is \"not in the trace\".\n--line: ROWPRINT.json is thin_pale_line_px_by_part.py's; its rows of the head's skin with both neighbours on the skin are looked up\nin its own TRACE.json; the points and triangles under them are laid beside the rough px's: how many are under both.\n--points: a named list of point rows (for one that a trial moved), laid beside in the same way. The point rows of fitted files of\none tier are the same rows (said by the caller; not read here). numpy, PIL, scipy.",
+ "still": {
+  "file": "m383way.rough.f57.close.png",
+  "sha256": "515b6ee6176feef295e65701aa638b0e35e0d53ff1187d336273c15824eb4bf7",
+  "px": [
+   360,
+   270
+  ]
+ },
+ "trace": {
+  "file": "m383way.tr.rough.f57.json",
+  "sha256": "635efcfe23d4cb1ffbc5ace98700d3398f390cd28bd382d74719fb5b2653e82f"
+ },
+ "head": {
+  "file": "w7.n.rough.glb",
+  "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+  "tier": "rough"
+ },
+ "box": [
+  217,
+  173,
+  239,
+  199
+ ],
+ "overLum": 30.0,
+ "pxOfTheBox": 572,
+ "everyPxOfTheBoxByPart": {
+  "the head's skin": 496,
+  "the mouth's piece 5": 75,
+  "the mouth's piece 4": 1
+ },
+ "roughPx": 17,
+ "roughPxByPart": {
+  "the head's skin": 13,
+  "the mouth's piece 5": 4
+ },
+ "paleRoughPx": 11,
+ "paleRoughPxByPart": {
+  "the head's skin": 7,
+  "the mouth's piece 5": 4
+ },
+ "darkRoughPx": 6,
+ "darkRoughPxByPart": {
+  "the head's skin": 6
+ },
+ "roughPxXFromTo": [
+  218,
+  229
+ ],
+ "roughPxYFromTo": [
+  178,
+  187
+ ],
+ "px": [
+  {
+   "at": [
+    224,
+    178
+   ],
+   "lum": 160.2,
+   "overItsMedian": 107.5,
+   "part": "the mouth's piece 5",
+   "triangle": 11775
+  },
+  {
+   "at": [
+    229,
+    178
+   ],
+   "lum": 140.1,
+   "overItsMedian": 46.4,
+   "part": "the head's skin",
+   "triangle": 1107
+  },
+  {
+   "at": [
+    223,
+    179
+   ],
+   "lum": 170.9,
+   "overItsMedian": 112.5,
+   "part": "the mouth's piece 5",
+   "triangle": 11775
+  },
+  {
+   "at": [
+    223,
+    180
+   ],
+   "lum": 176.9,
+   "overItsMedian": 100.4,
+   "part": "the head's skin",
+   "triangle": 3903
+  },
+  {
+   "at": [
+    228,
+    180
+   ],
+   "lum": 200.7,
+   "overItsMedian": 37.5,
+   "part": "the head's skin",
+   "triangle": 1202
+  },
+  {
+   "at": [
+    222,
+    181
+   ],
+   "lum": 201.0,
+   "overItsMedian": 124.5,
+   "part": "the head's skin",
+   "triangle": 3903
+  },
+  {
+   "at": [
+    221,
+    182
+   ],
+   "lum": 205.7,
+   "overItsMedian": 54.3,
+   "part": "the mouth's piece 5",
+   "triangle": 11775
+  },
+  {
+   "at": [
+    223,
+    182
+   ],
+   "lum": 67.2,
+   "overItsMedian": -108.3,
+   "part": "the head's skin",
+   "triangle": 2918
+  },
+  {
+   "at": [
+    220,
+    183
+   ],
+   "lum": 196.8,
+   "overItsMedian": 45.4,
+   "part": "the mouth's piece 5",
+   "triangle": 11775
+  },
+  {
+   "at": [
+    222,
+    183
+   ],
+   "lum": 99.5,
+   "overItsMedian": -76.0,
+   "part": "the head's skin",
+   "triangle": 3903
+  },
+  {
+   "at": [
+    229,
+    183
+   ],
+   "lum": 207.5,
+   "overItsMedian": 36.7,
+   "part": "the head's skin",
+   "triangle": 3948
+  },
+  {
+   "at": [
+    219,
+    184
+   ],
+   "lum": 198.3,
+   "overItsMedian": 42.6,
+   "part": "the head's skin",
+   "triangle": 3902
+  },
+  {
+   "at": [
+    221,
+    184
+   ],
+   "lum": 164.6,
+   "overItsMedian": -32.2,
+   "part": "the head's skin",
+   "triangle": 1105
+  },
+  {
+   "at": [
+    228,
+    184
+   ],
+   "lum": 144.0,
+   "overItsMedian": -51.3,
+   "part": "the head's skin",
+   "triangle": 3948
+  },
+  {
+   "at": [
+    218,
+    185
+   ],
+   "lum": 192.8,
+   "overItsMedian": 37.1,
+   "part": "the head's skin",
+   "triangle": 3902
+  },
+  {
+   "at": [
+    219,
+    185
+   ],
+   "lum": 155.7,
+   "overItsMedian": -37.1,
+   "part": "the head's skin",
+   "triangle": 3902
+  },
+  {
+   "at": [
+    227,
+    187
+   ],
+   "lum": 122.4,
+   "overItsMedian": -52.9,
+   "part": "the head's skin",
+   "triangle": 6436
+  }
+ ],
+ "trianglesUnderTheRoughPx": [
+  1105,
+  1107,
+  1202,
+  2918,
+  3902,
+  3903,
+  3948,
+  6436,
+  11775
+ ],
+ "pointsUnderTheRoughPx": [
+  291,
+  349,
+  377,
+  378,
+  414,
+  438,
+  515,
+  555,
+  2863,
+  2864,
+  2869,
+  6351,
+  6360,
+  6361,
+  6362,
+  6379,
+  6396,
+  6397,
+  6459,
+  6721,
+  6734,
+  6735
+ ],
+ "theirRestPlacesMmFromTo": {
+  "x": [
+   24.9,
+   44.4
+  ],
+  "y": [
+   -107.0,
+   -89.0
+  ],
+  "z": [
+   -23.7,
+   24.5
+  ]
+ },
+ "besideOtherPrints": {
+  "paleLineAtTheHoldStandingRough": {
+   "rowPrint": {
+    "file": "right_corners_thin_pale_line_px_by_part_at_the_carried_hold_rough_gl.json",
+    "sha256": "b535aeaef5ceec4d44e48c2d20d05f02e7c3cac8ca554e49ce8b40072f27fdb1"
+   },
+   "trace": {
+    "file": "k60.tr.rough.right.json",
+    "sha256": "ac0e0bc865387fa783ca59eee2adb175ff629a5b29af4d3b6f99a015121210ad"
+   },
+   "still": {
+    "file": "k60F.rough.hold.png",
+    "sha256": "b5e7bf293c52eb0d393c25ce2a4ad94325dd4acaa600a17365af7b874381144e"
+   },
+   "head": {
+    "file": "w7.n.rough.glb",
+    "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+    "tier": "rough"
+   },
+   "linePx": 15,
+   "itsPoints": 21,
+   "itsTriangles": 10,
+   "pointsUnderBoth": [
+    291,
+    377,
+    378,
+    438,
+    515,
+    555,
+    6351,
+    6360,
+    6459
+   ],
+   "pointsUnderBothCount": 9,
+   "trianglesUnderBoth": [
+    1107,
+    3948
+   ],
+   "trianglesUnderBothCount": 2
+  },
+  "paleLineAtTheClosedSmileStandingRough": {
+   "rowPrint": {
+    "file": "right_corners_thin_pale_line_px_by_part_at_the_closed_smile_rough_gl.json",
+    "sha256": "9d5b0b1f3dc7c0f01d977a920276873f7b8a4b02c24b84210273e0620f5bc255"
+   },
+   "trace": {
+    "file": "w7.tr.rough.smile.json",
+    "sha256": "c0d439a3f0967a9eb3e4f2fddc12dd1c8d833f71e6c75655495fc8cb2caed6bf"
+   },
+   "still": {
+    "file": "w7F.rough.smile.png",
+    "sha256": "6ab93ab6055dcc475d71acfde59fb9c2f73b158b79474d6f299aaef000c6f820"
+   },
+   "head": {
+    "file": "w7.n.rough.glb",
+    "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+    "tier": "rough"
+   },
+   "linePx": 45,
+   "itsPoints": 40,
+   "itsTriangles": 21,
+   "pointsUnderBoth": [
+    291,
+    377,
+    378,
+    414,
+    438,
+    515,
+    2863,
+    2864,
+    6351,
+    6360,
+    6361,
+    6379,
+    6397,
+    6459
+   ],
+   "pointsUnderBothCount": 14,
+   "trianglesUnderBoth": [
+    1107,
+    1202,
+    3902,
+    3903,
+    3948
+   ],
+   "trianglesUnderBothCount": 5
+  },
+  "rowsMovedByE1d": {
+   "namedPoints": [
+    2860,
+    2861,
+    2862,
+    6341,
+    6348
+   ],
+   "itsPoints": 5,
+   "pointsUnderBoth": [],
+   "pointsUnderBothCount": 0
+  },
+  "underTheRestBlotOnF1o": {
+   "namedPoints": [
+    378,
+    413,
+    436,
+    475,
+    512,
+    553,
+    6485
+   ],
+   "itsPoints": 7,
+   "pointsUnderBoth": [
+    378
+   ],
+   "pointsUnderBothCount": 1
+  }
+ },
+ "checkout": {
+  "commit": "6d8a60c94b69300fe88de51cea9c9f02a7adf23b",
+  "filesThatDifferFromTheCommit": 0
+ }
+}
