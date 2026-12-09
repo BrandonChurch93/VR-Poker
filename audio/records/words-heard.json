@@ -83621,6 +83621,58 @@
    "model": "small.en",
    "when": "Dec 8, 2026, 10:12 PM MT",
    "file": "out/work/sound/rest-cuts/F1.01.take1.fifth/F1.01.wav"
+  },
+  "1b31e6538ceb4923408b1f98a9c944249cdfe6a0cdd112f3af4b5c42a9511f32:small.en": {
+   "text": "Heh heh heh.",
+   "words": [
+    {
+     "w": "Heh",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.231
+    },
+    {
+     "w": "heh",
+     "start": 0.48,
+     "end": 0.68,
+     "p": 0.803
+    },
+    {
+     "w": "heh.",
+     "start": 0.68,
+     "end": 1,
+     "p": 0.917
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 8, 2026, 10:13 PM MT",
+   "file": "audio/voice/source/F1.01.take1.sixth.wav"
+  },
+  "a2d556ea2bab5fa9957d32e8892f0c459889120ec5fec0385a856f8c38296134:small.en": {
+   "text": "Heh heh heh.",
+   "words": [
+    {
+     "w": "Heh",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.259
+    },
+    {
+     "w": "heh",
+     "start": 0.44,
+     "end": 0.62,
+     "p": 0.824
+    },
+    {
+     "w": "heh.",
+     "start": 0.62,
+     "end": 0.96,
+     "p": 0.921
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 8, 2026, 10:13 PM MT",
+   "file": "out/work/sound/rest-cuts/F1.01.take1.sixth/F1.01.wav"
   }
  },
  "rows": {
@@ -115969,6 +116021,44 @@
    "listenFirst": false,
    "by": "the first hearing",
    "when": "Dec 8, 2026, 8:18 PM MT"
+  },
+  "F1.01": {
+   "id": "F1.01",
+   "piece": "rest9",
+   "take": "F1.01.take1.sixth",
+   "kind": "sound",
+   "alone": true,
+   "spoken": "(no words: a cue or a wordless sound)",
+   "cut": {
+    "file": "audio/voice/source/F1.01.take1.sixth.wav",
+    "start": 0.04,
+    "end": 1.26
+   },
+   "sha256": "a2d556ea2bab5fa9",
+   "first": {
+    "model": "small.en",
+    "heard": "Heh heh heh.",
+    "pass": true,
+    "want": [],
+    "got": [],
+    "missing": [],
+    "twice": [],
+    "neighbour": [],
+    "other": [],
+    "syllablesLeftOut": [
+     "heh",
+     "heh",
+     "heh"
+    ]
+   },
+   "second": null,
+   "verdict": "passed",
+   "pass": true,
+   "fault": false,
+   "remake": false,
+   "listenFirst": false,
+   "by": "the first hearing",
+   "when": "Dec 8, 2026, 10:13 PM MT"
   }
  }
 }
