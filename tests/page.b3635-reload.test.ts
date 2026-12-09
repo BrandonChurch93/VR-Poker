@@ -202,6 +202,27 @@
 //   page's own leave is slow, so that this row tells one from the other is UNKNOWN. On a card: UNKNOWN.
 //   The two commit times printed by this row (film 67.35 and 68.68 s, rough 5.13 and 5.68 s) are not in
 //   the count of the reload rows' reads above.
+// B4561 (2): THE ROW "NO SHADER PROGRAM IS FIRST BUILT IN THE FIRST SIX FRAMES GIVEN AFTER THE PRESS" (this
+// file; MEASURED Dec 8, 2026; the builder's machine, software drawing). Its bar of 0 on both tiers was written
+// before any mend. "First built": linked after the press from two sources that no link before the press had.
+// The window ends at the sixth frame given after the press; what is first built later is NOT read by it.
+//   9:41 PM   RED on both tiers (the row alone, -t "B4561", 1 failed | 3 skipped (4), 239.50 s, 9:41:34 to
+//             9:45:34 PM, the load figure 0.24 at its start; the built folder of the merge cc39f475, which is
+//             9c4444f9 with the upper line's cacd6ae6, main script index-Biq_BxHE.js):
+//             film: 102 programs linked before the press, 1 first built after it: a MeshPhysicalMaterial
+//               with a map and an emissive map and no alpha test, after the fourth frame, 130.77 s after
+//               the press; the page's thread stood 0.012 s in the asks for its result. By the source it is
+//               a lit words sheet of src/ui/words3d.ts, which gets its map when it is first shown.
+//             rough: 59 before, 1 first built after: a MeshBasicMaterial with a map and vertex colours,
+//               after the second frame, 7.92 s after the press; the thread stood 4.805 s in its asks. By
+//               the source it is the unlit words batch of src/ui/roughbatch.ts, hidden until its first
+//               words. 2 more were linked again from sources linked before the press (two MeshDepthMaterial
+//               of the shadow pass), the thread 0.002 and 0.001 s in their asks: printed, not judged.
+//   WHAT THIS ROW DOES NOT SAY. In the reload rows' own steps no frame is given between the press and the
+//   reload (0 on both tiers in the reads above), so no program is linked in their window and this row's
+//   programs are not what the reload waits for. On a Tesla T4 card programs are linked after the press too
+//   (film 1, rough 3 in the 2 s seated; the thread 0.002 to 0.118 s in their asks; their sources not read
+//   there, so whether they are these: UNKNOWN).
 // WHOSE BAR THE 5 s IS. It was written on the builder's machine before any mend (above). A search for
 // "reload" in kit/ and config/ at 45a9c125 finds no budget for it (two unrelated lines in kit/PROGRESS.md), so
 // it is taken from no headset budget and from no reading on a headset; and software drawing does not meet it
@@ -400,6 +421,150 @@ describe("B3635 (4): a seated page reloaded takes the new document within 5 s (n
     expect.soft(film.pagehide, "film: pagehide ended, s after the ask").toBeLessThanOrEqual(LEAVE_BAR_S);
     expect.soft(rough.beforeunload, "rough: beforeunload ended, s after the ask").toBeLessThanOrEqual(LEAVE_BAR_S);
     expect.soft(rough.pagehide, "rough: pagehide ended, s after the ask").toBeLessThanOrEqual(LEAVE_BAR_S);
+  }, 900_000);
+
+  // B4561 (2): which shader programs are first built after the press. Every linkProgram the page makes is
+  // written down with its two sources (their lengths and a hash of each). "First built after the press": linked
+  // after the press from a pair of sources that no link before the press had. A program linked after the press
+  // from a pair that was linked before it is printed, not judged. The window is from the press until six
+  // frames have been given after it (one counter of the row's own, one count a frame); what is first built
+  // later than that is not read by this row. The seconds the page's thread stands in the asks for each such
+  // program's result are printed, not judged. The bar: 0 on both tiers.
+  const FRAMES_WATCHED = 6;
+  type Linked = { name: string; kind: string; marks: string; frame: number; s: number; stood: number };
+  const built = async (tier: string) => {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+    try {
+      await context.addInitScript(() => {
+        type Rec = { name: string; kind: string; marks: string; key: string; at: number; frame: number; after: boolean; stood: number };
+        const state = { frames: 0, press: -1, framesAtPress: 0, links: [] as Rec[] };
+        (window as unknown as { __b4561: typeof state }).__b4561 = state;
+        const hash = (t: string) => {
+          let h = 2166136261;
+          for (let i = 0; i < t.length; i++) {
+            h ^= t.charCodeAt(i);
+            h = Math.imul(h, 16777619);
+          }
+          return `${t.length}.${(h >>> 0).toString(16)}`;
+        };
+        const sourceOf = new WeakMap<object, string>();
+        const isVertex = new WeakMap<object, boolean>();
+        const pairOf = new WeakMap<object, { v: string; f: string }>();
+        const recOf = new WeakMap<object, Rec>();
+        type Fn = (this: unknown, ...a: unknown[]) => unknown;
+        const w = window as unknown as Record<string, { prototype: Record<string, Fn> } | undefined>;
+        for (const C of [w.WebGL2RenderingContext, w.WebGLRenderingContext]) {
+          if (!C) continue;
+          const p = C.prototype;
+          const createShader = p.createShader;
+          p.createShader = function (this: unknown, ...a: unknown[]) {
+            const sh = createShader.apply(this, a);
+            if (sh) isVertex.set(sh as object, a[0] === 0x8b31);
+            return sh;
+          };
+          const shaderSource = p.shaderSource;
+          p.shaderSource = function (this: unknown, ...a: unknown[]) {
+            if (a[0]) sourceOf.set(a[0] as object, String(a[1]));
+            return shaderSource.apply(this, a);
+          };
+          const attachShader = p.attachShader;
+          p.attachShader = function (this: unknown, ...a: unknown[]) {
+            if (a[0] && a[1]) {
+              const pair = pairOf.get(a[0] as object) ?? { v: "", f: "" };
+              if (isVertex.get(a[1] as object)) pair.v = sourceOf.get(a[1] as object) ?? "";
+              else pair.f = sourceOf.get(a[1] as object) ?? "";
+              pairOf.set(a[0] as object, pair);
+            }
+            return attachShader.apply(this, a);
+          };
+          const linkProgram = p.linkProgram;
+          p.linkProgram = function (this: unknown, ...a: unknown[]) {
+            const out = linkProgram.apply(this, a);
+            if (a[0]) {
+              const pair = pairOf.get(a[0] as object) ?? { v: "", f: "" };
+              const def = (k: string) => (new RegExp(`#define ${k} (\\S+)`).exec(pair.f) ?? new RegExp(`#define ${k} (\\S+)`).exec(pair.v) ?? [])[1] ?? "(none)";
+              const marks = ["USE_MAP", "USE_COLOR", "USE_COLOR_ALPHA", "USE_ALPHATEST", "USE_SKINNING", "USE_INSTANCING", "USE_SHADOWMAP", "OPAQUE", "DOUBLE_SIDED", "FLIP_SIDED"]
+                .filter((k) => new RegExp(`^\\s*#define ${k}\\b`, "m").test(pair.f) || new RegExp(`^\\s*#define ${k}\\b`, "m").test(pair.v))
+                .join(" ");
+              const rec: Rec = { name: def("SHADER_NAME"), kind: def("SHADER_TYPE"), marks, key: `${hash(pair.v)}/${hash(pair.f)}`, at: performance.now(), frame: state.frames, after: state.press >= 0, stood: 0 };
+              state.links.push(rec);
+              recOf.set(a[0] as object, rec);
+            }
+            return out;
+          };
+          for (const m of ["getProgramParameter", "getProgramInfoLog", "getUniformLocation", "getActiveUniform", "getActiveAttrib", "getAttribLocation"]) {
+            const ask = p[m];
+            if (!ask) continue;
+            p[m] = function (this: unknown, ...a: unknown[]) {
+              const rec = a[0] ? recOf.get(a[0] as object) : undefined;
+              if (!rec) return ask.apply(this, a);
+              const t = performance.now();
+              const out = ask.apply(this, a);
+              rec.stood += performance.now() - t;
+              return out;
+            };
+          }
+        }
+        const tick = () => {
+          state.frames++;
+          window.requestAnimationFrame(tick);
+        };
+        window.requestAnimationFrame(tick);
+      });
+      const page = await context.newPage();
+      await page.goto(`${baseUrl}/?tier=${tier}&seed=7&sw=0`, { waitUntil: "commit", timeout: 120_000 });
+      await page.waitForFunction(
+        () => {
+          const b = document.querySelector<HTMLButtonElement>("#sit");
+          return !!b && !b.disabled && b.getAttribute("aria-busy") !== "true";
+        },
+        null,
+        { timeout: 180_000, polling: 100 },
+      );
+      await page.evaluate(() => {
+        const s = (window as unknown as { __b4561: { frames: number; press: number; framesAtPress: number } }).__b4561;
+        s.framesAtPress = s.frames;
+        s.press = performance.now();
+        document.querySelector<HTMLButtonElement>("#sit")!.click();
+      });
+      await page.waitForFunction(() => (window as unknown as { vrPoker: { seated(): boolean } }).vrPoker.seated(), null, { timeout: 60_000 });
+      await page.waitForFunction(
+        (n) => {
+          const s = (window as unknown as { __b4561: { frames: number; framesAtPress: number } }).__b4561;
+          return s.frames - s.framesAtPress >= n;
+        },
+        FRAMES_WATCHED,
+        { timeout: 420_000, polling: 250 },
+      );
+      const got = await page.evaluate(() => {
+        type Rec = { name: string; kind: string; marks: string; key: string; at: number; frame: number; after: boolean; stood: number };
+        const s = (window as unknown as { __b4561: { frames: number; press: number; framesAtPress: number; links: Rec[] } }).__b4561;
+        const before = new Set(s.links.filter((l) => !l.after).map((l) => l.key));
+        const after = s.links.filter((l) => l.after);
+        const tell = (l: Rec) => ({ name: l.name, kind: l.kind, marks: l.marks, frame: l.frame - s.framesAtPress, s: (l.at - s.press) / 1000, stood: l.stood / 1000 });
+        return {
+          before: s.links.length - after.length,
+          framesBefore: s.framesAtPress,
+          framesAfter: s.frames - s.framesAtPress,
+          first: after.filter((l) => !before.has(l.key)).map(tell),
+          again: after.filter((l) => before.has(l.key)).map(tell),
+        };
+      });
+      const line = (l: Linked) => `${l.kind} "${l.name}" [${l.marks}] after frame ${l.frame}, ${l.s.toFixed(2)} s after the press, the thread stood ${l.stood.toFixed(3)} s in its asks`;
+      console.info(
+        `B4561 (2) ${tier}: ${got.before} programs linked before the press (${got.framesBefore} frames given), ${got.framesAfter} frames given after it when read; first built after the press: ${got.first.length}${got.first.map((l: Linked) => `\n    ${line(l)}`).join("")}\n  linked again after the press from sources linked before it (not judged): ${got.again.length}${got.again.map((l: Linked) => `\n    ${line(l)}`).join("")}`,
+      );
+      return got;
+    } finally {
+      await context.close();
+    }
+  };
+
+  it("film and rough: no shader program is first built in the first six frames given after the press (B4561 (2); first built: linked from two sources that no link before the press had; a program linked again from sources linked before is printed, not judged; the reads are in the head)", async () => {
+    const film = await built("film");
+    const rough = await built("rough");
+    expect.soft(film.first.length, "film: programs first built after the press").toBe(0);
+    expect.soft(rough.first.length, "rough: programs first built after the press").toBe(0);
   }, 900_000);
 
   it("rough: the reload of a seated page is committed within 5 s (at the bar on the builder's machine under software drawing, reads on both sides of 5 s; passes on a Tesla T4 card in every read drawn by the card; other cards UNKNOWN; the reads are in the head)", async () => {
