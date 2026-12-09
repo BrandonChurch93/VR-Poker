@@ -1,0 +1,40 @@
+lip_shade_row.py with LIP_SHADE_ROW_BY_FACE=1: PRINT 2, bar S3 and the read of face_place.py on today's paints.
+Clock read: 1:48:42 PM Mountain, Dec 9. Tool 8dc9094ffcfddcb9cd9280425b1b9b9fd87bbd5f; made case's tool
+32058833d5c040867b936ecd4828dafef074ee7c (scratch/lip_shade_row_made.py), committed before it was run.
+
+THE TWO DRAWS (B5318 (4)), one at a time, by /tmp/vh/draw4.sh (drawer proofb29.mjs sha256 1f6c3531...; --man Vince --views cam
+--faces laugh --line C6.21 --preset hand.before-draw --w 1280 --h 720 --cam 0,1.25,0.898,-0.827,1.26,0,13.3), on the scratch
+game a47f466e2f4d11cdef65c575f29c4b79b0c02634 (the joiner's 704ab234 with b79ccfcb; a local merge named to no one), of the
+paint of the placed pair (lip_crest_paint.py on public/assets/men/vince-head.<tier>.glb, written to /tmp alone):
+  rough  1:45:35 to 1:45:55 PM, exit 0, 20 s; before it: memory 7,186 MB, root 3,076 MB, /dev/shm 3,979 MB (empty)
+         paint still 484,796 B, sha256 042e72dbf527847f...
+  film   1:46:00 to 1:47:01 PM, exit 0, 61 s; before it: memory 7,177 MB, root 3,076 MB, /dev/shm 3,979 MB (empty)
+         paint still 495,218 B, sha256 75ec70a0e715a294...
+lip_shade_row.sh and lip_crest_lit.sh were not run (S5).
+
+face_place.py ON THE TWO PAINTS (MEASURED; a read, no bar)
+  film   places: cornerLeft (349, 444.0), rowsLeftEnd (392, 456.0), rowsRightEnd (652, 451.5), cornerRight (704, 423.0)
+         first:  cornerLeft (439, 444.5), rowsLeftEnd (453, 443.0), rowsRightEnd (724, 461.5), cornerRight (744, 458.0)
+         boxes as cut: theLeftCornersFold [340, 402, 495, 522], overTheUpperRow [495, 402, 619, 522],
+                       theRightCornersFold [619, 402, 750, 522], underTheLowerRow [456, 512, 648, 632]
+  rough  places: cornerLeft (358, 444.5), rowsLeftEnd (392, 450.0), rowsRightEnd (651, 449.0), cornerRight (700, 433.0)
+         first:  cornerLeft (452, 445.5), rowsLeftEnd (455, 446.0), rowsRightEnd (723, 470.5), cornerRight (738, 444.5)
+         boxes as cut: theLeftCornersFold [336, 402, 493, 522], overTheUpperRow [493, 402, 619, 522],
+                       theRightCornersFold [619, 402, 752, 522], underTheLowerRow [455, 512, 648, 632]
+  Beside the record lip_crest_lit.f6613f47.x.onf4a01da7 on the branch: the four places and the four boxes are the same
+  numbers on both tiers (the record was of another pair on game f4a01da7; today's is the placed pair on a47f466e).
+
+S3  the made case, on these paints, the boxes as cut, read by lip_shade_row.py itself with the word (the pair named twice):
+    (a) one px just outside each side of each of the three boxes: 12 sides a tier; 4 left out a tier because the px falls
+        inside another of the three (the three stand side by side: left's right, upper's left and right, right's left);
+        px made 8 a tier.
+          film   pxChangedOutsideTheBoxes 8, row red (met false)     rough  pxChangedOutsideTheBoxes 8, row red (met false)
+    (b) one px just inside each of those sides: px made 12 a tier.
+          film   pxChangedOutsideTheBoxes 0; in the boxes 4, 4, 4     rough  pxChangedOutsideTheBoxes 0; in the boxes 4, 4, 4
+        (one of the 12 a tier also lies in the box under the lower row, which overlaps the strip's rows 512 to 521; that
+        box has no bar and is no part of the three.)
+    (a) and (b) hold on both tiers. Bar: both on both tiers. MET.
+    The record's boxesPx holds the boxes as cut, a tier, and theBoxesCutAgainByTheFacesOwnPlaceOnTheStillRead the places.
+
+NOT READ: the row's first count itself (R4) and R5. R4 needs the lit stills of the pair BEFORE the shade (not a file on the
+branch) and of the placed pair; R5 needs the lit still of film. Asked of the lead; no draw of either is made before the yes.

@@ -1,0 +1,635 @@
+{
+ "what": "lip_shade_row_made.py <work with paint/vince_<tier>_cam_laugh.png> <scratch folder> <lip_shade_row.py to run> <pair> <out json>\n\nThe made case of lip_shade_row.py's boxes cut again by the face's own place (bar S3 of scratch/lip_shade_row_by_face.bars.txt;\nlead's B3669 (1): a box \"is shown red on a made case before its reading counts\"; B5318 (3)). No draw: the before still of\neach tier is the tier's own paint, and the after still is the same picture made to differ at single px:\n  out   ONE px just outside each side of each of the three boxes as cut (the px at the middle of the side, one px out); a px\n        that falls inside another of the three boxes or off the picture is left out and counted so. The row must read\n        pxChangedOutsideTheBoxes equal to the px made, and red;\n  in    ONE px just inside each of those sides. The row must read 0 px outside.\nThe pair is named twice (before and after), so no point changes. lip_shade_row.py itself reads both cases, with\nLIP_SHADE_ROW_BY_FACE=1. A tier where either does not hold has no reading of the first count on that still and is printed\nby name. The made stills stand in the scratch folder and go nowhere else; the work is not written to.",
+ "work": "/tmp/vh/sr",
+ "made": {
+  "out": {
+   "film": {
+    "boxes": {
+     "theLeftCornersFold": [
+      340,
+      402,
+      495,
+      522
+     ],
+     "theRightCornersFold": [
+      619,
+      402,
+      750,
+      522
+     ],
+     "overTheUpperRow": [
+      495,
+      402,
+      619,
+      522
+     ]
+    },
+    "pxMade": 8,
+    "leftOut": [
+     [
+      "theLeftCornersFold",
+      "right",
+      495,
+      462
+     ],
+     [
+      "theRightCornersFold",
+      "left",
+      618,
+      462
+     ],
+     [
+      "overTheUpperRow",
+      "left",
+      494,
+      462
+     ],
+     [
+      "overTheUpperRow",
+      "right",
+      619,
+      462
+     ]
+    ],
+    "px": [
+     [
+      "theLeftCornersFold",
+      "left",
+      339,
+      462
+     ],
+     [
+      "theLeftCornersFold",
+      "top",
+      417,
+      401
+     ],
+     [
+      "theLeftCornersFold",
+      "bottom",
+      417,
+      522
+     ],
+     [
+      "theRightCornersFold",
+      "right",
+      750,
+      462
+     ],
+     [
+      "theRightCornersFold",
+      "top",
+      684,
+      401
+     ],
+     [
+      "theRightCornersFold",
+      "bottom",
+      684,
+      522
+     ],
+     [
+      "overTheUpperRow",
+      "top",
+      557,
+      401
+     ],
+     [
+      "overTheUpperRow",
+      "bottom",
+      557,
+      522
+     ]
+    ]
+   },
+   "rough": {
+    "boxes": {
+     "theLeftCornersFold": [
+      336,
+      402,
+      493,
+      522
+     ],
+     "theRightCornersFold": [
+      619,
+      402,
+      752,
+      522
+     ],
+     "overTheUpperRow": [
+      493,
+      402,
+      619,
+      522
+     ]
+    },
+    "pxMade": 8,
+    "leftOut": [
+     [
+      "theLeftCornersFold",
+      "right",
+      493,
+      462
+     ],
+     [
+      "theRightCornersFold",
+      "left",
+      618,
+      462
+     ],
+     [
+      "overTheUpperRow",
+      "left",
+      492,
+      462
+     ],
+     [
+      "overTheUpperRow",
+      "right",
+      619,
+      462
+     ]
+    ],
+    "px": [
+     [
+      "theLeftCornersFold",
+      "left",
+      335,
+      462
+     ],
+     [
+      "theLeftCornersFold",
+      "top",
+      414,
+      401
+     ],
+     [
+      "theLeftCornersFold",
+      "bottom",
+      414,
+      522
+     ],
+     [
+      "theRightCornersFold",
+      "right",
+      752,
+      462
+     ],
+     [
+      "theRightCornersFold",
+      "top",
+      685,
+      401
+     ],
+     [
+      "theRightCornersFold",
+      "bottom",
+      685,
+      522
+     ],
+     [
+      "overTheUpperRow",
+      "top",
+      556,
+      401
+     ],
+     [
+      "overTheUpperRow",
+      "bottom",
+      556,
+      522
+     ]
+    ]
+   }
+  },
+  "in": {
+   "film": {
+    "boxes": {
+     "theLeftCornersFold": [
+      340,
+      402,
+      495,
+      522
+     ],
+     "theRightCornersFold": [
+      619,
+      402,
+      750,
+      522
+     ],
+     "overTheUpperRow": [
+      495,
+      402,
+      619,
+      522
+     ]
+    },
+    "pxMade": 12,
+    "leftOut": [],
+    "px": [
+     [
+      "theLeftCornersFold",
+      "left",
+      340,
+      462
+     ],
+     [
+      "theLeftCornersFold",
+      "right",
+      494,
+      462
+     ],
+     [
+      "theLeftCornersFold",
+      "top",
+      417,
+      402
+     ],
+     [
+      "theLeftCornersFold",
+      "bottom",
+      417,
+      521
+     ],
+     [
+      "theRightCornersFold",
+      "left",
+      619,
+      462
+     ],
+     [
+      "theRightCornersFold",
+      "right",
+      749,
+      462
+     ],
+     [
+      "theRightCornersFold",
+      "top",
+      684,
+      402
+     ],
+     [
+      "theRightCornersFold",
+      "bottom",
+      684,
+      521
+     ],
+     [
+      "overTheUpperRow",
+      "left",
+      495,
+      462
+     ],
+     [
+      "overTheUpperRow",
+      "right",
+      618,
+      462
+     ],
+     [
+      "overTheUpperRow",
+      "top",
+      557,
+      402
+     ],
+     [
+      "overTheUpperRow",
+      "bottom",
+      557,
+      521
+     ]
+    ]
+   },
+   "rough": {
+    "boxes": {
+     "theLeftCornersFold": [
+      336,
+      402,
+      493,
+      522
+     ],
+     "theRightCornersFold": [
+      619,
+      402,
+      752,
+      522
+     ],
+     "overTheUpperRow": [
+      493,
+      402,
+      619,
+      522
+     ]
+    },
+    "pxMade": 12,
+    "leftOut": [],
+    "px": [
+     [
+      "theLeftCornersFold",
+      "left",
+      336,
+      462
+     ],
+     [
+      "theLeftCornersFold",
+      "right",
+      492,
+      462
+     ],
+     [
+      "theLeftCornersFold",
+      "top",
+      414,
+      402
+     ],
+     [
+      "theLeftCornersFold",
+      "bottom",
+      414,
+      521
+     ],
+     [
+      "theRightCornersFold",
+      "left",
+      619,
+      462
+     ],
+     [
+      "theRightCornersFold",
+      "right",
+      751,
+      462
+     ],
+     [
+      "theRightCornersFold",
+      "top",
+      685,
+      402
+     ],
+     [
+      "theRightCornersFold",
+      "bottom",
+      685,
+      521
+     ],
+     [
+      "overTheUpperRow",
+      "left",
+      493,
+      462
+     ],
+     [
+      "overTheUpperRow",
+      "right",
+      618,
+      462
+     ],
+     [
+      "overTheUpperRow",
+      "top",
+      556,
+      402
+     ],
+     [
+      "overTheUpperRow",
+      "bottom",
+      556,
+      521
+     ]
+    ]
+   }
+  }
+ },
+ "cases": {
+  "out": {
+   "exit": 1,
+   "rows": {
+    "film": {
+     "pxChangedOutsideTheBoxes": 8,
+     "theLinesOwnPointsChanged": 0,
+     "met": false,
+     "pxChangedInEachBox": {
+      "theLeftCornersFold": 0,
+      "theRightCornersFold": 0,
+      "overTheUpperRow": 0,
+      "underTheLowerRow": 1
+     },
+     "pxChangedAtAll": 8
+    },
+    "rough": {
+     "pxChangedOutsideTheBoxes": 8,
+     "theLinesOwnPointsChanged": 0,
+     "met": false,
+     "pxChangedInEachBox": {
+      "theLeftCornersFold": 0,
+      "theRightCornersFold": 0,
+      "overTheUpperRow": 0,
+      "underTheLowerRow": 1
+     },
+     "pxChangedAtAll": 8
+    }
+   },
+   "boxesPxInTheRecord": {
+    "film": {
+     "theLeftCornersFold": [
+      340,
+      402,
+      495,
+      522
+     ],
+     "theRightCornersFold": [
+      619,
+      402,
+      750,
+      522
+     ],
+     "overTheUpperRow": [
+      495,
+      402,
+      619,
+      522
+     ]
+    },
+    "rough": {
+     "theLeftCornersFold": [
+      336,
+      402,
+      493,
+      522
+     ],
+     "theRightCornersFold": [
+      619,
+      402,
+      752,
+      522
+     ],
+     "overTheUpperRow": [
+      493,
+      402,
+      619,
+      522
+     ]
+    }
+   },
+   "placesInTheRecord": {
+    "film": {
+     "cornerLeft": [
+      349,
+      444.0
+     ],
+     "rowsLeftEnd": [
+      392,
+      456.0
+     ],
+     "rowsRightEnd": [
+      652,
+      451.5
+     ],
+     "cornerRight": [
+      704,
+      423.0
+     ]
+    },
+    "rough": {
+     "cornerLeft": [
+      358,
+      444.5
+     ],
+     "rowsLeftEnd": [
+      392,
+      450.0
+     ],
+     "rowsRightEnd": [
+      651,
+      449.0
+     ],
+     "cornerRight": [
+      700,
+      433.0
+     ]
+    }
+   }
+  },
+  "in": {
+   "exit": 0,
+   "rows": {
+    "film": {
+     "pxChangedOutsideTheBoxes": 0,
+     "theLinesOwnPointsChanged": 0,
+     "met": true,
+     "pxChangedInEachBox": {
+      "theLeftCornersFold": 4,
+      "theRightCornersFold": 4,
+      "overTheUpperRow": 4,
+      "underTheLowerRow": 1
+     },
+     "pxChangedAtAll": 12
+    },
+    "rough": {
+     "pxChangedOutsideTheBoxes": 0,
+     "theLinesOwnPointsChanged": 0,
+     "met": true,
+     "pxChangedInEachBox": {
+      "theLeftCornersFold": 4,
+      "theRightCornersFold": 4,
+      "overTheUpperRow": 4,
+      "underTheLowerRow": 1
+     },
+     "pxChangedAtAll": 12
+    }
+   },
+   "boxesPxInTheRecord": {
+    "film": {
+     "theLeftCornersFold": [
+      340,
+      402,
+      495,
+      522
+     ],
+     "theRightCornersFold": [
+      619,
+      402,
+      750,
+      522
+     ],
+     "overTheUpperRow": [
+      495,
+      402,
+      619,
+      522
+     ]
+    },
+    "rough": {
+     "theLeftCornersFold": [
+      336,
+      402,
+      493,
+      522
+     ],
+     "theRightCornersFold": [
+      619,
+      402,
+      752,
+      522
+     ],
+     "overTheUpperRow": [
+      493,
+      402,
+      619,
+      522
+     ]
+    }
+   },
+   "placesInTheRecord": {
+    "film": {
+     "cornerLeft": [
+      349,
+      444.0
+     ],
+     "rowsLeftEnd": [
+      392,
+      456.0
+     ],
+     "rowsRightEnd": [
+      652,
+      451.5
+     ],
+     "cornerRight": [
+      704,
+      423.0
+     ]
+    },
+    "rough": {
+     "cornerLeft": [
+      358,
+      444.5
+     ],
+     "rowsLeftEnd": [
+      392,
+      450.0
+     ],
+     "rowsRightEnd": [
+      651,
+      449.0
+     ],
+     "cornerRight": [
+      700,
+      433.0
+     ]
+    }
+   }
+  }
+ },
+ "holds": {
+  "film": {
+   "a": true,
+   "b": true
+  },
+  "rough": {
+   "a": true,
+   "b": true
+  }
+ },
+ "tiersWithNoReadingOfTheFirstCountOnThisStill": []
+}
