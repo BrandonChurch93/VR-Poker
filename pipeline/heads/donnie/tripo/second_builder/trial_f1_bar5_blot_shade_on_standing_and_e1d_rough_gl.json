@@ -1,0 +1,99 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/px_of_a_shade_in_a_box.py",
+ "toolSha256": "efab9a63ce94d68935f5c7820f418cb59a9b81c6bee687c64709b9d7cb2c6fb7",
+ "how": "The box is in the still's px, both edges inside. Lum = 0.299 R + 0.587 G + 0.114 B on the 8-bit px; saturation = (max - min) / max\nof the px's three numbers. Counted: px with Lum inside --lum (both ends inside) and saturation at or over --sat; beside it px\nunder the span's low end, px over its high end, and the box's mean colour. No bar is in this tool. numpy and PIL.",
+ "theShade": {
+  "lum": [
+   90.0,
+   140.0
+  ],
+  "saturationAtLeast": 0.6
+ },
+ "says": "bar 5 of trial f1 read on the standing rough and on e1d as it stands; rough, gl, setCamera 26.3, reader y1's two boxes of sheet m376 in the stills' px",
+ "pictures": [
+  {
+   "name": "restStanding",
+   "still": "w7F.rough.rest.png",
+   "stillSha256": "b623e9bb5a1d24078f9137a09366f59375a8c33c4561b5d42e8ccc8dca1cf79a",
+   "box": [
+    853,
+    547,
+    861,
+    554
+   ],
+   "px": 72,
+   "pxOfTheShade": 10,
+   "pxUnderTheSpan": 45,
+   "pxOverTheSpan": 17,
+   "meanColour": [
+    164.9,
+    86.5,
+    68.5
+   ]
+  },
+  {
+   "name": "restE1d",
+   "still": "d1fF.rough.rest.png",
+   "stillSha256": "e38a692fec44792e04f6240224245745e50c71b0bec8c3e4804079c15b8bcdf9",
+   "box": [
+    853,
+    547,
+    861,
+    554
+   ],
+   "px": 72,
+   "pxOfTheShade": 72,
+   "pxUnderTheSpan": 0,
+   "pxOverTheSpan": 0,
+   "meanColour": [
+    184.7,
+    86.6,
+    64.1
+   ]
+  },
+  {
+   "name": "smileStanding",
+   "still": "w7F.rough.smile.png",
+   "stillSha256": "6ab93ab6055dcc475d71acfde59fb9c2f73b158b79474d6f299aaef000c6f820",
+   "box": [
+    869,
+    526,
+    875,
+    531
+   ],
+   "px": 42,
+   "pxOfTheShade": 2,
+   "pxUnderTheSpan": 23,
+   "pxOverTheSpan": 17,
+   "meanColour": [
+    178.7,
+    98.9,
+    80.1
+   ]
+  },
+  {
+   "name": "smileE1d",
+   "still": "d1fF.rough.smile.png",
+   "stillSha256": "84918d3de603279045fe6fb6a9e95373479e474146efe2a6b090f0d6979127ac",
+   "box": [
+    869,
+    526,
+    875,
+    531
+   ],
+   "px": 42,
+   "pxOfTheShade": 33,
+   "pxUnderTheSpan": 0,
+   "pxOverTheSpan": 9,
+   "meanColour": [
+    194.0,
+    93.6,
+    71.1
+   ]
+  }
+ ],
+ "checkout": {
+  "commit": "413bb476c562d3f312a1e9b41bb62646c974a61b",
+  "filesThatDifferFromTheCommit": 0
+ }
+}
