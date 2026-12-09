@@ -2317,6 +2317,10 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       // wrist 98 mm round the glass in one step while the mix alone moved it 2.6 mm (Report 67). Out of an idle
       // only: a sip begun straight out of another action keeps the full turn (Report 70: by share, the sip out of
       // "shuffle" at seed 3 tick 35,036 put a second step of that wrist over 60 mm).
+      // B4555: there, and there alone, the guard is told so (`sipMixed`, its fourth argument), and spreads the turn
+      // of its push toward the grip over a ramp twice as wide (sip.ts, `wideTurn`): by the share alone the push
+      // still changed its side in one step where his hold crossed the glass at 60 mm a step (85.5 mm of his left
+      // wrist in the sip's step 7 after "fold" and an idle of 1 step; tests/scene.sal.idle-start row 2).
       const sipMixed = !!sipRowNow && !!blendBase && blendChain.length > 0 && !cutSipEase && !carryingCutSip && s.cut !== true && s.before?.action === "idle" && o.sipGuardByShare !== false;
       const towardGrip: boolean | number = sipRowNow ? (sipMixed ? blendChain[0]!.weight : true) : cutReachShare();
       const justCut = !sipRowNow && cutReachJust();
@@ -2327,9 +2331,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         root.updateMatrixWorld(true);
         leftHand!.getWorldPosition(glassFrom);
       }
-      if (sipRig.clearStandingGlass(safeWorld, towardGrip, justCut)) {
+      if (sipRig.clearStandingGlass(safeWorld, towardGrip, justCut, sipMixed)) {
         wristGuard.apply();
-        sipRig.clearStandingGlass(safeWorld, towardGrip, justCut);
+        sipRig.clearStandingGlass(safeWorld, towardGrip, justCut, sipMixed);
         liftBlendClearance("L");
       }
       if (carried) {
@@ -2337,9 +2341,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         if (leftHand!.getWorldPosition(_v).sub(glassFrom).lengthSq() < glassCarry.lengthSq()) {
           reachWrist(reachArms[0]!, _v.copy(glassFrom).add(glassCarry));
           liftBlendClearance("L");
-          if (sipRig.clearStandingGlass(safeWorld, towardGrip, justCut)) {
+          if (sipRig.clearStandingGlass(safeWorld, towardGrip, justCut, sipMixed)) {
             wristGuard.apply();
-            sipRig.clearStandingGlass(safeWorld, towardGrip, justCut);
+            sipRig.clearStandingGlass(safeWorld, towardGrip, justCut, sipMixed);
             liftBlendClearance("L");
           }
         }
