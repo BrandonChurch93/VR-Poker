@@ -35,6 +35,14 @@
  *  (C) The last four rows, "no two sent to one place" (over 0.1 mm between two places). Before: the least
  *      3.556 mm. With the piles: 0.066 mm, two stacks of ONE pile drawn in beside his stack. Now: no two stacks
  *      of different piles nearer than 1 mm by outline, and none of the fifteen in one another at rest.
+ * The lead's B4820 adds to each, read in every row that pushes (readLaying, askLaying below):
+ *  (A) each piece's place at rest is the place the laying gave it, within 1e-9 m (read 0.000 um);
+ *  (B) the piles' counts add to the marked stacks of the pot (15 of 15; 16 of 16 with his taken stack) and no
+ *      pile is over the cap (12 and 3). The keys' row leaves no place: there 9 lie over the cap (15, 15, 15),
+ *      each counted by the laying as its last resort, and the row asks that the two counts agree;
+ *  (C) of ONE pile, as its stacks lie: each lies on the one under it, underside at its top within 0.01 mm
+ *      (read 0.000 um), 0.8 of its outline on it (least 0.802), the lowest on the felt. Not by the order of
+ *      asking: 4 of 13 lie under a stack asked for before them, since three men push at once.
  */
 import { describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
@@ -121,6 +129,66 @@ const readPiles = (sent: readonly Thing[]): { apart: number; inOneAnother: numbe
   return { apart, inOneAnother };
 };
 
+/**
+ * The lead's three bars on the piles (B4820), read of pieces at rest. `sent` and `to` as push() gives them;
+ * `all` is every stack of the pot that carries a pile's mark (the stacks a piece may lie on).
+ *  (A) each piece's place at rest is the place the laying gave it (data.toX, data.toZ as sent), within 1e-9 m;
+ *  (B) each carries a pile's mark; the marks' counts add to the pieces; no pile over the cap;
+ *  (C) stacks of different piles 1 mm apart by outline; none in one another; of two stacks of ONE pile the
+ *      higher lies on the one under it: its underside at that one's top within 0.01 mm, 0.8 of its outline on
+ *      it; a pile's lowest stack lies on the felt within 0.01 mm.
+ */
+const readLaying = (things: World["things"], sent: readonly Thing[], to: readonly (readonly [number, number])[]) => {
+  const all = things.list.filter((t) => t.kind === "stack" && t.data.spot === "pot" && t.where === "table" && Number.isInteger(t.data.heap));
+  let off = 0;
+  sent.forEach((t, k) => (off = Math.max(off, Math.hypot(t.p[0] - to[k]![0], t.p[2] - to[k]![1]))));
+  const counts = new Map<number, number>();
+  for (const t of all) counts.set(Number(t.data.heap), (counts.get(Number(t.data.heap)) ?? 0) + 1);
+  const marked = sent.filter((t) => Number.isInteger(t.data.heap)).length;
+  // Of ONE pile, as its stacks lie, the lowest first: each lies on the one under it. (The order of asking,
+  // data.heapN, is not the order of lying: three men push at once and a stack asked for later may come to rest
+  // first. MEASURED: by heapN a stack's underside was up to 60 mm from the top of the one asked for before it.)
+  let step = 0;
+  let held = 1;
+  let onOne = 0;
+  let foot = 0;
+  let notAsAsked = 0;
+  const lone: string[] = [];
+  for (const pile of counts.keys()) {
+    const stacks = all.filter((t) => Number(t.data.heap) === pile).sort((x, y) => x.p[1] - y.p[1]);
+    foot = Math.max(foot, Math.abs(stacks[0]!.p[1] - STACK_TALL / 2 - groundAt(stacks[0]!.p[0], stacks[0]!.p[2]).y));
+    for (let i = 1; i < stacks.length; i++) {
+      const t = stacks[i]!, before = stacks[i - 1]!;
+      onOne++;
+      if (Number(t.data.heapN) < Number(before.data.heapN)) notAsAsked++;
+      step = Math.max(step, Math.abs(t.p[1] - STACK_TALL / 2 - (before.p[1] + STACK_TALL / 2)));
+      held = Math.min(held, shared(footprintOf(t), footprintOf(before)) / STACK_AREA);
+    }
+  }
+  const { apart, inOneAnother } = readPiles(all);
+  return { off, marked, counts, most: Math.max(0, ...counts.values()), sum: [...counts.values()].reduce((a, b) => a + b, 0), all: all.length, onOne, lone, step, held, foot, notAsAsked, apart, inOneAnother };
+};
+const askLaying = (what: string, things: World["things"], sent: readonly Thing[], to: readonly (readonly [number, number])[], lastResort = false) => {
+  const r = readLaying(things, sent, to);
+  const over = [...r.counts.values()].reduce((a, c) => a + Math.max(0, c - POT_PILE_CAP), 0);
+  const counted = things.made["pot.overcap"] ?? 0;
+  console.log(`[potfree] ${what}: (A) the farthest piece from the place the laying gave it ${(r.off * 1e6).toFixed(3)} um; (B) ${r.marked} of ${sent.length} carry a pile's mark, the piles' stacks ${[...r.counts.values()].join(" and ")} (sum ${r.sum} of ${r.all} marked in the pot), the cap ${POT_PILE_CAP}, over it ${over}, counted as laid by the last resort ${counted}; (C) stacks of different piles ${mm(r.apart)} mm apart at the least, in one another ${r.inOneAnother}; ${r.onOne} lie on the stack under them in their pile, underside from its top ${(r.step * 1e6).toFixed(3)} um at the most, held ${r.held.toFixed(3)} at the least; a pile's lowest from the felt ${(r.foot * 1e6).toFixed(3)} um at the most; lying under a stack asked for before them ${r.notAsAsked}`);
+  expect(r.off, "(A) a piece at rest from the place the laying gave it, metres").toBeLessThan(1e-9);
+  expect(r.marked, "(B) pieces that carry a pile's mark").toBe(sent.length);
+  expect(r.sum, "(B) the piles' counts add to the marked stacks of the pot").toBe(r.all);
+  // The last resort (the lead's B4795 (2): "a stack with no place goes onto the lowest pile, over the cap,
+  // counted"): only the row that leaves no place (the keys staked in the middle, 45 stacks) may read a pile
+  // over the cap, and then each stack over it is one the laying counted.
+  if (!lastResort) expect(r.most, "(B) the most stacks in one pile").toBeLessThanOrEqual(POT_PILE_CAP);
+  expect(over, "(B) stacks over the cap against those the laying counted as its last resort").toBe(counted);
+  expect(r.apart, "(C) stacks of different piles, the least gap by outline, metres").toBeGreaterThanOrEqual(0.001 - 1e-9);
+  expect(r.inOneAnother, "(C) pairs in one another at rest").toBe(0);
+  expect(r.foot, "(C) a pile's lowest stack's underside from the felt, metres").toBeLessThanOrEqual(1e-5);
+  expect(r.step, "(C) a stack's underside from the top of the stack under it in its pile, metres").toBeLessThanOrEqual(1e-5);
+  expect(r.held, "(C) the share of a stack's outline on the stack under it in its pile").toBeGreaterThanOrEqual(0.8 - 1e-9);
+  return r;
+};
+
 describe("the heap's places are free of what lies in the player's ring (the lead's B1829, 1)", () => {
   it("with nothing of the player's in the ring the first piece goes to potPlace(n), and each piece after it is laid on a pile by 0.8 of its outline or opens one, no pile over the cap", () => {
     const n = setUp(7);
@@ -144,6 +212,7 @@ describe("the heap's places are free of what lies in the player's ring (the lead
       expect(before, `piece ${k} (${t.id}): the stack laid before it in its pile`).toBeDefined();
       expect(shared(footprintOf(t), footprintOf(before!)) / STACK_AREA, `piece ${k} (${t.id}) on ${before!.id}, the share of its outline`).toBeGreaterThanOrEqual(0.8 - 1e-9);
     });
+    askLaying("row 1", n.things, sent, to);
     const { apart, inOneAnother } = readPiles(sent);
     console.log(`[potfree] 15 pieces from the heap's place ${n0} on: the first at its own place potPlace(n); ${opened} opened a pile, ${15 - opened} were laid on one; the piles' stacks ${[...piles.values()].join(" and ")}; stacks of different piles ${mm(apart)} mm apart at the least; in one another ${inOneAnother}`);
     expect(Math.max(...piles.values()), "the most stacks in one pile").toBeLessThanOrEqual(POT_PILE_CAP);
@@ -181,6 +250,7 @@ describe("the heap's places are free of what lies in the player's ring (the lead
     console.log(`[potfree] each piece's outline where it was sent, from the nearer of the two cards, mm: ${said}`);
     expect(Math.min(...gaps), `the least gap from a piece's outline to a card's, metres (${said})`).toBeGreaterThanOrEqual(REST_CLEAR_M - 1e-9);
     to.forEach((at, k) => to.slice(k + 1).forEach((other, j) => expect(Math.hypot(other[0] - at[0], other[1] - at[1]), `${sent[k]!.id} and ${sent[k + 1 + j]!.id} sent to one place`).toBeGreaterThan(1e-4)));
+    askLaying("as set up", n.things, sent, to);
   });
 
   // The keys staked lie in the heap's middle as the pot's (index.ts, keys_staked: toPot). They are no money, so
@@ -206,6 +276,7 @@ describe("the heap's places are free of what lies in the player's ring (the lead
     let sentAll = 0;
     for (let round = 0; round < 3; round++) {
       const { sent, to } = push(n);
+      askLaying(`the keys staked, round ${round}`, n.things, sent, to, true);
       sentAll += sent.length;
       sent.forEach((t, k) => {
         const gap = fromTheCards(n.things, t, { at: to[k]!, yaw: 2 * Math.atan2(t.q[1], t.q[3]) });
@@ -248,6 +319,7 @@ describe("the heap's places are free of what lies in the player's ring (the lead
         expect(withHis.inOneAnother, "pairs of the sixteen in one another at rest").toBe(0);
       } else expect(Math.min(...gaps), `the least gap from a piece's outline to his stack's, metres (${said})`).toBeGreaterThanOrEqual(REST_CLEAR_M - 1e-9);
       // each piece is a pile's (B), stacks of different piles lie 1 mm apart and none of the fifteen is in another (C)
+      askLaying(`his stack at (${x}, ${z})${taken ? ", taken" : ""}`, n.things, sent, to);
       expect(to.length).toBe(15);
       for (const t of sent) expect(Number.isInteger(t.data.heap), `${t.id} carries a pile's mark`).toBe(true);
       const { apart, inOneAnother } = readPiles(sent);
