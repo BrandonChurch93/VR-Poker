@@ -1,0 +1,45 @@
+chain 3 steps pf,page,comp,rows,eyes,chinband,px tiers film rough on rough 5f3c108b film 23ceac88 14:29:19
+pf film exit 0 14:29:35
+pf rough exit 0 14:29:43
+pf compose exit 0 14:29:43
+page film exit 0 14:37:36
+page rough exit 0 14:40:00
+page compose exit 0 14:40:00
+composites exit 0 14:40:32
+band_over_the_tooth_tops_row film exit 0 14:40:32
+line_above_the_tooth_tops_row film exit 0 14:40:33
+band_over_the_tooth_tops_row rough exit 0 14:40:33
+line_above_the_tooth_tops_row rough exit 0 14:40:34
+dark_over_the_opening_row film exit 0 14:40:35
+disc_width_over_the_opening_row film exit 0 14:40:35
+ring_and_middle film boxes left=1702,344,1743,368;right=1854,345,1893,366 | left=721,384,756,406;right=864,384,900,406 exit 0 14:40:37
+dark_over_the_opening_row rough exit 0 14:40:38
+disc_width_over_the_opening_row rough exit 0 14:40:39
+ring_and_middle rough boxes left=1702,344,1743,368;right=1854,345,1893,366 | left=721,384,756,406;right=864,384,900,406 exit 0 14:40:41
+chin_depth_and_dark_band film exit 0 14:40:42
+chin_depth_and_dark_band rough exit 0 14:40:43
+laugh px film exit 0 14:46:16
+laugh px rough exit 0 14:48:10
+chain 3 done 14:48:10
+chain 3 steps box tiers film on rough 5f3c108b film 23ceac88 14:48:18
+box film_laugh_gl takes px's trace 14:48:18
+box film_laugh_gl box 700,515,885,615 mix laughPeak cover exit 0 what exit 0 14:48:50
+box film_laugh_ss takes px's trace 14:48:50
+box film_laugh_ss box 700,515,885,615 mix laughPeak cover exit 0 what exit 0 14:49:21
+box film_widest_gl box 700,560,885,695 mix widestSpeech cover exit 0 what exit 0 14:53:41
+box film_widest_ss box 700,560,885,695 mix widestSpeech cover exit 0 what exit 0 14:58:07
+box film_jaw1_gl box 700,555,885,725 mix jawOpen1 cover exit 0 what exit 0 15:03:51
+box film_jaw1_ss box 700,555,885,725 mix jawOpen1 cover exit 0 what exit 0 15:09:29
+box rows film exit 0 15:09:29
+chain 3 done 15:09:29
+chain 3 steps box tiers rough on rough 5f3c108b film 23ceac88 15:09:30
+box rough_laugh_gl takes px's trace 15:09:30
+box rough_laugh_gl box 700,515,885,615 mix laughPeak cover exit 0 what exit 0 15:09:54
+box rough_laugh_ss takes px's trace 15:09:54
+box rough_laugh_ss box 700,515,885,615 mix laughPeak cover exit 0 what exit 0 15:10:17
+box rough_widest_gl box 705,555,875,670 mix widestSpeech cover exit 0 what exit 0 15:11:34
+box rough_widest_ss box 705,555,875,670 mix widestSpeech cover exit 0 what exit 0 15:12:52
+box rough_jaw1_gl box 700,555,880,720 mix jawOpen1 cover exit 0 what exit 0 15:14:37
+box rough_jaw1_ss box 700,555,880,720 mix jawOpen1 cover exit 0 what exit 0 15:16:23
+box rows rough exit 0 15:16:23
+chain 3 done 15:16:23
