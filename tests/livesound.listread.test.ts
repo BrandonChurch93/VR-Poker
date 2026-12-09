@@ -110,7 +110,15 @@ describe("sound:nightguard makes the page's night by default, and Node's old nig
   // two nights hold 2,098 and 1,989 sound rows; before the tap 1,944 and 1,869. MEASURED that day by the tool's own
   // night: 154 of the 2,098 and 120 of the 1,989 are the tap, the others as they were; neither night's end moved.
   // The title keeps the shape pipeline/sound/marknumbers.mjs finds it by, so the tap's counts are not in it.
-  it("seed 2: the list read ends in tick 71,492 with 2,098 sound rows; silent lengths in tick 67,059 with 1,989; each says which in its first line and in its kept take, under two names", async () => {
+  //
+  // THE JOIN'S NIGHT (the joiner, Dec 8, 2026, 9:42 PM MT; the lead's B4610): on the join's line the list read holds
+  // 2,061 sound rows, not the 2,098 of the sound's own tip 2c8605bd. MEASURED by this row, alone, with the audio on
+  // disk, on the merge bfc8dcea and on the line's top 1c51290a (2,061 both times); the same end tick, the same lines.
+  // The sound's owner's print (6edb5d32, pipeline/sound/scratch/look/mend/b4566): the 37 rows are all table.fingertap
+  // of Donnie; he drums 26 times on 2c8605bd and 20 on the join, where the laugh begun on a laughing row's beats
+  // (src/scenes/men/laughs.ts, read by src/scenes/sal/puppet/system.ts) takes the drum's place; every other row is
+  // equal one for one. Silent lengths: 1,989 on the join too (STATED by the sound's owner; this row's second half).
+  it("seed 2: the list read ends in tick 71,492 with 2,061 sound rows; silent lengths in tick 67,059 with 1,989; each says which in its first line and in its kept take, under two names", async () => {
     const [list, silent] = await Promise.all([tool(), tool("--silent-lengths")]);
     const first = (out: string) => out.split("\n")[0];
     expect(first(list)).toContain("NIGHT OF SEED 2, THE LIST READ");
@@ -124,7 +132,7 @@ describe("sound:nightguard makes the page's night by default, and Node's old nig
     // The kept takes: two files, so one way never overwrites the other; each carries how its lines were timed.
     const a = JSON.parse(readFileSync(join(dir, "night.first.s2.take.json"), "utf8")) as { endedAt: number; over: boolean; linesTimed: string; linesTimedFromList: number; lines: number; sound: unknown[] };
     const b = JSON.parse(readFileSync(join(dir, "night.first.s2.silent.take.json"), "utf8")) as typeof a;
-    expect({ endedAt: a.endedAt, over: a.over, linesTimed: a.linesTimed, linesTimedFromList: a.linesTimedFromList, lines: a.lines, rows: a.sound.length }).toEqual({ endedAt: 71492, over: true, linesTimed: "the list read", linesTimedFromList: timedOnDisk, lines: lines.length, rows: 2098 });
+    expect({ endedAt: a.endedAt, over: a.over, linesTimed: a.linesTimed, linesTimedFromList: a.linesTimedFromList, lines: a.lines, rows: a.sound.length }).toEqual({ endedAt: 71492, over: true, linesTimed: "the list read", linesTimedFromList: timedOnDisk, lines: lines.length, rows: 2061 });
     expect({ endedAt: b.endedAt, over: b.over, linesTimed: b.linesTimed, linesTimedFromList: b.linesTimedFromList, lines: b.lines, rows: b.sound.length }).toEqual({ endedAt: 67059, over: true, linesTimed: "silent lengths", linesTimedFromList: 0, lines: lines.length, rows: 1989 });
   }, 240_000);
 });
