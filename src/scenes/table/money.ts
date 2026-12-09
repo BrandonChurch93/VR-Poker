@@ -293,7 +293,7 @@ const SURELY_NEAR_M = STACK.size[2] + PILE_APART_M;
 const STACK_REACH_M = hyp2(STACK.size[0], STACK.size[2]) / 2;
 
 /** A stack of a pile of the pot, at rest or where it goes. */
-interface PotPiece { t: Thing; pile: number; nth: number; x: number; z: number; yaw: number; way: boolean; poly: Flat[] }
+interface PotPiece { t: Thing; pile: number; nth: number; x: number; z: number; yaw: number; way: boolean; poly: Flat[]; /** Of a pile the player's taken stack made where it lay: REST_CLEAR_M from the other piles, and nothing is laid on it. */ lone: boolean }
 /** Something a stack of the pot keeps clear of: its outline, a circle about it for a quick answer, and how clear. */
 interface PotBar { poly: Flat[]; x: number; z: number; r: number; clear: number }
 
@@ -385,7 +385,7 @@ const readPot = (things: ThingsSlice, t: Thing): { pieces: PotPiece[]; bars: Pot
       const x = going ? Number(g.data.toX) : g.p[0];
       const z = going ? Number(g.data.toZ) : g.p[2];
       const yaw = going && Number.isFinite(Number(g.data.toYaw)) ? Number(g.data.toYaw) : yawOf(g.q);
-      pieces.push({ t: g, pile: Number(g.data.heap), nth: Number(g.data.heapN ?? 0), x, z, yaw, way, poly: stackOutline(x, z, yaw) });
+      pieces.push({ t: g, pile: Number(g.data.heap), nth: Number(g.data.heapN ?? 0), x, z, yaw, way, poly: stackOutline(x, z, yaw), lone: g.data.heapLone === true });
       continue;
     }
     if (way || g.where !== "table") continue;
@@ -417,7 +417,8 @@ export const potPilePlace = (things: ThingsSlice, t: Thing, n: number, asked: { 
       if (p.pile === own) continue;
       const far = hyp2(p.x - x, p.z - z);
       if (far < SURELY_NEAR_M) return false;
-      if (far <= 2 * STACK_REACH_M + PILE_APART_M && gapBetween(poly, p.poly) < PILE_APART_M) return false;
+      const clear = p.lone ? REST_CLEAR_M : PILE_APART_M;
+      if (far <= 2 * STACK_REACH_M + clear && gapBetween(poly, p.poly) < clear) return false;
     }
     for (const b of bars) if (hyp2(b.x - x, b.z - z) <= b.r + STACK_REACH_M + b.clear && gapBetween(poly, b.poly) < b.clear) return false;
     return true;
@@ -454,7 +455,7 @@ export const potPilePlace = (things: ThingsSlice, t: Thing, n: number, asked: { 
     return hyp2(last.x - asked.at[0], last.z - asked.at[1]);
   };
   // 2. On a pile under the cap, the nearest first.
-  const open = [...piles.entries()].filter(([, pile]) => pile.length < POT_PILE_CAP).sort((a, b) => farOf(a[1]) - farOf(b[1]) || a[0] - b[0]);
+  const open = [...piles.entries()].filter(([, pile]) => pile.length < POT_PILE_CAP && !pile[0].lone).sort((a, b) => farOf(a[1]) - farOf(b[1]) || a[0] - b[0]);
   for (const [id, pile] of open) {
     const place = drawOn(id, pile);
     if (place) return { ...place, pile: id, nth: nthOn(pile), overCap: false };
@@ -515,7 +516,7 @@ export const potPilePlace = (things: ThingsSlice, t: Thing, n: number, asked: { 
     }
   }
   // 4. The last resort: the lowest pile, over the cap.
-  const lowest = [...piles.entries()].sort((a, b) => a[1].length - b[1].length || farOf(a[1]) - farOf(b[1]) || a[0] - b[0])[0];
+  const lowest = [...piles.entries()].filter(([, pile]) => !pile[0].lone).sort((a, b) => a[1].length - b[1].length || farOf(a[1]) - farOf(b[1]) || a[0] - b[0])[0];
   if (!lowest) {
     // No pile and no place free in the whole ring: the heap's place as it was found before, as a pile of its own.
     const place = freePotPlace(things, t, n);
@@ -543,7 +544,9 @@ export const toPot = (things: ThingsSlice, t: Thing, tick: number, clock: ClockN
  * game takes past his line (takeWhereItLies), the lowest first:
  *  - lying flat on a stack of a pile with PILE_HELD_LEAST of its outline on it, and PILE_APART_M from every
  *    other pile's stacks: it is that pile's, where it lies;
- *  - lying flat on the felt, PILE_APART_M from every pile's stacks: a pile of its own, where it lies;
+ *  - lying flat on the felt, REST_CLEAR_M from every pile's stacks: a pile of its own, where it lies, marked
+ *    data.heapLone: the piles keep REST_CLEAR_M from it, as from his own stack, and no stack is laid on it
+ *    (the lead's B4827: "The 3 mm stays: hold a taken stack's pile 3 mm from the other piles");
  *  - else it goes, as a stack sent to the pot does, onto the nearest pile under the cap or to a free place,
  *    asked for where it lies (potPilePlace). Without a tick and a clock (a caller that gives none) it stays
  *    and has no mark: what the pot did not lay, as before.
@@ -557,7 +560,8 @@ const markWhereItLies = (things: ThingsSlice, t: Thing, tick?: number, clock?: C
   const poly = stackOutline(t.p[0], t.p[2], yaw);
   // Lying flat, its top up (a stack on its edge or leaning is not).
   const flat = qTurn(qUnit(t.q), [0, 1, 0])[1] > 0.9999;
-  const apartBut = (own: number): boolean => pieces.every((p) => p.pile === own || gapBetween(poly, p.poly) >= PILE_APART_M);
+  const apartBut = (own: number, clear: number): boolean => pieces.every((p) => p.pile === own || gapBetween(poly, p.poly) >= (p.lone ? REST_CLEAR_M : clear));
+  delete t.data.heapLone;
   if (flat) {
     let under: PotPiece | null = null;
     let most = 0;
@@ -569,14 +573,16 @@ const markWhereItLies = (things: ThingsSlice, t: Thing, tick?: number, clock?: C
         under = p;
       }
     }
-    if (under && most >= PILE_HELD_LEAST * STACK_AREA && apartBut(under.pile)) {
+    if (under && most >= PILE_HELD_LEAST * STACK_AREA && apartBut(under.pile, under.lone ? REST_CLEAR_M : PILE_APART_M)) {
+      if (under.lone) t.data.heapLone = true;
       t.data.heap = under.pile;
       t.data.heapN = pieces.reduce((n, p) => (p.pile === under.pile ? Math.max(n, p.nth + 1) : n), 0);
       return;
     }
-    if (Math.abs(t.p[1] - STACK.size[1] / 2 - TABLE.feltY) < 1e-6 && apartBut(-1)) {
+    if (Math.abs(t.p[1] - STACK.size[1] / 2 - TABLE.feltY) < 1e-6 && apartBut(-1, REST_CLEAR_M)) {
       let fresh = 0;
       while (pieces.some((p) => p.pile === fresh)) fresh++;
+      t.data.heapLone = true;
       t.data.heap = fresh;
       t.data.heapN = 0;
       return;
@@ -590,6 +596,7 @@ const markWhereItLies = (things: ThingsSlice, t: Thing, tick?: number, clock?: C
 /** The place potPilePlace gives a stack, with the pile's mark written on it and a stack over the cap counted. */
 export const markOnPile = (things: ThingsSlice, t: Thing, n: number, asked?: { at: Flat; yaw: number }): { at: Flat; yaw: number } => {
   const place = potPilePlace(things, t, n, asked);
+  delete t.data.heapLone;
   t.data.heap = place.pile;
   t.data.heapN = place.nth;
   if (place.overCap) things.made["pot.overcap"] = (things.made["pot.overcap"] ?? 0) + 1;
@@ -638,6 +645,7 @@ export const potTo = (things: ThingsSlice, seat: SeatName, stacks: number, tick:
     // It is no pile's of the pot any more.
     delete t.data.heap;
     delete t.data.heapN;
+    delete t.data.heapLone;
     if (t.kind === "roll") {
       const spot = moneySpots(seat).roll;
       const have = moneyOf(things, seat).filter((x) => x.kind === "roll" && x !== t).length;
