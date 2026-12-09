@@ -1,0 +1,12 @@
+table.dealjoin START 14:14:18
+table.dealjoin exit 0 80 s (ended 14:15:38)
+shop.economy-stress START 14:15:38
+shop.economy-stress exit 0 90 s (ended 14:17:08)
+hands.playthrough START 14:17:08
+hands.playthrough exit 0 71 s (ended 14:18:19)
+siplooks --check START 14:18:19
+siplooks --check exit 0 452 s (ended 14:25:51)
+clipsteps --check START 14:25:51
+clipsteps --check exit 0 1 s (ended 14:25:52)
+glassnight --check START 14:25:52
+glassnight --check exit 0 965 s (ended 14:41:57)

@@ -1,0 +1,9 @@
+Gate g34, on scratch h19f = local merge 0e57a4281367ede4990db3afbbf82ed1b6dd325d (02b28626 with the join's top cc321ab3 as fetched),
+hashed against that tree at the start of the strip's draw (44 files off: audio 5, pipeline 39; 0 under src or tests).
+One at a time, nothing beside. Written Wed Dec  9 14:42:21 MST 2026 (Mountain Time). All MEASURED.
+tests/table.dealjoin.test.ts        1 file, 5 passed,  79.06 s (wall 80 s), exit 0
+tests/shop.economy-stress.test.ts   1 file, 12 passed, 88.96 s (wall 90 s), exit 0
+tests/hands.playthrough.test.ts     1 file, 6 passed,  70.64 s (wall 71 s), exit 0
+npx tsx src/scenes/men/siplooks.tool.ts --check    exit 0, 452 s
+npx tsx src/scenes/men/clipsteps.tool.ts --check   exit 0, 1 s
+npx tsx src/scenes/men/glassnight.tool.ts --check  exit 0, 965 s (my cap 1,500 s)
