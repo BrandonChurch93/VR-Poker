@@ -2,7 +2,7 @@
 // head hung on `vince_head_mount` with the faces' reader driving its shapes, its eyes and the turn of `neck` and
 // `head` (the lead's ruling B480). Joined without a head (a test of the body alone), the body's stand-in ovoid stays.
 // three.js and no drawing: both browser and Node tests run it.
-import { lookTickBefore, makeReach, type Reach, type Reached } from "../../men/reach";
+import { lookTickBefore, makeReach, solveArm, type Reach, type Reached } from "../../men/reach";
 import * as THREE from "three";
 import { clockNumbers, type ShowcaseConfig, type Tier } from "../../../core/config";
 import type { ManState, World } from "../../../core/world";
@@ -131,6 +131,7 @@ const UP = new THREE.Vector3(0, 1, 0);
 const _keepNeck = new THREE.Quaternion();
 const _keepHead = new THREE.Quaternion();
 const _keepChest = new THREE.Quaternion();
+const _keepChestAt = new THREE.Vector3();
 const _turn = new THREE.Quaternion();
 const _euler = new THREE.Euler();
 
@@ -179,6 +180,16 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
   const body = bodyOf("Vince", root, { config: c });
   const chest = options.body.getObjectByName(CHEST);
   if (!chest) throw new Error(`built Vince: the body's file holds no bone named ${CHEST}`);
+  // Both arms, for the wrists held under the breath act (the lead's B4779, Dec 9, 2026): the bones the laid-over
+  // laugh solves (src/scenes/men/laughover.ts). A body's file without one of them holds no wrist (the act as before).
+  const actArms = (["L", "R"] as const).map((side) => ({
+    upper: options.body.getObjectByName(`upper_arm_${side}`),
+    fore: options.body.getObjectByName(`forearm_${side}`),
+    hand: options.body.getObjectByName(`hand_${side}`),
+    wrist: new THREE.Vector3(),
+    turn: new THREE.Quaternion(),
+  }));
+  const actArmsWhole = actArms.every((a) => a.upper && a.fore && a.hand);
   const standinHead = options.body.getObjectByName(STANDIN_HEAD_NAME);
   if (!standinHead) throw new Error(`built Vince: the body's file holds no stand-in head named ${STANDIN_HEAD_NAME}`);
   const props = attachVinceProps(root, body, c, options.tier, options.ownGlass === true, options.ownFan === true);
@@ -641,8 +652,29 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
     // The breath's rise lifts the arms and the head alike; through a sip it is eased off with the look's turn, so
     // the hand is at the glass where the clip puts it and the glass is let go at its place (src/scenes/men/sip.ts).
     // The breath act's sink of the chest is laid with it: what hangs over the chest goes with it, as with his idle breath.
-    const breathM = BREATH_M * breathPhase * (1 - Math.min(1, off)) + BREATH_ACT_CHEST_M * breathAct;
+    const idleM = BREATH_M * breathPhase * (1 - Math.min(1, off));
+    const breathM = idleM + BREATH_ACT_CHEST_M * breathAct;
+    // Under the breath act both wrists stay where the pose with his idle breath alone has them (the lead's B4779:
+    // "both wrists held under Vince's act by the two-arm solve the laid-over laugh uses, for his act alone"; both
+    // readers of sheet m369: "the man shifts as one piece"): the wrists and the hands' turns are read with the
+    // chest at its idle rise, the chest is then laid as before, and each arm is solved back to its wrist. The
+    // chest's own place is the same sum as before, to the bit; the reach below solves the right arm over this.
+    const holdWrists = breathAct !== 0 && actArmsWhole;
+    if (holdWrists) {
+      _keepChestAt.copy(chest.position);
+      riseOnTop(chest, idleM);
+      root.updateMatrixWorld(true);
+      for (const a of actArms) {
+        a.hand!.getWorldPosition(a.wrist);
+        a.hand!.getWorldQuaternion(a.turn);
+      }
+      chest.position.copy(_keepChestAt);
+    }
     riseOnTop(chest, breathM);
+    if (holdWrists) {
+      root.updateMatrixWorld(true);
+      for (const a of actArms) solveArm(a.upper!, a.fore!, a.hand!, a.wrist, a.turn);
+    }
     order.push("breath");
 
     // The right hand to the stacks it puts in the pot (src/scenes/men/reach.ts): the arm is solved on the clip's
