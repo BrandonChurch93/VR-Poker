@@ -1,0 +1,119 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/loop_points_onto_a_line_in_one_shape.py",
+ "says": "a trial; it lands nothing",
+ "writtenBy": "glbedit.replace: the draw made anew from its arrays",
+ "shape": "mouthLowerDownLeft",
+ "face": {
+  "jawOpen": 0.6,
+  "mouthSmileLeft": 1,
+  "mouthSmileRight": 1,
+  "cheekSquintLeft": 0.75,
+  "cheekSquintRight": 0.75,
+  "mouthLowerDownLeft": 1,
+  "mouthLowerDownRight": 1,
+  "mouthUpperUpLeft": 0.25,
+  "mouthUpperUpRight": 0.25,
+  "browOuterUpLeft": 0.34,
+  "browOuterUpRight": 0.38,
+  "browInnerUp": 0.36
+ },
+ "ends": [
+  3215,
+  2918
+ ],
+ "between": [
+  3068,
+  2996
+ ],
+ "moved": {
+  "3068": {
+   "yAtTheFaceBeforeMm": -79.1,
+   "yOnTheLineMm": -80.4,
+   "loweredByMm": 1.3,
+   "pointsAtItsRestPlace": [
+    3068,
+    15727
+   ]
+  },
+  "2996": {
+   "yAtTheFaceBeforeMm": -79.6,
+   "yOnTheLineMm": -80.32,
+   "loweredByMm": 0.718,
+   "pointsAtItsRestPlace": [
+    2996,
+    15726
+   ]
+  }
+ },
+ "in": "w7.film.glb",
+ "inSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+ "inBytes": 9909776,
+ "out": "/dev/shm/t/n1.film.glb",
+ "outSha256": "e04784551acd94fabd5dc4a3d4241173c620529e9b4fbfbcb661884d0dc87cef",
+ "outBytes": 9909776,
+ "draws": 7,
+ "pointsOfAllDraws": 29044,
+ "loop": [
+  3383,
+  3215,
+  3068,
+  2996,
+  2918,
+  2720
+ ],
+ "loopYAtTheFaceBeforeMm": [
+  -80.58,
+  -80.52,
+  -79.1,
+  -79.6,
+  -80.27,
+  -80.04
+ ],
+ "loopYAtTheFaceAfterMm": [
+  -80.58,
+  -80.52,
+  -80.4,
+  -80.32,
+  -80.27,
+  -80.04
+ ],
+ "loopXAtTheFaceMm": [
+  37.4,
+  40.0,
+  42.9,
+  44.9,
+  46.4,
+  46.9
+ ],
+ "yStepsBeforeMm": [
+  0.06,
+  1.42,
+  -0.5,
+  -0.66,
+  0.23
+ ],
+ "yStepsAfterMm": [
+  0.06,
+  0.12,
+  0.08,
+  0.06,
+  0.23
+ ],
+ "greatestStepAfterMm": 0.23,
+ "pointsChanged": 4,
+ "thePointsChanged": [
+  2996,
+  3068,
+  15726,
+  15727
+ ],
+ "aPointRaisedMostMm": 0.0,
+ "aPointLoweredMostMm": 1.3,
+ "changedXMostMm": 0.0,
+ "changedZMostMm": 0.0,
+ "restPointsApartMm": 0.0,
+ "normalsSame": true,
+ "trianglesSame": true,
+ "otherShapesMostApartMm": 0.0,
+ "otherDrawsBytesSame": true
+}
