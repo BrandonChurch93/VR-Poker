@@ -1,0 +1,13 @@
+#!/bin/bash
+# $1 = the tree's short name (8), $2 = tag for the outputs. One whole night of seed 2, rough, the three men built: the draw's first tick.
+cd /home/user/workspace/VR-Poker
+[ "$(git rev-parse --short=8 HEAD)" = "$1" ] || { echo "WRONG HEAD"; exit 1; }
+[ "$(git status --short | wc -l)" = 0 ] || { echo "TREE NOT CLEAN"; exit 1; }
+[ "$(pgrep -af 'still-file|flat-file|chrome|vitest' | grep -v pgrep | wc -l)" = 0 ] || { echo "SOMETHING RUNS"; exit 1; }
+FREE=$(free -m | awk '/Mem/{print $4}'); [ "$FREE" -ge 1500 ] || { echo "free $FREE MB: under 1,500"; exit 1; }
+O=/home/user/prints/firsttick.$2
+cp /home/user/probes/zz_firsttick.test.ts tests/
+CMD="ZZ_OUT=$O.ticks.txt PROBE_OUT=$O.mencuts.txt NO_COLOR=1 npx vitest run --project unit tests/zz_firsttick.test.ts"
+{ echo "HEAD $(git rev-parse HEAD) changes $(git status --short | grep -v 'tests/zz_' | wc -l) (the probe tests/zz_firsttick.test.ts untracked beside, sha256 $(sha256sum tests/zz_firsttick.test.ts | cut -c1-64))"; echo "COMMAND $CMD"; echo "START $(TZ=America/Boise date '+%-I:%M:%S %p') free $FREE MB"; ZZ_OUT=$O.ticks.txt PROBE_OUT=$O.mencuts.txt NO_COLOR=1 npx vitest run --project unit tests/zz_firsttick.test.ts > $O.raw.txt 2>&1; echo "VITEST EXIT $?"; grep -E "^ZZF|MEASURED|Error|error TS|FAIL|AssertionError|Tests  |Duration" $O.raw.txt | cut -c1-900; echo "END $(TZ=America/Boise date '+%-I:%M:%S %p')"; echo "Headset: UNKNOWN"; } > $O.txt 2>&1
+rm tests/zz_firsttick.test.ts
+echo "after: status $(git status --short | wc -l) zz $(ls tests | grep -c '^zz_')"; echo RUN DONE

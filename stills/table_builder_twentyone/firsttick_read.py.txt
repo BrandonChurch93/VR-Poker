@@ -1,0 +1,46 @@
+# firsttick_read.py: reads the probe's two outputs and prints the table of the 27 cuts and the forecast.
+# python3 /home/user/probes/firsttick_read.py /home/user/prints/firsttick.ab14c7dc.txt /home/user/prints/firsttick.ab14c7dc.ticks.txt
+import re, sys
+summ, ticks = sys.argv[1:3]
+cuts=[]
+for l in open(summ):
+    m=re.match(r"ZZF CUT (\d+) (.+?): hold L ([\d.]+) mm; the fan's largest step ([\d.]+) mm \((.*?)\); its share of the way after the cut ([\d.]+); the whole way row to hand ([\d.]+) mm; the way's own part on the cut .*? ([\d.]+) mm; from where .*? ([\d.]+) mm",l)
+    if m: cuts.append(dict(tick=int(m[1]),action=m[2],hold=float(m[3]),most=float(m[4]),id=m[5],share=float(m[6]),way=float(m[7]),own=float(m[8]),fore=float(m[9])))
+# per tick steps after each cut: the largest step of a card of his on ticks +0..+13
+after={}
+cur=None
+for l in open(ticks):
+    m=re.match(r"CUT (\d+)",l)
+    if m: cur=int(m[1]); after[cur]={}; continue
+    m=re.match(r"\s+tick (\d+) \(\+(\d+)\) body step (yes|no); hold L step ([\d.]+) mm; salFanUp ([\d.]+)",l)
+    if m and cur is not None:
+        steps=[float(x) for x in re.findall(r"step ([\d.]+) fanUp",l)]
+        fan=re.findall(r"fanUp (none|[\d.]+) share ([\d.]+)",l)
+        after[cur][int(m[2])]=dict(body=m[3],hold=float(m[4]),play=float(m[5]),most=max(steps) if steps else 0.0,fanUp=fan[0][0] if fan else '-',share=fan[0][1] if fan else '-')
+A=[c for c in cuts if c['most']>20]
+B=[c for c in cuts if c['most']<=20]
+print(f"CUTS READ: {len(cuts)} ticks on which Sal begins \"deal the draw\" or \"dealer draws\"; {len(A)} of them with a card of his going over 20 mm on the cut (the men's 27); {len(B)} others.")
+print()
+print("THE 27 (every one on a tick his body steps; every one with the share of the way 1.0000 before the cut and 0.9167 = 11/12 after):")
+print(" tick   action          hold L   fan's largest  the way    way/12   largest less hold  |  tick +1   +2      +3     +4 (body)")
+for c in A:
+    a=after[c['tick']]
+    assert abs(c['share']-0.9167)<1e-4 and c['tick']%4==0, c
+    print(f" {c['tick']:6d} {c['action']:14s} {c['hold']:6.2f}   {c['most']:6.2f} ({c['id']:7s}) {c['way']:7.2f}  {c['way']/12:6.2f}   {c['most']-c['hold']:6.2f}             |  {a[1]['most']:6.2f}  {a[2]['most']:6.2f}  {a[3]['most']:6.2f}  {a[4]['most']:6.2f}")
+mx=lambda k: max(c[k] for c in A); mn=lambda k: min(c[k] for c in A)
+print(f" ALL 27: hold L {mn('hold'):.2f} to {mx('hold'):.2f} mm; the fan's largest step on the cut {mn('most'):.2f} to {mx('most'):.2f} mm; the way {mn('way'):.2f} to {mx('way'):.2f} mm; a twelfth of it {mn('way')/12:.2f} to {mx('way')/12:.2f} mm;")
+print(f"   the largest less the hold's step {min(c['most']-c['hold'] for c in A):.2f} to {max(c['most']-c['hold'] for c in A):.2f} mm; over 50 mm on the cut: {sum(c['most']>50 for c in A)} ({', '.join(str(c['tick'])+' '+format(c['most'],'.2f') for c in A if c['most']>50)}); over 60 mm: {sum(c['most']>60 for c in A)}.")
+print(f"   the step from where the card was drawn to where his hand has it on the cut (the cut's step with NO part of the way): {mn('fore'):.2f} to {mx('fore'):.2f} mm; it is the hold's own step on every one of the 27 (largest difference {max(abs(c['fore']-c['hold']) for c in A):.2f} mm).")
+t1=[after[c['tick']][1]['most'] for c in A]; t2=[after[c['tick']][2]['most'] for c in A]; t3=[after[c['tick']][3]['most'] for c in A]
+print(f"   the ticks after the cut, the fan's largest step: tick +1 {min(t1):.2f} to {max(t1):.2f} mm; tick +2 {min(t2):.2f} to {max(t2):.2f} mm; tick +3 {min(t3):.2f} to {max(t3):.2f} mm.")
+print(f"   world data.fanUp at tick +1, +2, +3, +4: {sorted(set(after[c['tick']][1]['fanUp'] for c in A))}, {sorted(set(after[c['tick']][2]['fanUp'] for c in A))}, {sorted(set(after[c['tick']][3]['fanUp'] for c in A))}, {sorted(set(after[c['tick']][4]['fanUp'] for c in A))}")
+print()
+print("FORECAST (a sum from these rows, no build): if the way took no step of its own on the cut and the tick after took what the ticks +2 and +3 take (four thirds of a twelfth = a ninth of the way):")
+f0=[c['fore'] for c in A]; f1=[c['way']/9 for c in A]
+print(f"   the cut's step {min(f0):.2f} to {max(f0):.2f} mm on the 27 (bar 50: {sum(x>50 for x in f0)} over); tick +1 {min(f1):.2f} to {max(f1):.2f} mm, over 50 mm on {sum(x>50 for x in f1)} of 27, over 60 mm on {sum(x>60 for x in f1)};")
+print(f"   against today's tick +2: over 50 mm on {sum(x>50 for x in t2)} of 27 (largest {max(t2):.2f}), tick +3: over 50 mm on {sum(x>50 for x in t3)} of 27 (largest {max(t3):.2f}).")
+print()
+print("THE OTHER 12 (the cut's step with no part of the way does not apply where the card was not in his hand before the cut):")
+for c in B:
+    a=after[c['tick']]
+    print(f" {c['tick']:6d} {c['action']:14s} hold L {c['hold']:6.2f}; the fan's largest {c['most']:6.2f} ({c['id'] or 'no card of his drawn moving'}); share after the cut {c['share']:.4f}; salFanUp {a[0]['play']:.4f}; world fanUp {a[0]['fanUp']}")

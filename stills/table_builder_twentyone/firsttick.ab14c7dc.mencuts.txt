@@ -1,0 +1,38 @@
+IDLE {"8":1849,"10":1574,"12":1448,"13":1276,"15":1103,"20":606,"n":11267,"most":58.90218497963898,"at":58612,"12.6":1373}
+4888 sip.2 hold L on the cut 0.11 mm, the step before 0.02 mm, look You.0 since 4824, his fan's largest 36.28 mm card.21
+5964 deal the draw.0 hold L on the cut 11.59 mm, the step before 3.05 mm, look Donnie.0 since 5964, his fan's largest 46.58 mm card.21
+6208 deal the draw.0 hold L on the cut 11.53 mm, the step before 0.57 mm, look You.0 since 6068, his fan's largest 44.71 mm card.21
+6460 deal the draw.0 hold L on the cut 11.69 mm, the step before 0.04 mm, look Vince.2 since 6460, his fan's largest 44.56 mm card.21
+11980 sip.0 hold L on the cut 0.20 mm, the step before 0.12 mm, look Donnie.2 since 11980, his fan's largest 36.83 mm card.43
+12140 deal the draw.0 hold L on the cut 11.95 mm, the step before 21.31 mm, look Donnie.0 since 12140, his fan's largest 44.54 mm card.43
+12560 deal the draw.0 hold L on the cut 11.89 mm, the step before 0.47 mm, look You.1 since 12560, his fan's largest 44.46 mm card.43
+12716 deal the draw.0 hold L on the cut 9.16 mm, the step before 1.36 mm, look Vince.2 since 12716, his fan's largest 38.05 mm card.43
+18716 deal the draw.0 hold L on the cut 11.71 mm, the step before 0.18 mm, look Donnie.0 since 18716, his fan's largest 44.82 mm card.50
+19200 puff his cigar.0 hold L on the cut 21.34 mm, the step before 15.56 mm, look glass.1 since 19156, his fan's largest 21.34 mm card.27
+20272 deal the draw.0 hold L on the cut 11.84 mm, the step before 0.54 mm, look You.0 since 20272, his fan's largest 44.70 mm card.50
+26332 deal the draw.0 hold L on the cut 11.92 mm, the step before 0.72 mm, look Donnie.1 since 26196, his fan's largest 50.28 mm card.17
+26500 deal the draw.0 hold L on the cut 11.80 mm, the step before 0.28 mm, look You.1 since 26436, his fan's largest 44.51 mm card.17
+27888 sip.2 hold L on the cut 0.78 mm, the step before 0.77 mm, look cards.1 since 27764, his fan's largest 36.25 mm card.48
+31056 deal the draw.0 hold L on the cut 26.53 mm, the step before 13.26 mm, look Donnie.2 since 31056, his fan's largest 60.52 mm card.39
+31336 deal the draw.0 hold L on the cut 9.88 mm, the step before 1.52 mm, look You.2 since 31336, his fan's largest 38.35 mm card.39
+31596 dealer draws.0 hold L on the cut 12.44 mm, the step before 15.18 mm, look cards.1 since 31540, his fan's largest 24.97 mm card.39
+37280 deal the draw.0 hold L on the cut 14.29 mm, the step before 5.67 mm, look Donnie.2 since 37280, his fan's largest 49.08 mm card.27
+37420 deal the draw.0 hold L on the cut 11.70 mm, the step before 0.42 mm, look Vince.2 since 37420, his fan's largest 44.96 mm card.27
+38724 idle.0 hold L on the cut 22.61 mm, the step before 0.51 mm, look pot.1 since 38724, his fan's largest 22.61 mm card.51
+42092 deal the draw.0 hold L on the cut 11.87 mm, the step before 0.63 mm, look Donnie.2 since 42016, his fan's largest 50.34 mm card.5
+46120 deal the draw.0 hold L on the cut 9.56 mm, the step before 3.38 mm, look Donnie.1 since 46120, his fan's largest 37.82 mm card.49
+46452 deal the draw.0 hold L on the cut 10.49 mm, the step before 0.77 mm, look You.2 since 46452, his fan's largest 39.22 mm card.49
+47056 sip.0 hold L on the cut 0.31 mm, the step before 0.39 mm, look You.1 since 46996, his fan's largest 36.63 mm card.49
+50964 deal the draw.0 hold L on the cut 5.07 mm, the step before 4.55 mm, look Donnie.1 since 50964, his fan's largest 33.73 mm card.34
+51124 deal the draw.0 hold L on the cut 11.66 mm, the step before 0.01 mm, look Vince.0 since 51124, his fan's largest 44.86 mm card.34
+51304 dealer draws.0 hold L on the cut 11.93 mm, the step before 0.75 mm, look cards.2 since 51204, his fan's largest 44.60 mm card.34
+53836 sip.1 hold L on the cut 12.42 mm, the step before 6.68 mm, look glass.1 since 53776, his fan's largest 29.39 mm card.8
+55152 deal the draw.0 hold L on the cut 11.81 mm, the step before 0.46 mm, look Donnie.2 since 55152, his fan's largest 50.39 mm card.8
+55504 deal the draw.0 hold L on the cut 11.65 mm, the step before 0.17 mm, look You.2 since 55256, his fan's largest 44.59 mm card.8
+55656 dealer draws.0 hold L on the cut 9.18 mm, the step before 4.02 mm, look cards.1 since 55656, his fan's largest 38.35 mm card.8
+57080 sip.2 hold L on the cut 1.60 mm, the step before 0.15 mm, look Donnie.0 since 56908, his fan's largest 42.87 mm card.8
+65476 sip.2 hold L on the cut 0.74 mm, the step before 0.76 mm, look You.1 since 64568, his fan's largest 36.34 mm card.31
+66664 deal the draw.0 hold L on the cut 6.10 mm, the step before 13.27 mm, look Donnie.0 since 66600, his fan's largest 43.04 mm card.31
+67040 deal the draw.0 hold L on the cut 11.95 mm, the step before 0.78 mm, look You.2 since 67040, his fan's largest 46.18 mm card.31
+67220 deal the draw.0 hold L on the cut 6.06 mm, the step before 2.93 mm, look Vince.0 since 67220, his fan's largest 34.19 mm card.31
+68040 idle.0 hold L on the cut 23.64 mm, the step before 0.71 mm, look cards.2 since 68040, his fan's largest 23.64 mm card.3
