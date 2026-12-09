@@ -22,8 +22,20 @@
 // (`body.holds.R`) read apart between the joins on 16 ticks each, most 0.1281 mm (Donnie, tick 51,908) and
 // 0.9167 mm (Vince, tick 52,328); the left 0. The hold's distance is printed here beside the wrist's.
 //
-// RED TODAY, and meant to be: no hold is written before the lead's word (B5189). No cause is named here beyond
-// the read above; the film tier and other nights are UNKNOWN.
+// WHICH OF THE TWO JOINS THE PAGE DRAWS (the lead's B5199 (3): one read from the code, no build; STATED, read on
+// 8fc1c990 and the same lines on the joined tip 9752b6f9): the SMOOTH one. src/core/systems.ts takes each man's
+// `system` from src/scenes/donnie/index.ts and src/scenes/vince/index.ts (line 20 of each), which mount
+// `builtDonnie()` and `builtVince()` with no options; src/scenes/donnie/built/index.ts line 41 and
+// src/scenes/vince/built/index.ts line 42 begin `let stepped = false`, the loader joins with it and every frame
+// the drawer sets `man.stepped = stepped` (lines 95 and 92). `setDonnieStepped` is called by one test alone
+// (tests/scene.donnie.loading.test.ts line 80) and `setVinceStepped` by nothing under src or tests. So on these
+// ticks the page draws the wrist this file calls smooth; the join in steps is what tests and tools draw when
+// they ask for it. Not measured on a page.
+//
+// RED TODAY, and meant to be (MEASURED on 41430786: 2 failed of 2; Donnie's right wrist apart on 16 ticks, most
+// 0.1227 mm at tick 51,908; Vince's on 16 ticks, most 0.7881 mm at tick 52,328; a reach on on 53 ticks of each
+// window). No hold is written and no mend is opened (the lead's B5204 (2)): the rows stand NOT MET by number.
+// No cause is named here beyond the read above; the film tier and other nights are UNKNOWN.
 import * as THREE from "three";
 import { beforeAll, describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
