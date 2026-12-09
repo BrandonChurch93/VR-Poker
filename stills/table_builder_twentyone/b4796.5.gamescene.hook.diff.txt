@@ -1,0 +1,150 @@
+diff --git a/src/capture/gamescene.ts b/src/capture/gamescene.ts
+index 6bb5f05411b..e4d61055342 100644
+--- a/src/capture/gamescene.ts
++++ b/src/capture/gamescene.ts
+@@ -71,6 +71,136 @@ export const buildGameScene = async (systems: readonly System[], ctx: Ctx, tier:
+   const normalsMany = forInstances(normals, true);
+   normalsMany.allowOverride = false;
+   const v1 = gameViews["room.v1"];
++  // PROBE (B4796 (5)), never committed: the three darts each in a flat colour, every other shape black.
++  type Zz = { ids: string[]; seeThrough: "out" | "black"; said?: unknown };
++  const zzBlack = new THREE.MeshBasicMaterial({ color: 0x000000, fog: false, side: THREE.DoubleSide });
++  const zzBlackMany = forInstances(zzBlack);
++  const zzNone = new THREE.MeshBasicMaterial({ visible: false });
++  const zzCols = [0xff0000, 0x00ff00, 0x0000ff].map((c) => new THREE.MeshBasicMaterial({ color: c, fog: false, side: THREE.DoubleSide }));
++  const zzPaint = (zz: Zz): (() => void) => {
++    const undo: (() => void)[] = [];
++    const temps: THREE.Mesh[] = [];
++    const said = { meshes: 0, black: 0, blackMany: 0, seeThrough: 0, notMesh: 0, dartMeshes: 0, dartRows: 0, dartAlone: 0, otherRowsHidden: 0, seeThroughNames: [] as string[], dartGeometry: [] as string[], rays: [] as string[] };
++    const bg = scene.background;
++    scene.background = new THREE.Color(0x000000);
++    undo.push(() => void (scene.background = bg));
++    const fog = scene.fog;
++    scene.fog = null;
++    undo.push(() => void (scene.fog = fog));
++    const m4 = new THREE.Matrix4();
++    scene.updateMatrixWorld(true);
++    // PROBE: before anything is repainted, a line from the eye to the middle of each dart: what three.js's own
++    // Raycaster meets on the way (a shape drawn many times by rows, or moved in its shader, is not met by it).
++    const rays: string[] = [];
++    camera.updateMatrixWorld(true);
++    const eye = new THREE.Vector3().setFromMatrixPosition(camera.matrixWorld);
++    const nameOf = (o: THREE.Object3D): string => {
++      const parts: string[] = [];
++      for (let a: THREE.Object3D | null = o; a && parts.length < 5; a = a.parent) parts.push(a.name || (a.userData.thingId ? `thing ${String(a.userData.thingId)}` : a.type));
++      return parts.join(" < ");
++    };
++    for (let k = 0; k < zz.ids.length; k++) {
++      const box = new THREE.Box3();
++      scene.traverse((o) => {
++        const mesh = o as THREE.Mesh;
++        if (!mesh.isMesh) return;
++        let hit = false;
++        for (let a: THREE.Object3D | null = o; a && !hit; a = a.parent) hit = a.name === zz.ids[k] || String(a.userData.thingId ?? "") === zz.ids[k];
++        if (!hit) return;
++        mesh.geometry.computeBoundingBox();
++        box.union(new THREE.Box3().copy(mesh.geometry.boundingBox!).applyMatrix4(mesh.matrixWorld));
++      });
++      if (box.isEmpty()) {
++        rays.push(`${zz.ids[k]}: no mesh found`);
++        continue;
++      }
++      const mid = box.getCenter(new THREE.Vector3());
++      const far = mid.distanceTo(eye);
++      const ndc = mid.clone().project(camera);
++      const ray = new THREE.Raycaster(eye, mid.clone().sub(eye).normalize(), 0, far + 0.05);
++      ray.camera = camera;
++      const met = ray.intersectObjects(scene.children, true).filter((h) => (h.object as THREE.Mesh).isMesh);
++      const before = met.filter((h) => {
++        let own = false;
++        for (let a: THREE.Object3D | null = h.object; a && !own; a = a.parent) own = a.name === zz.ids[k] || String(a.userData.thingId ?? "") === zz.ids[k];
++        return !own && h.distance < far - 0.001;
++      });
++      const seen = new Set<string>();
++      const lines = before.filter((h) => (seen.has(h.object.uuid) ? false : (seen.add(h.object.uuid), true))).slice(0, 8).map((h) => `${(h.distance * 1000).toFixed(1)} mm from the eye at (${h.point.toArray().map((v) => v.toFixed(4)).join(", ")}): ${nameOf(h.object)} [see-through ${(Array.isArray((h.object as THREE.Mesh).material) ? ((h.object as THREE.Mesh).material as THREE.Material[]) : [(h.object as THREE.Mesh).material as THREE.Material]).some((m) => m.transparent || ((m as THREE.MeshPhysicalMaterial).transmission ?? 0) > 0 || m.depthWrite === false)}, visible ${h.object.visible}]`);
++      rays.push(`${zz.ids[k]}: eye (${eye.toArray().map((v) => v.toFixed(4)).join(", ")}), the dart's middle (${mid.toArray().map((v) => v.toFixed(4)).join(", ")}), ${(far * 1000).toFixed(1)} mm away; it falls at ndc (${ndc.x.toFixed(4)}, ${ndc.y.toFixed(4)}); shapes met before it: ${lines.length === 0 ? "none" : lines.join(" | ")}`);
++    }
++    scene.traverse((o) => {
++      const mesh = o as THREE.Mesh;
++      if (!mesh.material) return;
++      const was = mesh.material;
++      undo.push(() => void (mesh.material = was));
++      const mats = Array.isArray(was) ? was : [was];
++      const set = (m: THREE.Material) => void (mesh.material = Array.isArray(was) ? was.map(() => m) : m);
++      if (!mesh.isMesh) {
++        said.notMesh++;
++        set(zzNone);
++        return;
++      }
++      said.meshes++;
++      let k = -1;
++      for (let a: THREE.Object3D | null = o; a && k < 0; a = a.parent) k = Math.max(zz.ids.indexOf(a.name), zz.ids.indexOf(String(a.userData.thingId ?? "")));
++      if (k >= 0) {
++        said.dartAlone++;
++        mesh.geometry.computeBoundingBox();
++        const bb = new THREE.Box3().copy(mesh.geometry.boundingBox!).applyMatrix4(mesh.matrixWorld);
++        said.dartGeometry.push(`${zz.ids[k]} ${o.name || "(no name)"}: world box min (${bb.min.toArray().map((v) => v.toFixed(4)).join(", ")}) max (${bb.max.toArray().map((v) => v.toFixed(4)).join(", ")})`);
++        set(zzCols[k]!);
++        return;
++      }
++      const rows = Array.isArray(o.userData.rows) ? (o.userData.rows as string[]) : null;
++      const inst = o as THREE.InstancedMesh;
++      if (rows && inst.isInstancedMesh && rows.slice(0, inst.count).some((id) => zz.ids.includes(id))) {
++        said.dartMeshes++;
++        inst.geometry.computeBoundingBox();
++        const b = inst.geometry.boundingBox!;
++        said.dartGeometry.push(`${o.name}: ${inst.count} rows, box min (${b.min.toArray().map((v) => v.toFixed(4)).join(", ")}) max (${b.max.toArray().map((v) => v.toFixed(4)).join(", ")})`);
++        for (let r = 0; r < inst.count; r++) {
++          const kk = zz.ids.indexOf(rows[r]!);
++          if (kk < 0) {
++            said.otherRowsHidden++;
++            continue;
++          }
++          inst.getMatrixAt(r, m4);
++          const t = new THREE.Mesh(inst.geometry, zzCols[kk]!);
++          t.matrixAutoUpdate = false;
++          t.frustumCulled = false;
++          t.matrix.multiplyMatrices(inst.matrixWorld, m4);
++          t.matrixWorld.copy(t.matrix);
++          temps.push(t);
++          said.dartRows++;
++        }
++        set(zzNone);
++        return;
++      }
++      const seeThrough = mats.some((m) => m.transparent || ((m as THREE.MeshPhysicalMaterial).transmission ?? 0) > 0 || m.depthWrite === false || m.blending !== THREE.NormalBlending);
++      const many = Boolean(mesh.geometry?.getAttribute(INSTANCES_ROW));
++      if (seeThrough) {
++        said.seeThrough++;
++        if (said.seeThroughNames.length < 120) said.seeThroughNames.push(o.name || o.parent?.name || "?");
++        set(zz.seeThrough === "black" ? (many ? zzBlackMany : zzBlack) : zzNone);
++        return;
++      }
++      if (many) {
++        said.blackMany++;
++        set(zzBlackMany);
++      } else {
++        said.black++;
++        set(zzBlack);
++      }
++    });
++    for (const t of temps) scene.add(t);
++    said.rays = rays;
++    zz.said = said;
++    return () => {
++      for (const t of temps) scene.remove(t);
++      for (const u of undo.reverse()) u();
++    };
++  };
+ 
+   return {
+     scene,
+@@ -104,6 +234,8 @@ export const buildGameScene = async (systems: readonly System[], ctx: Ctx, tier:
+       camera.updateMatrixWorld(true);
+     },
+     paint(diagnostic) {
++      const zz = (globalThis as unknown as { __zzDarts?: Zz }).__zzDarts;
++      if (zz) return zzPaint(zz);
+       if (diagnostic === "normals") {
+         // One material over everything; a shape that draws many things at once takes the copy that reads
+         // its rows (three.js lets a material say no to the one laid over it).

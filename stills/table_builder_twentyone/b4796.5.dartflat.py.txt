@@ -1,0 +1,41 @@
+# B4796 (5): the px of each of the three darts, counted in two pictures drawn by the probe tree /home/user/wt-darts
+# (1bcf90b0 with one file changed, never committed): every shape black, dart bought.1 red, bought.1.2 green,
+# bought.1.3 blue, flat (no light, no fog, the view "linear": no tone curve). python3 /home/user/probes/dartflat.py
+import hashlib, os, json
+import numpy as np
+from PIL import Image
+D = '/home/user/stills/b4796darts/'
+BOX = (1160, 615, 1560, 915)  # the box of the film cut b4796.darts.rest.film.cut3x.jpg
+NAMES = ['bought.1 (red), at x 0.2000', 'bought.1.2 (green), at x 0.2200', 'bought.1.3 (blue), at x 0.2400']
+sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
+out = []
+res = {}
+for n, what in (('out', 'see-through shapes LEFT OUT (the glasses, the bottle, the liquid, the ashtray, the smoke, the captions, the watch: 20 shapes, named in the log)'), ('black', 'see-through shapes BLACK, as if they hid what is behind them')):
+    f = D + f'flat.{n}.film.png'
+    im = np.asarray(Image.open(f).convert('RGB')).astype(int)
+    full = im.reshape(-1, 3).max(axis=0)
+    mx = im.max(axis=2)
+    lit = mx > 16
+    out.append(f'PICTURE flat.{n}.film.png: {what}. {im.shape[1]}x{im.shape[0]} px, {os.path.getsize(f)} bytes, sha256 {sha(f)}')
+    out.append(f'  px with any channel over 16 of 255: {int(lit.sum())}; with any channel over 0: {int((mx > 0).sum())}; the full value of each channel as drawn: {full.tolist()}')
+    ys, xs = np.nonzero(lit)
+    out.append(f'  the box of those px: x {xs.min()}..{xs.max()}, y {ys.min()}..{ys.max()} (inside the film cut\'s box {BOX}: {bool(xs.min() >= BOX[0] and xs.max() < BOX[2] and ys.min() >= BOX[1] and ys.max() < BOX[3])})')
+    arg = im.argmax(axis=2)
+    two = ((im > 16).sum(axis=2) >= 2)
+    res[n] = []
+    for k in range(3):
+        mine = lit & (arg == k)
+        yk, xk = np.nonzero(mine)
+        whole = int((im[:, :, k] == full[k]).sum() - 0) if True else 0
+        pure = int((mine & ~two & (im[:, :, k] == full[k])).sum())
+        cover = float(im[:, :, k].sum()) / float(full[k])
+        res[n].append(int(mine.sum()))
+        out.append(f'  {NAMES[k]}: {int(mine.sum())} px where its colour is the greatest (of them {pure} at the full value with no other colour); its colour summed over the picture / the full value = {cover:.1f} px; box x {xk.min()}..{xk.max()}, y {yk.min()}..{yk.max()}')
+    out.append(f'  px that hold two darts\' colours, each over 16: {int((lit & two).sum())} (red with green {int(((im[:, :, 0] > 16) & (im[:, :, 1] > 16)).sum())}, green with blue {int(((im[:, :, 1] > 16) & (im[:, :, 2] > 16)).sum())}, red with blue {int(((im[:, :, 0] > 16) & (im[:, :, 2] > 16)).sum())})')
+    cut = Image.open(f).convert('RGB').crop(BOX).resize(((BOX[2] - BOX[0]) * 3, (BOX[3] - BOX[1]) * 3), Image.NEAREST)
+    o = D + f'b4796.darts.rest.flat.{n}.cut3x.png'
+    cut.save(o)
+    out.append(f'  the cut {os.path.basename(o)}: the film cut\'s box {BOX}, three times as large (NEAREST), {cut.size[0]}x{cut.size[1]} px, {os.path.getsize(o)} bytes, sha256 {sha(o)}; no label drawn')
+out.append('BEHIND A SEE-THROUGH SHAPE (the first picture less the second), px: ' + ', '.join(f'{NAMES[k].split(",")[0]} {res["out"][k] - res["black"][k]}' for k in range(3)))
+open(D + 'dartflat.counts.txt', 'w').write('\n'.join(out) + '\n')
+print('\n'.join(out))

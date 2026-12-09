@@ -1,0 +1,93 @@
+// PROBE, never committed (taken out again): the darts' stills for the first builder (his order of 12:06 AM, Dec 9,
+// by the lead's B4685 (5)). night.first, seed 2, the player played by the game (autoplay true), the buys given
+// as scripted presses: ZZ_BUY = a comma list of shop items, the first pressed at tick ZZ_AT (default 30), each
+// next one pressed on the tick after the things of the one before lie at rest and the serve is over. The night
+// is stepped to the first tick on which the LAST order's things are all off their way, and that state is
+// written down as a take of one state for the page to draw, the head at the seat's eye turned to their middle.
+// ZZ_BUY=darts ZZ_OUT=<take.json> NO_COLOR=1 npx vitest run --project unit tests/zz_dartsnight.test.ts
+import { writeFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { clockNumbers } from "../src/core/config";
+import type { Thing } from "../src/core/world";
+import { TAKE_SLICES, startNight } from "../src/capture/worldtake";
+import { eyesOf as playerEyes, TABLE } from "../src/scenes/table/layout";
+import { footprintOf, gapBetween, hasKind, isFree, kindOf, orderChoice, servePlacesOf, serveWayOf } from "../src/scenes/table";
+
+type W = Record<string, unknown> & { things: { list: Thing[] }; hands: { head: unknown }; ui: { captionsOn: boolean }; tick: number; shop: { serve: unknown } };
+describe("zz darts night", () => {
+  it("writes the take", () => {
+    const BUY = (process.env.ZZ_BUY ?? "darts").split(",").filter(Boolean);
+    const AT = Number(process.env.ZZ_AT ?? 30);
+    const script: { tick: number; presses: string[] }[] = [{ tick: AT, presses: [`shop.buy:${BUY[0]}`] }];
+    const kindsOf = (item: string) => (item === "darts" ? "dart" : item);
+    let tick = 0, restTick = 0, world!: W, made: Thing[] = [];
+    const say: string[] = [];
+    // One play for each order more: the tick the next press goes in is read from the play before it.
+    for (let round = 0; round < BUY.length; round++) {
+      const n = startNight({ preset: "night.first", seed: 2, autoplay: true, script: script.map((r) => ({ ...r })) as never });
+      world = n.engine.world as unknown as W;
+      const item = BUY[round], pressAt = script[round].tick;
+      let choice: string | null = null;
+      made = []; restTick = 0;
+      for (tick = 1; tick <= pressAt + 6000; tick++) {
+        if (tick === pressAt) { const c = orderChoice(world.things.list, item); choice = c ? `landing on ${c.landing.on} at (${c.landing.at.map((v: number) => v.toFixed(4)).join(", ")}), places tried ${c.tried} of ${servePlacesOf(item).length}` : "no choice"; }
+        n.engine.step(1);
+        const all = world.things.list.filter((t) => Boolean(t) && t.kind === kindsOf(item) && typeof t.data?.bought === "string");
+        const uid = all.map((t) => String(t.data.bought)).sort().pop();
+        const mine = all.filter((t) => t.data.bought === uid);
+        if (mine.length && !made.length) { made = mine; say.push(`ZZN order ${round + 1} (${item}), pressed at tick ${pressAt}; the table's choice read on that tick before the step: ${choice}; its things made at tick ${tick}: ${mine.map((t) => t.id).join(", ")}; the ways: ${mine.map((t) => { const w = serveWayOf(world.things.list, t); return w ? `byFloor ${w.byFloor}, side ${w.side}, rest tick ${w.restTick}, rest (${w.rest.map((v: number) => v.toFixed(4)).join(", ")})` : "no way"; }).join(" | ")}`); }
+        if (made.length && made.every((t) => isFree(t)) ) { restTick = tick; break; }
+      }
+      expect(made.length, `the things of ${item} made`).toBeGreaterThan(0);
+      expect(restTick, `the things of ${item} off their way`).toBeGreaterThan(0);
+      say.push(`ZZN order ${round + 1} (${item}): the first tick every thing of it is off its way: ${restTick} (world.tick ${world.tick}); the serve then: ${JSON.stringify(world.shop.serve)}`);
+      if (round + 1 < BUY.length || process.env.ZZ_REST) {
+        // on to the tick the serve is over and the things have not moved for 60 ticks
+        let still = 0, last = made.map((t) => [...t.p]);
+        while (tick < restTick + 6000 && (still < 60 || world.shop.serve !== null)) { n.engine.step(1); tick++; const now = made.map((t) => [...t.p]); still = now.every((p, i) => Math.hypot(p[0] - last[i][0], p[1] - last[i][1], p[2] - last[i][2]) < 1e-9) ? still + 1 : 0; last = now; }
+        say.push(`ZZN order ${round + 1} (${item}): at rest 60 ticks and the serve over at tick ${tick}: ${made.map((t) => `${t.id} where ${t.where} p (${t.p.map((v) => v.toFixed(4)).join(", ")})`).join("; ")}; the next press goes in at tick ${tick + 1}`);
+        if (round + 1 < BUY.length) script.push({ tick: tick + 1, presses: [`shop.buy:${BUY[round + 1]}`] });
+        else say.push(`ZZN ZZ_REST: the take is written at tick ${tick} (world.tick ${world.tick}); the serve then: ${JSON.stringify(world.shop.serve)}; the men then: ${JSON.stringify((world as never as { men: Record<string, { action: string }> }).men.Sal.action)} (Sal), ${JSON.stringify((world as never as { men: Record<string, { action: string }> }).men.Vince.action)} (Vince), ${JSON.stringify((world as never as { men: Record<string, { action: string }> }).men.Donnie.action)} (Donnie)`);
+      }
+    }
+    for (const l of say) console.log(l);
+    const others = world.things.list.filter((t) => Boolean(t) && !made.includes(t) && hasKind(t.kind) && t.heldBy === null);
+    for (const t of made) {
+      const same = others.filter((o) => o.where === t.where);
+      let least = Infinity, who = "none";
+      for (const o of same) { if (Math.abs(o.p[0] - t.p[0]) > 0.6 || Math.abs(o.p[2] - t.p[2]) > 0.6) continue; const g = gapBetween(footprintOf(t), footprintOf(o)); if (g < least) { least = g; who = `${o.id} (${o.kind})`; } }
+      const size = kindOf(t.kind).size;
+      console.log(`ZZN at tick ${tick} ${t.id}: kind ${t.kind} (${size.map((v) => (v * 1000).toFixed(0)).join(" x ")} mm), where ${t.where}, p (${t.p.map((v) => v.toFixed(4)).join(", ")}), ${((t.p[1] - TABLE.feltY) * 1000).toFixed(2)} mm over the felt's height, ${(Math.hypot(t.p[0], t.p[2]) * 1000).toFixed(1)} mm from the table's middle, on a way ${t.data?.path === true}, asleep ${String(t.asleep)}; the least gap from above to a thing that lies where it lies (${same.length} read): ${(least * 1000).toFixed(2)} mm to ${who}`);
+    }
+    let pair = Infinity;
+    for (let i = 0; i < made.length; i++) for (let j = i + 1; j < made.length; j++) pair = Math.min(pair, gapBetween(footprintOf(made[i]), footprintOf(made[j])));
+    console.log(`ZZN the least gap from above between two things of the order: ${(pair * 1000).toFixed(2)} mm`);
+    const mid = [0, 1, 2].map((a) => made.reduce((s, t) => s + t.p[a], 0) / made.length);
+    const eye = [...playerEyes("You")] as number[];
+    const norm = (v: number[]) => { const l = Math.hypot(...v); return v.map((x) => x / l); };
+    const cross = (p: number[], q: number[]) => [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]];
+    const z = norm([eye[0] - mid[0], eye[1] - mid[1], eye[2] - mid[2]]);
+    const up = Math.abs(z[1]) > 0.999 ? [0, 0, -1] : [0, 1, 0];
+    const x = norm(cross(up, z));
+    const y = cross(z, x);
+    const m = [x[0], y[0], z[0], x[1], y[1], z[1], x[2], y[2], z[2]];
+    const tr = m[0] + m[4] + m[8];
+    let q: number[];
+    if (tr > 0) { const s = 0.5 / Math.sqrt(tr + 1); q = [(m[7] - m[5]) * s, (m[2] - m[6]) * s, (m[3] - m[1]) * s, 0.25 / s]; }
+    else if (m[0] > m[4] && m[0] > m[8]) { const s = 2 * Math.sqrt(1 + m[0] - m[4] - m[8]); q = [0.25 * s, (m[1] + m[3]) / s, (m[2] + m[6]) / s, (m[7] - m[5]) / s]; }
+    else if (m[4] > m[8]) { const s = 2 * Math.sqrt(1 + m[4] - m[0] - m[8]); q = [(m[1] + m[3]) / s, 0.25 * s, (m[5] + m[7]) / s, (m[2] - m[6]) / s]; }
+    else { const s = 2 * Math.sqrt(1 + m[8] - m[0] - m[4]); q = [(m[2] + m[6]) / s, (m[5] + m[7]) / s, 0.25 * s, (m[3] - m[1]) / s]; }
+    const headWas = JSON.stringify(world.hands.head);
+    world.hands.head = { ...(world.hands.head as object), p: eye, q };
+    console.log(`ZZN the head: was ${headWas.slice(0, 200)}; set to p (${eye.join(", ")}), q (${q.map((v) => v.toFixed(6)).join(", ")}), looking at the order's middle (${mid.map((v) => v.toFixed(4)).join(", ")}), ${(Math.asin(z[1]) * 180 / Math.PI).toFixed(1)} deg below level, ${Math.hypot(eye[0] - mid[0], eye[1] - mid[1], eye[2] - mid[2]).toFixed(3)} m away`);
+    const take = {
+      format: "vr-poker-world-take", version: 1, preset: "night.first", seed: 2, mode: "capture", startTick: tick, ticks: 0, clock: clockNumbers(), autoplay: false, cards: null, line: null,
+      captions: world.ui.captionsOn, script: [],
+      slices: Object.fromEntries(TAKE_SLICES.map((s) => [s, [[0, JSON.parse(JSON.stringify(world[s]))]]])),
+      sound: [], soundCount: [[0, 0]], disturbances: [], standIns: [`made by hand: night.first seed 2 played by the game, the presses ${JSON.stringify(script)}, stepped to tick ${tick} by the probe zz_dartsnight, the head set at the seat's eye`],
+    };
+    const out = process.env.ZZ_OUT!;
+    writeFileSync(out, JSON.stringify(take) + "\n");
+    console.log(`ZZN the take: ${out}, ${JSON.stringify(take).length + 1} bytes; the script ${JSON.stringify(script)}`);
+  }, 600000);
+});

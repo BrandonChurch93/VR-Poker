@@ -1,0 +1,108 @@
+B4796 (5): THE THREE DARTS, EACH IN A FLAT COLOUR, THE PX OF EACH COUNTED. One print. By /root/table_builder_twentyone.
+Every number here is MEASURED by me by the command beside it unless marked STATED or UNKNOWN. None is CHECKED by the first builder. Headset: UNKNOWN (against every px, ms and seconds number here).
+
+WHAT WAS DRAWN, AND FROM WHAT
+  The commit: 1bcf90b0438f826b79f7fb24be65012ed4458f21 (the one the CHECKED darts cuts 3c8edd35 were drawn on; my default, said to the first builder at 1:42 AM).
+  The take (made on the clean main tree at that commit): /home/user/stills/b4796darts/rest.take.json, 51,960 bytes, sha256 064c9989551da55f34ad9b1628f26c3747a851b12fcf4915be917e798fa06e75, by
+    ZZ_REST=1 ZZ_BUY=darts ZZ_OUT=/home/user/stills/b4796darts/rest.take.json NO_COLOR=1 npx vitest run --project unit tests/zz_dartsrest.test.ts
+    (the probe /home/user/probes/zz_dartsrest.test.ts, untracked, taken out again). Tick 532: the first tick the serve is over and the darts have lain 60 ticks (after tick 484, as asked). The serve null; Sal, Vince, Donnie idle.
+    The darts: bought.1 at p (0.2000, 0.7460, 0.1500), bought.1.2 at (0.2200, 0.7460, 0.1500), bought.1.3 at (0.2400, 0.7460, 0.1500), each q (0, 0, 0, 1), where table; least gap between two by the kind's outline 8.00 mm.
+    The head: p (0, 1.2, 0.898), q (-0.257943, -0.137613, -0.037146, 0.955588) (set by the probe to look at the darts from the seat).
+  The film still (the game as it draws, nothing changed): rest.film.png, 2720x1530, 6,528,846 bytes, sha256 748366e2fb0e777413c614f2d59bb25279873a5996ba786bd99409b4e8c0e547, drawn in 191.18 s (1:42:33 to 1:45:52 AM). The whole still holds heads and is not pushed.
+    Its cut: b4796.darts.rest.film.cut3x.jpg, the box (1160, 615, 1560, 915) three times as large (LANCZOS, JPEG q90), 1200x900, 133,270 bytes, sha256 960b1897e4aaf8ef858b1410d378278950ef0fbc9a372b9d1b91cf6e86afff86, by python3 /home/user/probes/dartrestcut.py.
+    STATED from my own look: no head in the cut; three barrels and three points side by side on the felt; the three red flights run into one another as one red plate; the third point lies partly behind the player's glass; part of the game's own shop card at the left; no label drawn by me.
+  The flat pictures: drawn from a PROBE TREE, /home/user/wt-darts: a git worktree of 1bcf90b0 with ONE file changed, src/capture/gamescene.ts (the hook "zzPaint", in b4796.5.gamescene.hook.diff.txt), never committed, never pushed as code, the tree removed after this print. src/capture is not mine: nothing of it is offered.
+    What the hook does when the page is told the three ids: background black, fog off; every shape that is not a mesh left out; every mesh a flat black (MeshBasicMaterial, both sides); every mesh under a thing whose id is one of the three a flat pure colour (first red ff0000, second green 00ff00, third blue 0000ff); the view "linear" (no tone curve).
+    As drawn the full values are red 255, green 247, blue 247 of 255 (so says the picture; why green and blue come to 247: UNKNOWN, not looked into).
+    A see-through shape (transparent, transmission over 0, no depth write, or a blend that is not the normal one) is either LEFT OUT (picture "out") or BLACK (picture "black"). The 20 named so by the paint: every glass, every whiskey_bottle, every liquid, carried liquid, tablethingashtray_1, room.shelf, room.fan.rotor, world.smoke.sheets, world.smoke.threads, ui.caption.Sal, ui.caption.Vince, ui.caption.Donnie, ui.caption.Sal.body, ui.caption.Vince.body, ui.caption.Donnie.body, ui.handName, ui.refusal, ui.refusal.body, ui.watch.crystal, ui.watch.dial.
+    The paint said, rest take: meshes 201, black 152, black drawn many 23, see-through 20, not meshes 52, dart meshes 6 (2 per dart: the metal, the flight).
+    COMMAND (cwd /home/user/wt-darts) VRPOKER_AGENT=table_builder_twentyone node /home/user/probes/flat-file.mjs --take /home/user/stills/b4796darts/rest.take.json --tier film --format seatStill --ids bought.1,bought.1.2,bought.1.3 --see-through out --out /home/user/stills/b4796darts/flat.out.film.png
+    START 1:49:55 AM load 0.59 1.27 2.00 2/161 28259 free 3888 MB ; END 1:50:17 AM load 1.93 1.54 2.07 1/163 28547 free 3870 MB
+    frame 0 of 1 of the take /home/user/stills/b4796darts/rest.take.json (sha256 064c9989551d, start tick 532), tier film, 2720x1530, loaded in 6.8 s, drawn in 14.55 s -> /home/user/stills/b4796darts/flat.out.film.png
+    COMMAND (cwd /home/user/wt-darts) VRPOKER_AGENT=table_builder_twentyone node /home/user/probes/flat-file.mjs --take /home/user/stills/b4796darts/rest.take.json --tier film --format seatStill --ids bought.1,bought.1.2,bought.1.3 --see-through black --out /home/user/stills/b4796darts/flat.black.film.png
+    START 1:50:30 AM load 1.63 1.49 2.05 2/161 28635 free 3882 MB ; END 1:50:53 AM load 2.39 1.67 2.09 1/163 28914 free 3875 MB
+    frame 0 of 1 of the take /home/user/stills/b4796darts/rest.take.json (sha256 064c9989551d, start tick 532), tier film, 2720x1530, loaded in 7.2 s, drawn in 15.34 s -> /home/user/stills/b4796darts/flat.black.film.png
+
+1. THE DARTS ON THE FELT (tick 532), FROM THE SEAT: THE PX OF EACH
+  The command: python3 /home/user/probes/dartflat.py (in b4796.5.dartflat.py.txt). Its print whole:
+  PICTURE flat.out.film.png: see-through shapes LEFT OUT (the glasses, the bottle, the liquid, the ashtray, the smoke, the captions, the watch: 20 shapes, named in the log). 2720x1530 px, 89405 bytes, sha256 aec310f8e4bcc7fe6aae0586d9cd17d8a1f8a6e7cfdd242f474a17d407f4345c
+    px with any channel over 16 of 255: 3996; with any channel over 0: 3996; the full value of each channel as drawn: [255, 247, 247]
+    the box of those px: x 1303..1409, y 707..806 (inside the film cut's box (1160, 615, 1560, 915): True)
+    bought.1 (red), at x 0.2000: 1356 px where its colour is the greatest (of them 1154 at the full value with no other colour); its colour summed over the picture / the full value = 1317.4 px; box x 1303..1360, y 713..806
+    bought.1.2 (green), at x 0.2200: 1312 px where its colour is the greatest (of them 1084 at the full value with no other colour); its colour summed over the picture / the full value = 1279.3 px; box x 1327..1385, y 710..802
+    bought.1.3 (blue), at x 0.2400: 1328 px where its colour is the greatest (of them 1118 at the full value with no other colour); its colour summed over the picture / the full value = 1285.7 px; box x 1349..1409, y 707..798
+    px that hold two darts' colours, each over 16: 108 (red with green 56, green with blue 52, red with blue 0)
+    the cut b4796.darts.rest.flat.out.cut3x.png: the film cut's box (1160, 615, 1560, 915), three times as large (NEAREST), 1200x900 px, 7567 bytes, sha256 16a92017afee4e4c1c893ef80ce964896256c34d494edab5c44689a77634922a; no label drawn
+  PICTURE flat.black.film.png: see-through shapes BLACK, as if they hid what is behind them. 2720x1530 px, 89320 bytes, sha256 06298b12229fe1aa4d5e83a51e250e991100d769942163d1de5099560889347e
+    px with any channel over 16 of 255: 3961; with any channel over 0: 3961; the full value of each channel as drawn: [255, 247, 247]
+    the box of those px: x 1303..1404, y 707..806 (inside the film cut's box (1160, 615, 1560, 915): True)
+    bought.1 (red), at x 0.2000: 1356 px where its colour is the greatest (of them 1154 at the full value with no other colour); its colour summed over the picture / the full value = 1317.4 px; box x 1303..1360, y 713..806
+    bought.1.2 (green), at x 0.2200: 1312 px where its colour is the greatest (of them 1084 at the full value with no other colour); its colour summed over the picture / the full value = 1279.3 px; box x 1327..1385, y 710..802
+    bought.1.3 (blue), at x 0.2400: 1293 px where its colour is the greatest (of them 1097 at the full value with no other colour); its colour summed over the picture / the full value = 1255.3 px; box x 1349..1404, y 707..791
+    px that hold two darts' colours, each over 16: 108 (red with green 56, green with blue 52, red with blue 0)
+    the cut b4796.darts.rest.flat.black.cut3x.png: the film cut's box (1160, 615, 1560, 915), three times as large (NEAREST), 1200x900 px, 7484 bytes, sha256 8282c7e504738a93f7253cfcdccc2b85a61f587f017384c657ef90f5d2085f57; no label drawn
+  BEHIND A SEE-THROUGH SHAPE (the first picture less the second), px: bought.1 (red) 0, bought.1.2 (green) 0, bought.1.3 (blue) 35
+  Read: each dart has between 1,312 and 1,356 px of 4,161,600 (2720x1530); the three are within 3.4 per cent of one another ((1356-1312)/1312). 35 px of the third lie behind a see-through shape (the player's glass: STATED from my own look at the film cut).
+
+2. WHY THE FLIGHTS READ AS ONE PLATE: THEY LIE 2.0 mm INTO ONE ANOTHER
+  The world boxes of the six dart meshes, read by the hook from the scene as drawn (rest take):
+    bought.1 (no name): world box min (0.1942, 0.7452, 0.1262) max (0.2058, 0.7568, 0.2200)
+    bought.1 (no name): world box min (0.1890, 0.7400, 0.0800) max (0.2110, 0.7620, 0.1291)
+    bought.1.2 (no name): world box min (0.2142, 0.7452, 0.1262) max (0.2258, 0.7568, 0.2200)
+    bought.1.2 (no name): world box min (0.2090, 0.7400, 0.0800) max (0.2310, 0.7620, 0.1291)
+    bought.1.3 (no name): world box min (0.2342, 0.7452, 0.1262) max (0.2458, 0.7568, 0.2200)
+    bought.1.3 (no name): world box min (0.2290, 0.7400, 0.0800) max (0.2510, 0.7620, 0.1291)
+  Each flight is 22.0 mm wide (0.1890 to 0.2110 for the first) and the darts lie 20.0 mm apart: each flight's box lies 2.0 mm into its neighbour's. The metal is 11.6 mm wide: 8.4 mm apart.
+  In the code: src/scenes/table/kinds.ts line 64 gives the dart's outline as 12 x 12 x 140 mm (so the table reads 8.00 mm between two); src/shop/props3d.ts line 1039, DART_THING_FLIGHT, says "22 mm when the dart is drawn 140 long". The outline the table places by is narrower than the flight that is drawn, by 5.0 mm a side.
+  In the picture: 56 px hold red with green and 52 px green with blue (the meeting bands); 0 px red with blue.
+  Nothing is moved or mended for it by me: src/shop is not mine, and the 12 mm outline is a number of the kind's. Said by name for the lead's word.
+
+3. THE SAME THREE ON THE FLOOR (the earlier take, after a bottle rocket): WHY THE CHECKED CUT SHOWS TWO
+  This is beside (5): two more flat draws and one line-of-sight read, made because my earlier cut darts.afterrocket.film.cut.jpg (3c8edd35) shows two darts and I had written "UNKNOWN why".
+  The take: /home/user/stills/darts1bcf/afterrocket.take.json, sha256 f8b0318afd7c5d6ee09dd22c075bf40ca1ab249454d46f788fe833dc5c7e541b, tick 1005: bought.2 at (0.3320, 0.0060, 0.8600), bought.2.2 at (0.3520, 0.0060, 0.8600), bought.2.3 at (0.3720, 0.0060, 0.8600), where floor; the head p (0, 1.2, 0.898), q (-0.445121, -0.535360, -0.399655, 0.596265).
+    COMMAND (cwd /home/user/wt-darts) VRPOKER_AGENT=table_builder_twentyone node /home/user/probes/flat-file.mjs --take /home/user/stills/darts1bcf/afterrocket.take.json --tier film --format seatStill --ids bought.2,bought.2.2,bought.2.3 --see-through out --out /home/user/stills/b4796darts/flatfloor.out.film.png
+    START 1:51:55 AM load 0.96 1.39 1.97 2/163 29063 free 3882 MB ; END 1:52:16 AM load 1.57 1.50 1.99 1/159 29343 free 3872 MB
+    frame 0 of 1 of the take /home/user/stills/darts1bcf/afterrocket.take.json (sha256 f8b0318afd7c, start tick 1005), tier film, 2720x1530, loaded in 7.2 s, drawn in 11.37 s -> /home/user/stills/b4796darts/flatfloor.out.film.png
+    COMMAND (cwd /home/user/wt-darts) VRPOKER_AGENT=table_builder_twentyone node /home/user/probes/flat-file.mjs --take /home/user/stills/darts1bcf/afterrocket.take.json --tier film --format seatStill --ids bought.2,bought.2.2,bought.2.3 --see-through black --out /home/user/stills/b4796darts/flatfloor.black.film.png
+    START 1:52:19 AM load 1.44 1.47 1.98 2/162 29409 free 3874 MB ; END 1:52:39 AM load 2.09 1.62 2.02 1/164 29707 free 3874 MB
+    frame 0 of 1 of the take /home/user/stills/darts1bcf/afterrocket.take.json (sha256 f8b0318afd7c, start tick 1005), tier film, 2720x1530, loaded in 7.3 s, drawn in 11.86 s -> /home/user/stills/b4796darts/flatfloor.black.film.png
+    COMMAND (cwd /home/user/wt-darts) VRPOKER_AGENT=table_builder_twentyone node /home/user/probes/flat-file.mjs --take /home/user/stills/darts1bcf/afterrocket.take.json --tier film --format seatStill --ids bought.2,bought.2.2,bought.2.3 --see-through out --out /home/user/stills/b4796darts/rayfloor.out.film.png
+    START 1:54:23 AM load 0.51 1.18 1.81 2/163 30213 free 3892 MB ; END 1:54:43 AM load 1.44 1.35 1.86 1/162 30487 free 3869 MB
+    frame 0 of 1 of the take /home/user/stills/darts1bcf/afterrocket.take.json (sha256 f8b0318afd7c, start tick 1005), tier film, 2720x1530, loaded in 7.3 s, drawn in 11.59 s -> /home/user/stills/b4796darts/rayfloor.out.film.png
+  PICTURE flatfloor.out.film.png: 2720x1530 px, 87520 bytes, sha256 950ef53735c6df9b4275d919f0bd62202adf691a4ab5d864f9237bede8d46e45
+    px with any channel over 16 of 255: 2291; over 0: 2291; the full value of each channel as drawn: [0, 247, 247]
+    the box of those px: x 1298..1422, y 731..772 (inside the earlier cut's box (1100, 540, 1620, 960): True)
+    bought.2 (red), at x 0.3320: 0 px
+    bought.2.2 (green), at x 0.3520: 1102 px where its colour is the greatest (of them 876 at the full value with no other colour); its colour summed / the full value = 1049.0 px; box x 1298..1420, y 748..772
+    bought.2.3 (blue), at x 0.3720: 1189 px where its colour is the greatest (of them 945 at the full value with no other colour); its colour summed / the full value = 1133.7 px; box x 1300..1422, y 731..755
+    px that hold two darts' colours, each over 16: 60 (red with green 0, green with blue 60, red with blue 0)
+    the cut b4796.darts.floor.flat.out.cut2x.png: the box (1100, 540, 1620, 960), twice as large (NEAREST), 1040x840 px, 4206 bytes, sha256 334a787f4e6429b087cbe4b5de0096135dabc012f9cd1faff33d6d36ee2fc114; no label drawn
+  PICTURE flatfloor.black.film.png: 2720x1530 px, 87520 bytes, sha256 950ef53735c6df9b4275d919f0bd62202adf691a4ab5d864f9237bede8d46e45
+    px with any channel over 16 of 255: 2291; over 0: 2291; the full value of each channel as drawn: [0, 247, 247]
+    the box of those px: x 1298..1422, y 731..772 (inside the earlier cut's box (1100, 540, 1620, 960): True)
+    bought.2 (red), at x 0.3320: 0 px
+    bought.2.2 (green), at x 0.3520: 1102 px where its colour is the greatest (of them 876 at the full value with no other colour); its colour summed / the full value = 1049.0 px; box x 1298..1420, y 748..772
+    bought.2.3 (blue), at x 0.3720: 1189 px where its colour is the greatest (of them 945 at the full value with no other colour); its colour summed / the full value = 1133.7 px; box x 1300..1422, y 731..755
+    px that hold two darts' colours, each over 16: 60 (red with green 0, green with blue 60, red with blue 0)
+    the cut b4796.darts.floor.flat.black.cut2x.png: the box (1100, 540, 1620, 960), twice as large (NEAREST), 1040x840 px, 4206 bytes, sha256 334a787f4e6429b087cbe4b5de0096135dabc012f9cd1faff33d6d36ee2fc114; no label drawn
+  (The two floor pictures are the same bytes: no see-through shape lies before a dart there. rayfloor.out.film.png is the same bytes again, sha256 950ef53735c6df9b4275d919f0bd62202adf691a4ab5d864f9237bede8d46e45: the third draw was made for the line read below.)
+  THE FIRST DART (bought.2) HAS 0 PX FROM THE SEAT. A line from the eye to the middle of each dart, by three.js's own Raycaster over the scene before the repaint (a shape drawn many times by rows or moved in its shader is not met by it):
+    bought.2: eye (0.0000, 1.2000, 0.8980), the dart's middle (0.3320, 0.0110, 0.8600), 1235.1 mm away; it falls at ndc (-0.0017, -0.0203); shapes met before it: 768.7 mm from the eye at (0.2066, 0.4600, 0.8743): tablechairs < Scene < table < the game < Scene [see-through false, visible true]
+    bought.2.2: eye (0.0000, 1.2000, 0.8980), the dart's middle (0.3520, 0.0110, 0.8600), 1240.6 mm away; it falls at ndc (-0.0003, 0.0018); shapes met before it: none
+    bought.2.3: eye (0.0000, 1.2000, 0.8980), the dart's middle (0.3720, 0.0110, 0.8600), 1246.4 mm away; it falls at ndc (0.0010, 0.0236); shapes met before it: none
+  Read: the first dart on the floor lies behind the mesh named tablechairs, met 768.7 mm from the eye at height 0.4600 m: a chair (which chair, and whether it is the player's own: UNKNOWN, not read). The other two are met by nothing. That is why the cut shows two.
+  Nothing is moved for it. The table's choice for that order, as the take's own print says: "landing on floor at (0.3520, 0.8600), places tried 13 of 13" (/home/user/stills/darts1bcf/afterrocket.take.make.txt).
+
+WHAT IS RED: nothing was run as a test for this print. WHAT IS UNKNOWN: why green and blue draw at 247; which chair; the headset.
+THE FILES (each on the branch stills/table_builder_twentyone, under stills/table_builder_twentyone/):
+  b4796.5.dartflat.py.txt: 3352 bytes, sha256 3d56a93be3e8a98bae7e4bd93ef252818168b9361babab8a4888fe3151b1e79f
+  b4796.5.dartrestcut.py.txt: 1980 bytes, sha256 10c3bbc34d1e4535a742a9e26a56a1d2cd267e47614d6c72c8fd452a04c057a7
+  b4796.5.flat-file.mjs.txt: 3210 bytes, sha256 8f356148c7302f35261c0e19e060f2bf1dce5e2641aec5a338265daac83ab08e
+  b4796.5.gamescene.hook.diff.txt: 8246 bytes, sha256 6992eb3f6a77b835428d6d575b8b1a02280740e5deb760af0d7d2bea9522446c
+  b4796.5.zz_dartsrest.test.ts.txt: 9262 bytes, sha256 f9cd02b57cf80c910373cc9ecdaf5d61ccce8e464ae004b9326e6137f0e5120b
+  b4796.darts.floor.flat.out.cut2x.png: 4206 bytes, sha256 334a787f4e6429b087cbe4b5de0096135dabc012f9cd1faff33d6d36ee2fc114
+  b4796.darts.rest.film.cut3x.jpg: 133270 bytes, sha256 960b1897e4aaf8ef858b1410d378278950ef0fbc9a372b9d1b91cf6e86afff86
+  b4796.darts.rest.film.cut3x.jpg.record.json: 1778 bytes, sha256 fe344143faf5cb07cb2b01c29ff0bb7d16efe4091a391e6977d7d466ef6d8653
+  b4796.darts.rest.flat.black.cut3x.png: 7484 bytes, sha256 8282c7e504738a93f7253cfcdccc2b85a61f587f017384c657ef90f5d2085f57
+  b4796.darts.rest.flat.out.cut3x.png: 7567 bytes, sha256 16a92017afee4e4c1c893ef80ce964896256c34d494edab5c44689a77634922a
+  b4796.5.darts-flat.print.txt: this print (its bytes and sha256 are in the mail)

@@ -1,0 +1,47 @@
+#!/usr/bin/env node
+// Outside the tree, never committed. One frame of a take READ FROM A FILE (a take of one state made by the
+// probe zz_dartstake), drawn from the player's eyes as tools/still.mjs draws a still.
+//   node still-file.mjs --take file.json --tier film --out file.png [--frame 0]
+import { readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { resolve } from "node:path";
+import { args, formatOf, openPage, pngOf, now, seconds, writeRecord } from "/home/user/wt-darts/tools/lib/page.mjs";
+import { config, git } from "/home/user/wt-darts/tools/lib/paths.mjs";
+const a = args();
+const cfg = config();
+const tier = a.flag("tier", "film");
+const format = formatOf(a.flag("format", "seatStill"), cfg);
+const file = resolve(a.flag("take"));
+const text = readFileSync(file, "utf8");
+const takeSha256 = createHash("sha256").update(text).digest("hex");
+const take = JSON.parse(text);
+const out = resolve(a.flag("out"));
+const opened = now();
+const { page, close, consoleLines } = await openPage({ width: format.width, height: format.height, tier, seed: take.seed, query: { preset: take.preset } });
+let code = 0;
+try {
+  const loadSeconds = seconds(opened);
+  const info = await page.evaluate(() => window.vrPoker.info());
+  const loaded = await page.evaluate(async (t) => window.vrPoker.loadTake(t), text);
+  const frame = Number(a.flag("frame", "0"));
+  const started = now();
+  // PROBE (B4796 (5)): the paint of the probe tree /home/user/wt-darts (src/capture/gamescene.ts, zzPaint) is asked for.
+  const ids = a.flag("ids").split(",");
+  const seeThrough = a.flag("see-through", "out");
+  const view = await page.evaluate(({ ids, seeThrough }) => { window.__zzDarts = { ids, seeThrough }; return window.vrPoker.setDiagnostic("linear"); }, { ids, seeThrough });
+  const dataUrl = await page.evaluate(({ frame }) => window.vrPoker.still("eyes", frame), { frame });
+  const said = await page.evaluate(() => window.__zzDarts.said);
+  console.log(`FLAT ids ${ids.join(", ")} (red, green, blue in that order); see-through shapes ${seeThrough}; the view ${view}; the paint said ${JSON.stringify(said)}`);
+  const drawSeconds = seconds(started);
+  writeFileSync(out, pngOf(dataUrl));
+  const head = take.slices.hands[0][1].head;
+  writeRecord(out, { commitFull: git("rev-parse", "HEAD"), changes: git("status", "--porcelain").split("\n").filter(Boolean).length, what: "still", view: "eyes", frame, frames: loaded?.frames ?? null, preset: take.preset, seed: take.seed, ticks: take.ticks, startTick: take.startTick, takeFile: file, takeSha256, takeMadeBy: take.standIns, head, tier, samples: info.samples, format, loadSeconds, drawSeconds, renderer: info.renderer, standIns: info.standIns });
+  console.log(`frame ${frame} of ${loaded?.frames} of the take ${file} (sha256 ${takeSha256.slice(0, 12)}, start tick ${take.startTick}), tier ${tier}, ${format.width}x${format.height}, loaded in ${loadSeconds.toFixed(1)} s, drawn in ${drawSeconds.toFixed(2)} s -> ${out}`);
+} catch (e) {
+  code = 1;
+  console.error(`Still failed: ${e.message}`);
+  for (const l of consoleLines.slice(-12)) console.error("  page " + l);
+} finally {
+  await close();
+}
+process.exit(code);
