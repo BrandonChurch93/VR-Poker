@@ -1,0 +1,5 @@
+start 3:51:19 PM
+read2: DONE wtJ 4afd7ee6e stray 0 3:53:04 PM
+before rough page: memory 7145 disk 3295
+page rough: ⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯ | CAP ended after 94 s; wtJ 4afd7ee6e stray 0 3:54:38 PM 3:54:38 PM
+gate before the gate: disk 3295 MB, memory 7146 MB 3:54:38 PM | GDONE 4:02:39 PM |       Tests  13 failed | 354 passed | 14 expected fail (381) |    Duration  306.09s (transform 6.22s, s

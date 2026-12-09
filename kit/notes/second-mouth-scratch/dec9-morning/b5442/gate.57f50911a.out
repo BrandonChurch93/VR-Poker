@@ -1,0 +1,127 @@
+tree 57f50911acc45875f7f8eefc5b3d2de307e2a9b9 + donnie film 1b847a62d9b9b9ce rough 695d329a66214251
+3:54:41 PM
+tsc exit 0
+3:54:46 PM
+    [90m581|[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/faces.head.vince.test.ts[2m > [22mVince's rough head, as shipped (public/assets/men/vince-head.rough.glb)[2m > [22min the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it
+[31m[1mAssertionError[22m: expected -0.002463274823649165 to be greater than or equal to -0.0003[39m
+[36m [2m❯[22m tests/faces.head.vince.test.ts:[2m593:21[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/faces.head.vince.test.ts[2m > [22mVince's rough head, as shipped (public/assets/men/vince-head.rough.glb)[2m > [22mat every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead's B1718 (2), B1737 (1))
+[31m[1mAssertionError[22m: expected { …(11) } to deeply equal { …(11) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -7,11 +7,11 @@[39m
+[2m      "lowerTeeth": 0,[22m
+[2m      "upperTeeth": 0,[22m
+[2m    },[22m
+[2m    "0.2": {[22m
+[2m      "lowerTeeth": 0,[22m
+[32m-     "upperTeeth": 0,[39m
+[31m+     "upperTeeth": 2,[39m
+[2m    },[22m
+[2m    "0.3": {[22m
+[2m      "lowerTeeth": 0,[22m
+[2m      "upperTeeth": 0,[22m
+[2m    },[22m
+
+[36m [2m❯[22m tests/faces.head.vince.test.ts:[2m662:23[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/faces.head.vince.test.ts[2m > [22mVince's rough head, as shipped (public/assets/men/vince-head.rough.glb)[2m > [22mat every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's eye meets the head (lead's B3855 (2), in place of B1737 (2))
+[31m[1mAssertionError[22m: expected { '0.0': +0, '0.1': +0, …(9) } to deeply equal { '0.0': +0, '0.1': +0, …(9) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "0.0": 0,[22m
+[2m    "0.1": 0,[22m
+[2m    "0.2": 0,[22m
+[32m-   "0.3": 0,[39m
+[32m-   "0.4": 0,[39m
+[32m-   "0.5": 0,[39m
+[32m-   "0.6": 0,[39m
+[32m-   "0.7": 0,[39m
+[32m-   "0.8": 0,[39m
+[32m-   "0.9": 0,[39m
+[32m-   "1.0": 0,[39m
+[31m+   "0.3": 5,[39m
+[31m+   "0.4": 9,[39m
+[31m+   "0.5": 13,[39m
+[31m+   "0.6": 13,[39m
+[31m+   "0.7": 13,[39m
+[31m+   "0.8": 13,[39m
+[31m+   "0.9": 13,[39m
+[31m+   "1.0": 13,[39m
+[2m  }[22m
+
+[36m [2m❯[22m tests/faces.head.vince.test.ts:[2m716:20[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/scene.donnie.mouth-inside.test.ts[2m > [22mwhat fills Donnie's open mouth at his laugh's peak, from the seat in the close cell (640 x 480 at 13.3 degrees, his head upright in the picture)[2m > [22mrough: inside his upper row at his laugh's peak from the seat (the 4 columns at each end left out), no column is lit under 0.25 of the row's median by his three lamps, reckoned on the normals the file gives its points (B3067 (5), B3108 (ii): the slits between his teeth)
+[31m[1mAssertionError[22m: columns lit under 0.25 of the row's median: 338+3 351+3 363+4 371+4 378+2: expected 16 to be +0 // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 0[39m
+[31m+ 16[39m
+
+[36m [2m❯[22m tests/scene.donnie.mouth-inside.test.ts:[2m421:118[22m[39m
+
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/scene.men.holds.test.ts[2m > [22meach man's glass.json and the measures stand on his body files as they are[2m > [22mDonnie: lips.measured.json is what is read from his head and body files now
+[31m[1mAssertionError[22m: Donnie rough: expected { …(6) } to deeply equal { …(6) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -2,11 +2,11 @@[39m
+[2m    "eyesM": [[22m
+[2m      -0.0006,[22m
+[2m      -0.1116,[22m
+[2m      1.2486,[22m
+[2m    ],[22m
+[32m-   "head": "695d329a66214251ee7bea1022577c12644bd7ce55bb0608359d02f200631653",[39m
+[31m+   "head": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",[39m
+[2m    "lipsAtHomeM": [[22m
+[2m      -0.0006,[22m
+[2m      -0.1273,[22m
+[2m      1.1408,[22m
+[2m    ],[22m
+
+[36m [2m❯[22m tests/scene.men.holds.test.ts:[2m59:51[22m[39m
+    [90m 57|[39m       [35mfor[39m ([35mconst[39m [35mset[39m [35mof[39m [33mSETS[39m) {
+    [90m 58|[39m         [35mconst[39m now [33m=[39m [35mawait[39m [34mmeasureLips[39m(who[33m,[39m [35mset[39m[33m,[39m rows)[33m;[39m
+    [90m 59|[39m         expect(onDisk[who][set], `${who} ${set}`).toEqual(JSON.parse(J…
+    [90m   |[39m                                                   [31m^[39m
+    [90m 60|[39m         expect(now.head, `${who} ${set}: the head's sha256`).toBe(JSON…
+    [90m 61|[39m         [35mfor[39m ([35mconst[39m [name[33m,[39m a] [35mof[39m [33mObject[39m[33m.[39m[34mentries[39m(now[33m.[39msips)) {
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/13]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m3 failed[39m[22m[2m | [22m[1m[32m71 passed[39m[22m[90m (74)[39m
+[2m      Tests [22m [1m[31m13 failed[39m[22m[2m | [22m[1m[32m354 passed[39m[22m[2m | [22m[36m14 expected fail[39m[90m (381)[39m
+[2m   Start at [22m 22:54:47
+[2m   Duration [22m 306.09s[2m (transform 6.22s, setup 0ms, import 23.59s, tests 671.66s, environment 7ms)[22m
+
+JSON report written to /tmp/don/gate_donnie.json
+vitest exit 1
+3:59:53 PM
+GATEDONE wtJ 4afd7ee6e stray 0 4:02:39 PM
