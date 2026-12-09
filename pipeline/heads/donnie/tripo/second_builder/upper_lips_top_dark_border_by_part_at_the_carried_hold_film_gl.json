@@ -1,0 +1,6571 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/dark_over_lit_edge_by_part.py",
+ "toolSha256": "6a3c1dabef122aaefd11ba8ad683458835531ecfebf25ff231f42cb7d5ad54e1",
+ "says": "B4516 (3), B4546: the dark border on the top of the upper lip that sheet m342's reader names at the laugh, read by part on this builder's own still of the carried hold (jawOpen 0.60, mouthUpperUp 0.22; from the seat, 26.3, llvmpipe, 1600 x 900; the standing fitted pair). Not the light's still: his is the page's own laugh at tick 1260 on 1280 x 720, film db9ba1f1.",
+ "how": "Lum is 0.2126 R + 0.7152 G + 0.0722 B of the still's 8-bit px. The box is read as px_by_part_in_a_box.py reads one (x0 to x1 - 1,\ny0 to y1 - 1). In each px column of the box, going DOWN from the box's top, the column's edge is the first px whose Lum stands\n--rise or more over the px right above it: the px above is the edge's DARK px, the px itself its LIT px. For each of the two the\ntrace (trace_box.py's, of the same still) names what the page draws there: the draw and, for the draw `head`, the skin (parts 0 0 0)\nor the mouth's piece by number; with the head's own picture's colour there (the paint, no light), how far the triangle faces the\ncamera, how it leans up, its points at rest, and what stands next behind. Said in all: the columns that have an edge, the edges'\nrows, the medians of drawn Lum and of the paint's Lum on each side, the px by kind on each side, how many edges have both px on\none triangle, and the edge line's steps from column to column (how many columns step by 1 px, by 2 or more; the greatest).",
+ "still": {
+  "file": "k60F.film.hold.png",
+  "sha256": "da68f724c88f40d6be78db2051564ff186eab6f028d3cf2bf948e91a30dc8f75"
+ },
+ "trace": {
+  "file": "hold.tr.film.upper_lip_top.json",
+  "head": {
+   "file": "w7.n.film.glb",
+   "sha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+   "tier": "film"
+  },
+  "shapesLaid": {
+   "mouthSmileLeft": 0.75,
+   "mouthSmileRight": 0.75,
+   "cheekSquintLeft": 0.5,
+   "cheekSquintRight": 0.5,
+   "mouthLowerDownLeft": 0.4,
+   "mouthLowerDownRight": 0.4,
+   "browOuterUpLeft": 0.34,
+   "browOuterUpRight": 0.38,
+   "browInnerUp": 0.36,
+   "jawOpen": 0.6,
+   "mouthUpperUpLeft": 0.22,
+   "mouthUpperUpRight": 0.22,
+   "eyeBlinkLeft": 0.0101,
+   "eyeLookDownLeft": 0.057,
+   "eyeLookOutLeft": 0.4317,
+   "eyeBlinkRight": 0.0101,
+   "eyeLookDownRight": 0.057,
+   "eyeLookInRight": 0.5954
+  },
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.827,
+    1.26,
+    0
+   ],
+   "fovDeg": 26.3
+  }
+ },
+ "box": [
+  725,
+  512,
+  880,
+  545
+ ],
+ "riseLum": 60.0,
+ "columnsOfTheBox": 155,
+ "columnsWithAnEdge": 144,
+ "edgeRowsFromTo": [
+  518,
+  544
+ ],
+ "medianRise": 91.8,
+ "edgesWithBothPxOnOneTriangle": 101,
+ "theEdgeLinesStepsFromColumnToColumn": {
+  "pairsOfNeighbourColumns": 139,
+  "noStep": 108,
+  "by1Px": 25,
+  "by2PxOrMore": 6,
+  "greatest": 19
+ },
+ "theDarkPx": {
+  "pxByKind": {
+   "the mouth's piece 5": 3,
+   "the head's skin": 141
+  },
+  "medianDrawnLum": 20.2,
+  "medianPaintLum": 60.9,
+  "paintLumFromTo": [
+   53.0,
+   245.0
+  ],
+  "medianFacesTheCamera": 0.79,
+  "medianLeansUpDeg": -24.6,
+  "pxWithAChannelAt255": 0,
+  "triangles": 59
+ },
+ "theLitPx": {
+  "pxByKind": {
+   "the head's skin": 139,
+   "teeth_upper": 5
+  },
+  "medianDrawnLum": 122.9,
+  "medianPaintLum": 118.6,
+  "paintLumFromTo": [
+   64.4,
+   156.3
+  ],
+  "medianFacesTheCamera": 0.79,
+  "medianLeansUpDeg": -24.5,
+  "pxWithAChannelAt255": 1,
+  "triangles": 63
+ },
+ "edges": [
+  {
+   "column": 727,
+   "row": 541,
+   "rise": 79.5,
+   "dark": {
+    "px": [
+     727,
+     540
+    ],
+    "drawnLum": 32.1,
+    "kind": "the mouth's piece 5",
+    "triangle": "head 22268",
+    "paintLum": 245.0,
+    "facesTheCamera": 0.892,
+    "leansUpDeg": -13.6,
+    "faces": "front",
+    "placeAtRestMm": [
+     -35.7,
+     -91.4,
+     16.7
+    ],
+    "channelAt255": false,
+    "nextBehind": "the head's skin, 0.3 mm"
+   },
+   "lit": {
+    "px": [
+     727,
+     541
+    ],
+    "drawnLum": 111.6,
+    "kind": "the head's skin",
+    "triangle": "head 10157",
+    "paintLum": 152.5,
+    "facesTheCamera": 0.61,
+    "leansUpDeg": -34.5,
+    "faces": "front",
+    "placeAtRestMm": [
+     -42.1,
+     -92.6,
+     11.9
+    ],
+    "channelAt255": false,
+    "nextBehind": "the head's skin, 128.2 mm"
+   }
+  },
+  {
+   "column": 728,
+   "row": 526,
+   "rise": 65.1,
+   "dark": {
+    "px": [
+     728,
+     525
+    ],
+    "drawnLum": 47.3,
+    "kind": "the head's skin",
+    "triangle": "head 9792",
+    "paintLum": 72.3,
+    "facesTheCamera": 0.298,
+    "leansUpDeg": -43.8,
+    "faces": "front",
+    "placeAtRestMm": [
+     -31.9,
+     -84.2,
+     25.9
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 15.0 mm"
+   },
+   "lit": {
+    "px": [
+     728,
+     526
+    ],
+    "drawnLum": 112.4,
+    "kind": "the head's skin",
+    "triangle": "head 9791",
+    "paintLum": 156.3,
+    "facesTheCamera": 0.423,
+    "leansUpDeg": -15.6,
+    "faces": "front",
+    "placeAtRestMm": [
+     -32.2,
+     -85.3,
+     24.7
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 14.0 mm"
+   }
+  },
+  {
+   "column": 729,
+   "row": 543,
+   "rise": 80.3,
+   "dark": {
+    "px": [
+     729,
+     542
+    ],
+    "drawnLum": 73.5,
+    "kind": "the mouth's piece 5",
+    "triangle": "head 22270",
+    "paintLum": 245.0,
+    "facesTheCamera": 0.896,
+    "leansUpDeg": -15.6,
+    "faces": "front",
+    "placeAtRestMm": [
+     -36.1,
+     -91.6,
+     15.1
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 0.0 mm"
+   },
+   "lit": {
+    "px": [
+     729,
+     543
+    ],
+    "drawnLum": 153.8,
+    "kind": "the head's skin",
+    "triangle": "head 10167",
+    "paintLum": 149.4,
+    "facesTheCamera": 0.619,
+    "leansUpDeg": -0.8,
+    "faces": "front",
+    "placeAtRestMm": [
+     -40.9,
+     -93.9,
+     12.2
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.5 mm"
+   }
+  },
+  {
+   "column": 730,
+   "row": 525,
+   "rise": 62.1,
+   "dark": {
+    "px": [
+     730,
+     524
+    ],
+    "drawnLum": 35.8,
+    "kind": "the head's skin",
+    "triangle": "head 9789",
+    "paintLum": 58.8,
+    "facesTheCamera": 0.398,
+    "leansUpDeg": -43.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     -29.8,
+     -84.0,
+     27.1
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 17.2 mm"
+   },
+   "lit": {
+    "px": [
+     730,
+     525
+    ],
+    "drawnLum": 97.8,
+    "kind": "the head's skin",
+    "triangle": "head 9792",
+    "paintLum": 152.1,
+    "facesTheCamera": 0.299,
+    "leansUpDeg": -43.8,
+    "faces": "front",
+    "placeAtRestMm": [
+     -31.9,
+     -84.2,
+     25.9
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 15.8 mm"
+   }
+  },
+  {
+   "column": 731,
+   "row": 544,
+   "rise": 107.3,
+   "dark": {
+    "px": [
+     731,
+     543
+    ],
+    "drawnLum": 48.1,
+    "kind": "the mouth's piece 5",
+    "triangle": "head 22272",
+    "paintLum": 245.0,
+    "facesTheCamera": 0.114,
+    "leansUpDeg": 41.2,
+    "faces": "front",
+    "placeAtRestMm": [
+     -35.0,
+     -91.4,
+     16.3
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 0.5 mm"
+   },
+   "lit": {
+    "px": [
+     731,
+     544
+    ],
+    "drawnLum": 155.4,
+    "kind": "the head's skin",
+    "triangle": "head 10223",
+    "paintLum": 132.3,
+    "facesTheCamera": 0.921,
+    "leansUpDeg": -8.6,
+    "faces": "front",
+    "placeAtRestMm": [
+     -35.1,
+     -92.0,
+     17.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 11.1 mm"
+   }
+  },
+  {
+   "column": 733,
+   "row": 524,
+   "rise": 60.1,
+   "dark": {
+    "px": [
+     733,
+     523
+    ],
+    "drawnLum": 22.0,
+    "kind": "the head's skin",
+    "triangle": "head 9841",
+    "paintLum": 56.3,
+    "facesTheCamera": 0.44,
+    "leansUpDeg": -55.1,
+    "faces": "front",
+    "placeAtRestMm": [
+     -27.9,
+     -82.0,
+     30.0
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 22.0 mm"
+   },
+   "lit": {
+    "px": [
+     733,
+     524
+    ],
+    "drawnLum": 82.1,
+    "kind": "the head's skin",
+    "triangle": "head 9790",
+    "paintLum": 141.1,
+    "facesTheCamera": 0.263,
+    "leansUpDeg": -56.3,
+    "faces": "front",
+    "placeAtRestMm": [
+     -29.6,
+     -82.9,
+     28.4
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 20.4 mm"
+   }
+  },
+  {
+   "column": 735,
+   "row": 523,
+   "rise": 63.0,
+   "dark": {
+    "px": [
+     735,
+     522
+    ],
+    "drawnLum": 33.0,
+    "kind": "the head's skin",
+    "triangle": "head 9840",
+    "paintLum": 58.1,
+    "facesTheCamera": 0.359,
+    "leansUpDeg": -43.2,
+    "faces": "front",
+    "placeAtRestMm": [
+     -26.6,
+     -82.5,
+     29.9
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 25.0 mm"
+   },
+   "lit": {
+    "px": [
+     735,
+     523
+    ],
+    "drawnLum": 96.0,
+    "kind": "the head's skin",
+    "triangle": "head 9840",
+    "paintLum": 146.1,
+    "facesTheCamera": 0.359,
+    "leansUpDeg": -43.2,
+    "faces": "front",
+    "placeAtRestMm": [
+     -26.6,
+     -82.5,
+     29.9
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 23.6 mm"
+   }
+  },
+  {
+   "column": 736,
+   "row": 523,
+   "rise": 65.7,
+   "dark": {
+    "px": [
+     736,
+     522
+    ],
+    "drawnLum": 63.6,
+    "kind": "the head's skin",
+    "triangle": "head 9859",
+    "paintLum": 66.6,
+    "facesTheCamera": 0.385,
+    "leansUpDeg": -43.4,
+    "faces": "front",
+    "placeAtRestMm": [
+     -25.6,
+     -81.1,
+     31.6
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 25.7 mm"
+   },
+   "lit": {
+    "px": [
+     736,
+     523
+    ],
+    "drawnLum": 129.3,
+    "kind": "the head's skin",
+    "triangle": "head 9859",
+    "paintLum": 152.3,
+    "facesTheCamera": 0.384,
+    "leansUpDeg": -43.4,
+    "faces": "front",
+    "placeAtRestMm": [
+     -25.6,
+     -81.1,
+     31.6
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 16.4 mm"
+   }
+  },
+  {
+   "column": 737,
+   "row": 523,
+   "rise": 65.2,
+   "dark": {
+    "px": [
+     737,
+     522
+    ],
+    "drawnLum": 68.1,
+    "kind": "the head's skin",
+    "triangle": "head 9858",
+    "paintLum": 124.0,
+    "facesTheCamera": 0.362,
+    "leansUpDeg": -39.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     -24.4,
+     -81.8,
+     31.3
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 13.0 mm"
+   },
+   "lit": {
+    "px": [
+     737,
+     523
+    ],
+    "drawnLum": 133.3,
+    "kind": "the head's skin",
+    "triangle": "head 9858",
+    "paintLum": 151.5,
+    "facesTheCamera": 0.361,
+    "leansUpDeg": -39.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     -24.4,
+     -81.8,
+     31.3
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 11.2 mm"
+   }
+  },
+  {
+   "column": 738,
+   "row": 522,
+   "rise": 66.5,
+   "dark": {
+    "px": [
+     738,
+     521
+    ],
+    "drawnLum": 13.0,
+    "kind": "the head's skin",
+    "triangle": "head 9857",
+    "paintLum": 56.9,
+    "facesTheCamera": 0.463,
+    "leansUpDeg": -40.1,
+    "faces": "front",
+    "placeAtRestMm": [
+     -23.3,
+     -80.4,
+     33.0
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 15.0 mm"
+   },
+   "lit": {
+    "px": [
+     738,
+     522
+    ],
+    "drawnLum": 79.5,
+    "kind": "the head's skin",
+    "triangle": "head 9858",
+    "paintLum": 104.8,
+    "facesTheCamera": 0.362,
+    "leansUpDeg": -39.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     -24.4,
+     -81.8,
+     31.3
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 13.3 mm"
+   }
+  },
+  {
+   "column": 739,
+   "row": 522,
+   "rise": 105.8,
+   "dark": {
+    "px": [
+     739,
+     521
+    ],
+    "drawnLum": 20.8,
+    "kind": "the head's skin",
+    "triangle": "head 9857",
+    "paintLum": 58.9,
+    "facesTheCamera": 0.464,
+    "leansUpDeg": -40.1,
+    "faces": "front",
+    "placeAtRestMm": [
+     -23.3,
+     -80.4,
+     33.0
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 14.9 mm"
+   },
+   "lit": {
+    "px": [
+     739,
+     522
+    ],
+    "drawnLum": 126.6,
+    "kind": "the head's skin",
+    "triangle": "head 9857",
+    "paintLum": 144.4,
+    "facesTheCamera": 0.463,
+    "leansUpDeg": -40.1,
+    "faces": "front",
+    "placeAtRestMm": [
+     -23.3,
+     -80.4,
+     33.0
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 13.3 mm"
+   }
+  },
+  {
+   "column": 740,
+   "row": 522,
+   "rise": 123.0,
+   "dark": {
+    "px": [
+     740,
+     521
+    ],
+    "drawnLum": 21.3,
+    "kind": "the head's skin",
+    "triangle": "head 9856",
+    "paintLum": 54.8,
+    "facesTheCamera": 0.399,
+    "leansUpDeg": -30.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     -22.0,
+     -81.1,
+     32.9
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 12.4 mm"
+   },
+   "lit": {
+    "px": [
+     740,
+     522
+    ],
+    "drawnLum": 144.3,
+    "kind": "the head's skin",
+    "triangle": "head 9856",
+    "paintLum": 148.2,
+    "facesTheCamera": 0.399,
+    "leansUpDeg": -30.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     -22.0,
+     -81.1,
+     32.9
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 11.2 mm"
+   }
+  },
+  {
+   "column": 741,
+   "row": 522,
+   "rise": 126.5,
+   "dark": {
+    "px": [
+     741,
+     521
+    ],
+    "drawnLum": 27.3,
+    "kind": "the head's skin",
+    "triangle": "head 10119",
+    "paintLum": 54.8,
+    "facesTheCamera": 0.553,
+    "leansUpDeg": -29.8,
+    "faces": "front",
+    "placeAtRestMm": [
+     -21.0,
+     -79.6,
+     34.4
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 12.6 mm"
+   },
+   "lit": {
+    "px": [
+     741,
+     522
+    ],
+    "drawnLum": 153.8,
+    "kind": "the head's skin",
+    "triangle": "head 9856",
+    "paintLum": 142.9,
+    "facesTheCamera": 0.399,
+    "leansUpDeg": -30.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     -22.0,
+     -81.1,
+     32.9
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 11.3 mm"
+   }
+  },
+  {
+   "column": 742,
+   "row": 522,
+   "rise": 123.3,
+   "dark": {
+    "px": [
+     742,
+     521
+    ],
+    "drawnLum": 60.0,
+    "kind": "the head's skin",
+    "triangle": "head 10119",
+    "paintLum": 56.2,
+    "facesTheCamera": 0.554,
+    "leansUpDeg": -29.8,
+    "faces": "front",
+    "placeAtRestMm": [
+     -21.0,
+     -79.6,
+     34.4
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 12.3 mm"
+   },
+   "lit": {
+    "px": [
+     742,
+     522
+    ],
+    "drawnLum": 183.3,
+    "kind": "the head's skin",
+    "triangle": "head 10119",
+    "paintLum": 150.4,
+    "facesTheCamera": 0.553,
+    "leansUpDeg": -29.8,
+    "faces": "front",
+    "placeAtRestMm": [
+     -21.0,
+     -79.6,
+     34.4
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 11.2 mm"
+   }
+  },
+  {
+   "column": 743,
+   "row": 521,
+   "rise": 98.1,
+   "dark": {
+    "px": [
+     743,
+     520
+    ],
+    "drawnLum": 11.7,
+    "kind": "the head's skin",
+    "triangle": "head 10118",
+    "paintLum": 54.9,
+    "facesTheCamera": 0.475,
+    "leansUpDeg": -25.2,
+    "faces": "front",
+    "placeAtRestMm": [
+     -19.9,
+     -80.3,
+     34.2
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 12.9 mm"
+   },
+   "lit": {
+    "px": [
+     743,
+     521
+    ],
+    "drawnLum": 109.8,
+    "kind": "the head's skin",
+    "triangle": "head 10118",
+    "paintLum": 94.5,
+    "facesTheCamera": 0.475,
+    "leansUpDeg": -25.2,
+    "faces": "front",
+    "placeAtRestMm": [
+     -19.9,
+     -80.3,
+     34.2
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 12.1 mm"
+   }
+  },
+  {
+   "column": 744,
+   "row": 521,
+   "rise": 134.1,
+   "dark": {
+    "px": [
+     744,
+     520
+    ],
+    "drawnLum": 24.6,
+    "kind": "the head's skin",
+    "triangle": "head 9903",
+    "paintLum": 58.7,
+    "facesTheCamera": 0.538,
+    "leansUpDeg": -24.5,
+    "faces": "front",
+    "placeAtRestMm": [
+     -18.8,
+     -78.9,
+     35.7
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 11.9 mm"
+   },
+   "lit": {
+    "px": [
+     744,
+     521
+    ],
+    "drawnLum": 158.8,
+    "kind": "the head's skin",
+    "triangle": "head 10118",
+    "paintLum": 121.4,
+    "facesTheCamera": 0.475,
+    "leansUpDeg": -25.2,
+    "faces": "front",
+    "placeAtRestMm": [
+     -19.9,
+     -80.3,
+     34.2
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 11.1 mm"
+   }
+  },
+  {
+   "column": 745,
+   "row": 521,
+   "rise": 130.7,
+   "dark": {
+    "px": [
+     745,
+     520
+    ],
+    "drawnLum": 40.8,
+    "kind": "the head's skin",
+    "triangle": "head 9903",
+    "paintLum": 63.6,
+    "facesTheCamera": 0.539,
+    "leansUpDeg": -24.5,
+    "faces": "front",
+    "placeAtRestMm": [
+     -18.8,
+     -78.9,
+     35.7
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 11.6 mm"
+   },
+   "lit": {
+    "px": [
+     745,
+     521
+    ],
+    "drawnLum": 171.6,
+    "kind": "the head's skin",
+    "triangle": "head 9903",
+    "paintLum": 145.6,
+    "facesTheCamera": 0.539,
+    "leansUpDeg": -24.5,
+    "faces": "front",
+    "placeAtRestMm": [
+     -18.8,
+     -78.9,
+     35.7
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 10.8 mm"
+   }
+  },
+  {
+   "column": 746,
+   "row": 521,
+   "rise": 114.4,
+   "dark": {
+    "px": [
+     746,
+     520
+    ],
+    "drawnLum": 61.7,
+    "kind": "the head's skin",
+    "triangle": "head 9902",
+    "paintLum": 68.8,
+    "facesTheCamera": 0.542,
+    "leansUpDeg": -24.8,
+    "faces": "front",
+    "placeAtRestMm": [
+     -17.5,
+     -79.8,
+     35.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 11.9 mm"
+   },
+   "lit": {
+    "px": [
+     746,
+     521
+    ],
+    "drawnLum": 176.1,
+    "kind": "the head's skin",
+    "triangle": "head 9902",
+    "paintLum": 149.6,
+    "facesTheCamera": 0.541,
+    "leansUpDeg": -24.8,
+    "faces": "front",
+    "placeAtRestMm": [
+     -17.5,
+     -79.8,
+     35.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 11.1 mm"
+   }
+  },
+  {
+   "column": 747,
+   "row": 520,
+   "rise": 65.8,
+   "dark": {
+    "px": [
+     747,
+     519
+    ],
+    "drawnLum": 8.4,
+    "kind": "the head's skin",
+    "triangle": "head 9902",
+    "paintLum": 57.9,
+    "facesTheCamera": 0.542,
+    "leansUpDeg": -24.8,
+    "faces": "front",
+    "placeAtRestMm": [
+     -17.5,
+     -79.8,
+     35.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 12.5 mm"
+   },
+   "lit": {
+    "px": [
+     747,
+     520
+    ],
+    "drawnLum": 74.2,
+    "kind": "the head's skin",
+    "triangle": "head 9902",
+    "paintLum": 64.4,
+    "facesTheCamera": 0.542,
+    "leansUpDeg": -24.8,
+    "faces": "front",
+    "placeAtRestMm": [
+     -17.5,
+     -79.8,
+     35.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 11.9 mm"
+   }
+  },
+  {
+   "column": 748,
+   "row": 520,
+   "rise": 64.8,
+   "dark": {
+    "px": [
+     748,
+     519
+    ],
+    "drawnLum": 8.2,
+    "kind": "the head's skin",
+    "triangle": "head 10105",
+    "paintLum": 58.0,
+    "facesTheCamera": 0.548,
+    "leansUpDeg": -24.8,
+    "faces": "front",
+    "placeAtRestMm": [
+     -16.1,
+     -78.7,
+     36.8
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 11.6 mm"
+   },
+   "lit": {
+    "px": [
+     748,
+     520
+    ],
+    "drawnLum": 73.0,
+    "kind": "the head's skin",
+    "triangle": "head 10105",
+    "paintLum": 75.9,
+    "facesTheCamera": 0.548,
+    "leansUpDeg": -24.8,
+    "faces": "front",
+    "placeAtRestMm": [
+     -16.1,
+     -78.7,
+     36.8
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 10.9 mm"
+   }
+  },
+  {
+   "column": 749,
+   "row": 521,
+   "rise": 111.2,
+   "dark": {
+    "px": [
+     749,
+     520
+    ],
+    "drawnLum": 67.4,
+    "kind": "the head's skin",
+    "triangle": "head 10105",
+    "paintLum": 72.6,
+    "facesTheCamera": 0.548,
+    "leansUpDeg": -24.8,
+    "faces": "front",
+    "placeAtRestMm": [
+     -16.1,
+     -78.7,
+     36.8
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 10.5 mm"
+   },
+   "lit": {
+    "px": [
+     749,
+     521
+    ],
+    "drawnLum": 178.6,
+    "kind": "the head's skin",
+    "triangle": "head 10104",
+    "paintLum": 150.3,
+    "facesTheCamera": 0.57,
+    "leansUpDeg": -28.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     -14.9,
+     -79.6,
+     36.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 9.8 mm"
+   }
+  },
+  {
+   "column": 750,
+   "row": 520,
+   "rise": 63.6,
+   "dark": {
+    "px": [
+     750,
+     519
+    ],
+    "drawnLum": 7.8,
+    "kind": "the head's skin",
+    "triangle": "head 10104",
+    "paintLum": 58.0,
+    "facesTheCamera": 0.571,
+    "leansUpDeg": -28.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     -14.9,
+     -79.6,
+     36.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 11.1 mm"
+   },
+   "lit": {
+    "px": [
+     750,
+     520
+    ],
+    "drawnLum": 71.4,
+    "kind": "the head's skin",
+    "triangle": "head 10104",
+    "paintLum": 87.5,
+    "facesTheCamera": 0.57,
+    "leansUpDeg": -28.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     -14.9,
+     -79.6,
+     36.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 10.4 mm"
+   }
+  },
+  {
+   "column": 751,
+   "row": 520,
+   "rise": 69.5,
+   "dark": {
+    "px": [
+     751,
+     519
+    ],
+    "drawnLum": 8.4,
+    "kind": "the head's skin",
+    "triangle": "head 10104",
+    "paintLum": 58.5,
+    "facesTheCamera": 0.571,
+    "leansUpDeg": -28.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     -14.9,
+     -79.6,
+     36.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 11.2 mm"
+   },
+   "lit": {
+    "px": [
+     751,
+     520
+    ],
+    "drawnLum": 77.9,
+    "kind": "the head's skin",
+    "triangle": "head 10104",
+    "paintLum": 90.9,
+    "facesTheCamera": 0.571,
+    "leansUpDeg": -28.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     -14.9,
+     -79.6,
+     36.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 10.5 mm"
+   }
+  },
+  {
+   "column": 752,
+   "row": 520,
+   "rise": 74.9,
+   "dark": {
+    "px": [
+     752,
+     519
+    ],
+    "drawnLum": 9.5,
+    "kind": "the head's skin",
+    "triangle": "head 9914",
+    "paintLum": 57.4,
+    "facesTheCamera": 0.685,
+    "leansUpDeg": -27.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     -13.3,
+     -79.4,
+     37.0
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 11.2 mm"
+   },
+   "lit": {
+    "px": [
+     752,
+     520
+    ],
+    "drawnLum": 84.4,
+    "kind": "the head's skin",
+    "triangle": "head 10104",
+    "paintLum": 114.7,
+    "facesTheCamera": 0.571,
+    "leansUpDeg": -28.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     -14.9,
+     -79.6,
+     36.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 10.6 mm"
+   }
+  },
+  {
+   "column": 753,
+   "row": 520,
+   "rise": 82.7,
+   "dark": {
+    "px": [
+     753,
+     519
+    ],
+    "drawnLum": 10.0,
+    "kind": "the head's skin",
+    "triangle": "head 9914",
+    "paintLum": 56.1,
+    "facesTheCamera": 0.686,
+    "leansUpDeg": -27.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     -13.3,
+     -79.4,
+     37.0
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 10.6 mm"
+   },
+   "lit": {
+    "px": [
+     753,
+     520
+    ],
+    "drawnLum": 92.7,
+    "kind": "the head's skin",
+    "triangle": "head 9914",
+    "paintLum": 78.9,
+    "facesTheCamera": 0.685,
+    "leansUpDeg": -27.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     -13.3,
+     -79.4,
+     37.0
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 10.1 mm"
+   }
+  },
+  {
+   "column": 754,
+   "row": 520,
+   "rise": 88.1,
+   "dark": {
+    "px": [
+     754,
+     519
+    ],
+    "drawnLum": 11.2,
+    "kind": "the head's skin",
+    "triangle": "head 9915",
+    "paintLum": 60.0,
+    "facesTheCamera": 0.668,
+    "leansUpDeg": -29.2,
+    "faces": "front",
+    "placeAtRestMm": [
+     -12.8,
+     -78.4,
+     37.9
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 9.9 mm"
+   },
+   "lit": {
+    "px": [
+     754,
+     520
+    ],
+    "drawnLum": 99.3,
+    "kind": "the head's skin",
+    "triangle": "head 9914",
+    "paintLum": 92.1,
+    "facesTheCamera": 0.686,
+    "leansUpDeg": -27.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     -13.3,
+     -79.4,
+     37.0
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 9.4 mm"
+   }
+  },
+  {
+   "column": 755,
+   "row": 520,
+   "rise": 85.4,
+   "dark": {
+    "px": [
+     755,
+     519
+    ],
+    "drawnLum": 11.7,
+    "kind": "the head's skin",
+    "triangle": "head 9915",
+    "paintLum": 57.7,
+    "facesTheCamera": 0.668,
+    "leansUpDeg": -29.2,
+    "faces": "front",
+    "placeAtRestMm": [
+     -12.8,
+     -78.4,
+     37.9
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 9.7 mm"
+   },
+   "lit": {
+    "px": [
+     755,
+     520
+    ],
+    "drawnLum": 97.1,
+    "kind": "the head's skin",
+    "triangle": "head 9914",
+    "paintLum": 104.7,
+    "facesTheCamera": 0.686,
+    "leansUpDeg": -27.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     -13.3,
+     -79.4,
+     37.0
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 9.1 mm"
+   }
+  },
+  {
+   "column": 756,
+   "row": 520,
+   "rise": 68.6,
+   "dark": {
+    "px": [
+     756,
+     519
+    ],
+    "drawnLum": 12.4,
+    "kind": "the head's skin",
+    "triangle": "head 9915",
+    "paintLum": 60.4,
+    "facesTheCamera": 0.668,
+    "leansUpDeg": -29.2,
+    "faces": "front",
+    "placeAtRestMm": [
+     -12.8,
+     -78.4,
+     37.9
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 9.7 mm"
+   },
+   "lit": {
+    "px": [
+     756,
+     520
+    ],
+    "drawnLum": 81.0,
+    "kind": "the head's skin",
+    "triangle": "head 9915",
+    "paintLum": 100.3,
+    "facesTheCamera": 0.668,
+    "leansUpDeg": -29.2,
+    "faces": "front",
+    "placeAtRestMm": [
+     -12.8,
+     -78.4,
+     37.9
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 9.1 mm"
+   }
+  },
+  {
+   "column": 757,
+   "row": 521,
+   "rise": 113.9,
+   "dark": {
+    "px": [
+     757,
+     520
+    ],
+    "drawnLum": 43.3,
+    "kind": "the head's skin",
+    "triangle": "head 10247",
+    "paintLum": 62.5,
+    "facesTheCamera": 0.511,
+    "leansUpDeg": -28.7,
+    "faces": "front",
+    "placeAtRestMm": [
+     -10.9,
+     -79.5,
+     37.6
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 9.3 mm"
+   },
+   "lit": {
+    "px": [
+     757,
+     521
+    ],
+    "drawnLum": 157.1,
+    "kind": "the head's skin",
+    "triangle": "head 10247",
+    "paintLum": 150.3,
+    "facesTheCamera": 0.511,
+    "leansUpDeg": -28.7,
+    "faces": "front",
+    "placeAtRestMm": [
+     -10.9,
+     -79.5,
+     37.6
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 8.6 mm"
+   }
+  },
+  {
+   "column": 758,
+   "row": 521,
+   "rise": 108.7,
+   "dark": {
+    "px": [
+     758,
+     520
+    ],
+    "drawnLum": 15.9,
+    "kind": "the head's skin",
+    "triangle": "head 10248",
+    "paintLum": 58.9,
+    "facesTheCamera": 0.84,
+    "leansUpDeg": -9.7,
+    "faces": "front",
+    "placeAtRestMm": [
+     -10.2,
+     -78.6,
+     38.3
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 9.7 mm"
+   },
+   "lit": {
+    "px": [
+     758,
+     521
+    ],
+    "drawnLum": 124.6,
+    "kind": "the head's skin",
+    "triangle": "head 10247",
+    "paintLum": 147.4,
+    "facesTheCamera": 0.512,
+    "leansUpDeg": -28.7,
+    "faces": "front",
+    "placeAtRestMm": [
+     -10.9,
+     -79.5,
+     37.6
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 8.9 mm"
+   }
+  },
+  {
+   "column": 759,
+   "row": 521,
+   "rise": 66.0,
+   "dark": {
+    "px": [
+     759,
+     520
+    ],
+    "drawnLum": 12.7,
+    "kind": "the head's skin",
+    "triangle": "head 10248",
+    "paintLum": 53.5,
+    "facesTheCamera": 0.84,
+    "leansUpDeg": -9.7,
+    "faces": "front",
+    "placeAtRestMm": [
+     -10.2,
+     -78.6,
+     38.3
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 9.8 mm"
+   },
+   "lit": {
+    "px": [
+     759,
+     521
+    ],
+    "drawnLum": 78.6,
+    "kind": "the head's skin",
+    "triangle": "head 10248",
+    "paintLum": 99.8,
+    "facesTheCamera": 0.84,
+    "leansUpDeg": -9.7,
+    "faces": "front",
+    "placeAtRestMm": [
+     -10.2,
+     -78.6,
+     38.3
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 9.4 mm"
+   }
+  },
+  {
+   "column": 760,
+   "row": 522,
+   "rise": 96.2,
+   "dark": {
+    "px": [
+     760,
+     521
+    ],
+    "drawnLum": 73.6,
+    "kind": "the head's skin",
+    "triangle": "head 10248",
+    "paintLum": 99.4,
+    "facesTheCamera": 0.84,
+    "leansUpDeg": -9.7,
+    "faces": "front",
+    "placeAtRestMm": [
+     -10.2,
+     -78.6,
+     38.3
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 9.5 mm"
+   },
+   "lit": {
+    "px": [
+     760,
+     522
+    ],
+    "drawnLum": 169.8,
+    "kind": "the head's skin",
+    "triangle": "head 10248",
+    "paintLum": 144.6,
+    "facesTheCamera": 0.84,
+    "leansUpDeg": -9.7,
+    "faces": "front",
+    "placeAtRestMm": [
+     -10.2,
+     -78.6,
+     38.3
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 9.2 mm"
+   }
+  },
+  {
+   "column": 761,
+   "row": 521,
+   "rise": 67.5,
+   "dark": {
+    "px": [
+     761,
+     520
+    ],
+    "drawnLum": 14.0,
+    "kind": "the head's skin",
+    "triangle": "head 10248",
+    "paintLum": 61.9,
+    "facesTheCamera": 0.84,
+    "leansUpDeg": -9.7,
+    "faces": "front",
+    "placeAtRestMm": [
+     -10.2,
+     -78.6,
+     38.3
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 9.3 mm"
+   },
+   "lit": {
+    "px": [
+     761,
+     521
+    ],
+    "drawnLum": 81.6,
+    "kind": "the head's skin",
+    "triangle": "head 10248",
+    "paintLum": 81.6,
+    "facesTheCamera": 0.84,
+    "leansUpDeg": -9.7,
+    "faces": "front",
+    "placeAtRestMm": [
+     -10.2,
+     -78.6,
+     38.3
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 9.1 mm"
+   }
+  },
+  {
+   "column": 762,
+   "row": 521,
+   "rise": 77.7,
+   "dark": {
+    "px": [
+     762,
+     520
+    ],
+    "drawnLum": 14.2,
+    "kind": "the head's skin",
+    "triangle": "head 10233",
+    "paintLum": 58.9,
+    "facesTheCamera": 0.897,
+    "leansUpDeg": -8.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     -8.4,
+     -79.7,
+     38.0
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 8.8 mm"
+   },
+   "lit": {
+    "px": [
+     762,
+     521
+    ],
+    "drawnLum": 92.0,
+    "kind": "the head's skin",
+    "triangle": "head 10233",
+    "paintLum": 82.0,
+    "facesTheCamera": 0.897,
+    "leansUpDeg": -8.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     -8.4,
+     -79.7,
+     38.0
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 8.7 mm"
+   }
+  },
+  {
+   "column": 763,
+   "row": 521,
+   "rise": 85.4,
+   "dark": {
+    "px": [
+     763,
+     520
+    ],
+    "drawnLum": 15.7,
+    "kind": "the head's skin",
+    "triangle": "head 10233",
+    "paintLum": 58.9,
+    "facesTheCamera": 0.898,
+    "leansUpDeg": -8.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     -8.4,
+     -79.7,
+     38.0
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 8.4 mm"
+   },
+   "lit": {
+    "px": [
+     763,
+     521
+    ],
+    "drawnLum": 101.0,
+    "kind": "the head's skin",
+    "triangle": "head 10233",
+    "paintLum": 114.4,
+    "facesTheCamera": 0.898,
+    "leansUpDeg": -8.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     -8.4,
+     -79.7,
+     38.0
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 8.2 mm"
+   }
+  },
+  {
+   "column": 764,
+   "row": 521,
+   "rise": 86.4,
+   "dark": {
+    "px": [
+     764,
+     520
+    ],
+    "drawnLum": 18.1,
+    "kind": "the head's skin",
+    "triangle": "head 10234",
+    "paintLum": 58.9,
+    "facesTheCamera": 0.858,
+    "leansUpDeg": -12.7,
+    "faces": "front",
+    "placeAtRestMm": [
+     -7.5,
+     -78.7,
+     38.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 8.3 mm"
+   },
+   "lit": {
+    "px": [
+     764,
+     521
+    ],
+    "drawnLum": 104.5,
+    "kind": "the head's skin",
+    "triangle": "head 10233",
+    "paintLum": 115.4,
+    "facesTheCamera": 0.898,
+    "leansUpDeg": -8.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     -8.4,
+     -79.7,
+     38.0
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 8.1 mm"
+   }
+  },
+  {
+   "column": 765,
+   "row": 521,
+   "rise": 88.8,
+   "dark": {
+    "px": [
+     765,
+     520
+    ],
+    "drawnLum": 20.6,
+    "kind": "the head's skin",
+    "triangle": "head 10234",
+    "paintLum": 54.2,
+    "facesTheCamera": 0.858,
+    "leansUpDeg": -12.7,
+    "faces": "front",
+    "placeAtRestMm": [
+     -7.5,
+     -78.7,
+     38.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 8.3 mm"
+   },
+   "lit": {
+    "px": [
+     765,
+     521
+    ],
+    "drawnLum": 109.4,
+    "kind": "the head's skin",
+    "triangle": "head 10234",
+    "paintLum": 117.1,
+    "facesTheCamera": 0.858,
+    "leansUpDeg": -12.7,
+    "faces": "front",
+    "placeAtRestMm": [
+     -7.5,
+     -78.7,
+     38.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 8.0 mm"
+   }
+  },
+  {
+   "column": 766,
+   "row": 521,
+   "rise": 96.2,
+   "dark": {
+    "px": [
+     766,
+     520
+    ],
+    "drawnLum": 18.0,
+    "kind": "the head's skin",
+    "triangle": "head 10234",
+    "paintLum": 54.2,
+    "facesTheCamera": 0.858,
+    "leansUpDeg": -12.7,
+    "faces": "front",
+    "placeAtRestMm": [
+     -7.5,
+     -78.7,
+     38.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 8.2 mm"
+   },
+   "lit": {
+    "px": [
+     766,
+     521
+    ],
+    "drawnLum": 114.3,
+    "kind": "the head's skin",
+    "triangle": "head 10234",
+    "paintLum": 105.9,
+    "facesTheCamera": 0.858,
+    "leansUpDeg": -12.7,
+    "faces": "front",
+    "placeAtRestMm": [
+     -7.5,
+     -78.7,
+     38.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 7.9 mm"
+   }
+  },
+  {
+   "column": 767,
+   "row": 521,
+   "rise": 101.8,
+   "dark": {
+    "px": [
+     767,
+     520
+    ],
+    "drawnLum": 16.1,
+    "kind": "the head's skin",
+    "triangle": "head 9954",
+    "paintLum": 62.7,
+    "facesTheCamera": 0.907,
+    "leansUpDeg": -12.8,
+    "faces": "front",
+    "placeAtRestMm": [
+     -5.4,
+     -80.0,
+     38.2
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 8.0 mm"
+   },
+   "lit": {
+    "px": [
+     767,
+     521
+    ],
+    "drawnLum": 117.9,
+    "kind": "the head's skin",
+    "triangle": "head 10234",
+    "paintLum": 110.9,
+    "facesTheCamera": 0.858,
+    "leansUpDeg": -12.7,
+    "faces": "front",
+    "placeAtRestMm": [
+     -7.5,
+     -78.7,
+     38.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 7.8 mm"
+   }
+  },
+  {
+   "column": 768,
+   "row": 521,
+   "rise": 100.1,
+   "dark": {
+    "px": [
+     768,
+     520
+    ],
+    "drawnLum": 15.9,
+    "kind": "the head's skin",
+    "triangle": "head 9954",
+    "paintLum": 56.3,
+    "facesTheCamera": 0.907,
+    "leansUpDeg": -12.8,
+    "faces": "front",
+    "placeAtRestMm": [
+     -5.4,
+     -80.0,
+     38.2
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 7.7 mm"
+   },
+   "lit": {
+    "px": [
+     768,
+     521
+    ],
+    "drawnLum": 116.0,
+    "kind": "the head's skin",
+    "triangle": "head 9954",
+    "paintLum": 118.6,
+    "facesTheCamera": 0.907,
+    "leansUpDeg": -12.8,
+    "faces": "front",
+    "placeAtRestMm": [
+     -5.4,
+     -80.0,
+     38.2
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 7.5 mm"
+   }
+  },
+  {
+   "column": 769,
+   "row": 521,
+   "rise": 99.6,
+   "dark": {
+    "px": [
+     769,
+     520
+    ],
+    "drawnLum": 14.7,
+    "kind": "the head's skin",
+    "triangle": "head 9955",
+    "paintLum": 59.7,
+    "facesTheCamera": 0.993,
+    "leansUpDeg": 8.4,
+    "faces": "front",
+    "placeAtRestMm": [
+     -4.2,
+     -79.2,
+     38.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 7.5 mm"
+   },
+   "lit": {
+    "px": [
+     769,
+     521
+    ],
+    "drawnLum": 114.3,
+    "kind": "the head's skin",
+    "triangle": "head 9954",
+    "paintLum": 97.4,
+    "facesTheCamera": 0.907,
+    "leansUpDeg": -12.8,
+    "faces": "front",
+    "placeAtRestMm": [
+     -5.4,
+     -80.0,
+     38.2
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 7.2 mm"
+   }
+  },
+  {
+   "column": 770,
+   "row": 521,
+   "rise": 91.2,
+   "dark": {
+    "px": [
+     770,
+     520
+    ],
+    "drawnLum": 16.4,
+    "kind": "the head's skin",
+    "triangle": "head 9955",
+    "paintLum": 57.7,
+    "facesTheCamera": 0.993,
+    "leansUpDeg": 8.4,
+    "faces": "front",
+    "placeAtRestMm": [
+     -4.2,
+     -79.2,
+     38.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 7.0 mm"
+   },
+   "lit": {
+    "px": [
+     770,
+     521
+    ],
+    "drawnLum": 107.6,
+    "kind": "the head's skin",
+    "triangle": "head 9954",
+    "paintLum": 107.4,
+    "facesTheCamera": 0.907,
+    "leansUpDeg": -12.8,
+    "faces": "front",
+    "placeAtRestMm": [
+     -5.4,
+     -80.0,
+     38.2
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 7.0 mm"
+   }
+  },
+  {
+   "column": 771,
+   "row": 521,
+   "rise": 95.4,
+   "dark": {
+    "px": [
+     771,
+     520
+    ],
+    "drawnLum": 22.5,
+    "kind": "the head's skin",
+    "triangle": "head 9955",
+    "paintLum": 61.1,
+    "facesTheCamera": 0.993,
+    "leansUpDeg": 8.4,
+    "faces": "front",
+    "placeAtRestMm": [
+     -4.2,
+     -79.2,
+     38.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.8 mm"
+   },
+   "lit": {
+    "px": [
+     771,
+     521
+    ],
+    "drawnLum": 117.9,
+    "kind": "the head's skin",
+    "triangle": "head 9955",
+    "paintLum": 108.5,
+    "facesTheCamera": 0.993,
+    "leansUpDeg": 8.4,
+    "faces": "front",
+    "placeAtRestMm": [
+     -4.2,
+     -79.2,
+     38.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.9 mm"
+   }
+  },
+  {
+   "column": 772,
+   "row": 521,
+   "rise": 107.4,
+   "dark": {
+    "px": [
+     772,
+     520
+    ],
+    "drawnLum": 38.0,
+    "kind": "the head's skin",
+    "triangle": "head 9955",
+    "paintLum": 84.3,
+    "facesTheCamera": 0.993,
+    "leansUpDeg": 8.4,
+    "faces": "front",
+    "placeAtRestMm": [
+     -4.2,
+     -79.2,
+     38.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.7 mm"
+   },
+   "lit": {
+    "px": [
+     772,
+     521
+    ],
+    "drawnLum": 145.3,
+    "kind": "the head's skin",
+    "triangle": "head 9955",
+    "paintLum": 118.9,
+    "facesTheCamera": 0.993,
+    "leansUpDeg": 8.4,
+    "faces": "front",
+    "placeAtRestMm": [
+     -4.2,
+     -79.2,
+     38.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.7 mm"
+   }
+  },
+  {
+   "column": 773,
+   "row": 521,
+   "rise": 104.9,
+   "dark": {
+    "px": [
+     773,
+     520
+    ],
+    "drawnLum": 68.1,
+    "kind": "the head's skin",
+    "triangle": "head 9955",
+    "paintLum": 87.0,
+    "facesTheCamera": 0.993,
+    "leansUpDeg": 8.4,
+    "faces": "front",
+    "placeAtRestMm": [
+     -4.2,
+     -79.2,
+     38.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.5 mm"
+   },
+   "lit": {
+    "px": [
+     773,
+     521
+    ],
+    "drawnLum": 173.1,
+    "kind": "the head's skin",
+    "triangle": "head 9955",
+    "paintLum": 146.4,
+    "facesTheCamera": 0.993,
+    "leansUpDeg": 8.4,
+    "faces": "front",
+    "placeAtRestMm": [
+     -4.2,
+     -79.2,
+     38.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.5 mm"
+   }
+  },
+  {
+   "column": 774,
+   "row": 520,
+   "rise": 62.0,
+   "dark": {
+    "px": [
+     774,
+     519
+    ],
+    "drawnLum": 42.8,
+    "kind": "the head's skin",
+    "triangle": "head 9955",
+    "paintLum": 58.6,
+    "facesTheCamera": 0.993,
+    "leansUpDeg": 8.4,
+    "faces": "front",
+    "placeAtRestMm": [
+     -4.2,
+     -79.2,
+     38.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.3 mm"
+   },
+   "lit": {
+    "px": [
+     774,
+     520
+    ],
+    "drawnLum": 104.8,
+    "kind": "the head's skin",
+    "triangle": "head 9955",
+    "paintLum": 99.7,
+    "facesTheCamera": 0.993,
+    "leansUpDeg": 8.4,
+    "faces": "front",
+    "placeAtRestMm": [
+     -4.2,
+     -79.2,
+     38.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.3 mm"
+   }
+  },
+  {
+   "column": 775,
+   "row": 520,
+   "rise": 76.0,
+   "dark": {
+    "px": [
+     775,
+     519
+    ],
+    "drawnLum": 71.6,
+    "kind": "the head's skin",
+    "triangle": "head 9971",
+    "paintLum": 61.9,
+    "facesTheCamera": 0.945,
+    "leansUpDeg": 20.3,
+    "faces": "front",
+    "placeAtRestMm": [
+     -1.1,
+     -79.4,
+     37.9
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.2 mm"
+   },
+   "lit": {
+    "px": [
+     775,
+     520
+    ],
+    "drawnLum": 147.7,
+    "kind": "the head's skin",
+    "triangle": "head 9970",
+    "paintLum": 119.3,
+    "facesTheCamera": 0.981,
+    "leansUpDeg": 7.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     -2.1,
+     -80.5,
+     38.1
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.2 mm"
+   }
+  },
+  {
+   "column": 776,
+   "row": 520,
+   "rise": 83.7,
+   "dark": {
+    "px": [
+     776,
+     519
+    ],
+    "drawnLum": 94.8,
+    "kind": "the head's skin",
+    "triangle": "head 9971",
+    "paintLum": 88.1,
+    "facesTheCamera": 0.945,
+    "leansUpDeg": 20.3,
+    "faces": "front",
+    "placeAtRestMm": [
+     -1.1,
+     -79.4,
+     37.9
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.9 mm"
+   },
+   "lit": {
+    "px": [
+     776,
+     520
+    ],
+    "drawnLum": 178.6,
+    "kind": "the head's skin",
+    "triangle": "head 9971",
+    "paintLum": 138.7,
+    "facesTheCamera": 0.945,
+    "leansUpDeg": 20.3,
+    "faces": "front",
+    "placeAtRestMm": [
+     -1.1,
+     -79.4,
+     37.9
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.1 mm"
+   }
+  },
+  {
+   "column": 777,
+   "row": 519,
+   "rise": 76.2,
+   "dark": {
+    "px": [
+     777,
+     518
+    ],
+    "drawnLum": 55.3,
+    "kind": "the head's skin",
+    "triangle": "head 9990",
+    "paintLum": 62.0,
+    "facesTheCamera": 0.99,
+    "leansUpDeg": -5.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     -2.4,
+     -76.8,
+     38.2
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.8 mm"
+   },
+   "lit": {
+    "px": [
+     777,
+     519
+    ],
+    "drawnLum": 131.5,
+    "kind": "the head's skin",
+    "triangle": "head 9971",
+    "paintLum": 104.3,
+    "facesTheCamera": 0.945,
+    "leansUpDeg": 20.3,
+    "faces": "front",
+    "placeAtRestMm": [
+     -1.1,
+     -79.4,
+     37.9
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.7 mm"
+   }
+  },
+  {
+   "column": 778,
+   "row": 519,
+   "rise": 92.5,
+   "dark": {
+    "px": [
+     778,
+     518
+    ],
+    "drawnLum": 79.6,
+    "kind": "the head's skin",
+    "triangle": "head 9990",
+    "paintLum": 70.7,
+    "facesTheCamera": 0.99,
+    "leansUpDeg": -5.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     -2.4,
+     -76.8,
+     38.2
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.6 mm"
+   },
+   "lit": {
+    "px": [
+     778,
+     519
+    ],
+    "drawnLum": 172.1,
+    "kind": "the head's skin",
+    "triangle": "head 9971",
+    "paintLum": 128.7,
+    "facesTheCamera": 0.945,
+    "leansUpDeg": 20.3,
+    "faces": "front",
+    "placeAtRestMm": [
+     -1.1,
+     -79.4,
+     37.9
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.5 mm"
+   }
+  },
+  {
+   "column": 779,
+   "row": 518,
+   "rise": 60.8,
+   "dark": {
+    "px": [
+     779,
+     517
+    ],
+    "drawnLum": 60.3,
+    "kind": "the head's skin",
+    "triangle": "head 9990",
+    "paintLum": 54.6,
+    "facesTheCamera": 0.99,
+    "leansUpDeg": -5.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     -2.4,
+     -76.8,
+     38.2
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.5 mm"
+   },
+   "lit": {
+    "px": [
+     779,
+     518
+    ],
+    "drawnLum": 121.1,
+    "kind": "the head's skin",
+    "triangle": "head 9990",
+    "paintLum": 100.4,
+    "facesTheCamera": 0.99,
+    "leansUpDeg": -5.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     -2.4,
+     -76.8,
+     38.2
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.3 mm"
+   }
+  },
+  {
+   "column": 780,
+   "row": 518,
+   "rise": 74.7,
+   "dark": {
+    "px": [
+     780,
+     517
+    ],
+    "drawnLum": 95.0,
+    "kind": "the head's skin",
+    "triangle": "head 9990",
+    "paintLum": 64.6,
+    "facesTheCamera": 0.99,
+    "leansUpDeg": -5.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     -2.4,
+     -76.8,
+     38.2
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.2 mm"
+   },
+   "lit": {
+    "px": [
+     780,
+     518
+    ],
+    "drawnLum": 169.7,
+    "kind": "the head's skin",
+    "triangle": "head 9990",
+    "paintLum": 128.6,
+    "facesTheCamera": 0.99,
+    "leansUpDeg": -5.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     -2.4,
+     -76.8,
+     38.2
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.1 mm"
+   }
+  },
+  {
+   "column": 781,
+   "row": 534,
+   "rise": 98.0,
+   "dark": {
+    "px": [
+     781,
+     533
+    ],
+    "drawnLum": 62.5,
+    "kind": "the head's skin",
+    "triangle": "head 9950",
+    "paintLum": 135.5,
+    "facesTheCamera": 0.212,
+    "leansUpDeg": -75.3,
+    "faces": "front",
+    "placeAtRestMm": [
+     -2.3,
+     -89.2,
+     33.2
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 1.7 mm"
+   },
+   "lit": {
+    "px": [
+     781,
+     534
+    ],
+    "drawnLum": 160.5,
+    "kind": "teeth_upper",
+    "triangle": "teeth_upper 779",
+    "paintLum": null,
+    "facesTheCamera": null,
+    "leansUpDeg": null,
+    "faces": "front",
+    "placeAtRestMm": null,
+    "channelAt255": false,
+    "nextBehind": "teeth_upper, 6.9 mm"
+   }
+  },
+  {
+   "column": 782,
+   "row": 534,
+   "rise": 98.0,
+   "dark": {
+    "px": [
+     782,
+     533
+    ],
+    "drawnLum": 62.5,
+    "kind": "the head's skin",
+    "triangle": "head 9950",
+    "paintLum": 134.8,
+    "facesTheCamera": 0.212,
+    "leansUpDeg": -75.3,
+    "faces": "front",
+    "placeAtRestMm": [
+     -2.3,
+     -89.2,
+     33.2
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 1.7 mm"
+   },
+   "lit": {
+    "px": [
+     782,
+     534
+    ],
+    "drawnLum": 160.5,
+    "kind": "teeth_upper",
+    "triangle": "teeth_upper 776",
+    "paintLum": null,
+    "facesTheCamera": null,
+    "leansUpDeg": null,
+    "faces": "front",
+    "placeAtRestMm": null,
+    "channelAt255": false,
+    "nextBehind": "teeth_upper, 6.9 mm"
+   }
+  },
+  {
+   "column": 783,
+   "row": 534,
+   "rise": 95.0,
+   "dark": {
+    "px": [
+     783,
+     533
+    ],
+    "drawnLum": 61.5,
+    "kind": "the head's skin",
+    "triangle": "head 9951",
+    "paintLum": 133.8,
+    "facesTheCamera": 0.259,
+    "leansUpDeg": -72.0,
+    "faces": "front",
+    "placeAtRestMm": [
+     -1.3,
+     -89.5,
+     32.7
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 1.7 mm"
+   },
+   "lit": {
+    "px": [
+     783,
+     534
+    ],
+    "drawnLum": 156.5,
+    "kind": "teeth_upper",
+    "triangle": "teeth_upper 776",
+    "paintLum": null,
+    "facesTheCamera": null,
+    "leansUpDeg": null,
+    "faces": "front",
+    "placeAtRestMm": null,
+    "channelAt255": false,
+    "nextBehind": "teeth_upper, 6.7 mm"
+   }
+  },
+  {
+   "column": 784,
+   "row": 534,
+   "rise": 89.4,
+   "dark": {
+    "px": [
+     784,
+     533
+    ],
+    "drawnLum": 61.3,
+    "kind": "the head's skin",
+    "triangle": "head 9951",
+    "paintLum": 135.8,
+    "facesTheCamera": 0.259,
+    "leansUpDeg": -72.0,
+    "faces": "front",
+    "placeAtRestMm": [
+     -1.3,
+     -89.5,
+     32.7
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 1.7 mm"
+   },
+   "lit": {
+    "px": [
+     784,
+     534
+    ],
+    "drawnLum": 150.7,
+    "kind": "teeth_upper",
+    "triangle": "teeth_upper 776",
+    "paintLum": null,
+    "facesTheCamera": null,
+    "leansUpDeg": null,
+    "faces": "front",
+    "placeAtRestMm": null,
+    "channelAt255": false,
+    "nextBehind": "teeth_upper, 6.6 mm"
+   }
+  },
+  {
+   "column": 785,
+   "row": 534,
+   "rise": 92.8,
+   "dark": {
+    "px": [
+     785,
+     533
+    ],
+    "drawnLum": 57.9,
+    "kind": "the head's skin",
+    "triangle": "head 10455",
+    "paintLum": 135.8,
+    "facesTheCamera": 0.262,
+    "leansUpDeg": -72.0,
+    "faces": "front",
+    "placeAtRestMm": [
+     0.8,
+     -89.5,
+     32.7
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 1.8 mm"
+   },
+   "lit": {
+    "px": [
+     785,
+     534
+    ],
+    "drawnLum": 150.7,
+    "kind": "teeth_upper",
+    "triangle": "teeth_upper 777",
+    "paintLum": null,
+    "facesTheCamera": null,
+    "leansUpDeg": null,
+    "faces": "front",
+    "placeAtRestMm": null,
+    "channelAt255": false,
+    "nextBehind": "teeth_upper, 6.4 mm"
+   }
+  },
+  {
+   "column": 786,
+   "row": 518,
+   "rise": 67.0,
+   "dark": {
+    "px": [
+     786,
+     517
+    ],
+    "drawnLum": 119.0,
+    "kind": "the head's skin",
+    "triangle": "head 10496",
+    "paintLum": 104.3,
+    "facesTheCamera": 0.793,
+    "leansUpDeg": -7.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     1.8,
+     -77.0,
+     38.1
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.4 mm"
+   },
+   "lit": {
+    "px": [
+     786,
+     518
+    ],
+    "drawnLum": 185.9,
+    "kind": "the head's skin",
+    "triangle": "head 10496",
+    "paintLum": 139.6,
+    "facesTheCamera": 0.793,
+    "leansUpDeg": -7.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     1.8,
+     -77.0,
+     38.1
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.2 mm"
+   }
+  },
+  {
+   "column": 787,
+   "row": 518,
+   "rise": 67.2,
+   "dark": {
+    "px": [
+     787,
+     517
+    ],
+    "drawnLum": 62.2,
+    "kind": "the head's skin",
+    "triangle": "head 10496",
+    "paintLum": 57.0,
+    "facesTheCamera": 0.794,
+    "leansUpDeg": -7.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     1.8,
+     -77.0,
+     38.1
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.6 mm"
+   },
+   "lit": {
+    "px": [
+     787,
+     518
+    ],
+    "drawnLum": 129.3,
+    "kind": "the head's skin",
+    "triangle": "head 10496",
+    "paintLum": 98.5,
+    "facesTheCamera": 0.793,
+    "leansUpDeg": -7.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     1.8,
+     -77.0,
+     38.1
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.4 mm"
+   }
+  },
+  {
+   "column": 788,
+   "row": 519,
+   "rise": 79.5,
+   "dark": {
+    "px": [
+     788,
+     518
+    ],
+    "drawnLum": 65.6,
+    "kind": "the head's skin",
+    "triangle": "head 10496",
+    "paintLum": 58.4,
+    "facesTheCamera": 0.794,
+    "leansUpDeg": -7.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     1.8,
+     -77.0,
+     38.1
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.6 mm"
+   },
+   "lit": {
+    "px": [
+     788,
+     519
+    ],
+    "drawnLum": 145.1,
+    "kind": "the head's skin",
+    "triangle": "head 10496",
+    "paintLum": 117.1,
+    "facesTheCamera": 0.794,
+    "leansUpDeg": -7.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     1.8,
+     -77.0,
+     38.1
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.5 mm"
+   }
+  },
+  {
+   "column": 789,
+   "row": 520,
+   "rise": 91.8,
+   "dark": {
+    "px": [
+     789,
+     519
+    ],
+    "drawnLum": 84.9,
+    "kind": "the head's skin",
+    "triangle": "head 10496",
+    "paintLum": 75.1,
+    "facesTheCamera": 0.794,
+    "leansUpDeg": -7.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     1.8,
+     -77.0,
+     38.1
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.7 mm"
+   },
+   "lit": {
+    "px": [
+     789,
+     520
+    ],
+    "drawnLum": 176.7,
+    "kind": "the head's skin",
+    "triangle": "head 10475",
+    "paintLum": 119.5,
+    "facesTheCamera": 0.78,
+    "leansUpDeg": 18.2,
+    "faces": "front",
+    "placeAtRestMm": [
+     0.9,
+     -79.4,
+     37.9
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.8 mm"
+   }
+  },
+  {
+   "column": 790,
+   "row": 520,
+   "rise": 78.2,
+   "dark": {
+    "px": [
+     790,
+     519
+    ],
+    "drawnLum": 59.6,
+    "kind": "the head's skin",
+    "triangle": "head 10496",
+    "paintLum": 64.8,
+    "facesTheCamera": 0.794,
+    "leansUpDeg": -7.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     1.8,
+     -77.0,
+     38.1
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.9 mm"
+   },
+   "lit": {
+    "px": [
+     790,
+     520
+    ],
+    "drawnLum": 137.8,
+    "kind": "the head's skin",
+    "triangle": "head 10476",
+    "paintLum": 105.9,
+    "facesTheCamera": 0.879,
+    "leansUpDeg": 10.5,
+    "faces": "front",
+    "placeAtRestMm": [
+     2.0,
+     -80.6,
+     38.1
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.9 mm"
+   }
+  },
+  {
+   "column": 791,
+   "row": 521,
+   "rise": 75.4,
+   "dark": {
+    "px": [
+     791,
+     520
+    ],
+    "drawnLum": 90.1,
+    "kind": "the head's skin",
+    "triangle": "head 10459",
+    "paintLum": 79.5,
+    "facesTheCamera": 0.821,
+    "leansUpDeg": 9.5,
+    "faces": "front",
+    "placeAtRestMm": [
+     4.2,
+     -79.4,
+     38.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.1 mm"
+   },
+   "lit": {
+    "px": [
+     791,
+     521
+    ],
+    "drawnLum": 165.4,
+    "kind": "the head's skin",
+    "triangle": "head 10459",
+    "paintLum": 133.3,
+    "facesTheCamera": 0.821,
+    "leansUpDeg": 9.5,
+    "faces": "front",
+    "placeAtRestMm": [
+     4.2,
+     -79.4,
+     38.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.1 mm"
+   }
+  },
+  {
+   "column": 792,
+   "row": 521,
+   "rise": 81.2,
+   "dark": {
+    "px": [
+     792,
+     520
+    ],
+    "drawnLum": 66.4,
+    "kind": "the head's skin",
+    "triangle": "head 10459",
+    "paintLum": 63.9,
+    "facesTheCamera": 0.821,
+    "leansUpDeg": 9.5,
+    "faces": "front",
+    "placeAtRestMm": [
+     4.2,
+     -79.4,
+     38.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.3 mm"
+   },
+   "lit": {
+    "px": [
+     792,
+     521
+    ],
+    "drawnLum": 147.5,
+    "kind": "the head's skin",
+    "triangle": "head 10459",
+    "paintLum": 133.1,
+    "facesTheCamera": 0.821,
+    "leansUpDeg": 9.5,
+    "faces": "front",
+    "placeAtRestMm": [
+     4.2,
+     -79.4,
+     38.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.3 mm"
+   }
+  },
+  {
+   "column": 793,
+   "row": 521,
+   "rise": 94.6,
+   "dark": {
+    "px": [
+     793,
+     520
+    ],
+    "drawnLum": 41.3,
+    "kind": "the head's skin",
+    "triangle": "head 10459",
+    "paintLum": 61.5,
+    "facesTheCamera": 0.821,
+    "leansUpDeg": 9.5,
+    "faces": "front",
+    "placeAtRestMm": [
+     4.2,
+     -79.4,
+     38.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.5 mm"
+   },
+   "lit": {
+    "px": [
+     793,
+     521
+    ],
+    "drawnLum": 135.8,
+    "kind": "the head's skin",
+    "triangle": "head 10459",
+    "paintLum": 124.1,
+    "facesTheCamera": 0.821,
+    "leansUpDeg": 9.5,
+    "faces": "front",
+    "placeAtRestMm": [
+     4.2,
+     -79.4,
+     38.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.6 mm"
+   }
+  },
+  {
+   "column": 794,
+   "row": 521,
+   "rise": 74.8,
+   "dark": {
+    "px": [
+     794,
+     520
+    ],
+    "drawnLum": 19.4,
+    "kind": "the head's skin",
+    "triangle": "head 10459",
+    "paintLum": 67.9,
+    "facesTheCamera": 0.821,
+    "leansUpDeg": 9.5,
+    "faces": "front",
+    "placeAtRestMm": [
+     4.2,
+     -79.4,
+     38.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.8 mm"
+   },
+   "lit": {
+    "px": [
+     794,
+     521
+    ],
+    "drawnLum": 94.2,
+    "kind": "the head's skin",
+    "triangle": "head 10459",
+    "paintLum": 85.2,
+    "facesTheCamera": 0.822,
+    "leansUpDeg": 9.5,
+    "faces": "front",
+    "placeAtRestMm": [
+     4.2,
+     -79.4,
+     38.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.8 mm"
+   }
+  },
+  {
+   "column": 795,
+   "row": 522,
+   "rise": 116.5,
+   "dark": {
+    "px": [
+     795,
+     521
+    ],
+    "drawnLum": 57.9,
+    "kind": "the head's skin",
+    "triangle": "head 10459",
+    "paintLum": 82.8,
+    "facesTheCamera": 0.822,
+    "leansUpDeg": 9.5,
+    "faces": "front",
+    "placeAtRestMm": [
+     4.2,
+     -79.4,
+     38.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 7.0 mm"
+   },
+   "lit": {
+    "px": [
+     795,
+     522
+    ],
+    "drawnLum": 174.3,
+    "kind": "the head's skin",
+    "triangle": "head 10460",
+    "paintLum": 144.1,
+    "facesTheCamera": 0.941,
+    "leansUpDeg": -9.8,
+    "faces": "front",
+    "placeAtRestMm": [
+     5.3,
+     -80.2,
+     38.4
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.9 mm"
+   }
+  },
+  {
+   "column": 796,
+   "row": 522,
+   "rise": 126.5,
+   "dark": {
+    "px": [
+     796,
+     521
+    ],
+    "drawnLum": 50.7,
+    "kind": "the head's skin",
+    "triangle": "head 10460",
+    "paintLum": 74.0,
+    "facesTheCamera": 0.942,
+    "leansUpDeg": -9.8,
+    "faces": "front",
+    "placeAtRestMm": [
+     5.3,
+     -80.2,
+     38.4
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 7.1 mm"
+   },
+   "lit": {
+    "px": [
+     796,
+     522
+    ],
+    "drawnLum": 177.1,
+    "kind": "the head's skin",
+    "triangle": "head 10460",
+    "paintLum": 140.3,
+    "facesTheCamera": 0.942,
+    "leansUpDeg": -9.8,
+    "faces": "front",
+    "placeAtRestMm": [
+     5.3,
+     -80.2,
+     38.4
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.9 mm"
+   }
+  },
+  {
+   "column": 797,
+   "row": 522,
+   "rise": 124.1,
+   "dark": {
+    "px": [
+     797,
+     521
+    ],
+    "drawnLum": 50.2,
+    "kind": "the head's skin",
+    "triangle": "head 10739",
+    "paintLum": 75.9,
+    "facesTheCamera": 0.95,
+    "leansUpDeg": -9.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     7.3,
+     -78.9,
+     38.9
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 7.1 mm"
+   },
+   "lit": {
+    "px": [
+     797,
+     522
+    ],
+    "drawnLum": 174.3,
+    "kind": "the head's skin",
+    "triangle": "head 10739",
+    "paintLum": 148.5,
+    "facesTheCamera": 0.95,
+    "leansUpDeg": -9.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     7.3,
+     -78.9,
+     38.9
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.9 mm"
+   }
+  },
+  {
+   "column": 798,
+   "row": 522,
+   "rise": 125.9,
+   "dark": {
+    "px": [
+     798,
+     521
+    ],
+    "drawnLum": 36.4,
+    "kind": "the head's skin",
+    "triangle": "head 10739",
+    "paintLum": 72.0,
+    "facesTheCamera": 0.95,
+    "leansUpDeg": -9.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     7.3,
+     -78.9,
+     38.9
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 7.0 mm"
+   },
+   "lit": {
+    "px": [
+     798,
+     522
+    ],
+    "drawnLum": 162.3,
+    "kind": "the head's skin",
+    "triangle": "head 10739",
+    "paintLum": 124.7,
+    "facesTheCamera": 0.95,
+    "leansUpDeg": -9.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     7.3,
+     -78.9,
+     38.9
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.9 mm"
+   }
+  },
+  {
+   "column": 799,
+   "row": 522,
+   "rise": 117.5,
+   "dark": {
+    "px": [
+     799,
+     521
+    ],
+    "drawnLum": 26.1,
+    "kind": "the head's skin",
+    "triangle": "head 10739",
+    "paintLum": 68.7,
+    "facesTheCamera": 0.951,
+    "leansUpDeg": -9.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     7.3,
+     -78.9,
+     38.9
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 7.0 mm"
+   },
+   "lit": {
+    "px": [
+     799,
+     522
+    ],
+    "drawnLum": 143.7,
+    "kind": "the head's skin",
+    "triangle": "head 10739",
+    "paintLum": 118.6,
+    "facesTheCamera": 0.95,
+    "leansUpDeg": -9.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     7.3,
+     -78.9,
+     38.9
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.8 mm"
+   }
+  },
+  {
+   "column": 800,
+   "row": 522,
+   "rise": 106.4,
+   "dark": {
+    "px": [
+     800,
+     521
+    ],
+    "drawnLum": 19.9,
+    "kind": "the head's skin",
+    "triangle": "head 10739",
+    "paintLum": 63.9,
+    "facesTheCamera": 0.951,
+    "leansUpDeg": -9.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     7.3,
+     -78.9,
+     38.9
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 7.0 mm"
+   },
+   "lit": {
+    "px": [
+     800,
+     522
+    ],
+    "drawnLum": 126.3,
+    "kind": "the head's skin",
+    "triangle": "head 10740",
+    "paintLum": 119.8,
+    "facesTheCamera": 0.935,
+    "leansUpDeg": -18.3,
+    "faces": "front",
+    "placeAtRestMm": [
+     8.1,
+     -79.8,
+     38.3
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.7 mm"
+   }
+  },
+  {
+   "column": 801,
+   "row": 522,
+   "rise": 96.9,
+   "dark": {
+    "px": [
+     801,
+     521
+    ],
+    "drawnLum": 17.4,
+    "kind": "the head's skin",
+    "triangle": "head 10740",
+    "paintLum": 60.9,
+    "facesTheCamera": 0.935,
+    "leansUpDeg": -18.3,
+    "faces": "front",
+    "placeAtRestMm": [
+     8.1,
+     -79.8,
+     38.3
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.8 mm"
+   },
+   "lit": {
+    "px": [
+     801,
+     522
+    ],
+    "drawnLum": 114.3,
+    "kind": "the head's skin",
+    "triangle": "head 10740",
+    "paintLum": 113.8,
+    "facesTheCamera": 0.935,
+    "leansUpDeg": -18.3,
+    "faces": "front",
+    "placeAtRestMm": [
+     8.1,
+     -79.8,
+     38.3
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.6 mm"
+   }
+  },
+  {
+   "column": 802,
+   "row": 522,
+   "rise": 91.9,
+   "dark": {
+    "px": [
+     802,
+     521
+    ],
+    "drawnLum": 15.2,
+    "kind": "the head's skin",
+    "triangle": "head 10740",
+    "paintLum": 60.9,
+    "facesTheCamera": 0.935,
+    "leansUpDeg": -18.3,
+    "faces": "front",
+    "placeAtRestMm": [
+     8.1,
+     -79.8,
+     38.3
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.8 mm"
+   },
+   "lit": {
+    "px": [
+     802,
+     522
+    ],
+    "drawnLum": 107.1,
+    "kind": "the head's skin",
+    "triangle": "head 10740",
+    "paintLum": 114.6,
+    "facesTheCamera": 0.935,
+    "leansUpDeg": -18.3,
+    "faces": "front",
+    "placeAtRestMm": [
+     8.1,
+     -79.8,
+     38.3
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.5 mm"
+   }
+  },
+  {
+   "column": 803,
+   "row": 522,
+   "rise": 87.0,
+   "dark": {
+    "px": [
+     803,
+     521
+    ],
+    "drawnLum": 14.0,
+    "kind": "the head's skin",
+    "triangle": "head 10740",
+    "paintLum": 60.7,
+    "facesTheCamera": 0.935,
+    "leansUpDeg": -18.3,
+    "faces": "front",
+    "placeAtRestMm": [
+     8.1,
+     -79.8,
+     38.3
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.9 mm"
+   },
+   "lit": {
+    "px": [
+     803,
+     522
+    ],
+    "drawnLum": 101.1,
+    "kind": "the head's skin",
+    "triangle": "head 10740",
+    "paintLum": 115.9,
+    "facesTheCamera": 0.935,
+    "leansUpDeg": -18.3,
+    "faces": "front",
+    "placeAtRestMm": [
+     8.1,
+     -79.8,
+     38.3
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.7 mm"
+   }
+  },
+  {
+   "column": 804,
+   "row": 522,
+   "rise": 82.3,
+   "dark": {
+    "px": [
+     804,
+     521
+    ],
+    "drawnLum": 12.6,
+    "kind": "the head's skin",
+    "triangle": "head 10753",
+    "paintLum": 57.0,
+    "facesTheCamera": 0.936,
+    "leansUpDeg": -18.7,
+    "faces": "front",
+    "placeAtRestMm": [
+     10.0,
+     -78.6,
+     38.7
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 7.0 mm"
+   },
+   "lit": {
+    "px": [
+     804,
+     522
+    ],
+    "drawnLum": 94.9,
+    "kind": "the head's skin",
+    "triangle": "head 10753",
+    "paintLum": 114.7,
+    "facesTheCamera": 0.936,
+    "leansUpDeg": -18.7,
+    "faces": "front",
+    "placeAtRestMm": [
+     10.0,
+     -78.6,
+     38.7
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.8 mm"
+   }
+  },
+  {
+   "column": 805,
+   "row": 522,
+   "rise": 79.5,
+   "dark": {
+    "px": [
+     805,
+     521
+    ],
+    "drawnLum": 11.4,
+    "kind": "the head's skin",
+    "triangle": "head 10753",
+    "paintLum": 59.9,
+    "facesTheCamera": 0.936,
+    "leansUpDeg": -18.7,
+    "faces": "front",
+    "placeAtRestMm": [
+     10.0,
+     -78.6,
+     38.7
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 7.1 mm"
+   },
+   "lit": {
+    "px": [
+     805,
+     522
+    ],
+    "drawnLum": 90.9,
+    "kind": "the head's skin",
+    "triangle": "head 10753",
+    "paintLum": 97.2,
+    "facesTheCamera": 0.936,
+    "leansUpDeg": -18.7,
+    "faces": "front",
+    "placeAtRestMm": [
+     10.0,
+     -78.6,
+     38.7
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.8 mm"
+   }
+  },
+  {
+   "column": 806,
+   "row": 522,
+   "rise": 86.5,
+   "dark": {
+    "px": [
+     806,
+     521
+    ],
+    "drawnLum": 11.0,
+    "kind": "the head's skin",
+    "triangle": "head 10753",
+    "paintLum": 55.9,
+    "facesTheCamera": 0.936,
+    "leansUpDeg": -18.7,
+    "faces": "front",
+    "placeAtRestMm": [
+     10.0,
+     -78.6,
+     38.7
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 7.1 mm"
+   },
+   "lit": {
+    "px": [
+     806,
+     522
+    ],
+    "drawnLum": 97.5,
+    "kind": "the head's skin",
+    "triangle": "head 10754",
+    "paintLum": 96.5,
+    "facesTheCamera": 0.882,
+    "leansUpDeg": -24.5,
+    "faces": "front",
+    "placeAtRestMm": [
+     10.7,
+     -79.6,
+     37.7
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.8 mm"
+   }
+  },
+  {
+   "column": 807,
+   "row": 522,
+   "rise": 88.5,
+   "dark": {
+    "px": [
+     807,
+     521
+    ],
+    "drawnLum": 11.0,
+    "kind": "the head's skin",
+    "triangle": "head 10754",
+    "paintLum": 57.2,
+    "facesTheCamera": 0.882,
+    "leansUpDeg": -24.5,
+    "faces": "front",
+    "placeAtRestMm": [
+     10.7,
+     -79.6,
+     37.7
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 7.0 mm"
+   },
+   "lit": {
+    "px": [
+     807,
+     522
+    ],
+    "drawnLum": 99.5,
+    "kind": "the head's skin",
+    "triangle": "head 10754",
+    "paintLum": 96.2,
+    "facesTheCamera": 0.882,
+    "leansUpDeg": -24.5,
+    "faces": "front",
+    "placeAtRestMm": [
+     10.7,
+     -79.6,
+     37.7
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.6 mm"
+   }
+  },
+  {
+   "column": 808,
+   "row": 522,
+   "rise": 87.2,
+   "dark": {
+    "px": [
+     808,
+     521
+    ],
+    "drawnLum": 11.2,
+    "kind": "the head's skin",
+    "triangle": "head 10754",
+    "paintLum": 58.3,
+    "facesTheCamera": 0.882,
+    "leansUpDeg": -24.5,
+    "faces": "front",
+    "placeAtRestMm": [
+     10.7,
+     -79.6,
+     37.7
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.8 mm"
+   },
+   "lit": {
+    "px": [
+     808,
+     522
+    ],
+    "drawnLum": 98.3,
+    "kind": "the head's skin",
+    "triangle": "head 10754",
+    "paintLum": 102.6,
+    "facesTheCamera": 0.882,
+    "leansUpDeg": -24.5,
+    "faces": "front",
+    "placeAtRestMm": [
+     10.7,
+     -79.6,
+     37.7
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.3 mm"
+   }
+  },
+  {
+   "column": 809,
+   "row": 522,
+   "rise": 86.9,
+   "dark": {
+    "px": [
+     809,
+     521
+    ],
+    "drawnLum": 11.5,
+    "kind": "the head's skin",
+    "triangle": "head 10754",
+    "paintLum": 58.3,
+    "facesTheCamera": 0.882,
+    "leansUpDeg": -24.5,
+    "faces": "front",
+    "placeAtRestMm": [
+     10.7,
+     -79.6,
+     37.7
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.5 mm"
+   },
+   "lit": {
+    "px": [
+     809,
+     522
+    ],
+    "drawnLum": 98.3,
+    "kind": "the head's skin",
+    "triangle": "head 10754",
+    "paintLum": 107.4,
+    "facesTheCamera": 0.882,
+    "leansUpDeg": -24.5,
+    "faces": "front",
+    "placeAtRestMm": [
+     10.7,
+     -79.6,
+     37.7
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.1 mm"
+   }
+  },
+  {
+   "column": 810,
+   "row": 522,
+   "rise": 89.0,
+   "dark": {
+    "px": [
+     810,
+     521
+    ],
+    "drawnLum": 12.4,
+    "kind": "the head's skin",
+    "triangle": "head 10419",
+    "paintLum": 59.7,
+    "facesTheCamera": 0.888,
+    "leansUpDeg": -24.7,
+    "faces": "front",
+    "placeAtRestMm": [
+     12.6,
+     -78.4,
+     37.9
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.3 mm"
+   },
+   "lit": {
+    "px": [
+     810,
+     522
+    ],
+    "drawnLum": 101.3,
+    "kind": "the head's skin",
+    "triangle": "head 10419",
+    "paintLum": 102.3,
+    "facesTheCamera": 0.888,
+    "leansUpDeg": -24.7,
+    "faces": "front",
+    "placeAtRestMm": [
+     12.6,
+     -78.4,
+     37.9
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.0 mm"
+   }
+  },
+  {
+   "column": 811,
+   "row": 522,
+   "rise": 81.6,
+   "dark": {
+    "px": [
+     811,
+     521
+    ],
+    "drawnLum": 12.4,
+    "kind": "the head's skin",
+    "triangle": "head 10419",
+    "paintLum": 58.7,
+    "facesTheCamera": 0.888,
+    "leansUpDeg": -24.7,
+    "faces": "front",
+    "placeAtRestMm": [
+     12.6,
+     -78.4,
+     37.9
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.4 mm"
+   },
+   "lit": {
+    "px": [
+     811,
+     522
+    ],
+    "drawnLum": 94.0,
+    "kind": "the head's skin",
+    "triangle": "head 10419",
+    "paintLum": 112.3,
+    "facesTheCamera": 0.888,
+    "leansUpDeg": -24.7,
+    "faces": "front",
+    "placeAtRestMm": [
+     12.6,
+     -78.4,
+     37.9
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.1 mm"
+   }
+  },
+  {
+   "column": 812,
+   "row": 523,
+   "rise": 135.7,
+   "dark": {
+    "px": [
+     812,
+     522
+    ],
+    "drawnLum": 67.2,
+    "kind": "the head's skin",
+    "triangle": "head 10420",
+    "paintLum": 95.1,
+    "facesTheCamera": 0.893,
+    "leansUpDeg": -24.1,
+    "faces": "front",
+    "placeAtRestMm": [
+     13.2,
+     -79.4,
+     36.9
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.2 mm"
+   },
+   "lit": {
+    "px": [
+     812,
+     523
+    ],
+    "drawnLum": 202.8,
+    "kind": "the head's skin",
+    "triangle": "head 10420",
+    "paintLum": 146.1,
+    "facesTheCamera": 0.893,
+    "leansUpDeg": -24.1,
+    "faces": "front",
+    "placeAtRestMm": [
+     13.2,
+     -79.4,
+     36.9
+    ],
+    "channelAt255": true,
+    "nextBehind": "the mouth's piece 5, 5.9 mm"
+   }
+  },
+  {
+   "column": 813,
+   "row": 523,
+   "rise": 151.3,
+   "dark": {
+    "px": [
+     813,
+     522
+    ],
+    "drawnLum": 45.3,
+    "kind": "the head's skin",
+    "triangle": "head 10420",
+    "paintLum": 86.7,
+    "facesTheCamera": 0.893,
+    "leansUpDeg": -24.1,
+    "faces": "front",
+    "placeAtRestMm": [
+     13.2,
+     -79.4,
+     36.9
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.4 mm"
+   },
+   "lit": {
+    "px": [
+     813,
+     523
+    ],
+    "drawnLum": 196.6,
+    "kind": "the head's skin",
+    "triangle": "head 10420",
+    "paintLum": 150.6,
+    "facesTheCamera": 0.893,
+    "leansUpDeg": -24.1,
+    "faces": "front",
+    "placeAtRestMm": [
+     13.2,
+     -79.4,
+     36.9
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.0 mm"
+   }
+  },
+  {
+   "column": 814,
+   "row": 523,
+   "rise": 155.7,
+   "dark": {
+    "px": [
+     814,
+     522
+    ],
+    "drawnLum": 34.4,
+    "kind": "the head's skin",
+    "triangle": "head 10420",
+    "paintLum": 82.7,
+    "facesTheCamera": 0.893,
+    "leansUpDeg": -24.1,
+    "faces": "front",
+    "placeAtRestMm": [
+     13.2,
+     -79.4,
+     36.9
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.4 mm"
+   },
+   "lit": {
+    "px": [
+     814,
+     523
+    ],
+    "drawnLum": 190.1,
+    "kind": "the head's skin",
+    "triangle": "head 10420",
+    "paintLum": 148.4,
+    "facesTheCamera": 0.893,
+    "leansUpDeg": -24.1,
+    "faces": "front",
+    "placeAtRestMm": [
+     13.2,
+     -79.4,
+     36.9
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.9 mm"
+   }
+  },
+  {
+   "column": 815,
+   "row": 523,
+   "rise": 157.1,
+   "dark": {
+    "px": [
+     815,
+     522
+    ],
+    "drawnLum": 25.9,
+    "kind": "the head's skin",
+    "triangle": "head 10420",
+    "paintLum": 68.6,
+    "facesTheCamera": 0.893,
+    "leansUpDeg": -24.1,
+    "faces": "front",
+    "placeAtRestMm": [
+     13.2,
+     -79.4,
+     36.9
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.3 mm"
+   },
+   "lit": {
+    "px": [
+     815,
+     523
+    ],
+    "drawnLum": 182.9,
+    "kind": "the head's skin",
+    "triangle": "head 10420",
+    "paintLum": 132.4,
+    "facesTheCamera": 0.893,
+    "leansUpDeg": -24.1,
+    "faces": "front",
+    "placeAtRestMm": [
+     13.2,
+     -79.4,
+     36.9
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.8 mm"
+   }
+  },
+  {
+   "column": 816,
+   "row": 523,
+   "rise": 156.1,
+   "dark": {
+    "px": [
+     816,
+     522
+    ],
+    "drawnLum": 19.4,
+    "kind": "the head's skin",
+    "triangle": "head 10610",
+    "paintLum": 58.0,
+    "facesTheCamera": 0.866,
+    "leansUpDeg": -23.6,
+    "faces": "front",
+    "placeAtRestMm": [
+     14.8,
+     -79.5,
+     36.3
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.2 mm"
+   },
+   "lit": {
+    "px": [
+     816,
+     523
+    ],
+    "drawnLum": 175.5,
+    "kind": "the head's skin",
+    "triangle": "head 10610",
+    "paintLum": 134.2,
+    "facesTheCamera": 0.866,
+    "leansUpDeg": -23.6,
+    "faces": "front",
+    "placeAtRestMm": [
+     14.8,
+     -79.5,
+     36.3
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.7 mm"
+   }
+  },
+  {
+   "column": 817,
+   "row": 523,
+   "rise": 155.1,
+   "dark": {
+    "px": [
+     817,
+     522
+    ],
+    "drawnLum": 16.8,
+    "kind": "the head's skin",
+    "triangle": "head 10610",
+    "paintLum": 65.8,
+    "facesTheCamera": 0.866,
+    "leansUpDeg": -23.6,
+    "faces": "front",
+    "placeAtRestMm": [
+     14.8,
+     -79.5,
+     36.3
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.0 mm"
+   },
+   "lit": {
+    "px": [
+     817,
+     523
+    ],
+    "drawnLum": 171.9,
+    "kind": "the head's skin",
+    "triangle": "head 10610",
+    "paintLum": 123.0,
+    "facesTheCamera": 0.866,
+    "leansUpDeg": -23.6,
+    "faces": "front",
+    "placeAtRestMm": [
+     14.8,
+     -79.5,
+     36.3
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.5 mm"
+   }
+  },
+  {
+   "column": 818,
+   "row": 523,
+   "rise": 145.9,
+   "dark": {
+    "px": [
+     818,
+     522
+    ],
+    "drawnLum": 14.9,
+    "kind": "the head's skin",
+    "triangle": "head 10610",
+    "paintLum": 64.0,
+    "facesTheCamera": 0.866,
+    "leansUpDeg": -23.6,
+    "faces": "front",
+    "placeAtRestMm": [
+     14.8,
+     -79.5,
+     36.3
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.8 mm"
+   },
+   "lit": {
+    "px": [
+     818,
+     523
+    ],
+    "drawnLum": 160.8,
+    "kind": "the head's skin",
+    "triangle": "head 10610",
+    "paintLum": 133.3,
+    "facesTheCamera": 0.866,
+    "leansUpDeg": -23.6,
+    "faces": "front",
+    "placeAtRestMm": [
+     14.8,
+     -79.5,
+     36.3
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.4 mm"
+   }
+  },
+  {
+   "column": 819,
+   "row": 523,
+   "rise": 130.7,
+   "dark": {
+    "px": [
+     819,
+     522
+    ],
+    "drawnLum": 12.6,
+    "kind": "the head's skin",
+    "triangle": "head 10610",
+    "paintLum": 61.5,
+    "facesTheCamera": 0.866,
+    "leansUpDeg": -23.6,
+    "faces": "front",
+    "placeAtRestMm": [
+     14.8,
+     -79.5,
+     36.3
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.7 mm"
+   },
+   "lit": {
+    "px": [
+     819,
+     523
+    ],
+    "drawnLum": 143.3,
+    "kind": "the head's skin",
+    "triangle": "head 10610",
+    "paintLum": 106.3,
+    "facesTheCamera": 0.866,
+    "leansUpDeg": -23.6,
+    "faces": "front",
+    "placeAtRestMm": [
+     14.8,
+     -79.5,
+     36.3
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.2 mm"
+   }
+  },
+  {
+   "column": 820,
+   "row": 523,
+   "rise": 109.7,
+   "dark": {
+    "px": [
+     820,
+     522
+    ],
+    "drawnLum": 11.5,
+    "kind": "the head's skin",
+    "triangle": "head 10609",
+    "paintLum": 58.5,
+    "facesTheCamera": 0.859,
+    "leansUpDeg": -26.5,
+    "faces": "front",
+    "placeAtRestMm": [
+     15.9,
+     -78.6,
+     36.8
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.5 mm"
+   },
+   "lit": {
+    "px": [
+     820,
+     523
+    ],
+    "drawnLum": 121.2,
+    "kind": "the head's skin",
+    "triangle": "head 10610",
+    "paintLum": 98.5,
+    "facesTheCamera": 0.866,
+    "leansUpDeg": -23.6,
+    "faces": "front",
+    "placeAtRestMm": [
+     14.8,
+     -79.5,
+     36.3
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.0 mm"
+   }
+  },
+  {
+   "column": 821,
+   "row": 523,
+   "rise": 81.5,
+   "dark": {
+    "px": [
+     821,
+     522
+    ],
+    "drawnLum": 10.0,
+    "kind": "the head's skin",
+    "triangle": "head 10609",
+    "paintLum": 55.0,
+    "facesTheCamera": 0.859,
+    "leansUpDeg": -26.5,
+    "faces": "front",
+    "placeAtRestMm": [
+     15.9,
+     -78.6,
+     36.8
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.5 mm"
+   },
+   "lit": {
+    "px": [
+     821,
+     523
+    ],
+    "drawnLum": 91.6,
+    "kind": "the head's skin",
+    "triangle": "head 10609",
+    "paintLum": 80.3,
+    "facesTheCamera": 0.858,
+    "leansUpDeg": -26.5,
+    "faces": "front",
+    "placeAtRestMm": [
+     15.9,
+     -78.6,
+     36.8
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.2 mm"
+   }
+  },
+  {
+   "column": 822,
+   "row": 524,
+   "rise": 144.2,
+   "dark": {
+    "px": [
+     822,
+     523
+    ],
+    "drawnLum": 53.8,
+    "kind": "the head's skin",
+    "triangle": "head 10408",
+    "paintLum": 77.3,
+    "facesTheCamera": 0.893,
+    "leansUpDeg": -25.1,
+    "faces": "front",
+    "placeAtRestMm": [
+     17.1,
+     -80.0,
+     35.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.3 mm"
+   },
+   "lit": {
+    "px": [
+     822,
+     524
+    ],
+    "drawnLum": 198.0,
+    "kind": "the head's skin",
+    "triangle": "head 10408",
+    "paintLum": 150.1,
+    "facesTheCamera": 0.893,
+    "leansUpDeg": -25.1,
+    "faces": "front",
+    "placeAtRestMm": [
+     17.1,
+     -80.0,
+     35.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.0 mm"
+   }
+  },
+  {
+   "column": 823,
+   "row": 524,
+   "rise": 154.4,
+   "dark": {
+    "px": [
+     823,
+     523
+    ],
+    "drawnLum": 21.8,
+    "kind": "the head's skin",
+    "triangle": "head 10408",
+    "paintLum": 70.0,
+    "facesTheCamera": 0.893,
+    "leansUpDeg": -25.1,
+    "faces": "front",
+    "placeAtRestMm": [
+     17.1,
+     -80.0,
+     35.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.7 mm"
+   },
+   "lit": {
+    "px": [
+     823,
+     524
+    ],
+    "drawnLum": 176.2,
+    "kind": "the head's skin",
+    "triangle": "head 10408",
+    "paintLum": 132.4,
+    "facesTheCamera": 0.893,
+    "leansUpDeg": -25.1,
+    "faces": "front",
+    "placeAtRestMm": [
+     17.1,
+     -80.0,
+     35.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.3 mm"
+   }
+  },
+  {
+   "column": 824,
+   "row": 524,
+   "rise": 120.7,
+   "dark": {
+    "px": [
+     824,
+     523
+    ],
+    "drawnLum": 12.8,
+    "kind": "the head's skin",
+    "triangle": "head 10408",
+    "paintLum": 58.4,
+    "facesTheCamera": 0.893,
+    "leansUpDeg": -25.1,
+    "faces": "front",
+    "placeAtRestMm": [
+     17.1,
+     -80.0,
+     35.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.9 mm"
+   },
+   "lit": {
+    "px": [
+     824,
+     524
+    ],
+    "drawnLum": 133.5,
+    "kind": "the head's skin",
+    "triangle": "head 10408",
+    "paintLum": 111.9,
+    "facesTheCamera": 0.893,
+    "leansUpDeg": -25.1,
+    "faces": "front",
+    "placeAtRestMm": [
+     17.1,
+     -80.0,
+     35.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.3 mm"
+   }
+  },
+  {
+   "column": 825,
+   "row": 524,
+   "rise": 62.1,
+   "dark": {
+    "px": [
+     825,
+     523
+    ],
+    "drawnLum": 8.4,
+    "kind": "the head's skin",
+    "triangle": "head 10408",
+    "paintLum": 53.0,
+    "facesTheCamera": 0.893,
+    "leansUpDeg": -25.1,
+    "faces": "front",
+    "placeAtRestMm": [
+     17.1,
+     -80.0,
+     35.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.0 mm"
+   },
+   "lit": {
+    "px": [
+     825,
+     524
+    ],
+    "drawnLum": 70.5,
+    "kind": "the head's skin",
+    "triangle": "head 10408",
+    "paintLum": 81.8,
+    "facesTheCamera": 0.893,
+    "leansUpDeg": -25.1,
+    "faces": "front",
+    "placeAtRestMm": [
+     17.1,
+     -80.0,
+     35.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.5 mm"
+   }
+  },
+  {
+   "column": 826,
+   "row": 525,
+   "rise": 142.8,
+   "dark": {
+    "px": [
+     826,
+     524
+    ],
+    "drawnLum": 29.2,
+    "kind": "the head's skin",
+    "triangle": "head 10407",
+    "paintLum": 77.6,
+    "facesTheCamera": 0.912,
+    "leansUpDeg": -18.3,
+    "faces": "front",
+    "placeAtRestMm": [
+     18.3,
+     -79.2,
+     35.9
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.5 mm"
+   },
+   "lit": {
+    "px": [
+     826,
+     525
+    ],
+    "drawnLum": 172.1,
+    "kind": "the head's skin",
+    "triangle": "head 10408",
+    "paintLum": 129.0,
+    "facesTheCamera": 0.892,
+    "leansUpDeg": -25.1,
+    "faces": "front",
+    "placeAtRestMm": [
+     17.1,
+     -80.0,
+     35.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.0 mm"
+   }
+  },
+  {
+   "column": 827,
+   "row": 525,
+   "rise": 134.7,
+   "dark": {
+    "px": [
+     827,
+     524
+    ],
+    "drawnLum": 20.6,
+    "kind": "the head's skin",
+    "triangle": "head 10407",
+    "paintLum": 66.9,
+    "facesTheCamera": 0.912,
+    "leansUpDeg": -18.3,
+    "faces": "front",
+    "placeAtRestMm": [
+     18.3,
+     -79.2,
+     35.9
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.5 mm"
+   },
+   "lit": {
+    "px": [
+     827,
+     525
+    ],
+    "drawnLum": 155.3,
+    "kind": "the head's skin",
+    "triangle": "head 10407",
+    "paintLum": 127.2,
+    "facesTheCamera": 0.912,
+    "leansUpDeg": -18.3,
+    "faces": "front",
+    "placeAtRestMm": [
+     18.3,
+     -79.2,
+     35.9
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.0 mm"
+   }
+  },
+  {
+   "column": 828,
+   "row": 525,
+   "rise": 137.2,
+   "dark": {
+    "px": [
+     828,
+     524
+    ],
+    "drawnLum": 19.4,
+    "kind": "the head's skin",
+    "triangle": "head 10624",
+    "paintLum": 71.6,
+    "facesTheCamera": 0.832,
+    "leansUpDeg": -19.6,
+    "faces": "front",
+    "placeAtRestMm": [
+     19.6,
+     -80.7,
+     34.6
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.4 mm"
+   },
+   "lit": {
+    "px": [
+     828,
+     525
+    ],
+    "drawnLum": 156.6,
+    "kind": "the head's skin",
+    "triangle": "head 10624",
+    "paintLum": 115.4,
+    "facesTheCamera": 0.832,
+    "leansUpDeg": -19.6,
+    "faces": "front",
+    "placeAtRestMm": [
+     19.6,
+     -80.7,
+     34.6
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.0 mm"
+   }
+  },
+  {
+   "column": 829,
+   "row": 525,
+   "rise": 151.5,
+   "dark": {
+    "px": [
+     829,
+     524
+    ],
+    "drawnLum": 31.6,
+    "kind": "the head's skin",
+    "triangle": "head 10624",
+    "paintLum": 77.6,
+    "facesTheCamera": 0.832,
+    "leansUpDeg": -19.6,
+    "faces": "front",
+    "placeAtRestMm": [
+     19.6,
+     -80.7,
+     34.6
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.2 mm"
+   },
+   "lit": {
+    "px": [
+     829,
+     525
+    ],
+    "drawnLum": 183.1,
+    "kind": "the head's skin",
+    "triangle": "head 10624",
+    "paintLum": 131.0,
+    "facesTheCamera": 0.831,
+    "leansUpDeg": -19.6,
+    "faces": "front",
+    "placeAtRestMm": [
+     19.6,
+     -80.7,
+     34.6
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 4.8 mm"
+   }
+  },
+  {
+   "column": 830,
+   "row": 525,
+   "rise": 144.2,
+   "dark": {
+    "px": [
+     830,
+     524
+    ],
+    "drawnLum": 56.0,
+    "kind": "the head's skin",
+    "triangle": "head 10624",
+    "paintLum": 78.9,
+    "facesTheCamera": 0.831,
+    "leansUpDeg": -19.6,
+    "faces": "front",
+    "placeAtRestMm": [
+     19.6,
+     -80.7,
+     34.6
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.0 mm"
+   },
+   "lit": {
+    "px": [
+     830,
+     525
+    ],
+    "drawnLum": 200.2,
+    "kind": "the head's skin",
+    "triangle": "head 10624",
+    "paintLum": 144.1,
+    "facesTheCamera": 0.831,
+    "leansUpDeg": -19.6,
+    "faces": "front",
+    "placeAtRestMm": [
+     19.6,
+     -80.7,
+     34.6
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 4.6 mm"
+   }
+  },
+  {
+   "column": 831,
+   "row": 524,
+   "rise": 80.2,
+   "dark": {
+    "px": [
+     831,
+     523
+    ],
+    "drawnLum": 9.3,
+    "kind": "the head's skin",
+    "triangle": "head 10624",
+    "paintLum": 59.2,
+    "facesTheCamera": 0.831,
+    "leansUpDeg": -19.6,
+    "faces": "front",
+    "placeAtRestMm": [
+     19.6,
+     -80.7,
+     34.6
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.5 mm"
+   },
+   "lit": {
+    "px": [
+     831,
+     524
+    ],
+    "drawnLum": 89.6,
+    "kind": "the head's skin",
+    "triangle": "head 10624",
+    "paintLum": 84.6,
+    "facesTheCamera": 0.831,
+    "leansUpDeg": -19.6,
+    "faces": "front",
+    "placeAtRestMm": [
+     19.6,
+     -80.7,
+     34.6
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.1 mm"
+   }
+  },
+  {
+   "column": 832,
+   "row": 524,
+   "rise": 107.7,
+   "dark": {
+    "px": [
+     832,
+     523
+    ],
+    "drawnLum": 10.0,
+    "kind": "the head's skin",
+    "triangle": "head 10623",
+    "paintLum": 54.0,
+    "facesTheCamera": 0.84,
+    "leansUpDeg": -22.1,
+    "faces": "front",
+    "placeAtRestMm": [
+     20.9,
+     -79.7,
+     34.8
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.7 mm"
+   },
+   "lit": {
+    "px": [
+     832,
+     524
+    ],
+    "drawnLum": 117.7,
+    "kind": "the head's skin",
+    "triangle": "head 10624",
+    "paintLum": 106.8,
+    "facesTheCamera": 0.831,
+    "leansUpDeg": -19.6,
+    "faces": "front",
+    "placeAtRestMm": [
+     19.6,
+     -80.7,
+     34.6
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.3 mm"
+   }
+  },
+  {
+   "column": 833,
+   "row": 524,
+   "rise": 104.0,
+   "dark": {
+    "px": [
+     833,
+     523
+    ],
+    "drawnLum": 10.7,
+    "kind": "the head's skin",
+    "triangle": "head 10623",
+    "paintLum": 60.7,
+    "facesTheCamera": 0.84,
+    "leansUpDeg": -22.1,
+    "faces": "front",
+    "placeAtRestMm": [
+     20.9,
+     -79.7,
+     34.8
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.8 mm"
+   },
+   "lit": {
+    "px": [
+     833,
+     524
+    ],
+    "drawnLum": 114.8,
+    "kind": "the head's skin",
+    "triangle": "head 10623",
+    "paintLum": 93.5,
+    "facesTheCamera": 0.84,
+    "leansUpDeg": -22.1,
+    "faces": "front",
+    "placeAtRestMm": [
+     20.9,
+     -79.7,
+     34.8
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.5 mm"
+   }
+  },
+  {
+   "column": 834,
+   "row": 524,
+   "rise": 93.7,
+   "dark": {
+    "px": [
+     834,
+     523
+    ],
+    "drawnLum": 10.7,
+    "kind": "the head's skin",
+    "triangle": "head 10623",
+    "paintLum": 57.5,
+    "facesTheCamera": 0.84,
+    "leansUpDeg": -22.1,
+    "faces": "front",
+    "placeAtRestMm": [
+     20.9,
+     -79.7,
+     34.8
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.0 mm"
+   },
+   "lit": {
+    "px": [
+     834,
+     524
+    ],
+    "drawnLum": 104.5,
+    "kind": "the head's skin",
+    "triangle": "head 10623",
+    "paintLum": 89.6,
+    "facesTheCamera": 0.84,
+    "leansUpDeg": -22.1,
+    "faces": "front",
+    "placeAtRestMm": [
+     20.9,
+     -79.7,
+     34.8
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.4 mm"
+   }
+  },
+  {
+   "column": 835,
+   "row": 524,
+   "rise": 120.9,
+   "dark": {
+    "px": [
+     835,
+     523
+    ],
+    "drawnLum": 11.0,
+    "kind": "the head's skin",
+    "triangle": "head 10360",
+    "paintLum": 54.5,
+    "facesTheCamera": 0.783,
+    "leansUpDeg": -22.6,
+    "faces": "front",
+    "placeAtRestMm": [
+     22.1,
+     -81.3,
+     33.3
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.9 mm"
+   },
+   "lit": {
+    "px": [
+     835,
+     524
+    ],
+    "drawnLum": 131.8,
+    "kind": "the head's skin",
+    "triangle": "head 10360",
+    "paintLum": 89.3,
+    "facesTheCamera": 0.783,
+    "leansUpDeg": -22.6,
+    "faces": "front",
+    "placeAtRestMm": [
+     22.1,
+     -81.3,
+     33.3
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.3 mm"
+   }
+  },
+  {
+   "column": 836,
+   "row": 524,
+   "rise": 140.2,
+   "dark": {
+    "px": [
+     836,
+     523
+    ],
+    "drawnLum": 16.6,
+    "kind": "the head's skin",
+    "triangle": "head 10360",
+    "paintLum": 61.7,
+    "facesTheCamera": 0.783,
+    "leansUpDeg": -22.6,
+    "faces": "front",
+    "placeAtRestMm": [
+     22.1,
+     -81.3,
+     33.3
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.7 mm"
+   },
+   "lit": {
+    "px": [
+     836,
+     524
+    ],
+    "drawnLum": 156.8,
+    "kind": "the head's skin",
+    "triangle": "head 10360",
+    "paintLum": 117.1,
+    "facesTheCamera": 0.783,
+    "leansUpDeg": -22.6,
+    "faces": "front",
+    "placeAtRestMm": [
+     22.1,
+     -81.3,
+     33.3
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.2 mm"
+   }
+  },
+  {
+   "column": 837,
+   "row": 524,
+   "rise": 143.1,
+   "dark": {
+    "px": [
+     837,
+     523
+    ],
+    "drawnLum": 25.4,
+    "kind": "the head's skin",
+    "triangle": "head 10360",
+    "paintLum": 60.3,
+    "facesTheCamera": 0.783,
+    "leansUpDeg": -22.6,
+    "faces": "front",
+    "placeAtRestMm": [
+     22.1,
+     -81.3,
+     33.3
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.7 mm"
+   },
+   "lit": {
+    "px": [
+     837,
+     524
+    ],
+    "drawnLum": 168.5,
+    "kind": "the head's skin",
+    "triangle": "head 10360",
+    "paintLum": 104.2,
+    "facesTheCamera": 0.782,
+    "leansUpDeg": -22.6,
+    "faces": "front",
+    "placeAtRestMm": [
+     22.1,
+     -81.3,
+     33.3
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.3 mm"
+   }
+  },
+  {
+   "column": 838,
+   "row": 524,
+   "rise": 150.1,
+   "dark": {
+    "px": [
+     838,
+     523
+    ],
+    "drawnLum": 34.4,
+    "kind": "the head's skin",
+    "triangle": "head 10359",
+    "paintLum": 68.1,
+    "facesTheCamera": 0.79,
+    "leansUpDeg": -25.3,
+    "faces": "front",
+    "placeAtRestMm": [
+     23.4,
+     -80.4,
+     33.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.9 mm"
+   },
+   "lit": {
+    "px": [
+     838,
+     524
+    ],
+    "drawnLum": 184.5,
+    "kind": "the head's skin",
+    "triangle": "head 10360",
+    "paintLum": 133.7,
+    "facesTheCamera": 0.782,
+    "leansUpDeg": -22.6,
+    "faces": "front",
+    "placeAtRestMm": [
+     22.1,
+     -81.3,
+     33.3
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.5 mm"
+   }
+  },
+  {
+   "column": 839,
+   "row": 524,
+   "rise": 154.5,
+   "dark": {
+    "px": [
+     839,
+     523
+    ],
+    "drawnLum": 38.0,
+    "kind": "the head's skin",
+    "triangle": "head 10359",
+    "paintLum": 69.1,
+    "facesTheCamera": 0.789,
+    "leansUpDeg": -25.3,
+    "faces": "front",
+    "placeAtRestMm": [
+     23.4,
+     -80.4,
+     33.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.1 mm"
+   },
+   "lit": {
+    "px": [
+     839,
+     524
+    ],
+    "drawnLum": 192.5,
+    "kind": "the head's skin",
+    "triangle": "head 10359",
+    "paintLum": 129.2,
+    "facesTheCamera": 0.789,
+    "leansUpDeg": -25.3,
+    "faces": "front",
+    "placeAtRestMm": [
+     23.4,
+     -80.4,
+     33.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.6 mm"
+   }
+  },
+  {
+   "column": 840,
+   "row": 524,
+   "rise": 150.0,
+   "dark": {
+    "px": [
+     840,
+     523
+    ],
+    "drawnLum": 40.0,
+    "kind": "the head's skin",
+    "triangle": "head 10359",
+    "paintLum": 72.1,
+    "facesTheCamera": 0.789,
+    "leansUpDeg": -25.3,
+    "faces": "front",
+    "placeAtRestMm": [
+     23.4,
+     -80.4,
+     33.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.2 mm"
+   },
+   "lit": {
+    "px": [
+     840,
+     524
+    ],
+    "drawnLum": 190.0,
+    "kind": "the head's skin",
+    "triangle": "head 10359",
+    "paintLum": 140.2,
+    "facesTheCamera": 0.789,
+    "leansUpDeg": -25.3,
+    "faces": "front",
+    "placeAtRestMm": [
+     23.4,
+     -80.4,
+     33.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.6 mm"
+   }
+  },
+  {
+   "column": 841,
+   "row": 524,
+   "rise": 134.2,
+   "dark": {
+    "px": [
+     841,
+     523
+    ],
+    "drawnLum": 55.1,
+    "kind": "the head's skin",
+    "triangle": "head 10362",
+    "paintLum": 78.9,
+    "facesTheCamera": 0.74,
+    "leansUpDeg": -25.7,
+    "faces": "front",
+    "placeAtRestMm": [
+     24.5,
+     -82.0,
+     32.0
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.2 mm"
+   },
+   "lit": {
+    "px": [
+     841,
+     524
+    ],
+    "drawnLum": 189.3,
+    "kind": "the head's skin",
+    "triangle": "head 10362",
+    "paintLum": 144.8,
+    "facesTheCamera": 0.74,
+    "leansUpDeg": -25.7,
+    "faces": "front",
+    "placeAtRestMm": [
+     24.5,
+     -82.0,
+     32.0
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.5 mm"
+   }
+  },
+  {
+   "column": 842,
+   "row": 523,
+   "rise": 61.5,
+   "dark": {
+    "px": [
+     842,
+     522
+    ],
+    "drawnLum": 8.4,
+    "kind": "the head's skin",
+    "triangle": "head 10362",
+    "paintLum": 56.9,
+    "facesTheCamera": 0.74,
+    "leansUpDeg": -25.7,
+    "faces": "front",
+    "placeAtRestMm": [
+     24.5,
+     -82.0,
+     32.0
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.7 mm"
+   },
+   "lit": {
+    "px": [
+     842,
+     523
+    ],
+    "drawnLum": 69.9,
+    "kind": "the head's skin",
+    "triangle": "head 10362",
+    "paintLum": 78.6,
+    "facesTheCamera": 0.74,
+    "leansUpDeg": -25.7,
+    "faces": "front",
+    "placeAtRestMm": [
+     24.5,
+     -82.0,
+     32.0
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.1 mm"
+   }
+  },
+  {
+   "column": 843,
+   "row": 523,
+   "rise": 68.3,
+   "dark": {
+    "px": [
+     843,
+     522
+    ],
+    "drawnLum": 9.3,
+    "kind": "the head's skin",
+    "triangle": "head 10362",
+    "paintLum": 64.6,
+    "facesTheCamera": 0.74,
+    "leansUpDeg": -25.7,
+    "faces": "front",
+    "placeAtRestMm": [
+     24.5,
+     -82.0,
+     32.0
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.6 mm"
+   },
+   "lit": {
+    "px": [
+     843,
+     523
+    ],
+    "drawnLum": 77.6,
+    "kind": "the head's skin",
+    "triangle": "head 10362",
+    "paintLum": 74.9,
+    "facesTheCamera": 0.74,
+    "leansUpDeg": -25.7,
+    "faces": "front",
+    "placeAtRestMm": [
+     24.5,
+     -82.0,
+     32.0
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.0 mm"
+   }
+  },
+  {
+   "column": 844,
+   "row": 523,
+   "rise": 65.7,
+   "dark": {
+    "px": [
+     844,
+     522
+    ],
+    "drawnLum": 8.0,
+    "kind": "the head's skin",
+    "triangle": "head 10361",
+    "paintLum": 58.6,
+    "facesTheCamera": 0.749,
+    "leansUpDeg": -32.4,
+    "faces": "front",
+    "placeAtRestMm": [
+     25.8,
+     -81.3,
+     32.0
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.6 mm"
+   },
+   "lit": {
+    "px": [
+     844,
+     523
+    ],
+    "drawnLum": 73.6,
+    "kind": "the head's skin",
+    "triangle": "head 10361",
+    "paintLum": 79.2,
+    "facesTheCamera": 0.749,
+    "leansUpDeg": -32.4,
+    "faces": "front",
+    "placeAtRestMm": [
+     25.8,
+     -81.3,
+     32.0
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.9 mm"
+   }
+  },
+  {
+   "column": 845,
+   "row": 524,
+   "rise": 147.2,
+   "dark": {
+    "px": [
+     845,
+     523
+    ],
+    "drawnLum": 36.6,
+    "kind": "the head's skin",
+    "triangle": "head 10361",
+    "paintLum": 57.3,
+    "facesTheCamera": 0.749,
+    "leansUpDeg": -32.4,
+    "faces": "front",
+    "placeAtRestMm": [
+     25.8,
+     -81.3,
+     32.0
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.0 mm"
+   },
+   "lit": {
+    "px": [
+     845,
+     524
+    ],
+    "drawnLum": 183.9,
+    "kind": "the head's skin",
+    "triangle": "head 10361",
+    "paintLum": 147.4,
+    "facesTheCamera": 0.749,
+    "leansUpDeg": -32.4,
+    "faces": "front",
+    "placeAtRestMm": [
+     25.8,
+     -81.3,
+     32.0
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.3 mm"
+   }
+  },
+  {
+   "column": 846,
+   "row": 524,
+   "rise": 137.2,
+   "dark": {
+    "px": [
+     846,
+     523
+    ],
+    "drawnLum": 15.4,
+    "kind": "the head's skin",
+    "triangle": "head 10361",
+    "paintLum": 58.3,
+    "facesTheCamera": 0.749,
+    "leansUpDeg": -32.4,
+    "faces": "front",
+    "placeAtRestMm": [
+     25.8,
+     -81.3,
+     32.0
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.1 mm"
+   },
+   "lit": {
+    "px": [
+     846,
+     524
+    ],
+    "drawnLum": 152.7,
+    "kind": "the head's skin",
+    "triangle": "head 10361",
+    "paintLum": 136.7,
+    "facesTheCamera": 0.749,
+    "leansUpDeg": -32.4,
+    "faces": "front",
+    "placeAtRestMm": [
+     25.8,
+     -81.3,
+     32.0
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.4 mm"
+   }
+  },
+  {
+   "column": 847,
+   "row": 524,
+   "rise": 88.3,
+   "dark": {
+    "px": [
+     847,
+     523
+    ],
+    "drawnLum": 9.1,
+    "kind": "the head's skin",
+    "triangle": "head 10344",
+    "paintLum": 57.3,
+    "facesTheCamera": 0.776,
+    "leansUpDeg": -31.8,
+    "faces": "front",
+    "placeAtRestMm": [
+     26.8,
+     -83.0,
+     30.3
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.2 mm"
+   },
+   "lit": {
+    "px": [
+     847,
+     524
+    ],
+    "drawnLum": 97.4,
+    "kind": "the head's skin",
+    "triangle": "head 10344",
+    "paintLum": 83.8,
+    "facesTheCamera": 0.776,
+    "leansUpDeg": -31.8,
+    "faces": "front",
+    "placeAtRestMm": [
+     26.8,
+     -83.0,
+     30.3
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.6 mm"
+   }
+  },
+  {
+   "column": 848,
+   "row": 525,
+   "rise": 134.7,
+   "dark": {
+    "px": [
+     848,
+     524
+    ],
+    "drawnLum": 40.5,
+    "kind": "the head's skin",
+    "triangle": "head 10344",
+    "paintLum": 64.9,
+    "facesTheCamera": 0.776,
+    "leansUpDeg": -31.8,
+    "faces": "front",
+    "placeAtRestMm": [
+     26.8,
+     -83.0,
+     30.3
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.0 mm"
+   },
+   "lit": {
+    "px": [
+     848,
+     525
+    ],
+    "drawnLum": 175.1,
+    "kind": "the head's skin",
+    "triangle": "head 10344",
+    "paintLum": 147.9,
+    "facesTheCamera": 0.775,
+    "leansUpDeg": -31.8,
+    "faces": "front",
+    "placeAtRestMm": [
+     26.8,
+     -83.0,
+     30.3
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.5 mm"
+   }
+  },
+  {
+   "column": 849,
+   "row": 525,
+   "rise": 133.5,
+   "dark": {
+    "px": [
+     849,
+     524
+    ],
+    "drawnLum": 14.2,
+    "kind": "the head's skin",
+    "triangle": "head 10343",
+    "paintLum": 57.5,
+    "facesTheCamera": 0.777,
+    "leansUpDeg": -29.4,
+    "faces": "front",
+    "placeAtRestMm": [
+     28.3,
+     -82.3,
+     30.0
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.5 mm"
+   },
+   "lit": {
+    "px": [
+     849,
+     525
+    ],
+    "drawnLum": 147.8,
+    "kind": "the head's skin",
+    "triangle": "head 10344",
+    "paintLum": 135.0,
+    "facesTheCamera": 0.775,
+    "leansUpDeg": -31.8,
+    "faces": "front",
+    "placeAtRestMm": [
+     26.8,
+     -83.0,
+     30.3
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.8 mm"
+   }
+  },
+  {
+   "column": 850,
+   "row": 525,
+   "rise": 78.2,
+   "dark": {
+    "px": [
+     850,
+     524
+    ],
+    "drawnLum": 8.2,
+    "kind": "the head's skin",
+    "triangle": "head 10343",
+    "paintLum": 54.0,
+    "facesTheCamera": 0.776,
+    "leansUpDeg": -29.4,
+    "faces": "front",
+    "placeAtRestMm": [
+     28.3,
+     -82.3,
+     30.0
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.7 mm"
+   },
+   "lit": {
+    "px": [
+     850,
+     525
+    ],
+    "drawnLum": 86.4,
+    "kind": "the head's skin",
+    "triangle": "head 10343",
+    "paintLum": 81.1,
+    "facesTheCamera": 0.776,
+    "leansUpDeg": -29.4,
+    "faces": "front",
+    "placeAtRestMm": [
+     28.3,
+     -82.3,
+     30.0
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.9 mm"
+   }
+  },
+  {
+   "column": 851,
+   "row": 526,
+   "rise": 139.3,
+   "dark": {
+    "px": [
+     851,
+     525
+    ],
+    "drawnLum": 24.6,
+    "kind": "the head's skin",
+    "triangle": "head 10343",
+    "paintLum": 60.9,
+    "facesTheCamera": 0.776,
+    "leansUpDeg": -29.4,
+    "faces": "front",
+    "placeAtRestMm": [
+     28.3,
+     -82.3,
+     30.0
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.0 mm"
+   },
+   "lit": {
+    "px": [
+     851,
+     526
+    ],
+    "drawnLum": 163.9,
+    "kind": "the head's skin",
+    "triangle": "head 10343",
+    "paintLum": 150.0,
+    "facesTheCamera": 0.776,
+    "leansUpDeg": -29.4,
+    "faces": "front",
+    "placeAtRestMm": [
+     28.3,
+     -82.3,
+     30.0
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.3 mm"
+   }
+  },
+  {
+   "column": 852,
+   "row": 526,
+   "rise": 115.3,
+   "dark": {
+    "px": [
+     852,
+     525
+    ],
+    "drawnLum": 11.4,
+    "kind": "the head's skin",
+    "triangle": "head 10343",
+    "paintLum": 57.5,
+    "facesTheCamera": 0.776,
+    "leansUpDeg": -29.4,
+    "faces": "front",
+    "placeAtRestMm": [
+     28.3,
+     -82.3,
+     30.0
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.1 mm"
+   },
+   "lit": {
+    "px": [
+     852,
+     526
+    ],
+    "drawnLum": 126.7,
+    "kind": "the head's skin",
+    "triangle": "head 10343",
+    "paintLum": 136.0,
+    "facesTheCamera": 0.776,
+    "leansUpDeg": -29.4,
+    "faces": "front",
+    "placeAtRestMm": [
+     28.3,
+     -82.3,
+     30.0
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.5 mm"
+   }
+  },
+  {
+   "column": 853,
+   "row": 526,
+   "rise": 96.7,
+   "dark": {
+    "px": [
+     853,
+     525
+    ],
+    "drawnLum": 10.0,
+    "kind": "the head's skin",
+    "triangle": "head 10292",
+    "paintLum": 54.0,
+    "facesTheCamera": 0.775,
+    "leansUpDeg": -29.4,
+    "faces": "front",
+    "placeAtRestMm": [
+     30.1,
+     -83.2,
+     28.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.6 mm"
+   },
+   "lit": {
+    "px": [
+     853,
+     526
+    ],
+    "drawnLum": 106.8,
+    "kind": "the head's skin",
+    "triangle": "head 10292",
+    "paintLum": 109.1,
+    "facesTheCamera": 0.775,
+    "leansUpDeg": -29.4,
+    "faces": "front",
+    "placeAtRestMm": [
+     30.1,
+     -83.2,
+     28.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.1 mm"
+   }
+  },
+  {
+   "column": 854,
+   "row": 526,
+   "rise": 93.7,
+   "dark": {
+    "px": [
+     854,
+     525
+    ],
+    "drawnLum": 11.2,
+    "kind": "the head's skin",
+    "triangle": "head 10292",
+    "paintLum": 60.5,
+    "facesTheCamera": 0.775,
+    "leansUpDeg": -29.4,
+    "faces": "front",
+    "placeAtRestMm": [
+     30.1,
+     -83.2,
+     28.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 7.2 mm"
+   },
+   "lit": {
+    "px": [
+     854,
+     526
+    ],
+    "drawnLum": 104.8,
+    "kind": "the head's skin",
+    "triangle": "head 10292",
+    "paintLum": 110.9,
+    "facesTheCamera": 0.775,
+    "leansUpDeg": -29.4,
+    "faces": "front",
+    "placeAtRestMm": [
+     30.1,
+     -83.2,
+     28.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.7 mm"
+   }
+  },
+  {
+   "column": 855,
+   "row": 526,
+   "rise": 103.2,
+   "dark": {
+    "px": [
+     855,
+     525
+    ],
+    "drawnLum": 9.7,
+    "kind": "the head's skin",
+    "triangle": "head 10292",
+    "paintLum": 58.3,
+    "facesTheCamera": 0.775,
+    "leansUpDeg": -29.4,
+    "faces": "front",
+    "placeAtRestMm": [
+     30.1,
+     -83.2,
+     28.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 7.8 mm"
+   },
+   "lit": {
+    "px": [
+     855,
+     526
+    ],
+    "drawnLum": 113.0,
+    "kind": "the head's skin",
+    "triangle": "head 10292",
+    "paintLum": 116.5,
+    "facesTheCamera": 0.775,
+    "leansUpDeg": -29.4,
+    "faces": "front",
+    "placeAtRestMm": [
+     30.1,
+     -83.2,
+     28.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 7.2 mm"
+   }
+  },
+  {
+   "column": 856,
+   "row": 526,
+   "rise": 103.4,
+   "dark": {
+    "px": [
+     856,
+     525
+    ],
+    "drawnLum": 9.5,
+    "kind": "the head's skin",
+    "triangle": "head 10292",
+    "paintLum": 57.0,
+    "facesTheCamera": 0.775,
+    "leansUpDeg": -29.4,
+    "faces": "front",
+    "placeAtRestMm": [
+     30.1,
+     -83.2,
+     28.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 8.3 mm"
+   },
+   "lit": {
+    "px": [
+     856,
+     526
+    ],
+    "drawnLum": 113.0,
+    "kind": "the head's skin",
+    "triangle": "head 10293",
+    "paintLum": 96.0,
+    "facesTheCamera": 0.679,
+    "leansUpDeg": -36.5,
+    "faces": "front",
+    "placeAtRestMm": [
+     30.3,
+     -84.4,
+     27.4
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 7.4 mm"
+   }
+  },
+  {
+   "column": 857,
+   "row": 526,
+   "rise": 90.2,
+   "dark": {
+    "px": [
+     857,
+     525
+    ],
+    "drawnLum": 10.2,
+    "kind": "the head's skin",
+    "triangle": "head 10292",
+    "paintLum": 56.7,
+    "facesTheCamera": 0.775,
+    "leansUpDeg": -29.4,
+    "faces": "front",
+    "placeAtRestMm": [
+     30.1,
+     -83.2,
+     28.5
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 8.6 mm"
+   },
+   "lit": {
+    "px": [
+     857,
+     526
+    ],
+    "drawnLum": 100.5,
+    "kind": "the head's skin",
+    "triangle": "head 10293",
+    "paintLum": 99.8,
+    "facesTheCamera": 0.679,
+    "leansUpDeg": -36.5,
+    "faces": "front",
+    "placeAtRestMm": [
+     30.3,
+     -84.4,
+     27.4
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 7.7 mm"
+   }
+  },
+  {
+   "column": 858,
+   "row": 526,
+   "rise": 75.6,
+   "dark": {
+    "px": [
+     858,
+     525
+    ],
+    "drawnLum": 10.2,
+    "kind": "the head's skin",
+    "triangle": "head 10293",
+    "paintLum": 56.0,
+    "facesTheCamera": 0.679,
+    "leansUpDeg": -36.5,
+    "faces": "front",
+    "placeAtRestMm": [
+     30.3,
+     -84.4,
+     27.4
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 8.8 mm"
+   },
+   "lit": {
+    "px": [
+     858,
+     526
+    ],
+    "drawnLum": 85.8,
+    "kind": "the head's skin",
+    "triangle": "head 10294",
+    "paintLum": 92.2,
+    "facesTheCamera": 0.621,
+    "leansUpDeg": -37.7,
+    "faces": "front",
+    "placeAtRestMm": [
+     32.5,
+     -84.4,
+     26.0
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 7.8 mm"
+   }
+  },
+  {
+   "column": 859,
+   "row": 526,
+   "rise": 81.5,
+   "dark": {
+    "px": [
+     859,
+     525
+    ],
+    "drawnLum": 9.7,
+    "kind": "the head's skin",
+    "triangle": "head 10294",
+    "paintLum": 57.7,
+    "facesTheCamera": 0.621,
+    "leansUpDeg": -37.7,
+    "faces": "front",
+    "placeAtRestMm": [
+     32.5,
+     -84.4,
+     26.0
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 9.0 mm"
+   },
+   "lit": {
+    "px": [
+     859,
+     526
+    ],
+    "drawnLum": 91.2,
+    "kind": "the head's skin",
+    "triangle": "head 10294",
+    "paintLum": 93.5,
+    "facesTheCamera": 0.621,
+    "leansUpDeg": -37.7,
+    "faces": "front",
+    "placeAtRestMm": [
+     32.5,
+     -84.4,
+     26.0
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 8.3 mm"
+   }
+  },
+  {
+   "column": 860,
+   "row": 526,
+   "rise": 91.7,
+   "dark": {
+    "px": [
+     860,
+     525
+    ],
+    "drawnLum": 9.7,
+    "kind": "the head's skin",
+    "triangle": "head 10294",
+    "paintLum": 60.1,
+    "facesTheCamera": 0.621,
+    "leansUpDeg": -37.7,
+    "faces": "front",
+    "placeAtRestMm": [
+     32.5,
+     -84.4,
+     26.0
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 9.5 mm"
+   },
+   "lit": {
+    "px": [
+     860,
+     526
+    ],
+    "drawnLum": 101.5,
+    "kind": "the head's skin",
+    "triangle": "head 10294",
+    "paintLum": 96.1,
+    "facesTheCamera": 0.621,
+    "leansUpDeg": -37.7,
+    "faces": "front",
+    "placeAtRestMm": [
+     32.5,
+     -84.4,
+     26.0
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 8.8 mm"
+   }
+  },
+  {
+   "column": 861,
+   "row": 526,
+   "rise": 89.1,
+   "dark": {
+    "px": [
+     861,
+     525
+    ],
+    "drawnLum": 11.4,
+    "kind": "the head's skin",
+    "triangle": "head 10294",
+    "paintLum": 59.0,
+    "facesTheCamera": 0.621,
+    "leansUpDeg": -37.7,
+    "faces": "front",
+    "placeAtRestMm": [
+     32.5,
+     -84.4,
+     26.0
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 10.1 mm"
+   },
+   "lit": {
+    "px": [
+     861,
+     526
+    ],
+    "drawnLum": 100.5,
+    "kind": "the head's skin",
+    "triangle": "head 10294",
+    "paintLum": 92.3,
+    "facesTheCamera": 0.62,
+    "leansUpDeg": -37.7,
+    "faces": "front",
+    "placeAtRestMm": [
+     32.5,
+     -84.4,
+     26.0
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 9.3 mm"
+   }
+  },
+  {
+   "column": 862,
+   "row": 526,
+   "rise": 79.1,
+   "dark": {
+    "px": [
+     862,
+     525
+    ],
+    "drawnLum": 11.9,
+    "kind": "the head's skin",
+    "triangle": "head 10294",
+    "paintLum": 80.0,
+    "facesTheCamera": 0.62,
+    "leansUpDeg": -37.7,
+    "faces": "front",
+    "placeAtRestMm": [
+     32.5,
+     -84.4,
+     26.0
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 10.6 mm"
+   },
+   "lit": {
+    "px": [
+     862,
+     526
+    ],
+    "drawnLum": 91.0,
+    "kind": "the head's skin",
+    "triangle": "head 10295",
+    "paintLum": 117.1,
+    "facesTheCamera": 0.617,
+    "leansUpDeg": -37.8,
+    "faces": "front",
+    "placeAtRestMm": [
+     32.6,
+     -85.6,
+     24.8
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 9.8 mm"
+   }
+  },
+  {
+   "column": 863,
+   "row": 526,
+   "rise": 69.9,
+   "dark": {
+    "px": [
+     863,
+     525
+    ],
+    "drawnLum": 11.4,
+    "kind": "the head's skin",
+    "triangle": "head 10294",
+    "paintLum": 61.1,
+    "facesTheCamera": 0.62,
+    "leansUpDeg": -37.7,
+    "faces": "front",
+    "placeAtRestMm": [
+     32.5,
+     -84.4,
+     26.0
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 11.1 mm"
+   },
+   "lit": {
+    "px": [
+     863,
+     526
+    ],
+    "drawnLum": 81.3,
+    "kind": "the head's skin",
+    "triangle": "head 10295",
+    "paintLum": 116.0,
+    "facesTheCamera": 0.617,
+    "leansUpDeg": -37.8,
+    "faces": "front",
+    "placeAtRestMm": [
+     32.6,
+     -85.6,
+     24.8
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 10.3 mm"
+   }
+  },
+  {
+   "column": 864,
+   "row": 527,
+   "rise": 84.6,
+   "dark": {
+    "px": [
+     864,
+     526
+    ],
+    "drawnLum": 63.7,
+    "kind": "the head's skin",
+    "triangle": "head 10287",
+    "paintLum": 120.5,
+    "facesTheCamera": 0.637,
+    "leansUpDeg": -37.4,
+    "faces": "front",
+    "placeAtRestMm": [
+     34.3,
+     -86.3,
+     23.1
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 10.2 mm"
+   },
+   "lit": {
+    "px": [
+     864,
+     527
+    ],
+    "drawnLum": 148.3,
+    "kind": "the head's skin",
+    "triangle": "head 10287",
+    "paintLum": 154.3,
+    "facesTheCamera": 0.636,
+    "leansUpDeg": -37.4,
+    "faces": "front",
+    "placeAtRestMm": [
+     34.3,
+     -86.3,
+     23.1
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 8.6 mm"
+   }
+  },
+  {
+   "column": 865,
+   "row": 527,
+   "rise": 101.9,
+   "dark": {
+    "px": [
+     865,
+     526
+    ],
+    "drawnLum": 26.0,
+    "kind": "the head's skin",
+    "triangle": "head 10287",
+    "paintLum": 99.5,
+    "facesTheCamera": 0.637,
+    "leansUpDeg": -37.4,
+    "faces": "front",
+    "placeAtRestMm": [
+     34.3,
+     -86.3,
+     23.1
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 10.4 mm"
+   },
+   "lit": {
+    "px": [
+     865,
+     527
+    ],
+    "drawnLum": 127.9,
+    "kind": "the head's skin",
+    "triangle": "head 10287",
+    "paintLum": 146.1,
+    "facesTheCamera": 0.636,
+    "leansUpDeg": -37.4,
+    "faces": "front",
+    "placeAtRestMm": [
+     34.3,
+     -86.3,
+     23.1
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 9.3 mm"
+   }
+  },
+  {
+   "column": 866,
+   "row": 527,
+   "rise": 71.3,
+   "dark": {
+    "px": [
+     866,
+     526
+    ],
+    "drawnLum": 11.8,
+    "kind": "the head's skin",
+    "triangle": "head 10286",
+    "paintLum": 63.4,
+    "facesTheCamera": 0.629,
+    "leansUpDeg": -33.8,
+    "faces": "front",
+    "placeAtRestMm": [
+     35.4,
+     -85.9,
+     22.4
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 11.1 mm"
+   },
+   "lit": {
+    "px": [
+     866,
+     527
+    ],
+    "drawnLum": 83.1,
+    "kind": "the head's skin",
+    "triangle": "head 10286",
+    "paintLum": 118.8,
+    "facesTheCamera": 0.629,
+    "leansUpDeg": -33.8,
+    "faces": "front",
+    "placeAtRestMm": [
+     35.4,
+     -85.9,
+     22.4
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 10.1 mm"
+   }
+  },
+  {
+   "column": 867,
+   "row": 528,
+   "rise": 66.4,
+   "dark": {
+    "px": [
+     867,
+     527
+    ],
+    "drawnLum": 52.1,
+    "kind": "the head's skin",
+    "triangle": "head 10286",
+    "paintLum": 114.1,
+    "facesTheCamera": 0.629,
+    "leansUpDeg": -33.8,
+    "faces": "front",
+    "placeAtRestMm": [
+     35.4,
+     -85.9,
+     22.4
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 10.5 mm"
+   },
+   "lit": {
+    "px": [
+     867,
+     528
+    ],
+    "drawnLum": 118.5,
+    "kind": "the head's skin",
+    "triangle": "head 10286",
+    "paintLum": 150.4,
+    "facesTheCamera": 0.629,
+    "leansUpDeg": -33.8,
+    "faces": "front",
+    "placeAtRestMm": [
+     35.4,
+     -85.9,
+     22.4
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 9.6 mm"
+   }
+  },
+  {
+   "column": 868,
+   "row": 528,
+   "rise": 72.1,
+   "dark": {
+    "px": [
+     868,
+     527
+    ],
+    "drawnLum": 32.2,
+    "kind": "the head's skin",
+    "triangle": "head 10286",
+    "paintLum": 97.8,
+    "facesTheCamera": 0.629,
+    "leansUpDeg": -33.8,
+    "faces": "front",
+    "placeAtRestMm": [
+     35.4,
+     -85.9,
+     22.4
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 9.5 mm"
+   },
+   "lit": {
+    "px": [
+     868,
+     528
+    ],
+    "drawnLum": 104.3,
+    "kind": "the head's skin",
+    "triangle": "head 10286",
+    "paintLum": 152.1,
+    "facesTheCamera": 0.628,
+    "leansUpDeg": -33.8,
+    "faces": "front",
+    "placeAtRestMm": [
+     35.4,
+     -85.9,
+     22.4
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 8.6 mm"
+   }
+  },
+  {
+   "column": 869,
+   "row": 528,
+   "rise": 63.8,
+   "dark": {
+    "px": [
+     869,
+     527
+    ],
+    "drawnLum": 19.1,
+    "kind": "the head's skin",
+    "triangle": "head 10302",
+    "paintLum": 70.7,
+    "facesTheCamera": 0.68,
+    "leansUpDeg": -34.3,
+    "faces": "front",
+    "placeAtRestMm": [
+     36.2,
+     -87.3,
+     20.7
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 8.4 mm"
+   },
+   "lit": {
+    "px": [
+     869,
+     528
+    ],
+    "drawnLum": 82.9,
+    "kind": "the head's skin",
+    "triangle": "head 10302",
+    "paintLum": 133.3,
+    "facesTheCamera": 0.68,
+    "leansUpDeg": -34.3,
+    "faces": "front",
+    "placeAtRestMm": [
+     36.2,
+     -87.3,
+     20.7
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 7.7 mm"
+   }
+  },
+  {
+   "column": 871,
+   "row": 529,
+   "rise": 76.6,
+   "dark": {
+    "px": [
+     871,
+     528
+    ],
+    "drawnLum": 33.0,
+    "kind": "the head's skin",
+    "triangle": "head 10332",
+    "paintLum": 95.9,
+    "facesTheCamera": 0.528,
+    "leansUpDeg": -54.6,
+    "faces": "front",
+    "placeAtRestMm": [
+     38.1,
+     -85.3,
+     21.1
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.7 mm"
+   },
+   "lit": {
+    "px": [
+     871,
+     529
+    ],
+    "drawnLum": 109.6,
+    "kind": "the head's skin",
+    "triangle": "head 10301",
+    "paintLum": 152.1,
+    "facesTheCamera": 0.654,
+    "leansUpDeg": -29.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     37.2,
+     -87.0,
+     20.0
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.2 mm"
+   }
+  },
+  {
+   "column": 872,
+   "row": 529,
+   "rise": 79.8,
+   "dark": {
+    "px": [
+     872,
+     528
+    ],
+    "drawnLum": 13.4,
+    "kind": "the head's skin",
+    "triangle": "head 10332",
+    "paintLum": 64.3,
+    "facesTheCamera": 0.528,
+    "leansUpDeg": -54.6,
+    "faces": "front",
+    "placeAtRestMm": [
+     38.1,
+     -85.3,
+     21.1
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 6.5 mm"
+   },
+   "lit": {
+    "px": [
+     872,
+     529
+    ],
+    "drawnLum": 93.2,
+    "kind": "the head's skin",
+    "triangle": "head 10301",
+    "paintLum": 141.1,
+    "facesTheCamera": 0.653,
+    "leansUpDeg": -29.9,
+    "faces": "front",
+    "placeAtRestMm": [
+     37.2,
+     -87.0,
+     20.0
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.7 mm"
+   }
+  },
+  {
+   "column": 875,
+   "row": 531,
+   "rise": 64.3,
+   "dark": {
+    "px": [
+     875,
+     530
+    ],
+    "drawnLum": 30.3,
+    "kind": "the head's skin",
+    "triangle": "head 10333",
+    "paintLum": 80.1,
+    "facesTheCamera": 0.527,
+    "leansUpDeg": -45.4,
+    "faces": "front",
+    "placeAtRestMm": [
+     40.3,
+     -87.3,
+     18.4
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.8 mm"
+   },
+   "lit": {
+    "px": [
+     875,
+     531
+    ],
+    "drawnLum": 94.6,
+    "kind": "the head's skin",
+    "triangle": "head 10333",
+    "paintLum": 149.6,
+    "facesTheCamera": 0.526,
+    "leansUpDeg": -45.4,
+    "faces": "front",
+    "placeAtRestMm": [
+     40.3,
+     -87.3,
+     18.4
+    ],
+    "channelAt255": false,
+    "nextBehind": "the mouth's piece 5, 5.0 mm"
+   }
+  }
+ ],
+ "checkout": {
+  "commit": "d2cb777c6bfd4b98a43b798f5801f1801ae23816",
+  "filesThatDifferFromTheCommit": 0
+ }
+}
