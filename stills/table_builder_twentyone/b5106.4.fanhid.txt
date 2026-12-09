@@ -1,0 +1,43 @@
+B5106 (4): is the line's fan hidden by Donnie's head from the seat at ticks 120 and 121? table_builder_twentyone. A read of the strip takes and stills; no draw, no build.
+COMMAND python3 /home/user/probes/fanhid.py   (sha256 32c1a246a424f09b080f65bf2e439730e3ba1323ac96c5107dc1a5a59d78c7cb); RUN 10:12:30 AM MT
+26d2d379 t119:
+   card.3 px (1257.6, 746.5) cell (257.6, 106.5) 1390 mm from the eye: still (226,158,123) skin
+   card.6 px (1244.3, 745.9) cell (244.3, 105.9) 1372 mm from the eye: still (221,156,120) skin
+   card.10 px (1274.6, 746.8) cell (274.6, 106.8) 1402 mm from the eye: still (227,159,123) skin
+   card.14 px (1236.1, 745.0) cell (236.1, 105.0) 1349 mm from the eye: still (208,139,103) skin
+   card.22 px (1293.5, 746.7) cell (293.5, 106.7) 1407 mm from the eye: still (199,123,90) skin
+26d2d379 t120:
+   card.3 px (1284.1, 757.1) cell (284.1, 117.1) 1414 mm from the eye: still (21,3,3) dark
+   card.6 px (1271.4, 756.6) cell (271.4, 116.6) 1396 mm from the eye: still (31,5,5) dark
+   card.10 px (1300.5, 757.3) cell (300.5, 117.3) 1427 mm from the eye: still (6,0,0) dark
+   card.14 px (1263.9, 755.9) cell (263.9, 115.9) 1373 mm from the eye: still (175,87,68) skin
+   card.22 px (1318.9, 757.1) cell (318.9, 117.1) 1432 mm from the eye: still (12,1,1) dark
+26d2d379 t121:
+   card.3 px (1328.7, 772.7) cell (328.7, 132.7) 1441 mm from the eye: still (147,78,52) other
+   card.6 px (1316.9, 772.4) cell (316.9, 132.4) 1422 mm from the eye: still (111,52,34) other
+   card.10 px (1344.3, 772.7) cell (344.3, 132.7) 1454 mm from the eye: still (193,119,86) skin
+   card.14 px (1310.3, 772.1) cell (310.3, 132.1) 1399 mm from the eye: still (112,53,34) other
+   card.22 px (1362.2, 772.5) cell (362.2, 132.5) 1461 mm from the eye: still (192,118,85) skin
+6114557f t119:
+   card.3 px (1235.9, 744.0) cell (235.9, 104.0) 1369 mm from the eye: still (207,138,102) skin
+   card.6 px (1222.0, 743.3) cell (222.0, 103.3) 1351 mm from the eye: still (211,144,108) skin
+   card.10 px (1253.4, 744.3) cell (253.4, 104.3) 1381 mm from the eye: still (220,151,116) skin
+   card.14 px (1213.3, 742.4) cell (213.3, 102.4) 1329 mm from the eye: still (0,0,0) dark
+   card.22 px (1272.7, 744.2) cell (272.7, 104.2) 1385 mm from the eye: still (217,147,111) skin
+6114557f t120:
+   card.3 px (1260.4, 755.9) cell (260.4, 115.9) 1392 mm from the eye: still (218,141,108) skin
+   card.6 px (1247.1, 755.4) cell (247.1, 115.4) 1374 mm from the eye: still (231,166,129) skin
+   card.10 px (1277.3, 756.1) cell (277.3, 116.1) 1404 mm from the eye: still (32,6,5) dark
+   card.14 px (1239.0, 754.7) cell (239.0, 114.7) 1351 mm from the eye: still (231,164,128) skin
+   card.22 px (1296.1, 755.9) cell (296.1, 115.9) 1409 mm from the eye: still (14,1,1) dark
+6114557f t121:
+   card.3 px (1283.9, 771.6) cell (283.9, 131.6) 1413 mm from the eye: still (105,47,30) dark
+   card.6 px (1271.2, 771.3) cell (271.2, 131.3) 1395 mm from the eye: still (141,70,45) other
+   card.10 px (1300.3, 771.6) cell (300.3, 131.6) 1426 mm from the eye: still (106,49,32) dark
+   card.14 px (1263.6, 770.9) cell (263.6, 130.9) 1372 mm from the eye: still (161,84,55) skin
+   card.22 px (1318.7, 771.4) cell (318.7, 131.4) 1431 mm from the eye: still (115,55,35) other
+Donnie's head in the take (slices.men.Donnie.head) at tick 120, line: (0.8375, 1.2852, -0.0109); from the seat's eye (0, 1.2, 0.898): 1239 mm (sqrt(837.5^2 + 85.2^2 + 908.9^2)).
+READ: at tick 120 on the line the five cards' middles cast to cell x 264..319, y 116..117 of the strip's cut, 1373..1432 mm from the eye, further than the head's middle (1239 mm);
+the still shows there the head's colours (one skin, four dark; two of the dark px are also black by rq3's fan rule, so the px alone do not part brow from card: UNKNOWN for those two).
+rq3 MEASURED no fan piece of 5 px in U1-6. The trial's fan at tick 120 has two middles at cell x 239 and 247 with the stub in sight left of x 219 (rq3: (197..217,113..116)).
+MEASURED by table_builder_twentyone, NOT CHECKED. Headset: UNKNOWN.
