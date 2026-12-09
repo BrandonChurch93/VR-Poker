@@ -1,0 +1,14 @@
+diff --git a/src/scenes/men/holds.measured.json b/src/scenes/men/holds.measured.json
+index 0f28367e..5b394553 100644
+--- a/src/scenes/men/holds.measured.json
++++ b/src/scenes/men/holds.measured.json
+@@ -7 +7 @@
+-    "vince-head.film.glb": "2eae7bc5e0e87b2d2583b1bfb6c2e23c6a8a2aa1beb647f61b9dad0bd1621af6",
++    "vince-head.film.glb": "e46e8164da9b7d0c84b49f6339745e83a42c04f4cdb58d4033e2e944fccdfba9",
+diff --git a/src/scenes/men/lips.measured.json b/src/scenes/men/lips.measured.json
+index d0a74cab..357330e4 100644
+--- a/src/scenes/men/lips.measured.json
++++ b/src/scenes/men/lips.measured.json
+@@ -88 +88 @@
+-      "head": "2eae7bc5e0e87b2d2583b1bfb6c2e23c6a8a2aa1beb647f61b9dad0bd1621af6",
++      "head": "e46e8164da9b7d0c84b49f6339745e83a42c04f4cdb58d4033e2e944fccdfba9",

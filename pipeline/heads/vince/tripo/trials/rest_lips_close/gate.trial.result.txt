@@ -1,0 +1,26 @@
+gate5.sh trial_rlc /tmp/vh/pair_trial /tmp/vh/pinsmake, alone, started 7:43:55 AM MT Dec 9 2026, ended 8:02:36 AM MT (clock read)
+tree: c697548fc2782f617f7338ee52356162844df0e3 (never pushed; parents e70b61c8a3bd4cbda7e5cff71a799acedd35f9ab d5206ac33708400487c5ddb18493e0feed8c4111); tests/faces.head.vince.test.ts of agent/head-vince 2fd94813 laid over it
+blobs laid (film, rough, shape_pins.json, shape_pins.points.json):
+ce2108cbbc380eef25c1ad16bf692e433231bf95
+b8de1b3f95d5de4ba7b3567688b892013957f8fc
+6f63c3490290ae94ebd569b2fdd5754a3f989964
+fdb72406a2bf2e5ee3d9e61357a255f2f2d4b21c
+fit_head.json 601fe4f8 (pair n's)
+tsc 0 in 5 s
+vitest 1 in 1116 s
+tree back
+⎯⎯⎯⎯⎯⎯ Failed Tests 14 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  4 failed | 71 passed (75)
+      Tests  14 failed | 319 passed | 20 expected fail | 5 skipped (358)
+   Duration  1114.77s (transform 6.83s, setup 0ms, import 25.71s, tests 1375.71s, environment 7ms)
+red lines: 14
+
+the row at line 996 as the gate printed it:
+faces: Vince's film head, his resting face, from the front, 2009 by 275 cells of 0.05 mm round the lips' rim: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0 cells; not asked: the lining 0, the skin behind the lips 38752, nothing 0
+faces: Vince's film head, his resting face, from the proofs' eye, 1902 by 268 cells of 0.05 mm round the lips' rim: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0 cells; not asked: the lining 0, the skin behind the lips 37225, nothing 0
+faces: Vince's film head, no weight at all, from the front, 1964 by 294 cells of 0.05 mm round the lips' rim: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0 cells; not asked: the lining 0, the skin behind the lips 103990, nothing 0
+faces: Vince's film head, no weight at all, from the proofs' eye, 1873 by 296 cells of 0.05 mm round the lips' rim: the upper teeth 38, the lower teeth 0, the gums 0, the tongue 0 cells in 33 columns from 11.46 to 13.31 mm across, the tallest 0.10 mm; not asked: the lining 0, the skin behind the lips 94098, nothing 0
+faces: Vince's rough head, his resting face, from the front, 1921 by 215 cells of 0.05 mm round the lips' rim: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0 cells; not asked: the lining 0, the skin behind the lips 83279, nothing 0
+faces: Vince's rough head, his resting face, from the proofs' eye, 1808 by 237 cells of 0.05 mm round the lips' rim: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0 cells; not asked: the lining 0, the skin behind the lips 85246, nothing 0
+faces: Vince's rough head, no weight at all, from the front, 1877 by 244 cells of 0.05 mm round the lips' rim: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0 cells; not asked: the lining 0, the skin behind the lips 165470, nothing 0
+faces: Vince's rough head, no weight at all, from the proofs' eye, 1778 by 267 cells of 0.05 mm round the lips' rim: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0 cells; not asked: the lining 0, the skin behind the lips 159692, nothing 0
