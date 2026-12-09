@@ -38,3 +38,20 @@ own store to /dev/shm). MEASURED on the placed files: film's loop is 127 skin ro
 from the loop. On the carried files (e681627e, ad91a0d7) the rim hangs on doubled points (94 and 33 skin rows at a lining row's place) and the rows'
 NUMBERS are not the placed files' (film: 13 of 172 at the same rest place; rough: 22 of 40), so there the read is by place alone: nearest 3.05 mm and
 3.99 mm. The first form of the script looked for the loop by the skin's open edges near the teeth's middle and found none; it is not kept.
+
+## B5457 (2): is the head under the carried files an older head than the placed one
+
+`headsame.py` (print `headsame.out`), ONE read, no build. RESULT: the same head in another order, both tiers.
+- film: of the placed head's (blob ce2108cb) 16,050 skin rows, 15,975 have a carried (e681627e) skin row within 0.01 mm (15,974 within 0.0001 mm);
+  the other 75 all stand at one place (-2.0, -192.6, -107.2 mm), 58.437 mm from the nearest carried row, and are in no triangle. All 15,910 carried
+  skin rows have a placed row within 0.01 mm. Hair 6,039 of 6,039 and brow 206 of 206. On the pairs: 68 of 68 shapes held by both; stored colour
+  differs on 57 pairs (placed middle (20, 20, 20), carried (13, 4, 4); around the opening, and one row at y -185.7); a shape differs on 1 pair
+  (jawOpen 2.5809 mm, the same row at y -185.7); the same row NUMBER in both files on 810 pairs only.
+- rough: of the placed head's (blob b8de1b3f) 4,203 skin rows, 4,135 have a carried (ad91a0d7) skin row within 0.01 mm; the other 68 stand at that
+  same one place and are in no triangle. All 4,135 carried skin rows pair. Hair 1,496 of 1,496, brow 60 of 60. Colour, normals and shapes differ on 0 pairs.
+- the commits, STATED from the fits' own logs and MEASURED by blob id: the carried film file's skin is the refit's (VT90R: inFromCommit 7a0b7d32;
+  VT94fR: b79ccfcb; inSha256 e46e8164 both), and the file at b79ccfcb:public/assets/men/vince-head.film.glb is blob ce2108cb, sha256 e46e8164: the
+  placed film file itself. The carried rough's fit read the head of 7a0b7d32 (inSha256 cf2fda54), which is blob b8de1b3f: the placed rough file
+  itself. Which commit first held the two placed blobs is not read (the scratch clone is shallow; nothing is fetched).
+Why the row counts differ, STATED from the fit's log: the fit takes the placed mouth's inside out (film 11,663 triangles) and lays its own, and
+writes the rows in its own order.
