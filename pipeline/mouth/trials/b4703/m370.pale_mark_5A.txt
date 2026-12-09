@@ -29,3 +29,12 @@ and at 13.3 degrees upright, where the same place falls near still x 484, y 566 
   vt69      0
   carried   0
   pairx     0
+which part the mark's colour (220, 175, 175) is a blend with: the same colour stands in VT78's rough still from the seat at x 496..498, y 561, on the upper lip's edge; the px above and below those:
+   y 559 [(208, 191, 191), (208, 191, 191), (208, 191, 191)]
+   y 560 [(208, 191, 191), (208, 191, 191), (208, 191, 191)]
+   y 561 [(220, 175, 175), (220, 175, 175), (220, 175, 175)]
+   y 562 [(255, 15, 19), (255, 15, 19), (255, 15, 19)]
+   y 563 [(255, 15, 19), (255, 15, 19), (255, 15, 19)]
+   y 564 [(255, 15, 19), (255, 15, 19), (255, 15, 19)]
+ all px of that colour in the still: 50 ; of them with a px of the upper row red (R > 225, G < 40, B < 40) within 2 px: 47
+ the 3 px of the mark: nearest upper row red px: 9.0 px away

@@ -1,0 +1,9 @@
+m2's line on m370 row 1 cell A (film close, VT78): 'straight-edged dark red planes inside both corners (about x 65..100, y 60..95 and x 490..530, y 60..100)' of the cell = still px x 235..270, y 545..580 and x 660..700, y 545..585. Parts still (Vince: skin grey 208,191,191; upper row red; lower row green; gum magenta; tongue yellow; hollow white; lip loop orange), colours in 24-steps, px counts; and the lit still's mean there:
+  trial VT78         left corner  lit mean [95, 25, 19] parts [((216, 216, 216), 759), ((192, 168, 168), 455), ((216, 192, 192), 60), ((192, 192, 192), 22)]
+  trial VT78         right corner lit mean [92, 28, 21] parts [((216, 216, 216), 1361), ((192, 168, 168), 268), ((216, 192, 192), 36), ((192, 192, 192), 16)]
+  VT69               left corner  lit mean [95, 25, 19] parts [((216, 216, 216), 759), ((192, 168, 168), 455), ((216, 192, 192), 60), ((192, 192, 192), 22)]
+  VT69               right corner lit mean [92, 28, 21] parts [((216, 216, 216), 1361), ((192, 168, 168), 268), ((216, 192, 192), 36), ((192, 192, 192), 16)]
+  carried VT67 film  left corner  lit mean [95, 25, 19] parts [((216, 216, 216), 759), ((192, 168, 168), 455), ((216, 192, 192), 60), ((192, 192, 192), 22)]
+  carried VT67 film  right corner lit mean [92, 28, 21] parts [((216, 216, 216), 1361), ((192, 168, 168), 268), ((216, 192, 192), 36), ((192, 192, 192), 16)]
+  the head's pair x  left corner  lit mean [53, 19, 14] parts [((216, 216, 216), 722), ((192, 168, 168), 456), ((216, 192, 192), 61), ((240, 0, 0), 24), ((192, 192, 192), 21)]
+  the head's pair x  right corner lit mean [31, 17, 13] parts [((216, 216, 216), 1361), ((192, 168, 168), 268), ((216, 192, 192), 36), ((192, 192, 192), 16)]

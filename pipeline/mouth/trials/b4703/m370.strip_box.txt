@@ -1,3 +1,7 @@
 m2's line on m370 row 1 (film close): 'a thin strong red strip under the lower teeth on the lower lip's edge, about x 277..335, y 206..210' of the cell (cells as drawn, crop (170, 485, 770, 755)) = still px x 447..505, y 691..695. What the parts still holds there (Vince's parts picture: skin grey, lower row green, gum magenta, tongue yellow):
   trial VT78: 295 px: skin 208, lower row 61, gum 0, tongue 0, other (blends at edges) 26
   the head's pair x: 295 px: skin 210, lower row 0, gum 0, tongue 51, other (blends at edges) 34
+one column through the strip, still x 476, y 688..698: lit px and parts px, VT78 and the head's pair x:
+  vt78 [(688, (182, 154, 136), (156, 221, 86)), (690, (183, 150, 130), (163, 218, 112)), (692, (167, 64, 46), (208, 191, 191)), (694, (167, 58, 41), (208, 191, 191)), (696, (153, 67, 51), (208, 191, 191)), (698, (169, 86, 65), (208, 191, 191))]
+  pairx [(688, (44, 14, 9), (242, 219, 102)), (690, (79, 32, 23), (240, 217, 123)), (692, (167, 64, 46), (208, 191, 191)), (694, (167, 58, 41), (208, 191, 191)), (696, (153, 67, 51), (208, 191, 191)), (698, (169, 86, 65), (208, 191, 191))]
+in the strip's box, of the 208 px that are skin in VT78's parts still, 195 are the same lit px (within 8 in a channel) in VT78's still and in pair x's

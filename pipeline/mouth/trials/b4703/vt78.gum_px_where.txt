@@ -1,0 +1,13 @@
+where the lower gum px of the laugh stand in the parts stills (gum = the parts picture's magenta: R > 200, B > 150, R - G > 120), still px; joined pieces (8 neighbours) of 3 px and more; the lower row's ends (green: G > R + 25 and G > B + 25) beside them
+ film  seat6 vt78      gum px   85 pieces [(85, 'x 566..586 y 677..683')] | lower row x 401..577
+ film  seat6 vt69      gum px    0 pieces [] | lower row x 372..585
+ film  seat6 carried   gum px    0 pieces [] | lower row x 403..577
+ film  seat  vt78s     gum px   18 pieces [(18, 'x 553..561 y 609..611')] | lower row x 471..557
+ film  seat  vt69s     gum px    0 pieces [] | lower row x 456..562
+ film  seat  carrieds  gum px    0 pieces [] | lower row x 472..558
+ rough seat6 vt78      gum px    0 pieces [] | lower row x 396..562
+ rough seat6 vt69      gum px    0 pieces [] | lower row x 364..592
+ rough seat6 carried   gum px    0 pieces [] | lower row x 402..577
+ rough seat  vt78s     gum px    0 pieces [] | lower row x 468..550
+ rough seat  vt69s     gum px    0 pieces [] | lower row x 454..566
+ rough seat  carrieds  gum px    0 pieces [] | lower row x 473..549

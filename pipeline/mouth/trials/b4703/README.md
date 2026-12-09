@@ -47,3 +47,15 @@ STATED by the readers of the trial's cells (their words shortened), and what was
   the same 3 px stand in VT69's and the carried rough's stills (VT66) and not in pair x's; at 13.3 degrees upright no such px in the box where the
   place falls. So it came with the fitted rough before VT78. What it is: UNKNOWN. It is 8 px above the lip's edge: counted as NOT MET for bar 4.
 - fold lines at the left corner, pale pieces and dark marks in the lip at the right corner: in both kinds (the head's).
+
+## After B4765 (12:13 AM MT): what the red strip and the corners' faces are, by part
+
+- the red strip (m370.strip_box.txt, picture on sheets/mouth1 under for_lead/): skin in both kinds, the same lit px in VT78's still and in pair x's.
+  It is NOT the lower gum px of VT78's red row. Those (vt78.gum_px_where.txt) are one piece at the lower row's right end: film close 85 px at still
+  x 566..586, y 677..683; film from the seat 18 px; rough 0; VT69 and the carried pair 0. They came with VT78's lowerBackSink.toZ -20 to -12: the
+  canine sinks 4.11 mm (VT69: 0.67) and the first premolar 6.0 (4.26), each tooth whole, and the lower gum does not sink with them.
+- the flat dark-red faces inside both corners (m370.corner_faces.txt): the hollow's lining (the parts still's white), lit 95, 25, 19 and 92, 28, 21;
+  the same px counts and the same lit means in VT69's and in the carried VT67's stills: not new with VT78.
+- the 3 px mark on the upper lip, rough from the seat (m370.pale_mark_5A.txt): its parts colour (220, 175, 175) is the colour of the px on the upper
+  lip's edge that lie beside the upper row's red (47 of the still's 50 px of that colour have upper-row red within 2 px); the mark itself stands 9 px
+  from the nearest upper-row px. Read as: one sample in four of 3 px hits the upper row there. Which point: UNKNOWN.
