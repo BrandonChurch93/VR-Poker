@@ -1,0 +1,3 @@
+NIGHT OF SEED 1987, THE LIST READ (633 of 657 lines timed from the list), ending: no standUp (sound left standing through the tail): the night ends in tick 122309; 122429 ticks with the two seconds after it (34.0 min), 3690 sound rows. 44 s.
+  THE LIST READ (770 items, from public/audio/manifest.json on disk): 633 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 633 lines handed to the captions, 597 kept.
+Kept: /tmp/look/mend/b4363/night/night.first.s1987.take.json (the list read)
