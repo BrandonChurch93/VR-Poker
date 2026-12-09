@@ -634,7 +634,17 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
               let yaw = face.shoulders.yaw;
               if (!o.face) {
                 root.updateMatrixWorld(true);
-                yaw = known ? faceOf(walkTick, lookOffAt(sips, d, SIP_RELEASE.Donnie), walkPace).shoulders.yaw : faceOf(lookTickBefore(s), lookOffAt(sips, d, SIP_RELEASE.Donnie)).shoulders.yaw;
+                // THE WAY'S START IS READ AS THE TICK BEFORE WAS DRAWN (the lead's B5250 (3), B5273 (3), Dec 9, 2026; as on
+                // Vince, his man.ts). `lookTickBefore` is a tick between two steps of his body; joined smooth the read took
+                // the eased yaw of that tick, which was never drawn (as `heldTick` above, B4690 (1)). MEASURED on 8fc1c990
+                // (seed 1987, rough, the list read first): the read of tick 51,907 answered -0.008103 rad joined in steps
+                // and -0.008618 joined smooth, and the right wrist stood up to 0.1227 mm apart on the two joins over the
+                // first 16 ticks of the ante's reach. Joined smooth the read is now taken at his body's last whole step of
+                // then; joined in steps it is the tick it was. The row: tests/men.reachjoins.
+                const startTick = lookTickBefore(s);
+                const startFrom = startTick >= s.actionSince ? s.actionSince : s.before ? s.before.since : startTick;
+                const heldStartTick = man.stepped ? startTick : startTick - sinceBodyStep(startTick, startFrom, k);
+                yaw = known ? faceOf(walkTick, lookOffAt(sips, d, SIP_RELEASE.Donnie), walkPace).shoulders.yaw : faceOf(heldStartTick, lookOffAt(sips, d, SIP_RELEASE.Donnie)).shoulders.yaw;
               }
               yawOnTop(chest, yaw);
               riseOnTop(chest, breathM);

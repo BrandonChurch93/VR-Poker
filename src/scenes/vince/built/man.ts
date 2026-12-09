@@ -634,7 +634,17 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
             return faceOf(walkTick, lookOffsAt(sips, d, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince, SIP_RELEASE.Vince), heldWalk, walkPace).shoulders.yaw;
           }
           root.updateMatrixWorld(true);
-          return faceOf(lookTickBefore(s), lookOffsAt(sips, d, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince, SIP_RELEASE.Vince)).shoulders.yaw;
+          // THE WAY'S START IS READ AS THE TICK BEFORE WAS DRAWN (the lead's B5250 (3), Dec 9, 2026: "the smallest change
+          // at line 627's else that makes the read answer the yaw the join drew on the read's tick"). `lookTickBefore` is
+          // a tick between two steps of his body; joined smooth the read took the eased yaw of that tick, which was never
+          // drawn (as `heldTick` above, B4690 (1)). MEASURED on 8fc1c990 (seed 3, rough, the list read first): the read of
+          // tick 52,327 answered 0.023093 rad joined in steps and 0.026398 joined smooth, and the right wrist stood up to
+          // 0.7881 mm apart on the two joins over the first 16 ticks of the ante's reach. Joined smooth the read is now
+          // taken at his body's last whole step of then; joined in steps it is the tick it was. The row: tests/men.reachjoins.
+          const startTick = lookTickBefore(s);
+          const startFrom = startTick >= s.actionSince ? s.actionSince : s.before ? s.before.since : startTick;
+          const heldStartTick = man.stepped ? startTick : startTick - sinceBodyStep(startTick, startFrom, k);
+          return faceOf(heldStartTick, lookOffsAt(sips, d, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince, SIP_RELEASE.Vince)).shoulders.yaw;
         };
       }
       // The breath act's dip of the head, on top of the face's own pitch (not on a face a bench or test gave); the neck takes its share in `applyBody`.
