@@ -1,0 +1,12 @@
+L=/tmp/n20_chain.log
+LAST=""
+stamp "IN75 begins: the holds' mend 8f93f9a1 laid as 47a1a4a6 (the reach's way's start in Vince's and Donnie's man.ts, tests/men.reachjoins new): tsc; the three in the side tree; the men's files; the seat; then tests/world.sal.bodymask (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+( sh /tmp/three_bis.sh > /dev/null 2>&1 & )
+step 47a1a4a664f7ce1f6b327755a37fbb09440f4b6a l_t55_men_u unit tests/men.reachjoins.test.ts tests/scene.men.holds.test.ts tests/men.headcost.test.ts tests/men.pacejoin.test.ts
+step 47a1a4a664f7ce1f6b327755a37fbb09440f4b6a l_t55_pacestep unit tests/men.pacestep.test.ts
+step 47a1a4a664f7ce1f6b327755a37fbb09440f4b6a l_t55_seat nights tests/world.hand.skin.seat.test.ts
+while [ ! -f /tmp/three_bis.done ]; do sleep 5; done
+stamp "IN75: the three: $(cat /tmp/three_bis.done)"
+sleep 10
+step 47a1a4a664f7ce1f6b327755a37fbb09440f4b6a l_t55_bodymask browser tests/world.sal.bodymask.test.ts
+stamp "IN75 ends"
