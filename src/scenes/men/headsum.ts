@@ -35,7 +35,7 @@ import { drawnAt, enteredAt, enteredBeforeAt, lateOfStartAt, SHOULDERS_BAND_MOST
 import { faceRowWorld, withBodyBreath } from "./facerow";
 import { lateDrawn, type LateTable, type LateWorld } from "./latestep";
 import { laidOverOf, type OverBefore } from "./laughs";
-import { cardOnWay, sinceBodyStep, withShouldersHeld, yawKeptIn } from "./lookhold";
+import { cardOnWay, riseInsideEase, sinceBodyStep, withShouldersHeld, yawKeptIn } from "./lookhold";
 import { lookEased, lookOffAt, lookOffsAt, lookPaced, SIP_EASE_MINUS, SIP_EASE_PLUS, SIP_RELEASE, type LookOff, type SipRow } from "./sip";
 
 type Q = [number, number, number, number];
@@ -446,7 +446,11 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
           paceWas = { before: faceOn(laidOf(cameIn.before), tickAt, wasSip ? 0 : offsOf(cameIn.before), heldWas).shoulders.yaw, band: cameIn.band, sip: wasSip };
         }
       }
-      return faceOn(laidOf(was), lookTickBeforeOf(st), sip || entered.step > 0 ? 0 : offsOf(was), heldNow ?? heldWas, paceWas).shoulders.yaw;
+      // The turn before is read as it was drawn (the lead's B4690 (1), Dec 8, 2026; the men's man.ts, `paceBeforeOf`): joined smooth, at his body's last whole step of then.
+      const lookTick = lookTickBeforeOf(st);
+      const stepFrom = lookTick >= st.actionSince ? st.actionSince : st.before ? st.before.since : lookTick;
+      const heldTick = stepped ? lookTick : lookTick - sinceBodyStep(lookTick, stepFrom, k);
+      return faceOn(laidOf(was), heldTick, sip || entered.step > 0 ? 0 : offsOf(was), heldNow ?? heldWas, paceWas).shoulders.yaw;
     };
     const walkOutPaceOf = (st: Readonly<ManState>, entered: Entered, d: Readonly<Drawn>): Pace | null | undefined => {
       const was = entered.from;
@@ -479,7 +483,10 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
       const bandWalk = shouldersBandAt(entered.step);
       const out = walkOutPaceOf(st, entered, d);
       const walkPace: Pace | null = out !== undefined ? out : bandWalk < SHOULDERS_BAND_MOST_RAD ? { before: paceBeforeOf(st, entered, sipWas, heldWalk, deep), band: bandWalk, sip: sipWas } : null;
-      const before = faceOn(laidOf(d), lookTickBeforeOf({ actionSince: st.actionSince + entered.step * k, lookSince: st.lookSince }), 0, heldWalk, walkPace).shoulders.yaw;
+      // The turn before the join's step is read as it was drawn too (the lead's B4799 (3), Dec 9, 2026; the men's man.ts, `joinedPaceOf`): joined smooth, at his body's last whole step of then.
+      const joinTick = lookTickBeforeOf({ actionSince: st.actionSince + entered.step * k, lookSince: st.lookSince });
+      const heldJoinTick = stepped ? joinTick : joinTick - sinceBodyStep(joinTick, st.actionSince, k);
+      const before = faceOn(laidOf(d), heldJoinTick, 0, heldWalk, walkPace).shoulders.yaw;
       return { before, band: shouldersBandAt(steps - entered.step), sip };
     };
 
@@ -506,6 +513,11 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
       const then = faceOn(laid, tick - gone, offs, held, pace);
       face = withShouldersHeld(face, then.shoulders.yaw, table.numbers, c);
       if (!stepped && spec.breath === "face") face = withBodyBreath(face, then);
+    }
+    // A sip begun inside a look's ease (the lead's B4922 (3), B4933; lookhold.ts, `riseInsideEase`), for a man whose
+    // head and neck rise by a list of their own: as his man.ts draws it.
+    if (SIP_RELEASE[man]?.headRise && now.as === "PLAYS" && riseInsideEase(world, man, s, now.step, sips.get(now.name), c)) {
+      face = { ...face, head: faceOn(laid, s.actionSince, offs, held, pace).head };
     }
     // The breath act (the lead's B4069 (4); src/scenes/men/breathact.ts), as his drawer lays it: the head's dip on top of
     // the face's own pitch, the chest's sink with the breath's rise; through a sip taken off by the sip's share.

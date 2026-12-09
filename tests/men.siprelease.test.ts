@@ -130,10 +130,21 @@
 // read from the page's join) 9 passed (9), 221 s: over on 0 of the 277 rise steps, farthest 0.000022 rad on each
 // night; on the release steps over on 0, farthest 0.000030, 0.000031 and 0.000030 rad (the same as from the join
 // in steps); from the join in steps the rise's farthest stays 0.004076 rad (no bar). Read at seed 3 tick 61,708
-// (a scratch probe): the stepped and the smooth face split one look differently between head and shoulders there
-// (the shoulders' yaw 0.045881 against 0.025648, the head's -0.105242 against -0.087397), and with the head's own
-// share beside the shoulders' that split no longer falls out of the head root's turn. Why the two faces split it
-// differently for 20 to 44 ticks after a look change: UNKNOWN here, asked of the faces' owner (B4402 (4)).
+// by a scratch probe (on 93d17924, rough, Node, `startNight` of night.first in capture with autoplay and no list
+// read, Donnie drawn on every fourth tick; that tick is donnie.action.sip.3 step 1 there). MEASURED, each named by
+// what it is (B4666 (1); an earlier wording of this line gave the first pair as the drawer's): the face Donnie's
+// own `drawAt` returns reads the shoulders' yaw 0.045888 and the head's -0.105232 joined in steps, and 0.025648
+// and -0.087397 joined smooth; the sum's face read `stepped: true` (a scratch copy of src/scenes/men/headsum.ts)
+// reads 0.045881 and -0.105242. So the two joins split one look differently between head and shoulders there, and
+// with the head's own share beside the shoulders' that split no longer falls out of the head root's turn. Where
+// the two joins part there, MEASURED Dec 8, 2026 on 93d17924 (the same night, every tick drawn, a scratch copy of
+// src/scenes/donnie/built/man.ts with hooks that only read): on tick 61,703, the tick before the sip's first, both
+// joins draw the shoulders at 0.059713 (smooth: 0.037225 before the body's whole-step hold, held to 0.059713);
+// `paceBeforeOf` reads the face of that tick without the hold (line 422 there) and answers 0.059713 joined in
+// steps, 0.037225 joined smooth, and the drawn yaw differs on ticks 61,704 to 61,715 by at most 0.022489 rad.
+// With that one read taken at the body's last whole step in the scratch copy, the two joins draw the same yaw on
+// every tick of 60,000 to 64,000 and tick 61,708 reads 0.045888 and -0.105232 in both. Not mended here: the line
+// is in Donnie's man.ts, not this builder's to write, and the ruling is the lead's (B4380 (1), B4666 (2)).
 // A count of three nights, not a proof.
 // NOT MET, by name, printed by the rows and not failed (B4380 (2), (3)): the whole step in the rise at seed 3
 // ticks 43,328 and 43,332 (0.2257 and 0.2304 rad; the share's part 0.1000 and 0.0648, the look's own turn 0.1125
@@ -141,17 +152,36 @@
 // The other list read once (0.1 then four of 0.225, a scratch tree): the share's part over on 0 of 277 (largest
 // 0.1899), the whole step over 0.20 rad on 5 (largest 0.2555), tick 31,040 at 0.2154; by the lead's rule (no more
 // than 2 whole steps over) the five fifths stay (B4402 (1)).
+// THE NIGHTS ARE THE PAGE'S (the lead's B4861 (2), Dec 9, 2026: "the three files should read the nights the page
+// plays"). The sound's list is read first (src/sound/testing/listread.ts), so a line lasts its voice file's
+// length as on the page in a capture and the nights fall otherwise: every number above this paragraph is of
+// nights with no list read, which the page does not play, and the ticks named above are those nights' ticks.
+// No bar moved (0.24 for the release, 0.20 for the share's part; the rise's whole steps over 0.20 stay named
+// NOT MET and not failed, and their count over the three nights is printed).
+// MEASURED on d46192fa with the list read first (a scratch copy, rough, Node: 9 passed (9), 240 s; line for line
+// what cf3cf59d read), against no list read (cf3cf59d, 9 passed (9)):
+//   the release (bar 0.24): 0 steps not under it both ways; the largest whole step 0.2391 -> 0.1902 rad (seed 3
+//     Donnie tick 76,420). Seed 2 tick 31,040 (0.2391, the thin one) is no release step of the list's night, and
+//     no sip gives the look back at tick 111,320 of seed 1987 there (the named tick's line says so).
+//   the rise: 277 -> 340 drawn steps; the share's part over 0.20 on 0 both ways (the largest 0.1725 both ways);
+//     THE WHOLE STEP OVER 0.20, NOT MET: 2 steps -> 7: seed 1987 Donnie ticks 6,064 (0.2618 rad, the look's own
+//     turn 0.1890), 93,548 (0.2166) and 93,552 (0.2336); seed 3 ticks 70,552 (0.2257), 70,556 (0.2304), 77,536
+//     (0.2166) and 77,540 (0.2336). The largest whole step in the rise 0.2304 -> 0.2618 rad.
+//   steps on which a sip gives the look back: Vince 48, 72, 6 -> 24, 48, 18 (seeds 2, 1987, 3); Donnie 50, 139,
+//     122 -> 102, 148, 132. The sum against the head root as drawn: over 0.0001 rad on 0 steps both ways.
 import { readFileSync } from "node:fs";
 import * as THREE from "three";
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import type { World } from "../src/core/world";
 import { headOf } from "../src/faces/head";
+import { lookFromNow } from "../src/faces/live";
 import { joinDonnie, seatDonnie } from "../src/scenes/donnie/built/man";
 import { headReleaseOf, lookEased, lookOffAt, lookOffsAt, SIP_EASE_MINUS, SIP_EASE_PLUS, releaseFallOf, SIP_EASE_STEPS, SIP_RELEASE, sipShareAt, type SipRow } from "../src/scenes/men/sip";
 import { lineOnDisk, parseGlb, repoPath } from "../src/scenes/sal/built/testing";
 import { joinVince, seatVince } from "../src/scenes/vince/built/man";
+import { readTheList } from "../src/sound/testing/listread";
 
 const SEEDS = [2, 1987, 3] as const;
 type Man = "Vince" | "Donnie";
@@ -267,14 +297,24 @@ const men = async (): Promise<{ drawn: Record<Man, Drawer>; pageDonnie: Drawer }
 interface SumRead { steps: number; none: number; far: number; at: string; over: string[]; inSteps: number; inStepsAt: string }
 const noSum = (): SumRead => ({ steps: 0, none: 0, far: 0, at: "none", over: [], inSteps: 0, inStepsAt: "none" });
 /** Donnie's steps on which a sip's share goes on: the count, those ending at a full share, the largest share's part, those over the bar, the whole steps over it, the reader's own check. */
-interface RiseRead { steps: number; full: number; part: number; partAt: string; partOver: string[]; whole: number; wholeOver: string[]; apart: number }
+interface RiseRead { steps: number; full: number; part: number; partAt: string; partOver: string[]; whole: number; wholeOver: string[]; apart: number; inEase: number; inEaseOver: string[]; inEaseWhole: number; otherOver: number }
+/**
+ * A RISE BEGUN INSIDE A LOOK'S EASE (the lead's B4922 (3)): true where the head's aim of his look, as the faces'
+ * own `lookFromNow` gives it from his slice, was still on its way at `tick` (not yet where that same function
+ * says it ends). No number of the faces' is read here: the aim on its way against the aim at the end.
+ */
+const headOnItsWay = (w: World, tick: number): boolean => {
+  const at = lookFromNow(w as never, "Donnie", tick, config).head;
+  const end = lookFromNow(w as never, "Donnie", Number.POSITIVE_INFINITY, config).head;
+  return at[0] !== end[0] || at[1] !== end[1] || at[2] !== end[2];
+};
 interface Read { rise: RiseRead; steps: number; most: number; at: string; notUnder: string[]; over: string[]; named: string | null; part: number; partAt: string; partOver: string[]; apart: number; sum: SumRead; sumRise: SumRead; sumPartly: SumRead; sumRest: SumRead }
 const night = (seed: number, drawn: Record<Man, Drawer>, pageDonnie: Drawer): Record<Man, Read> => {
   const played = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
   const q = new THREE.Quaternion(), drawnHead = new THREE.Quaternion(), summed = new THREE.Quaternion();
   const was = {} as Record<Man, { q: THREE.Quaternion; off: number; head: number; face: Turned } | null>;
   const read = {} as Record<Man, Read>;
-  for (const m of MEN) { was[m] = null; read[m] = { rise: { steps: 0, full: 0, part: 0, partAt: "none", partOver: [], whole: 0, wholeOver: [], apart: 0 }, steps: 0, most: 0, at: "none", notUnder: [], over: [], named: null, part: 0, partAt: "none", partOver: [], apart: 0, sum: noSum(), sumRise: noSum(), sumPartly: noSum(), sumRest: noSum() }; }
+  for (const m of MEN) { was[m] = null; read[m] = { rise: { steps: 0, full: 0, part: 0, partAt: "none", partOver: [], whole: 0, wholeOver: [], apart: 0, inEase: 0, inEaseOver: [], inEaseWhole: 0, otherOver: 0 }, steps: 0, most: 0, at: "none", notUnder: [], over: [], named: null, part: 0, partAt: "none", partOver: [], apart: 0, sum: noSum(), sumRise: noSum(), sumPartly: noSum(), sumRest: noSum() }; }
   for (;;) {
     const w = played.engine.world as World;
     if (w.game.over || w.tick >= 200000) break;
@@ -338,6 +378,14 @@ const night = (seed: number, drawn: Record<Man, Drawer>, pageDonnie: Drawer): Re
         if (!(part <= DONNIE_AT_MOST_RAD)) g.partOver.push(whereOf);
         g.whole = Math.max(g.whole, rad);
         if (!(rad <= DONNIE_AT_MOST_RAD)) g.wholeOver.push(look === null ? whereOf : `${whereOf}; the look's own turn ${look.toFixed(4)} rad`);
+        // The rise of a sip begun inside a look's ease (B4922 (3)): the look changed on or before the sip's own
+        // first tick, and the head's aim was still on its way at that tick.
+        const st = w.men.Donnie;
+        if (st.action === "sip" && st.lookSince <= st.actionSince && headOnItsWay(w, st.actionSince)) {
+          g.inEase++;
+          g.inEaseWhole = Math.max(g.inEaseWhole, rad);
+          if (!(rad <= DONNIE_AT_MOST_RAD)) g.inEaseOver.push(`${where}; the look changed on tick ${st.lookSince}, the sip began on tick ${st.actionSince}${look === null ? "" : `; the look's own turn ${look.toFixed(4)} rad`}`);
+        } else if (!(rad <= DONNIE_AT_MOST_RAD)) g.otherOver++;
         g.apart = Math.max(g.apart, apart);
       }
       if (!gaveBack) continue;
@@ -367,6 +415,9 @@ const nights = (): Promise<Record<number, Record<Man, Read>>> =>
     for (const seed of SEEDS) all[seed] = night(seed, drawn, pageDonnie);
     return all;
   })());
+
+// The page's nights (the lead's B4861 (2)): the sound's list is read before any night of this file is played.
+beforeAll(async () => { const read = await readTheList(); console.log(`LISTREAD ${read.said}`); });
 
 describe("the head's step while a sip gives the look back, over whole nights of seeds 2, 1987 and 3 (B2145 (3))", () => {
   it("a drawn step is 4 ticks", () => {
@@ -532,9 +583,10 @@ describe("the head's step while a sip gives the look back, over whole nights of 
   it("the share's part of Donnie's head's step is at most 0.20 rad on every drawn step on which a sip's share goes on (the rise before the grab), over the three nights; on a step that ends at a full share the look's own turn is read with it; a whole step over 0.20 rad is named with its tick and does not fail here (the lead's B4332 (1))", async () => {
     const all = await nights();
     const over: string[] = [];
-    let steps = 0, most = 0, whole = 0, apart = 0;
+    let steps = 0, most = 0, whole = 0, apart = 0, wholeOver = 0;
     for (const seed of SEEDS) {
       const g = all[seed]!.Donnie.rise;
+      wholeOver += g.wholeOver.length;
       console.log(`MEASURED seed ${seed} Donnie: ${g.steps} drawn steps on which a sip's share goes on (${g.full} of them end at a full share); the share's part over ${DONNIE_AT_MOST_RAD.toFixed(2)} rad on ${g.partOver.length}; the whole step over it on ${g.wholeOver.length}; the largest share's part: ${g.partAt}`);
       for (const o of g.partOver) console.log(`OVER IN THE RISE ${o}`);
       for (const o of g.wholeOver) console.log(`NOT MET, named and not failed here (B4332 (1), B4380 (3)): THE WHOLE STEP OVER ${DONNIE_AT_MOST_RAD.toFixed(2)} rad in the rise: ${o}`);
@@ -545,8 +597,26 @@ describe("the head's step while a sip gives the look back, over whole nights of 
       whole = Math.max(whole, g.whole);
       apart = Math.max(apart, g.apart);
     }
-    console.log(`MEASURED Donnie over the three nights, in a sip's rise: ${steps} drawn steps; the share's part over ${DONNIE_AT_MOST_RAD.toFixed(2)} rad on ${over.length}, the largest ${most.toFixed(4)} rad; the largest whole step ${whole.toFixed(4)} rad`);
+    console.log(`MEASURED Donnie over the three nights, in a sip's rise: ${steps} drawn steps; the share's part over ${DONNIE_AT_MOST_RAD.toFixed(2)} rad on ${over.length}, the largest ${most.toFixed(4)} rad; the largest whole step ${whole.toFixed(4)} rad; the whole step over ${DONNIE_AT_MOST_RAD.toFixed(2)} rad on ${wholeOver} (NOT MET, each named above, not failed)`);
     console.log(`MEASURED the reader's own check in the rise: the mount drawn with the drawn face handed in stands at most ${apart.toFixed(6)} rad from the mount as drawn`);
+    expect(over).toEqual([]);
+  }, 900_000);
+
+  it("Donnie's head's whole step is at most 0.20 rad on every drawn step of a rise whose sip began inside a look's ease: the look changed on or before the sip's first tick and the head's aim (the faces' lookFromNow) was still on its way at it (the lead's B4922 (3)), over the three nights", async () => {
+    const all = await nights();
+    const over: string[] = [];
+    let steps = 0, most = 0, other = 0;
+    for (const seed of SEEDS) {
+      const g = all[seed]!.Donnie.rise;
+      console.log(`MEASURED seed ${seed} Donnie: ${g.inEase} of the ${g.steps} drawn steps of a rise are of a sip begun inside a look's ease; the whole step over ${DONNIE_AT_MOST_RAD.toFixed(2)} rad on ${g.inEaseOver.length} of them, the largest ${g.inEaseWhole.toFixed(4)} rad; over it on ${g.otherOver} steps of the other rises (NOT MET there, named by the row above, not failed)`);
+      for (const o of g.inEaseOver) console.log(`OVER IN A RISE BEGUN INSIDE A LOOK'S EASE ${o}`);
+      over.push(...g.inEaseOver);
+      steps += g.inEase;
+      most = Math.max(most, g.inEaseWhole);
+      other += g.otherOver;
+    }
+    console.log(`MEASURED Donnie over the three nights, the rises of sips begun inside a look's ease: ${steps} drawn steps; the whole step over ${DONNIE_AT_MOST_RAD.toFixed(2)} rad on ${over.length}, the largest ${most.toFixed(4)} rad; over it on ${other} steps of the other rises`);
+    expect(steps).toBeGreaterThan(0);
     expect(over).toEqual([]);
   }, 900_000);
 
