@@ -10,7 +10,8 @@
 import { config } from "../../core/config";
 import type { Pose, Quat, Thing, Vec3, World } from "../../core/world";
 import { pathAt, pathEnd, wayLeftOf, wayShareOf } from "./cards";
-import { qLying } from "./kinds";
+import { hyp2 } from "./hyp";
+import { kindOf, qLying, yawOf } from "./kinds";
 import type { ManName } from "../../game/events";
 import { aloneSteps, handStepsOf, hasGiver, landingTickOf, moveOf, placeOnMove, namedTouchOf, waitingForHisAction, type HandMove, type HandSteps, type MovePart } from "./handsteps";
 
@@ -116,8 +117,15 @@ export interface DrawnOnMove extends Pose {
  * with no stamp or no steps, one the player holds, and one that has landed and that the world has laid to
  * rest too.
  */
-export const drawnOnMove = (world: Readonly<World>, t: Thing, tick: number): DrawnOnMove | null => {
-  const drawn = onMoveOf(world, t, tick);
+export const drawnOnMove = (world: Readonly<World>, t: Thing, tick: number): DrawnOnMove | null => drawnBy(world, t, tick, true);
+/**
+ * The same on THE STRAIGHT ROAD: a stack that goes is at its place on the line from the hold to where it
+ * lands, whatever lies under that line. What `drawnOnMove` says differs from this only in the height of a
+ * stack while it goes (`liftOnRoad`). For a reader that asks how far the drawn road left the straight one.
+ */
+export const bareOnMove = (world: Readonly<World>, t: Thing, tick: number): DrawnOnMove | null => drawnBy(world, t, tick, false);
+const drawnBy = (world: Readonly<World>, t: Thing, tick: number, rises: boolean): DrawnOnMove | null => {
+  const drawn = onMoveOf(world, t, tick, rises);
   // A card put on a path from a man's hand (a fold, a discard, a gather): it is not at the path's start at
   // once. What is left of its way from the hand rides on the place (cards.ts, wayLeftOf).
   const ride = drawn ? wayLeftOf(t) : null;
@@ -147,7 +155,197 @@ export const drawnOnMove = (world: Readonly<World>, t: Thing, tick: number): Dra
  * at his hand's place in the air, and is not drawn standing there (B844, 2).
  */
 const notOutYet = (t: Readonly<Thing>): boolean => t.data.mvKind === "top_up" || t.data.mvFromHand === true;
-const onMoveOf = (world: Readonly<World>, t: Thing, tick: number): DrawnOnMove | null => {
+// ---- THE DRAWN ROAD RISES CLEAR OVER WHAT LIES (the lead's B4985 (2), B5001) ----
+// The world lays a called stack to rest at once; it is DRAWN going from the hold to where it lands on a
+// straight line (handsteps.ts, `placeOnMove`), and that line went through pot stacks at rest. A stack that
+// goes is drawn higher than the line by `liftOnRoad`: at every tick of its way it is over each pot stack that
+// lies under its outline, and it is on the line again at the let go and where it lands. Across the table it is
+// where the line has it, and it lands where and when it did: only the height is changed, only while it goes.
+//   - What it rises over: a pot stack drawn at rest, from the tick it is at rest as drawn. A stack of the pot
+//     that is itself still on a move (it stands in the man's pile, rides or goes) is passed over from its own
+//     landing tick on, where it lands; before that it is not there.
+//   - How fast: no step of the stack as drawn is over `ROAD.stepM`, so the rise begins before what lies and
+//     the stack comes down after it (the two passes below). Where the steps of its way leave too little room
+//     to be clear of a lying stack and down again where it lands, it is as high as they allow.
+// A closed form of the world and the tick, as the rest of this file: nothing is kept between two drawings
+// (the lists below are scratch, filled anew on every call).
+const STACK_SIZE = kindOf("stack").size;
+/** TUNING of the rise, metres but for `ticksMost`. */
+const ROAD = {
+  halfLong: STACK_SIZE[0] / 2,
+  halfTall: STACK_SIZE[1] / 2,
+  halfWide: STACK_SIZE[2] / 2,
+  /** The going stack's underside passes this far over a lying stack's top. */
+  clearM: 0.0005,
+  /** A lying stack this near the going stack's outline is passed over too. */
+  besideM: 0.001,
+  /** No step of the going stack as drawn is longer than this (under handsteps' `STEPS.stepMostM`). */
+  stepM: 0.058,
+  /** A way of more ticks than this is left on the line. */
+  ticksMost: 600,
+};
+/** Scratch: the pot stacks at rest near the road (where, how turned, how high, from which tick). */
+const lyX: number[] = [];
+const lyZ: number[] = [];
+const lyCos: number[] = [];
+const lySin: number[] = [];
+const lyTop: number[] = [];
+const lySince: number[] = [];
+/** Scratch: the line at each whole tick of the way, the rise asked there, and the most it may change in the step after. */
+let roadRoom = 0;
+let rdX = new Float64Array(0);
+let rdY = new Float64Array(0);
+let rdZ = new Float64Array(0);
+let rdYaw = new Float64Array(0);
+let rdAsk = new Float64Array(0);
+let rdUp = new Float64Array(0);
+let rdDown = new Float64Array(0);
+let rdLift = new Float64Array(0);
+const roadRoomFor = (n: number) => {
+  if (roadRoom >= n) return;
+  roadRoom = Math.max(64, n * 2);
+  rdX = new Float64Array(roadRoom);
+  rdY = new Float64Array(roadRoom);
+  rdZ = new Float64Array(roadRoom);
+  rdYaw = new Float64Array(roadRoom);
+  rdAsk = new Float64Array(roadRoom);
+  rdUp = new Float64Array(roadRoom);
+  rdDown = new Float64Array(roadRoom);
+  rdLift = new Float64Array(roadRoom);
+};
+/** The rise asked of a stack lying at (x, y, z), turned `yaw`, at tick `at` of the clock: over every lying stack its outline crosses. */
+const riseAsked = (x: number, y: number, z: number, yaw: number, at: number): number => {
+  const ac = Math.cos(yaw);
+  const as = Math.sin(yaw);
+  const hl = ROAD.halfLong;
+  const hw = ROAD.halfWide;
+  let most = 0;
+  for (let i = 0; i < lyX.length; i++) {
+    if (lySince[i]! > at) continue;
+    const ask = lyTop[i]! + ROAD.halfTall + ROAD.clearM - y;
+    if (!(ask > most)) continue;
+    // The two outlines, as rectangles on the table: apart if apart along a side of either.
+    const dx = lyX[i]! - x;
+    const dz = lyZ[i]! - z;
+    const bc = lyCos[i]!;
+    const bs = lySin[i]!;
+    const c = Math.abs(ac * bc + as * bs);
+    const s = Math.abs(ac * bs - as * bc);
+    const along = hl * c + hw * s;
+    const across = hl * s + hw * c;
+    if (Math.abs(dx * ac - dz * as) >= hl + along + ROAD.besideM) continue;
+    if (Math.abs(dx * as + dz * ac) >= hw + across + ROAD.besideM) continue;
+    if (Math.abs(dx * bc - dz * bs) >= hl + along + ROAD.besideM) continue;
+    if (Math.abs(dx * bs + dz * bc) >= hw + across + ROAD.besideM) continue;
+    most = ask;
+  }
+  return most;
+};
+/**
+ * How far over the line a stack that goes is drawn on `tick`, metres: 0 at the let go (`leaves`) and where it
+ * lands (`lands`), and 0 with nothing lying under its road. `fromYaw` to `endYaw` is its turn over the way.
+ */
+const liftOnRoad = (world: Readonly<World>, t: Thing, move: HandMove, steps: HandSteps, tick: number, leaves: number, lands: number, fromYaw: number, endYaw: number): number => {
+  const ticks = lands - leaves;
+  const n = tick - leaves;
+  if (!(ticks >= 2) || !(ticks <= ROAD.ticksMost) || ticks !== Math.floor(ticks) || !(n > 0) || !(n < ticks)) return 0;
+  const tickHz = config.clock.tickHz;
+  const list = world.things.list;
+  const from = placeOnMove(move, steps, leaves, tickHz).p;
+  const to = move.to;
+  const rx = to[0] - from[0];
+  const rz = to[2] - from[2];
+  const rr = rx * rx + rz * rz;
+  const reach = 2 * hyp2(ROAD.halfLong, ROAD.halfWide) + ROAD.besideM;
+  lyX.length = 0;
+  lyZ.length = 0;
+  lyCos.length = 0;
+  lySin.length = 0;
+  lyTop.length = 0;
+  lySince.length = 0;
+  for (const o of list) {
+    if (!o || o === t || o.kind !== "stack" || o.heldBy !== null || o.where !== "table" || !o.data || o.data.spot !== "pot") continue;
+    const stamped = typeof o.data.mvSeat === "string";
+    const waits = stamped && waitingForHisAction(o) !== null;
+    // It stands in its man's pile until his action is written: not in the pot as drawn.
+    if (waits && hasGiver(o.data.mvSeat as ManName)) continue;
+    // One the world still moves with no man's move on it is not at rest.
+    if (o.data.path && (!stamped || waits)) continue;
+    const lies = o.data.path ? pathAt(list, o, pathEnd(o)).p : o.p;
+    // Near the road at all?
+    const u = rr > 0 ? Math.min(1, Math.max(0, ((lies[0] - from[0]) * rx + (lies[2] - from[2]) * rz) / rr)) : 0;
+    const ox = lies[0] - (from[0] + rx * u);
+    const oz = lies[2] - (from[2] + rz * u);
+    if (ox * ox + oz * oz > reach * reach) continue;
+    let since = -Infinity;
+    let yaw = yawOf(o.q);
+    if (stamped && !waits) {
+      const on = withNamedTouch(world, o, stepsOnMove(list, o), tick);
+      if (on) {
+        since = landingTickOf(on.move, on.steps, tickHz);
+        yaw = fin(o.data.toYaw, yaw);
+      } else if (o.data.path) continue;
+    }
+    lyX.push(lies[0]);
+    lyZ.push(lies[2]);
+    lyCos.push(Math.cos(yaw));
+    lySin.push(Math.sin(yaw));
+    lyTop.push(lies[1] + ROAD.halfTall);
+    lySince.push(since);
+  }
+  if (lyX.length === 0) return 0;
+  roadRoomFor(ticks + 1);
+  // The line at each whole tick of the way, with the stack's turn there.
+  for (let j = 0; j <= ticks; j++) {
+    const p = j === 0 ? from : j === ticks ? to : placeOnMove(move, steps, leaves + j, tickHz).p;
+    rdX[j] = p[0];
+    rdY[j] = p[1];
+    rdZ[j] = p[2];
+    const u = j / ticks;
+    rdYaw[j] = fromYaw + (endYaw - fromYaw) * (1 - (1 - u) * (1 - u));
+    rdAsk[j] = 0;
+  }
+  // What is asked at each whole tick: there, and half a tick before and after (a drawing between two ticks).
+  let any = false;
+  for (let j = 0; j <= ticks; j++) {
+    const here = riseAsked(rdX[j]!, rdY[j]!, rdZ[j]!, rdYaw[j]!, leaves + j);
+    if (here > rdAsk[j]!) rdAsk[j] = here;
+    if (j < ticks) {
+      const half = riseAsked((rdX[j]! + rdX[j + 1]!) / 2, (rdY[j]! + rdY[j + 1]!) / 2, (rdZ[j]! + rdZ[j + 1]!) / 2, (rdYaw[j]! + rdYaw[j + 1]!) / 2, leaves + j + 1);
+      if (half > rdAsk[j]!) rdAsk[j] = half;
+      if (half > rdAsk[j + 1]!) rdAsk[j + 1] = half;
+    }
+    if (rdAsk[j]! > 0) any = true;
+  }
+  if (!any) return 0;
+  // The most the rise may grow and fall in the step after each tick, so that the step as drawn is no longer than `stepM`.
+  for (let j = 0; j < ticks; j++) {
+    const flat = hyp2(rdX[j + 1]! - rdX[j]!, rdZ[j + 1]! - rdZ[j]!);
+    const dy = rdY[j + 1]! - rdY[j]!;
+    const room = flat < ROAD.stepM ? Math.sqrt(ROAD.stepM * ROAD.stepM - flat * flat) : 0;
+    rdUp[j] = Math.max(0, room - dy);
+    rdDown[j] = Math.max(0, room + dy);
+  }
+  // The least rise that is what is asked at every tick: begun early enough before, come down no faster than allowed after.
+  rdLift[ticks] = 0;
+  for (let j = ticks - 1; j >= 0; j--) rdLift[j] = Math.max(rdAsk[j]!, rdLift[j + 1]! - rdUp[j]!);
+  for (let j = 1; j <= ticks; j++) rdLift[j] = Math.max(rdLift[j]!, rdLift[j - 1]! - rdDown[j - 1]!);
+  // And no more than can be risen to from the let go and come down from by the landing: 0 at both.
+  let most = 0;
+  for (let j = 0; j <= ticks; j++) {
+    if (rdLift[j]! > most) rdLift[j] = most;
+    if (j < ticks) most += rdUp[j]!;
+  }
+  most = 0;
+  for (let j = ticks; j >= 0; j--) {
+    if (rdLift[j]! > most) rdLift[j] = most;
+    if (j > 0) most += rdDown[j - 1]!;
+  }
+  const j0 = Math.floor(n);
+  const part = n - j0;
+  return part > 0 ? rdLift[j0]! + (rdLift[j0 + 1]! - rdLift[j0]!) * part : rdLift[j0]!;
+};
+const onMoveOf = (world: Readonly<World>, t: Thing, tick: number, rises: boolean): DrawnOnMove | null => {
   const list = world.things.list;
   // His action for the move is not written yet (a puppet step at most): at a seat with a giver the thing waits where it lay.
   const waits = t.heldBy === null ? waitingForHisAction(t) : null;
@@ -171,7 +369,13 @@ const onMoveOf = (world: Readonly<World>, t: Thing, tick: number): DrawnOnMove |
     const leaves = move.cutAt !== null && move.cutAt < steps.letGo ? move.cutAt : steps.letGo;
     const u = Math.min(1, Math.max(0, (tick - leaves) / Math.max(1, lands - leaves)));
     const e = 1 - (1 - u) * (1 - u);
-    q = qLying(fromYaw + (toYaw + fin(t.data.turns, 0) * Math.PI * 2 - fromYaw) * e, isCard ? t.data.toFaceUp === true : true);
+    const endYaw = toYaw + fin(t.data.turns, 0) * Math.PI * 2;
+    q = qLying(fromYaw + (endYaw - fromYaw) * e, isCard ? t.data.toFaceUp === true : true);
+    // A stack rises clear over the pot stacks that lie under its road, and is down again where it lands.
+    if (rises && t.kind === "stack") {
+      const up = liftOnRoad(world, t, move, steps, tick, leaves, lands, fromYaw, endYaw);
+      if (up > 0) return { p: [at.p[0], at.p[1] + up, at.p[2]], q, part: at.part, hidden: false };
+    }
   }
   return { p: at.p, q, part: at.part, hidden: notOutYet(t) && at.part === "stands" };
 };
