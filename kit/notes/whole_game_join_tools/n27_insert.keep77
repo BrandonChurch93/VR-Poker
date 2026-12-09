@@ -1,0 +1,7 @@
+L=/tmp/n20_chain.log
+LAST=""
+stamp "IN77 begins (a read only, nothing laid): the hands' core change 782f5094 (src/core/world.ts +5, its own tree, 620 commits under the line): tsc, tests/hands. unit, then the nights whole (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+step 782f5094a3e4a699952752317230f26902d679ec l_t57_core_tsc none
+if [ ! -f /tmp/in77_stop ]; then step 782f5094a3e4a699952752317230f26902d679ec l_t57_hands_u unit tests/hands.; fi
+if [ ! -f /tmp/in77_stop ]; then step 782f5094a3e4a699952752317230f26902d679ec l_t57_nights nights; fi
+stamp "IN77 ends (stop file: $(ls /tmp/in77_stop 2>/dev/null | wc -l); free $(df -m / | tail -1 | awk '{print $4}') MB)"
