@@ -1,0 +1,18 @@
+# SCRATCH B4924 (4), B4153: by colour, on the drawn still (close eye): px inside the wing's own outline that are not cream
+# (the copy's cream rule), by Lum over the wing's middle Lum, and how many of them lie one px or more inside the outline
+# (not on its rim). A vest's dark strip seen through a wing would be dark px inside the outline, off the rim.
+import sys, numpy as np
+from PIL import Image
+from scipy import ndimage as nd
+T='/tmp/k/thirteen/face/'
+for name,pre in [(a,a) for a in sys.argv[1:]]:
+    for t in ('rough','film'):
+        d=f"{T}{pre.replace(chr(64),t)}/{t}."
+        st=np.asarray(Image.open(d+'still.png').convert('RGB')).astype(float); R,G,B=st[...,0],st[...,1],st[...,2]; Rz=np.maximum(R,1)
+        L=0.299*R+0.587*G+0.114*B
+        wg=np.asarray(Image.open(d+'wing.png').convert('L'))>127
+        co=(R>=175)&(G/Rz>=0.59)&(B/Rz>=0.44)&(B/Rz<=0.90)&(G>=B-2)
+        fill=nd.binary_fill_holes(nd.binary_closing(wg,np.ones((13,13)))); inner=nd.binary_erosion(fill,np.ones((3,3)),iterations=2)
+        med=np.median(L[wg&co]); bad=fill&~co; r=L/med
+        f=lambda m:int(m.sum())
+        print(f"{name} {t}: wing mask {f(wg)} px, its closed outline {f(fill)} px, the wing's middle Lum {med:.0f}; not cream inside the outline {f(bad)} px: Lum under 0.5 of the wing's {f(bad&(r<0.5))}, 0.5 to 0.8 {f(bad&(r>=0.5)&(r<0.8))}, 0.8 or over {f(bad&(r>=0.8))}; 2 px or more inside the rim: {f(bad&inner)} px, of them under 0.5: {f(bad&inner&(r<0.5))}, the largest joined shape of those {int(max([0]+list(nd.sum(bad&inner&(r<0.5),nd.label(bad&inner&(r<0.5))[0],range(1,nd.label(bad&inner&(r<0.5))[1]+1)))))} px")

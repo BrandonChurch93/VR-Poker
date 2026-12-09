@@ -1,0 +1,2 @@
+o5 rough: 740 points moved (most 20.4 mm); to the coat's surface: least 24.5 mm before, 16.1 mm after (at 21 deg from his front); under 1 mm after 0, under 2 mm 0; nearer the coat than before 726; those nearer AND under 1 mm 0, AND under 5 mm 0
+o5 film: 3265 points moved (most 20.5 mm); to the coat's surface: least 18.8 mm before, 14.3 mm after (at 22 deg from his front); under 1 mm after 0, under 2 mm 0; nearer the coat than before 3257; those nearer AND under 1 mm 0, AND under 5 mm 0

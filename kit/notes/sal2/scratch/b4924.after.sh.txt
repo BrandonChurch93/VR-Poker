@@ -1,0 +1,7 @@
+#!/bin/bash
+# after.sh <name> <NAME>: after face/geomb34.sh <name>: the dump, the slits, the leaf end and the 13 eyes beside today's
+T=/tmp/k/thirteen; n=$1
+mkdir -p $T/dump_$n; rm -f $T/dump_$n/done
+bash $T/gap/dump.sh $T/dump_$n $T/dump_$n/out.txt $T/face/${n}_g_rough/rough.geom.json $T/face/${n}_g_film/film.geom.json > $T/dump_$n.log 2>&1
+{ python3 $T/face/read.py f7c $n | grep sums; python3 $T/gap/slits.py $T/dump_$n | grep -o "[a-z]*: slit\|sum [0-9]*" | paste - -; FORMS=$2 python3 $T/leaf/draws.py | grep "^   $2"; grep -h "lean (B4907)\|head's points moved" $T/face/${n}_g_rough.log $T/face/${n}_g_film.log; } > $T/leaf/$n.result.txt 2>&1
+echo done > $T/leaf/$n.after.done

@@ -1,0 +1,9 @@
+#!/bin/bash
+# part.sh: B4924 (5): today's draw (F7) at the close eye, both tiers, with the part print; 10 s between two browser reads
+cd /home/user/workspace/vr
+D=/tmp/k/thirteen/part; rm -f $D/part.done
+for t in rough film; do
+  PRE=1 FORM="$(cat /tmp/k/thirteen/face/F7.json)" SEAT="" timeout 600 node $D/part35.mjs $D/f7_$t $t > $D/f7_$t.log 2>&1
+  echo "EXIT $? $(TZ=America/Boise date '+%-I:%M:%S %p')" >> $D/f7_$t.log; sleep 10
+done
+echo "DONE $(TZ=America/Boise date '+%-I:%M:%S %p')" > $D/part.done

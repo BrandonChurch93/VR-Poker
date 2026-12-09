@@ -1,0 +1,44 @@
+o5_g_rough 16 px in 15 joined shapes; of them the wing mask's own 16
+  shape 1: 1 px, x 246..246, y 552..552, Lum over the wing's 0.66..0.66, colour #a46a43 ; px to the outline on its row: leftward 2..2, rightward 100..100
+  shape 2: 1 px, x 247..247, y 554..554, Lum over the wing's 0.66..0.66, colour #a36943 ; px to the outline on its row: leftward 3..3, rightward 99..99
+  shape 3: 1 px, x 248..248, y 556..556, Lum over the wing's 0.63..0.63, colour #9d643f ; px to the outline on its row: leftward 3..3, rightward 97..97
+  shape 4: 1 px, x 249..249, y 558..558, Lum over the wing's 0.62..0.62, colour #9c633e ; px to the outline on its row: leftward 4..4, rightward 93..93
+  shape 5: 1 px, x 250..250, y 560..560, Lum over the wing's 0.62..0.62, colour #9b623d ; px to the outline on its row: leftward 4..4, rightward 88..88
+  shape 6: 1 px, x 251..251, y 562..562, Lum over the wing's 0.61..0.61, colour #9a623d ; px to the outline on its row: leftward 4..4, rightward 84..84
+  shape 7: 1 px, x 252..252, y 564..564, Lum over the wing's 0.61..0.61, colour #99613c ; px to the outline on its row: leftward 5..5, rightward 80..80
+  shape 8: 1 px, x 253..253, y 566..566, Lum over the wing's 0.60..0.60, colour #975f3b ; px to the outline on its row: leftward 5..5, rightward 68..68
+  shape 9: 1 px, x 254..254, y 568..568, Lum over the wing's 0.59..0.59, colour #965e3a ; px to the outline on its row: leftward 5..5, rightward 67..67
+  shape 10: 1 px, x 255..255, y 570..570, Lum over the wing's 0.72..0.72, colour #b0744b ; px to the outline on its row: leftward 6..6, rightward 66..66
+  shape 11: 1 px, x 256..256, y 573..573, Lum over the wing's 0.72..0.72, colour #b0754c ; px to the outline on its row: leftward 6..6, rightward 65..65
+  shape 12: 1 px, x 257..257, y 577..577, Lum over the wing's 0.62..0.62, colour #9b623d ; px to the outline on its row: leftward 6..6, rightward 60..60
+  shape 13: 1 px, x 258..258, y 580..580, Lum over the wing's 0.62..0.62, colour #9b623d ; px to the outline on its row: leftward 6..6, rightward 56..56
+  shape 14: 2 px, x 259..259, y 588..589, Lum over the wing's 0.68..0.69, colour #a86e46 ; px to the outline on its row: leftward 4..4, rightward 46..47
+  shape 15: 1 px, x 413..413, y 597..597, Lum over the wing's 0.75..0.75, colour #b67a50 ; px to the outline on its row: leftward 3..3, rightward 35..35
+o5_rough_sideL 32 px in 6 joined shapes; of them the wing mask's own 32
+  shape 1: 18 px, x 244..253, y 554..571, Lum over the wing's 0.59..0.66, colour #9b623d ; px to the outline on its row: leftward 2..6, rightward 66..100
+  shape 2: 1 px, x 254..254, y 574..574, Lum over the wing's 0.57..0.57, colour #915a37 ; px to the outline on its row: leftward 6..6, rightward 65..65
+  shape 3: 2 px, x 255..255, y 577..578, Lum over the wing's 0.61..0.72, colour #a56b44 ; px to the outline on its row: leftward 6..7, rightward 61..62
+  shape 4: 3 px, x 256..256, y 580..582, Lum over the wing's 0.61..0.73, colour #a26942 ; px to the outline on its row: leftward 6..7, rightward 56..58
+  shape 5: 5 px, x 257..257, y 584..588, Lum over the wing's 0.60..0.74, colour #a66c45 ; px to the outline on its row: leftward 5..6, rightward 50..54
+  shape 6: 3 px, x 410..412, y 596..598, Lum over the wing's 0.75..0.75, colour #b5794f ; px to the outline on its row: leftward 4..4, rightward 34..36
+o5_rough_sideR 10 px in 10 joined shapes; of them the wing mask's own 10
+  shape 1: 1 px, x 249..249, y 552..552, Lum over the wing's 0.66..0.66, colour #a36942 ; px to the outline on its row: leftward 2..2, rightward 96..96
+  shape 2: 1 px, x 250..250, y 554..554, Lum over the wing's 0.63..0.63, colour #9e653f ; px to the outline on its row: leftward 3..3, rightward 98..98
+  shape 3: 1 px, x 251..251, y 556..556, Lum over the wing's 0.62..0.62, colour #9c633e ; px to the outline on its row: leftward 3..3, rightward 97..97
+  shape 4: 1 px, x 252..252, y 558..558, Lum over the wing's 0.62..0.62, colour #9b623d ; px to the outline on its row: leftward 3..3, rightward 93..93
+  shape 5: 1 px, x 253..253, y 560..560, Lum over the wing's 0.61..0.61, colour #9a623d ; px to the outline on its row: leftward 4..4, rightward 89..89
+  shape 6: 1 px, x 254..254, y 562..562, Lum over the wing's 0.61..0.61, colour #99613c ; px to the outline on its row: leftward 4..4, rightward 85..85
+  shape 7: 1 px, x 255..255, y 564..564, Lum over the wing's 0.60..0.60, colour #98603c ; px to the outline on its row: leftward 5..5, rightward 81..81
+  shape 8: 1 px, x 256..256, y 566..566, Lum over the wing's 0.60..0.60, colour #975f3b ; px to the outline on its row: leftward 5..5, rightward 77..77
+  shape 9: 1 px, x 257..257, y 568..568, Lum over the wing's 0.59..0.59, colour #965e3a ; px to the outline on its row: leftward 5..5, rightward 66..66
+  shape 10: 1 px, x 260..260, y 578..578, Lum over the wing's 0.75..0.75, colour #b5794f ; px to the outline on its row: leftward 5..5, rightward 59..59
+o5_rough_seat 0 px in 0 joined shapes; of them the wing mask's own 0
+f7_g_rough 0 px in 0 joined shapes; of them the wing mask's own 0
+f7_rough_sideL 0 px in 0 joined shapes; of them the wing mask's own 0
+f7_rough_sideR 0 px in 0 joined shapes; of them the wing mask's own 0
+o5_g_film 63 px in 2 joined shapes; of them the wing mask's own 9
+  shape 1: 11 px, x 279..284, y 530..532, Lum over the wing's 0.60..0.71, colour #bb714e ; px to the outline on its row: leftward 43..48, rightward 13..19
+  shape 2: 52 px, x 347..360, y 547..550, Lum over the wing's 0.32..0.66, colour #82452e ; px to the outline on its row: leftward 102..116, rightward 101..115
+f7_g_film 63 px in 2 joined shapes; of them the wing mask's own 9
+  shape 1: 11 px, x 279..284, y 530..532, Lum over the wing's 0.60..0.71, colour #bb714e ; px to the outline on its row: leftward 43..48, rightward 13..19
+  shape 2: 52 px, x 347..360, y 547..550, Lum over the wing's 0.32..0.66, colour #82452e ; px to the outline on its row: leftward 102..116, rightward 101..115

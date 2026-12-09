@@ -1,0 +1,26 @@
+# SCRATCH B4924 (4): the not-cream px lying 2 px or more inside a wing's closed outline, as joined shapes, with the px
+# from each to the outline's ends on its own row (leftward, rightward). Args: draw dirs under face/ (rough tier).
+import sys, numpy as np
+from PIL import Image
+from scipy import ndimage as nd
+for pre in sys.argv[1:]:
+    t='film' if 'film' in pre else 'rough'
+    d=f'/tmp/k/thirteen/face/{pre}/{t}.'
+    st=np.asarray(Image.open(d+'still.png').convert('RGB')).astype(float); R,G,B=st[...,0],st[...,1],st[...,2]; Rz=np.maximum(R,1)
+    L=0.299*R+0.587*G+0.114*B
+    wg=np.asarray(Image.open(d+'wing.png').convert('L'))>127
+    co=(R>=175)&(G/Rz>=0.59)&(B/Rz>=0.44)&(B/Rz<=0.90)&(G>=B-2)
+    fill=nd.binary_fill_holes(nd.binary_closing(wg,np.ones((13,13)))); inner=nd.binary_erosion(fill,np.ones((3,3)),iterations=2)
+    med=np.median(L[wg&co]); m=inner&~co
+    lab,n=nd.label(m,np.ones((3,3)))
+    print(pre,int(m.sum()),'px in',n,'joined shapes; of them the wing mask\'s own',int((m&wg).sum()))
+    for i in range(1,n+1):
+        ys,xs=np.nonzero(lab==i); dl=[]
+        for y,x in zip(ys,xs):
+            a=x
+            while a>0 and fill[y,a-1]: a-=1
+            b=x
+            while b<fill.shape[1]-1 and fill[y,b+1]: b+=1
+            dl.append((x-a,b-x))
+        dl=np.array(dl)
+        print(f'  shape {i}: {len(ys)} px, x {xs.min()}..{xs.max()}, y {ys.min()}..{ys.max()}, Lum over the wing\'s {(L[lab==i]/med).min():.2f}..{(L[lab==i]/med).max():.2f}, colour #%02x%02x%02x'%tuple(int(v) for v in st[lab==i].mean(0)), f'; px to the outline on its row: leftward {dl[:,0].min()}..{dl[:,0].max()}, rightward {dl[:,1].min()}..{dl[:,1].max()}')

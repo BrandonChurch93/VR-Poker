@@ -1,0 +1,18 @@
+import numpy as np
+from PIL import Image
+from scipy import ndimage as nd
+CUT=(1193,516,1525,818)
+a=np.asarray(Image.open('/dev/shm/sal2w/copy_v1.png').convert('RGB').crop(CUT)).astype(float); R,G,B=a[...,0],a[...,1],a[...,2]; Rz=np.maximum(R,1); L=0.299*R+0.587*G+0.114*B
+sk=(R>=85)&(G>B)&(G/Rz<=0.58)&(B/Rz<=0.50); lab,n=nd.label(sk); big=1+int(np.argmax(nd.sum(sk,lab,range(1,n+1)))); sk=nd.binary_fill_holes(lab==big)
+cx,jaw,W=163,174,214
+co=(~sk)&(R>=175)&(G/Rz>=0.59)&(B/Rz>=0.44)&(B/Rz<=0.90)&(G>=B-2)
+Image.fromarray((co*255).astype(np.uint8)).resize((332*3,302*3),Image.NEAREST).save('cream.png')
+for y in range(150,250,3):
+    row=co[y]; s=[]
+    for side in (-1,1):
+        xs=[x for x in (range(0,cx) if side<0 else range(W+cx if False else 331,cx,-1)) if row[x]]
+        if not xs: s.append('none'); continue
+        x0=xs[0]; x=x0; n=0
+        while 0<=x<332 and row[x]: n+=1; x-=side
+        s.append(f"outer x {x0}, run {n}")
+    print(y, f"({(y-jaw)/W:+.2f} W)", ' | '.join(s), '| L at outer+3:', )

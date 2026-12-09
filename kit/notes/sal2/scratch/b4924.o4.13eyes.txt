@@ -1,0 +1,449 @@
+
+ RUN  v4.1.12 /home/user/workspace/vr
+
+stdout | tests/zz.winggap.test.ts > Sal's collar wings from 13 eyes (B4210 (2), B4246) > rough: from each eye the wings' top edge runs up beside the head (0.30 W left, 0.24 W right) with at most 0.02 of their px over the face
+rough: geom in /tmp/k/thirteen/face/o4_g_rough/rough.geom.json: sal_body 7601 -> 9093 points, 2022 wing points; points outside the wings off by 105562.0 um at most from this build's
+rough: wing points by the row's rule 747, by the draw tool's list 2022 (the list is used)
+
+stdout | tests/zz.winggap.test.ts > Sal's collar wings from 13 eyes (B4210 (2), B4246) > rough: from each eye the wings' top edge runs up beside the head (0.30 W left, 0.24 W right) with at most 0.02 of their px over the face
+rough: wings 2 islands (359 points, x 0.007 to 0.146, y 0.940 to 1.125; 388 points, x -0.146 to -0.007, y 0.940 to 1.131)
+   close        count     0 of  13433 = 0.0000; run 0.458 W left, 0.332 W right; W 271 px
+   seat         count     0 of   3051 = 0.0000; run 0.458 W left, 0.344 W right; W 131 px
+   eL           count     0 of  13629 = 0.0000; run 0.452 W left, 0.346 W right; W 272 px
+   eR           count     0 of  13576 = 0.0000; run 0.452 W left, 0.342 W right; W 272 px
+   x-0.15_y1.1  count   246 of  13759 = 0.0179; run 0.435 W left, 0.376 W right; W 271 px
+   x0_y1.1      count     0 of  13875 = 0.0000; run 0.440 W left, 0.363 W right; W 273 px
+   x0.15_y1.1   count   258 of  13635 = 0.0189; run 0.402 W left, 0.354 W right; W 271 px
+   x-0.15_y1.2  count   179 of  13557 = 0.0132; run 0.450 W left, 0.358 W right; W 271 px
+   x0_y1.2      count     0 of  13621 = 0.0000; run 0.446 W left, 0.343 W right; W 271 px
+   x0.15_y1.2   count   161 of  13335 = 0.0121; run 0.457 W left, 0.331 W right; W 269 px
+   x-0.15_y1.3  count   118 of  13149 = 0.0090; run 0.457 W left, 0.167 W right; W 269 px
+   x0_y1.3      count     0 of  13179 = 0.0000; run 0.461 W left, 0.323 W right; W 269 px
+   x0.15_y1.3   count    74 of  12884 = 0.0057; run 0.472 W left, 0.303 W right; W 267 px
+
+stdout | tests/zz.winggap.test.ts > Sal's collar wings from 13 eyes (B4210 (2), B4246) > film: from each eye the wings' top edge runs up beside the head (0.30 W left, 0.24 W right) with at most 0.02 of their px over the face
+film: geom in /tmp/k/thirteen/face/o4_g_film/film.geom.json: sal_shirt 8557 -> 24260 points, 20102 wing points; points outside the wings off by 109670.4 um at most from this build's
+film: wing points by the row's rule 5197, by the draw tool's list 20102 (the list is used)
+
+stdout | tests/zz.winggap.test.ts > Sal's collar wings from 13 eyes (B4210 (2), B4246) > film: from each eye the wings' top edge runs up beside the head (0.30 W left, 0.24 W right) with at most 0.02 of their px over the face
+film: wings 2 islands (2559 points, x 0.003 to 0.147, y 0.939 to 1.123; 2638 points, x -0.147 to -0.004, y 0.939 to 1.125)
+   close        count     0 of  13682 = 0.0000; run 0.380 W left, 0.299 W right; W 271 px
+   seat         count     0 of   3109 = 0.0000; run 0.377 W left, 0.308 W right; W 130 px
+   eL           count     0 of  13888 = 0.0000; run 0.375 W left, 0.313 W right; W 272 px
+   eR           count     0 of  13831 = 0.0000; run 0.376 W left, 0.306 W right; W 271 px
+   x-0.15_y1.1  count   200 of  14069 = 0.0142; run 0.364 W left, 0.346 W right; W 272 px
+   x0_y1.1      count     0 of  14103 = 0.0000; run 0.366 W left, 0.333 W right; W 273 px
+   x0.15_y1.1   count   137 of  13985 = 0.0098; run 0.364 W left, 0.316 W right; W 272 px
+   x-0.15_y1.2  count   152 of  13842 = 0.0110; run 0.376 W left, 0.321 W right; W 271 px
+   x0_y1.2      count     0 of  13824 = 0.0000; run 0.384 W left, 0.314 W right; W 271 px
+   x0.15_y1.2   count   100 of  13695 = 0.0073; run 0.387 W left, 0.294 W right; W 269 px
+   x-0.15_y1.3  count   108 of  13481 = 0.0080; run 0.379 W left, 0.309 W right; W 269 px
+   x0_y1.3      count     0 of  13466 = 0.0000; run 0.383 W left, 0.290 W right; W 269 px
+   x0.15_y1.3   count    63 of  13287 = 0.0047; run 0.398 W left, 0.271 W right; W 266 px
+
+stdout | tests/zz.winggap.test.ts > Sal's collar wings against the readers' bars of sheet m354 (B4614) > rough: from each eye the wings run 0.53 W left and 0.46 W right over the jaw line, stand 0.177 to 0.21 W broad half way up, with no gap to the head, no step over 5 px in the edge against the face and no pale cloth beside the head
+rough: geom in /tmp/k/thirteen/face/o4_g_rough/rough.geom.json: sal_body 7601 -> 9093 points, 2022 wing points; points outside the wings off by 105562.0 um at most from this build's
+rough: wing points by the row's rule 747, by the draw tool's list 2022 (the list is used)
+
+stdout | tests/zz.winggap.test.ts > Sal's collar wings against the readers' bars of sheet m354 (B4614) > rough: from each eye the wings run 0.53 W left and 0.46 W right over the jaw line, stand 0.177 to 0.21 W broad half way up, with no gap to the head, no step over 5 px in the edge against the face and no pale cloth beside the head
+rough: the gap px of the 13 eyes by part
+     2489 px at 13 eyes: sal_jacket; the px's nearest corner in its file x -0.134 to 0.218, y 0.956 to 1.130, z -0.160 to 0.170
+      396 px at 10 eyes: sal_body not pale island of 104 points, x -0.203 to -0.001, y 0.592 to 1.085; the px's nearest corner in its file x -0.136 to -0.102, y 1.031 to 1.073, z 0.166 to 0.189
+       42 px at  5 eyes: sal_body pale island of 187 points, x -0.125 to 0.125, y 1.011 to 1.091; the px's nearest corner in its file x -0.125 to 0.125, y 1.011 to 1.045, z 0.058 to 0.087
+       18 px at  4 eyes: sal_body not pale island of 110 points, x -0.004 to 0.201, y 0.589 to 1.082; the px's nearest corner in its file x 0.102 to 0.102, y 1.033 to 1.033, z 0.190 to 0.190
+rough: the pale px of the 13 eyes by part
+       52 px at  6 eyes: sal_body pale island of 187 points, x -0.125 to 0.125, y 1.011 to 1.091; the px's nearest corner in its file x -0.125 to 0.125, y 1.011 to 1.045, z 0.058 to 0.087
+rough: gap px in runs of 40 px or fewer (bar (c)): close:456 seat:89 eL:369 eR:428 x-0.15_y1.1:560 x0_y1.1:271 x0.15_y1.1:740 x-0.15_y1.2:628 x0_y1.2:390 x0.15_y1.2:829 x-0.15_y1.3:646 x0_y1.3:518 x0.15_y1.3:882; sum 6806
+rough: B4614's bars
+   close        W2 256 px, jaw row 562; run 0.520, 0.375; width 0.070, 0.086; gap 434 px; step 3.5 px at (250, 533) -2 against 1.5; pale 7 px
+   seat         W2 124 px, jaw row 463; run 0.508, 0.379; width 0.065, 0.081; gap 89 px; step 4.5 px at (590, 451) -3 against 1.5; pale 0 px
+   eL           W2 257 px, jaw row 564; run 0.514, 0.389; width 0.070, 0.086; gap 361 px; step 4.5 px at (249, 536) -3 against 1.5; pale 7 px
+   eR           W2 257 px, jaw row 564; run 0.514, 0.385; width 0.070, 0.086; gap 413 px; step 9.5 px at (252, 540) -8 against 1.5; pale 0 px
+   x-0.15_y1.1  W2 259 px, jaw row 566; run 0.490, 0.421; width 0.069, 0.081; gap 129 px; step 4.5 px at (247, 538) -3 against 1.5; pale 0 px
+   x0_y1.1      W2 258 px, jaw row 567; run 0.500, 0.411; width 0.070, 0.081; gap 264 px; step 8.5 px at (250, 542) -7 against 1.5; pale 0 px
+   x0.15_y1.1   W2 257 px, jaw row 567; run 0.463, 0.401; width 0.058, 0.082; gap 71 px; step 6.5 px at (254, 539) -5 against 1.5; pale 0 px
+   x-0.15_y1.2  W2 258 px, jaw row 564; run 0.508, 0.403; width 0.074, 0.085; gap 98 px; step 7 px at (249, 539) -6 against 1; pale 8 px
+   x0_y1.2      W2 257 px, jaw row 564; run 0.506, 0.385; width 0.070, 0.086; gap 368 px; step 11 px at (252, 542) -10 against 1; pale 1 px
+   x0.15_y1.2   W2 255 px, jaw row 563; run 0.518, 0.373; width 0.067, 0.086; gap 78 px; step 9 px at (257, 539) -9 against 0; pale 0 px
+   x-0.15_y1.3  W2 255 px, jaw row 559; run 0.514, 0.380; width 0.075, 0.090; gap 94 px; step 6 px at (250, 535) -5 against 1; pale 10 px
+   x0_y1.3      W2 254 px, jaw row 559; run 0.520, 0.362; width 0.071, 0.087; gap 481 px; step 10 px at (254, 538) -10 against 0; pale 19 px
+   x0.15_y1.3   W2 253 px, jaw row 558; run 0.530, 0.340; width 0.063, 0.087; gap 65 px; step 3.5 px at (255, 528) -2 against 1.5; pale 0 px
+rough: the gap's runs by eye: runs, px a run (tenth / middle / nine tenths), and how far the head's px at the run's end lies BEHIND the wing's px at its other end, mm (tenth / middle / nine tenths)
+   close         139 runs; 3.0 / 3.0 / 4.0 px; head behind wing 29.7 / 80.0 / 101.4 mm
+   seat           64 runs; 1.0 / 1.0 / 2.0 px; head behind wing 29.1 / 71.6 / 98.5 mm
+   eL            145 runs; 1.0 / 2.0 / 4.0 px; head behind wing 36.3 / 77.4 / 99.0 mm
+   eR            127 runs; 1.0 / 4.0 / 5.0 px; head behind wing 33.3 / 77.7 / 100.5 mm
+   x-0.15_y1.1    33 runs; 1.0 / 4.0 / 6.0 px; head behind wing 17.2 / 67.6 / 97.2 mm
+   x0_y1.1       137 runs; 1.0 / 2.0 / 3.0 px; head behind wing 36.8 / 76.4 / 97.2 mm
+   x0.15_y1.1     14 runs; 4.0 / 5.0 / 6.0 px; head behind wing 11.2 / 23.9 / 42.1 mm
+   x-0.15_y1.2    28 runs; 1.0 / 4.0 / 6.0 px; head behind wing -5.1 / 97.1 / 101.4 mm
+   x0_y1.2       133 runs; 2.0 / 3.0 / 3.0 px; head behind wing 39.0 / 78.3 / 101.1 mm
+   x0.15_y1.2     16 runs; 2.0 / 6.0 / 6.0 px; head behind wing -17.8 / 17.0 / 42.5 mm
+   x-0.15_y1.3    29 runs; 1.0 / 3.0 / 6.0 px; head behind wing -4.0 / 100.4 / 103.5 mm
+   x0_y1.3       135 runs; 3.0 / 4.0 / 4.0 px; head behind wing 32.1 / 80.1 / 102.5 mm
+   x0.15_y1.3     14 runs; 2.0 / 5.0 / 6.0 px; head behind wing -63.1 / 11.7 / 30.1 mm
+rough: BEHIND the coat's cloth in the gap px of the 13 eyes (the first layer that is not jacket, waistcoat, tie or a not-pale island)
+     2658 px at 13 eyes: nothing; mm behind the first layer, least / middle / most: n/a
+      245 px at 10 eyes: the head; mm behind the first layer, least / middle / most: 8.0 / 69.5 / 80.9
+       42 px at  5 eyes: (first layer) pale island of 187 points; mm behind the first layer, least / middle / most: n/a
+rough: BEHIND by eye
+   close        410 nothing; 17 the head; 7 (first layer) pale island of 187 points
+   seat         82 nothing; 7 the head
+   eL           313 nothing; 41 the head; 7 (first layer) pale island of 187 points
+   eR           407 nothing; 6 the head
+   x-0.15_y1.1  104 nothing; 25 the head
+   x0_y1.1      229 nothing; 35 the head
+   x0.15_y1.1   71 nothing
+   x-0.15_y1.2  52 nothing; 38 the head; 8 (first layer) pale island of 187 points
+   x0_y1.2      350 nothing; 17 the head; 1 (first layer) pale island of 187 points
+   x0.15_y1.2   78 nothing
+   x-0.15_y1.3  51 the head; 43 nothing
+   x0_y1.3      454 nothing; 19 (first layer) pale island of 187 points; 8 the head
+   x0.15_y1.3   65 nothing
+rough: the layers in the gap px, nearest first
+     2482 px at 13 eyes: sal_jacket > nothing
+      238 px at 10 eyes: not pale island of 104 points > the head > sal_jacket > nothing
+      158 px at  7 eyes: not pale island of 104 points > sal_jacket > nothing
+       42 px at  5 eyes: pale island of 187 points > sal_jacket > nothing
+       18 px at  4 eyes: not pale island of 110 points > sal_jacket > nothing
+        7 px at  3 eyes: sal_jacket > the head > sal_jacket > nothing
+
+stdout | tests/zz.winggap.test.ts > Sal's collar wings against the readers' bars of sheet m354 (B4614) > film: from each eye the wings run 0.53 W left and 0.46 W right over the jaw line, stand 0.177 to 0.21 W broad half way up, with no gap to the head, no step over 5 px in the edge against the face and no pale cloth beside the head
+film: geom in /tmp/k/thirteen/face/o4_g_film/film.geom.json: sal_shirt 8557 -> 24260 points, 20102 wing points; points outside the wings off by 109670.4 um at most from this build's
+film: wing points by the row's rule 5197, by the draw tool's list 20102 (the list is used)
+
+stdout | tests/zz.winggap.test.ts > Sal's collar wings against the readers' bars of sheet m354 (B4614) > film: from each eye the wings run 0.53 W left and 0.46 W right over the jaw line, stand 0.177 to 0.21 W broad half way up, with no gap to the head, no step over 5 px in the edge against the face and no pale cloth beside the head
+film: the gap px of the 13 eyes by part
+     2243 px at 13 eyes: sal_jacket; the px's nearest corner in its file x -0.170 to 0.205, y 0.935 to 1.127, z -0.155 to 0.181
+     1285 px at 13 eyes: sal_waistcoat; the px's nearest corner in its file x -0.126 to 0.113, y 1.030 to 1.075, z 0.168 to 0.191
+       11 px at  3 eyes: sal_tie; the px's nearest corner in its file x 0.036 to 0.036, y 1.010 to 1.010, z 0.219 to 0.219
+film: the pale px of the 13 eyes by part
+
+film: gap px in runs of 40 px or fewer (bar (c)): close:399 seat:85 eL:346 eR:371 x-0.15_y1.1:448 x0_y1.1:260 x0.15_y1.1:441 x-0.15_y1.2:463 x0_y1.2:370 x0.15_y1.2:478 x-0.15_y1.3:454 x0_y1.3:437 x0.15_y1.3:552; sum 5104
+film: B4614's bars
+   close        W2 256 px, jaw row 562; run 0.461, 0.371; width 0.066, 0.066; gap 399 px; step 3 px at (432, 527) +3 against 0; pale 0 px
+   seat         W2 124 px, jaw row 463; run 0.452, 0.371; width 0.065, 0.065; gap 85 px; step 3 px at (602, 446) +3 against 0; pale 0 px
+   eL           W2 257 px, jaw row 564; run 0.459, 0.389; width 0.062, 0.066; gap 345 px; step 3 px at (275, 528) +3 against 0; pale 0 px
+   eR           W2 257 px, jaw row 564; run 0.459, 0.381; width 0.062, 0.066; gap 371 px; step 3 px at (275, 524) +3 against 0; pale 0 px
+   x-0.15_y1.1  W2 260 px, jaw row 567; run 0.446, 0.419; width 0.065, 0.062; gap 316 px; step 9 px at (470, 475) -4 against 5; pale 0 px
+   x0_y1.1      W2 258 px, jaw row 568; run 0.453, 0.411; width 0.066, 0.062; gap 259 px; step 3 px at (432, 533) +3 against 0; pale 0 px
+   x0.15_y1.1   W2 257 px, jaw row 567; run 0.451, 0.401; width 0.066, 0.062; gap 274 px; step 5.5 px at (238, 471) 0 against 5.5; pale 0 px
+   x-0.15_y1.2  W2 259 px, jaw row 564; run 0.456, 0.398; width 0.066, 0.066; gap 201 px; step 4 px at (428, 527) +4 against 0; pale 0 px
+   x0_y1.2      W2 257 px, jaw row 564; run 0.459, 0.385; width 0.062, 0.066; gap 370 px; step 3 px at (274, 524) +3 against 0; pale 0 px
+   x0.15_y1.2   W2 256 px, jaw row 563; run 0.461, 0.367; width 0.066, 0.066; gap 187 px; step 5 px at (239, 465) +2 against 7; pale 0 px
+   x-0.15_y1.3  W2 256 px, jaw row 559; run 0.457, 0.379; width 0.066, 0.074; gap 135 px; step 2.5 px at (276, 528) +3 against 0.5; pale 0 px
+   x0_y1.3      W2 254 px, jaw row 559; run 0.465, 0.358; width 0.063, 0.067; gap 437 px; step 3 px at (432, 524) +3 against 0; pale 0 px
+   x0.15_y1.3   W2 252 px, jaw row 558; run 0.476, 0.337; width 0.067, 0.067; gap 160 px; step 5 px at (240, 459) +1 against 6; pale 0 px
+film: the gap's runs by eye: runs, px a run (tenth / middle / nine tenths), and how far the head's px at the run's end lies BEHIND the wing's px at its other end, mm (tenth / middle / nine tenths)
+   close         129 runs; 2.0 / 3.0 / 4.0 px; head behind wing 38.9 / 60.6 / 72.1 mm
+   seat           63 runs; 1.0 / 1.0 / 2.0 px; head behind wing 40.1 / 59.5 / 72.4 mm
+   eL            128 runs; 1.0 / 3.0 / 5.0 px; head behind wing 36.3 / 56.6 / 72.5 mm
+   eR            127 runs; 1.0 / 3.0 / 4.0 px; head behind wing 38.4 / 54.5 / 71.8 mm
+   x-0.15_y1.1    63 runs; 3.0 / 6.0 / 6.0 px; head behind wing 19.3 / 31.5 / 51.2 mm
+   x0_y1.1       132 runs; 1.0 / 2.0 / 4.0 px; head behind wing 41.3 / 66.3 / 76.7 mm
+   x0.15_y1.1     53 runs; 4.0 / 6.0 / 6.0 px; head behind wing 33.1 / 43.1 / 49.5 mm
+   x-0.15_y1.2    42 runs; 2.0 / 6.0 / 6.0 px; head behind wing 15.1 / 26.6 / 46.9 mm
+   x0_y1.2       133 runs; 2.0 / 3.0 / 4.0 px; head behind wing 45.4 / 63.6 / 76.4 mm
+   x0.15_y1.2     36 runs; 2.0 / 6.0 / 6.0 px; head behind wing 26.8 / 38.3 / 48.8 mm
+   x-0.15_y1.3    33 runs; 1.0 / 5.0 / 6.0 px; head behind wing 14.4 / 25.0 / 50.9 mm
+   x0_y1.3       127 runs; 3.0 / 3.0 / 5.0 px; head behind wing 36.5 / 51.1 / 73.0 mm
+   x0.15_y1.3     44 runs; 1.0 / 5.0 / 6.0 px; head behind wing 24.3 / 46.9 / 52.2 mm
+film: BEHIND the coat's cloth in the gap px of the 13 eyes (the first layer that is not jacket, waistcoat, tie or a not-pale island)
+     2523 px at 13 eyes: nothing; mm behind the first layer, least / middle / most: n/a
+      948 px at 13 eyes: the head; mm behind the first layer, least / middle / most: 8.3 / 26.8 / 139.1
+       66 px at  8 eyes: a wing; mm behind the first layer, least / middle / most: 0.4 / 17.1 / 22.8
+        2 px at  1 eyes: coat cloth through all 6 layers; mm behind the first layer, least / middle / most: n/a
+film: BEHIND by eye
+   close        273 nothing; 122 the head; 4 a wing
+   seat         58 nothing; 27 the head
+   eL           214 nothing; 131 the head
+   eR           233 nothing; 122 the head; 14 a wing; 2 coat cloth through all 6 layers
+   x-0.15_y1.1  282 nothing; 34 the head
+   x0_y1.1      130 nothing; 128 the head; 1 a wing
+   x0.15_y1.1   260 nothing; 10 a wing; 4 the head
+   x-0.15_y1.2  155 nothing; 46 the head
+   x0_y1.2      239 nothing; 130 the head; 1 a wing
+   x0.15_y1.2   168 nothing; 16 a wing; 3 the head
+   x-0.15_y1.3  87 nothing; 48 the head
+   x0_y1.3      303 nothing; 127 the head; 7 a wing
+   x0.15_y1.3   121 nothing; 26 the head; 13 a wing
+film: the layers in the gap px, nearest first
+     1836 px at 13 eyes: sal_jacket > nothing
+      687 px at 13 eyes: sal_waistcoat > sal_jacket > nothing
+      342 px at 12 eyes: sal_waistcoat > the head > sal_jacket > nothing
+      310 px at 11 eyes: sal_jacket > the head > sal_jacket > nothing
+      237 px at  9 eyes: sal_waistcoat > the head > sal_jacket
+       61 px at  8 eyes: sal_jacket > a wing > sal_jacket > nothing
+       29 px at  8 eyes: sal_jacket > the head > sal_jacket
+       19 px at  6 eyes: sal_waistcoat > the head
+       11 px at  3 eyes: sal_tie > the head > pale island of 173 points > sal_jacket
+        4 px at  3 eyes: sal_jacket > a wing > sal_jacket
+        2 px at  1 eyes: sal_jacket
+        1 px at  1 eyes: sal_jacket > a wing
+
+ ❯  unit  tests/zz.winggap.test.ts (4 tests | 3 failed) 18384ms
+     × rough: from each eye the wings' top edge runs up beside the head (0.30 W left, 0.24 W right) with at most 0.02 of their px over the face 2864ms
+     ✓ film: from each eye the wings' top edge runs up beside the head (0.30 W left, 0.24 W right) with at most 0.02 of their px over the face  2744ms
+     × rough: from each eye the wings run 0.53 W left and 0.46 W right over the jaw line, stand 0.177 to 0.21 W broad half way up, with no gap to the head, no step over 5 px in the edge against the face and no pale cloth beside the head 4945ms
+     × film: from each eye the wings run 0.53 W left and 0.46 W right over the jaw line, stand 0.177 to 0.21 W broad half way up, with no gap to the head, no step over 5 px in the edge against the face and no pale cloth beside the head 7818ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/zz.winggap.test.ts > Sal's collar wings from 13 eyes (B4210 (2), B4246) > rough: from each eye the wings' top edge runs up beside the head (0.30 W left, 0.24 W right) with at most 0.02 of their px over the face
+AssertionError: rough: eyes whose run is under 0.3 W left or 0.24 W right: expected [ 'x-0.15_y1.3 0.457, 0.167' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "x-0.15_y1.3 0.457, 0.167",
++ ]
+
+ ❯ tests/zz.winggap.test.ts:460:125
+    458|         const short = reads.filter((r) => r.runLeft < RUN_LEFT_AT_LEAS…
+    459|         const over = reads.filter((r) => r.count > COUNT_AT_MOST).map(…
+    460|         expect.soft(short, `${tier}: eyes whose run is under ${RUN_LEF…
+       |                                                                                                                             ^
+    461|         expect.soft(over, `${tier}: eyes whose count is over ${COUNT_A…
+    462|       } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL   unit  tests/zz.winggap.test.ts > Sal's collar wings against the readers' bars of sheet m354 (B4614) > rough: from each eye the wings run 0.53 W left and 0.46 W right over the jaw line, stand 0.177 to 0.21 W broad half way up, with no gap to the head, no step over 5 px in the edge against the face and no pale cloth beside the head
+AssertionError: rough: eyes whose run over the jaw line is under 0.53 W left or 0.46 W right: expected [ 'close 0.520, 0.375', …(12) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "close 0.520, 0.375",
++   "seat 0.508, 0.379",
++   "eL 0.514, 0.389",
++   "eR 0.514, 0.385",
++   "x-0.15_y1.1 0.490, 0.421",
++   "x0_y1.1 0.500, 0.411",
++   "x0.15_y1.1 0.463, 0.401",
++   "x-0.15_y1.2 0.508, 0.403",
++   "x0_y1.2 0.506, 0.385",
++   "x0.15_y1.2 0.518, 0.373",
++   "x-0.15_y1.3 0.514, 0.380",
++   "x0_y1.3 0.520, 0.362",
++   "x0.15_y1.3 0.530, 0.340",
++ ]
+
+ ❯ tests/zz.winggap.test.ts:488:269
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL   unit  tests/zz.winggap.test.ts > Sal's collar wings against the readers' bars of sheet m354 (B4614) > rough: from each eye the wings run 0.53 W left and 0.46 W right over the jaw line, stand 0.177 to 0.21 W broad half way up, with no gap to the head, no step over 5 px in the edge against the face and no pale cloth beside the head
+AssertionError: rough: eyes whose wing is under 0.177 W or over 0.21 W broad half way up: expected [ 'close 0.070, 0.086', …(12) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "close 0.070, 0.086",
++   "seat 0.065, 0.081",
++   "eL 0.070, 0.086",
++   "eR 0.070, 0.086",
++   "x-0.15_y1.1 0.069, 0.081",
++   "x0_y1.1 0.070, 0.081",
++   "x0.15_y1.1 0.058, 0.082",
++   "x-0.15_y1.2 0.074, 0.085",
++   "x0_y1.2 0.070, 0.086",
++   "x0.15_y1.2 0.067, 0.086",
++   "x-0.15_y1.3 0.075, 0.090",
++   "x0_y1.3 0.071, 0.087",
++   "x0.15_y1.3 0.063, 0.087",
++ ]
+
+ ❯ tests/zz.winggap.test.ts:489:316
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL   unit  tests/zz.winggap.test.ts > Sal's collar wings against the readers' bars of sheet m354 (B4614) > rough: from each eye the wings run 0.53 W left and 0.46 W right over the jaw line, stand 0.177 to 0.21 W broad half way up, with no gap to the head, no step over 5 px in the edge against the face and no pale cloth beside the head
+AssertionError: rough: eyes with gap px between the head and a wing: expected [ 'close 434 px', 'seat 89 px', …(11) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "close 434 px",
++   "seat 89 px",
++   "eL 361 px",
++   "eR 413 px",
++   "x-0.15_y1.1 129 px",
++   "x0_y1.1 264 px",
++   "x0.15_y1.1 71 px",
++   "x-0.15_y1.2 98 px",
++   "x0_y1.2 368 px",
++   "x0.15_y1.2 78 px",
++   "x-0.15_y1.3 94 px",
++   "x0_y1.3 481 px",
++   "x0.15_y1.3 65 px",
++ ]
+
+ ❯ tests/zz.winggap.test.ts:490:162
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL   unit  tests/zz.winggap.test.ts > Sal's collar wings against the readers' bars of sheet m354 (B4614) > rough: from each eye the wings run 0.53 W left and 0.46 W right over the jaw line, stand 0.177 to 0.21 W broad half way up, with no gap to the head, no step over 5 px in the edge against the face and no pale cloth beside the head
+AssertionError: rough: eyes with a step over 5 px or 0.025 W in the edge against the face: expected [ …(9) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "seat 4.5 px at (590, 451) -3 against 1.5",
++   "eR 9.5 px at (252, 540) -8 against 1.5",
++   "x0_y1.1 8.5 px at (250, 542) -7 against 1.5",
++   "x0.15_y1.1 6.5 px at (254, 539) -5 against 1.5",
++   "x-0.15_y1.2 7 px at (249, 539) -6 against 1",
++   "x0_y1.2 11 px at (252, 542) -10 against 1",
++   "x0.15_y1.2 9 px at (257, 539) -9 against 0",
++   "x-0.15_y1.3 6 px at (250, 535) -5 against 1",
++   "x0_y1.3 10 px at (254, 538) -10 against 0",
++ ]
+
+ ❯ tests/zz.winggap.test.ts:491:264
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL   unit  tests/zz.winggap.test.ts > Sal's collar wings against the readers' bars of sheet m354 (B4614) > rough: from each eye the wings run 0.53 W left and 0.46 W right over the jaw line, stand 0.177 to 0.21 W broad half way up, with no gap to the head, no step over 5 px in the edge against the face and no pale cloth beside the head
+AssertionError: rough: eyes with pale cloth that is no wing beside the head: expected [ 'close 7 px', 'eL 7 px', …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "close 7 px",
++   "eL 7 px",
++   "x-0.15_y1.2 8 px",
++   "x0_y1.2 1 px",
++   "x-0.15_y1.3 10 px",
++   "x0_y1.3 19 px",
++ ]
+
+ ❯ tests/zz.winggap.test.ts:492:173
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL   unit  tests/zz.winggap.test.ts > Sal's collar wings against the readers' bars of sheet m354 (B4614) > film: from each eye the wings run 0.53 W left and 0.46 W right over the jaw line, stand 0.177 to 0.21 W broad half way up, with no gap to the head, no step over 5 px in the edge against the face and no pale cloth beside the head
+AssertionError: film: eyes whose run over the jaw line is under 0.53 W left or 0.46 W right: expected [ 'close 0.461, 0.371', …(12) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "close 0.461, 0.371",
++   "seat 0.452, 0.371",
++   "eL 0.459, 0.389",
++   "eR 0.459, 0.381",
++   "x-0.15_y1.1 0.446, 0.419",
++   "x0_y1.1 0.453, 0.411",
++   "x0.15_y1.1 0.451, 0.401",
++   "x-0.15_y1.2 0.456, 0.398",
++   "x0_y1.2 0.459, 0.385",
++   "x0.15_y1.2 0.461, 0.367",
++   "x-0.15_y1.3 0.457, 0.379",
++   "x0_y1.3 0.465, 0.358",
++   "x0.15_y1.3 0.476, 0.337",
++ ]
+
+ ❯ tests/zz.winggap.test.ts:488:269
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL   unit  tests/zz.winggap.test.ts > Sal's collar wings against the readers' bars of sheet m354 (B4614) > film: from each eye the wings run 0.53 W left and 0.46 W right over the jaw line, stand 0.177 to 0.21 W broad half way up, with no gap to the head, no step over 5 px in the edge against the face and no pale cloth beside the head
+AssertionError: film: eyes whose wing is under 0.177 W or over 0.21 W broad half way up: expected [ 'close 0.066, 0.066', …(12) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "close 0.066, 0.066",
++   "seat 0.065, 0.065",
++   "eL 0.062, 0.066",
++   "eR 0.062, 0.066",
++   "x-0.15_y1.1 0.065, 0.062",
++   "x0_y1.1 0.066, 0.062",
++   "x0.15_y1.1 0.066, 0.062",
++   "x-0.15_y1.2 0.066, 0.066",
++   "x0_y1.2 0.062, 0.066",
++   "x0.15_y1.2 0.066, 0.066",
++   "x-0.15_y1.3 0.066, 0.074",
++   "x0_y1.3 0.063, 0.067",
++   "x0.15_y1.3 0.067, 0.067",
++ ]
+
+ ❯ tests/zz.winggap.test.ts:489:316
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL   unit  tests/zz.winggap.test.ts > Sal's collar wings against the readers' bars of sheet m354 (B4614) > film: from each eye the wings run 0.53 W left and 0.46 W right over the jaw line, stand 0.177 to 0.21 W broad half way up, with no gap to the head, no step over 5 px in the edge against the face and no pale cloth beside the head
+AssertionError: film: eyes with gap px between the head and a wing: expected [ 'close 399 px', 'seat 85 px', …(11) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "close 399 px",
++   "seat 85 px",
++   "eL 345 px",
++   "eR 371 px",
++   "x-0.15_y1.1 316 px",
++   "x0_y1.1 259 px",
++   "x0.15_y1.1 274 px",
++   "x-0.15_y1.2 201 px",
++   "x0_y1.2 370 px",
++   "x0.15_y1.2 187 px",
++   "x-0.15_y1.3 135 px",
++   "x0_y1.3 437 px",
++   "x0.15_y1.3 160 px",
++ ]
+
+ ❯ tests/zz.winggap.test.ts:490:162
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL   unit  tests/zz.winggap.test.ts > Sal's collar wings against the readers' bars of sheet m354 (B4614) > film: from each eye the wings run 0.53 W left and 0.46 W right over the jaw line, stand 0.177 to 0.21 W broad half way up, with no gap to the head, no step over 5 px in the edge against the face and no pale cloth beside the head
+AssertionError: film: eyes with a step over 5 px or 0.025 W in the edge against the face: expected [ …(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "x-0.15_y1.1 9 px at (470, 475) -4 against 5",
++   "x0.15_y1.1 5.5 px at (238, 471) 0 against 5.5",
++ ]
+
+ ❯ tests/zz.winggap.test.ts:491:264
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+   Start at  11:22:37
+   Duration  21.37s (transform 2.21s, setup 0ms, import 2.76s, tests 18.38s, environment 0ms)
+
+EXIT 1

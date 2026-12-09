@@ -1,0 +1,44 @@
+# SCRATCH B4919 / B4924 (4): the by-colour reading of the draws. The leaf end of the wing on a drawn still (the browser's
+# draw, 768 x 768, the close eye) by the copy's own colour rules and nothing else of ours (no kind map, no mask):
+#   skin: R >= 85, G > B, G/R <= 0.58, B/R <= 0.50; the largest joined blob, holes filled (as on the copy).
+#   centre column: the middle of the skin on the row 0.60 W over the chin row; chin row: the lowest row of the skin at
+#   the centre column; W: the skin's breadth on the row 0.60 W over the chin row (found by going round three times).
+#   Only the copy's cut is read (in W: 0.76 W left, 0.79 W right of the centre column; 0.81 W over, 0.60 W under the chin row).
+#   cream: a px outside the skin with R >= 175, G/R >= 0.59, 0.44 <= B/R <= 0.90, G >= B - 2 (the copy's rule, word for word).
+# Then leaf.py's measure. Beside it, from the draw's own masks (told apart, not used in the reading): how many cream px of
+# the outermost run on each row are the wing's, the shirt's other cloth, or neither.
+import sys, numpy as np
+sys.path.insert(0,'/tmp/k/thirteen/leaf'); from leaf import measure, copy
+from PIL import Image
+from scipy import ndimage as nd
+T='/tmp/k/thirteen/face/'
+def reach(co,jaw):
+    # only the joined cream shapes that reach the chin row or over it are read (the wing runs up beside the jaw; his hand, which the
+    # copy's cut does not hold and the cream rule takes in part, does not)
+    lab,n=nd.label(co); keep=np.unique(lab[:jaw+1]); keep=keep[keep>0]; return np.isin(lab,keep)
+def read(d,t,name):
+    st=np.asarray(Image.open(f'{T}{d}/{t}.still.png').convert('RGB')).astype(float); R,G,B=st[...,0],st[...,1],st[...,2]; Rz=np.maximum(R,1)
+    sk=(R>=85)&(G>B)&(G/Rz<=0.58)&(B/Rz<=0.50); lab,n=nd.label(sk); big=1+int(np.argmax(nd.sum(sk,lab,range(1,n+1)))); sk=nd.binary_fill_holes(lab==big)
+    ys,xs=np.nonzero(sk); cx=int((xs.min()+xs.max())//2); jaw=int(np.nonzero(sk[:,cx])[0].max()); W=int(xs.max()-xs.min()+1)
+    for _ in range(3):
+        row=np.nonzero(sk[jaw-int(round(0.6*W))])[0]; W=int(row.max()-row.min()+1); cx=int((row.min()+row.max())//2); jaw=int(np.nonzero(sk[:,cx])[0].max())
+    co=(~sk)&(R>=175)&(G/Rz>=0.59)&(B/Rz>=0.44)&(B/Rz<=0.90)&(G>=B-2)
+    # the copy's cut in W: 0.76 W left and 0.79 W right of the centre column, 0.81 W over and 0.60 W under the chin row
+    box=np.zeros_like(co); box[max(0,jaw-int(0.81*W)):jaw+int(0.60*W)+1, max(0,cx-int(0.76*W)):cx+int(0.79*W)+1]=True; co&=box
+    co=reach(co,jaw)
+    wg=np.asarray(Image.open(f'{T}{d}/{t}.wing.png').convert('L'))>127; sh=np.asarray(Image.open(f'{T}{d}/{t}.shirt.png').convert('L'))>127; hd=np.asarray(Image.open(f'{T}{d}/{t}.head.png').convert('L'))>127
+    print(f"{name} {t} ({d}): by colour W {W} px, chin row y {jaw}, centre column x {cx}; skin px {int(sk.sum())}, of them the head mask's {int((sk&hd).sum())}; cream px {int(co.sum())}: the wing mask's {int((co&wg).sum())}, the shirt mask's and not the wing's {int((co&sh&~wg).sum())}, neither {int((co&~sh&~wg).sum())}; wing mask px not cream {int((wg&~co).sum())} of {int(wg.sum())}")
+    o=measure(co,cx,jaw,W,f"{name} {t} by colour")
+    m=measure(wg,cx,jaw,W,f"{name} {t} by the draw's wing mask, same chin row and W")
+    return o,m
+if __name__=='__main__':
+    C=copy()[0]
+    # the copy again with the joined-shape rule, to show it changes none of the copy's numbers
+    CUT=(1193,516,1525,818); a=np.asarray(Image.open('/dev/shm/sal2w/copy_v1.png').convert('RGB').crop(CUT)).astype(float); R,G,B=a[...,0],a[...,1],a[...,2]; Rz=np.maximum(R,1)
+    sk=(R>=85)&(G>B)&(G/Rz<=0.58)&(B/Rz<=0.50); lab,n=nd.label(sk); big=1+int(np.argmax(nd.sum(sk,lab,range(1,n+1)))); sk=nd.binary_fill_holes(lab==big)
+    co=(~sk)&(R>=175)&(G/Rz>=0.59)&(B/Rz>=0.44)&(B/Rz<=0.90)&(G>=B-2)
+    C2=measure(reach(co,174),163,174,214,'the copy, joined shapes that reach the chin row only',pr=lambda *a:None)
+    print('the copy with the joined-shape rule against without it:', 'the same numbers' if all(C2[s][k]==C[s][k] for s in ('left','right') for k in C[s]) else 'NOT the same: '+str(C2))
+    cs=np.nonzero(sk[:,163])[0]; print(f"the copy's skin at its centre column by this file's rule: lowest row y {cs.max()} (the cut's chin row is 174)")
+    for name,pre in [('today','f7_g')]+[(a,a.lower()+'_g') for a in sys.argv[1:]]:
+        for t in ('rough','film'): read(f'{pre}_{t}',t,name)

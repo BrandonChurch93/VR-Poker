@@ -1,0 +1,87 @@
+# SCRATCH (the wing's outline trial, bars first): the leaf end of a collar wing, by one rule on the copy and on a draw.
+# THE RULE, each side, on a picture with the chin row, the centre column and W as the two-edges rule finds them:
+#   cream px: on the copy, a px outside the face's skin with R >= 175, G/R >= 0.59, 0.44 <= B/R <= 0.90, G >= B - 2;
+#             on a draw, a px of the wing in the kind map (the wing's own triangles nearest the eye, pale px counted).
+#   On each row the wing's run is the outermost joined run of cream px on that side that is 0.02 W long or more.
+#   Going down from the chin row, the tip row is the last row before the run's outer end jumps toward the centre by 0.04 W
+#   or more in one row, or before there is no run (3 rows running).
+#   breadth at h = the run's px on the row h over the tip row, over W; h = 0.03 W, 0.06 W, 0.10 W.
+#   lean = the angle from the upright of the line through the run's outer ends at 0.03 W and at 0.20 W over the tip row
+#          (+ = the lower one lies nearer the centre column).
+#   inner lean = the same for the run's inner ends at 0.03 W and 0.10 W over the tip row (+ = the lower one lies farther from the centre).
+#   narrowing = the longest run on the rows from the tip row to 0.03 W over it, over the run on the row 0.03 W over it (1.00 = the leaf
+#          narrows to its tip; more = a spur or a hook at the tip).
+#   tip's place = (the tip row less the chin row) / W, and the run's middle on the row 0.03 W over the tip row, from the centre column, / W.
+import sys, numpy as np, math
+from PIL import Image
+from scipy import ndimage as nd
+def measure(co,cx,jaw,W,name,pr=print):
+    H,Wd=co.shape; out={}
+    for side,sn in ((-1,'left'),(1,'right')):
+        runs={}
+        for y in range(max(0,jaw-int(0.1*W)),H):
+            row=co[y]; xs=range(0,cx) if side<0 else range(Wd-1,cx,-1); x=None; found=None
+            it=iter(xs)
+            for x in it:
+                if row[x]:
+                    e=x
+                    while 0<=e-side<Wd and row[e-side] and (e-side-cx)*side>0: e-=side
+                    n=abs(e-x)+1
+                    if n>=0.02*W: found=(x,e,n); break
+                    for _ in range(n-1): next(it,None)
+            runs[y]=found
+        tip=None; miss=0; prev=None
+        for y in range(jaw,H):
+            r=runs[y]
+            if r is None:
+                miss+=1
+                if miss>=3: break
+                continue
+            if prev is not None and (prev[0]-r[0])*(-side)*-1>=0.04*W and False: pass
+            if prev is not None and abs(r[0]-cx)<=abs(prev[0]-cx)-0.04*W: break
+            miss=0; prev=r; tip=y
+        if tip is None: pr(f"   {name} {sn}: no wing run under the chin row"); continue
+        def at(h):
+            y=tip-int(round(h*W)); return runs.get(y),y
+        b={}
+        for h in (0.03,0.06,0.10,0.20):
+            r,y=at(h); b[h]=(r,y)
+        def ang(h0,h1,k):
+            (r0,y0),(r1,y1)=b[h0],b[h1]
+            if r0 is None or r1 is None: return None
+            dx=(abs(r1[k]-cx)-abs(r0[k]-cx)); return math.degrees(math.atan2(dx,y0-y1))
+        lean=ang(0.03,0.20,0); inner=ang(0.03,0.10,1)
+        r3=b[0.03][0]
+        low=[runs[y][2] for y in range(tip-int(round(0.03*W)),tip+1) if runs.get(y)]
+        nar=(max(low)/r3[2]) if r3 else None
+        br=[(b[h][0][2]/W if b[h][0] else None) for h in (0.03,0.06,0.10)]
+        out[sn]=dict(tip=tip,dy=(tip-jaw)/W,dx=(abs((r3[0]+r3[1])/2-cx)/W if r3 else None),b=br,lean=lean,inner=(-inner if inner is not None else None),nar=nar)
+        f=lambda v,p='.3f': 'none' if v is None else format(v,p)
+        pr(f"   {name} {sn}: tip row y {tip} = {(tip-jaw)/W:.3f} W under the chin row; breadth at 0.03 / 0.06 / 0.10 W over it: {' / '.join(f(v) for v in br)} W ({' / '.join(str(b[h][0][2]) if b[h][0] else 'none' for h in (0.03,0.06,0.10))} px); outer lean {f(lean,'.1f')} deg; inner lean {f(out[sn]['inner'],'.1f')} deg; the end's middle {f(out[sn]['dx'])} W from the centre column; the longest run from the tip row to 0.03 W over it {f(nar,'.2f')} of the run at 0.03 W over it")
+        # L7, L8 (B4924 (3)): bow = the most px by which the run's outer end, on a row between the rows 0.03 W and 0.20 W over the tip row,
+        # lies nearer the centre column than the straight line through the outer ends on those two rows, over W (0 = no inward bow);
+        # tip run = the run's px on the tip row itself, over W.
+        bow=None
+        if b[0.03][0] and b[0.20][0]:
+            (r0,y0),(r1,y1)=b[0.03],b[0.20]; d0=abs(r0[0]-cx); d1=abs(r1[0]-cx); bow=0.0; bowy=None
+            for y in range(y1,y0+1):
+                r=runs.get(y)
+                if not r: continue
+                line=d1+(d0-d1)*(y-y1)/max(1,(y0-y1)); v=line-abs(r[0]-cx)
+                if v>bow: bow=v; bowy=y
+            out[sn]['bow']=bow/W; out[sn]['bowy']=bowy
+        out[sn]['tiprun']=runs[tip][2]/W
+        pr(f"   {name} {sn}: L7 the outer edge's greatest inward bow {('none' if bow is None else f'{bow/W:.4f} W ({bow:.1f} px' + (f', on row y {bowy}, {(tip-bowy)/W:.3f} W over the tip row' if bowy is not None else '') + ')')}; L8 the run on the tip row itself {runs[tip][2]/W:.4f} W ({runs[tip][2]} px)")
+    return out
+def copy():
+    CUT=(1193,516,1525,818)
+    a=np.asarray(Image.open('/dev/shm/sal2w/copy_v1.png').convert('RGB').crop(CUT)).astype(float); R,G,B=a[...,0],a[...,1],a[...,2]; Rz=np.maximum(R,1)
+    sk=(R>=85)&(G>B)&(G/Rz<=0.58)&(B/Rz<=0.50); lab,n=nd.label(sk); big=1+int(np.argmax(nd.sum(sk,lab,range(1,n+1)))); sk=nd.binary_fill_holes(lab==big)
+    out={}
+    for d in (-10,0,10):
+        co=(~sk)&(R>=175+d)&(G/Rz>=0.59)&(B/Rz>=0.44)&(B/Rz<=0.90)&(G>=B-2)
+        out[d]=measure(co,163,174,214,f"the copy (cut x 1193..1524, y 516..817; W 214 px, chin row y 174, centre column x 163), R >= {175+d}")
+    return out
+if __name__=='__main__':
+    print("THE LEAF END (rule at the head of leaf.py). + outer lean = the wing's outer edge runs in toward the centre as it goes down; + inner lean = the inner edge runs out from the centre as it goes down.")
+    copy()

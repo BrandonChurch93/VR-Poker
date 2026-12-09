@@ -1,0 +1,79 @@
+# SCRATCH B4924 (5): ONE print, no mend. The px of today's parting (the gap between a wing and the head) at the close eye, each tier:
+# which part shows there (the flat-colour draw), its paint with no light, front or back face, and its colour in the still with
+# the lights one at a time. The parting's px by the 13-eyes row's own rule, on the browser draw's masks: px that are neither
+# head nor wing, in a run of 6 px or fewer (and, beside it, 40 or fewer) on one px row with the head at one end and a wing at
+# the other, rows from the wings' top to the jaw row, the middle 0.16 W2 left out.
+# Lum = 0.299 R + 0.587 G + 0.114 B of the still's px (0..255).
+#   python3 read.py [dir prefix, default f7]
+import json, sys, numpy as np
+from PIL import Image
+from collections import Counter
+D='/tmp/k/thirteen/part/'; pre=sys.argv[1] if len(sys.argv)>1 else 'f7'
+W2,JAW,MID=256,562,352   # the 13-eyes row's own numbers for the close eye (face/f7c.13eyes.txt)
+def im(d,t,n): return np.asarray(Image.open(f'{d}/{t}.{n}.png').convert('RGB')).astype(float)
+def lum(a): return 0.299*a[...,0]+0.587*a[...,1]+0.114*a[...,2]
+def hx(c): return '#%02x%02x%02x'%tuple(int(round(v)) for v in c)
+for t in ('rough','film'):
+    d=f'{D}{pre}_{t}'; J=json.load(open(f'{d}/{t}.table.json')); tab=J['table']
+    st=im(d,t,'still'); pl=im(d,t,'plain'); ag=im(d,t,'again'); ID=im(d,t,'id'); PA=im(d,t,'paint'); FA=im(d,t,'facing')
+    wg=im(d,t,'wing')[...,0]>127; hd=im(d,t,'head')[...,0]>127
+    print(f"== {t}: the still against the same frame drawn plain by the renderer: {int((st!=pl).any(2).sum())} px differ (most {np.abs(st-pl).max():.0f} of 255); the plain draw again after the print: {int((pl!=ag).any(2).sum())} px differ")
+    print(f"   tone mapping {J.get('tone')}, exposure {J.get('exposure')}, environment {J.get('env')} (intensity {J.get('envI')}), background {J.get('bg')}, fog {J.get('fog')}")
+    H,W=wg.shape; top=min(np.nonzero(wg.any(1))[0]); knot=0.08*W2
+    def runs(lim):
+        m=np.zeros_like(wg); side=np.zeros(wg.shape,int)
+        for y in range(top,JAW+1):
+            x=1
+            while x<W-1:
+                if wg[y,x] or hd[y,x]: x+=1; continue
+                e=x
+                while e<W-1 and not wg[y,e+1] and not hd[y,e+1]: e+=1
+                a=1 if wg[y,x-1] else 2 if hd[y,x-1] else 0; b=(1 if wg[y,e+1] else 2 if hd[y,e+1] else 0) if e+1<W else 0
+                if e-x+1<=lim and {a,b}=={1,2}:
+                    for q in range(x,e+1):
+                        if abs(q+0.5-MID)>knot: m[y,q]=True
+                x=e+1
+        return m
+    g6=runs(6); g40=runs(40)
+    wl=np.median(lum(st)[wg]); 
+    key={tuple(r['rgb']):r for r in tab}
+    def part(y,x):
+        r=key.get(tuple(int(v) for v in ID[y,x]))
+        if r is None: return 'no one part (a blended px or nothing)'
+        return f"{r['name']} [slot {r['slot']}, {r['type']}, colour {r['colour']}{', vertex colours' if r['vcol'] else ''}{', map' if r['map'] else ''}]"
+    lights=J['lights']
+    shots=[('still','still'),('all.noshadow','all the lights, no shadows'),('none','no light (what is left: the environment, glow)')]
+    import os
+    if os.path.exists(f'{d}/{t}.none.noenv.png'): shots.append(('none.noenv','no light and no environment'))
+    for l in lights:
+        if os.path.exists(f"{d}/{t}.light{l['i']}.png"):
+            shots.append((f"light{l['i']}",f"light {l['i']} alone ({l['type']} {l['name'] or '-'}, {l['colour']}{'/'+l['ground'] if l['ground'] else ''}, intensity {l['intensity']}, at {l['at']}{', casts' if l['casts'] else ''})"))
+            if os.path.exists(f"{d}/{t}.light{l['i']}.noshadow.png"): shots.append((f"light{l['i']}.noshadow",f"light {l['i']} alone, no shadow"))
+    S={k:im(d,t,k) for k,_ in shots}
+    for name,g in (('runs of 6 px or fewer',g6),('runs of 7 to 40 px',g40&~g6)):
+        ys,xs=np.nonzero(g); n=len(ys)
+        print(f"-- {t}, the parting's px, {name}: {n} px (the wing's middle Lum in the still {wl:.0f})")
+        if n==0: continue
+        cnt=Counter(part(y,x) for y,x in zip(ys,xs))
+        back=FA[ys,xs,0]>127
+        for k,c in cnt.most_common(8):
+            sel=np.array([part(y,x)==k for y,x in zip(ys,xs)])
+            s=st[ys[sel],xs[sel]]; p=PA[ys[sel],xs[sel]]; L=lum(s)
+            print(f"   {c:5d} px: {k}; back faces {int(back[sel].sum())}; paint with no light, mean {hx(p.mean(0))}; in the still mean {hx(s.mean(0))}, Lum {L.mean():.0f} = {L.mean()/wl:.2f} of the wing's (tenth {np.percentile(L,10)/wl:.2f}, nine tenths {np.percentile(L,90)/wl:.2f}); rows y {ys[sel].min()} to {ys[sel].max()}")
+        # by height: thirds of the rows from the wings' top to the jaw row
+        for a,b,nm in ((0,1/3,'top third'),(1/3,2/3,'middle third'),(2/3,1.0001,'lowest third')):
+            y0=top+(JAW-top)*a; y1=top+(JAW-top)*b; sel=(ys>=y0)&(ys<y1)
+            if sel.sum(): s=st[ys[sel],xs[sel]]; print(f"   rows of the {nm} (the wings' top y {top} to the jaw row {JAW}): {int(sel.sum())} px; still mean {hx(s.mean(0))}, Lum {lum(s).mean()/wl:.2f} of the wing's")
+        print("   by part, what each light adds over the draw with no light (mean colour of the draw less the no-light draw's, 0..255 each channel; not the still's last step):")
+        for k,c in cnt.most_common(3):
+            sel=np.array([part(y,x)==k for y,x in zip(ys,xs)]); yy,xx=ys[sel],xs[sel]; base=S['none'][yy,xx].mean(0)
+            row=[f"no light {hx(base)}"]
+            for kk,say in shots:
+                if kk.startswith('light') and 'noshadow' not in kk:
+                    dlt=S[kk][yy,xx].mean(0)-base
+                    if np.abs(dlt).max()>=0.5: row.append(f"{say.split(' (')[0].replace(' alone','')} ({say.split('world.light.')[1].split(' ')[0] if 'world.light.' in say else ''}) +{dlt[0]:.0f},{dlt[1]:.0f},{dlt[2]:.0f}")
+            row.append(f"all the lights, no shadows {hx(S['all.noshadow'][yy,xx].mean(0))}; plain {hx(pl[yy,xx].mean(0))}; still {hx(st[yy,xx].mean(0))}")
+            print(f"      {k.split(' <')[0]} ({c} px): "+'; '.join(row))
+        print("   the same px under each draw (mean colour; Lum over the wing's middle Lum in THAT draw; the wing's own mean colour in that draw):")
+        for k,say in shots:
+            a=S[k]; s=a[ys,xs]; wm=np.median(lum(a)[wg]); print(f"      {hx(s.mean(0))} Lum {lum(s).mean():6.1f} = {(lum(s).mean()/wm if wm>0 else float('nan')):.2f}; wing {hx(a[wg].mean(0))}: {say}")

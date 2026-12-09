@@ -1,0 +1,10 @@
+#!/bin/bash
+# o5six.sh (B4924 (4)): the seat draws and the side-eye draws of O5 (draw34) for the sheet, rough and film; 10 s between two browser reads
+D=/tmp/k/thirteen/face
+rm -f $D/o5six.done
+for t in rough film; do $D/one34.sh o5_${t}_seat $t 1 "$(cat $D/O5.json)"; sleep 10; done
+for s in L:-0.15 R:0.15; do IFS=: read sn x <<< "$s"
+  export CAMS="{\"pos\":[$x,1.2,0.9],\"target\":[0.03,1.16,-0.58],\"fov\":30}"
+  for t in rough film; do $D/one34.sh o5_${t}_side$sn $t "" "$(cat $D/O5.json)"; sleep 10; done
+done
+echo "DONE $(TZ=America/Boise date '+%-I:%M:%S %p')" > $D/o5six.done

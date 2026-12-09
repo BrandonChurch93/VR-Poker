@@ -1,0 +1,6 @@
+#!/bin/bash
+# one.sh <name> <tier> <seat ""|1> <form json>   (draw34: draw24 + form.facing)
+cd /home/user/workspace/vr
+D=/tmp/k/thirteen/face; F=/tmp/k/thirteen/form
+PRE=1 OUTGEOM=$OUTGEOM FORM="$4" SEAT=$3 timeout 900 node $F/draw34.mjs $D/$1 $2 > $D/$1.log 2>&1
+echo "EXIT $? $(TZ=America/Boise date '+%-I:%M:%S %p')" >> $D/$1.log

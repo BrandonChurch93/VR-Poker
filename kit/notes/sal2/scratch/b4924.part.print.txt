@@ -1,0 +1,56 @@
+== rough: the still against the same frame drawn plain by the renderer: 589824 px differ (most 245 of 255); the plain draw again after the print: 0 px differ
+   tone mapping 0, exposure 1, environment False (intensity 1), background #000000, fog None
+-- rough, the parting's px, runs of 6 px or fewer: 425 px (the wing's middle Lum in the still 183)
+     380 px: sal_jacket < sal_skeleton < Scene < sal.built [slot 0, MeshPhysicalMaterial, colour #5d4856]; back faces 0; paint with no light, mean #5d4856; in the still mean #70423c, Lum 79 = 0.43 of the wing's (tenth 0.32, nine tenths 0.63); rows y 429 to 518
+      45 px: sal_body < sal_skeleton < Scene < sal.built [slot 0, MeshStandardMaterial, colour #ffffff, vertex colours, map]; back faces 0; paint with no light, mean #776679; in the still mean #a07170, Lum 127 = 0.70 of the wing's (tenth 0.56, nine tenths 1.23); rows y 507 to 525
+   rows of the top third (the wings' top y 429 to the jaw row 562): 137 px; still mean #744741, Lum 0.46 of the wing's
+   rows of the middle third (the wings' top y 429 to the jaw row 562): 253 px; still mean #72443e, Lum 0.44 of the wing's
+   rows of the lowest third (the wings' top y 429 to the jaw row 562): 35 px; still mean #925f62, Lum 0.61 of the wing's
+   by part, what each light adds over the draw with no light (mean colour of the draw less the no-light draw's, 0..255 each channel; not the still's last step):
+      sal_jacket (380 px): no light #432b2d; light 0 (man-top-sal) +3,3,3; light 1 (man-fill-sal) +22,20,17; light 8 (fill) +2,1,1; light 9 (lamp-bounce) +8,6,6; all the lights, no shadows #624645; plain #624645; still #70423c
+      sal_body (45 px): no light #000000; light 0 (man-top-sal) +101,85,77; light 1 (man-fill-sal) +89,69,67; light 8 (fill) +24,15,14; light 9 (lamp-bounce) +63,47,46; all the lights, no shadows #8d7673; plain #8d7673; still #a07170
+   the same px under each draw (mean colour; Lum over the wing's middle Lum in THAT draw; the wing's own mean colour in that draw):
+      #754742 Lum   84.2 = 0.46; wing #e2ac83: still
+      #674b49 Lum   83.2 = 0.49; wing #d9a374: all the lights, no shadows
+      #3c2628 Lum   45.1 = nan; wing #000000: no light (what is left: the environment, glow)
+      #4a3233 Lum   57.2 = 0.91; wing #523c29: light 0 alone (SpotLight world.light.man-top-sal < world.lights, #ffe6c2, intensity 6.2, at 0,2.51,-0.76)
+      #59403e Lum   71.2 = 0.52; wing #a67b57: light 1 alone (SpotLight world.light.man-fill-sal < world.lights, #ffe6c2, intensity 1.88, at 0,1.27,0.25)
+      #3c2628 Lum   45.1 = nan; wing #000000: light 2 alone (SpotLight world.light.man-top-vince < world.lights, #ffe6c2, intensity 6.2, at -0.76,2.51,0)
+      #3c2628 Lum   45.1 = nan; wing #000000: light 3 alone (SpotLight world.light.man-fill-vince < world.lights, #ffe6c2, intensity 1.88, at 0.25,1.27,0)
+      #3c2628 Lum   45.1 = nan; wing #000000: light 4 alone (SpotLight world.light.man-top-donnie < world.lights, #ffe6c2, intensity 6.2, at 0.76,2.51,0)
+      #3c2628 Lum   45.1 = nan; wing #000000: light 5 alone (SpotLight world.light.man-fill-donnie < world.lights, #ffe6c2, intensity 1.88, at -0.25,1.27,0)
+      #3c2628 Lum   45.1 = nan; wing #000000: light 6 alone (SpotLight world.light.lamp < world.lights, #ffe6c2, intensity 4.107, at 0,1.61,0, casts)
+      #3c2628 Lum   45.1 = nan; wing #000000: light 6 alone, no shadow
+      #3c2628 Lum   45.1 = nan; wing #000000: light 7 alone (PointLight world.light.neon < world.lights, #ff3d8c, intensity 11.94, at 1.27,1.83,-2.77)
+      #40292b Lum   48.2 = 1.43; wing #301e12: light 8 alone (HemisphereLight world.light.fill < world.lights, #6a5a4a/#120c08, intensity 1.5, at 0,1,0)
+      #4a3132 Lum   56.7 = 0.67; wing #6d4f36: light 9 alone (HemisphereLight world.light.lamp-bounce < world.lights, #ffe6c2/#000000, intensity 1.176, at 0,1,0)
+-- rough, the parting's px, runs of 7 to 40 px: 0 px (the wing's middle Lum in the still 183)
+== film: the still against the same frame drawn plain by the renderer: 589761 px differ (most 224 of 255); the plain draw again after the print: 0 px differ
+   tone mapping 0, exposure 1, environment False (intensity 1), background #000000, fog None
+-- film, the parting's px, runs of 6 px or fewer: 399 px (the wing's middle Lum in the still 198)
+     224 px: sal_jacket < sal_skeleton < Scene < sal.built [slot 0, MeshPhysicalMaterial, colour #5d4856]; back faces 0; paint with no light, mean #5d4856; in the still mean #835048, Lum 95 = 0.48 of the wing's (tenth 0.31, nine tenths 0.67); rows y 444 to 500
+     175 px: sal_waistcoat < sal_skeleton < Scene < sal.built [slot 0, MeshStandardMaterial, colour #614d6d]; back faces 0; paint with no light, mean #614d6d; in the still mean #875557, Lum 100 = 0.51 of the wing's (tenth 0.40, nine tenths 0.72); rows y 490 to 522
+   rows of the top third (the wings' top y 444 to the jaw row 562): 167 px; still mean #835048, Lum 0.48 of the wing's
+   rows of the middle third (the wings' top y 444 to the jaw row 562): 232 px; still mean #865453, Lum 0.50 of the wing's
+   by part, what each light adds over the draw with no light (mean colour of the draw less the no-light draw's, 0..255 each channel; not the still's last step):
+      sal_jacket (224 px): no light #3f282a; light 0 (man-top-sal) +16,14,13; light 1 (man-fill-sal) +24,22,19; light 8 (fill) +2,2,1; light 9 (lamp-bounce) +10,8,8; all the lights, no shadows #6c4f4c; plain #694c4a; still #835048
+      sal_waistcoat (175 px): no light #000000; light 0 (man-top-sal) +53,38,42; light 1 (man-fill-sal) +73,53,59; light 8 (fill) +17,8,11; light 9 (lamp-bounce) +47,32,39; all the lights, no shadows #74555f; plain #6c5059; still #875557
+   the same px under each draw (mean colour; Lum over the wing's middle Lum in THAT draw; the wing's own mean colour in that draw):
+      #85524f Lum   97.1 = 0.49; wing #e9b993: still
+      #6f5155 Lum   90.8 = 0.46; wing #edba86: all the lights, no shadows
+      #241617 Lum   26.4 = nan; wing #000000: no light (what is left: the environment, glow)
+      #442f31 Lum   53.3 = 1.70; wing #322519: light 0 alone (SpotLight world.light.man-top-sal < world.lights, #ffe6c2, intensity 6.2, at 0,2.51,-0.76, casts)
+      #4e3739 Lum   61.9 = 1.26; wing #473625: light 0 alone, no shadow
+      #513a3c Lum   64.8 = 0.40; wing #bd9067: light 1 alone (SpotLight world.light.man-fill-sal < world.lights, #ffe6c2, intensity 1.88, at 0,1.27,0.25)
+      #241617 Lum   26.4 = nan; wing #000000: light 2 alone (SpotLight world.light.man-top-vince < world.lights, #ffe6c2, intensity 6.2, at -0.76,2.51,0, casts)
+      #241617 Lum   26.4 = nan; wing #000000: light 2 alone, no shadow
+      #241617 Lum   26.4 = nan; wing #000000: light 3 alone (SpotLight world.light.man-fill-vince < world.lights, #ffe6c2, intensity 1.88, at 0.25,1.27,0)
+      #241617 Lum   26.4 = nan; wing #000000: light 4 alone (SpotLight world.light.man-top-donnie < world.lights, #ffe6c2, intensity 6.2, at 0.76,2.51,0, casts)
+      #241617 Lum   26.4 = nan; wing #000000: light 4 alone, no shadow
+      #241617 Lum   26.4 = nan; wing #000000: light 5 alone (SpotLight world.light.man-fill-donnie < world.lights, #ffe6c2, intensity 1.88, at -0.25,1.27,0)
+      #241617 Lum   26.4 = nan; wing #000000: light 6 alone (SpotLight world.light.lamp < world.lights, #ffe6c2, intensity 4.107, at 0.01,1.61,0, casts)
+      #241617 Lum   26.4 = nan; wing #000000: light 6 alone, no shadow
+      #241617 Lum   26.4 = nan; wing #000000: light 7 alone (PointLight world.light.neon < world.lights, #ff3d8c, intensity 11.94, at 1.27,1.83,-2.77)
+      #2c1b1d Lum   32.2 = 0.77; wing #382618: light 8 alone (HemisphereLight world.light.fill < world.lights, #6a5a4a/#120c08, intensity 1.5, at 0,1,0)
+      #3e292d Lum   47.7 = 0.47; wing #7d5e42: light 9 alone (HemisphereLight world.light.lamp-bounce < world.lights, #ffe6c2/#000000, intensity 1.176, at 0,1,0)
+-- film, the parting's px, runs of 7 to 40 px: 0 px (the wing's middle Lum in the still 198)
