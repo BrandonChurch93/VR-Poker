@@ -24,7 +24,7 @@ import type { ManState, Thing, Vec3, World } from "../../core/world";
 import { hyp3 } from "./hyp";
 
 /** The kinds of move a man's hand makes with the table's things. */
-export type HandMoveKind = "deal" | "gather" | "pot" | "take_back" | "ante" | "bet" | "call" | "raise" | "fold" | "discard" | "show" | "pick_up" | "lay_down" | "top_up";
+export type HandMoveKind = "deal" | "gather" | "pot" | "take_back" | "ante" | "bet" | "call" | "raise" | "fold" | "discard" | "show" | "pick_up" | "lay_down" | "top_up" | "keys";
 
 /** One move of one thing by a man's hand, as the table knows it on the tick the thing's way begins. */
 export interface HandMove {
@@ -389,6 +389,8 @@ export const stampTop = (things: readonly Thing[]) => {
 const NAMED: Partial<Record<HandMoveKind, { name: string; his: readonly string[] }>> = {
   gather: { name: "gather the cards", his: ["gather the cards"] },
   pot: { name: "pull in the pot", his: ["pull in the pot", "gather the cards"] },
+  // The lost keys (the lead's B5482 (1)): the dealer takes them by "take the keys" (keysend.ts).
+  keys: { name: "take the keys", his: ["take the keys"] },
 };
 
 /**

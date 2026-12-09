@@ -31,6 +31,7 @@ import { stepTakenOff } from "./takeoff";
 import { stepPeanuts } from "./peanut";
 import { soundMoneyLanded } from "./moneydrop";
 import { forgetSteps, stampMen, type HandMoveKind, type MoveBy } from "./handsteps";
+import { keysLost, keysWon, stepKeysTaken } from "./keysend";
 
 export * from "./layout";
 export * from "./kinds";
@@ -176,6 +177,14 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
       if (keys && keys.heldBy === null && !pastTheLine(things, "You").keys) toPot(things, keys, tick, clock);
       break;
     }
+    case "keys_won":
+      // The keys are the player's again and go home (keysend.ts; the lead's B5470 (1)(ii)).
+      keysWon(things, tick, clock);
+      break;
+    case "keys_lost":
+      // The keys are the dealer's; they leave the middle with his "take the keys" (keysend.ts; B5482 (1)).
+      keysLost(things, config.game.dealer as ManName);
+      break;
     case "move_refused":
       // The roll or the keys he put past his line and the game did not take (B1370, 1) go home by the slide
       // (letgo.ts). Too few stacks for the move is not that: they stay there and it is still his turn.
@@ -353,6 +362,9 @@ export const system: System = {
     stepBought(world, safeTick, clock);
     // The thing the shop named for Sal to take off the table by hand (takeoff.ts; B930, 2): his from the touch, before the hands of this tick.
     stepTakenOff(things, world.shop?.takeOff, safeTick);
+    // The lost keys leave the middle on the grab mark of the dealer's "take the keys" (keysend.ts; B5482 (1)).
+    const dealerNow = world.men[config.game.dealer as ManName];
+    if (dealerNow && dealerNow.action === "take the keys") stepKeysTaken(things, dealerNow, config.game.dealer as ManName, safeTick, clock);
     // Whose hand moves what began its way on this tick, and what his action was (B528): handsteps.ts.
     stampMen(things.list, world.men, safeTick, clock.tickHz, clock.tickHz / clock.puppetStepHz);
 
