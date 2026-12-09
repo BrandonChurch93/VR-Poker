@@ -1,0 +1,129 @@
+Table builder twenty. A check, by a second road, of the second builder's counts for Vince's corner (his mail of 3:37:08 AM MT, Dec 9, 2026).
+Road: Python only, no file of the game run: my own copy of valueAt (src/core/random.ts), my own rectangle for a stack (134 x 63 mm), my own gap between outlines; the places and turns typed from layout.ts as they stand on each commit; config.seed 1987.
+Command: python3 chk_vince.py 16   (16 = landing.ts's roundSides)
+
+FIRST HALF: stacks n = 0..199 of a pile, the keys as a bare circle of 45 mm radius (the road of my old count, found again: 36 of 200 at 2.61 mm on 26d2d379).
+SECOND HALF: the n the game itself gives (makeMoney: the seat's running count, pile 0 even, pile 1 odd), the keys' outline drawn around the circle with 16 sides, as landing.ts draws it (the second builder's road's numbers).
+
+26d2d379 Vince second: keys' circle: least -2.61 mm; crossing 36 of 200; nearer than 3 mm 111 of 200; first pile: least 0.00 mm, nearer than 3 mm 200 of 200
+975afcd9 Vince second: keys' circle: least 16.73 mm; crossing 0 of 200; nearer than 3 mm 0 of 200; first pile: least 1.36 mm, nearer than 3 mm 184 of 200
+975afcd9+hunk Vince second: keys' circle: least 3.53 mm; crossing 0 of 200; nearer than 3 mm 0 of 200; first pile: least 6.91 mm, nearer than 3 mm 0 of 200
+975afcd9 player's first, keys as they are: keys' circle: least 10.29 mm; crossing 0 of 200; nearer than 3 mm 0 of 200
+975afcd9+hunk player's first, keys moved: keys' circle: least -1.81 mm; crossing 186 of 200; nearer than 3 mm 200 of 200
+player's first, keys 20 mm toward 160 deg (-0.4088, 0.2068): keys' circle: least 5.56 mm; crossing 0 of 200; nearer than 3 mm 0 of 200
+Vince second with hunk, keys at (-0.4088, 0.2068): keys' circle: least 6.70 mm; crossing 0 of 200; nearer than 3 mm 0 of 200
+975afcd9 Sal second against his first: least 1.63 mm, nearer than 3 mm 158 of 200
+---- by the game's own n (the seat's running count: pile 0 even, pile 1 odd) and the outline drawn around the circle
+26d2d379 Vince second: keys' outline least 0.00 mm, nearer than 3 mm 116 of 200; his first pile least 0.00 mm, nearer than 3 mm 200 of 200
+975afcd9 Vince second: keys' outline least 16.20 mm, nearer than 3 mm 0 of 200; his first pile least 1.33 mm, nearer than 3 mm 189 of 200
+975afcd9+hunk Vince second: keys' outline least 3.35 mm, nearer than 3 mm 0 of 200; his first pile least 6.91 mm, nearer than 3 mm 0 of 200
+975afcd9 the player's first, keys as they are: keys' outline least 9.44 mm, nearer than 3 mm 0 of 200
+975afcd9+hunk the player's first, keys moved: keys' outline least 0.00 mm, nearer than 3 mm 200 of 200
+the player's first, keys at (-0.4088, 0.2068): keys' outline least 5.34 mm, nearer than 3 mm 0 of 200
+975afcd9 Sal second against his first: least 1.77 mm, nearer than 3 mm 150 of 200
+
+---- the script
+import math
+M=0xFFFFFFFF
+def imul(a,b): return (a*b)&M
+def valueAt(seed,*at):
+    h=((seed&M)^0x9e3779b9)&M
+    for v in at:
+        h=imul(h^(v&M),0x85ebca6b); h^=h>>13; h=imul(h,0xc2b2ae35); h^=h>>16
+    h=imul(h^(h>>15),0x2c1b3c6d); h^=h>>12
+    return h/4294967296
+SEED=1987; W,D=0.134,0.063
+def rect(at,yaw):
+    c,s=math.cos(yaw),math.sin(yaw); out=[]
+    for a,b in ((-1,-1),(1,-1),(1,1),(-1,1)):
+        x,z=a*W/2,b*D/2
+        out.append((at[0]+x*c+z*s, at[1]-x*s+z*c))
+    return out
+def pile(spot,yaw,pileno,scat,turn,N=200):
+    r=[]
+    for n in range(N):
+        dx=(valueAt(SEED,pileno,n,1)-0.5)*2*scat; dz=(valueAt(SEED,pileno,n,2)-0.5)*2*scat
+        r.append(rect((spot[0]+dx,spot[1]+dz), yaw+(valueAt(SEED,pileno,n,3)-0.5)*turn))
+    return r
+def pseg(p,a,b):
+    vx,vz=b[0]-a[0],b[1]-a[1]; wx,wz=p[0]-a[0],p[1]-a[1]
+    t=max(0,min(1,(wx*vx+wz*vz)/(vx*vx+vz*vz)))
+    return math.hypot(p[0]-a[0]-t*vx,p[1]-a[1]-t*vz)
+def inside(p,poly):
+    s=None
+    for i in range(len(poly)):
+        a,b=poly[i],poly[(i+1)%len(poly)]
+        cr=(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0])
+        if abs(cr)<1e-15: continue
+        if s is None: s=cr>0
+        elif (cr>0)!=s: return False
+    return True
+def disc_gap(poly,c,r):
+    # signed: negative = depth of the disc's edge into the outline
+    d=min(pseg(c,poly[i],poly[(i+1)%4]) for i in range(4))
+    return (-d if inside(c,poly) else d)-r
+def segseg(a,b,c,d):
+    def ori(p,q,r): return (q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0])
+    if ori(a,b,c)*ori(a,b,d)<0 and ori(c,d,a)*ori(c,d,b)<0: return 0.0
+    return min(pseg(a,c,d),pseg(b,c,d),pseg(c,a,b),pseg(d,a,b))
+def poly_gap(P,Q):
+    if any(inside(p,Q) for p in P) or any(inside(q,P) for q in Q): return 0.0
+    return min(segseg(P[i],P[(i+1)%len(P)],Q[j],Q[(j+1)%len(Q)]) for i in range(len(P)) for j in range(len(Q)))
+deg=math.radians; R=0.045
+def report(tag,second,keys,first=None):
+    g=[disc_gap(p,keys,R) for p in second]
+    print(f"{tag}: keys' circle: least {min(g)*1000:.2f} mm; crossing {sum(x<0 for x in g)} of 200; nearer than 3 mm {sum(x<0.003 for x in g)} of 200", end='')
+    if first:
+        f=[min(poly_gap(p,q) for q in first) for p in second]
+        print(f"; first pile: least {min(f)*1000:.2f} mm, nearer than 3 mm {sum(x<0.003 for x in f)} of 200", end='')
+    print()
+CAP=0.1800224407
+# 26d2d379
+v1=pile((-0.395,0.026),deg(90),0,0.004,0.08); v2=pile((-0.35,0.088),deg(105),1,0.004,0.08)
+report("26d2d379 Vince second",v2,(-0.39,0.2),v1)
+# 975afcd9
+v1=pile((-0.4151,-0.0016),deg(90),0,0.004*CAP,0.08*CAP); v2=pile((-0.3299,0.1156),deg(120),1,0.004*CAP,0.08*CAP)
+report("975afcd9 Vince second",v2,(-0.39,0.2),v1)
+# hunk
+v1=pile((-0.4085,0.0075),deg(90),0,0.004*CAP,0.08*CAP); v2=pile((-0.3365,0.1065),deg(90),1,0.004*CAP,0.08*CAP)
+report("975afcd9+hunk Vince second",v2,(-0.3986,0.2123),v1)
+y1=pile((-0.3273,0.2878),math.pi,0,0.004*CAP,0.08*CAP)
+report("975afcd9 player's first, keys as they are",y1,(-0.39,0.2))
+report("975afcd9+hunk player's first, keys moved",y1,(-0.3986,0.2123))
+report("player's first, keys 20 mm toward 160 deg (-0.4088, 0.2068)",y1,(-0.4088,0.2068))
+report("Vince second with hunk, keys at (-0.4088, 0.2068)",v2,(-0.4088,0.2068))
+# Sal
+s1=pile((-0.2791,-0.3272),0,0,0.004*CAP,0.08*CAP); s2=pile((-0.2269,-0.2558),deg(14),1,0.004*CAP,0.08*CAP)
+f=[min(poly_gap(p,q) for q in s1) for p in s2]
+print(f"975afcd9 Sal second against his first: least {min(f)*1000:.2f} mm, nearer than 3 mm {sum(x<0.003 for x in f)} of 200")
+print("---- by the game's own n (the seat's running count: pile 0 even, pile 1 odd) and the outline drawn around the circle")
+import sys
+NS=int(sys.argv[1]) if len(sys.argv)>1 else 16
+def pileN(spot,yaw,pileno,scat,turn,ns):
+    r=[]
+    for n in ns:
+        dx=(valueAt(SEED,pileno,n,1)-0.5)*2*scat; dz=(valueAt(SEED,pileno,n,2)-0.5)*2*scat
+        r.append(rect((spot[0]+dx,spot[1]+dz), yaw+(valueAt(SEED,pileno,n,3)-0.5)*turn))
+    return r
+def ring(c,r):
+    out=r/math.cos(math.pi/NS)
+    return [(c[0]+out*math.cos(2*math.pi*i/NS), c[1]+out*math.sin(2*math.pi*i/NS)) for i in range(NS)]
+ev=range(0,400,2); od=range(1,400,2)
+def rep2(tag,second,keys,first=None):
+    k=ring(keys,R); g=[poly_gap(p,k) for p in second]
+    s=f"{tag}: keys' outline least {min(g)*1000:.2f} mm, nearer than 3 mm {sum(x<0.003 for x in g)} of 200"
+    if first:
+        f=[min(poly_gap(p,q) for q in first) for p in second]
+        s+=f"; his first pile least {min(f)*1000:.2f} mm, nearer than 3 mm {sum(x<0.003 for x in f)} of 200"
+    print(s)
+rep2("26d2d379 Vince second",pileN((-0.35,0.088),deg(105),1,0.004,0.08,od),(-0.39,0.2),pileN((-0.395,0.026),deg(90),0,0.004,0.08,ev))
+c=0.004*CAP; t=0.08*CAP
+rep2("975afcd9 Vince second",pileN((-0.3299,0.1156),deg(120),1,c,t,od),(-0.39,0.2),pileN((-0.4151,-0.0016),deg(90),0,c,t,ev))
+rep2("975afcd9+hunk Vince second",pileN((-0.3365,0.1065),deg(90),1,c,t,od),(-0.3986,0.2123),pileN((-0.4085,0.0075),deg(90),0,c,t,ev))
+y1=pileN((-0.3273,0.2878),math.pi,0,c,t,ev)
+rep2("975afcd9 the player's first, keys as they are",y1,(-0.39,0.2))
+rep2("975afcd9+hunk the player's first, keys moved",y1,(-0.3986,0.2123))
+rep2("the player's first, keys at (-0.4088, 0.2068)",y1,(-0.4088,0.2068))
+s2=pileN((-0.2269,-0.2558),deg(14),1,c,t,od); s1=pileN((-0.2791,-0.3272),0,0,c,t,ev)
+f=[min(poly_gap(p,q) for q in s1) for p in s2]
+print(f"975afcd9 Sal second against his first: least {min(f)*1000:.2f} mm, nearer than 3 mm {sum(x<0.003 for x in f)} of 200")
