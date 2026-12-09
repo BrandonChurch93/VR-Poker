@@ -18,7 +18,7 @@ import { makePoser } from "../../men/mix";
 import { faceRowWorld, withBodyBreath } from "../../men/facerow";
 import { laidOverOf, makeLaughOver, noteLaid, type LaughOverBody } from "../../men/laughover";
 import { ACT_OF_LINE, BOOK } from "./played";
-import { lookEased, lookOffAt, lookPaced, SIP_RELEASE, sipRowOf, type HoldPose, type SipRow } from "../../men/sip";
+import { lookEased, lookOffAt, lookOffsAt, lookPaced, SIP_RELEASE, sipRowOf, type HoldPose, type LookOff, type SipRow } from "../../men/sip";
 import { attachDonnieProps, type DonnieProps, type DonniePropState } from "./props";
 
 /** Chest rise at full breath in (metres), matching Donnie's puppet idle config. */
@@ -271,6 +271,8 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     root.updateMatrixWorld(true);
     // While he drinks the head is the clip's: the share of the look's turn taken off on this step.
     const off = lookOffAt(sips, now, SIP_RELEASE.Donnie);
+    // The same with his head and neck's own share (SIP_RELEASE.Donnie's `headFall`): what the drawn face is eased by.
+    const offs = lookOffsAt(sips, now, undefined, undefined, SIP_RELEASE.Donnie);
     order.push("action");
 
     // 2. Face / live look / breath calculation.
@@ -278,7 +280,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     // The bones are left as they were. Read for this drawing, and by the reach for the step before the action's
     // first (below).
     type Pace = { before: number; band: number; sip: boolean };
-    const eased = (f: Face, offNow: number, pace: Pace | null): Face =>
+    const eased = (f: Face, offNow: number | LookOff, pace: Pace | null): Face =>
       !pace ? lookEased(f, offNow) : pace.sip ? lookEased(lookPaced(f, pace.before, pace.band), offNow) : lookPaced(lookEased(f, offNow), pace.before, pace.band);
     // THE READS OF ONE DRAWING SETTLE ONCE (the lead's B2995 (1), the ms a second start; Dec 7, 2026). The pace of a
     // drawing reads the look on other steps' poses (`paceBeforeOf`, `walkOutPaceOf`, `joinedPaceOf`). Each read
@@ -300,7 +302,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
       poseDrawn(drawn);
       root.updateMatrixWorld(true);
     };
-    const faceOf = (at: number, offNow: number, pace: Pace | null = null): Face => {
+    const faceOf = (at: number, offNow: number | LookOff, pace: Pace | null = null): Face => {
       let face: Face;
       if (head && head.eyes.left && head.eyes.right) {
         _v.copy(head.eyes.left.getWorldPosition(_a)).add(head.eyes.right.getWorldPosition(_b)).multiplyScalar(0.5);
@@ -341,7 +343,8 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
       // His face's row (src/scenes/men/facerow.ts; the lead's B2279 (2)): his face takes a row up on the tick his
       // step first reads it; his body's `s` keeps the puppet step, and so does the breath, which lifts his chest.
       const read = (): Face => (rowWorld === world ? faceOf(world) : withBodyBreath(faceOf(rowWorld), faceOf(world)));
-      face = eased(read(), offNow, pace);
+      // The first read takes the shoulders' share for the head too; the second, drawn, the head's own (the lead's B3938).
+      face = eased(read(), typeof offNow === "number" ? offNow : offNow.off, pace);
       if (head && head.eyes.left && head.eyes.right) {
         // Read a second time from where his eyes stand once the neck, the head and the shoulders have taken
         // their turns: a turn of the head carries the eyes some centimetres to the side, and aimed from where
@@ -519,7 +522,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
         }
       }
     }
-    let face = o.face ?? faceOf(tick, off, pace);
+    let face = o.face ?? faceOf(tick, offs, pace);
     // A card of his on its way between row and hand (the table's `stepFanWays`: the way stands on the tick his
     // body steps and goes on the others): between two steps of his body the look does not turn his shoulders,
     // they stand where they were drawn on his body's last step, so his hold goes on his body's steps alone
@@ -534,7 +537,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     if (!o.face && !o.play) {
       const gone = sinceBodyStep(tick, s.actionSince, k);
       if (gone > 0 && (!man.stepped || cardOnWay(world, "Donnie"))) {
-        const then = faceOf(tick - gone, off, pace);
+        const then = faceOf(tick - gone, offs, pace);
         const yaw = then.shoulders.yaw;
         face = head ? withShouldersHeld(face, yaw, head.numbers, c) : yaw === face.shoulders.yaw ? face : { ...face, shoulders: { yaw } };
         if (!man.stepped) face = withBodyBreath(face, then);

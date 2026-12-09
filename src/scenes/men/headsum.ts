@@ -188,7 +188,7 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
   // The share of the look's turn and of the breath's rise a sip takes off on a drawn pose (his man.ts, `off`), and
   // what is taken off the look's turn (`offs` for Vince: by the side of the shoulders' yaw; `off` for Donnie).
   const offOf = (d: Readonly<Drawn>): number => lookOffAt(sips, d, SIP_RELEASE[man]);
-  const offsOf = (d: Readonly<Drawn>): number | LookOff => (spec.sides ? lookOffsAt(sips, d, SIP_EASE_PLUS[man], SIP_EASE_MINUS[man], SIP_RELEASE[man]) : offOf(d));
+  const offsOf = (d: Readonly<Drawn>): number | LookOff => (spec.sides || SIP_RELEASE[man]?.headFall ? lookOffsAt(sips, d, SIP_EASE_PLUS[man], SIP_EASE_MINUS[man], SIP_RELEASE[man]) : offOf(d));
   // The bones from the first to `chest` in the arms' table: a straight way, each the next one's parent.
   const spine = table.spine.map((name) => spec.chain.bones.indexOf(name));
   spine.forEach((b, i) => {
@@ -392,7 +392,11 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
       const read = (seat: Seat): Face => (rowWorld === world ? ask(world, seat) : withBodyBreath(ask(rowWorld, seat), ask(world, seat)));
       const first = stand(l, null, 0);
       const firstTurn = qMul(seatTurn, first.Wm);
-      let face = eased(keptIn(read({ eyes: eyesOf(first), forward: qTurn(firstTurn, [0, 0, 1]), up: qTurn(firstTurn, [0, 1, 0]) }), held), offNow, pace);
+      // The first read is eased as his drawer's is (the lead's B4078 (1)): where his head and neck have a share of
+      // their own (`head`; Donnie, src/scenes/donnie/built/man.ts, `faceOf`, B3938) it takes the shoulders' share for
+      // the head too, and the second read, the one summed, the head's own. A man with none: the shares as given.
+      const firstOff = typeof offNow === "number" || offNow.head === undefined ? offNow : offNow.off;
+      let face = eased(keptIn(read({ eyes: eyesOf(first), forward: qTurn(firstTurn, [0, 0, 1]), up: qTurn(firstTurn, [0, 1, 0]) }), held), firstOff, pace);
       // Asked a second time from where his eyes stand once the neck, the head and the shoulders have taken their turns.
       const second = stand(l, face, 0);
       const frame = qMul(qMul(seatTurn, second.Wm), qBack(qOfLook(face.head.pitch, face.head.yaw + face.shoulders.yaw, 0)));
