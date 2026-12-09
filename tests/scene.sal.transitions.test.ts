@@ -111,6 +111,41 @@ const minLeftHandMeshToGlassWallM = (
   return best;
 };
 
+/**
+ * How deep (m) the deepest point of his left forearm's skin stands inside the glass (0: none inside). The skin
+ * is every skinned vertex with more than 0.01 of its weight on forearm_L, the guard's own rule
+ * (src/scenes/sal/built/sip.ts); the depth is the lesser of the way to the wall and the way to the nearer end.
+ */
+const leftForearmSkinInGlassM = (man: BuiltSal, cx: number, cz: number, yMin: number, yMax: number, r: number): number => {
+  man.root.updateMatrixWorld(true);
+  let deepest = 0;
+  const v = new THREE.Vector3();
+  man.body.root.traverse((o) => {
+    if (!(o as THREE.SkinnedMesh).isSkinnedMesh) return;
+    const sm = o as THREE.SkinnedMesh;
+    const fore = sm.skeleton.bones.findIndex((b) => b.name === "forearm_L");
+    if (fore < 0) return;
+    const pos = sm.geometry.getAttribute("position") as THREE.BufferAttribute;
+    const si = sm.geometry.getAttribute("skinIndex") as THREE.BufferAttribute;
+    const sw = sm.geometry.getAttribute("skinWeight") as THREE.BufferAttribute;
+    for (let i = 0; i < pos.count; i++) {
+      let w = 0;
+      for (let j = 0; j < 4; j++) if (si.getComponent(i, j) === fore) w += sw.getComponent(i, j);
+      if (w <= 0.01) continue;
+      v.fromBufferAttribute(pos, i);
+      sm.applyBoneTransform(i, v);
+      v.applyMatrix4(sm.matrixWorld);
+      const inY = Math.min(v.y - yMin, yMax - v.y);
+      if (inY <= 0) continue;
+      const inR = r - Math.hypot(v.x - cx, v.z - cz);
+      if (inR <= 0) continue;
+      const d = Math.min(inR, inY);
+      if (d > deepest) deepest = d;
+    }
+  });
+  return deepest;
+};
+
 const tableTopAt = (x: number, z: number): number => {
   const r = Math.hypot(x, z);
   if (r <= TABLE.feltRadius) return TABLE.feltY;
@@ -1109,6 +1144,37 @@ describe("Call 256: Sal clip-to-clip transitions, concurrent speech+action safet
 
         salDrawer.dispose?.();
       }
+    });
+  }, 30_000);
+
+  // The lead's B4731 (2): B793's row above, for the two other folds, on the steps the game plays of them
+  // (0 to 11: the fold is cut 12 steps in), both tiers, the glass at its own place. His left hand's mesh
+  // stands at least the same 10 mm from the 36 mm glass wall, and his left forearm's skin (the deepest point
+  // of the fold's last pose is the forearm's, 5.9 mm from the glass's axis on rough) no deeper than 0.1 mm
+  // in the glass. Every step that misses is listed, with its numbers.
+  it("keeps sal.action.fold.2 and sal.action.fold.3 clear of his standing glass on the steps the game plays (0 to 11): hand mesh >= 10 mm from the wall, forearm skin <= 0.1 mm inside", async () => {
+    await withPublicMen(async () => {
+      const gAt = placeOf("glass.Sal").at;
+      const glassKind = kindOf("glass");
+      const yMin = TABLE.feltY;
+      const yMax = TABLE.feltY + glassKind.size[1];
+      const missed: string[] = [];
+      for (const tier of ["film", "rough"] as const) {
+        const man = await joinFromDisk(tier);
+        seatSal(man, config);
+        for (const name of ["sal.action.fold.2", "sal.action.fold.3"]) {
+          expect(man.clips.get(name)!.steps, `${name} has the 12 steps the game plays`).toBeGreaterThanOrEqual(12);
+          for (let st = 0; st < 12; st++) {
+            man.pose(name, st);
+            const handClearM = minLeftHandMeshToGlassWallM(man, gAt[0], gAt[1], yMin, yMax);
+            const foreInM = leftForearmSkinInGlassM(man, gAt[0], gAt[1], yMin, yMax, glassKind.size[0] / 2);
+            if (handClearM < FOLD_HAND_GLASS_MIN_CLEARANCE_M) missed.push(`${tier} ${name} s${st} left-hand mesh ${(handClearM * 1000).toFixed(1)} mm from the 36 mm glass wall (bar: >= 10 mm)`);
+            if (foreInM > 0.0001) missed.push(`${tier} ${name} s${st} left forearm's skin ${(foreInM * 1000).toFixed(1)} mm inside the glass (bar: <= 0.1 mm)`);
+          }
+        }
+        man.dispose();
+      }
+      expect(missed).toEqual([]);
     });
   }, 30_000);
 });
