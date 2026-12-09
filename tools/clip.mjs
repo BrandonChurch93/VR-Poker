@@ -74,6 +74,20 @@ export const whereOf = ({ estimateSeconds, stepMinutes, attached = false, detach
   return estimateSeconds > stepMinutes * 60 ? "detached" : "here";
 };
 
+/**
+ * One frame of a clip, as the page's PNG data address: the recorder's ONE call of the page's still() (B5093 (3)).
+ * The page throws when it cannot draw the frame asked (its context lost before or during the draw, or a draw of no
+ * calls). The clip stops there: the frame is named, no file is written for it, nothing is tried again and nothing
+ * is waited for.
+ */
+export const stillOf = async (page, view, i) => {
+  try {
+    return await page.evaluate(({ view, i }) => window.vrPoker.still(view, i), { view, i });
+  } catch (e) {
+    throw new Error(`frame ${i} is not drawn and no file is written for it: ${String(e?.message ?? e).split("\n")[0].trim()}`);
+  }
+};
+
 /** What must be the same for a finished chunk to be used again. */
 export const signatureOf = (parts) => sha256(JSON.stringify(parts));
 
@@ -579,7 +593,7 @@ const run = async (argv) => {
     // --no-captions (B1730 (1)): the page's own switch off before any frame is drawn, so no plate of its words lies in a frame.
     if (o["no-captions"]) await page.evaluate(() => window.vrPoker.setCaptions(false));
 
-    const draw = async (i) => pngOf(await page.evaluate(({ view, i }) => window.vrPoker.still(view, i), { view, i }));
+    const draw = async (i) => pngOf(await stillOf(page, view, i));
     let where = null;
     let frameSeconds = null;
     let drawnNow = 0;
