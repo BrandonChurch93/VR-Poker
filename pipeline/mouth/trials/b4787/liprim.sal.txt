@@ -1,0 +1,102 @@
+7649f817d UNFITTED film: points in the zone 206 (of them part 0: 188), edges 422, greatest part 5.14 mm, over 3.0 mm: 14; over 2.7: 18
+   edge 5776-5792 parts 3.334 mm: rest (-35.89, -87.64, 40.14) and (-34.01, -89.41, 42.42) mm, parts 0 and 0; jawOpen y -5.875 and -9.166, z -6.197 and -6.735 mm
+   edge 5777-5793 parts 3.080 mm: rest (-35.35, -92.65, 41.39) and (-33.14, -94.61, 43.45) mm, parts 0 and 0; jawOpen y -7.727 and -10.773, z -6.803 and -7.255 mm
+   edge 6309-6327 parts 3.396 mm: rest (34.74, -91.93, 46.15) and (32.60, -91.33, 49.02) mm, parts 0 and 0; jawOpen y -14.872 and -18.203, z -5.061 and -5.719 mm
+   edge 6325-6327 parts 4.156 mm: rest (35.06, -87.10, 45.27) and (32.60, -91.33, 49.02) mm, parts 0 and 0; jawOpen y -14.122 and -18.203, z -4.934 and -5.719 mm
+   edge 6325-6341 parts 5.145 mm: rest (35.06, -87.10, 45.27) and (31.24, -85.16, 47.41) mm, parts 0 and 0; jawOpen y -14.122 and -19.221, z -4.934 and -5.620 mm
+   edge 6326-6341 parts 3.800 mm: rest (33.56, -82.21, 42.97) and (31.24, -85.16, 47.41) mm, parts 0 and 0; jawOpen y -15.453 and -19.221, z -5.127 and -5.620 mm
+   edge 6326-6342 parts 4.882 mm: rest (33.56, -82.21, 42.97) and (29.70, -83.30, 44.79) mm, parts 0 and 0; jawOpen y -15.453 and -20.287, z -5.127 and -5.806 mm
+   edge 6327-6343 parts 3.280 mm: rest (32.60, -91.33, 49.02) and (29.41, -88.94, 51.46) mm, parts 0 and 0; jawOpen y -18.203 and -21.420, z -5.719 and -6.358 mm
+   edge 6340-6350 parts 4.022 mm: rest (32.76, -81.61, 41.82) and (29.59, -82.75, 43.73) mm, parts 0 and 0; jawOpen y -16.615 and -20.636, z -5.811 and -5.910 mm
+   edge 6341-6352 parts 3.332 mm: rest (31.24, -85.16, 47.41) and (27.37, -84.26, 48.61) mm, parts 0 and 0; jawOpen y -19.221 and -22.490, z -5.620 and -6.267 mm
+   edge 6351-6361 parts 3.857 mm: rest (30.07, -82.56, 43.30) and (26.03, -81.87, 45.33) mm, parts 0 and 0; jawOpen y -19.073 and -22.925, z -5.912 and -6.115 mm
+   edge 6351-6362 parts 3.563 mm: rest (30.07, -82.56, 43.30) and (26.48, -81.88, 44.83) mm, parts 0 and 0; jawOpen y -19.073 and -22.636, z -5.912 and -5.926 mm
+   edge 6359-6362 parts 3.791 mm: rest (30.36, -82.56, 43.13) and (26.48, -81.88, 44.83) mm, parts 0 and 0; jawOpen y -18.845 and -22.636, z -5.877 and -5.926 mm
+   edge 6359-6368 parts 3.609 mm: rest (30.36, -82.56, 43.13) and (26.79, -81.91, 44.60) mm, parts 0 and 0; jawOpen y -18.845 and -22.454, z -5.877 and -5.878 mm
+a9697fba (earlier fit) film: points in the zone 585 (of them part 0: 128), edges 1466, greatest part 5.14 mm, over 3.0 mm: 11; over 2.7: 15
+   edge 5776-5792 parts 3.334 mm: rest (-35.89, -87.64, 40.14) and (-34.01, -89.41, 42.42) mm, parts 0 and 0; jawOpen y -5.875 and -9.166, z -6.197 and -6.735 mm
+   edge 5777-5793 parts 3.080 mm: rest (-35.35, -92.65, 41.39) and (-33.14, -94.61, 43.45) mm, parts 0 and 0; jawOpen y -7.727 and -10.773, z -6.803 and -7.255 mm
+   edge 6309-6327 parts 3.396 mm: rest (34.74, -91.93, 46.15) and (32.60, -91.33, 49.02) mm, parts 0 and 0; jawOpen y -14.872 and -18.203, z -5.061 and -5.719 mm
+   edge 6325-6327 parts 4.156 mm: rest (35.06, -87.10, 45.27) and (32.60, -91.33, 49.02) mm, parts 0 and 0; jawOpen y -14.122 and -18.203, z -4.934 and -5.719 mm
+   edge 6325-6341 parts 5.145 mm: rest (35.06, -87.10, 45.27) and (31.24, -85.16, 47.41) mm, parts 0 and 0; jawOpen y -14.122 and -19.221, z -4.934 and -5.620 mm
+   edge 6326-6341 parts 3.800 mm: rest (33.56, -82.21, 42.97) and (31.24, -85.16, 47.41) mm, parts 0 and 0; jawOpen y -15.453 and -19.221, z -5.127 and -5.620 mm
+   edge 6326-6342 parts 4.882 mm: rest (33.56, -82.21, 42.97) and (29.70, -83.30, 44.79) mm, parts 0 and 0; jawOpen y -15.453 and -20.287, z -5.127 and -5.806 mm
+   edge 6327-6343 parts 3.280 mm: rest (32.60, -91.33, 49.02) and (29.41, -88.94, 51.46) mm, parts 0 and 0; jawOpen y -18.203 and -21.420, z -5.719 and -6.358 mm
+   edge 6341-6352 parts 3.332 mm: rest (31.24, -85.16, 47.41) and (27.37, -84.26, 48.61) mm, parts 0 and 0; jawOpen y -19.221 and -22.490, z -5.620 and -6.267 mm
+   edge 25687-25694 parts 3.175 mm: rest (-11.28, -96.74, 36.28) and (-3.96, -95.66, 27.78) mm, parts 4 and 4; jawOpen y -22.048 and -23.751, z -11.078 and -8.644 mm
+   edge 25699-25706 parts 3.291 mm: rest (-3.26, -96.06, 38.88) and (0.80, -94.98, 28.94) mm, parts 4 and 4; jawOpen y -22.617 and -24.519, z -10.958 and -8.299 mm
+7396dda57 UNFITTED film: points in the zone 206 (of them part 0: 188), edges 422, greatest part 2.75 mm, over 3.0 mm: 0; over 2.7: 12
+bd865c5d fitted film: points in the zone 585 (of them part 0: 128), edges 1466, greatest part 3.19 mm, over 3.0 mm: 2; over 2.7: 13
+   edge 25687-25694 parts 3.178 mm: rest (-11.28, -96.74, 36.28) and (-3.96, -95.66, 27.78) mm, parts 4 and 4; jawOpen y -21.361 and -22.917, z -10.951 and -8.414 mm
+   edge 25699-25706 parts 3.195 mm: rest (-3.26, -96.06, 38.88) and (0.80, -94.98, 28.94) mm, parts 4 and 4; jawOpen y -21.589 and -23.074, z -11.079 and -8.276 mm
+8739fea96 UNFITTED rough: points in the zone 246 (of them part 0: 186), edges 518, greatest part 8.19 mm, over 3.0 mm: 27; over 2.7: 29
+   edge 2706-2719 parts 3.145 mm: rest (-35.44, -87.42, 40.55) and (-34.20, -88.75, 42.14) mm, parts 0 and 0; jawOpen y -4.176 and -7.307, z -5.891 and -6.188 mm
+   edge 2706-2744 parts 3.844 mm: rest (-35.44, -87.42, 40.55) and (-33.56, -83.30, 41.11) mm, parts 0 and 0; jawOpen y -4.176 and -8.013, z -5.891 and -6.127 mm
+   edge 2744-2755 parts 3.176 mm: rest (-33.56, -83.30, 41.11) and (-30.12, -81.93, 44.39) mm, parts 0 and 0; jawOpen y -8.013 and -11.177, z -6.127 and -6.407 mm
+   edge 2882-2886 parts 3.508 mm: rest (25.51, -83.55, 45.70) and (30.06, -83.91, 43.27) mm, parts 0 and 0; jawOpen y -22.821 and -19.314, z -7.553 and -7.488 mm
+   edge 2883-2886 parts 4.027 mm: rest (34.23, -83.78, 40.60) and (30.06, -83.91, 43.27) mm, parts 0 and 0; jawOpen y -15.287 and -19.314, z -7.433 and -7.488 mm
+   edge 2883-3097 parts 6.267 mm: rest (34.23, -83.78, 40.60) and (27.30, -83.37, 44.42) mm, parts 0 and 0; jawOpen y -15.287 and -21.555, z -7.433 and -7.442 mm
+   edge 2883-3462 parts 6.805 mm: rest (34.23, -83.78, 40.60) and (26.83, -84.26, 44.59) mm, parts 0 and 0; jawOpen y -15.287 and -22.092, z -7.433 and -7.505 mm
+   edge 2884-3464 parts 6.310 mm: rest (34.23, -83.78, 40.60) and (27.30, -83.37, 44.42) mm, parts 0 and 0; jawOpen y -15.287 and -21.597, z -7.433 and -7.465 mm
+   edge 3045-3059 parts 4.569 mm: rest (35.83, -93.81, 44.54) and (33.64, -94.73, 46.59) mm, parts 0 and 0; jawOpen y -7.347 and -11.904, z -6.727 and -7.060 mm
+   edge 3059-3070 parts 3.822 mm: rest (33.64, -94.73, 46.59) and (31.27, -95.17, 48.57) mm, parts 0 and 0; jawOpen y -11.904 and -15.717, z -7.060 and -7.328 mm
+   edge 3059-3081 parts 3.043 mm: rest (33.64, -94.73, 46.59) and (32.34, -90.66, 49.42) mm, parts 0 and 0; jawOpen y -11.904 and -14.941, z -7.060 and -7.255 mm
+   edge 3069-3081 parts 4.936 mm: rest (34.61, -91.04, 46.51) and (32.34, -90.66, 49.42) mm, parts 0 and 0; jawOpen y -10.016 and -14.941, z -6.921 and -7.255 mm
+   edge 3069-3087 parts 6.340 mm: rest (34.61, -91.04, 46.51) and (31.09, -85.44, 47.61) mm, parts 0 and 0; jawOpen y -10.016 and -16.351, z -6.921 and -7.170 mm
+   edge 3070-3089 parts 3.275 mm: rest (31.27, -95.17, 48.57) and (29.64, -90.66, 51.71) mm, parts 0 and 0; jawOpen y -15.717 and -18.982, z -7.328 and -7.575 mm
+   edge 3079-3087 parts 6.808 mm: rest (34.92, -86.37, 45.24) and (31.09, -85.44, 47.61) mm, parts 0 and 0; jawOpen y -9.549 and -16.351, z -6.870 and -7.170 mm
+   edge 3079-3088 parts 8.190 mm: rest (34.92, -86.37, 45.24) and (30.00, -84.01, 44.97) mm, parts 0 and 0; jawOpen y -9.549 and -17.734, z -6.870 and -7.145 mm
+   edge 3080-3088 parts 6.641 mm: rest (34.10, -81.55, 42.60) and (30.00, -84.01, 44.97) mm, parts 0 and 0; jawOpen y -11.101 and -17.734, z -6.842 and -7.145 mm
+   edge 3080-3091 parts 5.983 mm: rest (34.10, -81.55, 42.60) and (30.77, -83.45, 43.06) mm, parts 0 and 0; jawOpen y -11.101 and -17.076, z -6.842 and -7.158 mm
+   edge 3081-3089 parts 4.054 mm: rest (32.34, -90.66, 49.42) and (29.64, -90.66, 51.71) mm, parts 0 and 0; jawOpen y -14.941 and -18.982, z -7.255 and -7.575 mm
+   edge 3081-3092 parts 5.835 mm: rest (32.34, -90.66, 49.42) and (27.93, -85.30, 49.61) mm, parts 0 and 0; jawOpen y -14.941 and -20.771, z -7.255 and -7.489 mm
+   edge 3087-3092 parts 4.432 mm: rest (31.09, -85.44, 47.61) and (27.93, -85.30, 49.61) mm, parts 0 and 0; jawOpen y -16.351 and -20.771, z -7.170 and -7.489 mm
+   edge 3087-3093 parts 6.324 mm: rest (31.09, -85.44, 47.61) and (25.74, -83.30, 46.99) mm, parts 0 and 0; jawOpen y -16.351 and -22.668, z -7.170 and -7.451 mm
+   edge 3088-3093 parts 4.943 mm: rest (30.00, -84.01, 44.97) and (25.74, -83.30, 46.99) mm, parts 0 and 0; jawOpen y -17.734 and -22.668, z -7.145 and -7.451 mm
+   edge 3088-3096 parts 4.867 mm: rest (30.00, -84.01, 44.97) and (26.09, -83.14, 45.36) mm, parts 0 and 0; jawOpen y -17.734 and -22.594, z -7.145 and -7.414 mm
+   edge 3089-3094 parts 3.865 mm: rest (29.64, -90.66, 51.71) and (25.81, -87.25, 52.62) mm, parts 0 and 0; jawOpen y -18.982 and -22.841, z -7.575 and -7.782 mm
+   edge 3091-3096 parts 5.525 mm: rest (30.77, -83.45, 43.06) and (26.09, -83.14, 45.36) mm, parts 0 and 0; jawOpen y -17.076 and -22.594, z -7.158 and -7.414 mm
+   edge 3091-3097 parts 4.488 mm: rest (30.77, -83.45, 43.06) and (27.30, -83.37, 44.42) mm, parts 0 and 0; jawOpen y -17.076 and -21.555, z -7.158 and -7.442 mm
+a9697fba rough: points in the zone 199 (of them part 0: 127), edges 402, greatest part 8.19 mm, over 3.0 mm: 25; over 2.7: 27
+   edge 2700-2713 parts 3.145 mm: rest (-35.44, -87.42, 40.55) and (-34.20, -88.75, 42.14) mm, parts 0 and 0; jawOpen y -4.176 and -7.307, z -5.891 and -6.188 mm
+   edge 2700-2738 parts 3.844 mm: rest (-35.44, -87.42, 40.55) and (-33.56, -83.30, 41.11) mm, parts 0 and 0; jawOpen y -4.176 and -8.013, z -5.891 and -6.127 mm
+   edge 2738-2749 parts 3.176 mm: rest (-33.56, -83.30, 41.11) and (-30.12, -81.93, 44.39) mm, parts 0 and 0; jawOpen y -8.013 and -11.177, z -6.127 and -6.407 mm
+   edge 2876-2879 parts 3.508 mm: rest (25.51, -83.55, 45.70) and (30.06, -83.91, 43.27) mm, parts 0 and 0; jawOpen y -22.821 and -19.314, z -7.553 and -7.488 mm
+   edge 2877-2879 parts 3.719 mm: rest (34.23, -83.65, 40.60) and (30.06, -83.91, 43.27) mm, parts 0 and 0; jawOpen y -15.596 and -19.314, z -7.433 and -7.488 mm
+   edge 2877-3081 parts 5.959 mm: rest (34.23, -83.65, 40.60) and (27.30, -83.37, 44.42) mm, parts 0 and 0; jawOpen y -15.596 and -21.555, z -7.433 and -7.442 mm
+   edge 2877-3398 parts 6.496 mm: rest (34.23, -83.65, 40.60) and (26.83, -84.26, 44.59) mm, parts 0 and 0; jawOpen y -15.596 and -22.092, z -7.433 and -7.505 mm
+   edge 3029-3043 parts 4.569 mm: rest (35.83, -93.81, 44.54) and (33.64, -94.73, 46.59) mm, parts 0 and 0; jawOpen y -7.347 and -11.904, z -6.727 and -7.060 mm
+   edge 3043-3054 parts 3.822 mm: rest (33.64, -94.73, 46.59) and (31.27, -95.17, 48.57) mm, parts 0 and 0; jawOpen y -11.904 and -15.717, z -7.060 and -7.328 mm
+   edge 3043-3065 parts 3.043 mm: rest (33.64, -94.73, 46.59) and (32.34, -90.66, 49.42) mm, parts 0 and 0; jawOpen y -11.904 and -14.941, z -7.060 and -7.255 mm
+   edge 3053-3065 parts 4.936 mm: rest (34.61, -91.04, 46.51) and (32.34, -90.66, 49.42) mm, parts 0 and 0; jawOpen y -10.016 and -14.941, z -6.921 and -7.255 mm
+   edge 3053-3071 parts 6.340 mm: rest (34.61, -91.04, 46.51) and (31.09, -85.44, 47.61) mm, parts 0 and 0; jawOpen y -10.016 and -16.351, z -6.921 and -7.170 mm
+   edge 3054-3073 parts 3.275 mm: rest (31.27, -95.17, 48.57) and (29.64, -90.66, 51.71) mm, parts 0 and 0; jawOpen y -15.717 and -18.982, z -7.328 and -7.575 mm
+   edge 3063-3071 parts 6.808 mm: rest (34.92, -86.37, 45.24) and (31.09, -85.44, 47.61) mm, parts 0 and 0; jawOpen y -9.549 and -16.351, z -6.870 and -7.170 mm
+   edge 3063-3072 parts 8.190 mm: rest (34.92, -86.37, 45.24) and (30.00, -84.01, 44.97) mm, parts 0 and 0; jawOpen y -9.549 and -17.734, z -6.870 and -7.145 mm
+   edge 3065-3073 parts 4.054 mm: rest (32.34, -90.66, 49.42) and (29.64, -90.66, 51.71) mm, parts 0 and 0; jawOpen y -14.941 and -18.982, z -7.255 and -7.575 mm
+   edge 3065-3076 parts 5.835 mm: rest (32.34, -90.66, 49.42) and (27.93, -85.30, 49.61) mm, parts 0 and 0; jawOpen y -14.941 and -20.771, z -7.255 and -7.489 mm
+   edge 3071-3076 parts 4.432 mm: rest (31.09, -85.44, 47.61) and (27.93, -85.30, 49.61) mm, parts 0 and 0; jawOpen y -16.351 and -20.771, z -7.170 and -7.489 mm
+   edge 3071-3077 parts 6.324 mm: rest (31.09, -85.44, 47.61) and (25.74, -83.30, 46.99) mm, parts 0 and 0; jawOpen y -16.351 and -22.668, z -7.170 and -7.451 mm
+   edge 3072-3077 parts 4.943 mm: rest (30.00, -84.01, 44.97) and (25.74, -83.30, 46.99) mm, parts 0 and 0; jawOpen y -17.734 and -22.668, z -7.145 and -7.451 mm
+   edge 3072-3080 parts 4.867 mm: rest (30.00, -84.01, 44.97) and (26.09, -83.14, 45.36) mm, parts 0 and 0; jawOpen y -17.734 and -22.594, z -7.145 and -7.414 mm
+   edge 3073-3078 parts 3.865 mm: rest (29.64, -90.66, 51.71) and (25.81, -87.25, 52.62) mm, parts 0 and 0; jawOpen y -18.982 and -22.841, z -7.575 and -7.782 mm
+   edge 3075-3080 parts 5.525 mm: rest (30.77, -83.45, 43.06) and (26.09, -83.14, 45.36) mm, parts 0 and 0; jawOpen y -17.076 and -22.594, z -7.158 and -7.414 mm
+   edge 3075-3081 parts 4.488 mm: rest (30.77, -83.45, 43.06) and (27.30, -83.37, 44.42) mm, parts 0 and 0; jawOpen y -17.076 and -21.555, z -7.158 and -7.442 mm
+   edge 6503-6504 parts 6.496 mm: rest (34.23, -83.65, 40.60) and (26.83, -84.26, 44.59) mm, parts 5 and 5; jawOpen y -15.596 and -22.092, z -7.433 and -7.505 mm
+7396dda57 UNFITTED rough: points in the zone 246 (of them part 0: 186), edges 518, greatest part 2.75 mm, over 3.0 mm: 0; over 2.7: 22
+bd865c5d fitted rough: points in the zone 199 (of them part 0: 127), edges 402, greatest part 2.75 mm, over 3.0 mm: 0; over 2.7: 16
+the fitted file's edges over 3.0 mm, the same edge in the unfitted file (ends matched by uv):
+   edge 25687-25694: no twin by uv
+   edge 25699-25706: no twin by uv
+
+The two film edges over 3.0 mm on bd865c5d are edges of the mouth's own lower gum (part 4), which the test reads because the piece is drawn in the head's own draw (clay_head). Their quads, and the other diagonal:
+edge 25687-25694: length at rest 11.27 mm, parts 3.178 mm; in 2 triangles; the opposite points [25688, 25693]
+   the other diagonal 25688-25693: rest (-6.50, -97.55, 26.74) and (-7.21, -94.85, 37.94), length 11.54 mm, would part 1.913 mm; both ends in the test's zone: True; the four sides part 1.64, 2.44, 2.03, 1.14 mm
+edge 25699-25706: length at rest 10.79 mm, parts 3.195 mm; in 2 triangles; the opposite points [25700, 25705]
+   the other diagonal 25700-25705: rest (-1.65, -96.87, 28.75) and (0.80, -94.17, 39.20), length 11.07 mm, would part 1.625 mm; both ends in the test's zone: True; the four sides part 1.64, 2.16, 1.97, 1.33 mm
+part 0: edges in the zone 271, greatest part 2.762 mm, over 3.0: 0, over 2.5: 13
+part 2: edges in the zone 1130, greatest part 0.241 mm, over 3.0: 0, over 2.5: 0
+part 3: edges in the zone 24, greatest part 0.161 mm, over 3.0: 0, over 2.5: 0
+part 4: edges in the zone 28, greatest part 3.195 mm, over 3.0: 2, over 2.5: 3
+part 5: edges in the zone 13, greatest part 2.308 mm, over 3.0: 0, over 2.5: 0
+lower gum's 162 points: jawOpen's delta against one straight-line map of the rest place: greatest miss 3.7706 mm; the map's turn part (d delta / d place, per mm): dy/dz 0.0089, dz/dy 0.1704, dz/dz -0.1613, dy/dy -0.8448

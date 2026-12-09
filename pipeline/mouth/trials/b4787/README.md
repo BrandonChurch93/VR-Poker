@@ -23,3 +23,12 @@ MEASURED:
 SEEN in `browL.film.png` (stills/mouth1): the picture of 7396dda57 holds a grey patch with a spike at the lower edge of the test's left brow box that the older picture does not.
 
 UNKNOWN: why the flap test counts 27 where the reckoning counts 3; the cause of the rough right eye's notch (no point and no shape differs in the eye's box on rough).
+
+## The lip-rim row (1:52 AM MT): the one row that IS of the fit
+
+Sal's head (1:50 AM) reads tests/scene.sal.lip-rim.test.ts 6 of 6 on his unfitted 7396dda57 (film greatest part 2.75 mm, 0 over 3 mm) and 1 failed of 6 on
+1f68b5ad (film 3.19 mm, 2 over). `liprim.py` is that block of the test in python (no browser): MEASURED the same numbers, 2.75 / 0 unfitted and 3.19 / 2
+fitted on film; rough 2.75 / 0 on both. The two edges are not the lip's: they are two diagonals of the mouth's own LOWER GUM (part 4; points 25687-25694,
+11.27 mm long, parts 3.178 mm; 25699-25706, 10.79 mm, 3.195 mm), which the test reads because the piece is drawn inside the head's own draw (clay_head)
+and its zone (|x| under 36 mm, y -98 to -81.5, z over 25) holds 457 of the piece's points beside the skin's 128. The other diagonal of each of the two
+quads would part 1.913 and 1.625 mm. The skin's own edges in the zone read 2.76 mm at most on the fitted file. Nothing mended here.
