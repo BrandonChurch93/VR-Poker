@@ -1,0 +1,565 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/rest_normals_anew_on_narrow_strips.py",
+ "toolSha256": "c2f1d9db627ce507583a80c36ede51dcbab6f37e69ef59598b8dd7124fef7c5e",
+ "how": "A NARROW STRIP: a SKIN triangle of --glb (the first fit.linings.trianglesThatOwnTexels of the head draw; --json must name the\nfile's sha256) whose width at rest (twice its area over its longest edge) is under --thin-mm and one of whose points carries a\nrest normal over --off-deg from the triangle's own flat normal (line_px_triangles_shape.py's two measures; a point with a\n0-long normal is not counted and never written). THE STRIPS TAKEN: those the traces name as drawn at a px of the box given with\neach trace (x0 <= x < x1, y0 <= y < y1; trace_box.py's traces of stills of --traced, the fitted file; a traced triangle is\nfound in --glb by its three points' places at rest in --traced, to 0.001 mm). THE POINTS WRITTEN: each point (by its own row,\nnot its place) of a taken strip whose normal stands over --off-deg from the flat of a taken strip that holds it. ITS NEW\nNORMAL: the area-weighted mean of the flat normals of the taken strips that hold it, made 1 long. Nothing else is written.\nTHE REPORT: the strips taken by trace, the points written and how far each normal turned; the taken strips still over\n--off-deg after; and the checks that must read 0: points whose place differs, triangle rows that differ, bytes that differ\noutside the NORMAL rows written, points not of a taken strip whose normal differs, the difference in the files' length.\nnumpy, glbio.py (one folder up).",
+ "trial": true,
+ "landed": false,
+ "file": {
+  "file": "donnie-head.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+  "bytes": 3550244
+ },
+ "traced": {
+  "file": "w7.n.rough.glb",
+  "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a"
+ },
+ "out": {
+  "file": "b1.rough.glb",
+  "sha256": "6853a40f60070cfb02b63d3785856dcff5bfc389f0cc2d06602d7decb2c4f322",
+  "bytes": 3550244
+ },
+ "thinMm": 1.0,
+ "offDeg": 30.0,
+ "skinTriangles": 7241,
+ "narrowStripsOfAllTheSkin": {
+  "before": 385,
+  "after": 359
+ },
+ "traces": [
+  {
+   "trace": "k60.tr.rough.right.json",
+   "sha256": "ac0e0bc865387fa783ca59eee2adb175ff629a5b29af4d3b6f99a015121210ad",
+   "still": {
+    "file": "k60F.rough.hold.png",
+    "sha256": "b5e7bf293c52eb0d393c25ce2a4ad94325dd4acaa600a17365af7b874381144e"
+   },
+   "box": [
+    858,
+    530,
+    893,
+    558
+   ],
+   "pxOfTheBoxDrawnFromASkinTriangleOfTheFile": 843,
+   "pxWhoseTriangleIsNotInTheFilesSkin": 117,
+   "skinTrianglesSeen": 64,
+   "ofThemNarrowStrips": 12
+  },
+  {
+   "trace": "k60.tr.rough.left.json",
+   "sha256": "5676fbe6df905a684d37b6071f3d602edb721728f58a6be232ee67d1663c993e",
+   "still": {
+    "file": "k60F.rough.hold.png",
+    "sha256": "b5e7bf293c52eb0d393c25ce2a4ad94325dd4acaa600a17365af7b874381144e"
+   },
+   "box": [
+    715,
+    530,
+    750,
+    558
+   ],
+   "pxOfTheBoxDrawnFromASkinTriangleOfTheFile": 450,
+   "pxWhoseTriangleIsNotInTheFilesSkin": 456,
+   "skinTrianglesSeen": 42,
+   "ofThemNarrowStrips": 8
+  },
+  {
+   "trace": "w7.tr.rough.smile.json",
+   "sha256": "c0d439a3f0967a9eb3e4f2fddc12dd1c8d833f71e6c75655495fc8cb2caed6bf",
+   "still": {
+    "file": "w7F.rough.smile.png",
+    "sha256": "6ab93ab6055dcc475d71acfde59fb9c2f73b158b79474d6f299aaef000c6f820"
+   },
+   "box": [
+    850,
+    508,
+    890,
+    545
+   ],
+   "pxOfTheBoxDrawnFromASkinTriangleOfTheFile": 1353,
+   "pxWhoseTriangleIsNotInTheFilesSkin": 127,
+   "skinTrianglesSeen": 81,
+   "ofThemNarrowStrips": 13
+  },
+  {
+   "trace": "w7.tr.rough.smile.left.json",
+   "sha256": "ca47d0ff4939ba03380f182a18c220e879ef1c24acbc6e0337c4a9c92eddcc76",
+   "still": {
+    "file": "w7F.rough.smile.png",
+    "sha256": "6ab93ab6055dcc475d71acfde59fb9c2f73b158b79474d6f299aaef000c6f820"
+   },
+   "box": [
+    707,
+    508,
+    747,
+    545
+   ],
+   "pxOfTheBoxDrawnFromASkinTriangleOfTheFile": 1052,
+   "pxWhoseTriangleIsNotInTheFilesSkin": 428,
+   "skinTrianglesSeen": 63,
+   "ofThemNarrowStrips": 2
+  }
+ ],
+ "stripsTaken": 26,
+ "stripsTakenAreaMm2": 27.31,
+ "pointsOfTheStripsTaken": 61,
+ "pointsWritten": 41,
+ "turnedDeg": {
+  "median": 61.3,
+  "greatest": 144.7,
+  "over30": 39,
+  "over60": 21
+ },
+ "stripsTakenStillOverOffDegAfter": 2,
+ "greatestOffOfATakenStripDeg": {
+  "before": 144.7,
+  "after": 66.2
+ },
+ "mustBe0": {
+  "pointsWhosePlaceDiffers": 0,
+  "triangleRowsThatDiffer": 0,
+  "bytesThatDifferOutsideTheNormalRowsWritten": 0,
+  "pointsNotOfATakenStripWhoseNormalDiffers": 0,
+  "differenceInTheFilesLength": 0
+ },
+ "pointsWhoseNormalDiffers": 41,
+ "stripsTakenRows": [
+  801,
+  1104,
+  1106,
+  1107,
+  1183,
+  2669,
+  2918,
+  2920,
+  3323,
+  3748,
+  3749,
+  3750,
+  3771,
+  3779,
+  3844,
+  3894,
+  3903,
+  3959,
+  3961,
+  3962,
+  3963,
+  4030,
+  4050,
+  5766,
+  6394,
+  6431
+ ],
+ "points": [
+  {
+   "point": 378,
+   "placeMm": [
+    37.88,
+    -93.78,
+    14.98
+   ],
+   "stripsThatHoldIt": 2,
+   "turnedDeg": 49.2
+  },
+  {
+   "point": 438,
+   "placeMm": [
+    35.98,
+    -91.79,
+    16.02
+   ],
+   "stripsThatHoldIt": 2,
+   "turnedDeg": 75.2
+  },
+  {
+   "point": 524,
+   "placeMm": [
+    -36.45,
+    -91.25,
+    17.27
+   ],
+   "stripsThatHoldIt": 2,
+   "turnedDeg": 10.9
+  },
+  {
+   "point": 563,
+   "placeMm": [
+    -35.37,
+    -91.95,
+    16.75
+   ],
+   "stripsThatHoldIt": 2,
+   "turnedDeg": 29.7
+  },
+  {
+   "point": 641,
+   "placeMm": [
+    34.42,
+    -90.87,
+    18.4
+   ],
+   "stripsThatHoldIt": 2,
+   "turnedDeg": 32.2
+  },
+  {
+   "point": 700,
+   "placeMm": [
+    -32.48,
+    -91.22,
+    19.16
+   ],
+   "stripsThatHoldIt": 1,
+   "turnedDeg": 55.9
+  },
+  {
+   "point": 742,
+   "placeMm": [
+    -35.16,
+    -90.93,
+    16.44
+   ],
+   "stripsThatHoldIt": 2,
+   "turnedDeg": 97.7
+  },
+  {
+   "point": 2807,
+   "placeMm": [
+    -35.62,
+    -90.03,
+    15.19
+   ],
+   "stripsThatHoldIt": 1,
+   "turnedDeg": 39.1
+  },
+  {
+   "point": 2843,
+   "placeMm": [
+    34.42,
+    -90.87,
+    18.4
+   ],
+   "stripsThatHoldIt": 1,
+   "turnedDeg": 63.0
+  },
+  {
+   "point": 2857,
+   "placeMm": [
+    39.77,
+    -97.27,
+    14.67
+   ],
+   "stripsThatHoldIt": 1,
+   "turnedDeg": 82.8
+  },
+  {
+   "point": 2858,
+   "placeMm": [
+    37.88,
+    -93.78,
+    14.98
+   ],
+   "stripsThatHoldIt": 1,
+   "turnedDeg": 84.9
+  },
+  {
+   "point": 2859,
+   "placeMm": [
+    38.92,
+    -95.44,
+    15.01
+   ],
+   "stripsThatHoldIt": 1,
+   "turnedDeg": 79.8
+  },
+  {
+   "point": 2860,
+   "placeMm": [
+    35.98,
+    -91.79,
+    16.02
+   ],
+   "stripsThatHoldIt": 1,
+   "turnedDeg": 36.7
+  },
+  {
+   "point": 2864,
+   "placeMm": [
+    34.42,
+    -90.87,
+    18.4
+   ],
+   "stripsThatHoldIt": 1,
+   "turnedDeg": 144.7
+  },
+  {
+   "point": 2865,
+   "placeMm": [
+    34.21,
+    -89.9,
+    16.82
+   ],
+   "stripsThatHoldIt": 1,
+   "turnedDeg": 39.6
+  },
+  {
+   "point": 2866,
+   "placeMm": [
+    36.02,
+    -90.11,
+    16.17
+   ],
+   "stripsThatHoldIt": 1,
+   "turnedDeg": 137.1
+  },
+  {
+   "point": 2868,
+   "placeMm": [
+    36.79,
+    -91.09,
+    16.7
+   ],
+   "stripsThatHoldIt": 1,
+   "turnedDeg": 76.1
+  },
+  {
+   "point": 2869,
+   "placeMm": [
+    34.42,
+    -90.87,
+    18.4
+   ],
+   "stripsThatHoldIt": 2,
+   "turnedDeg": 43.3
+  },
+  {
+   "point": 3033,
+   "placeMm": [
+    40.95,
+    -89.53,
+    15.68
+   ],
+   "stripsThatHoldIt": 1,
+   "turnedDeg": 112.3
+  },
+  {
+   "point": 3034,
+   "placeMm": [
+    41.9,
+    -90.9,
+    13.83
+   ],
+   "stripsThatHoldIt": 1,
+   "turnedDeg": 121.5
+  },
+  {
+   "point": 3035,
+   "placeMm": [
+    40.08,
+    -88.38,
+    17.1
+   ],
+   "stripsThatHoldIt": 1,
+   "turnedDeg": 109.5
+  },
+  {
+   "point": 6473,
+   "placeMm": [
+    28.85,
+    -90.7,
+    21.52
+   ],
+   "stripsThatHoldIt": 1,
+   "turnedDeg": 30.4
+  },
+  {
+   "point": 6492,
+   "placeMm": [
+    30.45,
+    -90.62,
+    20.24
+   ],
+   "stripsThatHoldIt": 3,
+   "turnedDeg": 85.8
+  },
+  {
+   "point": 6493,
+   "placeMm": [
+    30.86,
+    -90.27,
+    20.58
+   ],
+   "stripsThatHoldIt": 1,
+   "turnedDeg": 43.1
+  },
+  {
+   "point": 6494,
+   "placeMm": [
+    30.86,
+    -90.27,
+    20.58
+   ],
+   "stripsThatHoldIt": 2,
+   "turnedDeg": 123.1
+  },
+  {
+   "point": 6499,
+   "placeMm": [
+    29.53,
+    -90.0,
+    21.69
+   ],
+   "stripsThatHoldIt": 1,
+   "turnedDeg": 63.1
+  },
+  {
+   "point": 6510,
+   "placeMm": [
+    29.57,
+    -89.67,
+    20.64
+   ],
+   "stripsThatHoldIt": 1,
+   "turnedDeg": 71.1
+  },
+  {
+   "point": 6528,
+   "placeMm": [
+    29.67,
+    -90.16,
+    21.43
+   ],
+   "stripsThatHoldIt": 1,
+   "turnedDeg": 106.7
+  },
+  {
+   "point": 6529,
+   "placeMm": [
+    29.67,
+    -90.16,
+    21.43
+   ],
+   "stripsThatHoldIt": 1,
+   "turnedDeg": 81.4
+  },
+  {
+   "point": 6570,
+   "placeMm": [
+    -33.18,
+    -91.0,
+    17.91
+   ],
+   "stripsThatHoldIt": 1,
+   "turnedDeg": 141.6
+  },
+  {
+   "point": 6574,
+   "placeMm": [
+    36.68,
+    -91.49,
+    16.13
+   ],
+   "stripsThatHoldIt": 3,
+   "turnedDeg": 37.5
+  },
+  {
+   "point": 6579,
+   "placeMm": [
+    -35.06,
+    -91.51,
+    17.68
+   ],
+   "stripsThatHoldIt": 1,
+   "turnedDeg": 55.4
+  },
+  {
+   "point": 6582,
+   "placeMm": [
+    -35.99,
+    -92.96,
+    17.73
+   ],
+   "stripsThatHoldIt": 1,
+   "turnedDeg": 33.9
+  },
+  {
+   "point": 6592,
+   "placeMm": [
+    36.38,
+    -91.44,
+    16.36
+   ],
+   "stripsThatHoldIt": 2,
+   "turnedDeg": 38.9
+  },
+  {
+   "point": 6604,
+   "placeMm": [
+    -33.82,
+    -91.08,
+    17.8
+   ],
+   "stripsThatHoldIt": 1,
+   "turnedDeg": 36.3
+  },
+  {
+   "point": 6609,
+   "placeMm": [
+    -35.3,
+    -91.56,
+    17.45
+   ],
+   "stripsThatHoldIt": 1,
+   "turnedDeg": 52.4
+  },
+  {
+   "point": 6632,
+   "placeMm": [
+    37.63,
+    -92.48,
+    15.61
+   ],
+   "stripsThatHoldIt": 2,
+   "turnedDeg": 32.9
+  },
+  {
+   "point": 6635,
+   "placeMm": [
+    -33.28,
+    -91.51,
+    18.06
+   ],
+   "stripsThatHoldIt": 1,
+   "turnedDeg": 57.2
+  },
+  {
+   "point": 6636,
+   "placeMm": [
+    -33.28,
+    -91.51,
+    18.06
+   ],
+   "stripsThatHoldIt": 1,
+   "turnedDeg": 55.2
+  },
+  {
+   "point": 6638,
+   "placeMm": [
+    -35.91,
+    -91.6,
+    17.01
+   ],
+   "stripsThatHoldIt": 2,
+   "turnedDeg": 61.3
+  },
+  {
+   "point": 6649,
+   "placeMm": [
+    34.31,
+    -90.38,
+    17.61
+   ],
+   "stripsThatHoldIt": 1,
+   "turnedDeg": 102.6
+  }
+ ]
+}
