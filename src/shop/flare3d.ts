@@ -146,7 +146,76 @@ export const buildFlareFx = (parent: THREE.Object3D, feltY: number, cfg: Showcas
   // the right width. Narrower, and the sheet's fall over the rim is itself a step over the level edge row's bar
   // (the rail's width, 0.083 m, gives 0.34 a row of px where the sheet's share is 13.5 levels; the row's own floor
   // is 0.67 to 0.78); wider, and the layer comes off the far cloth.
-  const flat = buildFlatPieces("shop.flare.pieces", 3 + FLARE_LOOK.sparks + PLUME.puffs + HAZE.sheets, soft, lumpy, { at: [0, feltY + TABLE.railRise, 0], radius: TABLE.radius, bandM: LINE.radius });
+  // WHERE THE ROUND IS ASKED (the lead's B4991, Dec 9, 2026, a TRIAL). The built rail is a roll: its highest points
+  // (0.7520 m) lie at radius 0.535 to 0.578, and its widest, the table's radius, lies lower (MEASURED from the
+  // table's files: 0.7284 m rough, 0.7328 m film). Asked at the highest points' level, the round hung over the
+  // roll's shoulder, and the sheets thinned in a fringe of up to 9 px OUTSIDE the table's outline from the seat.
+  // The level is READ from the table's own rail in the room (the shape the table names "tablerail"): the level of
+  // its point farthest from the table's axis. No number of the shop's. Where no built rail is in the room (no
+  // browser: the table's plain shapes), the round is asked at the rail's top, as before.
+  // THE ROUND'S OWN OUTLINE (the lead's B5014 (2), Dec 9, 2026, a TRIAL): the built rail is a ring of points joined
+  // by straight chords, not a true round of the table's radius; on the rough tier a chord lies up to 0.7 mm inside
+  // that round, a px from the seat. The outline is READ from the same shape: at the angle of each of its points,
+  // the farthest from the table's axis that any of its edges reaches (the rail as seen from above), the points
+  // taken in the order they lie around. As many points as the rail has; no number of the shop's.
+  const railTop = feltY + TABLE.railRise;
+  let railWidest: number | null = null;
+  let railRing: Float32Array | null = null;
+  const readRail = (): void => {
+    let room: THREE.Object3D = parent;
+    while (room.parent) room = room.parent;
+    const rail = room.getObjectByName("tablerail");
+    const points = rail instanceof THREE.Mesh ? (rail.geometry.getAttribute("position") as THREE.BufferAttribute | undefined) : undefined;
+    if (!(rail instanceof THREE.Mesh) || !points) return;
+    rail.updateWorldMatrix(true, false);
+    parent.updateWorldMatrix(true, false);
+    const p = new THREE.Vector3();
+    const count = points.count;
+    const xs = new Float64Array(count);
+    const zs = new Float64Array(count);
+    let far = -1;
+    for (let i = 0; i < count; i++) {
+      parent.worldToLocal(p.fromBufferAttribute(points, i).applyMatrix4(rail.matrixWorld));
+      xs[i] = p.x;
+      zs[i] = p.z;
+      const out = p.x * p.x + p.z * p.z;
+      if (out > far) {
+        far = out;
+        railWidest = p.y;
+      }
+    }
+    // The shape's edges, three to a triangle, as the shape lists them.
+    const list = rail.geometry.getIndex();
+    const corners = list ? list.count : count;
+    const corner = (k: number): number => (list ? list.getX(k) : k);
+    const order = Array.from({ length: count }, (_, i) => i).sort((a, b) => Math.atan2(zs[a], xs[a]) - Math.atan2(zs[b], xs[b]));
+    const ring = new Float32Array(count * 2);
+    for (let n = 0; n < count; n++) {
+      const i = order[n];
+      let reach = Math.hypot(xs[i], zs[i]);
+      if (reach > 0) {
+        const c = xs[i] / reach;
+        const s = zs[i] / reach;
+        for (let t = 0; t + 2 < corners; t += 3) {
+          for (let e = 0; e < 3; e++) {
+            const a = corner(t + e);
+            const b = corner(t + ((e + 1) % 3));
+            // On which side of this point's line from the axis each end lies; an edge that crosses it reaches so far along it.
+            const sideA = zs[a] * c - xs[a] * s;
+            const sideB = zs[b] * c - xs[b] * s;
+            if (sideA * sideB > 0 || sideA === sideB) continue;
+            const u = sideA / (sideA - sideB);
+            const along = (xs[a] + (xs[b] - xs[a]) * u) * c + (zs[a] + (zs[b] - zs[a]) * u) * s;
+            if (along > reach) reach = along;
+          }
+        }
+        ring[n * 2] = c * reach;
+        ring[n * 2 + 1] = s * reach;
+      }
+    }
+    railRing = ring;
+  };
+  const flat = buildFlatPieces("shop.flare.pieces", 3 + FLARE_LOOK.sparks + PLUME.puffs + HAZE.sheets, soft, lumpy, { at: [0, railTop, 0], radius: TABLE.radius, bandM: LINE.radius, roundY: () => railWidest ?? railTop, ring: () => railRing });
   group.add(flat.mesh);
   const red = new THREE.Color(FLARE_LOOK.colour);
   let drawn: ReturnType<FlareFx["last"]> = { light: 0, smoke: 0, puffs: 0, sparks: 0, tip: null };
@@ -189,6 +258,7 @@ export const buildFlareFx = (parent: THREE.Object3D, feltY: number, cfg: Showcas
       const lampLevel = Math.min(1, Math.max(0, Number(world.room?.lamp?.level ?? 1)));
       const grey = 0.22 + 0.78 * lampLevel;
 
+      if (railWidest === null && smoke > 0) readRail();
       flat.begin(tip);
       putGlare(tip[0], tip[1], tip[2], FLARE_LOOK.glareM, FLARE_LOOK.glareAlpha * level, red.r, red.g * 0.6, red.b * 0.5);
       // THE GLOW (the lead's B4064, Dec 8, 2026). It was one round sheet facing the lens, 0.36 m wide about the
