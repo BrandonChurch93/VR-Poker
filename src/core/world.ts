@@ -55,6 +55,11 @@ export interface HandInput {
    */
   holds?: string | null;
   /**
+   * True: a script is the source of this hold (the scripted hands, on the ticks `holds` is a thing id). Every other
+   * source leaves it out; left out, the hands system does with the hold what it does without the field.
+   */
+  byScript?: true;
+  /**
    * The place the source names for the thing this hand lets go this tick, [x, z] in metres on the felt. A source
    * sets it only on the tick on which the hand lets go; a source that names no place leaves it out.
    */

@@ -213,6 +213,7 @@ const BROWSER_TESTS = [
   // tests/world.vince.mouthbox opens a page and draws both tiers (the light's 2ed3193b); listed by the joiner by rule 7,
   // as the lead's B2389 (1) rules for tests/world.donnie.mouthbox.
   "tests/world.vince.mouthbox.test.ts",
+  "tests/hands.normal-sign.test.ts",
 ];
 
 // Whole-night files and the rows that have fallen on their TIME, not on their value, when they ran beside

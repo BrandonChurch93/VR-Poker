@@ -677,7 +677,11 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
     const h = s[side];
     const wrist: Pose = { p: wristNow(side), q: h.q };
     const out: HandInput = { tracked: true, wrist, pinch: h.pinch, curl: h.curl, joints: jointsOf(side, wrist, h.pinch, h.curl) };
-    if (!options.fingersOnly) out.holds = h.holds;
+    if (!options.fingersOnly) {
+      out.holds = h.holds;
+      // a script names this hold (HandInput.byScript): no other source says so
+      if (typeof h.holds === "string") out.byScript = true;
+    }
     if (named && named.hand === side) out.sentTo = [named.at[0], named.at[1]];
     return out;
   };
