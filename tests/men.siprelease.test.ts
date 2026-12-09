@@ -130,10 +130,14 @@
 // read from the page's join) 9 passed (9), 221 s: over on 0 of the 277 rise steps, farthest 0.000022 rad on each
 // night; on the release steps over on 0, farthest 0.000030, 0.000031 and 0.000030 rad (the same as from the join
 // in steps); from the join in steps the rise's farthest stays 0.004076 rad (no bar). Read at seed 3 tick 61,708
-// (a scratch probe): the stepped and the smooth face split one look differently between head and shoulders there
-// (the shoulders' yaw 0.045881 against 0.025648, the head's -0.105242 against -0.087397), and with the head's own
-// share beside the shoulders' that split no longer falls out of the head root's turn. Why the two faces split it
-// differently for 20 to 44 ticks after a look change: UNKNOWN here, asked of the faces' owner (B4402 (4)).
+// by a scratch probe (on 93d17924, rough, Node, `startNight` of night.first in capture with autoplay and no list
+// read, Donnie drawn on every fourth tick; that tick is donnie.action.sip.3 step 1 there). MEASURED, each named by
+// what it is (B4666 (1); an earlier wording of this line gave the first pair as the drawer's): the face Donnie's
+// own `drawAt` returns reads the shoulders' yaw 0.045888 and the head's -0.105232 joined in steps, and 0.025648
+// and -0.087397 joined smooth; the sum's face read `stepped: true` (a scratch copy of src/scenes/men/headsum.ts)
+// reads 0.045881 and -0.105242. So the two joins split one look differently between head and shoulders there, and
+// with the head's own share beside the shoulders' that split no longer falls out of the head root's turn. Why
+// they split it differently for 20 to 44 ticks after a look change: UNKNOWN here, no cause named (B4402 (4)).
 // A count of three nights, not a proof.
 // NOT MET, by name, printed by the rows and not failed (B4380 (2), (3)): the whole step in the rise at seed 3
 // ticks 43,328 and 43,332 (0.2257 and 0.2304 rad; the share's part 0.1000 and 0.0648, the look's own turn 0.1125
