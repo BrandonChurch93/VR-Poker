@@ -1,0 +1,1 @@
+{"pairOf": "c11936c401ffb01f297703aec0a1c719f7638f84", "shapes": 60, "film": [28273, "0bdc567a683ff6f37a7bf4c49fa7552973fca704"], "rough": [7405, "83483fad785a2a51de3b094bd46f2ae5352e6b7e"], "bytes": 953221}
