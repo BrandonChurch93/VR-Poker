@@ -5391,3 +5391,13 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - Donnie's newer head: 010bfedb68fc9e6fb0690e6cd57d84b8f469d16e on agent/head-donnie-second-pair-on-line-4e2fcf66-NOT-TO-LAY (`git ls-remote`, 1 ref read). Waits on (a) the lead's word naming a read pair (B5313 (2), B5335 (4)); (b) its builder's naming with tsc 0 and the three (B446); (c) the branch says NOT-TO-LAY. Said in (1698).
 - STATED by the holds' builder (2:54 PM): tests/men.pacestep's two Vince rows red on his scratch merge with the same counts; 39 of his 67 other files done, every other green.
 - Next mail number (1699).
+
+### 3:08 PM MT, Dec 9 (clock read 3:08:22 PM): the tip moves from Z74 ce45fe8e to Z92 b8802e5d (B5178 (2))
+
+- `git push origin b8802e5d0a104063ec30605b29b1f86af05ce748:refs/heads/agent/whole-game-upper`: ce45fe8e2..b8802e5d0, no force; ls-remote read back: agent/whole-game-upper = b8802e5d0a104063ec30605b29b1f86af05ce748; agent/whole-game-upper-unread-2 = 8fe0429016da0429fdcc70a0376ad766f72d3a67 (Z103). MEASURED: ce45fe8e is an ancestor of b8802e5d; 23 first-parent commits (`git rev-list --count --first-parent`); 40 files differ (`git diff --name-only`); `/tmp/reccheck.sh b8802e5d`: 15 named, 0 differ.
+- Its gate: STATED by the back reader, link by link Z75 through Z92 (END Z86 2:29 PM, Z87 2:30 PM, Z88 2:34 PM, Z89 2:35 PM, Z90 and Z91 as one 3:01 PM, Z92 3:04 PM), nothing red off the named list; STATED by the third reader, the browser whole on b8802e5d ended 2:00:37 PM: 81 files, 334 rows, 308 passed, 11 failed all on the list, 15 expected, 0 skipped.
+- B5064 (4): head files laid by the move: public/assets/men/sal-head.film.glb, sal-head.rough.glb; the made files that name them were read before (the 1:13 PM entry). B4567 (2): the movers' print kit/notes/whole_game_join_tools/made_files_movers.9752b6f9_to_b8802e5d.print.txt (commit 9853d83a388cd347f157d90d96526ed436a610bc; 21 files named).
+- B5391 (the lead, 3:03 PM): (1698) taken; (2) Donnie's newer head 010bfedb: his word comes when its builder has mailed the end of his row read and has named the pair to me with tsc 0 and the three; "Until both, nothing of it is laid and nothing is asked of you for it." (4) Next: the nights on 782f5094; the tip's move (done).
+- Mails: (1699) to the lead HIGH; the back reader HIGH; the third reader low. Next mail number (1700).
+- The nights whole on 782f5094 goes on (20 rows ended at 3:07 PM; one red so far, tests/scene.sal.b707-sip-look befores (16), on the list).
+- NEXT TIP: Z100 or above when the back reader's ends reach it and the third reader's whole on 4e2fcf66 ends (about 5:05 PM, STATED). The 11 rows of tests/faces.head.vince are red by name from Z96 (his NOT MET list).
