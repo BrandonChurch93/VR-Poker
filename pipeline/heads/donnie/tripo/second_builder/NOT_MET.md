@@ -228,6 +228,19 @@ folder's own readings on the standing pair.
   seen by me in an 8 x cut. w2 at the laugh's peak: 5 steps on
   the opening's upper edge on r1 (12 px the greatest), 2 on the
   standing head. r1 is NOT placed; no word lands it.
+  B5072: r1 is CLOSED by name, not placed; no second kind now.
+  The row (the dark line over the rough's tooth tops at the
+  laugh) stays NOT MET. What the readers' numbers say (the teeth
+  row over W, the differences by me from their numbers): the
+  standing head's teeth row is nearer the copy's number than
+  r1's, by both readers (y1: standing 0.124, r1 0.098, the copy
+  0.114, so 0.010 off against 0.016; w2: standing 0.116, r1
+  0.084, the copy 0.107, so 0.009 off against 0.023), while both
+  name r1's lip as nearer the copy; r1 passes the copy on the
+  other side. What both readers named in BOTH cells (dark
+  slanting gaps through the upper teeth at one end, not in the
+  copy) is the standing mouth's and is on the second mouth's
+  list, not on this one.
 - B2686 (3) at the laugh's peak (mix laughPeak), red by value,
   gl and ss alike: film 24 px of skin inside the opening in four
   groups, 7 px at 871,529 to 877,531 and 5 at 869,549 to 872,553
