@@ -1,0 +1,83 @@
+// zz_dartlost: THE DARTS' PLACES LOST, IN WORDS (the lead's B5317 (1)): one read, no build. A probe: untracked, never
+// committed, taken out again. Nothing is asserted but that 15 places were read.
+// For each of today's 15 places of the darts' list (src/scenes/table/serve-places.json) the trial's outline (the dart's box
+// made 2 x 24.00 mm broader: 60.00 x 12 x 140 mm) is laid at the place's own x, z in the whole degree nearest the line of
+// sight from (0, 0.898), and read by the line's own src/scenes/table/landing.ts (blockersOf, gapBetween, depthBetween,
+// shapeAt, hullOf, comeDownOf, arcOver) as the search reads a place:
+//   the felt's edge; Sal's reach; at rest against everything on T's table (the player's resting hands among them); on its
+//   last stretch (the hull of the outline where it comes down and where it rests) against everything but the hands; the arc.
+// The same on the table of kind D (T's table with every seat's fan laid down) and on the bare felt. And against the outlines
+// of the trial's own 9 places (from my print b5296.4.dartplaces.print.txt, written here by hand).
+// The least gap a place may have is LANDING.clearLeastM.
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { config } from "../src/core/config";
+import { emptyWorld, type Thing } from "../src/core/world";
+import { orderKind, serveCarry, serveSide, serveStart } from "../src/scenes/table/bought";
+import { layFanDown } from "../src/scenes/table/cards";
+import { kindOf, type Kind } from "../src/scenes/table/kinds";
+import { arcOver, blockersOf, comeDownOf, depthBetween, gapBetween, hullOf, LANDING, shapeAt } from "../src/scenes/table/landing";
+import { insideReach, SEAT_NAMES, TABLE, type Flat } from "../src/scenes/table/layout";
+import { setPictureT } from "../src/scenes/table/setup";
+
+const NEW9: [number, number, number][] = [[0.22, 0.15, -16], [0.25, 0.15, -18], [0.16, 0.06, -11], [-0.37, 0.16, 27], [0.37, 0.16, -27], [-0.21, 0.15, 16], [0.17, 0.14, -13], [0.28, 0.16, -21], [-0.16, 0.07, 11]];
+const EYE_Z = 0.898;
+const mm = (m: number) => (m * 1000).toFixed(2);
+const rad = (d: number) => (d * Math.PI) / 180;
+
+describe("zz_dartlost", () => {
+  it("reads today's 15 places with the 60 mm outline at the sight turn", () => {
+    const file = JSON.parse(readFileSync(new URL("../src/scenes/table/serve-places.json", import.meta.url), "utf8")) as { places: Record<string, number[][]> };
+    const today = file.places.darts!;
+    expect(today.length).toBe(15);
+    const dart = kindOf("dart");
+    const k60 = { ...dart, shape: "box", size: [dart.size[0] + 2 * 0.024, dart.size[1], dart.size[2]] } as Kind;
+    const kNow = orderKind("darts")!;
+    const t = emptyWorld(config, config.seed); setPictureT(t.things);
+    const onT: Thing[] = t.things.list;
+    const play = emptyWorld(config, config.seed); setPictureT(play.things);
+    for (const seat of SEAT_NAMES) layFanDown(play.things, seat, false);
+    const onRows: Thing[] = play.things.list;
+    console.info(`DARTLOST the dart's kind ${dart.size.map(mm).join(" x ")} mm (${dart.shape}); the trial's outline ${k60.size.map(mm).join(" x ")} mm (box); today's order's outline ${kNow.size.map(mm).join(" x ")} mm (${kNow.shape}); the least gap a place may have ${mm(LANDING.clearLeastM)} mm; the arc at most ${mm(LANDING.arcMostM)} mm; the felt's radius ${mm(TABLE.feltRadius)} mm; T's table ${onT.length} things, the table of kind D ${onRows.length} things`);
+    const read = (list: readonly Thing[], kind: Kind, at: Flat, yaw: number) => {
+      const poly = shapeAt(kind, at[0], at[1], yaw);
+      const from = serveStart(kind, serveSide(at[0]));
+      const down = comeDownOf(from, at);
+      const swept = hullOf([...shapeAt(kind, down[0], down[1], yaw), ...poly]);
+      const rest: { what: string; gap: number; deep: number }[] = [], way: { what: string; gap: number; deep: number }[] = [];
+      for (const b of blockersOf(list, true)) {
+        const g = gapBetween(poly, b.poly);
+        rest.push({ what: b.what, gap: g, deep: g === 0 ? depthBetween(poly, b.poly) : 0 });
+        if (!b.what.endsWith("hand at rest")) { const w = gapBetween(swept, b.poly); way.push({ what: b.what, gap: w, deep: w === 0 ? depthBetween(swept, b.poly) : 0 }); }
+      }
+      rest.sort((a, b) => a.gap - b.gap || b.deep - a.deep); way.sort((a, b) => a.gap - b.gap || b.deep - a.deep);
+      let edge = Infinity, within = true;
+      for (const p of poly) { if (!insideReach(p)) within = false; edge = Math.min(edge, TABLE.feltRadius - Math.hypot(p[0], p[1])); }
+      const reaches = serveCarry(kind).reaches!(at, down, yaw);
+      const arc = arcOver(list, kind, from, down, new Set(), yaw);
+      return { poly, rest, way, edge, within, reaches, arc, down };
+    };
+    const said = (r: { what: string; gap: number; deep: number }[], bar: number) => {
+      const bad = r.filter((x) => x.gap <= bar);
+      return bad.length ? `${bad.length} under the bar: ${bad.slice(0, 5).map((x) => (x.gap === 0 ? `IN ${x.what} by ${mm(x.deep)} mm` : `${x.what} ${mm(x.gap)} mm off`)).join("; ")}${bad.length > 5 ? `; and ${bad.length - 5} more` : ""}` : `none under the bar; the nearest ${r[0] ? `${r[0].what} ${mm(r[0].gap)} mm off` : "nothing"}`;
+    };
+    today.forEach((p, i) => {
+      const at: Flat = [p[0]!, p[1]!];
+      const kept = NEW9.findIndex((q) => q[0] === at[0] && q[1] === at[1]);
+      const sight = Math.round((-Math.atan2(at[0], EYE_Z - at[1]) * 180) / Math.PI);
+      const now = read(onT, kNow, at, rad(p[2]!));
+      const a = read(onT, k60, at, rad(sight));
+      const d = read(onRows, k60, at, rad(sight));
+      const bare = read([], k60, at, rad(sight));
+      const own = NEW9.map((q, n) => ({ n: n + 1, q, g: gapBetween(a.poly, shapeAt(k60, q[0], q[1], rad(q[2]))) })).filter((o) => !(o.q[0] === at[0] && o.q[1] === at[1])).sort((x, y) => x.g - y.g);
+      const ownIn = own.filter((o) => o.g === 0).map((o) => `new place ${o.n} (${(o.q[0] * 1000).toFixed(0)}, ${(o.q[1] * 1000).toFixed(0)}) by ${mm(depthBetween(a.poly, shapeAt(k60, o.q[0], o.q[1], rad(o.q[2]))))} mm`);
+      const near = NEW9.map((q, n) => ({ n: n + 1, q, far: Math.hypot(q[0] - at[0], q[1] - at[1]) })).sort((x, y) => x.far - y.far)[0]!;
+      console.info(`DARTLOST PLACE ${i + 1} (${(at[0] * 1000).toFixed(0)}, ${(at[1] * 1000).toFixed(0)}) today turn ${p[2]} room ${p[3]}: ${kept >= 0 ? `KEPT as new place ${kept + 1}` : "LOST"}; sight turn ${sight}`);
+      console.info(`DARTLOST   ${i + 1} TODAY'S OUTLINE at today's turn on T's table: at rest ${said(now.rest, LANDING.clearLeastM)} | on its way ${said(now.way, LANDING.clearLeastM)} | edge ${mm(now.edge)} mm`);
+      console.info(`DARTLOST   ${i + 1} THE 60 MM OUTLINE at the sight turn on T's table: at rest ${said(a.rest, LANDING.clearLeastM)} | on its way ${said(a.way, LANDING.clearLeastM)} | the felt's edge ${mm(a.edge)} mm off, ${a.within ? "all corners within the felt's reach" : "A CORNER OUT OF REACH"} | Sal ${a.reaches ? "reaches it" : "DOES NOT REACH IT"} | the arc ${mm(a.arc)} mm`);
+      console.info(`DARTLOST   ${i + 1} THE 60 MM OUTLINE on the table of kind D (the fans laid): at rest ${said(d.rest, LANDING.clearLeastM)} | on its way ${said(d.way, LANDING.clearLeastM)} | the arc ${mm(d.arc)} mm`);
+      console.info(`DARTLOST   ${i + 1} THE 60 MM OUTLINE on the bare felt: at rest ${said(bare.rest, LANDING.clearLeastM)} | on its way ${said(bare.way, LANDING.clearLeastM)}`);
+      console.info(`DARTLOST   ${i + 1} AGAINST THE TRIAL'S OWN 9: ${ownIn.length ? `lies IN ${ownIn.join("; ")}` : `in none; the nearest outline new place ${own[0]!.n} ${mm(own[0]!.g)} mm off`}; the nearest new middle: place ${near.n} (${(near.q[0] * 1000).toFixed(0)}, ${(near.q[1] * 1000).toFixed(0)}), ${mm(near.far)} mm away, turn ${near.q[2]}`);
+    });
+  }, 300000);
+});

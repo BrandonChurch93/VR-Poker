@@ -1,0 +1,112 @@
+HEAD e08ada2440066655a8821a46396932c8e07e8653 changes 0 (the probe tests/zz_dartlost.test.ts untracked beside)
+PROBE /home/user/probes/zz_dartlost.test.ts sha256 090f66a1b76a28afb559a06db49d71c49ba92652faa876dd482cb31e0b1fa6b5
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/zz_dartlost.test.ts   (by /tmp/dartlost.sh /home/user/prints/b5317.1.dartlost.e08ada24.raw.txt)
+START 1:54:56 PM free 3200 MB
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_dartlost.test.ts > zz_dartlost > reads today's 15 places with the 60 mm outline at the sight turn
+DARTLOST the dart's kind 12.00 x 12.00 x 140.00 mm (box); the trial's outline 60.00 x 12.00 x 140.00 mm (box); today's order's outline 52.00 x 12.00 x 140.00 mm (box); the least gap a place may have 2.00 mm; the arc at most 450.00 mm; the felt's radius 517.00 mm; T's table 137 things, the table of kind D 137 things
+DARTLOST PLACE 1 (220, 150) today turn 0 room 29.31: KEPT as new place 1; sight turn -16
+DARTLOST   1 TODAY'S OUTLINE at today's turn on T's table: at rest none under the bar; the nearest whiskey_bottle 35.10 mm off | on its way none under the bar; the nearest Donnie's card place 4 29.31 mm off | edge 186.98 mm
+DARTLOST   1 THE 60 MM OUTLINE at the sight turn on T's table: at rest none under the bar; the nearest whiskey_bottle 40.72 mm off | on its way none under the bar; the nearest Donnie's card place 4 23.95 mm off | the felt's edge 195.18 mm off, all corners within the felt's reach | Sal reaches it | the arc 92.65 mm
+DARTLOST   1 THE 60 MM OUTLINE on the table of kind D (the fans laid): at rest none under the bar; the nearest whiskey_bottle 40.72 mm off | on its way none under the bar; the nearest Donnie's card place 4 23.95 mm off | the arc Infinity mm
+DARTLOST   1 THE 60 MM OUTLINE on the bare felt: at rest none under the bar; the nearest the right hand at rest 76.97 mm off | on its way none under the bar; the nearest Donnie's card place 4 23.95 mm off
+DARTLOST   1 AGAINST THE TRIAL'S OWN 9: lies IN new place 2 (250, 150) by 33.59 mm; new place 7 (170, 140) by 12.65 mm; new place 8 (280, 160) by 5.55 mm; the nearest new middle: place 1 (220, 150), 0.00 mm away, turn -16
+DARTLOST PLACE 2 (190, 140) today turn 0 room 19.25: LOST; sight turn -14
+DARTLOST   2 TODAY'S OUTLINE at today's turn on T's table: at rest none under the bar; the nearest dice.1 22.75 mm off | on its way none under the bar; the nearest Donnie's card place 4 19.25 mm off | edge 215.74 mm
+DARTLOST   2 THE 60 MM OUTLINE at the sight turn on T's table: at rest none under the bar; the nearest dice.1 14.93 mm off | on its way none under the bar; the nearest dice.1 2.78 mm off | the felt's edge 221.74 mm off, all corners within the felt's reach | Sal reaches it | the arc 91.38 mm
+DARTLOST   2 THE 60 MM OUTLINE on the table of kind D (the fans laid): at rest none under the bar; the nearest dice.1 14.93 mm off | on its way none under the bar; the nearest dice.1 2.78 mm off | the arc Infinity mm
+DARTLOST   2 THE 60 MM OUTLINE on the bare felt: at rest none under the bar; the nearest the pot's disc 62.18 mm off | on its way none under the bar; the nearest Donnie's card place 4 21.53 mm off
+DARTLOST   2 AGAINST THE TRIAL'S OWN 9: lies IN new place 1 (220, 150) by 30.83 mm; new place 2 (250, 150) by 4.17 mm; new place 3 (160, 60) by 15.16 mm; new place 7 (170, 140) by 41.73 mm; the nearest new middle: place 7 (170, 140), 20.00 mm away, turn -13
+DARTLOST PLACE 3 (250, 150) today turn 165 room 25.17: KEPT as new place 2; sight turn -18
+DARTLOST   3 TODAY'S OUTLINE at today's turn on T's table: at rest none under the bar; the nearest whiskey_bottle 15.52 mm off | on its way none under the bar; the nearest whiskey_bottle 15.52 mm off | edge 175.86 mm
+DARTLOST   3 THE 60 MM OUTLINE at the sight turn on T's table: at rest none under the bar; the nearest whiskey_bottle 12.57 mm off | on its way none under the bar; the nearest stack.Donnie.0 11.00 mm off | the felt's edge 174.94 mm off, all corners within the felt's reach | Sal reaches it | the arc 92.89 mm
+DARTLOST   3 THE 60 MM OUTLINE on the table of kind D (the fans laid): at rest none under the bar; the nearest whiskey_bottle 12.57 mm off | on its way none under the bar; the nearest stack.Donnie.0 11.00 mm off | the arc Infinity mm
+DARTLOST   3 THE 60 MM OUTLINE on the bare felt: at rest none under the bar; the nearest the right hand at rest 85.02 mm off | on its way none under the bar; the nearest Donnie's card place 4 23.67 mm off
+DARTLOST   3 AGAINST THE TRIAL'S OWN 9: lies IN new place 1 (220, 150) by 33.59 mm; new place 8 (280, 160) by 32.00 mm; the nearest new middle: place 2 (250, 150), 0.00 mm away, turn -18
+DARTLOST PLACE 4 (240, 150) today turn 0 room 29.43: LOST; sight turn -18
+DARTLOST   4 TODAY'S OUTLINE at today's turn on T's table: at rest none under the bar; the nearest whiskey_bottle 15.10 mm off | on its way none under the bar; the nearest whiskey_bottle 15.10 mm off | edge 171.81 mm
+DARTLOST   4 THE 60 MM OUTLINE at the sight turn on T's table: at rest none under the bar; the nearest whiskey_bottle 22.08 mm off | on its way none under the bar; the nearest stack.Donnie.0 20.75 mm off | the felt's edge 182.39 mm off, all corners within the felt's reach | Sal reaches it | the arc 92.79 mm
+DARTLOST   4 THE 60 MM OUTLINE on the table of kind D (the fans laid): at rest none under the bar; the nearest whiskey_bottle 22.08 mm off | on its way none under the bar; the nearest stack.Donnie.0 20.75 mm off | the arc Infinity mm
+DARTLOST   4 THE 60 MM OUTLINE on the bare felt: at rest none under the bar; the nearest the right hand at rest 81.93 mm off | on its way none under the bar; the nearest Donnie's card place 4 23.59 mm off
+DARTLOST   4 AGAINST THE TRIAL'S OWN 9: lies IN new place 1 (220, 150) by 43.20 mm; new place 2 (250, 150) by 50.49 mm; new place 8 (280, 160) by 22.49 mm; the nearest new middle: place 2 (250, 150), 10.00 mm away, turn -18
+DARTLOST PLACE 5 (170, 50) today turn 0 room 11.94: LOST; sight turn -11
+DARTLOST   5 TODAY'S OUTLINE at today's turn on T's table: at rest none under the bar; the nearest Donnie's card place 4 14.50 mm off | on its way none under the bar; the nearest Donnie's card place 1 11.94 mm off | edge 287.18 mm
+DARTLOST   5 THE 60 MM OUTLINE at the sight turn on T's table: at rest none under the bar; the nearest Donnie's card place 4 5.71 mm off | on its way 4 under the bar: IN Donnie's card place 2 by 4.86 mm; IN Donnie's card place 3 by 4.86 mm; IN Donnie's card place 4 by 4.85 mm; Donnie's card place 1 1.34 mm off | the felt's edge 293.14 mm off, all corners within the felt's reach | Sal reaches it | the arc 80.62 mm
+DARTLOST   5 THE 60 MM OUTLINE on the table of kind D (the fans laid): at rest none under the bar; the nearest Donnie's card place 4 5.71 mm off | on its way 4 under the bar: IN Donnie's card place 2 by 4.86 mm; IN Donnie's card place 3 by 4.86 mm; IN Donnie's card place 4 by 4.85 mm; Donnie's card place 1 1.34 mm off | the arc Infinity mm
+DARTLOST   5 THE 60 MM OUTLINE on the bare felt: at rest none under the bar; the nearest Donnie's card place 4 5.71 mm off | on its way 4 under the bar: IN Donnie's card place 2 by 4.86 mm; IN Donnie's card place 3 by 4.86 mm; IN Donnie's card place 4 by 4.85 mm; Donnie's card place 1 1.34 mm off
+DARTLOST   5 AGAINST THE TRIAL'S OWN 9: lies IN new place 3 (160, 60) by 52.09 mm; new place 7 (170, 140) by 42.18 mm; the nearest new middle: place 3 (160, 60), 14.14 mm away, turn -11
+DARTLOST PLACE 6 (160, 50) today turn 0 room 6.55: LOST; sight turn -11
+DARTLOST   6 TODAY'S OUTLINE at today's turn on T's table: at rest none under the bar; the nearest the pot's disc 6.55 mm off | on its way none under the bar; the nearest the pot's disc 6.55 mm off | edge 295.65 mm
+DARTLOST   6 THE 60 MM OUTLINE at the sight turn on T's table: at rest none under the bar; the nearest Donnie's card place 4 9.92 mm off | on its way 1 under the bar: the pot's disc 1.86 mm off | the felt's edge 301.38 mm off, all corners within the felt's reach | Sal reaches it | the arc 80.68 mm
+DARTLOST   6 THE 60 MM OUTLINE on the table of kind D (the fans laid): at rest none under the bar; the nearest Donnie's card place 4 9.92 mm off | on its way 1 under the bar: the pot's disc 1.86 mm off | the arc 80.68 mm
+DARTLOST   6 THE 60 MM OUTLINE on the bare felt: at rest none under the bar; the nearest Donnie's card place 4 9.92 mm off | on its way 1 under the bar: the pot's disc 1.86 mm off
+DARTLOST   6 AGAINST THE TRIAL'S OWN 9: lies IN new place 3 (160, 60) by 58.09 mm; new place 7 (170, 140) by 32.44 mm; the nearest new middle: place 3 (160, 60), 10.00 mm away, turn -11
+DARTLOST PLACE 7 (160, 60) today turn 165 room 3.2: KEPT as new place 3; sight turn -11
+DARTLOST   7 TODAY'S OUTLINE at today's turn on T's table: at rest none under the bar; the nearest dice.1 8.47 mm off | on its way none under the bar; the nearest the pot's disc 3.21 mm off | edge 302.67 mm
+DARTLOST   7 THE 60 MM OUTLINE at the sight turn on T's table: at rest none under the bar; the nearest dice.1 7.99 mm off | on its way none under the bar; the nearest the pot's disc 3.70 mm off | the felt's edge 295.46 mm off, all corners within the felt's reach | Sal reaches it | the arc 81.88 mm
+DARTLOST   7 THE 60 MM OUTLINE on the table of kind D (the fans laid): at rest none under the bar; the nearest dice.1 7.99 mm off | on its way none under the bar; the nearest the pot's disc 3.70 mm off | the arc Infinity mm
+DARTLOST   7 THE 60 MM OUTLINE on the bare felt: at rest none under the bar; the nearest the pot's disc 13.40 mm off | on its way none under the bar; the nearest the pot's disc 3.70 mm off
+DARTLOST   7 AGAINST THE TRIAL'S OWN 9: lies IN new place 7 (170, 140) by 34.68 mm; the nearest new middle: place 3 (160, 60), 0.00 mm away, turn -11
+DARTLOST PLACE 8 (-180, 40) today turn 0 room 8.13: LOST; sight turn 12
+DARTLOST   8 TODAY'S OUTLINE at today's turn on T's table: at rest none under the bar; the nearest ashtray 2.01 mm off | on its way none under the bar; the nearest ashtray 2.01 mm off | edge 283.47 mm
+DARTLOST   8 THE 60 MM OUTLINE at the sight turn on T's table: at rest none under the bar; the nearest ashtray 5.54 mm off | on its way 3 under the bar: IN Vince's card place 0 by 9.76 mm; IN Vince's card place 1 by 9.76 mm; IN Vince's card place 2 by 9.76 mm | the felt's edge 290.94 mm off, A CORNER OUT OF REACH | Sal reaches it | the arc 79.39 mm
+DARTLOST   8 THE 60 MM OUTLINE on the table of kind D (the fans laid): at rest none under the bar; the nearest ashtray 5.54 mm off | on its way 3 under the bar: IN Vince's card place 0 by 9.76 mm; IN Vince's card place 1 by 9.76 mm; IN Vince's card place 2 by 9.76 mm | the arc Infinity mm
+DARTLOST   8 THE 60 MM OUTLINE on the bare felt: at rest none under the bar; the nearest Vince's card place 0 10.01 mm off | on its way 3 under the bar: IN Vince's card place 0 by 9.76 mm; IN Vince's card place 1 by 9.76 mm; IN Vince's card place 2 by 9.76 mm
+DARTLOST   8 AGAINST THE TRIAL'S OWN 9: lies IN new place 6 (-210, 150) by 5.65 mm; new place 9 (-160, 70) by 47.31 mm; the nearest new middle: place 9 (-160, 70), 36.06 mm away, turn 11
+DARTLOST PLACE 9 (-350, 150) today turn 45 room 76.92: LOST; sight turn 25
+DARTLOST   9 TODAY'S OUTLINE at today's turn on T's table: at rest 3 under the bar: IN stack.Vince.1 by 46.95 mm; IN stack.Vince.0 by 14.36 mm; IN keys by 8.24 mm | on its way 3 under the bar: IN stack.Vince.1 by 106.48 mm; IN stack.Vince.0 by 49.63 mm; IN keys by 8.24 mm | edge 82.54 mm
+DARTLOST   9 THE 60 MM OUTLINE at the sight turn on T's table: at rest 3 under the bar: IN stack.Vince.1 by 50.13 mm; IN keys by 18.45 mm; IN stack.Vince.0 by 16.81 mm | on its way 3 under the bar: IN stack.Vince.1 by 91.08 mm; IN stack.Vince.0 by 43.32 mm; IN keys by 18.45 mm | the felt's edge 98.30 mm off, all corners within the felt's reach | Sal reaches it | the arc Infinity mm
+DARTLOST   9 THE 60 MM OUTLINE on the table of kind D (the fans laid): at rest 3 under the bar: IN stack.Vince.1 by 50.13 mm; IN keys by 18.45 mm; IN stack.Vince.0 by 16.81 mm | on its way 3 under the bar: IN stack.Vince.1 by 91.08 mm; IN stack.Vince.0 by 43.32 mm; IN keys by 18.45 mm | the arc Infinity mm
+DARTLOST   9 THE 60 MM OUTLINE on the bare felt: at rest none under the bar; the nearest Vince's card place 0 118.26 mm off | on its way none under the bar; the nearest Vince's card place 0 51.12 mm off
+DARTLOST   9 AGAINST THE TRIAL'S OWN 9: lies IN new place 4 (-370, 160) by 40.06 mm; the nearest new middle: place 4 (-370, 160), 22.36 mm away, turn 27
+DARTLOST PLACE 10 (360, 150) today turn 135 room 72.9: LOST; sight turn -26
+DARTLOST   10 TODAY'S OUTLINE at today's turn on T's table: at rest 2 under the bar: IN whiskey_bottle by 59.63 mm; IN stack.Donnie.1 by 58.07 mm | on its way 3 under the bar: IN stack.Donnie.1 by 62.74 mm; IN whiskey_bottle by 59.63 mm; IN stack.Donnie.0 by 46.49 mm | edge 72.91 mm
+DARTLOST   10 THE 60 MM OUTLINE at the sight turn on T's table: at rest 3 under the bar: IN whiskey_bottle by 58.74 mm; IN stack.Donnie.1 by 57.27 mm; IN stack.Donnie.0 by 3.64 mm | on its way 3 under the bar: IN whiskey_bottle by 58.74 mm; IN stack.Donnie.0 by 58.05 mm; IN stack.Donnie.1 by 57.27 mm | the felt's edge 87.49 mm off, all corners within the felt's reach | Sal reaches it | the arc Infinity mm
+DARTLOST   10 THE 60 MM OUTLINE on the table of kind D (the fans laid): at rest 3 under the bar: IN whiskey_bottle by 58.74 mm; IN stack.Donnie.1 by 57.27 mm; IN stack.Donnie.0 by 3.64 mm | on its way 3 under the bar: IN whiskey_bottle by 58.74 mm; IN stack.Donnie.0 by 58.05 mm; IN stack.Donnie.1 by 57.27 mm | the arc Infinity mm
+DARTLOST   10 THE 60 MM OUTLINE on the bare felt: at rest none under the bar; the nearest Donnie's card place 4 113.17 mm off | on its way none under the bar; the nearest Donnie's card place 4 53.56 mm off
+DARTLOST   10 AGAINST THE TRIAL'S OWN 9: lies IN new place 5 (370, 160) by 47.77 mm; the nearest new middle: place 5 (370, 160), 14.14 mm away, turn -27
+DARTLOST PLACE 11 (-210, 150) today turn 45 room 46.39: KEPT as new place 6; sight turn 16
+DARTLOST   11 TODAY'S OUTLINE at today's turn on T's table: at rest 1 under the bar: IN ashtray by 76.71 mm | on its way 2 under the bar: IN ashtray by 76.71 mm; IN roll.Vince.0 by 5.36 mm | edge 214.75 mm
+DARTLOST   11 THE 60 MM OUTLINE at the sight turn on T's table: at rest 1 under the bar: IN ashtray by 52.97 mm | on its way 2 under the bar: IN ashtray by 61.22 mm; IN roll.Vince.0 by 10.11 mm | the felt's edge 202.24 mm off, all corners within the felt's reach | Sal reaches it | the arc Infinity mm
+DARTLOST   11 THE 60 MM OUTLINE on the table of kind D (the fans laid): at rest 1 under the bar: IN ashtray by 52.97 mm | on its way 2 under the bar: IN ashtray by 61.22 mm; IN roll.Vince.0 by 10.11 mm | the arc Infinity mm
+DARTLOST   11 THE 60 MM OUTLINE on the bare felt: at rest none under the bar; the nearest the left hand at rest 75.05 mm off | on its way none under the bar; the nearest Vince's card place 0 41.91 mm off
+DARTLOST   11 AGAINST THE TRIAL'S OWN 9: in none; the nearest outline new place 9 4.13 mm off; the nearest new middle: place 6 (-210, 150), 0.00 mm away, turn 16
+DARTLOST PLACE 12 (220, 140) today turn 120 room 31.79: LOST; sight turn -16
+DARTLOST   12 TODAY'S OUTLINE at today's turn on T's table: at rest none under the bar; the nearest dice.1 5.79 mm off | on its way none under the bar; the nearest dice.1 5.00 mm off | edge 196.88 mm
+DARTLOST   12 THE 60 MM OUTLINE at the sight turn on T's table: at rest none under the bar; the nearest stack.Donnie.0 41.89 mm off | on its way none under the bar; the nearest Donnie's card place 4 14.10 mm off | the felt's edge 202.11 mm off, all corners within the felt's reach | Sal reaches it | the arc 91.45 mm
+DARTLOST   12 THE 60 MM OUTLINE on the table of kind D (the fans laid): at rest none under the bar; the nearest stack.Donnie.0 41.89 mm off | on its way none under the bar; the nearest Donnie's card place 4 14.10 mm off | the arc Infinity mm
+DARTLOST   12 THE 60 MM OUTLINE on the bare felt: at rest none under the bar; the nearest Donnie's card place 4 83.69 mm off | on its way none under the bar; the nearest Donnie's card place 4 14.10 mm off
+DARTLOST   12 AGAINST THE TRIAL'S OWN 9: lies IN new place 1 (220, 150) by 57.24 mm; new place 2 (250, 150) by 30.80 mm; new place 7 (170, 140) by 14.90 mm; new place 8 (280, 160) by 2.80 mm; the nearest new middle: place 1 (220, 150), 10.00 mm away, turn -16
+DARTLOST PLACE 13 (-420, 50) today turn 120 room 17.33: LOST; sight turn 26
+DARTLOST   13 TODAY'S OUTLINE at today's turn on T's table: at rest 2 under the bar: IN stack.Vince.0 by 83.56 mm; IN stack.Vince.1 by 36.41 mm | on its way 2 under the bar: IN stack.Vince.0 by 109.91 mm; IN stack.Vince.1 by 36.41 mm | edge 19.44 mm
+DARTLOST   13 THE 60 MM OUTLINE at the sight turn on T's table: at rest 2 under the bar: IN stack.Vince.0 by 57.43 mm; IN stack.Vince.1 by 20.73 mm | on its way 3 under the bar: IN stack.Vince.0 by 93.58 mm; IN stack.Vince.1 by 61.57 mm; IN glass.Vince by 16.97 mm | the felt's edge 39.35 mm off, A CORNER OUT OF REACH | Sal reaches it | the arc Infinity mm
+DARTLOST   13 THE 60 MM OUTLINE on the table of kind D (the fans laid): at rest 2 under the bar: IN stack.Vince.0 by 57.43 mm; IN stack.Vince.1 by 20.73 mm | on its way 3 under the bar: IN stack.Vince.0 by 93.58 mm; IN stack.Vince.1 by 61.57 mm; IN glass.Vince by 16.97 mm | the arc Infinity mm
+DARTLOST   13 THE 60 MM OUTLINE on the bare felt: at rest none under the bar; the nearest Vince's card place 0 110.74 mm off | on its way none under the bar; the nearest Vince's card place 0 58.95 mm off
+DARTLOST   13 AGAINST THE TRIAL'S OWN 9: lies IN new place 4 (-370, 160) by 19.73 mm; the nearest new middle: place 4 (-370, 160), 120.83 mm away, turn 27
+DARTLOST PLACE 14 (420, 50) today turn 60 room 19.43: LOST; sight turn -26
+DARTLOST   14 TODAY'S OUTLINE at today's turn on T's table: at rest 2 under the bar: IN stack.Donnie.1 by 65.26 mm; IN stack.Donnie.0 by 30.95 mm | on its way 3 under the bar: IN stack.Donnie.1 by 65.26 mm; IN stack.Donnie.0 by 58.50 mm; IN roll.Donnie.0 by 28.03 mm | edge 19.44 mm
+DARTLOST   14 THE 60 MM OUTLINE at the sight turn on T's table: at rest 3 under the bar: IN stack.Donnie.1 by 65.68 mm; IN roll.Donnie.0 by 29.45 mm; IN stack.Donnie.0 by 2.91 mm | on its way 3 under the bar: IN stack.Donnie.1 by 74.52 mm; IN roll.Donnie.0 by 43.65 mm; IN stack.Donnie.0 by 40.95 mm | the felt's edge 39.35 mm off, A CORNER OUT OF REACH | Sal reaches it | the arc Infinity mm
+DARTLOST   14 THE 60 MM OUTLINE on the table of kind D (the fans laid): at rest 3 under the bar: IN stack.Donnie.1 by 65.68 mm; IN roll.Donnie.0 by 29.45 mm; IN stack.Donnie.0 by 2.91 mm | on its way 3 under the bar: IN stack.Donnie.1 by 74.52 mm; IN roll.Donnie.0 by 43.65 mm; IN stack.Donnie.0 by 40.95 mm | the arc Infinity mm
+DARTLOST   14 THE 60 MM OUTLINE on the bare felt: at rest none under the bar; the nearest Donnie's card place 4 108.66 mm off | on its way none under the bar; the nearest Donnie's card place 4 56.87 mm off
+DARTLOST   14 AGAINST THE TRIAL'S OWN 9: lies IN new place 5 (370, 160) by 19.73 mm; the nearest new middle: place 5 (370, 160), 120.83 mm away, turn -27
+DARTLOST PLACE 15 (-170, 40) today turn 0 room 16.55: LOST; sight turn 11
+DARTLOST   15 TODAY'S OUTLINE at today's turn on T's table: at rest 1 under the bar: ashtray 1.65 mm off | on its way 1 under the bar: ashtray 1.65 mm off | edge 292.24 mm
+DARTLOST   15 THE 60 MM OUTLINE at the sight turn on T's table: at rest none under the bar; the nearest ashtray 3.77 mm off | on its way 3 under the bar: Vince's card place 0 0.09 mm off; Vince's card place 1 0.09 mm off; Vince's card place 2 0.09 mm off | the felt's edge 298.54 mm off, A CORNER OUT OF REACH | Sal reaches it | the arc 79.43 mm
+DARTLOST   15 THE 60 MM OUTLINE on the table of kind D (the fans laid): at rest none under the bar; the nearest ashtray 3.77 mm off | on its way 3 under the bar: Vince's card place 0 0.09 mm off; Vince's card place 1 0.09 mm off; Vince's card place 2 0.09 mm off | the arc Infinity mm
+DARTLOST   15 THE 60 MM OUTLINE on the bare felt: at rest none under the bar; the nearest Vince's card place 0 11.58 mm off | on its way 3 under the bar: Vince's card place 0 0.09 mm off; Vince's card place 1 0.09 mm off; Vince's card place 2 0.09 mm off
+DARTLOST   15 AGAINST THE TRIAL'S OWN 9: lies IN new place 9 (-160, 70) by 55.91 mm; the nearest new middle: place 9 (-160, 70), 31.62 mm away, turn 11
+
+ ✓ |unit| tests/zz_dartlost.test.ts (1 test) 88ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  20:54:57
+   Duration  652ms (transform 310ms, setup 0ms, import 385ms, tests 88ms, environment 0ms)
+
+EXIT 0
+END 1:54:58 PM
+Headset: UNKNOWN
+after: changes 0, zz 0
+DARTLOST DONE
