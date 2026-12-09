@@ -955,11 +955,12 @@ export const LAUGH_MIX_BY_MAN: Record<ManName, { hold: Mix; pulse: Mix }> = {
       // B3163 (3) (m125 J24) lowered jawOpen 0.45 -> 0.24, mouthLowerDown 0.16 -> 0.04;
       // B3829 (2) (m260) & B4048: jawOpen 0.30, mouthLowerDownLeft/Right 0.08 / 0.08 (dafddb6a's values;
       // stays inside B797 (2) <= 0.20 bar on tests/faces.laugh-squeeze line 433).
-      jawOpen: 0.30,
-      mouthLowerDownLeft: 0.08,
-      mouthLowerDownRight: 0.08,
-      mouthUpperUpLeft: 0.12,
-      mouthUpperUpRight: 0.12,
+      // B4661 (1) / B4689 (2): A1 with mouthLowerDownLeft halved to 0.22 (rough cigar gap <= 2.17px, both mouthGap >= 0.19 IOD).
+      jawOpen: 0.22,
+      mouthLowerDownLeft: 0.22,
+      mouthLowerDownRight: 0.25,
+      mouthUpperUpLeft: 0.50,
+      mouthUpperUpRight: 0.50,
       sal_laughUpperLip: 0.35,
       eyeBlinkLeft: 0.0,
       eyeBlinkRight: 0.0,
