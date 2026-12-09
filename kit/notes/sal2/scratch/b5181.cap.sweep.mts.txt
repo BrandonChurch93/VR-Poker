@@ -1,0 +1,99 @@
+// sweep.ts (SCRATCH, B5181 (4)): the cap's px from the close eye by depth, on a copy in the browser alone.
+// The page of tests/scene.sal.cap-close.browser.test.ts (rough), its eye, its window and its rules; before each read the
+// cap's 182 points (cream, x > 0.085, z >= -0.13, on the one level that holds 182) are put at fround(fround(1.045) - mm / 1000)
+// in the loaded geometry, as scripts/lower-sal-shirt-cap.mts puts them in the file. No file is written.
+//   cd repo && DEPTHS=36,38,... npx tsx /tmp/k/close/sweep.ts
+import { spawn } from "node:child_process";
+import { createRequire } from "node:module";
+import path from "node:path";
+const ROOT = "/home/user/workspace/vr";
+const require = createRequire(path.join(ROOT, "package.json"));
+const { chromium } = require("playwright");
+const W = 768, H = 768, EYE = [0, 1.25, 0.9], AIM = [0.03, 1.16, -0.58], FOV = 30, WIN = { x0: 380, x1: 539, y0: 440, y1: 589 }, TICK = 124;
+const DEPTHS = (process.env.DEPTHS ?? "36,38,40").split(",").map(Number);
+const port = 4311;
+const base = `http://127.0.0.1:${port}/`;
+const srv = spawn("npx", ["vite", "--port", String(port), "--strictPort", "--bypass-lock"], { cwd: ROOT, stdio: "ignore", detached: true });
+const stop = () => { try { if (srv.pid) process.kill(-srv.pid); } catch { /* gone */ } };
+process.on("exit", stop);
+const browser = await chromium.launch({ headless: true, args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--enable-webgl", "--ignore-gpu-blocklist", "--disable-gpu-vsync", "--disable-frame-rate-limit", "--force-color-profile=srgb", "--force-device-scale-factor=1"] });
+for (let i = 0; i < 120; i++) { try { if ((await fetch(base)).ok) break; } catch { /* not yet */ } await new Promise((r) => setTimeout(r, 250)); }
+const context = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
+const page = await context.newPage();
+let handed = 0;
+await page.route("**/src/capture/api.ts*", async (route: any) => {
+  const got = await route.fetch(); let text: string = await got.text(); const at = "gameScene = now.scene;";
+  if (text.includes(at)) { text = text.replace(at, `${at} window.__capCloseScene = now.scene; window.__capCloseThree = THREE; window.__capCloseRenderer = renderer;`); handed++; }
+  await route.fulfill({ response: got, body: text });
+});
+await page.goto(`${base}?mode=capture&tier=rough&w=${W}&h=${H}&seed=1987&preset=night.later&line=D2.10&captions=0`, { waitUntil: "domcontentloaded" });
+await page.waitForFunction(() => Boolean((window as any).vrPoker?.ready), null, { timeout: 240_000 });
+await page.evaluate(() => (window as any).vrPoker.ready);
+console.log(`ready; handed ${handed}`);
+await page.evaluate("window.__name = (f) => f"); // tsx names functions through a helper the page does not have
+const rows = await page.evaluate(({ eye, aim, fov, w, h, win, tick, depths }: any) => {
+  const v = (window as any).vrPoker, T = (window as any).__capCloseThree, renderer = (window as any).__capCloseRenderer, s = (window as any).__capCloseScene;
+  v.setCamera(eye, aim, fov); v.still("eyes");
+  const all: any[] = []; s.scene.traverse((o: any) => { if ((o.isMesh || o.isPoints || o.isLine || o.isSprite) && o.material) all.push(o); });
+  const shirt = all.find((o) => o.isMesh && o.name === "sal_body");
+  const head = all.find((m) => { if (m.name !== "head") return false; for (let p = m.parent; p; p = p.parent) if (p.name === "sal_head_mount") return true; return false; });
+  const G = shirt.geometry, P = G.getAttribute("position"), I = G.index, N = P.count, C = G.getAttribute("color");
+  const pr = new Int32Array(N); for (let i = 0; i < N; i++) pr[i] = i;
+  const fd = (a: number): number => { while (pr[a] !== a) { pr[a] = pr[pr[a]]; a = pr[a]; } return a; };
+  const jn = (a: number, b: number) => { a = fd(a); b = fd(b); if (a !== b) pr[b] = a; };
+  const seen = new Map<string, number>();
+  for (let i = 0; i < N; i++) { const k = `${Math.round(P.getX(i) * 20000)},${Math.round(P.getY(i) * 20000)},${Math.round(P.getZ(i) * 20000)}`; const was = seen.get(k); if (was === undefined) seen.set(k, i); else jn(was, i); }
+  const faces = I ? I.count / 3 : N / 3; const corner = (t: number, k: number) => (I ? I.getX(t * 3 + k) : t * 3 + k);
+  for (let t = 0; t < faces; t++) { jn(corner(t, 0), corner(t, 1)); jn(corner(t, 0), corner(t, 2)); }
+  const order = new Map<number, number>(); const of = new Int32Array(N); const tab: any[] = [];
+  for (let i = 0; i < N; i++) { const r = fd(i); let o = order.get(r); if (o === undefined) { o = tab.length; order.set(r, o); tab.push({ n: 0, x0: 9, x1: -9, y0: 9, y1: -9, wing: false }); } of[i] = o; const q = tab[o]; q.n++; q.x0 = Math.min(q.x0, P.getX(i)); q.x1 = Math.max(q.x1, P.getX(i)); q.y0 = Math.min(q.y0, P.getY(i)); q.y1 = Math.max(q.y1, P.getY(i)); }
+  for (const q of tab) q.wing = q.n > 200 && Math.abs(q.y0 - 0.939) < 0.004 && Math.abs(q.y1 - 1.078) < 0.004 && q.x1 - q.x0 < 0.13;
+  // NOTE: the islands' boxes are those of the body as loaded (36 mm); the island of the cap (262) is no wing and no kept end at any depth here.
+  const r4 = (x: number) => +x.toFixed(4); for (const q of tab) { q.x0 = r4(q.x0); q.x1 = r4(q.x1); q.y0 = r4(q.y0); q.y1 = r4(q.y1); }
+  const capLevels = (): number[] => { const levels = new Map<string, number>(); for (let i = 0; i < N; i++) { if (P.getX(i) <= 0.085 || P.getZ(i) < -0.13) continue; if (Math.abs(C.getX(i) - 0.71) >= 0.02 || Math.abs(C.getY(i) - 0.6) >= 0.02 || Math.abs(C.getZ(i) - 0.37) >= 0.02) continue; const k = P.getY(i).toFixed(5); levels.set(k, (levels.get(k) ?? 0) + 1); } return [...levels].filter(([, c]) => c === 182).map(([k]) => +k); };
+  const lv0 = capLevels(); if (lv0.length !== 1) throw new Error("cap not told: " + JSON.stringify(lv0));
+  const capPts: number[] = []; for (let i = 0; i < N; i++) { if (P.getX(i) <= 0.085 || P.getZ(i) < -0.13) continue; if (Math.abs(C.getX(i) - 0.71) >= 0.02 || Math.abs(C.getY(i) - 0.6) >= 0.02 || Math.abs(C.getZ(i) - 0.37) >= 0.02) continue; if (P.getY(i).toFixed(5) === lv0[0].toFixed(5)) capPts.push(i); }
+  const put = (mm: number): number => { const y = Math.fround(Math.fround(1.045) - mm / 1000); for (const i of capPts) P.setY(i, y); P.needsUpdate = true; return y; };
+  const usable = (m: any, mat: any) => m.isMesh && !(mat.transparent && mat.opacity < 0.5);
+  const rt = new T.WebGLRenderTarget(w, h, { depthBuffer: true, samples: 0, minFilter: T.NearestFilter, magFilter: T.NearestFilter, generateMipmaps: false });
+  const bw = win.x1 - win.x0 + 1, bh = win.y1 - win.y0 + 1;
+  const raw = (m: any, mat: any, mode: string, extra?: any) => { const x = new T.MeshBasicMaterial({ side: mat.side, transparent: false, depthWrite: true, fog: false, toneMapped: false, color: 0xffffff, ...extra });
+    x.onBeforeCompile = (sh: any) => { sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vBind;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvBind = position;");
+      const enc = (expr: string) => `float q = floor(clamp(${expr}, 0.0, 1.0) * 65535.0 + 0.5); float hi = floor(q / 256.0); gl_FragColor = vec4(hi / 255.0, (q - hi * 256.0) / 255.0, gl_FrontFacing ? 1.0 : 0.5, 1.0);`;
+      const tail = mode === "vcol" ? "gl_FragColor = vec4(vColor.rgb, 1.0);" : mode === "flat" ? "gl_FragColor = vec4(diffuse, 1.0);" : mode === "y" ? enc("(vBind.y + 1.0) / 3.0") : enc("(vBind.x + 1.0) / 2.0");
+      sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vBind;").replace("#include <dithering_fragment>", "#include <dithering_fragment>\n" + tail); };
+    x.customProgramCacheKey = () => "capsweep" + mode + (extra && extra.vertexColors ? "v" : ""); if (!usable(m, mat)) x.visible = false; return x; };
+  const pass = (keptP: any[], fn: (m: any, mat: any) => any): Uint8Array => { for (let j = 0; j < all.length; j++) { const m = all[j], k0 = keptP[j]; m.material = Array.isArray(k0) ? k0.map((mat: any) => fn(m, mat)) : fn(m, k0); }
+    renderer.setRenderTarget(rt); renderer.autoClear = true; renderer.render(s.scene, s.camera); const buf = new Uint8Array(bw * bh * 4); renderer.readRenderTargetPixels(rt, win.x0, h - 1 - win.y1, bw, bh, buf); renderer.setRenderTarget(null);
+    const out = new Uint8Array(bw * bh * 4); for (let y = 0; y < bh; y++) out.set(buf.subarray((bh - 1 - y) * bw * 4, (bh - y) * bw * 4), y * bw * 4); return out; };
+  const black = new T.Color(0, 0, 0);
+  const box = (at: number[]) => { if (!at.length) return "none"; let x0 = 1e9, x1 = -1, y0 = 1e9, y1 = -1; for (const k of at) { const x = k % bw, y = (k - x) / bw; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } return `x ${win.x0 + x0}..${win.x0 + x1} y ${win.y0 + y0}..${win.y0 + y1}`; };
+  const read = (mm: number) => { const level = put(mm); const lv = capLevels();
+    const keptP = all.map((m) => m.material); const bgP = s.scene.background, fogP = s.scene.fog; s.scene.background = new T.Color(0, 0, 0); s.scene.fog = null;
+    const keptCol = G.getAttribute("color"); const c = new Float32Array(N * 3); for (let i = 0; i < N; i++) { const o = of[i] + 1; c[i * 3] = 10 / 255; c[i * 3 + 1] = (o >> 8) / 255; c[i * 3 + 2] = (o & 255) / 255; }
+    G.setAttribute("color", new T.BufferAttribute(c, 3));
+    const ids = pass(keptP, (m, mat) => (m === shirt ? raw(m, mat, "vcol", { vertexColors: true }) : raw(m, mat, "flat", { color: new T.Color().setRGB((m === head ? 1 : 2) / 255, 0, 0) })));
+    G.setAttribute("color", keptCol);
+    const vcol = pass(keptP, (m, mat) => (m === shirt ? raw(m, mat, "vcol", { vertexColors: true }) : raw(m, mat, "flat", { color: black })));
+    const bY = pass(keptP, (m, mat) => raw(m, mat, "y")); const bX = pass(keptP, (m, mat) => raw(m, mat, "x"));
+    all.forEach((m, j) => { m.material = keptP[j]; }); s.scene.background = bgP; s.scene.fog = fogP;
+    const cap: number[] = [], facing: number[] = []; let wing = 0; const isHead = new Uint8Array(bw * bh); let none = 0;
+    for (let i = 0; i < bw * bh; i++) { const r = ids[i * 4]; if (r === 0) none++; if (r === 1) isHead[i] = 1; if (r !== 10) continue; const q = tab[ids[i * 4 + 1] * 256 + ids[i * 4 + 2] - 1]; if (q.wing) { wing++; continue; }
+      const y = ((bY[i * 4] * 256 + bY[i * 4 + 1]) / 65535) * 3 - 1, x = ((bX[i * 4] * 256 + bX[i * 4 + 1]) / 65535) * 2 - 1;
+      const cream = Math.abs(vcol[i * 4] - 181) <= 6 && Math.abs(vcol[i * 4 + 1] - 153) <= 6 && Math.abs(vcol[i * 4 + 2] - 94) <= 6;
+      if (cream && lv.some((l) => Math.abs(y - l) < 6e-5) && x > 0.085) { cap.push(i); continue; }
+      if (q.n >= 20 && q.y0 >= 1.06 && q.y1 <= 1.078 && Math.max(-q.x0, q.x1) > 0.15) facing.push(i); }
+    const seenPx = new Uint8Array(bw * bh); const pieces: number[][] = [];
+    for (let i = 0; i < bw * bh; i++) { if (!isHead[i] || seenPx[i]) continue; const st = [i]; const pc: number[] = []; seenPx[i] = 1; while (st.length) { const k = st.pop()!; pc.push(k); const x = k % bw, y = (k - x) / bw; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= bw || yy >= bh) continue; const n = yy * bw + xx; if (isHead[n] && !seenPx[n]) { seenPx[n] = 1; st.push(n); } } } pieces.push(pc); }
+    pieces.sort((a, b) => b.length - a.length); const headPx = pieces.reduce((a, q) => a + q.length, 0);
+    return { tick: v.state().tick, mm, level: +level.toFixed(5), levelsTold: lv, cap: cap.length, capBox: box(cap), facing: facing.length, wing, head: headPx, face: pieces[0]?.length ?? 0, dark: pieces[1]?.length ?? 0, darkBox: box(pieces[1] ?? []), other: headPx - (pieces[0]?.length ?? 0) - (pieces[1]?.length ?? 0), noMesh: none };
+  };
+  const out: any[] = [];
+  for (const mm of depths) out.push(read(mm));
+  v.step(tick); v.setCamera(eye, aim, fov); v.still("eyes");
+  for (const mm of depths) out.push(read(mm));
+  return { capPts: capPts.length, lv0, rows: out };
+}, { eye: EYE, aim: AIM, fov: FOV, w: W, h: H, win: WIN, tick: TICK, depths: DEPTHS });
+console.log(`cap points ${rows.capPts}; level as loaded ${rows.lv0}`);
+for (const r of rows.rows) console.log(`tick ${r.tick} depth ${r.mm} mm (level ${r.level}; told ${JSON.stringify(r.levelsTold)}): cap ${r.cap} px (${r.capBox}); kept end ${r.facing}; wings ${r.wing}; head ${r.head}: face ${r.face}, dark ${r.dark} (${r.darkBox}), other ${r.other}; no mesh ${r.noMesh}`);
+await browser.close(); stop(); process.exit(0);

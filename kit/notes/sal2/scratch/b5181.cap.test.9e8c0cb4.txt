@@ -1,0 +1,18 @@
+TREE cf9ae73a5a8b5e612d4f71c40509de299bf50874 2 changed; START 10:39:56 AM
+B5181_CAP_CLOSE rough tick 0 (sal_body, the cap's level 1.009 m): the cap 8 px (x 457 to 458, y 507 to 513); level faces of the shirt's top 22 px; the facing's kept end 68 px (x 467 to 472, y 467 to 480); the wings 4566 px; the head 6331 px: the face's piece 6331, the dark part 0 (none), other pieces 0
+B5181_CAP_CLOSE rough tick 124 (sal_body, the cap's level 1.009 m): the cap 69 px (x 455 to 461, y 505 to 522); level faces of the shirt's top 88 px; the facing's kept end 265 px (x 449 to 474, y 469 to 485); the wings 6105 px; the head 4650 px: the face's piece 4485, the dark part 163 (x 450 to 459, y 482 to 508), other pieces 2
+B5181_CAP_CLOSE film tick 0 (sal_shirt): the cap 0 px (none); level faces of the shirt's top 0 px; the facing's kept end 0 px (none); the wings 0 px; the head 6843 px: the face's piece 6843, the dark part 0 (none), other pieces 0
+B5181_CAP_CLOSE film tick 124 (sal_shirt): the cap 0 px (none); level faces of the shirt's top 0 px; the facing's kept end 0 px (none); the wings 0 px; the head 5085 px: the face's piece 4726, the dark part 359 (x 450 to 464, y 481 to 521), other pieces 0
+     ✓ rough at rest: the cap, at most 8 px  23841ms
+     ✓ rough at rest: the facing's kept end, at most 68 px 0ms
+     × rough at tick 124: the cap, at most 8 px 1ms
+     ✓ rough at tick 124: the facing's kept end, at most 265 px 0ms
+     ✓ rough at tick 124: the head's dark part, at most 163 px 0ms
+     ✓ film at rest: level faces of the shirt's top, at most 8 px  107097ms
+     ✓ film at tick 124: level faces of the shirt's top, at most 8 px 4ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: rough at tick 124: the cap 69 px (x 455 to 461, y 505 to 522): expected 69 to be less than or equal to 8
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Duration  133.19s (transform 50ms, setup 0ms, import 360ms, tests 132.65s, environment 0ms)
+EXIT 1 10:42:10 AM

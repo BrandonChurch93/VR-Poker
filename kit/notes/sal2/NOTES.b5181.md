@@ -68,3 +68,71 @@ Limits: the draws' slopes are the parts' own places put on the picture, V1's are
 again after the pitch was set. The picture: `scratch/b5181.seat.pitches.png` (ten head cuts, not scaled, the two
 lines drawn). The lines of the draws: `scratch/b5181.r4.txt` (rough), `f4` (film), `r5` (the seat), `r6` (G5.04 by
 tick), `r7` (no line by tick).
+
+## THE NEXT CAP TRIAL (B5181 (4)): the bars first, then the depths; CLOSED UNMADE
+The bars (STATED by the lead): the cap seen at tick 124 at most 8 px on both tiers; at rest no more than 8 px; the
+facing's kept end not above 68 px at rest and 265 px at tick 124; the head's dark part not above 163 px; the same 10
+red rows and no other. If no depth meets them: closed unmade.
+
+### The bars' commit, before any build
+TEST 9e8c0cb42f87c4ec149b0859b7619a8bb9261d1f on agent/sal2-cap-close-bars (over cf9ae73a):
+tests/scene.sal.cap-close.browser.test.ts (new; listed in BROWSER_TESTS of vite.config.ts). No src line. On it
+(`bash b5181.cap.run.sh t1`, 10:39:56 to 10:42:10 AM, 133.19 s; tsc exit 0 at 10:39:48 AM): 1 failed, 6 passed of 7.
+- rough at rest: the cap 8 px, the facing's kept end 68 px.
+- rough at tick 124: the cap 69 px (RED: expected 69 to be less than or equal to 8), the kept end 265 px, the head's
+  dark part 163 px (other pieces of the head 2 px).
+- film at rest and at tick 124: 0 px, 0 px.
+The file counts in the page as the print of B5114 (4) counted and gives that print's five numbers to the px.
+My defaults in it: on film, which has no made cap, "the cap" is the px whose first surface is a level face of the
+shirt's top by cap.ts's rule for film; the kept end and the dark part have bars on rough alone. Printed with no bar:
+level faces of the shirt's top on rough 22 px at rest, 88 px at tick 124; film's head has a piece of 359 px under the
+collar at tick 124 (x 450 to 464, y 481 to 521).
+What flatters a bar: the dark part is the head's largest piece of px apart from the face's piece, and the facing's bar
+is what parts it from the face; if the bar moves the piece joins the face and counts 0. By paint (the head's px of the
+window with no-light red under 140, the print's data): 229 px at 36 mm, 221 px at 34 mm, 0 at rest; no row reads that.
+
+### The depths (no build; `bash b5181.cap.sweep.sh all 0,1,...,100`, 10:45:51 to 10:46:57 AM, on 9e8c0cb4)
+The file's page, eye, window and rules; before each read the cap's 182 points are put at the depth in the loaded
+geometry, as scripts/lower-sal-shirt-cap.mts puts them in the file (those points' height alone). No file is written.
+At 34 mm and 36 mm the copy gives the built files' own numbers (80 / 153 and 69 / 163; 8, 68, 265).
+
+| depth mm | rest: cap | tick 124: cap | tick 124: the head's dark part | other head pieces |
+|---|---|---|---|---|
+| 0 | 0 | 198 | 142 | 2 |
+| 10 | 5 | 189 | 91 | 34 |
+| 20 | 13 | 140 | 86 | 46 |
+| 30 | 12 | 97 | 137 | 12 |
+| 34 | 8 | 80 | 153 | 4 |
+| 36 (as it stands) | 8 | 69 | 163 | 2 |
+| 38 | 6 | 56 | 172 | 2 |
+| 40 | 5 | 46 | 180 | 2 |
+| 44 | 3 | 29 | 194 | 4 |
+| 48 | 1 | 16 | 204 | 7 |
+| 50 | 0 | 10 | 215 | 2 |
+| 51 | 0 | 8 | 217 | 2 |
+| 52 | 0 | 7 | 218 | 2 |
+| 54 | 0 | 4 | 221 | 2 |
+| 56 to 100 | 0 | 0 | 225 | 2 |
+
+- The facing's kept end is 68 px at rest and 265 px at tick 124 at every depth from 0 to 100 mm.
+- The cap at tick 124 is at most 8 px from 51 mm down, and at no depth above it. (At 4 mm the count is 0 because the
+  cap cannot be told there: its level holds the shirt's 29 other cream points, the level cap.ts calls taken; 4 mm is
+  no depth, and the file's own row "the cap is told" would be red on it.)
+- The head's dark part is at most 163 px from 0 to 36 mm, and at no depth below 36 mm.
+- NO DEPTH FROM 0 TO 100 MM MEETS THE FIVE BARS. By the lead's rule the trial is CLOSED UNMADE: no body is built, no
+  MEND is made, rough.cap.json stays at 36 mm.
+- Why, by the numbers: what the cap gives up the head's dark part takes. Cap and dark part together at tick 124:
+  232 px at 36 mm, 225 px at 51 mm, 225 px from 56 mm. The opening between the collar's wing and the coat shows the
+  cap or the head behind it; the depth alone does not close it.
+- Not read at any depth over 40 mm: the points through the jacket (tests/scene.sal.rough-cull.test.ts), the rays of
+  the cap's own row, the other sal files: UNKNOWN, and not needed for the closing.
+
+## NOT MET (the cap, by name, as of 10:47 AM)
+- The cap seen from the close eye: 69 px at tick 124, 8 px at rest (36 mm). The row that reads it is red on
+  9e8c0cb4, a branch of mine, named to no one.
+- The facing's kept end: 68 px at rest, 265 px at tick 124, at every depth.
+- The head's dark part: 163 px at tick 124 at 36 mm (229 px by paint).
+- The lines of NOTES.b5114.md (the sheet's limits; the before run on eight files only).
+- Film (B5216 (2), a find by its numbers; what it is: UNKNOWN): at tick 124 from the close eye film's head has a
+  piece of 359 px under the collar, x 450 to 464, y 481 to 521 of the 768 still, parted from the face's piece
+  (4,726 px); 0 px at rest. One print by parts after the cap trial, no build.

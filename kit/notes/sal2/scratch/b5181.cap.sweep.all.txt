@@ -1,0 +1,206 @@
+TREE 9e8c0cb42f87c4ec149b0859b7619a8bb9261d1f 0 changed; START 10:45:51 AM
+ready; handed 1
+cap points 182; level as loaded 1.009
+tick 0 depth 0 mm (level 1.045; told [1.045]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 1 mm (level 1.044; told [1.044]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 2 mm (level 1.043; told [1.043]): cap 1 px (x 462..462 y 494..494); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 3 mm (level 1.042; told [1.042]): cap 1 px (x 462..462 y 495..495); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 4 mm (level 1.041; told []): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 5 mm (level 1.04; told [1.04]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 6 mm (level 1.039; told [1.039]): cap 1 px (x 461..461 y 497..497); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 7 mm (level 1.038; told [1.038]): cap 2 px (x 461..461 y 497..498); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 8 mm (level 1.037; told [1.037]): cap 3 px (x 461..461 y 497..499); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 9 mm (level 1.036; told [1.036]): cap 4 px (x 461..462 y 497..500); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 10 mm (level 1.035; told [1.035]): cap 5 px (x 461..462 y 497..501); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 11 mm (level 1.034; told [1.034]): cap 5 px (x 460..461 y 498..501); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 12 mm (level 1.033; told [1.033]): cap 6 px (x 460..461 y 499..502); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 13 mm (level 1.032; told [1.032]): cap 6 px (x 460..461 y 500..503); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 14 mm (level 1.031; told [1.031]): cap 7 px (x 460..461 y 501..504); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 15 mm (level 1.03; told [1.03]): cap 8 px (x 459..461 y 501..504); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 16 mm (level 1.029; told [1.029]): cap 10 px (x 459..461 y 501..505); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 17 mm (level 1.028; told [1.028]): cap 11 px (x 459..461 y 501..506); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 18 mm (level 1.027; told [1.027]): cap 12 px (x 459..461 y 501..507); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 19 mm (level 1.026; told [1.026]): cap 13 px (x 458..461 y 501..507); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 20 mm (level 1.025; told [1.025]): cap 13 px (x 458..460 y 502..508); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 21 mm (level 1.024; told [1.024]): cap 13 px (x 458..460 y 503..509); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 22 mm (level 1.023; told [1.023]): cap 14 px (x 458..460 y 503..509); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 23 mm (level 1.022; told [1.022]): cap 14 px (x 458..460 y 504..510); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 24 mm (level 1.021; told [1.021]): cap 15 px (x 457..460 y 504..511); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 25 mm (level 1.02; told [1.02]): cap 14 px (x 457..460 y 504..511); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 26 mm (level 1.019; told [1.019]): cap 14 px (x 457..460 y 504..512); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 27 mm (level 1.018; told [1.018]): cap 14 px (x 457..459 y 504..513); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 28 mm (level 1.017; told [1.017]): cap 14 px (x 457..459 y 504..513); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 29 mm (level 1.016; told [1.016]): cap 13 px (x 457..459 y 505..513); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 30 mm (level 1.015; told [1.015]): cap 12 px (x 457..459 y 506..513); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 31 mm (level 1.014; told [1.014]): cap 11 px (x 457..459 y 507..513); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 32 mm (level 1.013; told [1.013]): cap 10 px (x 457..459 y 507..513); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 33 mm (level 1.012; told [1.012]): cap 9 px (x 457..459 y 507..513); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 34 mm (level 1.011; told [1.011]): cap 8 px (x 457..458 y 507..513); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 35 mm (level 1.01; told [1.01]): cap 8 px (x 457..458 y 507..513); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 36 mm (level 1.009; told [1.009]): cap 8 px (x 457..458 y 507..513); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 37 mm (level 1.008; told [1.008]): cap 7 px (x 457..458 y 508..513); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 38 mm (level 1.007; told [1.007]): cap 6 px (x 457..458 y 509..513); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 39 mm (level 1.006; told [1.006]): cap 6 px (x 457..458 y 509..513); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 40 mm (level 1.005; told [1.005]): cap 5 px (x 457..458 y 510..513); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 41 mm (level 1.004; told [1.004]): cap 4 px (x 457..458 y 511..513); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 42 mm (level 1.003; told [1.003]): cap 3 px (x 457..457 y 511..513); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 43 mm (level 1.002; told [1.002]): cap 3 px (x 457..457 y 511..513); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 44 mm (level 1.001; told [1.001]): cap 3 px (x 457..457 y 511..513); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 45 mm (level 1; told [1]): cap 3 px (x 457..457 y 511..513); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 46 mm (level 0.999; told [0.999]): cap 3 px (x 457..457 y 511..513); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 47 mm (level 0.998; told [0.998]): cap 2 px (x 457..457 y 512..513); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 48 mm (level 0.997; told [0.997]): cap 1 px (x 457..457 y 513..513); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 49 mm (level 0.996; told [0.996]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 50 mm (level 0.995; told [0.995]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 51 mm (level 0.994; told [0.994]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 52 mm (level 0.993; told [0.993]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 53 mm (level 0.992; told [0.992]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 54 mm (level 0.991; told [0.991]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 55 mm (level 0.99; told [0.99]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 56 mm (level 0.989; told [0.989]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 57 mm (level 0.988; told [0.988]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 58 mm (level 0.987; told [0.987]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 59 mm (level 0.986; told [0.986]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 60 mm (level 0.985; told [0.985]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 61 mm (level 0.984; told [0.984]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 62 mm (level 0.983; told [0.983]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 63 mm (level 0.982; told [0.982]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 64 mm (level 0.981; told [0.981]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 65 mm (level 0.98; told [0.98]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 66 mm (level 0.979; told [0.979]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 67 mm (level 0.978; told [0.978]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 68 mm (level 0.977; told [0.977]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 69 mm (level 0.976; told [0.976]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 70 mm (level 0.975; told [0.975]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 71 mm (level 0.974; told [0.974]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 72 mm (level 0.973; told [0.973]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 73 mm (level 0.972; told [0.972]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 74 mm (level 0.971; told [0.971]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 75 mm (level 0.97; told [0.97]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 76 mm (level 0.969; told [0.969]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 77 mm (level 0.968; told [0.968]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 78 mm (level 0.967; told [0.967]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 79 mm (level 0.966; told [0.966]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 80 mm (level 0.965; told [0.965]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 81 mm (level 0.964; told [0.964]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 82 mm (level 0.963; told [0.963]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 83 mm (level 0.962; told [0.962]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 84 mm (level 0.961; told [0.961]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 85 mm (level 0.96; told [0.96]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 86 mm (level 0.959; told [0.959]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 87 mm (level 0.958; told [0.958]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 88 mm (level 0.957; told [0.957]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 89 mm (level 0.956; told [0.956]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 90 mm (level 0.955; told [0.955]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 91 mm (level 0.954; told [0.954]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 92 mm (level 0.953; told [0.953]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 93 mm (level 0.952; told [0.952]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 94 mm (level 0.951; told [0.951]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 95 mm (level 0.95; told [0.95]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 96 mm (level 0.949; told [0.949]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 97 mm (level 0.948; told [0.948]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 98 mm (level 0.947; told [0.947]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 99 mm (level 0.946; told [0.946]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 0 depth 100 mm (level 0.945; told [0.945]): cap 0 px (none); kept end 68; wings 4566; head 6331: face 6331, dark 0 (none), other 0; no mesh 0
+tick 124 depth 0 mm (level 1.045; told [1.045]): cap 198 px (x 450..463 y 453..497); kept end 265; wings 6105; head 4629: face 4485, dark 142 (x 452..460 y 492..522), other 2; no mesh 0
+tick 124 depth 1 mm (level 1.044; told [1.044]): cap 201 px (x 450..462 y 453..497); kept end 265; wings 6105; head 4625: face 4485, dark 137 (x 452..460 y 493..522), other 3; no mesh 0
+tick 124 depth 2 mm (level 1.043; told [1.043]): cap 202 px (x 450..462 y 453..498); kept end 265; wings 6105; head 4621: face 4485, dark 132 (x 452..460 y 494..522), other 4; no mesh 0
+tick 124 depth 3 mm (level 1.042; told [1.042]): cap 203 px (x 451..462 y 453..499); kept end 265; wings 6105; head 4617: face 4485, dark 126 (x 452..460 y 495..522), other 6; no mesh 0
+tick 124 depth 4 mm (level 1.041; told []): cap 0 px (none); kept end 265; wings 6105; head 4614: face 4485, dark 121 (x 452..460 y 495..522), other 8; no mesh 0
+tick 124 depth 5 mm (level 1.04; told [1.04]): cap 205 px (x 451..463 y 453..501); kept end 265; wings 6105; head 4611: face 4485, dark 114 (x 453..460 y 497..522), other 12; no mesh 0
+tick 124 depth 6 mm (level 1.039; told [1.039]): cap 203 px (x 451..462 y 454..501); kept end 265; wings 6105; head 4610: face 4485, dark 111 (x 453..460 y 497..522), other 14; no mesh 0
+tick 124 depth 7 mm (level 1.038; told [1.038]): cap 202 px (x 451..462 y 454..502); kept end 265; wings 6105; head 4608: face 4485, dark 105 (x 453..460 y 498..522), other 18; no mesh 0
+tick 124 depth 8 mm (level 1.037; told [1.037]): cap 197 px (x 451..462 y 454..503); kept end 265; wings 6105; head 4609: face 4485, dark 101 (x 453..460 y 499..522), other 23; no mesh 0
+tick 124 depth 9 mm (level 1.036; told [1.036]): cap 193 px (x 451..462 y 454..504); kept end 265; wings 6105; head 4610: face 4485, dark 97 (x 453..460 y 500..522), other 28; no mesh 0
+tick 124 depth 10 mm (level 1.035; told [1.035]): cap 189 px (x 451..462 y 454..505); kept end 265; wings 6105; head 4610: face 4485, dark 91 (x 453..460 y 501..522), other 34; no mesh 0
+tick 124 depth 11 mm (level 1.034; told [1.034]): cap 187 px (x 452..462 y 454..506); kept end 265; wings 6105; head 4611: face 4485, dark 85 (x 453..460 y 501..522), other 41; no mesh 0
+tick 124 depth 12 mm (level 1.033; told [1.033]): cap 181 px (x 452..462 y 454..506); kept end 265; wings 6105; head 4612: face 4485, dark 80 (x 454..460 y 503..522), other 47; no mesh 0
+tick 124 depth 13 mm (level 1.032; told [1.032]): cap 176 px (x 452..462 y 455..506); kept end 265; wings 6105; head 4613: face 4485, dark 76 (x 454..460 y 503..522), other 52; no mesh 0
+tick 124 depth 14 mm (level 1.031; told [1.031]): cap 171 px (x 452..462 y 455..507); kept end 265; wings 6105; head 4614: face 4485, dark 71 (x 454..460 y 504..522), other 58; no mesh 0
+tick 124 depth 15 mm (level 1.03; told [1.03]): cap 167 px (x 452..462 y 456..509); kept end 265; wings 6105; head 4614: face 4485, dark 66 (x 454..460 y 505..522), other 63; no mesh 0
+tick 124 depth 16 mm (level 1.029; told [1.029]): cap 161 px (x 452..462 y 456..510); kept end 265; wings 6105; head 4613: face 4485, dark 66 (x 450..457 y 482..494), other 62; no mesh 0
+tick 124 depth 17 mm (level 1.028; told [1.028]): cap 157 px (x 452..462 y 456..509); kept end 265; wings 6105; head 4615: face 4485, dark 72 (x 450..457 y 482..495), other 58; no mesh 0
+tick 124 depth 18 mm (level 1.027; told [1.027]): cap 150 px (x 452..462 y 456..510); kept end 265; wings 6105; head 4616: face 4485, dark 77 (x 450..457 y 482..496), other 54; no mesh 0
+tick 124 depth 19 mm (level 1.026; told [1.026]): cap 145 px (x 452..462 y 456..511); kept end 265; wings 6105; head 4617: face 4485, dark 82 (x 450..457 y 482..496), other 50; no mesh 0
+tick 124 depth 20 mm (level 1.025; told [1.025]): cap 140 px (x 452..462 y 456..511); kept end 265; wings 6105; head 4617: face 4485, dark 86 (x 450..457 y 482..496), other 46; no mesh 0
+tick 124 depth 21 mm (level 1.024; told [1.024]): cap 137 px (x 452..462 y 456..512); kept end 265; wings 6105; head 4618: face 4485, dark 91 (x 450..457 y 482..497), other 42; no mesh 0
+tick 124 depth 22 mm (level 1.023; told [1.023]): cap 132 px (x 452..462 y 457..513); kept end 265; wings 6105; head 4620: face 4485, dark 97 (x 450..458 y 482..498), other 38; no mesh 0
+tick 124 depth 23 mm (level 1.022; told [1.022]): cap 128 px (x 453..462 y 489..514); kept end 265; wings 6105; head 4622: face 4485, dark 102 (x 450..458 y 482..499), other 35; no mesh 0
+tick 124 depth 24 mm (level 1.021; told [1.021]): cap 122 px (x 453..462 y 490..515); kept end 265; wings 6105; head 4625: face 4485, dark 108 (x 450..458 y 482..500), other 32; no mesh 0
+tick 124 depth 25 mm (level 1.02; told [1.02]): cap 119 px (x 453..462 y 495..516); kept end 265; wings 6105; head 4627: face 4485, dark 113 (x 450..458 y 482..501), other 29; no mesh 0
+tick 124 depth 26 mm (level 1.019; told [1.019]): cap 114 px (x 454..462 y 496..516); kept end 265; wings 6105; head 4629: face 4485, dark 119 (x 450..458 y 482..502), other 25; no mesh 0
+tick 124 depth 27 mm (level 1.018; told [1.018]): cap 111 px (x 454..462 y 497..517); kept end 265; wings 6105; head 4630: face 4485, dark 123 (x 450..458 y 482..502), other 22; no mesh 0
+tick 124 depth 28 mm (level 1.017; told [1.017]): cap 107 px (x 454..462 y 498..518); kept end 265; wings 6105; head 4631: face 4485, dark 128 (x 450..458 y 482..502), other 18; no mesh 0
+tick 124 depth 29 mm (level 1.016; told [1.016]): cap 104 px (x 454..461 y 499..518); kept end 265; wings 6105; head 4631: face 4485, dark 132 (x 450..458 y 482..503), other 14; no mesh 0
+tick 124 depth 30 mm (level 1.015; told [1.015]): cap 97 px (x 454..461 y 500..519); kept end 265; wings 6105; head 4634: face 4485, dark 137 (x 450..458 y 482..504), other 12; no mesh 0
+tick 124 depth 31 mm (level 1.014; told [1.014]): cap 95 px (x 454..461 y 500..520); kept end 265; wings 6105; head 4634: face 4485, dark 141 (x 450..458 y 482..505), other 8; no mesh 0
+tick 124 depth 32 mm (level 1.013; told [1.013]): cap 89 px (x 455..461 y 501..520); kept end 265; wings 6105; head 4637: face 4485, dark 146 (x 450..458 y 482..506), other 6; no mesh 0
+tick 124 depth 33 mm (level 1.012; told [1.012]): cap 84 px (x 455..461 y 502..521); kept end 265; wings 6105; head 4640: face 4485, dark 150 (x 450..458 y 482..506), other 5; no mesh 0
+tick 124 depth 34 mm (level 1.011; told [1.011]): cap 80 px (x 455..461 y 503..522); kept end 265; wings 6105; head 4642: face 4485, dark 153 (x 450..458 y 482..506), other 4; no mesh 0
+tick 124 depth 35 mm (level 1.01; told [1.01]): cap 74 px (x 455..461 y 504..522); kept end 265; wings 6105; head 4646: face 4485, dark 159 (x 450..459 y 482..507), other 2; no mesh 0
+tick 124 depth 36 mm (level 1.009; told [1.009]): cap 69 px (x 455..461 y 505..522); kept end 265; wings 6105; head 4650: face 4485, dark 163 (x 450..459 y 482..508), other 2; no mesh 0
+tick 124 depth 37 mm (level 1.008; told [1.008]): cap 63 px (x 455..461 y 506..522); kept end 265; wings 6105; head 4654: face 4485, dark 167 (x 450..459 y 482..509), other 2; no mesh 0
+tick 124 depth 38 mm (level 1.007; told [1.007]): cap 56 px (x 456..460 y 507..522); kept end 265; wings 6105; head 4659: face 4485, dark 172 (x 450..459 y 482..510), other 2; no mesh 0
+tick 124 depth 39 mm (level 1.006; told [1.006]): cap 51 px (x 456..460 y 508..522); kept end 265; wings 6105; head 4663: face 4485, dark 176 (x 450..459 y 482..510), other 2; no mesh 0
+tick 124 depth 40 mm (level 1.005; told [1.005]): cap 46 px (x 456..460 y 509..522); kept end 265; wings 6105; head 4667: face 4485, dark 180 (x 450..459 y 482..511), other 2; no mesh 0
+tick 124 depth 41 mm (level 1.004; told [1.004]): cap 42 px (x 456..460 y 510..522); kept end 265; wings 6105; head 4670: face 4485, dark 183 (x 450..459 y 482..511), other 2; no mesh 0
+tick 124 depth 42 mm (level 1.003; told [1.003]): cap 39 px (x 456..460 y 510..522); kept end 265; wings 6105; head 4673: face 4485, dark 186 (x 450..459 y 482..512), other 2; no mesh 0
+tick 124 depth 43 mm (level 1.002; told [1.002]): cap 33 px (x 456..460 y 511..522); kept end 265; wings 6105; head 4679: face 4485, dark 190 (x 450..459 y 482..513), other 4; no mesh 0
+tick 124 depth 44 mm (level 1.001; told [1.001]): cap 29 px (x 457..460 y 512..522); kept end 265; wings 6105; head 4683: face 4485, dark 194 (x 450..459 y 482..514), other 4; no mesh 0
+tick 124 depth 45 mm (level 1; told [1]): cap 26 px (x 457..460 y 513..522); kept end 265; wings 6105; head 4686: face 4485, dark 196 (x 450..459 y 482..514), other 5; no mesh 0
+tick 124 depth 46 mm (level 0.999; told [0.999]): cap 22 px (x 457..460 y 514..522); kept end 265; wings 6105; head 4690: face 4485, dark 199 (x 450..459 y 482..515), other 6; no mesh 0
+tick 124 depth 47 mm (level 0.998; told [0.998]): cap 19 px (x 457..459 y 515..522); kept end 265; wings 6105; head 4693: face 4485, dark 201 (x 450..459 y 482..515), other 7; no mesh 0
+tick 124 depth 48 mm (level 0.997; told [0.997]): cap 16 px (x 457..459 y 516..522); kept end 265; wings 6105; head 4696: face 4485, dark 204 (x 450..459 y 482..516), other 7; no mesh 0
+tick 124 depth 49 mm (level 0.996; told [0.996]): cap 13 px (x 457..459 y 517..522); kept end 265; wings 6105; head 4699: face 4485, dark 212 (x 450..460 y 482..520), other 2; no mesh 0
+tick 124 depth 50 mm (level 0.995; told [0.995]): cap 10 px (x 458..459 y 518..522); kept end 265; wings 6105; head 4702: face 4485, dark 215 (x 450..460 y 482..520), other 2; no mesh 0
+tick 124 depth 51 mm (level 0.994; told [0.994]): cap 8 px (x 458..459 y 519..522); kept end 265; wings 6105; head 4704: face 4485, dark 217 (x 450..460 y 482..520), other 2; no mesh 0
+tick 124 depth 52 mm (level 0.993; told [0.993]): cap 7 px (x 458..459 y 519..522); kept end 265; wings 6105; head 4705: face 4485, dark 218 (x 450..460 y 482..520), other 2; no mesh 0
+tick 124 depth 53 mm (level 0.992; told [0.992]): cap 6 px (x 458..459 y 520..522); kept end 265; wings 6105; head 4706: face 4485, dark 219 (x 450..460 y 482..520), other 2; no mesh 0
+tick 124 depth 54 mm (level 0.991; told [0.991]): cap 4 px (x 458..459 y 521..522); kept end 265; wings 6105; head 4708: face 4485, dark 221 (x 450..460 y 482..520), other 2; no mesh 0
+tick 124 depth 55 mm (level 0.99; told [0.99]): cap 2 px (x 458..459 y 522..522); kept end 265; wings 6105; head 4710: face 4485, dark 223 (x 450..460 y 482..521), other 2; no mesh 0
+tick 124 depth 56 mm (level 0.989; told [0.989]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+tick 124 depth 57 mm (level 0.988; told [0.988]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+tick 124 depth 58 mm (level 0.987; told [0.987]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+tick 124 depth 59 mm (level 0.986; told [0.986]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+tick 124 depth 60 mm (level 0.985; told [0.985]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+tick 124 depth 61 mm (level 0.984; told [0.984]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+tick 124 depth 62 mm (level 0.983; told [0.983]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+tick 124 depth 63 mm (level 0.982; told [0.982]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+tick 124 depth 64 mm (level 0.981; told [0.981]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+tick 124 depth 65 mm (level 0.98; told [0.98]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+tick 124 depth 66 mm (level 0.979; told [0.979]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+tick 124 depth 67 mm (level 0.978; told [0.978]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+tick 124 depth 68 mm (level 0.977; told [0.977]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+tick 124 depth 69 mm (level 0.976; told [0.976]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+tick 124 depth 70 mm (level 0.975; told [0.975]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+tick 124 depth 71 mm (level 0.974; told [0.974]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+tick 124 depth 72 mm (level 0.973; told [0.973]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+tick 124 depth 73 mm (level 0.972; told [0.972]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+tick 124 depth 74 mm (level 0.971; told [0.971]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+tick 124 depth 75 mm (level 0.97; told [0.97]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+tick 124 depth 76 mm (level 0.969; told [0.969]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+tick 124 depth 77 mm (level 0.968; told [0.968]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+tick 124 depth 78 mm (level 0.967; told [0.967]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+tick 124 depth 79 mm (level 0.966; told [0.966]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+tick 124 depth 80 mm (level 0.965; told [0.965]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+tick 124 depth 81 mm (level 0.964; told [0.964]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+tick 124 depth 82 mm (level 0.963; told [0.963]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+tick 124 depth 83 mm (level 0.962; told [0.962]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+tick 124 depth 84 mm (level 0.961; told [0.961]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+tick 124 depth 85 mm (level 0.96; told [0.96]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+tick 124 depth 86 mm (level 0.959; told [0.959]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+tick 124 depth 87 mm (level 0.958; told [0.958]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+tick 124 depth 88 mm (level 0.957; told [0.957]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+tick 124 depth 89 mm (level 0.956; told [0.956]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+tick 124 depth 90 mm (level 0.955; told [0.955]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+tick 124 depth 91 mm (level 0.954; told [0.954]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+tick 124 depth 92 mm (level 0.953; told [0.953]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+tick 124 depth 93 mm (level 0.952; told [0.952]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+tick 124 depth 94 mm (level 0.951; told [0.951]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+tick 124 depth 95 mm (level 0.95; told [0.95]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+tick 124 depth 96 mm (level 0.949; told [0.949]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+tick 124 depth 97 mm (level 0.948; told [0.948]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+tick 124 depth 98 mm (level 0.947; told [0.947]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+tick 124 depth 99 mm (level 0.946; told [0.946]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+tick 124 depth 100 mm (level 0.945; told [0.945]): cap 0 px (none); kept end 265; wings 6105; head 4712: face 4485, dark 225 (x 450..460 y 482..522), other 2; no mesh 0
+EXIT 0 10:46:57 AM
