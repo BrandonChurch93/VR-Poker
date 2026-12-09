@@ -28,18 +28,19 @@
 //   run    (y_j - the wings' topmost px row on that side) / W2: at least 0.53 left, 0.46 right (the lower of the
 //          two readers' reads of the copy, both in x1's W: x1 0.545 / 0.475; w1 0.45 / 0.39 of his W 233 = 0.530 /
 //          0.459 of x1's 198)
-//   width  the wing's px on the row half way between its top and y_j, on that side / W2: at least 0.177 (x1: the
-//          copy 0.177 left, 0.192 right; the strips of m354 0.06 to 0.09)
+//   width  the wing's px on the row half way between its top and y_j, on that side / W2: from 0.16 to 0.21 each
+//          side (B4691; x1: the copy 0.177 left, 0.192 right; the strips of m354 0.06 to 0.09)
 //   gap    px that are neither head nor wing, in a run of 6 px or fewer on one px row with the head at one end and
 //          a wing at the other, rows from the wings' top to y_j, the middle 0.16 W2 left out: 0 px (the copy: none)
 //   step   the wing's edge against the face, the topmost wing px of each column from the top tip inward (x1's rule
 //          S; the first 3 columns at the tip and all within 0.10 W2 of the middle left out): a step is a jump 2 px
 //          or more off the median of the 5 jumps on each side; its size is what it stands off that median: at most
-//          5 px and at most 0.025 W2 (the copy: 5 px = 0.025 of its W)
+//          0.025 W2 (B4691; the copy: 5 px = 0.025 of its W)
 //   pale   px of the shirt's cloth that is no wing (rough: the body mesh's cream points) within 6 px of the head,
 //          rows to y_j, the middle 0.16 W2 left out: 0 px (the readers' small white square beside the cheek)
 // The sixth bar of B4614, the dark px at the wings' fold, is tests/scene.sal.collar-fold-dark.browser.test.ts.
-// These numbers are defaults named to the lead; each bar is his.
+// The width, the gap, the step and the pale bar are the lead's by B4691 (the builder's defaults of 10:47 PM, the
+// width with his cap); the run over the jaw line is a default named to him at 10:58 PM and not yet ruled.
 //
 // A depth picture made in Node is not the page's still: no light, no paint, one sample a px. MEASURED on the
 // first trial's form against the browser's stills: the run alike to 0.003 W; the count about 7% higher here
@@ -65,9 +66,9 @@ const STEP_KNOT_W = 0.1;
 const NEAR_PX = 6;
 const RUN2_LEFT_AT_LEAST = 0.53;
 const RUN2_RIGHT_AT_LEAST = 0.46;
-const WIDTH_AT_LEAST = 0.177;
+const WIDTH_AT_LEAST = 0.16;
+const WIDTH_AT_MOST = 0.21;
 const GAP_PX_AT_MOST = 0;
-const STEP_PX_AT_MOST = 5;
 const STEP_W_AT_MOST = 0.025;
 const PALE_PX_AT_MOST = 0;
 
@@ -371,7 +372,7 @@ describe("Sal's collar wings from 13 eyes (B4210 (2), B4246)", () => {
 
 describe("Sal's collar wings against the readers' bars of sheet m354 (B4614)", () => {
   for (const tier of ["rough", "film"] as const) {
-    it(`${tier}: from each eye the wings run 0.53 W left and 0.46 W right over the jaw line, stand 0.177 W broad half way up, with no gap to the head, no step over 5 px in the edge against the face and no pale cloth beside the head`, async () => {
+    it(`${tier}: from each eye the wings run 0.53 W left and 0.46 W right over the jaw line, stand 0.16 to 0.21 W broad half way up, with no gap to the head, no step over 0.025 W in the edge against the face and no pale cloth beside the head`, async () => {
       await readTheList();
       const man = await build(tier);
       try {
@@ -380,9 +381,9 @@ describe("Sal's collar wings against the readers' bars of sheet m354 (B4614)", (
         for (const r of reads) expect(r.w2, `${tier} ${r.eye}: the head's breadth`).toBeGreaterThan(0);
         const fmt = (r: Bars, a: number, b: number): string => `${r.eye} ${a.toFixed(3)}, ${b.toFixed(3)}`;
         expect.soft(reads.filter((r) => r.runLeft < RUN2_LEFT_AT_LEAST || r.runRight < RUN2_RIGHT_AT_LEAST).map((r) => fmt(r, r.runLeft, r.runRight)), `${tier}: eyes whose run over the jaw line is under ${RUN2_LEFT_AT_LEAST} W left or ${RUN2_RIGHT_AT_LEAST} W right`).toEqual([]);
-        expect.soft(reads.filter((r) => r.widthLeft < WIDTH_AT_LEAST || r.widthRight < WIDTH_AT_LEAST).map((r) => fmt(r, r.widthLeft, r.widthRight)), `${tier}: eyes whose wing is under ${WIDTH_AT_LEAST} W broad half way up`).toEqual([]);
+        expect.soft(reads.filter((r) => r.widthLeft < WIDTH_AT_LEAST || r.widthRight < WIDTH_AT_LEAST || r.widthLeft > WIDTH_AT_MOST || r.widthRight > WIDTH_AT_MOST).map((r) => fmt(r, r.widthLeft, r.widthRight)), `${tier}: eyes whose wing is under ${WIDTH_AT_LEAST} W or over ${WIDTH_AT_MOST} W broad half way up`).toEqual([]);
         expect.soft(reads.filter((r) => r.gapPx > GAP_PX_AT_MOST).map((r) => `${r.eye} ${r.gapPx} px`), `${tier}: eyes with gap px between the head and a wing`).toEqual([]);
-        expect.soft(reads.filter((r) => r.stepPx > Math.min(STEP_PX_AT_MOST, STEP_W_AT_MOST * r.w2)).map((r) => `${r.eye} ${r.stepPx} px at ${r.stepAt}`), `${tier}: eyes with a step over ${STEP_PX_AT_MOST} px or ${STEP_W_AT_MOST} W in the edge against the face`).toEqual([]);
+        expect.soft(reads.filter((r) => r.stepPx > STEP_W_AT_MOST * r.w2).map((r) => `${r.eye} ${r.stepPx} px at ${r.stepAt}`), `${tier}: eyes with a step over ${STEP_W_AT_MOST} W in the edge against the face`).toEqual([]);
         expect.soft(reads.filter((r) => r.palePx > PALE_PX_AT_MOST).map((r) => `${r.eye} ${r.palePx} px`), `${tier}: eyes with pale cloth that is no wing beside the head`).toEqual([]);
       } finally {
         man.dispose();
