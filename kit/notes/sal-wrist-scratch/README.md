@@ -312,3 +312,45 @@ the glass, moved 43.0 mm straight up (STATED: the fold's last pose kept out of t
   idle and mixed with nothing cut only, handed to the guard as one more argument. MEASURED as a scratch, not
   committed, tests/scene.sal.idle-start alone (175.57 s): 0 of 2,200 starts over the bar; 1 failed, 6 passed,
   the failure being row 2's mark ("Expect test to fail"); the nights' line the same to the letter as on db5ca9a3.
+
+## The sip's turn committed (B4555), Dec 8, 2026
+
+`row_sipleft.py` is the change of tests/scene.sal.idle-start (row 2's mark out, the two names out of
+NOT_MET_SIP_LEFT, the list kept empty and the row beside it kept; the lead's B4604). MEASURED with it alone on the
+tree of 343c71a5 (`-t "row 2, his left wrist"`, 20.48 s): 2 failed, 5 skipped, on a value ("expected 2 to be +0",
+both starts 85.5 mm in the sip's step 7). `mend_sipturn.py` now lays the comment in man.ts too. Committed as
+32858b4e (first as e9217446 with a sentence that was not so, amended unpushed: between db5ca9a3 and the tree the
+red was read on, steptalk.ts differs in comment lines). `proof_sipturn.sh`: the whole Sal set, then the men's two
+files, from the clean commit. MEASURED: 61 files, 313 passed, 3 expected fail, 720.56 s; idle-start "0 of 2200
+starts"; men.salholdstands 3 passed, 300.08 s; men.salglassbetween 3 passed, 371.11 s. Carried to the lay as
+3fe58d32 by `carry_two.sh`; `b446_sipturn.sh` on its merge onto the upper's a9697fba: tsc 0; 5, 12 and 6 passed
+in 83.88, 92.27 and 70.51 s.
+
+## His right elbow 7.43 mm at tick 81,919 of seed 3 on the join's line (the lead's B4620), Dec 8, 2026
+
+`run_link.sh <link>` draws tests/scene.sal.body-wholestep `-t "night.first seed 3"` on a detached checkout of a
+link; `halve.sh` halves over the first-parent links between 86510875 and 7c35cf9c (24 links, newest first, one a
+line in /tmp/zz/links.txt: `git log --format=%h --first-parent 86510875..7c35cf9c`); `read_link.sh` reads a log.
+MEASURED: 7c35cf9c red on a value (138.11 s); link 13 (9d52b59b) green; link 7 (b0f2ddb8) green; link 4
+(bfc8dcea, the join's merge of the sound's 2c8605bd) red, the same line; link 5 (4dde9326) green. The link moves
+no file of Sal's: public/audio/manifest.json and src/sound.
+
+`elbowtick_hook.py` (a reading tool: a print in man.ts by part, and tests/zz.elbowtick.test.ts made from the test
+with a print of the night's own reading; window by env LO, HI) and `run_elbowtick.sh <link> <LO> <HI>`. MEASURED
+on ticks 81,915 to 81,922: on 4dde9326 he is in "laugh" since 81,864 speaking F1.03, nothing on a way; on bfc8dcea
+in "pull in the pot" since 81,876 with ten or eleven stacks on a way. On bfc8dcea at 81,919 stack.Vince.4 (path
+81,888 to 81,918) is now standing; the clear's six mixed numbers are those of 81,917 and 81,918 (0.5714 0.2552 0
+0 0 0; whole 1 0.5 0 0 0 0); the mix's guard: "false (deepest 1.05 mm against 2.40)" on 81,917 and 81,918, "true
+(deepest 3.95 mm against 2.40); taken 0.2422 of the way" on 81,919; after the clear his elbow 7.43 mm, his hold
+0.00 mm.
+
+`mend_guardway.py` is the mend (committed as da39f984; man.ts alone): the guard asks of the standing things and of
+each thing on a way whose share by step is 1. `run_guardway.sh <link> <seed>`: the mend as a scratch on a link.
+MEASURED on bfc8dcea, seed 3's nine rows (140.10 s): 8 passed, 1 expected fail; the elbow over 5 mm on 0 of 1,557
+(was 1), over 0.01 mm on 526 (was 527), the largest 1.31 mm. On the lay's 48e751aa merged onto unread-2's
+597ff2d5 (local), the file whole: 27 passed, 411.25 s; hold standing 0 and further than his hold 0 on seeds 2,
+1987 and 3. `proof_guardway.sh` from the clean da39f984: 61 files, 313 passed, 3 expected fail, 725.38 s;
+men.salholdstands 3 passed, 306.21 s; men.salglassbetween 3 passed, 375.99 s. `b446_guardway.sh` on the merge
+onto the upper's e46260a8: tsc 0; 5, 12 and 6 passed in 85.70, 93.17 and 69.88 s.
+A merge of the long branch itself (not the lay) onto 597ff2d5 conflicts in man.ts's import lines; nothing was run
+on it.

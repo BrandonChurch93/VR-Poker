@@ -30,3 +30,10 @@ const SIP_TURN_WIDE_M = 0.24;
 open(sip, "w").write(s)
 # man.ts: the guard at the draw's end is told where the sip is mixed out of an idle (the case B2798 tells apart).
 put(man, "sipRig.clearStandingGlass(safeWorld, towardGrip, justCut)", "sipRig.clearStandingGlass(safeWorld, towardGrip, justCut, sipMixed)", 4)
+put(man, """      // "shuffle" at seed 3 tick 35,036 put a second step of that wrist over 60 mm).
+""", """      // "shuffle" at seed 3 tick 35,036 put a second step of that wrist over 60 mm).
+      // B4555: there, and there alone, the guard is told so (`sipMixed`, its fourth argument), and spreads the turn
+      // of its push toward the grip over a ramp twice as wide (sip.ts, `wideTurn`): by the share alone the push
+      // still changed its side in one step where his hold crossed the glass at 60 mm a step (85.5 mm of his left
+      // wrist in the sip's step 7 after "fold" and an idle of 1 step; tests/scene.sal.idle-start row 2).
+""")
