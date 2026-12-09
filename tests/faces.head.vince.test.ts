@@ -884,12 +884,88 @@ for (const tier of ["film", "rough"] as const) {
     it.skipIf(!there)("every shape but the ones the mend names moves every point, showing and hidden, as the pair before moved it (lead's B1855 (4)(a))", () => {
       const bytes = readFileSync(file);
       const jsonLength = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getUint32(12, true);
-      const json = JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + jsonLength))) as { asset: { generator?: string } };
+      const json = JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + jsonLength))) as { asset: { generator?: string }; meshes?: { extras?: { mouthInside?: { by?: string; points?: number; triangles?: number } } }[] };
       if (!(json.asset.generator ?? "").endsWith("fit_head.py")) return;
       const pins = JSON.parse(readFileSync("pipeline/heads/vince/tripo/shape_pins.json", "utf8")) as { pairBefore: string; theMendNames: string[] } & Record<"film" | "rough", { points: number; shapes: Record<string, string> }>;
-      const { prim } = open();
+      const { prim, numbers } = open();
       const moved: string[] = [];
       const gone: string[] = [];
+      // A mouth fitted over the head (lead's B4483 (2)(a)). The mouth's builder's fit (pipeline/mouth/fit_mouth.py) takes the
+      // head's own teeth, gums, tongue and hollow out with some skin behind the lips, lays its piece in and marks the head's
+      // mesh with extras.mouthInside; the points left are renumbered, so a sha256 over the points in their order can be asked
+      // of no such file. The same question is asked point by point: pipeline/heads/vince/tripo/shape_pins.points.json
+      // (shape_pins_points.py) holds, for every pinned point of the pair the mouth is fitted over, its rest place and a short
+      // sha256 of its moves in every shape the mend does not name, and that tool wrote it only after each of those shapes
+      // read shape_pins.json's sha256 on that pair. A point of the fitted file is held when a pinned point stands within
+      // 0.01 mm of it at rest. Asked: every held point that is not of the mouth's piece (the file's parts teeth_upper,
+      // teeth_lower, tongue, gums, mouth_interior) moves, in every shape the mend does not name, as a pinned point at its
+      // place moves; no point of the skin, the hair or the brow stands where no pinned point stands (a skin point moved at
+      // rest is a point whose moves can be laid against none); the piece's points are as many as its mark says; no shape of
+      // the pair before is gone. The counts taken out and laid in are printed beside the pin. No bar is moved: a file without
+      // the mark is read as before, below.
+      const mark = (json.meshes ?? []).map((m) => m.extras?.mouthInside).find((m) => m);
+      if (mark) {
+        const pp = JSON.parse(readFileSync("pipeline/heads/vince/tripo/shape_pins.points.json", "utf8")) as { pairOf: string; shapePinsSha256: string; withinM: number; shapes: string[] } & Record<"film" | "rough", { points: number; rest: string; moves: string }>;
+        expect(pp.shapePinsSha256, "shape_pins.points.json is written from the shape_pins.json of this tree").toBe(createHash("sha256").update(readFileSync("pipeline/heads/vince/tripo/shape_pins.json")).digest("hex"));
+        expect(pp.shapes, "the shapes of shape_pins.points.json are the pin's that the mend does not name").toEqual(Object.keys(pins[tier].shapes).filter((name) => !pins.theMendNames.includes(name)));
+        expect(pp[tier].points, "the points of shape_pins.points.json are the pin's").toBe(pins[tier].points);
+        for (const name of Object.keys(pins[tier].shapes)) if (!prim.shapes.get(name)) gone.push(name);
+        expect(gone, "shapes of the pair before that this file does not carry").toEqual([]);
+        const restBytes = Buffer.from(pp[tier].rest, "base64");
+        const rest = new Float32Array(restBytes.buffer.slice(restBytes.byteOffset, restBytes.byteOffset + restBytes.byteLength));
+        const short = Buffer.from(pp[tier].moves, "base64").toString("hex");
+        const N = pp[tier].points;
+        const CELL = 4 * pp.withinM;
+        const cells = new Map<string, number[]>();
+        const cellOf = (x: number, y: number, z: number) => `${x},${y},${z}`;
+        for (let j = 0; j < N; j++) {
+          const k = cellOf(Math.floor(rest[3 * j]! / CELL), Math.floor(rest[3 * j + 1]! / CELL), Math.floor(rest[3 * j + 2]! / CELL));
+          (cells.get(k) ?? cells.set(k, []).get(k)!).push(j);
+        }
+        const P = prim.positions;
+        const pinnedAt = (i: number): number[] => {
+          const out: number[] = [];
+          const cx = Math.floor(P[3 * i]! / CELL), cy = Math.floor(P[3 * i + 1]! / CELL), cz = Math.floor(P[3 * i + 2]! / CELL);
+          for (let x = cx - 1; x <= cx + 1; x++) for (let y = cy - 1; y <= cy + 1; y++) for (let z = cz - 1; z <= cz + 1; z++)
+            for (const j of cells.get(cellOf(x, y, z)) ?? []) if (Math.hypot(P[3 * i]! - rest[3 * j]!, P[3 * i + 1]! - rest[3 * j + 1]!, P[3 * i + 2]! - rest[3 * j + 2]!) <= pp.withinM) out.push(j);
+          return out;
+        };
+        const unnamed = pp.shapes.map((name) => prim.shapes.get(name)!);
+        const one = new Float32Array(3 * unnamed.length);
+        const movesOf = (i: number): string => {
+          unnamed.forEach((d, s) => { one[3 * s] = d[3 * i]! + 0; one[3 * s + 1] = d[3 * i + 1]! + 0; one[3 * s + 2] = d[3 * i + 2]! + 0; });
+          return createHash("sha256").update(new Uint8Array(one.buffer)).digest("hex").slice(0, 16);
+        };
+        const part = prim.partOfPoint!;
+        const piece = new Set([numbers.teeth_upper, numbers.teeth_lower, numbers.tongue, numbers.gums, numbers.mouth_interior]);
+        const n = P.length / 3;
+        const heldPin = new Uint8Array(N);
+        const otherwise: number[] = [];
+        const noPlace: number[] = [];
+        let held = 0, pieceIn = 0, pieceAtAPin = 0, pieceAtAPinAlike = 0, piecePoints = 0;
+        for (let i = 0; i < n; i++) {
+          const at = pinnedAt(i);
+          for (const j of at) heldPin[j] = 1;
+          const ofPiece = piece.has(part[i]!);
+          if (ofPiece) piecePoints++;
+          const alike = at.length > 0 && (() => { const m = movesOf(i); return at.some((j) => short.slice(16 * j, 16 * j + 16) === m); })();
+          if (ofPiece) {
+            if (at.length) { pieceAtAPin++; if (alike) pieceAtAPinAlike++; } else pieceIn++;
+          } else if (!at.length) noPlace.push(i);
+          else { held++; if (!alike) otherwise.push(i); }
+        }
+        const out = N - heldPin.reduce((a, b) => a + b, 0);
+        console.log(
+          `faces: Vince's ${tier} head, a mouth fitted over the pair of ${pp.pairOf.slice(0, 8)} (mark: ${mark.by ?? "no maker named"}, ${mark.points} points, ${mark.triangles} triangles): ${n} points against the pin's ${N}; ` +
+            `of the pin's points taken out ${out} (no point of the file within 0.01 mm at rest); points of the skin, hair and brow held at a pinned point's place ${held}, of them moving otherwise than a pinned point there in a shape the mend does not name ${otherwise.length}; ` +
+            `points of the skin, hair or brow where no pinned point stands ${noPlace.length}${noPlace.length ? ` (${noPlace.slice(0, 40).join(", ")})` : ""}; ` +
+            `the mouth's piece ${piecePoints} points, laid in where no pinned point stands ${pieceIn}, at a pinned point's place ${pieceAtAPin} (${pieceAtAPinAlike} of them moving as it); the mend names ${pins.theMendNames.join(", ") || "no shape"}`,
+        );
+        expect(piecePoints, "points of the mouth's piece, as many as its mark says").toBe(mark.points);
+        expect(otherwise, `held points of the skin, hair and brow that move otherwise than on the pair of ${pins.pairBefore.slice(0, 8)} in a shape the mend does not name`).toEqual([]);
+        expect(noPlace, "points of the skin, hair or brow that stand where no pinned point stands within 0.01 mm at rest").toEqual([]);
+        return;
+      }
       for (const [name, was] of Object.entries(pins[tier].shapes)) {
         const now = prim.shapes.get(name);
         if (!now) { gone.push(name); continue; }
@@ -915,14 +991,179 @@ for (const tier of ["film", "rough"] as const) {
       expect(moved, `shapes the mend does not name that move a point otherwise than on the pair of ${pins.pairBefore.slice(0, 8)}`).toEqual([]);
     });
 
+    // The lower lip's lower edge at the laugh (lead's B4166 (4), B4193 (2)). Two readers on sheet m297 and the builder on the
+    // placed pair see the lip's lower edge and its fall to the chin in flat patches with straight breaks. The 68 shapes carry
+    // places only, so the page lights the laugh's surface with the rest's stored normals (print:
+    // pipeline/heads/vince/tripo/scratch/lower_edge_normals.py, which this reads as). The laugh is laid with the weights the
+    // page laid at the laugh's still (pipeline/heads/vince/tripo/scratch/dark_line.onf4a01da7.json). The lower lip's line is
+    // the edge of the skin the file names behind the lips (extras.skinBehindTheLips) on the side jawOpen takes down by more
+    // than 8 mm; the band is the showing skin within 30 mm of the middle whose rest place lies from 0 to 10 mm under that line.
+    // Row A: two triangles of the band that share a side and meet at over 90 degrees are a fold, the surface turned back on
+    //   itself (the lead's bar, B4193 (2); film's own reading of 55.8 is no ground for a lower one). Beside it, without a bar,
+    //   the count of sides over 20 and over 60 degrees at rest and at the laugh.
+    // Row B: a stored normal of the band more than 20 degrees off the laugh's own surface. The 20 is the builder's bar, taken by
+    //   the lead in B4193 (2) before any trial was drawn; it is not moved after a trial.
+    // NOT MET by name as placed: row A on rough (173.2 degrees between triangles 4022 and 4023), row B on film (25 points) and
+    // on rough (5 points). Each is an expected failure on a head built by fit_head.py until a pair meets it.
+    const underTheLowerLine = () => {
+      const { glb, prim, numbers } = open();
+      const named = glb.parts.get("head")!.extras.skinBehindTheLips as number[] | undefined;
+      if (!named) return null;
+      const still = JSON.parse(readFileSync("pipeline/heads/vince/tripo/scratch/dark_line.onf4a01da7.json", "utf8")) as { shapes: Record<string, number> };
+      const P = prim.positions;
+      const Q = posed(prim, still.shapes);
+      const n = P.length / 3;
+      const part = prim.partOfPoint!;
+      const tri = prim.indices;
+      const jaw = prim.shapes.get("jawOpen")!;
+      const skin = (i: number) => part[i] === numbers.skin;
+      const grp = new Int32Array(n);
+      const first = new Map<string, number>();
+      for (let i = 0; i < n; i++) {
+        grp[i] = i;
+        if (!skin(i)) continue;
+        const key = `${Math.round(P[3 * i]! * 1e6)},${Math.round(P[3 * i + 1]! * 1e6)},${Math.round(P[3 * i + 2]! * 1e6)}`;
+        const was = first.get(key);
+        if (was === undefined) first.set(key, i);
+        else grp[i] = was;
+      }
+      const behindPlace = new Uint8Array(n);
+      for (const i of named) if (skin(i)) behindPlace[grp[i]!] = 1;
+      const line = new Uint8Array(n);
+      for (let t = 0; t < tri.length; t += 3) {
+        const c = [tri[t]!, tri[t + 1]!, tri[t + 2]!];
+        if (!c.every(skin)) continue;
+        const b = c.map((i) => behindPlace[grp[i]!]!);
+        if (b[0]! + b[1]! + b[2]! === 0 || b[0]! + b[1]! + b[2]! === 3) continue;
+        for (const i of c) if (behindPlace[grp[i]!]) line[grp[i]!] = 1;
+      }
+      const lower: number[] = [];
+      for (let i = 0; i < n; i++) if (line[i] && jaw[3 * i + 1]! < -0.008) lower.push(i);
+      const inBand = new Uint8Array(n);
+      const band: number[] = [];
+      for (let i = 0; i < n; i++) {
+        if (!skin(i) || behindPlace[grp[i]!] || line[i] || Math.abs(P[3 * i]!) > 0.03 || !(P[3 * i + 2]! > 0.02)) continue;
+        let lineY = Infinity;
+        let nearest = Infinity;
+        let nearestY = 0;
+        for (const j of lower) {
+          const dx = Math.abs(P[3 * j]! - P[3 * i]!);
+          if (dx < 0.003) lineY = Math.min(lineY, P[3 * j + 1]!);
+          if (dx < nearest) { nearest = dx; nearestY = P[3 * j + 1]!; }
+        }
+        const under = (lineY === Infinity ? nearestY : lineY) - P[3 * i + 1]!;
+        if (under >= 0 && under < 0.01) { inBand[i] = 1; band.push(i); }
+      }
+      const cross = (X: Float32Array, a: number, b: number, c: number): [number, number, number] => {
+        const ux = X[3 * b]! - X[3 * a]!, uy = X[3 * b + 1]! - X[3 * a + 1]!, uz = X[3 * b + 2]! - X[3 * a + 2]!;
+        const vx = X[3 * c]! - X[3 * a]!, vy = X[3 * c + 1]! - X[3 * a + 1]!, vz = X[3 * c + 2]! - X[3 * a + 2]!;
+        return [uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx];
+      };
+      const between = (a: readonly number[], b: readonly number[]): number => {
+        const la = Math.max(Math.hypot(a[0]!, a[1]!, a[2]!), 1e-12), lb = Math.max(Math.hypot(b[0]!, b[1]!, b[2]!), 1e-12);
+        return (Math.acos(Math.max(-1, Math.min(1, (a[0]! * b[0]! + a[1]! * b[1]! + a[2]! * b[2]!) / (la * lb)))) * 180) / Math.PI;
+      };
+      // the sides two triangles of the band share
+      const sides = new Map<string, number[]>();
+      for (let t = 0; t < tri.length; t += 3) {
+        if (!inBand[tri[t]!] || !inBand[tri[t + 1]!] || !inBand[tri[t + 2]!]) continue;
+        const g = [grp[tri[t]!]!, grp[tri[t + 1]!]!, grp[tri[t + 2]!]!];
+        for (const [i, j] of [[0, 1], [1, 2], [2, 0]] as const) {
+          const key = `${Math.min(g[i]!, g[j]!)},${Math.max(g[i]!, g[j]!)}`;
+          (sides.get(key) ?? sides.set(key, []).get(key)!).push(t / 3);
+        }
+      }
+      const atRest: number[] = [];
+      const atTheLaugh: number[] = [];
+      let worst = { deg: 0, a: -1, b: -1 };
+      for (const pair of sides.values()) {
+        if (pair.length !== 2) continue;
+        const [a, b] = pair as [number, number];
+        const face = (X: Float32Array, t: number) => cross(X, tri[3 * t]!, tri[3 * t + 1]!, tri[3 * t + 2]!);
+        atRest.push(between(face(P, a), face(P, b)));
+        const deg = between(face(Q, a), face(Q, b));
+        atTheLaugh.push(deg);
+        if (deg > worst.deg) worst = { deg, a, b };
+      }
+      // the laugh's own normal at every place: the triangles' own, summed by area
+      const own = new Float64Array(3 * n);
+      for (let t = 0; t < tri.length; t += 3) {
+        const f = cross(Q, tri[t]!, tri[t + 1]!, tri[t + 2]!);
+        for (let k = 0; k < 3; k++) {
+          const g = grp[tri[t + k]!]!;
+          own[3 * g] += f[0]; own[3 * g + 1] += f[1]; own[3 * g + 2] += f[2];
+        }
+      }
+      const bytes = readFileSync(file);
+      const jsonLength = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getUint32(12, true);
+      type Gltf = { nodes: { name?: string; mesh?: number }[]; meshes: { primitives: { attributes: Record<string, number> }[] }[]; accessors: { bufferView: number; byteOffset?: number; count: number }[]; bufferViews: { byteOffset?: number; byteStride?: number }[] };
+      const json = JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + jsonLength))) as Gltf;
+      const acc = json.accessors[json.meshes[json.nodes.find((x) => x.name === "head")!.mesh!]!.primitives[0]!.attributes.NORMAL!]!;
+      const bv = json.bufferViews[acc.bufferView]!;
+      const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+      const at = 20 + jsonLength + 8 + (bv.byteOffset ?? 0) + (acc.byteOffset ?? 0);
+      const stride = bv.byteStride ?? 12;
+      const off: number[] = [];
+      for (const i of band) {
+        const g = grp[i]!;
+        off.push(between([view.getFloat32(at + i * stride, true), view.getFloat32(at + i * stride + 4, true), view.getFloat32(at + i * stride + 8, true)], [own[3 * g]!, own[3 * g + 1]!, own[3 * g + 2]!]));
+      }
+      const over = (v: readonly number[], d: number) => v.filter((x) => x > d).length;
+      return { points: band.length, sides: atRest.length, atRest, atTheLaugh, worst, off, over, normals: acc.count };
+    };
+
+    const builtByFit = there && generatorOf(file).endsWith("fit_head.py");
+    const foldRow = builtByFit && tier === "rough" ? it.fails : it.skipIf(!there);
+    foldRow("at the laugh's still, no two triangles of the skin within 10 mm under the lower lip's line meet at over 90 degrees: the surface does not fold back on itself (lead's B4193 (2), row A)", () => {
+      const read = underTheLowerLine();
+      if (!read) return;
+      const { atRest, atTheLaugh, worst, over } = read;
+      console.log(`faces: Vince's ${tier} head, the skin within 10 mm under the lower lip's line: ${read.points} points, ${read.sides} sides two of its triangles share; sides over 20 degrees: ${over(atRest, 20)} at rest, ${over(atTheLaugh, 20)} at the laugh; over 60 degrees: ${over(atRest, 60)} at rest, ${over(atTheLaugh, 60)} at the laugh; over 90 degrees: ${over(atRest, 90)} at rest, ${over(atTheLaugh, 90)} at the laugh; the greatest at the laugh ${worst.deg.toFixed(1)} degrees, between triangles ${worst.a} and ${worst.b}`);
+      expect(read.sides, "sides read").toBeGreaterThan(20);
+      expect(over(atTheLaugh, 90), `sides at which two triangles meet at over 90 degrees at the laugh; the greatest is ${worst.deg.toFixed(1)} degrees between triangles ${worst.a} and ${worst.b}`).toBe(0);
+    });
+
+    const normalRow = builtByFit ? it.fails : it.skipIf(!there);
+    normalRow("at the laugh's still, every stored normal of the skin within 10 mm under the lower lip's line stands within 20 degrees of the laugh's own surface (lead's B4193 (2), row B: the builder's bar, taken by the lead before any trial was drawn; it is not moved after a trial)", () => {
+      const read = underTheLowerLine();
+      if (!read) return;
+      const { off, over } = read;
+      const sorted = [...off].sort((a, b) => a - b);
+      console.log(`faces: Vince's ${tier} head, the skin within 10 mm under the lower lip's line: ${read.points} points; stored normal against the laugh's own surface: median ${(sorted[Math.floor(sorted.length / 2)] ?? 0).toFixed(1)} degrees, over 10 degrees at ${over(off, 10)} points, over 20 at ${over(off, 20)}, greatest ${(sorted[sorted.length - 1] ?? 0).toFixed(1)}`);
+      expect(read.normals, "a stored normal a point").toBe(open().prim.positions.length / 3);
+      expect(read.points, "points read").toBeGreaterThan(20);
+      expect(over(off, 20), "stored normals of the band more than 20 degrees off the laugh's own surface").toBe(0);
+    });
+
+    // A head with a mouth fitted over it (lead's B4483 (2)(b); mark: the head's mesh extras.mouthInside, by
+    // pipeline/mouth/fit_mouth.py). The count finds the piece's teeth and tongue as it finds the head's own, by the file's
+    // part numbers point by point (read on the first mouth's trial VT67 and VT66: 804 upper, 804 lower, 122 tongue on film;
+    // 154, 154, 62 on rough), so it was not blind to them. What reads 0 there is the push: the piece's hollow lies further
+    // under its lower teeth than the head's own did, and 6 mm down does not take them through its floor (points through,
+    // film and rough: at 6 mm 0 and 0; at 10 mm 0 and 2; at 15 mm 106 and 21; at 20 mm 249 and 41; at 30 mm 576 and 116).
+    // On a file with the mark the push is 20 mm; the reading at 6 mm is printed beside it. The bar stays: over 10 points
+    // deeper than 0.2 mm. A file without the mark is pushed 6 mm as before.
     it.skipIf(!there)("the count has its eyes open: lower teeth pushed 6 mm down through the floor of the mouth are counted", () => {
       const { prim, numbers } = open();
       const part = prim.partOfPoint!;
-      const depths = through(prim, numbers, FACES.rest ?? {}, (P, hard) => {
-        for (const i of hard) if (part[i] === numbers.teeth_lower) P[i * 3 + 1]! -= 0.006;
-      });
-      console.log(`faces: Vince's ${tier} head, lower teeth pushed 6 mm down on purpose: ${depths.length} points through, ${depths.filter((d) => d > DEEPER_THAN_M).length} deeper than 0.2 mm`);
-      expect(depths.filter((d) => d > DEEPER_THAN_M).length).toBeGreaterThan(10);
+      const pushed = (m: number) =>
+        through(prim, numbers, FACES.rest ?? {}, (P, hard) => {
+          for (const i of hard) if (part[i] === numbers.teeth_lower) P[i * 3 + 1]! -= m;
+        });
+      const bytes = readFileSync(file);
+      const jsonLength = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getUint32(12, true);
+      const meshes = (JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + jsonLength))) as { meshes?: { extras?: { mouthInside?: { points?: number } } }[] }).meshes ?? [];
+      const mark = meshes.map((m) => m.extras?.mouthInside).find((m) => m);
+      const at6 = pushed(0.006);
+      const depths = mark ? pushed(0.02) : at6;
+      const deeper = (d: number[]) => d.filter((x) => x > DEEPER_THAN_M).length;
+      if (mark) {
+        const { hard } = softAndHard(prim, numbers);
+        const of = (n: number | undefined) => hard.filter((i) => part[i] === n).length;
+        console.log(`faces: Vince's ${tier} head, a mouth fitted over it (its mark says ${mark.points} points): the count's hard points, one of each place: ${of(numbers.teeth_upper)} of the upper teeth, ${of(numbers.teeth_lower)} of the lower teeth, ${of(numbers.tongue)} of the tongue; lower teeth pushed 6 mm down on purpose: ${at6.length} points through, ${deeper(at6)} deeper than 0.2 mm; pushed 20 mm down, through the floor of the piece's hollow: ${depths.length} points through, ${deeper(depths)} deeper than 0.2 mm`);
+        expect(of(numbers.teeth_lower), "lower teeth of the mouth's piece the count finds").toBeGreaterThan(10);
+      } else console.log(`faces: Vince's ${tier} head, lower teeth pushed 6 mm down on purpose: ${depths.length} points through, ${deeper(depths)} deeper than 0.2 mm`);
+      expect(deeper(depths)).toBeGreaterThan(10);
     });
 
     it.skipIf(!there)("no point of the teeth or the tongue lies deeper than 0.2 mm in the flesh in any of his faces", () => {
