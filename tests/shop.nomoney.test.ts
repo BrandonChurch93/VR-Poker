@@ -8,8 +8,9 @@
 // The rows: eleven orders that left so, each by its seed, the plate read on the tick the order leaves, on each
 // tick of the 180, and 180 ticks on: in four of the ten nights (the head looking round), in two of the thirteen
 // (the head still) and in two of forty further seeds (one with the head still, one with it looking round); and
-// the orders the guard takes off, whose word stays TABLE'S FULL: seed 24's darts, seed 168's darts and seed 122's
-// hairspray, its quarters until the sound's 99c489f2 (the lead's B2106 (2) and B2146 (3), Dec 6, 2026). Seed 93 has a row of its own, which pins what that
+// the orders the guard takes off, whose word stays TABLE'S FULL: seed 24's darts, seed 168's darts and seed 146's
+// darts (seed 122's hairspray until the table's 7bdb9d98, its quarters until the sound's 99c489f2; the lead's
+// B2106 (2) and B2146 (3), Dec 6, 2026, and B4339, Dec 8, 2026). Seed 93 has a row of its own, which pins what that
 // night gives.
 //
 // THE TABLE'S THREE PLACES (its 051005be: the ranking card, the house card and the ashtray moved, and with them
@@ -115,6 +116,40 @@
 //   The ticks of this file stand in tests/shop.nomoney.pins.json, a made file; they are found again by
 //   `npx tsx tests/shop.nomoney.pins.tool.ts` (the lead's B2863 (3)), which writes when only ticks moved and
 //   refuses when an order, a word or a plate's kind differs.
+//
+// THE TABLE'S SERVE LIST (its 7bdb9d98: src/scenes/table/serve-list.ts and serve-places.json, laid on the join's
+// line as b5bccb39; five rows of this file, of three nights, were red on that line from there up, found by the
+// joiner, Dec 8, 2026; the lead's B4312 (1), B4322 (1) to (3) and B4339). MEASURED by the shop's builder, each
+// night played whole by the tool with the list read, on the scratch merge cacbf0b0 (the shop's 5a50af9f with the
+// join's b22f4515) and again on the join's cacd6ae6; and the three nights order by order on the join's 28d4196e,
+// the commit before the lay, and after it:
+//   seed 1 (the ten): the camera pressed on 13,231 left on 16,798, now 16,799; G1.02 13,542 as before. Ticks
+//     alone; the pin holds the camera, 20 dollars against 40.
+//   seed 41 (the forty further, still): the ball pressed on 6,031 no longer leaves on 7,099: it is SERVED on
+//     9,984 (its serve begun on 9,755). The night's one order that leaves for want of dollars is the dice
+//     pressed on 10,531, which leave on 11,663 with 0 dollars against 10, 8,847 ticks after the last G1.02
+//     (2,816). The same case (one thing, 0 against 10, the head still, inside the lockout) on another thing: the
+//     pin holds the dice. The night is over on 20,010 (18,362 before).
+//     A THIN MARGIN, BY NAME (the lead's B4365 (1)): 8,847 ticks is 153 inside the lockout of 9,000 (LOCKOUT_TICKS,
+//     config.talk.lockoutSeconds), the thinnest of the eleven orders. If the lockout shortens by 153 ticks or
+//     more, or that G1.02 begins 153 or more earlier, or the dice leave that much later, the order is outside the
+//     lockout, G1.02 is said again, and seed 41's row by ear turns red: the case lost in this seed, not a fault
+//     of the plate. The pins file says the thinnest margin as it stands (its "thinnest", made by the tool).
+//   seed 122 (the guard): the guard takes no order off in that night now (over on 48,945, 32 served): the ball
+//     pressed on 19,531 and the quarters pressed on 19,831 both leave for want of dollars on 23,276, the dice
+//     pressed on 40,231 and the peanuts pressed on 40,531 on 42,633, and the press of the hairspray on 42,331
+//     makes no order. The row's case is LOST in this seed. Seed 146 stands in its place: the guard takes the
+//     darts pressed on 12,031 off on 17,276 (TABLE'S FULL), and on that one tick the ball pressed on 12,331 and
+//     the quarters pressed on 12,631 leave for want of dollars, 0 against 10 each (NO MONEY): two buy.short on
+//     the guard's tick for the two orders in the engine's short list, and none besides. The pin holds the three.
+//     What seed 122 alone held, an order of a whole night `settled: "before"` (its buy.short on the tick before),
+//     has no night in this file now; the made night at the foot of this file holds it (B2401 (2)).
+//   BY RULE (the lead's B4339 (1)): the cap (src/shop/cap.ts: eight things in the room; a thing in the head's
+//     view never goes; the cap is asked before the money, B851 (1)). STATED from the three nights read order by
+//     order: the table's new places give a place on the felt to orders that lay by the floor before, so the room
+//     is full and has room on other ticks. No fault was found, and no file of the shop's is in that lay.
+//   The pins were made by `npx tsx tests/shop.nomoney.pins.tool.ts --write --seed 122=146 --accept 41,146`
+//   (--seed OLD=NEW plays seed NEW in the place seed OLD has in the file).
 //
 // BY EAR (the lead's rulings B1549, 3 and 4, and B1602, 2, Dec 6, 2026). G1.02, Sal's line for a Buy without the
 // money, is "plain" in script/moments.json: it is said again once its lockout (config.talk.lockoutSeconds, 9,000
@@ -310,6 +345,10 @@ describe("the eleven orders that left for want of dollars, by their seeds: the p
   // With the sound's 99c489f2 (the comment at the head of this file) the three nights are pinned anew: seed 24's
   // darts go on 10,258 and seed 168's on 9,542; in seed 122 the quarters leave for want of dollars on 22,349
   // (buy.short on 22,348), and the guard's order is the hairspray pressed on 42,331, taken off on 48,995.
+  //
+  // With the table's serve list (7bdb9d98; the comment at the head of this file) the guard takes no order off in
+  // seed 122, and seed 146 stands in its place: the guard takes the darts off on 17,276, and the ball and the
+  // quarters leave for want of dollars on that one tick, each thing with its own word.
   const GUARD = pinsRaw.guard as { seed: number; left: { item: ShopItemId; pressed: number; left: number; dollars: number; price: number; by: "short" | "guard"; settled?: "before" }[] }[];
   for (const night of GUARD) {
     const last = night.left[night.left.length - 1];
@@ -339,7 +378,7 @@ describe("the eleven orders that left for want of dollars, by their seeds: the p
 });
 
 // THE GUARD'S TAKE AND A WANT OF DOLLARS ON ONE TICK, ON TWO THINGS: A MADE NIGHT (the lead's B2381 (2b), (2c) and
-// (3), Dec 7, 2026). The case has no row on a seed; it is held here on a night of the test's own, the shop's
+// (3), Dec 7, 2026). The case had no row on a seed until Dec 8, 2026, when seed 146 took seed 122's place among the guard's nights (the darts, the ball and the quarters on one tick, 17,276; the comment at the head of this file); it is held here as well, on a night of the test's own, the shop's
 // engine and the table's serve with no game: seven single things are bought and stand in the room (the cap is
 // eight), the table lets none of them go, and then the darts (three things, no room) and the ball (one thing,
 // room) are pressed with the dollars there and the dollars are lost. The darts are first in line: the guard takes

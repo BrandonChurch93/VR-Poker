@@ -1,0 +1,73 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ❯ |unit| tests/sound.businessmark.test.ts (3 tests | 3 failed) 4661ms
+     × the table names the drumming's six knocks, and its id is not on the lead's list yet: the game asks and nothing starts 4ms
+     × with a row that is on the list: one start on the tick of each knock, at the man's seat, each at its own level by the fixed list 4654ms
+     × the reading alone: a man in the business on the tick of its third knock gives one sound; a tick off, an idle man, another action's knock, a list too short: by rule 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/sound.businessmark.test.ts > a business's mark starts a thing's sound (B4173 (7)) > the table names the drumming's six knocks, and its id is not on the lead's list yet: the game asks and nothing starts
+TypeError: Cannot read properties of undefined (reading 'map')
+ ❯ tests/sound.businessmark.test.ts:50:24
+     48| describe("a business's mark starts a thing's sound (B4173 (7))", () =>…
+     49|   it("the table names the drumming's six knocks, and its id is not on …
+     50|     expect(MARK_SOUNDS.map((r) => [r.action, r.mark, r.id])).toEqual([…
+       |                        ^
+     51|     // The day sound/sounds.json holds the id this line fails, and the…
+     52|     expect(SOUND.has("table.fingertap")).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |unit| tests/sound.businessmark.test.ts > a business's mark starts a thing's sound (B4173 (7)) > with a row that is on the list: one start on the tick of each knock, at the man's seat, each at its own level by the fixed list
+AssertionError: expected [] to deeply equal [ 3500, 3509, 3518, 3527, 3536, …(7) ]
+
+- Expected
++ Received
+
+- [
+-   3500,
+-   3509,
+-   3518,
+-   3527,
+-   3536,
+-   3544,
+-   5148,
+-   5157,
+-   5166,
+-   5175,
+-   5184,
+-   5192,
+- ]
++ []
+
+ ❯ tests/sound.businessmark.test.ts:68:37
+     66|     expect(plain.rows.filter((e) => e.id === STAND_IN && e.source === …
+     67|     expect(mine.starts.length).toBeGreaterThanOrEqual(2);
+     68|     expect(taps.map((e) => e.tick)).toEqual(mine.starts.flatMap((s) =>…
+       |                                     ^
+     69|     expect(taps.every((e) => e.action === "play" && e.kind === "sound"…
+     70|     taps.forEach((e, i) => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |unit| tests/sound.businessmark.test.ts > a business's mark starts a thing's sound (B4173 (7)) > the reading alone: a man in the business on the tick of its third knock gives one sound; a tick off, an idle man, another action's knock, a list too short: by rule
+TypeError: soundsOfMarks is not a function
+ ❯ tests/sound.businessmark.test.ts:87:12
+     85|     expect(marks).toEqual([109, 118, 127, 137, 146, 155]);
+     86|     const table: MarkSound[] = [{ action: BUSINESS, mark: "knock", id:…
+     87|     expect(soundsOfMarks(men(drum, 127), table)).toEqual([{ id: STAND_…
+       |            ^
+     88|     expect(soundsOfMarks(men(drum, 118), table)).toEqual([{ id: STAND_…
+     89|     expect(soundsOfMarks(men(drum, 128), table)).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  00:26:29
+   Duration  6.67s (transform 1.41s, setup 0ms, import 1.81s, tests 4.66s, environment 0ms)
+
+exit 1

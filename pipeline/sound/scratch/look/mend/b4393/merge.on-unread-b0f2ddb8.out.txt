@@ -1,0 +1,23 @@
+BEGIN 7:29:46 PM MT: the sound's 2c8605bd60880c1e84fe175de8a0d238cccabdca on the join's b0f2ddb8d5444a3d901e489d796df8e103a6b2cb; free 5326 MiB
+merge exit 1
+conflicts (8): kit/CLOCK.json kit/PROGRESS.md pipeline/faces/records/bake.json public/faces/index.json src/sound/PLAYED.md tests/livesound.loader.test.ts tests/livesound.played.test.ts tests/talk.siren.test.ts 
+tests/talk.siren: the join's, with the sound's row laid in (row laid in: 8 lines of the const, 20 lines of the test)
+laytests.py --print: exit 0
+tests/livesound.loader, printing: vitest exit 0
+MERGE last 177143 66 sfx/beads.click.4
+MERGE first 67
+MERGE street 57 58 59 60
+the print is the script's PINS
+laytests.py: exit 0
+laid on the merge of the sound's 2c8605bd60880c1e84fe175de8a0d238cccabdca on the join's b0f2ddb8d5444a3d901e489d796df8e103a6b2cb (pins {'ms': 177143, 'place': 66, 'first': 67, 'street': [57, 58, 59, 60]}):
+  tests/livesound.loader.test.ts: the join's file with the sound's hunks
+  tests/livesound.played.test.ts: the sound's file with the join's counts
+  src/sound/PLAYED.md: made again by its tool: Rows: 89. Played today by a line of the code: 21. UNKNOWN: 0. Planned (nothing plays it today; the lead ruled its unit and phase): 68.
+  the three are staged; nothing is committed. Read: npx vitest run --project unit tests/livesound.loader tests/livesound.played tests/sound.businessmark tests/sound.headcut
+merged tree (git write-tree): ab38334127346a381b33203c661e92fb42008265
+the four files (livesound.loader, livesound.played, sound.businessmark, sound.headcut): vitest exit 0
+ Test Files  4 passed (4)
+      Tests  51 passed (51)
+played.mjs --check: exit 0
+tsc on the merge: exit 0
+END: branch agent/pipeline-sound, tip 2c8605bd60880c1e84fe175de8a0d238cccabdca, status lines 0, MERGE_HEAD stands: no, free 5326 MiB

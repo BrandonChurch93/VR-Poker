@@ -1,0 +1,34 @@
+// SCRATCH, never committed as a test (B3599): seed 3's night as tests/men.rowswhole reads it with the key false,
+// tick by tick: a short hash of world.game, of world.talk and of each key of world.talk on every tick, written to
+// MOVER_OUT.ticks.txt, and world.talk itself on the ticks named in DUMP_TICKS, written to MOVER_OUT.dump.json.
+// Laid for one run as tests/zz.movertick.scratch.test.ts and taken away again. The lead's B4354 (2).
+import { createHash } from "node:crypto";
+import { writeFileSync } from "node:fs";
+import { expect, test } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { World } from "../src/core/world";
+
+const h = (s: string) => createHash("sha256").update(s).digest("hex").slice(0, 12);
+test("seed 3, tick by tick", { timeout: 600_000 }, () => {
+  const OFF = { ...config, game: { ...config.game, orderedRowsWhole: false } } as typeof config;
+  const night = startNight({ preset: "night.first", seed: 3, mode: "capture", autoplay: true, config: OFF });
+  const w = night.engine.world as World;
+  const dump = new Set((process.env.DUMP_TICKS ?? "").split(",").filter(Boolean).map(Number));
+  const rows: string[] = [];
+  const dumps: Record<string, unknown> = {};
+  let chain = createHash("sha256").update("3").digest("hex");
+  while (!w.game.over && w.tick < 400_000) {
+    night.engine.step(1);
+    const g = JSON.stringify(w.game);
+    const t = JSON.stringify(w.talk);
+    chain = createHash("sha256").update(chain).update(g).update(t).digest("hex");
+    const talk = w.talk as unknown as Record<string, unknown>;
+    rows.push(`${w.tick} ${h(g)} ${h(t)} ${Object.keys(talk).map((k) => `${k}:${h(JSON.stringify(talk[k]) ?? "")}`).join(",")}`);
+    if (dump.has(w.tick)) dumps[w.tick] = JSON.parse(t);
+  }
+  writeFileSync(`${process.env.MOVER_OUT}.ticks.txt`, rows.join("\n") + "\n");
+  writeFileSync(`${process.env.MOVER_OUT}.dump.json`, JSON.stringify(dumps));
+  console.log(`MEASURED seed 3: last tick ${w.tick}; the chained sha256 of world.game and world.talk ${chain.slice(0, 16)}`);
+  expect(rows.length).toBeGreaterThan(0);
+});

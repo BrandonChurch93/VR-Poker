@@ -52,14 +52,27 @@ describe("src/faces/store.ts sidecar loading (B920 (2))", () => {
       .filter((l) => (l.words === "" || l.kind === "cue") && !(l.id in manifest.items))
       .slice(0, 3)
       .map((l) => l.id);
-    const unshippedIds = unshippedWordless.length > 0 ? unshippedWordless : ["Z9.unshipped"];
+    // When every wordless/cue row is shipped in the manifest, omit one real wordless row from a cloned
+    // manifest so its /faces/<id>.json still resolves (200) while its /audio/ sidecar must not be fetched.
+    let activeManifest = manifest;
+    let unshippedIds = unshippedWordless;
+    if (unshippedIds.length === 0) {
+      const heldOut = SCRIPT_LINES.find(
+        (l) => (l.words === "" || l.kind === "cue") && l.id !== "F1.03" && l.id !== "C6.21" && l.id in manifest.items,
+      );
+      expect(heldOut).toBeDefined();
+      unshippedIds = [heldOut!.id];
+      const trimmedItems = { ...manifest.items };
+      delete trimmedItems[heldOut!.id];
+      activeManifest = { ...manifest, items: trimmedItems };
+    }
     const disk = installDiskFetch();
     try {
       // Shipped wordless rows (F1.03, C6.21) + manifest-absent ids on set "first" (opus)
       const first = await loadPerformances({
         url: "/faces",
         ids: ["F1.03", "C6.21", ...unshippedIds],
-        manifest,
+        manifest: activeManifest,
         set: "first",
       });
       const fourOhFoursFirst = disk.asked.filter((r) => r.status === 404);

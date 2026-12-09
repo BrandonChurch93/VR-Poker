@@ -1,0 +1,15 @@
+stdout | tests/page.b2821.test.ts > B2821 (1)-(3): built site lobby still, full-width player layout, packed cold load & SW cache > cold load < 60 requests, lobby still commit matches, seated fills 16:9 width with no builder text, warm load >= 90% cached bytes
+B2821 cold load: 56 requests (0 failed), 83.89 MB
+stdout | tests/page.b2821.test.ts > B2821 (1)-(3): built site lobby still, full-width player layout, packed cold load & SW cache > cold load < 60 requests, lobby still commit matches, seated fills 16:9 width with no builder text, warm load >= 90% cached bytes
+B2821 warm load: 4 network requests (1597.9 KB network vs 83.89 MB cold -> 98.05% from cache)
+stdout | tests/page.b2821.test.ts > B2821 (1)-(3): built site lobby still, full-width player layout, packed cold load & SW cache > cold load < 60 requests, lobby still commit matches, seated fills 16:9 width with no builder text, warm load >= 90% cached bytes
+B2868 (3a) upgrade: 57 requests (1 failed), pageCommit=b28680000000, stillCommit=b28680000000, caches=["vr-poker-b28680000000"]
+     × cold load < 60 requests, lobby still commit matches, seated fills 16:9 width with no builder text, warm load >= 90% cached bytes 66824ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser| tests/page.b2821.test.ts > B2821 (1)-(3): built site lobby still, full-width player layout, packed cold load & SW cache > cold load < 60 requests, lobby still commit matches, seated fills 16:9 width with no builder text, warm load >= 90% cached bytes
+AssertionError: expected [ { …(3) } ] to deeply equal []
++     "path": "/assets/index-BwDeK-pY.js",
++     "status": 404,
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Duration  130.33s (transform 73ms, setup 0ms, import 475ms, tests 129.67s, environment 0ms)

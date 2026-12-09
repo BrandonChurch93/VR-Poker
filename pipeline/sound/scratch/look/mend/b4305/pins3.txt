@@ -1,0 +1,20 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/livesound.ranked.test.ts > src/sound/ranked.json, the order of every sound's pieces from soft to hard (M52, step 1) > is what the tool writes now from the shipped list, and --check says so
+sound:ranked: src/sound/ranked.json is what the tool writes now (132 sounds, 98 of several pieces, 98 of them by peakDb, 73 whose order is not the order they were cut; 292 spans of 119 sounds that are not loops, 0 with a piece that has none).
+
+ ✓ |unit| tests/livesound.ranked.test.ts (12 tests) 531ms
+ ✓ |unit| tests/sound.marknumbers.test.ts (12 tests) 83ms
+ ✓ |unit| tests/sound.buypath.test.ts (11 tests) 3501ms
+     ✓ the guard still refuses every other buy while a take is due its remake (the rule stands)  537ms
+ ✓ |unit| tests/sound.slivers.test.ts (8 tests) 11700ms
+     ✓ no shipped piece of kind one turns: each still passes, whole or with its stray ticks trimmed (the one that ships as a cut is read on its cut)  10868ms
+ ✓ |unit| tests/livesound.listread.test.ts (5 tests) 28749ms
+     ✓ seed 2: the list read ends in tick 71,492 with 2,098 sound rows; silent lengths in tick 67,059 with 1,989; each says which in its first line and in its kept take, under two names  28303ms
+
+ Test Files  5 passed (5)
+      Tests  48 passed (48)
+   Start at  01:20:49
+   Duration  31.10s (transform 1.06s, setup 0ms, import 1.38s, tests 44.56s, environment 1ms)
+

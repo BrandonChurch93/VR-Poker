@@ -1,0 +1,82 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ |unit| tests/sound.laughpool.test.ts (3 tests) 3510ms
+     ✓ asked for a row six times, a man starts only rows that have a file; with the files of all his rows but one taken away he starts that one alone  2785ms
+     ✓ each row of Vince's pool that the script calls a breath reads 5 pitched frames in 100 or fewer on its cut  688ms
+ ❯ |unit| tests/sound.noword.test.ts (31 tests | 2 failed) 29708ms
+     ✓ a row that goes first is sent as its words of the list; every other row as before; the script's row is not changed 2ms
+     ✓ the order puts them at its head in the lead's order, and the ceiling's walk buys them though no night of the table speaks them 3ms
+     ✓ the list is refused where a row is no wordless sound, is another man's, holds a word, or sends a string twice 2ms
+     ✓ the list on this branch: Donnie's five, then Sal's three that have no sound under another id, each a wordless sound of the script, read without a fault 251ms
+     ✓ a row bought alone by the rule of B4173: the list's strings pass (i) to (iv), and each of the ten takes that missed is named by line 55ms
+     ✓ separate bursts with pauses between them, as the old cut has, miss the check; one run, or bursts close together, pass it 50ms
+     ✓ the four lines of B612 (2) read the sound owner's own table as the lead's mail does 2ms
+     ✓ the rows the check names that stand on the lead's word: D1.r03, measured from its cut, named by (d), not cut  398ms
+     ✓ every kept row of the list that goes first is not named by the four lines, as its cut measures now  3481ms
+     ✓ versions A, B and C, measured again from the files made for Brandon's ear, read as the numbers printed beside every take  399ms
+     ✓ a kept row with no word is named in the listen-first list of Job 3 by the reason its record carries 3ms
+     ✓ a laugh the tool writes in one piece, with or without hyphens, is the row's sound; a word beside it is a word 3ms
+     ✓ every row with no word that has a cut carries them, in its record and in the copy beside its file in each set  4887ms
+     ✓ the level is loud inside a burst and low in the silence between two 18ms
+     ✓ how near a row that is not named sits to the lines: F1.04 by its short bursts, F1.03 by its widest silence 1ms
+     ✓ the three first takes B612 (3) keeps whole are the only ones measured again, and each is in the list of what ships 42ms
+     ✓ the four lines read it as they read a row made alone: B2.r01's cut is named by (c) and (d) 0ms
+     ✓ a named row leaves the scene's keep alone; the scene's lines and a row not named stay 1ms
+     ✓ its listen-first reason says where it was made; the measure writes the rows not kept where the plan reads them 1ms
+     ✓ every row the list of rows not kept names has no file and no cut, and the plan holds a scene left with only such rows  590ms
+     ✓ every voice row of the list has its sound file and its record in both sets 39ms
+     × every row with no word that has a cut carries bursts and level30 in the record of each set 50ms
+     ✓ no record lies in a set without its sound file, and the three ids of the 48 that have a file now have their record 16ms
+     ✓ the numbers are the lead's, and the guard knows the check by its name 0ms
+     ✓ red on three takes on record that are no hum, each a kept cut of one burst  2617ms
+     ✓ three held notes or more, no word, no long silence, inside the row's length: no line names it  6179ms
+     ✓ each line of the rule names its own miss  7441ms
+     ✓ the list's hums: F1.15 has its length from Sal's shortest shuffle; F1.40's is the lead's number, 4.00 s, the length of Sal's middle shuffle 2ms
+     × a tone reads over the bar, noise with no pitch reads under it, and silence reads no frame that sounds 1513ms
+     ✓ the script calls a row a breath by the word itself, in the row's text or in the text of the row a cue names 0ms
+     ✓ the rows the lead took out by name are out of the list of files, each with its cut kept and a wav for Brandon's ear; F1.17 reads over the bar and the cue D2.r04 under it  1654ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/sound.noword.test.ts > the record beside each shipped voice file (the lead's mail B915 (2), Dec 5, 2026) > every row with no word that has a cut carries bursts and level30 in the record of each set
+Error: ENOENT: no such file or directory, open '/home/user/workspace/VR-Poker/public/audio/opus/voice/F1.17.json'
+ ❯ tests/sound.noword.test.ts:538:28
+    536|     expect(ids.length).toBeGreaterThanOrEqual(15);
+    537|     for (const id of ids) for (const [set] of sets) {
+    538|       const r = JSON.parse(readFileSync(join(root, `public/audio/${set…
+       |                            ^
+    539|       expect(Array.isArray(r.bursts) && r.bursts.length > 0, `${set} $…
+    540|       expect(r.level30.length, `${set} ${id} level30`).toBe(Math.floor…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| tests/sound.noword.test.ts > a row the script calls a breath, by the pitch tool's own frames (the lead's B4697 (3)) > a tone reads over the bar, noise with no pitch reads under it, and silence reads no frame that sounds
+AssertionError: expected { sounding: 153, pitched: +0, …(1) } to deeply equal { Object (sounding, pitched, ...) }
+
+- Expected
++ Received
+
+  {
+    "in100": 0,
+    "pitched": 0,
+-   "sounding": 0,
++   "sounding": 153,
+  }
+
+ ❯ tests/sound.noword.test.ts:669:78
+    667|     expect(breath.sounding).toBeGreaterThan(100);
+    668|     expect(breath.in100).toBeLessThanOrEqual(BREATH9.maxPitchedIn100);
+    669|     expect(pitchedShare(new Float32Array(Math.round(seconds * rate)), …
+       |                                                                              ^
+    670|     expect(BREATH9.maxPitchedIn100).toBe(5);
+    671|     expect(pitchedWords(pitched)).toContain("the bar for a row the scr…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 32 passed (34)
+   Start at  06:21:49
+   Duration  30.78s (transform 2.46s, setup 0ms, import 3.31s, tests 33.22s, environment 0ms)
+

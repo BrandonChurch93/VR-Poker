@@ -1,0 +1,23 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ |unit| tests/sound.noplace.test.ts (21 tests) 3977ms
+     ✓ every such row: the listed number equals BS.1770 over both channels of the shipped file within 0.1 dB  591ms
+     ✓ bed.room_tone: -37.23 over both channels and -40.36 folded, as the tools' owner measured; the list says -37.2  662ms
+     ✓ a piece with no place and two channels carries `lufsChannels: 2` and `foldLufs`, the one-channel number within 0.05 dB  422ms
+     ✓ the list's record has the same on each set's file  339ms
+     ✓ bed.fan_motor is placed, its shipped file has two channels, and its number is the one-channel one as before  328ms
+     ✓ every other bed piece of the list: the listed number is the one-channel one, to the last digit  1254ms
+ ✓ |unit| tests/sound.noword.test.ts (23 tests) 8650ms
+     ✓ the rows the check names that stand on the lead's word: D1.r03, measured from its cut, named by (d), not cut  390ms
+     ✓ every kept row of the list that goes first is not named by the four lines, as its cut measures now  2490ms
+     ✓ versions A, B and C, measured again from the files made for Brandon's ear, read as the numbers printed beside every take  385ms
+     ✓ every row with no word that has a cut carries them, in its record and in the copy beside its file in each set  4256ms
+     ✓ every row the list of rows not kept names has no file and no cut, and the plan holds a scene left with only such rows  496ms
+
+ Test Files  2 passed (2)
+      Tests  44 passed (44)
+   Start at  22:56:30
+   Duration  9.41s (transform 980ms, setup 0ms, import 1.84s, tests 12.63s, environment 0ms)
+
+exit 0

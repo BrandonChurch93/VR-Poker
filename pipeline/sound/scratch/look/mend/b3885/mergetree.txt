@@ -1,0 +1,25 @@
+0ea007186e7db28265065a3d4fe2cef2722bd8a8
+kit/CLOCK.json
+kit/PROGRESS.md
+pipeline/faces/records/bake.json
+public/faces/index.json
+src/sound/PLAYED.md
+src/sound/player.ts
+tests/talk.siren.test.ts
+
+Auto-merging kit/CLOCK.json
+CONFLICT (content): Merge conflict in kit/CLOCK.json
+Auto-merging kit/PROGRESS.md
+CONFLICT (content): Merge conflict in kit/PROGRESS.md
+Auto-merging pipeline/faces/records/bake.json
+CONFLICT (content): Merge conflict in pipeline/faces/records/bake.json
+Auto-merging public/faces/index.json
+CONFLICT (content): Merge conflict in public/faces/index.json
+Auto-merging src/sound/PLAYED.md
+CONFLICT (content): Merge conflict in src/sound/PLAYED.md
+Auto-merging src/sound/player.ts
+CONFLICT (content): Merge conflict in src/sound/player.ts
+Auto-merging tests/livesound.demand.test.ts
+Auto-merging tests/talk.siren.test.ts
+CONFLICT (content): Merge conflict in tests/talk.siren.test.ts
+Auto-merging tests/talk.wordtimes.test.ts

@@ -152,6 +152,9 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
     return have;
   };
 
+  const blankMap = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1, THREE.RGBAFormat, THREE.UnsignedByteType);
+  blankMap.colorSpace = THREE.SRGBColorSpace;
+  blankMap.needsUpdate = true;
   const sheet = (name: string, overAll: boolean, roomLit = false, emissiveFloor = 0, castShadow = true): THREE.Object3D => {
     if (roughBatch) {
       // Logical pose proxy on rough tier (0 draw calls; pixels are drawn by the two batched meshes).
@@ -170,6 +173,10 @@ export const buildWords = (stage: Stage, ctx: Ctx) => {
           metalness: 0.0,
           envMapIntensity: 0.0,
           specularIntensity: 0.0,
+          // B4561 (2), a trial: a lit sheet holds a 1 px map from the start (never drawn: the sheet is hidden until
+          // show() gives it its own), so the program it is shown with can be linked while the lobby stands.
+          map: blankMap,
+          emissiveMap: emissiveFloor > 0 ? blankMap : null,
           transparent: true,
           depthWrite: !overAll,
           depthTest: !overAll,

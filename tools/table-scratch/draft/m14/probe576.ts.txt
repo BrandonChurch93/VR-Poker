@@ -1,0 +1,24 @@
+  it.only("zz probe", () => {
+    const P = LEANING.p;
+    const out: string[] = [];
+    for (const [name, kind, to] of (process.env.ZZ_GLASS ? [["glass let go", "glass", null]] : [["glass let go", "glass", null], ["keys to (0, 0.1)", "keys", [0, 0.1]], ["keys to (-0.42, -0.1)", "keys", [-0.42, -0.1]], ["keys to (-0.45, 0)", "keys", [-0.45, 0]]]) as any) {
+      let n = 0, kept = 0, inH = 0, inHkept = 0, meet = 0, meetKept = 0, most = 0, noWay = 0;
+      const ms: number[] = [];
+      let worst = "";
+      for (let h = 0; h < 12; h++) for (const rad of [0.05, 0.1, 0.2, 0.3]) for (let a = 0; a < 12; a++) {
+        const from: Vec3 = [P[0] + rad * Math.cos((a * Math.PI) / 6), 1.0 + 0.05 * h, P[2] + rad * Math.sin((a * Math.PI) / 6)];
+        const r = sentWay(LEANING, kind, from, to as any);
+        n++;
+        ms.push(r.ms0);
+        const k = r.heldBy < 0.001;
+        if (k) kept++;
+        if (r.inHead > 0) { inH++; if (k) inHkept++; if (r.inHead > most) most = r.inHead; }
+        if (r.meets > 0) { meet++; if (k) meetKept++; }
+        if (r.onWay === 0) noWay++;
+        if (r.ms0 >= Math.max(...ms)) worst = `${from.map((v) => v.toFixed(2)).join(", ")}`;
+      }
+      ms.sort((x, y) => x - y);
+      out.push(`${name}: ${n} places, ${kept} kept by the hand; middle in head at ${inH} (${inHkept} kept), most ${most} ticks; skin in outline at ${meet} (${meetKept} kept); no way at ${noWay}; let-go tick ms median ${ms[n >> 1].toFixed(2)} p90 ${ms[Math.floor(n * 0.9)].toFixed(2)} worst ${ms[n - 1].toFixed(2)} at (${worst})`);
+    }
+    console.log("PROBE\n" + out.join("\n") + "\n" + JSON.stringify((globalThis as any).ZZT));
+  }, 600000);

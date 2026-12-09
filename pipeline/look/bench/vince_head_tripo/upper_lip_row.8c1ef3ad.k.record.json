@@ -1,0 +1,88 @@
+{
+ "what": "The upper lip over the upper teeth at the laugh's still, against the copy's (lead's B3157 (3)): in the copy the lip runs lit into the teeth; a reader (tz4 on m128) measured dark between lip and teeth in every column of the pair's still.",
+ "commit": "8c1ef3ada34619ba0a1fbce424e0cb8b49f1f8a1",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "still": "Vince, line C6.21, face laugh, preset hand.before-draw, the seat's eye, 13.3 degrees upright, 1280 by 720; the laugh starts at tick 1,200 and the still stands 60 ticks on; whether a blink stands in it: UNKNOWN",
+ "reads": {
+  "bandShareOfTheRowsWidth": 0.06,
+  "litShare": 0.6,
+  "darkUnderLum": 25,
+  "teethRedLessBlueUnder": 45,
+  "teethLeastOver": 95,
+  "copyUpperRowBox": [
+   540,
+   535,
+   690,
+   582
+  ],
+  "cut": [
+   400,
+   330,
+   880,
+   690
+  ],
+  "paintSkin": [
+   208,
+   191,
+   191
+  ]
+ },
+ "work": "out/work/vince_tripo/e9c9870e/lit_k",
+ "theCopy": {
+  "columnsWithTheUpperRow": 132,
+  "theUpperRowsWidthPx": 134,
+  "bandTallPx": 8,
+  "litLevelLum": 137.6,
+  "bandPx": 1056,
+  "upperLipShowingPx": 920,
+  "share": 0.871,
+  "pxFromTheTeethsTopToTheFirstUpperLipShowing": {
+   "mean": 0.0,
+   "greatest": 0,
+   "meanAsAShareOfTheRowsWidth": 0.0
+  },
+  "columnsWithAPxUnderLum25InTheBand": 0,
+  "leastLumInTheBand": 69.1
+ },
+ "barShare": 0.871,
+ "tiers": {
+  "film": {
+   "columnsWithTheUpperRow": 271,
+   "theUpperRowsWidthPx": 271,
+   "bandTallPx": 16,
+   "litLevelLum": 88.7,
+   "bandPx": 4336,
+   "upperLipShowingPx": 629,
+   "share": 0.145,
+   "pxFromTheTeethsTopToTheFirstUpperLipShowing": {
+    "mean": 10.58,
+    "greatest": 23,
+    "meanAsAShareOfTheRowsWidth": 0.0391
+   },
+   "columnsWithAPxUnderLum25InTheBand": 271,
+   "leastLumInTheBand": 0.2
+  },
+  "rough": {
+   "columnsWithTheUpperRow": 273,
+   "theUpperRowsWidthPx": 273,
+   "bandTallPx": 16,
+   "litLevelLum": 118.5,
+   "bandPx": 4368,
+   "upperLipShowingPx": 1849,
+   "share": 0.423,
+   "pxFromTheTeethsTopToTheFirstUpperLipShowing": {
+    "mean": 9.16,
+    "greatest": 23,
+    "meanAsAShareOfTheRowsWidth": 0.0336
+   },
+   "columnsWithAPxUnderLum25InTheBand": 86,
+   "leastLumInTheBand": 0.4
+  }
+ },
+ "met": false,
+ "notMet": [
+  "film: 0.145 of the band is upper lip showing against the copy's 0.871",
+  "rough: 0.423 of the band is upper lip showing against the copy's 0.871"
+ ]
+}

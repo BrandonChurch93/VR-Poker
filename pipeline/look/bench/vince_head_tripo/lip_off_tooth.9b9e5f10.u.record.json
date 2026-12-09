@@ -1,0 +1,127 @@
+{
+ "what": "python3 lip_off_tooth.py <pair folder> <out folder> [<record.json> [<json of a trial's own numbers>]] The kit's rule (tests/faces.head.vince.test.ts, \"no point of the teeth or the tongue lies deeper than 0.2 mm in the flesh in any of his faces\") is read here as the test reads it: a hard point (teeth, tongue; one of each place) is through the flesh where a ray from it along +z crosses the soft surface (skin, the mouth's inside) an odd number of times and one of the two tilted rays does too; its depth is its distance to the nearest soft triangle. For every face of pipeline/heads/vince/presets.json, on each tier of \"tiers\": where a point lies deeper than deeperThanM and the nearest soft triangle is skin behind the lips on all three points (the file's extras.skinBehindTheLips: skin no eye sees from before the lips), that triangle's three places are moved straight toward the point until the point lies leaveDepthM deep. The move is written into the lists of \"into\" (the shapes of that face that already move the place), shared by how much each moves it and divided by the face's weight of the shape, so the file's bytes stay as they are: no list grows, no rest place, no colour, no normal and no other shape changes. A place that is in none of the lists, or a triangle that is not wholly behind the lips, is left and written under \"left\" (the row then stays red by name). A tier not in \"tiers\" is copied as it is. Every face's count is written before and after.",
+ "commit": "9b9e5f1097505ac4d4d575bb8c0ba2e3adb2c312",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "step": {
+  "deeperThanM": 0.0002,
+  "leaveDepthM": 0.0001,
+  "into": [
+   "mouthSmileLeft",
+   "mouthSmileRight"
+  ],
+  "tiers": [
+   "rough"
+  ],
+  "rounds": 4
+ },
+ "film": {
+  "copiedAsItIs": true,
+  "bytesBeforeAndAfter": [
+   9990576,
+   9990576
+  ],
+  "gitBlobBeforeAndAfter": [
+   "9a83d8be1c68e91040161031174af03f585d65aa",
+   "9a83d8be1c68e91040161031174af03f585d65aa"
+  ]
+ },
+ "rough": {
+  "facesBefore": {
+   "rest": {
+    "through": 0,
+    "deeperThanDeeperThanM": 0,
+    "deepestMm": 0.0
+   },
+   "laugh": {
+    "through": 0,
+    "deeperThanDeeperThanM": 0,
+    "deepestMm": 0.0
+   },
+   "scowl": {
+    "through": 0,
+    "deeperThanDeeperThanM": 0,
+    "deepestMm": 0.0
+   },
+   "sideEye": {
+    "through": 0,
+    "deeperThanDeeperThanM": 0,
+    "deepestMm": 0.0
+   },
+   "smile": {
+    "through": 1,
+    "deeperThanDeeperThanM": 1,
+    "deepestMm": 0.23
+   }
+  },
+  "facesAfter": {
+   "rest": {
+    "through": 0,
+    "deeperThanDeeperThanM": 0,
+    "deepestMm": 0.0
+   },
+   "laugh": {
+    "through": 0,
+    "deeperThanDeeperThanM": 0,
+    "deepestMm": 0.0
+   },
+   "scowl": {
+    "through": 0,
+    "deeperThanDeeperThanM": 0,
+    "deepestMm": 0.0
+   },
+   "sideEye": {
+    "through": 0,
+    "deeperThanDeeperThanM": 0,
+    "deepestMm": 0.0
+   },
+   "smile": {
+    "through": 1,
+    "deeperThanDeeperThanM": 0,
+    "deepestMm": 0.1
+   }
+  },
+  "mends": [
+   {
+    "round": 0,
+    "face": "smile",
+    "point": 5846,
+    "part": "teeth_upper",
+    "depthBeforeMm": 0.23,
+    "triangle": [
+     1850,
+     1829,
+     1844
+    ],
+    "pointsMovedWithTheirCopies": [
+     1829,
+     1844,
+     1850
+    ],
+    "moveAtTheFaceMm": [
+     0.0492,
+     -0.0977,
+     0.0709
+    ],
+    "into": [
+     "mouthSmileLeft",
+     "mouthSmileRight"
+    ]
+   }
+  ],
+  "left": [],
+  "pointsMoved": 3,
+  "greatestMoveAtItsFaceMm": 0.1303,
+  "restPlacesMoved": 0,
+  "coloursChanged": 0,
+  "bytesBeforeAndAfter": [
+   3540812,
+   3540812
+  ],
+  "gitBlobBeforeAndAfter": [
+   "7a9bf126bf8caa5596b92ee72112579a6bda7579",
+   "85eb304cf4094956fc4ecbe3c293242472f47724"
+  ],
+  "sha256After": "039d56b8324d1597a58fc4c613519e04f144332dc57c1c1dfad6596a87850342"
+ }
+}

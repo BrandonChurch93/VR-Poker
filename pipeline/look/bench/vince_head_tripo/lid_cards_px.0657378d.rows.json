@@ -1,0 +1,528 @@
+{
+ "commit": "0657378d42684f32c4828edb5393563d7b2394b1",
+ "changes": 0,
+ "drawnOnTheGamesCommit": "219d1e6a6b835260377af4b50bfacf0501b19f73",
+ "headMirrored": false,
+ "placeM": [
+  0,
+  1.32,
+  0.9
+ ],
+ "aimM": [
+  -0.69071,
+  1.27933,
+  0.01611
+ ],
+ "aimInTheHeadsFrameM": [
+  0,
+  -0.002,
+  0.03
+ ],
+ "uprightDeg": 13.3,
+ "px": 1920,
+ "startTick": null,
+ "blink": false,
+ "theShouldersTurnOfThatTickLaid": false,
+ "pair": {
+  "pipeline/heads/vince/tripo/built/vince-head.film.glb": "4615886d9f7f94820a665dac23c1467854834535",
+  "pipeline/heads/vince/tripo/built/vince-head.rough.glb": "e818c2395daf9cafb2748da2df6cc8b88f17f903"
+ },
+ "hisFileSha256": "7c04bca4309fc9b6ea906cec484fe2a6a7218127b398e6734cad4b255fb55af6",
+ "ballsMiddlesAtPxLeftThenRight": [
+  {
+   "x": 1018.87,
+   "y": 855.74,
+   "alongTheLensM": 1.17315,
+   "tenMmAlongItsParentsAxesAtPx": {
+    "x": [
+     1057.86,
+     853.66
+    ],
+    "y": [
+     1045.48,
+     793.8
+    ],
+    "z": [
+     1070.86,
+     889.13
+    ]
+   }
+  },
+  {
+   "x": 573.92,
+   "y": 876.98,
+   "alongTheLensM": 1.09206,
+   "tenMmAlongItsParentsAxesAtPx": {
+    "x": [
+     619.11,
+     874.59
+    ],
+    "y": [
+     601.28,
+     810.48
+    ],
+    "z": [
+     627.81,
+     912.95
+    ]
+   }
+  }
+ ],
+ "nearBoxPx": [
+  780,
+  820,
+  880,
+  980
+ ],
+ "farBoxPx": [
+  1090,
+  860,
+  1290,
+  1040
+ ],
+ "theFloor": {
+  "what": "each tier drawn twice on this tree by this tool: px that differ, picture by picture (null: that tier was drawn once)",
+  "pictures": {
+   "rough": {
+    "rough.d018.at13p3.depth.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "rough.d018.at13p3.lit.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "rough.d018.at13p3.own.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "rough.d018.at13p3.probe.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "rough.d018.x.depth.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "rough.d018.x.lit.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "rough.d018.x.own.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "rough.d018.x.probe.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "rough.d045.at13p3.depth.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "rough.d045.at13p3.lit.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "rough.d045.at13p3.own.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "rough.d045.at13p3.probe.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "rough.d045.x.depth.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "rough.d045.x.lit.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "rough.d045.x.own.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "rough.d045.x.probe.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "rough.rest.at13p3.depth.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "rough.rest.at13p3.lit.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "rough.rest.at13p3.own.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "rough.rest.at13p3.probe.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "rough.rest.x.depth.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "rough.rest.x.lit.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "rough.rest.x.own.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "rough.rest.x.probe.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    }
+   },
+   "film": {
+    "film.d018.at13p3.depth.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "film.d018.at13p3.lit.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "film.d018.at13p3.own.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "film.d018.at13p3.probe.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "film.d018.x.depth.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "film.d018.x.lit.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "film.d018.x.own.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "film.d018.x.probe.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "film.d045.at13p3.depth.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "film.d045.at13p3.lit.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "film.d045.at13p3.own.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "film.d045.at13p3.probe.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "film.d045.x.depth.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "film.d045.x.lit.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "film.d045.x.own.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "film.d045.x.probe.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "film.rest.at13p3.depth.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "film.rest.at13p3.lit.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "film.rest.at13p3.own.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "film.rest.at13p3.probe.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "film.rest.x.depth.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "film.rest.x.lit.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "film.rest.x.own.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    },
+    "film.rest.x.probe.png": {
+     "pxThatDiffer": 0,
+     "largest": 0
+    }
+   }
+  },
+  "mostInACountingPicture": {
+   "rough": 0,
+   "film": 0
+  }
+ },
+ "hisFileAtRest": {
+  "theNearLidsNoseEnd": {
+   "rowsWithSkinOverTheSkinBesideIt": 64,
+   "tallestUnbrokenRunOfThemPx": 63,
+   "stepMmMedian": 10.91,
+   "stepMmLargest": 14.82,
+   "lowestSuchRowPx": 940,
+   "pxPairsSidewaysOverTheStep": 106,
+   "pxPairsUpAndDownOverTheStep": 79
+  },
+  "theFarLidsLobe": {
+   "px": 4085,
+   "lowestRowPx": 906,
+   "widestRowPx": 102,
+   "outermostColumnPx": 1253,
+   "fillOfTheBoxAtItsLowestOuterCorner": 0.528
+  }
+ },
+ "stills": {
+  "film.rest": {
+   "theNearLidsNoseEnd": {
+    "rowsWithSkinOverTheSkinBesideIt": 85,
+    "tallestUnbrokenRunOfThemPx": 72,
+    "stepMmMedian": 4.41,
+    "stepMmLargest": 15.94,
+    "lowestSuchRowPx": 927,
+    "pxPairsSidewaysOverTheStep": 139,
+    "pxPairsUpAndDownOverTheStep": 103
+   },
+   "theFarLidsLobe": {
+    "px": 3931,
+    "lowestRowPx": 906,
+    "widestRowPx": 93,
+    "outermostColumnPx": 1253,
+    "fillOfTheBoxAtItsLowestOuterCorner": 0.524,
+    "pxOutsideHisFilesLobe": 88,
+    "whitePx": 78,
+    "discPx": 1857
+   },
+   "met": {
+    "atRestTheNearWallNoTallerThanHisFiles": false
+   }
+  },
+  "film.d018": {
+   "theNearLidsNoseEnd": {
+    "rowsWithSkinOverTheSkinBesideIt": 108,
+    "tallestUnbrokenRunOfThemPx": 81,
+    "stepMmMedian": 7.7,
+    "stepMmLargest": 21.17,
+    "lowestSuchRowPx": 947,
+    "pxPairsSidewaysOverTheStep": 169,
+    "pxPairsUpAndDownOverTheStep": 82,
+    "printedNotCounted": {
+     "lowestSuchRowPx": 947,
+     "hisFilesLowestSuchRowPx": 940,
+     "theFollowReckonedFromTheBallsTurnRows": 14.9,
+     "lowestRowUnderHisFilesPlusTheFollowPx": -7.9,
+     "tallestUnbrokenRunPx": 81,
+     "hisFilesTallestUnbrokenRunPx": 63,
+     "theNearWallNoTallerThanHisFiles": false
+    }
+   },
+   "theFarLidsLobe": {
+    "px": 5076,
+    "lowestRowPx": 919,
+    "widestRowPx": 92,
+    "outermostColumnPx": 1252,
+    "fillOfTheBoxAtItsLowestOuterCorner": 0.576,
+    "pxOutsideHisFilesLobe": 1229,
+    "whitePx": 64,
+    "discPx": 1090,
+    "printedNotCounted": {
+     "lowestRowPx": 919,
+     "hisFilesLowestRowPx": 906,
+     "theFollowReckonedFromTheBallsTurnRows": 13.8,
+     "lowestRowUnderHisFilesPlusTheFollowPx": -0.8,
+     "pxOutsideHisFilesLobe": 1229
+    }
+   },
+   "met": {
+    "theNearWallNoTallerThanItsOwnRestsAndTheGive": false,
+    "theNearWallsLargestStepNoLargerThanItsOwnRestsAndTheGive": false,
+    "theFarLobesCornersFillWithinTheGiveOfItsOwnRests": false
+   }
+  },
+  "film.d045": {
+   "theNearLidsNoseEnd": {
+    "rowsWithSkinOverTheSkinBesideIt": 120,
+    "tallestUnbrokenRunOfThemPx": 99,
+    "stepMmMedian": 7.65,
+    "stepMmLargest": 18.55,
+    "lowestSuchRowPx": 969,
+    "pxPairsSidewaysOverTheStep": 155,
+    "pxPairsUpAndDownOverTheStep": 88,
+    "printedNotCounted": {
+     "lowestSuchRowPx": 969,
+     "hisFilesLowestSuchRowPx": 940,
+     "theFollowReckonedFromTheBallsTurnRows": 35.7,
+     "lowestRowUnderHisFilesPlusTheFollowPx": -6.7,
+     "tallestUnbrokenRunPx": 99,
+     "hisFilesTallestUnbrokenRunPx": 63,
+     "theNearWallNoTallerThanHisFiles": false
+    }
+   },
+   "theFarLidsLobe": {
+    "px": 6603,
+    "lowestRowPx": 941,
+    "widestRowPx": 91,
+    "outermostColumnPx": 1253,
+    "fillOfTheBoxAtItsLowestOuterCorner": 0.597,
+    "pxOutsideHisFilesLobe": 2784,
+    "whitePx": 0,
+    "discPx": 479,
+    "printedNotCounted": {
+     "lowestRowPx": 941,
+     "hisFilesLowestRowPx": 906,
+     "theFollowReckonedFromTheBallsTurnRows": 33.2,
+     "lowestRowUnderHisFilesPlusTheFollowPx": 1.8,
+     "pxOutsideHisFilesLobe": 2784
+    }
+   },
+   "met": {
+    "theNearWallNoTallerThanItsOwnRestsAndTheGive": false,
+    "theNearWallsLargestStepNoLargerThanItsOwnRestsAndTheGive": false,
+    "theFarLobesCornersFillWithinTheGiveOfItsOwnRests": false
+   }
+  },
+  "rough.rest": {
+   "theNearLidsNoseEnd": {
+    "rowsWithSkinOverTheSkinBesideIt": 67,
+    "tallestUnbrokenRunOfThemPx": 42,
+    "stepMmMedian": 4.38,
+    "stepMmLargest": 12.01,
+    "lowestSuchRowPx": 929,
+    "pxPairsSidewaysOverTheStep": 98,
+    "pxPairsUpAndDownOverTheStep": 61
+   },
+   "theFarLidsLobe": {
+    "px": 3852,
+    "lowestRowPx": 905,
+    "widestRowPx": 90,
+    "outermostColumnPx": 1253,
+    "fillOfTheBoxAtItsLowestOuterCorner": 0.625,
+    "pxOutsideHisFilesLobe": 120,
+    "whitePx": 76,
+    "discPx": 1930
+   },
+   "met": {
+    "atRestTheNearWallNoTallerThanHisFiles": true
+   }
+  },
+  "rough.d018": {
+   "theNearLidsNoseEnd": {
+    "rowsWithSkinOverTheSkinBesideIt": 89,
+    "tallestUnbrokenRunOfThemPx": 45,
+    "stepMmMedian": 5.82,
+    "stepMmLargest": 21.33,
+    "lowestSuchRowPx": 948,
+    "pxPairsSidewaysOverTheStep": 92,
+    "pxPairsUpAndDownOverTheStep": 49,
+    "printedNotCounted": {
+     "lowestSuchRowPx": 948,
+     "hisFilesLowestSuchRowPx": 940,
+     "theFollowReckonedFromTheBallsTurnRows": 14.9,
+     "lowestRowUnderHisFilesPlusTheFollowPx": -6.9,
+     "tallestUnbrokenRunPx": 45,
+     "hisFilesTallestUnbrokenRunPx": 63,
+     "theNearWallNoTallerThanHisFiles": true
+    }
+   },
+   "theFarLidsLobe": {
+    "px": 4927,
+    "lowestRowPx": 919,
+    "widestRowPx": 89,
+    "outermostColumnPx": 1252,
+    "fillOfTheBoxAtItsLowestOuterCorner": 0.642,
+    "pxOutsideHisFilesLobe": 1210,
+    "whitePx": 77,
+    "discPx": 1141,
+    "printedNotCounted": {
+     "lowestRowPx": 919,
+     "hisFilesLowestRowPx": 906,
+     "theFollowReckonedFromTheBallsTurnRows": 13.8,
+     "lowestRowUnderHisFilesPlusTheFollowPx": -0.8,
+     "pxOutsideHisFilesLobe": 1210
+    }
+   },
+   "met": {
+    "theNearWallNoTallerThanItsOwnRestsAndTheGive": true,
+    "theNearWallsLargestStepNoLargerThanItsOwnRestsAndTheGive": false,
+    "theFarLobesCornersFillWithinTheGiveOfItsOwnRests": true
+   }
+  },
+  "rough.d045": {
+   "theNearLidsNoseEnd": {
+    "rowsWithSkinOverTheSkinBesideIt": 108,
+    "tallestUnbrokenRunOfThemPx": 57,
+    "stepMmMedian": 5.57,
+    "stepMmLargest": 17.69,
+    "lowestSuchRowPx": 968,
+    "pxPairsSidewaysOverTheStep": 122,
+    "pxPairsUpAndDownOverTheStep": 59,
+    "printedNotCounted": {
+     "lowestSuchRowPx": 968,
+     "hisFilesLowestSuchRowPx": 940,
+     "theFollowReckonedFromTheBallsTurnRows": 35.7,
+     "lowestRowUnderHisFilesPlusTheFollowPx": -7.7,
+     "tallestUnbrokenRunPx": 57,
+     "hisFilesTallestUnbrokenRunPx": 63,
+     "theNearWallNoTallerThanHisFiles": true
+    }
+   },
+   "theFarLidsLobe": {
+    "px": 6340,
+    "lowestRowPx": 940,
+    "widestRowPx": 87,
+    "outermostColumnPx": 1251,
+    "fillOfTheBoxAtItsLowestOuterCorner": 0.674,
+    "pxOutsideHisFilesLobe": 2682,
+    "whitePx": 0,
+    "discPx": 506,
+    "printedNotCounted": {
+     "lowestRowPx": 940,
+     "hisFilesLowestRowPx": 906,
+     "theFollowReckonedFromTheBallsTurnRows": 33.2,
+     "lowestRowUnderHisFilesPlusTheFollowPx": 0.8,
+     "pxOutsideHisFilesLobe": 2682
+    }
+   },
+   "met": {
+    "theNearWallNoTallerThanItsOwnRestsAndTheGive": false,
+    "theNearWallsLargestStepNoLargerThanItsOwnRestsAndTheGive": false,
+    "theFarLobesCornersFillWithinTheGiveOfItsOwnRests": true
+   }
+  }
+ },
+ "notMetByNameAtRest": [
+  "film at rest: the near wall 72 px tall, his file's 63 (lead's B2063 (3): its own line, taken after the look down)"
+ ],
+ "readingsNotMetAtTheLookDown": 9
+}

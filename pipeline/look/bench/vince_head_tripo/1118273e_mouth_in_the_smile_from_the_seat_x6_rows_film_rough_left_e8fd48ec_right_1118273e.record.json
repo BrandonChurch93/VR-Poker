@@ -1,0 +1,1431 @@
+{
+ "commit": "1118273e9620ed59dce153d5b17c16c124384fe3",
+ "changes": 0,
+ "jpegQuality": 90,
+ "headMirrored": false,
+ "bodyMirrored": false,
+ "engine": "the game's page (three.js) in headless Chromium, src/world/bench/holes.mjs of the scratch worktree",
+ "light": "the game's own light at the scratch worktree's commit; skin, eye white and hair colour from the seat are the light's",
+ "camera": {
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimedAtTheHeadsOwnPlaceM": [
+   0.004,
+   -0.112,
+   0.045
+  ],
+  "fovDeg": 8.37,
+  "pixelsLaid": [
+   200,
+   260,
+   760,
+   680
+  ],
+  "note": "6x: the seat's own picture has a field of view of 50 degrees"
+ },
+ "game": {
+  "scratchWorktreeCommit": "8178149763bbb3e8d69c456c1b2534fc1375fbd2",
+  "scratchWorktreeChanged": [
+   "M public/assets/men/vince-head.film.glb",
+   " M public/assets/men/vince-head.rough.glb",
+   " M src/capture/api.ts"
+  ],
+  "note": "the scratch worktree is the joined game with this bench tool added (src/world/bench/holes.mjs, copied there from pipeline/heads/vince/tripo/holes.mjs of this commit) and the head's two files replaced by each build's in turn; the shapes are set on the head as given and each eyeball is turned by the two angles its eyeLook weights stand for (eye_turn.py); where a face has a turn, the head and neck bones are turned by the game's own rule (src/faces/body.ts applyBody)",
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ]
+ },
+ "leftBuild": {
+  "commit": "e8fd48ec22f66257408dacc1c481f29c3c049ea9",
+  "tiers": {
+   "film": {
+    "file": "vince-head.film.glb",
+    "bytes": 9782472,
+    "sha256": "91fe9d3e7865c05245da88dab2128f55630d795d4b9cb2894fb0b3aa84dc8a12",
+    "points": 28536,
+    "triangles": 52132,
+    "draws": 4,
+    "shapes": 68,
+    "eyeballs": {
+     "points": 834,
+     "triangles": 1472,
+     "ringsDeg": {
+      "eyeball_L": [
+       5.72,
+       11.44,
+       17.16,
+       22.88,
+       23.62,
+       23.62,
+       32.0,
+       42.0,
+       52.0,
+       62.0,
+       72.0,
+       88.0,
+       105.0
+      ],
+      "eyeball_R": [
+       5.34,
+       10.69,
+       16.03,
+       21.38,
+       22.12,
+       22.12,
+       32.0,
+       42.0,
+       52.0,
+       62.0,
+       72.0,
+       88.0,
+       105.0
+      ]
+     },
+     "ringsRadiusMm": {
+      "eyeball_L": [
+       26.58,
+       26.14,
+       25.61,
+       25.24,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0
+      ],
+      "eyeball_R": [
+       26.57,
+       26.16,
+       25.75,
+       25.04,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0
+      ]
+     },
+     "segments": 32,
+     "pictureBytes": 20896,
+     "tilePx": 384,
+     "filled": {
+      "left": {
+       "texelsOfHisPaintedEye": 31182,
+       "texelsTakenWhole": 19718,
+       "whiteOfTheFill": [
+        246.0,
+        227.9,
+        227.0
+       ],
+       "discMiddleOfTheFill": [
+        11.0,
+        11.0,
+        19.0
+       ]
+      },
+      "right": {
+       "texelsOfHisPaintedEye": 31022,
+       "texelsTakenWhole": 20175,
+       "whiteOfTheFill": [
+        249.0,
+        228.3,
+        228.1
+       ],
+       "discMiddleOfTheFill": [
+        15.4,
+        14.6,
+        23.6
+       ]
+      }
+     }
+    },
+    "coloursBitsAChannel": 8
+   },
+   "rough": {
+    "file": "vince-head.rough.glb",
+    "bytes": 3529584,
+    "sha256": "601d09a9edb589fa67cb4429ca2e75987f30643f54ebfa82c19ea15d4b734978",
+    "points": 7812,
+    "triangles": 13522,
+    "draws": 4,
+    "shapes": 68,
+    "eyeballs": {
+     "points": 482,
+     "triangles": 816,
+     "ringsDeg": {
+      "eyeball_L": [
+       11.44,
+       22.88,
+       23.62,
+       23.62,
+       32.0,
+       44.0,
+       56.0,
+       70.0,
+       87.5,
+       105.0
+      ],
+      "eyeball_R": [
+       10.69,
+       21.38,
+       22.12,
+       22.12,
+       32.0,
+       44.0,
+       56.0,
+       70.0,
+       87.5,
+       105.0
+      ]
+     },
+     "ringsRadiusMm": {
+      "eyeball_L": [
+       26.14,
+       25.24,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0
+      ],
+      "eyeball_R": [
+       26.16,
+       25.04,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0
+      ]
+     },
+     "segments": 24,
+     "pictureBytes": 11737,
+     "tilePx": 256,
+     "filled": {
+      "left": {
+       "texelsOfHisPaintedEye": 13849,
+       "texelsTakenWhole": 8870,
+       "whiteOfTheFill": [
+        246.0,
+        227.9,
+        227.0
+       ],
+       "discMiddleOfTheFill": [
+        11.5,
+        11.3,
+        19.3
+       ]
+      },
+      "right": {
+       "texelsOfHisPaintedEye": 13790,
+       "texelsTakenWhole": 9068,
+       "whiteOfTheFill": [
+        249.0,
+        228.3,
+        228.1
+       ],
+       "discMiddleOfTheFill": [
+        14.8,
+        13.6,
+        21.8
+       ]
+      }
+     }
+    },
+    "coloursBitsAChannel": 8
+   }
+  }
+ },
+ "rightBuild": {
+  "commit": "1118273e9620ed59dce153d5b17c16c124384fe3",
+  "tiers": {
+   "film": {
+    "file": "vince-head.film.glb",
+    "bytes": 9782444,
+    "sha256": "9771c9213ab5026225970e6d5f72e6d6e1f72bea858082de1c8fdd3cd037be1b",
+    "points": 28536,
+    "triangles": 52132,
+    "draws": 4,
+    "shapes": 68,
+    "eyeballs": {
+     "points": 834,
+     "triangles": 1472,
+     "ringsDeg": {
+      "eyeball_L": [
+       5.72,
+       11.44,
+       17.16,
+       22.88,
+       23.62,
+       23.62,
+       32.0,
+       42.0,
+       52.0,
+       62.0,
+       72.0,
+       88.0,
+       105.0
+      ],
+      "eyeball_R": [
+       5.34,
+       10.69,
+       16.03,
+       21.38,
+       22.12,
+       22.12,
+       32.0,
+       42.0,
+       52.0,
+       62.0,
+       72.0,
+       88.0,
+       105.0
+      ]
+     },
+     "ringsRadiusMm": {
+      "eyeball_L": [
+       26.58,
+       26.14,
+       25.61,
+       25.24,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0
+      ],
+      "eyeball_R": [
+       26.57,
+       26.16,
+       25.75,
+       25.04,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0
+      ]
+     },
+     "segments": 32,
+     "pictureBytes": 20896,
+     "tilePx": 384,
+     "filled": {
+      "left": {
+       "texelsOfHisPaintedEye": 31182,
+       "texelsTakenWhole": 19718,
+       "whiteOfTheFill": [
+        246.0,
+        227.9,
+        227.0
+       ],
+       "discMiddleOfTheFill": [
+        11.0,
+        11.0,
+        19.0
+       ]
+      },
+      "right": {
+       "texelsOfHisPaintedEye": 31022,
+       "texelsTakenWhole": 20175,
+       "whiteOfTheFill": [
+        249.0,
+        228.3,
+        228.1
+       ],
+       "discMiddleOfTheFill": [
+        15.4,
+        14.6,
+        23.6
+       ]
+      }
+     }
+    },
+    "coloursBitsAChannel": 8
+   },
+   "rough": {
+    "file": "vince-head.rough.glb",
+    "bytes": 3529584,
+    "sha256": "2dbdb212bec149b1ff25b80a8d551f850ce39fcbbf484c0a2a2a2ff672ae752e",
+    "points": 7812,
+    "triangles": 13522,
+    "draws": 4,
+    "shapes": 68,
+    "eyeballs": {
+     "points": 482,
+     "triangles": 816,
+     "ringsDeg": {
+      "eyeball_L": [
+       11.44,
+       22.88,
+       23.62,
+       23.62,
+       32.0,
+       44.0,
+       56.0,
+       70.0,
+       87.5,
+       105.0
+      ],
+      "eyeball_R": [
+       10.69,
+       21.38,
+       22.12,
+       22.12,
+       32.0,
+       44.0,
+       56.0,
+       70.0,
+       87.5,
+       105.0
+      ]
+     },
+     "ringsRadiusMm": {
+      "eyeball_L": [
+       26.14,
+       25.24,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0
+      ],
+      "eyeball_R": [
+       26.16,
+       25.04,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0,
+       28.0
+      ]
+     },
+     "segments": 24,
+     "pictureBytes": 11737,
+     "tilePx": 256,
+     "filled": {
+      "left": {
+       "texelsOfHisPaintedEye": 13849,
+       "texelsTakenWhole": 8870,
+       "whiteOfTheFill": [
+        246.0,
+        227.9,
+        227.0
+       ],
+       "discMiddleOfTheFill": [
+        11.5,
+        11.3,
+        19.3
+       ]
+      },
+      "right": {
+       "texelsOfHisPaintedEye": 13790,
+       "texelsTakenWhole": 9068,
+       "whiteOfTheFill": [
+        249.0,
+        228.3,
+        228.1
+       ],
+       "discMiddleOfTheFill": [
+        14.8,
+        13.6,
+        21.8
+       ]
+      }
+     }
+    },
+    "coloursBitsAChannel": 8
+   }
+  }
+ },
+ "theLiftOnTheRightBuild": {
+  "film": {
+   "first": {
+    "foldPoints": 492,
+    "edgePoints": 106,
+    "pointsUnderTheEdge": 307,
+    "deepestUnderTheEdgeMm": 6.55,
+    "atTheMix": {
+     "needCarried": 1.008,
+     "pointsLeftOver0.5MmUnder": 6,
+     "deepestLeftMm": 2.49,
+     "pointsLiftedPastTheirNeed": 42,
+     "mostPastItsNeedMm": 2.25
+    },
+    "shapes": {
+     "jawOpen": {
+      "weightAtTheMix": 0.3583,
+      "pointsLifted": 314,
+      "mostLiftAt1Mm": 12.05,
+      "edgesTornByTheLift": 0,
+      "anEdgesPartingMostMmBeforeAndAfter": [
+       4.91,
+       9.41
+      ]
+     },
+     "mouthLowerDownLeft": {
+      "weightAtTheMix": 0.199,
+      "pointsLifted": 98,
+      "mostLiftAt1Mm": 5.84,
+      "edgesTornByTheLift": 0,
+      "anEdgesPartingMostMmBeforeAndAfter": [
+       0.7,
+       3.99
+      ]
+     },
+     "mouthLowerDownRight": {
+      "weightAtTheMix": 0.199,
+      "pointsLifted": 77,
+      "mostLiftAt1Mm": 3.93,
+      "edgesTornByTheLift": 0,
+      "anEdgesPartingMostMmBeforeAndAfter": [
+       0.69,
+       3.99
+      ]
+     },
+     "mouthUpperUpLeft": {
+      "weightAtTheMix": 0.1592,
+      "pointsLifted": 286,
+      "mostLiftAt1Mm": 9.69,
+      "edgesTornByTheLift": 0,
+      "anEdgesPartingMostMmBeforeAndAfter": [
+       1.66,
+       3.99
+      ]
+     },
+     "mouthUpperUpRight": {
+      "weightAtTheMix": 0.1592,
+      "pointsLifted": 273,
+      "mostLiftAt1Mm": 10.6,
+      "edgesTornByTheLift": 0,
+      "anEdgesPartingMostMmBeforeAndAfter": [
+       1.62,
+       3.99
+      ]
+     }
+    }
+   },
+   "again": [
+    {
+     "fold": {
+      "foldPoints": 492,
+      "edgePoints": 106,
+      "pointsUnderTheEdge": 173,
+      "deepestUnderTheEdgeMm": 2.49,
+      "atTheMix": {
+       "needCarried": 0.959,
+       "pointsLeftOver0.5MmUnder": 7,
+       "deepestLeftMm": 2.49,
+       "pointsLiftedPastTheirNeed": 45,
+       "mostPastItsNeedMm": 0.55
+      },
+      "shapes": {
+       "jawOpen": {
+        "weightAtTheMix": 0.3583,
+        "pointsLifted": 133,
+        "mostLiftAt1Mm": 3.89,
+        "edgesTornByTheLift": 0,
+        "anEdgesPartingMostMmBeforeAndAfter": [
+         4.91,
+         9.41
+        ]
+       },
+       "mouthLowerDownLeft": {
+        "weightAtTheMix": 0.199,
+        "pointsLifted": 22,
+        "mostLiftAt1Mm": 0.72,
+        "edgesTornByTheLift": 0,
+        "anEdgesPartingMostMmBeforeAndAfter": [
+         0.7,
+         3.99
+        ]
+       },
+       "mouthLowerDownRight": {
+        "weightAtTheMix": 0.199,
+        "pointsLifted": 17,
+        "mostLiftAt1Mm": 0.07,
+        "edgesTornByTheLift": 0,
+        "anEdgesPartingMostMmBeforeAndAfter": [
+         0.69,
+         3.99
+        ]
+       },
+       "mouthUpperUpLeft": {
+        "weightAtTheMix": 0.1592,
+        "pointsLifted": 125,
+        "mostLiftAt1Mm": 2.91,
+        "edgesTornByTheLift": 0,
+        "anEdgesPartingMostMmBeforeAndAfter": [
+         1.66,
+         3.99
+        ]
+       },
+       "mouthUpperUpRight": {
+        "weightAtTheMix": 0.1592,
+        "pointsLifted": 126,
+        "mostLiftAt1Mm": 3.24,
+        "edgesTornByTheLift": 0,
+        "anEdgesPartingMostMmBeforeAndAfter": [
+         1.62,
+         3.99
+        ]
+       }
+      }
+     },
+     "teethThroughOver0.2MmAndDeepestMmBeforeTheTuckAgain": {
+      "rest": [
+       0,
+       0,
+       0.0
+      ],
+      "laugh": [
+       0,
+       0,
+       0.0
+      ],
+      "scowl": [
+       0,
+       0,
+       0.0
+      ],
+      "sideEye": [
+       0,
+       0,
+       0.0
+      ],
+      "smile": [
+       0,
+       0,
+       0.0
+      ]
+     },
+     "teethThroughAfter": {
+      "rest": [
+       0,
+       0,
+       0.0
+      ],
+      "laugh": [
+       0,
+       0,
+       0.0
+      ],
+      "scowl": [
+       0,
+       0,
+       0.0
+      ],
+      "sideEye": [
+       0,
+       0,
+       0.0
+      ],
+      "smile": [
+       0,
+       0,
+       0.0
+      ]
+     },
+     "pointsTheTuckMovedAgain": 0
+    },
+    {
+     "fold": {
+      "foldPoints": 492,
+      "edgePoints": 106,
+      "pointsUnderTheEdge": 53,
+      "deepestUnderTheEdgeMm": 2.49,
+      "atTheMix": {
+       "needCarried": 0.073,
+       "pointsLeftOver0.5MmUnder": 7,
+       "deepestLeftMm": 2.49,
+       "pointsLiftedPastTheirNeed": 8,
+       "mostPastItsNeedMm": 0.15
+      },
+      "shapes": {
+       "jawOpen": {
+        "weightAtTheMix": 0.3583,
+        "pointsLifted": 0,
+        "mostLiftAt1Mm": 0.0,
+        "edgesTornByTheLift": 0,
+        "anEdgesPartingMostMmBeforeAndAfter": [
+         4.91,
+         9.41
+        ]
+       },
+       "mouthLowerDownLeft": {
+        "weightAtTheMix": 0.199,
+        "pointsLifted": 7,
+        "mostLiftAt1Mm": 0.24,
+        "edgesTornByTheLift": 0,
+        "anEdgesPartingMostMmBeforeAndAfter": [
+         0.7,
+         3.99
+        ]
+       },
+       "mouthLowerDownRight": {
+        "weightAtTheMix": 0.199,
+        "pointsLifted": 4,
+        "mostLiftAt1Mm": 0.0,
+        "edgesTornByTheLift": 0,
+        "anEdgesPartingMostMmBeforeAndAfter": [
+         0.69,
+         3.99
+        ]
+       },
+       "mouthUpperUpLeft": {
+        "weightAtTheMix": 0.1592,
+        "pointsLifted": 12,
+        "mostLiftAt1Mm": 1.41,
+        "edgesTornByTheLift": 0,
+        "anEdgesPartingMostMmBeforeAndAfter": [
+         1.66,
+         3.99
+        ]
+       },
+       "mouthUpperUpRight": {
+        "weightAtTheMix": 0.1592,
+        "pointsLifted": 9,
+        "mostLiftAt1Mm": 0.02,
+        "edgesTornByTheLift": 0,
+        "anEdgesPartingMostMmBeforeAndAfter": [
+         1.62,
+         3.99
+        ]
+       }
+      }
+     },
+     "teethThroughOver0.2MmAndDeepestMmBeforeTheTuckAgain": {
+      "rest": [
+       0,
+       0,
+       0.0
+      ],
+      "laugh": [
+       0,
+       0,
+       0.0
+      ],
+      "scowl": [
+       0,
+       0,
+       0.0
+      ],
+      "sideEye": [
+       0,
+       0,
+       0.0
+      ],
+      "smile": [
+       0,
+       0,
+       0.0
+      ]
+     },
+     "teethThroughAfter": {
+      "rest": [
+       0,
+       0,
+       0.0
+      ],
+      "laugh": [
+       0,
+       0,
+       0.0
+      ],
+      "scowl": [
+       0,
+       0,
+       0.0
+      ],
+      "sideEye": [
+       0,
+       0,
+       0.0
+      ],
+      "smile": [
+       0,
+       0,
+       0.0
+      ]
+     },
+     "pointsTheTuckMovedAgain": 0
+    }
+   ],
+   "readLast": {
+    "pointsUnderTheEdge": 30,
+    "deepestUnderTheEdgeMm": 2.49,
+    "pointsLeftOver0.5MmUnder": 7,
+    "deepestLeftMm": 2.49,
+    "edgesTornByAllTheLifts": {
+     "jawOpen": 0,
+     "mouthLowerDownLeft": 0,
+     "mouthLowerDownRight": 0,
+     "mouthUpperUpLeft": 0,
+     "mouthUpperUpRight": 0
+    },
+    "anEdgesPartingMostMmAsLaidAndNow": {
+     "jawOpen": [
+      4.91,
+      9.41
+     ],
+     "mouthLowerDownLeft": [
+      0.7,
+      3.99
+     ],
+     "mouthLowerDownRight": [
+      0.69,
+      3.99
+     ],
+     "mouthUpperUpLeft": [
+      1.66,
+      3.99
+     ],
+     "mouthUpperUpRight": [
+      1.62,
+      3.99
+     ]
+    }
+   }
+  },
+  "rough": {
+   "first": {
+    "foldPoints": 78,
+    "edgePoints": 24,
+    "pointsUnderTheEdge": 67,
+    "deepestUnderTheEdgeMm": 5.87,
+    "atTheMix": {
+     "needCarried": 0.925,
+     "pointsLeftOver0.5MmUnder": 16,
+     "deepestLeftMm": 2.79,
+     "pointsLiftedPastTheirNeed": 23,
+     "mostPastItsNeedMm": 1.19
+    },
+    "shapes": {
+     "jawOpen": {
+      "weightAtTheMix": 0.3583,
+      "pointsLifted": 71,
+      "mostLiftAt1Mm": 11.5,
+      "edgesTornByTheLift": 0,
+      "anEdgesPartingMostMmBeforeAndAfter": [
+       10.7,
+       18.85
+      ]
+     },
+     "mouthLowerDownLeft": {
+      "weightAtTheMix": 0.199,
+      "pointsLifted": 19,
+      "mostLiftAt1Mm": 3.91,
+      "edgesTornByTheLift": 0,
+      "anEdgesPartingMostMmBeforeAndAfter": [
+       1.42,
+       3.99
+      ]
+     },
+     "mouthLowerDownRight": {
+      "weightAtTheMix": 0.199,
+      "pointsLifted": 21,
+      "mostLiftAt1Mm": 3.51,
+      "edgesTornByTheLift": 0,
+      "anEdgesPartingMostMmBeforeAndAfter": [
+       1.49,
+       3.99
+      ]
+     },
+     "mouthUpperUpLeft": {
+      "weightAtTheMix": 0.1592,
+      "pointsLifted": 64,
+      "mostLiftAt1Mm": 7.94,
+      "edgesTornByTheLift": 0,
+      "anEdgesPartingMostMmBeforeAndAfter": [
+       4.2,
+       5.74
+      ]
+     },
+     "mouthUpperUpRight": {
+      "weightAtTheMix": 0.1592,
+      "pointsLifted": 62,
+      "mostLiftAt1Mm": 8.24,
+      "edgesTornByTheLift": 0,
+      "anEdgesPartingMostMmBeforeAndAfter": [
+       4.24,
+       6.16
+      ]
+     }
+    }
+   },
+   "again": [
+    {
+     "fold": {
+      "foldPoints": 78,
+      "edgePoints": 24,
+      "pointsUnderTheEdge": 30,
+      "deepestUnderTheEdgeMm": 2.88,
+      "atTheMix": {
+       "needCarried": 0.155,
+       "pointsLeftOver0.5MmUnder": 13,
+       "deepestLeftMm": 2.88,
+       "pointsLiftedPastTheirNeed": 12,
+       "mostPastItsNeedMm": 0.2
+      },
+      "shapes": {
+       "jawOpen": {
+        "weightAtTheMix": 0.3583,
+        "pointsLifted": 6,
+        "mostLiftAt1Mm": 0.56,
+        "edgesTornByTheLift": 0,
+        "anEdgesPartingMostMmBeforeAndAfter": [
+         10.7,
+         18.92
+        ]
+       },
+       "mouthLowerDownLeft": {
+        "weightAtTheMix": 0.199,
+        "pointsLifted": 5,
+        "mostLiftAt1Mm": 0.84,
+        "edgesTornByTheLift": 0,
+        "anEdgesPartingMostMmBeforeAndAfter": [
+         1.42,
+         3.99
+        ]
+       },
+       "mouthLowerDownRight": {
+        "weightAtTheMix": 0.199,
+        "pointsLifted": 7,
+        "mostLiftAt1Mm": 1.05,
+        "edgesTornByTheLift": 0,
+        "anEdgesPartingMostMmBeforeAndAfter": [
+         1.49,
+         3.99
+        ]
+       },
+       "mouthUpperUpLeft": {
+        "weightAtTheMix": 0.1592,
+        "pointsLifted": 19,
+        "mostLiftAt1Mm": 1.37,
+        "edgesTornByTheLift": 0,
+        "anEdgesPartingMostMmBeforeAndAfter": [
+         4.2,
+         5.74
+        ]
+       },
+       "mouthUpperUpRight": {
+        "weightAtTheMix": 0.1592,
+        "pointsLifted": 13,
+        "mostLiftAt1Mm": 0.52,
+        "edgesTornByTheLift": 0,
+        "anEdgesPartingMostMmBeforeAndAfter": [
+         4.24,
+         6.16
+        ]
+       }
+      }
+     },
+     "teethThroughOver0.2MmAndDeepestMmBeforeTheTuckAgain": {
+      "rest": [
+       0,
+       0,
+       0.0
+      ],
+      "laugh": [
+       0,
+       0,
+       0.0
+      ],
+      "scowl": [
+       0,
+       0,
+       0.0
+      ],
+      "sideEye": [
+       0,
+       0,
+       0.0
+      ],
+      "smile": [
+       0,
+       0,
+       0.0
+      ]
+     },
+     "teethThroughAfter": {
+      "rest": [
+       0,
+       0,
+       0.0
+      ],
+      "laugh": [
+       0,
+       0,
+       0.0
+      ],
+      "scowl": [
+       0,
+       0,
+       0.0
+      ],
+      "sideEye": [
+       0,
+       0,
+       0.0
+      ],
+      "smile": [
+       0,
+       0,
+       0.0
+      ]
+     },
+     "pointsTheTuckMovedAgain": 0
+    },
+    {
+     "fold": {
+      "foldPoints": 78,
+      "edgePoints": 24,
+      "pointsUnderTheEdge": 26,
+      "deepestUnderTheEdgeMm": 2.88,
+      "atTheMix": {
+       "needCarried": 0.032,
+       "pointsLeftOver0.5MmUnder": 13,
+       "deepestLeftMm": 2.88,
+       "pointsLiftedPastTheirNeed": 2,
+       "mostPastItsNeedMm": 0.03
+      },
+      "shapes": {
+       "jawOpen": {
+        "weightAtTheMix": 0.3583,
+        "pointsLifted": 0,
+        "mostLiftAt1Mm": 0.0,
+        "edgesTornByTheLift": 0,
+        "anEdgesPartingMostMmBeforeAndAfter": [
+         10.7,
+         18.92
+        ]
+       },
+       "mouthLowerDownLeft": {
+        "weightAtTheMix": 0.199,
+        "pointsLifted": 3,
+        "mostLiftAt1Mm": 0.67,
+        "edgesTornByTheLift": 0,
+        "anEdgesPartingMostMmBeforeAndAfter": [
+         1.42,
+         3.99
+        ]
+       },
+       "mouthLowerDownRight": {
+        "weightAtTheMix": 0.199,
+        "pointsLifted": 5,
+        "mostLiftAt1Mm": 0.34,
+        "edgesTornByTheLift": 0,
+        "anEdgesPartingMostMmBeforeAndAfter": [
+         1.49,
+         3.99
+        ]
+       },
+       "mouthUpperUpLeft": {
+        "weightAtTheMix": 0.1592,
+        "pointsLifted": 8,
+        "mostLiftAt1Mm": 0.19,
+        "edgesTornByTheLift": 0,
+        "anEdgesPartingMostMmBeforeAndAfter": [
+         4.2,
+         5.74
+        ]
+       },
+       "mouthUpperUpRight": {
+        "weightAtTheMix": 0.1592,
+        "pointsLifted": 5,
+        "mostLiftAt1Mm": 0.49,
+        "edgesTornByTheLift": 0,
+        "anEdgesPartingMostMmBeforeAndAfter": [
+         4.24,
+         6.16
+        ]
+       }
+      }
+     },
+     "teethThroughOver0.2MmAndDeepestMmBeforeTheTuckAgain": {
+      "rest": [
+       0,
+       0,
+       0.0
+      ],
+      "laugh": [
+       0,
+       0,
+       0.0
+      ],
+      "scowl": [
+       0,
+       0,
+       0.0
+      ],
+      "sideEye": [
+       0,
+       0,
+       0.0
+      ],
+      "smile": [
+       0,
+       0,
+       0.0
+      ]
+     },
+     "teethThroughAfter": {
+      "rest": [
+       0,
+       0,
+       0.0
+      ],
+      "laugh": [
+       0,
+       0,
+       0.0
+      ],
+      "scowl": [
+       0,
+       0,
+       0.0
+      ],
+      "sideEye": [
+       0,
+       0,
+       0.0
+      ],
+      "smile": [
+       0,
+       0,
+       0.0
+      ]
+     },
+     "pointsTheTuckMovedAgain": 0
+    }
+   ],
+   "readLast": {
+    "pointsUnderTheEdge": 25,
+    "deepestUnderTheEdgeMm": 2.88,
+    "pointsLeftOver0.5MmUnder": 13,
+    "deepestLeftMm": 2.88,
+    "edgesTornByAllTheLifts": {
+     "jawOpen": 0,
+     "mouthLowerDownLeft": 0,
+     "mouthLowerDownRight": 0,
+     "mouthUpperUpLeft": 0,
+     "mouthUpperUpRight": 0
+    },
+    "anEdgesPartingMostMmAsLaidAndNow": {
+     "jawOpen": [
+      10.7,
+      18.92
+     ],
+     "mouthLowerDownLeft": [
+      1.42,
+      3.99
+     ],
+     "mouthLowerDownRight": [
+      1.49,
+      3.99
+     ],
+     "mouthUpperUpLeft": [
+      4.2,
+      5.74
+     ],
+     "mouthUpperUpRight": [
+      4.24,
+      6.16
+     ]
+    }
+   }
+  }
+ },
+ "tornEdgesOnTheRightBuild": {
+  "film": {
+   "ofAllShapesAsLaid": 0,
+   "byAllTheLifts": 0,
+   "byTheTeethsTuck": {}
+  },
+  "rough": {
+   "ofAllShapesAsLaid": 0,
+   "byAllTheLifts": 0,
+   "byTheTeethsTuck": {}
+  }
+ },
+ "teethAndTongueInTheFleshByTheTestsRuleOnTheRightBuild": {
+  "film": {
+   "rest": [
+    0,
+    0,
+    0.0
+   ],
+   "laugh": [
+    0,
+    0,
+    0.0
+   ],
+   "scowl": [
+    0,
+    0,
+    0.0
+   ],
+   "sideEye": [
+    0,
+    0,
+    0.0
+   ],
+   "smile": [
+    0,
+    0,
+    0.0
+   ]
+  },
+  "rough": {
+   "rest": [
+    0,
+    0,
+    0.0
+   ],
+   "laugh": [
+    0,
+    0,
+    0.0
+   ],
+   "scowl": [
+    0,
+    0,
+    0.0
+   ],
+   "sideEye": [
+    0,
+    0,
+    0.0
+   ],
+   "smile": [
+    0,
+    0,
+    0.0
+   ]
+  }
+ },
+ "headsOwnTestOnTheRightBuild": {
+  "passed": 10,
+  "failed": 0,
+  "file": "tests/faces.head.vince.test.ts"
+ },
+ "pxReadersNote": "fold_px.py: in each px column between the canines, the px from the upper lip's lowest showing px down to the upper row's top px, by the kind of the head's nearest triangle there (a triangle with a corner in a fold counts as fold, so the lip's own turn-in at its rim is counted with it); unlit by the reader's own rule, which is written in each count",
+ "readersNote": "mouth_read.py: the folds are the skin behind the lips; past the edge is how far a fold point lies under the upper lip's showing edge (over the lower lip's) at its place across the face",
+ "picture": "1118273e_mouth_in_the_smile_from_the_seat_x6_rows_film_rough_left_e8fd48ec_right_1118273e.jpg",
+ "sha256": "91bf653dfca7e573c324e6d3feca0ad38a94b7e8139555f73d55f1ff5d384897",
+ "what": "the fitted head on Vince's body in the game's own scene, drawn by the game's page from the seat at 6x at the mouth, wearing the smile of pipeline/heads/vince/presets.json (more.smile), the head as the bone leaves it. rows: the film tier, the rough tier. left: the build of the commit e8fd48ec22f66257408dacc1c481f29c3c049ea9. right: the build of this commit. The files stood in for public/assets/men/vince-head.*.glb in a scratch worktree only.",
+ "faces": {
+  "smile": {
+   "shapes": {
+    "mouthSmileLeft": 0.7,
+    "mouthSmileRight": 0.7,
+    "cheekSquintLeft": 0.7,
+    "cheekSquintRight": 0.7,
+    "eyeSquintLeft": 0.35,
+    "eyeSquintRight": 0.35,
+    "mouthDimpleLeft": 0.2,
+    "mouthDimpleRight": 0.2,
+    "browOuterUpLeft": 0.2,
+    "browOuterUpRight": 0.2,
+    "vince_toothpickBite": 0.5
+   },
+   "eyes": {
+    "left": {
+     "yawToHisLeftDeg": 0.0,
+     "pitchDownDeg": 0.0
+    },
+    "right": {
+     "yawToHisLeftDeg": -0.0,
+     "pitchDownDeg": 0.0
+    }
+   },
+   "dump": true
+  }
+ },
+ "foldsPastTheirEdgesInTheSmile": {
+  "film": {
+   "leftBuild": {
+    "upperFoldPastTheEdge": {
+     "points": 211,
+     "over0.5Mm": 150,
+     "deepestMm": 8.53,
+     "middleOfThoseMm": 3.14
+    },
+    "lowerFoldPastTheEdge": {
+     "points": 107,
+     "over0.5Mm": 36,
+     "deepestMm": 1.8,
+     "middleOfThoseMm": 1.01
+    }
+   },
+   "rightBuild": {
+    "upperFoldPastTheEdge": {
+     "points": 211,
+     "over0.5Mm": 150,
+     "deepestMm": 8.53,
+     "middleOfThoseMm": 3.14
+    },
+    "lowerFoldPastTheEdge": {
+     "points": 107,
+     "over0.5Mm": 36,
+     "deepestMm": 1.8,
+     "middleOfThoseMm": 1.01
+    }
+   }
+  },
+  "rough": {
+   "leftBuild": {
+    "upperFoldPastTheEdge": {
+     "points": 39,
+     "over0.5Mm": 33,
+     "deepestMm": 5.85,
+     "middleOfThoseMm": 2.67
+    },
+    "lowerFoldPastTheEdge": {
+     "points": 28,
+     "over0.5Mm": 11,
+     "deepestMm": 3.03,
+     "middleOfThoseMm": 0.94
+    }
+   },
+   "rightBuild": {
+    "upperFoldPastTheEdge": {
+     "points": 39,
+     "over0.5Mm": 33,
+     "deepestMm": 5.85,
+     "middleOfThoseMm": 2.67
+    },
+    "lowerFoldPastTheEdge": {
+     "points": 28,
+     "over0.5Mm": 11,
+     "deepestMm": 3.03,
+     "middleOfThoseMm": 0.94
+    }
+   }
+  }
+ },
+ "pxBetweenTheUpperLipsEdgeAndTheUpperRowsTopBetweenTheCanines": {
+  "film": {
+   "leftBuild": {
+    "columnsBetweenTheCanines": 38,
+    "pxOfAFoldBetweenTheLipsEdgeAndTheRowsTop": 363,
+    "pxOfTheHollowThere": 0,
+    "pxOfTheGumsThere": 0,
+    "mostInOneColumn": 18,
+    "unlit": {
+     "rule": "brightness under 0.50 of the middle brightness of the upper lip's showing px in the 12 px over its edge in the same columns",
+     "theLipsMiddleBrightnessOf255": 16.7,
+     "pxOfAnUnlitFoldThere": 69,
+     "pxOfTheHollowThereUnlit": 0,
+     "pxOfTheGumsThereUnlit": 0,
+     "pxOfAnythingElseThereUnlit": 0,
+     "aFoldsPxThereMiddleAndDarkestBrightness": [
+      18.3,
+      2.7
+     ]
+    }
+   },
+   "rightBuild": {
+    "columnsBetweenTheCanines": 38,
+    "pxOfAFoldBetweenTheLipsEdgeAndTheRowsTop": 363,
+    "pxOfTheHollowThere": 0,
+    "pxOfTheGumsThere": 0,
+    "mostInOneColumn": 18,
+    "unlit": {
+     "rule": "brightness under 0.50 of the middle brightness of the upper lip's showing px in the 12 px over its edge in the same columns",
+     "theLipsMiddleBrightnessOf255": 16.7,
+     "pxOfAnUnlitFoldThere": 69,
+     "pxOfTheHollowThereUnlit": 0,
+     "pxOfTheGumsThereUnlit": 0,
+     "pxOfAnythingElseThereUnlit": 0,
+     "aFoldsPxThereMiddleAndDarkestBrightness": [
+      18.3,
+      2.7
+     ]
+    }
+   }
+  },
+  "rough": {
+   "leftBuild": {
+    "columnsBetweenTheCanines": 5,
+    "pxOfAFoldBetweenTheLipsEdgeAndTheRowsTop": 115,
+    "pxOfTheHollowThere": 0,
+    "pxOfTheGumsThere": 0,
+    "mostInOneColumn": 24,
+    "unlit": {
+     "rule": "brightness under 0.50 of the middle brightness of the upper lip's showing px in the 12 px over its edge in the same columns",
+     "theLipsMiddleBrightnessOf255": 63.3,
+     "pxOfAnUnlitFoldThere": 5,
+     "pxOfTheHollowThereUnlit": 0,
+     "pxOfTheGumsThereUnlit": 0,
+     "pxOfAnythingElseThereUnlit": 0,
+     "aFoldsPxThereMiddleAndDarkestBrightness": [
+      64.7,
+      19.3
+     ]
+    }
+   },
+   "rightBuild": {
+    "columnsBetweenTheCanines": 5,
+    "pxOfAFoldBetweenTheLipsEdgeAndTheRowsTop": 115,
+    "pxOfTheHollowThere": 0,
+    "pxOfTheGumsThere": 0,
+    "mostInOneColumn": 24,
+    "unlit": {
+     "rule": "brightness under 0.50 of the middle brightness of the upper lip's showing px in the 12 px over its edge in the same columns",
+     "theLipsMiddleBrightnessOf255": 63.3,
+     "pxOfAnUnlitFoldThere": 5,
+     "pxOfTheHollowThereUnlit": 0,
+     "pxOfTheGumsThereUnlit": 0,
+     "pxOfAnythingElseThereUnlit": 0,
+     "aFoldsPxThereMiddleAndDarkestBrightness": [
+      64.7,
+      19.3
+     ]
+    }
+   }
+  }
+ },
+ "theReadersNumbersTheSameOnBothBuilds": {
+  "film": {
+   "smile": true,
+   "rest": true
+  },
+  "rough": {
+   "smile": true,
+   "rest": true
+  }
+ }
+}

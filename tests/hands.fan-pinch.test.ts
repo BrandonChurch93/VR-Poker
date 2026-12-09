@@ -19,7 +19,7 @@ import { controllerHand, handsBench, handsSystem, handsTuning, jointsOf, tracked
 import { add, rot, toRoom } from "../src/hands/math";
 import { CURLS, restPose } from "../src/hands/poses";
 import type { TablePort, ThingShape } from "../src/hands/port";
-import { pinchPointLocal } from "../src/hands/skeleton";
+import { JOINT, jointPlace, palmPointLocal, pinchPointLocal } from "../src/hands/skeleton";
 
 const HEAD: Pose = { p: [0, config.seat.eyeHeightM, config.seat.tableDiameterM / 2 + 0.3], q: [0, 0, 0, 1] };
 const OFF_M = 0.0251;
@@ -62,7 +62,15 @@ const WAYS: Way[] = [
   tracked("a tracked hand: a whole fist", null, { pinch: 0, curl: CURLS.fist }),
 ];
 
-const played = (way: Way) => {
+/** The index tip's distance from the palm's middle, metres, of a hand whose joints are given. */
+const indexOut = (h: HandInput): number => {
+  if (!h.joints) return NaN;
+  const tip = jointPlace(h.joints, JOINT["index-finger-tip"]), palm = toRoom(h.wrist, palmPointLocal("right"));
+  return Math.hypot(tip[0] - palm[0], tip[1] - palm[1], tip[2] - palm[2]);
+};
+
+/** The hand closes over `over` ticks at the card and stays shut to the 66th. */
+const played = (way: Way, over = 6) => {
   const bench = handsBench({ seed: 3440 });
   bench.world.ui.screen = "seated";
   let card: ThingShape | null = null;
@@ -94,15 +102,15 @@ const played = (way: Way) => {
   let tookAt = -1;
   let shut = last;
   let pinchMost = 0;
-  // the hand closes over 6 ticks and stays shut for 60 more
+  let atTake: HandInput | null = null;
   for (let i = 1; i <= 66; i++, tick++) {
-    hands.step?.(bench.world, inputs(tick, Math.min(1, i / 6)), tick, bench.engine.ctx);
-    if (i === 6) shut = last;
+    hands.step?.(bench.world, inputs(tick, Math.min(1, i / over)), tick, bench.engine.ctx);
+    if (i === over) shut = last;
     pinchMost = Math.max(pinchMost, last.pinch);
-    if (tookAt < 0 && bench.world.hands.right.holds === CARD_ID) tookAt = i;
+    if (tookAt < 0 && bench.world.hands.right.holds === CARD_ID) { tookAt = i; atTake = last; }
   }
   hands.dispose();
-  return { tookAt, settled, pinch: shut.pinch, pinchMost, fist: fistOf(shut.curl), index: shut.curl[1] };
+  return { tookAt, settled, pinch: shut.pinch, pinchMost, fist: fistOf(shut.curl), index: shut.curl[1], out: indexOut(shut), atTake: atTake as HandInput | null };
 };
 
 describe("a card out of the fan the other hand holds is taken by a pinch alone (rulings B650 (3), B3440 (a))", () => {
@@ -128,5 +136,31 @@ describe("a card out of the fan the other hand holds is taken by a pinch alone (
     }
     expect(OFF_M).toBeLessThan(T.grabReachM);
     expect(wrong).toEqual([]);
+  });
+
+  // Ruling B3462: a tracked whole fist reads a pinch from the source (its thumb's tip lies by its index's tip), and it
+  // is told from a pinch by the index tip's distance from the palm's middle: the fist's index is curled into the palm,
+  // a pinch's stands out on the thumb. The bar lies midway between the two shut poses.
+  it("a tracked hand that is a whole fist when it closes at the card takes none: its index tip lies in at the palm, 8 mm or more nearer than a pinch's", () => {
+    const fist = WAYS.find((w) => w.name === "a tracked hand: a whole fist")!;
+    const loose = WAYS.find((w) => w.name === "a tracked hand: thumb and index pinched, the rest loose")!;
+    const curled = WAYS.find((w) => w.name === "a tracked hand: thumb and index pinched, the rest curled in")!;
+    const mm = (m: number) => (m * 1000).toFixed(1);
+    // shut in one tick: the hand is the whole pose on the tick it closes
+    const one = { fist: played(fist, 1), loose: played(loose, 1), curled: played(curled, 1) };
+    const said = (r: ReturnType<typeof played>) => (r.tookAt < 0 ? "took none in 66 ticks" : `took the card on tick ${r.tookAt}`);
+    console.log(`[fan-pinch] the index tip's distance from the palm's middle, shut, mm: the whole fist ${mm(one.fist.out)} (pinch read ${one.fist.pinch.toFixed(2)}), the pinch with the rest loose ${mm(one.loose.out)}, the pinch with the rest curled in ${mm(one.curled.out)}; the fist is ${mm(Math.min(one.loose.out, one.curled.out) - one.fist.out)} nearer than the nearer pinch`);
+    console.log(`[fan-pinch] shut in one tick at the card: the whole fist ${said(one.fist)}; the pinch with the rest loose ${said(one.loose)}; the pinch with the rest curled in ${said(one.curled)}`);
+    // printed, no bar: a fist that closes over 6 ticks passes through a half-closed hand, which is a loose pinch
+    const slow = { fist: played(fist, 6), loose: played(loose, 6), curled: played(curled, 6) };
+    const then = (r: ReturnType<typeof played>) => (r.atTake ? `${said(r)}, the hand then at pinch ${r.atTake.pinch.toFixed(2)}, its index tip ${mm(indexOut(r.atTake))} mm from the palm's middle` : said(r));
+    console.log(`[fan-pinch] closing over 6 ticks at the card (printed, no bar on the fist): the whole fist ${then(slow.fist)}; the pinch with the rest loose ${then(slow.loose)}; the pinch with the rest curled in ${then(slow.curled)}`);
+    expect(Math.min(one.loose.out, one.curled.out) - one.fist.out, "the fist's index tip is nearer the palm's middle than the nearer pinch's by, m").toBeGreaterThanOrEqual(0.008);
+    expect(one.fist.pinch, "the source reads a pinch on the whole fist").toBeGreaterThanOrEqual(handsTuning.grabPinch);
+    expect(one.fist.tookAt, "the whole fist, shut in one tick, took the card on tick").toBe(-1);
+    expect(one.loose.tookAt, "the pinch with the rest loose, shut in one tick, took the card on tick").toBeGreaterThan(0);
+    expect(one.curled.tookAt, "the pinch with the rest curled in, shut in one tick, took the card on tick").toBeGreaterThan(0);
+    expect(slow.loose.tookAt, "the pinch with the rest loose, closing over 6 ticks, took the card on tick").toBeGreaterThan(0);
+    expect(slow.curled.tookAt, "the pinch with the rest curled in, closing over 6 ticks, took the card on tick").toBeGreaterThan(0);
   });
 });

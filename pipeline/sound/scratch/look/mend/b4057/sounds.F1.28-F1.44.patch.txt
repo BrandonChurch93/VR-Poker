@@ -1,0 +1,110 @@
+--- a/sound/sounds.json
++++ b/sound/sounds.json
+@@ -16,10 +16,10 @@
+  },
+  "totals": {
+   "all": {
+-   "count": 132,
+-   "calls": 151,
+-   "seconds": 691.5,
+-   "credits": 27660
++   "count": 134,
++   "calls": 153,
++   "seconds": 695.0,
++   "credits": 27800
+   },
+   "by_group": {
+    "beds": {
+@@ -29,10 +29,10 @@
+     "credits": 5960
+    },
+    "cards": {
+-    "count": 19,
+-    "calls": 21,
+-    "seconds": 89.0,
+-    "credits": 3560
++    "count": 20,
++    "calls": 22,
++    "seconds": 90.5,
++    "credits": 3620
+    },
+    "drinks": {
+     "count": 19,
+@@ -47,10 +47,10 @@
+     "credits": 1440
+    },
+    "small": {
+-    "count": 14,
+-    "calls": 15,
+-    "seconds": 58.0,
+-    "credits": 2320
++    "count": 15,
++    "calls": 16,
++    "seconds": 60.0,
++    "credits": 2400
+    },
+    "room": {
+     "count": 11,
+@@ -85,10 +85,10 @@
+     "credits": 13800
+    },
+    "3": {
+-    "count": 56,
+-    "calls": 58,
+-    "seconds": 232.5,
+-    "credits": 9300
++    "count": 58,
++    "calls": 60,
++    "seconds": 236.0,
++    "credits": 9440
+    }
+   }
+  },
+@@ -578,6 +578,23 @@
+    "credits": 200
+   },
+   {
++   "id": "donnie.table_drum",
++   "group": "cards",
++   "order": 3,
++   "kind": "one",
++   "seconds": 1.5,
++   "takes": 1,
++   "keep": 1,
++   "source": "Donnie's two fingers on the table",
++   "when": "Donnie's row F1.44 of the script (\"drumming on the table with two fingers\"), with his business `drum the rail`",
++   "sounds_like": "two fingertips drumming on the felt of a wooden card table: six quick, light, dull taps in about one second",
++   "must_not": "knuckles knocking, a drum, bare wood, fingernails clicking, a beat that reads as music",
++   "prompt": "Two fingertips drumming quickly on a thick felt-covered wooden card table, six light, quick, dull taps in a row within one second. Close-up Foley recording, single clean take, dry, no room echo, no music, no voices.",
++   "prompt_influence": 0.6,
++   "loop": false,
++   "credits": 60
++  },
++  {
+    "id": "keys.drop",
+    "group": "cards",
+    "order": 2,
+@@ -1360,6 +1377,23 @@
+    "credits": 120
+   },
+   {
++   "id": "vince.toothpick_click",
++   "group": "small",
++   "order": 3,
++   "kind": "perf",
++   "seconds": 2,
++   "takes": 1,
++   "keep": 3,
++   "source": "Vince's mouth (the toothpick)",
++   "when": "Vince's row F1.28 of the script (\"the toothpick clicking against his teeth\"); never while the toothpick is stopped by his tell",
++   "sounds_like": "a wooden toothpick tapped lightly against front teeth: two or three small dry ticks, close",
++   "must_not": "a voice, a breath, a tongue click, lip smacks, chewing, a pen or a clock",
++   "prompt": "A thin wooden toothpick tapped lightly against front teeth, two or three small dry ticks. Close-up Foley recording, single clean take, dry, no room echo, no music, no voices.",
++   "prompt_influence": 0.6,
++   "loop": false,
++   "credits": 80
++  },
++  {
+    "id": "chair.creak",
+    "group": "room",
+    "order": 2,

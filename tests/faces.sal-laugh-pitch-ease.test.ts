@@ -83,7 +83,7 @@ describe("B1959 (3): Sal's head step in a laugh stays <= 0.30 rad per drawn step
     let prevPitch: number | null = null;
     let maxStep = 0;
     let maxStepTick = -1;
-    let peakWholeDeg = 999;
+    const settled: Array<{ tick: number; jaw: number; wholeDeg: number }> = [];
 
     for (let t = since - 4; t <= since + 60; t += 4) {
       const laughing = t >= since;
@@ -110,13 +110,26 @@ describe("B1959 (3): Sal's head step in a laugh stays <= 0.30 rad per drawn step
         }
       }
       prevPitch = face.head.pitch;
-      // B3163 (3) (m125 J24): Sal laugh peak jawOpen lowered 0.45 -> 0.24 (peak check 0.44 -> 0.23).
-      if (t >= since + 20 && (face.shapes.jawOpen ?? 0) >= 0.23) {
-        const wd = bodyDeg + face.head.pitch * DEG;
-        if (wd < peakWholeDeg) peakWholeDeg = wd;
+      if (t >= since + 20) {
+        settled.push({
+          tick: t,
+          jaw: face.shapes.jawOpen ?? 0,
+          wholeDeg: bodyDeg + face.head.pitch * DEG,
+        });
       }
     }
-    console.log(`MEASURED B1959 (3) burst-at-start from downward look: max step ${maxStep.toFixed(4)} rad at tick ${maxStepTick} (bar ${BAR_RAD}), peak whole pitch ${peakWholeDeg.toFixed(2)} deg`);
+    // B4785 (1): follow the face's own peak (>= 0.95 of the row's own greatest jawOpen; no jaw number hardcoded);
+    // fail explicitly when no tick matches rather than reporting a 999 sentinel.
+    const maxJaw = settled.reduce((m, s) => (s.jaw > m ? s.jaw : m), 0);
+    const peakTicks = maxJaw > 0 ? settled.filter((s) => s.jaw >= 0.95 * maxJaw) : [];
+    expect(
+      peakTicks.length,
+      `burst-at-start: no tick matched peak jaw filter (>= 0.95 * maxJaw ${maxJaw.toFixed(4)}) in t >= since + 20`,
+    ).toBeGreaterThan(0);
+    const peakWholeDeg = peakTicks.reduce((m, s) => (s.wholeDeg < m ? s.wholeDeg : m), Infinity);
+    console.log(
+      `MEASURED B1959 (3) burst-at-start from downward look: max step ${maxStep.toFixed(4)} rad at tick ${maxStepTick} (bar ${BAR_RAD}), maxJaw ${maxJaw.toFixed(4)} (${peakTicks.length} peak ticks >= 0.95*maxJaw), peak whole pitch ${peakWholeDeg.toFixed(2)} deg`,
+    );
     expect(maxStep, `burst-at-start max pitch step ${maxStep.toFixed(4)} rad at tick ${maxStepTick}`).toBeLessThanOrEqual(BAR_RAD);
     expect(peakWholeDeg, `burst-at-start peak whole pitch ${peakWholeDeg.toFixed(2)} deg`).toBeLessThanOrEqual(-2.0 + 0.05);
   });

@@ -32,12 +32,22 @@ const mtNow = () => new Intl.DateTimeFormat("en-US", { timeZone: "America/Boise"
 export const LAUGH = { stem: "peanut.note.wordless", ids: ["C6.20", "C6.21"], managerSilence: { from: 4.06, to: 4.37 } };
 
 /** Every kept take of a scene: the take of each piece of the review set, and the takes of the laugh's two rows. */
-export const sceneTakes = () => {
+const namedTakes = () => {
   const out = [];
   for (const stem of [LAUGH.stem, "peanut.note.take1", "peanut.note.take1.remake"]) out.push({ stem, ids: LAUGH.ids });
   for (const p of pieces) out.push({ stem: `${p.key}.take1`, ids: p.ids });
-  return out.filter((t) => fs.existsSync(path.join(root, "audio/voice/source", `${t.stem}.wav`)) && fs.existsSync(path.join(root, "audio/voice/source", `${t.stem}.json`)));
+  return out;
 };
+export const sceneTakes = () => namedTakes().filter((t) => fs.existsSync(path.join(root, "audio/voice/source", `${t.stem}.wav`)) && fs.existsSync(path.join(root, "audio/voice/source", `${t.stem}.json`)));
+
+/**
+ * The takes whose record is on the disk and whose wav is not (the lead's B4117 (6): a tree that leaves
+ * audio/**\/*.wav out to save room): the wavs' paths. `sceneTakes` leaves such a take out without a word.
+ */
+export const sceneTakesWithNoWav = () =>
+  namedTakes()
+    .filter((t) => fs.existsSync(path.join(root, "audio/voice/source", `${t.stem}.json`)) && !fs.existsSync(path.join(root, "audio/voice/source", `${t.stem}.wav`)))
+    .map((t) => `audio/voice/source/${t.stem}.wav`);
 
 /** The words heard on a take before, as the buying code picks them (the first model that hears every row, else the one that hears most). */
 const heardOn = (kept, rows) => {

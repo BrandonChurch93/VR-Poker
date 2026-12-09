@@ -1,0 +1,13 @@
+     ✓ seed 1987: at decode times x1, x4 and x10 no held line has a sample over -45 dB that is not played  66447ms
+     × seed 1987: at decode times x1, x4 and x10 the same man's next line cuts no sample over -45 dB off a held line's end (B3771 (3)) 11ms
+     ✓ seed 2: at decode times x1, x4 and x10 no held line has a sample over -45 dB that is not played  31436ms
+     × seed 2: at decode times x1, x4 and x10 the same man's next line cuts no sample over -45 dB off a held line's end (B3771 (3)) 7ms
+     ✓ seed 3: at decode times x1, x4 and x10 no held line has a sample over -45 dB that is not played  47730ms
+     × seed 3: at decode times x1, x4 and x10 the same man's next line cuts no sample over -45 dB off a held line's end (B3771 (3)) 7ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: seed 1987, decode x10: 2 held lines lose samples over -45 dB at their end to the same man's next line: [{"id":"E2.03","tick":9932,"lagTicks":8,"cutMs":140,"samplesOver":351,"by":"B1.15"},{"id":"D2.70","tick":28160,"lagTicks":7,"cutMs":118.3,"samplesOver":17,"by":"B1.01"}]: expected 368 to be +0 // Object.is equality
+AssertionError: seed 2, decode x10: 1 held lines lose samples over -45 dB at their end to the same man's next line: [{"id":"E2.03","tick":17469,"lagTicks":8,"cutMs":140,"samplesOver":351,"by":"B1.07"}]: expected 351 to be +0 // Object.is equality
+AssertionError: seed 3, decode x10: 1 held lines lose samples over -45 dB at their end to the same man's next line: [{"id":"E2.03","tick":4946,"lagTicks":8,"cutMs":140,"samplesOver":351,"by":"B1.13"}]: expected 351 to be +0 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  3 failed | 3 passed (6)
+   Duration  147.89s (transform 1.54s, setup 0ms, import 1.98s, tests 145.71s, environment 0ms)

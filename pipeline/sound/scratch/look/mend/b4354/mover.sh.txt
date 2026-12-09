@@ -1,0 +1,27 @@
+# The lead's B4354 (1), (2). One job, one read at a time; every checkout is detached and the branch is put back.
+# (a) seed 3 tick by tick on 557bb133 (before the row D2.r02 shipped) and on e237e763 (the commit that shipped it).
+# (b) tests/men.rowswhole, the row "key false", alone on a5c3c269 (the parent of 8685f518), 8685f518, 8d9c4990
+#     and the join's top 6c54a09f.
+cd /home/user/workspace/VR-Poker
+export VRPOKER_AGENT=sound_owner_ninth NO_COLOR=1
+S=/tmp/look/mend/b4354
+rm -f $S/mover.done
+test -z "$(git status --short)" || { echo "tree not clean" > $S/mover.done; exit 3; }
+back() { rm -f tests/zz.movertick.scratch.test.ts; git -c gc.auto=0 checkout -q agent/pipeline-sound; }
+for pair in before:557bb133f71af7a88e340949a0fe0f434923e873 after:e237e7634a3db152d5ab7f1e8169644655bb4c60; do
+  name=${pair%%:*}; c=${pair##*:}
+  git -c gc.auto=0 checkout -q --detach $c || { back; echo "checkout $c failed" > $S/mover.done; exit 4; }
+  cp $S/movertick.scratch.ts.txt tests/zz.movertick.scratch.test.ts
+  MOVER_OUT=$S/tick.$name DUMP_TICKS=72750,72751,72752,72753,72754,72799,72800,72801 npx vitest run --project unit tests/zz.movertick.scratch.test.ts > $S/tick.$name.log 2>&1
+  echo "tick $name $c: vitest exit $? on $(git rev-parse HEAD)" >> $S/mover.exits
+  rm -f tests/zz.movertick.scratch.test.ts
+done
+for c in a5c3c269b010ecd9fce3cd39c5abe0f10274fa44 8685f518eddc3c5c49e66b9796d44f5845017427 8d9c499001f613c0fb461e5d07f7a0d188ce86ec 6c54a09f8833bd0f3b044fc483d23954067db859; do
+  git -c gc.auto=0 checkout -q --detach $c > $S/checkout.$c.log 2>&1 || { echo "rowswhole $c: checkout failed" >> $S/mover.exits; continue; }
+  date -u +%s > $S/rows.$c.start
+  npx vitest run --project unit tests/men.rowswhole -t "key false" > $S/rows.$c.log 2>&1
+  echo "rowswhole $c: vitest exit $? on $(git rev-parse HEAD)" >> $S/mover.exits
+done
+back
+echo "back on $(git rev-parse HEAD); tree $(git status --short | wc -l) lines" >> $S/mover.exits
+TZ=America/Boise date '+%-I:%M:%S %p MT' > $S/mover.done

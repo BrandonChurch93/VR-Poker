@@ -98,12 +98,12 @@ describe("one sound, no hole: a sliver does not count (the lead's B3641 (1))", (
     expect(checkOneKept(d.mono, d.rate, checks)[0].detail).toContain("the main sound ends at 0.56 s and 1.16 s of silence follow");
   });
 
-  // 53 pieces that ship as their takes, and since the lead's B3654 B one more that ships as a cut of its take
+  // 54 pieces that ship as their takes (53 until table.fingertap, the lead's B4285 (3), Dec 8, 2026), and since the lead's B3654 B one more that ships as a cut of its take
   // (rocket.launch.1; tests/sound.thirdhold): its take as bought is the one take the rule turns (the row above), so
   // what is read for it here is what ships, its own lossless cut.
   it("no shipped piece of kind one turns: each still passes, whole or with its stray ticks trimmed (the one that ships as a cut is read on its cut)", () => {
     const entries: { id: string; row: string; take_file: string; kind: string; source: string; thirdCut?: unknown }[] = list.record.sfx.filter((e: { kind: string }) => e.kind === "one");
-    expect(entries.length).toBe(54);
+    expect(entries.length).toBe(55);
     expect(entries.filter((e) => e.thirdCut).map((e) => e.id)).toEqual(["rocket.launch.1"]);
     const turned: string[] = [];
     for (const e of entries) {

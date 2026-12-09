@@ -1,0 +1,81 @@
+{
+ "what": "A trial by places (lead's B3157 (3): the upper lip over the upper teeth), made on a pair that is already built, in jawOpen's move alone. Why: the head's shapes carry places and no facings, so the page shades a moved point by its rest facing; the upper lip's underside (the rows between the line's own points and the lip's crest) faces down at rest, and in the laugh it stands open to the seat over the teeth and draws dark. The step: with the laugh's face laid (presets.json's laugh with jawOpen at laughJawOpen), every point of the upper lip's skin before the line (it does not go with the jaw: jawOpen's move not under jawUnderM) that stands over the lip's own lowest edge at its own x comes down, by height alone (the head's y), onto a new height. The lowest edge is the line's own points' height, or where the lip's skin hangs under them (no more than hangMostM) that height, read at every binM across the mouth as the least height there of the edges between two points of that skin: the heights from 0 to the crest's go to 0 to leaveM, the heights from the crest's to the crest's + spanM go to leaveM to the crest's + spanM, and above that nothing moves; a point that faces down (its rest facing's y under facingYOver, standing under crestMostM) goes no higher than leaveM. The crest is the points that face forward and share a triangle with a point that faces down or with the line's own; the crest's height at an x is read between them across the mouth, and is no more than crestMostM. So the rows that face forward come down to stand at the line's level, and the rows that face down lie as a shelf behind them. Toward each end of the line the step fades to nothing over cornerFadeM. The move is written into jawOpen's list times its share, so it is whole at jawOpen 1 / share. The line's own points stay. Places are taken as one across a seam. No point is added, no rest place, no colour and no texel changes; each file keeps its count of bytes (the least and greatest written beside jawOpen's moves in the file's text are left as they were). A point that is not in jawOpen's list stays and is counted. A fourth word is a JSON of a trial's own numbers, laid over the ones below and written into the record.",
+ "commit": "1574bcfa0df2286235ad8b648ad5986d11c2b9d7",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "step": {
+  "share": 2.0,
+  "laughJawOpen": 0.5,
+  "jawUnderM": -0.008,
+  "facingYOver": -0.2,
+  "leaveM": 0.0004,
+  "spanM": 0.014,
+  "cornerFadeM": 0.006,
+  "frontZOverM": 0.02,
+  "crestMostM": 0.012,
+  "hangMostM": 0.004,
+  "binM": 0.00025
+ },
+ "film": {
+  "theUpperLinesOwnPlaces": 38,
+  "pointsOfTheUpperLipOverTheLine": 2844,
+  "theCrestsPlaces": 21,
+  "theCrestsHeightM": {
+   "least": 0.0038338459079346457,
+   "middle": 0.006967299545587002,
+   "greatest": 0.010887434509765101
+  },
+  "pointsThatFaceDown": 52,
+  "theLipsLowestEdgeUnderTheLineM": {
+   "greatest": 0.0018366564372405863,
+   "middle": 0.000946606656684651
+  },
+  "pointsMoved": 178,
+  "ofThemUnderTheCrest": 74,
+  "pointsNotInJawOpensListThatStay": 0,
+  "greatestComeDownWithTheStepWholeM": 0.010487434509765102,
+  "theLinesOwnPointsMoved": 0,
+  "coloursChanged": 0,
+  "restPlacesMoved": 0,
+  "bytesBeforeAndAfter": [
+   9990576,
+   9990576
+  ],
+  "gitBlobBeforeAndAfter": [
+   "a748185e44bcb6a5ac592fcaf2717c27013f456d",
+   "c725935e4dbc1bb3b68e7630335f4378e7a17951"
+  ],
+  "sha256After": "cc90b83183748ddb5ba12f9332fc837aea2e43a6a214e63bc9adb126b8198a5d"
+ },
+ "rough": {
+  "theUpperLinesOwnPlaces": 17,
+  "pointsOfTheUpperLipOverTheLine": 652,
+  "theCrestsPlaces": 8,
+  "theCrestsHeightM": {
+   "least": 0.003494858350865569,
+   "middle": 0.007798956116578435,
+   "greatest": 0.009578445238590302
+  },
+  "pointsThatFaceDown": 9,
+  "theLipsLowestEdgeUnderTheLineM": {
+   "greatest": 0.003491539967898318,
+   "middle": 0.001619650347697618
+  },
+  "pointsMoved": 44,
+  "ofThemUnderTheCrest": 17,
+  "pointsNotInJawOpensListThatStay": 0,
+  "greatestComeDownWithTheStepWholeM": 0.009178445238590302,
+  "theLinesOwnPointsMoved": 0,
+  "coloursChanged": 0,
+  "restPlacesMoved": 0,
+  "bytesBeforeAndAfter": [
+   3540812,
+   3540812
+  ],
+  "gitBlobBeforeAndAfter": [
+   "1227c160da3d4cc28f4a0ba65684d27472723b43",
+   "92a73edea460563b20b85d997b9a744d2f16c583"
+  ],
+  "sha256After": "7008659b87580586bae25a0ce5ab6629280be170ed4621c2296fa943668fbceb"
+ }
+}

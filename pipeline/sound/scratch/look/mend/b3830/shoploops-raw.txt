@@ -1,0 +1,1 @@
+RAW use.boombox.play tape.hiss: the last voice's end 25.999999999999808 s; the clock at the last tick 25.999999999999805 s; end minus clock 3.552713678800501e-15 s; alive by the tool's own count (aliveAt) 0; 1560 ticks of 1/60 summed one by one

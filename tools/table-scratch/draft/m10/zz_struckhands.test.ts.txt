@@ -1,0 +1,55 @@
+import { it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx, type Vec3, type World } from "../src/core/world";
+import { handsSystem } from "../src/hands";
+import { tablePort } from "../src/hands/table-port";
+import { TABLE, gripPointOf, kindOf, lowPointOf, makeThing, system } from "../src/scenes/table";
+
+const clock = clockNumbers();
+const hz = clock.tickHz;
+const railTop = TABLE.feltY + TABLE.railRise;
+const RAIL_Z = (TABLE.feltRadius + TABLE.radius) / 2;
+it("probe", () => {
+  for (const kind of ["quarters", "beer_bottle"]) for (const speed of [0.6, 1, 2, 4]) for (const mode of ["pinch", "fist"] as const) {
+    const world: World = emptyWorld(config, config.seed);
+    const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+    const hands = handsSystem(tablePort);
+    hands.init?.(world, ctx);
+    system.init?.(world, ctx);
+    const half = kindOf(kind).size[1] / 2;
+    let roll: ReturnType<typeof makeThing> | null = null;
+    let wrist: Vec3 = [0.3, 1.1, 0.75];
+    const rows: string[] = [];
+    let heldFrom = -1;
+    const lay: Vec3 = [0.1, TABLE.feltY + half, 0.3];
+    const over: Vec3 = [0.1, railTop + half + 0.25, RAIL_Z];
+    const down: Vec3 = [0.1, railTop + half - 0.02, RAIL_Z];
+    let lowMost = 9;
+    let said = "";
+    for (let tick = 0; tick < 400; tick++) {
+      world.tick = tick;
+      if (tick === 3) roll = makeThing(world.things, kind, lay, { id: "bought.1", owner: "You", data: { bought: "bought.1", item: kind } });
+      const inputs = stillInputs(tick, config);
+      const gp = gripPointOf({ p: wrist, q: [0, 0, 0, 1] });
+      let want: Vec3 = gp;
+      let v = 0.6;
+      if (tick >= 10 && tick < 100) want = [lay[0], lay[1] + 0.01, lay[2]];
+      else if (tick >= 130 && tick < 260) want = over;
+      else if (tick >= 260) { want = down; v = speed; }
+      const d: Vec3 = [want[0] - gp[0], want[1] - gp[1], want[2] - gp[2]];
+      const len = Math.sqrt(d[0] ** 2 + d[1] ** 2 + d[2] ** 2);
+      const k = Math.min(1, v / hz / Math.max(len, 1e-9));
+      wrist = [wrist[0] + d[0] * k, wrist[1] + d[1] * k, wrist[2] + d[2] * k];
+      const closed = tick >= 100;
+      inputs.hands.right = { tracked: true, wrist: { p: wrist, q: [0, 0, 0, 1] }, pinch: closed && mode === "pinch" ? 1 : 0, curl: closed && mode === "fist" ? [0.9, 0.9, 0.9, 0.9, 0.9] : [0, 0, 0, 0, 0], joints: null };
+      hands.step(world, inputs, tick, ctx);
+      system.step(world, inputs, tick, ctx);
+      if (heldFrom < 0 && world.hands.right.holds === "bought.1") heldFrom = tick;
+      if (roll && tick >= 260) lowMost = Math.min(lowMost, lowPointOf(kindOf(roll.kind), roll.p, roll.q)[1] - railTop);
+      for (const h of world.things.happened) if (h.id === "bought.1" && tick >= 100) rows.push(`${h.what} on ${h.on} ${h.speed.toFixed(2)} at ${tick}`);
+      if (tick === 399) said = `holds ${world.hands.right.holds}; thing at (${roll!.p.map((x) => x.toFixed(3)).join(", ")}) where ${roll!.where}`;
+    }
+    console.log(`PROBE ${kind} ${mode} ${speed} m/s: held from ${heldFrom}; ${rows.join("; ") || "no rows"}; low point least ${(lowMost * 1000).toFixed(1)} mm over the rail's top; ${said}`);
+  }
+});

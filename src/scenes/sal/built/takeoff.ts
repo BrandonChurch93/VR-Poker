@@ -31,6 +31,29 @@ export interface ShopTakeOff {
 }
 
 const MAX_TAKEOFF_LEAN_RAD = (25 * Math.PI) / 180;
+/**
+ * B3765 (i), B3795 (1): the most he leans to reach the thing at the touch. At 25 degrees his arm did not reach
+ * the clippers' hold at z +0.16 (22.5 mm short on rough, 28.4 mm on film; MEASURED Dec 8, 2026). It reaches at
+ * 28 on rough and at 29 on both tiers, but the shop's bound on how far his head leans (THE LEAN'S BOUND of
+ * tests/shop.drawnhead-asks.test.ts, 0.42 m, which does not move) reads 412.7 mm up to 27 degrees, 421.8 mm at
+ * 28 and 432.5 mm at 29: 27 is the most that bound lets through. `MAX_LEAN_RAD` of ./serve.ts is the same.
+ */
+const MAX_TAKEOFF_TOUCH_LEAN_RAD = (27 * Math.PI) / 180;
+/**
+ * C, A TRIAL (the lead's B3795 (3)): at a take-off's touch his chest turns about his own upright, the reaching
+ * shoulder forward, as his lean goes from 20 degrees to the touch's bound; 4 degrees at the most. It is laid
+ * where the face's turn of his shoulders is laid (./man.ts `yawOnTop`) and summed where that is summed
+ * (./headdrawn.ts), so his head as drawn and as summed are one. A serve has none.
+ */
+const TAKE_OFF_TRUNK_YAW_RAD = (4 * Math.PI) / 180;
+const TAKE_OFF_TRUNK_YAW_FROM_RAD = (20 * Math.PI) / 180;
+/** The turn of his chest about his upright for a take-off's lean, radians; under 0 turns his left shoulder forward. */
+export const takeOffTrunkYawRad = (leanRad: number, side: ServeSide): number => {
+  const span = MAX_TAKEOFF_TOUCH_LEAN_RAD - TAKE_OFF_TRUNK_YAW_FROM_RAD;
+  if (!(span > 0) || !Number.isFinite(leanRad)) return 0;
+  const over = smoothstep01(clamp((leanRad - TAKE_OFF_TRUNK_YAW_FROM_RAD) / span, 0, 1));
+  return (side === "L" ? -1 : 1) * TAKE_OFF_TRUNK_YAW_RAD * over;
+};
 const SAL_GLASS_XZ: readonly [number, number] = [0.219, -0.38];
 const SAL_GLASS_TOP_Y = 0.835;
 const SAL_GLASS_CLEAR_R = 0.088;
@@ -89,7 +112,7 @@ interface AbortRewind {
  * Keeps vessels side-held below the rim and all holds cleanly above the felt while over the table;
  * once the thing drops outside/under the rail (`p[1] < TABLE.feltY - 0.01`), follows `p[1]` directly.
  */
-const holdTargetFor = (p: readonly [number, number, number], kindName: string, side: ServeSide): Vec3 => {
+const holdTargetFor = (p: readonly [number, number, number], kindName: string, side: ServeSide, liftM = 0): Vec3 => {
   const sgn = side === "L" ? 1 : -1;
   const k = kindOf(kindName);
   const rHalf = k.size[0] * 0.5;
@@ -104,8 +127,10 @@ const holdTargetFor = (p: readonly [number, number, number], kindName: string, s
     const freeY = Math.min(rimY - 0.02, y);
     y = freeY + (clampedY - freeY) * overFeltW;
   } else {
-    const clampedY = Math.max(y, TABLE.feltY + 0.022);
-    y = y + (clampedY - y) * overFeltW;
+    // `liftM` (B3765 (i)): how far over the thing's middle the hold stands for the whole of one take-off.
+    const freeY = y + liftM;
+    const clampedY = Math.max(freeY, TABLE.feltY + 0.022);
+    y = freeY + (clampedY - freeY) * overFeltW;
   }
   return [p[0] + sgn * rOff * 0.85, y, p[2] - rOff * 0.5];
 };
@@ -139,16 +164,27 @@ export const takeOffPlanAtAge = (
     if (pt[2] <= sh[2]) return baseLeanRad;
     const d = Math.hypot(pt[0] - sh[0], pt[1] - sh[1], pt[2] - sh[2]);
     const need = clamp((d - (palmReachM - 0.14)) / 0.14, 0, 1) * MAX_TAKEOFF_LEAN_RAD;
-    return Math.min(MAX_TAKEOFF_LEAN_RAD, Math.max(baseLeanRad, need));
+    // The base may be the touch's lean on its way down (over 25 degrees); what the place needs is as before.
+    return Math.min(MAX_TAKEOFF_TOUCH_LEAN_RAD, Math.max(baseLeanRad, need));
   };
   const distTouch = Math.hypot(pTouch[0] - sh[0], pTouch[1] - sh[1], pTouch[2] - sh[2]);
   const reachLeanRad = Math.min(
-    MAX_TAKEOFF_LEAN_RAD,
-    Math.max(0.35, clamp((distTouch - (palmReachM - 0.28)) / 0.14, 0, 1)) * MAX_TAKEOFF_LEAN_RAD,
+    MAX_TAKEOFF_TOUCH_LEAN_RAD,
+    Math.max(0.35, clamp((distTouch - (palmReachM - 0.28)) / 0.14, 0, 1)) * MAX_TAKEOFF_TOUCH_LEAN_RAD,
   );
 
+  // B3765 (i): the hold stands as far over the thing's middle while he carries it as it stood at the touch.
+  // The hold is kept 22 mm over the felt, so over a thing that lies lower (the clippers' middle: 16.5 mm) it
+  // stood 5.5 mm over the middle at the touch and level with it once the thing was lifted: the thing rose that
+  // far into a hand whose fingers are one hold's (B3714 (2c)). Two bounds, both from B1428 (3)'s row of
+  // tests/scene.sal.takeoff.test.ts: at most 9 mm, since that row keeps the hold within 10 mm of the thing's
+  // own height (the dice stand 14 mm under the hold at the touch, and so 5 mm of the old rise stay); and none
+  // where the touch stands 2.5 mm or less over the middle, since that row holds the bottle rocket's hold on the
+  // thing's own height to 0.01 mm at age 156 (its 2.0 mm of rise stay).
+  const touchOverM = pTouch[1] - snap.restP[1];
+  const liftM = VESSEL_KINDS.has(snap.kindName) || touchOverM <= 0.0025 ? 0 : Math.min(0.009, touchOverM);
   const makeGrip = (center: Vec3, quat: Quat, weight: number): ServePlan["grip"] => {
-    const hold = holdTargetFor(center, snap.kindName, side);
+    const hold = holdTargetFor(center, snap.kindName, side, liftM);
     return {
       family: gripFamily,
       thingKind: snap.kindName,
@@ -159,6 +195,19 @@ export const takeOffPlanAtAge = (
       palm: [hold[0] - center[0], hold[1] - center[1], hold[2] - center[2]],
       weight,
     };
+  };
+
+  // B3714 (2b), (2c): the take-off's one hold; the same on every tick. It is solved with the thing where he
+  // has it at the start of the way back over the rail, turned as it lay: a place his arm reaches whole. At the
+  // touch the arm may fall short of the hold's target (the clippers at z +0.16: 24 to 26 mm), and a hold solved
+  // there is a hold for a hand that is not where it carries.
+  const heldCenter: Vec3 = [pRailStart[0] - (pTouch[0] - snap.restP[0]), pRailStart[1] - liftM, pRailStart[2] - (pTouch[2] - snap.restP[2])];
+  const heldTarget = holdTargetFor(heldCenter, snap.kindName, side, liftM);
+  const heldAs: NonNullable<ServePlan["heldAs"]> = {
+    target: heldTarget,
+    thingCenter: heldCenter,
+    thingQuat: snap.restQ,
+    leanRad: leanForTarget(heldTarget, (6 * Math.PI) / 180),
   };
 
   // 1. Reach from rest to touch (0 <= age < 48).
@@ -183,7 +232,7 @@ export const takeOffPlanAtAge = (
       leanRad: reachLeanRad * u,
       carrying: false,
       underTable: false,
-      ...(gripW > 0 ? { grip: makeGrip(snap.restP, snap.restQ, gripW) } : {}),
+      ...(gripW > 0 ? { grip: makeGrip(snap.restP, snap.restQ, gripW), heldAs } : {}),
     };
   }
 
@@ -199,6 +248,7 @@ export const takeOffPlanAtAge = (
       carrying: false,
       underTable: false,
       grip: makeGrip(snap.restP, snap.restQ, 0.5 + 0.5 * u),
+      heldAs,
     };
   }
 
@@ -215,7 +265,7 @@ export const takeOffPlanAtAge = (
     if (tableMoved && liveThing) {
       thingCenter = [liveThing.p[0], liveThing.p[1], liveThing.p[2]];
       thingQuat = liveThing.q;
-      target = holdTargetFor(thingCenter, snap.kindName, side);
+      target = holdTargetFor(thingCenter, snap.kindName, side, liftM);
     } else if (age < 76) {
       const u = smoothstep01((age - 60) / 16);
       target = lerp3(pTouch, pLift, u);
@@ -241,6 +291,7 @@ export const takeOffPlanAtAge = (
       carrying: true,
       underTable: false,
       grip: makeGrip(thingCenter, thingQuat, 1),
+      heldAs,
     };
   }
 
@@ -268,13 +319,15 @@ export const takeOffPlanAtAge = (
     if (tableMoved && liveThing) {
       thingCenter = [liveThing.p[0], liveThing.p[1], liveThing.p[2]];
       thingQuat = liveThing.q;
-      target = holdTargetFor(thingCenter, snap.kindName, side);
+      target = holdTargetFor(thingCenter, snap.kindName, side, liftM);
     } else {
       thingCenter = target;
     }
 
     const leanRad = leanForTarget(target, (leanDeg * Math.PI) / 180);
-    const gripW = age < 190 ? 1 : 1 - smoothstep01((age - 190) / 6);
+    // B3714 (2c): the letting go is six even ticks. Eased at both ends, its middle ticks took 24 hundredths of
+    // the fingers' whole way each (23 mm at a fingertip); even, each takes a sixth.
+    const gripW = age < 190 ? 1 : 1 - clamp((age - 190) / 6, 0, 1);
     return {
       phase: "reaching_under",
       side,
@@ -283,7 +336,7 @@ export const takeOffPlanAtAge = (
       leanRad,
       carrying: true,
       underTable: age >= 162,
-      ...(gripW > 0 ? { grip: makeGrip(thingCenter, thingQuat, gripW) } : {}),
+      ...(gripW > 0 ? { grip: makeGrip(thingCenter, thingQuat, gripW), heldAs } : {}),
     };
   }
 
@@ -380,7 +433,15 @@ export const makeTakeOffTracker = (): TakeOffTracker => {
         rewind = null;
         const liveThing = findThing(things, takeOff.thing);
         if (!active || active.thingId !== takeOff.thing || active.since !== takeOff.since) {
-          const restP: Vec3 = liveThing ? [liveThing.p[0], liveThing.p[1], liveThing.p[2]] : [0.16, TABLE.feltY + 0.04, -0.32];
+          // B3753 (3): a tracker that first sees the take-off after the touch (a man joined anew, a take cut, a
+          // replay from a tick) reads where the thing stood from what the table keeps on it from the touch on
+          // (data.takeX, takeY, takeZ; as `takeOffLeanAt` below), not from where the hand has carried it to.
+          const d = liveThing?.data;
+          const kept: Vec3 | null =
+            d && d.takeSince === takeOff.since && [d.takeX, d.takeY, d.takeZ].every((v) => typeof v === "number" && Number.isFinite(v))
+              ? [Number(d.takeX), Number(d.takeY), Number(d.takeZ)]
+              : null;
+          const restP: Vec3 = kept ?? (liveThing ? [liveThing.p[0], liveThing.p[1], liveThing.p[2]] : [0.16, TABLE.feltY + 0.04, -0.32]);
           const restQ: Quat = liveThing ? [liveThing.q[0], liveThing.q[1], liveThing.q[2], liveThing.q[3]] : [0, 0, 0, 1];
           const kindName = liveThing ? liveThing.kind : "glass";
           const side: ServeSide = restP[0] < 0 ? "R" : "L";
@@ -421,6 +482,13 @@ export const makeTakeOffTracker = (): TakeOffTracker => {
   };
 };
 
+/** The side of the hand that takes the thing, as the tracker's snapshot has it (where the thing stood when named). */
+export const takeOffSideOf = (takeOff: ShopTakeOff, things: readonly Thing[] | undefined): ServeSide => {
+  const live = findThing(things, takeOff.thing);
+  const d = live?.data;
+  const x = d && d.takeSince === takeOff.since && typeof d.takeX === "number" && Number.isFinite(d.takeX) ? d.takeX : live ? live.p[0] : 0.16;
+  return x < 0 ? "R" : "L";
+};
 /**
  * B3174 (3): THE TAKE-OFF'S LEAN FROM THE WORLD ALONE, for the sum of where his head is drawn
  * (./headdrawn.ts), which holds no tracker. What the tracker keeps from draw to draw is found again in the world:
