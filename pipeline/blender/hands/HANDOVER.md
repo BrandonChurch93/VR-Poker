@@ -3,6 +3,27 @@
 Notes a next builder of the hands needs and cannot read off the code. The build itself is in `README.md` beside this
 file; the rulings are named by their numbers in the lead's mail.
 
+## What the join holds of this line, by blob (Dec 8, 2026, 11:45 PM MT; ruling B4707 (5))
+
+Two things said further down do not agree with the join (`agent/whole-game-upper`). MEASURED with git on the join's
+tips `e46260a882dfded2fe037667fcd564cf74b2b302` and `9f13659d972e37526e45216de751170cd8eb8b05`:
+
+- Of the commits these notes name, the join's line holds `44b61844` (pass 46, the folds), `ff5c27d6`, `0d91cf4e` and
+  `b8784816`. It holds none of `db7c3142`, `bd4a6de4`, `c54d2952`, `215f6f6a`, `89b0df38`, `4e009dd0`, `52fe1af7`:
+  where a line below says one of these seven was "named to the joiner" or "merged on the join's", it was named or
+  made, and it is not in the join. Why not: UNKNOWN here. The heads' chain stays out by rulings B3173 and B3187.
+- The join's four hand files are pass 46's, byte for byte (blobs left film `43d84902`, right film `bed921c4`, left
+  rough `4f095161`, right rough `bde27629`, the same in `44b61844`), and the join holds
+  `tests/hands.sleeve-folds.test.ts`. So "The folds pass is not joined" is true of THIS line only (the mesh here is
+  as before pass 46, commit `5f185465`); the join draws the folds, and none of passes 47 to 53, the turned normal
+  pictures, the skin's occlusion, the button's rim or the rough button's shade.
+- 119 commits of this line under `4c0354281946a5a1d3524f44db7e9a8877bda944` are not in the join (37 prints, 22
+  tools, 27 tests, 32 code, 1 trial); by their added lines the join's files hold 10 of the 32 code commits.
+- On the join's own line the hands stand on branch `agent/blender-hands-mend-sleevemap-join`: `8e7404ef` (the
+  sleeve's cloth map laid one way, made from pass 46's files), `2d02d5f8` (the row of the sleeve's see-through end,
+  an expected fail, 797 steps against 0), `57c8ea0c` (a tracked whole fist takes no card out of the fan, B3462).
+  Whether passes 47 to 53 go to the join is with the readers (ruling B4707 (4)).
+
 ## The sleeve's folds and their row are not on this line (Dec 7, 2026)
 
 `tests/hands.sleeve-folds.test.ts` left this branch together with the folds it reads, in commit
@@ -10,7 +31,8 @@ file; the rulings are named by their numbers in the lead's mail.
 
 - Why: ruling B2522. Pass 46 laid the sleeve's folds into the mesh as slanting dents across the forearm. At one
   third of the size the folds are not told apart (the lead's words), and a blind reader found patches where the
-  weave's ribs step under a fold. The folds pass is not joined. Ruling B2533 (1) put the sleeve's mesh back as it
+  weave's ribs step under a fold. The folds pass is not joined on this line (the join itself holds it: see the
+  section above). Ruling B2533 (1) put the sleeve's mesh back as it
   stood before pass 46, under the later sheets.
 - The row asks for the very dents that commit takes out, so it cannot stand on a mesh without them. No row was
   loosened: the thing it reads is not on this line (ruling B2565, 1).
@@ -105,7 +127,7 @@ with an odd count (121) the normal picture's PNG grows from 1.01 MB to 1.48 MB o
   shade), 33 x 22 to 23 px (H5 51 x 22). OPEN: a dark mark about 4 px across on the disc's top on all four hands,
   not there on the trial before; the file's button is closed, no triangle against its points' normals
   (/tmp probe); the cause is not found yet. The proud row reads 2.83, 3.15, 2.08, 2.51 mm (bar 2 mm).
-- Pass 53 (the button), Dec 7: code 8b1a6bfa, merged on the join's ff5c27d6 as db7c3142 (agent/hands-on-next21-w),
+- Pass 53 (the button), Dec 7: code 8b1a6bfa, merged on the join's ff5c27d6 as db7c3142 (agent/hands-on-next21-w; not in the join, see the top),
   proofs in pipeline/look/bench/hands_pass53/. The dark mark on the first trial's top was the builder's own: the
   button's rings were set by their place in bm.verts, and bmesh.ops.create_cone (cap_ends, no cap_tris) frees two
   places that the next two new points fill. add_ellipsoid_bm now gives back its rings, top and foot.
@@ -164,7 +186,7 @@ with an odd count (121) the normal picture's PNG grows from 1.01 MB to 1.48 MB o
   (at most 1.8 px at scale 0.64), the width's is a guard (at most 6.9 px), the lum is not bound.
   With the sign turned, tried from the seat (not a proof): fall 2.8, 6.3 (film left, right), 4.8, 7.7 (rough);
   width 8.0, 4.5, 7.0, 3.0; fold rows as they stood (hollows 4 / 3 film, long creases 2 / 2).
-- 1:45 PM Dec 7. Pass 54 (the sign): code d84eae87, merge bd4a6de4 (the join's 0d91cf4e + d84eae87, on
+- 1:45 PM Dec 7. Pass 54 (the sign): code d84eae87, merge bd4a6de4 (not in the join, see the top; the join's 0d91cf4e + d84eae87, on
   agent/hands-on-next21-w), proofs 618245a9 (hands_pass54: the seat at rest and the watch brought up, both tiers).
   The hands' group with both projects on the merge: 69 of 69 files, 475 of 475. The sheet by lot c54_sign.png and
   its key went to the lead at 1:31 PM; NOTHING is named to the joiner before the readers answer. If the readers
@@ -226,14 +248,14 @@ MEASURED on the merge bd4a6de4 (wt2), night.later, seed 1987, a probe row that p
 
 ## 8:15 PM MT, Dec 7: after the gate
 
-- The gate was mailed to the lead and named to the joiner (215f6f6a on agent/blender-hands-inhand-i; the chain's tree 6bef9d2c, pushed as agent/hands-on-inhand-gate2).
+- The gate was mailed to the lead and named to the joiner (215f6f6a on agent/blender-hands-inhand-i, not in the join, see the top; the chain's tree 6bef9d2c, pushed as agent/hands-on-inhand-gate2).
 - MEASURED on 53e7065e (the gate + Sal's second's 80f8c892): with a serve (night.later, seed 1987, Buy for the clippers on tick 30) the drawn head's skin stands up to 0.596 m from Sal's eyes of the layout; an open hand reaches 0.155 m from its wrist; sum 0.751 m against the gate's 0.6. Said to the lead; the bar is his.
 - Red on a tree with Sal's second's tip and not by the gate: tests/hands.head-ball rows 1 and 2 (they hold world.men.Sal.head), tests/hands.head-egg's port row (it assigns row.headDrawn, which is a getter there). Next to mend.
 - The lead's B3133: a reader says the hand reads as a mitt with the watch up and short beside H5's at rest. Asked for: finger length over the palm's width, folds and nails seen, built against the copy, at rest and with the watch up; what is the mesh's and what the shade's.
 
 ## 8:43 PM MT, Dec 7: the lead's B3142
 
-- Done: the three rows red on Sal's second's tip (d1f3fd37; twin 89b0df38 on agent/blender-hands-inhand-i, named to the joiner; chain on 345288ce).
+- Done: the three rows red on Sal's second's tip (d1f3fd37; twin 89b0df38 on agent/blender-hands-inhand-i, named to the joiner, not in the join, see the top; chain on 345288ce).
 - Now: the gate's reach to 0.76 m, with a serve row seen red first at 0.6 m (on a tree with 80f8c892) and a row for the lean at the take-off (forced by the shop's own field, night.set.shop.engine().takeOff.field).
 - Then: folds at the fingers' joints (a row red first: 0 against the copy's 4 on three lines), with the watch's pose at the rest curl as a trial of two cells by lot (nothing committed before two readers answer); the little finger; the nails; the lumps on the curled hand (weights or normal picture: say which first); one still with the occlusion picture off.
 - Not to move: the rest pose (B3142 (5)). Like for like against H5 is the built hand holding the fan from the seat: read finger over breadth there with finger_read.py.
@@ -241,7 +263,7 @@ MEASURED on the merge bd4a6de4 (wt2), night.later, seed 1987, a probe row that p
 
 ## 9:07 PM MT, Dec 7: the gate at 0.76 m is in; the lead's B3166 is next
 
-- Gate: rows red 2af1d8f8, gate d21d252d (twins 52fe1af7, 4e009dd0 on agent/blender-hands-inhand-i, named to the joiner; chain on 12378ef1; reading tree with 80f8c892: 25ead414). Mailed 9:06 PM.
+- Gate: rows red 2af1d8f8, gate d21d252d (twins 52fe1af7, 4e009dd0 on agent/blender-hands-inhand-i, named to the joiner, not in the join, see the top; chain on 12378ef1; reading tree with 80f8c892: 25ead414). Mailed 9:06 PM.
 - The lead's B3166 (2): the pose goes first. A pose trial at the hold H5 shows (the left hand, side grip, back and thumb to the eye, the cards deep in the hand, fingers behind), by lot against today's, a copy of H5 at the left, film and rough from the seat, sheet as PNG to the lead with the key to him alone. Uncommitted. The rest pose is not moved.
 - Today's hold from the seat: node pipeline/look/bench/hands_tools/fan_page.mjs --out DIR --name N --tier film|rough [--switch 1 for the left hand]; film takes about 4 minutes. MEASURED on 9593d1ac (right hand): thumb over breadth 0.62 against H5's 0.86; the built hand shows its open palm below the cards, H5's cards sit deep in the hand.
 - The fan's hold lives in src/hands/grips.ts (FAN_HOLD_WIDE, reckoned by hands_tools/hold_fit.ts --refit, --slide moves the plate in the fan's own plane) and src/hands/poses.ts (FAN_UP, lookPose); tests/hands.fan-hold.test.ts measures every row.
