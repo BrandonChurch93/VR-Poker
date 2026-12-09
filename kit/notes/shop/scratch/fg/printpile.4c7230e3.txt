@@ -1,0 +1,19 @@
+START glass.You table 0.2380 0.7825 0.3280 kind size [ 0.078, 0.085, 0.078 ] print size [ 0.088, 0.0005, 0.107 ] camera size [ 0.12, 0.095, 0.134 ]
+tick 182 camera first in the room air 0.1910 0.8875 -0.5248
+tick 602 made.1 made air p 0.2100 0.7855 0.2555; gap to glass.You 0.00 mm; glass table 0.2380 0.7825 0.3280; camera table 0.2100 0.7875 0.1300
+tick 812 made.2 made air p 0.2100 0.7855 0.2555; gap to glass.You 0.00 mm; glass table 0.2380 0.7825 0.3280; camera table 0.2100 0.7875 0.1300
+tick 1022 made.3 made air p 0.2100 0.7855 0.2555; gap to glass.You 0.00 mm; glass table 0.2380 0.7825 0.3280; camera table 0.2100 0.7875 0.1300
+tick 1232 made.4 made air p 0.2100 0.7855 0.2555; gap to glass.You 0.00 mm; glass table 0.2380 0.7825 0.3280; camera table 0.2100 0.7875 0.1300
+tick 1442 made.5 made air p 0.2100 0.7855 0.2555; gap to glass.You 0.00 mm; glass table 0.2380 0.7825 0.3280; camera table 0.2100 0.7875 0.1300
+tick 1652 made.6 made air p 0.2100 0.7855 0.2555; gap to glass.You 0.00 mm; glass table 0.2380 0.7825 0.3280; camera table 0.2100 0.7875 0.1300
+tick 1862 made.7 made air p 0.2100 0.7855 0.2555; gap to glass.You 0.00 mm; glass table 0.2380 0.7825 0.3280; camera table 0.2100 0.7875 0.1300
+END glass.You table 0.2380 0.7825 0.3280 footprint [[0.2778,0.328],[0.2747,0.3432],[0.2661,0.3561],[0.2532,0.3647],[0.238,0.3678],[0.2228,0.3647],[0.2099,0.3561],[0.2013,0.3432],[0.1982,0.328],[0.2013,0.3128],[0.2099,0.2999],[0.2228,0.2913],[0.238,0.2882],[0.2532,0.2913],[0.2661,0.2999],[0.2747,0.3128]]
+END made.2 table 0.2100 0.7402 0.2555 footprint [[0.166,0.202],[0.254,0.202],[0.254,0.309],[0.166,0.309]] gap to glass mm 0.00
+END made.3 table 0.2100 0.7407 0.2555 footprint [[0.166,0.202],[0.254,0.202],[0.254,0.309],[0.166,0.309]] gap to glass mm 0.00
+END made.4 table 0.2100 0.7412 0.2555 footprint [[0.166,0.202],[0.254,0.202],[0.254,0.309],[0.166,0.309]] gap to glass mm 0.00
+END made.5 table 0.2100 0.7417 0.2555 footprint [[0.166,0.202],[0.254,0.202],[0.254,0.309],[0.166,0.309]] gap to glass mm 0.00
+END made.6 table 0.2100 0.7422 0.2555 footprint [[0.166,0.202],[0.254,0.202],[0.254,0.309],[0.166,0.309]] gap to glass mm 0.00
+END made.7 table 0.2100 0.7427 0.2555 footprint [[0.166,0.202],[0.254,0.202],[0.254,0.309],[0.166,0.309]] gap to glass mm 0.00
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Duration  4.33s (transform 2.25s, setup 0ms, import 2.84s, tests 1.30s, environment 0ms)

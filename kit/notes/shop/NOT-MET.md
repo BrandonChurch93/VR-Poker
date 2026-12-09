@@ -19,7 +19,18 @@ Written 9:33 AM MT, Dec 9, 2026 (by the clock; the first print of this file gave
   orders (tests/shop.tablewait.test.ts on a031351a).
 - A PLACE MADE LATER FOR AN ORDER THAT WAITED: the old row 3 of tests/shop.tablewait.test.ts, closed by name under
   B5108 (4); the game does not do it since the wait came out (a031351a).
-- UNKNOWN, NOT BUILT: a print dropped by the camera on the tick an order is asked.
+- A PRINT COMES TO REST IN THE PLAYER'S OWN GLASS (found 10:08 AM MT, Dec 9, by the print for B5162 (6); NOT BUILT,
+  no row yet; the place is made by the table's `makeMade`, src/scenes/table/bought.ts, the table's file).
+  MEASURED on 4c7230e3 (scratch/fg/printpile.scratch.test.ts, text scratch/fg/printpile.4c7230e3.txt; preset
+  night.later, the camera bought first and shot at rest where it was served, 0.2100 0.7875 0.1300): each of 7
+  prints is made at 0.2100 0.7855 0.2555 and rests on the felt at y 0.7402 to 0.7427 with its outline (x 0.166
+  to 0.254, z 0.202 to 0.309) 20.8 mm inside the outline of glass.You (at 0.2380 0.7825 0.3280, 78 mm across,
+  its foot at y 0.7400), which does not move. 119 of 119 nights of the dropped print's print read the same.
+- THE PRINTS LIE IN ONE PILE (same print): the 6 kept lie at one x and z, each 0.5 mm (a print's own thickness)
+  above the last. STATED: one on another, not one in another. UNKNOWN whether a pile is wanted.
+- A SHOT HOLDS AN ORDER'S TAKING BY UP TO 16 TICKS (same print): an order pressed the tick before, on, or after a
+  shot's tick (1859, 1860, 1861) is taken at tick 1876 each time, against 1 tick with no shot; under the 60 of
+  ANSWERED_WITHIN. UNKNOWN which line holds it; not read.
 - THE TABLE'S WAIT (2050c18ec, agent/shop-table-wait) is NOT TAKEN until the wait's MEND a031351a is on the line.
 - The lower round closed NOT MET.
 - The variant's band above the old cut.
@@ -40,9 +51,21 @@ Written 9:33 AM MT, Dec 9, 2026 (by the clock; the first print of this file gave
 - tests/shop.engine-integration.test.ts, row "completes a 2-night full-engine playthrough ...": 28.23 s in the
   whole group of 80 files against the unit project's limit of 30 s (vite.config.ts `testTimeout: 30_000`; the file
   sets none of its own); 27.08 s with 15 files. No limit is raised.
+  THE TIME PRINT (10:08 AM MT, Dec 9; MEASURED alone on 4c7230e3 with timers in a scratch copy, taken out again and
+  not kept; text scratch/fg/engint.time.4c7230e3.txt): 26.22 s; four nights, 90,608 ticks; the first run of the
+  two nights 14.60 s, the second run, made only to set against the first for sameness, 11.62 s; by system over
+  the four nights: things 9.66 s, shop 3.54 s, moves 2.03 s, sal 1.37 s, ui 1.16 s, sound 0.99 s, game 0.80 s,
+  room 0.78 s, the row's own reads and the engine 3.78 s. 29.16 s in the group at gate 3 (1cefb934).
 
 ## Off the list
 
+- A PRINT DROPPED BY THE CAMERA ABOUT THE TICK AN ORDER IS ASKED (was UNKNOWN): MEASURED 10:08 AM MT, Dec 9, on
+  4c7230e3 by a scratch print, no row (scratch/fg/printdrop.scratch.test.ts, text scratch/fg/printdrop.4c7230e3.txt):
+  17 listed orders, 7 nights each (the press on, after and before the dropping shot's tick 1860; the serve's
+  slide begun after, on and before it; and the press 600 ticks after), 119 nights, 90.19 s. In all 119: 7 prints
+  made, made.1 sent away at tick 1861, 6 prints kept; the order paid once, served once, the plate's words ORDERED
+  1 then BUY 0; the order's things touch nothing; the room still at the end. The six nights about the shot read
+  as the night long after it but for the taking's tick (see Open).
 - The fringe on c90ca14b (B5099 (2)).
 - THE BROKEN PALE LINE (B5122): the pale px are drawn by `donnie_body`; named to the light's builder and the men's.
 - THE GLOW'S ROWS (b), (d) CANNOT READ THE CLOTH UNDER THE WORLD'S FLARE LIGHT: met by the mask commit 99a0c2ee
