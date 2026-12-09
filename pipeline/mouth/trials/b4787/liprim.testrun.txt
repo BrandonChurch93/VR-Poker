@@ -1,0 +1,27 @@
+tests/scene.sal.lip-rim.test.ts of 1f68b5ad run by vitest in a scratch folder holding the test file and the pair alone (no browser in this file), 1:57 AM MT:
+== the trial's film (sha256 7c8ec4affb1d) with bd865c5d's rough (e9947cac015a):
+MEASURED B1705 (3)(a) film: {
+ edgeCount: 1466,
+ maxPartMm: 2.76,
+ over3mm: 0,
+MEASURED B1705 (3)(a) rough: {
+ edgeCount: 402,
+ maxPartMm: 2.75,
+ over3mm: 0,
+ Test Files 1 passed (1)
+ Tests 6 passed (6)
+== bd865c5d's pair (film 120129b402d5):
+MEASURED B1705 (3)(a) film: {
+ edgeCount: 1466,
+ maxPartMm: 3.19,
+ over3mm: 2,
+MEASURED B1705 (3)(a) rough: {
+ edgeCount: 402,
+ maxPartMm: 2.75,
+ over3mm: 0,
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ 116| console.log("MEASURED B1705 (3)(a) film:", m);
+ 117| expect(m.maxPartMm).toBeLessThanOrEqual(MAX_EDGE_PART_MM);
+ 118| expect(m.over3mm).toBe(0);
+ Test Files 1 failed (1)
+ Tests 1 failed | 5 passed (6)

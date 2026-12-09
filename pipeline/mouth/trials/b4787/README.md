@@ -32,3 +32,15 @@ fitted on film; rough 2.75 / 0 on both. The two edges are not the lip's: they ar
 11.27 mm long, parts 3.178 mm; 25699-25706, 10.79 mm, 3.195 mm), which the test reads because the piece is drawn inside the head's own draw (clay_head)
 and its zone (|x| under 36 mm, y -98 to -81.5, z over 25) holds 457 of the piece's points beside the skin's 128. The other diagonal of each of the two
 quads would part 1.913 and 1.625 mm. The skin's own edges in the zone read 2.76 mm at most on the fitted file. Nothing mended here.
+
+## The gum's two diagonals turned, as a trial into /tmp (1:55 to 1:57 AM MT). Nothing on the fit branch.
+
+`turnEdges.patch` is the change to a scratch copy of bd865c5d's fit_mouth_first.py (a key `turnEdges`, off unless a fit names it); the recipe is
+bd865c5d's fit/sal.json with `"turnEdges": {"film": [[1832, 1839], [1844, 1851]]}` (points counted from the piece's first); `fitT.sh` ran it on film over
+7396dda57's film file. MEASURED: out file sha256 7c8ec4affb1d..., 5,378,748 B (the same size as bd865c5d's); `glbsame.turn.film.txt`: against bd865c5d's
+film file 1 accessor of 177 differs, the head's index list, in 4 rows of 49,288 (48333, 48334, 48353, 48354); every point, uv, normal, colour and shape
+holds the same bytes; triangles 49,288, the piece's 4,231 and the band's 119 as before. `liprim.turn.txt` and `liprim.testrun.txt`: the test's first
+block reads film 2.76 mm, 0 over 3 mm (was 3.19, 2); the test file itself 6 passed of 6 on the trial's film with bd865c5d's rough, and 1 failed of 6 on
+bd865c5d's pair in the same scratch folder. Rough is not touched (no key for it). NOT DONE: no draw of it; Sal's other rows were not run on it.
+
+`m375.reading.txt`: y2's answer on m375 read by the key beside x2's (the record; nothing placed or named).

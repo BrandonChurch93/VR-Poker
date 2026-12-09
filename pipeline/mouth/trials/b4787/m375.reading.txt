@@ -1,0 +1,20 @@
+m375 (Vince's sheet of five rows), both readers' answers read by the key of the sheet's lots, 1:53 AM MT, Dec 9. No draw.
+The answers are the clerk's files: x2_m375.txt; y2_m375.txt 61,950 bytes, sha256 begins 1036e89e953e.
+
+row  view                 A        B        x2 nearer the copy        y2 nearer the copy
+1    film, close          trial    trial    CANNOT PART (0 px)        CANNOT PART (0 px)       the null row
+2    film, close          trial    carried  A = trial                 A = trial
+3    film, from the seat  carried  trial    B = trial                 B = trial
+4    rough, close         carried  trial    B = trial                 B = trial
+5    rough, from the seat carried  trial    B = trial                 B = trial
+
+"trial" is the fit the lead since carries as the base (B4765); "carried" is the base before it.
+Both: the null row holds; the cells differ in the lower teeth alone (y2 MEASURED 3,610 / 942 / 3,530 / 920 px, and one px more in row 4 at cell
+(219, 246) and in row 5 at (125, 126)); the trial's lower teeth are a whole row of four, the other's broken pieces with a gap.
+Both: neither cell has the copy's lower teeth (one low unbroken band with faint ticks). x2 MEASURED the other cell nearer the copy in the lower
+teeth's tone and width over the upper row, the trial nearer in height, px and in being unbroken.
+What y2 puts first against the copy in every cell: upper row 0.64 W against the copy's 0.825 W, with dark at both ends (0.20 W and 0.16 W against
+0.12 and 0.06); the dark close to one colour (42 percent of the px under Lum 40 within 4 of (42, 6, 3) on film, 69 percent on rough; copy 14 percent);
+pale stalks standing alone at the left corner; flat red pieces at both corners; a jag in the upper lip's edge; a bright red strip under the lower
+teeth; the toothpick's tip free in front of the dark.
+Nothing is placed or named by this record.

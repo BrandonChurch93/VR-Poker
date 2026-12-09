@@ -1,0 +1,4 @@
+bd865c5d fitted film: points in the zone 585 (of them part 0: 128), edges 1466, greatest part 3.19 mm, over 3.0 mm: 2; over 2.7: 13
+   edge 25687-25694 parts 3.178 mm: rest (-11.28, -96.74, 36.28) and (-3.96, -95.66, 27.78) mm, parts 4 and 4; jawOpen y -21.361 and -22.917, z -10.951 and -8.414 mm
+   edge 25699-25706 parts 3.195 mm: rest (-3.26, -96.06, 38.88) and (0.80, -94.98, 28.94) mm, parts 4 and 4; jawOpen y -21.589 and -23.074, z -11.079 and -8.276 mm
+the trial (two diagonals of the lower gum turned) film: points in the zone 585 (of them part 0: 128), edges 1466, greatest part 2.76 mm, over 3.0 mm: 0; over 2.7: 11
