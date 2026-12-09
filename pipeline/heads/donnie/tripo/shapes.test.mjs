@@ -3165,6 +3165,30 @@ describe("Donnie's lips' skin beside the mouth corners at the laugh's hold stand
       for (const v of at) expect(typeof v).toBe("number");
       expect(Math.max(...at)).toBeLessThanOrEqual(0.6);
     });
+    // B4442 (2), row first: the lead asks one trial of the lower lip's edge in mouthSmile at picture right ON BOTH TIERS, its row
+    // red first. Rough's row, on the same bar and the same face. MEASURED when the row was written (rough 0ede6f9a fitted 6d6ee6fb):
+    // picture right 2.14, 3.88, 4.21, 4.53 mm; picture left 0.52, 1.91, 3.22, 4.78; and AT REST the same loop already stands open
+    // 0.57, 1.15, 1.71, 2.25 at picture right and 0.49, 1.88, 2.64, 3.26 at picture left (on rough the skin ends farther from the
+    // lips' line than on film), so no change of a shape alone meets 0.6 mm at 1 mm and more inside. The bar is the lead's 0.6 mm
+    // until he sets rough's otherwise; the row prints the rest's opening beside it.
+    it(`rough, the page's closed smile of Donnie (mouthSmile 0.74, cheekSquint 0.48, no jaw), the corner at ${side === "pictureRight" ? "picture right" : "picture left"}: the skin's own edge stands open by no more than 0.6 mm at 0.5, 1, 1.5 and 2 mm inside the corner, read by points on this head file's fitted file`, () => {
+      expect(doc, `no ${file}`).toBeTruthy();
+      const rec = `${DIR}/fitted_by_the_joins_fit_rough.json`;
+      expect(existsSync(rec), `no ${rec}`).toBe(true);
+      const f = JSON.parse(readFileSync(rec, "utf8"));
+      const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.rough.glb`)).digest("hex");
+      expect(f.raw.sha256, "the fitted file is made from this folder's rough head").toBe(own);
+      const t = doc.tiers?.rough;
+      expect(t && t.sha256 === f.fitted.sha256, `no reading of the fitted file ${f.fitted.sha256.slice(0, 8)} in ${file}`).toBeTruthy();
+      expect(doc.faces.thePagesSmile, `no face thePagesSmile in ${file}`).toEqual({ mouthSmileLeft: 0.74, mouthSmileRight: 0.74, cheekSquintLeft: 0.48, cheekSquintRight: 0.48 });
+      expect(doc.faces.rest, `no face rest in ${file}`).toEqual({});
+      const ks = ["0.5", "1", "1.5", "2"];
+      const at = ks.map((k) => t.faces.thePagesSmile[side].openMmAtMmInsideTheCorner[k]);
+      const rest = ks.map((k) => t.faces.rest[side].openMmAtMmInsideTheCorner[k]);
+      console.log(`donnie tripo head, rough fitted ${t.sha256.slice(0, 8)}, the page's closed smile, ${side}: the skin's edge stands open ${JSON.stringify(at)} mm at 0.5, 1, 1.5, 2 mm inside the corner (bar: each no more than 0.6); at rest ${JSON.stringify(rest)}; widest within 8 mm ${t.faces.thePagesSmile[side].widestOpenMmWithin8Mm}`);
+      for (const v of at) expect(typeof v).toBe("number");
+      expect(Math.max(...at)).toBeLessThanOrEqual(0.6);
+    });
   }
 });
 
