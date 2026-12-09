@@ -181,21 +181,29 @@ class Head:
         body = self.text.rstrip(b" ")
         root = skip_space(body, 0)
         dn = pl["_dense_new"].astype(np.float32)
+        do = np.zeros_like(dn)
+        do[self.s_idx] = self.s_val
         a = self.g["accessors"][self.jaw_acc]
         cuts = []
         say = {}
+        # The list's min and max are rewritten only in the numbers where the values' own least or greatest changes; a
+        # number the file declares that is not its values' own (said in "declaredIsNotTheValuesOwn") is left as written.
+        notown = []
         for key, fn in (("min", np.min), ("max", np.max)):
             was = a[key]
-            now32 = fn(dn, axis=0)
-            if all(np.float32(was[k]) == now32[k] for k in range(3)):
+            old32, now32 = fn(do, axis=0), fn(dn, axis=0)
+            notown += [f"{key}[{k}] declared {was[k]!r}, the values' own {float(old32[k])!r}" for k in range(3) if np.float32(was[k]) != old32[k]]
+            if all(old32[k] == now32[k] for k in range(3)):
                 continue
             v0, v1 = find(body, root, ["accessors", self.jaw_acc, key])
             like = body[v0:v1]
             sep = ", " if b", " in like else ","
-            vals = [was[k] if np.float32(was[k]) == now32[k] else float(np.format_float_positional(now32[k], unique=True, trim="0")) for k in range(3)]
+            vals = [was[k] if old32[k] == now32[k] else float(np.format_float_positional(now32[k], unique=True, trim="0")) for k in range(3)]
             txt = ("[" + sep.join(repr(x) for x in vals) + "]").encode()
             cuts.append((v0, v1, txt))
             say[key] = {"was": like.decode(), "is": txt.decode()}
+        if notown:
+            say["declaredIsNotTheValuesOwn"] = notown
         out = body
         for v0, v1, txt in sorted(cuts, reverse=True):
             out = out[:v0] + txt + out[v1:]
