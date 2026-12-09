@@ -1,0 +1,871 @@
+{
+ "commit": "9e53ed2ff2bb3f0d578a4a99d9faf84ad946b766",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "trial": "rough's lower lip's upper edge at the left quarter (lead's B4681), placed nowhere",
+ "what": {
+  "pointThatTakesFilmsPlaceAndRows": {
+   "rough": 1781,
+   "film": 5951,
+   "movedAtRestMm": 0.587
+  },
+  "newPoint": {
+   "rough": 7439,
+   "onTheSide": [
+    1756,
+    1781
+   ],
+   "atTheSidesShare": 0.6102,
+   "film": 5966,
+   "restMm": [
+    -22.34,
+    -108.771,
+    57.432
+   ],
+   "facing": [
+    -0.2931,
+    0.658,
+    0.6936
+   ],
+   "pictureplace": [
+    0.73844,
+    0.09147
+   ],
+   "tangent": [
+    -0.8902,
+    0.0769,
+    -0.449,
+    1.0
+   ]
+  },
+  "foldsLinePointsThatTakeFilmsPlaceAndRows": {
+   "rough": [
+    1780,
+    7348
+   ],
+   "film": 5964,
+   "movedAtRestMm": 1.661
+  },
+  "everyTriangleThatStaysKeepsItsNumber": true,
+  "trianglesCut": [
+   [
+    1764,
+    1756,
+    1781
+   ],
+   [
+    1782,
+    1781,
+    1756
+   ]
+  ],
+  "sideTurned": {
+   "from": [
+    1756,
+    1782
+   ],
+   "to": [
+    7439,
+    1761
+   ],
+   "theTwoBefore": [
+    [
+     7439,
+     1756,
+     1782
+    ],
+    [
+     1761,
+     1782,
+     1756
+    ]
+   ]
+  },
+  "trianglesGone": [
+   [
+    1761,
+    1782,
+    1756
+   ],
+   [
+    1764,
+    1756,
+    1781
+   ],
+   [
+    1782,
+    1781,
+    1756
+   ]
+  ],
+  "trianglesCome": [
+   [
+    1756,
+    7439,
+    1764
+   ],
+   [
+    1781,
+    7439,
+    1782
+   ],
+   [
+    7439,
+    1756,
+    1761
+   ],
+   [
+    7439,
+    1761,
+    1782
+   ],
+   [
+    7439,
+    1781,
+    1764
+   ]
+  ]
+ },
+ "shapesWhoseStoredRowsChangedInCount": {
+  "jawForward": {
+   "storedRowsBefore": 3134,
+   "after": 3135,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "jawLeft": {
+   "storedRowsBefore": 2858,
+   "after": 2859,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "jawRight": {
+   "storedRowsBefore": 2864,
+   "after": 2865,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "jawOpen": {
+   "storedRowsBefore": 3469,
+   "after": 3470,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "mouthClose": {
+   "storedRowsBefore": 988,
+   "after": 989,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "mouthFunnel": {
+   "storedRowsBefore": 2160,
+   "after": 2161,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "mouthPucker": {
+   "storedRowsBefore": 2191,
+   "after": 2192,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "mouthLeft": {
+   "storedRowsBefore": 2117,
+   "after": 2118,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "mouthRight": {
+   "storedRowsBefore": 2124,
+   "after": 2125,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "mouthSmileLeft": {
+   "storedRowsBefore": 1947,
+   "after": 1948,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "mouthSmileRight": {
+   "storedRowsBefore": 1914,
+   "after": 1915,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "mouthFrownLeft": {
+   "storedRowsBefore": 1239,
+   "after": 1240,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "mouthFrownRight": {
+   "storedRowsBefore": 1262,
+   "after": 1263,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "mouthDimpleLeft": {
+   "storedRowsBefore": 1094,
+   "after": 1095,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "mouthDimpleRight": {
+   "storedRowsBefore": 1100,
+   "after": 1101,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "mouthStretchLeft": {
+   "storedRowsBefore": 1471,
+   "after": 1472,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "mouthStretchRight": {
+   "storedRowsBefore": 1480,
+   "after": 1481,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "mouthRollLower": {
+   "storedRowsBefore": 1111,
+   "after": 1112,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "mouthRollUpper": {
+   "storedRowsBefore": 1327,
+   "after": 1328,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "mouthShrugLower": {
+   "storedRowsBefore": 1391,
+   "after": 1392,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "mouthPressLeft": {
+   "storedRowsBefore": 1353,
+   "after": 1354,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "mouthPressRight": {
+   "storedRowsBefore": 1354,
+   "after": 1355,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "mouthLowerDownLeft": {
+   "storedRowsBefore": 677,
+   "after": 678,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "mouthLowerDownRight": {
+   "storedRowsBefore": 689,
+   "after": 690,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "mouthUpperUpLeft": {
+   "storedRowsBefore": 1493,
+   "after": 1494,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "mouthUpperUpRight": {
+   "storedRowsBefore": 1481,
+   "after": 1482,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "cheekPuff": {
+   "storedRowsBefore": 2392,
+   "after": 2393,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "cheekSquintLeft": {
+   "storedRowsBefore": 2375,
+   "after": 2376,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "cheekSquintRight": {
+   "storedRowsBefore": 2365,
+   "after": 2366,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "noseSneerLeft": {
+   "storedRowsBefore": 2107,
+   "after": 2108,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "noseSneerRight": {
+   "storedRowsBefore": 2144,
+   "after": 2145,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "tongueOut": {
+   "storedRowsBefore": 2820,
+   "after": 2821,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "viseme_PP": {
+   "storedRowsBefore": 1840,
+   "after": 1841,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "viseme_FF": {
+   "storedRowsBefore": 2679,
+   "after": 2680,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "viseme_TH": {
+   "storedRowsBefore": 2990,
+   "after": 2991,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "viseme_DD": {
+   "storedRowsBefore": 2722,
+   "after": 2723,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "viseme_kk": {
+   "storedRowsBefore": 2907,
+   "after": 2908,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "viseme_CH": {
+   "storedRowsBefore": 2834,
+   "after": 2835,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "viseme_SS": {
+   "storedRowsBefore": 3327,
+   "after": 3328,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "viseme_nn": {
+   "storedRowsBefore": 2533,
+   "after": 2534,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "viseme_RR": {
+   "storedRowsBefore": 2820,
+   "after": 2821,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "viseme_aa": {
+   "storedRowsBefore": 3252,
+   "after": 3253,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "viseme_E": {
+   "storedRowsBefore": 3374,
+   "after": 3375,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "viseme_I": {
+   "storedRowsBefore": 3447,
+   "after": 3448,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "viseme_O": {
+   "storedRowsBefore": 3149,
+   "after": 3150,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "viseme_U": {
+   "storedRowsBefore": 2974,
+   "after": 2975,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  },
+  "vince_toothpickBite": {
+   "storedRowsBefore": 1508,
+   "after": 1509,
+   "ofThePointsMovedHadARow": [
+    1780,
+    1781,
+    7348
+   ],
+   "haveOneNow": [
+    1780,
+    1781,
+    7348
+   ],
+   "theNewPointHasOne": true
+  }
+ },
+ "shapesWhoseWrittenLeastOrGreatestChanged": [
+  "mouthRollLower",
+  "mouthLowerDownRight",
+  "viseme_FF"
+ ],
+ "shapesWhoseWrittenLeastAndGreatestWereNotTheirStoredRowsAsTheFileCame_notMendedHere": [
+  "mouthSmileLeft",
+  "mouthSmileRight"
+ ],
+ "piecesOfTheFileThatChanged": 102,
+ "ofAllPieces": 157,
+ "rough": {
+  "before": {
+   "points": 7439,
+   "triangles": 12646,
+   "bytes": 3540812,
+   "blob": "83483fad785a2a51de3b094bd46f2ae5352e6b7e"
+  },
+  "after": {
+   "points": 7440,
+   "triangles": 12648,
+   "bytes": 3541544,
+   "blob": "1304267c7d3dbc18417443283f90cfece1f65ee4"
+  }
+ },
+ "film": {
+  "before": {
+   "bytes": 9990576,
+   "blob": "c7ad6fb56ad7a72bbd654e74c56d9d18592bdc81"
+  },
+  "after": {
+   "bytes": 9990576,
+   "blob": "c7ad6fb56ad7a72bbd654e74c56d9d18592bdc81"
+  }
+ }
+}

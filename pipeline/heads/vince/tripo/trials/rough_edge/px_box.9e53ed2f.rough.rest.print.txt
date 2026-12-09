@@ -1,0 +1,7 @@
+rest_px_box_print.py at commit 9e53ed2ff2bb3f0d578a4a99d9faf84ad946b766, zero +changes: true; "headMirrored": false; the stills are pair_px_print.py's of the same commit (its print beside this one)
+the dump: what the page lays on Vince's head at the rest's still (tick 1,260, idle, no line); the weights it holds: {"eyeBlinkLeft": 0.04185, "eyeLookDownLeft": 0.07004, "eyeLookInLeft": 0.13645, "eyeBlinkRight": 0.04185, "eyeLookDownRight": 0.07004, "eyeLookInRight": 0.03442}
+tier rough, the face rest; one: /dev/shm/vh/pairs/x blob 83483fad785a2a51de3b094bd46f2ae5352e6b7e; two: /dev/shm/vh/pairs/re blob 1304267c7d3dbc18417443283f90cfece1f65ee4; the head's place: the dump's "world" (tick 1260, line None); the eye 0,1.25,0.898,-0.827,1.26,0,13.3; px of 1280 by 720, y down
+px over 8: 187; over 24: 86; their box xyxy [523, 471, 575, 479]; the greatest difference 172; px that differ at all 355
+(a) the box of the lips' two lines' 35 points in the still: x 479.2 to 714.9, y 469.2 to 480.8: px over 8 outside it 0 (the farthest 0.0 px outside)
+(b) the box of the light's mouth box's eight corners in the still: x 497.6 to 700.9, y 419.9 to 489.7: px over 8 outside it 0
+points that stand otherwise in the two files in this face: 1780 at (548.0, 473.5) in one, (543.3, 474.1) in two, 1.661 mm apart; 1781 at (552.0, 476.2) in one, (550.5, 476.7) in two, 0.587 mm apart; 7348 at (548.0, 473.5) in one, (543.3, 474.1) in two, 1.661 mm apart; new points: 7439 at (538.2, 478.0)
