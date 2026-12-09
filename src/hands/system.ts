@@ -575,7 +575,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
         const there = wrap ? closeLimitsHeld(side, as.thingInHand, heldShape, m.around) : closeLimits(side, as.thingInHand.p, heldShape);
         strokeTo = { curl: as.curl.map((c, i) => Math.min(c, Math.max(there[i], 0))) as FiveFingers, thingInHand: as.thingInHand };
       }
-      st.pinch = tidy(lerp(Math.min(inPinch, grip.pinch), grip.pinch, k));
+      st.pinch = tidy(lerp(Math.min(inPinch, grip.pinch), grip.name === "fist" && typeof input.holds === "string" ? Math.max(inPinch, grip.pinch) : grip.pinch, k));
     } else {
       st.curl = shown.map(tidy) as FiveFingers;
       st.pinch = tidy(inPinch);
