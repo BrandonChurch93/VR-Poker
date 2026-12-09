@@ -103,10 +103,32 @@ export const lensOf = (camera: Readonly<Pick<Thing, "p" | "q">>): { p: Vec3; q: 
 
 /**
  * The man a snap names when the camera is within reach of no head (the lead's B5321, B5338 (c): "a snap with no man
- * named names the man nearest the lens's line (22.5 degrees either way, 0.05 to 2.0 m ahead)"). NOT BUILT: it names
- * no one (the rows of tests/shop.snapnames.test.ts ask for it).
+ * named names the man nearest the lens's line (22.5 degrees either way, 0.05 to 2.0 m ahead)"). Of the heads whose
+ * middle is from `nearM` to `subjectFarM` ahead along the lens's line (its own -z) and no more than half the lens's
+ * angle off it, the one the least angle off it; the first given, of two the same; null when there is none.
  */
-export const manInLens = <M extends string>(_lens: Readonly<{ p: Vec3; q: Quat }>, _heads: readonly Readonly<{ man: M; p: Vec3 }>[]): M | null => null;
+export const manInLens = <M extends string>(lens: Readonly<{ p: Vec3; q: Quat }>, heads: readonly Readonly<{ man: M; p: Vec3 }>[]): M | null => {
+  const [x, y, z, w] = lens.q;
+  const n2 = x * x + y * y + z * z + w * w;
+  if (!(n2 > 0) || !Number.isFinite(n2) || !lens.p.every((v) => Number.isFinite(v))) return null;
+  // The lens's line: its own -z turned by q (q made a unit turn by n2).
+  const d: Vec3 = [(-2 * (x * z + w * y)) / n2, (-2 * (y * z - w * x)) / n2, (2 * (x * x + y * y)) / n2 - 1];
+  // The tangent of the angle off the line: the least wins, and none over half the lens's angle is named.
+  const most = Math.tan(((PRINT_PICTURE.lensDegrees / 2) * Math.PI) / 180);
+  let best: M | null = null;
+  let least = Infinity;
+  for (const h of heads) {
+    const v: Vec3 = [h.p[0] - lens.p[0], h.p[1] - lens.p[1], h.p[2] - lens.p[2]];
+    const ahead = v[0] * d[0] + v[1] * d[1] + v[2] * d[2];
+    if (!Number.isFinite(ahead) || ahead < PRINT_PICTURE.nearM || ahead > PRINT_PICTURE.subjectFarM) continue;
+    const off = Math.hypot(v[0] - ahead * d[0], v[1] - ahead * d[1], v[2] - ahead * d[2]) / ahead;
+    if (off <= most && off < least) {
+      least = off;
+      best = h.man;
+    }
+  }
+  return best;
+};
 
 /**
  * Which target a kept print's picture is in (bar P10): at most `cap` are ever made; a print that is no longer kept
