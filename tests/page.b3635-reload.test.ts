@@ -223,6 +223,47 @@
 //   programs are not what the reload waits for. On a Tesla T4 card programs are linked after the press too
 //   (film 1, rough 3 in the 2 s seated; the thread 0.002 to 0.118 s in their asks; their sources not read
 //   there, so whether they are these: UNKNOWN).
+//   THE TRIAL f78e5764 (three edits in src: core/sampler.ts compileRest; capture/api.ts one call of it for
+//   each scene after the idle lobby frame; ui/words3d.ts a 1 px white map worn by the 3D words from the
+//   start). MEASURED Dec 8 and 9, 2026, the builder's machine, software drawing, each read alone:
+//   12:29 AM  RED on 2a9e2358's own built folder (main script index-D4C4TAzm.js; the row alone, 1 failed |
+//             3 skipped (4), 12:29:46 to 12:33:41 AM): film 99 programs linked before the press, 1 first
+//             built after it; rough 58, 1.
+//   12:06 AM  GREEN on f78e5764's own built folder (index-B54elYwl.js; the file whole, 1 failed | 3 passed
+//             (4), 12:06:28 to 12:15:09 AM; the one red is the film reload row): film 106 before, 0 after;
+//             rough 64, 0.
+//   Earlier, Dec 8, on the folders of the merges with the upper line's a9697fba: without the trial RED
+//   (the file whole, 10:11:53 to 10:20:36 PM; film 102, 1; rough 59, 1); with it GREEN (the row alone,
+//   9:49:26 to 9:53:28 PM, film 110, 0; rough 66, 0; and the file whole, 9:59:16 to 10:09:04 PM).
+//   The seat stills (room.v1, frame 33) of 2a9e2358's folder and of f78e5764's are byte-identical on both
+//   tiers (12:35:08 to 12:46:21 AM; film 2faf2d241d2b, rough 46a14f539921).
+//   The trial moves neither reload row (next).
+// B4669 (2): WHERE THE RELOAD'S SECONDS GO UNDER SOFTWARE DRAWING (MEASURED Dec 8 and 9, 2026, 11:46 PM to
+// 12:05 AM MT, the builder's machine, f78e5764's own built folder, one read each, each alone; a reader outside
+// the repo with this file's launch, server and steps, the page's own calls counted from outside by an init
+// script, no browser trace, no change in src).
+//   None of them is the new page's. The browser commits the new document only when the drawer has finished
+//   what the old page had already sent it.
+//   film:  by the row's steps the commit came after 59.84 s. With one step added before the reload (the old
+//          page is given no more frames, and the drawer is asked for an answer that waits for all it was
+//          sent, getError) that ask waited 60.62 s and the commit then came after 0.24 s. Given three seated
+//          frames one at a time, the drawer took 61.04, 60.45 and 61.88 s for each (about 4,650 draw calls
+//          a frame; no program call in the third): plain drawing, every frame.
+//   rough: the ask waited 3.87 s and the commit then came after 0.14 s; three frames 3.74, 3.60 and 3.43 s
+//          (82 draw calls a frame).
+//   The row's own ask of the drawer's name, made before its clock starts, waited 64.97 s on film: at the
+//   press the drawer still owed the lobby's first frame. The row with no ask of the drawer reads the same
+//   for that reason.
+//   So under software the film row reads about one film frame (over 60 s) whatever is done before the
+//   press, and the rough row one rough frame (about 3.5 s) and what the page's thread is standing in when
+//   it is asked: 4.42, 4.90, 4.51 and 5.56 s that night, on both sides of the bar.
+//   The new page after its commit, film: 53 files, 131,674,333 B, the last ended 16.9 s; 138 pictures
+//   decoded by 3.9 s; 13,762 program calls, 7.25 s on the page's thread; 1,676 uploads, 2.02 s; the first
+//   draw call at 5.3 s; Sit offered 17.0 s. The page's side only.
+//   Also read there, not judged by any row: a seated film frame sends 641 upload calls, 1,003,296 B, each
+//   of its 41 loads sixteen times with the same bytes (once for each sample); rough 49 calls, 89,128 B.
+//   WHAT THIS DOES NOT SAY: the same on a card. The Tesla T4 reads above are of older folders; these
+//   folders on a card: UNKNOWN.
 // WHOSE BAR THE 5 s IS. It was written on the builder's machine before any mend (above). A search for
 // "reload" in kit/ and config/ at 45a9c125 finds no budget for it (two unrelated lines in kit/PROGRESS.md), so
 // it is taken from no headset budget and from no reading on a headset; and software drawing does not meet it
