@@ -1,0 +1,61 @@
+The forecast of a second form (lead's B5388 (4)). A SUM, not a draw; it decides nothing. Run and read 3:13:45 PM MT, Dec 9, 2026.
+Tools: second_form_weights.py (the raster's shares), second_form_sum.py (the sum), fc_try3.py and fc_form.py (the rows asked of it).
+
+== fc_try3.py
+film: white 6 middle 9 [0, 171, 353, 2412, 5524, 5525, 5815, 5829, 6334] [(643.2, 362.0), (641.4, 362.3), (639.6, 362.4), (645.1, 362.2), (643.2, 364.7), (643.3, 363.2), (639.6, 363.9), (641.5, 363.7), (645.1, 363.7)]
+ONE colour on the set less the 6 film points and the 2 rough points:
+  (255,217,217) | film U1 7 | U2 2.0 | U3 4 and 2.0 | U4 1.0 and 9 | R1 0.583 | R2 56.2 | NOT MET: U1, U3 || rough U1 5 | U2 3.0 | U3 5 and 2.0 | U4 1.0 and 9 | R1 0.489 | R2 12.2 | NOT MET: U1, U3
+  (255,204,204) | film U1 6 | U2 3.0 | U3 4 and 2.0 | U4 1.0 and 9 | R1 0.583 | R2 56.2 | NOT MET: U1, U3 || rough U1 1 | U2 3.0 | U3 1 and 3.0 | U4 1.0 and 9 | R1 0.495 | R2 11.6 | NOT MET: none
+  (255,198,198) | film U1 6 | U2 3.0 | U3 4 and 2.0 | U4 1.0 and 9 | R1 0.583 | R2 56.2 | NOT MET: U1, U3 || rough U1 0 | U2 3.0 | U3 0 and 3.0 | U4 1.0 and 9 | R1 0.493 | R2 11.5 | NOT MET: none
+  (255,191,191) | film U1 4 | U2 3.0 | U3 3 and 2.0 | U4 1.0 and 9 | R1 0.583 | R2 56.2 | NOT MET: U3 || rough U1 0 | U2 3.0 | U3 0 and 3.0 | U4 1.0 and 9 | R1 0.496 | R2 11.7 | NOT MET: none
+  (255,188,188) | film U1 4 | U2 3.0 | U3 3 and 2.0 | U4 1.0 and 9 | R1 0.583 | R2 56.2 | NOT MET: U3 || rough U1 0 | U2 3.0 | U3 0 and 3.0 | U4 1.0 and 9 | R1 0.496 | R2 11.0 | NOT MET: none
+  (255,185,185) | film U1 1 | U2 3.0 | U3 0 and 2.0 | U4 1.0 and 9 | R1 0.583 | R2 56.2 | NOT MET: none || rough U1 0 | U2 3.0 | U3 0 and 3.0 | U4 1.0 and 9 | R1 0.495 | R2 11.1 | NOT MET: none
+  (255,182,182) | film U1 1 | U2 3.0 | U3 0 and 2.0 | U4 1.0 and 9 | R1 0.583 | R2 56.2 | NOT MET: none || rough U1 0 | U2 3.0 | U3 0 and 3.0 | U4 1.0 and 9 | R1 0.493 | R2 11.0 | NOT MET: none
+  (255,179,179) | film U1 1 | U2 3.0 | U3 0 and 2.0 | U4 1.5 and 9 | R1 0.583 | R2 56.2 | NOT MET: U4 || rough U1 0 | U2 3.0 | U3 0 and 3.0 | U4 1.0 and 9 | R1 0.492 | R2 11.0 | NOT MET: none
+  (255,172,172) | film U1 1 | U2 3.0 | U3 0 and 2.0 | U4 1.5 and 9 | R1 0.583 | R2 56.2 | NOT MET: U4 || rough U1 0 | U2 3.0 | U3 0 and 3.0 | U4 1.0 and 9 | R1 0.494 | R2 10.7 | NOT MET: none
+TWO colours on film: the base on the set less the 6, the 9 middle points at a second colour; rough at the base less the 2:
+  base 210 middle 191 | film U1 5 | U2 3.0 | U3 3 and 2.0 | U4 1.0 and 9 | R1 0.583 | R2 56.2 | NOT MET: U1, U3 || rough U1 4 | U2 3.0 | U3 4 and 2.0 | U4 1.0 and 9 | R1 0.492 | R2 12.3 | NOT MET: U3
+  base 210 middle 185 | film U1 3 | U2 3.0 | U3 1 and 3.0 | U4 1.0 and 9 | R1 0.583 | R2 56.2 | NOT MET: none || rough U1 4 | U2 3.0 | U3 4 and 2.0 | U4 1.0 and 9 | R1 0.492 | R2 12.3 | NOT MET: U3
+  base 210 middle 179 | film U1 2 | U2 3.0 | U3 0 and 3.0 | U4 1.0 and 9 | R1 0.583 | R2 56.2 | NOT MET: none || rough U1 4 | U2 3.0 | U3 4 and 2.0 | U4 1.0 and 9 | R1 0.492 | R2 12.3 | NOT MET: U3
+  base 210 middle 172 | film U1 2 | U2 3.0 | U3 0 and 3.0 | U4 1.0 and 9 | R1 0.583 | R2 56.2 | NOT MET: none || rough U1 4 | U2 3.0 | U3 4 and 2.0 | U4 1.0 and 9 | R1 0.492 | R2 12.3 | NOT MET: U3
+  base 210 middle 166 | film U1 2 | U2 3.0 | U3 0 and 3.0 | U4 1.0 and 9 | R1 0.583 | R2 56.2 | NOT MET: none || rough U1 4 | U2 3.0 | U3 4 and 2.0 | U4 1.0 and 9 | R1 0.492 | R2 12.3 | NOT MET: U3
+  base 210 middle 160 | film U1 2 | U2 3.0 | U3 0 and 3.0 | U4 1.0 and 9 | R1 0.583 | R2 56.2 | NOT MET: none || rough U1 4 | U2 3.0 | U3 4 and 2.0 | U4 1.0 and 9 | R1 0.492 | R2 12.3 | NOT MET: U3
+  base 210 middle 153 | film U1 2 | U2 3.0 | U3 0 and 3.0 | U4 1.0 and 9 | R1 0.583 | R2 56.2 | NOT MET: none || rough U1 4 | U2 3.0 | U3 4 and 2.0 | U4 1.0 and 9 | R1 0.492 | R2 12.3 | NOT MET: U3
+  base 204 middle 191 | film U1 5 | U2 3.0 | U3 3 and 2.0 | U4 1.0 and 9 | R1 0.583 | R2 56.2 | NOT MET: U1, U3 || rough U1 1 | U2 3.0 | U3 1 and 3.0 | U4 1.0 and 9 | R1 0.495 | R2 11.6 | NOT MET: none
+  base 204 middle 185 | film U1 3 | U2 3.0 | U3 1 and 2.0 | U4 1.0 and 9 | R1 0.583 | R2 56.2 | NOT MET: none || rough U1 1 | U2 3.0 | U3 1 and 3.0 | U4 1.0 and 9 | R1 0.495 | R2 11.6 | NOT MET: none
+  base 204 middle 179 | film U1 2 | U2 3.0 | U3 0 and 3.0 | U4 1.0 and 9 | R1 0.583 | R2 56.2 | NOT MET: none || rough U1 1 | U2 3.0 | U3 1 and 3.0 | U4 1.0 and 9 | R1 0.495 | R2 11.6 | NOT MET: none
+  base 204 middle 172 | film U1 2 | U2 3.0 | U3 0 and 3.0 | U4 1.0 and 9 | R1 0.583 | R2 56.2 | NOT MET: none || rough U1 1 | U2 3.0 | U3 1 and 3.0 | U4 1.0 and 9 | R1 0.495 | R2 11.6 | NOT MET: none
+  base 204 middle 166 | film U1 2 | U2 3.0 | U3 0 and 3.0 | U4 1.0 and 9 | R1 0.583 | R2 56.2 | NOT MET: none || rough U1 1 | U2 3.0 | U3 1 and 3.0 | U4 1.0 and 9 | R1 0.495 | R2 11.6 | NOT MET: none
+  base 204 middle 160 | film U1 2 | U2 3.0 | U3 0 and 3.0 | U4 1.0 and 9 | R1 0.583 | R2 56.2 | NOT MET: none || rough U1 1 | U2 3.0 | U3 1 and 3.0 | U4 1.0 and 9 | R1 0.495 | R2 11.6 | NOT MET: none
+  base 204 middle 153 | film U1 2 | U2 3.0 | U3 0 and 3.0 | U4 1.0 and 9 | R1 0.583 | R2 56.2 | NOT MET: none || rough U1 1 | U2 3.0 | U3 1 and 3.0 | U4 1.0 and 9 | R1 0.495 | R2 11.6 | NOT MET: none
+  base 198 middle 191 | film U1 5 | U2 3.0 | U3 3 and 2.0 | U4 1.0 and 9 | R1 0.583 | R2 56.2 | NOT MET: U1, U3 || rough U1 0 | U2 3.0 | U3 0 and 3.0 | U4 1.0 and 9 | R1 0.493 | R2 11.5 | NOT MET: none
+  base 198 middle 185 | film U1 2 | U2 3.0 | U3 0 and 2.0 | U4 1.0 and 9 | R1 0.583 | R2 56.2 | NOT MET: none || rough U1 0 | U2 3.0 | U3 0 and 3.0 | U4 1.0 and 9 | R1 0.493 | R2 11.5 | NOT MET: none
+  base 198 middle 179 | film U1 2 | U2 3.0 | U3 0 and 3.0 | U4 1.0 and 9 | R1 0.583 | R2 56.2 | NOT MET: none || rough U1 0 | U2 3.0 | U3 0 and 3.0 | U4 1.0 and 9 | R1 0.493 | R2 11.5 | NOT MET: none
+  base 198 middle 172 | film U1 2 | U2 3.0 | U3 0 and 3.0 | U4 1.0 and 9 | R1 0.583 | R2 56.2 | NOT MET: none || rough U1 0 | U2 3.0 | U3 0 and 3.0 | U4 1.0 and 9 | R1 0.493 | R2 11.5 | NOT MET: none
+  base 198 middle 166 | film U1 2 | U2 3.0 | U3 0 and 3.0 | U4 1.0 and 9 | R1 0.583 | R2 56.2 | NOT MET: none || rough U1 0 | U2 3.0 | U3 0 and 3.0 | U4 1.0 and 9 | R1 0.493 | R2 11.5 | NOT MET: none
+  base 198 middle 160 | film U1 2 | U2 3.0 | U3 0 and 3.0 | U4 1.0 and 9 | R1 0.583 | R2 56.2 | NOT MET: none || rough U1 0 | U2 3.0 | U3 0 and 3.0 | U4 1.0 and 9 | R1 0.493 | R2 11.5 | NOT MET: none
+  base 198 middle 153 | film U1 2 | U2 3.0 | U3 0 and 3.0 | U4 1.0 and 9 | R1 0.583 | R2 56.2 | NOT MET: none || rough U1 0 | U2 3.0 | U3 0 and 3.0 | U4 1.0 and 9 | R1 0.493 | R2 11.5 | NOT MET: none
+
+== fc_form.py
+THE SECOND FORM, forecast: film base (255,198,198) on 166 points, (255,172,172) on the 9 middle points, 6 points left white; rough base on 40 points, 2 left white
+   film U1 2 | U2 3.0 | U3 0 and 3.0 | U4 1.0 and 9 | R1 0.583 | R2 56.2 | NOT MET: none
+   rough U1 0 | U2 3.0 | U3 0 and 3.0 | U4 1.0 and 9 | R1 0.493 | R2 11.5 | NOT MET: none
+one step to each side (base, middle):
+  base 204 middle 172:
+      film U1 2 | U2 3.0 | U3 0 and 3.0 | U4 1.0 and 9 | R1 0.583 | R2 56.2 | NOT MET: none
+      rough U1 1 | U2 3.0 | U3 1 and 3.0 | U4 1.0 and 9 | R1 0.495 | R2 11.6 | NOT MET: none
+  base 191 middle 172:
+      film U1 1 | U2 3.0 | U3 0 and 3.0 | U4 1.0 and 9 | R1 0.583 | R2 56.2 | NOT MET: none
+      rough U1 0 | U2 3.0 | U3 0 and 3.0 | U4 1.0 and 9 | R1 0.496 | R2 11.7 | NOT MET: none
+  base 198 middle 179:
+      film U1 2 | U2 3.0 | U3 0 and 3.0 | U4 1.0 and 9 | R1 0.583 | R2 56.2 | NOT MET: none
+      rough U1 0 | U2 3.0 | U3 0 and 3.0 | U4 1.0 and 9 | R1 0.493 | R2 11.5 | NOT MET: none
+  base 198 middle 166:
+      film U1 2 | U2 3.0 | U3 0 and 3.0 | U4 1.0 and 9 | R1 0.583 | R2 56.2 | NOT MET: none
+      rough U1 0 | U2 3.0 | U3 0 and 3.0 | U4 1.0 and 9 | R1 0.493 | R2 11.5 | NOT MET: none
+  base 204 middle 179:
+      film U1 2 | U2 3.0 | U3 0 and 3.0 | U4 1.0 and 9 | R1 0.583 | R2 56.2 | NOT MET: none
+      rough U1 1 | U2 3.0 | U3 1 and 3.0 | U4 1.0 and 9 | R1 0.495 | R2 11.6 | NOT MET: none
+  base 191 middle 166:
+      film U1 1 | U2 3.0 | U3 0 and 3.0 | U4 1.0 and 9 | R1 0.583 | R2 56.2 | NOT MET: none
+      rough U1 0 | U2 3.0 | U3 0 and 3.0 | U4 1.0 and 9 | R1 0.496 | R2 11.7 | NOT MET: none
