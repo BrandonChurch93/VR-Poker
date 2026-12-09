@@ -447,8 +447,10 @@ BUTTON_METAL = 0.45
 # 1.45 and 1.18 on rough, 1.38 and 1.08 on film). tests/hands.cuff-stitch.test.ts holds the thread's colour.
 # TRIAL (ruling B5332 2, the rough alone): at frame 400 the thread stood 1.71 to 1.73 of the cloth's luma on rough
 # (1.76 to 1.90 on film) against the copies' 1.37 to 1.61; #97716f to #836260 on the rough sheet, which read 1.43
-# and 1.39 from the seat; then, once, #ad7b79 to #8d6462 on the film sheet.
-THREAD_COLOUR = {"film": "#8d6462", "rough": "#836260"}
+# and 1.39 from the seat; then, once, #ad7b79 to #8d6462 on the film sheet, which read 1.45 and 1.34 (the right
+# under 1.37, and its red over green 1.43, green over blue 0.98, hue 358 outside the copies' too); then ONE more
+# (ruling B5378 2), #916a63: the lightness by a straight line through those two film reads, the hue by the ratios read.
+THREAD_COLOUR = {"film": "#916a63", "rough": "#836260"}
 # The room past the sleeve's far row on the rough sheet (far_room_pictures) holds the picture's first rows going on,
 # and the wrist's stitch row is among them: there the thread stays as it stood, so that room is as it was.
 ROOM_THREAD_COLOUR = {"rough": "#7f656b"}
