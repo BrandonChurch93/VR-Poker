@@ -1,0 +1,137 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/head_files_rows_that_differ_by_rest_place.py",
+ "toolSha256": "186a546ada8c68ac49f4cb893ab6e9b9c8e8e6ef90ad38f72a79ee8d4ef4415a",
+ "says": "trial f1p (carried by the readers of sheet m390, NOT placed, B4920): the raw rough 284b66f6 against the standing rough 0ede6f9a: every row and picture that differs",
+ "how": "For each draw (mesh, its first primitive): for every attribute at rest (POSITION, NORMAL, TEXCOORD_0, ..) and for every entry of\nevery shape (its name, POSITION / NORMAL / TANGENT), the rows whose values are not the same number for number in the two files:\ntheir count, the box of their REST places in BASE (mm = the file's own units times 1000), how many of them lie at rest x of\n--x-over-mm or over, their greatest move in mm (for a POSITION entry), and their count by _PART where the draw holds _PART\n(0 is the head's skin). The index lists and the pictures inside the files are compared whole (same or not). numpy; glbio.py.",
+ "restXLineMm": 27.0,
+ "pairs": {
+  "f1pRough": {
+   "base": {
+    "file": "w7.rough.glb",
+    "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+    "bytes": 3550244
+   },
+   "other": {
+    "file": "f1p.rough.glb",
+    "sha256": "284b66f6f17595a37e5bf1aa14e3a79f211bbd2f28859c33eee1c640ad840178",
+    "bytes": 3536276
+   },
+   "draws": {
+    "eyeball_L": {
+     "points": 110,
+     "holdsPart": false,
+     "rest": {},
+     "shapes": {},
+     "indexListTheSame": true,
+     "shapesInAll": 0
+    },
+    "eyeball_R": {
+     "points": 110,
+     "holdsPart": false,
+     "rest": {},
+     "shapes": {},
+     "indexListTheSame": true,
+     "shapesInAll": 0
+    },
+    "head": {
+     "points": 6677,
+     "holdsPart": true,
+     "rest": {
+      "POSITION": {
+       "rows": 42,
+       "restMmFromTo": {
+        "x": [
+         28.85,
+         39.77
+        ],
+        "y": [
+         -97.27,
+         -88.7
+        ],
+        "z": [
+         14.67,
+         21.69
+        ]
+       },
+       "rowsAtRestXOfTheLineOrOver": 42,
+       "greatestDifferenceLength": 0.000915,
+       "rowsByPart": {
+        "0": 42
+       }
+      },
+      "NORMAL": {
+       "rows": 66,
+       "restMmFromTo": {
+        "x": [
+         28.85,
+         49.39
+        ],
+        "y": [
+         -98.87,
+         -83.53
+        ],
+        "z": [
+         10.1,
+         24.72
+        ]
+       },
+       "rowsAtRestXOfTheLineOrOver": 66,
+       "greatestDifferenceLength": 1.191099,
+       "rowsByPart": {
+        "0": 66
+       }
+      },
+      "TEXCOORD_0": {
+       "rows": 5,
+       "restMmFromTo": {
+        "x": [
+         21.73,
+         35.98
+        ],
+        "y": [
+         -91.79,
+         -89.62
+        ],
+        "z": [
+         16.02,
+         27.01
+        ]
+       },
+       "rowsAtRestXOfTheLineOrOver": 3,
+       "rowsByPart": {
+        "0": 5
+       }
+      }
+     },
+     "shapes": {},
+     "indexListTheSame": true,
+     "shapesInAll": 57
+    },
+    "mouth": {
+     "points": 868,
+     "holdsPart": true,
+     "rest": {},
+     "shapes": {},
+     "indexListTheSame": true,
+     "shapesInAll": 15
+    }
+   },
+   "picturesThatDiffer": [
+    "donnie_clay_face-normal.rough"
+   ],
+   "inAll": {
+    "restEntriesThatDiffer": [
+     "head.POSITION",
+     "head.NORMAL",
+     "head.TEXCOORD_0"
+    ],
+    "shapeEntriesThatDiffer": [],
+    "indexListsThatDiffer": []
+   }
+  }
+ },
+ "checkout": {
+  "commit": "03e1d4a01d826a622fa124a6b7114920ae1fe534",
+  "filesThatDifferFromTheCommit": 0
+ }
+}
