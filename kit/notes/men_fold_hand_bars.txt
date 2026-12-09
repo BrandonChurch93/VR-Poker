@@ -1,0 +1,50 @@
+THE FOLD'S MEND TRIAL (the lead's B5023): THE BARS, WRITTEN BEFORE ANY DRAW AND BEFORE ANY RUN OF THE CHANGE.
+Written: Wed Dec  9 07:45:50 MST 2026 (TZ=America/Boise date). No line of the change is run before this file.
+
+WHAT IS READ BEFORE (MEASURED on the fold's TEST 0be41daf, /tmp/gen/wr/fold2/run2.log, rough tier, hand.whole, the list read):
+  Vince, seed 2: fold's stamp tick 5,598; window ticks 5,599 to 5,603; his L wrist's steps onto them 0.0, 2.1, 0.0, 0.0, 0.0 mm
+    (travel 2.1 mm); half his ante's travel 35.4 mm (70.8 / 2); the step bar 55.7 mm.
+  Donnie, seed 17: stamp 5,918; window 5,919 to 5,923; steps 0.0, 0.1, 0.0, 0.0, 0.0 mm (travel 0.1 mm); half 29.9 mm (59.9 / 2);
+    the step bar 49.2 mm.
+  The men's wrists step on one tick of the window (5,600; 5,920). So half a bet's travel is had in ONE step or not at all:
+    one step of at least 35.4 mm and at most 55.7 mm (Vince), at least 29.9 mm and at most 49.2 mm (Donnie). It CAN be had under
+    the step bar on both; no smaller travel is named to the lead.
+
+THE ONE NUMBER OF THE CHANGE, SAID BEFORE THE DRAW: the wrist goes 40 mm, flat, the way his fold's first card goes (from the wrist
+  toward that card's landing place), on the first whole step of his after the stamp; it comes back in 3 even steps of 13.3 mm on the
+  3 steps after (so on the 4th step after the stamp it is where the clip has it). The same number on both men. With the clip's own
+  step on that tick (2.1 / 0.1 mm) the wrist's step would be 37.9 to 42.1 mm (Vince), 39.9 to 40.1 mm (Donnie). The number is not
+  moved after a draw: a row that falls with it is mailed red with its line.
+
+THE BARS (each read by script; a bar not met is listed NOT MET by name with its number):
+ 1. tests/men.foldcard (0be41daf): row (b) of both men turns (travel in the window >= half; no step in it over the step bar); row (a)
+    of both holds; the read rows hold. 6 of 6.
+ 2. The stamp: the fold's stamp tick the same (5,598; 5,918), and every stamp field of the fold's 5 cards the same on every tick.
+ 3. The cards as drawn: for each of the fold's 5 cards, on every tick from the stamp to the take's last tick, the drawn place and
+    turn (its row of the table's instanced mesh) the same before and after: 0 rows differ by more than 0.001 mm / 1e-6 of a turn.
+    With it: the tick it stands to, the tick it goes from, its landing tick and place the same.
+ 4. The table's drawn path: every other card and stack the table draws, every tick of the take (2,079 to the fold's last tick +
+    60): 0 rows differ by more than 0.001 mm.
+ 5. The wrist comes back to its hold: from the 4th step after the stamp on (5,612; 5,932) to the take's end, his L wrist and his
+    left hold (body.holds.L, place and turn) the same as before: 0 ticks differ by more than 0.001 mm. Before the stamp and on it:
+    the same, 0 ticks differ.
+ 6. Nothing else of him moves: his R wrist and his head's middle the same on every tick of the take, 0 ticks differ by more than
+    0.001 mm; the other two men the same on every tick.
+ 7. The arm is where it is asked: on each of the 3 steps with a share, the wrist no further than 0.1 mm from the asked place.
+ 8. No step over 60 mm of his L wrist in the take that is not there before (tests/men.wrists60 read after; its counts named
+    before and after).
+ 9. The men's wholestep rows read after: tests/scene.vince.body-wholestep, tests/scene.donnie.body-wholestep, tests/men.rowswhole:
+    counts the same as before; the wrist steps on no tick between his steps (0 ticks in the window but 5,600 / 5,920 with a step
+    over 0.001 mm).
+10. tsc 0; pins that move (an L wrist's step pinned) named with the number before and after, as a commit of their own.
+What I do not know before the run (UNKNOWN): whether the fold's stamp is still on the cards on the 3 steps back (a gather takes it
+  off; then the wrist would go back at once, by 26.7 mm at the most); the tick his fold's clip begins; whether a thing the table
+  draws in his left hand after the fold reads the hold on those ticks (bar 4 reads it).
+
+ADDED Wed Dec  9 08:18:57 MST 2026, ON THE LEAD'S B5113 (2), (3), STILL BEFORE ANY DRAW AND ANY RUN OF THE CHANGE:
+11. ONE trial, this form alone. If the fold's stamp is not on his cards on the 3 steps back, that is said and the trial is closed
+    there by name; no second form.
+12. Before the fold is named to anyone: a strip of the fold from the seat at drawn size, before against after by lot, one row
+    shown twice, through the clerk, the key to the lead alone. It is named only if neither reader names a jump, a stall or a hand
+    through a card in an after cell that the before cell lacks.
+The files of the change as they stand before the first run (sha256 of each, read by script, stand in the commit's message).
