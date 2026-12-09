@@ -17,3 +17,9 @@ Lever not yet found: which shape of the laugh's mix (cheekSquintLeft 0.75, mouth
 narrows film's left opening against rough's: a PRINT on the two files first (cause before any bar).
 Other things seen by me at 70 1x on /dev/shm/g/prop/seat70.png (not mine or closed): mustache thin against the copy's (no repaint at
 rest), cheeks' red, hair's colour, the pose.
+
+TICK 40 ROW PRE-LOOK (ad hoc, by me, 9:31 AM Dec 9; ASSUMES the second mouth's triangle numbers 10224, 9868, 9869, 9764, 9765, 10223,
+9753 are rows of the head draw of ecafd11e: UNKNOWN). Their 15 points (980, 981, 1090, 1091, 1610, 1703, 1704, 1705, 1760, 1845, 2465,
+2589, 2644, 2721, 2778; rest x -36.6 to -15.7 mm): step 675c7a583 moves none; 3e1e7bad7 moves 11 of 15 in jawOpen (most 7.061 mm) and
+viseme_aa (most 10.256 mm); 6027d941a none; my three steps 5 of 15 in mouthLowerDownRight (most 1.888 mm), none in the other three shapes.
+Films in /dev/shm/t: f657, e5d8, e4ee, c79d, w7 (.film.glb). Split is the second mouth's (B5170 (1)); then ONE print, then bars.

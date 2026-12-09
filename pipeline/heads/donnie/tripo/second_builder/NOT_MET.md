@@ -312,6 +312,34 @@ folder's own readings on the standing pair.
   laugh x2 names h1b rough's lower teeth "all but gone" (rows 2,
   8), ka7 cannot tell.
 
+## The far film row at tick 40 (handed by the second mouth)
+
+- tests/world.donnie.fardots, far film clause (b) (the pieces
+  within 1 px of the lips' line), tick 40 of E3.04: NOT MET by
+  name on the standing film (B5141 (1); 9:10 AM MT, Dec 9).
+  STATED by the second mouth, his three far runs on his scratch
+  merge 0750577ce: the join's fit on film 657a61c8 0 px; the same
+  fit on ecafd11e 10 px (440,375; 438 to 441,376; 438 to
+  442,377); his pair's fit on ecafd11e 9 px. On 657a61c8 his
+  hollow's triangle 22270 stands nearest there (the slit open, the
+  band joined to the largest piece); on ecafd11e skin front
+  triangles alone stand nearest (10224, 9868, 9869), which leaves
+  the px apart. His band stays as it is.
+  MEASURED by glb_rows_diff.py on the films in git (by me, ad
+  hoc): 657a61c8 is the film of 3a673d341 (Dec 6). Six steps lie
+  between it and ecafd11e: 675c7a583 (e5d84f06: jawOpen alone, 60
+  points, 4.676 mm at most); 3e1e7bad7 (e4ee031d: jawOpen 1,166
+  points and viseme_aa 1,303, the corners' moves at the widest
+  speech, B2773 (1)); 6027d941a (c79d6710: 33 points added, 28
+  normals, no point moved); 52097c355, 92beef09e and 47ee8bddd
+  (ecafd11e: mouthLowerDownLeft 311 points and Right 285 alone).
+  UNKNOWN: which step turns the row (a far run of one fit on
+  e5d84f06 and e4ee031d would split it; that build is the lead's
+  to give). Nothing is mended here before the lead's word
+  (B4011 (5)). Step 3e1e7bad7 took the skin drawn inside the
+  opening at the widest speech from 262 px to 45 (STATED in its
+  commit), so taking it back is not free.
+
 ## Rows that stay red by name
 
 bytes.json; the holds' lips.measured.json on Donnie's film; the
