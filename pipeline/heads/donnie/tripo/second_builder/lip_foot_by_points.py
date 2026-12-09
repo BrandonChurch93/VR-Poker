@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """lip_foot_by_points.py: a READER on a head file's own points (numpy; no render, nothing judged). Written for B4151 (2).
 
-    python3 -B second_builder/lip_foot_by_points.py --head NAME=HEAD.glb:TIER [--head ...] [--says "..."] --out OUT.json
+    python3 -B second_builder/lip_foot_by_points.py --head NAME=HEAD.glb:TIER [--head ...] [--says "..."] [--hold '{"shape":w,..}'] --out OUT.json
+
+--hold (B4412): the hold's shapes as JSON, read in place of the hold with no jaw; without it the reading is as it always was.
 
 For each head file (TIER film or rough; the file as the builder writes it, before the join's fit) and for two faces, the laugh's
 hold (smile 0.75, cheekSquint 0.5, mouthLowerDown 0.4) and the laugh's peak (jawOpen 0.6, smile 1, cheekSquint 0.75,
@@ -19,7 +21,8 @@ import glbedit
 HOLD = {"mouthSmileLeft": 0.75, "mouthSmileRight": 0.75, "cheekSquintLeft": 0.5, "cheekSquintRight": 0.5, "mouthLowerDownLeft": 0.4, "mouthLowerDownRight": 0.4}
 PEAK = {"jawOpen": 0.6, "mouthSmileLeft": 1, "mouthSmileRight": 1, "cheekSquintLeft": 0.75, "cheekSquintRight": 0.75, "mouthLowerDownLeft": 1, "mouthLowerDownRight": 1, "mouthUpperUpLeft": 0.25, "mouthUpperUpRight": 0.25}
 CORNERS = {'film': (2111, 2342), 'rough': (524, 475)}; PLACES = ((-36.5, -91.2, 17.3), (37.4, -91.0, 16.6)); XS = (-30, -15, 0, 15, 30)
-ap = argparse.ArgumentParser(); ap.add_argument('--head', action='append', required=True); ap.add_argument('--says', default=''); ap.add_argument('--out', required=True); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument('--head', action='append', required=True); ap.add_argument('--says', default=''); ap.add_argument('--out', required=True); ap.add_argument('--hold'); a = ap.parse_args()
+if a.hold: HOLD = json.loads(a.hold)   # B4412: the hold's shapes as JSON in place of the hold with no jaw (the json's faces.hold says which was read)
 here = os.path.dirname(os.path.abspath(__file__)); git = lambda *c: subprocess.run(('git', '-C', here) + c, capture_output=True, text=True).stdout.strip(); sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
 def read(spec):
     name, rest = spec.split('=', 1); path, tier = rest.rsplit(':', 1); assert '/references/' not in os.path.abspath(path); ca, cb = CORNERS[tier]
