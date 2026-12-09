@@ -1,0 +1,49 @@
+// SCRATCH (the joiner's mail of 2:05 AM MT, Dec 9, 2026): laid in tests/ for one run and removed. The standing night
+// as the row "the game alone" of tests/talk.siren steps it (no siren due, the room's street off): on every tick a
+// short sha1 of each top-level key of world.game, so that two trees can be laid side by side; and, where
+// B4818_TICKS names ticks, world.game whole on those ticks.
+import { createHash } from "node:crypto";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { describe, expect, test } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import type { World } from "../src/core/world";
+import { SIREN_SOUND } from "../src/talk/tuning";
+import { sirenSpanOfTheList } from "../src/capture/testing/sirens";
+import * as room from "../src/scenes/room";
+
+const OUT = process.env.B4818_OUT ?? "/tmp/look/mend/b4818/out";
+const SEEDS = (process.env.B4818_SEEDS ?? "2,3,1987").split(",").map(Number);
+const TICKS = new Set((process.env.B4818_TICKS ?? "").split(",").filter(Boolean).map(Number));
+const h = (s: string): string => createHash("sha1").update(s).digest("hex").slice(0, 6);
+
+describe("B4818, scratch: world.game by key on every tick of the standing night", () => {
+  test("the three nights", { timeout: 900_000 }, () => {
+    mkdirSync(OUT, { recursive: true });
+    const span = sirenSpanOfTheList();
+    const said: string[] = [];
+    for (const seed of SEEDS) {
+      const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true, soundingSpan: (id: string) => (id === SIREN_SOUND ? span : null) } as never);
+      const world = night.engine.world as World;
+      (room as unknown as { streetOff?: (world: World) => void }).streetOff?.(world);
+      let both = createHash("sha256").update(String(seed)).digest("hex");
+      let game = both;
+      const lines: string[] = [];
+      const whole: string[] = [];
+      while (!world.game.over && world.tick < 400_000) {
+        night.engine.step(1);
+        const g = JSON.stringify(world.game);
+        both = createHash("sha256").update(both).update(g).update(JSON.stringify(world.talk)).digest("hex");
+        game = createHash("sha256").update(game).update(g).digest("hex");
+        const G = world.game as unknown as Record<string, unknown>;
+        lines.push(`${world.tick} ${Object.keys(G).map((k) => `${k}:${h(JSON.stringify(G[k]) ?? "undefined")}`).join(" ")}`);
+        if (TICKS.has(world.tick)) whole.push(JSON.stringify({ tick: world.tick, game: world.game }));
+      }
+      writeFileSync(`${OUT}/game.s${seed}.keys.txt`, lines.join("\n") + "\n");
+      if (whole.length) writeFileSync(`${OUT}/game.s${seed}.whole.jsonl`, whole.join("\n") + "\n");
+      said.push(`seed ${seed}: last tick ${world.tick}, chain of both ${both.slice(0, 16)}, chain of world.game alone ${game.slice(0, 16)}`);
+    }
+    writeFileSync(`${OUT}/game.txt`, said.join("\n") + "\n");
+    console.log(said.join("\n"));
+    expect(said.length).toBe(SEEDS.length);
+  });
+});

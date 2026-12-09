@@ -1,0 +1,16 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz.scratch.b4818.game.test.ts > B4818, scratch: world.game by key on every tick of the standing night > the three nights
+seed 2: last tick 67059, chain of both fb006ade283c9afd, chain of world.game alone 7f2f6f0a00ebe14e
+seed 3: last tick 96413, chain of both 0ff70a0a381a3c5d, chain of world.game alone b51e370054721356
+seed 1987: last tick 113921, chain of both 2d18a5ba95b4984a, chain of world.game alone 485c7d31e9fa5d6e
+
+ ✓ |unit| tests/zz.scratch.b4818.game.test.ts (1 test) 93188ms
+     ✓ the three nights  93187ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  09:06:41
+   Duration  96.04s (transform 2.13s, setup 0ms, import 2.67s, tests 93.19s, environment 0ms)
+

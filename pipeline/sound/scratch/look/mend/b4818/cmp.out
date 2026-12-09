@@ -1,0 +1,24 @@
+seed 2: lines 67059 / 67059; ticks that differ 60; first 55565; last 55624; runs 4
+   key view: 60 ticks, first 55565, last 55624
+   key happenings: 2 ticks, first 55565, last 55577
+   key happeningsBefore: 12 ticks, first 55566, last 55577
+   run 55565-55565 (1): happenings,view
+   run 55566-55576 (11): happeningsBefore,view
+   run 55577-55577 (1): happenings,happeningsBefore,view
+   run 55578-55624 (47): view
+seed 3: lines 96413 / 96413; ticks that differ 60; first 49682; last 49741; runs 4
+   key view: 60 ticks, first 49682, last 49741
+   key happenings: 2 ticks, first 49682, last 49694
+   key happeningsBefore: 12 ticks, first 49683, last 49694
+   run 49682-49682 (1): happenings,view
+   run 49683-49693 (11): happeningsBefore,view
+   run 49694-49694 (1): happenings,happeningsBefore,view
+   run 49695-49741 (47): view
+seed 1987: lines 113921 / 113921; ticks that differ 48; first 29667; last 29714; runs 4
+   key view: 48 ticks, first 29667, last 29714
+   key happenings: 2 ticks, first 29667, last 29679
+   key happeningsBefore: 12 ticks, first 29668, last 29679
+   run 29667-29667 (1): happenings,view
+   run 29668-29678 (11): happeningsBefore,view
+   run 29679-29679 (1): happenings,happeningsBefore,view
+   run 29680-29714 (35): view

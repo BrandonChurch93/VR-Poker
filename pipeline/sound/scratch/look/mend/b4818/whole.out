@@ -1,0 +1,93 @@
+== seed 2: ticks dumped 29666,29667,29668,29679,29680,29714,29715,49681,49682,49683,49694,49695,49741,49742,55564,55565,55566,55577,55578,55624,55625
+ tick 29666: 0 paths differ
+ tick 29667: 0 paths differ
+ tick 29668: 0 paths differ
+ tick 29679: 0 paths differ
+ tick 29680: 0 paths differ
+ tick 29714: 0 paths differ
+ tick 29715: 0 paths differ
+ tick 49681: 0 paths differ
+ tick 49682: 0 paths differ
+ tick 49683: 0 paths differ
+ tick 49694: 0 paths differ
+ tick 49695: 0 paths differ
+ tick 49741: 0 paths differ
+ tick 49742: 0 paths differ
+ tick 55564: 0 paths differ
+ tick 55565: 2 paths differ
+    view.tick: 55540  ->  55564
+    happenings.0: undefined  ->  {"kind":"line_said","tick":55564,"hand":11,"line":{"speaker":"Vince","lineId":"D2.r04","words":"(one breath out through the nose)","why":"D2.m04 (The longer stories: Sal's Pride (Sal)), started at a calm table by talk.tr
+ tick 55566: 2 paths differ
+    view.tick: 55540  ->  55564
+    happeningsBefore: 833  ->  834
+ tick 55577: 3 paths differ
+    view.tick: 55576  ->  55564
+    happenings.0: {"kind":"line_said","tick":55576,"hand":11,"line":{"speaker":"Vince","lineId":"D2.r04","words":"(one breath out through the nose)","why":"D2.m04 (The longer stories: Sal's Pride (Sal)), started at a calm table by talk.tr  ->  undefined
+    happeningsBefore: 833  ->  834
+ tick 55578: 1 paths differ
+    view.tick: 55576  ->  55564
+ tick 55624: 1 paths differ
+    view.tick: 55576  ->  55564
+ tick 55625: 0 paths differ
+== seed 3: ticks dumped 29666,29667,29668,29679,29680,29714,29715,49681,49682,49683,49694,49695,49741,49742,55564,55565,55566,55577,55578,55624,55625
+ tick 29666: 0 paths differ
+ tick 29667: 0 paths differ
+ tick 29668: 0 paths differ
+ tick 29679: 0 paths differ
+ tick 29680: 0 paths differ
+ tick 29714: 0 paths differ
+ tick 29715: 0 paths differ
+ tick 49681: 0 paths differ
+ tick 49682: 2 paths differ
+    view.tick: 49657  ->  49681
+    happenings.0: undefined  ->  {"kind":"line_said","tick":49681,"hand":10,"line":{"speaker":"Vince","lineId":"D2.r01","words":"(a long slow breath out)","why":"D2.m01 (The longer stories: The weather girl (Donnie)), started at a calm table by talk.try
+ tick 49683: 2 paths differ
+    view.tick: 49657  ->  49681
+    happeningsBefore: 714  ->  715
+ tick 49694: 3 paths differ
+    view.tick: 49693  ->  49681
+    happenings.0: {"kind":"line_said","tick":49693,"hand":10,"line":{"speaker":"Vince","lineId":"D2.r01","words":"(a long slow breath out)","why":"D2.m01 (The longer stories: The weather girl (Donnie)), started at a calm table by talk.try  ->  undefined
+    happeningsBefore: 714  ->  715
+ tick 49695: 1 paths differ
+    view.tick: 49693  ->  49681
+ tick 49741: 1 paths differ
+    view.tick: 49693  ->  49681
+ tick 49742: 0 paths differ
+ tick 55564: 0 paths differ
+ tick 55565: 0 paths differ
+ tick 55566: 0 paths differ
+ tick 55577: 0 paths differ
+ tick 55578: 0 paths differ
+ tick 55624: 0 paths differ
+ tick 55625: 0 paths differ
+== seed 1987: ticks dumped 29666,29667,29668,29679,29680,29714,29715,49681,49682,49683,49694,49695,49741,49742,55564,55565,55566,55577,55578,55624,55625
+ tick 29666: 0 paths differ
+ tick 29667: 2 paths differ
+    view.tick: 29642  ->  29666
+    happenings.0: undefined  ->  {"kind":"line_said","tick":29666,"hand":6,"line":{"speaker":"Vince","lineId":"D2.r04","words":"(one breath out through the nose)","why":"D2.m04 (The longer stories: Sal's Pride (Sal)), started at a calm table by talk.try
+ tick 29668: 2 paths differ
+    view.tick: 29642  ->  29666
+    happeningsBefore: 414  ->  415
+ tick 29679: 3 paths differ
+    view.tick: 29678  ->  29666
+    happenings.0: {"kind":"line_said","tick":29678,"hand":6,"line":{"speaker":"Vince","lineId":"D2.r04","words":"(one breath out through the nose)","why":"D2.m04 (The longer stories: Sal's Pride (Sal)), started at a calm table by talk.try  ->  undefined
+    happeningsBefore: 414  ->  415
+ tick 29680: 1 paths differ
+    view.tick: 29678  ->  29666
+ tick 29714: 1 paths differ
+    view.tick: 29678  ->  29666
+ tick 29715: 0 paths differ
+ tick 49681: 0 paths differ
+ tick 49682: 0 paths differ
+ tick 49683: 0 paths differ
+ tick 49694: 0 paths differ
+ tick 49695: 0 paths differ
+ tick 49741: 0 paths differ
+ tick 49742: 0 paths differ
+ tick 55564: 0 paths differ
+ tick 55565: 0 paths differ
+ tick 55566: 0 paths differ
+ tick 55577: 0 paths differ
+ tick 55578: 0 paths differ
+ tick 55624: 0 paths differ
+ tick 55625: 0 paths differ

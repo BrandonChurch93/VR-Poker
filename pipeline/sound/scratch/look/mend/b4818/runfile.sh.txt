@@ -1,0 +1,14 @@
+# usage: runfile.sh <commit> <label> : tests/men.laughsaid alone on a detached checkout of <commit>; back after.
+cd /home/user/workspace/VR-Poker
+export VRPOKER_AGENT=sound_owner_ninth NO_COLOR=1 SOUND_STT_PYTHON=/dev/shm/held/stt/venv/bin/python SOUND_ALIGN_PYTHON=/dev/shm/held/align/venv/bin/python
+D=/tmp/look/mend/b4818; L=$D/$2; mkdir -p $L
+[ -n "$(git status --porcelain)" ] && { echo "tree not clean, stop"; exit 9; }
+pgrep -x git && { echo "git runs, stop"; exit 9; }
+git -c gc.auto=0 checkout -q --detach $1 || exit 8
+echo "on $(git rev-parse HEAD); free $(df -m /home/user | tail -1 | awk '{print $4}') MiB; begin $(TZ=America/Boise date '+%-I:%M:%S %p MT')" > $L/run.txt
+npx vitest run --project unit tests/men.laughsaid > $L/vitest.log 2>&1; echo "vitest exit $?" >> $L/run.txt
+echo "status lines after: $(git status --porcelain | wc -l); end $(TZ=America/Boise date '+%-I:%M:%S %p MT')" >> $L/run.txt
+git -c gc.auto=0 checkout -q agent/pipeline-sound
+echo "back on $(git rev-parse --abbrev-ref HEAD) $(git rev-parse HEAD), status lines $(git status --porcelain | wc -l)" >> $L/run.txt
+cat $L/run.txt; rg -n "Test Files|     Tests |Duration|Unhandled|^ (FAIL|×)| ✗ | × " $L/vitest.log | cut -c1-260 | head -12
+rg -n "D2\.r02" $L/vitest.log | cut -c1-260 | sort -u | head -12
