@@ -23,11 +23,12 @@ for i, c in enumerate('R' + LET): dr.text((M + i * (CW + G) + CW // 2 - 6, 12), 
 for r, (t, n, j, box) in enumerate(ROWS):
     y = M + r * (CH + G); dr.text((12, y + CH // 2 - 10), str(r + 1), fill=(230, 230, 230), font=font); W.paste(ref, (M + (CW - rw) // 2, y))
     order = kinds[:]; rng.shuffle(order); line = []
+    if os.environ.get('VLOT'): order = [dict(kinds and [(k, (k, v)) for k, v in kinds])[n_] for n_ in os.environ['VLOT'].split(';')[r].split(',')]   # the same lot again (the clerk's ask, 7:37 PM MT, Dec 8): 'a,b;b,a;...' by kinds' names, read from the key
     for i, (k, st) in enumerate(order):
         p = st[j]; im = Image.open(p).convert('RGB').crop(box)
-        if im.size != (CW, CH): im = im.resize((CW, CH), Image.LANCZOS)
-        W.paste(im, (M + (i + 1) * (CW + G), y)); line.append(f"{LET[i]} = {k} ({p}, sha256 {hashlib.sha256(open(p, 'rb').read()).hexdigest()[:16]})")
+        if im.size != (CW, CH) and not os.environ.get('VDRAWN'): im = im.resize((CW, CH), Image.LANCZOS)   # VDRAWN=1: every cell of A and B at its drawn size, the seat's cell in its cell's middle
+        W.paste(im, (M + (i + 1) * (CW + G) + (CW - im.size[0]) // 2, y + (CH - im.size[1]) // 2)); line.append(f"{LET[i]} = {k} ({p}, sha256 {hashlib.sha256(open(p, 'rb').read()).hexdigest()[:16]})")
     key.append(f"row {r + 1}: {t}, {n}: " + '; '.join(line))
-dr.text((M, W.size[1] - 46), "Vince. Rows 1 and 2 film, 3 and 4 rough; 1 and 3: the laugh's peak, close (13.3 degrees upright, the stills' own px); 2 and 4: the same from the seat (26.3 degrees upright, shown at twice its size).", fill=(170, 170, 170), font=small)
+dr.text((M, W.size[1] - 46), "Vince. Rows 1 and 2 film, 3 and 4 rough; 1 and 3: the laugh's peak, close (13.3 degrees upright, the stills' own px); 2 and 4: the same from the seat (26.3 degrees upright, " + ("the stills' own px" if os.environ.get('VDRAWN') else "shown at twice its size") + ").", fill=(170, 170, 170), font=small)
 dr.text((M, W.size[1] - 26), os.environ.get('VFOOT', "R: a copy of F2's laughing mouth. A and B: two kinds, in an order drawn by lot anew in every row."), fill=(170, 170, 170), font=small)
 W.save(out); open(keyf, 'w').write('\n'.join(key) + '\n'); print(out, W.size, os.path.getsize(out))

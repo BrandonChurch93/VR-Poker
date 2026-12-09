@@ -1,0 +1,43 @@
+--- /tmp/mi/proofP.before_lights.mjs
++++ /tmp/wt231/pipeline/mouth/proofP.mjs
+@@ -120,6 +120,24 @@
+ 
+ // --parts (B4146, scratch): after each lit still the head's meshes are drawn again through the same camera with one flat colour a part (the file's _PART on each
+ // point; the lip loop's points of --loop <json list> in orange), unlit, the material's own side kept; saved beside the still as <name>.parts.png; then put back.
++// --lights (B4432, scratch): after a lit still, every light of the scene the head stands in is written beside it as <name>.lights.json: kind, name, colour (linear),
++// strength, place and aim in the room, cone, softness, decay, reach, whether it throws a shadow; with the head mesh's place in the room (matrixWorld, row by row as
++// three holds it: by columns), its shapes' weights as set, the eye's place, and the renderer's exposure. Nothing is changed.
++const LIGHTS_ON = argv.includes("--lights");
++const lightsDump = (page) => page.evaluate(() => {
++  const T = globalThis.__THREE; const out = { lights: [], heads: [] }; const v = new T.Vector3(); const seen = new Set();
++  for (const mesh of globalThis.__hm || []) {
++    let r = mesh; while (r.parent) r = r.parent;
++    if (!seen.has(r)) { seen.add(r); r.updateMatrixWorld(true); r.traverse((o) => { if (!o.isLight) return; const e = { kind: o.type, name: o.name, colour: o.color.toArray(), strength: o.intensity, visible: o.visible, at: o.getWorldPosition(v).toArray() };
++      let q = o; while (q) { if (!q.visible) e.visible = false; q = q.parent; }
++      if (o.target) e.aim = o.target.getWorldPosition(v).toArray(); if (o.isSpotLight) { e.angle = o.angle; e.penumbra = o.penumbra; } if (o.decay !== undefined) { e.decay = o.decay; e.distance = o.distance; }
++      if (o.groundColor) e.ground = o.groundColor.toArray(); e.castShadow = Boolean(o.castShadow); out.lights.push(e); }); }
++    if (!mesh.geometry.getAttribute("_part")) continue;
++    out.heads.push({ name: mesh.name, skinned: Boolean(mesh.isSkinnedMesh), matrixWorld: mesh.matrixWorld.toArray(), weights: Object.fromEntries(Object.entries(mesh.morphTargetDictionary || {}).map(([k, i]) => [k, mesh.morphTargetInfluences[i]]).filter(([, w]) => w)),
++      material: (Array.isArray(mesh.material) ? mesh.material : [mesh.material]).map((m) => ({ name: m.name, type: m.type, side: m.side, envMapIntensity: m.envMapIntensity, roughness: m.roughness, metalness: m.metalness, userData: Object.keys(mesh.userData || {}), parentUserData: Object.keys((mesh.parent && mesh.parent.userData) || {}) })) });
++  }
++  return out;
++});
+ const PARTS_ON = argv.includes("--parts");
+ const LOOP = argv.includes("--loop") ? JSON.parse(readFileSync(argv[argv.indexOf("--loop") + 1], "utf8")) : {};
+ const partsStill = (page) => page.evaluate((loop) => {
+@@ -180,6 +198,7 @@
+           const file = `${OUT}/${MAN.toLowerCase()}_${tier}_${view}_${TAKE}_f${f}.png`;
+           writeFileSync(file, pngOf(url));
+           if (PARTS_ON) { const p = await partsStill(page); writeFileSync(file.replace(/\.png$/, ".parts.png"), pngOf(p.url)); console.log(`parts: ${p.n} mesh(es) painted`); }
++          if (LIGHTS_ON) { const d = await lightsDump(page); writeFileSync(file.replace(/\.png$/, ".lights.json"), JSON.stringify(d, null, 1)); console.log(`lights: ${d.lights.length} light(s), ${d.heads.length} head mesh(es)`); }
+           console.log("lr [index, sal_laughUpperLip in the face, value set] " + JSON.stringify(await page.evaluate(() => globalThis.__lr ?? null)));
+           appendFileSync(`${OUT}/frames.jsonl`, JSON.stringify({ cell: file, line: TAKE, preset: TAKE_PRESET, takeSha256: loaded.sha256, askedFrame: f, frame: at.index, tick: at.tick }) + "\n");
+           console.log(file);
+@@ -221,6 +240,7 @@
+         const file = `${OUT}/${MAN.toLowerCase()}_${tier}_${view}_${SERVE ? AS : expr}${T === null ? "" : `_t${T}`}.png`;
+         writeFileSync(file, pngOf(url));
+         if (PARTS_ON) { const p = await partsStill(page); writeFileSync(file.replace(/\.png$/, ".parts.png"), pngOf(p.url)); console.log(`parts: ${p.n} mesh(es) painted`); }
++          if (LIGHTS_ON) { const d = await lightsDump(page); writeFileSync(file.replace(/\.png$/, ".lights.json"), JSON.stringify(d, null, 1)); console.log(`lights: ${d.lights.length} light(s), ${d.heads.length} head mesh(es)`); }
+         if (T !== null) {
+           const back = await page.evaluate((man) => { const w = window.vrPoker.state(); return { tick: w.tick, since: w.men[man].actionSince, action: w.men[man].action }; }, MAN);
+           const readBackTick = back.tick - back.since;

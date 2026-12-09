@@ -1,0 +1,103 @@
+vt67film: vince-head.film.glb, sha256 9a5a1185885d; the head mesh head in the room, skinned False; shapes set at the still: mouthSmileLeft 1.000, mouthSmileRight 1.000, browInnerUp 0.900, eyeSquintLeft 0.570, eyeSquintRight 0.570, cheekSquintLeft 0.500, cheekSquintRight 0.500, mouthStretchLeft 0.450 and 14 more; shapes the file lacks: none; what the file's shapes move: ['POSITION']
+   the head's own axes in the room: its right [0.67, -0.008, -0.743], its up [0.029, 0.999, 0.015], its front [0.742, -0.032, 0.67]; the mouth's middle in the room [-0.792, 1.222, 0.092] m
+   the room's lamps at the still: 10
+      world.light.man-top-sal      SpotLight        strength    6.200 colour [1.0, 0.791, 0.539] at [0.0, 2.51, -0.76] aimed at [0.0, 1.03, -0.88] cone 16.0 deg, soft 0.35 decay 0 reach 0, throws a shadow
+      world.light.man-fill-sal     SpotLight        strength    1.880 colour [1.0, 0.791, 0.539] at [0.0, 1.27, 0.25] aimed at [0.0, 0.95, -0.82] cone 14.0 deg, soft 0.45 decay 0 reach 0
+      world.light.man-top-vince    SpotLight        strength    6.200 colour [1.0, 0.791, 0.539] at [-0.76, 2.51, 0.0] aimed at [-0.88, 1.03, 0.0] cone 16.0 deg, soft 0.35 decay 0 reach 0, throws a shadow
+      world.light.man-fill-vince   SpotLight        strength    1.880 colour [1.0, 0.791, 0.539] at [0.25, 1.27, 0.0] aimed at [-0.82, 0.95, 0.0] cone 14.0 deg, soft 0.45 decay 0 reach 0
+      world.light.man-top-donnie   SpotLight        strength    6.200 colour [1.0, 0.791, 0.539] at [0.76, 2.51, 0.0] aimed at [0.88, 1.03, 0.0] cone 16.0 deg, soft 0.35 decay 0 reach 0, throws a shadow
+      world.light.man-fill-donnie  SpotLight        strength    1.880 colour [1.0, 0.791, 0.539] at [-0.25, 1.27, 0.0] aimed at [0.82, 0.95, 0.0] cone 14.0 deg, soft 0.45 decay 0 reach 0
+      world.light.lamp             SpotLight        strength    4.107 colour [1.0, 0.791, 0.539] at [-0.01, 1.61, -0.03] aimed at [-0.01, 0.61, -0.03] cone 38.0 deg, soft 0.22 decay 2 reach 7, throws a shadow
+      world.light.neon             PointLight       strength   11.940 colour [1.0, 0.047, 0.262] at [1.27, 1.83, -2.77] decay 2 reach 1.65
+      world.light.fill             HemisphereLight  strength    1.500 colour [0.144, 0.102, 0.068] at [0, 1, 0]
+      world.light.lamp-bounce      HemisphereLight  strength    1.176 colour [1.0, 0.791, 0.539] at [0, 1, 0]
+   in sight in the pose, the eye -10.5 deg to the side and 3.7 deg over the level, 0.25 mm a px, the front side alone: the opening 35536 px, 460 wide, 157 tall; skin by the mouth = the skin within 8 mm of the opening
+   upper row                     13794 px; the normal's mean in the room [0.52, 0.42, 0.53] (toward the head's front 0.73, the head's up 0.45, the room's up 0.42); the light laid on it, no shade counted: Lum 2.7983
+        world.light.man-top-sal      cosine mean  0.28, px facing it 0.781 of the part; light 0.0000, share 0.000
+        world.light.man-fill-sal     cosine mean  0.63, px facing it 0.972 of the part; light 0.0000, share 0.000
+        world.light.man-top-vince    cosine mean  0.38, px facing it 0.942 of the part; light 1.9968, share 0.714
+        world.light.man-fill-vince   cosine mean  0.49, px facing it 0.902 of the part; light 0.0000, share 0.000
+        world.light.man-top-donnie   cosine mean  0.64, px facing it 0.972 of the part; light 0.0000, share 0.000
+        world.light.man-fill-donnie  cosine mean  0.45, px facing it 0.866 of the part; light 0.0000, share 0.000
+        world.light.lamp             cosine mean  0.57, px facing it 0.946 of the part; light 0.0000, share 0.000
+        world.light.neon             cosine mean -0.05, px facing it 0.434 of the part; light 0.0000, share 0.000
+        world.light.fill             cosine mean  0.71, px facing it 1.000 of the part; light 0.1178, share 0.042 (0.5 + 0.5 x up, not a cosine)
+        world.light.lamp-bounce      cosine mean  0.71, px facing it 1.000 of the part; light 0.6838, share 0.244 (0.5 + 0.5 x up, not a cosine)
+   lower row                       638 px; the normal's mean in the room [0.53, 0.55, 0.37] (toward the head's front 0.63, the head's up 0.57, the room's up 0.55); the light laid on it, no shade counted: Lum 3.5839
+        world.light.man-top-sal      cosine mean  0.47, px facing it 0.978 of the part; light 0.0000, share 0.000
+        world.light.man-fill-sal     cosine mean  0.64, px facing it 0.970 of the part; light 0.0000, share 0.000
+        world.light.man-top-vince    cosine mean  0.53, px facing it 1.000 of the part; light 2.6734, share 0.746
+        world.light.man-fill-vince   cosine mean  0.54, px facing it 0.920 of the part; light 0.0401, share 0.011
+        world.light.man-top-donnie   cosine mean  0.74, px facing it 0.995 of the part; light 0.0000, share 0.000
+        world.light.man-fill-donnie  cosine mean  0.53, px facing it 0.920 of the part; light 0.0000, share 0.000
+        world.light.lamp             cosine mean  0.67, px facing it 0.981 of the part; light 0.0000, share 0.000
+        world.light.neon             cosine mean  0.11, px facing it 0.594 of the part; light 0.0000, share 0.000
+        world.light.fill             cosine mean  0.77, px facing it 1.000 of the part; light 0.1274, share 0.036 (0.5 + 0.5 x up, not a cosine)
+        world.light.lamp-bounce      cosine mean  0.77, px facing it 1.000 of the part; light 0.7429, share 0.207 (0.5 + 0.5 x up, not a cosine)
+   tongue                         6196 px; the normal's mean in the room [-0.69, 0.34, -0.64] (toward the head's front -0.95, the head's up 0.31, the room's up 0.34); the light laid on it, no shade counted: Lum 2.5065
+        world.light.man-top-sal      cosine mean  0.24, px facing it 1.000 of the part; light 0.0000, share 0.000
+        world.light.man-fill-sal     cosine mean -0.78, px facing it 0.000 of the part; light 0.0000, share 0.000
+        world.light.man-top-vince    cosine mean  0.35, px facing it 1.000 of the part; light 1.7492, share 0.698
+        world.light.man-fill-vince   cosine mean -0.62, px facing it 0.000 of the part; light 0.0000, share 0.000
+        world.light.man-top-donnie   cosine mean -0.29, px facing it 0.000 of the part; light 0.0000, share 0.000
+        world.light.man-fill-donnie  cosine mean -0.56, px facing it 0.000 of the part; light 0.0000, share 0.000
+        world.light.lamp             cosine mean -0.39, px facing it 0.000 of the part; light 0.0000, share 0.000
+        world.light.neon             cosine mean  0.16, px facing it 0.996 of the part; light 0.0000, share 0.000
+        world.light.fill             cosine mean  0.67, px facing it 1.000 of the part; light 0.1115, share 0.045 (0.5 + 0.5 x up, not a cosine)
+        world.light.lamp-bounce      cosine mean  0.67, px facing it 1.000 of the part; light 0.6458, share 0.258 (0.5 + 0.5 x up, not a cosine)
+   gum                          0 px
+   lining                        14908 px; the normal's mean in the room [0.67, -0.4, 0.62] (toward the head's front 0.92, the head's up -0.37, the room's up -0.40); the light laid on it, no shade counted: Lum 0.3902
+        world.light.man-top-sal      cosine mean -0.26, px facing it 0.000 of the part; light 0.0000, share 0.000
+        world.light.man-fill-sal     cosine mean  0.77, px facing it 0.994 of the part; light 0.0000, share 0.000
+        world.light.man-top-vince    cosine mean -0.38, px facing it 0.006 of the part; light 0.0084, share 0.022
+        world.light.man-fill-vince   cosine mean  0.62, px facing it 0.992 of the part; light 0.0379, share 0.097
+        world.light.man-top-donnie   cosine mean  0.25, px facing it 0.989 of the part; light 0.0000, share 0.000
+        world.light.man-fill-donnie  cosine mean  0.58, px facing it 0.991 of the part; light 0.0000, share 0.000
+        world.light.lamp             cosine mean  0.38, px facing it 0.990 of the part; light 0.0000, share 0.000
+        world.light.neon             cosine mean -0.16, px facing it 0.000 of the part; light 0.0000, share 0.000
+        world.light.fill             cosine mean  0.30, px facing it 1.000 of the part; light 0.0535, share 0.137 (0.5 + 0.5 x up, not a cosine)
+        world.light.lamp-bounce      cosine mean  0.30, px facing it 1.000 of the part; light 0.2904, share 0.744 (0.5 + 0.5 x up, not a cosine)
+   lining, left fifth             3145 px; the normal's mean in the room [0.68, -0.4, 0.62] (toward the head's front 0.93, the head's up -0.37, the room's up -0.40); the light laid on it, no shade counted: Lum 0.3415
+        world.light.man-top-sal      cosine mean -0.25, px facing it 0.000 of the part; light 0.0000, share 0.000
+        world.light.man-fill-sal     cosine mean  0.76, px facing it 1.000 of the part; light 0.0000, share 0.000
+        world.light.man-top-vince    cosine mean -0.38, px facing it 0.000 of the part; light 0.0000, share 0.000
+        world.light.man-fill-vince   cosine mean  0.62, px facing it 1.000 of the part; light 0.0001, share 0.000
+        world.light.man-top-donnie   cosine mean  0.26, px facing it 1.000 of the part; light 0.0000, share 0.000
+        world.light.man-fill-donnie  cosine mean  0.56, px facing it 1.000 of the part; light 0.0000, share 0.000
+        world.light.lamp             cosine mean  0.38, px facing it 1.000 of the part; light 0.0000, share 0.000
+        world.light.neon             cosine mean -0.15, px facing it 0.000 of the part; light 0.0000, share 0.000
+        world.light.fill             cosine mean  0.30, px facing it 1.000 of the part; light 0.0532, share 0.156 (0.5 + 0.5 x up, not a cosine)
+        world.light.lamp-bounce      cosine mean  0.30, px facing it 1.000 of the part; light 0.2882, share 0.844 (0.5 + 0.5 x up, not a cosine)
+   lining, middle three fifths    7481 px; the normal's mean in the room [0.68, -0.4, 0.62] (toward the head's front 0.93, the head's up -0.37, the room's up -0.40); the light laid on it, no shade counted: Lum 0.4017
+        world.light.man-top-sal      cosine mean -0.26, px facing it 0.000 of the part; light 0.0000, share 0.000
+        world.light.man-fill-sal     cosine mean  0.78, px facing it 1.000 of the part; light 0.0000, share 0.000
+        world.light.man-top-vince    cosine mean -0.38, px facing it 0.000 of the part; light 0.0000, share 0.000
+        world.light.man-fill-vince   cosine mean  0.63, px facing it 1.000 of the part; light 0.0604, share 0.150
+        world.light.man-top-donnie   cosine mean  0.26, px facing it 1.000 of the part; light 0.0000, share 0.000
+        world.light.man-fill-donnie  cosine mean  0.59, px facing it 1.000 of the part; light 0.0000, share 0.000
+        world.light.lamp             cosine mean  0.39, px facing it 1.000 of the part; light 0.0000, share 0.000
+        world.light.neon             cosine mean -0.16, px facing it 0.000 of the part; light 0.0000, share 0.000
+        world.light.fill             cosine mean  0.30, px facing it 1.000 of the part; light 0.0532, share 0.132 (0.5 + 0.5 x up, not a cosine)
+        world.light.lamp-bounce      cosine mean  0.30, px facing it 1.000 of the part; light 0.2882, share 0.717 (0.5 + 0.5 x up, not a cosine)
+   lining, right fifth            4282 px; the normal's mean in the room [0.64, -0.38, 0.63] (toward the head's front 0.90, the head's up -0.36, the room's up -0.38); the light laid on it, no shade counted: Lum 0.4057
+        world.light.man-top-sal      cosine mean -0.27, px facing it 0.000 of the part; light 0.0000, share 0.000
+        world.light.man-fill-sal     cosine mean  0.76, px facing it 0.979 of the part; light 0.0000, share 0.000
+        world.light.man-top-vince    cosine mean -0.37, px facing it 0.020 of the part; light 0.0293, share 0.072
+        world.light.man-fill-vince   cosine mean  0.61, px facing it 0.971 of the part; light 0.0262, share 0.065
+        world.light.man-top-donnie   cosine mean  0.24, px facing it 0.963 of the part; light 0.0000, share 0.000
+        world.light.man-fill-donnie  cosine mean  0.58, px facing it 0.970 of the part; light 0.0000, share 0.000
+        world.light.lamp             cosine mean  0.37, px facing it 0.965 of the part; light 0.0000, share 0.000
+        world.light.neon             cosine mean -0.19, px facing it 0.000 of the part; light 0.0000, share 0.000
+        world.light.fill             cosine mean  0.31, px facing it 1.000 of the part; light 0.0544, share 0.134 (0.5 + 0.5 x up, not a cosine)
+        world.light.lamp-bounce      cosine mean  0.31, px facing it 1.000 of the part; light 0.2958, share 0.729 (0.5 + 0.5 x up, not a cosine)
+   skin by the mouth             31352 px; the normal's mean in the room [0.53, 0.22, 0.55] (toward the head's front 0.76, the head's up 0.25, the room's up 0.22); the light laid on it, no shade counted: Lum 1.7561
+        world.light.man-top-sal      cosine mean  0.13, px facing it 0.617 of the part; light 0.0000, share 0.000
+        world.light.man-fill-sal     cosine mean  0.62, px facing it 0.984 of the part; light 0.0000, share 0.000
+        world.light.man-top-vince    cosine mean  0.17, px facing it 0.807 of the part; light 1.0566, share 0.602
+        world.light.man-fill-vince   cosine mean  0.48, px facing it 0.808 of the part; light 0.0099, share 0.006
+        world.light.man-top-donnie   cosine mean  0.52, px facing it 0.914 of the part; light 0.0000, share 0.000
+        world.light.man-fill-donnie  cosine mean  0.43, px facing it 0.752 of the part; light 0.0000, share 0.000
+        world.light.lamp             cosine mean  0.48, px facing it 0.806 of the part; light 0.0000, share 0.000
+        world.light.neon             cosine mean -0.10, px facing it 0.409 of the part; light 0.0000, share 0.000
+        world.light.fill             cosine mean  0.61, px facing it 1.000 of the part; light 0.1020, share 0.058 (0.5 + 0.5 x up, not a cosine)
+        world.light.lamp-bounce      cosine mean  0.61, px facing it 1.000 of the part; light 0.5876, share 0.335 (0.5 + 0.5 x up, not a cosine)

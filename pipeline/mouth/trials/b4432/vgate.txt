@@ -1,0 +1,53 @@
+My gate on Vince's trial pair (B4413 (3)), Dec 8, 2026, 7:38 to 7:50 PM MT. Two scratch commits, never pushed (B3599):
+M0 9563242224cf389184b6884bfbafd96b9a718bdd = the fit branch bd865c5d1 merged with agent/head-vince 7a0ba5bdb, the two Vince head files the head's pair x (film blob c7ad6fb5, rough 83483fad)
+M1 db815417ad0131ac03a38ec32e9ac8a7790b3651 = M0 with the trial pair in the two files' place (VT67 film sha256 9a5a1185885d, VT66 rough 7dbb0964b27b), nothing else
+
+== vg0
+laid 9563242224cf389184b6884bfbafd96b9a718bdd: files on disk that the commit holds 14462 of 20603; differing by blob 0
+tsc exit 0 errors 0 wall 4.1 s
+table.dealjoin exit 0 wall 82.5 s |  Test Files 1 passed (1); Tests 5 passed (5); Duration 81.92s (transform 1.88s, setup 0ms, import 2.37s,
+shop.economy-stress exit 0 wall 91.8 s |  Test Files 1 passed (1); Tests 12 passed (12); Duration 91.16s (transform 2.04s, setup 0ms, import
+hands.playthrough exit 0 wall 68.5 s |  Test Files 1 passed (1); Tests 6 passed (6); Duration 67.88s (transform 1.93s, setup 0ms, import 2.4
+faces exit 1 wall 99 s
+head exit 1 wall 4 s
+vg0 faces: files 58 (failed 2), tests 270, passed 263, failed 7, skipped 0
+   RED faces.config.test.ts | the same seed and input give the same faces as before the move, tick for tick, byte for byte | AssertionError: expected { faces: 32400, bytes: 62959476, …(1) } to deeply equal { faces: 32400, bytes: 62721388, …(1) }     at /tmp/wt231/tests/faces.config.test.ts:154:
+   RED faces.head.vince.test.ts | the toothpick beside F2's in each of its four cells: its thickness and its length outside the lips as shares o | AssertionError: expected { laugh: { eye: false, …(4) }, …(3) } to deeply equal { laugh: { eye: true, …(4) }, …(3) }     at /tmp/wt231/tests/faces.head.vince.test.ts:579:2
+   RED faces.head.vince.test.ts | at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place  | AssertionError: the faces' file gives no seat's eye (seatEyeInHead) for this cell: expected null not to be null     at /tmp/wt231/tests/faces.head.vince.test.ts:606:36   
+   RED faces.head.vince.test.ts | at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from | AssertionError: the faces' file gives no seat's eye (seatEyeInHead) for this cell: expected null not to be null     at /tmp/wt231/tests/faces.head.vince.test.ts:677:36   
+   RED faces.head.vince.test.ts | the toothpick beside F2's in each of its four cells: its thickness and its length outside the lips as shares o | AssertionError: expected { laugh: { eye: false, …(4) }, …(3) } to deeply equal { laugh: { eye: true, …(4) }, …(3) }     at /tmp/wt231/tests/faces.head.vince.test.ts:579:2
+   RED faces.head.vince.test.ts | at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place  | AssertionError: the faces' file gives no seat's eye (seatEyeInHead) for this cell: expected null not to be null     at /tmp/wt231/tests/faces.head.vince.test.ts:606:36   
+   RED faces.head.vince.test.ts | at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from | AssertionError: the faces' file gives no seat's eye (seatEyeInHead) for this cell: expected null not to be null     at /tmp/wt231/tests/faces.head.vince.test.ts:677:36   
+vg0 head: files 16 (failed 2), tests 44, passed 41, failed 3, skipped 0
+   RED head.sal-b2814-l75-lid-split.test.ts | film: F1.03 open-eye lower lid stays in [-1.0, +0.5] px arch and corners within 1.0 px of d568e754a | AssertionError: film R F1.03 archPx: expected -1.669220297858466 to be greater than or equal to -1     at /tmp/wt231/tests/head.sal-b2814-l75-lid-split.test.ts:157:56    
+   RED head.sal-b4038-laugh-lower-row.test.ts | rough, level: the strip's width over the upper row's within 0.50 to 0.70 and its greatest height over the uppe | AssertionError: rough level: greatest height share: expected 0.207 to be greater than or equal to 0.25     at /tmp/wt231/tests/head.sal-b4038-laugh-lower-row.test.ts:53:
+   RED head.sal-b4038-laugh-lower-row.test.ts | rough, seat: the strip's width over the upper row's within 0.50 to 0.70 and its greatest height over the upper | AssertionError: rough seat: greatest height share: expected 0.226 to be greater than or equal to 0.25     at /tmp/wt231/tests/head.sal-b4038-laugh-lower-row.test.ts:53:7
+faces: Vince's film head, lower teeth pushed 6 mm down on purpose: 138 points through, 135 deeper than 0.2 mm
+faces: Vince's rough head, lower teeth pushed 6 mm down on purpose: 58 points through, 54 deeper than 0.2 mm
+
+== vg1
+laid db815417ad0131ac03a38ec32e9ac8a7790b3651: files on disk that the commit holds 14462 of 20603; differing by blob 0
+tsc exit 0 errors 0 wall 3.9 s
+table.dealjoin exit 0 wall 83.5 s |  Test Files 1 passed (1); Tests 5 passed (5); Duration 82.89s (transform 1.85s, setup 0ms, import 2.34s,
+shop.economy-stress exit 0 wall 92.8 s |  Test Files 1 passed (1); Tests 12 passed (12); Duration 92.18s (transform 2.06s, setup 0ms, import
+hands.playthrough exit 0 wall 69.9 s |  Test Files 1 passed (1); Tests 6 passed (6); Duration 69.35s (transform 1.88s, setup 0ms, import 2.3
+faces exit 1 wall 104 s
+head exit 1 wall 5 s
+vg1 faces: files 58 (failed 2), tests 270, passed 259, failed 11, skipped 0
+   RED faces.config.test.ts | the same seed and input give the same faces as before the move, tick for tick, byte for byte | AssertionError: expected { faces: 32400, bytes: 62959476, …(1) } to deeply equal { faces: 32400, bytes: 62721388, …(1) }     at /tmp/wt231/tests/faces.config.test.ts:154:
+   RED faces.head.vince.test.ts | the toothpick beside F2's in each of its four cells: its thickness and its length outside the lips as shares o | AssertionError: expected { laugh: { eye: false, …(4) }, …(3) } to deeply equal { laugh: { eye: true, …(4) }, …(3) }     at /tmp/wt231/tests/faces.head.vince.test.ts:579:2
+   RED faces.head.vince.test.ts | at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place  | AssertionError: the faces' file gives no seat's eye (seatEyeInHead) for this cell: expected null not to be null     at /tmp/wt231/tests/faces.head.vince.test.ts:606:36   
+   RED faces.head.vince.test.ts | at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from | AssertionError: the faces' file gives no seat's eye (seatEyeInHead) for this cell: expected null not to be null     at /tmp/wt231/tests/faces.head.vince.test.ts:677:36   
+   RED faces.head.vince.test.ts | every shape but the ones the mend names moves every point, showing and hidden, as the pair before moved it (le | AssertionError: points of the head's draw, not under the pair before's: expected 24524 to be greater than or equal to 28273     at /tmp/wt231/tests/faces.head.vince.test.
+   RED faces.head.vince.test.ts | the count has its eyes open: lower teeth pushed 6 mm down through the floor of the mouth are counted | AssertionError: expected 0 to be greater than 10     at /tmp/wt231/tests/faces.head.vince.test.ts:1069:62     at file:///home/user/workspace/VR-Poker/node_modules/@vitest
+   RED faces.head.vince.test.ts | the toothpick beside F2's in each of its four cells: its thickness and its length outside the lips as shares o | AssertionError: expected { laugh: { eye: false, …(4) }, …(3) } to deeply equal { laugh: { eye: true, …(4) }, …(3) }     at /tmp/wt231/tests/faces.head.vince.test.ts:579:2
+   RED faces.head.vince.test.ts | at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place  | AssertionError: the faces' file gives no seat's eye (seatEyeInHead) for this cell: expected null not to be null     at /tmp/wt231/tests/faces.head.vince.test.ts:606:36   
+   RED faces.head.vince.test.ts | at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from | AssertionError: the faces' file gives no seat's eye (seatEyeInHead) for this cell: expected null not to be null     at /tmp/wt231/tests/faces.head.vince.test.ts:677:36   
+   RED faces.head.vince.test.ts | every shape but the ones the mend names moves every point, showing and hidden, as the pair before moved it (le | AssertionError: points of the head's draw, not under the pair before's: expected 6240 to be greater than or equal to 7405     at /tmp/wt231/tests/faces.head.vince.test.ts
+   RED faces.head.vince.test.ts | the count has its eyes open: lower teeth pushed 6 mm down through the floor of the mouth are counted | AssertionError: expected 0 to be greater than 10     at /tmp/wt231/tests/faces.head.vince.test.ts:1069:62     at file:///home/user/workspace/VR-Poker/node_modules/@vitest
+vg1 head: files 16 (failed 2), tests 44, passed 41, failed 3, skipped 0
+   RED head.sal-b2814-l75-lid-split.test.ts | film: F1.03 open-eye lower lid stays in [-1.0, +0.5] px arch and corners within 1.0 px of d568e754a | AssertionError: film R F1.03 archPx: expected -1.669220297858466 to be greater than or equal to -1     at /tmp/wt231/tests/head.sal-b2814-l75-lid-split.test.ts:157:56    
+   RED head.sal-b4038-laugh-lower-row.test.ts | rough, level: the strip's width over the upper row's within 0.50 to 0.70 and its greatest height over the uppe | AssertionError: rough level: greatest height share: expected 0.207 to be greater than or equal to 0.25     at /tmp/wt231/tests/head.sal-b4038-laugh-lower-row.test.ts:53:
+   RED head.sal-b4038-laugh-lower-row.test.ts | rough, seat: the strip's width over the upper row's within 0.50 to 0.70 and its greatest height over the upper | AssertionError: rough seat: greatest height share: expected 0.226 to be greater than or equal to 0.25     at /tmp/wt231/tests/head.sal-b4038-laugh-lower-row.test.ts:53:7
+faces: Vince's film head, lower teeth pushed 6 mm down on purpose: 0 points through, 0 deeper than 0.2 mm
+faces: Vince's rough head, lower teeth pushed 6 mm down on purpose: 0 points through, 0 deeper than 0.2 mm
