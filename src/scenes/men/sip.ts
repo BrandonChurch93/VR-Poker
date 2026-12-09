@@ -241,7 +241,7 @@ export const SIP_RELEASE: Readonly<Partial<Record<"Vince" | "Donnie", SipRelease
   // was over 0.20 rad on 22 of 277 drawn steps of a rise, the largest 0.2281. `riseByStep` is bound by his wrists
   // (above) and stays; the head and neck take the look off by five equal fifths (`headRise`), on the same five
   // steps of the clip, all off from its step 5 on as before.
-  Donnie: { fall: [0.09, 0.2, 0.25, 0.26, 0.1, 0.1], short: { 5: [0.26, 0.28, 0.26, 0.1, 0.1] }, riseByStep: [0.1, 0.12, 0.28, 0.28, 0.22], headFall: [0.2, 0.2, 0.2, 0.2, 0.2], headRise: [0.2, 0.2, 0.2, 0.2, 0.2] },
+  Donnie: { fall: [0.09, 0.2, 0.25, 0.26, 0.1, 0.1], short: { 5: [0.26, 0.28, 0.26, 0.1, 0.1] }, riseByStep: [0.1, 0.12, 0.28, 0.28, 0.22], headFall: [0.2, 0.2, 0.2, 0.2, 0.2], headRise: [0.1, 0.225, 0.225, 0.225, 0.225] },
 };
 const HEAD_RELEASE = new WeakMap<Readonly<SipRelease>, SipRelease>();
 /**
