@@ -1,0 +1,286 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/trial_t40_corner_jaw_open_taken_back.py",
+ "toolSha256": "fbb06759b8cef231c69f07b42ca919fe10895c502850cd6e61e7aa41342bf2e1",
+ "says": "a TRIAL, scratch, not placed (B5170 (2), bars T1 to T6 in NOT_MET.md); it judges nothing",
+ "base": {
+  "file": "e5d8.film.glb",
+  "sha256": "e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f"
+ },
+ "step": {
+  "file": "e4ee.film.glb",
+  "sha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02"
+ },
+ "in": {
+  "file": "w7.film.glb",
+  "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+  "bytes": 9909776
+ },
+ "out": {
+  "file": "var.film.glb",
+  "sha256": "fd8cd3f9c6b94d1e9714ef2c57b1102443e39a6795ac938d66890cc89309daac",
+  "bytes": 9909776
+ },
+ "namedPoints": [
+  1468,
+  1556,
+  1559,
+  1610,
+  1701,
+  1703,
+  1704,
+  1705,
+  1844,
+  1845,
+  2589,
+  2721,
+  2778
+ ],
+ "wholeMm": 2.0,
+ "reachMm": 6.0,
+ "k": 0.25,
+ "factorIntoVisemeAa": 0.749,
+ "rowsWithAWeightAndAChange": 359,
+ "ofThemAtWeight1": 137,
+ "ofThemTwinsBeyondStepsRows": 3,
+ "rowsWritten": {
+  "jawOpen": 359,
+  "viseme_aa": 359
+ },
+ "rowsNotHeldByTheShapeAndNotWritten": {
+  "jawOpen": 0,
+  "viseme_aa": 0
+ },
+ "restRowsThatDiffer": 0,
+ "otherShapesThatDiffer": 0,
+ "trianglesThatHoldAWrittenRow": 614,
+ "poses": {
+  "tick40": {
+   "weights": {
+    "mouthSmileLeft": 0.4667,
+    "mouthSmileRight": 0.4667,
+    "cheekSquintRight": 0.4078,
+    "cheekSquintLeft": 0.4078,
+    "browOuterUpLeft": 0.3529,
+    "browOuterUpRight": 0.3529,
+    "eyeLookInRight": 0.3164,
+    "browInnerUp": 0.2941,
+    "eyeLookOutLeft": 0.1658,
+    "eyeSquintLeft": 0.1176,
+    "eyeSquintRight": 0.1176,
+    "eyeBlinkLeft": 0.0917,
+    "eyeBlinkRight": 0.0917,
+    "jawOpen": 0.0875,
+    "eyeLookDownLeft": 0.0593,
+    "eyeLookDownRight": 0.0593,
+    "viseme_nn": 0.0079
+   },
+   "noShapeOfThatNameInTheFile": [],
+   "outFromInOverTheWrittenRowsMm": {
+    "most": 0.187,
+    "median": 0.053,
+    "over0_1": 83,
+    "over0_5": 0,
+    "over1": 0
+   },
+   "outFromInOverAllRowsMostMm": 0.187,
+   "facesAgainstIn": {
+    "largestTurnDeg": 40.09,
+    "turnedOver90": 0,
+    "smallestAreaRatio": 0.5754,
+    "largestAreaRatio": 1.3676
+   },
+   "namedPointsFromBaseMm": [
+    {
+     "point": 1468,
+     "inFromBase": 0.509,
+     "outFromBase": 0.382
+    },
+    {
+     "point": 1556,
+     "inFromBase": 0.367,
+     "outFromBase": 0.276
+    },
+    {
+     "point": 1559,
+     "inFromBase": 0.59,
+     "outFromBase": 0.442
+    },
+    {
+     "point": 1610,
+     "inFromBase": 0.496,
+     "outFromBase": 0.372
+    },
+    {
+     "point": 1701,
+     "inFromBase": 0.304,
+     "outFromBase": 0.228
+    },
+    {
+     "point": 1703,
+     "inFromBase": 0.601,
+     "outFromBase": 0.451
+    },
+    {
+     "point": 1704,
+     "inFromBase": 0.618,
+     "outFromBase": 0.463
+    },
+    {
+     "point": 1705,
+     "inFromBase": 0.528,
+     "outFromBase": 0.396
+    },
+    {
+     "point": 1844,
+     "inFromBase": 0.552,
+     "outFromBase": 0.414
+    },
+    {
+     "point": 1845,
+     "inFromBase": 0.551,
+     "outFromBase": 0.413
+    },
+    {
+     "point": 2589,
+     "inFromBase": 0.257,
+     "outFromBase": 0.193
+    },
+    {
+     "point": 2721,
+     "inFromBase": 0.237,
+     "outFromBase": 0.177
+    },
+    {
+     "point": 2778,
+     "inFromBase": 0.164,
+     "outFromBase": 0.123
+    }
+   ],
+   "namedPointsOutFromBaseMostMm": 0.463,
+   "namedPointsInFromBaseMostMm": 0.618
+  },
+  "widestSpeech": {
+   "weights": {
+    "viseme_aa": 1,
+    "jawOpen": 0.749
+   },
+   "noShapeOfThatNameInTheFile": [],
+   "outFromInOverTheWrittenRowsMm": {
+    "most": 0.0,
+    "median": 0.0,
+    "over0_1": 0,
+    "over0_5": 0,
+    "over1": 0
+   },
+   "outFromInOverAllRowsMostMm": 0.0,
+   "facesAgainstIn": {
+    "largestTurnDeg": 0.0,
+    "turnedOver90": 0,
+    "smallestAreaRatio": 1.0,
+    "largestAreaRatio": 1.0
+   }
+  },
+  "laughPeakA62f": {
+   "weights": {
+    "jawOpen": 0.6,
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthLowerDownLeft": 1,
+    "mouthLowerDownRight": 1,
+    "mouthUpperUpLeft": 0.25,
+    "mouthUpperUpRight": 0.25,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36
+   },
+   "noShapeOfThatNameInTheFile": [],
+   "outFromInOverTheWrittenRowsMm": {
+    "most": 1.279,
+    "median": 0.366,
+    "over0_1": 289,
+    "over0_5": 123,
+    "over1": 34
+   },
+   "outFromInOverAllRowsMostMm": 1.279,
+   "facesAgainstIn": {
+    "largestTurnDeg": 139.76,
+    "turnedOver90": 1,
+    "smallestAreaRatio": 0.1597,
+    "largestAreaRatio": 3.5667
+   }
+  },
+  "laughHold_k60": {
+   "weights": {
+    "mouthSmileLeft": 0.75,
+    "mouthSmileRight": 0.75,
+    "cheekSquintLeft": 0.5,
+    "cheekSquintRight": 0.5,
+    "mouthLowerDownLeft": 0.4,
+    "mouthLowerDownRight": 0.4,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36,
+    "jawOpen": 0.6,
+    "mouthUpperUpLeft": 0.22,
+    "mouthUpperUpRight": 0.22
+   },
+   "noShapeOfThatNameInTheFile": [],
+   "outFromInOverTheWrittenRowsMm": {
+    "most": 1.279,
+    "median": 0.366,
+    "over0_1": 289,
+    "over0_5": 123,
+    "over1": 34
+   },
+   "outFromInOverAllRowsMostMm": 1.279,
+   "facesAgainstIn": {
+    "largestTurnDeg": 134.84,
+    "turnedOver90": 1,
+    "smallestAreaRatio": 0.1665,
+    "largestAreaRatio": 1.8028
+   }
+  },
+  "jawOpenAlone": {
+   "weights": {
+    "jawOpen": 1
+   },
+   "noShapeOfThatNameInTheFile": [],
+   "outFromInOverTheWrittenRowsMm": {
+    "most": 2.132,
+    "median": 0.61,
+    "over0_1": 304,
+    "over0_5": 209,
+    "over1": 103
+   },
+   "outFromInOverAllRowsMostMm": 2.132,
+   "facesAgainstIn": {
+    "largestTurnDeg": 170.52,
+    "turnedOver90": 7,
+    "smallestAreaRatio": 0.3212,
+    "largestAreaRatio": 10.7268
+   }
+  },
+  "visemeAaAlone": {
+   "weights": {
+    "viseme_aa": 1
+   },
+   "noShapeOfThatNameInTheFile": [],
+   "outFromInOverTheWrittenRowsMm": {
+    "most": 1.597,
+    "median": 0.457,
+    "over0_1": 294,
+    "over0_5": 161,
+    "over1": 69
+   },
+   "outFromInOverAllRowsMostMm": 1.597,
+   "facesAgainstIn": {
+    "largestTurnDeg": 165.31,
+    "turnedOver90": 6,
+    "smallestAreaRatio": 0.1933,
+    "largestAreaRatio": 19.3846
+   }
+  }
+ }
+}

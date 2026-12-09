@@ -23,3 +23,22 @@ TICK 40 ROW PRE-LOOK (ad hoc, by me, 9:31 AM Dec 9; ASSUMES the second mouth's t
 2589, 2644, 2721, 2778; rest x -36.6 to -15.7 mm): step 675c7a583 moves none; 3e1e7bad7 moves 11 of 15 in jawOpen (most 7.061 mm) and
 viseme_aa (most 10.256 mm); 6027d941a none; my three steps 5 of 15 in mouthLowerDownRight (most 1.888 mm), none in the other three shapes.
 Films in /dev/shm/t: f657, e5d8, e4ee, c79d, w7 (.film.glb). Split is the second mouth's (B5170 (1)); then ONE print, then bars.
+
+TICK 40 AFTER THE PRINT (ad hoc by me, 10:10 AM Dec 9; print 504e35a96, bars T1 to T6 in NOT_MET.md 1af05da38): the six points 1559,
+1703, 1704, 1705, 1844, 1845 lie in one place, rest x -32.6 to -35.4, y -91.4 to -92.9, z 17.5 to 18.8 mm (the picture-left corner's
+lower side). Step 3e1e7bad7 on the head draw: jawOpen changes over 1 mm at 926 points, over 6 mm at 242, over 20 mm at 70 (those 70 at
+z -17 to -11, inside); viseme_aa at 1,303; the widest speech's laid place changes at 1,322 points (most 65.287 mm): the step did
+re-lay the widest speech, it did not only shift between the two shapes. No NORMAL rows in the shapes. e4ee's 15,723 points are the
+standing film's first 15,723 (rest, jawOpen, viseme_aa equal there); the index differs (6027d941a added 33 points).
+By me (0.6 times the print's change): the six points returned in full would stand 3.6 to 4.2 mm off at the laugh's jawOpen 0.6. T1 and T4
+together: UNKNOWN, a forecast is not a measurement. Lever if built: jawOpen at the corner's points returned by a smooth weight w,
+viseme_aa += 0.749 * w * change (widest speech kept). After h1b's sheet; scratch, not placed.
+
+TICK 40, the second mouth's read of 10:18 AM Dec 9 (STATED by him, MEASURED by him): on 657a61c8 the mouth's piece shows in row 378 at
+x 439 to 462 (the bit 438-441,376; 438-442,377 joined to it; clause (b) 0 px). On e4ee031d and ecafd11e the piece shows in row 378 only
+from x 448 on; the bit stands alone. Px that left the piece: row 378 x 439 to 447; row 377 x 446 to 450; row 379 x 440, 447, 448; row
+375 x 439. Nearest facing triangles there (fit on ecafd11e, rows of the fitted head draw): 439,378 -> 9893; 441,378 -> 9893, 10221,
+10223, 10222; 443,378 -> 10224; 445,378 -> 9868; 447,378 -> 9869, 9753; 447,377 -> 9753. So about 9 px of row 378 are skin now.
+10:32 AM Dec 9: t40a prints (337361ac7): lever jawOpen taken back at 13 points: T1 near and T4 do not hold together (30 faces turned at laugh's peak at k 1; k 0.25 1 face, 0.463 mm left). Row stays NOT MET; nothing more before lead's word.
+10:32 AM: proposal's cause print queued (0947a): eye boxes traced on standing pair's laugh stills (film, rough), left 700,378,764,414 right 834,378,916,414.
+eye_rows.py on standing raw: film laugh L/R ratio 0.602 (0.1 mm), rough L 0.608 R 0.603: flat front opening is the same on both tiers; so the seat's difference is not the lids' column height at the ball's centre.
