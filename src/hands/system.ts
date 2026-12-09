@@ -6,7 +6,7 @@
 // table can carry it and throw it.
 import type { Ctx, FiveFingers, FrameInfo, HandInput, HandSide, HandState, Inputs, Pose, System, Vec3, World } from "../core/world";
 import { HAND_SIDES } from "../core/world";
-import { closeLimits, closeLimitsHeld, genericGripFor, gripFor, heldAs, isWrapped, wrapAxis, type Grip } from "./grips";
+import { closeLimits, closeLimitsHeld, genericGripFor, gripFor, heldAs, isWrapped, lensAcross, wrapAxis, type Grip } from "./grips";
 import { add, clamp01, copyPose, dist, dot, len, lerp, lerp3, norm, qConj, qMul, qSafe, qSlerp, rot, scale, smooth, sub, tidy, tidy3, tidyQ, toLocal, toRoom } from "./math";
 import type { Solid, TablePort, ThingShape } from "./port";
 import { HAND, handPoints, JOINT, jointPlace, palmPointLocal, pinchPointLocal, shownCurls } from "./skeleton";
@@ -561,8 +561,10 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       const from = m.thingFrom ?? m.thingInHand;
       // the card fan's place in the hand and its curls go with the wrist's turn (grips.ts, heldAs); every other grip's are its own
       const as = heldAs(grip, nextReal.q);
-      // a flat thing turns into the grip; a thing in a whole-hand core grip turns its axis across the palm, and no further
-      const turn = heldShape.flat ? qSlerp(from.q, as.thingInHand.q, k) : wrap ? qSlerp(from.q, wrapAxis(side, from.q).q, k) : from.q;
+      // a flat thing turns into the grip; a thing in a whole-hand core grip turns its axis across the palm, and no further;
+      // a camera whose hold a script names turns about its own up until its lens lies across the hand (grips.ts, lensAcross)
+      const lensTurn = heldShape.kind === "camera" && input.byScript === true;
+      const turn = heldShape.flat ? qSlerp(from.q, as.thingInHand.q, k) : wrap ? qSlerp(from.q, wrapAxis(side, from.q).q, k) : lensTurn ? qSlerp(from.q, lensAcross(from.q).q, k) : from.q;
       // (by the stroke in reverse the thing is in its place in the stroke's ticks; the fingers close on it as on any other)
       const kThing = m.byStroke === true ? smooth(clamp01((tick + 1 - m.grabbedAt) / STROKE_BACK.ticks)) : k;
       m.thingInHand = { p: tidy3(lerp3(from.p, as.thingInHand.p, kThing)), q: tidyQ(turn) };
