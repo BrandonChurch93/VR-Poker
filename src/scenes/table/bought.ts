@@ -31,11 +31,11 @@ import type { Quat, Thing, ThingsSlice, Vec3, World } from "../../core/world";
 import type { ClockNumbers } from "../../core/tick";
 import { config } from "../../core/config";
 import { BOUGHT, hasKind, kindOf, qTurn, qUnit, type Kind } from "./kinds";
-import { SEATS, TABLE, type Flat } from "./layout";
+import { REST_CLEAR_M, SEATS, TABLE, type Flat } from "./layout";
 import { pathAt, startPath } from "./cards";
 import { halfOf, makeThing, radiusOf, wake } from "./things";
 import { START_FILL } from "./setup";
-import { comesOutAt, firstClear, floorLanding, landingQ, type Carry, type Landing, type ServePlace } from "./landing";
+import { comesOutAt, firstClear, floorLanding, footprintOf, gapBetween, landingQ, type Carry, type Landing, type ServePlace } from "./landing";
 import serveList from "./serve-places.json";
 import { hyp2, hyp3 } from "./hyp";
 
@@ -166,6 +166,16 @@ const NONE: readonly string[] = [];
  * Where, when it stays (a print out of the camera, one cracker off the string): beside it, off the end of its
  * longest side that is nearer the player, `MADE.besideM` clear of it, at its height, so nothing is made
  * inside a thing that is still there and nothing is pushed out of it.
+ * WHERE THAT PLACE IS NOT CLEAR (a TRIAL, Dec 9, 2026; the row tests/table.madeplace): the place was taken
+ * whatever stood there. MEASURED on 26d2d379, the camera at the first place of its served list, (0.21, 0.13):
+ * each print was made at (0.210, 0.2555) with its outline 20 mm inside the outline of glass.You, and lay
+ * there (first MEASURED by the shop's builder in a whole night, 7 of 7 prints). Now `clearBeside` reads the
+ * place: where the made thing's outline from above is nearer than REST_CLEAR_M to the outline of another
+ * thing, or off the felt, it takes the nearest place to it, on a grid of `MADE.stepM` along the four sides
+ * of what it comes out of and outward, that is clear; the place as before when none is. A flat thing may
+ * still be made over the flat things of its kind made out of the same thing before it (the prints pile);
+ * a thing that is not flat is made clear of those too, so the crackers push none of themselves into a
+ * standing thing.
  * Either way they are let go there with no speed, wherever `from` is (on the felt or in a hand): from then
  * they are plain loose things, and the things' own rules let them fall and come to rest.
  * A row that names no kind of the table's, no thing in the world, or an id already made, makes nothing.
@@ -175,8 +185,63 @@ export const MADE = {
   countMost: 9,
   /** How far clear of the thing it came out of a thing is made, when that thing stays, in metres. */
   besideM: 0.005,
+  /** The search for a clear place beside it (`clearBeside`): the step along a side and outward, in metres. */
+  stepM: 0.01,
+  /** The search: steps along a side, either way of its middle. */
+  slidesMost: 15,
+  /** The search: rows outward from each side, the first `besideM` clear of it, each two steps further. */
+  rowsMost: 4,
 } as const;
 export const madeIds = (id: string, count: number): string[] => boughtIds(id, count);
+
+/**
+ * The place beside `from` where the made thing `t` is made: `wanted` when it is clear, else the nearest clear
+ * place to it of the search (see the note above). `off` is the level direction off the end nearer the player,
+ * `farEnd` and `farSide` how far from `from`'s middle the made thing's middle lies off an end and off a side.
+ * `t` is left at the place it returns.
+ */
+const clearBeside = (things: ThingsSlice, t: Thing, from: Thing, wanted: Flat, off: Vec3, farEnd: number, farSide: number): Flat => {
+  const y = from.p[1];
+  const piles = kindOf(t.kind).flat === true;
+  const fromOutline = footprintOf(from);
+  const others: Flat[][] = [];
+  const reach = farEnd + farSide + (MADE.slidesMost + 2 * MADE.rowsMost) * MADE.stepM + 0.3;
+  for (const g of things.list) {
+    if (!g || g === t || g === from || !hasKind(g.kind) || g.heldBy !== null) continue;
+    if (g.where !== "table" && g.where !== "air") continue;
+    if (!Number.isFinite(g.p[0]) || !Number.isFinite(g.p[2]) || hyp2(g.p[0] - from.p[0], g.p[2] - from.p[2]) > reach) continue;
+    if (piles && g.kind === t.kind && g.data?.from === from.id) continue;
+    others.push(footprintOf(g));
+  }
+  const clearAt = (at: Flat): boolean => {
+    t.p = [at[0], y, at[1]];
+    const outline = footprintOf(t);
+    for (const c of outline) if (hyp2(c[0], c[1]) > TABLE.feltRadius - REST_CLEAR_M) return false;
+    if (gapBetween(outline, fromOutline) < MADE.besideM - 1e-9) return false;
+    for (const other of others) if (gapBetween(outline, other) < REST_CLEAR_M) return false;
+    return true;
+  };
+  if (clearAt(wanted)) return wanted;
+  let best: Flat | null = null;
+  let bestFar = Infinity;
+  const sides: [number, number, number][] = [[off[0], off[2], farEnd], [-off[0], -off[2], farEnd], [off[2], -off[0], farSide], [-off[2], off[0], farSide]];
+  for (let row = 0; row < MADE.rowsMost; row++) {
+    for (const [dx, dz, far] of sides) {
+      const out = far + row * 2 * MADE.stepM;
+      for (let k = -MADE.slidesMost; k <= MADE.slidesMost; k++) {
+        const slide = k * MADE.stepM;
+        const at: Flat = [from.p[0] + dx * out + dz * slide, from.p[2] + dz * out - dx * slide];
+        const d = hyp2(at[0] - wanted[0], at[1] - wanted[1]);
+        if (d >= bestFar - 1e-9 || !clearAt(at)) continue;
+        best = at;
+        bestFar = d;
+      }
+    }
+  }
+  const at = best ?? wanted;
+  t.p = [at[0], y, at[1]];
+  return at;
+};
 
 const makeMade = (things: ThingsSlice, row: MadeRow, usedUp: boolean): Thing[] => {
   if (!row || typeof row.id !== "string" || row.id === "" || typeof row.kind !== "string" || !hasKind(row.kind) || typeof row.from !== "string") return [];
@@ -210,9 +275,11 @@ const makeMade = (things: ThingsSlice, row: MadeRow, usedUp: boolean): Thing[] =
     if (!usedUp) {
       // Clear of it by their outlines seen from above, and by the rounds the things push apart by.
       const ownHalf = Math.max(kind.size[0], kind.size[2]) / 2;
-      const far = Math.max(size[axis] / 2 + ownHalf, kind.flat ? 0 : radiusOf(from) + radiusOf(t)) + MADE.besideM;
+      const round = kind.flat ? 0 : radiusOf(from) + radiusOf(t);
+      const far = Math.max(size[axis] / 2 + ownHalf, round) + MADE.besideM;
+      const farSide = Math.max((axis === 0 ? size[2] : size[0]) / 2 + ownHalf, round) + MADE.besideM;
       const row2 = (n - (count - 1) / 2) * (Math.min(kind.size[0], kind.size[2]) + MADE.besideM);
-      t.p = [from.p[0] + off[0] * far + off[2] * row2, from.p[1], from.p[2] + off[2] * far - off[0] * row2];
+      clearBeside(things, t, from, [from.p[0] + off[0] * far + off[2] * row2, from.p[2] + off[2] * far - off[0] * row2], off, far, farSide);
     }
     wake(t);
     out.push(t);
