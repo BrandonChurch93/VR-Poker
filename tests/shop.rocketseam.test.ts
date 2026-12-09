@@ -280,6 +280,9 @@ interface FromHand {
   held: number;
   /** Ticks from the launch on with no rocket drawn by the shop's scene. */
   undrawn: number;
+  /** Ticks from the launch on with more than one bottle rocket drawn by the shop's scene, and what the first four ticks read. */
+  twice: number;
+  firstTicks: string[];
   /** The drawn rocket's greatest distance from the shop's path, and the tick after the launch. */
   off: { m: number; k: number };
   /** From the flight's end on: the drawn rocket's greatest move from one tick to the next. */
@@ -340,7 +343,7 @@ const playFromHand = (): FromHand => {
   lead = { side: "right", from: n, ticks: 40, hold: 90, to: [wrist[0] + flame[0] - lay[0], wrist[1] + flame[1] - lay[1] + 0.05, wrist[2] + flame[2] - lay[2]], work: false };
   const drawer = buildShopScene(makeStage(), { config } as unknown as Ctx, { createCanvas: () => null });
   const eventsBefore = night.set.shop.dispatchedEvents().length;
-  const got: FromHand = { id, since: -1, until: -1, from: [0, 0, 0], flight: 0, held: 0, undrawn: 0, off: { m: 0, k: -1 }, most: { m: 0, k: -1 }, heard: [], first: -1, words: [] };
+  const got: FromHand = { id, since: -1, until: -1, from: [0, 0, 0], flight: 0, held: 0, undrawn: 0, twice: 0, firstTicks: [], off: { m: 0, k: -1 }, most: { m: 0, k: -1 }, heard: [], first: -1, words: [] };
   let last: Vec3 | null = null;
   for (let k = 0; k < 700; k++) {
     night.engine.step(1);
@@ -362,6 +365,9 @@ const playFromHand = (): FromHand => {
     }
     drawer.draw(world, frame(world.tick), closed, 500);
     const model = drawer.activePropsGroup.children.find((c) => c.visible && c.userData.thingId === id);
+    const rockets = drawer.activePropsGroup.children.filter((c) => c.visible && c.userData.kind === "bottle_rocket").length;
+    if (rockets > 1) got.twice++;
+    if (got.firstTicks.length < 4) got.firstTicks.push(`tick ${world.tick} (launch + ${rel}): ${rockets} drawn, the thing ${thing().where}, heldBy ${thing().heldBy ?? "no hand"}, the right hand holds ${world.hands.right.holds ?? "nothing"}`);
     const at = model ? middleOfModel(model) : null;
     if (at === null) {
       got.undrawn++;
@@ -405,6 +411,17 @@ describe("the bottle rocket launched from the hand, held to the lit lighter in t
     expect(g.undrawn, told(g)).toBe(0);
     expect(g.off.m * 1000, told(g)).toBeLessThan(0.05);
     expect(g.most.m * 1000, told(g)).toBeLessThan(0.05);
+  });
+
+  // The lead's B4216 (3): on the launch's step and the one after it the table and the hands still say the rocket is
+  // held (the red row above, bar 0). What is SEEN on those ticks is this row: the shop draws one rocket, the one
+  // that flies, and never the held one beside it.
+  it("from the launch on, on no tick are two bottle rockets drawn (the one in the hand and the one that flies)", () => {
+    const g = got();
+    const said = `ticks from the launch on with more than one bottle rocket drawn by the shop's scene: ${g.twice}; the first four: ${g.firstTicks.join("; ")}`;
+    console.log(`MEASURED ${said}`);
+    expect(g.firstTicks.length, said).toBe(4);
+    expect(g.twice, said).toBe(0);
   });
 
   it("on the first step the shop says the rocket launched from the hand, world.shop.gone names its order and world.shop.usedUp names its thing; on every other step usedUp is absent", () => {
