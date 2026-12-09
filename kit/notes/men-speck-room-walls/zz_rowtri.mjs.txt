@@ -1,0 +1,186 @@
+// SCRATCH TOOL, never committed (the lead's B4575 (3)): READ ONLY. On one tick, from the seat's eye on one aim, which
+// triangles of the room's mesh `room.walls` stand under the light pixels of a box of the tile, and what stands along
+// those rays among the scene's meshes that are not skinned. Nothing of the room is changed (a man is hidden for one
+// still and shown again).
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { args, openPage, pngOf, now, seconds } from "../../../../tools/lib/page.mjs";
+import { root } from "../../../../tools/lib/paths.mjs";
+
+const a = args();
+const man = a.flag("man", "Vince");
+const tick = Number(a.flag("tick", "0"));
+const aim = a.flag("aim", "").split(",").map(Number);
+const box = a.flag("box", "").split(",").map(Number);
+const seed = Number(a.flag("seed", "1987"));
+const tier = a.flag("tier", "film");
+const fov = Number(a.flag("fov", "40"));
+const light = Number(a.flag("light", "450"));
+const meshName = a.flag("mesh", "room.walls");
+const tag = a.flag("tag", "tri");
+const width = Number(a.flag("w", "480"));
+const height = Number(a.flag("h", "540"));
+const outDir = join(root, "out", "work", "men_pace");
+mkdirSync(outDir, { recursive: true });
+const opened = now();
+const { page, close } = await openPage({ width, height, tier, seed, query: { preset: "night.first" } });
+let code = 0;
+try {
+  const loadSeconds = seconds(opened);
+  const started = now();
+  const got = await page.evaluate(async ({ man, seed, tick, aim, fov, box, light, meshName }) => {
+    const v = window.vrPoker;
+    v.reset(seed, "night.first");
+    await v.ready;
+    v.setAutoplay(true);
+    let at = v.state().tick;
+    while (at < tick) { const n = Math.min(500, tick - at); v.step(n); at += n; }
+    let scene = window.vrPokerWorld.lights.group;
+    while (scene.parent) scene = scene.parent;
+    const V3 = scene.position.constructor;
+    const lower = man.toLowerCase();
+    const built = scene.getObjectByName(`${lower}.built`);
+    let spy = null;
+    built.traverse((o) => { if (!spy && o.isSkinnedMesh && o.visible) spy = o; });
+    const before = spy.onBeforeRender, culled = spy.frustumCulled;
+    spy.frustumCulled = false;
+    let eye = null, camNow = null;
+    spy.onBeforeRender = (_r, _s, camera) => { eye = camera.getWorldPosition(new V3()).toArray(); camNow = camera; };
+    v.setCamera(null);
+    v.still("room.v1");
+    const seat = eye;
+    v.setCamera(seat, aim, fov);
+    const png = v.still("room.v1");
+    const camera = camNow;
+    camera.updateMatrixWorld(true);
+    const camAt = camera.getWorldPosition(new V3());
+    const dirOf = (px, py, W, H) => new V3(((px + 0.5) / W) * 2 - 1, 1 - ((py + 0.5) / H) * 2, 0.5).unproject(camera).sub(camAt).normalize();
+    spy.onBeforeRender = before;
+    spy.frustumCulled = culled;
+    const img = (p) => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = p; });
+    const im = await img(png);
+    const cv = document.createElement("canvas");
+    cv.width = im.width; cv.height = im.height;
+    const g = cv.getContext("2d", { willReadFrequently: true });
+    g.drawImage(im, 0, 0);
+    const [x0, y0, x1, y1] = box;
+    const px = [];
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const d = g.getImageData(x, y, 1, 1).data; px.push({ x, y, rgb: [d[0], d[1], d[2]], sum: d[0] + d[1] + d[2] }); }
+    // the meshes that are not skinned, with their triangles in the room
+    const pathOf = (o) => { const p = []; for (let q = o; q && q !== scene; q = q.parent) p.unshift(q.name || q.type); return p.join(" / "); };
+    const shown = (o) => { for (let q = o; q; q = q.parent) if (!q.visible) return false; return true; };
+    const meshes = [];
+    scene.updateMatrixWorld(true);
+    scene.traverse((o) => { if (o.isMesh && !o.isSkinnedMesh && !o.isInstancedMesh && o.geometry?.attributes?.position && shown(o)) meshes.push(o); });
+    const tmp = new V3();
+    const worldOf = (o) => {
+      if (o.__w) return o.__w;
+      const p = o.geometry.attributes.position, w = new Float32Array(p.count * 3);
+      for (let i = 0; i < p.count; i++) { tmp.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld); w[3 * i] = tmp.x; w[3 * i + 1] = tmp.y; w[3 * i + 2] = tmp.z; }
+      const ix = o.geometry.index;
+      const tris = ix ? ix.count / 3 : p.count / 3;
+      o.__w = { w, ix: ix ? ix.array : null, tris };
+      return o.__w;
+    };
+    // Moller-Trumbore, both sides
+    const hitsOf = (o, O, D) => {
+      const { w, ix, tris } = worldOf(o);
+      const out = [];
+      for (let t = 0; t < tris; t++) {
+        const a = (ix ? ix[3 * t] : 3 * t) * 3, b = (ix ? ix[3 * t + 1] : 3 * t + 1) * 3, c = (ix ? ix[3 * t + 2] : 3 * t + 2) * 3;
+        const e1x = w[b] - w[a], e1y = w[b + 1] - w[a + 1], e1z = w[b + 2] - w[a + 2];
+        const e2x = w[c] - w[a], e2y = w[c + 1] - w[a + 1], e2z = w[c + 2] - w[a + 2];
+        const hx = D.y * e2z - D.z * e2y, hy = D.z * e2x - D.x * e2z, hz = D.x * e2y - D.y * e2x;
+        const det = e1x * hx + e1y * hy + e1z * hz;
+        if (Math.abs(det) < 1e-12) continue;
+        const f = 1 / det, sx = O.x - w[a], sy = O.y - w[a + 1], sz = O.z - w[a + 2];
+        const u = f * (sx * hx + sy * hy + sz * hz);
+        if (u < 0 || u > 1) continue;
+        const qx = sy * e1z - sz * e1y, qy = sz * e1x - sx * e1z, qz = sx * e1y - sy * e1x;
+        const vv = f * (D.x * qx + D.y * qy + D.z * qz);
+        if (vv < 0 || u + vv > 1) continue;
+        const dist = f * (e2x * qx + e2y * qy + e2z * qz);
+        if (dist > 1e-4) out.push({ tri: t, dist, u, v: vv, front: det > 0 });
+      }
+      return out.sort((p, q) => p.dist - q.dist);
+    };
+    const walls = meshes.find((m) => m.name === meshName && pathOf(m).includes(meshName));
+    if (!walls) throw new Error(`${meshName} is not among the shown meshes`);
+    const W = worldOf(walls);
+    const geo = walls.geometry;
+    const mats = [].concat(walls.material);
+    const texOf = async (t) => {
+      if (!t || !t.image) return null;
+      const c = document.createElement("canvas");
+      try { c.width = t.image.width; c.height = t.image.height; const q = c.getContext("2d", { willReadFrequently: true }); q.drawImage(t.image, 0, 0); q.getImageData(0, 0, 1, 1); return { c: q, w: c.width, h: c.height, flipY: t.flipY, name: t.name || "", channel: t.channel ?? 0, repeat: t.repeat ? t.repeat.toArray() : null, offset: t.offset ? t.offset.toArray() : null }; } catch (e) { return { c: null, w: t.image.width, h: t.image.height, flipY: t.flipY, name: t.name || "", channel: t.channel ?? 0, error: String(e) }; }
+    };
+    const m0 = mats[0];
+    const maps = {};
+    for (const k of ["map", "lightMap", "emissiveMap", "aoMap"]) maps[k] = await texOf(m0[k]);
+    const uvAt = (attr, t, u, vv) => {
+      if (!attr) return null;
+      const ix = W.ix, ia = ix ? ix[3 * t] : 3 * t, ib = ix ? ix[3 * t + 1] : 3 * t + 1, ic = ix ? ix[3 * t + 2] : 3 * t + 2;
+      const w0 = 1 - u - vv;
+      return [w0 * attr.getX(ia) + u * attr.getX(ib) + vv * attr.getX(ic), w0 * attr.getY(ia) + u * attr.getY(ib) + vv * attr.getY(ic)];
+    };
+    const texel = (m, uv) => { if (!m || !m.c || !uv) return null; const x = Math.min(m.w - 1, Math.max(0, Math.floor((uv[0] - Math.floor(uv[0])) * m.w))); const fy = uv[1] - Math.floor(uv[1]); const y = Math.min(m.h - 1, Math.max(0, Math.floor((m.flipY ? 1 - fy : fy) * m.h))); const d = m.c.getImageData(x, y, 1, 1).data; return { at: [x, y], rgba: [d[0], d[1], d[2], d[3]] }; };
+    const triOf = (t) => {
+      const ix = W.ix, id = [0, 1, 2].map((k) => (ix ? ix[3 * t + k] : 3 * t + k));
+      const P = id.map((i) => [W.w[3 * i], W.w[3 * i + 1], W.w[3 * i + 2]]);
+      const e1 = [P[1][0] - P[0][0], P[1][1] - P[0][1], P[1][2] - P[0][2]], e2 = [P[2][0] - P[0][0], P[2][1] - P[0][1], P[2][2] - P[0][2]];
+      const n = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]];
+      const L = Math.hypot(...n) || 1;
+      const groups = geo.groups ?? [];
+      const grp = groups.findIndex((q) => 3 * t >= q.start && 3 * t < q.start + q.count);
+      return { tri: t, vertexIds: id, at: P, normal: n.map((x) => x / L), areaCm2: (L / 2) * 1e4, uv: geo.attributes.uv ? id.map((i) => [geo.attributes.uv.getX(i), geo.attributes.uv.getY(i)]) : null, uv1: geo.attributes.uv1 ? id.map((i) => [geo.attributes.uv1.getX(i), geo.attributes.uv1.getY(i)]) : null, color: geo.attributes.color ? id.map((i) => [geo.attributes.color.getX(i), geo.attributes.color.getY(i), geo.attributes.color.getZ(i)]) : null, group: grp };
+    };
+    const ray = (x, y) => {
+      const D = dirOf(x, y, im.width, im.height);
+      const wh = hitsOf(walls, camAt, D);
+      const all = [];
+      for (const m of meshes) { if (m === walls) continue; const h = hitsOf(m, camAt, D); if (h.length) all.push({ path: pathOf(m), material: [].concat(m.material).map((q) => q.name || q.type).join(","), dist: h[0].dist, hits: h.length }); }
+      all.sort((p, q) => p.dist - q.dist);
+      const first = wh[0] ?? null;
+      let place = null, uv = null, uv1 = null, tex = null;
+      if (first) {
+        place = [camAt.x + D.x * first.dist, camAt.y + D.y * first.dist, camAt.z + D.z * first.dist];
+        uv = uvAt(geo.attributes.uv, first.tri, first.u, first.v);
+        uv1 = uvAt(geo.attributes.uv1, first.tri, first.u, first.v);
+        tex = {};
+        for (const k of Object.keys(maps)) if (maps[k]) tex[k] = texel(maps[k], (maps[k].channel === 1 ? uv1 : uv) ?? uv);
+      }
+      return { x, y, dir: D.toArray(), walls: wh.slice(0, 6).map((h) => ({ tri: h.tri, dist: h.dist, front: h.front })), wallsHits: wh.length, place, uv, uv1, tex, others: all.slice(0, 6) };
+    };
+    const lit = px.filter((p) => p.sum > light).map((p) => ({ ...p, ...ray(p.x, p.y) }));
+    const dark = px.filter((p) => p.sum <= light).map((p) => ({ ...p, ...ray(p.x, p.y) }));
+    // a grid about the box: the wall's first triangle, its distance, by pixel (every 4th), 40 px each way
+    const grid = [];
+    for (let y = y0 - 40; y <= y1 + 40; y += 4) for (let x = x0 - 40; x <= x1 + 40; x += 4) { const r = ray(x, y); grid.push({ x, y, tri: r.walls[0]?.tri ?? null, dist: r.walls[0]?.dist ?? null, front: r.walls[0]?.front ?? null, wallsHits: r.wallsHits, place: r.place, other: r.others[0] ? { path: r.others[0].path, dist: r.others[0].dist } : null }); }
+    const tris = [...new Set([...lit, ...dark].map((p) => p.walls[0]?.tri).filter((t) => t !== undefined && t !== null))].map(triOf);
+    // the same still with the man hidden, for the look of the place
+    built.visible = false;
+    const bare = v.still("room.v1");
+    built.visible = true;
+    const again = v.still("room.v1");
+    v.setCamera(null);
+    const zoomOf = async (p, m, k) => { const i2 = await img(p); const z = document.createElement("canvas"); z.width = (x1 - x0 + 1 + 2 * m) * k; z.height = (y1 - y0 + 1 + 2 * m) * k; const q = z.getContext("2d"); q.imageSmoothingEnabled = false; q.drawImage(i2, x0 - m, y0 - m, x1 - x0 + 1 + 2 * m, y1 - y0 + 1 + 2 * m, 0, 0, z.width, z.height); q.strokeStyle = "#0f0"; q.lineWidth = 1; q.strokeRect(m * k - 1, m * k - 1, (x1 - x0 + 1) * k + 2, (y1 - y0 + 1) * k + 2); return z.toDataURL("image/png"); };
+    const box3 = (() => { const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (let i = 0; i < W.w.length; i += 3) for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], W.w[i + k]); hi[k] = Math.max(hi[k], W.w[i + k]); } return { lo, hi }; })();
+    return {
+      tick: at, eye: seat, aim, fov, camAt: camAt.toArray(), box, light,
+      mesh: { path: pathOf(walls), vertices: geo.attributes.position.count, triangles: W.tris, indexed: !!W.ix, attributes: Object.keys(geo.attributes), groups: (geo.groups ?? []).length, bounds: box3, materials: mats.map((q) => ({ name: q.name, type: q.type, side: q.side, transparent: q.transparent, opacity: q.opacity, alphaTest: q.alphaTest, vertexColors: q.vertexColors, color: q.color ? q.color.toArray() : null, emissive: q.emissive ? q.emissive.toArray() : null, emissiveIntensity: q.emissiveIntensity ?? null, lightMapIntensity: q.lightMapIntensity ?? null, toneMapped: q.toneMapped })), maps: Object.fromEntries(Object.entries(maps).map(([k, m]) => [k, m ? { w: m.w, h: m.h, flipY: m.flipY, name: m.name, channel: m.channel, repeat: m.repeat ?? null, offset: m.offset ?? null, error: m.error ?? null } : null])) },
+      meshesRead: meshes.length, lit, dark, tris, grid,
+      png, bare, zoomWith: await zoomOf(again, 44, 6), zoomBare: await zoomOf(bare, 44, 6), wideBare: await zoomOf(bare, 110, 3),
+    };
+  }, { man, seed, tick, aim, fov, box, light, meshName });
+  const drawSeconds = seconds(started);
+  const name = `${man.toLowerCase()}_${tier}_${tag}_${tick}`;
+  for (const k of ["png", "bare", "zoomWith", "zoomBare", "wideBare"]) { writeFileSync(join(outDir, `${name}.${k}.png`), pngOf(got[k])); delete got[k]; }
+  writeFileSync(join(outDir, `${name}.json`), JSON.stringify({ man, seed, tier, loadSeconds, drawSeconds, ...got }) + "\n");
+  console.log(`${name}: load ${loadSeconds.toFixed(1)} s, read ${drawSeconds.toFixed(1)} s; lit ${got.lit.length}, dark ${got.dark.length}, triangles ${got.tris.length}, meshes read ${got.meshesRead}`);
+} catch (e) {
+  console.error(e);
+  code = 1;
+} finally {
+  await close();
+}
+process.exit(code);
