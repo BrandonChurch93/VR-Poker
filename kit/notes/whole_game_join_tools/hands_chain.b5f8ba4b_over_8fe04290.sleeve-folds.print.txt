@@ -1,0 +1,55 @@
+The lead's B5438 (1): ONE scratch merge of the hands' chain over the unread top, NOT A LAY. Read by the joiner, clock read 3:45:42 PM MT, Dec 9, 2026.
+Scratch merge 335a71868ea98cb3f3632bf7a1506e67fc605039 = 8fe0429016da0429fdcc70a0376ad766f72d3a67 (Z103) + b5f8ba4bd1b751487c9f5787a125ea9f5ee0c5a6, no conflict, 31 files differ from Z103; branch scratch/whole_game_joiner-hands-chain-over-8fe04290-NOT-A-LAY.
+npx tsc --noEmit on the merge (sparse tree /tmp/wt/bis): exit 0, 0 lines.
+
+=== ON THE MERGE 335a7186: npx vitest run --project unit --project nights tests/hands.sleeve-folds.test.ts, 1 file, exit 1 ===
+
+ RUN  v4.1.12 /tmp/wt/bis
+
+stdout | tests/hands.sleeve-folds.test.ts > the sleeve's folds across the forearm > the half of the sleeve turned to the eyes holds 4 or more slanting dents 30 mm or longer within 90 mm of the hem on the film tier, 3 or more on the rough tier, both hands
+MEASURED rough left: 5 rings within 90 mm; what slants lies -0.58 to 0.39 mm from the sleeve's own run; dents 30 mm or longer: 0 ( mm), shorter: 0
+MEASURED rough right: 5 rings within 90 mm; what slants lies -0.52 to 0.48 mm from the sleeve's own run; dents 30 mm or longer: 0 ( mm), shorter: 0
+MEASURED film left: 11 rings within 90 mm; what slants lies -1.03 to 1.05 mm from the sleeve's own run; dents 30 mm or longer: 0 ( mm), shorter: 0
+MEASURED film right: 11 rings within 90 mm; what slants lies -1.11 to 1.03 mm from the sleeve's own run; dents 30 mm or longer: 0 ( mm), shorter: 1
+
+ ❯  unit  tests/hands.sleeve-folds.test.ts (1 test | 1 failed) 167ms
+     × the half of the sleeve turned to the eyes holds 4 or more slanting dents 30 mm or longer within 90 mm of the hem on the film tier, 3 or more on the rough tier, both hands 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/hands.sleeve-folds.test.ts > the sleeve's folds across the forearm > the half of the sleeve turned to the eyes holds 4 or more slanting dents 30 mm or longer within 90 mm of the hem on the film tier, 3 or more on the rough tier, both hands
+AssertionError: rough left: slanting dents 30 mm or longer: expected 0 to be greater than or equal to 3
+ ❯ tests/hands.sleeve-folds.test.ts:218:89
+    216|     for (const [name, r] of reads) {
+    217|       const tier = name.split(" ")[0] as "film" | "rough";
+    218|       expect(r.dents.length, `${name}: slanting dents ${LENGTH_M * 100…
+       |                                                                                         ^
+    219|     }
+    220|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  22:45:29
+   Duration  487ms (transform 41ms, setup 0ms, import 108ms, tests 167ms, environment 0ms)
+
+
+=== ON Z103 8fe04290 ITSELF, the same command, 1 file, exit 0 ===
+
+ RUN  v4.1.12 /tmp/wt/bis
+
+stdout | tests/hands.sleeve-folds.test.ts > the sleeve's folds across the forearm > the half of the sleeve turned to the eyes holds 4 or more slanting dents 30 mm or longer within 90 mm of the hem on the film tier, 3 or more on the rough tier, both hands
+MEASURED rough left: 5 rings within 90 mm; what slants lies -3.29 to 2.46 mm from the sleeve's own run; dents 30 mm or longer: 3 (103, 38, 38 mm), shorter: 2
+MEASURED rough right: 5 rings within 90 mm; what slants lies -3.36 to 2.45 mm from the sleeve's own run; dents 30 mm or longer: 3 (101, 60, 39 mm), shorter: 2
+MEASURED film left: 11 rings within 90 mm; what slants lies -2.94 to 2.43 mm from the sleeve's own run; dents 30 mm or longer: 4 (107, 94, 75, 43 mm), shorter: 2
+MEASURED film right: 11 rings within 90 mm; what slants lies -2.85 to 2.26 mm from the sleeve's own run; dents 30 mm or longer: 4 (105, 97, 74, 54 mm), shorter: 1
+
+ ✓  unit  tests/hands.sleeve-folds.test.ts (1 test) 236ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  22:45:41
+   Duration  541ms (transform 48ms, setup 0ms, import 114ms, tests 236ms, environment 0ms)
+
