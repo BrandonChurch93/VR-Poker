@@ -1,0 +1,12 @@
+the opening 272 px (lining 211, the rest 61); the middle luma is the mean of the 136th and 137th px in order; the placed file's is 41.4488
+  ad91a0d7 (1.0): px at or over 41.4488: 113 of 272 (needs 136 or more for the middle to pass it; here the middle is 29.5354); the lining's px at or over it: 53 of 211; px of the opening within 2 levels under it: 0; the five px about the middle: [29.1, 29.3, 29.5, 29.5, 29.7]
+  VT93r (2.05): px at or over 41.4488: 119 of 272 (needs 136 or more for the middle to pass it; here the middle is 40.1548); the lining's px at or over it: 58 of 211; px of the opening within 2 levels under it: 28; the five px about the middle: [40.2, 40.2, 40.2, 40.2, 40.2]
+  VT92r (2.5): px at or over 41.4488: 143 of 272 (needs 136 or more for the middle to pass it; here the middle is 42.0774); the lining's px at or over it: 82 of 211; px of the opening within 2 levels under it: 23; the five px about the middle: [42.1, 42.1, 42.1, 42.1, 42.1]
+the lining's px, lit luma, VT93r over ad91a0d7: least 1.00, middle 1.40, greatest 1.82; VT92r over VT93r: least 1.00, middle 1.02, greatest 1.08
+  were the stored colour times 2.05 in full, the lit 8 bit value would be about times 1.39; times 2.5 over 2.05, about times 1.09
+  lining px that rose under 2 percent from 2.05 to 2.5: 107 of 211; of the lining's px under 41.4488 on VT93r (153): rose under 2 percent 57
+  x 604..614: lining px 58; middle luma ad91a0d7 28.1, VT93r 37.8, VT92r 38.0; under 41.4488 on VT93r: 45; middle colour on VT93r (95, 23, 16)
+  x 615..625: lining px 34; middle luma ad91a0d7 26.8, VT93r 39.2, VT92r 41.1; under 41.4488 on VT93r: 28; middle colour on VT93r (98, 24, 17)
+  x 626..636: lining px 11; middle luma ad91a0d7 86.2, VT93r 92.8, VT92r 94.7; under 41.4488 on VT93r: 1; middle colour on VT93r (135, 83, 66)
+  x 637..647: lining px 42; middle luma ad91a0d7 28.6, VT93r 40.2, VT92r 42.3; under 41.4488 on VT93r: 27; middle colour on VT93r (99, 25, 17)
+  x 648..658: lining px 66; middle luma ad91a0d7 27.0, VT93r 37.8, VT92r 38.1; under 41.4488 on VT93r: 52; middle colour on VT93r (94, 23, 16)

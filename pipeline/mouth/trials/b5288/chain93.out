@@ -1,0 +1,30 @@
+vt93_made rough laugh before: root 415 MB, /dev/shm 3189 MB, load 0.53, mem 6002 MB, 1:55:48 PM; head 23a5219eb398
+guard ok load 0.53 mem 6002 20:55:48
+vt93_made rough laugh: 28 s; /dev/shm/mi/lit/vt93_made/vince_rough_cam_laugh.png 
+145 log.rough.laugh.txt;1298144 vince_rough_cam_laugh.png;
+vt93_made rough laugh after: root 415 MB, /dev/shm 3188 MB, 1:56:16 PM
+vt93_made rough wide before: root 415 MB, /dev/shm 3188 MB, load 1.18, mem 5984 MB, 1:56:16 PM; head 23a5219eb398
+guard ok load 1.18 mem 5987 20:56:18
+vt93_made rough wide: 31 s; /dev/shm/mi/lit/vt93_made/vince_rough_cam_aaWidest.png 
+192 bake.rough.note;145 log.rough.laugh.txt;148 log.rough.wide.txt;1295936 vince_rough_cam_aaWidest.png;1298144 vince_rough_cam_laugh.png;
+vt93_made rough wide after: root 415 MB, /dev/shm 3186 MB, 1:56:47 PM
+vt93_placed rough laugh before: root 415 MB, /dev/shm 3186 MB, load 1.83, mem 5974 MB, 1:56:47 PM; head cf2fda54cd23
+guard ok load 1.83 mem 5974 20:56:47
+vt93_placed rough laugh: 29 s; /dev/shm/mi/lit/vt93_placed/vince_rough_cam_laugh.png 
+147 log.rough.laugh.txt;1297886 vince_rough_cam_laugh.png;
+vt93_placed rough laugh after: root 415 MB, /dev/shm 3185 MB, 1:57:16 PM
+vt93_placed rough wide before: root 415 MB, /dev/shm 3185 MB, load 2.02, mem 5971 MB, 1:57:16 PM; head cf2fda54cd23
+guard ok load 2.02 mem 5976 20:57:18
+vt93_placed rough wide: 31 s; /dev/shm/mi/lit/vt93_placed/vince_rough_cam_aaWidest.png 
+217 bake.rough.note;147 log.rough.laugh.txt;150 log.rough.wide.txt;1296031 vince_rough_cam_aaWidest.png;1297886 vince_rough_cam_laugh.png;
+vt93_placed rough wide after: root 415 MB, /dev/shm 3184 MB, 1:57:47 PM
+vt93_was rough laugh before: root 415 MB, /dev/shm 3184 MB, load 2.17, mem 5988 MB, 1:57:47 PM; head ad91a0d7e99d
+guard ok load 2.17 mem 5986 20:57:47
+vt93_was rough laugh: 29 s; /dev/shm/mi/lit/vt93_was/vince_rough_cam_laugh.png 
+144 log.rough.laugh.txt;1298294 vince_rough_cam_laugh.png;
+vt93_was rough laugh after: root 415 MB, /dev/shm 3183 MB, 1:58:16 PM
+vt93_was rough wide before: root 415 MB, /dev/shm 3183 MB, load 2.49, mem 5969 MB, 1:58:16 PM; head ad91a0d7e99d
+guard ok load 2.49 mem 5972 20:58:18
+vt93_was rough wide: 30 s; /dev/shm/mi/lit/vt93_was/vince_rough_cam_aaWidest.png 
+192 bake.rough.note;144 log.rough.laugh.txt;147 log.rough.wide.txt;1296019 vince_rough_cam_aaWidest.png;1298294 vince_rough_cam_laugh.png;
+vt93_was rough wide after: root 415 MB, /dev/shm 3181 MB, 1:58:46 PM

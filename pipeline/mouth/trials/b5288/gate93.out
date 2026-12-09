@@ -1,0 +1,56 @@
+guard load 1.83 mem 5979 root 415 shm 3180 1:59:25 PM; HEAD d3a519d4ece0ea66d0c7b7016f72f82fbd3cad6b
+jr93.was film ce2108cb rough 7ed77f3c (sha256 ad91a0d7) test file 6a8fed3c head.ts c577502a
+jr93.was exit 1 wall 49 s 2:00:14 PM
+jr93.made film ce2108cb rough 8191fc93 (sha256 23a5219e) test file 6a8fed3c head.ts c577502a
+jr93.made exit 1 wall 50 s 2:01:04 PM
+back: rough b8de1b3f; git status --short prints: ?? pipeline/mouth/proofb29.mjs ; root 415 MB shm 3180 MB
+jr93.was: rows 47, green 36, red 11, skipped 0
+jr93.made: rows 47, green 36, red 11, skipped 0
+(a) rows green with ad91a0d7 and not green with the made file: 0; rows red with ad91a0d7 and green with the made file: 0; rows named in one read alone: 0; rows whose first failure line differs: 0
+  passed  passed  Vince's film head, as shipped (public/assets/men/vince-head.film.glb) names its parts point by point, and carries every shape his faces use
+  passed  passed  Vince's film head, as shipped (public/assets/men/vince-head.film.glb) a head built by fit_head.py says where its blink shuts: extras.blinkShutAt is 1 for both eyes
+  passed  passed  Vince's film head, as shipped (public/assets/men/vince-head.film.glb) in the laugh with jawOpen at 0.50 no skin behind the lower lip stands over 0.5 mm over the lip's rim
+  failed  failed  Vince's film head, as shipped (public/assets/men/vince-head.film.glb) the toothpick beside F2's in each of its four cells: its thickness and its length outside the lips a
+  failed  failed  Vince's film head, as shipped (public/assets/men/vince-head.film.glb) in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower ja
+  failed  failed  Vince's film head, as shipped (public/assets/men/vince-head.film.glb) at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth a
+  failed  failed  Vince's film head, as shipped (public/assets/men/vince-head.film.glb) at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middl
+  failed  failed  Vince's film head, as shipped (public/assets/men/vince-head.film.glb) in his closed faces the toothpick comes out between the lips: both lips' showing skin within its rad
+  passed  passed  Vince's film head, as shipped (public/assets/men/vince-head.film.glb) at the laugh's peak, from the front, the opening's height at 0.04 and at 0.076 of its width from his
+  passed  passed  Vince's film head, as shipped (public/assets/men/vince-head.film.glb) at the laugh's peak, from the seat, the opening's height at 0.04 and at 0.076 of its width from his 
+  failed  failed  Vince's film head, as shipped (public/assets/men/vince-head.film.glb) at rest none of the mouth's light parts shows between the lips: 0 cells of a tooth, the gums or the 
+  passed  passed  Vince's film head, as shipped (public/assets/men/vince-head.film.glb) every shape but the ones the mend names moves every point, showing and hidden, as the pair before mo
+  passed  passed  Vince's film head, as shipped (public/assets/men/vince-head.film.glb) at the laugh's still, no two triangles of the skin within 10 mm under the lower lip's line meet at o
+  passed  passed  Vince's film head, as shipped (public/assets/men/vince-head.film.glb) at the laugh's still, every stored normal of the skin within 10 mm under the lower lip's line stands
+  passed  passed  Vince's film head, as shipped (public/assets/men/vince-head.film.glb) the count has its eyes open: lower teeth pushed 6 mm down through the floor of the mouth are counted
+  passed  passed  Vince's film head, as shipped (public/assets/men/vince-head.film.glb) no point of the teeth or the tongue lies deeper than 0.2 mm in the flesh in any of his faces
+  passed  passed  Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) names its parts point by point, and carries every shape his faces use
+  passed  passed  Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) a head built by fit_head.py says where its blink shuts: extras.blinkShutAt is 1 for both eyes
+  passed  passed  Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) in the laugh with jawOpen at 0.50 no skin behind the lower lip stands over 0.5 mm over the lip's r
+  failed  failed  Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) the toothpick beside F2's in each of its four cells: its thickness and its length outside the lips
+  failed  failed  Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower 
+  failed  failed  Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth
+  failed  failed  Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its mid
+  failed  failed  Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) in his closed faces the toothpick comes out between the lips: both lips' showing skin within its r
+  passed  passed  Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) at the laugh's peak, from the front, the opening's height at 0.04 and at 0.076 of its width from h
+  passed  passed  Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) at the laugh's peak, from the seat, the opening's height at 0.04 and at 0.076 of its width from hi
+  passed  passed  Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) at rest none of the mouth's light parts shows between the lips: 0 cells of a tooth, the gums or th
+  passed  passed  Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) every shape but the ones the mend names moves every point, showing and hidden, as the pair before 
+  passed  passed  Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) at the laugh's still, no two triangles of the skin within 10 mm under the lower lip's line meet at
+  passed  passed  Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) at the laugh's still, every stored normal of the skin within 10 mm under the lower lip's line stan
+  passed  passed  Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) the count has its eyes open: lower teeth pushed 6 mm down through the floor of the mouth are count
+  passed  passed  Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) no point of the teeth or the tongue lies deeper than 0.2 mm in the flesh in any of his faces
+  passed  passed  Vince's film head after loading (public/assets/men/vince-head.film.glb): draws, triangles and which meshes cast the eyeballs' and the pick's meshes say castShadow false, 
+  passed  passed  Vince's film head after loading (public/assets/men/vince-head.film.glb): draws, triangles and which meshes cast a copy of a skin point moves with its point in every shape
+  passed  passed  Vince's film head after loading (public/assets/men/vince-head.film.glb): draws, triangles and which meshes cast no triangle of the head's draw covers over a thousandth of
+  passed  passed  Vince's rough head after loading (public/assets/men/vince-head.rough.glb): draws, triangles and which meshes cast the eyeballs' and the pick's meshes say castShadow false
+  passed  passed  Vince's rough head after loading (public/assets/men/vince-head.rough.glb): draws, triangles and which meshes cast the 40 front rows of the rough hairline hold 4 texels a 
+  passed  passed  Vince's rough head after loading (public/assets/men/vince-head.rough.glb): draws, triangles and which meshes cast a copy of a skin point moves with its point in every sha
+  passed  passed  Vince's rough head after loading (public/assets/men/vince-head.rough.glb): draws, triangles and which meshes cast no triangle of the head's draw covers over a thousandth 
+  passed  passed  Vince's rough head after loading (public/assets/men/vince-head.rough.glb): draws, triangles and which meshes cast the rough head's one material reads its roughness from a
+  passed  passed  Vince's rough head after loading (public/assets/men/vince-head.rough.glb): draws, triangles and which meshes cast a rough head built by fit_head.py carries a unit tangent
+  passed  passed  Vince's rough head after loading (public/assets/men/vince-head.rough.glb): draws, triangles and which meshes cast the rough file is 4 draws, 1 of them casting, and under 
+  passed  passed  Vince's film head, the eyeballs' stored normals (public/assets/men/vince-head.film.glb) every stored normal of a ball faces outward from its node's origin, and the only d
+  passed  passed  Vince's rough head, the eyeballs' stored normals (public/assets/men/vince-head.rough.glb) every stored normal of a ball faces outward from its node's origin, and the only
+  passed  passed  Vince's jaw over the engine's nights (seeds 2, 1987, 3) against the step lip_band seed 2: his greatest jawOpen stays under the weight at which the step is whole
+  passed  passed  Vince's jaw over the engine's nights (seeds 2, 1987, 3) against the step lip_band seed 1987: his greatest jawOpen stays under the weight at which the step is whole
+  passed  passed  Vince's jaw over the engine's nights (seeds 2, 1987, 3) against the step lip_band seed 3: his greatest jawOpen stays under the weight at which the step is whole

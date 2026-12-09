@@ -1,0 +1,27 @@
+sizes: 3142148 B and 3142148 B; the JSON parts the same; accessors 87 and 87; bufferViews 159 and 159
+accessors whose bytes differ: 1 of 87: ['mesh 3 `head` COLOR_0']
+bufferViews no accessor names (the pictures): 140, differing: 0
+the head's draw: 6240 rows; COLOR_0 is VEC4 of componentType 5121, normalized True; mouthInside: triangles 848, points 549, loopPoints 32
+rows whose COLOR_0 differs: 17; of them part 5: 17; of them the lip loop's copies (the last 32 rows): 0; of them outside the hollow's own rows: 0
+the hollow's rows: part 5 in all 75; own (not the last 32) 43; the lip loop's rows by part: {5: 32}
+rows of the hollow's own at the full value (255) in a channel (r, g or b): before 2, after 2; all part 5 rows: before 2, after 2
+the changed rows' colour, after / before: least 1.00, middle 2.00, greatest 2.25; rows of the hollow's own unchanged: 26
+  row 6168: (122, 22, 20) -> (251, 46, 42)
+  row 6169: (122, 22, 20) -> (251, 46, 42)
+  row 6182: (63, 10, 9) -> (129, 21, 19)
+  row 6183: (63, 10, 9) -> (129, 21, 19)
+  row 6193: (24, 6, 5) -> (40, 10, 9)
+  row 6194: (18, 4, 4) -> (37, 9, 8)
+  row 6195: (18, 4, 4) -> (37, 9, 8)
+  row 6196: (18, 4, 4) -> (37, 9, 8)
+  row 6197: (18, 4, 4) -> (37, 9, 8)
+  row 6198: (18, 4, 4) -> (37, 9, 8)
+  row 6199: (18, 4, 4) -> (37, 9, 8)
+  row 6200: (24, 6, 5) -> (40, 10, 9)
+  row 6201: (42, 10, 9) -> (43, 11, 9)
+  row 6202: (61, 15, 13) -> (62, 16, 13)
+  row 6205: (61, 15, 13) -> (62, 16, 13)
+  row 6206: (42, 10, 9) -> (43, 11, 9)
+  row 6207: (29, 7, 6) -> (43, 11, 9)
+(g2) the fit report: pieceTriangles 848, bandTriangles 46, byPart {'1': 230, '2': 230, '3': 120, '4': 152, '5': 116}; bytes 3142148; hollowShade {'top': 2.05, 'bottom': 3.6, 'fromMm': -146.0, 'toMm': -100.0, 'points': 43}; hollowSides {'fromMm': 26.0, 'toMm': 40.0, 'cap': [0.16, 0.04, 0.034], 'middleMm': -1.0, 'points': 43, 'pointsTouched': 30, 'pointsAtTheCap': 22, 'pointsBroughtDown': 24}
+draws (primitives) in the file: 4 and 4; materials 3 and 3
