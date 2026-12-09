@@ -1,0 +1,90 @@
+{
+ "trial": "h1",
+ "ruling": "B4840 (6), B4871 (4)",
+ "writtenBeforeTheFirstDraw": true,
+ "landed": false,
+ "named": false,
+ "line": "the shut line's flecks (both readers of sheet m343): at the page's closed smile the lips part along the middle and the upper teeth are drawn between them (8f2560c9d: film 145 px, rough 118 px; at rest 3 and 0)",
+ "what": "ONE trial: the lower lip's top at the smile's shapes. Position rows of the shapes mouthSmileLeft and mouthSmileRight alone are written, on rows of the head's skin (part 0) of the lower lip alone, whose rest x lies from -20 mm to 27 mm (full from -16 to 24, falling to nothing at -20 and at 27). No rest place, no rest normal, no paint coordinate, no texel, no normal on a shape; no new point, triangle or draw; nothing built in the mouth; the teeth and the mouth's inside are not touched. The slit's end (rest x 27 mm and over, picture right) is not touched.",
+ "kinds": {
+  "h1 rough": "over the standing rough 0ede6f9a (fitted 6d6ee6fb)",
+  "h1 film": "over the standing film ecafd11e (fitted 2da45963)"
+ },
+ "faces": {
+  "the closed smile": "pageSmileDonnie01cede1a (mouthSmile 0.74, cheekSquint 0.48)",
+  "the laugh": "laughPeakA62f",
+  "the carried hold": "laughHold_k60",
+  "rest": "no shape"
+ },
+ "drawer": "gl and, where a bar says so, ss; the camera at the seat, setCamera 26.3 unless a bar says 70; stills 1600x900",
+ "bars": [
+  {
+   "n": 1,
+   "bar": "at the closed smile, on gl and on ss, the px between the lips drawn by a part of the mouth left of x 845: at most 6 on each tier",
+   "read": "mouths_parts_px_between_the_lips.py over the trace 710,490 to 894,549",
+   "today": {
+    "film gl": 106,
+    "rough gl": 116,
+    "film ss": "UNKNOWN, read on the standing pair before the first draw",
+    "rough ss": "UNKNOWN, read on the standing pair before the first draw"
+   },
+   "atRestToday": {
+    "film gl": 3,
+    "rough gl": 0
+   }
+  },
+  {
+   "n": 2,
+   "bar": "the slit's end is not touched: 0 point rows with rest x of 27 mm or over differ from the base in any shape; the rough's four counts are not above the standing file's (the pale line's row at the carried hold 15, at the closed smile 45, the blot's shade at rest 10, at the smile 2); at the closed smile the mouth's px at or right of x 845 are not above today's",
+   "read": "points by glbio; the bar 3 and bar 5 readers of trial f1 with their boxes; mouths_parts_px_between_the_lips.py",
+   "today": {
+    "film gl mouth px at or right of 845": 39,
+    "rough gl": 2
+   }
+  },
+  {
+   "n": 3,
+   "bar": "0 point rows' rest places differ from the base's; 0 rows of any shape but mouthSmileLeft and mouthSmileRight differ; every row that differs is a row of the head's skin (part 0) under the shut line",
+   "read": "points by glbio on the raw files"
+  },
+  {
+   "n": 4,
+   "bar": "at the laugh the lower lip's top band over its deeper box is not farther from the copy's 1.180 than today's by more than 0.010: film from 1.092 to 1.268, rough from 1.137 to 1.223",
+   "read": "lower_lip_lum_by_y.py, cut 642,443,962,661",
+   "today": {
+    "film": 1.102,
+    "rough": 1.147
+   },
+   "copy": 1.18
+  },
+  {
+   "n": 5,
+   "bar": "at the carried hold the lower lip's edge steps of 2 px or more are not above today's: film 5, rough 2",
+   "read": "dark_over_lit_edge_by_part.py, box 830,546,874,574",
+   "today": {
+    "film": 5,
+    "rough": 2
+   }
+  },
+  {
+   "n": 6,
+   "bar": "no new mark at the closed smile left of the slit's end: in the box 712,525 to 845,549 the thin pale line px on the head's skin (20 Lum or more over both neighbours across) are not above today's on either tier",
+   "read": "thin_pale_line_px_by_part.py --over 20",
+   "today": "UNKNOWN, read on the standing pair before the first draw"
+  },
+  {
+   "n": 7,
+   "bar": "the files' bars stand: rough at most 14,000 triangles, 4 draws, 8,000 points; film at most 30,000 points, 10,000,000 B, 7 draws"
+  },
+  {
+   "n": 8,
+   "bar": "the whole gate on the trial pair before any sheet: no row that passes on the standing pair is red"
+  }
+ ],
+ "notBars": [
+  "the lip's level of light (the light's, B4789 (4))",
+  "the upper lip's dark border (HIS PAINT, B4605, B4613)",
+  "the normal picture's part of the line px in the old box (56bda94ed): nothing is changed there (B4600)"
+ ],
+ "sheet": "if all bars are met: one sheet through the clerk by an even lot (B4714, B4871 (2)), the standing pair against h1, the closed smile and the laugh, from the seat at 1x and at 3x, with one null row; key to the lead alone. Nothing lands before two readers and the lead's word. If a bar is not met: NOT MET by name with the numbers; no second kind without the lead's word."
+}
