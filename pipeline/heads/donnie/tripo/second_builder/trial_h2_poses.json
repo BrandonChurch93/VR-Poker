@@ -1,0 +1,10 @@
+{
+ "rest": {},
+ "laughPeakA62f": {"jawOpen":0.6,"mouthSmileLeft":1,"mouthSmileRight":1,"cheekSquintLeft":0.75,"cheekSquintRight":0.75,"mouthLowerDownLeft":1,"mouthLowerDownRight":1,"mouthUpperUpLeft":0.25,"mouthUpperUpRight":0.25,"browOuterUpLeft":0.34,"browOuterUpRight":0.38,"browInnerUp":0.36},
+ "closedSmile": {"mouthSmileLeft":0.74,"mouthSmileRight":0.74,"cheekSquintLeft":0.48,"cheekSquintRight":0.48},
+ "jawOpen06Alone": {"jawOpen":0.6},
+ "widestSpeech": {"viseme_aa":1,"jawOpen":0.749},
+ "spokenFrameA679f171": {"eyeWideLeft":0.251,"eyeWideRight":0.251,"mouthFrownLeft":0.302,"mouthFrownRight":0.302,"browInnerUp":0.8353,"browOuterUpLeft":0.2588,"browOuterUpRight":0.2588,"viseme_aa":1},
+ "mouthSmileBothAlone": {"mouthSmileLeft":1,"mouthSmileRight":1},
+ "mouthLowerDownBothAlone": {"mouthLowerDownLeft":1,"mouthLowerDownRight":1}
+}
