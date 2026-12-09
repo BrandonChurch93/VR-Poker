@@ -1,0 +1,113 @@
+THE FILES OF tests/men (men.* and scene.men.*, 77 test files) ON THE SCRATCH MERGE fc23c30843ef760924d986ce9301de1c05a9bcfe (8f93f9a1 x Z94 963c2c052da1996f8885eb55832a4120b3353fe1), each file alone, clean tree. A count, not a proof.
+Made 2026-12-09 15:32:28 Mountain Time by men_glass_holds_builder. No timeout lengthened, no bar moved, no pin retaken.
+
+RUN A (before the naming), 10 of the men's files and the three whole-night files:
+start 13:30:19 HEAD b9d50bf992a8d551cec276990bd0bb8a26878a31 branch agent/men-glass-holds-farlooks status lines 0 free 2246 MB pid 27462
+now HEAD fc23c30843ef760924d986ce9301de1c05a9bcfe status lines 0
+tsc | exit 0 | lines 0 | 5 s
+men.reachjoins | Tests  2 passed (2) | 31 s | free 2191 -> 2191 MB
+scene.men.holds | Tests  15 passed (15) | 10 s | free 2191 -> 2191 MB
+men.headcost | Tests  4 passed | 2 expected fail (6) | 22 s | free 2191 -> 2191 MB
+table.dealjoin | Tests  5 passed (5) | 85 s | free 2191 -> 2191 MB
+shop.economy-stress | Tests  12 passed (12) | 91 s | free 2191 -> 2191 MB
+hands.playthrough | Tests  6 passed (6) | 72 s | free 2191 -> 2191 MB
+men.outsidesip | Tests  2 passed (2) | 129 s | free 2191 -> 2191 MB
+men.sip | Tests  5 passed (5) | 250 s | free 2191 -> 2191 MB
+men.siprelease | Tests  10 passed (10) | 201 s | free 2191 -> 2191 MB
+men.headturn | Tests  2 passed (2) | 220 s | free 2191 -> 2191 MB
+men.pacejoin | Tests  3 passed (3) | 66 s | free 2191 -> 2191 MB
+men.joinread | Tests  3 passed (3) | 447 s | free 2191 -> 2191 MB
+men.moneyhand | Tests  15 passed (15) | 485 s | free 2191 -> 2191 MB
+END 14:05:36 HEAD 5b25f05531b308b4099f26964857a783298ea306 branch trial/donnie-headfall status lines 0 free 2235 MB
+
+RUN B (after the naming), the other 67:
+start 14:06:58 HEAD b9d50bf992a8d551cec276990bd0bb8a26878a31 branch agent/men-glass-holds-farlooks status lines 0 free 2245 MB pid 6374
+now HEAD fc23c30843ef760924d986ce9301de1c05a9bcfe status lines 0
+tsc | exit 0 | lines 0 | 5 s
+men.actlaugh | Tests  2 passed (2) | 75 s | free 2191 -> 2191 MB
+men.asked | Tests  2 passed (2) | 4 s | free 2191 -> 2191 MB
+men.beforeshead | Tests  1 passed (1) | 6 s | free 2191 -> 2191 MB
+men.breathact | Tests  6 passed (6) | 79 s | free 2191 -> 2191 MB
+men.breathcorners | Tests  4 passed (4) | 11 s | free 2191 -> 2191 MB
+men.breathrow | Tests  1 passed (1) | 8 s | free 2191 -> 2191 MB
+men.clips | Tests  3 passed (3) | 19 s | free 2191 -> 2191 MB
+men.collarband | Tests  5 passed (5) | 3 s | free 2191 -> 2191 MB
+men.collargap | Tests  2 passed (2) | 3 s | free 2191 -> 2191 MB
+men.cutclock | Tests  8 passed | 1 expected fail (9) | 87 s | free 2191 -> 2191 MB
+men.cuts | Tests  5 passed (5) | 190 s | free 2191 -> 2191 MB
+men.emptyhold | Tests  71 passed | 2 expected fail (73) | 286 s | free 2191 -> 2191 MB
+men.facereads | Tests  5 passed | 5 expected fail (10) | 45 s | free 2191 -> 2191 MB
+men.farwrists | Tests  4 passed (4) | 2 s | free 2191 -> 2191 MB
+men.fold | Tests  4 passed (4) | 3 s | free 2191 -> 2191 MB
+men.headdrawn | Tests  11 passed | 3 expected fail (14) | 994 s | free 2191 -> 2191 MB
+men.idle | Tests  2 passed (2) | 25 s | free 2191 -> 2191 MB
+men.keptin | Tests  3 passed (3) | 2 s | free 2191 -> 2191 MB
+men.laughbeats-draw | Tests  1 passed (1) | 7 s | free 2191 -> 2191 MB
+men.laughbeats | Tests  3 passed (3) | 7 s | free 2191 -> 2191 MB
+men.laughbuild | Tests  30 passed (30) | 147 s | free 2191 -> 2191 MB
+men.laughcount | Tests  25 passed (25) | 94 s | free 2191 -> 2191 MB
+men.laughover | Tests  9 passed (9) | 14 s | free 2191 -> 2191 MB
+men.laughsaid | Tests  12 passed (12) | 72 s | free 2191 -> 2191 MB
+men.laughstop-headstep | Tests  1 passed (1) | 8 s | free 2191 -> 2191 MB
+men.lean | Tests  5 passed (5) | 4 s | free 2191 -> 2191 MB
+men.limit | Tests  6 passed (6) | 2 s | free 2191 -> 2191 MB
+men.linewait | Tests  2 passed (2) | 86 s | free 2191 -> 2191 MB
+men.lipsplace | Tests  6 passed (6) | 4 s | free 2191 -> 2191 MB
+men.lookbound | Tests  8 passed (8) | 7 s | free 2191 -> 2191 MB
+men.lookhold | Tests  4 passed (4) | 4 s | free 2191 -> 2191 MB
+men.lookstand | Tests  3 passed (3) | 98 s | free 2191 -> 2191 MB
+men.mix | Tests  4 passed (4) | 2 s | free 2191 -> 2191 MB
+men.moneyfar | Tests  29 passed | 4 expected fail (33) | 85 s | free 2191 -> 2191 MB
+men.neckseen | Tests  2 passed (2) | 8 s | free 2191 -> 2191 MB
+men.pacebefore | Tests  21 passed (21) | 277 s | free 2191 -> 2191 MB
+men.pacedmix | Tests  11 passed (11) | 12 s | free 2191 -> 2191 MB
+men.pacestep | Tests  2 failed | 12 passed | 7 expected fail (21) | 13 s | free 2191 -> 2191 MB
+men.reach-aftertopup | Tests  2 passed (2) | 6 s | free 2191 -> 2191 MB
+men.reach | Tests  10 passed (10) | 341 s | free 2191 -> 2191 MB
+men.reachlook | Tests  2 passed (2) | 17 s | free 2191 -> 2191 MB
+men.rest | Tests  5 passed (5) | 10 s | free 2191 -> 2191 MB
+men.restglass | Tests  2 passed (2) | 4 s | free 2191 -> 2191 MB
+men.resthands | Tests  4 passed (4) | 2 s | free 2191 -> 2191 MB
+men.rowact | Tests  2 passed (2) | 5 s | free 2191 -> 2191 MB
+men.rowlook | Tests  11 passed (11) | 11 s | free 2191 -> 2191 MB
+men.rowseconds | Tests  6 passed (6) | 17 s | free 2191 -> 2191 MB
+men.rowswhole | Tests  3 passed (3) | 162 s | free 2191 -> 2191 MB
+men.salglassbetween | Tests  3 passed (3) | 411 s | free 2191 -> 2191 MB
+men.salholdstands | Tests  3 passed (3) | 332 s | free 2191 -> 2191 MB
+men.seconds | Tests  2 passed (2) | 9 s | free 2191 -> 2191 MB
+men.secondturn | Tests  6 passed (6) | 89 s | free 2191 -> 2191 MB
+men.sipaim | Tests  8 passed (8) | 3 s | free 2191 -> 2191 MB
+men.sipcut | Tests  1 passed (1) | 11 s | free 2191 -> 2191 MB
+men.sipcuthome | Tests  5 passed (5) | 16 s | free 2191 -> 2191 MB
+men.sipcuts | Tests  41 passed | 1 expected fail (42) | 272 s | free 2191 -> 2191 MB
+men.sipease | Tests  10 passed (10) | 2 s | free 2191 -> 2191 MB
+men.sipfan | Tests  4 passed (4) | 3 s | free 2191 -> 2191 MB
+men.sipway | Tests  4 passed (4) | 4 s | free 2191 -> 2191 MB
+men.squeeze | Tests  3 passed (3) | 1 s | free 2191 -> 2191 MB
+men.startcost | Tests  5 passed (5) | 40 s | free 2191 -> 2191 MB
+men.tells | Tests  3 passed (3) | 6 s | free 2191 -> 2191 MB
+men.walk | Tests  5 passed (5) | 52 s | free 2191 -> 2190 MB
+men.wayin | Tests  2 passed (2) | 12 s | free 2190 -> 2190 MB
+men.wrists60 | Tests  6 passed (6) | 402 s | free 2190 -> 2190 MB
+men.wriststeps | Tests  6 passed (6) | 3 s | free 2190 -> 2190 MB
+scene.men.heads | Tests  12 passed (12) | 5 s | free 2190 -> 2190 MB
+END 15:31:08 HEAD 5b25f05531b308b4099f26964857a783298ea306 branch trial/donnie-headfall status lines 0 free 2235 MB
+
+THE ONE RED FILE, tests/men.pacestep, on the merge:
+     × Vince, cutting sip.1: the read is made, and its count is the one the row below says (64 of 549 drawn steps of the count) 1591ms
+     × Vince, cutting sip.2: the read is made, and its count is the one the row below says (63 of 550 drawn steps of the count) 1289ms
+AssertionError: expected '79 of 549' to be '64 of 549' // Object.is equality
+AssertionError: expected '78 of 550' to be '63 of 550' // Object.is equality
+
+THE SAME FILE ON CLEAN Z94 963c2c05 ALONE (read once, after run B):
+start 15:31:20 HEAD 5b25f05531b308b4099f26964857a783298ea306 branch trial/donnie-headfall status lines 0 free 2235 MB pid 2863
+now HEAD 963c2c052da1996f8885eb55832a4120b3353fe1 status lines 0
+tsc | exit 0 | lines 0 | 5 s
+men.pacestep | Tests  2 failed | 12 passed | 7 expected fail (21) | 12 s | free 2190 -> 2190 MB
+END 15:31:40 HEAD 5b25f05531b308b4099f26964857a783298ea306 branch trial/donnie-headfall status lines 0 free 2235 MB
+     × Vince, cutting sip.1: the read is made, and its count is the one the row below says (64 of 549 drawn steps of the count) 1384ms
+     × Vince, cutting sip.2: the read is made, and its count is the one the row below says (63 of 550 drawn steps of the count) 1314ms
+AssertionError: expected '79 of 549' to be '64 of 549' // Object.is equality
+AssertionError: expected '78 of 550' to be '63 of 550' // Object.is equality
+
+Read: the two rows and their two counts are the same on Z94 alone and on the merge (79 of 549 where the row says 64 of 549; 78 of 550 where the row says 63 of 550).
