@@ -1,0 +1,83 @@
+{
+ "by": "pipeline/mouth/carry_piece.py",
+ "over": {
+  "sha256": "785e70658e24fb9282fb840a733567675e54112c4c642151992f0ec44ae1c053",
+  "bytes": 8458088
+ },
+ "pieceFrom": {
+  "sha256": "271177acf2e8ac75d9b500a5e56ee224e69772bb3cd82cf073f8d573f105babb",
+  "bytes": 8458108
+ },
+ "node": "head",
+ "rows": 24524,
+ "pieceRows": 2369,
+ "pieceRowsByPart": {
+  "1": 804,
+  "2": 804,
+  "3": 122,
+  "4": 324,
+  "5": 315
+ },
+ "triangles": 43171,
+ "pieceRowsChanged": {
+  "POSITION": 36,
+  "NORMAL": 6,
+  "shapes": {
+   "eyeSquintLeft": 5,
+   "eyeSquintRight": 5,
+   "jawForward": 110,
+   "jawLeft": 116,
+   "jawRight": 117,
+   "jawOpen": 1420,
+   "mouthClose": 110,
+   "mouthFunnel": 114,
+   "mouthPucker": 116,
+   "mouthLeft": 120,
+   "mouthRight": 118,
+   "mouthSmileLeft": 125,
+   "mouthSmileRight": 111,
+   "mouthFrownLeft": 81,
+   "mouthFrownRight": 81,
+   "mouthDimpleLeft": 90,
+   "mouthDimpleRight": 79,
+   "mouthStretchLeft": 98,
+   "mouthStretchRight": 99,
+   "mouthRollLower": 106,
+   "mouthRollUpper": 108,
+   "mouthShrugLower": 100,
+   "mouthShrugUpper": 72,
+   "mouthPressLeft": 71,
+   "mouthPressRight": 69,
+   "mouthLowerDownLeft": 62,
+   "mouthLowerDownRight": 61,
+   "mouthUpperUpLeft": 89,
+   "mouthUpperUpRight": 90,
+   "cheekPuff": 114,
+   "cheekSquintLeft": 64,
+   "cheekSquintRight": 58,
+   "noseSneerLeft": 100,
+   "noseSneerRight": 107,
+   "tongueOut": 108,
+   "viseme_PP": 1289,
+   "viseme_FF": 290,
+   "viseme_TH": 1269,
+   "viseme_DD": 1271,
+   "viseme_kk": 1266,
+   "viseme_CH": 1272,
+   "viseme_SS": 1285,
+   "viseme_nn": 1249,
+   "viseme_RR": 1271,
+   "viseme_aa": 1279,
+   "viseme_E": 1281,
+   "viseme_I": 1283,
+   "viseme_O": 1272,
+   "viseme_U": 1271,
+   "vince_toothpickBite": 87
+  },
+  "rowsWithAnyChange": 1597
+ },
+ "out": {
+  "sha256": "e681627ed0d4d95338029a9ed25d5806f680ead9118d04fcf75f48f8d05654dd",
+  "bytes": 8458108
+ }
+}

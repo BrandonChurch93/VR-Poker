@@ -1,0 +1,8 @@
+vt90Rp/vince_film_seat6_laugh.parts.png: lower row px 2670; joined pieces 1: 2670 px x 402..556 y 668..697
+   gums px 0
+vt90Rp/vince_film_seat_laugh.parts.png: lower row px 631; joined pieces 2: 342 px x 510..547 y 605..618; 289 px x 471..508 y 604..616
+   gums px 0
+vt90L/vince_film_seat6_laugh.parts.png: lower row px 2670; joined pieces 1: 2670 px x 402..556 y 668..697
+   gums px 0
+vt90L/vince_film_seat_laugh.parts.png: lower row px 631; joined pieces 2: 342 px x 510..547 y 605..618; 289 px x 471..508 y 604..616
+   gums px 0

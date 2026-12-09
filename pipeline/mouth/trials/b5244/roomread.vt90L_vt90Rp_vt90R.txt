@@ -1,0 +1,6 @@
+faces read 78; hard points in the flesh, face by face: VT90L / VT90Rp / VT90R
+  face laugh: 2 {'1': 2} / 2 {'1': 2} / 2 {'1': 2}
+faces with none in any file: 77
+VT90Rp: faces with more than VT90L: 0; sum 2 against 2
+VT90R: faces with more than VT90L: 0; sum 2 against 2
+{"VT90L": {"face laugh": 2}, "VT90Rp": {"face laugh": 2}, "VT90R": {"face laugh": 2}}

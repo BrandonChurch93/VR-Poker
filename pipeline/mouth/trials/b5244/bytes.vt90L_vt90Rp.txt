@@ -1,0 +1,2 @@
+made file against VT90L's film file: 8458108 B and 8458108 B; bytes that differ 79, first at 8667, last at 4120401
+made file against the refit's film file: 8458108 B and 8458088 B (sizes differ by 20 B: the shapes are stored sparse, and the piece's rows with a step differ in number)

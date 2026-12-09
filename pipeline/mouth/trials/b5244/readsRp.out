@@ -1,0 +1,50 @@
+load 0.32 mem 6144 MB; root 417 MB; /dev/shm 3381 MB
+== controls: a file's piece carried into itself
+the refit into itself: byte for byte the refit's file
+VT90L into itself: byte for byte VT90L's file
+== the made file
+{"rows": 24524, "pieceRows": 2369, "pieceRowsChanged": {"POSITION": 36, "NORMAL": 6, "shapes": {"eyeSquintLeft": 5, "eyeSquintRight": 5, "jawForward": 110, "jaw
+sha256 e681627ed0d4d95338029a9ed25d5806f680ead9118d04fcf75f48f8d05654dd blob fe4297a9 8458108 B /dev/shm/mi/v79/VT90Rp/vince-head.film.glb
+sha256 ad91a0d7e99d875f7379938c4981c598e092433d44a2c48cfe1772d5a2ce6e7e blob 7ed77f3c 3142148 B /dev/shm/mi/v79/VT90Rp/vince-head.rough.glb
+sha256 271177acf2e8ac75d9b500a5e56ee224e69772bb3cd82cf073f8d573f105babb blob 540fbfa3 8458108 B /dev/shm/mi/v79/ctl/VT90L.film.glb
+sha256 785e70658e24fb9282fb840a733567675e54112c4c642151992f0ec44ae1c053 blob 1cc48a3a 8458088 B /dev/shm/mi/v79/VT90R79/vince-head.film.glb
+sha256 ad91a0d7e99d875f7379938c4981c598e092433d44a2c48cfe1772d5a2ce6e7e blob 7ed77f3c 3142148 B /tmp/vinB/VT90L/vince-head.rough.glb
+== (b) lips27 against ce2108cb
+skin rows of the fitted file over 0.01 mm from every point of the unfitted file at rest: 0
+== (F1) (F2) refitrows against VT90L
+fitted: rows 24524 (piece 2369), triangles 43171 the same True, _PART the same True, piece rows whose COLOR_0 differs 0
+rows that move 27: of the piece 0, of the skin 27 (27 at rest, greatest 0.0 mm; of them standing at a moved row of the unfitted head 27); shapes whose delta differs (rows, greatest mm): {'jawOpen': [27, 0.0001]}
+other attributes, rows that differ: {'NORMAL': 0, 'TEXCOORD_0': 0, 'COLOR_0': 0, '_PART': 0}
+unfitted heads: rows 28273, rows that move 29 by part {'0': 29} (29 at rest, greatest 0.3617 mm); shapes whose delta differs: {'jawOpen': [29, 0.7234]}
+{"rows": 24524, "pieceRows": 2369, "triangles": 43171, "trianglesTheSame": true, "partTheSame": true, "pieceRowsWhoseColorDiffers": 0, "rowsThatMove": 27, "pieceRowsThatMove": 0, "skinRowsThatMove": 27, "skinRowsThatMoveByPart": {"0": 27}, "greatestRestMoveMm": 0.0, "skinRowsMovedAtRest": 27, "shapesWhoseDeltaDiffers": {"jawOpen": [27, 0.0001]}, "skinRowsThatMoveStandingAtAMovedRowOfTheUnfittedHead": 27, "attributesThatDifferRows": {"NORMAL": 0, "TEXCOORD_0": 0, "COLOR_0": 0, "_PART": 0}, "unfitted": {"rows": 28273, "rowsThatMove": 29, "byPart": {"0": 29}, "greatestRestMoveMm": 0.3617, "movedAtRest": 29, "shapesWhoseDeltaDiffers": {"jawOpen": [29, 0.7234]}}}
+== refitmoves against VT90L
+rest: rows that differ 27 by part {0: 27}, greatest 0.0000 mm
+jawOpen: rows 27 by part {0: 27}; over 0.001 mm 0, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0001 mm
+== refitrows against the refit (what the carry changed)
+fitted: rows 24524 (piece 2369), triangles 43171 the same True, _PART the same True, piece rows whose COLOR_0 differs 0
+rows that move 1595: of the piece 1595, of the skin 0 (0 at rest, greatest 0.0012 mm; of them standing at a moved row of the unfitted head 0); shapes whose delta differs (rows, greatest mm): {'eyeSquintLeft': [5, 0.0002], 'eyeSquintRight': [5, 0.0002], 'jawForward': [110, 0.0005], 'jawLeft': [116, 0.0008], 'jawRight': [117, 0.0006], 'jawOpen': [1420, 1.0], 'mouthClose': [110, 0.0027], 'mouthFunnel': [114, 0.0037], 'mouthPucker': [116, 0.0033], 'mouthLeft': [120, 0.0024], 'mouthRight': [118, 0.0013], 'mouthSmileLeft': [125, 1.0775], 'mouthSmileRight': [111, 0.0032], 'mouthFrownLeft': [81, 0.0005], 'mouthFrownRight': [81, 0.0006], 'mouthDimpleLeft': [90, 0.0011], 'mouthDimpleRight': [79, 0.06], 'mouthStretchLeft': [98, 0.001], 'mouthStretchRight': [99, 0.0029], 'mouthRollLower': [106, 0.0039], 'mouthRollUpper': [108, 0.0034], 'mouthShrugLower': [100, 0.0013], 'mouthShrugUpper': [72, 0.0006], 'mouthPressLeft': [71, 0.0004], 'mouthPressRight': [69, 0.0007], 'mouthLowerDownLeft': [62, 0.0047], 'mouthLowerDownRight': [61, 0.0024], 'mouthUpperUpLeft': [89, 0.0013], 'mout== (F3) normrows against VT90L
+rows 24524; rows that move 27; rows whose NORMAL differs 0: 0 move, 0 do not move and share a triangle with a row that moves, 0 do neither; greatest turn {'move': 0.0, 'share': 0.0, 'neither': 0.0} degrees
+{"rows": 24524, "rowsThatMove": 27, "normalDiffers": 0, "ofThemMove": 0, "ofThemShareATriangleWithAMovedRow": 0, "ofThemNeither": 0, "neitherRows": [], "greatestTurnDeg": {"move": 0.0, "share": 0.0, "neither": 0.0}, "movedRowsWhoseNormalIsTheSame": 27}
+== (F5) roomworse: the fit's report (the carry writes none of the room)
+roomMade: faces 27; fields worse than the refit's: 2
+  WORSE face laugh/farthestMm: 1.1 -> 1.35
+  WORSE face laugh/gumFarthestMm: 1.1 -> 1.35
+fields that differ and are not worse: 6
+  face jawOpen1/points: 14 -> 13
+  face jawOpen1/gumPoints: 14 -> 13
+  mouthSmile both/points: 5 -> 4
+  mouthSmile both/farthestMm: 1.6 -> 1.35
+  mouthSmile both/gumFarthestMm: 1.6 -> 1.35
+  mouthSmile both/gumPoints: 5 -> 4
+== (F5m) roomread
+faces read 78; hard points in the flesh, face by face: VT90L / VT90Rp / VT90R
+  face laugh: 2 {'1': 2} / 2 {'1': 2} / 2 {'1': 2}
+faces with none in any file: 77
+VT90Rp: faces with more than VT90L: 0; sum 2 against 2
+VT90R: faces with more than VT90L: 0; sum 2 against 2
+{"VT90L": {"face laugh": 2}, "VT90Rp": {"face laugh": 2}, "VT90R": {"face laugh": 2}}
+== triangles
+/dev/shm/mi/v79/ctl/VT90L.film.glb: head's draw primitives 1, triangles 43171, with a row of the piece 15776, mouthInside extras 4234, meshes 4, nodes 6
+/dev/shm/mi/v79/VT90Rp/vince-head.film.glb: head's draw primitives 1, triangles 43171, with a row of the piece 15776, mouthInside extras 4234, meshes 4, nodes 6
+/dev/shm/mi/v79/VT90R79/vince-head.film.glb: head's draw primitives 1, triangles 43171, with a row of the piece 15776, mouthInside extras 4234, meshes 4, nodes 6
+after: root 417 MB; /dev/shm 3381 MB

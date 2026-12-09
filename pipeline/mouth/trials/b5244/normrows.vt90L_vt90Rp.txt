@@ -1,0 +1,2 @@
+rows 24524; rows that move 27; rows whose NORMAL differs 0: 0 move, 0 do not move and share a triangle with a row that moves, 0 do neither; greatest turn {'move': 0.0, 'share': 0.0, 'neither': 0.0} degrees
+{"rows": 24524, "rowsThatMove": 27, "normalDiffers": 0, "ofThemMove": 0, "ofThemShareATriangleWithAMovedRow": 0, "ofThemNeither": 0, "neitherRows": [], "greatestTurnDeg": {"move": 0.0, "share": 0.0, "neither": 0.0}, "movedRowsWhoseNormalIsTheSame": 27}

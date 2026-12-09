@@ -1,0 +1,4 @@
+guard load 0.81 mem 6158 root 417 shm 3381 19:08:32; HEAD d3a519d4ece0ea66d0c7b7016f72f82fbd3cad6b
+jr79.VT90Rp film fe4297a9 rough b8de1b3f shape_pins.json 96fd21dc points b8fcc31c test file 6a8fed3c head.ts c577502a
+jr79.VT90Rp exit 1 wall 47 s 19:09:19
+back: film ce2108cb; git status --short prints 0 lines; root 417 MB shm 3380 MB

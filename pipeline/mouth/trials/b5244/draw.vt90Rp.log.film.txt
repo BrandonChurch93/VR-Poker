@@ -1,0 +1,8 @@
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+captions: false
+parts: 3 mesh(es) painted
+/dev/shm/mi/v79/stills/vt90Rp/vince_film_seat6_laugh.png
+parts: 3 mesh(es) painted
+/dev/shm/mi/v79/stills/vt90Rp/vince_film_seat_laugh.png

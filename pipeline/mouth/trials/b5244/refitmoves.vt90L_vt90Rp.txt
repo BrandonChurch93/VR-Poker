@@ -1,0 +1,2 @@
+rest: rows that differ 27 by part {0: 27}, greatest 0.0000 mm
+jawOpen: rows 27 by part {0: 27}; over 0.001 mm 0, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0001 mm

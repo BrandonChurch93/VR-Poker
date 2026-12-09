@@ -1,0 +1,23 @@
+vt90Rp_film_seat6: step 5.0 px at column 437, joint's step 5.0 px at column 437, row 2670 px, W 491
+vt90Rp_film_seat: step 2.0 px at column 489, joint's step 2.0 px at column 489, row 631 px, W 244
+vt90L_film_seat6: step 5.0 px at column 437, joint's step 5.0 px at column 437, row 2670 px, W 491
+vt90L_film_seat: step 2.0 px at column 489, joint's step 2.0 px at column 489, row 631 px, W 244
+vt90Rp/vince_film_seat6_laugh.parts.png: lower row px 2670; joined pieces 1: 2670 px x 402..556 y 668..697
+   gums px 0
+vt90Rp/vince_film_seat_laugh.parts.png: lower row px 631; joined pieces 2: 342 px x 510..547 y 605..618; 289 px x 471..508 y 604..616
+   gums px 0
+vt90L/vince_film_seat6_laugh.parts.png: lower row px 2670; joined pieces 1: 2670 px x 402..556 y 668..697
+   gums px 0
+vt90L/vince_film_seat_laugh.parts.png: lower row px 631; joined pieces 2: 342 px x 510..547 y 605..618; 289 px x 471..508 y 604..616
+   gums px 0
+vince_film_seat6_laugh: px differing at all 0 (none); inside the box x 546..605, y 657..709: 0; (N2) outside: 0
+vince_film_seat6_laugh.parts: px differing at all 0 (none); inside the box x 546..605, y 657..709: 0; (N2) outside: 0
+vince_film_seat_laugh: px differing at all 0 (none); inside the box x 533..580, y 589..632: 0; (N2) outside: 0
+vince_film_seat_laugh.parts: px differing at all 0 (none); inside the box x 533..580, y 589..632: 0; (N2) outside: 0
+vince_film_seat6_laugh: px that differ 0
+vince_film_seat_laugh: px that differ 0
+beside, against the refit's stills of 11:09 AM:
+vince_film_seat6_laugh: px differing at all 3118 (x 228..714, y 541..698, greatest step 9); inside the box x 546..605, y 657..709: 255; (N2) outside: 2863
+vince_film_seat6_laugh.parts: px differing at all 31 (x 408..560, y 644..682, greatest step 24); inside the box x 546..605, y 657..709: 2; (N2) outside: 29
+vince_film_seat_laugh: px differing at all 753 (x 385..627, y 542..619, greatest step 12); inside the box x 533..580, y 589..632: 151; (N2) outside: 602
+vince_film_seat_laugh.parts: px differing at all 3 (x 471..505, y 604..610, greatest step 8); inside the box x 533..580, y 589..632: 0; (N2) outside: 3

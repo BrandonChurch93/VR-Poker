@@ -41,3 +41,51 @@ SLIP, small, in /dev/shm alone: a listing of the scratch clone with sizes (git l
 read of the gate stopped at the import (0 rows); the set was mended (the two files of audio/ in) and the gate run again; the numbers above are the second run's.
 
 Bars for the ONE trial on the worst of the four: `BARS_l.md`, pushed with this file before any build.
+
+## The ONE trial VT90Rp ("the piece carried"), 12:03 to 12:16 PM MT, Dec 9 (clock read). Nothing laid, nothing named
+
+Bars: `BARS_l.md`, pushed at 9ad559a7 before any file of the trial existed. All of it in /dev/shm; root read 417 MB before and 417 MB after.
+
+THE MAKING (`../../carry_piece.py`, `readsRp.sh`, `readsRp.out`, `vince.film.carry.json`). The refit's film file (sha256 785e7065…, blob 1cc48a3a,
+8,458,088 B) with POSITION, NORMAL and every shape's place delta of the piece's 2,369 rows (_PART 1 to 5) taken row for row from VT90L's film file (sha256
+271177acf2e8ac75…, blob 540fbfa3). The tool stops unless the rows, _PART, the triangles, the piece's COLOR_0 and uv and the shapes' names are the same.
+Rows of the piece it changed: 1,597 (POSITION 36, NORMAL 6, a shape's delta in 50 shapes). Made file: sha256
+e681627ed0d4d95338029a9ed25d5806f680ead9118d04fcf75f48f8d05654dd, blob fe4297a9, 8,458,108 B; made twice, the same bytes both times. Controls: the
+refit's piece carried into the refit gives the refit's file byte for byte; VT90L's into VT90L gives VT90L's file byte for byte.
+
+WHAT THE MADE FILE IS, MEASURED (`bytes.vt90L_vt90Rp.txt`, `refitrows.vt90L_vt90Rp.txt`): against VT90L's film file it is as long (8,458,108 B) and
+differs in 79 bytes. Row for row: 27 rows of the skin, by 0.00004 mm at rest and 0.0001 mm in jawOpen, in no other shape; no row of the piece; no NORMAL,
+uv, COLOR_0 or _PART. The 27 are the rows the head's builder moved (all 27 stand at a moved row of his unfitted head).
+
+| bar | MEASURED | |
+|---|---|---|
+| (a) line 1018's row, film, d3a519d4's tree with the made file in the film file's place (`gateRp.sh`, `gateRp.out`, `rowsRp.txt`) | green: 0 | MET |
+| (a) beside: the whole file | 47 rows, 36 green, 11 red; as laid 36 / 11; the same 11 by name, each red row's whole message the same as laid; green as laid and red with the made file: 0 | MET |
+| (b) skin rows over 0.01 mm from every point of ce2108cb at rest (`lips27.vt90Rp.json`) | 0 | MET |
+| (F1) piece's rows: COLOR_0, _PART, triangles the same; as many rows | 0 differ; 24,524 rows, 2,369 of the piece, 43,171 triangles | MET, by the making |
+| (F2) rows of the piece that move against VT90L's | 0 (the refit: 1,595). Skin: 27 rows, 0.00004 mm at rest, 0.0001 mm in jawOpen (`refitmoves.vt90L_vt90Rp.txt`) | MET, by the making |
+| (F3) NORMAL differs on a row that neither moves nor shares a triangle with one that moves (`normrows.vt90L_vt90Rp.txt`) | 0; NORMAL differs on 0 rows | MET, by the making |
+| (F4) rough file VT90L's byte for byte | sha256 ad91a0d7e99d…, blob 7ed77f3c, 3,142,148 B: VT90L's file, not made again | MET |
+| (F5) the fit's report against VT90L's: no field under roomMade worse (`roomworse.vt90L_vt90Rp.txt`) | **2 worse** (face laugh farthestMm and gumFarthestMm 1.1 -> 1.35): the refit's report; the carry writes none | **NOT MET**, as said before the build |
+| (F5m) NEW: hard points in the flesh, 78 faces, no face more than VT90L's (`roomread.py`, `roomread.vt90L_vt90Rp_vt90R.txt`) | faces with more: 0. face laugh 2 (upper row) in VT90L's, the made file and the refit alike; the other 77 faces 0 in all three | MET |
+| (E1) 13.3 degrees: lower row's top's greatest step no greater than the joint's (`lowertop.vt90Rp.json`) | 5 px, joint 5 px | MET |
+| (E2) 26.3 degrees: step 2 px or less and no greater than the joint's | 2 px, joint 2 px | MET |
+| (E3) lower row's paint past the joined row (`endpieces.vt90Rp.laugh.txt`) | 0 / 0 px (1 joined piece at 13.3; 2 pieces of 342 and 289 px at 26.3, as VT90L) | MET |
+| (E4) joined row 2,670 / 631 px or more | 2,670 / 631 (the refit: 2,667 / 631) | MET |
+| (E5) gums' paint 71 / 14 px or fewer | 0 / 0 | MET |
+| (N2) outside the boxes 0 px differ from VT90L's stills (`outside.vt90L_vt90Rp.txt`) | lit 0 / 0, parts 0 / 0; inside the boxes 0 too: the four stills are VT90L's px for px (the refit: lit 2,863 / 602, parts 29 / 3) | MET |
+| triangles of the piece 4,112 (4,234 with the band); no new draw (`triangles.vt90Rp.txt`) | 4,234 with the band, as VT90L; the head's draw 1 primitive, 4 in the file, as VT90L and the refit | MET |
+| the made file 10,000,000 B or under | 8,458,108 B (the refit 8,458,088 B) | MET |
+
+THE DRAW (`drawRp.sh`, `drawRp.out`, `draw.vt90Rp.log.film.txt`): ONE, film, the laugh at 13.3 and 26.3 degrees, 12:10 to 12:15 PM, on /tmp/wt231 as it
+stands (the tree VT90L's and the refit's stills were drawn on), stills in /dev/shm/mi/v79/stills/vt90Rp. The tree's frozen copy of the site was sent to
+/dev/shm for the run: the empty folder /tmp/wt231/out/work/site was a link for those five minutes and is a folder again. Root 417 MB before, 417 MB after.
+
+NOT MET: (F5), by its letter. And, STATED not measured as a bar: (F1) to (F3) are met because the rows were copied, not because a fit gave them.
+
+WHAT THE TRIAL DOES NOT SHOW (UNKNOWN): any face but the laugh's peak on film at those two angles; the rough tier (not made again, not drawn); what
+readers see. The made file needs VT90L's file to be made: it stands on pair n. It is not pushed: one command of `readsRp.sh` makes it again from two files
+that are on agent/mouth-inside-carried (carried/mouth1/VT90R and carried/mouth1/VT90L), the same bytes twice here.
+
+Tools and printouts in this folder: `readsRp.sh` / `.out`, `gateRp.sh` / `.out`, `drawRp.sh` / `.out`, `stillsRp.sh` / `.out`, `roomread.py`, and the
+files named in the table. Picture: `stills/mouth1/b5244_vt90Rp_laugh.png` on branch stills/mouth1.

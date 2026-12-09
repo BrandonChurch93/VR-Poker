@@ -1,0 +1,52 @@
+laid: rows 47, green 36, red 11, skipped 0
+VT90R: rows 47, green 36, red 11, skipped 0
+VT90Rp: rows 47, green 36, red 11, skipped 0
+
+ROW: Vince's film head, as shipped (public/assets/men/vince-head.film.glb) the toothpick beside F2's in each of its four cells: its thickness and its length outside the lips as shares of the mouth's width, and its slope, as the seat se
+   laid: failed | AssertionError: expected { laugh: { eye: true, …(4) }, …(3) } to deeply equal { laugh: { eye: true, …(4) }, …(3) }
+   VT90R: failed | AssertionError: expected { laugh: { eye: true, …(4) }, …(3) } to deeply equal { laugh: { eye: true, …(4) }, …(3) }
+   VT90Rp: failed | AssertionError: expected { laugh: { eye: true, …(4) }, …(3) } to deeply equal { laugh: { eye: true, …(4) }, …(3) }
+ROW: Vince's film head, as shipped (public/assets/men/vince-head.film.glb) in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it
+   laid: failed | AssertionError: expected -0.0019411381716997356 to be greater than or equal to -0.0003
+   VT90R: failed | AssertionError: expected -0.0019411381716997356 to be greater than or equal to -0.0003
+   VT90Rp: failed | AssertionError: expected -0.0019411381716997356 to be greater than or equal to -0.0003
+ROW: Vince's film head, as shipped (public/assets/men/vince-head.film.glb) at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead's
+   laid: failed | AssertionError: expected { …(11) } to deeply equal { …(11) }
+   VT90R: failed | AssertionError: expected { …(11) } to deeply equal { …(11) }
+   VT90Rp: failed | AssertionError: expected { …(11) } to deeply equal { …(11) }
+ROW: Vince's film head, as shipped (public/assets/men/vince-head.film.glb) at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's ey
+   laid: failed | AssertionError: expected { '0.0': +0, '0.1': +0, …(9) } to deeply equal { '0.0': +0, '0.1': +0, …(9) }
+   VT90R: failed | AssertionError: expected { '0.0': +0, '0.1': +0, …(9) } to deeply equal { '0.0': +0, '0.1': +0, …(9) }
+   VT90Rp: failed | AssertionError: expected { '0.0': +0, '0.1': +0, …(9) } to deeply equal { '0.0': +0, '0.1': +0, …(9) }
+ROW: Vince's film head, as shipped (public/assets/men/vince-head.film.glb) in his closed faces the toothpick comes out between the lips: both lips' showing skin within its radius of its middle line, and past the lips it passes through 
+   laid: failed | AssertionError: expected { rest: { upper: true, …(2) }, …(3) } to deeply equal { rest: { upper: true, …(2) }, …(3) }
+   VT90R: failed | AssertionError: expected { rest: { upper: true, …(2) }, …(3) } to deeply equal { rest: { upper: true, …(2) }, …(3) }
+   VT90Rp: failed | AssertionError: expected { rest: { upper: true, …(2) }, …(3) } to deeply equal { rest: { upper: true, …(2) }, …(3) }
+ROW: Vince's film head, as shipped (public/assets/men/vince-head.film.glb) at rest none of the mouth's light parts shows between the lips: 0 cells of a tooth, the gums or the tongue, with no weight and in his resting face, from the fro
+   laid: failed | AssertionError: expected { …(4) } to deeply equal { …(4) }
+   VT90R: failed | AssertionError: expected { …(4) } to deeply equal { …(4) }
+   VT90Rp: failed | AssertionError: expected { …(4) } to deeply equal { …(4) }
+ROW: Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) the toothpick beside F2's in each of its four cells: its thickness and its length outside the lips as shares of the mouth's width, and its slope, as the seat 
+   laid: failed | AssertionError: expected { laugh: { eye: true, …(4) }, …(3) } to deeply equal { laugh: { eye: true, …(4) }, …(3) }
+   VT90R: failed | AssertionError: expected { laugh: { eye: true, …(4) }, …(3) } to deeply equal { laugh: { eye: true, …(4) }, …(3) }
+   VT90Rp: failed | AssertionError: expected { laugh: { eye: true, …(4) }, …(3) } to deeply equal { laugh: { eye: true, …(4) }, …(3) }
+ROW: Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it
+   laid: failed | AssertionError: expected -0.002463274823649165 to be greater than or equal to -0.0003
+   VT90R: failed | AssertionError: expected -0.002463274823649165 to be greater than or equal to -0.0003
+   VT90Rp: failed | AssertionError: expected -0.002463274823649165 to be greater than or equal to -0.0003
+ROW: Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead
+   laid: failed | AssertionError: expected { …(11) } to deeply equal { …(11) }
+   VT90R: failed | AssertionError: expected { …(11) } to deeply equal { …(11) }
+   VT90Rp: failed | AssertionError: expected { …(11) } to deeply equal { …(11) }
+ROW: Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's 
+   laid: failed | AssertionError: expected { '0.0': +0, '0.1': +0, …(9) } to deeply equal { '0.0': +0, '0.1': +0, …(9) }
+   VT90R: failed | AssertionError: expected { '0.0': +0, '0.1': +0, …(9) } to deeply equal { '0.0': +0, '0.1': +0, …(9) }
+   VT90Rp: failed | AssertionError: expected { '0.0': +0, '0.1': +0, …(9) } to deeply equal { '0.0': +0, '0.1': +0, …(9) }
+ROW: Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) in his closed faces the toothpick comes out between the lips: both lips' showing skin within its radius of its middle line, and past the lips it passes throug
+   laid: failed | AssertionError: expected { rest: { upper: true, …(2) }, …(3) } to deeply equal { rest: { upper: true, …(2) }, …(3) }
+   VT90R: failed | AssertionError: expected { rest: { upper: true, …(2) }, …(3) } to deeply equal { rest: { upper: true, …(2) }, …(3) }
+   VT90Rp: failed | AssertionError: expected { rest: { upper: true, …(2) }, …(3) } to deeply equal { rest: { upper: true, …(2) }, …(3) }
+
+(a) laid: passed | Vince's film head, as shipped (public/assets/men/vince-head.film.glb) every shape but the ones the mend names moves every point, showing and hidden, as the pair before moved it (lead's B1855 (4)(a))
+(a) VT90R: passed | Vince's film head, as shipped (public/assets/men/vince-head.film.glb) every shape but the ones the mend names moves every point, showing and hidden, as the pair before moved it (lead's B1855 (4)(a))
+(a) VT90Rp: passed | Vince's film head, as shipped (public/assets/men/vince-head.film.glb) every shape but the ones the mend names moves every point, showing and hidden, as the pair before moved it (lead's B1855 (4)(a))
