@@ -1,0 +1,181 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/lip_point_and_openings_ends_in_the_heads_own_mm.py",
+ "toolSha256": "8667d5ffbd4555e686a73ad732ac618715659f67f0979fe1317841e5ed8506dc",
+ "says": "the standing film at the laugh, gl, the seat, setCamera 26.3: the lip's point and the opening's ends in the head's own mm",
+ "how": "lip_point_and_openings_ends_in_the_heads_own_mm.py: a print, read-only (B4871, the list's line \"the lip's point\"): where the\nlip's point and the opening's two ends of lip_point_off_middle.py's reading stand in the HEAD'S OWN mm at rest, and where the\nhead's own middle (rest x = 0) stands in the still. It says whether the point is off the head's middle, or the middle of the\nopening's ends is. It changes nothing and judges nothing.\n\n    python3 -B second_builder/lip_point_and_openings_ends_in_the_heads_own_mm.py --read LIPPOINT.json --name NAME --trace T.json\n        [--rows-up 5] [--rows-down 10] [--says \"...\"] --out OUT.json\n\nLIPPOINT.json is lip_point_off_middle.py's; NAME one of its stills. T.json is trace_box.py's of that still over the upper lip\nand the opening's ends. A px's REST X is the mean of the rest x (mm) of the three points of the triangle that draws it; only px\nof the head's skin (draw head, the three points' _PART all 0) are read. THE BAND: the still's rows from the point's lip top row\nless --rows-up to it plus --rows-down. In each row of the band:\n  the middle's column = where the rest x of the skin px goes from under 0 to 0 or over (the first such column from the left);\n  the left end = the rest x of the nearest skin px at or left of the opening's left corner column, the right end likewise at or\n  right of the right corner column (within 6 px); the point = the rest x of the skin px at the point's place (rounded down).\nGiven: the medians over the band's rows; px a mm on each side (columns from the middle to the end over the end's rest x); the\npoint's place less the middle's column in px; the ends' midpoint less the middle's column in px. numpy.",
+ "read": {
+  "file": "lip_point_off_middle_standing_pair_at_the_laugh_gl.json",
+  "sha256": "17b8a933da28af5629fad25d4e84048c031bed75a985c02f5df78dab350dbd7d",
+  "name": "standingFilmLaugh"
+ },
+ "still": {
+  "file": "w7F.film.laugh.png",
+  "sha256": "130a8e1c2bd7177103c786b1a28a498a47aef5517dc6c72d3f2a76fc1a73e5d8"
+ },
+ "head": {
+  "file": "w7.n.film.glb",
+  "sha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+  "tier": "film"
+ },
+ "trace": {
+  "file": "w7.tr.film.laugh.lip.json",
+  "sha256": "78e3908c669877475a203aeb9eb039308ca8c16931b3cc809d596e234253a405"
+ },
+ "camera": {
+  "placeM": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aimM": [
+   0.827,
+   1.26,
+   0
+  ],
+  "fovDeg": 26.3
+ },
+ "face": "laughPeakA62f",
+ "theReadingsOwn": {
+  "W": 160,
+  "leftCornerColumnOfTheStill": 723,
+  "rightCornerColumnOfTheStill": 882,
+  "cornersMidpointOfTheStill": 802.5,
+  "pointsPlaceOfTheStill": 784.5,
+  "pointsLipTopRowOfTheStill": 505,
+  "offPx": -18.0,
+  "offOverW": -0.113
+ },
+ "bandRowsFromTo": [
+  500,
+  515
+ ],
+ "medians": {
+  "theHeadsOwnMiddlesColumn": 782.0,
+  "leftEndRestXmm": -37.2,
+  "rightEndRestXmm": 43.5,
+  "pointsRestXmm": 0.3,
+  "pointsPlaceLessTheMiddlesColumnPx": 2.5,
+  "cornersMidpointLessTheMiddlesColumnPx": 20.5,
+  "pxAMmLeftOfTheMiddle": 1.59,
+  "pxAMmRightOfTheMiddle": 2.3,
+  "endsMidpointInTheHeadsOwnMm": 3.1
+ },
+ "rows": [
+  {
+   "row": 500,
+   "middlesColumn": 786,
+   "leftEndRestXmm": -39.0,
+   "rightEndRestXmm": 44.2,
+   "pointsRestXmm": -0.3
+  },
+  {
+   "row": 501,
+   "middlesColumn": 782,
+   "leftEndRestXmm": -37.8,
+   "rightEndRestXmm": 44.2,
+   "pointsRestXmm": 0.0
+  },
+  {
+   "row": 502,
+   "middlesColumn": 782,
+   "leftEndRestXmm": -37.8,
+   "rightEndRestXmm": 44.2,
+   "pointsRestXmm": 0.0
+  },
+  {
+   "row": 503,
+   "middlesColumn": 782,
+   "leftEndRestXmm": -37.8,
+   "rightEndRestXmm": 44.4,
+   "pointsRestXmm": 0.0
+  },
+  {
+   "row": 504,
+   "middlesColumn": 782,
+   "leftEndRestXmm": -37.8,
+   "rightEndRestXmm": 44.4,
+   "pointsRestXmm": 0.0
+  },
+  {
+   "row": 505,
+   "middlesColumn": 782,
+   "leftEndRestXmm": -37.2,
+   "rightEndRestXmm": 44.4,
+   "pointsRestXmm": 0.3
+  },
+  {
+   "row": 506,
+   "middlesColumn": 782,
+   "leftEndRestXmm": -37.2,
+   "rightEndRestXmm": 44.4,
+   "pointsRestXmm": 0.3
+  },
+  {
+   "row": 507,
+   "middlesColumn": 782,
+   "leftEndRestXmm": -37.2,
+   "rightEndRestXmm": 43.4,
+   "pointsRestXmm": 0.3
+  },
+  {
+   "row": 508,
+   "middlesColumn": 782,
+   "leftEndRestXmm": -37.2,
+   "rightEndRestXmm": 43.4,
+   "pointsRestXmm": 0.3
+  },
+  {
+   "row": 509,
+   "middlesColumn": 782,
+   "leftEndRestXmm": -37.2,
+   "rightEndRestXmm": 42.8,
+   "pointsRestXmm": 1.5
+  },
+  {
+   "row": 510,
+   "middlesColumn": 782,
+   "leftEndRestXmm": -37.6,
+   "rightEndRestXmm": 42.8,
+   "pointsRestXmm": 0.5
+  },
+  {
+   "row": 511,
+   "middlesColumn": 782,
+   "leftEndRestXmm": -36.5,
+   "rightEndRestXmm": 42.9,
+   "pointsRestXmm": 0.5
+  },
+  {
+   "row": 512,
+   "middlesColumn": 783,
+   "leftEndRestXmm": -36.5,
+   "rightEndRestXmm": 42.9,
+   "pointsRestXmm": 0.5
+  },
+  {
+   "row": 513,
+   "middlesColumn": 783,
+   "leftEndRestXmm": -35.2,
+   "rightEndRestXmm": 42.9,
+   "pointsRestXmm": 0.5
+  },
+  {
+   "row": 514,
+   "middlesColumn": 783,
+   "leftEndRestXmm": -35.2,
+   "rightEndRestXmm": 42.9,
+   "pointsRestXmm": 0.5
+  },
+  {
+   "row": 515,
+   "middlesColumn": 784,
+   "leftEndRestXmm": -35.2,
+   "rightEndRestXmm": 43.6,
+   "pointsRestXmm": 1.8
+  }
+ ],
+ "checkout": {
+  "commit": "271170ce1ab6168e1ceb45711b770d39328feba2",
+  "filesThatDifferFromTheCommit": 0
+ }
+}
