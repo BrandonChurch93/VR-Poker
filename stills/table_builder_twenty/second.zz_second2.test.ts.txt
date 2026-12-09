@@ -1,0 +1,63 @@
+// A reading tool, not a row: why a place of a served list is not taken. The set table, the table alone, no
+// first buy; then with a first buy A at its landing. For each place of B's list: the gap of what it sweeps to
+// the nearest thing (footprintOf, gapBetween, every thing on the table no hand holds), the arc, and whether
+// firstClear takes it when asked for that place alone.
+import { it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx } from "../src/core/world";
+import { TABLE, footprintOf, gapBetween, kindOf, makeThing, system } from "../src/scenes/table";
+import { orderKind, orderLandings, servePlacesOf, serveSide, serveStart } from "../src/scenes/table/bought";
+import { BOUGHT } from "../src/scenes/table/kinds";
+import { LANDING, arcOver, comeDownOf, firstClear, hullOf, landingQ, shapeAt } from "../src/scenes/table/landing";
+
+const clock = clockNumbers();
+const table = (a: string | null) => {
+  const world = emptyWorld(config, config.seed);
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+  system.init(world, ctx);
+  let tick = 0;
+  const step = (ticks = 1) => { for (let i = 0; i < ticks; i++, tick++) { world.tick = tick; system.step(world, stillInputs(tick, config), tick, ctx); world.shop.gone = []; world.shop.made = []; } };
+  step(3);
+  if (a) {
+    const row = BOUGHT[a]!;
+    orderLandings(world.things.list, a).forEach((l, n) => { const kind = kindOf(row.kind); makeThing(world.things, row.kind, [l.at[0], TABLE.feltY + kind.size[1] / 2, l.at[1]], { id: `bought.a.${n}`, owner: "You", q: landingQ(kind, l.yaw), data: { bought: "bought.a", item: a } }); });
+    step(60);
+  }
+  return world;
+};
+it("why", () => {
+  const out: string[] = [];
+  const tally = new Map<string, number>();
+  let places = 0, taken = 0, byGap = 0, byArc = 0;
+  for (const a of [null, "lighter", "dice", "glass"]) {
+    const world = table(a);
+    for (const b of Object.keys(BOUGHT)) {
+      const kind = orderKind(b);
+      if (!kind) continue;
+      const from = (at: readonly number[]) => serveStart(kind, serveSide(at[0]!));
+      const rows: string[] = [];
+      for (const place of servePlacesOf(b)) {
+        const start = from(place.at);
+        const down = comeDownOf(start, place.at);
+        const swept = hullOf([...shapeAt(kind, down[0], down[1], place.yaw), ...shapeAt(kind, place.at[0], place.at[1], place.yaw)]);
+        let gap = Infinity, near = "none";
+        for (const g of world.things.list) {
+          if (!g || g.where === "away" || g.where === "man" || g.where === "hand" || g.where === "floor" || g.heldBy !== null) continue;
+          if (Math.hypot(g.p[0], g.p[2]) > TABLE.radius + 0.2) continue;
+          const d = gapBetween(swept, footprintOf(g));
+          if (d < gap) { gap = d; near = g.id; }
+        }
+        const arc = arcOver(world.things.list, kind, start, down, new Set(), place.yaw);
+        const takes = firstClear(world.things.list, kind, [place], from).landing !== null;
+        if (a === null) {
+          places++;
+          if (takes) taken++; else if (gap <= LANDING.clearLeastM) { byGap++; tally.set(near.replace(/\.\d+$/, ""), (tally.get(near.replace(/\.\d+$/, "")) ?? 0) + 1); } else if (arc > LANDING.arcMostM) byArc++;
+        }
+        rows.push(`(${place.at[0].toFixed(2)}, ${place.at[1].toFixed(2)}) ${takes ? "TAKEN" : "no"} gap ${(gap * 1000).toFixed(1)} ${near} room ${(place.room * 1000).toFixed(0)} arc ${(arc * 1000).toFixed(0)}`);
+      }
+      out.push(`A ${a ?? "none"} B ${b}: ${rows.join("; ")}`);
+    }
+  }
+  console.log(`WHY on the set table with no first buy: ${places} places of 18 lists; taken when asked alone ${taken}; not for the gap ${byGap}; not for the arc ${byArc}; other ${places - taken - byGap - byArc}\n  the nearest thing at the places not taken for the gap: ${[...tally.entries()].sort((x, y) => y[1] - x[1]).map(([k, v]) => `${k} ${v}`).join(", ")}\n  ${out.join("\n  ")}`);
+});

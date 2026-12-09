@@ -1,0 +1,31 @@
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_quarters.test.ts > quarters
+QUARTERS 17 places, read 17: places with a quarter made nearer than 3 mm to another thing 4; at rest so 4
+  roll at (0.25, 0.12): 9 made; nearer than 3 mm when made 0 (least 33.59 mm, whiskey_bottle); at rest 0 (least 33.59 mm, whiskey_bottle); on the table at the end 9
+  roll at (0.18, 0.1): 9 made; nearer than 3 mm when made 0 (least 24.76 mm, dice.1); at rest 0 (least 24.76 mm, dice.1); on the table at the end 9
+  roll at (0.26, 0.12): 9 made; nearer than 3 mm when made 0 (least 28.08 mm, whiskey_bottle); at rest 0 (least 28.08 mm, whiskey_bottle); on the table at the end 9
+  roll at (0.26, 0.11): 9 made; nearer than 3 mm when made 0 (least 25.86 mm, stack.Donnie.0); at rest 0 (least 25.86 mm, stack.Donnie.0); on the table at the end 9
+  roll at (0.26, 0.1): 9 made; nearer than 3 mm when made 0 (least 17.54 mm, stack.Donnie.0); at rest 0 (least 17.54 mm, stack.Donnie.0); on the table at the end 9
+  roll at (0.17, 0.09): 9 made; nearer than 3 mm when made 0 (least 32.51 mm, dice.1); at rest 0 (least 32.51 mm, dice.1); on the table at the end 9
+  roll at (-0.18, 0.07): 9 made; nearer than 3 mm when made 0 (least 29.43 mm, ashtray); at rest 0 (least 29.43 mm, ashtray); on the table at the end 9
+  roll at (0.17, 0.01): 9 made; nearer than 3 mm when made 0 (least 94.25 mm, stack.Donnie.14); at rest 0 (least 94.25 mm, stack.Donnie.14); on the table at the end 9
+  roll at (-0.39, 0.12): 9 made; nearer than 3 mm when made 5 (least 0.00 mm, stack.Vince.5); at rest 5 (least 0.00 mm, stack.Vince.5); on the table at the end 9
+  roll at (0.4, 0.11): 9 made; nearer than 3 mm when made 9 (least 0.00 mm, stack.Donnie.1); at rest 9 (least 0.00 mm, stack.Donnie.1); on the table at the end 9
+  roll at (-0.26, 0.12): 9 made; nearer than 3 mm when made 0 (least 3.15 mm, stack.Vince.1); at rest 0 (least 3.15 mm, stack.Vince.1); on the table at the end 9
+  roll at (0.29, 0.12): 9 made; nearer than 3 mm when made 0 (least 20.68 mm, whiskey_bottle); at rest 0 (least 20.68 mm, whiskey_bottle); on the table at the end 9
+  roll at (0.19, 0.11): 9 made; nearer than 3 mm when made 0 (least 21.48 mm, dice.1); at rest 0 (least 21.48 mm, dice.1); on the table at the end 9
+  roll at (-0.18, 0.08): 9 made; nearer than 3 mm when made 0 (least 19.51 mm, ashtray); at rest 0 (least 19.51 mm, ashtray); on the table at the end 9
+  roll at (-0.46, 0.06): 9 made; nearer than 3 mm when made 3 (least 0.00 mm, stack.Vince.0); at rest 3 (least 0.00 mm, stack.Vince.0); on the table at the end 9
+  roll at (-0.38, 0.03): 9 made; nearer than 3 mm when made 9 (least 0.00 mm, stack.Vince.0); at rest 9 (least 0.00 mm, stack.Vince.0); on the table at the end 9
+  roll at (-0.17, 0.07): 9 made; nearer than 3 mm when made 0 (least 29.36 mm, ashtray); at rest 0 (least 29.36 mm, ashtray); on the table at the end 9
+
+ ✓ |unit| tests/zz_quarters.test.ts (1 test) 691ms
+   ✓ quarters  690ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  17:33:46
+   Duration  1.49s (transform 520ms, setup 0ms, import 640ms, tests 691ms, environment 0ms)
+

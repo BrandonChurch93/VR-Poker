@@ -1,0 +1,43 @@
+// A reading tool, not a row: the nine quarters out of a cracked roll, the roll laid at each place of its served
+// list on the set table, the table alone. Each quarter's outline against every thing on the table no hand holds
+// that is not one of the nine, on the tick they are made and 240 ticks on.
+import { it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx, type Thing } from "../src/core/world";
+import { TABLE, footprintOf, gapBetween, kindOf, makeThing, system } from "../src/scenes/table";
+import { servePlacesOf } from "../src/scenes/table/bought";
+import { qAxis } from "../src/scenes/table/kinds";
+
+const clock = clockNumbers();
+it("quarters", () => {
+  const lines: string[] = [];
+  let placesWithMade = 0, placesWithRest = 0, read = 0;
+  for (const place of servePlacesOf("quarters")) {
+    const world = emptyWorld(config, config.seed);
+    const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+    system.init(world, ctx);
+    let tick = 0;
+    const step = (ticks = 1) => { for (let i = 0; i < ticks; i++, tick++) { world.tick = tick; system.step(world, stillInputs(tick, config), tick, ctx); world.shop.gone = []; world.shop.made = []; } };
+    step(3);
+    const roll = makeThing(world.things, "quarters", [place.at[0], TABLE.feltY + kindOf("quarters").size[1] / 2, place.at[1]], { id: "bought.1", owner: "You", q: qAxis([0, 1, 0], place.yaw), data: { bought: "bought.1", item: "quarters" } });
+    step(30);
+    const said = `roll at (${place.at[0]}, ${place.at[1]})`;
+    if (Math.hypot(roll.p[0] - place.at[0], roll.p[2] - place.at[1]) > 0.001) { lines.push(`${said}: does not stay where laid on the set table, not read`); continue; }
+    read++;
+    world.shop.made = [{ id: "made.1", kind: "quarter", count: 9, from: "bought.1" }];
+    world.shop.gone = ["bought.1"];
+    step(1);
+    const made = world.things.list.filter((t) => t && t.data?.made === "made.1");
+    const near = (t: Thing) => { let best = { gap: Infinity, id: "none" }; const mine = footprintOf(t); for (const g of world.things.list) { if (!g || g === t || g.where !== "table" || g.heldBy !== null || g.data?.made === "made.1") continue; const gap = gapBetween(mine, footprintOf(g)); if (gap < best.gap) best = { gap, id: g.id }; } return best; };
+    const whenMade = made.map(near);
+    step(240);
+    const atRest = made.map(near);
+    const cm = whenMade.filter((n) => n.gap < 0.003).length, cr = atRest.filter((n) => n.gap < 0.003).length;
+    if (cm) placesWithMade++;
+    if (cr) placesWithRest++;
+    const lm = whenMade.reduce((a, b) => (b.gap < a.gap ? b : a)), lr = atRest.reduce((a, b) => (b.gap < a.gap ? b : a));
+    lines.push(`${said}: ${made.length} made; nearer than 3 mm when made ${cm} (least ${(lm.gap * 1000).toFixed(2)} mm, ${lm.id}); at rest ${cr} (least ${(lr.gap * 1000).toFixed(2)} mm, ${lr.id}); on the table at the end ${made.filter((t) => t.where === "table").length}`);
+  }
+  console.log(`QUARTERS ${servePlacesOf("quarters").length} places, read ${read}: places with a quarter made nearer than 3 mm to another thing ${placesWithMade}; at rest so ${placesWithRest}\n  ${lines.join("\n  ")}`);
+});

@@ -1,0 +1,57 @@
+// A reading tool, not a row: the second buy. On the set table, the table alone, a first order A is laid at rest
+// where the serve lands it (orderLandings), then the second order B is asked for its place (orderChoice) as the
+// things lie. Counted: B by the floor; and for each B that goes by the floor, what stands nearest at each of the
+// places of its list.
+import { it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx } from "../src/core/world";
+import { TABLE, kindOf, makeThing, system } from "../src/scenes/table";
+import { orderChoice, orderLandings, servePlacesOf } from "../src/scenes/table/bought";
+import { BOUGHT, qAxis } from "../src/scenes/table/kinds";
+import { landingQ } from "../src/scenes/table/landing";
+import { LINE } from "../src/scenes/table/layout";
+
+const clock = clockNumbers();
+it("the second buy", () => {
+  const items = Object.keys(BOUGHT);
+  const lines: string[] = [];
+  let pairs = 0, floor = 0, firstFloor = 0, overLine = 0;
+  const byB = new Map<string, number>();
+  const byA = new Map<string, number>();
+  const blockers = new Map<string, number>();
+  for (const a of items) {
+    const world = emptyWorld(config, config.seed);
+    const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+    system.init(world, ctx);
+    let tick = 0;
+    const step = (ticks = 1) => { for (let i = 0; i < ticks; i++, tick++) { world.tick = tick; system.step(world, stillInputs(tick, config), tick, ctx); world.shop.gone = []; world.shop.made = []; } };
+    step(3);
+    const first = orderLandings(world.things.list, a);
+    const row = BOUGHT[a]!;
+    if (first.length === 0 || first[0]!.on !== "felt") { firstFloor++; lines.push(`A ${a}: by the floor on the set table (${servePlacesOf(a).length} places in its list)`); }
+    else {
+      first.forEach((l, n) => {
+        const kind = kindOf(row.kind);
+        makeThing(world.things, row.kind, [l.at[0], TABLE.feltY + kind.size[1] / 2, l.at[1]], { id: `bought.a.${n}`, owner: "You", q: typeof landingQ === "function" ? landingQ(kind, l.yaw) : qAxis([0, 1, 0], l.yaw), data: { bought: "bought.a", item: a } });
+      });
+      step(60);
+    }
+    const aAt = first[0] && first[0].on === "felt" ? `(${first[0].at[0].toFixed(2)}, ${first[0].at[1].toFixed(2)})` : "floor";
+    for (const b of items) {
+      pairs++;
+      const choice = orderChoice(world.things.list, b);
+      if (!choice) { lines.push(`A ${a} B ${b}: no choice`); continue; }
+      if (choice.landing.on === "felt") {
+        if (Math.hypot(choice.landing.at[0], choice.landing.at[1]) < LINE.radius) overLine++;
+        continue;
+      }
+      floor++;
+      byB.set(b, (byB.get(b) ?? 0) + 1);
+      byA.set(a, (byA.get(a) ?? 0) + 1);
+      lines.push(`A ${a} at ${aAt}, B ${b}: by the floor after ${choice.tried} places`);
+    }
+  }
+  const sorted = (m: Map<string, number>) => [...m.entries()].sort((x, y) => y[1] - x[1]).map(([k, v]) => `${k} ${v}`).join(", ");
+  console.log(`SECOND ${items.length} items, ${pairs} pairs: B by the floor ${floor}; A itself by the floor on the set table ${firstFloor}; B on the felt inside the line's ring ${overLine}\n  by B: ${sorted(byB)}\n  by A: ${sorted(byA)}\n  ${lines.join("\n  ")}`);
+});
