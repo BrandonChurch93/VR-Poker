@@ -264,3 +264,22 @@ and 529 on seeds 2, 1987, 3) his hold stands (0.01 mm) on 0, 0 and 0; his hold m
 further than the hold on 0, 0 and 0; the elbow no further than the hold on 134, 893 and 529. All are told the
 money's by the top's change and the clear at once. The elbow's largest 0.89 mm ("call"), 2.47 mm ("call") and 1.31 mm ("pull in the pot").
 No mend was named of it; what the three NOT MET rows of the elbow ask is the lead's to rule.
+
+## The sip begun out of an idle of 1 step after "fold": his left wrist by parts (B of the NOT MET list), Dec 8, 2026
+
+A print only. `stage_hook.py` lays five calls of `globalThis.__zzStage` in man.ts (after the mix, after the
+half's shed, at the end of the action's part, after the face and the body, after the standing glass's guard);
+`zz.sipstart.test.ts` (into `tests/`, out again) draws the start as tests/scene.sal.idle-start row 2 does and
+prints hand_L's move a step as it stands after each part, and the guard's own vector. Env `CASES`, `LAST`,
+`OFF=1` (the B2798 term off). On a local branch never pushed; man.ts restored after.
+MEASURED on 376a45f5 ("fold" variant 1 and variant 2 read the same to 0.1 mm; base sal.action.fold.2@11 and
+fold.3@11, the idle's share 0.022, the sip's share 0.800 on its step 6, 0.910 on its step 7):
+- the sip's own on its step 7: 25.2 mm; the mix alone 61.9 mm; with the half's shed 62.7; at the end of the
+  action's part 62.7; after the face and the body 63.1; after the standing glass's guard 85.5, as drawn.
+- the guard moved his wrist (x, y, z) -8.4, 17.5, -20.9 mm on step 6 and 11.0, 2.0, -7.8 mm on step 7: its
+  vector changed by 28.1 mm, of it 20.2 mm along the wrist's own way; on step 8 it moved it 0.0.
+- with the B2798 term off the same change falls a step sooner: 78.3 mm in step 6 (65.1 over the sip's own),
+  68.5 mm in step 7.
+- "fold" variant 0, the idle 1 step: the guard moves nothing on any step; 52.4 mm at most. "fold" variant 1,
+  the idle 2 steps: 78.7 mm in step 7, 53.5 over the sip's own.
+No mend was named of it.
