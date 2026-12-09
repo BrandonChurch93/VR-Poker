@@ -264,9 +264,9 @@ export const EYE_SPEC_KNEE = 3.60;
  * Neutral ivory fill with no flat-orange target so sclera keeps natural shading and 0 px over 235;
  * scales with `now.lamp` and drops to 0 when the lamp is out.
  */
-export const VINCE_EYE_SCLERA_FILL: readonly [number, number, number] = [0.18, 0.31, 0.28];
-/** B4021 (2)(a): rough-only sclera fill step (+0.02 R, -0.01 G) keeping rough <= 6 of w72c with 0 film change. */
-export const VINCE_EYE_SCLERA_FILL_ROUGH: readonly [number, number, number] = [0.20, 0.30, 0.28];
+export const VINCE_EYE_SCLERA_FILL: readonly [number, number, number] = [0.28, 0.29, 0.30];
+/** B4915 (2): rough-only sclera fill over be5066512 minimizing worse eye vs w72c pin (rough row stays NOT MET by name). */
+export const VINCE_EYE_SCLERA_FILL_ROUGH: readonly [number, number, number] = [0.331, 0.29, 0.32];
 /** B2808 / B2846 (1): Vince uses neutral ivory lamp-scaled sclera fill + sphere/local-up upper-lid shade + diffuse ceiling with no flat-orange target. */
 export const VINCE_EYE_SCLERA_TARGET: readonly [number, number, number] | null = null;
 /** B2765 (3) / B2808 / B2846 (1) w72_cap (4/4): upper-lid overhang shade on Vince's eyeball sphere via smooth sphere vector `wBall` and eyeball-local `+Y`. */
