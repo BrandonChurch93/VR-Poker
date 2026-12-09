@@ -58,6 +58,25 @@
 //     the picture of the first read after the change (3:23 AM above), put down there to waiting on one
 //     drawer only; it has come again with every drawer waited for, so that was not the whole of it.
 //     The cause: UNKNOWN.
+//   B5050 (1), Dec 9, 2026: A PRINT, judged by no line. For each frame given, one line: the page's
+//     callbacks run in it (this reader's own left out), seated, the drawers that have drawn whose context
+//     is lost, how often the page asked a fence's state in it and the last answer, the frame's draw calls.
+//     The page's own getSyncParameter is passed through and noted; nothing is asked of the drawer for it.
+//     No assertion and neither of the bar's two lines is changed.
+//     READ, 7:00:08 to 7:05:48 AM MT, 4378008b with this change not yet committed, its own folder (built
+//       anew by the stamp): 1 passed, 1 failed, 338.52 s. Film RED on this file's own check, in the SECOND
+//       frame given: "film frame 2 given: the page's callbacks run 2; seated true; context lost in 0 of 1
+//       drawers that have drawn; the fence asked 1 times, last answer unsignalled; 0 draw calls". Frames 1
+//       and 3: the fence asked once, signalled, 4,654 and 4,656 draw calls. 14, 0, 5 calls for 14, 0, 5
+//       loads, the most for one load 1 where a frame drew. The waits: 64.93 s before the first frame, then
+//       0.00, 62.29, 64.63 s: the wait after the first frame did not wait, the second frame was given
+//       while the first was still being drawn, and the page held it back as src/capture/api.ts lines 547
+//       to 551 are written to. Rough passed: 15, 13, 13 for 15, 13, 13; the fence not asked in its first
+//       frame, asked once and signalled in the other two.
+//     So on this machine a frame with 0 draws is the page's fence unsignalled, after a wait of this
+//       reader's that returned at once. The joiner's red read fits it (a wait of 0.01 s, then the frame
+//       with no draw: STATED) and is not shown to be it until his own read prints the line.
+//     NOT mended here: the reader's check stands as it was and can fall again.
 //
 // THE TRIAL'S OTHER TWO BARS (B4797 (3); MEASURED Dec 9, 2026, one machine, software drawing, each read alone).
 //   The seat stills, 2720x1530, the same px before and after on both tiers: film sha256 2faf2d241d2b...
@@ -102,6 +121,13 @@ interface FrameRead {
   bytes: number;
   most: number;
   worst: string[];
+  /** B5050 (1), a print only (no part of the bar, judged by no line): what the page did with the frame it was given. */
+  ran: number;
+  seated: boolean;
+  lost: number;
+  drawers: number;
+  fenceAsks: number;
+  fenceLast: string;
 }
 
 /** In the page before any script of its own: counts the sends, holds the frames, gives them one at a time. */
@@ -120,6 +146,8 @@ const watchSends = (): void => {
     tex: new Map<string, object | null>(),
     unit: 0,
     given: 0,
+    fenceAsks: 0,
+    fenceLast: "not asked",
   };
   (window as unknown as { __b4797: typeof S }).__b4797 = S;
   const idOf = (o: object | null | undefined): number => {
@@ -182,6 +210,16 @@ const watchSends = (): void => {
       return f.apply(this, a);
     };
   }
+  // B5050 (1), a print only: the page's own asks of a fence's state are noted as they pass (nothing is asked for it).
+  const getSyncParameter = P.getSyncParameter;
+  P.getSyncParameter = function (sync: WebGLSync, pname: number) {
+    const r = getSyncParameter.call(this, sync, pname);
+    if (S.rec && pname === 0x9114) {
+      S.fenceAsks++;
+      S.fenceLast = r === 0x9119 ? "signalled" : r === 0x9118 ? "unsignalled" : String(r);
+    }
+    return r;
+  };
   const raf = window.requestAnimationFrame.bind(window);
   window.requestAnimationFrame = (cb: FrameRequestCallback): number =>
     raf((t) => {
@@ -266,9 +304,16 @@ describe("B4797 (3), a trial: in a seated frame no load is sent to the drawer mo
           () =>
             new Promise<FrameRead>((done) => {
               type Call = { key: string; kind: string; bytes: number };
-              const S = (window as unknown as { __b4797: { hold: boolean; rec: boolean; queue: FrameRequestCallback[]; calls: Call[]; given: number; draws: number } }).__b4797;
+              const S = (
+                window as unknown as {
+                  __b4797: { hold: boolean; rec: boolean; queue: FrameRequestCallback[]; calls: Call[]; given: number; draws: number; drew: Set<WebGL2RenderingContext>; fenceAsks: number; fenceLast: string };
+                }
+              ).__b4797;
               S.calls = [];
               S.draws = 0;
+              S.fenceAsks = 0;
+              S.fenceLast = "not asked";
+              const givenBefore = S.given;
               S.rec = true;
               S.hold = false;
               for (const cb of S.queue.splice(0)) window.requestAnimationFrame(cb);
@@ -291,11 +336,23 @@ describe("B4797 (3), a trial: in a seated frame no load is sent to the drawer mo
                   bytes: S.calls.reduce((a, c) => a + c.bytes, 0),
                   most: sorted.length ? sorted[0]![1].n : 0,
                   worst: sorted.filter((e) => e[1].n > 1).slice(0, 4).map((e) => `${e[0]}: ${e[1].n} calls, ${e[1].bytes} B`),
+                  // The callbacks given in this frame, this reader's own (the one running now) left out.
+                  ran: S.given - givenBefore - 1,
+                  seated: (window as unknown as { vrPoker: { seated(): boolean } }).vrPoker.seated(),
+                  lost: [...S.drew].filter((gl) => gl.isContextLost()).length,
+                  drawers: S.drew.size,
+                  fenceAsks: S.fenceAsks,
+                  fenceLast: S.fenceLast,
                 });
               });
             }),
         );
         frames.push(frame);
+        // B5050 (1): one line a frame given, to tell why a frame holds no draw where one does. A print; nothing is judged on it.
+        console.info(
+          `B5050 (1) ${tier} frame ${i + 1} given: the page's callbacks run ${frame.ran}; seated ${frame.seated}; context lost in ${frame.lost} of ${frame.drawers} drawers that have drawn; ` +
+            `the fence asked ${frame.fenceAsks} times, last answer ${frame.fenceLast}; ${frame.draws} draw calls`,
+        );
         waits.push(await waitForDrawer(page));
       }
       console.info(
