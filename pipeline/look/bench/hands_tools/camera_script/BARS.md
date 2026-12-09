@@ -335,10 +335,30 @@ The bar as words, before any build (no row; none is built):
 - (C18) No tip's middle is inside the camera itself: its winding number over the camera's own triangles under 0.5,
   each of the five, on seeds 1987, 2, 5 and 9, at the press and at the `show` pose.
 - (C19) Each tip that holds lies ON the thing: its middle 9.5 to 15.6 mm from the surface (the span of the glass, the
-  stack and the bottle: one ball's radius, and up to 6.1 mm more).
+  stack and the bottle: one ball's radius, and up to 6.1 mm more). By the lead's B5451 (5) it binds the tips the grip
+  names as holding: the thumb, the middle, the ring and the little finger HOLD; the index PRESSES, is free of (C19)
+  and stays bound by (C18), (C20) and (C21) (and by (C7)'s 8 mm at the closing). The numbers are what stands today for
+  the glass, the stack and the bottle: a no-worse bar, not a likeness bar.
 - (C20) No point of a last joint's drawn skin more than 2.8 mm inside the thing, on either tier (the deepest that
   stands: the ring finger on the banded stack on film).
 - (C21) No tip's middle before the lens barrel's rim or the flash window (inside their outlines seen along the lens).
   This is (G4), said against the thing.
 - (C7)'s second half (8 mm, against the box) stays as it is written and NOT MET; (C18) to (C21) do not move it.
 The numbers 9.5 to 15.6 and 2.8 are what stands today, MEASURED; whether they are the bar is the lead's to say.
+
+The rows (B5451 (5): the four as ONE test commit, seen red first): tests/hands.camera-tips.test.ts, the right hand on
+night.later, seeds 1987, 2, 5 and 9, at the press (the tick the print is made) and at the `show` pose, both tiers.
+The three numbers are held to the reads' own rounding (0.05 mm). (C20)'s depth is the read's: of a last joint's points
+inside, the one farthest from any triangle, and its distance to the outer skin.
+
+MEASURED Dec 9, 2026 in a copy of the step laid over the chain's tip, with the generic fist: 9 rows, 5 passed (the
+shape and the four seeds' reads), 4 failed, each of (C18) to (C21):
+- (C18) 48 of 80 reads inside (the thumb, the index and the middle on every seed, moment and tier);
+- (C19) 48 of 64 off the bar (the thumb and the middle inside; the ring 6.7 mm off, under 9.5; the little 11.9 mm,
+  inside the bar);
+- (C20) 56 of 80 over 2.8 mm (the thumb, the index and the middle on both tiers; the ring on film, 3.2 mm);
+- (C21) 8 of 40: the little finger's middle on every seed and moment.
+A correction of the table above, found by the row: the little finger's middle (24.7, 24.6, 35.1) lies INSIDE the
+flash window's outline seen along the lens, by 1.3 mm, 23.5 mm before the window, and 2.2 mm outside the barrel's
+widest circle (24.6 mm; 3.7 mm outside its front rim, 23.1 mm). The ring's middle lies 6.6 mm under the window's
+outline. So in (C21)'s own words it is the little finger that is before the flash window, not the ring.
