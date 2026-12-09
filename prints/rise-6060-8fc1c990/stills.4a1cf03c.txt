@@ -1,0 +1,12 @@
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+page open 9 s
+{"auto":true,"at":{"tick":6060}}
+tick6060.png tick 6060 sip variant 2 since 6060 look "Sal" bytes 1640861 | headDrawn yaw -60.15 deg pitch 2.68 deg q 0.020205 -0.501002 0.011701 0.865131
+tick6064.png tick 6064 sip variant 2 since 6060 look "Sal" bytes 1645111 | headDrawn yaw -75.12 deg pitch 1.47 deg q 0.013502 -0.609443 0.003482 0.792707
+tick6068.png tick 6068 sip variant 2 since 6060 look "Sal" bytes 1645729 | headDrawn yaw -86.24 deg pitch 0.28 deg q 0.008999 -0.683498 -0.006063 0.729872
+tick6072.png tick 6072 sip variant 2 since 6060 look "Sal" bytes 1648903 | headDrawn yaw -93.74 deg pitch -0.14 deg q 0.010465 -0.729746 -0.011430 0.683543
+tick6076.png tick 6076 sip variant 2 since 6060 look "Sal" bytes 1647925 | headDrawn yaw -94.03 deg pitch -0.82 deg q 0.008607 -0.731488 -0.017844 0.681566
+tick6080.png tick 6080 sip variant 2 since 6060 look "Sal" bytes 1647185 | headDrawn yaw -93.87 deg pitch -1.39 deg q 0.007317 -0.730550 -0.023496 0.682416
+done 49 s
