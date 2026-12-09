@@ -1,0 +1,230 @@
+// PROBE, never committed (taken out again): the lead's B5183 (4). ONE print, no build: what spacing or what turn
+// gives 3 px between the TAILS of neighbour darts of one order, seen from the seat.
+// The three darts are drawn ONCE by the shop's own drawer where the table lays them (as tests/zz_darttails did);
+// every triangle of a drawn dart is read in the dart's own frame; a sweep then lays the three by the table's own
+// rule (src/scenes/table/bought.ts memberStep: thing n stands (n - 1) x spacing along the outline's own x, turned
+// by the place's yaw about +y; landing.ts landingQ) with ANOTHER spacing or ANOTHER turn, by sums, and reads the
+// room between the tails (the last 30 mm of a dart, where its flights are):
+//   from above, mm; and from the seat's eye, px of a 2720x1530 seat still, with two cameras:
+//   LOOKED AT: the camera at the eye turned to the middle of the three tails (the fewest px a mm);
+//   THE STILL'S: the camera of my seat stills, q (-0.234495, 0, 0, 0.972117), the darts where they then fall.
+// THE ANSWER ROWS ARE DRAWN AGAIN by the shop's drawer at the swept places and read triangle by triangle: the
+// print says by how much a corner of the sums lies from the corner as drawn.
+// NO_COLOR=1 npx vitest run --project unit tests/zz_dartsweep.test.ts
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx, type Thing, type Vec3 } from "../src/core/world";
+import { BOUGHT, boughtIds, kindOf, makeThing, memberStep, orderChoice, orderKind, SERVE, servePlacesOf, serveWayOf, system } from "../src/scenes/table";
+import { buildShopScene } from "../src/shop/draw3d";
+import { apart, closed, ctx as drawCtx, frame, makeStage, type P2, type Seen, type Tri } from "./zz_asdrawn";
+
+const clock = clockNumbers();
+const night = () => {
+  const world = emptyWorld(config, config.seed);
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+  system.init(world, ctx);
+  let tick = 0;
+  const step = (ticks = 1) => { for (let i = 0; i < ticks; i++, tick++) { world.tick = tick; system.step(world, stillInputs(tick, config), tick, ctx); world.shop.gone = []; } };
+  const slide = (uid: string, item: string) => { world.shop.serve = { uid, item, phase: "sliding", since: tick - 1 }; };
+  return { world, ctx, step, slide, tick: () => tick };
+};
+const mm2 = (v: number) => (v * 1000).toFixed(2);
+const W = 2720, H = 1530, TAIL = 0.03, BAR = 3;
+const deg = (r: number) => THREE.MathUtils.radToDeg(r), rad = (d: number) => THREE.MathUtils.degToRad(d);
+
+const trisOf = (model: THREE.Object3D): THREE.Vector3[][] => {
+  model.updateMatrixWorld(true);
+  const tris: THREE.Vector3[][] = [];
+  model.traverse((o) => {
+    const mesh = o as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    const at = mesh.geometry.getAttribute("position");
+    const index = mesh.geometry.getIndex();
+    const n = index ? index.count : at.count;
+    for (let i = 0; i + 2 < n; i += 3) tris.push([0, 1, 2].map((k) => new THREE.Vector3().fromBufferAttribute(at, index ? index.getX(i + k) : i + k).applyMatrix4(mesh.matrixWorld)));
+  });
+  return tris;
+};
+const seenBy = (tris: THREE.Vector3[][], to: (v: THREE.Vector3) => P2): Seen => {
+  const flat = tris.map((t) => t.map(to) as Tri);
+  return { tris: flat, box: flat.map((t) => [Math.min(t[0][0], t[1][0], t[2][0]), Math.min(t[0][1], t[1][1], t[2][1]), Math.max(t[0][0], t[1][0], t[2][0]), Math.max(t[0][1], t[1][1], t[2][1])]) };
+};
+/** The shop's drawer draws three darts at these places; every triangle of each, in the room. */
+const drawn = (tier: "rough" | "film", ids: string[], ps: Vec3[], qs: Thing["q"][]): THREE.Vector3[][][] => {
+  const drawer = buildShopScene(makeStage(tier), drawCtx);
+  const world = emptyWorld(config, config.seed, "capture", "hand.before-draw");
+  const copies = ids.map((id) => makeThing(world.things, BOUGHT.darts.kind, [0, 0, 0], { id, owner: "You", data: { bought: "bought.1" } }));
+  copies.forEach((c, k) => { c.p = [...ps[k]] as Vec3; c.q = [...qs[k]] as Thing["q"]; });
+  drawer.draw(world, frame(1), closed, 500);
+  const out = copies.map((c) => { const model = drawer.activePropsGroup.children.find((m) => m.userData.thing === c.id); expect(model, `${tier}: the shop draws ${c.id}`).toBeDefined(); return trisOf(model!); });
+  drawer.dispose();
+  return out;
+};
+
+describe("zz dart sweep", () => {
+  it("print", () => {
+    const item = "darts";
+    const eye = new THREE.Vector3(0, 1.2, 0.898);
+    const stillQ = new THREE.Quaternion(-0.234495, 0, 0, 0.972117).normalize();
+    const fovY = (config as unknown as { formats: { seatFovDegrees: number } }).formats.seatFovDegrees;
+    const f = H / 2 / Math.tan(rad(fovY) / 2);
+    const side = kindOf("dart").size[0];
+    const spacing0 = side + SERVE.besideM;
+    console.log(`ZZS the kind dart ${kindOf("dart").size.map(mm2).join(" x ")} mm; BOUGHT.darts ${JSON.stringify(BOUGHT.darts)}; SERVE.besideM ${mm2(SERVE.besideM)} mm: middle to middle ${mm2(spacing0)} mm; the order's outline ${orderKind(item)!.size.map(mm2).join(" x ")} mm`);
+    console.log(`ZZS the eye (${eye.toArray().join(", ")}) m; upright field of view ${fovY} degrees; a seat still ${W}x${H} px: ${f.toFixed(2)} px for a slope of 1; the still's camera q (${stillQ.toArray().map((c) => c.toFixed(6)).join(", ")}): turned ${deg(2 * Math.asin(-stillQ.x)).toFixed(2)} degrees down; the bar ${BAR} px (at 1360x765, half the size, the same room is half the px: ${BAR} px there are ${2 * BAR} px here)`);
+    // the table lays the order
+    const n = night();
+    n.step(2);
+    const place = orderChoice(n.world.things.list, item)!.landing;
+    n.slide("bought.1", item);
+    n.step(1);
+    const ids = boughtIds("bought.1", BOUGHT[item].count);
+    const made = ids.map((id) => n.world.things.list.find((t) => t.id === id)!);
+    expect(made.every(Boolean)).toBe(true);
+    const way = serveWayOf(n.world.things.list, made[0])!;
+    for (let tick = way.fromTick; tick <= way.restTick; tick++) n.step(1);
+    n.step(180);
+    const restY = made[0].p[1];
+    console.log(`ZZS the table's lay, at rest and 180 ticks on: the order's place (${mm2(place.at[0])}, ${mm2(place.at[1])}) mm, turn ${deg(place.yaw).toFixed(2)} degrees; ${made.map((t, k) => `dart ${k + 1} p (${t.p.map(mm2).join(", ")}) mm q (${t.q.map((c) => c.toFixed(6)).join(", ")})`).join("; ")}`);
+    // one dart as drawn, in its own frame (both tiers)
+    const ownOf = (tier: "rough" | "film") => {
+      const all = drawn(tier, ids, made.map((t) => [...t.p] as Vec3), made.map((t) => [...t.q] as Thing["q"]));
+      const owns = all.map((tris, k) => { const p = new THREE.Vector3(...made[k].p), qi = new THREE.Quaternion(...made[k].q).invert(); return tris.map((t) => t.map((v) => v.clone().sub(p).applyQuaternion(qi))); });
+      let worst = 0;
+      for (let k = 1; k < owns.length; k++) owns[k].forEach((t, i) => t.forEach((v, c) => { worst = Math.max(worst, v.distanceTo(owns[0][i][c])); }));
+      return { own: owns[0], worst, all };
+    };
+    const film = ownOf("film"), rough = ownOf("rough");
+    let tierWorst = film.own.length === rough.own.length ? 0 : Infinity;
+    if (film.own.length === rough.own.length) film.own.forEach((t, i) => t.forEach((v, c) => { tierWorst = Math.max(tierWorst, v.distanceTo(rough.own[i][c])); }));
+    const own = film.own;
+    const zs = own.flat().map((v) => v.z); const z0 = Math.min(...zs), z1 = Math.max(...zs);
+    const breadth = (pick: (z: number) => boolean) => { const xs = own.filter((t) => pick((t[0].z + t[1].z + t[2].z) / 3)).flat().map((v) => v.x); return xs.length ? Math.max(...xs) - Math.min(...xs) : 0; };
+    const low = breadth((z) => z < z0 + TAIL), high = breadth((z) => z > z1 - TAIL);
+    const isTail = low >= high ? (z: number) => z < z0 + TAIL : (z: number) => z > z1 - TAIL;
+    const tailOwn = own.filter((t) => isTail((t[0].z + t[1].z + t[2].z) / 3));
+    const tx = tailOwn.flat().map((v) => v.x), ty = tailOwn.flat().map((v) => v.y), tz = tailOwn.flat().map((v) => v.z);
+    console.log(`ZZS one dart as the shop draws it (film), in its own frame: ${own.length} triangles, ${tailOwn.length} in its tail (own z ${low >= high ? `${mm2(z0)}..${mm2(z0 + TAIL)}` : `${mm2(z1 - TAIL)}..${mm2(z1)}`} mm by the middles of triangles); the tail's corners own x ${mm2(Math.min(...tx))}..${mm2(Math.max(...tx))}, y ${mm2(Math.min(...ty))}..${mm2(Math.max(...ty))}, z ${mm2(Math.min(...tz))}..${mm2(Math.max(...tz))} mm: ${mm2(Math.max(...tx) - Math.min(...tx))} mm across, ${mm2(Math.max(...ty) - Math.min(...ty))} mm up, ${mm2(Math.max(...tz) - Math.min(...tz))} mm long; the three darts' own corners differ by at most ${(film.worst * 1000).toExponential(2)} mm; rough against film at most ${Number.isFinite(tierWorst) ? (tierWorst * 1000).toExponential(2) + " mm" : "ANOTHER COUNT OF TRIANGLES"}`);
+
+    type Lay = { at: [number, number]; yaw: number; spacing: number; self: number };
+    const layOf = (l: Lay): { ps: Vec3[]; qs: Thing["q"][] } => {
+      const ps: Vec3[] = [], qs: Thing["q"][] = [];
+      for (let k = 0; k < 3; k++) {
+        const a = (k - 1) * l.spacing;
+        ps.push([l.at[0] + a * Math.cos(l.yaw), restY, l.at[1] - a * Math.sin(l.yaw)]);
+        const t = l.yaw + l.self;
+        qs.push([0, Math.sin(t / 2), 0, Math.cos(t / 2)]);
+      }
+      return { ps, qs };
+    };
+    const camStill = new THREE.Matrix4().compose(eye, stillQ, new THREE.Vector3(1, 1, 1)).invert();
+    const read = (tails: THREE.Vector3[][][]) => {
+      const mid = new THREE.Vector3(); let count = 0;
+      for (const t of tails) for (const tri of t) for (const v of tri) { mid.add(v); count++; }
+      mid.divideScalar(count);
+      const camLook = new THREE.Matrix4().lookAt(eye, mid, new THREE.Vector3(0, 1, 0)).setPosition(eye).invert();
+      const pxBy = (cam: THREE.Matrix4) => (v: THREE.Vector3): P2 => { const c = v.clone().applyMatrix4(cam); return [W / 2 + (f * c.x) / -c.z, H / 2 - (f * c.y) / -c.z]; };
+      const above = tails.map((t) => seenBy(t, (v) => [v.x, v.z]));
+      const look = tails.map((t) => seenBy(t, pxBy(camLook)));
+      const still = tails.map((t) => seenBy(t, pxBy(camStill)));
+      const pair = (s: Seen[]) => [apart(s[0], s[1]), apart(s[1], s[2])] as [number, number];
+      const dist = eye.distanceTo(mid);
+      const box = still.map((s) => { const xs = s.tris.flat().map((q) => q[0]), ys = s.tris.flat().map((q) => q[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; });
+      return { above: pair(above), look: pair(look), still: pair(still), mid, dist, pxPerMm: f / (dist * 1000), slant: deg(Math.atan2(mid.x - eye.x, eye.z - mid.z)), box };
+    };
+    const tailsBySums = (l: Lay) => { const { ps, qs } = layOf(l); return ps.map((p, k) => { const q = new THREE.Quaternion(...qs[k]), o = new THREE.Vector3(...p); return tailOwn.map((t) => t.map((v) => v.clone().applyQuaternion(q).add(o))); }); };
+    const sums = (l: Lay) => read(tailsBySums(l));
+    const said = (r: ReturnType<typeof read>) => `from above 1-2 ${mm2(r.above[0])}, 2-3 ${mm2(r.above[1])} mm; LOOKED AT 1-2 ${r.look[0].toFixed(2)}, 2-3 ${r.look[1].toFixed(2)} px; THE STILL'S 1-2 ${r.still[0].toFixed(2)}, 2-3 ${r.still[1].toFixed(2)} px`;
+    const least = (r: ReturnType<typeof read>, cam: "look" | "still") => Math.min(r[cam][0], r[cam][1]);
+    const base: Lay = { at: [place.at[0], place.at[1]], yaw: place.yaw, spacing: spacing0, self: 0 };
+    const now = sums(base);
+    console.log(`ZZS AS LAID TODAY (the first place, ${mm2(spacing0)} mm middle to middle): ${said(now)}; the middle of the three tails (${now.mid.toArray().map(mm2).join(", ")}) mm, ${mm2(now.dist)} mm from the eye; there 1 mm across the line of sight is ${now.pxPerMm.toFixed(3)} px; the line of sight to it, seen from above, stands ${now.slant.toFixed(2)} degrees off the darts' own length; in the still its tails lie at ${now.box.map((b, k) => `dart ${k + 1} x ${b[0].toFixed(1)}..${b[2].toFixed(1)} y ${b[1].toFixed(1)}..${b[3].toFixed(1)}`).join("; ")}`);
+
+    // (A) spacing alone
+    const rowsA: string[] = [];
+    for (let s = 20; s <= 60; s += 2) { const r = sums({ ...base, spacing: s / 1000 }); rowsA.push(`${s} mm: above ${mm2(Math.min(...r.above))} mm, looked at ${least(r, "look").toFixed(2)} px, the still's ${least(r, "still").toFixed(2)} px`); }
+    console.log(`ZZS (A) SPACING ALONE, the turn as laid, the first place; the lesser of the two neighbour pairs: ${rowsA.join(" | ")}`);
+    const leastSpacing = (l: Lay, cam: "look" | "still", bar: number): number | null => {
+      let lo = spacing0, hi = 0.2;
+      if (least(sums({ ...l, spacing: lo }), cam) >= bar) return lo;
+      if (least(sums({ ...l, spacing: hi }), cam) < bar) return null;
+      for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2; if (least(sums({ ...l, spacing: m }), cam) >= bar) hi = m; else lo = m; }
+      return Math.ceil(hi * 100000 - 1e-6) / 100000;
+    };
+    const outline = (s: number) => 3 * side + 2 * (s - side);
+    const ans: { name: string; lay: Lay }[] = [];
+    for (const bar of [BAR, 2 * BAR]) for (const cam of ["look", "still"] as const) {
+      const s = leastSpacing(base, cam, bar);
+      if (s === null) { console.log(`ZZS (A) THE LEAST SPACING for ${bar} px, ${cam === "look" ? "LOOKED AT" : "THE STILL'S"}: none up to 200 mm`); continue; }
+      const r = sums({ ...base, spacing: s });
+      console.log(`ZZS (A) THE LEAST SPACING for ${bar} px, ${cam === "look" ? "LOOKED AT" : "THE STILL'S"}: ${mm2(s)} mm middle to middle (besideM ${mm2(s - side)} mm; today ${mm2(SERVE.besideM)}); the order's outline then ${mm2(outline(s))} mm broad (today ${mm2(outline(spacing0))}); there ${said(r)}`);
+      if (bar === BAR) ans.push({ name: `(A) spacing ${mm2(s)} mm, ${cam}`, lay: { ...base, spacing: s } });
+    }
+    // (B) each dart turned about its own middle, the middles as laid
+    const sweepTurn = (l: Lay, key: "self" | "yaw", cam: "look" | "still") => {
+      let best = { d: 0, v: -1, r: sums(l) }; const over: number[] = [];
+      for (let d = -90; d <= 90; d += 1) { const r = sums({ ...l, [key]: l[key] + rad(d) }); const v = least(r, cam); if (v > best.v) best = { d, v, r }; if (v >= BAR) over.push(d); }
+      return { best, over };
+    };
+    const runs = (ds: number[]) => { if (!ds.length) return "none"; const out: string[] = []; let a = ds[0], b = ds[0]; for (const d of ds.slice(1)) { if (d === b + 1) b = d; else { out.push(a === b ? `${a}` : `${a}..${b}`); a = b = d; } } out.push(a === b ? `${a}` : `${a}..${b}`); return out.join(", "); };
+    for (const [key, name] of [["self", "(B) EACH DART TURNED ABOUT ITS OWN MIDDLE, the three middles as laid (a turn of +d degrees about +y, as landingQ turns)"], ["yaw", "(C) THE ORDER TURNED AS ONE about its middle (the place's yaw; the darts stay side by side)"]] as const) {
+      const rows: string[] = [];
+      for (let d = -90; d <= 90; d += 10) { const r = sums({ ...base, [key]: base[key] + rad(d) }); rows.push(`${d}: above ${mm2(Math.min(...r.above))} mm, looked at ${least(r, "look").toFixed(2)}, the still's ${least(r, "still").toFixed(2)} px`); }
+      console.log(`ZZS ${name}, ${mm2(spacing0)} mm middle to middle, the first place; the lesser of the two pairs: ${rows.join(" | ")}`);
+      for (const cam of ["look", "still"] as const) {
+        const s = sweepTurn(base, key, cam);
+        console.log(`ZZS ${name.slice(0, 3)} by whole degrees -90..90, ${cam === "look" ? "LOOKED AT" : "THE STILL'S"}: ${BAR} px or more at turns ${runs(s.over)}; the most at ${s.best.d} degrees: ${said(s.best.r)}`);
+        if (s.best.v >= BAR) ans.push({ name: `${name.slice(0, 3)} turn ${s.best.d} degrees, ${cam}`, lay: { ...base, [key]: base[key] + rad(s.best.d) } });
+      }
+    }
+    // (C) again by tenths of a degree about the best whole degree
+    for (const cam of ["look", "still"] as const) {
+      const whole = sweepTurn(base, "yaw", cam).best.d;
+      let best = { d: whole, v: -1, r: now }; const over: number[] = [];
+      for (let t = -20; t <= 20; t++) { const d = whole + t / 10; const r = sums({ ...base, yaw: base.yaw + rad(d) }); const v = least(r, cam); if (v > best.v) best = { d, v, r }; if (v >= BAR) over.push(d); }
+      console.log(`ZZS (C) by tenths of a degree ${(whole - 2).toFixed(1)}..${(whole + 2).toFixed(1)}, ${cam === "look" ? "LOOKED AT" : "THE STILL'S"}: ${BAR} px or more at ${over.length ? `${over[0].toFixed(1)}..${over[over.length - 1].toFixed(1)} (${over.length} of 41 turns)` : "none"}; the most at ${best.d.toFixed(1)} degrees: ${said(best.r)}`);
+    }
+    // (D) spacing by the order's turn
+    const rowsD: string[] = [];
+    for (let d = -90; d <= 90; d += 15) { const l = { ...base, yaw: base.yaw + rad(d) }; const a = leastSpacing(l, "look", BAR), b = leastSpacing(l, "still", BAR); rowsD.push(`${d}: looked at ${a === null ? "none" : mm2(a)}, the still's ${b === null ? "none" : mm2(b)} mm`); }
+    console.log(`ZZS (D) THE LEAST SPACING for ${BAR} px BY THE ORDER'S TURN, the first place: ${rowsD.join(" | ")}`);
+    // (E) every place of the darts' list
+    const places = servePlacesOf(item);
+    console.log(`ZZS (E) EVERY PLACE OF THE DARTS' LIST (src/scenes/table/serve-places.json, ${places.length} places; x, z mm; turn degrees; room mm as the list says):`);
+    places.forEach((p, i) => {
+      const l: Lay = { at: [p.at[0], p.at[1]], yaw: p.yaw, spacing: spacing0, self: 0 };
+      const r = sums(l);
+      const a = leastSpacing(l, "look", BAR), b = leastSpacing(l, "still", BAR);
+      const t = sweepTurn(l, "yaw", "still");
+      console.log(`ZZS (E) place ${i + 1} (${mm2(p.at[0])}, ${mm2(p.at[1])}) turn ${deg(p.yaw).toFixed(0)} room ${mm2(p.room)}: today ${said(r)}; sight line ${r.slant.toFixed(2)} degrees off straight ahead, ${r.pxPerMm.toFixed(3)} px a mm; least spacing for ${BAR} px: looked at ${a === null ? "none" : mm2(a)}, the still's ${b === null ? "none" : mm2(b)} mm; turned as one from its turn, the still's: ${BAR} px or more at ${runs(t.over)}; the most ${t.best.v.toFixed(2)} px at ${t.best.d}`);
+    });
+    // (F) every place: the order turned as one AND another spacing: the least spacing over the turns within 6 degrees of the place's best turn
+    let worstF = { i: 0, s: 0, d: 0 };
+    places.forEach((p, i) => {
+      const l: Lay = { at: [p.at[0], p.at[1]], yaw: p.yaw, spacing: spacing0, self: 0 };
+      const out: string[] = [];
+      for (const cam of ["look", "still"] as const) {
+        const t = sweepTurn(l, "yaw", cam).best.d;
+        let best: { d: number; s: number } | null = null;
+        for (let d = t - 6; d <= t + 6; d++) { const s = leastSpacing({ ...l, yaw: l.yaw + rad(d) }, cam, BAR); if (s !== null && (best === null || s < best.s)) best = { d, s }; }
+        out.push(`${cam === "look" ? "looked at" : "the still's"}: ${best === null ? "none" : `${mm2(best.s)} mm at ${best.d} degrees from its turn (the darts' length then ${(deg(p.yaw) + best.d).toFixed(0)} degrees about +y)`}`);
+        if (best !== null && best.s > worstF.s) worstF = { i: i + 1, s: best.s, d: best.d };
+        if (i === 0 && best !== null) ans.push({ name: `(F) place 1, turn ${best.d} degrees and spacing ${mm2(best.s)} mm, ${cam}`, lay: { ...l, yaw: l.yaw + rad(best.d), spacing: best.s } });
+      }
+      console.log(`ZZS (F) place ${i + 1}, TURNED AS ONE AND SPACED, the least spacing for ${BAR} px: ${out.join("; ")}`);
+    });
+    console.log(`ZZS (F) over the ${places.length} places and both cameras the greatest of those least spacings: ${mm2(worstF.s)} mm (place ${worstF.i}): besideM ${mm2(worstF.s - side)} mm, the order's outline ${mm2(outline(worstF.s))} mm broad`);
+    // the answers drawn again by the shop's drawer
+    for (const a of ans) {
+      const { ps, qs } = layOf(a.lay);
+      const all = drawn("film", ids, ps, qs);
+      const tails = all.map((tris, k) => { const p = new THREE.Vector3(...ps[k]), qi = new THREE.Quaternion(...qs[k]).invert(); return tris.filter((t) => { const o = t.map((v) => v.clone().sub(p).applyQuaternion(qi)); return isTail((o[0].z + o[1].z + o[2].z) / 3); }); });
+      const bySums = tailsBySums(a.lay);
+      let worst = tails.every((t, k) => t.length === bySums[k].length) ? 0 : Infinity;
+      if (Number.isFinite(worst)) tails.forEach((t, k) => t.forEach((tri, i) => tri.forEach((v, c) => { worst = Math.max(worst, v.distanceTo(bySums[k][i][c])); })));
+      console.log(`ZZS DRAWN AGAIN by the shop's drawer (film), ${a.name}: darts at ${ps.map((p) => `(${p.map(mm2).join(", ")})`).join(", ")} mm, q (${qs[0].map((c) => c.toFixed(6)).join(", ")}): ${said(read(tails))}; a corner as drawn lies at most ${Number.isFinite(worst) ? (worst * 1000).toExponential(2) + " mm" : "ANOTHER COUNT"} from the sums`);
+    }
+  }, 3600000);
+});
