@@ -129,6 +129,15 @@ const IN_HAND_M = 0.15;
 const ON_WAY_M = 0.25;
 /** The men whose turn on a way is held: every man since the show's commit (see the head of this file). */
 const TURN_HELD: readonly Man[] = MEN;
+/**
+ * THE WAYS UP AND DOWN (the lead's B5261 (2), Dec 9, 2026; bar 2 of
+ * pipeline/look/bench/table_tools/fan-fourth-form.BARS.md): on every tick of a way of a man's card between his
+ * row and his hand the largest step as drawn is at most this, metres: "the row's own 50 mm a tick". A tick of a
+ * way: the card has a way on it (`data.fanUp`) or had one on the tick before (the step that ends it). The ticks
+ * the way stands for his body's step are among them; the cut's own tick, when the world has laid no way yet, is
+ * read by tests/table.loosesteps.
+ */
+const WAY_STEP_MOST_M = 0.05;
 /** Steps of a card that left a hand on a path, read in the night at the least, by man (MEASURED seed 2: 873, 818, 738). */
 const RIDE_STEPS_LEAST = 300;
 
@@ -251,13 +260,23 @@ describe("a card of a man goes between his row and his hand over ticks (B528, B7
       let wentWithHold = 0;
       let wentWithHoldMost = 0;
       let wentWithHoldAt = "";
+      // THE WAYS UP AND DOWN (B5261, 2): the steps of a card on a tick of its way, by man.
+      let fanWaysWas = new Set<string>();
+      const waySteps: Record<Man, { steps: number; over: number; went: number; stood: number; up: number; down: number }> = {
+        Sal: { steps: 0, over: 0, went: 0, stood: 0, up: 0, down: 0 },
+        Vince: { steps: 0, over: 0, went: 0, stood: 0, up: 0, down: 0 },
+        Donnie: { steps: 0, over: 0, went: 0, stood: 0, up: 0, down: 0 },
+      };
+      let wayStepMost = 0;
+      let wayStepMostAt = "";
+      const wayStepOver: { d: number; line: string }[] = [];
       for (let i = 0; i < 400000 && !world.game.over; i++) {
         n.engine.step(1);
         scene.draw(world, SEED);
         ticks += 1;
         const holdNow = holdAt();
         // His cards that no path moves: in his fan, and in his row (where a fan is laid and taken up from).
-        const his = new Map<string, { man: Man; hid: boolean; way: boolean; show: boolean }>();
+        const his = new Map<string, { man: Man; hid: boolean; way: boolean; show: boolean; up: boolean }>();
         // The cards a path moves with some of their way from a man's hand still on them (a fold, a discard, a gather).
         const riders = new Map<string, Man>();
         for (const t of world.things.list) {
@@ -266,7 +285,7 @@ describe("a card of a man goes between his row and his hand over ticks (B528, B7
             if (from && (MEN as readonly string[]).includes(from.seat)) riders.set(t.id, from.seat as Man);
           }
           if (t.kind !== "card" || (t.data.spot !== "fan" && t.data.spot !== "row") || t.data.path || t.where === "away" || !(MEN as readonly string[]).includes(String(t.data.seat))) continue;
-          his.set(t.id, { man: t.data.seat as Man, hid: t.data.faceUp !== true, way: typeof t.data.fanUp === "number", show: typeof t.data.showUp === "number" });
+          his.set(t.id, { man: t.data.seat as Man, hid: t.data.faceUp !== true, way: typeof t.data.fanUp === "number", show: typeof t.data.showUp === "number", up: t.data.spot === "fan" });
         }
         const upNow = new Map<string, number>();
         for (const [id, card] of his) {
@@ -309,6 +328,7 @@ describe("a card of a man goes between his row and his hand over ticks (B528, B7
         const turnsNow = new Map<string, THREE.Quaternion>();
         const waysNow = new Set<string>();
         const ridesNow = new Map<string, THREE.Quaternion>();
+        const fanWaysNow = new Set<string>();
         if (his.size > 0 || riders.size > 0) {
           cards.updateWorldMatrix(true, false);
           const rows = cards.userData.rows as string[];
@@ -365,6 +385,7 @@ describe("a card of a man goes between his row and his hand over ticks (B528, B7
             }
             turnsNow.set(rows[r]!, turnedTo);
             if (card.way || card.show) waysNow.add(rows[r]!);
+            if (card.way) fanWaysNow.add(rows[r]!);
             if (card.way) onWay += 1;
             // A card's own y is its face: a card that lies has it up or down.
             // A card on the show's turn stands where it lies in his row for the ticks of the turn (B1066, 1): it is
@@ -399,6 +420,24 @@ describe("a card of a man goes between his row and his hand over ticks (B528, B7
             const d = Math.hypot(at[0] - was[0], at[1] - was[1], at[2] - was[2]);
             const at1 = `tick ${world.tick}, ${rows[r]}, ${man} doing "${world.men[man].action}"`;
             const handsOwn = holdNow[man].distanceTo(holdWas[man]) > STEP_MOST_M;
+            if (card.way || fanWaysWas.has(rows[r]!)) {
+              // A tick of its way between row and hand (B5261, 2): the way went on, or stood for his body's step.
+              const w = waySteps[man];
+              const went = upNow.get(rows[r]!) !== upBefore.get(rows[r]!);
+              w.steps += 1;
+              if (d > WAY_STEP_MOST_M) {
+                w.over += 1;
+                if (went) w.went += 1;
+                else w.stood += 1;
+                if (card.up) w.up += 1;
+                else w.down += 1;
+                wayStepOver.push({ d, line: `${(d * 1000).toFixed(2)} mm at ${at1}, ${card.up ? "up" : "down"}, ${went ? "the way went on" : "the way stood"}, his hold went ${(holdNow[man].distanceTo(holdWas[man]) * 1000).toFixed(2)} mm` });
+              }
+              if (d > wayStepMost) {
+                wayStepMost = d;
+                wayStepMostAt = `${at1}, ${card.up ? "up" : "down"}, ${went ? "the way went on" : "the way stood"}, his hold went ${(holdNow[man].distanceTo(holdWas[man]) * 1000).toFixed(2)} mm`;
+              }
+            }
             steps += 1;
             if (d > STEP_MOST_M) {
               (handsOwn ? hands : tables)[man] += 1;
@@ -420,6 +459,7 @@ describe("a card of a man goes between his row and his hand over ticks (B528, B7
         turns = turnsNow;
         rides = ridesNow;
         waysWas = waysNow;
+        fanWaysWas = fanWaysNow;
         holdWas = holdNow;
       }
       expect(world.game.over, "the night was played to its end").toBe(true);
@@ -428,6 +468,11 @@ describe("a card of a man goes between his row and his hand over ticks (B528, B7
       console.log(
         `MEASURED rough, seed ${SEED}, ${read.timed} (${read.said}), ${ticks} ticks, ${steps} steps of the men's cards in fan and row, ${onWay} of them drawn on a way: over ${STEP_MOST_M * 1000} mm by the table ${table} (Sal ${tables.Sal}, Vince ${tables.Vince}, Donnie ${tables.Donnie}), the largest ${(tableLargest * 1000).toFixed(1)} mm at ${tableLargestAt}; with the hold's own step over ${STEP_MOST_M * 1000} mm ${hand} (Sal ${hands.Sal}, Vince ${hands.Vince}, Donnie ${hands.Donnie})${handTicks.size > 0 ? `, at ${[...handTicks].join(", ")}` : ""}; the largest of all ${(largest * 1000).toFixed(1)} mm at ${largestAt}; by action: ${[...byAction.entries()].sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join("; ") || "none"}; standing cards over ${IN_HAND_M} m from the hold ${far}; the least face angle of a card not face up ${faceLeast.toFixed(1)} degrees at ${faceAt}`,
       );
+      const wayOverAll = waySteps.Sal.over + waySteps.Vince.over + waySteps.Donnie.over;
+      console.log(
+        `MEASURED the same night, THE WAYS UP AND DOWN (B5261 (2), the bar ${WAY_STEP_MOST_M * 1000} mm on every tick of a way): steps read on a tick of a way ${MEN.map((m) => `${m} ${waySteps[m].steps}`).join(", ")}; over ${WAY_STEP_MOST_M * 1000} mm ${wayOverAll}: ${MEN.map((m) => `${m} ${waySteps[m].over} (${waySteps[m].went} on a tick the way went on, ${waySteps[m].stood} on a tick it stood; ${waySteps[m].up} up, ${waySteps[m].down} down)`).join(", ")}; the largest ${(wayStepMost * 1000).toFixed(2)} mm at ${wayStepMostAt}; the twelve largest over: ${wayStepOver.sort((a, b) => b.d - a.d).slice(0, 12).map((w) => w.line).join("; ") || "none"}`,
+      );
+      expect.soft(wayStepMost, `B5261 (2), bar 2: the largest step of a man's card on a tick of its way between row and hand, at ${wayStepMostAt}; over ${WAY_STEP_MOST_M * 1000} mm on ${wayOverAll} steps`).toBeLessThanOrEqual(WAY_STEP_MOST_M);
       expect(onWay, "cards were drawn on a way in this night").toBeGreaterThan(1000);
       expect(tableLargest, `the table's largest step, at ${tableLargestAt}`).toBeLessThan(TABLE_LARGEST_UNDER_M);
       expect(table, "the table's steps over 60 mm").toBeLessThanOrEqual(TABLE_OVER_MOST);
