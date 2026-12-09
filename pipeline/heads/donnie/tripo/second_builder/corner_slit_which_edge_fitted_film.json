@@ -1,0 +1,297 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/corner_slit_which_edge.py",
+ "toolSha256": "18070bd31303fc0d5cceb53c9df06a13333e9a4310980ef65aa3b3fbe73a27b5",
+ "says": "B4435: which lip's edge opens the slit; film ecafd11e fitted 2da45963. thePagesSmile: SMILE_MIX_BY_MAN.Donnie on 01cede1a (STATED); hold: the hold with no jaw as 01cede1a lays it.",
+ "how": "corner_slit_which_edge.py: a READER on a fitted head file's own points (B4435: for the slit, which lip's edge opens it). It\nreads the same loop as corner_slit_by_points.py (the skin's edge the mouth's piece hangs on, cut at its two ends in x into an upper\nand a lower chain) and says, at each face and at each distance inside a corner (along x), how far each chain's edge stands from\nthe corner point's own height: the upper edge's y less the corner's y, and the corner's y less the lower edge's y (each by a\nstraight line between the chain's two points on either side of that x). Their sum is corner_slit_by_points.py's opening. Beside\neach, the change from rest: that is how much of the slit each lip's edge opens at that face. It draws nothing, changes no file\nand judges nothing; it reads the loop, not the picture.\n",
+ "faces": {
+  "thePagesSmile": {
+   "mouthSmileLeft": 0.74,
+   "mouthSmileRight": 0.74,
+   "cheekSquintLeft": 0.48,
+   "cheekSquintRight": 0.48
+  },
+  "hold": {
+   "mouthSmileLeft": 0.75,
+   "mouthSmileRight": 0.75,
+   "cheekSquintLeft": 0.5,
+   "cheekSquintRight": 0.5,
+   "mouthLowerDownLeft": 0.4,
+   "mouthLowerDownRight": 0.4
+  },
+  "smileAlone075": {
+   "mouthSmileLeft": 0.75,
+   "mouthSmileRight": 0.75
+  },
+  "lowerDownAlone04": {
+   "mouthLowerDownLeft": 0.4,
+   "mouthLowerDownRight": 0.4
+  }
+ },
+ "mmInsideTheCorner": [
+  0.5,
+  1,
+  1.5,
+  2
+ ],
+ "checkout": {
+  "commit": "aaf74cc44df12157436038074d6831d5e50fa4ef",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "tiers": {
+  "film": {
+   "file": "w7.n.film.glb",
+   "sha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+   "loopPoints": 81,
+   "faces": {
+    "thePagesSmile": {
+     "pictureRight": {
+      "0.5": {
+       "upperEdgeOverTheCornerMm": 0.11,
+       "cornerOverTheLowerEdgeMm": 1.15,
+       "openMm": 1.27,
+       "upperEdgesChangeFromRestMm": -0.2,
+       "lowerEdgesChangeFromRestMm": 1.04
+      },
+      "1": {
+       "upperEdgeOverTheCornerMm": 0.12,
+       "cornerOverTheLowerEdgeMm": 1.15,
+       "openMm": 1.26,
+       "upperEdgesChangeFromRestMm": -0.38,
+       "lowerEdgesChangeFromRestMm": 0.89
+      },
+      "1.5": {
+       "upperEdgeOverTheCornerMm": 0.11,
+       "cornerOverTheLowerEdgeMm": 1.14,
+       "openMm": 1.24,
+       "upperEdgesChangeFromRestMm": -0.39,
+       "lowerEdgesChangeFromRestMm": 0.82
+      },
+      "2": {
+       "upperEdgeOverTheCornerMm": -0.27,
+       "cornerOverTheLowerEdgeMm": 1.13,
+       "openMm": 0.86,
+       "upperEdgesChangeFromRestMm": -0.38,
+       "lowerEdgesChangeFromRestMm": 1.11
+      }
+     },
+     "pictureLeft": {
+      "0.5": {
+       "upperEdgeOverTheCornerMm": -0.09,
+       "cornerOverTheLowerEdgeMm": 0.55,
+       "openMm": 0.46,
+       "upperEdgesChangeFromRestMm": -0.43,
+       "lowerEdgesChangeFromRestMm": 0.44
+      },
+      "1": {
+       "upperEdgeOverTheCornerMm": -0.02,
+       "cornerOverTheLowerEdgeMm": 0.54,
+       "openMm": 0.53,
+       "upperEdgesChangeFromRestMm": -0.69,
+       "lowerEdgesChangeFromRestMm": 0.35
+      },
+      "1.5": {
+       "upperEdgeOverTheCornerMm": -0.05,
+       "cornerOverTheLowerEdgeMm": 0.54,
+       "openMm": 0.49,
+       "upperEdgesChangeFromRestMm": -0.81,
+       "lowerEdgesChangeFromRestMm": 0.15
+      },
+      "2": {
+       "upperEdgeOverTheCornerMm": -0.51,
+       "cornerOverTheLowerEdgeMm": 0.45,
+       "openMm": -0.06,
+       "upperEdgesChangeFromRestMm": -1.02,
+       "lowerEdgesChangeFromRestMm": 0.47
+      }
+     }
+    },
+    "hold": {
+     "pictureRight": {
+      "0.5": {
+       "upperEdgeOverTheCornerMm": 0.12,
+       "cornerOverTheLowerEdgeMm": 1.34,
+       "openMm": 1.46,
+       "upperEdgesChangeFromRestMm": -0.19,
+       "lowerEdgesChangeFromRestMm": 1.23
+      },
+      "1": {
+       "upperEdgeOverTheCornerMm": 0.14,
+       "cornerOverTheLowerEdgeMm": 1.37,
+       "openMm": 1.51,
+       "upperEdgesChangeFromRestMm": -0.36,
+       "lowerEdgesChangeFromRestMm": 1.11
+      },
+      "1.5": {
+       "upperEdgeOverTheCornerMm": 0.14,
+       "cornerOverTheLowerEdgeMm": 1.41,
+       "openMm": 1.55,
+       "upperEdgesChangeFromRestMm": -0.36,
+       "lowerEdgesChangeFromRestMm": 1.09
+      },
+      "2": {
+       "upperEdgeOverTheCornerMm": -0.36,
+       "cornerOverTheLowerEdgeMm": 1.44,
+       "openMm": 1.08,
+       "upperEdgesChangeFromRestMm": -0.48,
+       "lowerEdgesChangeFromRestMm": 1.43
+      }
+     },
+     "pictureLeft": {
+      "0.5": {
+       "upperEdgeOverTheCornerMm": -0.14,
+       "cornerOverTheLowerEdgeMm": 0.49,
+       "openMm": 0.36,
+       "upperEdgesChangeFromRestMm": -0.47,
+       "lowerEdgesChangeFromRestMm": 0.38
+      },
+      "1": {
+       "upperEdgeOverTheCornerMm": -0.1,
+       "cornerOverTheLowerEdgeMm": 0.56,
+       "openMm": 0.47,
+       "upperEdgesChangeFromRestMm": -0.77,
+       "lowerEdgesChangeFromRestMm": 0.37
+      },
+      "1.5": {
+       "upperEdgeOverTheCornerMm": -0.11,
+       "cornerOverTheLowerEdgeMm": 0.63,
+       "openMm": 0.52,
+       "upperEdgesChangeFromRestMm": -0.87,
+       "lowerEdgesChangeFromRestMm": 0.24
+      },
+      "2": {
+       "upperEdgeOverTheCornerMm": -0.57,
+       "cornerOverTheLowerEdgeMm": 0.62,
+       "openMm": 0.05,
+       "upperEdgesChangeFromRestMm": -1.09,
+       "lowerEdgesChangeFromRestMm": 0.64
+      }
+     }
+    },
+    "smileAlone075": {
+     "pictureRight": {
+      "0.5": {
+       "upperEdgeOverTheCornerMm": 0.13,
+       "cornerOverTheLowerEdgeMm": 0.81,
+       "openMm": 0.95,
+       "upperEdgesChangeFromRestMm": -0.18,
+       "lowerEdgesChangeFromRestMm": 0.7
+      },
+      "1": {
+       "upperEdgeOverTheCornerMm": 0.17,
+       "cornerOverTheLowerEdgeMm": 0.93,
+       "openMm": 1.1,
+       "upperEdgesChangeFromRestMm": -0.33,
+       "lowerEdgesChangeFromRestMm": 0.67
+      },
+      "1.5": {
+       "upperEdgeOverTheCornerMm": 0.18,
+       "cornerOverTheLowerEdgeMm": 0.91,
+       "openMm": 1.08,
+       "upperEdgesChangeFromRestMm": -0.33,
+       "lowerEdgesChangeFromRestMm": 0.59
+      },
+      "2": {
+       "upperEdgeOverTheCornerMm": -0.16,
+       "cornerOverTheLowerEdgeMm": 0.89,
+       "openMm": 0.73,
+       "upperEdgesChangeFromRestMm": -0.27,
+       "lowerEdgesChangeFromRestMm": 0.87
+      }
+     },
+     "pictureLeft": {
+      "0.5": {
+       "upperEdgeOverTheCornerMm": -0.07,
+       "cornerOverTheLowerEdgeMm": 0.31,
+       "openMm": 0.25,
+       "upperEdgesChangeFromRestMm": -0.4,
+       "lowerEdgesChangeFromRestMm": 0.2
+      },
+      "1": {
+       "upperEdgeOverTheCornerMm": 0.01,
+       "cornerOverTheLowerEdgeMm": 0.36,
+       "openMm": 0.37,
+       "upperEdgesChangeFromRestMm": -0.65,
+       "lowerEdgesChangeFromRestMm": 0.17
+      },
+      "1.5": {
+       "upperEdgeOverTheCornerMm": 0.1,
+       "cornerOverTheLowerEdgeMm": 0.4,
+       "openMm": 0.5,
+       "upperEdgesChangeFromRestMm": -0.67,
+       "lowerEdgesChangeFromRestMm": 0.01
+      },
+      "2": {
+       "upperEdgeOverTheCornerMm": -0.31,
+       "cornerOverTheLowerEdgeMm": 0.28,
+       "openMm": -0.04,
+       "upperEdgesChangeFromRestMm": -0.83,
+       "lowerEdgesChangeFromRestMm": 0.3
+      }
+     }
+    },
+    "lowerDownAlone04": {
+     "pictureRight": {
+      "0.5": {
+       "upperEdgeOverTheCornerMm": 0.32,
+       "cornerOverTheLowerEdgeMm": 0.21,
+       "openMm": 0.52,
+       "upperEdgesChangeFromRestMm": 0.0,
+       "lowerEdgesChangeFromRestMm": 0.1
+      },
+      "1": {
+       "upperEdgeOverTheCornerMm": 0.52,
+       "cornerOverTheLowerEdgeMm": 0.37,
+       "openMm": 0.88,
+       "upperEdgesChangeFromRestMm": 0.02,
+       "lowerEdgesChangeFromRestMm": 0.11
+      },
+      "1.5": {
+       "upperEdgeOverTheCornerMm": 0.5,
+       "cornerOverTheLowerEdgeMm": 0.48,
+       "openMm": 0.98,
+       "upperEdgesChangeFromRestMm": -0.01,
+       "lowerEdgesChangeFromRestMm": 0.16
+      },
+      "2": {
+       "upperEdgeOverTheCornerMm": -0.22,
+       "cornerOverTheLowerEdgeMm": 0.22,
+       "openMm": -0.0,
+       "upperEdgesChangeFromRestMm": -0.34,
+       "lowerEdgesChangeFromRestMm": 0.21
+      }
+     },
+     "pictureLeft": {
+      "0.5": {
+       "upperEdgeOverTheCornerMm": 0.29,
+       "cornerOverTheLowerEdgeMm": 0.05,
+       "openMm": 0.33,
+       "upperEdgesChangeFromRestMm": -0.05,
+       "lowerEdgesChangeFromRestMm": -0.06
+      },
+      "1": {
+       "upperEdgeOverTheCornerMm": 0.58,
+       "cornerOverTheLowerEdgeMm": 0.21,
+       "openMm": 0.79,
+       "upperEdgesChangeFromRestMm": -0.09,
+       "lowerEdgesChangeFromRestMm": 0.02
+      },
+      "1.5": {
+       "upperEdgeOverTheCornerMm": 0.7,
+       "cornerOverTheLowerEdgeMm": 0.37,
+       "openMm": 1.07,
+       "upperEdgesChangeFromRestMm": -0.07,
+       "lowerEdgesChangeFromRestMm": -0.02
+      },
+      "2": {
+       "upperEdgeOverTheCornerMm": 0.44,
+       "cornerOverTheLowerEdgeMm": 0.1,
+       "openMm": 0.54,
+       "upperEdgesChangeFromRestMm": -0.07,
+       "lowerEdgesChangeFromRestMm": 0.12
+      }
+     }
+    }
+   }
+  }
+ }
+}
