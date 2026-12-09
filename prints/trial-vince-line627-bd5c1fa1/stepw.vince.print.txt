@@ -1,0 +1,53 @@
+VINCE'S TRIAL bd5c1fa1cd15afd74500e53aaf196a87396a9f8f: THE WRIST'S STEP ONTO TICK 52,344, THE 0.15 mm IN PX BY SUM, AND THE READ OF Z94'S FILES ON THE SCRATCH MERGE (B5273 (3))
+Made 2026-12-09 13:14:09 Mountain Time by men_glass_holds_builder. A print, not a proof; no picture drawn; nothing named to the joiner.
+
+1. THE STEP WINDOW, MEASURED on clean bd5c1fa1 (probe zz.stepw.vince.test.ts, tsc 0, 1 passed, 27 s), seed 3, rough, ticks 52,300 to 52,364:
+tick 52304 | idle | the wrist's step onto this tick, mm: the file smooth 0.2877, the trial smooth 0.2877 (+0.0000), the join in steps 0.2877 | the wrist apart, mm: steps-smooth 0.0000, steps-trial 0.0000
+tick 52308 | idle | the wrist's step onto this tick, mm: the file smooth 0.2629, the trial smooth 0.2629 (+0.0000), the join in steps 0.2629 | the wrist apart, mm: steps-smooth 0.0000, steps-trial 0.0000
+tick 52312 | idle | the wrist's step onto this tick, mm: the file smooth 0.2491, the trial smooth 0.2491 (+0.0000), the join in steps 0.2491 | the wrist apart, mm: steps-smooth 0.0000, steps-trial 0.0000
+tick 52316 | idle | the wrist's step onto this tick, mm: the file smooth 0.2760, the trial smooth 0.2760 (+0.0000), the join in steps 0.2760 | the wrist apart, mm: steps-smooth 0.0000, steps-trial 0.0000
+tick 52320 | idle | the wrist's step onto this tick, mm: the file smooth 0.2927, the trial smooth 0.2927 (+0.0000), the join in steps 0.2927 | the wrist apart, mm: steps-smooth 0.0000, steps-trial 0.0000
+tick 52324 | idle | the wrist's step onto this tick, mm: the file smooth 0.7727, the trial smooth 0.7727 (+0.0000), the join in steps 0.7727 | the wrist apart, mm: steps-smooth 0.0000, steps-trial 0.0000
+tick 52328 | ante | the wrist's step onto this tick, mm: the file smooth 40.7195, the trial smooth 40.1167 (-0.6028), the join in steps 40.1167 | the wrist apart, mm: steps-smooth 0.7881, steps-trial 0.0000
+tick 52332 | ante | the wrist's step onto this tick, mm: the file smooth 39.9334, the trial smooth 40.0833 (+0.1498), the join in steps 40.0833 | the wrist apart, mm: steps-smooth 0.5911, steps-trial 0.0000
+tick 52336 | ante | the wrist's step onto this tick, mm: the file smooth 39.9109, the trial smooth 40.0608 (+0.1499), the join in steps 40.0608 | the wrist apart, mm: steps-smooth 0.3941, steps-trial 0.0000
+tick 52340 | ante | the wrist's step onto this tick, mm: the file smooth 39.8995, the trial smooth 40.0494 (+0.1500), the join in steps 40.0494 | the wrist apart, mm: steps-smooth 0.1970, steps-trial 0.0000
+tick 52344 | ante | the wrist's step onto this tick, mm: the file smooth 39.8994, the trial smooth 40.0494 (+0.1500), the join in steps 40.0494 | the wrist apart, mm: steps-smooth 0.0000, steps-trial 0.0000
+tick 52348 | ante | the wrist's step onto this tick, mm: the file smooth 12.1533, the trial smooth 12.1533 (+0.0000), the join in steps 12.1533 | the wrist apart, mm: steps-smooth 0.0000, steps-trial 0.0000
+tick 52352 | ante | the wrist's step onto this tick, mm: the file smooth 12.1045, the trial smooth 12.1045 (+0.0000), the join in steps 12.1045 | the wrist apart, mm: steps-smooth 0.0000, steps-trial 0.0000
+tick 52356 | ante | the wrist's step onto this tick, mm: the file smooth 13.3213, the trial smooth 13.3213 (+0.0000), the join in steps 13.3213 | the wrist apart, mm: steps-smooth 0.0000, steps-trial 0.0000
+tick 52360 | ante | the wrist's step onto this tick, mm: the file smooth 15.0866, the trial smooth 15.0866 (+0.0000), the join in steps 15.0866 | the wrist apart, mm: steps-smooth 0.0000, steps-trial 0.0000
+tick 52364 | ante | the wrist's step onto this tick, mm: the file smooth 15.6650, the trial smooth 15.6650 (+0.0000), the join in steps 15.6650 | the wrist apart, mm: steps-smooth 0.0000, steps-trial 0.0000
+IN THE WINDOW | the largest wrist step joined smooth: the file 40.7195 mm (tick 52328), the trial 40.1167 mm (tick 52328) | the trial's step over the file's at most by 0.1500 mm (tick 52340)
+
+   Read: the trial's smooth step is larger than the file's on FOUR steps (onto 52,332 +0.1498, 52,336 +0.1499, 52,340 +0.1500, 52,344 +0.1500 mm); the step onto 52,344 is the first after the 16 ticks; onto 52,328 it is 0.6028 mm smaller; from 52,348 on equal. On every tick the trial's smooth step equals the join in steps'.
+
+2. PX AT THE SEAT, BY SUM (no picture drawn):
+PX BY SUM (no picture drawn) | the seat's eye (the view room.v1's place) 0.000 1.200 0.900 | upright angle 70 degrees | his right wrist at tick 52344: 0.9629 m from the eye, 0.8260 m deep along that view's aim | px a mm there: 720 high 0.6225 by depth (0.5339 looked at straight), 1080 high 0.9337 (0.8009), 2160 high 1.8674 (1.6018)
+   by depth, 720 / 1080 / 2160 high: 0.1500 mm = 0.0934 / 0.1401 / 0.2801 px; 0.6028 mm = 0.3752 / 0.5628 / 1.1257 px; the file's 0.7881 mm apart = 0.4906 / 0.7359 / 1.4717 px.
+   The eye is STATED from src/capture/views.ts (room.v1); which height is meant by a drawn px is UNKNOWN to the builder.
+
+3. THE SCRATCH MERGE 2dc51d153e287d52d7804b4ce1af2a499d500f01 (bd5c1fa1 x Z94 963c2c052da1996f8885eb55832a4120b3353fe1; git merge-tree exit 0; differs from Z94 only in src/scenes/vince/built/man.ts and tests/men.reachjoins.test.ts), each file alone, clean tree, MEASURED:
+start 12:42:39 HEAD b9d50bf992a8d551cec276990bd0bb8a26878a31 branch agent/men-glass-holds-farlooks status lines 0 free 2246 MB pid 11264
+now HEAD 2dc51d153e287d52d7804b4ce1af2a499d500f01 status lines 0
+tsc | exit 0 | lines 0 | 6 s
+men.reachjoins | Tests  1 failed | 1 passed (2) | 29 s | free 2192 -> 2192 MB
+scene.men.holds | Tests  15 passed (15) | 11 s | free 2192 -> 2192 MB
+men.headcost | Tests  4 passed | 2 expected fail (6) | 21 s | free 2192 -> 2191 MB
+men.moneyhand | Tests  15 passed (15) | 499 s | free 2191 -> 2192 MB
+men.outsidesip | Tests  2 passed (2) | 123 s | free 2192 -> 2192 MB
+men.headturn | Tests  2 passed (2) | 217 s | free 2192 -> 2192 MB
+men.sip | Tests  5 passed (5) | 247 s | free 2192 -> 2192 MB
+men.pacejoin | Tests  3 passed (3) | 66 s | free 2192 -> 2191 MB
+men.joinread | Tests  3 passed (3) | 455 s | free 2191 -> 2191 MB
+men.siprelease | Tests  10 passed (10) | 194 s | free 2191 -> 2191 MB
+END 13:13:51 HEAD 5b25f05531b308b4099f26964857a783298ea306 branch trial/donnie-headfall status lines 0 free 2236 MB
+
+   Beside it, MEASURED on clean Z94 963c2c05 this morning (11:33 to 11:56): tsc 0 (7 s); scene.men.holds 15/15 (11 s); men.headcost 4 passed, 2 expected fail (28 s); men.outsidesip 2/2 (126 s; 0.2304 tick 62,848 / 0.2331 tick 49,652 / 0.2377 tick 20,188); men.headturn 2/2 (216 s); men.sip 5/5 (250 s); men.pacejoin 3/3 (70 s); men.joinread 3/3 (458 s); men.siprelease 10/10 (202 s). men.moneyhand was not read on Z94 by this builder. men.reachjoins is not in Z94; on aa3c5c76 both rows were red (Vince 16 ticks 0.7881 mm, Donnie 16 ticks 0.1227 mm).
+   men.outsidesip on the merge:
+     0.2304 rad at tick 62848
+     0.2331 rad at tick 49652
+     0.2377 rad at tick 20188
+   men.reachjoins on the merge:
+     MEASURED Donnie seed 1987, ticks 51880 to 51960: 81 ticks, a reach on (a share told) on 53; his right wrist (hand_R) apart between the joins by more than 0.0010 mm on 16 ticks, most 0.1227 mm at tick 51908; his right hold apart on 16 ticks, most 0.1281 mm at t
+     MEASURED Vince seed 3, ticks 52300 to 52380: 81 ticks, a reach on (a share told) on 53; his right wrist (hand_R) apart between the joins by more than 0.0010 mm on 0 ticks, most 0.0000 mm at tick -1; his right hold apart on 0 ticks
