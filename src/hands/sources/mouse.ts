@@ -704,6 +704,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   const OVER_LIFT_M = 0.05;
   /** A thing on the table that is not flat and whose half height is this or more is come down on from over it, metres. */
   const FROM_OVER_M = 0.02;
+  /** A flat thing whose underside is this far or more over the felt lies on another thing; the least the hand comes over its grasp for it, metres. */
+  const ON_ANOTHER_M = 0.001;
+  const ON_ANOTHER_RISE_M = 0.01;
   /** How far over the top of a thing that is sliding in the hand waits for it, metres. */
   const OVER_SLIDING_M = 0.03;
   /** How many ticks the waiting hand names the thing it asks back (the hands' system asks the table on the first). */
@@ -804,6 +807,21 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         down = pose;
         over = { ...pose, p: add(pose.p, [0, rise, 0]) };
       }
+    }
+    // A FLAT THING THAT LIES ON ANOTHER THING IS COME DOWN ON TOO (the lead's B4251 and B4278 (2), Dec 8, 2026: the
+    // thing under the one the hand takes moves at most 1 mm along the felt; tests/hands.mouse-table.test.ts,
+    // UNDER_ALONG_MM). MEASURED before this, seed 5: a press on stack.You.8 with stack.You.9 lying on it 19 mm aside;
+    // the hand, sent for the top one, came in level, its flat (PUSH.belowM under the grip point) under the tops of
+    // both while it still went along the felt (12.8, 5.6, 0.9 mm in its last three ticks), and the table's push of
+    // an empty hand moved the top stack 8.6 mm and the one under it 5.13 mm before the hold. The rule above skips a
+    // flat neighbour, and a thing that lies on the felt is taken as it was. A flat thing whose underside is more
+    // than ON_ANOTHER_M over the felt lies on something: the hand comes over its grasp first, its flat PUSH.overM
+    // over that thing's own top, and then down with no way across. MEASURED with this: both stacks 0.00 mm; from
+    // the button to the hold 31 ticks where it was 16.
+    if (!over && shape.flat && shape.where === "table" && shape.p[1] - shape.halfHeight > feltY + ON_ANOTHER_M) {
+      const at = add(pose.p, rot(pose.q, PUSH.grip));
+      down = pose;
+      over = { ...pose, p: add(pose.p, [0, Math.max(ON_ANOTHER_RISE_M, shape.p[1] + shape.halfHeight + PUSH.belowM + PUSH.overM - at[1]), 0]) };
     }
     // a thing that is sliding in (comesIn: the ticks its way still takes) is waited for over where it will lie
     if (!over && comesIn > 0) {
