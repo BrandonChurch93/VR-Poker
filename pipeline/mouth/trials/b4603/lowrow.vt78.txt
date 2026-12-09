@@ -1,0 +1,12 @@
+vt78film: upper row 14143 px, x 310 to 635 (326), y 569 to 634, height median 45.0 px (tallest column 50); lower row 3003 px, x 401 to 576 (176), y 668 to 697, height median 18.0 px (tallest column 28)
+   height over the upper row's: by the median column 0.400, by the box 30 over 66 = 0.455 (bar 0.35 by both, B4500 (4): MET); px over the upper row's 0.212 (bar 0.15: MET); width over the upper row's 0.540
+   pieces of 4 px or more: 2 (2981 px, x 401 to 557; 22 px, x 567 to 576); smaller: 0; columns of break between its ends: 9 (one unbroken strip: NOT MET)
+vt78filmseat: upper row 3472 px, x 425 to 587 (163), y 555 to 586, height median 22.0 px (tallest column 25); lower row 739 px, x 471 to 557 (87), y 604 to 618, height median 9.0 px (tallest column 14)
+   height over the upper row's: by the median column 0.409, by the box 15 over 32 = 0.469 (bar 0.35 by both, B4500 (4): MET); px over the upper row's 0.213 (bar 0.15: MET); width over the upper row's 0.534
+   pieces of 4 px or more: 2 (734 px, x 471 to 548; 5 px, x 554 to 557); smaller: 0; columns of break between its ends: 5 (one unbroken strip: NOT MET)
+vt78rough: upper row 14441 px, x 304 to 637 (334), y 556 to 632, height median 44.0 px (tallest column 50); lower row 3347 px, x 396 to 562 (167), y 662 to 694, height median 21.0 px (tallest column 26)
+   height over the upper row's: by the median column 0.477, by the box 33 over 77 = 0.429 (bar 0.35 by both, B4500 (4): MET); px over the upper row's 0.232 (bar 0.15: MET); width over the upper row's 0.500
+   pieces of 4 px or more: 1 (3347 px, x 396 to 562); smaller: 0; columns of break between its ends: 0 (one unbroken strip: MET)
+vt78roughseat: upper row 3542 px, x 422 to 588 (167), y 548 to 585, height median 22.0 px (tallest column 24); lower row 823 px, x 468 to 550 (83), y 601 to 616, height median 10.0 px (tallest column 13)
+   height over the upper row's: by the median column 0.455, by the box 16 over 38 = 0.421 (bar 0.35 by both, B4500 (4): MET); px over the upper row's 0.232 (bar 0.15: MET); width over the upper row's 0.497
+   pieces of 4 px or more: 1 (823 px, x 468 to 550); smaller: 0; columns of break between its ends: 0 (one unbroken strip: MET)
