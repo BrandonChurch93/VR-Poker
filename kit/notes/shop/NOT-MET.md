@@ -26,7 +26,8 @@ Written 9:33 AM MT, Dec 9, 2026 (by the clock; the first print of this file gave
   strength 2,164, 0.461; at 0.25 of it 739, 0.157 (print only; the knob is the light's).
   STATED: the door is world.light.flare (src/world/lights.ts, 1.6 times the level): with it out the share is 0,
   and by itself with no shape of the shop's it is 0.389, over 0.35. Not the room's lights, not the grade. The
-  shop's own shapes stand 3 R under the bar with no flare light (most 239) and add 1,051 px to the light's 1,832.
+  shop's own shapes read most R 239 with no flare light, where the least R that counts is 241 (2 under), and add
+  1,051 px to the light's 1,832.
 - THE 11 S MORE ON THE FLARE GLOW FILE (171.92 s alone by the joiner's read on Z92): UNKNOWN; no hunt (B5192 (1)).
 - THE RIM'S EDGE NEARLY RUNS INTO THE DARK RED BEYOND IT IN THE LOWER ROWS (with reader ka7's darker px: 10, 0, 19,
   8 px on the rail's outline in the lowest 20 rows, cols 258 to 265 and 1097 to 1102, greatest 1.0 / 2.9 / 3.2 Lum).
@@ -47,16 +48,57 @@ Written 9:33 AM MT, Dec 9, 2026 (by the clock; the first print of this file gave
   MADE WIDER (10:15 AM MT; scratch/fg/printpile2.scratch.test.ts, text scratch/fg/printpile2.4c7230e3.txt; 3 shots
   a night): the same places to the last figure, each print's outline on glass.You and on no other thing, in
   night.later seeds 1987 and 2, night.first seeds 1987 and 2 and hand.deal seed 1987. In hand.whole seed 1987
-  no camera came into the room (UNKNOWN why; not read; UNKNOWN by name, B5192 (4)).
+  no camera came into the room (the reason is under Off the list, 11:42 AM MT).
   THE ROW (B5192 (4)): 0e1db94a, agent/shop-print-rest, TEST alone over b8802e5d, tests/shop.printrest.test.ts.
   MEASURED red there (10:37 AM MT, Dec 9): 6 prints kept, 0.0 mm from glass.You's outline. MEASURED on an unpushed
   scratch merge with the first table's mend bc551e38 (agent/blender-table-trial-madeplace): 1 passed, the least
   gap 8.2 mm (his bar 3 mm), each print at 0.1500 0.740x 0.2555, 5.0 mm from the camera. NAMED TO NO ONE
   (B5210): it goes on the line only with the table's mend, as TEST then MEND, when he offers it. His trial's top
-  moved after (99209532, then 086a04a1); he reads the row on it himself. UNKNOWN: any look from the seat.
+  moved after (99209532, then 086a04a1, then 61368751); he reads the row on it himself (8.2 mm on 61368751 by his
+  run, his mail of 11:21 AM MT). The look from the seat: the pile's lines below.
 - THE PRINTS LIE IN ONE PILE (same print): the 6 kept lie at one x and z, each 0.5 mm (a print's own thickness)
-  above the last. STATED: one on another, not one in another. UNKNOWN whether a pile is wanted; the pile from
-  the seat UNKNOWN (B5192 (4): prints may lie one on another).
+  above the last. STATED: one on another, not one in another. UNKNOWN whether a pile is wanted (B5192 (4): prints
+  may lie one on another).
+  THE PILE FROM THE SEAT (B5226 (3)(c); MEASURED 11:44 to 11:49 AM MT, Dec 9, scratch/fg/pile.mjs, texts
+  scratch/fg/pile.line-b8802e5d.txt and pile.merge-978ad3f9.txt; night.later seed 1987, 7 shots, the still of
+  frame 1185 (tick 2370), view "eyes" 1360 by 765, film and rough; on 0e1db94a and on the unpushed scratch merge
+  978ad3f9 with the table's bc551e38): on the line the top print's upper face lies in px 798.2,615.8 | 860.8,615.8
+  | 889.6,668.4 | 817.0,668.4 (3,556 px) with glass.You's middle at px 884.3,649.4 inside it; on the merge in px
+  755.5,615.8 | 818.1,615.8 | 840.1,668.4 | 767.5,668.4. The six prints' 3.00 mm of paper stand 2.21 px high on
+  the near edge and 1.94 px on the far edge (776 and 860 mm from the lens on the line); one print to the next
+  0.37 px; the lowest print's corners 1.85 px from the top print's. Film and rough the same to 0.2 px.
+  STATED: from the seat the six read as one plate; no line between print and print is drawn at this size.
+- THE MADE-UP PLAYER'S RESTING RIGHT HAND LIES BETWEEN THE LENS AND THE PILE (MEASURED 11:51 to 11:58 AM MT, Dec 9,
+  scratch/fg/pile2.mjs, texts scratch/fg/pile2.line-b8802e5d.txt and pile2.merge-978ad3f9.txt; the same still
+  drawn twice, the second with the meshes of hands.built.right put out for that draw, and the px of the top
+  print's upper face that differ by more than 2 in a channel counted): on the line 2,459 of 3,515 px, 0.700
+  (rough 2,463 of 3,518, 0.700); on the merge 1,769 of 3,515, 0.503 (rough 1,764 of 3,517, 0.502). The right
+  wrist rests at 0.1800 0.7758 0.4200 through this night (hands.autoplay false); the finger bones over the pile's
+  outline have their middles 32.8 mm above the top print's upper side (the skin's under side not measured). The
+  count holds the hand's shadow with the hand. STATED: this is the scripted night's made-up hand at rest; a
+  player's own hand in the headset is where he holds it. UNKNOWN: whether the film is to show the pile; whether
+  the hand's rest place or the made place is to move for it; neither is the shop's file (the hand's rest: the
+  hands' builder; the made place: the first table's builder). No row; nothing built.
+- A DEVELOPED PRINT CARRIES NO PICTURE (STATED from the source, 11:50 AM MT, Dec 9; MEASURED in the still with no
+  hand on the merge: the top print's upper face reads R 238 to 254, G 208 to 228, B 189 to 216 over 3,515 px,
+  mean 252.8 226.2 214.4, film): kit/13-SHOP.md line 68 has the print come up "over a few seconds into what the
+  camera saw"; the drawn print is a plain piece of its kind's size and colour (src/scenes/table/kinds.ts line 78,
+  0xf1ede2; src/shop/props3d.ts line 1045, "a print ... is a plain piece"; src/shop/PARTS-LIST.md lines 61 and
+  72). The state carries the print's tick, subject and developedAt (src/core/world.ts lines 750 to 755,
+  src/shop/engine.ts lines 1119 to 1120; shot + 4 s, src/shop/items.ts line 389); no draw reads them
+  (MEASURED: `git grep -n "developedAt\b\|\.prints\b" 0e1db94a -- src` names world.ts, engine.ts and items.ts
+  alone). Line numbers as on 0e1db94a. NOT BUILT; the shop's own; no row yet.
+- THE PILE'S LOOK: judged by no one; no sheet. The stills are in /dev/shm/gp of the machine that made them and
+  on no branch.
+- A PRINT MADE FROM A HELD CAMERA IN A PLAYED NIGHT: UNKNOWN by name. By hands a snap comes only from a held
+  camera (src/shop/hears.ts worksHeard lines 440, 496 to 497); the row and every print above shoot the camera
+  at rest by a use press. The first table's builder MEASURED on his line 26d2d379: held over the glass, 7 of 7 in
+  glass.You; held before the eye, on the floor; on his trial 61368751, 0 of 42 in a thing (his mail, 11:21 AM
+  MT; not run here).
+- ONE CRACKER OFF THE STRING IS NEVER MADE BY HANDS (STATED from the source, 11:22 AM MT, Dec 9):
+  firecrackers.throw_single (src/shop/engine.ts lines 681 to 682) is given only by a use press
+  (src/shop/gags.ts line 243); src/shop/hears.ts gives light_string alone (lines 508 to 511) and has no cracker
+  in its thrown list (lines 42 to 54). NOT BUILT; no row.
 - A SHOT HOLDS AN ORDER'S TAKING BY UP TO 16 TICKS (same print): an order pressed the tick before, on, or after a
   shot's tick (1859, 1860, 1861) is taken at tick 1876 each time, against 1 tick with no shot; under the 60 of
   ANSWERED_WITHIN. STATED from src/shop/buying.ts:528: no serve begins while a level-1 line is said or Sal
@@ -94,6 +136,20 @@ Written 9:33 AM MT, Dec 9, 2026 (by the clock; the first print of this file gave
   step 11 itself. 0 steps with a free thing awake and no sum by the table; 0 steps with a thing held. STATED: the
   two sums are so of a step where a free thing is awake AND a wrist is at a man's head; the 68 is the count of
   this print's knocked bottle, not of a hand at a head alone.
+  THE COUNT ON PLAYED NIGHTS (B5226 (3)(b); MEASURED 11:40 AM MT, Dec 9, on 0e1db94a,
+  scratch/fg/twosums3.scratch.test.ts, text scratch/fg/twosums3.b8802e5d.txt, 90.58 s; hand.whole and
+  night.later, seeds 1987, 2, 5, 9, 9,300 steps each, each night played twice and the two the same in every
+  call): a free thing awake while a wrist is on a man's head (grown by HEAD_MARGIN_M): 0 steps on all eight
+  nights. Two sums of one man in a step all the same, on hand.whole 205 | 199 | 560 | 264 steps, the longest run
+  79 | 72 | 76 | 69: the table's asker there is keepOut (a HELD thing) on 188 | 190 | 551 | 248 and stepFreeThings
+  on 17 | 9 | 9 | 16; the shop's is worksHeard by manAt (a wrist in a man's zone, not on his head) with
+  touchesHeard 26 | 31 | 67 | 40 calls a night. A thing is held on 3,546 | 4,541 | 6,361 | 4,796 steps and keepOut
+  sums a head on 10,641 | 13,626 | 19,086 | 14,388 calls. The step's ms on this machine: two sums mean 1.598,
+  most 7.126 over 1,228 steps; the shop's sum alone 0.937 over 36; the table's alone 1.203 over 18,344; no sum
+  0.190 over 54,792 (0.316 to 0.356 on hand.whole). night.later by its default source has no hand at work: 0
+  held, 0 sums. SO THE LINE READS: a held thing with a wrist in a man's zone makes two sums in a step (the
+  table's keepOut and the shop's worksHeard). The cost of keepOut's sum on every step a thing is held is the
+  first table's builder's line, named to him 11:44 AM MT. For the list only, no row (B5226 (3)(b)).
 - A held thing opens the look by the stand-in side alone.
 - Sameness to 0 px is not held (1 px).
 - THE THREE TAILS ARE ONE JOINED RED SHAPE (c9288e7ca, agent/shop-darts-three, red by name). Three darts of one
@@ -101,6 +157,10 @@ Written 9:33 AM MT, Dec 9, 2026 (by the clock; the first print of this file gave
   from the seat. Nothing is built (B5162 (4)); B4744 (2) stands.
 - The buy card's darts drawing differs from the cloth darts.
 - The stick's end is seen through the near tumbler, and the finger across its wall.
+- My Mail 184 error: "the two sums are so ONLY of a step where a free thing is awake and a wrist is at a man's
+  head", written from one scripted case; the played nights give 0 such steps and 199 to 560 two-sum steps by a
+  held thing (above). A count over played nights comes before "only". My Mail 179 error (the 68 laid on a hand at
+  a head; it was the print's knocked bottle), taken by B5226 (2).
 - My Mail 152 error. My Mail 166 error. My Mail 177 and 178 error: the engine-integration row's limit said to be
   the unit project's 30 s; the row carries its own `60_000` as its third argument (line 396, since c30863e422).
   A row is read to its end before a limit is mailed (B5207).
@@ -118,6 +178,13 @@ Written 9:33 AM MT, Dec 9, 2026 (by the clock; the first print of this file gave
 - THE 74 AGAINST 75 (B5192 (7)): struck 10:39 AM MT, Dec 9. The first table's 74 with the antes in the pot is the
   shop's 74; the shop holds no count of the table before the antes.
 - THE GLOW'S ROWS (b), (d) on the line: passed on Z92 b8802e5d by the joiner's read and at the shop's gate 4.
+- HAND.WHOLE WITH NO CAMERA (was UNKNOWN by name, B5192 (4)): ended 11:42 AM MT, Dec 9, by a scratch print (text
+  scratch/fg/nocam.log; the scratch test file was taken out of tests/ and not kept): on hand.whole seeds 1987
+  and 2 the press shop.buy:camera leaves orders [] and refusedPresses() [] over 1,530 ticks; on hand.deal seed
+  1987 the same press is an order at +31 and the camera is on the table at +541. STATED reason:
+  src/capture/presets.ts line 93, hand.whole has `autoplay: true, byHands: true`; src/hands/player-script.ts line
+  344: while world.hands.autoplay is on, the made-up player's hands alone are read and a script's press is not
+  heard. Not a fault by this print.
 
 - A PRINT DROPPED BY THE CAMERA ABOUT THE TICK AN ORDER IS ASKED (was UNKNOWN): MEASURED 10:08 AM MT, Dec 9, on
   4c7230e3 by a scratch print, no row (scratch/fg/printdrop.scratch.test.ts, text scratch/fg/printdrop.4c7230e3.txt):

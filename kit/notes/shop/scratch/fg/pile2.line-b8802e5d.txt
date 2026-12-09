@@ -1,0 +1,27 @@
+MEASURED [film, 165.3 s] tree line-b8802e5d, night.later seed 1987, frame 1185 (tick 2370) 1360x765; prints kept 6; the top print made.7 at 0.2100 0.7427 0.2555, its upper face in px 798.2,615.8 | 860.8,615.8 | 889.6,668.4 | 817.0,668.4; the right wrist at 0.1800 0.7758 0.4200, hands.autoplay false; the right hand's meshes put out for the second draw: 4
+PRINT [film] px of the top print's upper face: 3515; changed by the hand's being drawn (any channel by more than 2): 2459 (0.700); by more than 24: 2207 (0.628); mean RGB with the hand 209.0 158.7 131.5; with no hand 221.4 187.2 166.3 (least 72 42 16, most 255 234 227)
+PRINT [film] right wrist at 0.1800 0.7758 0.4200 (px 859.8,715.7): not over the pile's outline
+PRINT [film] right index-finger-phalanx-distal at 0.1460 0.7758 0.3020 (px 800.3,640.3): not over the pile's outline
+PRINT [film] right index-finger-tip at 0.1460 0.7758 0.2860 (px 797.5,632.0): not over the pile's outline
+PRINT [film] right middle-finger-phalanx-distal at 0.1710 0.7758 0.2930 (px 819.0,635.6): OVER the pile's outline, its middle 32.8 mm above the top print's upper side
+PRINT [film] right middle-finger-tip at 0.1710 0.7758 0.2750 (px 815.4,626.6): OVER the pile's outline, its middle 32.8 mm above the top print's upper side
+PRINT [film] right pinky-finger-phalanx-distal at 0.2185 0.7758 0.3170 (px 864.1,648.4): not over the pile's outline
+PRINT [film] right pinky-finger-tip at 0.2185 0.7758 0.3075 (px 861.5,643.2): OVER the pile's outline, its middle 32.8 mm above the top print's upper side
+PRINT [film] right ring-finger-phalanx-distal at 0.1960 0.7758 0.3020 (px 841.5,640.3): OVER the pile's outline, its middle 32.8 mm above the top print's upper side
+PRINT [film] right ring-finger-tip at 0.1960 0.7758 0.2865 (px 837.8,632.3): OVER the pile's outline, its middle 32.8 mm above the top print's upper side
+PRINT [film] right thumb-phalanx-distal at 0.1216 0.7541 0.3639 (px 789.6,693.6): not over the pile's outline
+PRINT [film] right thumb-tip at 0.1063 0.7495 0.3440 (px 772.7,684.4): not over the pile's outline
+MEASURED [rough, 27.1 s] tree line-b8802e5d, night.later seed 1987, frame 1185 (tick 2370) 1360x765; prints kept 6; the top print made.7 at 0.2100 0.7427 0.2555, its upper face in px 798.2,615.6 | 860.8,615.6 | 889.6,668.2 | 817.0,668.2; the right wrist at 0.1800 0.7758 0.4200, hands.autoplay false; the right hand's meshes put out for the second draw: 1
+PRINT [rough] px of the top print's upper face: 3518; changed by the hand's being drawn (any channel by more than 2): 2463 (0.700); by more than 24: 2234 (0.635); mean RGB with the hand 210.6 160.1 132.7; with no hand 223.0 188.3 166.8 (least 71 42 18, most 255 237 232)
+PRINT [rough] right wrist at 0.1800 0.7758 0.4200 (px 859.8,715.5): not over the pile's outline
+PRINT [rough] right index-finger-phalanx-distal at 0.1460 0.7758 0.3020 (px 800.3,640.1): not over the pile's outline
+PRINT [rough] right index-finger-tip at 0.1460 0.7758 0.2860 (px 797.5,631.9): not over the pile's outline
+PRINT [rough] right middle-finger-phalanx-distal at 0.1710 0.7758 0.2930 (px 819.0,635.4): OVER the pile's outline, its middle 32.8 mm above the top print's upper side
+PRINT [rough] right middle-finger-tip at 0.1710 0.7758 0.2750 (px 815.4,626.4): OVER the pile's outline, its middle 32.8 mm above the top print's upper side
+PRINT [rough] right pinky-finger-phalanx-distal at 0.2185 0.7758 0.3170 (px 864.1,648.2): not over the pile's outline
+PRINT [rough] right pinky-finger-tip at 0.2185 0.7758 0.3075 (px 861.5,643.0): OVER the pile's outline, its middle 32.8 mm above the top print's upper side
+PRINT [rough] right ring-finger-phalanx-distal at 0.1960 0.7758 0.3020 (px 841.5,640.1): OVER the pile's outline, its middle 32.8 mm above the top print's upper side
+PRINT [rough] right ring-finger-tip at 0.1960 0.7758 0.2865 (px 837.8,632.1): OVER the pile's outline, its middle 32.8 mm above the top print's upper side
+PRINT [rough] right thumb-phalanx-distal at 0.1216 0.7541 0.3639 (px 789.6,693.5): not over the pile's outline
+PRINT [rough] right thumb-tip at 0.1063 0.7495 0.3440 (px 772.7,684.2): not over the pile's outline
+DONE

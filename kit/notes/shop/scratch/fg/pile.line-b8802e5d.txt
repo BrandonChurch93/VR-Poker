@@ -1,0 +1,23 @@
+MEASURED [film, 103.3 s] tree line-b8802e5d, night.later seed 1987, the still of frame 1185 (tick 2370) 1360x765, kept as /dev/shm/gp/pile.line-b8802e5d.film.png; the lens at 0.0000 1.2000 0.9000; the camera table 0.2100 0.7875 0.1300; glass.You 0.2380 0.7825 0.3280 at px 884.3,649.4; prints kept 6
+PRINT [film] made.2 table 0.2100 0.7402 0.2555 q 0.000 0.000 0.000 1.000: its top face in px 798.1,617.4 | 860.7,617.4 | 889.5,670.2 | 816.9,670.2 (3569 px); its corners at most 1.85 px from the top print's
+PRINT [film] made.3 table 0.2100 0.7407 0.2555 q 0.000 0.000 0.000 1.000: its top face in px 798.1,617.1 | 860.7,617.1 | 889.5,669.9 | 816.9,669.9 (3567 px); its corners at most 1.48 px from the top print's
+PRINT [film] made.4 table 0.2100 0.7412 0.2555 q 0.000 0.000 0.000 1.000: its top face in px 798.1,616.8 | 860.8,616.8 | 889.5,669.5 | 816.9,669.5 (3564 px); its corners at most 1.11 px from the top print's
+PRINT [film] made.5 table 0.2100 0.7417 0.2555 q 0.000 0.000 0.000 1.000: its top face in px 798.1,616.5 | 860.8,616.5 | 889.5,669.1 | 816.9,669.1 (3562 px); its corners at most 0.74 px from the top print's
+PRINT [film] made.6 table 0.2100 0.7422 0.2555 q 0.000 0.000 0.000 1.000: its top face in px 798.2,616.1 | 860.8,616.1 | 889.6,668.8 | 817.0,668.8 (3559 px); its corners at most 0.37 px from the top print's
+PRINT [film] made.7 table 0.2100 0.7427 0.2555 q 0.000 0.000 0.000 1.000: its top face in px 798.2,615.8 | 860.8,615.8 | 889.6,668.4 | 817.0,668.4 (3556 px); its corners at most 0.00 px from the top print's
+PRINT [film] the pile's edge toward +z: from the lowest print's under side to the top print's upper side 2.21 and 2.21 px at its two ends (3.00 mm of paper), 776 mm from the lens
+PRINT [film] the pile's edge toward -z: from the lowest print's under side to the top print's upper side 1.94 and 1.95 px at its two ends (3.00 mm of paper), 860 mm from the lens
+PRINT [film] the pile's edge toward +x: from the lowest print's under side to the top print's upper side 1.95 and 2.21 px at its two ends (3.00 mm of paper), 830 mm from the lens
+PRINT [film] the pile's edge toward -x: from the lowest print's under side to the top print's upper side 1.94 and 2.21 px at its two ends (3.00 mm of paper), 807 mm from the lens
+MEASURED [rough, 22.5 s] tree line-b8802e5d, night.later seed 1987, the still of frame 1185 (tick 2370) 1360x765, kept as /dev/shm/gp/pile.line-b8802e5d.rough.png; the lens at 0.0000 1.2000 0.9000; the camera table 0.2100 0.7875 0.1300; glass.You 0.2380 0.7825 0.3280 at px 884.3,649.2; prints kept 6
+PRINT [rough] made.2 table 0.2100 0.7402 0.2555 q 0.000 0.000 0.000 1.000: its top face in px 798.1,617.3 | 860.7,617.3 | 889.5,670.1 | 816.9,670.1 (3569 px); its corners at most 1.85 px from the top print's
+PRINT [rough] made.3 table 0.2100 0.7407 0.2555 q 0.000 0.000 0.000 1.000: its top face in px 798.1,616.9 | 860.7,616.9 | 889.5,669.7 | 816.9,669.7 (3567 px); its corners at most 1.48 px from the top print's
+PRINT [rough] made.4 table 0.2100 0.7412 0.2555 q 0.000 0.000 0.000 1.000: its top face in px 798.1,616.6 | 860.8,616.6 | 889.5,669.3 | 816.9,669.3 (3564 px); its corners at most 1.11 px from the top print's
+PRINT [rough] made.5 table 0.2100 0.7417 0.2555 q 0.000 0.000 0.000 1.000: its top face in px 798.1,616.3 | 860.8,616.3 | 889.5,669.0 | 816.9,669.0 (3562 px); its corners at most 0.74 px from the top print's
+PRINT [rough] made.6 table 0.2100 0.7422 0.2555 q 0.000 0.000 0.000 1.000: its top face in px 798.2,616.0 | 860.8,616.0 | 889.6,668.6 | 817.0,668.6 (3559 px); its corners at most 0.37 px from the top print's
+PRINT [rough] made.7 table 0.2100 0.7427 0.2555 q 0.000 0.000 0.000 1.000: its top face in px 798.2,615.6 | 860.8,615.6 | 889.6,668.2 | 817.0,668.2 (3556 px); its corners at most 0.00 px from the top print's
+PRINT [rough] the pile's edge toward +z: from the lowest print's under side to the top print's upper side 2.21 and 2.21 px at its two ends (3.00 mm of paper), 776 mm from the lens
+PRINT [rough] the pile's edge toward -z: from the lowest print's under side to the top print's upper side 1.94 and 1.95 px at its two ends (3.00 mm of paper), 860 mm from the lens
+PRINT [rough] the pile's edge toward +x: from the lowest print's under side to the top print's upper side 1.95 and 2.21 px at its two ends (3.00 mm of paper), 830 mm from the lens
+PRINT [rough] the pile's edge toward -x: from the lowest print's under side to the top print's upper side 1.94 and 2.21 px at its two ends (3.00 mm of paper), 807 mm from the lens
+DONE

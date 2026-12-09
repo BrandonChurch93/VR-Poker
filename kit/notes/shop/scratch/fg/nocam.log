@@ -1,0 +1,32 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/VR-Poker[39m
+
+[90mstdout[2m | tests/zz.nocam.scratch.test.ts[2m > [22m[2mSCRATCH PRINT, NO BAR[2m > [22m[2mhand.whole, the camera asked for
+[22m[39mPRINT hand.whole seed 1987: started at tick 1865; the shop's own keys name,slot,engine,dispatchedEvents,gives,playGag,takeEndsAt,gag,refusedPresses,heardByHands,cardTouch,init,step,build,draw,dispose; the world's shop keys cardOpen,card,bought,orders,gone,made,spends,held,temper,vinceDodging,boomboxPlaying,serve,flare,marks,hair,lighterLit,blast,flashTick,bangTick,prints,takeOff,full,short
+PRINT hand.whole seed 1987: refusedPresses(): []
+PRINT hand.whole seed 1987: heardByHands(): []
+PRINT hand.whole seed 1987: game {"over":false,"phase":"early","nightOver":false}
+PRINT hand.whole seed 1987: +1: {"cardOpen":false,"bought":[],"orders":[],"gone":[],"made":[],"spends":[],"held":[],"vinceDodging":false,"boomboxPlaying":false,"serve":null,"flare":null,"lighterLit":false,"blast":null,"flashTick":null,"bangTick":null,"prints":[],"takeOff":null,"full":[],"short":[],"camera":null}
+PRINT hand.whole seed 2: started at tick 1865; the shop's own keys name,slot,engine,dispatchedEvents,gives,playGag,takeEndsAt,gag,refusedPresses,heardByHands,cardTouch,init,step,build,draw,dispose; the world's shop keys cardOpen,card,bought,orders,gone,made,spends,held,temper,vinceDodging,boomboxPlaying,serve,flare,marks,hair,lighterLit,blast,flashTick,bangTick,prints,takeOff,full,short
+PRINT hand.whole seed 2: refusedPresses(): []
+PRINT hand.whole seed 2: heardByHands(): []
+PRINT hand.whole seed 2: game {"over":false,"phase":"early","nightOver":false}
+PRINT hand.whole seed 2: +1: {"cardOpen":false,"bought":[],"orders":[],"gone":[],"made":[],"spends":[],"held":[],"vinceDodging":false,"boomboxPlaying":false,"serve":null,"flare":null,"lighterLit":false,"blast":null,"flashTick":null,"bangTick":null,"prints":[],"takeOff":null,"full":[],"short":[],"camera":null}
+PRINT hand.deal seed 1987: started at tick 3881; the shop's own keys name,slot,engine,dispatchedEvents,gives,playGag,takeEndsAt,gag,refusedPresses,heardByHands,cardTouch,init,step,build,draw,dispose; the world's shop keys cardOpen,card,bought,orders,gone,made,spends,held,temper,vinceDodging,boomboxPlaying,serve,flare,marks,hair,lighterLit,blast,flashTick,bangTick,prints,takeOff,full,short
+PRINT hand.deal seed 1987: refusedPresses(): []
+PRINT hand.deal seed 1987: heardByHands(): []
+PRINT hand.deal seed 1987: game {"over":false,"phase":"early","nightOver":false}
+PRINT hand.deal seed 1987: +1: {"cardOpen":false,"bought":[],"orders":[],"gone":[],"made":[],"spends":[],"held":[],"vinceDodging":false,"boomboxPlaying":false,"serve":null,"flare":null,"lighterLit":false,"blast":null,"flashTick":null,"bangTick":null,"prints":[],"takeOff":null,"full":[],"short":[],"camera":null}
+PRINT hand.deal seed 1987: +31: {"cardOpen":true,"bought":[],"orders":[{"uid":"bought.1","item":"camera","tick":3911}],"gone":[],"made":[],"spends":[],"held":[],"vinceDodging":false,"boomboxPlaying":false,"serve":null,"flare":null,"lighterLit":false,"blast":null,"flashTick":null,"bangTick":null,"prints":[],"takeOff":null,"full":[],"short":[],"camera":null}
+PRINT hand.deal seed 1987: +301: {"cardOpen":true,"bought":[],"orders":[],"gone":[],"made":[],"spends":[],"held":[{"uid":"bought.1","item":"camera","stacks":4}],"vinceDodging":false,"boomboxPlaying":false,"flare":null,"lighterLit":false,"blast":null,"flashTick":null,"bangTick":null,"prints":[],"takeOff":null,"full":[],"short":[],"camera":null}
+PRINT hand.deal seed 1987: +451: {"cardOpen":true,"bought":[],"orders":[],"gone":[],"made":[],"spends":[],"held":[{"uid":"bought.1","item":"camera","stacks":4}],"vinceDodging":false,"boomboxPlaying":false,"flare":null,"lighterLit":false,"blast":null,"flashTick":null,"bangTick":null,"prints":[],"takeOff":null,"full":[],"short":[],"camera":"air"}
+PRINT hand.deal seed 1987: +541: {"cardOpen":true,"bought":[{"uid":"bought.1","item":"camera","tick":4401}],"orders":[],"gone":[],"made":[],"spends":[],"held":[],"vinceDodging":false,"boomboxPlaying":false,"serve":null,"flare":null,"lighterLit":false,"blast":null,"flashTick":null,"bangTick":null,"prints":[],"takeOff":null,"full":[],"short":[],"camera":"table"}
+
+ [32m✓[39m [30m[42m unit [49m[39m tests/zz.nocam.scratch.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 3477[2mms[22m[39m
+     [33m[2m✓[22m[39m hand.whole, the camera asked for [33m 3475[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 18:42:54
+[2m   Duration [22m 6.31s[2m (transform 2.06s, setup 0ms, import 2.63s, tests 3.48s, environment 0ms)[22m
+
