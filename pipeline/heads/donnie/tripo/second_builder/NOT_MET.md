@@ -155,7 +155,7 @@ print_lips_measured_with_a_trial_laid_f1p_and_standing.json.
   (MEASURED, 445430a5, row_4_left_corner_patch_stripe_px_by_part_
   at_the_carried_hold_rough_gl.json). Not the slit's end. The pale
   block under it is the light's.
-- The same box on both tiers (MEASURED, Dec 9, 6:11 AM MT): the
+- The same box on both tiers (MEASURED, Dec 9, 6:03 AM MT): the
   head's skin rough 42 px at Lum 82.2, film 33 px at Lum 94.1
   (paint 142.5 and 144.1; leaning down 20.9 and 27.1 degrees);
   the mouth's piece 5 rough 24 px at Lum 63.9, film 33 px at Lum
