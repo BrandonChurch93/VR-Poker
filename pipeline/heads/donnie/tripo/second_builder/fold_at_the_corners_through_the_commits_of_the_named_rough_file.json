@@ -1,0 +1,760 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/fold_at_a_place_through_a_files_commits.py",
+ "toolSha256": "49548d3be5df8320d415331aaed27e5a608e703bfb6561a0e9db29361e9dbbba",
+ "how": "FOR EACH commit of `git log -- GLB` from --since on (oldest first; in --repo, else the checkout this tool lies in; --since is\nthe first commit whose file is made from Brandon's Tripo file: no older head is read) and each place: the skin triangles whose middle lies within --within mm of\nthe place at rest; the EDGES (two skin triangles sharing two places, points at one place being one, one of them within); how\nmany fold by more than 60, 90 and 120 deg (the angle between the two flat normals) and the greatest: the counting of\nfold_at_a_place_his_and_the_heads.py. The skin is the first fit.linings.trianglesThatOwnTexels triangles of the head draw as\n--json reads AT THAT COMMIT; where that file or key is not there, or names another sha256, ALL the head draw's triangles are\nread and the row says skin: \"all triangles\". A commit whose file cannot be read gets a row with its error. The place is the same\nmm at every commit (the head's frame is taken as not moved; a place that moved by some mm stays inside the radius).\nThe print: one line for each commit where a place's count over 90 deg differs from the commit before. numpy, glbio.py.",
+ "says": "the two mouth corners (the pale line's middle and its mirror), through the commits of public/assets/men/donnie-head.rough.glb",
+ "glb": "public/assets/men/donnie-head.rough.glb",
+ "json": "pipeline/heads/donnie/tripo/donnie-head.rough.json",
+ "withinMm": 10.0,
+ "placesMm": {
+  "right": [
+   38.0,
+   -90.6,
+   16.2
+  ],
+  "left": [
+   -38.0,
+   -90.6,
+   16.2
+  ]
+ },
+ "since": "86a2d7839",
+ "commitsOfTheFileBeforeSinceNotRead": 93,
+ "commitsRead": 28,
+ "commitsWithAnError": 0,
+ "shallowCheckout": "true",
+ "rows": [
+  {
+   "commit": "86a2d7839613ab17ab468d919f5d52bd5c6825c3",
+   "committed": "2026-12-06T08:24:14Z",
+   "subject": "Donnie's head from Brandon's file: the ear is one layer, his",
+   "sha256": "923e98bcea729421b031016936abcc481e681107950bcc99bb2c0a6a2898d973",
+   "bytes": 3315000,
+   "skin": "first 7241 triangles",
+   "points": 6473,
+   "headTriangles": 11343,
+   "right": {
+    "triangles": 58,
+    "edges": 98,
+    "foldOver60": 18,
+    "foldOver90": 6,
+    "foldOver120": 3,
+    "greatestFoldDeg": 171.9
+   },
+   "left": {
+    "triangles": 52,
+    "edges": 87,
+    "foldOver60": 12,
+    "foldOver90": 7,
+    "foldOver120": 2,
+    "greatestFoldDeg": 178.2
+   }
+  },
+  {
+   "commit": "0e48f9c9371e8704788efb2c4596d44dc47fa95f",
+   "committed": "2026-12-06T10:04:04Z",
+   "subject": "heads/donnie rough: the shapes carry what they add to the normals (the black on the lips i",
+   "sha256": "44c504693ae762a03ef69816838dbb5852cdc834213f294735b47b2ea24c51c1",
+   "bytes": 3774224,
+   "skin": "first 7241 triangles",
+   "points": 6473,
+   "headTriangles": 11343,
+   "right": {
+    "triangles": 58,
+    "edges": 98,
+    "foldOver60": 18,
+    "foldOver90": 6,
+    "foldOver120": 3,
+    "greatestFoldDeg": 171.9
+   },
+   "left": {
+    "triangles": 52,
+    "edges": 87,
+    "foldOver60": 12,
+    "foldOver90": 7,
+    "foldOver120": 2,
+    "greatestFoldDeg": 178.2
+   }
+  },
+  {
+   "commit": "597106b6d4a0926f9a58ccd75928dd4f816fb497",
+   "committed": "2026-12-06T10:04:05Z",
+   "subject": "heads/donnie rough: the bag's rim points take the bag's normal (the grey wedge inside the ",
+   "sha256": "60d54dbf95de38410e766e7f9a213beff3c618fb3a4e786fbebd678c72ac9854",
+   "bytes": 3774224,
+   "skin": "first 7241 triangles",
+   "points": 6473,
+   "headTriangles": 11343,
+   "right": {
+    "triangles": 58,
+    "edges": 98,
+    "foldOver60": 18,
+    "foldOver90": 6,
+    "foldOver120": 3,
+    "greatestFoldDeg": 171.9
+   },
+   "left": {
+    "triangles": 52,
+    "edges": 87,
+    "foldOver60": 12,
+    "foldOver90": 7,
+    "foldOver120": 2,
+    "greatestFoldDeg": 178.2
+   }
+  },
+  {
+   "commit": "a7493b56305961528dba8ddabd3933a92aef8af6",
+   "committed": "2026-12-06T10:04:06Z",
+   "subject": "heads/donnie rough: every bag triangle has a second one wound the other way (the hole thro",
+   "sha256": "b8239699ede4b820f0d1f0d12f20639828c74b31138e2c468381837849e4899d",
+   "bytes": 3775524,
+   "skin": "first 7241 triangles",
+   "points": 6473,
+   "headTriangles": 11560,
+   "right": {
+    "triangles": 58,
+    "edges": 98,
+    "foldOver60": 18,
+    "foldOver90": 6,
+    "foldOver120": 3,
+    "greatestFoldDeg": 171.9
+   },
+   "left": {
+    "triangles": 52,
+    "edges": 87,
+    "foldOver60": 12,
+    "foldOver90": 7,
+    "foldOver120": 2,
+    "greatestFoldDeg": 178.2
+   }
+  },
+  {
+   "commit": "900b8e93f13a769099db25840a68d645ccbea3f4",
+   "committed": "2026-12-06T10:16:42Z",
+   "subject": "heads/donnie rough: the shapes' normals are kept to the lips' touching line (3 mm whole, n",
+   "sha256": "b6b751c7929dc5384d4631ac2539e7d3b483f16254ba7a83d75f3648e07106f6",
+   "bytes": 3405912,
+   "skin": "first 7241 triangles",
+   "points": 6473,
+   "headTriangles": 11560,
+   "right": {
+    "triangles": 58,
+    "edges": 98,
+    "foldOver60": 18,
+    "foldOver90": 6,
+    "foldOver120": 3,
+    "greatestFoldDeg": 171.9
+   },
+   "left": {
+    "triangles": 52,
+    "edges": 87,
+    "foldOver60": 12,
+    "foldOver90": 7,
+    "foldOver120": 2,
+    "greatestFoldDeg": 178.2
+   }
+  },
+  {
+   "commit": "20cf7f34779ea48313e04b340fb146d242709c80",
+   "committed": "2026-12-06T13:17:31Z",
+   "subject": "Donnie rough head: the lips' rim cut where the lips touch, the shapes' normals near the li",
+   "sha256": "f0e12456d1f9770df4bf4c57248534a372a380b4edbae21022327b6a690f6b63",
+   "bytes": 3578284,
+   "skin": "first 7241 triangles",
+   "points": 6653,
+   "headTriangles": 11864,
+   "right": {
+    "triangles": 93,
+    "edges": 146,
+    "foldOver60": 16,
+    "foldOver90": 5,
+    "foldOver120": 2,
+    "greatestFoldDeg": 159.3
+   },
+   "left": {
+    "triangles": 107,
+    "edges": 172,
+    "foldOver60": 17,
+    "foldOver90": 11,
+    "foldOver120": 3,
+    "greatestFoldDeg": 178.2
+   }
+  },
+  {
+   "commit": "7b5cb475a3460efab8360ff82835a48f105e0abb",
+   "committed": "2026-12-06T13:34:51Z",
+   "subject": "Donnie rough head: the hair's lock tips and its corner by the hair's builder's patch a11 (",
+   "sha256": "562f9f84a4d01a73800e2bf5dd4450b366a671ad57b3d7f8e450df17ef56b4c3",
+   "bytes": 3578932,
+   "skin": "first 7241 triangles",
+   "points": 6664,
+   "headTriangles": 11891,
+   "right": {
+    "triangles": 93,
+    "edges": 146,
+    "foldOver60": 16,
+    "foldOver90": 5,
+    "foldOver120": 2,
+    "greatestFoldDeg": 159.3
+   },
+   "left": {
+    "triangles": 107,
+    "edges": 172,
+    "foldOver60": 17,
+    "foldOver90": 11,
+    "foldOver120": 3,
+    "greatestFoldDeg": 178.2
+   }
+  },
+  {
+   "commit": "35d755ede6b61beb65ccf1c072560d2fb69e881e",
+   "committed": "2026-12-06T13:45:45Z",
+   "subject": "Donnie's rough head: the swatch for the mouth's fit, 16 x 16 texels of 249,245,233 at texe",
+   "sha256": "e52c5d67105471a6ae490c1bbf2affdbad5a343e893310172b3337d40991dba9",
+   "bytes": 3578976,
+   "skin": "first 7241 triangles",
+   "points": 6664,
+   "headTriangles": 11891,
+   "right": {
+    "triangles": 93,
+    "edges": 146,
+    "foldOver60": 16,
+    "foldOver90": 5,
+    "foldOver120": 2,
+    "greatestFoldDeg": 159.3
+   },
+   "left": {
+    "triangles": 107,
+    "edges": 172,
+    "foldOver60": 17,
+    "foldOver90": 11,
+    "foldOver120": 3,
+    "greatestFoldDeg": 178.2
+   }
+  },
+  {
+   "commit": "942a9f48a5df5c6c77856acfe38c08e67115fd24",
+   "committed": "2026-12-06T13:58:29Z",
+   "subject": "Donnie's head, both tiers: under the end of the file's paint the neck's skin takes the fil",
+   "sha256": "41cea8e08ba3165458e14bf02a7bd87efee677f7b577827c7806d437ee1724d9",
+   "bytes": 3579776,
+   "skin": "first 7241 triangles",
+   "points": 6664,
+   "headTriangles": 11891,
+   "right": {
+    "triangles": 93,
+    "edges": 146,
+    "foldOver60": 16,
+    "foldOver90": 5,
+    "foldOver120": 2,
+    "greatestFoldDeg": 159.3
+   },
+   "left": {
+    "triangles": 107,
+    "edges": 172,
+    "foldOver60": 17,
+    "foldOver90": 11,
+    "foldOver120": 3,
+    "greatestFoldDeg": 178.2
+   }
+  },
+  {
+   "commit": "30477b035e605e7acf2e0e0ade49e85deb81f723",
+   "committed": "2026-12-06T13:59:37Z",
+   "subject": "Donnie's rough head: the hair's g4, 3 hair points' rest normals and 89 texels of the norma",
+   "sha256": "d7c1c074c33b903a3bfa5b601e97f2314010c5d31e3d5a1e3339b1c839b94b49",
+   "bytes": 3579640,
+   "skin": "first 7241 triangles",
+   "points": 6664,
+   "headTriangles": 11891,
+   "right": {
+    "triangles": 93,
+    "edges": 146,
+    "foldOver60": 16,
+    "foldOver90": 5,
+    "foldOver120": 2,
+    "greatestFoldDeg": 159.3
+   },
+   "left": {
+    "triangles": 107,
+    "edges": 172,
+    "foldOver60": 17,
+    "foldOver90": 11,
+    "foldOver120": 3,
+    "greatestFoldDeg": 178.2
+   }
+  },
+  {
+   "commit": "4331d1cb0c770b43b005d264ec2e3d753bfcba96",
+   "committed": "2026-12-06T14:24:56Z",
+   "subject": "donnie head (rough): the far corner's rows 2918 to 2920 are drawn again, dark as the linin",
+   "sha256": "62dd2623a7fdded18a35e4115d6ac45a542d3e60841487c4dbd8932f820b1e00",
+   "bytes": 3579932,
+   "skin": "first 7241 triangles",
+   "points": 6664,
+   "headTriangles": 11891,
+   "right": {
+    "triangles": 92,
+    "edges": 151,
+    "foldOver60": 19,
+    "foldOver90": 6,
+    "foldOver120": 3,
+    "greatestFoldDeg": 171.9
+   },
+   "left": {
+    "triangles": 107,
+    "edges": 172,
+    "foldOver60": 17,
+    "foldOver90": 11,
+    "foldOver120": 3,
+    "greatestFoldDeg": 178.2
+   }
+  },
+  {
+   "commit": "bc3363c12c1073e3ffa039732cde63cd18a309d5",
+   "committed": "2026-12-06T16:55:20Z",
+   "subject": "Donnie's head, both tiers: eyeLookDownLeft and eyeLookDownRight carry the lids with the di",
+   "sha256": "d42a192ffb0f99c482e68c4115e5347aa8907152dc6f6e988476b0de9204a5e8",
+   "bytes": 3581080,
+   "skin": "first 7241 triangles",
+   "points": 6664,
+   "headTriangles": 11891,
+   "right": {
+    "triangles": 92,
+    "edges": 151,
+    "foldOver60": 19,
+    "foldOver90": 6,
+    "foldOver120": 3,
+    "greatestFoldDeg": 171.9
+   },
+   "left": {
+    "triangles": 107,
+    "edges": 172,
+    "foldOver60": 17,
+    "foldOver90": 11,
+    "foldOver120": 3,
+    "greatestFoldDeg": 178.2
+   }
+  },
+  {
+   "commit": "05706261d6ade00633cb69862c4b708f3517143f",
+   "committed": "2026-12-06T17:28:58Z",
+   "subject": "Donnie's head, both tiers: in jawOpen the skin under the chin goes down with the chin's fr",
+   "sha256": "25b800a6bf9d52aca40e151ea86d7cc8de17002f994c391ecbb16957ea580d03",
+   "bytes": 3581080,
+   "skin": "first 7241 triangles",
+   "points": 6664,
+   "headTriangles": 11891,
+   "right": {
+    "triangles": 92,
+    "edges": 151,
+    "foldOver60": 19,
+    "foldOver90": 6,
+    "foldOver120": 3,
+    "greatestFoldDeg": 171.9
+   },
+   "left": {
+    "triangles": 107,
+    "edges": 172,
+    "foldOver60": 17,
+    "foldOver90": 11,
+    "foldOver120": 3,
+    "greatestFoldDeg": 178.2
+   }
+  },
+  {
+   "commit": "9e58ce90fff06029ae7cc51353780ca27b6f5d04",
+   "committed": "2026-12-06T17:36:33Z",
+   "subject": "Donnie's rough head: the shapes carry positions alone (B1646 (2))",
+   "sha256": "4bf0c123beb99ac41a54bb2127552e96a7508a2d772dbeb8949c35d18893d622",
+   "bytes": 3417624,
+   "skin": "first 7241 triangles",
+   "points": 6664,
+   "headTriangles": 11891,
+   "right": {
+    "triangles": 92,
+    "edges": 151,
+    "foldOver60": 19,
+    "foldOver90": 6,
+    "foldOver120": 3,
+    "greatestFoldDeg": 171.9
+   },
+   "left": {
+    "triangles": 107,
+    "edges": 172,
+    "foldOver60": 17,
+    "foldOver90": 11,
+    "foldOver120": 3,
+    "greatestFoldDeg": 178.2
+   }
+  },
+  {
+   "commit": "ac038adb713646fb798d3809039edd0c25eb6892",
+   "committed": "2026-12-06T18:22:15Z",
+   "subject": "head files: the eyeballs' disc takes an iris colour and a pupil (eye_disc.py, both tiers);",
+   "sha256": "2c1430555d6caf3097a04b486ed987d763c908005464dd4b9c7f58373d83d7b2",
+   "bytes": 3417644,
+   "skin": "first 7241 triangles",
+   "points": 6664,
+   "headTriangles": 11891,
+   "right": {
+    "triangles": 92,
+    "edges": 151,
+    "foldOver60": 19,
+    "foldOver90": 6,
+    "foldOver120": 3,
+    "greatestFoldDeg": 171.9
+   },
+   "left": {
+    "triangles": 107,
+    "edges": 172,
+    "foldOver60": 17,
+    "foldOver90": 11,
+    "foldOver120": 3,
+    "greatestFoldDeg": 178.2
+   }
+  },
+  {
+   "commit": "01f4b322d8851e01249e2d5a978332ffa5218727",
+   "committed": "2026-12-06T18:24:29Z",
+   "subject": "head file, rough alone: the right upper lid follows eyeLookDownRight as the film's does (l",
+   "sha256": "70756f447f561bc3e7d7d5b57b5aaf496e190ed661b195797b16b937c37e5e8a",
+   "bytes": 3417676,
+   "skin": "first 7241 triangles",
+   "points": 6664,
+   "headTriangles": 11891,
+   "right": {
+    "triangles": 92,
+    "edges": 151,
+    "foldOver60": 19,
+    "foldOver90": 6,
+    "foldOver120": 3,
+    "greatestFoldDeg": 171.9
+   },
+   "left": {
+    "triangles": 107,
+    "edges": 172,
+    "foldOver60": 17,
+    "foldOver90": 11,
+    "foldOver120": 3,
+    "greatestFoldDeg": 178.2
+   }
+  },
+  {
+   "commit": "20fb5d5235568f21e13fbc65d671ea8fff1a055a",
+   "committed": "2026-12-06T20:39:18Z",
+   "subject": "Donnie's head: the iris ring's colour at 6 times the file's (B1789 (2)), points' colours o",
+   "sha256": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
+   "bytes": 3417676,
+   "skin": "first 7241 triangles",
+   "points": 6664,
+   "headTriangles": 11891,
+   "right": {
+    "triangles": 92,
+    "edges": 151,
+    "foldOver60": 19,
+    "foldOver90": 6,
+    "foldOver120": 3,
+    "greatestFoldDeg": 171.9
+   },
+   "left": {
+    "triangles": 107,
+    "edges": 172,
+    "foldOver60": 17,
+    "foldOver90": 11,
+    "foldOver120": 3,
+    "greatestFoldDeg": 178.2
+   }
+  },
+  {
+   "commit": "3a673d3413984d5027d6873017c9549dc2d66947",
+   "committed": "2026-12-06T23:40:58Z",
+   "subject": "Donnie head: the lower lids' rim onto his painted line where it stood off it, both tiers (",
+   "sha256": "729b8e4f5e619aa3c6325ef16fbb30b74d600b5c73f4dff7581ed82144be0b07",
+   "bytes": 3417676,
+   "skin": "first 7241 triangles",
+   "points": 6664,
+   "headTriangles": 11891,
+   "right": {
+    "triangles": 92,
+    "edges": 151,
+    "foldOver60": 19,
+    "foldOver90": 6,
+    "foldOver120": 3,
+    "greatestFoldDeg": 171.9
+   },
+   "left": {
+    "triangles": 107,
+    "edges": 172,
+    "foldOver60": 17,
+    "foldOver90": 11,
+    "foldOver120": 3,
+    "greatestFoldDeg": 178.2
+   }
+  },
+  {
+   "commit": "551429254b93813b669541f6c4c2d875b2b52dfa",
+   "committed": "2026-12-07T07:04:31Z",
+   "subject": "Donnie rough head: the hair's bind T15s8 lands, with the lower lids' rim of 3a673d34 kept ",
+   "sha256": "70f50376e9b6a89778e70116f6d56a2a77f6b788e4921528b8f891dd78e28a56",
+   "bytes": 3530536,
+   "skin": "first 7241 triangles",
+   "points": 6664,
+   "headTriangles": 11891,
+   "right": {
+    "triangles": 92,
+    "edges": 151,
+    "foldOver60": 19,
+    "foldOver90": 6,
+    "foldOver120": 3,
+    "greatestFoldDeg": 171.9
+   },
+   "left": {
+    "triangles": 107,
+    "edges": 172,
+    "foldOver60": 17,
+    "foldOver90": 11,
+    "foldOver120": 3,
+    "greatestFoldDeg": 178.2
+   }
+  },
+  {
+   "commit": "3304148b57c0cf70b13e25ef9ce30968404528e8",
+   "committed": "2026-12-07T10:58:39Z",
+   "subject": "Donnie rough head: the lower lip's moves from film land (B2419 (1))",
+   "sha256": "90406a6d228243358133b6f18ef75ce6923a0073b5224b8b58b8de07b57fa7b2",
+   "bytes": 3530428,
+   "skin": "first 7241 triangles",
+   "points": 6664,
+   "headTriangles": 11891,
+   "right": {
+    "triangles": 92,
+    "edges": 151,
+    "foldOver60": 19,
+    "foldOver90": 6,
+    "foldOver120": 3,
+    "greatestFoldDeg": 171.9
+   },
+   "left": {
+    "triangles": 107,
+    "edges": 172,
+    "foldOver60": 17,
+    "foldOver90": 11,
+    "foldOver120": 3,
+    "greatestFoldDeg": 178.2
+   }
+  },
+  {
+   "commit": "6b59d6648feb7912a0102e6b0ee2a1688a6c5f2d",
+   "committed": "2026-12-07T13:51:14Z",
+   "subject": "Donnie rough head: the hair's fold's texels step nc1 lands (B2529 (1))",
+   "sha256": "205d9630d1d7d3359979658f3dd45e1ff00f2f88355386875cb8295210c568d6",
+   "bytes": 3542804,
+   "skin": "first 7241 triangles",
+   "points": 6664,
+   "headTriangles": 11891,
+   "right": {
+    "triangles": 92,
+    "edges": 151,
+    "foldOver60": 19,
+    "foldOver90": 6,
+    "foldOver120": 3,
+    "greatestFoldDeg": 171.9
+   },
+   "left": {
+    "triangles": 107,
+    "edges": 172,
+    "foldOver60": 17,
+    "foldOver90": 11,
+    "foldOver120": 3,
+    "greatestFoldDeg": 178.2
+   }
+  },
+  {
+   "commit": "86a104daa63137d59b26e2e75aadfe04d1a7f217",
+   "committed": "2026-12-07T18:28:01Z",
+   "subject": "Donnie rough head: the mouth corners' rows go back behind the skin when the mouth opens (B",
+   "sha256": "fa1c1f2c5abc52069f68d5b3562e21c9ded51eb830adbd08ffa52e2327395c20",
+   "bytes": 3542804,
+   "skin": "first 7241 triangles",
+   "points": 6664,
+   "headTriangles": 11891,
+   "right": {
+    "triangles": 92,
+    "edges": 151,
+    "foldOver60": 19,
+    "foldOver90": 6,
+    "foldOver120": 3,
+    "greatestFoldDeg": 171.9
+   },
+   "left": {
+    "triangles": 107,
+    "edges": 172,
+    "foldOver60": 17,
+    "foldOver90": 11,
+    "foldOver120": 3,
+    "greatestFoldDeg": 178.2
+   }
+  },
+  {
+   "commit": "b4aebe5aac6b24d6806396e0e0729ad4478fe793",
+   "committed": "2026-12-07T20:23:05Z",
+   "subject": "Donnie rough head: the two skin rows of the near corner's web go back behind the skin at t",
+   "sha256": "22389dbba1764499ae4e18f9bbb3e45fe9cbf7d5e89b3c04ea013a100ea45fc5",
+   "bytes": 3542804,
+   "skin": "first 7241 triangles",
+   "points": 6664,
+   "headTriangles": 11891,
+   "right": {
+    "triangles": 92,
+    "edges": 151,
+    "foldOver60": 19,
+    "foldOver90": 6,
+    "foldOver120": 3,
+    "greatestFoldDeg": 171.9
+   },
+   "left": {
+    "triangles": 107,
+    "edges": 172,
+    "foldOver60": 17,
+    "foldOver90": 11,
+    "foldOver120": 3,
+    "greatestFoldDeg": 178.2
+   }
+  },
+  {
+   "commit": "7ac2eec4dbe3594eecb4fc8b6040ee5eda5c488d",
+   "committed": "2026-12-08T05:30:29Z",
+   "subject": "Donnie head: rough head file, the lining's band over the tooth tops at the laugh (B3247 (1",
+   "sha256": "3fd6ca0ca6a35270327c1325b46aa15d3bb16a29c0a6a2068dde699d9a5b7ea3",
+   "bytes": 3550240,
+   "skin": "first 7241 triangles",
+   "points": 6677,
+   "headTriangles": 11891,
+   "right": {
+    "triangles": 92,
+    "edges": 151,
+    "foldOver60": 19,
+    "foldOver90": 6,
+    "foldOver120": 3,
+    "greatestFoldDeg": 171.9
+   },
+   "left": {
+    "triangles": 107,
+    "edges": 172,
+    "foldOver60": 17,
+    "foldOver90": 11,
+    "foldOver120": 3,
+    "greatestFoldDeg": 178.2
+   }
+  },
+  {
+   "commit": "08250668e5771e81df0b0cb2d45309192d7469ca",
+   "committed": "2026-12-08T05:46:09Z",
+   "subject": "Donnie head, rough: the ball's paint of trial w4mB on n3.rough lands as the working rough ",
+   "sha256": "dcc8dfe6c85788000c50a85b5bffa7202a43959c3525d4df7acf23486bfff3c4",
+   "bytes": 3550244,
+   "skin": "first 7241 triangles",
+   "points": 6677,
+   "headTriangles": 11891,
+   "right": {
+    "triangles": 92,
+    "edges": 151,
+    "foldOver60": 19,
+    "foldOver90": 6,
+    "foldOver120": 3,
+    "greatestFoldDeg": 171.9
+   },
+   "left": {
+    "triangles": 107,
+    "edges": 172,
+    "foldOver60": 17,
+    "foldOver90": 11,
+    "foldOver120": 3,
+    "greatestFoldDeg": 178.2
+   }
+  },
+  {
+   "commit": "533dd94a12e409a3e3535385b598734355a56900",
+   "committed": "2026-12-08T07:20:33Z",
+   "subject": "Donnie head, rough: the upper lip's rows at the laugh, trial l7, land (B3297 (2))",
+   "sha256": "6387c977800ee5a3f335369e99b927b558cb38961503dd124e9dd2169ce7c18b",
+   "bytes": 3550244,
+   "skin": "first 7241 triangles",
+   "points": 6677,
+   "headTriangles": 11891,
+   "right": {
+    "triangles": 92,
+    "edges": 151,
+    "foldOver60": 19,
+    "foldOver90": 6,
+    "foldOver120": 3,
+    "greatestFoldDeg": 171.9
+   },
+   "left": {
+    "triangles": 107,
+    "edges": 172,
+    "foldOver60": 17,
+    "foldOver90": 11,
+    "foldOver120": 3,
+    "greatestFoldDeg": 178.2
+   }
+  },
+  {
+   "commit": "e3b27d64f8cc1872cc57425f797950f17f7a9229",
+   "committed": "2026-12-08T08:39:00Z",
+   "subject": "Donnie head, rough: one vertex's jawOpen move at the neck's gap, land (B3357)",
+   "sha256": "4cc8fac78512552d56405ad63e772a076157d1a1f9454b86bfe8c2e7c7a16983",
+   "bytes": 3550244,
+   "skin": "first 7241 triangles",
+   "points": 6677,
+   "headTriangles": 11891,
+   "right": {
+    "triangles": 92,
+    "edges": 151,
+    "foldOver60": 19,
+    "foldOver90": 6,
+    "foldOver120": 3,
+    "greatestFoldDeg": 171.9
+   },
+   "left": {
+    "triangles": 107,
+    "edges": 172,
+    "foldOver60": 17,
+    "foldOver90": 11,
+    "foldOver120": 3,
+    "greatestFoldDeg": 178.2
+   }
+  },
+  {
+   "commit": "ff5b871f6361a03c21e2e5fecdf1a2dace79e2e1",
+   "committed": "2026-12-08T08:58:38Z",
+   "subject": "Donnie head, rough: two more vertex pairs take one jawOpen move (6614 as 6613, 3493 as 487",
+   "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "bytes": 3550244,
+   "skin": "first 7241 triangles",
+   "points": 6677,
+   "headTriangles": 11891,
+   "right": {
+    "triangles": 92,
+    "edges": 151,
+    "foldOver60": 19,
+    "foldOver90": 6,
+    "foldOver120": 3,
+    "greatestFoldDeg": 171.9
+   },
+   "left": {
+    "triangles": 107,
+    "edges": 172,
+    "foldOver60": 17,
+    "foldOver90": 11,
+    "foldOver120": 3,
+    "greatestFoldDeg": 178.2
+   }
+  }
+ ],
+ "checkout": {
+  "commit": "d55de911bf642807020e6dfe4c6957dc0ba3c4ad",
+  "filesThatDifferFromTheCommit": 0
+ }
+}

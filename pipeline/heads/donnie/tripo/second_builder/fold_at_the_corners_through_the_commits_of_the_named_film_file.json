@@ -1,0 +1,370 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/fold_at_a_place_through_a_files_commits.py",
+ "toolSha256": "49548d3be5df8320d415331aaed27e5a608e703bfb6561a0e9db29361e9dbbba",
+ "how": "FOR EACH commit of `git log -- GLB` from --since on (oldest first; in --repo, else the checkout this tool lies in; --since is\nthe first commit whose file is made from Brandon's Tripo file: no older head is read) and each place: the skin triangles whose middle lies within --within mm of\nthe place at rest; the EDGES (two skin triangles sharing two places, points at one place being one, one of them within); how\nmany fold by more than 60, 90 and 120 deg (the angle between the two flat normals) and the greatest: the counting of\nfold_at_a_place_his_and_the_heads.py. The skin is the first fit.linings.trianglesThatOwnTexels triangles of the head draw as\n--json reads AT THAT COMMIT; where that file or key is not there, or names another sha256, ALL the head draw's triangles are\nread and the row says skin: \"all triangles\". A commit whose file cannot be read gets a row with its error. The place is the same\nmm at every commit (the head's frame is taken as not moved; a place that moved by some mm stays inside the radius).\nThe print: one line for each commit where a place's count over 90 deg differs from the commit before. numpy, glbio.py.",
+ "says": "the two mouth corners (the pale line's middle and its mirror), through the commits of public/assets/men/donnie-head.film.glb",
+ "glb": "public/assets/men/donnie-head.film.glb",
+ "json": "pipeline/heads/donnie/tripo/donnie-head.film.json",
+ "withinMm": 10.0,
+ "placesMm": {
+  "right": [
+   38.0,
+   -90.6,
+   16.2
+  ],
+  "left": [
+   -38.0,
+   -90.6,
+   16.2
+  ]
+ },
+ "since": "86a2d7839",
+ "commitsOfTheFileBeforeSinceNotRead": 90,
+ "commitsRead": 13,
+ "commitsWithAnError": 0,
+ "shallowCheckout": "true",
+ "rows": [
+  {
+   "commit": "86a2d7839613ab17ab468d919f5d52bd5c6825c3",
+   "committed": "2026-12-06T08:24:14Z",
+   "subject": "Donnie's head from Brandon's file: the ear is one layer, his",
+   "sha256": "e8d939c511e9e3d4b0939e0a2b39dc93ccb7f492cce30e41c0ce675ea8b51bcc",
+   "bytes": 9912836,
+   "skin": "first 18675 triangles",
+   "points": 15723,
+   "headTriangles": 26531,
+   "right": {
+    "triangles": 185,
+    "edges": 277,
+    "foldOver60": 6,
+    "foldOver90": 2,
+    "foldOver120": 1,
+    "greatestFoldDeg": 160.5
+   },
+   "left": {
+    "triangles": 194,
+    "edges": 285,
+    "foldOver60": 4,
+    "foldOver90": 2,
+    "foldOver120": 1,
+    "greatestFoldDeg": 120.5
+   }
+  },
+  {
+   "commit": "942a9f48a5df5c6c77856acfe38c08e67115fd24",
+   "committed": "2026-12-06T13:58:29Z",
+   "subject": "Donnie's head, both tiers: under the end of the file's paint the neck's skin takes the fil",
+   "sha256": "1c5b7af09e82f50cf2d40f7312614650077b76c165d8cef0812d73a5e553e6eb",
+   "bytes": 9883676,
+   "skin": "first 18675 triangles",
+   "points": 15723,
+   "headTriangles": 26531,
+   "right": {
+    "triangles": 185,
+    "edges": 277,
+    "foldOver60": 6,
+    "foldOver90": 2,
+    "foldOver120": 1,
+    "greatestFoldDeg": 160.5
+   },
+   "left": {
+    "triangles": 194,
+    "edges": 285,
+    "foldOver60": 4,
+    "foldOver90": 2,
+    "foldOver120": 1,
+    "greatestFoldDeg": 120.5
+   }
+  },
+  {
+   "commit": "bc3363c12c1073e3ffa039732cde63cd18a309d5",
+   "committed": "2026-12-06T16:55:20Z",
+   "subject": "Donnie's head, both tiers: eyeLookDownLeft and eyeLookDownRight carry the lids with the di",
+   "sha256": "da26d9667f9d7163d0bee290e094123285136450aa6f758efb6580b1d579d694",
+   "bytes": 9884148,
+   "skin": "first 18675 triangles",
+   "points": 15723,
+   "headTriangles": 26531,
+   "right": {
+    "triangles": 185,
+    "edges": 277,
+    "foldOver60": 6,
+    "foldOver90": 2,
+    "foldOver120": 1,
+    "greatestFoldDeg": 160.5
+   },
+   "left": {
+    "triangles": 194,
+    "edges": 285,
+    "foldOver60": 4,
+    "foldOver90": 2,
+    "foldOver120": 1,
+    "greatestFoldDeg": 120.5
+   }
+  },
+  {
+   "commit": "05706261d6ade00633cb69862c4b708f3517143f",
+   "committed": "2026-12-06T17:28:58Z",
+   "subject": "Donnie's head, both tiers: in jawOpen the skin under the chin goes down with the chin's fr",
+   "sha256": "9b2032968b366fe55f4a36a2275ccd22049baa1923c74b3d030df2fbaf4427fb",
+   "bytes": 9884148,
+   "skin": "first 18675 triangles",
+   "points": 15723,
+   "headTriangles": 26531,
+   "right": {
+    "triangles": 185,
+    "edges": 277,
+    "foldOver60": 6,
+    "foldOver90": 2,
+    "foldOver120": 1,
+    "greatestFoldDeg": 160.5
+   },
+   "left": {
+    "triangles": 194,
+    "edges": 285,
+    "foldOver60": 4,
+    "foldOver90": 2,
+    "foldOver120": 1,
+    "greatestFoldDeg": 120.5
+   }
+  },
+  {
+   "commit": "ac038adb713646fb798d3809039edd0c25eb6892",
+   "committed": "2026-12-06T18:22:15Z",
+   "subject": "head files: the eyeballs' disc takes an iris colour and a pupil (eye_disc.py, both tiers);",
+   "sha256": "091e628e9d0c2a7183f78a72559ab5ae2fa5b83bb1a9d9ab4dcd0b6c57c13f92",
+   "bytes": 9884164,
+   "skin": "first 18675 triangles",
+   "points": 15723,
+   "headTriangles": 26531,
+   "right": {
+    "triangles": 185,
+    "edges": 277,
+    "foldOver60": 6,
+    "foldOver90": 2,
+    "foldOver120": 1,
+    "greatestFoldDeg": 160.5
+   },
+   "left": {
+    "triangles": 194,
+    "edges": 285,
+    "foldOver60": 4,
+    "foldOver90": 2,
+    "foldOver120": 1,
+    "greatestFoldDeg": 120.5
+   }
+  },
+  {
+   "commit": "20fb5d5235568f21e13fbc65d671ea8fff1a055a",
+   "committed": "2026-12-06T20:39:18Z",
+   "subject": "Donnie's head: the iris ring's colour at 6 times the file's (B1789 (2)), points' colours o",
+   "sha256": "f434dd404c949a36e6c818f4aa84f37c1da3f5f3e432f0ffe9d00d7964b4aeb7",
+   "bytes": 9884164,
+   "skin": "first 18675 triangles",
+   "points": 15723,
+   "headTriangles": 26531,
+   "right": {
+    "triangles": 185,
+    "edges": 277,
+    "foldOver60": 6,
+    "foldOver90": 2,
+    "foldOver120": 1,
+    "greatestFoldDeg": 160.5
+   },
+   "left": {
+    "triangles": 194,
+    "edges": 285,
+    "foldOver60": 4,
+    "foldOver90": 2,
+    "foldOver120": 1,
+    "greatestFoldDeg": 120.5
+   }
+  },
+  {
+   "commit": "3a673d3413984d5027d6873017c9549dc2d66947",
+   "committed": "2026-12-06T23:40:58Z",
+   "subject": "Donnie head: the lower lids' rim onto his painted line where it stood off it, both tiers (",
+   "sha256": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+   "bytes": 9884164,
+   "skin": "first 18675 triangles",
+   "points": 15723,
+   "headTriangles": 26531,
+   "right": {
+    "triangles": 185,
+    "edges": 277,
+    "foldOver60": 6,
+    "foldOver90": 2,
+    "foldOver120": 1,
+    "greatestFoldDeg": 160.5
+   },
+   "left": {
+    "triangles": 194,
+    "edges": 285,
+    "foldOver60": 4,
+    "foldOver90": 2,
+    "foldOver120": 1,
+    "greatestFoldDeg": 120.5
+   }
+  },
+  {
+   "commit": "675c7a583c4515111966e72b6120702ff5c8b9b1",
+   "committed": "2026-12-07T13:14:20Z",
+   "subject": "Donnie film head: the rows under the chin's skin stay behind it through the laugh (B2445 (",
+   "sha256": "e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f",
+   "bytes": 9884164,
+   "skin": "first 18675 triangles",
+   "points": 15723,
+   "headTriangles": 26531,
+   "right": {
+    "triangles": 185,
+    "edges": 277,
+    "foldOver60": 6,
+    "foldOver90": 2,
+    "foldOver120": 1,
+    "greatestFoldDeg": 160.5
+   },
+   "left": {
+    "triangles": 194,
+    "edges": 285,
+    "foldOver60": 4,
+    "foldOver90": 2,
+    "foldOver120": 1,
+    "greatestFoldDeg": 120.5
+   }
+  },
+  {
+   "commit": "3e1e7bad799013f47d8f01de12b5037be18e8e15",
+   "committed": "2026-12-07T20:50:25Z",
+   "subject": "Donnie head: film head file, the mouth corners' moves at the widest speech laid by script ",
+   "sha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
+   "bytes": 9884168,
+   "skin": "first 18675 triangles",
+   "points": 15723,
+   "headTriangles": 26531,
+   "right": {
+    "triangles": 185,
+    "edges": 277,
+    "foldOver60": 6,
+    "foldOver90": 2,
+    "foldOver120": 1,
+    "greatestFoldDeg": 160.5
+   },
+   "left": {
+    "triangles": 194,
+    "edges": 285,
+    "foldOver60": 4,
+    "foldOver90": 2,
+    "foldOver120": 1,
+    "greatestFoldDeg": 120.5
+   }
+  },
+  {
+   "commit": "6027d941ab2f448cd793ff406b9a77d46dd9c606",
+   "committed": "2026-12-08T05:22:31Z",
+   "subject": "Donnie head: film head file, the lining's band over the tooth tops at the laugh (B3158 (4)",
+   "sha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b",
+   "bytes": 9906040,
+   "skin": "first 18675 triangles",
+   "points": 15756,
+   "headTriangles": 26531,
+   "right": {
+    "triangles": 185,
+    "edges": 277,
+    "foldOver60": 6,
+    "foldOver90": 2,
+    "foldOver120": 1,
+    "greatestFoldDeg": 160.5
+   },
+   "left": {
+    "triangles": 194,
+    "edges": 285,
+    "foldOver60": 4,
+    "foldOver90": 2,
+    "foldOver120": 1,
+    "greatestFoldDeg": 120.5
+   }
+  },
+  {
+   "commit": "52097c355476555f0330b86a03cb38ec8dd14b43",
+   "committed": "2026-12-08T18:16:35Z",
+   "subject": "Donnie head: film head file, the upper lip's under side at the laugh",
+   "sha256": "96e49972aabbdcfb11f68b6b07c3d35f992b4154b54d11ed185f20d4a61c90c1",
+   "bytes": 9909072,
+   "skin": "first 18675 triangles",
+   "points": 15756,
+   "headTriangles": 26531,
+   "right": {
+    "triangles": 185,
+    "edges": 277,
+    "foldOver60": 6,
+    "foldOver90": 2,
+    "foldOver120": 1,
+    "greatestFoldDeg": 160.5
+   },
+   "left": {
+    "triangles": 194,
+    "edges": 285,
+    "foldOver60": 4,
+    "foldOver90": 2,
+    "foldOver120": 1,
+    "greatestFoldDeg": 120.5
+   }
+  },
+  {
+   "commit": "92beef09ea319957bad057ec179fa6eb2788ee84",
+   "committed": "2026-12-08T19:51:34Z",
+   "subject": "Donnie head: film head file, the upper lip's front at the laugh",
+   "sha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
+   "bytes": 9909776,
+   "skin": "first 18675 triangles",
+   "points": 15756,
+   "headTriangles": 26531,
+   "right": {
+    "triangles": 185,
+    "edges": 277,
+    "foldOver60": 6,
+    "foldOver90": 2,
+    "foldOver120": 1,
+    "greatestFoldDeg": 160.5
+   },
+   "left": {
+    "triangles": 194,
+    "edges": 285,
+    "foldOver60": 4,
+    "foldOver90": 2,
+    "foldOver120": 1,
+    "greatestFoldDeg": 120.5
+   }
+  },
+  {
+   "commit": "47ee8bddd2060d87542e61af85031f98cf38040c",
+   "committed": "2026-12-08T21:51:46Z",
+   "subject": "Donnie head: film head file, the upper lip's edge toward the corners",
+   "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+   "bytes": 9909776,
+   "skin": "first 18675 triangles",
+   "points": 15756,
+   "headTriangles": 26531,
+   "right": {
+    "triangles": 185,
+    "edges": 277,
+    "foldOver60": 6,
+    "foldOver90": 2,
+    "foldOver120": 1,
+    "greatestFoldDeg": 160.5
+   },
+   "left": {
+    "triangles": 194,
+    "edges": 285,
+    "foldOver60": 4,
+    "foldOver90": 2,
+    "foldOver120": 1,
+    "greatestFoldDeg": 120.5
+   }
+  }
+ ],
+ "checkout": {
+  "commit": "d55de911bf642807020e6dfe4c6957dc0ba3c4ad",
+  "filesThatDifferFromTheCommit": 0
+ }
+}
