@@ -1,0 +1,18 @@
+--- /tmp/vinB/pn/fit_mouth.before_lowerRowLight.py	2026-12-09 12:30:41.156347812 +0000
++++ pipeline/mouth/fit_mouth.py	2026-12-09 12:30:41.176347812 +0000
+@@ -1270,6 +1270,15 @@
+             assert 0.0 < gn.min() and gn.max() <= 1.0
+             pc[tooth] *= (1.0 - (1.0 - gn) * t_)[tooth, None]
+             report["teethBackShade"] = {**{k: tb[k] for k in tb if k in ("from", "to", "gain", "lower")}, "teethPointsShaded": int((tooth & (t_ > 0)).sum())}
++        # lowerRowLight (B4932 (c); off unless a fit names it): the lower row's own colours (part 2) times one number a tier,
++        # after teethLight, teethLift and teethBackShade. Nothing passes 1. A fit without the knob is left byte for byte as it was.
++        lrl = fit.get("lowerRowLight")
++        if lrl is not None:
++            lrl = float(lrl.get(a.tier, 1.0)) if isinstance(lrl, dict) else float(lrl)
++            low2 = pp_all == 2
++            pc[low2] *= lrl
++            assert pc[low2].max() <= 1.0, "lowerRowLight: a point's colour is never over 1"
++            report["lowerRowLight"] = {"gain": lrl, "points": int(low2.sum()), "greatestAfter": round(float(pc[low2].max()), 4)}
+     # tongueShade {"from": z, "to": z, "gain": g}: the tongue's own colours darken with depth as the teeth's do under
+     # teethBackShade (z in the piece's own millimetres, the tip at -10 and the root at -62.6): times 1 at `from`, times
+     # `gain` at `to` and behind it. No lamp is added (B2008 (3) T2). A fit without the knob is left as it was.

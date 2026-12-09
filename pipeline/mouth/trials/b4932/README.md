@@ -43,3 +43,37 @@ Laugh 13.3 (`finds.vt82n.seat6.txt`): lower row 2,698 px (VT82 2,840), median Lu
 Dark lines at x 441 (Lum 146), x 479..481 (136, 137, 147), x 568..569 (67).
 
 Picture: stills/mouth1, `b4932_vince_vt82_over_pairx_and_over_pairn_film_laugh_13deg_2x.png`.
+
+## (c) The ONE film trial on the lower row's light: VT83 (carried, not placed, not named)
+
+Recipe `pipeline/mouth/trials/vince.VT83.json` = `vince.VT82.json` with ONE change, film alone: `film.lowerRowLight 1.2`
+(the lower row's own colours, part 2, times 1.2, after teethLight, teethLift and teethBackShade). The knob is new:
+`vt83/lowerRowLight.patch` (18 lines on `pipeline/mouth/fit_mouth.py` as it stood for VT82; off unless a fit names it).
+Fitted over pair n (Vince's head's 5c7a3ad2; film blob 72111dd2, rough b8de1b3f) by `vt83/vt83.sh`; print `vt83/vt83.out.txt`.
+
+MEASURED before the trial's own fit: the patched tool without the knob gives VT82n's film byte for byte (the guard).
+MEASURED: VT83's rough is byte for byte VT82n's (sha256 346744ff3286…). VT83's film: sha256 7d5f79fe5d20…, blob 1babebbe, 8,458,108 B.
+
+Why 1.2 (reckoned before the draw, not drawn): earlier teethLight readings on film's upper row (1.0 -> Lum 194, 0.74 -> 179/181,
+0.66 -> 175) give a still's Lum of about gain to the power 0.27..0.29; 0.92 to 0.95..1.00 asks a gain of 1.12..1.33.
+
+The three bars (the lead's B4932 (c), said before the draw), film, laugh, 13.3 degrees (26.3 where said), against VT82n:
+
+| bar | MEASURED | |
+|---|---|---|
+| (c1) lower over upper median Lum 0.95 to 1.00 | 0.988 (lower 173.7, upper 175.7; VT82n 0.920, lower 161.7) | MET |
+| (c2) the dark lines at x 440 and x 479 no deeper than 8 percent under their neighbours | x 440..441: 6.4 and 7.0 percent under the median of the columns within 8 px (VT82n 7.4 and 8.2); x 479..481: 13.6, 13.2 and 7.5 percent under (VT82n 15.5, 15.0 and 8.7). With the line's own columns left out of the neighbours: x 441 7.4 (8.7); x 479 13.9 (15.7) | x 440 MET; x 479 NOT MET (13.6 against 8) |
+| (c3) no other part's px changed | In the file (`vt83/colrows…`, `vt83/glbsame…`): 1 accessor differs, mesh 3's COLOR_0; 804 rows differ, all of _PART 2; 0 rows of another part. Parts' stills: 0 px differ at both angles. Lit stills, px differing AT ALL by the trial's part (`vt83/anypx…`): 13.3: lower row 2,698, mixed 417, tongue 133 (greatest step 8), skin 40 (greatest step 6); 26.3: lower row 637, mixed 162, tongue 37 (greatest step 9), skin 13 (greatest step 6). Differing by over 8: 13.3 lower row 2,698 and mixed 283, no other part; 26.3 lower row 637, mixed 116, tongue 1 (step 9) | In the file MET; on the still NOT MET by its letter: 173 px (13.3) and 50 px (26.3) of the tongue's and the skin's paint changed, all within x 400..580, y 667..698 (13.3), the lower row's own box |
+
+Why px of the tongue's and the skin's paint change when no colour of theirs does is UNKNOWN (84 of the 133 tongue px and 3 of
+the 40 skin px touch a px of the lower row's paint; the rest do not). Not traced here.
+
+The line at x 479 keeps: the knob is one gain over the whole row, so a line that is in the row's stored colours stays in
+proportion (0.845 -> 0.864 by the rule; the still's curve lifts the dark a little more than the light). The row's end at
+x 568..569 reads Lum 76 (VT82n 67).
+
+SEEN in the picture (stills/mouth1, `b4932_vince_vt82n_and_vt83_lower_row_light_film_laugh_13deg_3x.png`): the lower row a shade
+lighter in the lower panel; the lines between the lower teeth stand in both panels; the red strip under the lower row, the
+lips and the upper row are the same in both.
+
+One trial, as ruled; no second. VT83 is carried, not placed, not named.

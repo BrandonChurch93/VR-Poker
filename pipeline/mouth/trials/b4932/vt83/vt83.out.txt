@@ -1,0 +1,10 @@
+film sha256 4e5f56707d4c20721bd72ef6a3956de88d7f73aaebea1887c03c671452e21fcd blob 63c6845b 8458108 B
+GUARD: the patched tool without the knob gives VT82n's film byte for byte
+rough sha256 346744ff32868145d3423c08e86e0afaa71c35accee5305b8355c91e57da068f blob 5ff68464 3142148 B
+film sha256 7d5f79fe5d2026fada43e3e5670a6e512dcc58e0f16e7ca385b88ff9032ca97c blob 1babebbe 8458108 B
+ROUGH: byte for byte VT82n's
+MB before the draw 742
+guard ok load 0.96 mem 6812 12:38:00
+guard ok load 0.96 mem 6812 12:38:00
+vt83 film done 12:41:03 738 MB
+log.film.txt vince_film_seat6_laugh.parts.png vince_film_seat6_laugh.png vince_film_seat_laugh.parts.png vince_film_seat_laugh.png 

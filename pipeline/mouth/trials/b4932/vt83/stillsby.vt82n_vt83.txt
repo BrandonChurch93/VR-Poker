@@ -1,0 +1,9 @@
+13.3 film laugh, VT82n against VT83: px whose part differs 0
+   lit px differing by over 8: 2981
+      the trial's lower row: 2698 px, x 401..575, y 668..697, greatest step 14
+      the trial's mixed: 283 px, x 401..574, y 668..697, greatest step 13
+26.3 film laugh, VT82n against VT83: px whose part differs 0
+   lit px differing by over 8: 754
+      the trial's lower row: 637 px, x 471..555, y 604..618, greatest step 14
+      the trial's tongue: 1 px, x 548..548, y 606..606, greatest step 9
+      the trial's mixed: 116 px, x 470..556, y 604..618, greatest step 13
