@@ -35,7 +35,7 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { createServer, type Server } from "node:http";
 import { extname, normalize, resolve } from "node:path";
-import { execSync } from "node:child_process";
+import { distForThisTree, distOfTree } from "../tools/lib/diststamp.mjs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Browser, BrowserContext, Page } from "playwright-core";
 // @ts-expect-error plain JavaScript helpers shared with the tools
@@ -94,9 +94,12 @@ describe("B3531 (3): the built page's worker behind Cache-Control: no-store (war
   };
 
   beforeAll(async () => {
-    if (!existsSync(resolve(distDir, "packs/manifest.json")) || !existsSync(resolve(distDir, "sw.js"))) {
-      execSync("npm run build", { stdio: "inherit", cwd: process.cwd() });
-    }
+    // B4837: built anew also when the stamp beside dist is not the tree this runs on (before: only when a part was missing).
+    distForThisTree({
+      root: process.cwd(),
+      command: "npm run build",
+      present: () => existsSync(resolve(distDir, "packs/manifest.json")) && existsSync(resolve(distDir, "sw.js")),
+    });
     server = createServer((req, res) => {
       const urlPath = asFile(decodeURIComponent((req.url || "/").split("?")[0]));
       const body = bytesOf(urlPath);
@@ -272,6 +275,14 @@ describe("B3531 (3): the built page's worker behind Cache-Control: no-store (war
     folder = next;
     return commitB;
   };
+
+  // B4837: the folder these rows read is the tree's own. The stamp the build leaves beside dist names the commit
+  // and the uncommitted changes it was built from; this row is red when that is not the tree it runs on.
+  it("B4837: the dist these rows read was built from the tree they run on (its commit and its uncommitted changes, by the stamp beside dist)", () => {
+    const read = distOfTree({ root: process.cwd() });
+    expect(read.why).toBe("");
+    expect(read.ok).toBe(true);
+  });
 
   it("(a) the same folder a second time: 0 failed, the server asked for none but the five, the bucket holds the folder's bytes", async () => {
     folder = new Map();

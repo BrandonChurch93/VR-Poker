@@ -8,7 +8,7 @@ import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeF
 import { createServer, type Server } from "node:http";
 import { tmpdir } from "node:os";
 import { extname, join, normalize, resolve } from "node:path";
-import { execSync } from "node:child_process";
+import { distForThisTree, distOfTree } from "../tools/lib/diststamp.mjs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Browser } from "playwright-core";
 // @ts-expect-error plain JavaScript helpers shared with the tools
@@ -47,9 +47,12 @@ describe("B2821 (1)-(3): built site lobby still, full-width player layout, packe
   let mainScriptAsks: { cold: number; upgrade: number } | null = null;
 
   beforeAll(async () => {
-    if (!existsSync(resolve(distDir, "packs/manifest.json")) || !existsSync(resolve(distDir, "lobby-still.json"))) {
-      execSync("npm run build", { stdio: "inherit", cwd: process.cwd() });
-    }
+    // B4837: built anew also when the stamp beside dist is not the tree this runs on (before: only when a part was missing).
+    distForThisTree({
+      root: process.cwd(),
+      command: "npm run build",
+      present: () => existsSync(resolve(distDir, "packs/manifest.json")) && existsSync(resolve(distDir, "lobby-still.json")),
+    });
     server = createServer((req, res) => {
       const urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
       const rel = urlPath === "/" ? "index.html" : urlPath.replace(/^\/+/, "");
@@ -93,6 +96,14 @@ describe("B2821 (1)-(3): built site lobby still, full-width player layout, packe
   };
   afterAll(async () => {
     await closeAll();
+  });
+
+  // B4837: the folder these rows read is the tree's own. The stamp the build leaves beside dist names the commit
+  // and the uncommitted changes it was built from; this row is red when that is not the tree it runs on.
+  it("B4837: the dist these rows read was built from the tree they run on (its commit and its uncommitted changes, by the stamp beside dist)", () => {
+    const read = distOfTree({ root: process.cwd() });
+    expect(read.why).toBe("");
+    expect(read.ok).toBe(true);
   });
 
   it("cold load < 60 requests, lobby still commit matches, seated fills 16:9 width with no builder text, warm load >= 90% cached bytes", async () => {
