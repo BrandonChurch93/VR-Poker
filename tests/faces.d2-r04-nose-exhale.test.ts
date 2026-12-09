@@ -8,8 +8,9 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import { faceAt } from "../src/faces/face";
+import { addsAt } from "../src/faces/live";
 import { readLaughSound } from "../src/faces/laugh-sound";
-import { readPerformance } from "../src/faces/performance";
+import { readPerformance, valuesAt } from "../src/faces/performance";
 import type { FaceWorld } from "../src/faces/types";
 import { readManifest } from "../src/sound/manifest";
 import { loadPerformance } from "../src/faces/store";
@@ -126,5 +127,50 @@ describe("B4334 (3): Vince D2.r04 nose-exhale cue is not played as an open-mouth
     expect(perf).not.toBeNull();
     expect(rawSidecar.kind).toBe("cue");
     expect(readLaughSound(rawSidecar)).not.toBeNull();
+  });
+
+  it("B4683: under D2.r04 with body.laugh true, LAUGH_MIX_BY_MAN is applied on no tick and jawOpen stays <= D2.r04.json track max", () => {
+    const perf = readPerformance(JSON.parse(readFileSync("public/faces/D2.r04.json", "utf8")));
+    expect(perf).not.toBeNull();
+    let maxTrackJaw = 0;
+    for (let f = 0; f < perf!.frames; f++) {
+      const v = valuesAt(perf!, f);
+      if ((v.jawOpen ?? 0) > maxTrackJaw) maxTrackJaw = v.jawOpen ?? 0;
+    }
+
+    const startTick = 19695;
+    const endTick = 19739;
+    const world = worldForD2r04(startTick, endTick);
+    const body = { laugh: { since: startTick + 1, until: startTick + 97, open: 0.25 } };
+
+    for (let t = startTick; t < endTick; t++) {
+      const { adds } = addsAt(world, "Vince", t, config, body, undefined, null);
+      expect(adds.jawOpen ?? 0, `tick ${t}: no LAUGH_MIX jawOpen on breath row`).toBe(0);
+      expect(adds.mouthSmileLeft ?? 0, `tick ${t}: no LAUGH_MIX mouthSmileLeft on breath row`).toBe(0);
+      expect(adds.eyeSquintLeft ?? 0, `tick ${t}: no LAUGH_MIX eyeSquintLeft on breath row`).toBe(0);
+      expect(adds.cheekSquintLeft ?? 0, `tick ${t}: no LAUGH_MIX cheekSquintLeft on breath row`).toBe(0);
+
+      const fWithPerf = faceAt({ man: "Vince", world, tick: t, config, performance: perf, body });
+      expect(fWithPerf.shapes.jawOpen ?? 0, `tick ${t}: jawOpen with perf <= D2.r04 track max`).toBeLessThanOrEqual(maxTrackJaw + 1e-6);
+
+      const fWithoutPerf = faceAt({ man: "Vince", world, tick: t, config, performance: null, body });
+      expect(fWithoutPerf.shapes.jawOpen ?? 0, `tick ${t}: jawOpen without perf <= D2.r04 track max`).toBeLessThanOrEqual(maxTrackJaw + 1e-6);
+    }
+  });
+
+  it("B4683: a laugh with no sounding row still lays the closed-mouth smile mix and head shake as today", () => {
+    const startTick = 19695;
+    const silentWorld = {
+      ...worldForD2r04(startTick, startTick + 44),
+      talk: { speaking: [] },
+    } as unknown as FaceWorld;
+    const body = { laugh: { since: startTick + 1, until: startTick + 97, open: 0.25 } };
+
+    const midTick = startTick + 40;
+    const { adds, headYaw } = addsAt(silentWorld, "Vince", midTick, config, body, undefined, null);
+    expect(adds.mouthSmileLeft ?? 0).toBeGreaterThan(0.3);
+    expect(adds.cheekSquintLeft ?? 0).toBeGreaterThan(0.2);
+    expect(adds.jawOpen ?? 0).toBe(0);
+    expect(Math.abs(headYaw)).toBeGreaterThan(0.001);
   });
 });

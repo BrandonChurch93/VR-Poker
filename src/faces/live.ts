@@ -1171,31 +1171,33 @@ export const addsAt = (
         (l) => l.speaker === man && l.cutTick === null && l.startTick <= tick && l.endTick > tick,
       );
       if (speakingRow) {
-        const tuned = LAUGH_MIX_BY_MAN[man];
-        const holdMix = tuned ? tuned.hold : (L.laughHoldMix ?? DEFAULT_LAUGH_HOLD);
-        const pulseMix = tuned ? tuned.pulse : (L.laughPulseMix ?? DEFAULT_LAUGH_PULSE);
-        const byMan = tuned ? { hold: 1, pulse: 1 } : (L.laughByMan?.[man] ?? { hold: 1, pulse: 1 });
-        // B582 (2): when a sound row is spoken, the laugh face starts and ends with the sound row.
-        const env = laughEnvelope(tick, speakingRow.startTick, speakingRow.endTick, easeTicks);
-        if (env > 0) {
-          const lineActive = !!(line && line.file && line.values && line.ease < 1);
-          let pulse = 0;
-          if (lineActive) {
-            let beatPulse = 0;
-            let hasBeat = false;
-            for (const a of line!.file!.accents) {
-              if (a.kind === "beat") {
-                hasBeat = true;
-                beatPulse = Math.max(beatPulse, a.amount * Math.max(0, accentAt(a, line!.at, c)));
+        if (!BREATH_EXHALE_ROW_IDS.has(speakingRow.lineId)) {
+          const tuned = LAUGH_MIX_BY_MAN[man];
+          const holdMix = tuned ? tuned.hold : (L.laughHoldMix ?? DEFAULT_LAUGH_HOLD);
+          const pulseMix = tuned ? tuned.pulse : (L.laughPulseMix ?? DEFAULT_LAUGH_PULSE);
+          const byMan = tuned ? { hold: 1, pulse: 1 } : (L.laughByMan?.[man] ?? { hold: 1, pulse: 1 });
+          // B582 (2): when a sound row is spoken, the laugh face starts and ends with the sound row.
+          const env = laughEnvelope(tick, speakingRow.startTick, speakingRow.endTick, easeTicks);
+          if (env > 0) {
+            const lineActive = !!(line && line.file && line.values && line.ease < 1);
+            let pulse = 0;
+            if (lineActive) {
+              let beatPulse = 0;
+              let hasBeat = false;
+              for (const a of line!.file!.accents) {
+                if (a.kind === "beat") {
+                  hasBeat = true;
+                  beatPulse = Math.max(beatPulse, a.amount * Math.max(0, accentAt(a, line!.at, c)));
+                }
               }
+              pulse = hasBeat ? clamp(beatPulse, 0, 1) : 0;
+            } else {
+              const bodyScale = man === "Vince" ? 4.2 : 1.0;
+              pulse = clamp(body.laugh.open * bodyScale * byMan.pulse, 0, 1);
             }
-            pulse = hasBeat ? clamp(beatPulse, 0, 1) : 0;
-          } else {
-            const bodyScale = man === "Vince" ? 4.2 : 1.0;
-            pulse = clamp(body.laugh.open * bodyScale * byMan.pulse, 0, 1);
+            add(adds, holdMix, env * byMan.hold);
+            add(adds, pulseMix, env * pulse);
           }
-          add(adds, holdMix, env * byMan.hold);
-          add(adds, pulseMix, env * pulse);
         }
       } else {
         // B582 (2): without a spoken sound row, show pleased smile with mouth shut and a small head shake.
