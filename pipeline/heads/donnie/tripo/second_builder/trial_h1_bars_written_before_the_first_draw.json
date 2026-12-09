@@ -25,13 +25,14 @@
    "today": {
     "film gl": 106,
     "rough gl": 116,
-    "film ss": "UNKNOWN, read on the standing pair before the first draw",
-    "rough ss": "UNKNOWN, read on the standing pair before the first draw"
+    "film ss": 106,
+    "rough ss": 116
    },
    "atRestToday": {
     "film gl": 3,
     "rough gl": 0
-   }
+   },
+   "todayReadIn": "gl: 8f2560c9d; ss: 6a7287e60 (print_h1_todays_numbers_bar1_standing_{film,rough}_ss.json)"
   },
   {
    "n": 2,
@@ -39,7 +40,9 @@
    "read": "points by glbio; the bar 3 and bar 5 readers of trial f1 with their boxes; mouths_parts_px_between_the_lips.py",
    "today": {
     "film gl mouth px at or right of 845": 39,
-    "rough gl": 2
+    "rough gl": 2,
+    "film ss": 39,
+    "rough ss": 2
    }
   },
   {
@@ -68,9 +71,20 @@
   },
   {
    "n": 6,
-   "bar": "no new mark at the closed smile left of the slit's end: in the box 712,525 to 845,549 the thin pale line px on the head's skin (20 Lum or more over both neighbours across) are not above today's on either tier",
+   "bar": "no new mark at the closed smile left of the slit's end: in the box 712,525 to 845,549 the thin pale line px on the head's skin (20 Lum or more over both neighbours across) are not above today's on either tier: film 2, rough 5",
    "read": "thin_pale_line_px_by_part.py --over 20",
-   "today": "UNKNOWN, read on the standing pair before the first draw"
+   "today": {
+    "film": {
+     "line px": 2,
+     "on the skin": 2
+    },
+    "rough": {
+     "line px": 6,
+     "on the skin": 5,
+     "on the upper teeth": 1
+    }
+   },
+   "todayReadIn": "6a7287e60 (print_h1_todays_numbers_bar6_standing_{film,rough}_gl.json)"
   },
   {
    "n": 7,
@@ -79,6 +93,51 @@
   {
    "n": 8,
    "bar": "the whole gate on the trial pair before any sheet: no row that passes on the standing pair is red"
+  },
+  {
+   "n": 9,
+   "addedBeforeTheFirstDraw": true,
+   "bar": "at the laugh, drawer gl, 26.3, from the seat and from the front: the lower teeth's seen height at the mouth's middle over W is not farther from the copy's 0.054 than today's: film at most 0.008 off from the seat and 0.015 off from the front; rough at most 0.048 off from either. The upper teeth's and the dark's heights are printed beside it, without a bar",
+   "why": "the lever raises the lower lip's top wherever mouthSmile is laid, at the laugh 1 / 0.74 times the closed smile's step; the lower teeth stand right behind that lip",
+   "read": "teeth_seen_heights_at_the_middle.py (7e8b3e58e), cell 580,440,1020,680, seed 800,555; the copy of F3 outside the tree",
+   "today": {
+    "copy": {
+     "W": 168,
+     "upper teeth": 0.098,
+     "dark": 0.107,
+     "lower teeth": 0.054
+    },
+    "film from the seat": {
+     "W": 160,
+     "upper teeth": 0.106,
+     "dark": 0.113,
+     "lower teeth": 0.062,
+     "lower teeth px": 10.0
+    },
+    "rough from the seat": {
+     "W": 154,
+     "upper teeth": 0.123,
+     "dark": 0.11,
+     "lower teeth": 0.006,
+     "lower teeth px": 1.0
+    },
+    "film from the front": {
+     "W": 166,
+     "upper teeth": 0.096,
+     "dark": 0.096,
+     "lower teeth": 0.069,
+     "lower teeth px": 11.5
+    },
+    "rough from the front": {
+     "W": 156,
+     "upper teeth": 0.106,
+     "dark": 0.096,
+     "lower teeth": 0.006,
+     "lower teeth px": 1.0
+    }
+   },
+   "todayReadIn": "print_teeth_seen_heights_at_the_middle_standing_pair_at_the_laugh_gl.json",
+   "saidBeforeTheDrawByMe": "the rough shows 1 px of lower teeth at the middle today; a lip top that stands higher at the laugh can take that px away, and then this bar is NOT MET on rough by 1 px. It is written as it is, not eased"
   }
  ],
  "notBars": [
@@ -86,5 +145,11 @@
   "the upper lip's dark border (HIS PAINT, B4605, B4613)",
   "the normal picture's part of the line px in the old box (56bda94ed): nothing is changed there (B4600)"
  ],
- "sheet": "if all bars are met: one sheet through the clerk by an even lot (B4714, B4871 (2)), the standing pair against h1, the closed smile and the laugh, from the seat at 1x and at 3x, with one null row; key to the lead alone. Nothing lands before two readers and the lead's word. If a bar is not met: NOT MET by name with the numbers; no second kind without the lead's word."
+ "sheet": "if all bars are met: one sheet through the clerk by an even lot (B4714, B4871 (2)), the standing pair against h1, the closed smile and the laugh, from the seat at 1x and at 3x, with one null row; key to the lead alone. Nothing lands before two readers and the lead's word. If a bar is not met: NOT MET by name with the numbers; no second kind without the lead's word.",
+ "amendedBeforeTheFirstDraw": [
+  "bars 1, 2 and 6: today's numbers on ss and in bar 6's box, read on the standing pair (6a7287e60)",
+  "bar 9 added",
+  "the step's rule, as the builder lower_lip_top_up_at_the_smiles_shapes.py will hold it: the step up at a rest x, with both smile shapes at 0.74, is the gap seen there at the closed smile on gl (the column's mouth px times the px's size, at the rest x of the skin px next under) plus a margin of 0.5 mm, taken as the greatest within 3 mm and averaged over 3 mm; full for rest y of -92 mm and over, falling to nothing at -98; no step where no gap is seen within 4.5 mm"
+ ],
+ "rulingsSince": "B4899, B4904: trial h1 goes on by the bars sent at 3:44 AM; f1p is carried by the readers of sheet m390 and its gate runs beside this trial. This trial's base stays the pair named in 'kinds'."
 }
