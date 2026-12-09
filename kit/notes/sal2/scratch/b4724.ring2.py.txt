@@ -1,0 +1,70 @@
+# SCRATCH B4724, second part: which film part each rough piece is (by place), and the ring against the band and the coat.
+import sys; sys.path.insert(0,'/tmp/k/thirteen/ring')
+from glb import *
+from scipy.spatial import cKDTree
+np.set_printoptions(precision=3,suppress=True)
+F=Glb('/home/user/workspace/vr/public/assets/men/sal-body.film.glb'); R=Glb('/home/user/workspace/vr/public/assets/men/sal-body.rough.glb')
+def get(g,name):
+    p=g.mesh(name)['primitives'][0]; P=g.acc(p['attributes']['POSITION']).astype(np.float64); T=g.acc(p['indices']).astype(np.int64).reshape(-1,3)
+    C=g.acc(p['attributes']['COLOR_0']).astype(np.float64)[:,:3] if 'COLOR_0' in p['attributes'] else None
+    return P,T,C,np.array(g.j['materials'][p['material']]['pbrMetallicRoughness']['baseColorFactor'][:3])
+# film parts: every mesh, the shirt by island
+parts={}
+for m in F.j['meshes']:
+    P,T,C,f=get(F,m['name'])
+    if m['name']=='sal_shirt':
+        I=islands(P,T)
+        for r in np.unique(I):
+            s=I==r; n=int(s.sum())
+            nm={2202:'shirt: wing (+x)',2197:'shirt: wing (-x)',1302:'shirt: island of 1302 points (y 1.040 to 1.099, round the neck)',848:'shirt: island of 848 points (the front, y 0.833 to 1.053)',656:'shirt: THE RING island of 656 points',583:'shirt: island of 583 points (y 1.058 to 1.100, round the neck)',173:'shirt: island of 173 points (y 0.956 to 1.013)'}.get(n,f'shirt: island of {n} points')
+            parts[nm]=(P[s],C[s]*f)
+    else: parts[m['name']]=(P,(C*f if C is not None else np.tile(f,(len(P),1))))
+names=list(parts); allP=np.vstack([parts[n][0] for n in names]); own=np.concatenate([np.full(len(parts[n][0]),i) for i,n in enumerate(names)]); allC=np.vstack([parts[n][1] for n in names]); kd=cKDTree(allP)
+P,T,C,f=get(R,'sal_body'); used=np.zeros(len(P),bool); used[T.reshape(-1)]=True
+print(f'rough sal_body: {len(P)} points, {int(used.sum())} of them in a triangle, {len(T)} triangles')
+I=islands(P,T)
+def which(n,cond):
+    for r in np.unique(I):
+        s=I==r
+        if int(s.sum())==n and cond(P[s]):
+            d,ix=kd.query(P[s]); o=own[ix]; cnt={names[k]:int((o==k).sum()) for k in np.unique(o)}
+            fc=allC[ix].mean(0)
+            print(f'  rough piece of {n} points (x {P[s][:,0].min():.3f} to {P[s][:,0].max():.3f}, y {P[s][:,1].min():.3f} to {P[s][:,1].max():.3f}): nearest film point by part {cnt}; off by {np.median(d)*1000:.2f} mm at the median, {d.max()*1000:.2f} mm at most; rough colour {C[s].mean(0)}; the film colour at those points (vertex colour x factor) {fc}; rough / film {C[s].mean(0)/fc}')
+which(30,lambda Q:Q[:,1].min()>1.06); which(28,lambda Q:Q[:,1].min()>1.06); which(187,lambda Q:Q[:,1].min()>1.0)
+for n in (266,264): which(n,lambda Q:Q[:,1].min()<0.96 and Q[:,1].max()>1.05)
+# the ring against the band and the coat (film), point to surface
+def pt_tri(Q,A,B,Cc):
+    # least distance from each point of Q to the triangles (A,B,Cc); chunked
+    out=np.full(len(Q),np.inf)
+    ab=B-A; ac=Cc-A
+    for i,q in enumerate(Q):
+        ap=q-A; d1=(ab*ap).sum(1); d2=(ac*ap).sum(1); bp=q-B; d3=(ab*bp).sum(1); d4=(ac*bp).sum(1); cp=q-Cc; d5=(ab*cp).sum(1); d6=(ac*cp).sum(1)
+        vc=d1*d4-d3*d2; vb=d5*d2-d1*d6; va=d3*d6-d5*d4
+        den=va+vb+vc; den=np.where(np.abs(den)<1e-20,1e-20,den); v=vb/den; w=vc/den
+        inside=(v>=0)&(w>=0)&(v+w<=1)
+        pin=A+ab*v[:,None]+ac*w[:,None]
+        def seg(P0,P1):
+            e=P1-P0; t=np.clip(((q-P0)*e).sum(1)/np.maximum(1e-20,(e*e).sum(1)),0,1); return P0+e*t[:,None]
+        c1=seg(A,B); c2=seg(A,Cc); c3=seg(B,Cc)
+        d=np.minimum(np.minimum(np.linalg.norm(q-c1,axis=1),np.linalg.norm(q-c2,axis=1)),np.linalg.norm(q-c3,axis=1))
+        d=np.where(inside,np.minimum(d,np.linalg.norm(q-pin,axis=1)),d); out[i]=d.min()
+    return out
+SP,ST,SC,sf=get(F,'sal_shirt'); SI=islands(SP,ST)
+sel={int((SI==r).sum()):SI==r for r in np.unique(SI)}
+ring=SP[sel[656]]; JP,JT,_,_=get(F,'sal_jacket')
+ang=np.degrees(np.arctan2(ring[:,0],ring[:,2]+0.021)); rad=np.hypot(ring[:,0],ring[:,2]+0.021)
+dj=pt_tri(ring,JP[JT[:,0]],JP[JT[:,1]],JP[JT[:,2]])
+for nm,n in (('the island of 1302 points',1302),('the island of 583 points',583),('the wings',None)):
+    s=(sel[2202]|sel[2197]) if n is None else sel[n]; ts=ST[s[ST[:,0]]]
+    d=pt_tri(ring,SP[ts[:,0]],SP[ts[:,1]],SP[ts[:,2]])
+    print(f'  the ring to the surface of {nm}: least {d.min()*1000:.1f} mm; {int((d<0.003).sum())} of 656 points within 3 mm; those points: |x| {np.abs(ring[d<0.003][:,0]).min() if (d<0.003).any() else float("nan"):.3f} to {np.abs(ring[d<0.003][:,0]).max() if (d<0.003).any() else float("nan"):.3f}')
+print(f'  the ring to the coat\'s surface: least {dj.min()*1000:.1f} mm; {int((dj<0.003).sum())} of 656 points within 3 mm, {int((dj<0.010).sum())} within 10 mm; by where round the neck (0 deg before him, 90 at his side, 180 behind), the ring\'s outermost points\' distance to the coat:')
+for a0 in range(40,180,20):
+    s=(np.abs(ang)>=a0)&(np.abs(ang)<a0+20)
+    if not s.any(): continue
+    o=s&(rad>=np.quantile(rad[s],0.75))
+    print(f'     {a0:3d} to {a0+20:3d} deg: {int(s.sum())} points, radius {rad[s].min():.3f} to {rad[s].max():.3f} m, y {ring[s][:,1].min():.3f} to {ring[s][:,1].max():.3f}; the outer quarter stands {np.median(dj[o])*1000:.1f} mm from the coat at the median ({dj[o].min()*1000:.1f} to {dj[o].max()*1000:.1f})')
+# the ring's front ends against the wing: the points before 60 deg
+s=np.abs(ang)<60; W=SP[sel[2202]|sel[2197]]
+print(f'  the ring\'s front ends (under 60 deg from before him): {int(s.sum())} points, |x| {np.abs(ring[s][:,0]).min():.3f} to {np.abs(ring[s][:,0]).max():.3f}, y {ring[s][:,1].min():.3f} to {ring[s][:,1].max():.3f}, z {ring[s][:,2].min():.3f} to {ring[s][:,2].max():.3f}; the wings: top y {W[:,1].max():.3f}, at y over 1.06 they span |x| {np.abs(W[W[:,1]>1.06][:,0]).min():.3f} to {np.abs(W[W[:,1]>1.06][:,0]).max():.3f}, z {W[W[:,1]>1.06][:,2].min():.3f} to {W[W[:,1]>1.06][:,2].max():.3f}')
+print(f'  film wings\' stored colour: least {SC[sel[2202]].min(0)}, most {SC[sel[2202]].max(0)}; the ring 1, 1, 1 at all 656 points')

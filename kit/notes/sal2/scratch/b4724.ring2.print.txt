@@ -1,0 +1,19 @@
+rough sal_body: 7601 points, 3407 of them in a triangle, 2646 triangles
+  rough piece of 30 points (x 0.092 to 0.196, y 1.063 to 1.073): nearest film point by part {'shirt: THE RING island of 656 points': 30}; off by 2.00 mm at the median, 2.00 mm at most; rough colour [0.7   0.452 0.31 ]; the film colour at those points (vertex colour x factor) [1.  0.7 0.5]; rough / film [0.7   0.646 0.62 ]
+  rough piece of 28 points (x -0.208 to -0.092, y 1.063 to 1.075): nearest film point by part {'shirt: THE RING island of 656 points': 28}; off by 2.00 mm at the median, 2.00 mm at most; rough colour [0.7   0.452 0.31 ]; the film colour at those points (vertex colour x factor) [1.  0.7 0.5]; rough / film [0.7   0.646 0.62 ]
+  rough piece of 187 points (x -0.125 to 0.125, y 1.011 to 1.091): nearest film point by part {'sal_body': 27, 'sal_jacket': 10, 'shirt: island of 1302 points (y 1.040 to 1.099, round the neck)': 132, 'shirt: wing (-x)': 6, 'shirt: island of 173 points (y 0.956 to 1.013)': 12}; off by 13.14 mm at the median, 44.71 mm at most; rough colour [0.711 0.604 0.367]; the film colour at those points (vertex colour x factor) [0.881 0.592 0.427]; rough / film [0.806 1.02  0.861]
+  rough piece of 266 points (x 0.003 to 0.115, y 0.940 to 1.077): nearest film point by part {'shirt: wing (+x)': 266}; off by 2.00 mm at the median, 2.00 mm at most; rough colour [0.7   0.452 0.31 ]; the film colour at those points (vertex colour x factor) [0.856 0.566 0.385]; rough / film [0.818 0.798 0.805]
+  rough piece of 264 points (x -0.115 to -0.003, y 0.940 to 1.076): nearest film point by part {'shirt: wing (-x)': 264}; off by 2.00 mm at the median, 2.00 mm at most; rough colour [0.7   0.452 0.31 ]; the film colour at those points (vertex colour x factor) [0.856 0.567 0.385]; rough / film [0.818 0.797 0.804]
+  the ring to the surface of the island of 1302 points: least 0.2 mm; 286 of 656 points within 3 mm; those points: |x| 0.018 to 0.120
+  the ring to the surface of the island of 583 points: least 4.1 mm; 0 of 656 points within 3 mm; those points: |x| nan to nan
+  the ring to the surface of the wings: least 6.0 mm; 0 of 656 points within 3 mm; those points: |x| nan to nan
+  the ring to the coat's surface: least 1.4 mm; 32 of 656 points within 3 mm, 32 within 10 mm; by where round the neck (0 deg before him, 90 at his side, 180 behind), the ring's outermost points' distance to the coat:
+      40 to  60 deg: 128 points, radius 0.128 to 0.219 m, y 1.063 to 1.077; the outer quarter stands 53.7 mm from the coat at the median (50.5 to 66.8)
+      60 to  80 deg: 140 points, radius 0.121 to 0.231 m, y 1.071 to 1.086; the outer quarter stands 47.1 mm from the coat at the median (44.4 to 49.5)
+      80 to 100 deg: 144 points, radius 0.120 to 0.226 m, y 1.082 to 1.088; the outer quarter stands 40.8 mm from the coat at the median (38.1 to 43.7)
+     100 to 120 deg: 84 points, radius 0.123 to 0.184 m, y 1.085 to 1.088; the outer quarter stands 31.4 mm from the coat at the median (29.0 to 34.0)
+     120 to 140 deg: 64 points, radius 0.126 to 0.142 m, y 1.086 to 1.088; the outer quarter stands 20.4 mm from the coat at the median (20.1 to 23.8)
+     140 to 160 deg: 64 points, radius 0.132 to 0.136 m, y 1.087 to 1.090; the outer quarter stands 15.9 mm from the coat at the median (15.7 to 16.2)
+     160 to 180 deg: 32 points, radius 0.134 to 0.136 m, y 1.090 to 1.092; the outer quarter stands 24.6 mm from the coat at the median (24.4 to 24.8)
+  the ring's front ends (under 60 deg from before him): 128 points, |x| 0.092 to 0.182, y 1.063 to 1.077, z 0.046 to 0.113; the wings: top y 1.079, at y over 1.06 they span |x| 0.053 to 0.110, z 0.070 to 0.185
+  film wings' stored colour: least [0.623 0.586 0.555], most [1. 1. 1.]; the ring 1, 1, 1 at all 656 points

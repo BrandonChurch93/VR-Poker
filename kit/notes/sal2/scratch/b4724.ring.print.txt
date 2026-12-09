@@ -1,0 +1,77 @@
+film sal_shirt: 8557 points, 11688 triangles, 9 islands; material sal_cloth_shirt factor [1.  0.7 0.5], vertex colours stored float
+  wings: 2 islands, 4399 points; box x -0.116 to 0.116, y 0.939 to 1.079, z 0.070 to 0.246; mean stored colour [0.899 0.871 0.847], x factor as sRGB 8 bit [243. 205. 174.]
+  cream islands of the mesh (points; box x, y, z; triangles; stored colour mean):
+      2202 points WING; x 0.003 to 0.116, y 0.939 to 1.079, z 0.070 to 0.246; 3216 triangles; colour [0.899 0.871 0.846]
+      2197 points WING; x -0.116 to -0.003, y 0.939 to 1.079, z 0.070 to 0.246; 3216 triangles; colour [0.899 0.871 0.847]
+      1302 points; x -0.122 to 0.122, y 1.040 to 1.099, z -0.157 to 0.107; 1800 triangles; colour [1. 1. 1.]
+       848 points; x -0.313 to 0.313, y 0.833 to 1.053, z 0.118 to 0.232; 1116 triangles; colour [0.947 0.932 0.907]
+       656 points; x -0.224 to 0.224, y 1.063 to 1.092, z -0.156 to 0.113; 636 triangles; colour [1. 1. 1.]
+       583 points; x -0.124 to 0.124, y 1.058 to 1.100, z -0.159 to 0.109; 984 triangles; colour [1. 1. 1.]
+       173 points; x -0.096 to 0.096, y 0.956 to 1.013, z -0.055 to 0.113; 144 triangles; colour [1. 1. 1.]
+  the ring island (film): 656 points, 636 triangles, area 762.7 cm2; box x -0.224 to 0.224, y 1.063 to 1.092, z -0.156 to 0.113
+     facing: 48 in 100 of its area faces up (normal y over 0.7), 48 in 100 down; so it lies level
+     round the axis x 0, z -0.021 (0 deg = before him, 90 = the +x side, 180 = behind): points by 20 deg from -180: [16, 32, 32, 42, 71, 71, 64, 0, 0, 0, 0, 64, 71, 71, 42, 32, 32, 16]; radius 0.120 to 0.231 m
+     against the wings: nearest point pair 6.0 mm (piece at [0.099 1.069 0.072], wing at [0.102 1.072 0.075]); 0 of its points within 5 mm of a wing point, 64 within 20 mm; its points farthest from a wing 243 mm
+     +x side: the piece |x| 0.018 to 0.224, z -0.156 to 0.113; the wing at the piece's heights (y 1.063 to 1.092, 4 mm each way): 456 points, |x| 0.048 to 0.110, z 0.070 to 0.185; the wing's top y 1.079, its outermost |x| 0.116
+        200 of the piece's 328 points on that side lie farther out in x than any wing point; 232 lie over the wing's top
+     -x side: the piece |x| 0.018 to 0.224, z -0.156 to 0.113; the wing at the piece's heights (y 1.063 to 1.092, 4 mm each way): 451 points, |x| 0.048 to 0.110, z 0.070 to 0.185; the wing's top y 1.079, its outermost |x| 0.116
+        200 of the piece's 328 points on that side lie farther out in x than any wing point; 232 lie over the wing's top
+     against the coat (sal_jacket points): nearest 1.5 mm; 32 of its points within 5 mm of a coat point; outer edge points (the 10 in 100 farthest from the axis) stand 49.3 mm from the coat at the median
+     paint: stored vertex colour mean [1. 1. 1.], least [1. 1. 1.], most [1. 1. 1.]; x the material's factor, as sRGB 8 bit: [255. 218. 188.]
+     the shirt's own: wings [0.899 0.871 0.847]; all other shirt points [0.987 0.983 0.977] (3502 points); the ring against the wings, stored colour: [0.101 0.129 0.153]
+rough sal_body: 7601 points, 2646 triangles, 2620 islands; material sal_clay_skin factor [1 1 1], vertex colours stored float
+  wings: 2 islands, 530 points; box x -0.115 to 0.115, y 0.940 to 1.077, z 0.078 to 0.248; mean stored colour [0.7   0.452 0.31 ], x factor as sRGB 8 bit [218. 179. 151.]
+  cream islands of the mesh (points; box x, y, z; triangles; stored colour mean):
+       266 points WING; x 0.003 to 0.115, y 0.940 to 1.077, z 0.078 to 0.248; 174 triangles; colour [0.7   0.452 0.31 ]
+       264 points WING; x -0.115 to -0.003, y 0.940 to 1.076, z 0.079 to 0.248; 175 triangles; colour [0.7   0.452 0.31 ]
+       187 points; x -0.125 to 0.125, y 1.011 to 1.091, z -0.135 to 0.090; 90 triangles; colour [0.711 0.604 0.367]
+       163 points; x 0.252 to 0.322, y 0.913 to 0.969, z 0.149 to 0.210; 56 triangles; colour [0.748 0.674 0.57 ]
+       113 points; x -0.109 to -0.100, y 1.045 to 1.077, z 0.070 to 0.092; 46 triangles; colour [0.631 0.42  0.281]
+       111 points; x -0.122 to -0.084, y 1.041 to 1.048, z -0.138 to 0.086; 52 triangles; colour [0.711 0.604 0.367]
+       110 points; x 0.082 to 0.122, y 1.011 to 1.048, z -0.137 to 0.087; 51 triangles; colour [0.711 0.604 0.367]
+        89 points; x 0.100 to 0.109, y 1.045 to 1.077, z 0.070 to 0.083; 38 triangles; colour [0.612 0.412 0.273]
+        80 points; x -0.091 to -0.059, y 1.040 to 1.070, z 0.083 to 0.109; 46 triangles; colour [0.7   0.452 0.31 ]
+        80 points; x 0.059 to 0.091, y 1.040 to 1.070, z 0.083 to 0.109; 46 triangles; colour [0.7   0.452 0.31 ]
+        72 points; x -0.096 to 0.096, y 0.956 to 1.013, z -0.055 to 0.113; 30 triangles; colour [0.642 0.378 0.265]
+        53 points; x -0.122 to 0.122, y 1.011 to 1.098, z -0.137 to 0.076; 32 triangles; colour [0.711 0.604 0.367]
+        40 points; x 0.062 to 0.093, y 1.058 to 1.071, z 0.084 to 0.111; 23 triangles; colour [0.7   0.452 0.31 ]
+        39 points; x -0.221 to 0.221, y 0.951 to 1.048, z 0.162 to 0.223; 37 triangles; colour [0.7   0.452 0.31 ]
+        38 points; x -0.093 to -0.062, y 1.058 to 1.071, z 0.084 to 0.111; 21 triangles; colour [0.7   0.452 0.31 ]
+        30 points; x 0.092 to 0.196, y 1.063 to 1.073, z 0.073 to 0.115; 16 triangles; colour [0.7   0.452 0.31 ]
+        29 points; x -0.221 to 0.176, y 0.833 to 1.038, z 0.173 to 0.231; 16 triangles; colour [0.697 0.458 0.31 ]
+        28 points; x -0.208 to -0.092, y 1.063 to 1.075, z 0.076 to 0.115; 13 triangles; colour [0.7   0.452 0.31 ]
+        21 points; x 0.104 to 0.106, y 1.056 to 1.067, z 0.071 to 0.092; 5 triangles; colour [0.7   0.452 0.31 ]
+        18 points; x -0.106 to -0.104, y 1.056 to 1.065, z 0.071 to 0.092; 4 triangles; colour [0.7   0.452 0.31 ]
+        18 points; x -0.077 to 0.077, y 0.986 to 1.013, z 0.078 to 0.115; 16 triangles; colour [0.7   0.452 0.31 ]
+        16 points; x -0.078 to 0.000, y 1.060 to 1.099, z -0.136 to -0.131; 7 triangles; colour [0.711 0.604 0.367]
+        15 points; x 0.108 to 0.109, y 1.056 to 1.064, z 0.071 to 0.092; 3 triangles; colour [0.7   0.452 0.31 ]
+  the piece of 30 points (rough): 30 points, 16 triangles, area 22.5 cm2; box x 0.092 to 0.196, y 1.063 to 1.073, z 0.073 to 0.115
+     facing: 93 in 100 of its area faces up (normal y over 0.7), 0 in 100 down; so it lies level
+     round the axis x 0, z 0.000 (0 deg = before him, 90 = the +x side, 180 = behind): points by 20 deg from -180: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 19, 11, 0, 0, 0, 0, 0]; radius 0.123 to 0.216 m
+     against the wings: nearest point pair 8.2 mm (piece at [0.099 1.069 0.074], wing at [0.1   1.072 0.081]); 0 of its points within 5 mm of a wing point, 9 within 20 mm; its points farthest from a wing 89 mm
+     +x side: the piece |x| 0.092 to 0.196, z 0.073 to 0.115; the wing at the piece's heights (y 1.063 to 1.073, 4 mm each way): 20 points, |x| 0.051 to 0.108, z 0.081 to 0.142; the wing's top y 1.077, its outermost |x| 0.115
+        27 of the piece's 30 points on that side lie farther out in x than any wing point; 0 lie over the wing's top
+     against the coat (sal_jacket points): nearest 54.0 mm; 0 of its points within 5 mm of a coat point; outer edge points (the 10 in 100 farthest from the axis) stand 54.9 mm from the coat at the median
+     paint: stored vertex colour mean [0.7   0.452 0.31 ], least [0.7   0.452 0.31 ], most [0.7   0.452 0.31 ]; x the material's factor, as sRGB 8 bit: [218. 179. 151.]
+     against the wings, stored colour: [0. 0. 0.]
+  the piece of 28 points (rough): 28 points, 13 triangles, area 23.9 cm2; box x -0.208 to -0.092, y 1.063 to 1.075, z 0.076 to 0.115
+     facing: 93 in 100 of its area faces up (normal y over 0.7), 0 in 100 down; so it lies level
+     round the axis x 0, z 0.000 (0 deg = before him, 90 = the +x side, 180 = behind): points by 20 deg from -180: [0, 0, 0, 0, 0, 11, 17, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; radius 0.123 to 0.221 m
+     against the wings: nearest point pair 12.1 mm (piece at [-0.092  1.065  0.081], wing at [-0.103  1.068  0.083]); 0 of its points within 5 mm of a wing point, 7 within 20 mm; its points farthest from a wing 100 mm
+     -x side: the piece |x| 0.092 to 0.208, z 0.076 to 0.115; the wing at the piece's heights (y 1.063 to 1.075, 4 mm each way): 15 points, |x| 0.048 to 0.109, z 0.079 to 0.143; the wing's top y 1.076, its outermost |x| 0.115
+        26 of the piece's 28 points on that side lie farther out in x than any wing point; 0 lie over the wing's top
+     against the coat (sal_jacket points): nearest 48.8 mm; 0 of its points within 5 mm of a coat point; outer edge points (the 10 in 100 farthest from the axis) stand 54.9 mm from the coat at the median
+     paint: stored vertex colour mean [0.7   0.452 0.31 ], least [0.7   0.452 0.31 ], most [0.7   0.452 0.31 ]; x the material's factor, as sRGB 8 bit: [218. 179. 151.]
+     against the wings, stored colour: [0. 0. 0.]
+  the piece of 187 points (rough): 187 points, 90 triangles, area 102.1 cm2; box x -0.125 to 0.125, y 1.011 to 1.091, z -0.135 to 0.090
+     facing: 51 in 100 of its area faces up (normal y over 0.7), 42 in 100 down; so it lies level
+     round the axis x 0, z 0.000 (0 deg = before him, 90 = the +x side, 180 = behind): points by 20 deg from -180: [12, 7, 8, 11, 18, 21, 18, 0, 0, 0, 0, 18, 21, 18, 11, 8, 7, 9]; radius 0.116 to 0.176 m
+     against the wings: nearest point pair 23.9 mm (piece at [-0.116  1.045  0.09 ], wing at [-0.109  1.064  0.102]); 0 of its points within 5 mm of a wing point, 0 within 20 mm; its points farthest from a wing 225 mm
+     +x side: the piece |x| 0.035 to 0.125, z -0.135 to 0.090; the wing at the piece's heights (y 1.011 to 1.091, 4 mm each way): 116 points, |x| 0.003 to 0.115, z 0.078 to 0.226; the wing's top y 1.077, its outermost |x| 0.115
+        48 of the piece's 92 points on that side lie farther out in x than any wing point; 9 lie over the wing's top
+     -x side: the piece |x| 0.035 to 0.125, z -0.135 to 0.090; the wing at the piece's heights (y 1.011 to 1.091, 4 mm each way): 113 points, |x| 0.003 to 0.115, z 0.079 to 0.226; the wing's top y 1.076, its outermost |x| 0.115
+        48 of the piece's 95 points on that side lie farther out in x than any wing point; 12 lie over the wing's top
+     against the coat (sal_jacket points): nearest 9.0 mm; 0 of its points within 5 mm of a coat point; outer edge points (the 10 in 100 farthest from the axis) stand 44.2 mm from the coat at the median
+     paint: stored vertex colour mean [0.711 0.604 0.367], least [0.711 0.604 0.367], most [0.711 0.604 0.367]; x the material's factor, as sRGB 8 bit: [219. 204. 163.]
+     against the wings, stored colour: [0.011 0.152 0.057]
+(left out of this copy: 2180 lines of the rough island list, each an island of under 10 points)

@@ -1,0 +1,76 @@
+# SCRATCH B4724: what the shirt's ring island (film, 656 points) and the two level pieces (rough, 30 and 28 points) are
+# in the model: where they lie, against the collar's wings, their paint against the shirt's own. Reads the two body
+# files only; no draw.   python3 ring.py
+import sys; sys.path.insert(0,'/tmp/k/thirteen/ring')
+from glb import *
+np.set_printoptions(precision=3,suppress=True)
+def tri_area(P,T): return 0.5*np.linalg.norm(np.cross(P[T[:,1]]-P[T[:,0]],P[T[:,2]]-P[T[:,0]]),axis=1)
+def lin(c): return c  # COLOR_0 as stored (linear)
+def srgb(c): c=np.clip(c,0,1); return np.where(c<=0.0031308,12.92*c,1.055*c**(1/2.4)-0.055)
+def tell(tier,mesh):
+    g=Glb(f'/home/user/workspace/vr/public/assets/men/sal-body.{tier}.glb'); m=g.mesh(mesh); p=m['primitives'][0]
+    P=g.acc(p['attributes']['POSITION']).astype(np.float64); N=g.acc(p['attributes']['NORMAL']).astype(np.float64); C=g.acc(p['attributes']['COLOR_0']).astype(np.float64)[:,:3]
+    T=g.acc(p['indices']).astype(np.int64).reshape(-1,3); UV=g.acc(p['attributes']['TEXCOORD_0']).astype(np.float64)
+    f=np.array(g.j['materials'][p['material']]['pbrMetallicRoughness']['baseColorFactor'][:3])
+    R=islands(P,T); roots,cnt=np.unique(R,return_counts=True)
+    print(f'{tier} {mesh}: {len(P)} points, {len(T)} triangles, {len(roots)} islands; material {g.j["materials"][p["material"]]["name"]} factor {f}, vertex colours stored {"8 bit" if g.j["accessors"][p["attributes"]["COLOR_0"]]["componentType"]==5121 else "16 bit" if g.j["accessors"][p["attributes"]["COLOR_0"]]["componentType"]==5123 else "float"}')
+    cream=(C[:,0]>0.55)&(C[:,1]>0.4) if tier=='rough' else np.ones(len(P),bool)
+    isl={}
+    for r,c in zip(roots,cnt):
+        s=R==r; b0=P[s].min(0); b1=P[s].max(0); ts=T[s[T[:,0]]]
+        isl[r]=dict(n=int(c),b0=b0,b1=b1,T=ts,sel=s,cream=cream[s].mean())
+    wing=[r for r,i in isl.items() if i['cream']>=0.5 and 0.92<=i['b0'][1]<=0.96 and i['b1'][1]>=1.05 and i['b1'][0]-i['b0'][0]<0.2]
+    Wsel=np.zeros(len(P),bool)
+    for r in wing: Wsel|=isl[r]['sel']
+    print(f'  wings: {len(wing)} islands, {int(Wsel.sum())} points; box x {P[Wsel][:,0].min():.3f} to {P[Wsel][:,0].max():.3f}, y {P[Wsel][:,1].min():.3f} to {P[Wsel][:,1].max():.3f}, z {P[Wsel][:,2].min():.3f} to {P[Wsel][:,2].max():.3f}; mean stored colour {C[Wsel].mean(0)}, x factor as sRGB 8 bit {np.round(srgb(C[Wsel].mean(0)*f)*255)}')
+    rest=cream&~Wsel
+    print('  cream islands of the mesh (points; box x, y, z; triangles; stored colour mean):')
+    for r,i in sorted(isl.items(),key=lambda kv:-kv[1]['n']):
+        if i['cream']<0.5 or i['b1'][1]<0.93: continue
+        print(f'     {i["n"]:5d} points{" WING" if r in wing else ""}; x {i["b0"][0]:.3f} to {i["b1"][0]:.3f}, y {i["b0"][1]:.3f} to {i["b1"][1]:.3f}, z {i["b0"][2]:.3f} to {i["b1"][2]:.3f}; {len(i["T"])} triangles; colour {C[i["sel"]].mean(0)}')
+    return g,P,N,C,T,UV,f,isl,wing,Wsel
+def piece(name,P,N,C,T,f,i,Wsel,jk=None):
+    s=i['sel']; Q=P[s]; ts=i['T']; A=tri_area(P,ts); fn=np.cross(P[ts[:,1]]-P[ts[:,0]],P[ts[:,2]]-P[ts[:,0]]); fn/=np.maximum(1e-12,np.linalg.norm(fn,axis=1))[:,None]
+    up=A[fn[:,1]>0.7].sum()/A.sum(); dn=A[fn[:,1]<-0.7].sum()/A.sum()
+    print(f'  {name}: {i["n"]} points, {len(ts)} triangles, area {A.sum()*1e4:.1f} cm2; box x {Q[:,0].min():.3f} to {Q[:,0].max():.3f}, y {Q[:,1].min():.3f} to {Q[:,1].max():.3f}, z {Q[:,2].min():.3f} to {Q[:,2].max():.3f}')
+    print(f'     facing: {up*100:.0f} in 100 of its area faces up (normal y over 0.7), {dn*100:.0f} in 100 down; so it lies level' if up+dn>0.8 else f'     facing: up {up*100:.0f}, down {dn*100:.0f} in 100 of its area')
+    # round the neck: angle of each point about the neck's axis (x 0, z = the wings' box middle in z is not the axis; use the piece's own middle)
+    cz=(Q[:,2].min()+Q[:,2].max())/2 if (Q[:,0].max()-Q[:,0].min())>0.3 else 0.0
+    ang=np.degrees(np.arctan2(Q[:,0],Q[:,2]-cz)); rad=np.hypot(Q[:,0],Q[:,2]-cz)
+    h=np.histogram(ang,bins=np.arange(-180,181,20))[0]
+    print(f'     round the axis x 0, z {cz:.3f} (0 deg = before him, 90 = the +x side, 180 = behind): points by 20 deg from -180: {list(h)}; radius {rad.min():.3f} to {rad.max():.3f} m')
+    # against the wings
+    W=P[Wsel]
+    from scipy.spatial import cKDTree
+    kd=cKDTree(W); d,ix=kd.query(Q); k=np.argmin(d)
+    print(f'     against the wings: nearest point pair {d.min()*1000:.1f} mm (piece at {Q[k]}, wing at {W[ix[k]]}); {int((d<0.005).sum())} of its points within 5 mm of a wing point, {int((d<0.02).sum())} within 20 mm; its points farthest from a wing {d.max()*1000:.0f} mm')
+    wtop=W[:,1].max(); 
+    for sd,nm in ((1,'+x'),(-1,'-x')):
+        ww=W[np.sign(W[:,0])==sd]; qq=Q[np.sign(Q[:,0])==sd]
+        if len(qq)==0: continue
+        # at the piece's height, the wing's outermost |x| ; the piece's |x| range
+        band=ww[(ww[:,1]>=Q[:,1].min()-0.004)&(ww[:,1]<=Q[:,1].max()+0.004)]
+        print(f'     {nm} side: the piece |x| {np.abs(qq[:,0]).min():.3f} to {np.abs(qq[:,0]).max():.3f}, z {qq[:,2].min():.3f} to {qq[:,2].max():.3f}; the wing at the piece\'s heights (y {Q[:,1].min():.3f} to {Q[:,1].max():.3f}, 4 mm each way): {len(band)} points' + (f', |x| {np.abs(band[:,0]).min():.3f} to {np.abs(band[:,0]).max():.3f}, z {band[:,2].min():.3f} to {band[:,2].max():.3f}' if len(band) else '') + f'; the wing\'s top y {ww[:,1].max():.3f}, its outermost |x| {np.abs(ww[:,0]).max():.3f}')
+        out=qq[np.abs(qq[:,0])>np.abs(ww[:,0]).max()]
+        print(f'        {len(out)} of the piece\'s {len(qq)} points on that side lie farther out in x than any wing point; {int((qq[:,1]>ww[:,1].max()).sum())} lie over the wing\'s top')
+    if jk is not None:
+        kd2=cKDTree(jk); d2,_=kd2.query(Q); print(f'     against the coat (sal_jacket points): nearest {d2.min()*1000:.1f} mm; {int((d2<0.005).sum())} of its points within 5 mm of a coat point; outer edge points (the 10 in 100 farthest from the axis) stand {np.median(d2[rad>=np.quantile(rad,0.9)])*1000:.1f} mm from the coat at the median')
+    c=C[s].mean(0); print(f'     paint: stored vertex colour mean {c}, least {C[s].min(0)}, most {C[s].max(0)}; x the material\'s factor, as sRGB 8 bit: {np.round(srgb(c*f)*255)}')
+    return c
+from scipy.spatial import cKDTree
+# FILM
+g,P,N,C,T,UV,f,isl,wing,Wsel=tell('film','sal_shirt')
+jm=g.mesh('sal_jacket')['primitives'][0]; JK=g.acc(jm['attributes']['POSITION']).astype(np.float64)
+ring=[i for r,i in isl.items() if i['n']==656]
+assert len(ring)==1
+c=piece('the ring island (film)',P,N,C,T,f,ring[0],Wsel,JK)
+oth=~Wsel&~ring[0]['sel']
+print(f'     the shirt\'s own: wings {C[Wsel].mean(0)}; all other shirt points {C[oth].mean(0)} ({int(oth.sum())} points); the ring against the wings, stored colour: {c-C[Wsel].mean(0)}')
+# ROUGH
+g,P,N,C,T,UV,f,isl,wing,Wsel=tell('rough','sal_body')
+jm=g.mesh('sal_jacket')['primitives'][0]; JK=g.acc(jm['attributes']['POSITION']).astype(np.float64)
+for n in (30,28,187):
+    for r,i in isl.items():
+        if i['n']==n and i['cream']>=0.5 and i['b0'][1]>1.0:
+            c=piece(f'the piece of {n} points (rough)',P,N,C,T,f,i,Wsel,JK)
+            print(f'     against the wings, stored colour: {c-C[Wsel].mean(0)}')
