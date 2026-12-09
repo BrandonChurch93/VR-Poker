@@ -1,0 +1,17 @@
+L=/tmp/n20_chain.log
+LAST=""
+stamp "IN65 begins: the holds' link's top 744c21f9a7b1d749d7d21cdc1292cb3353dcb517 (the lay 709d0ee6 of 8fc1c990 and the join's TEST retake of the one pin): tsc, the three beside in the side tree, tests/men.headturn, the men's files of the link, seat, bodymask (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+step 744c21f9a7b1d749d7d21cdc1292cb3353dcb517 l_t48_tsc none
+echo 744c21f9a7b1d749d7d21cdc1292cb3353dcb517 > /tmp/T3.sha
+rm -f /tmp/three_bis.done
+( sh /tmp/three_bis.sh > /dev/null 2>&1 & )
+step 744c21f9a7b1d749d7d21cdc1292cb3353dcb517 l_t48_headturn nights tests/men.headturn.test.ts
+step 744c21f9a7b1d749d7d21cdc1292cb3353dcb517 l_t48_sips unit tests/men.siprelease.test.ts tests/men.sip.test.ts
+step 744c21f9a7b1d749d7d21cdc1292cb3353dcb517 l_t48_joins unit tests/men.pacejoin.test.ts tests/men.joinread.test.ts
+step 744c21f9a7b1d749d7d21cdc1292cb3353dcb517 l_t48_rest unit tests/men.headcost.test.ts tests/scene.donnie.body-wholestep.test.ts tests/scene.vince.body-wholestep.test.ts tests/men.pacestep.test.ts
+step 744c21f9a7b1d749d7d21cdc1292cb3353dcb517 l_t48_seat nights tests/world.hand.skin.seat.test.ts
+while [ ! -f /tmp/three_bis.done ]; do sleep 5; done
+stamp "IN65: the three in the side tree: $(cat /tmp/three_bis.log | tr '\n' ' ' | cut -c1-600) $(cat /tmp/three_bis.done)"
+sleep 10
+step 744c21f9a7b1d749d7d21cdc1292cb3353dcb517 l_t48_mask browser tests/world.sal.bodymask.test.ts
+stamp "IN65 ends"
