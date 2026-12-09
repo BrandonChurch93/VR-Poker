@@ -579,7 +579,9 @@ describe("the hums, a kind of their own (B4173 (5))", () => {
     expect(read(three, { rowSeconds: 1.2 }).join()).toContain("over the row's length of 1.20 s");
     expect(read(three, { rowSeconds: null }).join()).toContain("no length written");
   });
-  it("the list's hums: F1.15 has its length from Sal's shortest shuffle; F1.40 has none until the lead gives one", () => {
+  // The lead's mail B4214 (B), Dec 8, 2026: "F1.15: 3.53 s stands. F1.40: 4.00 s, my number (no act fits it; it is the
+  // length of Sal's middle shuffle clip)."
+  it("the list's hums: F1.15 has its length from Sal's shortest shuffle; F1.40's is the lead's number, 4.00 s, the length of Sal's middle shuffle", () => {
     const file = JSON.parse(readFileSync(join(root, NOWORD9.file), "utf8"));
     const hums = file.rows.filter((r: { sound?: string }) => r.sound === HUM9.kind);
     expect(hums.map((r: { id: string }) => r.id)).toEqual(["F1.15", "F1.40"]);
@@ -590,7 +592,9 @@ describe("the hums, a kind of their own (B4173 (5))", () => {
     expect(Math.min(...shuffles)).toBe(built.steps["sal.action.shuffle.3"] / built.stepHz);
     expect(hums[0].seconds).toBe(3.53);
     expect(hums[0].secondsBy).toContain("sal.action.shuffle.3");
-    expect(hums[1].seconds).toBe(null);
-    expect(hums[1].secondsBy).toContain("UNKNOWN");
+    expect(hums[1].seconds).toBe(4);
+    expect(hums[1].seconds).toBe([...shuffles].sort((x, y) => x - y)[1]);
+    expect(hums[1].secondsBy).toContain("B4214 (B)");
+    expect(hums[1].secondsBy).toContain("sal.action.shuffle.1");
   });
 });
