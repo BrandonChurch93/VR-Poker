@@ -1,0 +1,4 @@
+vince_film_seat6_laugh: px differing at all 176 (x 565..590, y 676..689, greatest step 63); inside the box x 546..605, y 657..709: 176; (N2) outside: 0
+vince_film_seat6_laugh.parts: px differing at all 176 (x 565..590, y 676..689, greatest step 180); inside the box x 546..605, y 657..709: 176; (N2) outside: 0
+vince_film_seat_laugh: px differing at all 52 (x 552..564, y 608..614, greatest step 58); inside the box x 533..580, y 589..632: 52; (N2) outside: 0
+vince_film_seat_laugh.parts: px differing at all 52 (x 552..564, y 608..614, greatest step 180); inside the box x 533..580, y 589..632: 52; (N2) outside: 0
