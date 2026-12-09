@@ -46,6 +46,8 @@ const lateBy = (late: number, cutAt: number | null | undefined): TouchNamer => (
 };
 
 const takeAway: (() => void)[] = [];
+/** The longest last step before rest of a slide in each of the three late nights, by seed (filled by the nights' row, read by the row after it). */
+const LAST_STEP = new Map<number, number>();
 afterEach(() => {
   while (takeAway.length) takeAway.pop()!();
   forgetNoSteps();
@@ -419,7 +421,9 @@ describe("the arrival after a late let go (B2813 (2)(c), B2901 (3))", () => {
       const placeMoved = read.filter((m) => m.ownAtRest !== m.own).length;
       const longest = Math.max(...read.map((m) => m.longest));
       const last = Math.max(...read.map((m) => m.last));
-      lines.push(`seed ${seed}, ${world.tick} ticks: ${done.length} moves of a stack with steps, ${done.filter((m) => m.cut).length} of them with his next action begun at or before the late let go (the drawn clip is said not cut: they ride on), ${read.length} read to their rest, ${placeMoved} of them with a landing place that moved on the tick of the rest so that the slide's own length changed; the slide's own length ${range(read.map((m) => m.own))} ticks, the slide as drawn ${range(n)} ticks, ${range(sooner)} ticks sooner than its own length; at rest ${range(afterClock)} ticks after the clock's tick (the hand ${range(read.map((m) => m.late))} late); as late as the hand ${asLateAsHand}, later than the hand ${laterThanHand}; the longest step of a slide ${(longest * 1000).toFixed(1)} mm, the longest last step ${(last * 1000).toFixed(1)} mm`);
+      LAST_STEP.set(seed, last);
+      const lastOver = read.filter((m) => m.last > 0.015).length;
+      lines.push(`seed ${seed}, ${world.tick} ticks: ${done.length} moves of a stack with steps, ${done.filter((m) => m.cut).length} of them with his next action begun at or before the late let go (the drawn clip is said not cut: they ride on), ${read.length} read to their rest, ${placeMoved} of them with a landing place that moved on the tick of the rest so that the slide's own length changed; the slide's own length ${range(read.map((m) => m.own))} ticks, the slide as drawn ${range(n)} ticks, ${range(sooner)} ticks sooner than its own length; at rest ${range(afterClock)} ticks after the clock's tick (the hand ${range(read.map((m) => m.late))} late); as late as the hand ${asLateAsHand}, later than the hand ${laterThanHand}; the longest step of a slide ${(longest * 1000).toFixed(1)} mm, the longest last step ${(last * 1000).toFixed(1)} mm, ${lastOver} of ${read.length} last steps over 15 mm`);
       held.push(() => {
         expect(read.length, `seed ${seed}: slides read`).toBeGreaterThanOrEqual(20);
         expect(notLeast, `seed ${seed}: slides that are neither what the clock leaves nor the least share`).toBe(0);
@@ -430,5 +434,14 @@ describe("the arrival after a late let go (B2813 (2)(c), B2901 (3))", () => {
     }
     console.log(`MEASURED three nights, each move of a stack let go 24, 40, 60 or 72 ticks late in turn (the made-up giver; no man's own hand is read here):\n  ${lines.join("\n  ")}`);
     for (const bar of held) bar();
+  });
+
+  // The lead's B5086 (1). A stack that goes is drawn clear over the pot stacks that lie under its road
+  // (onmove.ts, `liftOnRoad`); it is not to stay up there and come down in its one last tick. Read from the
+  // three nights of the row above (they are not played twice): run the file whole.
+  it("the same three nights: no stack's last step before it rests is over 15 mm as drawn", () => {
+    expect([...LAST_STEP.keys()], "the nights of the row above were played").toEqual([2, 1987, 3]);
+    const over = [...LAST_STEP].filter(([, last]) => !(last <= 0.015)).map(([seed, last]) => `seed ${seed}: ${(last * 1000).toFixed(2)} mm`);
+    expect(over, "nights whose longest last step of a slide before it rests is over 15 mm").toEqual([]);
   });
 });
