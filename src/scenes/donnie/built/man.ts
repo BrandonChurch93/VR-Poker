@@ -496,7 +496,21 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
       const walkPace: Pace | null = out !== undefined ? out : bandWalk < SHOULDERS_BAND_MOST_RAD ? { before: paceBeforeOf(st, entered, sipWas, deep), band: bandWalk, sip: sipWas } : null;
       poseDrawn(d);
       settle();
-      const before = faceOf(lookTickBefore({ actionSince: st.actionSince + entered.step * k, lookSince: st.lookSince }), 0, walkPace).shoulders.yaw;
+      // THE TURN BEFORE THE JOIN'S STEP IS READ AS IT WAS DRAWN TOO (the lead's B4799 (3), Dec 9, 2026: "the hold of
+      // line 487 as 422 is held"). The tick is one between two steps of his body, and joined smooth this read took
+      // the eased yaw of the tick itself, which was never drawn (`paceBeforeOf` above says the same of its read).
+      // MEASURED on cf3cf59d (seed 1987, rough, the list read first, every tick drawn; a scratch hook): on ticks
+      // 56,584 to 56,687 ("lean back" since 56,572) this read named tick 56,583 on both joins and answered
+      // -0.008211 rad joined in steps, -0.008470 joined smooth; both joins drew -0.008211 on 56,583. `pace.before`
+      // stood 0.000260 rad apart on those 104 ticks; the shoulders' yaw drawn was the same on both joins on every
+      // tick of that night. Joined smooth the read is now taken at his body's last whole step of then, which is a
+      // step of this action (the tick lies at or after its first). Joined in steps it is the tick it was. With
+      // the hold in a scratch copy `pace.before` was the same on both joins on every tick of the whole nights of
+      // seeds 1987, 2 and 3, and the drawn yaw as it was. The sum's twin (src/scenes/men/headsum.ts) is held with
+      // it; Vince's is left (those nights do not show it unheld). The guard row: tests/men.pacejoin.
+      const joinTick = lookTickBefore({ actionSince: st.actionSince + entered.step * k, lookSince: st.lookSince });
+      const heldJoinTick = man.stepped ? joinTick : joinTick - sinceBodyStep(joinTick, st.actionSince, k);
+      const before = faceOf(heldJoinTick, 0, walkPace).shoulders.yaw;
       backToDrawn();
       return { before, band: shouldersBandAt(steps - entered.step), sip };
     };
