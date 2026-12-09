@@ -1,0 +1,8 @@
+w7F.rough.hold.70|rough|/dev/shm/f/w7.n.rough.glb|gl|70|laughHold_k60|{"mouthSmileLeft":0.75,"mouthSmileRight":0.75,"cheekSquintLeft":0.5,"cheekSquintRight":0.5,"mouthLowerDownLeft":0.4,"mouthLowerDownRight":0.4,"browOuterUpLeft":0.34,"browOuterUpRight":0.38,"browInnerUp":0.36,"jawOpen":0.6,"mouthUpperUpLeft":0.22,"mouthUpperUpRight":0.22}
+w7F.rough.smile.70|rough|/dev/shm/f/w7.n.rough.glb|gl|70|pageSmileDonnie01cede1a|{"mouthSmileLeft":0.74,"mouthSmileRight":0.74,"cheekSquintLeft":0.48,"cheekSquintRight":0.48}
+w7F.rough.rest.70|rough|/dev/shm/f/w7.n.rough.glb|gl|70||
+w7F.rough.aa.70|rough|/dev/shm/f/w7.n.rough.glb|gl|70|widestSpeech_viseme_aa1|{"viseme_aa":1}
+e1dF.rough.hold.70|rough|/dev/shm/f/e1d.n.rough.glb|gl|70|laughHold_k60|{"mouthSmileLeft":0.75,"mouthSmileRight":0.75,"cheekSquintLeft":0.5,"cheekSquintRight":0.5,"mouthLowerDownLeft":0.4,"mouthLowerDownRight":0.4,"browOuterUpLeft":0.34,"browOuterUpRight":0.38,"browInnerUp":0.36,"jawOpen":0.6,"mouthUpperUpLeft":0.22,"mouthUpperUpRight":0.22}
+e1dF.rough.smile.70|rough|/dev/shm/f/e1d.n.rough.glb|gl|70|pageSmileDonnie01cede1a|{"mouthSmileLeft":0.74,"mouthSmileRight":0.74,"cheekSquintLeft":0.48,"cheekSquintRight":0.48}
+e1dF.rough.rest.70|rough|/dev/shm/f/e1d.n.rough.glb|gl|70||
+e1dF.rough.aa.70|rough|/dev/shm/f/e1d.n.rough.glb|gl|70|widestSpeech_viseme_aa1|{"viseme_aa":1}
