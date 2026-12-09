@@ -1,0 +1,66 @@
+// PROBE, never committed: the second builder's pot reads, reckoned again by another road (no helper of the table's but the night).
+import { it } from "vitest";
+import type { Thing } from "../src/core/world";
+import { startNight } from "../src/capture/worldtake";
+
+type Flat = [number, number];
+const L = 0.134, W = 0.063, TALL = 0.006, FELT = 0.74;
+const cornersOf = (t: Thing): Flat[] => {
+  const yaw = 2 * Math.atan2(t.q[1], t.q[3]);
+  const c = Math.cos(yaw), s = Math.sin(yaw);
+  // local x along the long side; a turn about y by yaw carries (x, z) to (x c + z s, -x s + z c)
+  return ([[L / 2, W / 2], [-L / 2, W / 2], [-L / 2, -W / 2], [L / 2, -W / 2]] as Flat[]).map(([x, z]) => [t.p[0] + x * c + z * s, t.p[2] - x * s + z * c]);
+};
+/** How far two rectangles are in one another: the least push that parts them (0 when apart), by the four edge directions of each. */
+const depth = (a: Flat[], b: Flat[]): number => {
+  let least = Infinity;
+  for (const poly of [a, b]) for (let i = 0; i < 2; i++) {
+    const p = poly[i]!, q = poly[i + 1]!;
+    const len = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    const ax: Flat = [(q[0] - p[0]) / len, (q[1] - p[1]) / len];
+    let a0 = Infinity, a1 = -Infinity, b0 = Infinity, b1 = -Infinity;
+    for (const v of a) { const d = v[0] * ax[0] + v[1] * ax[1]; a0 = Math.min(a0, d); a1 = Math.max(a1, d); }
+    for (const v of b) { const d = v[0] * ax[0] + v[1] * ax[1]; b0 = Math.min(b0, d); b1 = Math.max(b1, d); }
+    least = Math.min(least, Math.min(a1, b1) - Math.max(a0, b0));
+  }
+  return Math.max(0, least);
+};
+const READS = (process.env.ZZ_READS ?? "2:13710").split(",").map((s) => s.split(":").map(Number) as [number, number]);
+const RUN = process.env.ZZ_RUN === "1";
+it("check", { timeout: 3_000_000 }, () => {
+  const bySeed = new Map<number, number[]>();
+  for (const [seed, tick] of READS) bySeed.set(seed, [...(bySeed.get(seed) ?? []), tick]);
+  for (const [seed, ticks] of bySeed) {
+    const n = startNight({ preset: "night.first", seed, autoplay: true });
+    const last = RUN ? 14000 : Math.max(...ticks);
+    const pushes: number[] = [];
+    let most = 0, mostFrom = 0, mostTo = 0;
+    for (let k = 1; k <= last; k++) {
+      n.engine.step(1);
+      for (const e of n.engine.world.game.happenings) if (e.kind === "pot_pushed") pushes.push(k);
+      const all = (n.engine.world.things.list as Thing[]).filter((t) => t && t.kind === "stack" && t.data.spot === "pot");
+      const rest = all.filter((t) => t.where === "table" && t.heldBy === null && t.data.path !== true);
+      const way = all.filter((t) => !rest.includes(t));
+      if (RUN) { if (rest.length > most && way.length === 0) { most = rest.length; mostFrom = k; mostTo = k; } else if (rest.length === most && way.length === 0 && mostTo === k - 1) mostTo = k; }
+      if (!ticks.includes(k)) continue;
+      const o = rest.map(cornersOf);
+      let pairs = 0, deepest = 0;
+      for (let i = 0; i < rest.length; i++) for (let j = i + 1; j < rest.length; j++) {
+        if (Math.abs(rest[i]!.p[1] - rest[j]!.p[1]) >= TALL - 1e-6) continue;
+        const d = depth(o[i]!, o[j]!);
+        if (d >= 1e-6) { pairs++; deepest = Math.max(deepest, d); }
+      }
+      // piles: stacks that lie over one another by half a stack's breadth or more, chained
+      const pile = rest.map((_, i) => i);
+      const find = (i: number): number => (pile[i] === i ? i : (pile[i] = find(pile[i]!)));
+      for (let i = 0; i < rest.length; i++) for (let j = i + 1; j < rest.length; j++) if (Math.abs(Math.abs(rest[i]!.p[1] - rest[j]!.p[1]) - TALL) < 1e-6 && depth(o[i]!, o[j]!) >= W * 0.75) pile[find(i)] = find(j);
+      const counts = new Map<number, number>();
+      rest.forEach((_, i) => counts.set(find(i), (counts.get(find(i)) ?? 0) + 1));
+      const unders = [...new Set(rest.map((t) => Math.round((t.p[1] - TALL / 2 - FELT) * 1000)))].sort((a, b) => a - b);
+      const top = Math.max(0, ...rest.map((t) => t.p[1] + TALL / 2 - FELT));
+      const far = Math.max(0, ...rest.map((t) => Math.hypot(t.p[0], t.p[2])));
+      console.log(`ZZ seed ${seed} tick ${k}: ${rest.length} stacks of the pot at rest, ${way.length} on a way or held${way.length ? ` (${way.map((t) => `${t.id} ${t.where}`).join(", ")})` : ""}; pairs at one height in one another ${pairs}, the deepest ${(deepest * 1000).toFixed(2)} mm; undersides ${unders.join(", ")} mm; highest top ${(top * 1000).toFixed(1)} mm; farthest middle ${(far * 1000).toFixed(3)} mm; piles by lying over one another ${counts.size}: ${[...counts.values()].sort((a, b) => b - a).join(", ")}; the laying's count over the cap ${Number(n.engine.world.things.made["pot.overcap"] ?? 0)}`);
+    }
+    if (RUN) console.log(`ZZ seed ${seed} to tick ${last}: pots pushed at ticks ${pushes.join(", ")}; the most at rest with none on a way ${most}, first reached at tick ${mostFrom} and held to ${mostTo}`);
+  }
+});

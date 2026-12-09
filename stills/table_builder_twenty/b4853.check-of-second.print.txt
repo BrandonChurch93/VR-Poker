@@ -1,0 +1,29 @@
+PRINT: the second builder's pot reads reckoned again by another road. Dec 9, 2026, 3:11:59 to 3:12:34 AM MT, alone, one-minute load 0.23 before.
+The road: probe zz_chk21 (beside this file). It uses the night only (startNight, engine.step). The stack's outline is reckoned from its place and turn with 134 x 63 x 6 mm written in the probe; 'in one another' = at one height (under 6 mm apart in y) and the least push that parts the two rectangles 0.001 mm or more; a pile = stacks one level apart lying over one another, chained. None of the table's outline or pile helpers, and not his probes.
+Each block: the commit whose money.ts, index.ts and queries.ts stood in the tree, then the reads.
+
+== 26d2d379 ZZ_READS=2:13710,2:12918,1987:7460,1987:5165 ZZ_RUN=1
+seed 2 tick 12918: 17 stacks of the pot at rest, 1 on a way or held (stack.Vince.8 air); pairs at one height in one another 10, the deepest 62.08 mm; undersides 0, 6, 12, 18, 24, 30, 36, 42, 48 mm; highest top 54.0 mm; farthest middle 76.4 mm; piles by lying over one another 1: 17; the laying's count over the cap 0
+seed 2 tick 13710: 34 stacks of the pot at rest, 0 on a way or held; pairs at one height in one another 27, the deepest 63.00 mm; undersides 0, 6, 12, 18, 24, 30, 36, 42, 48, 54, 60, 66 mm; highest top 72.0 mm; farthest middle 93.5 mm; piles by lying over one another 2: 33, 1; the laying's count over the cap 0
+seed 2 to tick 14000: pots pushed at ticks 8187; the most at rest with none on a way 34, first reached at tick 13699 and held to 14000
+seed 1987 tick 5165: 6 stacks of the pot at rest, 1 on a way or held (stack.Sal.12 air); pairs at one height in one another 1, the deepest 22.89 mm; undersides 0, 6, 12, 18, 24 mm; highest top 30.0 mm; farthest middle 40.2 mm; piles by lying over one another 1: 6; the laying's count over the cap 0
+seed 1987 tick 7460: 12 stacks of the pot at rest, 0 on a way or held; pairs at one height in one another 6, the deepest 46.04 mm; undersides 0, 6, 12, 18, 24, 30, 36 mm; highest top 42.0 mm; farthest middle 62.4 mm; piles by lying over one another 1: 12; the laying's count over the cap 0
+seed 1987 to tick 14000: pots pushed at ticks 8140, 11798; the most at rest with none on a way 12, first reached at tick 7448 and held to 8140
+      Tests  1 passed (1)
+== 6a028443 ZZ_READS=2:13710
+seed 2 tick 13710: 34 stacks of the pot at rest, 0 on a way or held; pairs at one height in one another 0, the deepest 0.00 mm; undersides 0, 6, 12, 18, 24, 30, 36, 42, 48, 54, 60, 66 mm; highest top 72.0 mm; farthest middle 97.3 mm; piles by lying over one another 3: 12, 12, 10; the laying's count over the cap 0
+      Tests  1 passed (1)
+== 8370e33b ZZ_READS=2:13710,1987:7460,1987:5165 ZZ_RUN=1
+seed 2 tick 13710: 34 stacks of the pot at rest, 0 on a way or held; pairs at one height in one another 0, the deepest 0.00 mm; undersides 0, 6, 12, 18, 24, 30, 36, 42, 48, 54, 60, 66 mm; highest top 72.0 mm; farthest middle 97.3 mm; piles by lying over one another 3: 12, 12, 10; the laying's count over the cap 0
+seed 2 to tick 14000: pots pushed at ticks 8187; the most at rest with none on a way 34, first reached at tick 13699 and held to 14000
+seed 1987 tick 5165: 6 stacks of the pot at rest, 1 on a way or held (stack.Sal.12 air); pairs at one height in one another 0, the deepest 0.00 mm; undersides 0, 6, 12, 18, 24, 30 mm; highest top 36.0 mm; farthest middle 11.1 mm; piles by lying over one another 1: 6; the laying's count over the cap 0
+seed 1987 tick 7460: 12 stacks of the pot at rest, 0 on a way or held; pairs at one height in one another 0, the deepest 0.00 mm; undersides 0, 6, 12, 18, 24, 30, 36, 42, 48, 54, 60, 66 mm; highest top 72.0 mm; farthest middle 11.6 mm; piles by lying over one another 1: 12; the laying's count over the cap 0
+seed 1987 to tick 14000: pots pushed at ticks 8140, 11798; the most at rest with none on a way 12, first reached at tick 7448 and held to 8140
+      Tests  1 passed (1)
+== e3192494 ZZ_READS=2:13710
+seed 2 tick 13710: 34 stacks of the pot at rest, 0 on a way or held; pairs at one height in one another 0, the deepest 0.00 mm; undersides 0, 6, 12, 18, 24, 30, 36, 42, 48 mm; highest top 54.0 mm; farthest middle 113.8 mm; piles by lying over one another 4: 9, 9, 8, 8; the laying's count over the cap 2
+      Tests  1 passed (1)
+
+seed 2 tick 13710 on 8370e33b, the farthest middle to three places: 97.252 mm (his 97.2, mine 97.3 at one place).
+
+His cut files, read out of his commit 96188234 and hashed here: b4795.pot13710.heap.26d2d379.jpg 82,216 bytes 774x502 sha256 ea89b3ac5d6f378d...; b4795.T.pot.jpg 56,577 bytes 745x745 47d38f4dca9846a0...; b4795.pot13710.8370e33b.jpg 75,476 bytes 774x502 fe3199b65e4b3471...; b4795.pot13710.e3192494.jpg 78,572 bytes 774x502 5dfbcc1e46637eb5...
