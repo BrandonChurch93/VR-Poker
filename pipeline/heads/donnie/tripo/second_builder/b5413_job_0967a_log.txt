@@ -1,0 +1,18 @@
+trace S laugh 836,515,900,556 exit 0 3:21:30 PM
+trace R laugh 836,515,900,556 exit 0 3:21:56 PM
+read row1_lump_shifted laugh exit 0 3:21:56 PM
+read row1_dark_bit_shifted laugh exit 0 3:21:56 PM
+read row1_whole laugh exit 0 3:21:56 PM
+trace S hold 836,520,900,560 exit 0 3:22:18 PM
+trace R hold 836,520,900,560 exit 0 3:22:43 PM
+read row3_lump_shifted hold exit 0 3:22:43 PM
+read row3_whole hold exit 0 3:22:43 PM
+trace S a679f171 735,565,772,596 exit 0 3:22:53 PM
+trace R a679f171 735,565,772,596 exit 0 3:23:05 PM
+read row4_left_corner_shifted a679f171 exit 0 3:23:05 PM
+read row4_left_whole a679f171 exit 0 3:23:05 PM
+trace S a679f171 845,565,882,596 exit 0 3:23:15 PM
+trace R a679f171 845,565,882,596 exit 0 3:23:26 PM
+read row4_right_corner_shifted a679f171 exit 0 3:23:26 PM
+read row4_right_whole a679f171 exit 0 3:23:26 PM
+done 3:23:26 PM

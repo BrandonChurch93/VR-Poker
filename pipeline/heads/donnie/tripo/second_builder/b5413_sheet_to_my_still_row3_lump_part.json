@@ -1,0 +1,64 @@
+{
+ "says": "B5413 (2): the second mouth's sheet s96 (sheets/mouth_builder_second 3086f94e6d50), the part row3_lump_part, against my still of the fitted standing film over fs1 (c2ba657f), face hold, gl, 26.3",
+ "sheet": {
+  "sha256": "1bbd16fb1463178921da040a9b37a63225f7c1dda21515b8aa7e0178ed519152",
+  "px": [
+   646,
+   2010
+  ]
+ },
+ "partInSheetPx": {
+  "x": 210,
+  "y": 513,
+  "w": 80,
+  "h": 55
+ },
+ "wholeCellsTopLeftInSheetPx": [
+  0,
+  448
+ ],
+ "partInCellPx": {
+  "x": 210,
+  "y": 65,
+  "w": 80,
+  "h": 55
+ },
+ "still": {
+  "sha256": "4690b070f223f6713003834fa7802836ac8693e2ab934e7f9684c98740f5a5b9",
+  "px": [
+   1600,
+   900
+  ]
+ },
+ "offsetsRead": 14641,
+ "best": {
+  "dx": 603,
+  "dy": 440,
+  "meanAbsDifference": 19.687,
+  "greatestDifference": 234
+ },
+ "nextBest": [
+  {
+   "dx": 602,
+   "dy": 440,
+   "meanAbsDifference": 19.968
+  },
+  {
+   "dx": 604,
+   "dy": 440,
+   "meanAbsDifference": 20.444
+  },
+  {
+   "dx": 601,
+   "dy": 440,
+   "meanAbsDifference": 20.627
+  }
+ ],
+ "atTheFirstGuess": {
+  "dx": 612,
+  "dy": 445,
+  "meanAbsDifference": 50.758,
+  "greatestDifference": 239
+ },
+ "aCellPxToAStillPx": "still x = cell x + 603 ; still y = cell y + 440"
+}

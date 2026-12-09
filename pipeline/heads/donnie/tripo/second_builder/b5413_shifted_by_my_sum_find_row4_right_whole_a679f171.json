@@ -1,0 +1,80 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/two_traces_of_a_box_px_by_the_draw.py",
+ "says": "B5377 (2), the find 'row4_right_whole' at a679f171: the fitted standing film over fs1 (c2ba657f) against the raw standing film (ecafd11e, no mouth), page tree c72fe573a, gl, 26.3",
+ "box": [
+  845,
+  565,
+  882,
+  596
+ ],
+ "a": {
+  "name": "fittedOverFs1",
+  "trace": "tr.S.a679f171.845_565_882_596.json",
+  "traceSha256": "2d1b3ad481a3d088dac91b8d0d76cecfd812c49196a050f536a252c0aa0ebb47",
+  "still": {
+   "file": "w7S.film.a679f171.png",
+   "sha256": "0ac76945672d83ba6f32c082476b1577092b54b7253c85dd86cfd8a8a8b4cfb4"
+  },
+  "head": {
+   "file": "w7.fs1.n.film.glb",
+   "sha256": "c2ba657f49d23ba8bab35cf5374efac51be12cceac0d84590ec04ce7a81b9a7f",
+   "tier": "film"
+  },
+  "pxInTheBox": 1147,
+  "pxByTheDraw": {
+   "head part 0": 1048,
+   "head part 5": 98,
+   "teeth_lower": 1
+  }
+ },
+ "b": {
+  "name": "rawNoMouth",
+  "trace": "tr.R.a679f171.845_565_882_596.json",
+  "traceSha256": "b577f6953cbb7e1c7fb5c2f734d2a8a1bc34a48320dc74ec4ef65a562600bfb3",
+  "still": {
+   "file": "w7R.film.a679f171.png",
+   "sha256": "7ba10f8af4c6f7cb57f73bb4a65dd0136e38eb2f53c3c49fe7aa8c17dcaf4cc7"
+  },
+  "head": {
+   "file": "w7.film.glb",
+   "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+   "tier": "film"
+  },
+  "pxInTheBox": 1147,
+  "pxByTheDraw": {
+   "head": 1108,
+   "teeth_lower": 33,
+   "gums": 6
+  }
+ },
+ "pxInBoth": 1147,
+ "crossCountDrawInA_DrawInB": {
+  "head part 0 | head": 1046,
+  "head part 5 | head": 62,
+  "head part 5 | teeth_lower": 30,
+  "head part 5 | gums": 6,
+  "head part 0 | teeth_lower": 2,
+  "teeth_lower | teeth_lower": 1
+ },
+ "theHeadsDrawInBoth": {
+  "px": 1108,
+  "differingByMoreThan8": 118,
+  "theirBox": [
+   845,
+   565,
+   862,
+   582
+  ]
+ },
+ "theHeadsDrawInB_AnotherDrawInA": {},
+ "theSkinPart0InA_TheHeadsDrawInB": {
+  "px": 1046,
+  "differingByMoreThan8": 56,
+  "theirBox": [
+   845,
+   565,
+   862,
+   582
+  ]
+ }
+}

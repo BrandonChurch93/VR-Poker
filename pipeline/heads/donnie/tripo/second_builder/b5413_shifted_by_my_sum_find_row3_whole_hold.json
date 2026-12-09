@@ -1,0 +1,81 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/two_traces_of_a_box_px_by_the_draw.py",
+ "says": "B5377 (2), the find 'row3_whole' at hold: the fitted standing film over fs1 (c2ba657f) against the raw standing film (ecafd11e, no mouth), page tree c72fe573a, gl, 26.3",
+ "box": [
+  836,
+  520,
+  900,
+  560
+ ],
+ "a": {
+  "name": "fittedOverFs1",
+  "trace": "tr.S.hold.836_520_900_560.json",
+  "traceSha256": "203a89c7fac59655fcbcd24876bfd4417e1b2d6a7957f0dacd53c4844574eb86",
+  "still": {
+   "file": "w7S.film.hold.png",
+   "sha256": "4690b070f223f6713003834fa7802836ac8693e2ab934e7f9684c98740f5a5b9"
+  },
+  "head": {
+   "file": "w7.fs1.n.film.glb",
+   "sha256": "c2ba657f49d23ba8bab35cf5374efac51be12cceac0d84590ec04ce7a81b9a7f",
+   "tier": "film"
+  },
+  "pxInTheBox": 2560,
+  "pxByTheDraw": {
+   "head part 0": 1693,
+   "teeth_upper": 451,
+   "head part 5": 416
+  }
+ },
+ "b": {
+  "name": "rawNoMouth",
+  "trace": "tr.R.hold.836_520_900_560.json",
+  "traceSha256": "f302e4dde8e2730d5d00d83368996e2713ca69bf503f037f661e4aaa3263d851",
+  "still": {
+   "file": "w7R.film.hold.png",
+   "sha256": "a37f141d9f468c6f70023dfe716ce0089f43c9745e93c62fc658e40568237ad5"
+  },
+  "head": {
+   "file": "w7.film.glb",
+   "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+   "tier": "film"
+  },
+  "pxInTheBox": 2560,
+  "pxByTheDraw": {
+   "head": 2402,
+   "teeth_upper": 140,
+   "gums": 18
+  }
+ },
+ "pxInBoth": 2560,
+ "crossCountDrawInA_DrawInB": {
+  "head part 0 | head": 1693,
+  "head part 5 | head": 398,
+  "teeth_upper | head": 311,
+  "teeth_upper | teeth_upper": 140,
+  "head part 5 | gums": 18
+ },
+ "theHeadsDrawInBoth": {
+  "px": 2091,
+  "differingByMoreThan8": 423,
+  "theirBox": [
+   836,
+   530,
+   874,
+   559
+  ]
+ },
+ "theHeadsDrawInB_AnotherDrawInA": {
+  "teeth_upper": 311
+ },
+ "theSkinPart0InA_TheHeadsDrawInB": {
+  "px": 1693,
+  "differingByMoreThan8": 29,
+  "theirBox": [
+   836,
+   530,
+   874,
+   559
+  ]
+ }
+}
