@@ -1,5 +1,5 @@
 {
-  "note": "B4274: Sal upper-lid lash-line vertex indices inside b2936's |x| in [52,68] mm outer-corner box (all inside y in [-2,+4] mm).",
+  "note": "Committed lash-line vertices (B4274 + B4292): excluded from b2936 and b2965 dark/dark-red counts; pinned in b2936 Row 3.",
   "film": {
     "L": [
       556,
@@ -86,6 +86,7 @@
       1310,
       1311,
       1319,
+      1356,
       1490,
       1491,
       1514,
@@ -93,7 +94,9 @@
       1781,
       1783,
       1784,
-      1938
+      1808,
+      1938,
+      3255
     ]
   }
 }

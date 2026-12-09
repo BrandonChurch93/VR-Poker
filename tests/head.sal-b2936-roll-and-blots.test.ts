@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 const LASH_LIST_PATH = join(process.cwd(), 'tests/head.sal-b2936-lash-line-verts.json');
 const PINNED_LASH_COUNTS: Record<'film' | 'rough', { L: number; R: number }> = {
   film: { L: 37, R: 19 },
-  rough: { L: 16, R: 12 },
+  rough: { L: 16, R: 15 },
 };
 
 function inspectGlbViaPython(tier: 'film' | 'rough') {
@@ -108,15 +108,24 @@ for m in gltf['meshes']:
                 'harshDownVerts': harsh_down_n, 'minNrmG': min_nrm_g,
             }
 
-            # B4274 lash-line list check: count, y in [-2, +4] mm strip, outer end |x| in mm
+            # B4274 + B4292 lash-line list check: count, y in [-2, +4] mm strip, Lum >= 70, R-G cap, outer end |x| in mm
             l_arr = np.array(lash_tier[side], dtype=int)
             ys_mm = pos[l_arr, 1] * 1000.0
             absx_mm = np.abs(pos[l_arr, 0]) * 1000.0
+            lu_px = np.clip((np.mod(uv[l_arr, 0], 1.0) * W).astype(int), 0, W - 1)
+            lv_px = np.clip((np.mod(uv[l_arr, 1], 1.0) * H).astype(int), 0, H - 1)
+            l_rgb = tex[lv_px, lu_px, :3].astype(float)
+            l_lum = 0.2126 * l_rgb[:, 0] + 0.7152 * l_rgb[:, 1] + 0.0722 * l_rgb[:, 2]
+            l_rg = l_rgb[:, 0] - l_rgb[:, 1]
+            dark_rg = l_rg[l_lum < 122.0]
             lash[side] = {
                 'count': int(len(l_arr)),
                 'minYMm': float(ys_mm.min()),
                 'maxYMm': float(ys_mm.max()),
                 'outerEndMm': float(absx_mm.max()),
+                'minLum': float(l_lum.min()),
+                'maxRG': float(l_rg.max()),
+                'maxDarkRG': float(dark_rg.max()) if len(dark_rg) else 0.0,
             }
         out = {'roll': roll, 'blots': blots, 'lash': lash}
         break
@@ -155,16 +164,19 @@ describe('B2936 (3): Sal under-eye roll (shape + shade) and outer-corner blots (
       }
     });
 
-    it(`${tier} Row 3: B4274 lash-line vertex list count pinned, every listed point inside y [-2, +4] mm, prints outer end in mm`, () => {
+    it(`${tier} Row 3: B4274/B4292 lash-line vertex list count pinned, y in [-2, +4] mm, Lum >= 70, R-G capped, prints outer end in mm`, () => {
       const m = inspectGlbViaPython(tier);
       for (const side of ['L', 'R'] as const) {
         const l = m.lash[side];
         console.log(
-          `MEASURED B4274 ${tier} lash-line ${side}: count=${l.count} y=[${l.minYMm.toFixed(2)}, ${l.maxYMm.toFixed(2)}]mm outerEnd=${l.outerEndMm.toFixed(2)}mm`
+          `MEASURED B4292 ${tier} lash-line ${side}: count=${l.count} y=[${l.minYMm.toFixed(2)}, ${l.maxYMm.toFixed(2)}]mm minLum=${l.minLum.toFixed(1)} maxRG=${l.maxRG.toFixed(1)} maxDarkRG=${l.maxDarkRG.toFixed(1)} outerEnd=${l.outerEndMm.toFixed(2)}mm`
         );
         expect(l.count, `${tier} ${side} lash-line vertex count`).toBe(PINNED_LASH_COUNTS[tier][side]);
         expect(l.minYMm, `${tier} ${side} lash-line min y mm`).toBeGreaterThanOrEqual(-2.0);
         expect(l.maxYMm, `${tier} ${side} lash-line max y mm`).toBeLessThanOrEqual(4.0);
+        expect(l.minLum, `${tier} ${side} lash-line min Lum`).toBeGreaterThanOrEqual(70.0);
+        const rgCap = tier === 'rough' ? 50.0 : 70.0;
+        expect(l.maxDarkRG, `${tier} ${side} lash-line darkened max R-G`).toBeLessThanOrEqual(rgCap);
       }
     });
   }
