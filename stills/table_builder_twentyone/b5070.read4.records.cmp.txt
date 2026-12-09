@@ -1,0 +1,81 @@
+COMMAND python3 /home/user/probes/donnierec_cmp.py /home/user/stills/donnie/rec.26d2d379.Donnie.20.json /home/user/stills/donnie/rec.9752b6f9.Donnie.20.json
+(records: /tmp/donnierec.sh on 26d2d379, 7:27:38 AM, read 1; and on 9752b6f9, 0 changes, 8:25:04 to 8:25:12 AM, read 4: print b5070.read4.donnierec.9752b6f9.txt)
+MEASURED by the second builder, NOT CHECKED. Headset: UNKNOWN.
+A /home/user/stills/donnie/rec.26d2d379.Donnie.20.json: 191 calls, largest step 67.56 mm at tick 116
+B /home/user/stills/donnie/rec.9752b6f9.Donnie.20.json: 191 calls, largest step 70.98 mm at tick 121
+keys of a call: ['after', 'before', 'heads', 'held', 'heldBy', 'hold', 'markAfter', 'tick']
+FIRST DIFFERENCE in 'heads': call 1, tick 4 (B tick 4)
+   A: [{"cigar": {"atMouth": true, "p": [0.014410330990068321, 1.0231171322065127, -0.5043568653053864]}, "halfM": [0.1643, 0.2429, 0.1821], "mouth": [0.014410330990068321, 1.0231171322065127, -0.5043568653053864], "next": {"mouth": [0.018268110679481527, 1.0231171321368562, -0.504621292550852], "p": [-0.0010338438772117672, 1.1563956436620304, -0.6161539465851095], "q": [0.2588096638063691, 0.00822409556540197, -0.0022036
+   B: [{"cigar": {"atMouth": true, "p": [0.014270990016010836, 1.023117132206495, -0.5043483870921902]}, "halfM": [0.1643, 0.2429, 0.1821], "mouth": [0.014270990016010836, 1.023117132206495, -0.5043483870921902], "next": {"mouth": [0.018058731323739474, 1.0231171321441157, -0.5046054680788478], "p": [-0.0011539234317305357, 1.1563956436692897, -0.6161535396125195], "q": [0.25881052519298076, 0.007837446303664184, -0.002100
+FIRST DIFFERENCE in 'hold': call 79, tick 82 (B tick 82)
+   A: {"p": [0.1846002, 1.2770578, 0.255878], "q": [0, -0.7071067811865475, 0.7071067811865476, 0]}
+   B: {"p": [0.1844535, 1.2770474, 0.25583880000000003], "q": [0, -0.7071067811865475, 0.7071067811865476, 0]}
+FIRST DIFFERENCE in 'after': call 79, tick 82 (B tick 82)
+   A: [[0.23058396389800753, 1.2770578, 0.1966285826376976], [0.20890342712961513, 1.2764578, 0.184924824235371], [0.1846002, 1.2758577999999998, 0.18087799999999998], [0.16029697287038486, 1.2752577999999999, 0.184924824235371], [0.13861643610199245, 1.2746578, 0.1966285826376976]]
+   B: [[0.23043726389800753, 1.2770474, 0.19658938263769765], [0.20875672712961513, 1.2764474000000001, 0.18488562423537103], [0.1844535, 1.2758474, 0.18083880000000002], [0.16015027287038486, 1.2752474, 0.18488562423537103], [0.13846973610199245, 1.2746474, 0.19658938263769765]]
+FIRST DIFFERENCE in 'held': call 79, tick 82 (B tick 82)
+   A: [{"lagging": false, "outIn": [0.1846002, 1.2758577999999998, 0.18087799999999998], "outOut": [0.1846002, 1.2758577999999998, 0.18087799999999998], "side": 0, "sits": [0.1846002, 1.2758577999999998, 0.18087799999999998], "stepM": 0.04, "was": [0.166, 1.2768, 0.188], "went": 0}]
+   B: [{"lagging": false, "outIn": [0.1844535, 1.2758474, 0.18083880000000002], "outOut": [0.1844535, 1.2758474, 0.18083880000000002], "side": 0, "sits": [0.1844535, 1.2758474, 0.18083880000000002], "stepM": 0.04, "was": [0.166, 1.2768, 0.188], "went": 0}]
+FIRST DIFFERENCE in 'before': call 80, tick 83 (B tick 83)
+   A: [{"asleep": false, "data": {"arc": 0.10648284361652315, "faceUp": false, "fromX": 0.0456, "fromY": 0.8556, "fromYaw": 0, "fromZ": -0.2762, "index": 22, "landX": -0.1291958079545699, "landZ": 0.35057298492800837, "mvAction": "deal", "mvCut": 4172, "mvFace": false, "mvFirst": 3884, "mvFx": -0.027, "mvFy": 0.74675, "mvFz": -0.367, "mvKind": "deal", "mvKnown": 3884, "mvNth": 1, "mvOf": 20, "mvSeat": "Sal", "mvSince": 388
+   B: [{"asleep": false, "data": {"arc": 0.10648284361652315, "faceUp": false, "fromX": 0.0456, "fromY": 0.8556, "fromYaw": 0, "fromZ": -0.2762, "index": 22, "landX": -0.1291958079545699, "landZ": 0.35057298492800837, "mvAction": "deal", "mvCut": 4172, "mvFace": false, "mvFirst": 3884, "mvFx": -0.027, "mvFy": 0.74675, "mvFz": -0.367, "mvKind": "deal", "mvKnown": 3884, "mvNth": 1, "mvOf": 20, "mvSeat": "Sal", "mvSince": 388
+FIRST DIFFERENCE in 'markAfter': call 110, tick 113 (B tick 113)
+   A: {"roundSide": 0, "roundX": 0.615790839498416, "roundZ": -0.1130970045407418}
+   B: {"roundSide": 0, "roundX": 0.6148902404302996, "roundZ": -0.11188286805629193}
+keys the same on every call: ['tick', 'heldBy']
+'hold': greatest difference of any one number over all calls 21.0092 (x1000; mm where a place) at tick 115
+'heads': greatest difference of any one number over all calls 102.3031 (x1000; mm where a place) at tick 181
+
+COMMAND the same with the two records at 40 mm a tick
+A /home/user/stills/donnie/rec.26d2d379.Donnie.40.json: 165 calls, largest step 99.43 mm at tick 103
+B /home/user/stills/donnie/rec.9752b6f9.Donnie.40.json: 165 calls, largest step 107.02 mm at tick 103
+keys of a call: ['after', 'before', 'heads', 'held', 'heldBy', 'hold', 'markAfter', 'tick']
+FIRST DIFFERENCE in 'heads': call 1, tick 4 (B tick 4)
+   A: [{"cigar": {"atMouth": true, "p": [0.014410330990068321, 1.0231171322065127, -0.5043568653053864]}, "halfM": [0.1643, 0.2429, 0.1821], "mouth": [0.014410330990068321, 1.0231171322065127, -0.5043568653053864], "next": {"mouth": [0.018268110679481527, 1.0231171321368562, -0.504621292550852], "p": [-0.0010338438772117672, 1.1563956436620304, -0.6161539465851095], "q": [0.2588096638063691, 0.00822409556540197, -0.0022036
+   B: [{"cigar": {"atMouth": true, "p": [0.014270990016010836, 1.023117132206495, -0.5043483870921902]}, "halfM": [0.1643, 0.2429, 0.1821], "mouth": [0.014270990016010836, 1.023117132206495, -0.5043483870921902], "next": {"mouth": [0.018058731323739474, 1.0231171321441157, -0.5046054680788478], "p": [-0.0011539234317305357, 1.1563956436692897, -0.6161535396125195], "q": [0.25881052519298076, 0.007837446303664184, -0.002100
+FIRST DIFFERENCE in 'hold': call 79, tick 82 (B tick 82)
+   A: {"p": [0.2025116, 1.2761505, 0.24901969999999998], "q": [0, -0.7071067811865475, 0.7071067811865476, 0]}
+   B: {"p": [0.2022235, 1.27613, 0.2489428], "q": [0, -0.7071067811865475, 0.7071067811865476, 0]}
+FIRST DIFFERENCE in 'after': call 79, tick 82 (B tick 82)
+   A: [[0.24849536389800755, 1.2761505, 0.1897702826376976], [0.22681482712961515, 1.2755505, 0.17806652423537095], [0.2025116, 1.2749504999999999, 0.1740197], [0.17820837287038488, 1.2743505, 0.17806652423537095], [0.15652783610199247, 1.2737505, 0.1897702826376976]]
+   B: [[0.24820726389800754, 1.27613, 0.1896933826376976], [0.22652672712961514, 1.27553, 0.17798962423537096], [0.2022235, 1.27493, 0.1739428], [0.17792027287038487, 1.27433, 0.17798962423537096], [0.15623973610199246, 1.27373, 0.1896933826376976]]
+FIRST DIFFERENCE in 'held': call 79, tick 82 (B tick 82)
+   A: [{"lagging": false, "outIn": [0.2025116, 1.2749504999999999, 0.1740197], "outOut": [0.2025116, 1.2749504999999999, 0.1740197], "side": 0, "sits": [0.2025116, 1.2749504999999999, 0.1740197], "stepM": 0.04, "was": [0.166, 1.2768, 0.188], "went": 0}]
+   B: [{"lagging": false, "outIn": [0.2022235, 1.27493, 0.1739428], "outOut": [0.2022235, 1.27493, 0.1739428], "side": 0, "sits": [0.2022235, 1.27493, 0.1739428], "stepM": 0.04, "was": [0.166, 1.2768, 0.188], "went": 0}]
+FIRST DIFFERENCE in 'before': call 80, tick 83 (B tick 83)
+   A: [{"asleep": false, "data": {"arc": 0.10648284361652315, "faceUp": false, "fromX": 0.0456, "fromY": 0.8556, "fromYaw": 0, "fromZ": -0.2762, "index": 22, "landX": -0.1291958079545699, "landZ": 0.35057298492800837, "mvAction": "deal", "mvCut": 4172, "mvFace": false, "mvFirst": 3884, "mvFx": -0.027, "mvFy": 0.74675, "mvFz": -0.367, "mvKind": "deal", "mvKnown": 3884, "mvNth": 1, "mvOf": 20, "mvSeat": "Sal", "mvSince": 388
+   B: [{"asleep": false, "data": {"arc": 0.10648284361652315, "faceUp": false, "fromX": 0.0456, "fromY": 0.8556, "fromYaw": 0, "fromZ": -0.2762, "index": 22, "landX": -0.1291958079545699, "landZ": 0.35057298492800837, "mvAction": "deal", "mvCut": 4172, "mvFace": false, "mvFirst": 3884, "mvFx": -0.027, "mvFy": 0.74675, "mvFz": -0.367, "mvKind": "deal", "mvKnown": 3884, "mvNth": 1, "mvOf": 20, "mvSeat": "Sal", "mvSince": 388
+FIRST DIFFERENCE in 'markAfter': call 94, tick 97 (B tick 97)
+   A: {"roundSide": 0, "roundX": 0.5914436072080594, "roundZ": -0.06795429984514628}
+   B: {"roundSide": 0, "roundX": 0.5923897662180029, "roundZ": -0.07059474221871717}
+keys the same on every call: ['tick', 'heldBy']
+'hold': greatest difference of any one number over all calls 26.0223 (x1000; mm where a place) at tick 104
+'heads': greatest difference of any one number over all calls 42.1561 (x1000; mm where a place) at tick 23
+
+COMMAND git diff --stat=120 26d2d379 9752b6f9 -- src/scenes/donnie src/scenes/men src/faces src/hands
+ src/faces/face.ts                  | 204 +++++++++++++++++++++++++++++++++++++++++++++++++++++++----------
+ src/faces/head.ts                  |  57 ++++++++++++++++++-
+ src/faces/index.ts                 |   4 +-
+ src/faces/laugh-sound.ts           |  11 ++++
+ src/faces/live.ts                  | 203 +++++++++++++++++++++++++++++++++++++++++++++--------------------
+ src/faces/names.ts                 |  68 +++++++++++++++++++++-
+ src/faces/store.ts                 |   4 +-
+ src/hands/grips.ts                 |  41 +++++++------
+ src/hands/poses.ts                 |   9 ++-
+ src/hands/sources/mouse.ts         |  45 ++++++++++++++-
+ src/hands/system.ts                |  22 ++++++-
+ src/scenes/donnie/built/head.json  | 198 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-
+ src/scenes/donnie/built/man.ts     |  20 ++++---
+ src/scenes/men/breathact.ts        | 156 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ src/scenes/men/drawn.ts            |  61 +++++++++++++++++---
+ src/scenes/men/headsum.ts          |  63 +++++++++++++++++---
+ src/scenes/men/headtable.tool.ts   |  48 ++++++++++++++--
+ src/scenes/men/holds.measured.json |   6 +-
+ src/scenes/men/laughbeats.json     |  34 +++++------
+ src/scenes/men/laughbeats.tool.ts  |  24 ++++++--
+ src/scenes/men/laughover.ts        |  78 +++++++++++++++++++++----
+ src/scenes/men/lips.measured.json  |   6 +-
+ src/scenes/men/sip.ts              |  65 +++++++++++++++++++--
+ src/scenes/men/siplooks.rows.json  | 208 +++++++++++++++++++++++++++++++++---------------------------------
+ src/scenes/men/sipyaw.rows.json    | 240 ++++++++++++++++++++++++++++++++++++++---------------------------------------
+ 25 files changed, 1457 insertions(+), 418 deletions(-)

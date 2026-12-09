@@ -1,0 +1,87 @@
+// PROBE, never committed (taken out again): bar (d) of the lead's B5070. A night of the page's own systems
+// (hand.before-draw, the config's seed, as tests/table.throwman's night rows start it), the player's right hand
+// takes the fan by a script of inputs and carries it to a place over the felt away from every head (the place
+// the throwman rows start their carry from, on Vince's side), rests there, and the world is written down as a
+// take of one state. The head is set at the seat's eye, turned to the fan's middle card.
+import { writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { describe, expect, it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import type { Thing, Vec3 } from "../src/core/world";
+import { FAN_ID, HAND, spotOf } from "../src/scenes/table";
+import { eyesOf as playerEyes } from "../src/scenes/table/layout";
+import { TAKE_SLICES, startNight } from "../src/capture/worldtake";
+import { scriptedSource, type ScriptRow } from "../src/core/inputs";
+import { headsOf, keepOut } from "../src/scenes/table/things";
+import { kindOf } from "../src/scenes/table";
+
+describe("zz fan take", () => {
+  it("writes the take", () => {
+    const REST = Number(process.env.ZZ_REST ?? 40);
+    const n = startNight({ preset: "hand.before-draw", seed: config.seed, mode: "capture", autoplay: false });
+    const world = n.engine.world as unknown as Record<string, unknown> & { things: { list: Thing[] }; hands: { head: unknown; right: { holds: unknown } }; ui: { captionsOn: boolean }; tick: number; men: Record<string, unknown> };
+    const o = HAND.gripOffset;
+    const t0 = world.tick;
+    const from: Vec3 = [-0.2, 1.3, 0.25];
+    const mine = world.things.list.filter((t) => t.kind === "card" && t.data.seat === "You");
+    const mid0: Vec3 = [0, 1, 2].map((k) => mine.reduce((sum, t) => sum + t.p[k], 0) / Math.max(1, mine.length)) as Vec3;
+    const at0: Vec3 = [mid0[0], mid0[1] + 0.01, mid0[2]];
+    const rows: ScriptRow[] = [];
+    const hand = (tick: number, p: Vec3) => rows.push({ tick: t0 + tick, right: { tracked: true, wrist: { p: [p[0] - o[0], p[1] - o[1], p[2] - o[2]], q: [0, 0, 0, 1] }, pinch: 1, holds: FAN_ID } });
+    const between = (a: Vec3, b: Vec3, u: number): Vec3 => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
+    hand(0, at0);
+    for (let i = 1; i <= 30; i++) hand(10 + i, between(at0, from, i / 30));
+    n.setSource(scriptedSource(rows, config));
+    const fan = () => world.things.list.filter((t) => t.kind === "card" && t.data.seat === "You" && spotOf(t) === "fan").sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
+    let marked = 0;
+    let away = 0;
+    const road = createHash("sha256");
+    const markedAt: number[] = [];
+    let longest = 0;
+    let last: number[] | null = null;
+    for (let i = 1; i <= 40 + REST; i++) {
+      n.engine.step(1);
+      const c = fan();
+      const m = c[Math.floor(c.length / 2)];
+      if (m && m.data.roundX !== undefined) { marked++; markedAt.push(world.tick); }
+      // The road: every card of the player's own, its place and turn, on every tick, whatever its spot.
+      const all = world.things.list.filter((t) => t.kind === "card" && t.data.seat === "You").sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
+      road.update(`${world.tick}:${all.map((t) => `${spotOf(t)},${t.p.join(",")},${t.q.join(",")}`).join(";")}\n`);
+      if (m) { if (last) { const st = Math.hypot(m.p[0] - last[0], m.p[1] - last[1], m.p[2] - last[2]); if (st > longest) longest = st; } last = [m.p[0], m.p[1], m.p[2]]; }
+      if (m) console.log(`ZZT ${world.tick} the fan's middle card (${m.p.map((v) => (v * 1000).toFixed(6)).join(", ")}) mm`);
+    }
+    console.log(`ZZF the road: sha256 over every tick's places and turns of the player's own cards (full floats) ${road.digest("hex")}; the middle card's largest step ${(longest * 1000).toFixed(3)} mm; ticks on which it bore a mark: ${markedAt.join(", ") || "none"}`);
+    const c = fan();
+    const m = c[Math.floor(c.length / 2)];
+    expect(c.length).toBe(5);
+    const cardLong = kindOf("card").size[2];
+    for (const t of c) if (Math.hypot(...keepOut([t.p[0], t.p[1], t.p[2]], cardLong / 2, cardLong / 2, headsOf(world.men as never)).map((v, k) => v - t.p[k])) > 1e-9) away++;
+    const heads = Object.entries(world.men).map(([name, man]) => ({ name, d: (man as { headDrawn?: { p: number[] } }).headDrawn })).filter((h) => h.d);
+    const nearest = heads.map((h) => `${h.name} ${(Math.hypot(m.p[0] - h.d!.p[0], m.p[1] - h.d!.p[1], m.p[2] - h.d!.p[2]) * 1000).toFixed(1)} mm`).join(", ");
+    console.log(`ZZF tick ${world.tick} (start ${t0}, ${40 + REST} ticks stepped): the right hand holds ${String(world.hands.right.holds)}; the fan ${c.length} cards, the middle card at (${m.p.map((v) => (v * 1000).toFixed(3)).join(", ")}) mm, its marks on it: ${Object.keys(m.data).filter((k) => k.startsWith("round")).join(", ") || "none"}; ticks on which the middle card bore a mark: ${marked}; cards a keepOut would move at the end: ${away}; the middle card from each drawn head's middle: ${nearest}`);
+    const eye = [...playerEyes("You")] as number[];
+    const norm = (v: number[]) => { const l = Math.hypot(...v); return v.map((x) => x / l); };
+    const cross = (p: number[], q: number[]) => [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]];
+    const z = norm([eye[0] - m.p[0], eye[1] - m.p[1], eye[2] - m.p[2]]);
+    const x = norm(cross([0, 1, 0], z));
+    const y = cross(z, x);
+    const mm = [x[0], y[0], z[0], x[1], y[1], z[1], x[2], y[2], z[2]];
+    const tr = mm[0] + mm[4] + mm[8];
+    let q: number[];
+    if (tr > 0) { const s = 0.5 / Math.sqrt(tr + 1); q = [(mm[7] - mm[5]) * s, (mm[2] - mm[6]) * s, (mm[3] - mm[1]) * s, 0.25 / s]; }
+    else if (mm[0] > mm[4] && mm[0] > mm[8]) { const s = 2 * Math.sqrt(1 + mm[0] - mm[4] - mm[8]); q = [0.25 * s, (mm[1] + mm[3]) / s, (mm[2] + mm[6]) / s, (mm[7] - mm[5]) / s]; }
+    else if (mm[4] > mm[8]) { const s = 2 * Math.sqrt(1 + mm[4] - mm[0] - mm[8]); q = [(mm[1] + mm[3]) / s, 0.25 * s, (mm[5] + mm[7]) / s, (mm[2] - mm[6]) / s]; }
+    else { const s = 2 * Math.sqrt(1 + mm[8] - mm[0] - mm[4]); q = [(mm[2] + mm[6]) / s, (mm[5] + mm[7]) / s, 0.25 * s, (mm[3] - mm[1]) / s]; }
+    world.hands.head = { ...(world.hands.head as object), p: eye, q };
+    console.log(`ZZF the head: set to p (${eye.join(", ")}), q (${q.map((v) => v.toFixed(6)).join(", ")})`);
+    const take = {
+      format: "vr-poker-world-take", version: 1, preset: "hand.before-draw", seed: config.seed, mode: "capture", startTick: world.tick, ticks: 0, clock: clockNumbers(), autoplay: false, cards: null, line: null,
+      captions: world.ui.captionsOn, script: [],
+      slices: Object.fromEntries(TAKE_SLICES.map((s) => [s, [[0, JSON.parse(JSON.stringify(world[s]))]]])),
+      sound: [], soundCount: [[0, 0]], disturbances: [], standIns: [`made by hand: hand.before-draw stepped ${40 + REST} ticks by the probe zz_fantake, the fan carried by a script of inputs to over the felt, the head set at the seat's eye turned to the fan's middle card`],
+    };
+    const out = process.env.ZZ_OUT!;
+    writeFileSync(out, JSON.stringify(take) + "\n");
+    console.log(`ZZF the take: ${out}, ${JSON.stringify(take).length + 1} bytes`);
+  }, 120000);
+});

@@ -1,0 +1,89 @@
+HEAD 952c31b14bedccdd3ddf5595eeb0e60ca61b1daf changes 0 (the probe tests/zz_fantake.test.ts untracked beside, sha256 60781ce375425d08df0cc86dbc5b96d060a008887c123a587e30457e2c271b3d)
+COMMAND ZZ_OUT=/home/user/stills/fan/fanheld.952c31b1.take.json NO_COLOR=1 npx vitest run --project unit tests/zz_fantake.test.ts
+START 8:16:45 AM
+ZZT 4275 the fan's middle card (-38.668500, 785.700000, 434.505800) mm
+ZZT 4276 the fan's middle card (-45.406900, 785.700000, 435.891200) mm
+ZZT 4277 the fan's middle card (-44.867200, 785.700000, 432.111000) mm
+ZZT 4278 the fan's middle card (-43.988700, 785.700000, 425.958400) mm
+ZZT 4279 the fan's middle card (-42.801400, 785.700000, 417.643000) mm
+ZZT 4280 the fan's middle card (-41.382200, 785.700000, 407.703500) mm
+ZZT 4281 the fan's middle card (-39.839300, 785.700000, 396.897000) mm
+ZZT 4282 the fan's middle card (-38.296400, 785.700000, 386.090600) mm
+ZZT 4283 the fan's middle card (-43.543900, 785.700000, 370.551100) mm
+ZZT 4284 the fan's middle card (-49.023200, 785.700000, 356.635700) mm
+ZZT 4285 the fan's middle card (-54.811400, 785.700000, 344.883100) mm
+ZZT 4286 the fan's middle card (-60.938400, 799.805500, 335.502900) mm
+ZZT 4287 the fan's middle card (-67.371400, 818.527500, 328.267100) mm
+ZZT 4288 the fan's middle card (-74.000000, 836.920000, 322.400000) mm
+ZZT 4289 the fan's middle card (-80.666700, 855.248300, 316.800000) mm
+ZZT 4290 the fan's middle card (-87.333300, 873.576700, 311.200000) mm
+ZZT 4291 the fan's middle card (-94.000000, 891.905000, 305.600000) mm
+ZZT 4292 the fan's middle card (-100.666700, 910.233300, 300.000000) mm
+ZZT 4293 the fan's middle card (-107.333300, 928.561700, 294.400000) mm
+ZZT 4294 the fan's middle card (-114.000000, 946.890000, 288.800000) mm
+ZZT 4295 the fan's middle card (-120.666700, 965.218300, 283.200000) mm
+ZZT 4296 the fan's middle card (-127.333300, 983.546700, 277.600000) mm
+ZZT 4297 the fan's middle card (-134.000000, 1001.875000, 272.000000) mm
+ZZT 4298 the fan's middle card (-140.666700, 1020.203300, 266.400000) mm
+ZZT 4299 the fan's middle card (-147.333300, 1038.531700, 260.800000) mm
+ZZT 4300 the fan's middle card (-154.000000, 1056.860000, 255.200000) mm
+ZZT 4301 the fan's middle card (-160.666700, 1075.188300, 249.600000) mm
+ZZT 4302 the fan's middle card (-167.333300, 1093.516700, 244.000000) mm
+ZZT 4303 the fan's middle card (-174.000000, 1111.845000, 238.400000) mm
+ZZT 4304 the fan's middle card (-180.666700, 1130.173300, 232.800000) mm
+ZZT 4305 the fan's middle card (-187.333300, 1148.501700, 227.200000) mm
+ZZT 4306 the fan's middle card (-194.000000, 1166.830000, 221.600000) mm
+ZZT 4307 the fan's middle card (-200.666700, 1185.158300, 216.000000) mm
+ZZT 4308 the fan's middle card (-207.333300, 1203.486700, 210.400000) mm
+ZZT 4309 the fan's middle card (-214.000000, 1221.815000, 204.800000) mm
+ZZT 4310 the fan's middle card (-220.666700, 1240.143300, 199.200000) mm
+ZZT 4311 the fan's middle card (-227.333300, 1258.471700, 193.600000) mm
+ZZT 4312 the fan's middle card (-234.000000, 1276.800000, 188.000000) mm
+ZZT 4313 the fan's middle card (-234.000000, 1276.800000, 188.000000) mm
+ZZT 4314 the fan's middle card (-234.000000, 1276.800000, 188.000000) mm
+ZZT 4315 the fan's middle card (-234.000000, 1276.800000, 188.000000) mm
+ZZT 4316 the fan's middle card (-234.000000, 1276.800000, 188.000000) mm
+ZZT 4317 the fan's middle card (-234.000000, 1276.800000, 188.000000) mm
+ZZT 4318 the fan's middle card (-234.000000, 1276.800000, 188.000000) mm
+ZZT 4319 the fan's middle card (-234.000000, 1276.800000, 188.000000) mm
+ZZT 4320 the fan's middle card (-234.000000, 1276.800000, 188.000000) mm
+ZZT 4321 the fan's middle card (-234.000000, 1276.800000, 188.000000) mm
+ZZT 4322 the fan's middle card (-234.000000, 1276.800000, 188.000000) mm
+ZZT 4323 the fan's middle card (-234.000000, 1276.800000, 188.000000) mm
+ZZT 4324 the fan's middle card (-234.000000, 1276.800000, 188.000000) mm
+ZZT 4325 the fan's middle card (-234.000000, 1276.800000, 188.000000) mm
+ZZT 4326 the fan's middle card (-234.000000, 1276.800000, 188.000000) mm
+ZZT 4327 the fan's middle card (-234.000000, 1276.800000, 188.000000) mm
+ZZT 4328 the fan's middle card (-234.000000, 1276.800000, 188.000000) mm
+ZZT 4329 the fan's middle card (-234.000000, 1276.800000, 188.000000) mm
+ZZT 4330 the fan's middle card (-234.000000, 1276.800000, 188.000000) mm
+ZZT 4331 the fan's middle card (-234.000000, 1276.800000, 188.000000) mm
+ZZT 4332 the fan's middle card (-234.000000, 1276.800000, 188.000000) mm
+ZZT 4333 the fan's middle card (-234.000000, 1276.800000, 188.000000) mm
+ZZT 4334 the fan's middle card (-234.000000, 1276.800000, 188.000000) mm
+ZZT 4335 the fan's middle card (-234.000000, 1276.800000, 188.000000) mm
+ZZT 4336 the fan's middle card (-234.000000, 1276.800000, 188.000000) mm
+ZZT 4337 the fan's middle card (-234.000000, 1276.800000, 188.000000) mm
+ZZT 4338 the fan's middle card (-234.000000, 1276.800000, 188.000000) mm
+ZZT 4339 the fan's middle card (-234.000000, 1276.800000, 188.000000) mm
+ZZT 4340 the fan's middle card (-234.000000, 1276.800000, 188.000000) mm
+ZZT 4341 the fan's middle card (-234.000000, 1276.800000, 188.000000) mm
+ZZT 4342 the fan's middle card (-234.000000, 1276.800000, 188.000000) mm
+ZZT 4343 the fan's middle card (-234.000000, 1276.800000, 188.000000) mm
+ZZT 4344 the fan's middle card (-234.000000, 1276.800000, 188.000000) mm
+ZZT 4345 the fan's middle card (-234.000000, 1276.800000, 188.000000) mm
+ZZT 4346 the fan's middle card (-234.000000, 1276.800000, 188.000000) mm
+ZZT 4347 the fan's middle card (-234.000000, 1276.800000, 188.000000) mm
+ZZT 4348 the fan's middle card (-234.000000, 1276.800000, 188.000000) mm
+ZZT 4349 the fan's middle card (-234.000000, 1276.800000, 188.000000) mm
+ZZT 4350 the fan's middle card (-234.000000, 1276.800000, 188.000000) mm
+ZZT 4351 the fan's middle card (-234.000000, 1276.800000, 188.000000) mm
+ZZF the road: sha256 over every tick's places and turns of the player's own cards (full floats) 2934ac59369f226482aecf5b061f1ae84a54715250c8c24cad0f97f71274d35e; the middle card's largest step 21.077 mm; ticks on which it bore a mark: 4275, 4276, 4277, 4278, 4279, 4280, 4281, 4282, 4283, 4284, 4285
+ZZF tick 4351 (start 4271, 80 ticks stepped): the right hand holds fan.You; the fan 5 cards, the middle card at (-234.000, 1276.800, 188.000) mm, its marks on it: none; ticks on which the middle card bore a mark: 11; cards a keepOut would move at the end: 0; the middle card from each drawn head's middle: Donnie 1077.1 mm, Vince 615.6 mm, Sal 958.2 mm
+ZZF the head: set to p (0, 1.2, 0.898), q (0.050518, 0.158304, -0.008110, 0.986064)
+ZZF the take: /home/user/stills/fan/fanheld.952c31b1.take.json, 66235 bytes
+      Tests  1 passed (1)
+   Duration  4.12s (transform 1.81s, setup 0ms, import 2.32s, tests 1.59s, environment 0ms)
+END 8:16:50 AM
+TAKE /home/user/stills/fan/fanheld.952c31b1.take.json 66235 bytes sha256 4921800747a952b3ecc4954ff2062df3abb52df011ce75b1f6f218bd846a9829
+Headset: UNKNOWN

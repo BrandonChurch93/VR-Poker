@@ -1,0 +1,10 @@
+#!/bin/bash
+# $1 = take out, $2 = print out. Bar (d): the take of the fan in the hand, on the tree as checked out (clean).
+cd /home/user/workspace/VR-Poker
+[ "$(git status --short | wc -l)" = 0 ] || { echo "TREE NOT CLEAN"; exit 1; }
+[ "$(pgrep -af 'still-file|chrome|vitest' | grep -v pgrep | wc -l)" = 0 ] || { echo "SOMETHING RUNS"; exit 1; }
+cp /home/user/probes/zz_fantake.test.ts tests/
+{ echo "HEAD $(git rev-parse HEAD) changes $(git status --short | grep -v 'tests/zz_' | wc -l) (the probe tests/zz_fantake.test.ts untracked beside, sha256 $(sha256sum tests/zz_fantake.test.ts | cut -c1-64))"; echo "COMMAND ZZ_OUT=$1 NO_COLOR=1 npx vitest run --project unit tests/zz_fantake.test.ts"; echo "START $(TZ=America/Boise date '+%-I:%M:%S %p')"; ZZ_OUT=$1 NO_COLOR=1 npx vitest run --project unit tests/zz_fantake.test.ts 2>&1 | grep -E "^ZZF|^ZZT|Error|Tests  |Duration"; echo "END $(TZ=America/Boise date '+%-I:%M:%S %p')"; echo "TAKE $1 $(stat -c %s $1) bytes sha256 $(sha256sum $1 | cut -c1-64)"; echo "Headset: UNKNOWN"; } > $2 2>&1
+rm tests/zz_fantake.test.ts
+echo "after: status $(git status --short | wc -l) zz $(ls tests | grep -c '^zz_')"
+grep -v "^ZZT" $2 | cut -c1-700

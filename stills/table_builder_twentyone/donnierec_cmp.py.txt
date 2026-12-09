@@ -1,0 +1,35 @@
+import json, sys, math
+# python3 donnierec_cmp.py <rec A> <rec B>: the first call at which the two trees' records of poseFan differ, and in what.
+a = json.load(open(sys.argv[1])); b = json.load(open(sys.argv[2]))
+ra, rb = a['rows'], b['rows']
+print(f"A {sys.argv[1]}: {len(ra)} calls, largest step {a['most']*1000:.2f} mm at tick {a['mostAt']}")
+print(f"B {sys.argv[2]}: {len(rb)} calls, largest step {b['most']*1000:.2f} mm at tick {b['mostAt']}")
+print("keys of a call:", sorted(ra[0].keys()))
+first = {}
+for i, (x, y) in enumerate(zip(ra, rb)):
+    for k in x:
+        if k in first: continue
+        if json.dumps(x[k], sort_keys=True) != json.dumps(y.get(k), sort_keys=True):
+            first[k] = i
+for k, i in sorted(first.items(), key=lambda t: t[1]):
+    x, y = ra[i], rb[i]
+    sx, sy = json.dumps(x[k], sort_keys=True), json.dumps(y.get(k), sort_keys=True)
+    print(f"FIRST DIFFERENCE in '{k}': call {i}, tick {x['tick']} (B tick {y['tick']})")
+    print("   A:", sx[:420]); print("   B:", sy[:420])
+print("keys the same on every call:", [k for k in ra[0] if k not in first])
+# the hold's place and the head's place over the calls
+def num(v):
+    out = []
+    def walk(u):
+        if isinstance(u, (int, float)) and not isinstance(u, bool): out.append(float(u))
+        elif isinstance(u, list): [walk(w) for w in u]
+        elif isinstance(u, dict): [walk(u[w]) for w in sorted(u)]
+    walk(v); return out
+for k in ('hold', 'heads'):
+    worst = 0; at = None
+    for i, (x, y) in enumerate(zip(ra, rb)):
+        p, q = num(x[k]), num(y[k])
+        if len(p) != len(q): print(f"'{k}': shapes differ at call {i}"); break
+        d = max((abs(u - v) for u, v in zip(p, q)), default=0)
+        if d > worst: worst, at = d, x['tick']
+    print(f"'{k}': greatest difference of any one number over all calls {worst*1000:.4f} (x1000; mm where a place) at tick {at}")

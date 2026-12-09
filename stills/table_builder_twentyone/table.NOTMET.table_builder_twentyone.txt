@@ -1,0 +1,20 @@
+THE TABLE'S NOT MET LIST, kept by the second builder (table_builder_twentyone). Written 8:27:28 AM MT, Dec 9, 2026.
+Every number is MEASURED by me on my machine (the print is named) unless marked. Headset: UNKNOWN against every ms and seconds number.
+CHECKED means the first builder has said so; where it is not written the number is mine, NOT CHECKED.
+
+1. DONNIE'S DRAWN-HEAD ROW (tests/table.throwman.test.ts, "world.men.Donnie.headDrawn, nothing said by hand"; the lead's B5070).
+   On the line it is NOT MET by name: 67.6 mm at 20 mm a tick on 26d2d379 (bar 50), 71.0 mm on 0c9c5c51 and on 9752b6f9; red since 083b25d4.
+   The bar is unchanged (50 mm at 20 mm a tick; 100 mm at 40 mm a tick).
+   The ONE trial is a local commit, not pushed, not named beyond the lead and the first builder: 6114557fc3855196d4bc74bc4ed5f6837ad3e94d
+   (the tree of 952c31b1, 52371c3b; the message alone differs). On it the row reads 41.8 and 76.6 mm; over 9752b6f9 41.3 and 73.9 mm.
+   It stays on this list until the first builder has said CHECKED and the lead's strip (B5106 (4)) is read.
+   TWO THIN MARGINS of the trial, by name, no bar moved (the lead's B5106 (2)):
+   a. "upright, 40 mm a tick, 0.35 m past": the fan from where it sits by the hand at the most 385.4 mm against the row's 400 (379.7 on the line).
+   b. away from a hand clear of him on 8 ticks against the row's 8 on "upright, 40 mm a tick, 0.35 m past" (8 on the line) and on
+      "leaning, 40 mm a tick, 1.00 m past" (7 on the line). Next nearest of a.: 382.5 mm on that second line (373.6 on the line).
+   Beside, not barred: on the trial a card of the fan bears its marks (data keys round*) on every tick the fan is away from where it sits
+   by the hand, also when only the table keeps it out (11 ticks of a plain carry in b5070.d.fantake.*.txt); places and turns the same.
+
+2. THE DARTS' THIRD WAY (local 922ffe2b, not offered): B6 NOT MET (mine). B1, B5, B7 CHECKED by the first builder at 8:10:37 AM.
+   The darts' way (a) is closed NOT MET by name and way (b) stays closed NOT MET (the lead's B4926). No darts sheet.
+   The lead's B5083 (3) (whether the three darts can lie apart with every point toward the same end): not yet said; it follows Donnie's row.
