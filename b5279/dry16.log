@@ -1,0 +1,18 @@
+tree 4e2fcf6663e0f87a4421a730f3e42c16102d1e15 status 0 start 1:36:01 PM memAvailMB 5427 rootMB 1018 shmMB 2234
+BUILD exit 0 22 s ended 1:36:23 PM | files 3915 bytes 283050966 | largest 9989532 assets/men/vince-head.film.glb | paths with references/approved 0 | stamp {"commit":"4e2fcf6663e0f87a4421a730f3e42c16102d1e15","changes":"","index":"e20e90c02ee48caed96365781803f7e57ba2c1a38710fa5529587bb3f34470bc","lobbyStill":true,"made":"Dec9,2026,1:36PMMT"}
+PART1
+tests/page.b4837-diststamp.test.ts [unit] exit 0 1:36:23 PM to 1:36:28 PM 5 s |  Tests 8 passed (8) | built anew:  | memAvailMB 5126
+tests/page.b3153-facespack.test.ts [unit] exit 0 1:36:28 PM to 1:36:34 PM 6 s |  Tests 4 passed (4) | built anew:  | memAvailMB 5167
+tests/sound.headtrim.test.ts [unit] exit 0 1:36:34 PM to 1:36:36 PM 2 s |  Tests 7 passed (7) | built anew:  | memAvailMB 5163
+tests/page.b2821.test.ts [browser] exit 0 1:36:36 PM to 1:38:32 PM 116 s |  Tests 5 passed (5) | built anew:  | memAvailMB 5170
+tests/page.b3131-idlewire.test.ts [browser] exit 0 1:38:32 PM to 1:39:07 PM 35 s |  Tests 2 passed (2) | built anew:  | memAvailMB 5150
+tests/page.b3198-portraits.test.ts [browser] exit 0 1:39:07 PM to 1:40:30 PM 83 s |  Tests 3 passed (3) | built anew:  | memAvailMB 5159
+tests/page.b3531-worker.test.ts [browser] exit 0 1:40:30 PM to 1:42:44 PM 134 s |  Tests 4 passed (4) | built anew:  | memAvailMB 5155
+PART2
+tests/page.b4797-uploads.test.ts [browser] exit 0 1:42:44 PM to 1:49:02 PM 378 s |  Tests 2 passed (2) | built anew:  | memAvailMB 5435
+tests/page.b5071-heldframe.test.ts [browser] exit 0 1:49:02 PM to 1:49:55 PM 53 s |  Tests 3 passed (3) | built anew:  | memAvailMB 5446
+PART3
+tests/page.b3635-reload.test.ts [browser] exit 1 1:49:55 PM to 1:58:30 PM 515 s |  Tests 2 failed | 3 passed (5) | built anew:  | memAvailMB 5423
+tests/page.b4045-reloadparts.test.ts [browser] exit 0 1:58:30 PM to 2:03:09 PM 279 s |  Tests 4 passed (4) | built anew:  | memAvailMB 5423
+PART4 stamp at end {"commit":"4e2fcf6663e0f87a4421a730f3e42c16102d1e15","changes":"","index":"e20e90c02ee48caed96365781803f7e57ba2c1a38710f | index e20e90c02ee4 | files 3915 | root 1026M shm 2234M
+DONE

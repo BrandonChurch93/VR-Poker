@@ -1,0 +1,22 @@
+Config: valid with what is on disk.
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 4000 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+Packs: 657 faces + 38 sidecars -> packs/faces.627df442.json; 946 audio files -> 8 packs; sw cache vr-poker-4e2fcf666.
+Lobby still: dist/lobby-still.png (1590.2 KB, commit 4e2fcf666).
+Site: dist/, 3915 files, 283.05 MB of 400 MB.
+Largest file: assets/men/vince-head.film.glb, 9.99 MB of 10 MB.
+The page and the code it asks for at once: 4.72 MB of 25 MB (what the game then loads is measured by hostcheck).
+    9.99 MB  assets/men/vince-head.film.glb
+    9.10 MB  models/hands/left-hand.film.glb
+    8.70 MB  models/hands/right-hand.film.glb
+    7.73 MB  assets/men/donnie-head.film.glb
+    7.60 MB  packs/audio-5.97409e0f.bin
+    7.50 MB  packs/audio-2.c9dd28e8.bin
+Stamp: dist.stamp.json, commit 4e2fcf6663e0, nothing uncommitted.
+Build done in 21.0 s.
