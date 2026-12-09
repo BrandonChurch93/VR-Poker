@@ -1,10 +1,10 @@
 {
  "tool": "pipeline/heads/donnie/tripo/second_builder/lip_edge_bow.py",
  "toolSha256": "6ac90fa6d03bee06a181bd090a18571c58a1def9b01f5452591d22767a50cc90",
- "says": "B4220 (2) and (4): the upper lip's lower edge at the mouth's middle against the line between the mouth's corners at sound F1.32 frame 23, 26.3 handed to setCamera, from the seat, on the pair as it stands (film ecafd11e, rough 0ede6f9a), each as the join's fit lays the mouth in it; gl only, ss is not drawn yet",
+ "says": "B4220 (2) and (4): the upper lip's lower edge at the mouth's middle against the line between the mouth's corners at sound F1.32 frame 23, 26.3 handed to setCamera, from the seat, on the pair as it stands (film ecafd11e, rough 0ede6f9a), each as the join's fit lays the mouth in it, on both drawers",
  "rules": "the second builder's, on the head's own points put where the still's record says they stood, as this tool's text writes them; the readers' own rule is not in hand",
  "checkout": {
-  "commit": "12fdec39aa972922135abcb4aa3bca88a6ab5729",
+  "commit": "e9598e1244055547f62cf803c26d4e8e51716803",
   "filesThatDifferFromTheCommit": 0
  },
  "upMm": 25.0,
@@ -123,6 +123,118 @@
     "bowOverW": 0.032
    }
   },
+  "film_f132_ss": {
+   "still": "w7F.film.f132.ss.png",
+   "sha256": "c6b1586e073f23bdb84a5f157ada4a0f048719c7cc5990dbbb789a685ec42e5c",
+   "head": {
+    "file": "/dev/shm/f/w7.n.film.glb",
+    "sha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+    "timesAsked": 1
+   },
+   "headFileRead": {
+    "file": "w7.n.film.glb",
+    "sha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de"
+   },
+   "drawerAsked": "ss",
+   "pageCheckout": {
+    "commit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+    "parents": [
+     "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+    ],
+    "filesThatDifferFromTheCommit": 0
+   },
+   "face": {
+    "name": "soundF132frame23",
+    "shapes": {
+     "eyeSquintLeft": 0.192,
+     "eyeSquintRight": 0.192,
+     "jawOpen": 0.384,
+     "mouthSmileLeft": 0.765,
+     "mouthSmileRight": 0.765,
+     "browInnerUp": 0.478,
+     "browOuterUpLeft": 0.573,
+     "browOuterUpRight": 0.573,
+     "cheekSquintLeft": 0.922,
+     "cheekSquintRight": 0.922
+    },
+    "shapesSetOnHowManyMeshes": {
+     "eyeSquintLeft": 1,
+     "eyeSquintRight": 1,
+     "jawOpen": 2,
+     "mouthSmileLeft": 2,
+     "mouthSmileRight": 2,
+     "browInnerUp": 1,
+     "browOuterUpLeft": 1,
+     "browOuterUpRight": 1,
+     "cheekSquintLeft": 1,
+     "cheekSquintRight": 1
+    },
+    "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "px": [
+    1600,
+    900
+   ],
+   "reading": {
+    "loopPoints": 92,
+    "cornersPoints": [
+     2111,
+     2342
+    ],
+    "cornersAtRestMm": [
+     [
+      -36.5,
+      -91.2,
+      17.3
+     ],
+     [
+      37.4,
+      -91.0,
+      16.6
+     ]
+    ],
+    "cornersPx": [
+     [
+      725.1,
+      534.4
+     ],
+     [
+      875.3,
+      533.2
+     ]
+    ],
+    "W": 150.2,
+    "midpointPxX": 800.2,
+    "cornerLinePxYAtTheMidpoint": 533.8,
+    "upperLipPointsRead": 4,
+    "edgesPoint": 4349,
+    "edgesPointAtRestMm": [
+     3.0,
+     -89.6,
+     32.3
+    ],
+    "edgePx": [
+     793.7,
+     538.6
+    ],
+    "jawOpenMovesTheEdgesPointDownMm": 1.64,
+    "bowPx": 4.8,
+    "bowOverW": 0.032
+   }
+  },
   "rough_f132_gl": {
    "still": "w7F.rough.f132.png",
    "sha256": "1e222b6a962397aa662f9bf8e2b4088383ccdaa6e3f63f8ab5acafb2df462617",
@@ -136,6 +248,118 @@
     "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a"
    },
    "drawerAsked": "gl",
+   "pageCheckout": {
+    "commit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+    "parents": [
+     "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+    ],
+    "filesThatDifferFromTheCommit": 0
+   },
+   "face": {
+    "name": "soundF132frame23",
+    "shapes": {
+     "eyeSquintLeft": 0.192,
+     "eyeSquintRight": 0.192,
+     "jawOpen": 0.384,
+     "mouthSmileLeft": 0.765,
+     "mouthSmileRight": 0.765,
+     "browInnerUp": 0.478,
+     "browOuterUpLeft": 0.573,
+     "browOuterUpRight": 0.573,
+     "cheekSquintLeft": 0.922,
+     "cheekSquintRight": 0.922
+    },
+    "shapesSetOnHowManyMeshes": {
+     "eyeSquintLeft": 1,
+     "eyeSquintRight": 1,
+     "jawOpen": 2,
+     "mouthSmileLeft": 2,
+     "mouthSmileRight": 2,
+     "browInnerUp": 1,
+     "browOuterUpLeft": 1,
+     "browOuterUpRight": 1,
+     "cheekSquintLeft": 1,
+     "cheekSquintRight": 1
+    },
+    "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "px": [
+    1600,
+    900
+   ],
+   "reading": {
+    "loopPoints": 37,
+    "cornersPoints": [
+     2808,
+     2850
+    ],
+    "cornersAtRestMm": [
+     [
+      -36.3,
+      -90.3,
+      13.9
+     ],
+     [
+      37.9,
+      -88.3,
+      12.8
+     ]
+    ],
+    "cornersPx": [
+     [
+      727.2,
+      535.6
+     ],
+     [
+      873.6,
+      522.9
+     ]
+    ],
+    "W": 146.4,
+    "midpointPxX": 800.4,
+    "cornerLinePxYAtTheMidpoint": 529.2,
+    "upperLipPointsRead": 3,
+    "edgesPoint": 3160,
+    "edgesPointAtRestMm": [
+     2.2,
+     -89.7,
+     31.1
+    ],
+    "edgePx": [
+     793.6,
+     533.2
+    ],
+    "jawOpenMovesTheEdgesPointDownMm": 2.77,
+    "bowPx": 4.0,
+    "bowOverW": 0.027
+   }
+  },
+  "rough_f132_ss": {
+   "still": "w7F.rough.f132.ss.png",
+   "sha256": "d2b1290f2846756b38eff5d206da3f8dc41f2cc9ed0c08929b409bdbb49006b9",
+   "head": {
+    "file": "/dev/shm/f/w7.n.rough.glb",
+    "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+    "timesAsked": 1
+   },
+   "headFileRead": {
+    "file": "w7.n.rough.glb",
+    "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a"
+   },
+   "drawerAsked": "ss",
    "pageCheckout": {
     "commit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
     "parents": [
