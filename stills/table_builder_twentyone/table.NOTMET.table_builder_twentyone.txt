@@ -114,3 +114,17 @@ CHECKED means the first builder has said so; where it is not written the number 
    By area (0.65 x N x 84.42 cm2 inside a box of 791.9 cm2) "at most two deep", "no piece over 0.35 out of sight" and "the box 1.6 to 2.1"
    cannot hold together above 14 pieces for any laying of stacks alone. NOT MET BY NAME AT THE NIGHT'S FULLEST, BY ARITHMETIC: bar 1
    (at most two deep) and bar 2 (no piece over 0.35 out of sight). No bar is moved.
+
+7. ADDED 12:59:47 PM MT, Dec 9 (the lead's B5274; every number mine, NOT CHECKED by the first builder; Headset: UNKNOWN).
+   a. THE POT WITH ROLLS. B5208's line that no roll is in the pass is struck by B5274 (2); bar 7 is added (a bet's whole 50s laid
+      as rolls by the hand that bets them; none made in the pot out of stacks at rest; none on a tick with no hand over it). The
+      forecast by a plain script (stills 1234f44b, b5274.4.rolls-forecast.print.txt): the largest put at once is 4 stacks in seed 2
+      and 6 in seed 1987; 0 of 132 and 3 of 244 puts hold a whole 50; by bar 7 the pot is 34 pieces at tick 15661 of seed 2 and 28
+      at tick 62750 of seed 1987, the nights' fullest 34 and 33, against at most 14 by area. STILL FORECAST NOT MET on bars 1 and 2
+      at the fullest of both nights. Bars' file: twentyone/local-pot-third e34275bb. Nothing is built before the lead's word.
+   b. THE DARTS, bars as words for ONE trial (B5254 (1)): twentyone/local-darts-sight 4de09ba8. Forecast by one sweep (stills
+      961f7dbf): 3 px needs 22.77 mm middle to middle at the most within 5 degrees of the line of sight; today 20.00 mm. The darts
+      stay NOT MET by 0.00 px at 13 of 15 places until a trial is built on the lead's word.
+   c. THE FAN'S FOURTH FORM, bars as words for ONE trial (B5261 (2)): twentyone/local-fan-fourth 9feb494c. A sum, not a run: a
+      twelfth of the way a tick gives 30.67 to 41.36 mm on the tick after the cut. tests/table.loosesteps and tests/table.fansteps
+      stay red by name until a trial is built on the lead's word. The strip waits on B5209's words, which I do not hold.
