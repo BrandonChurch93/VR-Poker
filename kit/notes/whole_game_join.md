@@ -5314,3 +5314,12 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - MEASURED. Z99 34775d76 (TEST): tsc 0; build 0; tests/page.b5071-heldframe 1 file, 3 rows, 3 failed, 39.57 s (red first). Z100 4e2fcf66 (MEND): tsc 0; the three 78.18, 85.64, 69.32 s; build 0; tests/page.b5071-heldframe 3 of 3, 56.59 s; the uploads file and tests/page.opaquesort being read.
 - My read of 8:31 AM was of the uploads file on Z79 44c41a0c, not of 7bd3ac27 (said to the lead in (1689)).
 - STATED by the second mouth's builder (12:56 PM): Donnie's film page row 7 turns with the line `donnieLipKneeSnippet` of src/world/lights.ts (the light's 258d2a91, laid by faf190f0): with it off, 0.952 against 1.039. He changes nothing there.
+
+### 1:14 PM MT, Dec 9 (clock read 1:14:34 PM): Z99 and Z100 pushed; the unread top is 4e2fcf66
+
+- MEASURED by ls-remote at 1:13 PM: agent/whole-game-upper-unread-2 = 4e2fcf6663e0f87a4421a730f3e42c16102d1e15 (Z100); agent/whole-game-upper (the tip) = ce45fe8e27fffa90695959c2e96e2e76efb367b6 (Z74).
+- MEASURED on Z100 (insert IN74; each browser file alone after `npm run build` exit 0, 10 s between): tests/page.b5071-heldframe 1 file, 3 rows, 3 passed, 56.59 s; tests/page.b4797-uploads 1 file, 2 rows, 2 passed, 353.27 s; tests/page.opaquesort 1 file, 5 rows, 5 passed, 530.75 s. The three on Z100: 78.18, 85.64, 69.32 s, all passed. tsc 0.
+- The line after Z97: Z98 f66277d2 (the page's 7bd3ac27), Z99 34775d76 (TEST 1e7cdbe7, 3 rows red by design), Z100 4e2fcf66 (MEND 35f96926).
+- RED BY NAME, set right: tests/scene.donnie.mouth-inside.test.ts, the film row "his lower row is no more than 0.58 as tall as his upper row" (12 px against 19), since link 8bee29fb (B3562 (2)).
+- STATED by the back reader: END Z82 whole (Sal's 22 browser files 68 rows, 51 passed, 6 failed, 11 expected, the six on the list); END Z83, Z84 standing reads; Z85 begun 1:09 PM. STATED by the third reader (1:10 PM): whole on b8802e5d at 35 of 81 files, 11 failed rows, none off the list; tests/shop.flareglow.browser row (c) 0.614 against 0.35, rows (b) and (d) green.
+- Mails: (1690) to the lead; the back reader, the third reader, the page's builder.
