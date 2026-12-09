@@ -17,6 +17,7 @@ import * as THREE from "three";
 import { config, type ShowcaseConfig } from "../core/config";
 import type { FrameInfo, World } from "../core/world";
 import { FLARE_TIP, flareLight, flarePuffs, flareSeconds, flareSmoke, hash01, HAZE, PLUME } from "./flare";
+import { LINE, TABLE } from "../scenes/table/layout";
 import { groundYAt } from "../scenes/table/things";
 import { buildFlatPieces } from "./pieces3d";
 import { inTheRoom, workingEnd } from "./things";
@@ -140,7 +141,12 @@ export const buildFlareFx = (parent: THREE.Object3D, feltY: number, cfg: Showcas
   group.add(glare);
   const SPOT = 0;
   const SMOKE = 1;
-  const flat = buildFlatPieces("shop.flare.pieces", 3 + FLARE_LOOK.sparks + PLUME.puffs + HAZE.sheets, soft, lumpy);
+  // THE TOP THE HANGING SMOKE THINS AT: the table's round at its rail's top (the rail's highest points: 0.7520 m,
+  // MEASURED Dec 9, 2026). THE BAND is LINE.radius, the table's own number, BORROWED: no number of the smoke's is
+  // the right width. Narrower, and the sheet's fall over the rim is itself a step over the level edge row's bar
+  // (the rail's width, 0.083 m, gives 0.34 a row of px where the sheet's share is 13.5 levels; the row's own floor
+  // is 0.67 to 0.78); wider, and the layer comes off the far cloth.
+  const flat = buildFlatPieces("shop.flare.pieces", 3 + FLARE_LOOK.sparks + PLUME.puffs + HAZE.sheets, soft, lumpy, { at: [0, feltY + TABLE.railRise, 0], radius: TABLE.radius, bandM: LINE.radius });
   group.add(flat.mesh);
   const red = new THREE.Color(FLARE_LOOK.colour);
   let drawn: ReturnType<FlareFx["last"]> = { light: 0, smoke: 0, puffs: 0, sparks: 0, tip: null };
@@ -239,8 +245,9 @@ export const buildFlareFx = (parent: THREE.Object3D, feltY: number, cfg: Showcas
       }
 
       // The hanging smoke: wide thin sheets under the ceiling that drift slowly, reddened a little while it burns.
-      // A sheet faces the lens and is wide enough to reach down through the table: its strength falls from whole at
-      // the lowest sheet's height (HAZE.lowY) to nothing at the table's top, so the top cuts no edge in it (B4642, a TRIAL).
+      // A sheet faces the lens and is wide enough to reach down through the table, whose top hid the part of it
+      // behind the top along one level line of px. Each sheet thins where it comes down to the table's top (see
+      // where the set is built, above, and src/shop/pieces3d.ts), so the top cuts no edge in it (B4642, B4863, B4893).
       for (let i = 0; i < HAZE.sheets; i++) {
         const a = hash01(i, 401) * Math.PI * 2;
         const far = 0.25 + 0.75 * hash01(i, 409);
@@ -259,7 +266,7 @@ export const buildFlareFx = (parent: THREE.Object3D, feltY: number, cfg: Showcas
           SMOKE,
           false,
           false,
-          [feltY, HAZE.lowY],
+          true,
         );
       }
       flat.end();
