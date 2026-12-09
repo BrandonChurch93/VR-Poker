@@ -95,4 +95,86 @@ describe("a thing that slides off a card does not pass through a still open hand
     console.log(`MEASURED a bought beer over the house card's edge, an open hand led level to its place and stopped there (the reach a hand pushes it from: ${((HAND.pushRadiusM + radius) * 1000).toFixed(1)} mm):\n  ${lines.join("\n  ")}`);
     for (const r of read) expect(r.least, `${r.pace} m/s: the nearest the beer's axis came to the still hand's grip point, metres`).toBeGreaterThanOrEqual(Math.min(r.atStop, HAND.pushRadiusM + radius) - 0.001);
   });
+
+  // THE COST OF THE WAY OFF THE CARD (the lead's B4090 (1)): a measuring row. The same set-up as the row above,
+  // the table's step alone timed on every tick: the ticks on which the beer moves under the hand, the ONE tick
+  // on which it finds its way off the card (the first tick its data carries offCardM), and the ticks after.
+  // 30 runs after 10 warm ones at each pace. This row hangs on the machine: it reads a clock. It holds only
+  // that the tick is found in every run; no bar is in these lines. MEASURED in Node; Headset: UNKNOWN.
+  it("the table's step on the tick a pushed beer finds its way off the card, printed with its median and its most over 30 runs after 10 warm ones at 0.2 and 0.6 m/s; no bar is in these lines", () => {
+    const kind = "beer_bottle";
+    const half = kindOf(kind).size[1] / 2;
+    const lay: Vec3 = [0.1, TABLE.feltY + half, 0.3];
+    const aim: Vec3 = [lay[0], lay[1] + 0.01, lay[2]];
+    const points: Vec3[] = [[aim[0], aim[1], aim[2] + 0.25], aim];
+    const WARM = 10;
+    const RUNS = 30;
+    const mid = (a: number[]): number => {
+      const sorted = [...a].sort((x, y) => x - y);
+      return sorted.length ? sorted[Math.floor(sorted.length / 2)]! : NaN;
+    };
+    const lines: string[] = [];
+    for (const pace of [0.2, 0.6]) {
+      const push: number[] = [];
+      const search: number[] = [];
+      const rest: number[] = [];
+      const slow: number[] = [];
+      for (let run = 0; run < WARM + RUNS; run++) {
+        const world: World = emptyWorld(config, config.seed);
+        const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+        const hands = handsSystem(tablePort);
+        hands.init?.(world, ctx);
+        system.init?.(world, ctx);
+        let wrist: Vec3 = [0.3, 1.1, 0.75];
+        let beer: Thing | null = null;
+        let at = 0;
+        let stopped = -1;
+        let found = false;
+        let slowest = 0;
+        let was: Vec3 = [0, 0, 0];
+        const moving: number[] = [];
+        const after: number[] = [];
+        let onTheTick = NaN;
+        for (let tick = 0; tick < 900; tick++) {
+          world.tick = tick;
+          if (tick === 3) beer = makeThing(world.things, kind, lay, { id: "bought.1", owner: "You", data: { bought: "bought.1", item: "beer" } });
+          const inputs = stillInputs(tick, config);
+          const gp = gripPointOf({ p: wrist, q: NO_TURN });
+          if (tick >= 10 && stopped < 0) {
+            const want = points[at]!;
+            const d: Vec3 = [want[0] - gp[0], want[1] - gp[1], want[2] - gp[2]];
+            const k = Math.min(1, pace / hz / Math.max(Math.sqrt(d[0] ** 2 + d[1] ** 2 + d[2] ** 2), 1e-9));
+            wrist = [wrist[0] + d[0] * k, wrist[1] + d[1] * k, wrist[2] + d[2] * k];
+            if (k >= 1 && ++at >= points.length) stopped = tick;
+          }
+          inputs.hands.right = { tracked: true, wrist: { p: wrist, q: NO_TURN }, pinch: 0, curl: [0, 0, 0, 0, 0], joints: null };
+          hands.step(world, inputs, tick, ctx);
+          if (beer) was = [beer.p[0], beer.p[1], beer.p[2]];
+          const t0 = performance.now();
+          system.step(world, inputs, tick, ctx);
+          const ms = performance.now() - t0;
+          if (tick < 10) continue;
+          slowest = Math.max(slowest, ms);
+          const b = beer!;
+          if ("offCardM" in b.data && !found) {
+            found = true;
+            onTheTick = ms;
+          } else if (!found && (b.p[0] !== was[0] || b.p[2] !== was[2])) moving.push(ms);
+          else after.push(ms);
+          if (stopped >= 0 && tick > stopped + 120) break;
+        }
+        if (run < WARM) continue;
+        push.push(mid(moving));
+        if (!Number.isNaN(onTheTick)) search.push(onTheTick);
+        rest.push(mid(after));
+        slow.push(slowest);
+      }
+      expect(search.length, `${pace} m/s: runs in which the beer found a way off the card`).toBe(RUNS);
+      lines.push(
+        `${pace} m/s, ${RUNS} runs after ${WARM} warm ones, the table's step alone, MEASURED in Node (Headset: UNKNOWN), ms: the tick the beer finds its way off the card ${mid(search).toFixed(4)} (median), ${Math.max(...search).toFixed(4)} (most); ` +
+          `the median tick while it moves under the hand ${mid(push).toFixed(4)}; the median tick after ${mid(rest).toFixed(4)}; the slowest tick of a run ${mid(slow).toFixed(4)} (median), ${Math.max(...slow).toFixed(4)} (most)`,
+      );
+    }
+    console.log(`  THE WAY OFF THE CARD, its tick's cost (no bar):\n${lines.map((l) => `  ${l}`).join("\n")}`);
+  }, 300000);
 });
