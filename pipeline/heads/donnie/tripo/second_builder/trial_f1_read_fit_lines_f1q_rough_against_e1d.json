@@ -1,0 +1,52 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/fit_reports_lines_that_differ.py",
+ "toolSha256": "375044a8db9d9f8ed7fc83e33b7b0b1e5437323add19a45508afc9956a96bde2",
+ "how": "Each report is laid out as lines (the path of keys to a leaf, and the leaf); lists of numbers are leaves. The lines 'in',\n'inSha256' and 'after.bytes' are named apart, as they differ by the file alone. PRINTED: both reports' sha256, the lines in all,\nthe lines that differ with both leaves, the lines in one report alone, and BY NAME from the trial's report: restLipsClosed's\nlargestMoveMm, movedOverOneMillimetre and columnsWithASlitLeft, lipLoop's points and closed, throughTheFlesh's rest and smile\npoints, after's triangles, points and bytes.",
+ "says": "trial f1 (not landed): the join's fit on f1q rough against e1d",
+ "standing": {
+  "file": "e1d.fit.rough.json",
+  "sha256": "a83cd65f2a1f00d53f01717e33e0664913e41d2d358a5e689331ba530af8f8d2"
+ },
+ "trial": {
+  "file": "f1q.fit.rough.json",
+  "sha256": "171830bb76d0ec5f2d8d2c213add5ebecd87252018938cb5778ca5b0c603f829"
+ },
+ "linesInAll": 324,
+ "linesThatDiffer": 0,
+ "differing": {},
+ "inTheStandingAlone": [],
+ "inTheTrialAlone": [],
+ "namedApart": {
+  "in": {
+   "standing": "e1d.rough.glb",
+   "trial": "f1q.rough.glb"
+  },
+  "inSha256": {
+   "standing": "230a6363e3220ee7d46fc3a6e87d0b65d7a54986d51bcca76c7985cac3ad3c6b",
+   "trial": "b7de4853a03710ad0070d11a6389c7c791ea710092b0b33d3e7c199a54b61631"
+  },
+  "after.bytes": {
+   "standing": 3472120,
+   "trial": 3472964
+  }
+ },
+ "byName": {
+  "restLipsClosed.largestMoveMm": 0.585,
+  "restLipsClosed.movedOverOneMillimetre": 0,
+  "restLipsClosed.columnsWithASlitLeft": 0,
+  "restLipsClosed.skinPointsMoved": 230,
+  "lipLoop.points": 35,
+  "lipLoop.closed": true,
+  "lipLoop.openEdgesOfTheSkin": 9,
+  "throughTheFlesh.rest.points": 0,
+  "throughTheFlesh.smile.points": 0,
+  "throughTheFlesh.laugh.points": 30,
+  "after.triangles": 12300,
+  "after.points": 7093,
+  "after.bytes": 3472964
+ },
+ "checkout": {
+  "commit": "1eb9b5c93b93857db7cd8c95d2c57bd6137c41f4",
+  "filesThatDifferFromTheCommit": 0
+ }
+}
