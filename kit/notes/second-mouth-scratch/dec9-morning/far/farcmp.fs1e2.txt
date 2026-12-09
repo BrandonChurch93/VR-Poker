@@ -1,0 +1,65 @@
+far_poseP.film.log: head c2ba657f; Tests 5 failed | 6 passed | 1 expected fail | 8 skipped (20); 729.47s
+far_fs1e2.film.log: head 1b847a62; Tests 5 failed | 6 passed | 1 expected fail | 8 skipped (20); 700.79s
+page tick 40:
+   far_poseP.film.log: {'piece': 1902, 'pieces': '1893, 9', 'opening': 2801, 'teethPx': 0, 'bPx': 9, 'slitPx': 0, 'dots': 0}
+   far_fs1e2.film.log: {'piece': 1902, 'pieces': '1893, 9', 'opening': 2801, 'teethPx': 0, 'bPx': 9, 'slitPx': 0, 'dots': 0}
+page tick 71:
+   far_poseP.film.log: {'piece': 7131, 'pieces': '7131', 'opening': 8252, 'teethPx': 0, 'bPx': 0, 'slitPx': 0, 'dots': 0}
+   far_fs1e2.film.log: {'piece': 7131, 'pieces': '7131', 'opening': 8252, 'teethPx': 0, 'bPx': 0, 'slitPx': 0, 'dots': 0}
+page tick 100:
+   far_poseP.film.log: {'piece': 8236, 'pieces': '8234, 1, 1', 'opening': 9370, 'teethPx': 0, 'bPx': 2, 'slitPx': 0, 'dots': 0}
+   far_fs1e2.film.log: {'piece': 8236, 'pieces': '8234, 1, 1', 'opening': 9370, 'teethPx': 0, 'bPx': 2, 'slitPx': 0, 'dots': 0}
+page tick 125:
+   far_poseP.film.log: {'piece': 341, 'pieces': '258, 30, 22, 17, 10, 3, 1', 'opening': 853, 'teethPx': 30, 'bPx': 31, 'slitPx': 22, 'dots': 0}
+   far_fs1e2.film.log: {'piece': 341, 'pieces': '258, 30, 22, 17, 10, 3, 1', 'opening': 853, 'teethPx': 30, 'bPx': 31, 'slitPx': 22, 'dots': 0}
+b tick 40:
+   far_poseP.film.log: {'px': 9, 'pieces': '9', 'at': '440,375 438,376 439,376 440,376 441,376 439,377 440,377 441,377 442,377'}
+   far_fs1e2.film.log: {'px': 9, 'pieces': '9', 'at': '440,375 438,376 439,376 440,376 441,376 439,377 440,377 441,377 442,377'}
+b tick 71:
+   far_poseP.film.log: {'px': 0, 'pieces': 'none', 'at': ''}
+   far_fs1e2.film.log: {'px': 0, 'pieces': 'none', 'at': ''}
+b tick 100:
+   far_poseP.film.log: {'px': 2, 'pieces': '1, 1', 'at': '449,360 448,361'}
+   far_fs1e2.film.log: {'px': 2, 'pieces': '1, 1', 'at': '449,360 448,361'}
+b tick 125:
+   far_poseP.film.log: {'px': 31, 'pieces': '10, 17, 1, 3', 'at': '462,369 681,369 682,369 683,369 684,369 686,369 460,370 461,370 462,370 463,370 678,370 679,370 680,370 681,370 682,370 683,370 684,370 460,371 461,371 462,371 463,371 464,371 679,371 680,371 681,371 682,371 473,372 474,372 680,372 681,372 474,373'}
+   far_fs1e2.film.log: {'px': 31, 'pieces': '10, 17, 1, 3', 'at': '462,369 681,369 682,369 683,369 684,369 686,369 460,370 461,370 462,370 463,370 678,370 679,370 680,370 681,370 682,370 683,370 684,370 460,371 461,371 462,371 463,371 464,371 679,371 680,371 681,371 682,371 473,372 474,372 680,372 681,372 474,373'}
+skin tick 40:
+   far_poseP.film.log: {'shows': 1902, 'before': 0, 'near': 0, 'far': 0, 'backBetween': 0}
+   far_fs1e2.film.log: {'shows': 1902, 'before': 0, 'near': 0, 'far': 0, 'backBetween': 0}
+skin tick 71:
+   far_poseP.film.log: {'shows': 7131, 'before': 71, 'near': 71, 'far': 0, 'backBetween': 31}
+   far_fs1e2.film.log: {'shows': 7131, 'before': 71, 'near': 71, 'far': 0, 'backBetween': 31}
+skin tick 100:
+   far_poseP.film.log: {'shows': 8236, 'before': 78, 'near': 78, 'far': 0, 'backBetween': 35}
+   far_fs1e2.film.log: {'shows': 8236, 'before': 78, 'near': 78, 'far': 0, 'backBetween': 35}
+skin tick 125:
+   far_poseP.film.log: {'shows': 341, 'before': 0, 'near': 0, 'far': 0, 'backBetween': 0}
+   far_fs1e2.film.log: {'shows': 341, 'before': 0, 'near': 0, 'far': 0, 'backBetween': 0}
+marks (film rows):
+   before the skin, tick 40: far_poseP.film.log green; far_fs1e2.film.log green
+   before the skin, tick 71: far_poseP.film.log red; far_fs1e2.film.log red
+   before the skin, tick 100: far_poseP.film.log red; far_fs1e2.film.log red
+   before the skin, tick 125: far_poseP.film.log green; far_fs1e2.film.log green
+   clause (b), tick 40: far_poseP.film.log red; far_fs1e2.film.log red
+   clause (b), tick 71: far_poseP.film.log green; far_fs1e2.film.log green
+   clause (b), tick 100: far_poseP.film.log red; far_fs1e2.film.log red
+   dots and slit, tick 40: far_poseP.film.log green; far_fs1e2.film.log green
+   dots and slit, tick 71: far_poseP.film.log green; far_fs1e2.film.log green
+   dots and slit, tick 100: far_poseP.film.log green; far_fs1e2.film.log green
+   dots and slit, tick 125: far_poseP.film.log red; far_fs1e2.film.log red
+   expected-fail (b) 125, tick 125: far_poseP.film.log green; far_fs1e2.film.log green
+numbers that differ from the first log:
+   none
+assertions, far_poseP.film.log:
+   clause (c), the slit, took pieces of 22 px: expected 22 to be less than or equal to 8
+   clause (b) took pieces of 9 px: expected 9 to be less than or equal to 0
+   clause (b) took pieces of 1, 1 px: expected 2 to be less than or equal to 0
+   the piece before the skin (near, the skin under 50 mm behind, 71 px; far, 50 mm or farther, 0 px, no bar; a skin's back between at 31 of the 71) at 70
+   the piece before the skin (near, the skin under 50 mm behind, 78 px; far, 50 mm or farther, 0 px, no bar; a skin's back between at 35 of the 78) at 70
+assertions, far_fs1e2.film.log:
+   clause (c), the slit, took pieces of 22 px: expected 22 to be less than or equal to 8
+   clause (b) took pieces of 9 px: expected 9 to be less than or equal to 0
+   clause (b) took pieces of 1, 1 px: expected 2 to be less than or equal to 0
+   the piece before the skin (near, the skin under 50 mm behind, 71 px; far, 50 mm or farther, 0 px, no bar; a skin's back between at 31 of the 71) at 70
+   the piece before the skin (near, the skin under 50 mm behind, 78 px; far, 50 mm or farther, 0 px, no bar; a skin's back between at 35 of the 78) at 70
