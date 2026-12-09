@@ -5383,3 +5383,11 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - Mails: (1697) to the lead HIGH; the back reader HIGH (Z102 red by design 2 of 2; Z103 group tests/table.); the third reader low; the first table low.
 - IN77 (n27_insert.keep77), a read only: 782f5094 on its own tree (620 commits under the line by `git rev-list --count 782f5094^..HEAD`; package.json and lock 0 diff lines against the line): tsc, tests/hands. unit, the nights whole. A stop file /tmp/in77_stop ends it between steps if a named link comes.
 - Next mail number (1698). Next insert IN78, step names l_t58_*.
+
+### 2:58 PM MT, Dec 9 (clock read 2:58:04 PM): B5376; the hands' core read half done; Donnie's newer head's waits said
+
+- B5376 (the lead, 2:54 PM): (1) Z101 taken as ONE mend, bar 4 NOT MET rides by name. (2) (1696), (1697) taken; the refusal of b9900872 at 2:21 PM was right; Z102 and Z103 stand on the unread line as measured. (3) c0fc7cda off my list. (4) the hands' 782f5094 is named to me under B794 for the read; "It is laid only as a link of its own inside the hands' chain, in the order he names (his rows first, red by design, then the field, then the commits that set it and read it), and only when he has named that chain to you with tsc and the times of the three, his group and the four nights read. Anything red off the named list: not laid, the row mailed to him and to the lead." (5) the second mouth's fit is named over Donnie's newer head only after that head stands on my line; say what the head waits on, and its hash. (7) Next: 782f5094's read mailed; the tip at the back reader's end.
+- MEASURED on 782f5094 (IN77): tsc exit 0; `npx vitest run --project unit tests/hands.`: 78 files passed, 461 rows, 460 passed, 1 expected, 514.50 s. The nights whole began 2:57:38 PM.
+- Donnie's newer head: 010bfedb68fc9e6fb0690e6cd57d84b8f469d16e on agent/head-donnie-second-pair-on-line-4e2fcf66-NOT-TO-LAY (`git ls-remote`, 1 ref read). Waits on (a) the lead's word naming a read pair (B5313 (2), B5335 (4)); (b) its builder's naming with tsc 0 and the three (B446); (c) the branch says NOT-TO-LAY. Said in (1698).
+- STATED by the holds' builder (2:54 PM): tests/men.pacestep's two Vince rows red on his scratch merge with the same counts; 39 of his 67 other files done, every other green.
+- Next mail number (1699).
