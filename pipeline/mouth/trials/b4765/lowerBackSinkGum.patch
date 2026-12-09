@@ -1,0 +1,32 @@
+--- a/pipeline/mouth/fit_mouth.py
++++ b/pipeline/mouth/fit_mouth.py
+@@ -567,14 +567,28 @@
+         from scipy.sparse.csgraph import connected_components
+         pf = piece["f"].astype(int)
+         nc_, lab_ = connected_components(coo_matrix((np.ones(len(pf) * 3), (np.r_[pf[:, 0], pf[:, 1], pf[:, 2]], np.r_[pf[:, 1], pf[:, 2], pf[:, 0]])), shape=(len(V), len(V))), directed=False)
+-        sunk = {}
++        sunk = {}; mid_ = []
+         for c_ in np.unique(lab_[pp == 2]):
+             m_ = lab_ == c_
+             t_ = float(np.clip((V[m_, 2].mean() - float(lbs["fromZ"])) / (float(lbs["toZ"]) - float(lbs["fromZ"])), 0.0, 1.0)); t_ = t_ * t_ * (3 - 2 * t_)
++            mid_.append((float(V[m_, 0].mean()), float(V[m_, 2].mean()), float(lbs["mm"]) * t_))
+             if t_ > 0:
+                 V[m_, 1] -= float(lbs["mm"]) * t_
+                 sunk[f"x {V[m_, 0].mean():+.1f} z {V[m_, 2].mean():.1f}"] = round(float(lbs["mm"]) * t_, 2)
+         report["lowerBackSink"] = {**lbs, "teethLoweredMm": sunk}
++        # `gumSigmaMm` (B4765 (4), trial VT79; off unless the fit names it, and a fit without it is left byte for byte as it
++        # was): with the teeth sunk whole the lower gum stood where it was, and its rim came level with the sunk teeth's tops
++        # (Vince, VT78: 85 px of gum at the lower row's end in the laugh). Each lower-gum point is lowered by the sinks of
++        # the lower teeth near it, weighted by exp(-(d / sigma)^2) of its distance in x, z to each tooth's middle: the gum
++        # goes down with the teeth it holds. No tooth moves by it.
++        if "gumSigmaMm" in lbs and mid_:
++            g_ = np.nonzero((pp == 4) & (pj > 0.5))[0]; mid_ = np.array(mid_)
++            d2_ = (V[g_, 0][:, None] - mid_[None, :, 0]) ** 2 + (V[g_, 2][:, None] - mid_[None, :, 1]) ** 2
++            d2_ = d2_ - d2_.min(axis=1, keepdims=True)              # the nearest tooth's weight is 1, so a far point is not lost
++            w_ = np.exp(-d2_ / float(lbs["gumSigmaMm"]) ** 2)
++            down_ = (w_ * mid_[None, :, 2]).sum(axis=1) / w_.sum(axis=1)
++            V[g_, 1] -= down_
++            report["lowerBackSink"]["gumLowered"] = {"points": int((down_ > 0).sum()), "of": int(len(g_)), "greatestMm": round(float(down_.max()), 3), "meanMm": round(float(down_.mean()), 3)}
+     V[rides] += lower
+     upper_rows = (pp == 1) | ((pp == 4) & (pj <= 0.5))      # the upper row and its gum: `upperShiftMm`, the piece's own millimetres
+     if "upperShiftMm" in fit:                                # a fit without the knob is left byte for byte as it was

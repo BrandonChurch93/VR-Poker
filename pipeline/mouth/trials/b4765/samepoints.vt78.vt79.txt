@@ -1,0 +1,30 @@
+VT78 against VT79, film: rows 24524 and 24524; keys of the draw ['attrs', 'idx', 'mesh', 'names', 'node', 'prim', 'targetKeys', 'targetNormals', 'targets']
+VT78 against VT79, film: COLOR_0: rows that differ 0, greatest difference 0
+VT78 against VT79, film: NORMAL: rows that differ 116, greatest difference 0.811844; by part {4: 116}
+VT78 against VT79, film: POSITION: rows that differ 153, greatest difference 0.01104; by part {4: 153}
+VT78 against VT79, film: TEXCOORD_0: rows that differ 0, greatest difference 0
+VT78 against VT79, film: _PART: rows that differ 0, greatest difference 0
+VT78 against VT79, film: idx: the same
+VT78 against VT79, film: targetKeys: the same
+VT78 against VT79, film: targetNormals: the same
+VT78 against VT79, film: mesh: the same
+VT78 against VT79, film: prim: the same
+VT78 against VT79, film: node: the same
+VT78 against VT79, film: shapes 68; shapes whose place deltas differ 18 ['jawOpen', 'mouthSmileLeft', 'mouthSmileRight', 'mouthDimpleLeft', 'viseme_PP', 'viseme_FF'], greatest difference 0.00304977 m
+VT78 against VT79, film: normals turned on part 4: 116 of 324 rows, greatest turn 54.1 degrees, median 1.2
+VT78 against VT79, rough: rows 6240 and 6240; keys of the draw ['attrs', 'idx', 'mesh', 'names', 'node', 'prim', 'targetKeys', 'targetNormals', 'targets']
+VT78 against VT79, rough: COLOR_0: rows that differ 0, greatest difference 0
+VT78 against VT79, rough: NORMAL: rows that differ 44, greatest difference 0.642477; by part {4: 44}
+VT78 against VT79, rough: POSITION: rows that differ 45, greatest difference 0.01104; by part {4: 45}
+VT78 against VT79, rough: TANGENT: rows that differ 44, greatest difference 0.47142; by part {4: 44}
+VT78 against VT79, rough: TEXCOORD_0: rows that differ 0, greatest difference 0
+VT78 against VT79, rough: TEXCOORD_1: rows that differ 0, greatest difference 0
+VT78 against VT79, rough: _PART: rows that differ 0, greatest difference 0
+VT78 against VT79, rough: idx: the same
+VT78 against VT79, rough: targetKeys: the same
+VT78 against VT79, rough: targetNormals: the same
+VT78 against VT79, rough: mesh: the same
+VT78 against VT79, rough: prim: the same
+VT78 against VT79, rough: node: the same
+VT78 against VT79, rough: shapes 68; shapes whose place deltas differ 15 ['jawOpen', 'viseme_PP', 'viseme_FF', 'viseme_TH', 'viseme_DD', 'viseme_kk'], greatest difference 0.00222495 m
+VT78 against VT79, rough: normals turned on part 4: 44 of 104 rows, greatest turn 40.3 degrees, median 4.1
