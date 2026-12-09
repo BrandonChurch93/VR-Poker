@@ -218,6 +218,11 @@ const TEETH_OVER_LIP_BASE_PAGE_WEIGHTS = 1.132;
  *  in the file as never seen red, and is not counted as a row seen failing"). Its first reads, all on 93f81f2d5 (dc3a685a3 with the line's tip
  *  0c9c5c51d), Dec 9: fs1 0.952 (167.0 over 175.4, 12:36 AM MT), fs3 1.001 (175.7 over 175.4, 12:42 AM), the tree's own 1.015 (178.1 over 175.4,
  *  12:52 AM): each within 0.05 of 0.986. No head has been read failing it; it is not a row of rule 6 for any mend.
+ *  SEEN RED ONCE, ON A SCRATCH COPY (B4866 (3), the lead: "see it red once on a scratch copy before any gate"; B4896 (2): "Write in the row's
+ *  head that fs1hb stands 0.002 from the bar; the bar is not moved"). On d4ab7eb66 (e34b91756 with the line's tip 0c9c5c51d), Dec 9: a scratch
+ *  copy of fs1hb whose teeth_upper COLOR_0 is times 0.85 on all 804 points (sha256 0e97216a, in no commit, never a kind) reads 0.884 (157.4 over
+ *  178) and fails, 3:42 AM MT; fs1 (c2ba657f) 0.952 passes, 3:18 AM; fs1hb (5aea7f83) 0.938 passes, 3:04 AM. The row passes from 0.936 to
+ *  1.036, so fs1hb STANDS 0.002 FROM THE BAR. The bar is not moved. No kind of the tree has been read failing it.
  *  ROW (b) is the head's (B4788 (4): "it goes to Donnie's head by name; you change nothing for it"): red at 1.114 on all three reads above. */
 const TEETH_OVER_LIPTOP_COPY = 0.986;
 const TEETH_OVER_LIPTOP_WITHIN = 0.05;
