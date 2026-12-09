@@ -1,0 +1,121 @@
+// zz_wayheap: ON HOW MANY TICKS A STACK DRAWN ON ITS WAY LIES IN A POT STACK AT REST (the default of my 1:28 PM mail on the
+// lead's B5296 (2), way F (a)). A probe: untracked, never committed, taken out again. Nothing is asserted but that the nights
+// were played. The WORLD alone (no drawing): night.first played to its end by the made-up player on seeds 2 and 1987, the
+// sound's list read first as the page reads it. On every tick, for every stack: where the table's own reader says it is
+// DRAWN (src/scenes/table/onmove.ts, drawnOnMove(world, t, world.tick): place and turn; null = drawn where the world has it).
+//   ON ITS WAY: a stack not hidden, not held by the player, that is drawn 0.005 mm or more from where the world has it, or
+//               that the world itself still moves (data.path true or where not "table").
+//   AT REST:    a pot stack (data.spot "pot") the world holds at rest and that is drawn where the world has it.
+// A pair lies in one another when the two boxes (134 x 6 x 63 mm, each at its drawn place and turn) cross; how far = the
+// least push that parts them (over the 15 axes of two boxes).
+import { describe, expect, it } from "vitest";
+import * as THREE from "three";
+import { startNight } from "../src/capture/worldtake";
+import type { Thing, World } from "../src/core/world";
+import { readTheList } from "../src/sound/testing/listread";
+import { drawnOnMove } from "../src/scenes/table/onmove";
+
+const SEEDS = (process.env.ZZ_SEEDS ?? "2,1987").split(",").map(Number);
+const SIZE = [0.134, 0.006, 0.063] as const;
+const BAR = Number(process.env.ZZ_BAR_MM ?? "0.5") / 1000;
+type Box = { id: string; p: THREE.Vector3; ax: THREE.Vector3[] };
+const boxOf = (id: string, p: readonly number[], q: readonly number[]): Box => {
+  const Q = new THREE.Quaternion(q[0], q[1], q[2], q[3]).normalize();
+  return { id, p: new THREE.Vector3(p[0], p[1], p[2]), ax: [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1)].map((v) => v.applyQuaternion(Q)) };
+};
+const depth = (a: Box, b: Box): number => {
+  const d = b.p.clone().sub(a.p);
+  if (d.length() > 0.16) return 0;
+  let best = Infinity;
+  const axes = [...a.ax, ...b.ax];
+  for (const u of a.ax) for (const v of b.ax) axes.push(u.clone().cross(v));
+  for (const raw of axes) {
+    const n = raw.length();
+    if (n < 1e-9) continue;
+    const ax = raw.clone().multiplyScalar(1 / n);
+    let ra = 0, rb = 0;
+    for (let i = 0; i < 3; i++) { ra += (SIZE[i]! / 2) * Math.abs(a.ax[i]!.dot(ax)); rb += (SIZE[i]! / 2) * Math.abs(b.ax[i]!.dot(ax)); }
+    const o = ra + rb - Math.abs(d.dot(ax));
+    if (o <= 0) return 0;
+    if (o < best) best = o;
+  }
+  return best;
+};
+const mm = (v: number) => (v * 1000).toFixed(2);
+
+describe("zz_wayheap", () => {
+  for (const seed of SEEDS) {
+    it(`seed ${seed}: stacks drawn on their way against the pot's stacks at rest`, async () => {
+      await readTheList();
+      const n = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+      const world: World = n.engine.world;
+      const say = (s: string) => console.info(`WAYHEAP seed ${seed}: ${s}`);
+      let ticks = 0, ticksWay = 0, ticksPotRest = 0, ticksIn = 0, ticksInBar = 0, ticksWayWay = 0, nullWay = 0, drawnWay = 0;
+      // a move = one stack on one stamp (id, mvSeat, mvKind, mvFirst); with no stamp, one run of ticks on its way
+      const runs = new Map<string, { from: number; last: number }>();
+      const moves = new Map<string, { kind: string; seat: string; first: number; last: number; ticks: number; inTicks: number; deepest: number; deepTick: number; other: string; farthest: number; tilt: number }>();
+      let deepest = { d: 0, tick: 0, a: "", b: "" };
+      let first: string[] = [];
+      for (let i = 0; i < 400000 && !world.game.over; i++) {
+        n.engine.step(1);
+        ticks += 1;
+        const list = world.things.list as Thing[];
+        const way: { box: Box; t: Thing; apart: number; tilt: number }[] = [];
+        const rest: Box[] = [];
+        for (const t of list) {
+          if (t.kind !== "stack" || !t.data) continue;
+          const d = drawnOnMove(world, t, world.tick);
+          if (d?.hidden) continue;
+          const p = d ? d.p : t.p, q = d ? d.q : t.q;
+          const apart = Math.hypot(p[0] - t.p[0], p[1] - t.p[1], p[2] - t.p[2]);
+          const worldMoves = t.data.path === true || t.where !== "table";
+          const held = t.heldBy !== null;
+          if (apart >= 0.000005 || worldMoves) {
+            if (held && !d) continue;
+            const b = boxOf(t.id, p, q);
+            way.push({ box: b, t, apart, tilt: (Math.acos(Math.min(1, Math.abs(b.ax[1]!.y))) * 180) / Math.PI });
+            if (d) drawnWay += 1; else nullWay += 1;
+          } else if (t.data.spot === "pot" && !held) rest.push(boxOf(t.id, p, q));
+        }
+        if (rest.length) ticksPotRest += 1;
+        if (!way.length) continue;
+        ticksWay += 1;
+        let inNow = 0, inBar = 0;
+        for (const w of way) {
+          // THE KEY MENDED (the first builder's 2:12 PM cast): a move is one stack on one stamp, by the stamp's own
+          // tick `mvFirst` (mvSince is written after the stamp and split a move in two). A stack with no stamp is
+          // counted by runs: a new run when it was not on its way the tick before.
+          const stamped = typeof w.t.data.mvFirst === "number";
+          const ran = runs.get(w.t.id);
+          const runFrom = ran && ran.last === world.tick - 1 ? ran.from : world.tick;
+          runs.set(w.t.id, { from: runFrom, last: world.tick });
+          const key = stamped ? `${w.t.id}|${String(w.t.data.mvSeat)}|${String(w.t.data.mvKind)}|${String(w.t.data.mvFirst)}` : `${w.t.id}|none|no stamp|run from ${runFrom}`;
+          let m = moves.get(key);
+          if (!m) { m = { kind: stamped ? String(w.t.data.mvKind) : "no stamp", seat: String(w.t.data.mvSeat ?? w.t.owner), first: world.tick, last: world.tick, ticks: 0, inTicks: 0, deepest: 0, deepTick: 0, other: "", farthest: 0, tilt: 0 }; moves.set(key, m); }
+          m.last = world.tick; m.ticks += 1; m.farthest = Math.max(m.farthest, w.apart); m.tilt = Math.max(m.tilt, w.tilt);
+          let dNow = 0, other = "";
+          for (const r of rest) { const o = depth(w.box, r); if (o > dNow) { dNow = o; other = r.id; } }
+          if (dNow > 0.000001) { inNow += 1; if (dNow >= BAR) { inBar += 1; m.inTicks += 1; } if (dNow > m.deepest) { m.deepest = dNow; m.deepTick = world.tick; m.other = other; } if (dNow > deepest.d) deepest = { d: dNow, tick: world.tick, a: w.t.id, b: other }; }
+        }
+        if (inNow) ticksIn += 1;
+        if (inBar) { ticksInBar += 1; if (first.length < 12) first.push(String(world.tick)); }
+        let ww = false;
+        for (let a = 0; a < way.length && !ww; a++) for (let b = a + 1; b < way.length; b++) if (depth(way[a]!.box, way[b]!.box) >= BAR) { ww = true; break; }
+        if (ww) ticksWayWay += 1;
+        if (seed === 2 && (world.tick === 13710 || world.tick === Number(process.env.ZZ_SHOW ?? "-1"))) say(`AT TICK ${world.tick}: on their way ${way.map((w) => `${w.t.id} drawn (${mm(w.box.p.x)}, ${mm(w.box.p.y)}, ${mm(w.box.p.z)}) mm, ${mm(w.apart)} mm from the world's place, tilted ${w.tilt.toFixed(2)} degrees from level, mvKind ${String(w.t.data.mvKind)} of ${String(w.t.data.mvSeat)} mvSince ${String(w.t.data.mvSince)}`).join("; ") || "none"}; pot stacks at rest ${rest.length}`);
+      }
+      expect(ticks).toBeGreaterThan(1000);
+      const all = [...moves.values()];
+      const byKind = new Map<string, { n: number; inN: number; deepest: number; ticks: number; inTicks: number }>();
+      for (const m of all) { const k = byKind.get(m.kind) ?? { n: 0, inN: 0, deepest: 0, ticks: 0, inTicks: 0 }; k.n += 1; k.ticks += m.ticks; k.inTicks += m.inTicks; if (m.deepest >= BAR) k.inN += 1; k.deepest = Math.max(k.deepest, m.deepest); byKind.set(m.kind, k); }
+      say(`END ${ticks} ticks (last world.tick ${world.tick}). Ticks with a pot stack at rest ${ticksPotRest}; ticks with a stack on its way ${ticksWay} (stack-ticks: ${drawnWay} drawn by drawnOnMove, ${nullWay} on the world's own way with drawnOnMove null)`);
+      say(`TICKS on which a stack on its way lies in a pot stack at rest: by more than 0.001 mm ${ticksIn}; by ${mm(BAR)} mm or more ${ticksInBar} (the first: ${first.join(", ")}); ticks on which two stacks on their way lie in one another by ${mm(BAR)} mm or more ${ticksWayWay}`);
+      say(`THE DEEPEST: ${mm(deepest.d)} mm at tick ${deepest.tick}, ${deepest.a} on its way in ${deepest.b} at rest`);
+      say(`MOVES (one stack on one stamp by the stamp's own tick mvFirst; with no stamp one run of ticks): ${all.length}; of them in a pot stack at rest by ${mm(BAR)} mm or more on some tick: ${all.filter((m) => m.deepest >= BAR).length}; by 3.00 mm or more: ${all.filter((m) => m.deepest >= 0.003).length}; by 6.00 mm (a whole stack's height) or more: ${all.filter((m) => m.deepest >= 0.006 - 1e-9).length}; the most a stack on its way is tilted from level ${Math.max(0, ...all.map((m) => m.tilt)).toFixed(2)} degrees`);
+      say(`BY KIND OF MOVE (kind: moves, of them in a pot stack at rest by ${mm(BAR)} mm or more, the deepest, stack-ticks on the way, stack-ticks in one): ${[...byKind.entries()].sort().map(([k, v]) => `${k}: ${v.n}, ${v.inN}, ${mm(v.deepest)} mm, ${v.ticks}, ${v.inTicks}`).join(" | ")}`);
+      say(`BY SEAT (seat: moves, of them in one by ${mm(BAR)} mm or more): ${["Sal", "Vince", "Donnie", "You"].map((s) => `${s}: ${all.filter((m) => m.seat === s).length}, ${all.filter((m) => m.seat === s && m.deepest >= BAR).length}`).join(" | ")}`);
+      const worst = all.map((m, i) => ({ m, key: [...moves.keys()][i]! })).sort((a, b) => b.m.deepest - a.m.deepest).slice(0, 8);
+      say(`THE EIGHT DEEPEST MOVES: ${worst.map(({ m, key }) => `${key.split("|")[0]} ${m.kind} of ${m.seat}  stamped at ${key.split("|")[3]}: ${mm(m.deepest)} mm in ${m.other} at tick ${m.deepTick}, in one on ${m.inTicks} of its ${m.ticks} ticks on the way`).join(" | ")}`);
+    }, 900000);
+  }
+});
