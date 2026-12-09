@@ -93,3 +93,68 @@ rest. The other hand stays at rest unless the lead rules form (b) of (C6).
 - (C5), a find passed to the shop by the lead: MEASURED on the red test, the camera held up before the chest stands
   0.830 to 0.885 m from Donnie's drawn head, 0.979 to 1.037 m from Vince's, 1.060 to 1.075 m from Sal's, against the
   shop's 0.4 m.
+
+## Way (b), ruling B5342: the hand turns the held camera in the grip (bars as words, before any build)
+
+Why: MEASURED by sums (seed 1987, night.later, pipeline/look/bench/hands_tools/camera_script/probe6.mts, probe7.mts):
+the camera as bought stands unturned with its lens toward the player; a thing that is not flat and not wrapped keeps
+in the hand the turn it had when taken (src/hands/system.ts: `turn = ... : from.q`), so the lens of a taken camera
+lies along the forearm (in the right hand 0.013, 0.149, 0.989; in the left 0.470, 0.132, 0.873). Places where the
+print falls on clear felt on the player's side with the lens on Donnie: 44; of them inside the arm's bars (reach
+0.54 m at most, the wrist's bend 75 degrees at most): right 0, left 0.
+
+The same sums with the camera turned in the hand about its own up (of the 44 places, those inside both arm's bars;
+the wrist's bend over them; the least reach):
+
+| the turn | right hand | left hand |
+| --- | --- | --- |
+| none (today) | 0 | 0 |
+| a quarter, +90 degrees | 44; 10.9 to 47.9 degrees; 0.471 m | 20; 16.9 to 36.0 degrees; 0.476 m |
+| a quarter the other way, -90 | 0 | 0 |
+| a half, 180 | 24; 49.7 to 65.1; 0.503 m | 4; 71.3 to 74.0; 0.531 m |
+| to the named way (the lens along the hand's own +x) | 44; 10.9 to 47.9; 0.471 m (a turn of 90.0 degrees) | 20; 43.7 to 56.8; 0.496 m (a turn of 62.7 degrees) |
+
+The hand stays the right (B5312 (3)): the right holds in 44 of 44, the left in 20 of 44.
+
+- (C12) The turn. As the fingers settle (with the grip's own blend, the same smooth step that moves the thing into
+  the grip's place) a held camera turns in the hand about its own up alone, to the named way: its lens' part across
+  its up lies along the hand's own +x. From the stand as bought that is a quarter (MEASURED by sums 90.0 degrees in
+  the right hand). At the blend's end: the lens within 1 degree of the named way; the camera's up in the hand as it
+  was taken within 0.1 degree; the camera's middle in the hand where the grip puts it today, to 0.1 mm; on no tick
+  does the camera turn faster in the hand than the blend's own step gives.
+  MY READING, said in one line to the lead: "a quarter about its own up" is written as "to the named way", which IS a
+  quarter from the stand as bought, because a camera set down after the turn stands a quarter turned (B2910 (4): no
+  change to the let-go), and a fixed quarter laid on at the next take would put its lens a half turn off.
+- (C13) With it, (C4) and (C6) read together inside the arm's bars as they stand: the wrist's bend 75 degrees at the
+  most on every tick of the script (B904, tests/hands.arm.test.ts), the wrist 0.54 m at the most from the shoulder
+  (REACH.stretchM). Neither number is moved.
+- (C14) The null row: every other thing's hold the same. hand.whole and night.later, seeds 1987, 2, 5 and 9: the
+  hands' hash and the things' hash the same in 8 of 8, line_ticks the same in 4 of 4; the hands' group the same line
+  for line but for the rows that take a camera, each of which is named with its numbers before and after.
+- (C15) Scripted hands alone. A mouse's, a controller's and a tracked hand's hold of the camera reads the same to the
+  last number before and after: one row each, red or green as today, seen before the build.
+- (C16) Seen failing first: (C12)'s row and (C13)'s row are red on the commit before the build.
+- (C7), second half, stays NOT MET by name (find 7): MEASURED after the build, the five tips' middles against the
+  camera's box as turned (the box is 120 by 95 by 134 mm; the turn lays its 134 mm where its 120 mm lay).
+
+What the three other sources do with a held camera today (read, not run):
+- A mouse's hand NAMES its hold (src/hands/sources/mouse.ts line 1807, `holds: h.holds`), as the scripted hand does;
+  the system puts the camera in the fist's grip with the turn it had when taken, and the mouse's four wrist turns
+  (down, you, men, up) then turn wrist and camera together.
+- A controller's hand leaves `holds` out (controllers.ts, lines 2 and 3); the system takes the camera when the fingers
+  close on it, into the same grip with the turn it had; the wrist is the player's own.
+- A tracked hand: the same code path as the controller's by reading (tracked.ts line 3); what a real tracked hand
+  does with it is UNKNOWN (no headset run).
+
+A FIND for (C15), said before the build: the hands' system cannot tell a scripted hand's hold from a mouse's. Both
+name the thing in `HandInput.holds`; `HandInput` (src/core/world.ts, read only for the hands, B794) carries no word
+of which source speaks, and the system is made in src/core/systems.ts with no option. So a turn laid in
+src/hands/system.ts on "a camera whose hold the source names" turns a mouse's camera too. The same holds for the one
+line of a306e2a7 (its gate is "a fist's grip and a hold the source names"): MEASURED null on the group, by reading a
+mouse's pinch on a held fist is the script's own 0, what a mouse does with it on a live page UNKNOWN.
+Ways to keep it to scripted hands alone:
+  (i) one more field left out by every other source in `HandInput` (src/core/world.ts: not the hands' file);
+  (ii) the turn laid on every hold the source names, the mouse's with it, with the mouse's rows read before and after;
+  (iii) the turn asked by the pose alone, no word of the source: the camera turns in the grip only while the hand
+       that holds it stands in the script's own camera pose (the wrist within a named angle of it), which no other
+       source's hand takes by its own lines; a second gate of the same kind as a306e2a7's.
