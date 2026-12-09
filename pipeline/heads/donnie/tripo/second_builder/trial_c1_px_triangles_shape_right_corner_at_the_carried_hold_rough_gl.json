@@ -1,0 +1,301 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/line_px_triangles_shape.py",
+ "toolSha256": "4888db795b01bdfff5ae2f02bb9f016015e69692c9e67adbc7670d808b5576f1",
+ "how": "--trace is trace_box.py's trace of a still; --fold is corner_fold_at_the_hold.py's reading on that trace (its linePx.rows name\nthe line's px); --glb the head file the trace names (sha256 checked). FOR EACH triangle of the head draw that the trace names as\ndrawn at a line px (its three points as the trace names them): the line px drawn from it; its area in mm2 at rest; its three\nedges in mm; its WIDTH in mm (twice the area over the longest edge: the height on the longest edge); for each of its three\npoints the angle in deg between the point's NORMAL in the file and the triangle's flat normal at rest; the greatest angle\nbetween two of its points' normals. SAID IN ALL: the line px; how many are drawn from a triangle narrower than --thin-mm; how\nmany from a triangle with a point's normal over 30 and over 60 deg from its flat; how many from a triangle that is both\nnarrower than --thin-mm and has a normal over 30 deg off; and the same counts over ALL the skin triangles the trace names in\nits box (px drawn from the head's draw), for the comparison. numpy, glbio.py (one folder up).",
+ "says": "trial c1's fitted rough at the carried hold (k60, gl, 26.3), picture-right corner: the shape of the triangles the line px are drawn from",
+ "still": {
+  "file": "c1F.rough.hold.png",
+  "sha256": "c05be43f98d9192c2d046047d3463eea46eaa49fa204d398ce190062d45c9058"
+ },
+ "head": {
+  "file": "c1.n.rough.glb",
+  "sha256": "238903c0eddfbeb0e00e336a1674561a3e5c5fb1803263fdf9afb76f16702e16",
+  "tier": "rough"
+ },
+ "thinMm": 1.0,
+ "linePx": {
+  "px": 18,
+  "fromATriangleNarrowerThanThinMm": 4,
+  "fromATriangleWithANormalOver30FromItsFlat": 4,
+  "over60": 0,
+  "narrowAndOver30": 1
+ },
+ "allSkinPxOfTheTracesBox": {
+  "px": 1124,
+  "fromATriangleNarrowerThanThinMm": 152,
+  "fromATriangleWithANormalOver30FromItsFlat": 302,
+  "over60": 10,
+  "narrowAndOver30": 106
+ },
+ "skinTrianglesInTheTracesBox": 67,
+ "trianglesOfTheLinePx": [
+  {
+   "triangleRow": 1107,
+   "points": [
+    6459,
+    515,
+    6360
+   ],
+   "linePx": 3,
+   "areaMm2": 3.57,
+   "edgesMm": [
+    1.0,
+    7.14,
+    7.12
+   ],
+   "widthMm": 1.0,
+   "pointsNormalFromItsFlatDeg": [
+    4.2,
+    42.0,
+    47.7
+   ],
+   "greatestBetweenTwoPointsNormalsDeg": 89.6
+  },
+  {
+   "triangleRow": 3959,
+   "points": [
+    6348,
+    2860,
+    6341
+   ],
+   "linePx": 3,
+   "areaMm2": 5.79,
+   "edgesMm": [
+    8.19,
+    9.12,
+    1.63
+   ],
+   "widthMm": 1.27,
+   "pointsNormalFromItsFlatDeg": [
+    14.2,
+    4.7,
+    12.3
+   ],
+   "greatestBetweenTwoPointsNormalsDeg": 9.6
+  },
+  {
+   "triangleRow": 6471,
+   "points": [
+    348,
+    413,
+    378
+   ],
+   "linePx": 2,
+   "areaMm2": 8.4,
+   "edgesMm": [
+    4.46,
+    6.31,
+    3.81
+   ],
+   "widthMm": 2.67,
+   "pointsNormalFromItsFlatDeg": [
+    4.8,
+    14.9,
+    4.2
+   ],
+   "greatestBetweenTwoPointsNormalsDeg": 17.2
+  },
+  {
+   "triangleRow": 3970,
+   "points": [
+    438,
+    6360,
+    6342
+   ],
+   "linePx": 2,
+   "areaMm2": 0.67,
+   "edgesMm": [
+    7.08,
+    2.04,
+    9.12
+   ],
+   "widthMm": 0.15,
+   "pointsNormalFromItsFlatDeg": [
+    10.1,
+    14.7,
+    17.1
+   ],
+   "greatestBetweenTwoPointsNormalsDeg": 8.0
+  },
+  {
+   "triangleRow": 3884,
+   "points": [
+    642,
+    595,
+    690
+   ],
+   "linePx": 1,
+   "areaMm2": 11.6,
+   "edgesMm": [
+    10.97,
+    11.67,
+    2.18
+   ],
+   "widthMm": 1.99,
+   "pointsNormalFromItsFlatDeg": [
+    15.7,
+    10.7,
+    2.4
+   ],
+   "greatestBetweenTwoPointsNormalsDeg": 13.4
+  },
+  {
+   "triangleRow": 1186,
+   "points": [
+    596,
+    690,
+    595
+   ],
+   "linePx": 1,
+   "areaMm2": 6.07,
+   "edgesMm": [
+    10.78,
+    11.67,
+    1.4
+   ],
+   "widthMm": 1.04,
+   "pointsNormalFromItsFlatDeg": [
+    6.3,
+    1.3,
+    9.4
+   ],
+   "greatestBetweenTwoPointsNormalsDeg": 13.5
+  },
+  {
+   "triangleRow": 6467,
+   "points": [
+    513,
+    596,
+    595
+   ],
+   "linePx": 1,
+   "areaMm2": 2.76,
+   "edgesMm": [
+    7.92,
+    1.4,
+    6.75
+   ],
+   "widthMm": 0.7,
+   "pointsNormalFromItsFlatDeg": [
+    9.4,
+    16.0,
+    6.5
+   ],
+   "greatestBetweenTwoPointsNormalsDeg": 17.7
+  },
+  {
+   "triangleRow": 4032,
+   "points": [
+    513,
+    595,
+    553
+   ],
+   "linePx": 1,
+   "areaMm2": 6.17,
+   "edgesMm": [
+    6.75,
+    4.54,
+    3.17
+   ],
+   "widthMm": 1.83,
+   "pointsNormalFromItsFlatDeg": [
+    29.5,
+    21.4,
+    9.5
+   ],
+   "greatestBetweenTwoPointsNormalsDeg": 21.3
+  },
+  {
+   "triangleRow": 2920,
+   "points": [
+    6362,
+    2868,
+    2869
+   ],
+   "linePx": 1,
+   "areaMm2": 1.07,
+   "edgesMm": [
+    7.17,
+    3.14,
+    4.06
+   ],
+   "widthMm": 0.3,
+   "pointsNormalFromItsFlatDeg": [
+    51.6,
+    4.7,
+    28.8
+   ],
+   "greatestBetweenTwoPointsNormalsDeg": 80.0
+  },
+  {
+   "triangleRow": 3963,
+   "points": [
+    6441,
+    438,
+    378
+   ],
+   "linePx": 1,
+   "areaMm2": 1.46,
+   "edgesMm": [
+    1.02,
+    2.92,
+    2.89
+   ],
+   "widthMm": 1.0,
+   "pointsNormalFromItsFlatDeg": [
+    10.9,
+    21.6,
+    1.4
+   ],
+   "greatestBetweenTwoPointsNormalsDeg": 31.2
+  },
+  {
+   "triangleRow": 3955,
+   "points": [
+    6351,
+    438,
+    6347
+   ],
+   "linePx": 1,
+   "areaMm2": 5.57,
+   "edgesMm": [
+    7.78,
+    8.19,
+    1.46
+   ],
+   "widthMm": 1.36,
+   "pointsNormalFromItsFlatDeg": [
+    10.8,
+    11.1,
+    4.1
+   ],
+   "greatestBetweenTwoPointsNormalsDeg": 9.6
+  },
+  {
+   "triangleRow": 2929,
+   "points": [
+    376,
+    347,
+    316
+   ],
+   "linePx": 1,
+   "areaMm2": 21.01,
+   "edgesMm": [
+    6.04,
+    7.93,
+    7.31
+   ],
+   "widthMm": 5.3,
+   "pointsNormalFromItsFlatDeg": [
+    9.3,
+    19.3,
+    11.0
+   ],
+   "greatestBetweenTwoPointsNormalsDeg": 28.5
+  }
+ ],
+ "checkout": {
+  "commit": "032b36e236207ade9feb7f3b6a796545dd5663d6",
+  "filesThatDifferFromTheCommit": 0
+ }
+}
