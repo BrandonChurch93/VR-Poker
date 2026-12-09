@@ -1,0 +1,38 @@
+man Vince seed 1987 tier film eye [-0.0002, 1.1993, 0.9001] aim [-0.8392, 1.1065, 0.009] fov 40 window px [95, 435, 160, 500] rays a px 3 by 3
+his skinned meshes drawn: vince_belt (vince_leather_belt, side 2, 320 tri); vince_body (vince.built.clay, side 0, 4144 tri); vince_buckle (vince_metal_buckle, side 2, 80 tri); vince_buttons (vince_button, side 2, 336 tri); vince_jacket (vince.built.leather, side 0, 10788 tri); vince_shoes (vince_leather_shoe, side 2, 1320 tri); vince_trousers (vince_cloth_trousers, side 2, 2400 tri); vince_turtleneck (vince.built.knit, side 0, 5240 tri)
+tick	action	openings	area_px	wide_mm	high_mm	his_depth_m	px_touched	px_light_in_still	about (mesh / bone that weighs most / face: cells of the rim)
+19695	idle	1	10.9	5.4	7.9	1.097	17	10	vince_jacket / spine_2 / front: 17; vince_jacket / upper_arm_R / front: 16; vince_jacket / forearm_R / front: 11
+19696	laugh	1	11.4	5.4	7.9	1.097	18	10	vince_jacket / upper_arm_R / front: 17; vince_jacket / spine_2 / front: 17; vince_jacket / forearm_R / front: 11
+19700	laugh	1	14.7	6.4	9.4	1.098	21	13	vince_jacket / upper_arm_R / front: 20; vince_jacket / spine_2 / front: 19; vince_jacket / forearm_R / front: 13
+19703	laugh	1	14.7	6.4	9.4	1.098	21	13	vince_jacket / upper_arm_R / front: 20; vince_jacket / spine_2 / front: 19; vince_jacket / forearm_R / front: 13
+19704	laugh	1	14.9	6.4	9.4	1.099	22	15	vince_jacket / upper_arm_R / front: 20; vince_jacket / spine_2 / front: 19; vince_jacket / forearm_R / front: 13
+19708	laugh	1	16.8	6.9	9.9	1.099	25	16	vince_jacket / upper_arm_R / front: 21; vince_jacket / spine_2 / front: 20; vince_jacket / forearm_R / front: 14
+19712	laugh	1	14.3	6.4	9.4	1.098	21	13	vince_jacket / upper_arm_R / front: 20; vince_jacket / spine_2 / front: 19; vince_jacket / forearm_R / front: 13
+19716	laugh	1	12.3	5.4	8.9	1.098	21	12	vince_jacket / spine_2 / front: 18; vince_jacket / upper_arm_R / front: 18; vince_jacket / forearm_R / front: 11
+19720	laugh	1	14.0	6.4	9.4	1.098	23	11	vince_jacket / upper_arm_R / front: 20; vince_jacket / spine_2 / front: 19; vince_jacket / forearm_R / front: 13
+19724	laugh	1	12.8	5.9	8.9	1.098	22	11	vince_jacket / upper_arm_R / front: 19; vince_jacket / spine_2 / front: 18; vince_jacket / forearm_R / front: 12
+19728	laugh	1	12.4	5.9	8.4	1.098	21	11	vince_jacket / spine_2 / front: 18; vince_jacket / upper_arm_R / front: 18; vince_jacket / forearm_R / front: 12
+19732	laugh	1	13.2	5.9	8.9	1.098	22	11	vince_jacket / spine_2 / front: 19; vince_jacket / upper_arm_R / front: 19; vince_jacket / forearm_R / front: 12
+19736	laugh	1	13.2	5.9	8.9	1.098	22	12	vince_jacket / spine_2 / front: 19; vince_jacket / upper_arm_R / front: 19; vince_jacket / forearm_R / front: 12
+19740	laugh	1	11.7	5.4	8.4	1.097	20	9	vince_jacket / spine_2 / front: 17; vince_jacket / upper_arm_R / front: 17; vince_jacket / forearm_R / front: 11
+19744	laugh	1	11.7	5.4	8.4	1.097	21	9	vince_jacket / spine_2 / front: 18; vince_jacket / upper_arm_R / front: 18; vince_jacket / forearm_R / front: 11
+19748	laugh	1	12.3	5.9	8.9	1.098	22	9	vince_jacket / upper_arm_R / front: 19; vince_jacket / spine_2 / front: 18; vince_jacket / forearm_R / front: 12
+19752	laugh	1	13.1	5.9	9.4	1.098	22	11	vince_jacket / spine_2 / front: 19; vince_jacket / upper_arm_R / front: 19; vince_jacket / forearm_R / front: 12
+19756	laugh	1	13.1	5.9	8.9	1.098	18	12	vince_jacket / spine_2 / front: 19; vince_jacket / upper_arm_R / front: 18; vince_jacket / forearm_R / front: 12
+19760	laugh	1	13.8	5.9	8.9	1.098	19	13	vince_jacket / spine_2 / front: 19; vince_jacket / upper_arm_R / front: 18; vince_jacket / forearm_R / front: 12
+19764	laugh	1	13.4	6.4	8.9	1.098	21	15	vince_jacket / upper_arm_R / front: 19; vince_jacket / spine_2 / front: 18; vince_jacket / forearm_R / front: 13
+19768	laugh	1	13.2	5.9	8.9	1.098	21	14	vince_jacket / spine_2 / front: 18; vince_jacket / upper_arm_R / front: 18; vince_jacket / forearm_R / front: 13
+19772	laugh	1	12.6	5.9	8.4	1.097	20	11	vince_jacket / upper_arm_R / front: 18; vince_jacket / spine_2 / front: 17; vince_jacket / forearm_R / front: 12
+19776	laugh	1	11.4	5.4	7.9	1.098	17	11	vince_jacket / spine_2 / front: 17; vince_jacket / upper_arm_R / front: 17; vince_jacket / forearm_R / front: 11
+19780	laugh	1	11.2	5.4	7.9	1.097	16	10	vince_jacket / spine_2 / front: 16; vince_jacket / upper_arm_R / front: 16; vince_jacket / forearm_R / front: 12
+19784	laugh	1	9.8	5.4	7.4	1.097	16	10	vince_jacket / upper_arm_R / front: 16; vince_jacket / spine_2 / front: 15; vince_jacket / forearm_R / front: 11
+19788	laugh	1	8.7	4.9	6.9	1.097	16	8	vince_jacket / spine_2 / front: 15; vince_jacket / upper_arm_R / front: 15; vince_jacket / forearm_R / front: 10
+19792	laugh	1	8.6	4.4	7.4	1.097	15	7	vince_jacket / spine_2 / front: 15; vince_jacket / upper_arm_R / front: 15; vince_jacket / forearm_R / front: 10
+19796	laugh	1	8.7	4.9	7.4	1.096	13	7	vince_jacket / upper_arm_R / front: 16; vince_jacket / spine_2 / front: 15; vince_jacket / forearm_R / front: 10
+19800	laugh	1	8.8	4.9	7.4	1.096	15	7	vince_jacket / upper_arm_R / front: 16; vince_jacket / spine_2 / front: 15; vince_jacket / forearm_R / front: 10
+19804	laugh	1	8.6	4.9	6.9	1.096	16	5	vince_jacket / spine_2 / front: 15; vince_jacket / upper_arm_R / front: 14; vince_jacket / forearm_R / front: 10
+19808	idle	1	8.1	4.9	6.4	1.096	13	7	vince_jacket / upper_arm_R / front: 14; vince_jacket / spine_2 / front: 14; vince_jacket / forearm_R / front: 10
+19812	idle	1	7.4	4.4	6.4	1.096	13	6	vince_jacket / upper_arm_R / front: 14; vince_jacket / spine_2 / front: 13; vince_jacket / forearm_R / front: 9
+rim cells over all ticks: vince_jacket / upper_arm_R / front: 564; vince_jacket / spine_2 / front: 554; vince_jacket / forearm_R / front: 371
+ticks read 32 with an opening 32 ; wide mm 4.4 to 6.9; high mm 6.4 to 9.9; area px 7.4 to 16.8
+backCells (rays that cross him from behind only) 0 outsideCells 0
