@@ -8,6 +8,7 @@ import facts from "virtual:vr-poker-facts";
 import { clockNumbers, config, look, type Tier } from "../core/config";
 import { valueAt } from "../core/random";
 import { Sampler } from "../core/sampler";
+import { sendBonesIfChanged } from "../core/sendonce";
 import { TickClock, tickOfFrame, ticksPerFrame } from "../core/tick";
 import { buildPhase0Scene, type AssetSet, type Phase0Scene } from "../scenes/phase0/scene";
 import { Phase0Sim, makeTake } from "../scenes/phase0/sim";
@@ -168,6 +169,8 @@ export const createStage = (o: StageOptions) => {
   const gl = o.canvas.getContext("webgl2", { antialias: false, alpha: false, preserveDrawingBuffer: true, powerPreference: "high-performance" });
   if (!gl) throw new Error("no-webgl2");
   const renderer = new THREE.WebGLRenderer({ canvas: o.canvas, context: gl });
+  // B4797 (3), a trial: a skeleton's bones are sent only when they are not the bytes last sent.
+  sendBonesIfChanged();
   // B2523 (2): turn off synchronous shader error checks on the live page's path; capture mode and tests keep it on.
   renderer.debug.checkShaderErrors = o.checkShaderErrors ?? o.mode !== "live";
   renderer.setPixelRatio(1);
