@@ -122,6 +122,7 @@ const BROWSER_TESTS = [
   // tests/faces.eye-disc-drawn opens a page (the faces' 689a0fa4 brought it unlisted); listed here by the joiner by rule 7.
   "tests/faces.eye-disc-drawn.test.ts",
   "tests/faces.sal-laugh-eye-arch.test.ts",
+  "tests/faces.sal-laugh-cigar-lip-gap.browser.test.ts",
   "tests/faces.sal-laugh-upper-lip-drawn.browser.test.ts",
   "tests/faces.vince-pick-lip-crossing.browser.test.ts",
   "tests/faces.sal-smile-teeth-band.test.ts",
