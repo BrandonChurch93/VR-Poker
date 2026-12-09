@@ -340,6 +340,43 @@ folder's own readings on the standing pair.
   opening at the widest speech from 262 px to 45 (STATED in its
   commit), so taking it back is not free.
 
+- THE MOVER (B5170 (1), the second mouth's split, STATED by him
+  9:53 and 10:04 AM MT, Dec 9): the join's fit on e5d84f06
+  (675c7a583) writes db9ba1f1, the same bytes as on 657a61c8, and
+  reads 0 px at tick 40; on e4ee031d (3e1e7bad7) 10 px, the same px
+  as on ecafd11e. The mover is 3e1e7bad7. At tick 40 jawOpen stands
+  at 0.0875 and viseme_aa at 0.
+- THE PRINT (B5170 (2), MEASURED, commit 504e35a96,
+  far_film_row_tick_40_the_mover_steps_points_print.json): of the
+  step's shapes jawOpen alone bears on tick 40. At the six points
+  of the nearest skin triangles (1559, 1703, 1704, 1705, 1844,
+  1845) its move at weight 1 falls by 6.031 to 7.061 mm; laid at
+  tick 40's weights they stand 0.528 to 0.618 mm from their place
+  on e5d84f06, +0.204 to +0.288 mm along the triangles' mean rest
+  normal. No rest point moved.
+- BARS, written before any build (a trial on the film alone,
+  scratch, not placed; ONE lever: jawOpen's rows of step 3e1e7bad7
+  at the lower lip there, the difference laid into viseme_aa
+  times 0.749 so the widest speech keeps its place):
+  T1 the row: far film clause (b) at tick 40 reads 0 px on the
+     join's fit (the second mouth's reading; a far run is the
+     lead's to give). Before any far run, by my own print: the six
+     points at tick 40's weights within 0.05 mm of e5d84f06's.
+  T2 the widest speech (viseme_aa 1, jawOpen 0.749): every point
+     of the head draw laid within 0.01 mm of the standing film's,
+     so B2773 (1)'s reading stands as it is.
+  T3 rest: 0 rest points moved, 0 rest normals changed.
+  T4 the laugh's peak and the carried hold (jawOpen 0.6): no row
+     that passes on the standing pair turns red by value; the
+     lower teeth's px across the opening not under the standing
+     film's.
+  T5 film at most 10,000,000 B, 30,000 points, 7 draws; the rough
+     file is not changed.
+  T6 the whole gate before any sheet; nothing named.
+  UNKNOWN whether T1 and T4 hold together: the same rows of
+  jawOpen bear on both (0.0875 and 0.6). No bar moves if they do
+  not; the row then stays NOT MET by name.
+
 ## Rows that stay red by name
 
 bytes.json; the holds' lips.measured.json on Donnie's film; the
