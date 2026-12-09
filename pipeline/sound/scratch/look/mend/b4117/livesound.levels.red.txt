@@ -1,0 +1,80 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/livesound.levels.test.ts > levelled as heard: a piece that plays through a band (M39) > finds lufsAfterBand on the list for every piece that plays through a band and is set by a loudness, so no row of a night stops the player
+M39, the list: 6 pieces play through a band and are set by a loudness (bed.radio_static -43.2 before, -41.87 after; radio.last_kiss_goodnight -22.1 before, -24.71 after; radio.in_your_arms -21.6 before, -20.43 after; radio.apero_hour -22 before, -27.59 after; radio.niles_blues -21.3 before, -26.52 after; tape.donnie -23.4 before, -22.85 after); without lufsAfterBand: none.
+
+stdout | tests/livesound.levels.test.ts > levelled as heard: a piece that plays through a band (M39) > the check of M39: after the band and the gain the four songs of the radio lie within 0.5 dB of one another, at the radio's place under the voices
+M39, the four songs, from the list's numbers and the live player's rule: radio.last_kiss_goodnight: -22.1 LUFS before the band, -24.71 after, gain -12.29 dB, heard at -37.00 LUFS; radio.in_your_arms: -21.6 LUFS before the band, -20.43 after, gain -16.57 dB, heard at -37.00 LUFS; radio.apero_hour: -22 LUFS before the band, -27.59 after, gain -9.41 dB, heard at -37.00 LUFS; radio.niles_blues: -21.3 LUFS before the band, -26.52 after, gain -10.48 dB, heard at -37.00 LUFS. Apart: 0.00 dB. By the rule before M39 they were 6.76 dB apart.
+
+ ❯ |unit| tests/livesound.levels.test.ts (24 tests | 2 failed) 572ms
+     ✓ brings a voice to mix.voiceLufs by its listed loudness 3ms
+     ✓ never gives a voice a gain that puts its own peak over mix.truePeakMaxDb (decision B50) 0ms
+     ✓ brings a bed to mix.bedsBelowVoiceDb under the voices, whatever level its file has 0ms
+     ✓ brings the radio to mix.radioBelowVoiceDb under the voices by the whole file's listed loudness 0ms
+     ✓ leaves a plain sound as loud as its file, with or without a number 1ms
+     ✓ says so when a number is missing, and never answers a silent 0 for a class with a level 1ms
+     ✓ names the level of each class from the config alone 0ms
+     ✓ takes the rows of the group beds of sound/sounds.json, and no other (decision B60) 1ms
+     ✓ reads a line as a voice, music as the radio, a bed as a bed, the rest as plain sounds 0ms
+     ✓ lets only a plain sound fall with its distance from the head (decision B61) 0ms
+     ✓ fails on one row that is over 1.5 dB apart, and on no row at 1.5 dB (the check of the check) 2ms
+     ✓ has the mixer's gain of a row to read: tools/mix.mjs exports mixerGainOf 122ms
+     ✓ calls the same rows beds as the mixer does: the ten of group beds (decision B60) 2ms
+     × gives every bed, every loop and every music item on the list a gain within 1.5 dB of the mixer's 102ms
+     × B89: a song through the radio's band, the tape and the static get one gain in the two players, both read from lufsAfterBand (M39) 66ms
+     ✓ reads a row's piece by the same number as the mixer: the place in the list is the piece's index 28ms
+     ✓ keeps the two bands as they are: the radio's [300, 3400] Hz, the tape's [90, 9000] Hz 0ms
+     ✓ reads lufsAfterBand, not lufs, for a piece that plays through a band, and changes nothing else 0ms
+     ✓ stops with an error that names the row where a piece plays through a band and the list gives no lufsAfterBand 2ms
+     ✓ says which rows play through a band: the songs and the static through the radio's, the tape through its own, nothing else 0ms
+     ✓ finds lufsAfterBand on the list for every piece that plays through a band and is set by a loudness, so no row of a night stops the player 34ms
+     ✓ the check at load: the real list passes; a list with a song, the static or the tape through a band and no lufsAfterBand stops with the error that names the row 28ms
+     ✓ the check at load, in the page's own start: prepare() stops with that error and says it to the log; with the number it is ready 135ms
+     ✓ the check of M39: after the band and the gain the four songs of the radio lie within 0.5 dB of one another, at the radio's place under the voices 38ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/livesound.levels.test.ts > the mixer and the live player set one level (M31) > gives every bed, every loop and every music item on the list a gain within 1.5 dB of the mixer's
+AssertionError: rows of beds, loops and music with no file of the mixer's in this tree: 1 of 19; the mixer has no gain for a row whose file is not on the disk, and the two players cannot be compared on a tree without it: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "the row bed.radio_static piece 1: the mixer reads audio/sfx/cuts/bed.radio_static.piece1.wav, and this tree holds no such file (the file is not on the disk)",
++ ]
+
+ ❯ tests/livesound.levels.test.ts:230:136
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| tests/livesound.levels.test.ts > the mixer and the live player set one level (M31) > B89: a song through the radio's band, the tape and the static get one gain in the two players, both read from lufsAfterBand (M39)
+AssertionError: rows through a band with no file of the mixer's in this tree: 1 of 6; the mixer has no gain for a row whose file is not on the disk, and the two players cannot be compared on a tree without it: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "the row bed.radio_static piece 1: the mixer reads audio/sfx/cuts/bed.radio_static.piece1.wav, and this tree holds no such file (the file is not on the disk)",
++ ]
+
+ ❯ tests/livesound.levels.test.ts:254:133
+    252|     ] as const;
+    253|     const noFile = await noFileOf(cases.map((c) => ({ take: 0, loop: c…
+    254|     expect(noFile, `rows through a band with no file of the mixer's in…
+       |                                                                                                                                     ^
+    255|     const said: string[] = [];
+    256|     for (const c of cases) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 22 passed (24)
+   Start at  22:09:32
+   Duration  1.33s (transform 549ms, setup 0ms, import 558ms, tests 572ms, environment 0ms)
+

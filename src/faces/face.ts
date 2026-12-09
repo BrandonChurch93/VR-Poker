@@ -24,6 +24,63 @@ export const SAL_SPEECH_JAW_SCALE = 0.62;
 const PITCH_LID_PER_RAD = 1.1;
 const PITCH_LID_MAX = 0.35;
 
+const smooth01 = (t: number): number => {
+  const c = t <= 0 ? 0 : t >= 1 ? 1 : t;
+  return c * c * (3 - 2 * c);
+};
+
+// B4631: Compute laugh pitch-cap activity and ease, including a smooth ease-out from `wm.actionSince`
+// over `LAUGH_PITCH_CAP_EASE_TICKS` when a laugh action was cut before its run's end (`wm.cut && wm.cutOf?.action === "laugh"`).
+const laughCapAt = (
+  input: FaceInput,
+  tick: number,
+  laughSoundActive: boolean,
+): { active: boolean; ease: number | undefined } => {
+  const { man, world } = input;
+  const wm = world.men[man];
+  const laughActive = laughSoundActive || Boolean(input.body?.laugh) || wm?.action === "laugh";
+  if (laughActive) {
+    let winSince = Infinity;
+    let winUntil = -Infinity;
+    const bl = input.body?.laugh;
+    if (bl && typeof bl.since === "number" && typeof bl.until === "number" && bl.until > bl.since) {
+      if (bl.since < winSince) winSince = bl.since;
+      if (bl.until > winUntil) winUntil = bl.until;
+    }
+    if (wm?.action === "laugh" && typeof wm.actionSince === "number" && typeof wm.actionUntil === "number" && wm.actionUntil > wm.actionSince) {
+      if (wm.actionSince < winSince) winSince = wm.actionSince;
+      if (wm.actionUntil > winUntil) winUntil = wm.actionUntil;
+    }
+    if (laughSoundActive && world.talk?.speaking) {
+      for (const sp of world.talk.speaking) {
+        if (sp.speaker === man && sp.startTick <= tick && (sp.cutTick ?? sp.endTick) >= tick) {
+          const spEnd = sp.cutTick ?? sp.endTick;
+          if (sp.startTick < winSince) winSince = sp.startTick;
+          if (spEnd > winUntil) winUntil = spEnd;
+        }
+      }
+    }
+    return {
+      active: true,
+      ease: winUntil > winSince ? laughEnvelope(tick, winSince, winUntil, LAUGH_PITCH_CAP_EASE_TICKS) : undefined,
+    };
+  }
+  if (
+    wm?.cut &&
+    wm.cutOf?.action === "laugh" &&
+    typeof wm.actionSince === "number" &&
+    tick >= wm.actionSince &&
+    tick < wm.actionSince + LAUGH_PITCH_CAP_EASE_TICKS
+  ) {
+    const e = Math.max(1, LAUGH_PITCH_CAP_EASE_TICKS);
+    const rampIn = typeof wm.cutOf.since === "number" ? smooth01((wm.actionSince - wm.cutOf.since) / e) : 1;
+    const tail = smooth01(1 - (tick - wm.actionSince) / e);
+    const ease = rampIn * tail;
+    if (ease > 0) return { active: true, ease };
+  }
+  return { active: false, ease: undefined };
+};
+
 export const faceAt = (input: FaceInput): Face => {
   const { man, world, config: c } = input;
   const clock = clockNumbers(c);
@@ -163,37 +220,10 @@ export const faceAt = (input: FaceInput): Face => {
   // B1771 (3) / B1811 (4) / B1815 (3) / B1959 (3): Cap whole downward head pitch (body pose + our head pitch) to <= 30.0 deg
   // normally, and ease smoothly to LAUGH_DOWN_HEAD_PITCH_CAP_BY_MAN[man] (-2.0 deg for Sal) over the laugh window so no
   // drawn step snaps > 0.30 rad while the laugh's peak pose remains untouched.
-  const laughActive = laughSoundActive || Boolean(input.body?.laugh) || world.men[man]?.action === "laugh";
   if (input.seat) {
     const sf = input.seat.forward;
     const bodyDownPitch = Math.atan2(-sf[1], Math.hypot(sf[0], sf[2]));
-    let laughEase: number | undefined;
-    if (laughActive) {
-      let winSince = Infinity;
-      let winUntil = -Infinity;
-      const bl = input.body?.laugh;
-      if (bl && typeof bl.since === "number" && typeof bl.until === "number" && bl.until > bl.since) {
-        if (bl.since < winSince) winSince = bl.since;
-        if (bl.until > winUntil) winUntil = bl.until;
-      }
-      const wm = world.men[man];
-      if (wm?.action === "laugh" && typeof wm.actionSince === "number" && typeof wm.actionUntil === "number" && wm.actionUntil > wm.actionSince) {
-        if (wm.actionSince < winSince) winSince = wm.actionSince;
-        if (wm.actionUntil > winUntil) winUntil = wm.actionUntil;
-      }
-      if (laughSoundActive && world.talk?.speaking) {
-        for (const sp of world.talk.speaking) {
-          if (sp.speaker === man && sp.startTick <= tick && (sp.cutTick ?? sp.endTick) >= tick) {
-            const spEnd = sp.cutTick ?? sp.endTick;
-            if (sp.startTick < winSince) winSince = sp.startTick;
-            if (spEnd > winUntil) winUntil = spEnd;
-          }
-        }
-      }
-      if (winUntil > winSince) {
-        laughEase = laughEnvelope(tick, winSince, winUntil, LAUGH_PITCH_CAP_EASE_TICKS);
-      }
-    }
+    const laughCap = laughCapAt(input, tick, laughSoundActive);
     // Keep the head-bone pitch cap constant across the 4-tick puppet step [tick, tick + per - 1]
     // even when a spoken line's B2125 (4) 15 Hz grid is offset from the puppet step, using the
     // step's max jawOpen so the chin-vs-collar cap holds on every tick of the step.
@@ -206,7 +236,7 @@ export const faceAt = (input: FaceInput): Face => {
       const liveJaw = (rest.jawOpen ?? 0) + (adds.jawOpen ?? 0);
       capJaw = Math.max(liveJaw, j0, j1);
     }
-    const capDeg = downHeadPitchCapDeg(man, capJaw, laughActive, laughEase);
+    const capDeg = downHeadPitchCapDeg(man, capJaw, laughCap.active, laughCap.ease);
     const maxDown = capDeg * RAD - bodyDownPitch;
     if (capDeg < MAX_DOWN_HEAD_PITCH_DEG) {
       if (pitch > maxDown) pitch = maxDown;
@@ -343,37 +373,10 @@ export const turnAt = (input: FaceInput): FaceTurn => {
     }
   }
 
-  const laughActive = laughSoundActive || Boolean(input.body?.laugh) || world.men[man]?.action === "laugh";
   if (input.seat) {
     const sf = input.seat.forward;
     const bodyDownPitch = Math.atan2(-sf[1], Math.hypot(sf[0], sf[2]));
-    let laughEase: number | undefined;
-    if (laughActive) {
-      let winSince = Infinity;
-      let winUntil = -Infinity;
-      const bl = input.body?.laugh;
-      if (bl && typeof bl.since === "number" && typeof bl.until === "number" && bl.until > bl.since) {
-        if (bl.since < winSince) winSince = bl.since;
-        if (bl.until > winUntil) winUntil = bl.until;
-      }
-      const wm = world.men[man];
-      if (wm?.action === "laugh" && typeof wm.actionSince === "number" && typeof wm.actionUntil === "number" && wm.actionUntil > wm.actionSince) {
-        if (wm.actionSince < winSince) winSince = wm.actionSince;
-        if (wm.actionUntil > winUntil) winUntil = wm.actionUntil;
-      }
-      if (laughSoundActive && world.talk?.speaking) {
-        for (const sp of world.talk.speaking) {
-          if (sp.speaker === man && sp.startTick <= tick && (sp.cutTick ?? sp.endTick) >= tick) {
-            const spEnd = sp.cutTick ?? sp.endTick;
-            if (sp.startTick < winSince) winSince = sp.startTick;
-            if (spEnd > winUntil) winUntil = spEnd;
-          }
-        }
-      }
-      if (winUntil > winSince) {
-        laughEase = laughEnvelope(tick, winSince, winUntil, LAUGH_PITCH_CAP_EASE_TICKS);
-      }
-    }
+    const laughCap = laughCapAt(input, tick, laughSoundActive);
 
     const rest = input.rest ?? restOf(man, c);
     const liveJaw = (rest.jawOpen ?? 0) + (adds.jawOpen ?? 0);
@@ -412,7 +415,7 @@ export const turnAt = (input: FaceInput): FaceTurn => {
       const j1 = l1.values && l1.ease < 1 ? (l1.values.jawOpen ?? 0) : 0;
       capJaw = Math.max(liveJaw, j0, j1);
     }
-    const capDeg = downHeadPitchCapDeg(man, capJaw, laughActive, laughEase);
+    const capDeg = downHeadPitchCapDeg(man, capJaw, laughCap.active, laughCap.ease);
     const maxDown = capDeg * RAD - bodyDownPitch;
     if (capDeg < MAX_DOWN_HEAD_PITCH_DEG) {
       if (pitch > maxDown) pitch = maxDown;

@@ -1,0 +1,28 @@
+{
+ "id": "F1.05",
+ "speaker": "Sal",
+ "kind": "sound",
+ "piece": "F1.05",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "F1.05.take1.fifth",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[chuckles] Hmhm.",
+ "scene": {
+  "file": "audio/voice/source/F1.05.take1.fifth.wav",
+  "start": 0.02,
+  "end": 1.36
+ },
+ "seconds": 1.34,
+ "words": null,
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.38,
+   "end": 0.62
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out."
+}

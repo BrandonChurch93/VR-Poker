@@ -345,9 +345,17 @@ describe("the deal: the mark of each piece, measured once on the cut (RULE A; B1
   const list = JSON.parse(readFileSync("public/audio/manifest.json", "utf8")) as { sets: Record<string, { dir: string; ext: string }>; items: Record<string, { pieces: { file: string; seconds: number; source?: string }[] }> };
   const pieces = list.items[DEAL_ID].pieces;
   const cutOf = (i: number) => `audio/sfx/cuts/${DEAL_ID}.piece${i + 1}.wav`;
-  const cuts = pieces.map((_, i) => marks(decode(cutOf(i))));
+  // The lead's B4117 (6), Dec 8, 2026: on a tree that leaves audio/**/*.wav out to save room the cuts were decoded
+  // here, as the file loaded, and the whole file failed to load with ffmpeg's error. Now the cuts are decoded only
+  // where every one is on the disk, and each row that reads them fails by name, with the missing wav's path.
+  const noCutWav = pieces.map((_, i) => cutOf(i)).filter((f) => !existsSync(f));
+  const needCuts = () => {
+    if (noCutWav.length) throw new Error(`the sound ${DEAL_ID}: the game's list names ${noCutWav.join(", ")} as the cut of ${noCutWav.length} of its ${pieces.length} pieces, and this tree holds no such wav (the file is not on the disk); the row reads each piece's mark from its cut wav and cannot be read on a tree without them`);
+  };
+  const cuts = noCutWav.length ? [] : pieces.map((_, i) => marks(decode(cutOf(i))));
 
   it("the numbers of src/sound/tuning.ts are the cuts' own loudest samples, piece by piece, to 0.00005 s", () => {
+    needCuts();
     expect(pieces.map((p) => p.file)).toEqual([1, 2, 3, 4, 5].map((n) => `sfx/cards.deal.${n}`));
     expect(TUNING.dealMarkSeconds.length).toBe(pieces.length);
     pieces.forEach((p, i) => {
@@ -366,6 +374,7 @@ describe("the deal: the mark of each piece, measured once on the cut (RULE A; B1
   });
 
   it("each shipped set's own loudest sample, opus and mp3, is within one tick of the cut's, for every piece", () => {
+    needCuts();
     expect(Object.keys(list.sets).sort()).toEqual(["first", "second"]);
     expect([list.sets.first.dir, list.sets.second.dir]).toEqual(["opus", "mp3"]);
     const off: Record<string, number[]> = {};
@@ -394,6 +403,7 @@ describe("the deal: the mark of each piece, measured once on the cut (RULE A; B1
   });
 
   it("the script that measures the marks (npm run sound:dealmark) gives the same numbers and faults none", async () => {
+    needCuts();
     const t = (await import("../src/sound/testing/dealmark.mjs" as string)) as {
       dealMarks(): { piece: number; cut: string; seconds: number; tick: number; sets: Record<string, { ticksFromCut: number }> }[];
       tuningMarks(): number[];

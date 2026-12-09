@@ -77,6 +77,30 @@
    "noAreaUnderM2": 1e-09
   }
  },
+ "toothpick": {
+  "note": "pick_seat.py. Lead's B1653 (2)(d), B1678 (3): the stick lies on the lower lip inside a band and not in it, its inner end behind the upper row's lower edge. The page lays it by a move only, so it keeps one direction: headingDeg toward his left from straight ahead, downDeg down toward its outer end. radiusMm, lengthMm, taperMm, sides: the stick's own shape (F2's stick reads about 0.06 of the mouth's width thick, with a taper over the outer two fifths of what shows); colour: its base colour, linear, RECKONED from F2's lit stick (about 228, 185, 150 of 255) over what the room's light made of the old colour at the mouth; the old head's stick was 1.3 mm in radius and 0.672, 0.402, 0.162. squeezeLower: between shut lips the stick sinks in both, this share of the way into the lower. restXMm: where along the lower lip's rim, at rest, the patch stands that it is held over; innerMm: how far inward of the patch its inner tip stands; restOnMm: how far from the lower jaw's skin it is let down to (under 0: in it). faceWeight: what a face of the list weighs to one shape alone when the rides are fitted. The faces fitted: presets.json's, and each of faces here at each share of facesAt (the laugh with jawOpen at 0.50 and its quarters, as it rises). B1737 (2): the ride follows the lower lip's corner, not the upper row: by F2 the stick comes out over the lower lip with its inner end in the dark under the upper teeth. So the stick is short: innerMm 4.5 inside the patch (in front of the teeth at rise 0, under the upper row at the laugh's peak) and lengthMm 47 (42.5 outside, where 44 read rough's outside length over F2's give). holdNearMm, holdSlideMm: between shut lips that stand beside so short a stick (the upper lip's showing skin under holdNearMm from it and not on it; MEASURED on rough's scowl, 1.41 mm clear) the stick is slid in along itself, a quarter of a mm at a time and holdSlideMm at most, until the upper lip holds it.",
+  "headingDeg": 45.0,
+  "downDeg": 31.0,
+  "lengthMm": 47.0,
+  "radiusMm": 3.0,
+  "taperMm": 27.0,
+  "sides": 12,
+  "colour": [0.62, 0.47, 0.36],
+  "roughness": 0.6,
+  "squeezeLower": 0.2,
+  "restXMm": 23.0,
+  "patchMm": 3.0,
+  "innerMm": 4.5,
+  "holdNearMm": 3.0,
+  "holdSlideMm": 3.0,
+  "restOnMm": -0.1,
+  "faceWeight": 100.0,
+  "proof": {"mmPerPx6x": 0.1873, "f2MmPerPx": 0.6064, "f2MouthPx": {"laugh": [1825, 580], "rest": [625, 570], "scowl": [625, 1466], "sideEye": [1825, 1466]}},
+  "facesAt": [0.25, 0.5, 0.75, 1.0],
+  "faces": {
+   "laughAtJaw050": {"jawOpen": 0.5, "mouthSmileLeft": 1.0, "mouthSmileRight": 1.0, "mouthLowerDownLeft": 0.5, "mouthLowerDownRight": 0.5, "mouthUpperUpLeft": 0.16, "mouthUpperUpRight": 0.16, "cheekSquintLeft": 0.5, "cheekSquintRight": 0.5, "noseSneerLeft": 0.11, "noseSneerRight": 0.11, "eyeSquintLeft": 0.57, "eyeSquintRight": 0.57}
+  }
+ },
  "roughness": 0.78,
  "tiers": {
   "film": {
@@ -381,6 +405,18 @@
   "hisCommit": "2ee45f78f47a92442d377d0ad5ef7b72c3d29219",
   "turnedWithinM": 0.035
  },
+ "hairlineRows": {
+  "proof": {"note": "hairline_proof.sh: the seat aims at this point of the head file's frame (the middle of the 40 rows) at 6x; a pixel differs between the two builds when one channel differs by over differLevels", "aimHeadM": [0.0017, 0.125, -0.007], "fovDeg": 8.37, "differLevels": 8},
+  "note": "the 40 triangles of rough's draw head at the front hairline that the hair's builder named (lead's B1696 (3), B1718 (4)): numbered among the laid triangles from 0 (as he named them on the pair of 69630091 they were 1693 to 4802; 49 triangles before them take no room since the unwrapping step, so the same 40 stand 11 to 35 lower), each with the place of its middle in mm so a changed net stops the build; they are laid in charts of their own at texelsAMm2 or over at the middle",
+  "rough": {"triangles": [1682, 1704, 1705, 1712, 1730, 1746, 1749, 1754, 1755, 1854, 1855, 1869, 4258, 4278, 4296, 4312, 4318, 4319, 4321, 4322, 4323, 4325, 4326, 4342, 4343, 4377, 4378, 4380, 4384, 4387, 4388, 4394, 4395, 4404, 4407, 4747, 4748, 4759, 4760, 4767], "placesMm": [[-40.46, 124.69, 3.06], [-56.71, 130.89, -15.19], [-71.44, 124.83, -27.43], [-45.4, 119.2, 3.44], [5.44, 116.03, 20.74], [51.15, 116.06, 2.39], [67.38, 120.35, -18.93], [67.88, 126.66, -29.05], [-51.76, 139.73, -13.69], [56.73, 137.91, -26.59], [54.14, 138.19, -21.99], [-63.39, 142.25, -35.68], [-2.35, 104.63, 23.5], [-2.31, 110.61, 22.83], [-63.52, 125.01, -18.79], [-49.99, 121.25, -2.61], [-39.79, 131.02, 0.43], [-42.06, 132.36, -1.7], [-47.32, 128.08, -5.12], [6.61, 106.05, 23.83], [8.12, 111.39, 21.63], [2.45, 107.61, 23.38], [0.74, 104.57, 23.79], [2.29, 116.14, 21.72], [0.8, 113.06, 22.17], [41.69, 137.02, -5.78], [72.25, 121.3, -28.19], [43.88, 121.63, 2.7], [55.15, 118.81, -3.68], [52.14, 126.91, -7.46], [57.24, 127.67, -13.31], [39.92, 129.61, -0.54], [44.18, 132.13, -4.63], [58.76, 132.7, -21.68], [-57.26, 136.22, -17.4], [-69.46, 131.62, -30.46], [-73.13, 130.37, -38.22], [61.33, 137.99, -36.05], [61.82, 138.76, -39.63], [-68.92, 136.48, -39.9]], "withinMm": 0.5, "texelsAMm2": 4.0, "over": 1.1, "passes": 5}
+ },
+ "unwrapping": {
+  "note": "lead's B1726 (2): a chart the evened copy holds under evenedAwayShare of its true area (as a share of what the evening leaves of the whole head's) is handed to the packing as its points lie (the evening had drawn it to nothing and the packing left it out, its points at 0, 0); a triangle with no room in the pictures takes a parked copy of each laid point it used, unless its three corners are all laid in ONE chart and it covers under noRoomShareMost of the picture; laid skin with no laid skin round it (joined by no edge) that meets triangles with no room and is under islandsWithNoRoomUnderMm2 takes no room on that tier (rough, as built: 17 islands, 49 triangles, 465.5 mm2, the largest 82.8, inside the lips and on the sockets' walls; the two in the nostrils of 91.3 and 135.7 mm2 keep their room), so that rough keeps under its 8,000 points",
+  "evenedAwayShare": 0.01,
+  "noRoomShareMost": 0.00002,
+  "islandsWithNoRoomUnderMm2": {"film": 0, "rough": 90},
+  "copyForNoRoom": true
+ },
  "fit": {
   "note": "fit_head.py's numbers (lead's B987 (1)): the old head's points carried onto his surface.",
   "kinds": {
@@ -444,6 +480,50 @@
   ],
   "eyeFrontWithinM": 0.006,
   "lidClearM": 0.0004,
+  "lidOntoHisNotRead": {
+   "whyNotRead": "lead's B2710 (2): both blind readers put f1f2fde5's pair nearer his file than this trial's (bae146c9) in six rows of eight, and the trial's in one; the trial is not named and its pair is taken back out of built/. fit_head.py reads the key lidOntoHis alone, so under this name nothing is moved; the numbers stay so that the trial can be drawn again.",
+   "withinM": 0.045,
+   "aboveM": 0.008,
+   "overM": 0.0005,
+   "restM": 0.0002,
+   "reachM": 0.004,
+   "hisSurfaceBeyondM": 0.02,
+   "rounds": 3,
+   "putBackRounds": 20,
+   "note": "lead's B2578 (3), third (the lid's ragged edge) and B2255 (2) (a box, a knot and a crease on top of the upper lid). MEASURED by lid_steps.py on f1f2fde5's pair and on 85191cf9's: where his surface runs unbroken from the lid's rim up into the fold under the brow, the brow's skin of this net stands in a ledge of 1.5 to 3.2 mm before the top of the lid (columns with a step, his / film / rough: 0 / 6 / 14 and 0 / 21 / 0 held on the player, 2 / 103 / 98 at the near eye at his cards). The points at the ledge are those lid_on_his_surface.py counts (93 on film, 59 on rough, up to 2.3 mm before his surface): the press's steps evened over the net left them on a bridge over his groove. grooveStraightIn's note says moving them onto his surface was tried and dropped because eyeLookInLeft and eyeLookInRight then turned 7 and 2 triangles over. Here the same move is worked out after every shape is laid and made once the net is unwrapped and before its pictures are drawn (made before the unwrap it changed the film's point count from 28,273 to 28,279 and lip_sides.json no longer fitted: 546e5428 did that and built no pair; made after the pictures were drawn, as 49c70e14 did, the points moved but the texels stayed those of the bridge, and lid_groove_texels.py's rough right eye went from -1.37 to +6.21 off his straight in against its bar of 4.0: that pair was built and read outside the tree and not committed), so the unwrap stays and the places, the stored facings and the three pictures are the moved net's; and a point whose move turns a triangle of the skin over in eyeLookIn or eyeLookOut (lookSideUnturn's withinM and weights, look_side_turned.py's rule) or turns any triangle over at rest is put back, round by round until none is. MEASURED outside the tree before this was built, on the pair's rest points alone: film 76 of 93 moved and 17 put back, rough 57 of 59; look_side_turned.py met; columns with a step 8, 2, 5 on film and 5, 0, 22 on rough. A TRIAL until the lead rules; a point on his painted lid line is left where it is (B1456); no shape's move changes; no point is added."
+  },
+  "lipBand": {"shapes": {"jawOpen": 2.0}, "halfWidthM": 0.011, "fullWithinM": 0.006, "columnsEveryM": 0.001, "columnHalfM": 0.0032, "boxHalfM": 0.014, "goesWithTheJawUnderM": -0.008, "frontZOverM": 0.05, "aboveYM": -0.125, "frontWithinM": 0.002, "frontDeepM": 0.006, "underM": 0.008, "shelfUnderM": 0.0004, "shelfBackM": 0.0006, "shelfDeepM": 0.0025, "note": "lead's B2862 (3)(a) and B2884 (3)(a): lip_band.py says what the step does and what was measured. Lengths in the file's units (not metres). The share is jawOpen's alone, 2 (lead's B2934 (1), B2956 (1)), so that the band is laid whole at jawOpen 0.5. lip_band_apply.py makes the step on a pair that is already built (a trial); fit_head.py calls lip_band.tuck last of the lips' steps."},
+  "lipShade": {"factor": 0.08, "keepLowerMiddleWithinM": 0.026, "goesWithTheJawUnderM": -0.004, "keepsWhatGoesWithTheJawUnderM": {"rough": -0.025}, "note": "lead's B2964: the corners' trial as both readers read it in the sheet m82 (the shelf with the corners' trial is the head's base from here). lip_shade.py says what it does and makes it on a pair that is already built; fit_head.py does not call it. The line's own points keep their colour (lead's B2956 (4), B3009 (1)); on the sheet that was read (m82) they were shaded with the rest, and the px written here were counted with them shaded. lip_shade_row.py is the tool's row. keepsWhatGoesWithTheJawUnderM is rough's own (lead's B3058 (1)): on rough the 9 points whose jawOpen move goes down by more than 25 mm (the lower lip's own wall out to the corners) keep their colour too, because shaded they changed 14 px under the right corner's box; with it the row reads 0 px and 0 points on both tiers. MEASURED on the laugh's still, lip_crest_lit's row, with it on the pair of the shelf over the mouth's builder's VT21 inside: film 24, 106, 145 and 4 px, rough 9, 117, 188 and 8 px against bars of 0 (corners' trial bars under 100 film and under 60 rough): NOT MET. Lengths in the file's units."},
+  "cornerRing": {"overXM": 0.02, "leave": 0.25, "backM": 0.0006, "mostM": 0.001, "towardTheEye": [-0.38, 0.044, 0.9239], "laugh": {"jawOpen": 0.5, "mouthSmileLeft": 1.0, "mouthSmileRight": 1.0, "mouthLowerDownLeft": 0.5, "mouthLowerDownRight": 0.5, "mouthUpperUpLeft": 0.16, "mouthUpperUpRight": 0.16, "cheekSquintLeft": 0.5, "cheekSquintRight": 0.5, "noseSneerLeft": 0.11, "noseSneerRight": 0.11}, "note": "lead's B2956 (4): a TRIAL, in no pair of the tree. corner_ring.py says what it does and makes it on a pair that is already built; fit_head.py does not call it. towardTheEye is the seat's eye in the head's own axes on the laugh's still, from a fit of the still's px to the file's places (rms 4.9 px). Lengths in the file's units."},
+  "creaseFloor": {
+   "ticks": ["4868", "4980"],
+   "smoothColumns": 31,
+   "endRampColumns": 1,
+   "withinPx": 60,
+   "reachM": 0.01,
+   "stepPx": 0.5,
+   "sliverOffPx": 2,
+   "wallPx": 25,
+   "wallLeastM": 0.0003,
+   "wallReachM": 0.004,
+   "putBackRounds": 0,
+   "slideWithinPx": 6,
+   "slideRounds": 4,
+   "slideLeastMm2": 0.05,
+   "lookPutBackRounds": 12,
+   "note": "lead's B2710 (3), B2752 (5) and B2800 (the upper lid's dome lower and flatter than his file's; the top line 4 to 18 px lower than his on the stills). crease_floor.py says what the step does. MEASURED on cuts through both eyes of f1f2fde5's pair: the net leaves his lid 1.5 to 2.5 mm below the floor of his crease and bridges the groove to the brow. The lead's order was rows of new points along the crease inside the spare (48 points film, 19 rough); tried in memory on the pair's rest places with 45 new points on film, then 24, 19 and none, the readings with none were the same or nearer his than with 45, so no point is added and none of the spare is spent. In memory, files only, at rest (the pair -> the trial): lid_dome's top line lower than his at the lid's middle, film 9.0 -> 1.0, 11.0 -> 0.0 and 17.0 -> 1.0 px, rough 11.0 -> 2.0, 20.0 -> 3.0 and 17.0 -> 4.0; lid_steps' columns with a step on film's right eye 21 -> 0 held on the player and 103 -> 0 at his cards. Two lenses: read through the lens held on the player alone, the line stopped short of where the lens at his cards still reads his crease and the crease's rms there rose 1.12 -> 1.54 and then 1.70 px against a bar of 1.08; with the second lens read for the points the first read no crease by it is 0.47. endRampColumns 1: a fade over 25 columns at the line's ends left a 5 px step in the top line at his cards against a bar of 3. putBackRounds 0: with the put-back for a triangle newly facing against his surface on (12 rounds, 22 points on film) the ledges came back (film's left eye 7 columns with a step, a 15 px step in the top line at his cards; rough's right top line 22 px lower than his), so it is off and the count is written in the record: on film 17 such triangles of 71 mm2 while 50 that faced against it before no longer do; reachM 0.006 and 0.004 were tried and brought ledges back on one tier or the other. The move is worked out after every shape is laid and made once the net is unwrapped and before its pictures are drawn, where lidOntoHis's was (the unwrap, the point count and lip_sides.json stay). A point on his painted lid line is left where it is (B1456); no shape's move changes; no point is added. A TRIAL until the readers have answered; its pair is not named."
+  },
+  "grooveStraightIn": {
+   "withinM": 0.045,
+   "aboveM": 0.008,
+   "overM": 0.0005,
+   "restM": 0.0002,
+   "deepM": 0.0065,
+   "marchM": 0.0001,
+   "behindM": 0.0005,
+   "reachM": 0.004,
+   "note": "lead's B2172 (3), B2255 (2): the slab with a box on the top of the upper lid. MEASURED on 85191cf9's pair: his file has a groove above each upper lid (about 3 mm wide, up to 4.55 mm deep along this net's facing) that this net of about 2 mm a triangle on film bridges. A texel on the bridge took his NEAREST place (lead's B1185 (3)), which is a place on one of the groove's walls and never its floor, so the colour picture held his lum 128.1 and 127.7 (film, left and right) where straight in he shows 121.8 and 111.2. Moving the points onto his surface was tried and dropped: it met lid_on_his_surface.py and turned 7 and 2 triangles over at eyeLookInLeft and eyeLookInRight on film, against look_side_turned.py's bar of 0. So a texel of the skin within withinM of a ball's middle and over it by aboveM, that stands over overM before his surface, takes what his file shows STRAIGHT IN along this net's own facing: the first place, going in by marchM up to deepM, that stands restM or less before his skin. THIS DEPARTS from B1185 (3) for those texels alone and is a trial until the lead rules. Second: a texel whose triangle has a corner classed as inside an eye opening (the old head's socket) was given no facing of his, the normal picture left flat there, though it may stand on his skin; where it stands within reachM of his skin and no more than behindM behind it, it now takes his facing like the skin beside it. Its colour stays by the opening's rule (his skin's places that are not his painted lashes' dark). No point and no shape moves. lid_groove_texels.py is the row"
+  },
   "unturn": {
    "rings": 1,
    "ringsMost": 12,
@@ -480,7 +560,7 @@
   },
   "lidRise": {
    "note": "eyeSquint and cheekSquint turn the lower lid up round its eyeball's middle by this much where eyeSquint's own rise is largest (lead's B1069 (3); the bar is B1231 (1)(b)'s, see tierGainNote); the field is evened 'evenings' times over the net; in both shapes the upper lid is held where it is, whole where the blink carries a point down by upperLidHeldOverM or more",
-   "eyeSquintM": 0.0019,
+   "lookSideNoLift": 0, "lookSideUnturn": {"overDeg": 80, "weights": [0.5, 1.0], "withinM": 0.042, "rounds": 60, "followShare": 0.25, "lidBodyBlinkDownM": 0.005, "followNote": "lead's B2172 (4): a turned triangle with a point of the upper lid's body (the blink of its side carries it down by lidBodyBlinkDownM or more) has its points go followShare of the way toward the move of its leading point each round, so the lid's end is not brought back; lid_nose_end.py is the row", "note": "eyeLookIn and eyeLookOut, both sides (lead's B2063 (4)): a triangle of the skin within withinM of the ball's middle and before it that stands over overDeg from its rest facing at one of the weights has its three points take the mean of their three moves, round by round; look_side_turned.py's bar is 0 over 90 degrees, overDeg leaves it room for the file's rounding"}, "lookSideNoLiftNote": "OFF since the lead's B2172: with it on both blind readers saw the upper lid stop short at the nose end (lid_nose_end.py: film 0.32 and -0.36 mm against 1.82 and 1.24). What it does when 1: eyeLookIn and eyeLookOut, both sides: the part of each point's move that points away from its eyeball's middle is taken out (lead's B2030 (2)); 0 or absent leaves the old head's moves whole", "eyeSquintM": 0.0019,
    "cheekSquintM": 0.0024,
    "tierGain": {"film": {"Left": 1.39, "Right": 1.71}, "rough": {"Left": 1.45, "Right": 2.1}},
    "tierGainNote": "each tier's and each eye's own multiple of the two rises (lead's B1163 (5), and B1231 (1)(b) in place of B1097: at the laugh's peak the opening 0.382 to 0.582 of its rest opening, the lower lid's rise 0.39 or more of it on each eye, the upper lid's drop 0.20 or less). The upper lid's drop at the peak is not these shapes': MEASURED 0.169 / 0.172 of the rest opening, 0.10 from eyeBlink 0.10 and 0.079 from the gaze's eyeLookDown 0.0917, so the lower lid's rise must lie between 0.39 and about 0.445; the numbers aim at its middle. MEASURED at the peak with eyeBlink 0.10, eyeSquint 0.40, cheekSquint 0.46 (left / right): film at 0.1 / 0.1 the rise 0.281 / 0.240, at 1.0 / 1.0 0.378 / 0.340, at 1.39 / 1.71 0.417 / 0.423 with the opening 0.414 / 0.405; rough at 0.3 / 0.3 0.292 / 0.244, at 1.8 / 2.35 0.433 / 0.448 with the opening 0.397 / 0.373 (the right under the floor), at 1.66 / 2.01 0.419 / 0.401 with the opening 0.412 / 0.419, so 1.66 / 2.1. The right eye's cheekSquint as carried lifts its lid less than the left's, hence its larger number",
@@ -625,6 +705,17 @@
    "insetPxAt128": 2,
    "featherPxAt128": 3,
    "jpegQuality": 90,
+   "hidden": {
+    "note": "what his lid hides of each painted eye (lead's B2300 (3), a TRIAL: nothing of the eye's picture lands before the blind readers answer, B1721 (5)). on false: the rings' fill alone, as in 85191cf9's pair (each hidden texel takes the middle colour of his texels at its distance from the disc's middle). on true: a hidden texel takes his own texel at the mirrored place (the same distance from the disc's middle, the same side; over the line across the middle of the tile) where that stands inside his painted eye by the inset; a fleck of his paint that the disc's dark closes round, of fleckMostPxAt128 px or under at 128, is not laid twice (the mirrored copy takes the dark beside it). Where neither stands, the nearest of the two, evened by evenPxAt128 away from them, going over to the rings' fill by e to the minus distance over fadeDeg. Inside the disc (stepRimDeg inside the wall's foot) the fill at his lid's line is his own texel nearest under it, going over to the mirrored texels by e to the minus distance over stepFadeDeg. His own texels are taken as before (inset, feather).",
+    "on": true,
+    "forwardOnTheDarkMiddle": true,
+    "forwardNote": "lead's B2502 (2), a TRIAL: with on true the eyeball's node is turned at rest onto the painted disc's dark middle as disc_middle.py reads it on the cap and the picture just made, and the cap's points are turned back by the same, so no point and no texel moves in the head at rest; +z of the node, the line the game aims, runs through the dark middle. false: +z stays the axis of his surface's wall.",
+    "fleckMostPxAt128": 12,
+    "evenPxAt128": 1.0,
+    "fadeDeg": 3.0,
+    "stepRimDeg": 1.5,
+    "stepFadeDeg": 6.0
+   },
    "relief": {
     "note": "the disc's relief is his surface's own. The wall: in each slice of wallSliceDeg about the axis, within sectorDeg of straight down from the disc's middle (no lid covers it there), among his painted eye's points within wallWithinDeg of the circle, the low and high levels are the 10th and 90th hundredths of their distance from the ball's middle, and the step is the angle that leaves the fewest points over the levels' middle before it and under it beyond it; a slice with under wallLeastPointsASide points on a side of the circle or a rise under wallLeastRiseM is not read; a circle through the slices' steps gives the wall's axis and half angle, wallPasses times over, starting from the painted disc's circle; under wallLeastSlices slices stops the build. The run: each slice's points slid along the angle so that its step lies on the circle, then the middle value of the distance in rings of stepDeg (a ring with under leastPoints points takes its neighbours' run) out to beyondDeg past the circle. The groove is the lowest ring within grooveWithinDeg inside the circle; his white beside the wall is the highest ring from the groove outward; the wall's foot is the last ring from the groove outward that has risen no more than footShare of the way to that white and its top the first that has risen all but footShare; a wall narrower than leastWallDeg is widened to it about its middle. The ball lies under its own radius by what his surface lies under that white, from the middle to the foot, runs straight from the foot to the top, and keeps its own radius from the top on.",
     "sectorDeg": 75,
@@ -638,7 +729,7 @@
     "leastPoints": 4,
     "beyondDeg": 8,
     "grooveWithinDeg": 3,
-    "footShare": 0.15,
+    "floorOnHisSurface": true, "floorNote": "lead's B2578 (3), a TRIAL on the ball's depth alone. MEASURED on 6089d453's pair by disc_shown.py: his lids hide no more of the disc than this head's (0.959 to 1.000 of the disc px his surface shows), but the ball's disc stood a middle 1.0 to 1.4 mm behind his eye's own surface on the player and 1.4 to 2.7 mm along the lens' line at his cards, and showed 0.699 (film) and 0.746 (rough) of his own painted disc on the far eye: the cap lay under the ball's radius by what his surface lies under his white, and his white stands about 1 mm over the ball's radius. true: inside the wall's foot the cap lies where his surface lies from the ball's middle, never over the ball's radius; the wall then runs from that foot to the ball's radius at its top. The picture and each ring's place in it are as before. false: as in 6089d453's pair.", "footShare": 0.15,
     "leastWallDeg": 0.4,
     "paintNote": "the wall's own room in the eyes' picture: seen from the ball's middle the wall is under a degree wide, so the picture is drawn with the wall unrolled. Each of his points keeps its angle about the axis; its angle from the axis grows by the wall's height taken as an arc on the ball, in the share of the wall's rise that the point has climbed where it lies within wallPaintWithinDeg of the circle, by none of it inside that and by all of it outside; near the wall each slice is first slid onto the circle, fading to nothing slideFadeDeg either side. The cap's rings take their places in the picture by the same rule.",
     "wallPaintWithinDeg": 1.5,
@@ -720,6 +811,17 @@
    "pose": {"jawOpen": 0.3583, "mouthSmileLeft": 0.68, "mouthSmileRight": 0.68, "mouthLowerDownLeft": 0.199, "mouthLowerDownRight": 0.199, "mouthUpperUpLeft": 0.1592, "mouthUpperUpRight": 0.1592, "cheekSquintLeft": 0.4991, "cheekSquintRight": 0.4991, "noseSneerLeft": 0.11, "noseSneerRight": 0.11},
    "flatAt": {"jawOpen": 0.3583, "mouthLowerDownLeft": 0.199, "mouthLowerDownRight": 0.199, "mouthUpperUpLeft": 0.1592, "mouthUpperUpRight": 0.1592}
   },
+  "lowerLipFold": {
+   "note": "the lower lip's hidden fold out of the lower row's way once the lips part (fit_head.py lower_lip_fold; lead's B1607 (4) and B1633 (5): the lower row a thin strip on the mouth's floor, 0.04 of the opening's height against F2's 0.102). lipFold's own rule turned upside down: each fold point's need is how far it stands OVER the lower lip's rim at its own x in the pose, less underTheEdgeM, plus riseBehindTheEdge for each unit it stands behind the rim up to riseOverM (the camera at the seat looks down into the open mouth, so the fold behind the rim at the rim's own height still stands before the row's front). The pose is the laugh's peak whole with jawOpen at 0.50 (lead's B1633 (3); the faces' owner's mix at cd63861b1e953b074ea80221df0be43b41350d16; the eyes' weights move no point here and are left out). flatAt, the carriers, is mouthLowerDown alone with its weight there: jawOpen is NOT among them, because jawOpen's largest move on film is a point of the lower lip's rim (63.63 mm) and a fold point beside it moves 63.6 mm, so any share on jawOpen would lengthen its range (B1069); mouthSmile is not among them because the closed-lip smile's lips must stay shut. So where mouthLowerDown does not move the lip (past 40 mm from the middle, at the corners) the fold stays as it was: read in the record as pointsLeftOver0.5MmOver. No showing point moves; nothing moves at rest; no tooth, gum or tongue moves. passes: the teeth's tuck and this fold run this many times after the first.",
+   "underTheEdgeM": 0.0003,
+   "riseBehindTheEdge": 0.5,
+   "riseOverM": 0.008,
+   "pastTheNeedM": 0.004,
+   "rounds": 6,
+   "passes": 2,
+   "pose": {"jawOpen": 0.5, "mouthSmileLeft": 1.0, "mouthSmileRight": 1.0, "mouthLowerDownLeft": 0.5, "mouthLowerDownRight": 0.5, "mouthUpperUpLeft": 0.16, "mouthUpperUpRight": 0.16, "cheekSquintLeft": 0.5, "cheekSquintRight": 0.5, "noseSneerLeft": 0.11, "noseSneerRight": 0.11},
+   "flatAt": {"mouthLowerDownLeft": 0.5, "mouthLowerDownRight": 0.5}
+  },
   "teethTuck": {
    "note": "no point of the teeth or the tongue in the flesh in any face of presets.json (tests/faces.head.vince.test.ts): mix by mix the hidden flesh (the mouth's lining and the skin behind the lips) within reachM of a point that is through moves a step a round away from that tooth's own body (whole within fullM); what is still through is drawn onto the nearest point of its own part that is not. No showing point moves.",
    "passes": 3,
@@ -730,6 +832,23 @@
    "bodyWithinM": 0.008,
    "drawRounds": 4,
    "sharedAmongShapesMovingItOverM": 0.001
+  },
+  "speechFolds": {
+   "note": "speech's shapes with the lips' folds out of the opening (fit_head.py, after the corner step; lead's B1859 (2), B1938 (3)): the shapes named here came over from the old head with the fold going with its lip as one piece, so the skin that tucks behind the other lip at rest hung in the opening once the shape parts the lips. For each shape the upper lip's fold and the lower lip's are laid by lip_fold and lower_lip_fold with their own numbers (lipFold's and lowerLipFold's), read in the shape itself at 1 and carried by that shape alone. Both are held to the head's own tear rule (shapeTornOverM, shapeTornOverOldM) against the shape as it came, read for both lips before either fold is made. No showing point moves, nothing moves at rest, no other shape moves, no tooth, gum, tongue or lining moves. The row is behind_px.json's speechAaRow (hidden-skin px at 26.3 degrees, no more than a291090d's pair shows at the laugh's peak: film 3,036, rough 2,855). MEASURED in trials before this was written: film 7,632 -> 2,889, MET; rough 8,439 -> 3,991, NOT MET. What holds rough: the first ring of fold points stands 4.5 to 8.2 mm under the rim in the shape and its edges to the rim's showing points may part by 4 mm (15 of its points stay 0.6 to 4.65 mm under the rim). Read with the tear rule set aside, as a reading only and built into nothing: 3,494; and with the fold rising behind the rim as well (riseBehindTheEdge 1.0): 1,839. With the rule kept and riseBehindTheEdge 1.0 and pastTheNeedM 0.008: 3,839, with one more tooth point in the flesh; not taken. The rule is not loosened (lead's B1069).",
+   "shapes": ["viseme_aa"],
+   "upper": {"underTheEdgeM": 0.0003, "riseBehindTheEdge": 0.0, "riseOverM": 0.008, "pastTheNeedM": 0.004, "rounds": 6},
+   "lower": {"underTheEdgeM": 0.0003, "riseBehindTheEdge": 0.5, "riseOverM": 0.008, "pastTheNeedM": 0.004, "rounds": 6}
+  },
+  "cornerFollow": {
+   "note": "the lower lip beside a mouth corner goes with the corner as the jaw opens (fit_head.py corner_follow; lead's B1804 (2), the laugh's mouth corner): in each of these shapes every skin point within reachM of a corner at rest that the shape takes down past the corner takes the corner's own move and the share (its distance over reachM, to the power `power`) of what its own move differs by; lowerOverM is how far down past the corner a point's move must go for the whole change; rounds bounds the drawing together of edges that would tear by the head's own rule (shapeTornOverM, shapeTornOverOldM).",
+   "reachM": 0.024,
+   "power": 1.0,
+   "lowerOverM": 0.002,
+   "rounds": 3000,
+   "shapes": ["jawOpen"],
+   "showingNote": "showing, behind: the share of the step's change a place takes where its skin shows and where it is behind the lips (lead's B1886 (2), (3)). Both blind readers read the step's showing part on sheet o8 as a skin-coloured slab over the teeth and the dark at the mouth's corners; the row of corner_px.json allows 50 px of skin over the pair of a291090d's opening at the corners in each view (13.3 degrees upright, 1920 px). MEASURED on rough, both corners together, seat and front: showing 1 behind 1 (the pair of 2b2d2e73) 6,289 and 5,241 px; showing 0 behind 1: 4,706 and 4,065 px, 4,398 and 3,978 of them the skin behind the lips itself, and that skin from the seat at 26.3 degrees 3,895 px against a291090d's 2,855, so what the step gained behind the lips (2,727) it gained under the showing lip and does not hold without it; showing 0 behind 0: the rough file of a291090d byte for byte (sha256 96aeaba8). So both stand at 0 and the step changes nothing until a row asks otherwise.",
+   "showing": 0.0,
+   "behind": 0.0
   },
   "lowerRowLevel": {
    "note": "the lower row made level at rest (lead's B1568 (4): the pale lump low in the mouth beside the toothpick, which is the row's back teeth showing through the mouth's near corner at the laugh; F2 shows a level strip of front tops and no tooth at a corner): what of the row stands over a line keeps the share keep of that height. The line is the front tops' (the highest point of the row's front frontDepthM within middleHalfM of its middle) plus overFrontM; it falls by dropBackM between backFromM and backToM behind the row's front. Only the lower row's points move, only in y, only at rest.",
@@ -753,11 +872,11 @@
   }
  },
  "arcProof": {
-  "note": "arc_proof.sh, pair_arc.py: the laugh's peak from the seat (camera 0, 1.2, 0.9) on both tiers, the head turned toward the seat by the game's own bone turn (openingProof's turnDeg and neckShare): at 3x the seat's own aim with fov3Deg, the whole picture; at 6x aimed at lowerRowProof's aimHeadM with its fovDeg and cropPx. laugh: the laugh's peak as the heads' tip hisCommit holds it in src/faces/live.ts (start tick 0, peak tick 35, no blink, the eyes' dart at 0; the weights are set fixed on the head, no tick runs). f2: the approved sheet's file name, the box of its laughing face and of that face's mouth in the sheet's own px; the sheet is copied out of the tree before it is opened. columnsMm: the columns across the face where upper_rim.py reads the upper lip's rim.",
+  "note": "arc_proof.sh, pair_arc.py: the laugh's peak from the seat (camera 0, 1.2, 0.9) on both tiers, the head turned toward the seat by the game's own bone turn (openingProof's turnDeg and neckShare): at 3x the seat's own aim with fov3Deg, the whole picture; at 6x aimed at lowerRowProof's aimHeadM with its fovDeg and cropPx. laugh: the laugh's peak as the heads' merge hisCommit holds it in src/faces/live.ts (eyeSquint 0.37 held + 0.20 pulsed), but with jawOpen at 0.50, the weight the lead's B1633 (3) lands and hisCommit does not hold yet (0.324 there) (start tick 0, peak tick 35, no blink, the eyes' dart at 0; the weights are set fixed on the head, no tick runs). f2: the approved sheet's file name, the box of its laughing face and of that face's mouth in the sheet's own px; the sheet is copied out of the tree before it is opened. columnsMm: the columns across the face where upper_rim.py reads the upper lip's rim.",
   "fov3Deg": 16.67,
   "aim3M": [-0.83, 1.285, 0.0],
-  "laugh": {"mouthSmileLeft": 1.0, "mouthSmileRight": 1.0, "eyeSquintLeft": 0.28, "eyeSquintRight": 0.28, "cheekSquintLeft": 0.5, "cheekSquintRight": 0.5, "noseSneerLeft": 0.11, "noseSneerRight": 0.11, "jawOpen": 0.3, "mouthLowerDownLeft": 0.5, "mouthLowerDownRight": 0.5, "mouthUpperUpLeft": 0.16, "mouthUpperUpRight": 0.16},
-  "hisCommit": "075424306d5776be00215e1f16e3d00cbfca64b4",
+  "laugh": {"mouthSmileLeft": 1.0, "mouthSmileRight": 1.0, "eyeSquintLeft": 0.57, "eyeSquintRight": 0.57, "cheekSquintLeft": 0.5, "cheekSquintRight": 0.5, "noseSneerLeft": 0.11, "noseSneerRight": 0.11, "jawOpen": 0.5, "mouthLowerDownLeft": 0.5, "mouthLowerDownRight": 0.5, "mouthUpperUpLeft": 0.16, "mouthUpperUpRight": 0.16},
+  "hisCommit": "219d1e6a6b835260377af4b50bfacf0501b19f73",
   "f2": {"file": "VR Poker - R4 F2 - 2400x1792.png", "faceBoxPx": [1550, 60, 2050, 720], "mouthBoxPx": [1660, 470, 1960, 684]},
   "columnsMm": [-40, -32, -24, -16, -8, 0, 8, 16, 24, 32, 40]
  },

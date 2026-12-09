@@ -1,0 +1,131 @@
+{
+ "source": {
+  "file": "vince_head_tripo_e754451b.glb",
+  "bytes": 146987832,
+  "sha256": "7c04bca4309fc9b6ea906cec484fe2a6a7218127b398e6734cad4b255fb55af6",
+  "points": 2531473,
+  "triangles": 4999726,
+  "colourPicture": [
+   4096,
+   4096
+  ],
+  "places": 2499863,
+  "pieces": {
+   "count": 1,
+   "largestPoints": [
+    2499863
+   ]
+  }
+ },
+ "cut": {
+  "axisXZ": [
+   -0.0083,
+   0.0451
+  ],
+  "collarEdgeYLowestHighest": [
+   0.213,
+   0.337
+  ],
+  "aboveBy": 0.002,
+  "points": 1517425,
+  "triangles": 3034108
+ },
+ "frame": {
+  "originInTheFile": [
+   0.0,
+   0.6083,
+   0.1558
+  ],
+  "metresAUnit": 0.477
+ },
+ "tiers": {
+  "film": {
+   "file": "vince-tripo-still.film.glb",
+   "bytes": 1456652,
+   "points": 25748,
+   "triangles": 46056,
+   "charts": 126,
+   "middleEdgeMm": 4.32,
+   "neckStripsEvened": 3,
+   "pointsBeforeSeams": 22998,
+   "neckPoints": 124,
+   "neckTriangles": 124,
+   "picture": 2048,
+   "pictureBytes": 352435,
+   "neckRgb": [
+    203,
+    120,
+    111
+   ],
+   "boxM": [
+    [
+     -0.137,
+     -0.244,
+     -0.2436
+    ],
+    [
+     0.1369,
+     0.1868,
+     0.0951
+    ]
+   ],
+   "cutEdgeM": {
+    "lowestY": -0.1873,
+    "highestY": -0.128,
+    "x": [
+     -0.0611,
+     0.0617
+    ],
+    "z": [
+     -0.1544,
+     -0.0254
+    ]
+   },
+   "sha256": "c4fd41a45234d8371661bb9dd803d7f9198eae1559925ad39adbbc79d589d0e5"
+  },
+  "rough": {
+   "file": "vince-tripo-still.rough.glb",
+   "bytes": 391796,
+   "points": 6651,
+   "triangles": 11614,
+   "charts": 39,
+   "middleEdgeMm": 8.63,
+   "neckStripsEvened": 0,
+   "pointsBeforeSeams": 5793,
+   "neckPoints": 60,
+   "neckTriangles": 60,
+   "picture": 1024,
+   "pictureBytes": 105341,
+   "neckRgb": [
+    204,
+    120,
+    111
+   ],
+   "boxM": [
+    [
+     -0.1369,
+     -0.244,
+     -0.2433
+    ],
+    [
+     0.1369,
+     0.1874,
+     0.0947
+    ]
+   ],
+   "cutEdgeM": {
+    "lowestY": -0.1873,
+    "highestY": -0.128,
+    "x": [
+     -0.0611,
+     0.0617
+    ],
+    "z": [
+     -0.1542,
+     -0.0267
+    ]
+   },
+   "sha256": "2afa6ae6a9816bdc70a66787f273401717f90e27881220cb3388ab8c1949c0a0"
+  }
+ }
+}

@@ -1,0 +1,7 @@
+The set on c6a0b0f13695375ce4ffc33e14de3d3145e0801f (ended 7:52 AM MT, Dec 8): set exit 0; tools exit 0; tsc exit 0
+set.log: Test Files  98 passed (98)
+set.log:      Tests  1268 passed | 1 skipped (1269)
+set.log:   Duration  493.55s (transform 9.66s, setup 0ms, import 327.86s, tests 789.97s, environment 9ms)
+tools.log: Test Files  21 passed (21)
+tools.log:      Tests  302 passed (302)
+tools.log:   Duration  78.96s (transform 2.46s, setup 0ms, import 6.67s, tests 166.58s, environment 2ms)

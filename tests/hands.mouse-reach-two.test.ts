@@ -17,6 +17,7 @@ import {
   other,
   bench,
   ownThings,
+  topStacks,
   farPlace,
   CARD_PLACES,
 } from "./hands.mouse-reach.bench";
@@ -708,9 +709,8 @@ describe("the player's reach by the mouse: the nearer hand, and the bound of 0.7
       HOVER.onArm = true;
       BOUND.on = false;
       const b = bench("left");
-      const stack = tablePort
-        .playerMoney(b.world)
-        .find((m) => m.id.startsWith("stack."))!.id;
+      // a stack a press can take: none of his over it (B4132; before it the first of his stacks, a lower one of a pile)
+      const stack = topStacks(b.world)[0]!;
       expect(b.take(stack)).toBe("left");
       b.to(farPlace(b), 0.4);
       b.step(2 * hz);

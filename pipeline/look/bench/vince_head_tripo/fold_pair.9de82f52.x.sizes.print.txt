@@ -1,0 +1,42 @@
+fold_pair.py at 9de82f52b0ec259d46bcb4caaa2f9d1705bbb86a, zero +changes, headMirrored false; pair x (rough 83483fad785a2a51de3b094bd46f2ae5352e6b7e); the print, nothing written
+rough, the band under the lower lip's line: 26 points
+   as it stands: 32 sides; over 20 degrees 11 at rest, 12 at the laugh; over 60: 0, 1; over 90: 0, 1; the greatest at the laugh 167.0 between triangles 4022 and 4023
+  folded: triangles 4022 [1689, 1776, 1767] (1.72 mm2 at rest, 4.58 at the laugh) and 4023 [1689, 1767, 1870] (13.34, 49.53); at rest 6.3 degrees, at the laugh 167.0; the side they share: points [1689, 1767]
+     point 1689 rest (-1.32, -110.33, 62.64) mm; jawOpen at 1 moves it (0.99, -44.14, -29.63); film's nearest showing point 5517, 0.45 mm off, moves (0.99, -46.10, -30.98)
+     point 1767 rest (-8.48, -109.59, 61.87) mm; jawOpen at 1 moves it (1.28, -49.05, -29.10); film's nearest showing point 5880, 0.34 mm off, moves (1.13, -51.84, -31.13)
+     point 1776 rest (-5.09, -109.46, 62.22) mm; jawOpen at 1 moves it (1.19, -50.32, -31.06); film's nearest showing point 5938, 0.39 mm off, moves (1.13, -49.84, -32.17)
+     point 1870 rest (-0.50, -114.11, 62.44) mm; jawOpen at 1 moves it (1.00, -49.19, -28.99); film's nearest showing point 5515, 0.89 mm off, moves (1.12, -49.65, -30.64)
+     the laugh with one shape taken out: jawOpen 29.9; mouthSmileLeft 159.7; mouthSmileRight 154.0; mouthStretchLeft 162.5; mouthStretchRight 161.6; mouthLowerDownLeft 167.2; mouthLowerDownRight 167.5
+     jawOpen alone: 0.00: 6.3; 0.05: 22.3; 0.10: 60.7; 0.15: 105.3; 0.20: 125.9; 0.30: 139.4; 0.36: 142.4; 0.50: 145.2; 0.70: 145.8; 1.00: 144.1
+     every shape alone at 1 that takes it past 60 degrees: jawOpen 144.1; mouthRollLower 112.8; viseme_PP 85.9; viseme_FF 130.6
+     the thin one is 4022; its point 1776 lies 0.53 of the way along the side 1689 to 1767, 0.47 mm off it at rest; jawOpen at 1 takes it 3.56 mm further down than the side under it (-50.32 against -46.76)
+  mend jaw: point 1776's move in jawOpen (1.19, -50.32, -31.06) mm becomes film's point 5938's (1.13, -49.84, -32.17), 0.39 mm off at rest
+   with it: 32 sides; over 20 degrees 11 at rest, 12 at the laugh; over 60: 0, 1; over 90: 0, 1; the greatest at the laugh 135.9 between triangles 4022 and 4023
+     the point stands (-0.02, 0.17, -0.40) mm from where it stood at the laugh; jawOpen alone: 0.10: 63.8; 0.20: 105.9; 0.36: 121.8; 0.50: 125.3; 1.00: 124.9; the shapes that folded it alone at 1: jawOpen 124.9; mouthRollLower 112.8; viseme_PP 85.9; viseme_FF 130.6
+  mend swap: triangles 4022 and 4023 become [1776, 1767, 1870] and [1776, 1870, 1689] (the side 1689 to 1767 given up for 1776 to 1870); areas at rest 8.21 and 6.84 mm2
+   with it: 32 sides; over 20 degrees 11 at rest, 11 at the laugh; over 60: 0, 0; over 90: 0, 0; the greatest at the laugh 44.9 between triangles 1609 and 4110
+     the two new triangles face within 1.7 and 0.8 degrees of the old other one at rest; jawOpen alone: 0.10: 8.8; 0.20: 16.5; 0.36: 30.9; 0.50: 44.3; 1.00: 83.7; the shapes that folded it alone at 1: jawOpen 83.7; mouthRollLower 65.9; viseme_PP 19.0; viseme_FF 38.2
+  mend side: point 1776's move in jawOpen (1.19, -50.32, -31.06) mm becomes the side's under it (1.15, -46.76, -29.34)
+   with it: 32 sides; over 20 degrees 11 at rest, 12 at the laugh; over 60: 0, 0; over 90: 0, 0; the greatest at the laugh 44.9 between triangles 1609 and 4110
+     the point stands (-0.02, 1.28, 0.62) mm from where it stood at the laugh; jawOpen alone: 0.10: 4.7; 0.20: 3.5; 0.36: 2.0; 0.50: 1.1; 1.00: 1.3; the shapes that folded it alone at 1: jawOpen 1.3; mouthRollLower 112.8; viseme_PP 85.9; viseme_FF 130.6
+  mend both (side, then the diagonal turned over it): the angle between the two triangles, then the band's greatest angle and its sides over 90
+     the laugh: as it stands 167.0 (band 167.0, 1 over 90); side 31.6 (band 44.9, 0 over 90); swap 5.4 (band 44.9, 0 over 90); both 8.3 (band 44.9, 0 over 90)
+     jawOpen alone at 1: as it stands 144.1 (band 144.1, 1 over 90); side 1.3 (band 49.7, 0 over 90); swap 83.7 (band 83.7, 0 over 90); both 0.2 (band 49.7, 0 over 90)
+     mouthRollLower alone at 1: as it stands 112.8 (band 112.8, 1 over 90); side 112.8 (band 112.8, 1 over 90); swap 65.9 (band 84.6, 0 over 90); both 65.9 (band 84.6, 0 over 90)
+     viseme_FF alone at 1: as it stands 130.6 (band 130.6, 2 over 90); side 130.6 (band 130.6, 2 over 90); swap 38.2 (band 91.1, 1 over 90); both 38.2 (band 91.1, 1 over 90)
+     viseme_PP alone at 1: as it stands 85.9 (band 107.5, 1 over 90); side 85.9 (band 107.5, 1 over 90); swap 19.0 (band 107.5, 1 over 90); both 19.0 (band 107.5, 1 over 90)
+     jawOpen alone at 0.5: as it stands 145.2 (band 145.2, 1 over 90); side 1.1 (band 51.2, 0 over 90); swap 44.3 (band 51.2, 0 over 90); both 0.3 (band 51.2, 0 over 90)
+     both: every shape alone at 1 that takes the band past 90 degrees: mouthClose 131.0; viseme_PP 107.5; viseme_FF 91.1; vince_toothpickBite 94.3; as it stands: jawOpen 144.1; mouthClose 131.0; mouthRollLower 112.8; viseme_PP 107.5; viseme_FF 130.6; vince_toothpickBite 94.3
+  mend side at a share of the way (side:<share>): the angle between the two triangles at the laugh, the band's greatest and its sides over 90, how far the point stands from where it stood at the laugh
+     1.00: 31.6 (band 44.9, 0 over 90); 1.42 mm; jawOpen alone at 1: 1.3
+     0.90: 34.2 (band 44.9, 0 over 90); 1.28 mm; jawOpen alone at 1: 65.0
+     0.80: 38.5 (band 44.9, 0 over 90); 1.14 mm; jawOpen alone at 1: 120.1
+     0.75: 42.0 (band 44.9, 0 over 90); 1.07 mm; jawOpen alone at 1: 128.1
+     0.70: 47.2 (band 47.2, 0 over 90); 1.00 mm; jawOpen alone at 1: 132.5
+     0.65: 55.6 (band 55.6, 0 over 90); 0.93 mm; jawOpen alone at 1: 135.4
+     0.60: 70.5 (band 70.5, 0 over 90); 0.85 mm; jawOpen alone at 1: 137.3
+     0.55: 96.9 (band 96.9, 1 over 90); 0.78 mm; jawOpen alone at 1: 138.7
+     0.50: 131.0 (band 131.0, 1 over 90); 0.71 mm; jawOpen alone at 1: 139.8
+     0.25: 174.5 (band 174.5, 1 over 90); 0.36 mm; jawOpen alone at 1: 142.8
+the three sizes drawn (lead's B4411 A), read in this order, the first that meets all four bars goes to the gate: 0.60, 0.75, 0.90
+the four bars: crease px in the readers' box at most 50; line 1040's row at most 90 at the laugh; the second line at most 73 px; the gap 0.235 to 0.25

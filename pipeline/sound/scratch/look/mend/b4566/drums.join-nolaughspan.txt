@@ -1,0 +1,28 @@
+drum the rail from tick 17568 to 17636 (held until tick 17635): 6 knock marks at 17576, 17585, 17594, 17603, 17612, 17620; taps started on them 6
+drum the rail from tick 18400 to 18468 (held until tick 18467): 6 knock marks at 18408, 18417, 18426, 18435, 18444, 18452; taps started on them 6
+drum the rail from tick 19340 to 19408 (held until tick 19407): 6 knock marks at 19348, 19357, 19366, 19375, 19384, 19392; taps started on them 6
+drum the rail from tick 23644 to 23712 (held until tick 23711): 6 knock marks at 23652, 23661, 23670, 23679, 23688, 23696; taps started on them 6
+drum the rail from tick 23964 to 24032 (held until tick 24031): 6 knock marks at 23972, 23981, 23990, 23999, 24008, 24016; taps started on them 6
+drum the rail from tick 25796 to 25864 (held until tick 25863): 6 knock marks at 25804, 25813, 25822, 25831, 25840, 25848; taps started on them 6
+drum the rail from tick 26476 to 26544 (held until tick 26543): 6 knock marks at 26484, 26493, 26502, 26511, 26520, 26528; taps started on them 6
+drum the rail from tick 30124 to 30192 (held until tick 30191): 6 knock marks at 30132, 30141, 30150, 30159, 30168, 30176; taps started on them 6
+drum the rail from tick 30772 to 30840 (held until tick 30839): 6 knock marks at 30780, 30789, 30798, 30807, 30816, 30824; taps started on them 6
+drum the rail from tick 32000 to 32068 (held until tick 32067): 6 knock marks at 32008, 32017, 32026, 32035, 32044, 32052; taps started on them 6
+drum the rail from tick 35008 to 35076 (held until tick 35075): 6 knock marks at 35016, 35025, 35034, 35043, 35052, 35060; taps started on them 6
+drum the rail from tick 39372 to 39440 (held until tick 39439): 6 knock marks at 39380, 39389, 39398, 39407, 39416, 39424; taps started on them 6
+drum the rail from tick 39924 to 39992 (held until tick 39991): 6 knock marks at 39932, 39941, 39950, 39959, 39968, 39976; taps started on them 6
+drum the rail from tick 43752 to 43820 (held until tick 43819): 6 knock marks at 43760, 43769, 43778, 43787, 43796, 43804; taps started on them 6
+drum the rail from tick 45820 to 45888 (held until tick 45887): 6 knock marks at 45828, 45837, 45846, 45855, 45864, 45872; taps started on them 6
+drum the rail from tick 46128 to 46196 (held until tick 46195): 6 knock marks at 46136, 46145, 46154, 46163, 46172, 46180; taps started on them 6
+drum the rail from tick 48548 to 48616 (held until tick 48615): 6 knock marks at 48556, 48565, 48574, 48583, 48592, 48600; taps started on them 6
+drum the rail from tick 50248 to 50316 (held until tick 50315): 6 knock marks at 50256, 50265, 50274, 50283, 50292, 50300; taps started on them 6
+drum the rail from tick 53120 to 53188 (held until tick 53187): 6 knock marks at 53128, 53137, 53146, 53155, 53164, 53172; taps started on them 6
+drum the rail from tick 53856 to 53924 (held until tick 53923): 6 knock marks at 53864, 53873, 53882, 53891, 53900, 53908; taps started on them 6
+drum the rail from tick 57516 to 57584 (held until tick 57583): 6 knock marks at 57524, 57533, 57542, 57551, 57560, 57568; taps started on them 6
+drum the rail from tick 62108 to 62176 (held until tick 62175): 6 knock marks at 62116, 62125, 62134, 62143, 62152, 62160; taps started on them 6
+drum the rail from tick 64472 to 64540 (held until tick 64539): 6 knock marks at 64480, 64489, 64498, 64507, 64516, 64524; taps started on them 6
+drum the rail from tick 66828 to 66896 (held until tick 66895): 6 knock marks at 66836, 66845, 66854, 66863, 66872, 66880; taps started on them 6
+drum the rail from tick 69412 to 69480 (held until tick 69451): 6 knock marks at 69420, 69429, 69438, 69447, 69456, 69464; taps started on them 4; marks with no tap: 69456, 69464
+drum the rail from tick 70072 to 70140 (held until tick 70139): 6 knock marks at 70080, 70089, 70098, 70107, 70116, 70124; taps started on them 6
+night ends in tick 71492; 2098 sound rows; Donnie drums the rail 26 times; knock marks 156; taps started 154; taps on a mark 154; taps on no mark 0
+Donnie's actions started, by name: {"idle":192,"ante":12,"fix his hair":22,"look at his cards":12,"knock":9,"eat a peanut":19,"ask for cards":12,"sip":12,"play with his chain":25,"show his cards":9,"lean back":10,"call":9,"push a bet":15,"raise":4,"drum the rail":26,"laugh":4,"pull in the pot":4,"fold":3,"top up":1,"lean in":1}

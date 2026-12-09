@@ -101,9 +101,20 @@ describe("a lost WebGL context at the desktop page with mouse hands (M45)", () =
     await page.click("#sit");
     await page.waitForFunction(() => (window as any).vrPoker.seated());
   }, 120_000);
-  afterAll(async () => {
+  // B4183 (2b), a TEST change: the browser and the server are closed inside the last case's own body and its own
+  // limit when the file is read whole; this hook then has nothing left to close. No limit is changed. Why: in a
+  // read of the whole page group (Dec 8, 2026, the page builder's machine, software drawing) the three cases
+  // passed and the file failed on this hook ("Hook timed out in 10000ms"); read alone the hook had passed. A
+  // read that leaves the last case out still closes here, under the hook's own 10 s.
+  let closed = false;
+  const closeAll = async () => {
+    if (closed) return;
+    closed = true;
     await browser?.close();
     await server?.close();
+  };
+  afterAll(async () => {
+    await closeAll();
   });
 
   it("holds the night while the context is lost, and goes on at the restore", async () => {
@@ -237,6 +248,7 @@ describe("a lost WebGL context at the desktop page with mouse hands (M45)", () =
   // there the hands are the visitor's and the men play on by themselves. No test waits some thousands of live
   // ticks for that hand (kit/05, Tests: nothing waits on wall time).
   it("a loss in the middle of a hand, with money in the pot: the sitting ends, and 'Sit down' goes on with the same hand", async () => {
+    try {
     await page.goto(`http://127.0.0.1:${port}/?seed=2&preset=hand.before-draw&w=640&h=360`, { waitUntil: "load" });
     await page.waitForFunction(() => (window as any).vrPoker?.ready);
     await page.evaluate(() => (window as any).vrPoker.ready);
@@ -315,5 +327,10 @@ describe("a lost WebGL context at the desktop page with mouse hands (M45)", () =
         `Stacks and pot together: ${sum(before)} before, ${sum(sat)} after "Sit down", ${sum(on)} 30 frames later. ` +
         `Ends by the hold: ${on.hold.ends}. Page errors: ${errors.length}. Errors on the console: ${consoleErrors.length}.`,
     );
+    } finally {
+      // The last case: the close is inside this body and this case's limit (B4183 (2b)); the lines above are
+      // left at their own indent so that the change reads as these few lines.
+      await closeAll();
+    }
   }, 240_000);
 });

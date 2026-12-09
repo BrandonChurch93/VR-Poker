@@ -1,0 +1,84 @@
+// PROBE (not kept): a thrown boombox and a thrown extinguisher, by parts (B2817 (6)).
+import { it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx, type Thing, type Vec3, type World } from "../src/core/world";
+import { HAND, SEATS, SIM, TABLE, kindOf, makeThing, system } from "../src/scenes/table";
+import { halfOf, radiusOf } from "../src/scenes/table/things";
+
+const clock = clockNumbers();
+const hz = clock.tickHz;
+const HEAD: Vec3 = [SEATS.Vince.at[0], config.seat.eyeHeightM, SEATS.Vince.at[1]];
+const run = (kind: string, from: Vec3, speed: number, aim: "level" | "head" | "lob") => {
+  const world: World = emptyWorld(config, config.seed);
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+  system.init(world, ctx);
+  let tick = 0;
+  const rows: { tick: number; h: World["things"]["happened"][number] }[] = [];
+  const step = (n = 1) => { for (let i = 0; i < n; i++, tick++) { world.tick = tick; system.step(world, stillInputs(tick, config), tick, ctx); for (const h of world.things.happened) rows.push({ tick, h }); } };
+  step(3);
+  const t: Thing = makeThing(world.things, kind, [0.2, TABLE.feltY + kindOf(kind).size[1] / 2, 0.1], { id: "bought.1", owner: "You", data: { bought: "bought.1", item: kind } });
+  step(5);
+  const o = HAND.gripOffset;
+  const hand = (at: Vec3) => { world.hands.right.wrist = { p: [at[0] - o[0], at[1] - o[1], at[2] - o[2]], q: [0, 0, 0, 1] }; };
+  let d: Vec3 = [HEAD[0] - from[0], aim === "level" ? 0 : HEAD[1] - from[1], HEAD[2] - from[2]];
+  if (aim === "lob") {
+    // the angle that carries it to the head's height at the head's distance, at this speed (the low one), if any
+    const far = Math.sqrt(d[0] ** 2 + d[2] ** 2);
+    const up = HEAD[1] - from[1];
+    const g = SIM.gravity;
+    const disc = speed ** 4 - g * (g * far * far + 2 * up * speed * speed);
+    if (disc < 0) return null;
+    const ang = Math.atan((speed * speed - Math.sqrt(disc)) / (g * far));
+    d = [d[0] / far * Math.cos(ang), Math.sin(ang), d[2] / far * Math.cos(ang)];
+  }
+  const len = Math.sqrt(d[0] ** 2 + d[1] ** 2 + d[2] ** 2);
+  const u: Vec3 = [d[0] / len, d[1] / len, d[2] / len];
+  // the hand is drawn back 6 ticks of travel behind `from`, takes the thing there, and comes forward to `from` at `speed`
+  const back: Vec3 = [from[0] - (u[0] * speed * 6) / hz, from[1] - (u[1] * speed * 6) / hz, from[2] - (u[2] * speed * 6) / hz];
+  hand(back);
+  world.hands.right.pinch = 1;
+  world.hands.right.holds = t.id;
+  step(20);
+  const heldAt: Vec3 = [t.p[0], t.p[1], t.p[2]];
+  for (let i = 1; i <= 6; i++) { hand([back[0] + (u[0] * speed * i) / hz, back[1] + (u[1] * speed * i) / hz, back[2] + (u[2] * speed * i) / hz]); step(1); }
+  const leftAt: Vec3 = [t.p[0], t.p[1], t.p[2]];
+  world.hands.right.holds = null;
+  world.hands.right.pinch = 0;
+  const at0 = rows.length;
+  const tick0 = tick;
+  step(1);
+  const v0 = Math.sqrt(t.v[0] ** 2 + t.v[1] ** 2 + t.v[2] ** 2);
+  let near = Infinity, nearV = 0, nearAt: Vec3 = [0, 0, 0], nearTick = 0, nearFlat = Infinity;
+  for (let i = 0; i < 300; i++) {
+    const dd = Math.sqrt((t.p[0] - HEAD[0]) ** 2 + (t.p[1] - HEAD[1]) ** 2 + (t.p[2] - HEAD[2]) ** 2);
+    if (dd < near) { near = dd; nearV = Math.sqrt(t.v[0] ** 2 + t.v[1] ** 2 + t.v[2] ** 2); nearAt = [t.p[0], t.p[1], t.p[2]]; nearTick = tick - tick0; }
+    nearFlat = Math.min(nearFlat, Math.sqrt((t.p[0] - HEAD[0]) ** 2 + (t.p[2] - HEAD[2]) ** 2));
+    step(1);
+  }
+  const mine = rows.slice(at0).filter((r) => r.h.id === t.id);
+  const f = (v: Vec3) => `(${v.map((x) => x.toFixed(2)).join(", ")})`;
+  const firsts = mine.slice(0, 5).map((r) => `${r.h.what} on ${r.h.on} ${r.h.speed.toFixed(2)} m/s at +${r.tick - tick0}`).join("; ");
+  const hitV = mine.find((r) => r.h.what === "hit" && r.h.on === "Vince");
+  return { v0, heldAt: f(heldAt), leftAt: f(leftAt), near, nearV, nearAt: f(nearAt), nearTick, nearFlat, rest: `${t.where} ${f(t.p)}`, firsts, hitV: hitV ? `${hitV.h.speed.toFixed(2)} m/s at +${hitV.tick - tick0}, its middle at ${f(hitV.h.at)}` : "none", n: mine.length };
+};
+
+it("a thrown boombox and a thrown extinguisher, by parts", () => {
+  const out: string[] = [];
+  out.push(`Vince's seat (${SEATS.Vince.at.join(", ")}), his solid a round post of radius ${SEATS.Vince.solidRadius} m from floor to ceiling; "his head" here: ${HEAD.map((x) => x.toFixed(3)).join(", ")} (his seat at the eyes' height of the config). Table radius ${TABLE.radius}, felt radius ${TABLE.feltRadius}, felt top ${TABLE.feltY}, rail top ${(TABLE.feltY + TABLE.railRise).toFixed(3)}. SIM.maxSpeed ${SIM.maxSpeed}, wallBounce ${SIM.wallBounce}, bounceMin ${SIM.bounceMin}.`);
+  for (const kind of ["boombox", "extinguisher"]) {
+    const k = kindOf(kind);
+    const probe = makeThing(emptyWorld(config, config.seed).things, kind, [0, 1, 0], { id: "x" });
+    out.push(`\n${kind}: mass ${k.mass} kg, size ${k.size.join(" x ")}, radius by the solver ${radiusOf(probe).toFixed(3)} m, half height ${halfOf(probe).toFixed(3)} m, bounce ${k.bounce}; stops with its middle ${(SEATS.Vince.solidRadius + radiusOf(probe)).toFixed(3)} m from his axis at the nearest.`);
+    for (const [name, from] of [["from before the chest, outside the table's edge (0.15, 1.00, 0.75)", [0.15, 1.0, 0.75]], ["from over the felt (0.15, 1.05, 0.40)", [0.15, 1.05, 0.4]], ["from head height over the rail (0.15, 1.25, 0.56)", [0.15, 1.25, 0.56]]] as [string, Vec3][]) {
+      for (const aim of ["level", "head", "lob"] as const) {
+        for (const speed of [2, 4, 6, 9, 14, 18]) {
+          const r = run(kind, from, speed, aim);
+          if (!r) { out.push(`  ${name}, ${aim}, ${speed} m/s: no lob reaches at this speed`); continue; }
+          out.push(`  ${name}, ${aim}, asked ${speed} m/s: held at ${r.heldAt}, left the hand at ${r.leftAt} with ${r.v0.toFixed(2)} m/s; rows (${r.n}): ${r.firsts || "none"}; hit on Vince: ${r.hitV}; nearest to his head ${r.near.toFixed(3)} m (flat ${r.nearFlat.toFixed(3)}) at ${r.nearAt}, +${r.nearTick} ticks, going ${r.nearV.toFixed(2)} m/s; at rest ${r.rest}`);
+        }
+      }
+    }
+  }
+  console.log(out.join("\n"));
+});

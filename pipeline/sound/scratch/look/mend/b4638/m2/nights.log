@@ -1,0 +1,272 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ |unit| tests/livesound.listread.test.ts (5 tests) 25680ms
+     ✓ before it is called no line is timed from the list, and silentLengths says so in its words  987ms
+     ✓ seed 2: the list read ends in tick 71,492 with 2,061 sound rows; silent lengths in tick 67,059 with 1,989; each says which in its first line and in its kept take, under two names  24341ms
+ ✓ |unit| tests/faces.sal-laugh-nights.test.ts (2 tests) 24068ms
+     ✓ Sal laughs aloud in >= 8 of 10 nights, <= 4 times per night, with no row repeated inside lockout  22188ms
+     ✓ with the laugh pool dry, Sal never laughs (no silent laughing face)  1821ms
+ ✓ |unit| tests/faces.laugh-sound.test.ts (6 tests) 2797ms
+     ✓ resolves shipped vs planned-only laugh rows directly from public/audio/manifest.json  598ms
+     ✓ Sal and Donnie never play the same laugh row twice running; a man with 0 shipped laugh rows smiles instead  910ms
+     ✓ B679 (2): every cue row in script/lines.json (and D2.106) plays its file or sound_id file, and does nothing in silence  758ms
+stdout | tests/men.rowswhole.test.ts > the rows whole: config.game.orderedRowsWhole > with the key false the three nights are the standing ones, no step waits at the gate and nothing of it is written
+MEASURED key false, seed 2: last tick 67059, chained sha256 e2a102439332e890…, the standing reading; 13 hands, 88.5 s a hand between starts (mean); steps held at the gate 0
+MEASURED key false, seed 3: last tick 96413, chained sha256 8c4ef5b5d9933ec2…, the standing reading; 18 hands, 89.1 s a hand between starts (mean); steps held at the gate 0
+MEASURED key false, seed 1987: last tick 113921, chained sha256 ce02366e72ee7eff…, the standing reading; 23 hands, 82.6 s a hand between starts (mean); steps held at the gate 0
+
+stdout | tests/talk.siren.test.ts > the siren and the table: kit/addenda/014 > a night in which no siren is due is the night as it stands: the chained sha256 of world.game and world.talk of seeds 2, 3 and 1987
+MEASURED no siren due, seed 2: last tick 67059, chained sha256 e2a102439332e890…, the standing reading; D1.m15's lines said 0 times
+MEASURED no siren due, seed 3: last tick 96413, chained sha256 8c4ef5b5d9933ec2…, the standing reading; D1.m15's lines said 0 times
+MEASURED no siren due, seed 1987: last tick 113921, chained sha256 ce02366e72ee7eff…, the standing reading; D1.m15's lines said 0 times
+
+stdout | tests/talk.siren.test.ts > the siren and the table: kit/addenda/014 > the game alone: the chained sha256 of world.game of the same three nights, apart from the talk (B3923 (1))
+MEASURED no siren due, seed 2: chained sha256 of world.game alone ea2edb93d2ecbb64…
+MEASURED no siren due, seed 3: chained sha256 of world.game alone a2783a54a580149d…
+MEASURED no siren due, seed 1987: chained sha256 of world.game alone d1abd424e7e25f96…
+
+stdout | tests/men.rowswhole.test.ts > the rows whole: config.game.orderedRowsWhole > with the key true: Sal's ordered rows run whole, no order is dropped, the player's step is never held, and a row holds no step longer than its own length
+MEASURED key true, seed 2: 13 hands (key false 13), 97.5 s a hand between starts, mean (key false 88.5), last tick 73521 (67059); Sal's ordered actions with a built row 151, whole 151, the row longer than the engine's seconds in 140; rows that held a step 104, 134.2 s in all, the longest 2.8 s at Sal|deal the draw|0|63332; by seat {"Donnie":1937,"Sal":5414,"Vince":700}; orders that waited in his queue 3, 2.7 s in all, the longest 1.4 s; for the player 3, for a man none; dropped 0
+MEASURED key true, seed 3: 18 hands (key false 18), 99.7 s a hand between starts, mean (key false 89.1), last tick 108218 (96413); Sal's ordered actions with a built row 222, whole 222, the row longer than the engine's seconds in 204; rows that held a step 163, 214.5 s in all, the longest 2.97 s at Sal|deal the draw|0|45768; by seat {"Donnie":2896,"Sal":8334,"Vince":1638}; orders that waited in his queue 6, 5.7 s in all, the longest 1.33 s; for the player 6, for a man none; dropped 0
+MEASURED key true, seed 1987: 23 hands (key false 23), 92.6 s a hand between starts, mean (key false 82.6), last tick 127489 (113921); Sal's ordered actions with a built row 275, whole 275, the row longer than the engine's seconds in 253; rows that held a step 185, 239.2 s in all, the longest 3.05 s at Sal|deal the draw|0|48748; by seat {"Donnie":3180,"Sal":9779,"Vince":1390}; orders that waited in his queue 5, 3.4 s in all, the longest 1.07 s; for the player 5, for a man none; dropped 0
+
+ ✓ |unit| tests/men.rowswhole.test.ts (3 tests) 159801ms
+     ✓ with the key false the three nights are the standing ones, no step waits at the gate and nothing of it is written  82055ms
+     ✓ with the key true: Sal's ordered rows run whole, no order is dropped, the player's step is never held, and a row holds no step longer than its own length  77742ms
+stdout | tests/talk.siren.test.ts > the siren and the table: kit/addenda/014 > the nights as the game plays them, with the room's own street on and no siren given here: the pinned readings of seeds 2, 3 and 1987
+MEASURED the room has no street in this tree, seed 2: last tick 67059, chained sha256 e2a102439332e890…, the standing reading, no siren
+MEASURED the room has no street in this tree, seed 3: last tick 96413, chained sha256 8c4ef5b5d9933ec2…, the standing reading, no siren
+MEASURED the room has no street in this tree, seed 1987: last tick 113921, chained sha256 ce02366e72ee7eff…, the standing reading, no siren
+
+stdout | tests/talk.siren.test.ts > the siren and the table: kit/addenda/014 > a siren due: two a night (minutes 7 and 14) > the nights are read
+MEASURED seed 2: 13 hands, last tick 66283; 2 siren(s); chained sha256 of world.game and world.talk e03ac2bcf37a023b…
+MEASURED   due at tick 25199, started at tick 31318 (held 102 s for a calm table), hand 6 (middle); sound ends at 31929, the quiet ends at 32122 (13.4 s); D1.m15 said: D1.164 Donnie at 7.2 s, D1.165 Sal at 10.8 s, D1.166 Vince at 12.2 s; starts of level 3 or 4 held: 0
+MEASURED   due at tick 50399, started at tick 50494 (held 1.6 s for a calm table), hand 10 (middle); sound ends at 51105, the quiet ends at 51105 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED seed 3: 18 hands, last tick 96601; 2 siren(s); chained sha256 of world.game and world.talk d0bca048c0d8a422…
+MEASURED   due at tick 25199, started at tick 26564 (held 22.8 s for a calm table), hand 6 (middle); sound ends at 27175, the quiet ends at 27368 (13.4 s); D1.m15 said: D1.164 Donnie at 7.2 s, D1.165 Sal at 10.8 s, D1.166 Vince at 12.2 s; starts of level 3 or 4 held: 0
+MEASURED   due at tick 50399, started at tick 54672 (held 71.2 s for a calm table), hand 11 (middle); sound ends at 55283, the quiet ends at 55283 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED seed 1987: 23 hands, last tick 113784; 2 siren(s); chained sha256 of world.game and world.talk 2b942b313fb4a0b4…
+MEASURED   due at tick 25199, started at tick 25212 (held 0.2 s for a calm table), hand 5 (middle); sound ends at 25823, the quiet ends at 25823 (10.2 s); D1.m15 set off and dropped unsaid; starts of level 3 or 4 held: 0
+MEASURED   due at tick 50399, started at tick 58041 (held 127.4 s for a calm table), hand 12 (middle); sound ends at 58652, the quiet ends at 58905 (14.4 s); D1.m15 said: D1.164 Donnie at 8.2 s, D1.165 Sal at 11.8 s, D1.166 Vince at 13.2 s; starts of level 3 or 4 held: 0
+
+stdout | tests/talk.siren.test.ts > the siren and the table: kit/addenda/014 > a siren due: two a night (minutes 7 and 14) > 1. no line of level 3 or 4 but D1.m15's starts inside a quiet
+MEASURED rule 1, two a night (minutes 7 and 14): 6 quiets over the three nights; 20 lines started inside one, every one of level 1 or 2 or D1.m15's own; 0 starts of level 3 or 4 were held, the longest 0.0 s
+
+stdout | tests/talk.siren.test.ts > the siren and the table: kit/addenda/014 > a siren due: two a night (minutes 7 and 14) > 2. no line is cut by a siren: none is being said on the tick one starts
+MEASURED rule 2, two a night (minutes 7 and 14): 6 sirens started over the three nights; lines being said on the tick of a start 0; lines cut on that tick 0
+
+stdout | tests/talk.siren.test.ts > the siren and the table: kit/addenda/014 > a siren due: two a night (minutes 7 and 14) > 3. no hand has two exchanges (D1.m15 is its hand's one)
+MEASURED rule 3, two a night (minutes 7 and 14): 54 hands over the three nights; 29 have an exchange or story that started in them, each exactly one
+
+stdout | tests/talk.siren.test.ts > the siren and the table: kit/addenda/014 > a siren due: two a night (minutes 7 and 14) > 4. D1.m15 is said at most once a night, never without a siren, only in the middle of the night, its first line 6.45 s and its own wait after the start
+MEASURED rule 4, two a night (minutes 7 and 14): D1.m15 was said in 3 of the three nights; its first line started 7.20, 7.20, 8.20 s after the siren's start
+
+stdout | tests/talk.siren.test.ts > the siren and the table: kit/addenda/014 > a siren due: one every 24 s from second 30 > the nights are read
+MEASURED seed 2: 13 hands, last tick 65434; 45 siren(s); chained sha256 of world.game and world.talk 8185636cdce0f4cb…
+MEASURED   due at tick 1799, started at tick 3363 (held 26.1 s for a calm table), hand 1 (early); sound ends at 3974, the quiet ends at 3974 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 3974, started at tick 3975 (held 0 s for a calm table), hand 1 (early); sound ends at 4586, the quiet ends at 4586 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 1 (longest 3.8 s; D4.m01 dropped)
+MEASURED   due at tick 4679, started at tick 5199 (held 8.7 s for a calm table), hand 1 (early); sound ends at 5810, the quiet ends at 5810 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 6119, started at tick 6175 (held 0.9 s for a calm table), hand 1 (early); sound ends at 6786, the quiet ends at 6786 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 7559, started at tick 8272 (held 11.9 s for a calm table), hand 2 (early); sound ends at 8883, the quiet ends at 8883 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 8999, started at tick 9000 (held 0 s for a calm table), hand 2 (early); sound ends at 9611, the quiet ends at 9611 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 10439, started at tick 10627 (held 3.1 s for a calm table), hand 2 (early); sound ends at 11238, the quiet ends at 11238 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 11879, started at tick 11889 (held 0.2 s for a calm table), hand 2 (early); sound ends at 12500, the quiet ends at 12500 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 13319, started at tick 14483 (held 19.4 s for a calm table), hand 3 (early); sound ends at 15094, the quiet ends at 15094 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 15094, started at tick 15095 (held 0 s for a calm table), hand 3 (early); sound ends at 15706, the quiet ends at 15706 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 16199, started at tick 16262 (held 1.1 s for a calm table), hand 3 (early); sound ends at 16873, the quiet ends at 16873 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 17639, started at tick 17640 (held 0 s for a calm table), hand 3 (early); sound ends at 18251, the quiet ends at 18251 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 19079, started at tick 19257 (held 3 s for a calm table), hand 3 (early); sound ends at 19868, the quiet ends at 19868 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 20519, started at tick 20664 (held 2.4 s for a calm table), hand 4 (early); sound ends at 21275, the quiet ends at 21275 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 21959, started at tick 21960 (held 0 s for a calm table), hand 4 (early); sound ends at 22571, the quiet ends at 22571 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 23399, started at tick 23433 (held 0.6 s for a calm table), hand 4 (early); sound ends at 24044, the quiet ends at 24044 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 24839, started at tick 25527 (held 11.5 s for a calm table), hand 4 (early); sound ends at 26138, the quiet ends at 26138 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 26279, started at tick 30669 (held 73.2 s for a calm table), hand 6 (middle); sound ends at 31280, the quiet ends at 31473 (13.4 s); D1.m15 said: D1.164 Donnie at 7.2 s, D1.165 Sal at 10.8 s, D1.166 Vince at 12.2 s; starts of level 3 or 4 held: 0
+MEASURED   due at tick 31473, started at tick 36132 (held 77.7 s for a calm table), hand 7 (middle); sound ends at 36743, the quiet ends at 36743 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 36743, started at tick 36744 (held 0 s for a calm table), hand 7 (middle); sound ends at 37355, the quiet ends at 37355 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 37355, started at tick 37437 (held 1.4 s for a calm table), hand 7 (middle); sound ends at 38048, the quiet ends at 38048 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 38048, started at tick 38049 (held 0 s for a calm table), hand 7 (middle); sound ends at 38660, the quiet ends at 38660 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 38660, started at tick 38679 (held 0.3 s for a calm table), hand 7 (middle); sound ends at 39290, the quiet ends at 39290 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 39290, started at tick 39291 (held 0 s for a calm table), hand 7 (middle); sound ends at 39902, the quiet ends at 39902 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 39902, started at tick 39903 (held 0 s for a calm table), hand 7 (middle); sound ends at 40514, the quiet ends at 40514 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 40514, started at tick 40515 (held 0 s for a calm table), hand 8 (middle); sound ends at 41126, the quiet ends at 41126 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 41126, started at tick 41127 (held 0 s for a calm table), hand 8 (middle); sound ends at 41738, the quiet ends at 41738 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 41738, started at tick 41749 (held 0.2 s for a calm table), hand 8 (middle); sound ends at 42360, the quiet ends at 42360 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 42360, started at tick 42361 (held 0 s for a calm table), hand 8 (middle); sound ends at 42972, the quiet ends at 42972 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 43559, started at tick 43789 (held 3.8 s for a calm table), hand 8 (middle); sound ends at 44400, the quiet ends at 44400 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 44999, started at tick 53642 (held 144.1 s for a calm table), hand 11 (middle); sound ends at 54253, the quiet ends at 54253 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 54253, started at tick 54254 (held 0 s for a calm table), hand 11 (middle); sound ends at 54865, the quiet ends at 54865 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 54865, started at tick 54981 (held 1.9 s for a calm table), hand 11 (middle); sound ends at 55592, the quiet ends at 55592 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 55592, started at tick 55730 (held 2.3 s for a calm table), hand 11 (middle); sound ends at 56341, the quiet ends at 56341 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 56341, started at tick 56342 (held 0 s for a calm table), hand 11 (middle); sound ends at 56953, the quiet ends at 56953 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 56953, started at tick 57154 (held 3.4 s for a calm table), hand 11 (middle); sound ends at 57765, the quiet ends at 57765 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 57765, started at tick 57766 (held 0 s for a calm table), hand 12 (middle); sound ends at 58377, the quiet ends at 58377 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 58377, started at tick 58378 (held 0 s for a calm table), hand 12 (middle); sound ends at 58989, the quiet ends at 58989 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 58989, started at tick 60433 (held 24.1 s for a calm table), hand 12 (middle); sound ends at 61044, the quiet ends at 61044 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 61044, started at tick 61078 (held 0.6 s for a calm table), hand 12 (middle); sound ends at 61689, the quiet ends at 61689 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 61689, started at tick 61727 (held 0.6 s for a calm table), hand 12 (middle); sound ends at 62338, the quiet ends at 62338 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 62338, started at tick 62386 (held 0.8 s for a calm table), hand 12 (middle); sound ends at 62997, the quiet ends at 62997 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 62997, started at tick 63754 (held 12.6 s for a calm table), hand 12 (middle); sound ends at 64365, the quiet ends at 64365 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 64365, started at tick 64807 (held 7.4 s for a calm table), hand 13 (late); sound ends at 65418, the quiet ends at 65418 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 65418, started at tick 65419 (held 0 s for a calm table), hand 13 (late); sound ends at 66030, the quiet ends at the night's end (); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED seed 3: 18 hands, last tick 95469; 61 siren(s); chained sha256 of world.game and world.talk da52e4b4da7b6fc2…
+MEASURED   due at tick 1799, started at tick 3363 (held 26.1 s for a calm table), hand 1 (early); sound ends at 3974, the quiet ends at 3974 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 3974, started at tick 3975 (held 0 s for a calm table), hand 1 (early); sound ends at 4586, the quiet ends at 4586 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 1 (longest 3.8 s; D4.m01 dropped)
+MEASURED   due at tick 4679, started at tick 4949 (held 4.5 s for a calm table), hand 1 (early); sound ends at 5560, the quiet ends at 5560 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 6119, started at tick 6230 (held 1.9 s for a calm table), hand 1 (early); sound ends at 6841, the quiet ends at 6841 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 7559, started at tick 7560 (held 0 s for a calm table), hand 2 (early); sound ends at 8171, the quiet ends at 8171 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 8999, started at tick 9050 (held 0.9 s for a calm table), hand 2 (early); sound ends at 9661, the quiet ends at 9661 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 10439, started at tick 11059 (held 10.3 s for a calm table), hand 2 (early); sound ends at 11670, the quiet ends at 11670 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 11879, started at tick 11882 (held 0.1 s for a calm table), hand 3 (early); sound ends at 12493, the quiet ends at 12493 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 13319, started at tick 13687 (held 6.1 s for a calm table), hand 3 (early); sound ends at 14298, the quiet ends at 14298 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 14759, started at tick 14863 (held 1.7 s for a calm table), hand 3 (early); sound ends at 15474, the quiet ends at 15474 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 16199, started at tick 16200 (held 0 s for a calm table), hand 4 (early); sound ends at 16811, the quiet ends at 16811 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 17639, started at tick 17753 (held 1.9 s for a calm table), hand 4 (early); sound ends at 18364, the quiet ends at 18364 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 19079, started at tick 19080 (held 0 s for a calm table), hand 4 (early); sound ends at 19691, the quiet ends at 19691 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 20519, started at tick 27438 (held 115.3 s for a calm table), hand 6 (middle); sound ends at 28049, the quiet ends at 28242 (13.4 s); D1.m15 said: D1.164 Donnie at 7.2 s, D1.165 Sal at 10.8 s, D1.166 Vince at 12.2 s; starts of level 3 or 4 held: 0
+MEASURED   due at tick 28242, started at tick 32122 (held 64.7 s for a calm table), hand 7 (middle); sound ends at 32733, the quiet ends at 32733 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 32733, started at tick 32734 (held 0 s for a calm table), hand 7 (middle); sound ends at 33345, the quiet ends at 33345 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 33345, started at tick 38565 (held 87 s for a calm table), hand 8 (middle); sound ends at 39176, the quiet ends at 39176 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 39176, started at tick 44728 (held 92.5 s for a calm table), hand 9 (middle); sound ends at 45339, the quiet ends at 45339 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 45339, started at tick 45340 (held 0 s for a calm table), hand 9 (middle); sound ends at 45951, the quiet ends at 45951 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 45951, started at tick 46229 (held 4.6 s for a calm table), hand 9 (middle); sound ends at 46840, the quiet ends at 46840 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 46840, started at tick 46880 (held 0.7 s for a calm table), hand 9 (middle); sound ends at 47491, the quiet ends at 47491 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 47491, started at tick 47526 (held 0.6 s for a calm table), hand 9 (middle); sound ends at 48137, the quiet ends at 48137 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 48137, started at tick 48946 (held 13.5 s for a calm table), hand 9 (middle); sound ends at 49557, the quiet ends at 49557 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 49557, started at tick 49558 (held 0 s for a calm table), hand 10 (middle); sound ends at 50169, the quiet ends at 50169 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 50169, started at tick 50170 (held 0 s for a calm table), hand 10 (middle); sound ends at 50781, the quiet ends at 50781 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 50781, started at tick 51873 (held 18.2 s for a calm table), hand 10 (middle); sound ends at 52484, the quiet ends at 52484 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 52484, started at tick 52531 (held 0.8 s for a calm table), hand 10 (middle); sound ends at 53142, the quiet ends at 53142 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 53142, started at tick 53143 (held 0 s for a calm table), hand 10 (middle); sound ends at 53754, the quiet ends at 53754 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 53754, started at tick 54213 (held 7.7 s for a calm table), hand 10 (middle); sound ends at 54824, the quiet ends at 54824 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 54824, started at tick 54825 (held 0 s for a calm table), hand 11 (middle); sound ends at 55436, the quiet ends at 55436 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 55436, started at tick 55437 (held 0 s for a calm table), hand 11 (middle); sound ends at 56048, the quiet ends at 56048 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 56048, started at tick 56212 (held 2.7 s for a calm table), hand 11 (middle); sound ends at 56823, the quiet ends at 56823 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 56823, started at tick 64702 (held 131.3 s for a calm table), hand 13 (late); sound ends at 65313, the quiet ends at 65313 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 65313, started at tick 70123 (held 80.2 s for a calm table), hand 14 (late); sound ends at 70734, the quiet ends at 70734 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 70734, started at tick 70735 (held 0 s for a calm table), hand 14 (late); sound ends at 71346, the quiet ends at 71346 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 71346, started at tick 71463 (held 2 s for a calm table), hand 14 (late); sound ends at 72074, the quiet ends at 72074 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 72074, started at tick 72075 (held 0 s for a calm table), hand 14 (late); sound ends at 72686, the quiet ends at 72686 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 72686, started at tick 72687 (held 0 s for a calm table), hand 14 (late); sound ends at 73298, the quiet ends at 73298 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 73298, started at tick 77022 (held 62.1 s for a calm table), hand 15 (late); sound ends at 77633, the quiet ends at 77633 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 77633, started at tick 77634 (held 0 s for a calm table), hand 15 (late); sound ends at 78245, the quiet ends at 78245 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 78245, started at tick 78246 (held 0 s for a calm table), hand 15 (late); sound ends at 78857, the quiet ends at 78857 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 78857, started at tick 78858 (held 0 s for a calm table), hand 15 (late); sound ends at 79469, the quiet ends at 79469 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 79469, started at tick 79738 (held 4.5 s for a calm table), hand 15 (late); sound ends at 80349, the quiet ends at 80349 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 80349, started at tick 80492 (held 2.4 s for a calm table), hand 15 (late); sound ends at 81103, the quiet ends at 81103 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 81103, started at tick 81513 (held 6.8 s for a calm table), hand 15 (late); sound ends at 82124, the quiet ends at 82124 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 82124, started at tick 82235 (held 1.9 s for a calm table), hand 15 (late); sound ends at 82846, the quiet ends at 82846 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 82846, started at tick 82847 (held 0 s for a calm table), hand 16 (late); sound ends at 83458, the quiet ends at 83458 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 83458, started at tick 83459 (held 0 s for a calm table), hand 16 (late); sound ends at 84070, the quiet ends at 84070 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 84070, started at tick 84105 (held 0.6 s for a calm table), hand 16 (late); sound ends at 84716, the quiet ends at 84716 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 84716, started at tick 84717 (held 0 s for a calm table), hand 16 (late); sound ends at 85328, the quiet ends at 85328 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 85328, started at tick 85505 (held 3 s for a calm table), hand 16 (late); sound ends at 86116, the quiet ends at 86116 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 86116, started at tick 86117 (held 0 s for a calm table), hand 17 (late); sound ends at 86728, the quiet ends at 86728 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 86728, started at tick 86834 (held 1.8 s for a calm table), hand 17 (late); sound ends at 87445, the quiet ends at 87445 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 87445, started at tick 87446 (held 0 s for a calm table), hand 17 (late); sound ends at 88057, the quiet ends at 88057 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 88057, started at tick 88124 (held 1.1 s for a calm table), hand 17 (late); sound ends at 88735, the quiet ends at 88735 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 88735, started at tick 88736 (held 0 s for a calm table), hand 17 (late); sound ends at 89347, the quiet ends at 89347 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 89347, started at tick 90808 (held 24.4 s for a calm table), hand 17 (late); sound ends at 91419, the quiet ends at 91419 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 91419, started at tick 91584 (held 2.8 s for a calm table), hand 17 (late); sound ends at 92195, the quiet ends at 92195 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 92195, started at tick 92781 (held 9.8 s for a calm table), hand 18 (late); sound ends at 93392, the quiet ends at 93392 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 93392, started at tick 93393 (held 0 s for a calm table), hand 18 (late); sound ends at 94004, the quiet ends at 94004 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 94004, started at tick 94012 (held 0.1 s for a calm table), hand 18 (late); sound ends at 94623, the quiet ends at 94623 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED seed 1987: 23 hands, last tick 114550; 72 siren(s); chained sha256 of world.game and world.talk 3758a36277c271ea…
+MEASURED   due at tick 1799, started at tick 3363 (held 26.1 s for a calm table), hand 1 (early); sound ends at 3974, the quiet ends at 3974 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 3974, started at tick 3975 (held 0 s for a calm table), hand 1 (early); sound ends at 4586, the quiet ends at 4586 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 1 (longest 3.3 s; D4.m01 dropped)
+MEASURED   due at tick 4679, started at tick 4988 (held 5.2 s for a calm table), hand 1 (early); sound ends at 5599, the quiet ends at 5599 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 6119, started at tick 6175 (held 0.9 s for a calm table), hand 1 (early); sound ends at 6786, the quiet ends at 6786 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 7559, started at tick 7659 (held 1.7 s for a calm table), hand 1 (early); sound ends at 8270, the quiet ends at 8270 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 8999, started at tick 9000 (held 0 s for a calm table), hand 2 (early); sound ends at 9611, the quiet ends at 9611 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 10439, started at tick 10510 (held 1.2 s for a calm table), hand 2 (early); sound ends at 11121, the quiet ends at 11121 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 11879, started at tick 11880 (held 0 s for a calm table), hand 2 (early); sound ends at 12491, the quiet ends at 12491 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 13319, started at tick 18866 (held 92.5 s for a calm table), hand 4 (early); sound ends at 19477, the quiet ends at 19477 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 19477, started at tick 19478 (held 0 s for a calm table), hand 4 (early); sound ends at 20089, the quiet ends at 20089 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 20089, started at tick 20090 (held 0 s for a calm table), hand 4 (early); sound ends at 20701, the quiet ends at 20701 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 20701, started at tick 20925 (held 3.7 s for a calm table), hand 4 (early); sound ends at 21536, the quiet ends at 21536 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 21536, started at tick 21537 (held 0 s for a calm table), hand 4 (early); sound ends at 22148, the quiet ends at 22148 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 22148, started at tick 22180 (held 0.5 s for a calm table), hand 4 (early); sound ends at 22791, the quiet ends at 22791 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 22791, started at tick 22973 (held 3 s for a calm table), hand 4 (early); sound ends at 23584, the quiet ends at 23584 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 23584, started at tick 23585 (held 0 s for a calm table), hand 5 (middle); sound ends at 24196, the quiet ends at 24389 (13.4 s); D1.m15 said: D1.164 Donnie at 7.2 s, D1.165 Sal at 10.8 s, D1.166 Vince at 12.2 s; starts of level 3 or 4 held: 0
+MEASURED   due at tick 24839, started at tick 27854 (held 50.3 s for a calm table), hand 6 (middle); sound ends at 28465, the quiet ends at 28465 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 28465, started at tick 28466 (held 0 s for a calm table), hand 6 (middle); sound ends at 29077, the quiet ends at 29077 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 29077, started at tick 29349 (held 4.5 s for a calm table), hand 6 (middle); sound ends at 29960, the quiet ends at 29960 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 29960, started at tick 29961 (held 0 s for a calm table), hand 6 (middle); sound ends at 30572, the quiet ends at 30572 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 30599, started at tick 30600 (held 0 s for a calm table), hand 7 (middle); sound ends at 31211, the quiet ends at 31211 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 32039, started at tick 38220 (held 103 s for a calm table), hand 8 (middle); sound ends at 38831, the quiet ends at 38831 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 38831, started at tick 38832 (held 0 s for a calm table), hand 8 (middle); sound ends at 39443, the quiet ends at 39443 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 39443, started at tick 39609 (held 2.8 s for a calm table), hand 8 (middle); sound ends at 40220, the quiet ends at 40220 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 40220, started at tick 40311 (held 1.5 s for a calm table), hand 8 (middle); sound ends at 40922, the quiet ends at 40922 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 40922, started at tick 41177 (held 4.3 s for a calm table), hand 8 (middle); sound ends at 41788, the quiet ends at 41788 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 41788, started at tick 41789 (held 0 s for a calm table), hand 9 (middle); sound ends at 42400, the quiet ends at 42400 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 42400, started at tick 42401 (held 0 s for a calm table), hand 9 (middle); sound ends at 43012, the quiet ends at 43012 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 43012, started at tick 43013 (held 0 s for a calm table), hand 9 (middle); sound ends at 43624, the quiet ends at 43624 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 43624, started at tick 43652 (held 0.5 s for a calm table), hand 9 (middle); sound ends at 44263, the quiet ends at 44263 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 44999, started at tick 45744 (held 12.4 s for a calm table), hand 9 (middle); sound ends at 46355, the quiet ends at 46355 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 46439, started at tick 47795 (held 22.6 s for a calm table), hand 9 (middle); sound ends at 48406, the quiet ends at 48406 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 48406, started at tick 48407 (held 0 s for a calm table), hand 10 (middle); sound ends at 49018, the quiet ends at 49018 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 49319, started at tick 49462 (held 2.4 s for a calm table), hand 10 (middle); sound ends at 50073, the quiet ends at 50073 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 50759, started at tick 51149 (held 6.5 s for a calm table), hand 10 (middle); sound ends at 51760, the quiet ends at 51760 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 52199, started at tick 52416 (held 3.6 s for a calm table), hand 10 (middle); sound ends at 53027, the quiet ends at 53027 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 53639, started at tick 53640 (held 0 s for a calm table), hand 11 (middle); sound ends at 54251, the quiet ends at 54251 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 55079, started at tick 55080 (held 0 s for a calm table), hand 11 (middle); sound ends at 55691, the quiet ends at 55691 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 56519, started at tick 56555 (held 0.6 s for a calm table), hand 11 (middle); sound ends at 57166, the quiet ends at 57166 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 57959, started at tick 57960 (held 0 s for a calm table), hand 12 (middle); sound ends at 58571, the quiet ends at 58571 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 59399, started at tick 68825 (held 157.1 s for a calm table), hand 14 (late); sound ends at 69436, the quiet ends at 69436 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 69436, started at tick 69437 (held 0 s for a calm table), hand 14 (late); sound ends at 70048, the quiet ends at 70048 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 70048, started at tick 70072 (held 0.4 s for a calm table), hand 14 (late); sound ends at 70683, the quiet ends at 70683 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 70683, started at tick 70759 (held 1.3 s for a calm table), hand 14 (late); sound ends at 71370, the quiet ends at 71370 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 71370, started at tick 71371 (held 0 s for a calm table), hand 14 (late); sound ends at 71982, the quiet ends at 71982 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 71982, started at tick 71983 (held 0 s for a calm table), hand 14 (late); sound ends at 72594, the quiet ends at 72594 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 72594, started at tick 72715 (held 2 s for a calm table), hand 14 (late); sound ends at 73326, the quiet ends at 73326 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 73326, started at tick 73422 (held 1.6 s for a calm table), hand 14 (late); sound ends at 74033, the quiet ends at 74033 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 1 (longest 5.3 s; E8.m03 started after the quiet)
+MEASURED   due at tick 74033, started at tick 75307 (held 21.2 s for a calm table), hand 15 (late); sound ends at 75918, the quiet ends at 75918 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 75918, started at tick 75919 (held 0 s for a calm table), hand 15 (late); sound ends at 76530, the quiet ends at 76530 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 76530, started at tick 76724 (held 3.2 s for a calm table), hand 15 (late); sound ends at 77335, the quiet ends at 77335 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 77335, started at tick 77336 (held 0 s for a calm table), hand 15 (late); sound ends at 77947, the quiet ends at 77947 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 77947, started at tick 77950 (held 0.1 s for a calm table), hand 15 (late); sound ends at 78561, the quiet ends at 78561 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 78561, started at tick 79777 (held 20.3 s for a calm table), hand 15 (late); sound ends at 80388, the quiet ends at 80388 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 80388, started at tick 80802 (held 6.9 s for a calm table), hand 15 (late); sound ends at 81413, the quiet ends at 81413 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 81413, started at tick 81414 (held 0 s for a calm table), hand 16 (late); sound ends at 82025, the quiet ends at 82025 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 82439, started at tick 85139 (held 45 s for a calm table), hand 17 (late); sound ends at 85750, the quiet ends at 85750 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 85750, started at tick 85751 (held 0 s for a calm table), hand 17 (late); sound ends at 86362, the quiet ends at 86362 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 86362, started at tick 86442 (held 1.3 s for a calm table), hand 17 (late); sound ends at 87053, the quiet ends at 87053 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 87053, started at tick 87185 (held 2.2 s for a calm table), hand 17 (late); sound ends at 87796, the quiet ends at 87796 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 88199, started at tick 88438 (held 4 s for a calm table), hand 17 (late); sound ends at 89049, the quiet ends at 89049 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 89639, started at tick 89655 (held 0.3 s for a calm table), hand 18 (late); sound ends at 90266, the quiet ends at 90266 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 91079, started at tick 91174 (held 1.6 s for a calm table), hand 18 (late); sound ends at 91785, the quiet ends at 91785 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 92519, started at tick 93302 (held 13.1 s for a calm table), hand 19 (late); sound ends at 93913, the quiet ends at 93913 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 93959, started at tick 93960 (held 0 s for a calm table), hand 19 (late); sound ends at 94571, the quiet ends at 94571 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 95399, started at tick 95476 (held 1.3 s for a calm table), hand 19 (late); sound ends at 96087, the quiet ends at 96087 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 96839, started at tick 96857 (held 0.3 s for a calm table), hand 19 (late); sound ends at 97468, the quiet ends at 97468 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 98279, started at tick 98280 (held 0 s for a calm table), hand 20 (late); sound ends at 98891, the quiet ends at 98891 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 99719, started at tick 99731 (held 0.2 s for a calm table), hand 20 (late); sound ends at 100342, the quiet ends at 100342 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 101159, started at tick 101209 (held 0.8 s for a calm table), hand 20 (late); sound ends at 101820, the quiet ends at 101820 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 102599, started at tick 105585 (held 49.8 s for a calm table), hand 22 (late); sound ends at 106196, the quiet ends at 106196 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+MEASURED   due at tick 106196, started at tick 106197 (held 0 s for a calm table), hand 22 (late); sound ends at 106808, the quiet ends at 106808 (10.2 s); D1.m15 not set off; starts of level 3 or 4 held: 0
+
+stdout | tests/talk.siren.test.ts > the siren and the table: kit/addenda/014 > a siren due: one every 24 s from second 30 > 1. no line of level 3 or 4 but D1.m15's starts inside a quiet
+MEASURED rule 1, one every 24 s from second 30: 178 quiets over the three nights; 470 lines started inside one, every one of level 1 or 2 or D1.m15's own; 4 starts of level 3 or 4 were held, the longest 5.3 s
+
+stdout | tests/talk.siren.test.ts > the siren and the table: kit/addenda/014 > a siren due: one every 24 s from second 30 > 2. no line is cut by a siren: none is being said on the tick one starts
+MEASURED rule 2, one every 24 s from second 30: 178 sirens started over the three nights; lines being said on the tick of a start 0; lines cut on that tick 0
+
+stdout | tests/talk.siren.test.ts > the siren and the table: kit/addenda/014 > a siren due: one every 24 s from second 30 > 3. no hand has two exchanges (D1.m15 is its hand's one)
+MEASURED rule 3, one every 24 s from second 30: 54 hands over the three nights; 21 have an exchange or story that started in them, each exactly one
+
+stdout | tests/talk.siren.test.ts > the siren and the table: kit/addenda/014 > a siren due: one every 24 s from second 30 > 4. D1.m15 is said at most once a night, never without a siren, only in the middle of the night, its first line 6.45 s and its own wait after the start
+MEASURED rule 4, one every 24 s from second 30: D1.m15 was said in 3 of the three nights; its first line started 7.20, 7.20, 7.20 s after the siren's start
+
+ ✓ |unit| tests/talk.siren.test.ts (15 tests) 397464ms
+     ✓ a night in which no siren is due is the night as it stands: the chained sha256 of world.game and world.talk of seeds 2, 3 and 1987  83623ms
+     ✓ the game alone: the chained sha256 of world.game of the same three nights, apart from the talk (B3923 (1))  73818ms
+     ✓ the nights as the game plays them, with the room's own street on and no siren given here: the pinned readings of seeds 2, 3 and 1987  72729ms
+       ✓ the nights are read  73693ms
+       ✓ the nights are read  77009ms
+     ✓ with no sounding span from the sound, a siren that is due does not start, and nothing of D1.m15 is said  16566ms
+
+ Test Files  5 passed (5)
+      Tests  31 passed (31)
+   Start at  04:58:00
+   Duration  400.64s (transform 4.86s, setup 0ms, import 7.24s, tests 609.81s, environment 1ms)
+

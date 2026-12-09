@@ -24,6 +24,7 @@
 //     "THE ACTION'S FIRST TICK: the table stamps his stacks with this action on the tick after it begins ... The
 //     wrist is held where it was on the step before, for this tick alone; the way begins on the next"): the way's
 //     first share is drawn one tick after his body's step (lines 793 to 806 of that file at b27bceff). Not his
+<<<<<<< 3babebd186f5e445ef224d8d507ca0fcda7b74fa
 //     face; not mended in his man.ts. It was NOT MET by the lead's word (B2994 (2)); whether the first share
 //     can wait for the next whole step was the men's builder's to answer (B2995).
 //     MET (the lead's B4799 (1), Dec 9, 2026) by ec77ab23 ("table: a man's push is shown on the game's own
@@ -35,6 +36,16 @@
 //     whole-step tick (0 is an empty read: the row has read nothing of his reach, and it fails by saying so)
 //     and on no off-step tick, and his right hold goes over 0.01 mm on no off-step tick with the share
 //     changed. The mark (it.fails) is off this row alone; the talk's row keeps its own.
+=======
+//     face; not mended in his man.ts. It was NOT MET by the lead's word (B2994 (2)) until the join's bcd866e9 (the
+//     table's ec77ab23, "a man's push is shown on the game's own tick", joined with the men's b17daecd): from it
+//     the way's first share is drawn on the tick his action begins, which is a whole step of his body. The row
+//     as it was written then read 0 of 0 ticks: his share changed on no off-step tick, so it looked at none.
+//     RESTATED by the lead's B4029 (1), Dec 8, 2026: his reach's share changes on NO off-step tick, of more than
+//     100 off-step ticks looked at; the row is red when it looks at 100 or fewer, and when the share changes on
+//     no tick at all (his reach was not read). MEASURED on the join's 01cede1a with this row: the share changes
+//     on 394, 749 and 630 ticks on seeds 2, 1987 and 3, none of them off-step.
+>>>>>>> 9752b6f9c16fddd3660f38813a9534418361f074
 // (T) THE TALK'S. A hold over 0.01 mm on an off-step tick that stands (0.01 mm) when the tick is drawn again with
 //     the world's talk as it stood the tick before: a line of another man's began or ended on that tick, and the
 //     shoulders' turn of his last step is read from this tick's talk, not from that step's (the same cause as Sal's
@@ -82,6 +93,10 @@ interface NightRead {
   byReach: { mm: number; where: string }[];
   /** A hold over the bar on an off-step tick that stands with the talk of the tick before. */
   byTalk: string[];
+  /** Ticks, off-step or not, on which the reach's share differs from the tick before's. */
+  shareTicks: number;
+  /** Of those, the off-step ones: where. */
+  shareOff: string[];
 }
 
 /** One night read once for all its rows (the rows of a seed share it; each row run alone reads it within its own limit). */
@@ -113,7 +128,11 @@ const readNight = async (seed: number): Promise<NightRead> => {
   const world = night.engine.world as World;
   const wasL = new THREE.Vector3(), wasR = new THREE.Vector3(), nowL = new THREE.Vector3(), nowR = new THREE.Vector3(), at = new THREE.Vector3();
   const blank = (): HoldRead => ({ over: 0, over5: 0, mid: 0, most: 0, where: "", first: [] });
+<<<<<<< 3babebd186f5e445ef224d8d507ca0fcda7b74fa
   const out: NightRead = { ticks: 0, off: 0, left: blank(), right: blank(), reachOff: 0, reachOffFirst: [], reachOnStep: 0, byReach: [], byTalk: [] };
+=======
+  const out: NightRead = { ticks: 0, off: 0, left: blank(), right: blank(), byReach: [], byTalk: [], shareTicks: 0, shareOff: [] };
+>>>>>>> 9752b6f9c16fddd3660f38813a9534418361f074
   const note = (r: HoldRead, mm: number, said: string): void => {
     r.over++;
     if (mm > 5) r.over5++;
@@ -135,6 +154,10 @@ const readNight = async (seed: number): Promise<NightRead> => {
     const share = shown.reached ? shown.reached.share : null;
     left.getWorldPosition(nowL);
     right.getWorldPosition(nowR);
+    if (has && share !== shareWas) {
+      out.shareTicks++;
+      if (offStep) out.shareOff.push(`tick ${world.tick}, "${s.action}" since ${s.actionSince}, ${gone} after his step; the reach's share ${shareWas === null ? "none" : shareWas.toFixed(3)} the tick before, ${share === null ? "none" : share.toFixed(3)} now`);
+    }
     if (has && offStep) {
       const where = `tick ${world.tick}, "${s.action}" since ${s.actionSince}, line ${s.lineId ?? "none"}`;
       const mmL = nowL.distanceTo(wasL) * 1000, mmR = nowR.distanceTo(wasR) * 1000;
@@ -183,7 +206,12 @@ const readNight = async (seed: number): Promise<NightRead> => {
     );
   }
   const most = [...out.byReach].sort((a, b) => b.mm - a.mm)[0];
+<<<<<<< 3babebd186f5e445ef224d8d507ca0fcda7b74fa
   console.log(`BODY WHOLESTEP Donnie seed ${seed}, his reach's share changes on ${out.reachOnStep} whole-step ticks and on ${out.reachOff} off-step ticks; his right hold over ${HOLD_MOST_MM} mm on the off-step ticks it changes on (the reach's rows'): ${out.byReach.length}${most ? `; the largest ${most.mm.toFixed(2)} mm at ${most.where}; the first: ${out.byReach.slice(0, 4).map((m) => `${m.mm.toFixed(2)} mm at ${m.where}`).join(" | ")}` : ""}`);
+=======
+  console.log(`BODY WHOLESTEP Donnie seed ${seed}, his right hold on the off-step ticks the reach's share changes (the reach's rows'): ${out.byReach.length}${most ? `; the largest ${most.mm.toFixed(2)} mm at ${most.where}; the first: ${out.byReach.slice(0, 4).map((m) => `${m.mm.toFixed(2)} mm at ${m.where}`).join(" | ")}` : ""}`);
+  console.log(`BODY WHOLESTEP Donnie seed ${seed}, his reach's share: it changes on ${out.shareTicks} ticks, ${out.shareOff.length} of them off-step, of ${out.off} off-step ticks looked at${out.shareOff.length ? `; the first: ${out.shareOff.slice(0, 4).join(" | ")}` : ""}`);
+>>>>>>> 9752b6f9c16fddd3660f38813a9534418361f074
   console.log(`BODY WHOLESTEP Donnie seed ${seed}, his holds on the off-step ticks they stand with the talk of the tick before (the talk rows'): ${out.byTalk.length}${out.byTalk.length ? `: ${out.byTalk.join(" | ")}` : ""}`);
   return out;
 };
@@ -202,6 +230,7 @@ describe("Donnie's body between its whole steps, his face drawn smooth (B2864)",
     );
 
     it(
+<<<<<<< 3babebd186f5e445ef224d8d507ca0fcda7b74fa
       `night.first seed ${seed}: his reach's share changes on a whole-step tick and on no off-step tick, and his right hold stands on every off-step tick: MET by ec77ab23 with 1d98a49e (B4799 (1))`,
       async () => {
         const n = await nightOf(seed);
@@ -210,6 +239,16 @@ describe("Donnie's body between its whole steps, his face drawn smooth (B2864)",
         expect(n.reachOff, `off-step ticks his reach's share changes on (on whole-step ticks ${n.reachOnStep}); the first: ${n.reachOffFirst.join("; ") || "none"}`).toBe(0);
         const most = [...n.byReach].sort((a, b) => b.mm - a.mm)[0];
         expect(n.byReach.length, `off-step ticks his right hold went over ${HOLD_MOST_MM} mm on with his reach's share changed; the largest: ${most ? `${most.mm.toFixed(2)} mm at ${most.where}` : "none"}`).toBe(0);
+=======
+      `night.first seed ${seed}: his reach's share changes on no off-step tick, of more than 100 off-step ticks looked at`,
+      async () => {
+        const n = await nightOf(seed);
+        expect(n.off, "off-step ticks read").toBeGreaterThan(least);
+        // The lead's B4029 (1): no row passes on nothing looked at.
+        expect(n.off, "off-step ticks looked at: the row is empty at 100 or fewer").toBeGreaterThan(100);
+        expect(n.shareTicks, "ticks his reach's share changes on, off-step or not: with none his reach was not read").toBeGreaterThan(0);
+        expect(n.shareOff.length, `off-step ticks his reach's share changes on, of ${n.off} looked at; the first: ${n.shareOff.slice(0, 4).join("; ") || "none"}`).toBe(0);
+>>>>>>> 9752b6f9c16fddd3660f38813a9534418361f074
       },
       limit,
     );

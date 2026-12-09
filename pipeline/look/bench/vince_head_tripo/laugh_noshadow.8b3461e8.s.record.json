@@ -1,0 +1,58 @@
+{
+ "what": "The laugh's still with the lamps' shadows off (lead's B3447 (4) d). The mouth's builder's drawer is not edited: copy writes a copy of it with three lines put in, each beside a line of his that stands in his file exactly once (the run stops where it does not): before the page is loaded again, a hook that keeps every drawer three.js tells its tools of; after the page says it is ready, the shadow pass of each such drawer turned off (the run stops if there was none); after a still is written, a check that no shadow pass stands on. No light moves, no colour, no strength, and no file of the tree is touched. record writes what was done beside the stills (lit/noshadow.json) and as the record: both files' sha256, the lines put in, how many drawers each tier's run turned, the stills' sha256. A print beside the still with the shadows on; it names no pair as met.",
+ "commit": "8b3461e8c4813390b67a8e30696ab5dd7d512399",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "gamesCommit": "b09bcdfe52a3adfe6f39c46996284419596c6aed",
+ "still": {
+  "man": "Vince",
+  "line": "C6.21",
+  "face": "laugh",
+  "preset": "hand.before-draw",
+  "w": 1280,
+  "h": 720,
+  "cam": "0,1.25,0.898,-0.827,1.26,0,13.3",
+  "uprightDeg": 13.3
+ },
+ "laugh": "starts at tick 1,200, the still stands 60 ticks on; a blink of 0.053 stands in it, as in the still with the shadows on (the same drawer, the same line and tick)",
+ "drawer": {
+  "his": "the mouth's builder's proofb29.mjs, as mailed",
+  "hisSha256": "1f6c3531f12a462a318e87678afbd0ca0ace9880c7592e7ec218ca78a7bc7ba1",
+  "theCopy": "proofb29.noshadow.mjs in the scratch worktree's pipeline/mouth",
+  "theCopysSha256": "3f9be08eeedef5b23ba951b1648c75d9c124219e89e93e55063e21b2e18c14b8",
+  "linesPutIn": [
+   {
+    "where": "before his line",
+    "hisLine": "await page.reload({ waitUntil: \"domcontentloaded\" });",
+    "put": "await page.addInitScript(() => { const seen = []; window.__noShadowDrawers = seen; const t = new EventTarget(); window.__THREE_DEVTOOLS__ = t; t.addEventListener(\"observe\", (e) => { if (e.detail && e.detail.isWebGLRenderer) seen.push(e.detail); }); });"
+   },
+   {
+    "where": "after his line",
+    "hisLine": "await page.evaluate(() => window.vrPoker.ready);",
+    "put": "{ const n = await page.evaluate(() => { const r = window.__noShadowDrawers || []; for (const x of r) { x.shadowMap.enabled = false; x.shadowMap.needsUpdate = true; } return r.length; }); if (!n) throw new Error(\"the page gave no drawer to turn the shadow pass off on\"); console.log(\"NOSHADOW drawers turned \" + n); }"
+   },
+   {
+    "where": "after his line",
+    "hisLine": "writeFileSync(file, pngOf(url));",
+    "put": "if (await page.evaluate(() => window.__noShadowDrawers.some((x) => x.shadowMap.enabled))) throw new Error(\"a drawer's shadow pass stands on after the still\");"
+   }
+  ]
+ },
+ "shadows": "off",
+ "tiers": {
+  "film": {
+   "drawersWithTheShadowPassTurnedOff": 1,
+   "still": "vince_film_cam_laugh.png",
+   "stillSha256": "cd8790ddd580cb4b05ad9d1a324105444ef665a1b4e0f5f0b46eac8deea38377",
+   "head": "9a42574320bb29b28731a0e3b805aec720f54071"
+  },
+  "rough": {
+   "drawersWithTheShadowPassTurnedOff": 1,
+   "still": "vince_rough_cam_laugh.png",
+   "stillSha256": "b45f408986d4c6c6059023876b784c186b871db5ab7d567903fe5dde1f044175",
+   "head": "8a8b419f0b25f33722ccd21276984643abbab22b"
+  }
+ },
+ "says": "a print beside the still with the shadows on; no pair is met by it",
+ "notDrawn": []
+}

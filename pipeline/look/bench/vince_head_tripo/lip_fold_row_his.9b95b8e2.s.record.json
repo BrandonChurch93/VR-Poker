@@ -1,0 +1,139 @@
+{
+ "what": "lip_fold_row.py's row on Brandon's file as it came, at rest (lead's B3606 (5)): the pairs of neighbouring triangles over apartOverDeg on his untouched upper lip, and how many of the pair's own folds at rest are his file's own. His file is read where it lies (its places in the game head's frame as tripo.json's frame gives it; a place his file writes twice is one place); nothing is drawn, his file is not written and not copied into the tree.  For each tier, lip_fold_row.py tells which triangles of the head's skin show on the upper lip at the laugh's still. As those triangles stand AT REST, HIS UPPER LIP is every triangle of his whose middle stands within hisWithinM of one of them (of its middle, its corners or its edges' middles). (1) HIS ROW, printed with no bar: the pairs of his triangles there that share an edge and whose facings stand more than apartOverDeg apart, of all pairs that share an edge; the greatest and middle angle; his edges' middle length beside the pair's. His triangles are many times smaller than the pair's, so the same turn of the surface is spread over more pairs on his file: the count alone does not set the two side by side. (2) THE PAIR'S FOLDS AT REST, EACH AGAINST HIS SURFACE UNDER IT: for each pair of the tier's neighbouring triangles over the angle at rest, his surface's facing under each of the two triangles (the mean facing, by area, of his triangles whose middle stands within the triangle's own reach of its middle: the radius of a disc of the triangle's area; his nearest triangle where none does) and the angle between the two. A fold IS HIS FILE'S OWN when his surface under the two triangles turns by more than apartOverDeg too; else the built head folds where his surface does not. Printed for the pairs over the angle at rest and, of them, for those over it at the laugh's still too (the count lip_fold_row.py prints as ofThemOverTheAngleAtRestToo). How far the pair's triangles' middles stand off his surface is printed beside it. No bar here; lip_fold_row.py's bar of 0 pairs stands where it is. Writes \"zero +changes\" only when git status is empty.",
+ "commit": "9b95b8e23e5fe8e2c56a25917e69360c339bf5b0",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "reads": {
+  "apartOverDeg": 20.0,
+  "hisWithinM": 0.001,
+  "aroundM": 0.006
+ },
+ "brandonsFile": {
+  "sha256": "7c04bca4309fc9b6ea906cec484fe2a6a7218127b398e6734cad4b255fb55af6",
+  "inGit": false,
+  "triangles": 4999726
+ },
+ "bar": "none here; lip_fold_row.py's bar of 0 pairs at the laugh's still stands where it is",
+ "pair": {
+  "film": "9a42574320bb29b28731a0e3b805aec720f54071",
+  "rough": "8a8b419f0b25f33722ccd21276984643abbab22b"
+ },
+ "tiers": {
+  "film": {
+   "hisRow": {
+    "hisTrianglesOnHisUpperLip": 11143,
+    "pairsOfThemThatShareAnEdge": 15581,
+    "pairsOverTheAngle": 0,
+    "shareOfThePairs": 0.0,
+    "angleDeg": {
+     "middle": 1.3,
+     "greatest": 17.5
+    },
+    "hisEdgesMiddleLengthMm": 0.657,
+    "thePairsEdgesMiddleLengthMm": 3.414,
+    "thePairsTrianglesThatShow": 376,
+    "thePairsOwnPairsThatShareAnEdge": 489,
+    "thePairsOwnPairsOverTheAngleAtRest": 26
+   },
+   "thePairsFoldsAtRest": {
+    "overTheAngleAtRest": {
+     "pairs": 26,
+     "ofThemHisFilesOwn": 10,
+     "ofThemTheBuiltHeadsAlone": 16,
+     "hisSurfacesTurnUnderThemDeg": {
+      "middle": 17.2,
+      "greatest": 48.8,
+      "least": 7.4
+     },
+     "thePairsOwnAngleAtRestDeg": {
+      "middle": 24.7,
+      "greatest": 44.9
+     }
+    },
+    "ofThemOverTheAngleAtTheLaughsStillToo": {
+     "pairs": 16,
+     "ofThemHisFilesOwn": 7,
+     "ofThemTheBuiltHeadsAlone": 9,
+     "hisSurfacesTurnUnderThemDeg": {
+      "middle": 18.2,
+      "greatest": 48.8,
+      "least": 7.4
+     },
+     "thePairsOwnAngleAtRestDeg": {
+      "middle": 29.9,
+      "greatest": 44.9
+     }
+    }
+   },
+   "thePairsShownTrianglesMiddlesOffHisTrianglesMiddlesMm": {
+    "middle": 0.23,
+    "p95": 0.46,
+    "greatest": 0.95
+   },
+   "lipFoldRow": {
+    "pairsOverTheAngleAtTheStill": 27,
+    "ofThemOverTheAngleAtRestToo": 16,
+    "pairsOverTheAngleAtRest": 26,
+    "pairsOfThemThatShareAnEdge": 489
+   }
+  },
+  "rough": {
+   "hisRow": {
+    "hisTrianglesOnHisUpperLip": 3917,
+    "pairsOfThemThatShareAnEdge": 4576,
+    "pairsOverTheAngle": 30,
+    "shareOfThePairs": 0.0066,
+    "angleDeg": {
+     "middle": 1.5,
+     "greatest": 26.5
+    },
+    "hisEdgesMiddleLengthMm": 0.639,
+    "thePairsEdgesMiddleLengthMm": 7.32,
+    "thePairsTrianglesThatShow": 88,
+    "thePairsOwnPairsThatShareAnEdge": 96,
+    "thePairsOwnPairsOverTheAngleAtRest": 17
+   },
+   "thePairsFoldsAtRest": {
+    "overTheAngleAtRest": {
+     "pairs": 17,
+     "ofThemHisFilesOwn": 7,
+     "ofThemTheBuiltHeadsAlone": 10,
+     "hisSurfacesTurnUnderThemDeg": {
+      "middle": 17.1,
+      "greatest": 67.7,
+      "least": 5.2
+     },
+     "thePairsOwnAngleAtRestDeg": {
+      "middle": 25.3,
+      "greatest": 50.4
+     }
+    },
+    "ofThemOverTheAngleAtTheLaughsStillToo": {
+     "pairs": 10,
+     "ofThemHisFilesOwn": 4,
+     "ofThemTheBuiltHeadsAlone": 6,
+     "hisSurfacesTurnUnderThemDeg": {
+      "middle": 18.1,
+      "greatest": 67.7,
+      "least": 8.0
+     },
+     "thePairsOwnAngleAtRestDeg": {
+      "middle": 29.8,
+      "greatest": 50.4
+     }
+    }
+   },
+   "thePairsShownTrianglesMiddlesOffHisTrianglesMiddlesMm": {
+    "middle": 0.49,
+    "p95": 1.65,
+    "greatest": 2.29
+   },
+   "lipFoldRow": {
+    "pairsOverTheAngleAtTheStill": 31,
+    "ofThemOverTheAngleAtRestToo": 10,
+    "pairsOverTheAngleAtRest": 17,
+    "pairsOfThemThatShareAnEdge": 96
+   }
+  }
+ }
+}

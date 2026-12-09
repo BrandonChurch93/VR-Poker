@@ -35,7 +35,7 @@ import { existsSync, readFileSync, statSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { createServer, type Server } from "node:http";
 import { extname, normalize, resolve } from "node:path";
-import { execSync } from "node:child_process";
+import { distForThisTree, distOfTree } from "../tools/lib/diststamp.mjs";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Browser, BrowserContext, Page } from "playwright-core";
 // @ts-expect-error plain JavaScript helpers shared with the tools
@@ -94,9 +94,12 @@ describe("B3531 (3): the built page's worker behind Cache-Control: no-store (war
   };
 
   beforeAll(async () => {
-    if (!existsSync(resolve(distDir, "packs/manifest.json")) || !existsSync(resolve(distDir, "sw.js"))) {
-      execSync("npm run build", { stdio: "inherit", cwd: process.cwd() });
-    }
+    // B4837: built anew also when the stamp beside dist is not the tree this runs on (before: only when a part was missing).
+    distForThisTree({
+      root: process.cwd(),
+      command: "npm run build",
+      present: () => existsSync(resolve(distDir, "packs/manifest.json")) && existsSync(resolve(distDir, "sw.js")),
+    });
     server = createServer((req, res) => {
       const urlPath = asFile(decodeURIComponent((req.url || "/").split("?")[0]));
       const body = bytesOf(urlPath);
@@ -121,9 +124,21 @@ describe("B3531 (3): the built page's worker behind Cache-Control: no-store (war
     await launched.page.close();
   }, 240_000);
 
-  afterAll(async () => {
+  // B4241 (1), a TEST change, the same as tests/page.contextlost's (fc4f7f78) and tests/page.soundlist's
+  // (d3731cbf): the browser and the server are closed inside the last case's own body and its own limit when the
+  // file is read whole; this hook then has nothing left to close. No limit is changed. Why: files of this shape
+  // fell on "Hook timed out in 10000ms" in whole reads of the page group (Dec 8, 2026, the third reader's,
+  // STATED by the lead); this file has not been seen to fall that way. A read that leaves the last case out
+  // still closes here, under the hook's own 10 s.
+  let closed = false;
+  const closeAll = async () => {
+    if (closed) return;
+    closed = true;
     await browser?.close();
     if (server) await new Promise<void>((r) => server.close(() => r()));
+  };
+  afterAll(async () => {
+    await closeAll();
   });
 
   /** One load in a tab of its own (the tab before it is closed by the caller): the address opened, the page's
@@ -261,6 +276,14 @@ describe("B3531 (3): the built page's worker behind Cache-Control: no-store (war
     return commitB;
   };
 
+  // B4837: the folder these rows read is the tree's own. The stamp the build leaves beside dist names the commit
+  // and the uncommitted changes it was built from; this row is red when that is not the tree it runs on.
+  it("B4837: the dist these rows read was built from the tree they run on (its commit and its uncommitted changes, by the stamp beside dist)", () => {
+    const read = distOfTree({ root: process.cwd() });
+    expect(read.why).toBe("");
+    expect(read.ok).toBe(true);
+  });
+
   it("(a) the same folder a second time: 0 failed, the server asked for none but the five, the bucket holds the folder's bytes", async () => {
     folder = new Map();
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
@@ -364,6 +387,8 @@ describe("B3531 (3): the built page's worker behind Cache-Control: no-store (war
     } finally {
       folder = new Map();
       await context.close();
+      // The last case: the close is inside this body and this case's limit (B4241 (1)).
+      await closeAll();
     }
   }, 420_000);
 });

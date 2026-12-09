@@ -138,9 +138,10 @@ const broad = (c: ShowcaseConfig, seeds: number[], ticks: number, modes: boolean
 
 const sha = (text: string) => createHash("sha256").update(text).digest("hex");
 
-// Re-pinned for B3309: restore EYE_LATERAL_TURN_BY_MAN.Sal = { in: 30, out: 32 } (whole-blink occlusion) & HEAD_TURN_EASE_REF_DEG 50 -> 49.5.
-// Previous pin (c1c16b694, B3271 (2)(a)): { faces: 32400, bytes: 62673277, sha256: "663e416d14bd1c84fc966c234bd4d75e9394957664afe268285d5c7bdb9d6fd5" }.
-const BEFORE = { faces: 32400, bytes: 62721388, sha256: "8098374f0fceddef08388f6822acdade870817c8c85847b8e1e1bdde7bec83c4" };
+// Re-pinned for B4231 (3) / 3a4578b18 (B4112 / B4172 (1)): adding `sal_laughUpperLip` to config/showcase.json
+// `faces.shapes.extras.Sal` adds `"sal_laughUpperLip":0,` (22 bytes) across 10,800 Sal faces plus laugh-tick decimals (+238,088 bytes).
+// Previous pin (B3309): { faces: 32400, bytes: 62721388, sha256: "8098374f0fceddef08388f6822acdade870817c8c85847b8e1e1bdde7bec83c4" }.
+const BEFORE = { faces: 32400, bytes: 62959476, sha256: "12795e6d3cf4e6d6c5caf537e45125b54189b4ae4f17333bc14bb2229add02e2" };
 
 describe("the live layer's numbers come from config.faces.live", () => {
   it("the same seed and input give the same faces as before the move, tick for tick, byte for byte", () => {

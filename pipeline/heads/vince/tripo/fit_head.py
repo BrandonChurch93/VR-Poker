@@ -28,6 +28,9 @@ from scipy.interpolate import RBFInterpolator
 import xatlas
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import neck_column
+import pick_seat
+import disc_middle
+import crease_floor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 T = json.load(open(os.path.join(HERE, "tripo.json")))
@@ -54,6 +57,9 @@ t0 = time.time()
 REC = {"source": {"file": os.path.basename(SRC), "sha256": T["sha256"]}, "kinds": T["fit"]["kinds"]}
 CT = {5120: np.int8, 5121: np.uint8, 5122: np.int16, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}
 NC = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
+
+
+LID_ONTO = {}                                                           # per tier: the places lidOntoHis moves, before and after
 
 
 def lap(s):
@@ -582,7 +588,12 @@ for name, sgn, c in (("left", 1, balls_new[0]), ("right", -1, balls_new[1])):
         foot_, top_ = 0.5 * (foot_ + top_ - RL["leastWallDeg"]), 0.5 * (foot_ + top_ + RL["leastWallDeg"])
     under_ = np.minimum(md_ - white_r, 0.0)
     in_ = bc_ < foot_ - 1e-9
-    relief = {"at": np.r_[0.0, bc_[in_], foot_, top_], "under": np.r_[under_[0], under_[in_], under_[if_], 0.0], "footDeg": foot_, "topDeg": top_}
+    # floorOnHisSurface (lead's B2578 (3), a TRIAL on the ball's depth alone): inside the wall's foot the cap lies where his
+    # surface lies from the ball's middle, never over the ball's own radius, in place of lying under the ball's radius by
+    # what his surface lies under his white (his white stands about 1 mm over the ball's radius, so the whole disc stood
+    # that much behind his). The wall's room in the picture (r_foot, extra_ below) is left as it was: no texel changes.
+    cap_under_ = np.minimum(md_ - R_new, 0.0) if RL.get("floorOnHisSurface") else under_
+    relief = {"at": np.r_[0.0, bc_[in_], foot_, top_], "under": np.r_[cap_under_[0], cap_under_[in_], cap_under_[if_], 0.0], "footDeg": foot_, "topDeg": top_}
     # The wall's own room in the picture. Seen from the ball's middle the wall is under a degree wide: by direction
     # alone its paint (his disc's dark runs some way up it) would be two texels. So the picture is drawn with the
     # wall unrolled: each of his points keeps its angle about the axis, and its angle FROM the axis grows by the
@@ -612,7 +623,7 @@ lap("the painted eye: " + json.dumps({"left": BALL_EYES[0]["rec"], "right": BALL
 
 def ball_picture(N):
     """both eyes' tiles side by side (his left eye's first), N px each, as a JPEG; and what was filled"""
-    D = _ball_dirs(N, BALL_S); k_ = max(1, int(round(N / 128))); st = BK["profileStepDeg"]
+    D = _ball_dirs(N, BALL_S); k_ = max(1, int(round(N / 128))); st = BK["profileStepDeg"]; HD = BK.get("hidden")
     sheet = np.zeros((N, 2 * N, 3), np.float32); rec = {}
     for i, (E, nm) in enumerate(zip(BALL_EYES, ("left", "right"))):
         t1, c1 = _ball_raster(E["T"], E["CO"], E["d"], N, BALL_S); a_ = E["alphaP"]
@@ -630,8 +641,36 @@ def ball_picture(N):
         fi = np.clip(rho / st - 0.5, 0, len(bins) - 1); i0 = np.floor(fi).astype(int); i1 = np.minimum(i0 + 1, len(bins) - 1); f = (fi - i0)[..., None]
         fill = prof[i0] * (1 - f) + prof[i1] * f
         w = np.clip((ndimage.distance_transform_edt(c1) - BK["insetPxAt128"] * k_) / (BK["featherPxAt128"] * k_), 0, 1)[..., None]
+        hid = None
+        if HD and HD["on"]:
+            # What his lid hides (lead's B2300 (3)): his disc is not one colour all round at each distance from its
+            # middle (it runs from lighter toward his right to black toward his left, and its dark stands further out
+            # on one side than on the other), so the rings' fill met his texels in a straight step at his lid's line,
+            # with a hard arc over a toothed one. The hidden half takes his own texels at the mirrored place instead:
+            # the same distance from the disc's middle on the same side, over the line across the middle of the tile.
+            lw = np.array([0.2126, 0.7152, 0.0722]); deg_px = float(np.degrees(2 * BALL_S / N)); lum_ = t1 @ lw; innerM = inner[::-1]; mir = t1[::-1].copy()
+            mid_ = 0.5 * (float(np.median(lum_[inner & (lum_ > BK["lightOver"])])) + float(np.median(lum_[inner & (lum_ < BK["darkUnder"])])))
+            # a fleck of his own paint that the dark of the disc closes round is not laid twice: in the mirrored copy it takes the dark beside it
+            dk = innerM & (mir @ lw < mid_); hole = ndimage.binary_fill_holes(dk) & ~dk & innerM; lab, nl = ndimage.label(hole)
+            if nl:
+                big = np.r_[False, ndimage.sum(hole, lab, np.arange(1, nl + 1)) > HD["fleckMostPxAt128"] * k_ * k_]; hole &= ~big[lab]
+            hole = ndimage.binary_dilation(hole, iterations=k_) & innerM; n_fleck = int(hole.sum())
+            if n_fleck:
+                ix = ndimage.distance_transform_edt(hole | ~dk, return_indices=True)[1]; mir[hole] = mir[ix[0][hole], ix[1][hole]]
+            # where neither his texel nor a mirrored one stands (the strip at his lid's edge, the corners beyond his opening): the nearest of them, evened away from them, going over to the rings' fill with the distance
+            src = np.where(innerM[..., None], mir, t1); dist, ix = ndimage.distance_transform_edt(~(innerM | inner), return_indices=True); near = src[ix[0], ix[1]]
+            even = np.dstack([ndimage.gaussian_filter(near[..., c_], HD["evenPxAt128"] * k_) for c_ in range(3)])
+            far = np.clip((dist - 2 * BK["insetPxAt128"] * k_) / (BK["featherPxAt128"] * k_), 0, 1)[..., None]; near = near * (1 - far) + even * far
+            fill = np.where(innerM[..., None], mir, fill + (near - fill) * np.exp(-dist * deg_px / HD["fadeDeg"])[..., None])
+            # at his lid's line the fill is his own texel nearest under it, and goes over to the mirrored texels with the distance from his texels (inside the disc only)
+            in_ = a_ - E["relief"]["extraDeg"]; S_ = inner & (rho < in_ - HD["stepRimDeg"]); ds_, ix = ndimage.distance_transform_edt(~S_, return_indices=True); dl = t1[ix[0], ix[1]] - fill
+            dl = np.dstack([ndimage.gaussian_filter(dl[..., c_], HD["evenPxAt128"] * k_) for c_ in range(3)])
+            fill = np.clip(fill + dl * (np.exp(-ds_ * deg_px / HD["stepFadeDeg"]) * np.clip((in_ - rho) / HD["stepRimDeg"], 0, 1))[..., None], 0, 255)
+            hid = {"texelsMirrored": int((innerM & (w[..., 0] < 1)).sum()), "flecksTexelsNotLaidTwice": n_fleck, "hisLidsLineOverTheTilesMiddleDeg": round(float((N / 2 - np.where(c1 & (rho < in_ - HD["stepRimDeg"]))[0].min()) * deg_px), 2)}
         sheet[:, i * N:(i + 1) * N] = fill * (1 - w) + t1 * w
         rec[nm] = {"texelsOfHisPaintedEye": int(c1.sum()), "texelsTakenWhole": int((w[..., 0] >= 1).sum()), "whiteOfTheFill": [round(float(x), 1) for x in white], "discMiddleOfTheFill": [round(float(x), 1) for x in prof[0]]}
+        if hid:
+            rec[nm]["whatHisLidHides"] = hid
     b_ = io.BytesIO(); Image.fromarray(np.clip(sheet + 0.5, 0, 255).astype(np.uint8)).save(b_, format="JPEG", quality=BK["jpegQuality"], subsampling=0)
     return b_.getvalue(), rec
 
@@ -1324,6 +1363,69 @@ def lay(Hd, name):
         if LB:
             full = np.zeros((len(P), 3)); full[ix] = nd; old = np.zeros((len(P), 3)); old[ix] = d_; full = lid_ride(nm_, full, old, True)
             ix = np.union1d(ix, np.where(np.linalg.norm(full, axis=1) > 0)[0]); nd = full[ix]; d_ = old[ix]
+        # eyeLookIn and eyeLookOut carry no point away from its eyeball's middle (lead's B2030 (2): at his cards the near
+        # upper lid's body stood as a wall over the nose's side). The old head's two shapes slide the lids toward the
+        # look AND lift them off the ball (MEASURED on rough, eyeLookInRight at 1, upper lid: 1.6 to 5.2 mm toward the
+        # nose and 1.8 to 2.6 mm forward); this ball is a plain sphere with nothing for a lid to climb. Here the part
+        # of each point's move that points away from the ball's middle is taken out; the slide and any part toward the
+        # ball stay. It is laid here only, not in laid_move, so no other shape's fit reads it.
+        if K["lidRise"].get("lookSideNoLift") and nm_.startswith(("eyeLookIn", "eyeLookOut")):
+            sd_ = "Left" if nm_.endswith("Left") else "Right"
+            u_ = lid_v[sd_][ix] / np.maximum(np.linalg.norm(lid_v[sd_][ix], axis=1), 1e-9)[:, None]
+            off_ = np.maximum((nd * u_).sum(1), 0.0)
+            # the skin's points alone: the old head's two shapes that look to his left also carry three to nine points
+            # of the mouth's lining by up to 0.5 mm, and the first build with this step (79752ce2) took their outward
+            # part too, after which the teeth's tuck at the sideEye face gave five of the mouth's shapes other moves
+            # of the lining. The lining, the teeth, the gums and the tongue are the mouth's builder's (lead's B1647).
+            not_skin_ = part[ix] != 0; left_ = int((not_skin_ & (off_ > 0)).sum()); off_[not_skin_] = 0.0; nd = nd - off_[:, None] * u_
+            rec.setdefault("lookSideNoLift", {})[nm_] = {"pointsOverHalfAMm": int((off_ > 5e-4).sum()), "mostTakenOutMm": round(float(off_.max() * 1e3), 2), "pointsNotOfTheSkinLeftAsTheyCame": left_}
+        # eyeLookIn and eyeLookOut turn no triangle of the skin over (lead's B2063 (4); look_side_turned.py's row).
+        # MEASURED on film with the step above alone: 3 to 13 of the skin's triangles within 42 mm of the ball stood
+        # over 90 degrees from their rest facing at the shape's weight 0.5 or 1, slivers at the lids' two corners with
+        # a side of 0.08 to 0.4 mm whose three points the old head's shape carries 0.3 to 1 mm apart. Here, round by
+        # round, each such triangle that stands over lookSideUnturn.overDeg at one of lookSideUnturn.weights has its
+        # three points take the mean of their three moves, so it goes as one piece; the copies of a place go as one;
+        # only skin moves, nothing moves at rest, no other shape changes.
+        # The upper lid's end is not brought back by it (lead's B2172 (4): lid_nose_end.py's row). MEASURED on film with
+        # the mean alone and lookSideNoLift off: the near upper lid's reach at the nose end at his cards 1.60 and
+        # 0.93 mm against 1.82 and 1.24 on 559f87b5's pair, whose own eyeLookInRight turns 15 triangles over; one of
+        # them (points 639, 652, 646, sides 2.1 to 3.9 mm) lies in the lid's body at its nose end with its points
+        # carried 1.72 to 3.78 mm along the lens's right, and the mean brought the leading point and its neighbours
+        # back. So a turned triangle with a point of the upper lid's body (the blink of that side carries it down by
+        # lookSideUnturn.lidBodyBlinkDownM or more) is unturned from behind: its points go followShare of the way
+        # toward the move of its leading point (the one furthest along the three's mean move), round by round; the
+        # leading point stays. A turned triangle with no such point takes the mean as before.
+        LU = K["lidRise"].get("lookSideUnturn")
+        if LU and nm_.startswith(("eyeLookIn", "eyeLookOut")):
+            sd_ = "Left" if nm_.endswith("Left") else "Right"; tk_ = Hd["tri"][(part[Hd["tri"]] == 0).all(1)]
+            n0_ = np.cross(Y[tk_[:, 1]] - Y[tk_[:, 0]], Y[tk_[:, 2]] - Y[tk_[:, 0]]); a0_ = np.linalg.norm(n0_, axis=1); tm_ = lid_v[sd_][tk_].mean(1)
+            nr_ = (np.linalg.norm(tm_, axis=1) < LU["withinM"]) & (tm_[:, 2] > 0) & (a0_ > 0); tk_, n0_, a0_ = tk_[nr_], n0_[nr_], a0_[nr_]
+            full = np.zeros((len(P), 3)); full[ix] = nd; was_ = full.copy(); sk_ = part == 0; tw_ = winv[tk_]
+            lead_ = np.zeros(nW, dtype=bool); lead_[winv[sk_ & (blink_nd[sd_][:, 1] <= -LU["lidBodyBlinkDownM"])]] = True
+
+            def over_(F_, deg_):
+                b_ = np.zeros(len(tk_), dtype=bool)
+                for w_ in LU["weights"]:
+                    Q_ = Y + w_ * F_; n1_ = np.cross(Q_[tk_[:, 1]] - Q_[tk_[:, 0]], Q_[tk_[:, 2]] - Q_[tk_[:, 0]])
+                    b_ |= np.degrees(np.arccos(np.clip((n0_ * n1_).sum(1) / np.maximum(a0_ * np.linalg.norm(n1_, axis=1), 1e-30), -1, 1))) > deg_
+                return b_
+            before_ = int(over_(full, 90.0).sum()); rounds_ = 0
+            for rounds_ in range(LU["rounds"] + 1):
+                b_ = over_(full, LU["overDeg"])
+                if not b_.any() or rounds_ == LU["rounds"]:
+                    break
+                Fw_ = np.zeros((nW, 3)); Fw_[winv[sk_]] = full[sk_]
+                for t3_ in tw_[b_]:
+                    m3_ = Fw_[t3_]
+                    if lead_[t3_].any():
+                        u3_ = m3_.mean(0); u3_ = u3_ / max(float(np.linalg.norm(u3_)), 1e-12); Fw_[t3_] = m3_ + LU["followShare"] * (m3_[int(np.argmax(m3_ @ u3_))] - m3_)
+                    else:
+                        Fw_[t3_] = m3_.mean(0)
+                full[sk_] = Fw_[winv[sk_]]
+            ch_ = np.linalg.norm(full - was_, axis=1)
+            rec.setdefault("lookSideUnturn", {})[nm_] = {"trianglesRead": int(len(tk_)), "turnedOverBefore": before_, "turnedOverAfter": int(over_(full, 90.0).sum()), "rounds": int(rounds_),
+                                                         "pointsMoved": int((ch_ > 0).sum()), "mostMm": round(float(ch_.max() * 1e3), 2), "ofThoseNotSkin": int(((ch_ > 0) & ~sk_).sum())}
+            old = np.zeros((len(P), 3)); old[ix] = d_; ix = np.union1d(ix, np.where(ch_ > 0)[0]); nd = full[ix]; d_ = old[ix]
         # The smile lifts the lips' middle less (lead's B1568 (4): the upper lip's edge stood straight at the laugh
         # where F2's is an arc, its corners over its middle by some 0.07 of the mouth's width, and the edge stood
         # over the upper row's gum line). The old head's mouthSmile carried the lips' middle up nearly as far as
@@ -1356,6 +1458,96 @@ def lay(Hd, name):
         small = np.linalg.norm(nd, axis=1) < K["leastMoveStoredM"]
         left_out += int((small & ~z).sum()); stored += int((~small & ~z).sum())
         tg.append((ix[~z & ~small], nd[~z & ~small]))
+    # The skin over the upper lids onto his surface (lead's B2578 (3), third: the lid's ragged edge; B1185: a rest point may
+    # always move toward his surface). tripo.json's lidOntoHis says what was measured and why here, after every shape is
+    # laid: a point of the skin within withinM of a ball's middle and over it by aboveM, that stands over overM before his
+    # surface, goes onto it along his surface's own facing at his nearest place. A point whose move turns a triangle of
+    # the skin over in eyeLookIn or eyeLookOut (look_side_turned.py's rule, lookSideUnturn's reach and weights), or turns
+    # any triangle over at rest, is put back. A point on his painted lid line is left (B1456). No shape's move changes.
+    # The unwrap stays that of the net before the move; the places, the stored facings and the pictures are the moved net's.
+    LO = K.get("lidOntoHis")
+    if LO:
+        hk_ = np.where(Kh != 5)[0]; hn_ = np.zeros(len(hk_), dtype=bool)
+        for c in balls_new:
+            hn_ |= np.linalg.norm(H_[hk_] - c, axis=1) < LO["withinM"] + LO["hisSurfaceBeyondM"]
+        hk_ = hk_[hn_]; tr_ = cKDTree(H_[hk_]); Nu_ = unit(Nh[hk_].astype(np.float64))
+
+        def before_(Q_):
+            d_, k_ = tr_.query(Q_)
+            return ((Q_ - H_[hk_[k_]]) * Nu_[k_]).sum(1), d_, k_
+        zone_ = np.zeros(len(P), dtype=bool)
+        for c in balls_new:
+            zone_ |= (np.linalg.norm(Y - c, axis=1) < LO["withinM"]) & (Y[:, 1] - c[1] >= LO["aboveM"])
+        sg_, dn_, k_ = before_(Y); cand_ = zone_ & (part == 0) & (sg_ > LO["overM"]) & (dn_ < LO["reachM"]); on_ = cand_ & on_line; cand_ &= ~on_line
+        Y0_ = Y.copy(); Y = Y.copy(); ix_ = np.where(cand_)[0]
+        Y[ix_] = Y0_[ix_] - Nu_[k_[ix_]] * (sg_[ix_] - LO["restM"])[:, None]
+        for _ in range(LO["rounds"]):
+            s2_, _, k2_ = before_(Y[ix_]); Y[ix_] -= Nu_[k2_] * np.maximum(s2_ - LO["restM"], 0)[:, None]
+        pushed_ = 0
+        for c in balls_new:
+            v = Y[ix_] - c; r = np.linalg.norm(v, axis=1); m = r < R_new + K["lidClearM"]
+            Y[ix_[m]] = c + v[m] / r[m, None] * (R_new + K["lidClearM"]); pushed_ += int(m.sum())
+        LS_ = K["lidRise"]["lookSideUnturn"]; tk_ = Hd["tri"][(part[Hd["tri"]] == 0).all(1)]; ta_ = Hd["tri"]; looks_ = []
+        for (ix2_, nd2_), n_ in zip(tg, Hd["names"]):
+            if n_.startswith(("eyeLookIn", "eyeLookOut")):
+                f_ = np.zeros((len(P), 3)); f_[ix2_] = nd2_; looks_.append((balls_new[0 if n_.endswith("Left") else 1], f_))
+        cr_ = lambda Q_, t_: np.cross(Q_[t_[:, 1]] - Q_[t_[:, 0]], Q_[t_[:, 2]] - Q_[t_[:, 0]])
+
+        def turned_in_a_look(Q_):
+            n0_ = cr_(Q_, tk_); bad_ = np.zeros(len(tk_), dtype=bool)
+            for c, f_ in looks_:
+                tm_ = Q_[tk_].mean(1) - c; nr_ = (np.linalg.norm(tm_, axis=1) < LS_["withinM"]) & (tm_[:, 2] > 0)
+                for w_ in LS_["weights"]:
+                    bad_ |= nr_ & ((n0_ * cr_(Q_ + w_ * f_, tk_)).sum(1) < 0)
+            return bad_
+        base_ = turned_in_a_look(Y0_); nb_ = cr_(Y0_, ta_); moved_ = cand_.copy(); rounds_ = 0
+        for rounds_ in range(LO["putBackRounds"]):
+            pts_ = np.unique(np.r_[tk_[turned_in_a_look(Y) & ~base_].ravel(), ta_[(nb_ * cr_(Y, ta_)).sum(1) < 0].ravel()])
+            kn_ = np.zeros(nW, dtype=bool); kn_[winv[pts_]] = True; m = kn_[winv] & moved_
+            if not m.any():
+                break
+            Y[m] = Y0_[m]; moved_ &= ~m
+        s3_, _, _ = before_(Y); mv_ = np.linalg.norm(Y - Y0_, axis=1)
+        rec["lidOntoHis"] = {"pointsStandingOverBefore": int(cand_.sum() + on_.sum()), "ofThoseOnHisPaintedLidLineAndLeft": int(on_.sum()), "moved": int(moved_.sum()), "putBack": int(cand_.sum() - moved_.sum()), "putBackRounds": int(rounds_),
+                             "pushedOutOfABall": pushed_, "pointsStandingOverAfter": int((zone_ & (part == 0) & (s3_ > LO["overM"]) & (dn_ < LO["reachM"])).sum()), "movedMostMm": round(float(mv_.max() * 1e3), 2),
+                             "movedMiddleMm": round(float(np.median(mv_[mv_ > 0]) * 1e3), 2) if (mv_ > 0).any() else 0.0, "trianglesTurnedInALookStillAfter": int((turned_in_a_look(Y) & ~base_).sum()), "trianglesTurnedAtRestAfter": int(((nb_ * cr_(Y, ta_)).sum(1) < 0).sum())}
+        # The move itself is made once the net is unwrapped and before its pictures are drawn (unwrap_and_draw): made here
+        # it changes the unwrap (MEASURED: film 28,279 points against 28,273, and lip_sides.json no longer fits).
+        LID_ONTO[name] = (Y0_[moved_].copy(), Y[moved_].copy()); Y = Y0_
+    # creaseFloor (lead's B2710 (3), B2752 (5), B2800): the skin over the upper lids onto the floor of his crease and its
+    # walls; crease_floor.py says how. Worked out here, after every shape is laid, and made once the net is unwrapped,
+    # where lidOntoHis's was and for the same reason. A point whose move turns a triangle of the skin over in eyeLookIn
+    # or eyeLookOut (look_side_turned.py's rule) is slid along his surface (crease_floor.slide), and put back only if no
+    # slide mends it; a point on his painted lid line is left (B1456).
+    CFK = K.get("creaseFloor")
+    if CFK:
+        assert not LO, "lidOntoHis and creaseFloor both move the upper lid's skin: one of them"
+        Yn_, cf_ = crease_floor.moves(Y, Hd["tri"], part, balls_new, SRC, CFK, stay=on_line)
+        LS_ = K["lidRise"]["lookSideUnturn"]; tk_ = Hd["tri"][(part[Hd["tri"]] == 0).all(1)]; looks_ = []
+        for (ix2_, nd2_), n_ in zip(tg, Hd["names"]):
+            if n_.startswith(("eyeLookIn", "eyeLookOut")):
+                f_ = np.zeros((len(P), 3)); f_[ix2_] = nd2_; looks_.append((balls_new[0 if n_.endswith("Left") else 1], f_))
+        cr_ = lambda Q_, t_: np.cross(Q_[t_[:, 1]] - Q_[t_[:, 0]], Q_[t_[:, 2]] - Q_[t_[:, 0]])
+
+        def turned_in_a_look(Q_, t_=None):
+            t_ = tk_ if t_ is None else t_; n0_ = cr_(Q_, t_); bad_ = np.zeros(len(t_), dtype=bool)
+            for c, f_ in looks_:
+                tm_ = Q_[t_].mean(1) - c; nr_ = (np.linalg.norm(tm_, axis=1) < LS_["withinM"]) & (tm_[:, 2] > 0)
+                for w_ in LS_["weights"]:
+                    bad_ |= nr_ & ((n0_ * cr_(Q_ + w_ * f_, t_)).sum(1) < 0)
+            return bad_
+        base_ = turned_in_a_look(Y); moved_ = np.linalg.norm(Yn_ - Y, axis=1) > 1e-9; n_moved_ = int(moved_.sum()); first_ = int((turned_in_a_look(Yn_) & ~base_).sum()); rounds_ = 0
+        if CFK.get("slideWithinPx"):                                   # slid along his surface before any is put back: a put back point stands as the ledge again
+            Yn_, cf_["slidForATriangleTurnedInALook"] = crease_floor.slide(Yn_, Y, tk_, winv, balls_new, turned_in_a_look, SRC, CFK)
+        for rounds_ in range(CFK["lookPutBackRounds"]):
+            pts_ = np.unique(tk_[turned_in_a_look(Yn_) & ~base_].ravel())
+            kn_ = np.zeros(nW, dtype=bool); kn_[winv[pts_]] = True; m = kn_[winv] & moved_
+            if not m.any():
+                break
+            Yn_[m] = Y[m]; moved_ &= ~m
+        cf_["putBackForATriangleTurnedInALook"] = {"points": n_moved_ - int(moved_.sum()), "rounds": int(rounds_), "suchTrianglesBeforeThePutBack": first_, "left": int((turned_in_a_look(Yn_) & ~base_).sum()), "turnedInALookBeforeTheStep": int(base_.sum())}
+        cf_["pointsOfTheLaidNetMoved"] = int(moved_.sum()); rec["creaseFloor"] = cf_
+        LID_ONTO[name] = (Y[moved_].copy(), Yn_[moved_].copy())
     rec["shapes"] = {"names": len(tg), "tornEdges": torn, "tornEdgesOfAllShapes": int(sum(v_[0] for v_ in torn.values())), "jawOpenLargestMoveMmOldAndNew": most_move, "movesOfTheHairsShellStilled": zeroed, "largestStilledMoveMm": round(most_zeroed * 1e3, 2), "movesStored": stored, "movesUnder%gMmLeftOut" % (K["leastMoveStoredM"] * 1e3): left_out}
     lap(f"{name} laid: " + json.dumps(rec))
     if os.environ.get("LAY_ONLY"):
@@ -1573,7 +1765,91 @@ def hole_down_a_column(Q, tri_s, c, dx):
     return float(ys[best[-1]] - ys[best[0]])
 
 
-def lip_fold(pos, tris, st_, part_, tg2, names, C, laid=None):
+LIP_SIDES = {}
+
+
+def lip_sides(tier, pos, tris, tg2, names):
+    """which lip each point is of, set at rest (lead's B1855 (5)). lip_sides.json beside this file holds, for each tier, the
+    points that go with the jaw (every other point is of the upper lip), with the count of the draw's points and the sha256
+    of its triangles so that a list of another mesh is not read on this one. The list was written once from jawOpen's step
+    as the fit leaves it BEFORE any step that mends a shape (a point goes with the jaw where jawOpen moves it by half its
+    greatest step or more); no later mend of jawOpen changes it. With LIP_SIDES_WRITE=1 the list is written anew from the
+    shape as it stands at this call (before the corner step); without it a list that does not fit the mesh stops the build."""
+    n = len(pos); k = names.index("jawOpen"); jaw = np.zeros((n, 3)); jaw[tg2[k][0]] = tg2[k][1]
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lip_sides.json"); sha = hashlib.sha256(np.ascontiguousarray(tris, "<i4").tobytes()).hexdigest()
+    rec = json.load(open(path)) if os.path.exists(path) else {"what": "the points of each tier's head that go with the jaw (every other point is of the upper lip), by their numbers as fit_head.py holds them when it makes the lips' folds; set at rest, written by fit_head.py with LIP_SIDES_WRITE=1"}
+    if os.environ.get("LIP_SIDES_WRITE") == "1":
+        jm = np.linalg.norm(jaw, axis=1); rec[tier] = {"points": n, "trianglesSha256": sha, "withTheJaw": [int(i) for i in np.where(jm >= 0.5 * jm.max())[0]]}
+        with open(path, "w") as f:
+            json.dump(rec, f, separators=(",", ":")); f.write("\n")
+    t = rec.get(tier)
+    if not t or t["points"] != n or t["trianglesSha256"] != sha:
+        raise SystemExit(f"lip_sides.json does not fit the {tier} mesh ({n} points, triangles {sha[:12]}): build once with LIP_SIDES_WRITE=1, before any mend of a shape")
+    upper = np.ones(n, dtype=bool); upper[np.asarray(t["withTheJaw"], dtype=np.int64)] = False
+    jm = np.linalg.norm(jaw, axis=1); now = jm < 0.5 * jm.max()
+    LIP_SIDES.clear(); LIP_SIDES.update({"upper": upper, "jaw": jaw})
+    lap(f"{tier} the lips' sides from the list: " + json.dumps({"points": n, "withTheJaw": int((~upper).sum()), "pointsJawOpensStepWouldSortOtherwiseBeforeTheCornerStep": int((now != upper).sum())}))
+
+
+def corner_follow(pos, tris, st_, part_, tg2, names, C):
+    """the lower lip beside a mouth corner goes with the corner as the jaw opens (lead's B1804 (2): the laugh's mouth corner).
+    MEASURED on the pair of a291090d at the laugh's peak (jawOpen 0.50), from the front: the opening stands 0.079 of its width
+    tall at 0.02 of its width from his left corner, 0.105 at 0.04 and 0.146 at 0.076, where F2's laugh reads 0.065 at 0.04 and
+    0.112 at 0.076: the lips part at once beside the corner and F2's part as a wedge. MEASURED cause, by each shape's share of
+    how far the lower lip's rim stands under the corner in that pose: at 8.3 mm from the corner at rest (5.1 mm in the pose) the
+    rim stands 17.0 mm under it, 7.5 mm of that from jawOpen at 0.5, 5.2 from mouthSmile (which lowers the upper lip's rim by
+    3.4 there, so parts the lips by 1.8), 1.2 from mouthLowerDown; in jawOpen at 1 the corner goes down 17.6 mm, the lower rim
+    2 mm from it 25 mm and 8 mm from it 33 mm, while the upper rim keeps within 2.4 mm of the corner out to 8 mm and within
+    10 mm out to 26 mm. So the lower lip leaves the corner within 8 mm and the upper lip over 26 mm and more. Here, in each
+    of C["shapes"], every skin point within reachM of a corner at rest that the shape takes DOWN past the corner takes the
+    corner's own move and the share (its distance from the corner over reachM, to the power of `power`) of what its own move
+    differs from the corner's by; a point the shape takes down past the corner by under lowerOverM takes the change by that
+    share, so the change begins without a step at the corner's own height. Then no edge may tear (lead's B1069): where an edge
+    of the skin would part by over shapeTornOverM and by over twice what it parted by before this step plus shapeTornOverOldM,
+    its two ends are drawn together until it does not (a point this step did not move stays). The corner's own move, and so
+    the mouth's width in every face, stays; nothing moves at rest; the smile's own shape is not changed (in a shut smile the
+    lips lie together and a lift of the lower lip there would pass it through the upper). Points at one place with one move
+    take one share, so a copy stays with its point. The lips' folds and the teeth's tucks are made BEFORE this (lead's B1855 (5)),
+    so no other shape's fold is laid by what this does to jawOpen."""
+    n = len(pos); sk = part_ == 0; hidden = sk & (st_ == 2); showing = sk & (st_ == 0)
+    ts0 = tris[sk[tris].all(1)]; tf = ts0[hidden[ts0].any(1)]; on = np.zeros(n, dtype=bool); on[tf] = True; on &= showing; rim = np.where(on)[0]
+    rec = {"reachMm": round(C["reachM"] * 1e3, 2), "power": C["power"], "lowerOverMm": round(C["lowerOverM"] * 1e3, 2), "rimPoints": int(len(rim)), "shapes": {}}
+    for nm in C["shapes"]:
+        k = names.index(nm); was = np.zeros((n, 3)); was[tg2[k][0]] = tg2[k][1]
+        _, pl_ = np.unique(np.c_[np.round(pos, 7), np.round(was, 7)], axis=0, return_inverse=True); pl_ = pl_.ravel()
+        rep = np.full(int(pl_.max()) + 1, n, dtype=np.int64); np.minimum.at(rep, pl_, np.arange(n)); rep = rep[pl_]
+        ts = rep[ts0]; E = np.unique(np.sort(np.vstack([ts[:, [0, 1]], ts[:, [1, 2]], ts[:, [2, 0]]]), axis=1), axis=0); E = E[E[:, 0] != E[:, 1]]; e0, e1 = E[:, 0], E[:, 1]
+        D = was.copy(); srec = {"corners": {}}
+        for side, sgn in (("Left", 1.0), ("Right", -1.0)):
+            c = int(rim[np.argmax(sgn * pos[rim, 0])]); r = np.linalg.norm(pos - pos[c], axis=1); m = np.where(sk & (r < C["reachM"]))[0]
+            Ev = was[m] - was[c]; F = 1 - np.clip(-Ev[:, 1] / C["lowerOverM"], 0.0, 1.0) * (1 - np.clip(r[m] / C["reachM"], 0.0, 1.0) ** C["power"])
+            # C["showing"], C["behind"] (1 where not given): the share of that change a place takes where its skin shows and where
+            # it is behind the lips (lead's B1886 (3): the showing part cut back, by the px of skin over the pair before's opening)
+            shows_ = np.zeros(int(pl_.max()) + 1, dtype=bool); shows_[pl_[showing]] = True
+            S = np.where(shows_[pl_[m]], C.get("showing", 1.0), C.get("behind", 1.0))
+            D[m] = was[m] + S[:, None] * (was[c] + F[:, None] * Ev - was[m]); assert np.abs(D[c] - was[c]).max() == 0
+            srec["corners"][side] = {"cornerAtMm": [round(float(v) * 1e3, 2) for v in pos[c]], "theCornersMoveMm": [round(float(v) * 1e3, 2) for v in was[c]], "skinPointsWithinReach": int(len(m)),
+                                     "ofThemChanged": int((np.abs(D[m] - was[m]).max(1) > 0).sum()), "ofThemBehindTheLips": int((hidden[m] & (np.abs(D[m] - was[m]).max(1) > 0)).sum())}
+        D = D[rep]; asked = D.copy(); still = np.abs(D - was).max(1) == 0
+        j0 = np.linalg.norm(was[e0] - was[e1], axis=1); lim = np.maximum(K["shapeTornOverM"], 2 * j0 + K["shapeTornOverOldM"]) - 2e-5
+        torn_asked = int((np.linalg.norm(D[e0] - D[e1], axis=1) > lim + 2e-5).sum()); rounds = 0
+        for rounds in range(C["rounds"]):
+            d = D[e0] - D[e1]; j = np.linalg.norm(d, axis=1); v = np.where(j > lim)[0]
+            if not len(v): break
+            cor = d[v] * ((j[v] - lim[v]) / j[v])[:, None]; fa = still[e0[v]]; fb = still[e1[v]]
+            wa = np.where(fa, 0.0, np.where(fb, 1.0, 0.5)); wb = np.where(fb, 0.0, np.where(fa, 1.0, 0.5))
+            acc = np.zeros((n, 3)); cnt = np.zeros(n); np.add.at(acc, e0[v], -cor * wa[:, None]); np.add.at(acc, e1[v], cor * wb[:, None]); np.add.at(cnt, e0[v], 1); np.add.at(cnt, e1[v], 1)
+            mv = cnt > 0; D[mv] += acc[mv] / cnt[mv][:, None]
+        D = D[rep]; D[still] = was[still]; j1 = np.linalg.norm(D[e0] - D[e1], axis=1)
+        ix2 = np.where(np.abs(D).max(1) > 0)[0]; tg2[k] = (ix2, D[ix2].astype(tg2[k][1].dtype))
+        srec.update({"aPointsMoveChangedAtMostMm": round(float(np.linalg.norm(D - was, axis=1).max()) * 1e3, 2), "edgesThatWouldHaveTornAsAsked": torn_asked, "roundsOfDrawingTogether": int(rounds),
+                     "aPointKeptShortOfTheAskedMoveByAtMostMm": round(float(np.linalg.norm(D - asked, axis=1).max()) * 1e3, 2),
+                     "edgesTornByIt": int(((j1 > K["shapeTornOverM"]) & (j1 > 2 * j0 + K["shapeTornOverOldM"])).sum()), "anEdgesPartingMostMmBeforeAndAfter": [round(float(j0.max() * 1e3), 2), round(float(j1.max() * 1e3), 2)]})
+        rec["shapes"][nm] = srec
+    return rec
+
+
+def lip_fold(pos, tris, st_, part_, tg2, names, C, laid=None, lower=False):
     """the upper lip's hidden fold out of the teeth's way once the lips part (lead's B1351 (3): the film's upper row seated under the
     lip with no gap above it; B1394 (3): the bar is read in the laugh's peak pose itself). The fold is the skin behind the lips on the
     upper lip: at rest it tucks behind the lower lip and closes the mouth's line; with the lips parted it hung before the upper teeth
@@ -1592,8 +1868,25 @@ def lip_fold(pos, tris, st_, part_, tg2, names, C, laid=None):
     kj = names.index("jawOpen"); n = len(pos)
     def dense(k_):
         d_ = np.zeros((n, 3)); d_[tg2[k_][0]] = tg2[k_][1]; return d_
-    jm = np.linalg.norm(dense(kj), axis=1); upper = jm < 0.5 * jm.max()
-    sk = part_ == 0; fl = sk & (st_ == 2) & upper; sh = sk & (st_ == 0)
+    # Which lip a point is of is set at rest, by the list written into the tree (lip_sides.json: the points that go with the jaw,
+    # every other point is of the upper lip; lead's B1855 (5)), and not by jawOpen's step as it stands when the fold is made:
+    # the corner step before this one takes the lower lip's skin beside a corner with the corner, so under half of jawOpen's
+    # greatest step, and that skin then counted as upper lip here (MEASURED on the pair of 0299cc1f against a291090d's: the skin
+    # behind the lips moved otherwise in mouthLowerDownLeft/Right and mouthUpperUpLeft/Right, by up to 11.65 mm on film).
+    upper = LIP_SIDES["upper"].copy()
+    # Points doubled at one place (the seams' copies and, since the unwrapping step, the copies the triangles with no room take)
+    # are ONE point to the fold: the lift is reckoned on the first of each place, with every triangle read on those firsts, and
+    # handed to its copies. MEASURED on the build of 0e81b2ba, where each copy was read alone (a showing point's copy in a hidden
+    # triangle counted as fold and was lifted while its point stood): copies parted from their points by up to 6.75 mm in
+    # mouthUpperUpLeft on rough (30 points) and 6.95 mm in mouthLowerDownRight on film (26). Two points at one place that jawOpen
+    # moves apart (the two sides of the mouth's slit) stay two.
+    # (which points are one place is likewise read on jawOpen as the fit left it, before the corner step: LIP_SIDES["jaw"])
+    _, pl_ = np.unique(np.c_[np.round(pos, 7), np.round(LIP_SIDES["jaw"], 7)], axis=0, return_inverse=True); pl_ = pl_.ravel()
+    rep = np.full(int(pl_.max()) + 1, n, dtype=np.int64); np.minimum.at(rep, pl_, np.arange(n)); rep = rep[pl_]; own = rep == np.arange(n)
+    tris = rep[tris]; st_ = st_[rep]; part_ = part_[rep]
+    if lower:                                                          # lower_lip_fold's call: the head is handed over upside down (y turned),
+        upper = ~upper                                                 # so "upper" is the lip that goes with the jaw and every rule below reads alike
+    sk = part_ == 0; fl = sk & (st_ == 2) & upper & own; sh = sk & (st_ == 0)
     tf = tris[fl[tris].any(1)]; edge = np.zeros(n, dtype=bool); edge[tf[sh[tf]]] = True; e = np.where(edge & upper)[0]; f = np.where(fl)[0]
     # the hang is read in the pose itself (C["pose"], the laugh's peak whole): there mouthSmile and the cheek carry the edge and the
     # fold apart (MEASURED on the build that read it at rest: 107 of 211 points still over 0.5 mm under the edge at the peak on film)
@@ -1616,7 +1909,7 @@ def lip_fold(pos, tris, st_, part_, tg2, names, C, laid=None):
         D = dense(names.index(nm)); d0 = D[E[:, 0]] - D[E[:, 1]]; j0 = np.linalg.norm(d0, axis=1) if laid is None else laid[nm]
         R = np.maximum(K["shapeTornOverM"], 2 * j0 + K["shapeTornOverOldM"]) - 1e-5; r = np.sqrt(np.maximum(R * R - d0[:, 0] ** 2 - d0[:, 2] ** 2, 0))
         share = np.zeros(n)
-        if nm == "jawOpen":
+        if nm == "jawOpen" or nm in C.get("whole", ()):               # a shape of the whole mouth carries every fold point's need whole
             share[f] = 1.0
         else:                                                          # a left or right shape: by the lip's own move at that place, of its most
             mv = np.linalg.norm(D[rp], axis=1); share[f] = np.interp(Q[f, 0], Q[rp, 0], mv / max(mv.max(), 1e-12))
@@ -1647,15 +1940,32 @@ def lip_fold(pos, tris, st_, part_, tg2, names, C, laid=None):
                 want = np.minimum(raised(nm, want.copy()), want + past)
             S[nm]["l"] = held(nm, want)
     at = sum(W[nm] * S[nm]["l"] for nm in W); left = np.maximum(need - at, 0)
-    rec = {"foldPoints": int(len(f)), "edgePoints": int(len(e)), "pointsUnderTheEdge": int((need > 0).sum()), "deepestUnderTheEdgeMm": round(float(need.max() * 1e3), 2),
+    rec = {"placesWithCopies": int((np.bincount(rep, minlength=n) > 1).sum()), "copiesReadWithTheirPoint": int((~own).sum()), "foldPoints": int(len(f)), "edgePoints": int(len(e)), "pointsUnderTheEdge": int((need > 0).sum()), "deepestUnderTheEdgeMm": round(float(need.max() * 1e3), 2),
            "atTheMix": {"needCarried": round(float(at.sum() / max(need.sum(), 1e-12)), 3), "pointsLeftOver0.5MmUnder": int((left > 5e-4).sum()), "deepestLeftMm": round(float(left.max() * 1e3), 2),
                         "pointsLiftedPastTheirNeed": int((at > need + 1e-7).sum()), "mostPastItsNeedMm": round(float((at - need)[fl].max() * 1e3), 2)}, "shapes": {}}
     for nm in W:
-        s_ = S[nm]; k = names.index(nm); D = s_["D"].copy(); D[:, 1] += s_["l"]; j1 = np.linalg.norm(D[E[:, 0]] - D[E[:, 1]], axis=1)
+        s_ = S[nm]; k = names.index(nm); D = s_["D"].copy(); D[:, 1] += s_["l"][rep]; j1 = np.linalg.norm(D[E[:, 0]] - D[E[:, 1]], axis=1)
         ix2 = np.where(np.abs(D).max(1) > 0)[0]; tg2[k] = (ix2, D[ix2])
         rec["shapes"][nm] = {"weightAtTheMix": W[nm], "pointsLifted": int((s_["l"] > 1e-6).sum()), "mostLiftAt1Mm": round(float(s_["l"].max() * 1e3), 2),
                              "edgesTornByTheLift": int(((j1 > K["shapeTornOverM"]) & (j1 > 2 * s_["j0"] + K["shapeTornOverOldM"])).sum()), "anEdgesPartingMostMmBeforeAndAfter": [round(float(s_["j0"].max() * 1e3), 2), round(float(j1.max() * 1e3), 2)]}
     rec["_laid"] = {nm: S[nm]["j0"] for nm in W}
+    return rec
+
+
+def lower_lip_fold(pos, tris, st_, part_, tg2, names, C, laid=None):
+    """the lower lip's hidden fold out of the lower row's way once the lips part (lead's B1607 (4), B1633 (5): the lower row a thin
+    strip on the mouth's floor, 0.04 of the opening's height against F2's 0.102). The fold is the skin behind the lips on the lower
+    lip: at rest it tucks behind the upper lip; with the lips parted it stood OVER the lower lip's rim before the lower row's front
+    (MEASURED at the tip's laugh with jawOpen 0.50 on the pair of ae39935c: film 114 of 233 points over 0.5 mm over the rim at
+    their own x, rough 24 of 43). lip_fold's own rule, upside down: the head is handed to it with y turned, so a fold point's need
+    is how far it stands over the rim in the pose less underTheEdgeM (plus riseBehindTheEdge for each unit behind the rim), and the
+    carriers take it DOWN. The carriers are C["flatAt"]: mouthLowerDown alone, so that jawOpen's range stays (B1069: its largest
+    move on film is a point of the lower lip's rim, and a fold point beside it moves 63.6 of its 63.63 mm). No showing point
+    moves; nothing moves at rest; no tooth, gum or tongue moves."""
+    flip = np.array([1.0, -1.0, 1.0]); posm = pos * flip; tgm = [(ix_, d_ * flip) for ix_, d_ in tg2]
+    rec = lip_fold(posm, tris, st_, part_, tgm, names, C, laid, lower=True)
+    for nm in C["flatAt"]:
+        k = names.index(nm); tg2[k] = (tgm[k][0], tgm[k][1] * flip)
     return rec
 
 
@@ -1810,7 +2120,25 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
             pt = np.zeros(len(Y), dtype=bool); pt[tri[seen_t]] = True; seen_t |= is_c & pt[tri].any(1)
         lap("%s: skin in the eye openings that shows: %d triangles first met from the front or %s degrees to a side, %d with their %d rings, of %d with no room; these keep room in the pictures" % (name, first, SE["yawsDeg"][name], int(seen_t.sum()), SE["seenRings"][name], len(cand_t)))
         allhid &= ~seen_t
-    Fo = tri[outer_t & ~allhid]; Fm = tri[~outer_t | allhid]
+    # Laid skin with no laid skin round it (lead's B1726 (2)). MEASURED on rough at 44ac8a81: 20 islands of laid skin
+    # (joined to no other laid triangle by an edge) share points with triangles that have no room: inside the lips
+    # (1.9 to 82.8 mm2), on the sockets' walls (14.0 and 33.2 mm2) and 2 in the nostrils (91.3 and 135.7 mm2). A point with a place in the picture
+    # that a triangle with no room also uses must be copied for that triangle (see below); with all of them copied
+    # rough stood at 8,042 points, over its 8,000, 70 of them for these islands. So such an island under
+    # islandsWithNoRoomUnderMm2 of this tier takes no room and is drawn in the skin's middle colour, as the skin with
+    # no room round it is.
+    lay_t = outer_t & ~allhid; isl_rec = None; isl_under = T.get("unwrapping", {}).get("islandsWithNoRoomUnderMm2", {}).get(name, 0)
+    if isl_under:
+        _, wi_ = np.unique(np.c_[np.round(Hd["P"], 6), Hd.get("noWeld", np.zeros(len(Y), dtype=np.int64))], axis=0, return_inverse=True); wi_ = wi_.reshape(-1)
+        tl_ = wi_[tri[lay_t]]; nw_ = int(wi_.max()) + 1; ek_ = np.sort(np.stack([tl_[:, [0, 1]], tl_[:, [1, 2]], tl_[:, [2, 0]]], 1), 2).reshape(-1, 2)
+        ko_ = np.argsort(ek_[:, 0] * np.int64(nw_) + ek_[:, 1], kind="stable"); ks_ = (ek_[:, 0] * np.int64(nw_) + ek_[:, 1])[ko_]; ts_ = np.repeat(np.arange(len(tl_)), 3)[ko_]; sm_ = ks_[1:] == ks_[:-1]
+        _, ct_ = connected_components(coo_matrix((np.ones(int(sm_.sum())), (ts_[:-1][sm_], ts_[1:][sm_])), shape=(len(tl_), len(tl_))), directed=False); cc_ = ct_
+        ar_ = 0.5 * np.linalg.norm(np.cross(Y[tri[lay_t][:, 1]] - Y[tri[lay_t][:, 0]], Y[tri[lay_t][:, 2]] - Y[tri[lay_t][:, 0]]), axis=1) * 1e6
+        tot_ = np.bincount(ct_, weights=ar_, minlength=int(cc_.max()) + 1); nr_ = np.zeros(len(Y), dtype=bool); nr_[tri[~lay_t]] = True
+        meets_ = np.bincount(ct_, weights=nr_[tri[lay_t]].any(1), minlength=len(tot_)) > 0; out_ = (tot_[ct_] < isl_under) & meets_[ct_]; isl_t = np.zeros(len(tri), dtype=bool); isl_t[np.where(lay_t)[0][out_]] = True
+        isl_rec = {"underMm2": isl_under, "islands": int(len(np.unique(ct_[out_]))), "triangles": int(out_.sum()), "areaMm2": round(float(ar_[out_].sum()), 1), "theLargestMm2": round(float(tot_[np.unique(ct_[out_])].max()), 1) if out_.any() else 0.0}
+        lay_t &= ~isl_t; lap("%s: islands of laid skin that take no room: %s" % (name, json.dumps(isl_rec)))
+    Fo = tri[lay_t]; Fm = tri[~lay_t]
     used = np.unique(Fo); re = -np.ones(len(Y), dtype=np.int64); re[used] = np.arange(len(used))
     V = Y[used]; Fc = re[Fo]
     # The unwrapping. MEASURED: xatlas's own charts cut the old film head's skin and hair (19,858 places) into 745 to
@@ -1838,7 +2166,19 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
     pu = Hd.get("pieceUV")
     piece_t = ~np.isnan(pu[used[Fc[:, 0]], 0]) if pu is not None else np.zeros(len(Fc), dtype=bool)
     label[piece_t] = 6
-    UA = np.vstack([UA, [0, 0, 0]]); VA = np.vstack([VA, [0, 0, 0]])
+    UA = np.vstack([UA, [0, 0, 0], [0, 0, 0]]); VA = np.vstack([VA, [0, 0, 0], [0, 0, 0]])
+    # The hairline's rows (tripo.json hairlineRows; lead's B1696 (3), B1718 (4)). MEASURED on rough of pair 69630091: the
+    # 40 triangles the hair's builder named at the front hairline (23 of skin, 17 of hair, 2,772.5 mm2) held 0.34 texels
+    # a mm2 at the middle and showed the hair's edge as a smear some 5 mm wide, where film's colour at the same places
+    # holds 2.59 a mm2. They are named by their number among the laid triangles, and by the place of each one's middle
+    # so that a changed net stops the build; they go into charts of their own (the named triangles that meet at an
+    # edge), each laid flat by looking along its own mean facing, at texelsAMm2.
+    HR = T.get("hairlineRows", {}).get(name); own_t = np.zeros(len(Fc), dtype=bool)
+    if HR:
+        off_, ix_ = cKDTree(Y[Fo].mean(1) * 1e3).query(np.array(HR["placesMm"]))
+        assert off_.max() < HR["withinMm"] and len(np.unique(ix_)) == len(ix_), "%s: the hairline's rows are not where tripo.json names them (furthest %.2f mm): the net changed, name them anew" % (name, off_.max())
+        assert (ix_ == np.array(HR["triangles"])).all(), "%s: the hairline's rows lie where tripo.json names them, at other numbers among the laid triangles; tripo.json must number them so: %s" % (name, json.dumps(ix_.tolist()))
+        own_t[ix_] = True; label[own_t] = 7
     # which triangles meet at an edge
     ek = np.sort(np.r_[Fw[:, [0, 1]], Fw[:, [1, 2]], Fw[:, [2, 0]]], axis=1); et = np.tile(np.arange(len(Fw)), 3)
     o_ = np.lexsort((ek[:, 1], ek[:, 0])); ek, et = ek[o_], et[o_]
@@ -1851,12 +2191,13 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
         return connected_components(g, directed=False)[1]
     for _ in range(spec["smallChartRounds"]):
         comp = charts_of(label); size = np.bincount(comp)
-        small = (size[comp] < spec["smallChart"]) & ~piece_t
+        small = (size[comp] < spec["smallChart"]) & ~piece_t & ~own_t
         if not small.any():
             break
-        votes = np.zeros((len(Fw), 7))
+        votes = np.zeros((len(Fw), 8))
         for x_, y_ in ((ta, tb2), (tb2, ta)):
             np.add.at(votes, (x_, label[y_]), np.where(small[y_], 0.25, 1.0))
+        votes[:, 7] = 0                                                 # no triangle joins the hairline's own charts
         votes[np.arange(len(Fw)), label] *= 0.5
         label = np.where(small & (votes.sum(1) > 0), np.argmax(votes, axis=1), label)
     comp = charts_of(label)
@@ -1877,11 +2218,53 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
     # corner (MEASURED at 89f6474f, in metres: 1,185 triangles of film and 68 of rough, 332 and 3 of them at the eyes,
     # drew the texel at 0, 0, his hair's dark). So the charts go to it in millimetres; the packing does not depend
     # on the unit.
-    atlas = xatlas.Atlas(); atlas.add_mesh((Vs[px_] * 1e3).astype(np.float32), Fx.astype(np.uint32), uvs=(uv_in * 1e3).astype(np.float32))
-    co = xatlas.ChartOptions(); co.use_input_mesh_uvs = True
-    po = xatlas.PackOptions(); po.padding = spec["padding"]; po.resolution = spec["picture"]; po.bilinear = True; po.rotate_charts = False
-    atlas.generate(co, po)
-    vmap, ind, uv = atlas[0]
+    def pack(uv_in, pos_in):
+        atlas = xatlas.Atlas(); atlas.add_mesh((pos_in * 1e3).astype(np.float32), Fx.astype(np.uint32), uvs=(uv_in * 1e3).astype(np.float32))
+        co = xatlas.ChartOptions(); co.use_input_mesh_uvs = True
+        po = xatlas.PackOptions(); po.padding = spec["padding"]; po.resolution = spec["picture"]; po.bilinear = True; po.rotate_charts = False
+        atlas.generate(co, po)
+        return atlas
+    # The packing gives a chart the room of its area among the points handed to it, and leaves out a triangle with no
+    # area there. MEASURED on the pair of 44ac8a81 (lead's B1726 (2)): 9 of rough's 79 charts were left out, their points
+    # at 0, 0 (56 triangles, 582 mm2, inside the lips and on the sockets' inner walls; film 117 triangles): islands of
+    # laid skin with no laid skin round them, which the evening had drawn together to nothing. So a chart the evened
+    # copy holds under evenedAwayShare of its true area (as a share of what the evening leaves of the whole head's) is
+    # handed over as its points lie, flat along its own mean facing; and so are the hairline's own charts, their points made larger until the rows hold texelsAMm2.
+    UW = T.get("unwrapping", {}); Vt = V[wfirst]; ncomp = int(comp.max()) + 1
+
+    def area_(Q):
+        return 0.5 * np.linalg.norm(np.cross(Q[Fw[:, 1]] - Q[Fw[:, 0]], Q[Fw[:, 2]] - Q[Fw[:, 0]]), axis=1)
+    aS_ = np.bincount(comp, weights=area_(Vs), minlength=ncomp); aT_ = np.bincount(comp, weights=area_(Vt), minlength=ncomp)
+    away_c = np.where((aS_ < UW.get("evenedAwayShare", 0.0) * aT_ * aS_.sum() / aT_.sum()) & (lab_c != 6))[0]; own_c = np.unique(comp[own_t])
+    pos_in = Vs[px_].copy(); mine = np.zeros(len(uk), dtype=bool); kept_ = []
+    for c_ in np.union1d(away_c, own_c):
+        f_ = Fw[comp == c_]; n_ = np.cross(Vt[f_[:, 1]] - Vt[f_[:, 0]], Vt[f_[:, 2]] - Vt[f_[:, 0]]); s_ = n_.sum(0)
+        nm_ = unit(s_[None])[0] if np.linalg.norm(s_) > 0.3 * np.linalg.norm(n_, axis=1).sum() else np.eye(3)[int(np.abs(n_).sum(0).argmax())]
+        u_ = np.cross([0.0, 1.0, 0.0], nm_); u_ = unit((u_ if np.linalg.norm(u_) > 1e-6 else np.array([1.0, 0.0, 0.0]))[None])[0]; v_ = -np.cross(nm_, u_)
+        m_ = cx == c_; uv_in[m_] = np.c_[Vt[px_[m_]] @ u_, Vt[px_[m_]] @ v_]; pos_in[m_] = Vt[px_[m_]]
+        if c_ in own_c:
+            mine |= m_; kept_.extend(np.abs(unit(n_) @ nm_).tolist())
+    hr_rec = None
+    if own_t.any():
+        a3_ = 0.5 * np.linalg.norm(np.cross(Y[Fo[own_t][:, 1]] - Y[Fo[own_t][:, 0]], Y[Fo[own_t][:, 2]] - Y[Fo[own_t][:, 0]]), axis=1) * 1e6
+        f_own = 1.0; passes = []
+        for k_ in range(HR["passes"]):
+            pos_try = pos_in.copy(); pos_try[mine] *= f_own
+            atlas = pack(uv_in, pos_try); vmap, ind, uv = atlas[0]; q_ = uv[ind.astype(np.int64).reshape(-1, 3)[own_t]] * (spec["picture"] - spec["patch"])
+            d_ = 0.5 * np.abs((q_[:, 1, 0] - q_[:, 0, 0]) * (q_[:, 2, 1] - q_[:, 0, 1]) - (q_[:, 2, 0] - q_[:, 0, 0]) * (q_[:, 1, 1] - q_[:, 0, 1])) / a3_
+            passes.append({"pointsLargerBy": round(float(f_own), 4), "texelsAMm2": {"least": round(float(d_.min()), 2), "middle": round(float(np.median(d_)), 2), "most": round(float(d_.max()), 2)}})
+            if HR["texelsAMm2"] <= np.median(d_) <= HR["texelsAMm2"] * HR["over"]:
+                break
+            f_own *= np.sqrt(HR["texelsAMm2"] * (1 + HR["over"]) / 2 / np.median(d_))
+        assert np.median(d_) >= HR["texelsAMm2"], "%s: the hairline's rows hold %.2f texels a mm2 at the middle after %d packings, under %s" % (name, np.median(d_), len(passes), HR["texelsAMm2"])
+        hr_rec = {"triangles": int(own_t.sum()), "chartsOfTheirOwn": int(len(own_c)), "chartPoints": int(mine.sum()), "areaMm2": round(float(a3_.sum()), 1), "shareOfATrianglesAreaKeptByItsChartsLaying": {"least": round(float(min(kept_)), 3), "middle": round(float(np.median(kept_)), 3)},
+                  "packings": passes, "texels": int(round(float((d_ * a3_).sum())))}
+        lap("%s: the hairline's rows: %s" % (name, json.dumps(hr_rec)))
+    else:
+        atlas = pack(uv_in, pos_in); vmap, ind, uv = atlas[0]
+    away_rec = {"chartsHandedOverAsTheirPointsLie": int(len(away_c)), "theirTriangles": int(np.isin(comp, away_c).sum()), "theirAreaMm2": round(float(aT_[away_c].sum() * 1e6), 1), "evenedAwayShare": UW.get("evenedAwayShare", 0.0),
+                "trianglesThePackingStillLeftOut": int((np.abs(uv[ind.astype(np.int64).reshape(-1, 3)]).max(2) == 0).all(1).sum())}
+    lap("%s: charts the evening drew together: %s" % (name, json.dumps(away_rec)))
     ind = ind.astype(np.int64).reshape(-1, 3)
     # a triangle's corners as the old points they are (two old points at one place stay two)
     corner_old = np.zeros((len(ind), 3), dtype=np.int64)
@@ -1901,12 +2284,37 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
             taken[o] = True; slot[k_] = o
         else:
             slot[k_] = n + len(extra_of); extra_of.append(int(o))
+    # A triangle with no room in the pictures (skin out of sight, the mouth's inside) used a laid point where it met the
+    # laid skin: one corner at that point's place in the picture and the others at the parked texel, so its unwrapping
+    # ran across the picture (MEASURED on the pair of 44ac8a81, lead's B1726 (2): film 894 triangles, rough 192, up to
+    # 0.45 of the picture each, over the hair's texels too). Such a triangle takes a copy of that point, parked with
+    # its others; the copy moves with the point in every shape (the seams' copies' road below).
+    # A triangle with no room whose three corners are all laid keeps them where it covers under noRoomShareMost of the
+    # picture (it lies in one chart, over its neighbours' skin).
+    uv_o = np.zeros((n, 2)); uv_o[vmap[::-1]] = uv[::-1]; lk_ = taken[Fm]; qm_ = uv_o[Fm]
+    sh_ = 0.5 * np.abs((qm_[:, 1, 0] - qm_[:, 0, 0]) * (qm_[:, 2, 1] - qm_[:, 0, 1]) - (qm_[:, 2, 0] - qm_[:, 0, 0]) * (qm_[:, 1, 1] - qm_[:, 0, 1]))
+    # ... and only where the three lie in ONE chart: a sliver between two charts covers little and still runs across
+    # the picture (MEASURED on a trial: one of the mouth's right corner, 0.0000175 of the picture, over 8 hair cells).
+    ch_o = -np.ones(n, dtype=np.int64); ch_o[vmap[::-1]] = connected_components(coo_matrix((np.ones(ind.size), (ind.reshape(-1), np.roll(ind, 1, 1).reshape(-1))), shape=(len(vmap), len(vmap))), directed=False)[1][::-1]
+    one_ = (ch_o[Fm] == ch_o[Fm][:, :1]).all(1)
+    go_ = lk_.any(1) & (~lk_.all(1) | ~one_ | (sh_ > UW.get("noRoomShareMost", 0.0)))
+    fm_laid = np.unique(Fm[go_][lk_[go_]]); noroom_rec = {"trianglesWithNoRoomThatUsedALaidPoint": int(lk_.any(1).sum()), "ofThoseWhollyOfLaidPoints": int(lk_.all(1).sum()), "ofThoseAcrossCharts": int((lk_.all(1) & ~one_).sum()), "ofThoseLeftAsTheyLie": int((lk_.any(1) & ~go_).sum()), "pointsCopiedForThem": int(len(fm_laid))}
+    if len(fm_laid) and UW.get("copyForNoRoom", False):
+        cp_ = -np.ones(n, dtype=np.int64); cp_[fm_laid] = n + len(extra_of) + np.arange(len(fm_laid)); extra_of.extend(int(o) for o in fm_laid)
+        Fm[go_] = np.where(cp_[Fm[go_]] >= 0, cp_[Fm[go_]], Fm[go_])
+    lap("%s: triangles with no room: %s" % (name, json.dumps(noroom_rec)))
     src_of = np.r_[np.arange(n), np.array(extra_of, dtype=np.int64)]
     UV = np.tile(np.array([1 - 0.5 * pa / S, 1 - 0.5 * pa / S]), (len(src_of), 1))
     UV[slot] = uv
     # a triangle the ears' piece carries wound both ways is written again the other way round, on the same points
-    tw_ = Hd["twinned"][outer_t & ~allhid] if "twinned" in Hd else np.zeros(len(ind), dtype=bool)
+    tw_ = Hd["twinned"][lay_t] if "twinned" in Hd else np.zeros(len(ind), dtype=bool)
     tris = np.vstack([slot[ind], slot[ind[tw_]][:, ::-1], Fm])
+    # lidOntoHis's or creaseFloor's move (worked out in the laying) is made here: the net is unwrapped, so its points and charts stay; the
+    # places, the facings and the three pictures drawn below are the moved net's
+    lo_ = LID_ONTO.get(name)
+    if lo_ is not None and len(lo_[0]):
+        d_, k_ = cKDTree(lo_[0]).query(Y); m_ = d_ < 1e-9; Y = Y.copy(); Y[m_] = lo_[1][k_[m_]]
+        lap(f"{name}: {'creaseFloor' if K.get('creaseFloor') else 'lidOntoHis'} moved {int(m_.sum())} points of the net at {len(lo_[0])} places of the laid one")
     pos = Y[src_of]
     # facings: of the laid surface, one a place
     fn = np.cross(Y[tri[:, 1]] - Y[tri[:, 0]], Y[tri[:, 2]] - Y[tri[:, 0]])
@@ -1971,6 +2379,7 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
     rpic = np.full((Sr, Sr), T["roughness"], dtype=np.float32); mpic = np.zeros((Sr, Sr), dtype=np.float32)
     npic = np.zeros((Sr, Sr, 3), dtype=np.float32); npic[:, :] = (0, 0, 1)
     n_hidden = n_flat = n_neck = 0; far = 0.0; turns = []; skin_r = []; skin_m = []; keep = []
+    groove = {"texelsOverTheGroove": 0, "ofThoseTakenStraightIn": 0, "deepestMm": 0.0, "texelsClassedInAnOpeningThatStandOnHisSkinAndTakeHisFacing": 0}
     for a_ in range(0, len(xs), 1 << 20):
         x_, y_, t_ = xs[a_:a_ + (1 << 20)], ys[a_:a_ + (1 << 20)], ts[a_:a_ + (1 << 20)]
         wc = np.clip(ws[a_:a_ + (1 << 20)].astype(np.float64), 0, 1); wc /= wc.sum(1, keepdims=True)
@@ -1979,6 +2388,35 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
         stv = st[src_of[tv]]; hidden = np.isin(stv, (1, 2)).any(1)      # texels in the eye openings or behind the lips
         _, near = tree_A2.query(place, workers=-1)
         cls = np.zeros(n_, dtype=np.int8); cls[(near < nH) & (A_K[np.minimum(near, nH - 1)] == 5) | hidden] = 1
+        # Over his groove above the upper lid a texel takes what his file shows STRAIGHT IN along this net's facing, not at
+        # his nearest place (tripo.json's grooveStraightIn says why and what was measured).
+        GR = K.get("grooveStraightIn"); shown_ = np.zeros(n_, dtype=bool)
+        if GR:
+            c_ok = np.zeros(n_, dtype=bool)
+            for c in balls_new:
+                c_ok |= (np.linalg.norm(place - c, axis=1) < GR["withinM"]) & (place[:, 1] - c[1] > GR["aboveM"])
+            j_ = np.where(c_ok & ((cls == 0) | (stv == 1).any(1)) & (near < nH) & (part[src_of[tv]] == 0).all(1) & np.isin(stv, (0, 1)).all(1))[0]
+            if len(j_):
+                v_ = place[j_] - A_P2[near[j_]]; sd_ = (v_ * A_N2[near[j_]]).sum(1); sk_ = A_K[near[j_]] == 1
+                j_ = j_[(sd_ > GR["overM"]) & sk_]
+            # a texel classed as inside an eye opening by one corner of its triangle, that stands on his skin or before it, shows
+            h_ = np.where(c_ok & hidden & (near < nH) & (part[src_of[tv]] == 0).all(1))[0]
+            if len(h_):
+                v_ = place[h_] - A_P2[near[h_]]; g_ = (A_K[near[h_]] == 1) & ((v_ * A_N2[near[h_]]).sum(1) > -GR["behindM"]) & (np.linalg.norm(v_, axis=1) < GR["reachM"])
+                ok_ = g_ & np.isin(stv[h_], (0, 1, 3)).all(1); shown_[h_[ok_]] = True
+                groove["texelsClassedInAnOpeningThatStandOnHisSkinAndTakeHisFacing"] += int(ok_.sum())
+                for row_ in np.sort(stv[h_[g_ & ~ok_]], axis=1):
+                    groove.setdefault("standingOnHisSkinAndLeftFlatByTheirCornersClasses", {}).setdefault(str(row_.tolist()), 0); groove["standingOnHisSkinAndLeftFlatByTheirCornersClasses"][str(row_.tolist())] += 1
+            if len(j_):
+                Ng_ = unit((NRM[tv[j_]] * wc[j_][:, :, None]).sum(1)); open_ = np.ones(len(j_), dtype=bool); groove["texelsOverTheGroove"] += len(j_)
+                for t__ in np.arange(1, int(round(GR["deepM"] / GR["marchM"])) + 1) * GR["marchM"]:
+                    o_ = np.where(open_)[0]
+                    if not len(o_):
+                        break
+                    q_ = place[j_[o_]] - Ng_[o_] * t__; _, nq_ = tree_A2.query(q_, workers=-1); in_ = nq_ < nH; nq_c = np.minimum(nq_, nH - 1)
+                    at_ = in_ & (((q_ - A_P2[nq_c]) * A_N2[nq_c]).sum(1) <= GR["restM"]); skin_ = at_ & (A_K[nq_c] == 1)
+                    place[j_[o_[skin_]]] = q_[skin_]; near[j_[o_[skin_]]] = nq_[skin_]; open_[o_[at_ | ~in_]] = False
+                    groove["ofThoseTakenStraightIn"] += int(skin_.sum()); groove["deepestMm"] = max(groove["deepestMm"], round(float(t__ * 1e3), 2)) if skin_.any() else groove["deepestMm"]
         # skin in an eye opening that keeps room takes his skin's places that are not his painted lashes' dark (MEASURED:
         # from all his skin's places it took that dark, a near black patch of 3 by 4 mm at each inner corner)
         cls[(stv == 1).any(1)] = 2
@@ -2015,12 +2453,14 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
         if TAN is not None:                                             # the points' own frame, as the page blends it over the triangle
             Tt = unit((TAN[tv] * wc[:, :, None]).sum(1)); Bt = unit((BIT[tv] * wc[:, :, None]).sum(1))
         M = np.stack([Tt, Bt, No], axis=2)
-        good = (np.abs(np.linalg.det(M)) > 1e-6) & ~hidden
+        good = (np.abs(np.linalg.det(M)) > 1e-6) & ~(hidden & ~shown_)
+        groove["texelsShownWithNoFrame"] = groove.get("texelsShownWithNoFrame", 0) + int((shown_ & ~good).sum())
         abc = np.zeros((n_, 3)); abc[:, 2] = 1.0
         abc[good] = np.linalg.solve(M[good], want[good][:, :, None])[:, :, 0]
         if TAN is None:
             abc[:, 1] *= -1.0
         over = abc[:, 2] < 0.1
+        groove["texelsShownTurnedOverAndLeftFlat"] = groove.get("texelsShownTurnedOverAndLeftFlat", 0) + int((shown_ & over).sum())
         abc[over] = (0.0, 0.0, 1.0); abc = unit(abc)
         npic[y_, x_] = abc
         n_hidden += int(hidden.sum()); n_flat += int((~good).sum() + over.sum()); far = max(far, float(dist.max()))
@@ -2108,6 +2548,7 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
         lower_row.update({"theRowsHighestPointOverItsFrontTopsMmAfter": round(float(pos[li, 1].max() - top) * 1e3, 2), "theBackTeethsTopsOverTheFrontTopsMmAfter": round(float(pos[li[back], 1].max() - top) * 1e3, 2),
                           "largestMoveMm": round(float((over * (1 - LR["keep"]))[up].max()) * 1e3, 2)})
         lap(f"{name} the lower row made level: " + json.dumps(lower_row))
+    lip_sides(name, pos, tris, tg2, nms)
     if K.get("lipFold"):
         fold = lip_fold(pos, tris, st[src_of], part[src_of], tg2, nms, K["lipFold"]); laid_ = fold.pop("_laid")
         lap(f"{name} the lips' fold: " + json.dumps(fold))
@@ -2126,6 +2567,68 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
                             "deepestLeftMm": f3["atTheMix"]["deepestLeftMm"], "edgesTornByAllTheLifts": {k_: v_["edgesTornByTheLift"] for k_, v_ in f3["shapes"].items()},
                             "anEdgesPartingMostMmAsLaidAndNow": {k_: v_["anEdgesPartingMostMmBeforeAndAfter"] for k_, v_ in f3["shapes"].items()}}
         lap(f"{name} the lips' fold read last: " + json.dumps(fold["readLast"]))
+    lfold = None
+    if K.get("lowerLipFold"):                                          # after the upper lip's: its carriers are not the upper's, and the tuck follows it too
+        LF = K["lowerLipFold"]; l1 = lower_lip_fold(pos, tris, st[src_of], part[src_of], tg2, nms, LF); laidL = l1.pop("_laid"); lfold = {"first": l1, "again": []}
+        lap(f"{name} the lower lip's fold: " + json.dumps(l1))
+        for _ in range(LF.get("passes", 1)):
+            t2 = tuck_teeth(pos, tris, partn, hid, tg2, nms) if teeth else None
+            l2 = lower_lip_fold(pos, tris, st[src_of], part[src_of], tg2, nms, LF, laidL); l2.pop("_laid")
+            lfold["again"].append({"teethThroughOver0.2MmAndDeepestMmBeforeTheTuck": t2["pointsThroughOver0.2MmAndDeepestMmBefore"] if t2 else None,
+                                   "teethThroughAfter": t2.get("pointsThroughOver0.2MmAndDeepestMmAfter") if t2 else None, "pointsTheTuckMoved": t2.get("pointsMoved") if t2 else None, "fold": l2})
+            lap(f"{name} the teeth and the lower lip's fold again: " + json.dumps(lfold["again"][-1]))
+        t3 = tuck_teeth(pos, tris, partn, hid, tg2, nms) if teeth else None
+        l3 = lower_lip_fold(pos, tris, st[src_of], part[src_of], tg2, nms, dict(LF, rounds=0), laidL); l3.pop("_laid")
+        lfold["readLast"] = {"pointsOverTheRim": l3["pointsUnderTheEdge"], "highestOverTheRimMm": l3["deepestUnderTheEdgeMm"], "pointsLeftOver0.5MmOver": l3["atTheMix"]["pointsLeftOver0.5MmUnder"],
+                             "highestLeftMm": l3["atTheMix"]["deepestLeftMm"], "edgesTornByAllTheMoves": {k_: v_["edgesTornByTheLift"] for k_, v_ in l3["shapes"].items()},
+                             "anEdgesPartingMostMmAsLaidAndNow": {k_: v_["anEdgesPartingMostMmBeforeAndAfter"] for k_, v_ in l3["shapes"].items()},
+                             "teethThroughAtTheLastTuck": t3.get("pointsThroughOver0.2MmAndDeepestMmAfter") if t3 else None}
+        if fold:                                                       # and the upper lip's fold read once more, after the tucks that followed the lower's
+            f4 = lip_fold(pos, tris, st[src_of], part[src_of], tg2, nms, dict(K["lipFold"], rounds=0), laid_); f4.pop("_laid")
+            lfold["theUpperFoldReadAfterIt"] = {"pointsUnderTheEdge": f4["pointsUnderTheEdge"], "deepestUnderTheEdgeMm": f4["deepestUnderTheEdgeMm"], "pointsLeftOver0.5MmUnder": f4["atTheMix"]["pointsLeftOver0.5MmUnder"]}
+        lap(f"{name} the lower lip's fold read last: " + json.dumps(lfold["readLast"]))
+    # The corner step comes AFTER the lips' folds and the teeth's tucks (lead's B1855 (5)). Before them, as d561c55a had it, the
+    # folds read jawOpen as the corner step left it and laid themselves otherwise in the shapes that carry them: MEASURED on the
+    # pair of 0299cc1f against a291090d's, the skin behind the lips moved otherwise in mouthLowerDownLeft/Right and
+    # mouthUpperUpLeft/Right (film up to 11.65 mm, rough 6.36), and with the lips' sides read from the list alone (lip_sides.json)
+    # a rest of it stayed (rough: 12, 15, 3 and 7 points, up to 1.92 mm), because the fold's need is read in the laugh's pose,
+    # which holds jawOpen. Here every shape but jawOpen leaves the folds as it would with no corner step at all, and in jawOpen
+    # the fold beside a corner goes with the corner as the lip before it does.
+    corner = None
+    if K.get("cornerFollow"):
+        corner = corner_follow(pos, tris, st[src_of], part[src_of], tg2, nms, K["cornerFollow"])
+        lap(f"{name} the skin round the mouth's corners: " + json.dumps(corner))
+    # Speech's shapes (lead's B1859 (2)): they came over from the old head with the fold going with its lip as one piece, so the
+    # fold that tucks behind the other lip at rest hangs in the opening once the shape parts the lips (MEASURED in viseme_aa at 1
+    # on the pair of a291090d: rough, 59 of the upper lip's fold points under its rim, the deepest 8.2 mm, and 36 of the lower's
+    # over its rim, 6.4 mm; film 312, 6.82 mm and 171, 10.5 mm). The lips' folds' own rule, read in the shape itself at 1 and
+    # carried by that shape alone: no showing point moves, nothing moves at rest, no other shape moves. Each lip's edges are held
+    # to the head's own tear rule against the shape AS IT CAME, read for both lips before either fold is made: a first trial
+    # that read the lower lip's after the upper's lift left 36 edges between the two folds over the rule on film and 2 on rough.
+    # The teeth's and the tongue's points that stand in the flesh in the shape at 1 are counted before and after and moved by
+    # nothing here (they and the lining are the mouth's builder's).
+    speech = None
+    if K.get("speechFolds"):
+        SF = K["speechFolds"]; speech = {}
+        soft_ = tris[np.isin(partn[tris[:, 0]], (0, 5))]; hard_ = np.where(np.isin(partn, (1, 2, 3)))[0]
+        def in_flesh(nm):
+            d_ = np.zeros((len(pos), 3)); d_[tg2[nms.index(nm)][0]] = tg2[nms.index(nm)][1]; P_ = pos + d_
+            t_ = _through(P_, soft_, hard_); dd_ = _depth(P_, soft_, hard_[t_])
+            return {"points": int(t_.sum()), "over0.2Mm": int((dd_ > 2e-4).sum()), "deepestMm": round(float(dd_.max() * 1e3), 2) if len(dd_) else 0.0}
+        for nm in SF["shapes"]:
+            one = {"pose": {nm: 1.0}, "flatAt": {nm: 1.0}, "whole": [nm]}; was = in_flesh(nm)
+            u0 = lip_fold(pos, tris, st[src_of], part[src_of], tg2, nms, dict(SF["upper"], rounds=0, **one)); lu = u0.pop("_laid")
+            l0 = lower_lip_fold(pos, tris, st[src_of], part[src_of], tg2, nms, dict(SF["lower"], rounds=0, **one)); ll = l0.pop("_laid")
+            u = lip_fold(pos, tris, st[src_of], part[src_of], tg2, nms, dict(SF["upper"], **one), lu); u.pop("_laid")
+            l = lower_lip_fold(pos, tris, st[src_of], part[src_of], tg2, nms, dict(SF["lower"], **one), ll); l.pop("_laid")
+            u2 = lip_fold(pos, tris, st[src_of], part[src_of], tg2, nms, dict(SF["upper"], rounds=0, **one), lu); u2.pop("_laid")
+            l2 = lower_lip_fold(pos, tris, st[src_of], part[src_of], tg2, nms, dict(SF["lower"], rounds=0, **one), ll); l2.pop("_laid")
+            speech[nm] = {"upper": u, "lower": l,
+                          "readLast": {"upperPointsUnderTheRim": u2["pointsUnderTheEdge"], "upperDeepestMm": u2["deepestUnderTheEdgeMm"], "upperPointsOver0.5MmUnder": u2["atTheMix"]["pointsLeftOver0.5MmUnder"],
+                                       "upperEdgesTorn": u2["shapes"][nm]["edgesTornByTheLift"], "lowerPointsOverTheRim": l2["pointsUnderTheEdge"], "lowerHighestMm": l2["deepestUnderTheEdgeMm"],
+                                       "lowerPointsOver0.5MmOver": l2["atTheMix"]["pointsLeftOver0.5MmUnder"], "lowerEdgesTorn": l2["shapes"][nm]["edgesTornByTheLift"]},
+                          "teethAndTonguePointsInTheFleshInTheShapeAt1": {"before": was, "after": in_flesh(nm)}}
+        lap(f"{name} speech's folds: " + json.dumps(speech))
     col = Hd["col"][src_of].copy()
     full = np.iinfo(col.dtype).max if col.dtype.kind == "u" else 1.0
     col[np.isin(part[src_of], (0, 6))] = full
@@ -2141,8 +2644,8 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
     tris[rewound] = tris[rewound][:, [0, 2, 1]]
     wound = {"hairTrianglesWoundAgainstTheirFacingsRewound": int(rewound.sum()), "ofThoseWhollyOfTheHair": int((rewound & (partn[tris] == 6).all(1)).sum()), "otherTrianglesOfTheHeadWoundAgainstTheirFacings": int((against & ~hair_t).sum())}
     lap(f"{name} winding: " + json.dumps(wound))
-    rec = {"charts": int(atlas.chart_count), "chartsMadeHere": int(comp.max()) + 1, "trianglesWhoseCornersShareAnAtlasPointWithAnotherOldPoint": int(clash.sum()), "seamCopies": int(len(extra_of)), "headPoints": int(len(pos)), "headTriangles": int(len(tris)), "colourPicture": S, "colourBytes": len(cb.getvalue()), "normalPicture": S2, "normalBytes": len(nb_.getvalue()), "roughnessPicture": S3, "roughnessBytes": len(rb_.getvalue()),
-           "drawnTimesAsWide": ss, "hairNormal": hair_normal, "texelsDrawn": texels_drawn, "texelsInTheEyeOpeningsOrBehindTheLips": n_hidden, "texelsLeftFlat": n_flat, "texelsOfTheNeckUnderTheCut": n_neck,
+    rec = {**({"hairlineRows": hr_rec} if hr_rec else {}), "unwrapping": {**away_rec, **noroom_rec, "islandsOfLaidSkinThatTakeNoRoom": isl_rec}, "charts": int(atlas.chart_count), "chartsMadeHere": int(comp.max()) + 1, "trianglesWhoseCornersShareAnAtlasPointWithAnotherOldPoint": int(clash.sum()), "seamCopies": int(len(extra_of)), "headPoints": int(len(pos)), "headTriangles": int(len(tris)), "colourPicture": S, "colourBytes": len(cb.getvalue()), "normalPicture": S2, "normalBytes": len(nb_.getvalue()), "roughnessPicture": S3, "roughnessBytes": len(rb_.getvalue()),
+           "drawnTimesAsWide": ss, "hairNormal": hair_normal, "texelsDrawn": texels_drawn, "texelsInTheEyeOpeningsOrBehindTheLips": n_hidden, "texelsLeftFlat": n_flat, "grooveStraightIn": groove, "texelsOfTheNeckUnderTheCut": n_neck,
            "showingSkinOnHisSkin": {"how": "texels of the drawing in a triangle of this net's showing skin whose place of his surface lies on his skin; the facings read at every 7th of them through the stored normal picture as the page reads it (no tangents in the file, the frame built at each pixel from the triangle's UVs and the facing between its corners)",
                                     "turnFromThisNetsOwnFacingToHisShadedFacingDegrees": {"middle": round(float(np.median(turn)), 2), "p95": round(float(np.percentile(turn, 95)), 2)},
                                     "turnFromThisNetsShadedFacingToHisShadedFacingDegrees": {"middle": round(float(np.median(turn_shaded)), 2), "p95": round(float(np.percentile(turn_shaded, 95)), 2), "most": round(float(turn_shaded.max()), 2), "read": int(len(turn_shaded))},
@@ -2152,15 +2655,25 @@ def unwrap_and_draw(Hd, Y, out_kind, tg, name):
     lap(f"{name} unwrapped and drawn: " + json.dumps(rec))
     if fold:
         rec["lipFold"] = fold
+    if lfold:
+        rec["lowerLipFold"] = lfold
     if teeth:
         rec["teethTuck"] = teeth
     if lower_row:
         rec["lowerRowLevel"] = lower_row
-    return {"pos": pos, "nrm": NRM, "tan": TAN, "uv": UV, "tris": tris, "part": partn, "col": col, "tg": tg2, "colour": cb.getvalue(), "normal": nb_.getvalue(), "roughness": rb_.getvalue(), "skinRoughness": skin_rough, "skinMetal": skin_metal, "src_of": src_of}, rec
+    if corner:
+        rec["cornerFollow"] = corner
+    if speech:
+        rec["speechFolds"] = speech
+    if K.get("lipBand"):                                               # last of the lips' steps, after every fold: lip_band.py (lead's B2884 (3)(a), B2908 (4))
+        import lip_band
+        tg2, rec["lipBand"] = lip_band.tuck(pos, tris, part[src_of], np.where((part[src_of] == 0) & (st[src_of] == 2))[0], tg2, nms, K["lipBand"])
+        lap(f"{name} lip's band: " + json.dumps(rec["lipBand"]))
+    return {"behind": np.where((part[src_of] == 0) & (st[src_of] == 2))[0], "pos": pos, "nrm": NRM, "tan": TAN, "uv": UV, "tris": tris, "part": partn, "col": col, "tg": tg2, "colour": cb.getvalue(), "normal": nb_.getvalue(), "roughness": rb_.getvalue(), "skinRoughness": skin_rough, "skinMetal": skin_metal, "src_of": src_of}, rec
 
 
 # ------------------------------------------------------------------ writing
-def write(Hd, G, name, toothpick_t, ride):
+def write(Hd, G, name, toothpick_t, ride, stick=None):
     j, acc = Hd["j"], Hd["acc"]
     blobs, views, accs = [], [], []
 
@@ -2215,13 +2728,37 @@ def write(Hd, G, name, toothpick_t, ride):
     for bi, (nm, c) in enumerate((("eyeball_L", balls_new[0]), ("eyeball_R", balls_new[1]))):
         m = j["meshes"][Hd["node"][nm]["mesh"]]
         d_, nr_, tr_, uv_, rg_, rm_ = ball_cap(BT, BT["segments"], bi); ball_rec["ringsDeg"][nm] = rg_; ball_rec["ringsRadiusMm"][nm] = rm_
+        quat_ = BALL_EYES[bi]["quat"]; HDf = BK.get("hidden") or {}
+        if HDf.get("on") and HDf.get("forwardOnTheDarkMiddle"):
+            # The ball's own forward through the painted disc's dark middle (lead's B2502 (2), a TRIAL). The cap is made
+            # about the axis of his surface's wall, and his painted dark stands to one side of that axis; with his own
+            # lower half mirrored over the hidden half the whole dark stands there. Nothing of his paint moves (lead's
+            # B1456): the node's rest turn is turned further, onto the dark's middle as disc_middle.py reads it on this
+            # cap and this picture, and the cap's points and facings are turned back by the same, so that every point
+            # stands in the head at rest where it stood. What changes is the line the game aims: +z of the node.
+            img_ = np.asarray(Image.open(io.BytesIO(eyes_jpg)).convert("RGB"), float); m0_, r0_ = disc_middle.dark_middle(d_, tr_, uv_, img_)
+            S_, sq_ = _turn_onto(m0_); Q0_ = BALL_EYES[bi]["Q"]; w0_ = d_ @ Q0_.T; d_ = d_ @ S_; nr_ = nr_ @ S_
+            ax_, ay_, az_, aw_ = quat_; bx_, by_, bz_, bw_ = [float(x) for x in sq_]
+            quat_ = [aw_ * bx_ + ax_ * bw_ + ay_ * bz_ - az_ * by_, aw_ * by_ - ax_ * bz_ + ay_ * bw_ + az_ * bx_, aw_ * bz_ + ax_ * by_ - ay_ * bx_ + az_ * bw_, aw_ * bw_ - ax_ * bx_ - ay_ * by_ - az_ * bz_]
+            x_, y_, z_, w_ = quat_; Q1_ = np.array([[1 - 2 * (y_ * y_ + z_ * z_), 2 * (x_ * y_ - z_ * w_), 2 * (x_ * z_ + y_ * w_)], [2 * (x_ * y_ + z_ * w_), 1 - 2 * (x_ * x_ + z_ * z_), 2 * (y_ * z_ - x_ * w_)], [2 * (x_ * z_ - y_ * w_), 2 * (y_ * z_ + x_ * w_), 1 - 2 * (x_ * x_ + y_ * y_)]])
+            assert np.abs(Q1_ - Q0_ @ S_).max() < 1e-9 and np.abs(d_ @ Q1_.T - w0_).max() < 1e-9, nm
+            m1_, r1_ = disc_middle.dark_middle(d_, tr_, uv_, img_)
+            ball_rec.setdefault("forwardOnTheDarkMiddle", {})[nm] = {"darkMiddleOffTheWallsAxisDeg": r0_["darkMiddleOffTheBallsOwnForwardDeg"], "ofThatToHisLeftAndUpDeg": [r0_["darkMiddleOnTheBallDeg"]["toHisLeft"], r0_["darkMiddleOnTheBallDeg"]["up"]],
+                                                                   "darkMiddleOffTheBallsOwnForwardDegAfter": r1_["darkMiddleOffTheBallsOwnForwardDeg"], "restTurnXYZW": [round(float(x), 6) for x in quat_],
+                                                                   "restTurnXYZWOnTheWallsAxis": [round(float(x), 6) for x in BALL_EYES[bi]["quat"]], "noPointMovedInTheHeadAtRestByOverM": float(np.abs(d_ @ Q1_.T - w0_).max())}
         q = {"attributes": {"POSITION": put(d_.astype("<f4"), 5126, "VEC3", minmax=True), "NORMAL": put(nr_.astype("<f4"), 5126, "VEC3"), "TEXCOORD_0": put(uv_.astype("<f4"), 5126, "VEC2")},
              "indices": put(tr_.reshape(-1).astype("<u2"), 5123, "SCALAR", 34963), "material": eye_mi}
         ball_rec["points"] += len(d_); ball_rec["triangles"] += len(tr_)
         meshes.append({k_: v for k_, v in m.items() if k_ != "primitives"} | {"primitives": [q]})
-        nodes.append({"name": nm, "mesh": len(meshes) - 1, "translation": [float(x) for x in c], "rotation": BALL_EYES[bi]["quat"]})
+        nodes.append({"name": nm, "mesh": len(meshes) - 1, "translation": [float(x) for x in c], "rotation": [float(x) for x in quat_]})
     m = j["meshes"][Hd["node"]["toothpick"]["mesh"]]
-    meshes.append({k_: v for k_, v in m.items() if k_ != "primitives"} | {"primitives": [{"attributes": {k_: copy_acc(v) for k_, v in p["attributes"].items()}, "indices": copy_acc(p["indices"]), "material": mat(p["material"])} for p in m["primitives"]]})
+    # the stick: pick_seat.py's own shape (points, normals, triangles) and tripo.json's colour for it when they are given, else the old stick as it came
+    if stick is not None:
+        tm_ = copy.deepcopy(mats[m["primitives"][0]["material"]]); tm_["pbrMetallicRoughness"]["baseColorFactor"] = [float(x) for x in T["toothpick"]["colour"]] + [1.0]
+        tm_["pbrMetallicRoughness"]["roughnessFactor"] = float(T["toothpick"]["roughness"]); new_mats.append(tm_)
+        meshes.append({k_: v for k_, v in m.items() if k_ != "primitives"} | {"primitives": [{"attributes": {"POSITION": put(stick[0].astype("<f4"), 5126, "VEC3", minmax=True), "NORMAL": put(stick[1].astype("<f4"), 5126, "VEC3")}, "indices": put(stick[2].reshape(-1).astype("<u2"), 5123, "SCALAR", 34963), "material": len(new_mats) - 1}]})
+    else:
+        meshes.append({k_: v for k_, v in m.items() if k_ != "primitives"} | {"primitives": [{"attributes": {k_: copy_acc(v) for k_, v in p["attributes"].items()}, "indices": copy_acc(p["indices"]), "material": mat(p["material"])} for p in m["primitives"]]})
     tp = dict(Hd["node"]["toothpick"]); tp["mesh"] = len(meshes) - 1; tp["translation"] = [float(x) for x in toothpick_t]; tp["extras"] = dict(tp["extras"]); tp["extras"]["rideM"] = ride
     nodes.append(tp)
     pos32 = G["pos"].astype("<f4")
@@ -2264,6 +2801,10 @@ def write(Hd, G, name, toothpick_t, ride):
     # head's export wrote -1 and -1 where it found no weight, which the faces' reader takes as 1 and 1; this build makes
     # the blink meet at 1 (the blink stage above), so the file says so.
     hn["extras"] = dict(hn["extras"]); hn["extras"]["blinkShutAt"] = {"left": 1.0, "right": 1.0}
+    # Which of the skin's points stand behind the lips at rest (this build's own standing 2: the folds of the two lips), by their
+    # number in the head's draw. The file names them so that a reader of the file alone (tests/faces.head.vince.test.ts, the
+    # mouth's builder) can tell the lip's rim from the fold behind it; nothing draws from it.
+    hn["extras"]["skinBehindTheLips"] = [int(i) for i in G["behind"]]
     nodes.append(hn)
     root = dict(Hd["node"]["vince_head"]); root["children"] = [3]
     nodes.append(root)
@@ -2354,15 +2895,18 @@ for name, Hd in (("film", film), ("rough", rough)):
         rec2["hairPiece"] = rec3
     if rec4:
         rec2["ears"] = rec4
-    # the toothpick: carried with the lips' corner it is bitten at; its rides through the bend's frame there
-    t_old = np.array(Hd["node"]["toothpick"]["translation"])
-    st_ok = np.where(Hd["st"] == 0)[0]
-    d, nb = cKDTree(Hd["P"][st_ok]).query(t_old, k=6)
-    wt = 1.0 / np.maximum(d, 1e-6); wt /= wt.sum()
-    t_new = t_old + ((Y[st_ok[nb]] - Hd["P"][st_ok[nb]]) * wt[:, None]).sum(0)
-    Jt = jacobian(t_old[None])[0]
-    ride = {k_: [round(float(x), 6) for x in Jt @ np.array(v)] for k_, v in Hd["node"]["toothpick"]["extras"]["rideM"].items()}
-    w = write(Hd_u, G, name, t_new, ride)
+    # the toothpick's seat (lead's B1653 (2)(d), B1678 (3), B1683 (2)): pick_seat.py lays the stick on this tier's own lower lip
+    # in one direction and fits the rides the page lays it by, on the points as they are written
+    left_out_ = set(K["tiers"][name].get("shapesLeftOut", []))
+    pre_ = json.load(open(os.path.join(HERE, "..", "presets.json"))); pk_faces = {**{"preset " + k_: v for k_, v in pre_["faces"].items()}, **{"preset " + k_: v for k_, v in pre_.get("more", {}).items()}}
+    for k_, v in T["toothpick"]["faces"].items():
+        for q_ in T["toothpick"]["facesAt"]:
+            pk_faces[f"{k_} x{q_}"] = {n_: w_ * q_ for n_, w_ in v.items()}
+    ph = pick_seat.Head(G["pos"].astype(np.float64), G["tris"], G["part"], G["behind"], {nm_: (ix, d_.astype(np.float64)) for (ix, d_), nm_ in zip(G["tg"], Hd["names"]) if nm_ not in left_out_}, Hd["node"]["head"]["extras"]["partNumbers"])
+    SP_, SN_, ST_, t_new, ride, rec5 = pick_seat.seat(ph, T["toothpick"], pk_faces)
+    rec2["toothpick"] = rec5
+    lap(f"{name} toothpick: " + json.dumps({k_: v for k_, v in rec5.items() if k_ != "faces"}) + " the laugh at jawOpen 0.50: " + json.dumps(rec5["faces"].get("laughAtJaw050 x1.0")))
+    w = write(Hd_u, G, name, t_new, ride, (SP_, SN_, ST_))
     REC["tiers"][name] = {"written": w, "laid": rec, "drawn": rec2, "toothpickM": [round(float(x), 5) for x in t_new]}
     lap(f"{name} written: " + json.dumps(w))
 json.dump(REC, open(os.path.join(OUT, "fit_head.json"), "w"), indent=1)

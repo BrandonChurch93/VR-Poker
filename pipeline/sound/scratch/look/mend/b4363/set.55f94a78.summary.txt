@@ -1,0 +1,14 @@
+ Test Files  101 passed (101)
+      Tests  1316 passed | 1 skipped (1317)
+   Start at  01:40:12
+   Duration  609.71s (transform 8.13s, setup 0ms, import 336.28s, tests 1130.34s, environment 11ms)
+--- tests/tools.
+     × draws a short clip in two runs: the first stops after one chunk, the second uses it again; H.264 in MP4 with AAC, every frame there, the frames deleted 9522ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |unit| tests/tools.media.test.ts > clip > draws a short clip in two runs: the first stops after one chunk, the second uses it again; H.264 in MP4 with AAC, every frame there, the frames deleted
+AssertionError: Clip failed: Only 4.8 GB of disk is free; work.freeDiskGb asks for 5.: expected 1 to be +0 // Object.is equality
+ Test Files  1 failed | 20 passed (21)
+      Tests  1 failed | 301 passed (302)
+   Start at  01:50:23
+   Duration  62.02s (transform 2.26s, setup 0ms, import 6.08s, tests 132.97s, environment 2ms)
+--- tsc exit 0

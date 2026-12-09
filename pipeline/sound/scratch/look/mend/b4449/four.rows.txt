@@ -1,0 +1,187 @@
+THE FOUR ROWS OF BLOCK F1 THAT CODE NAMES (the lead's B4449 (3), Dec 8, 2026). Every line below is the print of a command; no call was made.
+Run at 7:54:27 PM MT on 0ac9479adeaa64910d0e0499356ba76eeadfd807 (agent/pipeline-sound, local).
+
+== 1. Every id of the 29 (F1.01 .. F1.45 as script/ holds them is not read here; the list is pipeline/sound/scratch/look/mend/b4057/rows29.txt) searched in src/ and tools/ of three trees
+ids read from rows29.txt: 29: F1.01 F1.02 F1.05 F1.06 F1.07 F1.08 F1.09 F1.10 F1.11 F1.12 F1.13 F1.14 F1.15 F1.16 F1.17 F1.21 F1.28 F1.30 F1.36 F1.37 F1.38 F1.39 F1.40 F1.41 F1.42 F1.43 F1.44 F1.45 F1.46
+-- 0ac9479adeaa64910d0e0499356ba76eeadfd807
+src/scenes/sal/puppet/system.ts:29:    "F1.01", // shipped via D1.r01
+src/scenes/sal/puppet/system.ts:30:    "F1.02", // shipped via D1.r03
+src/scenes/sal/puppet/system.ts:33:    "F1.05",
+src/scenes/sal/puppet/system.ts:36:    "F1.17", // shipped via D2.r04
+-- e2d1b74e6b9e80d33c3e07d9a65ca411e8f63b90
+src/scenes/men/laughbeats.json:4:  "F1.01": {
+src/scenes/men/laughbeats.tool.ts:27:  "F1.01", "F1.02", "F1.03", "F1.04", "F1.05", "F1.31", "F1.32", "F1.33", "F1.34", "F1.35", "D2.106",
+src/scenes/sal/built/headsteps.json:906:  "F1.01": [73,2,12,1,3,7,2,23,0.85,3,7,2,34,0.7,3,7,2,45,0.55,3,7],
+src/scenes/sal/puppet/system.ts:33:    "F1.01", // shipped via B2.r01 (the first of its cues with a file, in LINE's order: B2.r01, D1.r01, D2.r02; B2788)
+src/scenes/men/laughbeats.json:12:  "F1.02": {
+src/scenes/men/laughbeats.tool.ts:27:  "F1.01", "F1.02", "F1.03", "F1.04", "F1.05", "F1.31", "F1.32", "F1.33", "F1.34", "F1.35", "D2.106",
+src/scenes/sal/built/headsteps.json:907:  "F1.02": [73,2,12,1,3,7,2,23,0.85,3,7,2,34,0.7,3,7,2,45,0.55,3,7],
+src/scenes/sal/puppet/system.ts:34:    "F1.02", // shipped via D1.r03
+src/scenes/men/laughbeats.json:36:  "F1.05": {
+src/scenes/men/laughbeats.tool.ts:27:  "F1.01", "F1.02", "F1.03", "F1.04", "F1.05", "F1.31", "F1.32", "F1.33", "F1.34", "F1.35", "D2.106",
+src/scenes/sal/built/headsteps.json:910:  "F1.05": [73,2,12,1,3,7,2,23,0.85,3,7,2,34,0.7,3,7,2,45,0.55,3,7],
+src/scenes/sal/puppet/system.ts:37:    "F1.05",
+src/scenes/sal/built/headsteps.json:911:  "F1.06": [73,2,16,1,3,7],
+src/scenes/sal/built/headsteps.json:912:  "F1.07": [73,2,16,1,3,7],
+src/scenes/sal/built/headsteps.json:913:  "F1.08": [73,2,16,1,3,7],
+src/scenes/sal/built/headsteps.json:914:  "F1.09": [73,2,16,1,3,7],
+src/scenes/sal/built/headsteps.json:915:  "F1.10": [73,2,12,1,3,7,2,45,0.85,3,7],
+src/scenes/sal/built/headsteps.json:916:  "F1.11": [73,2,12,1,3,7,2,45,0.85,3,7],
+src/scenes/sal/built/headsteps.json:917:  "F1.12": [73,2,16,1,3,7],
+src/scenes/sal/built/headsteps.json:918:  "F1.13": [73,2,16,1,3,7],
+src/scenes/sal/built/headsteps.json:919:  "F1.14": [73,2,16,1,3,7],
+src/scenes/sal/built/headsteps.json:920:  "F1.15": [73,2,16,1,3,7],
+src/scenes/sal/built/headsteps.json:921:  "F1.16": [73,2,16,1,3,7],
+src/scenes/sal/puppet/system.ts:40:    "F1.17", // shipped via D2.r04; a breath, not a laugh (the sound's owner's measure of the take, B4057: one level pulse, 0 voiced frames of 61; the lead's B4063, Dec 8, 2026): no ro
+src/scenes/vince/built/head.json:1971:  "F1.17": [73,2,16,1,3,7],
+src/scenes/vince/built/head.json:1975:  "F1.21": [73,2,16,1,3,7],
+src/scenes/vince/built/head.json:1982:  "F1.28": [73,2,16,1,3,7],
+src/scenes/vince/built/head.json:1984:  "F1.30": [73,2,16,1,3,7],
+src/scenes/donnie/built/head.json:1766:  "F1.36": [73,2,16,1,3,7],
+src/scenes/donnie/built/head.json:1767:  "F1.37": [73,2,16,1,3,7],
+src/scenes/donnie/built/head.json:1768:  "F1.38": [73,2,16,1,3,7],
+src/scenes/donnie/built/head.json:1769:  "F1.39": [73,2,16,1,3,7],
+src/scenes/donnie/built/head.json:1770:  "F1.40": [73,2,16,1,3,7],
+src/scenes/donnie/built/head.json:1771:  "F1.41": [73,2,16,1,3,7],
+src/scenes/donnie/built/head.json:1772:  "F1.42": [73,2,16,1,3,7],
+src/scenes/donnie/built/head.json:1773:  "F1.43": [73,2,16,1,3,7],
+src/scenes/donnie/built/head.json:1774:  "F1.44": [73,2,16,1,3,7],
+src/scenes/donnie/built/head.json:1775:  "F1.45": [73,2,16,1,3,7],
+src/scenes/donnie/built/head.json:1776:  "F1.46": [73,2,16,1,3,7],
+-- b0f2ddb8d5444a3d901e489d796df8e103a6b2cb
+src/scenes/men/laughbeats.json:4:  "F1.01": {
+src/scenes/men/laughbeats.tool.ts:27:  "F1.01", "F1.02", "F1.03", "F1.04", "F1.05", "F1.31", "F1.32", "F1.33", "F1.34", "F1.35", "D2.106",
+src/scenes/sal/built/headsteps.json:906:  "F1.01": [73,2,12,1,3,7,2,23,0.85,3,7,2,34,0.7,3,7,2,45,0.55,3,7],
+src/scenes/sal/puppet/system.ts:33:    "F1.01", // shipped via B2.r01 (the first of its cues with a file, in LINE's order: B2.r01, D1.r01, D2.r02; B2788)
+src/scenes/men/laughbeats.json:12:  "F1.02": {
+src/scenes/men/laughbeats.tool.ts:27:  "F1.01", "F1.02", "F1.03", "F1.04", "F1.05", "F1.31", "F1.32", "F1.33", "F1.34", "F1.35", "D2.106",
+src/scenes/sal/built/headsteps.json:907:  "F1.02": [73,2,12,1,3,7,2,23,0.85,3,7,2,34,0.7,3,7,2,45,0.55,3,7],
+src/scenes/sal/puppet/system.ts:34:    "F1.02", // shipped via D1.r03
+src/scenes/men/laughbeats.json:36:  "F1.05": {
+src/scenes/men/laughbeats.tool.ts:27:  "F1.01", "F1.02", "F1.03", "F1.04", "F1.05", "F1.31", "F1.32", "F1.33", "F1.34", "F1.35", "D2.106",
+src/scenes/sal/built/headsteps.json:910:  "F1.05": [73,2,12,1,3,7,2,23,0.85,3,7,2,34,0.7,3,7,2,45,0.55,3,7],
+src/scenes/sal/puppet/system.ts:37:    "F1.05",
+src/scenes/sal/built/headsteps.json:911:  "F1.06": [73,2,16,1,3,7],
+src/scenes/sal/built/headsteps.json:912:  "F1.07": [73,2,16,1,3,7],
+src/scenes/sal/built/headsteps.json:913:  "F1.08": [73,2,16,1,3,7],
+src/scenes/sal/built/headsteps.json:914:  "F1.09": [73,2,16,1,3,7],
+src/scenes/sal/built/headsteps.json:915:  "F1.10": [73,2,12,1,3,7,2,45,0.85,3,7],
+src/scenes/sal/built/headsteps.json:916:  "F1.11": [73,2,12,1,3,7,2,45,0.85,3,7],
+src/scenes/sal/built/headsteps.json:917:  "F1.12": [73,2,16,1,3,7],
+src/scenes/sal/built/headsteps.json:918:  "F1.13": [73,2,16,1,3,7],
+src/scenes/sal/built/headsteps.json:919:  "F1.14": [73,2,16,1,3,7],
+src/scenes/sal/built/headsteps.json:920:  "F1.15": [73,2,16,1,3,7],
+src/scenes/sal/built/headsteps.json:921:  "F1.16": [73,2,16,1,3,7],
+src/scenes/sal/puppet/system.ts:40:    "F1.17", // shipped via D2.r04; a breath, not a laugh (the sound's owner's measure of the take, B4057: one level pulse, 0 voiced frames of 61; the lead's B4063, Dec 8, 2026): no ro
+src/scenes/vince/built/head.json:1971:  "F1.17": [73,2,16,1,3,7],
+src/scenes/vince/built/head.json:1975:  "F1.21": [73,2,16,1,3,7],
+src/scenes/vince/built/head.json:1982:  "F1.28": [73,2,16,1,3,7],
+src/scenes/vince/built/head.json:1984:  "F1.30": [73,2,16,1,3,7],
+src/scenes/donnie/built/head.json:1766:  "F1.36": [73,2,16,1,3,7],
+src/scenes/donnie/built/head.json:1767:  "F1.37": [73,2,16,1,3,7],
+src/scenes/donnie/built/head.json:1768:  "F1.38": [73,2,16,1,3,7],
+src/scenes/donnie/built/head.json:1769:  "F1.39": [73,2,16,1,3,7],
+src/scenes/donnie/built/head.json:1770:  "F1.40": [73,2,16,1,3,7],
+src/scenes/donnie/built/head.json:1771:  "F1.41": [73,2,16,1,3,7],
+src/scenes/donnie/built/head.json:1772:  "F1.42": [73,2,16,1,3,7],
+src/scenes/donnie/built/head.json:1773:  "F1.43": [73,2,16,1,3,7],
+src/scenes/donnie/built/head.json:1774:  "F1.44": [73,2,16,1,3,7],
+src/scenes/donnie/built/head.json:1775:  "F1.45": [73,2,16,1,3,7],
+src/scenes/donnie/built/head.json:1776:  "F1.46": [73,2,16,1,3,7],
+
+== 2. The same search, by file: how many of the 29 ids each file of src/ and tools/ names ("<id>" in quotes). Run 8:03:34 PM MT.
+-- 0ac9479adeaa64910d0e0499356ba76eeadfd807
+4 src/scenes/sal/puppet/system.ts  F1.01 F1.02 F1.05 F1.17
+-- e2d1b74e6b9e80d33c3e07d9a65ca411e8f63b90
+11 src/scenes/donnie/built/head.json  F1.36 F1.37 F1.38 F1.39 F1.40 F1.41 F1.42 F1.43 F1.44 F1.45 F1.46
+3 src/scenes/men/laughbeats.json  F1.01 F1.02 F1.05
+3 src/scenes/men/laughbeats.tool.ts  F1.01 F1.02 F1.05
+14 src/scenes/sal/built/headsteps.json  F1.01 F1.02 F1.05 F1.06 F1.07 F1.08 F1.09 F1.10 F1.11 F1.12 F1.13 F1.14 F1.15 F1.16
+4 src/scenes/sal/puppet/system.ts  F1.01 F1.02 F1.05 F1.17
+4 src/scenes/vince/built/head.json  F1.17 F1.21 F1.28 F1.30
+-- b0f2ddb8d5444a3d901e489d796df8e103a6b2cb
+11 src/scenes/donnie/built/head.json  F1.36 F1.37 F1.38 F1.39 F1.40 F1.41 F1.42 F1.43 F1.44 F1.45 F1.46
+3 src/scenes/men/laughbeats.json  F1.01 F1.02 F1.05
+3 src/scenes/men/laughbeats.tool.ts  F1.01 F1.02 F1.05
+14 src/scenes/sal/built/headsteps.json  F1.01 F1.02 F1.05 F1.06 F1.07 F1.08 F1.09 F1.10 F1.11 F1.12 F1.13 F1.14 F1.15 F1.16
+4 src/scenes/sal/puppet/system.ts  F1.01 F1.02 F1.05 F1.17
+4 src/scenes/vince/built/head.json  F1.17 F1.21 F1.28 F1.30
+READ: the four are named by lines of code (.ts). On the upper's two trees the made head tables (src/scenes/sal/built/headsteps.json, src/scenes/vince/built/head.json, src/scenes/donnie/built/head.json: data written by a tool, keyed by a row's id) hold an entry for every one of the 29; no .ts file names any of the other 25.
+
+== 3. The tool's plan of each of the four as the rows stand (no call; the ledger's sha256 before: 89ab15b1e28a589c)
+-- scene --rest F1.01 --plan
+The lines without a voice, one unit on paper (the lines without a voice (kit/notes/brief-sound-ninth-owner.md, Job 3)). No call is made by this command.
+  the unit F1.01: one line alone; kept from it: F1.01
+  its place in the order: 0.0000 plays in a night for each credit, by its most played row F1.01; the rows kept are spoken 0.000 times in a night (the mean of the three kinds of night)
+  POST /v1/text-to-dialogue/with-timestamps, model eleven_v4, 1 row in the script's order:
+    F1.01 (Sal, 36 characters): "[a short laugh through the nose] ..."
+  characters sent: 36; price 0.4397 credits a character (the ledger's measured price of a voice call); planned 16 credits (rounded up)
+  this job so far: 14137 credits charged; with this call 14153 of the ceiling of 13670
+  the ledger's total: 25356 of 26400; with this call 25372
+  the guard (the order's next unit; one take of every unit before any second; the ceiling; no call after a charge more than 10 in 100 over its plan): closed: F1.01 is planned at 16 credits; the job has 14137 of its 13670 charged, and this call would make 14153.
+  the cap: not passed
+  settings: none sent (the service's own)
+  kept if bought: audio/voice/source/F1.01.take1.wav and .json; measured after the call with no second call, outside the wrapper: scene --rest F1.01 --measure
+-- scene --rest F1.01 --b4173 --plan
+F1.01 is not a row bought alone by the rule (F1.05, F1.06, F1.08, F1.16, F1.45, F1.15, F1.40; the lead's mails B4173 (3) and (4), B4155 (3) and B4117, Dec 8, 2026). Nothing was bought.
+-- scene --rest F1.02 --plan
+The lines without a voice, one unit on paper (the lines without a voice (kit/notes/brief-sound-ninth-owner.md, Job 3)). No call is made by this command.
+  the unit F1.02: one line alone; kept from it: F1.02
+  its place in the order: 0.0000 plays in a night for each credit, by its most played row F1.02; the rows kept are spoken 0.000 times in a night (the mean of the three kinds of night)
+  POST /v1/text-to-dialogue/with-timestamps, model eleven_v4, 1 row in the script's order:
+    F1.02 (Sal, 39 characters): "[a real laugh, three or four beats] ..."
+  characters sent: 39; price 0.4397 credits a character (the ledger's measured price of a voice call); planned 18 credits (rounded up)
+  this job so far: 14137 credits charged; with this call 14155 of the ceiling of 13670
+  the ledger's total: 25356 of 26400; with this call 25374
+  the guard (the order's next unit; one take of every unit before any second; the ceiling; no call after a charge more than 10 in 100 over its plan): closed: F1.02 is planned at 18 credits; the job has 14137 of its 13670 charged, and this call would make 14155.
+  the cap: not passed
+  settings: none sent (the service's own)
+  kept if bought: audio/voice/source/F1.02.take1.wav and .json; measured after the call with no second call, outside the wrapper: scene --rest F1.02 --measure
+-- scene --rest F1.02 --b4173 --plan
+F1.02 is not a row bought alone by the rule (F1.05, F1.06, F1.08, F1.16, F1.45, F1.15, F1.40; the lead's mails B4173 (3) and (4), B4155 (3) and B4117, Dec 8, 2026). Nothing was bought.
+-- scene --rest F1.05 --plan
+No unit "F1.05" among the lines without a voice as they stand now (pipeline/sound/restplan.mjs). Nothing was bought.
+-- scene --rest F1.05 --b4173 --plan
+No unit "F1.05" among the lines without a voice as they stand now (pipeline/sound/restplan.mjs). Nothing was bought.
+-- scene --rest F1.17 --plan
+The lines without a voice, one unit on paper (the lines without a voice (kit/notes/brief-sound-ninth-owner.md, Job 3)). No call is made by this command.
+  the unit F1.17: one line alone; kept from it: F1.17
+  its place in the order: 0.0000 plays in a night for each credit, by its most played row F1.17; the rows kept are spoken 0.000 times in a night (the mean of the three kinds of night)
+  POST /v1/text-to-dialogue/with-timestamps, model eleven_v4, 1 row in the script's order:
+    F1.17 (Vince, 37 characters): "[one breath out through the nose] ..."
+  characters sent: 37; price 0.4397 credits a character (the ledger's measured price of a voice call); planned 17 credits (rounded up)
+  this job so far: 14137 credits charged; with this call 14154 of the ceiling of 13670
+  the ledger's total: 25356 of 26400; with this call 25373
+  the guard (the order's next unit; one take of every unit before any second; the ceiling; no call after a charge more than 10 in 100 over its plan): closed: F1.17 is planned at 17 credits; the job has 14137 of its 13670 charged, and this call would make 14154.
+  the cap: not passed
+  settings: none sent (the service's own)
+  kept if bought: audio/voice/source/F1.17.take1.wav and .json; measured after the call with no second call, outside the wrapper: scene --rest F1.17 --measure
+-- scene --rest F1.17 --b4173 --plan
+F1.17 is not a row bought alone by the rule (F1.05, F1.06, F1.08, F1.16, F1.45, F1.15, F1.40; the lead's mails B4173 (3) and (4), B4155 (3) and B4117, Dec 8, 2026). Nothing was bought.
+the ledger's sha256 after: 89ab15b1e28a589c
+
+== 4. The ledger's rows of the four (audio/LEDGER.csv)
+Dec 5, 2026, 4:03:42 AM MT | F1.05 | 69 characters | planned 31 | charged 30 | running total 13832 | check not passed: a row with no word is not separate bursts with pauses between them, as Vince's old cut was (B591)
+Dec 5, 2026, 5:15:18 AM MT | F1.05 | 41 characters | planned 19 | charged 18 | running total 14207 | check not passed: a row with no word is not stop-start, short sounds with long pauses, as Vince's old cut was (B591, B612 (2))
+Dec 7, 2026, 12:16:37 PM MT | F1.01 | 36 characters | planned 16 | charged 16 | running total 25130 | check not passed: a row with no word is not stop-start, short sounds with long pauses, as Vince's old cut was (B591, B612 (2))
+Dec 7, 2026, 12:16:51 PM MT | F1.02 | 39 characters | planned 18 | charged 17 | running total 25147 | check not passed: a row with no word is not stop-start, short sounds with long pauses, as Vince's old cut was (B591, B612 (2))
+Dec 7, 2026, 12:17:19 PM MT | F1.05 | 41 characters | planned 19 | charged 18 | running total 25165 | check not passed: a row with no word is not stop-start, short sounds with long pauses, as Vince's old cut was (B591, B612 (2))
+Dec 7, 2026, 12:17:33 PM MT | F1.17 | 37 characters | planned 17 | charged 16 | running total 25181 | check not passed: a row with no word is not stop-start, short sounds with long pauses, as Vince's old cut was (B591, B612 (2))
+Dec 7, 2026, 12:18:07 PM MT | F1.01 | 36 characters | planned 16 | charged 16 | running total 25206 | check not passed: a row with no word is not stop-start, short sounds with long pauses, as Vince's old cut was (B591, B612 (2))
+Dec 7, 2026, 12:18:22 PM MT | F1.02 | 39 characters | planned 18 | charged 17 | running total 25223 | check not passed: a line voiced alone is not heard with the same other word by both hearings + a row with no word is not stop-start, short sounds with
+Dec 7, 2026, 12:18:44 PM MT | F1.05 | 41 characters | planned 19 | charged 18 | running total 25241 | check not passed: a row with no word is not stop-start, short sounds with long pauses, as Vince's old cut was (B591, B612 (2))
+Dec 7, 2026, 12:18:59 PM MT | F1.17 | 37 characters | planned 17 | charged 16 | running total 25257 | check not passed: a row with no word is not stop-start, short sounds with long pauses, as Vince's old cut was (B591, B612 (2))
+Dec 8, 2026, 4:07:12 PM MT | F1.05 | 16 characters | planned 8 | charged 7 | running total 25306 | check not passed: a row with no word is not stop-start, short sounds with long pauses, as Vince's old cut was (B591, B612 (2))
+Dec 8, 2026, 4:12:56 PM MT | F1.05 | 13 characters | planned 6 | charged 6 | running total 25334 | checks passed
+the ledger's last row: Dec 8, 2026, 6:02:21 PM MT table.fingertap running total 25356
+
+== 5. The files of the four and of the cues that stand in (public/audio/manifest.json on this tip)
+F1.01 no item
+F1.02 no item
+F1.05 item: voice/F1.05 1.19 s
+F1.17 no item
+B2.r01 item: voice/B2.r01 1.37 s
+D1.r01 item: voice/D1.r01 1.26 s
+D1.r03 item: voice/D1.r03 2.28 s
+D2.r02 item: voice/D2.r02 1.74 s
+D2.r04 item: voice/D2.r04 0.74 s

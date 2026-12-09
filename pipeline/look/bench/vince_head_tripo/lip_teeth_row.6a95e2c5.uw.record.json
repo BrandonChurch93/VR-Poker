@@ -1,0 +1,317 @@
+{
+ "what": "The upper lip against the upper teeth with the jaw opened further than any clip or the laugh opens it (lead's B3298 (5): no clip goes over jawOpen 0.443 and the laugh peaks at 0.50, but a later line must not be able to draw the lip through the teeth): at jawOpen 0.5 to 1 in steps of 0.1 the lip's lower edge does not pass under the upper teeth's lower edge, and no point of the lip stands behind a tooth's front.",
+ "commit": "6a95e2c5264fbe670490daa888c58f718f643647",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "reads": {
+  "jawOpenSteps": [
+   0.0,
+   0.1,
+   0.2,
+   0.28,
+   0.3,
+   0.3843,
+   0.4,
+   0.4843,
+   0.5,
+   0.6,
+   0.7,
+   0.8,
+   0.9,
+   1.0
+  ],
+  "theGreatestJawOpenThePageGivesVinceStated": 0.3843,
+  "theBoundForAName": 0.4843,
+  "seatYawDeg": -17.8,
+  "seatPitchDeg": 4.2,
+  "lipOverTheLineMostM": 0.03,
+  "lineNotWithTheJawM": 0.008,
+  "frontZOverM": 0.02,
+  "binM": 0.0005,
+  "gridM": 0.0001,
+  "behindOverM": 0.0001
+ },
+ "tiers": {
+  "film": {
+   "pointsOfTheUpperLip": 348,
+   "theUpperLinesOwnPoints": 38,
+   "gitBlob": "b5a05a38f5673e8ef14d0e5bf17ce9e6a7a40bed",
+   "bytes": 9990576,
+   "steps": [
+    {
+     "jawOpen": 0.0,
+     "placesAcrossWhereBothStand": 144,
+     "placesWhereTheLipsEdgeIsUnderTheTeethsEdge": 0,
+     "mostUnderMm": 0.0,
+     "leastClearanceMm": 10.04,
+     "pointsOfTheLipBehindATeethsFront": 0,
+     "mostBehindMm": 0.0
+    },
+    {
+     "jawOpen": 0.1,
+     "placesAcrossWhereBothStand": 144,
+     "placesWhereTheLipsEdgeIsUnderTheTeethsEdge": 0,
+     "mostUnderMm": 0.0,
+     "leastClearanceMm": 9.47,
+     "pointsOfTheLipBehindATeethsFront": 0,
+     "mostBehindMm": 0.0
+    },
+    {
+     "jawOpen": 0.2,
+     "placesAcrossWhereBothStand": 144,
+     "placesWhereTheLipsEdgeIsUnderTheTeethsEdge": 0,
+     "mostUnderMm": 0.0,
+     "leastClearanceMm": 8.8,
+     "pointsOfTheLipBehindATeethsFront": 0,
+     "mostBehindMm": 0.0
+    },
+    {
+     "jawOpen": 0.28,
+     "placesAcrossWhereBothStand": 144,
+     "placesWhereTheLipsEdgeIsUnderTheTeethsEdge": 0,
+     "mostUnderMm": 0.0,
+     "leastClearanceMm": 8.27,
+     "pointsOfTheLipBehindATeethsFront": 0,
+     "mostBehindMm": 0.0
+    },
+    {
+     "jawOpen": 0.3,
+     "placesAcrossWhereBothStand": 144,
+     "placesWhereTheLipsEdgeIsUnderTheTeethsEdge": 0,
+     "mostUnderMm": 0.0,
+     "leastClearanceMm": 8.13,
+     "pointsOfTheLipBehindATeethsFront": 0,
+     "mostBehindMm": 0.0
+    },
+    {
+     "jawOpen": 0.3843,
+     "placesAcrossWhereBothStand": 144,
+     "placesWhereTheLipsEdgeIsUnderTheTeethsEdge": 0,
+     "mostUnderMm": 0.0,
+     "leastClearanceMm": 7.35,
+     "pointsOfTheLipBehindATeethsFront": 0,
+     "mostBehindMm": 0.0
+    },
+    {
+     "jawOpen": 0.4,
+     "placesAcrossWhereBothStand": 144,
+     "placesWhereTheLipsEdgeIsUnderTheTeethsEdge": 0,
+     "mostUnderMm": 0.0,
+     "leastClearanceMm": 6.89,
+     "pointsOfTheLipBehindATeethsFront": 0,
+     "mostBehindMm": 0.0
+    },
+    {
+     "jawOpen": 0.4843,
+     "placesAcrossWhereBothStand": 145,
+     "placesWhereTheLipsEdgeIsUnderTheTeethsEdge": 0,
+     "mostUnderMm": 0.0,
+     "leastClearanceMm": 4.38,
+     "pointsOfTheLipBehindATeethsFront": 0,
+     "mostBehindMm": 0.0
+    },
+    {
+     "jawOpen": 0.5,
+     "placesAcrossWhereBothStand": 145,
+     "placesWhereTheLipsEdgeIsUnderTheTeethsEdge": 0,
+     "mostUnderMm": 0.0,
+     "leastClearanceMm": 3.92,
+     "pointsOfTheLipBehindATeethsFront": 0,
+     "mostBehindMm": 0.0
+    },
+    {
+     "jawOpen": 0.6,
+     "placesAcrossWhereBothStand": 145,
+     "placesWhereTheLipsEdgeIsUnderTheTeethsEdge": 0,
+     "mostUnderMm": 0.0,
+     "leastClearanceMm": 0.95,
+     "pointsOfTheLipBehindATeethsFront": 0,
+     "mostBehindMm": 0.0
+    },
+    {
+     "jawOpen": 0.7,
+     "placesAcrossWhereBothStand": 145,
+     "placesWhereTheLipsEdgeIsUnderTheTeethsEdge": 13,
+     "mostUnderMm": 2.03,
+     "leastClearanceMm": -2.03,
+     "pointsOfTheLipBehindATeethsFront": 0,
+     "mostBehindMm": 0.0
+    },
+    {
+     "jawOpen": 0.8,
+     "placesAcrossWhereBothStand": 145,
+     "placesWhereTheLipsEdgeIsUnderTheTeethsEdge": 46,
+     "mostUnderMm": 5.0,
+     "leastClearanceMm": -5.0,
+     "pointsOfTheLipBehindATeethsFront": 0,
+     "mostBehindMm": 0.0
+    },
+    {
+     "jawOpen": 0.9,
+     "placesAcrossWhereBothStand": 146,
+     "placesWhereTheLipsEdgeIsUnderTheTeethsEdge": 96,
+     "mostUnderMm": 7.97,
+     "leastClearanceMm": -7.97,
+     "pointsOfTheLipBehindATeethsFront": 0,
+     "mostBehindMm": 0.0
+    },
+    {
+     "jawOpen": 1.0,
+     "placesAcrossWhereBothStand": 146,
+     "placesWhereTheLipsEdgeIsUnderTheTeethsEdge": 132,
+     "mostUnderMm": 12.03,
+     "leastClearanceMm": -12.03,
+     "pointsOfTheLipBehindATeethsFront": 0,
+     "mostBehindMm": 0.0
+    }
+   ]
+  },
+  "rough": {
+   "pointsOfTheUpperLip": 61,
+   "theUpperLinesOwnPoints": 17,
+   "gitBlob": "b6ec76158018aebbdd3ee16e12fe6e858987b4cc",
+   "bytes": 3540812,
+   "steps": [
+    {
+     "jawOpen": 0.0,
+     "placesAcrossWhereBothStand": 165,
+     "placesWhereTheLipsEdgeIsUnderTheTeethsEdge": 0,
+     "mostUnderMm": 0.0,
+     "leastClearanceMm": 9.0,
+     "pointsOfTheLipBehindATeethsFront": 0,
+     "mostBehindMm": 0.0
+    },
+    {
+     "jawOpen": 0.1,
+     "placesAcrossWhereBothStand": 165,
+     "placesWhereTheLipsEdgeIsUnderTheTeethsEdge": 0,
+     "mostUnderMm": 0.0,
+     "leastClearanceMm": 8.55,
+     "pointsOfTheLipBehindATeethsFront": 0,
+     "mostBehindMm": 0.0
+    },
+    {
+     "jawOpen": 0.2,
+     "placesAcrossWhereBothStand": 165,
+     "placesWhereTheLipsEdgeIsUnderTheTeethsEdge": 0,
+     "mostUnderMm": 0.0,
+     "leastClearanceMm": 8.1,
+     "pointsOfTheLipBehindATeethsFront": 0,
+     "mostBehindMm": 0.0
+    },
+    {
+     "jawOpen": 0.28,
+     "placesAcrossWhereBothStand": 165,
+     "placesWhereTheLipsEdgeIsUnderTheTeethsEdge": 0,
+     "mostUnderMm": 0.0,
+     "leastClearanceMm": 7.74,
+     "pointsOfTheLipBehindATeethsFront": 0,
+     "mostBehindMm": 0.0
+    },
+    {
+     "jawOpen": 0.3,
+     "placesAcrossWhereBothStand": 165,
+     "placesWhereTheLipsEdgeIsUnderTheTeethsEdge": 0,
+     "mostUnderMm": 0.0,
+     "leastClearanceMm": 7.65,
+     "pointsOfTheLipBehindATeethsFront": 0,
+     "mostBehindMm": 0.0
+    },
+    {
+     "jawOpen": 0.3843,
+     "placesAcrossWhereBothStand": 165,
+     "placesWhereTheLipsEdgeIsUnderTheTeethsEdge": 0,
+     "mostUnderMm": 0.0,
+     "leastClearanceMm": 7.01,
+     "pointsOfTheLipBehindATeethsFront": 0,
+     "mostBehindMm": 0.0
+    },
+    {
+     "jawOpen": 0.4,
+     "placesAcrossWhereBothStand": 165,
+     "placesWhereTheLipsEdgeIsUnderTheTeethsEdge": 0,
+     "mostUnderMm": 0.0,
+     "leastClearanceMm": 6.66,
+     "pointsOfTheLipBehindATeethsFront": 0,
+     "mostBehindMm": 0.0
+    },
+    {
+     "jawOpen": 0.4843,
+     "placesAcrossWhereBothStand": 166,
+     "placesWhereTheLipsEdgeIsUnderTheTeethsEdge": 0,
+     "mostUnderMm": 0.0,
+     "leastClearanceMm": 4.31,
+     "pointsOfTheLipBehindATeethsFront": 0,
+     "mostBehindMm": 0.0
+    },
+    {
+     "jawOpen": 0.5,
+     "placesAcrossWhereBothStand": 166,
+     "placesWhereTheLipsEdgeIsUnderTheTeethsEdge": 0,
+     "mostUnderMm": 0.0,
+     "leastClearanceMm": 3.88,
+     "pointsOfTheLipBehindATeethsFront": 0,
+     "mostBehindMm": 0.0
+    },
+    {
+     "jawOpen": 0.6,
+     "placesAcrossWhereBothStand": 166,
+     "placesWhereTheLipsEdgeIsUnderTheTeethsEdge": 0,
+     "mostUnderMm": 0.0,
+     "leastClearanceMm": 1.1,
+     "pointsOfTheLipBehindATeethsFront": 0,
+     "mostBehindMm": 0.0
+    },
+    {
+     "jawOpen": 0.7,
+     "placesAcrossWhereBothStand": 166,
+     "placesWhereTheLipsEdgeIsUnderTheTeethsEdge": 1,
+     "mostUnderMm": 1.69,
+     "leastClearanceMm": -1.69,
+     "pointsOfTheLipBehindATeethsFront": 0,
+     "mostBehindMm": 0.0
+    },
+    {
+     "jawOpen": 0.8,
+     "placesAcrossWhereBothStand": 166,
+     "placesWhereTheLipsEdgeIsUnderTheTeethsEdge": 69,
+     "mostUnderMm": 4.47,
+     "leastClearanceMm": -4.47,
+     "pointsOfTheLipBehindATeethsFront": 0,
+     "mostBehindMm": 0.0
+    },
+    {
+     "jawOpen": 0.9,
+     "placesAcrossWhereBothStand": 166,
+     "placesWhereTheLipsEdgeIsUnderTheTeethsEdge": 99,
+     "mostUnderMm": 7.25,
+     "leastClearanceMm": -7.25,
+     "pointsOfTheLipBehindATeethsFront": 0,
+     "mostBehindMm": 0.0
+    },
+    {
+     "jawOpen": 1.0,
+     "placesAcrossWhereBothStand": 166,
+     "placesWhereTheLipsEdgeIsUnderTheTeethsEdge": 116,
+     "mostUnderMm": 10.03,
+     "leastClearanceMm": -10.03,
+     "pointsOfTheLipBehindATeethsFront": 0,
+     "mostBehindMm": 0.0
+    }
+   ]
+  }
+ },
+ "met": false,
+ "notMet": [
+  "film at jawOpen 0.7: the lip's lower edge is under the upper teeth's lower edge at 13 places across, by 2.03 mm at the most",
+  "film at jawOpen 0.8: the lip's lower edge is under the upper teeth's lower edge at 46 places across, by 5.00 mm at the most",
+  "film at jawOpen 0.9: the lip's lower edge is under the upper teeth's lower edge at 96 places across, by 7.97 mm at the most",
+  "film at jawOpen 1: the lip's lower edge is under the upper teeth's lower edge at 132 places across, by 12.03 mm at the most",
+  "rough at jawOpen 0.7: the lip's lower edge is under the upper teeth's lower edge at 1 places across, by 1.69 mm at the most",
+  "rough at jawOpen 0.8: the lip's lower edge is under the upper teeth's lower edge at 69 places across, by 4.47 mm at the most",
+  "rough at jawOpen 0.9: the lip's lower edge is under the upper teeth's lower edge at 99 places across, by 7.25 mm at the most",
+  "rough at jawOpen 1: the lip's lower edge is under the upper teeth's lower edge at 116 places across, by 10.03 mm at the most"
+ ],
+ "metUpToTheBoundForAName": true,
+ "notMetUpToTheBoundForAName": []
+}

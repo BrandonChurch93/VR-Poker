@@ -1,0 +1,25 @@
+{
+ "commit": "5978d3eb08b81ec8e25e64b100455f6091909c6f",
+ "changes": 0,
+ "headMirrored": false,
+ "bodyMirrored": false,
+ "light": "none (a quick still of the finder's dots over the two front stills; the stills' own light is proof_stills.py's of 685c5e09)",
+ "what": "green: a found place lifted to the surface; red: found but off the surface",
+ "oldHead": {
+  "file": "public/assets/men/vince-head.film.glb",
+  "sha256": "1fe5911c48ddec334e6194be2494898f6613232024de712b19b13b0d2b027c8b",
+  "found": 478,
+  "lifted": 478
+ },
+ "hisHead": {
+  "file": "pipeline/heads/vince/tripo/built/vince-tripo-still.film.glb",
+  "sha256": "c4fd41a45234d8371661bb9dd803d7f9198eae1559925ad39adbbc79d589d0e5",
+  "found": 478,
+  "lifted": 474
+ },
+ "picture": {
+  "file": "5978d3eb_quick_the_478_places_found_left_old_head_right_his_file_still_front_proof_camera.jpg",
+  "sha256": "8826148983956a18eaf23a11445b2d9725b1be68d0abaa7e35940dfa7d4570ec",
+  "jpegQuality": 90
+ }
+}

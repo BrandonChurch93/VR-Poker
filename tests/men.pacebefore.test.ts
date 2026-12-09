@@ -44,6 +44,44 @@
 // agent/whole-game-inhand 115cd66b, the list read. The ticks read are 103,952 to 104,020; no bar is changed.
 // The numbers above this paragraph are the old night's and stand as the record of the fault.
 //
+// NO TICK IS PINNED ANY MORE (the lead's B4830 (1), Dec 9, 2026: "The row reads EVERY sip of Vince on the night whose
+// premise holds (the reader's answer at 0.00 on all 64 ticks) and bars 0 ticks over 2 degrees and the largest drawn
+// step on each; it fails by name when it finds 0 such sips. So a moved night cannot leave the row reading nothing,
+// and no commit of the sound's needs a new pin"). WHY: the night moved again. The sound's 696b71e8, laid on the
+// join's line as 414a51c7, moves the night of seed 1987 (the joiner's read, 1:21 AM MT, Dec 9: the link before it,
+// ac358fec, 21 of 21; 414a51c7 2 failed of 21, at this row's premise). THE CAUSE, as the sound's owner states it
+// (1:47 AM MT, Dec 9; not measured here): "the sound's 696b71e8 brings F1.01 into the list by its own file (commit
+// 1a4e0646; the list's only change, 772 to 773 items), so Sal's pool of rows he says by himself reads F1.01, F1.02,
+// F1.03, F1.04, F1.05 where it read B2.r01, F1.02, F1.03, F1.04, F1.05 (F1.01 stood in it by its cue B2.r01); on tick
+// 103,591 of seed 1987 he then says F1.02 (98 ticks, to 103,689) where he said F1.03 (533 ticks, to 104,124), and
+// every row after it begins 435 ticks earlier (A1.01 on 103,929 for 104,364); the night says 661 lines for 666 and
+// ends on tick 121,180 for 122,309." On tick 103,956 he no longer begins a sip.
+//
+// WHAT THE ROW READS NOW: the night of seed 1987 is stepped whole once with nothing drawn, and every tick on which
+// Vince begins a sip is taken (sip.0, sip.1 and sip.2 alike). The night is then played again and, on each sip, the
+// ticks from one puppet step before it to the end of its 16th step are drawn as above (69 ticks; two drawings a
+// tick). THE PREMISE of a sip: the reader's answer stands at 0.00 degrees on all 64 ticks of its 16 steps after its
+// first tick. A sip whose premise does not hold is printed and not barred (the look was already turned when it began,
+// or the sip was cut). THE BAR is as it was, on every sip whose premise holds: 0 ticks on which the drawn shoulders
+// step over STEP_DEG = 2 degrees where the reader's answer stands at 0.00; the largest drawn step of each sip is
+// printed. The row fails by name when no sip of the night holds the premise. MEASURED on the join's 963743b6 (the
+// sound's 8f01a5b0 laid), read twice and the same: eight sips (sip.1 from ticks 8,040, 59,504 and 107,624; sip.2 from
+// 12,284 and 81,844; sip.0 from 24,584, 98,696 and 111,880); the premise holds on six, and not on the sip.2 from
+// 81,844 nor the sip.1 from 107,624 (16 ticks of the 64 each: the reader's answer is off 0.00 from the sip's first
+// tick). The paragraphs above stand as the record of the fault and of the pins before.
+//
+// A GUARD ROW (the lead's B4842 (1), Dec 9, 2026). Never seen red on this night with the mend out (line 474 of
+// src/scenes/vince/built/man.ts, `poseDrawn(was)` made `poseDrawn(drawn)` in a probe copy; seeds 1987, 2, 3 on the
+// join's 7f344724 and ac358fec at 103,956: 0 ticks over 2 degrees); seen red with the pace's `before` moved by hand
+// -9.05 degrees from the sip's step 5 (a probe copy on 7f344724, rough and film: 6 sips of 6, 0.00 -> -7.02 degrees
+// on the sip's step 5, the step the record of 554d35df names). The cause stated at 2:30 AM MT, Dec 9 (the sip's
+// bound, laid on the pace's read by later mends) is not shown: with line 474 and the bound both out the eight sips
+// read 0.00. Why the read on the drawn pose answers 0.00 with line 474 out is UNKNOWN.
+// Not to be lost (the lead's B4864 (2)): a scan of seeds 4 to 15, rough, line 474 out, read 74 sips of his and found
+// one tick over 2 degrees: seed 12, his sip.1 from tick 51,404, one tick 2.08 degrees with the mend out, 0.73 degrees
+// the most with the mend in. That sip does not hold the premise (the reader's answer at 0.00 on 31 of its ticks, not
+// on all 64) and this row does not read it.
+//
 // THE SECOND ROW: A CUT OUT OF AN ACTION WHOSE OWN PACE WAS STILL ON (the lead's B2527 (2), (3), Dec 7, 2026: "on a
 // cut out of an action whose own pace was still on, before is read with that action's pace laid on it ... the row
 // first, seen failing on 24f4926a and committed (seed 2, tick 71,388: the wrist's step under 60 mm and the
@@ -106,18 +144,33 @@ vi.mock("../src/scenes/vince/built/played", async (importOriginal) => {
 });
 
 const SEED = 1987;
-/** His sip.1's first tick. Was 103_108 before the sound's 99c489f2 (see the head). */
-const SIP_SINCE = 103_956;
-/** Was 103_104: one puppet step before the sip, as it was. */
-const FROM = 103_952;
 const STEPS = 16;
 const STEP_DEG = 2;
 const ZERO_DEG = 0.005;
 const DEG = 180 / Math.PI;
 const K = config.clock.tickHz / config.clock.puppetStepHz;
+/** The premise of a sip: the reader's answer at 0.00 on every one of these ticks, its 16 steps after its first tick. */
+const PREMISE_TICKS = STEPS * K;
+
+type Sip = { since: number; what: string };
+let sipsRead: Promise<{ sips: Sip[]; lastTick: number; said: string }> | null = null;
+/** THE FIRST PASS: the night stepped whole with nothing drawn; every tick on which Vince begins a sip. No tick is written in this file. */
+const hisSips = (): Promise<{ sips: Sip[]; lastTick: number; said: string }> =>
+  (sipsRead ??= (async () => {
+    const said = (await readTheList()) ? "the list read" : "SILENT LENGTHS (no list on this disk)";
+    const night = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
+    const world = night.engine.world as World;
+    const sips: Sip[] = [];
+    for (let n = 0; n < 400_000 && !world.game.over; n++) {
+      night.engine.step(1);
+      const s = world.men.Vince;
+      if (s.action === "sip" && s.actionSince === world.tick) sips.push({ since: world.tick, what: `${s.action}.${s.variant}` });
+    }
+    return { sips, lastTick: world.tick, said };
+  })());
 
 const read = async (tier: "rough" | "film"): Promise<void> => {
-  const said = (await readTheList()) ? "the list read" : "SILENT LENGTHS (no list on this disk)";
+  const { sips, lastTick, said } = await hisSips();
   const file = (part: string): string => repoPath("public", "assets", "men", `vince-${part}.${tier}.glb`);
   const held = new Map<string, unknown>();
   const lines = { get: (id: string | null | undefined) => { if (!id) return null; if (!held.has(id)) held.set(id, lineOnDisk(id)); return (held.get(id) ?? null) as never; } };
@@ -127,38 +180,52 @@ const read = async (tier: "rough" | "film"): Promise<void> => {
   man.stepped = false;
   const reach = reachVince(man, config);
   if (reach) registerReach(reach);
+  // THE SECOND PASS: the same night played again; each sip drawn from one puppet step before it to the end of its 16th step.
   const night = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
   const world = night.engine.world as World;
-  const TO = SIP_SINCE + STEPS * K;
-  let drawnWas = NaN, readerWas = NaN, stood = 0, over = 0, most = 0, mostAt = "";
-  const list: string[] = [];
-  while (!world.game.over && world.tick < TO) {
+  type Row = { sip: Sip; inSip: number; stood: number; most: number; mostAt: string; over: string[] };
+  const rows: Row[] = [];
+  let i = 0, drawnWas = NaN, readerWas = NaN;
+  let row: Row | null = null;
+  while (!world.game.over && i < sips.length) {
     night.engine.step(1);
-    const tick = world.tick;
-    if (tick < FROM) continue;
+    const tick = world.tick, sip = sips[i]!;
+    if (tick < sip.since - K) continue;
+    if (!row) row = { sip, inSip: 0, stood: 0, most: 0, mostAt: "", over: [] };
     const s = world.men.Vince;
-    // THE PREMISE: his sip.1 begins on tick 103,956 of this night (103,108 before the sound's 99c489f2).
-    if (tick === SIP_SINCE) expect(`${s.action}.${s.variant} since ${s.actionSince}`, "the night has moved: find Vince's sip again and say so").toBe(`sip.1 since ${SIP_SINCE}`);
+    if (tick === sip.since) expect(`${s.action}.${s.variant} since ${s.actionSince}`, "the night played again is not the night read first").toBe(`${sip.what} since ${sip.since}`);
     const shown = man.drawAt(world, tick);
     const drawn = (shown.face?.shoulders.yaw ?? NaN) * DEG;
     const reader = shown.now.as === "PLAYS" ? (man.drawAt(world, tick, { play: { name: shown.now.name, step: shown.now.step } }).face?.shoulders.yaw ?? NaN) * DEG : NaN;
     if (Math.abs(reader) <= ZERO_DEG && Math.abs(readerWas) <= ZERO_DEG) {
-      stood++;
+      row.stood++;
+      if (tick > sip.since) row.inSip++;
       const step = Math.abs(drawn - drawnWas);
       const at = `tick ${tick}, ${s.action}.${s.variant} since ${s.actionSince}, ${shown.now.name} step ${shown.now.step}: drawn ${drawnWas.toFixed(2)} -> ${drawn.toFixed(2)} degrees, the reader's answer ${reader.toFixed(2)}`;
-      if (step > most) { most = step; mostAt = at; }
-      if (step > STEP_DEG) { over++; list.push(at); }
+      if (step > row.most) { row.most = step; row.mostAt = at; }
+      if (step > STEP_DEG) row.over.push(at);
     }
     drawnWas = drawn;
     readerWas = reader;
+    if (tick === sip.since + STEPS * K) {
+      rows.push(row);
+      row = null;
+      i++;
+      drawnWas = NaN;
+      readerWas = NaN;
+    }
   }
-  expect(world.tick, "the night ended before the sip").toBe(TO);
-  console.log(`MEASURED seed ${SEED} (night.first, ${said}), Vince alone, public/assets/men/vince-body.${tier}.glb and vince-head.${tier}.glb, his face smooth, ticks ${FROM} to ${TO}: ticks with the reader's answer standing at 0.00 degrees ${stood}; of them the drawn shoulders stepping over ${STEP_DEG} degrees ${over}; the largest ${most.toFixed(2)} degrees${mostAt ? ` (${mostAt})` : ""}${list.length ? `\n  ${list.join("\n  ")}` : ""}`);
-  expect(stood, "ticks with the reader's answer at 0.00: the row's premise").toBeGreaterThanOrEqual(STEPS * K / 2);
-  expect(list, `drawn steps of his shoulders over ${STEP_DEG} degrees where the reader's answer stands at 0.00`).toEqual([]);
+  const holds = rows.filter((r) => r.inSip === PREMISE_TICKS);
+  const over = holds.flatMap((r) => r.over.map((at) => `${r.sip.what} since ${r.sip.since}: ${at}`));
+  console.log(
+    `MEASURED seed ${SEED} (night.first, ${said}; the night's last tick ${lastTick}), Vince alone, public/assets/men/vince-body.${tier}.glb and vince-head.${tier}.glb, his face smooth: sips of his on the night ${sips.length}, read to the end of their 16th step ${rows.length}; the premise (the reader's answer at 0.00 on all ${PREMISE_TICKS} ticks) holds on ${holds.length}; on those, ticks with the drawn shoulders stepping over ${STEP_DEG} degrees ${over.length}; the largest drawn step ${Math.max(0, ...holds.map((r) => r.most)).toFixed(2)} degrees\n  ` +
+      rows.map((r) => `${r.sip.what} since ${r.sip.since}: the reader's answer at 0.00 on ${r.inSip} of its ${PREMISE_TICKS} ticks${r.inSip === PREMISE_TICKS ? "" : " (the premise does not hold: not barred)"}; ticks at 0.00 read ${r.stood}; over ${STEP_DEG} degrees ${r.over.length}; the largest drawn step ${r.most.toFixed(2)} degrees${r.most > 0 ? ` (${r.mostAt})` : ""}`).join("\n  "),
+  );
+  expect(holds.length, "sips of his on this night whose premise holds (the reader's answer at 0.00 on all 64 ticks): with none the row reads nothing").toBeGreaterThan(0);
+  expect(over, `drawn steps of his shoulders over ${STEP_DEG} degrees where the reader's answer stands at 0.00`).toEqual([]);
 };
 
-describe("the pace's `before` is the look as it was drawn before the action's first step: Vince's sip.1 of seed 1987 from tick 103,956 (103,108 before the sound's 99c489f2)", () => {
+describe("the pace's `before` is the look as it was drawn before the action's first step: every sip of Vince's on seed 1987 whose premise holds (no tick is pinned: the lead's B4830 (1); the pins were ticks 103,108 and 103,956)", () => {
   it("rough files: where the reader's answer stands at 0.00 degrees his drawn shoulders step 2 degrees at the most", async () => { await read("rough"); }, 120_000);
   it("film files: where the reader's answer stands at 0.00 degrees his drawn shoulders step 2 degrees at the most", async () => { await read("film"); }, 120_000);
 });

@@ -1,0 +1,128 @@
+// The ranking card's box and rest place with its top edge away from the player (the lead's B603, 3, Dec 5,
+// 2026; B555, 1): lying turned 90 degrees its names cannot be read from the seat.
+//
+//   npx tsx pipeline/table/find_ranking_card_upright.ts [--all] [--out out/work/ranking_card_upright.json]
+//
+// The shape is the card's (0.105 by 0.1454 m, B464), tried from 0.105 m of width down to 0.085 m in steps of
+// 5 mm, the largest first. A box has a place when, on a 5 mm grid of the player's side and at yaw 0 (then, only
+// if yaw 0 has none, 5, 10 and 15 degrees either way):
+//   1. it is whole on the felt (5 mm inside the felt's edge);
+//   2. no stitch of the gold line lies on its face from the seat on either tier: the whole box is CLEAR_OF_LINE_M
+//      or more outside the line's cord (build_table.py: the cord's middle on LINE.radius, 2.2 mm to each side,
+//      2.3 mm high on both tiers; 5 mm of felt hides nothing of a face behind a 2.3 mm stitch from the seat's
+//      eye, which looks down at 30 degrees or more on the player's side);
+//   3. HOUSE_CLEAR_M (10 mm) or more of felt lies between it and the house card, and REST_CLEAR_M (layout.ts)
+//      or more between it and every other thing of picture T, each as it lies;
+//   4. the rail hides none of it from the seat's eye;
+//   5. the serve's landing zone stays whole: every fixed expectation the table's landing tests rest on holds
+//      with the card there (the 30 searches of find_ranking_card.ts).
+// Of the places of the largest box that count, the one that changes the fewest of those 30 searches from what
+// they are with the card where it lies now is taken; of two the same, the one nearer the seat (its words are
+// larger from there), then the one nearer the player's middle line. Nothing is written into the source: the
+// box goes into kinds.ts and the place into layout.ts by hand.
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { config } from "../../src/core/config";
+import { emptyWorld } from "../../src/core/world";
+import { setPictureT, BOUGHT, KINDS, LINE, REST_CLEAR_M, TABLE, orderKind, serveCarry, landingFor, footprintOf, gapBetween, shapeAt, kindOf, serveStart, type Kind } from "../../src/scenes/table";
+import { holdPointOf } from "../../src/scenes/table/cards";
+import { LANDING } from "../../src/scenes/table/landing";
+const here = path.dirname(fileURLToPath(import.meta.url));
+const arg = (name: string): string | undefined => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : undefined; };
+const outFile = arg("--out") ?? "out/work/ranking_card_upright.json";
+export const CLEAR_OF_LINE_M = 0.005;
+export const HOUSE_CLEAR_M = 0.01;
+const CORD_HALF_M = 0.0022;
+const SHAPE = 0.1454 / 0.105;
+const w = emptyWorld(config, config.seed);
+setPictureT(w.things);
+const onT = w.things.list;
+const rc = onT.find((t) => t.kind === "ranking_card")!;
+const others = onT.filter((t) => t !== rc && t.where !== "away" && Math.hypot(t.p[0], t.p[2]) < 0.62 && t.p[1] < 1.1).map((t) => ({ id: t.id, poly: footprintOf(t) }));
+const items = Object.keys(BOUGHT);
+const kindRow = KINDS.ranking_card as unknown as { size: [number, number, number] };
+const T = kindRow.size[1];
+const sal = holdPointOf("Sal");
+const made = (shape: Kind["shape"], w0: number, h: number, d: number): Kind => ({ ...kindOf("lighter"), shape, size: [w0, h, d] });
+const str = (l: ReturnType<typeof landingFor>) => (l.on === "felt" ? `${l.at[0].toFixed(3)},${l.at[1].toFixed(3)},${l.yaw.toFixed(2)},${l.room.toFixed(5)},${l.arc.toFixed(4)}` : "floor");
+const onGrid = (v: number, g: number) => Math.abs(v / g - Math.round(v / g)) < 1e-6;
+/** Every search the landing tests' fixed expectations rest on, as text; and which fixed expectations fail. */
+const land = (list: typeof onT): { all: string[]; fails: string[] } => {
+  const all: string[] = []; const fails: string[] = [];
+  const floor: string[] = [];
+  for (const item of items) { const k = orderKind(item)!; const l = landingFor(list, k, serveCarry(k)); all.push(`${item}:${str(l)}`); if (l.on !== "felt") floor.push(item); }
+  if (floor.join() !== "boombox") fails.push(`by the floor: ${floor.join(" ")}`);
+  for (const name of ["lighter", "glass", "whiskey_bottle", "beer_bottle", "die", "peanut_bowl", "dart"]) {
+    const l = landingFor(list, kindOf(name), sal); all.push(`sal.${name}:${str(l)}`);
+    if (l.on !== "felt" || l.room < LANDING.clearM) fails.push(`${name} from Sal's hand`);
+  }
+  { const l = landingFor(list, made("box", 0.12, 0.095, 0.134), sal); all.push(`sal.camera:${str(l)}`); if (!(l.on === "felt" && l.room >= LANDING.clearLeastM && l.room < LANDING.clearM)) fails.push("tighter place"); }
+  { const c = kindOf("camera"); const l = landingFor(list, c, serveStart(c)); all.push(`serve.camera:${str(l)}`);
+    if (!(l.on === "felt" && l.arc < 0.2 && l.room > 0.007 && onGrid(l.at[0], LANDING.fineGridM) && onGrid(l.at[1], LANDING.fineGridM) && !(onGrid(l.at[0], LANDING.gridM) && onGrid(l.at[1], LANDING.gridM)))) fails.push("finer grid"); }
+  { const from = serveStart(made("box", 0.28, 0.04, 0.04)); const r = [0.28, 0.32, 0.33].map((len) => landingFor(list, made("box", len, 0.04, 0.04), from)); r.forEach((l, i) => all.push(`stick${i}:${str(l)}`));
+    if (!(r[0].on === "felt" && r[1].on === "felt" && r[2].on === "floor")) fails.push("stick"); }
+  return { all, fails };
+};
+const now = land(onT);
+console.log(`the card as it lies now (${kindRow.size[0]} by ${kindRow.size[2]} m at [${rc.p[0]}, ${rc.p[2]}]): fixed expectations that fail: ${JSON.stringify(now.fails)}`);
+// The rail's top by radius, from the film model (5 mm bins, tape included): find_ranking_card.ts's file.
+const prof: [number, number][] = JSON.parse(fs.readFileSync(path.join(here, "rail_profile.film.json"), "utf8"));
+const railTop = (r: number): number => { let y = 0; for (const [rr, yy] of prof) if (Math.abs(rr - r) <= 0.005) y = Math.max(y, yy); return y; };
+const EYE = [0, 1.15, 0.82];
+const hiddenShare = (x: number, z: number, yaw: number, wd: number, dp: number): number => {
+  const c = Math.cos(yaw), s = Math.sin(yaw); let hid = 0, n = 0;
+  for (let i = 0; i <= 12; i++) for (let j = 0; j <= 12; j++) {
+    const a = (i / 12 - 0.5) * wd, b = (j / 12 - 0.5) * dp;
+    const P = [x + a * c + b * s, TABLE.feltY + T, z - a * s + b * c];
+    n++;
+    let hidden = false;
+    for (let r = 0.516; r <= 0.6021 && !hidden; r += 0.002) {
+      const d = [P[0] - EYE[0], P[1] - EYE[1], P[2] - EYE[2]];
+      const A = d[0] * d[0] + d[2] * d[2], B = 2 * (EYE[0] * d[0] + EYE[2] * d[2]), C = EYE[0] * EYE[0] + EYE[2] * EYE[2] - r * r;
+      const disc = B * B - 4 * A * C; if (disc < 0) continue;
+      const t = (-B - Math.sqrt(disc)) / (2 * A); if (t <= 0 || t >= 1) continue;
+      if (EYE[1] + t * d[1] < railTop(r)) hidden = true;
+    }
+    if (hidden) hid++;
+  }
+  return hid / n;
+};
+/** The least distance from the table's middle to a box seen from above (its corners in order). */
+const nearestToMiddle = (poly: readonly (readonly [number, number])[]): number => {
+  let least = Infinity;
+  for (let i = 0; i < poly.length; i++) {
+    const a = poly[i], b = poly[(i + 1) % poly.length];
+    const dx = b[0] - a[0], dz = b[1] - a[1];
+    const t = Math.max(0, Math.min(1, -(a[0] * dx + a[1] * dz) / (dx * dx + dz * dz || 1)));
+    least = Math.min(least, Math.hypot(a[0] + t * dx, a[1] + t * dz));
+  }
+  return least;
+};
+const house = others.find((o) => o.id === "house_card")!;
+const rest = others.filter((o) => o !== house);
+
+const kind = KINDS.ranking_card;
+const wd = kindRow.size[0], dp = kindRow.size[2];
+const CLEAR = Number(process.env.CLEAR ?? 0.02);
+for (const yawDeg of [0, 90, 15, -15, 30, -30, 45, -45, 60, -60, 75, -75]) {
+  const why = { offFelt: 0, thing: 0, rail: 0, landing: 0 };
+  const near: Record<string, number> = {};
+  const good: unknown[] = [];
+  let best = { mm: -1, x: 0, z: 0, id: "" };
+  for (let xi = -88; xi <= 88; xi++) for (let zi = 32; zi <= 92; zi++) {
+    const x = xi / 200, z = zi / 200, yaw = (yawDeg * Math.PI) / 180;
+    const poly = shapeAt(kind, x, z, yaw);
+    if (poly.some((p) => Math.hypot(p[0], p[1]) > TABLE.feltRadius - 0.005)) { why.offFelt++; continue; }
+    let gap = Infinity; let id = "";
+    for (const o of others) { const g = gapBetween(poly, o.poly); if (g < gap) { gap = g; id = o.id; } }
+    if (gap * 1000 > best.mm) best = { mm: +(gap * 1000).toFixed(1), x, z, id };
+    if (gap < CLEAR) { why.thing++; near[id] = (near[id] ?? 0) + 1; continue; }
+    if (hiddenShare(x, z, yaw, wd, dp) > 0) { why.rail++; continue; }
+    rc.p = [x, rc.p[1], z]; rc.q = [0, Math.sin(yaw / 2), 0, Math.cos(yaw / 2)];
+    const got = land(onT);
+    if (got.fails.length) { why.landing++; continue; }
+    good.push({ x, z, gapMm: +(gap * 1000).toFixed(1), id, nearMiddleMm: +(nearestToMiddle(poly) * 1000).toFixed(1), differ: got.all.filter((s2, i) => s2 !== now.all[i]).length });
+  }
+  console.log(JSON.stringify({ yawDeg, clearMm: CLEAR * 1000, places: good.length, why, mostClearAnywhere: best, good: good.slice(0, 8) }));
+}

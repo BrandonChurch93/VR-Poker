@@ -1,0 +1,26 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ |unit| tests/sound.rest.test.ts (63 tests) 520ms
+ ✓ |unit| tests/sound.restbuy.test.ts (7 tests) 8006ms
+     ✓ a real call is refused outside the saved credential's wrapper, and the ledger is not written  382ms
+     ✓ a unit that is not among the lines without a voice is refused on paper too  462ms
+     ✓ --rest stands alone: no piece, no line, no note beside it  1213ms
+     ✓ the plan's table counts what the ceiling still buys as the buyer's guard does: units never bought, from what is charged  341ms
+     ✓ --b4173 on paper: each row of the list is read with its first string under that ruling's guard, with --miss its second; a row off the list is refused; nothing is written  5602ms
+ ✓ |unit| tests/sound.noword.test.ts (28 tests) 24906ms
+     ✓ the rows the check names that stand on the lead's word: D1.r03, measured from its cut, named by (d), not cut  361ms
+     ✓ every kept row of the list that goes first is not named by the four lines, as its cut measures now  2965ms
+     ✓ versions A, B and C, measured again from the files made for Brandon's ear, read as the numbers printed beside every take  391ms
+     ✓ every row with no word that has a cut carries them, in its record and in the copy beside its file in each set  4301ms
+     ✓ every row the list of rows not kept names has no file and no cut, and the plan holds a scene left with only such rows  480ms
+     ✓ red on three takes on record that are no hum, each a kept cut of one burst  2479ms
+     ✓ three held notes or more, no word, no long silence, inside the row's length: no line names it  6173ms
+     ✓ each line of the rule names its own miss  7127ms
+
+ Test Files  3 passed (3)
+      Tests  98 passed (98)
+   Start at  00:21:11
+   Duration  25.65s (transform 764ms, setup 0ms, import 1.47s, tests 33.43s, environment 0ms)
+
+exit 0

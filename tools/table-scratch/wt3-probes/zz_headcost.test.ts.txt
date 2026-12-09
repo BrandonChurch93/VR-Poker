@@ -1,0 +1,13 @@
+import { it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+
+it("the cost of the heads read by the table, a night's first ticks", () => {
+  const N = Number(process.env.TICKS ?? 20000);
+  const n = startNight({ preset: "night.first", seed: 2, mode: "capture", autoplay: true });
+  (globalThis as any).__headMs = {};
+  const t0 = performance.now();
+  for (let i = 0; i < N; i++) n.engine.step(1);
+  const ms = performance.now() - t0;
+  const g = (globalThis as any).__headMs;
+  console.log(`ZZHEAD skip "${process.env.HEADS_SKIP ?? ""}": ${N} ticks of night.first seed 2 in ${ms.toFixed(0)} ms, ${(ms / N).toFixed(4)} ms a tick; inside the table's reads of headDrawn: ${Object.entries(g).map(([k, v]) => `${k} ${(v as number).toFixed(0)}`).join(", ")}`);
+}, 3600000);

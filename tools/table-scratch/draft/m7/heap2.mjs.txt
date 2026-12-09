@@ -1,0 +1,31 @@
+import esbuild from "esbuild";
+import inspector from "node:inspector";
+import fs from "node:fs";
+await esbuild.build({ entryPoints: ["/tmp/wt/src/capture/worldtake.ts"], bundle: true, format: "esm", platform: "node", target: "es2022", outfile: "/tmp/draft/m6/wt_bundle.mjs", logLevel: "warning" });
+const lines = fs.readFileSync("/tmp/draft/m6/wt_bundle.mjs", "utf8").split("\n");
+const marks = [];
+lines.forEach((l, i) => { const m = /^\/\/ (src\/\S+|node_modules\/\S+|config\/\S+)$/.exec(l); if (m) marks.push([i, m[1]]); });
+const fileAt = (ln) => { let lo = 0, hi = marks.length - 1, at = -1; while (lo <= hi) { const mid = (lo + hi) >> 1; if (marks[mid][0] <= ln) { at = mid; lo = mid + 1; } else hi = mid - 1; } return at < 0 ? "(head)" : marks[at][1]; };
+const m = await import("/tmp/draft/m6/wt_bundle.mjs");
+const night = m.startNight({ preset: "night.first", seed: 2, autoplay: true, mode: "capture" });
+const session = new inspector.Session();
+session.connect();
+const post = (method, params) => new Promise((done, fail) => session.post(method, params, (err, got) => (err ? fail(err) : done(got))));
+await post("HeapProfiler.enable");
+await post("HeapProfiler.startSampling", { samplingInterval: 4096, includeObjectsCollectedByMajorGC: true, includeObjectsCollectedByMinorGC: true });
+night.engine.step(7200);
+const { profile } = await post("HeapProfiler.stopSampling");
+const byFile = new Map(); const byFn = new Map(); let all = 0;
+const want = process.argv[2] ?? "src/scenes/table/letgo.ts";
+const sum = (n) => {
+  all += n.selfSize;
+  const f = n.callFrame.url.includes("wt_bundle") ? fileAt(n.callFrame.lineNumber) : "(native)";
+  byFile.set(f, (byFile.get(f) ?? 0) + n.selfSize);
+  if (f === want) { const k = `${n.callFrame.functionName || "(anon)"}@${n.callFrame.lineNumber + 1}`; byFn.set(k, (byFn.get(k) ?? 0) + n.selfSize); }
+  for (const c of n.children ?? []) sum(c);
+};
+sum(profile.head);
+const mb = (b) => (b / 1048576).toFixed(2);
+console.log("all", mb(all));
+console.log([...byFile].filter(([f]) => f.startsWith("src/scenes/table/")).sort((a, b) => b[1] - a[1]).map(([f, b]) => `${f} ${mb(b)}`).join("; "));
+console.log(want + ": " + [...byFn].sort((a, b) => b[1] - a[1]).slice(0, 12).map(([f, b]) => `${f} ${mb(b)}`).join("; "));

@@ -1,0 +1,17 @@
+// SCRATCH, never committed as a test (B3599; the lead's B3998): the reading tests/room.street.nights.test.ts calls
+// `before`: sirenNight(seed, [], null), the street in the room and no span for the siren's sound. Seeds 2, 3, 1987.
+// Laid for one run as tests/zz.chains.scratch.test.ts on the scratch merge of c4161835a on 6189dcc7, the merged list in.
+import { writeFileSync } from "node:fs";
+import { expect, test } from "vitest";
+import { sirenNight } from "../src/capture/testing/sirens";
+
+test("the nights with no span for the siren's sound", { timeout: 600_000 }, () => {
+  const out: Record<string, unknown> = {};
+  for (const seed of [2, 3, 1987]) {
+    const n = sirenNight(seed, [], null);
+    out[seed] = { chain: n.chain.slice(0, 16), lastTick: n.lastTick, hands: n.hands, sirens: n.sirens.length };
+    console.log(`MEASURED no span, seed ${seed}: ${JSON.stringify(out[seed])}`);
+  }
+  writeFileSync(process.env.CHAINS_OUT as string, JSON.stringify(out));
+  expect(Object.keys(out).length).toBe(3);
+});

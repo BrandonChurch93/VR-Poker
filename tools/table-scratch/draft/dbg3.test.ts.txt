@@ -1,0 +1,20 @@
+import { it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx } from "../src/core/world";
+import { TABLE, halfOf, hold, qLying, release, system, thingById, supportOf, undersideOf } from "../src/scenes/table";
+it("dbg", () => {
+  const clock = clockNumbers();
+  const world = emptyWorld(config, config.seed);
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+  system.init(world, ctx);
+  const things = world.things;
+  const t = thingById(things, "glass.You")!;
+  const rc = thingById(things, "ranking_card")!; hold(things, rc.id, "left", { p: [0, 1.6, 1.2], q: qLying(0) }); rc.p = [0, 1.6, 1.2];
+  hold(things, t.id, "right", { p: [0.12, TABLE.feltY + 0.02, 0.17], q: qLying(0.35) });
+  t.p = [0.12, TABLE.feltY + halfOf(t) + 0.02, 0.17]; t.q = qLying(0.35);
+  release(things, t.id, [0, 0, 0]);
+  const out: string[] = [];
+  for (let i = 0; i < 400; i++) { world.tick = i; system.step(world, stillInputs(i, config), i, ctx); if (i > 100 && i < 106) out.push(`${i} rest ${t.data.rest} under ${undersideOf(t)} support ${supportOf(things.list, t)} asleep ${t.asleep} v ${t.v} d0 ${Math.hypot(t.p[0]-thingById(things,"dice.0")!.p[0], t.p[2]-thingById(things,"dice.0")!.p[2])} d1 ${Math.hypot(t.p[0]-thingById(things,"dice.1")!.p[0], t.p[2]-thingById(things,"dice.1")!.p[2])} dd ${Math.hypot(thingById(things,"dice.1")!.p[0]-thingById(things,"dice.0")!.p[0], thingById(things,"dice.1")!.p[2]-thingById(things,"dice.0")!.p[2])} d0asleep ${thingById(things,"dice.0")!.asleep} ${thingById(things,"dice.1")!.asleep}`); if (false) out.push(`${i} ${t.p.map((v) => v.toFixed(4))} v ${t.v.map((v) => v.toFixed(3))} asleep ${t.asleep} tip ${t.data.tip} off ${t.data.offCardM} d0 ${thingById(things, "dice.0")!.p.map((v) => v.toFixed(3))} d1 ${thingById(things, "dice.1")!.p.map((v) => v.toFixed(3))}`); }
+  console.log(out.join("\n"));
+});

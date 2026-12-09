@@ -1,0 +1,65 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ❯ |unit| tests/sound.headcut.test.ts (8 tests | 2 failed) 2281ms
+     × the table names the row, its take, its file, the take's bytes as they stand on disk, the cut's two numbers and the lead's ruling 9ms
+     ✓ the cut, on a take made by arithmetic: the take's samples from 0.2150 s to its end as they were, a straight rise over the first 0.002 s, and nothing else 19ms
+     ✓ MEASURED on the take: as bought its sound starts 0.22 s in and it holds two sounding parts; cut, its sound starts 0.005 s in and it holds one; the kit's check of length fails the bare cut and passes the cut with silence after its tail 204ms
+     ✓ the ship step ships a cut that passes the kit's checks as the row's piece; its entry and its lines say it is a head cut, its two numbers and the ruling; the take's file is not changed  994ms
+     ✓ a cut that fails a check of the kit ships nothing (B4321 (2)): the bare cut of 0.265 s fails the check of length, and the why says so with its print 209ms
+     ✓ a kept file of other bytes than the take the ruling was made on is not cut and ships nothing 107ms
+     × as the table stands (B4338 (1), choice (b)): the ship step, given no table of a test's, ships the cut with 0.215 s of silence after its tail, 0.480 s in all, and what the tree ships is that cut 208ms
+     ✓ with no row of the table for it, a take ships whole as before: the table is the one way a head is cut  523ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/sound.headcut.test.ts > the take of table.fingertap ships as a head cut (B4321) > the table names the row, its take, its file, the take's bytes as they stand on disk, the cut's two numbers and the lead's ruling
+AssertionError: expected null to be 0.48 // Object.is equality
+
+- Expected:
+0.48
+
++ Received:
+null
+
+ ❯ tests/sound.headcut.test.ts:75:28
+     73|     expect([c.from, c.riseSeconds]).toEqual([0.215, 0.002]);
+     74|     // The pad is a field of the row (B4338 (1)): silence after the ta…
+     75|     expect(c.padToSeconds).toBe(0.48);
+       |                            ^
+     76|     expect(c.padRule).toContain("B4338");
+     77|     expect(c.headHeld).toContain("UNKNOWN");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| tests/sound.headcut.test.ts > the take of table.fingertap ships as a head cut (B4321) > as the table stands (B4338 (1), choice (b)): the ship step, given no table of a test's, ships the cut with 0.215 s of silence after its tail, 0.480 s in all, and what the tree ships is that cut
+AssertionError: expected [ { row: 'table.fingertap', …(2) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "row": "table.fingertap",
++     "take": 1,
++     "why": "take 1: A HEAD CUT, not the take as it was bought (the lead's ruling B4321, Dec 8, 2026): the take `table.fingertap.take1.wav` (sha256 a0135b9f955ebc5b) holds its sound late (MEASURED: its first sample at or over -40 dB stands at 0.2200 s, its loudest at 0.2259 s), and the game starts a file on the tick of the thing seen. What ships is made from it at no call: the take's samples from 0.2150 s to its end; the 0.2150 s before are left out; a straight rise from nothing over the first 0.002 s of the new head; no gain, no filter, the tail whole; nothing is added after the tail. The take's first 0.03 s hold a sounding part of their own (peak -35.1 dB at 0.025 s, 26.4 dB under the loudest); it goes out with the head, and what it was stays UNKNOWN. The take's file is not changed; no second call. How the cut sounds is UNKNOWN: nobody in the build can hear. The kit's four checks on the cut (0.265 s): FAIL: length: 0.265 s against the row's 0.5 s (off by 0.235 s; allowed 0.050 s); PASS: no clipping: 0 runs of 3 or more samples at full scale; PASS: not silent: the loudest peak is -8.7 dB (silent is under -45 dB: kit/addenda/007, M13); PASS: one sound, no hole: 1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s). A cut that fails a check ships nothing (the lead's ruling B4321, Dec 8, 2026, (2)): the id stays off the ship, there is no second call, and the game treats the row as a stand-in. The take as it was bought: PASS: length: 0.480 s against the row's 0.5 s (off by 0.020 s; allowed 0.050 s); PASS: no clipping: 0 runs of 3 or more samples at full scale; PASS: not silent: the loudest peak is -8.7 dB (silent is under -45 dB: kit/addenda/007, M13); PASS: one sound, no hole: 2 sounding parts; the longest silence between two is 0.140 s (allowed 0.75 s)",
++   },
++ ]
+
+ ❯ tests/sound.headcut.test.ts:209:28
+    207|     const ctx = treeOf("standing", TAKE, HEAD_CUT);
+    208|     const got = shipSound(ROW, { ...ctx, headCuts: undefined }) as Shi…
+    209|     expect(got.notShipped).toEqual([]);
+       |                            ^
+    210|     const e = got.entries[0];
+    211|     expect([e.headCut?.from, e.headCut?.riseSeconds, e.headCut?.cutSec…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed (8)
+   Start at  01:31:57
+   Duration  3.31s (transform 669ms, setup 0ms, import 846ms, tests 2.28s, environment 0ms)
+

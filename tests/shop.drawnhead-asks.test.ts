@@ -84,6 +84,111 @@ describe("the shop asks for Sal's head as drawn only when a hand or a held thing
     expect(asked, told).toBe(0);
   });
 
+  // VINCE AND DONNIE LEAN IN (the lead's B4384, Dec 8, 2026). Their stand-in heads come inside the first look of a
+  // wrist at rest when they lean in to play; their heads as drawn stay where they are (MEASURED on the join's
+  // 01b414f69, 7:45 PM MT, three nights of 40,000 ticks: the middle of Vince's head as drawn 241.1 mm from his eyes
+  // of the layout at the most, Donnie's 152.1 mm; their stand-in heads 305.5 and 345.2 mm). A wrist's look opened by
+  // the stand-in head asked a sum on every such tick: night.first, 40,000 ticks, seed 2: 336 sums of Vince's and 860
+  // of Donnie's for nothing, 12 of them on a tick the table had summed him too (tests/men.headcost); seed 1987: 432
+  // and 996, and 12.
+  it("600 ticks of the same night: Vince's and Donnie's stand-in heads come inside the first look of a wrist at rest, their eyes of the layout do not, and touchesHeard asks nothing of either head as drawn (p and q asked 0 times) and hears nothing", () => {
+    const night = startNight({ preset: "night.later", seed: 1987 });
+    const world = night.engine.world as World;
+    const mem = newWorkMemory();
+    const men = ["Vince", "Donnie"] as const;
+    const read = { Vince: { given: 0, asked: 0, standIn: 0, eyes: 0 }, Donnie: { given: 0, asked: 0, standIn: 0, eyes: 0 } };
+    let heard = 0;
+    for (let i = 0; i < 600; i++) {
+      night.engine.step(1);
+      // A row on each of the two that counts each ask of p or q and hands on his own (asked for only if the shop asks: this file makes no sum).
+      const rows = Object.fromEntries(men.map((man) => {
+        const drawn = world.men[man].headDrawn;
+        if (!drawn) return [man, world.men[man]];
+        read[man].given += 1;
+        const row = {
+          get p(): Vec3 { read[man].asked += 1; return drawn.p as Vec3; },
+          get q(): Quat { read[man].asked += 1; return drawn.q as Quat; },
+          halfM: drawn.halfM,
+          radiusM: drawn.radiusM,
+        };
+        return [man, { ...world.men[man], headDrawn: row }];
+      }));
+      for (const man of men) {
+        const wrists = (["left", "right"] as const).map((side) => world.hands.more?.[side]?.real?.p).filter((p): p is Vec3 => Array.isArray(p));
+        if (wrists.some((p) => dist(p, world.men[man].head as Vec3) <= DRAWN_HEAD_ASK_M)) read[man].standIn += 1;
+        if (wrists.some((p) => dist(p, eyesOf(man)) <= DRAWN_HEAD_ASK_M)) read[man].eyes += 1;
+      }
+      heard += touchesHeard({ ...world, men: { ...world.men, ...rows } } as World, undefined, world.tick, hz, mem).length;
+    }
+    const told = men.map((man) => `${man}: his head as drawn given on ${read[man].given} ticks of 600; a wrist within ${DRAWN_HEAD_ASK_M.toFixed(2)} m of his stand-in head on ${read[man].standIn} ticks, of his eyes of the layout on ${read[man].eyes}; p and q asked for ${read[man].asked} times`).join(" | ") + ` | heard ${heard}`;
+    console.log(`MEASURED ${told}`);
+    for (const man of men) {
+      expect(read[man].given, told).toBe(600);
+      expect(read[man].standIn, told).toBeGreaterThan(0);
+      expect(read[man].eyes, told).toBe(0);
+      expect(read[man].asked, told).toBe(0);
+    }
+    expect(heard, told).toBe(0);
+  });
+
+  // A HELD THING'S LOOK, THE SAME WAY (the lead's B4501, B4523, Dec 8, 2026). MEASURED on the join's 4dde93261 with
+  // the wrist's mend: in tests/table.dealjoin.test.ts and tests/hands.playthrough.test.ts a thing in a hand opened
+  // the look by the stand-in side alone 400 times (60 Donnie; 318 Sal, 22 Donnie), each a sum, and on every one of
+  // them the thing was 0.85 to 1.02 m from the middle of the head as drawn, where manAt reaches 0.40 m. What manAt
+  // can hear is within HEAD_REACH_M of the middle, and the middle within DRAWN_HEAD_LEAN_M of his eyes of the
+  // layout (the row THE LEAN'S BOUND): within DRAWN_HEAD_ASK_M of his eyes. The eyes' side alone opens for it.
+  // SEEN FAILING Dec 8, 2026, 8:51 PM MT (p and q asked for 200 times of Sal's head, 80 of Vince's, 140 of
+  // Donnie's; the thing 0.61, 0.81 and 0.84 m at the nearest from the middle of the head as drawn).
+  // IT STAYS RED, marked as an expected fail under its name (the lead's B4556 (1), 9:00 PM MT): the mend tried,
+  // manAt by the eyes alone, turned this row green (asked 0, 0, 0) and turned the guard below red ("the same lean,
+  // a thing 0.39 m over the middle of his head as drawn ... manAt asks and the thing is at Sal": that row lays
+  // his head as drawn 0.2903 m straight over his stand-in head, 0.4613 m from his eyes of the layout, 41.3 mm
+  // past DRAWN_HEAD_LEAN_M; the thing 0.8502 m from his eyes and 0.6803 m from his stand-in head). A guard is not
+  // weakened and no number is added: the stand-in side stays open for a held thing, and the mend is not in the tree.
+  it.fails("NOT MET (B4501, B4556 (1)): A HELD THING OPENS THE LOOK BY THE STAND-IN SIDE ALONE, FOR NOTHING: 600 ticks of the same night, a thing 0.83 m from each man's eyes of the layout on the line to the player's nearer wrist: their stand-in heads come within 0.82 m of it, it is over 0.40 m from every head as drawn, and manAt asks nothing of that man's head as drawn (p and q asked 0 times) and does not find him", () => {
+    const night = startNight({ preset: "night.later", seed: 1987 });
+    const world = night.engine.world as World;
+    const men = ["Sal", "Vince", "Donnie"] as const;
+    const read = Object.fromEntries(men.map((man) => [man, { asked: 0, standIn: 0, eyes: 0, found: 0, nearest: Infinity }])) as Record<(typeof men)[number], { asked: number; standIn: number; eyes: number; found: number; nearest: number }>;
+    const OUT_M = DRAWN_HEAD_ASK_M + 0.01;
+    for (let i = 0; i < 600; i++) {
+      night.engine.step(1);
+      const wrists = (["left", "right"] as const).map((side) => world.hands.more?.[side]?.real?.p).filter((p): p is Vec3 => Array.isArray(p));
+      for (const man of men) {
+        // The world with a row on THIS man alone that counts each ask of p or q of his head as drawn (the thing may
+        // well be within the look of another man's eyes: that ask is his, and is not counted here).
+        const own = world.men[man].headDrawn;
+        expect(own, `${man}'s head as drawn is given`).toBeTruthy();
+        const row = {
+          get p(): Vec3 { read[man].asked += 1; return own!.p as Vec3; },
+          get q(): Quat { read[man].asked += 1; return own!.q as Quat; },
+          halfM: own!.halfM,
+          radiusM: own!.radiusM,
+        };
+        const counted = { ...world, men: { ...world.men, [man]: { ...world.men[man], headDrawn: row } } } as World;
+        const eyes = eyesOf(man);
+        const wrist = wrists.reduce((a, b) => (dist(a, eyes) <= dist(b, eyes) ? a : b));
+        const l = dist(wrist, eyes);
+        const thing: Vec3 = [eyes[0] + ((wrist[0] - eyes[0]) / l) * OUT_M, eyes[1] + ((wrist[1] - eyes[1]) / l) * OUT_M, eyes[2] + ((wrist[2] - eyes[2]) / l) * OUT_M];
+        if (dist(thing, world.men[man].head as Vec3) <= DRAWN_HEAD_ASK_M) read[man].standIn += 1;
+        if (dist(thing, eyes) <= DRAWN_HEAD_ASK_M) read[man].eyes += 1;
+        // The head as drawn itself, read from the night's own row (not counted): how near the thing is to it.
+        const drawn = world.men[man].headDrawn;
+        if (drawn) read[man].nearest = Math.min(read[man].nearest, dist(thing, drawn.p as Vec3));
+        if (manAt(counted, thing) === man) read[man].found += 1;
+      }
+    }
+    const told = men.map((man) => `${man}: a thing ${OUT_M.toFixed(2)} m from his eyes of the layout within ${DRAWN_HEAD_ASK_M.toFixed(2)} m of his stand-in head on ${read[man].standIn} ticks of 600, of his eyes on ${read[man].eyes}; at the nearest ${read[man].nearest.toFixed(4)} m from the middle of his head as drawn; p and q of his head asked for ${read[man].asked} times; manAt found him on ${read[man].found} ticks`).join(" | ");
+    console.log(`MEASURED ${told}`);
+    for (const man of men) {
+      expect(read[man].eyes, told).toBe(0);
+      expect(read[man].nearest, told).toBeGreaterThan(HEAD_REACH_M);
+      expect(read[man].found, told).toBe(0);
+    }
+    expect(read.Vince.standIn + read.Donnie.standIn + read.Sal.standIn, told).toBeGreaterThan(0);
+    for (const man of men) expect(read[man].asked, told).toBe(0);
+  });
+
   it("his head as drawn 290 mm over his stand-in head (the most the serve was measured to lean it), an empty wrist at rest 20 mm over its crown: the shop asks, and hears a hand on Sal's head", () => {
     const night = startNight({ preset: "night.later", seed: 1987 });
     const world = night.engine.world as World;
