@@ -155,6 +155,6 @@ and the draw's from the front, so widths are over each one's own upper row. No n
 
 VT78's lower row's column heights run 20 to 23 px, then 12 to 17, down to 8, up to 17 and 26 to 27 at its right end (the steps the readers call
 blocks); the copy's run 6 to 9 px over its long piece. The pair x's film still holds no lower row px at the laugh. Against VT69 the row is 39 px
-narrower in VT78 (VT75's and VT78's lowerBackSink took its ends). SEEN in stills/mouth1/vt78_lower_row_vs_copy.png (left the copy scaled to the
+narrower in VT78 (which of the fits between took its ends is not read here: UNKNOWN). SEEN in stills/mouth1/vt78_lower_row_vs_copy.png (left the copy scaled to the
 same upper row's width, right VT78): the copy's lower teeth are a thin pale band lying along the lower lip's inner line; VT78's stand as four
 blocks in the opening's middle, apart from the lip's line at both ends, with dark red under their left and right ends.
