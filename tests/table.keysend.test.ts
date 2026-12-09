@@ -22,6 +22,9 @@
 // The giver here is made from the puppet's own marks and right hand (marksOf, poseOf: the world's Sal), since
 // Sal's scene gives no steps for the keys today. How near his hand is to the keys at the touch is his scene's
 // and is printed, not passed.
+// "At rest" is the first tick the keys are on the table, in no hand and on no way, as the words' own probe read
+// the stake's way (on a way from 98,721, at rest from 98,763: 42 ticks). The row's first form (342a5d59) asked
+// a tick with no step as well, which is one tick later than the words' 42.
 // K5, K6, K8, K10 and K11 are read by tools and the group, not here. No browser, nothing rendered, no man built.
 import { afterEach, describe, expect, it } from "vitest";
 import type { ManState, Thing, Vec3 } from "../src/core/world";
@@ -73,7 +76,7 @@ describe("the staked keys after the hand (B5466, B5470)", () => {
         const step = far(k.p, was);
         if (onWay < 0 && (k.data.path === true || step > EPS_M)) onWay = world.tick;
         if (step > EPS_M) { steps++; last = step; if (step > largest) largest = step; }
-        if (onWay >= 0 && rest < 0 && atRest(k) && step <= EPS_M) rest = world.tick;
+        if (onWay >= 0 && rest < 0 && atRest(k)) rest = world.tick;
         was = [k.p[0], k.p[1], k.p[2]];
       }
     }
@@ -162,7 +165,7 @@ describe("the staked keys after the hand (B5466, B5470)", () => {
       const drawn: Vec3 = d ? d.p : [k.p[0], k.p[1], k.p[2]];
       if (worldOff < 0 && far(k.p, lay) > EPS_M) worldOff = tick;
       if (drawnOff < 0 && far(drawn, lay) > EPS_M) drawnOff = tick;
-      if (worldOff >= 0 && worldRest < 0 && atRest(k) && far(k.p, wasWorld) <= EPS_M) worldRest = tick;
+      if (worldOff >= 0 && worldRest < 0 && atRest(k)) worldRest = tick;
       const step = far(drawn, wasDrawn);
       if (grab >= 0 && tick < grab && far(drawn, lay) > EPS_M) early.push(`tick ${tick}: drawn ${(far(drawn, lay) * 1000).toFixed(2)} mm off the middle, ${grab - tick} ticks before the touch`);
       if (grab >= 0 && tick >= grab && tick <= letGo) {
