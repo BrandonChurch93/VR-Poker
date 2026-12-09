@@ -1,0 +1,20 @@
+rough, the laugh's peak, from the seat; file 1 = over the head's trial rough (16b7725d), file 2 = over pair x (410213fe): the box x 489..567, y 531..576
+   file 1: dark px 494, by part {'skin': 75, 'hollow': 412, 'mixed': 7}; lower row px 69
+   file 2: dark px 482, by part {'skin': 75, 'hollow': 400, 'mixed': 7}; lower row px 69
+   dark in file 1 alone: 12 px in 3 piece(s)
+      9 px, x 503..511, y 555..560: part in file 1 {'hollow': 9}, in file 2 {'hollow': 7, 'skin': 2}; lit at x 507, y 558: file 1 (42, 6, 3), file 2 (196, 95, 72); rim px 34, of them the lower row's 0, the skin's 9
+      2 px, x 500..501, y 553..554: part in file 1 {'hollow': 2}, in file 2 {'hollow': 2}; lit at x 501, y 554: file 1 (36, 4, 2), file 2 (210, 86, 64); rim px 12, of them the lower row's 0, the skin's 3
+      1 px, x 497..497, y 551..551: part in file 1 {'hollow': 1}, in file 2 {'hollow': 1}; lit at x 497, y 551: file 1 (38, 5, 3), file 2 (141, 40, 30); rim px 8, of them the lower row's 0, the skin's 3
+   dark in file 2 alone: 0 px in 0 piece(s)
+   small dark pieces in both stills beside the lower row: 0
+rough, the laugh's peak, 26.3 degrees; file 1 = over the head's trial rough (16b7725d), file 2 = over pair x (410213fe): the box x 410..600, y 536..628
+   file 1: dark px 3328, by part {'skin': 233, 'hollow': 3050, 'mixed': 45}; lower row px 776
+   file 2: dark px 3230, by part {'skin': 233, 'hollow': 2953, 'mixed': 44}; lower row px 777
+   dark in file 1 alone: 99 px in 4 piece(s)
+      95 px, x 415..456, y 577..604: part in file 1 {'hollow': 94, 'mixed': 1}, in file 2 {'hollow': 21, 'skin': 73, 'mixed': 1}; lit at x 451, y 601: file 1 (46, 7, 4), file 2 (234, 132, 103); rim px 144, of them the lower row's 0, the skin's 47
+      2 px, x 412..413, y 575..576: part in file 1 {'hollow': 2}, in file 2 {'hollow': 2}; lit at x 413, y 576: file 1 (37, 5, 3), file 2 (192, 66, 50); rim px 12, of them the lower row's 0, the skin's 4
+      1 px, x 455..455, y 582..582: part in file 1 {'hollow': 1}, in file 2 {'hollow': 1}; lit at x 455, y 582: file 1 (37, 4, 3), file 2 (77, 48, 37); rim px 8, of them the lower row's 0, the skin's 0
+      1 px, x 491..491, y 606..606: part in file 1 {'mixed': 1}, in file 2 {'mixed': 1}; lit at x 491, y 606: file 1 (74, 18, 10), file 2 (106, 54, 40); rim px 8, of them the lower row's 3, the skin's 0
+   dark in file 2 alone: 1 px in 1 piece(s)
+      1 px, x 467..467, y 595..595: part in file 1 {'tongue': 1}, in file 2 {'mixed': 1}; lit at x 467, y 595: file 1 (52, 35, 25), file 2 (50, 29, 20); rim px 8, of them the lower row's 0, the skin's 0
+   small dark pieces in both stills beside the lower row: 0

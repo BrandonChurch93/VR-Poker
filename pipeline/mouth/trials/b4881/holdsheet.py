@@ -5,7 +5,7 @@ peak (the game's take F1.03, frame 124, night.first) close (13.3 degrees upright
 cells, which kind by lot): film, the laugh's peak at 26.3 degrees upright, a view no other row holds; its place among the five rows is drawn by lot.
 Stills by /tmp/mi/partsdraw.sh (proofP.mjs --parts), 1,080 px. Every cell of A and B is the still's own px, not scaled, in its cell's middle: close
 600 x 270 px, from the seat and 26.3 degrees 300 x 135 px. The crop of a row is set once, for both kinds, about the middle of the box of the mouth's
-paints (upper row, lower row, tongue, gums) in the FIRST named kind's parts still. Columns: R, a copy of F1's laughing mouth (/tmp/apcopy/F1.png, a copy
+paints (the upper row's and the lower row's alone: the tongue's colour also stands on his clothes) in the FIRST named kind's parts still. Columns: R, a copy of F1's laughing mouth (/tmp/apcopy/F1.png, a copy
 made in /tmp, never the approved file; crop 1630,470,1900,600, the same px in every row, enlarged from 270 x 130 to 561 x 270 px by Lanczos), then A and
 B. The lot (os.urandom): on each tier's two rows each kind stands at A in one and at B in one, so over the four rows each kind stands at A in two and at
 B in two (an even share); which is drawn. On the sheet stand only R, A, B, the row numbers and a foot that names the rows' views and no kind (B2676).
@@ -29,7 +29,7 @@ for t in ('film', 'rough'):
 rows = list(zip(ROWS, lots)); nk = rng.randrange(2); rows.insert(rng.randrange(5), (NULL, [nk, nk]))
 def crop_of(stem, d, w, h):
     m = np.array(Image.open(f"{d}/{stem[:-4]}.parts.png").convert('RGB')).astype(int); hit = np.zeros(m.shape[:2], bool)
-    for c in ((255, 15, 19), (156, 221, 86), (242, 219, 102), (255, 39, 221)): hit |= np.abs(m - np.array(c)).max(axis=2) < 14
+    for c in ((255, 15, 19), (156, 221, 86)): hit |= np.abs(m - np.array(c)).max(axis=2) < 14
     ys, xs = np.nonzero(hit); cx, cy = (xs.min() + xs.max()) // 2, (ys.min() + ys.max()) // 2
     return (int(cx - w // 2), int(cy - h // 2), int(cx - w // 2 + w), int(cy - h // 2 + h))
 CW, CH, M, G = 600, 270, 44, 12

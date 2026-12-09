@@ -1,0 +1,8 @@
+file 1 (16b7725d, over the head's trial rough), from the seat: lower row px 69, x 516..542, y 561..564; of them lit red under 80: 0, 80 to 150: 6, over 150: 63
+   dark px on or within the lower row: 0
+file 2 (410213fe, over pair x), from the seat: lower row px 69, x 516..542, y 561..564; of them lit red under 80: 0, 80 to 150: 6, over 150: 63
+   dark px on or within the lower row: 0
+file 1, 26.3 degrees: lower row px 776, x 468..550, y 601..616; of them lit red under 80: 0, 80 to 150: 51, over 150: 725
+   dark px on or within the lower row: 0
+file 2, 26.3 degrees: lower row px 777, x 469..550, y 601..616; of them lit red under 80: 0, 80 to 150: 51, over 150: 726
+   dark px on or within the lower row: 0
