@@ -1,0 +1,64 @@
+lip_shade_row.py takes face_place.py's cut: BARS, words alone, written before any tool, draw or number of this trial.
+Clock read as this file was written: 1:38:39 PM Mountain, Dec 9. Branch agent/head-vince-shade-row-by-face over
+agent/head-vince b79ccfcb006b6505fe7cca9a1fe6f83841ac6d41. Nothing is placed by this trial.
+
+THE RULINGS IT STANDS ON
+  B3669 (1), as face_place.py on the branch states it: the four boxes of lip_crest_lit.json "are not carried over to
+  another game's still by a shift; each is cut again by the face's own place on the still it reads: the mouth's corners
+  and the upper row's ends found on that still"; and, as lip_crest_made.py states it, each box "is shown red on a made
+  case before its reading counts".
+  B5318 (3), the lead, 1:35 PM: "lip_shade_row.py takes face_place.py's cut as lip_crest_lit.py does, on B3669 (1),
+  which is later than B2934 and B2884 and takes their place for this row. Words first as a bars note, then the tool's
+  commit on a trial branch of yours, nothing placed; the row's bars do not move, and the 16 records on b09bcdfe5 stay
+  as records of that game."
+  B5316 (1): no box is moved by hand and no bar is reworded.
+
+WHY (STATED by the branch's files, read by me today)
+  lip_fold_row.json and lip_fold_row.on2ac85fdf.json: at the laugh's still (C6.21, 60 ticks into the laugh that starts
+  at tick 1,200; camera 0,1.25,0.898,-0.827,1.26,0,13.3) the page laid the head turned 61.58 degrees on game b09bcdfe5
+  and 48.34 degrees on 2ac85fdf, with another laugh. lip_shade_row.py reads lip_crest_lit.json's boxes as laid
+  ("the boxes do not move") and all 16 of its records name b09bcdfe5: the row's first count has not been read on the
+  turned head.
+
+WHAT THE TOOL'S COMMIT MAY CHANGE
+  lip_shade_row.py alone. With LIP_SHADE_ROW_BY_FACE=1 the three boxes of the first count (the two corners' and the
+  strip over the upper row) and the fourth that is read with no bar (under the lower row) are cut again, a tier, by
+  face_place.py (its places() and its cut(), its FIRST places, none of them changed) from the tier's own paint
+  <work>/paint/vince_<tier>_cam_laugh.png of the pair after the shade; lip_shade.py moves no point, so the pair before
+  has the same places. The places found, FIRST and the boxes as cut are written into the record under the name
+  lip_crest_lit.py uses (theBoxesCutAgainByTheFacesOwnPlaceOnTheStillRead) with why "lead's B3669 (1), B5318 (3);
+  face_place.py", and boxesPx holds the boxes as cut, a tier. Without the word nothing changes.
+
+BARS (each MET or NOT MET; none is reworded after its number is read)
+  S1  without the word nothing changes. On one made work folder (two made stills a tier, the placed pair named twice)
+      the changed file and the file of b79ccfcb give records that are equal key for key but for commit and changes.
+      Bar: 0 keys differ.
+  S2  on the first still a box comes back as laid. face_place.cut(box, FIRST[tier], FIRST[tier]) of each of the four
+      boxes, both tiers. Bar: 8 of 8 equal lip_crest_lit.json's boxPx.
+  S3  the made case of B3669 (1), on the paints of the placed pair on today's game, the boxes as cut, both tiers:
+      (a) an after still made to differ from the before still at ONE px just outside each side of each of the three
+          boxes (the px at the middle of the side, one px out; a px that falls inside another of the three boxes or
+          off the picture is left out and counted so) reads pxChangedOutsideTheBoxes equal to the px made, and the row
+          red;
+      (b) an after still made to differ at ONE px just inside each of those sides reads 0 px outside.
+      Bar: (a) and (b) hold on both tiers. A tier where one does not hold has no reading of the first count on that
+      still and is written so by name.
+  S4  the row's own bars do not move: pxChangedOutsideTheBoxes 0, theLinesOwnPointsChanged 0. The box under the lower
+      row stays outside the three, as written: px changed in it count as outside.
+  S5  no draw stands beside another. lip_shade_row.sh and lip_crest_lit.sh each start two draws side by side (an "&"
+      after each draw; "Two render processes at a time"): NEITHER IS RUN AS WRITTEN. Every still is drawn by my own
+      draw script (/tmp/vh/draw4.sh: the same drawer, the same words to it, one draw, refused while another run
+      stands), one at a time, the free memory and disk read before each. The paint files are written by
+      lip_crest_paint.py into /tmp alone.
+  S6  nothing is placed and nothing else changes: no file under public/assets/men or pipeline/heads/vince/tripo/built,
+      no json of bars, no test, no .ts; the 16 records on b09bcdfe5 stay. git status --short references/approved
+      prints nothing and the 15 lines read OK before every commit.
+
+WHAT IS READ AFTER, in this order, each a read with no bar of its own
+  1  face_place.py on the two paints of the placed pair on today's game (two draws): the four places and the four boxes
+     as cut, beside the record lip_crest_lit.f6613f47.x.onf4a01da7's.
+  2  R5's four counts of the placed pair (lip_crest_lit.py with LIP_CREST_BY_FACE=1). It needs the lit still of film,
+     not yet drawn: one more draw, asked of the lead before it is made.
+  3  the lip shade row's first count on the turned head (R4). It needs the lit stills of the pair BEFORE the shade, and
+     that pair is not a file on the branch (built and placed are the same blobs): how it is had is UNKNOWN as this is
+     written and is asked before anything is made.
