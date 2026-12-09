@@ -1,0 +1,20 @@
+# sheet43.py <out.png> <tier:dir> ...: the kept stills of seat43 (1280 x 960), the head's crop at 2 times, the marks as crosses, the eye line drawn. Own draws only.
+import json, sys
+from PIL import Image, ImageDraw
+KEEP = [('p-99.y0.r0', 'as it stands'), ('p0.y0.r0', 'pitch 0'), ('p10.y0.r0', 'pitch 10'), ('p-99.y-10.r0', 'turn -10'), ('p-99.y10.r0', 'turn +10'), ('p-99.y0.r2.3', 'lean +2.3'), ('p-99.y0.r-2.3', 'lean -2.3')]
+box = (520, 200, 760, 470); k = 2; cw, ch = (box[2] - box[0]) * k, (box[3] - box[1]) * k
+tiers = [a.split(':') for a in sys.argv[2:]]
+S = Image.new('RGB', (len(KEEP) * (cw + 6) + 6, len(tiers) * (ch + 24) + 6), (30, 30, 30)); D = ImageDraw.Draw(S)
+for j, (t, d) in enumerate(tiers):
+    R = json.load(open(f'{d}/{t}.rows.json')); r0 = [r for r in R if r['tag'].startswith('rest')][0]
+    for i, (key, lab) in enumerate(KEEP):
+        P0, Y, Rl = [float(q[1:]) for q in key.replace('.y', ' y').replace('.r', ' r').split(' ')]
+        want = r0['headPitchDown'] if P0 == -99 else P0
+        r = [r for r in R if not r['tag'].startswith('rest') and abs(r['ask']['pitch'] - want) < 0.01 and r['ask']['yaw'] == Y and r['ask']['roll'] == Rl][0]
+        im = Image.open(f'{d}/{t}.{key}.png').convert('RGB').crop(box).resize((cw, ch), Image.LANCZOS); dr = ImageDraw.Draw(im)
+        f = lambda q: ((q[0] - box[0]) * k, (q[1] - box[1]) * k)
+        a, b = f(r['eyeLeftOnPicturePx']), f(r['eyeRightOnPicturePx']); dx, dy = b[0] - a[0], b[1] - a[1]; dr.line((a[0] - dx, a[1] - dy, b[0] + dx, b[1] + dy), fill=(255, 0, 255), width=1)
+        for n, q in r['marks'].items():
+            X, Y2 = f(q); dr.line((X - 7, Y2, X + 7, Y2), fill=(0, 255, 0), width=1); dr.line((X, Y2 - 7, X, Y2 + 7), fill=(0, 255, 0), width=1)
+        x0, y0 = 6 + i * (cw + 6), 6 + j * (ch + 24); S.paste(im, (x0, y0 + 18)); D.text((x0, y0 + 2), f'{t} {lab}: pitch {r["headPitchDown"]}, eye line {r["eyeLineSlope2D"]}, cigar {r["cigarSlope2D"]}', fill=(255, 255, 255))
+S.save(sys.argv[1]); print(S.size)

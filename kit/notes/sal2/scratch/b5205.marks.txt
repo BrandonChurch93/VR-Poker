@@ -1,0 +1,90 @@
+V1 (px of the copy; head height 261.7 px, eye gap 78.1 px): EAR 0.0331 (L 0.0335, R 0.0327), NOSE 1.119, EYE -2.57 deg
+V1 with every read moved inside its width (+-[1.5, 2, 2.5] px): EAR 0.0208..0.0445 (sd 0.0039), NOSE 1.029..1.214 (sd 0.035), EYE -4.76..-0.40 (sd 0.91)
+
+rough as it stands (tick 60, pitch 6.33; head height 188.7 px, eye gap 61.6 px): EAR 0.0228 (L 0.0270, R 0.0187), NOSE 1.112, EYE -0.47; with the picks moved inside their widths: EAR 0.0170..0.0288, NOSE 1.018..1.211
+rough | pitch | turn | lean | EAR | earL | earR | NOSE | EYE | cigar 2D | inside V1 widths (EAR NOSE EYE)
+rough | 10.00 | 0 | -2.3 | 0.0501 | 0.0532 | 0.0470 | 1.042 | 1.93 | 19.67 | nYn
+rough | 8.00 | 0 | -2.3 | 0.0354 | 0.0394 | 0.0314 | 1.079 | 1.85 | 18.17 | YYn
+rough | 6.33 | 0 | -2.3 | 0.0226 | 0.0268 | 0.0183 | 1.111 | 1.86 | 16.89 | YYn
+rough | 4.00 | 0 | -2.3 | 0.0052 | 0.0103 | -0.0000 | 1.157 | 1.78 | 15.04 | nYn
+rough | 2.00 | 0 | -2.3 | -0.0103 | -0.0053 | -0.0153 | 1.198 | 1.88 | 13.41 | nYn
+rough | 0.00 | 0 | -2.3 | -0.0259 | -0.0201 | -0.0317 | 1.240 | 1.80 | 11.74 | nnn
+rough | 10.00 | -10 | 0 | 0.0493 | 0.0521 | 0.0466 | 1.045 | -1.03 | 20.77 | nYY
+rough | 8.00 | -10 | 0 | 0.0343 | 0.0375 | 0.0311 | 1.083 | -1.04 | 19.02 | YYY
+rough | 6.33 | -10 | 0 | 0.0216 | 0.0258 | 0.0175 | 1.115 | -1.14 | 17.50 | YYY
+rough | 4.00 | -10 | 0 | 0.0039 | 0.0086 | -0.0008 | 1.161 | -1.15 | 15.31 | nYY
+rough | 2.00 | -10 | 0 | -0.0113 | -0.0060 | -0.0165 | 1.201 | -1.15 | 13.36 | nYY
+rough | 0.00 | -10 | 0 | -0.0271 | -0.0207 | -0.0335 | 1.243 | -1.25 | 11.36 | nnY
+rough | 10.00 | -5 | 0 | 0.0499 | 0.0529 | 0.0469 | 1.043 | -0.74 | 18.88 | nYY
+rough | 8.00 | -5 | 0 | 0.0349 | 0.0384 | 0.0315 | 1.081 | -0.74 | 17.26 | YYY
+rough | 6.33 | -5 | 0 | 0.0223 | 0.0267 | 0.0179 | 1.113 | -0.84 | 15.86 | YYY
+rough | 4.00 | -5 | 0 | 0.0046 | 0.0095 | -0.0004 | 1.158 | -0.85 | 13.85 | nYY
+rough | 2.00 | -5 | 0 | -0.0106 | -0.0051 | -0.0161 | 1.199 | -0.85 | 12.07 | nYY
+rough | 0.00 | -5 | 0 | -0.0265 | -0.0205 | -0.0325 | 1.241 | -0.86 | 10.26 | nnY
+rough | 10.00 | 0 | 0 | 0.0501 | 0.0534 | 0.0468 | 1.042 | -0.46 | 17.40 | nYY
+rough | 8.00 | 0 | 0 | 0.0352 | 0.0389 | 0.0314 | 1.080 | -0.46 | 15.88 | YYY
+rough | 6.33 | 0 | 0 | 0.0228 | 0.0270 | 0.0187 | 1.112 | -0.47 | 14.58 | YYY
+rough | 4.00 | 0 | 0 | 0.0051 | 0.0098 | 0.0005 | 1.157 | -0.47 | 12.72 | nYY
+rough | 2.00 | 0 | 0 | -0.0100 | -0.0049 | -0.0152 | 1.198 | -0.47 | 11.08 | nYY
+rough | 0.00 | 0 | 0 | -0.0259 | -0.0203 | -0.0316 | 1.240 | -0.47 | 9.41 | nnY
+rough | 10.00 | 5 | 0 | 0.0505 | 0.0541 | 0.0469 | 1.042 | -0.19 | 16.24 | nYn
+rough | 8.00 | 5 | 0 | 0.0356 | 0.0396 | 0.0315 | 1.079 | -0.19 | 14.80 | YYn
+rough | 6.33 | 5 | 0 | 0.0229 | 0.0268 | 0.0191 | 1.112 | -0.09 | 13.58 | YYn
+rough | 4.00 | 5 | 0 | 0.0052 | 0.0096 | 0.0009 | 1.157 | -0.09 | 11.84 | nYn
+rough | 2.00 | 5 | 0 | -0.0099 | -0.0051 | -0.0148 | 1.198 | -0.09 | 10.31 | nYn
+rough | 0.00 | 5 | 0 | -0.0254 | -0.0195 | -0.0313 | 1.239 | -0.19 | 8.76 | nnn
+rough | 10.00 | 10 | 0 | 0.0506 | 0.0545 | 0.0467 | 1.043 | 0.09 | 15.32 | nYn
+rough | 8.00 | 10 | 0 | 0.0356 | 0.0400 | 0.0313 | 1.081 | 0.09 | 13.96 | YYn
+rough | 6.33 | 10 | 0 | 0.0229 | 0.0271 | 0.0188 | 1.112 | 0.19 | 12.80 | YYn
+rough | 4.00 | 10 | 0 | 0.0052 | 0.0099 | 0.0006 | 1.158 | 0.19 | 11.15 | nYn
+rough | 2.00 | 10 | 0 | -0.0099 | -0.0048 | -0.0150 | 1.198 | 0.19 | 9.71 | nYn
+rough | 0.00 | 10 | 0 | -0.0257 | -0.0207 | -0.0307 | 1.240 | 0.29 | 8.25 | nnn
+rough | 10.00 | 0 | 2.3 | 0.0501 | 0.0536 | 0.0467 | 1.042 | -2.86 | 15.13 | nYY
+rough | 8.00 | 0 | 2.3 | 0.0352 | 0.0393 | 0.0311 | 1.080 | -2.87 | 13.59 | YYY
+rough | 6.33 | 0 | 2.3 | 0.0227 | 0.0266 | 0.0187 | 1.112 | -2.79 | 12.27 | YYY
+rough | 4.00 | 0 | 2.3 | 0.0050 | 0.0097 | 0.0003 | 1.157 | -2.81 | 10.40 | nYY
+rough | 2.00 | 0 | 2.3 | -0.0101 | -0.0048 | -0.0155 | 1.198 | -2.82 | 8.76 | nYY
+rough | 0.00 | 0 | 2.3 | -0.0258 | -0.0203 | -0.0313 | 1.240 | -2.74 | 7.09 | nnY
+rough EAR against pitch (turn 0, lean 0): +0.00759 per degree down; equals V1's 0.0331 at pitch 7.7 (V1's width: 6.1..9.2); my own picks' width is worth +-0.8 deg; as it stands 6.33 -> V1 reads 1.4 deg further DOWN than mine
+rough NOSE against pitch (turn 0, lean 0): -0.01977 per degree down; equals V1's 1.1192 at pitch 6.0 (V1's width: 1.2..10.6); my own picks' width is worth +-4.9 deg; as it stands 6.33 -> V1 reads 0.3 deg further UP than mine
+rough eye line: turn 5, lean 0 -> -0.09 (as it stands -0.47; V1 -2.57, width -4.76..-0.40); EAR 0.0229, NOSE 1.112
+rough eye line: turn -5, lean 0 -> -0.84 (as it stands -0.47; V1 -2.57, width -4.76..-0.40); EAR 0.0223, NOSE 1.113
+rough eye line: turn 10, lean 0 -> 0.19 (as it stands -0.47; V1 -2.57, width -4.76..-0.40); EAR 0.0229, NOSE 1.112
+rough eye line: turn -10, lean 0 -> -1.14 (as it stands -0.47; V1 -2.57, width -4.76..-0.40); EAR 0.0216, NOSE 1.115
+rough eye line: turn 0, lean 2.3 -> -2.79 (as it stands -0.47; V1 -2.57, width -4.76..-0.40); EAR 0.0227, NOSE 1.112
+rough eye line: turn 0, lean -2.3 -> 1.86 (as it stands -0.47; V1 -2.57, width -4.76..-0.40); EAR 0.0226, NOSE 1.111
+rough nearest: pitch 8.00, turn 0, lean 2.3: EAR 0.0352, NOSE 1.080, EYE -2.87; worst miss 0.43 widths
+rough nearest: pitch 8.00, turn -10, lean 0: EAR 0.0343, NOSE 1.083, EYE -1.04; worst miss 0.70 widths
+rough nearest: pitch 8.00, turn -5, lean 0: EAR 0.0349, NOSE 1.081, EYE -0.74; worst miss 0.84 widths
+rough nearest: pitch 6.33, turn 0, lean 2.3: EAR 0.0227, NOSE 1.112, EYE -2.79; worst miss 0.88 widths
+rough nearest: pitch 6.33, turn -5, lean 0: EAR 0.0223, NOSE 1.113, EYE -0.84; worst miss 0.91 widths
+rough as it stands: worst miss 0.96 widths
+
+film as it stands (tick 60, pitch 6.33; head height 188.7 px, eye gap 59.9 px): EAR 0.0247 (L 0.0283, R 0.0211), NOSE 1.147, EYE -0.38; with the picks moved inside their widths: EAR 0.0189..0.0306, NOSE 1.065..1.233
+film | pitch | turn | lean | EAR | earL | earR | NOSE | EYE | cigar 2D | inside V1 widths (EAR NOSE EYE)
+film | 6.33 | 0 | -2.3 | 0.0244 | 0.0278 | 0.0211 | 1.147 | 2.01 | 16.65 | YYn
+film | 6.33 | -10 | 0 | 0.0236 | 0.0273 | 0.0198 | 1.150 | -1.08 | 17.23 | YYY
+film | 6.33 | -5 | 0 | 0.0240 | 0.0274 | 0.0206 | 1.148 | -0.67 | 15.60 | YYY
+film | 10.00 | 0 | 0 | 0.0518 | 0.0546 | 0.0490 | 1.075 | -0.38 | 17.17 | nYn
+film | 8.00 | 0 | 0 | 0.0369 | 0.0402 | 0.0337 | 1.114 | -0.38 | 15.65 | YYn
+film | 6.33 | 0 | 0 | 0.0247 | 0.0283 | 0.0211 | 1.147 | -0.38 | 14.34 | YYn
+film | 4.00 | 0 | 0 | 0.0071 | 0.0113 | 0.0029 | 1.195 | -0.39 | 12.47 | nYn
+film | 2.00 | 0 | 0 | -0.0085 | -0.0039 | -0.0132 | 1.237 | -0.39 | 10.83 | nnn
+film | 0.00 | 0 | 0 | -0.0238 | -0.0187 | -0.0289 | 1.281 | -0.39 | 9.16 | nnn
+film | 6.33 | 5 | 0 | 0.0245 | 0.0284 | 0.0207 | 1.147 | -0.10 | 13.35 | YYn
+film | 6.33 | 10 | 0 | 0.0246 | 0.0282 | 0.0211 | 1.149 | 0.29 | 12.58 | YYn
+film | 6.33 | 0 | 2.3 | 0.0245 | 0.0283 | 0.0206 | 1.147 | -2.77 | 12.03 | YYY
+film EAR against pitch (turn 0, lean 0): +0.00756 per degree down; equals V1's 0.0331 at pitch 7.5 (V1's width: 5.9..9.0); my own picks' width is worth +-0.8 deg; as it stands 6.33 -> V1 reads 1.2 deg further DOWN than mine
+film NOSE against pitch (turn 0, lean 0): -0.02060 per degree down; equals V1's 1.1192 at pitch 7.8 (V1's width: 3.1..12.1); my own picks' width is worth +-4.1 deg; as it stands 6.33 -> V1 reads 1.4 deg further DOWN than mine
+film eye line: turn 10, lean 0 -> 0.29 (as it stands -0.38; V1 -2.57, width -4.76..-0.40); EAR 0.0246, NOSE 1.149
+film eye line: turn -10, lean 0 -> -1.08 (as it stands -0.38; V1 -2.57, width -4.76..-0.40); EAR 0.0236, NOSE 1.150
+film eye line: turn 5, lean 0 -> -0.10 (as it stands -0.38; V1 -2.57, width -4.76..-0.40); EAR 0.0245, NOSE 1.147
+film eye line: turn -5, lean 0 -> -0.67 (as it stands -0.38; V1 -2.57, width -4.76..-0.40); EAR 0.0240, NOSE 1.148
+film eye line: turn 0, lean 2.3 -> -2.77 (as it stands -0.38; V1 -2.57, width -4.76..-0.40); EAR 0.0245, NOSE 1.147
+film eye line: turn 0, lean -2.3 -> 2.01 (as it stands -0.38; V1 -2.57, width -4.76..-0.40); EAR 0.0244, NOSE 1.147
+film nearest: pitch 6.33, turn 0, lean 2.3: EAR 0.0245, NOSE 1.147, EYE -2.77; worst miss 0.73 widths
+film nearest: pitch 6.33, turn -10, lean 0: EAR 0.0236, NOSE 1.150, EYE -1.08; worst miss 0.81 widths
+film nearest: pitch 6.33, turn -5, lean 0: EAR 0.0240, NOSE 1.148, EYE -0.67; worst miss 0.87 widths
+film nearest: pitch 6.33, turn 0, lean 0: EAR 0.0247, NOSE 1.147, EYE -0.38; worst miss 1.00 widths
+film nearest: pitch 8.00, turn 0, lean 0: EAR 0.0369, NOSE 1.114, EYE -0.38; worst miss 1.00 widths
+film as it stands: worst miss 1.00 widths

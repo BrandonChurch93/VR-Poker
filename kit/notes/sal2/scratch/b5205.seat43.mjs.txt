@@ -1,0 +1,174 @@
+// seat43.mjs: SCRATCH B5205 (a): ONE print, no build: the head's pose by marks that do not hang on the cigar (ear top against the eye line over the
+// head's height; nose base to chin over brow to nose base; the eye line), at the settled rest (tick 60, no line), over a grid of pitch, turn and lean
+// laid in the browser alone (window.__pitchAdd, __yawAdd, __rollAdd in the patched applyBody; no file on disk is changed). env PICKS = a json of px
+// picked on the as-it-stands still (W x H); each is carried to the head's file by a ray and followed through the poses by projection.
+// was seat42.mjs: SCRATCH B5181 (3): ONE print, no build. What sets the head's rest pitch, and the two slopes at rest with the head's whole pitch
+// set to env PITCHES (8,6,4,2 degrees down) on a scratch copy: in the browser alone the turn that src/faces/body.ts applyBody lays on Sal's
+// neck and head takes an added pitch (window.__pitchAdd); the file on disk is not changed. The same function writes down, before it turns
+// anything, how the action left the bones.
+// was seat41.mjs: SCRATCH B5164 (2): ONE print, no build, no src line changed, no point moved.
+// The seat's own view (the page's still "eyes"), night.later seed 1987, line env LINE (G5.04), at tick 0 (rest) and after env STEPS ticks:
+// the cigar's two ends and the two eyeballs' middles put on the picture; the cigar's 2D slope and the eye line's 2D slope; the head's pitch.
+//   node seat41.mjs <out dir> <tier>
+import fs from "node:fs";
+import path from "node:path";
+import { spawn } from "node:child_process";
+import { launch } from "/home/user/workspace/vr/tools/lib/browser.mjs";
+const ROOT = "/home/user/workspace/vr";
+const out = process.argv[2];
+const tier = process.argv[3] ?? "film";
+const port = 4199;
+const vite = spawn("./node_modules/.bin/vite", ["--port", String(port), "--strictPort", "--host", "127.0.0.1"], { cwd: ROOT, stdio: ["ignore", "pipe", "pipe"], detached: true });
+const stop = () => { try { process.kill(-vite.pid); } catch { /* gone */ } };
+process.on("exit", stop);
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const base = `http://127.0.0.1:${port}/`;
+let up = false;
+for (let i = 0; i < 240 && !up; i++) { try { up = (await fetch(base)).ok; } catch { /* not yet */ } if (!up) await wait(250); }
+if (!up) { console.error("vite did not come up"); process.exit(1); }
+const W = +(process.env.W ?? 1280), H = +(process.env.H ?? 960);
+const STEPS = []; const PITCHES = (process.env.PITCHES ?? "8,6,4,2").split(",").map(Number).filter(Number.isFinite);
+const SCAN = +(process.env.SCAN ?? 0); const TICKS = (process.env.TICKS ?? '').split(',').map(Number).filter(Number.isFinite).filter((x) => x > 0);
+fs.mkdirSync(out, { recursive: true });
+const PICKS = process.env.PICKS ? JSON.parse(fs.readFileSync(process.env.PICKS, 'utf8')) : null;
+const YAWS = (process.env.YAWS ?? '0').split(',').map(Number).filter(Number.isFinite), ROLLS = (process.env.ROLLS ?? '0').split(',').map(Number).filter(Number.isFinite);
+const SETTLE = +(process.env.SETTLE ?? 60); const CROSS = +(process.env.CROSS ?? 0); const POSES = (process.env.POSES ?? '').split(';').filter(Boolean).map((q) => q.split(',').map(Number)); const KEEP = (process.env.KEEP ?? '').split(';').filter(Boolean);
+const save = (name, url) => fs.writeFileSync(path.join(out, name), Buffer.from(url.split(",")[1], "base64"));
+const { browser, page } = await launch({ width: W, height: H });
+let patched = 0;
+await page.route("**/src/capture/api.ts*", async (route) => {
+  const got = await route.fetch();
+  let text = await got.text();
+  const a = "gameScene = now.scene;";
+  if (text.includes(a)) { text = text.replace(a, a + " window.__gs = now.scene; window.__THREE = THREE; window.__rr = renderer;"); patched++; }
+  await route.fulfill({ response: got, body: text });
+});
+let patched2 = 0;
+await page.route("**/src/faces/body.ts*", async (route) => {
+  const got = await route.fetch();
+  let text = await got.text();
+  const a = 'euler.set(face.head.pitch, face.head.yaw, face.head.roll, "YXZ");';
+  const b = `let __add = 0;
+  if (body.mount.name === "sal_head_mount") {
+    __add = (window.__pitchAdd || 0) * Math.PI / 180;
+    const deg = (r) => r * 180 / Math.PI; const q = new THREE.Quaternion(); const m4 = new THREE.Matrix4();
+    const fw = (o) => { const f = new THREE.Vector3(0, 0, 1).applyQuaternion(o.getWorldQuaternion(q)); return [deg(Math.asin(-f.y)), deg(Math.atan2(f.x, f.z))]; };
+    if (!window.__sk) body.root.traverse((o) => { if (o.isSkinnedMesh && !window.__sk && o.skeleton.bones.includes(body.head)) window.__sk = o.skeleton; });
+    const chain = []; for (let o = body.head; o; o = o.parent) { const i = window.__sk ? window.__sk.bones.indexOf(o) : -1; if (i < 0) continue; m4.multiplyMatrices(o.matrixWorld, window.__sk.boneInverses[i]); const f = new THREE.Vector3(0, 0, 1).transformDirection(m4); chain.push([o.name, deg(Math.asin(-f.y)), deg(Math.atan2(f.x, f.z))]); }
+    window.__rec = { mountBefore: fw(body.mount), headBoneFwd: fw(body.head), neckShare: body.neckShare, faceHead: [deg(face.head.pitch), deg(face.head.yaw), deg(face.head.roll)], add: deg(__add), chain, calls: ((window.__rec && window.__rec.calls) || 0) + 1 };
+  }
+  euler.set(face.head.pitch + __add, face.head.yaw + (body.mount.name === "sal_head_mount" ? (window.__yawAdd || 0) * Math.PI / 180 : 0), face.head.roll + (body.mount.name === "sal_head_mount" ? (window.__rollAdd || 0) * Math.PI / 180 : 0), "YXZ");`;
+  if (text.includes(a)) { text = text.replace(a, b); patched2++; }
+  await route.fulfill({ response: got, body: text });
+});
+let patched3 = 0;
+await page.route("**/src/scenes/sal/built/man.ts*", async (route) => {
+  const got = await route.fetch();
+  let text = await got.text();
+  const a = "const seat = {";
+  if (text.includes(a)) { text = text.replace(a, "const seat = window.__seat = {"); patched3++; }
+  await route.fulfill({ response: got, body: text });
+});
+const t0 = Date.now();
+await page.goto(`${base}?mode=capture&tier=${tier}&w=${W}&h=${H}&seed=1987&preset=night.later&line=${process.env.LINE ?? "G5.04"}&captions=0`);
+await page.waitForFunction(() => window.vrPoker, null, { timeout: 300000 });
+await page.evaluate(async () => { await window.vrPoker.ready; });
+console.log(`${tier} ready ${((Date.now() - t0) / 1000).toFixed(1)} s; patched api.ts ${patched}, body.ts ${patched2}, man.ts ${patched3}`);
+const got = await page.evaluate(({ W, H, STEPS, SCAN, PITCHES, TICKS, PICKS, YAWS, ROLLS, SETTLE, KEEP, CROSS, POSES }) => {
+  const v = window.vrPoker, T = window.__THREE, s = window.__gs;
+  const lines = [], shots = {}, rows = [];
+  let mount = null; s.scene.traverse((o) => { if (o.name === "sal_head_mount") mount = o; });
+  if (!mount) { lines.push("no sal_head_mount"); return { lines, shots, rows }; }
+  let cigar = null, eL = null, eR = null;
+  mount.traverse((o) => { if (o.name === "cigar" && !cigar) cigar = o; if (o.name === "eyeball_L" && !eL) eL = o; if (o.name === "eyeball_R" && !eR) eR = o; });
+  lines.push(`found: cigar ${!!cigar}, eyeball_L ${!!eL}, eyeball_R ${!!eR}`);
+  const p = new T.Vector3();
+  // the cigar's long axis: the principal axis of all its points in the room (its shapes laid on as the mesh holds them); its ends = the farthest points along it
+  const cigPts = () => { const pts = []; cigar.updateWorldMatrix(true, true);
+    cigar.traverse((o) => { if (!o.isMesh) return; const g = o.geometry, at = g.attributes.position, mo = g.morphAttributes.position, inf = o.morphTargetInfluences;
+      for (let i = 0; i < at.count; i++) { p.fromBufferAttribute(at, i);
+        if (mo && inf) for (let k = 0; k < mo.length; k++) if (inf[k]) { const m = mo[k]; if (g.morphTargetsRelative) { p.x += inf[k] * m.getX(i); p.y += inf[k] * m.getY(i); p.z += inf[k] * m.getZ(i); } else { p.x += inf[k] * (m.getX(i) - at.getX(i)); p.y += inf[k] * (m.getY(i) - at.getY(i)); p.z += inf[k] * (m.getZ(i) - at.getZ(i)); } }
+        if (o.isSkinnedMesh) o.applyBoneTransform(i, p);
+        pts.push(p.clone().applyMatrix4(o.matrixWorld)); } });
+    return pts; };
+  const axisOf = (pts) => { const c = new T.Vector3(); for (const q of pts) c.add(q); c.multiplyScalar(1 / pts.length);
+    const C = [0, 0, 0, 0, 0, 0]; for (const q of pts) { const x = q.x - c.x, y = q.y - c.y, z = q.z - c.z; C[0] += x * x; C[1] += x * y; C[2] += x * z; C[3] += y * y; C[4] += y * z; C[5] += z * z; }
+    let d = new T.Vector3(1, 0.3, 0.2).normalize(); for (let k = 0; k < 200; k++) { d = new T.Vector3(C[0] * d.x + C[1] * d.y + C[2] * d.z, C[1] * d.x + C[3] * d.y + C[4] * d.z, C[2] * d.x + C[4] * d.y + C[5] * d.z).normalize(); }
+    let lo = 1e9, hi = -1e9; for (const q of pts) { const t = q.clone().sub(c).dot(d); if (t < lo) lo = t; if (t > hi) hi = t; }
+    return { a: c.clone().addScaledVector(d, lo), b: c.clone().addScaledVector(d, hi), n: pts.length, len: hi - lo }; };
+  const E = cigar ? axisOf(cigPts()) : null;
+  if (E) lines.push(`cigar: ${E.n} points, ${(E.len * 1000).toFixed(1)} mm along its principal axis at the first read`);
+  const middleOf = (o) => { const b = new T.Box3(); o.updateWorldMatrix(true, true); o.traverse((m) => { if (!m.isMesh) return; m.geometry.computeBoundingBox(); const c = m.geometry.boundingBox.getCenter(new T.Vector3()); b.expandByPoint(c.applyMatrix4(m.matrixWorld)); }); return b.isEmpty() ? o.getWorldPosition(new T.Vector3()) : b.getCenter(new T.Vector3()); };
+  const px = (w) => { const q = w.clone().project(s.camera); return [(q.x + 1) / 2 * W, (1 - q.y) / 2 * H]; };
+  const deg = (r) => r * 180 / Math.PI;
+  const read = (tag) => {
+    s.scene.updateMatrixWorld(true); s.camera.updateMatrixWorld(true);
+    const f = new T.Vector3(0, 0, 1).applyQuaternion(mount.getWorldQuaternion(new T.Quaternion()));
+    const r = { tag, tick: v.state().tick, headPitchDown: +deg(Math.asin(-f.y)).toFixed(2), headYaw: +deg(Math.atan2(f.x, f.z)).toFixed(2) };
+    if (E) {
+      const E2 = axisOf(cigPts()); const A = E2.a, B = E2.b; r.cigarMm = +(E2.len * 1000).toFixed(1);
+      const mid = eL && eR ? middleOf(eL).add(middleOf(eR)).multiplyScalar(0.5) : mount.getWorldPosition(new T.Vector3());
+      const [root, tip] = A.distanceTo(mid) <= B.distanceTo(mid) ? [A, B] : [B, A];
+      const pr = px(root), pt = px(tip);
+      r.cigarRootPx = pr.map((x) => +x.toFixed(1)); r.cigarTipPx = pt.map((x) => +x.toFixed(1));
+      // 2D slope: degrees the tip lies below the level line through the root (picture y grows down), whichever side the tip is on
+      r.cigarSlope2D = +deg(Math.atan2(pt[1] - pr[1], Math.abs(pt[0] - pr[0]))).toFixed(2);
+      const d3 = tip.clone().sub(root).normalize(); r.cigarDown3D = +deg(Math.asin(-d3.y)).toFixed(2);
+      r.cigarLenPx = +Math.hypot(pt[0] - pr[0], pt[1] - pr[1]).toFixed(1);
+    }
+    if (eL && eR) {
+      const a = px(middleOf(eL)), b = px(middleOf(eR)); const [l, rt] = a[0] <= b[0] ? [a, b] : [b, a]; // l = the one at the picture's left
+      r.eyeLeftOnPicturePx = l.map((x) => +x.toFixed(1)); r.eyeRightOnPicturePx = rt.map((x) => +x.toFixed(1));
+      // degrees the eye at the picture's right lies below the one at the picture's left
+      r.eyeLineSlope2D = +deg(Math.atan2(rt[1] - l[1], rt[0] - l[0])).toFixed(2);
+      r.eyeGapPx = +Math.hypot(rt[0] - l[0], rt[1] - l[1]).toFixed(1);
+    }
+    rows.push(r); return r;
+  };
+  const f2 = (x) => +x.toFixed(2);
+  const rec = () => { const r = window.__rec; return r ? { mountBefore: r.mountBefore.map(f2), faceHead: r.faceHead.map(f2), add: f2(r.add), neckShare: r.neckShare, chain: r.chain.map(([n, p, y]) => [n, f2(p), f2(y)]), calls: r.calls } : null; };
+  window.__pitchAdd = 0; window.__yawAdd = 0; window.__rollAdd = 0;
+  if (SETTLE > 0) v.step(SETTLE);
+  shots["asis"] = v.still("eyes"); const r0 = read("rest as it stands"); r0.rec = rec();
+  { const st = v.state(); const m = st.men && st.men.Sal ? st.men.Sal : null; if (m) lines.push(`state: tick ${st.tick}; Sal action ${JSON.stringify(m.action)} since ${m.actionSince}; lookAt ${JSON.stringify(m.lookAt)}; lineId ${JSON.stringify(m.lineId)}`); }
+  // the picks: px of the as-it-stands still -> the head's surface by a ray -> a place on a triangle of the head's file
+  let headMesh = null; mount.traverse((o) => { if (o.isMesh && o.name === "head" && !headMesh) headMesh = o; });
+  const marks = {};
+  if (PICKS && headMesh) {
+    const rc = new T.Raycaster(); const vp = new T.Vector3(), A = new T.Vector3(), B = new T.Vector3(), C = new T.Vector3();
+    for (const [name, q] of Object.entries(PICKS.px)) {
+      const x = q[0] * W / PICKS.w, y = q[1] * H / PICKS.h;
+      rc.setFromCamera(new T.Vector2(x / W * 2 - 1, 1 - y / H * 2), s.camera);
+      const hits = rc.intersectObject(headMesh, false);
+      if (!hits.length) { lines.push(`pick ${name} at ${x.toFixed(1)},${y.toFixed(1)}: the ray meets no head`); continue; }
+      const h = hits[0], f = h.face; headMesh.getVertexPosition(f.a, A); headMesh.getVertexPosition(f.b, B); headMesh.getVertexPosition(f.c, C);
+      const local = headMesh.worldToLocal(h.point.clone()); const bc = T.Triangle.getBarycoord(local, A, B, C, new T.Vector3());
+      const P = headMesh.geometry.attributes.position; const fp = new T.Vector3().addScaledVector(new T.Vector3().fromBufferAttribute(P, f.a), bc.x).addScaledVector(new T.Vector3().fromBufferAttribute(P, f.b), bc.y).addScaledVector(new T.Vector3().fromBufferAttribute(P, f.c), bc.z);
+      marks[name] = { f: [f.a, f.b, f.c], bc: [bc.x, bc.y, bc.z] };
+      lines.push(`pick ${name} at ${x.toFixed(1)},${y.toFixed(1)}: on the head's file at x ${(fp.x * 1000).toFixed(1)}, y ${(fp.y * 1000).toFixed(1)}, z ${(fp.z * 1000).toFixed(1)} mm; ${h.distance.toFixed(3)} m from the eye`);
+    }
+  }
+  const markPx = () => { const o = {}, A = new T.Vector3(), B = new T.Vector3(), C = new T.Vector3(); headMesh.updateWorldMatrix(true, false);
+    for (const [name, m] of Object.entries(marks)) { headMesh.getVertexPosition(m.f[0], A); headMesh.getVertexPosition(m.f[1], B); headMesh.getVertexPosition(m.f[2], C); const w = new T.Vector3().addScaledVector(A, m.bc[0]).addScaledVector(B, m.bc[1]).addScaledVector(C, m.bc[2]).applyMatrix4(headMesh.matrixWorld); o[name] = px(w).map((t) => +t.toFixed(2)); }
+    return o; };
+  r0.marks = markPx(); r0.ask = { pitch: r0.headPitchDown, yaw: 0, roll: 0 };
+  const key = (P, Yw, Rl) => `p${P}.y${Yw}.r${Rl}`;
+  const LIST = POSES.length ? POSES : ROLLS.flatMap((Rl) => YAWS.flatMap((Yw) => PITCHES.map((P0) => [P0, Yw, Rl])));
+  for (const [P0, Yw, Rl] of LIST) {
+    if (CROSS && Yw !== 0 && Rl !== 0) continue;
+    const P = P0 === -99 ? r0.headPitchDown : P0;
+    window.__yawAdd = Yw; window.__rollAdd = Rl;
+    let add = P - r0.headPitchDown, r = null, url = null;
+    for (let k = 0; k < 4; k++) { window.__pitchAdd = add; url = v.still("eyes"); r = read(`pitch ${P}, turn ${Yw}, lean ${Rl}`); const err = P - r.headPitchDown; if (Math.abs(err) < 0.02) break; rows.pop(); add += err; }
+    r.added = f2(add); r.ask = { pitch: P, yaw: Yw, roll: Rl }; r.marks = markPx();
+    if (KEEP.includes(key(P0, Yw, Rl))) shots[key(P0, Yw, Rl)] = url;
+  }
+  window.__pitchAdd = 0; window.__yawAdd = 0; window.__rollAdd = 0;
+  { const cd = new T.Vector3(); s.camera.getWorldDirection(cd); lines.push(`camera: at ${s.camera.position.toArray().map((x) => x.toFixed(4))}, looks along ${cd.toArray().map((x) => x.toFixed(5))}, fov ${s.camera.fov}, aspect ${s.camera.aspect.toFixed(4)}`); }
+  return { lines, shots, rows };
+}, { W, H, STEPS, SCAN, PITCHES, TICKS, PICKS, YAWS, ROLLS, SETTLE, KEEP, CROSS, POSES });
+for (const [k, url] of Object.entries(got.shots)) save(`${tier}.${k}.png`, url);
+for (const l of got.lines) console.log(`${tier} ${l}`);
+fs.writeFileSync(path.join(out, `${tier}.rows.json`), JSON.stringify(got.rows, null, 1));
+for (const r of got.rows) console.log(`${tier} ${JSON.stringify(r)}`);
+await browser.close(); stop(); process.exit(0);

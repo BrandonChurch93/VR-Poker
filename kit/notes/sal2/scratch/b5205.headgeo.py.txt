@@ -1,0 +1,37 @@
+# headgeo.py <glb>: the head file's midline profile and ears (file mm), to place the marks that the picture does not show by an edge
+import json, struct, sys
+import numpy as np
+f = sys.argv[1]; a = open(f, 'rb').read()
+jl = struct.unpack_from('<I', a, 12)[0]; J = json.loads(a[20:20 + jl]); binoff = 20 + jl + 8
+def acc(i):
+    A = J['accessors'][i]; bv = J['bufferViews'][A['bufferView']]; off = binoff + bv.get('byteOffset', 0) + A.get('byteOffset', 0)
+    n = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}[A['type']]; dt = {5126: '<f4', 5123: '<u2', 5125: '<u4', 5121: 'u1'}[A['componentType']]
+    st = bv.get('byteStride', 0); cnt = A['count']
+    if st and st != np.dtype(dt).itemsize * n: return np.array([np.frombuffer(a, dt, n, off + k * st) for k in range(cnt)])
+    return np.frombuffer(a, dt, cnt * n, off).reshape(cnt, n) if n > 1 else np.frombuffer(a, dt, cnt, off)
+for nd in J['nodes']:
+    if 'mesh' in nd: print('node', nd.get('name'), 'mesh', J['meshes'][nd['mesh']].get('name'), {k: nd[k] for k in ('translation', 'rotation', 'scale') if k in nd})
+hn = [nd for nd in J['nodes'] if nd.get('name') == 'head' and 'mesh' in nd][0]; pr = J['meshes'][hn['mesh']]['primitives'][0]
+P = acc(pr['attributes']['POSITION']) * 1000.0
+print('head points', len(P), 'box', P.min(0).round(1), P.max(0).round(1))
+for nm in ('eyeball_L', 'eyeball_R'):
+    nd = [n for n in J['nodes'] if n.get('name') == nm][0]; Q = acc(J['meshes'][nd['mesh']]['primitives'][0]['attributes']['POSITION']) * 1000.0; t = np.array(nd.get('translation', [0, 0, 0])) * 1000
+    print(nm, 'box middle', ((Q.min(0) + Q.max(0)) / 2 + t).round(1), 'translation', t.round(1))
+# midline profile: for each 4 mm band of y, the front-most z among |x| < 4
+m = np.abs(P[:, 0]) < 4
+print('midline profile (y band: front-most z):')
+row = []
+for y in range(-200, 112, 4):
+    b = m & (P[:, 1] >= y) & (P[:, 1] < y + 4)
+    row.append('%d:%s' % (y, ('%.0f' % P[b, 2].max()) if b.any() else '-'))
+print(' '.join(row))
+# ears: points with |x| over 88
+for s, nm in ((1, '+x'), (-1, '-x')):
+    e = (s * P[:, 0] > 88) & (P[:, 2] < 20)
+    if e.any():
+        i = np.argmax(np.where(e, P[:, 1], -1e9)); print('ear', nm, 'points', int(e.sum()), 'y', P[e, 1].min().round(1), '..', P[e, 1].max().round(1), 'z', P[e, 2].min().round(1), '..', P[e, 2].max().round(1), 'top point', P[i].round(1))
+    for thr in (80, 84, 92, 96, 100):
+        e = (s * P[:, 0] > thr) & (P[:, 2] < 20)
+        if e.any(): i = np.argmax(np.where(e, P[:, 1], -1e9)); print('   over', thr, ':', int(e.sum()), 'points, top', P[i].round(1))
+# the crown: the highest point
+i = np.argmax(P[:, 1]); print('highest point', P[i].round(1))

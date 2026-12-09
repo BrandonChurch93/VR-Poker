@@ -1,0 +1,2804 @@
+[
+ {
+  "tag": "rest as it stands",
+  "tick": 60,
+  "headPitchDown": 6.33,
+  "headYaw": 0.07,
+  "cigarMm": 153.2,
+  "cigarRootPx": [
+   652.3,
+   377.2
+  ],
+  "cigarTipPx": [
+   712.1,
+   392.8
+  ],
+  "cigarSlope2D": 14.58,
+  "cigarDown3D": 10.84,
+  "cigarLenPx": 61.7,
+  "eyeLeftOnPicturePx": [
+   608.7,
+   316.3
+  ],
+  "eyeRightOnPicturePx": [
+   670.3,
+   315.8
+  ],
+  "eyeLineSlope2D": -0.47,
+  "eyeGapPx": 61.6,
+  "rec": {
+   "mountBefore": [
+    10,
+    0.12
+   ],
+   "faceHead": [
+    -3.67,
+    -0.05,
+    0
+   ],
+   "add": 0,
+   "neckShare": 0.4,
+   "chain": [
+    [
+     "head",
+     10,
+     0.12
+    ],
+    [
+     "neck",
+     10,
+     0.12
+    ],
+    [
+     "chest",
+     10,
+     0.12
+    ],
+    [
+     "spine_2",
+     3.3,
+     0.12
+    ],
+    [
+     "spine_1",
+     0,
+     0.12
+    ],
+    [
+     "hips",
+     0,
+     0.12
+    ],
+    [
+     "root",
+     0,
+     0.12
+    ]
+   ],
+   "calls": 1
+  },
+  "marks": {
+   "crown": [
+    640,
+    237.25
+   ],
+   "earL": [
+    573,
+    311.5
+   ],
+   "earR": [
+    703,
+    312
+   ],
+   "browL": [
+    603,
+    299
+   ],
+   "browR": [
+    672,
+    298.5
+   ],
+   "noseBase": [
+    640.5,
+    359
+   ],
+   "chin": [
+    640,
+    426
+   ]
+  },
+  "ask": {
+   "pitch": 6.33,
+   "yaw": 0,
+   "roll": 0
+  }
+ },
+ {
+  "tag": "pitch 6.33, turn 0, lean 0",
+  "tick": 60,
+  "headPitchDown": 6.33,
+  "headYaw": 0.07,
+  "cigarMm": 153.2,
+  "cigarRootPx": [
+   652.3,
+   377.2
+  ],
+  "cigarTipPx": [
+   712.1,
+   392.8
+  ],
+  "cigarSlope2D": 14.58,
+  "cigarDown3D": 10.84,
+  "cigarLenPx": 61.7,
+  "eyeLeftOnPicturePx": [
+   608.7,
+   316.3
+  ],
+  "eyeRightOnPicturePx": [
+   670.3,
+   315.8
+  ],
+  "eyeLineSlope2D": -0.47,
+  "eyeGapPx": 61.6,
+  "added": 0,
+  "ask": {
+   "pitch": 6.33,
+   "yaw": 0,
+   "roll": 0
+  },
+  "marks": {
+   "crown": [
+    640,
+    237.25
+   ],
+   "earL": [
+    573,
+    311.5
+   ],
+   "earR": [
+    703,
+    312
+   ],
+   "browL": [
+    603,
+    299
+   ],
+   "browR": [
+    672,
+    298.5
+   ],
+   "noseBase": [
+    640.5,
+    359
+   ],
+   "chin": [
+    640,
+    426
+   ]
+  }
+ },
+ {
+  "tag": "pitch 4, turn 0, lean 0",
+  "tick": 60,
+  "headPitchDown": 4,
+  "headYaw": 0.07,
+  "cigarMm": 153.2,
+  "cigarRootPx": [
+   652.3,
+   373.6
+  ],
+  "cigarTipPx": [
+   711.9,
+   387
+  ],
+  "cigarSlope2D": 12.72,
+  "cigarDown3D": 9.43,
+  "cigarLenPx": 61.2,
+  "eyeLeftOnPicturePx": [
+   608.9,
+   313.1
+  ],
+  "eyeRightOnPicturePx": [
+   670.1,
+   312.6
+  ],
+  "eyeLineSlope2D": -0.48,
+  "eyeGapPx": 61.3,
+  "added": -2.33,
+  "ask": {
+   "pitch": 4,
+   "yaw": 0,
+   "roll": 0
+  },
+  "marks": {
+   "crown": [
+    639.99,
+    236.34
+   ],
+   "earL": [
+    573.44,
+    311.57
+   ],
+   "earR": [
+    702.58,
+    312.25
+   ],
+   "browL": [
+    603.25,
+    294.78
+   ],
+   "browR": [
+    671.77,
+    294.22
+   ],
+   "noseBase": [
+    640.49,
+    353.62
+   ],
+   "chin": [
+    640,
+    422.08
+   ]
+  }
+ },
+ {
+  "tag": "pitch 2, turn 0, lean 0",
+  "tick": 60,
+  "headPitchDown": 2,
+  "headYaw": 0.07,
+  "cigarMm": 153.2,
+  "cigarRootPx": [
+   652.2,
+   370.5
+  ],
+  "cigarTipPx": [
+   711.8,
+   382.2
+  ],
+  "cigarSlope2D": 11.08,
+  "cigarDown3D": 8.21,
+  "cigarLenPx": 60.7,
+  "eyeLeftOnPicturePx": [
+   609,
+   310.6
+  ],
+  "eyeRightOnPicturePx": [
+   670,
+   310.1
+  ],
+  "eyeLineSlope2D": -0.48,
+  "eyeGapPx": 60.9,
+  "added": -4.33,
+  "ask": {
+   "pitch": 2,
+   "yaw": 0,
+   "roll": 0
+  },
+  "marks": {
+   "crown": [
+    639.98,
+    235.85
+   ],
+   "earL": [
+    573.81,
+    311.78
+   ],
+   "earR": [
+    702.21,
+    312.61
+   ],
+   "browL": [
+    603.47,
+    291.41
+   ],
+   "browR": [
+    671.56,
+    290.81
+   ],
+   "noseBase": [
+    640.49,
+    349.15
+   ],
+   "chin": [
+    640,
+    418.72
+   ]
+  }
+ },
+ {
+  "tag": "pitch 0, turn 0, lean 0",
+  "tick": 60,
+  "headPitchDown": 0,
+  "headYaw": 0.07,
+  "cigarMm": 153.2,
+  "cigarRootPx": [
+   652.2,
+   367.5
+  ],
+  "cigarTipPx": [
+   711.7,
+   377.4
+  ],
+  "cigarSlope2D": 9.41,
+  "cigarDown3D": 6.99,
+  "cigarLenPx": 60.3,
+  "eyeLeftOnPicturePx": [
+   609.2,
+   308.2
+  ],
+  "eyeRightOnPicturePx": [
+   669.8,
+   307.7
+  ],
+  "eyeLineSlope2D": -0.48,
+  "eyeGapPx": 60.6,
+  "added": -6.33,
+  "ask": {
+   "pitch": 0,
+   "yaw": 0,
+   "roll": 0
+  },
+  "marks": {
+   "crown": [
+    639.97,
+    235.63
+   ],
+   "earL": [
+    574.19,
+    312.13
+   ],
+   "earR": [
+    701.86,
+    313.11
+   ],
+   "browL": [
+    603.7,
+    288.28
+   ],
+   "browR": [
+    671.35,
+    287.64
+   ],
+   "noseBase": [
+    640.48,
+    344.83
+   ],
+   "chin": [
+    640,
+    415.37
+   ]
+  }
+ },
+ {
+  "tag": "pitch 8, turn 0, lean 0",
+  "tick": 60,
+  "headPitchDown": 8,
+  "headYaw": 0.07,
+  "cigarMm": 153.2,
+  "cigarRootPx": [
+   652.3,
+   379.9
+  ],
+  "cigarTipPx": [
+   712.1,
+   396.9
+  ],
+  "cigarSlope2D": 15.88,
+  "cigarDown3D": 11.84,
+  "cigarLenPx": 62.2,
+  "eyeLeftOnPicturePx": [
+   608.6,
+   318.7
+  ],
+  "eyeRightOnPicturePx": [
+   670.5,
+   318.2
+  ],
+  "eyeLineSlope2D": -0.47,
+  "eyeGapPx": 61.9,
+  "added": 1.67,
+  "ask": {
+   "pitch": 8,
+   "yaw": 0,
+   "roll": 0
+  },
+  "marks": {
+   "crown": [
+    640.01,
+    238.14
+   ],
+   "earL": [
+    572.68,
+    311.58
+   ],
+   "earR": [
+    703.3,
+    311.94
+   ],
+   "browL": [
+    602.82,
+    302.22
+   ],
+   "browR": [
+    672.16,
+    301.76
+   ],
+   "noseBase": [
+    640.5,
+    362.96
+   ],
+   "chin": [
+    640,
+    428.81
+   ]
+  }
+ },
+ {
+  "tag": "pitch 10, turn 0, lean 0",
+  "tick": 60,
+  "headPitchDown": 10,
+  "headYaw": 0.07,
+  "cigarMm": 153.2,
+  "cigarRootPx": [
+   652.4,
+   383.2
+  ],
+  "cigarTipPx": [
+   712.2,
+   402
+  ],
+  "cigarSlope2D": 17.4,
+  "cigarDown3D": 13.04,
+  "cigarLenPx": 62.7,
+  "eyeLeftOnPicturePx": [
+   608.4,
+   321.8
+  ],
+  "eyeRightOnPicturePx": [
+   670.6,
+   321.3
+  ],
+  "eyeLineSlope2D": -0.47,
+  "eyeGapPx": 62.2,
+  "added": 3.67,
+  "ask": {
+   "pitch": 10,
+   "yaw": 0,
+   "roll": 0
+  },
+  "marks": {
+   "crown": [
+    640.02,
+    239.46
+   ],
+   "earL": [
+    572.31,
+    311.8
+   ],
+   "earR": [
+    703.67,
+    312.01
+   ],
+   "browL": [
+    602.62,
+    306.28
+   ],
+   "browR": [
+    672.35,
+    305.87
+   ],
+   "noseBase": [
+    640.51,
+    367.81
+   ],
+   "chin": [
+    640,
+    432.17
+   ]
+  }
+ },
+ {
+  "tag": "pitch 6.33, turn 5, lean 0",
+  "tick": 60,
+  "headPitchDown": 6.33,
+  "headYaw": 5.07,
+  "cigarMm": 153.2,
+  "cigarRootPx": [
+   660,
+   377.2
+  ],
+  "cigarTipPx": [
+   723.1,
+   392.4
+  ],
+  "cigarSlope2D": 13.58,
+  "cigarDown3D": 10.84,
+  "cigarLenPx": 64.9,
+  "eyeLeftOnPicturePx": [
+   616.2,
+   316.1
+  ],
+  "eyeRightOnPicturePx": [
+   677.6,
+   316
+  ],
+  "eyeLineSlope2D": -0.18,
+  "eyeGapPx": 61.3,
+  "added": 0,
+  "ask": {
+   "pitch": 6.33,
+   "yaw": 5,
+   "roll": 0
+  },
+  "marks": {
+   "crown": [
+    645.06,
+    237.3
+   ],
+   "earL": [
+    573.43,
+    311.11
+   ],
+   "earR": [
+    702.58,
+    312.36
+   ],
+   "browL": [
+    613.13,
+    298.77
+   ],
+   "browR": [
+    681.9,
+    298.78
+   ],
+   "noseBase": [
+    652.01,
+    359
+   ],
+   "chin": [
+    648.34,
+    425.96
+   ]
+  }
+ },
+ {
+  "tag": "pitch 4, turn 5, lean 0",
+  "tick": 60,
+  "headPitchDown": 4,
+  "headYaw": 5.07,
+  "cigarMm": 153.2,
+  "cigarRootPx": [
+   659.7,
+   373.5
+  ],
+  "cigarTipPx": [
+   722.8,
+   386.7
+  ],
+  "cigarSlope2D": 11.84,
+  "cigarDown3D": 9.43,
+  "cigarLenPx": 64.4,
+  "eyeLeftOnPicturePx": [
+   616,
+   312.9
+  ],
+  "eyeRightOnPicturePx": [
+   676.9,
+   312.8
+  ],
+  "eyeLineSlope2D": -0.16,
+  "eyeGapPx": 61,
+  "added": -2.33,
+  "ask": {
+   "pitch": 4,
+   "yaw": 5,
+   "roll": 0
+  },
+  "marks": {
+   "crown": [
+    644.3,
+    236.38
+   ],
+   "earL": [
+    573.46,
+    311.18
+   ],
+   "earR": [
+    701.77,
+    312.6
+   ],
+   "browL": [
+    612.81,
+    294.53
+   ],
+   "browR": [
+    681.1,
+    294.52
+   ],
+   "noseBase": [
+    651.67,
+    353.63
+   ],
+   "chin": [
+    648.3,
+    422.04
+   ]
+  }
+ },
+ {
+  "tag": "pitch 2, turn 5, lean 0",
+  "tick": 60,
+  "headPitchDown": 2,
+  "headYaw": 5.07,
+  "cigarMm": 153.2,
+  "cigarRootPx": [
+   659.5,
+   370.5
+  ],
+  "cigarTipPx": [
+   722.5,
+   381.9
+  ],
+  "cigarSlope2D": 10.31,
+  "cigarDown3D": 8.21,
+  "cigarLenPx": 64,
+  "eyeLeftOnPicturePx": [
+   615.7,
+   310.4
+  ],
+  "eyeRightOnPicturePx": [
+   676.3,
+   310.3
+  ],
+  "eyeLineSlope2D": -0.14,
+  "eyeGapPx": 60.6,
+  "added": -4.33,
+  "ask": {
+   "pitch": 2,
+   "yaw": 5,
+   "roll": 0
+  },
+  "marks": {
+   "crown": [
+    643.66,
+    235.89
+   ],
+   "earL": [
+    573.49,
+    311.4
+   ],
+   "earR": [
+    701.07,
+    312.96
+   ],
+   "browL": [
+    612.54,
+    291.15
+   ],
+   "browR": [
+    680.4,
+    291.12
+   ],
+   "noseBase": [
+    651.36,
+    349.16
+   ],
+   "chin": [
+    648.25,
+    418.68
+   ]
+  }
+ },
+ {
+  "tag": "pitch 0, turn 5, lean 0",
+  "tick": 60,
+  "headPitchDown": 0,
+  "headYaw": 5.07,
+  "cigarMm": 153.2,
+  "cigarRootPx": [
+   659.2,
+   367.5
+  ],
+  "cigarTipPx": [
+   722.2,
+   377.2
+  ],
+  "cigarSlope2D": 8.76,
+  "cigarDown3D": 6.99,
+  "cigarLenPx": 63.7,
+  "eyeLeftOnPicturePx": [
+   615.5,
+   308.1
+  ],
+  "eyeRightOnPicturePx": [
+   675.8,
+   307.9
+  ],
+  "eyeLineSlope2D": -0.12,
+  "eyeGapPx": 60.3,
+  "added": -6.33,
+  "ask": {
+   "pitch": 0,
+   "yaw": 5,
+   "roll": 0
+  },
+  "marks": {
+   "crown": [
+    643.03,
+    235.67
+   ],
+   "earL": [
+    573.51,
+    311.75
+   ],
+   "earR": [
+    700.38,
+    313.45
+   ],
+   "browL": [
+    612.26,
+    288.01
+   ],
+   "browR": [
+    679.69,
+    287.96
+   ],
+   "noseBase": [
+    651.04,
+    344.84
+   ],
+   "chin": [
+    648.19,
+    415.33
+   ]
+  }
+ },
+ {
+  "tag": "pitch 8, turn 5, lean 0",
+  "tick": 60,
+  "headPitchDown": 8,
+  "headYaw": 5.07,
+  "cigarMm": 153.2,
+  "cigarRootPx": [
+   660.2,
+   379.9
+  ],
+  "cigarTipPx": [
+   723.3,
+   396.6
+  ],
+  "cigarSlope2D": 14.8,
+  "cigarDown3D": 11.84,
+  "cigarLenPx": 65.3,
+  "eyeLeftOnPicturePx": [
+   616.5,
+   318.6
+  ],
+  "eyeRightOnPicturePx": [
+   678,
+   318.4
+  ],
+  "eyeLineSlope2D": -0.19,
+  "eyeGapPx": 61.6,
+  "added": 1.67,
+  "ask": {
+   "pitch": 8,
+   "yaw": 5,
+   "roll": 0
+  },
+  "marks": {
+   "crown": [
+    645.6,
+    238.19
+   ],
+   "earL": [
+    573.42,
+    311.19
+   ],
+   "earR": [
+    703.17,
+    312.31
+   ],
+   "browL": [
+    613.36,
+    302
+   ],
+   "browR": [
+    682.46,
+    302.03
+   ],
+   "noseBase": [
+    652.24,
+    362.96
+   ],
+   "chin": [
+    648.36,
+    428.77
+   ]
+  }
+ },
+ {
+  "tag": "pitch 10, turn 5, lean 0",
+  "tick": 60,
+  "headPitchDown": 10,
+  "headYaw": 5.07,
+  "cigarMm": 153.2,
+  "cigarRootPx": [
+   660.4,
+   383.2
+  ],
+  "cigarTipPx": [
+   723.4,
+   401.6
+  ],
+  "cigarSlope2D": 16.24,
+  "cigarDown3D": 13.04,
+  "cigarLenPx": 65.7,
+  "eyeLeftOnPicturePx": [
+   616.7,
+   321.7
+  ],
+  "eyeRightOnPicturePx": [
+   678.6,
+   321.5
+  ],
+  "eyeLineSlope2D": -0.21,
+  "eyeGapPx": 61.9,
+  "added": 3.67,
+  "ask": {
+   "pitch": 10,
+   "yaw": 5,
+   "roll": 0
+  },
+  "marks": {
+   "crown": [
+    646.25,
+    239.51
+   ],
+   "earL": [
+    573.4,
+    311.42
+   ],
+   "earR": [
+    703.88,
+    312.38
+   ],
+   "browL": [
+    613.63,
+    306.08
+   ],
+   "browR": [
+    683.11,
+    306.13
+   ],
+   "noseBase": [
+    652.5,
+    367.8
+   ],
+   "chin": [
+    648.37,
+    432.12
+   ]
+  }
+ },
+ {
+  "tag": "pitch 6.33, turn -5, lean 0",
+  "tick": 60,
+  "headPitchDown": 6.33,
+  "headYaw": -4.93,
+  "cigarMm": 153.2,
+  "cigarRootPx": [
+   644.5,
+   377.3
+  ],
+  "cigarTipPx": [
+   700.2,
+   393.1
+  ],
+  "cigarSlope2D": 15.86,
+  "cigarDown3D": 10.84,
+  "cigarLenPx": 57.9,
+  "eyeLeftOnPicturePx": [
+   601.4,
+   316.5
+  ],
+  "eyeRightOnPicturePx": [
+   662.8,
+   315.6
+  ],
+  "eyeLineSlope2D": -0.78,
+  "eyeGapPx": 61.3,
+  "added": 0,
+  "ask": {
+   "pitch": 6.33,
+   "yaw": -5,
+   "roll": 0
+  },
+  "marks": {
+   "crown": [
+    634.94,
+    237.28
+   ],
+   "earL": [
+    573.08,
+    311.88
+   ],
+   "earR": [
+    702.93,
+    311.63
+   ],
+   "browL": [
+    593.28,
+    299.3
+   ],
+   "browR": [
+    661.73,
+    298.29
+   ],
+   "noseBase": [
+    628.98,
+    359
+   ],
+   "chin": [
+    631.66,
+    425.97
+   ]
+  }
+ },
+ {
+  "tag": "pitch 4, turn -5, lean 0",
+  "tick": 60,
+  "headPitchDown": 4,
+  "headYaw": -4.93,
+  "cigarMm": 153.2,
+  "cigarRootPx": [
+   644.7,
+   373.6
+  ],
+  "cigarTipPx": [
+   700.2,
+   387.3
+  ],
+  "cigarSlope2D": 13.85,
+  "cigarDown3D": 9.43,
+  "cigarLenPx": 57.2,
+  "eyeLeftOnPicturePx": [
+   602.1,
+   313.3
+  ],
+  "eyeRightOnPicturePx": [
+   663,
+   312.4
+  ],
+  "eyeLineSlope2D": -0.8,
+  "eyeGapPx": 61,
+  "added": -2.33,
+  "ask": {
+   "pitch": 4,
+   "yaw": -5,
+   "roll": 0
+  },
+  "marks": {
+   "crown": [
+    635.67,
+    236.36
+   ],
+   "earL": [
+    573.92,
+    311.95
+   ],
+   "earR": [
+    702.92,
+    311.88
+   ],
+   "browL": [
+    594.09,
+    295.1
+   ],
+   "browR": [
+    662.07,
+    294
+   ],
+   "noseBase": [
+    629.3,
+    353.63
+   ],
+   "chin": [
+    631.69,
+    422.05
+   ]
+  }
+ },
+ {
+  "tag": "pitch 2, turn -5, lean 0",
+  "tick": 60,
+  "headPitchDown": 2,
+  "headYaw": -4.93,
+  "cigarMm": 153.2,
+  "cigarRootPx": [
+   644.9,
+   370.5
+  ],
+  "cigarTipPx": [
+   700.3,
+   382.4
+  ],
+  "cigarSlope2D": 12.07,
+  "cigarDown3D": 8.21,
+  "cigarLenPx": 56.7,
+  "eyeLeftOnPicturePx": [
+   602.7,
+   310.8
+  ],
+  "eyeRightOnPicturePx": [
+   663.3,
+   309.9
+  ],
+  "eyeLineSlope2D": -0.82,
+  "eyeGapPx": 60.6,
+  "added": -4.33,
+  "ask": {
+   "pitch": 2,
+   "yaw": -5,
+   "roll": 0
+  },
+  "marks": {
+   "crown": [
+    636.29,
+    235.87
+   ],
+   "earL": [
+    574.63,
+    312.15
+   ],
+   "earR": [
+    702.9,
+    312.25
+   ],
+   "browL": [
+    594.81,
+    291.75
+   ],
+   "browR": [
+    662.37,
+    290.58
+   ],
+   "noseBase": [
+    629.6,
+    349.16
+   ],
+   "chin": [
+    631.74,
+    418.69
+   ]
+  }
+ },
+ {
+  "tag": "pitch 0, turn -5, lean 0",
+  "tick": 60,
+  "headPitchDown": 0,
+  "headYaw": -4.93,
+  "cigarMm": 153.2,
+  "cigarRootPx": [
+   645.1,
+   367.6
+  ],
+  "cigarTipPx": [
+   700.4,
+   377.6
+  ],
+  "cigarSlope2D": 10.26,
+  "cigarDown3D": 6.99,
+  "cigarLenPx": 56.2,
+  "eyeLeftOnPicturePx": [
+   603.2,
+   308.4
+  ],
+  "eyeRightOnPicturePx": [
+   663.5,
+   307.5
+  ],
+  "eyeLineSlope2D": -0.84,
+  "eyeGapPx": 60.3,
+  "added": -6.33,
+  "ask": {
+   "pitch": 0,
+   "yaw": -5,
+   "roll": 0
+  },
+  "marks": {
+   "crown": [
+    636.91,
+    235.65
+   ],
+   "earL": [
+    575.34,
+    312.5
+   ],
+   "earR": [
+    702.88,
+    312.75
+   ],
+   "browL": [
+    595.53,
+    288.63
+   ],
+   "browR": [
+    662.67,
+    287.39
+   ],
+   "noseBase": [
+    629.91,
+    344.84
+   ],
+   "chin": [
+    631.8,
+    415.34
+   ]
+  }
+ },
+ {
+  "tag": "pitch 8, turn -5, lean 0",
+  "tick": 60,
+  "headPitchDown": 8,
+  "headYaw": -4.93,
+  "cigarMm": 153.2,
+  "cigarRootPx": [
+   644.4,
+   380
+  ],
+  "cigarTipPx": [
+   700.1,
+   397.3
+  ],
+  "cigarSlope2D": 17.26,
+  "cigarDown3D": 11.84,
+  "cigarLenPx": 58.4,
+  "eyeLeftOnPicturePx": [
+   601,
+   318.9
+  ],
+  "eyeRightOnPicturePx": [
+   662.6,
+   318.1
+  ],
+  "eyeLineSlope2D": -0.76,
+  "eyeGapPx": 61.6,
+  "added": 1.67,
+  "ask": {
+   "pitch": 8,
+   "yaw": -5,
+   "roll": 0
+  },
+  "marks": {
+   "crown": [
+    634.41,
+    238.17
+   ],
+   "earL": [
+    572.47,
+    311.96
+   ],
+   "earR": [
+    702.94,
+    311.57
+   ],
+   "browL": [
+    592.71,
+    302.51
+   ],
+   "browR": [
+    661.49,
+    301.56
+   ],
+   "noseBase": [
+    628.75,
+    362.96
+   ],
+   "chin": [
+    631.64,
+    428.78
+   ]
+  }
+ },
+ {
+  "tag": "pitch 10, turn -5, lean 0",
+  "tick": 60,
+  "headPitchDown": 10,
+  "headYaw": -4.93,
+  "cigarMm": 153.2,
+  "cigarRootPx": [
+   644.2,
+   383.3
+  ],
+  "cigarTipPx": [
+   700,
+   402.4
+  ],
+  "cigarSlope2D": 18.88,
+  "cigarDown3D": 13.04,
+  "cigarLenPx": 59,
+  "eyeLeftOnPicturePx": [
+   600.4,
+   322
+  ],
+  "eyeRightOnPicturePx": [
+   662.3,
+   321.2
+  ],
+  "eyeLineSlope2D": -0.73,
+  "eyeGapPx": 61.9,
+  "added": 3.67,
+  "ask": {
+   "pitch": 10,
+   "yaw": -5,
+   "roll": 0
+  },
+  "marks": {
+   "crown": [
+    633.77,
+    239.49
+   ],
+   "earL": [
+    571.75,
+    312.19
+   ],
+   "earR": [
+    702.95,
+    311.64
+   ],
+   "browL": [
+    592.05,
+    306.55
+   ],
+   "browR": [
+    661.2,
+    305.69
+   ],
+   "noseBase": [
+    628.5,
+    367.81
+   ],
+   "chin": [
+    631.63,
+    432.14
+   ]
+  }
+ },
+ {
+  "tag": "pitch 6.33, turn 10, lean 0",
+  "tick": 60,
+  "headPitchDown": 6.33,
+  "headYaw": 10.07,
+  "cigarMm": 153.2,
+  "cigarRootPx": [
+   667.5,
+   377.1
+  ],
+  "cigarTipPx": [
+   733.1,
+   392
+  ],
+  "cigarSlope2D": 12.8,
+  "cigarDown3D": 10.84,
+  "cigarLenPx": 67.3,
+  "eyeLeftOnPicturePx": [
+   624.1,
+   316
+  ],
+  "eyeRightOnPicturePx": [
+   684.4,
+   316.2
+  ],
+  "eyeLineSlope2D": 0.12,
+  "eyeGapPx": 60.4,
+  "added": 0,
+  "ask": {
+   "pitch": 6.33,
+   "yaw": 10,
+   "roll": 0
+  },
+  "marks": {
+   "crown": [
+    650.06,
+    237.43
+   ],
+   "earL": [
+    574.39,
+    310.73
+   ],
+   "earR": [
+    701.7,
+    312.72
+   ],
+   "browL": [
+    623.56,
+    298.62
+   ],
+   "browR": [
+    691.32,
+    299.13
+   ],
+   "noseBase": [
+    663.37,
+    359
+   ],
+   "chin": [
+    656.58,
+    425.84
+   ]
+  }
+ },
+ {
+  "tag": "pitch 4, turn 10, lean 0",
+  "tick": 60,
+  "headPitchDown": 4,
+  "headYaw": 10.07,
+  "cigarMm": 153.2,
+  "cigarRootPx": [
+   667,
+   373.5
+  ],
+  "cigarTipPx": [
+   732.6,
+   386.4
+  ],
+  "cigarSlope2D": 11.15,
+  "cigarDown3D": 9.43,
+  "cigarLenPx": 66.9,
+  "eyeLeftOnPicturePx": [
+   623.3,
+   312.8
+  ],
+  "eyeRightOnPicturePx": [
+   683.3,
+   313
+  ],
+  "eyeLineSlope2D": 0.17,
+  "eyeGapPx": 60,
+  "added": -2.33,
+  "ask": {
+   "pitch": 4,
+   "yaw": 10,
+   "roll": 0
+  },
+  "marks": {
+   "crown": [
+    648.57,
+    236.49
+   ],
+   "earL": [
+    573.99,
+    310.8
+   ],
+   "earR": [
+    700.5,
+    312.95
+   ],
+   "browL": [
+    622.67,
+    294.36
+   ],
+   "browR": [
+    689.97,
+    294.89
+   ],
+   "noseBase": [
+    662.7,
+    353.64
+   ],
+   "chin": [
+    656.5,
+    421.93
+   ]
+  }
+ },
+ {
+  "tag": "pitch 2, turn 10, lean 0",
+  "tick": 60,
+  "headPitchDown": 2,
+  "headYaw": 10.07,
+  "cigarMm": 153.2,
+  "cigarRootPx": [
+   666.5,
+   370.4
+  ],
+  "cigarTipPx": [
+   732.2,
+   381.7
+  ],
+  "cigarSlope2D": 9.71,
+  "cigarDown3D": 8.21,
+  "cigarLenPx": 66.6,
+  "eyeLeftOnPicturePx": [
+   622.6,
+   310.3
+  ],
+  "eyeRightOnPicturePx": [
+   682.3,
+   310.5
+  ],
+  "eyeLineSlope2D": 0.2,
+  "eyeGapPx": 59.7,
+  "added": -4.33,
+  "ask": {
+   "pitch": 2,
+   "yaw": 10,
+   "roll": 0
+  },
+  "marks": {
+   "crown": [
+    647.31,
+    235.99
+   ],
+   "earL": [
+    573.66,
+    311.01
+   ],
+   "earR": [
+    699.48,
+    313.3
+   ],
+   "browL": [
+    621.89,
+    290.97
+   ],
+   "browR": [
+    688.8,
+    291.5
+   ],
+   "noseBase": [
+    662.1,
+    349.18
+   ],
+   "chin": [
+    656.41,
+    418.58
+   ]
+  }
+ },
+ {
+  "tag": "pitch 0, turn 10, lean 0",
+  "tick": 60,
+  "headPitchDown": 0,
+  "headYaw": 10.07,
+  "cigarMm": 153.2,
+  "cigarRootPx": [
+   666.1,
+   367.5
+  ],
+  "cigarTipPx": [
+   731.7,
+   377
+  ],
+  "cigarSlope2D": 8.25,
+  "cigarDown3D": 6.99,
+  "cigarLenPx": 66.3,
+  "eyeLeftOnPicturePx": [
+   622,
+   307.9
+  ],
+  "eyeRightOnPicturePx": [
+   681.4,
+   308.2
+  ],
+  "eyeLineSlope2D": 0.24,
+  "eyeGapPx": 59.4,
+  "added": -6.33,
+  "ask": {
+   "pitch": 0,
+   "yaw": 10,
+   "roll": 0
+  },
+  "marks": {
+   "crown": [
+    646.06,
+    235.75
+   ],
+   "earL": [
+    573.33,
+    311.37
+   ],
+   "earR": [
+    698.48,
+    313.79
+   ],
+   "browL": [
+    621.11,
+    287.81
+   ],
+   "browR": [
+    687.6,
+    288.34
+   ],
+   "noseBase": [
+    661.47,
+    344.87
+   ],
+   "chin": [
+    656.29,
+    415.24
+   ]
+  }
+ },
+ {
+  "tag": "pitch 8, turn 10, lean 0",
+  "tick": 60,
+  "headPitchDown": 8,
+  "headYaw": 10.07,
+  "cigarMm": 153.2,
+  "cigarRootPx": [
+   667.8,
+   379.8
+  ],
+  "cigarTipPx": [
+   733.4,
+   396.1
+  ],
+  "cigarSlope2D": 13.96,
+  "cigarDown3D": 11.84,
+  "cigarLenPx": 67.6,
+  "eyeLeftOnPicturePx": [
+   624.6,
+   318.5
+  ],
+  "eyeRightOnPicturePx": [
+   685.2,
+   318.6
+  ],
+  "eyeLineSlope2D": 0.09,
+  "eyeGapPx": 60.6,
+  "added": 1.67,
+  "ask": {
+   "pitch": 8,
+   "yaw": 10,
+   "roll": 0
+  },
+  "marks": {
+   "crown": [
+    651.13,
+    238.33
+   ],
+   "earL": [
+    574.68,
+    310.81
+   ],
+   "earR": [
+    702.56,
+    312.67
+   ],
+   "browL": [
+    624.19,
+    301.86
+   ],
+   "browR": [
+    692.26,
+    302.36
+   ],
+   "noseBase": [
+    663.82,
+    362.94
+   ],
+   "chin": [
+    656.61,
+    428.65
+   ]
+  }
+ },
+ {
+  "tag": "pitch 10, turn 10, lean 0",
+  "tick": 60,
+  "headPitchDown": 10,
+  "headYaw": 10.07,
+  "cigarMm": 153.2,
+  "cigarRootPx": [
+   668.2,
+   383.1
+  ],
+  "cigarTipPx": [
+   733.7,
+   401.1
+  ],
+  "cigarSlope2D": 15.32,
+  "cigarDown3D": 13.04,
+  "cigarLenPx": 68,
+  "eyeLeftOnPicturePx": [
+   625.2,
+   321.6
+  ],
+  "eyeRightOnPicturePx": [
+   686.1,
+   321.7
+  ],
+  "eyeLineSlope2D": 0.05,
+  "eyeGapPx": 60.9,
+  "added": 3.67,
+  "ask": {
+   "pitch": 10,
+   "yaw": 10,
+   "roll": 0
+  },
+  "marks": {
+   "crown": [
+    652.42,
+    239.66
+   ],
+   "earL": [
+    575.03,
+    311.04
+   ],
+   "earR": [
+    703.6,
+    312.75
+   ],
+   "browL": [
+    624.93,
+    305.95
+   ],
+   "browR": [
+    693.36,
+    306.44
+   ],
+   "noseBase": [
+    664.33,
+    367.78
+   ],
+   "chin": [
+    656.64,
+    432
+   ]
+  }
+ },
+ {
+  "tag": "pitch 6.33, turn -10, lean 0",
+  "tick": 60,
+  "headPitchDown": 6.33,
+  "headYaw": -9.93,
+  "cigarMm": 153.2,
+  "cigarRootPx": [
+   636.6,
+   377.3
+  ],
+  "cigarTipPx": [
+   687.5,
+   393.3
+  ],
+  "cigarSlope2D": 17.5,
+  "cigarDown3D": 10.84,
+  "cigarLenPx": 53.4,
+  "eyeLeftOnPicturePx": [
+   594.6,
+   316.7
+  ],
+  "eyeRightOnPicturePx": [
+   654.9,
+   315.5
+  ],
+  "eyeLineSlope2D": -1.09,
+  "eyeGapPx": 60.4,
+  "added": 0,
+  "ask": {
+   "pitch": 6.33,
+   "yaw": -10,
+   "roll": 0
+  },
+  "marks": {
+   "crown": [
+    629.92,
+    237.38
+   ],
+   "earL": [
+    573.66,
+    312.26
+   ],
+   "earR": [
+    702.37,
+    311.26
+   ],
+   "browL": [
+    584.08,
+    299.67
+   ],
+   "browR": [
+    651.2,
+    298.16
+   ],
+   "noseBase": [
+    617.57,
+    359
+   ],
+   "chin": [
+    623.39,
+    425.87
+   ]
+  }
+ },
+ {
+  "tag": "pitch 4, turn -10, lean 0",
+  "tick": 60,
+  "headPitchDown": 4,
+  "headYaw": -9.93,
+  "cigarMm": 153.2,
+  "cigarRootPx": [
+   637,
+   373.6
+  ],
+  "cigarTipPx": [
+   687.8,
+   387.5
+  ],
+  "cigarSlope2D": 15.31,
+  "cigarDown3D": 9.43,
+  "cigarLenPx": 52.6,
+  "eyeLeftOnPicturePx": [
+   595.7,
+   313.5
+  ],
+  "eyeRightOnPicturePx": [
+   655.7,
+   312.3
+  ],
+  "eyeLineSlope2D": -1.14,
+  "eyeGapPx": 60,
+  "added": -2.33,
+  "ask": {
+   "pitch": 4,
+   "yaw": -10,
+   "roll": 0
+  },
+  "marks": {
+   "crown": [
+    631.38,
+    236.45
+   ],
+   "earL": [
+    574.88,
+    312.32
+   ],
+   "earR": [
+    702.77,
+    311.51
+   ],
+   "browL": [
+    585.43,
+    295.49
+   ],
+   "browR": [
+    652.12,
+    293.86
+   ],
+   "noseBase": [
+    618.23,
+    353.63
+   ],
+   "chin": [
+    623.47,
+    421.96
+   ]
+  }
+ },
+ {
+  "tag": "pitch 2, turn -10, lean 0",
+  "tick": 60,
+  "headPitchDown": 2,
+  "headYaw": -9.93,
+  "cigarMm": 153.2,
+  "cigarRootPx": [
+   637.4,
+   370.5
+  ],
+  "cigarTipPx": [
+   688.1,
+   382.5
+  ],
+  "cigarSlope2D": 13.36,
+  "cigarDown3D": 8.21,
+  "cigarLenPx": 52,
+  "eyeLeftOnPicturePx": [
+   596.7,
+   311
+  ],
+  "eyeRightOnPicturePx": [
+   656.4,
+   309.8
+  ],
+  "eyeLineSlope2D": -1.18,
+  "eyeGapPx": 59.7,
+  "added": -4.33,
+  "ask": {
+   "pitch": 2,
+   "yaw": -10,
+   "roll": 0
+  },
+  "marks": {
+   "crown": [
+    632.63,
+    235.94
+   ],
+   "earL": [
+    575.92,
+    312.52
+   ],
+   "earR": [
+    703.11,
+    311.88
+   ],
+   "browL": [
+    586.62,
+    292.15
+   ],
+   "browR": [
+    652.91,
+    290.42
+   ],
+   "noseBase": [
+    618.82,
+    349.18
+   ],
+   "chin": [
+    623.56,
+    418.6
+   ]
+  }
+ },
+ {
+  "tag": "pitch 0, turn -10, lean 0",
+  "tick": 60,
+  "headPitchDown": 0,
+  "headYaw": -9.93,
+  "cigarMm": 153.2,
+  "cigarRootPx": [
+   637.8,
+   367.6
+  ],
+  "cigarTipPx": [
+   688.4,
+   377.7
+  ],
+  "cigarSlope2D": 11.36,
+  "cigarDown3D": 6.99,
+  "cigarLenPx": 51.5,
+  "eyeLeftOnPicturePx": [
+   597.6,
+   308.7
+  ],
+  "eyeRightOnPicturePx": [
+   657,
+   307.4
+  ],
+  "eyeLineSlope2D": -1.21,
+  "eyeGapPx": 59.4,
+  "added": -6.33,
+  "ask": {
+   "pitch": 0,
+   "yaw": -10,
+   "roll": 0
+  },
+  "marks": {
+   "crown": [
+    633.87,
+    235.7
+   ],
+   "earL": [
+    576.95,
+    312.86
+   ],
+   "earR": [
+    703.44,
+    312.39
+   ],
+   "browL": [
+    587.82,
+    289.04
+   ],
+   "browR": [
+    653.72,
+    287.22
+   ],
+   "noseBase": [
+    619.45,
+    344.86
+   ],
+   "chin": [
+    623.68,
+    415.26
+   ]
+  }
+ },
+ {
+  "tag": "pitch 8, turn -10, lean 0",
+  "tick": 60,
+  "headPitchDown": 8,
+  "headYaw": -9.93,
+  "cigarMm": 153.2,
+  "cigarRootPx": [
+   636.3,
+   380
+  ],
+  "cigarTipPx": [
+   687.3,
+   397.5
+  ],
+  "cigarSlope2D": 19.02,
+  "cigarDown3D": 11.84,
+  "cigarLenPx": 53.9,
+  "eyeLeftOnPicturePx": [
+   593.8,
+   319.1
+  ],
+  "eyeRightOnPicturePx": [
+   654.4,
+   318
+  ],
+  "eyeLineSlope2D": -1.05,
+  "eyeGapPx": 60.6,
+  "added": 1.67,
+  "ask": {
+   "pitch": 8,
+   "yaw": -10,
+   "roll": 0
+  },
+  "marks": {
+   "crown": [
+    628.86,
+    238.28
+   ],
+   "earL": [
+    572.78,
+    312.34
+   ],
+   "earR": [
+    702.08,
+    311.21
+   ],
+   "browL": [
+    583.13,
+    302.86
+   ],
+   "browR": [
+    650.55,
+    301.45
+   ],
+   "noseBase": [
+    617.13,
+    362.95
+   ],
+   "chin": [
+    623.36,
+    428.68
+   ]
+  }
+ },
+ {
+  "tag": "pitch 10, turn -10, lean 0",
+  "tick": 60,
+  "headPitchDown": 10,
+  "headYaw": -9.93,
+  "cigarMm": 153.2,
+  "cigarRootPx": [
+   636,
+   383.3
+  ],
+  "cigarTipPx": [
+   687.1,
+   402.7
+  ],
+  "cigarSlope2D": 20.77,
+  "cigarDown3D": 13.04,
+  "cigarLenPx": 54.7,
+  "eyeLeftOnPicturePx": [
+   592.9,
+   322.2
+  ],
+  "eyeRightOnPicturePx": [
+   653.8,
+   321.1
+  ],
+  "eyeLineSlope2D": -1,
+  "eyeGapPx": 60.9,
+  "added": 3.67,
+  "ask": {
+   "pitch": 10,
+   "yaw": -10,
+   "roll": 0
+  },
+  "marks": {
+   "crown": [
+    627.58,
+    239.62
+   ],
+   "earL": [
+    571.72,
+    312.57
+   ],
+   "earR": [
+    701.72,
+    311.27
+   ],
+   "browL": [
+    582.01,
+    306.89
+   ],
+   "browR": [
+    649.79,
+    305.59
+   ],
+   "noseBase": [
+    616.62,
+    367.79
+   ],
+   "chin": [
+    623.34,
+    432.03
+   ]
+  }
+ },
+ {
+  "tag": "pitch 6.33, turn 0, lean 2.3",
+  "tick": 60,
+  "headPitchDown": 6.32,
+  "headYaw": 0.48,
+  "cigarMm": 153.2,
+  "cigarRootPx": [
+   650.2,
+   376.8
+  ],
+  "cigarTipPx": [
+   710.5,
+   389.9
+  ],
+  "cigarSlope2D": 12.27,
+  "cigarDown3D": 9.01,
+  "cigarLenPx": 61.7,
+  "eyeLeftOnPicturePx": [
+   604.2,
+   317.6
+  ],
+  "eyeRightOnPicturePx": [
+   665.8,
+   314.6
+  ],
+  "eyeLineSlope2D": -2.82,
+  "eyeGapPx": 61.6,
+  "added": 0,
+  "ask": {
+   "pitch": 6.33,
+   "yaw": 0,
+   "roll": 2.3
+  },
+  "marks": {
+   "crown": [
+    632.35,
+    237.38
+   ],
+   "earL": [
+    568.48,
+    314.31
+   ],
+   "earR": [
+    698.4,
+    309.48
+   ],
+   "browL": [
+    597.79,
+    300.6
+   ],
+   "browR": [
+    666.71,
+    297.27
+   ],
+   "noseBase": [
+    637.63,
+    359.01
+   ],
+   "chin": [
+    639.87,
+    425.98
+   ]
+  }
+ },
+ {
+  "tag": "pitch 4, turn 0, lean 2.3",
+  "tick": 60,
+  "headPitchDown": 3.99,
+  "headYaw": 0.47,
+  "cigarMm": 153.2,
+  "cigarRootPx": [
+   650.2,
+   373.1
+  ],
+  "cigarTipPx": [
+   710.4,
+   384.1
+  ],
+  "cigarSlope2D": 10.4,
+  "cigarDown3D": 7.61,
+  "cigarLenPx": 61.2,
+  "eyeLeftOnPicturePx": [
+   604.4,
+   314.4
+  ],
+  "eyeRightOnPicturePx": [
+   665.6,
+   311.4
+  ],
+  "eyeLineSlope2D": -2.81,
+  "eyeGapPx": 61.3,
+  "added": -2.33,
+  "ask": {
+   "pitch": 4,
+   "yaw": 0,
+   "roll": 2.3
+  },
+  "marks": {
+   "crown": [
+    632.42,
+    236.47
+   ],
+   "earL": [
+    568.94,
+    314.34
+   ],
+   "earR": [
+    697.99,
+    309.76
+   ],
+   "browL": [
+    598.07,
+    296.36
+   ],
+   "browR": [
+    666.51,
+    293.01
+   ],
+   "noseBase": [
+    637.64,
+    353.64
+   ],
+   "chin": [
+    639.87,
+    422.06
+   ]
+  }
+ },
+ {
+  "tag": "pitch 2, turn 0, lean 2.3",
+  "tick": 60,
+  "headPitchDown": 1.99,
+  "headYaw": 0.47,
+  "cigarMm": 153.2,
+  "cigarRootPx": [
+   650.2,
+   370
+  ],
+  "cigarTipPx": [
+   710.3,
+   379.3
+  ],
+  "cigarSlope2D": 8.76,
+  "cigarDown3D": 6.4,
+  "cigarLenPx": 60.8,
+  "eyeLeftOnPicturePx": [
+   604.6,
+   311.9
+  ],
+  "eyeRightOnPicturePx": [
+   665.5,
+   308.9
+  ],
+  "eyeLineSlope2D": -2.8,
+  "eyeGapPx": 60.9,
+  "added": -4.33,
+  "ask": {
+   "pitch": 2,
+   "yaw": 0,
+   "roll": 2.3
+  },
+  "marks": {
+   "crown": [
+    632.48,
+    235.98
+   ],
+   "earL": [
+    569.33,
+    314.52
+   ],
+   "earR": [
+    697.65,
+    310.15
+   ],
+   "browL": [
+    598.33,
+    292.97
+   ],
+   "browR": [
+    666.34,
+    289.61
+   ],
+   "noseBase": [
+    637.64,
+    349.17
+   ],
+   "chin": [
+    639.87,
+    418.69
+   ]
+  }
+ },
+ {
+  "tag": "pitch 0, turn 0, lean 2.3",
+  "tick": 60,
+  "headPitchDown": -0.01,
+  "headYaw": 0.47,
+  "cigarMm": 153.2,
+  "cigarRootPx": [
+   650.1,
+   367.1
+  ],
+  "cigarTipPx": [
+   710.1,
+   374.5
+  ],
+  "cigarSlope2D": 7.09,
+  "cigarDown3D": 5.19,
+  "cigarLenPx": 60.5,
+  "eyeLeftOnPicturePx": [
+   604.8,
+   309.5
+  ],
+  "eyeRightOnPicturePx": [
+   665.3,
+   306.6
+  ],
+  "eyeLineSlope2D": -2.78,
+  "eyeGapPx": 60.6,
+  "added": -6.33,
+  "ask": {
+   "pitch": 0,
+   "yaw": 0,
+   "roll": 2.3
+  },
+  "marks": {
+   "crown": [
+    632.55,
+    235.75
+   ],
+   "earL": [
+    569.72,
+    314.84
+   ],
+   "earR": [
+    697.31,
+    310.69
+   ],
+   "browL": [
+    598.58,
+    289.82
+   ],
+   "browR": [
+    666.16,
+    286.46
+   ],
+   "noseBase": [
+    637.65,
+    344.84
+   ],
+   "chin": [
+    639.87,
+    415.35
+   ]
+  }
+ },
+ {
+  "tag": "pitch 8, turn 0, lean 2.3",
+  "tick": 60,
+  "headPitchDown": 7.99,
+  "headYaw": 0.48,
+  "cigarMm": 153.2,
+  "cigarRootPx": [
+   650.2,
+   379.5
+  ],
+  "cigarTipPx": [
+   710.6,
+   394
+  ],
+  "cigarSlope2D": 13.59,
+  "cigarDown3D": 10,
+  "cigarLenPx": 62.1,
+  "eyeLeftOnPicturePx": [
+   604.1,
+   320.1
+  ],
+  "eyeRightOnPicturePx": [
+   665.9,
+   317
+  ],
+  "eyeLineSlope2D": -2.82,
+  "eyeGapPx": 61.9,
+  "added": 1.67,
+  "ask": {
+   "pitch": 8,
+   "yaw": 0,
+   "roll": 2.3
+  },
+  "marks": {
+   "crown": [
+    632.3,
+    238.27
+   ],
+   "earL": [
+    568.15,
+    314.41
+   ],
+   "earR": [
+    698.69,
+    309.41
+   ],
+   "browL": [
+    597.59,
+    303.83
+   ],
+   "browR": [
+    666.85,
+    300.52
+   ],
+   "noseBase": [
+    637.63,
+    362.97
+   ],
+   "chin": [
+    639.87,
+    428.79
+   ]
+  }
+ },
+ {
+  "tag": "pitch 10, turn 0, lean 2.3",
+  "tick": 60,
+  "headPitchDown": 9.99,
+  "headYaw": 0.48,
+  "cigarMm": 153.2,
+  "cigarRootPx": [
+   650.3,
+   382.8
+  ],
+  "cigarTipPx": [
+   710.6,
+   399.1
+  ],
+  "cigarSlope2D": 15.13,
+  "cigarDown3D": 11.19,
+  "cigarLenPx": 62.5,
+  "eyeLeftOnPicturePx": [
+   603.9,
+   323.2
+  ],
+  "eyeRightOnPicturePx": [
+   666,
+   320.1
+  ],
+  "eyeLineSlope2D": -2.82,
+  "eyeGapPx": 62.2,
+  "added": 3.67,
+  "ask": {
+   "pitch": 10,
+   "yaw": 0,
+   "roll": 2.3
+  },
+  "marks": {
+   "crown": [
+    632.24,
+    239.59
+   ],
+   "earL": [
+    567.76,
+    314.66
+   ],
+   "earR": [
+    699.03,
+    309.45
+   ],
+   "browL": [
+    597.36,
+    307.91
+   ],
+   "browR": [
+    667,
+    304.62
+   ],
+   "noseBase": [
+    637.63,
+    367.83
+   ],
+   "chin": [
+    639.87,
+    432.15
+   ]
+  }
+ },
+ {
+  "tag": "pitch 6.33, turn 0, lean -2.3",
+  "tick": 60,
+  "headPitchDown": 6.32,
+  "headYaw": -0.33,
+  "cigarMm": 153.2,
+  "cigarRootPx": [
+   654.4,
+   377.8
+  ],
+  "cigarTipPx": [
+   713.5,
+   395.7
+  ],
+  "cigarSlope2D": 16.89,
+  "cigarDown3D": 12.67,
+  "cigarLenPx": 61.8,
+  "eyeLeftOnPicturePx": [
+   613.2,
+   315.1
+  ],
+  "eyeRightOnPicturePx": [
+   674.8,
+   317.1
+  ],
+  "eyeLineSlope2D": 1.87,
+  "eyeGapPx": 61.6,
+  "added": 0,
+  "ask": {
+   "pitch": 6.33,
+   "yaw": 0,
+   "roll": -2.3
+  },
+  "marks": {
+   "crown": [
+    647.65,
+    237.44
+   ],
+   "earL": [
+    577.63,
+    308.88
+   ],
+   "earR": [
+    707.5,
+    314.7
+   ],
+   "browL": [
+    608.27,
+    297.62
+   ],
+   "browR": [
+    677.24,
+    299.95
+   ],
+   "noseBase": [
+    643.36,
+    359.11
+   ],
+   "chin": [
+    640.13,
+    426.03
+   ]
+  }
+ },
+ {
+  "tag": "pitch 4, turn 0, lean -2.3",
+  "tick": 60,
+  "headPitchDown": 3.99,
+  "headYaw": -0.33,
+  "cigarMm": 153.2,
+  "cigarRootPx": [
+   654.3,
+   374.1
+  ],
+  "cigarTipPx": [
+   713.4,
+   390
+  ],
+  "cigarSlope2D": 15.04,
+  "cigarDown3D": 11.24,
+  "cigarLenPx": 61.1,
+  "eyeLeftOnPicturePx": [
+   613.4,
+   312
+  ],
+  "eyeRightOnPicturePx": [
+   674.6,
+   313.9
+  ],
+  "eyeLineSlope2D": 1.86,
+  "eyeGapPx": 61.3,
+  "added": -2.33,
+  "ask": {
+   "pitch": 4,
+   "yaw": 0,
+   "roll": -2.3
+  },
+  "marks": {
+   "crown": [
+    647.56,
+    236.53
+   ],
+   "earL": [
+    578.05,
+    308.98
+   ],
+   "earR": [
+    707.05,
+    314.91
+   ],
+   "browL": [
+    608.49,
+    293.42
+   ],
+   "browR": [
+    676.97,
+    295.66
+   ],
+   "noseBase": [
+    643.35,
+    353.73
+   ],
+   "chin": [
+    640.13,
+    422.11
+   ]
+  }
+ },
+ {
+  "tag": "pitch 2, turn 0, lean -2.3",
+  "tick": 60,
+  "headPitchDown": 1.99,
+  "headYaw": -0.33,
+  "cigarMm": 153.2,
+  "cigarRootPx": [
+   654.3,
+   371.1
+  ],
+  "cigarTipPx": [
+   713.3,
+   385.1
+  ],
+  "cigarSlope2D": 13.41,
+  "cigarDown3D": 10.01,
+  "cigarLenPx": 60.6,
+  "eyeLeftOnPicturePx": [
+   613.5,
+   309.4
+  ],
+  "eyeRightOnPicturePx": [
+   674.4,
+   311.4
+  ],
+  "eyeLineSlope2D": 1.84,
+  "eyeGapPx": 60.9,
+  "added": -4.33,
+  "ask": {
+   "pitch": 2,
+   "yaw": 0,
+   "roll": -2.3
+  },
+  "marks": {
+   "crown": [
+    647.48,
+    236.04
+   ],
+   "earL": [
+    578.41,
+    309.22
+   ],
+   "earR": [
+    706.67,
+    315.25
+   ],
+   "browL": [
+    608.68,
+    290.07
+   ],
+   "browR": [
+    676.74,
+    292.22
+   ],
+   "noseBase": [
+    643.33,
+    349.26
+   ],
+   "chin": [
+    640.13,
+    418.75
+   ]
+  }
+ },
+ {
+  "tag": "pitch 0, turn 0, lean -2.3",
+  "tick": 60,
+  "headPitchDown": -0.01,
+  "headYaw": -0.33,
+  "cigarMm": 153.2,
+  "cigarRootPx": [
+   654.3,
+   368.1
+  ],
+  "cigarTipPx": [
+   713.2,
+   380.3
+  ],
+  "cigarSlope2D": 11.74,
+  "cigarDown3D": 8.77,
+  "cigarLenPx": 60.2,
+  "eyeLeftOnPicturePx": [
+   613.7,
+   307.1
+  ],
+  "eyeRightOnPicturePx": [
+   674.2,
+   309
+  ],
+  "eyeLineSlope2D": 1.82,
+  "eyeGapPx": 60.6,
+  "added": -6.33,
+  "ask": {
+   "pitch": 0,
+   "yaw": 0,
+   "roll": -2.3
+  },
+  "marks": {
+   "crown": [
+    647.4,
+    235.81
+   ],
+   "earL": [
+    578.76,
+    309.61
+   ],
+   "earR": [
+    706.3,
+    315.71
+   ],
+   "browL": [
+    608.88,
+    286.96
+   ],
+   "browR": [
+    676.5,
+    289.03
+   ],
+   "noseBase": [
+    643.32,
+    344.93
+   ],
+   "chin": [
+    640.13,
+    415.4
+   ]
+  }
+ },
+ {
+  "tag": "pitch 8, turn 0, lean -2.3",
+  "tick": 60,
+  "headPitchDown": 7.99,
+  "headYaw": -0.33,
+  "cigarMm": 153.2,
+  "cigarRootPx": [
+   654.4,
+   380.5
+  ],
+  "cigarTipPx": [
+   713.5,
+   399.9
+  ],
+  "cigarSlope2D": 18.17,
+  "cigarDown3D": 13.68,
+  "cigarLenPx": 62.2,
+  "eyeLeftOnPicturePx": [
+   613.1,
+   317.6
+  ],
+  "eyeRightOnPicturePx": [
+   675,
+   319.6
+  ],
+  "eyeLineSlope2D": 1.88,
+  "eyeGapPx": 61.9,
+  "added": 1.67,
+  "ask": {
+   "pitch": 8,
+   "yaw": 0,
+   "roll": -2.3
+  },
+  "marks": {
+   "crown": [
+    647.71,
+    238.33
+   ],
+   "earL": [
+    577.33,
+    308.93
+   ],
+   "earR": [
+    707.81,
+    314.67
+   ],
+   "browL": [
+    608.12,
+    300.82
+   ],
+   "browR": [
+    677.42,
+    303.22
+   ],
+   "noseBase": [
+    643.37,
+    363.07
+   ],
+   "chin": [
+    640.13,
+    428.84
+   ]
+  }
+ },
+ {
+  "tag": "pitch 10, turn 0, lean -2.3",
+  "tick": 60,
+  "headPitchDown": 9.99,
+  "headYaw": -0.33,
+  "cigarMm": 153.2,
+  "cigarRootPx": [
+   654.4,
+   383.8
+  ],
+  "cigarTipPx": [
+   713.6,
+   405
+  ],
+  "cigarSlope2D": 19.67,
+  "cigarDown3D": 14.88,
+  "cigarLenPx": 62.8,
+  "eyeLeftOnPicturePx": [
+   613,
+   320.6
+  ],
+  "eyeRightOnPicturePx": [
+   675.2,
+   322.7
+  ],
+  "eyeLineSlope2D": 1.89,
+  "eyeGapPx": 62.2,
+  "added": 3.67,
+  "ask": {
+   "pitch": 10,
+   "yaw": 0,
+   "roll": -2.3
+  },
+  "marks": {
+   "crown": [
+    647.79,
+    239.65
+   ],
+   "earL": [
+    576.97,
+    309.13
+   ],
+   "earR": [
+    708.2,
+    314.76
+   ],
+   "browL": [
+    607.94,
+    304.87
+   ],
+   "browR": [
+    677.64,
+    307.35
+   ],
+   "noseBase": [
+    643.39,
+    367.92
+   ],
+   "chin": [
+    640.13,
+    432.2
+   ]
+  }
+ }
+]

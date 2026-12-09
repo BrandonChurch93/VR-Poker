@@ -1,0 +1,50 @@
+# marks43.py <V1 marks json> <tier:rows.json:picks.json> ...: the three marks of B5205 (a) on V1's copy and on each pose of each tier.
+# u = the picture's direction square to the eye line, up. h(q) = how far q lies above the eye line along u.
+# EAR  = mean over the two ears of h(ear top), over (h(crown) - h(chin)).  More = ears higher against the eyes = head further down.
+# NOSE = (h(nose base) - h(chin)) over (h(brow) - h(nose base)), brow = the middle of the two brows' middles.
+# EYE  = the eye line's slope in degrees (the eye at the picture's right lower when over 0).
+import json, sys, itertools
+import numpy as np
+def marks(P):
+    l, r = np.array(P['eyeL'], float), np.array(P['eyeR'], float); d = (r - l) / np.linalg.norm(r - l); u = np.array([d[1], -d[0]]); M = (l + r) / 2
+    h = lambda n: float((np.array(P[n], float) - M) @ u)
+    brow = (h('browL') + h('browR')) / 2; H = h('crown') - h('chin')
+    return {'EAR': (h('earL') + h('earR')) / 2 / H, 'earL': h('earL') / H, 'earR': h('earR') / H, 'NOSE': (h('noseBase') - h('chin')) / (brow - h('noseBase')), 'EYE': float(np.degrees(np.arctan2(r[1] - l[1], r[0] - l[0]))), 'H': H, 'gap': float(np.linalg.norm(r - l))}
+def spread(P, W, n=4000, seed=1):
+    rng = np.random.default_rng(seed); out = []
+    for _ in range(n):
+        Q = {k: [v[0] + rng.uniform(-W[k], W[k]), v[1] + rng.uniform(-W[k], W[k])] for k, v in P.items()}; m = marks(Q); out.append((m['EAR'], m['NOSE'], m['EYE']))
+    a = np.array(out); return a.min(0), a.max(0), a.std(0)
+V = json.load(open(sys.argv[1])); v = marks(V['px']); lo, hi, sd = spread(V['px'], V['width'])
+print('V1 (px of the copy; head height %.1f px, eye gap %.1f px): EAR %.4f (L %.4f, R %.4f), NOSE %.3f, EYE %.2f deg' % (v['H'], v['gap'], v['EAR'], v['earL'], v['earR'], v['NOSE'], v['EYE']))
+print('V1 with every read moved inside its width (+-%s px): EAR %.4f..%.4f (sd %.4f), NOSE %.3f..%.3f (sd %.3f), EYE %.2f..%.2f (sd %.2f)' % (sorted(set(V['width'].values())), lo[0], hi[0], sd[0], lo[1], hi[1], sd[1], lo[2], hi[2], sd[2]))
+WID = {'EAR': (lo[0], hi[0]), 'NOSE': (lo[1], hi[1]), 'EYE': (lo[2], hi[2])}
+for arg in sys.argv[2:]:
+    t, rf, pf = arg.split(':'); R = json.load(open(rf)); PK = json.load(open(pf))
+    rows = []
+    for r in R:
+        if 'marks' not in r or not r['marks'] or r['tag'].startswith('rest'): continue
+        P = dict(r['marks']); P['eyeL'] = r['eyeLeftOnPicturePx']; P['eyeR'] = r['eyeRightOnPicturePx']; m = marks(P); m.update(r['ask']); m['got'] = r['headPitchDown']; m['yawGot'] = r['headYaw']; m['cig'] = r.get('cigarSlope2D'); rows.append(m)
+    # the read's spread on this tier's own still (the widths of the picks, scaled to the grid's still)
+    r0 = [r for r in R if r['tag'].startswith('rest')][0]; k = 1280 / PK['w'] if r0['eyeGapPx'] < 100 else 1.0
+    P0 = dict(r0['marks']); P0['eyeL'] = r0['eyeLeftOnPicturePx']; P0['eyeR'] = r0['eyeRightOnPicturePx']; W0 = {n: PK['width'][n] * k for n in PK['width']}; W0['eyeL'] = W0['eyeR'] = 0.5
+    lo2, hi2, sd2 = spread(P0, W0); m0 = marks(P0)
+    print('\n%s as it stands (tick %d, pitch %.2f; head height %.1f px, eye gap %.1f px): EAR %.4f (L %.4f, R %.4f), NOSE %.3f, EYE %.2f; with the picks moved inside their widths: EAR %.4f..%.4f, NOSE %.3f..%.3f' % (t, r0['tick'], r0['headPitchDown'], m0['H'], m0['gap'], m0['EAR'], m0['earL'], m0['earR'], m0['NOSE'], m0['EYE'], lo2[0], hi2[0], lo2[1], hi2[1]))
+    print('%s | pitch | turn | lean | EAR | earL | earR | NOSE | EYE | cigar 2D | inside V1 widths (EAR NOSE EYE)' % t)
+    for m in sorted(rows, key=lambda m: (m['roll'], m['yaw'], -m['pitch'])):
+        ins = ''.join('Y' if WID[n][0] <= m[n] <= WID[n][1] else 'n' for n in ('EAR', 'NOSE', 'EYE'))
+        print('%s | %.2f | %g | %g | %.4f | %.4f | %.4f | %.3f | %.2f | %.2f | %s' % (t, m['pitch'], m['yaw'], m['roll'], m['EAR'], m['earL'], m['earR'], m['NOSE'], m['EYE'], m['cig'], ins))
+    # the marks against pitch at turn 0, lean 0: slope per degree, and the pitch at which each equals V1's
+    z = sorted([m for m in rows if m['yaw'] == 0 and m['roll'] == 0], key=lambda m: m['pitch']); x = np.array([m['pitch'] for m in z])
+    for n in ('EAR', 'NOSE'):
+        y = np.array([m[n] for m in z]); a, b = np.polyfit(x, y, 1); pv = (v[n] - b) / a; pl, ph = sorted(((WID[n][0] - b) / a, (WID[n][1] - b) / a)); own = (hi2[0] - lo2[0]) / abs(a) / 2 if n == 'EAR' else (hi2[1] - lo2[1]) / abs(a) / 2
+        print('%s %s against pitch (turn 0, lean 0): %+.5f per degree down; equals V1\'s %.4f at pitch %.1f (V1\'s width: %.1f..%.1f); my own picks\' width is worth +-%.1f deg; as it stands %.2f -> V1 reads %.1f deg %s' % (t, n, a, v[n], pv, pl, ph, own, r0['headPitchDown'], abs(pv - r0['headPitchDown']), 'further DOWN than mine' if pv > r0['headPitchDown'] else 'further UP than mine'))
+    # turn and lean on the eye line
+    base = [m for m in rows if m['yaw'] == 0 and m['roll'] == 0 and abs(m['pitch'] - r0['headPitchDown']) < 0.01][0]
+    for m in rows:
+        if abs(m['pitch'] - r0['headPitchDown']) < 0.01 and (m['yaw'] != 0) != (m['roll'] != 0): print('%s eye line: turn %g, lean %g -> %.2f (as it stands %.2f; V1 %.2f, width %.2f..%.2f); EAR %.4f, NOSE %.3f' % (t, m['yaw'], m['roll'], m['EYE'], base['EYE'], v['EYE'], WID['EYE'][0], WID['EYE'][1], m['EAR'], m['NOSE']))
+    # nearest pose: the largest of the three misses, each over half V1's width
+    def miss(m): return max(abs(m[n] - v[n]) / ((WID[n][1] - WID[n][0]) / 2) for n in ('EAR', 'NOSE', 'EYE'))
+    best = sorted(rows, key=miss)[:5]
+    for m in best: print('%s nearest: pitch %.2f, turn %g, lean %g: EAR %.4f, NOSE %.3f, EYE %.2f; worst miss %.2f widths' % (t, m['pitch'], m['yaw'], m['roll'], m['EAR'], m['NOSE'], m['EYE'], miss(m)))
+    print('%s as it stands: worst miss %.2f widths' % (t, miss(base)))
