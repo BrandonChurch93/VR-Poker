@@ -1,0 +1,40 @@
+{
+ "made": "Dec 8, 2026, 4:53 PM MT",
+ "agent": "hands_unit_twentyfive",
+ "commit": "6c9ecf3b0c3cd5a38e50dcfc9bf57f2f54e7187f",
+ "configSha256": "5d3473928b32af95116525ed96d1e713c7616e9e628f6900b533e00cb19400df",
+ "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "what": "live play, nothing held, no key pressed, the pointer never moved: one still from the eyes once the wrists stand still",
+ "tier": "film",
+ "preset": "hand.before-draw",
+ "format": "1360x765",
+ "handsHover": "as the page is",
+ "idle": {
+  "ticks": 61,
+  "tick": 4661,
+  "leftWrist": [
+   -0.14,
+   0.825,
+   0.52
+  ],
+  "rightWrist": [
+   0.1376148,
+   0.8698117,
+   0.3770796
+  ],
+  "leftHolds": null,
+  "rightHolds": null,
+  "watchUp": false
+ },
+ "pngSha256": "d5f302e3b0ca88bbe1f3a110864eeeac7177d9d6b075a47c8ed74a7de6918d1d",
+ "picture": "JPEG quality 90 of the still as drawn (the px were compared on the PNG)"
+}
