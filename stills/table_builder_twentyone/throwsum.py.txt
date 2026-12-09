@@ -1,0 +1,23 @@
+import re,sys
+L=open(sys.argv[1]).read().split('\n')
+rows=[];i=0
+while i<len(L):
+    if L[i].startswith('ROW') and i+2<len(L):
+        rows.append((L[i],L[i+1],L[i+2])); i+=3
+    else: i+=1
+print(len(rows),'printed lines of tests/table.throwman.test.ts differ, line 26d2d379 -> trial 952c31b1 (each: number on the line -> on the trial)')
+def g(s,p):
+    m=re.search(p,s); return float(m.group(1)) if m else None
+ps={'largest step mm':r'largest step ([\d.]+) mm','from where it sits mm':r'from where it sits by the hand at the most ([\d.]+) mm','away from a clear hand, ticks':r'away from a hand clear of him on (\d+) ticks','ticks in his head':r"middle in his head on (\d+) ticks",'at the end mm':r'at the end ([\d.]+) mm'}
+worse={k:0 for k in ps};better={k:0 for k in ps}
+for r,a,b in rows:
+    name=a.split(':')[1].strip() if ':' in a else a
+    out=[]
+    for k,p in ps.items():
+        x,y=g(a,p),g(b,p)
+        if x is None or y is None: continue
+        if y>x: worse[k]+=1
+        if y<x: better[k]+=1
+        if x!=y: out.append(f"{k} {x:g} -> {y:g}")
+    print(' |',r[4:70],'|',name[:64],'|','; '.join(out) if out else '(other numbers; see the side by side)')
+print('larger on the trial, lines:',worse);print('smaller on the trial, lines:',better)

@@ -1,0 +1,22 @@
+HEAD 952c31b14bedccdd3ddf5595eeb0e60ca61b1daf changes 0; tests/table.throwman.test.ts blob 6eafc86ecdc1d1bc85af15a43cb3bb886e5c0b5b
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/table.throwman.test.ts -t "world.men.Donnie.headDrawn, nothing said by hand"
+START 8:01:34 AM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > on the night's own tick, with his head as the world says it (world.men.Donnie.headDrawn, nothing said by hand): the fan carried through the middle of Donnie's head at 20 and 40 mm a tick and 0.35 m past goes round it: no step of the middle card over 50 mm or 2.5 times the hand's, and no card's middle in his head on any tick
+MEASURED a night of the page's own systems (hand.before-draw, seed 1987), the fan carried by a script of inputs through the middle of Donnie's head as the world says it:
+  20 mm a tick, 0.35 m past: his head said true; the fan in the hand true, 5 cards; 193 ticks; the middle card's largest step 41.8 mm (tick 121 of the script); a card's middle in his head on 0 ticks, the nearest 1.314 of the way from his head's middle to its skin
+  40 mm a tick, 0.35 m past: his head said true; the fan in the hand true, 5 cards; 167 ticks; the middle card's largest step 76.6 mm (tick 104 of the script); a card's middle in his head on 0 ticks, the nearest 1.310 of the way from his head's middle to its skin
+
+ ✓ |unit| tests/table.throwman.test.ts (37 tests | 36 skipped) 2741ms
+     ✓ on the night's own tick, with his head as the world says it (world.men.Donnie.headDrawn, nothing said by hand): the fan carried through the middle of Donnie's head at 20 and 40 mm a tick and 0.35 m past goes round it: no step of the middle card over 50 mm or 2.5 times the hand's, and no card's middle in his head on any tick  2739ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 36 skipped (37)
+   Start at  15:01:34
+   Duration  5.53s (transform 2.02s, setup 0ms, import 2.57s, tests 2.74s, environment 0ms)
+
+EXIT 0
+END 8:01:40 AM
+Headset: UNKNOWN

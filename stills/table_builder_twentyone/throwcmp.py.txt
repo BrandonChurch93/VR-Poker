@@ -1,0 +1,28 @@
+import sys,re
+def lines(f):
+    out={}; cur=None
+    for l in open(f):
+        l=l.rstrip('\n')
+        if l.startswith('stdout | tests/table.throwman'): cur=l[:160]; continue
+        if l.startswith('stdout |') or l.startswith(' ✓') or l.startswith(' ❯') or l.startswith(' ×'):
+            cur=None; continue
+        if cur and (l.startswith('  ') or l.startswith('MEASURED')): out.setdefault(cur,[]).append(l)
+    return out
+a=lines(sys.argv[1]); b=lines(sys.argv[2]); short=len(sys.argv)>3
+n=0; same=0
+num=lambda s: re.findall(r'(largest step|at the most|on) ([\d.]+) (mm|ticks)', s)
+for k in b:
+    la=a.get(k,[]); lb=b[k]
+    for i,l in enumerate(lb):
+        if i<len(la) and la[i]==l: same+=1
+        else:
+            n+=1
+            if short:
+                x=la[i] if i<len(la) else ''
+                print(' ', l.split(':')[0].strip()[:70], '|', k[60:100], '| LINE', ' '.join(v for _,v,_ in num(x)), '| TRIAL', ' '.join(v for _,v,_ in num(l)))
+            else:
+                print('ROW', k[60:150]); print('  LINE :', (la[i] if i<len(la) else 'none')); print('  TRIAL:', l)
+print('same lines', same, 'differing', n)
+for f in sys.argv[1:3]:
+    for l in open(f):
+        if 'AssertionError' in l or l.startswith('      Tests ') or 'Tests  ' in l: print(f.split('/')[-1], l.strip()[:300])

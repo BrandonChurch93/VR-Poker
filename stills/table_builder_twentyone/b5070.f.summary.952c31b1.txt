@@ -1,0 +1,43 @@
+COMMAND python3 /home/user/probes/throwsum.py /home/user/prints/b5070.f.sidebyside.952c31b1.txt
+(the side by side: python3 /home/user/probes/throwcmp.py /home/user/prints/b4973.d.group.line.26d2d379.txt /home/user/prints/b5070.throwman.t3.txt)
+MEASURED by the second builder, NOT CHECKED. Headset: UNKNOWN.
+37 printed lines of tests/table.throwman.test.ts differ, line 26d2d379 -> trial 952c31b1 (each: number on the line -> on the trial)
+ | drawn head (B2948, B2950 (2)) > the fan put out of a man stays one | to the middle of his drawn head, upright | (other numbers; see the side by side)
+ | drawn head (B2948, B2950 (2)) > the fan carried through the middle | upright, 20 mm a tick, 0.35 m past | largest step mm 43.4 -> 40; from where it sits mm 267.5 -> 266.8; away from a clear hand, ticks 6 -> 7
+ | drawn head (B2948, B2950 (2)) > the fan carried through the middle | leaning, 20 mm a tick, 0.35 m past | largest step mm 43.6 -> 40; from where it sits mm 233.5 -> 236.2; away from a clear hand, ticks 4 -> 5
+ | drawn head (B2948, B2950 (2)) > the fan carried through the middle | upright, 40 mm a tick, 0.35 m past | largest step mm 86 -> 77.6; from where it sits mm 379.7 -> 385.4
+ | drawn head (B2948, B2950 (2)) > the fan carried through the middle | leaning, 40 mm a tick, 0.35 m past | largest step mm 88.6 -> 79.1; from where it sits mm 235.3 -> 236.7
+ | drawn head (B2948, B2950 (2)) > the fan carried through the middle | upright, 80 mm a tick, 0.35 m past | largest step mm 170.6 -> 148.1; from where it sits mm 215.6 -> 216.3
+ | drawn head (B2948, B2950 (2)) > the fan carried through the middle | leaning, 80 mm a tick, 0.35 m past | largest step mm 177.8 -> 158.2; from where it sits mm 319 -> 329.6; away from a clear hand, ticks 3 -> 4
+ | drawn head (B2948, B2950 (2)) > the fan carried through the middle | upright, 160 mm a tick, 0.35 m past | largest step mm 277.7 -> 276.7; from where it sits mm 336.9 -> 338.8
+ | drawn head (B2948, B2950 (2)) > the fan carried through the middle | leaning, 160 mm a tick, 0.35 m past | largest step mm 283.8 -> 284.7; from where it sits mm 321.8 -> 323.9
+ | drawn head (B2948, B2950 (2)) > the fan carried through the middle | upright, 20 mm a tick, 1.00 m past | largest step mm 43.4 -> 40; from where it sits mm 232.3 -> 233; away from a clear hand, ticks 3 -> 4
+ | drawn head (B2948, B2950 (2)) > the fan carried through the middle | leaning, 20 mm a tick, 1.00 m past | largest step mm 43.6 -> 40; from where it sits mm 233.3 -> 236.1; away from a clear hand, ticks 4 -> 5
+ | drawn head (B2948, B2950 (2)) > the fan carried through the middle | upright, 40 mm a tick, 1.00 m past | largest step mm 87.9 -> 78.8; from where it sits mm 200.1 -> 201.4
+ | drawn head (B2948, B2950 (2)) > the fan carried through the middle | leaning, 40 mm a tick, 1.00 m past | largest step mm 86.7 -> 77.9; from where it sits mm 373.6 -> 382.5; away from a clear hand, ticks 7 -> 8
+ | drawn head (B2948, B2950 (2)) > the fan carried through the middle | upright, 80 mm a tick, 1.00 m past | largest step mm 177.4 -> 155.2; from where it sits mm 378.5 -> 379.5
+ | drawn head (B2948, B2950 (2)) > the fan carried through the middle | leaning, 80 mm a tick, 1.00 m past | largest step mm 169.8 -> 151.7; from where it sits mm 306.1 -> 314.8
+ | drawn head (B2948, B2950 (2)) > the fan carried through the middle | upright, 160 mm a tick, 1.00 m past | largest step mm 277.7 -> 278.2; from where it sits mm 257.1 -> 256.3
+ | drawn head (B2948, B2950 (2)) > the fan carried through the middle | leaning, 160 mm a tick, 1.00 m past | largest step mm 292.1 -> 286.5; from where it sits mm 244.2 -> 244.9
+ | drawn head (B2948, B2950 (2)) > the fan lowered through his should | leaning, through his seat's axis at 1.1 m, 80 mm a tick | largest step mm 177.5 -> 154.7; from where it sits mm 108.1 -> 112.1
+ | drawn head (B2948, B2950 (2)) > the fan lowered through his should | leaning, through his seat's axis at 1.0 m, 160 mm a tick | largest step mm 352.2 -> 354.7; from where it sits mm 317.7 -> 316.8
+ | drawn head (B2948, B2950 (2)) > on the night's own tick, with his  | 20 mm a tick, 0.35 m past | largest step mm 49.6 -> 39.9
+ | drawn head (B2948, B2950 (2)) > on the night's own tick, with his  | 40 mm a tick, 0.35 m past | largest step mm 96.7 -> 78.7
+ | drawn head (B2948, B2950 (2)) > on the night's own tick, with his  | 20 mm a tick, 0.35 m past | largest step mm 67.6 -> 41.8
+ | drawn head (B2948, B2950 (2)) > on the night's own tick, with his  | 40 mm a tick, 0.35 m past | largest step mm 99.4 -> 76.6
+ | drawn head (B2948, B2950 (2)) > a print, no bar: the same carry in | Vince, 80 mm a tick, 0.35 m past | largest step mm 138 -> 138.1
+ | drawn head (B2948, B2950 (2)) > a print, no bar: the same carry in | Vince, 160 mm a tick, 0.35 m past | largest step mm 261.8 -> 256.3
+ | drawn head (B2948, B2950 (2)) > a print, no bar: the same carry in | Donnie, 20 mm a tick, 0.35 m past | largest step mm 67.6 -> 41.8
+ | drawn head (B2948, B2950 (2)) > a print, no bar: the same carry in | Donnie, 40 mm a tick, 0.35 m past | largest step mm 99.4 -> 76.6
+ | drawn head (B2948, B2950 (2)) > a print, no bar: the same carry in | Donnie, 80 mm a tick, 0.35 m past | largest step mm 102.6 -> 91.4
+ | drawn head (B2948, B2950 (2)) > a print, no bar: the same carry in | Donnie, 160 mm a tick, 0.35 m past | (other numbers; see the side by side)
+ | drawn head (B2948, B2950 (2)) > on the night's own tick: the scrip | through his seat's axis at 1.000 m, the script's hand 3 ticks pa | largest step mm 119.3 -> 57.4
+ | drawn head (B2948, B2950 (2)) > on the night's own tick: the scrip | through his seat's axis at 1.000 m, the script's hand 3 ticks pa | largest step mm 50.2 -> 50
+ | drawn head (B2948, B2950 (2)) > on the night's own tick: the scrip | through his seat's axis at 1.000 m, the script's hand 8 ticks pa | largest step mm 119.4 -> 51.8
+ | drawn head (B2948, B2950 (2)) > on the night's own tick: the scrip | through his seat's axis at 1.000 m, the script's hand 8 ticks pa | largest step mm 119.3 -> 49.3
+ | drawn head (B2948, B2950 (2)) > on the night's own tick: the scrip | through his seat's axis at 1.346 m, the script's hand 3 ticks pa | largest step mm 108 -> 58.2
+ | drawn head (B2948, B2950 (2)) > on the night's own tick: the scrip | through his seat's axis at 1.346 m, the script's hand 3 ticks pa | largest step mm 107.8 -> 40.1
+ | drawn head (B2948, B2950 (2)) > on the night's own tick: the scrip | through his seat's axis at 1.346 m, the script's hand 8 ticks pa | largest step mm 368.5 -> 65.5
+ | drawn head (B2948, B2950 (2)) > on the night's own tick: the scrip | through his seat's axis at 1.346 m, the script's hand 8 ticks pa | largest step mm 823.3 -> 807
+larger on the trial, lines: {'largest step mm': 4, 'from where it sits mm': 15, 'away from a clear hand, ticks': 6, 'ticks in his head': 0, 'at the end mm': 0}
+smaller on the trial, lines: {'largest step mm': 31, 'from where it sits mm': 3, 'away from a clear hand, ticks': 0, 'ticks in his head': 0, 'at the end mm': 0}
