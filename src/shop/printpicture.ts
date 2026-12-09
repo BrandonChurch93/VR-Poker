@@ -25,9 +25,11 @@ export const PRINT_PICTURE = {
   lensAt: [0, 0.01411, 0.02695] as Vec3,
   /** The latest a print's row may first be met by a drawn sample, in ticks after the snap's tick, in a capture (bar P2). */
   captureLateTicks: 2,
+  /** A print's thing is first in the room this many ticks after the snap's tick (MEASURED 12:35 PM MT, Dec 9; the row of 8 shots holds it). */
+  thingLateTicks: 2,
 } as const;
 
-/** The thing of a print's row in the room, or null: the row's own id is the thing's `data.made`. */
+/** The thing of a print's row in the room, or null: from the newest back, out of the world alone (the lead's B5282 (2)). */
 export const thingOfPrint = (_world: Readonly<World>, _row: Readonly<ShopPrint>): Thing | null => null;
 
 /** How far the picture has come up at a tick, 0 (the plain face) to 1 (the picture), by the row's own two ticks (bar P6). */
