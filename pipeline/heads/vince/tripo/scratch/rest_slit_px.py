@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """rest_slit_px.py <out json> <work of pair n> <work of the trial, or -> [--tier film] [--size 1280x720] [--views seat1,seat6,cam]
-                   [--cam fromX,fromY,fromZ,aimX,aimY,aimZ,fov] [--middle x,y,z] [--world 16 numbers]
+                   [--cam fromX,fromY,fromZ,aimX,aimY,aimZ,fov] [--middle x,y,z] [--world 16 numbers] [--paints P,Q]
 
 The reader of rest_lips_close.bars.txt A3 (L1: the inside alone, a part of the mouth or nothing, between the lips at
 rest). It reads <work>/paintP/vince_<tier>_<view>_rest.png (lip_crest_paint.py's paint) and
@@ -23,7 +23,8 @@ rest). It reads <work>/paintP/vince_<tier>_<view>_rest.png (lip_crest_paint.py's
   difference).
   THE LAYING: the blue's own px on P inside and outside the box (if blue stands on own px within three boxes' reach
   and none of it inside the box, the laying is wrong and nothing is read), and, with --world, the two eyeballs' middles
-  laid by the same camera: a still whose px there are the flat grey is not laid as the tool thinks."""
+  laid by the same camera: a still whose px there are the flat grey is not laid as the tool thinks.
+  --paints P reads paint P alone (stills another builder drew with lip_crest_paint.py alone): SHARE is then not read."""
 import sys, os, json, math, numpy as np
 from PIL import Image
 from scipy.ndimage import label
@@ -35,7 +36,7 @@ def flag(n, d=None):
     if '--' + n in a: i = a.index('--' + n); v = a[i + 1]; del a[i:i + 2]; return v
     return d
 TIER = flag('tier', 'film'); W, H = (int(v) for v in flag('size', '1280x720').split('x')); VIEWS = flag('views', 'seat1,seat6,cam').split(',')
-CAM = flag('cam'); MID = [float(v) for v in flag('middle', '-0.736934,1.219256,0.126761').split(',')]; WORLD = flag('world')
+PAINTS = flag('paints', 'P,Q').split(','); CAM = flag('cam'); MID = [float(v) for v in flag('middle', '-0.736934,1.219256,0.126761').split(',')]; WORLD = flag('world')
 outp, workN, workT = a[:3]
 zoom = lambda t: 2 * math.degrees(math.atan(math.tan(math.radians(SEAT_FOV) / 2) / t))
 CAMS = {'seat1': (SEAT_EYE, MOUTH, zoom(1)), 'seat6': (SEAT_EYE, MOUTH, zoom(6))}
@@ -87,7 +88,7 @@ def one(work, view):
     x0, x1 = math.floor(cx - HALF_W_MM / mm), math.ceil(cx + HALF_W_MM / mm) + 1; y0, y1 = math.floor(cy - HALF_H_MM / mm), math.ceil(cy + HALF_H_MM / mm) + 1
     rec = {'camera': {'from': list(cam[0]), 'aim': list(cam[1]), 'fovDegrees': round(cam[2], 4)}, 'lipsMiddlePx': [round(cx, 2), round(cy, 2)], 'mmAPxAtTheLips': round(mm, 4), 'pxThatHold3mm': N, 'boxPx': [x0, y0, x1 - 1, y1 - 1]}
     stills = {}
-    for paint in ('P', 'Q'):
+    for paint in PAINTS:
         F, p = read(work, paint, view); stills[paint] = F; O, grey, npx = own(F); G = (abs(F - np.array(grey)) <= GREY_WITHIN).all(2)
         box = np.zeros(F.shape[:2], bool); box[y0:y1, x0:x1] = True; parts, tint = colours(F); op = np.logical_or.reduce(list(parts.values())); inb = O & box
         r = {'still': os.path.basename(p), 'flatGrey': grey, 'pxOfTheSkinsLargestPiece': npx, 'ownPxInTheBox': int(inb.sum()), 'greyOwnPxInTheBox': int((inb & G).sum())}
@@ -125,7 +126,7 @@ for view in VIEWS:
     n, sn, bx = one(workN, view); row = {'pairN': n}
     if workT != '-':
         t, st, _ = one(workT, view); row['trial'] = t; x0, y0, x1, y1 = bx; row['pxThatDiffer pairN against trial'] = {}
-        for paint in ('P', 'Q'):
+        for paint in PAINTS:
             d = abs(sn[paint] - st[paint]).max(2); m = d > 0; b = np.zeros(m.shape, bool); b[y0:y1, x0:x1] = True
             row['pxThatDiffer pairN against trial'][paint] = {'wholeStill': {**said(m, 0, 0), 'greatestChannelDifference': int(d.max())}, 'inTheBox': {**said(m & b, 0, 0), 'greatestChannelDifference': int(d[b].max())}}
     out['views'][view] = row
@@ -133,9 +134,11 @@ json.dump(out, open(outp, 'w'), indent=1)
 for view, row in out['views'].items():
     for who in ('pairN', 'trial'):
         if who not in row: continue
-        r = row[who]; P, Q = r['P'], r['Q']
-        print('%s %s %sx%s %s: box %s, %.3f mm a px, N %d | P grey %s STRICT parts %d col %d px %s, +blue %d col, blue alone %d col %d px; laying: %s | Q grey %s STRICT parts %d col %d px, SHARE %d px %d col greatest %d sum %d %s | eyes %s' % (
-            TIER, view, W, H, who, r['boxPx'], r['mmAPxAtTheLips'], r['pxThatHold3mm'], P['flatGrey'], P['STRICT partsAlone']['columns'], P['STRICT partsAlone']['px'], P['STRICT partsAlone']['byColour'], P['STRICT partsAndBlue']['columns'],
-            P['STRICT blueAlone']['columns'], P['STRICT blueAlone']['px'], P['laying byTheBlue']['reads'], Q['flatGrey'], Q['STRICT partsAlone']['columns'], Q['STRICT partsAlone']['px'], Q['SHARE']['px'], Q['SHARE']['columns'],
-            Q['SHARE']['greatestChannelDifference'], Q['SHARE']['sumOfGreatestChannelDifferences'], Q['SHARE']['byWay'], {k: (v['px'], v['offTheGrey']) for k, v in Q.get('laying byTheEyes', {}).items()}))
+        r = row[who]; head = '%s %s %sx%s %s: box %s, %.3f mm a px, N %d' % (TIER, view, W, H, who, r['boxPx'], r['mmAPxAtTheLips'], r['pxThatHold3mm'])
+        if 'P' in r:
+            P = r['P']; print(head, '| P grey %s own px in box %d STRICT parts %d col %d px %s, +blue %d col, blue alone %d col %d px; no test: parts %d px; laying: %s' % (P['flatGrey'], P['ownPxInTheBox'], P['STRICT partsAlone']['columns'], P['STRICT partsAlone']['px'], P['STRICT partsAlone']['byColour'],
+                  P['STRICT partsAndBlue']['columns'], P['STRICT blueAlone']['columns'], P['STRICT blueAlone']['px'], P['noBar partsColourOnOwnPxInTheBoxWithoutTheAboveAndBelowTest']['px'], P['laying byTheBlue']['reads']), '| eyes %s' % {k: (v['px'], v['offTheGrey']) for k, v in P.get('laying byTheEyes', {}).items()})
+        if 'Q' in r:
+            Q = r['Q']; print(head, '| Q grey %s own px in box %d STRICT parts %d col %d px, SHARE %d px %d col greatest %d sum %d %s; no test: off the grey %d px' % (Q['flatGrey'], Q['ownPxInTheBox'], Q['STRICT partsAlone']['columns'], Q['STRICT partsAlone']['px'], Q['SHARE']['px'], Q['SHARE']['columns'],
+                  Q['SHARE']['greatestChannelDifference'], Q['SHARE']['sumOfGreatestChannelDifferences'], Q['SHARE']['byWay'], Q['noBar ownPxInTheBoxOffTheGreyWithoutTheAboveAndBelowTest']['px']), '| eyes %s' % {k: (v['px'], v['offTheGrey']) for k, v in Q.get('laying byTheEyes', {}).items()})
     if 'pxThatDiffer pairN against trial' in row: print('%s %s px that differ, pair n against the trial:' % (TIER, view), json.dumps(row['pxThatDiffer pairN against trial']))
