@@ -213,8 +213,21 @@ folder's own readings on the standing pair.
   rows red by value that pass on the standing pair; 70 rows of
   the folder that pass on the standing pair hold no reading of
   r1 and stay UNREAD by name. The fit carries 16 rows of the
-  head draw's part 5 with it, one at rest x 30.11 mm. A sheet by
-  lot comes before any word on it.
+  head draw's part 5 with it, one at rest x 30.11 mm.
+  SHEET m414 (r1 against the standing rough, one null row), both
+  readers by my key (sheet_m414_*; their words STATED by them):
+  from the seat at 70, 1 to 1, neither sees a difference. At
+  26.3 both name r1's lip nearer the copy (the dark strip under
+  the lip: y1 counts 72 px on r1, 221 on the standing head at
+  the laugh's peak) and both read r1's upper teeth row shorter
+  than the copy's (y1 0.098 W, copy 0.114; w2 0.084 W, copy
+  0.107; the standing head 0.124 and 0.116); w2: nearer in both
+  in no row. ON r1 ALONE, y1, at the laugh's peak and midway:
+  the lip kinks toward the picture-right corner, a lobe with a
+  dark wedge under it (the cell's x 193 to 209, y 77 to 92);
+  seen by me in an 8 x cut. w2 at the laugh's peak: 5 steps on
+  the opening's upper edge on r1 (12 px the greatest), 2 on the
+  standing head. r1 is NOT placed; no word lands it.
 - B2686 (3) at the laugh's peak (mix laughPeak), red by value,
   gl and ss alike: film 24 px of skin inside the opening in four
   groups, 7 px at 871,529 to 877,531 and 5 at 869,549 to 872,553

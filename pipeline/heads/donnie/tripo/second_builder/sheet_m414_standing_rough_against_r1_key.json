@@ -1,0 +1,185 @@
+{
+ "sheet": "donnie_rough_mouth_laughs_peak_hold_and_midway_setCamera_26.3_and_70_from_the_seat_two_files_by_an_even_lot.png",
+ "sheetSha256": "61ba1b43b15d01ca569ec23bb056af154d817e58562787fae3e5e0b755eb0a78",
+ "theLotWasDrawnTimes": 2,
+ "tallyOfTheRowsThatAreNotNullKindByPlace": {
+  "r1": {
+   "place 1": 3,
+   "place 2": 4
+  },
+  "standing": {
+   "place 2": 3,
+   "place 1": 4
+  }
+ },
+ "rows": [
+  {
+   "row": 1,
+   "says": "rough, the laugh's peak, setCamera 26.3, the camera at the seat, close, 1 to 1",
+   "null": false,
+   "cellsFromLeftToRightAfterTheLeftPicture": [
+    {
+     "cell": 1,
+     "kind": "r1",
+     "still": "r1F.rough.laugh.png",
+     "stillSha256": "549aeeac2424739cdc37c077e957ca88e704c953242f7db4d66ebf300c4fc679",
+     "headSha256": "1e228f821a41bab230cf400e27f6af5393ca129d18e94b81fd9bc7283ddc79cb"
+    },
+    {
+     "cell": 2,
+     "kind": "standing",
+     "still": "w7F.rough.laugh.png",
+     "stillSha256": "3f468b65a60f2ab063cf5c5b280da92dd5d496b1df5a525e5a714f4ee69793ed",
+     "headSha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a"
+    }
+   ]
+  },
+  {
+   "row": 2,
+   "says": "rough, the carried hold, setCamera 26.3, the camera at the seat, close, 1 to 1",
+   "null": false,
+   "cellsFromLeftToRightAfterTheLeftPicture": [
+    {
+     "cell": 1,
+     "kind": "standing",
+     "still": "k60F.rough.hold.png",
+     "stillSha256": "b5e7bf293c52eb0d393c25ce2a4ad94325dd4acaa600a17365af7b874381144e",
+     "headSha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a"
+    },
+    {
+     "cell": 2,
+     "kind": "r1",
+     "still": "r1F.rough.hold.png",
+     "stillSha256": "da58306fbc0f124e1358bfb023d3ae0cd5bcb135f66d8667df9e3a6036e350fc",
+     "headSha256": "1e228f821a41bab230cf400e27f6af5393ca129d18e94b81fd9bc7283ddc79cb"
+    }
+   ]
+  },
+  {
+   "row": 3,
+   "says": "rough, midway between the carried hold and the laugh's peak, setCamera 26.3, the camera at the seat, close, 1 to 1",
+   "null": false,
+   "cellsFromLeftToRightAfterTheLeftPicture": [
+    {
+     "cell": 1,
+     "kind": "r1",
+     "still": "r1F.rough.mid.png",
+     "stillSha256": "d77d558d4cfc961d5a8249e1ee71f959f44f9b29732f4e2cef189c5e924c7919",
+     "headSha256": "1e228f821a41bab230cf400e27f6af5393ca129d18e94b81fd9bc7283ddc79cb"
+    },
+    {
+     "cell": 2,
+     "kind": "standing",
+     "still": "w7F.rough.mid.png",
+     "stillSha256": "869defe790ac3b39c7816d4248b04f9c2cbb44756a6336dc14016c8ddbb9d391",
+     "headSha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a"
+    }
+   ]
+  },
+  {
+   "row": 4,
+   "says": "rough, the laugh's peak, setCamera 70, the camera at the seat, 1 to 1",
+   "null": false,
+   "cellsFromLeftToRightAfterTheLeftPicture": [
+    {
+     "cell": 1,
+     "kind": "r1",
+     "still": "r1F.rough.laugh.70.png",
+     "stillSha256": "078b62dda7a8e06e53b393f912230cff5e0237906ce42ee3f5822106dce4c2f1",
+     "headSha256": "1e228f821a41bab230cf400e27f6af5393ca129d18e94b81fd9bc7283ddc79cb"
+    },
+    {
+     "cell": 2,
+     "kind": "standing",
+     "still": "w7F.rough.laugh.70.png",
+     "stillSha256": "19bfe16182eee48a23ce375943a70c6c00cf407100257e57092c427b6563daca",
+     "headSha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a"
+    }
+   ]
+  },
+  {
+   "row": 5,
+   "says": "rough, the laugh's peak, setCamera 70, the camera at the seat, every px drawn 3 by 3",
+   "null": false,
+   "cellsFromLeftToRightAfterTheLeftPicture": [
+    {
+     "cell": 1,
+     "kind": "standing",
+     "still": "w7F.rough.laugh.70.png",
+     "stillSha256": "19bfe16182eee48a23ce375943a70c6c00cf407100257e57092c427b6563daca",
+     "headSha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a"
+    },
+    {
+     "cell": 2,
+     "kind": "r1",
+     "still": "r1F.rough.laugh.70.png",
+     "stillSha256": "078b62dda7a8e06e53b393f912230cff5e0237906ce42ee3f5822106dce4c2f1",
+     "headSha256": "1e228f821a41bab230cf400e27f6af5393ca129d18e94b81fd9bc7283ddc79cb"
+    }
+   ]
+  },
+  {
+   "row": 6,
+   "says": "rough, the laugh's peak, setCamera 26.3, the camera at the seat, close, 1 to 1",
+   "null": true,
+   "cellsFromLeftToRightAfterTheLeftPicture": [
+    {
+     "cell": 1,
+     "kind": "standing",
+     "still": "w7F.rough.laugh.png",
+     "stillSha256": "3f468b65a60f2ab063cf5c5b280da92dd5d496b1df5a525e5a714f4ee69793ed",
+     "headSha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a"
+    },
+    {
+     "cell": 2,
+     "kind": "standingAgain",
+     "still": "w7F.rough.laugh.png",
+     "stillSha256": "3f468b65a60f2ab063cf5c5b280da92dd5d496b1df5a525e5a714f4ee69793ed",
+     "headSha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a"
+    }
+   ]
+  },
+  {
+   "row": 7,
+   "says": "rough, the carried hold, setCamera 70, the camera at the seat, 1 to 1",
+   "null": false,
+   "cellsFromLeftToRightAfterTheLeftPicture": [
+    {
+     "cell": 1,
+     "kind": "standing",
+     "still": "k60F.rough.hold.70.png",
+     "stillSha256": "4b74d883d0d8446c4785d3591709fefecdf69a221c03cb92729bec055906721b",
+     "headSha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a"
+    },
+    {
+     "cell": 2,
+     "kind": "r1",
+     "still": "r1F.rough.hold.70.png",
+     "stillSha256": "036ac01ee86752ee3961b56c406a4998d21240282abfc0ffbb999c3a264eca70",
+     "headSha256": "1e228f821a41bab230cf400e27f6af5393ca129d18e94b81fd9bc7283ddc79cb"
+    }
+   ]
+  },
+  {
+   "row": 8,
+   "says": "rough, the carried hold, setCamera 70, the camera at the seat, every px drawn 3 by 3",
+   "null": false,
+   "cellsFromLeftToRightAfterTheLeftPicture": [
+    {
+     "cell": 1,
+     "kind": "standing",
+     "still": "k60F.rough.hold.70.png",
+     "stillSha256": "4b74d883d0d8446c4785d3591709fefecdf69a221c03cb92729bec055906721b",
+     "headSha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a"
+    },
+    {
+     "cell": 2,
+     "kind": "r1",
+     "still": "r1F.rough.hold.70.png",
+     "stillSha256": "036ac01ee86752ee3961b56c406a4998d21240282abfc0ffbb999c3a264eca70",
+     "headSha256": "1e228f821a41bab230cf400e27f6af5393ca129d18e94b81fd9bc7283ddc79cb"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,217 @@
+{
+ "says": "Sheet m414 (the standing rough against r1, by an even lot, one null row; B4934, B5032 (1)): what the two blind readers wrote, read by my key. Their words and numbers are STATED by them (each by his own rule); the hashes are MEASURED. Each pair below is r1, standing (put in that order by me from the key). No verdict here; r1 is not placed.",
+ "sheetSha256": "61ba1b43b15d01ca569ec23bb056af154d817e58562787fae3e5e0b755eb0a78",
+ "keyByMe": {
+  "row 1: rough, the laugh's peak, setCamera 26.3, the camera at the seat, close, 1 to 1": "r1, standing",
+  "row 2: rough, the carried hold, setCamera 26.3, the camera at the seat, close, 1 to 1": "standing, r1",
+  "row 3: rough, midway between the carried hold and the laugh's peak, setCamera 26.3, the camera at the seat, close, 1 to 1": "r1, standing",
+  "row 4: rough, the laugh's peak, setCamera 70, the camera at the seat, 1 to 1": "r1, standing",
+  "row 5: rough, the laugh's peak, setCamera 70, the camera at the seat, every px drawn 3 by 3": "standing, r1",
+  "row 6: rough, the laugh's peak, setCamera 26.3, the camera at the seat, close, 1 to 1": "NULL: standing, standingAgain",
+  "row 7: rough, the carried hold, setCamera 70, the camera at the seat, 1 to 1": "standing, r1",
+  "row 8: rough, the carried hold, setCamera 70, the camera at the seat, every px drawn 3 by 3": "standing, r1"
+ },
+ "answers": {
+  "y1": {
+   "bytes": 91564,
+   "sha256": "4565434167b92b35ee0a92f145ad891890c41a594b95923fdfbe5a88ad15948a"
+  },
+  "w2": {
+   "bytes": 67891,
+   "sha256": "e4fac0ef2dd906eac3fafab64d1ba098397352a432530489a8c04923b1d84f25"
+  }
+ },
+ "y1Stated": {
+  "nullRow6": "cell 1 and cell 2 are the same px for px (0 px differ); NO DIFFERENCE SEEN",
+  "differSeenAtTheSheetsOwnPx": {
+   "row 1": "YES",
+   "row 2": "YES, faint",
+   "row 3": "YES",
+   "row 4": "NO DIFFERENCE SEEN",
+   "row 5": "YES",
+   "row 7": "NO DIFFERENCE SEEN",
+   "row 8": "YES, faint"
+  },
+  "nearerTheCopyInUpperLipAndUpperTeethByMyKey": {
+   "row 1": "r1",
+   "row 2": "CANNOT TELL at this size; at 7 x 7 the lip of r1's cell, the teeth height of the standing's: NEITHER as a whole",
+   "row 3": "r1",
+   "row 4": "CANNOT TELL; from the enlarged cut r1",
+   "row 5": "r1",
+   "row 7": "CANNOT TELL; from the enlarged cut r1, by a hair and unsure",
+   "row 8": "r1, unsure"
+  },
+  "darkPxBetweenTheLipsLowerEdgeAndTheTopsOfTheUpperTeeth_r1_standing": {
+   "row 1": [
+    72,
+    221
+   ],
+   "row 2": [
+    44,
+    47
+   ],
+   "row 3": [
+    67,
+    102
+   ],
+   "row 4": [
+    5,
+    16
+   ],
+   "row 5": [
+    45,
+    144
+   ],
+   "row 7": [
+    0,
+    0
+   ],
+   "row 8": [
+    0,
+    0
+   ],
+   "copy": 0
+  },
+  "heightOfTheUpperTeethRowAtTheMiddleOverW_r1_standing": {
+   "row 1": [
+    0.098,
+    0.124
+   ],
+   "row 2": [
+    0.098,
+    0.112
+   ],
+   "row 3": [
+    0.095,
+    0.122
+   ],
+   "row 4": [
+    0.102,
+    0.122
+   ],
+   "row 5": [
+    0.102,
+    0.122
+   ],
+   "row 7": [
+    0.106,
+    0.104
+   ],
+   "row 8": [
+    0.106,
+    0.104
+   ],
+   "copy": 0.114
+  },
+  "stepsOf2PxOrMoreOnTheOpeningsUpperOutline_r1_standing": {
+   "row 1": [
+    3,
+    2
+   ],
+   "row 2": [
+    1,
+    2
+   ],
+   "row 3": [
+    4,
+    4
+   ],
+   "row 4": [
+    0,
+    1
+   ],
+   "row 5": [
+    0,
+    1
+   ],
+   "row 7": [
+    0,
+    0
+   ],
+   "row 8": [
+    0,
+    0
+   ]
+  },
+  "onR1sCellAlone": "rows 1 and 3: toward the right corner the lip kinks: a lobe hangs down at about x 193-209, y 77-91 with a dark wedge under it at about x 194-208, y 84-91 (row 3: a hard corner at about x 205, y 82, wedge x 190-208, y 87-92); the lip's upper edge makes a hard corner at about x 206, y 77 (row 1)",
+  "onTheStandingsCellAlone": "rows 1 and 3 (and both cells of the null row): a dark red strip between the upper lip and the tops of the upper teeth; row 2: a reddish speck on the lip's lower edge at about x 178, y 89; row 5: a dark line of blocks between lip and teeth at the right, x 165-188 (in r1's cell a shorter one, x 177-188)",
+  "alikeInBothCells": "the right-hand upper teeth parted by dark lines of the full tooth height; the teeth's lower edge jagged with two pointed tips; pale stair-stepped specks at the left corner; hard stairs on the lower lip's upper edge; row 2: a thin dark line (3 px at most) between the lip and the right-hand upper teeth in both cells",
+  "pxDifferingByMoreThan8OutsideTheMouthBoxGrownBy10Px": "none, in every row"
+ },
+ "w2Stated": {
+  "nullRow6": "NO; NO DIFFERENCE SEEN (MEASURED none)",
+  "differSeenAtTheSheetsOwnPx": {
+   "row 1": "YES",
+   "row 2": "YES, slight",
+   "row 3": "YES",
+   "row 4": "NO DIFFERENCE SEEN at 1 to 1",
+   "row 5": "YES",
+   "row 7": "NO DIFFERENCE SEEN at 1 to 1",
+   "row 8": "YES, slight"
+  },
+  "nearerTheCopyByMyKey": {
+   "row 1": "lip: r1 (thicker band); teeth height: the standing's; as one NEITHER",
+   "row 2": "lip: r1 (slight); teeth height: the standing's; as one NEITHER",
+   "row 3": "lip: r1; teeth height: the standing's; as one NEITHER",
+   "row 4": "enlarged 7x alone: lip r1, teeth height the standing's",
+   "row 5": "lip: r1 (thicker band); teeth height: the standing's; as one NEITHER",
+   "row 7": "enlarged 7x alone: teeth height the standing's; band the same",
+   "row 8": "CANNOT TELL at 1 to 1; teeth height the standing's; band the same"
+  },
+  "inNoRow": "In no row does one cell stand nearer the copy in both lip and teeth: where the band is thicker the teeth are shorter.",
+  "heightOfTheUpperTeethAtTheMiddleOverW_r1_standing": {
+   "row 1": [
+    0.084,
+    0.116
+   ],
+   "row 2": [
+    0.097,
+    0.111
+   ],
+   "row 3": [
+    0.087,
+    0.114
+   ],
+   "row 4": [
+    0.078,
+    0.118
+   ],
+   "row 5": [
+    0.078,
+    0.118
+   ],
+   "row 7": [
+    0.082,
+    0.102
+   ],
+   "row 8": [
+    0.082,
+    0.102
+   ],
+   "copy": 0.107
+  },
+  "stepsOf2PxOrMoreOnTheOpeningsUpperEdge_r1_standing": {
+   "row 1": "5 (12, 9, 6, 6, 4 px; the greatest at (172,93)) | 2 (2, 2 px)",
+   "row 2": "3 (12, 4, 3 px) | 4 (14, 7, 3, 3 px)",
+   "row 3": "5 (12, 10, 4, 3, 2 px) | 4 (16, 8, 3, 2 px)",
+   "row 4": "0 | 0",
+   "row 5": "0 | 0",
+   "row 7": "2 (4, 2 px) | 3 (6, 2, 2 px)",
+   "row 8": "2 (12, 6 px) | 3 (18, 6, 6 px)",
+   "hisNote": "The greatest steps on the upper edge stand where a dark gap between teeth runs up to the lip."
+  },
+  "onTheStandingsCellAlone": "row 1 (and both cells of the null row): a thin dark line between lip and teeth at x 157-185, y 87; row 5: a tick through the teeth row's whole height at x 162-167, y 108-125",
+  "pxDifferingByMoreThan8OutsideTheMouthBoxGrownBy10Px": {
+   "row 1": 182,
+   "row 2": 66,
+   "row 3": 124,
+   "row 4": 0,
+   "row 5": 63,
+   "row 7": 0,
+   "row 8": 27,
+   "where": "all above the mouth box, at y 63-95, on the mustache's lower part"
+  },
+  "alikeInBothCells": "rows 1, 2, 3, 6: slanting narrow teeth with dark slanting gaps through the row's height at x 168-207; a V notch in the teeth's lower edge; thin dark lines at the teeth's left end; pale rim or streak at the left corner; staircase steps on the lower lip's inner edge"
+ },
+ "seenByMe": "an 8 x 8 cut of the stills r1F.rough.laugh.png and w7F.rough.laugh.png (and the two midway stills), still box 810,500 to 880,550: r1's upper lip shows a hard corner near cut x 47, y 17 (the sheet cell's x 207, y 77) with a dark wedge under it; the standing's lip runs on without it. SEEN at 8 x, not at 1 x; not measured by a reader of mine."
+}
