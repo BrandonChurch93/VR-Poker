@@ -579,13 +579,16 @@ for (const tier of ["film", "rough"] as const) {
       expect(rows).toEqual(Object.fromEntries(Object.keys(rows).map((k) => [k, { eye: true, face: true, thick: true, outside: true, slope: true }])));
     });
 
+    // The stick where the page lays it (lead's B4411 B): this row and the closed faces' row below read the stick at the
+    // faces' own pose, taken from the page's own code (FACES_OWN_POSE: src/faces/names.ts OWN_POSE.Vince) and from no copied
+    // number; until then both read it as the head file lays it, which the page does not draw. The bars are not moved.
     it.skipIf(!there)("in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it", () => {
       const seat = seatOfTheStick();
       if (!seat) return;
-      const stick = stickOf(seat.glb, LAUGH_AT_JAW_050);
+      const stick = stickOf(seat.glb, LAUGH_AT_JAW_050, FACES_OWN_POSE);
       const near = nearestTo(stick.along, posed(seat.prim, LAUGH_AT_JAW_050), seat.kinds.lowerJaw!);
       const clear = near.m - stick.radius;
-      console.log(`faces: Vince's ${tier} head, the laugh with jawOpen 0.50: the toothpick (${mm(stick.length)} mm long, radius ${mm(stick.radius)} mm) stands ${mm(clear)} mm clear of the lower jaw's skin at ${(near.at * 0.5).toFixed(1)} mm along from its inner end`);
+      console.log(`faces: Vince's ${tier} head, the laugh with jawOpen 0.50: the toothpick (${mm(stick.length)} mm long, radius ${mm(stick.radius)} mm) ${poseSaid} stands ${mm(clear)} mm clear of the lower jaw's skin at ${(near.at * 0.5).toFixed(1)} mm along from its inner end`);
       expect(clear).toBeLessThanOrEqual(0.0005);
       expect(clear).toBeGreaterThanOrEqual(-0.0003);
     });
@@ -719,14 +722,14 @@ for (const tier of ["film", "rough"] as const) {
       const rows: Record<string, { upper: boolean; lower: boolean; free: boolean }> = {};
       for (const name of ["rest", "scowl", "sideEye", "smile"]) {
         const face = FACES[name]!;
-        const stick = stickOf(seat.glb, face);
+        const stick = stickOf(seat.glb, face, FACES_OWN_POSE);
         const P = posed(seat.prim, face);
         const upper = nearestTo(stick.along, P, seat.kinds.upperShowing!);
         const lower = nearestTo(stick.along, P, seat.kinds.lowerShowing!);
         // past the lips: from 4 mm beyond where the stick is nearest to a lip's showing skin, out to its outer end
         const from = Math.max(upper.at, lower.at) + 8;
         const past = nearestTo(stick.along.slice(from), P, seat.kinds.skin!);
-        console.log(`faces: Vince's ${tier} head, ${name}: the toothpick's middle line comes within ${mm(upper.m)} mm of the upper lip's showing skin (at ${(upper.at * 0.5).toFixed(1)} mm along) and ${mm(lower.m)} mm of the lower lip's (at ${(lower.at * 0.5).toFixed(1)} mm); radius ${mm(stick.radius)} mm; past the lips it stays ${mm(past.m - stick.radius)} mm clear of all skin`);
+        console.log(`faces: Vince's ${tier} head, ${name}: the toothpick ${poseSaid}: its middle line comes within ${mm(upper.m)} mm of the upper lip's showing skin (at ${(upper.at * 0.5).toFixed(1)} mm along) and ${mm(lower.m)} mm of the lower lip's (at ${(lower.at * 0.5).toFixed(1)} mm); radius ${mm(stick.radius)} mm; past the lips it stays ${mm(past.m - stick.radius)} mm clear of all skin`);
         rows[name] = { upper: upper.m <= stick.radius, lower: lower.m <= stick.radius, free: past.m - stick.radius >= 0 };
       }
       expect(rows).toEqual(Object.fromEntries(Object.keys(rows).map((k) => [k, { upper: true, lower: true, free: true }])));
@@ -877,6 +880,137 @@ for (const tier of ["film", "rough"] as const) {
       expect(opening.at0076, "the seat's reading at 0.076 of the width").toBeLessThanOrEqual(was.at0076);
     });
 
+    // THE LIPS SHUT AT REST (lead's B4554 (2)). The lips' edge is the head's (B4318), so the closing is the pair's own: at
+    // rest none of the mouth's light parts (a tooth, the gums, the tongue) shows between the lips. The first mouth's VT70
+    // (his Report 186) found the upper teeth showing through pair x's lips with his fit's closing off: 43 px lighter by
+    // over 40 Lum in one line of his 1,080 px rest draw, the slit 0.14 mm median, 0.19 mm largest, in 32 columns.
+    // Read on the file as shipped, which is the head with the mouth's closing off, in two states: the file's own rest (no
+    // weight at all, the places his closing moves) and his resting face as the presets hold it (FACES.rest). Drawn flat,
+    // 0.05 mm a cell, the nearest surface a cell, from the front and from the proofs' eye (ACROSS, UP: 18.8 degrees off
+    // the front), in the box of the lips' rim and 2 mm round it; every triangle that reaches into the box is drawn; the
+    // stick is not drawn, so it hides nothing. Asked: 0 cells of a tooth, the gums or the tongue in both states from both
+    // eyes. Printed and not asked: cells of the lining and of the skin behind the lips (the dark between shut lips).
+    // Pair x reads here, film: no weight 154 cells of the upper teeth from the front (60 columns, the tallest 0.20 mm)
+    // and 624 from the proofs' eye (80 columns, the tallest 0.55 mm), his resting face 0 and 0; rough 0 in all four.
+    const mouthPartsBetweenTheLips = (face: Readonly<Record<string, number>>, view: "front" | "proofs") => {
+      const seat = seatOfTheStick();
+      if (!seat) return null;
+      const head = seat.glb.parts.get("head")!;
+      const numbers = head.extras.partNumbers as Numbers;
+      const prim = seat.prim;
+      const n = prim.positions.length / 3;
+      const part = prim.partOfPoint!;
+      const behind = new Uint8Array(n);
+      for (const i of (head.extras.skinBehindTheLips as number[] | undefined) ?? []) behind[i] = 1;
+      const NAMES = ["nothing", "the showing skin", "the skin behind the lips", "the upper teeth", "the lower teeth", "the gums", "the tongue", "the lining", "another part"] as const;
+      const kindOf = (a: number, b: number, c: number): number => {
+        const p = part[a]!;
+        if (p === numbers.skin) return behind[a] || behind[b] || behind[c] ? 2 : 1;
+        if (p === numbers.teeth_upper) return 3;
+        if (p === numbers.teeth_lower) return 4;
+        if (p === numbers.gums) return 5;
+        if (p === numbers.tongue) return 6;
+        if (p === numbers.mouth_interior) return 7;
+        return 8;
+      };
+      const P = posed(prim, face);
+      const A = view === "front" ? [1, 0, 0] : ACROSS;
+      const U = view === "front" ? [0, 1, 0] : UP;
+      const D = [A[1]! * U[2]! - A[2]! * U[1]!, A[2]! * U[0]! - A[0]! * U[2]!, A[0]! * U[1]! - A[1]! * U[0]!];
+      const dot = (i: number, v: readonly number[]) => P[3 * i]! * v[0]! + P[3 * i + 1]! * v[1]! + P[3 * i + 2]! * v[2]!;
+      const CELL = 0.00005;
+      let x0 = Infinity;
+      let x1 = -Infinity;
+      let y0 = Infinity;
+      let y1 = -Infinity;
+      for (const i of seat.rim) {
+        x0 = Math.min(x0, dot(i, A));
+        x1 = Math.max(x1, dot(i, A));
+        y0 = Math.min(y0, dot(i, U));
+        y1 = Math.max(y1, dot(i, U));
+      }
+      x0 -= 0.002;
+      x1 += 0.002;
+      y0 -= 0.002;
+      y1 += 0.002;
+      const w = Math.trunc((x1 - x0) / CELL);
+      const h = Math.trunc((y1 - y0) / CELL);
+      const X = new Float64Array(n);
+      const Y = new Float64Array(n);
+      const Z = new Float64Array(n);
+      for (let i = 0; i < n; i++) {
+        X[i] = (dot(i, A) - x0) / CELL;
+        Y[i] = (y1 - dot(i, U)) / CELL;
+        Z[i] = dot(i, D);
+      }
+      const depth = new Float64Array(w * h).fill(-1e9);
+      const shows = new Uint8Array(w * h);
+      for (let t = 0; t < prim.indices.length; t += 3) {
+        const a = prim.indices[t]!;
+        const b = prim.indices[t + 1]!;
+        const c = prim.indices[t + 2]!;
+        const cx0 = Math.max(Math.floor(Math.min(X[a]!, X[b]!, X[c]!)), 0);
+        const cx1 = Math.min(Math.ceil(Math.max(X[a]!, X[b]!, X[c]!)), w - 1);
+        const cy0 = Math.max(Math.floor(Math.min(Y[a]!, Y[b]!, Y[c]!)), 0);
+        const cy1 = Math.min(Math.ceil(Math.max(Y[a]!, Y[b]!, Y[c]!)), h - 1);
+        if (cx0 > cx1 || cy0 > cy1) continue;
+        const den = (Y[b]! - Y[c]!) * (X[a]! - X[c]!) + (X[c]! - X[b]!) * (Y[a]! - Y[c]!);
+        if (Math.abs(den) < 1e-12) continue;
+        const kind = kindOf(a, b, c);
+        for (let gy = cy0; gy <= cy1; gy++)
+          for (let gx = cx0; gx <= cx1; gx++) {
+            const px = gx + 0.5;
+            const py = gy + 0.5;
+            const la = ((Y[b]! - Y[c]!) * (px - X[c]!) + (X[c]! - X[b]!) * (py - Y[c]!)) / den;
+            const lb = ((Y[c]! - Y[a]!) * (px - X[c]!) + (X[a]! - X[c]!) * (py - Y[c]!)) / den;
+            const lc = 1 - la - lb;
+            if (la < 0 || lb < 0 || lc < 0) continue;
+            const z = la * Z[a]! + lb * Z[b]! + lc * Z[c]!;
+            if (z > depth[gy * w + gx]!) {
+              depth[gy * w + gx] = z;
+              shows[gy * w + gx] = kind;
+            }
+          }
+      }
+      const cells: Record<string, number> = {};
+      for (const name of NAMES) cells[name] = 0;
+      const column = new Int32Array(w);
+      for (let k = 0; k < w * h; k++) {
+        cells[NAMES[shows[k]!]!]!++;
+        if (shows[k]! >= 3 && shows[k]! <= 6) column[k % w]!++;
+      }
+      let columns = 0;
+      let tallest = 0;
+      let first = -1;
+      let last = -1;
+      for (let gx = 0; gx < w; gx++)
+        if (column[gx]! > 0) {
+          columns++;
+          tallest = Math.max(tallest, column[gx]!);
+          if (first < 0) first = gx;
+          last = gx;
+        }
+      return { cells, light: cells["the upper teeth"]! + cells["the lower teeth"]! + cells["the gums"]! + cells["the tongue"]!, columns, tallestMm: tallest * CELL * 1000, fromMm: first < 0 ? null : (x0 + first * CELL) * 1000, toMm: last < 0 ? null : (x0 + (last + 1) * CELL) * 1000, wide: w, high: h };
+    };
+
+    it.skipIf(!there)("at rest none of the mouth's light parts shows between the lips: 0 cells of a tooth, the gums or the tongue, with no weight and in his resting face, from the front and from the proofs' eye (lead's B4554 (2))", () => {
+      const light: Record<string, number> = {};
+      for (const [said, face] of [["his resting face", FACES.rest!], ["no weight at all", {}]] as const)
+        for (const view of ["front", "proofs"] as const) {
+          const read = mouthPartsBetweenTheLips(face, view);
+          if (!read) return;
+          const c = read.cells;
+          console.log(
+            `faces: Vince's ${tier} head, ${said}, from the ${view === "front" ? "front" : "proofs' eye"}, ${read.wide} by ${read.high} cells of 0.05 mm round the lips' rim: ` +
+              `the upper teeth ${c["the upper teeth"]}, the lower teeth ${c["the lower teeth"]}, the gums ${c["the gums"]}, the tongue ${c["the tongue"]} cells` +
+              (read.columns ? ` in ${read.columns} columns from ${read.fromMm!.toFixed(2)} to ${read.toMm!.toFixed(2)} mm across, the tallest ${read.tallestMm.toFixed(2)} mm` : "") +
+              `; not asked: the lining ${c["the lining"]}, the skin behind the lips ${c["the skin behind the lips"]}, nothing ${c["nothing"]}`,
+          );
+          light[`${said}, ${view === "front" ? "the front" : "the proofs' eye"}`] = read.light;
+        }
+      expect(light).toEqual({ "his resting face, the front": 0, "his resting face, the proofs' eye": 0, "no weight at all, the front": 0, "no weight at all, the proofs' eye": 0 });
+    });
+
     // A mend of one shape may not move another unseen (lead's B1855 (4)(a)). The corner mend of d561c55a was a mend of jawOpen;
     // it also moved the skin behind the lips in mouthLowerDownLeft/Right and mouthUpperUpLeft/Right, by up to 11.65 mm on film,
     // and no row said so. pipeline/heads/vince/tripo/shape_pins.json holds, for the pair before, every shape's moves point by
@@ -884,12 +1018,88 @@ for (const tier of ["film", "rough"] as const) {
     it.skipIf(!there)("every shape but the ones the mend names moves every point, showing and hidden, as the pair before moved it (lead's B1855 (4)(a))", () => {
       const bytes = readFileSync(file);
       const jsonLength = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getUint32(12, true);
-      const json = JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + jsonLength))) as { asset: { generator?: string } };
+      const json = JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + jsonLength))) as { asset: { generator?: string }; meshes?: { extras?: { mouthInside?: { by?: string; points?: number; triangles?: number } } }[] };
       if (!(json.asset.generator ?? "").endsWith("fit_head.py")) return;
       const pins = JSON.parse(readFileSync("pipeline/heads/vince/tripo/shape_pins.json", "utf8")) as { pairBefore: string; theMendNames: string[] } & Record<"film" | "rough", { points: number; shapes: Record<string, string> }>;
-      const { prim } = open();
+      const { prim, numbers } = open();
       const moved: string[] = [];
       const gone: string[] = [];
+      // A mouth fitted over the head (lead's B4483 (2)(a)). The mouth's builder's fit (pipeline/mouth/fit_mouth.py) takes the
+      // head's own teeth, gums, tongue and hollow out with some skin behind the lips, lays its piece in and marks the head's
+      // mesh with extras.mouthInside; the points left are renumbered, so a sha256 over the points in their order can be asked
+      // of no such file. The same question is asked point by point: pipeline/heads/vince/tripo/shape_pins.points.json
+      // (shape_pins_points.py) holds, for every pinned point of the pair the mouth is fitted over, its rest place and a short
+      // sha256 of its moves in every shape the mend does not name, and that tool wrote it only after each of those shapes
+      // read shape_pins.json's sha256 on that pair. A point of the fitted file is held when a pinned point stands within
+      // 0.01 mm of it at rest. Asked: every held point that is not of the mouth's piece (the file's parts teeth_upper,
+      // teeth_lower, tongue, gums, mouth_interior) moves, in every shape the mend does not name, as a pinned point at its
+      // place moves; no point of the skin, the hair or the brow stands where no pinned point stands (a skin point moved at
+      // rest is a point whose moves can be laid against none); the piece's points are as many as its mark says; no shape of
+      // the pair before is gone. The counts taken out and laid in are printed beside the pin. No bar is moved: a file without
+      // the mark is read as before, below.
+      const mark = (json.meshes ?? []).map((m) => m.extras?.mouthInside).find((m) => m);
+      if (mark) {
+        const pp = JSON.parse(readFileSync("pipeline/heads/vince/tripo/shape_pins.points.json", "utf8")) as { pairOf: string; shapePinsSha256: string; withinM: number; shapes: string[] } & Record<"film" | "rough", { points: number; rest: string; moves: string }>;
+        expect(pp.shapePinsSha256, "shape_pins.points.json is written from the shape_pins.json of this tree").toBe(createHash("sha256").update(readFileSync("pipeline/heads/vince/tripo/shape_pins.json")).digest("hex"));
+        expect(pp.shapes, "the shapes of shape_pins.points.json are the pin's that the mend does not name").toEqual(Object.keys(pins[tier].shapes).filter((name) => !pins.theMendNames.includes(name)));
+        expect(pp[tier].points, "the points of shape_pins.points.json are the pin's").toBe(pins[tier].points);
+        for (const name of Object.keys(pins[tier].shapes)) if (!prim.shapes.get(name)) gone.push(name);
+        expect(gone, "shapes of the pair before that this file does not carry").toEqual([]);
+        const restBytes = Buffer.from(pp[tier].rest, "base64");
+        const rest = new Float32Array(restBytes.buffer.slice(restBytes.byteOffset, restBytes.byteOffset + restBytes.byteLength));
+        const short = Buffer.from(pp[tier].moves, "base64").toString("hex");
+        const N = pp[tier].points;
+        const CELL = 4 * pp.withinM;
+        const cells = new Map<string, number[]>();
+        const cellOf = (x: number, y: number, z: number) => `${x},${y},${z}`;
+        for (let j = 0; j < N; j++) {
+          const k = cellOf(Math.floor(rest[3 * j]! / CELL), Math.floor(rest[3 * j + 1]! / CELL), Math.floor(rest[3 * j + 2]! / CELL));
+          (cells.get(k) ?? cells.set(k, []).get(k)!).push(j);
+        }
+        const P = prim.positions;
+        const pinnedAt = (i: number): number[] => {
+          const out: number[] = [];
+          const cx = Math.floor(P[3 * i]! / CELL), cy = Math.floor(P[3 * i + 1]! / CELL), cz = Math.floor(P[3 * i + 2]! / CELL);
+          for (let x = cx - 1; x <= cx + 1; x++) for (let y = cy - 1; y <= cy + 1; y++) for (let z = cz - 1; z <= cz + 1; z++)
+            for (const j of cells.get(cellOf(x, y, z)) ?? []) if (Math.hypot(P[3 * i]! - rest[3 * j]!, P[3 * i + 1]! - rest[3 * j + 1]!, P[3 * i + 2]! - rest[3 * j + 2]!) <= pp.withinM) out.push(j);
+          return out;
+        };
+        const unnamed = pp.shapes.map((name) => prim.shapes.get(name)!);
+        const one = new Float32Array(3 * unnamed.length);
+        const movesOf = (i: number): string => {
+          unnamed.forEach((d, s) => { one[3 * s] = d[3 * i]! + 0; one[3 * s + 1] = d[3 * i + 1]! + 0; one[3 * s + 2] = d[3 * i + 2]! + 0; });
+          return createHash("sha256").update(new Uint8Array(one.buffer)).digest("hex").slice(0, 16);
+        };
+        const part = prim.partOfPoint!;
+        const piece = new Set([numbers.teeth_upper, numbers.teeth_lower, numbers.tongue, numbers.gums, numbers.mouth_interior]);
+        const n = P.length / 3;
+        const heldPin = new Uint8Array(N);
+        const otherwise: number[] = [];
+        const noPlace: number[] = [];
+        let held = 0, pieceIn = 0, pieceAtAPin = 0, pieceAtAPinAlike = 0, piecePoints = 0;
+        for (let i = 0; i < n; i++) {
+          const at = pinnedAt(i);
+          for (const j of at) heldPin[j] = 1;
+          const ofPiece = piece.has(part[i]!);
+          if (ofPiece) piecePoints++;
+          const alike = at.length > 0 && (() => { const m = movesOf(i); return at.some((j) => short.slice(16 * j, 16 * j + 16) === m); })();
+          if (ofPiece) {
+            if (at.length) { pieceAtAPin++; if (alike) pieceAtAPinAlike++; } else pieceIn++;
+          } else if (!at.length) noPlace.push(i);
+          else { held++; if (!alike) otherwise.push(i); }
+        }
+        const out = N - heldPin.reduce((a, b) => a + b, 0);
+        console.log(
+          `faces: Vince's ${tier} head, a mouth fitted over the pair of ${pp.pairOf.slice(0, 8)} (mark: ${mark.by ?? "no maker named"}, ${mark.points} points, ${mark.triangles} triangles): ${n} points against the pin's ${N}; ` +
+            `of the pin's points taken out ${out} (no point of the file within 0.01 mm at rest); points of the skin, hair and brow held at a pinned point's place ${held}, of them moving otherwise than a pinned point there in a shape the mend does not name ${otherwise.length}; ` +
+            `points of the skin, hair or brow where no pinned point stands ${noPlace.length}${noPlace.length ? ` (${noPlace.slice(0, 40).join(", ")})` : ""}; ` +
+            `the mouth's piece ${piecePoints} points, laid in where no pinned point stands ${pieceIn}, at a pinned point's place ${pieceAtAPin} (${pieceAtAPinAlike} of them moving as it); the mend names ${pins.theMendNames.join(", ") || "no shape"}`,
+        );
+        expect(piecePoints, "points of the mouth's piece, as many as its mark says").toBe(mark.points);
+        expect(otherwise, `held points of the skin, hair and brow that move otherwise than on the pair of ${pins.pairBefore.slice(0, 8)} in a shape the mend does not name`).toEqual([]);
+        expect(noPlace, "points of the skin, hair or brow that stand where no pinned point stands within 0.01 mm at rest").toEqual([]);
+        return;
+      }
       for (const [name, was] of Object.entries(pins[tier].shapes)) {
         const now = prim.shapes.get(name);
         if (!now) { gone.push(name); continue; }
@@ -1059,14 +1269,35 @@ for (const tier of ["film", "rough"] as const) {
       expect(over(off, 20), "stored normals of the band more than 20 degrees off the laugh's own surface").toBe(0);
     });
 
+    // A head with a mouth fitted over it (lead's B4483 (2)(b); mark: the head's mesh extras.mouthInside, by
+    // pipeline/mouth/fit_mouth.py). The count finds the piece's teeth and tongue as it finds the head's own, by the file's
+    // part numbers point by point (read on the first mouth's trial VT67 and VT66: 804 upper, 804 lower, 122 tongue on film;
+    // 154, 154, 62 on rough), so it was not blind to them. What reads 0 there is the push: the piece's hollow lies further
+    // under its lower teeth than the head's own did, and 6 mm down does not take them through its floor (points through,
+    // film and rough: at 6 mm 0 and 0; at 10 mm 0 and 2; at 15 mm 106 and 21; at 20 mm 249 and 41; at 30 mm 576 and 116).
+    // On a file with the mark the push is 20 mm; the reading at 6 mm is printed beside it. The bar stays: over 10 points
+    // deeper than 0.2 mm. A file without the mark is pushed 6 mm as before.
     it.skipIf(!there)("the count has its eyes open: lower teeth pushed 6 mm down through the floor of the mouth are counted", () => {
       const { prim, numbers } = open();
       const part = prim.partOfPoint!;
-      const depths = through(prim, numbers, FACES.rest ?? {}, (P, hard) => {
-        for (const i of hard) if (part[i] === numbers.teeth_lower) P[i * 3 + 1]! -= 0.006;
-      });
-      console.log(`faces: Vince's ${tier} head, lower teeth pushed 6 mm down on purpose: ${depths.length} points through, ${depths.filter((d) => d > DEEPER_THAN_M).length} deeper than 0.2 mm`);
-      expect(depths.filter((d) => d > DEEPER_THAN_M).length).toBeGreaterThan(10);
+      const pushed = (m: number) =>
+        through(prim, numbers, FACES.rest ?? {}, (P, hard) => {
+          for (const i of hard) if (part[i] === numbers.teeth_lower) P[i * 3 + 1]! -= m;
+        });
+      const bytes = readFileSync(file);
+      const jsonLength = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength).getUint32(12, true);
+      const meshes = (JSON.parse(new TextDecoder().decode(bytes.subarray(20, 20 + jsonLength))) as { meshes?: { extras?: { mouthInside?: { points?: number } } }[] }).meshes ?? [];
+      const mark = meshes.map((m) => m.extras?.mouthInside).find((m) => m);
+      const at6 = pushed(0.006);
+      const depths = mark ? pushed(0.02) : at6;
+      const deeper = (d: number[]) => d.filter((x) => x > DEEPER_THAN_M).length;
+      if (mark) {
+        const { hard } = softAndHard(prim, numbers);
+        const of = (n: number | undefined) => hard.filter((i) => part[i] === n).length;
+        console.log(`faces: Vince's ${tier} head, a mouth fitted over it (its mark says ${mark.points} points): the count's hard points, one of each place: ${of(numbers.teeth_upper)} of the upper teeth, ${of(numbers.teeth_lower)} of the lower teeth, ${of(numbers.tongue)} of the tongue; lower teeth pushed 6 mm down on purpose: ${at6.length} points through, ${deeper(at6)} deeper than 0.2 mm; pushed 20 mm down, through the floor of the piece's hollow: ${depths.length} points through, ${deeper(depths)} deeper than 0.2 mm`);
+        expect(of(numbers.teeth_lower), "lower teeth of the mouth's piece the count finds").toBeGreaterThan(10);
+      } else console.log(`faces: Vince's ${tier} head, lower teeth pushed 6 mm down on purpose: ${depths.length} points through, ${deeper(depths)} deeper than 0.2 mm`);
+      expect(deeper(depths)).toBeGreaterThan(10);
     });
 
     it.skipIf(!there)("no point of the teeth or the tongue lies deeper than 0.2 mm in the flesh in any of his faces", () => {
