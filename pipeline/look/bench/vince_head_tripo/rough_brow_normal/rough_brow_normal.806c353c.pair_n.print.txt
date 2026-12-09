@@ -1,0 +1,11 @@
+rough_brow_normal.py at commit 806c353c73d71bf70c62159196ce968f6d22e95d, zero +changes
+the file: /tmp/vh/pair_n/vince-head.rough.glb, 3539896 B, git blob b8de1b3f95d5de4ba7b3567688b892013957f8fc, sha256 cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f
+the box (normal_map_patch.py's): |x - -0.0025| under 0.0279, y -0.0300 to 0.0539, z over -0.0252; the patch: 287 points, 429 triangles with all three corners there, 24859 texels (rim of about 1.5) of a 1024 map
+the eased triangles (a corner in the box): 671 (the patch's 429 and 242 that cross the box's sides); their texels (rim counted in): 34500, of them with w over 0: 33201, with w at 1: 12657; points with w over 0: 287, with w at 1: 100
+the ring (not of the patch, all three corners in the box widened by 0.0200 in x and y): 834 triangles, 27346 texels, of them also the patch's (rim on rim; painted as the patch): 2258
+the normal picture: his_normal, image/png, 1024 by 1024, 1159669 B; materials that read it: ['clay_head']; normalTexture scale 1.0
+the easing: tilt times (1 - 0.70 w), w by a smooth step over 0.0080 from the box's five sides
+   the patch's texels (24859): tilt before median 8.3 deg, 90th in a hundred 30.0, greatest 83.5, share over 10 deg 0.423, mean rgb [126.3 123.8 249.3]; as the trial writes it median 2.9, 90th 12.0, greatest 58.0, share over 10 deg 0.139, mean rgb [127.4 126.  253.8]
+   the eased triangles' texels with w over 0 (33201): tilt before median 8.0 deg, 90th in a hundred 29.0, greatest 83.5, share over 10 deg 0.412, mean rgb [126.8 125.  249.6]; as the trial writes it median 3.5, 90th 14.7, greatest 70.9, share over 10 deg 0.188, mean rgb [127.6 126.5 253.2]
+   texels that read otherwise than before: 28731 of 1048576 (x 341-816, y 278-518); of them outside the eased triangles' texels: 0; outside the patch's texels: 4894
+   bytes: the picture 1159669 B before, 1150104 B after (-9565); the file 3539896 B before, 3530328 B after (-9568); the file as written: git blob 6915fba6f6c880696a07a0edd58deb5a710236d9, sha256 422548a9f2e861d74825b2d5ccdca839ebe6e555090b5b2fa44fc4494858743c

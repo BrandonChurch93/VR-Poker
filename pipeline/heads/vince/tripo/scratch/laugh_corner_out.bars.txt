@@ -1,0 +1,89 @@
+laugh_corner_out.bars.txt: THE BARS OF THE TRIAL "laugh corner out" (lead's brief of Dec 9, item 7 (i): the laugh's
+opening height near his left corner, carried NOT MET; bars first, ONE trial).
+Written by /root/vince_head_second before any tool of this trial exists, before any search, make or still.
+
+THE ROW AND WHAT PAIR N READS, MEASURED by the gate on tree c697548f (tests/faces.head.vince.test.ts, blob f4548f5a):
+    from the front (the row "at the laugh's peak, from the front, the opening's height at 0.04 and at 0.076 of its
+    width from his left corner is within 0.02 of F2's 0.065 and 0.112", lead's B1804 (2); on a head built by
+    fit_head.py it stands as `it.fails`, an expected failure):
+        film   121.8 mm wide: 0.105 at 0.04, 0.143 at 0.076 (0.179 at 0.15, 0.307 at the middle)
+        rough  119.8 mm wide: 0.112 at 0.04, 0.152 at 0.076 (0.207 at 0.15, 0.359 at the middle)
+        the row asks 0.045 to 0.085 at 0.04 and 0.092 to 0.132 at 0.076: NOT MET on both tiers by 0.020 and 0.011
+        (film), 0.027 and 0.020 (rough): the opening is too tall close to the corner.
+    from the seat (the row "... has not grown over the pair of a291090d's"): film 0.155 and 0.205 (asked no more
+        than 0.155 and 0.205), rough 0.158 and 0.208 (no more than 0.158 and 0.21): green, with nothing to spare.
+
+WHY THE CORNER IS MOVED OUT AND NOT CLOSED. STATED in the row's own lines and in corner_px.json: the corner step of
+2b2d2e73 met the front row by holding the lower lip up beside the corner; both blind readers of sheet o8 read it as a
+skin-coloured slab over the teeth and the dark at the corners (B1886 (2), (3)); corner_px.json's bar is 50 px of skin
+over the pair before's opening in each view, and that step read 2,044 px (film) and 2,261 px (rough) at his left from
+the front. STATED in my hand-over: the faces' owner's "Yours must not narrow the mouth" (B1083) and "mouthLowerDown is
+not deepened" (B1442). So this trial lays no skin over the opening pair n shows and takes nothing from its width: the
+opening's end at his left is drawn OUT into a point, so that the place 0.04 of the width from the corner lies where
+the opening is still low. Whether that reads as F2's corner is for the readers (O10); this file does not say so.
+
+WHAT THE ONE TRIAL CHANGES, AND NOTHING ELSE. In each tier's head file (pair n: film blob 72111dd2, rough blob
+b8de1b3f): values of the jawOpen shape's moves (the sparse accessor's values, bytes in place in the binary part) at
+points of the head near his left mouth corner, and that accessor's min and max in the list if they change. No rest
+point, no other shape (mouthLowerDownLeft and Right stay byte for byte), no triangle, no picture, no node (the stick
+is not touched), nothing under src/. jawOpen is taken because no closed face holds it: every closed face, the lips'
+rest and the stick's closed rows read on the trial what they read on pair n by construction.
+
+THE FORM, fixed here; its two numbers are found by the search below.
+    C   the end of the lips' rim at his left (the rim point of greatest x, as the rows take it) in the laugh with
+        jawOpen 0.50 (the row's own laugh).
+    u   the unit line from the mean of the other rim points within 6 mm of C to C (outward along the mouth's line).
+    A point of the head that is skin, skin behind the lips or lining (no tooth, gum or tongue point), standing in
+    that laugh within R of C at distance d, is moved in that laugh by  e * (1 - (d / R)^2)^2 * u ; in the jawOpen
+    shape the added move is that over 0.50, so that the row's laugh holds it whole. Points at one place get one move.
+THE SEARCH (the lattice, written here): e of 1.0 to 6.0 mm by 0.5 (11), R of 3, 4, 5, 6, 8, 10 mm (6): 66 candidates,
+    the same e and R on both tiers. Each is read with the rows' own code. A candidate QUALIFIES when on BOTH tiers:
+    the front row's two numbers are inside its band; the seat row is green; the rows "no skin behind the lower lip
+    stands over 0.5 mm over the lip's rim" and B4193's rows A and B (no fold, stored normals within 20 degrees) are
+    green; and O3 and O9 below hold. THE CHOICE: the least e; for that e the greatest R. No finer pass.
+    IF NO CANDIDATE QUALIFIES, NOTHING IS MADE: closed unmade by name, the counts by row and tier go to the lead.
+
+THE BARS, each MET or NOT MET; none is reworded after its number is read.
+O1  THE FRONT ROW, both tiers, by the row's own code: 0.045 to 0.085 at 0.04 and 0.092 to 0.132 at 0.076.
+    The row stands as `it.fails`: when its numbers are met the gate prints that row red as a failure expected and
+    not had. That red is this bar MET, said by name; the row's word is changed only on the lead's word.
+O2  THE SEAT ROW, both tiers: green as written (film no more than 0.155 and 0.205; rough 0.158 and 0.21).
+O3  THE MOUTH IS NOT NARROWED: the opening's width, from the front and from the seat, by the rows' own code, is
+    not under pair n's on either tier (front 121.8 and 119.8 mm; seat 115.0 and 112.4 mm).
+O4  NO SKIN OVER THE OPENING: corner_px's own count (px inside the opening's outer thirds that the pair before
+    draws as the mouth's parts and the pair under the row draws as skin; 1920 px, 13.3 degrees, the laugh from the
+    seat and from the front, both tiers) with PAIR N as the pair before: no more than 50 px in each view. The
+    stills are drawn ONE at a time (corner_px.sh as written draws two at once; its lines are run in turn).
+    The lead's row as it is written (a291090d as the pair before) is read too if its two files can be had without
+    a pack fetch, and printed MET or NOT MET; on pair n it is UNKNOWN today.
+O5  mouthLowerDown IS NOT DEEPENED, AND NO OTHER SHAPE MOVES: every shape's values other than jawOpen's are byte
+    for byte pair n's; the rest points are; read from the written file.
+O6  THE FILE: the binary part differs from pair n's only inside jawOpen's values, only at the points the print
+    lists; the list differs only in that accessor's min and max; everything else equal. Read by the tool.
+O7  THE FILM FILE'S BYTES. The film file is 9,989,532 B against the limit 10,000,000 B (spare 10,468 B). The trial
+    adds no byte: the film file written is no longer than 9,989,532 B. The values change in place; only the
+    accessor's min and max may change the list's length; the tool prints the list's length before and after and
+    the whole file's bytes BEFORE it writes, and writes nothing if the file would be longer.
+O8  NO NEW RED by the gate (gate5.sh alone, tree c697548f) against pair n's 13, other than the front row's own
+    turn of O1 and the holds' hash row (B5123 (1)), both said by name. The stick's rows 540, 585, 596, 665, 719 and
+    line 996 read the colour they read on pair n; their numbers on pair n and on the trial go in the mail.
+O9  THE WHOLE SHAPE: with jawOpen at 1.0 alone, no triangle with a moved corner turns over (its facing more than
+    90 degrees from the same triangle's on pair n at jawOpen 1.0). The shape is used above the laugh's 0.50.
+O10 THE READERS, after the gate: one blind sheet through /root/sheet_clerk, pair n beside the trial, cells by lot,
+    one null row, nothing on the sheet naming a cell, F2's laugh beside. The laugh (C6.21 at tick 60, B5150) from
+    seat1 and from the true front, film at the size the seat decides (B5066), and rough. Questions of things that
+    can be described: at the picture's right end of the mouth, does the opening end blunt, in a point, or in a
+    line running out onto the cheek; is skin drawn over a tooth or over the dark there; is there a crease, a
+    step or a pale or dark mark on the cheek beside the corner; which cell's corner is nearer F2's, or neither.
+    The key goes to the lead alone. This file does not say what answer is good.
+PRINTED AND NOT ASKED: the front and seat rows' numbers at the faces' own laugh (jawOpen 0.36), pair n and trial.
+
+ORDER: this file -> the tool (search and make), its own commit, before it reads a head file -> the print (the
+search's counts, the chosen e and R or NO CANDIDATE, the points moved, O7's arithmetic), its own commit, before any
+draw -> the make on a branch of its own (agent/head-vince-laugh-corner-out; a commit that holds the film file
+begins "film <bytes> B (spare <spare> B): ") -> O5, O6 by the tool -> the gate alone -> O4's stills and the
+sheet's, ONE draw at a time -> the sheet. Nothing is placed in public/assets/men/ or in
+pipeline/heads/vince/tripo/built/ before the gate and the sheet are both read and the lead has ruled; before any
+placing the faces' owner and the first mouth's builder are mailed.
+THE BASE: pair n's two files as placed. The trial "rest lips close" changes rest points of the film file and this
+trial one shape's moves: they do not meet in the file; which base is placed is the lead's ruling.

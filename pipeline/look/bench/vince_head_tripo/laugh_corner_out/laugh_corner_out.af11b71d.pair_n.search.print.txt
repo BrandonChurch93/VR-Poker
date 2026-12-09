@@ -1,0 +1,91 @@
+The tool: pipeline/heads/vince/tripo/scratch/laugh_corner_out.py at commit af11b71d8a31abe036cc03beb6ef9a5fc98e1ca3 (branch agent/head-vince). The game tree: c697548fc2782f617f7338ee52356162844df0e3; the rows' file's blob: f4548f5a81cab94f46740a57dd861a9934267ad6.
+Read on Dec 9, 2026, the search begun 10:10:07 AM and ended before 10:11:47 AM Mountain Time; this print written 10:12:17 AM. Nothing is made; no draw.
+laugh_corner_out: THE SEARCH'S PRINT (bars: scratch/laugh_corner_out.bars.txt). Every number here is read by this tool:
+the rows' numbers and marks by the rows' own code (tests/faces.head.vince.test.ts in the game tree) on each candidate's two
+files as they would be written; the candidates' files were scratch, are no make, and were deleted when read.
+A row's mark is the gate's own: green is what the run prints with a tick. The front row, row B on both tiers and row A on
+rough stand as `it.fails` on a head built by fit_head.py: their tick is a failure that was expected and had.
+PAIR N film: blob 72111dd2, 9989532 B; front {'wideMm': 121.8, 'at004': 0.105, 'at0076': 0.143, 'at015': 0.179, 'middle': 0.307}; seat {'wideMm': 115.0, 'at004': 0.155, 'at0076': 0.205, 'at015': 0.294, 'middle': 0.336}; marks front green, seat green, behind green, A green, B green
+    C: point 6425 at [59.48, -88.262, -5.167] mm in the laugh; u [0.3198, 0.9328, -0.1658]; 10 other rim points within 6 mm
+PAIR N rough: blob b8de1b3f, 3539896 B; front {'wideMm': 119.8, 'at004': 0.112, 'at0076': 0.152, 'at015': 0.207, 'middle': 0.359}; seat {'wideMm': 112.4, 'at004': 0.158, 'at0076': 0.208, 'at015': 0.285, 'middle': 0.327}; marks front green, seat green, behind green, A green, B green
+    C: point 6865 at [59.225, -88.816, -0.52] mm in the laugh; u [0.3203, 0.8904, 0.3235]; 1 other rim points within 6 mm
+THE LATTICE: e [1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0] mm, R [3.0, 4.0, 5.0, 6.0, 8.0, 10.0] mm: 66 candidates read.
+COUNTS of candidates that hold each part, film / rough / both tiers:
+    O1        1 /   0 /   0
+    O2       18 /   0 /   0
+    behind   66 /  66 /  66
+    A        66 /  66 /  66
+    B        66 /  66 /  66
+    O3       66 /   6 /   6
+    O9       12 /  53 /  12
+    held     66 /  66 /  66
+    O7       66 /  66 /  66
+QUALIFY (all parts on both tiers): 0 of 66
+EVERY CANDIDATE: e R | film: at 0.04, at 0.076, wide front, seat at 0.04, at 0.076, wide seat, points moved/not held, turned | rough: the same | parts not held
+    1.0  3.0 | 0.105 0.139 122.0 0.153 0.207 115.0 10/0 0 | 0.113 0.15 120.4 0.166 0.214 112.2 2/0 0 | film:O1 film:O2 rough:O1 rough:O2 rough:O3
+    1.0  4.0 | 0.105 0.139 122.0 0.153 0.207 115.0 23/0 0 | 0.113 0.15 120.4 0.166 0.214 112.2 4/0 0 | film:O1 film:O2 rough:O1 rough:O2 rough:O3
+    1.0  5.0 | 0.105 0.139 122.0 0.153 0.207 115.0 88/0 0 | 0.113 0.15 120.4 0.166 0.214 112.2 7/0 0 | film:O1 film:O2 rough:O1 rough:O2 rough:O3
+    1.0  6.0 | 0.103 0.137 122.2 0.153 0.207 115.0 142/0 0 | 0.113 0.15 120.4 0.166 0.214 112.2 13/0 0 | film:O1 film:O2 rough:O1 rough:O2 rough:O3
+    1.0  8.0 | 0.103 0.137 122.2 0.153 0.207 115.0 243/0 1 | 0.113 0.15 120.4 0.166 0.214 112.2 25/0 0 | film:O1 film:O2 film:O9 rough:O1 rough:O2 rough:O3
+    1.0 10.0 | 0.103 0.137 122.2 0.153 0.207 115.0 325/0 2 | 0.113 0.15 120.4 0.166 0.214 112.2 34/0 0 | film:O1 film:O2 film:O9 rough:O1 rough:O2 rough:O3
+    1.5  3.0 | 0.101 0.137 122.2 0.153 0.207 115.0 10/0 0 | 0.111 0.148 120.6 0.167 0.214 112.4 2/0 0 | film:O1 film:O2 rough:O1 rough:O2
+    1.5  4.0 | 0.101 0.137 122.2 0.153 0.207 115.0 23/0 0 | 0.111 0.148 120.6 0.167 0.214 112.4 4/0 0 | film:O1 film:O2 rough:O1 rough:O2
+    1.5  5.0 | 0.101 0.137 122.2 0.153 0.207 115.0 88/0 0 | 0.111 0.148 120.6 0.167 0.214 112.4 7/0 0 | film:O1 film:O2 rough:O1 rough:O2
+    1.5  6.0 | 0.101 0.137 122.2 0.153 0.207 115.0 142/0 0 | 0.111 0.148 120.6 0.167 0.214 112.4 13/0 0 | film:O1 film:O2 rough:O1 rough:O2
+    1.5  8.0 | 0.101 0.137 122.2 0.153 0.207 115.0 243/0 2 | 0.111 0.148 120.6 0.167 0.214 112.4 25/0 0 | film:O1 film:O2 film:O9 rough:O1 rough:O2
+    1.5 10.0 | 0.101 0.137 122.2 0.153 0.207 115.0 325/0 2 | 0.111 0.148 120.6 0.169 0.217 112.2 34/0 0 | film:O1 film:O2 film:O9 rough:O1 rough:O2 rough:O3
+    2.0  3.0 | 0.101 0.137 122.2 0.155 0.205 115.0 10/0 0 | 0.111 0.145 121.0 0.168 0.214 112.0 2/0 0 | film:O1 rough:O1 rough:O2 rough:O3
+    2.0  4.0 | 0.101 0.137 122.2 0.155 0.205 115.0 23/0 0 | 0.111 0.145 121.0 0.168 0.214 112.0 4/0 0 | film:O1 rough:O1 rough:O2 rough:O3
+    2.0  5.0 | 0.101 0.137 122.2 0.155 0.205 115.0 88/0 0 | 0.111 0.145 121.0 0.168 0.214 112.0 7/0 0 | film:O1 rough:O1 rough:O2 rough:O3
+    2.0  6.0 | 0.1 0.136 122.4 0.155 0.205 115.0 142/0 1 | 0.111 0.145 121.0 0.168 0.214 112.0 13/0 0 | film:O1 film:O9 rough:O1 rough:O2 rough:O3
+    2.0  8.0 | 0.1 0.136 122.4 0.155 0.205 115.0 243/0 2 | 0.111 0.145 121.0 0.168 0.214 112.0 25/0 0 | film:O1 film:O9 rough:O1 rough:O2 rough:O3
+    2.0 10.0 | 0.1 0.136 122.4 0.155 0.205 115.0 325/0 2 | 0.111 0.145 121.0 0.172 0.216 111.8 34/0 0 | film:O1 film:O9 rough:O1 rough:O2 rough:O3
+    2.5  3.0 | 0.103 0.137 122.2 0.155 0.207 115.0 10/0 1 | 0.108 0.144 120.8 0.166 0.214 112.0 2/0 0 | film:O1 film:O2 film:O9 rough:O1 rough:O2 rough:O3
+    2.5  4.0 | 0.098 0.134 122.4 0.155 0.207 115.0 23/0 0 | 0.108 0.144 120.8 0.166 0.214 112.0 4/0 0 | film:O1 film:O2 rough:O1 rough:O2 rough:O3
+    2.5  5.0 | 0.098 0.134 122.4 0.155 0.207 115.0 88/0 4 | 0.108 0.144 120.8 0.166 0.214 112.0 7/0 0 | film:O1 film:O2 film:O9 rough:O1 rough:O2 rough:O3
+    2.5  6.0 | 0.098 0.134 122.4 0.155 0.207 115.0 142/0 2 | 0.108 0.144 120.8 0.166 0.214 112.0 13/0 0 | film:O1 film:O2 film:O9 rough:O1 rough:O2 rough:O3
+    2.5  8.0 | 0.098 0.132 122.6 0.155 0.207 115.0 243/0 3 | 0.108 0.144 120.8 0.166 0.214 112.0 25/0 0 | film:O1 film:O2 film:O9 rough:O1 rough:O2 rough:O3
+    2.5 10.0 | 0.098 0.132 122.6 0.155 0.207 115.0 325/0 2 | 0.109 0.144 120.8 0.172 0.216 111.8 34/0 0 | film:O1 film:O2 film:O9 rough:O1 rough:O2 rough:O3
+    3.0  3.0 | 0.101 0.137 122.2 0.153 0.207 115.0 10/0 1 | 0.104 0.145 121.2 0.171 0.216 112.0 2/0 0 | film:O1 film:O2 film:O9 rough:O1 rough:O2 rough:O3
+    3.0  4.0 | 0.098 0.136 122.4 0.153 0.207 115.0 23/0 1 | 0.104 0.145 121.2 0.171 0.216 112.0 4/0 0 | film:O1 film:O2 film:O9 rough:O1 rough:O2 rough:O3
+    3.0  5.0 | 0.095 0.132 122.6 0.153 0.207 115.0 88/0 5 | 0.104 0.145 121.2 0.171 0.216 112.0 7/0 0 | film:O1 film:O2 film:O9 rough:O1 rough:O2 rough:O3
+    3.0  6.0 | 0.095 0.132 122.6 0.153 0.207 115.0 142/0 6 | 0.104 0.145 121.2 0.171 0.216 112.0 13/0 0 | film:O1 film:O2 film:O9 rough:O1 rough:O2 rough:O3
+    3.0  8.0 | 0.095 0.132 122.6 0.153 0.207 115.0 243/0 4 | 0.106 0.145 121.2 0.171 0.216 112.0 25/0 0 | film:O1 film:O2 film:O9 rough:O1 rough:O2 rough:O3
+    3.0 10.0 | 0.101 0.13 122.8 0.153 0.207 115.0 325/0 2 | 0.107 0.145 121.2 0.171 0.216 112.0 34/0 0 | film:O1 film:O2 film:O9 rough:O1 rough:O2 rough:O3
+    3.5  3.0 | 0.1 0.136 122.4 0.155 0.205 115.0 10/0 1 | 0.106 0.145 121.2 0.169 0.217 112.2 2/0 0 | film:O1 film:O9 rough:O1 rough:O2 rough:O3
+    3.5  4.0 | 0.095 0.134 122.6 0.155 0.205 115.0 23/0 2 | 0.106 0.145 121.2 0.169 0.217 112.2 4/0 0 | film:O1 film:O9 rough:O1 rough:O2 rough:O3
+    3.5  5.0 | 0.095 0.134 122.6 0.155 0.205 115.0 88/0 6 | 0.106 0.145 121.2 0.169 0.217 112.2 7/0 0 | film:O1 film:O9 rough:O1 rough:O2 rough:O3
+    3.5  6.0 | 0.101 0.13 122.8 0.155 0.205 115.0 142/0 7 | 0.106 0.145 121.2 0.169 0.217 112.2 13/0 0 | film:O1 film:O9 rough:O1 rough:O2 rough:O3
+    3.5  8.0 | 0.101 0.13 122.8 0.155 0.205 115.0 243/0 8 | 0.107 0.145 121.2 0.169 0.217 112.2 25/0 0 | film:O1 film:O9 rough:O1 rough:O2 rough:O3
+    3.5 10.0 | 0.103 0.13 122.8 0.155 0.205 115.0 325/0 4 | 0.109 0.145 121.2 0.169 0.217 112.2 34/0 0 | film:O1 film:O9 rough:O1 rough:O2 rough:O3
+    4.0  3.0 | 0.098 0.134 122.4 0.155 0.207 115.0 10/0 2 | 0.102 0.143 121.6 0.176 0.22 111.6 2/0 0 | film:O1 film:O2 film:O9 rough:O1 rough:O2 rough:O3
+    4.0  4.0 | 0.098 0.132 122.6 0.155 0.207 115.0 23/0 3 | 0.102 0.143 121.6 0.176 0.22 111.6 4/0 0 | film:O1 film:O2 film:O9 rough:O1 rough:O2 rough:O3
+    4.0  5.0 | 0.101 0.132 122.8 0.155 0.207 115.0 88/0 6 | 0.102 0.143 121.6 0.176 0.22 111.6 7/0 0 | film:O1 film:O2 film:O9 rough:O1 rough:O2 rough:O3
+    4.0  6.0 | 0.101 0.132 122.8 0.155 0.207 115.0 142/0 9 | 0.104 0.143 121.6 0.176 0.22 111.6 13/0 0 | film:O1 film:O2 film:O9 rough:O1 rough:O2 rough:O3
+    4.0  8.0 | 0.096 0.128 123.0 0.155 0.207 115.0 243/0 11 | 0.105 0.143 121.6 0.176 0.22 111.6 25/0 0 | film:O1 film:O2 film:O9 rough:O1 rough:O2 rough:O3
+    4.0 10.0 | 0.098 0.128 123.0 0.155 0.207 115.0 325/0 6 | 0.109 0.145 121.4 0.172 0.216 111.8 34/0 0 | film:O1 film:O2 film:O9 rough:O1 rough:O2 rough:O3
+    4.5  3.0 | 0.095 0.132 122.6 0.153 0.207 115.0 10/0 3 | 0.102 0.144 121.2 0.176 0.22 111.6 2/0 0 | film:O1 film:O2 film:O9 rough:O1 rough:O2 rough:O3
+    4.5  4.0 | 0.101 0.13 122.8 0.153 0.207 115.0 23/0 4 | 0.102 0.144 121.2 0.176 0.22 111.6 4/0 0 | film:O1 film:O2 film:O9 rough:O1 rough:O2 rough:O3
+    4.5  5.0 | 0.098 0.127 123.0 0.153 0.207 115.0 88/0 7 | 0.102 0.144 121.2 0.176 0.22 111.6 7/0 0 | film:O1 film:O2 film:O9 rough:O1 rough:O2 rough:O3
+    4.5  6.0 | 0.098 0.127 123.0 0.153 0.207 115.0 142/0 11 | 0.102 0.144 121.2 0.176 0.22 111.6 13/0 0 | film:O1 film:O2 film:O9 rough:O1 rough:O2 rough:O3
+    4.5  8.0 | 0.098 0.127 123.0 0.153 0.207 115.0 243/0 14 | 0.104 0.144 121.2 0.176 0.22 111.6 25/0 0 | film:O1 film:O2 film:O9 rough:O1 rough:O2 rough:O3
+    4.5 10.0 | 0.093 0.125 123.2 0.153 0.207 115.0 325/0 6 | 0.107 0.144 121.2 0.172 0.216 111.8 34/0 0 | film:O1 film:O2 film:O9 rough:O1 rough:O2 rough:O3
+    5.0  3.0 | 0.095 0.134 122.6 0.153 0.207 115.0 10/0 3 | 0.104 0.143 121.4 0.175 0.218 111.8 2/0 1 | film:O1 film:O2 film:O9 rough:O1 rough:O2 rough:O3 rough:O9
+    5.0  4.0 | 0.101 0.13 122.8 0.153 0.207 115.0 23/0 5 | 0.104 0.143 121.4 0.175 0.218 111.8 4/0 1 | film:O1 film:O2 film:O9 rough:O1 rough:O2 rough:O3 rough:O9
+    5.0  5.0 | 0.098 0.128 123.0 0.153 0.207 115.0 88/0 8 | 0.1 0.143 121.6 0.175 0.218 111.8 7/0 0 | film:O1 film:O2 film:O9 rough:O1 rough:O2 rough:O3
+    5.0  6.0 | 0.093 0.125 123.2 0.153 0.207 115.0 142/0 16 | 0.1 0.143 121.6 0.175 0.218 111.8 13/0 0 | film:O1 film:O2 film:O9 rough:O1 rough:O2 rough:O3
+    5.0  8.0 | 0.093 0.125 123.2 0.153 0.207 115.0 243/0 16 | 0.102 0.143 121.6 0.175 0.218 111.8 25/0 0 | film:O1 film:O2 film:O9 rough:O1 rough:O2 rough:O3
+    5.0 10.0 | 0.094 0.125 123.2 0.153 0.207 115.0 325/0 9 | 0.105 0.143 121.6 0.166 0.214 112.2 34/0 0 | film:O1 film:O2 film:O9 rough:O1 rough:O2 rough:O3
+    5.5  3.0 | 0.101 0.132 122.8 0.155 0.205 115.0 10/0 4 | 0.111 0.145 121.2 0.175 0.218 111.8 2/0 1 | film:O1 film:O9 rough:O1 rough:O2 rough:O3 rough:O9
+    5.5  4.0 | 0.096 0.128 123.0 0.155 0.205 115.0 23/0 5 | 0.111 0.145 121.2 0.175 0.218 111.8 4/0 1 | film:O1 film:O9 rough:O1 rough:O2 rough:O3 rough:O9
+    5.5  5.0 | 0.093 0.127 123.2 0.155 0.205 115.0 88/0 10 | 0.105 0.145 121.4 0.175 0.218 111.8 7/0 1 | film:O1 film:O9 rough:O1 rough:O2 rough:O3 rough:O9
+    5.5  6.0 | 0.093 0.127 123.2 0.155 0.205 115.0 142/0 20 | 0.102 0.143 121.6 0.175 0.218 111.8 13/0 0 | film:O1 film:O9 rough:O1 rough:O2 rough:O3
+    5.5  8.0 | 0.086 0.123 123.4 0.155 0.205 115.0 243/0 22 | 0.095 0.141 122.0 0.175 0.218 111.8 25/0 1 | film:O1 film:O9 rough:O1 rough:O2 rough:O3 rough:O9
+    5.5 10.0 | 0.088 0.123 123.4 0.155 0.205 115.0 325/0 10 | 0.098 0.141 122.0 0.168 0.214 112.2 34/0 1 | film:O1 film:O9 rough:O1 rough:O2 rough:O3 rough:O9
+    6.0  3.0 | 0.101 0.13 122.8 0.153 0.207 115.0 10/0 4 | 0.11 0.145 121.4 0.175 0.218 111.8 2/0 2 | film:O1 film:O2 film:O9 rough:O1 rough:O2 rough:O3 rough:O9
+    6.0  4.0 | 0.098 0.127 123.0 0.153 0.207 115.0 23/0 7 | 0.11 0.145 121.4 0.175 0.218 111.8 4/0 2 | film:O1 film:O2 film:O9 rough:O1 rough:O2 rough:O3 rough:O9
+    6.0  5.0 | 0.091 0.125 123.2 0.153 0.207 115.0 88/0 11 | 0.11 0.145 121.4 0.175 0.218 111.8 7/0 2 | film:O1 film:O2 film:O9 rough:O1 rough:O2 rough:O3 rough:O9
+    6.0  6.0 | 0.088 0.123 123.4 0.153 0.207 115.0 142/0 20 | 0.107 0.145 121.6 0.175 0.218 111.8 13/0 2 | film:O1 film:O2 film:O9 rough:O1 rough:O2 rough:O3 rough:O9
+    6.0  8.0 | 0.088 0.123 123.4 0.153 0.207 115.0 243/0 24 | 0.098 0.143 122.0 0.175 0.218 111.8 25/0 2 | film:O1 film:O2 film:O9 rough:O1 rough:O2 rough:O3 rough:O9
+    6.0 10.0 | 0.083 0.121 123.6 0.153 0.207 115.0 325/0 13 | 0.098 0.139 122.4 0.162 0.212 112.4 34/0 2 | film:O2 film:O9 rough:O1 rough:O2 rough:O9
+THE CHOICE: NO CANDIDATE QUALIFIES. Nothing is made (the bars: closed unmade by name).
