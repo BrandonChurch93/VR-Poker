@@ -115,3 +115,16 @@ for yy in range(Y0, Y1 + 1):
     for xx in range(X0, X1 + 1):
         fs = (share[yy - Y0, xx - X0, 4] + share[yy - Y0, xx - X0, 12]) / 64
         if fs > 0: print(f"    ({xx},{yy}) fill {fs:.2f}, behind in its own paint {share[yy - Y0, xx - X0, 3] / 64:.2f}: ({rgb[yy - Y0, xx - X0, 0]:.0f},{rgb[yy - Y0, xx - X0, 1]:.0f},{rgb[yy - Y0, xx - X0, 2]:.0f}) luma {lum[yy - Y0, xx - X0]:.0f}")
+if (X1 - X0 + 1) * (Y1 - Y0 + 1) <= 80:
+    print("  every px of the box by what is nearest the eye (shares of the px):")
+    for yy in range(Y0, Y1 + 1):
+        for xx in range(X0, X1 + 1):
+            sh = share[yy - Y0, xx - X0] / 64
+            print(f"    ({xx},{yy}) luma {lum[yy - Y0, xx - X0]:.0f} ({rgb[yy - Y0, xx - X0, 0]:.0f},{rgb[yy - Y0, xx - X0, 1]:.0f},{rgb[yy - Y0, xx - X0, 2]:.0f}): " + "; ".join(f"{NAMES[k]} {sh[k]:.2f}" for k in range(len(NAMES)) if sh[k] > 0))
+ov = []
+for xx in range(X0, X1 + 1):
+    col_ = share[:, xx - X0] / 64; tt_ = np.nonzero(col_[:, 5] >= 0.3)[0]
+    if not len(tt_): continue
+    for yi in range(0, tt_[0]):
+        if col_[yi, 9] >= 0.5: ov.append((xx, Y0 + yi, lum[yi, xx - X0], col_[yi, 9]))
+print(f"  px of the box that are half or more the lining and stand ABOVE their column's highest px holding 0.3 or more of the upper teeth: {len(ov)}" + ("" if not ov else ": " + "; ".join(f"({x},{y}) luma {l:.0f}, lining {q_:.2f}" for x, y, l, q_ in ov)))
