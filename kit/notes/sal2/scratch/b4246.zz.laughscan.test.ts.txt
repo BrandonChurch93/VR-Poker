@@ -1,0 +1,44 @@
+// scratch (never committed): the three men's hash by tick and every game laugh's record of its start.
+import { createHash } from "node:crypto";
+import { writeFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import type { ManName, World } from "../src/core/world";
+import { readTheList } from "../src/sound/testing/listread";
+
+const LABEL = process.env.LABEL ?? "x";
+const SEEDS = (process.env.SEEDS ?? "1987,2,3").split(",").map(Number);
+const MEN: ManName[] = ["Sal", "Vince", "Donnie"] as ManName[];
+describe("scan", () => {
+  for (const seed of SEEDS) {
+    it(`seed ${seed}`, async () => {
+      await readTheList();
+      const night = startNight({ preset: "night.first" as never, seed, mode: "capture", autoplay: true });
+      const per: string[] = [];
+      let chain = createHash("sha256").update(String(seed)).digest("hex");
+      let chainGT = chain;
+      const laughs: string[] = [];
+      let last = 0;
+      for (let n = 0; n < 90000 && !(night.engine.world as World).game.over; n++) {
+        night.engine.step(1);
+        const w = night.engine.world as World;
+        last = w.tick;
+        const h = createHash("sha256").update(JSON.stringify(w.men)).digest("hex");
+        per.push(`${w.tick} ${h.slice(0, 12)}`);
+        chain = createHash("sha256").update(chain).update(h).digest("hex");
+        chainGT = createHash("sha256").update(chainGT).update(JSON.stringify(w.game)).update(JSON.stringify(w.talk)).digest("hex");
+        for (const m of MEN) {
+          const s = w.men[m];
+          if (s.action === "laugh" && s.actionSince === w.tick) {
+            const rows = [...w.talk.speaking, ...w.talk.started, ...w.talk.coming].filter((l) => l.speaker === m);
+            laughs.push(`${m} ${w.tick} variant ${s.variant} lineId ${s.lineId ?? "none"} lineSince ${s.lineSince} lastLineId ${s.lastLineId ?? "none"} atStart ${s.lineAtStart ?? "none"} sinceAtStart ${s.lineSinceAtStart} talk ${rows.map((l) => `${l.lineId}@${l.startTick}`).join(",") || "none"}`);
+          }
+        }
+      }
+      writeFileSync(`/tmp/k/thirteen/laugh/${LABEL}.${seed}.ticks.txt`, per.join("\n") + "\n");
+      writeFileSync(`/tmp/k/thirteen/laugh/${LABEL}.${seed}.laughs.txt`, laughs.join("\n") + "\n");
+      console.log(`MEASURED ${LABEL} seed ${seed}: last tick ${last}; chained sha256 of world.men by tick ${chain.slice(0, 16)}; of world.game and world.talk ${chainGT.slice(0, 16)}; laughs begun ${laughs.length}`);
+      expect(last).toBeGreaterThan(0);
+    }, 600_000);
+  }
+});

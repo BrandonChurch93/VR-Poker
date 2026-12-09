@@ -1,0 +1,734 @@
+// SCRATCH (never committed): a Node bench for forms of Sal's collar wings. The man alone as drawn at tick 0, a depth
+// raster from any eye (as the jaw row of tests/scene.sal.collar.browser.test.ts reads): the count of collar px over
+// face px (head at or over file height 0.436) and the readers' upright run, for a list of forms and eyes.
+import { mkdirSync, writeFileSync } from "node:fs";
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { makeWorldTake, worldAt } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { joinFromDisk } from "../src/scenes/sal/built/testing";
+import { readTheList } from "../src/sound/testing/listread";
+
+type Tier = "rough" | "film";
+const OUT = "/tmp/k/thirteen/bench";
+const CLOTH_MESH: Record<Tier, string> = { rough: "sal_body", film: "sal_shirt" };
+const FACE_FROM = 0.436;
+const RUN_NEAR_W = 0.03;
+interface View { name: string; eye: number[]; aim: number[]; fov: number; w: number; h: number }
+const CLOSE_AIM = [0.03, 1.16, -0.58];
+const VIEWS: View[] = [
+  { name: "close", eye: [0, 1.25, 0.9], aim: CLOSE_AIM, fov: 30, w: 768, h: 768 },
+  { name: "seat", eye: [0, 1.2, 0.9], aim: [0, 1.0246, -0.0845], fov: 70, w: 1280, h: 960 },
+  { name: "eL", eye: [-0.032, 1.2, 0.9], aim: CLOSE_AIM, fov: 30, w: 768, h: 768 },
+  { name: "eR", eye: [0.032, 1.2, 0.9], aim: CLOSE_AIM, fov: 30, w: 768, h: 768 },
+];
+for (const y of [1.1, 1.2, 1.3]) for (const x of [-0.15, 0, 0.15]) VIEWS.push({ name: `x${x}_y${y}`, eye: [x, y, 0.9], aim: CLOSE_AIM, fov: 30, w: 768, h: 768 });
+
+interface Arr { size: number; data: number[]; ctor: new (a: number[]) => THREE.TypedArray; norm: boolean }
+interface State { arrs: Record<string, Arr>; morphs: Record<string, Arr[]>; index: number[]; wing: Set<number> }
+interface Ctx {
+  tier: Tier;
+  cloth: THREE.Mesh;
+  head: THREE.Mesh;
+  meshes: THREE.Mesh[];
+  base: State;
+  /** world = M file + t for the wings' points at rest (a least-squares fit), and its inverse. */
+  toWorld: THREE.Matrix4;
+  toFile: THREE.Matrix4;
+  /** The head's points in the cloth's file space, with their head-file height. */
+  headFile: Float32Array;
+  headHigh: Float32Array;
+  /** Every other mesh's points (not the wings, not the head) in the cloth's file space. */
+  restFile: Float32Array;
+  bare: Map<string, { depth: Float32Array; kind: Uint8Array; high: Float32Array; cam: THREE.PerspectiveCamera; faceWide: Map<number, Uint8Array> }>;
+  front?: (x: number, y: number) => number;
+  drawn: Float32Array[];
+  wingRootOf: (i: number) => boolean;
+  dispose: () => void;
+}
+const sm = (t: number): number => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
+
+async function setup(tier: Tier): Promise<Ctx> {
+  const take = makeWorldTake({ preset: "night.later", seed: 1987, line: "D2.10", captions: false });
+  const man = await joinFromDisk(tier);
+  seatSal(man, config);
+  man.drawAt(worldAt(take, 0), 0);
+  man.root.updateMatrixWorld(true);
+  const shown = (o: THREE.Object3D): boolean => { for (let p: THREE.Object3D | null = o; p; p = p.parent) if (!p.visible) return false; return true; };
+  const meshes: THREE.Mesh[] = [];
+  man.root.traverse((o) => {
+    const m = o as THREE.Mesh;
+    if (!m.isMesh || !shown(m)) return;
+    const mat = (Array.isArray(m.material) ? m.material[0] : m.material) as THREE.Material;
+    if (mat.transparent && mat.opacity < 0.5) return;
+    meshes.push(m);
+  });
+  const head = meshes.find((m) => m.name === "head")!;
+  const cloth = meshes.find((m) => m.name === CLOTH_MESH[tier])!;
+  const g = cloth.geometry;
+  const file = g.getAttribute("position");
+  const colour = g.getAttribute("color");
+  const index = g.index;
+  const count = file.count;
+  const root = new Int32Array(count);
+  for (let i = 0; i < count; i++) root[i] = i;
+  const find = (a: number): number => { while (root[a] !== a) { root[a] = root[root[a]!]!; a = root[a]!; } return a; };
+  const join = (a: number, b: number): void => { a = find(a); b = find(b); if (a !== b) root[b] = a; };
+  const placed = new Map<string, number>();
+  for (let i = 0; i < count; i++) {
+    const key = `${Math.round(file.getX(i) * 20000)},${Math.round(file.getY(i) * 20000)},${Math.round(file.getZ(i) * 20000)}`;
+    const was = placed.get(key);
+    if (was === undefined) placed.set(key, i); else join(was, i);
+  }
+  const faces = (index ? index.count : count) / 3;
+  const corner = (f: number, k: number): number => (index ? index.getX(f * 3 + k) : f * 3 + k);
+  for (let f = 0; f < faces; f++) { join(corner(f, 0), corner(f, 1)); join(corner(f, 0), corner(f, 2)); }
+  const cream = (i: number): boolean => tier === "film" || !colour || (colour.getX(i) > 0.55 && colour.getY(i) > 0.4);
+  const boxes = new Map<number, { points: number; creamPoints: number; y0: number; y1: number; x0: number; x1: number }>();
+  for (let i = 0; i < count; i++) {
+    const r = find(i);
+    let box = boxes.get(r);
+    if (!box) { box = { points: 0, creamPoints: 0, y0: Infinity, y1: -Infinity, x0: Infinity, x1: -Infinity }; boxes.set(r, box); }
+    box.points++; if (cream(i)) box.creamPoints++;
+    box.y0 = Math.min(box.y0, file.getY(i)); box.y1 = Math.max(box.y1, file.getY(i)); box.x0 = Math.min(box.x0, file.getX(i)); box.x1 = Math.max(box.x1, file.getX(i));
+  }
+  const wingRoots = new Set<number>();
+  for (const [r, box] of boxes) {
+    if (box.creamPoints * 2 < box.points) continue;
+    if (box.y0 < 0.92 || box.y0 > 0.96 || box.y1 < 1.05 || box.x1 - box.x0 >= 0.2) continue;
+    wingRoots.add(r);
+  }
+  const wing = new Set<number>();
+  for (let i = 0; i < count; i++) if (wingRoots.has(find(i))) wing.add(i);
+  const arrs: Record<string, Arr> = {};
+  for (const k of Object.keys(g.attributes)) {
+    const a = g.getAttribute(k) as THREE.BufferAttribute;
+    arrs[k] = { size: a.itemSize, data: Array.from(a.array as ArrayLike<number>), ctor: a.array.constructor as never, norm: a.normalized };
+  }
+  const morphs: Record<string, Arr[]> = {};
+  for (const k of Object.keys(g.morphAttributes ?? {})) morphs[k] = (g.morphAttributes[k] as THREE.BufferAttribute[]).map((a) => ({ size: a.itemSize, data: Array.from(a.array as ArrayLike<number>), ctor: a.array.constructor as never, norm: a.normalized }));
+  console.log(`${tier}: cloth ${cloth.name}: morphs ${Object.keys(morphs).map((k) => `${k} x${morphs[k]!.length}`).join(", ") || "none"}, relative ${g.morphTargetsRelative}, influences ${JSON.stringify(cloth.morphTargetInfluences ?? null)}; attributes ${Object.keys(arrs).map((k) => `${k}:${arrs[k]!.size}`).join(" ")}; side ${(Array.isArray(cloth.material) ? cloth.material[0]! : cloth.material).side}`);
+  const base: State = { arrs, morphs, index: index ? Array.from(index.array as ArrayLike<number>) : Array.from({ length: count }, (_, i) => i), wing };
+  const v = new THREE.Vector3();
+  const drawn = meshes.map((m) => {
+    const n = m.geometry.getAttribute("position").count;
+    const out = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) { m.getVertexPosition(i, v).applyMatrix4(m.matrixWorld); out.set([v.x, v.y, v.z], i * 3); }
+    return out;
+  });
+  // the fit world = A file + t over the wings' points (normal equations, 4 unknowns a coordinate)
+  const dc = drawn[meshes.indexOf(cloth)]!;
+  const N = [0, 0, 0, 0].map(() => [0, 0, 0, 0]);
+  const R = [0, 0, 0].map(() => [0, 0, 0, 0]);
+  for (const i of wing) {
+    const p = [file.getX(i), file.getY(i), file.getZ(i), 1];
+    for (let a = 0; a < 4; a++) { for (let b = 0; b < 4; b++) N[a]![b]! += p[a]! * p[b]!; for (let c = 0; c < 3; c++) R[c]![a]! += dc[i * 3 + c]! * p[a]!; }
+  }
+  const N4 = new THREE.Matrix4().set(N[0]![0]!, N[0]![1]!, N[0]![2]!, N[0]![3]!, N[1]![0]!, N[1]![1]!, N[1]![2]!, N[1]![3]!, N[2]![0]!, N[2]![1]!, N[2]![2]!, N[2]![3]!, N[3]![0]!, N[3]![1]!, N[3]![2]!, N[3]![3]!).invert();
+  const sol = R.map((r) => new THREE.Vector4(r[0]!, r[1]!, r[2]!, r[3]!).applyMatrix4(N4));
+  const toWorld = new THREE.Matrix4().set(sol[0]!.x, sol[0]!.y, sol[0]!.z, sol[0]!.w, sol[1]!.x, sol[1]!.y, sol[1]!.z, sol[1]!.w, sol[2]!.x, sol[2]!.y, sol[2]!.z, sol[2]!.w, 0, 0, 0, 1);
+  const toFile = toWorld.clone().invert();
+  let rms = 0;
+  for (const i of wing) { v.set(file.getX(i), file.getY(i), file.getZ(i)).applyMatrix4(toWorld); rms += (v.x - dc[i * 3]!) ** 2 + (v.y - dc[i * 3 + 1]!) ** 2 + (v.z - dc[i * 3 + 2]!) ** 2; }
+  console.log(`${tier}: wings ${wingRoots.size} islands, ${wing.size} points; fit file -> room rms ${(Math.sqrt(rms / wing.size) * 1000).toFixed(2)} mm; room = ${toWorld.elements.map((x) => x.toFixed(3)).join(" ")}`);
+  const hp = head.geometry.getAttribute("position");
+  if (process.env.NAMES) console.log(`${tier}: meshes ${meshes.map((m) => `${m.name}(${m.geometry.getAttribute("position").count}${m.visible ? "" : " hidden"})`).join(", ")}`);
+  const hb0 = new THREE.Box3().setFromBufferAttribute(hp as THREE.BufferAttribute);
+  head.geometry.computeBoundingBox();
+  const hb = head.geometry.boundingBox!;
+  console.log(`${tier}: head file box y ${hb.min.y.toFixed(4)} to ${hb.max.y.toFixed(4)} (the drawn box; the points alone ${hb0.min.y.toFixed(4)} to ${hb0.max.y.toFixed(4)}); morphs ${Object.keys(head.geometry.morphAttributes).join(",")}`);
+  const dh = drawn[meshes.indexOf(head)]!;
+  const headFile = new Float32Array(hp.count * 3);
+  const headHigh = new Float32Array(hp.count);
+  for (let i = 0; i < hp.count; i++) { v.set(dh[i * 3]!, dh[i * 3 + 1]!, dh[i * 3 + 2]!).applyMatrix4(toFile); headFile.set([v.x, v.y, v.z], i * 3); headHigh[i] = (hp.getY(i) - hb.min.y) / (hb.max.y - hb.min.y); }
+  const rest: number[] = [];
+  meshes.forEach((m, k) => {
+    if (m === head) return;
+    const d = drawn[k]!;
+    for (let i = 0; i < d.length / 3; i++) { if (m === cloth && wing.has(i)) continue; v.set(d[i * 3]!, d[i * 3 + 1]!, d[i * 3 + 2]!).applyMatrix4(toFile); rest.push(v.x, v.y, v.z); }
+  });
+  return { tier, cloth, head, meshes, base, toWorld, toFile, headFile, headHigh, restFile: Float32Array.from(rest), bare: new Map(), drawn, wingRootOf: (i) => wing.has(i), dispose: () => man.dispose() };
+}
+
+function camOf(view: View): THREE.PerspectiveCamera {
+  const cam = new THREE.PerspectiveCamera(view.fov, view.w / view.h, 0.05, 30);
+  cam.position.set(view.eye[0]!, view.eye[1]!, view.eye[2]!);
+  cam.lookAt(view.aim[0]!, view.aim[1]!, view.aim[2]!);
+  cam.updateMatrixWorld(true);
+  cam.updateProjectionMatrix();
+  return cam;
+}
+
+/** Rasters triangles (room points) into a depth buffer; `put` is called for each px won. */
+function raster(cam: THREE.PerspectiveCamera, W: number, H: number, room: ArrayLike<number>, tri: (f: number) => [number, number, number] | null, tris: number, side: THREE.Side, flipped: boolean, depth: Float32Array, put: (at: number, a: number, b: number, c: number, wa: number, wb: number, wc: number) => void): void {
+  const n = room.length / 3;
+  const sx = new Float32Array(n), sy = new Float32Array(n), sz = new Float32Array(n);
+  const v = new THREE.Vector3(), e = new THREE.Vector3();
+  for (let i = 0; i < n; i++) {
+    v.set(room[i * 3]!, room[i * 3 + 1]!, room[i * 3 + 2]!);
+    const behind = e.copy(v).applyMatrix4(cam.matrixWorldInverse).z > -cam.near;
+    v.project(cam);
+    sx[i] = (v.x * 0.5 + 0.5) * W; sy[i] = (1 - (v.y * 0.5 + 0.5)) * H; sz[i] = behind ? NaN : v.z;
+  }
+  for (let f = 0; f < tris; f++) {
+    const t = tri(f);
+    if (!t) continue;
+    const [a, b, c] = t;
+    const az = sz[a]!, bz = sz[b]!, cz = sz[c]!;
+    if (Number.isNaN(az) || Number.isNaN(bz) || Number.isNaN(cz)) continue;
+    const ax = sx[a]!, ay = sy[a]!, bx = sx[b]!, by = sy[b]!, cx = sx[c]!, cy = sy[c]!;
+    const area = (bx - ax) * (cy - ay) - (cx - ax) * (by - ay);
+    if (area === 0) continue;
+    const front = area < 0 !== flipped;
+    if (side === THREE.FrontSide && !front) continue;
+    if (side === THREE.BackSide && front) continue;
+    const x0 = Math.max(0, Math.floor(Math.min(ax, bx, cx))), x1 = Math.min(W - 1, Math.ceil(Math.max(ax, bx, cx)));
+    const y0 = Math.max(0, Math.floor(Math.min(ay, by, cy))), y1 = Math.min(H - 1, Math.ceil(Math.max(ay, by, cy)));
+    for (let y = y0; y <= y1; y++) {
+      const py = y + 0.5;
+      for (let x = x0; x <= x1; x++) {
+        const px = x + 0.5;
+        const wa = ((bx - px) * (cy - py) - (cx - px) * (by - py)) / area;
+        const wb = ((cx - px) * (ay - py) - (ax - px) * (cy - py)) / area;
+        const wc = 1 - wa - wb;
+        if (wa < 0 || wb < 0 || wc < 0) continue;
+        const z = wa * az + wb * bz + wc * cz;
+        const at = y * W + x;
+        if (z < depth[at]!) { depth[at] = z; put(at, a, b, c, wa, wb, wc); }
+      }
+    }
+  }
+}
+
+function bareOf(ctx: Ctx, view: View) {
+  let got = ctx.bare.get(view.name);
+  if (got) return got;
+  const W = view.w, H = view.h;
+  const cam = camOf(view);
+  const depth = new Float32Array(W * H).fill(Infinity), kind = new Uint8Array(W * H), high = new Float32Array(W * H);
+  ctx.meshes.forEach((m, k) => {
+    const idx = m.geometry.index;
+    const n = m.geometry.getAttribute("position").count;
+    const mat = (Array.isArray(m.material) ? m.material[0] : m.material) as THREE.Material;
+    const isHead = m === ctx.head;
+    const base = ctx.base;
+    const isCloth = m === ctx.cloth;
+    const tri = (f: number): [number, number, number] | null => {
+      if (isCloth) { const a = base.index[f * 3]!; return base.wing.has(a) ? null : [a, base.index[f * 3 + 1]!, base.index[f * 3 + 2]!]; }
+      const a = idx ? idx.getX(f * 3) : f * 3, b = idx ? idx.getX(f * 3 + 1) : f * 3 + 1, c = idx ? idx.getX(f * 3 + 2) : f * 3 + 2;
+      return [a, b, c];
+    };
+    raster(cam, W, H, ctx.drawn[k]!, tri, isCloth ? base.index.length / 3 : (idx ? idx.count : n) / 3, mat.side, m.matrixWorld.determinant() < 0, depth, (at, a, b, c, wa, wb, wc) => {
+      kind[at] = isHead ? 2 : m.name.startsWith("cigar") ? 4 : 3;
+      high[at] = isHead ? wa * ctx.headHigh[a]! + wb * ctx.headHigh[b]! + wc * ctx.headHigh[c]! : 0;
+    });
+  });
+  got = { depth, kind, high, cam, faceWide: new Map<number, Uint8Array>() };
+  ctx.bare.set(view.name, got);
+  return got;
+}
+
+interface Read { collarPx: number; widthPx: number; overFacePx: number; overHeadPx: number; runLeft: number; runRight: number; underRest: number; underHead: number; topRows: number }
+function measure(ctx: Ctx, view: View, st: State, roomOfWing: Float32Array, pic?: string): Read {
+  const W = view.w, H = view.h;
+  const b = bareOf(ctx, view);
+  const depth = Float32Array.from(b.depth);
+  const kindAll = Uint8Array.from(b.kind);
+  const mat = (Array.isArray(ctx.cloth.material) ? ctx.cloth.material[0] : ctx.cloth.material) as THREE.Material;
+  const tri = (f: number): [number, number, number] | null => {
+    const a = st.index[f * 3]!;
+    if (!st.wing.has(a)) return null;
+    return [a, st.index[f * 3 + 1]!, st.index[f * 3 + 2]!];
+  };
+  raster(b.cam, W, H, roomOfWing, tri, st.index.length / 3, mat.side, ctx.cloth.matrixWorld.determinant() < 0, depth, (at) => { kindAll[at] = 1; });
+  // the wings alone, to count what of them lies under the rest (the vest and the jacket) and under the head
+  const alone = new Float32Array(W * H).fill(Infinity);
+  let underRest = 0, underHead = 0;
+  raster(b.cam, W, H, roomOfWing, tri, st.index.length / 3, mat.side, ctx.cloth.matrixWorld.determinant() < 0, alone, () => {});
+  let topAlone = H, topSeen = H;
+  for (let at = 0; at < W * H; at++) { if (alone[at] === Infinity) continue; topAlone = Math.min(topAlone, Math.floor(at / W)); if (kindAll[at] === 1) { topSeen = Math.min(topSeen, Math.floor(at / W)); continue; } if (b.kind[at] === 3) underRest++; else if (b.kind[at] === 2) underHead++; }
+  let collarPx = 0, overFacePx = 0, overHeadPx = 0, left = W, right = -1;
+  const top = new Int32Array(W).fill(-1);
+  for (let y = H - 1; y >= 0; y--) for (let x = 0; x < W; x++) {
+    const at = y * W + x;
+    if (kindAll[at] !== 1) continue;
+    collarPx++; top[x] = y; left = Math.min(left, x); right = Math.max(right, x);
+    if (b.kind[at] === 2) { overHeadPx++; if (b.high[at]! >= FACE_FROM) overFacePx++; }
+  }
+  const widthPx = right >= left ? right - left + 1 : 0;
+  const near = RUN_NEAR_W * widthPx + 1, reach = Math.ceil(near), middle = (left + right) / 2;
+  const run = (from: number, to: number): number => {
+    let hi = Infinity, lo = -Infinity;
+    for (let x = from; x <= to; x++) {
+      const y = top[x]!;
+      if (y < 0) continue;
+      let beside = false;
+      for (let dy = -reach; dy <= reach && !beside; dy++) {
+        const yy = y + dy;
+        if (yy < 0 || yy >= H) continue;
+        for (let dx = -reach; dx <= reach; dx++) {
+          const xx = x + dx;
+          if (xx < 0 || xx >= W || dx * dx + dy * dy > near * near) continue;
+          if (kindAll[yy * W + xx] === 2) { beside = true; break; }
+        }
+      }
+      if (!beside) continue;
+      hi = Math.min(hi, y); lo = Math.max(lo, y);
+    }
+    return widthPx > 0 && lo >= hi ? (lo - hi + 1) / widthPx : 0;
+  };
+  if (pic) {
+    // 0 nothing, 1 wing, 2 head under the height, 3 face, 4 other, 5 wing over face
+    const out = new Uint8Array(W * H);
+    for (let at = 0; at < W * H; at++) { const k = kindAll[at]!; out[at] = k === 1 ? (b.kind[at] === 2 && b.high[at]! >= FACE_FROM ? 5 : 1) : k === 2 ? (b.high[at]! >= FACE_FROM ? 3 : 2) : k >= 3 ? 4 : 0; }
+    writeFileSync(`${OUT}/${pic}.${W}x${H}.kind`, out);
+  }
+  return { collarPx, widthPx, overFacePx, overHeadPx, runLeft: widthPx > 0 ? run(left, Math.ceil(middle) - 1) : 0, runRight: widthPx > 0 ? run(Math.ceil(middle), right) : 0, underRest, underHead, topRows: topSeen - topAlone };
+}
+
+const clone = (s: State): State => ({ arrs: Object.fromEntries(Object.entries(s.arrs).map(([k, a]) => [k, { ...a, data: a.data.slice() }])), morphs: Object.fromEntries(Object.entries(s.morphs).map(([k, l]) => [k, l.map((a) => ({ ...a, data: a.data.slice() }))])), index: s.index.slice(), wing: new Set(s.wing) });
+
+/** Splits in four the wings' triangles whose longest edge (file space) is over `edge`, `rounds` times. */
+function preSplit(st: State, edge: number, rounds: number, minY = -9): number {
+  const P = st.arrs.position!.data;
+  let added = 0;
+  for (let r = 0; r < rounds; r++) {
+    const mid = new Map<string, number>();
+    const len = (a: number, b: number): number => Math.hypot(P[a * 3]! - P[b * 3]!, P[a * 3 + 1]! - P[b * 3 + 1]!, P[a * 3 + 2]! - P[b * 3 + 2]!);
+    // an edge is split when any wing triangle that holds it is split: mark edges first so neighbours stay joined
+    const cutEdge = new Set<string>();
+    const ek = (a: number, b: number): string => { const ka = `${Math.round(P[a * 3]! * 20000)},${Math.round(P[a * 3 + 1]! * 20000)},${Math.round(P[a * 3 + 2]! * 20000)}`, kb = `${Math.round(P[b * 3]! * 20000)},${Math.round(P[b * 3 + 1]! * 20000)},${Math.round(P[b * 3 + 2]! * 20000)}`; return ka < kb ? ka + "|" + kb : kb + "|" + ka; };
+    for (let t = 0; t < st.index.length; t += 3) {
+      const a = st.index[t]!, b = st.index[t + 1]!, c = st.index[t + 2]!;
+      if (!st.wing.has(a)) continue;
+      if (Math.max(P[a * 3 + 1]!, P[b * 3 + 1]!, P[c * 3 + 1]!) < minY) continue;
+      if (len(a, b) > edge) cutEdge.add(ek(a, b));
+      if (len(b, c) > edge) cutEdge.add(ek(b, c));
+      if (len(c, a) > edge) cutEdge.add(ek(c, a));
+    }
+    if (cutEdge.size === 0) break;
+    const midOf = (a: number, b: number): number => {
+      const key = a < b ? `${a}_${b}` : `${b}_${a}`;
+      let m = mid.get(key);
+      if (m !== undefined) return m;
+      m = st.arrs.position!.data.length / 3;
+      for (const [k, A] of Object.entries(st.arrs)) for (let c = 0; c < A.size; c++) A.data.push(k === "skinIndex" || k === "skinWeight" ? A.data[a * A.size + c]! : (A.data[a * A.size + c]! + A.data[b * A.size + c]!) / 2);
+      for (const l of Object.values(st.morphs)) for (const A of l) for (let c = 0; c < A.size; c++) A.data.push((A.data[a * A.size + c]! + A.data[b * A.size + c]!) / 2);
+      st.wing.add(m); mid.set(key, m); added++;
+      return m;
+    };
+    const next: number[] = [];
+    for (let t = 0; t < st.index.length; t += 3) {
+      const a = st.index[t]!, b = st.index[t + 1]!, c = st.index[t + 2]!;
+      if (!st.wing.has(a)) { next.push(a, b, c); continue; }
+      const sab = cutEdge.has(ek(a, b)), sbc = cutEdge.has(ek(b, c)), sca = cutEdge.has(ek(c, a));
+      const cnt = +sab + +sbc + +sca;
+      if (cnt === 0) { next.push(a, b, c); continue; }
+      if (cnt === 3) { const ab = midOf(a, b), bc = midOf(b, c), ca = midOf(c, a); next.push(a, ab, ca, ab, b, bc, ca, bc, c, ab, bc, ca); continue; }
+      if (cnt === 1) {
+        if (sab) { const m = midOf(a, b); next.push(a, m, c, m, b, c); } else if (sbc) { const m = midOf(b, c); next.push(a, b, m, a, m, c); } else { const m = midOf(c, a); next.push(a, b, m, m, b, c); }
+        continue;
+      }
+      // two edges split
+      if (!sab) { const m1 = midOf(b, c), m2 = midOf(c, a); next.push(c, m2, m1, a, b, m1, a, m1, m2); } else if (!sbc) { const m1 = midOf(a, b), m2 = midOf(c, a); next.push(a, m1, m2, m1, b, c, m1, c, m2); } else { const m1 = midOf(a, b), m2 = midOf(b, c); next.push(b, m2, m1, a, m1, m2, a, m2, c); }
+    }
+    st.index = next;
+  }
+  return added;
+}
+
+/** The wings' points as drawn in the room: the cloth takes the state's attributes, then each point is posed. */
+function roomOf(ctx: Ctx, st: State): Float32Array {
+  const g = ctx.cloth.geometry;
+  for (const [k, A] of Object.entries(st.arrs)) g.setAttribute(k, new THREE.BufferAttribute(new A.ctor(A.data) as never, A.size, A.norm));
+  for (const [k, l] of Object.entries(st.morphs)) g.morphAttributes[k] = l.map((A) => new THREE.BufferAttribute(new A.ctor(A.data) as never, A.size, A.norm));
+  g.setIndex(st.index);
+  const n = st.arrs.position!.data.length / 3;
+  const out = new Float32Array(n * 3);
+  const v = new THREE.Vector3();
+  for (const i of st.wing) { ctx.cloth.getVertexPosition(i, v).applyMatrix4(ctx.cloth.matrixWorld); out.set([v.x, v.y, v.z], i * 3); }
+  return out;
+}
+
+interface Form {
+  name: string;
+  pre?: { edge: number; rounds: number; minY?: number };
+  raise?: { dx: number; dy: number; y0: number; y1: number; x0: number; x1: number };
+  /** After the raise: the cloth goes onto an upright round wall about (xa, za), radius r, by the raise's weight to the power p; never before `front` m over the rest's front. */
+  band?: { xa: number; za: number; r: number; p?: number; y0?: number; y1?: number; rTop?: number; zaTop?: number; keep?: number };
+  /**
+   * After the raise: each row of a wing (file height) is set beside the jaw. From every eye of the list the row's
+   * points are asked how far out (|x|) they must go to stand off the face's px by `gap` px; the row's breadth is
+   * then laid from that place outward (never under `breadth` m), every point keeping its share of the row.
+   * `before`: the cloth is kept that many m before the rest's front (the vest and the jacket), by the raise's weight.
+   */
+  beside?: { gap: number; breadth: number; bin?: number; before?: number; eyes?: string[]; clamp?: boolean; zBack?: number; seen?: number; smooth?: number; depth?: { deep: number; ya: number; yb: number; view?: string; rows?: [number, number]; half?: number; flat?: boolean }; noRows?: boolean };
+}
+
+/** Is the room point over the face's px (spread by `gap` px) from this eye? */
+function overFace(ctx: Ctx, view: View, gap: number, x: number, y: number, z: number, v: THREE.Vector3): boolean {
+  const b = bareOf(ctx, view);
+  let m = b.faceWide.get(gap);
+  if (!m) {
+    const W = view.w, H = view.h;
+    const face = new Uint8Array(W * H);
+    for (let at = 0; at < W * H; at++) face[at] = b.kind[at] === 2 && b.high[at]! >= FACE_FROM ? 1 : 0;
+    // spread by gap px (a square, two passes)
+    const g = Math.ceil(gap);
+    const row = new Uint8Array(W * H);
+    for (let yy = 0; yy < H; yy++) { let run = 0; for (let xx = 0; xx < W + g; xx++) { if (xx < W && face[yy * W + xx]) run = 2 * g + 1; if (run > 0 && xx - g >= 0 && xx - g < W) row[yy * W + xx - g] = 1; run--; } }
+    m = new Uint8Array(W * H);
+    for (let xx = 0; xx < W; xx++) { let run = 0; for (let yy = 0; yy < H + g; yy++) { if (yy < H && row[yy * W + xx]) run = 2 * g + 1; if (run > 0 && yy - g >= 0 && yy - g < H) m[(yy - g) * W + xx] = 1; run--; } }
+    b.faceWide.set(gap, m);
+  }
+  v.set(x, y, z).project(b.cam);
+  const px = Math.floor((v.x * 0.5 + 0.5) * view.w), py = Math.floor((1 - (v.y * 0.5 + 0.5)) * view.h);
+  if (px < 0 || py < 0 || px >= view.w || py >= view.h) return false;
+  return m[py * view.w + px] === 1;
+}
+
+/** The rest's front (file z) on a 2 mm grid of file x, y: the vest, the jacket and the cloth that is no wing. */
+function restFront(ctx: Ctx): (x: number, y: number) => number {
+  if (ctx.front) return ctx.front;
+  const X0 = -0.3, Y0 = 0.85, CELL = 0.002, NX = 300, NY = 250;
+  const zmax = new Float32Array(NX * NY).fill(-9);
+  const v = new THREE.Vector3();
+  ctx.meshes.forEach((m, k) => {
+    if (m === ctx.head) return;
+    const d = ctx.drawn[k]!;
+    const n = d.length / 3;
+    const f = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) { v.set(d[i * 3]!, d[i * 3 + 1]!, d[i * 3 + 2]!).applyMatrix4(ctx.toFile); f.set([v.x, v.y, v.z], i * 3); }
+    const isCloth = m === ctx.cloth;
+    const idx = m.geometry.index;
+    const tris = isCloth ? ctx.base.index.length / 3 : (idx ? idx.count : n) / 3;
+    for (let t = 0; t < tris; t++) {
+      let a: number, b: number, c: number;
+      if (isCloth) { a = ctx.base.index[t * 3]!; if (ctx.base.wing.has(a)) continue; b = ctx.base.index[t * 3 + 1]!; c = ctx.base.index[t * 3 + 2]!; }
+      else { a = idx ? idx.getX(t * 3) : t * 3; b = idx ? idx.getX(t * 3 + 1) : t * 3 + 1; c = idx ? idx.getX(t * 3 + 2) : t * 3 + 2; }
+      const ax = (f[a * 3]! - X0) / CELL, ay = (f[a * 3 + 1]! - Y0) / CELL, bx = (f[b * 3]! - X0) / CELL, by = (f[b * 3 + 1]! - Y0) / CELL, cx = (f[c * 3]! - X0) / CELL, cy = (f[c * 3 + 1]! - Y0) / CELL;
+      const area = (bx - ax) * (cy - ay) - (cx - ax) * (by - ay);
+      if (area === 0) continue;
+      const x0 = Math.max(0, Math.floor(Math.min(ax, bx, cx))), x1 = Math.min(NX - 1, Math.ceil(Math.max(ax, bx, cx)));
+      const y0 = Math.max(0, Math.floor(Math.min(ay, by, cy))), y1 = Math.min(NY - 1, Math.ceil(Math.max(ay, by, cy)));
+      for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+        const px = x + 0.5, py = y + 0.5;
+        const wa = ((bx - px) * (cy - py) - (cx - px) * (by - py)) / area, wb = ((cx - px) * (ay - py) - (ax - px) * (cy - py)) / area, wc = 1 - wa - wb;
+        if (wa < -0.02 || wb < -0.02 || wc < -0.02) continue;
+        const z = wa * f[a * 3 + 2]! + wb * f[b * 3 + 2]! + wc * f[c * 3 + 2]!;
+        if (z > zmax[y * NX + x]!) zmax[y * NX + x] = z;
+      }
+    }
+  });
+  ctx.front = (x, y) => {
+    const cx = Math.round((x - X0) / CELL - 0.5), cy = Math.round((y - Y0) / CELL - 0.5);
+    let z = -9;
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const xx = cx + dx, yy = cy + dy; if (xx < 0 || yy < 0 || xx >= NX || yy >= NY) continue; z = Math.max(z, zmax[yy * NX + xx]!); }
+    return z;
+  };
+  return ctx.front;
+}
+
+/** The rows of one form: what `beside` did, for the print. */
+function besideRows(ctx: Ctx, st: State, weight: Map<number, number>, f: NonNullable<Form["beside"]>): string {
+  const P = st.arrs.position!.data;
+  const bin = f.bin ?? 0.0025;
+  const views = (f.eyes ?? VIEWS.map((q) => q.name)).map((n) => VIEWS.find((q) => q.name === n)!);
+  const v = new THREE.Vector3(), r = new THREE.Vector3();
+  const NB = Math.ceil(0.4 / bin), Y0 = 0.9;
+  const rowOf = (y: number): number => Math.max(0, Math.min(NB - 1, Math.floor((y - Y0) / bin)));
+  const lines: string[] = [];
+  if (f.depth) {
+    // the jaw's edge: how far from the eye the face's outermost px stand (the middle of the rows named), and the
+    // raised cloth is set that far from the eye plus `deep`, by its file height from ya (nothing) to yb (all)
+    const view = VIEWS.find((q) => q.name === (f.depth!.view ?? "close"))!;
+    const b = bareOf(ctx, view);
+    const lin = (zn: number): number => (2 * b.cam.near * b.cam.far) / (b.cam.far + b.cam.near - zn * (b.cam.far - b.cam.near));
+    const [r0, r1] = f.depth.rows ?? [388, 500];
+    const ds: number[] = [];
+    const DL = new Float32Array(view.h).fill(NaN), DR = new Float32Array(view.h).fill(NaN);
+    for (let y = r0; y <= r1; y++) {
+      let l = -1, rr = -1;
+      for (let x = 0; x < view.w; x++) if (b.kind[y * view.w + x] === 2 && b.high[y * view.w + x]! >= FACE_FROM) { if (l < 0) l = x; rr = x; }
+      if (l < 0) continue;
+      DL[y] = Math.max(lin(b.depth[y * view.w + l]!), lin(b.depth[y * view.w + l + 1]!));
+      // the cigar lies over the face's right edge on some rows: those rows are not read
+      if (b.kind[y * view.w + rr + 2] !== 4) DR[y] = Math.max(lin(b.depth[y * view.w + rr]!), lin(b.depth[y * view.w + rr - 1]!));
+      ds.push(DL[y]!); if (!Number.isNaN(DR[y]!)) ds.push(DR[y]!);
+    }
+    ds.sort((a, c) => a - c);
+    const D0 = ds[Math.floor(ds.length / 2)]!;
+    const half = f.depth.half ?? 8;
+    const med = (a: Float32Array): Float32Array => { const o = new Float32Array(view.h).fill(NaN); for (let y = r0; y <= r1; y++) { const q: number[] = []; for (let d = -half; d <= half; d++) { const v2 = a[y + d]; if (v2 !== undefined && !Number.isNaN(v2)) q.push(v2); } if (q.length) { q.sort((x1, x2) => x1 - x2); o[y] = q[Math.floor(q.length / 2)]!; } } return o; };
+    const ML = med(DL), MR = med(DR);
+    const rowD = (a: Float32Array, py: number): number => { const y = Math.max(r0, Math.min(r1, py)); const q = a[y]!; return Number.isNaN(q) ? D0 : q; };
+    const e = new THREE.Vector3();
+    const zDir = new THREE.Vector3(0, 0, 1).transformDirection(ctx.toWorld).transformDirection(b.cam.matrixWorldInverse);
+    let n = 0, most = 0;
+    for (const [i, w] of weight) {
+      if (w <= 0) continue;
+      const t = sm((P[i * 3 + 1]! - f.depth.ya) / (f.depth.yb - f.depth.ya));
+      if (t <= 0) continue;
+      r.set(P[i * 3]!, P[i * 3 + 1]!, P[i * 3 + 2]!).applyMatrix4(ctx.toWorld);
+      const dist = -e.copy(r).applyMatrix4(b.cam.matrixWorldInverse).z;
+      v.copy(r).project(b.cam);
+      const py = Math.floor((1 - (v.y * 0.5 + 0.5)) * view.h);
+      // the image's left is his right side (x under 0 in the file)
+      const D = f.depth.flat ? D0 : rowD(P[i * 3]! < 0 ? ML : MR, py);
+      // a step of 1 m along the file's z brings the point zDir.z nearer in the eye's own z (negative z is away)
+      const dz = (dist - (D + f.depth.deep)) / zDir.z;
+      P[i * 3 + 2] = P[i * 3 + 2]! + t * dz;
+      n++; most = Math.max(most, Math.abs(t * dz));
+    }
+    const some = [r0, Math.round((r0 * 2 + r1) / 3), Math.round((r0 + r1 * 2) / 3), r1].map((y) => `${y}: ${ML[y]!.toFixed(3)} | ${MR[y]!.toFixed(3)}`).join("; ");
+    lines.push(`   depth: the jaw's edge from the ${view.name} eye, m (rows ${r0} to ${r1}, ${ds.length} readings ${ds[0]!.toFixed(3)} to ${ds[ds.length - 1]!.toFixed(3)}, middle ${D0.toFixed(3)}; row: his right | his left ${some}); ${n} points set there plus ${f.depth.deep}, the most ${(most * 1000).toFixed(0)} mm along the file's z`);
+  }
+  for (const sd of f.noRows ? [] : [-1, 1]) {
+    const need = new Float32Array(NB).fill(-1), lo = new Float32Array(NB).fill(9), hi = new Float32Array(NB).fill(-9);
+    const cnt = new Int32Array(NB);
+    for (const [i, w] of weight) {
+      const x = P[i * 3]!, y = P[i * 3 + 1]!, z = P[i * 3 + 2]!;
+      if ((x < 0 ? -1 : 1) !== sd || w <= 0) continue;
+      const k = rowOf(y);
+      const ax = Math.abs(x);
+      cnt[k]!++; lo[k] = Math.min(lo[k]!, ax); hi[k] = Math.max(hi[k]!, ax);
+      // how far out must this point go to stand off the face from every eye
+      let s = 0;
+      const over = (s2: number): boolean => { r.set(x + sd * s2, y, z).applyMatrix4(ctx.toWorld); for (const view of views) if (overFace(ctx, view, f.gap, r.x, r.y, r.z, v)) return true; return false; };
+      if (over(0)) { s = 0.0005; while (s < 0.12 && over(s)) s += 0.0005; need[k] = Math.max(need[k]!, ax + s); }
+    }
+    // rows with no point take their neighbours'; then a running mean over 5 rows
+    const fill = (a: Float32Array, none: (x: number) => boolean): void => { let last = -1; for (let k = 0; k < NB; k++) { if (cnt[k]! > 0 && !none(a[k]!)) last = k; else if (last >= 0 && cnt[k] === 0) a[k] = a[last]!; } };
+    fill(lo, (x) => x > 8); fill(hi, (x) => x < -8);
+    const mean = (a: Float32Array, ok: (x: number) => boolean): Float32Array => { const o = Float32Array.from(a); for (let k = 0; k < NB; k++) { if (!ok(a[k]!)) continue; let sum = 0, n = 0; for (let d = -2; d <= 2; d++) { const q = a[k + d]; if (q !== undefined && ok(q)) { sum += q; n++; } } o[k] = sum / n; } return o; };
+    const loS = mean(lo, (x) => x < 8), hiS = mean(hi, (x) => x > -8);
+    // the need: the greatest of the row and its two neighbours on each side, then the mean
+    const needMax = Float32Array.from(need);
+    for (let k = 0; k < NB; k++) for (let d = -2; d <= 2; d++) { const q = need[k + d]; if (q !== undefined && q > needMax[k]!) needMax[k] = q; }
+    const needS = mean(needMax, (x) => x >= 0);
+    const at = (a: Float32Array, y: number, ok: (x: number) => boolean): number => {
+      const t = (y - Y0) / bin - 0.5, k0 = Math.max(0, Math.min(NB - 1, Math.floor(t))), k1 = Math.min(NB - 1, k0 + 1), u = Math.max(0, Math.min(1, t - k0));
+      const a0 = a[k0]!, a1 = a[k1]!;
+      if (ok(a0) && ok(a1)) return a0 + (a1 - a0) * u;
+      return ok(a0) ? a0 : ok(a1) ? a1 : NaN;
+    };
+    let moved = 0, most = 0;
+    for (const [i, w] of weight) {
+      const x = P[i * 3]!, y = P[i * 3 + 1]!;
+      if ((x < 0 ? -1 : 1) !== sd || w <= 0) continue;
+      const n = at(needS, y, (q) => q >= 0);
+      if (Number.isNaN(n)) continue;
+      const a = at(loS, y, (q) => q < 8), b = at(hiS, y, (q) => q > -8);
+      const ax = Math.abs(x);
+      let nx: number;
+      if (f.clamp) nx = Math.max(ax, n);
+      else {
+        if (n <= a) continue;
+        const top = Math.max(b, n + f.breadth);
+        nx = n + (b > a ? (ax - a) / (b - a) : 0) * (top - n);
+      }
+      if (nx !== ax) { moved++; most = Math.max(most, Math.abs(nx - ax)); }
+      P[i * 3] = sd * nx;
+    }
+    const rows: string[] = [];
+    for (let k = 0; k < NB; k++) if (needS[k]! >= 0 && k % 4 === 0) rows.push(`${(Y0 + (k + 0.5) * bin).toFixed(3)}: ${loS[k]!.toFixed(3)}..${hiS[k]!.toFixed(3)} -> from ${needS[k]!.toFixed(3)}`);
+    lines.push(`   side ${sd}: ${moved} points moved, the most ${(most * 1000).toFixed(1)} mm; rows (file y: |x| lo..hi -> from) ${rows.join(" | ")}`);
+  }
+  if (f.before != null || f.zBack != null) {
+    const front = restFront(ctx);
+    let lifted = 0, most = 0;
+    for (const [i, w] of weight) {
+      if (w <= 0) continue;
+      let z = P[i * 3 + 2]!;
+      if (f.zBack != null) z -= f.zBack * w;
+      if (f.before != null) { const zr = front(P[i * 3]!, P[i * 3 + 1]!); if (zr > -8) { const want = zr + f.before; if (z < want) { const nz = z + Math.min(1, w * 4) * (want - z); most = Math.max(most, nz - P[i * 3 + 2]!); z = nz; lifted++; } } }
+      P[i * 3 + 2] = z;
+    }
+    lines.push(`   depth: ${lifted} points set before the rest's front, the most ${(most * 1000).toFixed(1)} mm`);
+  }
+  if (f.seen != null) {
+    // from every eye: a point with the rest (the vest, the jacket; not the cigar) nearer than itself on its px
+    // comes forward along the file's z until it is `seen` m nearer than the rest from every eye
+    const lin = (zn: number, cam: THREE.PerspectiveCamera): number => (2 * cam.near * cam.far) / (cam.far + cam.near - zn * (cam.far - cam.near));
+    const e = new THREE.Vector3();
+    const hid = (x: number, y: number, z: number): boolean => {
+      for (const view of views) {
+        const b = bareOf(ctx, view);
+        r.set(x, y, z).applyMatrix4(ctx.toWorld);
+        const dist = -e.copy(r).applyMatrix4(b.cam.matrixWorldInverse).z;
+        v.copy(r).project(b.cam);
+        const px = Math.floor((v.x * 0.5 + 0.5) * view.w), py = Math.floor((1 - (v.y * 0.5 + 0.5)) * view.h);
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+          const xx = px + dx, yy = py + dy;
+          if (xx < 0 || yy < 0 || xx >= view.w || yy >= view.h) continue;
+          const at = yy * view.w + xx;
+          if (b.kind[at] === 3 && lin(b.depth[at]!, b.cam) < dist + f.seen!) return true;
+        }
+      }
+      return false;
+    };
+    const push = new Map<number, number>();
+    let n = 0, most = 0;
+    for (const [i, w] of weight) {
+      if (w <= 0.02) continue;
+      const x = P[i * 3]!, y = P[i * 3 + 1]!, z = P[i * 3 + 2]!;
+      let sft = 0;
+      while (sft < 0.12 && hid(x, y, z + sft)) sft += 0.001;
+      if (sft > 0) { push.set(i, sft); n++; most = Math.max(most, sft); }
+    }
+    for (const [i, sft] of push) P[i * 3 + 2] = P[i * 3 + 2]! + Math.min(1, weight.get(i)! * 4) * sft;
+    lines.push(`   seen: ${n} points come forward before the rest from every eye, the most ${(most * 1000).toFixed(0)} mm`);
+  }
+  return lines.join("\n");
+}
+
+/**
+ * The wings' normals made again from the moved cloth. Points that stood on one place with one normal before the
+ * move (a seam of the picture's map, not a hard edge) share one normal after it. A triangle counts by its area;
+ * its facing is taken from the standing normals (the side that faced them before the move).
+ */
+function newNormals(st: State, P0: number[]): string {
+  const P = st.arrs.position!.data, N = st.arrs.normal!.data;
+  const group = new Map<string, number>();
+  const gOf = new Map<number, number>();
+  for (const i of st.wing) {
+    const k = `${Math.round(P0[i * 3]! * 20000)},${Math.round(P0[i * 3 + 1]! * 20000)},${Math.round(P0[i * 3 + 2]! * 20000)}|${Math.round(N[i * 3]! * 8)},${Math.round(N[i * 3 + 1]! * 8)},${Math.round(N[i * 3 + 2]! * 8)}`;
+    let gi = group.get(k);
+    if (gi === undefined) { gi = group.size; group.set(k, gi); }
+    gOf.set(i, gi);
+  }
+  const sum = new Float64Array(group.size * 3);
+  const cr = (Q: number[], a: number, b: number, c: number): [number, number, number] => {
+    const ux = Q[b * 3]! - Q[a * 3]!, uy = Q[b * 3 + 1]! - Q[a * 3 + 1]!, uz = Q[b * 3 + 2]! - Q[a * 3 + 2]!, vx = Q[c * 3]! - Q[a * 3]!, vy = Q[c * 3 + 1]! - Q[a * 3 + 1]!, vz = Q[c * 3 + 2]! - Q[a * 3 + 2]!;
+    return [uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx];
+  };
+  let flipped = 0, tris = 0;
+  for (let t = 0; t < st.index.length; t += 3) {
+    const a = st.index[t]!, b = st.index[t + 1]!, c = st.index[t + 2]!;
+    if (!st.wing.has(a)) continue;
+    tris++;
+    const was = cr(P0, a, b, c);
+    const facing = was[0] * (N[a * 3]! + N[b * 3]! + N[c * 3]!) + was[1] * (N[a * 3 + 1]! + N[b * 3 + 1]! + N[c * 3 + 1]!) + was[2] * (N[a * 3 + 2]! + N[b * 3 + 2]! + N[c * 3 + 2]!);
+    const sgn = facing < 0 ? -1 : 1;
+    if (sgn < 0) flipped++;
+    const now = cr(P, a, b, c);
+    for (const i of [a, b, c]) { const gi = gOf.get(i)!; sum[gi * 3] += sgn * now[0]; sum[gi * 3 + 1] += sgn * now[1]; sum[gi * 3 + 2] += sgn * now[2]; }
+  }
+  let turned = 0, most = 0, none = 0;
+  for (const i of st.wing) {
+    const gi = gOf.get(i)!;
+    const x = sum[gi * 3]!, y = sum[gi * 3 + 1]!, z = sum[gi * 3 + 2]!, L = Math.hypot(x, y, z);
+    if (L < 1e-12) { none++; continue; }
+    const d = (x * N[i * 3]! + y * N[i * 3 + 1]! + z * N[i * 3 + 2]!) / L / (Math.hypot(N[i * 3]!, N[i * 3 + 1]!, N[i * 3 + 2]!) || 1);
+    const ang = (Math.acos(Math.max(-1, Math.min(1, d))) * 180) / Math.PI;
+    if (ang > 1) turned++;
+    most = Math.max(most, ang);
+    N[i * 3] = x / L; N[i * 3 + 1] = y / L; N[i * 3 + 2] = z / L;
+  }
+  return `normals of ${st.wing.size} wing points made again (${group.size} shared places; ${turned} turned over 1 deg, the most ${most.toFixed(0)} deg; ${flipped} of ${tris} triangles face against their standing normals; ${none} left)`;
+}
+
+function apply(ctx: Ctx, f: Form): { st: State; note: string } {
+  const st = clone(ctx.base);
+  let note = "";
+  if (f.pre) note += `split +${preSplit(st, f.pre.edge, f.pre.rounds, f.pre.minY)} points; `;
+  const P = st.arrs.position!.data;
+  const P0 = P.slice();
+  const weight = new Map<number, number>();
+  if (f.raise) {
+    const r = f.raise;
+    for (const i of st.wing) {
+      const x = P[i * 3]!, y = P[i * 3 + 1]!, z = P[i * 3 + 2]!;
+      const h = sm((y - r.y0) / (r.y1 - r.y0)), u = sm((Math.abs(x) - r.x0) / (r.x1 - r.x0));
+      const w = h * u;
+      if (w <= 0) continue;
+      const sd = x < 0 ? -1 : 1;
+      let nx = x + sd * r.dx * w, ny = y + r.dy * w, nz = z;
+      if (f.band) {
+        const b = f.band;
+        const t = b.y0 != null ? sm((ny - b.y0) / (b.y1! - b.y0)) : 1;
+        const rad = b.r + ((b.rTop ?? b.r) - b.r) * t, za = b.za + ((b.zaTop ?? b.za) - b.za) * t;
+        const lx = Math.min(Math.abs(nx - b.xa), rad * (b.keep ?? 0.999));
+        const zs = za + Math.sqrt(Math.max(0, rad * rad - lx * lx));
+        const wz = Math.pow(w, b.p ?? 1);
+        if (Math.abs(nx - b.xa) > lx) nx = nx + wz * (b.xa + Math.sign(nx - b.xa) * lx - nx);
+        nz = z + wz * (zs - z);
+      }
+      P[i * 3] = nx; P[i * 3 + 1] = ny; P[i * 3 + 2] = nz;
+      weight.set(i, w);
+    }
+  }
+  if (f.beside) note += "\n" + besideRows(ctx, st, weight, f.beside) + "\n   ";
+  if (weight.size > 0) note += newNormals(st, P0) + "; ";
+  if (!ctx.cloth.geometry.morphTargetsRelative) for (const A of st.morphs.position ?? []) for (const i of weight.keys()) for (let c = 0; c < 3; c++) A.data[i * 3 + c] = A.data[i * 3 + c]! + (P[i * 3 + c]! - P0[i * 3 + c]!);
+  return { st, note: note + `triangles ${st.index.length / 3} (was ${ctx.base.index.length / 3})` };
+}
+
+const FORMS: Form[] = JSON.parse(process.env.FORMS ?? "[]");
+const TRIAL1 = { dx: 0.031, dy: 0.071, y0: 0.9395, y1: 1.04, x0: 0.05, x1: 0.115 };
+if (FORMS.length === 0) FORMS.push({ name: "as-it-stands" }, { name: "trial1", raise: TRIAL1 });
+const TIERS = (process.env.TIERS ?? "rough,film").split(",") as Tier[];
+const EYES = process.env.EYES ? process.env.EYES.split(",") : VIEWS.map((v) => v.name);
+const PIC = process.env.PIC ? process.env.PIC.split(",") : [];
+
+describe("bench", () => {
+  for (const tier of TIERS) {
+    it(tier, async () => {
+      mkdirSync(OUT, { recursive: true });
+      await readTheList();
+      const ctx = await setup(tier);
+      try {
+        if (process.env.SECT) {
+          // the head's sections in the cloth's file space, by height: the face (at or over the height) and the neck under it
+          const lines: string[] = [];
+          for (let y = 0.96; y < 1.2; y += 0.01) {
+            const row = (sel: (i: number) => boolean, pts: Float32Array): string => {
+              let n = 0, x0 = 9, x1 = -9, zx0 = 0, zx1 = 0, zf = -9, xf = 0, zb = 9;
+              for (let i = 0; i < pts.length / 3; i++) { const py = pts[i * 3 + 1]!; if (py < y || py >= y + 0.01 || !sel(i)) continue; n++; const px = pts[i * 3]!, pz = pts[i * 3 + 2]!; if (px < x0) { x0 = px; zx0 = pz; } if (px > x1) { x1 = px; zx1 = pz; } if (pz > zf) { zf = pz; xf = px; } zb = Math.min(zb, pz); }
+              return n ? `n ${n} x ${x0.toFixed(3)} (z ${zx0.toFixed(3)}) to ${x1.toFixed(3)} (z ${zx1.toFixed(3)}), front z ${zf.toFixed(3)} at x ${xf.toFixed(3)}, back z ${zb.toFixed(3)}` : "none";
+            };
+            lines.push(`y ${y.toFixed(2)}: FACE ${row((i) => ctx.headHigh[i]! >= FACE_FROM, ctx.headFile)} | NECK ${row((i) => ctx.headHigh[i]! < FACE_FROM, ctx.headFile)}`);
+            const band = (a: number, b: number): string => { let zf = -9, n = 0; for (let i = 0; i < ctx.restFile.length / 3; i++) { const py = ctx.restFile[i * 3 + 1]!; const ax = Math.abs(ctx.restFile[i * 3]!); if (py < y || py >= y + 0.01 || ax < a || ax >= b) continue; n++; zf = Math.max(zf, ctx.restFile[i * 3 + 2]!); } return n ? zf.toFixed(3) : "-"; };
+            lines.push(`        REST front z by |x|: 0-0.04 ${band(0, 0.04)}, 0.04-0.08 ${band(0.04, 0.08)}, 0.08-0.12 ${band(0.08, 0.12)}, 0.12-0.16 ${band(0.12, 0.16)}, 0.16-0.20 ${band(0.16, 0.2)}`);
+            const P = ctx.base.arrs.position!.data; let n = 0, x0 = 9, x1 = -9, z0 = 9, z1 = -9;
+            for (const i of ctx.base.wing) { const py = P[i * 3 + 1]!; if (py < y || py >= y + 0.01) continue; n++; const ax = Math.abs(P[i * 3]!); x0 = Math.min(x0, ax); x1 = Math.max(x1, ax); z0 = Math.min(z0, P[i * 3 + 2]!); z1 = Math.max(z1, P[i * 3 + 2]!); }
+            if (n) lines.push(`        WINGS as they stand: n ${n}, |x| ${x0.toFixed(3)} to ${x1.toFixed(3)}, z ${z0.toFixed(3)} to ${z1.toFixed(3)}`);
+          }
+          writeFileSync(`${OUT}/sect.${tier}.txt`, lines.join("\n") + "\n");
+          writeFileSync(`${OUT}/head.${tier}.json`, JSON.stringify({ file: Array.from(ctx.headFile).map((x) => +x.toFixed(4)), high: Array.from(ctx.headHigh).map((x) => +x.toFixed(3)) }));
+        }
+        for (const name of EYES) bareOf(ctx, VIEWS.find((v) => v.name === name)!);
+        if (process.env.EDGE) {
+          const view = VIEWS.find((v) => v.name === process.env.EDGE)!;
+          const b = bareOf(ctx, view);
+          const lin = (zn: number): number => (2 * b.cam.near * b.cam.far) / (b.cam.far + b.cam.near - zn * (b.cam.far - b.cam.near));
+          const out: string[] = [];
+          for (let y = 300; y < 560; y += 8) {
+            let l = -1, rr = -1;
+            for (let x = 0; x < view.w; x++) if (b.kind[y * view.w + x] === 2 && b.high[y * view.w + x]! >= FACE_FROM) { if (l < 0) l = x; rr = x; }
+            if (l < 0) continue;
+            const d = (x: number): string => { const k = b.kind[y * view.w + x]!; return `${k === 0 ? "none" : k === 2 ? "head" : k === 3 ? "rest" : "cigar"} ${k ? lin(b.depth[y * view.w + x]!).toFixed(3) : ""}`; };
+            out.push(`row ${y}: face ${l}..${rr}; at the left edge face ${lin(b.depth[y * view.w + l]!).toFixed(3)}, 3 px in ${lin(b.depth[y * view.w + l + 3]!).toFixed(3)}, 10 px in ${lin(b.depth[y * view.w + l + 10]!).toFixed(3)}; outside by 2 px: ${d(l - 2)}, by 12 px: ${d(l - 12)}, by 30 px: ${d(l - 30)} | right edge face ${lin(b.depth[y * view.w + rr]!).toFixed(3)}, 10 px in ${lin(b.depth[y * view.w + rr - 10]!).toFixed(3)}; outside by 2 px: ${d(rr + 2)}, by 12 px: ${d(rr + 12)}, by 30 px: ${d(rr + 30)}`);
+          }
+          console.log(`EDGE ${tier} ${view.name} (distance from the eye, m)\n` + out.join("\n"));
+        }
+        for (const f of FORMS) {
+          const t0 = Date.now();
+          const { st, note } = apply(ctx, f);
+          const room = roomOf(ctx, st);
+          if ((process.env.GEOM ?? "").split(",").includes(f.name)) {
+            const r5 = (a: number[]): number[] => a.map((x) => +x.toFixed(6));
+            writeFileSync(`${OUT}/geom.${f.name}.${tier}.json`, JSON.stringify({ form: f, tier, mesh: ctx.cloth.name, baseCount: ctx.base.arrs.position!.data.length / 3, baseIndex: ctx.base.index.length, arrs: Object.fromEntries(Object.entries(st.arrs).map(([k, A]) => [k, { size: A.size, data: r5(A.data) }])), morphs: Object.fromEntries(Object.entries(st.morphs).map(([k, l]) => [k, l.map((A) => ({ size: A.size, data: r5(A.data) }))])), index: st.index }));
+          }
+          const reads = EYES.map((name) => { const view = VIEWS.find((v) => v.name === name)!; return { name, r: measure(ctx, view, st, room, PIC.includes(name) ? `${f.name}.${tier}.${name}` : undefined) }; });
+          const worst = reads.reduce((a, b) => (b.r.overFacePx / Math.max(1, b.r.collarPx) > a.r.overFacePx / Math.max(1, a.r.collarPx) ? b : a));
+          console.log(`FORM ${f.name} ${tier}: ${note}; ${Date.now() - t0} ms\n` + reads.map(({ name, r }) => `   ${name.padEnd(14)} over face ${String(r.overFacePx).padStart(5)} of ${String(r.collarPx).padStart(6)} = ${(r.overFacePx / Math.max(1, r.collarPx)).toFixed(4)}; over head ${(r.overHeadPx / Math.max(1, r.collarPx)).toFixed(3)}; run ${r.runLeft.toFixed(3)}, ${r.runRight.toFixed(3)}; W ${r.widthPx}; under rest ${r.underRest}, under head ${r.underHead}`).join("\n") + `\n   WORST ${worst.name} ${(worst.r.overFacePx / Math.max(1, worst.r.collarPx)).toFixed(4)}`);
+        }
+        expect(true).toBe(true);
+      } finally {
+        ctx.dispose();
+      }
+    }, 600_000);
+  }
+});
