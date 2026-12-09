@@ -1,0 +1,168 @@
+DONNIE BY THE SAME CHANGE (B5273 (3)): the change at line 635's else. A count, not a proof.
+The commit (scratch, named to no one): 8f93f9a10f4ea9a9be3db4dfd6a12192df7ceaad on scratch/men_glass_holds_builder-trial-reachstart-donnie, child of Vince's trial bd5c1fa1cd15afd74500e53aaf196a87396a9f8f; one file, +11/-1.
+Made 2026-12-09 13:27:59 Mountain Time by men_glass_holds_builder. No picture drawn. No bar moved, no timeout lengthened.
+
+ITS ONE CHANGE (src/scenes/donnie/built/man.ts, against aa3c5c76 = bd5c1fa1 for this file):
+@@ -632,7 +632,17 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
+               let yaw = face.shoulders.yaw;
+               if (!o.face) {
+                 root.updateMatrixWorld(true);
+-                yaw = known ? faceOf(walkTick, lookOffAt(sips, d, SIP_RELEASE.Donnie), walkPace).shoulders.yaw : faceOf(lookTickBefore(s), lookOffAt(sips, d, SIP_RELEASE.Donnie)).shoulders.yaw;
++                // THE WAY'S START IS READ AS THE TICK BEFORE WAS DRAWN (the lead's B5250 (3), B5273 (3), Dec 9, 2026; as on
++                // Vince, his man.ts). `lookTickBefore` is a tick between two steps of his body; joined smooth the read took
++                // the eased yaw of that tick, which was never drawn (as `heldTick` above, B4690 (1)). MEASURED on 8fc1c990
++                // (seed 1987, rough, the list read first): the read of tick 51,907 answered -0.008103 rad joined in steps
++                // and -0.008618 joined smooth, and the right wrist stood up to 0.1227 mm apart on the two joins over the
++                // first 16 ticks of the ante's reach. Joined smooth the read is now taken at his body's last whole step of
++                // then; joined in steps it is the tick it was. The row: tests/men.reachjoins.
++                const startTick = lookTickBefore(s);
++                const startFrom = startTick >= s.actionSince ? s.actionSince : s.before ? s.before.since : startTick;
++                const heldStartTick = man.stepped ? startTick : startTick - sinceBodyStep(startTick, startFrom, k);
++                yaw = known ? faceOf(walkTick, lookOffAt(sips, d, SIP_RELEASE.Donnie), walkPace).shoulders.yaw : faceOf(heldStartTick, lookOffAt(sips, d, SIP_RELEASE.Donnie)).shoulders.yaw;
+               }
+               yawOnTop(chest, yaw);
+               riseOnTop(chest, breathM);
+
+RUN 1 (MEASURED on clean 8f93f9a1): tsc exit 0 (5 s); tests/men.reachjoins 2 passed (2), 30 s:
+MEASURED Donnie seed 1987, ticks 51880 to 51960: 81 ticks, a reach on (a share told) on 53; his right wrist (hand_R) apart between the joins by more than 0.0010 mm on 0 ticks, most 0.0000 mm at tick -1; his right hold apart on 0 ticks
+MEASURED Vince seed 3, ticks 52300 to 52380: 81 ticks, a reach on (a share told) on 53; his right wrist (hand_R) apart between the joins by more than 0.0010 mm on 0 ticks, most 0.0000 mm at tick -1; his right hold apart on 0 ticks
+
+RUN 2 (MEASURED on clean 8f93f9a1, the scratch probe zz.trial635.test.ts with hooked scratch copies of the file as it is at aa3c5c76 and of this commit's file): tsc exit 0, 3 passed (3), 721 s; seeds 1987, 2, 3, rough, the whole night each.
+AGAINST THE BARS of prints/bars/reach-start-line635.bars.txt (2a4c471a), as worded, none moved:
+ bar 1 MET by count: the else's answer, steps against trial, apart on 0 ticks of 1,824 / 948 / 1,524 reads (seeds 1987 / 2 / 3); the file: 20 ticks, most 0.000515 rad (tick 51,908), seed 1987 only. The read's tick moved back on 380 / 180 / 252 reads, most 3 ticks.
+ bar 2 MET by count: the right wrist, steps against trial, over 0.0010 mm on 0 ticks on the three nights; the way's start 0 ticks. The file: 16 ticks, most 0.1227 mm (tick 51,908); the way's start 20 ticks, most 0.1533 mm.
+ bar 3 MET by count: 51 bones, trial against the file joined smooth: apart on 16 ticks (51,908 to 51,923), most 0.000207767 (upper_arm_R, tick 51,908); 0 on ticks where the file's two wrists are not apart; the trial's wrist never further from the file's smooth join than the file's two joins from each other; the shoulders' yaw and pace.before 0 ticks apart on every pair.
+ BAR 4 NOT MET by number, kept as worded: on 1 of the 16 ticks the trial's smooth wrist step is larger than the file's: onto tick 51,908 (the reach's first) 48.9946 -> 49.0841 mm, +0.0895 mm. The three other whole steps of the 16 are smaller: onto 51,912 48.9898 -> 48.9674 (-0.0225), 51,916 48.8816 -> 48.8591 (-0.0225), 51,920 48.7835 -> 48.7609 (-0.0225). The largest step of the window grows from 48.9946 to 49.0841 mm (on Vince it fell, 40.7195 to 40.1167).
+ bar 5 MET by count: lines 434, 472, 514 and 635's walked branch 0 ticks apart on every pair on the three nights; line 417 steps against smooth 100 / 232 / 0 ticks (seeds 1987 / 2 / 3) as today, and smooth against trial 0 ticks.
+ bar 6: tsc 0.
+ Seeds 2 and 3: every count 0 for the file and for the trial but line 417's 232 on seed 2.
+
+RUN 3, THE STEP WINDOW (MEASURED on clean 8f93f9a1, probe zz.stepw.donnie.test.ts, tsc 0, 1 passed, 23 s), seed 1987, rough, ticks 51,880 to 51,944; the step onto 51,924 is the first after the 16:
+tick 51884 | idle | the wrist's step onto this tick, mm: the file smooth 0.8026, the trial smooth 0.8026 (+0.0000), the join in steps 0.8026 | the wrist apart, mm: steps-smooth 0.0000, steps-trial 0.0000
+tick 51888 | idle | the wrist's step onto this tick, mm: the file smooth 0.5215, the trial smooth 0.5215 (+0.0000), the join in steps 0.5215 | the wrist apart, mm: steps-smooth 0.0000, steps-trial 0.0000
+tick 51892 | idle | the wrist's step onto this tick, mm: the file smooth 0.5234, the trial smooth 0.5234 (+0.0000), the join in steps 0.5234 | the wrist apart, mm: steps-smooth 0.0000, steps-trial 0.0000
+tick 51896 | idle | the wrist's step onto this tick, mm: the file smooth 0.5270, the trial smooth 0.5270 (+0.0000), the join in steps 0.5270 | the wrist apart, mm: steps-smooth 0.0000, steps-trial 0.0000
+tick 51900 | idle | the wrist's step onto this tick, mm: the file smooth 0.5448, the trial smooth 0.5448 (+0.0000), the join in steps 0.5448 | the wrist apart, mm: steps-smooth 0.0000, steps-trial 0.0000
+tick 51904 | idle | the wrist's step onto this tick, mm: the file smooth 0.5552, the trial smooth 0.5552 (+0.0000), the join in steps 0.5552 | the wrist apart, mm: steps-smooth 0.0000, steps-trial 0.0000
+tick 51908 | ante | the wrist's step onto this tick, mm: the file smooth 48.9946, the trial smooth 49.0841 (+0.0895), the join in steps 49.0841 | the wrist apart, mm: steps-smooth 0.1227, steps-trial 0.0000
+tick 51912 | ante | the wrist's step onto this tick, mm: the file smooth 48.9898, the trial smooth 48.9674 (-0.0225), the join in steps 48.9674 | the wrist apart, mm: steps-smooth 0.0920, steps-trial 0.0000
+tick 51916 | ante | the wrist's step onto this tick, mm: the file smooth 48.8816, the trial smooth 48.8591 (-0.0225), the join in steps 48.8591 | the wrist apart, mm: steps-smooth 0.0613, steps-trial 0.0000
+tick 51920 | ante | the wrist's step onto this tick, mm: the file smooth 48.7835, the trial smooth 48.7609 (-0.0225), the join in steps 48.7609 | the wrist apart, mm: steps-smooth 0.0307, steps-trial 0.0000
+tick 51924 | ante | the wrist's step onto this tick, mm: the file smooth 48.6980, the trial smooth 48.6755 (-0.0226), the join in steps 48.6755 | the wrist apart, mm: steps-smooth 0.0000, steps-trial 0.0000
+tick 51928 | ante | the wrist's step onto this tick, mm: the file smooth 26.1598, the trial smooth 26.1598 (+0.0000), the join in steps 26.1598 | the wrist apart, mm: steps-smooth 0.0000, steps-trial 0.0000
+tick 51932 | ante | the wrist's step onto this tick, mm: the file smooth 26.8450, the trial smooth 26.8450 (+0.0000), the join in steps 26.8450 | the wrist apart, mm: steps-smooth 0.0000, steps-trial 0.0000
+tick 51936 | ante | the wrist's step onto this tick, mm: the file smooth 27.0966, the trial smooth 27.0966 (+0.0000), the join in steps 27.0966 | the wrist apart, mm: steps-smooth 0.0000, steps-trial 0.0000
+tick 51940 | ante | the wrist's step onto this tick, mm: the file smooth 26.9801, the trial smooth 26.9801 (+0.0000), the join in steps 26.9801 | the wrist apart, mm: steps-smooth 0.0000, steps-trial 0.0000
+tick 51944 | ante | the wrist's step onto this tick, mm: the file smooth 26.5817, the trial smooth 26.5817 (+0.0000), the join in steps 26.5817 | the wrist apart, mm: steps-smooth 0.0000, steps-trial 0.0000
+IN THE WINDOW | the largest wrist step joined smooth: the file 48.9946 mm (tick 51908), the trial 49.0841 mm (tick 51908) | the trial's step over the file's at most by 0.0895 mm (tick 51908)
+   Read: onto 51,924 the trial's step is 0.0226 mm smaller (48.6980 -> 48.6755); from 51,928 on equal. On every tick the trial's smooth step equals the join in steps'.
+
+PX AT THE SEAT, BY SUM (no picture drawn):
+PX BY SUM (no picture drawn) | the seat's eye (the view room.v1's place) 0.000 1.200 0.900 | upright angle 70 degrees | his right wrist at tick 51924: 1.0629 m from the eye, 0.9702 m deep along that view's aim | px a mm there: 720 high 0.5299 by depth (0.4837 looked at straight), 1080 high 0.7949 (0.7256), 2160 high 1.5898 (1.4512)
+   by depth, 720 / 1080 / 2160 high: 0.0895 mm = 0.0474 / 0.0711 / 0.1423 px; 0.0226 mm = 0.0120 / 0.0180 / 0.0359 px; the file's 0.1227 mm apart = 0.0650 / 0.0975 / 0.1951 px.
+
+THE PROBE'S OWN LINES (RUN 2):
+TRIAL 635 Donnie | LISTREAD THE LIST READ (763 items, from public/audio/manifest.json on disk): 627 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 627 lines handed to the captions, 597 kept.
+T seed 1987 | Donnie, rough, his reach made | ticks 0 to 122308: 122309 drawn on the three (steps = the file joined in steps; smooth = the file joined smooth; trial = the trial joined smooth) | a reach on, on 4644 ticks
+T seed 1987 | the trial's line 635 else: 1824 reads, the read's tick moved back on 380 (most 3 ticks)
+T seed 1987 | BAR 1, line 635 else | reads: steps 1824, smooth 1824 | steps against smooth: the answer apart on 20 ticks in 1 runs, most 0.000515 rad (tick 51908), runs begin 51908 (ante)
+T seed 1987 | BAR 1, line 635 else | reads: steps 1824, trial 1824 | steps against trial: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 1987 | BAR 1, line 635 else | reads: smooth 1824, trial 1824 | smooth against trial: the answer apart on 20 ticks in 1 runs, most 0.000515 rad (tick 51908), runs begin 51908 (ante)
+T seed 1987 | BAR 2, the right wrist (hand_R), bar 0.0010 mm | steps against smooth: over the bar on 16 ticks in 1 runs, most 0.1227 mm (tick 51908), runs begin 51908 (ante) | of them with a reach on: 16 | the way's start over the bar on 20 ticks in 1 runs, most 0.1533 mm (tick 51908), runs begin 51908 (ante)
+T seed 1987 | BAR 2, the right wrist (hand_R), bar 0.0010 mm | steps against trial: over the bar on 0 ticks in 0 runs, most 0.0000 mm | of them with a reach on: 0 | the way's start over the bar on 0 ticks in 0 runs, most 0.0000 mm
+T seed 1987 | BAR 2, the right wrist (hand_R), bar 0.0010 mm | smooth against trial: over the bar on 16 ticks in 1 runs, most 0.1227 mm (tick 51908), runs begin 51908 (ante) | of them with a reach on: 16 | the way's start over the bar on 20 ticks in 1 runs, most 0.1533 mm (tick 51908), runs begin 51908 (ante)
+T seed 1987 | BAR 3, every bone (51), its own turn and place | trial against smooth: apart (over 1e-9) on 16 ticks, most 0.000207767 (upper_arm_R, tick 51908) | of them on ticks where the file's two wrists are NOT apart: 0 | the trial's wrist further from the file's smooth join than the file's two joins from each other: on 0 ticks
+T seed 1987 | BAR 3, drawn | steps against smooth: the shoulders' yaw apart on 0 ticks in 0 runs, most 0.000000 rad | pace.before apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 1987 | BAR 3, drawn | steps against trial: the shoulders' yaw apart on 0 ticks in 0 runs, most 0.000000 rad | pace.before apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 1987 | BAR 3, drawn | smooth against trial: the shoulders' yaw apart on 0 ticks in 0 runs, most 0.000000 rad | pace.before apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 1987 | BAR 4, the wrist's step joined smooth on the 16 ticks where the file's two wrists are apart | the trial's step larger than the file's by over 0.0010 mm on 1 ticks, most 0.0895 mm more (tick 51908)
+T seed 1987 | BAR 5, line 417 | reads: steps 23184, smooth 23184 | steps against smooth: the answer apart on 100 ticks in 1 runs, most 0.003877 rad (tick 118624), runs begin 118624 (lean back)
+T seed 1987 | BAR 5, line 417 | reads: steps 23184, trial 23184 | steps against trial: the answer apart on 100 ticks in 1 runs, most 0.003877 rad (tick 118624), runs begin 118624 (lean back)
+T seed 1987 | BAR 5, line 417 | reads: smooth 23184, trial 23184 | smooth against trial: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 1987 | BAR 5, line 434 | reads: steps 122217, smooth 122217 | steps against smooth: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 1987 | BAR 5, line 434 | reads: steps 122217, trial 122217 | steps against trial: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 1987 | BAR 5, line 434 | reads: smooth 122217, trial 122217 | smooth against trial: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 1987 | BAR 5, line 472 | reads: steps 132, smooth 132 | steps against smooth: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 1987 | BAR 5, line 472 | reads: steps 132, trial 132 | steps against trial: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 1987 | BAR 5, line 472 | reads: smooth 132, trial 132 | smooth against trial: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 1987 | BAR 5, line 514 | reads: steps 288, smooth 288 | steps against smooth: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 1987 | BAR 5, line 514 | reads: steps 288, trial 288 | steps against trial: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 1987 | BAR 5, line 514 | reads: smooth 288, trial 288 | smooth against trial: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 1987 | BAR 5, line 635 walk known | reads: steps 0, smooth 0 | steps against smooth: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 1987 | BAR 5, line 635 walk known | reads: steps 0, trial 0 | steps against trial: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 1987 | BAR 5, line 635 walk known | reads: smooth 0, trial 0 | smooth against trial: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 1987 | THE TICKS where the file's two wrists are apart (over 1e-9 m), 16 in 1 runs; the first 3 runs listed:
+T seed 1987 | tick 51908 | ante | donnie.action.push-a-bet.2 step 0 (PLAYS) | share 0.2000 | the wrist apart, mm: steps-smooth 0.1227, steps-trial 0.0000, smooth-trial 0.1227 | the wrist's step onto this tick joined smooth, mm: the file 48.9946, the trial 49.0841 | line 635's answer: steps -0.008103 (tick 51907), smooth -0.008618 (tick 51907), trial -0.008103 (tick 51904)
+T seed 1987 | tick 51909 | ante | donnie.action.push-a-bet.2 step 0 (PLAYS) | share 0.2000 | the wrist apart, mm: steps-smooth 0.1227, steps-trial 0.0000, smooth-trial 0.1227 | the wrist's step onto this tick joined smooth, mm: the file 0.0000, the trial 0.0000 | line 635's answer: steps -0.008103 (tick 51907), smooth -0.008618 (tick 51907), trial -0.008103 (tick 51904)
+T seed 1987 | tick 51910 | ante | donnie.action.push-a-bet.2 step 0 (PLAYS) | share 0.2000 | the wrist apart, mm: steps-smooth 0.1227, steps-trial 0.0000, smooth-trial 0.1227 | the wrist's step onto this tick joined smooth, mm: the file 0.0000, the trial 0.0000 | line 635's answer: steps -0.008103 (tick 51907), smooth -0.008618 (tick 51907), trial -0.008103 (tick 51904)
+T seed 1987 | tick 51911 | ante | donnie.action.push-a-bet.2 step 0 (PLAYS) | share 0.2000 | the wrist apart, mm: steps-smooth 0.1227, steps-trial 0.0000, smooth-trial 0.1227 | the wrist's step onto this tick joined smooth, mm: the file 0.0000, the trial 0.0000 | line 635's answer: steps -0.008103 (tick 51907), smooth -0.008618 (tick 51907), trial -0.008103 (tick 51904)
+T seed 1987 | tick 51912 | ante | donnie.action.push-a-bet.2 step 1 (PLAYS) | share 0.4000 | the wrist apart, mm: steps-smooth 0.0920, steps-trial 0.0000, smooth-trial 0.0920 | the wrist's step onto this tick joined smooth, mm: the file 48.9898, the trial 48.9674 | line 635's answer: steps -0.008103 (tick 51907), smooth -0.008618 (tick 51907), trial -0.008103 (tick 51904)
+T seed 1987 | tick 51913 | ante | donnie.action.push-a-bet.2 step 1 (PLAYS) | share 0.4000 | the wrist apart, mm: steps-smooth 0.0920, steps-trial 0.0000, smooth-trial 0.0920 | the wrist's step onto this tick joined smooth, mm: the file 0.0000, the trial 0.0000 | line 635's answer: steps -0.008103 (tick 51907), smooth -0.008618 (tick 51907), trial -0.008103 (tick 51904)
+T seed 1987 | tick 51914 | ante | donnie.action.push-a-bet.2 step 1 (PLAYS) | share 0.4000 | the wrist apart, mm: steps-smooth 0.0920, steps-trial 0.0000, smooth-trial 0.0920 | the wrist's step onto this tick joined smooth, mm: the file 0.0000, the trial 0.0000 | line 635's answer: steps -0.008103 (tick 51907), smooth -0.008618 (tick 51907), trial -0.008103 (tick 51904)
+T seed 1987 | tick 51915 | ante | donnie.action.push-a-bet.2 step 1 (PLAYS) | share 0.4000 | the wrist apart, mm: steps-smooth 0.0920, steps-trial 0.0000, smooth-trial 0.0920 | the wrist's step onto this tick joined smooth, mm: the file 0.0000, the trial 0.0000 | line 635's answer: steps -0.008103 (tick 51907), smooth -0.008618 (tick 51907), trial -0.008103 (tick 51904)
+T seed 1987 | tick 51916 | ante | donnie.action.push-a-bet.2 step 2 (PLAYS) | share 0.6000 | the wrist apart, mm: steps-smooth 0.0613, steps-trial 0.0000, smooth-trial 0.0613 | the wrist's step onto this tick joined smooth, mm: the file 48.8816, the trial 48.8591 | line 635's answer: steps -0.008103 (tick 51907), smooth -0.008618 (tick 51907), trial -0.008103 (tick 51904)
+T seed 1987 | tick 51917 | ante | donnie.action.push-a-bet.2 step 2 (PLAYS) | share 0.6000 | the wrist apart, mm: steps-smooth 0.0613, steps-trial 0.0000, smooth-trial 0.0613 | the wrist's step onto this tick joined smooth, mm: the file 0.0000, the trial 0.0000 | line 635's answer: steps -0.008103 (tick 51907), smooth -0.008618 (tick 51907), trial -0.008103 (tick 51904)
+T seed 1987 | tick 51918 | ante | donnie.action.push-a-bet.2 step 2 (PLAYS) | share 0.6000 | the wrist apart, mm: steps-smooth 0.0613, steps-trial 0.0000, smooth-trial 0.0613 | the wrist's step onto this tick joined smooth, mm: the file 0.0000, the trial 0.0000 | line 635's answer: steps -0.008103 (tick 51907), smooth -0.008618 (tick 51907), trial -0.008103 (tick 51904)
+T seed 1987 | tick 51919 | ante | donnie.action.push-a-bet.2 step 2 (PLAYS) | share 0.6000 | the wrist apart, mm: steps-smooth 0.0613, steps-trial 0.0000, smooth-trial 0.0613 | the wrist's step onto this tick joined smooth, mm: the file 0.0000, the trial 0.0000 | line 635's answer: steps -0.008103 (tick 51907), smooth -0.008618 (tick 51907), trial -0.008103 (tick 51904)
+T seed 1987 | tick 51920 | ante | donnie.action.push-a-bet.2 step 3 (PLAYS) | share 0.8000 | the wrist apart, mm: steps-smooth 0.0307, steps-trial 0.0000, smooth-trial 0.0307 | the wrist's step onto this tick joined smooth, mm: the file 48.7835, the trial 48.7609 | line 635's answer: steps -0.008103 (tick 51907), smooth -0.008618 (tick 51907), trial -0.008103 (tick 51904)
+T seed 1987 | tick 51921 | ante | donnie.action.push-a-bet.2 step 3 (PLAYS) | share 0.8000 | the wrist apart, mm: steps-smooth 0.0307, steps-trial 0.0000, smooth-trial 0.0307 | the wrist's step onto this tick joined smooth, mm: the file 0.0000, the trial 0.0000 | line 635's answer: steps -0.008103 (tick 51907), smooth -0.008618 (tick 51907), trial -0.008103 (tick 51904)
+T seed 1987 | tick 51922 | ante | donnie.action.push-a-bet.2 step 3 (PLAYS) | share 0.8000 | the wrist apart, mm: steps-smooth 0.0307, steps-trial 0.0000, smooth-trial 0.0307 | the wrist's step onto this tick joined smooth, mm: the file 0.0000, the trial 0.0000 | line 635's answer: steps -0.008103 (tick 51907), smooth -0.008618 (tick 51907), trial -0.008103 (tick 51904)
+T seed 1987 | tick 51923 | ante | donnie.action.push-a-bet.2 step 3 (PLAYS) | share 0.8000 | the wrist apart, mm: steps-smooth 0.0307, steps-trial 0.0000, smooth-trial 0.0307 | the wrist's step onto this tick joined smooth, mm: the file 0.0000, the trial 0.0000 | line 635's answer: steps -0.008103 (tick 51907), smooth -0.008618 (tick 51907), trial -0.008103 (tick 51904)
+T seed 2 | Donnie, rough, his reach made | ticks 0 to 71631: 71632 drawn on the three (steps = the file joined in steps; smooth = the file joined smooth; trial = the trial joined smooth) | a reach on, on 2460 ticks
+T seed 2 | the trial's line 635 else: 948 reads, the read's tick moved back on 180 (most 3 ticks)
+T seed 2 | BAR 1, line 635 else | reads: steps 948, smooth 948 | steps against smooth: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 2 | BAR 1, line 635 else | reads: steps 948, trial 948 | steps against trial: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 2 | BAR 1, line 635 else | reads: smooth 948, trial 948 | smooth against trial: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 2 | BAR 2, the right wrist (hand_R), bar 0.0010 mm | steps against smooth: over the bar on 0 ticks in 0 runs, most 0.0000 mm | of them with a reach on: 0 | the way's start over the bar on 0 ticks in 0 runs, most 0.0000 mm
+T seed 2 | BAR 2, the right wrist (hand_R), bar 0.0010 mm | steps against trial: over the bar on 0 ticks in 0 runs, most 0.0000 mm | of them with a reach on: 0 | the way's start over the bar on 0 ticks in 0 runs, most 0.0000 mm
+T seed 2 | BAR 2, the right wrist (hand_R), bar 0.0010 mm | smooth against trial: over the bar on 0 ticks in 0 runs, most 0.0000 mm | of them with a reach on: 0 | the way's start over the bar on 0 ticks in 0 runs, most 0.0000 mm
+T seed 2 | BAR 3, every bone (51), its own turn and place | trial against smooth: apart (over 1e-9) on 0 ticks | of them on ticks where the file's two wrists are NOT apart: 0 | the trial's wrist further from the file's smooth join than the file's two joins from each other: on 0 ticks
+T seed 2 | BAR 3, drawn | steps against smooth: the shoulders' yaw apart on 0 ticks in 0 runs, most 0.000000 rad | pace.before apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 2 | BAR 3, drawn | steps against trial: the shoulders' yaw apart on 0 ticks in 0 runs, most 0.000000 rad | pace.before apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 2 | BAR 3, drawn | smooth against trial: the shoulders' yaw apart on 0 ticks in 0 runs, most 0.000000 rad | pace.before apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 2 | BAR 4, the wrist's step joined smooth on the 0 ticks where the file's two wrists are apart | the trial's step larger than the file's by over 0.0010 mm on 0 ticks
+T seed 2 | BAR 5, line 417 | reads: steps 12344, smooth 12344 | steps against smooth: the answer apart on 232 ticks in 2 runs, most 0.015392 rad (tick 21704), runs begin 21704 (laugh), 48108 (idle)
+T seed 2 | BAR 5, line 417 | reads: steps 12344, trial 12344 | steps against trial: the answer apart on 232 ticks in 2 runs, most 0.015392 rad (tick 21704), runs begin 21704 (laugh), 48108 (idle)
+T seed 2 | BAR 5, line 417 | reads: smooth 12344, trial 12344 | smooth against trial: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 2 | BAR 5, line 434 | reads: steps 66088, smooth 66088 | steps against smooth: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 2 | BAR 5, line 434 | reads: steps 66088, trial 66088 | steps against trial: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 2 | BAR 5, line 434 | reads: smooth 66088, trial 66088 | smooth against trial: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 2 | BAR 5, line 472 | reads: steps 0, smooth 0 | steps against smooth: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 2 | BAR 5, line 472 | reads: steps 0, trial 0 | steps against trial: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 2 | BAR 5, line 472 | reads: smooth 0, trial 0 | smooth against trial: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 2 | BAR 5, line 514 | reads: steps 0, smooth 0 | steps against smooth: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 2 | BAR 5, line 514 | reads: steps 0, trial 0 | steps against trial: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 2 | BAR 5, line 514 | reads: smooth 0, trial 0 | smooth against trial: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 2 | BAR 5, line 635 walk known | reads: steps 0, smooth 0 | steps against smooth: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 2 | BAR 5, line 635 walk known | reads: steps 0, trial 0 | steps against trial: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 2 | BAR 5, line 635 walk known | reads: smooth 0, trial 0 | smooth against trial: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 2 | THE TICKS where the file's two wrists are apart (over 1e-9 m), 0 in 0 runs; the first 3 runs listed:
+T seed 3 | Donnie, rough, his reach made | ticks 0 to 102169: 102170 drawn on the three (steps = the file joined in steps; smooth = the file joined smooth; trial = the trial joined smooth) | a reach on, on 3936 ticks
+T seed 3 | the trial's line 635 else: 1524 reads, the read's tick moved back on 252 (most 3 ticks)
+T seed 3 | BAR 1, line 635 else | reads: steps 1524, smooth 1524 | steps against smooth: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 3 | BAR 1, line 635 else | reads: steps 1524, trial 1524 | steps against trial: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 3 | BAR 1, line 635 else | reads: smooth 1524, trial 1524 | smooth against trial: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 3 | BAR 2, the right wrist (hand_R), bar 0.0010 mm | steps against smooth: over the bar on 0 ticks in 0 runs, most 0.0000 mm | of them with a reach on: 0 | the way's start over the bar on 0 ticks in 0 runs, most 0.0000 mm
+T seed 3 | BAR 2, the right wrist (hand_R), bar 0.0010 mm | steps against trial: over the bar on 0 ticks in 0 runs, most 0.0000 mm | of them with a reach on: 0 | the way's start over the bar on 0 ticks in 0 runs, most 0.0000 mm
+T seed 3 | BAR 2, the right wrist (hand_R), bar 0.0010 mm | smooth against trial: over the bar on 0 ticks in 0 runs, most 0.0000 mm | of them with a reach on: 0 | the way's start over the bar on 0 ticks in 0 runs, most 0.0000 mm
+T seed 3 | BAR 3, every bone (51), its own turn and place | trial against smooth: apart (over 1e-9) on 0 ticks | of them on ticks where the file's two wrists are NOT apart: 0 | the trial's wrist further from the file's smooth join than the file's two joins from each other: on 0 ticks
+T seed 3 | BAR 3, drawn | steps against smooth: the shoulders' yaw apart on 0 ticks in 0 runs, most 0.000000 rad | pace.before apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 3 | BAR 3, drawn | steps against trial: the shoulders' yaw apart on 0 ticks in 0 runs, most 0.000000 rad | pace.before apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 3 | BAR 3, drawn | smooth against trial: the shoulders' yaw apart on 0 ticks in 0 runs, most 0.000000 rad | pace.before apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 3 | BAR 4, the wrist's step joined smooth on the 0 ticks where the file's two wrists are apart | the trial's step larger than the file's by over 0.0010 mm on 0 ticks
+T seed 3 | BAR 5, line 417 | reads: steps 21040, smooth 21040 | steps against smooth: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 3 | BAR 5, line 417 | reads: steps 21040, trial 21040 | steps against trial: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 3 | BAR 5, line 417 | reads: smooth 21040, trial 21040 | smooth against trial: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 3 | BAR 5, line 434 | reads: steps 102268, smooth 102268 | steps against smooth: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 3 | BAR 5, line 434 | reads: steps 102268, trial 102268 | steps against trial: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 3 | BAR 5, line 434 | reads: smooth 102268, trial 102268 | smooth against trial: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 3 | BAR 5, line 472 | reads: steps 252, smooth 252 | steps against smooth: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 3 | BAR 5, line 472 | reads: steps 252, trial 252 | steps against trial: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 3 | BAR 5, line 472 | reads: smooth 252, trial 252 | smooth against trial: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 3 | BAR 5, line 514 | reads: steps 928, smooth 928 | steps against smooth: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 3 | BAR 5, line 514 | reads: steps 928, trial 928 | steps against trial: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 3 | BAR 5, line 514 | reads: smooth 928, trial 928 | smooth against trial: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 3 | BAR 5, line 635 walk known | reads: steps 0, smooth 0 | steps against smooth: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 3 | BAR 5, line 635 walk known | reads: steps 0, trial 0 | steps against trial: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 3 | BAR 5, line 635 walk known | reads: smooth 0, trial 0 | smooth against trial: the answer apart on 0 ticks in 0 runs, most 0.000000 rad
+T seed 3 | THE TICKS where the file's two wrists are apart (over 1e-9 m), 0 in 0 runs; the first 3 runs listed:
