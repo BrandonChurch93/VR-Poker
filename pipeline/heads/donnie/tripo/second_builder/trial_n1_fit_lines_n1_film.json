@@ -1,0 +1,52 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/fit_reports_lines_that_differ.py",
+ "toolSha256": "375044a8db9d9f8ed7fc83e33b7b0b1e5437323add19a45508afc9956a96bde2",
+ "how": "Each report is laid out as lines (the path of keys to a leaf, and the leaf); lists of numbers are leaves. The lines 'in',\n'inSha256' and 'after.bytes' are named apart, as they differ by the file alone. PRINTED: both reports' sha256, the lines in all,\nthe lines that differ with both leaves, the lines in one report alone, and BY NAME from the trial's report: restLipsClosed's\nlargestMoveMm, movedOverOneMillimetre and columnsWithASlitLeft, lipLoop's points and closed, throughTheFlesh's rest and smile\npoints, after's triangles, points and bytes.",
+ "says": "trial n1 (B5443 (2), not placed): the second mouth's fit c72fe573a on n1 film against the same fit on the standing film",
+ "standing": {
+  "file": "w7.fs1.fit.film.json",
+  "sha256": "d4ca42122d45f3e1fa791ecd9799a217e3a77dd43233ba43707dfcd200f46325"
+ },
+ "trial": {
+  "file": "n1.fs1.fit.film.json",
+  "sha256": "bf7ab5f8dd1d65940807b9977f29d0e97d92b6a62e99269d2dc9f4cbde1dea73"
+ },
+ "linesInAll": 570,
+ "linesThatDiffer": 0,
+ "differing": {},
+ "inTheStandingAlone": [],
+ "inTheTrialAlone": [],
+ "namedApart": {
+  "in": {
+   "standing": "w7.film.glb",
+   "trial": "n1.film.glb"
+  },
+  "inSha256": {
+   "standing": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+   "trial": "e04784551acd94fabd5dc4a3d4241173c620529e9b4fbfbcb661884d0dc87cef"
+  },
+  "after.bytes": {
+   "standing": 7761220,
+   "trial": 7761220
+  }
+ },
+ "byName": {
+  "restLipsClosed.largestMoveMm": 1.0,
+  "restLipsClosed.movedOverOneMillimetre": 0,
+  "restLipsClosed.columnsWithASlitLeft": null,
+  "restLipsClosed.skinPointsMoved": 200,
+  "lipLoop.points": 81,
+  "lipLoop.closed": true,
+  "lipLoop.openEdgesOfTheSkin": 7,
+  "throughTheFlesh.rest.points": 0,
+  "throughTheFlesh.smile.points": 0,
+  "throughTheFlesh.laugh.points": 0,
+  "after.triangles": 25237,
+  "after.points": 14107,
+  "after.bytes": 7761220
+ },
+ "checkout": {
+  "commit": "56627f2c668fa5737155f1a6f407964765a97aa7",
+  "filesThatDifferFromTheCommit": 0
+ }
+}

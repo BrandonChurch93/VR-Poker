@@ -1,0 +1,81 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/two_traces_of_a_box_px_by_the_draw.py",
+ "says": "trial n1 (B5443 (2), not placed): the laugh's peak, film, gl, 26.3, box lump_as_mapped: n1 fitted over fs1 against the standing film fitted over fs1 (c2ba657f), px by the draw",
+ "box": [
+  844,
+  520,
+  875,
+  533
+ ],
+ "a": {
+  "name": "n1OverFs1",
+  "trace": "tr.n1.laugh.836_515_900_556.json",
+  "traceSha256": "9ee4a8e3195e58bce01123a63385138cfcc302294564b1e3213c18f18e385455",
+  "still": {
+   "file": "n1S.film.laugh.png",
+   "sha256": "4f6ad26c83ebca7b351fc36b9ba47e00da406c9a80cd9ef6b739ea56fb3e55a9"
+  },
+  "head": {
+   "file": "n1.fs1.n.film.glb",
+   "sha256": "4451436896c5b82c1f8db97d34df70f54a1f12c7dbb32862ccb71625d6fcc492",
+   "tier": "film"
+  },
+  "pxInTheBox": 403,
+  "pxByTheDraw": {
+   "head part 0": 335,
+   "teeth_upper": 46,
+   "head part 5": 22
+  }
+ },
+ "b": {
+  "name": "standingOverFs1",
+  "trace": "tr.S.laugh.836_515_900_556.json",
+  "traceSha256": "9bf9fdbc65f567300c6b98c1c5373faea14d94d70d199860b1cb62d0e2a251b3",
+  "still": {
+   "file": "w7S.film.laugh.png",
+   "sha256": "8f68470fd89c6388002b16be27ec4685720454d2882b4e2f55c0adf59bc4ec4c"
+  },
+  "head": {
+   "file": "w7.fs1.n.film.glb",
+   "sha256": "c2ba657f49d23ba8bab35cf5374efac51be12cceac0d84590ec04ce7a81b9a7f",
+   "tier": "film"
+  },
+  "pxInTheBox": 403,
+  "pxByTheDraw": {
+   "head part 0": 319,
+   "teeth_upper": 54,
+   "head part 5": 26,
+   "head part 4": 4
+  }
+ },
+ "pxInBoth": 403,
+ "crossCountDrawInA_DrawInB": {
+  "head part 0 | head part 0": 319,
+  "teeth_upper | teeth_upper": 46,
+  "head part 5 | head part 5": 22,
+  "head part 0 | teeth_upper": 8,
+  "head part 0 | head part 4": 4,
+  "head part 0 | head part 5": 4
+ },
+ "theHeadsDrawInBoth": {
+  "px": 349,
+  "differingByMoreThan8": 19,
+  "theirBox": [
+   863,
+   528,
+   873,
+   530
+  ]
+ },
+ "theHeadsDrawInB_AnotherDrawInA": {},
+ "theSkinPart0InA_TheHeadsDrawInB": {
+  "px": 327,
+  "differingByMoreThan8": 14,
+  "theirBox": [
+   863,
+   528,
+   872,
+   530
+  ]
+ }
+}

@@ -1,0 +1,770 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/stills_px_differing_where_and_joined.py",
+ "toolSha256": "b1f86f1408dea1305c72e405204717166850da988cfeb0b1096b608e32380ac2",
+ "how": "THE BAR (B4742, the lead's, written here before the px are read): they pass if none differs by more than --greatest-bar (24)\nand no --joined-bar (4) of them are joined.\nA px's difference: the greatest of the differences of its red, green and blue (0 to 255). The box is x0,y0 to x1,y1, both\nedges inside. PER PAIR: both stills' sha256; every differing px outside the box as [x, y, difference] (at most 400 listed);\nthe greatest difference; the groups of joined px, read twice: joined by a side alone, and joined by a side or a corner; the\nsize of the largest group either way and each group's box. A bar on joined px is read on the wider kind (side or corner).\nnumpy and PIL.",
+ "says": "beside bar L5 (B5443 (2)): n1 film over the second mouth's fit c72fe573a against the standing film over the same fit, the seat, 26.3: ALL the px that differ by more than 8 (the box is the corner's 0,0 to 1,1), at the laugh's peak and the carried hold on gl and ss, at rest and the closed smile on gl",
+ "pairs": [
+  {
+   "pair": "laugh_film",
+   "a": {
+    "file": "w7S.film.laugh.png",
+    "sha256": "8f68470fd89c6388002b16be27ec4685720454d2882b4e2f55c0adf59bc4ec4c"
+   },
+   "b": {
+    "file": "n1S.film.laugh.png",
+    "sha256": "4f6ad26c83ebca7b351fc36b9ba47e00da406c9a80cd9ef6b739ea56fb3e55a9"
+   },
+   "px": [
+    1600,
+    900
+   ],
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "overThe": 8,
+   "pxDifferingOutsideTheBox": 27,
+   "thePx": [
+    [
+     861,
+     530,
+     26
+    ],
+    [
+     862,
+     530,
+     33
+    ],
+    [
+     863,
+     529,
+     17
+    ],
+    [
+     863,
+     530,
+     21
+    ],
+    [
+     864,
+     529,
+     47
+    ],
+    [
+     864,
+     530,
+     21
+    ],
+    [
+     865,
+     528,
+     20
+    ],
+    [
+     865,
+     529,
+     54
+    ],
+    [
+     865,
+     530,
+     35
+    ],
+    [
+     866,
+     528,
+     39
+    ],
+    [
+     866,
+     529,
+     82
+    ],
+    [
+     866,
+     530,
+     58
+    ],
+    [
+     867,
+     528,
+     25
+    ],
+    [
+     867,
+     529,
+     64
+    ],
+    [
+     867,
+     530,
+     31
+    ],
+    [
+     868,
+     528,
+     16
+    ],
+    [
+     868,
+     529,
+     68
+    ],
+    [
+     868,
+     530,
+     29
+    ],
+    [
+     869,
+     529,
+     72
+    ],
+    [
+     869,
+     530,
+     23
+    ],
+    [
+     870,
+     529,
+     55
+    ],
+    [
+     870,
+     530,
+     24
+    ],
+    [
+     871,
+     529,
+     42
+    ],
+    [
+     871,
+     530,
+     24
+    ],
+    [
+     872,
+     529,
+     20
+    ],
+    [
+     872,
+     530,
+     21
+    ],
+    [
+     873,
+     530,
+     18
+    ]
+   ],
+   "greatestDifference": 82,
+   "joinedByASide": {
+    "groups": 1,
+    "largest": 27,
+    "groupsOfTwoOrMore": [
+     {
+      "px": 27,
+      "box": [
+       861,
+       528,
+       873,
+       530
+      ]
+     }
+    ]
+   },
+   "joinedByASideOrACorner": {
+    "groups": 1,
+    "largest": 27,
+    "groupsOfTwoOrMore": [
+     {
+      "px": 27,
+      "box": [
+       861,
+       528,
+       873,
+       530
+      ]
+     }
+    ]
+   },
+   "bar": {
+    "noneOver": 24,
+    "noGroupOf": 4,
+    "greatestIsOverTheBar": true,
+    "aGroupOfTheBarOrMore": true
+   }
+  },
+  {
+   "pair": "laugh.ss_film",
+   "a": {
+    "file": "w7S.film.laugh.ss.png",
+    "sha256": "1ab9d1713fc22b8d3773237026363749a4a3870a2c0ed424aef38301b3a6c36d"
+   },
+   "b": {
+    "file": "n1S.film.laugh.ss.png",
+    "sha256": "efd66b6562056dc757634871726085f44c0775486e5e6db5b89ff208790b3cee"
+   },
+   "px": [
+    1600,
+    900
+   ],
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "overThe": 8,
+   "pxDifferingOutsideTheBox": 27,
+   "thePx": [
+    [
+     861,
+     530,
+     27
+    ],
+    [
+     862,
+     530,
+     33
+    ],
+    [
+     863,
+     529,
+     17
+    ],
+    [
+     863,
+     530,
+     21
+    ],
+    [
+     864,
+     529,
+     47
+    ],
+    [
+     864,
+     530,
+     21
+    ],
+    [
+     865,
+     528,
+     19
+    ],
+    [
+     865,
+     529,
+     55
+    ],
+    [
+     865,
+     530,
+     36
+    ],
+    [
+     866,
+     528,
+     38
+    ],
+    [
+     866,
+     529,
+     83
+    ],
+    [
+     866,
+     530,
+     56
+    ],
+    [
+     867,
+     528,
+     20
+    ],
+    [
+     867,
+     529,
+     65
+    ],
+    [
+     867,
+     530,
+     32
+    ],
+    [
+     868,
+     528,
+     15
+    ],
+    [
+     868,
+     529,
+     69
+    ],
+    [
+     868,
+     530,
+     29
+    ],
+    [
+     869,
+     529,
+     71
+    ],
+    [
+     869,
+     530,
+     24
+    ],
+    [
+     870,
+     529,
+     56
+    ],
+    [
+     870,
+     530,
+     24
+    ],
+    [
+     871,
+     529,
+     41
+    ],
+    [
+     871,
+     530,
+     21
+    ],
+    [
+     872,
+     529,
+     17
+    ],
+    [
+     872,
+     530,
+     21
+    ],
+    [
+     873,
+     530,
+     18
+    ]
+   ],
+   "greatestDifference": 83,
+   "joinedByASide": {
+    "groups": 1,
+    "largest": 27,
+    "groupsOfTwoOrMore": [
+     {
+      "px": 27,
+      "box": [
+       861,
+       528,
+       873,
+       530
+      ]
+     }
+    ]
+   },
+   "joinedByASideOrACorner": {
+    "groups": 1,
+    "largest": 27,
+    "groupsOfTwoOrMore": [
+     {
+      "px": 27,
+      "box": [
+       861,
+       528,
+       873,
+       530
+      ]
+     }
+    ]
+   },
+   "bar": {
+    "noneOver": 24,
+    "noGroupOf": 4,
+    "greatestIsOverTheBar": true,
+    "aGroupOfTheBarOrMore": true
+   }
+  },
+  {
+   "pair": "hold_film",
+   "a": {
+    "file": "w7S.film.hold.png",
+    "sha256": "4690b070f223f6713003834fa7802836ac8693e2ab934e7f9684c98740f5a5b9"
+   },
+   "b": {
+    "file": "n1S.film.hold.png",
+    "sha256": "c3b86be09ad10ff4fad194d9551817b040c1bcb696252c66756d87467b0381f5"
+   },
+   "px": [
+    1600,
+    900
+   ],
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "overThe": 8,
+   "pxDifferingOutsideTheBox": 14,
+   "thePx": [
+    [
+     855,
+     533,
+     24
+    ],
+    [
+     856,
+     533,
+     17
+    ],
+    [
+     857,
+     533,
+     44
+    ],
+    [
+     858,
+     533,
+     44
+    ],
+    [
+     859,
+     533,
+     51
+    ],
+    [
+     860,
+     533,
+     40
+    ],
+    [
+     860,
+     534,
+     16
+    ],
+    [
+     861,
+     533,
+     17
+    ],
+    [
+     861,
+     534,
+     18
+    ],
+    [
+     862,
+     534,
+     21
+    ],
+    [
+     863,
+     534,
+     14
+    ],
+    [
+     864,
+     535,
+     26
+    ],
+    [
+     865,
+     535,
+     17
+    ],
+    [
+     866,
+     535,
+     12
+    ]
+   ],
+   "greatestDifference": 51,
+   "joinedByASide": {
+    "groups": 2,
+    "largest": 11,
+    "groupsOfTwoOrMore": [
+     {
+      "px": 11,
+      "box": [
+       855,
+       533,
+       863,
+       534
+      ]
+     },
+     {
+      "px": 3,
+      "box": [
+       864,
+       535,
+       866,
+       535
+      ]
+     }
+    ]
+   },
+   "joinedByASideOrACorner": {
+    "groups": 1,
+    "largest": 14,
+    "groupsOfTwoOrMore": [
+     {
+      "px": 14,
+      "box": [
+       855,
+       533,
+       866,
+       535
+      ]
+     }
+    ]
+   },
+   "bar": {
+    "noneOver": 24,
+    "noGroupOf": 4,
+    "greatestIsOverTheBar": true,
+    "aGroupOfTheBarOrMore": true
+   }
+  },
+  {
+   "pair": "hold.ss_film",
+   "a": {
+    "file": "w7S.film.hold.ss.png",
+    "sha256": "8b2350b00d038cca2fe1f74eae1ce16d1c0eee4a9323b0b3ac2d301772f68684"
+   },
+   "b": {
+    "file": "n1S.film.hold.ss.png",
+    "sha256": "abf625ee1f6674ce351ddead61300a9c91ca90d818ef9637f8f9e17c2dd13a13"
+   },
+   "px": [
+    1600,
+    900
+   ],
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "overThe": 8,
+   "pxDifferingOutsideTheBox": 14,
+   "thePx": [
+    [
+     855,
+     533,
+     24
+    ],
+    [
+     856,
+     533,
+     16
+    ],
+    [
+     857,
+     533,
+     44
+    ],
+    [
+     858,
+     533,
+     44
+    ],
+    [
+     859,
+     533,
+     51
+    ],
+    [
+     860,
+     533,
+     40
+    ],
+    [
+     860,
+     534,
+     16
+    ],
+    [
+     861,
+     533,
+     17
+    ],
+    [
+     861,
+     534,
+     18
+    ],
+    [
+     862,
+     534,
+     27
+    ],
+    [
+     863,
+     534,
+     16
+    ],
+    [
+     864,
+     535,
+     26
+    ],
+    [
+     865,
+     535,
+     17
+    ],
+    [
+     866,
+     535,
+     12
+    ]
+   ],
+   "greatestDifference": 51,
+   "joinedByASide": {
+    "groups": 2,
+    "largest": 11,
+    "groupsOfTwoOrMore": [
+     {
+      "px": 11,
+      "box": [
+       855,
+       533,
+       863,
+       534
+      ]
+     },
+     {
+      "px": 3,
+      "box": [
+       864,
+       535,
+       866,
+       535
+      ]
+     }
+    ]
+   },
+   "joinedByASideOrACorner": {
+    "groups": 1,
+    "largest": 14,
+    "groupsOfTwoOrMore": [
+     {
+      "px": 14,
+      "box": [
+       855,
+       533,
+       866,
+       535
+      ]
+     }
+    ]
+   },
+   "bar": {
+    "noneOver": 24,
+    "noGroupOf": 4,
+    "greatestIsOverTheBar": true,
+    "aGroupOfTheBarOrMore": true
+   }
+  },
+  {
+   "pair": "rest_film",
+   "a": {
+    "file": "w7S.film.rest.png",
+    "sha256": "b771bb24607fff3f2a33ddb72ef3600c40ae3db15645a8d3dc0e666560823589"
+   },
+   "b": {
+    "file": "n1S.film.rest.png",
+    "sha256": "b771bb24607fff3f2a33ddb72ef3600c40ae3db15645a8d3dc0e666560823589"
+   },
+   "px": [
+    1600,
+    900
+   ],
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "overThe": 8,
+   "pxDifferingOutsideTheBox": 0,
+   "thePx": [],
+   "greatestDifference": 0,
+   "joinedByASide": {
+    "groups": 0,
+    "largest": 0,
+    "groupsOfTwoOrMore": []
+   },
+   "joinedByASideOrACorner": {
+    "groups": 0,
+    "largest": 0,
+    "groupsOfTwoOrMore": []
+   },
+   "bar": {
+    "noneOver": 24,
+    "noGroupOf": 4,
+    "greatestIsOverTheBar": false,
+    "aGroupOfTheBarOrMore": false
+   }
+  },
+  {
+   "pair": "smile_film",
+   "a": {
+    "file": "w7S.film.smile.png",
+    "sha256": "5674a246acdf986a393ed7a4a0a826cb02acf274daee3a143b8a5756d7a5a023"
+   },
+   "b": {
+    "file": "n1S.film.smile.png",
+    "sha256": "b247f5015003f4622ee40823c3e1edfeadd9f6c65ed254a46e73c413fc42b3ee"
+   },
+   "px": [
+    1600,
+    900
+   ],
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "overThe": 8,
+   "pxDifferingOutsideTheBox": 0,
+   "thePx": [],
+   "greatestDifference": 0,
+   "joinedByASide": {
+    "groups": 0,
+    "largest": 0,
+    "groupsOfTwoOrMore": []
+   },
+   "joinedByASideOrACorner": {
+    "groups": 0,
+    "largest": 0,
+    "groupsOfTwoOrMore": []
+   },
+   "bar": {
+    "noneOver": 24,
+    "noGroupOf": 4,
+    "greatestIsOverTheBar": false,
+    "aGroupOfTheBarOrMore": false
+   }
+  }
+ ],
+ "checkout": {
+  "commit": "b9263f8a3d8769522b9a8601d60f13e29d7b2408",
+  "filesThatDifferFromTheCommit": 0
+ }
+}

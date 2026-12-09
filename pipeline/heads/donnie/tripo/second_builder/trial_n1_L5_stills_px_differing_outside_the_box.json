@@ -1,0 +1,176 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/stills_px_differing_where_and_joined.py",
+ "toolSha256": "b1f86f1408dea1305c72e405204717166850da988cfeb0b1096b608e32380ac2",
+ "how": "THE BAR (B4742, the lead's, written here before the px are read): they pass if none differs by more than --greatest-bar (24)\nand no --joined-bar (4) of them are joined.\nA px's difference: the greatest of the differences of its red, green and blue (0 to 255). The box is x0,y0 to x1,y1, both\nedges inside. PER PAIR: both stills' sha256; every differing px outside the box as [x, y, difference] (at most 400 listed);\nthe greatest difference; the groups of joined px, read twice: joined by a side alone, and joined by a side or a corner; the\nsize of the largest group either way and each group's box. A bar on joined px is read on the wider kind (side or corner).\nnumpy and PIL.",
+ "says": "bar L5 (B5443 (2)): n1 film over the second mouth's fit c72fe573a against the standing film over the same fit, the seat, 26.3, gl and ss: px that differ by more than 8 OUTSIDE the box 836,515,900,556 at the laugh's peak and 836,520,900,560 at the carried hold",
+ "pairs": [
+  {
+   "pair": "laugh_film",
+   "a": {
+    "file": "w7S.film.laugh.png",
+    "sha256": "8f68470fd89c6388002b16be27ec4685720454d2882b4e2f55c0adf59bc4ec4c"
+   },
+   "b": {
+    "file": "n1S.film.laugh.png",
+    "sha256": "4f6ad26c83ebca7b351fc36b9ba47e00da406c9a80cd9ef6b739ea56fb3e55a9"
+   },
+   "px": [
+    1600,
+    900
+   ],
+   "box": [
+    836,
+    515,
+    900,
+    556
+   ],
+   "overThe": 8,
+   "pxDifferingOutsideTheBox": 0,
+   "thePx": [],
+   "greatestDifference": 0,
+   "joinedByASide": {
+    "groups": 0,
+    "largest": 0,
+    "groupsOfTwoOrMore": []
+   },
+   "joinedByASideOrACorner": {
+    "groups": 0,
+    "largest": 0,
+    "groupsOfTwoOrMore": []
+   },
+   "bar": {
+    "noneOver": 24,
+    "noGroupOf": 4,
+    "greatestIsOverTheBar": false,
+    "aGroupOfTheBarOrMore": false
+   }
+  },
+  {
+   "pair": "laugh.ss_film",
+   "a": {
+    "file": "w7S.film.laugh.ss.png",
+    "sha256": "1ab9d1713fc22b8d3773237026363749a4a3870a2c0ed424aef38301b3a6c36d"
+   },
+   "b": {
+    "file": "n1S.film.laugh.ss.png",
+    "sha256": "efd66b6562056dc757634871726085f44c0775486e5e6db5b89ff208790b3cee"
+   },
+   "px": [
+    1600,
+    900
+   ],
+   "box": [
+    836,
+    515,
+    900,
+    556
+   ],
+   "overThe": 8,
+   "pxDifferingOutsideTheBox": 0,
+   "thePx": [],
+   "greatestDifference": 0,
+   "joinedByASide": {
+    "groups": 0,
+    "largest": 0,
+    "groupsOfTwoOrMore": []
+   },
+   "joinedByASideOrACorner": {
+    "groups": 0,
+    "largest": 0,
+    "groupsOfTwoOrMore": []
+   },
+   "bar": {
+    "noneOver": 24,
+    "noGroupOf": 4,
+    "greatestIsOverTheBar": false,
+    "aGroupOfTheBarOrMore": false
+   }
+  },
+  {
+   "pair": "hold_film",
+   "a": {
+    "file": "w7S.film.hold.png",
+    "sha256": "4690b070f223f6713003834fa7802836ac8693e2ab934e7f9684c98740f5a5b9"
+   },
+   "b": {
+    "file": "n1S.film.hold.png",
+    "sha256": "c3b86be09ad10ff4fad194d9551817b040c1bcb696252c66756d87467b0381f5"
+   },
+   "px": [
+    1600,
+    900
+   ],
+   "box": [
+    836,
+    520,
+    900,
+    560
+   ],
+   "overThe": 8,
+   "pxDifferingOutsideTheBox": 0,
+   "thePx": [],
+   "greatestDifference": 0,
+   "joinedByASide": {
+    "groups": 0,
+    "largest": 0,
+    "groupsOfTwoOrMore": []
+   },
+   "joinedByASideOrACorner": {
+    "groups": 0,
+    "largest": 0,
+    "groupsOfTwoOrMore": []
+   },
+   "bar": {
+    "noneOver": 24,
+    "noGroupOf": 4,
+    "greatestIsOverTheBar": false,
+    "aGroupOfTheBarOrMore": false
+   }
+  },
+  {
+   "pair": "hold.ss_film",
+   "a": {
+    "file": "w7S.film.hold.ss.png",
+    "sha256": "8b2350b00d038cca2fe1f74eae1ce16d1c0eee4a9323b0b3ac2d301772f68684"
+   },
+   "b": {
+    "file": "n1S.film.hold.ss.png",
+    "sha256": "abf625ee1f6674ce351ddead61300a9c91ca90d818ef9637f8f9e17c2dd13a13"
+   },
+   "px": [
+    1600,
+    900
+   ],
+   "box": [
+    836,
+    520,
+    900,
+    560
+   ],
+   "overThe": 8,
+   "pxDifferingOutsideTheBox": 0,
+   "thePx": [],
+   "greatestDifference": 0,
+   "joinedByASide": {
+    "groups": 0,
+    "largest": 0,
+    "groupsOfTwoOrMore": []
+   },
+   "joinedByASideOrACorner": {
+    "groups": 0,
+    "largest": 0,
+    "groupsOfTwoOrMore": []
+   },
+   "bar": {
+    "noneOver": 24,
+    "noGroupOf": 4,
+    "greatestIsOverTheBar": false,
+    "aGroupOfTheBarOrMore": false
+   }
+  }
+ ],
+ "checkout": {
+  "commit": "b9263f8a3d8769522b9a8601d60f13e29d7b2408",
+  "filesThatDifferFromTheCommit": 0
+ }
+}
