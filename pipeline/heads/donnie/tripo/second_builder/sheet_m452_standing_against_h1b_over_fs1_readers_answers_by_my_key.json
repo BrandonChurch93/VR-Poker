@@ -1,0 +1,85 @@
+{
+ "says": "Sheet m452 (the standing pair against h1b, both over the second mouth's pair fs1 c72fe573a, by an even lot, row 9 the standing head twice; B5032, B5195 (2), B5217): what the two blind readers wrote, read by my key. Their words are STATED by them; the hashes are MEASURED by me. No verdict here: the placing is the lead's word.",
+ "sheetSha256": "087d37f1e03739d5d1cd7202e9f584d129fa52680e038349e84ba3de1159864c",
+ "sheetCommitOnSheetsBranch": "1ec2686936640c249cb02e83e53e0a021e88e822",
+ "keyByMe": {
+  "row 1: film, the laugh's peak, setCamera 26.3, the camera at the seat, close, 1 to 1": "h1b, standing",
+  "row 2: rough, the laugh's peak, setCamera 26.3, the camera at the seat, close, 1 to 1": "h1b, standing",
+  "row 3: film, the closed smile, setCamera 26.3, the camera at the seat, close, 1 to 1": "h1b, standing",
+  "row 4: rough, the closed smile, setCamera 26.3, the camera at the seat, close, 1 to 1": "h1b, standing",
+  "row 5: film, the laugh's peak, setCamera 70, the camera at the seat, 1 to 1": "standing, h1b",
+  "row 6: film, the laugh's peak, setCamera 70, the camera at the seat, every px 3 by 3": "h1b, standing",
+  "row 7: rough, the laugh's peak, setCamera 70, the camera at the seat, 1 to 1": "standing, h1b",
+  "row 8: rough, the laugh's peak, setCamera 70, the camera at the seat, every px 3 by 3": "h1b, standing",
+  "row 9: film, the laugh's peak, setCamera 26.3, the camera at the seat, close, 1 to 1": "NULL: standingAgain, standing",
+  "row 10: film, the closed smile, setCamera 70, the camera at the seat, 1 to 1": "standing, h1b",
+  "row 11: film, the closed smile, setCamera 70, the camera at the seat, every px 3 by 3": "standing, h1b",
+  "row 12: rough, the closed smile, setCamera 70, the camera at the seat, 1 to 1": "h1b, standing",
+  "row 13: rough, the closed smile, setCamera 70, the camera at the seat, every px 3 by 3": "standing, h1b"
+ },
+ "answers": {
+  "mo2": {
+   "bytes": 99366,
+   "sha256": "7d94aae8dddfe4812adcc6e48e8deabb8966eb700d52aaea03e10debb4264f8a",
+   "cameToMe": "12:27 PM MT, Dec 9, by the clerk's mail"
+  },
+  "w1": {
+   "bytes": 160719,
+   "sha256": "88ad78fc40c87069fa84872a74248510706941486bba683cf62279285f524c4e",
+   "cameToMe": "12:32 PM MT, Dec 9, by the clerk's mail"
+  }
+ },
+ "mo2Stated": {
+  "nullRow9": "cell 1 and cell 2 are the same px for px (0 differ)",
+  "palePxOnTheClosedLipsLine": "in one cell only: row 3 cell 2 (84 px), row 4 cell 2 (66 px), row 10 cell 1 (5 px), row 11 cell 1 (5 blocks), row 12 cell 2 (12 px), row 13 cell 1 (12 blocks); in the other cell NONE FOUND",
+  "moreLowerToothInSight": "row 1 cell 2, row 2 cell 2, row 5 cell 1, row 6 cell 2, row 7 cell 1, row 8 cell 2",
+  "seenAtTheSheetsOwnPx": "a difference is seen in rows 1, 2, 3 (all faint) and 4; none in rows 5, 7, 9, 10, 12",
+  "nearerTheCopy": "row 1 CELL 1 by a small margin (lower, rounded tooth tops); row 7 CELL 1 and row 8 CELL 2 (unbroken lower tooth row; the other cell has a dark break at its middle); rows 2, 5, 6 CANNOT TELL; row 9 NO DIFFERENCE SEEN; closed rows CANNOT TELL (the copy's mouth is open)",
+  "row7TheBreak": "cell 2 has a dark dash in the middle of the lower tooth row (about (139,165)-(144,165)); cell 1 has teeth there; NO difference seen at the sheet's own px",
+  "elsewhere": "no px over 8 differs on the upper lip, upper teeth, moustache or corners in any row"
+ },
+ "w1Stated": {
+  "nullRow9": "cell 1 and cell 2 are the same px for px",
+  "stripOnTheClosedLipsLine": "row 4 cell 2 (one piece of 201 px), row 3 cell 2 (pieces of 39, 20 and 7 px), row 12 cell 2 (29 px), row 13 cell 1 (29 blocks), row 10 cell 1 (14 px), row 11 cell 1 (14 blocks); the other cell has it not. At the sheet's own px: seen faintly in rows 3 and 4, 11 and 13; not seen in rows 10 and 12",
+  "blackBandAlongTheTopOfTheLowerTeeth": "row 2 cell 1 (about (112-168, 143-147); the one difference of the sheet I am sure of at the sheet's own px); row 8 cell 1; row 7 cell 2 (1 px high)",
+  "moreLowerTeethInSight": "row 1 cell 2 (494 px against 377), row 2 cell 2 (414 against 288), row 5 cell 1 (51 against 38), row 6 cell 2, row 7 cell 1 (42 against 31), row 8 cell 2",
+  "nearerTheCopyByRow": {
+   "1": "CELL 2 in the breadth and evenness of the lower row, NEITHER in the tops",
+   "2": "CELL 2",
+   "5": "CELL 1, a little, unsure",
+   "6": "CELL 2, a little, unsure",
+   "7": "CELL 1, a little, unsure",
+   "8": "CELL 2, a little",
+   "9": "NO DIFFERENCE SEEN",
+   "3, 4, 10 to 13": "CANNOT TELL"
+  },
+  "seenAt1To1ByRow": {
+   "1": "YES",
+   "2": "YES (and 2(g) first: YES, sure at 1x)",
+   "3": "YES, faintly",
+   "4": "YES, faintly and unsure",
+   "5": "NO",
+   "7": "NO, not safely",
+   "9": "NO",
+   "10": "NO",
+   "12": "NO"
+  },
+  "elsewhere": "none lies on a corner, the upper teeth, the moustache or the skin in any row"
+ },
+ "byMyKey": {
+  "theNullRow": "both readers found row 9's cells the same px for px",
+  "thePalePxOnTheClosedLipsLine": "both readers: on the STANDING head in all six closed rows (3, 4, 10, 11, 12, 13), none found on h1b in any of them",
+  "moreLowerTeethInSight": "both readers: the STANDING head in all six open rows (1, 2, 5, 6, 7, 8)",
+  "aBlackBandOrDarkBreakOverTheLowerTeeth": "on h1b, rough: w1 in rows 2, 7, 8 (sure at 1 to 1 in row 2, 26.3); mo2 in rows 7 and 8 (a dark break at the middle, not seen at 1 to 1)",
+  "nearerTheCopy": {
+   "row 1 film laugh 26.3": "mo2 h1b (small margin); w1 the standing head (breadth and evenness), neither in the tops",
+   "row 2 rough laugh 26.3": "mo2 cannot tell; w1 the standing head",
+   "rows 5, 6 film laugh 70": "mo2 cannot tell; w1 the standing head, a little, unsure",
+   "rows 7, 8 rough laugh 70": "mo2 the standing head; w1 the standing head, a little",
+   "closed rows": "both cannot tell (the copy's mouth is open)"
+  },
+  "at70At1To1": "neither reader saw a difference in rows 5, 7, 10, 12",
+  "underB4920_3": "h1b reads under the standing head on the rough laugh by both readers (rows 7, 8; row 2 by w1) and on the film laugh by w1 alone; it reads over it on the closed lips' line in all six closed rows by both. Said, not judged."
+ },
+ "theMouthsFitUnderTheSheet": "fs1 (agent/mouth-second-pair-fs1, c72fe573a): film c2ba657f, rough 695d329a. fs1e was named to the joiner at 12:21 PM, after the sheet went out (12:07 PM)."
+}

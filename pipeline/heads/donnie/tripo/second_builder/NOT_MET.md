@@ -495,8 +495,11 @@ the clerk calls it m452, out 12:07 PM to readers w1 and mo2.
 Both have answered (mo2 by 12:27 PM, w1 by 12:32 PM). Their
 answers read by my key went to the lead by mail at 12:28 and
 12:35 PM. By B5156 (3) the key, the record, the rows and the
-reading by the key are NOT in this repo and not pushed; they
-lie in /dev/shm/k on my machine and with the lead. h1b is not
+reading by the key stayed out of this repo while an answer was
+out. By the lead's B5283 (12:49 PM MT, Dec 9), both answers
+being in, they lie here now:
+sheet_m452_standing_against_h1b_over_fs1_key.json, _record.json,
+_rows.json and _readers_answers_by_my_key.json. h1b is not
 placed; the placing is the lead's word. fs1e was named to the
 joiner at 12:21 PM, after the sheet went out (the second
 mouth's mail).

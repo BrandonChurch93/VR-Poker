@@ -1,0 +1,606 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/sheet_rows_by_an_even_lot_enlarged.py",
+ "toolSha256": "124f9397f8e31ee4f1d171a4b970b824cb68e930dc2641ecc93975bb8547ca01",
+ "file": "donnie_mouth_laughs_peak_and_closed_smile_film_and_rough_over_the_mouths_pair_setCamera_26.3_and_70_from_the_seat_two_files_by_an_even_lot.png",
+ "bytes": 2459431,
+ "px": [
+  912,
+  3192
+ ],
+ "sha256": "087d37f1e03739d5d1cd7202e9f584d129fa52680e038349e84ba3de1159864c",
+ "says": "Donnie's mouth over the mouth's pair: the laugh's peak and the closed smile, film and rough, from the seat; a copy of F3 at the left of each row, then two cells by lot",
+ "blind": "each row's cells stand in an order drawn by lot for that row alone, the lot drawn again until each kind stands in each place within one of an even share; this record does not say the order nor which row is null; the key was written outside the repo and goes to the lead alone",
+ "scaling": "every cell of the lot is the still cut to its box; in a row with enlarged 1 at its own px, 1 to 1; in a row with enlarged N every px of the cut is drawn N by N times (nearest, no px mixed); a 6 px grey line parts cells and rows",
+ "rows": [
+  {
+   "row": 1,
+   "says": "film, the laugh's peak, setCamera 26.3, the camera at the seat, close, 1 to 1",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "drawer": "gl",
+   "tier": "film",
+   "boxOfTheStillPx": [
+    650,
+    440,
+    950,
+    680
+   ],
+   "cellPx": [
+    300,
+    240
+   ],
+   "cellsInTheLot": 2,
+   "enlarged": 1,
+   "leftPicture": {
+    "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot",
+    "file": "F3.png",
+    "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+    "box": [
+     1650,
+     400,
+     1950,
+     640
+    ],
+    "scaled": null
+   }
+  },
+  {
+   "row": 2,
+   "says": "rough, the laugh's peak, setCamera 26.3, the camera at the seat, close, 1 to 1",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "drawer": "gl",
+   "tier": "rough",
+   "boxOfTheStillPx": [
+    650,
+    440,
+    950,
+    680
+   ],
+   "cellPx": [
+    300,
+    240
+   ],
+   "cellsInTheLot": 2,
+   "enlarged": 1,
+   "leftPicture": {
+    "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot",
+    "file": "F3.png",
+    "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+    "box": [
+     1650,
+     400,
+     1950,
+     640
+    ],
+    "scaled": null
+   }
+  },
+  {
+   "row": 3,
+   "says": "film, the closed smile, setCamera 26.3, the camera at the seat, close, 1 to 1",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "drawer": "gl",
+   "tier": "film",
+   "boxOfTheStillPx": [
+    650,
+    440,
+    950,
+    680
+   ],
+   "cellPx": [
+    300,
+    240
+   ],
+   "cellsInTheLot": 2,
+   "enlarged": 1,
+   "leftPicture": {
+    "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot",
+    "file": "F3.png",
+    "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+    "box": [
+     1650,
+     400,
+     1950,
+     640
+    ],
+    "scaled": null
+   }
+  },
+  {
+   "row": 4,
+   "says": "rough, the closed smile, setCamera 26.3, the camera at the seat, close, 1 to 1",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "drawer": "gl",
+   "tier": "rough",
+   "boxOfTheStillPx": [
+    650,
+    440,
+    950,
+    680
+   ],
+   "cellPx": [
+    300,
+    240
+   ],
+   "cellsInTheLot": 2,
+   "enlarged": 1,
+   "leftPicture": {
+    "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot",
+    "file": "F3.png",
+    "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+    "box": [
+     1650,
+     400,
+     1950,
+     640
+    ],
+    "scaled": null
+   }
+  },
+  {
+   "row": 5,
+   "says": "film, the laugh's peak, setCamera 70, the camera at the seat, 1 to 1",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 70
+   },
+   "drawer": "gl",
+   "tier": "film",
+   "boxOfTheStillPx": [
+    657,
+    330,
+    957,
+    570
+   ],
+   "cellPx": [
+    300,
+    240
+   ],
+   "cellsInTheLot": 2,
+   "enlarged": 1,
+   "leftPicture": {
+    "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot",
+    "file": "F3.png",
+    "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+    "box": [
+     1650,
+     400,
+     1950,
+     640
+    ],
+    "scaled": null
+   }
+  },
+  {
+   "row": 6,
+   "says": "film, the laugh's peak, setCamera 70, the camera at the seat, every px 3 by 3",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 70
+   },
+   "drawer": "gl",
+   "tier": "film",
+   "boxOfTheStillPx": [
+    757,
+    440,
+    857,
+    520
+   ],
+   "cellPx": [
+    300,
+    240
+   ],
+   "cellsInTheLot": 2,
+   "enlarged": 3,
+   "leftPicture": {
+    "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot",
+    "file": "F3.png",
+    "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+    "box": [
+     1650,
+     400,
+     1950,
+     640
+    ],
+    "scaled": null
+   }
+  },
+  {
+   "row": 7,
+   "says": "rough, the laugh's peak, setCamera 70, the camera at the seat, 1 to 1",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 70
+   },
+   "drawer": "gl",
+   "tier": "rough",
+   "boxOfTheStillPx": [
+    657,
+    330,
+    957,
+    570
+   ],
+   "cellPx": [
+    300,
+    240
+   ],
+   "cellsInTheLot": 2,
+   "enlarged": 1,
+   "leftPicture": {
+    "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot",
+    "file": "F3.png",
+    "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+    "box": [
+     1650,
+     400,
+     1950,
+     640
+    ],
+    "scaled": null
+   }
+  },
+  {
+   "row": 8,
+   "says": "rough, the laugh's peak, setCamera 70, the camera at the seat, every px 3 by 3",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 70
+   },
+   "drawer": "gl",
+   "tier": "rough",
+   "boxOfTheStillPx": [
+    757,
+    440,
+    857,
+    520
+   ],
+   "cellPx": [
+    300,
+    240
+   ],
+   "cellsInTheLot": 2,
+   "enlarged": 3,
+   "leftPicture": {
+    "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot",
+    "file": "F3.png",
+    "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+    "box": [
+     1650,
+     400,
+     1950,
+     640
+    ],
+    "scaled": null
+   }
+  },
+  {
+   "row": 9,
+   "says": "film, the laugh's peak, setCamera 26.3, the camera at the seat, close, 1 to 1",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "drawer": "gl",
+   "tier": "film",
+   "boxOfTheStillPx": [
+    650,
+    440,
+    950,
+    680
+   ],
+   "cellPx": [
+    300,
+    240
+   ],
+   "cellsInTheLot": 2,
+   "enlarged": 1,
+   "leftPicture": {
+    "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot",
+    "file": "F3.png",
+    "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+    "box": [
+     1650,
+     400,
+     1950,
+     640
+    ],
+    "scaled": null
+   }
+  },
+  {
+   "row": 10,
+   "says": "film, the closed smile, setCamera 70, the camera at the seat, 1 to 1",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 70
+   },
+   "drawer": "gl",
+   "tier": "film",
+   "boxOfTheStillPx": [
+    657,
+    330,
+    957,
+    570
+   ],
+   "cellPx": [
+    300,
+    240
+   ],
+   "cellsInTheLot": 2,
+   "enlarged": 1,
+   "leftPicture": {
+    "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot",
+    "file": "F3.png",
+    "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+    "box": [
+     1650,
+     400,
+     1950,
+     640
+    ],
+    "scaled": null
+   }
+  },
+  {
+   "row": 11,
+   "says": "film, the closed smile, setCamera 70, the camera at the seat, every px 3 by 3",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 70
+   },
+   "drawer": "gl",
+   "tier": "film",
+   "boxOfTheStillPx": [
+    757,
+    440,
+    857,
+    520
+   ],
+   "cellPx": [
+    300,
+    240
+   ],
+   "cellsInTheLot": 2,
+   "enlarged": 3,
+   "leftPicture": {
+    "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot",
+    "file": "F3.png",
+    "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+    "box": [
+     1650,
+     400,
+     1950,
+     640
+    ],
+    "scaled": null
+   }
+  },
+  {
+   "row": 12,
+   "says": "rough, the closed smile, setCamera 70, the camera at the seat, 1 to 1",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 70
+   },
+   "drawer": "gl",
+   "tier": "rough",
+   "boxOfTheStillPx": [
+    657,
+    330,
+    957,
+    570
+   ],
+   "cellPx": [
+    300,
+    240
+   ],
+   "cellsInTheLot": 2,
+   "enlarged": 1,
+   "leftPicture": {
+    "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot",
+    "file": "F3.png",
+    "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+    "box": [
+     1650,
+     400,
+     1950,
+     640
+    ],
+    "scaled": null
+   }
+  },
+  {
+   "row": 13,
+   "says": "rough, the closed smile, setCamera 70, the camera at the seat, every px 3 by 3",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 70
+   },
+   "drawer": "gl",
+   "tier": "rough",
+   "boxOfTheStillPx": [
+    757,
+    440,
+    857,
+    520
+   ],
+   "cellPx": [
+    300,
+    240
+   ],
+   "cellsInTheLot": 2,
+   "enlarged": 3,
+   "leftPicture": {
+    "says": "a copy of F3 (the approved picture, copied to /tmp), not in the lot",
+    "file": "F3.png",
+    "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+    "box": [
+     1650,
+     400,
+     1950,
+     640
+    ],
+    "scaled": null
+   }
+  }
+ ],
+ "theLotWasDrawnTimes": 4,
+ "pageCheckoutTheStillsWereDrawnIn": "c72fe573a525dcc419539e0a7041cc4f34f98bbe",
+ "stillsSha256Sorted": [
+  "0915aae72318c665524c630fec396e2eeecff59a6d76037030f4424ef3b70f6c",
+  "1c7b508b2db0f1203751ce09b65f1014177719ae7d1bc0c5dabf796bdd0185a1",
+  "3804372a9395557ddfeac9e992a267aab68e9a5161daeab87fbf2ee3795e9b09",
+  "3d62dfe051c74fa4348832779e6adcb62536b3a3ccf3cbaadd78939d85d28ecc",
+  "5674a246acdf986a393ed7a4a0a826cb02acf274daee3a143b8a5756d7a5a023",
+  "60ad4f9fddd5c6e5473c89fc0c284b1ec28599f9f98b8e1bd511d4849c31e1ed",
+  "63e24e08147d6336118239d7e89e203b851d284e40e809891a906efb230fd5f1",
+  "706b885b24bfb3fff5917d9060ed1c9eafaf4e8c8672f3871451460372e3ccea",
+  "8a4e51e13671a7b1173dd50d7865e9d5d19af252ded04ba8de706be42ab06784",
+  "8f68470fd89c6388002b16be27ec4685720454d2882b4e2f55c0adf59bc4ec4c",
+  "a6211cdf4ff1c1b0be7e1589bfc1752f1f5f63c6bd76fece30a39e1e8073c08b",
+  "b9d1617e2baba67930de668090bfa804c15cf696cfea5ad9b7d246044e7ab01b",
+  "b9e7a605760a30bd377fa4680013f139614a5f0d7835cc600c5061126bf753ef",
+  "bcdfcbef3b5c1571bec7bae8a821d0e87d3ecef032c53f4bbdacff1343ac784a",
+  "c053129a97949d33dd3222bd8235b8547f820d79816a6157f55d5e6620ff387e",
+  "cb8263379c7313739100827459fe923c3265aa8c164958d0fd870fd1effe1847"
+ ],
+ "headFilesSha256Sorted": [
+  "0d54cf292ecb28607aee7b6c6e1da4758d647f0225827993b85b0e8dd24309e5",
+  "11516828f9207791708cce9cbb33f05df20eda92fe22b156772df2708eacae57",
+  "695d329a66214251ee7bea1022577c12644bd7ce55bb0608359d02f200631653",
+  "c2ba657f49d23ba8bab35cf5374efac51be12cceac0d84590ec04ce7a81b9a7f"
+ ],
+ "keySha256": "0789daffd38565e2504e8b835bd7e38116c89e30e897e7a1dd881df5af2c1363",
+ "checkout": {
+  "commit": "123b9dd076ba1604bc86c39b0769bd227ad33e46",
+  "filesThatDifferFromTheCommit": 0
+ }
+}
