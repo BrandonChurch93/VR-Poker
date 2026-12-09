@@ -1,0 +1,89 @@
+B5296 (4): THE READ OF THE DARTS' PLACES. No build, no draw, no row touched.
+From the table's second builder. Every number here: MEASURED by me, NOT CHECKED
+by the first table builder until he says so. Headset: UNKNOWN (against every
+ms, second and px here).
+
+THE ANSWER: 9 places, not 15. By B5296 (4) the read stops there.
+
+HOW IT WAS RUN (one run, nothing beside it, free memory 3,202 MB at the start):
+  checkout /home/user/workspace/VR-Poker, branch twentyone/local-fan-fourth at
+  e08ada2440066655a8821a46396932c8e07e8653 (game code that of ab14c7dc), 0 changes,
+  0 zz files before and after.
+  (set -m; /tmp/dartplaces.sh /home/user/prints/b5296.4.dartplaces.e08ada24.raw.txt > /tmp/dp.log 2>&1 &)
+  which copies four untracked probes into tests/, runs
+  NO_COLOR=1 npx vitest run --project unit tests/zz_dartplaces.test.ts
+  and takes them out again. START 1:20:29 PM, END 1:22:04 PM MT, vitest 93.50 s, EXIT 0.
+  The probes (here as .txt beside this print): zz_dartplaces.test.ts, zz_asdrawn.ts,
+  zz_landing_sight.ts (a copy of src/scenes/table/landing.ts with ONE change: while
+  SIGHT.on, landingFor tries each grid place in ONE turn, the whole degree nearest
+  -atan2(x, 0.898 - z)), zz_servelist_sight.ts (a copy of src/scenes/table/serve-list.ts
+  on that copy; the darts' order's kind a box 60.00 x 12.00 x 140.00 mm while the trial is on).
+
+(P) THE COPY IS THE MAKER: with the trial off the copy writes THE SAME TEXT as
+    src/scenes/table/serve-places.json.
+(Q) THE DARTS' LIST MADE AGAIN with the 60.00 mm outline and the turn to the line of sight:
+    9 places (today 15; the most a list holds 20). x, z in mm, turn in whole degrees, room in mm:
+      1 (220, 150) turn -16 room 23.95 
+      2 (250, 150) turn -18 room 23.67 
+      3 (160, 60) turn -11 room 3.70 
+      4 (-370, 160) turn 27 room 73.12 
+      5 (370, 160) turn -27 room 67.89 
+      6 (-210, 150) turn 16 room 41.90 
+      7 (170, 140) turn -13 room 25.60 
+      8 (280, 160) turn -21 room 33.73 
+      9 (-160, 70) turn 11 room 5.54
+    today's list (the 52.00 mm outline, the fixed turns):
+      1 (220, 150) turn 0 room 29.31 
+      2 (190, 140) turn 0 room 19.25 
+      3 (250, 150) turn 165 room 25.17 
+      4 (240, 150) turn 0 room 29.43 
+      5 (170, 50) turn 0 room 11.94 
+      6 (160, 50) turn 0 room 6.55 
+      7 (160, 60) turn 165 room 3.20 
+      8 (-180, 40) turn 0 room 8.13 
+      9 (-350, 150) turn 45 room 76.92 
+      10 (360, 150) turn 135 room 72.90 
+      11 (-210, 150) turn 45 room 46.39 
+      12 (220, 140) turn 120 room 31.79 
+      13 (-420, 50) turn 120 room 17.33 
+      14 (420, 50) turn 60 room 19.43 
+      15 (-170, 40) turn 0 room 16.55
+    each place's turn from the line of sight, degrees: 0.39, 0.48, 0.19, 0.37, 0.37, 0.32, 0.36, 0.22, 0.06; the most 0.48 (the bar 5.0)
+    THE OTHER 17 LISTS if the WHOLE maker is run with the darts so: 17 the same as the file, 0 NOT: none
+    The count is what the maker's own parts find (src/scenes/table/serve-list.ts: on T's table up to 12,
+    bare up to 8, on rows up to 4, a place the same in x, z and turn held once). Today's list holds
+    places 10 to 32 mm from one another at different fixed turns (today's 1, 3, 4, 12 at turns 0, 165, 0, 120).
+    WHY the search with one turn a place finds 9 and no more: UNKNOWN, not read.
+(R) 3 PX AT HALF SIZE (1360 x 765; 6 px of 2720 x 1530), the two pairs of neighbour tails at 24.00 mm
+    at the 9 new places, the looked-at camera and the still's:
+      1 (220, 150) turn -16: 2720x1530 looked at 7.82, 7.44 px, the still's 8.29, 7.99 px; at half size 3.72 / 3.99 px at the least; the least spacing for 3 px at HALF size (6 px here) at its turn 22.73 / 22.37 mm, within 5 degrees 24.98 / 24.63 mm 
+      2 (250, 150) turn -18: 2720x1530 looked at 7.81, 7.33 px, the still's 8.42, 8.02 px; at half size 3.66 / 4.01 px at the least; the least spacing for 3 px at HALF size (6 px here) at its turn 22.82 / 22.36 mm, within 5 degrees 25.10 / 24.65 mm 
+      3 (160, 60) turn -11: 2720x1530 looked at 7.05, 7.24 px, the still's 7.23, 7.48 px; at half size 3.53 / 3.61 px at the least; the least spacing for 3 px at HALF size (6 px here) at its turn 23.01 / 22.88 mm, within 5 degrees 25.44 / 25.29 mm 
+      4 (-370, 160) turn 27: 2720x1530 looked at 7.51, 7.13 px, the still's 9.04, 8.40 px; at half size 3.57 / 4.20 px at the least; the least spacing for 3 px at HALF size (6 px here) at its turn 22.96 / 22.12 mm, within 5 degrees 25.34 / 24.50 mm 
+      5 (370, 160) turn -27: 2720x1530 looked at 7.13, 7.51 px, the still's 8.40, 9.04 px; at half size 3.57 / 4.20 px at the least; the least spacing for 3 px at HALF size (6 px here) at its turn 22.96 / 22.12 mm, within 5 degrees 25.34 / 24.50 mm 
+      6 (-210, 150) turn 16: 2720x1530 looked at 7.81, 7.49 px, the still's 8.34, 7.91 px; at half size 3.75 / 3.95 px at the least; the least spacing for 3 px at HALF size (6 px here) at its turn 22.69 / 22.41 mm, within 5 degrees 24.93 / 24.64 mm 
+      7 (170, 140) turn -13: 2720x1530 looked at 7.47, 7.83 px, the still's 7.73, 8.18 px; at half size 3.74 / 3.87 px at the least; the least spacing for 3 px at HALF size (6 px here) at its turn 22.71 / 22.53 mm, within 5 degrees 24.95 / 24.76 mm 
+      8 (280, 160) turn -21: 2720x1530 looked at 7.45, 7.68 px, the still's 8.21, 8.60 px; at half size 3.73 / 4.11 px at the least; the least spacing for 3 px at HALF size (6 px here) at its turn 22.71 / 22.21 mm, within 5 degrees 24.99 / 24.48 mm 
+      9 (-160, 70) turn 11: 2720x1530 looked at 7.24, 7.18 px, the still's 7.49, 7.36 px; at half size 3.59 / 3.68 px at the least; the least spacing for 3 px at HALF size (6 px here) at its turn 22.90 / 22.76 mm, within 5 degrees 25.31 / 25.17 mm
+    over the 9 places and both cameras the least: 7.05 px at 2720x1530, 3.53 px at half size (1360x765)
+    So at the turn itself 24.00 mm holds 3 px at half size at all 9 (the least 3.53 px; the least spacing
+    that would 22.12 to 23.01 mm). WITHIN 5 DEGREES OF THE TURN IT DOES NOT: the least spacing that holds
+    3 px at half size within 5 degrees is 24.48 to 25.44 mm at the 9 places.
+(S) 3 PX AT HALF SIZE (6 px of 2720x1530) on the grid of the felt (x -420..420 by 120, z 40, 95, 150 mm), tails away: the least spacing at the turn to the line of sight 23.30 mm at the most, at (-420.00, 40.00), look; within 5 degrees 25.80 mm at the most, at (-420.00, 40.00) at -5 degrees, look (the trial's 24.00 mm; the outline then 63.60 mm broad)
+(T) BOTH NIGHTS, the game's own firstClear on every 100th tick, the new list beside today's:
+    seed 2, 71492 ticks, read on every 100th (714 ticks): THE NEW LIST (9 places, the 60 mm outline): a place of the list clear on 681, none clear (the order would go by the floor) on 33 (the first: ticks 4600, 8000, 8100, 8200, 8300, 8400, 8500, 8600, 10300, 10400, 17000, 17100); which place was the first clear, place: ticks 1: 681
+    seed 2, 71492 ticks, read on every 100th (714 ticks): TODAY'S LIST (15 places, the 52 mm outline): a place of the list clear on 714, none clear (the order would go by the floor) on 0; which place was the first clear, place: ticks 1: 714
+    seed 1987, 122309 ticks, read on every 100th (1223 ticks): THE NEW LIST (9 places, the 60 mm outline): a place of the list clear on 1150, none clear (the order would go by the floor) on 73 (the first: ticks 4300, 4400, 9600, 9700, 15300, 19300, 19400, 19500, 19600, 19700, 19800, 19900); which place was the first clear, place: ticks 1: 1146, 2: 4
+    seed 1987, 122309 ticks, read on every 100th (1223 ticks): TODAY'S LIST (15 places, the 52 mm outline): a place of the list clear on 1223, none clear (the order would go by the floor) on 0; which place was the first clear, place: ticks 1: 1223
+    So with the 9 places the darts' order would go by the floor on 33 of 714 ticks read (seed 2) and
+    73 of 1223 (seed 1987); with today's 15 on 0 and 0.
+
+WHAT THE TRIAL WOULD TOUCH, found by reading (not in the bars' file 4de09ba8 yet):
+    src/scenes/table/landing.ts (the turns are a fixed set, LANDING.turnsDegrees
+    [0, 90, 45, 135, 15, 30, 60, 75, 105, 120, 150, 165]; a turn to the line of sight is none of them and is
+    negative for x > 0), src/scenes/table/serve-list.ts, src/scenes/table/bought.ts (SERVE.besideM, line 54),
+    src/scenes/table/serve-places.json. tests/table.serve.places line 44 holds every list to the maker and
+    line 77 holds T's first place to the whole search. The other 17 lists: 17 the same, 0 moved (Q).
+
+RED, by name, as before: tests/table.loosesteps, tests/table.fansteps, tests/table.throwman line 1040;
+the darts NOT MET by 0.00 px at 13 of 15 places; the pot NOT MET on bars 1 and 2.
