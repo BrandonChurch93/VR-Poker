@@ -1,0 +1,27 @@
+# third part: the same cards AS DRAWN (the probe's own `now` and `before` maps), for the three men.
+src = open('/home/user/probes/zz_fanrise.test.ts').read()
+def rep(a, b):
+    global src
+    assert src.count(a) == 1, a
+    src = src.replace(a, b)
+rep("""            zzWorld.push({ man, rise: now1.y - was1.y, tick: world.tick, id: t.id, fanWas: was1.fan, fanNow: fan, body, spot: now1.spot, yWas: was1.y, yNow: now1.y });
+""", """            zzWorld.push({ man, rise: now1.y - was1.y, tick: world.tick, id: t.id, fanWas: was1.fan, fanNow: fan, body, spot: now1.spot, yWas: was1.y, yNow: now1.y });
+            const dNow = now.get(t.id);
+            const dWas = before.get(t.id);
+            if (dNow && dWas) zzDrawn.push({ man, rise: dNow[1] - dWas[1], tick: world.tick, id: t.id, fanWas: was1.fan, fanNow: fan, body, spot: now1.spot, yWas: dWas[1], yNow: dNow[1] });
+""")
+rep("""      const zzWorld: ZzW[] = [];
+""", """      const zzWorld: ZzW[] = [];
+      const zzDrawn: ZzW[] = [];
+""")
+rep("""          console.log(`ZZFANRISE THE LAYS AS THE WORLD HAS THEM""", """          for (const man of ["Sal", "Vince", "Donnie"]) {
+            const down = zzDrawn.filter((o) => o.man === man && o.spot === "row");
+            const top = down.reduce((a, o) => (o.rise > a.rise ? o : a), { man, rise: -1, tick: -1, id: "", fanWas: null, fanNow: null, body: false, spot: "", yWas: 0, yNow: 0 } as ZzW);
+            const over2 = down.filter((o) => o.rise > 0.002);
+            const over10 = down.filter((o) => o.rise > 0.01);
+            const low = down.filter((o) => o.rise > 0.002 && o.yWas - 0.74 < 0.005);
+            const lowTop = low.reduce((a, o) => (o.rise > a.rise ? o : a), { man, rise: -1, tick: -1, id: "", fanWas: null, fanNow: null, body: false, spot: "", yWas: 0, yNow: 0 } as ZzW);
+            console.log(`ZZFANRISE THE SAME CARDS AS DRAWN, ${man}, a card of his row with a way on this tick or the tick before, no path, in no hand: steps read ${down.length}; A RISE IN ONE TICK over 2 mm on ${over2.length} steps on ${new Set(over2.map((o) => o.tick)).size} ticks (${over2.filter((o) => o.body).length} of the steps on a tick his body steps), over 10 mm on ${over10.length} steps on ${new Set(over10.map((o) => o.tick)).size} ticks (${over10.filter((o) => o.body).length} on a tick his body steps); the largest ${zmm(top.rise)} mm at tick ${top.tick}, ${top.id}, from ${zmm(top.yWas - 0.74)} to ${zmm(top.yNow - 0.74)} mm over 0.74 m, way left ${w(top.fanWas)} then ${w(top.fanNow)}, ${top.body ? "a tick his body steps" : "not a tick his body steps"}; FROM UNDER 5 mm OVER 0.74 m a rise over 2 mm on ${low.length} steps on ${new Set(low.map((o) => o.tick)).size} ticks, the largest ${low.length ? `${zmm(lowTop.rise)} mm at tick ${lowTop.tick}, ${lowTop.id}, from ${zmm(lowTop.yWas - 0.74)} to ${zmm(lowTop.yNow - 0.74)} mm, way left ${w(lowTop.fanWas)} then ${w(lowTop.fanNow)}` : "none"}`);
+          }
+          console.log(`ZZFANRISE THE LAYS AS THE WORLD HAS THEM""")
+open('/home/user/probes/zz_fanrise.test.ts', 'w').write(src)

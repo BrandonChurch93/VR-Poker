@@ -1,0 +1,42 @@
+VR Poker - Print B5434 (2), the part left "not read": the drawn cards of the three men for a rise.
+The second table's builder, Dec 9, 2026 (Mountain Time). Every number is MINE, MEASURED by the
+commands below, NOT CAST by the first table. Headset: UNKNOWN against every number. No build.
+Seed 2, rough, one night.
+
+THE PROBE: /home/user/probes/zz_fanrise.test.ts, sha256
+6dffcee8abcbadbaa6d18a9aeb6fb24fb4d584348ae669e141606cd3aaf2bc67 (kept here as
+b5434.probe3.zz_fanrise.test.ts.txt): tests/table.loosesteps.test.ts with prints more, made by
+/tmp/mkfanrise.py and then /tmp/mkfanrise3.py. THE READ: a card of a man's row (the world's spot
+"row") that has a way (data.fanUp a number) on this tick or the tick before, with no path on it and
+in no hand on both ticks; its height AS DRAWN on this tick less its height as drawn the tick before
+(the row's own maps of every drawn thing's place).
+
+trial: checkout twentyone/local-fan-fourth 7a5b884dd1eeaa767d390ed864043ad6140d20a9, 0 changes
+  (code the same as 2c76e80d: git diff --stat 2c76e80d 7a5b884d = 1 file, the .BARS.md)
+  /tmp/fanrise.sh /home/user/prints/b5434.2.fanrise3.trial.7a5b884d.raw.txt
+    = NO_COLOR=1 npx vitest run --project unit tests/zz_fanrise.test.ts
+  START 3:59:05 PM free 4821 MB, END 4:02:28 PM, EXIT 0, after: changes 0, zz 0
+line: git checkout -q --detach 81b224a50209800f7904fcb3a3b79527220c65d8, 0 changes
+  /tmp/fanrise.sh /home/user/prints/b5434.2.fanrise3.line.81b224a5.raw.txt
+  START 4:02:51 PM free 4795 MB, END 4:06:13 PM, EXIT 1 (the line's own three bars), after: 0, 0
+
+A RISE IN ONE TICK AS DRAWN       steps read   over 2 mm           over 10 mm         the largest
+trial  Sal                        3359         390 on 90 ticks     10 on 2 ticks      11.05 mm
+trial  Vince                       727          80 on 16 ticks      9 on 2 ticks      11.73 mm
+trial  Donnie                     1198          57 on 13 ticks     13 on 4 ticks      15.64 mm
+line   Sal                        2900         357 on 82 ticks      0 on 0 ticks       7.36 mm
+line   Vince                       602          75 on 15 ticks      5 on 1 tick       10.43 mm
+line   Donnie                     1019          30 on  6 ticks      3 on 2 ticks      10.43 mm
+Every one of these steps is on a tick the man's body steps ((tick - actionSince) mod 4 = 0), the
+way left the same before and after.
+The largest: Sal tick 47064, card.2, trial 84.76 to 95.81 mm over 0.74 m (way left 6), line 56.56
+to 63.92 (way left 4). Vince tick 8192, card.12, trial 103.09 to 114.82 (way 9), line 91.65 to
+102.07 (way 8). Donnie tick 61700, card.37, trial 77.68 to 93.33 (way 6), line 51.84 to 62.27
+(way 4).
+FROM UNDER 5 mm OVER 0.74 m (a card that lies or all but lies): a rise over 2 mm on 0 steps, each
+of the three men, trial and line.
+
+WEAKNESSES, BY NAME: one night; 0.74 m is the felt's height by the probe's own number, not a card's
+end height; "his body steps" is tick arithmetic in the probe; the steps read on the trial are more
+(a way lasts 15 ticks for 11), so counts are not shares: over 2 mm by share, trial against line:
+Sal 11.6 % against 12.3 %, Vince 11.0 % against 12.5 %, Donnie 4.8 % against 2.9 %.
