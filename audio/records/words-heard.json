@@ -83249,6 +83249,40 @@
    "model": "small.en",
    "when": "Dec 8, 2026, 4:13 PM MT",
    "file": "out/work/sound/rest-cuts/F1.05.take1.sixth/F1.05.wav"
+  },
+  "ea997b2a8a6fd32e1ad236d35c1d47a3eeb4e3c4261a14891d7ddb6387cd0504:small.en": {
+   "text": "Hmm",
+   "words": [
+    {
+     "w": "Hmm",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.062
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 8, 2026, 4:54 PM MT",
+   "file": "audio/voice/source/F1.15.take1.wav"
+  },
+  "893e9790d21d3dad02133d93caa119fca3180d6ccd8cc8c65107be36baf31bf9:small.en": {
+   "text": "Mm-hmm",
+   "words": [
+    {
+     "w": "Mm",
+     "start": 0,
+     "end": 0.46,
+     "p": 0.226
+    },
+    {
+     "w": "-hmm",
+     "start": 0.46,
+     "end": 0.72,
+     "p": 0.728
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 8, 2026, 4:54 PM MT",
+   "file": "out/work/sound/rest-cuts/F1.15.take1/F1.15.wav"
   }
  },
  "rows": {
