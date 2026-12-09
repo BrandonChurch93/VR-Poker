@@ -1,0 +1,6 @@
+start 2:56:06 PM memory 7152 disk 3212 approved OK 15
+R 7db806836115d121643e586d56e8c7cc60a33354 parent bcbbbe7ce files pipeline/look/film-lab-record.json src/world/lights.ts 
+ * [new branch]          7db806836115d121643e586d56e8c7cc60a33354 -> scratch/mouth_builder_second-b5368-read-lipknee
+page film: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯ | CAP ended after 618 s; wtJ 4afd7ee6e stray 0 3:06:28 PM 3:06:28 PM
+before r255: memory 7145 disk 3176
+r255:       Tests  2 passed (2) | CAP ended after 102 s; wtJ 4afd7ee6e stray 0 3:08:10 PM 3:08:11 PM
