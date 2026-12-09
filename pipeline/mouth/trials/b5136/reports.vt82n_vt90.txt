@@ -1,0 +1,20 @@
+film: the fit's report, the refit VT82n against VT90: fields 1039, the same 1021, differing 18
+  /gumKeptBehindTheSkinByItsTriangles/face aaWidest/farthestMm: 2.5 -> 4.0
+  /gumKeptBehindTheSkinByItsTriangles/face aaWidest/placesOutBefore: 17 -> 20
+  /lowerToothSink/0/gumLowered/greatestMm: None -> 2.0
+  /lowerToothSink/0/gumLowered/meanMmOverThePointsLowered: None -> 1.925
+  /lowerToothSink/0/gumLowered/ofItsGum: None -> 21
+  /lowerToothSink/0/gumLowered/ofTheLowerGum: None -> 162
+  /lowerToothSink/0/gumLowered/pieceRows: None -> [1911, 1912, 1913, 1914, 1915, 1916, 1917, 1918, 1919, 1920, 1921, 1922, 1923, 1924, 1925, 1926, 1927, 1928, 1
+  /lowerToothSink/0/gumLowered/points: None -> 21
+  /lowerToothSink/0/gumLowered/sigmaMm: None -> 3.0
+  /lowerToothSink/0/loweredMoreMm: None -> 2.0
+  /lowerToothSink/0/points: None -> 61
+  /lowerToothSink/0/tooth: None -> x +16.8 z -30.7
+  /lowerToothSink/0/toothPieceRows: None -> [1307, 1308, 1309, 1310, 1311, 1312, 1313, 1314, 1315, 1316, 1317, 1318, 1319, 1320, 1321, 1322, 1323, 1324, 1
+  /neck/backwardStepsBent/jawOpen/0: 264 -> 267
+  /neck/backwardStepsBent/viseme_E/0: 160 -> 161
+  /neck/backwardStepsBent/viseme_O/0: 230 -> 231
+  /neck/backwardStepsBent/viseme_TH/0: 186 -> 188
+  /neck/backwardStepsBent/viseme_kk/0: 137 -> 138
+rough: the fit's report, the refit VT82n against VT90: fields 634, the same 634, differing 0

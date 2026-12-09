@@ -1,0 +1,9 @@
+rows 24524; triangles the same: True; _PART the same: True; unit x 1000 = mm
+rows that move (POSITION or a shape's place delta): 82, by _PART {2: 61, 4: 21}; POSITION alone 82, by _PART {2: 61, 4: 21}; shapes with a delta that differs 14 of 68
+the report: the tooth's piece rows 61 (1307..1367), its gum's lowered piece rows 21 (1911..1931); offset 22155: file rows the tooth's 23462..23522, the gum's 24066..24086
+the allowed rows by _PART: {2: 61, 4: 21}
+(N1) rows that move and are NOT that tooth's or its gum's: 0, by _PART {}
+allowed rows that do not move: 0
+the tooth's rows that move: 61; in y -3.68 .. -3.68 mm; in x up to 0.00, in z up to 0.00
+the gum's rows that move: 21; in y -3.68 .. -1.90 mm; in x up to 0.00, in z up to 0.00
+beside, by the file's own places: the tooth's middle x +30.0 z -5.8; of the 21 gum rows that move, nearest to that tooth's middle 21, nearest to another's 0

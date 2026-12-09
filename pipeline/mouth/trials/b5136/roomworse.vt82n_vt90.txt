@@ -1,0 +1,2 @@
+roomMade: faces 27; fields worse than the refit's: 0
+fields that differ and are not worse: 0

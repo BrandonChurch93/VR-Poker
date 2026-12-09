@@ -1,0 +1,4 @@
+NORMAL, the film file of VT90 against the refit's, row for row (mesh 3, the head's draw); read 9:07 AM MT, Dec 9, by a loader as ownrows.py's:
+NORMAL rows that differ 24, by _PART {4: 24}; of them rows that move 17; rows that do not move 7, by _PART {4: 7};
+greatest turn: rows that move 6.1 degrees, rows that do not move 6.2 degrees.
+Of the 7 not-moved rows whose NORMAL differs, sharing a triangle with a moved row: 7; not sharing: 0.
