@@ -1,0 +1,94 @@
+// A reading tool of table_builder_twenty's, no bar (the lead's B5255 (1), for the strip): one thing (ZZ_ID) on a
+// man's hand's way AS DRAWN with the real men's givers, tick by tick from ZZ_FROM to ZZ_TO of night.first, seed 2
+// (the made-up player playing, the list read first), rough tier, the men and the table drawn on every tick from
+// the first. Printed a tick: the part onmove.ts gives, its place and turn, and the place and turn of the drawn row.
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import * as THREE from "three";
+import { expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { clockNumbers, config } from "../src/core/config";
+import { markStandIn } from "../src/core/parts";
+import { createRandom } from "../src/core/random";
+import type { Ctx, FrameInfo, Stage, Thing, World } from "../src/core/world";
+import { builtDonnie, builtDonnieState } from "../src/scenes/donnie/built";
+import { joinDonnie } from "../src/scenes/donnie/built/man";
+import { DONNIE } from "../src/scenes/donnie/character";
+import { builtSal, builtState as builtSalState } from "../src/scenes/sal/built";
+import { joinFromDisk as joinSalFromDisk, parseGlb } from "../src/scenes/sal/built/testing";
+import { SAL } from "../src/scenes/sal/character";
+import { system as tableSystem } from "../src/scenes/table";
+import { yawOf } from "../src/scenes/table/kinds";
+import { drawnOnMove } from "../src/scenes/table/onmove";
+import { readTheList } from "../src/sound/testing/listread";
+import { builtState as builtVinceState, builtVince } from "../src/scenes/vince/built";
+import { joinVince } from "../src/scenes/vince/built/man";
+import { VINCE } from "../src/scenes/vince/character";
+
+const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
+const bodyFile = (man: string): string => join(repo, "public", "assets", "men", `${man}-body.rough.glb`);
+const SEED = 2;
+const ARC_DEG = 0.02;
+const HALF_DEG = 0.01;
+const deg = (r: number) => (r * 180) / Math.PI;
+const wrap = (d: number) => { const w = ((d % 360) + 540) % 360 - 180; return w === -180 ? 180 : w; };
+const num = (v: unknown) => (Number.isFinite(Number(v)) ? Number(v) : 0);
+
+const sceneOf = async () => {
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
+  const root = new THREE.Group();
+  const stage = { root, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30), tier: "rough", standIn: (id: string, o: THREE.Object3D) => markStandIn(id, o) } as Stage;
+  stage.scene.add(root);
+  const noStandIn = (): never => { throw new Error("a stand-in was asked for: the built files did not load"); };
+  const sal = await builtSal({ standIn: noStandIn, load: () => joinSalFromDisk("rough") })(SAL, stage, ctx);
+  const vince = await builtVince({ standIn: noStandIn, load: async () => { const body = await parseGlb(bodyFile("vince")); return joinVince({ config, body: body.scene, animations: body.animations, tier: "rough" }); } })(VINCE, stage, ctx);
+  const donnie = await builtDonnie({ standIn: noStandIn, load: async () => { const body = await parseGlb(bodyFile("donnie")); return joinDonnie({ config, body: body.scene, animations: body.animations }); } })(DONNIE, stage, ctx);
+  expect([builtSalState().drawn, builtVinceState().drawn, builtDonnieState().drawn]).toEqual(["built", "built", "built"]);
+  await tableSystem.build!(stage, ctx);
+  let every: THREE.InstancedMesh | null = null;
+  root.traverse((o) => { if ((o as THREE.InstancedMesh).isInstancedMesh && o.name === "every card") every = o as THREE.InstancedMesh; });
+  return {
+    root: (every! as THREE.InstancedMesh).parent as THREE.Object3D,
+    draw(world: World, seed: number) {
+      const f: FrameInfo = { tick: world.tick, shutter: 0, next: null, frame: 0, seed, tier: "rough", diagnostic: "none", captions: false };
+      sal.draw(world, f); vince.draw(world, f); donnie.draw(world, f); tableSystem.draw!(world, f);
+    },
+    dispose() { sal.dispose?.(); vince.dispose?.(); donnie.dispose?.(); },
+  };
+};
+
+it("turnway", { timeout: 900_000 }, async () => {
+  await readTheList();
+  const scene = await sceneOf();
+  try {
+    const FROM = Number(process.env.ZZ_FROM), TO = Number(process.env.ZZ_TO), ID = String(process.env.ZZ_ID);
+    const n = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
+    const world: World = n.engine.world;
+    const m = new THREE.Matrix4(), p = new THREE.Vector3(), q = new THREE.Quaternion(), s = new THREE.Vector3();
+    const mm = (v: readonly number[]) => v.map((x) => (x * 1000).toFixed(1)).join(", ");
+    while (world.tick < TO) {
+      n.engine.step(1);
+      scene.draw(world, SEED);
+      if (world.tick < FROM) continue;
+      const t = (world.things.list as Thing[]).find((o) => o && o.id === ID);
+      if (!t) { console.log(`TURNWAY tick ${world.tick}: ${ID} not in the list`); continue; }
+      let drawn = "not drawn";
+      for (const o of scene.root.children) {
+        const mesh = o as THREE.InstancedMesh;
+        if (!mesh.isInstancedMesh || !Array.isArray(o.userData.rows) || !mesh.visible) continue;
+        const rows = mesh.userData.rows as string[];
+        for (let r = 0; r < mesh.count; r++) {
+          if (rows[r] !== ID) continue;
+          mesh.getMatrixAt(r, m);
+          m.premultiply(mesh.matrixWorld);
+          const e = m.elements;
+          if (Math.sqrt(e[4]! * e[4]! + e[5]! * e[5]! + e[6]! * e[6]!) <= 0) { drawn = "row of no size"; continue; }
+          m.decompose(p, q, s);
+          drawn = `p (${mm([p.x, p.y, p.z])}) yaw ${deg(yawOf([q.x, q.y, q.z, q.w])).toFixed(1)}`;
+        }
+      }
+      const d = drawnOnMove(world, t, world.tick);
+      console.log(`TURNWAY tick ${world.tick}: ${ID} where ${t.where} spot ${String(t.data.spot)} path ${t.data.path === true} mvSeat ${String(t.data.mvSeat)} mvKind ${String(t.data.mvKind)} from ${deg(num(t.data.fromYaw)).toFixed(1)} to ${deg(num(t.data.toYaw)).toFixed(1)}; onmove: ${d ? `part ${d.part} p (${mm(d.p)}) yaw ${deg(yawOf(d.q)).toFixed(1)}` : "null"}; the drawn row: ${drawn}`);
+    }
+  } finally { scene.dispose(); }
+});

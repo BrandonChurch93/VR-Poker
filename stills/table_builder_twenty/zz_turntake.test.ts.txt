@@ -1,0 +1,72 @@
+// A reading tool of table_builder_twenty's, never committed to a code branch (the lead's B5255 (1), the strip of
+// the turn). Made after the second builder's zz_firsttake: the night of tests/table.loosesteps (night.first,
+// seed 2, mode capture, the player played by the game, the sound's list read first as the page reads it) is
+// stepped to each tick of ZZ_TICKS and the state written down as a take of one state for the page to draw. The
+// head is set at the seat's eye turned to the felt's middle. Printed on every tick of ZZ_FROM..ZZ_TO: the thing
+// ZZ_ID as the world holds it and as onmove.ts gives it to the draw (no giver here: the page has the real ones).
+import { createHash } from "node:crypto";
+import { writeFileSync } from "node:fs";
+import { describe, it } from "vitest";
+import { clockNumbers } from "../src/core/config";
+import type { Thing, World } from "../src/core/world";
+import { TAKE_SLICES, startNight } from "../src/capture/worldtake";
+import { yawOf } from "../src/scenes/table/kinds";
+import { eyesOf as playerEyes, TABLE } from "../src/scenes/table/layout";
+import { drawnOnMove } from "../src/scenes/table/onmove";
+import { readTheList } from "../src/sound/testing/listread";
+
+describe("zz turn take", () => {
+  it("writes the takes", async () => {
+    const read = await readTheList();
+    console.log(`ZZT LINES TIMED: ${read.said}`);
+    const TICKS = String(process.env.ZZ_TICKS ?? "").split(",").filter(Boolean).map(Number);
+    const FROM = Number(process.env.ZZ_FROM), TO = Number(process.env.ZZ_TO);
+    const ID = String(process.env.ZZ_ID);
+    const DIR = process.env.ZZ_OUTDIR!;
+    const TAG = process.env.ZZ_TAG!;
+    const n = startNight({ preset: "night.first", seed: 2, mode: "capture", autoplay: true });
+    const w = n.engine.world as unknown as Record<string, unknown> & { things: { list: Thing[] }; hands: { head: unknown }; ui: { captionsOn: boolean }; tick: number };
+    const mid = [0, TABLE.feltY, 0];
+    const eye = [...playerEyes("You")] as number[];
+    const norm = (v: number[]) => { const l = Math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]); return v.map((x) => x / l); };
+    const cross = (p: number[], q: number[]) => [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]];
+    const z = norm([eye[0] - mid[0], eye[1] - mid[1], eye[2] - mid[2]]);
+    const x = norm(cross([0, 1, 0], z));
+    const y = cross(z, x);
+    const m = [x[0], y[0], z[0], x[1], y[1], z[1], x[2], y[2], z[2]];
+    const tr = m[0] + m[4] + m[8];
+    let q: number[];
+    if (tr > 0) { const s = 0.5 / Math.sqrt(tr + 1); q = [(m[7] - m[5]) * s, (m[2] - m[6]) * s, (m[3] - m[1]) * s, 0.25 / s]; }
+    else if (m[0] > m[4] && m[0] > m[8]) { const s = 2 * Math.sqrt(1 + m[0] - m[4] - m[8]); q = [0.25 * s, (m[1] + m[3]) / s, (m[2] + m[6]) / s, (m[7] - m[5]) / s]; }
+    else if (m[4] > m[8]) { const s = 2 * Math.sqrt(1 + m[4] - m[0] - m[8]); q = [(m[1] + m[3]) / s, 0.25 * s, (m[5] + m[7]) / s, (m[2] - m[6]) / s]; }
+    else { const s = 2 * Math.sqrt(1 + m[8] - m[0] - m[4]); q = [(m[2] + m[6]) / s, (m[5] + m[7]) / s, 0.25 * s, (m[3] - m[1]) / s]; }
+    const deg = (r: number) => ((r * 180) / Math.PI).toFixed(1);
+    const mm = (p: readonly number[]) => p.map((v) => (v * 1000).toFixed(1)).join(", ");
+    const last = Math.max(TO, ...TICKS);
+    while (w.tick < last) {
+      n.engine.step(1);
+      if (w.tick >= FROM && w.tick <= TO) {
+        const t = w.things.list.find((o) => o && o.id === ID);
+        if (!t) console.log(`ZZT TICK ${w.tick}: ${ID} not in the list`);
+        else {
+          const d = drawnOnMove(w as unknown as World, t, w.tick);
+          const going = w.things.list.filter((o) => o && o.kind === "stack" && o.data?.path === true).length;
+          console.log(`ZZT TICK ${w.tick}: ${ID} where ${t.where} spot ${String(t.data.spot)} heldBy ${String(t.heldBy)} path ${t.data.path === true} mvSeat ${String(t.data.mvSeat)} mvSince ${String(t.data.mvSince)} fromYaw ${deg(Number(t.data.fromYaw))} toYaw ${deg(Number(t.data.toYaw))} turns ${String(t.data.turns)}; the world p (${mm(t.p)}) mm, yaw ${deg(yawOf(t.q))}; onmove (no giver): ${d ? `part ${d.part} p (${mm(d.p)}) yaw ${deg(yawOf(d.q))}` : "null"}; stacks with a path ${going}`);
+        }
+      }
+      if (!TICKS.includes(w.tick)) continue;
+      const slices = Object.fromEntries(TAKE_SLICES.map((s) => [s, [[0, JSON.parse(JSON.stringify(w[s]))]]])) as Record<string, [number, Record<string, unknown>][]>;
+      slices.hands![0]![1] = { ...slices.hands![0]![1], head: { ...(slices.hands![0]![1].head as object), p: eye, q } };
+      const take = {
+        format: "vr-poker-world-take", version: 1, preset: "night.first", seed: 2, mode: "capture", startTick: w.tick, ticks: 0, clock: clockNumbers(), autoplay: false, cards: null, line: null,
+        captions: w.ui.captionsOn, script: [],
+        slices,
+        sound: [], soundCount: [[0, 0]], disturbances: [], standIns: [`made by hand: night.first, seed 2, mode capture, the player played by the game, the list read, stepped to tick ${w.tick} by the probe zz_turntake, the head set at the seat's eye turned to the felt's middle`],
+      };
+      const text = JSON.stringify(take) + "\n";
+      const out = `${DIR}/turn.t${w.tick}.${TAG}.take.json`;
+      writeFileSync(out, text);
+      console.log(`ZZT TAKE ${out}, ${text.length} bytes, sha256 ${createHash("sha256").update(text).digest("hex")}; head p (${eye.join(", ")}), q (${q.map((v) => v.toFixed(6)).join(", ")})`);
+    }
+  }, 300000);
+});

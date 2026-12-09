@@ -1,0 +1,11 @@
+#!/bin/bash
+# /tmp/probe/turndraw.sh <tree8>: film seat stills of that tree's six takes of the turn's strip, in ONE page, one after the other; nothing else may run.
+cd /home/user/wt || exit 9
+TREE=$1; D=/home/user/strip; L=$D/turn.draw.$TREE.log
+[ "$(git rev-parse --short=8 HEAD)" = "$TREE" ] || { echo "WRONG HEAD" > $L; exit 1; }
+[ "$(pgrep -af 'still-file|chrome|vitest' | grep -v pgrep | wc -l)" = 0 ] || { echo "SOMETHING RUNS" > $L; exit 1; }
+[ "$(git status --short | wc -l)" = 0 ] || { echo "TREE NOT CLEAN" > $L; exit 1; }
+TAKES=$(for t in 15666 15667 15668 15669 15670 15671; do printf "%s," $D/turn.t$t.$TREE.take.json; done); TAKES=${TAKES%,}
+CMD="VRPOKER_AGENT=table_builder_twenty node /tmp/probe/still-file.many.mjs --takes $TAKES --tier film --format seatStill --outdir $D --tag $TREE --id stack.Donnie.4"
+{ echo "HEAD $(git rev-parse HEAD) changes: $(git status --short | wc -l)"; echo "COMMAND $CMD"; echo "TOOL /tmp/probe/still-file.many.mjs sha256 $(sha256sum /tmp/probe/still-file.many.mjs | cut -c1-64)"; echo "START $(TZ=America/Denver date '+%-I:%M:%S %p') load $(cat /proc/loadavg) free $(free -m | awk '/Mem/{print $7}') MB available"; ( time VRPOKER_AGENT=table_builder_twenty node /tmp/probe/still-file.many.mjs --takes $TAKES --tier film --format seatStill --outdir $D --tag $TREE --id stack.Donnie.4 ) 2>&1; echo "END $(TZ=America/Denver date '+%-I:%M:%S %p') load $(cat /proc/loadavg)"; echo "after: status $(git status --short | wc -l)"; echo "Headset: UNKNOWN"; } > $L 2>&1
+echo DONE >> $L
