@@ -1,0 +1,27 @@
+tree 35f96926079a uncommitted 0 start 9:17:54 AM
+tests/page.b2821.test.ts [browser] exit 0 9:17:54 AM to 9:20:15 AM |  Tests 5 passed (5) |  Duration 140.46s 
+tests/page.b2939-packs.test.ts [unit] exit 0 9:20:15 AM to 9:20:16 AM |  Tests 3 passed (3) |  Duration 312ms 
+tests/page.b3131-idlewire.test.ts [browser] exit 0 9:20:16 AM to 9:20:53 AM |  Tests 2 passed (2) |  Duration 35.61s 
+tests/page.b3153-facespack.test.ts [unit] exit 0 9:20:53 AM to 9:21:00 AM |  Tests 4 passed (4) |  Duration 6.21s 
+tests/page.b3198-portraits.test.ts [browser] exit 0 9:21:00 AM to 9:22:28 AM |  Tests 3 passed (3) |  Duration 86.65s 
+tests/page.b3343-brandstrings.test.ts [unit] exit 0 9:22:28 AM to 9:22:31 AM |  Tests 2 passed (2) |  Duration 1.58s 
+tests/page.b3361-unreadkeys.test.ts [unit] exit 0 9:22:31 AM to 9:22:36 AM |  Tests 6 passed (6) |  Duration 4.49s 
+tests/page.b3389-unreadstrings.test.ts [unit] exit 0 9:22:36 AM to 9:23:01 AM |  Tests 6 passed (6) |  Duration 23.30s 
+tests/page.b3531-worker.test.ts [browser] exit 0 9:23:01 AM to 9:25:08 AM |  Tests 4 passed (4) |  Duration 126.09s 
+tests/page.b3635-reload.test.ts [browser] exit 1 9:25:08 AM to 9:33:36 AM |  Tests 1 failed | 4 passed (5) |  Duration 507.83s 
+tests/page.b3663-opusfiles.test.ts [unit] exit 0 9:33:36 AM to 9:33:38 AM |  Tests 2 passed (2) |  Duration 389ms 
+tests/page.b4045-reloadparts.test.ts [browser] exit 0 9:33:38 AM to 9:38:16 AM |  Tests 4 passed (4) |  Duration 277.37s 
+tests/page.b4130-brandshown.test.ts [unit] exit 0 9:38:16 AM to 9:38:19 AM |  Tests 5 passed (5) |  Duration 1.54s 
+tests/page.b4797-uploads.test.ts [browser] exit 0 9:38:19 AM to 9:44:19 AM |  Tests 2 passed (2) |  Duration 359.58s 
+tests/page.b4837-diststamp.test.ts [unit] exit 0 9:44:19 AM to 9:44:24 AM |  Tests 8 passed (8) |  Duration 3.53s 
+tests/page.b5071-heldframe.test.ts [browser] exit 0 9:44:24 AM to 9:45:15 AM |  Tests 3 passed (3) |  Duration 49.71s 
+tests/page.contextlost.test.ts [browser] exit 0 9:45:15 AM to 9:46:39 AM |  Tests 3 passed (3) |  Duration 83.53s 
+tests/page.defer-load.test.ts [unit] exit 0 9:46:39 AM to 9:46:42 AM |  Tests 10 passed (10) |  Duration 2.13s 
+tests/page.firstframe.test.ts [browser] exit 0 9:46:42 AM to 9:54:10 AM |  Tests 9 passed (9) |  Duration 446.56s 
+tests/page.opaquesort.test.ts [browser] exit 1 9:54:10 AM to 10:02:47 AM |  Tests 1 failed | 4 passed (5) |  Duration 516.88s 
+tests/page.prebake.test.ts [browser] exit 0 10:02:48 AM to 10:04:03 AM |  Tests 4 passed (4) |  Duration 74.74s 
+tests/page.seatpress.test.ts [browser] exit 0 10:04:03 AM to 10:04:33 AM |  Tests 2 passed (2) |  Duration 28.37s 
+tests/page.settier.test.ts [browser] exit 0 10:04:33 AM to 10:08:23 AM |  Tests 2 passed (2) |  Duration 230.03s 
+tests/page.soundlist.test.ts [browser] exit 0 10:08:24 AM to 10:08:48 AM |  Tests 2 passed (2) |  Duration 23.14s 
+tests/page.test.ts [browser] exit 0 10:08:48 AM to 10:11:02 AM |  Tests 16 passed (16) |  Duration 133.13s 
+DONE 10:11:02 AM
