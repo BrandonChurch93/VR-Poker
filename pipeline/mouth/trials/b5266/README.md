@@ -24,6 +24,28 @@ print was seen; say so wherever its numbers go). Luma is Rec. 709 on the 8 bit v
 - READ A2 = READ A's px at or above the lowest row of teeth or tongue in its column. READ A2g = the same with the gums (the placed pair's own gums
   stand where the fitted pair's lining does).
 
+**READ A2g IS SUPERSEDED (1:03 PM MT).** Its cut by rows left out true px of the opening at the sides (lining under the upper teeth in columns with
+no lower teeth). `band.py` (printout `band.out`) found the band's cause on the fitted film file at the laugh: of the band's lining, 0.807 is seen
+from its BACK (the lining's outer side stands in front of the placed file's nearest surface there, middle 1.48 mm), and the page draws clay_head
+one-sided (doubleSided false in the file), so the page does not draw it; the other 0.193 is true opening that A2's cut wrongly left out. READ A3 /
+A3g (`litopen3.py`, masks by `shares_cull.sh`: the same files-alone read with a triangle seen from its back left out, no cut by rows; printout
+`read3.out`) is the read to use. It too was written after the print.
+
+| still | READ A3g px (lining, tongue, gums; one-sided) | under luma 70 | under 35 | middle luma |
+|---|---|---|---|---|
+| film, laugh, placed | 319 | 285 (0.89) | 261 (0.82) | 24.1 |
+| film, laugh, fitted | 270 | 177 (0.66) | 101 (0.37) | 50.5 |
+| film, widest speech, placed | 896 | 697 (0.78) | 589 (0.66) | 28.6 |
+| film, widest speech, fitted | 831 | 590 (0.71) | 363 (0.44) | 38.5 |
+| rough, laugh, placed | 336 | 278 (0.83) | 87 (0.26) | 41.4 |
+| rough, laugh, fitted | 272 | 189 (0.69) | 157 (0.58) | 29.5 |
+| rough, widest speech, placed | 887 | 648 (0.73) | 115 (0.13) | 42.7 |
+| rough, widest speech, fitted | 802 | 586 (0.73) | 388 (0.48) | 35.9 |
+
+The widest speech's box here reaches y 410 and no longer cuts the mouth. Picture: `stills/mouth1/b5266_lit_opening_a3.png`.
+
+The superseded table (READ A2g), kept as it was first written:
+
 | still | READ A2g px | under luma 70 | under 35 | middle luma |
 |---|---|---|---|---|
 | film, laugh, placed | 241 | 224 (0.93) | 204 (0.85) | 23.4 |
@@ -44,4 +66,4 @@ have both; the page's reads take the corners in. The copy of F2 was made by `cp`
 laugh and the placed stills none; the placed stills have black px at the laugh's two corners (least luma 0.2); the fitted stills have a thin bright
 red line along the opening's edge (the left corner at the laugh, both sides at the widest speech) that the placed stills have not; the fitted film
 tongue at the widest speech is pale grey (middle luma 134.6) where the placed pair's is dark red; the fitted rough still has more px under 35 than
-the placed rough still at both poses (101 against 57; 388 against 115).
+the placed rough still at both poses (by READ A3g 157 against 87; 388 against 115).

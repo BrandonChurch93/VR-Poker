@@ -1,0 +1,16 @@
+placed: showing skin: 10288.8 px in area nearest the eye; screen sign +1: 0.001, -1: 0.999
+placed: skin behind the lips: 45.3 px in area nearest the eye; screen sign +1: 0.067, -1: 0.933
+placed: upper teeth: 167.3 px in area nearest the eye; screen sign +1: 0.001, -1: 0.999
+placed: lower teeth: 0.2 px in area nearest the eye; screen sign +1: 0.000, -1: 1.000
+placed: gums: 190.9 px in area nearest the eye; screen sign +1: 0.002, -1: 0.998
+placed: tongue: 79.0 px in area nearest the eye; screen sign +1: 0.000, -1: 1.000
+placed: lining: 52.0 px in area nearest the eye; screen sign +1: 0.000, -1: 1.000
+fitted: showing skin: 9932.6 px in area nearest the eye; screen sign +1: 0.001, -1: 0.999
+fitted: skin behind the lips: 45.3 px in area nearest the eye; screen sign +1: 0.067, -1: 0.933
+fitted: upper teeth: 183.4 px in area nearest the eye; screen sign +1: 0.000, -1: 1.000
+fitted: lower teeth: 39.0 px in area nearest the eye; screen sign +1: 0.000, -1: 1.000
+fitted: tongue: 73.5 px in area nearest the eye; screen sign +1: 0.000, -1: 1.000
+fitted: lining: 549.7 px in area nearest the eye; screen sign +1: 0.648, -1: 0.352
+the band: 381 px (READ A's px under READ A2's cut), x 608..656, y 367..389; its lining sub-px 23055 (360.2 px in area); seen from the back (sign unlike the showing skin's): 18603 (0.807)
+the lining there stands in front of the placed file's nearest surface by: least -91.59 mm, middle 1.48 mm, greatest 26.12 mm (23055 sub-px)
+all the fitted file's lining nearest the eye in the saved box: 549.7 px in area; seen from the back 356.2 px, from the front 193.5 px

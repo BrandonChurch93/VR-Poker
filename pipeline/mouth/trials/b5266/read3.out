@@ -1,0 +1,16 @@
+film laugh placed | READ A3 (lining, tongue): 125 px; under luma 70: 120 (0.96); under 35: 107 (0.86); middle luma 27.1, least 0.2, greatest 74.3; x 604..658, y 360..377
+film laugh placed | READ A3g (lining, tongue, gums): 319 px; under luma 70: 285 (0.89); under 35: 261 (0.82); middle luma 24.1, least 0.2, greatest 184.1; x 604..658, y 360..377
+film laugh fitted | READ A3 (lining, tongue): 270 px; under luma 70: 177 (0.66); under 35: 101 (0.37); middle luma 50.5, least 18.0, greatest 184.1; x 604..658, y 360..376
+film laugh fitted | READ A3g (lining, tongue, gums): 270 px; under luma 70: 177 (0.66); under 35: 101 (0.37); middle luma 50.5, least 18.0, greatest 184.1; x 604..658, y 360..376
+film wide placed | READ A3 (lining, tongue): 181 px; under luma 70: 162 (0.90); under 35: 120 (0.66); middle luma 31.9, least 12.2, greatest 185.2; x 627..654, y 374..400
+film wide placed | READ A3g (lining, tongue, gums): 896 px; under luma 70: 697 (0.78); under 35: 589 (0.66); middle luma 28.6, least 8.9, greatest 190.6; x 625..659, y 367..400
+film wide fitted | READ A3 (lining, tongue): 805 px; under luma 70: 585 (0.73); under 35: 363 (0.45); middle luma 37.2, least 22.5, greatest 177.3; x 625..659, y 368..397
+film wide fitted | READ A3g (lining, tongue, gums): 831 px; under luma 70: 590 (0.71); under 35: 363 (0.44); middle luma 38.5, least 22.5, greatest 185.2; x 625..659, y 368..397
+rough laugh placed | READ A3 (lining, tongue): 202 px; under luma 70: 181 (0.90); under 35: 59 (0.29); middle luma 42.1, least 0.2, greatest 160.0; x 604..658, y 359..377
+rough laugh placed | READ A3g (lining, tongue, gums): 336 px; under luma 70: 278 (0.83); under 35: 87 (0.26); middle luma 41.4, least 0.2, greatest 202.7; x 604..658, y 359..377
+rough laugh fitted | READ A3 (lining, tongue): 272 px; under luma 70: 189 (0.69); under 35: 157 (0.58); middle luma 29.5, least 20.1, greatest 202.7; x 604..658, y 359..375
+rough laugh fitted | READ A3g (lining, tongue, gums): 272 px; under luma 70: 189 (0.69); under 35: 157 (0.58); middle luma 29.5, least 20.1, greatest 202.7; x 604..658, y 359..375
+rough wide placed | READ A3 (lining, tongue): 272 px; under luma 70: 255 (0.94); under 35: 46 (0.17); middle luma 43.9, least 2.1, greatest 204.6; x 627..654, y 366..398
+rough wide placed | READ A3g (lining, tongue, gums): 887 px; under luma 70: 648 (0.73); under 35: 115 (0.13); middle luma 42.7, least 2.1, greatest 211.2; x 626..658, y 366..399
+rough wide fitted | READ A3 (lining, tongue): 778 px; under luma 70: 586 (0.75); under 35: 388 (0.50); middle luma 35.2, least 0.0, greatest 169.6; x 626..658, y 368..395
+rough wide fitted | READ A3g (lining, tongue, gums): 802 px; under luma 70: 586 (0.73); under 35: 388 (0.48); middle luma 35.9, least 0.0, greatest 209.9; x 626..658, y 368..395
