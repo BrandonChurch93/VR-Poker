@@ -1,0 +1,1204 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/step_points_at_named_triangles.py",
+ "toolSha256": "5de22164f3ab95e52d89bd94aac4be426d89048fde6adc61ec1aa24e1a945c0b",
+ "says": "B5170 (2): the ONE print of the mover step 3e1e7bad7 (the film of 675c7a583, e5d84f06, to the film of 3e1e7bad7, e4ee031d) at tick 40's place of the far film row (tests/world.donnie.fardots, clause (b)). The triangles and their points, and tick 40's weights, are STATED by the second mouth (9:56 AM MT, Dec 9): rows of the fitted file's head draw; fitted point k is this file's point k under 8527; the fit moved these points' rest places by 0 to 1.00 mm. Named: the three skin front triangles nearest; beside: the five he names beside them.",
+ "before": {
+  "file": "e5d8.film.glb",
+  "sha256": "e5d84f06aef603997b75051c47703b68ed8c355673f5349598006df15d299f8f",
+  "bytes": 9884164
+ },
+ "after": {
+  "file": "e4ee.film.glb",
+  "sha256": "e4ee031d87e22f0e29ac48d8eb71e5a79e44ac7050a2ead05692299238862f02",
+  "bytes": 9884168
+ },
+ "draw": "head",
+ "points": [
+  15723,
+  15723
+ ],
+ "triangles": [
+  26531,
+  26531
+ ],
+ "indexEqual": true,
+ "restPointsThatDiffer": 0,
+ "named": [
+  {
+   "triangle": "10224",
+   "kind": "named",
+   "givenByItsPoints": [
+    1705,
+    1704,
+    1845
+   ],
+   "isATriangleOfBefore": true,
+   "isATriangleOfAfter": true,
+   "restNormalBefore": [
+    -0.2664,
+    -0.722,
+    0.6386
+   ],
+   "restMiddleMm": [
+    -34.611,
+    -91.65,
+    17.673
+   ]
+  },
+  {
+   "triangle": "9868",
+   "kind": "named",
+   "givenByItsPoints": [
+    1845,
+    1704,
+    1703
+   ],
+   "isATriangleOfBefore": true,
+   "isATriangleOfAfter": true,
+   "restNormalBefore": [
+    -0.6232,
+    0.3173,
+    0.7147
+   ],
+   "restMiddleMm": [
+    -33.919,
+    -91.889,
+    18.039
+   ]
+  },
+  {
+   "triangle": "9869",
+   "kind": "named",
+   "givenByItsPoints": [
+    1845,
+    1703,
+    1844
+   ],
+   "isATriangleOfBefore": true,
+   "isATriangleOfAfter": true,
+   "restNormalBefore": [
+    -0.5515,
+    0.4065,
+    0.7284
+   ],
+   "restMiddleMm": [
+    -33.277,
+    -91.763,
+    18.488
+   ]
+  },
+  {
+   "triangle": "10223",
+   "kind": "beside",
+   "givenByItsPoints": [
+    1705,
+    1559,
+    1704
+   ],
+   "isATriangleOfBefore": true,
+   "isATriangleOfAfter": true,
+   "restNormalBefore": [
+    0.0619,
+    -0.0706,
+    0.9956
+   ],
+   "restMiddleMm": [
+    -35.104,
+    -92.053,
+    17.496
+   ]
+  },
+  {
+   "triangle": "9764",
+   "kind": "beside",
+   "givenByItsPoints": [
+    2589,
+    2465,
+    2644
+   ],
+   "isATriangleOfBefore": true,
+   "isATriangleOfAfter": true,
+   "restNormalBefore": [
+    -0.2998,
+    -0.7147,
+    0.6319
+   ],
+   "restMiddleMm": [
+    -33.403,
+    -89.924,
+    20.513
+   ]
+  },
+  {
+   "triangle": "9765",
+   "kind": "beside",
+   "givenByItsPoints": [
+    2589,
+    2644,
+    2721
+   ],
+   "isATriangleOfBefore": true,
+   "isATriangleOfAfter": true,
+   "restNormalBefore": [
+    -0.3514,
+    -0.6839,
+    0.6394
+   ],
+   "restMiddleMm": [
+    -32.518,
+    -89.906,
+    20.982
+   ]
+  },
+  {
+   "triangle": "9753",
+   "kind": "beside",
+   "givenByItsPoints": [
+    2778,
+    2589,
+    2721
+   ],
+   "isATriangleOfBefore": true,
+   "isATriangleOfAfter": true,
+   "restNormalBefore": [
+    -0.3201,
+    -0.6778,
+    0.6619
+   ],
+   "restMiddleMm": [
+    -31.203,
+    -89.558,
+    22.018
+   ]
+  },
+  {
+   "triangle": "9823",
+   "kind": "beside",
+   "givenByItsPoints": [
+    8501,
+    8502,
+    8503
+   ],
+   "isATriangleOfBefore": true,
+   "isATriangleOfAfter": true,
+   "restNormalBefore": [
+    -0.3903,
+    -0.7585,
+    0.5218
+   ],
+   "restMiddleMm": [
+    -36.687,
+    -91.553,
+    16.644
+   ]
+  }
+ ],
+ "weights": {
+  "mouthSmileLeft": 0.4667,
+  "mouthSmileRight": 0.4667,
+  "cheekSquintRight": 0.4078,
+  "cheekSquintLeft": 0.4078,
+  "browOuterUpLeft": 0.3529,
+  "browOuterUpRight": 0.3529,
+  "eyeLookInRight": 0.3164,
+  "browInnerUp": 0.2941,
+  "eyeLookOutLeft": 0.1658,
+  "eyeSquintLeft": 0.1176,
+  "eyeSquintRight": 0.1176,
+  "eyeBlinkLeft": 0.0917,
+  "eyeBlinkRight": 0.0917,
+  "jawOpen": 0.0875,
+  "eyeLookDownLeft": 0.0593,
+  "eyeLookDownRight": 0.0593,
+  "viseme_nn": 0.0079
+ },
+ "meanRestNormalOfTheNamedTriangles": [
+  -0.5692,
+  0.0007,
+  0.8222
+ ],
+ "namedPoints": [
+  1559,
+  1703,
+  1704,
+  1705,
+  1844,
+  1845,
+  2465,
+  2589,
+  2644,
+  2721,
+  2778,
+  8501,
+  8502,
+  8503
+ ],
+ "namedPointsCount": {
+  "all": 14,
+  "ofTheNamedTriangles": 5
+ },
+ "rest": [
+  {
+   "point": 1559,
+   "kind": "beside",
+   "beforeMm": [
+    -35.342,
+    -92.859,
+    17.454
+   ],
+   "afterMm": [
+    -35.342,
+    -92.859,
+    17.454
+   ],
+   "movedMm": 0.0
+  },
+  {
+   "point": 1703,
+   "kind": "named",
+   "beforeMm": [
+    -33.35,
+    -92.168,
+    18.659
+   ],
+   "afterMm": [
+    -33.35,
+    -92.168,
+    18.659
+   ],
+   "movedMm": 0.0
+  },
+  {
+   "point": 1704,
+   "kind": "named",
+   "beforeMm": [
+    -34.544,
+    -91.849,
+    17.476
+   ],
+   "afterMm": [
+    -34.544,
+    -91.849,
+    17.476
+   ],
+   "movedMm": 0.0
+  },
+  {
+   "point": 1705,
+   "kind": "named",
+   "beforeMm": [
+    -35.426,
+    -91.45,
+    17.559
+   ],
+   "afterMm": [
+    -35.426,
+    -91.45,
+    17.559
+   ],
+   "movedMm": 0.0
+  },
+  {
+   "point": 1844,
+   "kind": "named",
+   "beforeMm": [
+    -32.619,
+    -91.47,
+    18.822
+   ],
+   "afterMm": [
+    -32.619,
+    -91.47,
+    18.822
+   ],
+   "movedMm": 0.0
+  },
+  {
+   "point": 1845,
+   "kind": "named",
+   "beforeMm": [
+    -33.862,
+    -91.652,
+    17.983
+   ],
+   "afterMm": [
+    -33.862,
+    -91.652,
+    17.983
+   ],
+   "movedMm": 0.0
+  },
+  {
+   "point": 2465,
+   "kind": "beside",
+   "beforeMm": [
+    -34.464,
+    -90.033,
+    19.886
+   ],
+   "afterMm": [
+    -34.464,
+    -90.033,
+    19.886
+   ],
+   "movedMm": 0.0
+  },
+  {
+   "point": 2589,
+   "kind": "beside",
+   "beforeMm": [
+    -32.338,
+    -89.215,
+    21.82
+   ],
+   "afterMm": [
+    -32.338,
+    -89.215,
+    21.82
+   ],
+   "movedMm": 0.0
+  },
+  {
+   "point": 2644,
+   "kind": "beside",
+   "beforeMm": [
+    -33.407,
+    -90.525,
+    19.832
+   ],
+   "afterMm": [
+    -33.407,
+    -90.525,
+    19.832
+   ],
+   "movedMm": 0.0
+  },
+  {
+   "point": 2721,
+   "kind": "beside",
+   "beforeMm": [
+    -31.81,
+    -89.978,
+    21.294
+   ],
+   "afterMm": [
+    -31.81,
+    -89.978,
+    21.294
+   ],
+   "movedMm": 0.0
+  },
+  {
+   "point": 2778,
+   "kind": "beside",
+   "beforeMm": [
+    -29.46,
+    -89.48,
+    22.94
+   ],
+   "afterMm": [
+    -29.46,
+    -89.48,
+    22.94
+   ],
+   "movedMm": 0.0
+  },
+  {
+   "point": 8501,
+   "kind": "beside",
+   "beforeMm": [
+    -36.402,
+    -91.535,
+    16.883
+   ],
+   "afterMm": [
+    -36.402,
+    -91.535,
+    16.883
+   ],
+   "movedMm": 0.0
+  },
+  {
+   "point": 8502,
+   "kind": "beside",
+   "beforeMm": [
+    -37.264,
+    -91.583,
+    16.169
+   ],
+   "afterMm": [
+    -37.264,
+    -91.583,
+    16.169
+   ],
+   "movedMm": 0.0
+  },
+  {
+   "point": 8503,
+   "kind": "beside",
+   "beforeMm": [
+    -36.396,
+    -91.54,
+    16.881
+   ],
+   "afterMm": [
+    -36.396,
+    -91.54,
+    16.881
+   ],
+   "movedMm": 0.0
+  }
+ ],
+ "shapesThatDiffer": {
+  "jawOpen": {
+   "pointsOfTheDrawThatDiffer": 1166,
+   "mostMmInTheDraw": 41.335,
+   "namedPointsThatDiffer": 14,
+   "ofNamedPoints": 14,
+   "mostMmAmongTheNamed": 7.061,
+   "medianMmAmongTheNamedThatDiffer": 3.045,
+   "rows": [
+    {
+     "point": 1559,
+     "kind": "beside",
+     "deltaBeforeMm": 27.532,
+     "deltaAfterMm": 20.83,
+     "changeMm": 6.743,
+     "changeXYZMm": [
+      -0.198,
+      5.523,
+      3.863
+     ],
+     "changeAlongItsTrianglesRestNormalMm": 3.444
+    },
+    {
+     "point": 1703,
+     "kind": "named",
+     "deltaBeforeMm": 29.049,
+     "deltaAfterMm": 22.298,
+     "changeMm": 6.869,
+     "changeXYZMm": [
+      0.533,
+      5.701,
+      3.795
+     ],
+     "changeAlongItsTrianglesRestNormalMm": 4.189
+    },
+    {
+     "point": 1704,
+     "kind": "named",
+     "deltaBeforeMm": 27.898,
+     "deltaAfterMm": 20.917,
+     "changeMm": 7.061,
+     "changeXYZMm": [
+      0.188,
+      5.775,
+      4.058
+     ],
+     "changeAlongItsTrianglesRestNormalMm": -1.628
+    },
+    {
+     "point": 1705,
+     "kind": "named",
+     "deltaBeforeMm": 26.082,
+     "deltaAfterMm": 20.093,
+     "changeMm": 6.031,
+     "changeXYZMm": [
+      -0.081,
+      4.797,
+      3.654
+     ],
+     "changeAlongItsTrianglesRestNormalMm": -1.108
+    },
+    {
+     "point": 1844,
+     "kind": "named",
+     "deltaBeforeMm": 28.861,
+     "deltaAfterMm": 22.711,
+     "changeMm": 6.312,
+     "changeXYZMm": [
+      0.848,
+      5.241,
+      3.413
+     ],
+     "changeAlongItsTrianglesRestNormalMm": 4.149
+    },
+    {
+     "point": 1845,
+     "kind": "named",
+     "deltaBeforeMm": 27.495,
+     "deltaAfterMm": 21.307,
+     "changeMm": 6.297,
+     "changeXYZMm": [
+      0.477,
+      5.109,
+      3.65
+     ],
+     "changeAlongItsTrianglesRestNormalMm": -1.484
+    },
+    {
+     "point": 2465,
+     "kind": "beside",
+     "deltaBeforeMm": 15.418,
+     "deltaAfterMm": 18.272,
+     "changeMm": 3.149,
+     "changeXYZMm": [
+      1.293,
+      -1.696,
+      -2.316
+     ],
+     "changeAlongItsTrianglesRestNormalMm": -0.639
+    },
+    {
+     "point": 2589,
+     "kind": "beside",
+     "deltaBeforeMm": 13.873,
+     "deltaAfterMm": 16.39,
+     "changeMm": 2.935,
+     "changeXYZMm": [
+      1.276,
+      -1.499,
+      -2.178
+     ],
+     "changeAlongItsTrianglesRestNormalMm": -0.687
+    },
+    {
+     "point": 2644,
+     "kind": "beside",
+     "deltaBeforeMm": 15.459,
+     "deltaAfterMm": 18.103,
+     "changeMm": 2.815,
+     "changeXYZMm": [
+      1.151,
+      -1.778,
+      -1.854
+     ],
+     "changeAlongItsTrianglesRestNormalMm": -0.246
+    },
+    {
+     "point": 2721,
+     "kind": "beside",
+     "deltaBeforeMm": 14.216,
+     "deltaAfterMm": 16.686,
+     "changeMm": 2.703,
+     "changeXYZMm": [
+      1.146,
+      -1.638,
+      -1.82
+     ],
+     "changeAlongItsTrianglesRestNormalMm": -0.445
+    },
+    {
+     "point": 2778,
+     "kind": "beside",
+     "deltaBeforeMm": 12.555,
+     "deltaAfterMm": 14.075,
+     "changeMm": 1.879,
+     "changeXYZMm": [
+      0.817,
+      -0.953,
+      -1.398
+     ],
+     "changeAlongItsTrianglesRestNormalMm": -0.541
+    },
+    {
+     "point": 8501,
+     "kind": "beside",
+     "deltaBeforeMm": 20.938,
+     "deltaAfterMm": 19.537,
+     "changeMm": 1.423,
+     "changeXYZMm": [
+      -0.435,
+      0.986,
+      0.929
+     ],
+     "changeAlongItsTrianglesRestNormalMm": -0.093
+    },
+    {
+     "point": 8502,
+     "kind": "beside",
+     "deltaBeforeMm": 22.375,
+     "deltaAfterMm": 19.813,
+     "changeMm": 2.581,
+     "changeXYZMm": [
+      -0.702,
+      1.89,
+      1.611
+     ],
+     "changeAlongItsTrianglesRestNormalMm": -0.318
+    },
+    {
+     "point": 8503,
+     "kind": "beside",
+     "deltaBeforeMm": 22.539,
+     "deltaAfterMm": 19.611,
+     "changeMm": 2.94,
+     "changeXYZMm": [
+      -0.375,
+      2.098,
+      2.025
+     ],
+     "changeAlongItsTrianglesRestNormalMm": -0.389
+    }
+   ]
+  },
+  "viseme_aa": {
+   "pointsOfTheDrawThatDiffer": 1303,
+   "mostMmInTheDraw": 34.555,
+   "namedPointsThatDiffer": 14,
+   "ofNamedPoints": 14,
+   "mostMmAmongTheNamed": 11.585,
+   "medianMmAmongTheNamedThatDiffer": 5.745,
+   "rows": [
+    {
+     "point": 1559,
+     "kind": "beside",
+     "deltaBeforeMm": 17.838,
+     "deltaAfterMm": 17.35,
+     "changeMm": 6.034,
+     "changeXYZMm": [
+      -2.194,
+      4.258,
+      -3.669
+     ],
+     "changeAlongItsTrianglesRestNormalMm": -4.089
+    },
+    {
+     "point": 1703,
+     "kind": "named",
+     "deltaBeforeMm": 19.33,
+     "deltaAfterMm": 17.628,
+     "changeMm": 6.085,
+     "changeXYZMm": [
+      -0.057,
+      5.104,
+      -3.312
+     ],
+     "changeAlongItsTrianglesRestNormalMm": -0.712
+    },
+    {
+     "point": 1704,
+     "kind": "named",
+     "deltaBeforeMm": 17.442,
+     "deltaAfterMm": 17.362,
+     "changeMm": 4.711,
+     "changeXYZMm": [
+      -0.674,
+      3.5,
+      -3.081
+     ],
+     "changeAlongItsTrianglesRestNormalMm": -4.315
+    },
+    {
+     "point": 1705,
+     "kind": "named",
+     "deltaBeforeMm": 13.53,
+     "deltaAfterMm": 17.192,
+     "changeMm": 4.673,
+     "changeXYZMm": [
+      -2.618,
+      -1.76,
+      -3.448
+     ],
+     "changeAlongItsTrianglesRestNormalMm": -0.233
+    },
+    {
+     "point": 1844,
+     "kind": "named",
+     "deltaBeforeMm": 17.866,
+     "deltaAfterMm": 17.987,
+     "changeMm": 4.078,
+     "changeXYZMm": [
+      -0.545,
+      2.86,
+      -2.855
+     ],
+     "changeAlongItsTrianglesRestNormalMm": -0.616
+    },
+    {
+     "point": 1845,
+     "kind": "named",
+     "deltaBeforeMm": 16.337,
+     "deltaAfterMm": 17.442,
+     "changeMm": 2.641,
+     "changeXYZMm": [
+      -0.745,
+      1.163,
+      -2.251
+     ],
+     "changeAlongItsTrianglesRestNormalMm": -2.078
+    },
+    {
+     "point": 2465,
+     "kind": "beside",
+     "deltaBeforeMm": 8.645,
+     "deltaAfterMm": 15.547,
+     "changeMm": 8.83,
+     "changeXYZMm": [
+      0.35,
+      -1.159,
+      -8.747
+     ],
+     "changeAlongItsTrianglesRestNormalMm": -4.804
+    },
+    {
+     "point": 2589,
+     "kind": "beside",
+     "deltaBeforeMm": 7.34,
+     "deltaAfterMm": 11.705,
+     "changeMm": 5.365,
+     "changeXYZMm": [
+      0.272,
+      -1.345,
+      -5.186
+     ],
+     "changeAlongItsTrianglesRestNormalMm": -2.397
+    },
+    {
+     "point": 2644,
+     "kind": "beside",
+     "deltaBeforeMm": 9.042,
+     "deltaAfterMm": 14.305,
+     "changeMm": 7.125,
+     "changeXYZMm": [
+      0.391,
+      -0.829,
+      -7.065
+     ],
+     "changeAlongItsTrianglesRestNormalMm": -3.989
+    },
+    {
+     "point": 2721,
+     "kind": "beside",
+     "deltaBeforeMm": 7.75,
+     "deltaAfterMm": 12.033,
+     "changeMm": 5.457,
+     "changeXYZMm": [
+      0.4,
+      -1.208,
+      -5.307
+     ],
+     "changeAlongItsTrianglesRestNormalMm": -2.707
+    },
+    {
+     "point": 2778,
+     "kind": "beside",
+     "deltaBeforeMm": 6.048,
+     "deltaAfterMm": 8.489,
+     "changeMm": 2.924,
+     "changeXYZMm": [
+      0.121,
+      -0.966,
+      -2.757
+     ],
+     "changeAlongItsTrianglesRestNormalMm": -1.208
+    },
+    {
+     "point": 8501,
+     "kind": "beside",
+     "deltaBeforeMm": 10.375,
+     "deltaAfterMm": 17.148,
+     "changeMm": 8.461,
+     "changeXYZMm": [
+      -3.099,
+      -1.766,
+      -7.673
+     ],
+     "changeAlongItsTrianglesRestNormalMm": -1.454
+    },
+    {
+     "point": 8502,
+     "kind": "beside",
+     "deltaBeforeMm": 10.692,
+     "deltaAfterMm": 16.475,
+     "changeMm": 9.596,
+     "changeXYZMm": [
+      -5.817,
+      -4.062,
+      -6.461
+     ],
+     "changeAlongItsTrianglesRestNormalMm": 1.98
+    },
+    {
+     "point": 8503,
+     "kind": "beside",
+     "deltaBeforeMm": 9.295,
+     "deltaAfterMm": 17.027,
+     "changeMm": 11.585,
+     "changeXYZMm": [
+      -5.827,
+      -6.781,
+      -7.366
+     ],
+     "changeAlongItsTrianglesRestNormalMm": 3.574
+    }
+   ]
+  }
+ },
+ "shapesOnlyInOne": [],
+ "weightsNamedNoShapeOf": [],
+ "laidAtTheWeights": {
+  "namedPointsThatMove": 14,
+  "ofNamedPoints": 14,
+  "mostMm": 0.618,
+  "medianMmOfThoseThatMove": 0.267,
+  "meanMoveXYZMm": [
+   0.037,
+   0.185,
+   0.109
+  ],
+  "meanMoveAlongTheMeanRestNormalMm": 0.069,
+  "rows": [
+   {
+    "point": 1559,
+    "kind": "beside",
+    "laidBeforeMm": [
+     -41.08,
+     -87.156,
+     11.392
+    ],
+    "laidAfterMm": [
+     -41.097,
+     -86.673,
+     11.73
+    ],
+    "moveMm": 0.59,
+    "moveXYZMm": [
+     -0.017,
+     0.483,
+     0.338
+    ],
+    "moveAlongTheMeanRestNormalMm": 0.288,
+    "mostOfItByShape": "jawOpen",
+    "byShapeMm": {
+     "jawOpen": 0.59
+    }
+   },
+   {
+    "point": 1703,
+    "kind": "named",
+    "laidBeforeMm": [
+     -39.349,
+     -86.9,
+     12.933
+    ],
+    "laidAfterMm": [
+     -39.303,
+     -86.401,
+     13.265
+    ],
+    "moveMm": 0.601,
+    "moveXYZMm": [
+     0.047,
+     0.499,
+     0.332
+    ],
+    "moveAlongTheMeanRestNormalMm": 0.247,
+    "mostOfItByShape": "jawOpen",
+    "byShapeMm": {
+     "jawOpen": 0.601
+    }
+   },
+   {
+    "point": 1704,
+    "kind": "named",
+    "laidBeforeMm": [
+     -40.604,
+     -86.244,
+     11.543
+    ],
+    "laidAfterMm": [
+     -40.587,
+     -85.738,
+     11.898
+    ],
+    "moveMm": 0.618,
+    "moveXYZMm": [
+     0.016,
+     0.505,
+     0.355
+    ],
+    "moveAlongTheMeanRestNormalMm": 0.283,
+    "mostOfItByShape": "jawOpen",
+    "byShapeMm": {
+     "jawOpen": 0.618
+    }
+   },
+   {
+    "point": 1705,
+    "kind": "named",
+    "laidBeforeMm": [
+     -41.777,
+     -85.356,
+     11.565
+    ],
+    "laidAfterMm": [
+     -41.785,
+     -84.936,
+     11.884
+    ],
+    "moveMm": 0.528,
+    "moveXYZMm": [
+     -0.007,
+     0.42,
+     0.32
+    ],
+    "moveAlongTheMeanRestNormalMm": 0.267,
+    "mostOfItByShape": "jawOpen",
+    "byShapeMm": {
+     "jawOpen": 0.528
+    }
+   },
+   {
+    "point": 1844,
+    "kind": "named",
+    "laidBeforeMm": [
+     -38.912,
+     -86.13,
+     13.201
+    ],
+    "laidAfterMm": [
+     -38.838,
+     -85.671,
+     13.5
+    ],
+    "moveMm": 0.552,
+    "moveXYZMm": [
+     0.074,
+     0.459,
+     0.299
+    ],
+    "moveAlongTheMeanRestNormalMm": 0.204,
+    "mostOfItByShape": "jawOpen",
+    "byShapeMm": {
+     "jawOpen": 0.552
+    }
+   },
+   {
+    "point": 1845,
+    "kind": "named",
+    "laidBeforeMm": [
+     -40.303,
+     -85.943,
+     12.154
+    ],
+    "laidAfterMm": [
+     -40.261,
+     -85.496,
+     12.474
+    ],
+    "moveMm": 0.551,
+    "moveXYZMm": [
+     0.042,
+     0.447,
+     0.319
+    ],
+    "moveAlongTheMeanRestNormalMm": 0.239,
+    "mostOfItByShape": "jawOpen",
+    "byShapeMm": {
+     "jawOpen": 0.551
+    }
+   },
+   {
+    "point": 2465,
+    "kind": "beside",
+    "laidBeforeMm": [
+     -41.349,
+     -83.737,
+     14.075
+    ],
+    "laidAfterMm": [
+     -41.236,
+     -83.885,
+     13.873
+    ],
+    "moveMm": 0.276,
+    "moveXYZMm": [
+     0.113,
+     -0.148,
+     -0.203
+    ],
+    "moveAlongTheMeanRestNormalMm": -0.231,
+    "mostOfItByShape": "jawOpen",
+    "byShapeMm": {
+     "jawOpen": 0.276
+    }
+   },
+   {
+    "point": 2589,
+    "kind": "beside",
+    "laidBeforeMm": [
+     -39.19,
+     -83.118,
+     16.477
+    ],
+    "laidAfterMm": [
+     -39.079,
+     -83.249,
+     16.286
+    ],
+    "moveMm": 0.257,
+    "moveXYZMm": [
+     0.112,
+     -0.131,
+     -0.191
+    ],
+    "moveAlongTheMeanRestNormalMm": -0.22,
+    "mostOfItByShape": "jawOpen",
+    "byShapeMm": {
+     "jawOpen": 0.257
+    }
+   },
+   {
+    "point": 2644,
+    "kind": "beside",
+    "laidBeforeMm": [
+     -40.773,
+     -84.067,
+     14.26
+    ],
+    "laidAfterMm": [
+     -40.672,
+     -84.222,
+     14.097
+    ],
+    "moveMm": 0.246,
+    "moveXYZMm": [
+     0.101,
+     -0.156,
+     -0.162
+    ],
+    "moveAlongTheMeanRestNormalMm": -0.191,
+    "mostOfItByShape": "jawOpen",
+    "byShapeMm": {
+     "jawOpen": 0.246
+    }
+   },
+   {
+    "point": 2721,
+    "kind": "beside",
+    "laidBeforeMm": [
+     -39.095,
+     -83.739,
+     16.222
+    ],
+    "laidAfterMm": [
+     -38.995,
+     -83.882,
+     16.062
+    ],
+    "moveMm": 0.237,
+    "moveXYZMm": [
+     0.1,
+     -0.143,
+     -0.159
+    ],
+    "moveAlongTheMeanRestNormalMm": -0.188,
+    "mostOfItByShape": "jawOpen",
+    "byShapeMm": {
+     "jawOpen": 0.237
+    }
+   },
+   {
+    "point": 2778,
+    "kind": "beside",
+    "laidBeforeMm": [
+     -36.35,
+     -83.478,
+     18.085
+    ],
+    "laidAfterMm": [
+     -36.278,
+     -83.562,
+     17.963
+    ],
+    "moveMm": 0.164,
+    "moveXYZMm": [
+     0.072,
+     -0.083,
+     -0.122
+    ],
+    "moveAlongTheMeanRestNormalMm": -0.141,
+    "mostOfItByShape": "jawOpen",
+    "byShapeMm": {
+     "jawOpen": 0.164
+    }
+   },
+   {
+    "point": 8501,
+    "kind": "beside",
+    "laidBeforeMm": [
+     -42.895,
+     -84.618,
+     10.543
+    ],
+    "laidAfterMm": [
+     -42.934,
+     -84.532,
+     10.624
+    ],
+    "moveMm": 0.125,
+    "moveXYZMm": [
+     -0.038,
+     0.086,
+     0.081
+    ],
+    "moveAlongTheMeanRestNormalMm": 0.089,
+    "mostOfItByShape": "jawOpen",
+    "byShapeMm": {
+     "jawOpen": 0.125
+    }
+   },
+   {
+    "point": 8502,
+    "kind": "beside",
+    "laidBeforeMm": [
+     -43.41,
+     -84.652,
+     9.846
+    ],
+    "laidAfterMm": [
+     -43.472,
+     -84.487,
+     9.987
+    ],
+    "moveMm": 0.226,
+    "moveXYZMm": [
+     -0.061,
+     0.165,
+     0.141
+    ],
+    "moveAlongTheMeanRestNormalMm": 0.151,
+    "mostOfItByShape": "jawOpen",
+    "byShapeMm": {
+     "jawOpen": 0.226
+    }
+   },
+   {
+    "point": 8503,
+    "kind": "beside",
+    "laidBeforeMm": [
+     -43.165,
+     -84.781,
+     10.727
+    ],
+    "laidAfterMm": [
+     -43.198,
+     -84.598,
+     10.904
+    ],
+    "moveMm": 0.257,
+    "moveXYZMm": [
+     -0.033,
+     0.184,
+     0.177
+    ],
+    "moveAlongTheMeanRestNormalMm": 0.164,
+    "mostOfItByShape": "jawOpen",
+    "byShapeMm": {
+     "jawOpen": 0.257
+    }
+   }
+  ]
+ }
+}
