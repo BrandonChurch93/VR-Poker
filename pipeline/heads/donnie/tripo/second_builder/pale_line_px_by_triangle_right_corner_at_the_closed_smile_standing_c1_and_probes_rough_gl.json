@@ -1,0 +1,564 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/line_px_by_triangle.py",
+ "toolSha256": "5c2e7bd7e50ddb439ba8cbfa9054bb7a4e45f1b3c61c8138f773d66ec40fe210",
+ "how": "LINES.json is thin_pale_line_px_by_part.py's print; HEAD.glb the head file its trace names (the file's name is checked against\nthe print's trace where the print says it). The px: the line px on the head's skin whose two neighbours across are on the\nhead's skin (the row's px). PER TRIANGLE of the head draw that draws one or more: the px; its width at rest in mm (twice the\narea over the longest edge) and its longest edge; THE SPREAD: the greatest angle in deg between two of its three points' rest\nnormals; the greatest angle between a point's rest normal and the triangle's own flat. IN ALL: the px, the triangles, the px on\na triangle with a spread over 45 deg, the px on a triangle narrower than 1 mm, and the most px on one triangle.\nnumpy, glbio.py (one folder up).",
+ "says": "the pale line row's px by triangle, picture-right corner, at_the_closed_smile (gl, 26.3): the standing fitted rough, trial c1 (not landed) and the two probes without the skin's normal map",
+ "reads": {
+  "standing": {
+   "lines": {
+    "file": "right_corners_thin_pale_line_px_by_part_at_the_closed_smile_rough_gl.json",
+    "sha256": "9d5b0b1f3dc7c0f01d977a920276873f7b8a4b02c24b84210273e0620f5bc255",
+    "box": [
+     850,
+     508,
+     890,
+     545
+    ]
+   },
+   "head": {
+    "file": "w7.n.rough.glb",
+    "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a"
+   },
+   "px": 45,
+   "triangles": 21,
+   "pxOnATriangleWithASpreadOver45Deg": 14,
+   "pxOnATriangleNarrowerThan1Mm": 16,
+   "mostPxOnOneTriangle": {
+    "triangleRow": 3902,
+    "px": 7,
+    "widthMm": 0.86,
+    "longestEdgeMm": 6.05,
+    "normalsSpreadDeg": 92.9,
+    "normalFromTheFlatDeg": 80.7
+   },
+   "byTriangle": [
+    {
+     "triangleRow": 3902,
+     "px": 7,
+     "widthMm": 0.86,
+     "longestEdgeMm": 6.05,
+     "normalsSpreadDeg": 92.9,
+     "normalFromTheFlatDeg": 80.7
+    },
+    {
+     "triangleRow": 3895,
+     "px": 6,
+     "widthMm": 4.31,
+     "longestEdgeMm": 5.07,
+     "normalsSpreadDeg": 15.7,
+     "normalFromTheFlatDeg": 17.9
+    },
+    {
+     "triangleRow": 3907,
+     "px": 4,
+     "widthMm": 2.67,
+     "longestEdgeMm": 14.75,
+     "normalsSpreadDeg": 12.2,
+     "normalFromTheFlatDeg": 6.3
+    },
+    {
+     "triangleRow": 436,
+     "px": 3,
+     "widthMm": 4.25,
+     "longestEdgeMm": 20.11,
+     "normalsSpreadDeg": 22.3,
+     "normalFromTheFlatDeg": 16.0
+    },
+    {
+     "triangleRow": 439,
+     "px": 3,
+     "widthMm": 2.28,
+     "longestEdgeMm": 15.05,
+     "normalsSpreadDeg": 12.9,
+     "normalFromTheFlatDeg": 53.7
+    },
+    {
+     "triangleRow": 3903,
+     "px": 3,
+     "widthMm": 0.89,
+     "longestEdgeMm": 5.67,
+     "normalsSpreadDeg": 155.3,
+     "normalFromTheFlatDeg": 144.7
+    },
+    {
+     "triangleRow": 1106,
+     "px": 2,
+     "widthMm": 0.63,
+     "longestEdgeMm": 7.13,
+     "normalsSpreadDeg": 47.1,
+     "normalFromTheFlatDeg": 85.8
+    },
+    {
+     "triangleRow": 2929,
+     "px": 2,
+     "widthMm": 5.3,
+     "longestEdgeMm": 7.93,
+     "normalsSpreadDeg": 28.5,
+     "normalFromTheFlatDeg": 19.3
+    },
+    {
+     "triangleRow": 3936,
+     "px": 2,
+     "widthMm": 8.64,
+     "longestEdgeMm": 15.74,
+     "normalsSpreadDeg": 19.8,
+     "normalFromTheFlatDeg": 15.8
+    },
+    {
+     "triangleRow": 4022,
+     "px": 2,
+     "widthMm": 3.19,
+     "longestEdgeMm": 6.41,
+     "normalsSpreadDeg": 37.8,
+     "normalFromTheFlatDeg": 20.8
+    },
+    {
+     "triangleRow": 1104,
+     "px": 1,
+     "widthMm": 0.61,
+     "longestEdgeMm": 7.27,
+     "normalsSpreadDeg": 89.6,
+     "normalFromTheFlatDeg": 85.8
+    },
+    {
+     "triangleRow": 1107,
+     "px": 1,
+     "widthMm": 0.61,
+     "longestEdgeMm": 7.27,
+     "normalsSpreadDeg": 89.6,
+     "normalFromTheFlatDeg": 85.8
+    },
+    {
+     "triangleRow": 1189,
+     "px": 1,
+     "widthMm": 3.71,
+     "longestEdgeMm": 10.16,
+     "normalsSpreadDeg": 14.9,
+     "normalFromTheFlatDeg": 18.9
+    },
+    {
+     "triangleRow": 1202,
+     "px": 1,
+     "widthMm": 1.88,
+     "longestEdgeMm": 8.03,
+     "normalsSpreadDeg": 7.9,
+     "normalFromTheFlatDeg": 6.8
+    },
+    {
+     "triangleRow": 2197,
+     "px": 1,
+     "widthMm": 4.94,
+     "longestEdgeMm": 18.07,
+     "normalsSpreadDeg": 33.4,
+     "normalFromTheFlatDeg": 18.3
+    },
+    {
+     "triangleRow": 3891,
+     "px": 1,
+     "widthMm": 1.45,
+     "longestEdgeMm": 9.3,
+     "normalsSpreadDeg": 12.8,
+     "normalFromTheFlatDeg": 6.8
+    },
+    {
+     "triangleRow": 3892,
+     "px": 1,
+     "widthMm": 0.53,
+     "longestEdgeMm": 3.33,
+     "normalsSpreadDeg": 25.3,
+     "normalFromTheFlatDeg": 16.7
+    },
+    {
+     "triangleRow": 3948,
+     "px": 1,
+     "widthMm": 1.66,
+     "longestEdgeMm": 6.47,
+     "normalsSpreadDeg": 18.7,
+     "normalFromTheFlatDeg": 24.2
+    },
+    {
+     "triangleRow": 3963,
+     "px": 1,
+     "widthMm": 0.74,
+     "longestEdgeMm": 2.95,
+     "normalsSpreadDeg": 31.2,
+     "normalFromTheFlatDeg": 63.7
+    },
+    {
+     "triangleRow": 3965,
+     "px": 1,
+     "widthMm": 2.0,
+     "longestEdgeMm": 5.7,
+     "normalsSpreadDeg": 18.7,
+     "normalFromTheFlatDeg": 12.8
+    },
+    {
+     "triangleRow": 6467,
+     "px": 1,
+     "widthMm": 1.38,
+     "longestEdgeMm": 7.92,
+     "normalsSpreadDeg": 17.7,
+     "normalFromTheFlatDeg": 22.7
+    }
+   ]
+  },
+  "c1": {
+   "lines": {
+    "file": "c1.pale.smile.json",
+    "sha256": "d953422dd78f4d81b83d8f8ff2bbe3a80ae145c9bb492559782c1483d6c2b445",
+    "box": [
+     850,
+     508,
+     890,
+     545
+    ]
+   },
+   "head": {
+    "file": "c1.n.rough.glb",
+    "sha256": "238903c0eddfbeb0e00e336a1674561a3e5c5fb1803263fdf9afb76f16702e16"
+   },
+   "px": 38,
+   "triangles": 17,
+   "pxOnATriangleWithASpreadOver45Deg": 3,
+   "pxOnATriangleNarrowerThan1Mm": 2,
+   "mostPxOnOneTriangle": {
+    "triangleRow": 3895,
+    "px": 5,
+    "widthMm": 4.33,
+    "longestEdgeMm": 5.1,
+    "normalsSpreadDeg": 15.7,
+    "normalFromTheFlatDeg": 18.3
+   },
+   "byTriangle": [
+    {
+     "triangleRow": 3895,
+     "px": 5,
+     "widthMm": 4.33,
+     "longestEdgeMm": 5.1,
+     "normalsSpreadDeg": 15.7,
+     "normalFromTheFlatDeg": 18.3
+    },
+    {
+     "triangleRow": 3959,
+     "px": 5,
+     "widthMm": 1.27,
+     "longestEdgeMm": 9.12,
+     "normalsSpreadDeg": 9.6,
+     "normalFromTheFlatDeg": 14.2
+    },
+    {
+     "triangleRow": 3907,
+     "px": 4,
+     "widthMm": 2.67,
+     "longestEdgeMm": 14.75,
+     "normalsSpreadDeg": 12.2,
+     "normalFromTheFlatDeg": 6.3
+    },
+    {
+     "triangleRow": 3948,
+     "px": 4,
+     "widthMm": 1.37,
+     "longestEdgeMm": 6.44,
+     "normalsSpreadDeg": 18.7,
+     "normalFromTheFlatDeg": 15.2
+    },
+    {
+     "triangleRow": 436,
+     "px": 3,
+     "widthMm": 4.25,
+     "longestEdgeMm": 20.11,
+     "normalsSpreadDeg": 22.3,
+     "normalFromTheFlatDeg": 16.0
+    },
+    {
+     "triangleRow": 439,
+     "px": 3,
+     "widthMm": 2.28,
+     "longestEdgeMm": 15.05,
+     "normalsSpreadDeg": 12.9,
+     "normalFromTheFlatDeg": 53.7
+    },
+    {
+     "triangleRow": 1105,
+     "px": 2,
+     "widthMm": 0.43,
+     "longestEdgeMm": 7.08,
+     "normalsSpreadDeg": 47.0,
+     "normalFromTheFlatDeg": 74.9
+    },
+    {
+     "triangleRow": 2929,
+     "px": 2,
+     "widthMm": 5.3,
+     "longestEdgeMm": 7.93,
+     "normalsSpreadDeg": 28.5,
+     "normalFromTheFlatDeg": 19.3
+    },
+    {
+     "triangleRow": 3936,
+     "px": 2,
+     "widthMm": 8.64,
+     "longestEdgeMm": 15.74,
+     "normalsSpreadDeg": 19.8,
+     "normalFromTheFlatDeg": 15.8
+    },
+    {
+     "triangleRow": 1107,
+     "px": 1,
+     "widthMm": 1.0,
+     "longestEdgeMm": 7.14,
+     "normalsSpreadDeg": 89.6,
+     "normalFromTheFlatDeg": 47.7
+    },
+    {
+     "triangleRow": 1189,
+     "px": 1,
+     "widthMm": 3.79,
+     "longestEdgeMm": 10.16,
+     "normalsSpreadDeg": 14.9,
+     "normalFromTheFlatDeg": 19.3
+    },
+    {
+     "triangleRow": 1257,
+     "px": 1,
+     "widthMm": 1.16,
+     "longestEdgeMm": 2.92,
+     "normalsSpreadDeg": 21.4,
+     "normalFromTheFlatDeg": 12.9
+    },
+    {
+     "triangleRow": 2197,
+     "px": 1,
+     "widthMm": 4.94,
+     "longestEdgeMm": 18.07,
+     "normalsSpreadDeg": 33.4,
+     "normalFromTheFlatDeg": 18.3
+    },
+    {
+     "triangleRow": 3955,
+     "px": 1,
+     "widthMm": 1.36,
+     "longestEdgeMm": 8.19,
+     "normalsSpreadDeg": 9.6,
+     "normalFromTheFlatDeg": 11.1
+    },
+    {
+     "triangleRow": 3965,
+     "px": 1,
+     "widthMm": 1.89,
+     "longestEdgeMm": 5.84,
+     "normalsSpreadDeg": 18.7,
+     "normalFromTheFlatDeg": 13.0
+    },
+    {
+     "triangleRow": 4022,
+     "px": 1,
+     "widthMm": 3.2,
+     "longestEdgeMm": 6.31,
+     "normalsSpreadDeg": 37.8,
+     "normalFromTheFlatDeg": 20.2
+    },
+    {
+     "triangleRow": 4032,
+     "px": 1,
+     "widthMm": 1.83,
+     "longestEdgeMm": 6.75,
+     "normalsSpreadDeg": 21.3,
+     "normalFromTheFlatDeg": 29.5
+    }
+   ]
+  },
+  "n0_standing_without_the_normal_map": {
+   "lines": {
+    "file": "n0.pale.smile.json",
+    "sha256": "0d7435190b92dac76ea610a7dc4e2aea1bb19bae8e403c85225a9fe249f25000",
+    "box": [
+     850,
+     508,
+     890,
+     545
+    ]
+   },
+   "head": {
+    "file": "n0.n.rough.glb",
+    "sha256": "b43321c4ff5203efa954027cf9d8228a733c22d4fb3c5211a5f6b250d388c70e"
+   },
+   "px": 21,
+   "triangles": 10,
+   "pxOnATriangleWithASpreadOver45Deg": 10,
+   "pxOnATriangleNarrowerThan1Mm": 13,
+   "mostPxOnOneTriangle": {
+    "triangleRow": 3902,
+    "px": 6,
+    "widthMm": 0.86,
+    "longestEdgeMm": 6.05,
+    "normalsSpreadDeg": 92.9,
+    "normalFromTheFlatDeg": 80.7
+   },
+   "byTriangle": [
+    {
+     "triangleRow": 3902,
+     "px": 6,
+     "widthMm": 0.86,
+     "longestEdgeMm": 6.05,
+     "normalsSpreadDeg": 92.9,
+     "normalFromTheFlatDeg": 80.7
+    },
+    {
+     "triangleRow": 3903,
+     "px": 3,
+     "widthMm": 0.89,
+     "longestEdgeMm": 5.67,
+     "normalsSpreadDeg": 155.3,
+     "normalFromTheFlatDeg": 144.7
+    },
+    {
+     "triangleRow": 3948,
+     "px": 3,
+     "widthMm": 1.66,
+     "longestEdgeMm": 6.47,
+     "normalsSpreadDeg": 18.7,
+     "normalFromTheFlatDeg": 24.2
+    },
+    {
+     "triangleRow": 3965,
+     "px": 3,
+     "widthMm": 2.0,
+     "longestEdgeMm": 5.7,
+     "normalsSpreadDeg": 18.7,
+     "normalFromTheFlatDeg": 12.8
+    },
+    {
+     "triangleRow": 1107,
+     "px": 1,
+     "widthMm": 0.61,
+     "longestEdgeMm": 7.27,
+     "normalsSpreadDeg": 89.6,
+     "normalFromTheFlatDeg": 85.8
+    },
+    {
+     "triangleRow": 2929,
+     "px": 1,
+     "widthMm": 5.3,
+     "longestEdgeMm": 7.93,
+     "normalsSpreadDeg": 28.5,
+     "normalFromTheFlatDeg": 19.3
+    },
+    {
+     "triangleRow": 3891,
+     "px": 1,
+     "widthMm": 1.45,
+     "longestEdgeMm": 9.3,
+     "normalsSpreadDeg": 12.8,
+     "normalFromTheFlatDeg": 6.8
+    },
+    {
+     "triangleRow": 3892,
+     "px": 1,
+     "widthMm": 0.53,
+     "longestEdgeMm": 3.33,
+     "normalsSpreadDeg": 25.3,
+     "normalFromTheFlatDeg": 16.7
+    },
+    {
+     "triangleRow": 3894,
+     "px": 1,
+     "widthMm": 0.95,
+     "longestEdgeMm": 3.71,
+     "normalsSpreadDeg": 40.3,
+     "normalFromTheFlatDeg": 31.7
+    },
+    {
+     "triangleRow": 3971,
+     "px": 1,
+     "widthMm": 0.55,
+     "longestEdgeMm": 7.13,
+     "normalsSpreadDeg": 5.3,
+     "normalFromTheFlatDeg": 31.0
+    }
+   ]
+  },
+  "n1_c1_without_the_normal_map": {
+   "lines": {
+    "file": "n1.pale.smile.json",
+    "sha256": "bdfe66feab606b6d24c8cd6b9c3f31290324d87986a4f6196b7db400594f0442",
+    "box": [
+     850,
+     508,
+     890,
+     545
+    ]
+   },
+   "head": {
+    "file": "n1.n.rough.glb",
+    "sha256": "d416048c2a2cf8d1ae8099838fa6648ff35eb51e016f9e27c9b96fd0c814fbe5"
+   },
+   "px": 13,
+   "triangles": 6,
+   "pxOnATriangleWithASpreadOver45Deg": 1,
+   "pxOnATriangleNarrowerThan1Mm": 0,
+   "mostPxOnOneTriangle": {
+    "triangleRow": 3948,
+    "px": 5,
+    "widthMm": 1.37,
+    "longestEdgeMm": 6.44,
+    "normalsSpreadDeg": 18.7,
+    "normalFromTheFlatDeg": 15.2
+   },
+   "byTriangle": [
+    {
+     "triangleRow": 3948,
+     "px": 5,
+     "widthMm": 1.37,
+     "longestEdgeMm": 6.44,
+     "normalsSpreadDeg": 18.7,
+     "normalFromTheFlatDeg": 15.2
+    },
+    {
+     "triangleRow": 3965,
+     "px": 3,
+     "widthMm": 1.89,
+     "longestEdgeMm": 5.84,
+     "normalsSpreadDeg": 18.7,
+     "normalFromTheFlatDeg": 13.0
+    },
+    {
+     "triangleRow": 3959,
+     "px": 2,
+     "widthMm": 1.27,
+     "longestEdgeMm": 9.12,
+     "normalsSpreadDeg": 9.6,
+     "normalFromTheFlatDeg": 14.2
+    },
+    {
+     "triangleRow": 1107,
+     "px": 1,
+     "widthMm": 1.0,
+     "longestEdgeMm": 7.14,
+     "normalsSpreadDeg": 89.6,
+     "normalFromTheFlatDeg": 47.7
+    },
+    {
+     "triangleRow": 1257,
+     "px": 1,
+     "widthMm": 1.16,
+     "longestEdgeMm": 2.92,
+     "normalsSpreadDeg": 21.4,
+     "normalFromTheFlatDeg": 12.9
+    },
+    {
+     "triangleRow": 2929,
+     "px": 1,
+     "widthMm": 5.3,
+     "longestEdgeMm": 7.93,
+     "normalsSpreadDeg": 28.5,
+     "normalFromTheFlatDeg": 19.3
+    }
+   ]
+  }
+ },
+ "checkout": {
+  "commit": "7b455e49d7658853043c393ca4a3da545953121f",
+  "filesThatDifferFromTheCommit": 0
+ }
+}
