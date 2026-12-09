@@ -1,0 +1,16 @@
+film: the set at rest 103 points
+film, seat1, the laugh: triangles with a corner in the set 251, that show at all 144; px that hold the set 175; area 103.9 px; box x 602..648, y 358..373
+film, the turned head's camera, the laugh: triangles with a corner in the set 251, that show at all 190; px that hold the set 4199; area 3763.2 px; box x 355..635, y 425..518
+    inside the box left [340, 402, 495, 522]: 2233 px
+    inside the box upper [495, 402, 619, 522]: 1855 px
+    inside the box right [619, 402, 750, 522]: 111 px
+    inside the box under [456, 512, 648, 632]: 0 px
+    outside all four boxes: 0 px
+rough: the set at rest 31 points
+rough, seat1, the laugh: triangles with a corner in the set 94, that show at all 71; px that hold the set 364; area 301.7 px; box x 600..657, y 355..366
+rough, the turned head's camera, the laugh: triangles with a corner in the set 94, that show at all 75; px that hold the set 11335; area 10914.4 px; box x 342..684, y 405..472
+    inside the box left [336, 402, 493, 522]: 5404 px
+    inside the box upper [493, 402, 619, 522]: 5325 px
+    inside the box right [619, 402, 752, 522]: 606 px
+    inside the box under [455, 512, 648, 632]: 0 px
+    outside all four boxes: 0 px
