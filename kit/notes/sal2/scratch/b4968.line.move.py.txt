@@ -1,0 +1,75 @@
+# SCRATCH B4968 (1), third part of the print: the thin strip under the line (the file's corners 7529..7548 on rough) in
+# today's form and in O5, from the two draws' own geom.json (the mesh's own file frame): how far O5's lean moved the strip's
+# corners and the corners of the triangle that shows on both sides of it (2814 in O5), and whether the strip's long sides
+# lie on another triangle's side (by place, within 20 um) in each form. The right wing's strip at its outer end the same.
+import json, sys, numpy as np
+from collections import defaultdict
+def load(p):
+    G=json.load(open(p)); return np.array(G['arrs']['position']['data']).reshape(-1,3), np.array(G['index']).reshape(-1,3), set(G['wing'])
+Po,Io,wo=load('/tmp/k/thirteen/line/o5_rough/rough.geom.json'); Pf,If,wf=load('/tmp/k/thirteen/face/f7_g_rough/rough.geom.json')
+nF=7601
+print(f"points: O5 {len(Po)}, today {len(Pf)}; triangles O5 {len(Io)}, today {len(If)}; the file's points {nF}")
+mv=np.linalg.norm(Po[:nF]-Pf[:nF],axis=1)*1000
+print(f"the file's points that stand elsewhere in O5 than today: {int((mv>0.001).sum())}, the most {mv.max():.1f} mm")
+key=lambda p:tuple(np.round(p/2e-5).astype(int))
+def edges(P,I):
+    E=defaultdict(list)
+    for k,(a,b,c) in enumerate(I):
+        for u,v in ((a,b),(b,c),(c,a)):
+            ku,kv=key(P[u]),key(P[v])
+            if ku!=kv: E[tuple(sorted((ku,kv)))].append(k)
+    return E
+Eo,Ef=edges(Po,Io),edges(Pf,If)
+def onside(P,I,p,skip):
+    # does the place p lie on a side of a triangle it is no corner of (within 20 um)?
+    best=9
+    for k,(a,b,c) in enumerate(I):
+        if k in skip: continue
+        for u,v in ((a,b),(b,c),(c,a)):
+            A,B=P[u],P[v]; d=B-A; L=d@d
+            if L<1e-12: continue
+            t=np.clip((p-A)@d/L,0,1); best=min(best,np.linalg.norm(p-(A+t*d)))
+    return best
+def strip(name,cs):
+    cs=set(cs)
+    for nm,P,I,E in (('today',Pf,If,Ef),('O5',Po,Io,Eo)):
+        ks=[k for k in range(len(I)) if set(I[k].tolist())<=cs]; fr=0; tot=0; far=[]
+        for k in ks:
+            a,b,c=I[k]
+            for u,v in ((a,b),(b,c),(c,a)):
+                L=np.linalg.norm(P[u]-P[v])
+                if L<0.006: continue
+                tot+=1
+                if len(E.get(tuple(sorted((key(P[u]),key(P[v])))),[]))<2: fr+=1
+            for i in (a,b,c): far.append(onside(P,I,P[i],set(ks)))
+        print(f"   {name}, {nm}: {len(ks)} triangles; long sides (6 mm or more) with no triangle sharing both ends: {fr} of {tot}; its corners' distance to the nearest side of a triangle outside the strip: {min(far)*1000:.3f} to {max(far)*1000:.3f} mm")
+    m=[mv[i] for i in sorted(cs)]; print(f"   {name}: its corners' move from today to O5: {min(m):.2f} to {max(m):.2f} mm; x of its corners today {Pf[sorted(cs)][:,0].min():.4f}..{Pf[sorted(cs)][:,0].max():.4f}, in O5 {Po[sorted(cs)][:,0].min():.4f}..{Po[sorted(cs)][:,0].max():.4f}")
+strip('left strip (corners 7529..7548)',range(7529,7549))
+for k in (2814,2819,2813):
+    c=Io[k]; print(f"   O5 triangle {k}: corners {c.tolist()} ({' '.join('added' if i>=nF else 'file' for i in c)}); the file corners' move from today {[round(float(mv[i]),2) for i in c if i<nF]} mm; x {np.round(Po[c][:,0],4).tolist()}, y {np.round(Po[c][:,1],4).tolist()}, z {np.round(Po[c][:,2],4).tolist()}")
+for k in [int(a) for a in sys.argv[1:]]:
+    c=Io[k]; print(f"   O5 triangle {k} (right wing's outer end): corners {c.tolist()} ({' '.join('added' if i>=nF else 'file' for i in c)}); move from today {[round(float(mv[i]),2) for i in c if i<nF]} mm; x {np.round(Po[c][:,0],4).tolist()}, y {np.round(Po[c][:,1],4).tolist()}")
+# the added points too (the cut is today's own to the point, so the two draws' points answer each other by number)
+mva=np.linalg.norm(Po-Pf,axis=1)*1000
+print(f"added points that stand elsewhere in O5 than today: {int((mva[nF:]>0.001).sum())} of {len(Po)-nF}, the most {mva[nF:].max():.1f} mm")
+for i in (7192,8056,8025,8523,8524,8032,7143):
+    print(f"   point {i} ({'added' if i>=nF else 'file'}): today x,y,z {np.round(Pf[i],4).tolist()}, O5 {np.round(Po[i],4).tolist()}, moved {mva[i]:.2f} mm (in x {1000*(Po[i,0]-Pf[i,0]):+.2f} mm)")
+def gap(side):
+    # at heights y, the outermost x of the wing triangles that are not the strip, against the strip's outermost x, in both forms
+    sgn=-1 if side=='left' else 1; cs=set(range(7529,7549)) if side=='left' else set(range(6478,6498))
+    for nm,P,I,W in (('today',Pf,If,wf),('O5',Po,Io,wo)):
+        out=[]
+        for y in (0.985,0.995,1.005,1.015,1.025,1.035):
+            xs_s=[];xs_l=[]
+            for k,(a,b,c) in enumerate(I):
+                if not (a in W and b in W and c in W): continue
+                T=P[[a,b,c]]
+                if T[:,1].min()>y or T[:,1].max()<y or T[:,2].min()<0.20: continue
+                st=set((a,b,c))<=cs
+                for u,v in ((0,1),(1,2),(2,0)):
+                    y0,y1=T[u,1],T[v,1]
+                    if (y0-y)*(y1-y)<=0 and y0!=y1:
+                        t=(y-y0)/(y1-y0); x=T[u,0]+t*(T[v,0]-T[u,0]); (xs_s if st else xs_l).append(x*sgn)
+            out.append(f"y {y:.3f}: strip {max(xs_s)*1000 if xs_s else float('nan'):.1f}, the rest of the wing {max(xs_l)*1000 if xs_l else float('nan'):.1f} mm from x 0")
+        print(f"   {side} wing, {nm}: outermost |x| at "+'; '.join(out))
+gap('left'); gap('right')

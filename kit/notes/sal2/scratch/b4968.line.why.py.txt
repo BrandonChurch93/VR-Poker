@@ -1,0 +1,31 @@
+# SCRATCH B4968 (1), fourth part of the print: why the left alone. The long side of the left leaf (file points 7192..7143)
+# and its mirror on the right, in today's form and in O5; and the rule's own move by height against the move the leaf took.
+import json, numpy as np
+def load(p):
+    G=json.load(open(p)); return np.array(G['arrs']['position']['data']).reshape(-1,3), np.array(G['index']).reshape(-1,3), set(G['wing'])
+Po,Io,wo=load('/tmp/k/thirteen/line/o5_rough/rough.geom.json'); Pf,If,wf=load('/tmp/k/thirteen/face/f7_g_rough/rough.geom.json'); nF=7601
+mv=np.linalg.norm(Po-Pf,axis=1)*1000
+def near(p):
+    d=np.linalg.norm(Pf[:nF]-p,axis=1); i=int(d.argmin()); return i,d[i]*1000
+for side,a,b in (('left',Pf[7192],Pf[7143]),('right',Pf[7192]*[-1,1,1],Pf[7143]*[-1,1,1])):
+    ia,da=near(a); ib,db=near(b)
+    print(f"{side}: the long side's ends: file point {ia} ({da:.2f} mm from the place) and {ib} ({db:.2f} mm); length {np.linalg.norm(a-b)*1000:.1f} mm; the ends' move in O5 {mv[ia]:.2f} and {mv[ib]:.2f} mm")
+    d=b-a; L=d@d; on=[]
+    for i in range(len(Pf)):
+        t=(Pf[i]-a)@d/L
+        if 0.02<t<0.98 and np.linalg.norm(Pf[i]-(a+t*d))<2e-5: on.append((t,i))
+    on.sort(); print(f"   points on that side today (within 20 um, not its ends): {len(on)}: "+', '.join(f"{i} ({'added' if i>=nF else 'file'}) at {t:.2f} of the way, y {Pf[i,1]:.4f}, moved {mv[i]:.2f} mm" for t,i in on))
+    # triangles with a side lying along it (both ends on it)
+    S=set(i for t,i in on)|{ia,ib}; ks=[k for k in range(len(If)) if len(S&set(If[k].tolist()))>=2]
+    print(f"   triangles with two corners on that side: {len(ks)}; their longest sides {sorted(round(float(max(np.linalg.norm(Pf[If[k][u]]-Pf[If[k][v]]) for u,v in ((0,1),(1,2),(2,0)))*1000),1) for k in ks)} mm")
+    # the file's wing points within 3 mm of the side (the border's own short steps)
+    nb=[i for i in range(nF) if i in wf and 0<=(Pf[i]-a)@d/L<=1 and np.linalg.norm(Pf[i]-(a+((Pf[i]-a)@d/L)*d))<0.003]
+    print(f"   the file's wing points within 3 mm of that side: {len(nb)}")
+print("the move by height (mm, from today to O5), the file's wing points with z over 0.20, |x| over 0.085:")
+for side,sg in (('left',-1),('right',1)):
+    rows=[]
+    for y0 in np.arange(0.95,1.06,0.01):
+        ii=[i for i in range(len(Pf)) if i in wf and y0<=Pf[i,1]<y0+0.01 and Pf[i,0]*sg>0.085 and Pf[i,2]>0.20]
+        fi=[mv[i] for i in ii if i<nF]; ad=[mv[i] for i in ii if i>=nF]
+        rows.append(f"y {y0:.2f}: file {len(fi)} pts {min(fi) if fi else 0:.1f}..{max(fi) if fi else 0:.1f}, added {len(ad)} pts {min(ad) if ad else 0:.1f}..{max(ad) if ad else 0:.1f}")
+    print(f"   {side}: "+'; '.join(rows))

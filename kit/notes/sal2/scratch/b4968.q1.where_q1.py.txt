@@ -1,0 +1,19 @@
+# SCRATCH B4968 (1): the line px (read.py's rule) by their px from the wing outline's outer end on the row, each side, each tier.
+import sys, numpy as np
+from PIL import Image
+from scipy import ndimage as nd
+from collections import Counter
+for pre,t in (('q1_g_rough','rough'),('q1_g_film','film')):
+    d=f'/tmp/k/thirteen/face/{pre}/{t}.'; im=lambda n:np.asarray(Image.open(d+n+'.png').convert('RGB')).astype(float)
+    st=im('still'); R,G,B=st[...,0],st[...,1],st[...,2]; Rz=np.maximum(R,1)
+    wg=im('wing')[...,0]>127; co=(R>=175)&(G/Rz>=0.59)&(B/Rz>=0.44)&(B/Rz<=0.90)&(G>=B-2)
+    fill=nd.binary_fill_holes(nd.binary_closing(wg,np.ones((13,13)))); inner=nd.binary_erosion(fill,np.ones((3,3)),iterations=2)
+    line=inner&~co&wg; mid=int(np.nonzero(wg.any(0))[0].mean())
+    for side in ('left','right'):
+        c=Counter(); ys=[]
+        for y,x in zip(*np.nonzero(line)):
+            if (x<mid)!=(side=='left'): continue
+            xs=np.nonzero(fill[y])[0]; dd=int(x-xs.min()) if side=='left' else int(xs.max()-x)
+            c['2..10 px' if dd<=10 else '11..40 px' if dd<=40 else 'over 40 px']+=1
+            if dd<=10: ys.append(y)
+        print(f"{t} {side}: line px {sum(c.values())}; from the outline's outer end on the row: {dict(c)}; rows of those within 10 px: {min(ys) if ys else '-'}..{max(ys) if ys else '-'}; still {st.shape[1]} x {st.shape[0]} px")

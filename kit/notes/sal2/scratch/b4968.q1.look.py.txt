@@ -1,0 +1,9 @@
+import sys, numpy as np
+from PIL import Image
+name=sys.argv[1]; tiles=[]
+for t in ('rough','film'):
+    kd=np.asarray(Image.open(f'/tmp/k/thirteen/face/f7_g_{t}/{t}.wing.png').convert('L'))>127; kn=np.asarray(Image.open(f'/tmp/k/thirteen/q1/{name}.{t}.wing.png').convert('L'))>127
+    st=np.asarray(Image.open(f'/tmp/k/thirteen/face/f7_g_{t}/{t}.still.png').convert('RGB')).astype(float)
+    im=st*0.45; im[kn&kd]=[235,225,200]; im[kn&~kd]=[120,220,120]; im[kd&~kn]=[230,110,110]
+    tiles.append(Image.fromarray(im.astype(np.uint8)).crop((200,420,520,660)).resize((960,720),Image.NEAREST))
+W=Image.new('RGB',(1930,720),(255,255,255)); W.paste(tiles[0],(0,0)); W.paste(tiles[1],(970,0)); W.save(f'/tmp/k/thirteen/q1/look_{name}.png')

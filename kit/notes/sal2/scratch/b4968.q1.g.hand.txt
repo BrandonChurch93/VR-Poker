@@ -1,0 +1,15 @@
+Q1 (form g), the close eye: px of the simulated wing kind map (q1/sim6.py, the wing alone) that the drawn wing mask (other meshes black in front) does not hold, and the reverse
+   rough: simulated wing px not in the drawn wing mask: 137 px; joined shapes of 15 px or more: ['116 px, rows 612..632, x 234..243, id shot colours [((144, 144, 36), 116)]']
+   rough: drawn not simulated: 20 px; joined shapes of 15 px or more: none
+   rough: that mesh in Q1's id shot: 89484 px, rows 429..767, x 40..736
+   rough: row 615: that mesh's px seen x 100..636; today's left wing x 273..293; Q1's left wing drawn x 237..263, simulated x 235..263
+   rough: row 620: that mesh's px seen x 89..628; today's left wing x 274..291; Q1's left wing drawn x 242..260, simulated x 235..260
+   rough: row 625: that mesh's px seen x 82..618; today's left wing x 276..287; Q1's left wing drawn x 243..256, simulated x 235..256
+   rough: row 630: that mesh's px seen x 76..605; today's left wing x 278..285; Q1's left wing drawn x 242..253, simulated x 237..253
+   film: simulated wing px not in the drawn wing mask: 141 px; joined shapes of 15 px or more: ['127 px, rows 613..632, x 235..243, id shot colours [((180, 144, 36), 127)]']
+   film: drawn not simulated: 28 px; joined shapes of 15 px or more: none
+   film: that mesh in Q1's id shot: 33259 px, rows 605..767, x 37..719
+   film: row 615: that mesh's px seen x 95..239; today's left wing x 273..293; Q1's left wing drawn x 240..263, simulated x 235..263
+   film: row 620: that mesh's px seen x 88..241; today's left wing x 275..290; Q1's left wing drawn x 242..259, simulated x 235..259
+   film: row 625: that mesh's px seen x 83..243; today's left wing x 276..287; Q1's left wing drawn x 244..256, simulated x 236..256
+   film: row 630: that mesh's px seen x 77..242; today's left wing x 279..284; Q1's left wing drawn x 243..252, simulated x 237..252

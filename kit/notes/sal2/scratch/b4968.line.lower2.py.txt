@@ -1,0 +1,63 @@
+# SCRATCH B4968 (2), the bars' measures, on the copy at the cell's scale and on a draw's still, by colour (the copy's own rules).
+#  The copy: the cut (1193,516,1525,818) scaled as on the sheets (332 x 302 -> 440 x 400, LANCZOS), with the copy's fixed frame
+#  scaled with it (centre column 163 -> 216, chin row 174 -> 230, W 214 -> 284 px). A draw: the still as it stands in a cell
+#  (not scaled), frame by colour (bycolour.py's), only the copy's cut read, only joined cream shapes that reach the chin row.
+#  E (the lower end): the tip row by leaf.py's rule (the lowest row whose run is 0.02 W or more); the run px on the rows
+#     0..4 px over the tip row; the rows under the tip row that still hold cream joined to it (their px).
+#  B (the whole outer edge's bow): the most px by which the run's outer end, on a row between the chin row and the row
+#     0.03 W over the tip row, lies nearer the centre column than the straight line through the outer ends on those two rows.
+#  I (the inner edge): leaf.py's inner lean; and the most px by which the run's inner end steps from one row to the next
+#     between the rows 0.03 W and 0.20 W over the tip row.
+import sys, math, numpy as np
+sys.path.insert(0,'/tmp/k/thirteen/leaf'); sys.path.insert(0,'/tmp/k/thirteen/line')
+from PIL import Image
+from scipy import ndimage as nd
+from lowerend import runs_of, skin_cream, frame
+from leaf import measure
+T='/tmp/k/thirteen/face/'
+def allruns(co,cx,jaw,W):
+    H,Wd=co.shape; out={}
+    for side,sn in ((-1,'left'),(1,'right')):
+        runs={}
+        for y in range(max(0,jaw-int(0.1*W)),H):
+            row=co[y]; xs=range(0,cx) if side<0 else range(Wd-1,cx,-1); found=None; it=iter(xs)
+            for x in it:
+                if row[x]:
+                    e=x
+                    while 0<=e-side<Wd and row[e-side] and (e-side-cx)*side>0: e-=side
+                    n=abs(e-x)+1
+                    if n>=0.02*W: found=(x,e,n); break
+                    for _ in range(n-1): next(it,None)
+            runs[y]=found
+        out[sn]=runs
+    return out
+def read(co,cx,jaw,W,name,pr=print):
+    o=runs_of(co,cx,jaw,W); R=allruns(co,cx,jaw,W); m=measure(co,cx,jaw,W,name,pr=lambda *a:None); res={}
+    for sn in ('left','right'):
+        tip,r,end=o[sn]; runs=R[sn]; y0=tip-int(round(0.03*W)); y1=jaw
+        bow=None; bowy=None
+        if runs.get(y0) and runs.get(y1):
+            d0=abs(runs[y0][0]-cx); d1=abs(runs[y1][0]-cx); bow=0.0
+            for y in range(y1,y0+1):
+                if not runs.get(y): continue
+                v=d1+(d0-d1)*(y-y1)/max(1,y0-y1)-abs(runs[y][0]-cx)
+                if v>bow: bow=v; bowy=y
+        st=0
+        for y in range(tip-int(round(0.20*W)),y0):
+            if runs.get(y) and runs.get(y+1): st=max(st,abs(abs(runs[y][1]-cx)-abs(runs[y+1][1]-cx)))
+        res[sn]=dict(tip=tip,E=r[:5],under=end,B=bow,I=m[sn]['inner'],step=st,lean=m[sn]['lean'],b3=m[sn]['b'][0]*W,dy=m[sn]['dy'],L7=m[sn].get('bow',0)*W,mid=m[sn]['dx'])
+        pr(f"   {name} {sn}: W {W}, chin row {jaw}, tip row {tip} ({(tip-jaw)/W:.3f} W under); E run px on rows 0..4 over the tip row: {' '.join(map(str,r[:5]))}; rows under it: {' '.join(map(str,end)) or 'none'}; B whole-edge bow {'none' if bow is None else f'{bow:.1f} px (row {bowy})'}; L7 bow {res[sn]['L7']:.1f} px; I inner lean {m[sn]['inner']:.1f} deg, inner step most {st} px; outer lean {m[sn]['lean']:.1f} deg; breadth at 0.03 W {res[sn]['b3']:.0f} px = {m[sn]['b'][0]:.3f} W; the end's middle {m[sn]['dx']:.3f} W")
+    return res
+def copycell():
+    cut=Image.open('/dev/shm/sal2w/copy_v1.png').convert('RGB').crop((1193,516,1525,818)).resize((440,400),Image.LANCZOS)
+    a=np.asarray(cut).astype(float); sk,co=skin_cream(a); return co
+def draw(pre,t):
+    a=np.asarray(Image.open(f'{pre}/{t}.still.png').convert('RGB')).astype(float); sk,co=skin_cream(a); cx,jaw,W=frame(sk)
+    box=np.zeros_like(co); box[max(0,jaw-int(0.81*W)):jaw+int(0.60*W)+1, max(0,cx-int(0.76*W)):cx+int(0.79*W)+1]=True; co&=box
+    lab,n=nd.label(co); keep=np.unique(lab[:jaw+1]); keep=keep[keep>0]; return np.isin(lab,keep),cx,jaw,W
+if __name__=='__main__':
+    read(copycell(),216,230,284,"the copy at the cell's scale")
+    for name,pre in [('today',T+'f7_g')]+[(a.split('=')[0],a.split('=')[1]) for a in sys.argv[1:]]:
+        for t in ('rough','film'):
+            co,cx,jaw,W=draw(f'{pre}_{t}',t); read(co,cx,jaw,W,f"{name} {t} by colour")
+            wg=np.asarray(Image.open(f'{pre}_{t}/{t}.wing.png').convert('L'))>127; read(wg,352,562,256,f"{name} {t} by the wing kind map (head mask's frame)")

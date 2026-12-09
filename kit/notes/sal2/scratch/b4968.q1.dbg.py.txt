@@ -1,0 +1,17 @@
+import sys, json, numpy as np
+sys.path.insert(0,'/tmp/k/thirteen/q1')
+from PIL import Image, ImageDraw
+from rast import load, proj, raster
+name,t,x0,y0,x1,y1,Z=sys.argv[1],sys.argv[2],*map(int,sys.argv[3:8])
+P,I,W=load(f'/tmp/k/thirteen/face/f7_g_{t}/{t}.geom.json'); Pn,_,_=load(f'/tmp/k/thirteen/q1/{name}.{t}.geom.json')
+kd=np.asarray(Image.open(f'/tmp/k/thirteen/face/f7_g_{t}/{t}.wing.png').convert('L'))>127; kn=np.asarray(Image.open(f'/tmp/k/thirteen/q1/{name}.{t}.wing.png').convert('L'))>127
+k0=raster(P,I,W,t); st=np.asarray(Image.open(f'/tmp/k/thirteen/face/f7_g_{t}/{t}.still.png').convert('RGB')).astype(float)
+im=st*0.5; im[kn&kd]=[235,225,200]; im[kn&~kd]=[150,230,150]; im[kd&~kn]=[240,90,90]; im[(k0&~kd)]=im[(k0&~kd)]*0.5+np.array([40,40,160])
+im=Image.fromarray(im.astype(np.uint8)).crop((x0,y0,x1,y1)).resize(((x1-x0)*Z,(y1-y0)*Z),Image.NEAREST); d=ImageDraw.Draw(im)
+T=I[W[I].all(1)]
+for PP,col in ((P,(90,90,90)),(Pn,(0,110,200))):
+    u,v,_=proj(PP,t)
+    for a,b,c in T:
+        if min(u[[a,b,c]])>x1 or max(u[[a,b,c]])<x0 or min(v[[a,b,c]])>y1 or max(v[[a,b,c]])<y0: continue
+        pts=[((u[k]-x0)*Z,(v[k]-y0)*Z) for k in (a,b,c,a)]; d.line(pts,fill=col,width=1)
+im.save(f'/tmp/k/thirteen/q1/dbg_{name}_{t}.png'); print(im.size)

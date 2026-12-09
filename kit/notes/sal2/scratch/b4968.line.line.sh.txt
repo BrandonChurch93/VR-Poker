@@ -1,0 +1,9 @@
+#!/bin/bash
+# line.sh: B4968 (1): O5 at the close eye, both tiers, and today's form by the same script (O5's lean left out) with the print's shots; 10 s between two browser reads
+cd /home/user/workspace/vr
+D=/tmp/k/thirteen/line; rm -f $D/line.done
+for t in rough film; do
+  PRE=1 OUTGEOM=1 FORM="$(cat /tmp/k/thirteen/face/O5.json)" SEAT="" timeout 900 node $D/part37.mjs $D/o5_$t $t > $D/o5_$t.log 2>&1
+  echo "EXIT $? $(TZ=America/Boise date '+%-I:%M:%S %p')" >> $D/o5_$t.log; sleep 10
+done
+echo "DONE $(TZ=America/Boise date '+%-I:%M:%S %p')" > $D/line.done

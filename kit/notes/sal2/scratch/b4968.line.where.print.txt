@@ -1,0 +1,4 @@
+rough left: line px 15; from the outline's outer end on the row: {'2..10 px': 15}; rows of those within 10 px: 552..589; still 768 x 768 px
+rough right: line px 1; from the outline's outer end on the row: {'11..40 px': 1}; rows of those within 10 px: -..-; still 768 x 768 px
+film left: line px 5; from the outline's outer end on the row: {'over 40 px': 5}; rows of those within 10 px: -..-; still 768 x 768 px
+film right: line px 4; from the outline's outer end on the row: {'over 40 px': 4}; rows of those within 10 px: -..-; still 768 x 768 px

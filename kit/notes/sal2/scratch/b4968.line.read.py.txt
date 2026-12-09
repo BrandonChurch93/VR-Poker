@@ -1,0 +1,84 @@
+# SCRATCH B4968 (1): ONE print, no mend: what draws the dark line inside the left wing of O5 (the upright form).
+# The line's px: px of the wing's kind map, 2 px or more inside the wing's closed outline, that are not cream by the copy's
+# rule (leaf/crease.py's px). For each: which mesh and slot shows (id shot), front or back face, the paint with no light, the
+# shading normal and the face's own normal (view space) against the wing's px 4 px to its right, and the triangle that shows
+# there: the last corner's number (vid shot) and the place in the mesh's own file (posH, posL), looked up in the draw's own
+# geom.json. Then the triangles so found: their corners (the file's or added by the cut), their sides, their facing against
+# the triangles they share a side with (by place), and their px in the whole still with each light alone.
+#   python3 read.py <dir under line/> <tier> [nF]
+import json, sys, re, numpy as np
+from PIL import Image
+from scipy import ndimage as nd
+from collections import Counter, defaultdict
+D='/tmp/k/thirteen/line/'; pre=sys.argv[1]; t=sys.argv[2]
+d=f'{D}{pre}/{t}.'
+def im(n): return np.asarray(Image.open(d+n+'.png').convert('RGB')).astype(float)
+def lum(a): return 0.299*a[...,0]+0.587*a[...,1]+0.114*a[...,2]
+hx=lambda c:'#%02x%02x%02x'%tuple(int(round(v)) for v in c)
+log=open(f'{D}{pre}.log').read()
+m=re.search(r'shirt file box min ([-\d.,]+) max ([-\d.,]+); points (\d+)',log); lo=np.array([float(x) for x in m.group(1).split(',')]); hi=np.array([float(x) for x in m.group(2).split(',')])
+m2=re.search(r'(\d+) points added \((\d+) in the mesh',log); added=int(m2.group(1)); nAll=int(m2.group(2)); nF=nAll-added
+J=json.load(open(d+'table.json')); tab={tuple(r['rgb']):r for r in J['table']}; lights=J['lights']
+G=json.load(open(d+'geom.json')); P=np.array(G['arrs']['position']['data']).reshape(-1,3); N=np.array(G['arrs']['normal']['data']).reshape(-1,3); C=np.array(G['arrs']['color']['data']).reshape(-1,3); I=np.array(G['index']).reshape(-1,3); wingset=set(G['wing'])
+st=im('still'); R,Gc,B=st[...,0],st[...,1],st[...,2]; Rz=np.maximum(R,1); L=lum(st)
+wg=im('wing')[...,0]>127; co=(R>=175)&(Gc/Rz>=0.59)&(B/Rz>=0.44)&(B/Rz<=0.90)&(Gc>=B-2)
+fill=nd.binary_fill_holes(nd.binary_closing(wg,np.ones((13,13)))); inner=nd.binary_erosion(fill,np.ones((3,3)),iterations=2)
+med=np.median(L[wg&co]); line=inner&~co&wg
+ID=im('id'); FA=im('facing'); PA=im('paint'); NR=im('nrm'); NF=im('nrmflat'); VI=im('vid'); PH=im('posH'); PL=im('posL')
+mid=int(np.nonzero(wg.any(0))[0].mean())
+vid=(VI[...,0]+256*VI[...,1]+65536*VI[...,2]).astype(int)
+pos=lo+((PH*256+PL)/65535.0)*(hi-lo)
+bylast=defaultdict(list)
+for k,(a,b,c) in enumerate(I): bylast[c].append(k)
+def dist_tri(p,k):
+    a,b,c=P[I[k]]; n=np.cross(b-a,c-a); nn=np.linalg.norm(n)
+    if nn<1e-14: return 9
+    n/=nn; h=abs(np.dot(p-a,n)); q=p-np.dot(p-a,n)*n
+    # barycentric
+    v0,v1,v2=b-a,c-a,q-a; d00,d01,d11,d20,d21=v0@v0,v0@v1,v1@v1,v2@v0,v2@v1; den=d00*d11-d01*d01; v=(d11*d20-d01*d21)/den; w=(d00*d21-d01*d20)/den; u=1-v-w
+    out=max(0,-u,-v,-w); return h+out*np.sqrt(max(d00,d11))
+def tri_at(y,x):
+    c=bylast.get(vid[y,x],[]);
+    if not c: return -1,9
+    ds=[dist_tri(pos[y,x],k) for k in c]; j=int(np.argmin(ds)); return c[j],ds[j]
+def ang(a,b): return float(np.degrees(np.arccos(np.clip(np.dot(a,b)/(np.linalg.norm(a)*np.linalg.norm(b)+1e-30),-1,1))))
+dec=lambda c:(c/255.0)*2-1
+ys,xs=np.nonzero(line)
+print(f"== {pre} {t}: the wing's middle Lum {med:.0f}; line px (wing px, 2 px or more inside the closed outline, not cream): {len(ys)}; left of the wings' middle column (x {mid}) {int((xs<mid).sum())}, right {int((xs>=mid).sum())}; the file's points {nF}, added by the cut {added}")
+tris=Counter()
+for y,x in sorted(zip(ys,xs)):
+    k,dk=tri_at(y,x); tris[k]+=1
+    r=tab.get(tuple(int(v) for v in ID[y,x])); x2=x+4 if x<mid else x-4
+    print(f"   px ({x},{y}): still {hx(st[y,x])} Lum {L[y,x]/med:.2f} of the wing's; part {r['name'].split(' < ')[0] if r else '?'} slot {r['slot'] if r else '?'}; {'front' if FA[y,x,1]>FA[y,x,0] else 'BACK'} face; paint {hx(PA[y,x])} (beside it {hx(PA[y,x2])}); shading normal {ang(dec(NR[y,x]),dec(NR[y,x2])):.0f} deg from the px 4 px toward the middle, the face's own normal {ang(dec(NF[y,x]),dec(NF[y,x2])):.0f} deg; triangle {k} (off its plane {dk*1000:.3f} mm), last corner {vid[y,x]}")
+def fn(k): a,b,c=P[I[k]]; n=np.cross(b-a,c-a); return n/(np.linalg.norm(n)+1e-30)
+key=lambda p:tuple(np.round(p/2e-5).astype(int))
+edges=defaultdict(list)
+for k,(a,b,c) in enumerate(I):
+    for u,v in ((a,b),(b,c),(c,a)):
+        ku,kv=key(P[u]),key(P[v])
+        if ku!=kv: edges[tuple(sorted((ku,kv)))].append(k)
+# every px of the still by triangle (the wing's px alone), for the found triangles
+allk=np.full(wg.shape,-1); yy,xx=np.nonzero(wg)
+found=[k for k in tris if k>=0]
+cand=set(found)
+for y,x in zip(yy,xx):
+    c=[k for k in bylast.get(vid[y,x],[]) if k in cand]
+    if c:
+        ds=[dist_tri(pos[y,x],k) for k in c]; j=int(np.argmin(ds))
+        if ds[j]<5e-5: allk[y,x]=c[j]
+LT={n:lum(im(n)) for n in ['all.noshadow','none']+[f'light{i}' for i,l in enumerate(lights) if l['intensity']>0 and l['visible']]}
+print(f"   triangles under the line px: {len(found)}")
+for k in sorted(found,key=lambda k:-tris[k]):
+    a,b,c=I[k]; pa,pb,pc=P[a],P[b],P[c]; e=[np.linalg.norm(pb-pa),np.linalg.norm(pc-pb),np.linalg.norm(pa-pc)]; area=0.5*np.linalg.norm(np.cross(pb-pa,pc-pa)); hgt=2*area/max(e)
+    n=fn(k); nb=[]
+    for u,v in ((a,b),(b,c),(c,a)):
+        ku,kv=key(P[u]),key(P[v]); ks=[q for q in edges.get(tuple(sorted((ku,kv))),[]) if q!=k]
+        nb.append((np.linalg.norm(P[u]-P[v])*1000, [f"{q} at {ang(n,fn(q)):.0f} deg" for q in ks]))
+    m=allk==k; npx=int(m.sum())
+    print(f"   triangle {k}: {tris[k]} line px, {npx} px in the still (Lum {L[m].mean()/med if npx else 0:.2f} of the wing's, rows y {np.nonzero(m.any(1))[0].min() if npx else '-'}..{np.nonzero(m.any(1))[0].max() if npx else '-'}); corners {a},{b},{c}: {' '.join(('added' if i>=nF else 'file')+('/wing' if i in wingset else '/not wing') for i in (a,b,c))}; sides {e[0]*1000:.2f}, {e[1]*1000:.2f}, {e[2]*1000:.2f} mm, its least height {hgt*1000:.3f} mm; its facing against its corners' normals {ang(n,N[a]):.0f}, {ang(n,N[b]):.0f}, {ang(n,N[c]):.0f} deg; corners at x,y,z {np.round(pa,4).tolist()} {np.round(pb,4).tolist()} {np.round(pc,4).tolist()}")
+    for (ln,ks) in nb: print(f"      side {ln:.2f} mm: {'; '.join(ks) if ks else 'NO triangle on its other side (a free side)'}")
+    if npx:
+        nbm=nd.binary_dilation(m,np.ones((1,9)))&wg&~np.isin(allk,found)
+        print("      with one light alone, Lum of its px / of the wing's px beside it on the row: "+'; '.join(f"{n} {LT[n][m].mean():.0f} / {LT[n][nbm].mean():.0f}" for n in LT))
+# the mirror place on the other wing: the same rows, mirrored about the wings' middle column: the facings there
+print(f"   lights: "+'; '.join(f"light{i} {l['name'].split(' < ')[0]} {l['intensity']}" for i,l in enumerate(lights)))

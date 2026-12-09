@@ -1,0 +1,23 @@
+# SCRATCH B4968 (2), design by computation: the close eye as a 3 x 4 map from the mesh's own file frame to the still's px,
+# fitted on the print draws' place shots (posH, posL) over the wing's px; the misfit told.
+import json, re, sys, numpy as np
+from PIL import Image
+D='/tmp/k/thirteen/line/'
+def fit(pre,t):
+    d=f'{D}{pre}/{t}.'; im=lambda n:np.asarray(Image.open(d+n+'.png').convert('RGB')).astype(float)
+    log=open(f'{D}{pre}.log').read(); m=re.search(r'shirt file box min ([-\d.,]+) max ([-\d.,]+)',log); lo=np.array([float(x) for x in m.group(1).split(',')]); hi=np.array([float(x) for x in m.group(2).split(',')])
+    pos=lo+((im('posH')*256+im('posL'))/65535.0)*(hi-lo); wg=im('wing')[...,0]>127
+    from scipy import ndimage as nd
+    inner=nd.binary_erosion(wg,np.ones((3,3)))
+    ys,xs=np.nonzero(inner); X=pos[ys,xs]; n=len(X)
+    A=np.zeros((2*n,12)); Xh=np.c_[X,np.ones(n)]; u=xs+0.5; v=ys+0.5
+    A[0::2,0:4]=Xh; A[0::2,8:12]=-u[:,None]*Xh; A[1::2,4:8]=Xh; A[1::2,8:12]=-v[:,None]*Xh
+    # normalise for conditioning
+    _,_,Vt=np.linalg.svd(A,full_matrices=False); M=Vt[-1].reshape(3,4)
+    p=Xh@M.T; pu=p[:,0]/p[:,2]; pv=p[:,1]/p[:,2]; r=np.hypot(pu-u,pv-v)
+    print(f"{pre} {t}: {n} wing px; misfit px: mean {r.mean():.3f}, 95th {np.percentile(r,95):.3f}, most {r.max():.3f}")
+    return M
+if __name__=='__main__':
+    out={}
+    for t in ('rough','film'): out[t]=fit('o5_'+t,t).tolist()
+    json.dump(out,open('/tmp/k/thirteen/q1/cam.json','w'))

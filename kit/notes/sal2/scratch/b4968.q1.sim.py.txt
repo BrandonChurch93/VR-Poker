@@ -1,0 +1,124 @@
+# SCRATCH B4968 (2): the ONE form Q1 designed by computation before its one draw.
+# THE FORM (each wing point after today's lift and cut; x, y, z the point's own in the mesh's file frame; the right wing by the
+# left's rule mirrored in x): the point's place in the close eye's picture is (u, v) (the left-hand mirror of the point through
+# the fitted eye, q1/cam.json). On the picture row v today's left wing has its outer end at column XO(v) and the inner end of
+# that run at XI(v) (from today's own wing triangles drawn offline; XO smoothed over 9 rows, XI over 5).
+#   outer end: goes out by o(v) = max(0, T(v) - (CX - XO(v))) px for v >= V0, T(v) = A - S0 (v - V0) + C/2 (v - V0)^2
+#              (one arc from the row V0 down to the tip; under the last row of today's wing the last row's o holds)
+#   inner end: goes out by i(v) = 0 over the row VI0; from VI0 to VI1 straight up to I1; under VI1 by KI px a row more
+#   between:   m = i + s (o - i), s = (XI(v) - u) / (XI(v) - XO(v)) held in 0..1
+# The move is level (x alone): dx = m / (du/dx at the point). Then the keep rule (as O5's): a wing place that lies on a wing
+# triangle's edge it is no end of (within 20 um) takes that edge's move at its place on it, round after round.
+# Out: q1/<name>.<tier>.table.json (dx per point), q1/<name>.<tier>.geom.json (today's geom with the moved places) and the prints.
+import json, sys, numpy as np
+sys.path.insert(0,'/tmp/k/thirteen/q1'); sys.path.insert(0,'/tmp/k/thirteen/leaf'); sys.path.insert(0,'/tmp/k/thirteen/line')
+from PIL import Image
+from rast import load, proj, raster, CAM
+CX=352
+def runs_left(k):
+    XO={}; XI={}
+    for y in range(k.shape[0]):
+        xs=np.nonzero(k[y,:CX])[0]
+        if not len(xs): continue
+        o=xs.min(); e=o
+        while e+1<CX and k[y,e+1]: e+=1
+        XO[y]=o; XI[y]=e+1
+    return XO,XI
+def smooth(d,win):
+    ys=sorted(d); a=np.array([d[y] for y in ys],float); out={}
+    for j,y in enumerate(ys):
+        lo=max(0,j-win//2); hi=min(len(ys),j+win//2+1); out[y]=a[lo:hi].mean()
+    return out
+def field(par,XO,XI):
+    ys=np.array(sorted(XO)); xo=np.array([XO[y] for y in ys]); xi=np.array([XI[y] for y in ys]); ylast=ys.max()
+    def at(v):
+        vv=np.clip(v,ys.min(),ylast); o_u=np.interp(vv,ys,xo); i_u=np.interp(vv,ys,xi)
+        T=par['A']-par['S0']*(vv-par['V0'])+par['C']/2*(vv-par['V0'])**2
+        o=np.where(vv>=par['V0'],np.maximum(0,T-(CX-o_u)),0.0)
+        i=np.where(vv<=par['VI0'],0.0,np.where(vv<=par['VI1'],par['I1']*(vv-par['VI0'])/(par['VI1']-par['VI0']),par['I1']+par['KI']*(vv-par['VI1'])))
+        i=np.minimum(i,o)
+        return o,i,o_u,i_u
+    return at
+def build(par,t,name):
+    gp=f'/tmp/k/thirteen/face/f7_g_{t}/{t}.geom.json'; P,I,W=load(gp); M=np.array(CAM[t])
+    k0=raster(P,I,W,t); XO,XI=runs_left(k0); XOs=smooth(XO,9); XIs=smooth(XI,5)
+    at=field(par,XOs,XIs)
+    wi=np.nonzero(W)[0]; Pl=P[wi].copy(); sg=np.where(Pl[:,0]<0,-1.0,1.0); Pl[:,0]=-np.abs(Pl[:,0])
+    u,v,_=proj(Pl,t); u2,_,_=proj(Pl+np.array([1e-3,0,0]),t); dudx=(u2-u)/1e-3
+    o,i,o_u,i_u=at(v); s=np.clip((i_u-u)/np.maximum(1.0,i_u-o_u),0,1); m=(i+s*(o-i))/dudx     # metres, outward
+    # no move behind the front leaf: points far back of the close eye's front (the collar round the neck) keep the rule, they lie over V0
+    # the keep rule
+    key=lambda p:(int(round(p[0]*1e5)),int(round(p[1]*1e5)),int(round(p[2]*1e5)))
+    canon={}; cof=np.zeros(len(wi),int)
+    for j,idx in enumerate(wi):
+        kk=key(P[idx]); cof[j]=canon.setdefault(kk,j)
+    pts=sorted(set(cof)); mm={j:m[j] for j in pts}
+    loc={idx:j for j,idx in enumerate(wi)}
+    E=set()
+    for a,b,c in I[W[I].all(1)]:
+        for p,q in ((a,b),(b,c),(c,a)):
+            p2,q2=cof[loc[p]],cof[loc[q]]
+            if p2!=q2: E.add((min(p2,q2),max(p2,q2)))
+    E=np.array(sorted(E)); A=P[wi[E[:,0]]]; B=P[wi[E[:,1]]]; lo=np.minimum(A,B)-2e-5; hi=np.maximum(A,B)+2e-5; d=B-A; L2=(d*d).sum(1)
+    on=[]
+    for j in pts:
+        p=P[wi[j]]; c=np.nonzero((p>=lo).all(1)&(p<=hi).all(1)&(E[:,0]!=j)&(E[:,1]!=j)&(L2>1e-14))[0]
+        if not len(c): continue
+        tt=((p-A[c])*d[c]).sum(1)/L2[c]; dd=np.linalg.norm(p-A[c]-d[c]*tt[:,None],axis=1); ok=(tt>1e-3)&(tt<1-1e-3)&(dd<2e-5)
+        if ok.any():
+            b=np.argmin(np.where(ok,dd,9)); on.append((j,E[c[b],0],E[c[b],1],tt[b]))
+    m0=dict(mm); rounds=0; chg=1
+    while rounds<200 and chg>1e-7:
+        chg=0; rounds+=1
+        for j,a,b,tt in on:
+            want=mm[a]*(1-tt)+mm[b]*tt; chg=max(chg,abs(want-mm[j])); mm[j]=want
+    off=max([abs(mm[j]-m0[j]) for j,_,_,_ in on] or [0])
+    mv=np.array([mm[cof[j]] for j in range(len(wi))])
+    Pn=P.copy(); Pn[wi,0]+=sg*mv
+    print(f"{name} {t}: {len(wi)} wing points, {len(pts)} places, {len(E)} edges; {len(on)} places on an edge they are no end of; {rounds} rounds; such a place's move differs from the rule's own by {off*1000:.2f} mm at most; {int((mv>1e-9).sum())} points moved, the most {mv.max()*1000:.1f} mm, the highest moved point at y {P[wi][mv>1e-9][:,1].max():.4f}; the least move {mv.min()*1000:.2f} mm")
+    return P,I,W,Pn,wi,sg*mv,k0
+def measures(P,I,W,Pn,t,name,k0):
+    from leaf import measure
+    import lower2
+    d=f'/tmp/k/thirteen/face/f7_g_{t}/{t}.'; kd=np.asarray(Image.open(d+'wing.png').convert('L'))>127
+    hid=k0&~kd; kn=raster(Pn,I,W,t)&~hid
+    res={}
+    res['kind']=lower2.read(kn,352,562,256,f"{name} {t} offline wing map (head mask's frame)")
+    fr=(352,548,256) if t=='rough' else (353,517,261)
+    res['col']=lower2.read(kn,*fr,f"{name} {t} offline wing map (by-colour frame)")
+    lower2.read(kd,*fr,f"today {t} the draw's wing map (by-colour frame)")
+    return kn,res
+def rimgap(P,Pn,I,W,name,t):
+    # at heights y: the triangle that holds the wing's outermost point today (the rim), and whether after the move another
+    # wing triangle reaches further out than the rim's triangles do
+    T=I[W[I].all(1)]
+    for side,sg in (('left',-1),('right',1)):
+        out=[]; worst=-9
+        for y in np.arange(0.945,1.075,0.005):
+            best=None; rows=[]
+            for k,(a,b,c) in enumerate(T):
+                for PP,store in ((P,0),(Pn,1)):
+                    Tr=PP[[a,b,c]]
+                    if Tr[:,1].min()>y or Tr[:,1].max()<y or Tr[:,2].min()<0.19: continue
+                    xs=[]
+                    for u,v in ((0,1),(1,2),(2,0)):
+                        y0,y1=Tr[u,1],Tr[v,1]
+                        if (y0-y)*(y1-y)<=0 and y0!=y1: xs.append((Tr[u,0]+(y-y0)/(y1-y0)*(Tr[v,0]-Tr[u,0]))*sg)
+                    if xs: rows.append((k,store,max(xs)))
+            t0=[(x,k) for k,s,x in rows if s==0]
+            if not t0: continue
+            xmax=max(t0)[0]; rim={k for x,k in t0 if x>xmax-0.0005}
+            n_r=max([x for k,s,x in rows if s==1 and k in rim] or [np.nan]); n_o=max([x for k,s,x in rows if s==1 and k not in rim] or [np.nan])
+            o_o=max([x for k,s,x in rows if s==0 and k not in rim] or [np.nan])
+            worst=max(worst,(n_o-n_r)*1000); out.append(f"{y:.3f}: {(xmax-o_o)*1000:.1f}>{(n_r-n_o)*1000:.1f}")
+        print(f"   {name} {t} {side}: the outermost triangles' lead over the rest of the wing, mm, today > the form, by height: "+'; '.join(out)+f"; the rest past them by {worst:.2f} mm at most (0 or less = never past)")
+if __name__=='__main__':
+    par=json.load(open(sys.argv[1])); name=sys.argv[2]
+    for t in ('rough','film'):
+        P,I,W,Pn,wi,dx,k0=build(par,t,name)
+        kn,res=measures(P,I,W,Pn,t,name,k0)
+        Image.fromarray((kn*255).astype(np.uint8)).save(f'/tmp/k/thirteen/q1/{name}.{t}.wing.png')
+        if len(sys.argv)>3:
+            rimgap(P,Pn,I,W,name,t)
+            json.dump({'n':len(P),'wing':[int(x) for x in wi],'dx':[float(x) for x in dx],'par':par},open(f'/tmp/k/thirteen/q1/{name}.{t}.table.json','w'))
+            G=json.load(open(f'/tmp/k/thirteen/face/f7_g_{t}/{t}.geom.json')); G['arrs']['position']['data']=[float(x) for x in Pn.reshape(-1)]; json.dump(G,open(f'/tmp/k/thirteen/q1/{name}.{t}.geom.json','w'))

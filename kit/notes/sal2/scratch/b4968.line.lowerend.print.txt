@@ -1,0 +1,26 @@
+the copy, its own scale: chin row y 186, centre column x 160
+   the copy, its own scale left: W 193 px, tip row y 221; run px on the rows 0..12 px over the tip row: 7 10 11 12 13 13 14 15 17 18 18 19 19; rows under the tip row (runs shorter than 0.02 W): none
+   the copy, its own scale right: W 193 px, tip row y 222; run px on the rows 0..12 px over the tip row: 4 7 8 10 11 12 12 13 15 16 16 16 18; rows under the tip row (runs shorter than 0.02 W): none
+the copy at the cell's scale (440 x 400): chin row y 250, centre column x 211
+   the copy at the cell's scale (440 x 400) left: W 258 px, tip row y 293; run px on the rows 0..12 px over the tip row: 9 12 14 15 17 17 18 18 19 20 21 22 23; rows under the tip row (runs shorter than 0.02 W): none
+   the copy at the cell's scale (440 x 400) right: W 258 px, tip row y 294; run px on the rows 0..12 px over the tip row: 6 9 11 12 14 14 16 17 18 18 20 20 21; rows under the tip row (runs shorter than 0.02 W): 2
+today rough: chin row y 548, centre column x 352
+   today rough by colour left: W 256 px, tip row y 629; run px on the rows 0..12 px over the tip row: 8 9 10 11 12 12 14 15 15 17 17 17 19; rows under the tip row (runs shorter than 0.02 W): 5 4 2
+   today rough by colour right: W 256 px, tip row y 628; run px on the rows 0..12 px over the tip row: 8 8 10 10 12 12 13 14 15 15 17 17 18; rows under the tip row (runs shorter than 0.02 W): 5 4 2
+   today rough by the wing kind map left: W 256 px, tip row y 632; run px on the rows 0..12 px over the tip row: 6 6 8 8 10 11 12 12 13 15 15 16 18; rows under the tip row (runs shorter than 0.02 W): 4 2 1
+   today rough by the wing kind map right: W 256 px, tip row y 631; run px on the rows 0..12 px over the tip row: 6 6 8 9 10 10 12 12 14 15 15 17 18; rows under the tip row (runs shorter than 0.02 W): 4 2 1
+today film: chin row y 517, centre column x 353
+   today film by colour left: W 261 px, tip row y 629; run px on the rows 0..12 px over the tip row: 7 9 10 11 12 13 13 14 15 15 17 17 18; rows under the tip row (runs shorter than 0.02 W): 5 5 3 1
+   today film by colour right: W 261 px, tip row y 629; run px on the rows 0..12 px over the tip row: 6 7 8 10 11 12 13 13 14 15 15 17 17; rows under the tip row (runs shorter than 0.02 W): 5 3 1 1
+   today film by the wing kind map left: W 261 px, tip row y 631; run px on the rows 0..12 px over the tip row: 6 6 8 9 10 11 12 13 14 15 16 16 18; rows under the tip row (runs shorter than 0.02 W): 4 3 1
+   today film by the wing kind map right: W 261 px, tip row y 630; run px on the rows 0..12 px over the tip row: 6 7 8 10 10 11 12 13 15 15 16 17 18; rows under the tip row (runs shorter than 0.02 W): 4 3 1
+O5 rough: chin row y 548, centre column x 352
+   O5 rough by colour left: W 256 px, tip row y 630; run px on the rows 0..12 px over the tip row: 7 8 9 13 11 14 16 17 18 19 20 20 21; rows under the tip row (runs shorter than 0.02 W): 5 3
+   O5 rough by colour right: W 256 px, tip row y 629; run px on the rows 0..12 px over the tip row: 7 8 9 12 14 14 15 17 18 19 20 21 21; rows under the tip row (runs shorter than 0.02 W): 5 3 1
+   O5 rough by the wing kind map left: W 256 px, tip row y 632; run px on the rows 0..12 px over the tip row: 7 9 10 11 12 13 15 16 17 18 19 20 22; rows under the tip row (runs shorter than 0.02 W): 5 3 1
+   O5 rough by the wing kind map right: W 256 px, tip row y 631; run px on the rows 0..12 px over the tip row: 7 9 10 11 12 13 15 16 17 18 19 20 21; rows under the tip row (runs shorter than 0.02 W): 5 3 1
+O5 film: chin row y 517, centre column x 353
+   O5 film by colour left: W 261 px, tip row y 631; run px on the rows 0..12 px over the tip row: 6 7 9 11 12 13 14 16 17 18 19 20 20; rows under the tip row (runs shorter than 0.02 W): 4 2
+   O5 film by colour right: W 261 px, tip row y 630; run px on the rows 0..12 px over the tip row: 6 7 9 11 11 13 14 16 17 18 19 19 20; rows under the tip row (runs shorter than 0.02 W): 3 2
+   O5 film by the wing kind map left: W 261 px, tip row y 631; run px on the rows 0..12 px over the tip row: 7 9 10 12 13 13 15 16 17 18 19 20 21; rows under the tip row (runs shorter than 0.02 W): 5 4 2
+   O5 film by the wing kind map right: W 261 px, tip row y 630; run px on the rows 0..12 px over the tip row: 7 9 10 12 13 14 16 17 18 19 20 21 22; rows under the tip row (runs shorter than 0.02 W): 5 4 2

@@ -1,0 +1,21 @@
+# SCRATCH B4968 (2), bar "no px differing more than 8 px away from the collar": px of a draw's still that differ from today's
+# still (any channel, by more than TH of 255) and lie more than 8 px (straight distance) from every px of the collar's wings
+# (today's wing kind map joined with the draw's). Also today's still against its own second draw (again.png), if there is one.
+import sys, numpy as np
+from PIL import Image
+from scipy import ndimage as nd
+def far(a_dir,b_dir,t,name):
+    A=np.asarray(Image.open(f'{a_dir}/{t}.still.png').convert('RGB')).astype(int); B=np.asarray(Image.open(f'{b_dir}/{t}.still.png').convert('RGB')).astype(int)
+    wa=np.asarray(Image.open(f'{a_dir}/{t}.wing.png').convert('L'))>127; wb=np.asarray(Image.open(f'{b_dir}/{t}.wing.png').convert('L'))>127
+    d=np.abs(A-B).max(-1); dist=nd.distance_transform_edt(~(wa|wb))
+    out=[]
+    for th in (0,2,8):
+        m=(d>th); f=m&(dist>8); out.append(f"over {th}: {int(m.sum())} px differ, {int(f.sum())} of them more than 8 px from the wings (the farthest {dist[m].max() if m.any() else 0:.0f} px, the greatest step there {int(d[f].max()) if f.any() else 0})")
+    print(f"   {name} {t}: "+'; '.join(out)); return int((( d>2)&(dist>8)).sum())
+if __name__=='__main__':
+    import os
+    for a in sys.argv[1:]:
+        name,b=a.split('=')
+        for t in ('rough','film'):
+            for eye,ta,tb in (('close','/tmp/k/thirteen/face/f7_g_'+t,b+'_g_'+t),('seat','/tmp/k/thirteen/face/f7_'+t+'_seat',b+'_'+t+'_seat')):
+                if os.path.exists(tb+f'/{t}.still.png') and os.path.exists(ta+f'/{t}.still.png'): far(ta,tb,t,f"{name} {eye}")

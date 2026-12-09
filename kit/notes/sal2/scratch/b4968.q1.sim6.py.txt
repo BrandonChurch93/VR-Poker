@@ -1,0 +1,160 @@
+# SCRATCH B4968 (2), B5013 (sim6 = sim5 with the joint rule in place of the border rule): the ONE form Q1 by computation before its draw.
+# THE FORM (a warp of the close eye's picture, done on the wing's points; q1/cam.json; 1 px is about 1 mm there).
+#   vm = the picture row of the point's mirror on the left wing (both wings take one law by height).
+#   outer law o(vm): 0 over the row V0-R0; a smooth bend (parabola) from V0-R0 to V0+R0; then K1 px a row down to VS; under VS the
+#       left wing's outer end today (9 rows' mean) is laid on a straight line that runs in by SG px a row; under VH o holds.
+#   inner law i(vm): 0 over VI0; KI1 px a row to VI1 (KI1 set so that i = o - CT on the row 632); KI2 px a row under VI1.
+#   share S(u, v) from the point's own wing in today's picture: 1 on the outer EO px of each row's run (EO0 px over the row VC; at most the share F0 of the
+#       run over the row VC and F1 of it under), 0 on the inner EI px, on the
+#       wing's px under the jaw and chin and on the wing's own border sides over the row VC; the smooth fill between.
+#   the point goes OUT, level, by i + S (o - i) px; a point seen under the row VF is set up onto that row.
+#   keep rule: a place on a wing side it is no end of takes that side's move at its place.
+#   joint rule (BR 0): a place of the wing's own border over the row VC that lies, in the close eye's picture, within JT px of a
+#       border side it is no end of (two sheets of the wing meeting edge to edge) takes that side's move at its place.
+#   (BR 1 = sim4's border rule instead: border sides over VC are share 0 and their places take no move.)
+import json, sys, os, pickle, numpy as np
+sys.path.insert(0,'/tmp/k/thirteen/q1'); sys.path.insert(0,'/tmp/k/thirteen/leaf'); sys.path.insert(0,'/tmp/k/thirteen/line')
+from PIL import Image
+from scipy import ndimage as nd
+from rast import load, proj, raster, CAM
+from sim4 import bil, solve_y, ramp, smooth, key3
+def share(mask,par,bm=None):
+    # mask: one wing's px with the outer side at small x. Returns S on the mask's px and the row tables (outer end, inner end)
+    m=nd.binary_closing(mask,np.ones((3,3)))|mask; m=nd.binary_fill_holes(m)
+    H,Wd=m.shape; fix=np.zeros(m.shape,bool); val=np.zeros(m.shape); XO=np.full(H,np.nan); XI=np.full(H,np.nan)
+    for y in range(H):
+        xs=np.nonzero(m[y])[0]
+        if not len(xs): continue
+        o=xs.min(); e=o
+        while e+1<Wd and m[y,e+1]: e+=1
+        w=e-o+1; XO[y]=o; XI[y]=e+1
+        eo=max(1,int(min((par.get('EO0',par['EO']) if y<par['VC'] else par['EO']),round((par.get('F0',0.25) if y<par['VC'] else par.get('F1',0.25))*w)))); ei=max(1,int(min(par['EI'],round(0.25*w))))
+        fix[y,e-ei+1:]|=m[y,e-ei+1:]; val[y,e-ei+1:]=0          # the inner end and whatever lies inside it
+        fix[y,o:o+eo]=True; val[y,o:o+eo]=1.0
+    # under the jaw and the chin: wing px with a px that is not wing within 2 px over them, over the row VC
+    up=np.zeros(m.shape,bool)
+    for k in range(1,int(par.get('UJ',2))+1): up[k:]|=~m[:-k]
+    bd=m&up; bd[int(par.get('VCJ',par['VC'])):]=False; bd&=~(fix&(val==1)); fix|=bd; val[bd]=0
+    if bm is not None:
+        b2=nd.binary_dilation(bm,np.array([[0,1,0],[1,1,1],[0,1,0]],bool))&m&~(fix&(val==1)); fix|=b2; val[b2]=0
+    S=np.where(fix,val,0.5); S[~m]=0
+    cnt=np.zeros(m.shape); 
+    for it in range(4000):
+        acc=np.zeros(m.shape); cnt[:]=0
+        for dy,dx in ((1,0),(-1,0),(0,1),(0,-1)):
+            sh=np.roll(S,(dy,dx),(0,1)); mk=np.roll(m,(dy,dx),(0,1)); acc+=np.where(mk,sh,0); cnt+=mk
+        new=np.where(fix|~m,S,acc/np.maximum(cnt,1)); 
+        if it%200==0 and np.abs(new-S).max()<1e-4: S=new; break
+        S=new
+    # outside the mask: the nearest mask px's value
+    idx=nd.distance_transform_edt(~m,return_distances=False,return_indices=True); S=S[idx[0],idx[1]]
+    return S,XO,XI
+
+CX=352; Q='/tmp/k/thirteen/q1'
+def base(t):
+    f=f'{Q}/cache.{t}.pkl'
+    if os.path.exists(f): return pickle.load(open(f,'rb'))
+    P,I,W=load(f'/tmp/k/thirteen/face/f7_g_{t}/{t}.geom.json'); k0=raster(P,I,W,t); wi=np.nonzero(W)[0]
+    canon={}; cof=np.zeros(len(wi),int)
+    for j,idx in enumerate(wi): cof[j]=canon.setdefault(key3(P[idx]),j)
+    pts=sorted(set(cof)); loc={idx:j for j,idx in enumerate(wi)}; E=set()
+    for a,b,c in I[W[I].all(1)]:
+        for p,q in ((a,b),(b,c),(c,a)):
+            p2,q2=cof[loc[p]],cof[loc[q]]
+            if p2!=q2: E.add((min(p2,q2),max(p2,q2)))
+    E=np.array(sorted(E)); A=P[wi[E[:,0]]]; B=P[wi[E[:,1]]]; lo=np.minimum(A,B)-2e-5; hi=np.maximum(A,B)+2e-5; d=B-A; L2=(d*d).sum(1); on=[]
+    for j in pts:
+        p=P[wi[j]]; c=np.nonzero((p>=lo).all(1)&(p<=hi).all(1)&(E[:,0]!=j)&(E[:,1]!=j)&(L2>1e-14))[0]
+        if not len(c): continue
+        tt=((p-A[c])*d[c]).sum(1)/L2[c]; dd=np.linalg.norm(p-A[c]-d[c]*tt[:,None],axis=1); ok=(tt>1e-3)&(tt<1-1e-3)&(dd<2e-5)
+        if ok.any():
+            b=np.argmin(np.where(ok,dd,9)); on.append((j,int(E[c[b],0]),int(E[c[b],1]),float(tt[b])))
+    D=dict(P=P,I=I,W=W,k0=k0,wi=wi,cof=cof,pts=pts,on=on); pickle.dump(D,open(f,'wb')); return D
+SC={}
+def shares(D,t,par):
+    k=(t,par['EO'],par['EI'],par['VC'],par.get('BR',0),par.get('F0',0.25),par.get('F1',0.25),par.get('EO0',par['EO']))
+    if k in SC: return SC[k]
+    P,k0=D['P'],D['k0']; left=k0.copy(); left[:,CX:]=False; right=k0.copy(); right[:,:CX]=False
+    u0,v0,_=proj(P,t); BS=json.load(open(f'{Q}/border.{t}.json'))['sides']; bm=np.zeros(k0.shape,bool); bpl=set()
+    for a,b in BS:
+        if min(v0[a],v0[b])>=par['VC']: continue
+        n=int(4*max(abs(u0[b]-u0[a]),abs(v0[b]-v0[a])))+2; ts=np.linspace(0,1,n); xs=(u0[a]+(u0[b]-u0[a])*ts).astype(int); ys=(v0[a]+(v0[b]-v0[a])*ts).astype(int)
+        ok=(ys<par['VC'])&(ys>=0)&(xs>=0)&(xs<768); bm[ys[ok],xs[ok]]=True
+        for q in (a,b):
+            if v0[q]<par['VC']: bpl.add(key3(P[q]))
+    bl=bm.copy(); bl[:,CX:]=False; br=bm.copy(); br[:,:CX]=False
+    if not par.get('BR',0): SL,XOl,_=share(left,par); SRf,XOr,_=share(right[:,::-1],par)
+    else: SL,XOl,_=share(left,par,bl); SRf,XOr,_=share(right[:,::-1],par,br[:,::-1])
+    SC[k]=(SL,SRf[:,::-1],XOl,XOr,bpl,int(bm.sum())); return SC[k]
+JC={}
+def joints(D,t,par):
+    k=(t,par['VC'],par.get('JT',0.5))
+    if k in JC: return JC[k]
+    P,wi,cof=D['P'],D['wi'],D['cof']; loc={idx:j for j,idx in enumerate(wi)}; u,v,_=proj(P,t)
+    BS=[(a,b) for a,b in json.load(open(f'{Q}/border.{t}.json'))['sides'] if min(v[a],v[b])<par['VC']]
+    have=set(j for j,_,_,_ in D['on']); out=[]; bp=sorted(set([a for a,b in BS]+[b for a,b in BS]))
+    A=np.array([[u[a],v[a]] for a,b in BS]); B=np.array([[u[b],v[b]] for a,b in BS]); d=B-A; L2=(d*d).sum(1)
+    for j in bp:
+        if v[j]>=par['VC'] or cof[loc[j]] in have: continue
+        p=np.array([u[j],v[j]]); tt=((p-A)*d).sum(1)/np.maximum(L2,1e-12); dd=np.linalg.norm(p-A-d*tt[:,None],axis=1)
+        ok=(tt>0.02)&(tt<0.98)&(dd<par.get('JT',0.5))&np.array([cof[loc[a]]!=cof[loc[j]] and cof[loc[b]]!=cof[loc[j]] for a,b in BS])&(L2>1.0)
+        if ok.any():
+            e=int(np.argmin(np.where(ok,dd,9))); out.append((int(cof[loc[j]]),int(cof[loc[BS[e][0]]]),int(cof[loc[BS[e][1]]]),float(tt[e])))
+    JC[k]=out; return out
+def laws(par,XOleft):
+    ys=np.nonzero(~np.isnan(XOleft))[0]; D=np.full(len(XOleft),np.nan); D[ys]=CX-smooth(XOleft[ys],9)
+    def Dt(v): return np.interp(v,ys,D[ys])
+    def o(v):
+        vv=np.minimum(v,par['VH']); lin=par['K1']*(ramp(np.minimum(vv,par['VS'])-par['V0'],par['R0']))
+        low=np.where(vv>par['VS'],(Dt(par['VS'])-par['SG']*(vv-par['VS']))-Dt(vv),0.0) if 'K2' not in par else par['K2']*np.maximum(vv-par['VS'],0); return lin+low
+    it=float(o(np.array([632.]))[0])-par['CT']; k1=(it-par['KI2']*(632-par['VI1']))/(par['VI1']-par['VI0'])
+    def i(v):
+        a=ramp(v-par['VI0']-par.get('VIS',0.0),3.0); b=ramp(v-par['VI1'],par.get('RI',2.0)); return np.minimum(k1*(a-b)+par['KI2']*b,o(v))
+    return o,i,k1
+def build(par,t,name,pr=print):
+    D=base(t); P,I,W,k0,wi,cof,pts,on=[D[k] for k in ('P','I','W','k0','wi','cof','pts','on')]
+    SL,SR,XOl,XOr,bpl,nbm=shares(D,t,par); o,i,k1=laws(par,XOl)
+    Pw=P[wi]; sg=np.where(Pw[:,0]<0,-1.0,1.0); Pm=Pw.copy(); Pm[:,0]=-np.abs(Pm[:,0])
+    u,v,_=proj(Pw,t); um,vm,_=proj(Pm,t); u2,_,_=proj(Pw+np.array([1e-3,0,0]),t); dudx=(u2-u)/1e-3
+    S=np.where(sg<0,bil(SL,u,v),bil(SR,u,v)); vi=np.clip(v.astype(int),0,767); dout=np.where(sg<0,u-XOl[vi],(767-XOr[vi]+1)-u)
+    isb=np.array([key3(p) in bpl for p in Pw])&~(dout<3)
+    if par.get('BR',0): S=np.where(isb,0.0,S)
+    else: isb[:]=False
+    on=list(on)+(joints(D,t,par) if not par.get('BR',0) else [])
+    ov=o(vm); iv=i(vm); m=iv+S*(ov-iv); dx=sg*m/np.abs(dudx)
+    Qq=Pw.copy(); Qq[:,0]+=dx; Qm=Qq.copy(); Qm[:,0]=-np.abs(Qm[:,0]); _,vq,_=proj(Qm,t); low=vq>par['VF']
+    dy=np.zeros(len(wi)); dy[low]=solve_y(Qm[low],t,par['VF'])-Qq[low,1]; mv=np.c_[dx,dy]
+    mm={j:mv[j].copy() for j in pts}; m0={j:mm[j].copy() for j in pts}; rounds=0; chg=1
+    while rounds<300 and chg>1e-7:
+        chg=0; rounds+=1
+        for j,a,b,tt in on:
+            want=mm[a]*(1-tt)+mm[b]*tt; chg=max(chg,float(np.abs(want-mm[j]).max())); mm[j]=want
+    off=max([float(np.linalg.norm(mm[j]-m0[j])) for j,_,_,_ in on] or [0])
+    mvf=np.array([mm[cof[j]] for j in range(len(wi))]); Pn=P.copy(); Pn[wi,0]+=mvf[:,0]; Pn[wi,1]+=mvf[:,1]
+    pr(f"{name} {t}: laws: o on the rows 470 / 478 / 490 / 517 / 548 / 568 / 581 / 606 / 624 / 632: {' / '.join(f'{x:.1f}' for x in o(np.array([470.,478,490,517,548,568,581,606,624,632])))} px; i on 556 / 568 / 581 / 606 / 624 / 632: {' / '.join(f'{x:.1f}' for x in i(np.array([556.,568,581,606,624,632])))} px (KI1 {k1:.3f} px a row)")
+    pr(f"{name} {t}: {len(wi)} wing points, {len(pts)} places; border rule {int(isb.sum())} points; keep rule and joint rule {len(on)} places (joints {len(on)-len(D['on'])}), {rounds} rounds, off the rule's own by {off*1000:.2f} mm at most; {int((np.abs(mvf).max(1)>1e-9).sum())} points moved, level {np.abs(mvf[:,0]).max()*1000:.1f} mm at most, up {mvf[:,1].max()*1000:.2f} mm at most (down {-(mvf[:,1].min())*1000:.2f}); {int((mvf[:,1]>1e-9).sum())} points set up; highest moved y {P[wi][np.abs(mvf).max(1)>1e-9][:,1].max():.4f}")
+    return D,Pn,mvf
+def checks(D,Pn,t,name,pr=print,full=True):
+    import lower2
+    P,I,W,k0=D['P'],D['I'],D['W'],D['k0']; T=I[W[I].all(1)]; ks=np.nonzero(W[I].all(1))[0]; u,v,_=proj(P,t); un,vn,_=proj(Pn,t)
+    def area(u,v): a,b,c=T[:,0],T[:,1],T[:,2]; return ((u[b]-u[a])*(v[c]-v[a])-(u[c]-u[a])*(v[b]-v[a]))/2
+    A0=area(u,v); A1=area(un,vn); fl=(A0*A1<0)&((np.abs(A0)>1)|(np.abs(A1)>1))&(np.abs(A0)>0.05)&(np.abs(A1)>0.05)
+    kr=raster(Pn,I,W,t,tris=(ks[A1<0] if t=='rough' else None)); er=nd.binary_erosion(kr,np.ones((7,7))); holes=nd.binary_fill_holes(kr)&~kr
+    inn=[j for j in np.nonzero(fl)[0] if er[int(np.clip(vn[T[j]].mean(),0,767)),int(np.clip(un[T[j]].mean(),0,767))]]
+    kd=np.asarray(Image.open(f'/tmp/k/thirteen/face/f7_g_{t}/{t}.wing.png').convert('L'))>127; kn=kr&~(k0&~kd); gone=kd&~kn; up=gone.copy(); up[556:]=False
+    pr(f"   {name} {t}: triangles whose picture area changes sign (over 1 px2 one way): {int(fl.sum())}; of them with the middle over 3 px inside the new wing: {len(inn)}"+''.join(f"; tri {ks[j]} ({un[T[j]].mean():.0f},{vn[T[j]].mean():.0f}) {A0[j]:.1f}>{A1[j]:.1f}" for j in inn[:8])+f"; holes in the new wing {int(holes.sum())} px; today's wing px lost over the row 556: {int(up.sum())}")
+    res=dict(inn=len(inn),holes=int(holes.sum()),lost=int(up.sum()))
+    hy,hx=np.nonzero(holes); gy,gx=np.nonzero(up); pr(f"   {name} {t}: the holes (row, x): {list(zip(hy.tolist(),hx.tolist()))[:20]}; the lost px over 556: {list(zip(gy.tolist(),gx.tolist()))[:20]}")
+    if full:
+        lower2.read(kn,352,562,256,f"{name} {t} offline (head mask's frame)",pr=pr)
+        fr=(352,548,256) if t=='rough' else (353,517,261); lower2.read(kn,*fr,f"{name} {t} offline (by-colour frame)",pr=pr)
+    return kn,res
+if __name__=='__main__':
+    par=json.load(open(sys.argv[1])); name=sys.argv[2]
+    for t in (sys.argv[3:] or ('rough','film')):
+        D,Pn,mv=build(par,t,name); kn,res=checks(D,Pn,t,name)
+        for sn,sl in (('left',slice(0,352)),('right',slice(352,768))):
+            print(f"   {sn} rows 600..636 px:",' '.join(str(int(kn[y,sl].sum())) for y in range(600,637)))
+        Image.fromarray((kn*255).astype(np.uint8)).save(f'{Q}/{name}.{t}.wing.png')
+        json.dump({'n':len(D['P']),'wing':[int(x) for x in D['wi']],'dx':[float(x) for x in mv[:,0]],'dy':[float(x) for x in mv[:,1]],'par':par},open(f'{Q}/{name}.{t}.table.json','w'))
+        G=json.load(open(f'/tmp/k/thirteen/face/f7_g_{t}/{t}.geom.json')); G['arrs']['position']['data']=[float(x) for x in Pn.reshape(-1)]; json.dump(G,open(f'{Q}/{name}.{t}.geom.json','w'))

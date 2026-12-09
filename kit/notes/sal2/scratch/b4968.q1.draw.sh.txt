@@ -1,0 +1,9 @@
+#!/bin/bash
+# draw.sh: B5013, the ONE form Q1 at the close eye, both tiers, by draw38.mjs (F7 + the table); 10 s between two browser reads
+cd /home/user/workspace/vr
+D=/tmp/k/thirteen/face; rm -f /tmp/k/thirteen/q1/draw.done
+for t in rough film; do
+  PRE=1 OUTGEOM=1 FORM="$(cat $D/Q1.json)" SEAT="" timeout 900 node /tmp/k/thirteen/q1/draw38.mjs $D/q1_g_$t $t > $D/q1_g_$t.log 2>&1
+  echo "EXIT $? $(TZ=America/Boise date '+%-I:%M:%S %p')" >> $D/q1_g_$t.log; sleep 10
+done
+echo "DONE $(TZ=America/Boise date '+%-I:%M:%S %p')" > /tmp/k/thirteen/q1/draw.done

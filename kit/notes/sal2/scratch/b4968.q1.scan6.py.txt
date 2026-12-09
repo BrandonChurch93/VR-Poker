@@ -1,0 +1,8 @@
+import sys, json, itertools
+sys.path.insert(0,'/tmp/k/thirteen/q1')
+import sim6
+base={"V0":470,"R0":10,"K1":0.25,"VS":569.1,"SG":0.12,"VH":628,"VI0":556,"VI1":586,"CT":9,"KI2":0.12,"EO":8,"EI":2,"VC":556,"VF":632.9}
+q=lambda *a,**k: None
+for BR,F1,EO,SG in ((1,0.55,9,0.12),(0,0.55,9,0.12),(1,0.55,9,0.09),(1,0.25,3,0.12)):
+    par=dict(base,VI1=594,RI=8,EO=EO,F1=F1,BR=BR,SG=SG); D,Pn,mv=sim6.build(par,'rough','s',pr=q); out=[]
+    kn,res=sim6.checks(D,Pn,'rough','s',pr=out.append,full=True); print(BR,F1,EO,SG,res); print('\n'.join(o[:420] for o in out),flush=True)

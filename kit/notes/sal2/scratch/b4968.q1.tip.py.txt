@@ -1,0 +1,16 @@
+import sys, numpy as np
+sys.path.insert(0,'/tmp/k/thirteen/q1')
+from rast import load, proj, raster
+from PIL import Image
+for t in ('rough','film'):
+    P,I,W=load(f'/tmp/k/thirteen/face/f7_g_{t}/{t}.geom.json'); u,v,_=proj(P,t)
+    kd=np.asarray(Image.open(f'/tmp/k/thirteen/face/f7_g_{t}/{t}.wing.png').convert('L'))>127; k0=raster(P,I,W,t)
+    for nm,sl in (('left',slice(0,352)),('right',slice(352,768))):
+        print(t,nm,'rows 618..637: draw kind map px / offline px:',' '.join(f"{y}:{int(kd[y,sl].sum())}/{int(k0[y,sl].sum())}" for y in range(618,638)))
+    wi=np.nonzero(W)[0]; sel=wi[(v[wi]>626)]
+    seen=set(); rows=[]
+    for i in sel[np.argsort(-v[sel])]:
+        key=(round(P[i,0]*1e5),round(P[i,1]*1e5),round(P[i,2]*1e5))
+        if key in seen: continue
+        seen.add(key); rows.append(f"{i}:({u[i]:.1f},{v[i]:.1f};x{P[i,0]*1000:.1f} y{P[i,1]*1000:.1f} z{P[i,2]*1000:.1f})")
+    print(t,'wing places with v over 626:',len(rows)); print('   '+'  '.join(rows[:44]))

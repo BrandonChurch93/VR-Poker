@@ -1,0 +1,8 @@
+import sys, json, itertools
+sys.path.insert(0,'/tmp/k/thirteen/q1')
+import sim5
+base={"V0":470,"R0":10,"K1":0.25,"VS":569.1,"SG":0.12,"VH":628,"VI0":556,"VI1":586,"CT":9,"KI2":0.12,"EO":8,"EI":2,"VC":556,"VF":632.9}
+q=lambda *a,**k: None
+for VI1,RI in itertools.product((578,582,586,590,594,598,602),(2,8)):
+    par=dict(base,VI1=VI1,RI=RI); D,Pn,mv=sim5.build(par,'rough','s',pr=q); out=[]
+    kn,res=sim5.checks(D,Pn,'rough','s',pr=out.append,full=False); print(VI1,RI,res,out[0][out[0].find('inside the new wing')+19:out[0].find('; holes')][:200],flush=True)

@@ -1,0 +1,10 @@
+import sys, json, numpy as np
+sys.path.insert(0,'/tmp/k/thirteen/q1')
+from rast import load, proj
+name=sys.argv[1]; t=sys.argv[2]
+P,I,W=load(f'/tmp/k/thirteen/face/f7_g_{t}/{t}.geom.json'); Pn,_,_=load(f'/tmp/k/thirteen/q1/{name}.{t}.geom.json')
+ks=np.nonzero(W[I].all(1))[0]; T=I[ks]; u,v,_=proj(P,t); un,vn,_=proj(Pn,t)
+def area(u,v): a,b,c=T[:,0],T[:,1],T[:,2]; return ((u[b]-u[a])*(v[c]-v[a])-(u[c]-u[a])*(v[b]-v[a]))/2
+A0=area(u,v); A1=area(un,vn); fl=np.nonzero((A0*A1<0)&((np.abs(A0)>1)|(np.abs(A1)>1))&(np.abs(A0)>0.05)&(np.abs(A1)>0.05))[0]
+for j in fl[:int(sys.argv[3]) if len(sys.argv)>3 else 12]:
+    print('tri',ks[j],f'{A0[j]:.1f}>{A1[j]:.1f}',' | '.join(f"{i}:({u[i]:.1f},{v[i]:.1f}) out {abs(un[i]-u[i]):.1f} z{P[i,2]*1000:.0f}" for i in T[j]))

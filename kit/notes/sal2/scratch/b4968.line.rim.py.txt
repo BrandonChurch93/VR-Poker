@@ -1,0 +1,94 @@
+# SCRATCH B4968 (1), second part of the print: every wing px's triangle (vid + place shots, looked up in the draw's geom.json),
+# then, each wing apart: the px whose face stands 40 deg or more from that wing's middle facing (the face's own normal, view
+# space), where they lie against the wing's closed outline, their Lum, and the triangles they belong to (corners the file's or
+# added, least height, free side). And the named corners (argv 3..): are those file corners' triangles in view, and how.
+#   python3 rim.py <dir under line/> <tier> [corner numbers of the file to follow]
+import json, sys, re, numpy as np
+from PIL import Image
+from scipy import ndimage as nd
+from collections import Counter, defaultdict
+D='/tmp/k/thirteen/line/'; pre=sys.argv[1]; t=sys.argv[2]; follow=[int(a) for a in sys.argv[3:]]
+d=f'{D}{pre}/{t}.'
+def im(n): return np.asarray(Image.open(d+n+'.png').convert('RGB')).astype(float)
+def lum(a): return 0.299*a[...,0]+0.587*a[...,1]+0.114*a[...,2]
+log=open(f'{D}{pre}.log').read()
+m=re.search(r'shirt file box min ([-\d.,]+) max ([-\d.,]+); points (\d+)',log); lo=np.array([float(x) for x in m.group(1).split(',')]); hi=np.array([float(x) for x in m.group(2).split(',')])
+m2=re.search(r'(\d+) points added \((\d+) in the mesh',log); added=int(m2.group(1)); nAll=int(m2.group(2)); nF=nAll-added
+G=json.load(open(d+'geom.json')); P=np.array(G['arrs']['position']['data']).reshape(-1,3); I=np.array(G['index']).reshape(-1,3); wingset=set(G['wing'])
+st=im('still'); R,Gc,B=st[...,0],st[...,1],st[...,2]; Rz=np.maximum(R,1); L=lum(st)
+wg=im('wing')[...,0]>127; co=(R>=175)&(Gc/Rz>=0.59)&(B/Rz>=0.44)&(B/Rz<=0.90)&(Gc>=B-2)
+fill=nd.binary_fill_holes(nd.binary_closing(wg,np.ones((13,13)))); inner=nd.binary_erosion(fill,np.ones((3,3)),iterations=2)
+med=np.median(L[wg&co]); NF=im('nrmflat'); VI=im('vid'); PH=im('posH'); PL=im('posL'); L1=lum(im('light1'))
+mid=int(np.nonzero(wg.any(0))[0].mean())
+vid=(VI[...,0]+256*VI[...,1]+65536*VI[...,2]).astype(int); pos=lo+((PH*256+PL)/65535.0)*(hi-lo)
+bylast=defaultdict(list)
+for k,(a,b,c) in enumerate(I): bylast[c].append(k)
+A=P[I[:,0]]; Bv=P[I[:,1]]; Cv=P[I[:,2]]; NRM=np.cross(Bv-A,Cv-A); AR=np.linalg.norm(NRM,axis=1); NRM=NRM/np.maximum(AR[:,None],1e-30)
+E3=np.stack([np.linalg.norm(Bv-A,axis=1),np.linalg.norm(Cv-Bv,axis=1),np.linalg.norm(A-Cv,axis=1)],1); HGT=AR/np.maximum(E3.max(1),1e-30)
+def dist_tri(p,k):
+    a,b,c=A[k],Bv[k],Cv[k]; n=NRM[k]; h=abs(np.dot(p-a,n)); q=p-np.dot(p-a,n)*n
+    v0,v1,v2=b-a,c-a,q-a; d00,d01,d11,d20,d21=v0@v0,v0@v1,v1@v1,v2@v0,v2@v1; den=d00*d11-d01*d01
+    if abs(den)<1e-30: return 9
+    v=(d11*d20-d01*d21)/den; w=(d00*d21-d01*d20)/den; u=1-v-w
+    return h+max(0,-u,-v,-w)*np.sqrt(max(d00,d11))
+allk=np.full(wg.shape,-1); off=0
+for y,x in zip(*np.nonzero(wg)):
+    c=bylast.get(vid[y,x],[])
+    if not c: off+=1; continue
+    ds=[dist_tri(pos[y,x],k) for k in c]; j=int(np.argmin(ds))
+    if ds[j]<1e-4: allk[y,x]=c[j]
+    else: off+=1
+key=lambda p:tuple(np.round(p/2e-5).astype(int))
+edges=defaultdict(list)
+for k,(a,b,c) in enumerate(I):
+    for e,(u,v) in enumerate(((a,b),(b,c),(c,a))):
+        ku,kv=key(P[u]),key(P[v])
+        if ku!=kv: edges[tuple(sorted((ku,kv)))].append(k)
+def free(k):
+    a,b,c=I[k]; out=[]
+    for e,(u,v) in enumerate(((a,b),(b,c),(c,a))):
+        if len(edges.get(tuple(sorted((key(P[u]),key(P[v])))),[]))<2: out.append(E3[k,e]*1000)
+    return out
+dec=(NF/255.0)*2-1; dec/=np.maximum(np.linalg.norm(dec,axis=2,keepdims=True),1e-9)
+print(f"== {pre} {t}: wing px {int(wg.sum())}, of them with no triangle found {off}; the wing's middle Lum {med:.0f}; the file's points {nF}, added {added}")
+for sn,sm in (('left',np.arange(wg.shape[1])[None,:]<mid),('right',np.arange(wg.shape[1])[None,:]>=mid)):
+    w=wg&sm&(allk>=0); mn=np.median(dec[w],axis=0); mn/=np.linalg.norm(mn)
+    a=np.degrees(np.arccos(np.clip((dec*mn).sum(2),-1,1))); turned=w&(a>=40)
+    ins=turned&inner; ks=Counter(allk[turned].tolist()); kin=Counter(allk[ins].tolist())
+    print(f"   {sn} wing: {int(w.sum())} px; px whose face stands 40 deg or more from the wing's middle facing: {int(turned.sum())} in {len(ks)} triangles; of them 2 px or more inside the closed outline {int(ins.sum())} (in {len(kin)} triangles), Lum {L[ins].mean()/med if ins.any() else 0:.2f} of the wing's, not cream {int((ins&~co).sum())}; with the fill light alone (light1) Lum {L1[ins].mean() if ins.any() else 0:.0f} against {L1[w&~turned].mean():.0f} on the rest of the wing")
+    for k,nk in kin.most_common(12):
+        a_,b_,c_=I[k]; mk=allk==k; rows=np.nonzero(mk.any(1))[0]
+        # px from the outline's outer end on its row
+        dd=[]
+        for y,x in zip(*np.nonzero(mk&inner)):
+            q=x; 
+            while 0<q<wg.shape[1]-1 and fill[y,q+(-1 if sn=='left' else 1)]: q+=(-1 if sn=='left' else 1)
+            dd.append(abs(q-x))
+        print(f"      triangle {k}: {nk} such px ({int(mk.sum())} px in all, rows y {rows.min()}..{rows.max()}), {min(dd)}..{max(dd)} px from the outline's outer end on the row; corners {' '.join(('added' if i>=nF else 'file') for i in (a_,b_,c_))} ({a_},{b_},{c_}); least height {HGT[k]*1000:.2f} mm, longest side {E3[k].max()*1000:.1f} mm; free sides (mm) {[round(v,1) for v in free(k)] or 'none'}; face {a[mk].mean():.0f} deg from the wing's middle facing; Lum {L[mk].mean()/med:.2f}")
+if follow:
+    fs=set(follow); ks=[k for k in range(len(I)) if set(I[k].tolist())<=fs]
+    print(f"   the file's corners {min(follow)}..{max(follow)}: {len(ks)} triangles made of them alone")
+    for k in ks:
+        mk=allk==k; n=int(mk.sum())
+        print(f"      triangle {k} corners {I[k].tolist()}: {n} px in the still"+(f", rows y {np.nonzero(mk.any(1))[0].min()}..{np.nonzero(mk.any(1))[0].max()}, 2 px or more inside the outline {int((mk&inner).sum())}, Lum {L[mk].mean()/med:.2f} of the wing's, face {np.degrees(np.arccos(np.clip((dec[mk]*np.array([0,0,1.0])).sum(1),-1,1))).mean():.0f} deg from the eye's line" if n else '')+f"; least height {HGT[k]*1000:.2f} mm; corners at {np.round(P[I[k]],4).tolist()}")
+# row scans: from the outline's outer end inward, 10 px, on rows of each wing: the triangle at each px (its least height in mm,
+# its face's angle from the eye's line, the px's Lum of the wing's). "-" = not a wing px.
+eye=np.array([0,0,1.0])
+def scan(y,sn):
+    xs=np.nonzero(fill[y]&((np.arange(wg.shape[1])<mid) if sn=='left' else (np.arange(wg.shape[1])>=mid)))[0]
+    if not len(xs): return
+    x0=xs.min() if sn=='left' else xs.max(); st_=1 if sn=='left' else -1; out=[]
+    for i in range(10):
+        x=x0+st_*i; k=allk[y,x]
+        out.append('-' if k<0 else f"{k}:{HGT[k]*1000:.1f}mm/{np.degrees(np.arccos(np.clip(dec[y,x]@eye,-1,1))):.0f}deg/{L[y,x]/med:.2f}")
+    print(f"      {sn} row y {y}, from x {x0} inward: "+' '.join(out))
+print("   row scans (triangle:least height/face from the eye's line/Lum of the wing's):")
+for y in (545,552,560,570,580,588,596,604):
+    scan(y,'left'); scan(y,'right')
+# thin strips: wing triangles under 3.2 mm high with a free side, the file's own corners: how many, how many in view, where
+thin=[k for k in range(len(I)) if HGT[k]<0.0032 and E3[k].max()>0.006 and all(i<nF for i in I[k]) and all(i in wingset for i in I[k])]
+for sn in ('left','right'):
+    ks=[k for k in thin if (P[I[k]][:,0].mean()<P[list(wingset)][:,0].mean())==(sn=='left')]
+    seen=[k for k in ks if (allk==k).any()]; inn=[k for k in seen if ((allk==k)&inner).any()]
+    px=int(np.isin(allk,seen).sum()); pin=int((np.isin(allk,seen)&inner).sum()); m=np.isin(allk,inn)&inner
+    print(f"   {sn} wing (by place in the file): {len(ks)} thin strips' triangles (the file's own wing corners, under 3.2 mm high, over 6 mm long); in view {len(seen)} ({px} px); with px 2 px or more inside the closed outline {len(inn)} ({pin} px, Lum {L[m].mean()/med if m.any() else 0:.2f} of the wing's, face {np.degrees(np.arccos(np.clip(dec[m]@eye,-1,1))).mean() if m.any() else 0:.0f} deg from the eye's line, not cream {int((m&~co).sum())})")

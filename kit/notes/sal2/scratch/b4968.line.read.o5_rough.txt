@@ -1,0 +1,54 @@
+== o5_rough rough: the wing's middle Lum 180; line px (wing px, 2 px or more inside the closed outline, not cream): 16; left of the wings' middle column (x 352) 15, right 1; the file's points 7601, added by the cut 1504
+   px (246,552): still #a46a43 Lum 0.66 of the wing's; part sal_body slot 0; front face; paint #dab397 (beside it #dab397); shading normal 51 deg from the px 4 px toward the middle, the face's own normal 52 deg; triangle 3049 (off its plane 0.003 mm), last corner 7548
+   px (247,554): still #a36943 Lum 0.66 of the wing's; part sal_body slot 0; front face; paint #dab397 (beside it #dab397); shading normal 51 deg from the px 4 px toward the middle, the face's own normal 52 deg; triangle 3049 (off its plane 0.001 mm), last corner 7548
+   px (248,556): still #9d643f Lum 0.63 of the wing's; part sal_body slot 0; front face; paint #dab397 (beside it #dab397); shading normal 57 deg from the px 4 px toward the middle, the face's own normal 53 deg; triangle 3046 (off its plane 0.001 mm), last corner 7543
+   px (249,558): still #9c633e Lum 0.62 of the wing's; part sal_body slot 0; front face; paint #dab397 (beside it #dab397); shading normal 58 deg from the px 4 px toward the middle, the face's own normal 53 deg; triangle 3046 (off its plane 0.009 mm), last corner 7543
+   px (250,560): still #9b623d Lum 0.62 of the wing's; part sal_body slot 0; front face; paint #dab397 (beside it #dab397); shading normal 60 deg from the px 4 px toward the middle, the face's own normal 53 deg; triangle 3046 (off its plane 0.000 mm), last corner 7543
+   px (251,562): still #9a623d Lum 0.61 of the wing's; part sal_body slot 0; front face; paint #dab397 (beside it #dab397); shading normal 61 deg from the px 4 px toward the middle, the face's own normal 53 deg; triangle 3046 (off its plane 0.002 mm), last corner 7543
+   px (252,564): still #99613c Lum 0.61 of the wing's; part sal_body slot 0; front face; paint #dab397 (beside it #dab397); shading normal 62 deg from the px 4 px toward the middle, the face's own normal 58 deg; triangle 3047 (off its plane 0.008 mm), last corner 7544
+   px (253,566): still #975f3b Lum 0.60 of the wing's; part sal_body slot 0; front face; paint #dab397 (beside it #dab397); shading normal 63 deg from the px 4 px toward the middle, the face's own normal 58 deg; triangle 3047 (off its plane 0.004 mm), last corner 7544
+   px (254,568): still #965e3a Lum 0.59 of the wing's; part sal_body slot 0; front face; paint #dab397 (beside it #dab397); shading normal 64 deg from the px 4 px toward the middle, the face's own normal 58 deg; triangle 3047 (off its plane 0.004 mm), last corner 7544
+   px (255,570): still #b0744b Lum 0.72 of the wing's; part sal_body slot 0; front face; paint #dab397 (beside it #dab397); shading normal 73 deg from the px 4 px toward the middle, the face's own normal 68 deg; triangle 3044 (off its plane 0.005 mm), last corner 7539
+   px (256,573): still #b0754c Lum 0.72 of the wing's; part sal_body slot 0; front face; paint #dab397 (beside it #dab397); shading normal 73 deg from the px 4 px toward the middle, the face's own normal 68 deg; triangle 3044 (off its plane 0.002 mm), last corner 7539
+   px (257,577): still #9b623d Lum 0.62 of the wing's; part sal_body slot 0; front face; paint #dab397 (beside it #dab397); shading normal 72 deg from the px 4 px toward the middle, the face's own normal 58 deg; triangle 3045 (off its plane 0.003 mm), last corner 7540
+   px (258,580): still #9b623d Lum 0.62 of the wing's; part sal_body slot 0; front face; paint #dab397 (beside it #dab397); shading normal 72 deg from the px 4 px toward the middle, the face's own normal 67 deg; triangle 3045 (off its plane 0.000 mm), last corner 7540
+   px (259,588): still #a76d45 Lum 0.68 of the wing's; part sal_body slot 0; front face; paint #dab397 (beside it #dab397); shading normal 82 deg from the px 4 px toward the middle, the face's own normal 77 deg; triangle 3043 (off its plane 0.004 mm), last corner 7536
+   px (259,589): still #aa6f47 Lum 0.69 of the wing's; part sal_body slot 0; front face; paint #dab397 (beside it #dab397); shading normal 82 deg from the px 4 px toward the middle, the face's own normal 77 deg; triangle 3043 (off its plane 0.004 mm), last corner 7536
+   px (413,597): still #b67a50 Lum 0.75 of the wing's; part sal_body slot 0; front face; paint #dab397 (beside it #dab397); shading normal 61 deg from the px 4 px toward the middle, the face's own normal 47 deg; triangle 2603 (off its plane 0.003 mm), last corner 6405
+   triangles under the line px: 7
+   triangle 3046: 4 line px, 13 px in the still (Lum 0.77 of the wing's, rows y 555..567); corners 7541,7542,7543: file/wing file/wing file/wing; sides 17.25, 2.54, 16.60 mm, its least height 2.402 mm; its facing against its corners' normals 3, 0, 3 deg; corners at x,y,z [-0.1037, 1.0096, 0.2344] [-0.1113, 1.0249, 0.2318] [-0.1123, 1.0232, 0.2302]
+      side 17.25 mm: NO triangle on its other side (a free side)
+      side 2.54 mm: 3049 at 2 deg
+      side 16.60 mm: 3047 at 6 deg
+      with one light alone, Lum of its px / of the wing's px beside it on the row: all.noshadow 107 / 159; none 0 / 0; light0 0 / 2; light1 84 / 136; light2 0 / 0; light3 0 / 0; light4 0 / 0; light5 0 / 0; light6 0 / 0; light7 0 / 0; light8 24 / 32; light9 63 / 81
+   triangle 3047: 3 line px, 7 px in the still (Lum 0.73 of the wing's, rows y 559..568); corners 7541,7543,7544: file/wing file/wing file/wing; sides 16.60, 18.75, 3.32 mm, its least height 2.383 mm; its facing against its corners' normals 3, 3, 0 deg; corners at x,y,z [-0.1037, 1.0096, 0.2344] [-0.1123, 1.0232, 0.2302] [-0.1038, 1.0067, 0.2329]
+      side 16.60 mm: 3046 at 6 deg
+      side 18.75 mm: NO triangle on its other side (a free side)
+      side 3.32 mm: 3044 at 14 deg
+      with one light alone, Lum of its px / of the wing's px beside it on the row: all.noshadow 104 / 160; none 0 / 0; light0 0 / 3; light1 80 / 137; light2 0 / 0; light3 0 / 0; light4 0 / 0; light5 0 / 0; light6 0 / 0; light7 0 / 0; light8 24 / 33; light9 62 / 82
+   triangle 3049: 2 line px, 9 px in the still (Lum 0.72 of the wing's, rows y 541..554); corners 7545,7547,7548: file/wing file/wing file/wing; sides 17.44, 18.03, 2.54 mm, its least height 2.419 mm; its facing against its corners' normals 2, 2, 0 deg; corners at x,y,z [-0.1113, 1.0249, 0.2318] [-0.1208, 1.0388, 0.2275] [-0.1123, 1.0232, 0.2302]
+      side 17.44 mm: 3048 at 3 deg
+      side 18.03 mm: NO triangle on its other side (a free side)
+      side 2.54 mm: 3046 at 2 deg
+      with one light alone, Lum of its px / of the wing's px beside it on the row: all.noshadow 111 / 157; none 0 / 0; light0 0 / 9; light1 90 / 132; light2 0 / 0; light3 0 / 0; light4 0 / 0; light5 0 / 0; light6 0 / 0; light7 0 / 0; light8 24 / 32; light9 63 / 80
+   triangle 3044: 2 line px, 4 px in the still (Lum 0.77 of the wing's, rows y 569..576); corners 7537,7538,7539: file/wing file/wing file/wing; sides 13.58, 3.32, 11.34 mm, its least height 2.227 mm; its facing against its corners' normals 6, 0, 6 deg; corners at x,y,z [-0.0997, 0.9968, 0.2368] [-0.1037, 1.0096, 0.2344] [-0.1038, 1.0067, 0.2329]
+      side 13.58 mm: 2922 at 140 deg
+      side 3.32 mm: 3047 at 14 deg
+      side 11.34 mm: 3045 at 10 deg
+      with one light alone, Lum of its px / of the wing's px beside it on the row: all.noshadow 100 / 160; none 0 / 0; light0 0 / 4; light1 68 / 137; light2 0 / 0; light3 0 / 0; light4 0 / 0; light5 0 / 0; light6 0 / 0; light7 0 / 0; light8 26 / 33; light9 68 / 82
+   triangle 3045: 2 line px, 7 px in the still (Lum 0.76 of the wing's, rows y 574..582); corners 7537,7539,7540: file/wing file/wing file/wing; sides 11.34, 14.62, 4.37 mm, its least height 2.522 mm; its facing against its corners' normals 4, 4, 0 deg; corners at x,y,z [-0.0997, 0.9968, 0.2368] [-0.1038, 1.0067, 0.2329] [-0.1001, 0.9927, 0.2353]
+      side 11.34 mm: 3044 at 10 deg
+      side 14.62 mm: NO triangle on its other side (a free side)
+      side 4.37 mm: 3042 at 19 deg
+      with one light alone, Lum of its px / of the wing's px beside it on the row: all.noshadow 106 / 162; none 0 / 0; light0 0 / 21; light1 77 / 137; light2 0 / 0; light3 0 / 0; light4 0 / 0; light5 0 / 0; light6 0 / 0; light7 0 / 0; light8 27 / 33; light9 69 / 83
+   triangle 3043: 2 line px, 5 px in the still (Lum 0.76 of the wing's, rows y 588..592); corners 7533,7535,7536: file/wing file/wing file/wing; sides 6.68, 10.94, 5.30 mm, its least height 2.428 mm; its facing against its corners' normals 2, 2, 0 deg; corners at x,y,z [-0.0991, 0.9871, 0.2387] [-0.1001, 0.9927, 0.2353] [-0.0998, 0.982, 0.2374]
+      side 6.68 mm: 3042 at 5 deg
+      side 10.94 mm: NO triangle on its other side (a free side)
+      side 5.30 mm: 3040 at 13 deg
+      with one light alone, Lum of its px / of the wing's px beside it on the row: all.noshadow 105 / 167; none 0 / 0; light0 0 / 51; light1 64 / 135; light2 0 / 0; light3 0 / 0; light4 0 / 0; light5 0 / 0; light6 0 / 0; light7 0 / 0; light8 31 / 34; light9 78 / 84
+   triangle 2603: 1 line px, 14 px in the still (Lum 0.69 of the wing's, rows y 594..601); corners 6403,6404,6405: file/wing file/wing file/wing; sides 12.21, 4.90, 9.40 mm, its least height 3.468 mm; its facing against its corners' normals 3, 0, 3 deg; corners at x,y,z [0.0563, 0.9813, 0.2348] [0.0651, 0.9732, 0.2373] [0.0644, 0.978, 0.2383]
+      side 12.21 mm: 2572 at 39 deg
+      side 4.90 mm: 2606 at 0 deg
+      side 9.40 mm: 2604 at 7 deg
+      with one light alone, Lum of its px / of the wing's px beside it on the row: all.noshadow 125 / 149; none 0 / 0; light0 0 / 68; light1 109 / 99; light2 0 / 0; light3 0 / 0; light4 0 / 0; light5 0 / 0; light6 0 / 0; light7 0 / 0; light8 23 / 29; light9 60 / 72
+   lights: light0 world.light.man-top-sal 6.2; light1 world.light.man-fill-sal 1.88; light2 world.light.man-top-vince 6.2; light3 world.light.man-fill-vince 1.88; light4 world.light.man-top-donnie 6.2; light5 world.light.man-fill-donnie 1.88; light6 world.light.lamp 4.107; light7 world.light.neon 11.94; light8 world.light.fill 1.5; light9 world.light.lamp-bounce 1.176

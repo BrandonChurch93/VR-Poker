@@ -1,0 +1,16 @@
+points: O5 9105, today 9105; triangles O5 3066, today 3066; the file's points 7601
+the file's points that stand elsewhere in O5 than today: 279, the most 20.4 mm
+   left strip (corners 7529..7548), today: 10 triangles; long sides (6 mm or more) with no triangle sharing both ends: 7 of 18; its corners' distance to the nearest side of a triangle outside the strip: 0.000 to 2.546 mm
+   left strip (corners 7529..7548), O5: 10 triangles; long sides (6 mm or more) with no triangle sharing both ends: 7 of 18; its corners' distance to the nearest side of a triangle outside the strip: 0.000 to 3.847 mm
+   left strip (corners 7529..7548): its corners' move from today to O5: 0.00 to 11.04 mm; x of its corners today -0.1208..-0.0896, in O5 -0.1208..-0.0991
+   O5 triangle 2814: corners [8025, 8056, 7192] (added added file); the file corners' move from today [17.69] mm; x [-0.0993, -0.1135, -0.095], y [1.0289, 1.0157, 0.9547], z [0.2235, 0.2262, 0.2402]
+   O5 triangle 2819: corners [8523, 8056, 8524] (added added added); the file corners' move from today [] mm; x [-0.1201, -0.1135, -0.1064], y [1.0528, 1.0157, 1.0223], z [0.2178, 0.2262, 0.2248]
+   O5 triangle 2813: corners [8032, 7143, 8056] (added file added); the file corners' move from today [0.0] mm; x [-0.1266, -0.1321, -0.1135], y [1.0899, 1.0768, 1.0157], z [0.2094, 0.2122, 0.2262]
+   O5 triangle 2647 (right wing's outer end): corners [6494, 6495, 6496] (file file file); move from today [0.0, 0.0, 0.0] mm; x [0.1123, 0.1208, 0.1201], y [1.0232, 1.0388, 1.0415]
+   O5 triangle 2648 (right wing's outer end): corners [6494, 6496, 6497] (file file file); move from today [0.0, 0.0, 0.0] mm; x [0.1123, 0.1201, 0.1113], y [1.0232, 1.0415, 1.0249]
+   O5 triangle 2646 (right wing's outer end): corners [6490, 6492, 6493] (file file file); move from today [0.14, 0.0, 0.0] mm; x [0.1038, 0.1113, 0.1037], y [1.0067, 1.0249, 1.0096]
+   O5 triangle 2644 (right wing's outer end): corners [6486, 6488, 6489] (file file file); move from today [3.31, 0.0, 2.01] mm; x [0.1001, 0.1037, 0.0997], y [0.9927, 1.0096, 0.9968]
+   O5 triangle 2642 (right wing's outer end): corners [6482, 6484, 6485] (file file file); move from today [7.66, 2.01, 5.47] mm; x [0.0998, 0.0997, 0.0991], y [0.982, 0.9968, 0.9871]
+   O5 triangle 2482 (right wing's outer end): corners [6206, 6215, 6185] (file file file); move from today [19.97, 8.6, 2.31] mm; x [0.099, 0.0996, 0.099], y [0.9465, 0.9799, 0.9958]
+   O5 triangle 2464 (right wing's outer end): corners [6218, 6219, 6092] (file file file); move from today [0.0, 0.0, 0.0] mm; x [0.1037, 0.1113, 0.1321], y [1.0096, 1.0249, 1.0768]
+   O5 triangle 2444 (right wing's outer end): corners [7688, 6218, 7689] (added file added); move from today [0.0] mm; x [0.1123, 0.1037, 0.1179], y [1.0606, 1.0096, 1.0432]

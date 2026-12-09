@@ -1,0 +1,11 @@
+left: the long side's ends: file point 7192 (0.00 mm from the place) and 7143 (0.00 mm); length 136.7 mm; the ends' move in O5 17.69 and 0.00 mm
+   points on that side today (within 20 um, not its ends): 3: 8525 (added) at 0.25 of the way, y 0.9852, moved 13.27 mm, 8056 (added) at 0.50 of the way, y 1.0157, moved 8.85 mm, 8522 (added) at 0.75 of the way, y 1.0462, moved 4.42 mm
+   triangles with two corners on that side: 3; their longest sides [79.2, 79.2, 136.7] mm
+   the file's wing points within 3 mm of that side: 2
+right: the long side's ends: file point 6142 (0.92 mm from the place) and 6092 (0.00 mm); length 136.7 mm; the ends' move in O5 0.00 and 0.00 mm
+   points on that side today (within 20 um, not its ends): 0: 
+   triangles with two corners on that side: 0; their longest sides [] mm
+   the file's wing points within 3 mm of that side: 2
+the move by height (mm, from today to O5), the file's wing points with z over 0.20, |x| over 0.085:
+   left: y 0.95: file 0 pts 0.0..0.0, added 0 pts 0.0..0.0; y 0.96: file 12 pts 13.6..17.2, added 13 pts 13.7..17.2; y 0.97: file 8 pts 8.6..11.4, added 13 pts 9.3..12.6; y 0.98: file 5 pts 5.5..7.7, added 9 pts 4.4..13.3; y 0.99: file 5 pts 2.0..3.3, added 7 pts 1.7..8.8; y 1.00: file 5 pts 0.0..0.1, added 5 pts 0.1..1.1; y 1.01: file 0 pts 0.0..0.0, added 5 pts 0.0..8.8; y 1.02: file 5 pts 0.0..0.0, added 6 pts 0.0..4.4; y 1.03: file 3 pts 0.0..0.0, added 8 pts 0.0..6.6; y 1.04: file 3 pts 0.0..0.0, added 12 pts 0.0..4.4; y 1.05: file 0 pts 0.0..0.0, added 11 pts 0.0..4.4; y 1.06: file 0 pts 0.0..0.0, added 7 pts 0.0..0.0
+   right: y 0.95: file 0 pts 0.0..0.0, added 0 pts 0.0..0.0; y 0.96: file 12 pts 13.6..17.2, added 13 pts 13.4..17.1; y 0.97: file 6 pts 8.6..11.4, added 8 pts 9.7..12.9; y 0.98: file 5 pts 5.5..7.7, added 9 pts 4.8..8.1; y 0.99: file 6 pts 2.0..3.3, added 10 pts 1.7..8.6; y 1.00: file 5 pts 0.0..0.1, added 9 pts 0.1..4.9; y 1.01: file 0 pts 0.0..0.0, added 7 pts 0.0..4.9; y 1.02: file 5 pts 0.0..0.0, added 8 pts 0.0..2.4; y 1.03: file 3 pts 0.0..0.0, added 10 pts 0.0..2.4; y 1.04: file 3 pts 0.0..0.0, added 16 pts 0.0..0.0; y 1.05: file 2 pts 0.0..0.0, added 20 pts 0.0..0.0; y 1.06: file 0 pts 0.0..0.0, added 10 pts 0.0..0.0

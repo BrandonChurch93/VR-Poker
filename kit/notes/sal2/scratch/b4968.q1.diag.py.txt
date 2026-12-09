@@ -1,0 +1,13 @@
+import sys, json, numpy as np
+sys.path.insert(0,'/tmp/k/thirteen/q1')
+from rast import load, proj
+name=sys.argv[1]
+for t in ('rough','film'):
+    P,I,W=load(f'/tmp/k/thirteen/face/f7_g_{t}/{t}.geom.json'); Pn,_,_=load(f'/tmp/k/thirteen/q1/{name}.{t}.geom.json')
+    T=I[W[I].all(1)]; ks=np.nonzero(W[I].all(1))[0]
+    u,v,_=proj(P,t); un,vn,_=proj(Pn,t)
+    def area(u,v): a,b,c=T[:,0],T[:,1],T[:,2]; return (u[b]-u[a])*(v[c]-v[a])-(u[c]-u[a])*(v[b]-v[a])
+    A0=area(u,v); A1=area(un,vn); fl=np.nonzero((A0*A1<0)&(np.abs(A0)>0.05)&(np.abs(A1)>0.05))[0]
+    print(f"{name} {t}: wing triangles whose picture area changes sign (over 0.05 px2 both ways): {len(fl)}")
+    for j in fl[:40]:
+        print('   tri',ks[j],'area',round(A0[j]/2,2),'->',round(A1[j]/2,2),' | '.join(f"{i}:({u[i]:.1f},{v[i]:.1f})->({un[i]:.1f}) z{P[i,2]*1000:.0f}" for i in T[j]))

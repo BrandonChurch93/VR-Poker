@@ -1,0 +1,64 @@
+# SCRATCH B4968 (2): the wing's lower end, row by row, at the sheet cell's scale. The copy's cut scaled as on the sheets
+# (332 x 302 -> 440 x 400, LANCZOS; chin row, centre column and W scaled with it) and read by the copy's own colour rules;
+# a draw read on its still by the same colour rules (leaf/bycolour.py's reading) and, beside it, by its wing kind map.
+# On each side: the tip row by leaf.py's rule; then the wing's run (px) on the rows 0, 1, 2 ... 12 px over the tip row.
+import sys, numpy as np
+sys.path.insert(0,'/tmp/k/thirteen/leaf')
+from PIL import Image
+from scipy import ndimage as nd
+T='/tmp/k/thirteen/face/'
+def runs_of(co,cx,jaw,W):
+    H,Wd=co.shape; out={}
+    for side,sn in ((-1,'left'),(1,'right')):
+        runs={}
+        for y in range(max(0,jaw-int(0.1*W)),H):
+            row=co[y]; xs=range(0,cx) if side<0 else range(Wd-1,cx,-1); found=None; it=iter(xs)
+            for x in it:
+                if row[x]:
+                    e=x
+                    while 0<=e-side<Wd and row[e-side] and (e-side-cx)*side>0: e-=side
+                    n=abs(e-x)+1
+                    if n>=0.02*W: found=(x,e,n); break
+                    for _ in range(n-1): next(it,None)
+            runs[y]=found
+        tip=None; miss=0; prev=None
+        for y in range(jaw,H):
+            r=runs[y]
+            if r is None:
+                miss+=1
+                if miss>=3: break
+                continue
+            if prev is not None and abs(r[0]-cx)<=abs(prev[0]-cx)-0.04*W: break
+            miss=0; prev=r; tip=y
+        # under the 0.02 W floor the run is lost: the very end, every joined run of cream px under the tip row that touches the run above
+        end=[]; y=tip; lo,hi=sorted(runs[tip][:2])
+        while y+1<H:
+            xs=[x for x in range(max(0,lo-1),min(Wd,hi+2)) if co[y+1,x]]
+            if not xs: break
+            lo,hi=min(xs),max(xs); end.append(hi-lo+1); y+=1
+        out[sn]=(tip,[runs[tip-k][2] if runs.get(tip-k) else 0 for k in range(0,13)],end)
+    return out
+def skin_cream(a):
+    R,G,B=a[...,0],a[...,1],a[...,2]; Rz=np.maximum(R,1)
+    sk=(R>=85)&(G>B)&(G/Rz<=0.58)&(B/Rz<=0.50); lab,n=nd.label(sk); big=1+int(np.argmax(nd.sum(sk,lab,range(1,n+1)))); sk=nd.binary_fill_holes(lab==big)
+    co=(~sk)&(R>=175)&(G/Rz>=0.59)&(B/Rz>=0.44)&(B/Rz<=0.90)&(G>=B-2); return sk,co
+def frame(sk):
+    ys,xs=np.nonzero(sk); cx=int((xs.min()+xs.max())//2); jaw=int(np.nonzero(sk[:,cx])[0].max()); W=int(xs.max()-xs.min()+1)
+    for _ in range(3):
+        row=np.nonzero(sk[jaw-int(round(0.6*W))])[0]; W=int(row.max()-row.min()+1); cx=int((row.min()+row.max())//2); jaw=int(np.nonzero(sk[:,cx])[0].max())
+    return cx,jaw,W
+def say(name,o,W):
+    for sn in ('left','right'):
+        tip,r,end=o[sn]
+        print(f"   {name} {sn}: W {W} px, tip row y {tip}; run px on the rows 0..12 px over the tip row: {' '.join(str(v) for v in r)}; rows under the tip row (runs shorter than 0.02 W): {' '.join(str(v) for v in end) or 'none'}")
+if __name__=='__main__':
+    cut=Image.open('/dev/shm/sal2w/copy_v1.png').convert('RGB').crop((1193,516,1525,818))
+    for nm,im in (("the copy, its own scale",cut),("the copy at the cell's scale (440 x 400)",cut.resize((440,400),Image.LANCZOS))):
+        a=np.asarray(im).astype(float); sk,co=skin_cream(a); cx,jaw,W=frame(sk); print(f"{nm}: chin row y {jaw}, centre column x {cx}"); say(nm,runs_of(co,cx,jaw,W),W)
+    for name,pre in [('today','f7_g')]+[(a,a.lower()+'_g') for a in sys.argv[1:]]:
+        for t in ('rough','film'):
+            a=np.asarray(Image.open(f'{T}{pre}_{t}/{t}.still.png').convert('RGB')).astype(float); sk,co=skin_cream(a); cx,jaw,W=frame(sk)
+            box=np.zeros_like(co); box[max(0,jaw-int(0.81*W)):jaw+int(0.60*W)+1, max(0,cx-int(0.76*W)):cx+int(0.79*W)+1]=True; co&=box
+            lab,n=nd.label(co); keep=np.unique(lab[:jaw+1]); keep=keep[keep>0]; co=np.isin(lab,keep)
+            print(f"{name} {t}: chin row y {jaw}, centre column x {cx}"); say(f"{name} {t} by colour",runs_of(co,cx,jaw,W),W)
+            wg=np.asarray(Image.open(f'{T}{pre}_{t}/{t}.wing.png').convert('L'))>127; say(f"{name} {t} by the wing kind map",runs_of(wg,cx,jaw,W),W)

@@ -1,0 +1,16 @@
+film ready 9.2 s; patched 1
+film: tick 0
+film sal meshes: sal_body(2293,col,skin) sal_buttons(779,skin) sal_jacket(13114,skin) sal_pocket_square(407,skin) sal_ring(153,skin) sal_shirt(8557,col,skin) sal_shoes(1072,skin) sal_tie(1788,col,skin) sal_trousers(2620,skin) sal_waistcoat(2288,skin)
+film wings: 2 islands, 4399 vertices
+film facing (B4724): 1 islands, 656 points; 560 moved in to the facing's inner edge, the most 109.7 mm; within 115 deg whole, to 135 deg none; axis x 0, z -0.021; the inner edge from a table of 24 places
+film stop: face masks 1600 px a side, 0.24 mm a px at the face, grown 8 px; 1600 px a side, 0.24 mm a px at the face, grown 8 px
+film stop: face mesh 47916 triangles; 5361 wing triangles wholly before the face dropped; 0 points before the face as they stand held where they stand; 3 rounds, 15701 points added (24258 in the mesh, 5174 wing points used), triangles 11688 -> 12534; 1364 wing points pushed out from the middle to the face's outline, the most 13.6 mm; 256920 looks
+film table (Q1): 6754 of 20100 wing points moved, the most 44.0 mm; par {"V0":470,"R0":10,"K1":0.25,"VS":569.1,"SG":0.1,"VH":628,"VI0":556,"VI1":594,"RI":8,"CT":9,"KI2":0.12,"EO":9,"EO0":5,"F0":0.25,"F1":0.55,"EI":2,"VC":556,"VF":632.9,"BR":1}
+film normals (B4421): 4335 points keep the file's normal, 4222 moved points and 15701 added points have theirs made again
+film form trial: moved 3275 of 20100 wing vertices, largest weight 1.00, with {"dx":0.031,"dy":0.071,"y0":0.9395,"y1":1.04,"x0":0.05,"x1":0.115,"stop":{"eyes":[[0,1.25,0.9],[0,1.2,0.9]],"h":0.436,"clear":0.002,"close":0.004,"cut":true,"edge":0.004,"rounds":3},"facing":{"a0":115,"a1":135,"cz":-0.021,"tab":[[42.54,0.13591,1.06422],[46.82,0.13524,1.06938],[47.04,0.13502,1.06799],[50.86,0.13296,1.07192],[54.59,0.13034,1.07433],[58.25,0.12764,1.07651],[62.05,0.12534,1.07865],[66.08,0.1231,1.08084],[70.86,0.12197,1.08394],[71,0.12183,1.08248],[75.69,0.1209,1.08536],[80.71,0.12041,1.08703],[86.04,0.12,1.0877],[92.02,0.12056,1.08767],[98.66,0.12172,1.0872],[105.99,0.12284,1.08629],[114.15,0.12393,1.08591],[123.43,0.12601,1.08645],[132.69,0.1309,1.0878],[133.78,0.12949,1.08706],[144.72,0.1335,1.08887],[145.5,0.13256,1.08802],[157.83,0.1348,1.08938],[172.01,0.13515,1.09082]]},"table":"q1 table, 20100 wing points"}
+film fit (B4547): the head's points moved 0.000 mm at most between the fitting and the still
+film camera: at 0.0000,1.2500,0.9000, looks along 0.02023,-0.06069,-0.99795, fov 30, aspect 1.0000, near 0.05
+film head file box y -0.6896 to 0.5278, x -0.3072 to 0.3105, z -0.5033 to 0.3774
+film line print: shirt file box min -0.544313,0.449282,-0.202105 max 0.544313,1.152278,0.246494; points 24258, corners 37602, normalMap false, flatShading false, skinned true
+film cream vertices over y 0.93, z > 0: 21916; min -0.313,0.931,0.004; max 0.313,1.148,0.246
+EXIT 0 7:25:01 AM

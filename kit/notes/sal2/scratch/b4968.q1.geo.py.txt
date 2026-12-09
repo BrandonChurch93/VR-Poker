@@ -1,0 +1,25 @@
+import sys, numpy as np
+sys.path.insert(0,'/tmp/k/thirteen/q1')
+from rast import load, proj
+P,I,W=load('/tmp/k/thirteen/face/f7_g_rough/rough.geom.json'); u,v,_=proj(P,'rough')
+def show(k): return ' | '.join(f"{i}:({P[i,0]*1000:.1f},{P[i,1]*1000:.1f},{P[i,2]*1000:.1f}) px({u[i]:.1f},{v[i]:.1f})" for i in I[k])
+print('rim triangles 3040..3049:')
+for k in range(3040,3050): print('  ',k,show(k))
+a,b=P[7192],P[7143]; d=b-a; L=d@d
+print('long side ends', 7192, P[7192], (u[7192],v[7192]), 7143, P[7143], (u[7143],v[7143]))
+for k in range(len(I)):
+    c=0
+    for i in I[k]:
+        t=(P[i]-a)@d/L
+        if -0.001<=t<=1.001 and np.linalg.norm(P[i]-(a+t*d))<2e-5: c+=1
+    if c>=1 and W[I[k]].all(): print('  tri',k,'on-side corners',c,show(k))
+# right mirror: triangles near the mirrored side
+print('right: wing triangles with a corner within 1 mm of the mirrored side')
+a2=a*[-1,1,1]; d2=d*[-1,1,1]
+for k in range(len(I)):
+    if not W[I[k]].all(): continue
+    c=0
+    for i in I[k]:
+        t=(P[i]-a2)@d2/L
+        if -0.001<=t<=1.001 and np.linalg.norm(P[i]-(a2+t*d2))<1e-3: c+=1
+    if c>=2: print('  tri',k,'corners near',c,show(k))

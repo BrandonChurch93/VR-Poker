@@ -1,0 +1,129 @@
+# SCRATCH B4968 (2), B5013: the ONE form Q1, worked out by computation before its one draw.
+# THE FORM. Each wing point after today's lift and cut. (u, v) = its place in the close eye's picture (q1/cam.json; 1 px is about
+# 1 mm there); vm = the picture row of its mirror on the left wing (so both wings take one law by height).
+#   outer law  o(vm): 0 over the row V0; K1 px a row from V0 to VS; under VS the left wing's outer end today (9 rows' mean) is laid
+#              on a straight line that runs in by SG px a row from where it stands on VS; under VH o holds.
+#   inner law  i(vm): 0 over VI0; straight up to o(VI1) - C1 on the row VI1; KI2 px a row under VI1.
+#   share      S(u, v), from the point's own wing as the close eye sees it today: 1 on the outer EO px of each row's run, 0 on the
+#              inner EI px of it and on the wing's px under the jaw and the chin (the wing's border there), and between them the
+#              smooth fill (Laplace's equation on the wing's px).
+#   the point goes OUT, level, by i + S (o - i) px; then a point the close eye sees under the row VF is set up onto that row.
+# Then the keep rule (O5's): a wing place lying on a wing triangle's side it is no end of takes that side's move at its place.
+import json, sys, numpy as np
+sys.path.insert(0,'/tmp/k/thirteen/q1'); sys.path.insert(0,'/tmp/k/thirteen/leaf'); sys.path.insert(0,'/tmp/k/thirteen/line')
+from PIL import Image
+from scipy import ndimage as nd
+from rast import load, proj, raster, CAM
+CX=352
+def ramp(x,r): return np.where(x<=-r,0.0,np.where(x>=r,x,(x+r)**2/(4*r)))
+def smooth(a,win):
+    k=np.ones(win)/win; p=np.pad(a,win//2,mode='edge'); return np.convolve(p,k,mode='valid')
+def share(mask,par):
+    # mask: one wing's px with the outer side at small x. Returns S on the mask's px and the row tables (outer end, inner end)
+    m=nd.binary_closing(mask,np.ones((3,3)))|mask; m=nd.binary_fill_holes(m)
+    H,Wd=m.shape; fix=np.zeros(m.shape,bool); val=np.zeros(m.shape); XO=np.full(H,np.nan); XI=np.full(H,np.nan)
+    for y in range(H):
+        xs=np.nonzero(m[y])[0]
+        if not len(xs): continue
+        o=xs.min(); e=o
+        while e+1<Wd and m[y,e+1]: e+=1
+        w=e-o+1; XO[y]=o; XI[y]=e+1
+        eo=max(1,int(min(par['EO'],round(0.25*w)))); ei=max(1,int(min(par['EI'],round(0.25*w))))
+        fix[y,e-ei+1:]|=m[y,e-ei+1:]; val[y,e-ei+1:]=0          # the inner end and whatever lies inside it
+        fix[y,o:o+eo]=True; val[y,o:o+eo]=1.0
+    # under the jaw and the chin: wing px with a px that is not wing within 2 px over them, over the row VC
+    up=np.zeros(m.shape,bool)
+    for k in (1,2): up[k:]|=~m[:-k]
+    bd=m&up; bd[int(par['VC']):]=False; bd&=~(fix&(val==1)); fix|=bd; val[bd]=0
+    S=np.where(fix,val,0.5); S[~m]=0
+    cnt=np.zeros(m.shape); 
+    for it in range(4000):
+        acc=np.zeros(m.shape); cnt[:]=0
+        for dy,dx in ((1,0),(-1,0),(0,1),(0,-1)):
+            sh=np.roll(S,(dy,dx),(0,1)); mk=np.roll(m,(dy,dx),(0,1)); acc+=np.where(mk,sh,0); cnt+=mk
+        new=np.where(fix|~m,S,acc/np.maximum(cnt,1)); 
+        if it%200==0 and np.abs(new-S).max()<1e-4: S=new; break
+        S=new
+    # outside the mask: the nearest mask px's value
+    idx=nd.distance_transform_edt(~m,return_distances=False,return_indices=True); S=S[idx[0],idx[1]]
+    return S,XO,XI
+def laws(par,XOleft):
+    ys=np.nonzero(~np.isnan(XOleft))[0]; D=np.full(len(XOleft),np.nan); D[ys]=CX-smooth(XOleft[ys],9)
+    def Dt(v): return np.interp(v,ys,D[ys])
+    def o(v):
+        vv=np.minimum(v,par['VH']); lin=par['K1']*ramp(np.minimum(vv,par['VS'])-par['V0'],2.0)
+        low=np.where(vv>par['VS'],(Dt(par['VS'])-par['SG']*(vv-par['VS']))-Dt(vv),0.0); return lin+low
+    I1=float(o(np.array([par['VI1']]))[0])-par['C1']
+    def i(v):
+        a=ramp(v-par['VI0'],3.0); b=ramp(v-par['VI1'],6.0); k=I1/(par['VI1']-par['VI0'])
+        return np.minimum(k*(a-b)+par['KI2']*b,o(v))
+    return o,i,I1
+def bil(S,u,v):
+    x=np.clip(u-0.5,0,S.shape[1]-1.001); y=np.clip(v-0.5,0,S.shape[0]-1.001); x0=x.astype(int); y0=y.astype(int); fx=x-x0; fy=y-y0
+    return S[y0,x0]*(1-fx)*(1-fy)+S[y0,x0+1]*fx*(1-fy)+S[y0+1,x0]*(1-fx)*fy+S[y0+1,x0+1]*fx*fy
+def solve_y(Q,t,vF):
+    M=np.array(CAM[t]); x,z=Q[:,0],Q[:,2]; a=M[1,1]-vF*M[2,1]; b=(M[1,0]-vF*M[2,0])*x+(M[1,2]-vF*M[2,2])*z+(M[1,3]-vF*M[2,3]); return -b/a
+def build(par,t,name,pr=print):
+    P,I,W=load(f'/tmp/k/thirteen/face/f7_g_{t}/{t}.geom.json'); k0=raster(P,I,W,t)
+    left=k0.copy(); left[:,CX:]=False; right=k0.copy(); right[:,:CX]=False
+    SL,XOl,XIl=share(left,par); SRf,_,_=share(right[:,::-1],par); SR=SRf[:,::-1]
+    o,i,I1=laws(par,XOl)
+    wi=np.nonzero(W)[0]; Pw=P[wi]; sg=np.where(Pw[:,0]<0,-1.0,1.0); Pm=Pw.copy(); Pm[:,0]=-np.abs(Pm[:,0])
+    u,v,_=proj(Pw,t); um,vm,_=proj(Pm,t); u2,_,_=proj(Pw+np.array([1e-3,0,0]),t); dudx=(u2-u)/1e-3
+    S=np.where(sg<0,bil(SL,u,v),bil(SR,u,v)); ov=o(vm); iv=i(vm); m=iv+S*(ov-iv)      # px outward
+    dx=sg*m/np.abs(dudx)                                                                  # file x: out = away from the middle
+    Q=Pw.copy(); Q[:,0]+=dx; Qm=Q.copy(); Qm[:,0]=-np.abs(Qm[:,0]); _,vq,_=proj(Qm,t); low=vq>par['VF']
+    dy=np.zeros(len(wi)); dy[low]=solve_y(Qm[low],t,par['VF'])-Q[low,1]
+    mv=np.c_[dx,dy]
+    key=lambda p:(int(round(p[0]*1e5)),int(round(p[1]*1e5)),int(round(p[2]*1e5)))
+    canon={}; cof=np.zeros(len(wi),int)
+    for j,idx in enumerate(wi): cof[j]=canon.setdefault(key(P[idx]),j)
+    pts=sorted(set(cof)); mm={j:mv[j].copy() for j in pts}; loc={idx:j for j,idx in enumerate(wi)}
+    E=set()
+    for a,b,c in I[W[I].all(1)]:
+        for p,q in ((a,b),(b,c),(c,a)):
+            p2,q2=cof[loc[p]],cof[loc[q]]
+            if p2!=q2: E.add((min(p2,q2),max(p2,q2)))
+    E=np.array(sorted(E)); A=P[wi[E[:,0]]]; B=P[wi[E[:,1]]]; lo=np.minimum(A,B)-2e-5; hi=np.maximum(A,B)+2e-5; d=B-A; L2=(d*d).sum(1)
+    on=[]
+    for j in pts:
+        p=P[wi[j]]; c=np.nonzero((p>=lo).all(1)&(p<=hi).all(1)&(E[:,0]!=j)&(E[:,1]!=j)&(L2>1e-14))[0]
+        if not len(c): continue
+        tt=((p-A[c])*d[c]).sum(1)/L2[c]; dd=np.linalg.norm(p-A[c]-d[c]*tt[:,None],axis=1); ok=(tt>1e-3)&(tt<1-1e-3)&(dd<2e-5)
+        if ok.any():
+            b=np.argmin(np.where(ok,dd,9)); on.append((j,E[c[b],0],E[c[b],1],tt[b]))
+    m0={j:mm[j].copy() for j in pts}; rounds=0; chg=1
+    while rounds<300 and chg>1e-7:
+        chg=0; rounds+=1
+        for j,a,b,tt in on:
+            want=mm[a]*(1-tt)+mm[b]*tt; chg=max(chg,float(np.abs(want-mm[j]).max())); mm[j]=want
+    off=max([float(np.linalg.norm(mm[j]-m0[j])) for j,_,_,_ in on] or [0])
+    mvf=np.array([mm[cof[j]] for j in range(len(wi))]); Pn=P.copy(); Pn[wi,0]+=mvf[:,0]; Pn[wi,1]+=mvf[:,1]
+    mvd=np.abs(mvf).max(1)>1e-9
+    pr(f"{name} {t}: laws: o on the rows 478 / 517 / 548 / 568 / 581 / 606 / 624 / 632: {' / '.join(f'{x:.1f}' for x in o(np.array([478.,517,548,568,581,606,624,632])))} px; i on 556 / 568 / 581 / 606 / 624 / 632: {' / '.join(f'{x:.1f}' for x in i(np.array([556.,568,581,606,624,632])))} px")
+    pr(f"{name} {t}: {len(wi)} wing points, {len(pts)} places; {len(on)} places on a side they are no end of, {rounds} rounds, their move differs from the rule's own by {off*1000:.2f} mm at most; {int(mvd.sum())} points moved, level by {np.abs(mvf[:,0]).max()*1000:.1f} mm at most, up by {mvf[:,1].max()*1000:.2f} mm at most (down {-(mvf[:,1].min())*1000:.2f}); {int((mvf[:,1]>1e-9).sum())} points set up onto the row; the highest moved point y {P[wi][mvd][:,1].max():.4f}, the rearmost z {P[wi][mvd][:,2].min():.4f}")
+    return P,I,W,Pn,wi,mvf,k0
+def flips(P,Pn,I,W,t,pr=print):
+    T=I[W[I].all(1)]; u,v,_=proj(P,t); un,vn,_=proj(Pn,t)
+    def area(u,v): a,b,c=T[:,0],T[:,1],T[:,2]; return ((u[b]-u[a])*(v[c]-v[a])-(u[c]-u[a])*(v[b]-v[a]))/2
+    A0=area(u,v); A1=area(un,vn); fl=(A0*A1<0)&(np.abs(A0)>0.05)&(np.abs(A1)>0.05); big=fl&((np.abs(A0)>1)|(np.abs(A1)>1))
+    pr(f"   wing triangles whose picture area changes sign (over 0.05 px2 both ways): {int(fl.sum())}; of them over 1 px2 either way: {int(big.sum())}"+''.join(f"; ({u[T[j]].mean():.0f},{v[T[j]].mean():.0f}) {A0[j]:.1f}>{A1[j]:.1f}" for j in np.nonzero(big)[0][:10]))
+def measures(P,I,W,Pn,t,name,k0,pr=print):
+    import lower2
+    kd=np.asarray(Image.open(f'/tmp/k/thirteen/face/f7_g_{t}/{t}.wing.png').convert('L'))>127
+    hid=k0&~kd; kn=raster(Pn,I,W,t)&~hid
+    lower2.read(kn,352,562,256,f"{name} {t} offline wing map (head mask's frame)",pr=pr)
+    fr=(352,548,256) if t=='rough' else (353,517,261)
+    lower2.read(kn,*fr,f"{name} {t} offline wing map (by-colour frame)",pr=pr)
+    gone=kd&~kn; up=gone.copy(); up[556:]=False
+    pr(f"   wing px of today's kind map that the form's map has not: {int(gone.sum())}; of them over the row 556 (beside the jaw and the chin): {int(up.sum())}")
+    return kn
+if __name__=='__main__':
+    par=json.load(open(sys.argv[1])); name=sys.argv[2]
+    for t in ('rough','film'):
+        P,I,W,Pn,wi,mv,k0=build(par,t,name); flips(P,Pn,I,W,t); kn=measures(P,I,W,Pn,t,name,k0)
+        for sn,sl in (('left',slice(0,352)),('right',slice(352,768))):
+            print(f"   {sn} rows 600..636 px:",' '.join(str(int(kn[y,sl].sum())) for y in range(600,637)))
+        Image.fromarray((kn*255).astype(np.uint8)).save(f'/tmp/k/thirteen/q1/{name}.{t}.wing.png')
+        json.dump({'n':len(P),'wing':[int(x) for x in wi],'dx':[float(x) for x in mv[:,0]],'dy':[float(x) for x in mv[:,1]],'par':par},open(f'/tmp/k/thirteen/q1/{name}.{t}.table.json','w'))
+        G=json.load(open(f'/tmp/k/thirteen/face/f7_g_{t}/{t}.geom.json')); G['arrs']['position']['data']=[float(x) for x in Pn.reshape(-1)]; json.dump(G,open(f'/tmp/k/thirteen/q1/{name}.{t}.geom.json','w'))

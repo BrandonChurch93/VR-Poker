@@ -1,0 +1,28 @@
+# SCRATCH B4968 (2): the wing's triangles of a geom.json drawn offline through the fitted close eye (px centres), to design
+# the form before its one draw. No hiding by other things is done here; the misfit against a draw's own wing kind map is told.
+import json, numpy as np
+from PIL import Image
+CAM=json.load(open('/tmp/k/thirteen/q1/cam.json'))
+def load(p):
+    G=json.load(open(p)); P=np.array(G['arrs']['position']['data'],dtype=float).reshape(-1,3); I=np.array(G['index']).reshape(-1,3); W=np.zeros(len(P),bool); W[G['wing']]=True
+    return P,I,W
+def proj(P,t):
+    M=np.array(CAM[t]); p=np.c_[P,np.ones(len(P))]@M.T; return p[:,0]/p[:,2], p[:,1]/p[:,2], p[:,2]
+def raster(P,I,W,t,size=768,tris=None):
+    u,v,w=proj(P,t); out=np.zeros((size,size),bool); ks=np.nonzero(W[I].all(1))[0] if tris is None else tris
+    for k in ks:
+        a,b,c=I[k]; x0,y0,x1,y1,x2,y2=u[a],v[a],u[b],v[b],u[c],v[c]
+        den=(y1-y2)*(x0-x2)+(x2-x1)*(y0-y2)
+        if abs(den)<1e-12: continue
+        xa=max(0,int(np.floor(min(x0,x1,x2)-0.5))); xb=min(size-1,int(np.ceil(max(x0,x1,x2)-0.5))); ya=max(0,int(np.floor(min(y0,y1,y2)-0.5))); yb=min(size-1,int(np.ceil(max(y0,y1,y2)-0.5)))
+        if xb<xa or yb<ya: continue
+        xs=np.arange(xa,xb+1)+0.5; ys=np.arange(ya,yb+1)+0.5; XX,YY=np.meshgrid(xs,ys)
+        l0=((y1-y2)*(XX-x2)+(x2-x1)*(YY-y2))/den; l1=((y2-y0)*(XX-x2)+(x0-x2)*(YY-y2))/den; l2=1-l0-l1
+        out[ya:yb+1,xa:xb+1]|=(l0>=0)&(l1>=0)&(l2>=0)
+    return out
+if __name__=='__main__':
+    for name,g,d in (('today','/tmp/k/thirteen/face/f7_g_%s/%s.geom.json','/tmp/k/thirteen/face/f7_g_%s/%s.wing.png'),('O5','/tmp/k/thirteen/line/o5_%s/%s.geom.json','/tmp/k/thirteen/line/o5_%s/%s.wing.png')):
+        for t in ('rough','film'):
+            P,I,W=load(g%(t,t)); r=raster(P,I,W,t); k=np.asarray(Image.open(d%(t,t)).convert('L'))>127
+            ys=np.nonzero(k.any(1))[0]; lowr=r.copy(); lowr[:540]=False; lowk=k.copy(); lowk[:540]=False
+            print(f"{name} {t}: offline wing px {int(r.sum())}, the draw's kind map {int(k.sum())}; in the kind map and not offline {int((k&~r).sum())}; offline and not in the kind map {int((r&~k).sum())} (of them under row y 540: {int((lowr&~lowk).sum())}; kind map and not offline under row 540: {int((lowk&~lowr).sum())})")
