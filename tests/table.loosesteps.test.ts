@@ -25,6 +25,12 @@
 // before the bar was written, by a probe on ab14c7dc (rough, seed 2, the list read): 27 cuts, all "deal the
 // draw" or "dealer draws", every one on a tick his body steps; the largest step 24.97 to 60.52 mm, over
 // 50 mm on 4 of them (ticks 26332, 31056, 42092, 55152), of which his hold's own step was 5.07 to 26.53 mm.
+// THE BAR IS FOR THE CUT ALONE, AND IS NOT WIDENED TO THE TICKS AFTER IT (the first builder's word, Dec 9):
+// on the three ticks between two steps of his body the world's way takes four thirds of a tick's worth, a
+// ninth of the way, and on the longest ways of this night that is over 50 mm (to 54.82 mm, on 4 of the 27
+// ways of the draw). Those steps are NOT held to 50 mm by any row; they are under the 60 mm of the row
+// above, which holds them. The step of the tick after each cut is printed beside the cut's, with how many
+// are over 50 mm, so that it is read on every run and not hidden.
 // No browser and nothing rendered: the scene's own objects are read, as tests/table.fansteps.test.ts reads them.
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -157,7 +163,7 @@ describe("no loose thing of the table goes over 60 mm in a tick as drawn (B528, 
       let riding = 0;
       // The cuts (B5183, 3): the one that may be a cut, of the tick before, and those the tick after has borne out.
       let cutWas: { tick: number; doing: string; hold: number; steps: Map<string, number> } | null = null;
-      const cuts: { tick: number; doing: string; hold: number; most: number; id: string }[] = [];
+      const cuts: { tick: number; doing: string; hold: number; most: number; id: string; after: number }[] = [];
       for (let i = 0; i < 400000 && !world.game.over; i++) {
         n.engine.step(1);
         scene.draw(world, SEED);
@@ -237,6 +243,8 @@ describe("no loose thing of the table goes over 60 mm in a tick as drawn (B528, 
         if (cutWas) {
           let most = -1;
           let id = "";
+          // The largest step of those cards on this tick, the tick after the cut: printed, held by no bar of its own.
+          let after = 0;
           for (const t of world.things.list) {
             const d = cutWas.steps.get(t.id);
             if (d === undefined || typeof t.data.fanUp !== "number") continue;
@@ -244,8 +252,11 @@ describe("no loose thing of the table goes over 60 mm in a tick as drawn (B528, 
               most = d;
               id = t.id;
             }
+            const at = now.get(t.id);
+            const was = before.get(t.id);
+            if (at && was) after = Math.max(after, Math.hypot(at[0] - was[0], at[1] - was[1], at[2] - was[2]));
           }
-          if (most >= 0) cuts.push({ tick: cutWas.tick, doing: cutWas.doing, hold: cutWas.hold, most, id });
+          if (most >= 0) cuts.push({ tick: cutWas.tick, doing: cutWas.doing, hold: cutWas.hold, most, id, after });
           cutWas = null;
         }
         const salNow = world.men.Sal;
@@ -273,11 +284,15 @@ describe("no loose thing of the table goes over 60 mm in a tick as drawn (B528, 
       console.log(`MEASURED the same night, a man's glass drawn in his hand: steps over ${STEP_MOST_M * 1000} mm ${glasses}${glassSteps.length ? `: ${glassSteps.join("; ")}` : ""}`);
       const mm = (x: number) => (x * 1000).toFixed(2);
       const cutsOver = cuts.filter((c) => c.most > CUT_STEP_MOST_M);
-      const cutMost = cuts.reduce((a, c) => (c.most > a.most ? c : a), { tick: -1, doing: "", hold: 0, most: 0, id: "" });
+      const cutMost = cuts.reduce((a, c) => (c.most > a.most ? c : a), { tick: -1, doing: "", hold: 0, most: 0, id: "", after: 0 });
+      const afterOver = cuts.filter((c) => c.after > CUT_STEP_MOST_M);
       const cutDoing = new Map<string, number>();
       for (const c of cuts) cutDoing.set(c.doing, (cutDoing.get(c.doing) ?? 0) + 1);
       console.log(
         `MEASURED the same night, the first tick of Sal's fan on its way down (a cut): ${cuts.length} cuts (${[...cutDoing.entries()].map(([k, c]) => `${c} "${k}"`).join(", ") || "none"}); the largest step of a card of his on the cut ${cuts.length ? `${mm(Math.min(...cuts.map((c) => c.most)))} to ${mm(cutMost.most)}` : "none"} mm (the largest: tick ${cutMost.tick}, ${cutMost.id}, his L hold went ${mm(cutMost.hold)} mm); over ${CUT_STEP_MOST_M * 1000} mm on ${cutsOver.length}${cutsOver.length ? ` (${cutsOver.map((c) => `tick ${c.tick} ${mm(c.most)} mm with a hold's step of ${mm(c.hold)} mm`).join("; ")})` : ""}; every cut: ${cuts.map((c) => `${c.tick} ${mm(c.most)} (hold ${mm(c.hold)})`).join(", ")}`,
+      );
+      console.log(
+        `MEASURED the same night, NOT HELD TO ${CUT_STEP_MOST_M * 1000} MM BY ANY ROW (under the ${STEP_MOST_M * 1000} mm of the table's row): the largest step of those cards on the tick AFTER each cut ${cuts.length ? `${mm(Math.min(...cuts.map((c) => c.after)))} to ${mm(Math.max(...cuts.map((c) => c.after)))}` : "none"} mm; over ${CUT_STEP_MOST_M * 1000} mm on ${afterOver.length} of ${cuts.length}${afterOver.length ? ` (${afterOver.map((c) => `tick ${c.tick + 1} ${mm(c.after)} mm, "${c.doing}"`).join("; ")})` : ""}; every one: ${cuts.map((c) => `${c.tick + 1} ${mm(c.after)}`).join(", ")}`,
       );
       expect(onPath, "things were drawn on paths in this night").toBeGreaterThan(10000);
       expect(riding, "cards rode from a hand onto a path in this night").toBeGreaterThan(100);
