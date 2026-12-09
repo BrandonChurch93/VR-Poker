@@ -37,6 +37,7 @@ def main():
     d = sys.argv[1]; rec = json.load(open(os.path.join(d, "first_rest.record.json"))); dirty = git("status", "--porcelain")
     print("rest_box_px.py at %s, %s, headMirrored false. A FIRST READING AND NO PROOF." % (git("rev-parse", "HEAD"), "zero +changes" if not dirty else "+changes"))
     print("the stills: %s; tier %s; size %s; tick %s; %s" % (rec["how"], rec["tier"], rec["size"], rec["tick"], rec["state"]))
+    print(__doc__[__doc__.index("THE COUNT'S RULE."):__doc__.index("Writes \"zero")].rstrip())
     for eye, x in rec["eyes"].items(): print("the eye %s: from %s, aim %s, %s degrees; %s" % (eye, x["from"], x["aim"], x["fov"], x["says"]))
     for eye, (x0, y0, x1, y1) in BOX.items():
         Fs = []
