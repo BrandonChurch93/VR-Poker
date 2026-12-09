@@ -1,0 +1,277 @@
+// WHEN THE SHOP ASKS FOR SAL'S HEAD AS DRAWN (found Dec 7, 2026, 8:29 to 8:37 PM MT).
+// Since Sal's second's 80f8c892 world.men.Sal.headDrawn is a read: asking for its p or q makes his sum of that
+// tick. The shop's zones asked for both hands on every tick of every night, and MEASURED on a scratch of the shop's
+// eefc57cd with 80f8c892, tests/table.dealjoin.test.ts alone ran 70.1 s without the zones' read and 104.8 s with it;
+// three rows of tests/shop.nightover-press.test.ts ran over the default 30 s in the group (33.8, 32.8, 32.1 s).
+// The rows here: with the hands where a night leaves them the shop asks nothing of his head as drawn; with a wrist
+// or a held thing at his head, his head leant as far as the serve leans it, it asks and hears as before.
+import { existsSync, readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { config } from "../src/core/config";
+import type { Inputs, InputSource, World } from "../src/core/world";
+import { scriptedHands } from "../src/hands/sources/scripted";
+import { tablePort } from "../src/hands/table-port";
+import { startNight } from "../src/capture/worldtake";
+import { eyesOf } from "../src/scenes/table/layout";
+import { CLIPPERS_BLADE_M, DRAWN_HEAD_ASK_M, DRAWN_HEAD_LEAN_M, HEAD_REACH_M, manAt, newWorkMemory, touchesHeard, worksHeard } from "../src/shop/hears";
+
+type Vec3 = [number, number, number];
+type Quat = [number, number, number, number];
+const dist = (a: readonly number[], b: readonly number[]): number => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+const hz = config.clock.tickHz;
+
+/** The world with a row laid on Sal that counts each time p or q of his head as drawn is asked for. */
+const counting = (world: World, head: { p: Vec3; q: Quat; halfM: Vec3; radiusM: number }) => {
+  const asked = { times: 0 };
+  const row = {
+    get p(): Vec3 { asked.times += 1; return head.p; },
+    get q(): Quat { asked.times += 1; return head.q; },
+    halfM: head.halfM,
+    radiusM: head.radiusM,
+  };
+  return { world: { ...world, men: { ...world.men, Sal: { ...world.men.Sal, headDrawn: row } } } as World, asked };
+};
+/** The world with the right hand empty, its real wrist at `at`, still. */
+const wristAt = (world: World, at: Vec3): World => {
+  const more = world.hands.more!;
+  return {
+    ...world,
+    hands: { ...world.hands, right: { ...world.hands.right, holds: null }, more: { ...more, right: { ...more.right, real: { ...more.right.real, p: at }, v: [0, 0, 0], letGoAt: -1, blockedBy: null } } },
+  } as World;
+};
+/** The world with running clippers held still in the left hand, settled in its grip, at `at`. */
+const CLIPPERS_ID = "row.clippers";
+const clippersHeldAt = (world: World, at: Vec3): World => {
+  const more = world.hands.more!;
+  const thing = { id: CLIPPERS_ID, kind: "clippers", p: at, q: [0, 0, 0, 1], v: [0, 0, 0], w: [0, 0, 0], asleep: false, heldBy: "left", where: "hand", owner: "You", data: {} };
+  return {
+    ...world,
+    things: { ...world.things, list: [...world.things.list, thing] },
+    hands: { ...world.hands, left: { ...world.hands.left, holds: CLIPPERS_ID, gripBlend: 1 }, more: { ...more, left: { ...more.left, thing: { ...(more.left as { thing?: object }).thing, p: at } } } },
+  } as unknown as World;
+};
+/** The most the middle of Sal's head as drawn stood from world.men.Sal.head, in and out of a serve (MEASURED Dec 7, 2026, 7:23 PM MT, night.later seed 1987, the clippers bought), metres. */
+const LEAN_MOST_M = 0.2903;
+
+describe("the shop asks for Sal's head as drawn only when a hand or a held thing is near him", () => {
+  it("600 ticks of a night with the hands where the night leaves them: touchesHeard and manAt ask nothing of his head as drawn (p and q asked 0 times), and nothing is heard", () => {
+    const night = startNight({ preset: "night.later", seed: 1987 });
+    const world = night.engine.world as World;
+    const mem = newWorkMemory();
+    let asked = 0; let heard = 0; let wrists = 0; let nearest = Infinity; let given = 0;
+    for (let i = 0; i < 600; i++) {
+      night.engine.step(1);
+      const drawn = world.men.Sal.headDrawn;
+      if (!drawn) continue;
+      given += 1;
+      // His own numbers of this tick, read here once (this file's read, not the shop's), then counted from there on.
+      const c = counting(world, { p: [...drawn.p] as Vec3, q: [...drawn.q] as Quat, halfM: drawn.halfM, radiusM: drawn.radiusM });
+      heard += touchesHeard(c.world, undefined, world.tick, hz, mem).length;
+      for (const side of ["left", "right"] as const) {
+        const real = world.hands.more?.[side]?.real?.p;
+        if (!real) continue;
+        wrists += 1;
+        nearest = Math.min(nearest, dist(real, world.men.Sal.head as Vec3));
+        if (manAt(c.world, [real[0], real[1], real[2]]) === "Sal") heard += 1;
+      }
+      asked += c.asked.times;
+    }
+    const told = `600 ticks: his head as drawn given on ${given}; real wrists read ${wrists} times, the nearest ${(nearest * 1000).toFixed(0)} mm from world.men.Sal.head; p and q asked for ${asked} times; heard ${heard}`;
+    console.log(`MEASURED ${told}`);
+    expect(given, told).toBe(600);
+    expect(wrists, told).toBe(1200);
+    expect(heard, told).toBe(0);
+    expect(asked, told).toBe(0);
+  });
+
+  it("his head as drawn 290 mm over his stand-in head (the most the serve was measured to lean it), an empty wrist at rest 20 mm over its crown: the shop asks, and hears a hand on Sal's head", () => {
+    const night = startNight({ preset: "night.later", seed: 1987 });
+    const world = night.engine.world as World;
+    night.engine.step(30);
+    const drawn = world.men.Sal.headDrawn!;
+    const standIn = world.men.Sal.head as Vec3;
+    const head = { p: [standIn[0], standIn[1] + LEAN_MOST_M, standIn[2]] as Vec3, q: [0, 0, 0, 1] as Quat, halfM: drawn.halfM, radiusM: drawn.radiusM };
+    const wrist: Vec3 = [head.p[0], head.p[1] + head.halfM[1] + 0.02, head.p[2]];
+    const c = counting(wristAt(world, wrist), head);
+    const got = touchesHeard(c.world, undefined, world.tick, hz, newWorkMemory());
+    const told = `the wrist ${(dist(wrist, standIn) * 1000).toFixed(0)} mm from world.men.Sal.head and 20 mm over the drawn crown; p and q asked for ${c.asked.times} times; heard ${JSON.stringify(got)}`;
+    console.log(`MEASURED ${told}`);
+    expect(c.asked.times, told).toBeGreaterThan(0);
+    expect(got, told).toEqual([{ kind: "head_pat", man: "Sal" }]);
+  });
+
+  it("the same lean, a thing 0.39 m over the middle of his head as drawn (within the shop's reach of 0.4 m of it): manAt asks and the thing is at Sal", () => {
+    const night = startNight({ preset: "night.later", seed: 1987 });
+    const world = night.engine.world as World;
+    night.engine.step(30);
+    const drawn = world.men.Sal.headDrawn!;
+    const standIn = world.men.Sal.head as Vec3;
+    const leant = { p: [standIn[0], standIn[1] + LEAN_MOST_M, standIn[2]] as Vec3, q: [0, 0, 0, 1] as Quat, halfM: drawn.halfM, radiusM: drawn.radiusM };
+    const thing: Vec3 = [leant.p[0], leant.p[1] + 0.39, leant.p[2]];
+    const c = counting(world, leant);
+    const at = manAt(c.world, thing);
+    const told = `the thing ${(dist(thing, standIn) * 1000).toFixed(0)} mm from world.men.Sal.head and 390 mm from the middle of his head as drawn: at ${at}; p and q asked for ${c.asked.times} times`;
+    console.log(`MEASURED ${told}`);
+    expect(c.asked.times, told).toBeGreaterThan(0);
+    expect(at, told).toBe("Sal");
+  });
+
+  // The lead's B3179 (1), Dec 7, 2026: the hands' own gate (HEAD_GATE_M of src/hands/head-ball.ts, their d21d252d:
+  // a wrist within 0.76 m of the man's eyes of the layout) lets the hand's solid of his head be read; the shop's
+  // first look must never be narrower than it, in the hands' own measure.
+  /** The hands' gate, metres: read from their file where it is on this tree; else the number the lead's B3179 (1) names. */
+  const handsGate = (): { m: number; from: string } => {
+    const file = "src/hands/head-ball.ts";
+    const found = existsSync(file) ? /export const HEAD_GATE_M = ([0-9.]+);/.exec(readFileSync(file, "utf8")) : null;
+    return found ? { m: Number(found[1]), from: `HEAD_GATE_M of ${file}` } : { m: 0.76, from: "the number of the lead's B3179 (1); the hands' file is not on this tree" };
+  };
+
+  it("the shop's first look (DRAWN_HEAD_ASK_M) is never smaller than the hands' gate", () => {
+    const gate = handsGate();
+    const told = `DRAWN_HEAD_ASK_M ${DRAWN_HEAD_ASK_M} m; the hands' gate ${gate.m} m (${gate.from})`;
+    console.log(`MEASURED ${told}`);
+    expect(gate.m, told).toBeGreaterThan(0);
+    expect(DRAWN_HEAD_ASK_M, told).toBeGreaterThanOrEqual(gate.m);
+  });
+
+  it("a wrist 5 mm inside the hands' gate of Sal's eyes of the layout, on the side away from his stand-in head: the shop asks for his head as drawn", () => {
+    const night = startNight({ preset: "night.later", seed: 1987 });
+    const world = night.engine.world as World;
+    night.engine.step(30);
+    const drawn = world.men.Sal.headDrawn!;
+    const standIn = world.men.Sal.head as Vec3;
+    const eyes = eyesOf("Sal") as Vec3;
+    const apart = dist(eyes, standIn);
+    const away: Vec3 = apart > 1e-6 ? [(eyes[0] - standIn[0]) / apart, (eyes[1] - standIn[1]) / apart, (eyes[2] - standIn[2]) / apart] : [0, 1, 0];
+    const reach = handsGate().m - 0.005;
+    const wrist: Vec3 = [eyes[0] + away[0] * reach, eyes[1] + away[1] * reach, eyes[2] + away[2] * reach];
+    const c = counting(wristAt(world, wrist), { p: [...drawn.p] as Vec3, q: [...drawn.q] as Quat, halfM: drawn.halfM, radiusM: drawn.radiusM });
+    touchesHeard(c.world, undefined, world.tick, hz, newWorkMemory());
+    const told = `Sal's eyes of the layout ${(apart * 1000).toFixed(0)} mm from world.men.Sal.head; the wrist ${(dist(wrist, eyes) * 1000).toFixed(0)} mm from his eyes of the layout and ${(dist(wrist, standIn) * 1000).toFixed(0)} mm from world.men.Sal.head; p and q asked for ${c.asked.times} times`;
+    console.log(`MEASURED ${told}`);
+    expect(apart, told).toBeGreaterThan(0.005);
+    expect(c.asked.times, told).toBeGreaterThan(0);
+  });
+
+  // THE TAKE-OFF'S LEAN (Sal's second's a12e5c7c carries it in his sum; MEASURED Dec 7, 2026, 10:12 PM MT): staged as
+  // his tests/scene.sal.head-takeoff.test.ts stages it (Buy for the clippers on tick 30, world.shop.takeOff named
+  // for the bought thing from tick 601, 228 ticks). On every tick a thing is put 0.39 m from the middle of his head
+  // as drawn (within the shop's reach of 0.4 m of it), on the side away from his eyes of the layout.
+  // RED Dec 7, 2026, 10:12 PM MT with DRAWN_HEAD_ASK_M 0.76: not at Sal on 58 ticks (642 to 699), the thing up to
+  // 795.5 mm from his eyes of the layout. Passes at 0.80 and at 0.82 (10:13 PM MT).
+  /** How far past the top of his head as drawn (along the head's own up) the rows hold running clippers, metres: on his crown, inside the blade's reach; and clear of it, outside. The rows' own numbers. */
+  const ON_CROWN_M = 0.03;
+  const CLEAR_OF_CROWN_M = 0.15;
+  /** The place `past` metres past the top of his head as drawn, along the head's own up. */
+  const overCrown = (h: { p: readonly number[]; q: readonly number[]; halfM: readonly number[] }, past: number): Vec3 => {
+    const [x, y, z, w] = h.q as Quat;
+    const up: Vec3 = [2 * (x * y - w * z), 1 - 2 * (x * x + z * z), 2 * (y * z + w * x)];
+    const far = h.halfM[1] + past;
+    return [h.p[0] + up[0] * far, h.p[1] + up[1] * far, h.p[2] + up[2] * far];
+  };
+  /** The staged serve and take-off, read once for the rows under it. */
+  let stagedRead: { ticks: number; missed: number; firstMissed: number; lastMissed: number; farEyes: number; farEyesTick: number; farStandIn: number; thingFarEyes: number; cuts: string[]; offHair: number; firstOffHair: number; lastOffHair: number; clearCuts: string[]; clearAtHair: number; halfUp: number; since: number } | undefined;
+  const staged = () => {
+    if (stagedRead) return stagedRead;
+    const night = startNight({ preset: "night.later", seed: 1987 });
+    const world = night.engine.world as World;
+    const hands = scriptedHands(config, tablePort, night.engine.ctx.random, []) as unknown as { at(tick: number, w: Readonly<World>): Inputs };
+    let n = 0;
+    night.setSource({
+      name: "scripted",
+      gripBlend: 1,
+      at(tick: number, w: Readonly<World>): Inputs {
+        const inputs = hands.at(tick, w);
+        if (n === 30) inputs.presses.push("shop.buy:clippers");
+        n++;
+        return inputs;
+      },
+    } as unknown as InputSource);
+    const eyes = eyesOf("Sal") as Vec3;
+    const read = { ticks: 0, missed: 0, firstMissed: -1, lastMissed: -1, farEyes: 0, farEyesTick: -1, farStandIn: 0, thingFarEyes: 0, cuts: [] as string[], offHair: 0, firstOffHair: -1, lastOffHair: -1, clearCuts: [] as string[], clearAtHair: 0, halfUp: 0 };
+    // Running clippers (switched on before) held on his crown as drawn on every tick; and others held clear of it.
+    const hairMem = newWorkMemory();
+    hairMem.on.add(CLIPPERS_ID);
+    const clearMem = newWorkMemory();
+    clearMem.on.add(CLIPPERS_ID);
+    const look = (): void => {
+      const p = world.men.Sal.headDrawn?.p;
+      if (!p) return;
+      read.ticks += 1;
+      const fromEyes = dist(p, eyes);
+      if (fromEyes > read.farEyes) { read.farEyes = fromEyes; read.farEyesTick = world.tick; }
+      read.farStandIn = Math.max(read.farStandIn, dist(p, world.men.Sal.head as Vec3));
+      const away: Vec3 = fromEyes > 1e-6 ? [(p[0] - eyes[0]) / fromEyes, (p[1] - eyes[1]) / fromEyes, (p[2] - eyes[2]) / fromEyes] : [0, 1, 0];
+      const thing: Vec3 = [p[0] + away[0] * 0.39, p[1] + away[1] * 0.39, p[2] + away[2] * 0.39];
+      read.thingFarEyes = Math.max(read.thingFarEyes, dist(thing, eyes));
+      if (manAt(world, thing) !== "Sal") { read.missed += 1; if (read.firstMissed < 0) read.firstMissed = world.tick; read.lastMissed = world.tick; }
+      const drawn = world.men.Sal.headDrawn!;
+      read.halfUp = drawn.halfM[1];
+      for (const act of worksHeard(clippersHeldAt(world, overCrown(drawn, ON_CROWN_M)), undefined, hairMem)) if (act.item === "clippers" && act.kind === "cut") read.cuts.push(`${act.zone} of ${act.man} on tick ${world.tick}`);
+      for (const act of worksHeard(clippersHeldAt(world, overCrown(drawn, CLEAR_OF_CROWN_M)), undefined, clearMem)) if (act.item === "clippers" && act.kind === "cut") read.clearCuts.push(`${act.zone} of ${act.man} on tick ${world.tick}`);
+      if (clearMem.zoneAt.has(CLIPPERS_ID)) read.clearAtHair += 1;
+      if (!hairMem.zoneAt.has(CLIPPERS_ID)) { read.offHair += 1; if (read.firstOffHair < 0) read.firstOffHair = world.tick; read.lastOffHair = world.tick; }
+    };
+    for (let i = 0; i < 600; i++) { night.engine.step(1); look(); }
+    const bought = world.things.list.find((t) => typeof t.data?.bought === "string" && t.where === "table");
+    expect(bought, "the bought thing lies on the table on tick 600").toBeDefined();
+    const since = world.tick + 1;
+    for (let i = 0; i < 228 + 60; i++) {
+      night.engine.step(1);
+      (world.shop as { takeOff: unknown }).takeOff = world.tick - since < 227 ? { thing: bought!.id, since } : null;
+      look();
+    }
+    stagedRead = { ...read, since };
+    return stagedRead;
+  };
+  const stagedTold = (read: NonNullable<typeof stagedRead>): string =>
+    `${read.ticks} ticks read (the serve, then the take-off from tick ${read.since}): the middle of his head as drawn at most ${(read.farEyes * 1000).toFixed(1)} mm from his eyes of the layout (tick ${read.farEyesTick}) and ${(read.farStandIn * 1000).toFixed(1)} mm from world.men.Sal.head; the thing at most ${(read.thingFarEyes * 1000).toFixed(1)} mm from his eyes of the layout; not at Sal on ${read.missed} ticks${read.missed ? ` (${read.firstMissed} to ${read.lastMissed})` : ""}`;
+
+  it("through Sal's serve and his take-off of the clippers, a thing 0.39 m from the middle of his head as drawn on the side away from his eyes of the layout is at Sal on every tick", () => {
+    const read = staged();
+    const told = stagedTold(read);
+    console.log(`MEASURED ${told}`);
+    expect(read.ticks, told).toBe(888);
+    expect(read.missed, told).toBe(0);
+  });
+
+  // SAL'S HAIR IS ON HIS HEAD AS DRAWN (the lead's B3301 (4), B3339 (2), B3370: the stand-in for a man's hair comes
+  // out where his head as drawn is in the world). Through the same serve and take-off, running clippers held 30 mm
+  // past the top of his head as drawn (along the head's own up) are at his hair on every tick: one cut when they
+  // come, none after. And clippers held 150 mm past the top, further than the blade is long, are at it on no tick.
+  // RED Dec 8, 2026, 1:23 AM MT with his hair read at world.men.Sal.head (up to 434.7 mm from his head as drawn):
+  // clippers 0.15 m over the middle of his head as drawn not at his hair on 417 of 888 ticks, six cuts.
+  // RED Dec 8, 2026, 1:40 AM MT, the first row as it stands (not at his hair on 888 of 888 ticks, no cut), (a) with the stand-in and (b) with his hair read at the
+  // middle of his head as drawn and CLIPPERS_CUT_REACH_M (0.19 m; the top of his head is 242.9 mm over the middle).
+  it("through Sal's serve and his take-off, running clippers held 30 mm past the top of his head as drawn are at his hair on every tick: one cut when they come, none after", () => {
+    const read = staged();
+    const told = `${stagedTold(read)}; the clippers ${ON_CROWN_M} m past the top of his head as drawn (${(read.halfUp * 1000).toFixed(1)} mm over its middle), CLIPPERS_BLADE_M ${CLIPPERS_BLADE_M}: not at his hair on ${read.offHair} ticks${read.offHair > 0 ? ` (${read.firstOffHair} to ${read.lastOffHair})` : ""}; cuts heard: ${read.cuts.join("; ") || "none"}`;
+    console.log(`MEASURED ${told}`);
+    expect(read.ticks, told).toBe(888);
+    expect(read.offHair, told).toBe(0);
+    expect(read.cuts.length, told).toBe(1);
+  });
+  it("through Sal's serve and his take-off, running clippers held 150 mm past the top of his head as drawn, further off than the blade is long, are at his hair on no tick and cut nothing", () => {
+    const read = staged();
+    const told = `${stagedTold(read)}; the clippers ${CLEAR_OF_CROWN_M} m past the top of his head as drawn (${(read.halfUp * 1000).toFixed(1)} mm over its middle), CLIPPERS_BLADE_M ${CLIPPERS_BLADE_M}: at his hair on ${read.clearAtHair} ticks; cuts heard: ${read.clearCuts.join("; ") || "none"}`;
+    console.log(`MEASURED ${told}`);
+    expect(read.ticks, told).toBe(888);
+    expect(read.clearAtHair, told).toBe(0);
+    expect(read.clearCuts, told).toEqual([]);
+  });
+
+  // THE LEAN'S BOUND (the lead's B3240 (2), Dec 7, 2026). DRAWN_HEAD_ASK_M is HEAD_REACH_M plus a bound on how far
+  // the middle of his head as drawn leans from his eyes of the layout. A move of his that leans it further than the
+  // bound must show red here by name, not go unseen. The bar is this row's own number, the lead's: 0.42 m.
+  // RED Dec 7, 2026, 10:27 PM MT with the bar tried at 0.40: the lean 405.5 mm against 0.4 m; put back to 0.42 after.
+  const LEAN_BOUND_BAR_M = 0.42;
+  it("THE LEAN'S BOUND: over the staged serve and take-off the middle of Sal's head as drawn is never further than 0.42 m from his eyes of the layout, and DRAWN_HEAD_ASK_M is the shop's reach (0.4 m) plus that bound", () => {
+    const read = staged();
+    const told = `THE LEAN'S BOUND (B3240): ${stagedTold(read)}; the bound ${LEAN_BOUND_BAR_M} m; DRAWN_HEAD_ASK_M ${DRAWN_HEAD_ASK_M} m, HEAD_REACH_M ${HEAD_REACH_M} m, DRAWN_HEAD_LEAN_M ${DRAWN_HEAD_LEAN_M} m`;
+    console.log(`MEASURED ${told}`);
+    expect(read.ticks, told).toBe(888);
+    expect(read.farEyes, `${told}. A MOVE OF HIS LEANS HIS HEAD FURTHER THAN THE BOUND: the shop's look shuts before its own reach ends`).toBeLessThanOrEqual(LEAN_BOUND_BAR_M);
+    expect(DRAWN_HEAD_LEAN_M, told).toBe(LEAN_BOUND_BAR_M);
+    expect(DRAWN_HEAD_ASK_M, told).toBe(HEAD_REACH_M + DRAWN_HEAD_LEAN_M);
+  });
+});

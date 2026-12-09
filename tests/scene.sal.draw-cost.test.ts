@@ -63,6 +63,8 @@ describe("Sal draw cost (B1411 (3))", () => {
       }
       sal.dispose?.();
       const msPerTick = drawMs / ticks;
+      // A print, no bar (the lead's B3308, Dec 8, 2026): the cost read stands as a number beside the pass.
+      console.log(`DRAW COST ${tier}: sal.draw ${msPerTick.toFixed(3)} ms a tick (${drawMs.toFixed(1)} ms over ${ticks} ticks of night.first seed ${SEED}; the bar ${maxMsPerTick} ms a tick)`);
       expect(ticks).toBe(TICKS);
       expect(msPerTick, `${tier} sal.draw ${msPerTick.toFixed(3)} ms/tick (${drawMs.toFixed(1)} ms / ${ticks} ticks)`).toBeLessThanOrEqual(maxMsPerTick);
     });

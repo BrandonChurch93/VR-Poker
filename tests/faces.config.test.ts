@@ -138,9 +138,9 @@ const broad = (c: ShowcaseConfig, seeds: number[], ticks: number, modes: boolean
 
 const sha = (text: string) => createHash("sha256").update(text).digest("hex");
 
-// Re-pinned for B3367 (a) / B3327: restore EYE_LATERAL_TURN_BY_MAN.Sal { in: 30, out: 32 } over 8fddf2d6.
-// Previous pin (B3190 (1)(ii)): { faces: 32400, bytes: 62460189, sha256: "2e5419369e0e71a1bbb057353bbe15ed08f5cff00e32f5163e8fd57fc0cdacc5" }.
-const BEFORE = { faces: 32400, bytes: 62508094, sha256: "31b6e0cae98ceab5896f0e9defc7abb1f7b82ec03afb019023535bac653a71a0" };
+// Re-pinned for B3309: restore EYE_LATERAL_TURN_BY_MAN.Sal = { in: 30, out: 32 } (whole-blink occlusion) & HEAD_TURN_EASE_REF_DEG 50 -> 49.5.
+// Previous pin (c1c16b694, B3271 (2)(a)): { faces: 32400, bytes: 62673277, sha256: "663e416d14bd1c84fc966c234bd4d75e9394957664afe268285d5c7bdb9d6fd5" }.
+const BEFORE = { faces: 32400, bytes: 62721388, sha256: "8098374f0fceddef08388f6822acdade870817c8c85847b8e1e1bdde7bec83c4" };
 
 describe("the live layer's numbers come from config.faces.live", () => {
   it("the same seed and input give the same faces as before the move, tick for tick, byte for byte", () => {
