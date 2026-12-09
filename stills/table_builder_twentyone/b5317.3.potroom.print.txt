@@ -1,0 +1,55 @@
+B5317 (3): THE ONE SUM FOR WAY E. No build, no picture, no row. Numbers MINE, MEASURED by me, NOT CHECKED by the first builder.
+Headset: UNKNOWN.
+checkout: /home/user/workspace/VR-Poker on twentyone/local-fan-fourth at e08ada2440066655a8821a46396932c8e07e8653
+  (a words file over ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1; the game's code is ab14c7dc's), 0 changes.
+command (whole): /tmp/potroom.sh /home/user/prints/b5317.3.potroom.e08ada24.raw.txt
+  which runs: cp /home/user/probes/zz_potroom.test.ts tests/zz_potroom.test.ts ;
+              NO_COLOR=1 npx vitest run --project unit tests/zz_potroom.test.ts ; rm -f tests/zz_potroom.test.ts
+  START 1:51:05 PM MT (free 3193 MB), END 1:51:57 PM MT, EXIT 0, 2 passed; after: 0 changes, 0 zz.
+  probe sha256 2965885bb816e4fbe1ffe2f4904e91e00135f11762007f4425a3560a29467b67 (beside this print as zz_potroom.test.ts.txt;
+  the script as potroom.sh.txt; the raw print as b5317.3.potroom.e08ada24.raw.txt).
+
+HOW IT IS READ (mine)
+  The world alone (no drawing, no giver): night.first to its end by the made-up player, the sound's list read first.
+  The fullest tick, as my bars' file reads it: the most pieces in the pot, at the last tick on which that many lie in
+  the pot and all of them are at rest.
+  What bounds the place, from straight above, by the table's own footprintOf and shapeAt:
+    (a) every card that lies on the table on that tick (rows, deck, discards); there is no board in this game, so
+        'the board's cards' is read as the cards on the felt: MY READING;
+    (b) the ranking card; (c) every place of every list of src/scenes/table/serve-places.json as it stands
+        (223 places of 18 lists), the order's own outline at its place and turn.
+  The place: the largest box along the room's x and z (as bar 4 reads a box) that holds the ring's middle (0, 0)
+  and no mm of (a), (b), (c); a grid of 1 mm.
+  The sum, as the 14 was made (b5208.6.forecast.print.txt line 54): two deep and no piece over 0.35 out of sight,
+  so each piece shows 0.65 x 84.42 = 54.87 cm2; pieces at most = the box's area / 54.87, rounded down.
+
+THE NUMBERS (MEASURED)
+                                seed 2                          seed 1987
+  the fullest                   34 pieces, tick 15661           36 pieces, tick 62750
+  cards on the table            52 (15 row, 15 disc., 22 deck)  52 (20 row, 8 disc., 24 deck)
+  largest box, x                -133 to 72 mm (205)             -133 to 92 mm (225)
+  largest box, z                -322 to 108 mm (430)            -209 to 108 mm (317)
+  its area                      881.5 cm2                       713.3 cm2
+  in long edges of a stack      1.53 by 3.21                    1.68 by 2.37
+  PIECES THAT FIT BY AREA       16 (16.1)                       12 (12.998; 13 is one grid mm away)
+  against the fullest           34                              36
+  today's box (2.1 square)      14                              14
+  stops -x                      serve place lighter 9           serve place lighter 9
+  stops +x                      card.4 (discards)               card.7 (discards)
+  stops -z (away from player)   card.6 (deck)                   card.7 (discards)
+  stops +z (the player)         the ranking card                the ranking card
+  largest disc about (0, 0)     radius 108 mm, 366.4 cm2, 6     radius 108 mm, 366.4 cm2, 6
+  not of the three, in the box  roll.Sal.0                      none
+
+WHAT THE SUM SAYS AND DOES NOT
+  1. One number a night: 16 on seed 2 and 12 on seed 1987, against 34 and 36 at the fullest. Way E does not
+     hold the fullest pot on either night; on seed 1987 it holds fewer than today's 14.
+  2. The box of way E is 3.21 and 2.37 long edges on its broader side; bar 4 holds 1.6 to 2.1. So way E as summed
+     also passes bar 4; with bar 4 held the place cannot pass 281.4 mm square and the 14 stands.
+  3. The box is one reading of 'place': one box along x and z about (0, 0). A place that is not a box, or not about
+     (0, 0), was not summed. The disc reading gives 6 on both nights (the ranking card is 108 mm from the middle).
+  4. The serve places are all 223 as listed, whether or not an order lies there on that tick. Things not among the
+     three named (the men's and Sal's money, the ashtray, the dice, the house card) do not bound the box; on seed 2
+     Sal's roll.Sal.0 lies inside it.
+  5. The cards are where they lie on that one tick of each night; other ticks were not read.
+  6. An upper count by area only: no laying was made, so whether 16 or 12 can be LAID there is UNKNOWN.

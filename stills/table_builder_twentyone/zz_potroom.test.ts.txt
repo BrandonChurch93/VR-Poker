@@ -1,0 +1,122 @@
+// zz_potroom: THE ONE SUM FOR WAY E (the lead's B5317 (3)): how many pieces fit at the fullest tick of each night if the
+// pot's place grows as far as the cards on the felt, the ranking card and the serve places as they stand allow. A probe:
+// untracked, never committed, taken out again. Nothing is asserted but that the nights were played. The WORLD alone (no
+// drawing, no giver), night.first to its end by the made-up player on seeds 2 and 1987, the sound's list read first.
+// THE FULLEST TICK, as my bars' file reads it: the most pieces in the pot, at the last tick on which that many lie in the
+// pot and all of them are at rest.
+// WHAT BOUNDS THE PLACE, seen from straight above (outlines by the table's own footprintOf and shapeAt):
+//   (a) every card that lies on the table on that tick (kind "card", where "table": rows, deck, discards, loose);
+//   (b) the ranking card;
+//   (c) every place of every list of src/scenes/table/serve-places.json, the order's own outline at its place and turn.
+// THE PLACE: the largest box along the room's x and z (as bar 4 reads a box) that holds the ring's middle (0, 0) and no mm
+// of (a), (b), (c); on a grid of 1 mm, x -520..520, z -460..460 (a side at the grid's edge is said).
+// THE SUM, as the 14 was made: two deep and no piece over 0.35 out of sight, so each piece shows 0.65 x 84.42 cm2 = 54.87
+// cm2 of itself; pieces at most = the box's area / 54.87, rounded down. Also printed: the largest disc about (0, 0).
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import type { Thing, World } from "../src/core/world";
+import { kindOf, orderKind } from "../src/scenes/table";
+import { footprintOf, shapeAt } from "../src/scenes/table/landing";
+import { readTheList } from "../src/sound/testing/listread";
+
+const SEEDS = (process.env.ZZ_SEEDS ?? "2,1987").split(",").map(Number);
+type Poly = readonly (readonly [number, number])[];
+const X0 = -520, X1 = 520, Z0 = -460, Z1 = 460;
+const PIECE = 0.65 * 13.4 * 6.3;
+const inPoly = (x: number, z: number, p: Poly): boolean => {
+  let c = false;
+  for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
+    const a = p[i]!, b = p[j]!;
+    if (a[1] > z !== b[1] > z && x < ((b[0] - a[0]) * (z - a[1])) / (b[1] - a[1]) + a[0]) c = !c;
+  }
+  return c;
+};
+const inPot = (t: Thing): boolean => (t.kind === "stack" || t.kind === "roll" || t.kind === "bill") && !!t.data && t.data.spot === "pot";
+const atRest = (t: Thing): boolean => t.data.path !== true && t.where === "table" && t.heldBy === null;
+
+describe("zz_potroom", () => {
+  const file = JSON.parse(readFileSync(new URL("../src/scenes/table/serve-places.json", import.meta.url), "utf8")) as { places: Record<string, number[][]> };
+  const serve: { id: string; poly: Poly }[] = [];
+  for (const [item, list] of Object.entries(file.places)) {
+    const kind = orderKind(item);
+    if (!kind) continue;
+    list.forEach((p, i) => serve.push({ id: `serve ${item} ${i + 1}`, poly: shapeAt(kind, p[0]!, p[1]!, (p[2]! * Math.PI) / 180) as unknown as Poly }));
+  }
+  for (const seed of SEEDS) {
+    it(`seed ${seed}: the largest place for the pot at the fullest tick`, async () => {
+      await readTheList();
+      const n = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+      const world: World = n.engine.world;
+      const say = (s: string) => console.info(`POTROOM seed ${seed}: ${s}`);
+      let best = 0, bestTick = 0, ticks = 0;
+      let snap: { id: string; poly: Poly; what: string }[] = [], others: { id: string; kind: string; poly: Poly }[] = [], potMid = [0, 0];
+      for (let i = 0; i < 400000 && !world.game.over; i++) {
+        n.engine.step(1);
+        ticks += 1;
+        const list = world.things.list as Thing[];
+        const pot = list.filter(inPot);
+        if (pot.length < best || pot.length === 0 || !pot.every(atRest)) continue;
+        best = pot.length; bestTick = world.tick;
+        snap = []; others = [];
+        for (const t of list) {
+          if (t.where !== "table" || inPot(t)) continue;
+          const poly = footprintOf(t) as unknown as Poly;
+          if (!poly.length) continue;
+          if (t.kind === "card") snap.push({ id: t.id, poly, what: `card ${String(t.data?.spot)}` });
+          else if (t.id === "ranking_card") snap.push({ id: t.id, poly, what: "ranking card" });
+          else others.push({ id: t.id, kind: t.kind, poly });
+        }
+        potMid = [pot.reduce((s, t) => s + t.p[0], 0) / pot.length, pot.reduce((s, t) => s + t.p[2], 0) / pot.length];
+      }
+      expect(ticks).toBeGreaterThan(1000);
+      const all = [...snap, ...serve.map((s) => ({ ...s, what: "serve place" }))];
+      const W = X1 - X0 + 1, H = Z1 - Z0 + 1;
+      const owner = new Int16Array(W * H).fill(-1);
+      all.forEach((b, k) => {
+        const xs = b.poly.map((p) => p[0] * 1000), zs = b.poly.map((p) => p[1] * 1000);
+        for (let x = Math.max(X0, Math.floor(Math.min(...xs))); x <= Math.min(X1, Math.ceil(Math.max(...xs))); x++)
+          for (let z = Math.max(Z0, Math.floor(Math.min(...zs))); z <= Math.min(Z1, Math.ceil(Math.max(...zs))); z++)
+            if (owner[(z - Z0) * W + (x - X0)] === -1 && inPoly(x / 1000, z / 1000, b.poly)) owner[(z - Z0) * W + (x - X0)] = k;
+      });
+      const free = (x: number, z: number) => x >= X0 && x <= X1 && z >= Z0 && z <= Z1 && owner[(z - Z0) * W + (x - X0)] === -1;
+      say(`THE FULLEST: ${best} pieces at rest in the pot, the last such tick ${bestTick} (${ticks} ticks in the night); the pot's pieces' mean place (${(potMid[0]! * 1000).toFixed(1)}, ${(potMid[1]! * 1000).toFixed(1)}) mm`);
+      say(`WHAT BOUNDS: ${snap.filter((s) => s.what.startsWith("card")).length} cards on the table (${[...new Set(snap.filter((s) => s.what.startsWith("card")).map((s) => s.what))].map((w) => `${snap.filter((s) => s.what === w).length} ${w}`).join(", ")}), ${snap.filter((s) => s.what === "ranking card").length} ranking card, ${serve.length} serve places of ${Object.keys(file.places).length} lists; the ring's middle (0, 0) is ${free(0, 0) ? "clear of them" : `INSIDE ${all[owner[(0 - Z0) * W + (0 - X0)]!]!.id}`}`);
+      if (!free(0, 0)) return;
+      const up: number[] = [], down: number[] = [];
+      for (let x = X0; x <= X1; x++) { let u = 0; while (free(x, u + 1)) u++; let d = 0; while (free(x, -(d + 1))) d++; up[x - X0] = free(x, 0) ? u : -1; down[x - X0] = free(x, 0) ? d : -1; }
+      let bestBox = { a: 0, x0: 0, x1: 0, z0: 0, z1: 0 };
+      let uL = Infinity, dL = Infinity;
+      for (let x0 = 0; x0 >= X0 && up[x0 - X0]! >= 0; x0--) {
+        uL = Math.min(uL, up[x0 - X0]!); dL = Math.min(dL, down[x0 - X0]!);
+        let u = uL, d = dL;
+        for (let x1 = 0; x1 <= X1 && up[x1 - X0]! >= 0; x1++) {
+          u = Math.min(u, up[x1 - X0]!); d = Math.min(d, down[x1 - X0]!);
+          const a = (x1 - x0) * (u + d);
+          if (a > bestBox.a) bestBox = { a, x0, x1, z0: -d, z1: u };
+        }
+      }
+      const b = bestBox;
+      const side = (cells: [number, number][]): string => {
+        if (cells.some(([x, z]) => x < X0 || x > X1 || z < Z0 || z > Z1)) return "THE GRID'S EDGE (nothing of the three there)";
+        const ids = new Set<string>();
+        for (const [x, z] of cells) { const k = owner[(z - Z0) * W + (x - X0)]!; if (k >= 0) ids.add(`${all[k]!.id} (${all[k]!.what})`); }
+        return [...ids].slice(0, 4).join(", ") + (ids.size > 4 ? `, and ${ids.size - 4} more` : "");
+      };
+      const xs: [number, number][] = [], zsN: [number, number][] = [], zsF: [number, number][] = [], xsL: [number, number][] = [];
+      for (let z = b.z0; z <= b.z1; z++) { xs.push([b.x1 + 1, z]); xsL.push([b.x0 - 1, z]); }
+      for (let x = b.x0; x <= b.x1; x++) { zsN.push([x, b.z1 + 1]); zsF.push([x, b.z0 - 1]); }
+      const cm2 = b.a / 100;
+      say(`THE LARGEST BOX about (0, 0) clear of them: x ${b.x0} to ${b.x1} mm, z ${b.z0} to ${b.z1} mm: ${b.x1 - b.x0} by ${b.z1 - b.z0} mm = ${cm2.toFixed(1)} cm2 (${((b.x1 - b.x0) / 134).toFixed(2)} by ${((b.z1 - b.z0) / 134).toFixed(2)} long edges of a stack; bar 4 holds the broader side to 1.6 to 2.1)`);
+      say(`WHAT STOPS EACH SIDE: toward -x: ${side(xsL)} | toward +x: ${side(xs)} | toward -z (away from the player): ${side(zsF)} | toward +z (the player): ${side(zsN)}`);
+      say(`THE SUM: ${cm2.toFixed(1)} cm2 / ${PIECE.toFixed(2)} cm2 a piece = ${(cm2 / PIECE).toFixed(1)}: AT MOST ${Math.floor(cm2 / PIECE)} PIECES by area (two deep, no piece over 0.35 out of sight), against ${best} at the fullest`);
+      let r = 0;
+      const clearDisc = (rad: number): boolean => { for (let x = -rad; x <= rad; x++) for (let z = -rad; z <= rad; z++) if (x * x + z * z <= rad * rad && !free(x, z)) return false; return true; };
+      while (r < 450 && clearDisc(r + 1)) r++;
+      say(`BESIDE IT, the largest disc about (0, 0) clear of them: radius ${r} mm = ${((Math.PI * r * r) / 100).toFixed(1)} cm2: at most ${Math.floor((Math.PI * r * r) / 100 / PIECE)} pieces by area (the ring's own disc, 160 mm: 804.2 cm2, 14)`);
+      const inBox = others.filter((o) => { for (let x = b.x0; x <= b.x1; x += 1) for (let z = b.z0; z <= b.z1; z += 1) if (inPoly(x / 1000, z / 1000, o.poly)) return true; return false; });
+      say(`NOT AMONG THE THREE NAMED, but lying in that box on that tick: ${inBox.length} things: ${inBox.map((o) => o.id).join(", ") || "none"}`);
+      void kindOf;
+    }, 900000);
+  }
+});

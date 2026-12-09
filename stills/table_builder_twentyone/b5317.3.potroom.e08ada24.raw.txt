@@ -1,0 +1,39 @@
+HEAD e08ada2440066655a8821a46396932c8e07e8653 changes 0 (the probe tests/zz_potroom.test.ts untracked beside)
+PROBE /home/user/probes/zz_potroom.test.ts sha256 2965885bb816e4fbe1ffe2f4904e91e00135f11762007f4425a3560a29467b67
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/zz_potroom.test.ts   (by /tmp/potroom.sh /home/user/prints/b5317.3.potroom.e08ada24.raw.txt)
+START 1:51:05 PM free 3193 MB
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_potroom.test.ts > zz_potroom > seed 2: the largest place for the pot at the fullest tick
+POTROOM seed 2: THE FULLEST: 34 pieces at rest in the pot, the last such tick 15661 (71492 ticks in the night); the pot's pieces' mean place (1.2, -19.9) mm
+POTROOM seed 2: WHAT BOUNDS: 52 cards on the table (15 card row, 15 card discards, 22 card deck), 1 ranking card, 223 serve places of 18 lists; the ring's middle (0, 0) is clear of them
+POTROOM seed 2: THE LARGEST BOX about (0, 0) clear of them: x -133 to 72 mm, z -322 to 108 mm: 205 by 430 mm = 881.5 cm2 (1.53 by 3.21 long edges of a stack; bar 4 holds the broader side to 1.6 to 2.1)
+POTROOM seed 2: WHAT STOPS EACH SIDE: toward -x: serve lighter 9 (serve place) | toward +x: card.4 (card discards) | toward -z (away from the player): card.6 (card deck) | toward +z (the player): ranking_card (ranking card)
+POTROOM seed 2: THE SUM: 881.5 cm2 / 54.87 cm2 a piece = 16.1: AT MOST 16 PIECES by area (two deep, no piece over 0.35 out of sight), against 34 at the fullest
+POTROOM seed 2: BESIDE IT, the largest disc about (0, 0) clear of them: radius 108 mm = 366.4 cm2: at most 6 pieces by area (the ring's own disc, 160 mm: 804.2 cm2, 14)
+POTROOM seed 2: NOT AMONG THE THREE NAMED, but lying in that box on that tick: 1 things: roll.Sal.0
+
+stdout | tests/zz_potroom.test.ts > zz_potroom > seed 1987: the largest place for the pot at the fullest tick
+POTROOM seed 1987: THE FULLEST: 36 pieces at rest in the pot, the last such tick 62750 (122309 ticks in the night); the pot's pieces' mean place (-0.2, -21.1) mm
+POTROOM seed 1987: WHAT BOUNDS: 52 cards on the table (20 card row, 24 card deck, 8 card discards), 1 ranking card, 223 serve places of 18 lists; the ring's middle (0, 0) is clear of them
+POTROOM seed 1987: THE LARGEST BOX about (0, 0) clear of them: x -133 to 92 mm, z -209 to 108 mm: 225 by 317 mm = 713.3 cm2 (1.68 by 2.37 long edges of a stack; bar 4 holds the broader side to 1.6 to 2.1)
+POTROOM seed 1987: WHAT STOPS EACH SIDE: toward -x: serve lighter 9 (serve place) | toward +x: card.7 (card discards) | toward -z (away from the player): card.7 (card discards) | toward +z (the player): ranking_card (ranking card)
+POTROOM seed 1987: THE SUM: 713.3 cm2 / 54.87 cm2 a piece = 13.0: AT MOST 12 PIECES by area (two deep, no piece over 0.35 out of sight), against 36 at the fullest
+POTROOM seed 1987: BESIDE IT, the largest disc about (0, 0) clear of them: radius 108 mm = 366.4 cm2: at most 6 pieces by area (the ring's own disc, 160 mm: 804.2 cm2, 14)
+POTROOM seed 1987: NOT AMONG THE THREE NAMED, but lying in that box on that tick: 0 things: none
+
+ ✓ |unit| tests/zz_potroom.test.ts (2 tests) 48913ms
+     ✓ seed 2: the largest place for the pot at the fullest tick  18054ms
+     ✓ seed 1987: the largest place for the pot at the fullest tick  30857ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  20:51:06
+   Duration  51.43s (transform 1.82s, setup 0ms, import 2.32s, tests 48.91s, environment 0ms)
+
+EXIT 0
+END 1:51:57 PM
+Headset: UNKNOWN
+after: changes 0, zz 0
+POTROOM DONE
