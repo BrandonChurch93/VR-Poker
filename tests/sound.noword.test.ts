@@ -214,6 +214,23 @@ describe("the rows with no word that go first (B582 (1), B591)", () => {
     expect(run("Sal", "[chuckles] Hmhm.")).toEqual([]);
     expect(run("Donnie", "[chuckles] Hmhm.").join(" ")).toContain("is a verb of a sound");
     expect(run("Sal", "[chuckles] Hehehe.").join(" ")).toContain("is a verb of a sound");
+    // The lead's mail B4638 (3), Dec 8, 2026: "a third try, inside the rule as it stands; (iv) is not lifted". The
+    // strings of the lead's word on a row are held to the same lines, and the word names its mail, its stop, a string.
+    const word = (W: unknown, takesNow: { take: string; text: string }[] = []) =>
+      aloneFaults({ rows: [{ id: "F1.01", man: "Sal", sentAs: "[amused] Hmhmhm.", again: "[wry] Hmhmhmhm.", sound: "a run", onTheLeadsWord: W }, { id: "F1.05", man: "Sal", sentAs: "[chuckles] Hmhm.", again: "[low] Hmhmhm.", sound: "a run" }], aloneRule: { rows: ["F1.01", "F1.05"] } }, takesNow, syllables) as string[];
+    const by = "the lead's mail B4638 (3), Dec 8, 2026";
+    expect(word({ by, stop: 25412, strings: ["[soft] Hmhmhm.", "[deep] Hmhmhm."] })).toEqual([]);
+    expect(word({ by, stop: 25412, strings: ["[low] Hmhmhm."] }).join(" ")).toContain("F1.01 (string 1 on the lead's word, \"[low] Hmhmhm.\"): (iv) the string stands 2 times in the list");
+    expect(word({ by, stop: 25412, strings: ["[soft] Hmhmhm.", "[soft] Hmhmhm."] }).join(" ")).toContain("(iv) the string stands 2 times in the list");
+    expect(word({ by, stop: 25412, strings: ["[soft] Hmhmhm."] }, [{ take: "F1.29.take1", text: "[soft] Hmhmhm." }]).join(" ")).toContain("(iv) the string was sent before for another row (F1.29.take1)");
+    expect(word({ by, stop: 25412, strings: ["[soft] Hmhmhm."] }, [{ take: "F1.01.take1.fifth", text: "[soft] Hmhmhm." }])).toEqual([]);
+    expect(word({ by, stop: 25412, strings: ["[snickers] Hmhmhm."] }).join(" ")).toContain("(string 1 on the lead's word, \"[snickers] Hmhmhm.\"): (ii) the bracket's word \"snickers\" is a verb of a sound");
+    expect(word({ by, stop: 25412, strings: ["[soft and low] Hmhmhm."] }).join(" ")).toContain("(ii) the bracket holds 3 words, not one");
+    expect(word({ by, stop: 25412, strings: ["[soft] ..."] }).join(" ")).toContain("(i) the filler");
+    expect(word({ stop: 25412, strings: ["[soft] Hmhmhm."] }).join(" ")).toContain("names no mail");
+    expect(word({ by, strings: ["[soft] Hmhmhm."] }).join(" ")).toContain("has no stop");
+    expect(word({ by, stop: 25412, strings: [] }).join(" ")).toContain("has no string");
+    expect(word({ by: `${by}; checks passed`, stop: 25412, strings: ["[soft] Hmhmhm."] }).join(" ")).toContain("the ledger's own marks");
   });
 });
 

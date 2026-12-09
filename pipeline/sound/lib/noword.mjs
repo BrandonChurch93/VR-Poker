@@ -292,6 +292,8 @@ const stringsOf = (node, place = "", out = []) => {
   if (Array.isArray(node)) node.forEach((x, i) => stringsOf(x, `${place}[${x && typeof x === "object" && x.id ? x.id : i}]`, out));
   else if (node && typeof node === "object") for (const [k, v] of Object.entries(node)) {
     if ((k === "sentAs" || k === "again") && typeof v === "string") out.push({ place: `${place}.${k}`, text: v });
+    // the strings of a call on the lead's word after a row's two (`onTheLeadsWord.strings`; B4638 (3))
+    else if (k === "onTheLeadsWord" && v && Array.isArray(v.strings)) v.strings.forEach((x, i) => typeof x === "string" && out.push({ place: `${place}.${k}.strings[${i}]`, text: x }));
     else stringsOf(v, `${place}.${k}`, out);
   }
   return out;
@@ -309,9 +311,20 @@ export const aloneFaults = (file, takes = [], syllables = []) => {
     const row = (file.rows ?? []).find((r) => r.id === id);
     if (!row) { faults.push(`${id}: named by the rule and no row of the list`); continue; }
     if (!ALONE9.sounds.includes(row.sound)) faults.push(`${id}: (iii) the row does not say whether it is one sound, a run or a hum (\`sound\`)`);
-    for (const which of ["sentAs", "again"]) {
-      const s = row[which];
-      const at = `${id} (${which === "sentAs" ? "the string to send" : "the take again"}, ${JSON.stringify(s ?? null)})`;
+    // B4638 (3), Dec 8, 2026: "a third try, inside the rule as it stands; (iv) is not lifted". A row may carry the
+    // lead's word for calls after its two (`onTheLeadsWord`: { by, stop, strings }); each such string is held to the
+    // same five lines, and the word names its mail and its stop.
+    const W = row.onTheLeadsWord;
+    if (W !== undefined) {
+      if (!W || typeof W.by !== "string" || !W.by.trim()) faults.push(`${id}: the lead's word on the row names no mail (\`by\`)`);
+      // the mail's name goes into the ledger's note of the call: it may not hold what the ledger reads as a mark
+      else if (/;|checks? (not )?passed|failed call|refused|thrown away|cut off/i.test(W.by)) faults.push(`${id}: the lead's word on the row names its mail with the ledger's own marks in it (\`by\`: no semicolon, no "checks passed", no "check not passed")`);
+      if (!W || !(Number(W.stop) > 0)) faults.push(`${id}: the lead's word on the row has no stop (\`stop\`)`);
+      if (!W || !Array.isArray(W.strings) || W.strings.length === 0) faults.push(`${id}: the lead's word on the row has no string (\`strings\`)`);
+    }
+    const onWord = Array.isArray(W?.strings) ? W.strings : [];
+    for (const [label, s] of [["the string to send", row.sentAs], ["the take again", row.again], ...onWord.map((x, i) => [`string ${i + 1} on the lead's word`, x])]) {
+      const at = `${id} (${label}, ${JSON.stringify(s ?? null)})`;
       if (typeof s !== "string" || !s.trim()) { faults.push(`${at}: no string`); continue; }
       const brackets = s.match(/\[[^\]]*\]/g) ?? [];
       const outside = s.replace(/\[[^\]]*\]/g, " ").split(/[^\p{L}]+/u).filter(Boolean);
