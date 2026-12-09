@@ -1,0 +1,69 @@
+// A reading tool of table_builder_twenty's, no bar: where the things a bought thing makes are made and come to
+// rest, against every other thing on the set table. The table alone, the shop's slice written by hand as in
+// tests/table.made; the bought thing laid at each place of its served list (src/scenes/table/serve-places.json).
+import { it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx, type Thing } from "../src/core/world";
+import { TABLE, footprintOf, gapBetween, kindOf, makeThing, system } from "../src/scenes/table";
+import { servePlacesOf } from "../src/scenes/table/bought";
+import { qAxis } from "../src/scenes/table/kinds";
+
+const clock = clockNumbers();
+const read = (item: string, madeKind: string, place: { at: readonly number[]; yaw: number }, times: number): string => {
+  const world = emptyWorld(config, config.seed);
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+  system.init(world, ctx);
+  let tick = 0;
+  const step = (ticks = 1) => { for (let i = 0; i < ticks; i++, tick++) { world.tick = tick; system.step(world, stillInputs(tick, config), tick, ctx); world.shop.gone = []; world.shop.made = []; } };
+  step(3);
+  const from = makeThing(world.things, item, [place.at[0]!, TABLE.feltY + kindOf(item).size[1] / 2, place.at[1]!], { id: "bought.1", owner: "You", q: qAxis([0, 1, 0], place.yaw), data: { bought: "bought.1", item } });
+  step(30);
+  const others = (t: Thing): Thing[] => world.things.list.filter((g) => g && g !== t && g !== from && g.where === "table" && g.heldBy === null);
+  const nearest = (t: Thing): { mm: number; id: string } => {
+    let best = { mm: Infinity, id: "none" };
+    const mine = footprintOf(t);
+    for (const g of others(t)) {
+      // only what stands as high as the made thing lies, or lies on the felt beside it
+      const gap = gapBetween(mine, footprintOf(g)) * 1000;
+      if (gap < best.mm) best = { mm: gap, id: g.id };
+    }
+    return best;
+  };
+  const atMake: string[] = [];
+  let inAtMake = 0;
+  for (let n = 1; n <= times; n++) {
+    world.shop.made = [{ id: `made.${n}`, kind: madeKind, count: 1, from: "bought.1" }];
+    step(1);
+    const t = world.things.list.find((g) => g && g.id === `made.${n}`);
+    if (!t) { atMake.push(`made.${n} not made`); continue; }
+    const near = nearest(t);
+    if (near.mm <= 0) inAtMake++;
+    atMake.push(`made.${n} at (${(t.p[0] * 1000).toFixed(1)}, ${(t.p[2] * 1000).toFixed(1)}) ${near.mm.toFixed(2)} mm from ${near.id}`);
+    step(90);
+  }
+  step(240);
+  const atRest: string[] = [];
+  let inAtRest = 0;
+  let inStanding = 0;
+  for (let n = 1; n <= times; n++) {
+    const t = world.things.list.find((g) => g && g.id === `made.${n}`);
+    if (!t) continue;
+    const near = nearest(t);
+    if (near.mm <= 0) inAtRest++;
+    // against what is not a made thing
+    let best = { mm: Infinity, id: "none" };
+    for (const g of others(t)) {
+      if (g.data?.made !== undefined) continue;
+      const gap = gapBetween(footprintOf(t), footprintOf(g)) * 1000;
+      if (gap < best.mm) best = { mm: gap, id: g.id };
+    }
+    if (best.mm <= 0) inStanding++;
+    atRest.push(`made.${n} at (${(t.p[0] * 1000).toFixed(1)}, ${(t.p[2] * 1000).toFixed(1)}) underside ${((t.p[1] - kindOf(madeKind).size[1] / 2 - TABLE.feltY) * 1000).toFixed(2)} mm over the felt, asleep ${t.asleep}, ${near.mm.toFixed(2)} mm from ${near.id}; from what is not made ${best.mm.toFixed(2)} mm (${best.id})`);
+  }
+  return `${item} at (${place.at[0]}, ${place.at[1]}) turned ${((place.yaw * 180) / Math.PI).toFixed(0)}: of ${times} made, outline 0 mm or less from another thing when made ${inAtMake}, at rest ${inAtRest}, at rest from a thing not made ${inStanding}; the bought thing now at (${(from.p[0] * 1000).toFixed(1)}, ${(from.p[2] * 1000).toFixed(1)})\n    made: ${atMake.join("; ")}\n    at rest: ${atRest.join("; ")}`;
+};
+it("probe", { timeout: 600_000 }, () => {
+  for (const [item, madeKind] of [["camera", "print"], ["firecrackers", "firecracker"]] as const)
+    for (const place of servePlacesOf(item)) console.log(`[zzm] ${read(item, madeKind, place, 7)}`);
+});

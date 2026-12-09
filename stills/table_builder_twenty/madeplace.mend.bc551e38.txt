@@ -1,0 +1,39 @@
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/table.madeplace.test.ts > where a thing made out of a bought thing that stays is made > camera: at each place of its served list where it stays, no print of 7 is made or comes to rest nearer than 3 mm to a thing it was not made out of
+MEASURED the table alone, the set table, camera: 4 places of its list, the camera stays where laid at 4:
+  camera at (0.21, 0.13) turned 0: 7 made; nearer than 3 mm to another thing when made 0, at rest 0; the least 6.00 mm (made.1 when made, from house_card); made at the most 5.0 mm from the camera's outline
+  camera at (-0.31, 0.17) turned 75: 7 made; nearer than 3 mm to another thing when made 0, at rest 0; the least 6.95 mm (made.1 when made, from ashtray); made at the most 46.3 mm from the camera's outline
+  camera at (0.32, 0.17) turned 105: 7 made; nearer than 3 mm to another thing when made 0, at rest 0; the least 20.70 mm (made.1 when made, from dice.1); made at the most 5.0 mm from the camera's outline
+  camera at (0.21, 0.15) turned 0: 7 made; nearer than 3 mm to another thing when made 0, at rest 0; the least 4.24 mm (made.1 when made, from glass.You); made at the most 5.0 mm from the camera's outline
+
+stdout | tests/table.madeplace.test.ts > where a thing made out of a bought thing that stays is made > firecrackers: at each place of its served list where it stays, no firecracker of 7 is made or comes to rest nearer than 3 mm to a thing it was not made out of
+MEASURED the table alone, the set table, firecrackers: 6 places of its list, the firecrackers stays where laid at 6:
+  firecrackers at (0.21, 0.15) turned 0: 7 made; nearer than 3 mm to another thing when made 0, at rest 0; the least 16.12 mm (made.7 when made, from whiskey_bottle); made at the most 12.5 mm from the firecrackers's outline
+  firecrackers at (-0.33, 0.16) turned 60: 7 made; nearer than 3 mm to another thing when made 0, at rest 0; the least 3.66 mm (made.5 when made, from stack.You.12); made at the most 41.0 mm from the firecrackers's outline
+  firecrackers at (0.34, 0.16) turned 120: 7 made; nearer than 3 mm to another thing when made 0, at rest 0; the least 3.61 mm (made.3 when made, from whiskey_bottle); made at the most 12.5 mm from the firecrackers's outline
+  firecrackers at (0.18, 0.15) turned 150: 7 made; nearer than 3 mm to another thing when made 0, at rest 0; the least 3.86 mm (made.5 when made, from house_card); made at the most 65.0 mm from the firecrackers's outline
+  firecrackers at (-0.18, 0.14) turned 15: 7 made; nearer than 3 mm to another thing when made 0, at rest 0; the least 3.17 mm (made.1 when made, from ashtray); made at the most 61.0 mm from the firecrackers's outline
+  firecrackers at (0.22, 0.16) turned 0: 7 made; nearer than 3 mm to another thing when made 0, at rest 0; the least 8.24 mm (made.3 when made, from glass.You); made at the most 12.5 mm from the firecrackers's outline
+
+ ✓ |unit| tests/table.madeplace.test.ts (2 tests) 1038ms
+     ✓ camera: at each place of its served list where it stays, no print of 7 is made or comes to rest nearer than 3 mm to a thing it was not made out of  672ms
+     ✓ firecrackers: at each place of its served list where it stays, no firecracker of 7 is made or comes to rest nearer than 3 mm to a thing it was not made out of  364ms
+stdout | tests/table.made.test.ts > what a use of a bought thing makes > a roll cracked on the felt: nine loose quarters where the roll lay, the player's, and the roll gone on the same tick
+MEASURED, nine quarters out of a roll on the felt, 180 ticks on: 9 of 9 at rest; from the roll's middle 0.000 to 0.031 m; undersides from 0.0000 m over the felt, tops to 0.0157 m; the least gap between two at one height Infinity m
+
+stdout | tests/table.made.test.ts > what a use of a bought thing makes > a print out of the camera and one cracker off the string are made beside the camera and the string, which stay where they are
+MEASURED 180 ticks on: the print lies 0.126 m from the camera's middle, its underside 0.0000 m over the felt, at rest true; the camera has moved 0.0000 m. The cracker lies 0.104 m from the string's middle and 0.0000 m from where it was made, at rest true; the string has moved 0.0000 m.
+
+stdout | tests/table.made.test.ts > what a use of a bought thing makes > in a night the shop's own engine plays: a roll bought, served and cracked leaves loose quarters in world.things and no roll
+MEASURED in night.later: the shop named {"id":"made.1","kind":"quarter","count":9,"from":"bought.1"} on tick 601; 9 quarter(s) in world.things after, 9 in view; the roll is away
+
+ ✓ |unit| tests/table.made.test.ts (6 tests) 773ms
+     ✓ in a night the shop's own engine plays: a roll bought, served and cracked leaves loose quarters in world.things and no roll  426ms
+
+ Test Files  2 passed (2)
+      Tests  8 passed (8)
+   Start at  17:15:50
+   Duration  3.21s (transform 2.35s, setup 0ms, import 3.19s, tests 1.81s, environment 0ms)
+

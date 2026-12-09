@@ -1,0 +1,69 @@
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/table.madeplace.test.ts > where a thing made out of a bought thing that stays is made > camera: at each place of its served list where it stays, no print of 7 is made or comes to rest nearer than 3 mm to a thing it was not made out of
+MEASURED the table alone, the set table, camera: 4 places of its list, the camera stays where laid at 4:
+  camera at (0.21, 0.13) turned 0: 7 made; nearer than 3 mm to another thing when made 7, at rest 7; the least 0.00 mm (made.1 when made, from glass.You); made at the most 5.0 mm from the camera's outline
+  camera at (-0.31, 0.17) turned 75: 7 made; nearer than 3 mm to another thing when made 7, at rest 7; the least 0.00 mm (made.1 when made, from ashtray); made at the most 5.0 mm from the camera's outline
+  camera at (0.32, 0.17) turned 105: 7 made; nearer than 3 mm to another thing when made 0, at rest 0; the least 20.70 mm (made.1 when made, from dice.1); made at the most 5.0 mm from the camera's outline
+  camera at (0.21, 0.15) turned 0: 7 made; nearer than 3 mm to another thing when made 7, at rest 7; the least 0.00 mm (made.1 when made, from glass.You); made at the most 5.0 mm from the camera's outline
+
+stdout | tests/table.madeplace.test.ts > where a thing made out of a bought thing that stays is made > firecrackers: at each place of its served list where it stays, no firecracker of 7 is made or comes to rest nearer than 3 mm to a thing it was not made out of
+MEASURED the table alone, the set table, firecrackers: 6 places of its list, the firecrackers stays where laid at 6:
+  firecrackers at (0.21, 0.15) turned 0: 7 made; nearer than 3 mm to another thing when made 0, at rest 0; the least 18.24 mm (made.2 at rest, from glass.You); made at the most 5.0 mm from the firecrackers's outline
+  firecrackers at (-0.33, 0.16) turned 60: 7 made; nearer than 3 mm to another thing when made 0, at rest 2; the least 0.00 mm (made.2 at rest, from ashtray); made at the most 8.5 mm from the firecrackers's outline
+  firecrackers at (0.34, 0.16) turned 120: 7 made; nearer than 3 mm to another thing when made 0, at rest 3; the least 0.00 mm (made.2 at rest, from whiskey_bottle); made at the most 5.6 mm from the firecrackers's outline
+  firecrackers at (0.18, 0.15) turned 150: 7 made; nearer than 3 mm to another thing when made 0, at rest 1; the least 2.28 mm (made.3 at rest, from house_card); made at the most 5.4 mm from the firecrackers's outline
+  firecrackers at (-0.18, 0.14) turned 15: 7 made; nearer than 3 mm to another thing when made 7, at rest 3; the least 0.00 mm (made.1 when made, from ashtray); made at the most 80.9 mm from the firecrackers's outline
+  firecrackers at (0.22, 0.16) turned 0: 7 made; nearer than 3 mm to another thing when made 0, at rest 0; the least 8.24 mm (made.4 at rest, from glass.You); made at the most 5.0 mm from the firecrackers's outline
+
+ ❯ |unit| tests/table.madeplace.test.ts (2 tests | 2 failed) 1117ms
+     × camera: at each place of its served list where it stays, no print of 7 is made or comes to rest nearer than 3 mm to a thing it was not made out of 552ms
+     × firecrackers: at each place of its served list where it stays, no firecracker of 7 is made or comes to rest nearer than 3 mm to a thing it was not made out of 562ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/table.madeplace.test.ts > where a thing made out of a bought thing that stays is made > camera: at each place of its served list where it stays, no print of 7 is made or comes to rest nearer than 3 mm to a thing it was not made out of
+AssertionError: camera at (0.21, 0.13) turned 0: made nearer than 3 mm to another thing (the least 0.00 mm, made.1 when made, from glass.You): expected 7 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 7
+
+ ❯ tests/table.madeplace.test.ts:88:141
+     86|       for (const r of stay) {
+     87|         expect(r.made, `${r.said}: things made`).toBe(USES);
+     88|         expect(r.nearMade, `${r.said}: made nearer than 3 mm to anothe…
+       |                                                                                                                                             ^
+     89|         expect(r.nearRest, `${r.said}: at rest nearer than 3 mm to ano…
+     90|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| tests/table.madeplace.test.ts > where a thing made out of a bought thing that stays is made > firecrackers: at each place of its served list where it stays, no firecracker of 7 is made or comes to rest nearer than 3 mm to a thing it was not made out of
+AssertionError: firecrackers at (-0.33, 0.16) turned 60: at rest nearer than 3 mm to another thing (the least 0.00 mm, made.2 at rest, from ashtray): expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ tests/table.madeplace.test.ts:89:144
+     87|         expect(r.made, `${r.said}: things made`).toBe(USES);
+     88|         expect(r.nearMade, `${r.said}: made nearer than 3 mm to anothe…
+     89|         expect(r.nearRest, `${r.said}: at rest nearer than 3 mm to ano…
+       |                                                                                                                                                ^
+     90|       }
+     91|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  17:13:50
+   Duration  2.07s (transform 578ms, setup 0ms, import 717ms, tests 1.12s, environment 0ms)
+

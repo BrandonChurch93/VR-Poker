@@ -1,0 +1,36 @@
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/hands.betpile-men.test.ts > no man's stack lies into the player's pile (the lead's B1806, 2) > on seeds 1987, 2, 5 and 9 no stack that is not his lies into a stack of his that lies past his line
+list read: THE LIST READ (762 items, from public/audio/manifest.json on disk): 627 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 627 lines handed to the captions, 597 kept.
+[betpile-men] seed 1987: pairs of his laid as a pile (middles within 3 mm): 1
+[betpile-men] seed 2: pairs of his laid as a pile (middles within 3 mm): 1
+[betpile-men] seed 5: pairs of his laid as a pile (middles within 3 mm): 36
+[betpile-men] seed 9: pairs of his laid as a pile (middles within 3 mm): 3
+[betpile-men] pairs of his own: 0; pairs with another man's stack: 3: seed 1987 stack.Donnie.10 on or under stack.You.12, 0.9 mm into each other, first read at tick 7350; seed 1987 stack.Donnie.10 on or under stack.You.13, 0.9 mm into each other, first read at tick 8940; seed 2 stack.Donnie.13 on or under stack.You.13, 7.5 mm into each other, first read at tick 7710
+
+ ❯ |unit| tests/hands.betpile-men.test.ts (1 test | 1 failed) 32575ms
+     × on seeds 1987, 2, 5 and 9 no stack that is not his lies into a stack of his that lies past his line 32573ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/hands.betpile-men.test.ts > no man's stack lies into the player's pile (the lead's B1806, 2) > on seeds 1987, 2, 5 and 9 no stack that is not his lies into a stack of his that lies past his line
+AssertionError: pairs of a stack of his past his line with a stack that is not his, lying into each other: seed 1987 stack.Donnie.10 on or under stack.You.12, 0.9 mm into each other, first read at tick 7350; seed 1987 stack.Donnie.10 on or under stack.You.13, 0.9 mm into each other, first read at tick 8940; seed 2 stack.Donnie.13 on or under stack.You.13, 7.5 mm into each other, first read at tick 7710: expected 3 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 3
+
+ ❯ tests/hands.betpile-men.test.ts:135:156
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  17:10:07
+   Duration  34.98s (transform 1.73s, setup 0ms, import 2.23s, tests 32.57s, environment 0ms)
+
