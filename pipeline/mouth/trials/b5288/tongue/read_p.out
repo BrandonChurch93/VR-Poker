@@ -1,0 +1,30 @@
+(p0) the twin against B5266's still of the same file: px in the box that differ by more than 1 level a channel: 0 of 6666 (greatest 0); in the whole still 0 of 921600 (greatest 0)
+the twin: the tongue 259 px; under 0.25: 127; the block x 632..651, y 389..397
+the block (the twin's px under 0.25): 127 px
+   twin: lit middle colour (167, 145, 143); least and greatest of a channel 105, 181; middle luma 149.5; the number's middle 0.14; px under 0.25: 127
+   Pk  : lit middle colour (44, 32, 23); least and greatest of a channel 16, 155; middle luma 33.9; the number's middle 0.48; px under 0.25: 0
+   Ps  : lit middle colour (172, 130, 122); least and greatest of a channel 86, 189; middle luma 139.0; the number's middle 0.28; px under 0.25: 43
+   (p2) Ps over the twin, a channel: in levels [1.03, 0.897, 0.853]; in linear light [1.068, 0.788, 0.709] (the stored colour was times 0.714)
+   in linear light, middle: twin [0.3864, 0.2831, 0.2747], Ps [0.4125, 0.2232, 0.1946], Pk [0.0252, 0.0144, 0.0086]; (twin - Pk) [0.3612, 0.2687, 0.2661]; (Ps - Pk) over (twin - Pk) [1.072, 0.777, 0.699]
+the tongue's other px: 132 px
+   twin: lit middle colour (134, 79, 65); least and greatest of a channel 28, 216; middle luma 89.3; the number's middle 0.52; px under 0.25: 0
+   Pk  : lit middle colour (44, 33, 23); least and greatest of a channel 10, 214; middle luma 34.6; the number's middle 0.48; px under 0.25: 0
+   Ps  : lit middle colour (115, 69, 54); least and greatest of a channel 26, 217; middle luma 77.6; the number's middle 0.53; px under 0.25: 0
+   (p2) Ps over the twin, a channel: in levels [0.858, 0.873, 0.831]; in linear light [0.719, 0.761, 0.698] (the stored colour was times 0.714)
+   in linear light, middle: twin [0.2384, 0.0782, 0.0529], Ps [0.1714, 0.0595, 0.0369], Pk [0.0252, 0.0152, 0.0086]; (twin - Pk) [0.2132, 0.063, 0.0443]; (Ps - Pk) over (twin - Pk) [0.686, 0.703, 0.639]
+(p3) px of the box outside the tongue that change by more than 1 level between the twin and Pk: 32 of 6407 (greatest 43); in the whole still outside the box 0
+(p3) px of the box outside the tongue that change by more than 1 level between the twin and Ps: 15 of 6407 (greatest 12); in the whole still outside the box 0
+   y 384: twin (78, 47, 36); Pk (44, 33, 23); Ps (69, 43, 32)
+   y 385: twin (97, 58, 46); Pk (44, 33, 23); Ps (83, 52, 39)
+   y 386: twin (130, 76, 62); Pk (43, 31, 22); Ps (110, 66, 51)
+   y 387: twin (162, 98, 83); Pk (42, 31, 22); Ps (139, 84, 68)
+   y 388: twin (185, 120, 105); Pk (42, 31, 22); Ps (169, 104, 87)
+   y 389: twin (164, 134, 128); Pk (43, 32, 23); Ps (188, 123, 107)
+   y 390: twin (163, 139, 137); Pk (44, 33, 23); Ps (184, 128, 115)
+   y 391: twin (166, 143, 142); Pk (45, 33, 24); Ps (177, 129, 120)
+   y 392: twin (168, 146, 145); Pk (44, 33, 23); Ps (172, 131, 124)
+   y 393: twin (172, 149, 146); Pk (45, 33, 23); Ps (168, 134, 127)
+   y 394: twin (172, 150, 148); Pk (44, 33, 23); Ps (165, 133, 128)
+   y 395: twin (172, 149, 147); Pk (46, 34, 24); Ps (164, 133, 128)
+   y 396: twin (169, 148, 146); Pk (45, 34, 24); Ps (159, 130, 125)
+   y 397: twin (181, 154, 142); Pk (155, 129, 110); Ps (178, 149, 134)

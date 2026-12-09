@@ -1,0 +1,5 @@
+the tongue's px that are tongue in all 64 sub-px: 232
+the rule's own check (each px left out, its 6 nearest by twin colour within 12 levels in sum): px tested 198 of 232; misfit of a channel: middle 1.0, 90th centile 9.5, greatest 30.0 levels
+the block: 119 px; twin middle (168, 145, 144) the number 0.14; Ps (times 0.714, MEASURED) middle (173, 130, 123), the number 0.29, under 0.25: 39
+STATED forecast, the rule laid 2 times (stored colour times 0.510): the block's middle (182, 121, 104), middle luma 132.7, the number's middle 0.44, px under 0.25: 0 of 119; px whose nearest twin colours lay over 12 levels off: 63
+STATED forecast, the rule laid 3 times (stored colour times 0.364): the block's middle (169, 105, 88), middle luma 117.5, the number's middle 0.48, px under 0.25: 0 of 119; px whose nearest twin colours lay over 12 levels off: 51

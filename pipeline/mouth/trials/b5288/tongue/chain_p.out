@@ -1,0 +1,18 @@
+2:38:47 PM root 414 MB, /dev/shm 3071 MB, load 0.05, memory 5877 MB
+black: in e681627ed0d4 8458108 B; out 123765545231 8458108 B; the tongue's rows 122 (24087..24208), changed 122; COLOR_0 stored as u1 x 4; bytes that differ 366, all inside COLOR_0 on those rows
+scale 0.7142857142857143: in e681627ed0d4 8458108 B; out d1a01cc5fa1f 8458108 B; the tongue's rows 122 (24087..24208), changed 112; COLOR_0 stored as u1 x 4; bytes that differ 277, all inside COLOR_0 on those rows
+pt_twin film wide before: root 414 MB, /dev/shm 3055 MB, load 0.05, mem 5865 MB, 2:38:48 PM; head e681627ed0d4
+guard ok load 0.05 mem 5857 21:38:49
+pt_twin film wide: 82 s; /dev/shm/mi/lit/pt_twin/vince_film_cam_aaWidest.png 
+192 bake.film.note;145 log.film.wide.txt;1246427 vince_film_cam_aaWidest.png;
+pt_twin film wide after: root 414 MB, /dev/shm 3054 MB, 2:40:10 PM
+pt_Pk film wide before: root 414 MB, /dev/shm 3054 MB, load 2.27, mem 5859 MB, 2:40:10 PM; head 123765545231
+guard ok load 2.27 mem 5864 21:40:12
+pt_Pk film wide: 87 s; /dev/shm/mi/lit/pt_Pk/vince_film_cam_aaWidest.png 
+192 bake.film.note;143 log.film.wide.txt;1246141 vince_film_cam_aaWidest.png;
+pt_Pk film wide after: root 414 MB, /dev/shm 3053 MB, 2:41:38 PM
+pt_Ps film wide before: root 414 MB, /dev/shm 3053 MB, load 3.39, mem 5870 MB, 2:41:38 PM; head d1a01cc5fa1f
+guard ok load 3.39 mem 5866 21:41:40
+pt_Ps film wide: 91 s; /dev/shm/mi/lit/pt_Ps/vince_film_cam_aaWidest.png 
+192 bake.film.note;143 log.film.wide.txt;1246474 vince_film_cam_aaWidest.png;
+pt_Ps film wide after: root 414 MB, /dev/shm 3052 MB, 2:43:09 PM
