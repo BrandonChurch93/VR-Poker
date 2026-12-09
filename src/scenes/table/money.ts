@@ -10,7 +10,7 @@ import { config } from "../../core/config";
 import { valueAt } from "../../core/random";
 import { LINE, REST_CLEAR_M, SEATS, TABLE, moneySpots, type Flat } from "./layout";
 import { footprintOf, gapBetween } from "./landing";
-import { kindOf, qLying } from "./kinds";
+import { kindOf, qLying, yawOf } from "./kinds";
 import { isLow, layAt, makeThing } from "./things";
 import { holdPointOf, startPath } from "./cards";
 import { stampTop, type MoveBy } from "./handsteps";
@@ -105,11 +105,45 @@ export const makeMoney = (things: ThingsSlice, seat: SeatName, stacks: number, r
   }
 };
 
-/** Where the n-th thing in the pot lies: a loose heap inside T's pale disc, the same from the same seed. */
+/**
+ * WHERE THE POT'S STACKS LIE (a TRIAL, the lead's B5086 (3), B5126 and B5137, Dec 9, 2026). The four places
+ * of one layer: T's four banded stacks spread about the disc's middle. MEASURED on a copy of T (scale bar
+ * 285 px = 500 mm): the four bands' middles lie 53.3 to 76.9 mm from the disc's middle and the four outlines
+ * overlap. A flat stack that lies over another's corner in this game shares its space or hangs in the air, so
+ * the four are T's own places and turns moved apart until no two outlines are nearer than 2.4 mm (moved 19.0,
+ * 24.9, 24.1 and 40.5 mm), each middle 61.4 to 76.7 mm from the disc's middle, no outline nearer than 9 mm to
+ * the middle itself, and no outline past z 0.1031 when the four are turned up to 8 degrees either way (the
+ * ranking card's near edge is at z 0.1085). In the order the antes come: Donnie's, Vince's, Sal's, the
+ * player's, each the place on its own side. Metres across the felt, the turn in radians.
+ */
+const RING: readonly { at: Flat; yaw: number }[] = [
+  { at: [0.0638, -0.0426], yaw: (27.4 * Math.PI) / 180 },
+  { at: [-0.0712, 0.0285], yaw: (28.0 * Math.PI) / 180 },
+  { at: [-0.0524, -0.0558], yaw: (27.9 * Math.PI) / 180 },
+  { at: [0.0414, 0.0454], yaw: (26.0 * Math.PI) / 180 },
+];
+/** How far a layer of the heap is turned about the disc's middle at the most, from one side to the other. */
+const RING_TURN = (16 * Math.PI) / 180;
+
+/**
+ * Where the n-th thing in the pot lies, the same from the same seed: the first four at T's four places (RING),
+ * the antes; each four after them the same four turned as one about the disc's middle by up to 8 degrees
+ * either way, so that each lies with its middle on a stack of the four before (the middle moves 21.4 mm at
+ * the most; a stack is 63 mm wide). Before (to 26d2d379) the n-th place was a point on a spiral from the
+ * disc's middle with a turn of its own: the antes lay piled over the middle, and a place whose middle was on
+ * the highest stack its outline overlapped was found for one stack a layer (MEASURED with the height rule and
+ * the spiral, tests/table.potlay: 20, 20 and 14 layers at the heap's fullest against 12, 12 and 9).
+ */
 export const potPlace = (n: number): { at: Flat; yaw: number } => {
-  const angle = n * 2.399963 + valueAt(config.seed, n, 11) * 0.6;
-  const radius = Math.min(LINE.potDiscRadius - STACK.size[2] / 2, 0.018 * Math.sqrt(n));
-  return { at: [Math.cos(angle) * radius, Math.sin(angle) * radius], yaw: valueAt(config.seed, n, 12) * Math.PI * 2 };
+  const k = n > 0 ? Math.floor(n) : 0;
+  const ring = RING[k % RING.length]!;
+  const layer = Math.floor(k / RING.length);
+  if (layer === 0) return { at: [ring.at[0], ring.at[1]], yaw: ring.yaw };
+  const turn = (valueAt(config.seed, layer, 11) - 0.5) * RING_TURN;
+  const c = Math.cos(turn);
+  const s = Math.sin(turn);
+  // turned about the disc's middle as qLying turns a thing about its own
+  return { at: [ring.at[0] * c + ring.at[1] * s, -ring.at[0] * s + ring.at[1] * c], yaw: ring.yaw + turn };
 };
 
 /** New stacks for a seat, brought into the world through its own hand (a man pulls out more money; Sal breaks a roll). */
@@ -190,16 +224,66 @@ const HEAP_TRIES = 96;
  * Sal's call, the 11th piece, sent to (-0.0130, 0.0583), lay at rest on the ranking card, its underside 0.80 mm
  * over the felt (tests/table.rideover, ticks 47913 to 47917).
  */
-export const freePotPlace = (things: ThingsSlice, t: Thing, n: number): { at: Flat; yaw: number } => {
-  const first = potPlace(n);
+type HeapPlace = { at: Flat; yaw: number; under: number };
+/** A lying box in plan: its middle, the cosine and sine of its turn, its half length and half width, its top. */
+type Lying = { x: number; z: number; c: number; s: number; hl: number; hw: number; top: number };
+const lyingAt = (x: number, z: number, yaw: number, size: readonly number[], top: number): Lying => ({ x, z, c: Math.cos(yaw), s: Math.sin(yaw), hl: size[0]! / 2, hw: size[2]! / 2, top });
+/** Two outlines that touch or lie nearer than this in one another are not overlapping. */
+const SHARE_M = 1e-7;
+/** Do two lying boxes overlap in plan? By the four axes of their sides (a box's long side lies along (c, -s)). */
+const overlaps = (a: Lying, b: Lying): boolean => {
+  const dx = b.x - a.x;
+  const dz = b.z - a.z;
+  // the cosine and the sine of the turn between the two
+  const cc = a.c * b.c + a.s * b.s;
+  const ss = a.s * b.c - a.c * b.s;
+  const ac = cc < 0 ? -cc : cc;
+  const as = ss < 0 ? -ss : ss;
+  let d = dx * a.c - dz * a.s;
+  if ((d < 0 ? -d : d) - a.hl - b.hl * ac - b.hw * as > -SHARE_M) return false;
+  d = dx * a.s + dz * a.c;
+  if ((d < 0 ? -d : d) - a.hw - b.hl * as - b.hw * ac > -SHARE_M) return false;
+  d = dx * b.c - dz * b.s;
+  if ((d < 0 ? -d : d) - b.hl - a.hl * ac - a.hw * as > -SHARE_M) return false;
+  d = dx * b.s + dz * b.c;
+  if ((d < 0 ? -d : d) - b.hw - a.hl * as - a.hw * ac > -SHARE_M) return false;
+  return true;
+};
+/** Does the lying box hold the point? On its edge counts as held. */
+const holdsPoint = (a: Lying, x: number, z: number): boolean => {
+  const dx = x - a.x;
+  const dz = z - a.z;
+  const l = dx * a.c - dz * a.s;
+  const w = dx * a.s + dz * a.c;
+  return (l < 0 ? -l : l) <= a.hl && (w < 0 ? -w : w) <= a.hw;
+};
+/**
+ * THE HEAP'S HEIGHT RULE (a TRIAL, the lead's B5126 (2) and B5137 (2), Dec 9, 2026). The world gives a flat
+ * piece its height by what lies under its MIDDLE alone (things.ts, pileUnderAt). Before, the place was chosen
+ * with no look at what the piece's outline lies over, so a later stack was given a place whose middle was
+ * over the felt or a low stack while its outline overlapped a higher stack already at rest: it came to rest
+ * in that stack, or under its middle, and the world lifted the stack at rest in one tick (MEASURED on
+ * 26d2d379 by tests/table.potlay, night.first to its end on seeds 2, 1987 and 3: 22 of 200, 52 of 388 and 42
+ * of 314 stacks given such a place, to 18.00 mm under; a pot stack at rest moved 21, 64 and 50 times).
+ * Now a place is taken only when the piece comes to lie ON every flat piece of the pot its outline overlaps:
+ * the highest of them is one that holds the place's middle. Of the heap's places, from the first to
+ * HEAP_TRIES past the n-th, that are free as before and that no piece holds: the one where the piece lies
+ * lowest; of two as low, the earlier. (Before, the places were read from the n-th on; a place before it that
+ * a piece has left is now taken again.) A piece of the pot on its way is read at the place and the height it
+ * was given (`potTop`).
+ * When no place read is so (the ring full of the player's things): the same among the places clear of the two
+ * cards; then, as before, the first from the n-th on that no piece holds and that is clear of the two cards;
+ * then the n-th.
+ */
+const heapPlace = (things: ThingsSlice, t: Thing, n: number): HeapPlace => {
+  const feltTop = TABLE.feltY;
   const notTheHeaps: Flat[][] = [];
   const lows: Flat[][] = [];
   const heapAt: Flat[] = [];
-  let places: Flat[] | null = null;
-  const placeOfHeap = (x: number, z: number): boolean => {
-    if (!places) places = Array.from({ length: n + HEAP_TRIES + 1 }, (_, k) => potPlace(k).at);
-    return places.some((at) => hyp2(x - at[0], z - at[1]) <= HEAP_AT_M);
-  };
+  // every flat piece of the pot, at rest or on its way: where it lies or goes to, and its top
+  const laid: Lying[] = [];
+  const places = Array.from({ length: n + HEAP_TRIES + 1 }, (_, k) => potPlace(k));
+  const placeOfHeap = (x: number, z: number): boolean => places.some((place) => hyp2(x - place.at[0], z - place.at[1]) <= HEAP_AT_M);
   for (const g of things.list) {
     if (!g || g === t || g.kind === "card" || g.heldBy !== null) continue;
     // The ranking card and the house card lie flat and low: no place is taken where the piece would lie nearer
@@ -211,50 +295,92 @@ export const freePotPlace = (things: ThingsSlice, t: Thing, n: number): { at: Fl
     const ofPot = isMoney(g) && moneySpotOf(g) === "pot";
     // on its way (in the air or on the felt): a piece of the heap holds the place it goes to
     if (g.data.path === true) {
-      if (ofPot && Number.isFinite(Number(g.data.toX)) && Number.isFinite(Number(g.data.toZ))) heapAt.push([Number(g.data.toX), Number(g.data.toZ)]);
+      if (ofPot && Number.isFinite(Number(g.data.toX)) && Number.isFinite(Number(g.data.toZ))) {
+        heapAt.push([Number(g.data.toX), Number(g.data.toZ)]);
+        const top = Number(g.data.potTop);
+        const kind = kindOf(g.kind);
+        if (kind.flat && kind.shape === "box" && Number.isFinite(top) && Number.isFinite(Number(g.data.toYaw))) laid.push(lyingAt(Number(g.data.toX), Number(g.data.toZ), Number(g.data.toYaw), kind.size, top));
+      }
       continue;
     }
     if (g.where !== "table") continue;
-    if (ofPot && placeOfHeap(g.p[0], g.p[2])) {
-      heapAt.push([g.p[0], g.p[2]]);
-      continue;
+    if (ofPot) {
+      const kind = kindOf(g.kind);
+      if (kind.flat && kind.shape === "box") laid.push(lyingAt(g.p[0], g.p[2], yawOf(g.q), kind.size, g.p[1] + kind.size[1] / 2));
+      if (placeOfHeap(g.p[0], g.p[2])) {
+        heapAt.push([g.p[0], g.p[2]]);
+        continue;
+      }
     }
     const outline = footprintOf(g);
     if (isPastTheLine([g.p[0], g.p[2]]) || outline.some((c) => isPastTheLine(c))) notTheHeaps.push(outline);
   }
-  if (notTheHeaps.length === 0 && lows.length === 0) return first;
+  // the highest first: the first a place overlaps is the highest it overlaps
+  laid.sort((a, b) => b.top - a.top);
   const outlineAt = (place: { at: Flat; yaw: number }): Flat[] => footprintOf({ ...t, p: [place.at[0], t.p[1], place.at[1]], q: qLying(place.yaw) });
   const offTheCards = (outline: Flat[]): boolean => {
     for (const other of lows) if (gapBetween(outline, other) < REST_CLEAR_M) return false;
     return true;
   };
-  const free = (place: { at: Flat; yaw: number }): boolean => {
-    const outline = outlineAt(place);
+  const free = (outline: Flat[]): boolean => {
     for (const other of notTheHeaps) if (gapBetween(outline, other) < REST_CLEAR_M) return false;
     return offTheCards(outline);
   };
   // A place a piece went on to is held: the next piece's n-th place may be that one.
   const held = (place: { at: Flat }): boolean => heapAt.some((at) => hyp2(place.at[0] - at[0], place.at[1] - at[1]) <= HEAP_AT_M);
-  if (!held(first) && free(first)) return first;
-  for (let k = n + 1; k <= n + HEAP_TRIES; k++) {
-    const place = potPlace(k);
-    if (!held(place) && free(place)) return place;
+  const size = kindOf(t.kind).size;
+  // The top the piece would come to lie on at the place; NaN when it would lie in or under a piece it overlaps.
+  const underAt = (place: { at: Flat; yaw: number }): number => {
+    const me = lyingAt(place.at[0], place.at[1], place.yaw, size, 0);
+    let highest = Number.NaN;
+    for (const other of laid) {
+      // lower than the highest it overlaps: none of these holds it up
+      if (highest === highest && other.top < highest - 1e-6) return Number.NaN;
+      if (!overlaps(me, other)) continue;
+      highest = other.top;
+      if (holdsPoint(other, me.x, me.z)) return highest;
+    }
+    return highest === highest ? Number.NaN : feltTop;
+  };
+  for (const clear of [free, offTheCards]) {
+    let best: HeapPlace | null = null;
+    for (let k = 0; k < places.length; k++) {
+      const place = places[k]!;
+      if (held(place)) continue;
+      const under = underAt(place);
+      if (!(under === under) || (best !== null && under >= best.under - 1e-6)) continue;
+      if (!clear(outlineAt(place))) continue;
+      best = { at: place.at, yaw: place.yaw, under };
+      if (under <= feltTop + 1e-6) break;
+    }
+    if (best !== null) return best;
   }
-  // None is free of what the heap did not lay: the first that no piece holds and that is clear of the two cards.
-  for (let k = n; k <= n + HEAP_TRIES; k++) {
-    const place = k === n ? first : potPlace(k);
-    if (!held(place) && offTheCards(outlineAt(place))) return place;
+  // None lies on what it overlaps: the first from the n-th on that no piece holds and that is clear of the two cards.
+  for (let k = n; k < places.length; k++) {
+    const place = places[k]!;
+    if (!held(place) && offTheCards(outlineAt(place))) return { at: place.at, yaw: place.yaw, under: Number.NaN };
   }
-  return first;
+  const first = places[n]!;
+  return { at: first.at, yaw: first.yaw, under: Number.NaN };
+};
+/**
+ * THE HEAP PLACE A PIECE GOES TO: `heapPlace`'s place and turn (see there and the note above).
+ */
+export const freePotPlace = (things: ThingsSlice, t: Thing, n: number): { at: Flat; yaw: number } => {
+  const place = heapPlace(things, t, n);
+  return { at: place.at, yaw: place.yaw };
 };
 
 /** One piece of money becomes the pot's and goes to its place in the middle. */
 export const toPot = (things: ThingsSlice, t: Thing, tick: number, clock: ClockNumbers, delayTicks = 0, by?: MoveBy) => {
   const n = potOf(things).length;
-  const place = freePotPlace(things, t, n);
+  const place = heapPlace(things, t, n);
   t.data.spot = "pot";
   t.data.pile = -1;
   t.owner = null;
+  // The top it is to lie with, for the pieces given a place while it is on its way (heapPlace).
+  if (place.under === place.under) t.data.potTop = place.under + kindOf(t.kind).size[1];
+  else delete t.data.potTop;
   startPath(t, place.at, qLying(place.yaw), tick, clock, { slideOnly: true, delayTicks, ...(by ? { by } : {}) });
 };
 
