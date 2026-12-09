@@ -39,6 +39,13 @@ const RIDE = 16;
  * seed 9, card.9, Donnie's fold, tick 8577; with the action written on the first tick: 7 steps of 50.0 mm).
  * A made-up hand that is at the thing a fixed count after the first tick, whenever its action began, is the
  * giver's making and not a man's; the bar of 60 mm is not changed.
+ * WHY 12 (the lead's B4891 (1): "Read the men's own giver in played nights ... The row uses the least number
+ * found and stands red if it is red"). MEASURED Dec 9, 2026, on ac204eb2, hand.whole, seeds 2, 5, 9, 10, 11,
+ * the men's own givers on rough bodies (Vince and Donnie: men/reach; Sal: sal/built/handsteps), the first
+ * thing of each move with a hand's steps, touch less first tick: 65 moves, the least 12 (Vince's call, seed
+ * 11, stack.Vince.12, first 5868, touch 5880), the most 43. By man: Vince 12 to 16, Donnie 16 to 27, Sal 20
+ * to 43. The men's own givers gave no steps for a card of Vince's or Donnie's (their folds and discards: 30
+ * cards, 19 that went alone and 11 with no steps), so the least is of the stacks' and of Sal's cards' moves.
  */
 const madeUpAt = (wait: number): StepsGiver => (move) => {
   const touch = move.first + wait + 4 * (move.nth % 8);
