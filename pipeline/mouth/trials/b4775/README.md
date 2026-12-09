@@ -141,3 +141,20 @@ NOT there (the column is the skin's grey), and two px of the same kind ARE there
 of a fit before it that is not on hand (UNKNOWN which). The scan also lists single px leaning to the hollow's paint beside the right corner's rim
 (x 629..637, y 530..559; the hollow's own px end at x 628) in VT69, VT75 and VT78 and one at (381, 539) in all four: whether those are the rim's
 own px or of the same kind is UNKNOWN, not gone into. The three draws' stills are cleared.
+
+## VT78's lower row against the copy's, a print (1:20 to 1:21 AM MT, Dec 9; no draw)
+
+`lowband.py`, `lowband.vt78.txt`, from the film stills at 13.3 degrees already drawn and the copy of F2 in /tmp. The copy's mouth is seen turned
+and the draw's from the front, so widths are over each one's own upper row. No number here is a bar. MEASURED:
+
+| | lower width over upper width | lower strip over upper strip | dark between the rows over the upper strip | columns of its span that hold none | lum lower over upper |
+|---|---|---|---|---|---|
+| the copy of F2 (toothpick's columns out) | 0.82 | 0.47 (7 px over 15) | 1.67 | 21 of 121 | 1.05 |
+| VT78 film | 0.54 | 0.38 (17 px over 45) | 0.93 | 12 of 175 | 0.92 |
+| VT69 film | 0.66 | 0.38 | 0.93 | 0 of 214 | 0.96 |
+
+VT78's lower row's column heights run 20 to 23 px, then 12 to 17, down to 8, up to 17 and 26 to 27 at its right end (the steps the readers call
+blocks); the copy's run 6 to 9 px over its long piece. The pair x's film still holds no lower row px at the laugh. Against VT69 the row is 39 px
+narrower in VT78 (VT75's and VT78's lowerBackSink took its ends). SEEN in stills/mouth1/vt78_lower_row_vs_copy.png (left the copy scaled to the
+same upper row's width, right VT78): the copy's lower teeth are a thin pale band lying along the lower lip's inner line; VT78's stand as four
+blocks in the opening's middle, apart from the lip's line at both ends, with dark red under their left and right ends.
