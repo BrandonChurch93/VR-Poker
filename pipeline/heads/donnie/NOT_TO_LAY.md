@@ -41,8 +41,17 @@ No record but the head's own is remade here.
   folder of Vince's head.
 - kit/PROGRESS.md: the kit's words, 657a61c8 three times.
 - pipeline/heads/donnie/tripo/line_above_the_tooth_tops_on_the_
-  join.json: the head's own. It reads the fitted rough 6d6ee6fb,
-  so the row of rough_mouth_on_the_join.test.mjs is red while
-  the rough before the mouth lies here. It cannot be read again
-  before a fitted rough stands; the head's builder reads it
-  again then.
+  join.json: the head's own, REMADE in this branch's second
+  commit. It read the line's fitted rough 6d6ee6fb; it now reads
+  the rough the second mouth's fit writes over this pair, sha256
+  695d329a (STATED by him, 1:31 PM MT, Dec 9; the same bytes as
+  his pair fs1's rough). MEASURED by the line's own
+  line_on_the_join_row.py: 23 of 167 columns on gl and 23 of 167
+  on ss (57 px each), against the row's 73. The two stills were
+  drawn in page tree c72fe573a (look.json e592d923, the same as
+  this line's) by the head's still tool that names the root at
+  every hook. The row of rough_mouth_on_the_join.test.mjs stays
+  red ON THIS BRANCH, where the rough before the mouth lies
+  (0ede6f9a); the record is of 695d329a and the row takes it
+  only where that file lies at public/assets/men/donnie-head.
+  rough.glb. The row is NOT RUN on such a tree by the head.
