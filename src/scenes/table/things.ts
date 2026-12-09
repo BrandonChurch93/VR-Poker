@@ -865,6 +865,8 @@ const partsInPost = (m: { readonly x: number; readonly z: number; readonly r: nu
   return false;
 };
 const PART_AT: Vec3 = [0, 0, 0];
+/** heldRound's: how often the fan's turn round a head is made smaller for its whole step to be within `stepM`. */
+const ROUND_AGAIN = 6;
 /** heldRound's: is the thing at `p`, and each of its `parts`, in no solid. */
 const partsClear = (p: Readonly<Vec3>, half: number, radius: number, heads: readonly Readonly<HeadSolid>[], parts: readonly number[] | null): boolean => {
   if (parts === null) return insideASolid(p as Vec3, half, radius, heads) === null;
@@ -897,7 +899,7 @@ const partsClear = (p: Readonly<Vec3>, half: number, radius: number, heads: read
  * before; 0 for none) and does not turn back. Given back: 0 when `out` is left as it is; 2 or 3 when it went
  * round a post, the one way or the other (the caller keeps it as `side` 1 or -1); 1 else.
  */
-export const heldRound = (headsSaid: HeadsSaid, was: Readonly<Vec3>, out: Vec3, half: number, radius: number, lagging: boolean, stepM: number, parts: readonly number[] | null = null, sits: Readonly<Vec3> | null = null, side = 0): 0 | 1 | 2 | 3 => {
+export const heldRound = (headsSaid: HeadsSaid, was: Readonly<Vec3>, out: Vec3, half: number, radius: number, lagging: boolean, stepM: number, parts: readonly number[] | null = null, sits: Readonly<Vec3> | null = null, side = 0, on = 0): 0 | 1 | 2 | 3 => {
   const ox = out[0];
   const oy = out[1];
   const oz = out[2];
@@ -956,15 +958,37 @@ export const heldRound = (headsSaid: HeadsSaid, was: Readonly<Vec3>, out: Vec3, 
     const most = stepM / dWas;
     if (turn > most) turn = most;
     else if (turn < -most) turn = -most;
-    const ux = Math.cos(a0 + turn);
-    const uz = Math.sin(a0 + turn);
+    let ux = Math.cos(a0 + turn);
+    let uz = Math.sin(a0 + turn);
     let lo = 0;
-    let hi = hd.a + radius + reach + 2 * hd.up * hyp2(hd.k1, hd.k2) + HELD_ROUND.stepM;
+    const top = hd.a + radius + reach + 2 * hd.up * hyp2(hd.k1, hd.k2) + HELD_ROUND.stepM;
+    let hi = top;
     if (partsMeet(hd, cx + ux * hi, ey, cz + uz * hi, half, radius, parts)) continue;
     for (let k = 0; k < HELD_ROUND.halvings; k++) {
       const mid = (lo + hi) / 2;
       if (partsMeet(hd, cx + ux * mid, ey, cz + uz * mid, half, radius, parts)) lo = mid;
       else hi = mid;
+    }
+    // THE FAN'S STEP ROUND HIS HEAD IS ITS WHOLE STEP (B5070, Dec 9, 2026). The turn is bounded by a step along
+    // the cut; the skin on the new line may stand nearer or further and the height be another, and the step
+    // was the arc and both (45.6 mm for 40). While the fan's whole step is over `stepM` the turn is made
+    // smaller, the height left as it is, and the skin found anew.
+    for (let again = 0; parts !== null && again < ROUND_AGAIN && hyp3(cx + ux * hi - was[0], ey - was[1], cz + uz * hi - was[2]) > stepM; again++) {
+      const up = Math.abs(ey - was[1]);
+      // What is left for the turn once the height is gone, against what the turn and the skin took.
+      const flatWent = hyp2(cx + ux * hi - was[0], cz + uz * hi - was[2]);
+      const flatMay = up < stepM ? Math.sqrt(stepM * stepM - up * up) : 0;
+      turn *= flatWent > 1e-9 ? Math.min(1, flatMay / flatWent) * 0.98 : 0;
+      ux = Math.cos(a0 + turn);
+      uz = Math.sin(a0 + turn);
+      lo = 0;
+      hi = top;
+      if (partsMeet(hd, cx + ux * hi, ey, cz + uz * hi, half, radius, parts)) break;
+      for (let k = 0; k < HELD_ROUND.halvings; k++) {
+        const mid = (lo + hi) / 2;
+        if (partsMeet(hd, cx + ux * mid, ey, cz + uz * mid, half, radius, parts)) lo = mid;
+        else hi = mid;
+      }
     }
     out[0] = cx + ux * hi;
     out[1] = ey;
@@ -1028,7 +1052,19 @@ export const heldRound = (headsSaid: HeadsSaid, was: Readonly<Vec3>, out: Vec3, 
     out[2] = oz;
     return 0;
   }
-  if (!lagging) return 0;
+  if (!lagging) {
+    // Kept out and no more on the tick before (the fan, `on`: its pace), and put further than that: straight on.
+    const all = hyp3(ox - was[0], oy - was[1], oz - was[2]);
+    if (!(on > 0) || !(all > on)) return 0;
+    out[0] = was[0] + ((ox - was[0]) * on) / all;
+    out[1] = was[1] + ((oy - was[1]) * on) / all;
+    out[2] = was[2] + ((oz - was[2]) * on) / all;
+    if (partsClear(out, half, radius, heads, parts)) return 1;
+    out[0] = ox;
+    out[1] = oy;
+    out[2] = oz;
+    return 0;
+  }
   // Round his head or his post and not yet in the hand: straight on toward it.
   out[0] = was[0] + ((ox - was[0]) * stepM) / far;
   out[2] = was[2] + ((oz - was[2]) * stepM) / far;
