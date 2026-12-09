@@ -1,0 +1,37 @@
+BARS, words only, before any trial (the lead's B5223 (b), Dec 9, 2026): Donnie's line 417
+src/scenes/donnie/built/man.ts at 8fc1c9908f1bf8c9c91203e0f50a52bfa0dd1823, in `paceBeforeOf`, the branch taken when the
+action before is not read as it was drawn (`if (!exact)`):
+  line 416  const at = Math.min(lookTickBefore(st), lookTickBefore({ actionSince: cameIn.since, lookSince: st.lookSince }));
+  line 417  paceWas = { before: faceOf(at, wasSip ? 0 : lookOffAt(sips, cameIn.before, SIP_RELEASE.Donnie)).shoulders.yaw, band: cameIn.band, sip: wasSip };
+
+WHAT IS KNOWN TODAY (MEASURED on 8fc1c990, rough, seeds 2 / 1987 / 3, every tick, the list read first, his reach made; a
+print and counts, not a proof: agent/men-glass-holds-prints 1c68b962, prints/reach-donnie-8fc1c990/reach.donnie.P.txt):
+- the line is read on 12,344 / 23,184 / 21,040 ticks;
+- its answer is apart between the join in steps and the smooth join on 232 / 100 / 0 ticks:
+    seed 2, ticks 21,704 to 21,803 (laugh), the read's tick 21,495: 0.073305 in steps, 0.057913 smooth (0.015392 rad);
+    seed 2, ticks 48,108 to 48,239 (idle), the read's tick 47,979: the same two answers;
+    seed 1987, ticks 118,624 to 118,723 (lean back), the read's tick 118,471: -0.001340 in steps, -0.005217 smooth (0.003877 rad);
+- it is NOT seen in what is drawn: the shoulders' yaw drawn and `pace.before` are 0 apart between the joins on every
+  tick of the three nights.
+STATED, read from the code: the read after it (line 433) takes its tick at his body's last whole step when joined
+smooth (`lookTick - sinceBodyStep(lookTick, stepFrom, k)`, the lead's B4690 (1)); line 417 takes `at` as it is.
+UNKNOWN: why the difference is not drawn; the film tier; any night but the three.
+
+THE BARS FOR A HOLD AT LINE 417 (all four, on the three nights, rough, the list read first, his reach made):
+ 1. Line 417 answers the same on the two joins on every tick: 0 ticks apart where 232 / 100 / 0 stand today.
+ 2. Nothing drawn moves: joined smooth, the shoulders' yaw drawn and `pace.before` are on every tick what the file as it
+    is draws (0 ticks apart, to 1e-9 rad); joined in steps the file is the same by its own words (the hold is taken only
+    when joined smooth) and is counted the same.
+ 3. Every other read of the look's turn at another tick answers as today: line 434, 472 and 514 alike on the two joins;
+    line 635's else branch apart on 0 / 20 / 0 ticks as today (it is not this line's to mend).
+ 4. tsc 0; and in a commit of the line, were one ever ruled: tests/men.pacejoin 3 of 3 and tests/men.joinread 3 of 3 as
+    they read today. (Not read in the trial: the trial stands in a scratch probe's copy, not in the file.)
+
+THE ROW: none is proposed. Nothing drawn differs today, so a row on what is drawn cannot be seen red and would not be
+kept; a row on the line's own answer needs a hook in his man.ts, which is not mine to write.
+
+THE ONE TRIAL, on scratch: a scratch copy of the file with `at` of line 416 taken, when joined smooth, at his body's last
+whole step of then (`at - sinceBodyStep(at, from, k)`, `from` the start of the action `at` lies in: `cameIn.since` where
+`at` is not before it, else the start of the action before that where the slice holds it, else `at` itself), read beside
+the file as it is. It is a count, not a proof. Whatever it reads, nothing in src/scenes/donnie/built/man.ts is written
+by me: the lines go to the lead, and to the file's owner on the lead's word.
