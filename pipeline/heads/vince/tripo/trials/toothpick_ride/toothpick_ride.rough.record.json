@@ -1,0 +1,58 @@
+{
+ "what": "the trial \"toothpick ride\": a head file with the node toothpick's translation and its extras.rideM.jawOpen changed in the list's text, nothing else",
+ "read": {
+  "file": "built/vince-head.rough.glb",
+  "bytes": 3539896,
+  "blob": "b8de1b3f95d5de4ba7b3567688b892013957f8fc",
+  "listBytes": 39064,
+  "listPadding": 0,
+  "listWithoutPadding": 39064
+ },
+ "translation": {
+  "was": "[0.02101684784775369,-0.10494503160112065,0.054215607461056414]",
+  "is": "[0.017217,-0.099145,0.050216]"
+ },
+ "rideM.jawOpen": {
+  "was": "[0.000836,-0.046219,-0.024974]",
+  "is": "[0.000836,-0.051719,-0.024974]"
+ },
+ "toWrite": {
+  "listWithoutPadding": 39030,
+  "listPadding": 2,
+  "listBytes": 39032,
+  "bytes": 3539864,
+  "bytesAgainstTheReadFile": -32
+ },
+ "written": {
+  "file": "/tmp/vh/tpick/vince-head.rough.glb",
+  "bytes": 3539864,
+  "blob": "fa817114bee0bdd75c37b359b385cac3c53397a0",
+  "sha256": "2477753ed637d5c298f2037a1f87e01b52ad96c3a85519f1cd136a5347557519",
+  "listBytes": 39032
+ },
+ "K3": {
+  "binarySha256Read": "76f05218a42b3dd19c42942dc3dd15215a7e7cc31ce1609b4b820b8d7716768b",
+  "binarySha256Written": "76f05218a42b3dd19c42942dc3dd15215a7e7cc31ce1609b4b820b8d7716768b",
+  "binaryPartByteForByte": true,
+  "placesOfTheParsedListThatDiffer": [
+   "/nodes/2/extras/rideM/jawOpen/1",
+   "/nodes/2/translation/0",
+   "/nodes/2/translation/1",
+   "/nodes/2/translation/2"
+  ],
+  "allInsideTheTwoArrays": true,
+  "theSixNumbersAsAsked": true,
+  "translationRead": [
+   0.017217,
+   -0.099145,
+   0.050216
+  ],
+  "rideMJawOpenRead": [
+   0.000836,
+   -0.051719,
+   -0.024974
+  ],
+  "everyOtherCharacterOfTheListEqual": true,
+  "met": true
+ }
+}
