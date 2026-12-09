@@ -1,0 +1,20 @@
+HEAD 4c5cad5583920920c384658c81ec1026e75c5ee2 changes:  M src/scenes/table/bought.ts  M src/scenes/table/kinds.ts 
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/table.dartflights.test.ts
+START 3:05:46 AM
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+stdout | tests/table.dartflights.test.ts > the darts of one order as they are drawn, where the table lays them (B4819 (1), B4843 (1)) > three darts are an order, and the shop draws each of them
+MEASURED the darts of one order: the kind's box 12.00 x 12.00 x 140.00 mm, the order's outline 52.00 x 12.00 x 140.00 mm; as the table's serve lays them (step across, step along, mm; turn from the order's, deg): (-15.00, 0.00; 0.0) (0.00, 0.00; 180.0) (15.00, 0.00; 0.0)
+rough, the order turned 0.0 deg: bought.1 and bought.1.2: middles 15.00 mm apart, drawn 1.25 mm apart; bought.1 and bought.1.3: middles 30.00 mm apart, drawn 8.00 mm apart; bought.1.2 and bought.1.3: middles 15.00 mm apart, drawn 1.25 mm apart; the three as drawn 52.00 mm across, -0.00 mm outside the order's outline across it, 0.00 mm along it
+rough, the order turned 34.4 deg: bought.1 and bought.1.2: middles 15.00 mm apart, drawn 1.25 mm apart; bought.1 and bought.1.3: middles 30.00 mm apart, drawn 8.00 mm apart; bought.1.2 and bought.1.3: middles 15.00 mm apart, drawn 1.25 mm apart; the three as drawn 52.00 mm across, -0.00 mm outside the order's outline across it, 0.00 mm along it
+rough, the order turned -68.8 deg: bought.1 and bought.1.2: middles 15.00 mm apart, drawn 1.25 mm apart; bought.1 and bought.1.3: middles 30.00 mm apart, drawn 8.00 mm apart; bought.1.2 and bought.1.3: middles 15.00 mm apart, drawn 1.25 mm apart; the three as drawn 52.00 mm across, -0.00 mm outside the order's outline across it, 0.00 mm along it
+rough, the order turned 90.0 deg: bought.1 and bought.1.2: middles 15.00 mm apart, drawn 1.25 mm apart; bought.1 and bought.1.3: middles 30.00 mm apart, drawn 8.00 mm apart; bought.1.2 and bought.1.3: middles 15.00 mm apart, drawn 1.25 mm apart; the three as drawn 52.00 mm across, -0.00 mm outside the order's outline across it, 0.00 mm along it
+film, the order turned 0.0 deg: bought.1 and bought.1.2: middles 15.00 mm apart, drawn 1.25 mm apart; bought.1 and bought.1.3: middles 30.00 mm apart, drawn 8.00 mm apart; bought.1.2 and bought.1.3: middles 15.00 mm apart, drawn 1.25 mm apart; the three as drawn 52.00 mm across, -0.00 mm outside the order's outline across it, 0.00 mm along it
+film, the order turned 34.4 deg: bought.1 and bought.1.2: middles 15.00 mm apart, drawn 1.25 mm apart; bought.1 and bought.1.3: middles 30.00 mm apart, drawn 8.00 mm apart; bought.1.2 and bought.1.3: middles 15.00 mm apart, drawn 1.25 mm apart; the three as drawn 52.00 mm across, -0.00 mm outside the order's outline across it, 0.00 mm along it
+film, the order turned -68.8 deg: bought.1 and bought.1.2: middles 15.00 mm apart, drawn 1.25 mm apart; bought.1 and bought.1.3: middles 30.00 mm apart, drawn 8.00 mm apart; bought.1.2 and bought.1.3: middles 15.00 mm apart, drawn 1.25 mm apart; the three as drawn 52.00 mm across, -0.00 mm outside the order's outline across it, 0.00 mm along it
+film, the order turned 90.0 deg: bought.1 and bought.1.2: middles 15.00 mm apart, drawn 1.25 mm apart; bought.1 and bought.1.3: middles 30.00 mm apart, drawn 8.00 mm apart; bought.1.2 and bought.1.3: middles 15.00 mm apart, drawn 1.25 mm apart; the three as drawn 52.00 mm across, -0.00 mm outside the order's outline across it, 0.00 mm along it
+ ✓ |unit| tests/table.dartflights.test.ts (3 tests) 5ms
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  10:05:47
+   Duration  1.13s (transform 564ms, setup 0ms, import 940ms, tests 5ms, environment 0ms)
+END 3:05:48 AM

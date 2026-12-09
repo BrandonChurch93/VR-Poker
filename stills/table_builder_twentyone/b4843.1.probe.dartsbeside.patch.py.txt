@@ -1,0 +1,47 @@
+# The (a) trial of B4843 (1), applied to a tree at 26d2d379 (or the TEST commit over it): the beside distance of
+# the darts alone. python3 /home/user/probes/dartsbeside.patch.py /home/user/workspace/VR-Poker a1 | a2
+#   a1: BOUGHT's row may name besideM; the darts' row names 0.011 (pitch 23 mm; the order's outline 58 mm).
+#   a2: over a1: BOUGHT's row may name drawnAcrossM; the darts' row names 0.022 (the order's outline 68 mm).
+import sys
+root = sys.argv[1]; step = sys.argv[2]
+def sub(path, old, new):
+    p = f"{root}/{path}"; s = open(p).read(); assert s.count(old) == 1, (path, old[:60], s.count(old)); open(p, "w").write(s.replace(old, new))
+if step == "a1":
+    sub("src/scenes/table/kinds.ts",
+ ''' * `<uid>.2`, `<uid>.3`. The count of darts is config shop.dartsPerBuy (tests/shop.kinds.test.ts holds them equal).
+ */
+export const BOUGHT: Record<string, { kind: string; count: number }> = {''',
+ ''' * `<uid>.2`, `<uid>.3`. The count of darts is config shop.dartsPerBuy (tests/shop.kinds.test.ts holds them equal).
+ * `besideM`: how far apart the things of one order are laid, box to box, where that is not SERVE.besideM. It is
+ * the darts' alone (the lead's B4843 (1)): a dart's box is 12 mm across and the dart is drawn 22 mm across at its
+ * flights, so side by side in one turn the drawn darts are 1 mm apart when their middles are 23 mm apart: 11 mm
+ * from box to box (tests/table.dartflights). The dice keep SERVE.besideM.
+ */
+export const BOUGHT: Record<string, { kind: string; count: number; besideM?: number }> = {''')
+    sub("src/scenes/table/kinds.ts", '''  darts: { kind: "dart", count: 3 },''', '''  darts: { kind: "dart", count: 3, besideM: 0.011 },''')
+    sub("src/scenes/table/bought.ts",
+ '''  return { ...kind, shape: "box", size: [count * kind.size[0] + (count - 1) * SERVE.besideM, kind.size[1], kind.size[2]] };
+};''',
+ '''  return { ...kind, shape: "box", size: [count * kind.size[0] + (count - 1) * besideOf(item), kind.size[1], kind.size[2]] };
+};
+/** How far apart, box to box, the things of one order are laid: the order's own where BOUGHT names it (the darts), else SERVE.besideM. */
+export const besideOf = (item: string): number => BOUGHT[item]?.besideM ?? SERVE.besideM;''')
+    sub("src/scenes/table/bought.ts",
+ '''  const a = (n - (count - 1) / 2) * (kindOf(row.kind).size[0] + SERVE.besideM);''',
+ '''  const a = (n - (count - 1) / 2) * (kindOf(row.kind).size[0] + besideOf(item));''')
+elif step == "a2":
+    sub("src/scenes/table/kinds.ts",
+ ''' * from box to box (tests/table.dartflights). The dice keep SERVE.besideM.
+ */
+export const BOUGHT: Record<string, { kind: string; count: number; besideM?: number }> = {''',
+ ''' * from box to box (tests/table.dartflights). The dice keep SERVE.besideM.
+ * `drawnAcrossM`: how broad one thing of the order is drawn, where that is more than its box: the order's
+ * outline, by which its place is chosen, is as wide as the things as drawn (the darts: 22 mm, so 68 mm).
+ */
+export const BOUGHT: Record<string, { kind: string; count: number; besideM?: number; drawnAcrossM?: number }> = {''')
+    sub("src/scenes/table/kinds.ts", '''  darts: { kind: "dart", count: 3, besideM: 0.011 },''', '''  darts: { kind: "dart", count: 3, besideM: 0.011, drawnAcrossM: 0.022 },''')
+    sub("src/scenes/table/bought.ts",
+ '''  return { ...kind, shape: "box", size: [count * kind.size[0] + (count - 1) * besideOf(item), kind.size[1], kind.size[2]] };''',
+ '''  // From the first thing's middle to the last's, and half a thing as it is drawn at either end.
+  return { ...kind, shape: "box", size: [(count - 1) * (kind.size[0] + besideOf(item)) + (row.drawnAcrossM ?? kind.size[0]), kind.size[1], kind.size[2]] };''')
+print("applied", step)

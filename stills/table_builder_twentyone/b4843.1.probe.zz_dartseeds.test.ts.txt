@@ -1,0 +1,68 @@
+// PROBE, never committed (taken out again): the lead's B4819 (1), a bar before the draw: the three darts of one
+// order whole on the felt and 1 mm clear of all else on seeds 2, 1987, 5 and 9. night.first, the player played
+// by the game, darts bought by a scripted press at tick 30 (as B4796 (5)'s take). The night is stepped to the
+// first tick on which the darts are off their way, the serve is over and they have not moved for 60 ticks; then
+// 2,000 ticks more, and the least room over those is kept too.
+// NO_COLOR=1 npx vitest run --project unit tests/zz_dartseeds.test.ts
+import { describe, expect, it } from "vitest";
+import type { Thing } from "../src/core/world";
+import { startNight } from "../src/capture/worldtake";
+import { TABLE } from "../src/scenes/table/layout";
+import { footprintOf, gapBetween, hasKind, isFree, kindOf, orderChoice, servePlacesOf } from "../src/scenes/table";
+
+type W = { things: { list: Thing[] }; tick: number; shop: { serve: unknown } };
+const mm = (v: number) => (v * 1000).toFixed(2);
+describe("zz dart seeds", () => {
+  it("print", () => {
+    const say: string[] = [];
+    say.push(`ZZD the kind dart: ${kindOf("dart").size.map(mm).join(" x ")} mm; places listed for an order of darts: ${servePlacesOf("darts").length}`);
+    for (const seed of [2, 1987, 5, 9]) {
+      const n = startNight({ preset: "night.first", seed, autoplay: true, script: [{ tick: 30, presses: ["shop.buy:darts"] }] as never });
+      const world = n.engine.world as unknown as W;
+      let made: Thing[] = [], rest = 0, still = 0, last: number[][] = [], choice = "";
+      let tick = 0;
+      for (tick = 1; tick <= 8000; tick++) {
+        if (tick === 30) { const c = orderChoice(world.things.list, "darts"); choice = c ? `landing on ${c.landing.on} at (${c.landing.at.map((v: number) => v.toFixed(4)).join(", ")}) turned ${((c.landing.yaw * 180) / Math.PI).toFixed(1)} deg, places tried ${c.tried}` : "no choice"; }
+        n.engine.step(1);
+        if (!made.length) { made = world.things.list.filter((t) => Boolean(t) && t.kind === "dart" && typeof t.data?.bought === "string"); if (made.length) last = made.map((t) => [...t.p]); continue; }
+        const now = made.map((t) => [...t.p]);
+        still = now.every((p, i) => Math.hypot(p[0] - last[i][0], p[1] - last[i][1], p[2] - last[i][2]) < 1e-9) ? still + 1 : 0;
+        last = now;
+        if (made.every((t) => isFree(t)) && world.shop.serve === null && still >= 60) { rest = tick; break; }
+      }
+      expect(made.length, `seed ${seed}: darts made`).toBe(3);
+      expect(rest, `seed ${seed}: darts at rest`).toBeGreaterThan(0);
+      const read = (): { line: string; least: number; who: string; rail: number; between: number } => {
+        let least = Infinity, who = "none", rail = Infinity, between = Infinity;
+        const parts: string[] = [];
+        for (const t of made) {
+          const f = footprintOf(t) as [number, number][];
+          const r = Math.min(...f.map((c) => TABLE.feltRadius - Math.hypot(c[0], c[1])));
+          rail = Math.min(rail, r);
+          let l = Infinity, w = "none";
+          for (const o of world.things.list) {
+            if (!o || made.includes(o) || !hasKind(o.kind) || o.heldBy !== null || o.where !== t.where || o.data?.path === true) continue;
+            if (Math.abs(o.p[0] - t.p[0]) > 0.6 || Math.abs(o.p[2] - t.p[2]) > 0.6) continue;
+            const g = gapBetween(f, footprintOf(o)); if (g < l) { l = g; w = `${o.id} (${o.kind})`; }
+          }
+          for (const o of made) if (o !== t) between = Math.min(between, gapBetween(f, footprintOf(o)));
+          if (l < least) { least = l; who = w; }
+          parts.push(`${t.id} where ${t.where} on ${String(t.data?.on)} p (${t.p.map((v) => v.toFixed(4)).join(", ")}), underside ${mm(t.p[1] - kindOf("dart").size[1] / 2 - TABLE.feltY)} mm over the felt, all corners ${mm(r)} mm inside the felt's edge, nearest other thing ${mm(l)} mm (${w})`);
+        }
+        return { line: parts.join("; "), least, who, rail, between };
+      };
+      const at = read();
+      say.push(`ZZD seed ${seed}: pressed at tick 30; the table's choice on that tick before the step: ${choice}; at rest (off their way, the serve over, 60 ticks unmoved) at tick ${rest}: ${at.line}; the darts' outlines from one another at least ${mm(at.between)} mm; ALL ON THE FELT: ${made.every((t) => t.where === "table") && at.rail >= 0}; 1 MM CLEAR OF ALL ELSE: ${at.least >= 0.001}`);
+      let least = at.least, who = at.who, when = rest, moved = 0;
+      const p0 = made.map((t) => [...t.p]);
+      for (let k = 1; k <= 2000; k++) {
+        n.engine.step(1);
+        const r = read();
+        if (r.least < least) { least = r.least; who = r.who; when = rest + k; }
+        if (made.some((t, i) => Math.hypot(t.p[0] - p0[i][0], t.p[2] - p0[i][2]) > 1e-9)) moved++;
+      }
+      say.push(`ZZD seed ${seed}: the 2,000 ticks after (to tick ${rest + 2000}): ticks at which a dart stood elsewhere than at its rest: ${moved}; the least distance of a dart from any other thing at rest, not held, not on a way: ${mm(least)} mm (${who}, tick ${when})`);
+    }
+    console.log(say.join("\n"));
+  }, 3600000);
+});

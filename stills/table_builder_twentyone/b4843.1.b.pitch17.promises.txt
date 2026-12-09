@@ -1,0 +1,16 @@
+HEAD 60dba5a0385dac6cf5de09e867cc753cd00c4f0e changes:  M src/scenes/table/kinds.ts  (one number in the tree, not committed: the darts' pitchM 0.015 -> 0.017, so the kinds' boxes are 5.00 mm apart and the row reaches its next line)
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.serve.promises.test.ts
+START 3:08:11 AM
+     × darts with 0 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn 30ms
+     × darts with 1 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn 25ms
+     × darts with 2 of its places taken: no two of them overlap on any tick from the tick they are made to rest, and at rest they are loose, 5 mm or more apart and in one turn 22ms
+AssertionError: bought.1.2 after 0: expected 1 to be close to +0, received difference is 1, but expected 5e-10
+ ❯ tests/table.serve.promises.test.ts:337:79
+ Test Files  1 failed (1)
+      Tests  3 failed | 137 passed (140)
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/table.dartflights.test.ts
+rough, the order turned 0.0 deg: bought.1 and bought.1.2: middles 17.00 mm apart, drawn 1.46 mm apart; bought.1 and bought.1.3: middles 34.00 mm apart, drawn 12.00 mm apart; bought.1.2 and bought.1.3: middles 17.00 mm apart, drawn 1.46 mm apart; the three as drawn 56.00 mm across, 2.00 mm outside the order's outline across it, 0.00 mm along it
+     × THE ORDER'S OUTLINE HOLDS THE THREE AS DRAWN: the place is given by the outline of what is drawn 4ms
+AssertionError: rough, turned 0: the three as drawn are 56.00 mm across, the order's outline 52.00 mm: expected 0.001999999519936818 to be less than or equal to 0.00001
+      Tests  1 failed | 2 passed (3)
+END 3:08:18 AM

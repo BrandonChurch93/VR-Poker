@@ -1,0 +1,36 @@
+# The (b) trial of B4843 (1), applied to a tree at 26d2d379: the middle dart of an order laid head to tail.
+# python3 /home/user/probes/dartsheadtail.patch.py /home/user/workspace/VR-Poker [pitch_m]
+import sys
+root = sys.argv[1]; pitch = sys.argv[2] if len(sys.argv) > 2 else "0.015"
+def sub(path, old, new):
+    p = f"{root}/{path}"; s = open(p).read(); assert s.count(old) == 1, (path, old[:60], s.count(old)); open(p, "w").write(s.replace(old, new))
+sub("src/scenes/table/kinds.ts",
+ ''' * `<uid>.2`, `<uid>.3`. The count of darts is config shop.dartsPerBuy (tests/shop.kinds.test.ts holds them equal).
+ */
+export const BOUGHT: Record<string, { kind: string; count: number }> = {''',
+ ''' * `<uid>.2`, `<uid>.3`. The count of darts is config shop.dartsPerBuy (tests/shop.kinds.test.ts holds them equal).
+ * `pitchM`: how far the middles of two neighbours of one order are apart, where that is not the kind's breadth
+ * and SERVE.besideM. `headToTail`: every second thing of the order lies turned half a turn. Both are the darts'
+ * (the lead's B4843 (1)): a dart is drawn 22 mm across at its flights and under 6 mm at its point, so no flight
+ * may lie beside a flight; head to tail, 15 mm apart, the drawn darts are 1.25 mm apart (tests/table.dartflights).
+ */
+export const BOUGHT: Record<string, { kind: string; count: number; pitchM?: number; headToTail?: boolean }> = {''')
+sub("src/scenes/table/kinds.ts", '''  darts: { kind: "dart", count: 3 },''', '''  darts: { kind: "dart", count: 3, pitchM: %s, headToTail: true },''' % pitch)
+sub("src/scenes/table/bought.ts",
+ '''  const a = (n - (count - 1) / 2) * (kindOf(row.kind).size[0] + SERVE.besideM);
+  // As landing.ts turns a box (boxPoly): the box's own (a, 0) in the room.
+  return [a * Math.cos(yaw), -a * Math.sin(yaw)];
+};''',
+ '''  const a = (n - (count - 1) / 2) * (row.pitchM ?? kindOf(row.kind).size[0] + SERVE.besideM);
+  // As landing.ts turns a box (boxPoly): the box's own (a, 0) in the room.
+  return [a * Math.cos(yaw), -a * Math.sin(yaw)];
+};
+/** The turn of thing `n` of an order from the turn of the order's outline: half a turn for every second thing of an order laid head to tail (the darts), else none. */
+export const memberTurn = (item: string, n: number): number => (BOUGHT[item]?.headToTail && n % 2 === 1 ? Math.PI : 0);''')
+sub("src/scenes/table/bought.ts", '''    const q = landingQ(landing.yaw);
+    const step = memberStep(item, n, landing.yaw);''', '''    const q = landingQ(landing.yaw + memberTurn(item, n));
+    const step = memberStep(item, n, landing.yaw);''')
+sub("src/scenes/table/bought.ts", '''    // The turn about the upright axis of a thing that stands upright (landingQ).
+    const yaw = 2 * Math.atan2(q[1], q[3]);''', '''    // The turn about the upright axis of a thing that stands upright (landingQ); the order's, not this thing's own.
+    const yaw = 2 * Math.atan2(q[1], q[3]) - memberTurn(item, Number.isFinite(Number(t.data.orderN)) ? Number(t.data.orderN) : 0);''')
+print("applied, pitch", pitch)

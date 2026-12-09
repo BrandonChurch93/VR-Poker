@@ -1,0 +1,2 @@
+COMMAND npx tsx pipeline/table/make_serve_places.ts
+wrote /home/user/workspace/VR-Poker/src/scenes/table/serve-places.json: lighter 19, whiskey_bottle 10, glass 15, beer 20, dice 20, peanuts 6, darts 12, ball 18, quarters 17, camera 4, boombox 0, hairspray 18, flare 11, firecrackers 6, bottle_rocket 8, extinguisher 8, clippers 11, tonic 17 (7791 ms)
