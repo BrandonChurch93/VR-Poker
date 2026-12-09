@@ -50,3 +50,18 @@ by B5328 and B5336; no third number is tried. The readers' find stands as they w
   is kept and its two limits are said above.
 - tongue/where94.py: clearing /dev/shm/mi/lit/vt93_was at 3:16 PM broke the import of /dev/shm/mi/roof/sum4.py, so where94.py could not be run
   again; it now carries its own glbcol and its print was the same byte for byte when run again.
+
+## B5445 (2): ONE read on stills in hand, 3:45 PM MT (gap5.py, gap5.out). No build, no draw
+
+Between the two tooth rows on the lower row's middle column at the laugh's peak, close view. The opening on a column is the px under that column's
+lowest upper-row px and over its highest lower-row px (gap4.py's 83.4 and 18.2 took the rows' outer lines over the whole row instead, so the numbers
+here differ from them). The tongue's rule is reader m2's on sheet m466 (Lum 50 to 125, R over G 1.55 to 2.60), taken as he wrote it. All MEASURED.
+
+| picture | the opening on the column, over the upper row's width | luma, middle | px under luma 35 | under 70 | the tongue's share of the opening | the tongue's px, middle colour and luma | the middle fifth of the columns: luma middle, tongue's share |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| the copy of F2's laughing mouth | 25 px, 0.171 | 24.1 | 0.600 | 0.760 | 0.280 (7 px, the lowest of the column) | (130, 61, 52), 75.0 | 24.0, 0.282 |
+| the film tongue trial VT94f (made file 30fd4eeb) | 30 px, 0.136 | 86.5 | 0.133 | 0.267 | 0.767 (23 px) | (135, 76, 63), 88.0 | 87.1, 0.798 |
+| its twin (the carried file e681627e) | 30 px, 0.136 | 88.0 | 0.133 | 0.267 | 0.767 (23 px) | (137, 77, 65), 89.1 | 89.7, 0.798 |
+
+So the trial moves that column's middle luma by 1.5 (88.0 to 86.5) and the tongue's share by nothing; the copy stands at 24.1 and 0.280. The rows'
+finding rule has S 0.32 on the copy and 0.26 on the film stills, as said above for gap4.py.
