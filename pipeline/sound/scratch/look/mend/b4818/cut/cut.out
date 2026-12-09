@@ -1,0 +1,70 @@
+KEEP 0.05 s each side; FADE 0.05 s linear at both ends; GAP 0.5 s
+D2.r04 as it stands in: audio/voice/cuts/D2.r04.wav
+   71118 bytes, sha256 3f61af79382f5427e99485d7ca5eff0100b11582d6f28852da5f0975b70df6c7; 48000 Hz, one channel, 16 bit; 35520 samples = 0.740 s
+   pitched: 1 of 141 sounding frames = 0.7 in 100 (a breath's bar: at most 5)
+   loudest sample -11.8 dBFS; loudness -29.4 LUFS, true peak -11.8 dBFS (ffmpeg's ebur128, the repo's loudness()); mean level of the whole file -31.5 dB
+   the stop-start check: 1 burst (0.57 s; at [[0.03,0.6]]; gaps none); named stop-start: no
+   the check's own words: a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 0.74 s long; 1 burst of 0.57 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it
+   first 5 ms (240 samples): first sample 0, largest sample 59 of 32768 (-54.9 dBFS), largest step between two samples 14 (-67.4 dBFS)
+   last 5 ms: last sample 0, largest sample 92 (-51.0 dBFS), largest step 11 (-69.5 dBFS)
+F1.17's cut he already has (of the fourth take): audio/voice/cuts/F1.17.wav
+   83598 bytes, sha256 8c428abcf2a74695002e4f8a1f5064f850636ec621894822dccd3f2649b58469; 48000 Hz, one channel, 16 bit; 41760 samples = 0.870 s
+   pitched: 54 of 149 sounding frames = 36.2 in 100 (a breath's bar: at most 5)
+   loudest sample -12.0 dBFS; loudness -25.3 LUFS, true peak -12 dBFS (ffmpeg's ebur128, the repo's loudness()); mean level of the whole file -26.2 dB
+   the stop-start check: 1 burst (0.27 s; at [[0.2,0.47]]; gaps none); named stop-start: no
+   the check's own words: a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 0.87 s long; 1 burst of 0.27 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it
+   first 5 ms (240 samples): first sample 0, largest sample 35 of 32768 (-59.4 dBFS), largest step between two samples 4 (-78.3 dBFS)
+   last 5 ms: last sample 0, largest sample 3 (-80.8 dBFS), largest step 2 (-84.3 dBFS)
+
+CUT of audio/voice/source/F1.17.take1.wav (sha256 a633b7a74aa1937af54e9c926478e795746f136228ad03109163e91899eb579e): the take's bursts [[0.09,0.81],[1.41,1.89]]; the second burst 1.41 to 1.89 s; cut 1.360 to 1.940 s of the take (samples 65280 to 93120); the take's level in the 10 ms at the cut's start -67.2 dB, in the 10 ms before its end -57.2 dB (before the fade); between the two fades 23040 samples are the take's own, 0 differ
+trial cut, F1.17.take1, as it is: audio/trials/b4818/F1.17.take1.burst2.wav
+   55724 bytes, sha256 8dfd565b64f9a2d4e4b815743327ce338e8758152d1c0083e5889beeee606cef; 48000 Hz, one channel, 16 bit; 27840 samples = 0.580 s
+   pitched: 1 of 109 sounding frames = 0.9 in 100 (a breath's bar: at most 5)
+   loudest sample -22.9 dBFS; loudness -36.5 LUFS, true peak -22.5 dBFS (ffmpeg's ebur128, the repo's loudness()); mean level of the whole file -39.5 dB
+   the stop-start check: 1 burst (0.51 s; at [[0.04,0.55]]; gaps none); named stop-start: no
+   the check's own words: a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 0.58 s long; 1 burst of 0.51 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it
+   first 5 ms (240 samples): first sample 0, largest sample 1 of 32768 (-90.3 dBFS), largest step between two samples 1 (-90.3 dBFS)
+   last 5 ms: last sample 0, largest sample 9 (-71.2 dBFS), largest step 2 (-84.3 dBFS)
+
+CUT of audio/voice/source/F1.17.take1.remake.wav (sha256 0b9f336f0b8beeab60208362ce8cde66724d307d1c56f0062e38153bdda655ee): the take's bursts [[0.1,0.85],[1.5,1.98]]; the second burst 1.50 to 1.98 s; cut 1.450 to 2.030 s of the take (samples 69600 to 97440); the take's level in the 10 ms at the cut's start -67.9 dB, in the 10 ms before its end -56.8 dB (before the fade); between the two fades 23040 samples are the take's own, 0 differ
+trial cut, F1.17.take1.remake, as it is: audio/trials/b4818/F1.17.take1.remake.burst2.wav
+   55724 bytes, sha256 d1b83d994fe9ee11893523d09bf41afcdb62fea3775612b2412e1ce54fbfd419; 48000 Hz, one channel, 16 bit; 27840 samples = 0.580 s
+   pitched: 1 of 109 sounding frames = 0.9 in 100 (a breath's bar: at most 5)
+   loudest sample -22.1 dBFS; loudness -35 LUFS, true peak -21.9 dBFS (ffmpeg's ebur128, the repo's loudness()); mean level of the whole file -37.4 dB
+   the stop-start check: 1 burst (0.5 s; at [[0.04,0.54]]; gaps none); named stop-start: no
+   the check's own words: a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 0.58 s long; 1 burst of 0.50 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it
+   first 5 ms (240 samples): first sample 0, largest sample 2 of 32768 (-84.3 dBFS), largest step between two samples 1 (-90.3 dBFS)
+   last 5 ms: last sample 0, largest sample 7 (-73.4 dBFS), largest step 1 (-90.3 dBFS)
+
+RAISED F1.17.take1: D2.r04 -29.4 LUFS less the cut's -36.5 LUFS = a gain of 7.1 dB (times 2.2646); samples clipped: 0
+trial cut, F1.17.take1, raised by 7.1 dB: audio/trials/b4818/F1.17.take1.burst2.raised.wav
+   55724 bytes, sha256 102b02d8e3b95bbb2f85d6cda1c77572b3f824b28918e9e09b6e7ae6e80972f1; 48000 Hz, one channel, 16 bit; 27840 samples = 0.580 s
+   pitched: 1 of 109 sounding frames = 0.9 in 100 (a breath's bar: at most 5)
+   loudest sample -15.8 dBFS; loudness -29.4 LUFS, true peak -15.4 dBFS (ffmpeg's ebur128, the repo's loudness()); mean level of the whole file -32.4 dB
+   the stop-start check: 1 burst (0.51 s; at [[0.04,0.55]]; gaps none); named stop-start: no
+   the check's own words: a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 0.58 s long; 1 burst of 0.51 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it
+   first 5 ms (240 samples): first sample 0, largest sample 2 of 32768 (-84.3 dBFS), largest step between two samples 2 (-84.3 dBFS)
+   last 5 ms: last sample 0, largest sample 20 (-64.3 dBFS), largest step 5 (-76.3 dBFS)
+RAISED F1.17.take1.remake: D2.r04 -29.4 LUFS less the cut's -35 LUFS = a gain of 5.6 dB (times 1.9055); samples clipped: 0
+trial cut, F1.17.take1.remake, raised by 5.6 dB: audio/trials/b4818/F1.17.take1.remake.burst2.raised.wav
+   55724 bytes, sha256 f6e3ffc69d93eeca4b503b84326b2200d1041dfb5a10e7c490ab9f52e7884d35; 48000 Hz, one channel, 16 bit; 27840 samples = 0.580 s
+   pitched: 1 of 109 sounding frames = 0.9 in 100 (a breath's bar: at most 5)
+   loudest sample -16.5 dBFS; loudness -29.4 LUFS, true peak -16.3 dBFS (ffmpeg's ebur128, the repo's loudness()); mean level of the whole file -31.8 dB
+   the stop-start check: 1 burst (0.5 s; at [[0.04,0.54]]; gaps none); named stop-start: no
+   the check's own words: a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 0.58 s long; 1 burst of 0.50 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it
+   first 5 ms (240 samples): first sample 0, largest sample 4 of 32768 (-78.3 dBFS), largest step between two samples 2 (-84.3 dBFS)
+   last 5 ms: last sample 0, largest sample 13 (-68.0 dBFS), largest step 2 (-84.3 dBFS)
+
+THE ONE WAV: audio/trials/b4818/D2.r04.F1.17.and.two.trial.cuts.wav: 617324 bytes, sha256 a42b484f60208746bf9e22d7c9477ac19a9549a3223d6b7f82bdcaeec75fc9fd; 48000 Hz, one channel, 16 bit; 308640 samples = 6.430 s
+   part 1: 0.000 to 0.740 s: D2.r04 as it stands in (audio/voice/cuts/D2.r04.wav); samples that differ from its own file: 0
+      0.740 to 1.240 s: silence, samples that are not 0: 0
+   part 2: 1.240 to 2.110 s: F1.17's cut he already has (the fourth take's) (audio/voice/cuts/F1.17.wav); samples that differ from its own file: 0
+      2.110 to 2.610 s: silence, samples that are not 0: 0
+   part 3: 2.610 to 3.190 s: trial cut of the first take, as it is (audio/trials/b4818/F1.17.take1.burst2.wav); samples that differ from its own file: 0
+      3.190 to 3.690 s: silence, samples that are not 0: 0
+   part 4: 3.690 to 4.270 s: trial cut of the second take, as it is (audio/trials/b4818/F1.17.take1.remake.burst2.wav); samples that differ from its own file: 0
+      4.270 to 4.770 s: silence, samples that are not 0: 0
+   part 5: 4.770 to 5.350 s: trial cut of the first take, raised 7.1 dB (audio/trials/b4818/F1.17.take1.burst2.raised.wav); samples that differ from its own file: 0
+      5.350 to 5.850 s: silence, samples that are not 0: 0
+   part 6: 5.850 to 6.430 s: trial cut of the second take, raised 5.6 dB (audio/trials/b4818/F1.17.take1.remake.burst2.raised.wav); samples that differ from its own file: 0
+   the whole file: loudest sample -11.8 dBFS, true peak -11.8 dBFS
