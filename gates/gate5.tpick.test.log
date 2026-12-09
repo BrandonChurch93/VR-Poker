@@ -1,0 +1,1063 @@
+
+ RUN  v4.1.12 /tmp/vh/game
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > a head built by fit_head.py says where its blink shuts: extras.blinkShutAt is 1 for both eyes
+faces: Vince's film head, extras.blinkShutAt: {"left":1,"right":1} (generator pipeline/heads/vince/tripo/fit_head.py)
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > in the laugh with jawOpen at 0.50 no skin behind the lower lip stands over 0.5 mm over the lip's rim within 36 mm of the middle
+faces: Vince's film head, the laugh with jawOpen 0.50: 151 points of the lower lip's fold within 36 mm of the middle, 66 rim edges; 0 stand over 0.5 mm over the rim, the highest 0.47 mm
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > the toothpick beside F2's in each of its four cells: its thickness and its length outside the lips as shares of the mouth's width, and its slope, as the seat sees them
+faces: Vince's film head, the toothpick's four cells are read at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z), the laugh's cell on the faces' own laugh (jawOpen 0.36)
+faces: Vince's film head, laugh: the seat's eye 1.6 degrees off the head's front; the mouth 132.66 mm wide as the seat sees it; the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.332 (F2 0.305), its slope 30.4 degrees (F2 30.2)
+faces: Vince's film head, rest: the seat's eye 1.7 degrees off the head's front; the mouth 96.50 mm wide as the seat sees it; the toothpick's thickness 0.065 of it (F2 0.064), its length outside the lips 0.427 (F2 0.415), its slope 30.1 degrees (F2 32.0)
+faces: Vince's film head, scowl: the seat's eye 1.7 degrees off the head's front; the mouth 99.76 mm wide as the seat sees it; the toothpick's thickness 0.063 of it (F2 0.067), its length outside the lips 0.423 (F2 0.468), its slope 29.9 degrees (F2 34.7)
+faces: Vince's film head, sideEye: the seat's eye 1.7 degrees off the head's front; the mouth 99.88 mm wide as the seat sees it; the toothpick's thickness 0.063 of it (F2 0.061), its length outside the lips 0.409 (F2 0.431), its slope 30.0 degrees (F2 31.0)
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it
+faces: Vince's film head, the laugh with jawOpen 0.50: the toothpick (67.00 mm long, radius 3.00 mm) at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z) stands -1.84 mm clear of the lower jaw's skin at 17.5 mm along from its inner end
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead's B1718 (2), B1737 (1))
+faces: Vince's film head, the faces' own laugh's rise by tenths (jawOpen 0.36 at 1.0), the stick at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z), times the toothpick's middle line passes through a row's surface, and how many of those places show from the seat or the front: 0.0: upper 2 at 2.8, 7.1 mm from its inner end of which 0 show, lower 0 of which 0 show; 0.1: upper 2 at 1.5, 9.8 mm from its inner end of which 0 show, lower 0 of which 0 show; 0.2: upper 2 at 6.7, 11.8 mm from its inner end of which 0 show, lower 0 of which 0 show; 0.3: upper 2 at 11.6, 13.8 mm from its inner end of which 2 show, lower 0 of which 0 show; 0.4: upper 2 at 14.0, 14.7 mm from its inner end of which 2 show, lower 0 of which 0 show; 0.5: upper 0 of which 0 show, lower 0 of which 0 show; 0.6: upper 0 of which 0 show, lower 0 of which 0 show; 0.7: upper 0 of which 0 show, lower 0 of which 0 show; 0.8: upper 0 of which 0 show, lower 0 of which 0 show; 0.9: upper 0 of which 0 show, lower 0 of which 0 show; 1.0: upper 0 of which 0 show, lower 0 of which 0 show
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's eye meets the head (lead's B3855 (2), in place of B1737 (2))
+faces: Vince's film head, the toothpick (67.00 mm long, its inner end's radius 1.80 mm) at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z), the faces' own laugh's rise by tenths (jawOpen 0.36 at 1.0): places of its inner end open to the seat's eye: 0.0: 0 of 13 (the end at (9.96, -98.90, 43.89) mm); 0.1: 0 of 13 (the end at (11.13, -100.12, 42.27) mm); 0.2: 0 of 13 (the end at (12.30, -101.33, 40.65) mm); 0.3: 0 of 13 (the end at (13.47, -102.55, 39.04) mm); 0.4: 0 of 13 (the end at (14.64, -103.77, 37.42) mm); 0.5: 0 of 13 (the end at (15.81, -104.99, 35.80) mm); 0.6: 0 of 13 (the end at (16.97, -106.21, 34.19) mm); 0.7: 0 of 13 (the end at (18.14, -107.43, 32.57) mm); 0.8: 0 of 13 (the end at (19.31, -108.64, 30.95) mm); 0.9: 3 of 13 (the end at (20.48, -109.86, 29.34) mm); 1.0: 7 of 13 (the end at (21.65, -111.08, 27.72) mm)
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > in his closed faces the toothpick comes out between the lips: both lips' showing skin within its radius of its middle line, and past the lips it passes through no skin
+faces: Vince's film head, rest: the toothpick at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z): its middle line comes within 0.04 mm of the upper lip's showing skin (at 19.5 mm along) and 2.01 mm of the lower lip's (at 19.0 mm); radius 3.00 mm; past the lips it stays 0.39 mm clear of all skin
+faces: Vince's film head, scowl: the toothpick at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z): its middle line comes within 0.12 mm of the upper lip's showing skin (at 12.0 mm along) and 2.49 mm of the lower lip's (at 18.5 mm); radius 3.00 mm; past the lips it stays 0.79 mm clear of all skin
+faces: Vince's film head, sideEye: the toothpick at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z): its middle line comes within 0.04 mm of the upper lip's showing skin (at 20.0 mm along) and 2.00 mm of the lower lip's (at 19.0 mm); radius 3.00 mm; past the lips it stays 0.87 mm clear of all skin
+faces: Vince's film head, smile: the toothpick at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z): its middle line comes within 0.03 mm of the upper lip's showing skin (at 20.0 mm along) and 2.08 mm of the lower lip's (at 19.0 mm); radius 3.00 mm; past the lips it stays 0.28 mm clear of all skin
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > at the laugh's peak, from the front, the opening's height at 0.04 and at 0.076 of its width from his left corner is within 0.02 of F2's 0.065 and 0.112 (lead's B1804 (2))
+faces: Vince's film head, the laugh's opening from the front, 121.8 mm wide: 0.105 at 0.04 of its width from his left corner (F2 0.065), 0.143 at 0.076 (F2 0.112), 0.179 at 0.15, 0.307 at the middle
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > at the laugh's peak, from the seat, the opening's height at 0.04 and at 0.076 of its width from his left corner has not grown over the pair of a291090d's (lead's B1804 (2))
+faces: Vince's film head, the laugh's opening from the seat, 115.0 mm wide: 0.155 at 0.04 of its width from his left corner (was 0.155), 0.205 at 0.076 (was 0.205), 0.294 at 0.15, 0.336 at the middle
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > at rest none of the mouth's light parts shows between the lips: 0 cells of a tooth, the gums or the tongue, with no weight and in his resting face, from the front and from the proofs' eye (lead's B4554 (2))
+faces: Vince's film head, his resting face, from the front, 2009 by 275 cells of 0.05 mm round the lips' rim: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0 cells; not asked: the lining 0, the skin behind the lips 38831, nothing 0
+faces: Vince's film head, his resting face, from the proofs' eye, 1902 by 268 cells of 0.05 mm round the lips' rim: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0 cells; not asked: the lining 0, the skin behind the lips 37304, nothing 0
+faces: Vince's film head, no weight at all, from the front, 1964 by 294 cells of 0.05 mm round the lips' rim: the upper teeth 154, the lower teeth 0, the gums 0, the tongue 0 cells in 60 columns from -8.02 to -5.02 mm across, the tallest 0.20 mm; not asked: the lining 0, the skin behind the lips 103914, nothing 0
+faces: Vince's film head, no weight at all, from the proofs' eye, 1873 by 296 cells of 0.05 mm round the lips' rim: the upper teeth 624, the lower teeth 0, the gums 0, the tongue 0 cells in 80 columns from 10.86 to 14.86 mm across, the tallest 0.55 mm; not asked: the lining 0, the skin behind the lips 93586, nothing 0
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > every shape but the ones the mend names moves every point, showing and hidden, as the pair before moved it (lead's B1855 (4)(a))
+faces: Vince's film head against the pair of 5c7a3ad2: the mend names no shape; shapes that move a point otherwise and are not named: none
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > at the laugh's still, no two triangles of the skin within 10 mm under the lower lip's line meet at over 90 degrees: the surface does not fold back on itself (lead's B4193 (2), row A)
+faces: Vince's film head, the skin within 10 mm under the lower lip's line: 81 points, 84 sides two of its triangles share; sides over 20 degrees: 13 at rest, 18 at the laugh; over 60 degrees: 0 at rest, 0 at the laugh; over 90 degrees: 0 at rest, 0 at the laugh; the greatest at the laugh 48.0 degrees, between triangles 17381 and 17384
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > at the laugh's still, every stored normal of the skin within 10 mm under the lower lip's line stands within 20 degrees of the laugh's own surface (lead's B4193 (2), row B: the builder's bar, taken by the lead before any trial was drawn; it is not moved after a trial)
+faces: Vince's film head, the skin within 10 mm under the lower lip's line: 81 points; stored normal against the laugh's own surface: median 16.7 degrees, over 10 degrees at 60 points, over 20 at 25, greatest 66.4
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > the count has its eyes open: lower teeth pushed 6 mm down through the floor of the mouth are counted
+faces: Vince's film head, lower teeth pushed 6 mm down on purpose: 138 points through, 135 deeper than 0.2 mm
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > no point of the teeth or the tongue lies deeper than 0.2 mm in the flesh in any of his faces
+faces: Vince's film head, rest: 0 points through the flesh, 0 deeper than 0.2 mm; deepest 0.00 mm, median 0.00 mm
+faces: Vince's film head, laugh: 0 points through the flesh, 0 deeper than 0.2 mm; deepest 0.00 mm, median 0.00 mm
+faces: Vince's film head, scowl: 0 points through the flesh, 0 deeper than 0.2 mm; deepest 0.00 mm, median 0.00 mm
+faces: Vince's film head, sideEye: 0 points through the flesh, 0 deeper than 0.2 mm; deepest 0.00 mm, median 0.00 mm
+faces: Vince's film head, smile: 0 points through the flesh, 0 deeper than 0.2 mm; deepest 0.00 mm, median 0.00 mm
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > a head built by fit_head.py says where its blink shuts: extras.blinkShutAt is 1 for both eyes
+faces: Vince's rough head, extras.blinkShutAt: {"left":1,"right":1} (generator pipeline/heads/vince/tripo/fit_head.py)
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > in the laugh with jawOpen at 0.50 no skin behind the lower lip stands over 0.5 mm over the lip's rim within 36 mm of the middle
+faces: Vince's rough head, the laugh with jawOpen 0.50: 30 points of the lower lip's fold within 36 mm of the middle, 14 rim edges; 0 stand over 0.5 mm over the rim, the highest 0.45 mm
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > the toothpick beside F2's in each of its four cells: its thickness and its length outside the lips as shares of the mouth's width, and its slope, as the seat sees them
+faces: Vince's rough head, the toothpick's four cells are read at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z), the laugh's cell on the faces' own laugh (jawOpen 0.36)
+faces: Vince's rough head, laugh: the seat's eye 1.7 degrees off the head's front; the mouth 131.16 mm wide as the seat sees it; the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.341 (F2 0.305), its slope 30.5 degrees (F2 30.2)
+faces: Vince's rough head, rest: the seat's eye 1.8 degrees off the head's front; the mouth 91.98 mm wide as the seat sees it; the toothpick's thickness 0.068 of it (F2 0.064), its length outside the lips 0.461 (F2 0.415), its slope 30.2 degrees (F2 32.0)
+faces: Vince's rough head, scowl: the seat's eye 1.7 degrees off the head's front; the mouth 95.25 mm wide as the seat sees it; the toothpick's thickness 0.066 of it (F2 0.067), its length outside the lips 0.438 (F2 0.468), its slope 29.9 degrees (F2 34.7)
+faces: Vince's rough head, sideEye: the seat's eye 1.8 degrees off the head's front; the mouth 95.29 mm wide as the seat sees it; the toothpick's thickness 0.065 of it (F2 0.061), its length outside the lips 0.446 (F2 0.431), its slope 30.0 degrees (F2 31.0)
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it
+faces: Vince's rough head, the laugh with jawOpen 0.50: the toothpick (67.00 mm long, radius 3.00 mm) at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z) stands -2.28 mm clear of the lower jaw's skin at 16.0 mm along from its inner end
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead's B1718 (2), B1737 (1))
+faces: Vince's rough head, the faces' own laugh's rise by tenths (jawOpen 0.36 at 1.0), the stick at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z), times the toothpick's middle line passes through a row's surface, and how many of those places show from the seat or the front: 0.0: upper 1 at 1.5 mm from its inner end of which 0 show, lower 0 of which 0 show; 0.1: upper 2 at 0.5, 6.5 mm from its inner end of which 0 show, lower 0 of which 0 show; 0.2: upper 2 at 3.6, 7.6 mm from its inner end of which 0 show, lower 0 of which 0 show; 0.3: upper 2 at 6.8, 8.5 mm from its inner end of which 2 show, lower 0 of which 0 show; 0.4: upper 2 at 9.2, 9.3 mm from its inner end of which 2 show, lower 0 of which 0 show; 0.5: upper 0 of which 0 show, lower 0 of which 0 show; 0.6: upper 0 of which 0 show, lower 0 of which 0 show; 0.7: upper 0 of which 0 show, lower 0 of which 0 show; 0.8: upper 0 of which 0 show, lower 0 of which 0 show; 0.9: upper 0 of which 0 show, lower 0 of which 0 show; 1.0: upper 0 of which 0 show, lower 0 of which 0 show
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's eye meets the head (lead's B3855 (2), in place of B1737 (2))
+faces: Vince's rough head, the toothpick (67.00 mm long, its inner end's radius 1.80 mm) at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z), the faces' own laugh's rise by tenths (jawOpen 0.36 at 1.0): places of its inner end open to the seat's eye: 0.0: 0 of 13 (the end at (9.58, -99.44, 45.31) mm); 0.1: 0 of 13 (the end at (10.64, -100.80, 43.63) mm); 0.2: 0 of 13 (the end at (11.70, -102.16, 41.94) mm); 0.3: 0 of 13 (the end at (12.77, -103.52, 40.26) mm); 0.4: 1 of 13 (the end at (13.83, -104.88, 38.57) mm); 0.5: 0 of 13 (the end at (14.89, -106.24, 36.89) mm); 0.6: 0 of 13 (the end at (15.95, -107.60, 35.20) mm); 0.7: 5 of 13 (the end at (17.01, -108.96, 33.51) mm); 0.8: 10 of 13 (the end at (18.08, -110.32, 31.83) mm); 0.9: 13 of 13 (the end at (19.14, -111.68, 30.14) mm); 1.0: 13 of 13 (the end at (20.20, -113.04, 28.46) mm)
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > in his closed faces the toothpick comes out between the lips: both lips' showing skin within its radius of its middle line, and past the lips it passes through no skin
+faces: Vince's rough head, rest: the toothpick at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z): its middle line comes within 0.18 mm of the upper lip's showing skin (at 17.5 mm along) and 1.95 mm of the lower lip's (at 18.0 mm); radius 3.00 mm; past the lips it stays 0.27 mm clear of all skin
+faces: Vince's rough head, scowl: the toothpick at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z): its middle line comes within 0.05 mm of the upper lip's showing skin (at 11.5 mm along) and 2.63 mm of the lower lip's (at 19.0 mm); radius 3.00 mm; past the lips it stays 0.72 mm clear of all skin
+faces: Vince's rough head, sideEye: the toothpick at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z): its middle line comes within 0.16 mm of the upper lip's showing skin (at 18.0 mm along) and 2.02 mm of the lower lip's (at 18.0 mm); radius 3.00 mm; past the lips it stays 0.47 mm clear of all skin
+faces: Vince's rough head, smile: the toothpick at the faces' own pose (src/faces/names.ts OWN_POSE.Vince: moved by (-7.64, -0.30, -4.90) mm, turned 9.5 degrees about z): its middle line comes within 0.11 mm of the upper lip's showing skin (at 17.5 mm along) and 2.25 mm of the lower lip's (at 18.0 mm); radius 3.00 mm; past the lips it stays 0.44 mm clear of all skin
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > at the laugh's peak, from the front, the opening's height at 0.04 and at 0.076 of its width from his left corner is within 0.02 of F2's 0.065 and 0.112 (lead's B1804 (2))
+faces: Vince's rough head, the laugh's opening from the front, 119.8 mm wide: 0.112 at 0.04 of its width from his left corner (F2 0.065), 0.152 at 0.076 (F2 0.112), 0.207 at 0.15, 0.359 at the middle
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > at the laugh's peak, from the seat, the opening's height at 0.04 and at 0.076 of its width from his left corner has not grown over the pair of a291090d's (lead's B1804 (2))
+faces: Vince's rough head, the laugh's opening from the seat, 112.4 mm wide: 0.158 at 0.04 of its width from his left corner (was 0.158), 0.208 at 0.076 (was 0.21), 0.285 at 0.15, 0.327 at the middle
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > at rest none of the mouth's light parts shows between the lips: 0 cells of a tooth, the gums or the tongue, with no weight and in his resting face, from the front and from the proofs' eye (lead's B4554 (2))
+faces: Vince's rough head, his resting face, from the front, 1921 by 215 cells of 0.05 mm round the lips' rim: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0 cells; not asked: the lining 0, the skin behind the lips 83279, nothing 0
+faces: Vince's rough head, his resting face, from the proofs' eye, 1808 by 237 cells of 0.05 mm round the lips' rim: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0 cells; not asked: the lining 0, the skin behind the lips 85246, nothing 0
+faces: Vince's rough head, no weight at all, from the front, 1877 by 244 cells of 0.05 mm round the lips' rim: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0 cells; not asked: the lining 0, the skin behind the lips 165470, nothing 0
+faces: Vince's rough head, no weight at all, from the proofs' eye, 1778 by 267 cells of 0.05 mm round the lips' rim: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0 cells; not asked: the lining 0, the skin behind the lips 159692, nothing 0
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > every shape but the ones the mend names moves every point, showing and hidden, as the pair before moved it (lead's B1855 (4)(a))
+faces: Vince's rough head against the pair of 5c7a3ad2: the mend names no shape; shapes that move a point otherwise and are not named: none
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > at the laugh's still, no two triangles of the skin within 10 mm under the lower lip's line meet at over 90 degrees: the surface does not fold back on itself (lead's B4193 (2), row A)
+faces: Vince's rough head, the skin within 10 mm under the lower lip's line: 26 points, 32 sides two of its triangles share; sides over 20 degrees: 11 at rest, 12 at the laugh; over 60 degrees: 0 at rest, 1 at the laugh; over 90 degrees: 0 at rest, 1 at the laugh; the greatest at the laugh 167.0 degrees, between triangles 4022 and 4023
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > at the laugh's still, every stored normal of the skin within 10 mm under the lower lip's line stands within 20 degrees of the laugh's own surface (lead's B4193 (2), row B: the builder's bar, taken by the lead before any trial was drawn; it is not moved after a trial)
+faces: Vince's rough head, the skin within 10 mm under the lower lip's line: 26 points; stored normal against the laugh's own surface: median 9.9 degrees, over 10 degrees at 12 points, over 20 at 2, greatest 55.6
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > the count has its eyes open: lower teeth pushed 6 mm down through the floor of the mouth are counted
+faces: Vince's rough head, lower teeth pushed 6 mm down on purpose: 58 points through, 54 deeper than 0.2 mm
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > no point of the teeth or the tongue lies deeper than 0.2 mm in the flesh in any of his faces
+faces: Vince's rough head, rest: 0 points through the flesh, 0 deeper than 0.2 mm; deepest 0.00 mm, median 0.00 mm
+faces: Vince's rough head, laugh: 0 points through the flesh, 0 deeper than 0.2 mm; deepest 0.00 mm, median 0.00 mm
+faces: Vince's rough head, scowl: 0 points through the flesh, 0 deeper than 0.2 mm; deepest 0.00 mm, median 0.00 mm
+faces: Vince's rough head, sideEye: 0 points through the flesh, 0 deeper than 0.2 mm; deepest 0.00 mm, median 0.00 mm
+faces: Vince's rough head, smile: 1 points through the flesh, 0 deeper than 0.2 mm; deepest 0.10 mm, median 0.10 mm
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head after loading (public/assets/men/vince-head.film.glb): draws, triangles and which meshes cast > the eyeballs' and the pick's meshes say castShadow false, the head's do not, and every head mesh carries the 68 shapes
+faces: Vince's film head after loading: 4 draws, 52188 triangles; cast (1): head 50600; say castShadow false (3): eyeball_L 736, eyeball_R 736, toothpick 116
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head after loading (public/assets/men/vince-head.film.glb): draws, triangles and which meshes cast > a copy of a skin point moves with its point in every shape: no two skin points with one place and one normal at rest part by over 0.01 mm at weight 1 (lead's B1069)
+faces: Vince's film head, 1891 copies of skin points (one place, one normal at rest); shapes in which a copy parts from its point by over 0.01 mm at weight 1: {}
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head after loading (public/assets/men/vince-head.film.glb): draws, triangles and which meshes cast > no triangle of the head's draw covers over a thousandth of the colour picture, none that is not hair lies over the hair's texels, and no point lies at the picture's corner 0, 0 (lead's B1726 (2))
+faces: Vince's film head, the unwrapping of its draw: 0 of 50600 triangles cover over 0.001 of the picture (the largest 0.0002); 0 triangles that are not hair lie over the hair's cells (0 cells of 1048576, counted once a triangle); 0 points lie at 0, 0
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head after loading (public/assets/men/vince-head.rough.glb): draws, triangles and which meshes cast > the eyeballs' and the pick's meshes say castShadow false, the head's do not, and every head mesh carries the 68 shapes
+faces: Vince's rough head after loading: 4 draws, 13578 triangles; cast (1): head 12646; say castShadow false (3): eyeball_L 408, eyeball_R 408, toothpick 116
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head after loading (public/assets/men/vince-head.rough.glb): draws, triangles and which meshes cast > the 40 front rows of the rough hairline hold 4 texels a square millimetre or more at the middle, in the one colour picture (lead's B1696 (3))
+faces: Vince's rough head, the hairline's 40 rows: 3.97 / 4.28 / 4.44 texels a mm2 (least / middle / most) in a colour picture of 1024 x 1024; the furthest row lies 0.01 mm from its named place; 7439 points in the head's draw
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head after loading (public/assets/men/vince-head.rough.glb): draws, triangles and which meshes cast > a copy of a skin point moves with its point in every shape: no two skin points with one place and one normal at rest part by over 0.01 mm at weight 1 (lead's B1069)
+faces: Vince's rough head, 549 copies of skin points (one place, one normal at rest); shapes in which a copy parts from its point by over 0.01 mm at weight 1: {}
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head after loading (public/assets/men/vince-head.rough.glb): draws, triangles and which meshes cast > no triangle of the head's draw covers over a thousandth of the colour picture, none that is not hair lies over the hair's texels, and no point lies at the picture's corner 0, 0 (lead's B1726 (2))
+faces: Vince's rough head, the unwrapping of its draw: 0 of 12646 triangles cover over 0.001 of the picture (the largest 0.0010); 0 triangles that are not hair lie over the hair's cells (0 cells of 1048576, counted once a triangle); 0 points lie at 0, 0
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head after loading (public/assets/men/vince-head.rough.glb): draws, triangles and which meshes cast > a rough head built by fit_head.py carries a unit tangent at every point, square to its normal, hand +1
+faces: Vince's rough head (built by fit_head.py): 7439 points with a tangent; furthest from unit length 4.58e-8, furthest from square to the normal 7.20e-8, of the other hand 0
+
+stdout | tests/faces.head.vince.test.ts > Vince's film head, the eyeballs' stored normals (public/assets/men/vince-head.film.glb) > every stored normal of a ball faces outward from its node's origin, and the only doubled places are the ring at the iris's rim
+faces: Vince's film head, eyeball_L: 417 points, least (stored normal . outward from the node's origin) 0.202, 0 not outward; 32 doubled places, all 23.625 to 23.625 degrees from the axis fitted through them; the ball's +z stands 1.161 degrees off that axis, the build writes 1.16 (pipeline/heads/vince/tripo/built/fit_head.json)
+faces: Vince's film head, eyeball_R: 417 points, least (stored normal . outward from the node's origin) 0.166, 0 not outward; 32 doubled places, all 22.125 to 22.125 degrees from the axis fitted through them; the ball's +z stands 1.721 degrees off that axis, the build writes 1.72 (pipeline/heads/vince/tripo/built/fit_head.json)
+
+stdout | tests/faces.head.vince.test.ts > Vince's rough head, the eyeballs' stored normals (public/assets/men/vince-head.rough.glb) > every stored normal of a ball faces outward from its node's origin, and the only doubled places are the ring at the iris's rim
+faces: Vince's rough head, eyeball_L: 241 points, least (stored normal . outward from the node's origin) 0.202, 0 not outward; 24 doubled places, all 23.625 to 23.625 degrees from the axis fitted through them; the ball's +z stands 1.029 degrees off that axis, the build writes 1.03 (pipeline/heads/vince/tripo/built/fit_head.json)
+faces: Vince's rough head, eyeball_R: 241 points, least (stored normal . outward from the node's origin) 0.166, 0 not outward; 24 doubled places, all 22.125 to 22.125 degrees from the axis fitted through them; the ball's +z stands 1.779 degrees off that axis, the build writes 1.78 (pipeline/heads/vince/tripo/built/fit_head.json)
+
+stdout | tests/faces.head.vince.test.ts > Vince's jaw over the engine's nights (seeds 2, 1987, 3) against the step lip_band > seed 2: his greatest jawOpen stays under the weight at which the step is whole
+faces: Vince's jaw, seed 2, stepped: 67300 ticks, 0 of them with his action laugh; greatest jawOpen 0.3137 at tick 19057 (line D5.08, action idle); the step lip_band is whole at 0.500; the body's word from faceBodyOf
+faces: Vince's jaw, seed 2, smooth: 67300 ticks, 0 of them with his action laugh; greatest jawOpen 0.3137 at tick 19059 (line D5.08, action idle); the step lip_band is whole at 0.500; the body's word from faceBodyOf
+
+stdout | tests/faces.head.vince.test.ts > Vince's jaw over the engine's nights (seeds 2, 1987, 3) against the step lip_band > seed 1987: his greatest jawOpen stays under the weight at which the step is whole
+faces: Vince's jaw, seed 1987, stepped: 114162 ticks, 0 of them with his action laugh; greatest jawOpen 0.3137 at tick 63485 (line A12.04, action top up); the step lip_band is whole at 0.500; the body's word from faceBodyOf
+faces: Vince's jaw, seed 1987, smooth: 114162 ticks, 0 of them with his action laugh; greatest jawOpen 0.3294 at tick 63485 (line A12.04, action top up); the step lip_band is whole at 0.500; the body's word from faceBodyOf
+
+stdout | tests/talk.mouth-drawn.test.ts > bar (b): mouth opening on the drawn rough heads against the sound's words (B1298 (3)) > review.hand (seed 27): every detected word start in [-187, +147] ms and end in [-147, +187] ms
+MEASURED B1298(3) review.hand: 23 rows, 87 words, starts 79 (-140..141 ms), ends 71 (-137..123 ms), failures 0
+
+stdout | tests/talk.mouth-drawn.test.ts > bar (b): mouth opening on the drawn rough heads against the sound's words (B1298 (3)) > peanut.in_glass (night.later seed 1987): every detected word start in [-187, +147] ms and end in [-147, +187] ms
+MEASURED B1298(3) peanut.in_glass: 9 rows, 53 words, starts 53 (-137..140 ms), ends 45 (-112..143 ms), failures 0
+
+ ✓ |unit| tests/talk.mouth-drawn.test.ts (2 tests) 37698ms
+     ✓ review.hand (seed 27): every detected word start in [-187, +147] ms and end in [-147, +187] ms  34510ms
+     ✓ peanut.in_glass (night.later seed 1987): every detected word start in [-187, +147] ms and end in [-147, +187] ms  3134ms
+stdout | tests/faces.head.vince.test.ts > Vince's jaw over the engine's nights (seeds 2, 1987, 3) against the step lip_band > seed 3: his greatest jawOpen stays under the weight at which the step is whole
+faces: Vince's jaw, seed 3, stepped: 96654 ticks, 0 of them with his action laugh; greatest jawOpen 0.3137 at tick 26618 (line A12.04, action top up); the step lip_band is whole at 0.500; the body's word from faceBodyOf
+faces: Vince's jaw, seed 3, smooth: 96654 ticks, 0 of them with his action laugh; greatest jawOpen 0.3294 at tick 26618 (line A12.04, action top up); the step lip_band is whole at 0.500; the body's word from faceBodyOf
+
+ ❯ |unit| tests/faces.head.vince.test.ts (47 tests | 7 failed) 45458ms
+     ✓ names its parts point by point, and carries every shape his faces use 127ms
+     ✓ a head built by fit_head.py says where its blink shuts: extras.blinkShutAt is 1 for both eyes 90ms
+     ✓ in the laugh with jawOpen at 0.50 no skin behind the lower lip stands over 0.5 mm over the lip's rim within 36 mm of the middle 146ms
+     ✓ the toothpick beside F2's in each of its four cells: its thickness and its length outside the lips as shares of the mouth's width, and its slope, as the seat sees them 249ms
+     × in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it 161ms
+     × at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead's B1718 (2), B1737 (1)) 260ms
+     × at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's eye meets the head (lead's B3855 (2), in place of B1737 (2)) 480ms
+     ✓ in his closed faces the toothpick comes out between the lips: both lips' showing skin within its radius of its middle line, and past the lips it passes through no skin  394ms
+     ✓ at the laugh's peak, from the front, the opening's height at 0.04 and at 0.076 of its width from his left corner is within 0.02 of F2's 0.065 and 0.112 (lead's B1804 (2)) 220ms
+     ✓ at the laugh's peak, from the seat, the opening's height at 0.04 and at 0.076 of its width from his left corner has not grown over the pair of a291090d's (lead's B1804 (2)) 224ms
+     × at rest none of the mouth's light parts shows between the lips: 0 cells of a tooth, the gums or the tongue, with no weight and in his resting face, from the front and from the proofs' eye (lead's B4554 (2)) 1448ms
+     ✓ every shape but the ones the mend names moves every point, showing and hidden, as the pair before moved it (lead's B1855 (4)(a)) 157ms
+     ✓ at the laugh's still, no two triangles of the skin within 10 mm under the lower lip's line meet at over 90 degrees: the surface does not fold back on itself (lead's B4193 (2), row A) 172ms
+     ✓ at the laugh's still, every stored normal of the skin within 10 mm under the lower lip's line stands within 20 degrees of the laugh's own surface (lead's B4193 (2), row B: the builder's bar, taken by the lead before any trial was drawn; it is not moved after a trial) 293ms
+     ✓ the count has its eyes open: lower teeth pushed 6 mm down through the floor of the mouth are counted  902ms
+     ✓ no point of the teeth or the tongue lies deeper than 0.2 mm in the flesh in any of his faces  401ms
+     ✓ names its parts point by point, and carries every shape his faces use 20ms
+     ✓ a head built by fit_head.py says where its blink shuts: extras.blinkShutAt is 1 for both eyes 21ms
+     ✓ in the laugh with jawOpen at 0.50 no skin behind the lower lip stands over 0.5 mm over the lip's rim within 36 mm of the middle 64ms
+     ✓ the toothpick beside F2's in each of its four cells: its thickness and its length outside the lips as shares of the mouth's width, and its slope, as the seat sees them 64ms
+     × in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it 25ms
+     × at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead's B1718 (2), B1737 (1)) 54ms
+     × at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's eye meets the head (lead's B3855 (2), in place of B1737 (2)) 115ms
+     ✓ in his closed faces the toothpick comes out between the lips: both lips' showing skin within its radius of its middle line, and past the lips it passes through no skin 98ms
+     ✓ at the laugh's peak, from the front, the opening's height at 0.04 and at 0.076 of its width from his left corner is within 0.02 of F2's 0.065 and 0.112 (lead's B1804 (2)) 180ms
+     ✓ at the laugh's peak, from the seat, the opening's height at 0.04 and at 0.076 of its width from his left corner has not grown over the pair of a291090d's (lead's B1804 (2)) 101ms
+     ✓ at rest none of the mouth's light parts shows between the lips: 0 cells of a tooth, the gums or the tongue, with no weight and in his resting face, from the front and from the proofs' eye (lead's B4554 (2))  668ms
+     ✓ every shape but the ones the mend names moves every point, showing and hidden, as the pair before moved it (lead's B1855 (4)(a)) 55ms
+     ✓ at the laugh's still, no two triangles of the skin within 10 mm under the lower lip's line meet at over 90 degrees: the surface does not fold back on itself (lead's B4193 (2), row A) 61ms
+     ✓ at the laugh's still, every stored normal of the skin within 10 mm under the lower lip's line stands within 20 degrees of the laugh's own surface (lead's B4193 (2), row B: the builder's bar, taken by the lead before any trial was drawn; it is not moved after a trial) 66ms
+     ✓ the count has its eyes open: lower teeth pushed 6 mm down through the floor of the mouth are counted 129ms
+     ✓ no point of the teeth or the tongue lies deeper than 0.2 mm in the flesh in any of his faces 160ms
+     ✓ the eyeballs' and the pick's meshes say castShadow false, the head's do not, and every head mesh carries the 68 shapes 53ms
+     ✓ a copy of a skin point moves with its point in every shape: no two skin points with one place and one normal at rest part by over 0.01 mm at weight 1 (lead's B1069) 177ms
+     ✓ no triangle of the head's draw covers over a thousandth of the colour picture, none that is not hair lies over the hair's texels, and no point lies at the picture's corner 0, 0 (lead's B1726 (2)) 208ms
+     ✓ the eyeballs' and the pick's meshes say castShadow false, the head's do not, and every head mesh carries the 68 shapes 14ms
+     ✓ the 40 front rows of the rough hairline hold 4 texels a square millimetre or more at the middle, in the one colour picture (lead's B1696 (3)) 21ms
+     ✓ a copy of a skin point moves with its point in every shape: no two skin points with one place and one normal at rest part by over 0.01 mm at weight 1 (lead's B1069) 41ms
+     ✓ no triangle of the head's draw covers over a thousandth of the colour picture, none that is not hair lies over the hair's texels, and no point lies at the picture's corner 0, 0 (lead's B1726 (2)) 57ms
+     ✓ the rough head's one material reads its roughness from a picture on the second unwrapping, and no metal 2ms
+     ✓ a rough head built by fit_head.py carries a unit tangent at every point, square to its normal, hand +1 12ms
+     ✓ the rough file is 4 draws, 1 of them casting, and under 14,000 triangles 7ms
+     ✓ every stored normal of a ball faces outward from its node's origin, and the only doubled places are the ring at the iris's rim 78ms
+     ✓ every stored normal of a ball faces outward from its node's origin, and the only doubled places are the ring at the iris's rim 48ms
+     ✓ seed 2: his greatest jawOpen stays under the weight at which the step is whole  10339ms
+     ✓ seed 1987: his greatest jawOpen stays under the weight at which the step is whole  14371ms
+     ✓ seed 3: his greatest jawOpen stays under the weight at which the step is whole  12402ms
+stdout | tests/scene.vince.body-wholestep.test.ts > Vince's body between its whole steps, his face drawn smooth (B2864) > night.first seed 2: on every off-step tick his left hold and his right hold go no further than 0.01 mm, but for the ticks told apart by measure: the reach's (his right hold) and the talk's
+BODY WHOLESTEP Vince seed 2, his left hold: 71492 ticks read, 53619 off-step; over 0.01 mm and not told apart on 0 of them (over 5 mm 0, 1 to 5 mm 0); the largest move of all 0.84 mm at tick 66854, "idle" since 66580, line none
+BODY WHOLESTEP Vince seed 2, his right hold: 71492 ticks read, 53619 off-step; over 0.01 mm and not told apart on 0 of them (over 5 mm 0, 1 to 5 mm 0); the largest move of all 0.82 mm at tick 66854, "idle" since 66580, line none
+BODY WHOLESTEP Vince seed 2, his right hold on the off-step ticks the reach's share changes (the reach's rows'): 0
+BODY WHOLESTEP Vince seed 2, his reach's share: it changes on 237 ticks, 0 of them off-step, of 53619 off-step ticks looked at
+BODY WHOLESTEP Vince seed 2, his holds on the off-step ticks they stand with the talk of the tick before (the talk rows'): 2: left 0.3723 mm, right 0.3628 mm at tick 8534, "idle" since 8496, line none, 2 after his step; with the talk of the tick before 0.0000 and 0.0000 mm; of the talk changed on this tick: started, speaking, said | left 0.8365 mm, right 0.8150 mm at tick 66854, "idle" since 66580, line none, 2 after his step; with the talk of the tick before 0.0000 and 0.0000 mm; of the talk changed on this tick: speaking
+
+ ✓ |unit| tests/faces.sal-laugh-nights.test.ts (2 tests) 20211ms
+     ✓ Sal laughs aloud in >= 8 of 10 nights, <= 4 times per night, with no row repeated inside lockout  18602ms
+     ✓ with the laugh pool dry, Sal never laughs (no silent laughing face)  1562ms
+stdout | tests/faces.seat-head-turn.test.ts > B1868: seat-relative head turn cap and dual-iris visibility > Row 2: in every non-blink voiced frame of C6.21 and F1.33 from the seat [0, 1.32, 0.90] at 70 deg (1x) on rough, every eye in view (bare >= 5 px) shows >= 1 px of iris (else 'hidden by the pose')
+MEASURED B2766 (2) C6.21 Vince: C6.21 Vince f55 L: hidden by the pose (bare=2 px < 5); C6.21 Vince f58 L: hidden by the pose (bare=0 px < 5); C6.21 Vince f59 L: hidden by the pose (bare=0 px < 5); C6.21 Vince f60 L: hidden by the pose (bare=0 px < 5); C6.21 Vince f61 L: hidden by the pose (bare=0 px < 5); C6.21 Vince f62 L: hidden by the pose (bare=0 px < 5) (+17 more)
+
+ ✓ |unit| tests/faces.seat-head-turn.test.ts (6 tests) 28908ms
+     ✓ Row 1a: in Test Talk 21 rows (F1.03, C6.21, F1.33 — including Vince f8 and Donnie f55..225), head forward stays <= 55 deg from seat [0, 1.32, 0.90]  2801ms
+     ✓ Row 1b (seed 2): over whole live night, every trunk-at-rest frame keeps head forward <= 55 deg from seat [0, 1.32, 0.90] and within headMaxDegrees  5711ms
+     ✓ Row 1b (seed 1987): over whole live night, every trunk-at-rest frame keeps head forward <= 55 deg from seat [0, 1.32, 0.90] and within headMaxDegrees  9628ms
+     ✓ Row 1b (seed 3): over whole live night, every trunk-at-rest frame keeps head forward <= 55 deg from seat [0, 1.32, 0.90] and within headMaxDegrees  7458ms
+     ✓ Row 1c: rotated trunk (body action such as serve/reach/shop) does not bind and never turns head past headMaxDegrees  632ms
+     ✓ Row 2: in every non-blink voiced frame of C6.21 and F1.33 from the seat [0, 1.32, 0.90] at 70 deg (1x) on rough, every eye in view (bare >= 5 px) shows >= 1 px of iris (else 'hidden by the pose')  2639ms
+stdout | tests/faces.sal-laugh-pitch-ease.test.ts > B1959 (3): Sal's head step in a laugh stays <= 0.30 rad per drawn step (4 ticks) with peak pose untouched > night.first seed 3 (D2.38, ticks 76532..76640): Sal's built head turns <= 0.30 rad in any drawn step
+MEASURED B1959 (3) seed 3 D2.38: max step 0.0470 rad at tick 76608 (bar 0.3)
+
+stdout | tests/faces.sal-laugh-pitch-ease.test.ts > B1959 (3): Sal's head step in a laugh stays <= 0.30 rad per drawn step (4 ticks) with peak pose untouched > burst-at-start laugh from downward look (reproducing seed 2 tick 9252 snap): <= 0.30 rad per drawn step and peak cap -2.0 deg untouched
+MEASURED B1959 (3) burst-at-start from downward look: max step 0.1920 rad at tick 9264 (bar 0.3), maxJaw 0.2200 (11 peak ticks >= 0.95*maxJaw), peak whole pitch -2.00 deg
+
+ ✓ |unit| tests/faces.sal-laugh-pitch-ease.test.ts (2 tests) 19604ms
+     ✓ night.first seed 3 (D2.38, ticks 76532..76640): Sal's built head turns <= 0.30 rad in any drawn step  19555ms
+stdout | tests/faces.look-ease-turn.test.ts > B2177 (1): the look's ease lengthens with the turn so no drawn head step stands over 0.24 rad > seed 3 tick 81,228: Vince's built head step around tick 81,204..81,252 stays under 0.24 rad
+MEASURED B2177 (1) seed 3 Vince (ticks 81,196..81,260): tick 81,228 = 0.0000 rad, max = 0.0682 rad at tick 81260 (bar < 0.24)
+
+ ✓ |unit| tests/faces.look-ease-turn.test.ts (2 tests) 21591ms
+     ✓ seed 3 tick 81,228: Vince's built head step around tick 81,204..81,252 stays under 0.24 rad  21527ms
+stdout | tests/faces.b2369-yaw-bound.test.ts > B2369 (2): seat head-yaw bound lays difference in shares summing to 1 (never a quotient) > night.first seed 2 smooth (stepped: false), including tick 33,339: no tick moves head or shoulders further than |delta|
+MEASURED B2369 (2) seed 2 smooth: saw33339=true, clampedTicks=7253, maxExcess=0.000000 deg, Vince@33339 jump=0.057 deg
+
+ ✓ |unit| tests/faces.b2369-yaw-bound.test.ts (2 tests) 16486ms
+     ✓ night.first seed 2 smooth (stepped: false), including tick 33,339: no tick moves head or shoulders further than |delta|  16436ms
+ ✓ |unit| tests/faces.store.test.ts (2 tests) 17566ms
+     ✓ a list-read night of seed 2 asks no address that answers 404  17482ms
+stdout | tests/faces.look.night.test.ts > the look over whole nights (seeds 2, 1987, 3), the three men, every tick > seed 2: no tick turns the head or the shoulders further than the config's seconds allow, and no aim point outruns its seconds
+faces: the look, seed 2, Sal: 67299 ticks, 772 looks, 334 of them begun inside the look before; the largest turn in one tick: head yaw 0.0332 rad (allowed 0.1047), head pitch 0.0324, shoulders 0.0117 rad (allowed 0.0194), the eyes' aim 0.3666 rad; an aim point past its seconds by at most 0 mm
+faces: the look, seed 2, Vince: 67299 ticks, 599 looks, 163 of them begun inside the look before; the largest turn in one tick: head yaw 0.0625 rad (allowed 0.1047), head pitch 0.0351, shoulders 0.0106 rad (allowed 0.0194), the eyes' aim 0.3246 rad; an aim point past its seconds by at most 0 mm
+faces: the look, seed 2, Donnie: 67299 ticks, 715 looks, 317 of them begun inside the look before; the largest turn in one tick: head yaw 0.0568 rad (allowed 0.1047), head pitch 0.0482, shoulders 0.0108 rad (allowed 0.0194), the eyes' aim 0.3255 rad; an aim point past its seconds by at most 0 mm
+
+stdout | tests/faces.look.night.test.ts > the look over whole nights (seeds 2, 1987, 3), the three men, every tick > seed 1987: no tick turns the head or the shoulders further than the config's seconds allow, and no aim point outruns its seconds
+faces: the look, seed 1987, Sal: 114161 ticks, 1345 looks, 589 of them begun inside the look before; the largest turn in one tick: head yaw 0.047 rad (allowed 0.1047), head pitch 0.0324, shoulders 0.0117 rad (allowed 0.0194), the eyes' aim 0.3666 rad; an aim point past its seconds by at most 0 mm
+faces: the look, seed 1987, Vince: 114161 ticks, 1023 looks, 269 of them begun inside the look before; the largest turn in one tick: head yaw 0.0625 rad (allowed 0.1047), head pitch 0.0351, shoulders 0.0106 rad (allowed 0.0194), the eyes' aim 0.3246 rad; an aim point past its seconds by at most 0 mm
+faces: the look, seed 1987, Donnie: 114161 ticks, 1198 looks, 527 of them begun inside the look before; the largest turn in one tick: head yaw 0.0568 rad (allowed 0.1047), head pitch 0.0482, shoulders 0.0108 rad (allowed 0.0194), the eyes' aim 0.3255 rad; an aim point past its seconds by at most 0 mm
+
+stdout | tests/faces.look.night.test.ts > the look over whole nights (seeds 2, 1987, 3), the three men, every tick > seed 3: no tick turns the head or the shoulders further than the config's seconds allow, and no aim point outruns its seconds
+faces: the look, seed 3, Sal: 96653 ticks, 1075 looks, 453 of them begun inside the look before; the largest turn in one tick: head yaw 0.0332 rad (allowed 0.1047), head pitch 0.0324, shoulders 0.0117 rad (allowed 0.0194), the eyes' aim 0.3666 rad; an aim point past its seconds by at most 0 mm
+faces: the look, seed 3, Vince: 96653 ticks, 887 looks, 257 of them begun inside the look before; the largest turn in one tick: head yaw 0.0625 rad (allowed 0.1047), head pitch 0.0351, shoulders 0.0107 rad (allowed 0.0194), the eyes' aim 0.3246 rad; an aim point past its seconds by at most 0 mm
+faces: the look, seed 3, Donnie: 96653 ticks, 1012 looks, 457 of them begun inside the look before; the largest turn in one tick: head yaw 0.0521 rad (allowed 0.1047), head pitch 0.0482, shoulders 0.0108 rad (allowed 0.0194), the eyes' aim 0.3255 rad; an aim point past its seconds by at most 0 mm
+
+ ✓ |unit| tests/faces.config.test.ts (9 tests) 8866ms
+     ✓ the same seed and input give the same faces as before the move, tick for tick, byte for byte  2615ms
+     ✓ every one of the 37 numbers is read from the config: changing it changes a face  5959ms
+stdout | tests/faces.look.night.test.ts > the look over whole nights (seeds 2, 1987, 3), the three men, every tick > a slice of the old kind (one from-point, written from the stand-in's head) is why this is needed: its head is thrown in one tick
+faces: the look on a slice of the old kind, seed 3, Sal: the largest turn in one tick: head yaw 0.8126 rad, shoulders 0.1905 rad
+faces: the look on a slice of the old kind, seed 3, Vince: the largest turn in one tick: head yaw 0.8333 rad, shoulders 0.1197 rad
+faces: the look on a slice of the old kind, seed 3, Donnie: the largest turn in one tick: head yaw 0.8357 rad, shoulders 0.1167 rad
+
+ ✓ |unit| tests/faces.look.night.test.ts (4 tests) 9841ms
+     ✓ seed 2: no tick turns the head or the shoulders further than the config's seconds allow, and no aim point outruns its seconds  2383ms
+     ✓ seed 1987: no tick turns the head or the shoulders further than the config's seconds allow, and no aim point outruns its seconds  3110ms
+     ✓ seed 3: no tick turns the head or the shoulders further than the config's seconds allow, and no aim point outruns its seconds  2316ms
+     ✓ a slice of the old kind (one from-point, written from the stand-in's head) is why this is needed: its head is thrown in one tick  2030ms
+stdout | tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Vince: holds.measured.json is what is measured on his files now
+MEASURED Vince rough vince.action.sip.1: grab 12, back 39 of 51; hold to the glass's axis at grab 54.9 mm; pads at grab {"thumb":5.4,"index":10.9,"middle":3,"ring":1.3,"little":14.1}; nearest pad over 26 held steps 1.3 to 1.3 mm, hand's deepest -0.5 mm, in the bar at 26; rim to lips 0.1 mm at step 23, tilt there 53.3 deg, most 53.3; carried from rest at grab 0 mm, at back 0 mm
+MEASURED Vince rough vince.action.sip.2: grab 12, back 39 of 54; hold to the glass's axis at grab 54.9 mm; pads at grab {"thumb":5.4,"index":10.9,"middle":3,"ring":1.3,"little":14.1}; nearest pad over 26 held steps 1.3 to 1.3 mm, hand's deepest -0.5 mm, in the bar at 26; rim to lips 0.1 mm at step 23, tilt there 53.3 deg, most 53.3; carried from rest at grab 0 mm, at back 0 mm
+
+stdout | tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Vince: holds.measured.json is what is measured on his files now
+MEASURED Vince film vince.action.sip.1: grab 12, back 39 of 51; hold to the glass's axis at grab 54.9 mm; pads at grab {"thumb":5.4,"index":10.3,"middle":3,"ring":1.3,"little":14}; nearest pad over 26 held steps 1.3 to 1.3 mm, hand's deepest 1.3 mm, in the bar at 26; rim to lips 0.2 mm at step 23, tilt there 53.3 deg, most 53.3; carried from rest at grab 0 mm, at back 0 mm
+MEASURED Vince film vince.action.sip.2: grab 12, back 39 of 54; hold to the glass's axis at grab 54.9 mm; pads at grab {"thumb":5.4,"index":10.3,"middle":3,"ring":1.3,"little":14}; nearest pad over 26 held steps 1.3 to 1.3 mm, hand's deepest 1.3 mm, in the bar at 26; rim to lips 0.2 mm at step 23, tilt there 53.3 deg, most 53.3; carried from rest at grab 0 mm, at back 0 mm
+
+stdout | tests/faces.live.test.ts > blinks > come at uneven gaps inside faces.live.blinkEverySeconds, for ten minutes, on five seeds
+faces: 2246 blink gaps measured; shortest 2.10 s, longest 5.90 s (the config asks 2 to 6 s)
+
+stdout | tests/faces.live.test.ts > blinks > no two men ever blink together: their blinks never overlap
+faces: the nearest two blinks of two men begin 10 ticks apart; a blink is 9 ticks
+
+ ✓ |unit| tests/faces.live.test.ts (10 tests) 4756ms
+     ✓ tick for tick, over a minute, for the three men, stepped and smooth  3458ms
+     ✓ a tick asked for alone, by a player that has seen no other tick, equals the same tick in a run  397ms
+     ✓ stepped, a face holds for its whole step  339ms
+stdout | tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Donnie: holds.measured.json is what is measured on his files now
+MEASURED Donnie rough donnie.action.sip.1: grab 6, back 29 of 36; hold to the glass's axis at grab 77 mm; pads at grab {"thumb":1.7,"index":4.4,"middle":2.4,"ring":2,"little":5.6}; nearest pad over 22 held steps 1.7 to 1.7 mm, hand's deepest 1.1 mm, in the bar at 22; rim to lips 0.4 mm at step 15, tilt there 53.3 deg, most 53.3; carried from rest at grab 0 mm, at back 0 mm
+MEASURED Donnie rough donnie.action.sip.2: grab 5, back 28 of 34; hold to the glass's axis at grab 77 mm; pads at grab {"thumb":1.7,"index":4.4,"middle":2.4,"ring":2,"little":5.6}; nearest pad over 22 held steps 1.7 to 1.7 mm, hand's deepest 1.1 mm, in the bar at 22; rim to lips 0.4 mm at step 14, tilt there 53.3 deg, most 53.3; carried from rest at grab 0 mm, at back 0 mm
+MEASURED Donnie rough donnie.action.sip.3: grab 6, back 31 of 38; hold to the glass's axis at grab 77 mm; pads at grab {"thumb":1.7,"index":4.4,"middle":2.4,"ring":2,"little":5.6}; nearest pad over 24 held steps 1.7 to 1.7 mm, hand's deepest 1.1 mm, in the bar at 24; rim to lips 0.4 mm at step 15, tilt there 53.3 deg, most 53.3; carried from rest at grab 0 mm, at back 0 mm
+
+stdout | tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Donnie: holds.measured.json is what is measured on his files now
+MEASURED Donnie film donnie.action.sip.1: grab 6, back 29 of 36; hold to the glass's axis at grab 77 mm; pads at grab {"thumb":1.7,"index":2.8,"middle":1.8,"ring":1.7,"little":5.5}; nearest pad over 22 held steps 1.7 to 1.7 mm, hand's deepest 1 mm, in the bar at 22; rim to lips 0.8 mm at step 15, tilt there 53.3 deg, most 53.3; carried from rest at grab 0 mm, at back 0 mm
+MEASURED Donnie film donnie.action.sip.2: grab 5, back 28 of 34; hold to the glass's axis at grab 77 mm; pads at grab {"thumb":1.7,"index":2.8,"middle":1.8,"ring":1.7,"little":5.5}; nearest pad over 22 held steps 1.7 to 1.7 mm, hand's deepest 1 mm, in the bar at 22; rim to lips 0.8 mm at step 14, tilt there 53.3 deg, most 53.3; carried from rest at grab 0 mm, at back 0 mm
+MEASURED Donnie film donnie.action.sip.3: grab 6, back 31 of 38; hold to the glass's axis at grab 77 mm; pads at grab {"thumb":1.7,"index":2.8,"middle":1.8,"ring":1.7,"little":5.5}; nearest pad over 24 held steps 1.7 to 1.7 mm, hand's deepest 1 mm, in the bar at 24; rim to lips 0.8 mm at step 17, tilt there 53.3 deg, most 53.3; carried from rest at grab 0 mm, at back 0 mm
+
+stdout | tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Donnie: lips.measured.json is what is read from his head and body files now
+MEASURED Donnie rough donnie.action.sip.1 (head 6d6ee6fb1cdd): lips' step 15; the rim's lowest point 0.5 mm from the lips' point, its nearest 0.5 mm; tilt 53.3 degrees; nearest pad 1.7 mm, the hand's deepest 1.1 mm; build frame, m: lips [0.0019,-0.1587,1.1936], rim's lowest [0.0016,-0.1587,1.194], move [0.0003,0,-0.0004]
+MEASURED Donnie rough donnie.action.sip.2 (head 6d6ee6fb1cdd): lips' step 14; the rim's lowest point 0.5 mm from the lips' point, its nearest 0.5 mm; tilt 53.3 degrees; nearest pad 1.7 mm, the hand's deepest 1.1 mm; build frame, m: lips [0.0019,-0.1587,1.1936], rim's lowest [0.0016,-0.1587,1.194], move [0.0003,0,-0.0004]
+MEASURED Donnie rough donnie.action.sip.3 (head 6d6ee6fb1cdd): lips' step 15; the rim's lowest point 0.5 mm from the lips' point, its nearest 0.5 mm; tilt 53.3 degrees; nearest pad 1.7 mm, the hand's deepest 1.1 mm; build frame, m: lips [0.0019,-0.1587,1.1936], rim's lowest [0.0016,-0.1587,1.194], move [0.0003,0,-0.0004]
+
+stdout | tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Donnie: lips.measured.json is what is read from his head and body files now
+MEASURED Donnie film donnie.action.sip.1 (head db9ba1f1825a): lips' step 15; the rim's lowest point 1.5 mm from the lips' point, its nearest 0.8 mm; tilt 53.3 degrees; nearest pad 1.7 mm, the hand's deepest 1 mm; build frame, m: lips [0.0026,-0.1586,1.1935], rim's lowest [0.0013,-0.1586,1.1943], move [0.0013,0,-0.0008]
+MEASURED Donnie film donnie.action.sip.2 (head db9ba1f1825a): lips' step 14; the rim's lowest point 1.5 mm from the lips' point, its nearest 0.8 mm; tilt 53.3 degrees; nearest pad 1.7 mm, the hand's deepest 1 mm; build frame, m: lips [0.0026,-0.1586,1.1935], rim's lowest [0.0013,-0.1586,1.1943], move [0.0013,0,-0.0008]
+MEASURED Donnie film donnie.action.sip.3 (head db9ba1f1825a): lips' step 17; the rim's lowest point 1.5 mm from the lips' point, its nearest 0.8 mm; tilt 53.3 degrees; nearest pad 1.7 mm, the hand's deepest 1 mm; build frame, m: lips [0.0026,-0.1586,1.1935], rim's lowest [0.0013,-0.1586,1.1943], move [0.0013,0,-0.0008]
+
+stdout | tests/scene.men.holds.test.ts > a triangle against the glass's solid is read directly, not by its corners > on 400 triangles about the glass it is never above the least of 1,326 points across each, and under it by less than 0.6 mm (what the points' spacing leaves)
+MEASURED 400 triangles: 170 stand in the glass; the search under the least of 1,326 sampled points by at the most 0.1359 mm
+
+stdout | tests/scene.men.holds.test.ts > when a man is asked whether he carries his glass: in his sip, and on his way home after it (B708, 3) > the way home is one drawn step for each step between grab and back of his longest row, and one more
+MEASURED Sal: the longest way home 45 drawn steps, 180 ticks
+MEASURED Vince: the longest way home 28 drawn steps, 112 ticks
+MEASURED Donnie: the longest way home 26 drawn steps, 104 ticks
+
+stdout | tests/scene.men.holds.test.ts > how long ago a man's fan was laid down or taken up (B787): the ticks since `fanDown` changed > Vince: 0 on the tick an action of the game lays his fan down, one more each tick, 16 at the most; and the same over a start that takes it up again
+MEASURED Vince: "fold" variant 0 (vince.action.fold.1, 17 steps) lays the fan down at its step 9; the ticks since, read on the 21 ticks from it: 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 16 16 16 16; after a start 8 ticks on that takes it up: 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 16 16 16 16
+
+stdout | tests/scene.men.holds.test.ts > how long ago a man's fan was laid down or taken up (B787): the ticks since `fanDown` changed > Donnie: 0 on the tick an action of the game lays his fan down, one more each tick, 16 at the most; and the same over a start that takes it up again
+MEASURED Donnie: "fold" variant 0 (donnie.action.fold.1, 21 steps) lays the fan down at its step 6; the ticks since, read on the 21 ticks from it: 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 16 16 16 16; after a start 8 ticks on that takes it up: 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 16 16 16 16
+
+ ❯ |unit| tests/scene.men.holds.test.ts (15 tests | 1 failed) 6827ms
+     ✓ Vince: glass.json is what his two body files give (rows, hand, sha256) 180ms
+     ✓ Vince: holds.measured.json is what is measured on his files now  2130ms
+     × Vince: lips.measured.json is what is read from his head and body files now 462ms
+     ✓ Donnie: glass.json is what his two body files give (rows, hand, sha256) 119ms
+     ✓ Donnie: holds.measured.json is what is measured on his files now  2603ms
+     ✓ Donnie: lips.measured.json is what is read from his head and body files now  1118ms
+     ✓ a triangle whose three corners are outside and whose face crosses the glass reads inside by its deepest point 0ms
+     ✓ on 400 triangles about the glass it is never above the least of 1,326 points across each, and under it by less than 0.6 mm (what the points' spacing leaves) 80ms
+     ✓ Vince: every row of his glass.json 4ms
+     ✓ Donnie: every row of his glass.json 2ms
+     ✓ the way home is one drawn step for each step between grab and back of his longest row, and one more 1ms
+     ✓ he is asked through his sip, and for the way home after the start that followed it, whatever has started since 1ms
+     ✓ he is asked while the puppet says he homes out of a sip, though the sip has left the starts before him 0ms
+     ✓ Vince: 0 on the tick an action of the game lays his fan down, one more each tick, 16 at the most; and the same over a start that takes it up again 46ms
+     ✓ Donnie: 0 on the tick an action of the game lays his fan down, one more each tick, 16 at the most; and the same over a start that takes it up again 73ms
+ ✓ |unit| tests/faces.vince-donnie-card-look.test.ts (4 tests) 6046ms
+     ✓ Donnie rough: near eye (L) opening >= 7 px and visible ball >= 40 px  2369ms
+     ✓ Donnie film: near eye (L) opening >= 7 px and visible ball >= 40 px  1379ms
+     ✓ Vince rough: near eye (R) opening >= 8 px and visible ball >= 130 px  1156ms
+     ✓ Vince film: near eye (R) opening >= 8 px and visible ball >= 130 px  1138ms
+stdout | tests/faces.seat-cap-step.test.ts > B2120 (2): seat-cap split in src/faces/live.ts when shoulders and head have opposite signs > seed 1987 ticks 12632..12664 (Vince sip.1 step 3 at tick 12648): shoulders step <= 3.0 deg and stay within limit
+MEASURED B2120 (2) seed 1987 t12648: pose=vince.action.sip.1#3 sh=-5.56d head=-16.22d dSh=0.25d | maxStep=1.48d at t12660
+
+stdout | tests/faces.seat-cap-step.test.ts > B2120 (2): seat-cap split in src/faces/live.ts when shoulders and head have opposite signs > seed 7 t13688 geometry (shoulders -8.30 deg, head +8.13 deg, total -0.17 deg, bound hi -5.97 deg): no blow-up when totalYaw nears 0 outside bound
+MEASURED B2120 (2) seed 7 t13688 geometry: sh=-9.45d head=8.72d total=-0.73d
+
+stdout | tests/faces.seat-cap-step.test.ts > B2120 (2): seat-cap split in src/faces/live.ts when shoulders and head have opposite signs > direct lookAtTick (seed 1987 t12648 geometry): opposite-sign head/shoulders crossing seat bound takes the cut from the part pushing past the bound
+MEASURED B2120 (2) direct opposite-sign: sh=-7.00d head=8.55d total=1.55d
+
+ ✓ |unit| tests/faces.seat-cap-step.test.ts (3 tests) 4725ms
+     ✓ seed 1987 ticks 12632..12664 (Vince sip.1 step 3 at tick 12648): shoulders step <= 3.0 deg and stay within limit  4714ms
+stdout | tests/faces.laugh-shapes.test.ts > B686 (3) / B1252: per-man laugh weights against built film & rough heads (both eyes) > Vince hits B1231 (1) F2 lower-lid squeeze (ratio 0.382..0.582, lower >= 0.39, upper <= 0.20), open mouth, and neutral brows
+MEASURED B1252 Vince film laugh | L: rat=0.444 low=0.556±0.09 up=0.000±0.09 maxH/pupil=1.08@0.27D | R: rat=0.370 low=0.630±0.09 up=0.000±0.09 maxH/pupil=1.20@-0.31D | dMouthOpen=0.2008 IOD (20.24mm) mouthGap=0.2469 IOD (24.88mm)
+MEASURED B1252 Vince rough laugh | L: rat=0.407 low=0.593±0.09 up=0.000±0.09 maxH/pupil=1.18@0.19D | R: rat=0.370 low=0.593±0.09 up=0.037±0.09 maxH/pupil=1.20@-0.34D | dMouthOpen=0.1725 IOD (17.39mm) mouthGap=0.2472 IOD (24.92mm)
+
+stdout | tests/faces.card-eye-convergence.test.ts > B2031 (5): Vince, Donnie, and Sal eye convergence at their cards > Vince at his cards (hand.deal seed 2 tick 4904): two eyes' lines meet within 20 mm of cards' distance
+MEASURED B2031 (5) Vince (tick 4904, lookAt=cards): IOD=100.7mm cardsDist=450.8mm meetFromEyes=452.0mm meetFromCards=147.1mm distErr=1.3mm sep=4.53mm yawL=-3.95 yawR=9.86 diff=13.81 pitch=23.40
+
+stdout | tests/faces.laugh-shapes.test.ts > B686 (3) / B1252: per-man laugh weights against built film & rough heads (both eyes) > Donnie hits B1231 (3) F3 eye band (0.495..0.695, lower >= 0.17, upper <= 0.27, lower >= upper) and open mouth
+MEASURED B1252 Donnie film laugh | L: rat=0.615 low=0.231±0.09 up=0.154±0.09 maxH/pupil=1.00@-0.00D | R: rat=0.538 low=0.269±0.09 up=0.192±0.09 maxH/pupil=1.14@0.03D | dMouthOpen=0.4450 IOD (38.34mm) mouthGap=0.4405 IOD (37.96mm)
+MEASURED B1252 Donnie rough laugh | L: rat=0.600 low=0.240±0.09 up=0.160±0.09 maxH/pupil=1.07@-0.01D | R: rat=0.577 low=0.269±0.09 up=0.154±0.09 maxH/pupil=1.07@-0.07D | dMouthOpen=0.4443 IOD (38.61mm) mouthGap=0.4208 IOD (36.56mm)
+
+stdout | tests/faces.card-eye-convergence.test.ts > B2031 (5): Vince, Donnie, and Sal eye convergence at their cards > Donnie at his cards (hand.deal seed 2 tick 4520): two eyes' lines meet within 20 mm of cards' distance
+MEASURED B2031 (5) Donnie (tick 4520, lookAt=cards): IOD=86.9mm cardsDist=454.8mm meetFromEyes=459.3mm meetFromCards=72.2mm distErr=4.4mm sep=1.42mm yawL=-5.95 yawR=5.83 diff=11.78 pitch=23.40
+
+stdout | tests/faces.laugh-shapes.test.ts > B686 (3) / B1252: per-man laugh weights against built film & rough heads (both eyes) > Sal hits B1230 (1) / B1231 (6) F1 lower-lid squeeze (ratio 0.536..0.736, lower >= 0.21, upper <= 0.15) and open mouth
+MEASURED B1252 Sal film laugh | L: rat=0.538 low=0.462±0.09 up=0.000±0.09 maxH/pupil=1.14@0.10D | R: rat=0.615 low=0.500±0.09 up=-0.115±0.09 maxH/pupil=1.06@-0.12D | dMouthOpen=0.2274 IOD (18.79mm) mouthGap=0.2148 IOD (17.75mm)
+MEASURED B1252 Sal rough laugh | L: rat=0.583 low=0.417±0.09 up=0.000±0.09 maxH/pupil=1.14@0.14D | R: rat=0.542 low=0.500±0.09 up=-0.042±0.09 maxH/pupil=1.00@-0.16D | dMouthOpen=0.2249 IOD (19.12mm) mouthGap=0.2049 IOD (17.42mm)
+
+ ✓ |unit| tests/faces.laugh-shapes.test.ts (10 tests) 3603ms
+     ✓ Vince hits B1231 (1) F2 lower-lid squeeze (ratio 0.382..0.582, lower >= 0.39, upper <= 0.20), open mouth, and neutral brows  858ms
+     ✓ Donnie hits B1231 (3) F3 eye band (0.495..0.695, lower >= 0.17, upper <= 0.27, lower >= upper) and open mouth  760ms
+     ✓ Sal hits B1230 (1) / B1231 (6) F1 lower-lid squeeze (ratio 0.536..0.736, lower >= 0.21, upper <= 0.15) and open mouth  879ms
+stdout | tests/faces.card-eye-convergence.test.ts > B2031 (5): Vince, Donnie, and Sal eye convergence at their cards > Sal at his cards (night.first seed 2 tick 4413): two eyes' lines meet within 20 mm of cards' distance
+MEASURED B2031 (5) Sal (tick 4413, lookAt=cards): IOD=128.1mm cardsDist=513.5mm meetFromEyes=514.2mm meetFromCards=34.0mm distErr=0.7mm sep=0.77mm yawL=-9.50 yawR=5.97 diff=15.47 pitch=23.40
+
+ ✓ |unit| tests/faces.card-eye-convergence.test.ts (3 tests) 4387ms
+     ✓ Vince at his cards (hand.deal seed 2 tick 4904): two eyes' lines meet within 20 mm of cards' distance  2210ms
+     ✓ Donnie at his cards (hand.deal seed 2 tick 4520): two eyes' lines meet within 20 mm of cards' distance  1024ms
+     ✓ Sal at his cards (night.first seed 2 tick 4413): two eyes' lines meet within 20 mm of cards' distance  1152ms
+stdout | tests/scene.men.heads.test.ts > each man joined with his built head > Vince: with his look on the player, his eyes aim at the player's seat
+MEASURED Vince, looking at the player, ticks 600 to 834: the reader's gaze point lies 0.000 m at most from the seat's eyes; while the look is held (34 steps) the eyeballs' +z stands 0.19 to 0.60 degrees off the line to them, and 0.52 to 0.60 with the reader's darts of the eyes stopped (34 steps); 11.68 to 11.84 in his glances away (6 steps)
+
+stdout | tests/scene.men.heads.test.ts > each man joined with his built head > Donnie: with his look on the player, his eyes aim at the player's seat
+MEASURED Donnie, looking at the player, ticks 600 to 834: the reader's gaze point lies 0.000 m at most from the seat's eyes; while the look is held (34 steps) the eyeballs' +z stands 0.14 to 0.82 degrees off the line to them, and 0.14 to 0.35 with the reader's darts of the eyes stopped (34 steps); 11.47 to 11.59 in his glances away (6 steps)
+
+ ✓ |unit| tests/faces.laugh-sound.test.ts (6 tests) 2708ms
+     ✓ resolves shipped vs planned-only laugh rows directly from public/audio/manifest.json  497ms
+     ✓ Sal and Donnie never play the same laugh row twice running; a man with 0 shipped laugh rows smiles instead  873ms
+     ✓ B679 (2): every cue row in script/lines.json (and D2.106) plays its file or sound_id file, and does nothing in silence  809ms
+stdout | tests/scene.men.heads.test.ts > a missing head file is said aloud: no built body with a plain ball > a head's meshes cast unless the head's file says they cast none (real loaders, each head and tier)
+Vince's heads: film {"draws":4,"cast":1,"carriesTheWord":true}, rough {"draws":4,"cast":1,"carriesTheWord":true}
+
+ ✓ |unit| tests/scene.men.heads.test.ts (12 tests) 3293ms
+     ✓ a head's meshes cast unless the head's file says they cast none (real loaders, each head and tier)  2421ms
+stdout | tests/faces.smile-scowl.test.ts > B718 (d) / B1217 (2) / B1252: per-man smile and scowl weights on the built film & rough heads (both eyes) > Sal smile widens mouth, lifts corners & cheeks, narrows lids, and keeps jaw closed
+MEASURED B1252 Sal film smile | L: pic rat=0.538 (53.8%) low=0.577±0.09 up=-0.115±0.09 maxH/pupil=1.07@0.02D | R: pic rat=0.654 (65.4%) low=0.577±0.09 up=-0.231±0.09 maxH/pupil=1.00@-0.09D | oldVertex(film): lidOpen=90.4% L rat=0.643 low=0.551 up=-0.195, R rat=0.585 low=0.608 up=-0.193 | mouth: dOpen=0.1863 IOD (15.39mm) gap=0.2016 IOD (16.66mm) | brows(IOD): R=0.0294 L=0.0687
+MEASURED B1252 Sal rough smile | L: pic rat=0.625 (62.5%) low=0.542±0.09 up=-0.167±0.09 maxH/pupil=1.07@0.11D | R: pic rat=0.542 (54.2%) low=0.625±0.09 up=-0.167±0.09 maxH/pupil=1.00@-0.18D | oldVertex(film): lidOpen=90.4% L rat=0.643 low=0.551 up=-0.195, R rat=0.585 low=0.608 up=-0.193 | mouth: dOpen=0.1827 IOD (15.53mm) gap=0.1907 IOD (16.21mm) | brows(IOD): R=0.0299 L=0.0661
+
+stdout | tests/faces.smile-scowl.test.ts > B718 (d) / B1217 (2) / B1252: per-man smile and scowl weights on the built film & rough heads (both eyes) > Sal scowl pulls mouth corners DOWN (not up), furrows brows, and narrows lids
+MEASURED B1252 Sal film scowl | L: pic rat=0.769 (76.9%) low=0.115±0.09 up=0.115±0.09 maxH/pupil=1.05@0.03D | R: pic rat=0.808 (80.8%) low=0.077±0.09 up=0.115±0.09 maxH/pupil=1.00@-0.09D | oldVertex(film): lidOpen=80.0% L rat=0.794 low=0.074 up=0.132, R rat=0.821 low=0.061 up=0.118 | mouth: dOpen=-0.0245 IOD (-2.03mm) gap=0.0000 IOD (0.00mm)
+MEASURED B1252 Sal rough scowl | L: pic rat=0.792 (79.2%) low=0.042±0.09 up=0.167±0.09 maxH/pupil=1.11@0.02D | R: pic rat=0.833 (83.3%) low=0.083±0.09 up=0.083±0.09 maxH/pupil=1.05@-0.08D | oldVertex(film): lidOpen=80.0% L rat=0.794 low=0.074 up=0.132, R rat=0.821 low=0.061 up=0.118 | mouth: dOpen=-0.0320 IOD (-2.72mm) gap=0.0000 IOD (0.00mm)
+
+stdout | tests/faces.own-line-look.test.ts > B1580 (5): own-line look holds listener from 10 ticks before first letter to last letter > on night.later seed 1987, D2.10, Sal's head pitch at ticks 150, 170, and 190 is within 6 deg of rest
+MEASURED B1580 (5) D2.10 night.later seed 1987: {"140":{"lookAt":"You","pitchDeg":-1.17,"action":"idle","lineId":"D2.10"},"150":{"lookAt":"You","pitchDeg":-0.2,"action":"idle","lineId":"D2.10"},"170":{"lookAt":"You","pitchDeg":-0.17,"action":"idle","lineId":"D2.10"},"190":{"lookAt":"You","pitchDeg":-0.17,"action":"idle","lineId":"D2.10"},"194":{"lookAt":"You","pitchDeg":-0.17,"action":"idle","lineId":"D2.10"}}
+
+stdout | tests/faces.smile-scowl.test.ts > B718 (d) / B1217 (2) / B1252: per-man smile and scowl weights on the built film & rough heads (both eyes) > Vince smile widens mouth, lifts corners & cheeks, narrows lids, and keeps jaw closed
+MEASURED B1252 Vince film smile | L: pic rat=0.667 (66.7%) low=0.333±0.09 up=0.000±0.09 maxH/pupil=1.06@0.06D | R: pic rat=0.704 (70.4%) low=0.333±0.09 up=-0.037±0.09 maxH/pupil=1.00@-0.08D | oldVertex(film): lidOpen=74.3% L rat=0.633 low=0.376 up=-0.009, R rat=0.629 low=0.380 up=-0.009 | mouth: dOpen=-0.0124 IOD (-1.25mm) gap=0.0000 IOD (0.00mm)
+MEASURED B1252 Vince rough smile | L: pic rat=0.667 (66.7%) low=0.333±0.09 up=0.000±0.09 maxH/pupil=1.00@-0.02D | R: pic rat=0.704 (70.4%) low=0.296±0.09 up=0.000±0.09 maxH/pupil=1.00@-0.18D | oldVertex(film): lidOpen=74.3% L rat=0.633 low=0.376 up=-0.009, R rat=0.629 low=0.380 up=-0.009 | mouth: dOpen=-0.0315 IOD (-3.18mm) gap=0.0000 IOD (0.00mm)
+
+stdout | tests/faces.smile-scowl.test.ts > B718 (d) / B1217 (2) / B1252: per-man smile and scowl weights on the built film & rough heads (both eyes) > Vince scowl pulls mouth corners DOWN (not up), furrows brows, and narrows lids
+MEASURED B1252 Vince film scowl | L: pic rat=0.963 (96.3%) low=0.037±0.09 up=0.000±0.09 maxH/pupil=1.00@-0.02D | R: pic rat=0.963 (96.3%) low=0.037±0.09 up=0.000±0.09 maxH/pupil=1.04@-0.13D | oldVertex(film): lidOpen=94.5% L rat=0.926 low=0.038 up=0.036, R rat=0.924 low=0.038 up=0.039 | mouth: dOpen=-0.0217 IOD (-2.18mm) gap=0.0000 IOD (0.00mm)
+MEASURED B1252 Vince rough scowl | L: pic rat=0.963 (96.3%) low=0.037±0.09 up=0.000±0.09 maxH/pupil=1.00@-0.01D | R: pic rat=0.963 (96.3%) low=0.000±0.09 up=0.037±0.09 maxH/pupil=1.08@-0.17D | oldVertex(film): lidOpen=94.5% L rat=0.926 low=0.038 up=0.036, R rat=0.924 low=0.038 up=0.039 | mouth: dOpen=-0.0226 IOD (-2.28mm) gap=0.0000 IOD (0.00mm)
+
+stdout | tests/faces.smile-scowl.test.ts > B718 (d) / B1217 (2) / B1252: per-man smile and scowl weights on the built film & rough heads (both eyes) > Donnie smile widens mouth, lifts corners & cheeks, narrows lids, and keeps jaw closed
+MEASURED B1252 Donnie film smile | L: pic rat=0.731 (73.1%) low=0.154±0.09 up=0.115±0.09 maxH/pupil=1.11@0.03D | R: pic rat=0.769 (76.9%) low=0.115±0.09 up=0.115±0.09 maxH/pupil=1.00@-0.01D | oldVertex(film): lidOpen=71.8% L rat=0.588 low=0.272 up=0.140, R rat=0.664 low=0.213 up=0.123 | mouth: dOpen=0.0148 IOD (1.28mm) gap=0.0045 IOD (0.38mm)
+MEASURED B1252 Donnie rough smile | L: pic rat=0.720 (72.0%) low=0.160±0.09 up=0.120±0.09 maxH/pupil=1.06@-0.04D | R: pic rat=0.731 (73.1%) low=0.154±0.09 up=0.115±0.09 maxH/pupil=1.05@-0.07D | oldVertex(film): lidOpen=71.8% L rat=0.588 low=0.272 up=0.140, R rat=0.664 low=0.213 up=0.123 | mouth: dOpen=0.0212 IOD (1.84mm) gap=0.0018 IOD (0.16mm)
+
+stdout | tests/faces.smile-scowl.test.ts > B718 (d) / B1217 (2) / B1252: per-man smile and scowl weights on the built film & rough heads (both eyes) > Donnie scowl pulls mouth corners DOWN (not up), furrows brows, and narrows lids
+MEASURED B1252 Donnie film scowl | L: pic rat=0.885 (88.5%) low=0.000±0.09 up=0.115±0.09 maxH/pupil=1.04@0.04D | R: pic rat=0.846 (84.6%) low=0.000±0.09 up=0.154±0.09 maxH/pupil=1.05@-0.04D | oldVertex(film): lidOpen=89.1% L rat=0.835 low=0.057 up=0.108, R rat=0.834 low=0.060 up=0.106 | mouth: dOpen=-0.0139 IOD (-1.20mm) gap=0.0000 IOD (0.00mm)
+MEASURED B1252 Donnie rough scowl | L: pic rat=0.840 (84.0%) low=0.040±0.09 up=0.120±0.09 maxH/pupil=1.05@0.02D | R: pic rat=0.846 (84.6%) low=0.038±0.09 up=0.115±0.09 maxH/pupil=1.09@-0.07D | oldVertex(film): lidOpen=89.1% L rat=0.835 low=0.057 up=0.108, R rat=0.834 low=0.060 up=0.106 | mouth: dOpen=-0.0135 IOD (-1.18mm) gap=0.0000 IOD (0.00mm)
+
+ ✓ |unit| tests/faces.smile-scowl.test.ts (6 tests) 2777ms
+     ✓ Sal smile widens mouth, lifts corners & cheeks, narrows lids, and keeps jaw closed  884ms
+     ✓ Sal scowl pulls mouth corners DOWN (not up), furrows brows, and narrows lids  388ms
+     ✓ Vince smile widens mouth, lifts corners & cheeks, narrows lids, and keeps jaw closed  408ms
+     ✓ Vince scowl pulls mouth corners DOWN (not up), furrows brows, and narrows lids  393ms
+     ✓ Donnie smile widens mouth, lifts corners & cheeks, narrows lids, and keeps jaw closed  373ms
+     ✓ Donnie scowl pulls mouth corners DOWN (not up), furrows brows, and narrows lids  319ms
+stdout | tests/faces.own-line-look.test.ts > B1580 (5): own-line look holds listener from 10 ticks before first letter to last letter > over one whole night (seed 1987), 0 letters of Sal's own lines are said off-listener or > 12 deg down after head lift while not acting
+MEASURED B1580 (5) whole night seed 1987: ticks=114162, salLines=405, nonActingLetters=3570, bowedWrongTarget=0, bowedSettledGt12Deg=0, bowedMidTurnLt36Ticks=147
+
+ ✓ |unit| tests/faces.own-line-look.test.ts (2 tests) 2361ms
+     ✓ on night.later seed 1987, D2.10, Sal's head pitch at ticks 150, 170, and 190 is within 6 deg of rest  766ms
+     ✓ over one whole night (seed 1987), 0 letters of Sal's own lines are said off-listener or > 12 deg down after head lift while not acting  1549ms
+ ✓ |unit| tests/faces.donnie-m74-eye-aim.test.ts (2 tests) 1671ms
+     ✓ m74 frame 10 (tick 20, D2 rough & D4 film): both discs stay within [20%, 80%] of the lid opening  1233ms
+     ✓ settled on You (tick 120) and at rest (tick 0): both discs stay within [20%, 80%] of the lid opening on both tiers  436ms
+ ✓ |unit| tests/faces.lid-rule.test.ts (25 tests) 1748ms
+stdout | tests/faces.first-tick-jaw.test.ts > B2125 (4): 15 Hz speech grid starts at lineSince so mouth leaves rest on tick 0 of sound > first 20 spoken lines of night.first seed 2: playing at tick === lineSince with 4-tick line-aligned steps
+MEASURED B2125 (4) seed 2 first 20 lines: nonZeroMod4=10, delayedAtTick0=0
+
+ ✓ |unit| tests/faces.first-tick-jaw.test.ts (2 tests) 1598ms
+     ✓ first 20 spoken lines of night.first seed 2: playing at tick === lineSince with 4-tick line-aligned steps  1535ms
+stdout | tests/faces.eye-own-forward.test.ts > the aim takes off each eyeball's own angle when a look is laid (B2174 (1), (2); B2232 (2); B2290 (3); B2295 (2)) > dartAt: states the dart's largest turn across a full night (B2232 (2))
+MEASURED B2232 (2) dartAt largest turn (seed 1988, ticks 0..10800): yaw=1.197 deg (bar <= 1.2), pitch=0.990 deg (bar <= 1)
+
+ ✓ |unit| tests/faces.eye-own-forward.test.ts (6 tests) 1737ms
+stdout | tests/faces.laugh-floor.test.ts > B1580 (1), (3), (7)(b): laugh beat lower lids, between-beat floor, and Vince (b) > B1580 (3): D2.10 floor holds between beats (tick 84), jaw shuts within 12 ticks after last beat (tick 124 <= 0.05) with closed-lip smile, and mouth is word's own from tick 140 (jaw <= 0.22)
+MEASURED B1580 (3) D2.10: t84(jaw=0.213, smL=0.475, chkL=0.812) t124(jaw=0.012, smL=0.210) t140(jaw=0.126, rawJaw=0.204, smL=0.000)
+
+stdout | tests/faces.laugh-floor.test.ts > B1580 (1), (3), (7)(b): laugh beat lower lids, between-beat floor, and Vince (b) > B1580 (1): Sal lower lids lift at the laugh beats (ticks 18 and 70 of D2.10)
+MEASURED B1580 (1) D2.10 beats: t18(sqL=0.425, sqR=0.350) t70(sqL=0.387, sqR=0.319)
+
+stdout | tests/faces.laugh-squeeze.test.ts > B741 (4) / B856: laugh eye opening, brow direction, and Sal open mouth on the three clips > Sal (F1.03): peak lid opening in [0.536, 0.736], brow direction, and lower-lid/cheek lift
+MEASURED B1252 Sal (F1.03) film laugh | L: pic rat=0.538 low=0.462±0.09 up=0.000±0.09 maxH/pupil=1.07@0.02D | R: pic rat=0.577 low=0.500±0.09 up=-0.077±0.09 maxH/pupil=1.13@-0.11D | oldVertex(film): L rat=0.586 low=0.435 up=-0.021, R rat=0.582 low=0.492 up=-0.074 | mouth: dOpen=0.2274 IOD (18.79mm) gap=0.2148 IOD (17.75mm)
+MEASURED B1252 Sal (F1.03) rough laugh | L: pic rat=0.583 low=0.417±0.09 up=0.000±0.09 maxH/pupil=1.07@0.10D | R: pic rat=0.542 low=0.500±0.09 up=-0.042±0.09 maxH/pupil=1.00@-0.14D | oldVertex(film): L rat=0.586 low=0.435 up=-0.021, R rat=0.582 low=0.492 up=-0.074 | mouth: dOpen=0.2249 IOD (19.12mm) gap=0.2049 IOD (17.42mm)
+
+stdout | tests/faces.laugh-squeeze.test.ts > B741 (4) / B856: laugh eye opening, brow direction, and Sal open mouth on the three clips > Vince (C6.21): peak lid opening in [0.382, 0.582], brow direction, and lower-lid/cheek lift
+MEASURED B1252 Vince (C6.21) film laugh | L: pic rat=0.444 low=0.556±0.09 up=0.000±0.09 maxH/pupil=1.17@0.24D | R: pic rat=0.370 low=0.630±0.09 up=0.000±0.09 maxH/pupil=1.20@-0.31D | oldVertex(film): L rat=0.315 low=0.674 up=0.011, R rat=0.307 low=0.680 up=0.013 | mouth: dOpen=0.2008 IOD (20.24mm) gap=0.2469 IOD (24.88mm)
+MEASURED B1252 Vince (C6.21) rough laugh | L: pic rat=0.407 low=0.593±0.09 up=0.000±0.09 maxH/pupil=1.18@0.20D | R: pic rat=0.407 low=0.593±0.09 up=0.000±0.09 maxH/pupil=1.09@-0.34D | oldVertex(film): L rat=0.315 low=0.674 up=0.011, R rat=0.307 low=0.680 up=0.013 | mouth: dOpen=0.1725 IOD (17.39mm) gap=0.2472 IOD (24.92mm)
+
+stdout | tests/faces.laugh-squeeze.test.ts > B741 (4) / B856: laugh eye opening, brow direction, and Sal open mouth on the three clips > Donnie (F1.33): peak lid opening in [0.495, 0.695], brow direction, and lower-lid/cheek lift
+MEASURED B1252 Donnie (F1.33) film laugh | L: pic rat=0.615 low=0.231±0.09 up=0.154±0.09 maxH/pupil=1.06@0.03D | R: pic rat=0.615 low=0.231±0.09 up=0.154±0.09 maxH/pupil=1.06@0.02D | oldVertex(film): L rat=0.389 low=0.419 up=0.191, R rat=0.492 low=0.331 up=0.177 | mouth: dOpen=0.4450 IOD (38.34mm) gap=0.4405 IOD (37.96mm)
+MEASURED B1252 Donnie (F1.33) rough laugh | L: pic rat=0.640 low=0.240±0.09 up=0.120±0.09 maxH/pupil=1.00@-0.02D | R: pic rat=0.577 low=0.269±0.09 up=0.154±0.09 maxH/pupil=1.13@-0.08D | oldVertex(film): L rat=0.389 low=0.419 up=0.191, R rat=0.492 low=0.331 up=0.177 | mouth: dOpen=0.4443 IOD (38.61mm) gap=0.4208 IOD (36.56mm)
+
+ ✓ |unit| tests/faces.laugh-squeeze.test.ts (3 tests) 903ms
+     ✓ Sal (F1.03): peak lid opening in [0.536, 0.736], brow direction, and lower-lid/cheek lift  308ms
+     ✓ Vince (C6.21): peak lid opening in [0.382, 0.582], brow direction, and lower-lid/cheek lift  345ms
+ ✓ |unit| tests/faces.laugh-floor.test.ts (5 tests) 925ms
+     ✓ B1667 (2): Sal D2.10 ticks 18 and 70 high-arc brows rise in band and stay level on both tiers  913ms
+ ✓ |unit| tests/faces.sal-card-look.test.ts (5 tests) 789ms
+     ✓ Sal film: each eye ring px >= 0.6 of zero-floor and right ball px >= 0.7 of left  354ms
+stdout | tests/faces.narrow-vowel-glide-lips-gap.test.ts > B2062 (4) / B2084 (5): glide open-peak guard & narrow-vowel jaw cover > none of the five named glide rows falls by more than 0.02 against 77bc1ad8
+MEASURED B2062 (4) glide D1.10 (Vince): corrSpoken=0.5448 vs 77bc1ad8=0.5304 (+0.0144)
+
+stdout | tests/faces.narrow-vowel-glide-lips-gap.test.ts > B2062 (4) / B2084 (5): glide open-peak guard & narrow-vowel jaw cover > none of the five named glide rows falls by more than 0.02 against 77bc1ad8
+MEASURED B2062 (4) glide A6.38 (Vince): corrSpoken=0.7322 vs 77bc1ad8=0.6155 (+0.1167)
+
+stdout | tests/faces.narrow-vowel-glide-lips-gap.test.ts > B2062 (4) / B2084 (5): glide open-peak guard & narrow-vowel jaw cover > none of the five named glide rows falls by more than 0.02 against 77bc1ad8
+MEASURED B2062 (4) glide A6.54 (Donnie): corrSpoken=0.9538 vs 77bc1ad8=0.9503 (+0.0035)
+
+stdout | tests/faces.narrow-vowel-glide-lips-gap.test.ts > B2062 (4) / B2084 (5): glide open-peak guard & narrow-vowel jaw cover > none of the five named glide rows falls by more than 0.02 against 77bc1ad8
+MEASURED B2062 (4) glide D2.73 (Vince): corrSpoken=0.6151 vs 77bc1ad8=0.4068 (+0.2083)
+
+stdout | tests/faces.narrow-vowel-glide-lips-gap.test.ts > B2062 (4) / B2084 (5): glide open-peak guard & narrow-vowel jaw cover > none of the five named glide rows falls by more than 0.02 against 77bc1ad8
+MEASURED B2062 (4) glide C7.02 (Sal): corrSpoken=0.7760 vs 77bc1ad8=0.7643 (+0.0117)
+
+stdout | tests/faces.narrow-vowel-glide-lips-gap.test.ts > B2062 (4) / B2084 (5): glide open-peak guard & narrow-vowel jaw cover > all six narrow-vowel rows improve above their pre-mend corrSpoken and reach >= 0.30 where holdable
+MEASURED B2062 (4) narrow C12.01 (Sal): corrSpoken=0.2019 vs before=0.0920 (+0.1099)
+
+stdout | tests/faces.narrow-vowel-glide-lips-gap.test.ts > B2062 (4) / B2084 (5): glide open-peak guard & narrow-vowel jaw cover > all six narrow-vowel rows improve above their pre-mend corrSpoken and reach >= 0.30 where holdable
+MEASURED B2062 (4) narrow D1.125 (Vince): corrSpoken=0.3731 vs before=0.1459 (+0.2272)
+
+stdout | tests/faces.narrow-vowel-glide-lips-gap.test.ts > B2062 (4) / B2084 (5): glide open-peak guard & narrow-vowel jaw cover > all six narrow-vowel rows improve above their pre-mend corrSpoken and reach >= 0.30 where holdable
+MEASURED B2062 (4) narrow G4.02 (Sal): corrSpoken=0.2483 vs before=0.1764 (+0.0719)
+
+stdout | tests/faces.narrow-vowel-glide-lips-gap.test.ts > B2062 (4) / B2084 (5): glide open-peak guard & narrow-vowel jaw cover > all six narrow-vowel rows improve above their pre-mend corrSpoken and reach >= 0.30 where holdable
+MEASURED B2062 (4) narrow D1.106 (Vince): corrSpoken=0.5217 vs before=0.1918 (+0.3299)
+
+stdout | tests/faces.narrow-vowel-glide-lips-gap.test.ts > B2062 (4) / B2084 (5): glide open-peak guard & narrow-vowel jaw cover > all six narrow-vowel rows improve above their pre-mend corrSpoken and reach >= 0.30 where holdable
+MEASURED B2062 (4) narrow C10.13 (Vince): corrSpoken=0.5294 vs before=0.2273 (+0.3021)
+
+stdout | tests/faces.narrow-vowel-glide-lips-gap.test.ts > B2062 (4) / B2084 (5): glide open-peak guard & narrow-vowel jaw cover > all six narrow-vowel rows improve above their pre-mend corrSpoken and reach >= 0.30 where holdable
+MEASURED B2062 (4) narrow D2.83 (Donnie): corrSpoken=0.3982 vs before=0.2516 (+0.1466)
+
+ ✓ |unit| tests/faces.narrow-vowel-glide-lips-gap.test.ts (2 tests) 909ms
+     ✓ none of the five named glide rows falls by more than 0.02 against 77bc1ad8  535ms
+     ✓ all six narrow-vowel rows improve above their pre-mend corrSpoken and reach >= 0.30 where holdable  372ms
+ ✓ |unit| tests/faces.turn-at.test.ts (2 tests) 698ms
+     ✓ matches faceAt head and shoulders to 1e-12 rad across all three men, seats, spoken lines, and laughs  666ms
+stdout | tests/faces.donnie-chin.test.ts > B2152 (4) / B2312 (5)(a): Donnie's chin drop at widest speech (highest jawOpen AND widest chin drop) <= laugh peak > Donnie's chin drops no farther at widest spoken line (by jawOpen and by viseme_aa chin drop) through faceAt than at his laugh peak
+MEASURED B2152 (4) / B2312 (5)(a) Donnie: highest-jawOpen D2.78.json#21 jawOpen=0.421 chinDrop=14.62mm (2.08deg) | widest-chin-drop A6.79.json#171 jawOpen=0.000 viseme_aa=1.000 chinDrop=28.08mm (2.88deg) | vs laugh peak jawOpen=0.600 mouthUpperUp=0.250 chinDrop=28.80mm (4.62deg) | F3 ref=12.61mm
+
+ ✓ |unit| tests/faces.donnie-chin.test.ts (1 test) 711ms
+     ✓ Donnie's chin drops no farther at widest spoken line (by jawOpen and by viseme_aa chin drop) through faceAt than at his laugh peak  709ms
+ ✓ |unit| tests/faces.head-measure-list.test.ts (2 tests) 560ms
+     ✓ resolves F1.03 (533 ticks), D2.r04 (44 ticks), and F1.31 (124 ticks) from the sound list  556ms
+stdout | tests/faces.eased-step.test.ts > B1298 (4): face easing between 15 Hz steps (mouth, lids, brows, laugh) > measures per-frame CPU cost of eased vs stepped across all 3 men
+MEASURED B1298 (4) CPU cost (3 men / frame, 1200 frames): stepped=0.2754 ms, eased=0.1480 ms, delta=-0.1274 ms
+
+ ✓ |unit| tests/faces.eased-step.test.ts (4 tests) 675ms
+     ✓ measures per-frame CPU cost of eased vs stepped across all 3 men  512ms
+stdout | tests/faces.hold-eye-aim.test.ts > B2125 (3) / B2093 (4): eye aim counts with the applied yaw of head and shoulders during a hold > Vince with glass up (full hold & half hold) looking at Sal: drawn shoulders + head + eyes point within 2.0 deg of Sal, or eye is at clamp
+MEASURED B2125 (3) Vince->Sal sipOff=0.5: target=45.12d sh=0.79d head=3.57d eyeL=22.50d eyeR=18.90d err=20.05d clamp=true/true
+MEASURED B2125 (3) Vince->Sal sipOff=1: target=45.12d sh=0.00d head=0.00d eyeL=22.50d eyeR=18.90d err=24.42d clamp=true/true
+
+stdout | tests/faces.hold-eye-aim.test.ts > B2125 (3) / B2093 (4): eye aim counts with the applied yaw of head and shoulders during a hold > Donnie with glass up (full hold & half hold) looking at Sal and Vince: drawn shoulders + head + eyes point within 2.0 deg, or eye is at clamp
+MEASURED B2125 (3) Donnie->Sal sipOff=0.5: target=-45.12d sh=-0.61d head=-3.69d eyeL=-18.00d eyeR=-19.80d err=21.91d clamp=true/true
+MEASURED B2125 (3) Donnie->Sal sipOff=1: target=-45.12d sh=0.00d head=0.00d eyeL=-18.00d eyeR=-19.80d err=26.22d clamp=true/true
+MEASURED B2125 (3) Donnie->Vince sipOff=0.5: target=-0.12d sh=0.00d head=-0.05d eyeL=-1.41d eyeR=1.26d err=0.00d clamp=false/false
+MEASURED B2125 (3) Donnie->Vince sipOff=1: target=-0.12d sh=0.00d head=0.00d eyeL=-1.46d eyeR=1.22d err=0.00d clamp=false/false
+
+stdout | tests/faces.hold-eye-aim.test.ts > B2125 (3) / B2093 (4): eye aim counts with the applied yaw of head and shoulders during a hold > unclamped case + reaimFaceEyes helper: Vince looking at Sal with angled torso & glass up (sipOff = 0.5 & 1.0) fixes > 5 deg error to <= 2.0 deg without clamping
+MEASURED B2125 (3) reaimFaceEyes Vince->Sal(25d trunk) sipOff=0.5: target=13.12d oldErr=3.94d newErr=0.01d clamp=false/false
+MEASURED B2125 (3) reaimFaceEyes Vince->Sal(25d trunk) sipOff=1: target=13.12d oldErr=7.88d newErr=0.01d clamp=false/false
+
+ ✓ |unit| tests/faces.hold-eye-aim.test.ts (3 tests) 587ms
+     ✓ Vince with glass up (full hold & half hold) looking at Sal: drawn shoulders + head + eyes point within 2.0 deg of Sal, or eye is at clamp  514ms
+stdout | tests/faces.lips-gap-rest-sort.test.ts > B3234 (2): lips_gap.ts lip-set sorting is grounded on the rest mesh, not jawOpen > keeps the same upper/lower lip vertices and jawOpen gap when upper-lip vertices move -9.3 mm in jawOpen (Vince film & rough)
+MEASURED B3234 (2) Vince film: base(U=v6284, L=v6632, jaw1Gap=55.34mm) vs trialX-perturbed(U=v6284, L=v6632, jaw1Gap=44.73mm)
+MEASURED B3234 (2) Vince rough: base(U=v1696, L=v1686, jaw1Gap=53.82mm) vs trialX-perturbed(U=v1696, L=v1686, jaw1Gap=41.47mm)
+
+ ✓ |unit| tests/faces.lips-gap-rest-sort.test.ts (1 test) 622ms
+     ✓ keeps the same upper/lower lip vertices and jawOpen gap when upper-lip vertices move -9.3 mm in jawOpen (Vince film & rough)  620ms
+stdout | tests/faces.sal-spoken-jaw.test.ts > B2443 (1): Sal spoken jawOpen 0.62 opening height-for-width at widest spoken shape (both tiers) > keeps Sal's widest spoken mouth opening height/width inside [0.24, 0.32] on film and rough
+MEASURED B2443 (1) Sal film widest spoken (G5.04.json#22): rawJaw=0.7490 scaledJaw=0.4644 gap=25.54mm width=92.37mm h/w=0.276 (band [0.24, 0.32]; grimace NOT MET)
+MEASURED B2443 (1) Sal rough widest spoken (G5.04.json#22): rawJaw=0.7490 scaledJaw=0.4644 gap=25.28mm width=96.82mm h/w=0.261 (band [0.24, 0.32]; grimace NOT MET)
+
+ ✓ |unit| tests/faces.sal-spoken-jaw.test.ts (1 test) 353ms
+     ✓ keeps Sal's widest spoken mouth opening height/width inside [0.24, 0.32] on film and rough  351ms
+stdout | tests/faces.adjacent-closure-lips-gap.test.ts > B2031 (4): two adjacent bilabial closures ('from me' in A6.07) are taken as one closure, not held across both vowels > A6.07 (Vince, 'Nothing from me.'): 'from me' is taken as one closure (not 2 / 13 shut frames) and raises spoken/whole correlation
+MEASURED B2031 (4) A6.07 (Vince): corrSpoken=0.214 corrWhole=0.665 closedMarks=1 maxPPRun=0
+
+ ✓ |unit| tests/faces.adjacent-closure-lips-gap.test.ts (1 test) 300ms
+stdout | tests/faces.sal-laugh-iris.test.ts > B2735 (3): Sal laugh peak shows 5..7 px of iris at close sheet size on both eyes, both tiers > F1.03 sound laugh and D2.10 performance laugh keep 5..7 px visible iris height on L and R, film and rough
+MEASURED B2735 (3) film F1.03 L: heightMm=7.00mm (7.96px @320x240, iod=82.6mm) irisCov=45.8%
+MEASURED B2735 (3) film F1.03 R: heightMm=8.00mm (9.10px @320x240, iod=82.6mm) irisCov=38.0%
+MEASURED B2735 (3) film D2.10 L: heightMm=5.00mm (5.69px @320x240, iod=82.6mm) irisCov=62.9%
+MEASURED B2735 (3) film D2.10 R: heightMm=6.50mm (7.39px @320x240, iod=82.6mm) irisCov=52.3%
+MEASURED B2735 (3) rough F1.03 L: heightMm=7.00mm (7.74px @320x240, iod=85.0mm) irisCov=40.5%
+MEASURED B2735 (3) rough F1.03 R: heightMm=6.50mm (7.19px @320x240, iod=85.0mm) irisCov=46.0%
+MEASURED B2735 (3) rough D2.10 L: heightMm=6.00mm (6.63px @320x240, iod=85.0mm) irisCov=50.6%
+MEASURED B2735 (3) rough D2.10 R: heightMm=6.00mm (6.63px @320x240, iod=85.0mm) irisCov=56.6%
+
+ ✓ |unit| tests/faces.sal-laugh-iris.test.ts (1 test) 308ms
+     ✓ F1.03 sound laugh and D2.10 performance laugh keep 5..7 px visible iris height on L and R, film and rough  306ms
+stdout | tests/faces.b3670-vince-opening.test.ts > B3653 (1) / B3670 (2): Vince laugh opening on the join's upper-line laugh > opens Vince's peak laugh mouth gap to >= 0.235 IOD on both film and rough tiers
+MEASURED B3670 (2) Vince film laugh peak (jawOpen=0.36): mouthGapIod=0.2469
+MEASURED B3670 (2) Vince rough laugh peak (jawOpen=0.36): mouthGapIod=0.2472
+
+ ✓ |unit| tests/faces.b3670-vince-opening.test.ts (1 test) 262ms
+stdout | tests/faces.shapes-left-out.test.ts > the shape names a rough head may leave out (B1067 (4)) > no file in public/faces, no mix, no preset and no line of code drives a name on the list, for any man
+MEASURED by reading 658 files in public/faces, faces.live, the sheets' presets and src/: of 70 shape names 60 are driven, 0 are named by tools only (), 10 by nothing: cheekPuff, jawForward, jawLeft, jawRight, mouthClose, mouthDimpleLeft, mouthDimpleRight, mouthRight, tongueOut, viseme_sil
+
+stdout | tests/faces.shapes-left-out.test.ts > the shape names a rough head may leave out (B1067 (4)) > a rough head file lacks no name of its man but the names on the list
+MEASURED public/assets/men/sal-head.rough.glb: 70 shape names of 69; lacks off the list: none
+MEASURED public/assets/men/vince-head.rough.glb: 68 shape names of 68; lacks off the list: none
+MEASURED public/assets/men/donnie-head.rough.glb: 57 shape names of 67; lacks off the list: none
+
+ ✓ |unit| tests/faces.shapes-left-out.test.ts (3 tests) 324ms
+stdout | tests/faces.vince-laugh-v1.test.ts > B3234 (1) / B3767 (1) / m251: Vince working laugh mouth lip gap vs approved F2 laugh copy (cap 0.283 IOD: m251 ka7 0.283, own 0.3036) > keeps Vince laugh peak lip gap <= 0.283 IOD (F2 laugh copy, m251 ka7 0.283 / own 0.3036), opening delta <= 0.22 IOD, and mouthStretch >= 0.40 on film and rough
+MEASURED B3767 (1) Vince film laugh peak: gapMm=24.88 gapIod=0.2469 (<=0.283) dOpenIod=0.2008 (<=0.22) stretchL=0.45 stretchR=0.45
+MEASURED B3767 (1) Vince rough laugh peak: gapMm=24.92 gapIod=0.2472 (<=0.283) dOpenIod=0.1725 (<=0.22) stretchL=0.45 stretchR=0.45
+
+ ✓ |unit| tests/faces.vince-laugh-v1.test.ts (1 test) 275ms
+stdout | tests/faces.headcast.test.ts > the rough heads and the lamp's shadow pass (B1067 (2)) > sal: on rough no head and no eyeball casts; what else the file carries casts as it did
+MEASURED public/assets/men/sal-head.rough.glb: marked head, eyeball_L, eyeball_R; cast before head, cigar, cigar_3, eyeball_L, eyeball_R; cast after cigar, cigar_3
+
+stdout | tests/faces.headcast.test.ts > the rough heads and the lamp's shadow pass (B1067 (2)) > vince: on rough no head and no eyeball casts; what else the file carries casts as it did
+MEASURED public/assets/men/vince-head.rough.glb: marked head, eyeball_L, eyeball_R; cast before head; cast after none
+
+stdout | tests/faces.headcast.test.ts > the rough heads and the lamp's shadow pass (B1067 (2)) > donnie: on rough no head and no eyeball casts; what else the file carries casts as it did
+MEASURED public/assets/men/donnie-head.rough.glb: marked eyeball_L, eyeball_R, head; cast before head; cast after none
+
+ ✓ |unit| tests/faces.headcast.test.ts (8 tests) 272ms
+stdout | tests/faces.lead-lips-gap.test.ts > B1981 (3): sound_lead lips' gap scales with whole-clip loudness > A9.24 (Donnie, lead='gasps'): lead opening share does not exceed sqrt(lead loudness share)
+MEASURED B1981 (3) A9.24: leadGap=5.12mm spokenGap=23.06mm rest=0.00mm | openShare=0.222 rmsShare=0.167 sqrt(rmsShare)=0.409
+
+ ✓ |unit| tests/faces.lead-lips-gap.test.ts (1 test) 227ms
+stdout | tests/faces.diphthong-lips-gap.test.ts > B2015 (2)(b): gliding vowel open shape peaks with the voice, not in the quiet onset (C10.11) > C10.11 (Donnie, 'Why me?'): spoken-span lips' gap follows loudness (>= 0.30) and 'Why' peaks near the voice peak
+MEASURED B2015 (2)(b) C10.11 (Donnie): corrSpoken=0.632 corrWhole=0.862 Why rmsPeak=f86(0.106) gapPeak=f85(24.43mm) gapAtRmsPeak=22.80mm gapAt74=11.01mm
+
+ ✓ |unit| tests/faces.diphthong-lips-gap.test.ts (1 test) 203ms
+stdout | tests/faces.closure-lips-gap.test.ts > B1994 (3): bilabial closures align to the quiet dip, not the loud vowel peak (A10.23) > A10.23 (Sal, 'Bah.'): spoken-span lips' gap follows loudness (>= 0.30) and opens on the loud vowel
+MEASURED B1994 (3) A10.23 (Sal): corrSpoken=0.564 corrWhole=0.819 peakFrame=14 peakRms=0.193 peakGapMm=19.77 restGapMm=0.00
+
+ ✓ |unit| tests/faces.closure-lips-gap.test.ts (1 test) 280ms
+stdout | tests/faces.sheet-reader.test.ts > B1312 (3): sheet reader carries every node's rotation > transforms Vince 9262cd92 eyeball_L and eyeball_R vertices by the node's full TRS (including rotation)
+MEASURED B1312 (3) eyeball_L max vertex error vs node TRS: 0.0000 mm
+MEASURED B1312 (3) eyeball_R max vertex error vs node TRS: 0.0000 mm
+
+ ✓ |unit| tests/faces.sheet-reader.test.ts (1 test) 146ms
+stderr | tests/scene.vince.body.test.ts > vince built body: shipped flag and safe fallback loading > falls back cleanly to stand-in without throwing when files are not shipped or fail to load
+a built file of Vince's was not found or did not join: Failed to parse URL from /assets/men/vince-body.film.glb
+
+stderr | tests/scene.vince.body.test.ts > vince built body: shipped flag and safe fallback loading > falls back cleanly to stand-in without throwing when files are not shipped or fail to load
+a built file of Vince's was not found or did not join: 404 vince-body.film.glb
+
+ ✓ |unit| tests/scene.vince.body.test.ts (10 tests | 2 skipped) 140ms
+ ✓ |unit| tests/faces.laugh.test.ts (7 tests) 125ms
+stdout | tests/faces.d2-r04-nose-exhale.test.ts > B4334 (3): Vince D2.r04 nose-exhale cue is not played as an open-mouth laugh > B4761 (2): D2.r04 is a closed-mouth nose breath on every frame (jawOpen <= 0.03, no lip-parting shape or viseme > 0.02, noseSneer <= 0.15)
+MEASURED B4761 (2) D2.r04.json: maxJaw=0.000@f-1, maxLip=0.000()@f-1, maxViseme=0.000, maxNose=0.102
+
+ ✓ |unit| tests/faces.d2-r04-nose-exhale.test.ts (5 tests) 91ms
+ ✓ |unit| tests/faces.strand-tile.test.ts (2 tests) 60ms
+ ✓ |unit| tests/faces.blind-sheet-tool.test.ts (4 tests) 54ms
+ ✓ |unit| tests/faces.body.test.ts (13 tests) 53ms
+ ✓ |unit| tests/faces.laugh-bursts.test.ts (2 tests) 52ms
+ ✓ |unit| tests/faces.sal-whole-blink.test.ts (2 tests) 29ms
+stdout | tests/faces.blink-tail-squeeze.test.ts > B2766 (3): blink tail does not stack on eye/cheek squeeze > D2.10 frame 35 squeeze (blink=0.40, cheekSquint=1.0, eyeSquint=0.39/0.32): eyeBlinkL/R <= 0.22 (does not stack)
+MEASURED B2766 (3) D2.10 f35 applyLidRule: eyeBlinkL=0.1974 eyeBlinkR=0.2190
+
+stdout | tests/faces.blink-tail-squeeze.test.ts > B2766 (3): blink tail does not stack on eye/cheek squeeze > end-to-end faceAt on Sal laugh during a blink tail (0.35 <= blink <= 0.45): eyeBlink yields under cheekSquint
+MEASURED B2766 (3) faceAt t=173: blink=0.400 eyeBlinkL=0.3021 eyeBlinkR=0.3238 csL=0.600
+
+ ✓ |unit| tests/faces.blink-tail-squeeze.test.ts (3 tests) 30ms
+stdout | tests/faces.c621-breath.test.ts > B2365 (2): C6.21 breath over pipeline word-start floor parts the mouth from first frame over floor > C6.21 frames 1..12 are over the -40 dB word-start floor, and public/faces/C6.21.json parts with small jaw and breath shape from frame 1
+MEASURED B2365 (2) C6.21: firstOverFloor=f1 (relLoud=0.0153) f1..12 jawOpen=[0.0314..0.0431] viseme_E=[0.0392..0.1059]
+
+ ✓ |unit| tests/faces.c621-breath.test.ts (1 test) 16ms
+ ✓ |unit| tests/faces.nod-lids.test.ts (3 tests) 14ms
+stderr | tests/scene.vince.loading.test.ts > loading the built Vince > forwards stage.tier (film and rough) cleanly to loader and falls back to stand-in on 404
+a built file of Vince's was not found or did not join: 404 vince-body.film.glb
+
+stderr | tests/scene.vince.loading.test.ts > loading the built Vince > forwards stage.tier (film and rough) cleanly to loader and falls back to stand-in on 404
+a built file of Vince's was not found or did not join: 404 vince-body.rough.glb
+
+ ✓ |unit| tests/scene.vince.loading.test.ts (5 tests | 1 skipped) 10ms
+ ✓ |unit| tests/faces.wordless-start.test.ts (3 tests) 12ms
+ ✓ |unit| tests/faces.wordless-syllables.test.ts (2 tests) 5ms
+stdout | tests/faces.donnie-laugh-mouth.test.ts > B2266 (1), (2): Donnie laugh peak mouth bars in close cell (640x480 @ 13.3 deg) > black gap between upper lip and upper teeth is <= 5 px tall in 640x480 @ 13.3 deg close cell
+MEASURED B2266 (2) Donnie laugh peak (cell 640x480 @ 13.3 deg, 1677.7 px/m): upperLipToTeethGap=0 px (bar <= 5)
+
+stdout | tests/faces.donnie-laugh-mouth.test.ts > B2266 (1), (2): Donnie laugh peak mouth bars in close cell (640x480 @ 13.3 deg) > mustache at its middle is >= 8 px thick with its two halves parted in 640x480 @ 13.3 deg close cell
+MEASURED B2266 (2) Donnie laugh peak (cell 640x480 @ 13.3 deg): philtrumSpan=33.5/44.3 px (75.5%), mustacheMid=9.1 px (bar >= 8.0)
+
+stdout | tests/faces.donnie-laugh-mouth.test.ts > B2266 (1), (2): Donnie laugh peak mouth bars in close cell (640x480 @ 13.3 deg) > lower row of teeth is drawn (>= 200 px area and >= 6 px tall, not a sliver) in 640x480 @ 13.3 deg close cell
+MEASURED B2266 (2) Donnie laugh peak (cell 640x480 @ 13.3 deg): lowerTeethVis=477 px, cols=70, maxCol=10 px (bar >= 200 px, maxCol >= 6 px)
+
+ ✓ |unit| tests/faces.donnie-laugh-mouth.test.ts (3 tests) 8ms
+stdout | tests/faces.head-share-you.test.ts > B3190 (2) / B3271 (2)(a) / m134: Donnie headShare 0.80 & eyeComfortYaw 10; Sal/Vince keep config 0.60 / 22 > Donnie looking at You turns his head >= 10 deg and keeps eye yaw <= 10 deg
+MEASURED B3190 (2) Donnie->You settled: headYaw=39.03 deg, eyeL=-0.22 deg, eyeR=3.47 deg
+
+ ✓ |unit| tests/faces.head-share-you.test.ts (2 tests) 7ms
+stdout | tests/faces.config-shape-names-complete.test.ts > B4112: every shape name set by faces code is listed in config shapeNames for that man > Sal: all code-set shape names are present in shapeNames(Sal, config)
+MEASURED B4112 config audit Sal: used=28 allowed=69 missing=[]
+
+stdout | tests/faces.config-shape-names-complete.test.ts > B4112: every shape name set by faces code is listed in config shapeNames for that man > Vince: all code-set shape names are present in shapeNames(Vince, config)
+MEASURED B4112 config audit Vince: used=23 allowed=68 missing=[]
+
+stdout | tests/faces.config-shape-names-complete.test.ts > B4112: every shape name set by faces code is listed in config shapeNames for that man > Donnie: all code-set shape names are present in shapeNames(Donnie, config)
+MEASURED B4112 config audit Donnie: used=19 allowed=67 missing=[]
+
+ ✓ |unit| tests/faces.config-shape-names-complete.test.ts (3 tests) 7ms
+ ✓ |unit| tests/faces.upward-head.test.ts (3 tests) 6ms
+ ✓ |unit| tests/faces.blind-sheet-tick.test.ts (2 tests) 4ms
+ ✓ |unit| tests/scene.vince.actions.test.ts (4 tests | 2 skipped) 4ms
+stdout | tests/scene.vince.body-wholestep.test.ts > Vince's body between its whole steps, his face drawn smooth (B2864) > night.first seed 1987: on every off-step tick his left hold and his right hold go no further than 0.01 mm, but for the ticks told apart by measure: the reach's (his right hold) and the talk's
+BODY WHOLESTEP Vince seed 1987, his left hold: 122309 ticks read, 91732 off-step; over 0.01 mm and not told apart on 0 of them (over 5 mm 0, 1 to 5 mm 0); the largest move of all 0.70 mm at tick 83067, "idle" since 82604, line none
+BODY WHOLESTEP Vince seed 1987, his right hold: 122309 ticks read, 91732 off-step; over 0.01 mm and not told apart on 0 of them (over 5 mm 0, 1 to 5 mm 0); the largest move of all 0.68 mm at tick 83067, "idle" since 82604, line none
+BODY WHOLESTEP Vince seed 1987, his right hold on the off-step ticks the reach's share changes (the reach's rows'): 0
+BODY WHOLESTEP Vince seed 1987, his reach's share: it changes on 462 ticks, 0 of them off-step, of 91732 off-step ticks looked at
+BODY WHOLESTEP Vince seed 1987, his holds on the off-step ticks they stand with the talk of the tick before (the talk rows'): 5: left 0.0165 mm, right 0.0161 mm at tick 14678, "idle" since 13364, line none, 2 after his step; with the talk of the tick before 0.0000 and 0.0000 mm; of the talk changed on this tick: speaking | left 0.1229 mm, right 0.1197 mm at tick 15922, "idle" since 15380, line none, 2 after his step; with the talk of the tick before 0.0000 and 0.0000 mm; of the talk changed on this tick: speaking | left 0.6985 mm, right 0.6805 mm at tick 83067, "idle" since 82604, line none, 3 after his step; with the talk of the tick before 0.0000 and 0.0000 mm; of the talk changed on this tick: speaking | left 0.0714 mm, right 0.0696 mm at tick 101130, "idle" since 100912, line none, 2 after his step; with the talk of the tick before 0.0000 and 0.0000 mm; of the talk changed on this tick: speaking | left 0.6902 mm, right 0.6725 mm at tick 108154, "idle" since 108044, line none, 2 after his step; with the talk of the tick before 0.0000 and 0.0000 mm; of the talk changed on this tick: speaking
+
+stdout | tests/scene.vince.body-wholestep.test.ts > Vince's body between its whole steps, his face drawn smooth (B2864) > night.first seed 3: on every off-step tick his left hold and his right hold go no further than 0.01 mm, but for the ticks told apart by measure: the reach's (his right hold) and the talk's
+BODY WHOLESTEP Vince seed 3, his left hold: 101814 ticks read, 76361 off-step; over 0.01 mm and not told apart on 0 of them (over 5 mm 0, 1 to 5 mm 0); the largest move of all 0.96 mm at tick 99815, "idle" since 99304, line none
+BODY WHOLESTEP Vince seed 3, his right hold: 101814 ticks read, 76361 off-step; over 0.01 mm and not told apart on 0 of them (over 5 mm 0, 1 to 5 mm 0); the largest move of all 0.93 mm at tick 99815, "idle" since 99304, line none
+BODY WHOLESTEP Vince seed 3, his right hold on the off-step ticks the reach's share changes (the reach's rows'): 0
+BODY WHOLESTEP Vince seed 3, his reach's share: it changes on 439 ticks, 0 of them off-step, of 76361 off-step ticks looked at
+BODY WHOLESTEP Vince seed 3, his holds on the off-step ticks they stand with the talk of the tick before (the talk rows'): 8: left 0.1499 mm, right 0.1460 mm at tick 4151, "idle" since 3628, line none, 3 after his step; with the talk of the tick before 0.0000 and 0.0000 mm; of the talk changed on this tick: speaking | left 0.9061 mm, right 0.8828 mm at tick 21154, "idle" since 20596, line none, 2 after his step; with the talk of the tick before 0.0000 and 0.0000 mm; of the talk changed on this tick: speaking | left 0.3999 mm, right 0.3896 mm at tick 21827, "idle" since 21448, line none, 3 after his step; with the talk of the tick before 0.0000 and 0.0000 mm; of the talk changed on this tick: started, speaking, said | left 0.0498 mm, right 0.0485 mm at tick 40682, "idle" since 39872, line none, 2 after his step; with the talk of the tick before 0.0000 and 0.0000 mm; of the talk changed on this tick: speaking | left 0.3571 mm, right 0.3479 mm at tick 64622, "idle" since 64420, line none, 2 after his step; with the talk of the tick before 0.0000 and 0.0000 mm; of the talk changed on this tick: speaking | left 0.1433 mm, right 0.1396 mm at tick 91487, "idle" since 91308, line none, 3 after his step; with the talk of the tick before 0.0000 and 0.0000 mm; of the talk changed on this tick: speaking | left 0.1105 mm, right 0.1077 mm at tick 97026, "idle" since 96020, line none, 2 after his step; with the talk of the tick before 0.0000 and 0.0000 mm; of the talk changed on this tick: speaking | left 0.9577 mm, right 0.9331 mm at tick 99815, "idle" since 99304, line none, 3 after his step; with the talk of the tick before 0.0000 and 0.0000 mm; of the talk changed on this tick: speaking
+
+ ✓ |unit| tests/scene.vince.body-wholestep.test.ts (9 tests) 258465ms
+     ✓ night.first seed 2: on every off-step tick his left hold and his right hold go no further than 0.01 mm, but for the ticks told apart by measure: the reach's (his right hold) and the talk's  64375ms
+     ✓ night.first seed 1987: on every off-step tick his left hold and his right hold go no further than 0.01 mm, but for the ticks told apart by measure: the reach's (his right hold) and the talk's  108734ms
+     ✓ night.first seed 3: on every off-step tick his left hold and his right hold go no further than 0.01 mm, but for the ticks told apart by measure: the reach's (his right hold) and the talk's  85339ms
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+stdout | tests/faces.sal-laugh-eye-arch.test.ts > B2554: Sal laugh-peak eye opening arch share, lower-lid sag/width, and bright core (640x480 @ 13.3 deg) > film
+faces: Sal film laugh peak (F1.03 f124): eyeR(share=0.756, arch=6.7, sag=2.1, sag/w=0.027, core=487px) eyeL(share=0.693, arch=8.4, sag=3.7, sag/w=0.050, core=386px) upperTeeth(h=12.08px, faceW=410.0px, h/w=0.0295)
+
+stdout | tests/faces.sal-laugh-eye-arch.test.ts > B2554: Sal laugh-peak eye opening arch share, lower-lid sag/width, and bright core (640x480 @ 13.3 deg) > rough
+faces: Sal rough laugh peak (F1.03 f124): eyeR(share=0.828, arch=10.1, sag=2.1, sag/w=0.023, core=383px) eyeL(share=0.797, arch=9.9, sag=2.5, sag/w=0.032, core=402px) upperTeeth(h=12.70px, faceW=410.0px, h/w=0.0310)
+
+ ❯ |browser| tests/faces.sal-laugh-eye-arch.test.ts (6 tests | 1 failed) 94691ms
+       × arch share >= 0.65 and lower-lid sag/width <= 0.05 on both eyes 4ms
+       ✓ bright core inside the iris is kept whole (not cut by the lower lid) 0ms
+       ✓ upper teeth height at the middle over face width meets the B3059 (1) bar 1ms
+       ✓ arch share >= 0.65 and lower-lid sag/width <= 0.05 on both eyes 1ms
+       ✓ bright core inside the iris is kept whole (not cut by the lower lid) 0ms
+       ✓ upper teeth height at the middle over face width meets the B3059 (1) bar 1ms
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+stdout | tests/faces.downward-head-cap.test.ts > B1771 (3) / B1811 (4): downward head pitch cap (30.0 deg whole pitch) > on the rendered page (night.first seed 1988), tick 1020 and sampled frames stay <= 30.0 deg for Sal, Vince, and Donnie
+MEASURED B1771 (3) page night.first seed 1988: {"max":{"Sal":{"deg":29.99977067552122,"frame":200,"tick":400},"Vince":{"deg":22.96265976053677,"frame":324,"tick":648},"Donnie":{"deg":24.562279364023777,"frame":150,"tick":300}},"salAt1020":29.999762187471852}
+
+ ❯ |browser| tests/faces.downward-head-cap.test.ts (4 tests | 1 failed) 36166ms
+     ✓ caps bodyDownPitch + head.pitch at 30.0 deg and hands the remainder to the eyes 4ms
+     × B1815 (3): eases Sal downward head pitch cap to <= -2.0 deg at laugh peak jawOpen 0.55 (and lifts look with head) 7ms
+     ✓ no tick of night.first seed 1988 (unit, all 1200 ticks) exceeds 30.0 deg for Sal, Vince, or Donnie  1428ms
+     ✓ on the rendered page (night.first seed 1988), tick 1020 and sampled frames stay <= 30.0 deg for Sal, Vince, and Donnie  34695ms
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+stdout | tests/faces.vince-pick-teeth-slit.browser.test.ts > B3962 (2): Vince toothpick C6.21 frame 40 (pose c) — 0 lit stick px on upper teeth and 0 lighter px in inter-tooth slits
+MEASURED B3962(2) film close (C6.21 f40, headPitch=-0.584 deg): upperToothPx=7924 slitPx=129 litStickOnTeethPx=26 slitLighterPx=0
+MEASURED B3962(2) film seat (C6.21 f40, headPitch=-0.584 deg): upperToothPx=3054 slitPx=99 litStickOnTeethPx=2 slitLighterPx=0
+
+stdout | tests/faces.vince-pick-teeth-slit.browser.test.ts > B3962 (2): Vince toothpick C6.21 frame 40 (pose c) — 0 lit stick px on upper teeth and 0 lighter px in inter-tooth slits
+MEASURED B3962(2) rough close (C6.21 f40, headPitch=-0.584 deg): upperToothPx=7198 slitPx=220 litStickOnTeethPx=0 slitLighterPx=0
+MEASURED B3962(2) rough seat (C6.21 f40, headPitch=-0.584 deg): upperToothPx=3041 slitPx=105 litStickOnTeethPx=0 slitLighterPx=0
+
+ ❯ |browser| tests/faces.vince-pick-teeth-slit.browser.test.ts (4 tests | 2 failed) 146099ms
+     ✓ B3962 (2) rough: close and seat show 0 lit stick px on teeth and 0 lighter px in inter-tooth slits 3ms
+     × B3962 (2) film seat: 0 lit stick px on teeth and 0 lighter px in inter-tooth slits 5ms
+     ✓ B3962 (2) film close: 0 lighter px in inter-tooth slits 0ms
+     × B3962 (2) film close: 0 lit stick px on upper teeth 1ms
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+stdout | tests/faces.eye-disc-drawn.test.ts > B2295 (2), (3) & B2551 / B2575: Donnie & Vince drawn eye discs & gaze miss (640x480 @ 13.3 deg, both tiers) > rough
+MEASURED B2295 (2) Donnie rough (tick=60, head yaw=0.0): picL(R) open=[169..223](w=55) disc=[184..212](w=29, share=0.53, thr=81.0) towardNose=2.0px | picR(L) open=[328..383](w=56) disc=[342..370](w=29, share=0.52, thr=76.0) towardNose=-0.5px | noseSum=1.5px (bar <= 2.5)
+MEASURED B2551 Row A Vince rough at rest (tick=60, look off): picL(R) open=[190..262](w=73) disc=[216..245](w=30, share=0.41, thr=95.0) stepL=-4.5px | picR(L) open=[373..449](w=77) disc=[393..425](w=33, share=0.43, thr=95.0) stepL=2.0px | maxAbsStep=4.5px (bar <= 7)
+MEASURED B2575 (2) Row B Vince rough at tick=64 (look on You): picL(R) open=[205..286](w=82) disc=[234..268](w=35, share=0.43, thr=73.0) drawn=251.0px vs turnedProj=245.9px (diff=5.1px) | picR(L) open=[407..489](w=83) disc=[425..463](w=39, share=0.47, thr=73.9) drawn=444.0px vs turnedProj=439.9px (diff=4.1px) | maxDiff=5.1px (bar <= 7)
+MEASURED B2575 (3) Vince rough gaze ray miss (deg): rest L=14.34 (ray yaw=-0.39 pitch=14.18 vs want yaw=-2.34 pitch=-0.03), R=19.13 (ray yaw=-11.62 pitch=13.25 vs want yaw=2.34 pitch=0.03) | tick64 L=14.34 (ray yaw=-4.47 pitch=11.88 vs want yaw=-4.53 pitch=-2.46), R=17.35 (ray yaw=-10.51 pitch=11.00 vs want yaw=0.59 pitch=-2.39)
+
+stdout | tests/faces.eye-disc-drawn.test.ts > B2295 (2), (3) & B2551 / B2575: Donnie & Vince drawn eye discs & gaze miss (640x480 @ 13.3 deg, both tiers) > rough > Donnie (rough): two eyes' disc places in their openings agree within <= 0.06 and sit near center with look on You (B3234 (3), B3278 (1))
+MEASURED B3234 (3) Donnie rough (look on You): sharePicL=0.527 (noseL=0.027) | sharePicR=0.500 (noseR=0.000) | asym=0.027 (bar <= 0.060)
+
+stdout | tests/faces.eye-disc-drawn.test.ts > B2295 (2), (3) & B2551 / B2575: Donnie & Vince drawn eye discs & gaze miss (640x480 @ 13.3 deg, both tiers) > rough > Vince (rough): two eyes' mirror-symmetric disc places in their openings agree within <= 0.06 with look on You (B3234 (3))
+MEASURED B3234 (3) Vince rough tick=64 (look on You): sharePicL=0.561 (noseL=0.061) | sharePicR=0.446 (noseR=0.054) | asym=0.007 (bar <= 0.060)
+
+stdout | tests/faces.eye-disc-drawn.test.ts > B2295 (2), (3) & B2551 / B2575: Donnie & Vince drawn eye discs & gaze miss (640x480 @ 13.3 deg, both tiers) > rough > Vince (rough): two eyes' horizontal disc shares agree within <= 0.05 at tick 64 looking at You (B3107)
+MEASURED B3107 Vince rough tick=64 (look on You): picL(R) share=0.561 | picR(L) share=0.446 | diff=0.115 (bar <= 0.050)
+
+stdout | tests/faces.eye-disc-drawn.test.ts > B2295 (2), (3) & B2551 / B2575: Donnie & Vince drawn eye discs & gaze miss (640x480 @ 13.3 deg, both tiers) > film
+MEASURED B2295 (2) Donnie film (tick=60, head yaw=0.0): picL(R) open=[169..223](w=55) disc=[184..212](w=29, share=0.53, thr=64.4) towardNose=2.0px | picR(L) open=[328..383](w=56) disc=[342..371](w=30, share=0.54, thr=61.1) towardNose=-1.0px | noseSum=1.0px (bar <= 2.5)
+MEASURED B2551 Row A Vince film at rest (tick=60, look off): picL(R) open=[190..262](w=73) disc=[216..245](w=30, share=0.41, thr=95.0) stepL=-4.5px | picR(L) open=[372..449](w=78) disc=[394..425](w=32, share=0.41, thr=95.0) stepL=1.0px | maxAbsStep=4.5px (bar <= 7)
+MEASURED B2575 (2) Row B Vince film at tick=64 (look on You): picL(R) open=[205..286](w=82) disc=[234..269](w=36, share=0.44, thr=70.4) drawn=251.5px vs turnedProj=248.8px (diff=2.7px) | picR(L) open=[405..489](w=85) disc=[425..462](w=38, share=0.45, thr=72.2) drawn=443.5px vs turnedProj=442.4px (diff=1.1px) | maxDiff=2.7px (bar <= 7)
+MEASURED B2575 (3) Vince film gaze ray miss (deg): rest L=15.03 (ray yaw=2.51 pitch=14.21 vs want yaw=-2.34 pitch=-0.03), R=16.98 (ray yaw=-8.29 pitch=13.36 vs want yaw=2.34 pitch=0.03) | tick64 L=14.66 (ray yaw=-1.60 pitch=11.91 vs want yaw=-4.53 pitch=-2.46), R=15.54 (ray yaw=-7.20 pitch=11.08 vs want yaw=0.59 pitch=-2.39)
+
+stdout | tests/faces.eye-disc-drawn.test.ts > B2295 (2), (3) & B2551 / B2575: Donnie & Vince drawn eye discs & gaze miss (640x480 @ 13.3 deg, both tiers) > film > Donnie (film): two eyes' disc places in their openings agree within <= 0.06 and sit near center with look on You (B3234 (3), B3278 (1))
+MEASURED B3234 (3) Donnie film (look on You): sharePicL=0.527 (noseL=0.027) | sharePicR=0.509 (noseR=-0.009) | asym=0.036 (bar <= 0.060)
+
+stdout | tests/faces.eye-disc-drawn.test.ts > B2295 (2), (3) & B2551 / B2575: Donnie & Vince drawn eye discs & gaze miss (640x480 @ 13.3 deg, both tiers) > film > Vince (film): two eyes' mirror-symmetric disc places in their openings agree within <= 0.06 with look on You (B3234 (3))
+MEASURED B3234 (3) Vince film tick=64 (look on You): sharePicL=0.567 (noseL=0.067) | sharePicR=0.453 (noseR=0.047) | asym=0.020 (bar <= 0.060)
+
+stdout | tests/faces.eye-disc-drawn.test.ts > B2295 (2), (3) & B2551 / B2575: Donnie & Vince drawn eye discs & gaze miss (640x480 @ 13.3 deg, both tiers) > film > Vince (film): two eyes' horizontal disc shares agree within <= 0.05 at tick 64 looking at You (B3107)
+MEASURED B3107 Vince film tick=64 (look on You): picL(R) share=0.567 | picR(L) share=0.453 | diff=0.114 (bar <= 0.050)
+
+ ✓ |browser| tests/faces.eye-disc-drawn.test.ts (14 tests) 140825ms
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+stdout | tests/faces.vince-pick-lip-crossing.browser.test.ts > B4059 (a) Vince toothpick lower-lip crossing & upper-teeth clearance at C6.21 f40 > film: 0 stick px hidden by flat-coloured lower lip at crossing, and 0 lit stick px on upper teeth
+MEASURED B4059 (a) Vince film C6.21 f40 (pitch -0.584 deg): unoccludedPickPx=2224 visiblePickPx=2166 hiddenByLipPx=0 litStickOnTeethPx=18 teethYMax=359 hidBox=none
+
+stdout | tests/faces.vince-pick-lip-crossing.browser.test.ts > B4059 (a) Vince toothpick lower-lip crossing & upper-teeth clearance at C6.21 f40 > rough: 0 stick px hidden by flat-coloured lower lip at crossing, and 0 lit stick px on upper teeth
+MEASURED B4059 (a) Vince rough C6.21 f40 (pitch -0.584 deg): unoccludedPickPx=1966 visiblePickPx=1966 hiddenByLipPx=0 litStickOnTeethPx=0 teethYMax=359 hidBox=none
+
+ ❯ |browser| tests/faces.vince-pick-lip-crossing.browser.test.ts (2 tests | 1 failed) 137935ms
+     × film: 0 stick px hidden by flat-coloured lower lip at crossing, and 0 lit stick px on upper teeth 7ms
+     ✓ rough: 0 stick px hidden by flat-coloured lower lip at crossing, and 0 lit stick px on upper teeth 1ms
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+ ✓ |browser| tests/faces.sal-laugh-cigar-lip-gap.browser.test.ts (4 tests) 94810ms
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+stdout | tests/faces.sal-smile-teeth-band.test.ts > B3212 (3) / m126: Sal smile Kind A upper-teeth band & opening share (640x480 @ 13.3 deg, both tiers) > keeps upper-teeth band >= 0.071 of pupils' distance and >= 0.275 of mouth opening on rough and film
+MEASURED B3212 (3) Sal rough smile: upperTeeth=12.02 px, pupilDist=152 px, ratio=0.0791 (>=0.071), teethShare=0.3631 (>=0.275)
+
+stdout | tests/faces.sal-smile-teeth-band.test.ts > B3212 (3) / m126: Sal smile Kind A upper-teeth band & opening share (640x480 @ 13.3 deg, both tiers) > keeps upper-teeth band >= 0.071 of pupils' distance and >= 0.275 of mouth opening on rough and film
+MEASURED B3212 (3) Sal film smile: upperTeeth=11.44 px, pupilDist=152 px, ratio=0.0753 (>=0.071), teethShare=0.3211 (>=0.275)
+
+ ✓ |browser| tests/faces.sal-smile-teeth-band.test.ts (1 test) 94193ms
+     ✓ keeps upper-teeth band >= 0.071 of pupils' distance and >= 0.275 of mouth opening on rough and film  94191ms
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+stdout | tests/faces.sal-laugh-upper-lip-drawn.browser.test.ts > B4112: Sal drawn head carries sal_laughUpperLip > 0 at F1.03 f124 on both tiers > film: sal_laughUpperLip weight on drawn Sal head at F1.03 f124 is > 0
+MEASURED B4112 Sal film F1.03 f124: hasTarget=true sal_laughUpperLip=0.9949 jawOpen=0.2168
+
+stdout | tests/faces.sal-laugh-upper-lip-drawn.browser.test.ts > B4112: Sal drawn head carries sal_laughUpperLip > 0 at F1.03 f124 on both tiers > rough: sal_laughUpperLip weight on drawn Sal head at F1.03 f124 is > 0
+MEASURED B4112 Sal rough F1.03 f124: hasTarget=true sal_laughUpperLip=0.9949 jawOpen=0.2168
+
+ ✓ |browser| tests/faces.sal-laugh-upper-lip-drawn.browser.test.ts (2 tests) 53468ms
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+ ✓ |browser| tests/faces.vince-laugh-brow.test.ts (1 test) 18281ms
+     ✓ reads browInnerUp = 0.90 on Vince's head at C6.21 ticks 80 and 92  18279ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser| tests/faces.downward-head-cap.test.ts > B1771 (3) / B1811 (4): downward head pitch cap (30.0 deg whole pitch) > B1815 (3): eases Sal downward head pitch cap to <= -2.0 deg at laugh peak jawOpen 0.55 (and lifts look with head)
+AssertionError: expected 0.22 to be greater than or equal to 0.23
+ ❯ tests/faces.downward-head-cap.test.ts:107:43
+    105|     });
+    106|     // B3163 (3) (m125 J24): Sal laugh peak jawOpen lowered 0.45 -> 0.…
+    107|     expect(peakLaugh.shapes.jawOpen ?? 0).toBeGreaterThanOrEqual(0.23);
+       |                                           ^
+    108|     const peakWholeDeg = bodyDeg + peakLaugh.head.pitch * DEG;
+    109|     expect(peakWholeDeg).toBeLessThanOrEqual(-2.0 + 1e-2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  |browser| tests/faces.sal-laugh-eye-arch.test.ts > B2554: Sal laugh-peak eye opening arch share, lower-lid sag/width, and bright core (640x480 @ 13.3 deg) > film > arch share >= 0.65 and lower-lid sag/width <= 0.05 on both eyes
+AssertionError: film eyeL sag/w: expected 0.05012285012285014 to be less than or equal to 0.05
+ ❯ tests/faces.sal-laugh-eye-arch.test.ts:333:62
+    331|         expect(read.eyeL.archShare, `${tier} eyeL archShare`).toBeGrea…
+    332|         expect(read.eyeR.sagOverWidth, `${tier} eyeR sag/w`).toBeLessT…
+    333|         expect(read.eyeL.sagOverWidth, `${tier} eyeL sag/w`).toBeLessT…
+       |                                                              ^
+    334|       });
+    335|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  |browser| tests/faces.vince-pick-lip-crossing.browser.test.ts > B4059 (a) Vince toothpick lower-lip crossing & upper-teeth clearance at C6.21 f40 > film: 0 stick px hidden by flat-coloured lower lip at crossing, and 0 lit stick px on upper teeth
+AssertionError: film lit stick px on upper teeth: expected 18 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 18
+
+ ❯ tests/faces.vince-pick-lip-crossing.browser.test.ts:285:74
+    283|       expect(r.unoccludedPickPx, `${tier} toothpick must be visible`).…
+    284|       expect(r.hiddenByLipPx, `${tier} stick px hidden by lower lip at…
+    285|       expect(r.litStickOnTeethPx, `${tier} lit stick px on upper teeth…
+       |                                                                          ^
+    286|     });
+    287|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  |browser| tests/faces.vince-pick-teeth-slit.browser.test.ts > B3962 (2): Vince toothpick C6.21 frame 40 (pose c) — 0 lit stick px on upper teeth and 0 lighter px in inter-tooth slits > B3962 (2) film seat: 0 lit stick px on teeth and 0 lighter px in inter-tooth slits
+AssertionError: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ tests/faces.vince-pick-teeth-slit.browser.test.ts:360:34
+    358|     expect(r).toBeDefined();
+    359|     expect(r!.upperToothPx).toBeGreaterThan(20);
+    360|     expect(r!.litStickOnTeethPx).toBe(0);
+       |                                  ^
+    361|     expect(r!.slitLighterPx).toBe(0);
+    362|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  |browser| tests/faces.vince-pick-teeth-slit.browser.test.ts > B3962 (2): Vince toothpick C6.21 frame 40 (pose c) — 0 lit stick px on upper teeth and 0 lighter px in inter-tooth slits > B3962 (2) film close: 0 lit stick px on upper teeth
+AssertionError: expected 26 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 26
+
+ ❯ tests/faces.vince-pick-teeth-slit.browser.test.ts:377:34
+    375|     expect(r).toBeDefined();
+    376|     expect(r!.upperToothPx).toBeGreaterThan(20);
+    377|     expect(r!.litStickOnTeethPx).toBe(0);
+       |                                  ^
+    378|   });
+    379| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  |unit| tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it
+AssertionError: expected -0.0018414791840060515 to be greater than or equal to -0.0003
+ ❯ tests/faces.head.vince.test.ts:593:21
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  |unit| tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead's B1718 (2), B1737 (1))
+ FAIL  |unit| tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > at every tenth of the laugh's rise from 0 to 1 the toothpick's middle line passes through no tooth at a place that shows from the seat or from the front (lead's B1718 (2), B1737 (1))
+AssertionError: expected { …(11) } to deeply equal { …(11) }
+
+- Expected
++ Received
+
+@@ -11,15 +11,15 @@
+      "lowerTeeth": 0,
+      "upperTeeth": 0,
+    },
+    "0.3": {
+      "lowerTeeth": 0,
+-     "upperTeeth": 0,
++     "upperTeeth": 2,
+    },
+    "0.4": {
+      "lowerTeeth": 0,
+-     "upperTeeth": 0,
++     "upperTeeth": 2,
+    },
+    "0.5": {
+      "lowerTeeth": 0,
+      "upperTeeth": 0,
+    },
+
+ ❯ tests/faces.head.vince.test.ts:662:23
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  |unit| tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's eye meets the head (lead's B3855 (2), in place of B1737 (2))
+AssertionError: expected { '0.0': +0, '0.1': +0, …(9) } to deeply equal { '0.0': +0, '0.1': +0, …(9) }
+
+- Expected
++ Received
+
+@@ -6,8 +6,8 @@
+    "0.4": 0,
+    "0.5": 0,
+    "0.6": 0,
+    "0.7": 0,
+    "0.8": 0,
+-   "0.9": 0,
+-   "1.0": 0,
++   "0.9": 3,
++   "1.0": 7,
+  }
+
+ ❯ tests/faces.head.vince.test.ts:716:20
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  |unit| tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > at rest none of the mouth's light parts shows between the lips: 0 cells of a tooth, the gums or the tongue, with no weight and in his resting face, from the front and from the proofs' eye (lead's B4554 (2))
+AssertionError: expected { …(4) } to deeply equal { …(4) }
+
+- Expected
++ Received
+
+  {
+    "his resting face, the front": 0,
+    "his resting face, the proofs' eye": 0,
+-   "no weight at all, the front": 0,
+-   "no weight at all, the proofs' eye": 0,
++   "no weight at all, the front": 154,
++   "no weight at all, the proofs' eye": 624,
+  }
+
+ ❯ tests/faces.head.vince.test.ts:1011:21
+    1009|           light[`${said}, ${view === "front" ? "the front" : "the proo…
+    1010|         }
+    1011|       expect(light).toEqual({ "his resting face, the front": 0, "his r…
+       |                     ^
+    1012|     });
+    1013|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL  |unit| tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > in the laugh with jawOpen at 0.50 the toothpick lies on the lower lip: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it
+AssertionError: expected -0.0022794656934823983 to be greater than or equal to -0.0003
+ ❯ tests/faces.head.vince.test.ts:593:21
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+ FAIL  |unit| tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > at every tenth of the laugh's rise the toothpick's inner end is hidden from the seat: from its middle and from 12 places round its rim the line to the seat's eye meets the head (lead's B3855 (2), in place of B1737 (2))
+AssertionError: expected { '0.0': +0, '0.1': +0, …(9) } to deeply equal { '0.0': +0, '0.1': +0, …(9) }
+
+- Expected
++ Received
+
+  {
+    "0.0": 0,
+    "0.1": 0,
+    "0.2": 0,
+    "0.3": 0,
+-   "0.4": 0,
++   "0.4": 1,
+    "0.5": 0,
+    "0.6": 0,
+-   "0.7": 0,
+-   "0.8": 0,
+-   "0.9": 0,
+-   "1.0": 0,
++   "0.7": 5,
++   "0.8": 10,
++   "0.9": 13,
++   "1.0": 13,
+  }
+
+ ❯ tests/faces.head.vince.test.ts:716:20
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯
+
+ FAIL  |unit| tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Vince: lips.measured.json is what is read from his head and body files now
+AssertionError: Vince rough: expected { …(6) } to deeply equal { …(6) }
+
+- Expected
++ Received
+
+@@ -2,11 +2,11 @@
+    "eyesM": [
+      0.0001,
+      -0.171,
+      1.276,
+    ],
+-   "head": "2477753ed637d5c298f2037a1f87e01b52ad96c3a85519f1cd136a5347557519",
++   "head": "cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f",
+    "lipsAtHomeM": [
+      -0.0009,
+      -0.1877,
+      1.1511,
+    ],
+
+ ❯ tests/scene.men.holds.test.ts:59:51
+     57|       for (const set of SETS) {
+     58|         const now = await measureLips(who, set, rows);
+     59|         expect(onDisk[who][set], `${who} ${set}`).toEqual(JSON.parse(J…
+       |                                                   ^
+     60|         expect(now.head, `${who} ${set}: the head's sha256`).toBe(JSON…
+     61|         for (const [name, a] of Object.entries(now.sips)) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/13]⎯
+
+
+ Test Files  6 failed | 69 passed (75)
+      Tests  13 failed | 320 passed | 20 expected fail | 5 skipped (358)
+   Start at  16:02:33
+   Duration  1086.18s (transform 8.64s, setup 0ms, import 27.79s, tests 1360.45s, environment 8ms)
+

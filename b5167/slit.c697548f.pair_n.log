@@ -1,0 +1,19 @@
+
+ RUN  v4.1.12 /tmp/vh/game
+
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+stdout | tests/faces.vince-pick-teeth-slit.browser.test.ts > B3962 (2): Vince toothpick C6.21 frame 40 (pose c) — 0 lit stick px on upper teeth and 0 lighter px in inter-tooth slits
+MEASURED B3962(2) film close (C6.21 f40, headPitch=-0.584 deg): upperToothPx=7924 slitPx=129 litStickOnTeethPx=0 slitLighterPx=0
+MEASURED B3962(2) film seat (C6.21 f40, headPitch=-0.584 deg): upperToothPx=3054 slitPx=99 litStickOnTeethPx=0 slitLighterPx=0
+
+stdout | tests/faces.vince-pick-teeth-slit.browser.test.ts > B3962 (2): Vince toothpick C6.21 frame 40 (pose c) — 0 lit stick px on upper teeth and 0 lighter px in inter-tooth slits
+MEASURED B3962(2) rough close (C6.21 f40, headPitch=-0.584 deg): upperToothPx=7198 slitPx=220 litStickOnTeethPx=0 slitLighterPx=0
+MEASURED B3962(2) rough seat (C6.21 f40, headPitch=-0.584 deg): upperToothPx=3041 slitPx=105 litStickOnTeethPx=0 slitLighterPx=0
+
+ ✓ |browser| tests/faces.vince-pick-teeth-slit.browser.test.ts (4 tests) 145998ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  16:28:30
+   Duration  146.71s (transform 72ms, setup 0ms, import 524ms, tests 146.00s, environment 0ms)
+
