@@ -1,0 +1,48 @@
+heldside read on d5ad94c932fe5dabbfd1d431e2dbbd5693188bf4, 0 changes, alone; command: NO_COLOR=1 npx vitest run --project unit tests/zz_heldside.test.ts (the tool copied into tests/, taken out after)
+HELDSIDE the eye at (0, 1.2, 0.8999999999999999), 70 degrees upright, the page 1360 x 765, the head not turned; px are from the slot, at the camera's height
+HELDSIDE right of the pot: the camera at (0.21, 0.25) 250 mm over the felt, its outline 120 x 134 mm (x by z), far 125.5 mm, farSide 118.5 mm; the slot at (0.210, 0.376)
+   the slot itself: 0 (glass.You 0.0; You's card place 4)
+   the game took (0.210, 0.124), 252 mm from the slot seen from above, 92 px, on the far side; this tool's nearest 2 of the game's grid (0.210, 0.124): the same place
+   the game's grid, all: 27 clear (2), 25 clear of things only (1), 444 not clear, of 496; on the player's side of the camera's middle: 0 clear (2), 19 clear of things only (1), 225 not clear, of 244
+   the game's grid, the nearest 2 on the player's side: none
+   what stands in the way on the player's side of the game's grid (places told, a place may tell several): You's card place 193, off the felt 127, house_card 78, glass.You 48, lighter 31, whiskey_bottle 19, ranking_card 4
+   the whole felt at 5 mm: 1639 places clear (2), 0 on the player's side; the nearest 2 anywhere: (0.210, 0.120), 256 mm from the slot seen from above, 93 px; the nearest 2 on the player's side: none; the nearest 1 on the player's side: (0.165, 0.415), 60 mm from the slot seen from above, 36 px (You's card place 4)
+HELDSIDE over the player's glass: the camera at (0.238, 0.328) 250 mm over the felt, its outline 120 x 134 mm (x by z), far 125.5 mm, farSide 118.5 mm; the slot at (0.238, 0.454)
+   the slot itself: 0 (off the felt)
+   the game took (0.228, 0.203), 252 mm from the slot seen from above, 131 px, on the far side; this tool's nearest 2 of the game's grid (0.228, 0.203): the same place
+   the game's grid, all: 16 clear (2), 16 clear of things only (1), 464 not clear, of 496; on the player's side of the camera's middle: 0 clear (2), 16 clear of things only (1), 228 not clear, of 244
+   the game's grid, the nearest 2 on the player's side: none
+   what stands in the way on the player's side of the game's grid (places told, a place may tell several): You's card place 204, off the felt 200, house_card 28
+   the whole felt at 5 mm: 1787 places clear (2), 0 on the player's side; the nearest 2 anywhere: (0.230, 0.200), 254 mm from the slot seen from above, 131 px; the nearest 2 on the player's side: none; the nearest 1 on the player's side: (0.125, 0.430), 116 mm from the slot seen from above, 137 px (You's card place 3; You's card place 4)
+HELDSIDE over the pot: the camera at (0, 0) 250 mm over the felt, its outline 120 x 134 mm (x by z), far 125.5 mm, farSide 118.5 mm; the slot at (0.000, 0.126)
+   the slot itself: 0 (ranking_card 0.0; past the line; the pot's disc)
+   the game took (0.178, 0.070), 187 mm from the slot seen from above, 115 px, on the player's side; this tool's nearest 2 of the game's grid (0.178, 0.070): the same place
+   the game's grid, all: 34 clear (2), 260 clear of things only (1), 202 not clear, of 496; on the player's side of the camera's middle: 7 clear (2), 39 clear of things only (1), 198 not clear, of 244
+   the game's grid, the nearest 2 on the player's side: (0.178, 0.070), 187 mm from the slot seen from above, 115 px
+   what stands in the way on the player's side of the game's grid (places told, a place may tell several): the pot's disc 157, ranking_card 112, ashtray 88, past the line 72, dice.1 64, dice.0 56, house_card 28, Donnie's card place 4, Vince's card place 2
+   the whole felt at 5 mm: 1905 places clear (2), 551 on the player's side; the nearest 2 anywhere: (0.150, 0.215), 174 mm from the slot seen from above, 117 px; the nearest 2 on the player's side: (0.150, 0.215), 174 mm from the slot seen from above, 117 px; the nearest 1 on the player's side: (0.120, 0.075), 130 mm from the slot seen from above, 78 px (past the line; the pot's disc)
+HELDSIDE over the player's cards: the camera at (0, 0.42) 200 mm over the felt, its outline 120 x 134 mm (x by z), far 125.5 mm, farSide 118.5 mm; the slot at (0.000, 0.546)
+   the slot itself: 0 (off the felt)
+   the game took (0.150, 0.294), 293 mm from the slot seen from above, 190 px, on the far side; this tool's nearest 2 of the game's grid (0.150, 0.294): the same place
+   the game's grid, all: 4 clear (2), 13 clear of things only (1), 479 not clear, of 496; on the player's side of the camera's middle: 0 clear (2), 2 clear of things only (1), 242 not clear, of 244
+   the game's grid, the nearest 2 on the player's side: none
+   what stands in the way on the player's side of the game's grid (places told, a place may tell several): off the felt 242, You's card place 108
+   the whole felt at 5 mm: 1905 places clear (2), 0 on the player's side; the nearest 2 anywhere: (0.150, 0.315), 275 mm from the slot seen from above, 188 px; the nearest 2 on the player's side: none; the nearest 1 on the player's side: (-0.110, 0.435), 156 mm from the slot seen from above, 143 px (You's card place 0; You's card place 1)
+HELDSIDE over the ashtray: the camera at (-0.31, 0.17) 200 mm over the felt, its outline 120 x 134 mm (x by z), far 125.5 mm, farSide 118.5 mm; the slot at (-0.310, 0.296)
+   the slot itself: 0 (stack.You.0 0.0; stack.You.1 0.0; stack.You.2 0.0; stack.You.3 0.0; stack.You.4 0.0; stack.You.5 0.0; stack.You.6 0.0; stack.You.7 0.0; stack.You.8 0.0; stack.You.9 0.0; stack.You.10 0.0; stack.You.11 0.0; stack.You.12 0.0; stack.You.13 0.0; stack.You.14 0.0)
+   the game took (-0.192, 0.050), 273 mm from the slot seen from above, 159 px, on the far side; this tool's nearest 2 of the game's grid (-0.192, 0.050): the same place
+   the game's grid, all: 7 clear (2), 25 clear of things only (1), 464 not clear, of 496; on the player's side of the camera's middle: 0 clear (2), 0 clear of things only (1), 244 not clear, of 244
+   the game's grid, the nearest 2 on the player's side: none
+   what stands in the way on the player's side of the game's grid (places told, a place may tell several): off the felt 125, stack.You.7 117, stack.You.3 114, stack.You.11 114, stack.You.9 113, stack.You.5 112, stack.You.1 111, stack.You.13 110, stack.You.4 104, stack.You.6 104, stack.You.8 104, stack.You.12 104, stack.You.14 104, stack.You.0 103, stack.You.2 103, stack.You.10 103, roll.You.0 88, ashtray 60, keys 49, You's card place 20, house_card 15
+   the whole felt at 5 mm: 1905 places clear (2), 181 on the player's side; the nearest 2 anywhere: (-0.190, 0.055), 269 mm from the slot seen from above, 158 px; the nearest 2 on the player's side: (0.150, 0.295), 460 mm from the slot seen from above, 392 px; the nearest 1 on the player's side: (-0.145, 0.385), 187 mm from the slot seen from above, 126 px (You's card place 0; You's card place 1)
+HELDSIDE before the player's eye: the camera at (0.1, 0.6) 410 mm over the felt, its outline 120 x 134 mm (x by z), far 125.5 mm, farSide 118.5 mm; the slot at (0.100, 0.726)
+   the slot itself: 0 (off the felt)
+   the game took (0.030, 0.455), 280 mm from the slot seen from above, 282 px, on the far side; this tool's nearest 1 (no 2) of the game's grid (0.030, 0.455): the same place
+   the game's grid, all: 0 clear (2), 49 clear of things only (1), 447 not clear, of 496; on the player's side of the camera's middle: 0 clear (2), 0 clear of things only (1), 244 not clear, of 244
+   the game's grid, the nearest 2 on the player's side: none
+   what stands in the way on the player's side of the game's grid (places told, a place may tell several): off the felt 244
+   the whole felt at 5 mm: 1905 places clear (2), 0 on the player's side; the nearest 2 anywhere: (0.150, 0.315), 414 mm from the slot seen from above, 195 px; the nearest 2 on the player's side: none; the nearest 1 on the player's side: none
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Duration  21.73s (transform 590ms, setup 0ms, import 776ms, tests 20.79s, environment 0ms)

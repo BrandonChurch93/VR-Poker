@@ -1,0 +1,147 @@
+// A reading tool of table_builder_twenty's, no bar (the lead's B5255 (2)): why, on the made-place trial, a
+// held camera's print first shows on the camera's far side, and whether a clear place on the player's side
+// lies nearer the slot. The camera is written as held by the player's right hand at six places (as
+// zz_heldpx). On the tick the first print is made, the print is set by this tool at every place of the
+// game's own grid (bought.ts, clearBeside: four sides, 4 rows, 31 slides) and at every place of a 5 mm
+// grid over the whole felt, and each place is told 2, 1 or 0 by the rule of clearAt written out here anew
+// (2: clear of every thing, of the fixed places, not past the line; 1: clear of every thing; 0: not clear).
+// The tool's own check: the nearest 2 of the game's grid by this reckoning is the place the game took.
+// "The slot" is the place the line makes it: 126 mm off the camera's middle toward the player.
+import * as THREE from "three";
+import { it } from "vitest";
+import { gameViews } from "../src/capture/views";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx, type Thing, type Vec3 } from "../src/core/world";
+import { LINE, MADE, REST_CLEAR_M, TABLE, fixedBlockersOf, footprintOf, gapBetween, hasKind, kindOf, makeThing, system } from "../src/scenes/table";
+
+const clock = clockNumbers();
+const W = 1360, H = 765;
+const EYE: Vec3 = [0, config.seat.eyeHeightM, config.seat.tableDiameterM / 2 + 0.3];
+const cameraOf = () => {
+  const c = new THREE.PerspectiveCamera(config.formats.seatFovDegrees, W / H, 0.05, 30);
+  c.up.set(0, 1, 0);
+  c.position.set(EYE[0], EYE[1], EYE[2]);
+  const v1 = gameViews["room.v1"];
+  c.lookAt(EYE[0] + v1.aim[0] - v1.from[0], EYE[1] + v1.aim[1] - v1.from[1], EYE[2] + v1.aim[2] - v1.from[2]);
+  c.updateProjectionMatrix();
+  c.updateMatrixWorld(true);
+  return c;
+};
+const cam3 = cameraOf();
+const px = (p: Vec3) => { const v = new THREE.Vector3(p[0], p[1], p[2]).project(cam3); return { x: (v.x + 1) * 0.5 * W, y: (1 - v.y) * 0.5 * H }; };
+const h2 = (a: number, b: number) => Math.sqrt(a * a + b * b);
+type Flat = [number, number];
+
+const read = (name: string, x: number, up: number, z: number): string => {
+  const world = emptyWorld(config, config.seed);
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+  system.init(world, ctx);
+  let tick = 0;
+  let cam: Thing | null = null;
+  const hold = () => { if (cam) { cam.heldBy = "right"; cam.where = "hand"; cam.p = [x, TABLE.feltY + up, z]; } };
+  const step = (ticks = 1) => { for (let i = 0; i < ticks; i++, tick++) { world.tick = tick; system.step(world, stillInputs(tick, config), tick, ctx); world.shop.gone = []; world.shop.made = []; hold(); } };
+  step(3);
+  const c0 = makeThing(world.things, "camera", [0.21, TABLE.feltY + kindOf("camera").size[1] / 2, 0.13], { id: "bought.1", owner: "You", data: { bought: "bought.1", item: "camera" } });
+  step(10);
+  cam = c0;
+  hold();
+  world.shop.made = [{ id: "made.1", kind: "print", count: 1, from: "bought.1" }];
+  step(1);
+  const t = world.things.list.find((g) => g && g.id === "made.1")!;
+  const took: Flat = [t.p[0], t.p[2]];
+  const keep: Vec3 = [t.p[0], t.p[1], t.p[2]];
+  const y = cam.p[1];
+  const from = cam;
+  const fromOutline = footprintOf(from);
+  const others: { id: string; poly: Flat[] }[] = [];
+  for (const g of world.things.list) {
+    if (!g || g === t || g === from || !hasKind(g.kind) || g.heldBy !== null) continue;
+    if (g.where !== "table" && g.where !== "air") continue;
+    others.push({ id: g.id, poly: footprintOf(g) as Flat[] });
+  }
+  const fixed = fixedBlockersOf();
+  const tell = (at: Flat): { tier: 0 | 1 | 2; why: string[] } => {
+    t.p = [at[0], y, at[1]];
+    const outline = footprintOf(t);
+    const why: string[] = [];
+    let zero = false;
+    for (const c of outline) if (h2(c[0], c[1]) > TABLE.feltRadius - REST_CLEAR_M) { zero = true; why.push("off the felt"); break; }
+    if (gapBetween(outline, fromOutline) < MADE.besideM - 1e-9) { zero = true; why.push("under the camera"); }
+    for (const o of others) { const g = gapBetween(outline, o.poly); if (g < REST_CLEAR_M) { zero = true; why.push(`${o.id} ${(g * 1000).toFixed(1)}`); } }
+    let one = false;
+    if (h2(at[0], at[1]) < LINE.radius) { one = true; why.push("past the line"); }
+    for (const f of fixed) if (gapBetween(outline, f.poly) < REST_CLEAR_M) { one = true; why.push(f.what); }
+    return { tier: zero ? 0 : one ? 1 : 2, why };
+  };
+  // The game's wanted place and its grid, as bought.ts makes them (the camera's turn as it is held).
+  const size = kindOf("camera").size, kind = kindOf("print");
+  const axis = size[0] >= size[1] && size[0] >= size[2] ? 0 : size[2] >= size[1] ? 2 : 1;
+  const ownHalf = Math.max(kind.size[0], kind.size[2]) / 2;
+  const far = size[axis] / 2 + ownHalf + MADE.besideM;
+  const farSide = (axis === 0 ? size[2] : size[0]) / 2 + ownHalf + MADE.besideM;
+  // The held camera here keeps the turn it was made with: its long side lies along x or z; read it off the outline.
+  const xs = fromOutline.map((c) => c[0]), zs = fromOutline.map((c) => c[1]);
+  const spanX = Math.max(...xs) - Math.min(...xs), spanZ = Math.max(...zs) - Math.min(...zs);
+  const slot: Flat = [x, z + 0.126];
+  const sides: [number, number, number][] = [[0, 1, far], [0, -1, far], [1, 0, farSide], [-1, 0, farSide]];
+  const grid: { at: Flat; tier: number; d: number; why: string[] }[] = [];
+  for (let row = 0; row < MADE.rowsMost; row++) for (const [dx, dz, f] of sides) {
+    const out = f + row * 2 * MADE.stepM;
+    for (let k = -MADE.slidesMost; k <= MADE.slidesMost; k++) {
+      const slide = k * MADE.stepM;
+      const at: Flat = [from.p[0] + dx * out + dz * slide, from.p[2] + dz * out - dx * slide];
+      const r = tell(at);
+      grid.push({ at, tier: r.tier, d: h2(at[0] - slot[0], at[1] - slot[1]), why: r.why });
+    }
+  }
+  const twos = grid.filter((g) => g.tier === 2).sort((a, b) => a.d - b.d);
+  const ones = grid.filter((g) => g.tier === 1).sort((a, b) => a.d - b.d);
+  const mine = twos[0] ?? ones[0];
+  const agrees = mine ? h2(mine.at[0] - took[0], mine.at[1] - took[1]) < 1e-6 : false;
+  const near = grid.filter((g) => g.at[1] > z);
+  const nearTwos = near.filter((g) => g.tier === 2).sort((a, b) => a.d - b.d);
+  const wantedTell = tell(slot);
+  // What stands in the way on the game's grid on the player's side: how often each name is told.
+  const count = new Map<string, number>();
+  for (const g of near) if (g.tier !== 2) for (const w of g.why) { const n = w.replace(/ -?[0-9.]+$/, ""); count.set(n, (count.get(n) ?? 0) + 1); }
+  const names = [...count.entries()].sort((a, b) => b[1] - a[1]).map(([n, c]) => `${n} ${c}`).join(", ");
+  // The whole felt, 5 mm.
+  let fineAll: { at: Flat; d: number } | null = null, fineNear: { at: Flat; d: number } | null = null, fineNearOne: { at: Flat; d: number; why: string[] } | null = null;
+  let twoCount = 0, twoNearCount = 0;
+  for (let gx = -0.52; gx <= 0.52001; gx += 0.005) for (let gz = -0.52; gz <= 0.52001; gz += 0.005) {
+    if (h2(gx, gz) > TABLE.feltRadius) continue;
+    const at: Flat = [gx, gz];
+    const r = tell(at);
+    const d = h2(gx - slot[0], gz - slot[1]);
+    if (r.tier === 2) {
+      twoCount++;
+      if (!fineAll || d < fineAll.d) fineAll = { at, d };
+      if (gz > z) { twoNearCount++; if (!fineNear || d < fineNear.d) fineNear = { at, d }; }
+    } else if (r.tier === 1 && gz > z && (!fineNearOne || d < fineNearOne.d)) fineNearOne = { at, d, why: r.why };
+  }
+  t.p = keep;
+  const s = px([slot[0], y, slot[1]]);
+  const pxOf = (at: Flat) => { const p = px([at[0], y, at[1]]); return h2(p.x - s.x, p.y - s.y).toFixed(0); };
+  const say = (g: { at: Flat; d: number } | null | undefined) => (g ? `(${g.at[0].toFixed(3)}, ${g.at[1].toFixed(3)}), ${(g.d * 1000).toFixed(0)} mm from the slot seen from above, ${pxOf(g.at)} px` : "none");
+  const tiers = (list: typeof grid) => `${list.filter((g) => g.tier === 2).length} clear (2), ${list.filter((g) => g.tier === 1).length} clear of things only (1), ${list.filter((g) => g.tier === 0).length} not clear, of ${list.length}`;
+  return [
+    `HELDSIDE ${name}: the camera at (${x}, ${z}) ${Math.round(up * 1000)} mm over the felt, its outline ${(spanX * 1000).toFixed(0)} x ${(spanZ * 1000).toFixed(0)} mm (x by z), far ${(far * 1000).toFixed(1)} mm, farSide ${(farSide * 1000).toFixed(1)} mm; the slot at (${slot[0].toFixed(3)}, ${slot[1].toFixed(3)})`,
+    `   the slot itself: ${wantedTell.tier}${wantedTell.why.length ? ` (${wantedTell.why.join("; ")})` : ""}`,
+    `   the game took (${took[0].toFixed(3)}, ${took[1].toFixed(3)}), ${(h2(took[0] - slot[0], took[1] - slot[1]) * 1000).toFixed(0)} mm from the slot seen from above, ${pxOf(took)} px, ${took[1] > z ? "on the player's side" : "on the far side"}; this tool's nearest ${twos[0] ? "2" : "1 (no 2)"} of the game's grid ${mine ? `(${mine.at[0].toFixed(3)}, ${mine.at[1].toFixed(3)})` : "none"}: ${agrees ? "the same place" : "NOT the same place"}`,
+    `   the game's grid, all: ${tiers(grid)}; on the player's side of the camera's middle: ${tiers(near)}`,
+    `   the game's grid, the nearest 2 on the player's side: ${say(nearTwos[0])}`,
+    `   what stands in the way on the player's side of the game's grid (places told, a place may tell several): ${names || "nothing"}`,
+    `   the whole felt at 5 mm: ${twoCount} places clear (2), ${twoNearCount} on the player's side; the nearest 2 anywhere: ${say(fineAll)}; the nearest 2 on the player's side: ${say(fineNear)}; the nearest 1 on the player's side: ${say(fineNearOne)}${fineNearOne ? ` (${fineNearOne.why.join("; ")})` : ""}`,
+  ].join("\n");
+};
+it("heldside", { timeout: 600_000 }, () => {
+  const eye = config.seat.eyeHeightM - TABLE.feltY;
+  console.log(`HELDSIDE the eye at (${EYE.join(", ")}), ${config.formats.seatFovDegrees} degrees upright, the page ${W} x ${H}, the head not turned; px are from the slot, at the camera's height`);
+  console.log(read("right of the pot", 0.21, 0.25, 0.25));
+  console.log(read("over the player's glass", 0.238, 0.25, 0.328));
+  console.log(read("over the pot", 0, 0.25, 0));
+  console.log(read("over the player's cards", 0, 0.2, 0.42));
+  console.log(read("over the ashtray", -0.31, 0.2, 0.17));
+  console.log(read("before the player's eye", 0.1, eye - 0.05, 0.6));
+});
