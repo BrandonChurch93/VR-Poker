@@ -2349,7 +2349,9 @@ export const buildShopScene = (
   // The one shape in the frame for the resting plain things (B394, point 4; B930, point 7; src/shop/roughthing.ts). Off: none of this runs.
   const oneStill: OneStillShape = stage.tier === "rough" ? (options.oneStillShape ?? oneStillShapeAsked()) : "off";
   // The one shape in the frame for the resting glasses' see-through walls (B4070 (5); B4194 (2); src/shop/roughthing.ts). Off: none of this runs.
-  const oneWalls: OneWallShape = stage.tier === "rough" ? (options.oneWallShape ?? oneWallShapeAsked()) : "off";
+  // Asked "off" for the one still shape with nothing said of the walls, the walls are off too: "off" there means every
+  // shape of every thing is drawn by itself (the bench's ground to measure from, tests/shop.onestill).
+  const oneWalls: OneWallShape = stage.tier === "rough" ? (options.oneWallShape ?? (oneStill === "off" ? "off" : oneWallShapeAsked())) : "off";
   // The numbers of the first see-through wall built: the one shape has one material, so it holds the walls of these numbers.
   let wallKey: string | null = null;
   // The one still shape's own copies of the pictures (B930 (7) step B; src/shop/roughthing.ts, STILL_SHEET): made the first

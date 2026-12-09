@@ -15,7 +15,7 @@ import { emptyWorld, type Ctx, type FrameInfo, type Stage, type Thing, type Worl
 import { SHOP_ITEMS } from "../src/shop/catalog";
 import { buildShopScene, type ShopSceneDrawer } from "../src/shop/draw3d";
 import type { HouseCardState } from "../src/shop/menu";
-import { makeRoughTable, makeStillShape, makeStillSheet, oneStillShapeAsked, STILL_NO_PICTURE, ROUGH_THINGS_CAST_SHADOW, ROUGH_THINGS_ONE_STILL_SHAPE, SHADOW_SHAPE_NAME, STILL_MATRIX_TEXELS, STILL_SHAPE_ATTRIBUTES, STILL_SHAPE_NAME, STILL_SHEET, stillPartOf, type OneShadowShape, type OneStillShape, type StillSheet } from "../src/shop/roughthing";
+import { makeRoughTable, makeStillShape, makeStillSheet, oneStillShapeAsked, STILL_NO_PICTURE, ROUGH_THINGS_CAST_SHADOW, ROUGH_THINGS_ONE_STILL_SHAPE, SHADOW_SHAPE_NAME, STILL_MATRIX_TEXELS, STILL_SHAPE_ATTRIBUTES, STILL_SHAPE_NAME, STILL_SHEET, stillPartOf, type OneShadowShape, type OneStillShape, type StillSheet, WALL_SHAPE_NAME } from "../src/shop/roughthing";
 import { tableStandIn } from "./shop.things-helper";
 
 const makeStage = (tier: "rough" | "film" = "rough"): Stage => {
@@ -43,6 +43,13 @@ const built = (still: OneStillShape | undefined, tier: "rough" | "film" = "rough
   return { stage, drawer, world };
 };
 const shapeOf = (stage: Stage): THREE.Mesh | undefined => stage.scene.getObjectByName(STILL_SHAPE_NAME) as THREE.Mesh | undefined;
+/**
+ * The one shape of the resting glasses' see-through walls (the lead's B4070 (5), B4194 (2); tests/shop.onewalls.test.ts):
+ * since Dec 8, 2026 the wall of a resting glass is not drawn by itself, it stands in this shape, which is drawn in
+ * the frame like the one still shape. How many shapes it adds to a frame: 1 when it is there and seen, else 0.
+ */
+const wallShapeOf = (stage: Stage): THREE.Mesh | undefined => stage.scene.getObjectByName(WALL_SHAPE_NAME) as THREE.Mesh | undefined;
+const wallShapeDrawn = (stage: Stage): number => (wallShapeOf(stage)?.visible ? 1 : 0);
 const meshesOf = (o: THREE.Object3D): THREE.Mesh[] => {
   const out: THREE.Mesh[] = [];
   o.traverse((c) => {
@@ -200,16 +207,26 @@ describe("one shape in the frame for the resting plain bought things (B394, 4; B
     const drawsOff = drawnIn(off.drawer).length;
     const drawsOn = drawnIn(on.drawer).length + (shape.visible ? 1 : 0);
     const plainOff = drawnIn(off.drawer).filter(plain);
+    // the see-through walls (the glass's): each drawn by itself without the one still shape, and with it all in the walls' one shape
+    const wallsOff = drawnIn(off.drawer).filter((m) => (m.material as THREE.Material).transparent);
+    const wallsIn = on.drawer.activePropsGroup.children.filter((m) => m.userData.inWallShape === true);
+    expect(wallShapeOf(off.stage)).toBeUndefined();
+    expect(wallsOff.length).toBeGreaterThan(0);
+    expect(wallsIn).toHaveLength(wallsOff.length);
+    expect(wallShapeDrawn(on.stage)).toBe(1);
+    expect((wallShapeOf(on.stage) as THREE.Mesh).userData.triangles).toBe(wallsOff.reduce((n, m) => n + trianglesOf(m), 0));
     // which things are in and which are not, by name
     const inIt = on.drawer.activePropsGroup.children.filter((m) => m.userData.inStillShape === true).map((m) => m.name);
     const notIn = on.drawer.activePropsGroup.children.filter((m) => m.userData.inStillShape !== true).map((m) => m.name);
     expect(shape.userData.things).toBe(plainOff.length);
     expect(inIt).toHaveLength(plainOff.length);
-    expect(drawsOn).toBe(drawsOff - plainOff.length + 1);
-    // none of the others' shapes is hidden
+    expect(drawsOn + wallShapeDrawn(on.stage)).toBe(drawsOff - plainOff.length + 1 - wallsOff.length + 1);
+    // none of the others' shapes is hidden: a thing's joined shape when it is in the one still shape, its see-through
+    // wall when that is in the walls' one shape, and nothing else
     for (const m of on.drawer.activePropsGroup.children) {
       const hidden = meshesOf(m).filter((x) => !x.visible);
-      expect(hidden.length, m.name).toBe(m.userData.inStillShape === true ? 1 : 0);
+      expect(hidden.length, m.name).toBe((m.userData.inStillShape === true ? 1 : 0) + (m.userData.inWallShape === true ? 1 : 0));
+      for (const x of hidden) expect(plain(x) || (m.userData.inWallShape === true && x === m.userData.wallPart), `${m.name}: a hidden shape that is in neither one shape`).toBe(true);
     }
     // corner for corner against the same things with the shape off, in the same order
     const at = shape.geometry.attributes;
@@ -317,14 +334,17 @@ describe("one shape in the frame for the resting plain bought things (B394, 4; B
       // five pictures in: four labels and the die's faces, once for both dice
       expect(sheet.used()).toBe(5);
       const drawsOff = drawnIn(off.drawer).length;
-      const drawsOn = drawnIn(on.drawer).length + (shape.visible ? 1 : 0);
+      const drawsOn = drawnIn(on.drawer).length + (shape.visible ? 1 : 0) + wallShapeDrawn(on.stage);
       const joinedOff = drawnIn(off.drawer).filter(joined);
       const inIt = on.drawer.activePropsGroup.children.filter((m) => m.userData.inStillShape === true).map((m) => m.name);
       const notIn = on.drawer.activePropsGroup.children.filter((m) => m.userData.inStillShape !== true).map((m) => m.name);
       expect(inIt).toHaveLength(joinedOff.length);
       expect(shape.userData.things).toBe(joinedOff.length);
       expect(drawsOn).toBe(drawsOff - joinedOff.length + 1);
-      // 22 shapes of bought things without it, 2 with it: the one shape and the see-through wall of the glass.
+      // 22 shapes of bought things without it, 2 with it: the one shape and the see-through wall of the glass
+      // (since Dec 8, 2026 the wall stands in the walls' one shape, B4070 (5): still one shape, and no wall is
+      // drawn by itself beside it).
+      expect(wallShapeDrawn(on.stage)).toBe(1);
       // Before the sheet (B930 (7) step B) the four labelled things and the two dice were drawn by themselves:
       // 22 and 8, 15 things, 6,423 corners and 5,652 triangles in the one shape.
       expect(drawsOff).toBe(22);
@@ -336,7 +356,12 @@ describe("one shape in the frame for the resting plain bought things (B394, 4; B
           "shop.prop.quarters", "shop.prop.camera", "shop.prop.boombox", "shop.prop.hairspray", "shop.prop.flare", "shop.prop.firecrackers", "shop.prop.bottle_rocket", "shop.prop.extinguisher", "shop.prop.clippers", "shop.prop.tonic",
         ].sort(),
       );
-      expect(drawnIn(on.drawer).map(nameOf)).toEqual(["shop.prop.glass/"]);
+      // (this line read ["shop.prop.glass/"], the glass's wall drawn by itself, until the walls' one shape: the wall is
+      // drawn by itself where the one still shape is off, and with it the one wall is the walls' one shape)
+      expect(drawnIn(off.drawer).filter((m) => (m.material as THREE.Material).transparent).map(nameOf)).toEqual(["shop.prop.glass/"]);
+      expect(drawnIn(on.drawer).map(nameOf)).toEqual([]);
+      expect(on.drawer.activePropsGroup.children.filter((m) => m.userData.inWallShape === true).map((m) => m.name)).toEqual(["shop.prop.glass"]);
+      expect((wallShapeOf(on.stage) as THREE.Mesh).userData.things).toBe(1);
       // corner for corner, in the order the shape holds them: colour and both uv as the thing's own, to the bit;
       // and each corner says which picture its thing reads: a label its layer, a die the faces, the others none
       const at = shape.geometry.attributes;
@@ -792,7 +817,7 @@ describe("one shape in the frame for the resting plain bought things (B394, 4; B
   });
 
   it("a shape is held only if it is the joined one, plain or with a picture that has a place among the shop's pictures: a picture without them or with no place, a see-through or two-sided material, another table's pictures, a missing set of corners' numbers or a shape that takes no shadow keeps a thing out", () => {
-    const { drawer } = built("own");
+    const { stage, drawer } = built("own");
     const table = makeRoughTable();
     const other = makeRoughTable();
     const held = drawer.activePropsGroup.children.find((m) => m.userData.inStillShape === true) as THREE.Object3D;
@@ -843,13 +868,30 @@ describe("one shape in the frame for the resting plain bought things (B394, 4; B
     expect(tryWith((m) => { m.name = "something else"; })).toBe(null);
     expect(tryWith((_, mesh) => { mesh.geometry.deleteAttribute("uv1"); })).toBe(null);
     expect(tryWith((_, mesh) => { mesh.receiveShadow = false; })).toBe(null);
-    // and in the room: no see-through part's wall is hidden
+    // and in the room: no see-through part's wall is hidden by the one still shape or held in it. Since Dec 8, 2026
+    // (B4070 (5)) a resting glass's wall stands in the walls' own one shape and is hidden for that alone: every
+    // hidden wall is in that shape, the shape is seen, and it holds every triangle of the walls hidden.
+    let wallsHidden = 0;
+    let trianglesHidden = 0;
     for (const m of drawer.activePropsGroup.children) {
       for (const x of meshesOf(m)) {
         const mat = x.material as THREE.MeshStandardMaterial;
-        if (mat.transparent) expect(x.visible, `${m.name} ${x.name}`).toBe(true);
+        if (!mat.transparent) continue;
+        expect(stillPartOf(x, ownTable), `${m.name} ${x.name}: a see-through part the one still shape would hold`).toBe(null);
+        expect(m.userData.stillPart, `${m.name} ${x.name}`).not.toBe(x);
+        expect(x.visible, `${m.name} ${x.name}`).toBe(m.userData.inWallShape !== true);
+        if (!x.visible) {
+          expect(m.userData.wallPart, `${m.name} ${x.name}: hidden and not the wall the walls' shape holds`).toBe(x);
+          wallsHidden += 1;
+          trianglesHidden += trianglesOf(x);
+        }
       }
     }
+    const walls = wallShapeOf(stage);
+    expect(wallsHidden).toBeGreaterThan(0);
+    expect(walls?.visible, "the walls' one shape is seen").toBe(true);
+    expect(walls?.userData.things).toBe(wallsHidden);
+    expect(walls?.userData.triangles).toBe(trianglesHidden);
     table.dispose();
     other.dispose();
     drawer.dispose();
