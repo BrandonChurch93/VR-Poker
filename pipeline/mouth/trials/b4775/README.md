@@ -129,3 +129,15 @@ skin's picture, its material or the light. The rough tier's smoothing is 4 sampl
 samples takes the tooth and why is UNKNOWN; the px's tints do not reckon to one whole sample of four (red would say 0.26 of the px, green 0.09).
 Picture: stills/mouth1/vt78_lip_mark_ray.png on the branch stills/mouth1 (left the rough still at 10x, right the same with the skin triangle
 57, 0, 827 in cyan and the three px boxed in yellow).
+
+## Since which fit (1:15 to 1:18 AM MT, Dec 9)
+
+`singlepx.py`, `singlepx.vince.txt`: three rough draws from the seat (26.3 degrees), one after another: the base as the fits take it (the head's
+pair x with the piece it carries, /tmp/vinB/inx), VT69, VT75; VT78's is the one already drawn. No fit earlier than VT69 has a rough file on hand.
+MEASURED: the three px at x 512, y 552..554 are in VT69, VT75 and VT78 with the same numbers (lit 183,130,103 / 184,130,103 / 184,130,104; parts
+220,175,175); the three stills differ only at x 452..566, y 600..617 (1,091 px VT69, 194 px VT75), below the lower lip's line. In the base they are
+NOT there (the column is the skin's grey), and two px of the same kind ARE there in other places of the upper lip: (527, 537) and (530, 544), parts
+220,175,175, lit 188,138,102 and 191,141,105 on the lip's skin. So the kind is older than VT69 and is in the base; the place at x 512 is VT69's or
+of a fit before it that is not on hand (UNKNOWN which). The scan also lists single px leaning to the hollow's paint beside the right corner's rim
+(x 629..637, y 530..559; the hollow's own px end at x 628) in VT69, VT75 and VT78 and one at (381, 539) in all four: whether those are the rim's
+own px or of the same kind is UNKNOWN, not gone into. The three draws' stills are cleared.
