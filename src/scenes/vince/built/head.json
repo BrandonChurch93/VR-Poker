@@ -3,8 +3,8 @@
  "from": {
   "body.film": "public/assets/men/vince-body.film.glb blob e6fdb2a63424cd57b013f6b403be5fbf3333b530",
   "body.rough": "public/assets/men/vince-body.rough.glb blob 7f999dd3f3284f58b2e1ee5c73d00924ab889b53",
-  "head.film": "public/assets/men/vince-head.film.glb blob c7ad6fb56ad7a72bbd654e74c56d9d18592bdc81",
-  "head.rough": "public/assets/men/vince-head.rough.glb blob 83483fad785a2a51de3b094bd46f2ae5352e6b7e"
+  "head.film": "public/assets/men/vince-head.film.glb blob 72111dd267045354bc5684d048816b2779a702a1",
+  "head.rough": "public/assets/men/vince-head.rough.glb blob b8de1b3f95d5de4ba7b3567688b892013957f8fc"
  },
  "spine": [
   "hips",
