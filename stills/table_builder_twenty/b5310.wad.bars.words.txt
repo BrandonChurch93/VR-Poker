@@ -1,4 +1,4 @@
-THE MOVING WAD'S BARS, AS WORDS (the lead's B5310, Dec 9, 2026). table_builder_twenty.
+THE MOVING WAD'S BARS, AS WORDS (the lead's B5310 and B5337, Dec 9, 2026). table_builder_twenty.
 Words only. No row is written, no code is changed, nothing is built before the lead's word.
 
 WHAT IS READ. night.first on each of the three nights, the made-up player playing, the real men's givers,
@@ -12,10 +12,16 @@ BAR 1 (the lead's words). On every tick of a push of the three nights no corner 
 a standing glass's round or a standing thing's box. Count 0. The deepest mm is printed, with its seed,
 tick, wad and thing.
 
-BAR 2 (beside it, asked, not set: a bar is not mine to widen). The same with the wad's WHOLE BOX and not
-its 8 corners alone, the faces sampled every 2 mm. Why it is asked: on seed 2 tick 3578 the line's wad is
-16.87 mm deep in Vince's roll with 0 corners inside, and the turn trial's is 14.37 and 5.19 mm deep on
-ticks 3579 and 3580 with 0 corners inside. Bar 1 alone passes those ticks.
+BAR 2 (set by the lead, B5337 (3)). Any of the wad's box, its faces sampled every 2 mm and not its 8
+corners alone: 0 ticks deeper than 2.0 mm inside a standing thing's solid. The deepest mm is printed. The
+2.0 mm is the lead's; my read of three nights (b5337.wadnight3.print.txt) finds no step in the count from
+0 to 10 mm and leaves it at 2.0 mm. Why the whole box: on seed 2 tick 3578 the line's wad is 16.87 mm deep
+in Vince's roll with 0 corners inside.
+
+THE THREE NIGHTS (B5337 (4)): seeds 1987, 2 and 5.
+
+WHOSE (B5337 (5)): a wad riding in a hand is the men's (the hold's way through the glass and the roll); a
+wad going after the let go is the table's. The row prints the two apart.
 
 BAR 3 (the print the row carries, no number to pass). For each push that fails: whether the wad was riding
 or going, how far it was from the hand's hold, and the tick of the let go.
@@ -24,7 +30,8 @@ WHAT THE LINE READS TODAY ON THE ONE PUSH READ (seed 2, Vince's ante, MEASURED, 
 b5310.wadin.s2.print.txt): Bar 1 fails on 15 ticks (13 riding in the glass, deepest corner 28.71 mm;
 2 going in the roll, deepest corner 4.16 mm); Bar 2 fails on 16 ticks, deepest 38.12 mm. The turn trial:
 Bar 1 on 16 ticks (13, and 3 going, deepest corner 15.74 mm), Bar 2 on 18 ticks. Donnie's and Sal's antes
-pass both. The whole nights are NOT READ yet.
+pass both. The whole nights, MEASURED: Bar 2 fails on 110 wads in 36 of 106 pushes
+(seed 2), 145 in 60 of 207 (seed 1987) and 184 in 78 of 170 (seed 5).
 
 WHOSE EACH PART IS, by the code read. Riding: the wad is 4.38 mm from the hand's hold, so it is where the
 man's hand carries it past his glass; the hand's way is the men's, the glass's place is layout.ts line
