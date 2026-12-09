@@ -1,0 +1,60 @@
+BARS, words only, no build (the lead's B5240 (3), Dec 9, 2026): the wrist rows' line
+Donnie, src/scenes/donnie/built/man.ts at 8fc1c9908f1bf8c9c91203e0f50a52bfa0dd1823, line 635, its else branch (the start of
+the reach's way where the step before is not a walked step whose tick is known):
+  yaw = known ? faceOf(walkTick, ..., walkPace).shoulders.yaw : faceOf(lookTickBefore(s), lookOffAt(sips, d, SIP_RELEASE.Donnie)).shoulders.yaw;
+Vince, src/scenes/vince/built/man.ts at the same commit, line 627, the same read:
+  return faceOf(lookTickBefore(s), lookOffsAt(sips, d, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince, SIP_RELEASE.Vince)).shoulders.yaw;
+
+WHAT IS KNOWN TODAY (MEASURED, rough, seeds 2 / 1987 / 3, every tick, the list read first, the reach made; prints and
+counts, not proofs: agent/men-glass-holds-prints 1c68b962 and b89ced50, the reach prints; 44528dca, the worst ticks; the
+red rows on scratch aa3c5c76, tests/men.reachjoins, 2 failed of 2):
+- Donnie's line 635 else: read on 948 / 1,824 / 1,524 ticks; its answer apart between the join in steps and the smooth
+  join on 0 / 20 / 0 ticks: seed 1987, ticks 51,908 to 51,927 (ante), the read's tick 51,907: -0.008103 in steps,
+  -0.008618 smooth (0.000515 rad).
+- Vince's line 627 else: read on 496 / 1,008 / 968 ticks; apart on 0 / 0 / 20 ticks: seed 3, ticks 52,328 to 52,347
+  (ante), the read's tick 52,327: 0.023093 in steps, 0.026398 smooth (0.003305 rad).
+- What is drawn: the right wrist (hand_R) apart between the joins on 16 ticks of that ante, the first 16 of its reach:
+  Donnie 0.1227 mm (tick 51,908), Vince 0.7881 mm (tick 52,328), falling by fifths to 0; the reach's way starts 0.153 mm
+  (Donnie) and 0.985 mm (Vince) apart; nothing above the right shoulder differs. The row's bar is 0.0010 mm.
+- On the read's tick itself (51,907 / 52,327) both joins DREW the same yaw; joined smooth the read answers a yaw
+  that join did not draw on that tick (Vince: off its own drawn yaw by 0.003305 rad at tick 52,328's read; joined in
+  steps by at most 0.000228 rad on the night).
+STATED, read from the code: `lookTickBefore` is a tick between two steps of his body; the page draws the smooth join
+(src/scenes/{donnie,vince}/index.ts line 20, built/index.ts `let stepped = false`). The hold of line 433 (the lead's
+B4690 (1)) takes such a read, joined smooth, at his body's last whole step of then; this read is not held.
+UNKNOWN, by name: whether the read's tick alone makes the difference (the read is also taken with no pace, where the
+tick before may have been drawn paced: the answer is off the drawn yaw joined in steps too, on 28 / 104 / 68 ticks for
+Donnie, most 0.000032 rad, and 164 / 316 / 260 for Vince, most 0.004340 rad); the film tier; any night but the three.
+
+WHAT ONE TRIAL LIKE 417'S WOULD HAVE TO SHOW (scratch copies of the two files, the read's tick of the else branch
+taken, joined smooth, at his body's last whole step of then: `t - sinceBodyStep(t, from, k)`, `t` = lookTickBefore(s),
+`from` = this action's start where `t` is not before it, else the start of the action before; joined in steps the tick
+it was). Three men of each on the same night: the file in steps, the file smooth, the trial's copy smooth. One run for
+each man, since the two files are two; if ONE means one man, Vince first (his is the larger).
+ 1. THE READ: the else branch answers the same as the join in steps on every tick: 0 ticks apart where 0 / 20 / 0
+    (Donnie) and 0 / 0 / 20 (Vince) stand, to 1e-9 rad.
+ 2. WHAT IS DRAWN, the wrist rows' own bar: the right wrist of the trial's smooth join is within 0.0010 mm (1e-6 m) of
+    the join in steps' on every tick of every reach of the three nights, where 0.1227 mm and 0.7881 mm stand; the
+    reach's way starts within 0.0010 mm on the two.
+ 3. WHAT IS DRAWN, nothing else moves: the trial's smooth join against the file's smooth join, every bone's own turn
+    and place: apart ONLY on the ticks where the file's two joins were apart (the 16 ticks of that one ante a man), by
+    no more than the file's own difference there (0.1227 mm / 0.7881 mm at the wrist), and 0 (to 1e-9) on every other
+    tick; the shoulders' yaw drawn and `pace.before` 0 apart on every tick.
+ 4. WHAT IS DRAWN, the step the page shows: joined smooth, the wrist's step onto the reach's first tick (51,907 to
+    51,908 for Donnie, 52,327 to 52,328 for Vince) and the largest wrist step of each of the 16 ticks after are not
+    larger in the trial than in the file, to 0.0010 mm; both numbers printed. (The page draws the smooth join: this is
+    the bar for what a player sees. The lead's 2 mm and one drawn px from the seat stand over it, B5204 (2).)
+ 5. THE OTHER READS answer as today on every pair: Donnie's lines 417, 434, 472, 514 and 635's walked branch, Vince's
+    like reads; 417's 232 / 100 / 0 stay as they are (that hold is a print, B5240 (1)).
+ 6. tsc 0. Not read in a trial, read only if lines were ever ruled into the files by their owner: the red rows of
+    tests/men.reachjoins seen green, tests/men.moneyhand, tests/men.pacejoin, tests/men.joinread and
+    tests/scene.men.holds as they read today, no pin moved or its mover said.
+IF A BAR IS NOT MET the trial says which and by how much, and no second trial is made without the lead's word: bar 1
+not met would say the tick is not the whole of it (the pace, UNKNOWN above); bar 3 or 4 not met would say the hold
+moves something the page draws beyond the difference it takes away.
+
+THE ROW: it exists and is red: tests/men.reachjoins on scratch aa3c5c7697b8af53d344c018c365d564a98a934b (bar 1e-6 m,
+named to no one, B5204 (2)). No new row is proposed.
+
+NOT MINE: nothing in a man.ts is written by me (B4380 (1), B5189). A trial stands in a probe's copies only; its lines
+go to the lead, and to the men's builder only on the lead's word (B2441 (7)).
