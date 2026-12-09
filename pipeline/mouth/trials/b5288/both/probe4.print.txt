@@ -1,0 +1,134 @@
+probe4.print.txt: B5457 (4), the print. Read at 4:26 PM MT, Dec 9. Nothing else of the probe is committed but one picture (stills/mouth1/b5457_probe4.png on branch stills/mouth1).
+
+== THE READ'S PRINT ==
+control against the still in hand: 0 px differ of 921600
+(a) the checker on the tongue. Cell = still px less (235, 195).
+  the checker's place (cell x 330..400, y 240..252)
+     in hand   : next px sideways 1.22, two px sideways 1.37, RATIO 0.89; next px down 3.70, two px down 6.61, ratio 0.56; mean luma 81.9; px that differ from the control 0 of 923, by more than one level 0, greatest 0
+     control   : next px sideways 1.22, two px sideways 1.37, RATIO 0.89; next px down 3.70, two px down 6.61, ratio 0.56; mean luma 81.9; px that differ from the control 0 of 923, by more than one level 0, greatest 0
+     noshadow  : next px sideways 0.47, two px sideways 0.88, RATIO 0.53; next px down 5.22, two px down 10.68, ratio 0.49; mean luma 94.8; px that differ from the control 671 of 923, by more than one level 627, greatest 37
+     stillnoise: next px sideways 0.62, two px sideways 1.17, RATIO 0.53; next px down 3.48, two px down 6.53, ratio 0.53; mean luma 82.1; px that differ from the control 444 of 923, by more than one level 226, greatest 7
+  the tongue's front beside it (cell x 330..400, y 256..266)
+     in hand   : next px sideways 3.24, two px sideways 6.17, RATIO 0.52; next px down 10.78, two px down 22.70, ratio 0.47; mean luma 148.3; px that differ from the control 0 of 781, by more than one level 0, greatest 0
+     control   : next px sideways 3.24, two px sideways 6.17, RATIO 0.52; next px down 10.78, two px down 22.70, ratio 0.47; mean luma 148.3; px that differ from the control 0 of 781, by more than one level 0, greatest 0
+     noshadow  : next px sideways 1.98, two px sideways 3.78, RATIO 0.52; next px down 7.27, two px down 15.13, ratio 0.48; mean luma 167.0; px that differ from the control 766 of 781, by more than one level 632, greatest 44
+     stillnoise: next px sideways 3.24, two px sideways 6.17, RATIO 0.52; next px down 10.78, two px down 22.70, ratio 0.47; mean luma 148.3; px that differ from the control 0 of 781, by more than one level 0, greatest 0
+  the lower lip's skin under it (cell x 330..400, y 282..292)
+     in hand   : next px sideways 0.70, two px sideways 1.32, RATIO 0.53; next px down 1.10, two px down 2.03, ratio 0.54; mean luma 138.9; px that differ from the control 0 of 781, by more than one level 0, greatest 0
+     control   : next px sideways 0.70, two px sideways 1.32, RATIO 0.53; next px down 1.10, two px down 2.03, ratio 0.54; mean luma 138.9; px that differ from the control 0 of 781, by more than one level 0, greatest 0
+     noshadow  : next px sideways 0.96, two px sideways 1.79, RATIO 0.54; next px down 1.66, two px down 3.09, ratio 0.54; mean luma 149.7; px that differ from the control 779 of 781, by more than one level 778, greatest 18
+     stillnoise: next px sideways 0.70, two px sideways 1.32, RATIO 0.53; next px down 1.10, two px down 2.03, ratio 0.54; mean luma 138.9; px that differ from the control 0 of 781, by more than one level 0, greatest 0
+  luma of cell x 352..375, y 242..249, control: 75 76 76 76 76 76 76 76 76 76 76 75 75 75 75 75 75 75 74 74 74 74 74 74 | 82 83 83 83 83 83 83 83 83 83 83 82 82 82 82 82 82 80 81 81 80 80 80 79 | 88 88 89 88 89 89 89 89 89 89 88 86 85 88 85 88 87 86 86 86 85 83 85 82 | 91 95 93 94 94 94 93 92 92 92 95 91 94 93 92 90 86 90 90 89 85 89 84 88 | 96 95 94 95 95 96 94 96 93 96 92 93 94 92 92 89 89 89 92 87 89 88 87 88 | 97 94 96 97 95 93 99 94 96 95 93 95 94 92 91 95 89 89 91 87 90 87 90 84 | 96 97 93 96 95 95 97 96 96 94 96 93 95 91 93 94 92 92 87 90 87 89 87 90 | 96 96 95 96 94 98 92 94 95 92 95 94 94 94 95 90 92 91 90 91 91 90 90 90
+  luma of cell x 352..375, y 242..249, noshadow: 75 76 76 76 76 76 76 76 76 76 76 75 75 75 75 75 75 75 74 74 74 74 74 74 | 82 83 83 83 83 83 83 83 83 83 83 83 82 82 82 82 82 81 81 81 81 81 81 80 | 88 88 89 89 89 89 89 89 89 89 89 89 89 89 89 89 88 88 88 88 88 88 88 88 | 95 95 95 96 96 95 95 95 95 95 95 96 95 95 95 95 95 95 95 95 95 95 95 95 | 100 100 101 101 101 101 101 101 101 101 101 101 101 101 101 101 101 101 101 100 100 101 101 100 | 106 106 106 107 107 107 107 107 107 107 107 107 107 106 106 107 107 106 106 106 106 106 106 106 | 110 111 111 111 111 111 111 112 112 111 111 112 112 111 111 111 111 111 111 111 111 111 111 111 | 115 115 116 116 116 116 116 116 116 116 116 116 116 116 116 116 116 116 116 116 116 116 116 116
+  luma of cell x 352..375, y 242..249, stillnoise: 75 76 76 76 76 76 76 76 76 76 76 75 75 75 75 75 75 75 74 74 74 74 74 73 | 82 83 83 83 83 83 83 83 83 83 83 82 82 82 82 82 82 81 80 79 79 80 80 79 | 87 88 89 89 88 88 88 89 89 88 87 86 86 86 87 87 86 86 85 84 84 84 84 83 | 92 92 93 93 93 92 93 93 93 93 92 91 91 91 90 90 90 90 90 90 89 87 85 85 | 95 95 95 95 96 96 95 95 95 95 95 95 94 93 91 90 90 90 91 90 89 88 87 86 | 97 96 96 97 98 98 97 96 95 95 95 95 95 94 93 92 91 91 92 92 92 91 88 86 | 97 97 97 97 97 97 97 97 96 95 96 97 97 96 94 92 91 90 91 92 92 91 89 87 | 97 96 97 97 97 97 96 96 94 94 94 95 96 95 93 92 90 90 90 90 90 90 90 89
+  noshadow against the control, the whole still: 102420 px differ, 94091 by more than one level, greatest 60; by part in the cell, px by more than one level: nothing of the head 12056 of 122809, skin 39900 of 183551, upper teeth 5705 of 6627, lower teeth 716 of 1409, tongue 2103 of 2642, gums 2 of 2, lining 504 of 6960
+  stillnoise against the control, the whole still: 18526 px differ, 5362 by more than one level, greatest 8; by part in the cell, px by more than one level: nothing of the head 74 of 122809, skin 751 of 183551, upper teeth 46 of 6627, lower teeth 0 of 1409, tongue 352 of 2642, gums 0 of 2, lining 0 of 6960
+(b) the lining's back in the shadow pictures: nolining against the control.
+  the whole still: 0 px differ at all, 0 by more than one level, greatest 0 levels
+  outside the cell: 0 px by more than one level of 597600 (0 at all)
+  nothing of the head: 0 px by more than one level of 122809 (0 at all)
+  skin: 0 px by more than one level of 183551 (0 at all)
+  upper teeth: 0 px by more than one level of 6627 (0 at all)
+  lower teeth: 0 px by more than one level of 1409 (0 at all)
+  tongue: 0 px by more than one level of 2642 (0 at all)
+  gums: 0 px by more than one level of 2 (0 at all)
+  lining: 0 px by more than one level of 6960 (0 at all)
+
+== THE DRAWS (one at a time, each behind the guard; root and /dev/shm read before each) ==
+control before: root 411 MB, /dev/shm 3034 MB, load 0.15, mem 5849 MB, 4:20:36 PM; head e681627ed0d4; words: 
+guard ok load 0.15 mem 5849 23:20:36
+control: 66 s; /dev/shm/mi/probe/control/vince_film_cam_laugh.png 
+144 log.txt;1002117 vince_film_cam_laugh.png;
+noshadow before: root 411 MB, /dev/shm 3025 MB, load 1.81, mem 5819 MB, 4:22:02 PM; head e681627ed0d4; words: --noshadow
+guard ok load 1.81 mem 5818 23:22:03
+noshadow: 56 s; /dev/shm/mi/probe/noshadow/vince_film_cam_laugh.png 
+145 log.txt;1012782 vince_film_cam_laugh.png;
+stillnoise before: root 411 MB, /dev/shm 3024 MB, load 2.86, mem 5830 MB, 4:22:58 PM; head e681627ed0d4; words: --q stillnoise
+guard ok load 2.86 mem 5829 23:22:58
+stillnoise: 67 s; /dev/shm/mi/probe/stillnoise/vince_film_cam_laugh.png 
+147 log.txt;996769 vince_film_cam_laugh.png;
+nolining before: root 411 MB, /dev/shm 3023 MB, load 3.06, mem 5825 MB, 4:24:05 PM; head 0204cbe85cbb; words: 
+guard ok load 3.06 mem 5824 23:24:05
+nolining: 66 s; /dev/shm/mi/probe/nolining/vince_film_cam_laugh.png 
+145 log.txt;1002117 vince_film_cam_laugh.png;
+
+== THE PROBE FILE OF (b) ==
+the carried film file e681627e with the 38 lining triangles whose three rows are all among the loop's 42 (lin2.laugh.rows.npy) made empty in the index list (second and third row set to the first): same size 8,458,108 bytes, 130 bytes differ, sha256 0204cbe85cbb8957...; in /dev/shm alone, removed after the read; no head file is changed.
+
+== THE PATCH ON THE SCRATCH TREE /dev/shm/c79 (never committed, restored after the read) ==
+diff --git a/src/capture/api.ts b/src/capture/api.ts
+index c175a9c..b552aaf 100644
+--- a/src/capture/api.ts
++++ b/src/capture/api.ts
+@@ -177,6 +177,18 @@ export const createStage = (o: StageOptions) => {
+   renderer.setSize(o.width, o.height, false);
+   renderer.outputColorSpace = THREE.SRGBColorSpace;
+   renderer.shadowMap.enabled = true;
++  // B5457 (4), a probe on the scratch tree alone: two words of the page's query. noshadow: no shadow picture is made or read. stillnoise: the PCF
++  // shadow's turn of its taps by a noise of the px's own place is held at one number for every px.
++  {
++    const probeQ = new URLSearchParams(globalThis.location?.search ?? "");
++    if (probeQ.has("noshadow")) renderer.shadowMap.enabled = false;
++    if (probeQ.has("stillnoise")) {
++      const parts = THREE.ShaderChunk.shadowmap_pars_fragment.split("interleavedGradientNoise( gl_FragCoord.xy )");
++      if (parts.length < 2) throw new Error("stillnoise: the shadow's chunk holds no such call");
++      THREE.ShaderChunk.shadowmap_pars_fragment = parts.join("0.5");
++      (globalThis as unknown as { __stillNoise?: number }).__stillNoise = parts.length - 1;
++    }
++  }
+   renderer.shadowMap.type = THREE.PCFShadowMap;
+   renderer.info.autoReset = false;
+   // B1246 / B1259 (1)/(2): deterministic solid sort by name and path (never id) across capture,
+107c107
+<   const { page, close } = await openPage({ width: Number(flag("w", String(SIZE))), height: Number(flag("h", String(SIZE))), tier, seed: 1987, query: NOSHADOW ? { preset: flag("preset", "night.open"), noshadow: "1" } : { preset: flag("preset", "night.open") } });
+---
+>   const { page, close } = await openPage({ width: Number(flag("w", String(SIZE))), height: Number(flag("h", String(SIZE))), tier, seed: 1987, query: { preset: flag("preset", "night.open"), ...(NOSHADOW ? { noshadow: "1" } : {}), ...(flag("q") ? { [flag("q")]: "1" } : {}) } });
+
+== THE DRAW'S LINE (draw.sh) ==
+#!/bin/bash
+# draw.sh <label> <glb> [extra words for proofb29.mjs]: ONE close draw of the laugh's peak on film (drawlit94c.sh's laugh line, 13.3 degrees), on the scratch tree /dev/shm/c79 with the probe's patch laid.
+l=$1; g=$2; shift 2; O=/dev/shm/mi/probe/$l; mkdir -p $O; export TMPDIR=/dev/shm/mi/tmp; mkdir -p $TMPDIR
+R=$(df -m / | awk 'NR==2{print $4}'); S=$(df -m /dev/shm | awk 'NR==2{print $4}'); echo "$l before: root $R MB, /dev/shm $S MB, load $(cut -d' ' -f1 /proc/loadavg), mem $(free -m | awk 'NR==2{print $7}') MB, $(TZ=America/Boise date '+%-I:%M:%S %p'); head $(sha256sum $g | cut -c1-12); words: $*"
+if [ "$S" -lt 900 ] || [ "$R" -lt 300 ]; then echo "under 900 MB in /dev/shm or under 300 MB on root: no draw"; exit 1; fi
+t0=$(date +%s)
+bash -c "/tmp/mi/guard.sh && cd /dev/shm/c79 && node pipeline/mouth/proofb29.mjs --man Vince --tiers film --views cam --cam 0,1.25,0.898,-0.859,1.23,0,13.3 --w 1280 --h 720 --preset hand.before-draw --out $O --faces laugh --line C6.21 --head $g $* > $O/log.txt 2>&1 || echo FAILED draw $l"
+echo "$l: $(( $(date +%s) - t0 )) s; $(grep -v WARN $O/log.txt | grep . | tail -2 | cut -c1-160 | tr '\n' ' ')"; ls -l $O | awk 'NR>1{print $5,$9}' | tr '\n' ';'; echo
+
+== THE READ'S SCRIPT (probe4.py, its readings written before the read) ==
+#!/usr/bin/env python3
+"""probe4.py: B5457 (4), the two UNKNOWNs of Report 264, ONE probe each. Reads four close stills of the laugh's peak (film, seat 1's eye, 13.3 degrees,
+1280 x 720, C6.21, hand.before-draw), all drawn on the scratch tree /dev/shm/c79 with a probe's patch of two query words in src/capture/api.ts
+(never committed, restored after): control (no word; must be the still in hand px for px), noshadow (renderer.shadowMap.enabled = false: EVERY shadow
+picture off, the lamp's and the top light's alike, on the whole head; read here in the tongue's place alone), stillnoise (the PCF chunk's
+interleavedGradientNoise( gl_FragCoord.xy ) replaced by 0.5), nolining (the carried film file e681627e with the lining's 38 triangles of the loop's 42 rows
+made empty in the index list, 130 bytes changed, a probe file in /dev/shm and no head file; no word).
+READINGS, written before the read: (a) if the sideways step over the two-px step in the place falls from 0.89 toward the 0.52 of the tongue's front with
+noshadow AND with stillnoise, the grain is the shadow's noise; if it falls with noshadow alone, it is the shadow but not that call; if with neither, it is
+not the shadow. (b) the 38 triangles are seen from the back by seat 1's eye, so the px that move are the casting's; 0 px by more than one level = the
+lining's back casts nothing that shows at this still."""
+import numpy as np
+from PIL import Image
+D = "/dev/shm/mi/probe/"; BX0, BY0 = 235, 195; NAMES = {-1: "nothing of the head", 0: "skin", 1: "upper teeth", 2: "lower teeth", 3: "tongue", 4: "gums", 5: "lining"}
+def rd(p): return np.asarray(Image.open(p).convert("RGB")).astype(float)
+def lum(a): return 0.2126 * a[..., 0] + 0.7152 * a[..., 1] + 0.0722 * a[..., 2]
+S = {k: rd(D + k + "/vince_film_cam_laugh.png") for k in ("control", "noshadow", "stillnoise", "nolining")}; S["in hand"] = rd("/dev/shm/mi/lit/vt94c_twin/vince_film_cam_laugh.png")
+part = np.full(S["control"].shape[:2], -2); part[BY0:BY0 + 450, BX0:BX0 + 720] = np.load("/dev/shm/mi/gap/both.part.npy")
+d = np.abs(S["control"] - S["in hand"]).max(2); print(f"control against the still in hand: {int((d > 0).sum())} px differ of {d.size}")
+def grain(a, y0, y1, x0, x1):
+    q = lum(a)[BY0 + y0:BY0 + y1, BX0 + x0:BX0 + x1]; d1 = np.abs(q[:, 1:] - q[:, :-1]).mean(); d2 = np.abs(q[:, 2:] - q[:, :-2]).mean(); v1 = np.abs(q[1:] - q[:-1]).mean(); v2 = np.abs(q[2:] - q[:-2]).mean(); return d1, d2, v1, v2, q.mean()
+print("(a) the checker on the tongue. Cell = still px less (235, 195).")
+for nm, bx in (("the checker's place (cell x 330..400, y 240..252)", (240, 253, 330, 401)), ("the tongue's front beside it (cell x 330..400, y 256..266)", (256, 267, 330, 401)), ("the lower lip's skin under it (cell x 330..400, y 282..292)", (282, 293, 330, 401))):
+    print("  " + nm)
+    for k in ("in hand", "control", "noshadow", "stillnoise"):
+        d1, d2, v1, v2, m = grain(S[k], *bx); dd = np.abs(S[k] - S["control"]).max(2)[BY0 + bx[0]:BY0 + bx[1], BX0 + bx[2]:BX0 + bx[3]]
+        print(f"     {k:10s}: next px sideways {d1:.2f}, two px sideways {d2:.2f}, RATIO {d1 / max(d2, 1e-9):.2f}; next px down {v1:.2f}, two px down {v2:.2f}, ratio {v1 / max(v2, 1e-9):.2f}; mean luma {m:.1f}; px that differ from the control {int((dd > 0).sum())} of {dd.size}, by more than one level {int((dd > 1).sum())}, greatest {int(dd.max())}")
+for k in ("control", "noshadow", "stillnoise"):
+    print(f"  luma of cell x 352..375, y 242..249, {k}: " + " | ".join(" ".join(f"{int(q)}" for q in lum(S[k])[BY0 + y, BX0 + 352:BX0 + 376]) for y in range(242, 250)))
+for k in ("noshadow", "stillnoise"):
+    dd = np.abs(S[k] - S["control"]).max(2); print(f"  {k} against the control, the whole still: {int((dd > 0).sum())} px differ, {int((dd > 1).sum())} by more than one level, greatest {int(dd.max())}; by part in the cell, px by more than one level: " + ", ".join(f"{NAMES[p]} {int(((dd > 1) & (part == p)).sum())} of {int((part == p).sum())}" for p in range(-1, 6)))
+print("(b) the lining's back in the shadow pictures: nolining against the control.")
+dd = np.abs(S["nolining"] - S["control"]).max(2); print(f"  the whole still: {int((dd > 0).sum())} px differ at all, {int((dd > 1).sum())} by more than one level, greatest {int(dd.max())} levels")
+for p in range(-2, 6):
+    m = part == p; mv = m & (dd > 1); line = f"  {NAMES.get(p, 'outside the cell')}: {int(mv.sum())} px by more than one level of {int(m.sum())} ({int((m & (dd > 0)).sum())} at all)"
+    if mv.any(): ys, xs = np.nonzero(mv); line += f"; place cell x {xs.min() - BX0}..{xs.max() - BX0}, y {ys.min() - BY0}..{ys.max() - BY0}; greatest {int(dd[mv].max())}; mean luma there control {lum(S['control'])[mv].mean():.1f}, nolining {lum(S['nolining'])[mv].mean():.1f}"
+    print(line)
