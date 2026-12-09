@@ -1,0 +1,10 @@
+SCRATCH record, finds 5 and 6 of report 157, rough, close at 26.3 degrees, the pair's rough 695d329a alone. A print, no bar, no trial. Tools as in find1.record.txt.
+Stills drawn Dec 9 10:33 AM MT on 0750577ce with their posed points: w4_rough_laugh png cf2c3fea, w4_rough_hold png 24403e54, each the same bytes as the readers' stills of s87 rows 5 and 7.
+Box 690,500 to 930,570.
+FIND 5 (laugh, the upright slits): upper teeth px 2,126, x 772 to 894, y 528 to 552. Between a row's first and last teeth px: teeth 2,126, skin 220, wall 18.
+ Of them under 0.70 of the teeth's median light (203): teeth 241, skin 207, wall 16.
+FIND 6 (hold, dark px over the tooth tops): upper teeth px 1,506, x 774 to 894, y 535 to 552.
+ The 3 px over each column's topmost teeth px (121 columns, 363 px): skin 363, nothing else. With light under 60: 32, all skin; 3 of them hold skin and something else; light 42 to 59.
+ The topmost teeth px itself: light under 60 at 4 of 121 columns; under 0.70 of the median (208) at 13.
+ The same read on the laugh: 369 px over the tops, all skin; 17 under 60; the topmost teeth px under 60 at 1 of 123 columns.
+The readers' own counts (slits 9 against 6; dark px 114 against 95) are not rebuilt here; their bars for dark are UNKNOWN to me.
