@@ -44,6 +44,10 @@ for t in film rough; do for K in h2 w7; do h=$F/$K.fs1.n.$t.glb
   add ${K}S.$t.smile $t $h gl 26.3 pageSmileDonnie01cede1a "$SM"; add ${K}S.$t.smile.70 $t $h gl 70 pageSmileDonnie01cede1a "$SM"; add ${K}S.$t.smile.ss $t $h ss 26.3 pageSmileDonnie01cede1a "$SM"
   add ${K}S.$t.rest $t $h gl 26.3 "" ""; add ${K}S.$t.hold $t $h gl 26.3 laughHold_k60 "$HO"; add ${K}S.$t.wide $t $h gl 26.3 "widest speech" "$WI"
 done; done
+# B5292 (4): J5's part is printed for h1b beside h2, so h1b's stills at rest, the carried hold and the widest speech too
+for t in film rough; do h=$F/h1b.fs1.n.$t.glb; [ -f $h ] || { say "no fitted h1b $t"; exit 1; }
+  add h1bS.$t.rest $t $h gl 26.3 "" ""; add h1bS.$t.hold $t $h gl 26.3 laughHold_k60 "$HO"; add h1bS.$t.wide $t $h gl 26.3 "widest speech" "$WI"
+done
 say "fs tree $(git -C /tmp/w/fs rev-parse HEAD | cut -c1-9) differs $(git -C /tmp/w/fs status --short | wc -l); to draw $(wc -l < $J)"
 rm -f $W/done.txt; ROOT=/tmp/w/fs TOOL=$S/ring_still_root_named_at_every_hook.mjs bash $S/stills_by_jobs_2.sh $J $W 4643
 cat $W/done.txt >> $L; say "stills h2S $(ls $W/h2S.*.png 2>/dev/null | wc -l), fs differs $(git -C /tmp/w/fs status --short | wc -l)"
@@ -71,4 +75,11 @@ python3 -B second_builder/stills_px_differing_where_and_joined.py $P --says "bar
   --out $G/J5_stills_px_differing.json > $G/J5_print.txt 2>&1; say "J5 exit $?"
 python3 -B second_builder/stills_px_differing_where_and_joined.py $Q --says "beside the bars (B5275 (4)): h2 over the second mouth's fit c72fe573a against the standing pair over the same fit, the seat: px that differ by more than 8 at the laugh's peak and the closed smile" \
   --out $G/beside_laugh_and_smile_px_differing.json > $G/beside_print.txt 2>&1; say "beside exit $?"
+# B5292 (4): J5 for h1b beside h2: the same stills' px against the standing pair's, and the head's points at the carried hold
+P1=""; for t in film rough; do for f in rest hold wide; do P1="$P1 --pair ${f}_$t=$W/w7S.$t.$f.png,$W/h1bS.$t.$f.png,0,0,1,1"; done; done
+python3 -B second_builder/stills_px_differing_where_and_joined.py $P1 --says "bar J5 beside (B5292 (4)): h1b over the second mouth's fit c72fe573a against the standing pair over the same fit, gl, the seat, 26.3: px that differ by more than 8 at rest, the carried hold and the widest speech" \
+  --out $G/J5_h1b_stills_px_differing.json > $G/J5_h1b_print.txt 2>&1; say "J5 h1b exit $?"
+for t in film rough; do
+  python3 -B second_builder/head_points_of_two_files_at_poses.py --a $T/w7.$t.glb --b $T/h2.$t.glb --poses $S/trial_h2_poses_the_hold_and_midway.json --out $G/J5_head_points_h2_at_the_hold_and_midway_$t.json > $G/J5_head_points_h2_$t.txt 2>&1; say "J5 head points h2 $t exit $?"
+done
 rm -rf __pycache__ second_builder/__pycache__; say "reads done"
