@@ -1,0 +1,36 @@
+HEAD 0ead0f93767fb0ba673095e09f49de443e8fb434 changes 0
+COMMAND cp /home/user/probes/zz_wayaleft.test.ts tests/ ; NO_COLOR=1 npx vitest run --project unit tests/zz_wayaleft.test.ts ; rm tests/zz_wayaleft.test.ts
+START 5:17:46 AM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_wayaleft.test.ts > which orders land on the left
+MEASURED lighter: places 19, on the left 9 [(-170.0, 40.0) (-220.0, 90.0) (-200.0, 10.0) (-140.0, 70.0) (-370.0, 130.0) (-260.0, 130.0) (-420.0, 30.0) (-180.0, 120.0) (-220.0, 100.0)]: lands at (-170.0, 40.0) mm
+MEASURED whiskey_bottle: places 10, on the left 3 [(-350.0, 160.0) (-210.0, 150.0) (-430.0, 60.0)]: BY THE FLOOR
+MEASURED glass: places 15, on the left 5 [(-180.0, 70.0) (-370.0, 140.0) (-230.0, 130.0) (-440.0, 60.0) (-300.0, 80.0)]: lands at (-180.0, 70.0) mm
+MEASURED beer: places 20, on the left 6 [(-180.0, 70.0) (-170.0, 0.0) (-370.0, 140.0) (-230.0, 140.0) (-420.0, 40.0) (-300.0, 90.0)]: lands at (-180.0, 70.0) mm
+MEASURED dice: places 20, on the left 7 [(-170.0, 50.0) (-170.0, -10.0) (-220.0, 100.0) (-400.0, 100.0) (-430.0, 20.0) (-310.0, 110.0) (-230.0, 100.0)]: lands at (-170.0, 62.0) mm
+MEASURED peanuts: places 6, on the left 2 [(-350.0, 160.0) (-200.0, 150.0)]: BY THE FLOOR
+MEASURED darts: places 12, on the left 3 [(-350.0, 150.0) (-200.0, 150.0) (-420.0, 50.0)]: BY THE FLOOR
+MEASURED ball: places 18, on the left 6 [(-180.0, 70.0) (-170.0, 0.0) (-390.0, 120.0) (-210.0, 120.0) (-300.0, 100.0) (-450.0, 50.0)]: lands at (-180.0, 70.0) mm
+MEASURED quarters: places 17, on the left 7 [(-180.0, 70.0) (-390.0, 120.0) (-260.0, 120.0) (-180.0, 80.0) (-460.0, 60.0) (-380.0, 30.0) (-170.0, 70.0)]: lands at (-180.0, 70.0) mm
+MEASURED camera: places 4, on the left 1 [(-310.0, 170.0)]: BY THE FLOOR
+MEASURED boombox: places 0, on the left 0: not asked
+MEASURED hairspray: places 18, on the left 6 [(-180.0, 70.0) (-170.0, 0.0) (-370.0, 140.0) (-240.0, 130.0) (-430.0, 40.0) (-310.0, 90.0)]: lands at (-180.0, 70.0) mm
+MEASURED flare: places 11, on the left 3 [(-320.0, 150.0) (-170.0, 150.0) (-360.0, 60.0)]: BY THE FLOOR
+MEASURED firecrackers: places 6, on the left 2 [(-330.0, 160.0) (-180.0, 140.0)]: BY THE FLOOR
+MEASURED bottle_rocket: places 8, on the left 2 [(-360.0, 150.0) (-200.0, 160.0)]: BY THE FLOOR
+MEASURED extinguisher: places 8, on the left 3 [(-320.0, 180.0) (-430.0, 80.0) (-180.0, 160.0)]: BY THE FLOOR
+MEASURED clippers: places 11, on the left 3 [(-320.0, 160.0) (-170.0, 150.0) (-420.0, 50.0)]: BY THE FLOOR
+MEASURED tonic: places 17, on the left 7 [(-170.0, 60.0) (-170.0, 0.0) (-350.0, 150.0) (-220.0, 140.0) (-420.0, 40.0) (-300.0, 80.0) (-170.0, 50.0)]: lands at (-170.0, 60.0) mm
+MEASURED landed on the left: 8
+
+ ✓ |unit| tests/zz_wayaleft.test.ts (1 test) 367ms
+   ✓ which orders land on the left  364ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  12:17:47
+   Duration  1.34s (transform 648ms, setup 0ms, import 794ms, tests 367ms, environment 0ms)
+
+END 5:17:48 AM

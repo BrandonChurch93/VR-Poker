@@ -1,0 +1,40 @@
+// A probe of the second builder, never committed: which orders of the menu land on the player's left with
+// every place on the player's right taken (the reach row of tests/table.serve.promises.test.ts, its own road).
+import { it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx } from "../src/core/world";
+import { BOUGHT, boughtIds, landingQ, layAt, makeThing, servePlacesOf, serveWayOf, system } from "../src/scenes/table";
+
+const clock = clockNumbers();
+const night = () => {
+  const world = emptyWorld(config, config.seed);
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+  system.init(world, ctx);
+  let tick = 0;
+  const step = (ticks = 1) => { for (let i = 0; i < ticks; i++, tick++) { world.tick = tick; system.step(world, stillInputs(tick, config), tick, ctx); world.shop.gone = []; } };
+  const slide = (uid: string, item: string) => { world.shop.serve = { uid, item, phase: "sliding", since: tick - 1 }; };
+  return { world, ctx, step, slide };
+};
+it("which orders land on the left", () => {
+  let landed = 0;
+  for (const item of Object.keys(BOUGHT)) {
+    const places = servePlacesOf(item);
+    const left = places.filter((p) => p.at[0] < 0);
+    if (left.length === 0) { console.log(`MEASURED ${item}: places ${places.length}, on the left 0: not asked`); continue; }
+    const n = night();
+    n.step(2);
+    places.forEach((place, k) => {
+      if (place.at[0] < 0) return;
+      const t = makeThing(n.world.things, "die", [0, 0, 0], { id: `in-the-way.${k}`, owner: "You" });
+      layAt(n.world.things, t, place.at[0], place.at[1], landingQ(0));
+    });
+    n.slide("bought.1", item);
+    n.step(1);
+    const ways = boughtIds("bought.1", BOUGHT[item].count).map((id) => serveWayOf(n.world.things.list, n.world.things.list.find((t) => t.id === id)!)!);
+    const byFloor = ways[0].byFloor;
+    if (!byFloor) landed++;
+    console.log(`MEASURED ${item}: places ${places.length}, on the left ${left.length} [${left.map((p) => `(${(p.at[0] * 1000).toFixed(1)}, ${(p.at[1] * 1000).toFixed(1)})`).join(" ")}]: ${byFloor ? "BY THE FLOOR" : `lands at (${(ways[0].rest[0] * 1000).toFixed(1)}, ${(ways[0].rest[2] * 1000).toFixed(1)}) mm`}`);
+  }
+  console.log(`MEASURED landed on the left: ${landed}`);
+});

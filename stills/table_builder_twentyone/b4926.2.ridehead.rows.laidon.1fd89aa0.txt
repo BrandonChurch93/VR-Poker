@@ -1,0 +1,44 @@
+HEAD 1fd89aa0e23ce3ed51fa6e3828f901837505a8a8 changes 1 (tests/table.rideover.test.ts as python3 /home/user/probes/ridehead.patch.py writes it, not committed)
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/table.rideover.test.ts -t "strokes"
+START 5:27:04 AM
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+stdout | tests/table.rideover.test.ts > what slides over the ranking card or the house card rides over it and lies where it would with no card (things.ts, B1396 3, B1461 3 to 5) > the same 48 strokes, each thing's heading read from the stroke's own steps (B4926 (2)): every thing that would end on a card's place lies at the nearer of the two clear places along that heading
+MEASURED the heading read from the stroke's own steps: of the 36 things that would end on a card's place 36 moved while the hand went and take that heading, 0 did not and keep the way they last moved; not at their place by bar (b): 4:
+seed 1987, 0.6 m/s, place 0: stack.You.14 34.56 mm from the first place 5 mm clear of the cards on along its heading (-0.3225, -0.9466); it lies at (-144.81, 126.86) mm, that place is (-144.60, 92.30) mm
+seed 2, 0.6 m/s, place 0: stack.You.14 34.56 mm from the first place 5 mm clear of the cards on along its heading (-0.3225, -0.9466); it lies at (-144.81, 126.86) mm, that place is (-144.60, 92.30) mm
+seed 5, 0.6 m/s, place 0: stack.You.14 34.56 mm from the first place 5 mm clear of the cards on along its heading (-0.3225, -0.9466); it lies at (-144.81, 126.86) mm, that place is (-144.60, 92.30) mm
+seed 9, 0.6 m/s, place 0: stack.You.14 34.56 mm from the first place 5 mm clear of the cards on along its heading (-0.3225, -0.9466); it lies at (-144.81, 126.86) mm, that place is (-144.60, 92.30) mm
+ ❯ |unit| tests/table.rideover.test.ts (10 tests | 2 failed | 8 skipped) 4618ms
+     × 48 strokes (seeds 1987, 2, 5, 9; 0.6, 1.2, 2.4 m/s; the player's two places of stacks, his roll, and one stack laid alone before the house card), each beside the same stroke with neither card 509ms
+     × the same 48 strokes, each thing's heading read from the stroke's own steps (B4926 (2)): every thing that would end on a card's place lies at the nearer of the two clear places along that heading 4107ms
+     ↓ a pushed stack crossing the house card rides no higher than the card and lies on the felt again after it (the hand's underside 2 mm over the felt)
+     ↓ a pushed stack crossing the house card rides no higher than the card and lies on the felt again after it (the hand on the felt, shoving the house card as well)
+     ↓ a die flicked so that it would end on the ranking card goes back toward its start: the nearer of the two clear places along its heading
+     ↓ the stack nearest the whiskey bottle driven at it (seeds 1987, 2, 5, 9; 0.6, 1.2, 2.4 m/s): at rest no flat thing lies inside a standing thing's outline unless it lies on it
+     ↓ night.first, seed 1987: on no tick of the night does a thing lie at rest on the ranking card or the house card, or under either
+     ↓ night.first, seed 2: on no tick of the night does a thing lie at rest on the ranking card or the house card, or under either
+     ↓ night.first, seed 5: on no tick of the night does a thing lie at rest on the ranking card or the house card, or under either
+     ↓ night.first, seed 9: on no tick of the night does a thing lie at rest on the ranking card or the house card, or under either
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |unit| tests/table.rideover.test.ts > what slides over the ranking card or the house card rides over it and lies where it would with no card (things.ts, B1396 3, B1461 3 to 5) > 48 strokes (seeds 1987, 2, 5, 9; 0.6, 1.2, 2.4 m/s; the player's two places of stacks, his roll, and one stack laid alone before the house card), each beside the same stroke with neither card
+AssertionError: seed 1987, 0.6 m/s, place 0: stack.You.14 from the first place 5 mm clear of the cards on along its heading, mm: expected 34.56298854639735 to be less than or equal to 0.05
+ ❯ tests/table.rideover.test.ts:327:210
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL  |unit| tests/table.rideover.test.ts > what slides over the ranking card or the house card rides over it and lies where it would with no card (things.ts, B1396 3, B1461 3 to 5) > the same 48 strokes, each thing's heading read from the stroke's own steps (B4926 (2)): every thing that would end on a card's place lies at the nearer of the two clear places along that heading
+AssertionError: things that would end on a card's place and do not lie at the nearer clear place along the stroke's heading: expected [ …(4) ] to deeply equal []
+- Expected
++ Received
+- []
++ [
++   "seed 1987, 0.6 m/s, place 0: stack.You.14 34.56 mm from the first place 5 mm clear of the cards on along its heading (-0.3225, -0.9466); it lies at (-144.81, 126.86) mm, that place is (-144.60, 92.30) mm",
++   "seed 2, 0.6 m/s, place 0: stack.You.14 34.56 mm from the first place 5 mm clear of the cards on along its heading (-0.3225, -0.9466); it lies at (-144.81, 126.86) mm, that place is (-144.60, 92.30) mm",
++   "seed 5, 0.6 m/s, place 0: stack.You.14 34.56 mm from the first place 5 mm clear of the cards on along its heading (-0.3225, -0.9466); it lies at (-144.81, 126.86) mm, that place is (-144.60, 92.30) mm",
++   "seed 9, 0.6 m/s, place 0: stack.You.14 34.56 mm from the first place 5 mm clear of the cards on along its heading (-0.3225, -0.9466); it lies at (-144.81, 126.86) mm, that place is (-144.60, 92.30) mm",
++ ]
+ ❯ tests/table.rideover.test.ts:357:152
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 8 skipped (10)
+   Start at  12:27:05
+   Duration  7.12s (transform 1.78s, setup 0ms, import 2.30s, tests 4.62s, environment 0ms)
+END 5:27:12 AM

@@ -1,0 +1,8 @@
+HEAD 4c5cad5583920920c384658c81ec1026e75c5ee2 changes 0
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.serve.promises.test.ts
+START 5:18:05 AM
+ ✓ |unit| tests/table.serve.promises.test.ts (140 tests) 1382ms
+ Test Files  1 passed (1)
+      Tests  140 passed (140)
+   Duration  4.31s (transform 1.73s, setup 0ms, import 2.73s, tests 1.38s, environment 0ms)
+END 5:18:10 AM

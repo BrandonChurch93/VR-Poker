@@ -1,0 +1,83 @@
+# The second builder's patch for the lead's B4926 (2): tests/table.rideover.test.ts reads each thing's heading
+# from the stroke's own steps in a second row; the row as it stood stays beside it, word for word.
+p = 'tests/table.rideover.test.ts'
+s = open(p).read()
+def rep(a, b, n=1):
+    global s
+    assert s.count(a) == n, (a, s.count(a))
+    s = s.replace(a, b)
+
+rep('''  const heading = new Map<string, Flat>();
+  let sinkMm = 0;''', '''  const heading = new Map<string, Flat>();
+  // THE HEADING BY THE STROKE'S OWN STEPS (the lead's B4926 (2), Dec 9, 2026): the way the twin with no card last
+  // moved on a tick of the stroke itself, the hand still going (`stroking`). `heading` above is the way it last
+  // moved on ANY tick, the 900 ticks of coming to rest after the stroke included: a stack that comes down onto
+  // other stacks and settles there by a millimetre or two takes that small step's way as its heading.
+  const headingStroke = new Map<string, Flat>();
+  let stroking = false;
+  let sinkMm = 0;''')
+rep('''      if (went > 1e-6) heading.set(o.id, [(n.p[0] - was[i]![0]!) / went, (n.p[2] - was[i]![1]!) / went]);
+''', '''      if (went > 1e-6) heading.set(o.id, [(n.p[0] - was[i]![0]!) / went, (n.p[2] - was[i]![1]!) / went]);
+      if (went > 1e-6 && stroking) headingStroke.set(o.id, [(n.p[0] - was[i]![0]!) / went, (n.p[2] - was[i]![1]!) / went]);
+''')
+rep('''    pushWith(A.things, was, now, null, clock.tickHz);
+    pushWith(B.things, was, now, null, clock.tickHz);
+    both();
+    was = now;
+  }
+  let ticks = 0;''', '''    pushWith(A.things, was, now, null, clock.tickHz);
+    pushWith(B.things, was, now, null, clock.tickHz);
+    stroking = true;
+    both();
+    stroking = false;
+    was = now;
+  }
+  let ticks = 0;''')
+rep('return { A, B, cards, cardsWas, polys, placeA, placeB, pairs, heading, sinkMm, raisedMm, over, ticks };\n};\n',
+    '''return { A, B, cards, cardsWas, polys, placeA, placeB, pairs, heading, headingStroke, sinkMm, raisedMm, over, ticks };
+};
+/** One stroke is made once: the two rows of the 48 strokes read the same two worlds at rest (nothing is written to them). */
+const made = new Map<string, ReturnType<typeof stroke>>();
+const strokeOnce = (seed: number, speed: number, at: number): ReturnType<typeof stroke> => {
+  const key = `${seed} ${speed} ${at}`;
+  let r = made.get(key);
+  if (!r) made.set(key, (r = stroke(seed, speed, at)));
+  return r;
+};
+''')
+old_title = '''  it(`${SEEDS.length * SPEEDS.length * 4} strokes (seeds ${SEEDS.join(", ")}; ${SPEEDS.join(", ")} m/s; the player's two places of stacks, his roll, and one stack laid alone before the house card), each beside the same stroke with neither card`, () => {
+    const rows: string[] = [];
+'''
+new_title = '''  // TWO ROWS OF THE SAME 48 STROKES (the lead's B4926 (2), Dec 9, 2026). The first is the row as it stood: each
+  // thing's heading is the way its twin with no card last moved on any tick. The second reads the heading from
+  // the stroke's own steps (`headingStroke`; a thing that did not move while the hand went keeps the first row's
+  // heading, and the row counts those), and says every thing of bar (b) that is not at its place, not the first.
+  const TITLE = `${SEEDS.length * SPEEDS.length * 4} strokes (seeds ${SEEDS.join(", ")}; ${SPEEDS.join(", ")} m/s; the player's two places of stacks, his roll, and one stack laid alone before the house card), each beside the same stroke with neither card`;
+  for (const by of ["last step", "stroke"] as const) it(by === "last step" ? TITLE : `the same ${SEEDS.length * SPEEDS.length * 4} strokes, each thing's heading read from the stroke's own steps (B4926 (2)): every thing that would end on a card's place lies at the nearer of the two clear places along that heading`, () => {
+    const rows: string[] = [];
+    const missed: string[] = [];
+    let byStroke = 0;
+    let byLast = 0;
+'''
+rep(old_title, new_title)
+rep('        const r = stroke(seed, speed, at);\n        expect(r.ticks, `${label}: both worlds at rest',
+    '        const r = strokeOnce(seed, speed, at);\n        expect(r.ticks, `${label}: both worlds at rest')
+rep('''          const head = r.heading.get(o.id) ?? [0, 0];
+''', '''          const ofStroke = by === "stroke" ? r.headingStroke.get(o.id) : undefined;
+          if (by === "stroke") { if (ofStroke) byStroke++; else byLast++; }
+          const head = ofStroke ?? r.heading.get(o.id) ?? [0, 0];
+''')
+a = '''          if (to) expect(Math.hypot(o.p[0] - to[0], o.p[2] - to[1]) * 1000, `${label}: ${o.id} from the first place ${HEAD_MM} mm clear of the cards ${to === on ? "on" : "back"} along its heading, mm`).toBeLessThanOrEqual(0.05);
+'''
+b = '''          if (to && by === "stroke") {
+            const offMm = Math.hypot(o.p[0] - to[0], o.p[2] - to[1]) * 1000;
+            if (!(offMm <= 0.05)) missed.push(`${label}: ${o.id} ${offMm.toFixed(2)} mm from the first place ${HEAD_MM} mm clear of the cards ${to === on ? "on" : "back"} along its heading (${head[0].toFixed(4)}, ${head[1].toFixed(4)}); it lies at (${(o.p[0] * 1000).toFixed(2)}, ${(o.p[2] * 1000).toFixed(2)}) mm, that place is (${(to[0] * 1000).toFixed(2)}, ${(to[1] * 1000).toFixed(2)}) mm`);
+          } else if (to) expect(Math.hypot(o.p[0] - to[0], o.p[2] - to[1]) * 1000, `${label}: ${o.id} from the first place ${HEAD_MM} mm clear of the cards ${to === on ? "on" : "back"} along its heading, mm`).toBeLessThanOrEqual(0.05);
+'''
+rep(a, b)
+a = '''    console.log(`MEASURED ${sum.strokes} strokes, each beside the same stroke with neither card:'''
+b = '''    if (by === "stroke") console.log(`MEASURED the heading read from the stroke's own steps: of the ${sum.wentOn} things that would end on a card's place ${byStroke} moved while the hand went and take that heading, ${byLast} did not and keep the way they last moved; not at their place by bar (b): ${missed.length}${missed.length ? `:\\n${missed.join("\\n")}` : ""}`);
+    if (by === "stroke") expect(missed, "things that would end on a card's place and do not lie at the nearer clear place along the stroke's heading").toEqual([]);
+    console.log(`MEASURED ${sum.strokes} strokes, each beside the same stroke with neither card:'''
+rep(a, b)
+open(p, 'w').write(s)
