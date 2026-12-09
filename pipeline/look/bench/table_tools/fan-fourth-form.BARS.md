@@ -70,6 +70,10 @@ in place of 9. The way stands on the ticks his body steps, as today.
 - tests/table.cards, tests/table.dealjoin, tests/table.twonights and tests/table.steady-alloc: any row that
   names a tick of the night turns if bar 5 does not hold; each printed by name. The table's.
 - The men's probe of cuts (zz_cuts) and tests/men.*: the men's builder's; told the numbers, not touched.
+- src/scenes/men/lookhold.ts line 66 reads `data.fanUp` of a man's cards (READ by me:
+  `rg -n "fanUp|FAN_WAY_TICKS" src`): the men's builder's. With twelve ticks of the way what it reads lasts
+  four ticks longer on each way. Not touched; he is told through the lead. src/scenes/table/index.ts line 158
+  and src/scenes/table/onmove.ts line 136 read it too: the table's.
 - tests/shop.nomoney.pins.json and the shop's pinned nights, tests/hands.playthrough: theirs; they turn only
   if bar 5 does not hold; not touched.
 - Touches: src/scenes/table/cards.ts (the way's share a tick, FAN_WAY_TICKS, fanWayPose) and
