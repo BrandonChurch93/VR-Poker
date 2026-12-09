@@ -1,0 +1,208 @@
+{
+ "what": "A trial on a pair that is already built (lead's B3757 (3)(b), B3779 (4)): the toothpick's form alone, on the same 60 points and the same triangles (five rings of twelve; the two end fans). The stick keeps its inner end's place, its middle line and its thickest width; the rings are set anew along that line:   ring 0 and ring 1 (the inner end and its chamfer) as they stand;   ring 2 at evenTo of the length, at the full width: the stick is even from the chamfer to there;   ring 3 at shoulderAt of the length, at shoulderShare of the full radius;   ring 4 at the outer end, at tipShare of the full radius: a blunt point, closed by its fan as before. lengthMm, where it is a number, is the stick's new length from the inner end's ring to the outer end's ring; the outer end goes out along the middle line and the inner end stays. Not given: the length stays. innerOnMm (lead's B3803 (3)), where it is over 0: ring 0 and ring 1 are carried on inward along the same middle line by that many mm, each at its own width, so the even part runs on under the upper teeth; lengthMm and the three rings of the outer part are still counted from where the inner end's ring stood, so the outer part and the thickness stand as without it. The normals are set anew from the form (square to the middle line, leaning by the slope of the ring's own side; the two end rings as they leaned). The node's rest place and extras.rideM are not touched: where the stick rides and how it is posed is the faces' owner's. Nothing else of the file is written: no point, shape, colour, triangle or picture of the head, no other node. The file's JSON is written as it was (compact); POSITION's min and max change, so its length may change by their digits: where it comes out shorter it is filled with spaces to the old length (the bytes stay), where longer the record says by how many bytes.",
+ "commit": "b1f1508b77a8e53a86837d96cbc25b3a2e4a4ba8",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "form": {
+  "lengthMm": 63,
+  "evenTo": 0.5,
+  "shoulderAt": 0.75,
+  "shoulderShare": 0.82,
+  "tipShare": 0.27,
+  "innerOnMm": 0
+ },
+ "tiers": {
+  "film": {
+   "gitBlobBeforeAndAfter": [
+    "c7ad6fb56ad7a72bbd654e74c56d9d18592bdc81",
+    "24604fb58f23190a714ad80ac888d024346a1c5e"
+   ],
+   "bytesBeforeAndAfter": [
+    9990576,
+    9990576
+   ],
+   "jsonBytesBeforeAndAfter": [
+    43244,
+    43244
+   ],
+   "jsonBytesWithoutTheSpacesAtItsEnd": [
+    43243,
+    43244
+   ],
+   "theSticksPoints": 60,
+   "ringsBefore": [
+    {
+     "alongMm": 0.0,
+     "widthMm": 3.6
+    },
+    {
+     "alongMm": 1.5,
+     "widthMm": 6.0
+    },
+    {
+     "alongMm": 53.6,
+     "widthMm": 6.0
+    },
+    {
+     "alongMm": 62.98,
+     "widthMm": 4.0
+    },
+    {
+     "alongMm": 67.0,
+     "widthMm": 1.5
+    }
+   ],
+   "ringsAfter": [
+    {
+     "alongMm": 0.0,
+     "widthMm": 3.6
+    },
+    {
+     "alongMm": 1.5,
+     "widthMm": 6.0
+    },
+    {
+     "alongMm": 31.5,
+     "widthMm": 6.0
+    },
+    {
+     "alongMm": 47.25,
+     "widthMm": 4.92
+    },
+    {
+     "alongMm": 63.0,
+     "widthMm": 1.62
+    }
+   ],
+   "lengthBeforeAndAfterMm": [
+    67.0,
+    63.0
+   ],
+   "theInnerEndCarriedOnMm": 0.0,
+   "fromEndToEndAfterMm": 63.0,
+   "greatestWidthBeforeAndAfterMm": [
+    6.0,
+    6.0
+   ],
+   "shareOfTheLengthAtTheFullWidthBeforeAndAfter": [
+    0.787,
+    0.505
+   ],
+   "widthAtQuarterHalfThreeQuartersNineTenthsOfTheLengthMm": {
+    "before": [
+     6.0,
+     6.0,
+     6.0,
+     4.57
+    ],
+    "after": [
+     6.0,
+     6.0,
+     4.92,
+     2.94
+    ]
+   },
+   "theInnerEndsRingMovedMm": 0.0,
+   "theOuterEndMovedOutMm": -4.0,
+   "restPlaceAndRides": "as they were (not written)",
+   "bytesOfTheBinaryPartThatDiffer": 619,
+   "bytesOfTheBinaryPartThatHoldTheSticksPointsAndNormals": 1440
+  },
+  "rough": {
+   "gitBlobBeforeAndAfter": [
+    "83483fad785a2a51de3b094bd46f2ae5352e6b7e",
+    "b0c1cda5cc0d75ae4b3dc88207f88ababb93005e"
+   ],
+   "bytesBeforeAndAfter": [
+    3540812,
+    3540812
+   ],
+   "jsonBytesBeforeAndAfter": [
+    39068,
+    39068
+   ],
+   "jsonBytesWithoutTheSpacesAtItsEnd": [
+    39064,
+    39065
+   ],
+   "theSticksPoints": 60,
+   "ringsBefore": [
+    {
+     "alongMm": 0.0,
+     "widthMm": 3.6
+    },
+    {
+     "alongMm": 1.5,
+     "widthMm": 6.0
+    },
+    {
+     "alongMm": 53.6,
+     "widthMm": 6.0
+    },
+    {
+     "alongMm": 62.98,
+     "widthMm": 4.0
+    },
+    {
+     "alongMm": 67.0,
+     "widthMm": 1.5
+    }
+   ],
+   "ringsAfter": [
+    {
+     "alongMm": 0.0,
+     "widthMm": 3.6
+    },
+    {
+     "alongMm": 1.5,
+     "widthMm": 6.0
+    },
+    {
+     "alongMm": 31.5,
+     "widthMm": 6.0
+    },
+    {
+     "alongMm": 47.25,
+     "widthMm": 4.92
+    },
+    {
+     "alongMm": 63.0,
+     "widthMm": 1.62
+    }
+   ],
+   "lengthBeforeAndAfterMm": [
+    67.0,
+    63.0
+   ],
+   "theInnerEndCarriedOnMm": 0.0,
+   "fromEndToEndAfterMm": 63.0,
+   "greatestWidthBeforeAndAfterMm": [
+    6.0,
+    6.0
+   ],
+   "shareOfTheLengthAtTheFullWidthBeforeAndAfter": [
+    0.787,
+    0.505
+   ],
+   "widthAtQuarterHalfThreeQuartersNineTenthsOfTheLengthMm": {
+    "before": [
+     6.0,
+     6.0,
+     6.0,
+     4.57
+    ],
+    "after": [
+     6.0,
+     6.0,
+     4.92,
+     2.94
+    ]
+   },
+   "theInnerEndsRingMovedMm": 0.0,
+   "theOuterEndMovedOutMm": -4.0,
+   "restPlaceAndRides": "as they were (not written)",
+   "bytesOfTheBinaryPartThatDiffer": 619,
+   "bytesOfTheBinaryPartThatHoldTheSticksPointsAndNormals": 1440
+  }
+ }
+}
