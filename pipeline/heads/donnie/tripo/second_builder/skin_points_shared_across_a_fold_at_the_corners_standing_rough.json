@@ -1,0 +1,85 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/points_shared_across_a_fold.py",
+ "toolSha256": "b7286b7bfe35a5d9d5814f7aedec5e1500a3f95c6b55f1e978397fbf44bf5d3a",
+ "how": "The skin: the first fit.linings.trianglesThatOwnTexels triangles of the head draw (--json must name the file's sha256). A\npoint's SPREAD: the greatest angle in deg between the flat normals of two of the skin triangles that hold that row (a point at\nthe same place with another row is another point). SAID for all the skin and for the points within --within mm of each --at at\nrest: the points; those with a spread over 30, 60, 90 and 120 deg; of those over 60, how many carry a rest normal over 30 deg\nfrom the flat of one of their triangles (0-long normals not counted), and how many of the triangles round them are narrower\nthan 1 mm (twice the area over the longest edge). THE COUNTS OF THE FILE: the points of every draw in all, beside which a\nreader may set a bar. WITH --trace: of the line px that --fold (corner_fold_at_the_hold.py's reading of --trace, a trace of a\nstill of --traced) names, how many are drawn from a skin triangle (found in --glb by its three points' places in --traced, to\n0.001 mm) that holds a point with a spread over 60 deg, and the same over all the box's skin px. numpy, glbio.py (one folder up).",
+ "says": "the standing raw rough and the pale line's px at the carried hold (k60, gl, 26.3) on the standing fitted rough",
+ "head": {
+  "file": "donnie-head.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd"
+ },
+ "skinTriangles": 7241,
+ "allTheSkin": {
+  "skinPoints": 4346,
+  "spreadOver30": 1273,
+  "spreadOver60": 429,
+  "spreadOver90": 222,
+  "spreadOver120": 109,
+  "ofThoseOver60WithARestNormalOver30FromOneOfTheirFlats": 429,
+  "trianglesRoundThoseOver60": 2389,
+  "ofThemNarrowerThan1Mm": 693
+ },
+ "places": {
+  "right": {
+   "atMm": [
+    38.0,
+    -90.6,
+    16.2
+   ],
+   "withinMm": 10.0,
+   "skinPoints": 78,
+   "spreadOver30": 20,
+   "spreadOver60": 6,
+   "spreadOver90": 1,
+   "spreadOver120": 0,
+   "ofThoseOver60WithARestNormalOver30FromOneOfTheirFlats": 6,
+   "trianglesRoundThoseOver60": 36,
+   "ofThemNarrowerThan1Mm": 16
+  },
+  "left": {
+   "atMm": [
+    -38.0,
+    -90.6,
+    16.2
+   ],
+   "withinMm": 10.0,
+   "skinPoints": 78,
+   "spreadOver30": 21,
+   "spreadOver60": 9,
+   "spreadOver90": 6,
+   "spreadOver120": 1,
+   "ofThoseOver60WithARestNormalOver30FromOneOfTheirFlats": 9,
+   "trianglesRoundThoseOver60": 57,
+   "ofThemNarrowerThan1Mm": 36
+  }
+ },
+ "pointsOfTheFile": {
+  "byDraw": {
+   "eyeball_L": 110,
+   "eyeball_R": 110,
+   "head": 6677,
+   "mouth": 868
+  },
+  "inAll": 7765
+ },
+ "trace": {
+  "trace": "k60.tr.rough.right.json",
+  "still": {
+   "file": "k60F.rough.hold.png",
+   "sha256": "b5e7bf293c52eb0d393c25ce2a4ad94325dd4acaa600a17365af7b874381144e"
+  },
+  "traced": {
+   "file": "w7.n.rough.glb",
+   "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+   "tier": "rough"
+  },
+  "linePx": 15,
+  "linePxOnATriangleHoldingSuchAPoint": 12,
+  "linePxWhoseTriangleIsNotInTheFilesSkin": 1,
+  "skinPxOfTheBox": 1183,
+  "skinPxOnATriangleHoldingSuchAPoint": 505
+ },
+ "checkout": {
+  "commit": "341d4280fb5935a1efc7bbc08c28230df488152d",
+  "filesThatDifferFromTheCommit": 0
+ }
+}
