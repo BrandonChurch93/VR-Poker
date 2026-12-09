@@ -672,8 +672,8 @@
      "still": "wb26.film.png",
      "sha256": "ce6b7cc175cd51ce6e534a37e45d97b3957203ad7a808ffcbddd6ab3d509c149"
     },
-    "headSha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
-    "markedCopySha256": "d25fe50f14cb797532434f41a34e00bd034543c0f03c95815b872670dcfb9bd2",
+    "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+    "markedCopySha256": "eb524cafcd7368b0c73d0d306b6f69de7f23385096cd7380dd845a1c91d1c901",
     "checkout": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
     "camera": {
      "placeM": [
@@ -740,7 +740,7 @@
      }
     ]
    },
-   "headSha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
+   "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
    "rest_26.3_gl": {
     "tool": "pipeline/heads/donnie/tripo/dark_part_of_each_eye.py",
     "named": {
@@ -751,8 +751,8 @@
      "still": "wb26gl.film.png",
      "sha256": "d59460c5753b3be8550bd5c19cb949c91dbc11e477fef606709e8ddb8097c51c"
     },
-    "headSha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
-    "markedCopySha256": "d25fe50f14cb797532434f41a34e00bd034543c0f03c95815b872670dcfb9bd2",
+    "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+    "markedCopySha256": "eb524cafcd7368b0c73d0d306b6f69de7f23385096cd7380dd845a1c91d1c901",
     "checkout": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
     "camera": {
      "placeM": [
@@ -829,8 +829,8 @@
      "still": "wb17.film.png",
      "sha256": "f44dc7074e7b84386b3dafc865a85b3c55766380c424d7d7602366b9bc96f763"
     },
-    "headSha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
-    "markedCopySha256": "d25fe50f14cb797532434f41a34e00bd034543c0f03c95815b872670dcfb9bd2",
+    "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+    "markedCopySha256": "eb524cafcd7368b0c73d0d306b6f69de7f23385096cd7380dd845a1c91d1c901",
     "checkout": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
     "camera": {
      "placeM": [
@@ -926,8 +926,8 @@
      "still": "wb13gl.film.png",
      "sha256": "dd090ab949213d0f9a6852b5bba368bb996987cc0d8a86881c5e0017f98e177d"
     },
-    "headSha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
-    "markedCopySha256": "d25fe50f14cb797532434f41a34e00bd034543c0f03c95815b872670dcfb9bd2",
+    "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+    "markedCopySha256": "eb524cafcd7368b0c73d0d306b6f69de7f23385096cd7380dd845a1c91d1c901",
     "checkout": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
     "camera": {
      "placeM": [
@@ -1026,14 +1026,14 @@
     "tool": "pipeline/heads/donnie/tripo/dark_part_of_each_eye.py",
     "named": {
      "still": "n26.film.laugh.png",
-     "sha256": "1002c1d37cb7b77578244a471e53d6fc02cd5ef63653160b1c51e3d8317c1428"
+     "sha256": "ddf106d93fa1d7f0f1f3c00f497bdd6c2b8d56b527f3eac3e1d7da13ceb0ee15"
     },
     "marked": {
      "still": "wb26.film.laugh.png",
-     "sha256": "cf8620e0dd0b307b64dc0941de30221e5cccb74e93e8453bca3be76a8068afba"
+     "sha256": "ad4b092384f37a1a46f02d3da8bc7d7356decff019a0ed331c1d9f10c56aabe7"
     },
-    "headSha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
-    "markedCopySha256": "d25fe50f14cb797532434f41a34e00bd034543c0f03c95815b872670dcfb9bd2",
+    "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+    "markedCopySha256": "eb524cafcd7368b0c73d0d306b6f69de7f23385096cd7380dd845a1c91d1c901",
     "checkout": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
     "camera": {
      "placeM": [
@@ -1142,14 +1142,14 @@
     "tool": "pipeline/heads/donnie/tripo/dark_part_of_each_eye.py",
     "named": {
      "still": "n13.film.laugh.png",
-     "sha256": "ebf41f096aa8dfff2ad39c46296da2b0a3d7c302bf8594966af903b0388464ce"
+     "sha256": "7badd27c347137a2b2e515700c2694b6f760e87078d277b9aaa4c2df91450f63"
     },
     "marked": {
      "still": "wb13.film.laugh.png",
-     "sha256": "2de9f86d7664f6b6ef344cdf392e4c5bfc86f1cf5a7b40e6a4141dfb28f7c9a5"
+     "sha256": "de60fabd1d089ddf18f5acf7216ffc198e5a2f379887b970503b95bfc5e77deb"
     },
-    "headSha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
-    "markedCopySha256": "d25fe50f14cb797532434f41a34e00bd034543c0f03c95815b872670dcfb9bd2",
+    "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+    "markedCopySha256": "eb524cafcd7368b0c73d0d306b6f69de7f23385096cd7380dd845a1c91d1c901",
     "checkout": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
     "camera": {
      "placeM": [
@@ -1310,8 +1310,8 @@
      "still": "wbclose.film.png",
      "sha256": "e422d6c7c7904075178d57be7613c665fd611a729c158f95ce2821df54e599d8"
     },
-    "headSha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
-    "markedCopySha256": "d25fe50f14cb797532434f41a34e00bd034543c0f03c95815b872670dcfb9bd2",
+    "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+    "markedCopySha256": "eb524cafcd7368b0c73d0d306b6f69de7f23385096cd7380dd845a1c91d1c901",
     "checkout": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
     "camera": {
      "placeM": [
