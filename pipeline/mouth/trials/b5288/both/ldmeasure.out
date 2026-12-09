@@ -1,0 +1,57 @@
+THE FILES. carried: 24524 rows; made on his trial: 24524 rows; bytes 8458108 / 8458108
+   rest places differ by at most 0.000000 mm; triangles the same True; parts the same True; normals differ by at most 0.000000; uv by at most 0.000000
+   shapes' names the same True (68); the greatest difference of any shape's step 0.000000 mm
+   rows whose stored colour differs: 330, by part: part 0: 330; new over old, middle 0.20
+      stored (13, 4, 4) -> (3, 1, 1) on 117 rows
+      stored (157, 52, 44) -> (31, 10, 9) on 86 rows
+      stored (255, 255, 255) -> (51, 51, 51) on 127 rows
+THE STILLS. the whole still: 1730 px differ at all, 1601 by more than one level, greatest 122; outside the close cell 0 by more than one level
+   ALL the cell: BEFORE 461 px, AFTER 325 px; of the before's px still by the rule 188, gone 273; new px by the rule 137; on the before's px: R middle 201 -> 171, R over G middle 2.35 -> 2.81, colour middle (201, 89, 66) -> (171, 60, 44); the after's px lie cell x 60..524, y 48..277, on skin 320
+   the left corner (cell x under 320): BEFORE 363 px, AFTER 215 px; of the before's px still by the rule 184, gone 179; new px by the rule 31; on the before's px: R middle 200 -> 182, R over G middle 2.39 -> 2.74, colour middle (200, 87, 65) -> (182, 64, 48); the after's px lie cell x 60..319, y 48..276, on skin 215
+   the right corner (cell x 440 and over): BEFORE 5 px, AFTER 74 px; of the before's px still by the rule 0, gone 5; new px by the rule 74; on the before's px: R middle 187 -> 159, R over G middle 2.03 -> 2.12, colour middle (187, 92, 68) -> (159, 75, 54); the after's px lie cell x 492..524, y 160..208, on skin 69
+   the line under the middle lower teeth (cell x 336..399, y 268..278): BEFORE 93 px, AFTER 22 px; of the before's px still by the rule 4, gone 89; new px by the rule 18; on the before's px: R middle 202 -> 105, R over G middle 2.24 -> 3.41, colour middle (202, 92, 70) -> (105, 32, 22); the after's px lie cell x 337..376, y 274..276, on skin 22
+   elsewhere: BEFORE 0 px, AFTER 14 px; of the before's px still by the rule 0, gone 0; new px by the rule 14; the after's px lie cell x 320..416, y 271..277, on skin 14
+   the readers' left place alone (cell x 180..235, y 172..228): BEFORE 362 px, AFTER 192 px; of the before's px still by the rule 183, gone 179; new px by the rule 9; on the before's px: R middle 200 -> 182, R over G middle 2.39 -> 2.75, colour middle (200, 87, 65) -> (181, 64, 47); the after's px lie cell x 181..234, y 176..226, on skin 192
+   the readers' right place alone (cell x 500..525, y 162..192): BEFORE 5 px, AFTER 28 px; of the before's px still by the rule 0, gone 5; new px by the rule 28; on the before's px: R middle 187 -> 159, R over G middle 2.03 -> 2.12, colour middle (187, 92, 68) -> (159, 75, 54); the after's px lie cell x 504..521, y 162..192, on skin 28
+   why a before's px left the rule: R at 180 or under 273, R over G at 1.9 or under 0 (a px may be in both)
+   px of the cell that move by more than one level, by part: nothing of the head 0 of 122809, skin 1395 of 183551, upper teeth 0 of 6627, lower teeth 90 of 1409, tongue 15 of 2642, gums 0 of 2, lining 101 of 6960; greatest 122
+picture (1370, 1270)
+
+== THE RUN (measure.sh: one refit, one carry, one close draw; all in /dev/shm) ==
+tool blob 0ed946dbd1f8321f93657c066aa29e439105365f; input film blob 30fa00474149e74cdbb9292a4fc8c3285e49c6c3
+4:51:19 PM before the refit (VT90R's recipe over the trial film file): root 411 MB, /dev/shm 3009 MB, load 0.12, memory 5826 MB
+film sha256 e411bcaf3e6b835f134983f35a5fc520575c645c29beb4772565c9c75cf6fe1f blob ddc9703a 8458088 B
+refit: 213 s; {"man": "vince", "tier": "film", "in": "vince-head.film.glb", "inSha256": "93cdad1a7406926ad5015deed70e05218a21bd534bab17ec21f2588e0c0f543f", "inFromCommit": "acab055b132dee60329b3aedd7c1beab36762280" 
+{"rows": 24524, "pieceRows": 2369, "pieceRowsChanged": {"POSITION": 36, "NORMAL": 6, "shapes": {"eyeSquintLeft": 5, "eyeSquintRight": 5, "jawForward": 110, "jawLeft": 116, "jawRight": 117, "jawOpen": 1420, "mouthClose": 110, "mouthFunnel": 114, "mouthPucker": 116, "mouthLeft": 120, "mouthRight": 118
+carried: sha256 4502e018a1803503c3b9949b8a34dca425b02e64e9a87bb13cd2eca77c5c291a 8458108 B
+4:54:53 PM before the close draw: root 411 MB, /dev/shm 2993 MB, load 0.98, memory 5815 MB
+ldm before: root 411 MB, /dev/shm 2993 MB, load 0.98, mem 5815 MB, 4:54:53 PM; head 4502e018a180; words: 
+guard ok load 0.98 mem 5814 23:54:53
+ldm: 64 s; /dev/shm/mi/probe/ldm/vince_film_cam_laugh.png 
+140 log.txt;1003137 vince_film_cam_laugh.png;
+4:55:57 PM after: root 411 MB, /dev/shm 2992 MB
+
+== measure.sh ==
+#!/bin/bash
+# measure.sh: B5490 (2): ONE refit of VT90R's recipe over Vince's head's builder's line dark trial film file, ONE scratch carry of the carried file's piece onto it, ONE close draw. All in /dev/shm; root is not written to.
+set -u; R=/home/user/workspace/VR-Poker; O=/dev/shm/mi/ld; export PYTHONDONTWRITEBYTECODE=1 TMPDIR=/dev/shm/mi/tmp; V=/dev/shm/vtool2; B=$R/pipeline/mouth/trials
+chk() { r=$(df -m / | awk 'NR==2{print $4}'); s=$(df -m /dev/shm | awk 'NR==2{print $4}'); l=$(cut -d' ' -f1 /proc/loadavg); m=$(free -m | awk 'NR==2{print $7}')
+  echo "$(TZ=America/Boise date '+%-I:%M:%S %p') before $1: root $r MB, /dev/shm $s MB, load $l, memory $m MB"
+  [ "$r" -ge 300 ] && [ "$s" -ge 900 ] && [ "$m" -ge 1500 ] && awk "BEGIN{exit !($l <= 4)}" || { echo "STOPPED before $1"; exit 7; }; }
+echo "tool blob $(git -C $R hash-object $V/pipeline/mouth/fit_mouth.py); input film blob $(git -C $R hash-object $O/vince-head.film.glb)"
+chk "the refit (VT90R's recipe over the trial film file)"; t0=$(date +%s); VTOOL=$V bash $B/b4213/fitvin5.sh $O/fitR $B/vince.VT90R.json $O acab055b132dee60329b3aedd7c1beab36762280 film; echo "refit: $(( $(date +%s) - t0 )) s; $(tail -2 $O/fitR/fit.film.log | cut -c1-200 | tr '\n' ' ')"
+[ -s $O/fitR/vince-head.film.glb ] || { echo "NO REFIT FILE"; exit 8; }
+python3 $R/pipeline/mouth/carry_piece.py $O/fitR/vince-head.film.glb /dev/shm/mi/v79/VT90Rp/vince-head.film.glb $O/ldcarried.film.glb $O/ld.carry.json | cut -c1-300
+[ -s $O/ldcarried.film.glb ] && echo "carried: sha256 $(sha256sum $O/ldcarried.film.glb | cut -c1-64) $(stat -c %s $O/ldcarried.film.glb) B" || { echo "NO CARRIED FILE: the carry stopped"; exit 9; }
+chk "the close draw"; /dev/shm/mi/probe/draw.sh ldm $O/ldcarried.film.glb
+echo "$(TZ=America/Boise date '+%-I:%M:%S %p') after: root $(df -m / | awk 'NR==2{print $4}') MB, /dev/shm $(df -m /dev/shm | awk 'NR==2{print $4}') MB"
+
+== draw.sh ==
+#!/bin/bash
+# draw.sh <label> <glb> [extra words for proofb29.mjs]: ONE close draw of the laugh's peak on film (drawlit94c.sh's laugh line, 13.3 degrees), on the scratch tree /dev/shm/c79 with the probe's patch laid.
+l=$1; g=$2; shift 2; O=/dev/shm/mi/probe/$l; mkdir -p $O; export TMPDIR=/dev/shm/mi/tmp; mkdir -p $TMPDIR
+R=$(df -m / | awk 'NR==2{print $4}'); S=$(df -m /dev/shm | awk 'NR==2{print $4}'); echo "$l before: root $R MB, /dev/shm $S MB, load $(cut -d' ' -f1 /proc/loadavg), mem $(free -m | awk 'NR==2{print $7}') MB, $(TZ=America/Boise date '+%-I:%M:%S %p'); head $(sha256sum $g | cut -c1-12); words: $*"
+if [ "$S" -lt 900 ] || [ "$R" -lt 300 ]; then echo "under 900 MB in /dev/shm or under 300 MB on root: no draw"; exit 1; fi
+t0=$(date +%s)
+bash -c "/tmp/mi/guard.sh && cd /dev/shm/c79 && node pipeline/mouth/proofb29.mjs --man Vince --tiers film --views cam --cam 0,1.25,0.898,-0.859,1.23,0,13.3 --w 1280 --h 720 --preset hand.before-draw --out $O --faces laugh --line C6.21 --head $g $* > $O/log.txt 2>&1 || echo FAILED draw $l"
+echo "$l: $(( $(date +%s) - t0 )) s; $(grep -v WARN $O/log.txt | grep . | tail -2 | cut -c1-160 | tr '\n' ' ')"; ls -l $O | awk 'NR>1{print $5,$9}' | tr '\n' ';'; echo
