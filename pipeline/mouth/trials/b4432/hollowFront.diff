@@ -1,0 +1,20 @@
+--- /tmp/fitS1/pipeline/mouth/fit_mouth_first.py	2026-12-09 00:11:50.448347812 +0000
++++ /tmp/fitS2/pipeline/mouth/fit_mouth_first.py	2026-12-09 02:57:32.792347812 +0000
+@@ -1185,6 +1185,17 @@
+         hs_g = float(hs["bottom"]) + (float(hs["top"]) - float(hs["bottom"])) * hs_t
+         pc[own5] *= hs_g[own5][:, None]
+         report["hollowShade"] = {"top": float(hs["top"]), "bottom": float(hs["bottom"]), "fromMm": round(float(y0) * 1000, 1), "toMm": round(float(y1) * 1000, 1), "points": int(own5.sum())}
++    # hollowFront {"front": g, "fromMm": a, "toMm": b} (the lead's B4432, a trial by print: "the lining's colour lifted toward the front"; off unless a fit
++    # names it): the hollow's own colours (not the lip loop's copies) times a number that runs from 1 at the depth `fromMm` (rest, the head's frame, z toward
++    # the front) and behind it to `front` at `toMm` and before it, eased between. Laid after hollowShade, so the run from the hollow's top to its floor is
++    # kept. MEASURED on Sal's pair of bd865c5d1 at the laugh (lining_colour.py --depth): 0.8 of the lining in sight stands at z -61 to -41 mm, the back wall.
++    if "hollowFront" in fit:
++        hfr = fit["hollowFront"]; hfr = hfr.get(a.tier, hfr) if isinstance(hfr.get(a.tier), dict) else hfr
++        own5 = np.concatenate([pp == 5, np.zeros(L, bool)]); zall = newP[n_old:n_old + n_new + L, 2].astype(float)
++        hf_t = np.clip((zall - float(hfr["fromMm"]) / 1000) / max((float(hfr["toMm"]) - float(hfr["fromMm"])) / 1000, 1e-9), 0, 1); hf_t = hf_t * hf_t * (3 - 2 * hf_t)
++        hf_g = 1.0 + (float(hfr["front"]) - 1.0) * hf_t
++        pc[own5] *= hf_g[own5][:, None]
++        report["hollowFront"] = {"front": float(hfr["front"]), "fromMm": float(hfr["fromMm"]), "toMm": float(hfr["toMm"]), "points": int(own5.sum()), "pointsLifted": int((hf_g[own5] > 1.0 + 1e-9).sum()), "pointsAtTheFull": int((hf_t[own5] >= 1).sum())}
+     # hollowSides {"fromMm": a, "toMm": b, "cap": [r, g, b]} (B3080 (3), B3104, lead, Dec 7, 2026: "the three-cornered dark red piece at Vince's
+     # picture-left corner at the laugh is painted as part 5, the hollow ... no px of part 5 with red over 50 in the two corner boxes at the laugh's
+     # still"; off unless a fit names it): toward the two corners of the mouth the hollow's own colours (not the lip loop's copies) are brought down

@@ -1,0 +1,10 @@
+hfFilm: sal_film_seat6_F1.03_f124.png, 1080 x 1080 px
+   (2) by the px rule: opening 31001 px, W 404 px, 0.190 of W squared; under Lum 40: 21945 px, 0.708 of the opening, 0.964 with the 8242 tooth px left out; the rest (not dark, not tooth) 814 px, median R, G, B [94, 67, 41]
+c9Film: sal_film_seat6_F1.03_f124.png, 1080 x 1080 px
+   (2) by the px rule: opening 31059 px, W 405 px, 0.189 of W squared; under Lum 40: 22017 px, 0.709 of the opening, 0.967 with the 8281 tooth px left out; the rest (not dark, not tooth) 761 px, median R, G, B [95, 67, 42]
+hfRough: sal_rough_seat6_F1.03_f124.png, 1080 x 1080 px
+   (2) by the px rule: opening 27688 px, W 398 px, 0.175 of W squared; under Lum 40: 17387 px, 0.628 of the opening, 0.942 with the 9232 tooth px left out; the rest (not dark, not tooth) 1069 px, median R, G, B [99, 64, 42]
+c9Rough: sal_rough_seat6_F1.03_f124.png, 1080 x 1080 px
+   (2) by the px rule: opening 27703 px, W 398 px, 0.175 of W squared; under Lum 40: 17402 px, 0.628 of the opening, 0.943 with the 9246 tooth px left out; the rest (not dark, not tooth) 1055 px, median R, G, B [99, 63, 42]
+copyF1: a cut 1630,470,1900,600 of F1.png, 270 x 130 px
+   (2) by the px rule: opening 20990 px, W 266 px, 0.297 of W squared; under Lum 40: 1955 px, 0.093 of the opening, 0.329 with the 15040 tooth px left out; the rest (not dark, not tooth) 3995 px, median R, G, B [125, 81, 69]

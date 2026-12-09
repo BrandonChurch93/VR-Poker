@@ -1,0 +1,14 @@
+hfFilm: sal_film_seat6_F1.03_f124.png, 1080 x 1080 px
+   (1) by parts: opening 23979 px, W 385 px, 0.162 of W squared, box x 474-858, y 528-650; under Lum 40: 14783 px, 0.616 of the opening, 0.924 with the 8014 teeth px left out; the lining 15164 px, Lum median 4.7, under Lum 40 14550 (0.960 of it), under Lum 10 10569
+   (2) by the px rule: opening 22114 px, W 404 px, 0.135 of W squared; under Lum 40: 21945 px, 0.992 of the opening, 0.992 with the 0 tooth px left out; the rest (not dark, not tooth) 169 px, median R, G, B [130, 69, 12]
+c9Film: sal_film_seat6_F1.03_f124.png, 1080 x 1080 px
+   (1) by parts: opening 23979 px, W 385 px, 0.162 of W squared, box x 474-858, y 528-650; under Lum 40: 14855 px, 0.620 of the opening, 0.929 with the 8014 teeth px left out; the lining 15164 px, Lum median 2.6, under Lum 40 14622 (0.964 of it), under Lum 10 13016
+   (2) by the px rule: opening 22186 px, W 405 px, 0.135 of W squared; under Lum 40: 22017 px, 0.992 of the opening, 0.992 with the 0 tooth px left out; the rest (not dark, not tooth) 169 px, median R, G, B [130, 69, 12]
+hfRough: sal_rough_seat6_F1.03_f124.png, 1080 x 1080 px
+   (1) by parts: opening 22631 px, W 333 px, 0.204 of W squared, box x 479-811, y 522-636; under Lum 40: 12594 px, 0.556 of the opening, 0.962 with the 9544 teeth px left out; the lining 12794 px, Lum median 2.9, under Lum 40 12542 (0.980 of it), under Lum 10 10473
+   (2) by the px rule: opening 18278 px, W 398 px, 0.115 of W squared; under Lum 40: 17273 px, 0.945 of the opening, 0.991 with the 841 tooth px left out; the rest (not dark, not tooth) 164 px, median R, G, B [128, 87, 63]
+c9Rough: sal_rough_seat6_F1.03_f124.png, 1080 x 1080 px
+   (1) by parts: opening 22631 px, W 333 px, 0.204 of W squared, box x 479-811, y 522-636; under Lum 40: 12608 px, 0.557 of the opening, 0.963 with the 9544 teeth px left out; the lining 12794 px, Lum median 2.2, under Lum 40 12556 (0.981 of it), under Lum 10 12021
+   (2) by the px rule: opening 18292 px, W 398 px, 0.115 of W squared; under Lum 40: 17288 px, 0.945 of the opening, 0.991 with the 843 tooth px left out; the rest (not dark, not tooth) 161 px, median R, G, B [125, 86, 62]
+copyF1: a cut 1630,470,1900,600 of F1.png, 270 x 130 px
+   (2) by the px rule: opening 6322 px, W 201 px, 0.156 of W squared; under Lum 40: 4186 px, 0.662 of the opening, 0.885 with the 1590 tooth px left out; the rest (not dark, not tooth) 546 px, median R, G, B [81, 44, 23]

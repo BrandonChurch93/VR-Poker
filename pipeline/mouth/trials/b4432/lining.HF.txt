@@ -1,0 +1,30 @@
+HFfilm: sal-head.film.glb, sha256 0cf9fe4ea130; 26221 points; shapes the file lacks: none; material clay_head: colour factor [1.0, 1.0, 1.0], metal factor 1.0, roughness factor 1.0
+   in sight in the pose, the eye 0.0 deg to the side and 3.7 deg over the level, 0.25 mm a px: the opening 23305 px, 357 wide, 104 tall; the picture's left is the man's right
+      the lining, all in sight            16137 px; with no light: Lum median  43.8, 10th part  22.0, 90th part  62.9; px under Lum 10: 0, under 15: 587, under 40: 6612
+      the lining, outer fifth at the picture's left   1893 px; with no light: Lum median  43.5, 10th part  24.2, 90th part  65.9; px under Lum 10: 0, under 15: 0, under 40: 737
+      the lining, outer fifth at the picture's right   4244 px; with no light: Lum median  40.4, 10th part  13.0, 90th part  67.2; px under Lum 10: 0, under 15: 587, under 40: 2086
+      the lining, top third                 505 px; with no light: Lum median  12.8, 10th part  12.5, 90th part  13.1; px under Lum 10: 0, under 15: 505, under 40: 505
+      the lining, middle third             8811 px; with no light: Lum median  34.9, 10th part  21.0, 90th part  46.8; px under Lum 10: 0, under 15: 82, under 40: 6046
+      the lining, bottom third             6821 px; with no light: Lum median  56.2, 10th part  45.5, 90th part  67.0; px under Lum 10: 0, under 15: 0, under 40: 61
+   the lining in sight by its points' depth at rest: z from -60.7 to 30.7 mm (5th part -57.7, middle -50.2, 95th part -35.2); the hollow's own points run z -61.1 to 54.3; the upper row's front stands at z 41.8
+         depth z -60.7 to -55.1 mm         3228 px; with no light: Lum median  38.9, 10th part  27.4, 90th part  45.8; px under Lum 10: 0, under 15: 0, under 40: 1801
+         depth z -55.1 to -51.9 mm         3227 px; with no light: Lum median  48.4, 10th part  22.4, 90th part  55.2; px under Lum 10: 0, under 15: 0, under 40: 949
+         depth z -51.9 to -48.6 mm         3227 px; with no light: Lum median  50.5, 10th part  23.0, 90th part  62.7; px under Lum 10: 0, under 15: 0, under 40: 1107
+         depth z -48.6 to -41.5 mm         3227 px; with no light: Lum median  45.9, 10th part  21.9, 90th part  66.9; px under Lum 10: 0, under 15: 17, under 40: 1355
+         depth z -41.5 to 30.7 mm          3228 px; with no light: Lum median  43.0, 10th part  12.9, 90th part  69.2; px under Lum 10: 0, under 15: 570, under 40: 1400
+   share of the opening under Lum 40 with no light: 0.290 of the opening's 23305 px (the lining's px under 40: 6612; other parts' px under 40: 150)
+HFrough: sal-head.rough.glb, sha256 a46d0d9a4e00; 6525 points; shapes the file lacks: none; material clay_head.002: colour factor [1.0, 1.0, 1.0], metal factor 1.0, roughness factor 1.0
+   in sight in the pose, the eye 0.0 deg to the side and 3.7 deg over the level, 0.25 mm a px: the opening 23057 px, 395 wide, 101 tall; the picture's left is the man's right
+      the lining, all in sight            15793 px; with no light: Lum median  43.7, 10th part  25.0, 90th part  66.4; px under Lum 10: 0, under 15: 7, under 40: 6238
+      the lining, outer fifth at the picture's left   2573 px; with no light: Lum median  42.7, 10th part  23.8, 90th part  63.1; px under Lum 10: 0, under 15: 2, under 40: 1093
+      the lining, outer fifth at the picture's right   3032 px; with no light: Lum median  55.8, 10th part  17.2, 90th part  80.0; px under Lum 10: 0, under 15: 5, under 40: 1131
+      the lining, top third                 762 px; with no light: Lum median  17.7, 10th part  16.3, 90th part  18.9; px under Lum 10: 0, under 15: 0, under 40: 762
+      the lining, middle third             8129 px; with no light: Lum median  36.8, 10th part  25.0, 90th part  59.8; px under Lum 10: 0, under 15: 7, under 40: 5003
+      the lining, bottom third             6902 px; with no light: Lum median  51.4, 10th part  41.5, 90th part  74.2; px under Lum 10: 0, under 15: 0, under 40: 473
+   the lining in sight by its points' depth at rest: z from -62.5 to 38.9 mm (5th part -59.5, middle -51.1, 95th part -28.9); the hollow's own points run z -62.6 to 54.3; the upper row's front stands at z 40.7
+         depth z -62.5 to -56.8 mm         3159 px; with no light: Lum median  37.9, 10th part  28.4, 90th part  44.3; px under Lum 10: 0, under 15: 0, under 40: 1951
+         depth z -56.8 to -53.0 mm         3158 px; with no light: Lum median  46.0, 10th part  28.1, 90th part  52.4; px under Lum 10: 0, under 15: 0, under 40: 1040
+         depth z -53.0 to -49.3 mm         3159 px; with no light: Lum median  47.4, 10th part  28.8, 90th part  59.3; px under Lum 10: 0, under 15: 0, under 40: 998
+         depth z -49.3 to -37.2 mm         3158 px; with no light: Lum median  47.7, 10th part  20.9, 90th part  66.7; px under Lum 10: 0, under 15: 7, under 40: 1107
+         depth z -37.2 to 38.9 mm          3159 px; with no light: Lum median  52.4, 10th part  18.0, 90th part  83.8; px under Lum 10: 0, under 15: 0, under 40: 1142
+   share of the opening under Lum 40 with no light: 0.271 of the opening's 23057 px (the lining's px under 40: 6238; other parts' px under 40: 0)

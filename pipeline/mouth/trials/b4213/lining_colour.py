@@ -26,7 +26,7 @@ def acc(i):
     if ac.get('normalized'): out = out.astype(float) / {5121: 255.0, 5123: 65535.0}[ac['componentType']]
     return out
 m, p = [(m, q) for m in g['meshes'] for q in m['primitives'] if '_PART' in q['attributes']][0]; A = p['attributes']; tn = (m.get('extras') or {}).get('targetNames', [])
-P = acc(A['POSITION']).astype(float); C = acc(A['COLOR_0']).astype(float)[:, :3]; UV = acc(A['TEXCOORD_0']).astype(float); part = acc(A['_PART']).astype(int).ravel(); F = acc(p['indices']).astype(int).reshape(-1, 3)
+P = acc(A['POSITION']).astype(float); P0 = P.copy() * 1000.0; C = acc(A['COLOR_0']).astype(float)[:, :3]; UV = acc(A['TEXCOORD_0']).astype(float); part = acc(A['_PART']).astype(int).ravel(); F = acc(p['indices']).astype(int).reshape(-1, 3)
 miss = [k for k in wts if k not in tn]
 for k, w in wts.items():
     if k in tn and w: P = P + w * acc(p['targets'][tn.index(k)]['POSITION']).astype(float)
@@ -51,7 +51,7 @@ def cam(Q):
     cy, sy = np.cos(yaw), np.sin(yaw); x = Q[:, 0] * cy - Q[:, 2] * sy; z = Q[:, 0] * sy + Q[:, 2] * cy; y = Q[:, 1]
     ce, se = np.cos(elev), np.sin(elev); return np.stack([x, y * ce - z * se, y * se + z * ce], 1)
 mid = P[part == 1].mean(0); Cc = cam(P); c0 = cam(mid[None])[0]; half = 60.0; n = int(2 * half / s)
-U = (Cc[:, 0] - c0[0] + half) / s; V = (c0[1] + half - Cc[:, 1]) / s; Wd = Cc[:, 2]; zb = np.full((n, n), -1e9); pid = np.full((n, n), -1, int); col = np.zeros((n, n, 3))
+U = (Cc[:, 0] - c0[0] + half) / s; V = (c0[1] + half - Cc[:, 1]) / s; Wd = Cc[:, 2]; zb = np.full((n, n), -1e9); pid = np.full((n, n), -1, int); col = np.zeros((n, n, 3)); rz = np.zeros((n, n)); ry = np.zeros((n, n))
 tu = U[F]; tv = V[F]; keep = (tu.max(1) >= 0) & (tu.min(1) < n) & (tv.max(1) >= 0) & (tv.min(1) < n)
 for f in np.nonzero(keep)[0]:
     a, b, c = F[f]; x0, x1 = int(max(np.floor(tu[f].min()), 0)), int(min(np.ceil(tu[f].max()), n - 1)); y0, y1 = int(max(np.floor(tv[f].min()), 0)), int(min(np.ceil(tv[f].max()), n - 1))
@@ -63,6 +63,7 @@ for f in np.nonzero(keep)[0]:
     if not mm.any(): continue
     w = l0 * Wd[a] + l1 * Wd[b] + l2 * Wd[c]; sub = zb[y0:y1 + 1, x0:x1 + 1]; mm &= w > sub; sub[mm] = w[mm]; pid[y0:y1 + 1, x0:x1 + 1][mm] = part[a]
     cc = l0[..., None] * alb[a] + l1[..., None] * alb[b] + l2[..., None] * alb[c]; col[y0:y1 + 1, x0:x1 + 1][mm] = cc[mm]
+    zz = l0 * P0[a, 2] + l1 * P0[b, 2] + l2 * P0[c, 2]; yy = l0 * P0[a, 1] + l1 * P0[b, 1] + l2 * P0[c, 2 - 1]; rz[y0:y1 + 1, x0:x1 + 1][mm] = zz[mm]; ry[y0:y1 + 1, x0:x1 + 1][mm] = yy[mm]
 mouth = (pid >= 1) & (pid <= 5); lb, _ = ndi.label(mouth); op = lb == np.bincount(lb[pid == 1]).argmax(); xs = np.nonzero(op.any(0))[0]; ys = np.nonzero(op.any(1))[0]; W = xs.max() - xs.min() + 1; H = ys.max() - ys.min() + 1
 LL = L(col.reshape(-1, 3)).reshape(n, n); li = op & (pid == 5)
 def row(name, k):
@@ -73,5 +74,10 @@ row('the lining, all in sight', li); X = np.arange(n)[None, :].repeat(n, 0); Y =
 for j, nm in enumerate(("outer fifth at the picture's left", 'second fifth', 'middle fifth', 'fourth fifth', "outer fifth at the picture's right")): row('the lining, ' + nm, li & (X >= xs.min() + j * W / 5) & (X < xs.min() + (j + 1) * W / 5))
 for j, nm in enumerate(('top third', 'middle third', 'bottom third')): row('the lining, ' + nm, li & (Y >= ys.min() + j * H / 3) & (Y < ys.min() + (j + 1) * H / 3))
 for i in (3, 4): row('the ' + NAMES[i] + ' in sight', op & (pid == i))
+if '--depth' in sys.argv:   # B4432: where in the hollow the lining in sight stands at rest (the head's frame, mm: z toward the front, y up), for a lift that runs with the depth
+    z = rz[li]; print("   the lining in sight by its points' depth at rest: z from %.1f to %.1f mm (5th part %.1f, middle %.1f, 95th part %.1f); the hollow's own points run z %.1f to %.1f; the upper row's front stands at z %.1f" % (z.min(), z.max(), np.percentile(z, 5), np.median(z), np.percentile(z, 95), P0[part == 5, 2].min(), P0[part == 5, 2].max(), P0[part == 1, 2].max()))
+    ed = np.percentile(z, [0, 20, 40, 60, 80, 100])
+    for j in range(5): row('   depth z %.1f to %.1f mm' % (ed[j], ed[j + 1]), li & (rz >= ed[j]) & (rz <= ed[j + 1]))
+    print("   share of the opening under Lum 40 with no light: %.3f of the opening's %d px (the lining's px under 40: %d; other parts' px under 40: %d)" % ((op & (LL < 40)).sum() / op.sum(), op.sum(), (li & (LL < 40)).sum(), (op & ~li & (LL < 40)).sum()))
 if '--paint' in sys.argv:
     im = (np.clip(srgb(col), 0, 1) * 255).astype(np.uint8); im[pid < 0] = (20, 20, 20); Image.fromarray(im[ys.min() - 20:ys.max() + 20, xs.min() - 20:xs.max() + 20]).save(sys.argv[sys.argv.index('--paint') + 1])
