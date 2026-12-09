@@ -1,0 +1,408 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/stills_px_differing_outside_a_box.py",
+ "toolSha256": "6f802ccb27f8c2f8121680cb8e67dd102fdf8445f0f5e9246faa2fc0731abba9",
+ "how": "THE BAR (B4605 (4), the lead's, written here before any still of the trial is read): outside the corner's box --bar (0) px\ndiffering by more than --over (8) at rest, at the page's closed smile and at the laugh, on both tiers.\nA px's difference: the greatest of the differences of its red, green and blue (0 to 255). The box is x0,y0 to x1,y1, both\nedges inside. PER PAIR: both stills' sha256 and, where a .record.json lies beside a still, the head file's sha256 and the face's\nname from it; the px differing by more than --over outside the box and inside it; the greatest difference outside; the px\noutside differing by more than 16 and 32; the box that holds the differing px outside; and the 6 cells of 40 px by 40 px\noutside the box that hold the most of them. numpy and PIL.",
+ "says": "the standing fitted pair (a) against trial z2's fitted pair (b, not landed), from the seat, 26.3, gl; the box at the hold is the pale line's row's, at the smile and at rest the picture-right corner's box of the closed smile",
+ "pairs": [
+  {
+   "pair": "film_hold",
+   "a": {
+    "file": "k60F.film.hold.png",
+    "sha256": "da68f724c88f40d6be78db2051564ff186eab6f028d3cf2bf948e91a30dc8f75",
+    "head": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+    "face": "laughHold_k60",
+    "tier": "film",
+    "drawer": "gl",
+    "fovDeg": 26.3
+   },
+   "b": {
+    "file": "z2F.film.hold.png",
+    "sha256": "65bdcc8a5b076a0b390187f4ca890fc0aa2ee42e91f51a70924c0966828c7602",
+    "head": "498bce96f11ff545c1751efc216e9fa6b2b326efcc99713a0c3222fc3479ae5c",
+    "face": "laughHold_k60",
+    "tier": "film",
+    "drawer": "gl",
+    "fovDeg": 26.3
+   },
+   "px": [
+    1600,
+    900
+   ],
+   "box": [
+    858,
+    530,
+    893,
+    558
+   ],
+   "overThe": 8,
+   "pxDifferingOutsideTheBox": 22188,
+   "pxDifferingInsideTheBox": 358,
+   "greatestDifferenceOutside": 111,
+   "greatestDifferenceInside": 93,
+   "outsideOver16": 9909,
+   "outsideOver32": 2156,
+   "boxOfThePxDifferingOutside": [
+    664,
+    390,
+    997,
+    692
+   ],
+   "cellsOf40pxWithTheMost": [
+    {
+     "x": 840,
+     "y": 560,
+     "px": 1151
+    },
+    {
+     "x": 840,
+     "y": 480,
+     "px": 1090
+    },
+    {
+     "x": 880,
+     "y": 600,
+     "px": 1069
+    },
+    {
+     "x": 800,
+     "y": 480,
+     "px": 925
+    },
+    {
+     "x": 840,
+     "y": 600,
+     "px": 877
+    },
+    {
+     "x": 720,
+     "y": 480,
+     "px": 834
+    }
+   ],
+   "bar": 0,
+   "withinTheBar": false
+  },
+  {
+   "pair": "rough_hold",
+   "a": {
+    "file": "k60F.rough.hold.png",
+    "sha256": "b5e7bf293c52eb0d393c25ce2a4ad94325dd4acaa600a17365af7b874381144e",
+    "head": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+    "face": "laughHold_k60",
+    "tier": "rough",
+    "drawer": "gl",
+    "fovDeg": 26.3
+   },
+   "b": {
+    "file": "z2F.rough.hold.png",
+    "sha256": "d933fb4cda24458655639dff7d3891ff859e8e323c8c0a194151453840c7c673",
+    "head": "9706c634db06250587aeaf2af531ffb836e6464452f54ab10c1aa80d5a22264b",
+    "face": "laughHold_k60",
+    "tier": "rough",
+    "drawer": "gl",
+    "fovDeg": 26.3
+   },
+   "px": [
+    1600,
+    900
+   ],
+   "box": [
+    858,
+    530,
+    893,
+    558
+   ],
+   "overThe": 8,
+   "pxDifferingOutsideTheBox": 22577,
+   "pxDifferingInsideTheBox": 542,
+   "greatestDifferenceOutside": 136,
+   "greatestDifferenceInside": 131,
+   "outsideOver16": 10715,
+   "outsideOver32": 2473,
+   "boxOfThePxDifferingOutside": [
+    662,
+    393,
+    998,
+    671
+   ],
+   "cellsOf40pxWithTheMost": [
+    {
+     "x": 880,
+     "y": 600,
+     "px": 1117
+    },
+    {
+     "x": 880,
+     "y": 440,
+     "px": 1089
+    },
+    {
+     "x": 880,
+     "y": 480,
+     "px": 1058
+    },
+    {
+     "x": 840,
+     "y": 440,
+     "px": 1029
+    },
+    {
+     "x": 840,
+     "y": 560,
+     "px": 1010
+    },
+    {
+     "x": 880,
+     "y": 560,
+     "px": 898
+    }
+   ],
+   "bar": 0,
+   "withinTheBar": false
+  },
+  {
+   "pair": "film_smile",
+   "a": {
+    "file": "w7F.film.smile.png",
+    "sha256": "7990c9af6f77d6be2fc84eb91af5a019813ff9a33ff8099579bf7a173b5895ab",
+    "head": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+    "face": "pageSmileDonnie01cede1a",
+    "tier": "film",
+    "drawer": "gl",
+    "fovDeg": 26.3
+   },
+   "b": {
+    "file": "z2F.film.smile.png",
+    "sha256": "477b9335808167ef1a9e5735f0d9bcb4ac8cfb6f6dac6e3d4b490536ef7c97bb",
+    "head": "498bce96f11ff545c1751efc216e9fa6b2b326efcc99713a0c3222fc3479ae5c",
+    "face": "pageSmileDonnie01cede1a",
+    "tier": "film",
+    "drawer": "gl",
+    "fovDeg": 26.3
+   },
+   "px": [
+    1600,
+    900
+   ],
+   "box": [
+    850,
+    508,
+    890,
+    545
+   ],
+   "overThe": 8,
+   "pxDifferingOutsideTheBox": 22730,
+   "pxDifferingInsideTheBox": 786,
+   "greatestDifferenceOutside": 109,
+   "greatestDifferenceInside": 91,
+   "outsideOver16": 10949,
+   "outsideOver32": 2630,
+   "boxOfThePxDifferingOutside": [
+    665,
+    388,
+    998,
+    657
+   ],
+   "cellsOf40pxWithTheMost": [
+    {
+     "x": 840,
+     "y": 560,
+     "px": 1086
+    },
+    {
+     "x": 800,
+     "y": 520,
+     "px": 960
+    },
+    {
+     "x": 760,
+     "y": 520,
+     "px": 952
+    },
+    {
+     "x": 840,
+     "y": 600,
+     "px": 945
+    },
+    {
+     "x": 840,
+     "y": 480,
+     "px": 898
+    },
+    {
+     "x": 800,
+     "y": 480,
+     "px": 859
+    }
+   ],
+   "bar": 0,
+   "withinTheBar": false
+  },
+  {
+   "pair": "rough_smile",
+   "a": {
+    "file": "w7F.rough.smile.png",
+    "sha256": "6ab93ab6055dcc475d71acfde59fb9c2f73b158b79474d6f299aaef000c6f820",
+    "head": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+    "face": "pageSmileDonnie01cede1a",
+    "tier": "rough",
+    "drawer": "gl",
+    "fovDeg": 26.3
+   },
+   "b": {
+    "file": "z2F.rough.smile.png",
+    "sha256": "112abf3a65fe7103eb4b4737a00774158bf9a45befd1ccb821bb853897516862",
+    "head": "9706c634db06250587aeaf2af531ffb836e6464452f54ab10c1aa80d5a22264b",
+    "face": "pageSmileDonnie01cede1a",
+    "tier": "rough",
+    "drawer": "gl",
+    "fovDeg": 26.3
+   },
+   "px": [
+    1600,
+    900
+   ],
+   "box": [
+    850,
+    508,
+    890,
+    545
+   ],
+   "overThe": 8,
+   "pxDifferingOutsideTheBox": 21155,
+   "pxDifferingInsideTheBox": 783,
+   "greatestDifferenceOutside": 136,
+   "greatestDifferenceInside": 143,
+   "outsideOver16": 10356,
+   "outsideOver32": 2095,
+   "boxOfThePxDifferingOutside": [
+    663,
+    396,
+    1005,
+    630
+   ],
+   "cellsOf40pxWithTheMost": [
+    {
+     "x": 880,
+     "y": 440,
+     "px": 1091
+    },
+    {
+     "x": 840,
+     "y": 440,
+     "px": 1027
+    },
+    {
+     "x": 880,
+     "y": 480,
+     "px": 871
+    },
+    {
+     "x": 880,
+     "y": 520,
+     "px": 857
+    },
+    {
+     "x": 720,
+     "y": 520,
+     "px": 836
+    },
+    {
+     "x": 800,
+     "y": 520,
+     "px": 807
+    }
+   ],
+   "bar": 0,
+   "withinTheBar": false
+  },
+  {
+   "pair": "film_rest",
+   "a": {
+    "file": "w7F.film.rest.png",
+    "sha256": "26279c1c8a8040ad42a6491be06a5a304e37068491a242f0327b4a2a4b84584a",
+    "head": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+    "face": "rest, the look held on the place given",
+    "tier": "film",
+    "drawer": "gl",
+    "fovDeg": 26.3
+   },
+   "b": {
+    "file": "z2F.film.rest.png",
+    "sha256": "26279c1c8a8040ad42a6491be06a5a304e37068491a242f0327b4a2a4b84584a",
+    "head": "498bce96f11ff545c1751efc216e9fa6b2b326efcc99713a0c3222fc3479ae5c",
+    "face": "rest, the look held on the place given",
+    "tier": "film",
+    "drawer": "gl",
+    "fovDeg": 26.3
+   },
+   "px": [
+    1600,
+    900
+   ],
+   "box": [
+    850,
+    508,
+    890,
+    545
+   ],
+   "overThe": 8,
+   "pxDifferingOutsideTheBox": 0,
+   "pxDifferingInsideTheBox": 0,
+   "greatestDifferenceOutside": 0,
+   "greatestDifferenceInside": 0,
+   "outsideOver16": 0,
+   "outsideOver32": 0,
+   "boxOfThePxDifferingOutside": null,
+   "cellsOf40pxWithTheMost": [],
+   "bar": 0,
+   "withinTheBar": true
+  },
+  {
+   "pair": "rough_rest",
+   "a": {
+    "file": "w7F.rough.rest.png",
+    "sha256": "b623e9bb5a1d24078f9137a09366f59375a8c33c4561b5d42e8ccc8dca1cf79a",
+    "head": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+    "face": "rest, the look held on the place given",
+    "tier": "rough",
+    "drawer": "gl",
+    "fovDeg": 26.3
+   },
+   "b": {
+    "file": "z2F.rough.rest.png",
+    "sha256": "b623e9bb5a1d24078f9137a09366f59375a8c33c4561b5d42e8ccc8dca1cf79a",
+    "head": "9706c634db06250587aeaf2af531ffb836e6464452f54ab10c1aa80d5a22264b",
+    "face": "rest, the look held on the place given",
+    "tier": "rough",
+    "drawer": "gl",
+    "fovDeg": 26.3
+   },
+   "px": [
+    1600,
+    900
+   ],
+   "box": [
+    850,
+    508,
+    890,
+    545
+   ],
+   "overThe": 8,
+   "pxDifferingOutsideTheBox": 0,
+   "pxDifferingInsideTheBox": 0,
+   "greatestDifferenceOutside": 0,
+   "greatestDifferenceInside": 0,
+   "outsideOver16": 0,
+   "outsideOver32": 0,
+   "boxOfThePxDifferingOutside": null,
+   "cellsOf40pxWithTheMost": [],
+   "bar": 0,
+   "withinTheBar": true
+  }
+ ],
+ "checkout": {
+  "commit": "1b4d1114bc843c980f93f8df49093e74adbaf5b9",
+  "filesThatDifferFromTheCommit": 0
+ }
+}

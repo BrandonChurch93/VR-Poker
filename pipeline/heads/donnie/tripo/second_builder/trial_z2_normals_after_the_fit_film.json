@@ -1,0 +1,111 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/shape_normals_after_the_fit.py",
+ "toolSha256": "09978e6ea06dd1fc4501eb65db5a579a59c4d06a2f72c711a65c8ea92e41c9a2",
+ "how": "BOTH FILES' draw named \"head\" is read. A point of the fitted file is matched to the raw file's point that has the same bytes of\nPOSITION, NORMAL and TEXCOORD_0 at rest (a fitted point with more than one such raw point is counted as matchedToMoreThanOne\nand compared with the first whose row is equal, else the first). A fitted point with no such raw point is then matched to the\nraw point with the same bytes of TEXCOORD_0 and a rest normal within 0.1 deg of its own that lies nearest, if within --moved-mm\n(the fit moves points of the lips at rest and keeps their normals): counted as matchedAsMovedAtRest. What is left is the fit's\nown new point (fit_mouth.py gives its new points normals of its own and a NORMAL row of 0 in every shape); theFitsOwnNewPoints\nWithinMovedMmOfARawPointWithARow counts, per shape, those that lie within --moved-mm of a raw point whose row is not 0.\nA shape's row is read as the page reads it: a normalized signed byte is c/127 (not less than -1), a float is itself.\nPER NAMED SHAPE: the accessor's componentType, normalized flag and sparse count in each file; the raw rows that are not 0; of\nthose, how many the fitted file still holds at a matched point with a row that is not 0 (rowsKept), how many raw points the\nfitted file does not hold at all (rawPointsTheFittedFileDoesNotHold), how many are 0 after (rowsLostToZero); the greatest\ndifference of a part between the two rows; and the greatest angle between the normal at weight 1 the raw file gives (rest normal\nplus row, made one long) and the one the fitted file gives at the same point (turnedByThePassDeg; a point whose normal at weight 1 is 0 long in either\nfile has no angle and is counted apart). THE OTHER SHAPES: the count\nwhose NORMAL has any row not 0 in each file. THE BYTES: each file's bytes, the bytes under --limit, the bytes of the fitted\nfile's NORMAL accessors of the head's shapes (sparse indices and values, each bufferView counted once), and with\n--standing-fitted the bytes the trial's fitted file has over the standing fitted file. numpy, scipy and this folder's glbio.py\n(one folder up).",
+ "says": "trial z2 (not landed): the raw trial against its fitted file (the join's fit_mouth.py, then the join's teeth_nodes.py with NORMAL carried by second_builder/teeth_nodes_carrying_normals.py)",
+ "raw": {
+  "file": "z2.film.glb",
+  "sha256": "8b6f477120f3bf2b7004649ee94da6e967a8f0414d495a12978863208ee8e677",
+  "bytes": 9958164,
+  "headsPoints": 15756,
+  "extensionsRequired": []
+ },
+ "fitted": {
+  "file": "z2.n.film.glb",
+  "sha256": "498bce96f11ff545c1751efc216e9fa6b2b326efcc99713a0c3222fc3479ae5c",
+  "bytes": 7796188,
+  "bytesUnderTheLimit": 2203812,
+  "headsPoints": 12499,
+  "extensionsUsed": [
+   "KHR_materials_clearcoat"
+  ],
+  "extensionsRequired": [],
+  "pointsMatchedToARawPoint": 11731,
+  "ofThoseMatchedAsMovedAtRest": 200,
+  "movedMm": 1.5,
+  "theFitsOwnNewPoints": 768,
+  "matchedToMoreThanOne": 468,
+  "rawPointsItDoesNotHold": 4025,
+  "normalAccessorsOfTheHeadsShapes": 67,
+  "theirBytes": 42616,
+  "bytesOverTheStandingFittedFile": 63124
+ },
+ "limit": 10000000,
+ "shapes": [
+  {
+   "shape": "mouthSmileLeft",
+   "raw": {
+    "componentType": 5126,
+    "normalized": false,
+    "sparseCount": 1733,
+    "hasABufferViewUnderIt": false
+   },
+   "rawRowsNot0": 1733,
+   "fitted": {
+    "componentType": 5126,
+    "normalized": false,
+    "sparseCount": 1557,
+    "hasABufferViewUnderIt": false
+   },
+   "fittedRowsNot0": 1557,
+   "rowsKept": 1492,
+   "rowsLostToZero": 0,
+   "rawPointsWithARowTheFittedFileDoesNotHold": 241,
+   "fittedRowsNot0AtTheFitsOwnNewPoints": 65,
+   "theFitsOwnNewPointsWithinMovedMmOfARawPointWithARow": 71,
+   "fittedRowsNot0WhereTheRawRowIs0": 0,
+   "greatestDifferenceOfAPart": 0.0,
+   "rowsWithAnyDifference": 0,
+   "turnedByThePassDeg": {
+    "greatest": 0.0,
+    "rowsOver1Deg": 0,
+    "pointsLeftOutForTheirNormalAtWeight1Is0Long": 466
+   }
+  },
+  {
+   "shape": "mouthSmileRight",
+   "raw": {
+    "componentType": 5126,
+    "normalized": false,
+    "sparseCount": 1605,
+    "hasABufferViewUnderIt": false
+   },
+   "rawRowsNot0": 1605,
+   "fitted": {
+    "componentType": 5126,
+    "normalized": false,
+    "sparseCount": 1422,
+    "hasABufferViewUnderIt": false
+   },
+   "fittedRowsNot0": 1422,
+   "rowsKept": 1356,
+   "rowsLostToZero": 0,
+   "rawPointsWithARowTheFittedFileDoesNotHold": 249,
+   "fittedRowsNot0AtTheFitsOwnNewPoints": 66,
+   "theFitsOwnNewPointsWithinMovedMmOfARawPointWithARow": 70,
+   "fittedRowsNot0WhereTheRawRowIs0": 0,
+   "greatestDifferenceOfAPart": 0.0,
+   "rowsWithAnyDifference": 0,
+   "turnedByThePassDeg": {
+    "greatest": 0.0,
+    "rowsOver1Deg": 0,
+    "pointsLeftOutForTheirNormalAtWeight1Is0Long": 466
+   }
+  }
+ ],
+ "otherShapesWhoseNORMALHasARowNot0": {
+  "raw": 0,
+  "fitted": 0,
+  "rawHasNoNORMAL": 0,
+  "fittedHasNoNORMAL": 0
+ },
+ "checkout": {
+  "commit": "1b4d1114bc843c980f93f8df49093e74adbaf5b9",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "standingFitted": {
+  "file": "w7.n.film.glb",
+  "sha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+  "bytes": 7733064
+ }
+}
