@@ -777,6 +777,21 @@
     }
    ]
   },
+  "table.fingertap": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/table.fingertap",
+     "seconds": 0.48,
+     "loop": null,
+     "peakDb": -8.7,
+     "index": 0,
+     "id": "table.fingertap",
+     "take": 1,
+     "source": "audio/sfx/cuts/table.fingertap.piece1.wav"
+    }
+   ]
+  },
   "keys.drop": {
    "kind": "sound",
    "pieces": [
@@ -27444,6 +27459,33 @@
     "words": []
    }
   },
+  "D2.r02": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/D2.r02",
+     "seconds": 1.74,
+     "loop": null,
+     "lufs": -25.7,
+     "peakDb": -6.2,
+     "index": 0,
+     "id": "D2.r02",
+     "take": 1,
+     "source": "audio/voice/cuts/D2.r02.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "no words",
+    "by": "nothing to time",
+    "sound": {
+     "from": 0.02,
+     "to": 1.62
+    },
+    "firstWordAfterSound": null,
+    "words": []
+   }
+  },
   "D2.r04": {
    "kind": "line",
    "pieces": [
@@ -31631,6 +31673,114 @@
     "words": []
    }
   },
+  "F1.05": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/F1.05",
+     "seconds": 1.19,
+     "loop": null,
+     "lufs": -21.8,
+     "peakDb": -1.9,
+     "index": 0,
+     "id": "F1.05",
+     "take": 1,
+     "source": "audio/voice/cuts/F1.05.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "no words",
+    "by": "nothing to time",
+    "sound": {
+     "from": 0.03,
+     "to": 1.07
+    },
+    "firstWordAfterSound": null,
+    "words": []
+   }
+  },
+  "F1.06": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/F1.06",
+     "seconds": 0.9,
+     "loop": null,
+     "lufs": -18.2,
+     "peakDb": -3.1,
+     "index": 0,
+     "id": "F1.06",
+     "take": 1,
+     "source": "audio/voice/cuts/F1.06.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "no words",
+    "by": "nothing to time",
+    "sound": {
+     "from": 0.03,
+     "to": 0.78
+    },
+    "firstWordAfterSound": null,
+    "words": []
+   }
+  },
+  "F1.08": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/F1.08",
+     "seconds": 1.12,
+     "loop": null,
+     "lufs": -23.3,
+     "peakDb": -8.9,
+     "index": 0,
+     "id": "F1.08",
+     "take": 1,
+     "source": "audio/voice/cuts/F1.08.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "no words",
+    "by": "nothing to time",
+    "sound": {
+     "from": 0.03,
+     "to": 1
+    },
+    "firstWordAfterSound": null,
+    "words": []
+   }
+  },
+  "F1.16": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/F1.16",
+     "seconds": 1.07,
+     "loop": null,
+     "lufs": -17.3,
+     "peakDb": -5,
+     "index": 0,
+     "id": "F1.16",
+     "take": 1,
+     "source": "audio/voice/cuts/F1.16.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "no words",
+    "by": "nothing to time",
+    "sound": {
+     "from": 0.03,
+     "to": 0.95
+    },
+    "firstWordAfterSound": null,
+    "words": []
+   }
+  },
   "F1.18": {
    "kind": "line",
    "pieces": [
@@ -32031,6 +32181,33 @@
     "sound": {
      "from": 0.01,
      "to": 5.42
+    },
+    "firstWordAfterSound": null,
+    "words": []
+   }
+  },
+  "F1.45": {
+   "kind": "line",
+   "pieces": [
+    {
+     "file": "voice/F1.45",
+     "seconds": 1.11,
+     "loop": null,
+     "lufs": -20.6,
+     "peakDb": -5.4,
+     "index": 0,
+     "id": "F1.45",
+     "take": 1,
+     "source": "audio/voice/cuts/F1.45.wav"
+    }
+   ],
+   "timing": {
+    "passed": true,
+    "state": "no words",
+    "by": "nothing to time",
+    "sound": {
+     "from": 0.03,
+     "to": 0.99
     },
     "firstWordAfterSound": null,
     "words": []
@@ -39396,6 +39573,15 @@
    ]
   },
   {
+   "row": "D2.r02",
+   "id": "D2.r02",
+   "piece": "D2.r02",
+   "order": "a voice row held by its peak by more than 1 dB under mix.voiceLufs: not failed, not made again (Decision B50)",
+   "why": [
+    "a voice row held by its peak (Decision B50): the file that ships measures -25.7 LUFS with its loudest sample at -6.2 dB. To reach mix.voiceLufs (-19) it would be turned up 6.7 dB; mix.truePeakMaxDb (-1) lets it be turned up 5.2 dB. It plays 1.5 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
+   ]
+  },
+  {
    "row": "D3.14a",
    "id": "D3.14a",
    "piece": "rest.D3.m04",
@@ -39468,6 +39654,15 @@
    "order": "a voice row held by its peak by more than 1 dB under mix.voiceLufs: not failed, not made again (Decision B50)",
    "why": [
     "a voice row held by its peak (Decision B50): the file that ships measures -21.4 LUFS with its loudest sample at -2.3 dB. To reach mix.voiceLufs (-19) it would be turned up 2.4 dB; mix.truePeakMaxDb (-1) lets it be turned up 1.3 dB. It plays 1.1 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
+   ]
+  },
+  {
+   "row": "F1.05",
+   "id": "F1.05",
+   "piece": "F1.05",
+   "order": "a voice row held by its peak by more than 1 dB under mix.voiceLufs: not failed, not made again (Decision B50)",
+   "why": [
+    "a voice row held by its peak (Decision B50): the file that ships measures -21.8 LUFS with its loudest sample at -1.9 dB. To reach mix.voiceLufs (-19) it would be turned up 2.8 dB; mix.truePeakMaxDb (-1) lets it be turned up 0.9 dB. It plays 1.9 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
    ]
   },
   {
@@ -47187,6 +47382,82 @@
         "PASS: the shipped file decodes: 21600 samples at 48000 Hz",
         "PASS: the shipped file's length: 0.450 s on disk against 0.450 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -2.3 dB in the source (allowed 3 dB under); read in 9 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "table.fingertap",
+    "row": "table.fingertap",
+    "kind": "one",
+    "group": "cards",
+    "take": 1,
+    "source": "audio/sfx/cuts/table.fingertap.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "take_file": "table.fingertap.take1.wav",
+    "sounding": {
+     "start": 0,
+     "end": 0.13
+    },
+    "seconds": 0.48,
+    "headCut": {
+     "by": "the lead's ruling B4321, Dec 8, 2026",
+     "take": "audio/sfx/source/table.fingertap.take1.wav",
+     "takeSha256": "a0135b9f955ebc5be3219629450598ef58951b626c0f6b0c43f8742fadba3bef",
+     "takeSeconds": 0.48,
+     "takeChecks": [
+      "PASS: length: 0.480 s against the row's 0.5 s (off by 0.020 s; allowed 0.050 s)",
+      "PASS: no clipping: 0 runs of 3 or more samples at full scale",
+      "PASS: not silent: the loudest peak is -8.7 dB (silent is under -45 dB: kit/addenda/007, M13)",
+      "PASS: one sound, no hole: 2 sounding parts; the longest silence between two is 0.140 s (allowed 0.75 s)"
+     ],
+     "from": 0.215,
+     "riseSeconds": 0.002,
+     "removedSeconds": 0.215,
+     "cutSeconds": 0.265,
+     "padSeconds": 0.215,
+     "seconds": 0.48,
+     "checks": [
+      "PASS: length: 0.480 s against the row's 0.5 s (off by 0.020 s; allowed 0.050 s)",
+      "PASS: no clipping: 0 runs of 3 or more samples at full scale",
+      "PASS: not silent: the loudest peak is -8.7 dB (silent is under -45 dB: kit/addenda/007, M13)",
+      "PASS: one sound, no hole: 1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+     ]
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/table.fingertap.ogg",
+      "bytes": 5526,
+      "sha256": "facb17a3500d2f16",
+      "seconds": 0.48,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -8.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 23040 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.480 s on disk against 0.480 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -8.8 dB against -8.7 dB in the source (allowed 3 dB under); read in 9 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/table.fingertap.mp3",
+      "bytes": 12692,
+      "sha256": "62774398d78a9960",
+      "seconds": 0.48,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -8.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 23040 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.480 s on disk against 0.480 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -9.0 dB against -8.7 dB in the source (allowed 3 dB under); read in 9 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
        ]
       }
      }
@@ -108594,6 +108865,71 @@
     }
    },
    {
+    "id": "D2.r02",
+    "piece": "D2.r02",
+    "speaker": "Sal",
+    "kind": "cue",
+    "source": "audio/voice/cuts/D2.r02.wav",
+    "gainDb": 0,
+    "seconds": 1.74,
+    "timing": {
+     "passed": true,
+     "state": "no words",
+     "by": "nothing to time",
+     "why": "the row has no spoken word",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.02,
+      "to": 1.62
+     },
+     "firstWordAfterSound": null,
+     "words": []
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/D2.r02.ogg",
+      "bytes": 14341,
+      "sha256": "1d6d62d32a633ee8",
+      "seconds": 1.74,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -6.2,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 83520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.740 s on disk against 1.740 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.2 dB against -6.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -25.7,
+      "timing": "public/audio/opus/voice/D2.r02.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/D2.r02.mp3",
+      "bytes": 14420,
+      "sha256": "053001af6b680f5f",
+      "seconds": 1.74,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -6.6,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 83520 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.740 s on disk against 1.740 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -6.6 dB against -6.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -26.2,
+      "timing": "public/audio/mp3/voice/D2.r02.json"
+     }
+    },
+    "listenFirst": [
+     "a voice row held by its peak (Decision B50): the file that ships measures -25.7 LUFS with its loudest sample at -6.2 dB. To reach mix.voiceLufs (-19) it would be turned up 6.7 dB; mix.truePeakMaxDb (-1) lets it be turned up 5.2 dB. It plays 1.5 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
+    ]
+   },
+   {
     "id": "D2.r04",
     "piece": "pride",
     "speaker": "Vince",
@@ -116240,6 +116576,257 @@
     }
    },
    {
+    "id": "F1.05",
+    "piece": "F1.05",
+    "speaker": "Sal",
+    "kind": "sound",
+    "source": "audio/voice/cuts/F1.05.wav",
+    "gainDb": 0,
+    "seconds": 1.19,
+    "timing": {
+     "passed": true,
+     "state": "no words",
+     "by": "nothing to time",
+     "why": "the row has no spoken word",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1.07
+     },
+     "firstWordAfterSound": null,
+     "words": []
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/F1.05.ogg",
+      "bytes": 8949,
+      "sha256": "3c27dc8ba586922e",
+      "seconds": 1.19,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -1.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 57120 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.190 s on disk against 1.190 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -1.9 dB against -2.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.0 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -21.8,
+      "timing": "public/audio/opus/voice/F1.05.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/F1.05.mp3",
+      "bytes": 10004,
+      "sha256": "5302aad7499764df",
+      "seconds": 1.19,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -2.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 57120 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.190 s on disk against 1.190 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.7 dB against -2.2 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -22.3,
+      "timing": "public/audio/mp3/voice/F1.05.json"
+     }
+    },
+    "listenFirst": [
+     "a voice row held by its peak (Decision B50): the file that ships measures -21.8 LUFS with its loudest sample at -1.9 dB. To reach mix.voiceLufs (-19) it would be turned up 2.8 dB; mix.truePeakMaxDb (-1) lets it be turned up 0.9 dB. It plays 1.9 dB under the other lines, more than 1 dB. MEASURED numbers; how it sounds is UNKNOWN; not failed, not made again"
+    ]
+   },
+   {
+    "id": "F1.06",
+    "piece": "F1.06",
+    "speaker": "Sal",
+    "kind": "sound",
+    "source": "audio/voice/cuts/F1.06.wav",
+    "gainDb": 0,
+    "seconds": 0.9,
+    "timing": {
+     "passed": true,
+     "state": "no words",
+     "by": "nothing to time",
+     "why": "the row has no spoken word",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 0.78
+     },
+     "firstWordAfterSound": null,
+     "words": []
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/F1.06.ogg",
+      "bytes": 7881,
+      "sha256": "a26db43815a66f33",
+      "seconds": 0.9,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 43200 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.900 s on disk against 0.900 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.1 dB against -3.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -18.2,
+      "timing": "public/audio/opus/voice/F1.06.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/F1.06.mp3",
+      "bytes": 7700,
+      "sha256": "c07e488e98976385",
+      "seconds": 0.9,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -3.5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 43200 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.900 s on disk against 0.900 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -3.5 dB against -3.4 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -18.6,
+      "timing": "public/audio/mp3/voice/F1.06.json"
+     }
+    }
+   },
+   {
+    "id": "F1.08",
+    "piece": "F1.08",
+    "speaker": "Sal",
+    "kind": "sound",
+    "source": "audio/voice/cuts/F1.08.wav",
+    "gainDb": 0,
+    "seconds": 1.12,
+    "timing": {
+     "passed": true,
+     "state": "no words",
+     "by": "nothing to time",
+     "why": "the row has no spoken word",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 1
+     },
+     "firstWordAfterSound": null,
+     "words": []
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/F1.08.ogg",
+      "bytes": 8721,
+      "sha256": "c2798dd9a2d253d0",
+      "seconds": 1.12,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -8.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 53760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.120 s on disk against 1.120 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -8.9 dB against -8.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -23.3,
+      "timing": "public/audio/opus/voice/F1.08.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/F1.08.mp3",
+      "bytes": 9428,
+      "sha256": "5753b713953a745e",
+      "seconds": 1.12,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 53760 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.120 s on disk against 1.120 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -9.0 dB against -8.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -23.7,
+      "timing": "public/audio/mp3/voice/F1.08.json"
+     }
+    }
+   },
+   {
+    "id": "F1.16",
+    "piece": "F1.16",
+    "speaker": "Sal",
+    "kind": "sound",
+    "source": "audio/voice/cuts/F1.16.wav",
+    "gainDb": 0,
+    "seconds": 1.07,
+    "timing": {
+     "passed": true,
+     "state": "no words",
+     "by": "nothing to time",
+     "why": "the row has no spoken word",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 0.95
+     },
+     "firstWordAfterSound": null,
+     "words": []
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/F1.16.ogg",
+      "bytes": 9199,
+      "sha256": "53ee7d39a286b3ea",
+      "seconds": 1.07,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 51360 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.070 s on disk against 1.070 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.0 dB against -4.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.0 dB)"
+       ]
+      },
+      "lufs": -17.3,
+      "timing": "public/audio/opus/voice/F1.16.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/F1.16.mp3",
+      "bytes": 9044,
+      "sha256": "a3ced6e0f14af518",
+      "seconds": 1.07,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -5.1,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 51360 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.070 s on disk against 1.070 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.1 dB against -4.8 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.7 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.7 dB)"
+       ]
+      },
+      "lufs": -17.7,
+      "timing": "public/audio/mp3/voice/F1.16.json"
+     }
+    }
+   },
+   {
     "id": "F1.18",
     "piece": "F1.18",
     "speaker": "Vince",
@@ -117208,6 +117795,68 @@
       },
       "lufs": -19.2,
       "timing": "public/audio/mp3/voice/F1.35.json"
+     }
+    }
+   },
+   {
+    "id": "F1.45",
+    "piece": "F1.45",
+    "speaker": "Donnie",
+    "kind": "sound",
+    "source": "audio/voice/cuts/F1.45.wav",
+    "gainDb": 0,
+    "seconds": 1.11,
+    "timing": {
+     "passed": true,
+     "state": "no words",
+     "by": "nothing to time",
+     "why": "the row has no spoken word",
+     "toleranceSeconds": 0.1,
+     "sound": {
+      "from": 0.03,
+      "to": 0.99
+     },
+     "firstWordAfterSound": null,
+     "words": []
+    },
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/voice/F1.45.ogg",
+      "bytes": 8982,
+      "sha256": "e03b310259d61c0e",
+      "seconds": 1.11,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -5.4,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 53280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.110 s on disk against 1.110 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.4 dB against -4.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.1 dB)"
+       ]
+      },
+      "lufs": -20.6,
+      "timing": "public/audio/opus/voice/F1.45.json"
+     },
+     "mp3": {
+      "file": "public/audio/mp3/voice/F1.45.mp3",
+      "bytes": 9428,
+      "sha256": "4bc3c6a95f78ba55",
+      "seconds": 1.11,
+      "channels": 1,
+      "rate": 48000,
+      "peakDb": -5,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 53280 samples at 48000 Hz",
+        "PASS: the shipped file's length: 1.110 s on disk against 1.110 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -5.0 dB against -4.7 dB in the source (allowed 3 dB under); read in 10 parts from 20 Hz up, the part that lost most is 0.5 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.5 dB)"
+       ]
+      },
+      "lufs": -20.9,
+      "timing": "public/audio/mp3/voice/F1.45.json"
      }
     }
    },

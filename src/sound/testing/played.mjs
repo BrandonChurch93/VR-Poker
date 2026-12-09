@@ -33,6 +33,7 @@ const WRITERS = ["sounding", "addSound", "startBed"];
 export const ROADS = [
   { file: "src/sound/system.ts", from: "export const soundOfHappening", to: "\n};", why: "returned by soundOfHappening; stepGame hands it to `sounding`" },
   { file: "src/sound/system.ts", from: "const BEDS:", to: "\n];", why: "a row of BEDS; stepBeds starts it by `startBed`" },
+  { file: "src/sound/system.ts", from: "export const MARK_SOUNDS", to: "\n];", why: "a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark of the man's action" },
 ];
 
 /**

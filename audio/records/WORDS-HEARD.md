@@ -7,7 +7,7 @@ The speech-to-text check of `kit/addenda/009`, section 5 (the manager's call M24
 - A cue or a wordless sound has no words: its cut passes when no word of a row beside it is heard in it.
 - Written by `node pipeline/sound/hear.mjs --cuts`.
 
-Counts: 626 cut files heard; 593 pass (35 of them by the second hearing only); 1 a fault by both hearings; 7 a line voiced alone that both hear with the same other word; 34 not failed and named to listen to first.
+Counts: 632 cut files heard; 599 pass (35 of them by the second hearing only); 1 a fault by both hearings; 7 a line voiced alone that both hear with the same other word; 34 not failed and named to listen to first.
 
 ## A fault by both hearings (1)
 
@@ -75,7 +75,7 @@ Counts: 626 cut files heard; 593 pass (35 of them by the second hearing only); 1
 | `C4.05` | rest9 | Best sound there is. | Ah, ah, best sound there is. | Ah, ah, best sound there is. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 | `D5.01` | rest9 | I love this game. | Ah, ah, I love this game. | Ah. Ah. I love this game. | passed: "ah" is heard where the row asks for a wordless sound and is not a word (Decision B39); named at the tail of those to listen to first |
 
-## Passed (593)
+## Passed (599)
 
 | Row | Piece | The row's words (`spoken`) | Heard by small.en (STATED by a tool) | Heard by medium.en (STATED by a tool) | What follows |
 | --- | --- | --- | --- | --- | --- |
@@ -555,6 +555,7 @@ Counts: 626 cut files heard; 593 pass (35 of them by the second hearing only); 1
 | `C11.15` | rest9 | Kid! Don't tell him! | KID! Don't tell him! | not needed | passed |
 | `C12.01` | rest9 | Going somewhere? | Going somewhere? | not needed | passed |
 | `C14.07` | rest9 | The jacket. No. | The jacket. No. | not needed | passed |
+| `D2.r02` | rest9 | (no words: a cue or a wordless sound) | Ha ha ha ha ha ha | not needed | passed |
 | `D3.01` | rest9 | Anyway. | Anyway... | not needed | passed |
 | `D3.04` | rest9 | Where was I? | Where was I? | not needed | passed |
 | `D3.07` | rest9 | Anyway. | ...anyway. | not needed | passed on the stretch kept: the take holds the row's words twice and was cut at the measured silence between them at no cost, the second stretch kept (kit/addenda/009, M27); named among those to listen to first |
@@ -581,6 +582,10 @@ Counts: 626 cut files heard; 593 pass (35 of them by the second hearing only); 1
 | `E9.01` | rest9 | Leaving? With my money? | leaving with my money? | not needed | passed |
 | `F1.03` | rest9 | (no words: a cue or a wordless sound) | HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA | not needed | passed |
 | `F1.04` | rest9 | (no words: a cue or a wordless sound) | HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA HA | not needed | passed |
+| `F1.05` | rest9 | (no words: a cue or a wordless sound) | Hahaha | not needed | passed |
+| `F1.06` | rest9 | (no words: a cue or a wordless sound) | Ugh! | not needed | passed |
+| `F1.08` | rest9 | (no words: a cue or a wordless sound) | Ahh... | not needed | passed |
+| `F1.16` | rest9 | (no words: a cue or a wordless sound) | Ugh! | not needed | passed |
 | `F1.18` | rest9 | (no words: a cue or a wordless sound) | Hm. | not needed | passed |
 | `F1.19` | rest9 | (no words: a cue or a wordless sound) | Hm? | not needed | passed |
 | `F1.20` | rest9 | (no words: a cue or a wordless sound) | Hmm | not needed | passed |
@@ -596,6 +601,7 @@ Counts: 626 cut files heard; 593 pass (35 of them by the second hearing only); 1
 | `F1.33` | rest9 | (no words: a cue or a wordless sound) | hahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahah Hahahahah Hahahahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah | not needed | passed |
 | `F1.34` | rest9 | (no words: a cue or a wordless sound) | Ha ha ha ha ha ha ha! | not needed | passed |
 | `F1.35` | rest9 | (no words: a cue or a wordless sound) | Hahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahahah Hahahahah Hahahahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah Hahah | not needed | passed |
+| `F1.45` | rest9 | (no words: a cue or a wordless sound) | Ahh. | not needed | passed |
 | `G1.01` | rest9 | House card. Anything on it, I got it under the table. No refunds, no receipts, no questions. | House card. Anything on it? I got it under the table. No refunds, no receipts, no questions. | not needed | passed |
 | `G1.02` | rest9 | With what? I don't do credit. Ask the kid. | With what? I don't do credit. As the kid. | With what? I don't do credit. Ask the kid. | passed |
 | `G1.03` | rest9 | Another one? What happened to the... no. Don't tell me. | Another one? What happened to the... No, don't tell me. | not needed | passed |

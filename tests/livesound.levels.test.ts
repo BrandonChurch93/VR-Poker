@@ -1,6 +1,7 @@
 // The one rule of levels (src/sound/levels.ts; kit/12-SOUND.md, section 8; the manager's call M31).
 // Arithmetic on listed numbers: nobody here can hear, and none of these says how anything sounds.
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { relative } from "node:path";
 import { describe, expect, it } from "vitest";
 import soundsRaw from "../sound/sounds.json";
 import { config } from "../src/core/config";
@@ -160,6 +161,20 @@ const shippedList = (): Manifest => readManifest(JSON.parse(readFileSync("public
 const shippedConfig = (): unknown => JSON.parse(readFileSync("config/showcase.json", "utf8"));
 // @ts-expect-error tools/mix.mjs is plain JavaScript with no types of its own.
 const mixerModule = async (): Promise<Record<string, unknown>> => (await import("../tools/mix.mjs")) as Record<string, unknown>;
+// The lead's B4117 (6), Dec 8, 2026: the mixer gives a row a gain only where one of the files it would read is on
+// the disk (tools/mix.mjs: candidates). On a tree that leaves audio/**/*.wav out to save room such a row is named
+// here, with the paths the mixer looked at, before the two players are compared.
+type Candidates = (row: Record<string, unknown>, cfg: unknown, o: { base: string; manifest: unknown }) => { file: string }[];
+const noFileOf = async (rows: Record<string, unknown>[]): Promise<string[]> => {
+  const m = await mixerModule();
+  const candidates = m.candidates as Candidates;
+  const manifest = (m.readManifest as (base: string) => unknown)(process.cwd());
+  return rows.flatMap((row) => {
+    const files = candidates(row, shippedConfig(), { base: process.cwd(), manifest }).map((c) => relative(process.cwd(), c.file));
+    return files.length && !files.some((f) => existsSync(f)) ? [`the row ${String(row.id)} piece ${Number(row.take) + 1}: the mixer reads ${files.join(" or ")}, and this tree holds no such file (the file is not on the disk)`] : [];
+  });
+};
+const NO_FILE = "the mixer has no gain for a row whose file is not on the disk, and the two players cannot be compared on a tree without it";
 const NO_MIXER = "tools/mix.mjs does not export mixerGainOf(row, cfg, { base }): the mixer's gain of a row cannot be read without rendering, and the two players cannot be compared";
 
 describe("the mixer and the live player set one level (M31)", () => {
@@ -211,6 +226,8 @@ describe("the mixer and the live player set one level (M31)", () => {
     // THE FLOOR, from the list: every row of the list that carries its number is compared.
     const floor = all.filter((r) => hasLevel(r.lufs)).length;
     if (typeof mixerGainOf !== "function") throw new Error(`${NO_MIXER}. The list has ${all.length} such rows, ${floor} with lufs.`);
+    const noFile = await noFileOf(all.filter((r) => hasLevel(r.lufs)).map((r) => ({ id: r.id, kind: r.kind, source: r.source, take: r.piece, loop: false })));
+    expect(noFile, `rows of beds, loops and music with no file of the mixer's in this tree: ${noFile.length} of ${floor}; ${NO_FILE}`).toEqual([]);
     const c = compare(list, mixerGainOf, shippedConfig(), process.cwd());
     console.log(`M31: ${c.rows} rows of beds, loops and music on the list; ${c.compared.length} compared, ${c.skipped.length} skipped for no lufs on the list${c.skipped.length ? ` (${c.skipped.join(", ")})` : ""}; the widest ${c.compared.length ? Math.max(...c.compared.map((x) => Math.abs(x.apartDb))).toFixed(3) : "none"} dB apart.`);
     expect(c.compared.length).toBe(floor);
@@ -233,6 +250,8 @@ describe("the mixer and the live player set one level (M31)", () => {
       { row: { id: "tape.donnie", kind: "music", source: "thing:boombox" }, band: TUNING.tapeBandHz },
       { row: { id: "bed.radio_static", kind: "sound", source: "radio" }, band: TUNING.radioBandHz },
     ] as const;
+    const noFile = await noFileOf(cases.map((c) => ({ take: 0, loop: c.row.kind === "sound", ...c.row })));
+    expect(noFile, `rows through a band with no file of the mixer's in this tree: ${noFile.length} of ${cases.length}; ${NO_FILE}`).toEqual([]);
     const said: string[] = [];
     for (const c of cases) {
       const piece = list.items[c.row.id].pieces[0];

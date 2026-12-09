@@ -1,11 +1,11 @@
 {
  "note": "Made by pipeline/sound/partslist.mjs --write. No call.",
  "total": 783,
- "own": 751,
+ "own": 757,
  "groups": {
   "sound": {
    "rows": 132,
-   "own": 130
+   "own": 131
   },
   "music": {
    "rows": 5,
@@ -13,7 +13,7 @@
   },
   "voice": {
    "rows": 645,
-   "own": 616
+   "own": 621
   },
   "mix": {
    "rows": 1,
@@ -1165,6 +1165,13 @@
     "public/audio/mp3/sfx/crackers.single.2.mp3",
     "public/audio/opus/sfx/crackers.single.3.ogg",
     "public/audio/mp3/sfx/crackers.single.3.mp3"
+   ]
+  },
+  {
+   "part": "sound.rocket.launch",
+   "files": [
+    "public/audio/opus/sfx/rocket.launch.1.ogg",
+    "public/audio/mp3/sfx/rocket.launch.1.mp3"
    ]
   },
   {
@@ -4820,6 +4827,34 @@
    ]
   },
   {
+   "part": "sound.voice.F1.05",
+   "files": [
+    "public/audio/opus/voice/F1.05.ogg",
+    "public/audio/mp3/voice/F1.05.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.F1.06",
+   "files": [
+    "public/audio/opus/voice/F1.06.ogg",
+    "public/audio/mp3/voice/F1.06.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.F1.08",
+   "files": [
+    "public/audio/opus/voice/F1.08.ogg",
+    "public/audio/mp3/voice/F1.08.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.F1.16",
+   "files": [
+    "public/audio/opus/voice/F1.16.ogg",
+    "public/audio/mp3/voice/F1.16.mp3"
+   ]
+  },
+  {
    "part": "sound.voice.F1.18",
    "files": [
     "public/audio/opus/voice/F1.18.ogg",
@@ -4922,6 +4957,13 @@
    "files": [
     "public/audio/opus/voice/F1.35.ogg",
     "public/audio/mp3/voice/F1.35.mp3"
+   ]
+  },
+  {
+   "part": "sound.voice.F1.45",
+   "files": [
+    "public/audio/opus/voice/F1.45.ogg",
+    "public/audio/mp3/voice/F1.45.mp3"
    ]
   },
   {

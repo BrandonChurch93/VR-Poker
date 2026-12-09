@@ -1,0 +1,11 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ |unit| tests/sound.rest.test.ts (60 tests) 469ms
+
+ Test Files  1 passed (1)
+      Tests  60 passed (60)
+   Start at  23:02:03
+   Duration  1.12s (transform 263ms, setup 0ms, import 468ms, tests 469ms, environment 0ms)
+
+exit 0

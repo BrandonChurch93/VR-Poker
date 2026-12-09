@@ -14,10 +14,13 @@
 // One row is of the street left ON: the nights as the game plays them, pinned (STREET_ON below).
 //
 // Thirteen whole nights, 15 to 20 s each.
+import { createHash } from "node:crypto";
 import { describe, expect, test } from "vitest";
+import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
+import type { World } from "../src/core/world";
 import { MOMENT } from "../src/talk/data";
-import { SIREN_MOMENT, TUNING } from "../src/talk/tuning";
+import { SIREN_MOMENT, SIREN_SOUND, TUNING } from "../src/talk/tuning";
 import { SIREN_LINES, sirenNight, sirenSpanOfTheList, wordsOfSirens, type SirenNight } from "../src/capture/testing/sirens";
 import * as room from "../src/scenes/room";
 
@@ -34,9 +37,22 @@ const LONG = 600_000;
 // MEASURED on the merge of agent/talk with the join's tip ac1509673.
 const STANDING: Record<number, { chain: string; lastTick: number }> = {
   2: { chain: "e2a102439332e890", lastTick: 67059 },
-  1987: { chain: "17f7f3c7b2c59215", lastTick: 113921 },
-  3: { chain: "e29b0a4233f47c91", lastTick: 96413 },
+  1987: { chain: "ce02366e72ee7eff", lastTick: 113921 },
+  3: { chain: "8c4ef5b5d9933ec2", lastTick: 96413 },
 };
+/**
+ * The chained sha256 of world.game ALONE of the same nights (the lead's mail B3923 (1), Dec 8, 2026: "so a moved
+ * talk and a moved game read apart next time"). MEASURED Dec 8, 2026, before and after the cue row D2.r02 gained
+ * its file (the sound's e237e763): these three did not move, the last ticks did not move, and the chain of both
+ * moved on seeds 3 and 1987, where the talk asks for the row once and the wordless-row gate (src/talk/system.ts)
+ * now keeps it in world.talk. The same three values stand in the note of 1643cb6a for the move before this one.
+ */
+// THE JOIN'S VALUES (the lead's B3959, B3963 (3), B3970), MEASURED Dec 8, 2026 on the join's merge of the sound's
+// 2c8605bd with 4dde9326 by a print of these nights: seed 3's game alone reads a2783a54a580149d on the join (its
+// night ends on tick 96,413; the sound's own tree reads e90043609c05ff53 and ends on 96,524); seeds 2 and 1987 read
+// as the sound wrote them. With the file of D2.r02 on the list the chain of both of STANDING moved on seeds 3
+// (e29b0a4233f47c91 -> 8c4ef5b5d9933ec2) and 1987 (17f7f3c7b2c59215 -> ce02366e72ee7eff); no last tick moved.
+const GAME_ALONE: Record<number, string> = { 2: "ea2edb93d2ecbb64", 3: "a2783a54a580149d", 1987: "d1abd424e7e25f96" };
 // THE LAST TICKS OF THE THREE SIREN NIGHTS, PINNED (Dec 6, 2026, 7:24 PM MT; the lead's B2002, point 4). The nights
 // of two sirens a night (minutes 7 and 14) for seeds 2, 3 and 1987. They are read here so that a move is seen and
 // said. THEY MOVE WITH ANY ENGINE MEND: any change in src/talk/ or in the game that moves a line, a wait or a draw
@@ -105,6 +121,29 @@ describe("the siren and the table: kit/addenda/014", () => {
       expect(n.chain.slice(0, 16), `seed ${seed}, the chained hash`).toBe(STANDING[seed].chain);
       expect(n.lines.filter((l) => SIREN_LINES.includes(l.lineId)).length, `seed ${seed}: D1.m15 is never said without a siren`).toBe(0);
       console.log(`MEASURED no siren due, seed ${seed}: last tick ${n.lastTick}, chained sha256 ${n.chain.slice(0, 16)}…, the standing reading; D1.m15's lines said 0 times`);
+    }
+  });
+
+  test("the game alone: the chained sha256 of world.game of the same three nights, apart from the talk (B3923 (1))", { timeout: LONG }, () => {
+    for (const seed of SEEDS) {
+      // The night as `sirenNight` starts and steps it with no siren due (src/capture/testing/sirens.ts).
+      const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true, soundingSpan: (id) => (id === SIREN_SOUND ? span : null) });
+      const world = night.engine.world as World;
+      // The join's line: the room's own street off, as `sirenNight` does it when its fourth argument is false.
+      (room as unknown as { streetOff?: (world: World) => void }).streetOff?.(world);
+      let both = createHash("sha256").update(String(seed)).digest("hex");
+      let game = both;
+      while (!world.game.over && world.tick < 400_000) {
+        night.engine.step(1);
+        const g = JSON.stringify(world.game);
+        both = createHash("sha256").update(both).update(g).update(JSON.stringify(world.talk)).digest("hex");
+        game = createHash("sha256").update(game).update(g).digest("hex");
+      }
+      // It is the same night as the row above reads: the same last tick and the same chain of both.
+      expect(world.tick, `seed ${seed}, last tick`).toBe(STANDING[seed].lastTick);
+      expect(both.slice(0, 16), `seed ${seed}, the chain of both, as the row above reads it`).toBe(STANDING[seed].chain);
+      expect(game.slice(0, 16), `seed ${seed}, the chain of world.game alone`).toBe(GAME_ALONE[seed]);
+      console.log(`MEASURED no siren due, seed ${seed}: chained sha256 of world.game alone ${game.slice(0, 16)}…`);
     }
   });
 

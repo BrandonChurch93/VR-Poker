@@ -159,6 +159,9 @@ export const PLAYED_AHEAD: readonly string[] = [
   "street.siren_pass",
   "lamp.swing",
   "beads.click",
+  // One tap of Donnie's drumming (the lead's B4285 (3), Dec 8, 2026): last, so no file before it moves; the
+  // first drumming of a night comes about a minute in (seed 3: tick 3,492; seed 1987: tick 3,756).
+  "table.fingertap",
 ];
 const playedAhead: ReadonlySet<string> = new Set(PLAYED_AHEAD);
 

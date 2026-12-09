@@ -69,15 +69,23 @@
    "id": "F1.05",
    "man": "Sal",
    "script": "a low chuckle to himself",
-   "sentAs": "[chuckles low, in one breath] Hehehehehe.",
-   "spelled": "Hehehehehe",
+   "sentAs": "[chuckles] Hmhm.",
+   "spelled": "Hmhm",
    "second_take": "the lead's mail B612 (4), Dec 5, 2026: its bracket rewritten for one unbroken run, a chuckle that does not stop and start; one take; named again: stop and report. Words said to the lead at 4:16 AM MT and taken (B622 (4))",
    "take1": {
     "sentAs": "[a low chuckle to himself, quiet, pleased, mouth nearly shut] Hehehe.",
     "charged": 30,
     "bought": "Dec 5, 2026, 4:04 AM MT",
     "missed": "3 bursts of 0.44, 0.28, 0.06 s with gaps of 0.90, 0.15 s (MEASURED): named stop-start by (a) and (c) of B612 (2). Not kept."
-   }
+   },
+   "take2to4": {
+    "sentAs": "[chuckles low, in one breath] Hehehehehe.",
+    "sent": "three times: Dec 5, 2026, 5:15 AM MT (F1.05.take1.remake); Dec 7, 2026, 12:17 and 12:18 PM MT (F1.05.take1.third, F1.05.take1.fourth), against this file's rule that a string is never sent twice",
+    "missed": "6 bursts, the longest 1.03 s; 6 bursts, the longest 1.01 s; 3 bursts of 0.49, 0.07, 1.11 s with silences of 0.17, 0.47 s (MEASURED): each named stop-start. None kept."
+   },
+   "again": "[low] Hmhmhm.",
+   "sound": "a run",
+   "ordered": "the lead's mail B4173 (2), Dec 8, 2026: the first string is the string to send, `again` the one take again"
   },
   {
    "id": "F1.18",
@@ -171,9 +179,9 @@
    "id": "D2.r02",
    "man": "Sal",
    "script": "a short laugh through the nose",
-   "sentAs": "[snickers] Hmhmhmhm.",
+   "sentAs": "[chuckles] Hmhmhmhm.",
    "spelled": "Hmhmhmhm",
-   "ordered": "the lead's mail B827 (6), Dec 5, 2026, 9:08 AM MT: a cue named stop-start inside its scene, bought alone, once, in F1.31's form, an exception to B687 (2). It passes the stop-start check or stays silent with its caption. No remake"
+   "ordered": "the lead's mail B827 (6), Dec 5, 2026, 9:08 AM MT: a cue named stop-start inside its scene, bought alone, once, in F1.31's form, an exception to B687 (2). It passes the stop-start check or stays silent with its caption. No remake. Then the lead's mail B3885 (3), Dec 8, 2026: up to 4 more calls, one named change a call, stop at the first take that passes; the first of them (the bracket alone, [snickers] to [chuckles]) passed and ships"
   },
   {
    "id": "C10.r01",
@@ -182,6 +190,72 @@
    "sentAs": "[laughs] Hahahahaha!",
    "spelled": "Hahahahaha",
    "ordered": "the lead's mail B827 (6), Dec 5, 2026, 9:08 AM MT: a cue named stop-start inside its scene, bought alone, once, in F1.31's form, an exception to B687 (2). It passes the stop-start check or stays silent with its caption. No remake"
+  },
+  {
+   "id": "F1.06",
+   "man": "Sal",
+   "script": "a groan at a bad card",
+   "sentAs": "[pained] Ugh.",
+   "spelled": "Ugh",
+   "again": "[sour] Ugh.",
+   "sound": "one",
+   "ordered": "the lead's mail B4173 (2), Dec 8, 2026: the first string is the string to send, `again` the one take again"
+  },
+  {
+   "id": "F1.08",
+   "man": "Sal",
+   "script": "a long tired sigh",
+   "sentAs": "[tired] Ahh.",
+   "spelled": "Ahh",
+   "again": "[weary] Ahh.",
+   "sound": "one",
+   "ordered": "the lead's mail B4173 (2), Dec 8, 2026: the first string is the string to send, `again` the one take again"
+  },
+  {
+   "id": "F1.16",
+   "man": "Sal",
+   "script": "a grunt as he leans across the table",
+   "sentAs": "[strained] Mm.",
+   "spelled": "Mm",
+   "again": "[strained] Ugh.",
+   "sound": "one",
+   "ordered": "the lead's mail B4173 (2), Dec 8, 2026: the first string is the string to send, `again` the one take again"
+  },
+  {
+   "id": "F1.45",
+   "man": "Donnie",
+   "script": "a happy sigh",
+   "sentAs": "[happy] Ahh.",
+   "spelled": "Ahh",
+   "again": "[content] Ahh.",
+   "sound": "one",
+   "ordered": "the lead's mail B4173 (2), Dec 8, 2026: the first string is the string to send, `again` the one take again"
+  },
+  {
+   "id": "F1.15",
+   "man": "Sal",
+   "script": "humming a few notes, badly, while he shuffles",
+   "sentAs": "[tuneless] Hmmhmmhmm.",
+   "spelled": "Hmmhmmhmm",
+   "again": "[idle] Hmmhmmhmm.",
+   "sound": "a hum",
+   "ordered": "the lead's mail B4173 (2), Dec 8, 2026: the first string is the string to send, `again` the one take again",
+   "seconds": 3.53,
+   "secondsBy": "MEASURED Dec 8, 2026, 4:14 PM MT: the script gives the row no length (\"humming a few notes, badly, while he shuffles\"). Sal's three shuffle clips are 60, 74 and 53 steps at 15 a second (src/scenes/sal/built/seconds.json: sal.action.shuffle.1, .2, .3), 4.000, 4.933 and 3.533 s. The shortest, sal.action.shuffle.3, rounded down to a hundredth: a hum inside it is inside each of the three. The sound owner's reading, told to the lead; his to change"
+  },
+  {
+   "id": "F1.40",
+   "man": "Donnie",
+   "script": "humming along with the radio",
+   "sentAs": "[cheerful] Hmmhmmhmmhmm.",
+   "spelled": "Hmmhmmhmmhmm",
+   "again": "[easy] Hmmhmmhmmhmm.",
+   "sound": "a hum",
+   "ordered": "the lead's mail B4173 (2), Dec 8, 2026: the first string is the string to send, `again` the one take again",
+   "seconds": 4.0,
+   "secondsBy": "STATED by the lead, mail B4214 (B), Dec 8, 2026: \"F1.40: 4.00 s, my number (no act fits it; it is the length of Sal's middle shuffle clip).\" MEASURED: the script gives the row no length (\"humming along with the radio\") and no action of Donnie's names it; sal.action.shuffle.1 is 60 steps at 15 a second, 4.000 s (src/scenes/sal/built/seconds.json), the middle of Sal's three by length",
+   "after": "F1.15",
+   "afterBy": "STATED by the lead, mail B4243 (b), Dec 8, 2026: \"One call more for F1.15 with the second string, [idle] Hmmhmmhmm., by the guard's road. If it reads 3 notes or more, it ships as F1.15 in a commit of its own and F1.40 is bought, one call. If under 3: no further call of a hum; both takes kept, none shipped\". The guard buys no take of this row until F1.15 has a take that passed its checks (lib/rest.mjs, b4173Guard)"
   }
  ],
  "held_why": "The lead's mail B597 (3), Dec 5, 2026, 3:49 AM MT: F1.01, F1.02 and F1.17 are not bought. The script's cue rows D1.r01, D1.r03 and D2.r04 name them as their sound (`sound_id` in script/lines.json) and each has a file on this branch, made inside its scene; none of the three reads as separate bursts with pauses (MEASURED, pipeline/sound/HANDOVER.md). The faces speak those three ids. A row here is bought only if the lead says so.",
@@ -235,5 +309,36 @@
    "script": "a sip and a quiet swallow",
    "heldBy": "the lead's mails B846 (2) and B854 (4): a thing's sound, not a voice. It belongs with the game's own sounds (a proposal for sound/sounds.json is in pipeline/sound/proposals/). No call, and no nearest row stands in"
   }
- ]
+ ],
+ "aloneRule": {
+  "ruling": "the lead's mail B4173 (1), Dec 8, 2026 (\"Your rule for a wordless row bought alone is taken, (i) to (v)\")",
+  "written": "Dec 8, 2026, 3:53 PM MT",
+  "rule": {
+   "i": "never the filler: no \" ...\" in place of the sound",
+   "ii": "the bracket is one word, a manner; never a verb of a sound, a clause, a count or a length. The one exception: \"[chuckles]\" before m-letters with Sal's voice",
+   "iii": "outside the bracket one unbroken token the check takes as no word (lib/noword.mjs, isNoWord); for a row of one sound, one syllable",
+   "iv": "a string never sent before: it stands once in this file and in the record of no take but one of its own row",
+   "v": "settings unchanged: every take on record was sent with none or stability 0.5; what another setting does is UNKNOWN"
+  },
+  "counts": {
+   "MEASURED": "Dec 8, 2026, on all 43 takes bought alone of 25 rows with no word, each whole, by the check's own counter (pipeline/sound/scratch/look/mend/b4057/misses.txt). Passed means not named by the wordless stop-start check",
+   "a bracket and the filler": "0 of 6 passed",
+   "a bracket and one syllable": "6 of 17 passed; a bracket that is a manner gave one burst in 6 of 7; a bracket that is a verb of a sound gave the sound twice in 10 of 10",
+   "a bracket and repeated syllables": "10 of 20 passed; with Sal's voice \"He\" on F1.05 0 of 4, \"[chuckles] Hm...\" 2 of 3, \"[snickers] Hmhmhmhm.\" 0 of 4",
+   "a bracket of four words or more": "11 of 17 named",
+   "UNKNOWN": "whether any string written by the rule passes; how any take sounds"
+  },
+  "rows": [
+   "F1.05",
+   "F1.06",
+   "F1.08",
+   "F1.16",
+   "F1.45",
+   "F1.15",
+   "F1.40"
+  ],
+  "check": "lib/noword.mjs, aloneFaults; its row is in tests/sound.noword.test.ts",
+  "aMiss": "the lead's mail B4173 (4): a take that gives the sound twice with a silence of 0.3 s or more between may be cut to one by pipeline/sound/onesound.mjs at no call, if the kept piece begins and ends in silence and passes the check alone; any other miss is one take again with `again`; a third call for a row only with the lead's word",
+  "hums": "the lead's mail B4173 (5): F1.15 and F1.40 are a kind of their own and are bought last, after the check's rule for the kind stands (no word heard, three notes or more, no silence over 0.6 s, the whole inside the row's length; seen red on three takes that are no hum). Since Dec 8, 2026, 4:20 PM MT the check stands: lib/noword.mjs, humFaults (HUM9), its rows in tests/sound.noword.test.ts; a note is 0.12 s or more of voiced sound held within half a semitone and not sliding over 3 semitones a second (the sound owner's way of counting, told to the lead); the row's length is `seconds` on the row"
+ }
 }

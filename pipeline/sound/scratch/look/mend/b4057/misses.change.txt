@@ -1,0 +1,70 @@
+THE LEAD'S B4155 (6): WHAT I WOULD CHANGE SO THAT THE NEXT TAKE DOES NOT MISS THE SAME WAY (written 3:44 PM MT, Dec 8, 2026).
+No call, no credit, no key. What each of the ten takes read is in misses.txt beside this file (tool misses.mjs).
+Nobody in the build can hear: how any take sounds is UNKNOWN; none is called a laugh (B582). Everything below under
+RECKONED is my reading of counts of at most 43 takes; none of it is proven, and a draw of the service is a draw.
+
+THE FOUR WAYS THE TEN MISSED (MEASURED, the check's own counter on each whole take):
+ 1. No letters were sent, only a bracket and " ..." (F1.01 x2, F1.02 x2, F1.17 x2). Of all 6 takes ever bought
+    alone in that form, 0 passed. With nothing to say, the voice either spoke part of the bracket (F1.02 remake:
+    heard "Ha ha ha ha! Three or four beats!") or made the sound twice with a silence between (F1.17: two bursts
+    0.72 and 0.48 s, silence 0.60 s; again 0.75, 0.48, silence 0.65 s).
+ 2. A bracket of four words or more (F1.01, F1.02, F1.05 take 1, F1.17). 11 of 17 such takes were named.
+ 3. A bracket that says the sound as a verb or says how long ("[chuckles low, in one breath]", F1.05 x3): the take
+    came as two phrases, short pulses of 0.05 to 0.25 s and then one held stretch of 1.01 to 1.11 s, with a silence
+    of 0.37 to 0.47 s beside a short pulse. The hearing wrote 18 letters for the 10 sent. In the one-syllable form
+    the same is plain: a bracket that is a verb of a sound ("[sighs]", "[clears throat]", "[scoffs]", "[exhales]",
+    "[grunts]") gave two bursts in 10 of 10 takes; a bracket that is a manner ("[flat]", "[interested]",
+    "[agreeing]", "[quiet]", "[surprised]", "[dry]") gave one burst in 6 of 7.
+ 4. The letters "He" with Sal's voice (F1.05, all 4 takes): 0 of 4. With the same voice "[chuckles] Hmhmhm(hm)."
+    passed 2 of 3 (B2.r01's second, D2.r02's fifth) and "[snickers] Hmhmhmhm." 0 of 4.
+
+THE TEN, EACH: what was read is in misses.txt; what I would change in the request:
+ F1.01.take1, F1.01.take1.remake (Sal, "[a short laugh through the nose] ..."): ways 1 and 2. The row is not bought
+   (B4117: its cue stands in). If it ever were: a one-word bracket and the sound in letters, never the filler.
+ F1.02.take1, F1.02.take1.remake (Sal, "[a real laugh, three or four beats] ..."): ways 1 and 2, and a count in the
+   bracket, which first.json's own rule of Dec 5 forbids ("three beats" was read as a count); the second take spoke
+   it. Not bought (B4117). If ever: "[laughs]" and the letters, as C10.r01 (one burst of 1.97 s, not named).
+ F1.05.take1 (Sal, "[a low chuckle to himself, quiet, pleased, mouth nearly shut] Hehehe."): ways 2 and 4; a silence
+   of 0.90 s. Change: the bracket down to one word; m-letters in place of "He".
+ F1.05.take1.remake, .third, .fourth (Sal, "[chuckles low, in one breath] Hehehehehe."): ways 3 and 4, and the same
+   string sent three times against first.json's rule that a string is never sent twice (the remake Dec 5; the third
+   and fourth Dec 7): three draws of one request gave the same two-phrase shape three times. Change: a new string;
+   nothing in the bracket about length or breath; fewer letters (10 letters drew 3.04 to 3.28 s in two phrases).
+ F1.17.take1, .remake (Vince, "[one breath out through the nose] ..."): ways 1 and 2; both came as the sound twice.
+   Nothing new is sent for F1.17 (B4117). If ever: a manner bracket and one syllable of the config's list.
+
+RECKONED, for the rows still to be bought (the lead's order: F1.05 first):
+ (i)   Never the filler " ..." for a row bought alone.
+ (ii)  The bracket: one word, a manner (an adjective), never a verb of a sound, never a clause, never a count or
+       a length. Exception with a count behind it: "[chuckles]" before m-letters with Sal's voice (2 of 3).
+ (iii) Outside the bracket: one unbroken token that isNoWord passes; for a row of one sound, ONE syllable.
+ (iv)  A string that was never sent (words.mjs checks first.json and every take's record).
+ (v)   Settings: no change. Every take on record was sent with none or {"stability":0.5}; what any other setting
+       does is UNKNOWN, and two things changed at once would leave the next miss unreadable.
+ (vi)  A cut before a take again: Vince's F1.22, F1.25, F1.27, F1.29 each came as the sound twice and were cut to
+       one sound at no call by pipeline/sound/onesound.mjs (the lead's B937 (2), B949 (2), Dec 5). If the lead says
+       that rule holds for the new rows, a first take of two sounds is mended free and measured before the one take
+       again is spent. The lead's B2749 (2) forbade a cut of a missed take for "the five": the lead rules.
+ The words I would send, each checked by words.mjs (print words.txt: never sent, the token passes isNoWord):
+   F1.05 Sal    "[chuckles] Hmhm."          a take again: "[low] Hmhmhm."
+   F1.06 Sal    "[pained] Ugh."             a take again: "[sour] Ugh."
+   F1.08 Sal    "[tired] Ahh."              a take again: "[weary] Ahh."
+   F1.15 Sal    "[tuneless] Hmmhmmhmm."     a take again: "[idle] Hmmhmmhmm."
+   F1.16 Sal    "[strained] Mm."            a take again: "[strained] Ugh."
+   F1.40 Donnie "[cheerful] Hmmhmmhmmhmm."  a take again: "[easy] Hmmhmmhmmhmm."
+   F1.45 Donnie "[happy] Ahh."              a take again: "[content] Ahh."
+ None is in first.json: by B3907 the choice of what is sent comes to the lead before the call.
+
+UNKNOWN, and said so that the first buy is not an eleventh miss of another kind:
+ - Whether "[chuckles] Hmhm." passes: 2 of 3 is three takes. What stands behind it: those two passed with one held
+   burst of 0.71 and 0.92 s and one or two pulses under 0.10 s after it; the one that was named had the same shape
+   with two pulses of 0.09 s (line (d)). The margin is thin.
+ - F1.15 and F1.40 are hums of several notes. No hum was ever bought (0 takes). The check names a silence of 0.3 s
+   beside a burst under 0.6 s, and two silences of 0.3 s: a hum whose notes are apart may be named though it is what
+   the script asks. The lead rules before they are bought whether such a take is cut, bought again or stands as
+   D1.r03 does (NAMED_AND_STANDS). The same holds later for F1.12 (a puff and a breath out), F1.13 (three quick
+   puffs), F1.39 (whistling a tune) and F1.30 (a sip and a swallow).
+ - "Ugh" and "Ahh" with Sal's and Donnie's voices: 0 takes. "Ugh" with Vince's behind "[grunts]": two bursts, 2 of 2.
+ - A cut of an F1.05 take already bought (the held stretch of 1.11 s of the fourth, 1.03 s of the second, 1.01 s
+   of the third would each stand as one burst): free, but it is a cut of a missed take (B2749 (2)), and whether
+   the held stretch is the script's "low chuckle" is UNKNOWN. Not done; the lead rules.

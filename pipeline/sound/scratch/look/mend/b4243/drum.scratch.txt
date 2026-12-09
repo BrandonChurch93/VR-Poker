@@ -1,0 +1,16 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz.scratch-drum.test.ts > when a man drums the rail
+seed 1987: 2 in 12000 ticks (4441 ms): Donnie since 3756 until 3824 marks knock@8,knock@17,knock@26,knock@35,knock@44,knock@52 | Donnie since 7340 until 7408 marks knock@8,knock@17,knock@26,knock@35,knock@44,knock@52
+seed 2: 1 in 12000 ticks (3959 ms): Donnie since 4896 until 4964 marks knock@8,knock@17,knock@26,knock@35,knock@44,knock@52
+seed 3: 8 in 12000 ticks (3760 ms): Donnie since 3492 until 3560 marks knock@8,knock@17,knock@26,knock@35,knock@44,knock@52 | Donnie since 5140 until 5208 marks knock@8,knock@17,knock@26,knock@35,knock@44,knock@52 | Donnie since 7712 until 7780 marks knock@8,knock@17,knock@26,knock@35,knock@44,knock@52 | Donnie since 9364 until 9432 marks knock@8,knock@17,knock@26,knock@35,knock@44,knock@52 | Donnie since 10288 until 10356 marks knock@8,knock@17,knock@26,knock@35,knock@44,knock@52 | Donnie since 11252 until 11320 marks knock@8,knock@17,knock@26,knock@35,knock@44,knock@52
+
+ ✓ |unit| tests/zz.scratch-drum.test.ts (1 test) 12168ms
+   ✓ when a man drums the rail  12166ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:25:40
+   Duration  14.24s (transform 1.45s, setup 0ms, import 1.89s, tests 12.17s, environment 0ms)
+

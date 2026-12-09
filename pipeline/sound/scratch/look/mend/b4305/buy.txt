@@ -1,0 +1,11 @@
+Cross-check: the account has moved by -7 since the last ledger row (other projects spend from it too).
+Planned 6 credits for table.fingertap (take 1 of 1); running total 25350 of 26400; the account has 61029. Calling.
+Bought table.fingertap, take 1 of 1. Charged 6 (the API's character-cost header); planned 6; the account dropped 0.
+  12.00 credits a second asked for (stated: 40). DIFFERENT FROM THE STATED PRICE: count the whole list again and tell the manager at once.
+  kept audio/sfx/source/table.fingertap.take1.wav: 0.480 s, 48000 Hz, 2 ch, peak -8.7 dB, true peak -8.6 dB, -31.4 LUFS
+  PASS: length: 0.480 s against the row's 0.5 s (off by 0.020 s; allowed 0.050 s)
+  PASS: no clipping: 0 runs of 3 or more samples at full scale in the worse of 2 channels
+  PASS: not silent: the loudest peak is -8.7 dB (silent is under -45 dB: kit/addenda/007, M13)
+  PASS: one sound, no hole: 2 sounding parts; the longest silence between two is 0.140 s (allowed 0.75 s)
+  record audio/records/table.fingertap.md; ledger audio/LEDGER.csv: running total 25356 of 26400
+Every machine check passed. Commit and push the ledger and the kept file before the next call.

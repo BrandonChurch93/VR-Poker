@@ -1,0 +1,38 @@
+// SCRATCH, never committed as a test (B3599): a whole night with no siren due, seeds 2, 3 and 1987, as
+// tests/talk.siren reads it (src/capture/testing/sirens.ts, sirenNight), with the chain taken three ways:
+// world.game alone, world.talk alone, and both (the pinned one). It writes what it read to CHAINS_OUT.
+// Laid for one run as tests/zz.chains.scratch.test.ts and taken away again.
+import { createHash } from "node:crypto";
+import { writeFileSync } from "node:fs";
+import { expect, test } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import type { World } from "../src/core/world";
+import { sirenSpanOfTheList } from "../src/capture/testing/sirens";
+import { SIREN_SOUND } from "../src/talk/tuning";
+
+const sha = (a: string, ...more: string[]) => more.reduce((h, m) => h.update(m), createHash("sha256").update(a)).digest("hex");
+test("the three chains of a night with no siren due", { timeout: 600_000 }, () => {
+  const span = sirenSpanOfTheList();
+  const out: Record<string, unknown> = {};
+  for (const seed of [2, 3, 1987]) {
+    const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true, soundingSpan: (id) => (id === SIREN_SOUND ? span : null) });
+    const world = night.engine.world as World;
+    let both = sha(String(seed)), game = both, talk = both;
+    const started = new Map<string, { lineId: string; speaker: string; startTick: number; endTick: number }>();
+    while (!world.game.over && world.tick < 400_000) {
+      night.engine.step(1);
+      const g = JSON.stringify(world.game), t = JSON.stringify(world.talk);
+      both = sha(both, g, t);
+      game = sha(game, g);
+      talk = sha(talk, t);
+      for (const v of night.set.talk.talk()?.talk?.saying() ?? []) {
+        const key = `${v.lineId}|${v.startTick}`;
+        if (!started.has(key)) started.set(key, { lineId: v.lineId, speaker: v.speaker, startTick: v.startTick, endTick: v.endTick });
+      }
+    }
+    out[seed] = { lastTick: world.tick, both: both.slice(0, 16), game: game.slice(0, 16), talk: talk.slice(0, 16), lines: started.size, started: [...started.values()] };
+    console.log(`MEASURED seed ${seed}: last tick ${world.tick}; both ${both.slice(0, 16)}; game alone ${game.slice(0, 16)}; talk alone ${talk.slice(0, 16)}; ${started.size} lines started`);
+  }
+  writeFileSync(process.env.CHAINS_OUT as string, JSON.stringify(out));
+  expect(Object.keys(out).length).toBe(3);
+});

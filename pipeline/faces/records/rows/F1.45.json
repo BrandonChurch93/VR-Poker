@@ -2,15 +2,15 @@
  "id": "F1.45",
  "man": "Donnie",
  "route": "pulses",
- "silent": true,
- "seconds": 1.2,
- "frames": 73,
+ "silent": false,
+ "seconds": 1.11,
+ "frames": 68,
  "timing": {
-  "from": "silent",
+  "from": "pulses",
   "checked": false,
   "field": null,
-  "file": null,
-  "sha": null
+  "file": "public/audio/opus/voice/F1.45.json",
+  "sha": "0269861ab97f1c71"
  },
  "lead": {
   "seconds": 0,
@@ -27,7 +27,7 @@
    "sound": "sigh",
    "size": 0.75,
    "from": 1,
-   "to": 71,
+   "to": 66,
    "pulses": 1
   }
  ],
@@ -41,5 +41,6 @@
  ],
  "warnings": [],
  "presets": "pipeline/faces/moods.json, presetsWhenAManHasNone (the man has no head script yet)",
- "rules": 1
+ "rules": 1,
+ "sound": "audio/voice/cuts/F1.45.wav"
 }

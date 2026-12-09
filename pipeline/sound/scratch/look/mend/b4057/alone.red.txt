@@ -1,0 +1,93 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ❯ |unit| tests/sound.noword.test.ts (23 tests | 3 failed) 7512ms
+     ✓ a row that goes first is sent as its words of the list; every other row as before; the script's row is not changed 2ms
+     ✓ the order puts them at its head in the lead's order, and the ceiling's walk buys them though no night of the table speaks them 3ms
+     ✓ the list is refused where a row is no wordless sound, is another man's, holds a word, or sends a string twice 2ms
+     × the list on this branch: Donnie's five, then Sal's three that have no sound under another id, each a wordless sound of the script, read without a fault 50ms
+     × a row bought alone by the rule of B4173: the list's strings pass (i) to (iv), and each of the ten takes that missed is named by line 38ms
+     ✓ separate bursts with pauses between them, as the old cut has, miss the check; one run, or bursts close together, pass it 50ms
+     ✓ the four lines of B612 (2) read the sound owner's own table as the lead's mail does 2ms
+     ✓ the rows the check names that stand on the lead's word: D1.r03, measured from its cut, named by (d), not cut  500ms
+     ✓ every kept row of the list that goes first is not named by the four lines, as its cut measures now  2333ms
+     ✓ versions A, B and C, measured again from the files made for Brandon's ear, read as the numbers printed beside every take  399ms
+     ✓ a kept row with no word is named in the listen-first list of Job 3 by the reason its record carries 2ms
+     ✓ a laugh the tool writes in one piece, with or without hyphens, is the row's sound; a word beside it is a word 2ms
+     ✓ every row with no word that has a cut carries them, in its record and in the copy beside its file in each set  3925ms
+     ✓ the level is loud inside a burst and low in the silence between two 12ms
+     ✓ how near a row that is not named sits to the lines: F1.04 by its short bursts, F1.03 by its widest silence 1ms
+     ✓ the three first takes B612 (3) keeps whole are the only ones measured again, and each is in the list of what ships 27ms
+     ✓ the four lines read it as they read a row made alone: B2.r01's cut is named by (c) and (d) 0ms
+     ✓ a named row leaves the scene's keep alone; the scene's lines and a row not named stay 0ms
+     ✓ its listen-first reason says where it was made; the measure writes the rows not kept where the plan reads them 1ms
+     × every row the list of rows not kept names has no file and no cut, and the plan holds a scene left with only such rows 62ms
+     ✓ every voice row of the list has its sound file and its record in both sets 41ms
+     ✓ every row with no word that has a cut carries bursts and level30 in the record of each set 40ms
+     ✓ no record lies in a set without its sound file, and the three ids of the 48 that have a file now have their record 15ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/sound.noword.test.ts > the rows with no word that go first (B582 (1), B591) > the list on this branch: Donnie's five, then Sal's three that have no sound under another id, each a wordless sound of the script, read without a fault
+Error: pipeline/sound/rest/first.json cannot be read: F1.01 (the string to send, "[a short laugh through the nose] ..."): (i) the filler stands where the sound should be written out; F1.01 (the string to send, "[a short laugh through the nose] ..."): (ii) the bracket holds 6 words, not one; F1.01 (the string to send, "[a short laugh through the nose] ..."): (iv) the string stands 2 times in the list ([F1.01].sentAs, [F1.01].again); F1.01 (the string to send, "[a short laugh through the nose] ..."): (iv) the string was sent before for another row (debt.take1, rest.B2.m03.take1, rest.D2.m02.take1); F1.01 (the string to send, "[a short laugh through the nose] ..."): (iv) the string was sent 2 times for this row (F1.01.take1, F1.01.take1.remake); a string is sent once; F1.01 (the take again, "[a short laugh through the nose] ..."): (i) the filler stands where the sound should be written out; F1.01 (the take again, "[a short laugh through the nose] ..."): (ii) the bracket holds 6 words, not one; F1.01 (the take again, "[a short laugh through the nose] ..."): (iv) the string stands 2 times in the list ([F1.01].sentAs, [F1.01].again); F1.01 (the take again, "[a short laugh through the nose] ..."): (iv) the string was sent before for another row (debt.take1, rest.B2.m03.take1, rest.D2.m02.take1); F1.01 (the take again, "[a short laugh through the nose] ..."): (iv) the string was sent 2 times for this row (F1.01.take1, F1.01.take1.remake); a string is sent once; F1.02 (the string to send, "[a real laugh, three or four beats] ..."): (i) the filler stands where the sound should be written out; F1.02 (the string to send, "[a real laugh, three or four beats] ..."): (ii) the bracket holds 7 words, not one; F1.02 (the string to send, "[a real laugh, three or four beats] ..."): (iv) the string stands 2 times in the list ([F1.02].sentAs, [F1.02].again); F1.02 (the string to send, "[a real laugh, three or four beats] ..."): (iv) the string was sent before for another row (mustache.take1); F1.02 (the string to send, "[a real laugh, three or four beats] ..."): (iv) the string was sent 2 times for this row (F1.02.take1, F1.02.take1.remake); a string is sent once; F1.02 (the take again, "[a real laugh, three or four beats] ..."): (i) the filler stands where the sound should be written out; F1.02 (the take again, "[a real laugh, three or four beats] ..."): (ii) the bracket holds 7 words, not one; F1.02 (the take again, "[a real laugh, three or four beats] ..."): (iv) the string stands 2 times in the list ([F1.02].sentAs, [F1.02].again); F1.02 (the take again, "[a real laugh, three or four beats] ..."): (iv) the string was sent before for another row (mustache.take1); F1.02 (the take again, "[a real laugh, three or four beats] ..."): (iv) the string was sent 2 times for this row (F1.02.take1, F1.02.take1.remake); a string is sent once; F1.05 (the string to send, "[a low chuckle to himself, quiet, pleased, mouth nearly shut] Hehehe."): (ii) the bracket holds 10 words, not one; F1.05 (the string to send, "[a low chuckle to himself, quiet, pleased, mouth nearly shut] Hehehe."): (iv) the string stands 2 times in the list ([F1.05].sentAs, [F1.05].take1.sentAs); F1.05 (the take again, "[chuckles low, in one breath] Hehehehehe."): (ii) the bracket holds 5 words, not one; F1.05 (the take again, "[chuckles low, in one breath] Hehehehehe."): (iv) the string stands 2 times in the list ([F1.05].take2to4.sentAs, [F1.05].again); F1.05 (the take again, "[chuckles low, in one breath] Hehehehehe."): (iv) the string was sent 3 times for this row (F1.05.take1.fourth, F1.05.take1.remake, F1.05.take1.third); a string is sent once; F1.17 (the string to send, "[one breath out through the nose] ..."): (i) the filler stands where the sound should be written out; F1.17 (the string to send, "[one breath out through the nose] ..."): (ii) the bracket holds 6 words, not one; F1.17 (the string to send, "[one breath out through the nose] ..."): (iv) the string stands 2 times in the list ([F1.17].sentAs, [F1.17].again); F1.17 (the string to send, "[one breath out through the nose] ..."): (iv) the string was sent before for another row (pride.take1); F1.17 (the string to send, "[one breath out through the nose] ..."): (iv) the string was sent 2 times for this row (F1.17.take1, F1.17.take1.remake); a string is sent once; F1.17 (the take again, "[one breath out through the nose] ..."): (i) the filler stands where the sound should be written out; F1.17 (the take again, "[one breath out through the nose] ..."): (ii) the bracket holds 6 words, not one; F1.17 (the take again, "[one breath out through the nose] ..."): (iv) the string stands 2 times in the list ([F1.17].sentAs, [F1.17].again); F1.17 (the take again, "[one breath out through the nose] ..."): (iv) the string was sent before for another row (pride.take1); F1.17 (the take again, "[one breath out through the nose] ..."): (iv) the string was sent 2 times for this row (F1.17.take1, F1.17.take1.remake); a string is sent once
+ ❯ firstRows pipeline/sound/restplan.mjs:38:28
+     36|   // The strings of the rows bought alone by the rule of B4173 (1): (i…
+     37|   faults.push(...aloneFaults(file, takeTexts(), config.elevenlabs.chec…
+     38|   if (faults.length) throw new Error(`${NOWORD9.file} cannot be read: …
+       |                            ^
+     39|   return first;
+     40| };
+ ❯ tests/sound.noword.test.ts:103:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |unit| tests/sound.noword.test.ts > the rows with no word that go first (B582 (1), B591) > a row bought alone by the rule of B4173: the list's strings pass (i) to (iv), and each of the ten takes that missed is named by line
+AssertionError: expected [ 'F1.01', 'F1.02', 'F1.05', 'F1.17' ] to deeply equal [ 'F1.05', 'F1.06', 'F1.08', …(4) ]
+
+- Expected
++ Received
+
+  [
++   "F1.01",
++   "F1.02",
+    "F1.05",
+-   "F1.06",
+-   "F1.08",
+-   "F1.16",
+-   "F1.45",
+-   "F1.15",
+-   "F1.40",
++   "F1.17",
+  ]
+
+ ❯ tests/sound.noword.test.ts:155:33
+    153|     const takes = takeTexts() as { take: string; text: string }[];
+    154|     // The seven the lead took (B4173 (2)), each with its string to se…
+    155|     expect(file.aloneRule.rows).toEqual(["F1.05", "F1.06", "F1.08", "F…
+       |                                 ^
+    156|     for (const id of file.aloneRule.rows) {
+    157|       const row = file.rows.find((r) => r.id === id)!;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |unit| tests/sound.noword.test.ts > a row with no word inside a scene (the lead's mails B597 and B612 (2)) > every row the list of rows not kept names has no file and no cut, and the plan holds a scene left with only such rows
+Error: pipeline/sound/rest/first.json cannot be read: F1.01 (the string to send, "[a short laugh through the nose] ..."): (i) the filler stands where the sound should be written out; F1.01 (the string to send, "[a short laugh through the nose] ..."): (ii) the bracket holds 6 words, not one; F1.01 (the string to send, "[a short laugh through the nose] ..."): (iv) the string stands 2 times in the list ([F1.01].sentAs, [F1.01].again); F1.01 (the string to send, "[a short laugh through the nose] ..."): (iv) the string was sent before for another row (debt.take1, rest.B2.m03.take1, rest.D2.m02.take1); F1.01 (the string to send, "[a short laugh through the nose] ..."): (iv) the string was sent 2 times for this row (F1.01.take1, F1.01.take1.remake); a string is sent once; F1.01 (the take again, "[a short laugh through the nose] ..."): (i) the filler stands where the sound should be written out; F1.01 (the take again, "[a short laugh through the nose] ..."): (ii) the bracket holds 6 words, not one; F1.01 (the take again, "[a short laugh through the nose] ..."): (iv) the string stands 2 times in the list ([F1.01].sentAs, [F1.01].again); F1.01 (the take again, "[a short laugh through the nose] ..."): (iv) the string was sent before for another row (debt.take1, rest.B2.m03.take1, rest.D2.m02.take1); F1.01 (the take again, "[a short laugh through the nose] ..."): (iv) the string was sent 2 times for this row (F1.01.take1, F1.01.take1.remake); a string is sent once; F1.02 (the string to send, "[a real laugh, three or four beats] ..."): (i) the filler stands where the sound should be written out; F1.02 (the string to send, "[a real laugh, three or four beats] ..."): (ii) the bracket holds 7 words, not one; F1.02 (the string to send, "[a real laugh, three or four beats] ..."): (iv) the string stands 2 times in the list ([F1.02].sentAs, [F1.02].again); F1.02 (the string to send, "[a real laugh, three or four beats] ..."): (iv) the string was sent before for another row (mustache.take1); F1.02 (the string to send, "[a real laugh, three or four beats] ..."): (iv) the string was sent 2 times for this row (F1.02.take1, F1.02.take1.remake); a string is sent once; F1.02 (the take again, "[a real laugh, three or four beats] ..."): (i) the filler stands where the sound should be written out; F1.02 (the take again, "[a real laugh, three or four beats] ..."): (ii) the bracket holds 7 words, not one; F1.02 (the take again, "[a real laugh, three or four beats] ..."): (iv) the string stands 2 times in the list ([F1.02].sentAs, [F1.02].again); F1.02 (the take again, "[a real laugh, three or four beats] ..."): (iv) the string was sent before for another row (mustache.take1); F1.02 (the take again, "[a real laugh, three or four beats] ..."): (iv) the string was sent 2 times for this row (F1.02.take1, F1.02.take1.remake); a string is sent once; F1.05 (the string to send, "[a low chuckle to himself, quiet, pleased, mouth nearly shut] Hehehe."): (ii) the bracket holds 10 words, not one; F1.05 (the string to send, "[a low chuckle to himself, quiet, pleased, mouth nearly shut] Hehehe."): (iv) the string stands 2 times in the list ([F1.05].sentAs, [F1.05].take1.sentAs); F1.05 (the take again, "[chuckles low, in one breath] Hehehehehe."): (ii) the bracket holds 5 words, not one; F1.05 (the take again, "[chuckles low, in one breath] Hehehehehe."): (iv) the string stands 2 times in the list ([F1.05].take2to4.sentAs, [F1.05].again); F1.05 (the take again, "[chuckles low, in one breath] Hehehehehe."): (iv) the string was sent 3 times for this row (F1.05.take1.fourth, F1.05.take1.remake, F1.05.take1.third); a string is sent once; F1.17 (the string to send, "[one breath out through the nose] ..."): (i) the filler stands where the sound should be written out; F1.17 (the string to send, "[one breath out through the nose] ..."): (ii) the bracket holds 6 words, not one; F1.17 (the string to send, "[one breath out through the nose] ..."): (iv) the string stands 2 times in the list ([F1.17].sentAs, [F1.17].again); F1.17 (the string to send, "[one breath out through the nose] ..."): (iv) the string was sent before for another row (pride.take1); F1.17 (the string to send, "[one breath out through the nose] ..."): (iv) the string was sent 2 times for this row (F1.17.take1, F1.17.take1.remake); a string is sent once; F1.17 (the take again, "[one breath out through the nose] ..."): (i) the filler stands where the sound should be written out; F1.17 (the take again, "[one breath out through the nose] ..."): (ii) the bracket holds 6 words, not one; F1.17 (the take again, "[one breath out through the nose] ..."): (iv) the string stands 2 times in the list ([F1.17].sentAs, [F1.17].again); F1.17 (the take again, "[one breath out through the nose] ..."): (iv) the string was sent before for another row (pride.take1); F1.17 (the take again, "[one breath out through the nose] ..."): (iv) the string was sent 2 times for this row (F1.17.take1, F1.17.take1.remake); a string is sent once
+ ❯ firstRows pipeline/sound/restplan.mjs:38:28
+     36|   // The strings of the rows bought alone by the rule of B4173 (1): (i…
+     37|   faults.push(...aloneFaults(file, takeTexts(), config.elevenlabs.chec…
+     38|   if (faults.length) throw new Error(`${NOWORD9.file} cannot be read: …
+       |                            ^
+     39|   return first;
+     40| };
+ ❯ restNow pipeline/sound/restplan.mjs:56:49
+ ❯ tests/sound.noword.test.ts:454:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 20 passed (23)
+   Start at  22:56:13
+   Duration  8.11s (transform 249ms, setup 0ms, import 406ms, tests 7.51s, environment 0ms)
+
+exit 1
