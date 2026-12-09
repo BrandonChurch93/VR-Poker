@@ -253,6 +253,100 @@ describe("B3635 (4): a seated page reloaded takes the new document within 5 s (n
     expect(await read("film")).toBeLessThanOrEqual(BAR_S);
   }, 600_000);
 
+  // B4478 (2), a TEST row of its own (Dec 8, 2026). The two rows around it ask the page for its drawer's name
+  // between the seat and the reload (the line "const machine" above, which stays where it is); on film under
+  // software drawing that one ask waits until the frame in work is drawn. This row asks nothing of the drawer
+  // between the press and the reload, so on software drawing the reload is asked with a frame in work, and it
+  // reads the old page's own part of the leave: how long after the reload is asked the page's beforeunload and
+  // pagehide have ended. It does not read the commit; the two rows around it do.
+  // THE BAR, written before this row was read in this file: each of the two has ended within 0.25 s of the ask,
+  // on film and on rough (B4478 (2), the lead's). What was read before the bar, outside the repo, the builder's
+  // machine, software drawing, film only, the folder built from the upper line's bacbade6 (MEASURED Dec 8, 2026,
+  // 7:47 to 7:50 PM MT, one read each): seated, asked 2.08 s after the press, beforeunload 0.01 s and pagehide
+  // 0.03 s after the ask (commit 65.36 s); not seated, asked 2.15 s after Sit was offered, 0.01 s and 0.03 s
+  // (commit 64.75 s). Rough: not read before the bar.
+  // HOW: a first listener (capturing) and a last listener (added once Sit is offered, after the page's own) on
+  // window for each event write the clock to sessionStorage under "b4478.leave"; the new document is asked for
+  // it after the commit. "Ended" is the last listener's time. The clocks are this machine's on both sides.
+  // The page is also asked how many frames it was given before the press and between the press and the
+  // reload; both are printed, not judged (a count before the press shows the counter counts; 0 after it means
+  // no frame callback was begun between the press and the reload).
+  const LEAVE_BAR_S = 0.25;
+  const leave = async (tier: string) => {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+    try {
+      await context.addInitScript(() => {
+        const w = window as unknown as { __b4478?: { frames: number; last(): void } };
+        const note = (k: string) => {
+          try {
+            const o = JSON.parse(sessionStorage.getItem("b4478.leave") || "{}") as Record<string, number>;
+            if (!(k in o)) o[k] = Date.now();
+            sessionStorage.setItem("b4478.leave", JSON.stringify(o));
+          } catch {
+            // no storage: the row then finds no times and fails on that
+          }
+        };
+        const state = {
+          frames: 0,
+          last: () => {
+            for (const ev of ["beforeunload", "pagehide"]) window.addEventListener(ev, () => note(`${ev}.last`));
+          },
+        };
+        w.__b4478 = state;
+        for (const ev of ["beforeunload", "pagehide"]) window.addEventListener(ev, () => note(`${ev}.first`), true);
+        const raf = window.requestAnimationFrame.bind(window);
+        window.requestAnimationFrame = (cb: FrameRequestCallback) =>
+          raf((t) => {
+            state.frames++;
+            cb(t);
+          });
+      });
+      const page = await context.newPage();
+      await page.goto(`${baseUrl}/?tier=${tier}&seed=7&sw=0`, { waitUntil: "commit", timeout: 120_000 });
+      await page.waitForFunction(
+        () => {
+          const b = document.querySelector<HTMLButtonElement>("#sit");
+          return !!b && !b.disabled && b.getAttribute("aria-busy") !== "true";
+        },
+        null,
+        { timeout: 180_000, polling: 100 },
+      );
+      const framesAtPress = await page.evaluate(() => {
+        const s = (window as unknown as { __b4478: { frames: number; last(): void } }).__b4478;
+        s.last();
+        sessionStorage.removeItem("b4478.leave");
+        document.querySelector<HTMLButtonElement>("#sit")!.click();
+        return s.frames;
+      });
+      await page.waitForFunction(() => (window as unknown as { vrPoker: { seated(): boolean } }).vrPoker.seated(), null, { timeout: 60_000 });
+      await new Promise((r) => setTimeout(r, SEATED_FOR_MS));
+      // No ask of the drawer here. This ask is answered by the page's script alone.
+      const framesSince = (await page.evaluate(() => (window as unknown as { __b4478: { frames: number } }).__b4478.frames)) - framesAtPress;
+      const t1 = Date.now();
+      await page.reload({ waitUntil: "commit", timeout: 300_000 });
+      const commit = (Date.now() - t1) / 1000;
+      await page.waitForFunction(() => !!(window as unknown as { __b4478?: unknown }).__b4478, null, { timeout: 60_000 });
+      const times = JSON.parse(await page.evaluate(() => sessionStorage.getItem("b4478.leave") || "{}")) as Record<string, number>;
+      const after = (k: string) => (typeof times[k] === "number" ? (times[k] - t1) / 1000 : Number.NaN);
+      const out = { beforeunload: after("beforeunload.last"), pagehide: after("pagehide.last"), beforeunloadFirst: after("beforeunload.first"), pagehideFirst: after("pagehide.first"), commit, framesSince };
+      console.info(
+        `B4478 (2) ${tier}: frames given before the press ${framesAtPress}, between the press and the reload ${framesSince}; after the reload was asked: beforeunload began ${out.beforeunloadFirst.toFixed(3)} s, ended ${out.beforeunload.toFixed(3)} s; pagehide began ${out.pagehideFirst.toFixed(3)} s, ended ${out.pagehide.toFixed(3)} s (bar ${LEAVE_BAR_S} s each); committed after ${commit.toFixed(2)} s (not judged here)`,
+      );
+      return out;
+    } finally {
+      await context.close();
+    }
+  };
+
+  it("film and rough, no ask of the drawer between the press and the reload: the old page's own beforeunload and pagehide have each ended within 0.25 s of the reload being asked (B4478 (2); the commit is not judged here; the reads are in the head)", async () => {
+    const film = await leave("film");
+    const rough = await leave("rough");
+    expect.soft(film.beforeunload, "film: beforeunload ended, s after the ask").toBeLessThanOrEqual(LEAVE_BAR_S);
+    expect.soft(film.pagehide, "film: pagehide ended, s after the ask").toBeLessThanOrEqual(LEAVE_BAR_S);
+    expect.soft(rough.beforeunload, "rough: beforeunload ended, s after the ask").toBeLessThanOrEqual(LEAVE_BAR_S);
+    expect.soft(rough.pagehide, "rough: pagehide ended, s after the ask").toBeLessThanOrEqual(LEAVE_BAR_S);
+  }, 900_000);
+
   it("rough: the reload of a seated page is committed within 5 s (at the bar on the builder's machine under software drawing, reads on both sides of 5 s; passes on a Tesla T4 card in every read drawn by the card; other cards UNKNOWN; the reads are in the head)", async () => {
     try {
       expect(await read("rough")).toBeLessThanOrEqual(BAR_S);
