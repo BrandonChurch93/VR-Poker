@@ -6,13 +6,14 @@
 //   the stitches of src/scenes/table/line.ts are the ones the two tiers draw (build_table.py, draw.ts);
 //   `onTheLine` (landing.ts) says yes to the places that lay on the line before the mend and no beside them;
 //   on T's table the search finds every order of the menu a place off the line;
-//   the bottle rocket has a place on T's felt (ruling B361, 3), found on the last grid.
+//   the bottle rocket has a place on T's felt (ruling B361, 3), found on the last grid;
+//   the last grid is tried only where the 2 cm and 1 cm grids hold no place (the lead's B4654 (1)).
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import { emptyWorld } from "../src/core/world";
 import { BOUGHT, kindOf, orderKind, serveCarry, setPictureT, type Flat } from "../src/scenes/table";
-import { LANDING, landingFor, onTheLine, shapeAt } from "../src/scenes/table/landing";
+import { LANDING, landingFor, landingOnGrids, onTheLine, shapeAt, type Landing } from "../src/scenes/table/landing";
 import { LINE } from "../src/scenes/table/layout";
 import { LINE_DRAWN, filmStitches, roughStitches } from "../src/scenes/table/line";
 
@@ -84,5 +85,44 @@ describe("the betting line as a thing of the table", () => {
     // Not a place of the 1 cm grid: that grid holds none for it.
     expect(Math.abs((l.at[0] / LANDING.fineGridM) % 1 - 0.5)).toBeLessThan(1e-6);
     expect(LANDING.lastGridM).toBeLessThan(LANDING.fineGridM);
+  });
+
+  // The lead's B4654 (1): "The last grid of 5 mm stays on the trial line, with a row of its own that it is
+  // tried only where the 2 cm and 1 cm grids hold no place." Each order is searched twice on two tables, with
+  // the last grid and without (`landingOnGrids`, last false): T's table, and T's table with the order's own
+  // first place taken (the next place its list would hold). Where the two grids hold a place the search with
+  // the last grid gives that very place; only where they hold none may its place be off the 1 cm grid.
+  it("the last grid is tried only where the 2 cm and 1 cm grids hold no place: where they hold one, the search gives that one", { timeout: 60_000 }, () => {
+    const onT = pictureT();
+    const none = new Set<string>();
+    const onGrid = (v: number, grid: number) => Math.abs(v / grid - Math.round(v / grid)) < 1e-6;
+    const byTwo: string[] = [];
+    const byLast: string[] = [];
+    const noPlace: string[] = [];
+    const read = (name: string, item: string, also: ReturnType<typeof shapeAt>[]): Landing => {
+      const kind = orderKind(item)!;
+      const two = landingOnGrids(onT, kind, serveCarry(kind), also, none, false);
+      const all = landingFor(onT, kind, serveCarry(kind), also);
+      if (two.on === "felt") {
+        // The two grids hold a place: the last grid changes nothing.
+        expect(all, `${name}: the search with the last grid`).toEqual(two);
+        expect(onGrid(all.at[0], LANDING.fineGridM) && onGrid(all.at[1], LANDING.fineGridM), `${name}: on the 1 cm grid`).toBe(true);
+        byTwo.push(name);
+      } else if (all.on === "felt") {
+        // They hold none: the place is the last grid's, and no place of the 1 cm grid.
+        expect(onGrid(all.at[0], LANDING.lastGridM) && onGrid(all.at[1], LANDING.lastGridM), `${name}: on the 5 mm grid`).toBe(true);
+        expect(onGrid(all.at[0], LANDING.fineGridM) && onGrid(all.at[1], LANDING.fineGridM), `${name}: off the 1 cm grid`).toBe(false);
+        byLast.push(name);
+      } else noPlace.push(name);
+      return all;
+    };
+    for (const item of Object.keys(BOUGHT)) {
+      const first = read(item, item, []);
+      if (first.on !== "felt") continue;
+      read(`${item} after ${item}`, item, [shapeAt(orderKind(item)!, first.at[0], first.at[1], first.yaw)]);
+    }
+    console.log(`  THE LAST GRID: ${byTwo.length + byLast.length + noPlace.length} searches; a place of the 2 cm and 1 cm grids: ${byTwo.length}; of the last grid alone: ${byLast.length} (${byLast.join(", ")}); no place: ${noPlace.length} (${noPlace.join(", ")})`);
+    expect(byLast).toContain("bottle_rocket");
+    expect(byTwo.length).toBeGreaterThan(byLast.length);
   });
 });

@@ -803,7 +803,16 @@ const liftOf = (l: Landing, carry: Carry): number => {
  * NO PLACE ON THE LINE (the lead's B4526): a place whose outline is over a stitch of the betting line, or
  * whose middle is past the line, is no place (`onTheLine`), and the next roomiest is looked at.
  */
-export const landingFor = (list: readonly Thing[], kind: Kind, carrier: Vec3 | Carry, also: readonly Poly[] = [], except: ReadonlySet<string> = new Set()): Landing => {
+export const landingFor = (list: readonly Thing[], kind: Kind, carrier: Vec3 | Carry, also: readonly Poly[] = [], except: ReadonlySet<string> = new Set()): Landing =>
+  landingOnGrids(list, kind, carrier, also, except, true);
+
+/**
+ * The search itself, with or without its LAST GRID (the lead's B4654 (1)). The grid of `lastGridM` is tried
+ * only where the grids of `gridM` and `fineGridM` hold no place at all; `last` false never tries it, so a
+ * row can read what the two grids alone give (tests/table.lineplaces.test.ts). The game and the maker ask
+ * `landingFor`.
+ */
+export const landingOnGrids = (list: readonly Thing[], kind: Kind, carrier: Vec3 | Carry, also: readonly Poly[], except: ReadonlySet<string>, last: boolean): Landing => {
   const carry = carryOf(carrier);
   const extra: Blocker[] = also.map((poly, n) => blocker(`thing ${n + 1} of the same order`, poly));
   const restBlockers = [...blockersOf(list, true, except), ...extra];
@@ -905,9 +914,9 @@ export const landingFor = (list: readonly Thing[], kind: Kind, carrier: Vec3 | C
   const fine = search(LANDING.fineGridM, coarse ? coarse.room : 0);
   if (fine && (!coarse || liftOf(fine, carry) <= liftOf(coarse, carry) + 1e-9)) return fine;
   if (coarse) return coarse;
-  if (!fine) {
-    const last = search(LANDING.lastGridM, 0);
-    if (last) return last;
+  if (!fine && last) {
+    const found = search(LANDING.lastGridM, 0);
+    if (found) return found;
   }
   return floorLanding(kind, list);
 };
