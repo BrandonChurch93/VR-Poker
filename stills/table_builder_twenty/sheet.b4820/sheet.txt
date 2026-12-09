@@ -1,0 +1,21 @@
+THE SHEET (the lead's B4820). Nine rows, each two cuts, left and right, of the middle of the table from the player's seat:
+the same seat, the same cut (774x502 px, JPEG quality 90), the same tick of a played night in both of a row. No label is
+drawn in a picture. Which is which was drawn by lot and is not written here; the key is with the lead alone.
+The file names say the row and the side and nothing else. The bytes are the makers' own; nothing was drawn or saved again.
+Headset: UNKNOWN. These are flat cuts of a seat still, not a read in a headset.
+
+FOR EACH ROW, each reader alone, without the other's answers:
+ 1. LEFT: is a bundle of notes seen passing through another bundle (one lying inside another)? yes / no / cannot tell.
+ 2. RIGHT: the same question. yes / no / cannot tell.
+ 3. Do left and right differ in anything you can see? no / yes; if yes, say what in your own words.
+A reader does not say which he likes more.
+
+row01: row01.left.jpg and row01.right.jpg
+row02: row02.left.jpg and row02.right.jpg
+row03: row03.left.jpg and row03.right.jpg
+row04: row04.left.jpg and row04.right.jpg
+row05: row05.left.jpg and row05.right.jpg
+row06: row06.left.jpg and row06.right.jpg
+row07: row07.left.jpg and row07.right.jpg
+row08: row08.left.jpg and row08.right.jpg
+row09: row09.left.jpg and row09.right.jpg
