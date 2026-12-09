@@ -132,3 +132,11 @@ if MAKE:
     json.dump(sorted(found[1] | found[2]), open(Dp, "w")); print(f"  D = ring 1 and ring 2 places under the box: {len(found[1] | found[2])}, written to {Dp}")
 else:
     print(f"  D ({len(D)} places): weight {dsum:.2f} px in area, on {dpx} px, {dhalf} px more than half, the fullest px {dmax:.2f}")
+if not MAKE and "crest" in args:
+    # where D's points stand on lip_crest_lit.json's own still (the same eye, aimed at -0.827, 1.26, 0, 13.3 degrees upright, 1280 x 720)
+    f2 = np.array([-0.827, 1.26, 0.0]) - eye; f2 /= np.linalg.norm(f2); r2 = np.cross(f2, [0, 1, 0]); r2 /= np.linalg.norm(r2); u2 = np.cross(r2, f2); t2 = math.tan(math.radians(13.3) / 2)
+    K = json.load(open("pipeline/heads/vince/tripo/lip_crest_lit.json"))
+    print("  D's points on lip_crest_lit.json's still (same eye, its own aim and 13.3 degrees): boxes " + "; ".join(f"{k} {K[k]['boxPx']}" for k in ("underTheLowerRow", "theLeftCornersFold", "theRightCornersFold", "overTheUpperRow")))
+    for p in sorted(D):
+        i = int(np.where(show & (pid == p))[0][0]); v2 = Pw[i] - eye; z2 = v2 @ f2; x2 = (v2 @ r2 / z2 / (t2 * 1280 / 720) + 1) / 2 * 1280; y2 = (1 - v2 @ u2 / z2 / t2) / 2 * 720
+        print(f"    place {p}: px ({x2:.1f}, {y2:.1f})")

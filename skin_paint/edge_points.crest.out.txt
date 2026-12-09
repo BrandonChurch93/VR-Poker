@@ -1,0 +1,10 @@
+public/assets/men/vince-head.film.glb: fill points behind the lips: the line's own 170, off the line 82; FLAT triangles behind the lips with every fill corner the line's own 18, with a fill corner off the line 160
+public/assets/men/vince-head.film.glb, the laugh's still as the page lays it (C6.21, tick 60 of the laugh): px x 590..672, y 350..385
+  D (6 places): weight 2.32 px in area, on 16 px, 0 px more than half, the fullest px 0.39
+  D's points on lip_crest_lit.json's still (same eye, its own aim and 13.3 degrees): boxes underTheLowerRow [520, 520, 720, 640]; theLeftCornersFold [430, 410, 560, 530]; theRightCornersFold [690, 410, 790, 530]; overTheUpperRow [560, 410, 690, 530]
+    place 5334: px (541.3, 542.7)
+    place 5349: px (541.7, 545.2)
+    place 5350: px (541.5, 544.0)
+    place 5756: px (522.9, 543.8)
+    place 6098: px (557.8, 473.8)
+    place 6261: px (559.3, 543.3)
