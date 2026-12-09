@@ -31,6 +31,7 @@ import { emptyWorld, stillInputs, type Ctx, type Thing, type Vec3, type World } 
 import { startNight } from "../src/capture/worldtake";
 import { HAND, REST_CLEAR_M, footprintOf, gapBetween, halfOf, isPastTheLine, kindOf, layAt, placeBack, potOf, potTo, pushToPot, qLying, stacksWorth, system, takeWhereItLies, thingById, toPot, yawOf } from "../src/scenes/table";
 import { LINE, TABLE } from "../src/scenes/table/layout";
+import { POT_PILE_CAP } from "../src/scenes/table/money";
 
 type Flat = [number, number];
 const SEEDS = [2, 1987, 5, 9] as const;
@@ -446,8 +447,10 @@ describe("what comes to the pot another way, or leaves a pile (the lead's B4827)
       });
     }
     const mmOf = (m: number) => (m * 1000).toFixed(2);
-    console.log(`MEASURED ${what}: ${all.length} stacks of the pot at rest on the table; in one another ${pairs}; inside the ring with no pile's mark ${noMark.length}${noMark.length ? ` (${noMark.join(", ")})` : ""}; the piles' stacks ${counts.join(" and ")}; a pile's lowest from the felt ${mmOf(foot)} mm at the most; a stack's underside from the top under it in its pile ${mmOf(stepOff)} mm at the most, held ${held.toFixed(3)} at the least; stacks of different piles ${mmOf(apart)} mm apart at the least${loose ? `; ${loose.id} at (${mmOf(loose.p[0])}, ${mmOf(loose.p[2])}) mm, its underside ${mmOf(looseUp)} mm over the felt, ${mmOf(looseGap)} mm from the nearest stack by outline, in ${looseIn} stacks` : ""}`);
-    return { count: all.length, pairs, noMark, foot, stepOff, held, apart, looseGap, looseUp, looseIn };
+    const over = counts.reduce((sum, c) => sum + Math.max(0, c - POT_PILE_CAP), 0);
+    const counted = Number(n.things.made["pot.overcap"] ?? 0);
+    console.log(`MEASURED ${what}: ${all.length} stacks of the pot at rest on the table; in one another ${pairs}; inside the ring with no pile's mark ${noMark.length}${noMark.length ? ` (${noMark.join(", ")})` : ""}; the piles' stacks ${counts.join(" and ")}; over the cap of ${POT_PILE_CAP}: ${over}, the laying's own count of its last resort ${counted}; a pile's lowest from the felt ${mmOf(foot)} mm at the most; a stack's underside from the top under it in its pile ${mmOf(stepOff)} mm at the most, held ${held.toFixed(3)} at the least; stacks of different piles ${mmOf(apart)} mm apart at the least${loose ? `; ${loose.id} at (${mmOf(loose.p[0])}, ${mmOf(loose.p[2])}) mm, its underside ${mmOf(looseUp)} mm over the felt, ${mmOf(looseGap)} mm from the nearest stack by outline, in ${looseIn} stacks` : ""}`);
+    return { count: all.length, pairs, noMark, foot, stepOff, held, apart, looseGap, looseUp, looseIn, over, counted };
   };
   const owed = (r: ReturnType<typeof read>, loose = false) => {
     expect(r.pairs, "pairs of the pot's stacks in one another").toBe(0);
@@ -456,6 +459,7 @@ describe("what comes to the pot another way, or leaves a pile (the lead's B4827)
     expect(r.stepOff, "a stack's underside from the top of the stack under it in its pile, metres").toBeLessThanOrEqual(1e-5);
     expect(r.held, "the share of a stack's outline on the stack under it in its pile").toBeGreaterThanOrEqual(HELD_LEAST - 1e-9);
     expect(r.apart, "stacks of different piles, the least gap by outline, metres").toBeGreaterThanOrEqual(0.001 - 1e-9);
+    expect(r.over, "stacks over the cap against those the laying counted as its last resort").toBe(r.counted);
     if (loose) {
       expect(r.looseIn, "stacks it stands in").toBe(0);
       expect(Math.abs(r.looseUp), "its underside from the felt, metres").toBeLessThanOrEqual(0.001);

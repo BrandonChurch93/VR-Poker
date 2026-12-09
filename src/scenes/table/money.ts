@@ -388,7 +388,15 @@ const readPot = (things: ThingsSlice, t: Thing): { pieces: PotPiece[]; bars: Pot
       pieces.push({ t: g, pile: Number(g.data.heap), nth: Number(g.data.heapN ?? 0), x, z, yaw, way, poly: stackOutline(x, z, yaw), lone: g.data.heapLone === true });
       continue;
     }
-    if (way || g.where !== "table") continue;
+    if (way) {
+      // What the pot sends that is no stack (the keys staked, a roll brought back): barred where it goes.
+      if (g.data.spot === "pot" && Number.isFinite(Number(g.data.toX)) && Number.isFinite(Number(g.data.toZ))) {
+        const there = footprintOf({ ...g, p: [Number(g.data.toX), g.p[1], Number(g.data.toZ)], q: qLying(Number.isFinite(Number(g.data.toYaw)) ? Number(g.data.toYaw) : yawOf(g.q)) });
+        if (there.length > 0) bars.push(barOf(there, REST_CLEAR_M));
+      }
+      continue;
+    }
+    if (g.where !== "table") continue;
     // Nothing further from the middle than this reaches a stack inside the line (a card's corner is 54 mm from
     // its middle; the widest thing on the table is under 0.5 m).
     if (hyp2(g.p[0], g.p[2]) > LINE.radius + (g.kind === "card" ? 0.06 : 0.5)) continue;
@@ -528,10 +536,43 @@ export const potPilePlace = (things: ThingsSlice, t: Thing, n: number, asked: { 
   return { ...place, pile: id, nth: nthOn(pile), overCap: true };
 };
 
+/**
+ * WHAT THE POT TAKES THAT IS NO STACK (the keys staked; the pot's roll brought back by a man) lies on the felt
+ * and in no pile: the place nearest the asked one, on the piles' grid, where its own outline is inside the
+ * line and REST_CLEAR_M from every stack of the pot and from what else lies in the ring. With none, the heap's
+ * free place as before the piles (freePotPlace).
+ * Before, toPot laid the keys as a stack is laid (MEASURED by tests/table.potpiles on 7fd386ba: on a pile of 3,
+ * their underside 18 mm over the felt, a pile's mark on them).
+ */
+export const potLoosePlace = (things: ThingsSlice, t: Thing, n: number, asked: { at: Flat; yaw: number } = potPlace(n)): { at: Flat; yaw: number } => {
+  const { pieces, bars } = readPot(things, t);
+  const q = qLying(asked.yaw);
+  const outlineAt = (x: number, z: number): Flat[] => footprintOf({ ...t, p: [x, t.p[1], z], q });
+  const first = outlineAt(asked.at[0], asked.at[1]);
+  if (first.length === 0) return freePotPlace(things, t, n);
+  let reach = 0;
+  for (const c of first) reach = Math.max(reach, hyp2(c[0] - asked.at[0], c[1] - asked.at[1]));
+  const fits = (x: number, z: number): boolean => {
+    if (hyp2(x, z) > LINE.radius) return false;
+    const poly = outlineAt(x, z);
+    for (const c of poly) if (hyp2(c[0], c[1]) > LINE.radius) return false;
+    for (const p of pieces) if (hyp2(p.x - x, p.z - z) <= reach + STACK_REACH_M + REST_CLEAR_M && gapBetween(poly, p.poly) < REST_CLEAR_M) return false;
+    for (const b of bars) if (hyp2(b.x - x, b.z - z) <= b.r + reach + REST_CLEAR_M && gapBetween(poly, b.poly) < REST_CLEAR_M) return false;
+    return true;
+  };
+  const steps = stepsOfGrid();
+  for (let s = 0; s < steps.length; s += 2) {
+    const x = asked.at[0] + steps[s] * PILE_GRID_M;
+    const z = asked.at[1] + steps[s + 1] * PILE_GRID_M;
+    if (fits(x, z)) return { at: [x, z], yaw: asked.yaw };
+  }
+  return freePotPlace(things, t, n);
+};
+
 /** One piece of money becomes the pot's and goes to its place in the middle. */
 export const toPot = (things: ThingsSlice, t: Thing, tick: number, clock: ClockNumbers, delayTicks = 0, by?: MoveBy) => {
   const n = potOf(things).length;
-  const place = markOnPile(things, t, n);
+  const place = t.kind === "stack" ? markOnPile(things, t, n) : potLoosePlace(things, t, n);
   t.data.spot = "pot";
   t.data.pile = -1;
   t.owner = null;
