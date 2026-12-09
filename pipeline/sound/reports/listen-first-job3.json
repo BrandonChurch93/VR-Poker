@@ -1,6 +1,6 @@
 {
-  "rows": 320,
-  "withFile": 560,
+  "rows": 319,
+  "withFile": 559,
   "first": [
     {
       "id": "B5.02",
@@ -3121,18 +3121,6 @@
       ]
     },
     {
-      "id": "F1.17",
-      "speaker": "Vince",
-      "spoken": "",
-      "files": [
-        "public/audio/opus/voice/F1.17.ogg",
-        "public/audio/mp3/voice/F1.17.mp3"
-      ],
-      "reasons": [
-        "a row with no word, bought alone and first on the lead's word (the lead's mails B582 (1) and B591, Dec 5, 2026): 0.87 s long; 1 burst of 0.27 s, no gap (MEASURED); not named stop-start by any of the four lines of B612 (2). UNKNOWN how it sounds; it is called by its row's id and never by a kind of sound until Brandon has heard it"
-      ]
-    },
-    {
       "id": "F1.18",
       "speaker": "Vince",
       "spoken": "",
@@ -3985,5 +3973,25 @@
     }
   ],
   "notMet": [],
-  "heldOut": []
+  "heldOut": [],
+  "outOnTheLeadsWord": [
+    {
+      "id": "F1.17",
+      "speaker": "Vince",
+      "script": "one breath out through the nose",
+      "take": "F1.17.take1.fourth",
+      "by": "the lead's mail B4697 (3), Dec 8, 2026, 11:04 PM MT",
+      "why": "the script asks \"one breath out through the nose\" and the take that shipped is pitched; NOT MET by name",
+      "cut": "audio/voice/cuts/F1.17.wav",
+      "cutOnDisk": true,
+      "inTheList": false,
+      "ear": "audio/trials/b4697/D2.r04.then.F1.17.wav",
+      "earOnDisk": true,
+      "measure": {
+        "sounding": 149,
+        "pitched": 54,
+        "in100": 36.241610738255034
+      }
+    }
+  ]
 }

@@ -59,7 +59,7 @@ import { LAUGH9, isLaugh9Row, laugh9Charged, laugh9Guard, isLaughTrial, laughSyl
 import { hearing } from "./lib/words.mjs";
 import { REST9, REST_TAKES, B3885_TAKES, b3885Guard, b4173Guard, b4173String, heldWithOtherWord, isRest9Row, rest9Charged, rest9Guard, restSettings, FIRST_SHIPS9, firstShips, B626, shipOrStay } from "./lib/rest.mjs";
 import { writeFaceFields } from "./facefields.mjs";
-import { NOWORD9, burstsOf, burstsLine, burstsWords, STOPSTART9, MEASURED_AGAIN, noWordReasons, SCENE_NOWORD9, sceneKeep, HUM9, humNotes, humLine } from "./lib/noword.mjs";
+import { NOWORD9, burstsOf, burstsLine, burstsWords, STOPSTART9, MEASURED_AGAIN, noWordReasons, SCENE_NOWORD9, sceneKeep, HUM9, humNotes, humLine, BREATH9, pitchedShare, pitchedWords, outOnTheLeadsWord } from "./lib/noword.mjs";
 import { restNow } from "./restplan.mjs";
 import { NOTE, NOTE_VOICE, NOTE_LAUGH, notePiece, noteGuard, noteMayBuy, noteCharged, marksOfPiece, notePlan, laughPlan, unitOf, VOICE_UNIT, isNoteRow, noteWhy } from "./lib/note.mjs";
 import { shipSound, shipVoice, shipDecodeTest, bandLevelFaults, listLevels, afterBandLines, noPlaceLines, NO_PLACE_ROWS, isBed, PEAK_MARGIN_DB, PEAK_HOLD_NOT, timingFlags, ruledTakeFlags, peakFlags, writeManifest, readManifest, setsOf, megabytes } from "./lib/ship.mjs";
@@ -2296,6 +2296,21 @@ const cmdShip = () => {
       m.notShipped = (m.notShipped ?? []).filter((x) => !(x.row === id && x.heldForItsWords));
       const held = sceneOk.get(scene) && heldForItsWords(JSON.parse(fs.readFileSync(path.join(P.voiceCuts, `${id}.json`), "utf8")));
       if (held) m.notShipped.push({ row: id, take: 1, heldForItsWords: true, why: `the line \`${id}\` has more than ${SECOND_WAY.moreWordsThan} words and neither the forced aligner nor a hearing's word times could place them: it is held out of the game's list until they are placed (${SECOND_WAY.rule}); its cut stays under audio/voice/cuts/ and the game treats the row as a stand-in` });
+      // The lead's mail B4697 (3): a row he names in pipeline/sound/rest/out-on-the-leads-word.json comes out of the
+      // game's list on his word (B626's stay does not hold it: the word is his own). Its cut, its record and every
+      // take of it stay where they are; its two shipped files and their data go. No call is made.
+      m.notShipped = (m.notShipped ?? []).filter((x) => !(x.row === id && x.outOnTheLeadsWord));
+      const outRow = outOnTheLeadsWord((f) => (fs.existsSync(path.join(root, f)) ? fs.readFileSync(path.join(root, f), "utf8") : null)).find((r) => r.id === id);
+      if (outRow) {
+        const cutOf = decodeFile(path.join(P.voiceCuts, `${id}.wav`));
+        const old = m.voice.find((v) => v.id === id);
+        for (const set of ctx.sets) fs.rmSync(path.join(root, old?.files?.[set.name]?.file ?? path.join("public/audio", set.name, "voice", `${id}.${set.ext}`)), { force: true });
+        for (const set of ctx.sets) fs.rmSync(path.join(P.ship, set.name, "voice", `${id}.json`), { force: true });
+        m.voice = m.voice.filter((v) => v.id !== id);
+        m.notShipped.push({ row: id, take: 1, outOnTheLeadsWord: true, why: `the row \`${id}\` is out of the game's list on the lead's word (${outRow.by}): ${outRow.why}. On its cut \`audio/voice/cuts/${id}.wav\`: ${pitchedWords(pitchedShare(cutOf.mono, cutOf.rate))}. The cut and its takes stay in the tree; the game treats the row as a stand-in. How it sounds: UNKNOWN` });
+        console.log(`${id}: out of the game's list on the lead's word (${BREATH9.out}); its cut stays under audio/voice/cuts/.`);
+        continue;
+      }
       if (!sceneOk.get(scene) || held) {
         const old = m.voice.find((v) => v.id === id);
         // The lead's ruling B626 (a): a row that is in the list is not taken out before its replacement is in.
