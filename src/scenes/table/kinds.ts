@@ -60,8 +60,10 @@ export const KINDS: Record<string, Kind> = {
   beer_case: k("table.thing.beer-bottle", "box", [0.267, 0.24, 0.2], 9, "fist", 0xc09a6b, { bounce: 0 }),
   bottle_opener: k("table.thing.bottle-opener", "box", [0.09, 0.004, 0.03], 0.05, "bottle opener", 0xc3c7d0, { bounce: 0.15 }),
   cap: k("table.thing.bottle-caps", "disc", [0.026, 0.006, 0.026], 0.002, "pinch", 0xe0b84e, { flat: true, drag: 0.4, bounce: 0, air: 0.3 }),
-  // A dart of the buy menu (kit/13-SHOP.md): thin and fast, so it is here for the sweep and its test.
-  dart: k("shop.item.darts", "box", [0.012, 0.012, 0.14], 0.022, "pinch", 0xcc3333, { bounce: 0.05 }),
+  // A dart of the buy menu (kit/13-SHOP.md): thin and fast, so it is here for the sweep and its test. Its breadth
+  // is the breadth of the dart as the shop draws it, flights and all (22 mm; tests/table.dartflights holds it no
+  // less than the drawn one): a place is given by the outline of what is drawn (the lead's B4819 (1)).
+  dart: k("shop.item.darts", "box", [0.022, 0.012, 0.14], 0.022, "pinch", 0xcc3333, { bounce: 0.05 }),
   // The bought things that are not a second copy of a thing above (kit/13-SHOP.md, section 5; the lead's rulings
   // of Dec 4, 2026, 4:27 PM MT and B357). Written by the shop's builder: the sizes are the real things', each
   // standing as it rests; the weights are the real things'. Until the hands unit builds a grip for a shape, the
