@@ -1,0 +1,170 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/line_px_and_the_folded_edges.py",
+ "toolSha256": "90e5fcf34555d5a8de41e2b421336c59cef129af83fee575cf76d526995fa1af",
+ "how": "--trace is trace_box.py's trace of a still; --fold is corner_fold_at_the_hold.py's reading on that trace (its linePx.rows name\nthe line's px); --edges is folded_edges_points_and_his_surface.py's reading of --glb (its heads.TIER.edges name the folded\nedges' triangles and end points; TIER is --json's tier, read from the reading by --glb's sha256). FOR EACH line px: the triangle\nthe trace names as drawn there, found in --glb's skin by its three points' places at rest (within 0.05 mm); whether that\ntriangle is ONE OF the folded edges' triangles, or SHARES AN EDGE with one, or SHARES A POINT with one (points at one place\nbeing one), or none; and the mm from its middle to the nearest folded edge's middle. SAID: the counts and each px as a row.\nnumpy, glbio.py (one folder up).",
+ "says": "the pale line's px at the carried hold (k60, gl, 26.3) against the standing raw rough file's edges folding over 90 deg at rest",
+ "trace": {
+  "file": "k60.tr.rough.right.json",
+  "sha256": "ac0e0bc865387fa783ca59eee2adb175ff629a5b29af4d3b6f99a015121210ad"
+ },
+ "still": {
+  "file": "k60F.rough.hold.png",
+  "sha256": "b5e7bf293c52eb0d393c25ce2a4ad94325dd4acaa600a17365af7b874381144e"
+ },
+ "tracedHead": {
+  "file": "w7.n.rough.glb",
+  "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+  "tier": "rough"
+ },
+ "head": {
+  "file": "donnie-head.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd"
+ },
+ "foldedEdges": 6,
+ "foldedEdgesTriangles": 10,
+ "linePx": 15,
+ "oneOfThem": 0,
+ "sharesAnEdge": 0,
+ "sharesAPoint": 0,
+ "none": 14,
+ "notFoundInTheFile": 1,
+ "rows": [
+  {
+   "px": [
+    873,
+    546
+   ],
+   "triangle": 1107,
+   "how": "none",
+   "mmToTheNearestFoldedEdgesMiddle": 1.0
+  },
+  {
+   "px": [
+    873,
+    547
+   ],
+   "triangle": 3963,
+   "how": "none",
+   "mmToTheNearestFoldedEdgesMiddle": 2.6
+  },
+  {
+   "px": [
+    873,
+    548
+   ],
+   "triangle": 3963,
+   "how": "none",
+   "mmToTheNearestFoldedEdgesMiddle": 2.6
+  },
+  {
+   "px": [
+    875,
+    548
+   ],
+   "triangle": 4022,
+   "how": "none",
+   "mmToTheNearestFoldedEdgesMiddle": 4.3
+  },
+  {
+   "px": [
+    868,
+    549
+   ],
+   "triangle": 1107,
+   "how": "none",
+   "mmToTheNearestFoldedEdgesMiddle": 1.0
+  },
+  {
+   "px": [
+    873,
+    549
+   ],
+   "triangle": 3963,
+   "how": "none",
+   "mmToTheNearestFoldedEdgesMiddle": 2.6
+  },
+  {
+   "px": [
+    867,
+    550
+   ],
+   "triangle": 1107,
+   "how": "none",
+   "mmToTheNearestFoldedEdgesMiddle": 1.0
+  },
+  {
+   "px": [
+    869,
+    550
+   ],
+   "triangle": 1106,
+   "how": "none",
+   "mmToTheNearestFoldedEdgesMiddle": 1.2
+  },
+  {
+   "px": [
+    866,
+    551
+   ],
+   "triangle": 1107,
+   "how": "none",
+   "mmToTheNearestFoldedEdgesMiddle": 1.0
+  },
+  {
+   "px": [
+    868,
+    551
+   ],
+   "triangle": 3959,
+   "how": "none",
+   "mmToTheNearestFoldedEdgesMiddle": 0.9
+  },
+  {
+   "px": [
+    866,
+    553
+   ],
+   "triangle": 3955,
+   "how": "none",
+   "mmToTheNearestFoldedEdgesMiddle": 1.1
+  },
+  {
+   "px": [
+    873,
+    555
+   ],
+   "triangle": 3948,
+   "how": "none",
+   "mmToTheNearestFoldedEdgesMiddle": 6.1
+  },
+  {
+   "px": [
+    858,
+    557
+   ],
+   "how": "notFoundInTheFile"
+  },
+  {
+   "px": [
+    873,
+    557
+   ],
+   "triangle": 3965,
+   "how": "none",
+   "mmToTheNearestFoldedEdgesMiddle": 7.4
+  },
+  {
+   "px": [
+    890,
+    557
+   ],
+   "triangle": 2929,
+   "how": "none",
+   "mmToTheNearestFoldedEdgesMiddle": 12.5
+  }
+ ],
+ "checkout": {
+  "commit": "c8bc0debd75849cfaab52f6fe429e6d60d2dfcb9",
+  "filesThatDifferFromTheCommit": 0
+ }
+}
