@@ -83323,6 +83323,132 @@
    "model": "small.en",
    "when": "Dec 8, 2026, 5:22 PM MT",
    "file": "out/work/sound/rest-cuts/F1.15.take1.remake/F1.15.wav"
+  },
+  "210e9aa19d35cb03854211fb4f05bf253b63ab09502d28d0dded5e5cf94562f4:small.en": {
+   "text": "Hahaha",
+   "words": [
+    {
+     "w": "Hahaha",
+     "start": 0,
+     "end": 0.86,
+     "p": 0.423
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 8, 2026, 8:13 PM MT",
+   "file": "audio/voice/source/F1.01.take1.third.wav"
+  },
+  "8acd0238f01c724e220808a2f4606e8bbd43e0ecc08a48e2d0e9f0224633169b:small.en": {
+   "text": "Hahaha",
+   "words": [
+    {
+     "w": "Hahaha",
+     "start": 0,
+     "end": 0.86,
+     "p": 0.428
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 8, 2026, 8:13 PM MT",
+   "file": "out/work/sound/rest-cuts/F1.01.take1.third/F1.01.wav"
+  },
+  "c6a74cc4d295eeccd4a9bdc30cfe845393d0a2bc1815ff315be36e7875a9e0fa:small.en": {
+   "text": "Ha, ha, ha, ha.",
+   "words": [
+    {
+     "w": "Ha,",
+     "start": 0,
+     "end": 0.48,
+     "p": 0.159
+    },
+    {
+     "w": "ha,",
+     "start": 0.6,
+     "end": 0.7,
+     "p": 0.926
+    },
+    {
+     "w": "ha,",
+     "start": 0.7,
+     "end": 1.02,
+     "p": 0.996
+    },
+    {
+     "w": "ha.",
+     "start": 1.02,
+     "end": 1.34,
+     "p": 0.994
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 8, 2026, 8:13 PM MT",
+   "file": "audio/voice/source/F1.02.take1.third.wav"
+  },
+  "e07bc93ddab11ac51d270888440812c45c3e7e3c541b5aea97782a7ded69bbcb:small.en": {
+   "text": "Ha ha ha ha!",
+   "words": [
+    {
+     "w": "Ha",
+     "start": 0,
+     "end": 0.44,
+     "p": 0.124
+    },
+    {
+     "w": "ha",
+     "start": 0.44,
+     "end": 0.68,
+     "p": 0.655
+    },
+    {
+     "w": "ha",
+     "start": 0.68,
+     "end": 1,
+     "p": 0.892
+    },
+    {
+     "w": "ha!",
+     "start": 1,
+     "end": 1.16,
+     "p": 0.612
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 8, 2026, 8:14 PM MT",
+   "file": "out/work/sound/rest-cuts/F1.02.take1.third/F1.02.wav"
+  },
+  "24caf1122cae6d6045c880b7ed01e9cdcf7fe3bc764b5ebba4c7cba83d1311f9:small.en": {
+   "text": "Hahaha",
+   "words": [
+    {
+     "w": "Hahaha",
+     "start": 0,
+     "end": 0.9,
+     "p": 0.437
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 8, 2026, 8:14 PM MT",
+   "file": "audio/voice/source/F1.17.take1.third.wav"
+  },
+  "aa97b9badd9358272ffee3d0f603951f78b07fa1ca0dbf4e620ab3e12d06dd35:small.en": {
+   "text": "Heh, heh.",
+   "words": [
+    {
+     "w": "Heh,",
+     "start": 0,
+     "end": 0.7,
+     "p": 0.442
+    },
+    {
+     "w": "heh.",
+     "start": 0.7,
+     "end": 0.92,
+     "p": 0.944
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 8, 2026, 8:14 PM MT",
+   "file": "out/work/sound/rest-cuts/F1.17.take1.third/F1.17.wav"
   }
  },
  "rows": {
