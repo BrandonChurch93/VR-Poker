@@ -198,7 +198,7 @@ const __STANDIN = (tier: string): number[] => {
 };
 describe("toothpick ride 2 search", () => {
   it("the carrier reads the candidates", () => {
-    const spec = JSON.parse(readFileSync(process.env.TPR2_SPEC!, "utf8")) as { part: string; cands: { id: string; step: number[]; full?: boolean; lines?: string[]; then?: string[] }[] };
+    const spec = JSON.parse(readFileSync(process.env.TPR2_SPEC!, "utf8")) as { part: string; cands: { id: string; step: number[]; full?: boolean; lines?: string[]; then?: string[]; between?: number[] }[] };
     const lines: string[] = [];
     const read = (tier: string, line: string, keep: boolean) => {
       const logs: string[] = [];
@@ -240,6 +240,32 @@ describe("toothpick ride 2 search", () => {
         }
         if (ok) for (const tier of TIERS) for (const line of cand.then ?? []) rows[`${tier}.${line}`] = read(tier, line, full);
         rec.standing = { film: __STAND.film, rough: __STAND.rough };
+        // bars F8 (lead's B5214 (e)): between the beats, the hold whole and the pulse part way; lines 585 and 596 read by
+        // their own code with that face set in place of the row's own (the two objects are put back after each read)
+        const mix = (facesLive as unknown as { LAUGH_MIX_BY_MAN?: Record<string, { hold: Record<string, number>; pulse: Record<string, number> }> }).LAUGH_MIX_BY_MAN?.Vince;
+        if (cand.between && mix && FACES_OWN_LAUGH) {
+          const own = FACES_OWN_LAUGH as Record<string, number>;
+          const jaw = LAUGH_AT_JAW_050 as Record<string, number>;
+          const keepOwn = { ...own }, keepJaw = { ...jaw };
+          const put = (o: Record<string, number>, f: Record<string, number>) => { for (const k of Object.keys(o)) delete o[k]; Object.assign(o, f); };
+          const faces: Record<string, Record<string, number>> = {};
+          for (const q of cand.between) {
+            const face: Record<string, number> = {};
+            for (const [n, w] of Object.entries(mix.hold)) face[n] = (face[n] ?? 0) + w;
+            for (const [n, w] of Object.entries(mix.pulse)) face[n] = (face[n] ?? 0) + w * q;
+            faces[String(q)] = face;
+            put(own, face); put(jaw, face);
+            try {
+              for (const tier of TIERS) {
+                rows[`${tier}.b585@${q}`] = read(tier, "585", true);
+                rows[`${tier}.b596@${q}`] = read(tier, "596", true);
+              }
+            } finally {
+              put(own, keepOwn); put(jaw, keepJaw);
+            }
+          }
+          rec.betweenFaces = faces;
+        }
       } else if (spec.part === "closed") {
         for (const tier of TIERS) for (const line of ["719", "540"]) rows[`${tier}.${line}`] = read(tier, line, full);
       } else {
@@ -554,6 +580,31 @@ ST_VZ = list(range(-24, 25, 3))
 ST_FINE = ([-4, -2, 0, 2, 4], [-1.0, -0.5, 0, 0.5, 1.0], [-2, -1, 0, 1, 2])
 ST_BOUND, ST_MOST_V, ST_PAIRS_A_V = 20.0, 60, 3
 ALL5 = ["540", "585", "596", "665", "719"]
+ST_BETWEEN = [0.25, 0.5, 0.75]
+
+
+def st_passes_f7(rec):
+    """F7 as the lead's B5214 narrows it: 585 and 596 green on both tiers and nothing F1 read green turned red."""
+    rows = rec["rows"]
+    return all(rows[f"{t}.{l}"]["ok"] for t in ("film", "rough") for l in ("585", "596")) and closed_ok(rec)
+
+
+def st_between(rec):
+    """F8: by tier and face, (585's own row green, its number, 596's showing crossings at the row's last tenth)."""
+    out = {}
+    for t in ("film", "rough"):
+        for q in ST_BETWEEN:
+            a = rec["rows"].get(f"{t}.b585@{q:g}"); b = rec["rows"].get(f"{t}.b596@{q:g}")
+            if a is None or b is None:
+                return None
+            sh = b.get("shows") or []
+            out[(t, q)] = (a["ok"], a.get("clear"), sum(sh[-2:]) if len(sh) >= 2 else None)
+    return out
+
+
+def st_between_red(rec):
+    b = st_between(rec)
+    return b is None or any((not ok) or n != 0 for ok, _, n in b.values())
 
 
 def st_214(work):
@@ -603,7 +654,7 @@ def st_candidates(work, part):
     if part == "st_pairs":  # F4
         vs = sorted(st_v_green(work), key=st_v_key)[:ST_MOST_V]
         js = [r for r in load(work, "st_j") if st_j_holds(r)]
-        out = []
+        out = [{"id": "named:placed", "step": [0] * 9, "lines": ALL5, "between": ST_BETWEEN}]
         for v in vs:
             t = key_t(v["step"])
             pairs = []
@@ -615,8 +666,8 @@ def st_candidates(work, part):
                 if max(abs(x) for x in S) <= ST_BOUND:
                     pairs.append((length(S), length(J), J, S))
             for _, _, J, S in sorted(pairs)[:ST_PAIRS_A_V]:
-                out.append({"id": f"p{len(out)}", "step": [*t, *J, *S], "v": v["v"], "vid": v["id"], "lines": ALL5})
-        if not out:
+                out.append({"id": f"p{len(out)}", "step": [*t, *J, *S], "v": v["v"], "vid": v["id"], "lines": ALL5, "between": ST_BETWEEN})
+        if len(out) == 1:
             sys.exit("no pair stands (no V with 596 green on both tiers at one of the two T, or no J that holds within S's bound): nothing to read (bars F4, F7)")
         return out
     sys.exit("unknown part " + part)
@@ -645,7 +696,16 @@ def st_laugh_cell(row):
 def print_stretch(work):
     P = print
     old = {("j" + r["id"]): r for r in st_214(work)}
-    js = load(work, "st_j"); vs = load(work, "st_v"); vf = load(work, "st_vfine"); ps = load(work, "st_pairs")
+    js = load(work, "st_j"); vs = load(work, "st_v"); vf = load(work, "st_vfine"); ps_all = load(work, "st_pairs")
+    ps = [r for r in ps_all if not r["id"].startswith("named:")]
+    placed = [r for r in ps_all if r["id"].startswith("named:")]
+
+    def say_between(rec, lead):
+        b = st_between(rec)
+        if b is None:
+            P(f"{lead}between the beats: NOT READ"); return
+        for t in ("film", "rough"):
+            P(f"{lead}{t}, the hold whole and the pulse at " + "; ".join(f"{q:g}: 585's measure {'green' if b[(t, q)][0] else 'RED'} ({b[(t, q)][1]:+.2f} mm), 596's showing crossings {b[(t, q)][2]}" for q in ST_BETWEEN))
     P('toothpick stretch ride: THE FORECAST\'S PRINT (toothpick_ride_2.py print_stretch; bars scratch/toothpick_stretch.bars.txt F1 to F7).')
     P("Steps in millimetres, added to the placed files' standing values. T the translation, J rideM.jawOpen, S added alike to rideM.mouthStretchLeft and Right, V = 0.36 J + 0.90 S.")
     for r in js[:1]:
@@ -701,8 +761,19 @@ def print_stretch(work):
                 diff += 0 if same else 1
         P(f"    a pair's whole read against its V's read (596 green or red, 665's open places by tenth, 540's laugh cell), a tier a time: {2 * len(ps) - diff} of {2 * len(ps)} the same" + ("" if diff == 0 else "; NOT THE SAME ON " + str(diff) + ": V's reads are not relied on"))
     P(f"    pairs that FORECAST 596 (585 and 596 green on both tiers): {len(fore)}; pairs that QUALIFY (all five lines green on both tiers): {len(qual)}")
-    if fore:
-        ch = sorted(fore, key=st_pair_key)[0]
+    passing = [r for r in ps if st_passes_f7(r)]
+    P(f"F7  AS THE LEAD'S B5214 NARROWS IT (585 and 596 green on both tiers; 719 green and 540's rest, scowl and sideEye cells true on both): {len(passing)} pairs pass.")
+    P(f"F8  BETWEEN THE BEATS (the hold whole, the pulse at 0.25, 0.5, 0.75; line 585's own row on that face, line 596's own row's last tenth on that face):")
+    for r in placed:
+        P("    the placed pair as it stands (for the side):")
+        say_rows(r, out := [])
+        for l in out: P(l)
+        say_between(r, "      ")
+        for q, f in (r.get("betweenFaces") or {}).items():
+            P(f"      the face at the pulse's {q}: " + ", ".join(f"{n} {w:.3f}".rstrip("0").rstrip(".") for n, w in sorted(f.items()) if w))
+    P(f"    of the {len(passing)} pairs that pass F7: F8 green on {sum(1 for r in passing if not st_between_red(r))}; of all {len(ps)} pairs read: F8 green on {sum(1 for r in ps if not st_between_red(r))}")
+    if passing:
+        ch = sorted(passing, key=st_pair_key)[0]
         P(f"F5  THE CHOSEN PAIR ({'it qualifies' if ch in qual else 'it does NOT qualify'}): {st_fmt(ch['step'])}; its V ({', '.join(f'{x:+g}' for x in ch['v'])})")
         say_rows(ch, out := [])
         for l in out: P(l)
@@ -711,9 +782,17 @@ def print_stretch(work):
             st = ch["standing"][t]
             w = lambda a, k0: [round(a[k] + ch["step"][k0 + k] / 1000, 6) for k in range(3)]
             P(f"      {t}, as the make would write it (metres): translation {w(st['t'], 0)}, rideM.jawOpen {w(st['j'], 3)}, mouthStretchLeft {w(st['sl'], 6)}, mouthStretchRight {w(st['sr'], 6)}")
-        P("RESULT BY THE BARS: F7. A PAIR FORECASTS 596. The chosen pair is to be made (T0 to T7 then read on the made files).")
+        say_between(ch, "      F8, the chosen pair: ")
+        if st_between_red(ch):
+            P("RESULT BY THE BARS: F8 IS RED ON THE CHOSEN PAIR. NOTHING IS MADE. The trial \"toothpick stretch ride\" is CLOSED UNMADE by name; lines 540, 585, 596, 665 and 719 stay NOT MET by name.")
+            others = [r for r in sorted(passing, key=st_pair_key) if not st_between_red(r)]
+            if others:
+                P(f"    for the lead (the bars do not let me take it): the first pair by F5's order that passes F7 with F8 green: {st_fmt(others[0]['step'])}")
+        else:
+            red = [f"{t} {l}" for t in ("film", "rough") for l in ("665", "540") if not ch["rows"][f"{t}.{l}"]["ok"]]
+            P("RESULT BY THE BARS: A PAIR PASSES F7 AND F8. The chosen pair is to be made (T0 to T7 then read on the made files)." + (" Red on it today and NOT MET by name on the made file: " + ", ".join(red) + "." if red else " All five lines are green on it on both tiers."))
     else:
-        P("RESULT BY THE BARS: F7. NO PAIR FORECASTS 596. NOTHING IS MADE. The trial \"toothpick stretch ride\" is CLOSED UNMADE by name; lines 540, 585, 596, 665 and 719 stay NOT MET by name.")
+        P("RESULT BY THE BARS: F7. NO PAIR PASSES. NOTHING IS MADE. The trial \"toothpick stretch ride\" is CLOSED UNMADE by name; lines 540, 585, 596, 665 and 719 stay NOT MET by name.")
 
 
 def print596(work):
