@@ -77,3 +77,32 @@ standing through the upper lip's skin in the laugh: at the shell's edge toward t
 5772, the root end) and its 5 middle points (rows 5773 to 5777), nearer the root end than the px of the row that are seen. It is a face between
 points; which of the two edges' points (rows 5768, 5773 at the front; 5772, 5777 behind) stand under the skin and which over is UNKNOWN (not probed).
 It is of my piece, not the head's. NOT MET by name still; no mend is drawn.
+
+## m378 read: the two readers pull apart on SR1 (1:00 AM MT, Dec 9)
+
+`m378.reading.txt` (by the key `m378.key.txt`; both readers are in, so the sheet's tool `srsheet.py` and the key are in the tree now). w2 puts the
+CONTROL nearer the copy in the laugh at 13.3 and 26.3; ka7 puts SR1 nearer in the same two rows; neither can tell at 70 degrees at 1x; both find the
+null row and the three speech rows the same px for px; both see no difference in the lower lip's edge. SR1 is not placed and not named.
+
+## The 3 px mark on Vince's upper lip: what more was read (12:58 to 1:07 AM MT, Dec 9)
+
+`lipmark.vt78.views.txt`, `shellthrough.py`, `shellthrough.vt78.txt`, `shellthrough.vt78.laugh.scan.txt`, `lipskin.py`, `lipskin.vt78.txt`.
+MEASURED: the mark stands in rough's still at 26.3 degrees alone: 0 px of the upper row stand apart from the row on the skin at 13.3 degrees from the
+same eye (rough and film) and 0 on film at 26.3 (proofP.mjs: the views seat and seat6 are one eye and one aim; the field alone differs).
+MEASURED in the head's own frame, the recipe's three laughs (laugh, laughGame, laughNow): of 7,475 places laid on shell 5's 23 triangles (grid at most
+0.97 mm) none has ONE skin or hollow triangle before it toward the front (none stands in the flesh); the places in sight are one piece that holds the
+tooth's lowest place and ends at y -100.2 mm; above it every place has two or more triangles before it; from 221 eyes (40 degrees to either side, 30
+over and under, by 5) no place stands in sight apart from the tooth. In the upper lip's middle the skin holds no edge held by one triangle only and no
+doubled points that stand apart in the laughs; the same triangles turn their underside to the front in the head's pair x as in VT78.
+So: the two probe draws say the 3 px are shell 5's paint; the geometry read at a 1 mm grid finds no piece of the shell before the skin. What lets a
+sliver thinner than that into the still at 26.3 and not at 13.3 is UNKNOWN (the draw's own face is the game's line C6.21 at its peak, not one of the
+recipe's three; proofP.mjs --lights would write the shapes' weights and the head's place for one draw: not run).
+
+## The pale px on Sal's lower lip that m378's readers named (1:05 AM MT, Dec 9)
+
+`palepx.sal.m378.txt` (the stills already drawn for sheet 7; no draw). MEASURED: row 4's px is still px (562,562) of the laugh from the seat at 70
+degrees, 190,127,90 on skin of 171,78,54; row 6's are (540,686), (539,699), (539,700) of the widest speech shape at 26.3. In the parts picture each
+reads 196,201,177 on the skin's 208,191,191: toward the lower row's green. They are the same px in the control and in SR1 with the flap. So they are
+slivers of the lower row's paint on the lip's skin in the standing rough, of the same kind as Vince's mark; in the stills at 13.3 degrees no px on the
+lower lip leans to the lower row. The file lists every small piece of the kind near the mouth in all eight stills of each cell (other pieces lean to
+the upper row, the gums, the hollow's rim). What lets them into the still is UNKNOWN, as for Vince's.

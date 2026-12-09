@@ -1,0 +1,28 @@
+m378 (sheets/mouth1 0de4be90, sal_rough_sheet_7.png): both readers' answers read by the key (m378.key.txt), 1:00 AM MT, Dec 9.
+The answers are the clerk's files: w2_m378.txt 29,439 bytes, sha256 begins 74ec22a0bf4d (a first copy of 29,342 bytes, sha256 begins 2147320c7870,
+differed in two lines: its row 4 note and its NOT DONE 7); ka7_m378.txt 38,022 bytes, sha256 begins 9f7c44274c51.
+
+row  view              A        B        w2 nearer the copy              ka7 nearer the copy
+1    laugh 13.3        SR1      control  B = control                     A = SR1
+2    laugh 13.3, side  control  control  NEITHER (0 px differ)           NEITHER (0 px differ)      the null row
+3    laugh 26.3        control  SR1      A = control                     B = SR1
+4    laugh 70          control  SR1      NEITHER by eye, CANNOT TELL     CANNOT TELL at 1x (B = SR1 at 2x)
+5    speech 13.3       control  SR1      NEITHER (0 px differ)           NEITHER (0 px differ)      the same px by the build
+6    speech 26.3       SR1      control  NEITHER (0 px differ)           NEITHER (0 px differ)      the same px by the build
+7    speech 70         SR1      control  NEITHER (0 px differ)           NEITHER (0 px differ)      the same px by the build
+
+The two pull apart on SR1. w2 (STATED by w2): "the cell named is the one whose lower teeth stand lower, as R's thin sliver does"; MEASURED by w2:
+the lower strip's height over the upper row's height: R 0.278; row 1 SR1 0.333, control 0.256; row 3 control 0.250, SR1 0.350.
+ka7, MEASURED by ka7: the lower strip's height over W: R 0.030; row 1 SR1 0.032, control 0.025; row 3 SR1 0.035, control 0.025; over the upper row's
+height: R 0.353; row 1 SR1 0.333, control 0.256; row 3 SR1 0.368, control 0.263.
+Both: the null row holds; rows 5 to 7 are 0 px apart; the lower lip's edge "NO DIFFERENCE SEEN" in every row; the cells differ on the lower teeth's
+strip alone (1,645 / 443 / 59 px, as the draw print counts).
+Taken (the choice cheapest to undo, said to the lead at 1:00 AM): SR1 is not placed and not named; the record, the test and Sal's two red rows stay.
+
+What both put first against the copy in both cells: teeth as flat beige or grey-beige blocks with straight edges, no lighter than the lower lip (lower
+teeth 0.97 to 1.18 of the lower lip's Lum by ka7, 1.02 to 1.19 by w2; R 1.39 and 1.44); the laugh's lower teeth one band, not separate teeth; the upper
+lip's underside a dark red-brown band or slab, ragged, with thin straight streaks or pale dashes above the cigar; a flat red-brown panel standing
+inside the left corner with a thin light straight line on its edge; the lower lip's edge in straight runs; in the speech rows a pale tooth-coloured
+triangle (121 px by ka7, 132 by w2, at 13.3) and a dark red wedge between pointed flaps of the upper lip above the cigar; a spike at the lower strip's
+left end in the side view; 1 pale px on the lower lip in row 4 at cell (147,73) (both), 3 pale px on the lower lip in row 6 (ka7); 2 dark px on the
+tooth row's top in row 7 (both).

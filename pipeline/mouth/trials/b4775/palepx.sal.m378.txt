@@ -1,0 +1,55 @@
+Sal's rough, the pale px on the lower lip that m378's readers named (cells as drawn, so still px = cell px + the crop's corner). Lit px and the parts picture's px beside it.
+  row 4, the laugh from the seat at 70 degrees, cell (147,73); sf_ctl; still px (562,562): lit [190, 127, 90], left [171, 78, 54], right [171, 79, 55], over [173, 80, 55], under [167, 77, 53]; parts [196, 201, 177], left [208, 191, 191], right [208, 191, 191]
+  row 4, the laugh from the seat at 70 degrees, cell (147,73); sf_SR1; still px (562,562): lit [191, 128, 91], left [171, 78, 54], right [171, 79, 55], over [173, 80, 55], under [167, 77, 53]; parts [196, 201, 177], left [208, 191, 191], right [208, 191, 191]
+  row 6, the widest speech shape at 26.3, cell (150,88), (149,101), (149,102); sf_ctl; still px (540,686): lit [238, 172, 140], left [246, 144, 110], right [240, 128, 96], over [235, 116, 86], under [248, 153, 119]; parts [196, 201, 177], left [208, 191, 191], right [208, 191, 191]
+  row 6, the widest speech shape at 26.3, cell (150,88), (149,101), (149,102); sf_ctl; still px (539,699): lit [232, 173, 138], left [231, 143, 106], right [237, 152, 115], over [238, 152, 115], under [230, 173, 138]; parts [196, 201, 177], left [208, 191, 191], right [208, 191, 191]
+  row 6, the widest speech shape at 26.3, cell (150,88), (149,101), (149,102); sf_ctl; still px (539,700): lit [230, 173, 138], left [230, 141, 105], right [233, 147, 110], over [232, 173, 138], under [229, 141, 104]; parts [196, 201, 177], left [208, 191, 191], right [208, 191, 191]
+  row 6, the widest speech shape at 26.3, cell (150,88), (149,101), (149,102); sf_SR1; still px (540,686): lit [238, 172, 140], left [246, 144, 110], right [240, 128, 96], over [235, 116, 86], under [248, 153, 119]; parts [196, 201, 177], left [208, 191, 191], right [208, 191, 191]
+  row 6, the widest speech shape at 26.3, cell (150,88), (149,101), (149,102); sf_SR1; still px (539,699): lit [232, 173, 138], left [231, 143, 106], right [237, 152, 115], over [238, 152, 115], under [230, 173, 138]; parts [196, 201, 177], left [208, 191, 191], right [208, 191, 191]
+  row 6, the widest speech shape at 26.3, cell (150,88), (149,101), (149,102); sf_SR1; still px (539,700): lit [230, 173, 138], left [230, 141, 105], right [233, 147, 110], over [232, 173, 138], under [229, 141, 104]; parts [196, 201, 177], left [208, 191, 191], right [208, 191, 191]
+
+Every small piece (20 px or fewer, joined 8-way) of px in the parts picture that stands off the skin's 208,191,191 by more than 6 and lies within 60 px of the teeth's px (red or green in the parts picture): which way its colour leans says the part (red = upper row, green = lower row). The parts palette is proofP.mjs's: skin grey, upper row red, lower row green, tongue yellow, gums magenta, hollow white, the loop orange.
+  sf_ctl/sal_rough_left34_F1.03_f124.parts.png: 1 piece(s)
+      11 px at x 252..256, y 487..492, parts [197, 201, 201] leans green (lower row), lit [99, 39, 24]
+  sf_ctl/sal_rough_seat1_F1.03_f124.parts.png: 5 piece(s)
+      1 px at x 581..581, y 523..523, parts [220, 202, 202] leans other [12.0, 11.0, 11.0], lit [152, 68, 45]
+      3 px at x 568..570, y 532..534, parts [190, 201, 201] leans green (lower row), lit [123, 53, 33]
+      1 px at x 565..565, y 534..534, parts [220, 175, 175] leans red (upper row), lit [182, 108, 76]
+      1 px at x 567..567, y 536..536, parts [204, 201, 201] leans green (lower row), lit [90, 35, 21]
+      1 px at x 562..562, y 562..562, parts [196, 201, 177] leans green (lower row), lit [190, 127, 90]
+  sf_ctl/sal_rough_seat1_speechWidest.parts.png: 1 piece(s)
+      2 px at x 571..572, y 590..591, parts [220, 202, 202] leans other [12.0, 11.0, 11.0], lit [221, 125, 91]
+  sf_ctl/sal_rough_seat6_F1.03_f124.parts.png: 4 piece(s)
+      2 px at x 720..721, y 498..499, parts [199, 201, 201] leans green (lower row), lit [111, 46, 28]
+      3 px at x 713..715, y 505..507, parts [199, 201, 201] leans green (lower row), lit [98, 39, 23]
+      1 px at x 764..764, y 507..507, parts [220, 176, 201] leans red (upper row), lit [167, 81, 54]
+      1 px at x 772..772, y 522..522, parts [220, 176, 201] leans red (upper row), lit [175, 87, 59]
+  sf_ctl/sal_rough_seat6_speechWidest.parts.png: 1 piece(s)
+      4 px at x 940..940, y 618..621, parts [197, 178, 177] leans other [-11.0, -13.0, -14.0], lit [140, 74, 55]
+  sf_ctl/sal_rough_seat_F1.03_f124.parts.png: 1 piece(s)
+      7 px at x 625..631, y 518..524, parts [199, 201, 201] leans green (lower row), lit [117, 50, 31]
+  sf_ctl/sal_rough_seat_speechWidest.parts.png: 2 piece(s)
+      1 px at x 540..540, y 686..686, parts [196, 201, 177] leans green (lower row), lit [238, 172, 140]
+      2 px at x 539..539, y 699..700, parts [196, 201, 177] leans green (lower row), lit [232, 173, 138]
+  sf_SR1/sal_rough_left34_F1.03_f124.parts.png: 1 piece(s)
+      11 px at x 252..256, y 487..492, parts [197, 201, 201] leans green (lower row), lit [99, 39, 24]
+  sf_SR1/sal_rough_seat1_F1.03_f124.parts.png: 5 piece(s)
+      1 px at x 581..581, y 523..523, parts [220, 202, 202] leans other [12.0, 11.0, 11.0], lit [152, 68, 45]
+      3 px at x 568..570, y 532..534, parts [190, 201, 201] leans green (lower row), lit [123, 53, 33]
+      1 px at x 565..565, y 534..534, parts [220, 175, 175] leans red (upper row), lit [182, 108, 76]
+      1 px at x 567..567, y 536..536, parts [204, 201, 201] leans green (lower row), lit [90, 35, 21]
+      1 px at x 562..562, y 562..562, parts [196, 201, 177] leans green (lower row), lit [191, 128, 91]
+  sf_SR1/sal_rough_seat1_speechWidest.parts.png: 1 piece(s)
+      2 px at x 571..572, y 590..591, parts [220, 202, 202] leans other [12.0, 11.0, 11.0], lit [221, 125, 91]
+  sf_SR1/sal_rough_seat6_F1.03_f124.parts.png: 4 piece(s)
+      2 px at x 720..721, y 498..499, parts [199, 201, 201] leans green (lower row), lit [111, 46, 28]
+      3 px at x 713..715, y 505..507, parts [199, 201, 201] leans green (lower row), lit [98, 39, 23]
+      1 px at x 764..764, y 507..507, parts [220, 176, 201] leans red (upper row), lit [167, 81, 54]
+      1 px at x 772..772, y 522..522, parts [220, 176, 201] leans red (upper row), lit [175, 87, 59]
+  sf_SR1/sal_rough_seat6_speechWidest.parts.png: 1 piece(s)
+      4 px at x 940..940, y 618..621, parts [197, 178, 177] leans other [-11.0, -13.0, -14.0], lit [140, 74, 55]
+  sf_SR1/sal_rough_seat_F1.03_f124.parts.png: 1 piece(s)
+      7 px at x 625..631, y 518..524, parts [199, 201, 201] leans green (lower row), lit [117, 50, 31]
+  sf_SR1/sal_rough_seat_speechWidest.parts.png: 2 piece(s)
+      1 px at x 540..540, y 686..686, parts [196, 201, 177] leans green (lower row), lit [238, 172, 140]
+      2 px at x 539..539, y 699..700, parts [196, 201, 177] leans green (lower row), lit [232, 173, 138]

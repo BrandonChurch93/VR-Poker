@@ -1,0 +1,14 @@
+VT78/vince-head.rough.glb face rest: points 6240, skin+hollow triangles 7071; edges held by one triangle only (welded by rest place): 538, of them in the box (x within 6 mm of -0.9, y -106 to -88, z over 40 mm): 0 []; skin points that share a rest place and stand apart in this face: 0 (greatest 0 mm), in the box 0 []
+VT78/vince-head.rough.glb face laugh: points 6240, skin+hollow triangles 7071; edges held by one triangle only (welded by rest place): 538, of them in the box (x within 6 mm of -0.9, y -106 to -88, z over 40 mm): 0 []; skin points that share a rest place and stand apart in this face: 1 (greatest 0.1005 mm), in the box 0 []
+VT78/vince-head.rough.glb face laughNow: points 6240, skin+hollow triangles 7071; edges held by one triangle only (welded by rest place): 538, of them in the box (x within 6 mm of -0.9, y -106 to -88, z over 40 mm): 0 []; skin points that share a rest place and stand apart in this face: 1 (greatest 0.8008 mm), in the box 0 []
+inx/vince-head.rough.glb face rest: points 7439, skin+hollow triangles 7823; edges held by one triangle only (welded by rest place): 538, of them in the box (x within 6 mm of -0.9, y -106 to -88, z over 40 mm): 0 []; skin points that share a rest place and stand apart in this face: 0 (greatest 0 mm), in the box 0 []
+inx/vince-head.rough.glb face laugh: points 7439, skin+hollow triangles 7823; edges held by one triangle only (welded by rest place): 538, of them in the box (x within 6 mm of -0.9, y -106 to -88, z over 40 mm): 0 []; skin points that share a rest place and stand apart in this face: 2 (greatest 2.0367 mm), in the box 0 []
+inx/vince-head.rough.glb face laughNow: points 7439, skin+hollow triangles 7823; edges held by one triangle only (welded by rest place): 538, of them in the box (x within 6 mm of -0.9, y -106 to -88, z over 40 mm): 0 []; skin points that share a rest place and stand apart in this face: 2 (greatest 4.1375 mm), in the box 0 []
+
+Skin triangles that turn their back to the front in a face (the normal's z over 0 at rest and under 0 in the face), in the box x within 8 mm of -0.9, y -104 to -88, z over 38 mm:
+  VT78 face laugh: skin triangles in the box 29; with their back to the front in the face 14; turned by the face 9
+  VT78 face laughGame: skin triangles in the box 29; with their back to the front in the face 14; turned by the face 9
+  VT78 face laughNow: skin triangles in the box 29; with their back to the front in the face 15; turned by the face 10
+  inx face laugh: skin triangles in the box 30; with their back to the front in the face 14; turned by the face 9
+  inx face laughGame: skin triangles in the box 30; with their back to the front in the face 14; turned by the face 9
+  inx face laughNow: skin triangles in the box 30; with their back to the front in the face 15; turned by the face 10

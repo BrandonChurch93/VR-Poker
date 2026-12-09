@@ -1,0 +1,6 @@
+/tmp/vinB/VT78/vince-head.rough.glb: part 1, shell 5: 15 points (rows 5768 to 5782), 23 triangles; skin and hollow triangles 7071
+  face laugh: 7475 sample places, grid step at most 0.97 mm
+    crossings toward the front (0, 0, 1): none 5657, one 0, two 1697, more 121; in sight by all three rays: 5563
+    four or more: 121 places; x -17.00 to -0.49, y -97.95 to -96.13, z 38.04 to 49.97 mm; from the nearest skin or hollow triangle 0.86 to 10.83 mm; on triangles of points [5768, 5769, 5770, 5771, 5772, 5773, 5774, 5775, 5776, 5777]
+    scan of single rays, the eye from 40 degrees to one side to 40 to the other and from 30 under to 30 over, by 5 degrees (221 eyes): eyes with a piece in sight apart from the tooth: 0
+    the piece with the lowest place: 5563 places; x -17.00 to -0.63, y -112.22 to -100.17, z 38.93 to 49.99 mm; from the nearest skin or hollow triangle 2.49 to 15.12 mm; on triangles of points [5768, 5769, 5770, 5771, 5772, 5773, 5774, 5775, 5776, 5777, 5778, 5779, 5780, 5781, 5782]
