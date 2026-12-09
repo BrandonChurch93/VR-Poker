@@ -25,6 +25,23 @@ const FAN = "fan.You";
  * with the top one (8.6 mm) by the arriving hand in the three ticks before the hold; the lead has the number.
  */
 const UNDER_HEIGHT_MM = 1;
+/**
+ * And it is not pushed along the felt by the hand that comes for the top one (the lead's B4251, Dec 8, 2026): by the
+ * tick the hand has the top one, the lower one has moved along the felt by at most this, in mm. The bar is the table's
+ * own for a thing that is not the one taken (tests/table.mousepress.test.ts, BAR_M 1 mm; the taken stack has 10 mm there).
+ * RED BY NAME when written, MEASURED on seed 5: 5.13 mm. The trace (grip point = gripPointOf(wrist), the point the
+ * table's step hands to pushWith for an empty hand; a stack is 6 mm thick, its reach to a hand 76.5 mm):
+ *   tick 4686 to 4687: the empty hand's grip point comes down to 796.03 mm, 12.8 mm along the felt in the tick; its flat
+ *     (25 mm lower, 771.03) is under the top of the upper stack (776.00): pushWith gives the upper stack 0.171 m/s.
+ *   tick 4687 to 4688: grip 792.51, 5.6 mm along; its flat (767.51) is under the top of the lower stack (770.00) too:
+ *     pushWith gives both 0.191 m/s. Tick 4688 to 4689: 0.9 mm along, both 0.044 m/s. Then the hand stands
+ *     (grip 791.93, 31.5 mm from the lower stack's middle and 46.3 mm from the upper one's) until it has the upper one
+ *     at tick 4693. Upper stack 8.6 mm, lower stack 5.13 mm, both along the hand's way. The lower one stands still in the
+ *     tick the upper one alone is pushed (4687): the upper one does not drag it.
+ * So the mover is the table's rule for the flat of an empty hand (queries.ts, pushWith), working as written, fed by the
+ * way the mouse's hand comes in: still going along the felt after its flat is under the stacks' tops. The way is the hands'.
+ */
+const UNDER_ALONG_MM = 1;
 const hz = config.clock.tickHz;
 const feltY = config.seat.tableHeightM;
 const codeOf = (what: MouseDo) => mouseKeys.keys.find((k) => k.do === what)!.codes[0];
@@ -312,6 +329,7 @@ describe("a whole hand by mouse hands and keys on the real table, against the re
     console.log(p.tookTop.map((t) => `tick ${t.tick}: pressed ${t.pressed}, the hand took ${t.took}; ${t.pressed} moved ${t.underUpMm.toFixed(2)} mm in height, ${t.underAlongMm.toFixed(2)} mm along the felt`).join("; "));
     expect(p.tookTop.length, "a press on a stack with another of his on it").toBeGreaterThan(0);
     for (const t of p.tookTop) expect(t.underUpMm, `${t.pressed} under ${t.took} at tick ${t.tick}, height`).toBeLessThanOrEqual(UNDER_HEIGHT_MM);
+    for (const t of p.tookTop) expect(t.underAlongMm, `${t.pressed} under ${t.took} at tick ${t.tick}, along the felt`).toBeLessThanOrEqual(UNDER_ALONG_MM);
     expect(kinds(p)).toEqual(["ante_paid", "move:call", "move:call", "cards_swapped", "move:raise", "move:call", "hand_shown", "hand_ended"]);
   }, LONG);
 
