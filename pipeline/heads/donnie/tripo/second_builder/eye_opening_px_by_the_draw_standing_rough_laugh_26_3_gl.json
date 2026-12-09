@@ -1,0 +1,432 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/eye_opening_px_by_the_draw.py",
+ "toolSha256": "8c95e4547b5692715bee50e3913dec4587dba19ebc9b990245b5e01fdd3bc7d9",
+ "says": "the standing rough head (raw, no mouth) on the page tree /tmp/w/j2, the laugh's peak from the seat, gl, 26.3, the far eye (the picture's left): the px the reader takes as the opening, by the draw that shows there",
+ "still": {
+  "file": "e1.std.rough.laugh.26.3.png",
+  "sha256": "0197e8581e696ecb1e84ad8f7bc75a10babf93d27ac487145965b232eac06a98"
+ },
+ "trace": {
+  "file": "trace.rough.json",
+  "sha256": "841db87cfbd6e88a9960f556cbe5b21e7f0cfbeda80e70f5dac7d77f2fdcd082",
+  "head": {
+   "file": "w7.rough.glb",
+   "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "tier": "rough"
+  },
+  "pxTraced": 2304
+ },
+ "box": [
+  700,
+  378,
+  764,
+  414
+ ],
+ "theReadersOwnReadingOfThisBox": {
+  "box": [
+   700,
+   378,
+   764,
+   414
+  ],
+  "darkPx": 252,
+  "whitePx": 296,
+  "openingPx": 548,
+  "darkOverOpening": 0.46,
+  "openingsWidthPx": 51,
+  "openingsTallestColumnPx": 19,
+  "tallestOverWidth": 0.373,
+  "openingsColumns": [
+   701,
+   751
+  ],
+  "discsColumns": [
+   726,
+   746
+  ],
+  "darksWidestRowPx": 27,
+  "darksTallestColumnPx": 16,
+  "whiteLeftOfTheDiscOverWidth": 0.49,
+  "whiteRightOfTheDiscOverWidth": 0.098,
+  "darkPxOfTheBoxNotJoined": 0,
+  "boxsEdgeTouched": false
+ },
+ "openingPx": 548,
+ "openingPxByTheDraw": {
+  "eyeball_R": {
+   "dark": 218,
+   "white": 182
+  },
+  "head 0": {
+   "dark": 34,
+   "white": 114
+  }
+ },
+ "openingPxABallDraws": 400,
+ "openingPxNoBallDraws": 148,
+ "tallestColumn": {
+  "x": 729,
+  "px": 19,
+  "pxABallDraws": 14,
+  "byTheDraw": {
+   "eyeball_R": {
+    "dark": 14,
+    "white": 0
+   },
+   "head 0": {
+    "dark": 2,
+    "white": 3
+   }
+  },
+  "fromTheTopDown": [
+   [
+    388,
+    "dark",
+    "head 0"
+   ],
+   [
+    389,
+    "dark",
+    "head 0"
+   ],
+   [
+    390,
+    "dark",
+    "eyeball_R"
+   ],
+   [
+    391,
+    "dark",
+    "eyeball_R"
+   ],
+   [
+    392,
+    "dark",
+    "eyeball_R"
+   ],
+   [
+    393,
+    "dark",
+    "eyeball_R"
+   ],
+   [
+    394,
+    "dark",
+    "eyeball_R"
+   ],
+   [
+    395,
+    "dark",
+    "eyeball_R"
+   ],
+   [
+    396,
+    "dark",
+    "eyeball_R"
+   ],
+   [
+    397,
+    "dark",
+    "eyeball_R"
+   ],
+   [
+    398,
+    "dark",
+    "eyeball_R"
+   ],
+   [
+    399,
+    "dark",
+    "eyeball_R"
+   ],
+   [
+    400,
+    "dark",
+    "eyeball_R"
+   ],
+   [
+    401,
+    "dark",
+    "eyeball_R"
+   ],
+   [
+    402,
+    "dark",
+    "eyeball_R"
+   ],
+   [
+    403,
+    "dark",
+    "eyeball_R"
+   ],
+   [
+    404,
+    "white",
+    "head 0"
+   ],
+   [
+    405,
+    "white",
+    "head 0"
+   ],
+   [
+    406,
+    "white",
+    "head 0"
+   ]
+  ]
+ },
+ "columns": [
+  {
+   "x": 701,
+   "px": 3,
+   "pxABallDraws": 0
+  },
+  {
+   "x": 702,
+   "px": 3,
+   "pxABallDraws": 0
+  },
+  {
+   "x": 703,
+   "px": 3,
+   "pxABallDraws": 0
+  },
+  {
+   "x": 704,
+   "px": 3,
+   "pxABallDraws": 0
+  },
+  {
+   "x": 705,
+   "px": 3,
+   "pxABallDraws": 0
+  },
+  {
+   "x": 706,
+   "px": 3,
+   "pxABallDraws": 0
+  },
+  {
+   "x": 707,
+   "px": 3,
+   "pxABallDraws": 0
+  },
+  {
+   "x": 709,
+   "px": 3,
+   "pxABallDraws": 2
+  },
+  {
+   "x": 710,
+   "px": 5,
+   "pxABallDraws": 3
+  },
+  {
+   "x": 711,
+   "px": 8,
+   "pxABallDraws": 4
+  },
+  {
+   "x": 712,
+   "px": 13,
+   "pxABallDraws": 5
+  },
+  {
+   "x": 713,
+   "px": 15,
+   "pxABallDraws": 6
+  },
+  {
+   "x": 714,
+   "px": 15,
+   "pxABallDraws": 6
+  },
+  {
+   "x": 715,
+   "px": 16,
+   "pxABallDraws": 8
+  },
+  {
+   "x": 716,
+   "px": 16,
+   "pxABallDraws": 9
+  },
+  {
+   "x": 717,
+   "px": 15,
+   "pxABallDraws": 10
+  },
+  {
+   "x": 718,
+   "px": 15,
+   "pxABallDraws": 10
+  },
+  {
+   "x": 719,
+   "px": 15,
+   "pxABallDraws": 11
+  },
+  {
+   "x": 720,
+   "px": 15,
+   "pxABallDraws": 11
+  },
+  {
+   "x": 721,
+   "px": 15,
+   "pxABallDraws": 12
+  },
+  {
+   "x": 722,
+   "px": 16,
+   "pxABallDraws": 13
+  },
+  {
+   "x": 723,
+   "px": 16,
+   "pxABallDraws": 13
+  },
+  {
+   "x": 724,
+   "px": 14,
+   "pxABallDraws": 11
+  },
+  {
+   "x": 725,
+   "px": 11,
+   "pxABallDraws": 8
+  },
+  {
+   "x": 726,
+   "px": 15,
+   "pxABallDraws": 12
+  },
+  {
+   "x": 727,
+   "px": 17,
+   "pxABallDraws": 14
+  },
+  {
+   "x": 728,
+   "px": 18,
+   "pxABallDraws": 14
+  },
+  {
+   "x": 729,
+   "px": 19,
+   "pxABallDraws": 14
+  },
+  {
+   "x": 730,
+   "px": 19,
+   "pxABallDraws": 14
+  },
+  {
+   "x": 731,
+   "px": 19,
+   "pxABallDraws": 14
+  },
+  {
+   "x": 732,
+   "px": 16,
+   "pxABallDraws": 13
+  },
+  {
+   "x": 733,
+   "px": 12,
+   "pxABallDraws": 12
+  },
+  {
+   "x": 734,
+   "px": 12,
+   "pxABallDraws": 12
+  },
+  {
+   "x": 735,
+   "px": 12,
+   "pxABallDraws": 12
+  },
+  {
+   "x": 736,
+   "px": 12,
+   "pxABallDraws": 12
+  },
+  {
+   "x": 737,
+   "px": 12,
+   "pxABallDraws": 12
+  },
+  {
+   "x": 738,
+   "px": 11,
+   "pxABallDraws": 11
+  },
+  {
+   "x": 739,
+   "px": 11,
+   "pxABallDraws": 11
+  },
+  {
+   "x": 740,
+   "px": 11,
+   "pxABallDraws": 10
+  },
+  {
+   "x": 741,
+   "px": 11,
+   "pxABallDraws": 9
+  },
+  {
+   "x": 742,
+   "px": 10,
+   "pxABallDraws": 8
+  },
+  {
+   "x": 743,
+   "px": 11,
+   "pxABallDraws": 9
+  },
+  {
+   "x": 744,
+   "px": 10,
+   "pxABallDraws": 8
+  },
+  {
+   "x": 745,
+   "px": 10,
+   "pxABallDraws": 8
+  },
+  {
+   "x": 746,
+   "px": 9,
+   "pxABallDraws": 7
+  },
+  {
+   "x": 747,
+   "px": 7,
+   "pxABallDraws": 7
+  },
+  {
+   "x": 748,
+   "px": 7,
+   "pxABallDraws": 6
+  },
+  {
+   "x": 749,
+   "px": 6,
+   "pxABallDraws": 4
+  },
+  {
+   "x": 750,
+   "px": 4,
+   "pxABallDraws": 3
+  },
+  {
+   "x": 751,
+   "px": 3,
+   "pxABallDraws": 2
+  }
+ ],
+ "tallestColumnOfBallPxAlone": 14
+}

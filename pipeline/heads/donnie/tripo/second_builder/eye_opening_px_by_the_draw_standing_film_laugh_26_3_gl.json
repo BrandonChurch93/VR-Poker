@@ -1,0 +1,382 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/eye_opening_px_by_the_draw.py",
+ "toolSha256": "8c95e4547b5692715bee50e3913dec4587dba19ebc9b990245b5e01fdd3bc7d9",
+ "says": "the standing film head (raw, no mouth) on the page tree /tmp/w/j2, the laugh's peak from the seat, gl, 26.3, the far eye (the picture's left): the px the reader takes as the opening, by the draw that shows there",
+ "still": {
+  "file": "e1.std.film.laugh.26.3.png",
+  "sha256": "1479d6d7900a812fcbc6a2d7a116cde93b520df0d987501195b2bd7f7f77e867"
+ },
+ "trace": {
+  "file": "trace.film.json",
+  "sha256": "9569ee77e801b6087ec668f21bbcfd641015712a014adbf8162fbfe9339167c7",
+  "head": {
+   "file": "w7.film.glb",
+   "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+   "tier": "film"
+  },
+  "pxTraced": 2304
+ },
+ "box": [
+  700,
+  378,
+  764,
+  414
+ ],
+ "theReadersOwnReadingOfThisBox": {
+  "box": [
+   700,
+   378,
+   764,
+   414
+  ],
+  "darkPx": 189,
+  "whitePx": 208,
+  "openingPx": 397,
+  "darkOverOpening": 0.476,
+  "openingsWidthPx": 46,
+  "openingsTallestColumnPx": 13,
+  "tallestOverWidth": 0.283,
+  "openingsColumns": [
+   702,
+   747
+  ],
+  "discsColumns": [
+   725,
+   744
+  ],
+  "darksWidestRowPx": 23,
+  "darksTallestColumnPx": 11,
+  "whiteLeftOfTheDiscOverWidth": 0.5,
+  "whiteRightOfTheDiscOverWidth": 0.065,
+  "darkPxOfTheBoxNotJoined": 0,
+  "boxsEdgeTouched": false
+ },
+ "openingPx": 397,
+ "openingPxByTheDraw": {
+  "eyeball_R": {
+   "dark": 170,
+   "white": 145
+  },
+  "head": {
+   "dark": 19,
+   "white": 63
+  }
+ },
+ "openingPxABallDraws": 315,
+ "openingPxNoBallDraws": 82,
+ "tallestColumn": {
+  "x": 715,
+  "px": 13,
+  "pxABallDraws": 6,
+  "byTheDraw": {
+   "head": {
+    "dark": 4,
+    "white": 3
+   },
+   "eyeball_R": {
+    "dark": 0,
+    "white": 6
+   }
+  },
+  "fromTheTopDown": [
+   [
+    392,
+    "dark",
+    "head"
+   ],
+   [
+    393,
+    "dark",
+    "head"
+   ],
+   [
+    394,
+    "dark",
+    "head"
+   ],
+   [
+    395,
+    "dark",
+    "head"
+   ],
+   [
+    396,
+    "white",
+    "eyeball_R"
+   ],
+   [
+    397,
+    "white",
+    "eyeball_R"
+   ],
+   [
+    398,
+    "white",
+    "eyeball_R"
+   ],
+   [
+    399,
+    "white",
+    "eyeball_R"
+   ],
+   [
+    400,
+    "white",
+    "eyeball_R"
+   ],
+   [
+    401,
+    "white",
+    "eyeball_R"
+   ],
+   [
+    403,
+    "white",
+    "head"
+   ],
+   [
+    404,
+    "white",
+    "head"
+   ],
+   [
+    405,
+    "white",
+    "head"
+   ]
+  ]
+ },
+ "columns": [
+  {
+   "x": 702,
+   "px": 4,
+   "pxABallDraws": 0
+  },
+  {
+   "x": 703,
+   "px": 5,
+   "pxABallDraws": 0
+  },
+  {
+   "x": 704,
+   "px": 5,
+   "pxABallDraws": 0
+  },
+  {
+   "x": 705,
+   "px": 5,
+   "pxABallDraws": 0
+  },
+  {
+   "x": 706,
+   "px": 5,
+   "pxABallDraws": 0
+  },
+  {
+   "x": 707,
+   "px": 5,
+   "pxABallDraws": 0
+  },
+  {
+   "x": 708,
+   "px": 5,
+   "pxABallDraws": 0
+  },
+  {
+   "x": 709,
+   "px": 5,
+   "pxABallDraws": 0
+  },
+  {
+   "x": 710,
+   "px": 9,
+   "pxABallDraws": 4
+  },
+  {
+   "x": 711,
+   "px": 10,
+   "pxABallDraws": 5
+  },
+  {
+   "x": 712,
+   "px": 10,
+   "pxABallDraws": 6
+  },
+  {
+   "x": 713,
+   "px": 12,
+   "pxABallDraws": 7
+  },
+  {
+   "x": 714,
+   "px": 12,
+   "pxABallDraws": 7
+  },
+  {
+   "x": 715,
+   "px": 13,
+   "pxABallDraws": 6
+  },
+  {
+   "x": 716,
+   "px": 10,
+   "pxABallDraws": 7
+  },
+  {
+   "x": 717,
+   "px": 11,
+   "pxABallDraws": 9
+  },
+  {
+   "x": 718,
+   "px": 11,
+   "pxABallDraws": 9
+  },
+  {
+   "x": 719,
+   "px": 11,
+   "pxABallDraws": 10
+  },
+  {
+   "x": 720,
+   "px": 11,
+   "pxABallDraws": 10
+  },
+  {
+   "x": 721,
+   "px": 11,
+   "pxABallDraws": 11
+  },
+  {
+   "x": 722,
+   "px": 12,
+   "pxABallDraws": 11
+  },
+  {
+   "x": 723,
+   "px": 12,
+   "pxABallDraws": 11
+  },
+  {
+   "x": 724,
+   "px": 4,
+   "pxABallDraws": 3
+  },
+  {
+   "x": 725,
+   "px": 7,
+   "pxABallDraws": 7
+  },
+  {
+   "x": 726,
+   "px": 7,
+   "pxABallDraws": 7
+  },
+  {
+   "x": 727,
+   "px": 7,
+   "pxABallDraws": 7
+  },
+  {
+   "x": 728,
+   "px": 8,
+   "pxABallDraws": 8
+  },
+  {
+   "x": 729,
+   "px": 8,
+   "pxABallDraws": 8
+  },
+  {
+   "x": 730,
+   "px": 8,
+   "pxABallDraws": 8
+  },
+  {
+   "x": 731,
+   "px": 9,
+   "pxABallDraws": 9
+  },
+  {
+   "x": 732,
+   "px": 11,
+   "pxABallDraws": 11
+  },
+  {
+   "x": 733,
+   "px": 11,
+   "pxABallDraws": 11
+  },
+  {
+   "x": 734,
+   "px": 12,
+   "pxABallDraws": 12
+  },
+  {
+   "x": 735,
+   "px": 12,
+   "pxABallDraws": 12
+  },
+  {
+   "x": 736,
+   "px": 12,
+   "pxABallDraws": 12
+  },
+  {
+   "x": 737,
+   "px": 12,
+   "pxABallDraws": 12
+  },
+  {
+   "x": 738,
+   "px": 11,
+   "pxABallDraws": 11
+  },
+  {
+   "x": 739,
+   "px": 10,
+   "pxABallDraws": 10
+  },
+  {
+   "x": 740,
+   "px": 10,
+   "pxABallDraws": 10
+  },
+  {
+   "x": 741,
+   "px": 8,
+   "pxABallDraws": 8
+  },
+  {
+   "x": 742,
+   "px": 8,
+   "pxABallDraws": 8
+  },
+  {
+   "x": 743,
+   "px": 7,
+   "pxABallDraws": 7
+  },
+  {
+   "x": 744,
+   "px": 7,
+   "pxABallDraws": 7
+  },
+  {
+   "x": 745,
+   "px": 5,
+   "pxABallDraws": 5
+  },
+  {
+   "x": 746,
+   "px": 5,
+   "pxABallDraws": 5
+  },
+  {
+   "x": 747,
+   "px": 4,
+   "pxABallDraws": 4
+  }
+ ],
+ "tallestColumnOfBallPxAlone": 12
+}
