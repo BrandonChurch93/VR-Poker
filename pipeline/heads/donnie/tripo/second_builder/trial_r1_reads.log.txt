@@ -1,0 +1,29 @@
+bar 1 rows exit 0
+bar 1 side exit 0
+bar 2 fitted rows exit 0
+bar 2 stills exit 0
+bar 3 exit 0
+bar 4 9 exit 0
+bar 5 r1F exit 1
+bar 5 w7F exit 1
+bar 6 r1F.rough.laugh exit 0
+bar 6 r1F.rough.laugh.ss exit 0
+bar 6 w7F.rough.laugh exit 0
+bar 6 w7F.rough.laugh.ss exit 0
+bar 7 r1 exit 0
+bar 7 w7 exit 0
+trace hold corner exit 0
+bar 8 hold row exit 0
+trace smile exit 0
+bar 8 smile row exit 0
+bar 8 blot exit 0
+bar 9 lum exit 0
+trace hold edge exit 0
+bar 9 edge exit 0
+bar 10 exit 0
+fit lines exit 0
+beside stills exit 0
+beside teeth exit 0
+reads done 6:27:48 AM
+bar 5 again r1 exit 0
+bar 5 again w7 exit 0

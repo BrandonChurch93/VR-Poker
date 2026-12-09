@@ -1,0 +1,126 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/upper_lips_step_at_mouth_lower_down_carried_from_film_to_rough.py",
+ "toolSha256": "d58e3fb9abf0ebbed36266ffb5efe210084725f2e741cae1ad232ce10a4f4649",
+ "landed": false,
+ "base": {
+  "file": "w7.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+  "bytes": 3550244
+ },
+ "film": {
+  "file": "w7.film.glb",
+  "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e"
+ },
+ "filmBefore": {
+  "file": "film_before_u2.film.glb",
+  "sha256": "c79d6710db36ccbab053a3076b5cf5296ce05beb0c5dcc2416bbe811c40b617b"
+ },
+ "out": {
+  "file": "r1.rough.glb",
+  "sha256": "4a8ff7d38ab91cf4836888b06b32b085f6a065322d28e660d2332a4a95586b9e",
+  "bytes": 3550964
+ },
+ "rightFullMm": 22.0,
+ "rightNoneMm": 27.0,
+ "reachMm": 3.0,
+ "face": {
+  "jawOpen": 0.6,
+  "mouthSmileLeft": 1,
+  "mouthSmileRight": 1,
+  "cheekSquintLeft": 0.75,
+  "cheekSquintRight": 0.75,
+  "mouthLowerDownLeft": 1,
+  "mouthLowerDownRight": 1,
+  "mouthUpperUpLeft": 0.25,
+  "mouthUpperUpRight": 0.25,
+  "browOuterUpLeft": 0.34,
+  "browOuterUpRight": 0.38,
+  "browInnerUp": 0.36
+ },
+ "filmsFootLineYInTheFaceEvery6Mm": {
+  "-44": -94.53,
+  "-38": -96.67,
+  "-32": -94.93,
+  "-26": -81.11,
+  "-20": -81.29,
+  "-14": -81.23,
+  "-8": -81.29,
+  "-2": -81.31,
+  "4": -81.31,
+  "10": -81.21,
+  "16": -81.31,
+  "22": -80.88,
+  "28": -80.55,
+  "34": -94.81,
+  "40": -94.48
+ },
+ "pointsWhoseStepTheCapMadeLess": 20,
+ "upperSidePointsOfThePlace": {
+  "base": 291,
+  "film": 1677
+ },
+ "shapes": {
+  "mouthLowerDownLeft": {
+   "filmsStepRows": 311,
+   "filmsStepRowsNotOnTheFilmsUpperSide": 0,
+   "filmsStepMostDownAndUpMm": [
+    -6.783,
+    0.359
+   ],
+   "filmsStepRowsAtRestXOfRightNoneOrOver": 58,
+   "rowsWritten": 70,
+   "rowsOfTheListBefore": 655,
+   "rowsOfTheListNow": 678,
+   "mostARowMovesDownAndUpMm": [
+    -4.756,
+    0.239
+   ],
+   "writtenRowsRestXFromToMm": [
+    -6.4,
+    26.86
+   ],
+   "writtenRowsRestYFromToMm": [
+    -89.31,
+    -75.86
+   ],
+   "upperSidePointsLeftForNoFilmPointWithinReach": 9
+  },
+  "mouthLowerDownRight": {
+   "filmsStepRows": 285,
+   "filmsStepRowsNotOnTheFilmsUpperSide": 0,
+   "filmsStepMostDownAndUpMm": [
+    -6.64,
+    0.393
+   ],
+   "filmsStepRowsAtRestXOfRightNoneOrOver": 0,
+   "rowsWritten": 100,
+   "rowsOfTheListBefore": 673,
+   "rowsOfTheListNow": 699,
+   "mostARowMovesDownAndUpMm": [
+    -5.518,
+    0.256
+   ],
+   "writtenRowsRestXFromToMm": [
+    -39.39,
+    5.98
+   ],
+   "writtenRowsRestYFromToMm": [
+    -91.22,
+    -78.38
+   ],
+   "upperSidePointsLeftForNoFilmPointWithinReach": 9
+  }
+ },
+ "readBackFromTheWrittenFile": {
+  "accessorsThatDifferBesideTheTwoShapes": 0,
+  "yRowsThatDifferByShape": {
+   "mouthLowerDownLeft": 70,
+   "mouthLowerDownRight": 100
+  },
+  "mostXOrZMoveMm": 0.0,
+  "accessors": 93,
+  "bufferViews": 168,
+  "picturesInTheFile": 3,
+  "picturesBytesTheSame": true
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/head_files_counts_against_the_files_bars.py",
+ "toolSha256": "10eac0eb184fffafe75b0da9cbfa38952b1d918990460980eb09a82995995e69",
+ "how": "tier is rough or film. A draw: one primitive of one mesh. Points: the sum of the count of each draw's POSITION accessor, each\naccessor counted once. Triangles: the sum over the draws of the index accessor's count over 3 (mode 4 alone; another mode is\nsaid). THE BARS (the standing ones, not this tool's): rough at most 14,000 triangles, 4 draws, 8,000 points; film at most 30,000\npoints, 10,000,000 B, 7 draws. json and struct alone.",
+ "says": "",
+ "files": [
+  {
+   "name": "r1RoughRaw",
+   "tier": "rough",
+   "file": "r1.rough.glb",
+   "sha256": "4a8ff7d38ab91cf4836888b06b32b085f6a065322d28e660d2332a4a95586b9e",
+   "bytes": 3550964,
+   "draws": 4,
+   "points": 7765,
+   "triangles": 13951,
+   "modes": {
+    "4": 4
+   },
+   "draw": [
+    {
+     "mesh": "eyeball_L",
+     "points": 110,
+     "triangles": 216
+    },
+    {
+     "mesh": "eyeball_R",
+     "points": 110,
+     "triangles": 216
+    },
+    {
+     "mesh": "head",
+     "points": 6677,
+     "triangles": 11891
+    },
+    {
+     "mesh": "mouth",
+     "points": 868,
+     "triangles": 1628
+    }
+   ],
+   "bars": {
+    "triangles": 14000,
+    "draws": 4,
+    "points": 8000
+   },
+   "overABar": {}
+  },
+  {
+   "name": "r1RoughFitted",
+   "tier": "rough",
+   "file": "r1.n.rough.glb",
+   "sha256": "1e228f821a41bab230cf400e27f6af5393ca129d18e94b81fd9bc7283ddc79cb",
+   "bytes": 3489928,
+   "draws": 5,
+   "points": 7313,
+   "triangles": 12732,
+   "modes": {
+    "4": 5
+   },
+   "draw": [
+    {
+     "mesh": "eyeball_L",
+     "points": 110,
+     "triangles": 216
+    },
+    {
+     "mesh": "eyeball_R",
+     "points": 110,
+     "triangles": 216
+    },
+    {
+     "mesh": "head",
+     "points": 6785,
+     "triangles": 11840
+    },
+    {
+     "mesh": "teeth_upper",
+     "points": 154,
+     "triangles": 230
+    },
+    {
+     "mesh": "teeth_lower",
+     "points": 154,
+     "triangles": 230
+    }
+   ],
+   "bars": {
+    "triangles": 14000,
+    "draws": 4,
+    "points": 8000
+   },
+   "overABar": {
+    "draws": [
+     5,
+     4
+    ]
+   }
+  }
+ ]
+}

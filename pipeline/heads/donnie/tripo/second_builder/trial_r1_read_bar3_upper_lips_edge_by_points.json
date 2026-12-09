@@ -1,0 +1,316 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/upper_lips_edge_by_points_on_files.py",
+ "toolSha256": "86e33507e21850905d1b2c2e6580d726ef75c9157058ee1c23e320f314e9f0c1",
+ "says": "trial r1 (B4934, rough alone, not landed), bar 3: the laugh's peak laughPeakA62f on the raw files",
+ "face": {
+  "jawOpen": 0.6,
+  "mouthSmileLeft": 1,
+  "mouthSmileRight": 1,
+  "cheekSquintLeft": 0.75,
+  "cheekSquintRight": 0.75,
+  "mouthLowerDownLeft": 1,
+  "mouthLowerDownRight": 1,
+  "mouthUpperUpLeft": 0.25,
+  "mouthUpperUpRight": 0.25,
+  "browOuterUpLeft": 0.34,
+  "browOuterUpRight": 0.38,
+  "browInnerUp": 0.36
+ },
+ "cutsXMm": [
+  -15.0,
+  -6.0,
+  0.0,
+  6.0,
+  15.0
+ ],
+ "files": {
+  "r1Rough": {
+   "file": "r1.rough.glb",
+   "sha256": "4a8ff7d38ab91cf4836888b06b32b085f6a065322d28e660d2332a4a95586b9e",
+   "points": 6677,
+   "mouthsPoints": 298,
+   "upperSide": 140,
+   "lowerSide": 158,
+   "shapesOfTheFaceNotInTheFile": [],
+   "cuts": {
+    "-15": {
+     "upperSidePoints": 10,
+     "edgePoints": 4,
+     "edgeRestYMm": -88.21,
+     "edgeRestZMm": 28.07,
+     "edgeYInTheFaceMm": -81.21,
+     "lowestYInTheFaceOfTheUpperSideMm": -81.32,
+     "edgeYMoveByShapeMm": {
+      "jawOpen": -2.96,
+      "mouthSmile": 9.77,
+      "cheekSquint": 0.57,
+      "mouthLowerDown": -3.9,
+      "mouthUpperUp": 3.52,
+      "browOuterUp": 0.0,
+      "browInnerUp": 0.0
+     }
+    },
+    "-6": {
+     "upperSidePoints": 13,
+     "edgePoints": 8,
+     "edgeRestYMm": -88.43,
+     "edgeRestZMm": 30.82,
+     "edgeYInTheFaceMm": -79.22,
+     "lowestYInTheFaceOfTheUpperSideMm": -81.29,
+     "edgeYMoveByShapeMm": {
+      "jawOpen": -2.45,
+      "mouthSmile": 8.24,
+      "cheekSquint": 0.33,
+      "mouthLowerDown": -0.64,
+      "mouthUpperUp": 3.72,
+      "browOuterUp": 0.0,
+      "browInnerUp": 0.0
+     }
+    },
+    "+0": {
+     "upperSidePoints": 5,
+     "edgePoints": 3,
+     "edgeRestYMm": -88.62,
+     "edgeRestZMm": 32.18,
+     "edgeYInTheFaceMm": -80.05,
+     "lowestYInTheFaceOfTheUpperSideMm": -81.31,
+     "edgeYMoveByShapeMm": {
+      "jawOpen": -2.23,
+      "mouthSmile": 6.79,
+      "cheekSquint": 0.22,
+      "mouthLowerDown": 0.15,
+      "mouthUpperUp": 3.65,
+      "browOuterUp": 0.0,
+      "browInnerUp": 0.0
+     }
+    },
+    "+6": {
+     "upperSidePoints": 6,
+     "edgePoints": 2,
+     "edgeRestYMm": -86.91,
+     "edgeRestZMm": 32.74,
+     "edgeYInTheFaceMm": -80.37,
+     "lowestYInTheFaceOfTheUpperSideMm": -81.3,
+     "edgeYMoveByShapeMm": {
+      "jawOpen": -2.94,
+      "mouthSmile": 7.33,
+      "cheekSquint": 0.42,
+      "mouthLowerDown": -2.13,
+      "mouthUpperUp": 3.86,
+      "browOuterUp": 0.0,
+      "browInnerUp": 0.0
+     }
+    },
+    "+15": {
+     "upperSidePoints": 12,
+     "edgePoints": 5,
+     "edgeRestYMm": -88.03,
+     "edgeRestZMm": 29.59,
+     "edgeYInTheFaceMm": -79.76,
+     "lowestYInTheFaceOfTheUpperSideMm": -81.31,
+     "edgeYMoveByShapeMm": {
+      "jawOpen": -3.08,
+      "mouthSmile": 10.64,
+      "cheekSquint": 0.59,
+      "mouthLowerDown": -3.66,
+      "mouthUpperUp": 3.77,
+      "browOuterUp": 0.0,
+      "browInnerUp": 0.0
+     }
+    }
+   }
+  },
+  "standingRough": {
+   "file": "w7.rough.glb",
+   "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "points": 6677,
+   "mouthsPoints": 298,
+   "upperSide": 140,
+   "lowerSide": 158,
+   "shapesOfTheFaceNotInTheFile": [],
+   "cuts": {
+    "-15": {
+     "upperSidePoints": 10,
+     "edgePoints": 4,
+     "edgeRestYMm": -88.21,
+     "edgeRestZMm": 28.07,
+     "edgeYInTheFaceMm": -77.33,
+     "lowestYInTheFaceOfTheUpperSideMm": -77.6,
+     "edgeYMoveByShapeMm": {
+      "jawOpen": -2.96,
+      "mouthSmile": 9.77,
+      "cheekSquint": 0.57,
+      "mouthLowerDown": -0.02,
+      "mouthUpperUp": 3.52,
+      "browOuterUp": 0.0,
+      "browInnerUp": 0.0
+     }
+    },
+    "-6": {
+     "upperSidePoints": 13,
+     "edgePoints": 8,
+     "edgeRestYMm": -88.43,
+     "edgeRestZMm": 30.82,
+     "edgeYInTheFaceMm": -78.58,
+     "lowestYInTheFaceOfTheUpperSideMm": -79.47,
+     "edgeYMoveByShapeMm": {
+      "jawOpen": -2.45,
+      "mouthSmile": 8.24,
+      "cheekSquint": 0.33,
+      "mouthLowerDown": -0.0,
+      "mouthUpperUp": 3.72,
+      "browOuterUp": 0.0,
+      "browInnerUp": 0.0
+     }
+    },
+    "+0": {
+     "upperSidePoints": 5,
+     "edgePoints": 3,
+     "edgeRestYMm": -88.62,
+     "edgeRestZMm": 32.18,
+     "edgeYInTheFaceMm": -80.2,
+     "lowestYInTheFaceOfTheUpperSideMm": -80.25,
+     "edgeYMoveByShapeMm": {
+      "jawOpen": -2.23,
+      "mouthSmile": 6.79,
+      "cheekSquint": 0.22,
+      "mouthLowerDown": 0.0,
+      "mouthUpperUp": 3.65,
+      "browOuterUp": 0.0,
+      "browInnerUp": 0.0
+     }
+    },
+    "+6": {
+     "upperSidePoints": 6,
+     "edgePoints": 2,
+     "edgeRestYMm": -86.91,
+     "edgeRestZMm": 32.74,
+     "edgeYInTheFaceMm": -78.24,
+     "lowestYInTheFaceOfTheUpperSideMm": -78.31,
+     "edgeYMoveByShapeMm": {
+      "jawOpen": -2.94,
+      "mouthSmile": 7.33,
+      "cheekSquint": 0.42,
+      "mouthLowerDown": 0.0,
+      "mouthUpperUp": 3.86,
+      "browOuterUp": 0.0,
+      "browInnerUp": 0.0
+     }
+    },
+    "+15": {
+     "upperSidePoints": 12,
+     "edgePoints": 5,
+     "edgeRestYMm": -88.03,
+     "edgeRestZMm": 29.59,
+     "edgeYInTheFaceMm": -76.13,
+     "lowestYInTheFaceOfTheUpperSideMm": -77.23,
+     "edgeYMoveByShapeMm": {
+      "jawOpen": -3.08,
+      "mouthSmile": 10.64,
+      "cheekSquint": 0.59,
+      "mouthLowerDown": -0.03,
+      "mouthUpperUp": 3.77,
+      "browOuterUp": 0.0,
+      "browInnerUp": 0.0
+     }
+    }
+   }
+  },
+  "standingFilm": {
+   "file": "w7.film.glb",
+   "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+   "points": 15756,
+   "mouthsPoints": 896,
+   "upperSide": 483,
+   "lowerSide": 413,
+   "shapesOfTheFaceNotInTheFile": [],
+   "cuts": {
+    "-15": {
+     "upperSidePoints": 30,
+     "edgePoints": 10,
+     "edgeRestYMm": -88.03,
+     "edgeRestZMm": 29.31,
+     "edgeYInTheFaceMm": -80.99,
+     "lowestYInTheFaceOfTheUpperSideMm": -81.22,
+     "edgeYMoveByShapeMm": {
+      "jawOpen": -2.95,
+      "mouthSmile": 9.4,
+      "cheekSquint": 0.57,
+      "mouthLowerDown": -3.72,
+      "mouthUpperUp": 3.74,
+      "browOuterUp": 0.0,
+      "browInnerUp": 0.0
+     }
+    },
+    "-6": {
+     "upperSidePoints": 24,
+     "edgePoints": 11,
+     "edgeRestYMm": -88.39,
+     "edgeRestZMm": 31.4,
+     "edgeYInTheFaceMm": -80.6,
+     "lowestYInTheFaceOfTheUpperSideMm": -81.29,
+     "edgeYMoveByShapeMm": {
+      "jawOpen": -2.37,
+      "mouthSmile": 7.4,
+      "cheekSquint": 0.43,
+      "mouthLowerDown": -1.45,
+      "mouthUpperUp": 3.78,
+      "browOuterUp": 0.0,
+      "browInnerUp": 0.0
+     }
+    },
+    "+0": {
+     "upperSidePoints": 17,
+     "edgePoints": 5,
+     "edgeRestYMm": -88.47,
+     "edgeRestZMm": 32.12,
+     "edgeYInTheFaceMm": -80.07,
+     "lowestYInTheFaceOfTheUpperSideMm": -81.31,
+     "edgeYMoveByShapeMm": {
+      "jawOpen": -2.19,
+      "mouthSmile": 6.69,
+      "cheekSquint": 0.29,
+      "mouthLowerDown": -0.06,
+      "mouthUpperUp": 3.66,
+      "browOuterUp": 0.0,
+      "browInnerUp": 0.0
+     }
+    },
+    "+6": {
+     "upperSidePoints": 32,
+     "edgePoints": 8,
+     "edgeRestYMm": -88.31,
+     "edgeRestZMm": 31.57,
+     "edgeYInTheFaceMm": -80.15,
+     "lowestYInTheFaceOfTheUpperSideMm": -81.3,
+     "edgeYMoveByShapeMm": {
+      "jawOpen": -2.36,
+      "mouthSmile": 7.25,
+      "cheekSquint": 0.4,
+      "mouthLowerDown": -0.88,
+      "mouthUpperUp": 3.75,
+      "browOuterUp": 0.0,
+      "browInnerUp": 0.0
+     }
+    },
+    "+15": {
+     "upperSidePoints": 42,
+     "edgePoints": 11,
+     "edgeRestYMm": -87.81,
+     "edgeRestZMm": 29.72,
+     "edgeYInTheFaceMm": -80.45,
+     "lowestYInTheFaceOfTheUpperSideMm": -81.31,
+     "edgeYMoveByShapeMm": {
+      "jawOpen": -2.96,
+      "mouthSmile": 9.3,
+      "cheekSquint": 0.56,
+      "mouthLowerDown": -3.25,
+      "mouthUpperUp": 3.71,
+      "browOuterUp": 0.0,
+      "browInnerUp": 0.0
+     }
+    }
+   }
+  }
+ }
+}

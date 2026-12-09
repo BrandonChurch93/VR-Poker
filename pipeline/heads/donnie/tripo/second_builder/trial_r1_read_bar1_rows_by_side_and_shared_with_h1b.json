@@ -1,0 +1,61 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/rows_changed_from_a_base_by_side_and_shared.py",
+ "toolSha256": "e0c919eceba2b59423713b6bcfdcb70d2ce089b1abfa48a242baa96f8f030937",
+ "says": "trial r1 (B4934, rough alone, not landed), bar 1: the rows r1 changes, by side, and those h1b rough (5f3c108b, a trial, not placed) changes too",
+ "base": {
+  "file": "w7.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd"
+ },
+ "one": {
+  "name": "r1",
+  "file": "r1.rough.glb",
+  "sha256": "4a8ff7d38ab91cf4836888b06b32b085f6a065322d28e660d2332a4a95586b9e"
+ },
+ "other": {
+  "name": "h1b",
+  "file": "h1b.rough.glb",
+  "sha256": "5f3c108bfbd4e8a8ba5656adf5bb2f4b52686e7d146bd3d2f17806814aeb6016"
+ },
+ "pointsOfTheDraw": 6677,
+ "upperSidePoints": 291,
+ "lowerSidePoints": 223,
+ "restPositionRowsThatDiffer": 0,
+ "restNormalRowsThatDiffer": 0,
+ "shapesNormalRowsThatDiffer": 0,
+ "shapesWhosePositionRowsDiffer": {
+  "mouthLowerDownLeft": {
+   "rows": 70,
+   "onTheUpperSide": 70,
+   "onTheLowerSide": 0,
+   "outsideThePlace": 0,
+   "rowsThatMoveInXOrZ": 0,
+   "yMoveLeastMostMm": [
+    -4.756,
+    0.239
+   ],
+   "restXFromToMm": [
+    -6.4,
+    26.86
+   ],
+   "rowsThatTheOtherChangesToo": 0,
+   "rowsTheOtherChangesInThisShape": 83
+  },
+  "mouthLowerDownRight": {
+   "rows": 100,
+   "onTheUpperSide": 100,
+   "onTheLowerSide": 0,
+   "outsideThePlace": 0,
+   "rowsThatMoveInXOrZ": 0,
+   "yMoveLeastMostMm": [
+    -5.518,
+    0.256
+   ],
+   "restXFromToMm": [
+    -39.39,
+    5.98
+   ],
+   "rowsThatTheOtherChangesToo": 0,
+   "rowsTheOtherChangesInThisShape": 83
+  }
+ }
+}

@@ -1,0 +1,117 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/fitted_files_rest_rows_equal.py",
+ "toolSha256": "c0f6373026c5d736866eae554d11f178b6a15e8e5a943724ba73cb9210ca1fe9",
+ "how": "FOR EACH PAIR and each node that holds a mesh (by the node's name), each draw of it: the rows that differ in every attribute\n(POSITION, NORMAL, the paint coordinates and the rest), whether the triangles' rows are equal, and for every shape the rows\nwhose POSITION differs with the greatest difference in mm. Beside: the nodes' own lines (place, turn, size, children) equal or\nnot, and the count of pictures whose bytes differ. AT REST the page lays no shape, so two files that differ in shapes' rows\nalone draw the same rest: that sentence is the reader's rule, not a measure of a still. numpy; glbio.py.",
+ "says": "trial r1 (B4934, rough alone, not landed), bar 2: the fitted file against the standing fitted rough 6d6ee6fb",
+ "pairs": [
+  {
+   "pair": "r1Rough",
+   "a": {
+    "file": "w7.n.rough.glb",
+    "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+    "bytes": 3489212
+   },
+   "b": {
+    "file": "r1.n.rough.glb",
+    "sha256": "1e228f821a41bab230cf400e27f6af5393ca129d18e94b81fd9bc7283ddc79cb",
+    "bytes": 3489928
+   },
+   "nodesOwnLinesEqual": true,
+   "picturesWhoseBytesDiffer": 0,
+   "thingsThatDifferOtherThanShapesRows": 0,
+   "shapesThatDiffer": 2,
+   "meshes": [
+    {
+     "node": "eyeball_L",
+     "draw": 0,
+     "points": 110,
+     "rowsThatDifferByAttribute": {
+      "COLOR_0": 0,
+      "NORMAL": 0,
+      "POSITION": 0
+     },
+     "trianglesRowsEqual": true,
+     "shapes": 0,
+     "shapesThatDiffer": []
+    },
+    {
+     "node": "eyeball_R",
+     "draw": 0,
+     "points": 110,
+     "rowsThatDifferByAttribute": {
+      "COLOR_0": 0,
+      "NORMAL": 0,
+      "POSITION": 0
+     },
+     "trianglesRowsEqual": true,
+     "shapes": 0,
+     "shapesThatDiffer": []
+    },
+    {
+     "node": "head",
+     "draw": 0,
+     "points": 6785,
+     "rowsThatDifferByAttribute": {
+      "COLOR_0": 0,
+      "NORMAL": 0,
+      "POSITION": 0,
+      "TEXCOORD_0": 0,
+      "_FLOW": 0,
+      "_FLOWG": 0,
+      "_PART": 0
+     },
+     "trianglesRowsEqual": true,
+     "shapes": 57,
+     "shapesThatDiffer": [
+      {
+       "shape": "mouthLowerDownLeft",
+       "rowsThatDiffer": 72,
+       "greatestMm": 4.756
+      },
+      {
+       "shape": "mouthLowerDownRight",
+       "rowsThatDiffer": 104,
+       "greatestMm": 5.518
+      }
+     ]
+    },
+    {
+     "node": "teeth_lower",
+     "draw": 0,
+     "points": 154,
+     "rowsThatDifferByAttribute": {
+      "COLOR_0": 0,
+      "NORMAL": 0,
+      "POSITION": 0,
+      "TEXCOORD_0": 0,
+      "_FLOW": 0,
+      "_FLOWG": 0
+     },
+     "trianglesRowsEqual": true,
+     "shapes": 16,
+     "shapesThatDiffer": []
+    },
+    {
+     "node": "teeth_upper",
+     "draw": 0,
+     "points": 154,
+     "rowsThatDifferByAttribute": {
+      "COLOR_0": 0,
+      "NORMAL": 0,
+      "POSITION": 0,
+      "TEXCOORD_0": 0,
+      "_FLOW": 0,
+      "_FLOWG": 0
+     },
+     "trianglesRowsEqual": true,
+     "shapes": 2,
+     "shapesThatDiffer": []
+    }
+   ]
+  }
+ ],
+ "checkout": {
+  "commit": "fadedaf510d577fab0d3266085435a7ecb1ea5fd",
+  "filesThatDifferFromTheCommit": 0
+ }
+}

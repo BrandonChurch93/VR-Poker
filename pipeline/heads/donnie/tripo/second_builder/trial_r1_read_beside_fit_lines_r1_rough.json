@@ -1,0 +1,52 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/fit_reports_lines_that_differ.py",
+ "toolSha256": "375044a8db9d9f8ed7fc83e33b7b0b1e5437323add19a45508afc9956a96bde2",
+ "how": "Each report is laid out as lines (the path of keys to a leaf, and the leaf); lists of numbers are leaves. The lines 'in',\n'inSha256' and 'after.bytes' are named apart, as they differ by the file alone. PRINTED: both reports' sha256, the lines in all,\nthe lines that differ with both leaves, the lines in one report alone, and BY NAME from the trial's report: restLipsClosed's\nlargestMoveMm, movedOverOneMillimetre and columnsWithASlitLeft, lipLoop's points and closed, throughTheFlesh's rest and smile\npoints, after's triangles, points and bytes.",
+ "says": "trial r1 (B4934, rough alone, not landed): the join's fit on r1 rough against the standing rough fitted once more (w7again, fitted 6d6ee6fb)",
+ "standing": {
+  "file": "w7again.fit.rough.json",
+  "sha256": "0e4962523e7e14f3973a9851fc2ecb41624cb762b7347c3b058d46c7f553aa20"
+ },
+ "trial": {
+  "file": "r1.fit.rough.json",
+  "sha256": "aed465b25a5a3d005fb0324eb199e8c41a54aaf8ed2125d674c4bc3e839cbd95"
+ },
+ "linesInAll": 324,
+ "linesThatDiffer": 0,
+ "differing": {},
+ "inTheStandingAlone": [],
+ "inTheTrialAlone": [],
+ "namedApart": {
+  "in": {
+   "standing": "w7again.rough.glb",
+   "trial": "r1.rough.glb"
+  },
+  "inSha256": {
+   "standing": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "trial": "4a8ff7d38ab91cf4836888b06b32b085f6a065322d28e660d2332a4a95586b9e"
+  },
+  "after.bytes": {
+   "standing": 3486932,
+   "trial": 3487648
+  }
+ },
+ "byName": {
+  "restLipsClosed.largestMoveMm": 0.583,
+  "restLipsClosed.movedOverOneMillimetre": 0,
+  "restLipsClosed.columnsWithASlitLeft": 0,
+  "restLipsClosed.skinPointsMoved": 218,
+  "lipLoop.points": 35,
+  "lipLoop.closed": true,
+  "lipLoop.openEdgesOfTheSkin": 9,
+  "throughTheFlesh.rest.points": 0,
+  "throughTheFlesh.smile.points": 0,
+  "throughTheFlesh.laugh.points": 30,
+  "after.triangles": 12300,
+  "after.points": 7093,
+  "after.bytes": 3487648
+ },
+ "checkout": {
+  "commit": "fadedaf510d577fab0d3266085435a7ecb1ea5fd",
+  "filesThatDifferFromTheCommit": 0
+ }
+}

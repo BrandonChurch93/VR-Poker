@@ -1,0 +1,3536 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/lips_on_the_page.py",
+ "still": "r1F.rough.laugh.png",
+ "stillSha256": "549aeeac2424739cdc37c077e957ca88e704c953242f7db4d66ebf300c4fc679",
+ "head": "r1.n.rough.glb",
+ "headSha256": "1e228f821a41bab230cf400e27f6af5393ca129d18e94b81fd9bc7283ddc79cb",
+ "checkout": {
+  "commit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+  "parents": [
+   "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+  ],
+  "filesThatDifferFromTheCommit": 0
+ },
+ "tier": "rough",
+ "camera": {
+  "placeM": [
+   0,
+   1.25,
+   0.898
+  ],
+  "aimM": [
+   0.827,
+   1.26,
+   0
+  ],
+  "fovDeg": 26.3
+ },
+ "face": {
+  "name": "laughPeakA62f",
+  "shapes": {
+   "jawOpen": 0.6,
+   "mouthSmileLeft": 1,
+   "mouthSmileRight": 1,
+   "cheekSquintLeft": 0.75,
+   "cheekSquintRight": 0.75,
+   "mouthLowerDownLeft": 1,
+   "mouthLowerDownRight": 1,
+   "mouthUpperUpLeft": 0.25,
+   "mouthUpperUpRight": 0.25,
+   "browOuterUpLeft": 0.34,
+   "browOuterUpRight": 0.38,
+   "browInnerUp": 0.36
+  },
+  "shapesSetOnHowManyMeshes": {
+   "jawOpen": 2,
+   "mouthSmileLeft": 2,
+   "mouthSmileRight": 2,
+   "mouthLowerDownLeft": 2,
+   "mouthLowerDownRight": 2,
+   "mouthUpperUpLeft": 1,
+   "mouthUpperUpRight": 1,
+   "browInnerUp": 1,
+   "browOuterUpLeft": 1,
+   "browOuterUpRight": 1,
+   "cheekSquintLeft": 1,
+   "cheekSquintRight": 1
+  },
+  "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+ },
+ "lights": [
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-top-sal",
+   "strength": 6.2,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0,
+    2.51,
+    -0.76
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-fill-sal",
+   "strength": 1.88,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0,
+    1.27,
+    0.25
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-top-vince",
+   "strength": 6.2,
+   "colour": "#ffe6c2",
+   "placeM": [
+    -0.76,
+    2.51,
+    0
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-fill-vince",
+   "strength": 1.88,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0.25,
+    1.27,
+    0
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-top-donnie",
+   "strength": 6.2,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0.76,
+    2.51,
+    0
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.man-fill-donnie",
+   "strength": 1.88,
+   "colour": "#ffe6c2",
+   "placeM": [
+    -0.25,
+    1.27,
+    0
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "SpotLight",
+   "name": "world.light.lamp",
+   "strength": 4.1074,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0,
+    1.61,
+    0
+   ],
+   "castsShadow": true,
+   "seen": true
+  },
+  {
+   "kind": "PointLight",
+   "name": "world.light.neon",
+   "strength": 11.94,
+   "colour": "#ff3d8c",
+   "placeM": [
+    1.27,
+    1.83,
+    -2.77
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "HemisphereLight",
+   "name": "world.light.fill",
+   "strength": 1.5,
+   "colour": "#6a5a4a",
+   "placeM": [
+    0,
+    1,
+    0
+   ],
+   "castsShadow": false,
+   "seen": true
+  },
+  {
+   "kind": "HemisphereLight",
+   "name": "world.light.lamp-bounce",
+   "strength": 1.176,
+   "colour": "#ffe6c2",
+   "placeM": [
+    0,
+    1,
+    0
+   ],
+   "castsShadow": false,
+   "seen": true
+  }
+ ],
+ "check": {
+  "eyeball_L": {
+   "pupilsMiddlePutThroughTheCameraPx": [
+    881.6,
+    395.4
+   ],
+   "stillsColourThere": [
+    32,
+    16,
+    15
+   ]
+  },
+  "eyeball_R": {
+   "pupilsMiddlePutThroughTheCameraPx": [
+    738.5,
+    398.2
+   ],
+   "stillsColourThere": [
+    48,
+    30,
+    25
+   ]
+  }
+ },
+ "rules": {
+  "mustachePaintLumUnder": 90.0,
+  "lipPaintRedLessGreenAtLeast": 84.0,
+  "lipsLineRestYMm": -90.2,
+  "lipsReachFromTheLineMm": 16.0,
+  "lowerLipIsCarriedDownByJawOpenAtLeastMm": 15.0,
+  "litIsThisPartOfTheSkinUnderTheLowerLip": 0.6,
+  "besideIsThisPartOfTheMustachesRestWidth": 0.15,
+  "mustacheRestWidthMm": 111.25
+ },
+ "columns": {
+  "middle": {
+   "x": 776,
+   "restXMm": -1.36,
+   "mmOnePxCovers": 0.5885,
+   "mustacheRestWidthPx": 189.1,
+   "upperLip": {
+    "rows": 14,
+    "y": [
+     519,
+     532
+    ],
+    "lit": 5,
+    "dark": 9,
+    "litOfItsRows": 0.357,
+    "rowsAsPartOfTheMustachesWidth": 0.0741,
+    "litAsPartOfTheMustachesWidth": 0.0264,
+    "lumOfTheLit": 158.9,
+    "lumOfTheDark": 91.9,
+    "meanColour": [
+     186,
+     99,
+     74
+    ],
+    "leansUpDeg": [
+     -17.2,
+     3.9
+    ]
+   },
+   "betweenTheLips": {
+    "rows": 58,
+    "byName": {
+     "teeth_upper": {
+      "rows": 15,
+      "lum": 211.3
+     },
+     "lining": {
+      "rows": 36,
+      "lum": 45.1
+     },
+     "teeth_lower": {
+      "rows": 7,
+      "lum": 225.2
+     }
+    },
+    "rowsUnderLum40": 23,
+    "asPartOfTheMustachesWidth": 0.3068
+   },
+   "lowerLip": {
+    "rows": 24,
+    "y": [
+     591,
+     614
+    ],
+    "lum": 177.9,
+    "meanColour": [
+     242,
+     163,
+     134
+    ],
+    "rowsAsPartOfTheMustachesWidth": 0.1269,
+    "lit": 24
+   },
+   "skinUnderTheLowerLip": {
+    "rows": 40,
+    "lum": 202.3
+   },
+   "lowerLipsLumOverTheSkins": 0.879,
+   "runs": [
+    {
+     "name": "skin",
+     "y": [
+      437,
+      493
+     ],
+     "rows": 57,
+     "lum": 152.4
+    },
+    {
+     "name": "mustache",
+     "y": [
+      494,
+      517
+     ],
+     "rows": 24,
+     "lum": 37.7
+    },
+    {
+     "name": "skin",
+     "y": [
+      518,
+      518
+     ],
+     "rows": 1,
+     "lum": 190.2
+    },
+    {
+     "name": "upperLip",
+     "y": [
+      519,
+      532
+     ],
+     "rows": 14,
+     "lum": 115.8
+    },
+    {
+     "name": "teeth_upper",
+     "y": [
+      533,
+      547
+     ],
+     "rows": 15,
+     "lum": 211.3
+    },
+    {
+     "name": "lining",
+     "y": [
+      548,
+      583
+     ],
+     "rows": 36,
+     "lum": 45.1
+    },
+    {
+     "name": "teeth_lower",
+     "y": [
+      584,
+      590
+     ],
+     "rows": 7,
+     "lum": 225.2
+    },
+    {
+     "name": "lowerLip",
+     "y": [
+      591,
+      614
+     ],
+     "rows": 24,
+     "lum": 177.9
+    },
+    {
+     "name": "skin",
+     "y": [
+      615,
+      702
+     ],
+     "rows": 88,
+     "lum": 176.2
+    }
+   ],
+   "rowsFromTheLowerLipDown": [
+    {
+     "y": 591,
+     "name": "lowerLip",
+     "colour": [
+      255,
+      209,
+      189
+     ],
+     "paint": [
+      209,
+      106,
+      107
+     ],
+     "leansUpDeg": 7.1
+    },
+    {
+     "y": 592,
+     "name": "lowerLip",
+     "colour": [
+      255,
+      206,
+      185
+     ],
+     "paint": [
+      209,
+      106,
+      107
+     ],
+     "leansUpDeg": 15.7
+    },
+    {
+     "y": 593,
+     "name": "lowerLip",
+     "colour": [
+      255,
+      204,
+      183
+     ],
+     "paint": [
+      209,
+      106,
+      107
+     ],
+     "leansUpDeg": 5.6
+    },
+    {
+     "y": 594,
+     "name": "lowerLip",
+     "colour": [
+      255,
+      203,
+      181
+     ],
+     "paint": [
+      209,
+      106,
+      107
+     ],
+     "leansUpDeg": 12.2
+    },
+    {
+     "y": 595,
+     "name": "lowerLip",
+     "colour": [
+      255,
+      200,
+      177
+     ],
+     "paint": [
+      209,
+      106,
+      107
+     ],
+     "leansUpDeg": 12.2
+    },
+    {
+     "y": 596,
+     "name": "lowerLip",
+     "colour": [
+      255,
+      193,
+      169
+     ],
+     "paint": [
+      211,
+      108,
+      109
+     ],
+     "leansUpDeg": 12.2
+    },
+    {
+     "y": 597,
+     "name": "lowerLip",
+     "colour": [
+      255,
+      187,
+      160
+     ],
+     "paint": [
+      213,
+      110,
+      110
+     ],
+     "leansUpDeg": 3.2
+    },
+    {
+     "y": 598,
+     "name": "lowerLip",
+     "colour": [
+      255,
+      181,
+      152
+     ],
+     "paint": [
+      213,
+      110,
+      110
+     ],
+     "leansUpDeg": 3.2
+    },
+    {
+     "y": 599,
+     "name": "lowerLip",
+     "colour": [
+      255,
+      180,
+      151
+     ],
+     "paint": [
+      215,
+      113,
+      111
+     ],
+     "leansUpDeg": 3.2
+    },
+    {
+     "y": 600,
+     "name": "lowerLip",
+     "colour": [
+      255,
+      176,
+      145
+     ],
+     "paint": [
+      215,
+      113,
+      111
+     ],
+     "leansUpDeg": 44.3
+    },
+    {
+     "y": 601,
+     "name": "lowerLip",
+     "colour": [
+      255,
+      174,
+      143
+     ],
+     "paint": [
+      216,
+      114,
+      112
+     ],
+     "leansUpDeg": 44.3
+    },
+    {
+     "y": 602,
+     "name": "lowerLip",
+     "colour": [
+      255,
+      173,
+      142
+     ],
+     "paint": [
+      218,
+      116,
+      114
+     ],
+     "leansUpDeg": 44.3
+    },
+    {
+     "y": 603,
+     "name": "lowerLip",
+     "colour": [
+      252,
+      164,
+      133
+     ],
+     "paint": [
+      218,
+      118,
+      116
+     ],
+     "leansUpDeg": 44.3
+    },
+    {
+     "y": 604,
+     "name": "lowerLip",
+     "colour": [
+      247,
+      155,
+      123
+     ],
+     "paint": [
+      218,
+      118,
+      116
+     ],
+     "leansUpDeg": 44.3
+    },
+    {
+     "y": 605,
+     "name": "lowerLip",
+     "colour": [
+      243,
+      148,
+      116
+     ],
+     "paint": [
+      218,
+      118,
+      116
+     ],
+     "leansUpDeg": 0.7
+    },
+    {
+     "y": 606,
+     "name": "lowerLip",
+     "colour": [
+      240,
+      144,
+      112
+     ],
+     "paint": [
+      218,
+      120,
+      117
+     ],
+     "leansUpDeg": 0.7
+    },
+    {
+     "y": 607,
+     "name": "lowerLip",
+     "colour": [
+      233,
+      136,
+      104
+     ],
+     "paint": [
+      219,
+      121,
+      118
+     ],
+     "leansUpDeg": 0.7
+    },
+    {
+     "y": 608,
+     "name": "lowerLip",
+     "colour": [
+      230,
+      133,
+      100
+     ],
+     "paint": [
+      219,
+      122,
+      118
+     ],
+     "leansUpDeg": 0.7
+    },
+    {
+     "y": 609,
+     "name": "lowerLip",
+     "colour": [
+      227,
+      130,
+      98
+     ],
+     "paint": [
+      217,
+      122,
+      118
+     ],
+     "leansUpDeg": 0.7
+    },
+    {
+     "y": 610,
+     "name": "lowerLip",
+     "colour": [
+      225,
+      128,
+      96
+     ],
+     "paint": [
+      217,
+      123,
+      119
+     ],
+     "leansUpDeg": 0.7
+    },
+    {
+     "y": 611,
+     "name": "lowerLip",
+     "colour": [
+      223,
+      128,
+      95
+     ],
+     "paint": [
+      217,
+      124,
+      119
+     ],
+     "leansUpDeg": -32.8
+    },
+    {
+     "y": 612,
+     "name": "lowerLip",
+     "colour": [
+      220,
+      126,
+      94
+     ],
+     "paint": [
+      217,
+      126,
+      121
+     ],
+     "leansUpDeg": -19.8
+    },
+    {
+     "y": 613,
+     "name": "lowerLip",
+     "colour": [
+      213,
+      122,
+      90
+     ],
+     "paint": [
+      217,
+      130,
+      124
+     ],
+     "leansUpDeg": -19.8
+    },
+    {
+     "y": 614,
+     "name": "lowerLip",
+     "colour": [
+      203,
+      115,
+      84
+     ],
+     "paint": [
+      217,
+      132,
+      127
+     ],
+     "leansUpDeg": -19.8
+    },
+    {
+     "y": 615,
+     "name": "skin",
+     "colour": [
+      195,
+      111,
+      80
+     ],
+     "paint": [
+      215,
+      135,
+      128
+     ],
+     "leansUpDeg": -30.2
+    },
+    {
+     "y": 616,
+     "name": "skin",
+     "colour": [
+      195,
+      113,
+      81
+     ],
+     "paint": [
+      217,
+      137,
+      130
+     ],
+     "leansUpDeg": -30.2
+    },
+    {
+     "y": 617,
+     "name": "skin",
+     "colour": [
+      196,
+      116,
+      83
+     ],
+     "paint": [
+      216,
+      139,
+      131
+     ],
+     "leansUpDeg": -30.2
+    },
+    {
+     "y": 618,
+     "name": "skin",
+     "colour": [
+      197,
+      119,
+      85
+     ],
+     "paint": [
+      216,
+      139,
+      131
+     ],
+     "leansUpDeg": -30.2
+    },
+    {
+     "y": 619,
+     "name": "skin",
+     "colour": [
+      199,
+      122,
+      88
+     ],
+     "paint": [
+      214,
+      140,
+      131
+     ],
+     "leansUpDeg": -30.2
+    },
+    {
+     "y": 620,
+     "name": "skin",
+     "colour": [
+      201,
+      123,
+      89
+     ],
+     "paint": [
+      214,
+      140,
+      131
+     ],
+     "leansUpDeg": -30.2
+    },
+    {
+     "y": 621,
+     "name": "skin",
+     "colour": [
+      202,
+      125,
+      90
+     ],
+     "paint": [
+      214,
+      140,
+      131
+     ],
+     "leansUpDeg": -30.2
+    },
+    {
+     "y": 622,
+     "name": "skin",
+     "colour": [
+      205,
+      129,
+      93
+     ],
+     "paint": [
+      214,
+      141,
+      132
+     ],
+     "leansUpDeg": -48.9
+    },
+    {
+     "y": 623,
+     "name": "skin",
+     "colour": [
+      210,
+      135,
+      100
+     ],
+     "paint": [
+      215,
+      142,
+      133
+     ],
+     "leansUpDeg": -60.4
+    },
+    {
+     "y": 624,
+     "name": "skin",
+     "colour": [
+      217,
+      145,
+      108
+     ],
+     "paint": [
+      214,
+      144,
+      134
+     ],
+     "leansUpDeg": -66.8
+    },
+    {
+     "y": 625,
+     "name": "skin",
+     "colour": [
+      234,
+      169,
+      132
+     ],
+     "paint": [
+      216,
+      146,
+      136
+     ],
+     "leansUpDeg": -66.8
+    },
+    {
+     "y": 626,
+     "name": "skin",
+     "colour": [
+      243,
+      183,
+      149
+     ],
+     "paint": [
+      218,
+      148,
+      138
+     ],
+     "leansUpDeg": 2.3
+    },
+    {
+     "y": 627,
+     "name": "skin",
+     "colour": [
+      248,
+      193,
+      162
+     ],
+     "paint": [
+      218,
+      148,
+      138
+     ],
+     "leansUpDeg": 2.3
+    },
+    {
+     "y": 628,
+     "name": "skin",
+     "colour": [
+      253,
+      203,
+      175
+     ],
+     "paint": [
+      219,
+      149,
+      139
+     ],
+     "leansUpDeg": 2.3
+    },
+    {
+     "y": 629,
+     "name": "skin",
+     "colour": [
+      255,
+      209,
+      184
+     ],
+     "paint": [
+      218,
+      150,
+      139
+     ],
+     "leansUpDeg": 2.3
+    },
+    {
+     "y": 630,
+     "name": "skin",
+     "colour": [
+      255,
+      212,
+      189
+     ],
+     "paint": [
+      218,
+      150,
+      140
+     ],
+     "leansUpDeg": 2.3
+    },
+    {
+     "y": 631,
+     "name": "skin",
+     "colour": [
+      255,
+      213,
+      190
+     ],
+     "paint": [
+      219,
+      151,
+      140
+     ],
+     "leansUpDeg": 2.3
+    },
+    {
+     "y": 632,
+     "name": "skin",
+     "colour": [
+      255,
+      214,
+      191
+     ],
+     "paint": [
+      219,
+      151,
+      140
+     ],
+     "leansUpDeg": 3.0
+    },
+    {
+     "y": 633,
+     "name": "skin",
+     "colour": [
+      255,
+      214,
+      191
+     ],
+     "paint": [
+      220,
+      152,
+      140
+     ],
+     "leansUpDeg": 3.0
+    },
+    {
+     "y": 634,
+     "name": "skin",
+     "colour": [
+      255,
+      215,
+      192
+     ],
+     "paint": [
+      220,
+      152,
+      140
+     ],
+     "leansUpDeg": 3.0
+    },
+    {
+     "y": 635,
+     "name": "skin",
+     "colour": [
+      255,
+      214,
+      192
+     ],
+     "paint": [
+      220,
+      152,
+      141
+     ],
+     "leansUpDeg": 3.0
+    },
+    {
+     "y": 636,
+     "name": "skin",
+     "colour": [
+      255,
+      214,
+      191
+     ],
+     "paint": [
+      221,
+      153,
+      143
+     ],
+     "leansUpDeg": 3.0
+    },
+    {
+     "y": 637,
+     "name": "skin",
+     "colour": [
+      255,
+      213,
+      191
+     ],
+     "paint": [
+      222,
+      154,
+      145
+     ],
+     "leansUpDeg": 3.0
+    },
+    {
+     "y": 638,
+     "name": "skin",
+     "colour": [
+      255,
+      213,
+      192
+     ],
+     "paint": [
+      222,
+      154,
+      145
+     ],
+     "leansUpDeg": 3.0
+    },
+    {
+     "y": 639,
+     "name": "skin",
+     "colour": [
+      255,
+      214,
+      192
+     ],
+     "paint": [
+      222,
+      154,
+      145
+     ],
+     "leansUpDeg": 3.0
+    },
+    {
+     "y": 640,
+     "name": "skin",
+     "colour": [
+      255,
+      214,
+      193
+     ],
+     "paint": [
+      221,
+      154,
+      144
+     ],
+     "leansUpDeg": 3.0
+    },
+    {
+     "y": 641,
+     "name": "skin",
+     "colour": [
+      255,
+      214,
+      192
+     ],
+     "paint": [
+      222,
+      154,
+      144
+     ],
+     "leansUpDeg": 17.1
+    },
+    {
+     "y": 642,
+     "name": "skin",
+     "colour": [
+      255,
+      212,
+      190
+     ],
+     "paint": [
+      222,
+      154,
+      145
+     ],
+     "leansUpDeg": 17.1
+    },
+    {
+     "y": 643,
+     "name": "skin",
+     "colour": [
+      255,
+      210,
+      187
+     ],
+     "paint": [
+      222,
+      154,
+      145
+     ],
+     "leansUpDeg": 17.1
+    },
+    {
+     "y": 644,
+     "name": "skin",
+     "colour": [
+      254,
+      208,
+      184
+     ],
+     "paint": [
+      220,
+      154,
+      144
+     ],
+     "leansUpDeg": 17.1
+    },
+    {
+     "y": 645,
+     "name": "skin",
+     "colour": [
+      252,
+      205,
+      179
+     ],
+     "paint": [
+      222,
+      154,
+      146
+     ],
+     "leansUpDeg": 17.1
+    },
+    {
+     "y": 646,
+     "name": "skin",
+     "colour": [
+      250,
+      200,
+      173
+     ],
+     "paint": [
+      222,
+      155,
+      146
+     ],
+     "leansUpDeg": 31.4
+    },
+    {
+     "y": 647,
+     "name": "skin",
+     "colour": [
+      245,
+      192,
+      162
+     ],
+     "paint": [
+      222,
+      154,
+      146
+     ],
+     "leansUpDeg": 31.4
+    },
+    {
+     "y": 648,
+     "name": "skin",
+     "colour": [
+      243,
+      187,
+      156
+     ],
+     "paint": [
+      221,
+      154,
+      145
+     ],
+     "leansUpDeg": 31.4
+    },
+    {
+     "y": 649,
+     "name": "skin",
+     "colour": [
+      244,
+      189,
+      158
+     ],
+     "paint": [
+      220,
+      154,
+      144
+     ],
+     "leansUpDeg": 31.4
+    },
+    {
+     "y": 650,
+     "name": "skin",
+     "colour": [
+      246,
+      193,
+      163
+     ],
+     "paint": [
+      222,
+      154,
+      146
+     ],
+     "leansUpDeg": 20.1
+    },
+    {
+     "y": 651,
+     "name": "skin",
+     "colour": [
+      245,
+      192,
+      161
+     ],
+     "paint": [
+      221,
+      154,
+      145
+     ],
+     "leansUpDeg": 20.1
+    },
+    {
+     "y": 652,
+     "name": "skin",
+     "colour": [
+      240,
+      184,
+      151
+     ],
+     "paint": [
+      220,
+      154,
+      144
+     ],
+     "leansUpDeg": 14.0
+    },
+    {
+     "y": 653,
+     "name": "skin",
+     "colour": [
+      238,
+      180,
+      146
+     ],
+     "paint": [
+      220,
+      154,
+      144
+     ],
+     "leansUpDeg": 14.0
+    },
+    {
+     "y": 654,
+     "name": "skin",
+     "colour": [
+      238,
+      179,
+      146
+     ],
+     "paint": [
+      221,
+      154,
+      145
+     ],
+     "leansUpDeg": 11.9
+    }
+   ]
+  },
+  "besideAtPlusX": {
+   "x": 823,
+   "restXMm": 15.33,
+   "mmOnePxCovers": 0.5859,
+   "mustacheRestWidthPx": 189.9,
+   "upperLip": {
+    "rows": 12,
+    "y": [
+     521,
+     532
+    ],
+    "lit": 6,
+    "dark": 6,
+    "litOfItsRows": 0.5,
+    "rowsAsPartOfTheMustachesWidth": 0.0632,
+    "litAsPartOfTheMustachesWidth": 0.0316,
+    "lumOfTheLit": 175.3,
+    "lumOfTheDark": 92.8,
+    "meanColour": [
+     201,
+     118,
+     94
+    ],
+    "leansUpDeg": [
+     -0.7,
+     0.2
+    ]
+   },
+   "betweenTheLips": {
+    "rows": 52,
+    "byName": {
+     "teeth_upper": {
+      "rows": 13,
+      "lum": 173.2
+     },
+     "lining": {
+      "rows": 38,
+      "lum": 51.4
+     },
+     "teeth_lower": {
+      "rows": 1,
+      "lum": 213.3
+     }
+    },
+    "rowsUnderLum40": 22,
+    "asPartOfTheMustachesWidth": 0.2739
+   },
+   "lowerLip": {
+    "rows": 26,
+    "y": [
+     585,
+     610
+    ],
+    "lum": 175.0,
+    "meanColour": [
+     240,
+     160,
+     133
+    ],
+    "rowsAsPartOfTheMustachesWidth": 0.1369,
+    "lit": 26
+   },
+   "skinUnderTheLowerLip": {
+    "rows": 40,
+    "lum": 197.1
+   },
+   "lowerLipsLumOverTheSkins": 0.888,
+   "runs": [
+    {
+     "name": "skin",
+     "y": [
+      437,
+      483
+     ],
+     "rows": 47,
+     "lum": 164.9
+    },
+    {
+     "name": "lining",
+     "y": [
+      484,
+      484
+     ],
+     "rows": 1,
+     "lum": 81.4
+    },
+    {
+     "name": "skin",
+     "y": [
+      485,
+      486
+     ],
+     "rows": 2,
+     "lum": 96.3
+    },
+    {
+     "name": "mustache",
+     "y": [
+      487,
+      520
+     ],
+     "rows": 34,
+     "lum": 35.3
+    },
+    {
+     "name": "upperLip",
+     "y": [
+      521,
+      532
+     ],
+     "rows": 12,
+     "lum": 134.0
+    },
+    {
+     "name": "teeth_upper",
+     "y": [
+      533,
+      545
+     ],
+     "rows": 13,
+     "lum": 173.2
+    },
+    {
+     "name": "lining",
+     "y": [
+      546,
+      583
+     ],
+     "rows": 38,
+     "lum": 51.4
+    },
+    {
+     "name": "teeth_lower",
+     "y": [
+      584,
+      584
+     ],
+     "rows": 1,
+     "lum": 213.3
+    },
+    {
+     "name": "lowerLip",
+     "y": [
+      585,
+      610
+     ],
+     "rows": 26,
+     "lum": 175.0
+    },
+    {
+     "name": "skin",
+     "y": [
+      611,
+      702
+     ],
+     "rows": 92,
+     "lum": 166.8
+    }
+   ],
+   "rowsFromTheLowerLipDown": [
+    {
+     "y": 585,
+     "name": "lowerLip",
+     "colour": [
+      255,
+      211,
+      194
+     ],
+     "paint": [
+      208,
+      106,
+      109
+     ],
+     "leansUpDeg": 18.0
+    },
+    {
+     "y": 586,
+     "name": "lowerLip",
+     "colour": [
+      255,
+      200,
+      179
+     ],
+     "paint": [
+      208,
+      106,
+      109
+     ],
+     "leansUpDeg": 4.8
+    },
+    {
+     "y": 587,
+     "name": "lowerLip",
+     "colour": [
+      255,
+      200,
+      179
+     ],
+     "paint": [
+      208,
+      106,
+      109
+     ],
+     "leansUpDeg": 4.8
+    },
+    {
+     "y": 588,
+     "name": "lowerLip",
+     "colour": [
+      255,
+      200,
+      180
+     ],
+     "paint": [
+      208,
+      106,
+      109
+     ],
+     "leansUpDeg": 2.3
+    },
+    {
+     "y": 589,
+     "name": "lowerLip",
+     "colour": [
+      255,
+      199,
+      178
+     ],
+     "paint": [
+      208,
+      106,
+      109
+     ],
+     "leansUpDeg": 35.6
+    },
+    {
+     "y": 590,
+     "name": "lowerLip",
+     "colour": [
+      255,
+      201,
+      180
+     ],
+     "paint": [
+      212,
+      108,
+      110
+     ],
+     "leansUpDeg": -12.9
+    },
+    {
+     "y": 591,
+     "name": "lowerLip",
+     "colour": [
+      255,
+      193,
+      169
+     ],
+     "paint": [
+      213,
+      110,
+      111
+     ],
+     "leansUpDeg": -12.9
+    },
+    {
+     "y": 592,
+     "name": "lowerLip",
+     "colour": [
+      255,
+      185,
+      159
+     ],
+     "paint": [
+      213,
+      110,
+      111
+     ],
+     "leansUpDeg": -12.9
+    },
+    {
+     "y": 593,
+     "name": "lowerLip",
+     "colour": [
+      255,
+      181,
+      154
+     ],
+     "paint": [
+      215,
+      112,
+      113
+     ],
+     "leansUpDeg": -12.9
+    },
+    {
+     "y": 594,
+     "name": "lowerLip",
+     "colour": [
+      255,
+      179,
+      150
+     ],
+     "paint": [
+      216,
+      114,
+      112
+     ],
+     "leansUpDeg": -12.9
+    },
+    {
+     "y": 595,
+     "name": "lowerLip",
+     "colour": [
+      255,
+      176,
+      146
+     ],
+     "paint": [
+      216,
+      114,
+      112
+     ],
+     "leansUpDeg": 14.2
+    },
+    {
+     "y": 596,
+     "name": "lowerLip",
+     "colour": [
+      255,
+      175,
+      144
+     ],
+     "paint": [
+      217,
+      116,
+      114
+     ],
+     "leansUpDeg": 14.2
+    },
+    {
+     "y": 597,
+     "name": "lowerLip",
+     "colour": [
+      255,
+      173,
+      143
+     ],
+     "paint": [
+      218,
+      118,
+      116
+     ],
+     "leansUpDeg": 14.2
+    },
+    {
+     "y": 598,
+     "name": "lowerLip",
+     "colour": [
+      253,
+      168,
+      137
+     ],
+     "paint": [
+      218,
+      118,
+      116
+     ],
+     "leansUpDeg": 14.2
+    },
+    {
+     "y": 599,
+     "name": "lowerLip",
+     "colour": [
+      249,
+      159,
+      128
+     ],
+     "paint": [
+      219,
+      119,
+      117
+     ],
+     "leansUpDeg": 14.2
+    },
+    {
+     "y": 600,
+     "name": "lowerLip",
+     "colour": [
+      245,
+      152,
+      120
+     ],
+     "paint": [
+      218,
+      120,
+      117
+     ],
+     "leansUpDeg": 14.2
+    },
+    {
+     "y": 601,
+     "name": "lowerLip",
+     "colour": [
+      240,
+      144,
+      112
+     ],
+     "paint": [
+      219,
+      120,
+      118
+     ],
+     "leansUpDeg": 14.2
+    },
+    {
+     "y": 602,
+     "name": "lowerLip",
+     "colour": [
+      231,
+      132,
+      101
+     ],
+     "paint": [
+      219,
+      121,
+      118
+     ],
+     "leansUpDeg": -11.7
+    },
+    {
+     "y": 603,
+     "name": "lowerLip",
+     "colour": [
+      226,
+      127,
+      96
+     ],
+     "paint": [
+      218,
+      122,
+      118
+     ],
+     "leansUpDeg": -11.7
+    },
+    {
+     "y": 604,
+     "name": "lowerLip",
+     "colour": [
+      223,
+      125,
+      93
+     ],
+     "paint": [
+      217,
+      122,
+      118
+     ],
+     "leansUpDeg": -11.7
+    },
+    {
+     "y": 605,
+     "name": "lowerLip",
+     "colour": [
+      219,
+      121,
+      90
+     ],
+     "paint": [
+      218,
+      123,
+      119
+     ],
+     "leansUpDeg": -11.7
+    },
+    {
+     "y": 606,
+     "name": "lowerLip",
+     "colour": [
+      216,
+      118,
+      88
+     ],
+     "paint": [
+      218,
+      124,
+      121
+     ],
+     "leansUpDeg": -11.7
+    },
+    {
+     "y": 607,
+     "name": "lowerLip",
+     "colour": [
+      212,
+      116,
+      87
+     ],
+     "paint": [
+      218,
+      125,
+      123
+     ],
+     "leansUpDeg": -29.1
+    },
+    {
+     "y": 608,
+     "name": "lowerLip",
+     "colour": [
+      208,
+      114,
+      85
+     ],
+     "paint": [
+      217,
+      128,
+      124
+     ],
+     "leansUpDeg": -28.5
+    },
+    {
+     "y": 609,
+     "name": "lowerLip",
+     "colour": [
+      200,
+      108,
+      79
+     ],
+     "paint": [
+      217,
+      128,
+      124
+     ],
+     "leansUpDeg": -30.4
+    },
+    {
+     "y": 610,
+     "name": "lowerLip",
+     "colour": [
+      193,
+      106,
+      76
+     ],
+     "paint": [
+      216,
+      130,
+      126
+     ],
+     "leansUpDeg": -30.4
+    },
+    {
+     "y": 611,
+     "name": "skin",
+     "colour": [
+      185,
+      103,
+      73
+     ],
+     "paint": [
+      216,
+      136,
+      130
+     ],
+     "leansUpDeg": -30.4
+    },
+    {
+     "y": 612,
+     "name": "skin",
+     "colour": [
+      181,
+      102,
+      71
+     ],
+     "paint": [
+      216,
+      139,
+      131
+     ],
+     "leansUpDeg": -30.4
+    },
+    {
+     "y": 613,
+     "name": "skin",
+     "colour": [
+      182,
+      104,
+      73
+     ],
+     "paint": [
+      217,
+      140,
+      132
+     ],
+     "leansUpDeg": -30.0
+    },
+    {
+     "y": 614,
+     "name": "skin",
+     "colour": [
+      183,
+      106,
+      74
+     ],
+     "paint": [
+      214,
+      140,
+      132
+     ],
+     "leansUpDeg": -30.0
+    },
+    {
+     "y": 615,
+     "name": "skin",
+     "colour": [
+      186,
+      109,
+      77
+     ],
+     "paint": [
+      214,
+      140,
+      132
+     ],
+     "leansUpDeg": -27.8
+    },
+    {
+     "y": 616,
+     "name": "skin",
+     "colour": [
+      190,
+      113,
+      80
+     ],
+     "paint": [
+      216,
+      142,
+      133
+     ],
+     "leansUpDeg": -27.8
+    },
+    {
+     "y": 617,
+     "name": "skin",
+     "colour": [
+      194,
+      117,
+      83
+     ],
+     "paint": [
+      216,
+      142,
+      133
+     ],
+     "leansUpDeg": -27.8
+    },
+    {
+     "y": 618,
+     "name": "skin",
+     "colour": [
+      196,
+      119,
+      85
+     ],
+     "paint": [
+      216,
+      142,
+      133
+     ],
+     "leansUpDeg": -27.8
+    },
+    {
+     "y": 619,
+     "name": "skin",
+     "colour": [
+      197,
+      120,
+      86
+     ],
+     "paint": [
+      216,
+      142,
+      133
+     ],
+     "leansUpDeg": -27.8
+    },
+    {
+     "y": 620,
+     "name": "skin",
+     "colour": [
+      196,
+      120,
+      86
+     ],
+     "paint": [
+      215,
+      142,
+      133
+     ],
+     "leansUpDeg": -27.8
+    },
+    {
+     "y": 621,
+     "name": "skin",
+     "colour": [
+      200,
+      124,
+      89
+     ],
+     "paint": [
+      216,
+      143,
+      134
+     ],
+     "leansUpDeg": -50.1
+    },
+    {
+     "y": 622,
+     "name": "skin",
+     "colour": [
+      204,
+      129,
+      94
+     ],
+     "paint": [
+      217,
+      144,
+      135
+     ],
+     "leansUpDeg": -50.1
+    },
+    {
+     "y": 623,
+     "name": "skin",
+     "colour": [
+      207,
+      133,
+      97
+     ],
+     "paint": [
+      216,
+      144,
+      135
+     ],
+     "leansUpDeg": -11.8
+    },
+    {
+     "y": 624,
+     "name": "skin",
+     "colour": [
+      208,
+      135,
+      99
+     ],
+     "paint": [
+      215,
+      145,
+      135
+     ],
+     "leansUpDeg": -11.8
+    },
+    {
+     "y": 625,
+     "name": "skin",
+     "colour": [
+      211,
+      138,
+      102
+     ],
+     "paint": [
+      215,
+      145,
+      135
+     ],
+     "leansUpDeg": -71.2
+    },
+    {
+     "y": 626,
+     "name": "skin",
+     "colour": [
+      232,
+      166,
+      130
+     ],
+     "paint": [
+      218,
+      148,
+      138
+     ],
+     "leansUpDeg": -11.4
+    },
+    {
+     "y": 627,
+     "name": "skin",
+     "colour": [
+      226,
+      159,
+      122
+     ],
+     "paint": [
+      219,
+      149,
+      139
+     ],
+     "leansUpDeg": -11.4
+    },
+    {
+     "y": 628,
+     "name": "skin",
+     "colour": [
+      239,
+      178,
+      143
+     ],
+     "paint": [
+      219,
+      149,
+      139
+     ],
+     "leansUpDeg": -11.4
+    },
+    {
+     "y": 629,
+     "name": "skin",
+     "colour": [
+      247,
+      191,
+      160
+     ],
+     "paint": [
+      220,
+      150,
+      140
+     ],
+     "leansUpDeg": -53.4
+    },
+    {
+     "y": 630,
+     "name": "skin",
+     "colour": [
+      252,
+      202,
+      174
+     ],
+     "paint": [
+      220,
+      150,
+      140
+     ],
+     "leansUpDeg": -19.6
+    },
+    {
+     "y": 631,
+     "name": "skin",
+     "colour": [
+      254,
+      206,
+      180
+     ],
+     "paint": [
+      221,
+      151,
+      141
+     ],
+     "leansUpDeg": -19.6
+    },
+    {
+     "y": 632,
+     "name": "skin",
+     "colour": [
+      253,
+      204,
+      177
+     ],
+     "paint": [
+      221,
+      151,
+      141
+     ],
+     "leansUpDeg": 21.3
+    },
+    {
+     "y": 633,
+     "name": "skin",
+     "colour": [
+      254,
+      206,
+      180
+     ],
+     "paint": [
+      221,
+      151,
+      141
+     ],
+     "leansUpDeg": 21.3
+    },
+    {
+     "y": 634,
+     "name": "skin",
+     "colour": [
+      254,
+      206,
+      180
+     ],
+     "paint": [
+      221,
+      151,
+      141
+     ],
+     "leansUpDeg": 21.3
+    },
+    {
+     "y": 635,
+     "name": "skin",
+     "colour": [
+      254,
+      206,
+      180
+     ],
+     "paint": [
+      220,
+      150,
+      140
+     ],
+     "leansUpDeg": 21.3
+    },
+    {
+     "y": 636,
+     "name": "skin",
+     "colour": [
+      254,
+      205,
+      178
+     ],
+     "paint": [
+      220,
+      150,
+      140
+     ],
+     "leansUpDeg": 21.3
+    },
+    {
+     "y": 637,
+     "name": "skin",
+     "colour": [
+      253,
+      204,
+      177
+     ],
+     "paint": [
+      220,
+      150,
+      140
+     ],
+     "leansUpDeg": 16.1
+    },
+    {
+     "y": 638,
+     "name": "skin",
+     "colour": [
+      253,
+      203,
+      175
+     ],
+     "paint": [
+      220,
+      150,
+      140
+     ],
+     "leansUpDeg": 16.1
+    },
+    {
+     "y": 639,
+     "name": "skin",
+     "colour": [
+      252,
+      202,
+      173
+     ],
+     "paint": [
+      220,
+      150,
+      140
+     ],
+     "leansUpDeg": 16.1
+    },
+    {
+     "y": 640,
+     "name": "skin",
+     "colour": [
+      251,
+      201,
+      172
+     ],
+     "paint": [
+      220,
+      150,
+      140
+     ],
+     "leansUpDeg": 16.1
+    },
+    {
+     "y": 641,
+     "name": "skin",
+     "colour": [
+      251,
+      201,
+      172
+     ],
+     "paint": [
+      219,
+      151,
+      140
+     ],
+     "leansUpDeg": 16.1
+    },
+    {
+     "y": 642,
+     "name": "skin",
+     "colour": [
+      250,
+      199,
+      169
+     ],
+     "paint": [
+      220,
+      152,
+      140
+     ],
+     "leansUpDeg": 16.1
+    },
+    {
+     "y": 643,
+     "name": "skin",
+     "colour": [
+      249,
+      198,
+      168
+     ],
+     "paint": [
+      220,
+      152,
+      140
+     ],
+     "leansUpDeg": 16.1
+    },
+    {
+     "y": 644,
+     "name": "skin",
+     "colour": [
+      249,
+      196,
+      166
+     ],
+     "paint": [
+      219,
+      151,
+      140
+     ],
+     "leansUpDeg": 16.1
+    },
+    {
+     "y": 645,
+     "name": "skin",
+     "colour": [
+      247,
+      194,
+      162
+     ],
+     "paint": [
+      219,
+      151,
+      140
+     ],
+     "leansUpDeg": 16.1
+    },
+    {
+     "y": 646,
+     "name": "skin",
+     "colour": [
+      246,
+      192,
+      160
+     ],
+     "paint": [
+      219,
+      151,
+      140
+     ],
+     "leansUpDeg": 12.0
+    },
+    {
+     "y": 647,
+     "name": "skin",
+     "colour": [
+      246,
+      191,
+      159
+     ],
+     "paint": [
+      219,
+      151,
+      140
+     ],
+     "leansUpDeg": 11.0
+    },
+    {
+     "y": 648,
+     "name": "skin",
+     "colour": [
+      245,
+      190,
+      157
+     ],
+     "paint": [
+      219,
+      151,
+      140
+     ],
+     "leansUpDeg": 11.0
+    },
+    {
+     "y": 649,
+     "name": "skin",
+     "colour": [
+      242,
+      184,
+      150
+     ],
+     "paint": [
+      219,
+      151,
+      141
+     ],
+     "leansUpDeg": 37.9
+    },
+    {
+     "y": 650,
+     "name": "skin",
+     "colour": [
+      242,
+      185,
+      153
+     ],
+     "paint": [
+      220,
+      152,
+      143
+     ],
+     "leansUpDeg": 35.0
+    }
+   ]
+  },
+  "besideAtMinusX": {
+   "x": 742,
+   "restXMm": -18.05,
+   "mmOnePxCovers": 0.5973,
+   "mustacheRestWidthPx": 186.2,
+   "upperLip": {
+    "rows": 14,
+    "y": [
+     518,
+     531
+    ],
+    "lit": 5,
+    "dark": 9,
+    "litOfItsRows": 0.357,
+    "rowsAsPartOfTheMustachesWidth": 0.0752,
+    "litAsPartOfTheMustachesWidth": 0.0268,
+    "lumOfTheLit": 138.5,
+    "lumOfTheDark": 89.7,
+    "meanColour": [
+     177,
+     90,
+     67
+    ],
+    "leansUpDeg": [
+     -13.8,
+     -0.8
+    ]
+   },
+   "betweenTheLips": {
+    "rows": 34,
+    "byName": {
+     "lining": {
+      "rows": 31,
+      "lum": 52.6
+     },
+     "teeth_upper": {
+      "rows": 3,
+      "lum": 53.8
+     }
+    },
+    "rowsUnderLum40": 26,
+    "asPartOfTheMustachesWidth": 0.1826
+   },
+   "lowerLip": {
+    "rows": 19,
+    "y": [
+     566,
+     584
+    ],
+    "lum": 196.3,
+    "meanColour": [
+     250,
+     184,
+     157
+    ],
+    "rowsAsPartOfTheMustachesWidth": 0.102,
+    "lit": 19
+   },
+   "skinUnderTheLowerLip": {
+    "rows": 40,
+    "lum": 176.4
+   },
+   "lowerLipsLumOverTheSkins": 1.113,
+   "runs": [
+    {
+     "name": "skin",
+     "y": [
+      437,
+      483
+     ],
+     "rows": 47,
+     "lum": 163.2
+    },
+    {
+     "name": "mustache",
+     "y": [
+      484,
+      516
+     ],
+     "rows": 33,
+     "lum": 45.2
+    },
+    {
+     "name": "skin",
+     "y": [
+      517,
+      517
+     ],
+     "rows": 1,
+     "lum": 126.8
+    },
+    {
+     "name": "upperLip",
+     "y": [
+      518,
+      531
+     ],
+     "rows": 14,
+     "lum": 107.1
+    },
+    {
+     "name": "lining",
+     "y": [
+      532,
+      535
+     ],
+     "rows": 4,
+     "lum": 38.9
+    },
+    {
+     "name": "teeth_upper",
+     "y": [
+      536,
+      538
+     ],
+     "rows": 3,
+     "lum": 53.8
+    },
+    {
+     "name": "lining",
+     "y": [
+      539,
+      565
+     ],
+     "rows": 27,
+     "lum": 54.7
+    },
+    {
+     "name": "lowerLip",
+     "y": [
+      566,
+      584
+     ],
+     "rows": 19,
+     "lum": 196.3
+    },
+    {
+     "name": "skin",
+     "y": [
+      585,
+      701
+     ],
+     "rows": 117,
+     "lum": 187.6
+    },
+    {
+     "name": "nothing",
+     "y": [
+      702,
+      702
+     ],
+     "rows": 1,
+     "lum": 225.4
+    }
+   ],
+   "rowsFromTheLowerLipDown": [
+    {
+     "y": 566,
+     "name": "lowerLip",
+     "colour": [
+      255,
+      205,
+      183
+     ],
+     "paint": [
+      211,
+      108,
+      108
+     ],
+     "leansUpDeg": 21.7
+    },
+    {
+     "y": 567,
+     "name": "lowerLip",
+     "colour": [
+      255,
+      206,
+      184
+     ],
+     "paint": [
+      211,
+      108,
+      108
+     ],
+     "leansUpDeg": 15.6
+    },
+    {
+     "y": 568,
+     "name": "lowerLip",
+     "colour": [
+      255,
+      205,
+      184
+     ],
+     "paint": [
+      214,
+      111,
+      110
+     ],
+     "leansUpDeg": 18.8
+    },
+    {
+     "y": 569,
+     "name": "lowerLip",
+     "colour": [
+      255,
+      205,
+      183
+     ],
+     "paint": [
+      211,
+      108,
+      108
+     ],
+     "leansUpDeg": 18.8
+    },
+    {
+     "y": 570,
+     "name": "lowerLip",
+     "colour": [
+      255,
+      204,
+      182
+     ],
+     "paint": [
+      211,
+      108,
+      108
+     ],
+     "leansUpDeg": 18.8
+    },
+    {
+     "y": 571,
+     "name": "lowerLip",
+     "colour": [
+      255,
+      203,
+      180
+     ],
+     "paint": [
+      211,
+      108,
+      108
+     ],
+     "leansUpDeg": -2.9
+    },
+    {
+     "y": 572,
+     "name": "lowerLip",
+     "colour": [
+      255,
+      201,
+      177
+     ],
+     "paint": [
+      214,
+      111,
+      111
+     ],
+     "leansUpDeg": -2.9
+    },
+    {
+     "y": 573,
+     "name": "lowerLip",
+     "colour": [
+      255,
+      198,
+      174
+     ],
+     "paint": [
+      214,
+      111,
+      110
+     ],
+     "leansUpDeg": 3.8
+    },
+    {
+     "y": 574,
+     "name": "lowerLip",
+     "colour": [
+      255,
+      195,
+      169
+     ],
+     "paint": [
+      216,
+      114,
+      112
+     ],
+     "leansUpDeg": 3.8
+    },
+    {
+     "y": 575,
+     "name": "lowerLip",
+     "colour": [
+      255,
+      192,
+      165
+     ],
+     "paint": [
+      216,
+      114,
+      112
+     ],
+     "leansUpDeg": 3.8
+    },
+    {
+     "y": 576,
+     "name": "lowerLip",
+     "colour": [
+      255,
+      188,
+      160
+     ],
+     "paint": [
+      218,
+      116,
+      114
+     ],
+     "leansUpDeg": -5.2
+    },
+    {
+     "y": 577,
+     "name": "lowerLip",
+     "colour": [
+      255,
+      184,
+      155
+     ],
+     "paint": [
+      218,
+      118,
+      116
+     ],
+     "leansUpDeg": -5.2
+    },
+    {
+     "y": 578,
+     "name": "lowerLip",
+     "colour": [
+      255,
+      179,
+      149
+     ],
+     "paint": [
+      218,
+      118,
+      116
+     ],
+     "leansUpDeg": -8.4
+    },
+    {
+     "y": 579,
+     "name": "lowerLip",
+     "colour": [
+      255,
+      176,
+      145
+     ],
+     "paint": [
+      219,
+      120,
+      118
+     ],
+     "leansUpDeg": -8.4
+    },
+    {
+     "y": 580,
+     "name": "lowerLip",
+     "colour": [
+      251,
+      170,
+      138
+     ],
+     "paint": [
+      220,
+      122,
+      119
+     ],
+     "leansUpDeg": -8.4
+    },
+    {
+     "y": 581,
+     "name": "lowerLip",
+     "colour": [
+      245,
+      160,
+      127
+     ],
+     "paint": [
+      219,
+      124,
+      120
+     ],
+     "leansUpDeg": -14.5
+    },
+    {
+     "y": 582,
+     "name": "lowerLip",
+     "colour": [
+      232,
+      145,
+      110
+     ],
+     "paint": [
+      220,
+      130,
+      125
+     ],
+     "leansUpDeg": -14.5
+    },
+    {
+     "y": 583,
+     "name": "lowerLip",
+     "colour": [
+      228,
+      143,
+      108
+     ],
+     "paint": [
+      221,
+      134,
+      127
+     ],
+     "leansUpDeg": -20.2
+    },
+    {
+     "y": 584,
+     "name": "lowerLip",
+     "colour": [
+      225,
+      143,
+      108
+     ],
+     "paint": [
+      221,
+      137,
+      129
+     ],
+     "leansUpDeg": -20.2
+    },
+    {
+     "y": 585,
+     "name": "skin",
+     "colour": [
+      223,
+      144,
+      109
+     ],
+     "paint": [
+      220,
+      141,
+      134
+     ],
+     "leansUpDeg": -20.3
+    },
+    {
+     "y": 586,
+     "name": "skin",
+     "colour": [
+      221,
+      145,
+      109
+     ],
+     "paint": [
+      220,
+      142,
+      134
+     ],
+     "leansUpDeg": -20.3
+    },
+    {
+     "y": 587,
+     "name": "skin",
+     "colour": [
+      220,
+      145,
+      110
+     ],
+     "paint": [
+      220,
+      146,
+      137
+     ],
+     "leansUpDeg": -20.3
+    },
+    {
+     "y": 588,
+     "name": "skin",
+     "colour": [
+      219,
+      146,
+      110
+     ],
+     "paint": [
+      220,
+      146,
+      137
+     ],
+     "leansUpDeg": -20.3
+    },
+    {
+     "y": 589,
+     "name": "skin",
+     "colour": [
+      219,
+      146,
+      110
+     ],
+     "paint": [
+      219,
+      146,
+      137
+     ],
+     "leansUpDeg": -20.3
+    },
+    {
+     "y": 590,
+     "name": "skin",
+     "colour": [
+      219,
+      147,
+      111
+     ],
+     "paint": [
+      219,
+      146,
+      137
+     ],
+     "leansUpDeg": -10.8
+    },
+    {
+     "y": 591,
+     "name": "skin",
+     "colour": [
+      220,
+      147,
+      112
+     ],
+     "paint": [
+      219,
+      146,
+      137
+     ],
+     "leansUpDeg": -12.1
+    },
+    {
+     "y": 592,
+     "name": "skin",
+     "colour": [
+      220,
+      148,
+      112
+     ],
+     "paint": [
+      220,
+      146,
+      138
+     ],
+     "leansUpDeg": -12.1
+    },
+    {
+     "y": 593,
+     "name": "skin",
+     "colour": [
+      220,
+      150,
+      113
+     ],
+     "paint": [
+      219,
+      147,
+      138
+     ],
+     "leansUpDeg": -12.1
+    },
+    {
+     "y": 594,
+     "name": "skin",
+     "colour": [
+      220,
+      151,
+      114
+     ],
+     "paint": [
+      219,
+      149,
+      139
+     ],
+     "leansUpDeg": -12.1
+    },
+    {
+     "y": 595,
+     "name": "skin",
+     "colour": [
+      221,
+      152,
+      115
+     ],
+     "paint": [
+      219,
+      149,
+      139
+     ],
+     "leansUpDeg": -12.1
+    },
+    {
+     "y": 596,
+     "name": "skin",
+     "colour": [
+      222,
+      153,
+      116
+     ],
+     "paint": [
+      219,
+      149,
+      139
+     ],
+     "leansUpDeg": -12.1
+    },
+    {
+     "y": 597,
+     "name": "skin",
+     "colour": [
+      223,
+      155,
+      118
+     ],
+     "paint": [
+      220,
+      150,
+      140
+     ],
+     "leansUpDeg": -12.1
+    },
+    {
+     "y": 598,
+     "name": "skin",
+     "colour": [
+      224,
+      156,
+      119
+     ],
+     "paint": [
+      220,
+      150,
+      140
+     ],
+     "leansUpDeg": -12.1
+    },
+    {
+     "y": 599,
+     "name": "skin",
+     "colour": [
+      225,
+      158,
+      121
+     ],
+     "paint": [
+      220,
+      150,
+      140
+     ],
+     "leansUpDeg": -12.1
+    },
+    {
+     "y": 600,
+     "name": "skin",
+     "colour": [
+      225,
+      159,
+      122
+     ],
+     "paint": [
+      220,
+      150,
+      140
+     ],
+     "leansUpDeg": 1.4
+    },
+    {
+     "y": 601,
+     "name": "skin",
+     "colour": [
+      226,
+      161,
+      124
+     ],
+     "paint": [
+      221,
+      151,
+      141
+     ],
+     "leansUpDeg": 1.4
+    },
+    {
+     "y": 602,
+     "name": "skin",
+     "colour": [
+      227,
+      161,
+      124
+     ],
+     "paint": [
+      220,
+      150,
+      140
+     ],
+     "leansUpDeg": -17.3
+    },
+    {
+     "y": 603,
+     "name": "skin",
+     "colour": [
+      227,
+      162,
+      125
+     ],
+     "paint": [
+      220,
+      150,
+      140
+     ],
+     "leansUpDeg": -17.3
+    },
+    {
+     "y": 604,
+     "name": "skin",
+     "colour": [
+      229,
+      164,
+      128
+     ],
+     "paint": [
+      220,
+      150,
+      140
+     ],
+     "leansUpDeg": -11.3
+    },
+    {
+     "y": 605,
+     "name": "skin",
+     "colour": [
+      230,
+      167,
+      130
+     ],
+     "paint": [
+      219,
+      151,
+      140
+     ],
+     "leansUpDeg": -11.3
+    },
+    {
+     "y": 606,
+     "name": "skin",
+     "colour": [
+      232,
+      169,
+      133
+     ],
+     "paint": [
+      220,
+      152,
+      141
+     ],
+     "leansUpDeg": -11.3
+    },
+    {
+     "y": 607,
+     "name": "skin",
+     "colour": [
+      233,
+      171,
+      135
+     ],
+     "paint": [
+      220,
+      152,
+      141
+     ],
+     "leansUpDeg": -11.3
+    },
+    {
+     "y": 608,
+     "name": "skin",
+     "colour": [
+      234,
+      172,
+      137
+     ],
+     "paint": [
+      220,
+      152,
+      141
+     ],
+     "leansUpDeg": -11.3
+    },
+    {
+     "y": 609,
+     "name": "skin",
+     "colour": [
+      235,
+      174,
+      139
+     ],
+     "paint": [
+      220,
+      152,
+      141
+     ],
+     "leansUpDeg": -11.3
+    },
+    {
+     "y": 610,
+     "name": "skin",
+     "colour": [
+      240,
+      181,
+      148
+     ],
+     "paint": [
+      221,
+      153,
+      142
+     ],
+     "leansUpDeg": -9.5
+    },
+    {
+     "y": 611,
+     "name": "skin",
+     "colour": [
+      244,
+      188,
+      155
+     ],
+     "paint": [
+      221,
+      153,
+      142
+     ],
+     "leansUpDeg": 29.7
+    },
+    {
+     "y": 612,
+     "name": "skin",
+     "colour": [
+      247,
+      195,
+      165
+     ],
+     "paint": [
+      222,
+      154,
+      142
+     ],
+     "leansUpDeg": 29.7
+    },
+    {
+     "y": 613,
+     "name": "skin",
+     "colour": [
+      250,
+      200,
+      173
+     ],
+     "paint": [
+      223,
+      155,
+      146
+     ],
+     "leansUpDeg": 29.7
+    },
+    {
+     "y": 614,
+     "name": "skin",
+     "colour": [
+      252,
+      205,
+      179
+     ],
+     "paint": [
+      223,
+      155,
+      146
+     ],
+     "leansUpDeg": 29.7
+    },
+    {
+     "y": 615,
+     "name": "skin",
+     "colour": [
+      253,
+      206,
+      181
+     ],
+     "paint": [
+      223,
+      155,
+      146
+     ],
+     "leansUpDeg": 11.8
+    },
+    {
+     "y": 616,
+     "name": "skin",
+     "colour": [
+      254,
+      207,
+      182
+     ],
+     "paint": [
+      223,
+      155,
+      146
+     ],
+     "leansUpDeg": 11.8
+    },
+    {
+     "y": 617,
+     "name": "skin",
+     "colour": [
+      254,
+      208,
+      184
+     ],
+     "paint": [
+      223,
+      155,
+      146
+     ],
+     "leansUpDeg": 11.8
+    },
+    {
+     "y": 618,
+     "name": "skin",
+     "colour": [
+      255,
+      210,
+      186
+     ],
+     "paint": [
+      223,
+      155,
+      146
+     ],
+     "leansUpDeg": 16.4
+    },
+    {
+     "y": 619,
+     "name": "skin",
+     "colour": [
+      255,
+      211,
+      187
+     ],
+     "paint": [
+      224,
+      156,
+      146
+     ],
+     "leansUpDeg": 16.4
+    },
+    {
+     "y": 620,
+     "name": "skin",
+     "colour": [
+      255,
+      211,
+      187
+     ],
+     "paint": [
+      224,
+      156,
+      146
+     ],
+     "leansUpDeg": 16.4
+    },
+    {
+     "y": 621,
+     "name": "skin",
+     "colour": [
+      255,
+      210,
+      187
+     ],
+     "paint": [
+      224,
+      156,
+      147
+     ],
+     "leansUpDeg": 16.4
+    },
+    {
+     "y": 622,
+     "name": "skin",
+     "colour": [
+      255,
+      210,
+      187
+     ],
+     "paint": [
+      223,
+      156,
+      147
+     ],
+     "leansUpDeg": 16.4
+    },
+    {
+     "y": 623,
+     "name": "skin",
+     "colour": [
+      255,
+      210,
+      187
+     ],
+     "paint": [
+      223,
+      156,
+      147
+     ],
+     "leansUpDeg": 16.4
+    },
+    {
+     "y": 624,
+     "name": "skin",
+     "colour": [
+      255,
+      210,
+      187
+     ],
+     "paint": [
+      224,
+      157,
+      148
+     ],
+     "leansUpDeg": 16.4
+    }
+   ]
+  }
+ }
+}
