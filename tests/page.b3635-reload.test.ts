@@ -108,8 +108,14 @@
 //   5:39 PM   film 62.94 s  rough 4.45 s   row file as in the B4241 (1) commit over d19649db (the close moved
 //             into the rough case's finally) with these two lines not yet in the head (comments only), the
 //             same built folder; the file alone, 1 failed | 1 passed (2), 170.19 s, ended 5:39:28 PM
-//   So film reads 60.94 to 68.92 s in twelve reads, over 60 s in every one; rough reads 3.57 to 5.95 s in
-//   sixteen, on both sides of 5 s. (Before 3:45 PM this line said 63.31 to 68.92 s in nine and thirteen.)
+//   8:15 PM   film 67.48 s  rough 5.03 s   row file as in the B4478 (2) TEST commit before its print was
+//             widened by one count (not pushed in that form; the two reload rows are the same lines in both)
+//             and before the B4478 (1) lines of this head (comments only); built folder of 7:53:49 to
+//             7:54:10 PM from the upper line's e2d1b74e, which does not hold this row file's line; the file
+//             alone, 2 failed | 1 passed (3), 281.98 s, ended 8:15:15 PM. The new row's reads are below.
+//   So film reads 60.94 to 68.92 s in thirteen reads, over 60 s in every one; rough reads 3.57 to 5.95 s in
+//   seventeen, on both sides of 5 s. (Before 3:45 PM this line said 63.31 to 68.92 s in nine and thirteen;
+//   before 8:15 PM, twelve and sixteen.)
 // EVERY READ OF THIS FILE ON A CLOUD MACHINE WITH A TESLA T4 CARD (MEASURED; one job each; the launcher outside
 // the repo as said above; drawer "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)" unless said):
 //   12:00 PM  three runs, 2 failed (2) each: the launcher's own --enable-features line, no WebGL2, not drawn
@@ -147,6 +153,55 @@
 //   So the bar of this file (ask to commit) is on the first part only; fetch, parse, upload and first frame
 //   together are the 16.65 s after it. The first load of the same run offered Sit at 35.71 s; an earlier run
 //   on an older folder read 20.07 s; that difference is not looked into.
+// B4478 (1): A CORRECTION OF THIS HEAD, AND THE READS BEHIND IT (comments only; no step, bar, title or limit
+// is touched). All MEASURED Dec 8, 2026, 7:18 to 7:52 PM MT on the builder's machine, each alone, software
+// drawing (the drawer named above), 4 processors, 1280x720, ?tier=film&seed=7&sw=0 behind a no-store server,
+// the folder built 7:17:11 to 7:17:33 PM from the upper line's bacbade6 (tree 8c268097). NOT this file: the
+// row's steps in a script outside the repo that also times the page's own calls. Rough was not read this way.
+//   WHAT WAS WRONG ABOVE. (a) "Seated for 2 s" is what the steps say, not when the reload is asked on film
+//   under software drawing. The row's own ask for the drawer's name, between the 2 s and the reload (the line
+//   "const machine"), is an ask of the drawer and is answered only when the frame in work is drawn: it stood
+//   65.84 s in the one read that timed it, and the reload was asked 67.93 s after the press. (b) "A film page
+//   reloaded before sitting commits in 0.23 s" does not hold for a page with a frame in work: at the lobby,
+//   2.15 s after Sit was offered, no press and no ask of the drawer, the reload committed after 64.75 s. How
+//   the 0.23 s was asked was not written down (UNKNOWN); it fits a reload asked after the same name ask had
+//   returned, and three reads of that today gave 0.32, 0.24 and 0.24 s. (c) So "the wait is the rest of one
+//   picture of the seated table" is too narrow: the wait is the frame in work at the time of the ask, seated
+//   or not.
+//   THE READS, seconds from the reload being asked to the commit:
+//     the row's steps with the name ask   65.07, 63.69, 65.83, 67.15, 64.21 s (five reads; the first ran
+//             7:18:43 to 7:24:46 PM, the last ended 7:52:47 PM). In these the old page's beforeunload came
+//             6.63 to 10.54 s after the ask (three reads) and its pagehide 9.07 and 10.58 s (two reads); what
+//             the page's thread does in those seconds is UNKNOWN.
+//     no name ask, a frame in work        seated, asked 2.08 s after the press: 65.36 s; beforeunload 0.01 s,
+//             pagehide 0.03 s (7:47:25 to 7:48:51 PM). Not seated, asked 2.15 s after Sit was offered:
+//             64.75 s; 0.01 s and 0.03 s (7:48:51 to 7:50:17 PM).
+//     no frame in work                    asked after a 1 px read-back of the picture had returned (the
+//             read-back itself stood 64.20 s seated and 66.53 s at the lobby): 0.21 s seated, 0.25 s at the
+//             lobby.
+//   The document's ask is at the server 0.03 s after the reload is asked and the document is whole at 0.03 s
+//   (the first read); the drawer's process used 225.57 to 232.21 s of processor before the commit (four
+//   reads), the page's 5.29 s (one read).
+//   One film frame costs the software drawer 62 to 66 s here (62.5, 64.20, 65.84, 66.53 s): 4,641 draw calls
+//   before the seat (16 samples of 290, and 1), 2,608 of them into the four shadow maps; rough 80 calls
+//   (MEASURED 8:05 to 8:06 PM, the folder from the upper line's e2d1b74e).
+//   So no film reload time read on a machine without a card speaks for a machine with one; it does speak for
+//   a player whose browser draws in software. On a card today: UNKNOWN (the T4 reads above are of the
+//   morning's trees).
+// B4478 (2): THE NEW ROW'S READS (this file; MEASURED Dec 8, 2026; the builder's machine, software drawing;
+// the built folder of 7:53:49 to 7:54:10 PM from the upper line's e2d1b74e). Its bar of 0.25 s was written
+// before the first of these. Seconds after the reload was asked, ended: beforeunload, pagehide:
+//   8:15 PM   film 0.023, 0.042 (committed 67.35 s)   rough 0.006, 0.017 (committed 5.13 s)   in the file
+//             read whole (the read of 8:15 PM in the list above); 0 frames given between the press and the
+//             reload on both tiers
+//   8:17 PM   film 0.011, 0.021 (committed 68.68 s)   rough 0.008, 0.024 (committed 5.68 s)   the row alone
+//             (-t "B4478"), 1 passed | 2 skipped (3), 108.51 s, 8:15:50 to 8:17:39 PM, the load figure 2.40
+//             at its start (the whole read had ended 35 s before); 66 and 55 frames given before the press,
+//             0 between the press and the reload on both tiers
+//   The row has passed in both reads. NEVER SEEN RED, said by name: no tree has been tried in which the
+//   page's own leave is slow, so that this row tells one from the other is UNKNOWN. On a card: UNKNOWN.
+//   The two commit times printed by this row (film 67.35 and 68.68 s, rough 5.13 and 5.68 s) are not in
+//   the count of the reload rows' reads above.
 // WHOSE BAR THE 5 s IS. It was written on the builder's machine before any mend (above). A search for
 // "reload" in kit/ and config/ at 45a9c125 finds no budget for it (two unrelated lines in kit/PROGRESS.md), so
 // it is taken from no headset budget and from no reading on a headset; and software drawing does not meet it
@@ -252,6 +307,100 @@ describe("B3635 (4): a seated page reloaded takes the new document within 5 s (n
   it("film: the reload of a seated page is committed within 5 s (red by name on the builder's machine under software drawing, over 60 s in every read; passes on a Tesla T4 card in every read drawn by the card; other cards UNKNOWN; the reads are in the head)", async () => {
     expect(await read("film")).toBeLessThanOrEqual(BAR_S);
   }, 600_000);
+
+  // B4478 (2), a TEST row of its own (Dec 8, 2026). The two rows around it ask the page for its drawer's name
+  // between the seat and the reload (the line "const machine" above, which stays where it is); on film under
+  // software drawing that one ask waits until the frame in work is drawn. This row asks nothing of the drawer
+  // between the press and the reload, so on software drawing the reload is asked with a frame in work, and it
+  // reads the old page's own part of the leave: how long after the reload is asked the page's beforeunload and
+  // pagehide have ended. It does not read the commit; the two rows around it do.
+  // THE BAR, written before this row was read in this file: each of the two has ended within 0.25 s of the ask,
+  // on film and on rough (B4478 (2), the lead's). What was read before the bar, outside the repo, the builder's
+  // machine, software drawing, film only, the folder built from the upper line's bacbade6 (MEASURED Dec 8, 2026,
+  // 7:47 to 7:50 PM MT, one read each): seated, asked 2.08 s after the press, beforeunload 0.01 s and pagehide
+  // 0.03 s after the ask (commit 65.36 s); not seated, asked 2.15 s after Sit was offered, 0.01 s and 0.03 s
+  // (commit 64.75 s). Rough: not read before the bar.
+  // HOW: a first listener (capturing) and a last listener (added once Sit is offered, after the page's own) on
+  // window for each event write the clock to sessionStorage under "b4478.leave"; the new document is asked for
+  // it after the commit. "Ended" is the last listener's time. The clocks are this machine's on both sides.
+  // The page is also asked how many frames it was given before the press and between the press and the
+  // reload; both are printed, not judged (a count before the press shows the counter counts; 0 after it means
+  // no frame callback was begun between the press and the reload).
+  const LEAVE_BAR_S = 0.25;
+  const leave = async (tier: string) => {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+    try {
+      await context.addInitScript(() => {
+        const w = window as unknown as { __b4478?: { frames: number; last(): void } };
+        const note = (k: string) => {
+          try {
+            const o = JSON.parse(sessionStorage.getItem("b4478.leave") || "{}") as Record<string, number>;
+            if (!(k in o)) o[k] = Date.now();
+            sessionStorage.setItem("b4478.leave", JSON.stringify(o));
+          } catch {
+            // no storage: the row then finds no times and fails on that
+          }
+        };
+        const state = {
+          frames: 0,
+          last: () => {
+            for (const ev of ["beforeunload", "pagehide"]) window.addEventListener(ev, () => note(`${ev}.last`));
+          },
+        };
+        w.__b4478 = state;
+        for (const ev of ["beforeunload", "pagehide"]) window.addEventListener(ev, () => note(`${ev}.first`), true);
+        const raf = window.requestAnimationFrame.bind(window);
+        window.requestAnimationFrame = (cb: FrameRequestCallback) =>
+          raf((t) => {
+            state.frames++;
+            cb(t);
+          });
+      });
+      const page = await context.newPage();
+      await page.goto(`${baseUrl}/?tier=${tier}&seed=7&sw=0`, { waitUntil: "commit", timeout: 120_000 });
+      await page.waitForFunction(
+        () => {
+          const b = document.querySelector<HTMLButtonElement>("#sit");
+          return !!b && !b.disabled && b.getAttribute("aria-busy") !== "true";
+        },
+        null,
+        { timeout: 180_000, polling: 100 },
+      );
+      const framesAtPress = await page.evaluate(() => {
+        const s = (window as unknown as { __b4478: { frames: number; last(): void } }).__b4478;
+        s.last();
+        sessionStorage.removeItem("b4478.leave");
+        document.querySelector<HTMLButtonElement>("#sit")!.click();
+        return s.frames;
+      });
+      await page.waitForFunction(() => (window as unknown as { vrPoker: { seated(): boolean } }).vrPoker.seated(), null, { timeout: 60_000 });
+      await new Promise((r) => setTimeout(r, SEATED_FOR_MS));
+      // No ask of the drawer here. This ask is answered by the page's script alone.
+      const framesSince = (await page.evaluate(() => (window as unknown as { __b4478: { frames: number } }).__b4478.frames)) - framesAtPress;
+      const t1 = Date.now();
+      await page.reload({ waitUntil: "commit", timeout: 300_000 });
+      const commit = (Date.now() - t1) / 1000;
+      await page.waitForFunction(() => !!(window as unknown as { __b4478?: unknown }).__b4478, null, { timeout: 60_000 });
+      const times = JSON.parse(await page.evaluate(() => sessionStorage.getItem("b4478.leave") || "{}")) as Record<string, number>;
+      const after = (k: string) => (typeof times[k] === "number" ? (times[k] - t1) / 1000 : Number.NaN);
+      const out = { beforeunload: after("beforeunload.last"), pagehide: after("pagehide.last"), beforeunloadFirst: after("beforeunload.first"), pagehideFirst: after("pagehide.first"), commit, framesSince };
+      console.info(
+        `B4478 (2) ${tier}: frames given before the press ${framesAtPress}, between the press and the reload ${framesSince}; after the reload was asked: beforeunload began ${out.beforeunloadFirst.toFixed(3)} s, ended ${out.beforeunload.toFixed(3)} s; pagehide began ${out.pagehideFirst.toFixed(3)} s, ended ${out.pagehide.toFixed(3)} s (bar ${LEAVE_BAR_S} s each); committed after ${commit.toFixed(2)} s (not judged here)`,
+      );
+      return out;
+    } finally {
+      await context.close();
+    }
+  };
+
+  it("film and rough, no ask of the drawer between the press and the reload: the old page's own beforeunload and pagehide have each ended within 0.25 s of the reload being asked (B4478 (2); the commit is not judged here; the reads are in the head)", async () => {
+    const film = await leave("film");
+    const rough = await leave("rough");
+    expect.soft(film.beforeunload, "film: beforeunload ended, s after the ask").toBeLessThanOrEqual(LEAVE_BAR_S);
+    expect.soft(film.pagehide, "film: pagehide ended, s after the ask").toBeLessThanOrEqual(LEAVE_BAR_S);
+    expect.soft(rough.beforeunload, "rough: beforeunload ended, s after the ask").toBeLessThanOrEqual(LEAVE_BAR_S);
+    expect.soft(rough.pagehide, "rough: pagehide ended, s after the ask").toBeLessThanOrEqual(LEAVE_BAR_S);
+  }, 900_000);
 
   it("rough: the reload of a seated page is committed within 5 s (at the bar on the builder's machine under software drawing, reads on both sides of 5 s; passes on a Tesla T4 card in every read drawn by the card; other cards UNKNOWN; the reads are in the head)", async () => {
     try {
