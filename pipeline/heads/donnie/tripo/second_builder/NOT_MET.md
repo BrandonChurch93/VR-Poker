@@ -501,6 +501,86 @@ placed; the placing is the lead's word. fs1e was named to the
 joiner at 12:21 PM, after the sheet went out (the second
 mouth's mail).
 
+### B5275 (the lead, 12:39 PM MT, Dec 9) on sheet m452
+
+- h1b is NOT CARRIED as it stands. Its gain on the closed lips'
+  line is taken as a find by both readers in all six closed
+  rows; its open rows read under the standing head.
+- NOT MET BY NUMBER on the standing head (the lead's word): the
+  pale px on the closed lips' line, STATED by reader mo2: 84 px
+  (film, 26.3), 66 px (rough, 26.3), 5 px (film, 70 at 1 to 1),
+  12 px (rough, 70 at 1 to 1). Reader w1, his own rule: pieces
+  of 39, 20 and 7 px (film, 26.3), one piece of 201 px (rough,
+  26.3), 14 px (film, 70), 29 px (rough, 70). My own print of
+  the same thing is the shut line's flecks above (film 106,
+  rough 116 px of the mouth between the lips).
+- THE CAUSE of h1b's open rows, MEASURED (head_points_standing_
+  against_h1b_at_poses_film.json, _rough.json; tool 9ee44f281):
+  at the laugh's peak, at jawOpen 0.6 alone, at the widest
+  speech, at the spoken frame A6.79 f171 and at rest 0 points of
+  the head stand apart from the standing head's, on both tiers.
+  At the closed smile 247 points (film, most 1.685 mm) and 83
+  (rough, most 2.265 mm) stand apart. So at the laugh the head
+  of h1b IS the standing head, point for point; what the readers
+  saw there is the mouth laid under it. The fit's file in the
+  second mouth's tree c72fe573a (pipeline/mouth/fit/donnie.json:
+  lowerRowBowsWithLipIn, mouthLowerDownLeft and Right 1.45)
+  steps the lower row by 1.45 of what the lip's edge does in
+  mouthLowerDown, and h1b's step back lies in those two shapes
+  (film 245 and 244 rows, most 1.661 and 1.541 mm; rough 83 and
+  83, 2.016 and 1.371 mm). Lower teeth px at the laugh over fs1
+  (lower_teeth_px_*_h1b_over_the_second_mouths_pair_fs1_*.json):
+  film gl 372 against the standing 500; rough gl 102 against
+  195; rough ss 99 against 189.
+
+## The ONE trial after the eye's (B5275 (4)): h1b's closed line
+## with the standing head's lower tooth row at the open shapes
+
+Written 12:46 PM MT, Dec 9. Bars as words, before any build.
+Nothing is built before the eye's trial has its rows.
+
+- THE LEVER: UNKNOWN yet. The laugh's head is already the
+  standing head's, so no further step back in a head file is
+  left to take. Two ways are in sight and ONE is taken after a
+  print: (a) head files alone: h1b's lift and step back kept
+  off the rows the fit reads as the lip's edge (its lip loop,
+  81 points on film), if the closed line still closes without
+  them; (b) the fit: the lower row not stepped by h1b's step
+  back. (b) lies in the second mouth's file and is not mine to
+  mend (B2041; B5032: he fits nothing over h1b before the
+  lead's word). THE PRINT FIRST: which of h1b's 247 and 83
+  rows lie on the fit's lip loop, and how far the lower row
+  stands from the standing pair's at the laugh over the same
+  fit.
+- BARS:
+  J1 the closed line: at the page's closed smile the px of the
+     mouth between the lips left of x 845 at most h1b's 2 on
+     film and 0 on rough, on gl and on ss.
+  J2 the lower row at the laugh's peak, over the fit that
+     stands, by lower_teeth_px_across_the_opening.py: tooth px,
+     columns and tallest run not under the standing head's over
+     the same fit (over fs1: film gl 500 px, 68 columns, run
+     10; rough gl 195, 60, 5; rough ss 189, 58, 5).
+  J3 the black band: tooth px in the standing still alone
+     inside the lower row's box at the laugh: 0 on every tier
+     and drawer (h1b today: film gl 132, rough gl 123, rough
+     ss 119).
+  J4 the head's points at rest, the laugh's peak, jawOpen 0.6
+     alone, the widest speech and the spoken frame: 0 apart
+     from the standing head's (h1b meets this today).
+  J5 at rest, the carried hold and the widest speech the
+     stills over the fit hold 0 px that differ by more than 8
+     from the standing pair's over the same fit.
+  J6 the bars of the tiers (rough 14,000 triangles, 4 draws,
+     8,000 points; film 30,000 points, 10,000,000 B, 7 draws);
+     no rest point, no normal, no paint, no ball point moved.
+  J7 the gate: no row that passes on the standing pair turns
+     red by value; rows unread said by name.
+  J8 ONE sheet by lot with a row twice, both tiers, 26.3 and
+     70, the key to the lead alone: no reader names the trial
+     the worse in an open row; a difference no reader sees at
+     1 to 1 is no step.
+
 ## The ONE proposal after h1b's sheet (B5072): the film's lower lid
 
 Written 12:09 PM MT, Dec 9, after sheet m452 went out. Bars

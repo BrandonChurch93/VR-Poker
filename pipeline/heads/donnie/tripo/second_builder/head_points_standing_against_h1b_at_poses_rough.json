@@ -1,0 +1,136 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/head_points_of_two_files_at_poses.py",
+ "toolSha256": "b4e9344a7984295d5328196f98027d9763a4b9c9ecde29db105382267aaac6a0",
+ "says": "read-only print: the points of the draw \"head\" of two files at each pose; over 0.001 mm counted as apart",
+ "files": {
+  "standing": {
+   "file": "w7.rough.glb",
+   "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd"
+  },
+  "h1b": {
+   "file": "h1b.rough.glb",
+   "sha256": "5f3c108bfbd4e8a8ba5656adf5bb2f4b52686e7d146bd3d2f17806814aeb6016"
+  }
+ },
+ "points": 6677,
+ "shapes": 57,
+ "restPointsApart": 0,
+ "shapesThatDiffer": {
+  "mouthSmileLeft": {
+   "rowsThatDiffer": 83,
+   "greatestMm": 2.137
+  },
+  "mouthSmileRight": {
+   "rowsThatDiffer": 83,
+   "greatestMm": 1.448
+  },
+  "mouthLowerDownLeft": {
+   "rowsThatDiffer": 83,
+   "greatestMm": 2.016
+  },
+  "mouthLowerDownRight": {
+   "rowsThatDiffer": 83,
+   "greatestMm": 1.371
+  }
+ },
+ "poses": {
+  "rest": {
+   "weights": {},
+   "pointsApart": 0,
+   "greatestMm": 0.0,
+   "restPlaceMmOfThePointFurthestApart": null
+  },
+  "laughPeakA62f": {
+   "weights": {
+    "jawOpen": 0.6,
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1,
+    "cheekSquintLeft": 0.75,
+    "cheekSquintRight": 0.75,
+    "mouthLowerDownLeft": 1,
+    "mouthLowerDownRight": 1,
+    "mouthUpperUpLeft": 0.25,
+    "mouthUpperUpRight": 0.25,
+    "browOuterUpLeft": 0.34,
+    "browOuterUpRight": 0.38,
+    "browInnerUp": 0.36
+   },
+   "pointsApart": 0,
+   "greatestMm": 0.0,
+   "restPlaceMmOfThePointFurthestApart": null
+  },
+  "closedSmile": {
+   "weights": {
+    "mouthSmileLeft": 0.74,
+    "mouthSmileRight": 0.74,
+    "cheekSquintLeft": 0.48,
+    "cheekSquintRight": 0.48
+   },
+   "pointsApart": 83,
+   "greatestMm": 2.265,
+   "restPlaceMmOfThePointFurthestApart": [
+    5.4,
+    -89.5,
+    31.5
+   ]
+  },
+  "jawOpen06Alone": {
+   "weights": {
+    "jawOpen": 0.6
+   },
+   "pointsApart": 0,
+   "greatestMm": 0.0,
+   "restPlaceMmOfThePointFurthestApart": null
+  },
+  "widestSpeech": {
+   "weights": {
+    "viseme_aa": 1,
+    "jawOpen": 0.749
+   },
+   "pointsApart": 0,
+   "greatestMm": 0.0,
+   "restPlaceMmOfThePointFurthestApart": null
+  },
+  "spokenFrameA679f171": {
+   "weights": {
+    "eyeWideLeft": 0.251,
+    "eyeWideRight": 0.251,
+    "mouthFrownLeft": 0.302,
+    "mouthFrownRight": 0.302,
+    "browInnerUp": 0.8353,
+    "browOuterUpLeft": 0.2588,
+    "browOuterUpRight": 0.2588,
+    "viseme_aa": 1
+   },
+   "pointsApart": 0,
+   "greatestMm": 0.0,
+   "restPlaceMmOfThePointFurthestApart": null
+  },
+  "mouthSmileBothAlone": {
+   "weights": {
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1
+   },
+   "pointsApart": 83,
+   "greatestMm": 3.061,
+   "restPlaceMmOfThePointFurthestApart": [
+    5.4,
+    -89.5,
+    31.5
+   ]
+  },
+  "mouthLowerDownBothAlone": {
+   "weights": {
+    "mouthLowerDownLeft": 1,
+    "mouthLowerDownRight": 1
+   },
+   "pointsApart": 83,
+   "greatestMm": 3.061,
+   "restPlaceMmOfThePointFurthestApart": [
+    5.4,
+    -89.5,
+    31.5
+   ]
+  }
+ }
+}
