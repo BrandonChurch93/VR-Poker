@@ -73,7 +73,7 @@
     "camera": "eyes",
     "film": {
       "left_hand": {
-        "pixels": 8381,
+        "pixels": 8390,
         "median": [
           218,
           159,
@@ -86,7 +86,7 @@
           169,
           211
         ],
-        "lumaSpread": 118
+        "lumaSpread": 117
       },
       "right_hand": {
         "pixels": 7576,
