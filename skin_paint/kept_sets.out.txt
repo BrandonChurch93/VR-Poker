@@ -1,0 +1,6 @@
+film fill behind the lips off the line: 82 | kept at the lower middle: 81 | kept by the tier's word alone: 0 | by neither: 1
+   x mm -25.1..25.2, y mm -111.9..-102.7, z mm 45.1..61.8; jawOpen's whole move down mm: least 3.8, greatest 55.0
+   the line's own fill: 170 of them also at the lower middle: 43
+rough fill behind the lips off the line: 26 | kept at the lower middle: 17 | kept by the tier's word alone: 9 | by neither: 0
+   x mm -40.6..38.5, y mm -111.3..-102.9, z mm 31.7..59.8; jawOpen's whole move down mm: least 4.1, greatest 50.4
+   the line's own fill: 34 of them also at the lower middle: 8
