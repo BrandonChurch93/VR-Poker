@@ -2851,3 +2851,31 @@ Why the gum stood through the chin on film: the game's laugh of today (mouthStre
 room-making never saw it. `gumthrough.py` at that face: VT59 film 34 places (the farthest 0.73 mm); VT59 with the film's lower gum depth 0.55 to 0.38 (dropped,
 VT61): 21 places (1.20 mm); `vince.VT62.json` (VT59 with that face added to `faces` and nothing else): rough 0 places and 0 tooth points in the flesh (VT59
 rough: 2), film 8 places (the farthest 0.52 mm) and 1 point in the flesh at the recipe's own `laugh`. NOT MET on film; not drawn.
+
+## B4238, Sal's (B): the lower row lifted along the crest's rise over the head pair a60d195ec (folder `b4238/`)
+
+The head pair a60d195ec halves the lip crest's drop in `sal_cigarClench` (B4149), so in the laugh the lower lip's crest stands higher from x +6 to +39 mm (film up
+to 2.05 mm, rough 2.25 mm) and trial 1's lower strip sank behind it (B4038's rows on its fit: film 0.118 and 0.134, rough 0.146 and 0.163, bar 0.25 to 0.40).
+(B) is one change over trial 1 (the fit branch's 4a051640f): `laughLowerRow.alongCrestMm`, a table [[x mm, lift mm], ...]. After the turn each lower tooth goes
+straight up whole (one joined lump of _PART 2; no tooth bends) by the table's lift at its own middle x, and each point of the jaw's side of the gum by the lift
+at its own x. The step is in `sal_laughLowerRow` alone, so no face but the laugh moves. Nothing here is on the fit branch and nothing is named.
+
+- `alongCrest_fit_mouth_first.patch`: the tool's change over 4a051640f's `fit_mouth_first.py`. `sal.B.json`: the recipe (4a051640f's with the two tables and a note).
+- `runB.sh`: the fit (build.sh's own steps, one tier after another). `sheetB.sh`: the eight stills (partsdraw.sh of `b4089/`), then `b4089/ru3sheet.py` with
+  `RU2ROWS=0,1` lays the sheet by lot; the key is never committed.
+- `lines.*.txt`: lowstrip.py's lines at the laugh's peak, level (x, rim, crest, upper tips, lower tops, mm) on the two fits before and on (B)'s; the table is
+  `lines.a60d195ec` crest less `lines.80da47003` crest, the mean of each 2 mm of x.
+- `sal.B.{film,rough}.report.json`: the fit's reports (0 points through the flesh on 16 faces; 4,231 and 875 triangles; `laughLowerRow.teethUp` = each tooth's lift).
+
+MEASURED, Dec 8 2026:
+
+| | film level | film seat | rough level | rough seat |
+|---|---|---|---|---|
+| B4038 greatest share, trial 1 over 80da47003 | 0.269 | 0.294 | 0.215 NOT MET | 0.224 NOT MET |
+| trial 1 over a60d195ec | 0.118 NOT MET | 0.134 NOT MET | 0.146 NOT MET | 0.163 NOT MET |
+| (B) over a60d195ec | 0.261 | 0.285 | 0.207 NOT MET | 0.226 NOT MET |
+
+Tops over the crest (mm), 80da47003 fit / (B): film x +8 to +12 1.74 / 1.84, x +18 to +22 1.69 / 1.60, x +26 to +32 -0.69 / -0.62; rough 1.71 / 1.83, 0.98 / 0.80,
+-2.67 / -2.56. Drawn at the laugh's peak, the lower row's px over the upper row's (bar 0.11 to 0.20), 80da47003 fit / (B): film 13.3 degrees 0.104 / 0.104, film
+26.3 degrees 0.097 / 0.096, rough 13.3 degrees 0.108 / 0.107, rough 26.3 degrees 0.100 / 0.097: NOT MET on both alike. Neighbouring teeth differ in lift by up to
+1.10 mm (film) and 1.15 mm (rough) where the crest climbs. One sheet by lot of the two went to the readers (B4238).
