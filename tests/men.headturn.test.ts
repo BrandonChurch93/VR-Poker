@@ -230,7 +230,7 @@ const PIN_WIDTH_RAD = 0.005;
 // Sal's three read as before.
 const TODAY: Record<"Vince" | "Donnie", Record<number, number>> = {
   Vince: { 2: 0.2388, 1987: 0.2597, 3: 0.2389 },
-  Donnie: { 2: 0.2163, 1987: 0.2331, 3: 0.2377 },
+  Donnie: { 2: 0.2304, 1987: 0.2331, 3: 0.2377 },
 };
 
 const k = config.clock.tickHz / config.clock.puppetStepHz;
