@@ -1,0 +1,73 @@
+HEAD 9752b6f9c16fddd3660f38813a9534418361f074 changes 0; tests/table.throwman.test.ts blob 6eafc86ecdc1d1bc85af15a43cb3bb886e5c0b5b
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/table.throwman.test.ts -t "world.men.Donnie.headDrawn, nothing said by hand"
+START 7:14:15 AM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > on the night's own tick, with his head as the world says it (world.men.Donnie.headDrawn, nothing said by hand): the fan carried through the middle of Donnie's head at 20 and 40 mm a tick and 0.35 m past goes round it: no step of the middle card over 50 mm or 2.5 times the hand's, and no card's middle in his head on any tick
+MEASURED a night of the page's own systems (hand.before-draw, seed 1987), the fan carried by a script of inputs through the middle of Donnie's head as the world says it:
+  20 mm a tick, 0.35 m past: his head said true; the fan in the hand true, 5 cards; 193 ticks; the middle card's largest step 71.0 mm (tick 121 of the script); a card's middle in his head on 0 ticks, the nearest 1.316 of the way from his head's middle to its skin
+  40 mm a tick, 0.35 m past: his head said true; the fan in the hand true, 5 cards; 167 ticks; the middle card's largest step 107.0 mm (tick 103 of the script); a card's middle in his head on 0 ticks, the nearest 1.313 of the way from his head's middle to its skin
+
+ ❯ |unit| tests/table.throwman.test.ts (37 tests | 1 failed | 36 skipped) 2961ms
+     ↓ a thing that meets a man's post and the table's side in one piece of its way is said hit on the man: an extinguisher thrown level from before the chest at 9 m/s, and a boombox at 6 m/s, each write a hit row on Vince
+     ↓ by parts: thrown from before the chest along the line to his head at 6, 9 and 14 m/s both reach his post with a hit row on Vince of the throw's own speed to within a tenth; thrown level at 2 m/s both come down before they are there and write none
+     ↓ upright (his head over his seat's axis at 1.346 m): an extinguisher and a boombox thrown level at the ball's middle at 9 m/s are stopped with a hit row on Vince at the ball's radius and their own, within 10 mm, on the thrower's side
+     ↓ leaning (his head 0.296 m before his seat's axis at 1.283 m): the same two are stopped at the ball's radius and their own, within 10 mm, on the thrower's side: NOT MET (B2925)
+     ↓ upright (over his seat's axis at 1.346 m): a boombox, a camera and a roll of quarters thrown level at the head's middle at 9 m/s from over the chest are stopped with a hit row on Vince at the head's skin, within 10 mm, on the thrower's side
+     ↓ upright, at a temple (thrown along his ear-to-ear line from 0.9 m to his side): the same three are stopped at the head's skin, within 10 mm: his post is 83 mm and a ball of the hands' stand-in 77 mm wider than his head there
+     ↓ leaning (0.296 m before his seat's axis at 1.283 m, bowed 25 degrees): an extinguisher, a boombox and a roll of quarters thrown at the head's middle from over the chest, and from 0.9 m to his side, are stopped at the head's skin, within 10 mm
+     ↓ the post under his head stays: an extinguisher thrown at the upright head's middle reaches under the head's underside and is stopped at his post and its own radius, within 10 mm, as before
+     ↓ a thing that comes down on him, upright: an extinguisher, a boombox, a camera and a roll of quarters let fall from 2.0 m over 117 places about his seat are never moved sideways more than 50 mm in a tick while over the table's height, are said hit on Vince when their line comes down on him and not when it passes clear, do not sink through his shoulders and come to rest outside his post
+     ↓ a thing that comes down on him, leaning and bowed: the same
+     ↓ a thing that comes down on him, upright: never moved sideways more than 50 mm in a tick at any height (the bar as it stood, B3006 (2))
+     ↓ a thing that comes down on him, leaning and bowed: never moved sideways more than 50 mm in a tick at any height (the bar as it stood, B3006 (2))
+     ↓ held into his head's middle, leaning and upright: a camera and a roll of quarters are kept at the head's skin, within 10 mm
+     ↓ held over his upright head at 1.9 m, and beside his temple 20 mm clear of the skin: the thing stays in the hand, within 1 mm
+     ↓ pressed 30 mm down into his upright crown from above: the thing lies on his head, not put out to his side
+     ↓ under his shoulders the post stays to a held thing: carried to 0.1 m from his seat's axis at 0.9 m it is kept at his post and its own radius, within 1 mm
+     ↓ carried through the middle of his drawn head and out at the far side, 20 mm a tick: a camera and a roll of quarters never go more than 50 mm in a tick, and are in the hand again at the far side, within 1 mm
+     ↓ carried through the middle of his drawn head at 20, 40, 80 and 160 mm a tick, 0.35 m and 1.0 m on past it: a camera never goes more than 50 mm or 2.5 times the hand's own step in a tick, is never over 0.40 m from the hand, is behind on no more than 20 ticks, away from a hand clear of his head on no more than 8 ticks, and in the hand at the end
+     ↓ carried through his post under his shoulders, through his seat's axis at 0.9 m and 1.0 m, at 20, 40, 80 and 160 mm a tick, 0.35 m on past it: a camera never goes more than 50 mm or 2.5 times the hand's own step in a tick, is never over 0.40 m from the hand, is behind on no more than 20 ticks, away from a hand clear of him on no more than 8 ticks, and in the hand at the end where the hand's place is clear
+     ↓ the fan held over his upright head at 1.9 m: each of its five cards stays where it sits by the hand, within 1 mm
+     ↓ the fan held into his leaning head's middle: no card's middle is in his head; under his shoulders at 0.9 m the post stays to each card
+     ↓ the fan put out of a man stays one fan: held into his leaning head's middle, into his upright head's middle, and into his post at 0.9 m, no card parts from the middle card by more than 5 mm
+     ↓ the fan carried through the middle of his drawn head and on past it goes round his head, not to its far side in one tick: at 20, 40, 80 and 160 mm a tick, upright and leaning, 0.35 m and 1.0 m past, no step of the middle card over 50 mm or 2.5 times the hand's; no card's middle in his head; the fan stays one fan; at the hand at the end
+     ↓ the fan carried through his post under his shoulders and on past it goes round his post, not to its far side in one tick: through his seat's axis at 0.9 m and 1.0 m, at 20, 40, 80 and 160 mm a tick, 0.35 m past, no step of the middle card over 50 mm or 2.5 times the hand's; the fan stays one fan; at the hand at the end where the hand's place is clear
+     ↓ the fan lowered through his shoulders' line inside his post, through his seat's axis at 1.1 m under an upright and a leaning head and at 1.0 m under a leaning head, at 20, 40, 80 and 160 mm a tick, 0.35 m past: no step of the middle card over 50 mm or 2.5 times the hand's; no card's middle in his head; the fan stays one fan; never over 0.4 m from where it sits by the hand; at the hand at the end where the hand's place is clear
+     ↓ on the night's own tick, with his head as the world says it (world.men.Vince.headDrawn, nothing said by hand): the fan carried through the middle of Vince's head at 20 and 40 mm a tick and 0.35 m past goes round it: no step of the middle card over 50 mm or 2.5 times the hand's, and no card's middle in his head on any tick
+     × on the night's own tick, with his head as the world says it (world.men.Donnie.headDrawn, nothing said by hand): the fan carried through the middle of Donnie's head at 20 and 40 mm a tick and 0.35 m past goes round it: no step of the middle card over 50 mm or 2.5 times the hand's, and no card's middle in his head on any tick 2960ms
+     ↓ a print, no bar: the same carry in a night at 80 and 160 mm a tick through Vince's head, and at 20, 40, 80 and 160 mm a tick through Donnie's, each as the world says it
+     ↓ on the night's own tick: the script's hand jumps while the fan is behind, 3 and 8 ticks past Vince's seat's axis at 1.0 m and at 1.346 m, to his far side and back over the felt: from the jump on, no step of the middle card is more than 2.5 times the drawn hand's own step in that tick or 50 mm, whichever is larger
+     ↓ a hand that jitters at his seat's axis: a camera carried straight to Vince's seat's axis at 1.0 m and then, for 120 ticks, the hand at a new place each tick anywhere within 5 mm of the axis: from the tick the hand is in him the camera turns round his axis less than one whole round in all
+     ↓ the keys let go beside his leaning head go home on a way that does not pass through his head: at 12 places round it and 3 heights, no tick with their middle in his head and none with his skin inside their outline
+     ↓ a thing let go that lies by Sal's edge of the felt where it may not stay, with a bought whiskey bottle or an extinguisher standing a quarter of the way to its home, goes home by the rest step on a way that does not pass through Sal's head as a night has it at its lowest: the keys from 36 places, the house card, the ranking card and your glass from 27, no tick with its middle in his head and none with his skin inside its outline
+     ↓ (c1) your glass let go behind and over each man's leaning head: no tick with its middle in a head and none with a head's skin inside its outline
+     ↓ (c2) the keys sent from under each man's leaning head's bulge: no tick with their middle in a head and none with a head's skin inside their outline
+     ↓ (c3) the keys sent to a place on the felt under each man's leaning head: no tick with their middle in a head and none with a head's skin inside their outline
+     ↓ a held thing is put out of a head past its skin: your glass and the keys held at 576 places about Vince's leaning head, at none is a head's skin inside the held thing's outline
+     ↓ the night's own world says each man's drawn head (world.men.<man>.headDrawn, a middle, a turn and three half sizes) after its first 200 ticks
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/table.throwman.test.ts > a man's head is his drawn head (B2948, B2950 (2)) > on the night's own tick, with his head as the world says it (world.men.Donnie.headDrawn, nothing said by hand): the fan carried through the middle of Donnie's head at 20 and 40 mm a tick and 0.35 m past goes round it: no step of the middle card over 50 mm or 2.5 times the hand's, and no card's middle in his head on any tick
+AssertionError: 20 mm a tick, 0.35 m past: the middle card's largest step in a tick: expected 0.0709816487069771 to be less than or equal to 0.05
+ ❯ tests/table.throwman.test.ts:1040:75
+    1038|       expect(g.n, `${said}: cards in the fan`).toBe(5);
+    1039|       expect(g.inHead, `${said}: ticks with a card's middle in his hea…
+    1040|       expect(g.most, `${said}: the middle card's largest step in a tic…
+       |                                                                           ^
+    1041|     }
+    1042|   }, 120000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 36 skipped (37)
+   Start at  14:14:16
+   Duration  5.88s (transform 2.12s, setup 0ms, import 2.71s, tests 2.96s, environment 0ms)
+
+EXIT 1
+END 7:14:22 AM
+Headset: UNKNOWN
