@@ -1,0 +1,4 @@
+placed film ce2108cb: rows 28273, by part {0: 16050, 1: 1263, 2: 1263, 3: 230, 4: 1117, 5: 2105, 6: 6039, 7: 206}, triangles 50600, triangles all of parts 1 to 5: 11515, mesh extras mouthInside: none
+fitted film (the made file): rows 24524, by part {0: 15910, 1: 804, 2: 804, 3: 122, 4: 324, 5: 315, 6: 6039, 7: 206}, triangles 43171, triangles all of parts 1 to 5: 4234, mesh extras mouthInside: pipeline/mouth/fit_mouth.py
+placed rough b8de1b3f: rows 7439, by part {0: 4203, 1: 441, 2: 441, 3: 57, 4: 322, 5: 419, 6: 1496, 7: 60}, triangles 12646, triangles all of parts 1 to 5: 3128, mesh extras mouthInside: none
+fitted rough (VT90L): rows 6240, by part {0: 4135, 1: 154, 2: 154, 3: 62, 4: 104, 5: 75, 6: 1496, 7: 60}, triangles 10302, triangles all of parts 1 to 5: 848, mesh extras mouthInside: pipeline/mouth/fit_mouth.py

@@ -93,3 +93,30 @@ files named in the table. Picture: `stills/mouth1/b5244_vt90Rp_laugh.png` on bra
 MENDED 12:19 PM MT (clock read; this line first said 12:19 PM, written without a read of the clock): `readsRp.out`'s three lines under "== triangles" read "with a row of the piece 15776": that count took the hair's and the brow's rows
 (_PART 6 and 7) for the piece's. The line in `readsRp.sh` was mended after that run (the piece is _PART 1 to 5) and read again alone:
 `triangles.vt90Rp.txt`, 4,234 in all three files. No other line of `readsRp.out` is touched by it.
+
+## Beside the trial: /root/vince_head_second's two finds of 12:16 PM, read on the fitted files (12:24 PM MT, clock read). Files alone, no draw
+
+His finds (his measures, passed by the lead's B5247 (3), no ask), on the head pair as d3a519d4 holds it (film ce2108cb, rough b8de1b3f), from seat1's eye at
+1280 x 720 in unlit paint: (1) rough, widest speech, the lining over the upper teeth at the middle 2 px (film 0); (2) the laugh's top, px under luma 70 at the
+two corners: film 43, rough 49.
+
+MEASURED first (`lining/parts.txt`): that pair carries the HEAD'S OWN mouth parts, not the mouth's piece: film 5,978 rows of parts 1 to 5 and 11,515
+triangles, rough 1,680 rows and 3,128 triangles, no mouthInside in the mesh's extras. The fit takes them out and lays the piece (film 2,369 rows, 4,234
+triangles; rough 549 rows, 848 triangles). So his two finds stand on parts that are in no fitted file.
+
+The same two reads by HIS tool and HIS page reads (branch scratch/vince_head_second-tools 7007b60b: skin_paint/lip_mid_read.py, a copy in /dev/shm with one
+line changed, where it finds mouth_read.py; skin_paint/page_weights.{laugh,rest}.{film,rough}.placed.json), `lining/liningread.sh`, `liningread.out`:
+
+| read | placed pair (the control: his numbers) | fitted: the made film file (VT90L's but for 79 bytes), VT90L's rough |
+|---|---|---|
+| (1) widest speech, px half or more the lining ABOVE the upper teeth, film | 0 | 0 |
+| (1) the same, rough | 2: (640,366), (641,366) | **0** |
+| (2) the laugh, px under luma 70, left / right half of the box, film | 10 / 33 (under luma 35: 5 / 24) at x 604..608 and 651..658 | **73 / 79** (under luma 35: 0 / 0) at x 607..630 and 631..655, y 363..375: lining 130.0 px in area, tongue 20.4 |
+| (2) the same, rough | 16 / 33 (under luma 35: 12 / 30) | **96 / 103** (under luma 35: 0 / 0) at x 604..658: lining 169.1, tongue 28.3 |
+| widest speech, px under luma 70, left / right, film | 0 / 0 | **64 / 48** (under luma 35: 0), x 627..657, y 369..372: lining |
+| the same, rough | 2 / 0 | **72 / 52** (under luma 35: 0), x 628..657, y 368..372: lining |
+
+The control gives his numbers (film 43, rough 49, rough 2 px). On the fitted files: find (1) reads 0; find (2)'s count is not at the corners alone: the px under
+luma 70 run across the whole opening between the rows, the piece's hollow and tongue in their unlit paint, none under luma 35. Whether that is the "wide
+dark gap between the rows" already on the NOT MET list is STATED likely, not measured as the same px. No bar is set on this count and I set none after the
+read. UNKNOWN: what the light does to those px (the tool draws no light).
