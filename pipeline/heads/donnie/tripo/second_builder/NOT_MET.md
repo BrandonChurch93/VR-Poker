@@ -40,9 +40,46 @@ right_corners_thin_pale_line_px_by_part_at_the_*_gl.json,
 not_met_table_standing_blot_shade_film_and_rough.json,
 print_b4840_3_*.json (the px by part; B4840 (3)).
 
-State: e1d is CARRIED, NOT PLACED. The base of any next trial at
-the slit's end is f1p. f1o, f1q, f1a and f1b stay outside the
-tree by name. No sixth kind of this lever (B4840 (2)).
+State: e1d is CARRIED, NOT PLACED. f1o, f1q, f1a and f1b stay
+outside the tree by name. No sixth kind of this lever (B4840
+(2)).
+
+f1p (raw 284b66f6, fitted 9e450e77), the line's close (Dec 9):
+
+- Sheet m390 (standing against f1p, the hold and the closed
+  smile, 1 to 1 and 3 by 3): both readers name f1p not worse in
+  every row and no new mark at 1 to 1; f1p is CARRIED by the
+  readers' words (B4904). Beside it: steps of 2 px or more at the
+  hold 4 for f1p against 3 standing (both readers); in y2's
+  enlarged rows f1p shows a darker, broken lip end where the
+  standing cell shows a pale spur.
+- f1p is NOT PLACED (B4920). It is a change of the rest skin and
+  of nothing else: rest POSITION 42 rows (greatest 0.915 mm, rest
+  x 28.85 to 39.77 mm), rest NORMAL 66 rows, TEXCOORD_0 5 rows,
+  the normal picture; no shape row. B4600 stands: the rest skin's
+  normals are not changed.
+- On f1p's list by name (B4920 (3)): at the laugh's peak the
+  tooth tops' row reads 65 of 160 columns on gl and on ss against
+  the standing 72 and 73 of 167; the columns x 861 to 865, 874
+  and 875 hold a tooth's top on the standing file and none on
+  f1p. 958 px differ by over 8 levels on gl, 955 of them at x 840
+  or over (that count ad hoc, by me).
+- The gate on the joiner's tip 0c9c5c51 with f1p laid: the tooth
+  tops' row, the holds' lips row and the bytes' two rows are red
+  by a record's sha256 alone, none by value. In the folder 71
+  rows are red by value, all red on the standing file too; 70
+  rows that pass on the standing file have no reading of f1p and
+  are not read, for f1p does not place.
+- No trial is drawn at the slit's end after the sheet (B4871
+  (4)). The standing rough stays; the table's standing row stands
+  NOT MET by name.
+
+Prints: sheet_m390_standing_against_f1p_*.json,
+gates_on_trial_f1p_on_the_joiners_tip_0c9c5c51.log.txt,
+print_f1p_gate_line_above_the_tooth_tops_*.json,
+suite_rows_f1p_gate_*.json,
+trial_f1p_rows_that_differ_from_the_standing_rough.json,
+print_lips_measured_with_a_trial_laid_f1p_and_standing.json.
 
 - The pale line at the right corner: NOT MET on the standing
   rough (15 px at the hold against 2; 45 at the closed smile).
@@ -74,6 +111,17 @@ tree by name. No sixth kind of this lever (B4840 (2)).
   43.5 mm (film), -37.0 and 42.5 mm (rough): the right end is the
   slit's end, where no trial is drawn after sheet m390.
 - The lip's level of light is the light's (B4789 (4)), not mine.
+- The shut line's flecks (the upper teeth drawn between the lips
+  at the page's closed smile: mouth px left of x 845 film 106,
+  rough 116). Trial h1 (the lower lip's top up at the two smile
+  shapes; raw film 870f5785, rough f9f411bd; outside the tree)
+  reads 2 and 0 there and meets its bars 1 to 6; it is NOT MET by
+  its bar 9 on film from the seat: the lower teeth's seen height
+  at the laugh 6 px = 0.037 W against the standing 10 px = 0.062
+  W and the copy's 0.054 W, 0.017 off against at most 0.008. No
+  sheet; no second kind without the lead's word. Prints:
+  trial_h1_read_*.json,
+  trial_h1_bars_written_before_the_first_draw.json.
 
 ## The mouth, by the readers' sheets
 
