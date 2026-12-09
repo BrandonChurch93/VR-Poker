@@ -546,7 +546,11 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
         const walkPace: Pace | null = out !== undefined ? out : bandWalk < SHOULDERS_BAND_MOST_RAD ? { before: paceBeforeOf(st, entered, sipWas, heldWalk, deep), band: bandWalk, sip: sipWas } : null;
         poseDrawn(d);
         settle();
-        const before = faceOf(lookTickBefore({ actionSince: st.actionSince + entered.step * k, lookSince: st.lookSince }), 0, heldWalk, walkPace).shoulders.yaw;
+        // The turn before the join's step is read as it was drawn too (the lead's B4799 (3), Dec 9, 2026; Donnie's
+        // man.ts, `joinedPaceOf`, says what was MEASURED): joined smooth, at his body's last whole step of then.
+        const joinTick = lookTickBefore({ actionSince: st.actionSince + entered.step * k, lookSince: st.lookSince });
+        const heldJoinTick = man.stepped ? joinTick : joinTick - sinceBodyStep(joinTick, st.actionSince, k);
+        const before = faceOf(heldJoinTick, 0, heldWalk, walkPace).shoulders.yaw;
         backToDrawn();
         return { before, band: shouldersBandAt(steps - entered.step), sip };
       };
