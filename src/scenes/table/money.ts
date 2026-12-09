@@ -372,12 +372,12 @@ const stepsOfGrid = (): Int16Array => {
   return steps;
 };
 
-/** The pot's piles and what a stack of the pot keeps clear of, as the table is now; `t` itself is left out. */
-const readPot = (things: ThingsSlice, t: Thing): { pieces: PotPiece[]; bars: PotBar[] } => {
+/** The pot's piles and what a stack of the pot keeps clear of, as the table is now; `t` itself and those of `but` are left out. */
+const readPot = (things: ThingsSlice, t: Thing, but?: readonly Thing[]): { pieces: PotPiece[]; bars: PotBar[] } => {
   const pieces: PotPiece[] = [];
   const bars: PotBar[] = [];
   for (const g of things.list) {
-    if (!g || g === t || g.heldBy !== null) continue;
+    if (!g || g === t || g.heldBy !== null || (but && but.includes(g))) continue;
     const way = g.data.path === true;
     if (isMoney(g) && moneySpotOf(g) === "pot" && g.kind === "stack" && Number.isInteger(g.data.heap)) {
       if (!way && g.where !== "table") continue;
@@ -410,8 +410,8 @@ const readPot = (things: ThingsSlice, t: Thing): { pieces: PotPiece[]; bars: Pot
 };
 
 /** Where a stack sent to the pot goes, the n-th of the pot: on a pile or as a new one (see THE POT AS LOOSE PILES). */
-export const potPilePlace = (things: ThingsSlice, t: Thing, n: number, asked: { at: Flat; yaw: number } = potPlace(n)): { at: Flat; yaw: number; pile: number; nth: number; overCap: boolean } => {
-  const { pieces, bars } = readPot(things, t);
+export const potPilePlace = (things: ThingsSlice, t: Thing, n: number, asked: { at: Flat; yaw: number } = potPlace(n), but?: readonly Thing[]): { at: Flat; yaw: number; pile: number; nth: number; overCap: boolean } => {
+  const { pieces, bars } = readPot(things, t, but);
   const piles = new Map<number, PotPiece[]>();
   for (const p of pieces) {
     const pile = piles.get(p.pile);
@@ -595,7 +595,7 @@ export const toPot = (things: ThingsSlice, t: Thing, tick: number, clock: ClockN
  * lay in (MEASURED by tests/table.potpiles on 711aebdc: laid 0.5 mm from a pile's foot, and on a pile's top
  * with 0.6 of it held, it stayed).
  */
-const markWhereItLies = (things: ThingsSlice, t: Thing, tick?: number, clock?: ClockNumbers): void => {
+const markWhereItLies = (things: ThingsSlice, t: Thing, tick?: number, clock?: ClockNumbers, but?: readonly Thing[]): boolean => {
   const { pieces } = readPot(things, t);
   const yaw = yawOf(t.q);
   const poly = stackOutline(t.p[0], t.p[2], yaw);
@@ -622,7 +622,7 @@ const markWhereItLies = (things: ThingsSlice, t: Thing, tick?: number, clock?: C
       if (under.lone) t.data.heapLone = true;
       t.data.heap = under.pile;
       t.data.heapN = pieces.reduce((n, p) => (p.pile === under.pile ? Math.max(n, p.nth + 1) : n), 0);
-      return;
+      return true;
     }
     if (Math.abs(t.p[1] - STACK.size[1] / 2 - TABLE.feltY) < 1e-6 && apartBut(-1, REST_CLEAR_M)) {
       let fresh = 0;
@@ -630,10 +630,11 @@ const markWhereItLies = (things: ThingsSlice, t: Thing, tick?: number, clock?: C
       t.data.heapLone = true;
       t.data.heap = fresh;
       t.data.heapN = 0;
-      return;
+      return true;
     }
   }
-  if (tick === undefined || !clock) return;
+  // `but` given: it is only asked whether it may stay; the place is found once those that may are marked.
+  if (tick === undefined || !clock || but === NONE_YET) return false;
   // Asked for where it lies; from outside the line, where the straight way to the middle first has it whole inside.
   let at: Flat = [t.p[0], t.p[2]];
   if (!inside) {
@@ -641,9 +642,12 @@ const markWhereItLies = (things: ThingsSlice, t: Thing, tick?: number, clock?: C
     const r = LINE.radius - hyp2(STACK.size[0], STACK.size[2]) / 2;
     at = [(at[0] * r) / far, (at[1] * r) / far];
   }
-  const place = markOnPile(things, t, potOf(things).length, { at, yaw });
+  const place = markOnPile(things, t, potOf(things).length, { at, yaw }, but);
   startPath(t, place.at, qLying(place.yaw), tick, clock, { slideOnly: true });
+  return false;
 };
+/** For markWhereItLies: mark it if it may stay where it lies, and find it no place yet. */
+const NONE_YET: readonly Thing[] = [];
 
 /**
  * A STACK OF THE POT IN THE PLAYER'S HAND IS NO PILE'S (the lead's B4827: "a pot's stack taken up and let go
@@ -667,7 +671,14 @@ const markWhereItLies = (things: ThingsSlice, t: Thing, tick?: number, clock?: C
  * are loose as above, and get their marks again where they come to rest, the lowest first. Before, they kept
  * their marks wherever the push left them (MEASURED by tests/table.potpiles on 689ac11d: the top stack of 12
  * pushed 47.6 mm lay on the felt inside its pile, 2 pairs in one another; the hand 20 mm over the felt, 7
- * pairs). NOT DONE: a stack still on its way to a pile whose stacks are pushed keeps the place it was given.
+ * pairs).
+ * WHILE STACKS ARE ON THEIR WAY TO THE PUSHED PILE (the lead's B4891 (4), a row first): one on its way keeps
+ * the place it was given and lands there. Two things went wrong beside it (MEASURED by tests/table.potpiles on
+ * b8b3d8ea: piles of 2, 14 and 14, the last resort counted 12 times with room in the ring). The stacks over a
+ * pushed one still sleep on the tick of the push and were marked on that tick where they hung: now none is
+ * marked on the tick one is loosened, nor while another loose one that is in no hand still moves. And each
+ * loose one at rest barred the places of the others: now those that may stay where they lie are marked first,
+ * and the others are found places one by one with those still to be found not in the way (`but`).
  */
 export const loosenFromPile = (things: ThingsSlice, t: Thing): void => {
   if (t.kind !== "stack" || !Number.isInteger(t.data.heap)) return;
@@ -688,7 +699,8 @@ export const loosenPushed = (things: ThingsSlice, t: Thing): void => {
 };
 export const settleLoosePot = (things: ThingsSlice, tick: number, clock: ClockNumbers): void => {
   if (!things.made["pot.loose"]) return;
-  let waiting = 0;
+  let moving = 0;
+  let held = 0;
   let ready: Thing[] | null = null;
   for (const t of things.list) {
     if (!t || t.data.potLoose !== true) continue;
@@ -697,23 +709,33 @@ export const settleLoosePot = (things: ThingsSlice, tick: number, clock: ClockNu
       delete t.data.potLoose;
       continue;
     }
-    if (t.heldBy !== null || t.where !== "table" || !t.asleep || t.data.path === true || "goN" in t.data || t.data.letGo === true) {
-      waiting++;
-      continue;
-    }
-    delete t.data.potLoose;
-    (ready ??= []).push(t);
+    if (t.heldBy !== null) held++;
+    else if (t.where !== "table" || !t.asleep || t.data.path === true || "goN" in t.data || t.data.letGo === true) moving++;
+    else (ready ??= []).push(t);
   }
-  things.made["pot.loose"] = waiting > 0 ? 1 : 0;
-  if (!ready) return;
+  // None is marked on the tick one was loosened (1: the stacks over a pushed one still sleep then), nor while
+  // another loose one still moves (see above).
+  if (things.made["pot.loose"] === 1) {
+    things.made["pot.loose"] = 2;
+    return;
+  }
+  if (moving > 0 || !ready) {
+    things.made["pot.loose"] = moving + held > 0 ? 2 : 0;
+    return;
+  }
+  things.made["pot.loose"] = held > 0 ? 2 : 0;
+  for (const t of ready) delete t.data.potLoose;
   // The lowest first: one that lies on another of these finds it marked (as takeWhereItLies does).
   ready.sort((a, b) => a.p[1] - b.p[1] || (a.id < b.id ? -1 : 1));
-  for (const t of ready) markWhereItLies(things, t, tick, clock);
+  // First those that may stay where they lie; then each of the others is found a place, with those still to
+  // be found one not in its way: they go too.
+  const go = ready.filter((t) => !markWhereItLies(things, t, tick, clock, NONE_YET));
+  go.forEach((t, i) => markWhereItLies(things, t, tick, clock, go.slice(i + 1)));
 };
 
 /** The place potPilePlace gives a stack, with the pile's mark written on it and a stack over the cap counted. */
-export const markOnPile = (things: ThingsSlice, t: Thing, n: number, asked?: { at: Flat; yaw: number }): { at: Flat; yaw: number } => {
-  const place = potPilePlace(things, t, n, asked);
+export const markOnPile = (things: ThingsSlice, t: Thing, n: number, asked?: { at: Flat; yaw: number }, but?: readonly Thing[]): { at: Flat; yaw: number } => {
+  const place = potPilePlace(things, t, n, asked, but);
   delete t.data.heapLone;
   t.data.heap = place.pile;
   t.data.heapN = place.nth;
