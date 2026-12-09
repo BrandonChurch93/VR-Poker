@@ -1,0 +1,42 @@
+// A reading tool of table_builder_twenty's, no bar: what the tick costs on which a thing is made out of a
+// bought thing that stays (bought.ts, makeMade), as 30 single reads, each in a table of its own (system.init,
+// the bought thing laid, 33 ticks, then the one tick with the shop's made row, timed by performance.now()).
+// Beside it the tick before in the same table, with no made row. Run alone, once on the trial and once on the line.
+import { it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx } from "../src/core/world";
+import { TABLE, kindOf, makeThing, system } from "../src/scenes/table";
+import { servePlacesOf } from "../src/scenes/table/bought";
+import { qAxis } from "../src/scenes/table/kinds";
+
+const clock = clockNumbers();
+const one = (item: string, madeKind: string, also: readonly (readonly [string, number, number])[]): { make: number; before: number; at: string } => {
+  const place = servePlacesOf(item)[0]!;
+  const world = emptyWorld(config, config.seed);
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+  system.init(world, ctx);
+  let tick = 0;
+  const step = (): number => { world.tick = tick; const t0 = performance.now(); system.step(world, stillInputs(tick, config), tick, ctx); const ms = performance.now() - t0; world.shop.gone = []; world.shop.made = []; tick++; return ms; };
+  for (let i = 0; i < 3; i++) step();
+  makeThing(world.things, item, [place.at[0]!, TABLE.feltY + kindOf(item).size[1] / 2, place.at[1]!], { id: "bought.1", owner: "You", q: qAxis([0, 1, 0], place.yaw), data: { bought: "bought.1", item } });
+  also.forEach(([kind, x, z], n) => makeThing(world.things, kind, [x, TABLE.feltY + kindOf(kind).size[1] / 2, z], { id: `also.${n}`, owner: "Donnie" }));
+  for (let i = 0; i < 29; i++) step();
+  const before = step();
+  world.shop.made = [{ id: "made.1", kind: madeKind, count: 1, from: "bought.1" }];
+  const make = step();
+  const t = world.things.list.find((g) => g && g.id === "made.1");
+  return { make, before, at: t ? `(${(t.p[0] * 1000).toFixed(1)}, ${(t.p[2] * 1000).toFixed(1)})` : "not made" };
+};
+const row = (name: string, item: string, madeKind: string, also: readonly (readonly [string, number, number])[] = []): void => {
+  const makes: number[] = [], befores: number[] = [];
+  let at = "";
+  for (let n = 0; n < 30; n++) { const r = one(item, madeKind, also); makes.push(r.make); befores.push(r.before); at = r.at; }
+  const s = (a: number[]) => { const b = [...a].sort((x, y) => x - y); return `slowest ${b[29]!.toFixed(2)} ms (read ${a.indexOf(b[29]!) + 1} of 30), second slowest ${b[28]!.toFixed(2)}, middle ${((b[14]! + b[15]!) / 2).toFixed(2)}, fastest ${b[0]!.toFixed(2)}`; };
+  console.log(`COST ${name}: made at ${at}; the made tick: ${s(makes)}; the tick before, no made row: ${s(befores)}`);
+};
+it("cost", { timeout: 600_000 }, () => {
+  row("camera at its first served place, a print", "camera", "print");
+  row("string at its first served place, a cracker", "firecrackers", "firecracker");
+  row("camera at its first served place with Donnie's stack at (0.15, 0.2855), a print", "camera", "print", [["stack", 0.15, 0.2855]]);
+});
