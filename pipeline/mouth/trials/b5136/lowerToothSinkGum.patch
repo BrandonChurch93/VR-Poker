@@ -1,0 +1,28 @@
+--- /tmp/vinB/pn/fit_mouth.before_lowerToothSinkGum.py	2026-12-09 15:53:29.744347812 +0000
++++ /tmp/vtool/pipeline/mouth/fit_mouth.py	2026-12-09 15:53:29.756347812 +0000
+@@ -592,6 +592,25 @@
+             m_ = lab_ == hit_[0]
+             V[m_, 1] -= float(e_["mm"])
+             done_.append({"tooth": f"x {V[m_, 0].mean():+.1f} z {V[m_, 2].mean():.1f}", "points": int(m_.sum()), "loweredMoreMm": float(e_["mm"])})
++            # `gumSigmaMm` in the entry (B5136 (3); off unless the entry names it, and an entry without it is left byte for byte as
++            # it was): the rule of lowerBackSink's `gumSigmaMm` (B4765 (4)) kept to this ONE tooth's own gum rows. Each lower-gum
++            # point whose nearest lower tooth's middle (x, z) is this tooth's is lowered by mm x max(0, 2 x share - 1), where share
++            # is this tooth's weight exp(-(d / sigma)^2) over all the lower teeth's weights (B4765's weights): the whole `mm` at the
++            # tooth, nought where the next tooth's gum begins, so no step stands between the two. No other gum point, no tooth moves.
++            if "gumSigmaMm" in e_:
++                teeth_ = np.unique(lab_[pp == 2]); k_ = int(np.nonzero(teeth_ == hit_[0])[0][0])
++                mids_ = np.array([[V[lab_ == c_, 0].mean(), V[lab_ == c_, 2].mean()] for c_ in teeth_])
++                g_ = np.nonzero((pp == 4) & (pj > 0.5))[0]
++                d2_ = (V[g_, 0][:, None] - mids_[None, :, 0]) ** 2 + (V[g_, 2][:, None] - mids_[None, :, 1]) ** 2
++                own_ = d2_.argmin(axis=1) == k_
++                w_ = np.exp(-(d2_ - d2_.min(axis=1, keepdims=True)) / float(e_["gumSigmaMm"]) ** 2)
++                down_ = np.where(own_, float(e_["mm"]) * np.clip(2 * w_[:, k_] / w_.sum(axis=1) - 1, 0.0, 1.0), 0.0)
++                assert (down_ > 0).any(), f"lowerToothSink: {e_} finds no gum of that tooth"
++                V[g_, 1] -= down_
++                done_[-1]["toothPieceRows"] = [int(i) for i in np.nonzero(m_)[0]]
++                done_[-1]["gumLowered"] = {"sigmaMm": float(e_["gumSigmaMm"]), "points": int((down_ > 0).sum()), "ofItsGum": int(own_.sum()), "ofTheLowerGum": int(len(g_)),
++                                           "greatestMm": round(float(down_.max()), 3), "meanMmOverThePointsLowered": round(float(down_[down_ > 0].mean()), 3),
++                                           "pieceRows": [int(i) for i in g_[down_ > 0]]}
+         report["lowerToothSink"] = done_
+     V[rides] += lower
+     upper_rows = (pp == 1) | ((pp == 4) & (pj <= 0.5))      # the upper row and its gum: `upperShiftMm`, the piece's own millimetres
