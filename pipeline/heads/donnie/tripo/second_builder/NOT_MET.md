@@ -332,10 +332,16 @@ folder's own readings on the standing pair.
     higher in 167 of 167 columns.
   Triangle numbers are rows of the FITTED head draw (his 9:56
   AM mail: fitted point k is my file's point k under 8527).
-- His second find in the same mail (by a B5198 (6) I have not
-  received; whether it is on this list is the lead's word,
-  UNKNOWN to me): the spoken frame A6.79 frame 171, the skin's
-  edge beside the corners, rows 560 to 586 (STATED by him).
+- The skin's edge beside the corners at a spoken frame (the
+  second mouth's second find, the same mail). Mine by the
+  lead's B5217 (10:47 AM MT, Dec 9): on this list by his px as
+  STATED; to be read on a draw of my own before any line is
+  opened for it, behind the lids (queued: the standing film
+  through his fit fs1 on his page, 26.3, gl, the box 760,556 to
+  910,590 traced). The spoken frame A6.79 frame 171 (weights:
+  viseme_aa 1, browInnerUp 0.8353, mouthFrownLeft and Right
+  0.302, browOuterUpLeft and Right 0.2588, eyeWideLeft and
+  Right 0.251, by the line's bytes over 255), rows 560 to 586.
   Leftmost px not skin: 788 787 785 784 782 781 780 779 779 778
   779 779 780 780 781 783 784 784 784 785 785 785 786 787 788
   790 792. Rightmost: 882 885 888 890 891 892 892 893 894 893
