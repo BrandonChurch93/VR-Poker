@@ -1,0 +1,202 @@
+// PROBE, never committed (taken out again): the lead's B4819 (3), ONE print, no code changed, nothing moved.
+// The keys moved in 1 mm steps to 15 mm along the 72 directions of B4796 (6)'s print (5 deg apart; 0 = +x,
+// 90 = +z, the player's side); for each move the count of free places of Vince's two piles inside 0.40 of a
+// breadth and 20 degrees, and the clear distance of his second pile from all else. Then the nights of seeds
+// 2, 1987, 5 and 9 played with the keys moved IN THE WORLD by the probe (no file changed), and the keys' move
+// in px from the seat. What follows down to the candidates is B4796 (6)'s probe zz_vince6 as it was.
+// SECOND PART (zz_vince7b): what bounds the second pile's room with the keys OFF the table, and what the card is
+// that the first pile's place meets in the nights.
+// ZZ_AUD=/home/user/prints/audit.outlines.26d2d379.json NO_COLOR=1 npx vitest run --project unit tests/zz_vince7b.test.ts
+// For Vince's corner on this tree: the least move of the keys ALONE, and of his glass ALONE, that lets his two
+// piles part by the first builder's rule: BOTH piles moved along T's own step in EQUAL shares (the first back,
+// the second on), each share at most 0.40 of a breadth (25.2 mm), the second turned by 0, +-5 .. +-20 deg, the two
+// piles' outlines at the 1.5 mm cap (k 0.1800224407) at least 1 mm apart, each on the felt and at least 1 mm from
+// every neighbour BY EITHER OUTLINE (landing.ts's footprint; the audit's box or circle grown 0.5 mm), the other
+// men's piles at the same cap, every card place of a row. The choice: the least turn, then the least move.
+// The moved thing: both its outlines moved together by one vector (no turn); a move is counted only if the moved
+// thing is then on the felt and at least 1 mm from everything else by either outline (and so from Vince's piles
+// where they then stand). Directions 5 deg apart (0 = +x, 90 = +z, the player's side); moves in 0.5 mm steps
+// to ZZ_MFAR mm (default 120); the least of each direction made finer in 0.05 mm steps.
+// ZZ_AUD=/home/user/prints/audit.outlines.26d2d379.json NO_COLOR=1 npx vitest run --project unit tests/zz_vince6.test.ts
+import { describe, it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom, valueAt } from "../src/core/random";
+import { emptyWorld, type Ctx, type Thing } from "../src/core/world";
+import { PLACES, ROWS, SEAT_NAMES, TABLE, rowPlace, type Flat } from "../src/scenes/table/layout";
+import { kindOf } from "../src/scenes/table/kinds";
+import { setPictureT } from "../src/scenes/table/setup";
+import { readFileSync } from "node:fs";
+import { system } from "../src/scenes/table";
+import { footprintOf, gapBetween } from "../src/scenes/table/landing";
+import { startNight } from "../src/capture/worldtake";
+import { eyesOf } from "../src/scenes/table/layout";
+
+const S = kindOf("stack").size;
+const C = kindOf("card").size;
+const L = S[0], W = S[2];
+const rect = (at: Flat, yaw: number, lx: number, lz: number): Flat[] => {
+  const c = Math.cos(yaw), s = Math.sin(yaw);
+  return ([[-1, -1], [1, -1], [1, 1], [-1, 1]] as Flat[]).map(([a, b]) => {
+    const x = (a * lx) / 2, z = (b * lz) / 2;
+    return [at[0] + x * c + z * s, at[1] - x * s + z * c] as Flat;
+  });
+};
+const hull = (pts: Flat[]): Flat[] => {
+  const p = [...pts].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const cr = (o: Flat, a: Flat, b: Flat) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const lo: Flat[] = [];
+  for (const q of p) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); }
+  const up: Flat[] = [];
+  for (const q of [...p].reverse()) { while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); }
+  return lo.slice(0, -1).concat(up.slice(0, -1));
+};
+const inOneAnother = (a: readonly Flat[], b: readonly Flat[]): number => {
+  let least = Infinity;
+  for (const poly of [a, b]) for (let i = 0; i < poly.length; i++) {
+    const p = poly[i], q = poly[(i + 1) % poly.length];
+    const nx = -(q[1] - p[1]), nz = q[0] - p[0], len = Math.hypot(nx, nz);
+    if (len === 0) continue;
+    let a0 = Infinity, a1 = -Infinity, b0 = Infinity, b1 = -Infinity;
+    for (const v of a) { const d = (v[0] * nx + v[1] * nz) / len; if (d < a0) a0 = d; if (d > a1) a1 = d; }
+    for (const v of b) { const d = (v[0] * nx + v[1] * nz) / len; if (d < b0) b0 = d; if (d > b1) b1 = d; }
+    const over = Math.min(a1, b1) - Math.max(a0, b0);
+    if (over <= 0) return 0;
+    least = Math.min(least, over);
+  }
+  return least;
+};
+const move = (h: Flat[], at: Flat): Flat[] => h.map((p) => [p[0] + at[0], p[1] + at[1]] as Flat);
+const mm = (v: number) => (v * 1000).toFixed(2);
+/** The outline of a pile about (0, 0) with the scatter at its cap k: every scatter money.ts can give a stack. */
+const capHull = (yaw: number, k: number): Flat[] => {
+  if (k === 0) return rect([0, 0], yaw, L, W);
+  const pts: Flat[] = [];
+  for (const dx of [-1, 1]) for (const dz of [-1, 1]) for (let i = 0; i <= 10; i++) pts.push(...rect([dx * 0.004 * k, dz * 0.004 * k], yaw + (i / 10 - 0.5) * 0.08 * k, L, W));
+  return hull(pts);
+};
+/** Stack n of pile i about (0, 0), as money.ts lays it, the scatter scaled by k. */
+const stackAbout = (yaw: number, pile: number, n: number, k: number): Flat[] =>
+  rect([(valueAt(config.seed, pile, n, 1) - 0.5) * 2 * 0.004 * k, (valueAt(config.seed, pile, n, 2) - 0.5) * 2 * 0.004 * k], yaw + (valueAt(config.seed, pile, n, 3) - 0.5) * 0.08 * k, L, W);
+const classOf = (idWhole: string, seat: string): string => classOfBare(idWhole.replace(/^audit:/, ""), seat) + (idWhole.startsWith("audit:") ? " BY THE AUDIT'S BOX" : "");
+const ngon = (at: Flat, r: number, n: number): Flat[] => Array.from({ length: n }, (_, i) => [at[0] + (r / Math.cos(Math.PI / n)) * Math.cos((2 * Math.PI * i) / n), at[1] + (r / Math.cos(Math.PI / n)) * Math.sin((2 * Math.PI * i) / n)] as Flat);
+/** A convex outline grown by m on every side (each corner moved out along both its sides' normals). */
+const grow = (poly: Flat[], m: number): Flat[] => {
+  const cx = poly.reduce((a, p) => a + p[0], 0) / poly.length, cz = poly.reduce((a, p) => a + p[1], 0) / poly.length;
+  const out = (p: Flat, q: Flat): Flat => { let nx = -(q[1] - p[1]), nz = q[0] - p[0]; const l = Math.hypot(nx, nz); nx /= l; nz /= l; if ((p[0] - cx) * nx + (p[1] - cz) * nz < 0) { nx = -nx; nz = -nz; } return [nx, nz]; };
+  return poly.map((v, i) => { const a = out(poly[(i + poly.length - 1) % poly.length], v), b = out(v, poly[(i + 1) % poly.length]); return [v[0] + m * (a[0] + b[0]), v[1] + m * (a[1] + b[1])] as Flat; });
+};
+const classOfBare = (id: string, seat: string): string =>
+  id.startsWith("row.") ? (id.startsWith(`row.${seat}.`) ? "his cards" : "another's cards") : id.startsWith("keys") ? "the keys" : id.startsWith("roll.") ? "a roll" : id.startsWith("glass") ? "a glass" : id.startsWith("card.") ? "a card on the felt" : id.replace(/\(.*$/, "");
+const T_PX: Record<string, [Flat, Flat]> = { You: [[608, 977.5], [633, 1012.5]], Sal: [[635.5, 619], [661.5, 654]], Vince: [[568.5, 815], [594, 850]], Donnie: [[983, 804.5], [1008.5, 840]] };
+const fromPx = (p: Flat): Flat => [(p[0] - 790.5) / 561.7, (p[1] - 800.5) / 561.7];
+const K = 0.1800224407;
+const SEAT = "Vince";
+const LIMIT = 0.4 * W;
+const TURNS = [0, 5, -5, 10, -10, 15, -15, 20, -20];
+
+describe("zz vince7b", () => {
+  it("print", () => {
+    const out: string[] = [];
+    const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
+    const w1 = emptyWorld(config, config.seed);
+    system.init(w1, ctx);
+    const w2 = emptyWorld(config, config.seed);
+    setPictureT(w2.things);
+    type O = { id: string; bare: string; poly: Flat[] };
+    const others: O[] = [];
+    const seen = new Set<string>();
+    for (const [tag, w] of [["init", w1], ["T", w2]] as const)
+      for (const t of w.things.list as Thing[]) {
+        if (!t || t.kind === "stack" || t.where !== "table" || t.heldBy !== null) continue;
+        const key = `${t.id}@${t.p[0].toFixed(4)},${t.p[2].toFixed(4)}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        others.push({ id: `${t.id}(${tag})`, bare: t.id, poly: footprintOf(t) as Flat[] });
+      }
+    const AUD = JSON.parse(readFileSync(process.env.ZZ_AUD as string, "utf8")) as { sets: Record<string, { id: string; kind: string; p: Flat; isCircle: boolean; radius: number; poly: Flat[] }[]> };
+    for (const set of Object.values(AUD.sets)) for (const e of set) {
+      const key = `audit:${e.id}@${e.p[0].toFixed(4)},${e.p[1].toFixed(4)}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      others.push({ id: `audit:${e.id}`, bare: e.id, poly: e.isCircle ? ngon(e.p, e.radius + 0.0005, 64) : grow(e.poly, 0.0005) });
+    }
+    for (const seat of SEAT_NAMES) for (let slot = 0; slot < 5; slot++) others.push({ id: `row.${seat}.${slot}`, bare: `row.${seat}.${slot}`, poly: rect(rowPlace(seat, slot), ROWS[seat].yaw, C[0], C[2]) });
+    for (const o of SEAT_NAMES) if (o !== SEAT) PLACES.find((p) => p.id === `money.${o}`)!.parts.filter((p) => p.kind === "stack").forEach((p, n) => others.push({ id: `pile.${o}.${n}`, bare: `pile.${o}.${n}`, poly: move(capHull(p.yaw, K), p.at as Flat) }));
+    const deg = (r: number) => (r * 180) / Math.PI;
+    const place = PLACES.find((p) => p.id === `money.${SEAT}`)!;
+    const spots = place.parts.filter((p) => p.kind === "stack").map((p) => ({ at: p.at as Flat, yaw: p.yaw }));
+    const t0 = fromPx(T_PX[SEAT][0]), t1 = fromPx(T_PX[SEAT][1]);
+    const stepLen = Math.hypot(t1[0] - t0[0], t1[1] - t0[1]);
+    const u: Flat = [(t1[0] - t0[0]) / stepLen, (t1[1] - t0[1]) / stepLen];
+    const railOf = (h: Flat[]) => Math.min(...h.map((c) => TABLE.feltRadius - Math.hypot(c[0], c[1])));
+    const cls = (id: string) => (id.startsWith("pile.") ? "another man's pile" : classOf(id, SEAT));
+    const nearOf = (h: Flat[], list: O[]) => {
+      const by: Record<string, number> = {};
+      for (const o of list) { const kk = cls(o.id); const g = gapBetween(h, o.poly); if (by[kk] === undefined || g < by[kk]) by[kk] = g; }
+      return `the rail ${mm(railOf(h))}; ` + Object.entries(by).sort((x, y) => x[1] - y[1]).slice(0, 5).map(([kk, g]) => `${kk} ${mm(g)}`).join(", ");
+    };
+    const h0 = capHull(spots[0].yaw, K);
+    const A = (d: number): Flat => [spots[0].at[0] - u[0] * d, spots[0].at[1] - u[1] * d];
+    const B = (d: number): Flat => [spots[1].at[0] + u[0] * d, spots[1].at[1] + u[1] * d];
+    out.push(`ZZ7b ${SEAT}: layout.ts first (${spots[0].at}) turned ${deg(spots[0].yaw).toFixed(0)}, second (${spots[1].at}) turned ${deg(spots[1].yaw).toFixed(0)}; T's own step's way (${u.map((v) => v.toFixed(4))}); a pile bare ${mm(L)} x ${mm(W)} mm; the cap k ${K}; the limit ${mm(LIMIT)} mm each (0.40 of ${mm(W)}); the felt's radius ${mm(TABLE.feltRadius)} mm; ${others.length} outlines read`);
+    // the candidates: per turn, d from the least that parts the piles by 1 mm, on in 0.25 mm steps to the limit
+    type Cand = { turn: number; d: number; ha: Flat[]; hb: Flat[]; gap: number };
+    const candsOf = (limit: number): Cand[] => {
+      const cs: Cand[] = [];
+      for (const turn of TURNS) {
+        const h1 = capHull(spots[1].yaw + (turn * Math.PI) / 180, K);
+        const gap = (d: number) => gapBetween(move(h0, A(d)), move(h1, B(d)));
+        let d = 0;
+        while (d <= limit && gap(d) < 0.001) d += 0.0005;
+        if (d > limit + 1e-12) { if (gap(limit) < 0.001) continue; d = limit; }
+        if (d > 0) { let lo = Math.max(0, d - 0.0005), hi = d; for (let i = 0; i < 28; i++) { const m = (lo + hi) / 2; if (gap(m) >= 0.001) hi = m; else lo = m; } d = hi; }
+        for (let e = d; e <= limit + 1e-12; e += 0.00025) cs.push({ turn, d: e, ha: move(h0, A(e)), hb: move(h1, B(e)), gap: gap(e) });
+      }
+      return cs.sort((x, y) => Math.abs(x.turn) - Math.abs(y.turn) || x.d - y.d);
+    };
+    const clearOf = (h: Flat[], list: O[]): boolean => { if (railOf(h) < 0) return false; for (const o of list) if (gapBetween(h, o.poly) < 0.001) return false; return true; };
+    const short = (c: Cand) => `the second turned ${c.turn >= 0 ? "+" : ""}${c.turn} deg, each pile moved ${mm(c.d)} mm (${(c.d / W).toFixed(3)} of a breadth): the first back to (${A(c.d).map((v) => v.toFixed(4))}), the second on to (${B(c.d).map((v) => v.toFixed(4))}); the piles ${mm(c.gap)} mm apart`;
+    // CONTROL: nothing moved
+    {
+      const far = candsOf(0.1).filter((c) => clearOf(c.ha, others) && clearOf(c.hb, others));
+      const inside = far.filter((c) => c.d <= LIMIT + 1e-12);
+      const perTurn = TURNS.map((t) => { const f = far.find((c) => c.turn === t); return `${t >= 0 ? "+" : ""}${t}: ${f ? `${mm(f.d)} (${(f.d / W).toFixed(3)})` : "NONE"}`; });
+      out.push(`ZZ7b CONTROL, NOTHING MOVED: inside the limit: ${inside.length ? short(inside[0]) : "NONE"}; with the limit lifted to 100 mm, the least move of each turn (0.25 mm steps from the least that parts the piles): ${perTurn.join("; ")}`);
+    }
+    const cands = candsOf(LIMIT);
+    out.push(`ZZ7b candidates inside the limit: ${cands.length} (per turn: ${TURNS.map((t) => `${t >= 0 ? "+" : ""}${t}: ${cands.filter((c) => c.turn === t).length}${cands.some((c) => c.turn === t) ? ` from ${mm(cands.filter((c) => c.turn === t)[0].d)} mm` : ""}`).join("; ")})`);
+
+
+    const rest = others.filter((o) => o.bare !== "keys");
+    const roomOf = (h: Flat[], list: O[]) => { let g = railOf(h), w = "the rail"; for (const o of list) { const x = gapBetween(h, o.poly); if (x < g) { g = x; w = cls(o.id) + " [" + o.id + "]"; } } return { g, w }; };
+    const live = cands.map((c) => ({ c, ra: roomOf(c.ha, rest), rb: roomOf(c.hb, rest) })).filter((x) => x.ra.g >= 0.001 && x.rb.g >= 0.001);
+    const bySecond = [...live].sort((x, y) => y.rb.g - x.rb.g);
+    out.push(`ZZ7b THE KEYS OFF THE TABLE: ${live.length} places free; the second pile's least clear distance from all else but his first pile (S), the greatest first: ${bySecond.slice(0, 12).map((x) => `turn ${x.c.turn} piles ${mm(x.c.d)}: S ${mm(x.rb.g)} (${x.rb.w}), P ${mm(x.c.gap)}, the first pile's room ${mm(x.ra.g)} (${x.ra.w})`).join("; ")}`);
+    out.push(`ZZ7b THE KEYS OFF THE TABLE: places with S >= 3.00: ${live.filter((x) => x.rb.g >= 0.003).length}; with S >= 3.00 and P >= 3.00: ${live.filter((x) => x.rb.g >= 0.003 && x.c.gap >= 0.003).length}; with S, P and the first pile's room all >= 3.00: ${live.filter((x) => x.rb.g >= 0.003 && x.c.gap >= 0.003 && x.ra.g >= 0.003).length}; the greatest S of all ${mm(bySecond[0].rb.g)} mm; by the rule (the least turn, then the least move): turn ${live[0].c.turn} piles ${mm(live[0].c.d)}: S ${mm(live[0].rb.g)} (${live[0].rb.w}), P ${mm(live[0].c.gap)}`);
+    const per = TURNS.map((t) => { const l = live.filter((x) => x.c.turn === t); if (!l.length) return `${t}: none`; const b = [...l].sort((x, y) => y.rb.g - x.rb.g)[0]; return `${t}: ${l.length} places, greatest S ${mm(b.rb.g)} at piles ${mm(b.c.d)} (${b.rb.w})`; });
+    out.push(`ZZ7b THE KEYS OFF THE TABLE, per turn: ${per.join("; ")}`);
+    // the card of the nights: seed 2, tick 6198, card.12
+    const SEED = Number(process.env.ZZ_SEED ?? 2), AT = Number(process.env.ZZ_AT ?? 6198), ID = process.env.ZZ_ID ?? "card.12";
+    const n = startNight({ preset: "night.first", seed: SEED, autoplay: true });
+    const world = n.engine.world as unknown as { things: { list: Thing[] } };
+    const first0 = move(h0, spots[0].at), firstNew = move(h0, A(0.02048));
+    let ticksOld = 0, ticksNew = 0, leastOld = Infinity, leastNew = Infinity; const whatOld = new Set<string>(), whatNew = new Set<string>();
+    for (let tick = 1; tick <= AT + 400; tick++) {
+      n.engine.step(1);
+      let o = false, w = false;
+      for (const t of world.things.list) {
+        if (!t || t.where !== "table" || t.heldBy !== null || t.data?.path === true) continue;
+        if (t.kind === "stack" && t.data?.spot === "pile" && t.id.startsWith("stack.Vince.")) continue;
+        if (Math.hypot(t.p[0] - spots[0].at[0], t.p[2] - spots[0].at[1]) > 0.3) continue;
+        const f = footprintOf(t) as Flat[];
+        const g0 = gapBetween(first0, f), g1 = gapBetween(firstNew, f);
+        if (g0 < 0.001) { o = true; whatOld.add(t.id); } if (g1 < 0.001) { w = true; whatNew.add(t.id); }
+        leastOld = Math.min(leastOld, g0); leastNew = Math.min(leastNew, g1);
+      }
+      if (o) ticksOld++; if (w) ticksNew++;
+      if (tick === AT) { const t = world.things.list.find((x) => x && x.id === ID)!; out.push(`ZZ7b NIGHT seed ${SEED}, tick ${AT}: ${ID}: where ${t.where}, heldBy ${String(t.heldBy)}, owner ${String(t.owner)}, p (${t.p.map((v) => v.toFixed(4))}), data ${JSON.stringify(t.data).slice(0, 500)}`); }
+    }
+    out.push(`ZZ7b NIGHT seed ${SEED}, ticks 1..${AT + 400}: things at rest (not held, not on a way, not a stack of his own piles) within 1 mm of the first pile's outline AS LAYOUT.TS HAS IT (${spots[0].at}): ${ticksOld} ticks, least ${mm(leastOld)} mm (${[...whatOld].join(", ") || "none"}); of the first pile's outline moved back 20.48 mm to (${A(0.02048).map((v) => v.toFixed(4))}): ${ticksNew} ticks, least ${mm(leastNew)} mm (${[...whatNew].join(", ") || "none"})`);
+    console.log(out.join("\n"));
+  }, 3600000);
+});

@@ -1,0 +1,265 @@
+HEAD 26d2d37919df26485372bdfb1c88aa85c82ca2a2 changes 1:  M src/scenes/table/layout.ts 
+THE CHANGE (working tree only, never committed, put back after):
+-    key: 5, id: "keys", name: "Car keys", colour: "amber", at: [-0.39, 0.2], on: "felt", seat: "You", madeBy: "table", inT: true,
++    key: 5, id: "keys", name: "Car keys", colour: "amber", at: [-0.398604, 0.212287], on: "felt", seat: "You", madeBy: "table", inT: true,
+-    parts: [{ kind: "keys", at: [-0.39, 0.2], yaw: 0 }],
++    parts: [{ kind: "keys", at: [-0.398604, 0.212287], yaw: 0 }],
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.layout.test.ts
+START 2:28:24 AM
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+ ✓ |unit| tests/table.layout.test.ts (11 tests) 97ms
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  09:28:25
+   Duration  994ms (transform 584ms, setup 0ms, import 721ms, tests 97ms, environment 0ms)
+END 2:28:26 AM
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.letgo.test.ts
+START 2:28:26 AM
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+stdout | tests/table.letgo.test.ts > the roll, the keys, the house card, the ranking card and the player's glass let go in the air end on the felt, clear of every kept place (B1295, 3) > THE BAR, the roll: 120 let-goes; each ends at rest on the felt, at its home or clear of every kept place; no step over 60 mm a tick; no standing thing touched
+the roll: 120 let-goes; at rest 93 at its home, 0 elsewhere on the felt 10 mm clear of every kept place, 27 past the player's line (his bet or stake, left there); 8 were held inside a standing thing when let go; 65 fell by the table's physics from the hand; 93 went a computed way at some tick (13 of them over a standing thing, not on the felt); longest step 50.2 mm (bar 60); longest to rest 91 ticks
+stdout | tests/table.letgo.test.ts > the roll, the keys, the house card, the ranking card and the player's glass let go in the air end on the felt, clear of every kept place (B1295, 3) > the roll let go beside and behind the three men: 24 let-goes; the same bar, and it is inside no man and no wall at any tick
+the roll: 24 let-goes; at rest 24 at its home, 0 elsewhere on the felt 10 mm clear of every kept place, 0 past the player's line (his bet or stake, left there); 0 were held inside a standing thing when let go; 0 fell by the table's physics from the hand; 24 went a computed way at some tick (0 of them over a standing thing, not on the felt); longest step 49.9 mm (bar 60); longest to rest 74 ticks
+stdout | tests/table.letgo.test.ts > the roll, the keys, the house card, the ranking card and the player's glass let go in the air end on the felt, clear of every kept place (B1295, 3) > THE BAR, the keys: 120 let-goes; each ends at rest on the felt, at its home or clear of every kept place; no step over 60 mm a tick; no standing thing touched
+the keys: 120 let-goes; at rest 93 at its home, 0 elsewhere on the felt 10 mm clear of every kept place, 27 past the player's line (his bet or stake, left there); 6 were held inside a standing thing when let go; 67 fell by the table's physics from the hand; 93 went a computed way at some tick (36 of them over a standing thing, not on the felt); longest step 49.8 mm (bar 60); longest to rest 108 ticks
+stdout | tests/table.letgo.test.ts > the roll, the keys, the house card, the ranking card and the player's glass let go in the air end on the felt, clear of every kept place (B1295, 3) > the keys let go beside and behind the three men: 24 let-goes; the same bar, and it is inside no man and no wall at any tick
+the keys: 24 let-goes; at rest 24 at its home, 0 elsewhere on the felt 10 mm clear of every kept place, 0 past the player's line (his bet or stake, left there); 0 were held inside a standing thing when let go; 0 fell by the table's physics from the hand; 24 went a computed way at some tick (0 of them over a standing thing, not on the felt); longest step 49.8 mm (bar 60); longest to rest 76 ticks
+stdout | tests/table.letgo.test.ts > the roll, the keys, the house card, the ranking card and the player's glass let go in the air end on the felt, clear of every kept place (B1295, 3) > THE BAR, the house card: 120 let-goes; each ends at rest on the felt, at its home or clear of every kept place; no step over 60 mm a tick; no standing thing touched
+the house card: 120 let-goes; at rest 120 at its home, 0 elsewhere on the felt 10 mm clear of every kept place, 0 past the player's line (his bet or stake, left there); 7 were held inside a standing thing when let go; 17 fell by the table's physics from the hand; 120 went a computed way at some tick (15 of them over a standing thing, not on the felt); longest step 49.6 mm (bar 60); longest to rest 55 ticks
+stdout | tests/table.letgo.test.ts > the roll, the keys, the house card, the ranking card and the player's glass let go in the air end on the felt, clear of every kept place (B1295, 3) > the house card let go beside and behind the three men: 24 let-goes; the same bar, and it is inside no man and no wall at any tick
+the house card: 24 let-goes; at rest 24 at its home, 0 elsewhere on the felt 10 mm clear of every kept place, 0 past the player's line (his bet or stake, left there); 0 were held inside a standing thing when let go; 0 fell by the table's physics from the hand; 24 went a computed way at some tick (0 of them over a standing thing, not on the felt); longest step 50.0 mm (bar 60); longest to rest 77 ticks
+stdout | tests/table.letgo.test.ts > the roll, the keys, the house card, the ranking card and the player's glass let go in the air end on the felt, clear of every kept place (B1295, 3) > THE BAR, the ranking card: 120 let-goes; each ends at rest on the felt, at its home or clear of every kept place; no step over 60 mm a tick; no standing thing touched
+the ranking card: 120 let-goes; at rest 120 at its home, 0 elsewhere on the felt 10 mm clear of every kept place, 0 past the player's line (his bet or stake, left there); 6 were held inside a standing thing when let go; 13 fell by the table's physics from the hand; 120 went a computed way at some tick (13 of them over a standing thing, not on the felt); longest step 49.9 mm (bar 60); longest to rest 76 ticks
+stdout | tests/table.letgo.test.ts > the roll, the keys, the house card, the ranking card and the player's glass let go in the air end on the felt, clear of every kept place (B1295, 3) > the ranking card let go beside and behind the three men: 24 let-goes; the same bar, and it is inside no man and no wall at any tick
+the ranking card: 24 let-goes; at rest 24 at its home, 0 elsewhere on the felt 10 mm clear of every kept place, 0 past the player's line (his bet or stake, left there); 0 were held inside a standing thing when let go; 0 fell by the table's physics from the hand; 24 went a computed way at some tick (0 of them over a standing thing, not on the felt); longest step 49.9 mm (bar 60); longest to rest 73 ticks
+stdout | tests/table.letgo.test.ts > the roll, the keys, the house card, the ranking card and the player's glass let go in the air end on the felt, clear of every kept place (B1295, 3) > THE BAR, the player's glass: 120 let-goes; each ends at rest on the felt, at its home or clear of every kept place; no step over 60 mm a tick; no standing thing touched; never over 15 degrees from upright
+the player's glass: 120 let-goes; at rest 12 at its home, 108 elsewhere on the felt 10 mm clear of every kept place, 0 past the player's line (his bet or stake, left there); 8 were held inside a standing thing when let go; 0 fell by the table's physics from the hand; 120 went a computed way at some tick (24 of them over a standing thing, not on the felt); longest step 49.6 mm (bar 60); longest to rest 21 ticks; greatest lean after the let-go 0.00 degrees (bar 15); greatest turn on the let-go tick 90.0 degrees
+stdout | tests/table.letgo.test.ts > the roll, the keys, the house card, the ranking card and the player's glass let go in the air end on the felt, clear of every kept place (B1295, 3) > the player's glass let go beside and behind the three men: 24 let-goes; the same bar, and it is inside no man and no wall at any tick
+the player's glass: 24 let-goes; at rest 0 at its home, 24 elsewhere on the felt 10 mm clear of every kept place, 0 past the player's line (his bet or stake, left there); 0 were held inside a standing thing when let go; 0 fell by the table's physics from the hand; 24 went a computed way at some tick (12 of them over a standing thing, not on the felt); longest step 50.0 mm (bar 60); longest to rest 51 ticks; greatest lean after the let-go 0.00 degrees (bar 15); greatest turn on the let-go tick 90.0 degrees
+stdout | tests/table.letgo.test.ts > a let-go thing whose home is taken rests near its home, or no farther from it than the hand let it go (letgo.ts, LET_GO.nearHomeM) > the house card, with glass.You standing at [0.115,0.25] on its home, let go with no speed over [0.055,0.29], 0.029 m over the felt: at rest no farther from its home than 0.25 m, or than where the hand let it go; no step over 60 mm a tick; glass.You not moved
+MEASURED the house card, glass.You on its home at [0.115, 0.250], let go over [0.055,0.29]: at rest at [0.055, 0.043], 0.248 m from its home, 0.247 m from where the hand let it go, after 66 ticks; longest step 9.7 mm
+stdout | tests/table.letgo.test.ts > a let-go thing whose home is taken rests near its home, or no farther from it than the hand let it go (letgo.ts, LET_GO.nearHomeM) > the house card, with glass.You standing at [0.115,0.25] on its home, let go with no speed over [0.1,-0.05], 0.12 m over the felt: at rest no farther from its home than 0.25 m, or than where the hand let it go; no step over 60 mm a tick; glass.You not moved
+MEASURED the house card, glass.You on its home at [0.115, 0.250], let go over [0.1,-0.05]: at rest at [0.100, -0.050], 0.349 m from its home, 0.000 m from where the hand let it go, after 21 ticks; longest step 21.1 mm
+stdout | tests/table.letgo.test.ts > a let-go thing whose home is taken rests near its home, or no farther from it than the hand let it go (letgo.ts, LET_GO.nearHomeM) > the ranking card, with ashtray standing at [-0.13,0.154] on its home, let go with no speed over [0.077,0.058], 0.03 m over the felt: at rest no farther from its home than 0.25 m, or than where the hand let it go; no step over 60 mm a tick; ashtray not moved
+MEASURED the ranking card, ashtray on its home at [-0.130, 0.154], let go over [0.077,0.058]: at rest at [0.190, 0.220], 0.199 m from its home, 0.198 m from where the hand let it go, after 28 ticks; longest step 48.0 mm
+stdout | tests/table.letgo.test.ts > a let-go thing whose home is taken rests near its home, or no farther from it than the hand let it go (letgo.ts, LET_GO.nearHomeM) > the house card, with glass.You standing at [0.115,0.25] on its home, let go with no speed over [0,0], 0.05 m over the felt: at rest no farther from its home than 0.25 m, or than where the hand let it go; no step over 60 mm a tick; glass.You not moved
+MEASURED the house card, glass.You on its home at [0.115, 0.250], let go over [0,0]: at rest at [0.000, 0.000], 0.286 m from its home, 0.000 m from where the hand let it go, after 17 ticks; longest step 14.0 mm
+stdout | tests/table.letgo.test.ts > a let-go thing whose home is taken rests near its home, or no farther from it than the hand let it go (letgo.ts, LET_GO.nearHomeM) > the roll, with ashtray standing at [-0.172,0.292] on its home, let go with no speed over [0.1,0], 0.12 m over the felt: at rest no farther from its home than 0.25 m, or than where the hand let it go; no step over 60 mm a tick; ashtray not moved
+MEASURED the roll, ashtray on its home at [-0.172, 0.292], let go over [0.1,0]: at rest at [0.100, 0.000], 0.399 m from its home, 0.000 m from where the hand let it go, after 15 ticks; longest step 21.1 mm
+stdout | tests/table.letgo.test.ts > a let-go thing whose home is taken rests near its home, or no farther from it than the hand let it go (letgo.ts, LET_GO.nearHomeM) > the keys, with glass.Vince standing at [-0.39,0.2] on its home, let go with no speed over [0.1,0], 0.12 m over the felt: at rest no farther from its home than 0.25 m, or than where the hand let it go; no step over 60 mm a tick; glass.Vince not moved
+MEASURED the keys, glass.Vince on its home at [-0.390, 0.200], let go over [0.1,0]: at rest at [0.100, 0.000], 0.542 m from its home, 0.000 m from where the hand let it go, after 17 ticks; longest step 23.3 mm
+stdout | tests/table.letgo.test.ts > the falls played ahead in the tick the hand lets go (B3150, 4) > the keys let go from a still hand at six places round Vince's head: one fall is played ahead in that tick, not the same fall six times
+MEASURED falls played ahead, the keys let go with no speed and no spin:
+  (-0.41, 1.55, 0.26): 1 in the let-go tick, at rest true on the table
+  (-0.39, 1.55, -0.10): 1 in the let-go tick, at rest true on the table
+  (-0.51, 1.00, 0.00): 1 in the let-go tick, at rest true on the table
+  (-0.48, 1.40, 0.05): 1 in the let-go tick, at rest true on the table
+  (-0.26, 1.55, 0.00): 1 in the let-go tick, at rest true on the table
+  (-0.54, 1.15, 0.04): 1 in the let-go tick, at rest true on the table
+stdout | tests/table.letgo.test.ts > the falls played ahead in the tick the hand lets go (B3150, 4) > a tick played ahead does not walk the whole list: the keys let go from a still hand at those six places, the pile's rule reads fewer things in a tick played ahead than the list holds
+MEASURED the things read by the pile's rule in the ticks played ahead, the keys let go with no speed and no spin:
+  (-0.41, 1.55, 0.26): 36 ticks played ahead, 66 walks (1.83 a tick) of 160 things in all: 4.4 a tick, 2.4 a walk; the list is 137 long
+  (-0.39, 1.55, -0.10): 38 ticks played ahead, 84 walks (2.21 a tick) of 1038 things in all: 27.3 a tick, 12.4 a walk; the list is 137 long
+  (-0.51, 1.00, 0.00): 23 ticks played ahead, 60 walks (2.61 a tick) of 154 things in all: 6.7 a tick, 2.6 a walk; the list is 137 long
+  (-0.48, 1.40, 0.05): 34 ticks played ahead, 71 walks (2.09 a tick) of 154 things in all: 4.5 a tick, 2.2 a walk; the list is 137 long
+  (-0.26, 1.55, 0.00): 36 ticks played ahead, 75 walks (2.08 a tick) of 631 things in all: 17.5 a tick, 8.4 a walk; the list is 137 long
+  (-0.54, 1.15, 0.04): 28 ticks played ahead, 37 walks (1.32 a tick) of 154 things in all: 5.5 a tick, 4.2 a walk; the list is 137 long
+stdout | tests/table.letgo.test.ts > the falls played ahead in the tick the hand lets go (B3150, 4) > a tick played ahead does not walk the whole list for an edge to come down on: the keys let go from a still hand at those six places, a falling piece's walk reads fewer things in a tick played ahead than the list holds
+MEASURED the things read for an edge to come down on in the ticks played ahead, the keys let go with no speed and no spin:
+  (-0.41, 1.55, 0.26): 36 ticks played ahead, 18 walks (0.50 a tick) of 155 things in all: 4.3 a tick; the list is 137 long
+  (-0.39, 1.55, -0.10): 38 ticks played ahead, 37 walks (0.97 a tick) of 241 things in all: 6.3 a tick; the list is 137 long
+  (-0.51, 1.00, 0.00): 23 ticks played ahead, 15 walks (0.65 a tick) of 168 things in all: 7.3 a tick; the list is 137 long
+  (-0.48, 1.40, 0.05): 34 ticks played ahead, 20 walks (0.59 a tick) of 155 things in all: 4.6 a tick; the list is 137 long
+  (-0.26, 1.55, 0.00): 36 ticks played ahead, 33 walks (0.92 a tick) of 217 things in all: 6.0 a tick; the list is 137 long
+  (-0.54, 1.15, 0.04): 28 ticks played ahead, 8 walks (0.29 a tick) of 155 things in all: 5.5 a tick; the list is 137 long
+stdout | tests/table.letgo.test.ts > the falls played ahead in the tick the hand lets go (B3150, 4) > the pile's rule, asked again at the place it was last asked at, does not look through the things again: the keys let go from a still hand at those six places
+MEASURED the pile's rule asked again at one place in the ticks played ahead, the keys let go with no speed and no spin:
+  (-0.41, 1.55, 0.26): 36 ticks played ahead, 66 walks, 64 of them asked at the place last asked at, 0 of those looked through the things again; 4.4 things a tick
+  (-0.39, 1.55, -0.10): 38 ticks played ahead, 84 walks, 51 of them asked at the place last asked at, 0 of those looked through the things again; 27.3 things a tick
+  (-0.51, 1.00, 0.00): 23 ticks played ahead, 60 walks, 58 of them asked at the place last asked at, 0 of those looked through the things again; 6.7 things a tick
+  (-0.48, 1.40, 0.05): 34 ticks played ahead, 71 walks, 69 of them asked at the place last asked at, 0 of those looked through the things again; 4.5 things a tick
+  (-0.26, 1.55, 0.00): 36 ticks played ahead, 75 walks, 48 of them asked at the place last asked at, 0 of those looked through the things again; 17.5 things a tick
+  (-0.54, 1.15, 0.04): 28 ticks played ahead, 37 walks, 35 of them asked at the place last asked at, 0 of those looked through the things again; 5.5 things a tick
+stdout | tests/table.letgo.test.ts > the falls played ahead in the tick the hand lets go (B3150, 4) > the fall's own rule works out how tall the thing is once a fall while it does not turn, and asks a standing thing's outline on fewer than one tick in ten: the keys let go from a still hand and from a hand 5 mm a tick down, at those six places
+MEASURED the fall's own rule in the ticks played ahead, the keys:
+  (-0.41, 1.55, 0.26), the hand still: 1 fall(s), 36 ticks played ahead; how tall worked out 1 times, outlines asked 0 times
+  (-0.39, 1.55, -0.10), the hand still: 1 fall(s), 38 ticks played ahead; how tall worked out 1 times, outlines asked 0 times
+  (-0.51, 1.00, 0.00), the hand still: 1 fall(s), 23 ticks played ahead; how tall worked out 1 times, outlines asked 0 times
+  (-0.48, 1.40, 0.05), the hand still: 1 fall(s), 34 ticks played ahead; how tall worked out 1 times, outlines asked 0 times
+  (-0.26, 1.55, 0.00), the hand still: 1 fall(s), 36 ticks played ahead; how tall worked out 1 times, outlines asked 0 times
+  (-0.54, 1.15, 0.04), the hand still: 1 fall(s), 28 ticks played ahead; how tall worked out 1 times, outlines asked 0 times
+  (-0.41, 1.55, 0.26), the hand 5 mm a tick down: 6 fall(s), 215 ticks played ahead; how tall worked out 6 times, outlines asked 0 times
+  (-0.39, 1.55, -0.10), the hand 5 mm a tick down: 1 fall(s), 50 ticks played ahead; how tall worked out 1 times, outlines asked 0 times
+  (-0.51, 1.00, 0.00), the hand 5 mm a tick down: 6 fall(s), 135 ticks played ahead; how tall worked out 6 times, outlines asked 0 times
+  (-0.48, 1.40, 0.05), the hand 5 mm a tick down: 6 fall(s), 199 ticks played ahead; how tall worked out 6 times, outlines asked 0 times
+  (-0.26, 1.55, 0.00), the hand 5 mm a tick down: 6 fall(s), 210 ticks played ahead; how tall worked out 6 times, outlines asked 0 times
+  (-0.54, 1.15, 0.04), the hand 5 mm a tick down: 6 fall(s), 163 ticks played ahead; how tall worked out 6 times, outlines asked 0 times
+  in all: 37 falls, 1167 ticks, how tall 37 times, outlines 0 times
+stdout | tests/table.letgo.test.ts > the falls played ahead in the tick the hand lets go (B3150, 4) > the fall's own rule works out the thing's reach once a fall while it does not turn: the keys let go at those six places from a still hand, a hand 5 mm a tick down, 5 mm a tick toward the middle and 20 mm a tick toward the middle; read twice on one seed, the 24 ends are the same both times
+MEASURED the reach in the fall's own rule in the ticks played ahead, the keys:
+  (-0.41, 1.55, 0.26), the hand still: 1 fall(s), 36 ticks played ahead; the reach worked out 1 times
+  (-0.41, 1.55, 0.26), the hand 5 mm a tick down: 6 fall(s), 215 ticks played ahead; the reach worked out 6 times
+  (-0.41, 1.55, 0.26), the hand 5 mm a tick toward the middle: 1 fall(s), 38 ticks played ahead; the reach worked out 1 times
+  (-0.41, 1.55, 0.26), the hand 20 mm a tick toward the middle: 1 fall(s), 66 ticks played ahead; the reach worked out 1 times
+  (-0.39, 1.55, -0.10), the hand still: 1 fall(s), 38 ticks played ahead; the reach worked out 1 times
+  (-0.39, 1.55, -0.10), the hand 5 mm a tick down: 1 fall(s), 50 ticks played ahead; the reach worked out 1 times
+  (-0.39, 1.55, -0.10), the hand 5 mm a tick toward the middle: 6 fall(s), 193 ticks played ahead; the reach worked out 6 times
+  (-0.39, 1.55, -0.10), the hand 20 mm a tick toward the middle: 1 fall(s), 42 ticks played ahead; the reach worked out 1 times
+  (-0.51, 1.00, 0.00), the hand still: 1 fall(s), 23 ticks played ahead; the reach worked out 1 times
+  (-0.51, 1.00, 0.00), the hand 5 mm a tick down: 6 fall(s), 135 ticks played ahead; the reach worked out 6 times
+  (-0.51, 1.00, 0.00), the hand 5 mm a tick toward the middle: 1 fall(s), 25 ticks played ahead; the reach worked out 1 times
+  (-0.51, 1.00, 0.00), the hand 20 mm a tick toward the middle: 6 fall(s), 116 ticks played ahead; the reach worked out 6 times
+  (-0.48, 1.40, 0.05), the hand still: 1 fall(s), 34 ticks played ahead; the reach worked out 1 times
+  (-0.48, 1.40, 0.05), the hand 5 mm a tick down: 6 fall(s), 199 ticks played ahead; the reach worked out 6 times
+  (-0.48, 1.40, 0.05), the hand 5 mm a tick toward the middle: 1 fall(s), 34 ticks played ahead; the reach worked out 1 times
+  (-0.48, 1.40, 0.05), the hand 20 mm a tick toward the middle: 1 fall(s), 39 ticks played ahead; the reach worked out 1 times
+  (-0.26, 1.55, 0.00), the hand still: 1 fall(s), 36 ticks played ahead; the reach worked out 1 times
+  (-0.26, 1.55, 0.00), the hand 5 mm a tick down: 6 fall(s), 210 ticks played ahead; the reach worked out 6 times
+  (-0.26, 1.55, 0.00), the hand 5 mm a tick toward the middle: 1 fall(s), 38 ticks played ahead; the reach worked out 1 times
+  (-0.26, 1.55, 0.00), the hand 20 mm a tick toward the middle: 1 fall(s), 42 ticks played ahead; the reach worked out 1 times
+  (-0.54, 1.15, 0.04), the hand still: 1 fall(s), 28 ticks played ahead; the reach worked out 1 times
+  (-0.54, 1.15, 0.04), the hand 5 mm a tick down: 6 fall(s), 163 ticks played ahead; the reach worked out 6 times
+  (-0.54, 1.15, 0.04), the hand 5 mm a tick toward the middle: 1 fall(s), 30 ticks played ahead; the reach worked out 1 times
+  (-0.54, 1.15, 0.04), the hand 20 mm a tick toward the middle: 3 fall(s), 69 ticks played ahead; the reach worked out 3 times
+  in all: 61 falls, 1899 ticks, the reach 61 times; the 24 ends' hash, read twice: -1032125428 and -1032125428
+stdout | tests/table.letgo.test.ts > the falls played ahead in the tick the hand lets go (B3150, 4) > a tick played ahead on which the thing can meet nothing is not stepped by the engine: of the ticks played ahead for the keys let go at those six places from a still hand, a hand 5 mm a tick down, 5 mm a tick toward the middle and 20 mm a tick toward the middle, fewer than half are the engine's, in all and at the let-go with the most ticks
+MEASURED the ticks played ahead that the engine stepped, the keys:
+  (-0.41, 1.55, 0.26), the hand still: 1 fall(s), 36 ticks played ahead, the engine's 14
+  (-0.41, 1.55, 0.26), the hand 5 mm a tick down: 6 fall(s), 215 ticks played ahead, the engine's 86
+  (-0.41, 1.55, 0.26), the hand 5 mm a tick toward the middle: 1 fall(s), 38 ticks played ahead, the engine's 16
+  (-0.41, 1.55, 0.26), the hand 20 mm a tick toward the middle: 1 fall(s), 66 ticks played ahead, the engine's 44
+  (-0.39, 1.55, -0.10), the hand still: 1 fall(s), 38 ticks played ahead, the engine's 16
+  (-0.39, 1.55, -0.10), the hand 5 mm a tick down: 1 fall(s), 50 ticks played ahead, the engine's 29
+  (-0.39, 1.55, -0.10), the hand 5 mm a tick toward the middle: 6 fall(s), 193 ticks played ahead, the engine's 61
+  (-0.39, 1.55, -0.10), the hand 20 mm a tick toward the middle: 1 fall(s), 42 ticks played ahead, the engine's 18
+  (-0.51, 1.00, 0.00), the hand still: 1 fall(s), 23 ticks played ahead, the engine's 14
+  (-0.51, 1.00, 0.00), the hand 5 mm a tick down: 6 fall(s), 135 ticks played ahead, the engine's 82
+  (-0.51, 1.00, 0.00), the hand 5 mm a tick toward the middle: 1 fall(s), 25 ticks played ahead, the engine's 16
+  (-0.51, 1.00, 0.00), the hand 20 mm a tick toward the middle: 6 fall(s), 116 ticks played ahead, the engine's 51
+  (-0.48, 1.40, 0.05), the hand still: 1 fall(s), 34 ticks played ahead, the engine's 15
+  (-0.48, 1.40, 0.05), the hand 5 mm a tick down: 6 fall(s), 199 ticks played ahead, the engine's 87
+  (-0.48, 1.40, 0.05), the hand 5 mm a tick toward the middle: 1 fall(s), 34 ticks played ahead, the engine's 15
+  (-0.48, 1.40, 0.05), the hand 20 mm a tick toward the middle: 1 fall(s), 39 ticks played ahead, the engine's 19
+  (-0.26, 1.55, 0.00), the hand still: 1 fall(s), 36 ticks played ahead, the engine's 14
+  (-0.26, 1.55, 0.00), the hand 5 mm a tick down: 6 fall(s), 210 ticks played ahead, the engine's 81
+  (-0.26, 1.55, 0.00), the hand 5 mm a tick toward the middle: 1 fall(s), 38 ticks played ahead, the engine's 15
+  (-0.26, 1.55, 0.00), the hand 20 mm a tick toward the middle: 1 fall(s), 42 ticks played ahead, the engine's 18
+  (-0.54, 1.15, 0.04), the hand still: 1 fall(s), 28 ticks played ahead, the engine's 9
+  (-0.54, 1.15, 0.04), the hand 5 mm a tick down: 6 fall(s), 163 ticks played ahead, the engine's 52
+  (-0.54, 1.15, 0.04), the hand 5 mm a tick toward the middle: 1 fall(s), 30 ticks played ahead, the engine's 16
+  (-0.54, 1.15, 0.04), the hand 20 mm a tick toward the middle: 3 fall(s), 69 ticks played ahead, the engine's 27
+  in all: 1899 ticks played ahead, the engine's 815; the most at (-0.41, 1.55, 0.26), the hand 5 mm a tick down: 215, the engine's 86
+stdout | tests/table.letgo.test.ts > the falls played ahead in the tick the hand lets go (B3150, 4) > the keys' 24 let-goes end the same with the in-air sums off and on: where the keys are, asleep or not, on what, and by which rule, number for number
+MEASURED the keys' 24 let-goes with the in-air sums off and on: 1899 and 1899 ticks played ahead, the engine's 1899 and 815; the 24 ends' hash 165739597 and 165739597
+stdout | tests/table.letgo.test.ts > the falls played ahead in the tick the hand lets go (B3150, 4) > a tick the in-air sums take is the engine's tick to the last bit, and a tick they do not take is left untouched: the keys, the roll and the house card at 6,000 places over the table with speeds to 3.3 m/s and spins to 12 rad/s
+MEASURED the in-air sums against the engine's tick: keys: taken 1442 of 2,000; roll: taken 1463 of 2,000; house_card: taken 1456 of 2,000; in all taken 4361, left to the engine 1639; of those taken, differing from the engine's tick in any number 0; of those left, changed 0
+stdout | tests/table.letgo.test.ts > the falls played ahead in the tick the hand lets go (B3150, 4) > a falling piece of a fall played ahead walks the standing things near it for an edge, not all of them: the keys let go from a still hand, from a hand 5 mm a tick down and from a hand 20 mm a tick toward the middle, at those six places, fewer things read in a tick played ahead than stand on the table
+MEASURED the things read for an edge to come down on in the ticks played ahead, the keys:
+  (-0.41, 1.55, 0.26), the hand still: 36 ticks played ahead, 18 walks (0.50 a tick) of 155 things in all: 4.3 a tick; 18 things stand
+  (-0.39, 1.55, -0.10), the hand still: 38 ticks played ahead, 37 walks (0.97 a tick) of 241 things in all: 6.3 a tick; 18 things stand
+  (-0.51, 1.00, 0.00), the hand still: 23 ticks played ahead, 15 walks (0.65 a tick) of 168 things in all: 7.3 a tick; 18 things stand
+  (-0.48, 1.40, 0.05), the hand still: 34 ticks played ahead, 20 walks (0.59 a tick) of 155 things in all: 4.6 a tick; 18 things stand
+  (-0.26, 1.55, 0.00), the hand still: 36 ticks played ahead, 33 walks (0.92 a tick) of 217 things in all: 6.0 a tick; 18 things stand
+  (-0.54, 1.15, 0.04), the hand still: 28 ticks played ahead, 8 walks (0.29 a tick) of 155 things in all: 5.5 a tick; 18 things stand
+  (-0.41, 1.55, 0.26), the hand 5 mm a tick down: 215 ticks played ahead, 109 walks (0.51 a tick) of 930 things in all: 4.3 a tick; 18 things stand
+  (-0.39, 1.55, -0.10), the hand 5 mm a tick down: 50 ticks played ahead, 45 walks (0.90 a tick) of 257 things in all: 5.1 a tick; 18 things stand
+  (-0.51, 1.00, 0.00), the hand 5 mm a tick down: 135 ticks played ahead, 88 walks (0.65 a tick) of 1006 things in all: 7.5 a tick; 18 things stand
+  (-0.48, 1.40, 0.05), the hand 5 mm a tick down: 199 ticks played ahead, 112 walks (0.56 a tick) of 930 things in all: 4.7 a tick; 18 things stand
+  (-0.26, 1.55, 0.00), the hand 5 mm a tick down: 210 ticks played ahead, 191 walks (0.91 a tick) of 1288 things in all: 6.1 a tick; 18 things stand
+  (-0.54, 1.15, 0.04), the hand 5 mm a tick down: 163 ticks played ahead, 41 walks (0.25 a tick) of 930 things in all: 5.7 a tick; 18 things stand
+  (-0.41, 1.55, 0.26), the hand 20 mm a tick toward the middle: 66 ticks played ahead, 21 walks (0.32 a tick) of 209 things in all: 3.2 a tick; 18 things stand
+  (-0.39, 1.55, -0.10), the hand 20 mm a tick toward the middle: 42 ticks played ahead, 13 walks (0.31 a tick) of 173 things in all: 4.1 a tick; 18 things stand
+  (-0.51, 1.00, 0.00), the hand 20 mm a tick toward the middle: 116 ticks played ahead, 58 walks (0.50 a tick) of 968 things in all: 8.3 a tick; 18 things stand
+  (-0.48, 1.40, 0.05), the hand 20 mm a tick toward the middle: 39 ticks played ahead, 17 walks (0.44 a tick) of 196 things in all: 5.0 a tick; 18 things stand
+  (-0.26, 1.55, 0.00), the hand 20 mm a tick toward the middle: 42 ticks played ahead, 13 walks (0.31 a tick) of 173 things in all: 4.1 a tick; 18 things stand
+  (-0.54, 1.15, 0.04), the hand 20 mm a tick toward the middle: 69 ticks played ahead, 48 walks (0.70 a tick) of 529 things in all: 7.7 a tick; 18 things stand
+  in all 1541 ticks; things read in a tick, the least 3.2, the most 8.3; the fewest things that stand 18
+stdout | tests/table.letgo.test.ts > the falls played ahead in the tick the hand lets go (B3150, 4) > the pile's rule works out a lying thing's turn only where the place is no farther from its middle than its corner: the keys let go from a hand 5 mm and 20 mm a tick toward the middle at those six places, the turn worked out for fewer than half the outlines asked in that tick
+MEASURED the lying things' outlines asked in the tick the keys are let go:
+  (-0.41, 1.55, 0.26), the hand 5 mm a tick toward the middle: 38 ticks played ahead; outlines asked 468 (12.3 a tick), the turn worked out 224
+  (-0.39, 1.55, -0.10), the hand 5 mm a tick toward the middle: 193 ticks played ahead; outlines asked 1154 (6.0 a tick), the turn worked out 76
+  (-0.51, 1.00, 0.00), the hand 5 mm a tick toward the middle: 25 ticks played ahead; outlines asked 361 (14.4 a tick), the turn worked out 103
+  (-0.48, 1.40, 0.05), the hand 5 mm a tick toward the middle: 34 ticks played ahead; outlines asked 465 (13.7 a tick), the turn worked out 181
+  (-0.26, 1.55, 0.00), the hand 5 mm a tick toward the middle: 38 ticks played ahead; outlines asked 43 (1.1 a tick), the turn worked out 0
+  (-0.54, 1.15, 0.04), the hand 5 mm a tick toward the middle: 30 ticks played ahead; outlines asked 403 (13.4 a tick), the turn worked out 99
+  (-0.41, 1.55, 0.26), the hand 20 mm a tick toward the middle: 66 ticks played ahead; outlines asked 219 (3.3 a tick), the turn worked out 33
+  (-0.39, 1.55, -0.10), the hand 20 mm a tick toward the middle: 42 ticks played ahead; outlines asked 48 (1.1 a tick), the turn worked out 0
+  (-0.51, 1.00, 0.00), the hand 20 mm a tick toward the middle: 116 ticks played ahead; outlines asked 573 (4.9 a tick), the turn worked out 69
+  (-0.48, 1.40, 0.05), the hand 20 mm a tick toward the middle: 39 ticks played ahead; outlines asked 110 (2.8 a tick), the turn worked out 24
+  (-0.26, 1.55, 0.00), the hand 20 mm a tick toward the middle: 42 ticks played ahead; outlines asked 43 (1.0 a tick), the turn worked out 0
+  (-0.54, 1.15, 0.04), the hand 20 mm a tick toward the middle: 69 ticks played ahead; outlines asked 838 (12.1 a tick), the turn worked out 386
+  in all: outlines asked 4725, the turn worked out 1195 (25 in 100)
+stdout | tests/table.letgo.test.ts > the falls played ahead in the tick the hand lets go (B3150, 4) > a lying box's outline holds a place or not as the turn worked out says, at every place asked: seven kinds of box at 41 turns, over a grid of 5 mm about each and at its four corners, a hair inside and a hair outside each
+MEASURED a lying box's outline against the turn worked out: 942795 places asked (10332 of them at a corner or a hair from one), 125032 held; 0 differ
+stdout | tests/table.letgo.test.ts > the falls played ahead in the tick the hand lets go (B3150, 4) > the pile's rule gives the same number from the things near as from the whole list, to the last bit: five things on a night with every seat's cards lying, walked over the felt in steps of 7 mm and in leaps, at six heights a place
+MEASURED the pile's rule, the things near against the whole list:
+  keys: 1632 asked, 155 with something under, 0 differ
+  glass: 1632 asked, 164 with something under, 0 differ
+  card: 1632 asked, 120 with something under, 0 differ
+  house_card: 1632 asked, 88 with something under, 0 differ
+  ranking_card: 1632 asked, 102 with something under, 0 differ
+  things read: 1117920 from the whole list, 107391 from the things near
+stdout | tests/table.letgo.test.ts > the falls played ahead in the tick the hand lets go (B3150, 4) > a fall stepped alone comes out the same, tick for tick and to the last bit, read from the things near as from the whole list: the keys, a die, the player's glass, a card and the house card dropped over every standing thing's rim and over the felt between, on a night with every seat's cards lying
+MEASURED falls stepped alone, the things near against the whole list (19 things stand):
+  keys: 5478 ticks, 806 of them stopped on a standing thing's edge, 0 falls differ
+  die: 6629 ticks, 243 of them stopped on a standing thing's edge, 0 falls differ
+  glass: 5424 ticks, 717 of them stopped on a standing thing's edge, 0 falls differ
+  card: 4920 ticks, 697 of them stopped on a standing thing's edge, 0 falls differ
+  house_card: 9432 ticks, 1194 of them stopped on a standing thing's edge, 0 falls differ
+  620 falls, 57 end with something flat under them; things read: 27012290 from the whole list, 1229641 from the things near
+stdout | tests/table.letgo.test.ts > the falls played ahead in the tick the hand lets go (B3150, 4) > THE TRIAL (LET_GO_TRIAL.spread, off in the night): the keys let go from a hand going 5 mm a tick down at those six places: no tick plays more than one fall ahead; while a fall is owed the keys do not move, for no more than five ticks; they end where they end with the trial off
+MEASURED the six falls spread over the ticks that follow (a trial, off in the night), the keys:
+  (-0.41, 1.55, 0.26): off 6 in the let-go tick; on 1 in it and at most 1 in a tick after, a fall owed over 5 ticks, moved 0.000 mm in them; ends 0.000 mm apart
+  (-0.39, 1.55, -0.10): off 1 in the let-go tick; on 1 in it and at most 0 in a tick after, a fall owed over 0 ticks, moved 0.000 mm in them; ends 0.000 mm apart
+  (-0.51, 1.00, 0.00): off 6 in the let-go tick; on 1 in it and at most 1 in a tick after, a fall owed over 5 ticks, moved 0.000 mm in them; ends 0.000 mm apart
+  (-0.48, 1.40, 0.05): off 6 in the let-go tick; on 1 in it and at most 1 in a tick after, a fall owed over 5 ticks, moved 0.000 mm in them; ends 0.000 mm apart
+  (-0.26, 1.55, 0.00): off 6 in the let-go tick; on 1 in it and at most 1 in a tick after, a fall owed over 5 ticks, moved 0.000 mm in them; ends 0.000 mm apart
+  (-0.54, 1.15, 0.04): off 6 in the let-go tick; on 1 in it and at most 1 in a tick after, a fall owed over 5 ticks, moved 0.000 mm in them; ends 0.000 mm apart
+stdout | tests/table.letgo.test.ts > the search for a free place on the felt (B3172, 3) > a search works out the distance of no more cells than the square that holds the circle from the asked place to the place it gives, a cell wider on each side
+MEASURED the search for a free place, 828 searches (792 gave a place): 786 cells a search that gave a place, the most 7280; over the square: 0
+stdout | tests/table.letgo.test.ts > the search for a free place on the felt (B3172, 3) > a cell that lies well in a thing is found taken with no gap between two outlines worked out: over those searches, by kind, the gaps worked out are fewer than half the cells asked
+MEASURED the search's walk, the gaps between two outlines worked out:
+  glass: 207 searches, 54230 cells asked (262.0 a search), 12625 gaps worked out (61.0 a search, 23 to 100 cells)
+  keys: 207 searches, 62725 cells asked (303.0 a search), 14070 gaps worked out (68.0 a search, 22 to 100 cells)
+  roll: 207 searches, 35544 cells asked (171.7 a search), 8407 gaps worked out (40.6 a search, 24 to 100 cells)
+  house_card: 207 searches, 241377 cells asked (1166.1 a search), 113075 gaps worked out (546.3 a search, 47 to 100 cells)
+stdout | tests/table.letgo.test.ts > the search for a free place on the felt (B3172, 3) > every one of those searches gives the place the whole grid laid out and put in order gives, to the last bit, or none where it gives none
+MEASURED the search in rings against the whole grid in order: 864 searches, 48 with no place by either, 0 differ
+stdout | tests/table.letgo.test.ts > the search for a free place on the felt (B3172, 3) > a search asks its caller's rule (`may`) of no cell that is not free: the rule can be dear (a man's head read down a whole leg), the gap to the things is not
+MEASURED the cells a search asks its caller's rule of: 276 searches, 675 cells asked, 0 of them not free
+ ✓ |unit| tests/table.letgo.test.ts (37 tests) 17584ms
+     ✓ THE BAR, the roll: 120 let-goes; each ends at rest on the felt, at its home or clear of every kept place; no step over 60 mm a tick; no standing thing touched  1256ms
+     ✓ THE BAR, the keys: 120 let-goes; each ends at rest on the felt, at its home or clear of every kept place; no step over 60 mm a tick; no standing thing touched  1173ms
+     ✓ THE BAR, the house card: 120 let-goes; each ends at rest on the felt, at its home or clear of every kept place; no step over 60 mm a tick; no standing thing touched  1182ms
+     ✓ THE BAR, the ranking card: 120 let-goes; each ends at rest on the felt, at its home or clear of every kept place; no step over 60 mm a tick; no standing thing touched  1137ms
+     ✓ THE BAR, the player's glass: 120 let-goes; each ends at rest on the felt, at its home or clear of every kept place; no step over 60 mm a tick; no standing thing touched; never over 15 degrees from upright  634ms
+     ✓ the fall's own rule works out the thing's reach once a fall while it does not turn: the keys let go at those six places from a still hand, a hand 5 mm a tick down, 5 mm a tick toward the middle and 20 mm a tick toward the middle; read twice on one seed, the 24 ends are the same both times  940ms
+     ✓ a tick played ahead on which the thing can meet nothing is not stepped by the engine: of the ticks played ahead for the keys let go at those six places from a still hand, a hand 5 mm a tick down, 5 mm a tick toward the middle and 20 mm a tick toward the middle, fewer than half are the engine's, in all and at the let-go with the most ticks  481ms
+     ✓ the keys' 24 let-goes end the same with the in-air sums off and on: where the keys are, asleep or not, on what, and by which rule, number for number  889ms
+     ✓ a tick the in-air sums take is the engine's tick to the last bit, and a tick they do not take is left untouched: the keys, the roll and the house card at 6,000 places over the table with speeds to 3.3 m/s and spins to 12 rad/s  547ms
+     ✓ a falling piece of a fall played ahead walks the standing things near it for an edge, not all of them: the keys let go from a still hand, from a hand 5 mm a tick down and from a hand 20 mm a tick toward the middle, at those six places, fewer things read in a tick played ahead than stand on the table  334ms
+     ✓ a lying box's outline holds a place or not as the turn worked out says, at every place asked: seven kinds of box at 41 turns, over a grid of 5 mm about each and at its four corners, a hair inside and a hair outside each  303ms
+     ✓ a fall stepped alone comes out the same, tick for tick and to the last bit, read from the things near as from the whole list: the keys, a die, the player's glass, a card and the house card dropped over every standing thing's rim and over the felt between, on a night with every seat's cards lying  2469ms
+     ✓ a search works out the distance of no more cells than the square that holds the circle from the asked place to the place it gives, a cell wider on each side  361ms
+     ✓ a cell that lies well in a thing is found taken with no gap between two outlines worked out: over those searches, by kind, the gaps worked out are fewer than half the cells asked  349ms
+     ✓ every one of those searches gives the place the whole grid laid out and put in order gives, to the last bit, or none where it gives none  2690ms
+ Test Files  1 passed (1)
+      Tests  37 passed (37)
+   Start at  09:28:27
+   Duration  18.55s (transform 666ms, setup 0ms, import 788ms, tests 17.58s, environment 0ms)
+END 2:28:45 AM
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.loosesteps.test.ts
+START 2:28:45 AM
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+stdout | tests/table.loosesteps.test.ts > no loose thing of the table goes over 60 mm in a tick as drawn (B528, B785 4, B850 2) > rough, the whole night of seed 2, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer
+MEASURED rough, seed 2, the list read (THE LIST READ (762 items, from public/audio/manifest.json on disk): 627 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 627 lines handed to the captions, 597 kept.), 71632 ticks, 10593224 steps of drawn things (89984 on a path, 2429 of those a card with some of its way from a hand left): over 60 mm by the table 0, its largest step 58.6 mm at tick 16096, stack.Vince.5, Vince doing "ante"; with a man's hold that itself went over 60 mm 0; in the player's hands 0
+MEASURED the same night, the ten largest steps over 60 mm of a thing that went with a man's hold: none
+MEASURED the same night, a man's glass drawn in his hand: steps over 60 mm 0
+ ✓ |unit| tests/table.loosesteps.test.ts (1 test) 225575ms
+     ✓ rough, the whole night of seed 2, every thing as drawn: but for a man's glass in his hand the table's steps over 60 mm are 0 and its largest step is under 100 mm; a man's glass 16 or fewer  225573ms
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  09:28:46
+   Duration  228.22s (transform 2.06s, setup 0ms, import 2.46s, tests 225.57s, environment 0ms)
+END 2:32:34 AM
+PUT BACK: changes 0, HEAD 26d2d37919df26485372bdfb1c88aa85c82ca2a2

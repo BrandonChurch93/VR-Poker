@@ -1,0 +1,25 @@
+HEAD 26d2d37919df26485372bdfb1c88aa85c82ca2a2 changes 0 (the probe tests/zz_vince7b.test.ts untracked beside)
+COMMAND ZZ_AUD=/home/user/prints/audit.outlines.26d2d379.json NO_COLOR=1 npx vitest run --project unit tests/zz_vince7b.test.ts
+START 2:26:24 AM
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_vince7b.test.ts > zz vince7b > print
+ZZ7b Vince: layout.ts first (-0.395,0.026) turned 90, second (-0.35,0.088) turned 105; T's own step's way (0.5889,0.8082); a pile bare 134.00 x 63.00 mm; the cap k 0.1800224407; the limit 25.20 mm each (0.40 of 63.00); the felt's radius 517.00 mm; 136 outlines read
+ZZ7b CONTROL, NOTHING MOVED: inside the limit: NONE; with the limit lifted to 100 mm, the least move of each turn (0.25 mm steps from the least that parts the piles): +0: NONE; +5: NONE; -5: NONE; +10: NONE; -10: NONE; +15: 34.10 (0.541); -15: NONE; +20: 33.34 (0.529); -20: NONE
+ZZ7b candidates inside the limit: 72 (per turn: +0: 0; +5: 0; -5: 0; +10: 0; -10: 9 from 23.01 mm; +15: 0; -15: 29 from 18.17 mm; +20: 0; -20: 34 from 16.73 mm)
+ZZ7b THE KEYS OFF THE TABLE: 60 places free; the second pile's least clear distance from all else but his first pile (S), the greatest first: turn -20 piles 24.98: S 6.74 (a roll BY THE AUDIT'S BOX [audit:roll.Vince.0]), P 11.84, the first pile's room 10.10 (a glass [glass.Vince(init)]); turn -20 piles 24.73: S 6.56 (a roll BY THE AUDIT'S BOX [audit:roll.Vince.0]), P 11.51, the first pile's room 10.30 (a glass [glass.Vince(init)]); turn -20 piles 24.48: S 6.37 (a roll BY THE AUDIT'S BOX [audit:roll.Vince.0]), P 11.18, the first pile's room 10.50 (a glass [glass.Vince(init)]); turn -20 piles 24.23: S 6.18 (a roll BY THE AUDIT'S BOX [audit:roll.Vince.0]), P 10.86, the first pile's room 10.70 (a glass [glass.Vince(init)]); turn -20 piles 23.98: S 5.99 (a roll BY THE AUDIT'S BOX [audit:roll.Vince.0]), P 10.53, the first pile's room 10.91 (a glass [glass.Vince(init)]); turn -20 piles 23.73: S 5.80 (a roll BY THE AUDIT'S BOX [audit:roll.Vince.0]), P 10.20, the first pile's room 11.11 (a glass [glass.Vince(init)]); turn -20 piles 23.48: S 5.61 (a roll BY THE AUDIT'S BOX [audit:roll.Vince.0]), P 9.87, the first pile's room 11.31 (a glass [glass.Vince(init)]); turn -20 piles 23.23: S 5.43 (a roll BY THE AUDIT'S BOX [audit:roll.Vince.0]), P 9.54, the first pile's room 11.51 (a glass [glass.Vince(init)]); turn -20 piles 22.98: S 5.24 (a roll BY THE AUDIT'S BOX [audit:roll.Vince.0]), P 9.21, the first pile's room 11.72 (a glass [glass.Vince(init)]); turn -20 piles 22.73: S 5.05 (a roll BY THE AUDIT'S BOX [audit:roll.Vince.0]), P 8.88, the first pile's room 11.92 (a glass [glass.Vince(init)]); turn -15 piles 25.17: S 4.90 (a roll BY THE AUDIT'S BOX [audit:roll.Vince.0]), P 9.24, the first pile's room 9.94 (a glass [glass.Vince(init)]); turn -20 piles 22.48: S 4.86 (a roll BY THE AUDIT'S BOX [audit:roll.Vince.0]), P 8.56, the first pile's room 12.12 (a glass [glass.Vince(init)])
+ZZ7b THE KEYS OFF THE TABLE: places with S >= 3.00: 30; with S >= 3.00 and P >= 3.00: 30; with S, P and the first pile's room all >= 3.00: 30; the greatest S of all 6.74 mm; by the rule (the least turn, then the least move): turn -10 piles 23.01: S 1.60 (a roll BY THE AUDIT'S BOX [audit:roll.Vince.0]), P 1.00
+ZZ7b THE KEYS OFF THE TABLE, per turn: 0: none; 5: none; -5: none; 10: none; -10: 9 places, greatest S 2.53 at piles 25.01 (a roll BY THE AUDIT'S BOX [audit:roll.Vince.0]); 15: none; -15: 20 places, greatest S 4.90 at piles 25.17 (a roll BY THE AUDIT'S BOX [audit:roll.Vince.0]); 20: none; -20: 31 places, greatest S 6.74 at piles 24.98 (a roll BY THE AUDIT'S BOX [audit:roll.Vince.0])
+ZZ7b NIGHT seed 2, tick 6198: card.12: where table, heldBy null, owner Vince, p (-0.4365,0.9676,-0.0333), data {"rest":0,"on":"felt","index":12,"rank":5,"suit":"c","faceUp":false,"spot":"row","seat":"Vince","slot":0,"path":false,"pathT0":4122,"pathFly":13,"pathSlide":17,"fromX":-0.0683,"fromY":0.9495,"fromZ":-0.3325,"waitX":-0.027,"waitY":0.74375,"waitZ":-0.367,"landX":-0.2191239506813573,"landZ":-0.12282559803556747,"toX":-0.26,"toZ":-0.066,"arc":0.059394218052907205,"fromYaw":0,"toYaw":1.5707963267948963,"toFaceUp":false,"turns":-1,"pathThen":"","fanUp":10.666667,"fanDx":-0.19855456163726115,"fanDy":0.
+ZZ7b NIGHT seed 2, ticks 1..6598: things at rest (not held, not on a way, not a stack of his own piles) within 1 mm of the first pile's outline AS LAYOUT.TS HAS IT (-0.395,0.026): 1 ticks, least 0.00 mm (card.12, card.17, card.22, card.25); of the first pile's outline moved back 20.48 mm to (-0.4071,0.0094): 1 ticks, least 0.00 mm (card.12, card.17, card.22, card.25)
+
+ ✓ |unit| tests/zz_vince7b.test.ts (1 test) 4932ms
+     ✓ print  4931ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  09:26:25
+   Duration  7.34s (transform 1.76s, setup 0ms, import 2.24s, tests 4.93s, environment 0ms)
+
+END 2:26:33 AM

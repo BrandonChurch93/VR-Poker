@@ -1,0 +1,26 @@
+HEAD 26d2d37919df26485372bdfb1c88aa85c82ca2a2 changes 0
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.serve.promises.test.ts
+START 2:42:11 AM
+ ✓ |unit| tests/table.serve.promises.test.ts (140 tests) 1303ms
+ Test Files  1 passed (1)
+      Tests  140 passed (140)
+   Duration  4.06s (transform 1.64s, setup 0ms, import 2.58s, tests 1.30s, environment 0ms)
+END 2:42:16 AM
+COMMAND NO_COLOR=1 npx vitest run --project unit --project nights tests/table.serve.places.test.ts
+START 2:42:16 AM
+ ✓ |unit| tests/table.serve.places.test.ts (56 tests) 8891ms
+     ✓ lighter: the list in the file is the list its maker makes now  1917ms
+     ✓ glass: the list in the file is the list its maker makes now  344ms
+     ✓ beer: the list in the file is the list its maker makes now  398ms
+     ✓ dice: the list in the file is the list its maker makes now  1297ms
+     ✓ darts: the list in the file is the list its maker makes now  541ms
+     ✓ ball: the list in the file is the list its maker makes now  362ms
+     ✓ quarters: the list in the file is the list its maker makes now  392ms
+     ✓ hairspray: the list in the file is the list its maker makes now  385ms
+     ✓ flare: the list in the file is the list its maker makes now  463ms
+     ✓ clippers: the list in the file is the list its maker makes now  347ms
+     ✓ tonic: the list in the file is the list its maker makes now  825ms
+ Test Files  1 passed (1)
+      Tests  56 passed (56)
+   Duration  9.73s (transform 529ms, setup 0ms, import 673ms, tests 8.89s, environment 0ms)
+END 2:42:27 AM

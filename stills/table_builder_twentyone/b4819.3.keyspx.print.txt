@@ -1,0 +1,5 @@
+COMMAND python3 (inline; the eye (0, 1.2, 0.898), looking level toward -z, 2720x1530, vertical field 70 deg, F = 765/tan(35 deg); felt y 0.74)
+F 1092.5 px
+keys moved 15 mm toward 110 deg: (-0.3900, 0.2000) -> (-0.3951, 0.2141); head level: 25.5 px (-20.8 across, -14.8 down); head turned to the keys' place: 14.8 px
+keys moved 15 mm toward 115 deg: (-0.3900, 0.2000) -> (-0.3963, 0.2136); head level: 26.4 px (-22.2 across, -14.3 down); head turned to the keys' place: 15.4 px
+keys moved 15 mm toward 125 deg: (-0.3900, 0.2000) -> (-0.3986, 0.2123); head level: 27.8 px (-24.6 across, -12.9 down); head turned to the keys' place: 16.6 px
