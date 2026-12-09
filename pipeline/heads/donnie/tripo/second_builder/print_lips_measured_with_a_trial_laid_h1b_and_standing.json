@@ -1,0 +1,72 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/print_lips_measured_with_a_trial_laid.sh",
+ "what": "the join's lips.measured.json and holds.measured.json as the join's tool writes them with each trial's fitted pair laid, against the join's records: the leaves that differ under donnie",
+ "trials": {
+  "h1b": {
+   "lips": {
+    "leavesThatDiffer": 2,
+    "ofThemUnderDonnie": 2,
+    "ofThoseASha256": 2,
+    "ofThoseAValue": 0,
+    "theLeaves": [
+     {
+      "at": "Donnie.film.head",
+      "record": "db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c",
+      "now": "4f72633e4b74c8baf226711763a61c4ced8cf5acfab0cf2a62d04037770d91e4"
+     },
+     {
+      "at": "Donnie.rough.head",
+      "record": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+      "now": "c1edb24bf0eb89c3a589741c5338d993963fe36e529ca6744ba4fe44f7aafeec"
+     }
+    ]
+   },
+   "holds": {
+    "leavesThatDiffer": 2,
+    "ofThemUnderDonnie": 2,
+    "ofThoseASha256": 2,
+    "ofThoseAValue": 0,
+    "theLeaves": [
+     {
+      "at": "files.donnie-head.film.glb",
+      "record": "db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c",
+      "now": "4f72633e4b74c8baf226711763a61c4ced8cf5acfab0cf2a62d04037770d91e4"
+     },
+     {
+      "at": "files.donnie-head.rough.glb",
+      "record": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+      "now": "c1edb24bf0eb89c3a589741c5338d993963fe36e529ca6744ba4fe44f7aafeec"
+     }
+    ]
+   }
+  },
+  "w7": {
+   "lips": {
+    "leavesThatDiffer": 1,
+    "ofThemUnderDonnie": 1,
+    "ofThoseASha256": 1,
+    "ofThoseAValue": 0,
+    "theLeaves": [
+     {
+      "at": "Donnie.film.head",
+      "record": "db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c",
+      "now": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de"
+     }
+    ]
+   },
+   "holds": {
+    "leavesThatDiffer": 1,
+    "ofThemUnderDonnie": 1,
+    "ofThoseASha256": 1,
+    "ofThoseAValue": 0,
+    "theLeaves": [
+     {
+      "at": "files.donnie-head.film.glb",
+      "record": "db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c",
+      "now": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de"
+     }
+    ]
+   }
+  }
+ }
+}
