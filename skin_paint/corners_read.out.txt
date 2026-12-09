@@ -1,0 +1,55 @@
+rough: the opening 19685 px; left corner x 353, y 438..438 (middle 438.0); right corner x 703, y 422..422 (middle 422.0); y 422..544; mm a px at the lips 0.359
+   column 353: y 438..438
+   column 373: y 441..471
+   column 393: y 446..486
+   column 413: y 453..500
+   column 433: y 459..513
+   column 453: y 465..523
+   column 473: y 469..532
+   column 493: y 470..539
+   column 513: y 470..544
+   column 533: y 468..543
+   column 553: y 471..544
+   column 573: y 471..541
+   column 593: y 467..535
+   column 613: y 463..532
+   column 633: y 455..515
+   column 653: y 446..497
+   column 673: y 436..478
+   column 693: y 427..452
+   the line's own points 73: x 358.0..699.6, y 424.8..546.0; the leftmost at (358.0, 444.2), the rightmost at (699.6, 432.0)
+   skin behind the lips, its own paint: 1424 px, x 353..703, y 422..544
+   skin behind the lips, FLAT paint, a corner OFF the line: 106 px, x 362..692, y 449..544
+   upper teeth: 6105 px, x 392..654, y 447..498
+   lower teeth: 20 px, x 510..566, y 542..544
+   gums: 4690 px, x 397..650, y 463..526
+   tongue: 4964 px, x 448..610, y 493..542
+   lining: 2375 px, x 361..695, y 431..543
+film: the opening 19444 px; left corner x 349, y 439..446 (middle 442.5); right corner x 704, y 421..423 (middle 422.0); y 421..548; mm a px at the lips 0.362
+   column 349: y 439..446
+   column 369: y 446..467
+   column 389: y 453..478
+   column 409: y 458..518
+   column 429: y 464..512
+   column 449: y 468..526
+   column 469: y 467..534
+   column 489: y 470..545
+   column 509: y 472..547
+   column 529: y 474..546
+   column 549: y 473..545
+   column 569: y 471..545
+   column 589: y 468..544
+   column 609: y 464..531
+   column 629: y 459..520
+   column 649: y 452..501
+   column 669: y 442..482
+   column 689: y 434..458
+   the line's own points 424: x 351.0..705.2, y 420.3..548.2; the leftmost at (351.0, 444.4), the rightmost at (705.2, 422.7)
+   skin behind the lips, its own paint: 1610 px, x 349..704, y 421..548
+   skin behind the lips, FLAT paint, the line's own points alone: 19 px, x 352..688, y 442..460
+   skin behind the lips, FLAT paint, a corner OFF the line: 70 px, x 484..644, y 504..546
+   upper teeth: 6071 px, x 392..652, y 451..500
+   lower teeth: 1 px, x 612..612, y 529..529
+   gums: 6901 px, x 397..650, y 463..535
+   tongue: 2865 px, x 444..616, y 498..545
+   lining: 1893 px, x 364..695, y 431..496
