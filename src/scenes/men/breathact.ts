@@ -106,10 +106,14 @@ interface SliceLike {
  * puppet step on, and until his next row begins. A laugh begun on the row's first tick or within two puppet steps
  * after it (`laughIsBreath`) is that row's, whether it is the action he is doing or a start of his lists.
  *
- * WHAT IT DOES NOT HOLD (STATED, from the read of src/scenes/sal/puppet/system.ts): (1) on the laugh's own first
- * tick the slice does not hold the row yet; (2) once his NEXT row begins, the slice holds that one, and a breath's
- * laugh still under way or still in his lists reads as a laugh again. Exact for both would be the row written by
- * the puppet with the start; that file is not the men's builder's.
+ * WHAT IT DID NOT HOLD, AND WHAT HOLDS IT NOW. (1) On the laugh's own first tick the slice does not hold the row
+ * yet; (2) once his NEXT row begins, the slice holds that one. Read from the slice alone, (1) was a change of pose
+ * between two body steps (MEASURED Dec 8, 2026, gate g22 on 6fb157b0, tests/scene.vince.body-wholestep.test.ts: his
+ * left hold 0.84 to 0.93 mm on the tick after each of the 8 game's laughs under D2.r04 of the three page nights).
+ * The puppet now writes the row a laugh begins with into the laugh's record (Sal's scene's second's 74d010af,
+ * src/scenes/sal/puppet/system.ts, `askedNow`): the record holds the breath's row from the laugh's first tick and
+ * keeps it, and nothing is written here for such a start (tests/men.breathcorners, three rows). This reading of the
+ * slice stays for a record that does not hold the row (a slice made by hand, a world saved before the field).
  *
  * The same slice is given back where nothing is written (no copy is made on a tick he says no breath).
  */
