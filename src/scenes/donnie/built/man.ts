@@ -13,7 +13,7 @@ import { DONNIE } from "../character";
 import { faceBodyOf, frameOf, poseOf } from "../../sal/puppet/pose";
 import { enteredBeforeOf, enteredOf, drawnCutOfStart, HOME_PERFORMANCE, lateOfStart, performanceAt, playedFor, type Now } from "./played";
 import { SHOULDERS_BAND_MOST_RAD, shouldersBandAt } from "../../men/drawn";
-import { cardOnWay, sinceBodyStep, withShouldersHeld } from "../../men/lookhold";
+import { cardOnWay, riseInsideEase, sinceBodyStep, withShouldersHeld } from "../../men/lookhold";
 import { makePoser } from "../../men/mix";
 import { faceRowWorld, withBodyBreath } from "../../men/facerow";
 import { laidOverOf, makeLaughOver, noteLaid, type LaughOverBody } from "../../men/laughover";
@@ -567,6 +567,12 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
         face = head ? withShouldersHeld(face, yaw, head.numbers, c) : yaw === face.shoulders.yaw ? face : { ...face, shoulders: { yaw } };
         if (!man.stepped) face = withBodyBreath(face, then);
       }
+    }
+    // A SIP BEGUN INSIDE A LOOK'S EASE (the lead's B4922 (3), B4933; src/scenes/men/lookhold.ts, `riseInsideEase`):
+    // through the rise the head and neck's turn of the look stands as the sip's first tick has it, with this step's
+    // share taken off. The sum's twin: src/scenes/men/headsum.ts. The row: tests/men.siprelease.
+    if (!o.face && !o.play && now.as === "PLAYS" && riseInsideEase(world, "Donnie", s, now.step, sips.get(now.name), c)) {
+      face = { ...face, head: faceOf(s.actionSince, offs, pace).head };
     }
     order.push("faceAt");
 

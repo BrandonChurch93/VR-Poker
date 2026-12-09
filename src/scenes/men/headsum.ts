@@ -34,7 +34,7 @@ import { drawnAt, enteredAt, enteredBeforeAt, lateOfStartAt, SHOULDERS_BAND_MOST
 import { faceRowWorld, withBodyBreath } from "./facerow";
 import { lateDrawn, type LateTable, type LateWorld } from "./latestep";
 import { laidOverOf, type OverBefore } from "./laughs";
-import { cardOnWay, sinceBodyStep, withShouldersHeld, yawKeptIn } from "./lookhold";
+import { cardOnWay, riseInsideEase, sinceBodyStep, withShouldersHeld, yawKeptIn } from "./lookhold";
 import { lookEased, lookOffAt, lookOffsAt, lookPaced, SIP_EASE_MINUS, SIP_EASE_PLUS, SIP_RELEASE, type LookOff, type SipRow } from "./sip";
 
 type Q = [number, number, number, number];
@@ -510,6 +510,11 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
       const then = faceOn(laid, tick - gone, offs, held, pace);
       face = withShouldersHeld(face, then.shoulders.yaw, table.numbers, c);
       if (!stepped && spec.breath === "face") face = withBodyBreath(face, then);
+    }
+    // A sip begun inside a look's ease (the lead's B4922 (3), B4933; lookhold.ts, `riseInsideEase`), for a man whose
+    // head and neck rise by a list of their own: as his man.ts draws it.
+    if (SIP_RELEASE[man]?.headRise && now.as === "PLAYS" && riseInsideEase(world, man, s, now.step, sips.get(now.name), c)) {
+      face = { ...face, head: faceOn(laid, s.actionSince, offs, held, pace).head };
     }
     const idle = spec.character.idle;
     const breath =
