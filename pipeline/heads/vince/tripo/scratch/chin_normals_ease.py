@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""chin_normals_ease.py <pair folder> <folder with page_weights.mjs's laugh.film.json and laugh.rough.json> <cam "fx,fy,fz,ax,ay,az,fov"> <film's box "u0,u1,v0,v1"> <rough's box "u0,u1,v0,v1"> [<out folder> [record json]]
+"""chin_normals_ease.py <pair folder> <folder with page_weights.mjs's laugh.film.json and laugh.rough.json> <cam "fx,fy,fz,ax,ay,az,fov"> <film's box "u0,u1,v0,v1,rampTexels"> <rough's box "u0,u1,v0,v1,rampTexels"> [<out folder> [record json]]
                                                                                    (run from pipeline/heads/vince/tripo)
 The chin's ONE next trial (lead's B4793 (3)), print first: the normals' picture (his_normal, the picture inside each
 file) eased in a box under the lower lip on the chin. laugh_cut.8dcf2bd1.x_and_trial.print.txt reads the step under the
@@ -11,8 +11,8 @@ WHAT IT CHANGES: texels of his_normal inside the box, in each tier's own picture
 stored normal, triangle, shape, UV, colour or other picture. THE BOX is given in texels of the tier's own picture (u
 across, v down, both ends counted). THE EASING: a texel goes the share w of its way to the picture's flat texel (the
 picture's own most frequent value); w is 1 in the box's middle and falls to 0 toward each of the box's four sides over
-"rampTexels" texels by a smooth step (3t^2 - 2t^3), so the box has no edge of its own; w is the product of the two
-ways' shares.
+the box's own "rampTexels" (the fifth number of each box) by a smooth step (3t^2 - 2t^3), so the box has no edge of
+its own; w is the product of the two ways' shares.
 FILM's picture is a JPEG (4:4:4, blocks of 8 by 8). It is NOT decoded and encoded anew as a whole (that moves 506,070
 texels all over the picture by up to 17 levels): its stored numbers (the blocks' DCT coefficients) are read and written
 by jpeglib 1.0.2 (pip; not in this repo: on this machine under /dev/shm/vh/pylib), and only the blocks that hold a
@@ -22,9 +22,9 @@ as it read before: checked here. ROUGH's picture is a PNG: the texels are writte
 
 PRINTED before anything is written, each tier: the picture, its flat texel, the box, the texels with w over 0 and at 1,
 their lean from flat before and after; where the box lies on the head (rest, mm under the lower lips' line and across
-from the lips' middle, by the triangles of showing skin that lie over it) and in the laugh's close still (the px whose
-texel has w over 0: their count and box, read over the whole cut x 400-880, y 330-690; and the px of the cut that lie
-on another piece of the picture); which triangles of the file lie over a changed texel, by part; the bytes of the
+from the lips' middle, every texel with w over 0 laid by the triangle its middle lies in, and that triangle's part)
+and in the laugh's close still (the px whose texel has w over 0: their count and box, read over the whole cut
+x 400-880, y 330-690); the bytes of the
 picture and of the file before and after, and film's spare against 10,000,000 B. With <out folder> the pair is written
 there (fit_head.json copied) and read back: every view of each file but the picture's holds the bytes it held.
 With CHIN_EASE_PX=<folder> in the environment the still's px weights (720 by 1280, w of the texel each px of the cut
@@ -33,8 +33,8 @@ import hashlib, io, json, os, shutil, struct, subprocess, sys, numpy as np
 from PIL import Image
 sys.dont_write_bytecode = True; HERE = '/home/user/workspace/VR-Poker/pipeline/heads/vince/tripo'; sys.path.insert(0, HERE)
 import at_still as A, lip_teeth_row as LT
-K = {"rampTexels": {"film": 8, "rough": 3}, "share": 1.0, "cut": [400, 330, 880, 690], "filmBound": 10000000}
-pair, dumps, CAM = sys.argv[1:4]; BOX = {"film": [int(v) for v in sys.argv[4].split(",")], "rough": [int(v) for v in sys.argv[5].split(",")]}; out = sys.argv[6] if len(sys.argv) > 6 else None; recp = sys.argv[7] if len(sys.argv) > 7 else None
+K = {"share": 1.0, "cut": [400, 330, 880, 690], "filmBound": 10000000}
+pair, dumps, CAM = sys.argv[1:4]; BOX = {"film": [int(v) for v in sys.argv[4].split(",")][:4], "rough": [int(v) for v in sys.argv[5].split(",")][:4]}; K["rampTexels"] = {"film": int(sys.argv[4].split(",")[4]), "rough": int(sys.argv[5].split(",")[4])}; out = sys.argv[6] if len(sys.argv) > 6 else None; recp = sys.argv[7] if len(sys.argv) > 7 else None
 commit = subprocess.run(["git", "-C", HERE, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
 dirty = subprocess.run(["git", "-C", HERE, "status", "--porcelain"], capture_output=True, text=True).stdout.strip()
 blob = lambda b: hashlib.sha1(b"blob %d\0" % len(b) + b).hexdigest(); pad = lambda n: (n + 3) // 4 * 4
@@ -104,22 +104,27 @@ for tier in ("film", "rough"):
     tris = tri[(part[tri] == 0).all(1)]; uvt = UV[tris]; ttx = uvt[:, :, 0] * Wd; tty = uvt[:, :, 1] * H; over = (ttx.min(1) <= u1 + 1) & (ttx.max(1) >= u0) & (tty.min(1) <= v1 + 1) & (tty.max(1) >= v0)
     alltx = UV[tri][:, :, 0] * Wd; allty = UV[tri][:, :, 1] * H; overall = (alltx.min(1) <= u1 + 1) & (alltx.max(1) >= u0) & (allty.min(1) <= v1 + 1) & (allty.max(1) >= v0); bypart = {}
     for t in np.nonzero(overall)[0]: k = NAMES.get(int(part[tri[t]].max()), str(int(part[tri[t]].max()))); bypart[k] = bypart.get(k, 0) + 1
-    sbh = pt["sb"][tri[overall]].any(1).sum(); lo = P[pt["loLine"]]; midx = float((P[pt["line"]][:, 0].min() + P[pt["line"]][:, 0].max()) / 2); RP = []
-    for uu in np.linspace(u0 + 0.5, u1 + 0.5, 21):          # the box's own texels, 21 by 9 of them, laid on the head at rest by the triangle each lies in
-        for vv in np.linspace(v0 + 0.5, v1 + 0.5, 9):
-            for t in np.nonzero(over & (ttx.min(1) <= uu) & (ttx.max(1) >= uu) & (tty.min(1) <= vv) & (tty.max(1) >= vv))[0]:
-                a_, b_, c_ = np.stack([ttx[t], tty[t]], 1); den = (b_[1] - c_[1]) * (a_[0] - c_[0]) + (c_[0] - b_[0]) * (a_[1] - c_[1])
-                if abs(den) < 1e-12: continue
-                w0 = ((b_[1] - c_[1]) * (uu - c_[0]) + (c_[0] - b_[0]) * (vv - c_[1])) / den; w1 = ((c_[1] - a_[1]) * (uu - c_[0]) + (a_[0] - c_[0]) * (vv - c_[1])) / den
-                if w0 >= -1e-9 and w1 >= -1e-9 and 1 - w0 - w1 >= -1e-9: RP.append(w0 * P[tris[t][0]] + w1 * P[tris[t][1]] + (1 - w0 - w1) * P[tris[t][2]]); break
-    RP = np.array(RP); under = np.array([lo[np.argmin(abs(lo[:, 0] - q_[0])), 1] - q_[1] for q_ in RP]) * 1000; across = (RP[:, 0] - midx) * 1000
+    sbh = pt["sb"][tri[overall]].any(1).sum(); lo = P[pt["loLine"]]; midx = float((P[pt["line"]][:, 0].min() + P[pt["line"]][:, 0].max()) / 2)
+    # every texel of the box laid on the head at rest by the triangle its middle lies in (any part); -1 where it lies in none
+    TID = np.full((v1 - v0 + 1, u1 - u0 + 1), -1); RP = np.full((v1 - v0 + 1, u1 - u0 + 1, 3), np.nan)
+    for t in np.nonzero(overall)[0]:
+        a_, b_, c_ = np.stack([alltx[t], allty[t]], 1); den = (b_[1] - c_[1]) * (a_[0] - c_[0]) + (c_[0] - b_[0]) * (a_[1] - c_[1])
+        if abs(den) < 1e-12: continue
+        xa = max(int(np.floor(alltx[t].min() - 0.5)), u0); xb = min(int(np.ceil(alltx[t].max() - 0.5)), u1); ya = max(int(np.floor(allty[t].min() - 0.5)), v0); yb = min(int(np.ceil(allty[t].max() - 0.5)), v1)
+        if xa > xb or ya > yb: continue
+        X, Y = np.meshgrid(np.arange(xa, xb + 1) + 0.5, np.arange(ya, yb + 1) + 0.5); w0 = ((b_[1] - c_[1]) * (X - c_[0]) + (c_[0] - b_[0]) * (Y - c_[1])) / den; w1 = ((c_[1] - a_[1]) * (X - c_[0]) + (a_[0] - c_[0]) * (Y - c_[1])) / den; w2 = 1 - w0 - w1
+        sub = (slice(ya - v0, yb - v0 + 1), slice(xa - u0, xb - u0 + 1)); mm = (w0 >= -1e-9) & (w1 >= -1e-9) & (w2 >= -1e-9) & (TID[sub] < 0)
+        if mm.any(): TID[sub][mm] = t; RP[sub][mm] = (w0[..., None] * P[tri[t][0]] + w1[..., None] * P[tri[t][1]] + w2[..., None] * P[tri[t][2]])[mm]
+    inb = m[v0:v1 + 1, u0:u1 + 1]; got = inb & (TID >= 0); RPs = RP[got]; under = np.array([lo[np.argmin(abs(lo[:, 0] - q_[0])), 1] - q_[1] for q_ in RPs]) * 1000; across = (RPs[:, 0] - midx) * 1000
+    tparts = {}
+    for k_ in np.unique(part[tri[TID[got]]].max(1)): tparts[NAMES.get(int(k_), str(int(k_)))] = int((part[tri[TID[got]]].max(1) == k_).sum())
+    gotsb = int(pt["sb"][tri[TID[got]]].any(1).sum())
     print("== %s ==" % tier)
     print("the file %s: %d B, git blob %s; the picture %s, %s, %d by %d, view %d, %d B; materials that read it: %s; its most frequent texel, taken as flat: %s (%d of %d texels)" % (f, len(raw), blob(raw), im["name"], im["mimeType"], Wd, H, vi, len(pic), users, FLAT.astype(int).tolist(), int(cnt.max()), H * Wd))
     print("the box: u %d to %d, v %d to %d (%d by %d texels); texels with w over 0: %d; with w at %.2f: %d (u %d to %d, v %d to %d)" % (u0, u1, v0, v1, u1 - u0 + 1, v1 - v0 + 1, int(m.sum()), K["share"], int(core.sum()), u0 + R, u1 - R, v0 + R, v1 - R))
     print("   lean from flat, degrees: the box before median %.1f, greatest %.1f; after median %.1f, greatest %.1f; the middle (w at its most) before median %.1f, greatest %.1f; after median %.1f, greatest %.1f" % (np.median(l0[m]), l0[m].max(), np.median(l1[m]), l1[m].max(), np.median(l0[core]), l0[core].max(), np.median(l1[core]), l1[core].max()))
     print("   texels that read otherwise than before: %d of %d (all inside %s); %s" % (int(chg.sum()), H * Wd, "the box" if not chg[~m].any() else "the box's blocks", how))
-    print("   on the head at rest: %d of 189 texels of the box (21 across by 9 down, its sides among them) lie in a triangle of the skin; they stand %.1f to %.1f mm under the lower lips' line and %.1f to %.1f mm across from the lips' middle (the + side is the head's +x)" % (len(RP), under.min(), under.max(), across.min(), across.max()))
-    print("   triangles of the whole file whose box in the picture lies over the box: %d, by part %s; of them holding a point of the skin behind the lips: %d" % (int(overall.sum()), bypart, int(sbh)))
+    print("   on the head at rest: %d of the %d texels with w over 0 lie in a triangle of the file (by part: %s; in a triangle that holds a point of the skin behind the lips: %d), the other %d in none (the picture's margin); those in one stand %.1f to %.1f mm under the lower lips' line (middle half %.1f to %.1f) and %.1f to %.1f mm across from the lips' middle (the + side is the head's +x)" % (int(got.sum()), int(m.sum()), tparts, gotsb, int(m.sum() - got.sum()), under.min(), under.max(), np.percentile(under, 25), np.percentile(under, 75), across.min(), across.max()))
     print("   in the laugh's close still (1280 by 720; the cut x %d-%d y %d-%d, %d px of skin read): px whose texel has w over 0: %d, their box x %d to %d, y %d to %d; px whose texel has w at its most: %d; texels with w over 0 that some px of the cut reads: %d of %d" % (cx0, cx1, cy0, cy1, int(ok.sum()), int(hit.sum()), cx0 + hx.min(), cx0 + hx.max(), cy0 + hy.min(), cy0 + hy.max(), int(hitc.sum()), int((seen & m).sum()), int(m.sum())))
     for X in (500, 540, 588, 620, 650):
         ys = np.nonzero(hit[:, X - cx0])[0]; print("      column x %d: px with w over 0 from y %s" % (X, ("%d to %d" % (cy0 + ys.min(), cy0 + ys.max())) if len(ys) else "none"))
