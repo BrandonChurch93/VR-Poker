@@ -1,0 +1,70 @@
+
+ RUN  v4.1.12 /tmp/gen/h19f
+
+stdout | tests/men.wrists60.test.ts > Vince's and Donnie's wrists go no further than 60 mm in one tick of a whole night (B2092 (2)) > the night of seed 2 read with the list, rough files: no tick over the bar
+MEASURED seed 2, list read (THE LIST READ (772 items, from public/audio/manifest.json on): last tick 71492; the longest step of Vince L 71.9 mm (seed 2 tick 25820, fold: vince.action.fold.1 step 0 -> vince.action.fold.1 step 1); Vince R 57.8 mm (seed 2 tick 34068, ante: vince.action.push-a-bet.2 step 20 -> vince.action.push-a-bet.2 step 21); Donnie L 58.5 mm (seed 2 tick 38360, fold: donnie.action.fold.3 step 11 -> donnie.action.fold.3 step 12); Donnie R 55.6 mm (seed 2 tick 60856, ask for cards: donnie.action.ask-for-cards.3 step 7 -> donnie.action.ask-for-cards.3 step 8)
+OVER Vince L 71.9 mm, seed 2 tick 25820, fold: vince.action.fold.1 step 0 -> vince.action.fold.1 step 1
+
+stdout | tests/men.wrists60.test.ts > Vince's and Donnie's wrists go no further than 60 mm in one tick of a whole night (B2092 (2)) > the night of seed 1987 read with the list, rough files: no tick over the bar
+MEASURED seed 1987, list read (THE LIST READ (772 items, from public/audio/manifest.json on): last tick 122309; the longest step of Vince L 71.9 mm (seed 1987 tick 69992, fold: vince.action.fold.1 step 0 -> vince.action.fold.1 step 1); Vince R 57.8 mm (seed 1987 tick 46996, call: vince.action.call.2 step 20 -> vince.action.call.2 step 21); Donnie L 58.4 mm (seed 1987 tick 22692, fold: donnie.action.fold.3 step 10 -> donnie.action.fold.3 step 11); Donnie R 55.6 mm (seed 1987 tick 10988, ask for cards: donnie.action.ask-for-cards.3 step 7 -> donnie.action.ask-for-cards.3 step 8)
+OVER Vince L 71.4 mm, seed 1987 tick 10520, fold: vince.action.fold.1 step 0 -> vince.action.fold.1 step 1
+OVER Vince L 71.3 mm, seed 1987 tick 32296, fold: vince.action.fold.1 step 0 -> vince.action.fold.1 step 1
+OVER Vince L 71.9 mm, seed 1987 tick 69992, fold: vince.action.fold.1 step 0 -> vince.action.fold.1 step 1
+OVER Vince L 71.8 mm, seed 1987 tick 106512, fold: vince.action.fold.1 step 0 -> vince.action.fold.1 step 1
+OVER Vince L 71.3 mm, seed 1987 tick 121004, fold: vince.action.fold.1 step 0 -> vince.action.fold.1 step 1
+
+stdout | tests/men.wrists60.test.ts > Vince's and Donnie's wrists go no further than 60 mm in one tick of a whole night (B2092 (2)) > the night of seed 3 read with the list, rough files: no tick over the bar
+MEASURED seed 3, list read (THE LIST READ (772 items, from public/audio/manifest.json on): last tick 101814; the longest step of Vince L 59.1 mm (seed 3 tick 100708, show his cards: vince.action.show-his-cards.1 step 1 -> vince.action.show-his-cards.1 step 2); Vince R 57.8 mm (seed 3 tick 12412, ante: vince.action.push-a-bet.1 step 16 -> vince.action.push-a-bet.1 step 17); Donnie L 59.2 mm (seed 3 tick 16184, show his cards: donnie.action.show-his-cards.2 step 10 -> donnie.action.show-his-cards.2 step 11); Donnie R 58.8 mm (seed 3 tick 85944, raise, a cut: donnie.action.raise.1 step 3 -> donnie.action.raise.1 step 4)
+
+ ❯  unit  tests/men.wrists60.test.ts (6 tests | 2 failed) 412249ms
+     ✓ the band: a quarter of a degree a step through a going-over's most steps, a degree and a half a step after 4ms
+     ✓ no pace is read from the step on which the band is twice the most the faces' reader turns the shoulders 0ms
+     ✓ the head takes what the shoulders leave: the look's whole turn is the reader's 0ms
+     × the night of seed 2 read with the list, rough files: no tick over the bar 100173ms
+     × the night of seed 1987 read with the list, rough files: no tick over the bar 171653ms
+     ✓ the night of seed 3 read with the list, rough files: no tick over the bar  140416ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/men.wrists60.test.ts > Vince's and Donnie's wrists go no further than 60 mm in one tick of a whole night (B2092 (2)) > the night of seed 2 read with the list, rough files: no tick over the bar
+AssertionError: ticks with a wrist over 60 mm: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "Vince L 71.9 mm, seed 2 tick 25820, fold: vince.action.fold.1 step 0 -> vince.action.fold.1 step 1",
++ ]
+
+ ❯ tests/men.wrists60.test.ts:149:58
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL   unit  tests/men.wrists60.test.ts > Vince's and Donnie's wrists go no further than 60 mm in one tick of a whole night (B2092 (2)) > the night of seed 1987 read with the list, rough files: no tick over the bar
+AssertionError: ticks with a wrist over 60 mm: expected [ …(5) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "Vince L 71.4 mm, seed 1987 tick 10520, fold: vince.action.fold.1 step 0 -> vince.action.fold.1 step 1",
++   "Vince L 71.3 mm, seed 1987 tick 32296, fold: vince.action.fold.1 step 0 -> vince.action.fold.1 step 1",
++   "Vince L 71.9 mm, seed 1987 tick 69992, fold: vince.action.fold.1 step 0 -> vince.action.fold.1 step 1",
++   "Vince L 71.8 mm, seed 1987 tick 106512, fold: vince.action.fold.1 step 0 -> vince.action.fold.1 step 1",
++   "Vince L 71.3 mm, seed 1987 tick 121004, fold: vince.action.fold.1 step 0 -> vince.action.fold.1 step 1",
++ ]
+
+ ❯ tests/men.wrists60.test.ts:149:58
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 4 passed (6)
+   Start at  16:47:19
+   Duration  415.65s (transform 2.47s, setup 0ms, import 3.16s, tests 412.25s, environment 0ms)
+

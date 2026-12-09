@@ -1,0 +1,8 @@
+dump before exit 1 71 s
+tsc exit 0 5 s
+dump after exit 1 70 s
+men.foldcard exit 0 32 s
+men.wrists60 exit 1 417 s  Tests 2 failed | 4 passed (6)
+scene.vince.body-wholestep exit 0 269 s  Tests 6 passed | 3 expected fail (9)
+scene.donnie.body-wholestep exit 0 308 s  Tests 6 passed | 3 expected fail (9)
+men.rowswhole exit 0 171 s  Tests 3 passed (3)
