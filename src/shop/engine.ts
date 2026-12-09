@@ -275,7 +275,8 @@ export class ShopEngine {
    * THE TABLE'S WAIT (a TRIAL, the lead's ruling B4665 (2)): when the cap itself has room, an order WITH a list of
    * places (`servePlacesOf`) for which the table's own choice, with the named orders gone, is still the floor has
    * no clear place of its list on the felt as the world lies: it waits where it is, under the table, as an order
-   * the cap holds does, and the guard's clock counts it (src/shop/cap.ts). An order with no list (the boombox)
+   * the cap holds does, and the guard's clock counts it (src/shop/cap.ts): but only while something of the
+   * shop's is under way that ends with a place free (below, B5075 (2)). An order with no list (the boombox)
    * comes by the floor as before. Not asked (`tablesWait` false) by the take-off: Sal takes no bought thing off
    * the felt by hand to make another's place. Not asked for an order paid for and past the guard's limit
    * (`headHoldsNothing`): its money is taken, so it comes, by the floor.
@@ -294,7 +295,7 @@ export class ShopEngine {
       const key = `${itemId}|${gone.join(",")}|${count}|${sum}`;
       const known = this.capAsked.get(key);
       if (known !== undefined) return known;
-      const left = gone.length === 0 ? list : list.filter((t) => !t || !t.data || !gone.includes(t.data.bought as string));
+      const left = gone.length === 0 ? list : list.filter((t) => !t || !(gone.includes(t.id) || (!!t.data && (gone.includes(t.data.bought as string) || gone.includes(t.data.made as string)))));
       const byFloor = orderChoice(left, itemId)?.landing.on === "floor";
       // The take-off asks on the room's list and on the list less one, two, three... things in the same tick
       // (B1029, 3): each answer is kept, so a tick with nothing moved searches the floor for none of them.
@@ -304,7 +305,15 @@ export class ShopEngine {
     };
     const call = capCallWhy(standingOrders(list, this.roomHead, !headHoldsNothing), BOUGHT[itemId]?.count ?? 1, comesByFloor);
     if (call.waits || !tablesWait || headHoldsNothing) return call;
-    if (servePlacesOf(itemId).length > 0 && comesByFloor(call.go)) return { go: [], waits: true };
+    // AN ORDER THAT WAITS STILL COMES (a TRIAL, the lead's ruling B5075 (2)): it waits only on a tick when the shop
+    // itself has under way something that ends with a listed place free: a thing named for Sal's hand (the
+    // take-off) or a thing named to go on this tick (`gone`: the table takes it off on the tick after), and the
+    // table's choice with those gone is no longer the floor. On any other tick it comes by the floor as it did
+    // before the wait, so the guard takes no order for the table's wait.
+    if (servePlacesOf(itemId).length > 0 && comesByFloor(call.go)) {
+      const leaving = this.takeOff.field ? [this.takeOff.field.thing, ...this.gone] : this.gone;
+      if (leaving.length > 0 && !comesByFloor([...call.go, ...leaving])) return { go: [], waits: true };
+    }
     return call;
   }
   /** The cap as the take-off asks it: without the table's wait (above). */
