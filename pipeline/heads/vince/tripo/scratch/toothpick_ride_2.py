@@ -124,6 +124,8 @@ const __hit = (o: readonly number[], d: readonly number[], P: Float32Array, a: n
   const t = (e2x * qx + e2y * qy + e2z * qz) / det;
   return t > 1e-6 ? t : Infinity;
 };
+// the faces' own pose, taken as the rows take it (the rows' own constant stands inside their describe)
+const __POSE: OwnPose | null = (facesNames as unknown as { OWN_POSE?: Record<string, OwnPose> }).OWN_POSE?.Vince ?? null;
 const __STANDIN = (tier: string): number[] => {
   const seat = __SEATS[tier];
   const eye = FACES_SEAT_EYE?.("Vince", "laugh") ?? null;
@@ -133,7 +135,7 @@ const __STANDIN = (tier: string): number[] => {
   const EYES: ((o: readonly number[]) => readonly number[])[] = [toTheSeat, () => [0, 0, 1]];
   const counts: number[] = [];
   for (const face of [FACES_OWN_LAUGH, LAUGH_AT_JAW_050]) {
-    const stick = stickOf(seat.glb, face, FACES_OWN_POSE);
+    const stick = stickOf(seat.glb, face, __POSE);
     const P = posed(seat.prim, face);
     let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
     for (const p of [stick.inner, stick.outer]) {
