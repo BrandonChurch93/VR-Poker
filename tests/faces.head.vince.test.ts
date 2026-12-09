@@ -1120,9 +1120,32 @@ for (const tier of ["film", "rough"] as const) {
       const noTwin: number[] = [];
       for (let i = pins[tier].points; i < n; i++) if (!(at.get(key(i)) ?? []).some((j) => movesAs(i, j))) noTwin.push(i);
       if (n > pins[tier].points) console.log(`faces: Vince's ${tier} head holds ${n - pins[tier].points} points past the pair before's ${pins[tier].points}; of them not a copy of a pinned point in place and in every shape's move: ${noTwin.length}`);
+      // The points file is this pair's own (lead's B5221 (3)). shape_pins.points.json holds the rest places that a fitted
+      // mouth's file is laid against, above. On Dec 9 it was placed beside a film whose lips had been moved at rest and was
+      // not written again: a mouth fitted over that film then had 27 skin points where no pinned point stood, and no row of
+      // the head without a mouth said so, because this part never opened the points file. Asked here, of the head without a
+      // mouth: the points file's points are the pin's, and every pinned point of this file stands within the points file's
+      // own withinM of its rest place there. Red here means the pin files were not written again after a rest place moved:
+      // run shape_pins.py and shape_pins_points.py over the pair. The bar is the points file's own number.
+      const pp = JSON.parse(readFileSync("pipeline/heads/vince/tripo/shape_pins.points.json", "utf8")) as { pairOf: string; withinM: number } & Record<"film" | "rough", { points: number; rest: string }>;
+      const restBytes = Buffer.from(pp[tier].rest, "base64");
+      const rest = new Float32Array(restBytes.buffer.slice(restBytes.byteOffset, restBytes.byteOffset + restBytes.byteLength));
+      const notThere: number[] = [];
+      let farthest = 0;
+      for (let j = 0; j < Math.min(pp[tier].points, n); j++) {
+        const d = Math.hypot(prim.positions[3 * j]! - rest[3 * j]!, prim.positions[3 * j + 1]! - rest[3 * j + 1]!, prim.positions[3 * j + 2]! - rest[3 * j + 2]!);
+        if (d > farthest) farthest = d;
+        if (!(d <= pp.withinM)) notThere.push(j);
+      }
+      console.log(
+        `faces: Vince's ${tier} head against the rest places of shape_pins.points.json (written from the pair of ${pp.pairOf.slice(0, 8)}): ${pp[tier].points} pinned points; ` +
+          `standing over ${(pp.withinM * 1000).toFixed(2)} mm from their place there: ${notThere.length}${notThere.length ? ` (${notThere.slice(0, 40).join(", ")})` : ""}; the farthest ${(farthest * 1000).toFixed(4)} mm`,
+      );
       expect(noTwin, "added points that are not a copy of a pinned point in place and in every shape's move").toEqual([]);
       expect(gone, "shapes of the pair before that this file does not carry").toEqual([]);
       expect(moved, `shapes the mend does not name that move a point otherwise than on the pair of ${pins.pairBefore.slice(0, 8)}`).toEqual([]);
+      expect(pp[tier].points, "the points of shape_pins.points.json are the pin's").toBe(pins[tier].points);
+      expect(notThere, `pinned points of this file that do not stand within ${(pp.withinM * 1000).toFixed(2)} mm of their rest place in shape_pins.points.json (the pin files are written again whenever a rest place moves)`).toEqual([]);
     });
 
     // The lower lip's lower edge at the laugh (lead's B4166 (4), B4193 (2)). Two readers on sheet m297 and the builder on the

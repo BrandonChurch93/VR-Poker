@@ -1,0 +1,48 @@
+toothpick_ride_2.2e1d1812.pair_n.line596.print.txt: THE PRINT the lead asked in B5185 (5): "line 596 read over the same lattice where 585 is
+not green, so that it is known whether 596 can be met at all by these two entries". ONE print, no build, no draw, no bar.
+Written 10:26:50 AM MT Dec 9, 2026 by /root/vince_head_second. Tool: scratch/toothpick_ride_2.py, part p596 added in 6747709e
+(before the read), print596 widened in 2e1d1812 (after the read, no number of the read moved).
+MEASURED: every number below was read by that tool with the rows' own code (tests/faces.head.vince.test.ts, blob f4548f5a)
+on the game tree c697548f (src/faces as that tree holds it), from pair n's two head files (film blob 72111dd2, rough blob
+b8de1b3f): the files the lattice was read on at 9:55 to 9:58 AM. The read: 10:23:51 to 10:25:06 AM MT, alone, 2,945
+candidates in 4 shards, exit codes 0, 2,945 read; the tree's status as before. Line 596 on the other 214 stands from the
+search (print toothpick_ride_2.21d2984c.pair_n.search.print.txt).
+NOT READ, UNKNOWN: line 596 over this lattice on the film file placed since (blob ce2108cb, the trial "rest lips close":
+jawOpen's move differs at 29 rows of the lips); line 596 at any translation the lattice does not hold.
+THE ANSWER, by the counts: over this lattice line 596 is green on BOTH tiers at 0 of 3,159 candidates. On film it is green
+at 0 of 3,159; on rough at 40, and at none of those 40 is line 585 green on either tier (they stand 2.76 to 3.00 mm in
+the skin). Every red count, on both tiers, is of the UPPER teeth; the lower teeth are crossed at a showing place by none.
+So by these two entries, at the translations the closed faces leave, 596 is NOT MET anywhere that was read.
+THE TOOL'S OWN LINES:
+toothpick_ride_2: LINE 596 OVER THE WHOLE LATTICE (lead's B5185 (5)). No build, no draw. The rows' own code on pair n.
+candidates of both passes: 3159 (coarse 2214, finer 945); 585 green on both tiers: 214 (596 read in the search); 585 not green on both: 2945 (596 read now: 2945)
+596 not read at all: 0
+ALL: 3159 candidates; 596 green on film 0, on rough 40, on both 0
+where 585 is green on both tiers: 214 candidates; 596 green on film 0, on rough 0, on both 0
+where 585 is NOT green on both tiers: 2945 candidates; 596 green on film 0, on rough 40, on both 0
+596 GREEN ON BOTH TIERS: 0
+    none. The least teeth crossed at a showing place, summed over the eleven tenths, by tier:
+        film: 1 crossings on 6 candidates, 2 crossings on 459 candidates, 3 crossings on 194 candidates, 4 crossings on 542 candidates, 5 crossings on 783 candidates, 6 crossings on 169 candidates
+        rough: 0 crossings on 40 candidates, 2 crossings on 1293 candidates, 3 crossings on 663 candidates, 4 crossings on 707 candidates, 5 crossings on 146 candidates, 6 crossings on 75 candidates
+    the eight with the fewest on the two tiers together:
+        translation (-6.00, +6.00, -4.00) mm, rideM.jawOpen (+0.00, -19.00, -20.00) mm: film 1, rough 0; 585 clear film -2.97 rough -2.95 mm; 585 green on both no
+        translation (-6.00, +6.00, -4.00) mm, rideM.jawOpen (-6.00, -19.00, -20.00) mm: film 1, rough 0; 585 clear film -2.86 rough -2.82 mm; 585 green on both no
+        translation (-6.00, +6.00, -4.00) mm, rideM.jawOpen (+0.00, -20.00, -20.00) mm: film 1, rough 0; 585 clear film -2.80 rough -2.84 mm; 585 green on both no
+        translation (-4.00, +6.00, -4.00) mm, rideM.jawOpen (-6.00, -20.00, -20.00) mm: film 1, rough 0; 585 clear film -3.00 rough -2.91 mm; 585 green on both no
+        translation (-6.00, +6.00, -4.00) mm, rideM.jawOpen (-6.00, -20.00, -20.00) mm: film 1, rough 0; 585 clear film -2.91 rough -2.90 mm; 585 green on both no
+        translation (-6.00, +6.00, -4.00) mm, rideM.jawOpen (+6.00, -20.00, -20.00) mm: film 1, rough 0; 585 clear film -2.85 rough -2.96 mm; 585 green on both no
+        translation (-4.00, +6.00, -4.00) mm, rideM.jawOpen (+0.00, -18.00, -20.00) mm: film 2, rough 0; 585 clear film -3.00 rough -2.76 mm; 585 green on both no
+        translation (-4.00, +6.00, -4.00) mm, rideM.jawOpen (-6.00, -17.00, -20.00) mm: film 2, rough 0; 585 clear film -2.82 rough -2.77 mm; 585 green on both no
+596 green on one tier alone: 40 (film alone 0, rough alone 40)
+    green on rough alone, 40: translation x -6 to -4; translation y +6 to +6; translation z -4 to -4; rideM.jawOpen x -6 to +6; rideM.jawOpen y -20 to -14; rideM.jawOpen z -20 to -10 mm
+        on them film counts: 1 on 6, 2 on 9, 3 on 25
+        on them line 585 clears: film -3.00 to -2.77 mm, rough -3.00 to -2.76 mm
+WHICH TEETH AND WHICH TENTHS (the row's own counts where it is red; a candidate is counted once at each tenth it is crossed):
+    film: candidates crossing upper teeth 3159, lower teeth 0; by tenth of the rise: 0.2: 46, 0.3: 2397, 0.4: 2600, 0.5: 1971, 0.6: 793, 0.7: 463, 0.8: 369, 0.9: 766, 1.0: 529
+    rough: candidates crossing upper teeth 3119, lower teeth 0; by tenth of the rise: 0.3: 1492, 0.4: 2311, 0.5: 1028, 0.6: 427, 0.7: 207, 0.8: 123, 0.9: 85, 1.0: 76
+THE LATTICE AS IT WAS READ (steps from pair n's own entries, mm; no candidate lies outside it):
+    coarse, 2214: translation x -6, -4; translation y +6; translation z -4; rideM.jawOpen x -6, +0, +6; rideM.jawOpen y -20 to +20 (41 values); rideM.jawOpen z -20 to +20 (9 values)
+    finer, 945: translation x -5, -4, -3; translation y +6; translation z -4; rideM.jawOpen x -9 to -3 (5 values); rideM.jawOpen y +11 to +13 (9 values); rideM.jawOpen z -18 to -12 (7 values)
+    The translation's values are the ones the closed pass left (lines 719 and 540 at rest); at any other translation line 596 is NOT READ.
+    for the side: pair_n (translation (+0.00, +0.00, +0.00) mm, rideM.jawOpen (+0.00, +0.00, +0.00) mm), line 596: film 0.2: 2 upper 0 lower, 0.3: 2 upper 0 lower; rough 0.2: 2 upper 0 lower
+    for the side: first_trial (translation (-3.80, +5.80, -4.00) mm, rideM.jawOpen (+0.00, -5.50, +0.00) mm), line 596: film 0.3: 2 upper 0 lower, 0.4: 2 upper 0 lower; rough 0.3: 2 upper 0 lower, 0.4: 2 upper 0 lower

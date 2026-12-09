@@ -1,0 +1,182 @@
+toothpick stretch ride: THE FORECAST ON THE PLACED FILES, no build, no draw (lead's B5197 (7), B5214 (d) and (e)).
+Written 10:57:22 AM MT, Dec 9, 2026, by /root/vince_head_second. Every number below is MEASURED (read by the tool named here).
+Bars: pipeline/heads/vince/tripo/scratch/toothpick_stretch.bars.txt, commits d12cfb53 (F1 to F7, T0 to T7) and 4468035d
+(F7 narrowed and F8, before F2 ended and before F4 was read).
+Tool: pipeline/heads/vince/tripo/scratch/toothpick_ride_2.py. F1 and F2 were read by it as commit b8f62813 holds it; F3, F4
+and this print by it as commit 4693614b holds it (27ec8daf: F7 narrowed and F8; 4693614b: a candidate's V taken back from
+its part's spec, after st_vfine stopped on a missing key before any candidate was read; no bar and no number moved).
+Game tree: 704ab2341ee44dfd75e8a30778b166ffc770c9e5 (7a0b7d32 merged with the joiner's c697548f), test file
+tests/faces.head.vince.test.ts as that tree holds it; the rows are that file's own rows, not handed to vitest as tests.
+Placed pair read: film blob ce2108cbbc380eef25c1ad16bf692e433231bf95, rough blob b8de1b3f95d5de4ba7b3567688b892013957f8fc.
+Read times (MT, by the files' own times): F1 10:41:12 to 10:41:38 AM; F2 10:41:49 to 10:54:04 AM; F3 10:54:57 to
+10:55:12 AM; F4 10:55:24 to 10:56:08 AM. Each part ran alone, four shards, exit codes 0.
+Line 585's bar, as the test file writes it: the stick within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it
+(the measure between -0.30 and +0.50 mm).
+F8 on ALL 180 pairs read (by a short read of the same rows, beside the tool's own line "F8 green on 0"): line 585's measure
+on the hold whole with the pulse at 0.25: film 11.71 to 15.23 mm, rough 11.71 to 15.16 mm; at 0.5: film 12.78 to 15.86 mm,
+rough 12.42 to 15.59 mm; at 0.75: film 13.14 to 16.46 mm, rough 12.81 to 15.96 mm; green on 0 of 180 at each, on each
+tier. Line 596's measure on those faces: green on 180 of 180 at each, on each tier.
+NOT READ: F8 on pairs of the other V (F2 and F3 found 2,169 V with 596 green on both tiers at one of the two T; F4 by its
+bar read the first 60 of them by F5's order, three J a V). UNKNOWN whether one of those would read green in F8.
+---- the tool's print, as it wrote it ----
+toothpick stretch ride: THE FORECAST'S PRINT (toothpick_ride_2.py print_stretch; bars scratch/toothpick_stretch.bars.txt F1 to F7).
+Steps in millimetres, added to the placed files' standing values. T the translation, J rideM.jawOpen, S added alike to rideM.mouthStretchLeft and Right, V = 0.36 J + 0.90 S.
+    standing, film: translation [0.021401016012502234, -0.10439876786913464, 0.05279145904867693], rideM.jawOpen [0.000651, -0.044567, -0.022878], mouthStretchLeft [0.005305, -0.0006, -0.0026], mouthStretchRight [0.00108, -5.7e-05, -0.000553] (metres)
+    standing, rough: translation [0.02101684784775369, -0.10494503160112065, 0.054215607461056414], rideM.jawOpen [0.000836, -0.046219, -0.024974], mouthStretchLeft [0.004653, -0.00089, -0.002714], mouthStretchRight [0.001036, -8.9e-05, -0.00059] (metres)
+F1  THE 214 ON THE PLACED FILES: 214 read (S 0).
+    film: 585 green on 214; 719 green on 214; 540's rest, scowl and sideEye cells true on 214; 540's laugh cell true on 214
+    film: line 585's number against pair n's on the same step: the same on 214 of 214, the greatest difference 0.00 mm
+    rough: 585 green on 214; 719 green on 214; 540's rest, scowl and sideEye cells true on 214; 540's laugh cell true on 213
+    rough: line 585's number against pair n's on the same step: the same on 214 of 214, the greatest difference 0.00 mm
+    J that HOLD (585 green, 719 green, 540's three closed cells true, both tiers): 214 of 214; by T: (-6, 6, -4): 17, (-5, 6, -4): 60, (-4, 6, -4): 78, (-3, 6, -4): 59; at one of the two T: 95
+F2  THE LATTICE OF V: 15708 read.
+    T (-6, 6, -4) (one of the two): 3927 V; 596 green on film 1277, on rough 1424, on both 1044
+        on those 1044: V x from -18 to +18
+        on those 1044: V y from -24 to +24
+        on those 1044: V z from -24 to +24
+        film: 665 green on 527; 665's places open at the top (tenth 1.0) 0 of 13 on 779; 540's laugh cell true on 544; 540 green on 544
+        rough: 665 green on 496; 665's places open at the top (tenth 1.0) 0 of 13 on 799; 540's laugh cell true on 542; 540 green on 542
+        665 green on both tiers and 540's laugh cell true on both: 324
+        the five first by the order (fewest red among 665 and 540, least sum of 665's open places, shortest V):
+          V (+0, +16.5, +3):
+            film: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.288 (F2 0.305), its slope 29.8 degrees (F2 30.2)
+            rough: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.293 (F2 0.305), its slope 29.9 degrees (F2 30.2)
+          V (+6, +15, +6):
+            film: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.333 (F2 0.305), its slope 29.8 degrees (F2 30.2)
+            rough: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.338 (F2 0.305), its slope 29.9 degrees (F2 30.2)
+          V (+6, +13.5, +9):
+            film: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.350 (F2 0.305), its slope 29.8 degrees (F2 30.2)
+            rough: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.356 (F2 0.305), its slope 29.9 degrees (F2 30.2)
+          V (+0, +15, +9):
+            film: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.313 (F2 0.305), its slope 29.9 degrees (F2 30.2)
+            rough: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.322 (F2 0.305), its slope 30.0 degrees (F2 30.2)
+          V (+0, +16.5, +6):
+            film: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.299 (F2 0.305), its slope 29.8 degrees (F2 30.2)
+            rough: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.307 (F2 0.305), its slope 29.9 degrees (F2 30.2)
+    T (-5, 6, -4) (not one of the two; not made): 3927 V; 596 green on film 1283, on rough 1449, on both 1044
+        on those 1044: V x from -18 to +18
+        on those 1044: V y from -24 to +24
+        on those 1044: V z from -24 to +24
+        film: 665 green on 534; 665's places open at the top (tenth 1.0) 0 of 13 on 768; 540's laugh cell true on 538; 540 green on 538
+        rough: 665 green on 505; 665's places open at the top (tenth 1.0) 0 of 13 on 789; 540's laugh cell true on 530; 540 green on 530
+        665 green on both tiers and 540's laugh cell true on both: 333
+        the five first by the order (fewest red among 665 and 540, least sum of 665's open places, shortest V):
+          V (+0, +15, +6):
+            film: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.309 (F2 0.305), its slope 29.9 degrees (F2 30.2)
+            rough: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.314 (F2 0.305), its slope 29.9 degrees (F2 30.2)
+          V (+0, +13.5, +9):
+            film: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.323 (F2 0.305), its slope 29.9 degrees (F2 30.2)
+            rough: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.332 (F2 0.305), its slope 30.0 degrees (F2 30.2)
+          V (+0, +16.5, +3):
+            film: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.292 (F2 0.305), its slope 29.8 degrees (F2 30.2)
+            rough: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.300 (F2 0.305), its slope 29.9 degrees (F2 30.2)
+          V (+6, +15, +6):
+            film: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.339 (F2 0.305), its slope 29.8 degrees (F2 30.2)
+            rough: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.345 (F2 0.305), its slope 29.8 degrees (F2 30.2)
+          V (+6, +13.5, +9):
+            film: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.354 (F2 0.305), its slope 29.8 degrees (F2 30.2)
+            rough: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.359 (F2 0.305), its slope 29.9 degrees (F2 30.2)
+    T (-4, 6, -4) (one of the two): 3927 V; 596 green on film 1304, on rough 1490, on both 1051
+        on those 1051: V x from -18 to +18
+        on those 1051: V y from -24 to +24
+        on those 1051: V z from -24 to +24
+        film: 665 green on 530; 665's places open at the top (tenth 1.0) 0 of 13 on 756; 540's laugh cell true on 517; 540 green on 517
+        rough: 665 green on 504; 665's places open at the top (tenth 1.0) 0 of 13 on 773; 540's laugh cell true on 514; 540 green on 514
+        665 green on both tiers and 540's laugh cell true on both: 331
+        the five first by the order (fewest red among 665 and 540, least sum of 665's open places, shortest V):
+          V (+0, +15, +6):
+            film: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.312 (F2 0.305), its slope 29.8 degrees (F2 30.2)
+            rough: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.321 (F2 0.305), its slope 29.9 degrees (F2 30.2)
+          V (+0, +13.5, +9):
+            film: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.327 (F2 0.305), its slope 29.9 degrees (F2 30.2)
+            rough: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.335 (F2 0.305), its slope 30.0 degrees (F2 30.2)
+          V (+6, +15, +3):
+            film: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.332 (F2 0.305), its slope 29.7 degrees (F2 30.2)
+            rough: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.334 (F2 0.305), its slope 29.8 degrees (F2 30.2)
+          V (+0, +16.5, +3):
+            film: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.298 (F2 0.305), its slope 29.8 degrees (F2 30.2)
+            rough: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.304 (F2 0.305), its slope 29.9 degrees (F2 30.2)
+          V (+6, +15, +6):
+            film: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.343 (F2 0.305), its slope 29.7 degrees (F2 30.2)
+            rough: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.348 (F2 0.305), its slope 29.8 degrees (F2 30.2)
+    T (-3, 6, -4) (not one of the two; not made): 3927 V; 596 green on film 1328, on rough 1538, on both 1068
+        on those 1068: V x from -18 to +18
+        on those 1068: V y from -24 to +24
+        on those 1068: V z from -24 to +24
+        film: 665 green on 535; 665's places open at the top (tenth 1.0) 0 of 13 on 743; 540's laugh cell true on 525; 540 green on 525
+        rough: 665 green on 510; 665's places open at the top (tenth 1.0) 0 of 13 on 752; 540's laugh cell true on 512; 540 green on 512
+        665 green on both tiers and 540's laugh cell true on both: 330
+        the five first by the order (fewest red among 665 and 540, least sum of 665's open places, shortest V):
+          V (+0, +15, +6):
+            film: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.319 (F2 0.305), its slope 29.8 degrees (F2 30.2)
+            rough: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.325 (F2 0.305), its slope 29.9 degrees (F2 30.2)
+          V (+0, +13.5, +9):
+            film: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.333 (F2 0.305), its slope 29.9 degrees (F2 30.2)
+            rough: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.342 (F2 0.305), its slope 30.0 degrees (F2 30.2)
+          V (+6, +15, +3):
+            film: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.339 (F2 0.305), its slope 29.7 degrees (F2 30.2)
+            rough: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.341 (F2 0.305), its slope 29.8 degrees (F2 30.2)
+          V (+0, +16.5, +3):
+            film: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.302 (F2 0.305), its slope 29.8 degrees (F2 30.2)
+            rough: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.307 (F2 0.305), its slope 29.9 degrees (F2 30.2)
+          V (+6, +15, +6):
+            film: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.350 (F2 0.305), its slope 29.7 degrees (F2 30.2)
+            rough: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.352 (F2 0.305), its slope 29.8 degrees (F2 30.2)
+F3  THE FINER PASS: 124 read.
+    T (-4, 6, -4) (one of the two): 124 V; 596 green on film 107, on rough 74, on both 74
+        on those 74: V x from -4 to +4
+        on those 74: V y from +14 to +16
+        on those 74: V z from +4 to +8
+        film: 665 green on 74; 665's places open at the top (tenth 1.0) 0 of 13 on 74; 540's laugh cell true on 74; 540 green on 74
+        rough: 665 green on 74; 665's places open at the top (tenth 1.0) 0 of 13 on 74; 540's laugh cell true on 74; 540 green on 74
+        665 green on both tiers and 540's laugh cell true on both: 74
+        the five first by the order (fewest red among 665 and 540, least sum of 665's open places, shortest V):
+          V (+2, +14, +7):
+            film: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.330 (F2 0.305), its slope 29.8 degrees (F2 30.2)
+            rough: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.335 (F2 0.305), its slope 29.9 degrees (F2 30.2)
+          V (+2, +14.5, +6):
+            film: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.326 (F2 0.305), its slope 29.8 degrees (F2 30.2)
+            rough: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.331 (F2 0.305), its slope 29.9 degrees (F2 30.2)
+          V (+0, +14.5, +7):
+            film: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.319 (F2 0.305), its slope 29.9 degrees (F2 30.2)
+            rough: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.325 (F2 0.305), its slope 29.9 degrees (F2 30.2)
+          V (+0, +14, +8):
+            film: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.323 (F2 0.305), its slope 29.9 degrees (F2 30.2)
+            rough: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.332 (F2 0.305), its slope 30.0 degrees (F2 30.2)
+          V (+4, +14, +7):
+            film: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.340 (F2 0.305), its slope 29.8 degrees (F2 30.2)
+            rough: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540 green, laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.345 (F2 0.305), its slope 29.9 degrees (F2 30.2)
+F4  THE PAIRS read whole: 180.
+    film line 540: read on 180, green on 180
+    film line 585: read on 180, green on 180
+    film line 596: read on 180, green on 180
+    film line 665: read on 180, green on 180
+    film line 719: read on 180, green on 180
+    rough line 540: read on 180, green on 180
+    rough line 585: read on 180, green on 180
+    rough line 596: read on 180, green on 180
+    rough line 665: read on 180, green on 180
+    rough line 719: read on 180, green on 180
+    a pair's whole read against its V's read (596 green or red, 665's open places by tenth, 540's laugh cell), a tier a time: 360 of 360 the same
+    pairs that FORECAST 596 (585 and 596 green on both tiers): 180; pairs that QUALIFY (all five lines green on both tiers): 180
+F7  AS THE LEAD'S B5214 NARROWS IT (585 and 596 green on both tiers; 719 green and 540's rest, scowl and sideEye cells true on both): 180 pairs pass.
+F8  BETWEEN THE BEATS (the hold whole, the pulse at 0.25, 0.5, 0.75; line 585's own row on that face, line 596's own row's last tenth on that face):
+    the placed pair as it stands (for the side):
+      film: 540 RED (cells {'laugh': False, 'rest': False, 'scowl': True, 'sideEye': True}); 585 RED (-1.94 mm); 596 RED (showing by tenth, upper then lower row: [0, 0, 0, 0, 2, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]); 665 RED (open of 13 by tenth [0, 0, 0, 0, 0, 3, 6, 9, 13, 13, 13]); 719 RED
+      rough: 540 RED (cells {'laugh': False, 'rest': False, 'scowl': True, 'sideEye': False}); 585 RED (-2.46 mm); 596 RED (showing by tenth, upper then lower row: [0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]); 665 RED (open of 13 by tenth [0, 0, 0, 5, 9, 13, 13, 13, 13, 13, 13]); 719 RED
+      film, the hold whole and the pulse at 0.25: 585's measure RED (-2.94 mm), 596's showing crossings 1; 0.5: 585's measure RED (-2.94 mm), 596's showing crossings 2; 0.75: 585's measure RED (-2.95 mm), 596's showing crossings 0
+      rough, the hold whole and the pulse at 0.25: 585's measure RED (-2.97 mm), 596's showing crossings 1; 0.5: 585's measure RED (-3.00 mm), 596's showing crossings 0; 0.75: 585's measure RED (-3.00 mm), 596's showing crossings 0
+      the face at the pulse's 0.25: browInnerUp 0.9, cheekSquintLeft 0.365, cheekSquintRight 0.365, eyeSquintLeft 0.42, eyeSquintRight 0.42, jawOpen 0.09, mouthLowerDownLeft 0.05, mouthLowerDownRight 0.05, mouthSmileLeft 1, mouthSmileRight 1, mouthStretchLeft 0.45, mouthStretchRight 0.45, mouthUpperUpLeft 0.035, mouthUpperUpRight 0.035, noseSneerLeft 0.11, noseSneerRight 0.11
+      the face at the pulse's 0.5: browInnerUp 0.9, cheekSquintLeft 0.41, cheekSquintRight 0.41, eyeSquintLeft 0.47, eyeSquintRight 0.47, jawOpen 0.18, mouthLowerDownLeft 0.1, mouthLowerDownRight 0.1, mouthSmileLeft 1, mouthSmileRight 1, mouthStretchLeft 0.45, mouthStretchRight 0.45, mouthUpperUpLeft 0.07, mouthUpperUpRight 0.07, noseSneerLeft 0.11, noseSneerRight 0.11
+      the face at the pulse's 0.75: browInnerUp 0.9, cheekSquintLeft 0.455, cheekSquintRight 0.455, eyeSquintLeft 0.52, eyeSquintRight 0.52, jawOpen 0.27, mouthLowerDownLeft 0.15, mouthLowerDownRight 0.15, mouthSmileLeft 1, mouthSmileRight 1, mouthStretchLeft 0.45, mouthStretchRight 0.45, mouthUpperUpLeft 0.105, mouthUpperUpRight 0.105, noseSneerLeft 0.11, noseSneerRight 0.11
+    of the 180 pairs that pass F7: F8 green on 0; of all 180 pairs read: F8 green on 0
+F5  THE CHOSEN PAIR (it qualifies): T (-4, +6, -4) J (+6, +10, -10) S (+2.044, +13.222, +8.444) mm; its V (+4, +15.5, +4)
+      film: 540 green (cells {'laugh': True, 'rest': True, 'scowl': True, 'sideEye': True}); 585 green (+0.15 mm); 596 green (showing by tenth, upper then lower row: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]); 665 green (open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]); 719 green
+      rough: 540 green (cells {'laugh': True, 'rest': True, 'scowl': True, 'sideEye': True}); 585 green (-0.27 mm); 596 green (showing by tenth, upper then lower row: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]); 665 green (open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]); 719 green
+      film: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 596 showing by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540's laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.326 (F2 0.305), its slope 29.8 degrees (F2 30.2)
+      film, as the make would write it (metres): translation [0.017401, -0.098399, 0.048791], rideM.jawOpen [0.006651, -0.034567, -0.032878], mouthStretchLeft [0.007349, 0.012622, 0.005844], mouthStretchRight [0.003124, 0.013165, 0.007891]
+      rough: 665 open of 13 by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 596 showing by tenth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; 540's laugh cell: the toothpick's thickness 0.048 of it (F2 0.054), its length outside the lips 0.331 (F2 0.305), its slope 29.8 degrees (F2 30.2)
+      rough, as the make would write it (metres): translation [0.017017, -0.098945, 0.050216], rideM.jawOpen [0.006836, -0.036219, -0.034974], mouthStretchLeft [0.006697, 0.012332, 0.00573], mouthStretchRight [0.00308, 0.013133, 0.007854]
+      F8, the chosen pair: film, the hold whole and the pulse at 0.25: 585's measure RED (+13.26 mm), 596's showing crossings 0; 0.5: 585's measure RED (+14.07 mm), 596's showing crossings 0; 0.75: 585's measure RED (+14.31 mm), 596's showing crossings 0
+      F8, the chosen pair: rough, the hold whole and the pulse at 0.25: 585's measure RED (+13.24 mm), 596's showing crossings 0; 0.5: 585's measure RED (+13.72 mm), 596's showing crossings 0; 0.75: 585's measure RED (+14.02 mm), 596's showing crossings 0
+RESULT BY THE BARS: F8 IS RED ON THE CHOSEN PAIR. NOTHING IS MADE. The trial "toothpick stretch ride" is CLOSED UNMADE by name; lines 540, 585, 596, 665 and 719 stay NOT MET by name.

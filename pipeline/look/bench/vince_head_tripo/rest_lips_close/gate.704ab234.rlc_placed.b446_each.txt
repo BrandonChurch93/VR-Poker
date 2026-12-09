@@ -1,0 +1,37 @@
+gate.704ab234.rlc_placed.b446_each.txt: B446 as the joiner words it (his mail of 10:25:33 AM MT Dec 9, 2026): the three each alone with its time, and npx tsc --noEmit.
+MEASURED by /root/vince_head_second on the commit 704ab2341ee44dfd75e8a30778b166ffc770c9e5 (scratch/vince_head_second-game-tree: the named agent/head-vince 7a0b7d3219e0fbe9914431d452c6b4406907e955 merged with c697548f, which is the joiner's e70b61c8 merged with d5206ac3). NOT read on the joiner's top a8ca7184: UNKNOWN there. Nothing ran beside it. The log as written:
+tree 704ab2341ee44dfd75e8a30778b166ffc770c9e5; status: ?? pipeline/mouth/page_weights.mjs ?? pipeline/mouth/proofb29.mjs 
+== npx tsc --noEmit, start 10:27:44 AM
+tsc exit 0 in 4 s, end 10:27:48 AM
+== tests/table.dealjoin.test.ts alone, start 10:27:48 AM
+     ✓ the same night twice gives the same deal, tick for tick  1102ms
+     ✓ with no puppet at the dealer's seat (a stand-in man with no body) the cards are dealt on the tick the table is told, from the deck, as before  481ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  17:27:49
+   Duration  78.11s (transform 1.78s, setup 0ms, import 2.26s, tests 75.68s, environment 0ms)
+
+tests/table.dealjoin.test.ts exit 0 in 79 s, end 10:29:07 AM
+== tests/shop.economy-stress.test.ts alone, start 10:29:07 AM
+     ✓ the second of the two runs, night 2 of 3: the same night as the first run's, deeply equal  8541ms
+     ✓ achieves bit-exact determinism across two independent 3-night, 21+ hand runs of the same event stream  8780ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  17:29:08
+   Duration  86.85s (transform 1.86s, setup 0ms, import 2.37s, tests 84.29s, environment 0ms)
+
+tests/shop.economy-stress.test.ts exit 0 in 88 s, end 10:30:35 AM
+== tests/hands.playthrough.test.ts alone, start 10:30:35 AM
+     ✓ handles clean nightOver via watch.leave hold (KeyL) and resets cleanly on a new night  301ms
+     ✓ produces bit-exact identical poses, game events, moves, presses, and final table state across two independent 3-hand mouseHands playthroughs  32785ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  17:30:36
+   Duration  69.53s (transform 1.80s, setup 0ms, import 2.30s, tests 67.00s, environment 0ms)
+
+tests/hands.playthrough.test.ts exit 0 in 70 s, end 10:31:45 AM
+status after: ?? pipeline/mouth/page_weights.mjs ?? pipeline/mouth/proofb29.mjs 
+DONE
