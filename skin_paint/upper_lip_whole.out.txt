@@ -1,0 +1,12 @@
+film, rest, seat1, the stick not drawn: the mouth's columns x 620..664, 40 columns (NOT one run)
+  the line's top row by column: x 620..622 y 366; x 628..661 y 365; x 662..662 y 366; x 663..664 y 365
+  the whole set: 181 points; by COLOR_0 {(255, 255, 255): 181}; a line's own point 0; behind the lips 0
+  the first set (x 624..651, rows 1 to 3 over y 366): 103 points; of them in the whole set 85; of the whole set outside the first 96
+  triangles with a corner in the whole set: 472
+  the whole set's rest places in the head's frame, in the file's thousandths: x -50.7..50.4, y -110.5..-97.2, z 25.0..68.2; left of the middle (x < 0) 88, right 93
+rough, rest, seat1, the stick not drawn: the mouth's columns x 621..663, 43 columns
+  the line's top row by column: x 621..622 y 365; x 623..637 y 364; x 638..638 y 365; x 639..643 y 364; x 644..648 y 365; x 649..649 y 364; x 650..652 y 365; x 653..661 y 364; x 662..663 y 365
+  the whole set: 42 points; by COLOR_0 {(255, 255, 255): 42}; a line's own point 0; behind the lips 0
+  the first set (x 624..651, rows 1 to 3 over y 365): 31 points; of them in the whole set 31; of the whole set outside the first 11
+  triangles with a corner in the whole set: 109
+  the whole set's rest places in the head's frame, in the file's thousandths: x -52.0..48.9, y -107.3..-89.8, z 26.2..66.9; left of the middle (x < 0) 23, right 19

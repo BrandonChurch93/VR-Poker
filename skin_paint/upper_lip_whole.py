@@ -13,6 +13,8 @@ was cut by the reader's 28 columns, not by the lip's width):
   many are a line's own point, how many behind the lips, how many hold (157,52,44); the first set (x 624..651, rows 1 to 3 over
   the line's row) found again, how many of it are in the whole set and how many of the whole set lie outside it; the triangles
   with a corner in the whole set; the whole set's rest places in the head's frame (least and greatest x, y, z, in mm).
+CORRECTED after the first print, a word alone, no number: the places are in the file's thousandths (place_views.py's unit), which I
+had written as mm without reading that the file's unit is a metre of his head; the print now says the file's thousandths.
 """
 import sys, collections
 src = open('/tmp/vh/seam/shade_sum.py').read(); pre = src[src.index('import sys, io, json'):src.index("for nm, SET in ((")]
@@ -44,4 +46,4 @@ print(f"  the whole set: {len(w)} points; by COLOR_0 {dict(collections.Counter(m
 print(f"  the first set (x 624..651, rows 1 to 3 over y {LY}): {len(first)} points; of them in the whole set {len(first & whole)}; of the whole set outside the first {len(whole - first)}")
 print(f"  triangles with a corner in the whole set: {int(np.isin(T0, w).any(1).sum())}")
 P0 = h['P'][w] * 1000
-print(f"  the whole set's rest places in the head's frame, mm: x {P0[:, 0].min():.1f}..{P0[:, 0].max():.1f}, y {P0[:, 1].min():.1f}..{P0[:, 1].max():.1f}, z {P0[:, 2].min():.1f}..{P0[:, 2].max():.1f}; left of the middle (x < 0) {int((P0[:, 0] < 0).sum())}, right {int((P0[:, 0] >= 0).sum())}")
+print(f"  the whole set's rest places in the head's frame, in the file's thousandths: x {P0[:, 0].min():.1f}..{P0[:, 0].max():.1f}, y {P0[:, 1].min():.1f}..{P0[:, 1].max():.1f}, z {P0[:, 2].min():.1f}..{P0[:, 2].max():.1f}; left of the middle (x < 0) {int((P0[:, 0] < 0).sum())}, right {int((P0[:, 0] >= 0).sum())}")
