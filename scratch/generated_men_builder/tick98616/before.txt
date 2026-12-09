@@ -1,0 +1,31 @@
+seed 1987, rough, laid; the night's last tick 122309
+stack {"seed":1987,"man":"Donnie","id":"stack.Donnie.6","first":98532,"since":98532,"action":"push a bet","touch":98556,"from":[0.3463652552254498,0.9050000000000001,0.010908437572419643],"over":"donnie.action.sip.3 cut after step 29","arrived":true,"awayTicks":0,"awaySteps":{},"gapMostM":0,"gapAt":"","padAtTouchM":0.19447715562540596,"worldDone":98563,"lastMoved":98628,"prev":[-0.053973681357665906,0.779,-0.001685740401469498],"letGo":98584,"namedTouch":98588,"namedLetGo":98616,"moveCut":98616,"namedCut":98616,"done":true}
+stack {"seed":1987,"man":"Donnie","id":"stack.Vince.30","first":98532,"since":98532,"action":"push a bet","touch":98556,"from":[0.38586210197769105,0.9050000000000001,0.07263625683262945],"over":"donnie.action.sip.3 cut after step 29","arrived":true,"awayTicks":0,"awaySteps":{},"gapMostM":0,"gapAt":"","padAtTouchM":0.20134328666781798,"worldDone":98566,"lastMoved":98626,"prev":[0.04517192372561047,0.779,-0.03463375964182391],"letGo":98584,"namedTouch":98588,"namedLetGo":98616,"moveCut":98616,"namedCut":98616,"done":true}
+wrist steps read of those pushes: 26; by part: way 8, push 13, after 5
+ tick 98533 | since 98532 | donnie.action.sip.3 step 30 | way | 0.00 mm | over donnie.action.sip.3 cut after step 29
+ tick 98536 | since 98532 | donnie.action.sip.3 step 31 | way | 48.04 mm | over donnie.action.sip.3 cut after step 29
+ tick 98540 | since 98532 | donnie.action.sip.3 step 32 | way | 26.59 mm | over donnie.action.sip.3 cut after step 29
+ tick 98544 | since 98532 | donnie.action.sip.3 step 33 | way | 26.65 mm | over donnie.action.sip.3 cut after step 29
+ tick 98548 | since 98532 | donnie.action.sip.3 step 34 | way | 26.64 mm | over donnie.action.sip.3 cut after step 29
+ tick 98552 | since 98532 | donnie.action.sip.3 step 35 | way | 47.85 mm | over donnie.action.sip.3 cut after step 29
+ tick 98556 | since 98532 | donnie.action.sip.3 step 36 | way | 46.94 mm | over donnie.action.sip.3 cut after step 29
+ tick 98560 | since 98532 | donnie.action.sip.3 step 37 | way | 46.95 mm | over donnie.action.sip.3 cut after step 29
+ tick 98564 | since 98532 | donnie.action.push-a-bet.3 step 0 | push | 38.16 mm | over donnie.action.sip.3 cut after step 29
+ tick 98568 | since 98532 | donnie.action.push-a-bet.3 step 1 | push | 38.25 mm | over donnie.action.sip.3 cut after step 29
+ tick 98572 | since 98532 | donnie.action.push-a-bet.3 step 2 | push | 38.35 mm | over donnie.action.sip.3 cut after step 29
+ tick 98576 | since 98532 | donnie.action.push-a-bet.3 step 3 | push | 38.45 mm | over donnie.action.sip.3 cut after step 29
+ tick 98580 | since 98532 | donnie.action.push-a-bet.3 step 4 | push | 38.55 mm | over donnie.action.sip.3 cut after step 29
+ tick 98584 | since 98532 | donnie.action.push-a-bet.3 step 5 | push | 38.65 mm | over donnie.action.sip.3 cut after step 29
+ tick 98588 | since 98532 | donnie.action.push-a-bet.3 step 6 | push | 38.75 mm | over donnie.action.sip.3 cut after step 29
+ tick 98592 | since 98532 | donnie.action.push-a-bet.3 step 7 | push | 26.26 mm | over donnie.action.sip.3 cut after step 29
+ tick 98596 | since 98532 | donnie.action.push-a-bet.3 step 8 | push | 26.97 mm | over donnie.action.sip.3 cut after step 29
+ tick 98600 | since 98532 | donnie.action.push-a-bet.3 step 9 | push | 27.30 mm | over donnie.action.sip.3 cut after step 29
+ tick 98604 | since 98532 | donnie.action.push-a-bet.3 step 10 | push | 27.30 mm | over donnie.action.sip.3 cut after step 29
+ tick 98608 | since 98532 | donnie.action.push-a-bet.3 step 11 | push | 27.05 mm | over donnie.action.sip.3 cut after step 29
+ tick 98612 | since 98532 | donnie.action.push-a-bet.3 step 12 | push | 26.61 mm | over donnie.action.sip.3 cut after step 29
+ tick 98616 | since 98532 | donnie.action.lean-back.3 step 0 | after | 48.50 mm | over donnie.action.sip.3 cut after step 29
+ tick 98617 | since 98532 | donnie.action.lean-back.3 step 0 | after | 0.00 mm | over donnie.action.sip.3 cut after step 29
+ tick 98620 | since 98532 | donnie.action.lean-back.3 step 1 | after | 38.62 mm | over donnie.action.sip.3 cut after step 29
+ tick 98624 | since 98532 | donnie.action.lean-back.3 step 2 | after | 47.63 mm | over donnie.action.sip.3 cut after step 29
+ tick 98628 | since 98532 | donnie.action.lean-back.3 step 3 | after | 54.45 mm | over donnie.action.sip.3 cut after step 29
+all of Donnie's "after" steps of the night with a laid cut: 81; the five largest: 54.4 mm at 98628 (donnie.action.lean-back.3 step 3, since 98532); 48.5 mm at 98616 (donnie.action.lean-back.3 step 0, since 98532); 48.0 mm at 99420 (donnie.action.push-a-bet.1 step 12, since 99324); 48.0 mm at 83116 (donnie.action.push-a-bet.1 step 12, since 83008); 48.0 mm at 25480 (donnie.action.push-a-bet.3 step 13, since 25380)

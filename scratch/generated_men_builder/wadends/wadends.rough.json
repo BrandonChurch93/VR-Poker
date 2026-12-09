@@ -1,0 +1,177 @@
+{
+ "seed": 2,
+ "tier": "rough",
+ "tick": 3600,
+ "id": "stack.Vince.14",
+ "instances": [
+  {
+   "name": "every stack",
+   "parent": "table",
+   "row": 44,
+   "count": 60,
+   "boxMm": [
+    134.57,
+    6.35,
+    63.5
+   ],
+   "midLocalMm": [
+    -0.21,
+    0.17,
+    0
+   ],
+   "upAxis": "y",
+   "upInWorld": [
+    0,
+    1,
+    0
+   ],
+   "midWorldMm": [
+    -15.13,
+    749.18,
+    9.36
+   ],
+   "meshWorld": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "material": "prop.stack.mat"
+  }
+ ],
+ "wroteKeys": 1,
+ "views": [
+  {
+   "name": "pot's side close (the strip's eye, aimed at the wad, fov 14)",
+   "again": {
+    "px": 921600,
+    "differ": 0,
+    "over8": 0,
+    "over32": 0,
+    "most": 0,
+    "box": null
+   },
+   "turned": {
+    "px": 921600,
+    "differ": 204358,
+    "over8": 93650,
+    "over32": 64667,
+    "most": 232,
+    "box": [
+     248,
+     0,
+     1059,
+     719
+    ]
+   },
+   "turnedAgain": {
+    "px": 921600,
+    "differ": 0,
+    "over8": 0,
+    "over32": 0,
+    "most": 0,
+    "box": null
+   },
+   "back": {
+    "px": 921600,
+    "differ": 0,
+    "over8": 0,
+    "over32": 0,
+    "most": 0,
+    "box": null
+   }
+  },
+  {
+   "name": "pot's side, the strip's aim (fov 50)",
+   "again": {
+    "px": 921600,
+    "differ": 0,
+    "over8": 0,
+    "over32": 0,
+    "most": 0,
+    "box": null
+   },
+   "turned": {
+    "px": 921600,
+    "differ": 17672,
+    "over8": 8270,
+    "over32": 4614,
+    "most": 214,
+    "box": [
+     493,
+     476,
+     723,
+     705
+    ]
+   },
+   "turnedAgain": {
+    "px": 921600,
+    "differ": 0,
+    "over8": 0,
+    "over32": 0,
+    "most": 0,
+    "box": null
+   },
+   "back": {
+    "px": 921600,
+    "differ": 0,
+    "over8": 0,
+    "over32": 0,
+    "most": 0,
+    "box": null
+   }
+  },
+  {
+   "name": "the seat",
+   "again": {
+    "px": 921600,
+    "differ": 0,
+    "over8": 0,
+    "over32": 0,
+    "most": 0,
+    "box": null
+   },
+   "turned": {
+    "px": 921600,
+    "differ": 1146,
+    "over8": 275,
+    "over32": 42,
+    "most": 145,
+    "box": [
+     593,
+     497,
+     668,
+     535
+    ]
+   },
+   "turnedAgain": {
+    "px": 921600,
+    "differ": 0,
+    "over8": 0,
+    "over32": 0,
+    "most": 0,
+    "box": null
+   },
+   "back": {
+    "px": 921600,
+    "differ": 0,
+    "over8": 0,
+    "over32": 0,
+    "most": 0,
+    "box": null
+   }
+  }
+ ]
+}

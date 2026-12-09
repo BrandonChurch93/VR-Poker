@@ -1,0 +1,33 @@
+lane B START Wed Dec  9 10:15:32 MST 2026
+lane A START Wed Dec  9 10:15:32 MST 2026
+men.laughsaid exit 0 76 s (lane A, ended 10:16:48)
+men.linewait exit 0 93 s (lane A, ended 10:18:21)
+men.rowswhole exit 0 171 s (lane B, ended 10:18:23)
+men.laughbeats exit 0 7 s (lane A, ended 10:18:28)
+men.cutclock exit 0 87 s (lane B, ended 10:19:50)
+men.moneyhand exit 1 522 s (lane B, ended 10:28:32)
+men.headdrawn exit 0 982 s (lane A, ended 10:34:50)
+men.salglassbetween exit 0 410 s (lane B, ended 10:35:22)
+men.cuts exit 0 190 s (lane B, ended 10:38:32)
+men.laughcount exit 0 101 s (lane B, ended 10:40:13)
+men.reach exit 0 342 s (lane A, ended 10:40:32)
+men.wrists60 exit 0 445 s (lane A, ended 10:47:57)
+men.sip exit 0 253 s (lane A, ended 10:52:10)
+men.headturn exit 0 225 s (lane A, ended 10:55:55)
+men.lookstand exit 0 100 s (lane A, ended 10:57:35)
+men.actlaugh exit 0 79 s (lane A, ended 10:58:54)
+short exit 1 1369 s (ended 11:03:02)
+men.pacebefore exit 0 290 s (lane A, ended 11:03:44)
+men.secondturn exit 0 88 s (lane A, ended 11:05:12)
+scene.vince.actions exit 0 3 s (lane A, ended 11:05:15)
+scene.vince.body exit 0 2 s (lane A, ended 11:05:17)
+men.salholdstands exit 0 337 s (lane B, ended 11:08:39)
+scene.vince.body-wholestep exit 0 266 s (lane A, ended 11:09:43)
+scene.vince.loading exit 0 2 s (lane A, ended 11:09:45)
+scene.donnie.body-wholestep exit 0 305 s (lane A, ended 11:14:50)
+lane C START Wed Dec  9 11:14:51 MST 2026
+men.sipcuts exit 0 259 s (lane C, ended 11:19:10)
+sipyaw exit 0 167 s
+headtable exit 0 2 s
+tsc exit 0 4 s
+END Wed Dec  9 11:22:03 MST 2026
