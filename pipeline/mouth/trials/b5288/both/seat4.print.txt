@@ -1,0 +1,159 @@
+seat4.print.txt: B5481 (1), the print. Read at 4:42 PM MT, Dec 9. Nothing else of the read is committed but one picture (stills/mouth1/b5481_seat4.png on branch stills/mouth1). The patch on the scratch tree is the one whose text stands in probe4.print.txt beside this file (never committed, restored after).
+
+== THE READ'S PRINT ==
+the two cameras' scale 0.1665: the close still's place (x 565..635, y 435..447) is seat px x 627.5..639.3, y 372.5..374.7
+== film ==
+  the head by the file: 14355 px, seat px x 572..681, y 236..408; by part: skin 10817, upper teeth 188, lower teeth 42, tongue 73, lining 147, hair 2579, brow 509
+  the control against the seat still in hand (vt94_twin, the same file): 0 px differ of 921600
+  stillnoise against the control, the whole still: 4504 px differ at all, 971 by more than one level, greatest 11
+  ON THE HEAD: 538 px differ at all, 93 by more than one level of 14355 (0.0065), by more than 3 levels 3, greatest 5; by part, px by more than one level: skin 85 of 10817, upper teeth 0 of 188, lower teeth 0 of 42, tongue 4 of 73, lining 0 of 147, hair 4 of 2579, brow 0 of 509
+  the tongue's place carried to the seat (px x 627..639, y 372..374; of its 39 px the file gives tongue 38, skin 0, teeth 0, lining 1)
+     control   : next px sideways 2.95 (36 pairs), two px sideways 5.08 (33 pairs), RATIO 0.58; mean luma 76.0
+     stillnoise: next px sideways 2.85 (36 pairs), two px sideways 4.98 (33 pairs), RATIO 0.57; mean luma 76.0
+     px that move by more than one level 2 of 39, greatest 2
+  every tongue px by the file (73 px)
+     control   : next px sideways 5.16 (65 pairs), two px sideways 8.43 (59 pairs), RATIO 0.61; mean luma 74.9
+     stillnoise: next px sideways 5.11 (65 pairs), two px sideways 8.36 (59 pairs), RATIO 0.61; mean luma 75.0
+     px that move by more than one level 4 of 73, greatest 2
+  the cheek's skin, the picture's left of the mouth (px x 584..609, y 356..380; skin 465 of 650 px)
+     control   : next px sideways 7.11 (438 pairs), two px sideways 10.77 (411 pairs), RATIO 0.66; mean luma 98.9
+     stillnoise: next px sideways 7.11 (438 pairs), two px sideways 10.77 (411 pairs), RATIO 0.66; mean luma 98.9
+     px that move by more than one level 0 of 465, greatest 1
+  the cheek's skin, the picture's right of the mouth (px x 662..687, y 356..380; skin 151 of 650 px)
+     control   : next px sideways 7.94 (126 pairs), two px sideways 10.59 (102 pairs), RATIO 0.75; mean luma 127.4
+     stillnoise: next px sideways 7.94 (126 pairs), two px sideways 10.59 (102 pairs), RATIO 0.75; mean luma 127.4
+     px that move by more than one level 0 of 151, greatest 0
+  luma of seat px x 625..642, y 371..375, control: 86 86 146 151 156 157 152 122 64 146 144 131 107 74 27 27 27 27 | 40 43 46 50 54 58 61 61 60 58 56 55 54 43 29 29 30 30 | 71 76 79 84 86 91 92 93 90 87 84 80 79 72 62 47 35 33 | 88 89 89 90 91 91 90 90 89 89 89 90 91 92 100 108 57 36 | 177 162 118 90 91 92 94 94 95 95 95 95 143 189 205 206 174 48
+  luma of seat px x 625..642, y 371..375, stillnoise: 86 86 146 151 156 157 152 122 64 146 144 131 107 74 27 27 27 27 | 40 43 46 50 54 58 61 61 60 58 56 55 54 43 29 29 30 30 | 72 76 80 83 87 91 92 92 90 88 84 81 78 73 62 48 35 33 | 88 89 90 90 91 91 90 89 89 89 89 90 91 92 100 108 57 36 | 177 162 118 90 91 92 94 94 95 95 95 95 143 189 205 206 174 48
+== rough ==
+  the head by the file: 14269 px, seat px x 572..681, y 236..408; by part: skin 10794, upper teeth 186, lower teeth 47, tongue 57, lining 174, hair 2499, brow 512
+  stillnoise against the control, the whole still: 1936 px differ at all, 1186 by more than one level, greatest 29
+  ON THE HEAD: 0 px differ at all, 0 by more than one level of 14269 (0.0000), by more than 3 levels 0, greatest 0; by part, px by more than one level: skin 0 of 10794, upper teeth 0 of 186, lower teeth 0 of 47, tongue 0 of 57, lining 0 of 174, hair 0 of 2499, brow 0 of 512
+  the tongue's place carried to the seat (px x 627..639, y 372..374; of its 39 px the file gives tongue 37, skin 0, teeth 2, lining 0)
+     control   : next px sideways 5.11 (36 pairs), two px sideways 8.35 (33 pairs), RATIO 0.61; mean luma 85.9
+     stillnoise: next px sideways 5.11 (36 pairs), two px sideways 8.35 (33 pairs), RATIO 0.61; mean luma 85.9
+     px that move by more than one level 0 of 39, greatest 0
+  every tongue px by the file (57 px)
+     control   : next px sideways 6.15 (51 pairs), two px sideways 9.16 (46 pairs), RATIO 0.67; mean luma 79.1
+     stillnoise: next px sideways 6.15 (51 pairs), two px sideways 9.16 (46 pairs), RATIO 0.67; mean luma 79.1
+     px that move by more than one level 0 of 57, greatest 0
+  the cheek's skin, the picture's left of the mouth (px x 584..609, y 355..379; skin 463 of 650 px)
+     control   : next px sideways 7.50 (437 pairs), two px sideways 10.34 (412 pairs), RATIO 0.73; mean luma 99.4
+     stillnoise: next px sideways 7.50 (437 pairs), two px sideways 10.34 (412 pairs), RATIO 0.73; mean luma 99.4
+     px that move by more than one level 0 of 463, greatest 0
+  the cheek's skin, the picture's right of the mouth (px x 662..687, y 355..379; skin 157 of 650 px)
+     control   : next px sideways 8.34 (132 pairs), two px sideways 10.50 (107 pairs), RATIO 0.79; mean luma 129.0
+     stillnoise: next px sideways 8.34 (132 pairs), two px sideways 10.50 (107 pairs), RATIO 0.79; mean luma 129.0
+     px that move by more than one level 0 of 157, greatest 0
+  luma of seat px x 625..642, y 371..375, control: 25 77 88 100 109 99 82 63 73 86 99 27 27 27 27 27 27 27 | 43 46 48 58 60 63 67 65 63 62 61 60 61 42 31 28 28 28 | 77 80 83 87 90 92 95 94 92 91 90 89 88 78 58 45 28 30 | 127 103 105 105 105 105 106 104 104 103 103 103 103 140 177 193 190 32 | 211 206 183 63 126 88 113 113 126 164 180 167 187 199 209 208 199 107
+  luma of seat px x 625..642, y 371..375, stillnoise: 25 77 88 100 109 99 82 63 73 86 99 27 27 27 27 27 27 27 | 43 46 48 58 60 63 67 65 63 62 61 60 61 42 31 28 28 28 | 77 80 83 87 90 92 95 94 92 91 90 89 88 78 58 45 28 30 | 127 103 105 105 105 105 106 104 104 103 103 103 103 140 177 193 190 32 | 211 206 183 63 126 88 113 113 126 164 180 167 187 199 209 208 199 107
+picture (1530, 970)
+
+== THE DRAWS (one at a time, each behind the guard) ==
+sfc film before: root 411 MB, /dev/shm 3034 MB, load 0.15, mem 5835 MB, 4:37:43 PM; head e681627ed0d4; words: 
+guard ok load 0.15 mem 5835 23:37:43
+sfc: 82 s; /dev/shm/mi/probe/sfc/vince_film_cam_laugh.png
+140 log.txt;1249342 vince_film_cam_laugh.png;
+sfs film before: root 411 MB, /dev/shm 3033 MB, load 2.94, mem 5840 MB, 4:39:05 PM; head e681627ed0d4; words: --q stillnoise
+guard ok load 2.94 mem 5839 23:39:05
+sfs: 79 s; /dev/shm/mi/probe/sfs/vince_film_cam_laugh.png
+140 log.txt;1249161 vince_film_cam_laugh.png;
+src rough before: root 411 MB, /dev/shm 3031 MB, load 3.33, mem 5826 MB, 4:40:24 PM; head ad91a0d7e99d; words: 
+guard ok load 3.33 mem 5826 23:40:24
+src: 24 s; /dev/shm/mi/probe/src/vince_rough_cam_laugh.png
+141 log.txt;1298294 vince_rough_cam_laugh.png;
+srs rough before: root 411 MB, /dev/shm 3030 MB, load 3.48, mem 5845 MB, 4:40:48 PM; head ad91a0d7e99d; words: --q stillnoise
+guard ok load 3.48 mem 5843 23:40:48
+srs: 25 s; /dev/shm/mi/probe/srs/vince_rough_cam_laugh.png
+141 log.txt;1298083 vince_rough_cam_laugh.png;
+
+== THE DRAW'S LINE (seat.sh) ==
+#!/bin/bash
+# seat.sh <label> <tier> <glb> [extra words for proofb29.mjs]: ONE seat draw (70 degrees) of the laugh's peak, drawlit92.sh's laugh line, on the scratch tree /dev/shm/c79 with the probe's patch laid.
+l=$1; t=$2; g=$3; shift 3; O=/dev/shm/mi/probe/$l; mkdir -p $O; export TMPDIR=/dev/shm/mi/tmp; mkdir -p $TMPDIR
+R=$(df -m / | awk 'NR==2{print $4}'); S=$(df -m /dev/shm | awk 'NR==2{print $4}'); echo "$l $t before: root $R MB, /dev/shm $S MB, load $(cut -d' ' -f1 /proc/loadavg), mem $(free -m | awk 'NR==2{print $7}') MB, $(TZ=America/Boise date '+%-I:%M:%S %p'); head $(sha256sum $g | cut -c1-12); words: $*"
+if [ "$S" -lt 900 ] || [ "$R" -lt 300 ]; then echo "under 900 MB in /dev/shm or under 300 MB on root: no draw"; exit 1; fi
+t0=$(date +%s)
+bash -c "/tmp/mi/guard.sh && cd /dev/shm/c79 && node pipeline/mouth/proofb29.mjs --man Vince --tiers $t --views cam --cam 0,1.25,0.898,-0.859,1.23,0,70 --w 1280 --h 720 --preset hand.before-draw --out $O --faces laugh --line C6.21 --head $g $* > $O/log.txt 2>&1 || echo FAILED draw $l"
+echo "$l: $(( $(date +%s) - t0 )) s; $(grep -v WARN $O/log.txt | grep . | tail -1 | cut -c1-160)"; ls -l $O | awk 'NR>1{print $5,$9}' | tr '\n' ';'; echo
+
+== THE READ'S SCRIPT (seat4.py, its readings written before the read) ==
+#!/usr/bin/env python3
+"""seat4.py: B5481 (1), ONE read with B5457 (4)'s probe, no build: does the shadow's noise speckle show from the seat. Four seat stills of the laugh's
+peak (Vince, seat 1's eye (0, 1.25, 0.898) aimed (-0.859, 1.23, 0), 70 degrees, 1280 x 720, C6.21, hand.before-draw), one at a time on the scratch tree
+/dev/shm/c79 with the probe's patch: film (carried e681627e) and rough (carried ad91a0d7), each as drawn (control) and with the PCF chunk's
+interleavedGradientNoise( gl_FragCoord.xy ) replaced by 0.5 (stillnoise).
+The head's px and their parts come from the files alone: the head's triangles at the laugh's weights the page gave, drawn by part from the seat's camera
+(2 x 2 sub-px a px, back sides left out; a px is the head's if any sub-px is covered, its part the nearest sub-px's).
+The tongue's place = the close still's place (close px x 565..635, y 435..447) carried to the seat by the two cameras' scales (tan 6.65 / tan 35 about the
+picture's middle), and beside it every tongue px. The cheek's skin = a box of skin px beside the mouth, named in the print.
+READINGS, written before the read: a one-px speckle lifts the control's sideways step over the two-px step above the stillnoise draw's in the same px
+(at the close still: 0.89 against 0.53); the same ratio in both = no speckle measured there. The count of head px that move by more than one level says
+how much of the head the noise call touches at the seat; whether an eye sees it is the readers' to say, not these numbers'."""
+import sys, json, math, numpy as np
+from PIL import Image
+sys.path.insert(0, "/dev/shm/mi/vh2")
+import mouth_read as M
+D = "/dev/shm/mi/probe/"; S = 2; W, H = 1280 * S, 720 * S; NAMES = {0: "skin", 1: "upper teeth", 2: "lower teeth", 3: "tongue", 4: "gums", 5: "lining", 6: "hair", 7: "brow"}
+eye = np.array([0, 1.25, 0.898]); aim = np.array([-0.859, 1.23, 0.0]); f = aim - eye; f /= np.linalg.norm(f); r = np.cross(f, [0, 1, 0]); r /= np.linalg.norm(r); u = np.cross(r, f); t = math.tan(math.radians(70) / 2)
+def lum(a): return 0.2126 * a[..., 0] + 0.7152 * a[..., 1] + 0.0722 * a[..., 2]
+def rd(p): return np.asarray(Image.open(p).convert("RGB")).astype(float)
+def parts(glb, wj):
+    g = M.load(glb); h = g["head"]; T = h["T"]; part = h["part"]; d = json.load(open(wj)); P = M.posed(g, dict(d["shapes"])); Mw = np.array(d["world"], float).reshape(4, 4).T; Pw = P @ Mw[:3, :3].T + Mw[:3, 3]
+    v = Pw - eye; Z = v @ f; X = (v @ r / Z / (t * 1280 / 720) + 1) / 2 * 1280 * S; Y = (1 - v @ u / Z / t) / 2 * 720 * S
+    def raster(tris):
+        depth = np.full((H, W), np.inf); tid = np.full((H, W), -1, np.int64)
+        for i, (a, b, c) in enumerate(tris):
+            xa, xb, xc = X[a], X[b], X[c]; ya, yb, yc = Y[a], Y[b], Y[c]; x0 = max(0, int(math.floor(min(xa, xb, xc)))); x1 = min(W - 1, int(math.ceil(max(xa, xb, xc)))); y0 = max(0, int(math.floor(min(ya, yb, yc)))); y1 = min(H - 1, int(math.ceil(max(ya, yb, yc))))
+            if x1 < x0 or y1 < y0: continue
+            den = (yb - yc) * (xa - xc) + (xc - xb) * (ya - yc)
+            if abs(den) < 1e-12: continue
+            gx, gy = np.meshgrid(np.arange(x0, x1 + 1) + 0.5, np.arange(y0, y1 + 1) + 0.5); l1 = ((yb - yc) * (gx - xc) + (xc - xb) * (gy - yc)) / den; l2 = ((yc - ya) * (gx - xc) + (xa - xc) * (gy - yc)) / den; l3 = 1 - l1 - l2
+            m = (l1 >= 0) & (l2 >= 0) & (l3 >= 0); z = 1 / (l1 / Z[a] + l2 / Z[b] + l3 / Z[c]); sub = depth[y0:y1 + 1, x0:x1 + 1]; st = tid[y0:y1 + 1, x0:x1 + 1]; m &= z < sub; sub[m] = z[m]; st[m] = i
+        return depth, tid
+    tr = T[(Z[T] > 0).all(1)]; a, b, c = tr[:, 0], tr[:, 1], tr[:, 2]; sg = np.sign((X[b] - X[a]) * (Y[c] - Y[a]) - (X[c] - X[a]) * (Y[b] - Y[a]))
+    isk = part[tr[:, 0]] == 0; _, t0 = raster(tr[isk]); ss = np.sign(np.median(sg[isk][t0[t0 >= 0]])); front = tr[sg == ss]; dep, tid = raster(front)
+    pp = np.where(tid >= 0, part[front[np.maximum(tid, 0), 0]], -1); dep = dep.reshape(720, S, 1280, S).transpose(0, 2, 1, 3).reshape(720, 1280, S * S); pp = pp.reshape(720, S, 1280, S).transpose(0, 2, 1, 3).reshape(720, 1280, S * S)
+    k = dep.argmin(2); return np.take_along_axis(pp, k[..., None], 2)[..., 0]
+def grain(L, m):
+    a = m[:, :-1] & m[:, 1:]; b = m[:, :-2] & m[:, 2:] & m[:, 1:-1]; d1 = np.abs(L[:, 1:] - L[:, :-1])[a]; d2 = np.abs(L[:, 2:] - L[:, :-2])[b]
+    return (d1.mean() if d1.size else float("nan")), (d2.mean() if d2.size else float("nan")), int(a.sum()), int(b.sum())
+k = math.tan(math.radians(13.3) / 2) / math.tan(math.radians(70) / 2); px0, px1 = 640 + (565 - 640) * k, 640 + (635 + 1 - 640) * k; py0, py1 = 360 + (435 - 360) * k, 360 + (447 + 1 - 360) * k
+print(f"the two cameras' scale {k:.4f}: the close still's place (x 565..635, y 435..447) is seat px x {px0:.1f}..{px1:.1f}, y {py0:.1f}..{py1:.1f}")
+out = {}
+for tier, glb in (("film", "/dev/shm/mi/v79/VT90Rp/vince-head.film.glb"), ("rough", "/dev/shm/mi/v79/VT90Rp/vince-head.rough.glb")):
+    pm = parts(glb, f"/dev/shm/mi/vh2/page_weights.laugh.{tier}.placed.json"); head = pm >= 0; ys, xs = np.nonzero(head); c = "sfc" if tier == "film" else "src"; s = "sfs" if tier == "film" else "srs"
+    A = rd(f"{D}{c}/vince_{tier}_cam_laugh.png"); B = rd(f"{D}{s}/vince_{tier}_cam_laugh.png"); LA, LB = lum(A), lum(B); dd = np.abs(A - B).max(2)
+    print(f"== {tier} ==\n  the head by the file: {int(head.sum())} px, seat px x {xs.min()}..{xs.max()}, y {ys.min()}..{ys.max()}; by part: " + ", ".join(f"{NAMES[p]} {int((pm == p).sum())}" for p in range(8) if (pm == p).any()))
+    if tier == "film":
+        O = "/dev/shm/mi/lit/vt94_twin/vince_film_cam_laugh.png"
+        try: d0 = np.abs(A - rd(O)).max(2); print(f"  the control against the seat still in hand (vt94_twin, the same file): {int((d0 > 0).sum())} px differ of {d0.size}")
+        except Exception as e: print("  the seat still in hand could not be opened:", e)
+    print(f"  stillnoise against the control, the whole still: {int((dd > 0).sum())} px differ at all, {int((dd > 1).sum())} by more than one level, greatest {int(dd.max())}")
+    print(f"  ON THE HEAD: {int((head & (dd > 0)).sum())} px differ at all, {int((head & (dd > 1)).sum())} by more than one level of {int(head.sum())} ({(head & (dd > 1)).sum() / max(head.sum(), 1):.4f}), by more than 3 levels {int((head & (dd > 3)).sum())}, greatest {int(dd[head].max())}; by part, px by more than one level: " + ", ".join(f"{NAMES[p]} {int(((pm == p) & (dd > 1)).sum())} of {int((pm == p).sum())}" for p in range(8) if (pm == p).any()))
+    place = np.zeros(head.shape, bool); place[int(math.floor(py0)):int(math.ceil(py1)), int(math.floor(px0)):int(math.ceil(px1))] = True; tongue = pm == 3
+    my = int(np.median(np.nonzero(pm == 1)[0])) if (pm == 1).any() else 372; cheek = np.zeros(head.shape, bool); cheek[my - 12:my + 13, 584:610] = True; cheek2 = np.zeros(head.shape, bool); cheek2[my - 12:my + 13, 662:688] = True
+    for nm, m in ((f"the tongue's place carried to the seat (px x {int(math.floor(px0))}..{int(math.ceil(px1)) - 1}, y {int(math.floor(py0))}..{int(math.ceil(py1)) - 1}; of its {int(place.sum())} px the file gives tongue {int((place & tongue).sum())}, skin {int((place & (pm == 0)).sum())}, teeth {int((place & ((pm == 1) | (pm == 2))).sum())}, lining {int((place & (pm == 5)).sum())})", place),
+                  (f"every tongue px by the file ({int(tongue.sum())} px)", tongue),
+                  (f"the cheek's skin, the picture's left of the mouth (px x 584..609, y {my - 12}..{my + 12}; skin {int((cheek & (pm == 0)).sum())} of {int(cheek.sum())} px)", cheek & (pm == 0)),
+                  (f"the cheek's skin, the picture's right of the mouth (px x 662..687, y {my - 12}..{my + 12}; skin {int((cheek2 & (pm == 0)).sum())} of {int(cheek2.sum())} px)", cheek2 & (pm == 0))):
+        print("  " + nm)
+        for lab, L in (("control", LA), ("stillnoise", LB)):
+            d1, d2, n1, n2 = grain(L, m); print(f"     {lab:10s}: next px sideways {d1:.2f} ({n1} pairs), two px sideways {d2:.2f} ({n2} pairs), RATIO {d1 / d2 if d2 and d2 == d2 and d2 > 0 else float('nan'):.2f}; mean luma {L[m].mean() if m.any() else float('nan'):.1f}")
+        print(f"     px that move by more than one level {int((m & (dd > 1)).sum())} of {int(m.sum())}, greatest {int(dd[m].max()) if m.any() else 0}")
+    if place.any():
+        y0_, x0_ = int(math.floor(py0)), int(math.floor(px0))
+        for lab, L in (("control", LA), ("stillnoise", LB)): print(f"  luma of seat px x {x0_ - 2}..{x0_ + 15}, y {y0_ - 1}..{y0_ + 3}, {lab}: " + " | ".join(" ".join(f"{int(q)}" for q in L[y, x0_ - 2:x0_ + 16]) for y in range(y0_ - 1, y0_ + 4)))
+    out[tier] = (A, B, pm, my)
+np.save(D + "seat4.film.part.npy", out["film"][2]); np.save(D + "seat4.rough.part.npy", out["rough"][2])
+# the picture: the mouth and both cheeks, seat px x 560..709, y my-45..my+44, ENLARGED 5x, nearest; film above, rough below; control left, stillnoise right
+from PIL import ImageDraw
+kx = 5; cw, ch = 150 * kx, 90 * kx; im = Image.new("RGB", (2 * cw + 30, 2 * (ch + 22) + 26), (24, 24, 24)); dr = ImageDraw.Draw(im)
+for i, tier in enumerate(("film", "rough")):
+    A, B, pm, my = out[tier]
+    for j, (lab, a) in enumerate((("control (as drawn)", A), ("stillnoise (the PCF noise call held at 0.5)", B))):
+        cut = Image.fromarray(a[my - 45:my + 45, 560:710].astype(np.uint8)).resize((cw, ch), Image.NEAREST); x, y = 10 + j * (cw + 10), 18 + i * (ch + 22); im.paste(cut, (x, y)); dr.text((x, y - 14), f"{tier}, {lab}", fill=(235, 235, 235))
+        dr.rectangle((x + (math.floor(px0) - 560) * kx, y + (math.floor(py0) - my + 45) * kx, x + (math.ceil(px1) - 560) * kx, y + (math.ceil(py1) - my + 45) * kx), outline=(255, 255, 0))
+        for cx in (584, 662): dr.rectangle((x + (cx - 560) * kx, y + 33 * kx, x + (cx + 26 - 560) * kx, y + 58 * kx), outline=(0, 255, 255))
+dr.text((10, im.size[1] - 16), "B5481 (1). Seat stills (70 deg), laugh's peak, seat px x 560..709 by 90 px about the mouth, ENLARGED 5x, nearest. Yellow = the tongue's place; cyan = the cheek boxes.", fill=(235, 235, 235))
+im.save(D + "b5481_seat4.png"); print("picture", im.size)
