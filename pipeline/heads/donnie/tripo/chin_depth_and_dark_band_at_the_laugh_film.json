@@ -4,7 +4,7 @@
  "says": "the pair in hand's film head (raw, its own mouth draws) at his laugh's peak from the seat at 26.3, the page tree's stills; the chin's cut of sheet m223 (600,520 to 1040,760) and the copy of F3 at m223's box",
  "rules": "reader ty8's for sheet m223, as this tool's text writes them",
  "checkout": {
-  "commit": "d1e807cbbefe7f8a5b1b181247eef2641ae46fd5",
+  "commit": "a7dea0ae1c5f4042a299d8e5da919a256d7eb781",
   "filesThatDifferFromTheCommit": 0
  },
  "copy": {
@@ -80,10 +80,10 @@
  "stills": {
   "film_laugh_gl": {
    "still": "film.laugh.png",
-   "sha256": "928e3de64afb6329ff8476b414d6da4cee9b71ce59d6a15b76802f7fbc63be61",
+   "sha256": "1479d6d7900a812fcbc6a2d7a116cde93b520df0d987501195b2bd7f7f77e867",
    "head": {
     "file": "/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/donnie-head.film.glb",
-    "sha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
+    "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
     "timesAsked": 1
    },
    "drawerAsked": "gl",
@@ -128,31 +128,31 @@
    },
    "reading": {
     "bandByTheChinsBrightestRow": {
-     "halfway": 140.5,
+     "halfway": 139.3,
      "rowsFromTo": [
       175,
       188
      ],
      "px": 14,
-     "overW": 0.094
+     "overW": 0.096
     },
-    "W": 149,
+    "W": 146,
     "insideXFromTo": [
-     127,
+     130,
      275
     ],
-    "xm": 201,
+    "xm": 202,
     "insideYAtXmFromTo": [
      31,
      61
     ],
     "lipUpperEdgeY": 75,
     "lipLowerEdgeY": 99,
-    "lipLeastGOverR": 0.549,
-    "lowerLipHeightOverW": 0.168,
-    "chinEdgeYAtXm": 187,
+    "lipLeastGOverR": 0.55,
+    "lowerLipHeightOverW": 0.171,
+    "chinEdgeYAtXm": 188,
     "chinEdgeFollowedXFromTo": [
-     127,
+     130,
      268
     ],
     "chinLowestPoint": [
@@ -160,33 +160,33 @@
      190
     ],
     "depthPx": 91,
-    "depthOverW": 0.611,
+    "depthOverW": 0.623,
     "chinBrightestRow": [
      115,
-     206.0
+     205.9
     ],
     "foldDarkestRow": [
      186,
-     75.0
+     72.7
     ],
-    "foldOverBrightest": 0.364,
-    "shoulderLum": 206.0,
+    "foldOverBrightest": 0.353,
+    "shoulderLum": 191.3,
     "greatestFallOnTheWayUpThatDidNotStopIt": 2.41,
-    "halfway": 140.5,
+    "halfway": 132.0,
     "bandRowsFromTo": [
-     175,
+     178,
      188
     ],
-    "bandPx": 14,
-    "bandOverW": 0.094
+    "bandPx": 11,
+    "bandOverW": 0.075
    }
   },
   "film_laugh_ss": {
    "still": "film.laugh.ss.png",
-   "sha256": "6b783427da0a353e9c1ba7e0a39c33484a8acde23dd6bf28bd85ca89cddeec1f",
+   "sha256": "c15e9f9b499a3f166652c4544c14e847fb2b692cd2066b0c9a92c57d94f93a80",
    "head": {
     "file": "/home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/donnie-head.film.glb",
-    "sha256": "33b25fd191a56c495e855aec86c80d7732960fdc9b626bd1dc42b9a3d2401a1e",
+    "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
     "timesAsked": 1
    },
    "drawerAsked": "ss",
@@ -231,20 +231,20 @@
    },
    "reading": {
     "bandByTheChinsBrightestRow": {
-     "halfway": 141.3,
+     "halfway": 140.2,
      "rowsFromTo": [
-      174,
+      175,
       188
      ],
-     "px": 15,
-     "overW": 0.101
+     "px": 14,
+     "overW": 0.096
     },
-    "W": 149,
+    "W": 146,
     "insideXFromTo": [
-     127,
+     130,
      275
     ],
-    "xm": 201,
+    "xm": 202,
     "insideYAtXmFromTo": [
      31,
      61
@@ -252,10 +252,10 @@
     "lipUpperEdgeY": 75,
     "lipLowerEdgeY": 99,
     "lipLeastGOverR": 0.547,
-    "lowerLipHeightOverW": 0.168,
-    "chinEdgeYAtXm": 187,
+    "lowerLipHeightOverW": 0.171,
+    "chinEdgeYAtXm": 188,
     "chinEdgeFollowedXFromTo": [
-     127,
+     130,
      268
     ],
     "chinLowestPoint": [
@@ -263,25 +263,25 @@
      191
     ],
     "depthPx": 92,
-    "depthOverW": 0.617,
+    "depthOverW": 0.63,
     "chinBrightestRow": [
      115,
-     206.0
+     205.9
     ],
     "foldDarkestRow": [
      186,
-     76.7
+     74.6
     ],
-    "foldOverBrightest": 0.372,
-    "shoulderLum": 206.0,
-    "greatestFallOnTheWayUpThatDidNotStopIt": 2.25,
-    "halfway": 141.3,
+    "foldOverBrightest": 0.362,
+    "shoulderLum": 191.5,
+    "greatestFallOnTheWayUpThatDidNotStopIt": 2.38,
+    "halfway": 133.0,
     "bandRowsFromTo": [
-     174,
+     178,
      188
     ],
-    "bandPx": 15,
-    "bandOverW": 0.101
+    "bandPx": 11,
+    "bandOverW": 0.075
    }
   }
  }
