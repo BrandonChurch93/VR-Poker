@@ -1,5 +1,6 @@
 {
  "what": "The pins of the whole nights of tests/shop.nomoney.test.ts: ticks of autoplayed nights, which move whenever a night's length moves (a voice file's length, a place on the table). A made file: made again by `npx tsx tests/shop.nomoney.pins.tool.ts --write`, never edited by hand. The tool plays each night whole, prints old and new for every pin, and writes nothing while an order, a word or a plate's kind differs from this file in a night that is not named with --accept.",
+ "thinnest": "THE THINNEST MARGIN BY EAR: seed 41's dice pressed on 10531 leave on 11663, 8847 ticks after the last G1.02 began (2816): 153 ticks inside the lockout of 9000. If the lockout shortens by 153 ticks or more, or that G1.02 begins 153 ticks or more earlier, or the order leaves that much later, the order is outside the lockout, G1.02 is said again, and the seed's row by ear turns red: that is the case lost in this seed, not a fault of the plate. The next thinnest: seed 22's hairspray 1048, seed 166's ball 1779. Made by the tool on every write (the lead's B4365 (1)).",
  "nights": [
   {
    "set": "thirteen",

@@ -48,6 +48,8 @@ interface GuardOrder { item: ShopItemId; pressed: number; left: number; dollars:
 interface Served { item: ShopItemId; pressed: number; served: number }
 interface Pins {
   what: string;
+  /** The thinnest margin by ear among the pinned orders, by name (the lead's B4365 (1), Dec 8, 2026): made by the tool on every write. */
+  thinnest?: string;
   nights: { set: NightSet; seed: number; left: NightOrder[] }[];
   seed93: { served: number; byTheGuard: number; lastTick: number; over: boolean; darts: Served[]; pressedOn26131: Served[] };
   guard: { seed: number; left: GuardOrder[] }[];
@@ -235,6 +237,18 @@ const main = async (): Promise<void> => {
 
   console.log(`\nTHE PINS OF tests/shop.nomoney.test.ts, each night played whole (${ME}):`);
   for (const l of lines) console.log(`  ${l}`);
+  // The thinnest margin by ear, by name (B4365 (1)): the pinned order that leaves nearest the end of G1.02's lockout.
+  // A later move of the lockout, or of that G1.02's tick, by that many ticks turns the seed's row by ear.
+  const byEar = next.nights.flatMap((n) => n.left.map((o) => ({ seed: n.seed, item: o.item, pressed: o.pressed, left: o.left, g102: o.g102, inside: LOCKOUT_TICKS - (o.left - o.g102) }))).sort((a, b) => a.inside - b.inside);
+  const thin = byEar[0];
+  const thinnest = thin === undefined ? "no order is pinned" : `THE THINNEST MARGIN BY EAR: seed ${thin.seed}'s ${thin.item} pressed on ${thin.pressed} leave on ${thin.left}, ${thin.left - thin.g102} ticks after the last G1.02 began (${thin.g102}): ${thin.inside} ticks inside the lockout of ${LOCKOUT_TICKS}. If the lockout shortens by ${thin.inside} ticks or more, or that G1.02 begins ${thin.inside} ticks or more earlier, or the order leaves that much later, the order is outside the lockout, G1.02 is said again, and the seed's row by ear turns red: that is the case lost in this seed, not a fault of the plate. The next thinnest: ${byEar.slice(1, 3).map((o) => `seed ${o.seed}'s ${o.item} ${o.inside}`).join(", ") || "none"}. Made by the tool on every write (the lead's B4365 (1)).`;
+  lines.push(thinnest);
+  {
+    const { what, thinnest: _was, ...rest } = next;
+    void _was;
+    for (const k of Object.keys(next) as (keyof Pins)[]) delete next[k];
+    Object.assign(next, { what, thinnest, ...rest });
+  }
   const fresh = `${JSON.stringify(next, null, 1)}\n`;
   const same = fresh === readFileSync(FILE, "utf8");
   if (refused.length > 0) {

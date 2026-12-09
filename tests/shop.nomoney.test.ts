@@ -130,6 +130,11 @@
 //     pressed on 10,531, which leave on 11,663 with 0 dollars against 10, 8,847 ticks after the last G1.02
 //     (2,816). The same case (one thing, 0 against 10, the head still, inside the lockout) on another thing: the
 //     pin holds the dice. The night is over on 20,010 (18,362 before).
+//     A THIN MARGIN, BY NAME (the lead's B4365 (1)): 8,847 ticks is 153 inside the lockout of 9,000 (LOCKOUT_TICKS,
+//     config.talk.lockoutSeconds), the thinnest of the eleven orders. If the lockout shortens by 153 ticks or
+//     more, or that G1.02 begins 153 or more earlier, or the dice leave that much later, the order is outside the
+//     lockout, G1.02 is said again, and seed 41's row by ear turns red: the case lost in this seed, not a fault
+//     of the plate. The pins file says the thinnest margin as it stands (its "thinnest", made by the tool).
 //   seed 122 (the guard): the guard takes no order off in that night now (over on 48,945, 32 served): the ball
 //     pressed on 19,531 and the quarters pressed on 19,831 both leave for want of dollars on 23,276, the dice
 //     pressed on 40,231 and the peanuts pressed on 40,531 on 42,633, and the press of the hairspray on 42,331
