@@ -1,0 +1,65 @@
+// PROBE, never committed (taken out again): the played night of tests/table.pilesbody (night.first, seed 2,
+// the player played by the game) stepped to tick ZZ_TICK and written down as a take of one state for the page
+// to draw (the lead's B4695 (4)). The head is set at the seat's eye, turned to the middle of what is asked:
+// ZZ_LOOK=pot (the stacks lying in the pot), ZZ_LOOK=you (the stacks of the player's two piles), or
+// ZZ_LOOK=mid (the middle of the felt; the player's piles are the ones printed).
+import { readFileSync, writeFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { clockNumbers } from "../src/core/config";
+import type { Thing } from "../src/core/world";
+import { TAKE_SLICES, startNight } from "../src/capture/worldtake";
+import { eyesOf as playerEyes, TABLE } from "../src/scenes/table/layout";
+import { kindOf } from "../src/scenes/table";
+
+describe("zz pot take", () => {
+  it("writes the take", () => {
+    const TICK = Number(process.env.ZZ_TICK ?? 13710);
+    const LOOK = process.env.ZZ_LOOK ?? "pot";
+    const n = startNight({ preset: "night.first", seed: 2, autoplay: true });
+    const pots: number[] = [];
+    for (let tick = 1; tick <= TICK; tick++) { n.engine.step(1); for (const e of n.engine.world.game.happenings) if (e.kind === "pot_pushed") pots.push(tick); }
+    const world = n.engine.world as unknown as Record<string, unknown> & { things: { list: Thing[] }; hands: { head: unknown }; ui: { captionsOn: boolean }; tick: number };
+    const tall = kindOf("stack").size[1];
+    const stacks = world.things.list.filter((t) => Boolean(t) && t.kind === "stack" && t.where === "table" && t.heldBy === null);
+    const picked = stacks.filter((t) => (LOOK === "pot" ? t.data?.spot !== "pile" : t.owner === "You" && t.data?.spot === "pile"));
+    expect(picked.length).toBeGreaterThan(0);
+    const mid = LOOK === "mid" ? [0, TABLE.feltY, 0] : [0, 1, 2].map((a) => picked.reduce((s, t) => s + t.p[a], 0) / picked.length);
+    const top = Math.max(...picked.map((t) => t.p[1] + tall / 2 - TABLE.feltY));
+    console.log(`ZZP tick ${TICK} (world.tick ${world.tick}), pots pushed at ${pots.join(", ") || "none"}; stacks at rest ${stacks.length}; looked at (${LOOK}): ${picked.length} stacks, their middle (${mid.map((v) => v.toFixed(4)).join(", ")}), the highest top ${(top * 1000).toFixed(3)} mm over the felt`);
+    for (const t of picked) console.log(`ZZP   ${t.id} owner ${String(t.owner)} spot ${String(t.data?.spot)} pile ${String(t.data?.pile)} at (${t.p[0].toFixed(4)}, ${t.p[2].toFixed(4)}), underside ${((t.p[1] - tall / 2 - TABLE.feltY) * 1000).toFixed(3)} mm over the felt, on a way ${t.data?.path === true}`);
+    const eye = [...playerEyes("You")] as number[];
+    const norm = (v: number[]) => { const l = Math.hypot(...v); return v.map((x) => x / l); };
+    const cross = (p: number[], q: number[]) => [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]];
+    const z = norm([eye[0] - mid[0], eye[1] - mid[1], eye[2] - mid[2]]);
+    const up = Math.abs(z[1]) > 0.999 ? [0, 0, -1] : [0, 1, 0];
+    const x = norm(cross(up, z));
+    const y = cross(z, x);
+    const m = [x[0], y[0], z[0], x[1], y[1], z[1], x[2], y[2], z[2]];
+    const tr = m[0] + m[4] + m[8];
+    let q: number[];
+    if (tr > 0) { const s = 0.5 / Math.sqrt(tr + 1); q = [(m[7] - m[5]) * s, (m[2] - m[6]) * s, (m[3] - m[1]) * s, 0.25 / s]; }
+    else if (m[0] > m[4] && m[0] > m[8]) { const s = 2 * Math.sqrt(1 + m[0] - m[4] - m[8]); q = [0.25 * s, (m[1] + m[3]) / s, (m[2] + m[6]) / s, (m[7] - m[5]) / s]; }
+    else if (m[4] > m[8]) { const s = 2 * Math.sqrt(1 + m[4] - m[0] - m[8]); q = [(m[1] + m[3]) / s, 0.25 * s, (m[5] + m[7]) / s, (m[2] - m[6]) / s]; }
+    else { const s = 2 * Math.sqrt(1 + m[8] - m[0] - m[4]); q = [(m[2] + m[6]) / s, (m[5] + m[7]) / s, 0.25 * s, (m[3] - m[1]) / s]; }
+    const headWas = JSON.stringify(world.hands.head);
+    // B4795 (2): ZZ_HEAD names a take whose head is taken as it is, so that two trees are seen from one place.
+    let headFrom = "";
+    if (process.env.ZZ_HEAD) {
+      const h = (JSON.parse(readFileSync(process.env.ZZ_HEAD, "utf8")) as { slices: { hands: [number, { head: { p: number[]; q: number[] } }][] } }).slices.hands[0][1].head;
+      eye.splice(0, 3, ...h.p);
+      q = [...h.q];
+      headFrom = ` (THE HEAD OF THE TAKE ${process.env.ZZ_HEAD}, not turned to what is looked at here)`;
+    }
+    world.hands.head = { ...(world.hands.head as object), p: eye, q };
+    console.log(`ZZP the head: was ${headWas.slice(0, 200)}; set${headFrom} to p (${eye.join(", ")}), q (${q.map((v) => v.toFixed(6)).join(", ")}), ${(Math.asin(z[1]) * 180 / Math.PI).toFixed(1)} deg below level, ${Math.hypot(eye[0] - mid[0], eye[1] - mid[1], eye[2] - mid[2]).toFixed(3)} m from what is looked at`);
+    const take = {
+      format: "vr-poker-world-take", version: 1, preset: "night.first", seed: 2, mode: "capture", startTick: TICK, ticks: 0, clock: clockNumbers(), autoplay: false, cards: null, line: null,
+      captions: world.ui.captionsOn, script: [],
+      slices: Object.fromEntries(TAKE_SLICES.map((s) => [s, [[0, JSON.parse(JSON.stringify(world[s]))]]])),
+      sound: [], soundCount: [[0, 0]], disturbances: [], standIns: [`made by hand: the played night stepped to tick ${TICK} by the probe zz_pottake, the head set at the seat's eye${process.env.ZZ_HEAD ? ", as in the take of the heap (one head for every tree)" : ""}`],
+    };
+    const out = process.env.ZZ_OUT!;
+    writeFileSync(out, JSON.stringify(take) + "\n");
+    console.log(`ZZP the take: ${out}, ${JSON.stringify(take).length + 1} bytes`);
+  }, 300000);
+});

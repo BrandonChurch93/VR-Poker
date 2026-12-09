@@ -1,0 +1,60 @@
+# B4795 (2): a cut about the pot (the line's ring whole: 160 mm about the table's middle, layout.ts LINE.radius 0.16)
+# from a seat still, and beside it (a file of its own) a cut of T's pot at the same px a mm ACROSS as near as it goes.
+# No label is drawn into a picture. T is read from a COPY made by: git show "HEAD:references/approved/VR Poker - R4 T - 2720x1530.png" > /tmp/T.copy.png
+# python3 /home/user/probes/potcuts.py <still.png> <take.json> <out stem> <what the still is> [T]
+import sys, json, hashlib, math, os
+from PIL import Image
+still, take, stem, what = sys.argv[1:5]
+withT = len(sys.argv) > 5
+K = 2          # the cut is drawn K times as large (LANCZOS)
+FELT = 0.74    # config/showcase.json seat.tableHeightM
+R = 0.16       # the line's ring
+TALL = 0.072   # the highest top of a stack in the pot at this tick, over the felt (the take's own print)
+MARGIN = 12    # px of the still beyond the ring on every side
+im = Image.open(still).convert('RGB'); W, H = im.size; assert (W, H) == (2720, 1530)
+F = (H / 2) / math.tan(math.radians(35))
+head = json.load(open(take))['slices']['hands'][0][1]['head']; p, q = head['p'], head['q']
+def into(v):
+    x, y, z, w = -q[0], -q[1], -q[2], q[3]; vx, vy, vz = v
+    tx, ty, tz = 2 * (y * vz - z * vy), 2 * (z * vx - x * vz), 2 * (x * vy - y * vx)
+    return (vx + w * tx + (y * tz - z * ty), vy + w * ty + (z * tx - x * tz), vz + w * tz + (x * ty - y * tx))
+def project(wx, wy, wz):
+    c = into((wx - p[0], wy - p[1], wz - p[2])); d = -c[2]
+    return (W / 2 + F * c[0] / d, H / 2 - F * c[1] / d, d)
+pts = [project(R * math.cos(math.radians(a)), y, R * math.sin(math.radians(a))) for a in range(360) for y in (FELT, FELT + TALL)]
+box = [math.floor(min(t[0] for t in pts)) - MARGIN, math.floor(min(t[1] for t in pts)) - MARGIN, math.ceil(max(t[0] for t in pts)) + MARGIN, math.ceil(max(t[1] for t in pts)) + MARGIN]
+mx, my, md = project(0, FELT, 0)
+across = F / md / 1000                      # px a mm across the picture, at the table's middle on the felt
+a1 = project(0, FELT, -0.05); a2 = project(0, FELT, 0.05)
+depth = abs(a2[1] - a1[1]) / 100            # px a mm down the picture for a mm toward the seat, at the middle
+sha = lambda f: hashlib.sha256(open(f, 'rb').read()).hexdigest()
+cut = im.crop(box); cut = cut.resize((cut.width * K, cut.height * K), Image.LANCZOS)
+out = stem + '.jpg'; cut.save(out, 'JPEG', quality=90)
+rec = {'file': os.path.basename(out), 'px': list(cut.size), 'bytes': os.path.getsize(out), 'sha256': sha(out), 'what': what,
+       'box in the 2720x1530 still (x0, y0, x1, y1)': box,
+       'how the box is made': f'the line\'s ring ({R * 1000:.0f} mm about the table\'s middle) at the felt ({FELT} m) and {TALL * 1000:.0f} mm over it, seen from the take\'s head, and {MARGIN} px more on every side',
+       'scaling': f'{K} times as large (LANCZOS), JPEG quality 90; no label drawn',
+       'px a mm in the still at the table\'s middle on the felt': {'across': round(across, 4), 'down the picture, for a mm toward the seat': round(depth, 4), 'the middle falls at px': [round(mx, 1), round(my, 1)], 'its depth from the eye, m': round(md, 4)},
+       'px a mm in the cut': {'across': round(across * K, 4), 'down the picture': round(depth * K, 4)},
+       'whole still (not pushed: it holds heads)': {'file': still, 'bytes': os.path.getsize(still), 'sha256': sha(still)},
+       'take': {'file': take, 'bytes': os.path.getsize(take), 'sha256': sha(take), 'head': {'p': p, 'q': q}},
+       'NOT CHECKED': 'by the first builder', 'Headset': 'UNKNOWN'}
+json.dump(rec, open(out + '.record.json', 'w'), indent=1)
+print('CUT', out, 'box', box, cut.size, rec['bytes'], 'bytes', rec['sha256'], 'px a mm across %.4f down %.4f' % (across, depth), 'middle px (%.1f, %.1f) depth %.4f m' % (mx, my, md))
+if withT:
+    T = Image.open('/tmp/T.copy.png').convert('RGB'); assert T.size == (2720, 1530)
+    TP = 561.7; cx, cy = 790.5, 800.5       # T's own px a metre and the px of the table's middle (as tests read T)
+    half = R * TP + MARGIN / across / 1000 * TP   # the ring and the same margin in mm
+    tbox = [round(cx - half), round(cy - half), round(cx + half), round(cy + half)]
+    k = across * K / (TP / 1000)
+    tc = T.crop(tbox); size = (round(tc.width * k), round(tc.height * k)); tc = tc.resize(size, Image.LANCZOS)
+    tout = os.path.dirname(stem) + '/b4795.T.pot.jpg'; tc.save(tout, 'JPEG', quality=90)
+    trec = {'file': os.path.basename(tout), 'px': list(tc.size), 'bytes': os.path.getsize(tout), 'sha256': sha(tout),
+            'what': "T's pot: a cut of a COPY of references/approved/VR Poker - R4 T - 2720x1530.png made by git show into /tmp/T.copy.png (never the file itself)",
+            'the copy': {'bytes': os.path.getsize('/tmp/T.copy.png'), 'sha256': sha('/tmp/T.copy.png')},
+            'box in T (x0, y0, x1, y1)': tbox, 'T\'s own px a mm': TP / 1000, 'T\'s px of the table\'s middle': [cx, cy],
+            'scaling': f'{k:.4f} times as large (LANCZOS) so that a mm ACROSS is {across * K:.4f} px as in the seat cut; JPEG quality 90; no label drawn',
+            'what cannot be matched': f'T is seen from above: a mm toward the seat is {across * K:.4f} px in this cut and {depth * K:.4f} px in the seat cut',
+            'NOT CHECKED': 'by the first builder', 'Headset': 'UNKNOWN'}
+    json.dump(trec, open(tout + '.record.json', 'w'), indent=1)
+    print('T', tout, 'box', tbox, tc.size, trec['bytes'], 'bytes', trec['sha256'], 'scale %.4f' % k)

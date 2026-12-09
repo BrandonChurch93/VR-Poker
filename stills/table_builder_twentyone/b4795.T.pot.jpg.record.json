@@ -1,0 +1,29 @@
+{
+ "file": "b4795.T.pot.jpg",
+ "px": [
+  745,
+  745
+ ],
+ "bytes": 56577,
+ "sha256": "47d38f4dca9846a05bc34ee5927f7bc0d3859ead9371635ae0947eaa621174e7",
+ "what": "T's pot: a cut of a COPY of references/approved/VR Poker - R4 T - 2720x1530.png made by git show into /tmp/T.copy.png (never the file itself)",
+ "the copy": {
+  "bytes": 878916,
+  "sha256": "0cd8ef9256326a63039f36f6944b3d8a69353be64e3d374fef5b65b41ea98881"
+ },
+ "box in T (x0, y0, x1, y1)": [
+  694,
+  704,
+  887,
+  897
+ ],
+ "T's own px a mm": 0.5617000000000001,
+ "T's px of the table's middle": [
+  790.5,
+  800.5
+ ],
+ "scaling": "3.8600 times as large (LANCZOS) so that a mm ACROSS is 2.1682 px as in the seat cut; JPEG quality 90; no label drawn",
+ "what cannot be matched": "T is seen from above: a mm toward the seat is 2.1682 px in this cut and 0.9917 px in the seat cut",
+ "NOT CHECKED": "by the first builder",
+ "Headset": "UNKNOWN"
+}
