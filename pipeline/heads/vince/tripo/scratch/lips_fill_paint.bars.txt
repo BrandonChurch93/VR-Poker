@@ -1,0 +1,98 @@
+lips_fill_paint.bars.txt  --  A DRAFT FOR THE LEAD TO READ (B5237 (3)). NOT IN FORCE. No tool, no trial and no build exists for it.
+Written by vince_head_second, Dec 9, 2026, 11:50 AM MT (clock read), on agent/head-vince-fill-bars over b79ccfcb.
+Every number below is MEASURED by me on the placed pair (film blob ce2108cb, 9,989,532 B; rough blob b8de1b3f, 3,539,896 B) unless
+it says STATED (and by whom), FORECAST or UNKNOWN. The rows stand on scratch/vince_head_second-tools at fb94d615, skin_paint/.
+
+WHAT IS THERE NOW
+  The build lays a FILL on skin points that have no room in the pictures (fit_head.py line 2635: "a hidden point with no place in
+  the pictures: his skin's middle colour over the white patch"; SKIN_RGB, line 296, is the median of the neck ring's colours of
+  Brandon's file). In the files it is the COLOR_0 byte (157, 52, 44) over a white texel at one parked place; the page multiplies in
+  linear, so it is drawn, before any light, as sRGB (206, 125, 115).
+  It stands on 2,093 film points and 598 rough. At the mouth: film 260 points (252 in the head node's list skinBehindTheLips), 178
+  triangles with three fill corners, 311 mm2; rough 60 points (all in the list), 42 triangles, 401 mm2. The rest is round the eyes.
+  Brandon's file holds no surface there (his nearest point stands a middle 2.55 mm off on film, 3.11 mm on rough, at the mouth); the
+  fill is paler than his nearest texel by a middle of 14 levels (film) and 22 (rough) on the greatest channel.
+  At the seat (seat1, 1280 x 720, the page's own laying, the eyeballs drawn; no stick, no light), the fill nearest the eye at the mouth:
+    film   rest 3.77 px in area on 21 px, fullest px 0.36 | laugh 2.80 on 35, 0.25 | widest speech 2.81 on 35, 0.33
+    rough  rest 0.95 px in area on 12 px, fullest px 0.20 | laugh 3.50 on 47, 0.23 | widest speech 2.09 on 25, 0.20
+  Seams at the mouth (seam_read2.py; a seam place = two or more skin points at one rest place; the step is in levels of luminance of
+  the paint as drawn, unlit): film 272 places, 110 over 12 levels: in 84 the fill is the brighter side, in 5 the darker, in 21 no fill
+  on either side; rough 55 places, 29 over 12: 23, 1, 5.
+  WITHDRAWN (Report 28): "195 of 272" and "38 of 55"; they were read in a space the page does not draw in.
+  UNKNOWN: what any of this is under the room's light, behind the stick, or in a reader's eye. UNKNOWN: whether it is the first
+  mouth's mark 2 (B5237 (4)) or the pale bits the faces' owner STATES at the lips (his mail of 11:36 AM).
+
+THE CHANGE PROPOSED (one, and nothing else)
+  In each of the two head files, the COLOR_0 bytes (R, G, B; A untouched) of the points that (i) are skin, (ii) stand at the mouth
+  (rest place y between -125 and -95 mm of the head's frame) and (iii) carry the byte (157, 52, 44) are written anew.
+  How many: film 260 (252 in the list skinBehindTheLips and 8 beside it on the lower lip, x 20..35 mm either side, y -114, z 45..53,
+  each used by a triangle); rough 60 (all in the list). Of them 194 film and 34 rough share their rest place with a skin point that
+  is not fill (a seam place); 66 film and 26 rough do not.
+  Nothing else: no texel, no UV, no POSITION, no NORMAL, no shape row, no triangle, no node, no extras, no other point's COLOR_0
+  (the fill round the eyes and the two dark fills (13, 4, 4) and (20, 20, 20) stay as they are).
+
+WHERE THE NEW COLOUR COMES FROM, BY NAME  (the lead chooses; I name B)
+  Source B, "the file's own paint across the seam": a fill point that shares its rest place with a skin point that is not fill takes
+  that point's paint as seam_read2.py reads it (the mean of the linear texels at the middles of that point's triangles times its
+  COLOR_0), written as a linear byte over the white texel. A fill point with no such partner takes the mean of the new bytes of the
+  fill points it shares a triangle with, ring by ring outward from the seam, until every one has a byte. Nothing from outside the two
+  files; the colour is Brandon's own texels as the build already laid them on the lips.
+  Source A, "his nearest texel": each fill point takes the texel of Brandon's file at his nearest point, as his_texels.py lays it.
+  It needs his file (the draft release tripo-heads-20261205) at the make, and his nearest point is the lips' OUTER face, 2.5 to 3.1 mm
+  away, not the same place.
+  Not proposed: a new texel or a new chart (it would add bytes to film).
+
+BARS  (written before any tool for them exists; each is MET or NOT MET; none is reworded after its number is read)
+  The readers are to be written AFTER this file is ruled on: tool in one commit, its print on the placed pair in a second commit
+  (the "before" numbers), then the trial on its own branch, then the print on the trial. The print comes before any draw.
+
+  F1  THE SEAT, IN PX. Reader: eye_shows.py's own drawing (seat1, 1280 x 720, each px in 8 x 8 cells, the page's own laying read by
+      page_weights.mjs / page_cards.mjs, the eyeballs drawn), with each cell given its paint as drawn unlit (its triangle's texel at
+      the cell's own place, linear, times COLOR_0 laid across the triangle by its corners) and each px the mean of its cells.
+      For a px that holds at least one cell of a triangle with a corner among the points this change may write: its SHIFT = the
+      luminance (0.2126, 0.7152, 0.0722 of the sRGB levels) of the px as it is, less the luminance of the same px with those cells
+      left out of the mean.
+      Six rows: film and rough, each at the rest's still, the laugh's still (C6.21, tick 60) and the widest speech (viseme_aa 1,
+      jawOpen 0.749 laid over the rest's still).
+      Bar, each row: NO px with a shift over 6 levels either way; and the sum of the px' absolute shifts is no more than ONE FIFTH of
+      the same row's sum on the placed pair (printed first).
+      FORECAST for the placed pair, not a number read: the fullest px holds 0.36 of fill that is some tens of levels paler than the
+      lips beside it, so some px stand over 6 now. If the print on the placed pair shows NO px over 6 in a row, I say so before any
+      trial is made: the bar then proves nothing in that row and the lead rules whether the trial is worth its place.
+  F2  THE SEAT, NOTHING ELSE MOVES. Same reader, same six rows: every px that holds no such cell has the same paint as on the placed
+      pair, to the byte of the reader's own output: 0 px differ. And the counts of cells by kind (skin, fill, teeth, gums, tongue,
+      lining, eyeball) are the placed pair's own, row by row: 0 differ.
+  F3  THE SEAMS AT THE MOUTH (seam_read2.py as it stands at fb94d615, box y -125..-95, x -50..50, z over 20 mm).
+      Places over 12 levels with the fill on a side: film now 89, rough now 24. Bar: film 0, rough 0.
+      Places over 6 levels with a written point on a side: bar film no more than 8, rough no more than 3.
+      Places over 12 levels with no fill on either side: film 21, rough 5: bar: the same 21 and the same 5 places, each with the same
+      step to 0.1 level (this change may not touch them).
+      The count of seam places: 272 and 55, unchanged.
+  F4  FILES ALONE. For each tier, against the placed file: the JSON chunk is byte for byte the same; the file's length is the same;
+      every byte of the binary chunk outside the COLOR_0 view of the head's mesh (film offset 942,392, length 113,092; rough
+      260,504, length 29,756) is the same; inside that view only R, G, B of the points named under THE CHANGE differ; A never.
+      So: 0 POSITION bytes, 0 shape rows, 0 triangles, 0 texels differ. Read by cmp and by a count, not by the make's own word.
+  F5  THE FILM FILE'S BYTES. Film stays 9,989,532 B exactly: +0 B, the spare of 10,468 B untouched. Rough stays 3,539,896 B exactly.
+      FORECAST +0 B because COLOR_0 is a plain view of fixed length (no compression extension is used in either file).
+      Any commit that carries the film file begins: film 9,989,532 B (spare 10,468 B):
+  F6  THE GAME'S TESTS. On the trial's merge with the game tree: npx tsc --noEmit exit 0; tests/faces.head.vince 47 rows, 31 passed,
+      5 expected fail, 11 failed, the SAME 11 by name and none new; my guard of the pin files reads 0 film points and 0 rough over
+      0.01 mm; the whole gate (gate5.sh) red in the same 14 rows by name as on b79ccfcb and none new; the three of B446 each alone
+      green, with their times. The two pin files are written anew for the new blobs (they name the head files' blobs), by the tools
+      that made them, in the trial's own commit.
+  F7  FIND A stays as it is (the film jawOpen accessor's declared least y): this change writes no such accessor (B5214's ruling).
+
+WHAT IS NOT A BAR HERE, AND IS PRINTED BESIDE
+  The lower lip's R over B in flat unlit paint at the laugh's top, before and after (the light's row is his; B5221 (4)).
+  The same F1 read at the seat's 6 times (no bar; B5066: seat1 decides).
+  The fill round the eyes at rest, at the blink's half and at his cards, unchanged by this change, as Report 27 has it (film 0.48 /
+  1.25 / 0.61 px in area, rough 0.50 / 3.11 / 0.27; rough at the blink's half has 2 px more than half fill). It is left out of the
+  change on purpose: the lead may put it in, with its own rows, before anything is made.
+
+BEFORE ANY PLACING (rules (g), (i))
+  Two readings: the gate's rows (F1 to F7) and ONE blind sheet through /root/sheet_clerk: one PNG, seat1 stills at drawn size under
+  the room's light, rows = the three faces on each tier, cells placed by lot (placed pair / trial), one null row showing one cell
+  twice, nothing naming a cell; the key to /root alone. Draws one at a time, scratch emptied and free memory and disk written first.
+  Before any placing: mail /root/faces_owner_nine and /root/mouth_inside_builder (his fit reads my head files: a new blob means his
+  refit), and the gate's rows and the readers' answers to /root. Nothing goes into public/assets/men/ or
+  pipeline/heads/vince/tripo/built/ before the lead rules.
