@@ -1,0 +1,69 @@
+// A reading tool of table_builder_twenty's, no bar: the world alone, a whole night; stacks AT REST (on the table, on
+// no path, held by nobody) whose box (134 x 6 x 63 mm at the world's place and turn, sampled every 2 mm on its faces)
+// is inside the keys' solid (KINDS.keys: a round 90 mm across, 8 mm high) while the keys are at rest.
+import * as THREE from "three";
+import { it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import type { Thing } from "../src/core/world";
+import { KINDS } from "../src/scenes/table/kinds";
+import { potOf } from "../src/scenes/table/money";
+import { readTheList } from "../src/sound/testing/listread";
+
+const WAD = [0.134, 0.006, 0.063] as const;
+it("keysin", { timeout: 600_000 }, async () => {
+  await readTheList();
+  const pts: number[][] = [];
+  for (let i = 0; i <= 67; i++) for (let j = 0; j <= 3; j++) for (let k = 0; k <= 32; k++) {
+    if (!(i === 0 || i === 67 || j === 0 || j === 3 || k === 0 || k === 32)) continue;
+    pts.push([-WAD[0] / 2 + (WAD[0] * i) / 67, -WAD[1] / 2 + (WAD[1] * j) / 3, -WAD[2] / 2 + (WAD[2] * k) / 32]);
+  }
+  const q = new THREE.Quaternion(), qi = new THREE.Quaternion(), v = new THREE.Vector3();
+  const [sx, sy] = KINDS.keys!.size;
+  for (const seed of String(process.env.ZZ_SEEDS ?? "5").split(",").map(Number)) {
+    const n = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+    const world = n.engine.world;
+    let ticks = 0, keysRest = 0, inTicks = 0, in2 = 0, deepest = 0, at = "", mostAt = 0, mostTick = -1;
+    const seen = new Map<string, { ticks: number; deep: number; first: number; last: number; pot: boolean; owner: string }>();
+    const memo = new Map<string, number>();
+    for (let i = 0; i < 400000 && !world.game.over; i++) {
+      n.engine.step(1);
+      ticks++;
+      const list = world.things.list as Thing[];
+      const keys = list.find((t) => t && t.kind === "keys");
+      if (!keys || keys.where !== "table" || keys.heldBy !== null || keys.data?.path) continue;
+      keysRest++;
+      const pot = new Set((potOf(world.things) as Thing[]).map((t) => t.id));
+      qi.set(keys.q[0], keys.q[1], keys.q[2], keys.q[3]).invert();
+      let now = 0, tickDeep = 0;
+      for (const t of list) {
+        if (!t || t.kind !== "stack" || t.where !== "table" || t.heldBy !== null || t.data?.path) continue;
+        if (Math.hypot(t.p[0] - keys.p[0], t.p[2] - keys.p[2]) > 0.13 || Math.abs(t.p[1] - keys.p[1]) > 0.02) continue;
+        const key = `${t.p.join(",")}|${t.q.join(",")}|${keys.p.join(",")}|${keys.q.join(",")}`;
+        let d = memo.get(key);
+        if (d === undefined) {
+          d = 0;
+          q.set(t.q[0], t.q[1], t.q[2], t.q[3]);
+          for (const c of pts) {
+            v.set(c[0]!, c[1]!, c[2]!).applyQuaternion(q);
+            v.set(v.x + t.p[0] - keys.p[0], v.y + t.p[1] - keys.p[1], v.z + t.p[2] - keys.p[2]).applyQuaternion(qi);
+            const dd = Math.min(sx / 2 - Math.hypot(v.x, v.z), sy / 2 - Math.abs(v.y));
+            if (dd > d) d = dd;
+          }
+          memo.set(key, d);
+        }
+        if (d <= 0) continue;
+        now++;
+        if (d > tickDeep) tickDeep = d;
+        let s = seen.get(t.id); if (!s) { s = { ticks: 0, deep: 0, first: world.tick, last: world.tick, pot: pot.has(t.id), owner: String(t.owner) }; seen.set(t.id, s); }
+        s.ticks++; s.last = world.tick; if (d > s.deep) s.deep = d;
+        if (d > deepest) { deepest = d; at = `tick ${world.tick}, ${t.id} at (${t.p.map((x) => (x * 1000).toFixed(1)).join(", ")}), owner ${String(t.owner)}, in the pot ${pot.has(t.id)}; the keys at (${keys.p.map((x) => (x * 1000).toFixed(1)).join(", ")})`; }
+      }
+      if (now > 0) inTicks++;
+      if (tickDeep > 0.002) in2++;
+      if (now > mostAt) { mostAt = now; mostTick = world.tick; }
+    }
+    const rows = [...seen.entries()].sort((a, b) => b[1].ticks - a[1].ticks);
+    console.log(`KEYSIN seed ${seed}: ${ticks} ticks; the keys at rest on ${keysRest}; ticks with a stack at rest inside the keys' solid ${inTicks}; deeper than 2.0 mm on ${in2}; stacks ${seen.size}; the most at once ${mostAt} (tick ${mostTick}); THE DEEPEST ${(deepest * 1000).toFixed(2)} mm at ${at}.\n` +
+      rows.slice(0, 14).map(([id, s]) => `  ${id}: ${s.ticks} ticks (${s.first} to ${s.last}), deepest ${(s.deep * 1000).toFixed(2)} mm, in the pot at first ${s.pot}, owner ${s.owner}`).join("\n") + (rows.length > 14 ? `\n  ... ${rows.length - 14} more` : ""));
+  }
+});

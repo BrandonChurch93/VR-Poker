@@ -61,3 +61,16 @@ C. B5371 (3), THE COUNT BY THE WHOLE 6.00 mm, RUN DOWN ONCE (MEASURED, tests/zz_
   So: 42 and 83 are the moves that reach the whole 6 mm, by his count and by mine. My 43 and 84 took in one
   move each night that stops 0.004 and 0.003 mm short. My 39 and 56 were counted with the old key, which the
   mended key (424 and 879) replaced; they are not a count of moves.
+
+D. STACKS AT REST IN THE KEYS (MEASURED, the world alone, tests/zz_keysin.test.ts on e7f5dc47, 1 passed, 58.9 s;
+   a stack's box 134 x 6 x 63 mm at the world's place and turn, its faces sampled every 2 mm, against the keys'
+   solid of KINDS.keys: a round 90 mm across, 8 mm high)
+seed 5:    the keys at rest on 97,698 of 97,740 ticks; ticks with a stack at rest inside the keys' solid: 0.
+           So with the keys at the pot's middle the pot's stacks are laid clear of them; what is in the keys is the
+           moving wads alone (part A).
+seed 1987: 21,913 ticks (68,348 to 90,260), one stack: stack.Vince.21 at (-353.5, 743.0, 89.7) mm, owner Vince,
+           not of the pot, 0.15 mm inside the keys at home (-390.0, 744.0, 200.0). This is the listed "Vince's
+           second pile in the player's keys".
+THE MOVING WADS' DEPTH IN THE KEYS, seed 5 (from /tmp/wadnight.s5.e7f5dc47.raw.txt): the keys are the deepest thing
+   in 28 of the 50 rows that name them: 0.24 to 3.99 mm (3.99 mm at tick 50,273, stack.You.19, Donnie's call).
+   The keys are 8 mm high, so 4.00 mm is the most a point can be inside them: the wad's box goes through their middle.
