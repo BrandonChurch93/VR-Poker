@@ -1,4 +1,4 @@
-# Sal's second builder: tools and prints up to B4611 (Dec 8, 9:35 PM MT)
+# Sal's second builder: tools and prints up to B4611 (Dec 8, written 9:33 PM MT by the clock; the first state of this line said 9:35 PM, a time not read from the clock)
 
 Tools, scripts and prints that stood only on the builder's machine (B3599). None is in src; none draws for
 the game. Files are in `kit/notes/sal2/scratch/` under the prefix `b4611.`. No sheet key is in this commit
