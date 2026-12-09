@@ -1,0 +1,205 @@
+{
+ "what": "one sheet by lot of Vince's rough head for blind readers (lead's B4831 (2)): two rough files, two cells a row; the laugh at 13.3, 26.3 and 70 degrees, the rest at 13.3, one spoken frame at 13.3, a null row; a copy of F2's laugh at the left; rows and cells by lot; the key is in no file of the tree",
+ "commit": "9f20baea245fe241cbb0ccb222f1f982c1419c0d",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "gamesCommit": "f4a01da7e6992fd37b5ecf7b2c5b51cafe4bcb6c",
+ "drawers": {
+  "proofb29.mjs": {
+   "file": "the mouth's builder's, not in this tree",
+   "sha256": "1f6c3531f12a462a318e87678afbd0ca0ace9880c7592e7ec218ca78a7bc7ba1"
+  },
+  "far_frame.mjs": {
+   "file": "pipeline/heads/vince/tripo/far_frame.mjs",
+   "sha256": "f60c0ea3e4ce6823397fbd48f57ad6e074eb9c3435be33fc1497d44fa7eaa5dd"
+  }
+ },
+ "stills": {
+  "man": "Vince",
+  "tier": "rough",
+  "w": 1280,
+  "h": 720,
+  "eye": [
+   0,
+   1.25,
+   0.898
+  ],
+  "laughAndRest": {
+   "line": "C6.21",
+   "preset": "hand.before-draw",
+   "aim": [
+    -0.827,
+    1.26,
+    0
+   ],
+   "laughTicksAfterItsStart": 60,
+   "blinkInIt": "UNKNOWN"
+  },
+  "spoken": {
+   "preset": "night.open",
+   "seed": 2,
+   "tick": 3998,
+   "steppedByTheEnginesOwnStep": true,
+   "mouthPointLaidAtPx": "625,520",
+   "jawOpenReadBackFromThePage": "UNKNOWN: the page gives no shape back",
+   "blinkInIt": "UNKNOWN"
+  },
+  "readBackPerFile": {
+   "f1": {
+    "tick": 3998,
+    "seed": 2,
+    "lineId": "D5.08",
+    "lineSince": 3985,
+    "lineUntil": 4132,
+    "action": "idle",
+    "aim": [
+     -0.7451,
+     1.23251,
+     -0.02651
+    ],
+    "mouthPointFallsAtPx": {
+     "13.3": [
+      625,
+      520
+     ]
+    },
+    "laughTickReadBack": 60
+   },
+   "f2": {
+    "tick": 3998,
+    "seed": 2,
+    "lineId": "D5.08",
+    "lineSince": 3985,
+    "lineUntil": 4132,
+    "action": "idle",
+    "aim": [
+     -0.7451,
+     1.23251,
+     -0.02651
+    ],
+    "mouthPointFallsAtPx": {
+     "13.3": [
+      625,
+      520
+     ]
+    },
+    "laughTickReadBack": 60
+   }
+  }
+ },
+ "cells": {
+  "names": [
+   "1a",
+   "1b",
+   "2a",
+   "2b",
+   "3a",
+   "3b",
+   "4a",
+   "4b",
+   "5a",
+   "5b",
+   "6a",
+   "6b"
+  ],
+  "scaling": {
+   "laugh13.3": "the still's px x 400 to 880, y 330 to 690, not scaled",
+   "laugh26.3": "the still's px x 520 to 760, y 345 to 525, each drawn 2 by 2 (nearest)",
+   "laugh70": "the still's px x 560 to 720, y 300 to 420, each drawn 3 by 3 (nearest)",
+   "rest13.3": "the still's px x 400 to 880, y 330 to 690, not scaled",
+   "spoken13.3": "the still's px x 400 to 880, y 330 to 690, not scaled"
+  },
+  "lotsDrawnUntilNoFileStoodInOneCellInEveryRowThatHoldsBoth": 1
+ },
+ "files": {
+  "f1": {
+   "blob": "4f9b07b92a29240a6e1742e087d919c25fec1764",
+   "bytes": 3143128,
+   "path": "/dev/shm/vh/pairs/vrx/vince-head.rough.glb"
+  },
+  "f2": {
+   "blob": "20c8106fa5f1bca56ed7cdac5d80ba28ef5a1546",
+   "bytes": 3143436,
+   "path": "/dev/shm/vh/pairs/vre/vince-head.rough.glb"
+  }
+ },
+ "copyOfF2": {
+  "sha256": "867225425cad3b5038fe2e36291af5e59864e7825345c6904d2bd625e234ff50",
+  "px": [
+   1200,
+   896
+  ],
+  "drawn": [
+   840,
+   627
+  ],
+  "how": "Lanczos"
+ },
+ "reads": {
+  "laugh13.3": {
+   "pxOver8InTheWholeStill": 546,
+   "pxOver8InTheCut": 546,
+   "theirBoxXYXY": [
+    400,
+    461,
+    597,
+    544
+   ],
+   "theGreatest": 215
+  },
+  "laugh26.3": {
+   "pxOver8InTheWholeStill": 155,
+   "pxOver8InTheCut": 155,
+   "theirBoxXYXY": [
+    522,
+    411,
+    614,
+    487
+   ],
+   "theGreatest": 214
+  },
+  "laugh70": {
+   "pxOver8InTheWholeStill": 27,
+   "pxOver8InTheCut": 27,
+   "theirBoxXYXY": [
+    602,
+    381,
+    624,
+    390
+   ],
+   "theGreatest": 164
+  },
+  "rest13.3": {
+   "pxOver8InTheWholeStill": 187,
+   "pxOver8InTheCut": 187,
+   "theirBoxXYXY": [
+    523,
+    471,
+    575,
+    479
+   ],
+   "theGreatest": 172
+  },
+  "spoken13.3": {
+   "pxOver8InTheWholeStill": 265,
+   "pxOver8InTheCut": 265,
+   "theirBoxXYXY": [
+    628,
+    522,
+    700,
+    562
+   ],
+   "theGreatest": 105
+  }
+ },
+ "picture": {
+  "file": "sheet.jpg",
+  "bytes": 419695,
+  "px": [
+   1816,
+   2356
+  ],
+  "sha256": "902dde41ee460e303ae45401f0dd110cf97e70fab011eb6049c2238685ce3ee8",
+  "jpegQuality": 90
+ }
+}
