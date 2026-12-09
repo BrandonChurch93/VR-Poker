@@ -1,0 +1,238 @@
+{
+ "what": "one sheet by lot of Vince's head for blind readers: three pairs of head files in every row; four rows of the laugh (each tier at 13.3 and at 70 degrees) beside a copy of F2's laugh, two rows of the rest from the side (each tier) beside a copy of P2's side cut; rows and cells by lot; the key is in no file of the tree",
+ "commit": "b17526284ee1458e673bbe4e1cc195cc4a72d395",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "gamesCommit": "f4a01da7e6992fd37b5ecf7b2c5b51cafe4bcb6c",
+ "drawer": {
+  "file": "the mouth's builder's proofb29.mjs, not in this tree",
+  "sha256": "1f6c3531f12a462a318e87678afbd0ca0ace9880c7592e7ec218ca78a7bc7ba1"
+ },
+ "stills": {
+  "man": "Vince",
+  "line": "C6.21",
+  "preset": "hand.before-draw",
+  "laugh": {
+   "w": 1280,
+   "h": 720,
+   "from": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aim": [
+    -0.827,
+    1.26,
+    0
+   ],
+   "uprightDeg": [
+    13.3,
+    70
+   ],
+   "ticksAfterItsStart": 60,
+   "ticksReadBackFromThePage": [
+    60
+   ],
+   "stillsWithNoTickReadBack": [],
+   "blinkInIt": "UNKNOWN"
+  },
+  "side": {
+   "face": "rest",
+   "w": 960,
+   "h": 960,
+   "cam": "-0.2556,1.3468,-0.6288,-0.8544,1.3199,0.0425,29.44",
+   "theEye": "0.9 m to his left along the head's own x axis as read at the laugh's still; the head's own facing in the resting face is not read: UNKNOWN"
+  }
+ },
+ "cells": {
+  "names": [
+   "1a",
+   "1b",
+   "1c",
+   "2a",
+   "2b",
+   "2c",
+   "3a",
+   "3b",
+   "3c",
+   "4a",
+   "4b",
+   "4c",
+   "5a",
+   "5b",
+   "5c",
+   "6a",
+   "6b",
+   "6c"
+  ],
+  "13.3": "the still's own px, x 400 to 880, y 330 to 690, not scaled",
+  "70": "the still's px x 560 to 720, y 300 to 420, each drawn 3 by 3 (nearest)",
+  "side": "the still's own px x 40 to 600, y 440 to 920, not scaled",
+  "lotsDrawnUntilNoPairStoodInOneCellInEveryRow": 1
+ },
+ "pairs": {
+  "p1": {
+   "film": {
+    "blob": "c7ad6fb56ad7a72bbd654e74c56d9d18592bdc81",
+    "bytes": 9990576
+   },
+   "rough": {
+    "blob": "83483fad785a2a51de3b094bd46f2ae5352e6b7e",
+    "bytes": 3540812
+   }
+  },
+  "p2": {
+   "film": {
+    "blob": "72111dd267045354bc5684d048816b2779a702a1",
+    "bytes": 9989532
+   },
+   "rough": {
+    "blob": "b8de1b3f95d5de4ba7b3567688b892013957f8fc",
+    "bytes": 3539896
+   }
+  },
+  "p3": {
+   "film": {
+    "blob": "c7ad6fb56ad7a72bbd654e74c56d9d18592bdc81",
+    "bytes": 9990576
+   },
+   "rough": {
+    "blob": "83483fad785a2a51de3b094bd46f2ae5352e6b7e",
+    "bytes": 3540812
+   }
+  }
+ },
+ "copyOfF2": {
+  "sha256": "867225425cad3b5038fe2e36291af5e59864e7825345c6904d2bd625e234ff50",
+  "px": [
+   1200,
+   896
+  ],
+  "drawn": [
+   960,
+   716
+  ]
+ },
+ "copyOfP2": {
+  "sha256": "cfe327a0123a4fe832da0b171d87c73899ef60c6a9cfc06a035128303ef86029",
+  "px": [
+   520,
+   580
+  ],
+  "cut": "x 52 to 332, y 220 to 460, drawn twice as large, Lanczos"
+ },
+ "reads": {
+  "13.3.film": {
+   "pairTwoAgainstPairOne": {
+    "pxOver8InTheWholeStill": 6218,
+    "pxOver8InTheCut": 6218,
+    "theirBoxXYXY": [
+     412,
+     555,
+     639,
+     631
+    ]
+   },
+   "pairThreeAgainstPairOne": {
+    "pxOver8InTheWholeStill": 0,
+    "pxOver8InTheCut": 0,
+    "theirBoxXYXY": null
+   }
+  },
+  "13.3.rough": {
+   "pairTwoAgainstPairOne": {
+    "pxOver8InTheWholeStill": 7102,
+    "pxOver8InTheCut": 7102,
+    "theirBoxXYXY": [
+     414,
+     570,
+     652,
+     636
+    ]
+   },
+   "pairThreeAgainstPairOne": {
+    "pxOver8InTheWholeStill": 0,
+    "pxOver8InTheCut": 0,
+    "theirBoxXYXY": null
+   }
+  },
+  "70.film": {
+   "pairTwoAgainstPairOne": {
+    "pxOver8InTheWholeStill": 169,
+    "pxOver8InTheCut": 169,
+    "theirBoxXYXY": [
+     604,
+     396,
+     639,
+     404
+    ]
+   },
+   "pairThreeAgainstPairOne": {
+    "pxOver8InTheWholeStill": 0,
+    "pxOver8InTheCut": 0,
+    "theirBoxXYXY": null
+   }
+  },
+  "70.rough": {
+   "pairTwoAgainstPairOne": {
+    "pxOver8InTheWholeStill": 195,
+    "pxOver8InTheCut": 195,
+    "theirBoxXYXY": [
+     604,
+     392,
+     642,
+     405
+    ]
+   },
+   "pairThreeAgainstPairOne": {
+    "pxOver8InTheWholeStill": 0,
+    "pxOver8InTheCut": 0,
+    "theirBoxXYXY": null
+   }
+  },
+  "side.film": {
+   "pairTwoAgainstPairOne": {
+    "pxOver8InTheWholeStill": 198,
+    "pxOver8InTheCut": 198,
+    "theirBoxXYXY": [
+     186,
+     736,
+     203,
+     797
+    ]
+   },
+   "pairThreeAgainstPairOne": {
+    "pxOver8InTheWholeStill": 0,
+    "pxOver8InTheCut": 0,
+    "theirBoxXYXY": null
+   }
+  },
+  "side.rough": {
+   "pairTwoAgainstPairOne": {
+    "pxOver8InTheWholeStill": 255,
+    "pxOver8InTheCut": 255,
+    "theirBoxXYXY": [
+     177,
+     725,
+     205,
+     799
+    ]
+   },
+   "pairThreeAgainstPairOne": {
+    "pxOver8InTheWholeStill": 0,
+    "pxOver8InTheCut": 0,
+    "theirBoxXYXY": null
+   }
+  }
+ },
+ "picture": {
+  "file": "sheet.jpg",
+  "bytes": 736065,
+  "px": [
+   2664,
+   2596
+  ],
+  "sha256": "61d23840122684a622f6c5312114573f418eba467a6a9c133e4245604c08b2b0",
+  "jpegQuality": 90
+ }
+}
