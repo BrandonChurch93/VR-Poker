@@ -146,14 +146,22 @@ print_lips_measured_with_a_trial_laid_f1p_and_standing.json.
   trial_h1b_read_*.json, suite_rows_h1b_gate_*.json,
   gates_on_trial_h1b_on_the_joiners_tip_0c9c5c51.log.txt.
 
-## The lips' skin beside the picture-left mouth corner
+## The picture-left mouth corner
 
-- The folder's rows of B4327 (4), red by value on the standing
-  pair (the bar: open by no more than 0.6 mm at 0.5 to 2 mm
-  inside the corner): the corner at picture left, rough at the
-  page's closed smile 4.78 mm, film at the laugh's hold 3.82 mm.
-  (The picture-right rows, 6.09, 1.27 and 4.53 mm, are the slit's
-  end.) No trial drawn yet on this line.
+- Row 4's stripe (both readers of sheet m343, B4535): on rough at
+  the carried hold, box 727,532 to 733,543, 42 px of the head's
+  skin drawn at Lum 82.2 against 142.5 in the paint, leaning down
+  20.9 degrees, 27 of them with the head's skin next behind
+  (MEASURED, 445430a5, row_4_left_corner_patch_stripe_px_by_part_
+  at_the_carried_hold_rough_gl.json). Not the slit's end. No trial
+  drawn yet. The pale block under it is the light's.
+- The folder's rows of B4327 (4) at picture left are red by value
+  (film at the laugh's hold 3.82 mm, rough at the closed smile
+  4.78 mm against 0.6 mm) but, by the rows' own note in
+  shapes.test.mjs, name no seen thing: the film row is of a hold
+  with a jaw, where the edge is the open mouth's and the bar says
+  nothing; the rough's loop lies behind the lips' roll. STATED
+  from that note. They stay red by name.
 
 ## The mouth, by the readers' sheets
 
