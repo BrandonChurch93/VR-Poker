@@ -1,0 +1,68 @@
+/tmp/salB/flap/sal-head.rough.glb: sha256 a25104b6fcfe7a826bdc047ff6287a7fc4734a2a17c868cae6f0a95b5677bf8e
+bars (B4002): width share 0.50 to 0.70, greatest height share 0.25 to 0.40
+
+== level (+0.0 degrees over the level): columns 180 of 0.50 mm; the upper row seen in 127, x -30.25 to +32.75; its greatest seen height 9.75 mm, median 6.00
+the lower strip seen in 73 columns, x -16.75 to +20.75; width share 0.575; greatest 2.02 mm at x +17.75 = share 0.207; median 1.20 mm = share 0.200
+seen columns stopped at their top by the window (the upper tips or the rim) and not by the lower row's own tops: 0 of 73
+by 4 mm of x: the mean of the crest, the lower tops, the window's top, the seen height (mm; '-' where no column is seen); v is up
+  x -32 to -28: crest  -84.89  lower tops  -91.95  window's top  -78.33  seen in  0 of 8  height -  tops under the crest by 6.38
+  x -28 to -24: crest  -86.79  lower tops  -90.24  window's top  -75.13  seen in  0 of 8  height -  tops under the crest by 3.45
+  x -24 to -20: crest  -86.86  lower tops  -88.60  window's top  -75.67  seen in  0 of 8  height -  tops under the crest by 1.74
+  x -20 to -16: crest  -87.09  lower tops  -87.64  window's top  -75.05  seen in  2 of 8  height mean 0.41 greatest 0.57  tops under the crest by 0.88
+  x -16 to -12: crest  -87.00  lower tops  -86.65  window's top  -75.00  seen in  6 of 8  height mean 0.43 greatest 0.68  tops under the crest by -0.09
+  x -12 to  -8: crest  -87.34  lower tops  -86.39  window's top  -75.65  seen in  8 of 8  height mean 0.95 greatest 1.20
+  x  -8 to  -4: crest  -87.33  lower tops  -86.26  window's top  -76.04  seen in  8 of 8  height mean 1.07 greatest 1.23
+  x  -4 to  +0: crest  -87.11  lower tops  -86.29  window's top  -76.04  seen in  8 of 8  height mean 0.82 greatest 0.94
+  x  +0 to  +4: crest  -87.03  lower tops  -86.19  window's top  -75.78  seen in  7 of 8  height mean 1.02 greatest 1.39  tops under the crest by 0.41
+  x  +4 to  +8: crest  -87.53  lower tops  -86.03  window's top  -75.94  seen in  8 of 8  height mean 1.50 greatest 1.93
+  x  +8 to +12: crest  -87.64  lower tops  -85.81  window's top  -75.94  seen in  8 of 8  height mean 1.83 greatest 1.90
+  x +12 to +16: crest  -87.29  lower tops  -85.73  window's top  -75.09  seen in  8 of 8  height mean 1.56 greatest 1.80
+  x +16 to +20: crest  -86.85  lower tops  -85.20  window's top  -75.06  seen in  8 of 8  height mean 1.65 greatest 2.02
+  x +20 to +24: crest  -86.70  lower tops  -86.64  window's top  -75.46  seen in  2 of 8  height mean 0.50 greatest 0.66  tops under the crest by 0.09
+  x +24 to +28: crest  -86.64  lower tops  -87.66  window's top  -75.42  seen in  0 of 8  height -  tops under the crest by 1.02
+  x +28 to +32: crest  -86.60  lower tops  -89.62  window's top  -75.19  seen in  0 of 8  height -  tops under the crest by 3.01
+  x +32 to +36: crest  -86.47  lower tops  -93.23  window's top  -83.60  seen in  0 of 8  height -  tops under the crest by 6.80
+the lower row's tops raised straight up by d mm (a reckoning on the lines, not a fit):
+  d 0.00: strip 73 columns, width share 0.575 (in), greatest 2.02 mm = share 0.207 (OUT), median share 0.200; least room between the lower tops and the upper tips 9.70 mm
+  d 0.10: strip 74 columns, width share 0.583 (in), greatest 2.12 mm = share 0.217 (OUT), median share 0.214; least room between the lower tops and the upper tips 9.60 mm
+  d 0.20: strip 75 columns, width share 0.591 (in), greatest 2.22 mm = share 0.228 (OUT), median share 0.228; least room between the lower tops and the upper tips 9.50 mm
+  d 0.30: strip 81 columns, width share 0.638 (in), greatest 2.32 mm = share 0.238 (OUT), median share 0.223; least room between the lower tops and the upper tips 9.40 mm
+  d 0.40: strip 83 columns, width share 0.654 (in), greatest 2.42 mm = share 0.248 (OUT), median share 0.230; least room between the lower tops and the upper tips 9.30 mm
+  d 0.50: strip 83 columns, width share 0.654 (in), greatest 2.52 mm = share 0.258 (in), median share 0.247; least room between the lower tops and the upper tips 9.20 mm
+  d 0.60: strip 85 columns, width share 0.669 (in), greatest 2.62 mm = share 0.269 (in), median share 0.262; least room between the lower tops and the upper tips 9.10 mm
+  d 0.80: strip 88 columns, width share 0.693 (in), greatest 2.82 mm = share 0.289 (in), median share 0.293; least room between the lower tops and the upper tips 8.90 mm
+  d 1.00: strip 89 columns, width share 0.701 (OUT), greatest 3.02 mm = share 0.310 (in), median share 0.325; least room between the lower tops and the upper tips 8.70 mm
+  d 1.50: strip 90 columns, width share 0.709 (OUT), greatest 3.52 mm = share 0.361 (in), median share 0.408; least room between the lower tops and the upper tips 8.20 mm
+
+== seat (+0.44 degrees over the level): columns 180 of 0.50 mm; the upper row seen in 130, x -30.75 to +33.75; its greatest seen height 9.64 mm, median 5.89
+the lower strip seen in 74 columns, x -16.75 to +20.75; width share 0.569; greatest 2.18 mm at x +17.75 = share 0.226; median 1.34 mm = share 0.227
+seen columns stopped at their top by the window (the upper tips or the rim) and not by the lower row's own tops: 0 of 74
+by 4 mm of x: the mean of the crest, the lower tops, the window's top, the seen height (mm; '-' where no column is seen); v is up
+  x -32 to -28: crest  -85.11  lower tops  -91.96  window's top  -77.28  seen in  0 of 8  height -  tops under the crest by 6.08
+  x -28 to -24: crest  -87.10  lower tops  -90.32  window's top  -75.29  seen in  0 of 8  height -  tops under the crest by 3.22
+  x -24 to -20: crest  -87.19  lower tops  -88.75  window's top  -75.88  seen in  0 of 8  height -  tops under the crest by 1.55
+  x -20 to -16: crest  -87.43  lower tops  -87.81  window's top  -75.29  seen in  2 of 8  height mean 0.58 greatest 0.73  tops under the crest by 0.69
+  x -16 to -12: crest  -87.36  lower tops  -86.86  window's top  -75.26  seen in  7 of 8  height mean 0.55 greatest 0.84  tops under the crest by -0.18
+  x -12 to  -8: crest  -87.72  lower tops  -86.61  window's top  -75.93  seen in  8 of 8  height mean 1.10 greatest 1.36
+  x  -8 to  -4: crest  -87.72  lower tops  -86.50  window's top  -76.33  seen in  8 of 8  height mean 1.22 greatest 1.38
+  x  -4 to  +0: crest  -87.50  lower tops  -86.53  window's top  -76.34  seen in  8 of 8  height mean 0.97 greatest 1.08
+  x  +0 to  +4: crest  -87.42  lower tops  -86.44  window's top  -76.08  seen in  7 of 8  height mean 1.16 greatest 1.54  tops under the crest by 0.27
+  x  +4 to  +8: crest  -87.92  lower tops  -86.28  window's top  -76.24  seen in  8 of 8  height mean 1.64 greatest 2.07
+  x  +8 to +12: crest  -88.02  lower tops  -86.04  window's top  -76.23  seen in  8 of 8  height mean 1.98 greatest 2.05
+  x +12 to +16: crest  -87.66  lower tops  -85.94  window's top  -75.37  seen in  8 of 8  height mean 1.71 greatest 1.96
+  x +16 to +20: crest  -87.21  lower tops  -85.39  window's top  -75.31  seen in  8 of 8  height mean 1.83 greatest 2.18
+  x +20 to +24: crest  -87.04  lower tops  -86.80  window's top  -75.69  seen in  2 of 8  height mean 0.69 greatest 0.84  tops under the crest by -0.10
+  x +24 to +28: crest  -86.97  lower tops  -87.78  window's top  -75.60  seen in  0 of 8  height -  tops under the crest by 0.82
+  x +28 to +32: crest  -86.91  lower tops  -89.65  window's top  -75.31  seen in  0 of 8  height -  tops under the crest by 2.74
+  x +32 to +36: crest  -86.56  lower tops  -93.20  window's top  -80.70  seen in  0 of 8  height -  tops under the crest by 6.54
+the lower row's tops raised straight up by d mm (a reckoning on the lines, not a fit):
+  d 0.00: strip 74 columns, width share 0.569 (in), greatest 2.18 mm = share 0.226 (OUT), median share 0.227; least room between the lower tops and the upper tips 9.65 mm
+  d 0.10: strip 79 columns, width share 0.608 (in), greatest 2.28 mm = share 0.237 (OUT), median share 0.229; least room between the lower tops and the upper tips 9.55 mm
+  d 0.20: strip 82 columns, width share 0.631 (in), greatest 2.38 mm = share 0.247 (OUT), median share 0.231; least room between the lower tops and the upper tips 9.45 mm
+  d 0.30: strip 83 columns, width share 0.638 (in), greatest 2.48 mm = share 0.257 (in), median share 0.243; least room between the lower tops and the upper tips 9.35 mm
+  d 0.40: strip 85 columns, width share 0.654 (in), greatest 2.58 mm = share 0.268 (in), median share 0.256; least room between the lower tops and the upper tips 9.25 mm
+  d 0.50: strip 87 columns, width share 0.669 (in), greatest 2.68 mm = share 0.278 (in), median share 0.273; least room between the lower tops and the upper tips 9.15 mm
+  d 0.60: strip 88 columns, width share 0.677 (in), greatest 2.78 mm = share 0.288 (in), median share 0.290; least room between the lower tops and the upper tips 9.05 mm
+  d 0.80: strip 89 columns, width share 0.685 (in), greatest 2.98 mm = share 0.309 (in), median share 0.324; least room between the lower tops and the upper tips 8.85 mm
+  d 1.00: strip 89 columns, width share 0.685 (in), greatest 3.18 mm = share 0.330 (in), median share 0.358; least room between the lower tops and the upper tips 8.65 mm
+  d 1.50: strip 90 columns, width share 0.692 (in), greatest 3.68 mm = share 0.382 (in), median share 0.442; least room between the lower tops and the upper tips 8.15 mm
