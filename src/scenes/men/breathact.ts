@@ -33,9 +33,9 @@ export const BREATH_ROWS: Readonly<Record<string, { pulseMs: number }>> = {
 };
 
 /** The chest's rise at the act's top, metres (under 0: it sinks as he breathes out). */
-export const BREATH_ACT_CHEST_M = -0.004;
+export const BREATH_ACT_CHEST_M = -0.008;
 /** The head's pitch at the act's top on top of the face's own, radians (over 0: the face points lower). */
-export const BREATH_ACT_DIP_RAD = 0.05;
+export const BREATH_ACT_DIP_RAD = 0.1;
 /** The act's size by the body's steps, from the step before its top. */
 export const BREATH_ACT_SHAPE: readonly number[] = [0.5, 1, 0.6, 0.3, 0.1];
 
