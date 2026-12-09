@@ -82,3 +82,18 @@ All twelve are over the bar. G2 on the base: the place at tick 124 holds the coa
 1. These words pushed. 2. The row file tests/scene.sal.gap.browser.test.ts (G1 and G2 by the rules above), seen red on the base,
 committed and pushed. 3. The means in one line to the lead, then ONE trial in the cloth's files alone. 4. The sheet of 4 and 4 by
 lot plus a row with the same picture twice drawn anew, with the question on the notch at ticks 0 and 58.
+
+## Addendum, Dec 9, 1:43 PM MT (B5303; written after the build, nothing of a bar moved by it)
+
+- G1 stays on the print's WHOLE count (B5303 (2)); the row prints the split beside it (runs ending on other cloth; runs ending
+  on the left wing itself). My default of counting only runs that end on other cloth was ruled NO.
+- G2's place, amended and taken by B5303 (3): every seen px of the added faces, not only those between the wing and his cloth. It
+  asks more, not less. On the base the place holds 0 px, so G2's 12 rows passed there on nothing: G2 was NOT seen failing on the
+  base (MEASURED, /tmp/k/gap/row.sh base, commit 72aeff69: 12 failed | 12 passed; G1 the print's twelve numbers).
+- Printed beside for each cell (B5303 (4)): the wing px hidden by the added faces; the head px covered, and how many of them
+  outside the gap; G1 with the added faces not drawn.
+- The means (one line, mailed 1:14 PM): new coat cloth faces added to the mesh sal_jacket in both body files, no standing point
+  moved. The ONE build: b08f1966 on agent/sal2-gap-trial, unnamed.
+- Not foreseen: `npm run sal:cap` found the cap's depth on the built rough body at 34 mm (it held 36 mm). 7 of the 122 faces of
+  rough's tick 124 part are left out, being the ones tests/scene.sal.rough-cull.test.ts would count (11 points).
+- Tools of this trial: scratch/b5276.*.txt beside this file (the lot's key is not among them).

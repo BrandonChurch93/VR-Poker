@@ -1,0 +1,10 @@
+import sys, numpy as np; sys.path.insert(0, '/tmp/k/gap'); from ev import draws
+for d in draws():
+    x0, y0, x1, y1 = d.win; w = np.zeros_like(d.lw); w[max(0, y0):y1 + 1, max(0, x0):x1 + 1] = True
+    s = d.name
+    for k in ('sal_jacket', 'sal_waistcoat', 'sal_tie', 'sal_shirt', 'sal_body'):
+        m = w & (d.kind == k) & (d.FZ > 0.1)
+        if not m.sum(): continue
+        R = np.c_[d.WX[m], d.WY[m], d.WZ[m]]; F = np.c_[d.FX[m], d.FY[m], d.FZ[m]]; e = (d.room(F) - R) * 1000
+        s += f" | {k} n {int(m.sum())} off mean {np.round(e.mean(0), 1).tolist()} rms {np.sqrt((e ** 2).sum(1).mean()):.1f}"
+    print(s)

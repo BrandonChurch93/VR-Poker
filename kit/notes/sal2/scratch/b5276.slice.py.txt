@@ -1,0 +1,42 @@
+# slice.py <tier> [lid.json]: cuts of the cloth's meshes in the body's file frame, with the head px of the gap (all draws of the tier) put into that frame
+import sys, json, numpy as np; sys.path.insert(0, '/tmp/k/gap'); from glb import load, acc; from ev import draws
+import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+from wing import prim, leftwing
+tier = sys.argv[1]; g, bin_, _ = load(f'public/assets/men/sal-body.{tier}.glb')
+def mesh(n):
+    p = prim(g, n); return acc(g, bin_, p['attributes']['POSITION']).astype(float), acc(g, bin_, p['indices']).reshape(-1, 3).astype(int)
+names = ['sal_jacket', 'sal_shirt', 'sal_waistcoat', 'sal_tie'] if tier == 'film' else ['sal_jacket', 'sal_body']
+col = dict(sal_jacket='saddlebrown', sal_shirt='goldenrod', sal_waistcoat='purple', sal_tie='green', sal_body='goldenrod', WING='red', LID='deepskyblue')
+M = {n: mesh(n) for n in names}; Pw, Nw, Tw, pid = leftwing(tier); M['WING'] = (Pw, Tw)
+if len(sys.argv) > 2:
+    L = json.load(open(sys.argv[2])); M['LID'] = (np.array(L['P'], float), np.array(L['T'], int))
+def cut(P, T, ax, v):
+    d = P[:, ax] - v; segs = []
+    for t in T:
+        s = d[t]
+        if s.min() > 0 or s.max() < 0: continue
+        pts = []
+        for a, b in ((0, 1), (1, 2), (2, 0)):
+            if (s[a] > 0) != (s[b] > 0): k = s[a] / (s[a] - s[b]); pts.append(P[t[a]] + k * (P[t[b]] - P[t[a]]))
+        if len(pts) == 2: segs.append(pts)
+    return segs
+G = {}
+for d in draws('^' + tier[0]):
+    fp, ys, xs = d.pxfile(d.gaphead); G[d.name] = fp
+gc = {'t0': 'black', 't58': 'magenta', 't124': 'blue'}
+def panel(axp, ax, v, xl, yl, tol=0.004):
+    o = [k for k in range(3) if k != ax]
+    for n, (P, T) in M.items():
+        sel = T[(P[T][:, :, o[0]].max(1) > xl[0]) & (P[T][:, :, o[0]].min(1) < xl[1]) & (P[T][:, :, o[1]].max(1) > yl[0]) & (P[T][:, :, o[1]].min(1) < yl[1])]
+        for a, b in cut(P, sel, ax, v): axp.plot([a[o[0]], b[o[0]]], [a[o[1]], b[o[1]]], color=col[n], lw=2.2 if n == 'LID' else (1.6 if n == 'WING' else 0.9))
+    for nm, fp in G.items():
+        m = np.abs(fp[:, ax] - v) < tol
+        axp.scatter(fp[m, o[0]], fp[m, o[1]], s=5, color=gc[nm.split('_')[1]], marker='x' if 's_' in nm else 'o', linewidths=0.5)
+    axp.set_xlim(*xl); axp.set_ylim(*yl); axp.set_aspect('equal'); axp.grid(alpha=.3); axp.set_title(f"{tier} cut {'xyz'[ax]} = {v:.3f}: {'xyz'[o[0]]} against {'xyz'[o[1]]}", fontsize=8); axp.tick_params(labelsize=6)
+fig, axs = plt.subplots(3, 4, figsize=(26, 19))
+for k, y in enumerate([1.00, 1.02, 1.035, 1.045, 1.05, 1.055, 1.06, 1.07]): panel(axs.flat[k], 1, y, (0.06, 0.16), (0.0, 0.24))
+for k, z in enumerate([0.03, 0.06, 0.09, 0.12]): panel(axs.flat[8 + k], 2, z, (0.07, 0.17), (0.96, 1.10), tol=0.008)
+plt.tight_layout(); plt.savefig(f'/tmp/k/gap/slice.{tier}{".lid" if len(sys.argv) > 2 else ""}.png', dpi=70); print('wrote')
+fig, axs = plt.subplots(2, 4, figsize=(26, 13))
+for k, z in enumerate([0.14, 0.155, 0.17, 0.18, 0.19, 0.20, 0.21, 0.22]): panel(axs.flat[k], 2, z, (0.06, 0.15), (0.99, 1.09), tol=0.004)
+plt.tight_layout(); plt.savefig(f'/tmp/k/gap/slicez.{tier}{".lid" if len(sys.argv) > 2 else ""}.png', dpi=70)

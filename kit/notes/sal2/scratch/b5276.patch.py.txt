@@ -1,0 +1,74 @@
+# patch.py <tier> <lid.json[@one@ex,ey,ez]>[+<lid.json…>] <in.glb> <out.glb>: the lid's faces ADDED to mesh sal_jacket of a body file. No standing point, normal, uv, weight or face
+# of any mesh is changed; the jacket's six views are written longer in place and every later view moves down the file. rough: the coat's material is
+# one-sided, so each added face is written twice (both windings, the second with its own points and turned normals), put before the shadow set
+# (extras.shadowDraw.start moves by the added indices; the shadow set itself is as it was: the added faces cast no shadow in rough).
+import sys, json, struct, numpy as np
+tier, lidf, src, dst = sys.argv[1:5]
+EYE = np.array([-0.002, 1.55, 1.656])  # the close eye at tick 0 in the body's file frame (ev.py)
+b = open(src, 'rb').read(); assert b[:4] == b'glTF'
+jl = struct.unpack('<I', b[12:16])[0]; J = json.loads(b[20:20 + jl]); bo = 20 + jl; bl = struct.unpack('<I', b[bo:bo + 4])[0]; assert b[bo + 4:bo + 8] == b'BIN\x00'; BIN = b[bo + 8:bo + 8 + bl]
+assert bo + 8 + bl == len(b) and len(J['buffers']) == 1
+mi = [i for i, m in enumerate(J['meshes']) if m['name'] == 'sal_jacket']; assert len(mi) == 1; prim = J['meshes'][mi[0]]['primitives']; assert len(prim) == 1; prim = prim[0]
+A, V = J['accessors'], J['bufferViews']
+acc = {k: prim['attributes'][k] for k in ('POSITION', 'NORMAL', 'TEXCOORD_0', 'JOINTS_0', 'WEIGHTS_0')}; acc['idx'] = prim['indices']; assert set(prim['attributes']) == set(acc) - {'idx'}
+DT = {5126: ('<f4', 4), 5121: ('u1', 1), 5125: ('<u4', 4), 5123: ('<u2', 2)}; NC = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}
+def rd(a):
+    a = A[a]; v = V[a['bufferView']]; assert not a.get('byteOffset') and not v.get('byteStride'); dt, sz = DT[a['componentType']]; n = NC[a['type']]
+    assert v['byteLength'] == a['count'] * n * sz, (v, a)
+    return np.frombuffer(BIN, dt, a['count'] * n, v['byteOffset']).reshape(a['count'], n).copy()
+D = {k: rd(a) for k, a in acc.items()}
+views = {A[a]['bufferView']: k for k, a in acc.items()}; assert len(views) == 6
+for i, a in enumerate(A): assert a.get('bufferView') not in views or i in acc.values(), ('a view of the jacket is shared', i)
+n0 = len(D['POSITION']); P = []; T = []; ONE = []; EYES = []
+for part in lidf.split('+'):
+    f, *opt = part.split('@'); L = json.load(open(f)); T += [[a + len(P), b_ + len(P), c + len(P)] for a, b_, c in L['T']]; ONE += [bool(opt)] * len(L['T']); EYES += [[float(x) for x in opt[1].split(',')] if opt else EYE.tolist()] * len(L['T']); P += L['P']
+P = np.array(P, float); T = np.array(T, int); ONE = np.array(ONE); EYES = np.array(EYES)
+# facing: each added face turned toward the eye
+fn = np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]); c = P[T].mean(1); flip = ((EYES - c) * fn).sum(1) < 0; T[flip] = T[flip][:, [0, 2, 1]]; fn[flip] *= -1
+vn = np.zeros_like(P)
+for k in range(3): np.add.at(vn, T[:, k], fn)
+ln = np.linalg.norm(vn, axis=1); bad = ln < 1e-12; vn[bad] = [0, 0, 1]; vn /= np.linalg.norm(vn, axis=1)[:, None]
+# uv: one affine map from the place to the uv, over the coat's points within 30 mm of the added points (the largest group by uv)
+jp = D['POSITION'].astype(float); d = np.sqrt(((jp[:, None, :] - P[None, :, :]) ** 2).sum(2)); near = d.min(1) < 0.03; nearest = d.argmin(0)
+uv = D['TEXCOORD_0'].astype(float); med = np.median(uv[near], 0); grp = near & (np.abs(uv - med).max(1) < 0.08)
+if grp.sum() < 8: grp = np.zeros(len(jp), bool); grp[np.argsort(d.min(1))[:8]] = True
+M = np.linalg.lstsq(np.c_[jp[grp], np.ones(grp.sum())], uv[grp], rcond=None)[0]; res = np.c_[jp[grp], np.ones(grp.sum())] @ M - uv[grp]
+nuv = np.c_[P, np.ones(len(P))] @ M
+if np.ptp(uv[grp], 0).max() < 0.05: nuv = uv[nearest]  # a coat with no spread of uv there (rough): the nearest coat point's own uv
+names = [J['nodes'][j].get('name') for j in J['skins'][0]['joints']]; ch = names.index('chest'); nj = D['JOINTS_0'][nearest]; nw = D['WEIGHTS_0'][nearest]
+print(f"  the nearest coat points' own bones: {int(((nj[:, 0] == ch) & (nw[:, 0] == 1)).sum())} of {len(P)} hang on the chest alone; every added point is given the chest alone (joint {ch}, weight 1), as the wing has")
+jo = np.tile(np.array([ch, 0, 0, 0], 'u1'), (len(P), 1)); we = np.tile(np.array([1, 0, 0, 0], '<f4'), (len(P), 1))
+print(f"{tier}: sal_jacket {n0} points, {len(D['idx']) // 3} faces (indices {len(D['idx'])}); the lid {len(P)} points, {len(T)} faces, {int(flip.sum())} turned to face the eye, {int(bad.sum())} points with no facing")
+print(f"  uv: affine over {int(grp.sum())} of {int(near.sum())} coat points within 30 mm; residual rms {float(np.sqrt((res ** 2).sum(1).mean())):.4f}, most {float(np.abs(res).max()):.4f}; added uv {nuv.min(0).round(3).tolist()}..{nuv.max(0).round(3).tolist()} (the coat's own there {uv[grp].min(0).round(3).tolist()}..{uv[grp].max(0).round(3).tolist()})")
+print(f"  bones: joints {sorted(set(map(tuple, jo.tolist())))}, weights {sorted(set(map(tuple, we.round(4).tolist())))}; skin joint names {[J['nodes'][J['skins'][0]['joints'][j]].get('name') for j in sorted(set(jo[:, 0].tolist()))]}")
+assert (we[:, 0] == 1).all() and (we[:, 1:] == 0).all(), 'an added point would hang on two bones'
+NP, NN, NU, NJ, NW, NT = P, vn, nuv, jo, we, T + n0
+node = [nd for nd in J['nodes'] if nd.get('name') == 'sal_jacket'][0]; sd = (node.get('extras') or {}).get('shadowDraw'); mat = J['materials'][prim['material']]
+if not mat.get('doubleSided'):
+    two = T[~ONE]; used = np.unique(two); re = np.full(len(P), -1); re[used] = np.arange(len(used)) + n0 + len(P)
+    NP = np.r_[P, P[used]]; NN = np.r_[vn, -vn[used]]; NU = np.r_[nuv, nuv[used]]; NJ = np.r_[jo, jo[used]]; NW = np.r_[we, we[used]]; NT = np.r_[T + n0, re[two[:, [0, 2, 1]]]]
+    print(f"  the coat's material is one-sided: {len(two)} added faces written twice (both windings), {int(ONE.sum())} once, turned to the eye named for them; {len(NT)} faces, {len(NP)} points")
+idx = D['idx'].reshape(-1); add = NT.reshape(-1).astype(idx.dtype)
+if sd:
+    assert sd['start'] + sd['count'] == len(idx); idx = np.r_[idx[:sd['start']], add, idx[sd['start']:]]; was = dict(sd); sd['start'] += len(add); print(f"  shadowDraw {was} -> {sd} (the shadow set's own indices as they were)")
+else: idx = np.r_[idx, add]
+new = {'POSITION': np.r_[D['POSITION'], NP.astype('<f4')], 'NORMAL': np.r_[D['NORMAL'], NN.astype('<f4')], 'TEXCOORD_0': np.r_[D['TEXCOORD_0'], NU.astype('<f4')], 'JOINTS_0': np.r_[D['JOINTS_0'], NJ.astype('u1')], 'WEIGHTS_0': np.r_[D['WEIGHTS_0'], NW.astype('<f4')], 'idx': idx.reshape(-1, 1)}
+for k in ('POSITION', 'NORMAL', 'TEXCOORD_0', 'JOINTS_0', 'WEIGHTS_0'): assert (new[k][:n0] == D[k]).all() and new[k].dtype == D[k].dtype
+# the bin made again: every view in the file's order, the jacket's six longer
+order = sorted(range(len(V)), key=lambda i: V[i]['byteOffset']); end = 0
+for i in order: assert V[i]['byteOffset'] >= end, ('views overlap', i); end = V[i]['byteOffset'] + V[i]['byteLength']
+out = bytearray(); same = 0
+for i in order:
+    v = V[i]; data = new[views[i]].tobytes() if i in views else BIN[v['byteOffset']:v['byteOffset'] + v['byteLength']]
+    while len(out) % 4: out.append(0)
+    if i not in views: same += 1
+    v['byteOffset'] = len(out); v['byteLength'] = len(data); out += data
+while len(out) % 4: out.append(0)
+for k, a in acc.items(): A[a]['count'] = int(new[k].shape[0])
+pa = A[acc['POSITION']]; pa['min'] = [float(x) for x in new['POSITION'].min(0)]; pa['max'] = [float(x) for x in new['POSITION'].max(0)]
+J['buffers'][0]['byteLength'] = len(out)
+js = json.dumps(J, separators=(',', ':')).encode()
+while len(js) % 4: js += b' '
+g = b'glTF' + struct.pack('<II', 2, 12 + 8 + len(js) + 8 + len(out)) + struct.pack('<I', len(js)) + b'JSON' + js + struct.pack('<I', len(out)) + b'BIN\x00' + bytes(out)
+open(dst, 'wb').write(g)
+print(f"  {dst}: {len(g)} bytes (was {len(b)}); bin {len(out)} (was {bl}); {same} views carried byte for byte; sal_jacket now {new['POSITION'].shape[0]} points, {len(idx) // 3} faces")

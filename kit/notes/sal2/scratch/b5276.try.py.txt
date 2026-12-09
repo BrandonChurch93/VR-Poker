@@ -1,0 +1,31 @@
+# try.py <lid.film.json> <lid.rough.json> [pic prefix]: the sheet read against the 12 base draws, off the page (the base's own depth per px; the chest holds stiff to 0.2 mm)
+import sys, json, numpy as np; sys.path.insert(0, '/tmp/k/gap'); from ev import draws
+from PIL import Image
+L = {'film': json.load(open(sys.argv[1])), 'rough': json.load(open(sys.argv[2]))}
+def runs(d, lw, cloth, head):
+    x0, y0, x1, y1 = d.win; n = 0; nw = 0; m = np.zeros_like(lw)
+    for y in range(max(0, y0), min(d.H, y1 + 1)):
+        x = max(1, x0)
+        while x < min(d.W - 1, x1 + 1):
+            if lw[y, x - 1] and not cloth[y, x]:
+                e = x
+                while e < d.W and not cloth[y, e] and e - x < 80: e += 1
+                if e < d.W and cloth[y, e] and e - x < 80:
+                    h = int(head[y, x:e].sum()); n += h; m[y, x:e] = head[y, x:e]
+                    if lw[y, e]: nw += h
+                x = max(e, x + 1)
+            else: x += 1
+    return n, nw, m
+tot = [0, 0, 0]
+for d in draws():
+    Ld = L[d.t]; res, front, Z = d.read(Ld['P'], Ld['T'])
+    cloth0 = np.isin(d.kind, ['sal_shirt', 'sal_jacket', 'sal_waistcoat', 'sal_tie', 'sal_body', 'wing', 'LWING'])
+    b, bw, _ = runs(d, d.lw, cloth0, d.head); n, nw, m = runs(d, d.lw & ~front, cloth0 | front, d.head & ~front)
+    tot[0] += b; tot[1] += n; tot[2] += n - nw
+    print(f"{d.name}: G1 base {b} (of which the run ends on the left wing itself {bw}); with the sheet {n} (ends on the left wing {nw}); the sheet shows on {res['lidPx']} px, before: {res['hid']}; left wing px {int(d.lw.sum())} -> {int((d.lw & ~front).sum())}")
+    if len(sys.argv) > 3:
+        st = np.asarray(Image.open(f'/tmp/k/print/{d.name}/{d.t}.still.png').convert('RGB')).copy(); x0, y0, x1, y1 = d.win
+        a = st.copy(); a[front] = (a[front] * 0.3 + np.array([0, 160, 255]) * 0.7).astype(np.uint8); a[m] = [255, 0, 0]
+        c = lambda im: Image.fromarray(im[max(0, y0):y1 + 1, max(0, x0):x1 + 1]).resize(((x1 - x0 + 1) * 4, (y1 - max(0, y0) + 1) * 4), Image.NEAREST)
+        w = c(st); o = Image.new('RGB', (w.width * 2 + 8, w.height), 'white'); o.paste(w, (0, 0)); o.paste(c(a), (w.width + 8, 0)); o.save(f'{sys.argv[3]}.{d.name}.png')
+print('sum of the 12: base', tot[0], 'with the sheet', tot[1], 'not counting runs that end on the left wing itself', tot[2])

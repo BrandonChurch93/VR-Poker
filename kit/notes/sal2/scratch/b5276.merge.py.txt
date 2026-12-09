@@ -1,0 +1,5 @@
+import sys, json, numpy as np
+out = sys.argv[1]; P = []; T = []
+for f in sys.argv[2:]:
+    L = json.load(open(f)); n = len(P); P += L['P']; T += [[a + n, b + n, c + n] for a, b, c in L['T']]
+json.dump(dict(P=P, T=T, parts=sys.argv[2:]), open(out, 'w')); print(out, 'points', len(P), 'faces', len(T))

@@ -1,0 +1,28 @@
+import sys, json, re, numpy as np
+from PIL import Image
+d, t = sys.argv[1], sys.argv[2]
+L = lambda n: np.asarray(Image.open(f'{d}/{t}.{n}.png').convert('RGB')).astype(np.int64)
+ids = L('ids'); dec = lambda a: (a[..., 0] * 256 + a[..., 1]) / 65535.0 * 8.0 - 4.0
+WX, WY, WZ = dec(L('wx')), dec(L('wy')), dec(L('wz')); FX, FY, FZ = dec(L('bindx')), dec(L('bindy')), dec(L('bindz'))
+P = json.load(open(f'{d}/{t}.print.json')); M = P['meshes']; J = ids[..., 0] - 1; isl = ids[..., 1] * 256 + ids[..., 2] - 1
+g = json.load(open(f'{d}.gap.json')); x0, y0, x1, y1 = g['opening']['window']
+sm = 'sal_shirt' if t == 'film' else 'sal_body'; tab = P['islands'][sm]['tab']
+js = [q['j'] for q in M if q['path'].split('<')[0] == sm and 'sal' in q['path']][0]
+def kind(y, x):
+    j = J[y, x]
+    if j < 0: return 'none'
+    nm = M[j]['path'].split('<')[0]
+    if j != js: return nm
+    q = tab[isl[y, x]]; return 'WING' if q.get('wing') else f"{sm}#{isl[y,x]}(n{q['n']},y{q['y0']}..{q['y1']},x{q['x0']}..{q['x1']})"
+r3 = lambda y, x: [round(float(v[y, x]), 3) for v in (WX, WY, WZ)]
+f3 = lambda y, x: [round(float(v[y, x]), 3) for v in (FX, FY, FZ)]
+print(d, 'window', g['opening']['window'], 'GAP runs', len(g['runs']))
+for u in g['runs'][:: max(1, len(g['runs']) // 8)]:
+    y = u['y']; a, b = u['x0'], u['x1']
+    print(f"  y {y} x {a}..{b}: wing edge room {r3(y, a-1)} file {f3(y, a-1)} | head first room {r3(y, a)} file {f3(y, a)} last room {r3(y, b)} | right {kind(y, b+1)} room {r3(y, b+1)} file {f3(y, b+1)}")
+inv = {}
+for y in range(max(0, y0), y1 + 1):
+    for x in range(max(0, x0), x1 + 1):
+        k = kind(y, x); q = inv.setdefault(k, [0, 9, -9, 9, -9, 9, -9]); q[0] += 1
+        q[1] = min(q[1], WY[y, x]); q[2] = max(q[2], WY[y, x]); q[3] = min(q[3], WZ[y, x]); q[4] = max(q[4], WZ[y, x]); q[5] = min(q[5], WX[y, x]); q[6] = max(q[6], WX[y, x])
+for k, q in sorted(inv.items(), key=lambda kv: -kv[1][0]): print(f"  {q[0]:6d} px {k}: room y {q[1]:.3f}..{q[2]:.3f} z {q[3]:.3f}..{q[4]:.3f} x {q[5]:.3f}..{q[6]:.3f}")

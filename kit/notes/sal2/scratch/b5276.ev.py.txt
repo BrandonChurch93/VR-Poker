@@ -1,0 +1,81 @@
+# ev.py: an offline reading of a candidate lid (triangles in the body's file frame) against the 12 base draws: no page, no build.
+import sys, json, re, numpy as np
+from PIL import Image
+D = '/tmp/k/print'
+DRAWS = [('r44c_t0','rough'),('r44c_t58','rough'),('r44c_t124','rough'),('r44s_t0','rough'),('r44s_t58','rough'),('r44s_t124','rough'),('f44c_t0','film'),('f44c_t58','film'),('f44c_t124','film'),('f44s_t0','film'),('f44s_t58','film'),('f44s_t124','film')]
+dec = lambda a: (a[..., 0] * 256 + a[..., 1]) / 65535.0 * 8.0 - 4.0
+class Draw:
+    def __init__(s, name, t):
+        d = f'{D}/{name}'; s.name, s.t = name, t
+        L = lambda n: np.asarray(Image.open(f'{d}/{t}.{n}.png').convert('RGB')).astype(np.int64)
+        ids = L('ids'); s.H, s.W = ids.shape[:2]
+        s.WX, s.WY, s.WZ = dec(L('wx')), dec(L('wy')), dec(L('wz')); s.FX, s.FY, s.FZ = dec(L('bindx')), dec(L('bindy')), dec(L('bindz'))
+        P = json.load(open(f'{d}/{t}.print.json')); M = P['meshes']; s.J = ids[..., 0] - 1; isl = ids[..., 1] * 256 + ids[..., 2] - 1
+        log = open(f'{d}.log').read(); m = re.search(r'camera: at ([-\d.,]+), looks along ([-\d.,]+), fov ([\d.]+)', log)
+        s.eye = np.array([float(x) for x in m.group(1).split(',')]); s.look = np.array([float(x) for x in m.group(2).split(',')]); s.fov = float(m.group(3))
+        s.look /= np.linalg.norm(s.look); s.right = np.cross(s.look, [0, 1, 0]); s.right /= np.linalg.norm(s.right); s.up = np.cross(s.right, s.look)
+        s.f = (s.H / 2) / np.tan(np.radians(s.fov / 2))
+        sm = 'sal_shirt' if t == 'film' else 'sal_body'; tab = P['islands'][sm]['tab']
+        nm = lambda j: M[j]['path'].split('<')[0]
+        js = [q['j'] for q in M if nm(q['j']) == sm and 'sal' in q['path']][0]
+        jh = [q['j'] for q in M if q['path'].startswith('head<Scene<sal_head_mount')][0]
+        s.head = s.J == jh
+        s.lw = (s.J == js) & np.isin(isl, [i for i, q in enumerate(tab) if q.get('wing') and q['x1'] > 0.05])
+        s.wing = (s.J == js) & np.isin(isl, [i for i, q in enumerate(tab) if q.get('wing')])
+        s.kind = np.full((s.H, s.W), 'other', dtype=object)
+        for q in M:
+            k = nm(q['j'])
+            if re.match(r'sal_(shirt|jacket|waistcoat|tie|body)$', k) and 'sal' in q['path']: s.kind[s.J == q['j']] = k
+        s.kind[s.head] = 'head'; s.kind[s.wing] = 'wing'; s.kind[s.lw] = 'LWING'; s.kind[s.J < 0] = 'none'
+        g = json.load(open(f'{d}.gap.json')); s.win = g['opening']['window']; s.gap = np.zeros((s.H, s.W), bool)
+        for u in g['runs']:
+            s.gap[u['y'], u['x0']:u['x1'] + 1] = True
+        s.gaphead = s.gap & s.head
+        s.DEP = (s.WX - s.eye[0]) * s.look[0] + (s.WY - s.eye[1]) * s.look[1] + (s.WZ - s.eye[2]) * s.look[2]
+        # room = [file,1] @ M (least squares over the left wing's px)
+        A = np.c_[s.FX[s.lw], s.FY[s.lw], s.FZ[s.lw], np.ones(s.lw.sum())]; B = np.c_[s.WX[s.lw], s.WY[s.lw], s.WZ[s.lw]]
+        s.M = np.linalg.lstsq(A, B, rcond=None)[0]; s.rms = float(np.sqrt((((A @ s.M) - B) ** 2).sum(1).mean()) * 1000)
+        s.Minv = np.linalg.inv(np.r_[s.M.T, [[0, 0, 0, 1]]])
+    def room(s, P): return np.c_[P, np.ones(len(P))] @ s.M
+    def file(s, R): return (np.c_[R, np.ones(len(R))] @ s.Minv.T)[:, :3]
+    def proj(s, R):
+        v = R - s.eye; d = v @ s.look; return np.c_[s.W / 2 + s.f * (v @ s.right) / d - 0.5, s.H / 2 - s.f * (v @ s.up) / d - 0.5, d]
+    def pxfile(s, m):
+        ys, xs = np.nonzero(m); return s.file(np.c_[s.WX[m], s.WY[m], s.WZ[m]]), ys, xs
+    def raster(s, P, T):
+        """P file points, T triangles: depth buffer of the lid (inf where none)"""
+        q = s.proj(s.room(np.asarray(P, float))); Z = np.full((s.H, s.W), np.inf)
+        for t in T:
+            a, b, c = q[t[0]], q[t[1]], q[t[2]]
+            x0, x1 = int(np.floor(min(a[0], b[0], c[0]))), int(np.ceil(max(a[0], b[0], c[0]))); y0, y1 = int(np.floor(min(a[1], b[1], c[1]))), int(np.ceil(max(a[1], b[1], c[1])))
+            x0, y0, x1, y1 = max(0, x0), max(0, y0), min(s.W - 1, x1), min(s.H - 1, y1)
+            if x1 < x0 or y1 < y0: continue
+            xs, ys = np.meshgrid(np.arange(x0, x1 + 1), np.arange(y0, y1 + 1))
+            den = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1])
+            if abs(den) < 1e-12: continue
+            l0 = ((b[1] - c[1]) * (xs - c[0]) + (c[0] - b[0]) * (ys - c[1])) / den; l1 = ((c[1] - a[1]) * (xs - c[0]) + (a[0] - c[0]) * (ys - c[1])) / den; l2 = 1 - l0 - l1
+            ins = (l0 >= 0) & (l1 >= 0) & (l2 >= 0)
+            # perspective: 1/d is linear on the screen
+            z = 1 / (l0 / a[2] + l1 / b[2] + l2 / c[2])
+            sub = Z[y0:y1 + 1, x0:x1 + 1]; upd = ins & (z < sub); sub[upd] = z[upd]
+        return Z
+    def read(s, P, T, eps=0.0003):
+        Z = s.raster(P, T); front = Z < s.DEP - eps; front |= np.isfinite(Z) & (s.J < 0)
+        out = {}
+        for k in np.unique(s.kind[front]): out[k] = int((front & (s.kind == k)).sum())
+        return dict(gap=int(s.gaphead.sum()), gapLeft=int((s.gaphead & ~front).sum()), hid=out, lidPx=int(front.sum())), front, Z
+_cache = {}
+def draws(which=None):
+    out = []
+    for n, t in DRAWS:
+        if which and not re.search(which, n): continue
+        if n not in _cache: _cache[n] = Draw(n, t)
+        out.append(_cache[n])
+    return out
+if __name__ == '__main__':
+    for d in draws():
+        # self check: the wing's px put back through the map and the camera
+        m = d.lw; q = d.proj(d.room(np.c_[d.FX[m], d.FY[m], d.FZ[m]])); ys, xs = np.nonzero(m)
+        e = np.hypot(q[:, 0] - xs, q[:, 1] - ys)
+        fp, gy, gx = d.pxfile(d.gaphead)
+        print(d.name, 'eye', d.eye, 'fit rms mm', round(d.rms, 2), 'wing px', int(m.sum()), 'reproj px rms', round(float(np.sqrt((e ** 2).mean())), 2), 'most', round(float(e.max()), 2), 'gap head px', int(d.gaphead.sum()), 'eye in file', np.round(d.file(d.eye[None])[0], 3).tolist(), 'gap file box', np.round(fp.min(0), 3).tolist() if len(fp) else None, np.round(fp.max(0), 3).tolist() if len(fp) else None)

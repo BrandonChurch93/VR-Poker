@@ -1,0 +1,49 @@
+import sys, numpy as np, collections
+sys.path.insert(0, '/tmp/k/gap'); from glb import load, acc
+def prim(g, name):
+    for nd in g['nodes']:
+        if nd.get('name') == name and 'mesh' in nd: return g['meshes'][nd['mesh']]['primitives'][0]
+def islands(P, I):
+    key = {}; pid = np.zeros(len(P), np.int64)
+    for i, p in enumerate(P):
+        k = tuple(np.round(p * 20000).astype(np.int64)); pid[i] = key.setdefault(k, len(key))
+    par = list(range(len(key)))
+    def f(a):
+        while par[a] != a: par[a] = par[par[a]]; a = par[a]
+        return a
+    for t in I:
+        a, b, c = (f(pid[t[0]]), f(pid[t[1]]), f(pid[t[2]]))
+        par[b] = a; par[f(c)] = a
+    root = np.array([f(pid[i]) for i in range(len(P))]); return pid, root
+def leftwing(tier):
+    g, bin_, b = load(f'public/assets/men/sal-body.{tier}.glb'); p = prim(g, 'sal_shirt' if tier == 'film' else 'sal_body')
+    P = acc(g, bin_, p['attributes']['POSITION']).astype(np.float64); I = acc(g, bin_, p['indices']).reshape(-1, 3).astype(np.int64); N = acc(g, bin_, p['attributes']['NORMAL']).astype(np.float64)
+    pid, root = islands(P, I)
+    for r in np.unique(root):
+        m = root == r
+        if m.sum() > 200 and abs(P[m, 1].min() - .939) < .004 and abs(P[m, 1].max() - 1.078) < .004 and np.ptp(P[m, 0]) < .13 and P[m, 0].max() > .05:
+            T = I[m[I[:, 0]]]; return P, N, T, pid
+if __name__ == '__main__':
+    for tier in ('film', 'rough'):
+        P, N, T, pid = leftwing(tier)
+        ec = collections.Counter()
+        for t in T:
+            for a, b in ((t[0], t[1]), (t[1], t[2]), (t[2], t[0])): ec[tuple(sorted((pid[a], pid[b])))] += 1
+        bnd = [e for e, c in ec.items() if c == 1]; rep = {}
+        for i in np.unique(T): rep.setdefault(pid[i], i)
+        adj = collections.defaultdict(list)
+        for a, b in bnd: adj[a].append(b); adj[b].append(a)
+        print(tier, 'wing tris', len(T), 'pts', len(np.unique(T)), 'boundary edges', len(bnd), 'x', P[np.unique(T), 0].min().round(4), P[np.unique(T), 0].max().round(4), 'z', P[np.unique(T), 2].min().round(4), P[np.unique(T), 2].max().round(4))
+        # walk loops
+        seen = set(); loops = []
+        for s in adj:
+            if s in seen: continue
+            loop = [s]; seen.add(s); cur = s
+            while True:
+                nx = [q for q in adj[cur] if q not in seen]
+                if not nx: break
+                cur = nx[0]; seen.add(cur); loop.append(cur)
+            loops.append(loop)
+        for lp in loops:
+            print('  loop of', len(lp))
+            for k in lp[:: max(1, len(lp) // 40)]: print('    ', np.round(P[rep[k]], 4).tolist(), 'n', np.round(N[rep[k]], 2).tolist())

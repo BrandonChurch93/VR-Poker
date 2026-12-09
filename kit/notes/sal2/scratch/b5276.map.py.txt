@@ -1,0 +1,36 @@
+import sys, json, numpy as np
+sys.path.insert(0, '/tmp/k/gap'); from glb import load, acc
+from PIL import Image
+import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+tier = sys.argv[1]; g, bin_, b = load(f'public/assets/men/sal-body.{tier}.glb')
+def pts(name):
+    for nd in g['nodes']:
+        if nd.get('name') == name and 'mesh' in nd:
+            p = g['meshes'][nd['mesh']]['primitives'][0]; return acc(g, bin_, p['attributes']['POSITION']).astype(float), acc(g, bin_, p['indices']).reshape(-1, 3), (acc(g, bin_, p['attributes']['COLOR_0']).astype(float) if 'COLOR_0' in p['attributes'] else None)
+box = lambda P: (P[:, 0] > .04) & (P[:, 0] < .21) & (P[:, 1] > .96) & (P[:, 1] < 1.12) & (P[:, 2] > .03) & (P[:, 2] < .27)
+layers = {}
+if tier == 'film':
+    for nm, c in (('sal_shirt', 'gold'), ('sal_jacket', 'saddlebrown'), ('sal_waistcoat', 'purple'), ('sal_tie', 'green')): P, I, C = pts(nm); layers[nm] = (P[box(P)], c)
+else:
+    P, I, C = pts('sal_body'); m = box(P); cc = C[m, :3] / (65535 if C.max() > 1.5 else 1); layers['sal_body'] = (P[m], cc); P2, _, _ = pts('sal_jacket'); layers['sal_jacket'] = (P2[box(P2)], 'saddlebrown')
+# the gap px of the draws, put in the body's file frame by the wing's own map (room -> file, least squares over the left wing's px)
+gp = {}
+dec = lambda a: (a[..., 0] * 256 + a[..., 1]) / 65535.0 * 8.0 - 4.0
+for tk, col in ((0, 'red'), (58, 'magenta'), (124, 'blue')):
+    d = f"/tmp/k/print/{'f' if tier == 'film' else 'r'}44c_t{tk}"; L = lambda n: np.asarray(Image.open(f'{d}/{tier}.{n}.png').convert('RGB')).astype(np.int64)
+    ids = L('ids'); W3 = np.stack([dec(L('wx')), dec(L('wy')), dec(L('wz'))], -1); F3 = np.stack([dec(L('bindx')), dec(L('bindy')), dec(L('bindz'))], -1)
+    j = json.load(open(d + '.gap.json')); Pj = json.load(open(f'{d}/{tier}.print.json')); M = Pj['meshes']; sm = 'sal_shirt' if tier == 'film' else 'sal_body'
+    js = [q['j'] for q in M if q['path'].split('<')[0] == sm and 'sal' in q['path']][0]; tab = Pj['islands'][sm]['tab']; isl = ids[..., 1] * 256 + ids[..., 2] - 1
+    lw = (ids[..., 0] - 1 == js) & np.isin(isl, [i for i, q in enumerate(tab) if q.get('wing') and q['x1'] > .05])
+    A = np.c_[W3[lw], np.ones(lw.sum())]; coef = np.linalg.lstsq(A, F3[lw], rcond=None)[0]; res = np.abs(A @ coef - F3[lw]).max()
+    eye = np.array([0, 1.25, .9, 1.0]) @ coef
+    g1 = np.array([[x, u['y']] for u in j['runs'] for x in range(u['x0'], u['x1'] + 1)]).reshape(-1, 2); g2 = np.array([[x, u['y']] for u in j['oruns'] if u['left'] == 'collar wing' or 'wing' in str(u['left']) for x in range(u['x0'], u['x1'] + 1)]).reshape(-1, 2)
+    hp = np.c_[W3[g1[:, 1], g1[:, 0]], np.ones(len(g1))] @ coef if len(g1) else np.zeros((0, 3))
+    gp[tk] = (hp, col, eye); print(tier, 'tick', tk, 'map room->file worst', round(float(res) * 1000, 2), 'mm; eye in file frame', np.round(eye, 3).tolist(), 'gap px', len(g1), 'file box', np.round(hp.min(0), 3).tolist() if len(hp) else None, np.round(hp.max(0), 3).tolist() if len(hp) else None)
+fig, ax = plt.subplots(1, 3, figsize=(27, 10))
+for a, (i, k, tt) in zip(ax, ((0, 2, 'top view: x (his left) against z (front)'), (0, 1, 'front view: x against y'), (2, 1, 'side view: z against y'))):
+    for nm, (P, c) in layers.items(): a.scatter(P[:, i], P[:, k], s=3, c=c, label=nm if isinstance(c, str) else None, alpha=.6)
+    for tk, (hp, col, eye) in gp.items():
+        if len(hp): a.scatter(hp[:, i], hp[:, k], s=5, c=col, marker='x', label=f'head px in the gap, tick {tk}')
+    a.set_title(tier + ' ' + tt); a.set_aspect('equal'); a.grid(True, lw=.3); a.legend(fontsize=7, loc='lower left')
+plt.tight_layout(); plt.savefig(f'/tmp/k/gap/map.{tier}.png', dpi=70)

@@ -1,0 +1,42 @@
+# SCRATCH B5276 (5) / B5303 (6): ONE sheet of the gap trial: the body files of c9dc57f9 ('base') against the build's b08f1966 ('trial'),
+# both under the head files of ae31794f, by the lot of lot.py (sheet_key.json), 8 rows and a null row whose one picture is a draw of
+# its own (s_null), shown twice. Cells as drawn, not scaled, but for the close rows at 3 times (nearest px). Model: /tmp/k/cap36/sheet.py.
+# The tally is counted from the record of what was pasted where. The key goes to the lead alone.
+import json, os, hashlib
+from PIL import Image, ImageDraw, ImageFont
+D='/tmp/k/gap/sheet'; DR='/tmp/k/gap/d'
+font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',13)
+KINDS=['base','trial']
+# the window of the row tests/scene.sal.gap.browser.test.ts on the base (x0, y0, x1, y1), its middle the crop's middle
+WIN={('rough','close',0):(396,411,509,536),('rough','close',58):(394,361,499,478),('rough','close',124):(398,419,511,544),('rough','seat',124):(660,396,714,456),
+     ('film','close',0):(398,412,509,536),('film','close',58):(395,365,500,482),('film','close',124):(399,419,511,544),('film','seat',124):(661,396,715,456)}
+def crop(tier,eye,tick,zoom):
+    x0,y0,x1,y1=WIN[(tier,eye,tick)]; cx,cy=(x0+x1)//2,(y0+y1)//2
+    return (cx-73,cy-66,cx+73,cy+67) if zoom==3 else (cx-160,cy-140,cx+160,cy+140)
+K=json.load(open(D+'/sheet_key.json')); rows=K['rows']
+src=lambda r,k: f"{DR}/s_null/{r['tier']}.still.png" if r.get('null') else f"{DR}/s_{k}_{r['tier']}_{r['eye']}_t{r['tick']}/{r['tier']}.still.png"
+TICK={0:'at rest',58:'tick 58 of the hand (he laughs)',124:'tick 124 of the hand (the head turned)'}
+say=lambda r: f"{r['tier']} tier, close, {TICK[r['tick']]}, at 3 times" if r['zoom']==3 else f"{r['tier']} tier, from the seat, {TICK[r['tick']]}"
+PAD,LAB,TOP=8,28,34
+def size(r): return (438,399) if r['zoom']==3 else (320,280)
+Wd=PAD+2*(440+PAD); Ht=TOP+sum(size(r)[1]+LAB+PAD for r in rows)
+Sh=Image.new('RGB',(Wd,Ht),(255,255,255)); d=ImageDraw.Draw(Sh)
+d.text((PAD,8),"Sheet sal_gap_b5276: Sal's left collar wing and the cloth beside it. Cells 1, 2: order by lot for each row; 3 times = nearest px.",fill=(0,0,0),font=font)
+y=TOP; rec=[]
+for ri,r in enumerate(rows):
+    w,h=size(r); cr=crop(r['tier'],r['eye'],r['tick'],r['zoom'])
+    for ci,k in enumerate(r['kinds']):
+        p=src(r,k); full=Image.open(p).convert('RGB'); assert full.size==((768,768) if r['eye']=='close' else (1280,960)),(p,full.size); im=full.crop(cr)
+        if r['zoom']==3: im=im.resize((im.size[0]*3,im.size[1]*3),Image.NEAREST)
+        assert im.size==(w,h),(im.size,w,h)
+        x=PAD+ci*(440+PAD); lab=f"row {ri+1}, cell {ci+1}, {say(r)}"; assert d.textlength(lab,font=font)<=440,lab; d.text((x,y+5),lab,fill=(0,0,0),font=font); Sh.paste(im,(x,y+LAB))
+        rec.append(dict(row=ri+1,cell=ci+1,kind=k,tier=r['tier'],eye=r['eye'],tick=r['tick'],zoom=r['zoom'],null=bool(r.get('null')),file=p,crop=cr,sha256=hashlib.sha256(open(p,'rb').read()).hexdigest()))
+    y+=h+LAB+PAD
+out=D+'/sheet_sal_gap_b5276.png'; Sh.save(out)
+tally={k:[sum(1 for e in rec if e['kind']==k and e['cell']==c) for c in (1,2)] for k in KINDS}
+tallyr={k:[sum(1 for e in rec if e['kind']==k and e['cell']==c and not e['null']) for c in (1,2)] for k in KINDS}
+same={e['row']:None for e in rec}
+for ri in same:
+    a,b=[e for e in rec if e['row']==ri]; same[ri]=(a['sha256']==b['sha256'])
+json.dump({'record':rec,'tally, all 9 rows':tally,'tally, the 8 rows that are not the null row':tallyr,'rows whose two files are one file':[k for k,v in same.items() if v],'lots drawn':K['lots drawn']},open(D+'/sheet_record.json','w'),indent=1)
+print(Sh.size, os.path.getsize(out), hashlib.sha256(open(out,'rb').read()).hexdigest(), 'tally', tally, tallyr, 'one-file rows', sum(same.values()))

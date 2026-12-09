@@ -1,0 +1,125 @@
+# lid.py <tier> <out.json> [key=value ...]: B5276 (5), the trial's sheet, found from the files and the base's 12 draws; no file of the tree is written.
+# THE SHEET: seen along one line of sight (the close eye's at tick 124, put into the body's file frame; a flat picture, 0.4 mm a px), the cloth's
+# meshes are drawn by depth. THE MOUTH: the px inside the hull of the hollow's rim where no cloth of his lies near (the first cloth is over
+# FAR mm behind the rim, or none), plus the px where a head px of the gap (any of the tier's 6 draws) lies before the cloth. Round the mouth a
+# band BAND mm broad lies under the rim's cloth, TUCK mm behind it. Inside, the depth is the smooth fill between the band's depths (Laplace),
+# then brought to LIFT mm before every head px of the gap (each put LIFT mm toward its own eye). Points every STEP mm; faces wound toward the eye.
+import sys, json, numpy as np; sys.path.insert(0, '/tmp/k/gap'); from glb import load, acc; from wing import prim, leftwing; from ev import draws
+from scipy import ndimage as ndi
+tier, outp = sys.argv[1], sys.argv[2]; K = dict(TENT=1, DROP=0.006, SLOPE=1.0, RES=0.0004, FAR=0.12, DIPX=0.092, BAND=0.005, TUCK=0.0015, LIFT=0.003, STEP=0.003, SPLAT=0.0016, WINGTUCK=0.0012)
+SK = dict(REF='c_t124', PTS='.')
+for a in sys.argv[3:]:
+    k, v = a.split('=')
+    if k in SK: SK[k] = v
+    else: K[k] = float(v)
+import re
+g, bin_, _ = load(f'public/assets/men/sal-body.{tier}.glb')
+def mesh(n):
+    p = prim(g, n); return acc(g, bin_, p['attributes']['POSITION']).astype(float), acc(g, bin_, p['indices']).reshape(-1, 3).astype(int)
+Pw, Nw, Tw, pid = leftwing(tier); sm = 'sal_shirt' if tier == 'film' else 'sal_body'; S = mesh(sm); wingset = set(map(tuple, Tw.tolist()))
+Trest = np.array([t for t in S[1].tolist() if tuple(t) not in wingset])
+meshes = [('wing', Pw, Tw), ('shirt', S[0], Trest), ('coat',) + mesh('sal_jacket')] + ([('waistcoat',) + mesh('sal_waistcoat'), ('tie',) + mesh('sal_tie')] if tier == 'film' else [])
+D6 = draws('^' + tier[0]); ref = [d for d in D6 if d.name.endswith(SK['REF'])][0]
+C = np.array([0.115, 1.045, 0.15]); E = ref.file(ref.eye[None])[0]; r = C - E; dist0 = np.linalg.norm(r); r /= dist0
+ur = np.cross(r, [0, 1, 0]); ur /= np.linalg.norm(ur); vr = np.cross(ur, r)     # u to his left (the picture's right), v up
+RES = K['RES']; U0, U1, V0, V1 = -0.05, 0.06, -0.075, 0.075; NW, NH = int((U1 - U0) / RES), int((V1 - V0) / RES)
+def uvd(P): q = np.asarray(P, float) - C; return np.c_[(q @ ur - U0) / RES, (V1 - q @ vr) / RES, q @ r]
+def back(px, py, d): return C + np.outer(px * RES + U0, ur) + np.outer(V1 - py * RES, vr) + np.outer(d, r)
+def raster(P, T, Z, ID, idv):
+    q = uvd(P)
+    for t in T:
+        a, b, c = q[t[0]], q[t[1]], q[t[2]]
+        x0, x1 = int(np.floor(min(a[0], b[0], c[0]))), int(np.ceil(max(a[0], b[0], c[0]))); y0, y1 = int(np.floor(min(a[1], b[1], c[1]))), int(np.ceil(max(a[1], b[1], c[1])))
+        x0, y0, x1, y1 = max(0, x0), max(0, y0), min(NW - 1, x1), min(NH - 1, y1)
+        if x1 < x0 or y1 < y0: continue
+        den = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1])
+        if abs(den) < 1e-12: continue
+        xs, ys = np.meshgrid(np.arange(x0, x1 + 1), np.arange(y0, y1 + 1))
+        l0 = ((b[1] - c[1]) * (xs - c[0]) + (c[0] - b[0]) * (ys - c[1])) / den; l1 = ((c[1] - a[1]) * (xs - c[0]) + (a[0] - c[0]) * (ys - c[1])) / den; l2 = 1 - l0 - l1
+        z = l0 * a[2] + l1 * b[2] + l2 * c[2]; sub = Z[y0:y1 + 1, x0:x1 + 1]; upd = (l0 >= 0) & (l1 >= 0) & (l2 >= 0) & (z < sub); sub[upd] = z[upd]; ID[y0:y1 + 1, x0:x1 + 1][upd] = idv
+Z = np.full((NH, NW), np.inf); ID = np.zeros((NH, NW), np.int8)
+for k, (nm, P, T) in enumerate(meshes):
+    q = uvd(P); sel = T[(q[T][:, :, 0].max(1) > 0) & (q[T][:, :, 0].min(1) < NW) & (q[T][:, :, 1].max(1) > 0) & (q[T][:, :, 1].min(1) < NH)]
+    raster(P, sel, Z, ID, k + 1)
+# the gap's head px of the tier's draws, in the file frame; each lifted toward its own eye
+Sk = np.full((NH, NW), np.inf); n_gap = 0
+for d in D6:
+    if not re.search(SK['PTS'], d.name): continue
+    fp, ys, xs = d.pxfile(d.gaphead)
+    fp = fp[fp[:, 0] >= K['DIPX']]   # not the dip of the wing's own top edge (the neck above the collar, the same wing at both sides)
+    if not len(fp): continue
+    ef = d.file(d.eye[None])[0]; to = ef - fp; to /= np.linalg.norm(to, axis=1)[:, None]; q = uvd(fp + K['LIFT'] * to); n_gap += len(fp)
+    for x, y, z in q:
+        xi, yi = int(round(x)), int(round(y))
+        if 0 <= xi < NW and 0 <= yi < NH: Sk[yi, xi] = min(Sk[yi, xi], z)
+rad = int(round(K['SPLAT'] / RES)); Sk = ndi.minimum_filter(Sk, footprint=np.hypot(*np.mgrid[-rad:rad + 1, -rad:rad + 1]) <= rad)
+# the hull of the hollow's rim in the picture
+def wing_edge(z):
+    out = []
+    for t in Tw:
+        s = Pw[t, 2] - z
+        if s.min() > 0 or s.max() < 0: continue
+        for a, b in ((0, 1), (1, 2), (2, 0)):
+            if (s[a] > 0) != (s[b] > 0): k = s[a] / (s[a] - s[b]); out.append(Pw[t[a]] + k * (Pw[t[b]] - Pw[t[a]]))
+    out = np.array(out); return out[out[:, 0].argmax()] if len(out) else None
+rim = [wing_edge(z) for z in np.arange(0.085, 0.2001, 0.005)]; rim = [p for p in rim if p is not None]
+rim += [[0.0985, 1.026, 0.19], [0.110, 1.046, 0.18], [0.1215, 1.067, 0.17], [0.125, 1.036, 0.19], [0.127, 1.058, 0.18], [0.129, 1.079, 0.17], [0.130, 1.095, 0.16], [0.115, 1.065, 0.09], [0.135, 1.066, 0.09], [0.104, 1.073, 0.09], [0.097, 1.060, 0.195], [0.165, 1.074, 0.16]]
+from scipy.spatial import ConvexHull, Delaunay
+rq = uvd(np.array(rim))[:, :2]; hull = Delaunay(rq[ConvexHull(rq).vertices]); yy, xx = np.mgrid[0:NH, 0:NW]; inh = (hull.find_simplex(np.c_[xx.ravel(), yy.ravel()]) >= 0).reshape(NH, NW)
+inh = ndi.binary_dilation(inh, iterations=int(round(0.003 / RES)))
+# near cloth: the nearest cloth depth in the hull gives the rim's level; far = more than FAR behind the smooth rim level
+near = np.isfinite(Z) & inh; zr = np.where(near, Z, np.nan)
+level = np.nanpercentile(zr[inh], 30) if near.any() else 0.0
+far = inh & (~np.isfinite(Z) | (Z > level + K['FAR']))
+poke = np.isfinite(Sk) & (Sk < Z)
+mouth = far | poke
+lab, n = ndi.label(mouth); keep = np.zeros_like(mouth)
+for i in range(1, n + 1):
+    m = lab == i
+    if (m & np.isfinite(Sk)).any(): keep |= m
+mouth = ndi.binary_closing(keep, iterations=2) & (inh | poke)
+bandpx = int(round(K['BAND'] / RES)); band = ndi.binary_dilation(mouth, iterations=bandpx) & ~mouth & np.isfinite(Z) & (Z <= level + K['FAR'])
+ker = np.array([[0, 1, 0], [1, 0, 1], [0, 1, 0]], float); SL = K['SLOPE'] * RES
+if K['TENT']:
+    # the tent alone: a cone about every lifted place, falling SLOPE per unit sideways, kept to DROP behind the lifted places
+    lid = Sk.copy()
+    for it in range(int(K['DROP'] / SL) + 1): lid = np.minimum(lid, ndi.minimum_filter(lid, footprint=ker.astype(bool)) + SL)
+    dom = np.isfinite(lid); mouth = dom; band = np.zeros_like(dom)
+else:
+    dom = mouth | band
+    d = np.where(band, Z + np.where(ID == 1, K['WINGTUCK'], K['TUCK']), 0.0)
+    val = d.copy(); val[mouth] = np.median(d[band]) if band.any() else 0
+    for it in range(4000):
+        s_ = ndi.convolve(np.where(dom, val, 0.0), ker, mode='constant'); c = ndi.convolve(dom.astype(float), ker, mode='constant'); new = np.where(c > 0, s_ / np.maximum(c, 1), val); val = np.where(mouth, new, val)
+    lid = np.where(dom, val, np.inf); lid = np.where(dom & np.isfinite(Sk), np.minimum(lid, Sk), lid)
+    for it in range(60):
+        nb = ndi.minimum_filter(np.where(dom, lid, np.inf), footprint=ker.astype(bool)) + SL; lid = np.where(dom, np.minimum(lid, nb), np.inf)
+# never before the wing where the wing is the first cloth, unless a gap px wants it (said in the print)
+overw = dom & (ID == 1) & (lid < Z + 0.0002); wantw = overw & np.isfinite(Sk) & (Sk <= lid + 1e-9)
+lid = np.where(overw & ~ndi.binary_dilation(wantw, iterations=rad), Z + K['WINGTUCK'], lid)
+if K['TENT']:
+    vis = dom & (lid < Z + K['TUCK']); dom = dom & ndi.binary_dilation(vis, iterations=max(1, int(round(K['STEP'] / RES)))); lid = np.where(dom, np.minimum(lid, Z + K['TUCK'] + 0.004), np.inf)
+# points every STEP: a grid over the domain; a cell is kept when all its 4 corners are in the domain
+st = max(1, int(round(K['STEP'] / RES))); gy, gx = np.arange(0, NH, st), np.arange(0, NW, st); idx = -np.ones((len(gy), len(gx)), int); P = []
+for j, y in enumerate(gy):
+    for i, x in enumerate(gx):
+        if dom[y, x]: idx[j, i] = len(P); P.append(back(np.array([x]), np.array([y]), np.array([lid[y, x]]))[0])
+P = np.array(P); T = []
+for j in range(len(gy) - 1):
+    for i in range(len(gx) - 1):
+        a, b, c, e = idx[j, i], idx[j, i + 1], idx[j + 1, i], idx[j + 1, i + 1]
+        if min(a, b, c, e) >= 0: T += [[a, c, b], [b, c, e]]
+        elif min(a, b, c) >= 0: T.append([a, c, b])
+        elif min(b, c, e) >= 0: T.append([b, c, e])
+        elif min(a, c, e) >= 0: T.append([a, c, e])
+        elif min(a, b, e) >= 0: T.append([a, e, b])
+T = np.array(T); used = np.unique(T); remap = -np.ones(len(P), int); remap[used] = np.arange(len(used)); P = P[used]; T = remap[T]
+# wound toward the eye: the normal against the line of sight
+nrm = np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]); flip = (nrm @ r) > 0; T[flip] = T[flip][:, [0, 2, 1]]
+json.dump(dict(tier=tier, K=K, P=np.round(P, 5).tolist(), T=T.tolist(), sight=r.tolist()), open(outp, 'w'))
+print(f"{tier}: sight {np.round(r, 3).tolist()}; gap head px of the 6 draws {n_gap}; mouth {int(mouth.sum())} px ({mouth.sum() * RES * RES * 1e6:.0f} mm2) of which far or none {int((mouth & far).sum())}, a gap px before the cloth {int((mouth & poke & ~far).sum())}; band {int(band.sum())} px; lid before the wing's first px {int((dom & (ID == 1) & (lid < Z)).sum())} px ({(dom & (ID == 1) & (lid < Z)).sum() * RES * RES * 1e6:.0f} mm2), before other near cloth {int((dom & (ID > 1) & (lid < Z) & (Z <= level + K['FAR'])).sum())} px ({(dom & (ID > 1) & (lid < Z) & (Z <= level + K['FAR'])).sum() * RES * RES * 1e6:.0f} mm2); points {len(P)}, faces {len(T)}; box {np.round(P.min(0), 4).tolist()} {np.round(P.max(0), 4).tolist()}")
+if K.get('PIC'):
+    import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(1, 3, figsize=(21, 10)); ax[0].imshow(ID, cmap='tab10', vmin=0, vmax=9); ax[0].contour(mouth, [0.5], colors='k'); ax[0].contour(dom, [0.5], colors='w'); ax[0].contour(inh, [0.5], colors='r', linewidths=0.5); ax[0].set_title('first cloth (1 wing 2 shirt 3 coat 4 waistcoat 5 tie); mouth black, domain white, hull red')
+    ax[1].imshow(np.where(np.isfinite(Z), Z, np.nan), vmin=-0.08, vmax=0.12); ax[1].contour(mouth, [0.5], colors='k'); ax[1].set_title('cloth depth along the sight'); ax[2].imshow(np.where(dom, lid, np.nan), vmin=-0.08, vmax=0.12); ax[2].contour(np.isfinite(Sk), [0.5], colors='m'); ax[2].set_title('the sheet depth; gap px lifted (magenta)')
+    plt.tight_layout(); plt.savefig(outp.replace('.json', '.png'), dpi=60)

@@ -1,0 +1,24 @@
+#!/bin/bash
+# SCRATCH B5276 (5) / B5303 (6): the sheet's draws, one at a time, after the row's run on the trial; the head files of ae31794f over the
+# tree while they are drawn, the tree's own back after; then every sal test file on the trial (all.sh).
+D=/tmp/k/gap; S=$D/sheet; H="public/assets/men/sal-head.film.glb public/assets/men/sal-head.rough.glb"
+until grep -q '^EXIT' $D/row.trial.state; do sleep 5; done
+sleep 10
+cd /home/user/workspace/vr
+echo "START $(git rev-parse HEAD) $(git status --short | wc -l) changed $(TZ=America/Boise date '+%-I:%M:%S %p')" > $S/draws.state
+git checkout ae31794f -- $H
+echo "HEADS $(sha256sum $H | cut -c1-8 | tr '\n' ' ')" >> $S/draws.state
+one() { # kind tier eye tick name
+  local seat=""; [ "$3" = seat ] && seat=1
+  local body=""; [ "$1" = base ] && body=$D/base/sal-body.$2.glb
+  bash $D/one45.sh $5 $2 $4 "$seat" "$body"; echo "$5 $(tail -1 $D/d/$5.log)" >> $S/draws.state; sleep 10
+}
+for tier in rough film; do for cell in "close 0" "close 58" "close 124" "seat 124"; do set -- $cell; for kind in base trial; do
+  one $kind $tier $1 $2 s_${kind}_${tier}_$1_t$2
+done; done; done
+read tier eye tick kind < $S/null.txt
+one $kind $tier $eye $tick s_null
+git checkout HEAD -- $H
+echo "DRAWSDONE $(git rev-parse HEAD) $(git status --short | wc -l) changed; heads $(sha256sum $H | cut -c1-8 | tr '\n' ' ') $(TZ=America/Boise date '+%-I:%M:%S %p')" >> $S/draws.state
+sleep 10
+[ "$(git status --short | wc -l)" = 0 ] && bash /tmp/k/cap36/all.sh gap

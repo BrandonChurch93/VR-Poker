@@ -1,0 +1,30 @@
+# prune.py <lid.json> <ex,ey,ez> <out.json>: rough alone. The added faces that the row of tests/scene.sal.rough-cull.test.ts would count against
+# (a point of sal_body with one of these faces 0.5 to 8 mm behind it along its own normal, the face turned the same way by 0.25 or more) are LEFT OUT.
+import sys, json, struct, numpy as np
+L = json.load(open(sys.argv[1])); eye = np.array([float(x) for x in sys.argv[2].split(',')]); P = np.array(L['P'], float); T = np.array(L['T'], int)
+b = open('/home/user/workspace/vr/public/assets/men/sal-body.rough.glb', 'rb').read(); jl = struct.unpack('<I', b[12:16])[0]; J = json.loads(b[20:20 + jl]); BIN = b[20 + jl + 8:]
+A, V = J['accessors'], J['bufferViews']; DT = {5126: '<f4', 5121: 'u1', 5125: '<u4', 5123: '<u2'}; NC = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}
+def rd(a): a = A[a]; v = V[a['bufferView']]; n = NC[a['type']]; return np.frombuffer(BIN, DT[a['componentType']], a['count'] * n, v['byteOffset'] + a.get('byteOffset', 0)).reshape(a['count'], n).astype(float)
+bd = [m for m in J['meshes'] if m['name'] == 'sal_body'][0]['primitives'][0]; bp, bn, bc = rd(bd['attributes']['POSITION']), rd(bd['attributes']['NORMAL']), rd(bd['attributes']['COLOR_0'])
+a, bb, c = P[T[:, 0]], P[T[:, 1]], P[T[:, 2]]; e1, e2 = bb - a, c - a; n = np.cross(e1, e2); n /= np.maximum(1e-12, np.linalg.norm(n, axis=1))[:, None]
+n[((eye - (a + bb + c) / 3) * n).sum(1) < 0] *= -1
+lo, hi = P.min(0) - 0.012, P.max(0) + 0.012; hit = set(); pts = set()
+for i in range(len(bp)):
+    p = bp[i]; d = bn[i]
+    if (p < lo).any() or (p > hi).any(): continue
+    if p[1] < 0.66 or p[1] > 1.07 or abs(p[0]) > 0.33: continue
+    if (bc[i, :3] < 0.025).all(): continue
+    if abs(p[0]) < 0.11 and p[2] > 0.16 and p[1] < 1.02: continue
+    for t in range(len(T)):
+        if (n[t] * d).sum() < 0.25: continue
+        h = np.cross(d, e2[t]); aa = (e1[t] * h).sum()
+        if abs(aa) < 1e-9: continue
+        f = 1 / aa; s = p - a[t]; u = f * (s * h).sum()
+        if u < -1e-4 or u > 1 + 1e-4: continue
+        q = np.cross(s, e1[t]); v = f * (d * q).sum()
+        if v < -1e-4 or u + v > 1 + 1e-4: continue
+        tt = f * (e2[t] * q).sum()
+        if -0.008 <= tt <= -0.0005: hit.add(t); pts.add(i)
+keep = np.array([t not in hit for t in range(len(T))]); T2 = T[keep]; u = np.unique(T2); re = -np.ones(len(P), int); re[u] = np.arange(len(u))
+json.dump(dict(P=P[u].tolist(), T=re[T2].tolist(), sight=L.get('sight'), left_out=sorted(hit)), open(sys.argv[3], 'w'))
+print(f"{sys.argv[1]}: {len(pts)} points of sal_body would count; {len(hit)} of {len(T)} added faces left out; {len(T2)} faces, {len(u)} points kept -> {sys.argv[3]}")

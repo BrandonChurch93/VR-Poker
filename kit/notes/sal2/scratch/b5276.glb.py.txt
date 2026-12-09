@@ -1,0 +1,19 @@
+import json, struct, sys, numpy as np
+def load(p):
+    b = open(p, 'rb').read(); jl = struct.unpack('<I', b[12:16])[0]; g = json.loads(b[20:20 + jl]); bo = 20 + jl; bl = struct.unpack('<I', b[bo:bo + 4])[0]; return g, b[bo + 8:bo + 8 + bl], b
+CT = {5120: 'i1', 5121: 'u1', 5122: 'i2', 5123: 'u2', 5125: 'u4', 5126: 'f4'}; TN = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4, 'MAT4': 16}
+def acc(g, bin_, i):
+    a = g['accessors'][i]; bv = g['bufferViews'][a['bufferView']]; n = TN[a['type']]; dt = np.dtype('<' + CT[a['componentType']]); off = bv.get('byteOffset', 0) + a.get('byteOffset', 0); st = bv.get('byteStride', 0)
+    if st and st != dt.itemsize * n:
+        raw = np.frombuffer(bin_, np.uint8, count=st * (a['count'] - 1) + dt.itemsize * n, offset=off); out = np.zeros((a['count'], n), dt)
+        for k in range(a['count']): out[k] = np.frombuffer(raw[k * st:k * st + dt.itemsize * n].tobytes(), dt)
+        return out
+    return np.frombuffer(bin_, dt, count=a['count'] * n, offset=off).reshape(a['count'], n)
+if __name__ == '__main__':
+    g, bin_, b = load(sys.argv[1]); print(sys.argv[1], len(b), 'ext', g.get('extensionsUsed'), 'buffers', len(g['buffers']), 'views', len(g['bufferViews']), 'acc', len(g['accessors']))
+    for ni, nd in enumerate(g['nodes']):
+        if 'mesh' in nd:
+            m = g['meshes'][nd['mesh']]
+            for p in m['primitives']:
+                P = acc(g, bin_, p['attributes']['POSITION']); I = acc(g, bin_, p['indices']) if 'indices' in p else None
+                print(' node', ni, nd.get('name'), 'mesh', m.get('name'), 'skin', nd.get('skin'), 'attrs', sorted(p['attributes']), 'targets', len(p.get('targets', [])), 'pts', len(P), 'tris', (len(I) // 3 if I is not None else len(P) // 3), 'mat', g['materials'][p['material']].get('name'), 'dbl', g['materials'][p['material']].get('doubleSided'), 'x', P[:, 0].min().round(3), P[:, 0].max().round(3), 'y', P[:, 1].min().round(3), P[:, 1].max().round(3))

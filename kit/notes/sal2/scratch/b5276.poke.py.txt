@@ -1,0 +1,28 @@
+# poke.py <rough glb> [first added point index = 3009]: which sal_body points the row of tests/scene.sal.rough-cull counts as poking, against the ADDED coat faces alone (roughcull.ts's rule, ported)
+import sys, json, struct, numpy as np
+b = open(sys.argv[1], 'rb').read(); jl = struct.unpack('<I', b[12:16])[0]; J = json.loads(b[20:20 + jl]); BIN = b[20 + jl + 8:]; N0 = int(sys.argv[2]) if len(sys.argv) > 2 else 3009
+A, V = J['accessors'], J['bufferViews']; DT = {5126: '<f4', 5121: 'u1', 5125: '<u4', 5123: '<u2'}; NC = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}
+def rd(a): a = A[a]; v = V[a['bufferView']]; n = NC[a['type']]; return np.frombuffer(BIN, DT[a['componentType']], a['count'] * n, v['byteOffset'] + a.get('byteOffset', 0)).reshape(a['count'], n).astype(float)
+pm = lambda nm: [m for m in J['meshes'] if m['name'] == nm][0]['primitives'][0]
+j = pm('sal_jacket'); bd = pm('sal_body'); jp, jn, ji = rd(j['attributes']['POSITION']), rd(j['attributes']['NORMAL']), rd(j['indices']).astype(int).reshape(-1)
+sd = [n for n in J['nodes'] if n.get('name') == 'sal_jacket'][0]['extras']['shadowDraw']; ji = ji[:sd['start']].reshape(-1, 3); ji = ji[(ji >= N0).any(1)]
+bp, bn, bc = rd(bd['attributes']['POSITION']), rd(bd['attributes']['NORMAL']), rd(bd['attributes']['COLOR_0'])
+a, bb, c = jp[ji[:, 0]], jp[ji[:, 1]], jp[ji[:, 2]]; e1, e2 = bb - a, c - a; n = np.cross(e1, e2); n /= np.maximum(1e-12, np.linalg.norm(n, axis=1))[:, None]
+vs = jn[ji[:, 0]] + jn[ji[:, 1]] + jn[ji[:, 2]]; n[(n * vs).sum(1) < 0] *= -1
+out = []
+for i in range(len(bp)):
+    p = bp[i]; d = bn[i]
+    if p[1] < 0.66 or p[1] > 1.07 or abs(p[0]) > 0.33: continue
+    if (bc[i, :3] < 0.025).all(): continue
+    if abs(p[0]) < 0.11 and p[2] > 0.16 and p[1] < 1.02: continue
+    for t in range(len(ji)):
+        if (n[t] * d).sum() < 0.25: continue
+        h = np.cross(d, e2[t]); aa = (e1[t] * h).sum()
+        if abs(aa) < 1e-9: continue
+        f = 1 / aa; s = p - a[t]; u = f * (s * h).sum()
+        if u < -1e-4 or u > 1 + 1e-4: continue
+        q = np.cross(s, e1[t]); v = f * (d * q).sum()
+        if v < -1e-4 or u + v > 1 + 1e-4: continue
+        tt = f * (e2[t] * q).sum()
+        if -0.008 <= tt <= -0.0005: out.append((i, p.round(4).tolist(), d.round(2).tolist(), (bc[i, :3] * 255).round().astype(int).tolist(), round(float(tt) * 1000, 2), "tri n", n[t].round(2).tolist(), "at", ((a[t] + bb[t] + c[t]) / 3).round(4).tolist())); break
+print(len(out), 'points of sal_body counted as poking by the added faces'); [print('  ', o) for o in out]

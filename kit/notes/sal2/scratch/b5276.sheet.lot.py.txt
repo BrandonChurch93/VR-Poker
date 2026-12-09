@@ -1,0 +1,23 @@
+# SCRATCH B5276 (5) / B5303 (6): the lot of the ONE sheet of the gap trial, drawn before the draws so that the null row's own draw is known.
+# Kinds: 'base' = the body files of c9dc57f9, 'trial' = the body files of b08f1966; both under the head files of ae31794f.
+# Row by row by the system's random source; drawn again unless each kind lies 4 times in each place over the 8 rows that are not the
+# null row and within one of an even share over all 9. The null row: a row and a kind by lot, its picture a draw of its own (B5116 (2)).
+import json, os, secrets
+D='/tmp/k/gap/sheet'; keyp=D+'/sheet_key.json'; KINDS=['base','trial']
+ROWS=[('rough','close',0,3),('rough','close',58,3),('rough','close',124,3),('film','close',0,3),('film','close',58,3),('film','close',124,3),('rough','seat',124,1),('film','seat',124,1)]
+assert not os.path.exists(keyp), 'the lot is drawn once'
+rng=secrets.SystemRandom(); n=0
+while True:
+    n+=1
+    rows=[dict(tier=a,eye=e,tick=t,zoom=z,kinds=None) for a,e,t,z in ROWS]
+    a,e,t,z=rng.choice(ROWS); nul=dict(tier=a,eye=e,tick=t,zoom=z,kinds=[rng.choice(KINDS)]*2,null=True)
+    rows.insert(rng.randrange(len(rows)+1),nul)
+    for r in rows:
+        if r['kinds'] is None: k=KINDS[:]; rng.shuffle(k); r['kinds']=k
+    tall=lambda rs: {k:[sum(1 for r in rs if r['kinds'][c]==k) for c in range(2)] for k in KINDS}
+    a2=tall(rows); b=tall([r for r in rows if not r.get('null')])
+    if all(v==4 for k in KINDS for v in b[k]) and all(abs(v-len(rows)/2)<=1 for k in KINDS for v in a2[k]): break
+json.dump({'rows':rows,'lots drawn':n},open(keyp,'w'))
+nul=[r for r in rows if r.get('null')][0]
+open(D+'/null.txt','w').write(f"{nul['tier']} {nul['eye']} {nul['tick']} {nul['kinds'][0]}\n")
+print('lot drawn', n, 'times; null row written to null.txt')

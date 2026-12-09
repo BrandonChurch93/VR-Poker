@@ -1,0 +1,17 @@
+import sys, numpy as np
+sys.path.insert(0, '/tmp/k/gap'); from glb import load, acc
+def mesh(g, bin_, name):
+    for nd in g['nodes']:
+        if nd.get('name') == name and 'mesh' in nd:
+            p = g['meshes'][nd['mesh']]['primitives'][0]; return acc(g, bin_, p['attributes']['POSITION']), acc(g, bin_, p['indices']).reshape(-1, 3), acc(g, bin_, p['attributes']['NORMAL']), p
+for tier in ('film', 'rough'):
+    g, bin_, b = load(f'public/assets/men/sal-body.{tier}.glb')
+    P, I, N, p = mesh(g, bin_, 'sal_jacket')
+    box = (P[:, 0] > .09) & (P[:, 0] < .19) & (P[:, 1] > .98) & (P[:, 1] < 1.10) & (P[:, 2] > 0.0) & (P[:, 2] < .23)
+    print(tier, 'jacket pts in box', box.sum())
+    # slices by y: for y bands, the least x of jacket points with z > 0.1 (front) and their z, normal
+    for y0 in np.arange(0.98, 1.10, 0.02):
+        s = box & (P[:, 1] >= y0) & (P[:, 1] < y0 + 0.02)
+        if not s.any(): print('  y', round(y0, 2), 'none'); continue
+        k = np.nonzero(s)[0]; o = k[np.argsort(P[k, 0])][:6]
+        print('  y', round(float(y0), 2), 'n', s.sum(), 'least-x pts:', [(round(float(P[i, 0]), 3), round(float(P[i, 1]), 3), round(float(P[i, 2]), 3), 'n', [round(float(v), 1) for v in N[i]]) for i in o])
