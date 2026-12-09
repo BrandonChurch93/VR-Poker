@@ -202,3 +202,78 @@ Finds, said to the lead, nothing of the table's moved for them:
 - (C7), second half, NOT MET by name: not read again after the turn.
 - The tick of a closing in the test was counted one late as first written (world.tick after the step); corrected in
   the test's own commit before the build, said there.
+
+## How the camera lies in the hand (ruling B5405 (2)): ONE read, no build
+
+The find it answers (the shop's builder, 3:08 PM MT, Dec 9, on a line without the turn): just after `take`, the wrist not
+led, the lens points at the player. All below MEASURED on K7 b5f8ba4b (probes in /tmp, night.later, the right hand)
+unless said; the press pose is the step's (K9 1bdb95fe), read in a copy of the tree.
+
+What the grip is. The camera has NO grip of its own. `gripNameFor` (src/hands/grips.ts) gives it the generic fist
+(radius 0.06 over 0.024, not flat): reach "over", palm down, from above, counted as the stand-in hands.grip.fist. The
+glass, the bottles and the roll have authored grips with reach "side" (WRAP_GRIPS); the camera has none.
+
+Where the hand lies on it, in the camera's own axes, mm (x its own +x, y its up, z toward the lens; the box is plus or
+minus 60, 47.5, 67), the same on seeds 1987, 2, 5 and 9:
+- the wrist's middle -74.7, 39.3, -3.0: past the camera's -x end (its holder's right as he stands behind it), 8 mm
+  under its top;
+- the four knuckles -3.5, 50.0 and z -37.0, -12.0, 13.0, 35.5: a row along the middle of the TOP, 2.5 mm over it, from
+  back to front;
+- the tips, thumb first: (15.9, 21.7, -34.7), (18.1, 0.4, -33.1), (48.2, 4.9, -11.9), (45.0, 16.8, 13.0), (24.7, 24.6,
+  35.1): every one INSIDE the box, 11.8 to 26.1 mm deep ((C7), second half);
+- the hand's +x is the camera's +z (the lens, by (C12)); the hand's +y the camera's up but for 8.6 degrees.
+In words: the palm lies ON TOP of the camera, the hand across it from its right end, the fingers bent down into its
+body. No finger is behind it, none before it, none under it.
+
+Which way it faces.
+- As bought it stands with the lens at the player (0 0 1).
+- With no field (a mouse's, a controller's, a tracked hand's hold; and every hold before K7) it keeps that turn in the
+  hand: at the `show` pose the lens points at the felt (171.4 degrees off the room's up), 110.2, 112.3 and 110.5
+  degrees off Sal's, Vince's and Donnie's heads.
+- With the field (K7) at the `show` pose: the lens along the room's +x, 29.9 degrees off Donnie's head, 95.6 Sal, 152.1
+  Vince; the camera's top toward the player (its up 81.4 degrees off the room's up).
+- At the press (K9's step, which leads the wrist): the lens 5.3 to 6.0 degrees off Donnie's head (73.9 to 74.1 Sal,
+  129.9 to 131.7 Vince), the camera 5.3 to 5.7 degrees off upright, 0.722 to 0.726 m from his head. Inside the shop's
+  rule as its builder states it (22.5 degrees, 0.05 to 2.0 m); whether that rule then names Donnie is UNKNOWN (the two
+  lines have not been run together).
+- The back at the press: 36.9 to 37.0 degrees off the line from the camera to the eye (the eye taken at 0 1.2 0.9, the
+  shop's builder's number, STATED). The camera lies 21.2 to 21.3 degrees off the eye's own line to Donnie's head, 0.612 m
+  from the eye: 70 mm under it, 260 mm to its right, 550 mm ahead. It is held out to the side, not between the eye and
+  the man. Why it is there: of the places tried it is the one where the print falls on clear felt ((C6)).
+
+The print's slot.
+- The table makes the print off the camera's long end, level, on the side toward the player (src/scenes/table/
+  bought.ts, "Off its end: level, toward the player"). With the lens on a man that end is the camera's BACK: the print
+  is made at 0.0, 9.7, -125.1 mm in the camera's axes, 58 mm behind its back face.
+- The stand-in drawn for the camera (src/shop/props3d.ts, buildCamera) has its print at the FRONT, low, under the lens;
+  it draws no shutter and no finder. STATED from the file; which shape the page draws in the hand was not read.
+- Both are the table's and the shop's. Said, not touched.
+
+What a turned grip would cost. A grip of the camera's own (the palm on its right end) moves where the thing sits in the
+hand for whoever holds it. By reading, not by a build, the rows that read that place:
+- tests/hands.camera-turn.test.ts (R1) to (R6): (R3) holds the middle to 0.1 mm against the hold without the field,
+  and (R2) the up's move to 0.1 degree: both compare with the generic fist;
+- tests/hands.hold-source.test.ts (S6), (S7): the camera's pinch in the fist;
+- tests/hands.camera-press.test.ts: (C4), (C6), (C7), (C13) (the step's search for a place reads the turn in the hand);
+- tests/hands.take-standing.test.ts; and the rows that take a bought camera by hand in tests/shop.by-hands.test.ts,
+  tests/shop.takeoff-table.test.ts, tests/shop.takeoff.test.ts, tests/shop.print.test.ts, tests/table.bought.test.ts;
+- B5363 B (2): a mouse's, a controller's and a tracked hand's hold are not changed. A grip of the camera's own changes
+  them unless it too is gated to the script's field; gated, the camera lies two ways in the game.
+How many of those rows go red: UNKNOWN without a build.
+
+Bars as words (none has a row; none is built):
+- (G1) The palm on the camera's right end: the four knuckles' middles outside the camera's -x face or within 5 mm of
+  it, and none over its top face. Today: over the top's middle, 2.5 mm above it. NOT MET.
+- (G2) No tip's middle inside the box: (C7), second half, as it stands. Today 11.8 to 26.1 mm inside. NOT MET.
+- (G3) The thumb behind, the fingers before or over: the thumb's tip behind the back face; the index's tip on the top
+  face; the middle, ring and little tips before the front face or under the base. Today all five lie within the
+  box's own length (z -34.7 to 35.1 against plus or minus 67). NOT MET.
+- (G4) Nothing of the hand before the lens or the flash: no knuckle and no tip before the front face inside the
+  front's outline. Today the furthest point of the hand toward the lens is at z 35.5 of 67: none before the face.
+- (G5) At the press the lens within 10 degrees of the man's head and the camera within 10 degrees of upright: (C4).
+  Today 5.3 to 6.0 and 5.3 to 5.7 in the copy; read on the commit before it is called met.
+- (G6) The back toward the eye. No number: no approved picture shows a camera in a hand. Today 36.9 to 37.0 degrees
+  off, the camera 21.3 degrees off the eye's line to the man. The number is the lead's to give.
+- (G7) The print leaves by the slot that is drawn. Today it is made behind the back face. The table's and the shop's
+  row, not the hands'.
+- (G8) Scripted hands alone, or every source: the lead's to say before any build ((C15) says scripted alone today).
