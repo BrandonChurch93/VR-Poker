@@ -262,5 +262,5 @@ with one more print (take it out of `tests/` again). MEASURED on 3cad4a32 (384.7
 3 expected fail, as the file does): on the money's off-step ticks his elbow moves over 0.01 mm on (134, 893
 and 529 on seeds 2, 1987, 3) his hold stands (0.01 mm) on 0, 0 and 0; his hold moves and the elbow moves
 further than the hold on 0, 0 and 0; the elbow no further than the hold on 134, 893 and 529. All are told the
-money's by the top's change and the clear at once. The elbow's largest 0.89, 2.47 and 1.31 mm, each in "call".
+money's by the top's change and the clear at once. The elbow's largest 0.89 mm ("call"), 2.47 mm ("call") and 1.31 mm ("pull in the pot").
 No mend was named of it; what the three NOT MET rows of the elbow ask is the lead's to rule.
