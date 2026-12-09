@@ -1,0 +1,6 @@
+start 02:48:58 HEAD 5b25f05531b308b4099f26964857a783298ea306 status lines 0 free 2141 MB pid 3761
+tsc with the three scratch files | exit 0 | lines 0
+siprelease with the list read | Tests  9 passed (9) | 206 s | free 2141 -> 2141 MB
+headturn with the list read | Tests  1 failed | 1 passed (2) | 244 s | free 2141 -> 2141 MB
+sip with the list read | Tests  5 passed (5) | 258 s | free 2141 -> 2141 MB
+END 03:00:51 HEAD 5b25f05531b308b4099f26964857a783298ea306 branch trial/donnie-headfall status lines 0 free 2141 MB

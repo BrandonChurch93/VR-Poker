@@ -1,0 +1,22 @@
+
+ RUN  v4.1.12 /home/user/workspace/carryj
+
+stdout | tests/men.headturn.test.ts > the built heads: the largest turn between two drawn steps over whole nights of seeds 2, 1987 and 3 (B667 (b)) > Vince's and Donnie's built heads turn no further than 0.30 rad in one drawn step; Sal's largest is reported against 0.60 and does not fail
+MEASURED seed 2 Sal: largest head turn in one drawn step 0.2219 rad at tick 47264 (deal the draw); reported against 0.6
+MEASURED seed 2 Vince: largest head turn in one drawn step 0.2202 rad at tick 59484 (idle); bar 0.3
+MEASURED seed 2 Donnie: largest head turn in one drawn step 0.2450 rad at tick 44756 (lean back, a cut); bar 0.3
+MEASURED seed 1987 Sal: largest head turn in one drawn step 0.2434 rad at tick 107540 (idle, a cut, line D2.106); reported against 0.6
+MEASURED seed 1987 Vince: largest head turn in one drawn step 0.2376 rad at tick 18100 (sip); bar 0.3
+MEASURED seed 1987 Donnie: largest head turn in one drawn step 0.2214 rad at tick 79936 (show his cards, line A9.11); bar 0.3
+MEASURED seed 3 Sal: largest head turn in one drawn step 0.2595 rad at tick 78464 (shuffle, line D2.38); reported against 0.6
+MEASURED seed 3 Vince: largest head turn in one drawn step 0.2398 rad at tick 95972 (smooth his jacket); bar 0.3
+MEASURED seed 3 Donnie: largest head turn in one drawn step 0.2552 rad at tick 77316 (idle); bar 0.3
+
+ ✓  unit  tests/men.headturn.test.ts (2 tests) 222649ms
+     ✓ Vince's and Donnie's built heads turn no further than 0.30 rad in one drawn step; Sal's largest is reported against 0.60 and does not fail  222645ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  06:17:54
+   Duration  225.63s (transform 2.18s, setup 0ms, import 2.79s, tests 222.65s, environment 0ms)
+
