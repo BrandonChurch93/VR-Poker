@@ -98,7 +98,7 @@ So: the two probe draws say the 3 px are shell 5's paint; the geometry read at a
 sliver thinner than that into the still at 26.3 and not at 13.3 is UNKNOWN (the draw's own face is the game's line C6.21 at its peak, not one of the
 recipe's three; proofP.mjs --lights would write the shapes' weights and the head's place for one draw: not run).
 
-## The pale px on Sal's lower lip that m378's readers named (1:05 AM MT, Dec 9)
+## The pale px on Sal's lower lip that m378's readers named (between my clock reads of 1:02 and 1:07 AM MT, Dec 9)
 
 `palepx.sal.m378.txt` (the stills already drawn for sheet 7; no draw). MEASURED: row 4's px is still px (562,562) of the laugh from the seat at 70
 degrees, 190,127,90 on skin of 171,78,54; row 6's are (540,686), (539,699), (539,700) of the widest speech shape at 26.3. In the parts picture each
