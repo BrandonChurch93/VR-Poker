@@ -483,6 +483,24 @@ the lead's word and UNKNOWN to me until then):
 - both tiers, row 8 (side talk): a dark gap at the front teeth
   in the open mouth (w1).
 
+## Trial h1b's sheet m452 (B5032, B5195 (2), B5217)
+
+Written 12:36 PM MT, Dec 9. h1b's rows are at their end
+(123b9dd07: 362 rows, 194 red, 179 by value, 15 unread, by name
+in trial_h1b_red_rows_by_name_after_chain_7b.txt). Its sheet
+over the second mouth's fs1 (c72fe573a) lies on
+sheets/donnie_head_second, commit 1ec2686936640c249cb02e83e53e
+0a021e88e822, 13 rows, one of them the standing head twice;
+the clerk calls it m452, out 12:07 PM to readers w1 and mo2.
+Both have answered (mo2 by 12:27 PM, w1 by 12:32 PM). Their
+answers read by my key went to the lead by mail at 12:28 and
+12:35 PM. By B5156 (3) the key, the record, the rows and the
+reading by the key are NOT in this repo and not pushed; they
+lie in /dev/shm/k on my machine and with the lead. h1b is not
+placed; the placing is the lead's word. fs1e was named to the
+joiner at 12:21 PM, after the sheet went out (the second
+mouth's mail).
+
 ## The ONE proposal after h1b's sheet (B5072): the film's lower lid
 
 Written 12:09 PM MT, Dec 9, after sheet m452 went out. Bars
