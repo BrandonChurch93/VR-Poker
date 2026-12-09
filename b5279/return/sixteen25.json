@@ -1,0 +1,2437 @@
+{
+ "machine": {
+  "nvidia": "Tesla T4, 620.70.06, 15360 MiB, 4 MiB",
+  "libs": "libEGL.so.1 libEGL.so.1.1.0 libEGL_mesa.so.0 libEGL_mesa.so.0.0.0 libEGL_nvidia.so.0 libEGL_nvidia.so.620.70.06 libGLESv1_CM_nvidia.so.1 libGLESv1_CM_nvidia.so.620.70.06 libGLESv2_nvidia.so.2 libGLESv2_nvidia.so.620.70.06 libGLX_nvidia.so.0 libGLX_nvidia.so.620.70.06 libnvidia-allocator.so.1 libnvidia-allocator.so.620.70.06 libnvidia-cfg.so.1 libnvidia-cfg.so.620.70.06 libnvidia-eglcore.so.620.70.06 libnvidia-encode.so.1 libnvidia-encode.so.620.70.06 libnvidia-fbc.so.1 libnvidia-fbc.so.620.70.06 libnvidia-glcore.so.620.70.06 libnvidia-glsi.so.620.70.06 libnvidia-glvkspirv.so.620.70.06 libnvidia-gpucomp.so.620.70.06 libnvidia-ml.so.1 libnvidia-ml.so.620.70.06 libnvidia-ngx.so.1 libnvidia-ngx.so.620.70.06 libnvidia-nvvm.so.4 libnvidia-nvvm.so.620.70.06 libnvidia-opencl.so.1 libnvidia-opencl.so.620.70.06 libnvidia-opticalflow.so libnvidia-opticalflow.so.1 libnvidia-opticalflow.so.620.70.06 libnvidia-pkcs11-openssl3.so.620.70.06 libnvidia-pkcs11.so.620.70.06 libnvidia-ptxjitcompiler.so.1 libnvidia-ptxjitcompiler.so.620.70.06 libnvidia-rtcore.so.620.70.06 libnvidia-tls.so.620.70.06 libvdpau_nvidia.so.1 libvdpau_nvidia.so.620.70.06 libvulkan.so.1 libvulkan.so.1.3.239 libvulkan_intel.so libvulkan_intel_hasvk.so libvulkan_lvp.so libvulkan_radeon.so libwayland-egl.so.1 libwayland-egl.so.1.21.0",
+  "cpu": "4\nmodel name\t: unknown",
+  "browser": "/root/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+  "browserSays": "Google Chrome for Testing 159.0.8154.6",
+  "ffmpeg": "ffmpeg version 5.1.9-0+deb12u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "node": "v20.20.2",
+  "freeGiB": {
+   "/row": 512.0,
+   "/tmp": 512.0,
+   "/dev/shm": 186.09,
+   "/out": 381.47
+  }
+ },
+ "startedUtc": "2026-12-09 20:23:09",
+ "runs": [
+  {
+   "run": "B1",
+   "atS": 2.1,
+   "asking": "--preset hand.before-draw --seed 1987 --view room.v1 --tier film --format 2720x1530 --seconds 4 --attached --name sixteen --max-chunks 4",
+   "flagsTakenOut": "--use-angle=swiftshader --enable-unsafe-swiftshader",
+   "flagsPutIn": "--use-angle=gl-egl --enable-gpu",
+   "exit": 0,
+   "said": [
+    "Clip sixteen: carrying on, 0 of 8 chunks are done; the site is the one built at commit bcc9dd55c when the clip began.",
+    "  chunk 1 of 8: frames 0 to 14, 32.9 s",
+    "  chunk 2 of 8: frames 15 to 29, 11.6 s",
+    "  chunk 3 of 8: frames 30 to 44, 11.8 s",
+    "  chunk 4 of 8: frames 45 to 59, 11.7 s",
+    "Clip sixteen: stopped after 4 chunks as --max-chunks asked; 4 of 8 chunks are done. The same command carries on."
+   ],
+   "saidOther": 0,
+   "errTail": [],
+   "seconds": 78.8,
+   "state": {
+    "failed": null,
+    "finished": null,
+    "pid": null,
+    "chunksDone": 4,
+    "framesDone": 60,
+    "drawSeconds": 67.95,
+    "estimateSeconds": 134.3,
+    "firstFrameSha256": "b61339adb0aa",
+    "output": null
+   },
+   "startedWithDrawerFlags": "--headless --use-gl=angle --ignore-gpu-blocklist --disable-gpu-vsync --use-angle=gl-egl --enable-gpu",
+   "browsersStarted": "1",
+   "cardAfter": "4 MiB"
+  },
+  {
+   "run": "B2",
+   "atS": 84.7,
+   "asking": "--preset hand.before-draw --seed 1987 --view room.v1 --tier film --format 2720x1530 --seconds 4 --attached --name sixteen",
+   "flagsTakenOut": "--use-angle=swiftshader --enable-unsafe-swiftshader",
+   "flagsPutIn": "--use-angle=gl-egl --enable-gpu",
+   "exit": 0,
+   "said": [
+    "Clip sixteen: carrying on, 4 of 8 chunks are done; the site is the one built at commit bcc9dd55c when the clip began.",
+    "  chunk 5 of 8: frames 60 to 74, 15.5 s",
+    "  chunk 6 of 8: frames 75 to 89, 11.9 s",
+    "  chunk 7 of 8: frames 90 to 104, 12.5 s",
+    "  chunk 8 of 8: frames 105 to 119, 11.8 s",
+    "Clip: /work/B/clips/sixteen.mp4, 120 frames = 4 s x 30, 2720x1530, h264 yuv420p with aac, 9.77 MB; take hand.before-draw seed 1987 (8e514b7abedd), view room.v1, tier film; 4 chunks used again; 66.2 s this run.",
+    "Sound mixed from the source files.",
+    "Sound: 2 played, 103 skipped for a missing file; -23 LUFS, true peak -1.01 dB over the whole take."
+   ],
+   "saidOther": 20,
+   "errTail": [],
+   "seconds": 67.3,
+   "state": {
+    "failed": null,
+    "finished": "Dec 9, 2026, 1:24 PM MT",
+    "pid": null,
+    "chunksDone": 8,
+    "framesDone": 120,
+    "drawSeconds": 119.59,
+    "estimateSeconds": 66.1,
+    "firstFrameSha256": "b61339adb0aa",
+    "output": "/work/B/clips/sixteen.mp4"
+   },
+   "startedWithDrawerFlags": "--headless --use-gl=angle --ignore-gpu-blocklist --disable-gpu-vsync --use-angle=gl-egl --enable-gpu",
+   "browsersStarted": "1",
+   "cardAfter": "4 MiB"
+  },
+  {
+   "run": "A",
+   "atS": 212.9,
+   "asking": "--preset hand.before-draw --seed 1987 --view room.v1 --tier film --format 2720x1530 --seconds 4 --attached --name sixteen",
+   "flagsTakenOut": "--use-angle=swiftshader --enable-unsafe-swiftshader",
+   "flagsPutIn": "--use-angle=gl-egl --enable-gpu",
+   "exit": 0,
+   "said": [
+    "Clip sixteen: carrying on, 0 of 8 chunks are done; the site is the one built at commit bcc9dd55c when the clip began.",
+    "  chunk 1 of 8: frames 0 to 14, 15.2 s",
+    "  chunk 2 of 8: frames 15 to 29, 11.8 s",
+    "  chunk 3 of 8: frames 30 to 44, 11.8 s",
+    "  chunk 4 of 8: frames 45 to 59, 12.2 s",
+    "  chunk 5 of 8: frames 60 to 74, 12.1 s",
+    "  chunk 6 of 8: frames 75 to 89, 11.8 s",
+    "  chunk 7 of 8: frames 90 to 104, 11.8 s",
+    "  chunk 8 of 8: frames 105 to 119, 11.7 s",
+    "Clip: /work/A/clips/sixteen.mp4, 120 frames = 4 s x 30, 2720x1530, h264 yuv420p with aac, 9.77 MB; take hand.before-draw seed 1987 (8e514b7abedd), view room.v1, tier film; 112.7 s this run.",
+    "Sound mixed from the source files.",
+    "Sound: 2 played, 103 skipped for a missing file; -23 LUFS, true peak -1.01 dB over the whole take."
+   ],
+   "saidOther": 20,
+   "errTail": [],
+   "seconds": 113.8,
+   "state": {
+    "failed": null,
+    "finished": "Dec 9, 2026, 1:26 PM MT",
+    "pid": null,
+    "chunksDone": 8,
+    "framesDone": 120,
+    "drawSeconds": 98.1,
+    "estimateSeconds": 119.5,
+    "firstFrameSha256": "b61339adb0aa",
+    "output": "/work/A/clips/sixteen.mp4"
+   },
+   "startedWithDrawerFlags": "--headless --use-gl=angle --ignore-gpu-blocklist --disable-gpu-vsync --use-angle=gl-egl --enable-gpu",
+   "browsersStarted": "1",
+   "cardAfter": "4 MiB"
+  }
+ ],
+ "volumeBefore": [
+  [
+   "/cardparts7.json",
+   3548
+  ],
+  [
+   "/cardparts8.json",
+   42127
+  ],
+  [
+   "/cardread.json",
+   3870
+  ],
+  [
+   "/cardread2.json",
+   9124
+  ],
+  [
+   "/cardread3.json",
+   7969
+  ],
+  [
+   "/cardread4.json",
+   23372
+  ],
+  [
+   "/cardread5.json",
+   6633
+  ],
+  [
+   "/cardread6.json",
+   6635
+  ]
+ ],
+ "start": {
+  "site": {
+   "sha256": "6d3308ff6e6735f9ea51e8d458ed97626d8e7a98012094729f424347db09795b",
+   "files": 3900,
+   "bytes": 238285831,
+   "commit": "bcc9dd55c",
+   "built": "Dec 9, 2026, 1:14 PM MT"
+  },
+  "take": {
+   "preset": "hand.before-draw",
+   "seed": 1987,
+   "sha256": "8e514b7abedd339ee0c184219acff46dbf01a95b79886656bc33afc5af6aef9a"
+  },
+  "failed": "frame 0 is not drawn and no file is written for it: page.evaluate: Target page, context or browser has been closed",
+  "pid": null,
+  "done": 0,
+  "plan": {
+   "from": 0,
+   "frames": 120,
+   "fps": 30,
+   "seconds": 4,
+   "ticksPerFrame": 2,
+   "fromTick": 0,
+   "ticks": 240,
+   "chunk": 15
+  },
+  "chunks": 8,
+  "started": "Dec 9, 2026, 1:14 PM MT"
+ },
+ "secondsOnTheCard": 390.9,
+ "B": {
+  "stillCalls": 121,
+  "framesDrawn": 120,
+  "drawnAgain": [
+   [
+    0,
+    "b61339adb0aa",
+    true,
+    "GREEN"
+   ]
+  ],
+  "stillThrew": [],
+  "events": [
+   [
+    "B1",
+    "launched",
+    1,
+    null
+   ],
+   [
+    "B1",
+    "close asked",
+    1,
+    null
+   ],
+   [
+    "B1",
+    "disconnected",
+    1,
+    true
+   ],
+   [
+    "B2",
+    "launched",
+    1,
+    null
+   ],
+   [
+    "B2",
+    "close asked",
+    1,
+    null
+   ],
+   [
+    "B2",
+    "disconnected",
+    1,
+    true
+   ]
+  ],
+  "gate": {
+   "GREEN": 121,
+   "RED": 0,
+   "NOT READ": 0
+  },
+  "gateNotGreen": [],
+  "mapsReadEmpty": 0,
+  "mapsRead": 363,
+  "contextLost": [],
+  "byLoad": {
+   "B1.1": {
+    "frames": 60,
+    "green": 60,
+    "first": 0,
+    "last": 59,
+    "drawSFirst": 21.59,
+    "drawSRestMin": 0.59,
+    "drawSRestMax": 0.7,
+    "drawSSum": 57.3
+   },
+   "B2.1": {
+    "frames": 61,
+    "green": 61,
+    "first": 60,
+    "last": 0,
+    "drawSFirst": 4.31,
+    "drawSRestMin": 0.59,
+    "drawSRestMax": 0.85,
+    "drawSSum": 41.74
+   }
+  },
+  "mapsSMax": 0.13,
+  "distinctPictures": 120,
+  "file": true,
+  "fileBytes": 9767303,
+  "fileSha256": "8e0fee95f0c99db4b3e8650021ed3c8e646b65fd7fa507ad12184bd5eeda0dac",
+  "probe": "{\"programs\":[],\"streams\":[{\"codec_name\":\"h264\",\"codec_type\":\"video\",\"width\":2720,\"height\":1530,\"pix_fmt\":\"yuv420p\",\"r_frame_rate\":\"30/1\",\"duration\":\"4.000000\",\"nb_read_packets\":\"120\"},{\"codec_name\":\"aac\",\"codec_type\":\"audio\",\"r_frame_rate\":\"0/0\",\"duration\":\"4.000000\",\"nb_read_packets\":\"189\"}],\"format\":{\"format_name\":\"mov,mp4,m4a,3gp,3g2,mj2\",\"duration\":\"4.000000\"}}",
+  "decodedFrames": "120",
+  "record": {
+   "commit": "no-commit",
+   "renderer": "ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)",
+   "samples": 16,
+   "format": {
+    "width": 2720,
+    "height": 1530,
+    "name": "2720x1530"
+   },
+   "chunk": 15,
+   "chunks": 8,
+   "chunksUsedAgain": 4,
+   "drawnAlone": true,
+   "drawnAloneFirst": "b61339adb0aa",
+   "drawnAloneAgain": "b61339adb0aa",
+   "site": {
+    "sha256": "6d3308ff6e6735f9ea51e8d458ed97626d8e7a98012094729f424347db09795b",
+    "files": 3900,
+    "bytes": 238285831,
+    "commit": "bcc9dd55c"
+   },
+   "take": {
+    "preset": "hand.before-draw",
+    "seed": 1987,
+    "sha256": "8e514b7abedd339ee0c184219acff46dbf01a95b79886656bc33afc5af6aef9a",
+    "ticks": 720
+   },
+   "output": {
+    "path": "/work/B/clips/sixteen.mp4",
+    "bytes": 9767303,
+    "sha256": "8e0fee95f0c99db4b3e8650021ed3c8e646b65fd7fa507ad12184bd5eeda0dac",
+    "probe": {
+     "format": "mov,mp4,m4a,3gp,3g2,mj2",
+     "seconds": 4,
+     "video": {
+      "codec": "h264",
+      "width": 2720,
+      "height": 1530,
+      "pixFmt": "yuv420p",
+      "fps": 30,
+      "frames": 120
+     },
+     "audio": {
+      "codec": "aac",
+      "rate": 48000,
+      "channels": 2
+     }
+    }
+   },
+   "where": "here",
+   "standIns": [],
+   "soundSilent": false,
+   "browser": "Google Chrome for Testing 159.0.8154.6"
+  },
+  "againstFifteenth": {
+   "sameSha256": 0,
+   "of": 30,
+   "notSame": [
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62
+   ],
+   "f33": {
+    "pxAnyApart": 306114,
+    "pxOver8": 178419,
+    "pxOver32": 112780,
+    "most": 212,
+    "meanApart": 1.7052,
+    "worstCellOver8": 28664,
+    "worstCellAt_colRow_from1": [
+     2,
+     3
+    ]
+   },
+   "f62": {
+    "pxAnyApart": 295396,
+    "pxOver8": 184457,
+    "pxOver32": 107591,
+    "most": 211,
+    "meanApart": 1.7225,
+    "worstCellOver8": 28580,
+    "worstCellAt_colRow_from1": [
+     2,
+     3
+    ]
+   }
+  },
+  "codec": {
+   "took": "30",
+   "frames": [
+    {
+     "i": 33,
+     "keptSha": "b9a8fc36f774",
+     "over8": 160702,
+     "over32": 1507,
+     "over64": 0,
+     "most": 64,
+     "mean": 2.9358,
+     "worstCell": 6430,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 34,
+     "keptSha": "6737caa90418",
+     "over8": 163813,
+     "over32": 1522,
+     "over64": 2,
+     "most": 80,
+     "mean": 2.9461,
+     "worstCell": 6346,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 35,
+     "keptSha": "8022a70cf8b1",
+     "over8": 166265,
+     "over32": 1592,
+     "over64": 8,
+     "most": 89,
+     "mean": 2.9535,
+     "worstCell": 6269,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 36,
+     "keptSha": "43baedabc753",
+     "over8": 171657,
+     "over32": 1831,
+     "over64": 5,
+     "most": 73,
+     "mean": 2.9753,
+     "worstCell": 6377,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 37,
+     "keptSha": "84771e99e1e0",
+     "over8": 155178,
+     "over32": 1314,
+     "over64": 3,
+     "most": 72,
+     "mean": 2.9098,
+     "worstCell": 6366,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 38,
+     "keptSha": "2ed10f65bad5",
+     "over8": 169530,
+     "over32": 1718,
+     "over64": 3,
+     "most": 83,
+     "mean": 2.9746,
+     "worstCell": 6378,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 39,
+     "keptSha": "a73cd66c303c",
+     "over8": 169395,
+     "over32": 1533,
+     "over64": 3,
+     "most": 72,
+     "mean": 2.9637,
+     "worstCell": 6321,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 40,
+     "keptSha": "7e460ffae63b",
+     "over8": 175830,
+     "over32": 1562,
+     "over64": 4,
+     "most": 94,
+     "mean": 2.9903,
+     "worstCell": 6454,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 41,
+     "keptSha": "051fffa4a7d1",
+     "over8": 172557,
+     "over32": 1727,
+     "over64": 6,
+     "most": 78,
+     "mean": 2.9736,
+     "worstCell": 6370,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 42,
+     "keptSha": "1eb1349a8a3e",
+     "over8": 181520,
+     "over32": 1915,
+     "over64": 5,
+     "most": 82,
+     "mean": 3.0093,
+     "worstCell": 6373,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 43,
+     "keptSha": "7c49d09d688f",
+     "over8": 184361,
+     "over32": 2032,
+     "over64": 6,
+     "most": 72,
+     "mean": 3.0313,
+     "worstCell": 6565,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 44,
+     "keptSha": "46a8a1f49456",
+     "over8": 195091,
+     "over32": 2792,
+     "over64": 13,
+     "most": 88,
+     "mean": 3.0564,
+     "worstCell": 6714,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 45,
+     "keptSha": "4cedb0f550b4",
+     "over8": 144460,
+     "over32": 1335,
+     "over64": 3,
+     "most": 82,
+     "mean": 2.8935,
+     "worstCell": 6086,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 46,
+     "keptSha": "045e09549195",
+     "over8": 158551,
+     "over32": 1571,
+     "over64": 3,
+     "most": 75,
+     "mean": 2.9289,
+     "worstCell": 6588,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 47,
+     "keptSha": "564aed84d47e",
+     "over8": 154574,
+     "over32": 1544,
+     "over64": 2,
+     "most": 74,
+     "mean": 2.9124,
+     "worstCell": 6495,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 48,
+     "keptSha": "d2618a399169",
+     "over8": 164085,
+     "over32": 1552,
+     "over64": 3,
+     "most": 80,
+     "mean": 2.947,
+     "worstCell": 6690,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 49,
+     "keptSha": "db38371f76ec",
+     "over8": 162036,
+     "over32": 1557,
+     "over64": 2,
+     "most": 72,
+     "mean": 2.9453,
+     "worstCell": 6635,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 50,
+     "keptSha": "6e7cd7ba9387",
+     "over8": 166152,
+     "over32": 1598,
+     "over64": 1,
+     "most": 68,
+     "mean": 2.9609,
+     "worstCell": 6657,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 51,
+     "keptSha": "2ae9988f718c",
+     "over8": 161993,
+     "over32": 1738,
+     "over64": 4,
+     "most": 71,
+     "mean": 2.9486,
+     "worstCell": 6487,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 52,
+     "keptSha": "f941479304f2",
+     "over8": 172626,
+     "over32": 1653,
+     "over64": 0,
+     "most": 62,
+     "mean": 2.985,
+     "worstCell": 6496,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 53,
+     "keptSha": "16580e87f209",
+     "over8": 174591,
+     "over32": 1599,
+     "over64": 7,
+     "most": 89,
+     "mean": 2.9915,
+     "worstCell": 6592,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 54,
+     "keptSha": "a2c59deeeba8",
+     "over8": 168750,
+     "over32": 1593,
+     "over64": 0,
+     "most": 64,
+     "mean": 2.9669,
+     "worstCell": 6346,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 55,
+     "keptSha": "1030c99c9eab",
+     "over8": 173000,
+     "over32": 1702,
+     "over64": 4,
+     "most": 67,
+     "mean": 2.9908,
+     "worstCell": 6486,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 56,
+     "keptSha": "219b21847d11",
+     "over8": 174269,
+     "over32": 1598,
+     "over64": 2,
+     "most": 68,
+     "mean": 2.9913,
+     "worstCell": 6399,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 57,
+     "keptSha": "7cc6aa003e83",
+     "over8": 179369,
+     "over32": 2015,
+     "over64": 3,
+     "most": 75,
+     "mean": 3.0185,
+     "worstCell": 6545,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 58,
+     "keptSha": "f181d6385a15",
+     "over8": 183481,
+     "over32": 2050,
+     "over64": 8,
+     "most": 78,
+     "mean": 3.0343,
+     "worstCell": 6486,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 59,
+     "keptSha": "185affce9d49",
+     "over8": 209429,
+     "over32": 3076,
+     "over64": 22,
+     "most": 83,
+     "mean": 3.1376,
+     "worstCell": 6571,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 60,
+     "keptSha": "955a38ad840b",
+     "over8": 151461,
+     "over32": 1300,
+     "over64": 0,
+     "most": 63,
+     "mean": 2.9233,
+     "worstCell": 6372,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 61,
+     "keptSha": "6967876f3b3c",
+     "over8": 165679,
+     "over32": 1639,
+     "over64": 2,
+     "most": 72,
+     "mean": 2.9726,
+     "worstCell": 6544,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 62,
+     "keptSha": "0dc1d9388f15",
+     "over8": 166771,
+     "over32": 1566,
+     "over64": 8,
+     "most": 91,
+     "mean": 2.9716,
+     "worstCell": 6559,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    }
+   ],
+   "fileAgainstFifteenth": {
+    "f33": {
+     "pxOver8": 339184,
+     "pxOver32": 111581,
+     "pxOver64": 760,
+     "most": 216,
+     "meanApart": 4.4139,
+     "worstCellOver8": 28671,
+     "worstCellAt_colRow_from1": [
+      2,
+      3
+     ]
+    },
+    "f62": {
+     "pxOver8": 347180,
+     "pxOver32": 107026,
+     "pxOver64": 4281,
+     "most": 215,
+     "meanApart": 4.467,
+     "worstCellOver8": 28635,
+     "worstCellAt_colRow_from1": [
+      2,
+      3
+     ]
+    }
+   },
+   "nearest": {
+    "ownIsNearest": 30,
+    "of": 30,
+    "not": [],
+    "rows": [
+     [
+      33,
+      33,
+      {
+       "33": 2.988,
+       "34": 3.744
+      }
+     ],
+     [
+      34,
+      34,
+      {
+       "33": 3.705,
+       "34": 2.978,
+       "35": 3.199
+      }
+     ],
+     [
+      35,
+      35,
+      {
+       "34": 3.177,
+       "35": 2.987,
+       "36": 3.813
+      }
+     ],
+     [
+      36,
+      36,
+      {
+       "35": 3.701,
+       "36": 3.02,
+       "37": 3.405
+      }
+     ],
+     [
+      37,
+      37,
+      {
+       "36": 3.451,
+       "37": 2.959,
+       "38": 3.948
+      }
+     ],
+     [
+      38,
+      38,
+      {
+       "37": 3.808,
+       "38": 3.007,
+       "39": 3.263
+      }
+     ],
+     [
+      39,
+      39,
+      {
+       "38": 3.302,
+       "39": 2.993,
+       "40": 3.763
+      }
+     ],
+     [
+      40,
+      40,
+      {
+       "39": 3.63,
+       "40": 3.023,
+       "41": 3.201
+      }
+     ],
+     [
+      41,
+      41,
+      {
+       "40": 3.222,
+       "41": 3.001,
+       "42": 3.778
+      }
+     ],
+     [
+      42,
+      42,
+      {
+       "41": 3.758,
+       "42": 3.04,
+       "43": 3.426
+      }
+     ],
+     [
+      43,
+      43,
+      {
+       "42": 3.368,
+       "43": 3.067,
+       "44": 3.78
+      }
+     ],
+     [
+      44,
+      44,
+      {
+       "43": 3.787,
+       "44": 3.091,
+       "45": 3.4
+      }
+     ],
+     [
+      45,
+      45,
+      {
+       "44": 3.364,
+       "45": 2.929,
+       "46": 4.087
+      }
+     ],
+     [
+      46,
+      46,
+      {
+       "45": 3.936,
+       "46": 2.974,
+       "47": 3.37
+      }
+     ],
+     [
+      47,
+      47,
+      {
+       "46": 3.421,
+       "47": 2.955,
+       "48": 4.335
+      }
+     ],
+     [
+      48,
+      48,
+      {
+       "47": 4.201,
+       "48": 2.979,
+       "49": 3.414
+      }
+     ],
+     [
+      49,
+      49,
+      {
+       "48": 3.409,
+       "49": 2.978,
+       "50": 4.51
+      }
+     ],
+     [
+      50,
+      50,
+      {
+       "49": 4.5,
+       "50": 2.982,
+       "51": 3.525
+      }
+     ],
+     [
+      51,
+      51,
+      {
+       "50": 3.524,
+       "51": 2.967,
+       "52": 4.814
+      }
+     ],
+     [
+      52,
+      52,
+      {
+       "51": 4.685,
+       "52": 3.018,
+       "53": 3.51
+      }
+     ],
+     [
+      53,
+      53,
+      {
+       "52": 3.51,
+       "53": 3.022,
+       "54": 4.748
+      }
+     ],
+     [
+      54,
+      54,
+      {
+       "53": 4.756,
+       "54": 2.999,
+       "55": 3.761
+      }
+     ],
+     [
+      55,
+      55,
+      {
+       "54": 3.711,
+       "55": 3.024,
+       "56": 4.09
+      }
+     ],
+     [
+      56,
+      56,
+      {
+       "55": 4.078,
+       "56": 3.022,
+       "57": 3.864
+      }
+     ],
+     [
+      57,
+      57,
+      {
+       "56": 3.81,
+       "57": 3.056,
+       "58": 4.148
+      }
+     ],
+     [
+      58,
+      58,
+      {
+       "57": 4.135,
+       "58": 3.057,
+       "59": 4.098
+      }
+     ],
+     [
+      59,
+      59,
+      {
+       "58": 4.019,
+       "59": 3.149,
+       "60": 4.478
+      }
+     ],
+     [
+      60,
+      60,
+      {
+       "59": 4.489,
+       "60": 2.962,
+       "61": 4.658
+      }
+     ],
+     [
+      61,
+      61,
+      {
+       "60": 4.622,
+       "61": 3.012,
+       "62": 5.798
+      }
+     ],
+     [
+      62,
+      62,
+      {
+       "61": 5.758,
+       "62": 3.015
+      }
+     ]
+    ]
+   },
+   "most": {
+    "over8": 209429,
+    "over32": 3076,
+    "over64": 22,
+    "most": 94,
+    "mean": 3.1376,
+    "worstCell": 6714
+   },
+   "least": {
+    "over8": 144460,
+    "over32": 1300,
+    "over64": 0,
+    "most": 62,
+    "mean": 2.8935,
+    "worstCell": 6086
+   },
+   "worstFrame": 59,
+   "bars": {
+    "over8": 416160,
+    "over32": 8323,
+    "over64": 416,
+    "worstCell": 14450,
+    "mean": 6.0
+   },
+   "inside": {
+    "over8": true,
+    "over32": true,
+    "over64": true,
+    "worstCell": true,
+    "mean": true
+   }
+  }
+ },
+ "needA": 214,
+ "A": {
+  "stillCalls": 121,
+  "framesDrawn": 120,
+  "drawnAgain": [
+   [
+    0,
+    "b61339adb0aa",
+    true,
+    "GREEN"
+   ]
+  ],
+  "stillThrew": [],
+  "events": [
+   [
+    "A",
+    "launched",
+    1,
+    null
+   ],
+   [
+    "A",
+    "close asked",
+    1,
+    null
+   ],
+   [
+    "A",
+    "disconnected",
+    1,
+    true
+   ]
+  ],
+  "gate": {
+   "GREEN": 121,
+   "RED": 0,
+   "NOT READ": 0
+  },
+  "gateNotGreen": [],
+  "mapsReadEmpty": 0,
+  "mapsRead": 363,
+  "contextLost": [],
+  "byLoad": {
+   "A.1": {
+    "frames": 121,
+    "green": 121,
+    "first": 0,
+    "last": 0,
+    "drawSFirst": 3.96,
+    "drawSRestMin": 0.59,
+    "drawSRestMax": 0.84,
+    "drawSSum": 77.72
+   }
+  },
+  "mapsSMax": 0.12,
+  "distinctPictures": 120,
+  "file": true,
+  "fileBytes": 9767303,
+  "fileSha256": "8e0fee95f0c99db4b3e8650021ed3c8e646b65fd7fa507ad12184bd5eeda0dac",
+  "probe": "{\"programs\":[],\"streams\":[{\"codec_name\":\"h264\",\"codec_type\":\"video\",\"width\":2720,\"height\":1530,\"pix_fmt\":\"yuv420p\",\"r_frame_rate\":\"30/1\",\"duration\":\"4.000000\",\"nb_read_packets\":\"120\"},{\"codec_name\":\"aac\",\"codec_type\":\"audio\",\"r_frame_rate\":\"0/0\",\"duration\":\"4.000000\",\"nb_read_packets\":\"189\"}],\"format\":{\"format_name\":\"mov,mp4,m4a,3gp,3g2,mj2\",\"duration\":\"4.000000\"}}",
+  "decodedFrames": "120",
+  "record": {
+   "commit": "no-commit",
+   "renderer": "ANGLE (NVIDIA Corporation, Tesla T4/PCIe/SSE2, OpenGL ES 3.2)",
+   "samples": 16,
+   "format": {
+    "width": 2720,
+    "height": 1530,
+    "name": "2720x1530"
+   },
+   "chunk": 15,
+   "chunks": 8,
+   "chunksUsedAgain": 0,
+   "drawnAlone": true,
+   "drawnAloneFirst": "b61339adb0aa",
+   "drawnAloneAgain": "b61339adb0aa",
+   "site": {
+    "sha256": "6d3308ff6e6735f9ea51e8d458ed97626d8e7a98012094729f424347db09795b",
+    "files": 3900,
+    "bytes": 238285831,
+    "commit": "bcc9dd55c"
+   },
+   "take": {
+    "preset": "hand.before-draw",
+    "seed": 1987,
+    "sha256": "8e514b7abedd339ee0c184219acff46dbf01a95b79886656bc33afc5af6aef9a",
+    "ticks": 720
+   },
+   "output": {
+    "path": "/work/A/clips/sixteen.mp4",
+    "bytes": 9767303,
+    "sha256": "8e0fee95f0c99db4b3e8650021ed3c8e646b65fd7fa507ad12184bd5eeda0dac",
+    "probe": {
+     "format": "mov,mp4,m4a,3gp,3g2,mj2",
+     "seconds": 4,
+     "video": {
+      "codec": "h264",
+      "width": 2720,
+      "height": 1530,
+      "pixFmt": "yuv420p",
+      "fps": 30,
+      "frames": 120
+     },
+     "audio": {
+      "codec": "aac",
+      "rate": 48000,
+      "channels": 2
+     }
+    }
+   },
+   "where": "here",
+   "standIns": [],
+   "soundSilent": false,
+   "browser": "Google Chrome for Testing 159.0.8154.6"
+  },
+  "againstFifteenth": {
+   "sameSha256": 0,
+   "of": 30,
+   "notSame": [
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62
+   ],
+   "f33": {
+    "pxAnyApart": 306114,
+    "pxOver8": 178419,
+    "pxOver32": 112780,
+    "most": 212,
+    "meanApart": 1.7052,
+    "worstCellOver8": 28664,
+    "worstCellAt_colRow_from1": [
+     2,
+     3
+    ]
+   },
+   "f62": {
+    "pxAnyApart": 295396,
+    "pxOver8": 184457,
+    "pxOver32": 107591,
+    "most": 211,
+    "meanApart": 1.7225,
+    "worstCellOver8": 28580,
+    "worstCellAt_colRow_from1": [
+     2,
+     3
+    ]
+   }
+  },
+  "codec": {
+   "took": "30",
+   "frames": [
+    {
+     "i": 33,
+     "keptSha": "b9a8fc36f774",
+     "over8": 160702,
+     "over32": 1507,
+     "over64": 0,
+     "most": 64,
+     "mean": 2.9358,
+     "worstCell": 6430,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 34,
+     "keptSha": "6737caa90418",
+     "over8": 163813,
+     "over32": 1522,
+     "over64": 2,
+     "most": 80,
+     "mean": 2.9461,
+     "worstCell": 6346,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 35,
+     "keptSha": "8022a70cf8b1",
+     "over8": 166265,
+     "over32": 1592,
+     "over64": 8,
+     "most": 89,
+     "mean": 2.9535,
+     "worstCell": 6269,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 36,
+     "keptSha": "43baedabc753",
+     "over8": 171657,
+     "over32": 1831,
+     "over64": 5,
+     "most": 73,
+     "mean": 2.9753,
+     "worstCell": 6377,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 37,
+     "keptSha": "84771e99e1e0",
+     "over8": 155178,
+     "over32": 1314,
+     "over64": 3,
+     "most": 72,
+     "mean": 2.9098,
+     "worstCell": 6366,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 38,
+     "keptSha": "2ed10f65bad5",
+     "over8": 169530,
+     "over32": 1718,
+     "over64": 3,
+     "most": 83,
+     "mean": 2.9746,
+     "worstCell": 6378,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 39,
+     "keptSha": "a73cd66c303c",
+     "over8": 169395,
+     "over32": 1533,
+     "over64": 3,
+     "most": 72,
+     "mean": 2.9637,
+     "worstCell": 6321,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 40,
+     "keptSha": "7e460ffae63b",
+     "over8": 175830,
+     "over32": 1562,
+     "over64": 4,
+     "most": 94,
+     "mean": 2.9903,
+     "worstCell": 6454,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 41,
+     "keptSha": "051fffa4a7d1",
+     "over8": 172557,
+     "over32": 1727,
+     "over64": 6,
+     "most": 78,
+     "mean": 2.9736,
+     "worstCell": 6370,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 42,
+     "keptSha": "1eb1349a8a3e",
+     "over8": 181520,
+     "over32": 1915,
+     "over64": 5,
+     "most": 82,
+     "mean": 3.0093,
+     "worstCell": 6373,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 43,
+     "keptSha": "7c49d09d688f",
+     "over8": 184361,
+     "over32": 2032,
+     "over64": 6,
+     "most": 72,
+     "mean": 3.0313,
+     "worstCell": 6565,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 44,
+     "keptSha": "46a8a1f49456",
+     "over8": 195091,
+     "over32": 2792,
+     "over64": 13,
+     "most": 88,
+     "mean": 3.0564,
+     "worstCell": 6714,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 45,
+     "keptSha": "4cedb0f550b4",
+     "over8": 144460,
+     "over32": 1335,
+     "over64": 3,
+     "most": 82,
+     "mean": 2.8935,
+     "worstCell": 6086,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 46,
+     "keptSha": "045e09549195",
+     "over8": 158551,
+     "over32": 1571,
+     "over64": 3,
+     "most": 75,
+     "mean": 2.9289,
+     "worstCell": 6588,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 47,
+     "keptSha": "564aed84d47e",
+     "over8": 154574,
+     "over32": 1544,
+     "over64": 2,
+     "most": 74,
+     "mean": 2.9124,
+     "worstCell": 6495,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 48,
+     "keptSha": "d2618a399169",
+     "over8": 164085,
+     "over32": 1552,
+     "over64": 3,
+     "most": 80,
+     "mean": 2.947,
+     "worstCell": 6690,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 49,
+     "keptSha": "db38371f76ec",
+     "over8": 162036,
+     "over32": 1557,
+     "over64": 2,
+     "most": 72,
+     "mean": 2.9453,
+     "worstCell": 6635,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 50,
+     "keptSha": "6e7cd7ba9387",
+     "over8": 166152,
+     "over32": 1598,
+     "over64": 1,
+     "most": 68,
+     "mean": 2.9609,
+     "worstCell": 6657,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 51,
+     "keptSha": "2ae9988f718c",
+     "over8": 161993,
+     "over32": 1738,
+     "over64": 4,
+     "most": 71,
+     "mean": 2.9486,
+     "worstCell": 6487,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 52,
+     "keptSha": "f941479304f2",
+     "over8": 172626,
+     "over32": 1653,
+     "over64": 0,
+     "most": 62,
+     "mean": 2.985,
+     "worstCell": 6496,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 53,
+     "keptSha": "16580e87f209",
+     "over8": 174591,
+     "over32": 1599,
+     "over64": 7,
+     "most": 89,
+     "mean": 2.9915,
+     "worstCell": 6592,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 54,
+     "keptSha": "a2c59deeeba8",
+     "over8": 168750,
+     "over32": 1593,
+     "over64": 0,
+     "most": 64,
+     "mean": 2.9669,
+     "worstCell": 6346,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 55,
+     "keptSha": "1030c99c9eab",
+     "over8": 173000,
+     "over32": 1702,
+     "over64": 4,
+     "most": 67,
+     "mean": 2.9908,
+     "worstCell": 6486,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 56,
+     "keptSha": "219b21847d11",
+     "over8": 174269,
+     "over32": 1598,
+     "over64": 2,
+     "most": 68,
+     "mean": 2.9913,
+     "worstCell": 6399,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 57,
+     "keptSha": "7cc6aa003e83",
+     "over8": 179369,
+     "over32": 2015,
+     "over64": 3,
+     "most": 75,
+     "mean": 3.0185,
+     "worstCell": 6545,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 58,
+     "keptSha": "f181d6385a15",
+     "over8": 183481,
+     "over32": 2050,
+     "over64": 8,
+     "most": 78,
+     "mean": 3.0343,
+     "worstCell": 6486,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 59,
+     "keptSha": "185affce9d49",
+     "over8": 209429,
+     "over32": 3076,
+     "over64": 22,
+     "most": 83,
+     "mean": 3.1376,
+     "worstCell": 6571,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 60,
+     "keptSha": "955a38ad840b",
+     "over8": 151461,
+     "over32": 1300,
+     "over64": 0,
+     "most": 63,
+     "mean": 2.9233,
+     "worstCell": 6372,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 61,
+     "keptSha": "6967876f3b3c",
+     "over8": 165679,
+     "over32": 1639,
+     "over64": 2,
+     "most": 72,
+     "mean": 2.9726,
+     "worstCell": 6544,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    },
+    {
+     "i": 62,
+     "keptSha": "0dc1d9388f15",
+     "over8": 166771,
+     "over32": 1566,
+     "over64": 8,
+     "most": 91,
+     "mean": 2.9716,
+     "worstCell": 6559,
+     "worstCellAt": [
+      10,
+      3
+     ],
+     "sizes": null
+    }
+   ],
+   "fileAgainstFifteenth": {
+    "f33": {
+     "pxOver8": 339184,
+     "pxOver32": 111581,
+     "pxOver64": 760,
+     "most": 216,
+     "meanApart": 4.4139,
+     "worstCellOver8": 28671,
+     "worstCellAt_colRow_from1": [
+      2,
+      3
+     ]
+    },
+    "f62": {
+     "pxOver8": 347180,
+     "pxOver32": 107026,
+     "pxOver64": 4281,
+     "most": 215,
+     "meanApart": 4.467,
+     "worstCellOver8": 28635,
+     "worstCellAt_colRow_from1": [
+      2,
+      3
+     ]
+    }
+   },
+   "nearest": {
+    "ownIsNearest": 30,
+    "of": 30,
+    "not": [],
+    "rows": [
+     [
+      33,
+      33,
+      {
+       "33": 2.988,
+       "34": 3.744
+      }
+     ],
+     [
+      34,
+      34,
+      {
+       "33": 3.705,
+       "34": 2.978,
+       "35": 3.199
+      }
+     ],
+     [
+      35,
+      35,
+      {
+       "34": 3.177,
+       "35": 2.987,
+       "36": 3.813
+      }
+     ],
+     [
+      36,
+      36,
+      {
+       "35": 3.701,
+       "36": 3.02,
+       "37": 3.405
+      }
+     ],
+     [
+      37,
+      37,
+      {
+       "36": 3.451,
+       "37": 2.959,
+       "38": 3.948
+      }
+     ],
+     [
+      38,
+      38,
+      {
+       "37": 3.808,
+       "38": 3.007,
+       "39": 3.263
+      }
+     ],
+     [
+      39,
+      39,
+      {
+       "38": 3.302,
+       "39": 2.993,
+       "40": 3.763
+      }
+     ],
+     [
+      40,
+      40,
+      {
+       "39": 3.63,
+       "40": 3.023,
+       "41": 3.201
+      }
+     ],
+     [
+      41,
+      41,
+      {
+       "40": 3.222,
+       "41": 3.001,
+       "42": 3.778
+      }
+     ],
+     [
+      42,
+      42,
+      {
+       "41": 3.758,
+       "42": 3.04,
+       "43": 3.426
+      }
+     ],
+     [
+      43,
+      43,
+      {
+       "42": 3.368,
+       "43": 3.067,
+       "44": 3.78
+      }
+     ],
+     [
+      44,
+      44,
+      {
+       "43": 3.787,
+       "44": 3.091,
+       "45": 3.4
+      }
+     ],
+     [
+      45,
+      45,
+      {
+       "44": 3.364,
+       "45": 2.929,
+       "46": 4.087
+      }
+     ],
+     [
+      46,
+      46,
+      {
+       "45": 3.936,
+       "46": 2.974,
+       "47": 3.37
+      }
+     ],
+     [
+      47,
+      47,
+      {
+       "46": 3.421,
+       "47": 2.955,
+       "48": 4.335
+      }
+     ],
+     [
+      48,
+      48,
+      {
+       "47": 4.201,
+       "48": 2.979,
+       "49": 3.414
+      }
+     ],
+     [
+      49,
+      49,
+      {
+       "48": 3.409,
+       "49": 2.978,
+       "50": 4.51
+      }
+     ],
+     [
+      50,
+      50,
+      {
+       "49": 4.5,
+       "50": 2.982,
+       "51": 3.525
+      }
+     ],
+     [
+      51,
+      51,
+      {
+       "50": 3.524,
+       "51": 2.967,
+       "52": 4.814
+      }
+     ],
+     [
+      52,
+      52,
+      {
+       "51": 4.685,
+       "52": 3.018,
+       "53": 3.51
+      }
+     ],
+     [
+      53,
+      53,
+      {
+       "52": 3.51,
+       "53": 3.022,
+       "54": 4.748
+      }
+     ],
+     [
+      54,
+      54,
+      {
+       "53": 4.756,
+       "54": 2.999,
+       "55": 3.761
+      }
+     ],
+     [
+      55,
+      55,
+      {
+       "54": 3.711,
+       "55": 3.024,
+       "56": 4.09
+      }
+     ],
+     [
+      56,
+      56,
+      {
+       "55": 4.078,
+       "56": 3.022,
+       "57": 3.864
+      }
+     ],
+     [
+      57,
+      57,
+      {
+       "56": 3.81,
+       "57": 3.056,
+       "58": 4.148
+      }
+     ],
+     [
+      58,
+      58,
+      {
+       "57": 4.135,
+       "58": 3.057,
+       "59": 4.098
+      }
+     ],
+     [
+      59,
+      59,
+      {
+       "58": 4.019,
+       "59": 3.149,
+       "60": 4.478
+      }
+     ],
+     [
+      60,
+      60,
+      {
+       "59": 4.489,
+       "60": 2.962,
+       "61": 4.658
+      }
+     ],
+     [
+      61,
+      61,
+      {
+       "60": 4.622,
+       "61": 3.012,
+       "62": 5.798
+      }
+     ],
+     [
+      62,
+      62,
+      {
+       "61": 5.758,
+       "62": 3.015
+      }
+     ]
+    ]
+   },
+   "most": {
+    "over8": 209429,
+    "over32": 3076,
+    "over64": 22,
+    "most": 94,
+    "mean": 3.1376,
+    "worstCell": 6714
+   },
+   "least": {
+    "over8": 144460,
+    "over32": 1300,
+    "over64": 0,
+    "most": 62,
+    "mean": 2.8935,
+    "worstCell": 6086
+   },
+   "worstFrame": 59,
+   "bars": {
+    "over8": 416160,
+    "over32": 8323,
+    "over64": 416,
+    "worstCell": 14450,
+    "mean": 6.0
+   },
+   "inside": {
+    "over8": true,
+    "over32": true,
+    "over64": true,
+    "worstCell": true,
+    "mean": true
+   }
+  }
+ },
+ "stopAndResume": {
+  "framesOnBoth": 120,
+  "sameSha256BeforeTheCodec": 120,
+  "notSame": [],
+  "decodedOnBoth": 120,
+  "sameDecoded": 120,
+  "decodedNotSame": [],
+  "sameFileSha256": true
+ },
+ "shaB": {
+  "0": "b61339adb0aa",
+  "1": "8f6a4a44021a",
+  "2": "3b68823fefe5",
+  "3": "ce9d0f537859",
+  "4": "64af30a8bd61",
+  "5": "63211ddcf7d9",
+  "6": "3393d4c9fb2e",
+  "7": "94f944d9c25e",
+  "8": "e79667847813",
+  "9": "8ca5e5079f45",
+  "10": "ebc793c1b2f7",
+  "11": "7af312c85e29",
+  "12": "37fc9d37bc14",
+  "13": "608147a0383a",
+  "14": "1b6a07a97b75",
+  "15": "61f7cd7550ce",
+  "16": "73ca649962ed",
+  "17": "636980b6a013",
+  "18": "35d83bf076ff",
+  "19": "94c8f836ed4f",
+  "20": "b4493df3ae06",
+  "21": "226dc55b3124",
+  "22": "e9bc766f8849",
+  "23": "c32005ce432d",
+  "24": "3e9fe1a107bb",
+  "25": "3eecf6829602",
+  "26": "56ac0fe1a2c9",
+  "27": "6fb89d913ba5",
+  "28": "593a3da60051",
+  "29": "0d200a611cbd",
+  "30": "24457ba9b9d3",
+  "31": "e2877cc1dd53",
+  "32": "e2f1aae710f8",
+  "33": "b9a8fc36f774",
+  "34": "6737caa90418",
+  "35": "8022a70cf8b1",
+  "36": "43baedabc753",
+  "37": "84771e99e1e0",
+  "38": "2ed10f65bad5",
+  "39": "a73cd66c303c",
+  "40": "7e460ffae63b",
+  "41": "051fffa4a7d1",
+  "42": "1eb1349a8a3e",
+  "43": "7c49d09d688f",
+  "44": "46a8a1f49456",
+  "45": "4cedb0f550b4",
+  "46": "045e09549195",
+  "47": "564aed84d47e",
+  "48": "d2618a399169",
+  "49": "db38371f76ec",
+  "50": "6e7cd7ba9387",
+  "51": "2ae9988f718c",
+  "52": "f941479304f2",
+  "53": "16580e87f209",
+  "54": "a2c59deeeba8",
+  "55": "1030c99c9eab",
+  "56": "219b21847d11",
+  "57": "7cc6aa003e83",
+  "58": "f181d6385a15",
+  "59": "185affce9d49",
+  "60": "955a38ad840b",
+  "61": "6967876f3b3c",
+  "62": "0dc1d9388f15",
+  "63": "722e83ffc994",
+  "64": "1a9fc74f8111",
+  "65": "03f46f5463b6",
+  "66": "4896654e5f4d",
+  "67": "11611cb50ec5",
+  "68": "b8585c120dcc",
+  "69": "c22457f34553",
+  "70": "1e716bfe6875",
+  "71": "3acb26557f97",
+  "72": "bd2919e6b557",
+  "73": "a133ff911dee",
+  "74": "7c5491ef87ae",
+  "75": "66a557187ad8",
+  "76": "adabf6d41aa0",
+  "77": "71a6e973209d",
+  "78": "5bc96a007d4d",
+  "79": "38264ef4e1f6",
+  "80": "4d6766e5889f",
+  "81": "e0a073966ac0",
+  "82": "a37b2ebc8676",
+  "83": "16f8fcc99998",
+  "84": "1e6d0a1217e6",
+  "85": "da822920f154",
+  "86": "9654f02b802c",
+  "87": "55494decad62",
+  "88": "7b0121fcf990",
+  "89": "8cb9c703440c",
+  "90": "4e334ab91cc3",
+  "91": "0f3c3ac63c8e",
+  "92": "5604d3d732ca",
+  "93": "6c0c4ba7353e",
+  "94": "5707d2253665",
+  "95": "9ad928437f4d",
+  "96": "60dcc103eeb4",
+  "97": "f1e8abcf0e3a",
+  "98": "f401ec2eed10",
+  "99": "a727d04aaae4",
+  "100": "e398b60c941c",
+  "101": "a292e19f4bee",
+  "102": "9ba8a1966f73",
+  "103": "05fc9c2f0044",
+  "104": "97a0a485209e",
+  "105": "0d77fd13569f",
+  "106": "87f893017eb6",
+  "107": "1d138b64275d",
+  "108": "49564c60c1bc",
+  "109": "1153baee6083",
+  "110": "9726f81bebed",
+  "111": "8c4e66e37e97",
+  "112": "938d8d6a1d2d",
+  "113": "ffecb8c6b0bf",
+  "114": "6be430cae2d5",
+  "115": "e12ec3612031",
+  "116": "b0ce7742475e",
+  "117": "7024857b5f37",
+  "118": "a10788b32e77",
+  "119": "980d3bcd8d0f"
+ },
+ "shaA": {
+  "0": "b61339adb0aa",
+  "1": "8f6a4a44021a",
+  "2": "3b68823fefe5",
+  "3": "ce9d0f537859",
+  "4": "64af30a8bd61",
+  "5": "63211ddcf7d9",
+  "6": "3393d4c9fb2e",
+  "7": "94f944d9c25e",
+  "8": "e79667847813",
+  "9": "8ca5e5079f45",
+  "10": "ebc793c1b2f7",
+  "11": "7af312c85e29",
+  "12": "37fc9d37bc14",
+  "13": "608147a0383a",
+  "14": "1b6a07a97b75",
+  "15": "61f7cd7550ce",
+  "16": "73ca649962ed",
+  "17": "636980b6a013",
+  "18": "35d83bf076ff",
+  "19": "94c8f836ed4f",
+  "20": "b4493df3ae06",
+  "21": "226dc55b3124",
+  "22": "e9bc766f8849",
+  "23": "c32005ce432d",
+  "24": "3e9fe1a107bb",
+  "25": "3eecf6829602",
+  "26": "56ac0fe1a2c9",
+  "27": "6fb89d913ba5",
+  "28": "593a3da60051",
+  "29": "0d200a611cbd",
+  "30": "24457ba9b9d3",
+  "31": "e2877cc1dd53",
+  "32": "e2f1aae710f8",
+  "33": "b9a8fc36f774",
+  "34": "6737caa90418",
+  "35": "8022a70cf8b1",
+  "36": "43baedabc753",
+  "37": "84771e99e1e0",
+  "38": "2ed10f65bad5",
+  "39": "a73cd66c303c",
+  "40": "7e460ffae63b",
+  "41": "051fffa4a7d1",
+  "42": "1eb1349a8a3e",
+  "43": "7c49d09d688f",
+  "44": "46a8a1f49456",
+  "45": "4cedb0f550b4",
+  "46": "045e09549195",
+  "47": "564aed84d47e",
+  "48": "d2618a399169",
+  "49": "db38371f76ec",
+  "50": "6e7cd7ba9387",
+  "51": "2ae9988f718c",
+  "52": "f941479304f2",
+  "53": "16580e87f209",
+  "54": "a2c59deeeba8",
+  "55": "1030c99c9eab",
+  "56": "219b21847d11",
+  "57": "7cc6aa003e83",
+  "58": "f181d6385a15",
+  "59": "185affce9d49",
+  "60": "955a38ad840b",
+  "61": "6967876f3b3c",
+  "62": "0dc1d9388f15",
+  "63": "722e83ffc994",
+  "64": "1a9fc74f8111",
+  "65": "03f46f5463b6",
+  "66": "4896654e5f4d",
+  "67": "11611cb50ec5",
+  "68": "b8585c120dcc",
+  "69": "c22457f34553",
+  "70": "1e716bfe6875",
+  "71": "3acb26557f97",
+  "72": "bd2919e6b557",
+  "73": "a133ff911dee",
+  "74": "7c5491ef87ae",
+  "75": "66a557187ad8",
+  "76": "adabf6d41aa0",
+  "77": "71a6e973209d",
+  "78": "5bc96a007d4d",
+  "79": "38264ef4e1f6",
+  "80": "4d6766e5889f",
+  "81": "e0a073966ac0",
+  "82": "a37b2ebc8676",
+  "83": "16f8fcc99998",
+  "84": "1e6d0a1217e6",
+  "85": "da822920f154",
+  "86": "9654f02b802c",
+  "87": "55494decad62",
+  "88": "7b0121fcf990",
+  "89": "8cb9c703440c",
+  "90": "4e334ab91cc3",
+  "91": "0f3c3ac63c8e",
+  "92": "5604d3d732ca",
+  "93": "6c0c4ba7353e",
+  "94": "5707d2253665",
+  "95": "9ad928437f4d",
+  "96": "60dcc103eeb4",
+  "97": "f1e8abcf0e3a",
+  "98": "f401ec2eed10",
+  "99": "a727d04aaae4",
+  "100": "e398b60c941c",
+  "101": "a292e19f4bee",
+  "102": "9ba8a1966f73",
+  "103": "05fc9c2f0044",
+  "104": "97a0a485209e",
+  "105": "0d77fd13569f",
+  "106": "87f893017eb6",
+  "107": "1d138b64275d",
+  "108": "49564c60c1bc",
+  "109": "1153baee6083",
+  "110": "9726f81bebed",
+  "111": "8c4e66e37e97",
+  "112": "938d8d6a1d2d",
+  "113": "ffecb8c6b0bf",
+  "114": "6be430cae2d5",
+  "115": "e12ec3612031",
+  "116": "b0ce7742475e",
+  "117": "7024857b5f37",
+  "118": "a10788b32e77",
+  "119": "980d3bcd8d0f"
+ },
+ "browserStderr": "",
+ "endedUtc": "2026-12-09 20:29:40",
+ "volumeRemoved": [
+  "/sixteen25.json"
+ ],
+ "volumeAfter": [
+  [
+   "/cardparts7.json",
+   3548
+  ],
+  [
+   "/cardparts8.json",
+   42127
+  ],
+  [
+   "/cardread.json",
+   3870
+  ],
+  [
+   "/cardread2.json",
+   9124
+  ],
+  [
+   "/cardread3.json",
+   7969
+  ],
+  [
+   "/cardread4.json",
+   23372
+  ],
+  [
+   "/cardread5.json",
+   6633
+  ],
+  [
+   "/cardread6.json",
+   6635
+  ]
+ ],
+ "secondsOnTheCardWithCleanup": 392.1
+}
