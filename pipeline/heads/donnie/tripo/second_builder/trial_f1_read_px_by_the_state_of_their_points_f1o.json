@@ -1,0 +1,4709 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/px_by_the_state_of_their_points.py",
+ "toolSha256": "0973d68cd3f198f94a01b2b29c995e4e3377fcb591e5ffc10c0d7e380a2399c5",
+ "how": "The three files are FITTED files with the same count of points in the head's draw (the tool stops if not). THE STATE of a point\nrow of KIND, by its rest place and its rest normal together: 'opened again' = equal to STANDING's and not to CARRIED's; 'kept' =\nequal to CARRIED's and not to STANDING's; 'never moved' = equal to both; 'neither' = equal to neither. --line: ROW.json is a\nprint of thin_pale_line_px_by_part.py; its rows whose two neighbours are both the head's skin are taken (the count the bar\nreads). --shade: the px of the box (both edges inside) with Lum = 0.299 R + 0.587 G + 0.114 B inside --lum and saturation\n(max - min) / max at or over --sat, as px_of_a_shade_in_a_box.py counts them. EACH PX is looked up in TRACE (a print of\ntrace_box.py on KIND's still): the nearest triangle, its three points, their states and rest places. PRINTED: every px, the px\ncounted by the states of their triangle's three points, and for every point that is not 'never moved' the px on its triangles.\nA px the trace does not hold or lays on another draw is counted by that name. --other NAME=TRACE.json: a print of trace_box.py\non STANDING's still of the same face for the read NAME; beside each px what STANDING's still draws there (its colour, the\ntriangle, whether it is the same triangle row) and the count of px on the same triangle row in both. numpy, PIL; glbio.py.",
+ "says": "trial f1 (not landed), kind f1o = e1d with the slit's end opened again, rough, gl, 26.3: the px of bar 3's rows and of bar 5's shade by the state of their triangle's points",
+ "theShade": {
+  "lum": [
+   90.0,
+   140.0
+  ],
+  "saturationAtLeast": 0.6
+ },
+ "files": {
+  "standing": {
+   "file": "w7.n.rough.glb",
+   "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a"
+  },
+  "carried": {
+   "file": "e1d.n.rough.glb",
+   "sha256": "8f2e82800740fa7cb16d7699d6d38199699e57251112a29272a784f3be7a0d4b"
+  },
+  "kind": {
+   "file": "f1o.n.rough.glb",
+   "sha256": "1ec4da21f031dc568d9b3a2654466eb5a033eb7e84d09ebc0f8b4586a0db5865"
+  }
+ },
+ "pointsOfKindByState": {
+  "opened again": 23,
+  "kept": 305,
+  "never moved": 6457,
+  "neither": 0
+ },
+ "reads": [
+  {
+   "name": "hold",
+   "kind": "a pale line's row",
+   "trace": {
+    "file": "f1o.tr.rough.hold.json",
+    "sha256": "e885621f2a2a4781569a1b2487a6424cf9f9203db3db27718e624658ffbb2715",
+    "still": {
+     "file": "f1oF.rough.hold.png",
+     "sha256": "2b1157492175f415ca17283d7356ed1fd683107ad9bb6f448f52eae609485980"
+    }
+   },
+   "px": 8,
+   "pxByTheStatesOfTheirTrianglesPoints": {
+    "3 opened again": 3,
+    "2 opened again, 1 kept": 3,
+    "1 opened again, 2 kept": 1,
+    "1 kept, 2 never moved": 1
+   },
+   "pxOnATriangleWithAPoint": {
+    "opened again": 7,
+    "kept": 5,
+    "neither": 0
+   },
+   "pointsNotNeverMovedByPx": [
+    {
+     "point": 378,
+     "state": "opened again",
+     "atRestMm": [
+      37.9,
+      -93.8,
+      15.0
+     ],
+     "px": 4
+    },
+    {
+     "point": 348,
+     "state": "kept",
+     "atRestMm": [
+      39.6,
+      -97.2,
+      14.2
+     ],
+     "px": 3
+    },
+    {
+     "point": 413,
+     "state": "opened again",
+     "atRestMm": [
+      42.7,
+      -95.9,
+      11.3
+     ],
+     "px": 3
+    },
+    {
+     "point": 6459,
+     "state": "opened again",
+     "atRestMm": [
+      36.4,
+      -91.4,
+      16.4
+     ],
+     "px": 2
+    },
+    {
+     "point": 6360,
+     "state": "opened again",
+     "atRestMm": [
+      30.4,
+      -90.6,
+      20.2
+     ],
+     "px": 2
+    },
+    {
+     "point": 438,
+     "state": "opened again",
+     "atRestMm": [
+      36.0,
+      -91.8,
+      16.0
+     ],
+     "px": 2
+    },
+    {
+     "point": 515,
+     "state": "opened again",
+     "atRestMm": [
+      36.8,
+      -91.1,
+      16.7
+     ],
+     "px": 1
+    },
+    {
+     "point": 6441,
+     "state": "opened again",
+     "atRestMm": [
+      36.7,
+      -91.5,
+      16.1
+     ],
+     "px": 1
+    },
+    {
+     "point": 6348,
+     "state": "kept",
+     "atRestMm": [
+      29.8,
+      -91.0,
+      21.5
+     ],
+     "px": 1
+    },
+    {
+     "point": 2860,
+     "state": "opened again",
+     "atRestMm": [
+      36.0,
+      -91.8,
+      16.0
+     ],
+     "px": 1
+    },
+    {
+     "point": 6341,
+     "state": "kept",
+     "atRestMm": [
+      29.0,
+      -89.5,
+      21.5
+     ],
+     "px": 1
+    },
+    {
+     "point": 376,
+     "state": "kept",
+     "atRestMm": [
+      47.8,
+      -95.4,
+      10.1
+     ],
+     "px": 1
+    }
+   ],
+   "rows": [
+    {
+     "px": [
+      873,
+      546
+     ],
+     "colour": [
+      187,
+      89,
+      66
+     ],
+     "triangleRow": 1107,
+     "points": [
+      6459,
+      515,
+      6360
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       36.4,
+       -91.4,
+       16.4
+      ],
+      [
+       36.8,
+       -91.1,
+       16.7
+      ],
+      [
+       30.4,
+       -90.6,
+       20.2
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       183,
+       86,
+       64
+      ],
+      "draw": "head",
+      "triangleRow": 1107,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      873,
+      547
+     ],
+     "colour": [
+      212,
+      109,
+      84
+     ],
+     "triangleRow": 3963,
+     "points": [
+      6441,
+      438,
+      378
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       36.7,
+       -91.5,
+       16.1
+      ],
+      [
+       36.0,
+       -91.8,
+       16.0
+      ],
+      [
+       37.9,
+       -93.8,
+       15.0
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       177,
+       79,
+       59
+      ],
+      "draw": "head",
+      "triangleRow": 3963,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      872,
+      548
+     ],
+     "colour": [
+      255,
+      176,
+      149
+     ],
+     "triangleRow": 1106,
+     "points": [
+      438,
+      6459,
+      6360
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       36.0,
+       -91.8,
+       16.0
+      ],
+      [
+       36.4,
+       -91.4,
+       16.4
+      ],
+      [
+       30.4,
+       -90.6,
+       20.2
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       224,
+       122,
+       95
+      ],
+      "draw": "head",
+      "triangleRow": 1106,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      865,
+      553
+     ],
+     "colour": [
+      255,
+      190,
+      165
+     ],
+     "triangleRow": 3959,
+     "points": [
+      6348,
+      2860,
+      6341
+     ],
+     "states": [
+      "kept",
+      "opened again",
+      "kept"
+     ],
+     "pointsAtRestMm": [
+      [
+       29.8,
+       -91.0,
+       21.5
+      ],
+      [
+       36.0,
+       -91.8,
+       16.0
+      ],
+      [
+       29.0,
+       -89.5,
+       21.5
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       255,
+       191,
+       165
+      ],
+      "draw": "head",
+      "triangleRow": 3970,
+      "sameTriangleRow": false
+     }
+    },
+    {
+     "px": [
+      874,
+      553
+     ],
+     "colour": [
+      219,
+      125,
+      94
+     ],
+     "triangleRow": 6471,
+     "points": [
+      348,
+      413,
+      378
+     ],
+     "states": [
+      "kept",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       39.6,
+       -97.2,
+       14.2
+      ],
+      [
+       42.7,
+       -95.9,
+       11.3
+      ],
+      [
+       37.9,
+       -93.8,
+       15.0
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       247,
+       167,
+       136
+      ],
+      "draw": "head",
+      "triangleRow": 6471,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      874,
+      554
+     ],
+     "colour": [
+      213,
+      121,
+      90
+     ],
+     "triangleRow": 6471,
+     "points": [
+      348,
+      413,
+      378
+     ],
+     "states": [
+      "kept",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       39.6,
+       -97.2,
+       14.2
+      ],
+      [
+       42.7,
+       -95.9,
+       11.3
+      ],
+      [
+       37.9,
+       -93.8,
+       15.0
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       245,
+       165,
+       133
+      ],
+      "draw": "head",
+      "triangleRow": 6471,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      874,
+      555
+     ],
+     "colour": [
+      213,
+      123,
+      92
+     ],
+     "triangleRow": 6471,
+     "points": [
+      348,
+      413,
+      378
+     ],
+     "states": [
+      "kept",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       39.6,
+       -97.2,
+       14.2
+      ],
+      [
+       42.7,
+       -95.9,
+       11.3
+      ],
+      [
+       37.9,
+       -93.8,
+       15.0
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       236,
+       152,
+       120
+      ],
+      "draw": "head",
+      "triangleRow": 6471,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      890,
+      557
+     ],
+     "colour": [
+      211,
+      132,
+      101
+     ],
+     "triangleRow": 2929,
+     "points": [
+      376,
+      347,
+      316
+     ],
+     "states": [
+      "kept",
+      "never moved",
+      "never moved"
+     ],
+     "pointsAtRestMm": [
+      [
+       47.8,
+       -95.4,
+       10.1
+      ],
+      [
+       45.1,
+       -100.8,
+       10.0
+      ],
+      [
+       52.7,
+       -100.4,
+       7.8
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       211,
+       132,
+       100
+      ],
+      "draw": "head",
+      "triangleRow": 2929,
+      "sameTriangleRow": true
+     }
+    }
+   ],
+   "standingsTrace": {
+    "file": "w7.tr.rough.hold.json",
+    "sha256": "dcef15349e140a236d2ca7060702d85022eb2bae433556c82c0583503d2f586d",
+    "still": {
+     "file": "k60F.rough.hold.png",
+     "sha256": "b5e7bf293c52eb0d393c25ce2a4ad94325dd4acaa600a17365af7b874381144e"
+    }
+   },
+   "pxOnTheSameTriangleRowInStandingsStill": 7,
+   "pxStandingsTraceHolds": 8,
+   "rowPrint": {
+    "file": "bar3_hold_row_f1o.json",
+    "sha256": "18543779f4796194c2fb3c0659ad103ef2b2259067bd59e1627933d021dfabc7"
+   }
+  },
+  {
+   "name": "smile",
+   "kind": "a pale line's row",
+   "trace": {
+    "file": "f1o.tr.rough.smile.json",
+    "sha256": "3dfdee32535e4a5de78c7290582f90a13c86b6d1e760cec2e5e86e365eed4675",
+    "still": {
+     "file": "f1oF.rough.smile.png",
+     "sha256": "d9872f26056499846fc031df5d1fe4adff2881c947bc39818dd112a6645a5bef"
+    }
+   },
+   "px": 18,
+   "pxByTheStatesOfTheirTrianglesPoints": {
+    "1 kept, 2 never moved": 7,
+    "2 kept, 1 never moved": 3,
+    "1 opened again, 2 kept": 3,
+    "2 opened again, 1 kept": 2,
+    "3 never moved": 2,
+    "3 kept": 1
+   },
+   "pxOnATriangleWithAPoint": {
+    "opened again": 5,
+    "kept": 16,
+    "neither": 0
+   },
+   "pointsNotNeverMovedByPx": [
+    {
+     "point": 437,
+     "state": "kept",
+     "atRestMm": [
+      49.4,
+      -91.2,
+      12.3
+     ],
+     "px": 3
+    },
+    {
+     "point": 640,
+     "state": "kept",
+     "atRestMm": [
+      40.4,
+      -83.5,
+      21.9
+     ],
+     "px": 2
+    },
+    {
+     "point": 786,
+     "state": "kept",
+     "atRestMm": [
+      27.9,
+      -87.3,
+      27.4
+     ],
+     "px": 2
+    },
+    {
+     "point": 690,
+     "state": "kept",
+     "atRestMm": [
+      31.9,
+      -86.3,
+      24.7
+     ],
+     "px": 2
+    },
+    {
+     "point": 6488,
+     "state": "opened again",
+     "atRestMm": [
+      36.5,
+      -93.6,
+      16.7
+     ],
+     "px": 2
+    },
+    {
+     "point": 414,
+     "state": "kept",
+     "atRestMm": [
+      35.1,
+      -93.5,
+      18.3
+     ],
+     "px": 2
+    },
+    {
+     "point": 349,
+     "state": "kept",
+     "atRestMm": [
+      34.0,
+      -95.4,
+      21.2
+     ],
+     "px": 2
+    },
+    {
+     "point": 348,
+     "state": "kept",
+     "atRestMm": [
+      39.6,
+      -97.2,
+      14.2
+     ],
+     "px": 2
+    },
+    {
+     "point": 413,
+     "state": "opened again",
+     "atRestMm": [
+      42.7,
+      -95.9,
+      11.3
+     ],
+     "px": 2
+    },
+    {
+     "point": 378,
+     "state": "opened again",
+     "atRestMm": [
+      37.9,
+      -93.8,
+      15.0
+     ],
+     "px": 2
+    },
+    {
+     "point": 376,
+     "state": "kept",
+     "atRestMm": [
+      47.8,
+      -95.4,
+      10.1
+     ],
+     "px": 2
+    },
+    {
+     "point": 837,
+     "state": "kept",
+     "atRestMm": [
+      21.3,
+      -86.1,
+      31.3
+     ],
+     "px": 1
+    },
+    {
+     "point": 596,
+     "state": "kept",
+     "atRestMm": [
+      40.4,
+      -87.0,
+      18.1
+     ],
+     "px": 1
+    },
+    {
+     "point": 6362,
+     "state": "kept",
+     "atRestMm": [
+      30.7,
+      -89.7,
+      20.5
+     ],
+     "px": 1
+    },
+    {
+     "point": 2868,
+     "state": "opened again",
+     "atRestMm": [
+      36.8,
+      -91.1,
+      16.7
+     ],
+     "px": 1
+    },
+    {
+     "point": 2869,
+     "state": "kept",
+     "atRestMm": [
+      34.2,
+      -90.0,
+      18.4
+     ],
+     "px": 1
+    },
+    {
+     "point": 6428,
+     "state": "kept",
+     "atRestMm": [
+      31.8,
+      -89.9,
+      21.4
+     ],
+     "px": 1
+    },
+    {
+     "point": 598,
+     "state": "kept",
+     "atRestMm": [
+      34.6,
+      -89.8,
+      19.6
+     ],
+     "px": 1
+    },
+    {
+     "point": 642,
+     "state": "kept",
+     "atRestMm": [
+      31.9,
+      -88.3,
+      23.7
+     ],
+     "px": 1
+    }
+   ],
+   "rows": [
+    {
+     "px": [
+      854,
+      508
+     ],
+     "colour": [
+      62,
+      22,
+      18
+     ],
+     "triangleRow": 3936,
+     "points": [
+      637,
+      640,
+      514
+     ],
+     "states": [
+      "never moved",
+      "kept",
+      "never moved"
+     ],
+     "pointsAtRestMm": [
+      [
+       30.2,
+       -77.2,
+       30.4
+      ],
+      [
+       40.4,
+       -83.5,
+       21.9
+      ],
+      [
+       41.7,
+       -74.4,
+       20.1
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       62,
+       22,
+       18
+      ],
+      "draw": "head",
+      "triangleRow": 3936,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      886,
+      508
+     ],
+     "colour": [
+      84,
+      32,
+      28
+     ],
+     "triangleRow": 436,
+     "points": [
+      412,
+      474,
+      437
+     ],
+     "states": [
+      "never moved",
+      "never moved",
+      "kept"
+     ],
+     "pointsAtRestMm": [
+      [
+       54.2,
+       -93.4,
+       9.4
+      ],
+      [
+       47.4,
+       -75.0,
+       13.5
+      ],
+      [
+       49.4,
+       -91.2,
+       12.3
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       83,
+       32,
+       27
+      ],
+      "draw": "head",
+      "triangleRow": 436,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      871,
+      509
+     ],
+     "colour": [
+      51,
+      15,
+      13
+     ],
+     "triangleRow": 3936,
+     "points": [
+      637,
+      640,
+      514
+     ],
+     "states": [
+      "never moved",
+      "kept",
+      "never moved"
+     ],
+     "pointsAtRestMm": [
+      [
+       30.2,
+       -77.2,
+       30.4
+      ],
+      [
+       40.4,
+       -83.5,
+       21.9
+      ],
+      [
+       41.7,
+       -74.4,
+       20.1
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       60,
+       20,
+       17
+      ],
+      "draw": "head",
+      "triangleRow": 3936,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      887,
+      510
+     ],
+     "colour": [
+      69,
+      25,
+      21
+     ],
+     "triangleRow": 436,
+     "points": [
+      412,
+      474,
+      437
+     ],
+     "states": [
+      "never moved",
+      "never moved",
+      "kept"
+     ],
+     "pointsAtRestMm": [
+      [
+       54.2,
+       -93.4,
+       9.4
+      ],
+      [
+       47.4,
+       -75.0,
+       13.5
+      ],
+      [
+       49.4,
+       -91.2,
+       12.3
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       67,
+       24,
+       21
+      ],
+      "draw": "head",
+      "triangleRow": 436,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      888,
+      512
+     ],
+     "colour": [
+      64,
+      23,
+      20
+     ],
+     "triangleRow": 436,
+     "points": [
+      412,
+      474,
+      437
+     ],
+     "states": [
+      "never moved",
+      "never moved",
+      "kept"
+     ],
+     "pointsAtRestMm": [
+      [
+       54.2,
+       -93.4,
+       9.4
+      ],
+      [
+       47.4,
+       -75.0,
+       13.5
+      ],
+      [
+       49.4,
+       -91.2,
+       12.3
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       62,
+       22,
+       19
+      ],
+      "draw": "head",
+      "triangleRow": 436,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      850,
+      519
+     ],
+     "colour": [
+      251,
+      181,
+      153
+     ],
+     "triangleRow": 1189,
+     "points": [
+      691,
+      837,
+      786
+     ],
+     "states": [
+      "never moved",
+      "kept",
+      "kept"
+     ],
+     "pointsAtRestMm": [
+      [
+       30.3,
+       -82.8,
+       28.0
+      ],
+      [
+       21.3,
+       -86.1,
+       31.3
+      ],
+      [
+       27.9,
+       -87.3,
+       27.4
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       253,
+       185,
+       157
+      ],
+      "draw": "head",
+      "triangleRow": 1189,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      859,
+      519
+     ],
+     "colour": [
+      186,
+      94,
+      70
+     ],
+     "triangleRow": 3907,
+     "points": [
+      596,
+      691,
+      690
+     ],
+     "states": [
+      "kept",
+      "never moved",
+      "kept"
+     ],
+     "pointsAtRestMm": [
+      [
+       40.4,
+       -87.0,
+       18.1
+      ],
+      [
+       30.3,
+       -82.8,
+       28.0
+      ],
+      [
+       31.9,
+       -86.3,
+       24.7
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       236,
+       149,
+       119
+      ],
+      "draw": "head",
+      "triangleRow": 3907,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      852,
+      520
+     ],
+     "colour": [
+      232,
+      142,
+      110
+     ],
+     "triangleRow": 3895,
+     "points": [
+      690,
+      691,
+      786
+     ],
+     "states": [
+      "kept",
+      "never moved",
+      "kept"
+     ],
+     "pointsAtRestMm": [
+      [
+       31.9,
+       -86.3,
+       24.7
+      ],
+      [
+       30.3,
+       -82.8,
+       28.0
+      ],
+      [
+       27.9,
+       -87.3,
+       27.4
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       238,
+       151,
+       119
+      ],
+      "draw": "head",
+      "triangleRow": 3895,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      867,
+      524
+     ],
+     "colour": [
+      214,
+      125,
+      95
+     ],
+     "triangleRow": 2920,
+     "points": [
+      6362,
+      2868,
+      2869
+     ],
+     "states": [
+      "kept",
+      "opened again",
+      "kept"
+     ],
+     "pointsAtRestMm": [
+      [
+       30.7,
+       -89.7,
+       20.5
+      ],
+      [
+       36.8,
+       -91.1,
+       16.7
+      ],
+      [
+       34.2,
+       -90.0,
+       18.4
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       220,
+       129,
+       99
+      ],
+      "draw": "head",
+      "triangleRow": 3891,
+      "sameTriangleRow": false
+     }
+    },
+    {
+     "px": [
+      860,
+      525
+     ],
+     "colour": [
+      179,
+      81,
+      60
+     ],
+     "triangleRow": 1176,
+     "points": [
+      6428,
+      598,
+      642
+     ],
+     "states": [
+      "kept",
+      "kept",
+      "kept"
+     ],
+     "pointsAtRestMm": [
+      [
+       31.8,
+       -89.9,
+       21.4
+      ],
+      [
+       34.6,
+       -89.8,
+       19.6
+      ],
+      [
+       31.9,
+       -88.3,
+       23.7
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       111,
+       40,
+       29
+      ],
+      "draw": "head",
+      "triangleRow": 1176,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      866,
+      535
+     ],
+     "colour": [
+      245,
+      157,
+      127
+     ],
+     "triangleRow": 3951,
+     "points": [
+      6488,
+      414,
+      349
+     ],
+     "states": [
+      "opened again",
+      "kept",
+      "kept"
+     ],
+     "pointsAtRestMm": [
+      [
+       36.5,
+       -93.6,
+       16.7
+      ],
+      [
+       35.1,
+       -93.5,
+       18.3
+      ],
+      [
+       34.0,
+       -95.4,
+       21.2
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       255,
+       186,
+       159
+      ],
+      "draw": "head",
+      "triangleRow": 3951,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      873,
+      535
+     ],
+     "colour": [
+      219,
+      129,
+      97
+     ],
+     "triangleRow": 6471,
+     "points": [
+      348,
+      413,
+      378
+     ],
+     "states": [
+      "kept",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       39.6,
+       -97.2,
+       14.2
+      ],
+      [
+       42.7,
+       -95.9,
+       11.3
+      ],
+      [
+       37.9,
+       -93.8,
+       15.0
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       247,
+       170,
+       138
+      ],
+      "draw": "head",
+      "triangleRow": 6471,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      865,
+      536
+     ],
+     "colour": [
+      243,
+      156,
+      126
+     ],
+     "triangleRow": 3951,
+     "points": [
+      6488,
+      414,
+      349
+     ],
+     "states": [
+      "opened again",
+      "kept",
+      "kept"
+     ],
+     "pointsAtRestMm": [
+      [
+       36.5,
+       -93.6,
+       16.7
+      ],
+      [
+       35.1,
+       -93.5,
+       18.3
+      ],
+      [
+       34.0,
+       -95.4,
+       21.2
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       254,
+       180,
+       152
+      ],
+      "draw": "head",
+      "triangleRow": 3951,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      873,
+      536
+     ],
+     "colour": [
+      207,
+      117,
+      86
+     ],
+     "triangleRow": 6471,
+     "points": [
+      348,
+      413,
+      378
+     ],
+     "states": [
+      "kept",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       39.6,
+       -97.2,
+       14.2
+      ],
+      [
+       42.7,
+       -95.9,
+       11.3
+      ],
+      [
+       37.9,
+       -93.8,
+       15.0
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       243,
+       165,
+       132
+      ],
+      "draw": "head",
+      "triangleRow": 6471,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      889,
+      538
+     ],
+     "colour": [
+      223,
+      142,
+      111
+     ],
+     "triangleRow": 2929,
+     "points": [
+      376,
+      347,
+      316
+     ],
+     "states": [
+      "kept",
+      "never moved",
+      "never moved"
+     ],
+     "pointsAtRestMm": [
+      [
+       47.8,
+       -95.4,
+       10.1
+      ],
+      [
+       45.1,
+       -100.8,
+       10.0
+      ],
+      [
+       52.7,
+       -100.4,
+       7.8
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       222,
+       141,
+       110
+      ],
+      "draw": "head",
+      "triangleRow": 2929,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      884,
+      543
+     ],
+     "colour": [
+      230,
+      155,
+      120
+     ],
+     "triangleRow": 2929,
+     "points": [
+      376,
+      347,
+      316
+     ],
+     "states": [
+      "kept",
+      "never moved",
+      "never moved"
+     ],
+     "pointsAtRestMm": [
+      [
+       47.8,
+       -95.4,
+       10.1
+      ],
+      [
+       45.1,
+       -100.8,
+       10.0
+      ],
+      [
+       52.7,
+       -100.4,
+       7.8
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       232,
+       157,
+       123
+      ],
+      "draw": "head",
+      "triangleRow": 2929,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      888,
+      544
+     ],
+     "colour": [
+      229,
+      153,
+      118
+     ],
+     "triangleRow": 439,
+     "points": [
+      347,
+      290,
+      316
+     ],
+     "states": [
+      "never moved",
+      "never moved",
+      "never moved"
+     ],
+     "pointsAtRestMm": [
+      [
+       45.1,
+       -100.8,
+       10.0
+      ],
+      [
+       39.9,
+       -104.1,
+       14.8
+      ],
+      [
+       52.7,
+       -100.4,
+       7.8
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       229,
+       153,
+       118
+      ],
+      "draw": "head",
+      "triangleRow": 439,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      889,
+      544
+     ],
+     "colour": [
+      231,
+      156,
+      121
+     ],
+     "triangleRow": 439,
+     "points": [
+      347,
+      290,
+      316
+     ],
+     "states": [
+      "never moved",
+      "never moved",
+      "never moved"
+     ],
+     "pointsAtRestMm": [
+      [
+       45.1,
+       -100.8,
+       10.0
+      ],
+      [
+       39.9,
+       -104.1,
+       14.8
+      ],
+      [
+       52.7,
+       -100.4,
+       7.8
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       231,
+       156,
+       121
+      ],
+      "draw": "head",
+      "triangleRow": 439,
+      "sameTriangleRow": true
+     }
+    }
+   ],
+   "standingsTrace": {
+    "file": "w7.tr.rough.smile.json",
+    "sha256": "c0d439a3f0967a9eb3e4f2fddc12dd1c8d833f71e6c75655495fc8cb2caed6bf",
+    "still": {
+     "file": "w7F.rough.smile.png",
+     "sha256": "6ab93ab6055dcc475d71acfde59fb9c2f73b158b79474d6f299aaef000c6f820"
+    }
+   },
+   "pxOnTheSameTriangleRowInStandingsStill": 17,
+   "pxStandingsTraceHolds": 18,
+   "rowPrint": {
+    "file": "bar3_smile_row_f1o.json",
+    "sha256": "e7afbae5f68a66d8de108337fff7248e62e987bb429febd1dbedc2eaedd2a44c"
+   }
+  },
+  {
+   "name": "restBlot",
+   "kind": "the shade",
+   "trace": {
+    "file": "f1o.tr.rough.rest.json",
+    "sha256": "c684a64271c80c12f4749238c75b1f33d7c5b10353dddd6aa67888c007032edf",
+    "still": {
+     "file": "f1oF.rough.rest.png",
+     "sha256": "e00b60da28fdea2e4eb2f9d93b2977e9a9d00e7d17a1984cff1c5c68065b2365"
+    }
+   },
+   "px": 39,
+   "pxByTheStatesOfTheirTrianglesPoints": {
+    "3 opened again": 35,
+    "2 opened again, 1 kept": 2,
+    "1 opened again, 2 kept": 2
+   },
+   "pxOnATriangleWithAPoint": {
+    "opened again": 39,
+    "kept": 4,
+    "neither": 0
+   },
+   "pointsNotNeverMovedByPx": [
+    {
+     "point": 436,
+     "state": "opened again",
+     "atRestMm": [
+      42.6,
+      -92.4,
+      12.4
+     ],
+     "px": 27
+    },
+    {
+     "point": 378,
+     "state": "opened again",
+     "atRestMm": [
+      37.9,
+      -93.8,
+      15.0
+     ],
+     "px": 20
+    },
+    {
+     "point": 512,
+     "state": "opened again",
+     "atRestMm": [
+      39.8,
+      -91.3,
+      14.6
+     ],
+     "px": 16
+    },
+    {
+     "point": 6485,
+     "state": "opened again",
+     "atRestMm": [
+      38.8,
+      -92.6,
+      14.8
+     ],
+     "px": 16
+    },
+    {
+     "point": 413,
+     "state": "opened again",
+     "atRestMm": [
+      42.7,
+      -95.9,
+      11.3
+     ],
+     "px": 13
+    },
+    {
+     "point": 475,
+     "state": "opened again",
+     "atRestMm": [
+      37.4,
+      -91.2,
+      16.2
+     ],
+     "px": 8
+    },
+    {
+     "point": 553,
+     "state": "opened again",
+     "atRestMm": [
+      41.9,
+      -90.9,
+      13.8
+     ],
+     "px": 7
+    },
+    {
+     "point": 6496,
+     "state": "opened again",
+     "atRestMm": [
+      37.6,
+      -92.5,
+      15.6
+     ],
+     "px": 2
+    },
+    {
+     "point": 349,
+     "state": "kept",
+     "atRestMm": [
+      34.0,
+      -95.4,
+      21.2
+     ],
+     "px": 2
+    },
+    {
+     "point": 291,
+     "state": "kept",
+     "atRestMm": [
+      36.2,
+      -98.8,
+      18.7
+     ],
+     "px": 2
+    },
+    {
+     "point": 513,
+     "state": "kept",
+     "atRestMm": [
+      45.5,
+      -90.6,
+      13.2
+     ],
+     "px": 1
+    },
+    {
+     "point": 595,
+     "state": "opened again",
+     "atRestMm": [
+      40.1,
+      -88.4,
+      17.1
+     ],
+     "px": 1
+    },
+    {
+     "point": 6441,
+     "state": "opened again",
+     "atRestMm": [
+      36.7,
+      -91.5,
+      16.1
+     ],
+     "px": 1
+    },
+    {
+     "point": 348,
+     "state": "kept",
+     "atRestMm": [
+      39.6,
+      -97.2,
+      14.2
+     ],
+     "px": 1
+    }
+   ],
+   "rows": [
+    {
+     "px": [
+      861,
+      547
+     ],
+     "colour": [
+      164,
+      76,
+      54
+     ],
+     "triangleRow": 4032,
+     "points": [
+      513,
+      595,
+      553
+     ],
+     "states": [
+      "kept",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       45.5,
+       -90.6,
+       13.2
+      ],
+      [
+       40.1,
+       -88.4,
+       17.1
+      ],
+      [
+       41.9,
+       -90.9,
+       13.8
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       160,
+       73,
+       52
+      ],
+      "draw": "head",
+      "triangleRow": 4032,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      857,
+      549
+     ],
+     "colour": [
+      158,
+      68,
+      49
+     ],
+     "triangleRow": 3931,
+     "points": [
+      475,
+      512,
+      553
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       37.4,
+       -91.2,
+       16.2
+      ],
+      [
+       39.8,
+       -91.3,
+       14.6
+      ],
+      [
+       41.9,
+       -90.9,
+       13.8
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       134,
+       53,
+       38
+      ],
+      "draw": "head",
+      "triangleRow": 3931,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      858,
+      549
+     ],
+     "colour": [
+      161,
+      70,
+      51
+     ],
+     "triangleRow": 3931,
+     "points": [
+      475,
+      512,
+      553
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       37.4,
+       -91.2,
+       16.2
+      ],
+      [
+       39.8,
+       -91.3,
+       14.6
+      ],
+      [
+       41.9,
+       -90.9,
+       13.8
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       139,
+       56,
+       41
+      ],
+      "draw": "head",
+      "triangleRow": 3931,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      859,
+      549
+     ],
+     "colour": [
+      163,
+      71,
+      52
+     ],
+     "triangleRow": 3931,
+     "points": [
+      475,
+      512,
+      553
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       37.4,
+       -91.2,
+       16.2
+      ],
+      [
+       39.8,
+       -91.3,
+       14.6
+      ],
+      [
+       41.9,
+       -90.9,
+       13.8
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       144,
+       59,
+       43
+      ],
+      "draw": "head",
+      "triangleRow": 3931,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      860,
+      549
+     ],
+     "colour": [
+      162,
+      71,
+      52
+     ],
+     "triangleRow": 4031,
+     "points": [
+      512,
+      436,
+      553
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       39.8,
+       -91.3,
+       14.6
+      ],
+      [
+       42.6,
+       -92.4,
+       12.4
+      ],
+      [
+       41.9,
+       -90.9,
+       13.8
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       148,
+       62,
+       45
+      ],
+      "draw": "head",
+      "triangleRow": 4031,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      861,
+      549
+     ],
+     "colour": [
+      162,
+      73,
+      52
+     ],
+     "triangleRow": 4031,
+     "points": [
+      512,
+      436,
+      553
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       39.8,
+       -91.3,
+       14.6
+      ],
+      [
+       42.6,
+       -92.4,
+       12.4
+      ],
+      [
+       41.9,
+       -90.9,
+       13.8
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       153,
+       67,
+       47
+      ],
+      "draw": "head",
+      "triangleRow": 4031,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      853,
+      550
+     ],
+     "colour": [
+      159,
+      65,
+      49
+     ],
+     "triangleRow": 3962,
+     "points": [
+      6496,
+      475,
+      6441
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       37.6,
+       -92.5,
+       15.6
+      ],
+      [
+       37.4,
+       -91.2,
+       16.2
+      ],
+      [
+       36.7,
+       -91.5,
+       16.1
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       104,
+       35,
+       26
+      ],
+      "draw": "head",
+      "triangleRow": 3962,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      854,
+      550
+     ],
+     "colour": [
+      158,
+      65,
+      49
+     ],
+     "triangleRow": 3939,
+     "points": [
+      475,
+      6496,
+      6485
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       37.4,
+       -91.2,
+       16.2
+      ],
+      [
+       37.6,
+       -92.5,
+       15.6
+      ],
+      [
+       38.8,
+       -92.6,
+       14.8
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       112,
+       40,
+       29
+      ],
+      "draw": "head",
+      "triangleRow": 3939,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      855,
+      550
+     ],
+     "colour": [
+      162,
+      68,
+      51
+     ],
+     "triangleRow": 3941,
+     "points": [
+      6485,
+      512,
+      475
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       38.8,
+       -92.6,
+       14.8
+      ],
+      [
+       39.8,
+       -91.3,
+       14.6
+      ],
+      [
+       37.4,
+       -91.2,
+       16.2
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       114,
+       41,
+       30
+      ],
+      "draw": "head",
+      "triangleRow": 3941,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      856,
+      550
+     ],
+     "colour": [
+      165,
+      70,
+      53
+     ],
+     "triangleRow": 3941,
+     "points": [
+      6485,
+      512,
+      475
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       38.8,
+       -92.6,
+       14.8
+      ],
+      [
+       39.8,
+       -91.3,
+       14.6
+      ],
+      [
+       37.4,
+       -91.2,
+       16.2
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       115,
+       42,
+       31
+      ],
+      "draw": "head",
+      "triangleRow": 3941,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      857,
+      550
+     ],
+     "colour": [
+      167,
+      72,
+      54
+     ],
+     "triangleRow": 3941,
+     "points": [
+      6485,
+      512,
+      475
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       38.8,
+       -92.6,
+       14.8
+      ],
+      [
+       39.8,
+       -91.3,
+       14.6
+      ],
+      [
+       37.4,
+       -91.2,
+       16.2
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       117,
+       43,
+       31
+      ],
+      "draw": "head",
+      "triangleRow": 3941,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      858,
+      550
+     ],
+     "colour": [
+      173,
+      77,
+      57
+     ],
+     "triangleRow": 6465,
+     "points": [
+      512,
+      6485,
+      436
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       39.8,
+       -91.3,
+       14.6
+      ],
+      [
+       38.8,
+       -92.6,
+       14.8
+      ],
+      [
+       42.6,
+       -92.4,
+       12.4
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       128,
+       49,
+       36
+      ],
+      "draw": "head",
+      "triangleRow": 6465,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      859,
+      550
+     ],
+     "colour": [
+      179,
+      82,
+      61
+     ],
+     "triangleRow": 6465,
+     "points": [
+      512,
+      6485,
+      436
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       39.8,
+       -91.3,
+       14.6
+      ],
+      [
+       38.8,
+       -92.6,
+       14.8
+      ],
+      [
+       42.6,
+       -92.4,
+       12.4
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       143,
+       59,
+       43
+      ],
+      "draw": "head",
+      "triangleRow": 6465,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      860,
+      550
+     ],
+     "colour": [
+      180,
+      85,
+      63
+     ],
+     "triangleRow": 6465,
+     "points": [
+      512,
+      6485,
+      436
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       39.8,
+       -91.3,
+       14.6
+      ],
+      [
+       38.8,
+       -92.6,
+       14.8
+      ],
+      [
+       42.6,
+       -92.4,
+       12.4
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       153,
+       66,
+       48
+      ],
+      "draw": "head",
+      "triangleRow": 6465,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      861,
+      550
+     ],
+     "colour": [
+      179,
+      85,
+      62
+     ],
+     "triangleRow": 4031,
+     "points": [
+      512,
+      436,
+      553
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       39.8,
+       -91.3,
+       14.6
+      ],
+      [
+       42.6,
+       -92.4,
+       12.4
+      ],
+      [
+       41.9,
+       -90.9,
+       13.8
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       158,
+       71,
+       51
+      ],
+      "draw": "head",
+      "triangleRow": 4031,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      858,
+      551
+     ],
+     "colour": [
+      168,
+      72,
+      54
+     ],
+     "triangleRow": 6465,
+     "points": [
+      512,
+      6485,
+      436
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       39.8,
+       -91.3,
+       14.6
+      ],
+      [
+       38.8,
+       -92.6,
+       14.8
+      ],
+      [
+       42.6,
+       -92.4,
+       12.4
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       117,
+       43,
+       31
+      ],
+      "draw": "head",
+      "triangleRow": 6465,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      859,
+      551
+     ],
+     "colour": [
+      177,
+      81,
+      60
+     ],
+     "triangleRow": 6465,
+     "points": [
+      512,
+      6485,
+      436
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       39.8,
+       -91.3,
+       14.6
+      ],
+      [
+       38.8,
+       -92.6,
+       14.8
+      ],
+      [
+       42.6,
+       -92.4,
+       12.4
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       135,
+       54,
+       39
+      ],
+      "draw": "head",
+      "triangleRow": 6465,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      860,
+      551
+     ],
+     "colour": [
+      183,
+      88,
+      64
+     ],
+     "triangleRow": 6465,
+     "points": [
+      512,
+      6485,
+      436
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       39.8,
+       -91.3,
+       14.6
+      ],
+      [
+       38.8,
+       -92.6,
+       14.8
+      ],
+      [
+       42.6,
+       -92.4,
+       12.4
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       149,
+       64,
+       46
+      ],
+      "draw": "head",
+      "triangleRow": 6465,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      861,
+      551
+     ],
+     "colour": [
+      187,
+      91,
+      67
+     ],
+     "triangleRow": 6465,
+     "points": [
+      512,
+      6485,
+      436
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       39.8,
+       -91.3,
+       14.6
+      ],
+      [
+       38.8,
+       -92.6,
+       14.8
+      ],
+      [
+       42.6,
+       -92.4,
+       12.4
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       160,
+       71,
+       51
+      ],
+      "draw": "head",
+      "triangleRow": 6465,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      857,
+      552
+     ],
+     "colour": [
+      159,
+      65,
+      48
+     ],
+     "triangleRow": 6466,
+     "points": [
+      6485,
+      378,
+      436
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       38.8,
+       -92.6,
+       14.8
+      ],
+      [
+       37.9,
+       -93.8,
+       15.0
+      ],
+      [
+       42.6,
+       -92.4,
+       12.4
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       127,
+       47,
+       34
+      ],
+      "draw": "head",
+      "triangleRow": 6466,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      858,
+      552
+     ],
+     "colour": [
+      169,
+      73,
+      54
+     ],
+     "triangleRow": 6466,
+     "points": [
+      6485,
+      378,
+      436
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       38.8,
+       -92.6,
+       14.8
+      ],
+      [
+       37.9,
+       -93.8,
+       15.0
+      ],
+      [
+       42.6,
+       -92.4,
+       12.4
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       135,
+       52,
+       38
+      ],
+      "draw": "head",
+      "triangleRow": 6466,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      859,
+      552
+     ],
+     "colour": [
+      179,
+      82,
+      61
+     ],
+     "triangleRow": 6466,
+     "points": [
+      6485,
+      378,
+      436
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       38.8,
+       -92.6,
+       14.8
+      ],
+      [
+       37.9,
+       -93.8,
+       15.0
+      ],
+      [
+       42.6,
+       -92.4,
+       12.4
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       148,
+       61,
+       45
+      ],
+      "draw": "head",
+      "triangleRow": 6466,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      860,
+      552
+     ],
+     "colour": [
+      186,
+      89,
+      65
+     ],
+     "triangleRow": 4022,
+     "points": [
+      436,
+      378,
+      413
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       42.6,
+       -92.4,
+       12.4
+      ],
+      [
+       37.9,
+       -93.8,
+       15.0
+      ],
+      [
+       42.7,
+       -95.9,
+       11.3
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       160,
+       70,
+       50
+      ],
+      "draw": "head",
+      "triangleRow": 4022,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      861,
+      552
+     ],
+     "colour": [
+      190,
+      94,
+      69
+     ],
+     "triangleRow": 4022,
+     "points": [
+      436,
+      378,
+      413
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       42.6,
+       -92.4,
+       12.4
+      ],
+      [
+       37.9,
+       -93.8,
+       15.0
+      ],
+      [
+       42.7,
+       -95.9,
+       11.3
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       169,
+       77,
+       56
+      ],
+      "draw": "head",
+      "triangleRow": 4022,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      855,
+      553
+     ],
+     "colour": [
+      190,
+      88,
+      65
+     ],
+     "triangleRow": 6466,
+     "points": [
+      6485,
+      378,
+      436
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       38.8,
+       -92.6,
+       14.8
+      ],
+      [
+       37.9,
+       -93.8,
+       15.0
+      ],
+      [
+       42.6,
+       -92.4,
+       12.4
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       255,
+       199,
+       176
+      ],
+      "draw": "head",
+      "triangleRow": 6466,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      856,
+      553
+     ],
+     "colour": [
+      167,
+      71,
+      52
+     ],
+     "triangleRow": 6466,
+     "points": [
+      6485,
+      378,
+      436
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       38.8,
+       -92.6,
+       14.8
+      ],
+      [
+       37.9,
+       -93.8,
+       15.0
+      ],
+      [
+       42.6,
+       -92.4,
+       12.4
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       255,
+       194,
+       170
+      ],
+      "draw": "head",
+      "triangleRow": 6466,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      857,
+      553
+     ],
+     "colour": [
+      168,
+      73,
+      53
+     ],
+     "triangleRow": 4022,
+     "points": [
+      436,
+      378,
+      413
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       42.6,
+       -92.4,
+       12.4
+      ],
+      [
+       37.9,
+       -93.8,
+       15.0
+      ],
+      [
+       42.7,
+       -95.9,
+       11.3
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       255,
+       180,
+       152
+      ],
+      "draw": "head",
+      "triangleRow": 4022,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      858,
+      553
+     ],
+     "colour": [
+      172,
+      76,
+      56
+     ],
+     "triangleRow": 4022,
+     "points": [
+      436,
+      378,
+      413
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       42.6,
+       -92.4,
+       12.4
+      ],
+      [
+       37.9,
+       -93.8,
+       15.0
+      ],
+      [
+       42.7,
+       -95.9,
+       11.3
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       236,
+       142,
+       112
+      ],
+      "draw": "head",
+      "triangleRow": 4022,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      859,
+      553
+     ],
+     "colour": [
+      177,
+      81,
+      60
+     ],
+     "triangleRow": 4022,
+     "points": [
+      436,
+      378,
+      413
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       42.6,
+       -92.4,
+       12.4
+      ],
+      [
+       37.9,
+       -93.8,
+       15.0
+      ],
+      [
+       42.7,
+       -95.9,
+       11.3
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       183,
+       85,
+       63
+      ],
+      "draw": "head",
+      "triangleRow": 4022,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      860,
+      553
+     ],
+     "colour": [
+      184,
+      87,
+      64
+     ],
+     "triangleRow": 4022,
+     "points": [
+      436,
+      378,
+      413
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       42.6,
+       -92.4,
+       12.4
+      ],
+      [
+       37.9,
+       -93.8,
+       15.0
+      ],
+      [
+       42.7,
+       -95.9,
+       11.3
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       184,
+       87,
+       64
+      ],
+      "draw": "head",
+      "triangleRow": 4022,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      861,
+      553
+     ],
+     "colour": [
+      189,
+      93,
+      68
+     ],
+     "triangleRow": 4022,
+     "points": [
+      436,
+      378,
+      413
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       42.6,
+       -92.4,
+       12.4
+      ],
+      [
+       37.9,
+       -93.8,
+       15.0
+      ],
+      [
+       42.7,
+       -95.9,
+       11.3
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       185,
+       90,
+       65
+      ],
+      "draw": "head",
+      "triangleRow": 4022,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      853,
+      554
+     ],
+     "colour": [
+      210,
+      111,
+      83
+     ],
+     "triangleRow": 6436,
+     "points": [
+      378,
+      349,
+      291
+     ],
+     "states": [
+      "opened again",
+      "kept",
+      "kept"
+     ],
+     "pointsAtRestMm": [
+      [
+       37.9,
+       -93.8,
+       15.0
+      ],
+      [
+       34.0,
+       -95.4,
+       21.2
+      ],
+      [
+       36.2,
+       -98.8,
+       18.7
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       255,
+       196,
+       172
+      ],
+      "draw": "head",
+      "triangleRow": 6436,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      854,
+      554
+     ],
+     "colour": [
+      209,
+      111,
+      83
+     ],
+     "triangleRow": 6436,
+     "points": [
+      378,
+      349,
+      291
+     ],
+     "states": [
+      "opened again",
+      "kept",
+      "kept"
+     ],
+     "pointsAtRestMm": [
+      [
+       37.9,
+       -93.8,
+       15.0
+      ],
+      [
+       34.0,
+       -95.4,
+       21.2
+      ],
+      [
+       36.2,
+       -98.8,
+       18.7
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       255,
+       199,
+       175
+      ],
+      "draw": "head",
+      "triangleRow": 6436,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      856,
+      554
+     ],
+     "colour": [
+      207,
+      107,
+      80
+     ],
+     "triangleRow": 6471,
+     "points": [
+      348,
+      413,
+      378
+     ],
+     "states": [
+      "kept",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       39.6,
+       -97.2,
+       14.2
+      ],
+      [
+       42.7,
+       -95.9,
+       11.3
+      ],
+      [
+       37.9,
+       -93.8,
+       15.0
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       255,
+       196,
+       171
+      ],
+      "draw": "head",
+      "triangleRow": 6471,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      857,
+      554
+     ],
+     "colour": [
+      194,
+      95,
+      70
+     ],
+     "triangleRow": 4022,
+     "points": [
+      436,
+      378,
+      413
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       42.6,
+       -92.4,
+       12.4
+      ],
+      [
+       37.9,
+       -93.8,
+       15.0
+      ],
+      [
+       42.7,
+       -95.9,
+       11.3
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       255,
+       199,
+       174
+      ],
+      "draw": "head",
+      "triangleRow": 4022,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      858,
+      554
+     ],
+     "colour": [
+      173,
+      79,
+      57
+     ],
+     "triangleRow": 4022,
+     "points": [
+      436,
+      378,
+      413
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       42.6,
+       -92.4,
+       12.4
+      ],
+      [
+       37.9,
+       -93.8,
+       15.0
+      ],
+      [
+       42.7,
+       -95.9,
+       11.3
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       255,
+       195,
+       169
+      ],
+      "draw": "head",
+      "triangleRow": 4022,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      859,
+      554
+     ],
+     "colour": [
+      176,
+      81,
+      59
+     ],
+     "triangleRow": 4022,
+     "points": [
+      436,
+      378,
+      413
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       42.6,
+       -92.4,
+       12.4
+      ],
+      [
+       37.9,
+       -93.8,
+       15.0
+      ],
+      [
+       42.7,
+       -95.9,
+       11.3
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       255,
+       189,
+       161
+      ],
+      "draw": "head",
+      "triangleRow": 4022,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      860,
+      554
+     ],
+     "colour": [
+      180,
+      86,
+      63
+     ],
+     "triangleRow": 4022,
+     "points": [
+      436,
+      378,
+      413
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       42.6,
+       -92.4,
+       12.4
+      ],
+      [
+       37.9,
+       -93.8,
+       15.0
+      ],
+      [
+       42.7,
+       -95.9,
+       11.3
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       251,
+       173,
+       143
+      ],
+      "draw": "head",
+      "triangleRow": 4022,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      861,
+      554
+     ],
+     "colour": [
+      185,
+      93,
+      67
+     ],
+     "triangleRow": 4022,
+     "points": [
+      436,
+      378,
+      413
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       42.6,
+       -92.4,
+       12.4
+      ],
+      [
+       37.9,
+       -93.8,
+       15.0
+      ],
+      [
+       42.7,
+       -95.9,
+       11.3
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       235,
+       147,
+       115
+      ],
+      "draw": "head",
+      "triangleRow": 4022,
+      "sameTriangleRow": true
+     }
+    }
+   ],
+   "standingsTrace": {
+    "file": "w7.tr.rough.rest.json",
+    "sha256": "74a838ec450c5b51ab7a50b2f4139828dbfabe657d997af8be961a9bfbc7d7a8",
+    "still": {
+     "file": "w7F.rough.rest.png",
+     "sha256": "b623e9bb5a1d24078f9137a09366f59375a8c33c4561b5d42e8ccc8dca1cf79a"
+    }
+   },
+   "pxOnTheSameTriangleRowInStandingsStill": 39,
+   "pxStandingsTraceHolds": 39,
+   "still": {
+    "file": "f1oF.rough.rest.png",
+    "sha256": "e00b60da28fdea2e4eb2f9d93b2977e9a9d00e7d17a1984cff1c5c68065b2365"
+   },
+   "box": [
+    853,
+    547,
+    861,
+    554
+   ],
+   "pxOfTheBox": 72
+  },
+  {
+   "name": "smileBlot",
+   "kind": "the shade",
+   "trace": {
+    "file": "f1o.tr.rough.smile.json",
+    "sha256": "3dfdee32535e4a5de78c7290582f90a13c86b6d1e760cec2e5e86e365eed4675",
+    "still": {
+     "file": "f1oF.rough.smile.png",
+     "sha256": "d9872f26056499846fc031df5d1fe4adff2881c947bc39818dd112a6645a5bef"
+    }
+   },
+   "px": 15,
+   "pxByTheStatesOfTheirTrianglesPoints": {
+    "3 opened again": 15
+   },
+   "pxOnATriangleWithAPoint": {
+    "opened again": 15,
+    "kept": 0,
+    "neither": 0
+   },
+   "pointsNotNeverMovedByPx": [
+    {
+     "point": 378,
+     "state": "opened again",
+     "atRestMm": [
+      37.9,
+      -93.8,
+      15.0
+     ],
+     "px": 9
+    },
+    {
+     "point": 436,
+     "state": "opened again",
+     "atRestMm": [
+      42.6,
+      -92.4,
+      12.4
+     ],
+     "px": 7
+    },
+    {
+     "point": 6485,
+     "state": "opened again",
+     "atRestMm": [
+      38.8,
+      -92.6,
+      14.8
+     ],
+     "px": 6
+    },
+    {
+     "point": 413,
+     "state": "opened again",
+     "atRestMm": [
+      42.7,
+      -95.9,
+      11.3
+     ],
+     "px": 4
+    },
+    {
+     "point": 512,
+     "state": "opened again",
+     "atRestMm": [
+      39.8,
+      -91.3,
+      14.6
+     ],
+     "px": 3
+    },
+    {
+     "point": 6459,
+     "state": "opened again",
+     "atRestMm": [
+      36.4,
+      -91.4,
+      16.4
+     ],
+     "px": 3
+    },
+    {
+     "point": 515,
+     "state": "opened again",
+     "atRestMm": [
+      36.8,
+      -91.1,
+      16.7
+     ],
+     "px": 3
+    },
+    {
+     "point": 6360,
+     "state": "opened again",
+     "atRestMm": [
+      30.4,
+      -90.6,
+      20.2
+     ],
+     "px": 3
+    },
+    {
+     "point": 475,
+     "state": "opened again",
+     "atRestMm": [
+      37.4,
+      -91.2,
+      16.2
+     ],
+     "px": 2
+    },
+    {
+     "point": 6441,
+     "state": "opened again",
+     "atRestMm": [
+      36.7,
+      -91.5,
+      16.1
+     ],
+     "px": 2
+    },
+    {
+     "point": 438,
+     "state": "opened again",
+     "atRestMm": [
+      36.0,
+      -91.8,
+      16.0
+     ],
+     "px": 2
+    },
+    {
+     "point": 6496,
+     "state": "opened again",
+     "atRestMm": [
+      37.6,
+      -92.5,
+      15.6
+     ],
+     "px": 1
+    }
+   ],
+   "rows": [
+    {
+     "px": [
+      874,
+      526
+     ],
+     "colour": [
+      161,
+      68,
+      51
+     ],
+     "triangleRow": 3941,
+     "points": [
+      6485,
+      512,
+      475
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       38.8,
+       -92.6,
+       14.8
+      ],
+      [
+       39.8,
+       -91.3,
+       14.6
+      ],
+      [
+       37.4,
+       -91.2,
+       16.2
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       132,
+       51,
+       38
+      ],
+      "draw": "head",
+      "triangleRow": 3941,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      875,
+      526
+     ],
+     "colour": [
+      165,
+      71,
+      53
+     ],
+     "triangleRow": 3941,
+     "points": [
+      6485,
+      512,
+      475
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       38.8,
+       -92.6,
+       14.8
+      ],
+      [
+       39.8,
+       -91.3,
+       14.6
+      ],
+      [
+       37.4,
+       -91.2,
+       16.2
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       134,
+       52,
+       39
+      ],
+      "draw": "head",
+      "triangleRow": 3941,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      869,
+      527
+     ],
+     "colour": [
+      160,
+      67,
+      49
+     ],
+     "triangleRow": 1107,
+     "points": [
+      6459,
+      515,
+      6360
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       36.4,
+       -91.4,
+       16.4
+      ],
+      [
+       36.8,
+       -91.1,
+       16.7
+      ],
+      [
+       30.4,
+       -90.6,
+       20.2
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       110,
+       39,
+       28
+      ],
+      "draw": "head",
+      "triangleRow": 1107,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      870,
+      527
+     ],
+     "colour": [
+      160,
+      67,
+      49
+     ],
+     "triangleRow": 1107,
+     "points": [
+      6459,
+      515,
+      6360
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       36.4,
+       -91.4,
+       16.4
+      ],
+      [
+       36.8,
+       -91.1,
+       16.7
+      ],
+      [
+       30.4,
+       -90.6,
+       20.2
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       116,
+       42,
+       30
+      ],
+      "draw": "head",
+      "triangleRow": 1107,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      871,
+      527
+     ],
+     "colour": [
+      166,
+      71,
+      52
+     ],
+     "triangleRow": 1107,
+     "points": [
+      6459,
+      515,
+      6360
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       36.4,
+       -91.4,
+       16.4
+      ],
+      [
+       36.8,
+       -91.1,
+       16.7
+      ],
+      [
+       30.4,
+       -90.6,
+       20.2
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       130,
+       49,
+       36
+      ],
+      "draw": "head",
+      "triangleRow": 1107,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      875,
+      527
+     ],
+     "colour": [
+      159,
+      66,
+      49
+     ],
+     "triangleRow": 6465,
+     "points": [
+      512,
+      6485,
+      436
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       39.8,
+       -91.3,
+       14.6
+      ],
+      [
+       38.8,
+       -92.6,
+       14.8
+      ],
+      [
+       42.6,
+       -92.4,
+       12.4
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       124,
+       46,
+       34
+      ],
+      "draw": "head",
+      "triangleRow": 6465,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      871,
+      528
+     ],
+     "colour": [
+      217,
+      110,
+      86
+     ],
+     "triangleRow": 3963,
+     "points": [
+      6441,
+      438,
+      378
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       36.7,
+       -91.5,
+       16.1
+      ],
+      [
+       36.0,
+       -91.8,
+       16.0
+      ],
+      [
+       37.9,
+       -93.8,
+       15.0
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       100,
+       32,
+       24
+      ],
+      "draw": "head",
+      "triangleRow": 3963,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      875,
+      529
+     ],
+     "colour": [
+      162,
+      68,
+      50
+     ],
+     "triangleRow": 6466,
+     "points": [
+      6485,
+      378,
+      436
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       38.8,
+       -92.6,
+       14.8
+      ],
+      [
+       37.9,
+       -93.8,
+       15.0
+      ],
+      [
+       42.6,
+       -92.4,
+       12.4
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       153,
+       62,
+       46
+      ],
+      "draw": "head",
+      "triangleRow": 6466,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      872,
+      530
+     ],
+     "colour": [
+      190,
+      88,
+      65
+     ],
+     "triangleRow": 3963,
+     "points": [
+      6441,
+      438,
+      378
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       36.7,
+       -91.5,
+       16.1
+      ],
+      [
+       36.0,
+       -91.8,
+       16.0
+      ],
+      [
+       37.9,
+       -93.8,
+       15.0
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       255,
+       173,
+       144
+      ],
+      "draw": "head",
+      "triangleRow": 3963,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      873,
+      530
+     ],
+     "colour": [
+      161,
+      66,
+      49
+     ],
+     "triangleRow": 3940,
+     "points": [
+      6496,
+      378,
+      6485
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       37.6,
+       -92.5,
+       15.6
+      ],
+      [
+       37.9,
+       -93.8,
+       15.0
+      ],
+      [
+       38.8,
+       -92.6,
+       14.8
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       251,
+       165,
+       135
+      ],
+      "draw": "head",
+      "triangleRow": 3940,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      874,
+      530
+     ],
+     "colour": [
+      162,
+      68,
+      50
+     ],
+     "triangleRow": 6466,
+     "points": [
+      6485,
+      378,
+      436
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       38.8,
+       -92.6,
+       14.8
+      ],
+      [
+       37.9,
+       -93.8,
+       15.0
+      ],
+      [
+       42.6,
+       -92.4,
+       12.4
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       241,
+       148,
+       118
+      ],
+      "draw": "head",
+      "triangleRow": 6466,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      875,
+      530
+     ],
+     "colour": [
+      168,
+      73,
+      53
+     ],
+     "triangleRow": 4022,
+     "points": [
+      436,
+      378,
+      413
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       42.6,
+       -92.4,
+       12.4
+      ],
+      [
+       37.9,
+       -93.8,
+       15.0
+      ],
+      [
+       42.7,
+       -95.9,
+       11.3
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       224,
+       124,
+       95
+      ],
+      "draw": "head",
+      "triangleRow": 4022,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      873,
+      531
+     ],
+     "colour": [
+      198,
+      97,
+      72
+     ],
+     "triangleRow": 4022,
+     "points": [
+      436,
+      378,
+      413
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       42.6,
+       -92.4,
+       12.4
+      ],
+      [
+       37.9,
+       -93.8,
+       15.0
+      ],
+      [
+       42.7,
+       -95.9,
+       11.3
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       255,
+       191,
+       166
+      ],
+      "draw": "head",
+      "triangleRow": 4022,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      874,
+      531
+     ],
+     "colour": [
+      179,
+      82,
+      60
+     ],
+     "triangleRow": 4022,
+     "points": [
+      436,
+      378,
+      413
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       42.6,
+       -92.4,
+       12.4
+      ],
+      [
+       37.9,
+       -93.8,
+       15.0
+      ],
+      [
+       42.7,
+       -95.9,
+       11.3
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       255,
+       185,
+       157
+      ],
+      "draw": "head",
+      "triangleRow": 4022,
+      "sameTriangleRow": true
+     }
+    },
+    {
+     "px": [
+      875,
+      531
+     ],
+     "colour": [
+      169,
+      76,
+      55
+     ],
+     "triangleRow": 4022,
+     "points": [
+      436,
+      378,
+      413
+     ],
+     "states": [
+      "opened again",
+      "opened again",
+      "opened again"
+     ],
+     "pointsAtRestMm": [
+      [
+       42.6,
+       -92.4,
+       12.4
+      ],
+      [
+       37.9,
+       -93.8,
+       15.0
+      ],
+      [
+       42.7,
+       -95.9,
+       11.3
+      ]
+     ],
+     "standingsStillThere": {
+      "colour": [
+       252,
+       172,
+       142
+      ],
+      "draw": "head",
+      "triangleRow": 4022,
+      "sameTriangleRow": true
+     }
+    }
+   ],
+   "standingsTrace": {
+    "file": "w7.tr.rough.smile.json",
+    "sha256": "c0d439a3f0967a9eb3e4f2fddc12dd1c8d833f71e6c75655495fc8cb2caed6bf",
+    "still": {
+     "file": "w7F.rough.smile.png",
+     "sha256": "6ab93ab6055dcc475d71acfde59fb9c2f73b158b79474d6f299aaef000c6f820"
+    }
+   },
+   "pxOnTheSameTriangleRowInStandingsStill": 15,
+   "pxStandingsTraceHolds": 15,
+   "still": {
+    "file": "f1oF.rough.smile.png",
+    "sha256": "d9872f26056499846fc031df5d1fe4adff2881c947bc39818dd112a6645a5bef"
+   },
+   "box": [
+    869,
+    526,
+    875,
+    531
+   ],
+   "pxOfTheBox": 42
+  }
+ ],
+ "checkout": {
+  "commit": "da86556dc55cc5a7ac7821d741002d4ddea2ae58",
+  "filesThatDifferFromTheCommit": 0
+ }
+}
