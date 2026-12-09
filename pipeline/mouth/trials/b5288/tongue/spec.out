@@ -1,0 +1,21 @@
+film: _PART values and rows: {0.0: 15910, 1.0: 804, 2.0: 804, 3.0: 122, 4.0: 324, 5.0: 315, 6.0: 6039, 7.0: 206}
+   part 1: rows 804 (22155..22958); different uv among them 1 (first [0.9941, 0.9941]); base texel (255, 255, 255); metal-roughness texel (255, 199, 0) at TEXCOORD_0 (different 1): roughness 0.780, metal 0.000
+   part 2: rows 804 (23121..23924); different uv among them 1 (first [0.9941, 0.9941]); base texel (255, 255, 255); metal-roughness texel (255, 199, 0) at TEXCOORD_0 (different 1): roughness 0.780, metal 0.000
+   part 3: rows 122 (24087..24208); different uv among them 1 (first [0.9941, 0.9941]); base texel (255, 255, 255); metal-roughness texel (255, 199, 0) at TEXCOORD_0 (different 1): roughness 0.780, metal 0.000
+   part 4: rows 324 (22959..24086); different uv among them 1 (first [0.9941, 0.9941]); base texel (255, 255, 255); metal-roughness texel (255, 199, 0) at TEXCOORD_0 (different 1): roughness 0.780, metal 0.000
+   part 5: rows 315 (24209..24523); different uv among them 1 (first [0.9941, 0.9941]); base texel (255, 255, 255); metal-roughness texel (255, 199, 0) at TEXCOORD_0 (different 1): roughness 0.780, metal 0.000
+   part 6: rows 6039 (6698..21644); different uv among them 6039 (first [0.2637, 0.3061]); base texel (19, 17, 30); metal-roughness texel (255, 103, 4) at TEXCOORD_0 (different 6039): roughness 0.404, metal 0.016
+   part 7: rows 206 (77..20739); different uv among them 206 (first [0.3015, 0.4127]); base texel (29, 27, 38); metal-roughness texel (255, 101, 7) at TEXCOORD_0 (different 206): roughness 0.396, metal 0.027
+rough: _PART values and rows: {0.0: 4135, 1.0: 154, 2.0: 154, 3.0: 62, 4.0: 104, 5.0: 75, 6.0: 1496, 7.0: 60}
+   part 1: rows 154 (5691..5844); different uv among them 1 (first [0.9922, 0.9922]); base texel (255, 255, 255); metal-roughness texel (0, 95, 0) at TEXCOORD_1 (different 1): roughness 0.373, metal 0.000
+   part 2: rows 154 (5897..6050); different uv among them 1 (first [0.9922, 0.9922]); base texel (255, 255, 255); metal-roughness texel (0, 95, 0) at TEXCOORD_1 (different 1): roughness 0.373, metal 0.000
+   part 3: rows 62 (6103..6164); different uv among them 1 (first [0.9922, 0.9922]); base texel (255, 255, 255); metal-roughness texel (0, 95, 0) at TEXCOORD_1 (different 1): roughness 0.373, metal 0.000
+   part 4: rows 104 (5845..6102); different uv among them 1 (first [0.9922, 0.9922]); base texel (255, 255, 255); metal-roughness texel (0, 95, 0) at TEXCOORD_1 (different 1): roughness 0.373, metal 0.000
+   part 5: rows 75 (6165..6239); different uv among them 1 (first [0.9922, 0.9922]); base texel (255, 255, 255); metal-roughness texel (0, 95, 0) at TEXCOORD_1 (different 1): roughness 0.373, metal 0.000
+   part 6: rows 1496 (1937..5690); different uv among them 1496 (first [0.0851, 0.5829]); base texel (33, 23, 34); metal-roughness texel (0, 95, 0) at TEXCOORD_1 (different 1): roughness 0.373, metal 0.000
+   part 7: rows 60 (27..5184); different uv among them 60 (first [0.2319, 0.5296]); base texel (55, 32, 48); metal-roughness texel (0, 95, 0) at TEXCOORD_1 (different 1): roughness 0.373, metal 0.000
+film | the widest speech: the tongue's px that are tongue in all 64 sub-px: 232
+   px with (greatest - least) / greatest under 0.25: 119; d middle 0.482 (10th to 90th centile 0.447 to 0.747); s middle 0.1527 (0.0797 to 0.1728), in levels of 255 alone 109; greatest misfit of a channel, middle 0.0125, greatest 0.0244 (linear)
+   px with (greatest - least) / greatest 0.25 or over: 113; d middle 3.164 (10th to 90th centile 2.232 to 3.373); s middle -0.1296 (-0.2049 to -0.0316), in levels of 255 alone -427; greatest misfit of a channel, middle 0.0287, greatest 0.1129 (linear)
+film | the laugh's peak: the tongue's px that are tongue in all 64 sub-px: 45
+   px with (greatest - least) / greatest 0.25 or over: 45; d middle 2.199 (10th to 90th centile 1.485 to 3.149); s middle -0.1623 (-0.1818 to -0.0946), in levels of 255 alone -535; greatest misfit of a channel, middle 0.0289, greatest 0.0313 (linear)

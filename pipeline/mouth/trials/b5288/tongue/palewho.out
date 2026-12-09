@@ -1,0 +1,41 @@
+film boxes [595, 345, 695, 410] [595, 345, 695, 400] share shapes (66, 101, 13) (56, 101, 13)
+  the tongue 259 px, pale 127; the pale px: x 632..651, y 389..397
+  one-sided mask, middle share of 64 by kind 0..9 on the pale px: [0, 0, 0, 0, 0, 0, 0, 0, 64, 0, 0, 0, 0]
+  two-sided mask (box to y 400; pale px inside it 127), middle share by kind on the pale px: [0, 0, 0, 0, 0, 0, 0, 0, 64, 0, 0, 0, 0] ; the two-sided mask's top kind on them: {8: 127}
+  the upper teeth' px (one-sided, 35): lit middle colour (204, 174, 158), luma 179.2, sat 0.23; rows y 367..368
+  the lower teeth' px (one-sided, 67): lit middle colour (222, 194, 180), luma 198.9, sat 0.19; rows y 396..401
+  the gums' px (one-sided, 22): lit middle colour (172, 79, 67), luma 100.3, sat 0.60; rows y 392..397
+   y 384: tongue  16 px x 634..649; pale   0; lit middle (78, 47, 36); lower teeth px on this line 0
+   y 385: tongue  20 px x 632..651; pale   0; lit middle (97, 58, 46); lower teeth px on this line 0
+   y 386: tongue  22 px x 631..652; pale   0; lit middle (130, 76, 62); lower teeth px on this line 0
+   y 387: tongue  22 px x 631..652; pale   0; lit middle (162, 98, 83); lower teeth px on this line 0
+   y 388: tongue  24 px x 630..653; pale   0; lit middle (185, 120, 105); lower teeth px on this line 0
+   y 389: tongue  24 px x 630..653; pale  13; lit middle (164, 134, 128); lower teeth px on this line 0
+   y 390: tongue  24 px x 630..653; pale  18; lit middle (163, 139, 137); lower teeth px on this line 0
+   y 391: tongue  24 px x 630..653; pale  20; lit middle (166, 143, 142); lower teeth px on this line 0
+   y 392: tongue  22 px x 631..652; pale  20; lit middle (168, 146, 145); lower teeth px on this line 0
+   y 393: tongue  20 px x 632..651; pale  16; lit middle (172, 149, 146); lower teeth px on this line 0
+   y 394: tongue  17 px x 634..650; pale  16; lit middle (172, 150, 148); lower teeth px on this line 0
+   y 395: tongue  14 px x 635..648; pale  14; lit middle (172, 149, 147); lower teeth px on this line 0
+   y 396: tongue   9 px x 638..646; pale   9; lit middle (169, 148, 146); lower teeth px on this line 8
+   y 397: tongue   1 px x 642..642; pale   1; lit middle (181, 154, 142); lower teeth px on this line 16
+rough boxes [595, 345, 695, 410] [595, 345, 695, 400] share shapes (66, 101, 13) (56, 101, 13)
+  the tongue 228 px, pale 7; the pale px: x 640..642, y 392..395
+  one-sided mask, middle share of 64 by kind 0..9 on the pale px: [0, 0, 0, 0, 0, 0, 0, 0, 64, 0, 0, 0, 0]
+  two-sided mask (box to y 400; pale px inside it 7), middle share by kind on the pale px: [0, 0, 0, 0, 0, 0, 0, 0, 64, 0, 0, 0, 0] ; the two-sided mask's top kind on them: {8: 7}
+  the upper teeth' px (one-sided, 33): lit middle colour (202, 172, 155), luma 177.2, sat 0.23; rows y 366..368
+  the lower teeth' px (one-sided, 88): lit middle colour (216, 187, 170), luma 191.7, sat 0.21; rows y 391..400
+  the gums' px (one-sided, 21): lit middle colour (183, 71, 54), luma 93.5, sat 0.70; rows y 390..395
+   y 383: tongue   6 px x 638..643; pale   0; lit middle (84, 34, 24); lower teeth px on this line 0
+   y 384: tongue  17 px x 633..649; pale   0; lit middle (83, 50, 36); lower teeth px on this line 0
+   y 385: tongue  21 px x 631..651; pale   0; lit middle (105, 62, 45); lower teeth px on this line 0
+   y 386: tongue  22 px x 631..652; pale   0; lit middle (126, 73, 55); lower teeth px on this line 0
+   y 387: tongue  23 px x 630..652; pale   0; lit middle (145, 85, 64); lower teeth px on this line 0
+   y 388: tongue  23 px x 630..652; pale   0; lit middle (167, 100, 77); lower teeth px on this line 0
+   y 389: tongue  23 px x 630..652; pale   0; lit middle (186, 115, 90); lower teeth px on this line 0
+   y 390: tongue  23 px x 630..652; pale   0; lit middle (187, 123, 99); lower teeth px on this line 0
+   y 391: tongue  23 px x 630..652; pale   0; lit middle (172, 126, 104); lower teeth px on this line 3
+   y 392: tongue  18 px x 633..650; pale   1; lit middle (174, 131, 113); lower teeth px on this line 0
+   y 393: tongue  17 px x 633..649; pale   1; lit middle (172, 129, 111); lower teeth px on this line 0
+   y 394: tongue  10 px x 637..646; pale   3; lit middle (170, 134, 121); lower teeth px on this line 8
+   y 395: tongue   2 px x 641..642; pale   2; lit middle (184, 157, 142); lower teeth px on this line 17

@@ -1,0 +1,25 @@
+the shapes carry NORMAL moves: 0 of 68
+film | the widest speech: the tongue 259 px; head's turn laid from page_weights.rest.film.placed.json
+   px with (greatest - least) / greatest under 0.25: 127; stored normal . line to the eye: middle -0.915 (least -0.990, greatest -0.911); px where it is under 0: 127; the triangle's own face . line to the eye: middle +0.848; stored normal's up part middle +0.323, the face's up part +0.470
+   px with (greatest - least) / greatest 0.25 or over: 132; stored normal . line to the eye: middle -0.924 (least -0.963, greatest -0.913); px where it is under 0: 132; the triangle's own face . line to the eye: middle +0.989; stored normal's up part middle +0.298, the face's up part +0.008
+     y 384: tongue  16 px; lit middle (78, 47, 36); sat 0.53; stored normal . eye -0.936; face . eye +0.995; stored normal (x, y, z) middle (-0.68, +0.29, -0.67)
+     y 385: tongue  20 px; lit middle (97, 58, 46); sat 0.53; stored normal . eye -0.925; face . eye +0.994; stored normal (x, y, z) middle (-0.68, +0.31, -0.66)
+     y 386: tongue  22 px; lit middle (130, 76, 62); sat 0.52; stored normal . eye -0.920; face . eye +0.995; stored normal (x, y, z) middle (-0.68, +0.33, -0.66)
+     y 387: tongue  22 px; lit middle (162, 98, 83); sat 0.49; stored normal . eye -0.918; face . eye +0.995; stored normal (x, y, z) middle (-0.67, +0.33, -0.66)
+     y 388: tongue  24 px; lit middle (185, 120, 105); sat 0.43; stored normal . eye -0.916; face . eye +0.992; stored normal (x, y, z) middle (-0.67, +0.33, -0.66)
+     y 389: tongue  24 px; lit middle (164, 134, 128); sat 0.23; stored normal . eye -0.915; face . eye +0.910; stored normal (x, y, z) middle (-0.67, +0.33, -0.66)
+     y 390: tongue  24 px; lit middle (163, 139, 137); sat 0.15; stored normal . eye -0.915; face . eye +0.871; stored normal (x, y, z) middle (-0.67, +0.32, -0.66)
+     y 391: tongue  24 px; lit middle (166, 143, 142); sat 0.14; stored normal . eye -0.916; face . eye +0.845; stored normal (x, y, z) middle (-0.67, +0.31, -0.66)
+     y 392: tongue  22 px; lit middle (168, 146, 145); sat 0.14; stored normal . eye -0.916; face . eye +0.834; stored normal (x, y, z) middle (-0.67, +0.30, -0.66)
+     y 393: tongue  20 px; lit middle (172, 149, 146); sat 0.14; stored normal . eye -0.918; face . eye +0.826; stored normal (x, y, z) middle (-0.67, +0.30, -0.66)
+     y 394: tongue  17 px; lit middle (172, 150, 148); sat 0.14; stored normal . eye -0.920; face . eye +0.904; stored normal (x, y, z) middle (-0.67, +0.30, -0.66)
+     y 395: tongue  14 px; lit middle (172, 149, 147); sat 0.14; stored normal . eye -0.923; face . eye +0.917; stored normal (x, y, z) middle (-0.68, +0.29, -0.66)
+     y 396: tongue   9 px; lit middle (169, 148, 146); sat 0.14; stored normal . eye -0.935; face . eye +0.815; stored normal (x, y, z) middle (-0.68, +0.26, -0.67)
+     y 397: tongue   1 px; lit middle (181, 154, 142); sat 0.22; stored normal . eye -0.990; face . eye +0.567; stored normal (x, y, z) middle (-0.70, +0.00, -0.70)
+film | the laugh's peak: the tongue 73 px; head's turn laid from page_weights.laugh.film.placed.json
+   px with (greatest - least) / greatest 0.25 or over: 73; stored normal . line to the eye: middle -0.913 (least -0.955, greatest -0.907); px where it is under 0: 73; the triangle's own face . line to the eye: middle +0.365; stored normal's up part middle +0.359, the face's up part +0.939
+     y 372: tongue  13 px; lit middle (88, 48, 37); sat 0.58; stored normal . eye -0.927; face . eye +0.254; stored normal (x, y, z) middle (-0.70, +0.33, -0.63)
+     y 373: tongue  18 px; lit middle (124, 69, 57); sat 0.54; stored normal . eye -0.914; face . eye +0.356; stored normal (x, y, z) middle (-0.70, +0.36, -0.61)
+     y 374: tongue  21 px; lit middle (140, 77, 65); sat 0.53; stored normal . eye -0.912; face . eye +0.370; stored normal (x, y, z) middle (-0.70, +0.36, -0.61)
+     y 375: tongue  17 px; lit middle (146, 82, 69); sat 0.53; stored normal . eye -0.910; face . eye +0.386; stored normal (x, y, z) middle (-0.71, +0.37, -0.60)
+     y 376: tongue   4 px; lit middle (145, 82, 69); sat 0.52; stored normal . eye -0.909; face . eye +0.410; stored normal (x, y, z) middle (-0.76, +0.30, -0.55)
