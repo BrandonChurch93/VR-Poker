@@ -1,0 +1,81 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/line_px_by_part.py",
+ "still": {
+  "file": "k60F.rough.hold.png",
+  "sha256": "b5e7bf293c52eb0d393c25ce2a4ad94325dd4acaa600a17365af7b874381144e"
+ },
+ "head": {
+  "file": "w7.n.rough.glb",
+  "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a"
+ },
+ "box": [
+  700,
+  515,
+  885,
+  615
+ ],
+ "columnsWithATeethsTop": 159,
+ "columnsWithALine": 37,
+ "linesDarkPx": 70,
+ "pxByKind": {
+  "the mouth's piece 5": 56,
+  "the head's skin": 14
+ },
+ "columnsByKind": {
+  "the mouth's piece 5": 23,
+  "the head's skin": 14
+ },
+ "byKind": {
+  "the mouth's piece 5": {
+   "px": 56,
+   "medianDrawnLum": 34.3,
+   "medianPaintLum": 245.0,
+   "medianLumOfPaintTimesVertexColour": 26.6,
+   "darkByItsOwnColourPx": 56,
+   "darkByTheLightPx": 0,
+   "pxThatFaceDown": 43,
+   "pxSeenFromTheFront": 56
+  },
+  "the head's skin": {
+   "px": 14,
+   "medianDrawnLum": 37.2,
+   "medianPaintLum": 139.0,
+   "medianLumOfPaintTimesVertexColour": 139.0,
+   "darkByItsOwnColourPx": 0,
+   "darkByTheLightPx": 14,
+   "pxThatFaceDown": 6,
+   "pxSeenFromTheFront": 14
+  }
+ },
+ "theHeadsSkin": {
+  "px": 14,
+  "darkByItsOwnColourPx": 0,
+  "darkByTheLightPx": 14,
+  "medianDrawnLum": 37.2,
+  "medianPaintLum": 139.0,
+  "medianLumOfPaintTimesVertexColour": 139.0,
+  "medianVertexColourLum": 0.998,
+  "medianLeansUpDeg": 84.0,
+  "pxThatFaceDown": 6,
+  "medianFacesTheCamera": 0.138,
+  "restPlacesMm": {
+   "min": [
+    9.9,
+    -88.9,
+    27.0
+   ],
+   "max": [
+    27.9,
+    -86.2,
+    34.7
+   ]
+  },
+  "trianglesWithTheMostPx": {
+   "7952": 8,
+   "1181": 3,
+   "1196": 2,
+   "1180": 1
+  },
+  "triangles": 4
+ }
+}
