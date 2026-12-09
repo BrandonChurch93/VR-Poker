@@ -237,14 +237,16 @@ export const orderKind = (item: string): Kind | null => {
   const kind = kindOf(row.kind);
   const count = Math.max(1, Math.floor(row.count));
   if (count === 1) return kind;
-  return { ...kind, shape: "box", size: [count * kind.size[0] + (count - 1) * SERVE.besideM, kind.size[1], kind.size[2]] };
+  return { ...kind, shape: "box", size: [count * kind.size[0] + (count - 1) * besideOf(item), kind.size[1], kind.size[2]] };
 };
+/** How far apart, box to box, the things of one order are laid: the order's own where BOUGHT names it (the darts), else SERVE.besideM. */
+export const besideOf = (item: string): number => BOUGHT[item]?.besideM ?? SERVE.besideM;
 /** The step, seen from above, from the middle of an order's outline to the middle of its thing `n` (0 the first) when the outline stands in the turn `yaw`. */
 export const memberStep = (item: string, n: number, yaw: number): Flat => {
   const row = BOUGHT[item];
   if (!row || !hasKind(row.kind)) return [0, 0];
   const count = Math.max(1, Math.floor(row.count));
-  const a = (n - (count - 1) / 2) * (kindOf(row.kind).size[0] + SERVE.besideM);
+  const a = (n - (count - 1) / 2) * (kindOf(row.kind).size[0] + besideOf(item));
   // As landing.ts turns a box (boxPoly): the box's own (a, 0) in the room.
   return [a * Math.cos(yaw), -a * Math.sin(yaw)];
 };
