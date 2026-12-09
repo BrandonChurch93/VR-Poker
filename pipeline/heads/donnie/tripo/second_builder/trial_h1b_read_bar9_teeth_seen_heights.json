@@ -1,0 +1,444 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/teeth_seen_heights_at_the_middle.py",
+ "toolSha256": "74de3e5598b3aac43187b669917afca489dff3ea2b34cc1ec5ade4bb357c4d54",
+ "says": "trial h1b (the second kind of h1, B4934, not landed), bar 9: the laugh's peak, gl, 26.3; the copy's lower teeth 0.054; film at most 0.008 off from the seat and 0.015 off from the front, rough at most 0.048 off",
+ "how": "teeth_seen_heights_at_the_middle.py: a print, read-only (trial h1, bar 9): on a cell of a still and of a copy of the approved\npicture, at the mouth's middle, the seen height of the upper teeth, of the dark under them and of the lower teeth, each over W.\nIt changes nothing and judges nothing.\n\n    python3 -B second_builder/teeth_seen_heights_at_the_middle.py --still NAME=S.png [--still ...] [--cell 580,440,1020,680]\n        [--seed 800,555] --copy /tmp/ap/F3.png [--copy-cell 1580,400,2020,640] [--copy-seed 1796,525] [--says \"...\"] --out OUT.json\n\nTHE RULE is the reader vq7's of sheet m269 as lip_edge_hang.py and lip_point_off_middle.py write it: Lum = 0.299 R + 0.587 G +\n0.114 B; tooth px G/R >= 0.74 and Lum >= 80 and R < 245; dark px Lum < 60; the opening = the 4-joined region of tooth-or-dark px\nthat holds --seed (the still's px); W = its width; the middle = the columns within 0.05 W of the midpoint between its two corner\ncolumns. In a column of the middle, of the opening's px alone: UPPER TEETH = the run of tooth px down from the column's highest\ntooth px; LOWER TEETH = the run of tooth px up from the column's lowest tooth px (0 when that run is the upper run itself); DARK\n= the column's dark px. Each is given as the median over the middle's columns, in px and over W; the column's whole height too.\nThe copy is a COPY of F3 outside the tree (never a file inside references/approved/). numpy, PIL, scipy.",
+ "copy": {
+  "still": "F3.png",
+  "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+  "cell": [
+   1580,
+   400,
+   2020,
+   640
+  ],
+  "seed": [
+   1796,
+   525
+  ],
+  "reading": {
+   "W": 168,
+   "cornerColumns": [
+    133,
+    300
+   ],
+   "columnsOfTheMiddle": 16,
+   "upperTeeth": {
+    "px": 16.5,
+    "overW": 0.098
+   },
+   "dark": {
+    "px": 18.0,
+    "overW": 0.107
+   },
+   "lowerTeeth": {
+    "px": 9.0,
+    "overW": 0.054
+   },
+   "columnsWholeHeight": {
+    "px": 59.5,
+    "overW": 0.354
+   }
+  }
+ },
+ "cell": [
+  580,
+  440,
+  1020,
+  680
+ ],
+ "seed": [
+  800,
+  555
+ ],
+ "stills": {
+  "h1bFilmSeat": {
+   "still": "h1bF.film.laugh.png",
+   "sha256": "69a82bce8de19aa4bc9b2ea3ad2652aec414ce66128d0d5fd29aa18c5b27f3e1",
+   "head": {
+    "file": "/dev/shm/f/h1b.n.film.glb",
+    "sha256": "4f72633e4b74c8baf226711763a61c4ced8cf5acfab0cf2a62d04037770d91e4",
+    "timesAsked": 1
+   },
+   "face": "laughPeakA62f",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "drawer": "gl",
+   "reading": {
+    "W": 160,
+    "cornerColumns": [
+     143,
+     302
+    ],
+    "columnsOfTheMiddle": 16,
+    "upperTeeth": {
+     "px": 17.0,
+     "overW": 0.106
+    },
+    "dark": {
+     "px": 18.0,
+     "overW": 0.113
+    },
+    "lowerTeeth": {
+     "px": 8.0,
+     "overW": 0.05
+    },
+    "columnsWholeHeight": {
+     "px": 62.0,
+     "overW": 0.388
+    }
+   }
+  },
+  "h1bRoughSeat": {
+   "still": "h1bF.rough.laugh.png",
+   "sha256": "1a06bed1ac9012b7dea0a5f8c1e5358b79ac2127eeafc53ff5d3c0bf5cf40903",
+   "head": {
+    "file": "/dev/shm/f/h1b.n.rough.glb",
+    "sha256": "c1edb24bf0eb89c3a589741c5338d993963fe36e529ca6744ba4fe44f7aafeec",
+    "timesAsked": 1
+   },
+   "face": "laughPeakA62f",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "drawer": "gl",
+   "reading": {
+    "W": 154,
+    "cornerColumns": [
+     147,
+     300
+    ],
+    "columnsOfTheMiddle": 16,
+    "upperTeeth": {
+     "px": 19.0,
+     "overW": 0.123
+    },
+    "dark": {
+     "px": 19.0,
+     "overW": 0.123
+    },
+    "lowerTeeth": {
+     "px": 1.0,
+     "overW": 0.006
+    },
+    "columnsWholeHeight": {
+     "px": 60.0,
+     "overW": 0.39
+    }
+   }
+  },
+  "h1bFilmFront": {
+   "still": "h1bF.film.laugh.front.png",
+   "sha256": "caa294f8c280141bc4187391c17f828b9b771ceba96928e6aa40caa27e305f64",
+   "head": {
+    "file": "/dev/shm/f/h1b.n.film.glb",
+    "sha256": "4f72633e4b74c8baf226711763a61c4ced8cf5acfab0cf2a62d04037770d91e4",
+    "timesAsked": 1
+   },
+   "face": "laughPeakA62f",
+   "camera": {
+    "placeM": [
+     -0.2097,
+     1.2973,
+     0.6336
+    ],
+    "aimM": [
+     0.80525,
+     1.2574,
+     0.03177
+    ],
+    "fovDeg": 26.3
+   },
+   "drawer": "gl",
+   "reading": {
+    "W": 166,
+    "cornerColumns": [
+     138,
+     303
+    ],
+    "columnsOfTheMiddle": 16,
+    "upperTeeth": {
+     "px": 16.0,
+     "overW": 0.096
+    },
+    "dark": {
+     "px": 16.0,
+     "overW": 0.096
+    },
+    "lowerTeeth": {
+     "px": 10.0,
+     "overW": 0.06
+    },
+    "columnsWholeHeight": {
+     "px": 62.0,
+     "overW": 0.373
+    }
+   }
+  },
+  "h1bRoughFront": {
+   "still": "h1bF.rough.laugh.front.png",
+   "sha256": "bd732c0d04fda16e9c8c7d38523fcfcdb2c6f42fbbc1c4152e315112f3bc3938",
+   "head": {
+    "file": "/dev/shm/f/h1b.n.rough.glb",
+    "sha256": "c1edb24bf0eb89c3a589741c5338d993963fe36e529ca6744ba4fe44f7aafeec",
+    "timesAsked": 1
+   },
+   "face": "laughPeakA62f",
+   "camera": {
+    "placeM": [
+     -0.2097,
+     1.2973,
+     0.6336
+    ],
+    "aimM": [
+     0.80525,
+     1.2574,
+     0.03177
+    ],
+    "fovDeg": 26.3
+   },
+   "drawer": "gl",
+   "reading": {
+    "W": 156,
+    "cornerColumns": [
+     141,
+     296
+    ],
+    "columnsOfTheMiddle": 16,
+    "upperTeeth": {
+     "px": 16.5,
+     "overW": 0.106
+    },
+    "dark": {
+     "px": 17.0,
+     "overW": 0.109
+    },
+    "lowerTeeth": {
+     "px": 1.0,
+     "overW": 0.006
+    },
+    "columnsWholeHeight": {
+     "px": 55.5,
+     "overW": 0.356
+    }
+   }
+  },
+  "standingFilmSeat": {
+   "still": "w7F.film.laugh.png",
+   "sha256": "130a8e1c2bd7177103c786b1a28a498a47aef5517dc6c72d3f2a76fc1a73e5d8",
+   "head": {
+    "file": "/dev/shm/f/w7.n.film.glb",
+    "sha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+    "timesAsked": 1
+   },
+   "face": "laughPeakA62f",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "drawer": "gl",
+   "reading": {
+    "W": 160,
+    "cornerColumns": [
+     143,
+     302
+    ],
+    "columnsOfTheMiddle": 16,
+    "upperTeeth": {
+     "px": 17.0,
+     "overW": 0.106
+    },
+    "dark": {
+     "px": 18.0,
+     "overW": 0.113
+    },
+    "lowerTeeth": {
+     "px": 10.0,
+     "overW": 0.062
+    },
+    "columnsWholeHeight": {
+     "px": 62.0,
+     "overW": 0.388
+    }
+   }
+  },
+  "standingRoughSeat": {
+   "still": "w7F.rough.laugh.png",
+   "sha256": "3f468b65a60f2ab063cf5c5b280da92dd5d496b1df5a525e5a714f4ee69793ed",
+   "head": {
+    "file": "/dev/shm/f/w7.n.rough.glb",
+    "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+    "timesAsked": 1
+   },
+   "face": "laughPeakA62f",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "drawer": "gl",
+   "reading": {
+    "W": 154,
+    "cornerColumns": [
+     147,
+     300
+    ],
+    "columnsOfTheMiddle": 16,
+    "upperTeeth": {
+     "px": 19.0,
+     "overW": 0.123
+    },
+    "dark": {
+     "px": 17.0,
+     "overW": 0.11
+    },
+    "lowerTeeth": {
+     "px": 1.0,
+     "overW": 0.006
+    },
+    "columnsWholeHeight": {
+     "px": 57.0,
+     "overW": 0.37
+    }
+   }
+  },
+  "standingFilmFront": {
+   "still": "w7F.film.laugh.front.png",
+   "sha256": "09161d96c164ccad97abcc8f16f035d3b3a3f6cd20d36fe7ff9a0acc309f5c6a",
+   "head": {
+    "file": "/dev/shm/f/w7.n.film.glb",
+    "sha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+    "timesAsked": 1
+   },
+   "face": "laughPeakA62f",
+   "camera": {
+    "placeM": [
+     -0.2097,
+     1.2973,
+     0.6336
+    ],
+    "aimM": [
+     0.80525,
+     1.2574,
+     0.03177
+    ],
+    "fovDeg": 26.3
+   },
+   "drawer": "gl",
+   "reading": {
+    "W": 166,
+    "cornerColumns": [
+     138,
+     303
+    ],
+    "columnsOfTheMiddle": 16,
+    "upperTeeth": {
+     "px": 16.0,
+     "overW": 0.096
+    },
+    "dark": {
+     "px": 16.0,
+     "overW": 0.096
+    },
+    "lowerTeeth": {
+     "px": 11.5,
+     "overW": 0.069
+    },
+    "columnsWholeHeight": {
+     "px": 62.0,
+     "overW": 0.373
+    }
+   }
+  },
+  "standingRoughFront": {
+   "still": "w7F.rough.laugh.front.png",
+   "sha256": "ee0e4f9f08cffefce235be67624b6bda044f7e9a358094ebd507bd6b77c8e903",
+   "head": {
+    "file": "/dev/shm/f/w7.n.rough.glb",
+    "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+    "timesAsked": 1
+   },
+   "face": "laughPeakA62f",
+   "camera": {
+    "placeM": [
+     -0.2097,
+     1.2973,
+     0.6336
+    ],
+    "aimM": [
+     0.80525,
+     1.2574,
+     0.03177
+    ],
+    "fovDeg": 26.3
+   },
+   "drawer": "gl",
+   "reading": {
+    "W": 156,
+    "cornerColumns": [
+     141,
+     296
+    ],
+    "columnsOfTheMiddle": 16,
+    "upperTeeth": {
+     "px": 16.5,
+     "overW": 0.106
+    },
+    "dark": {
+     "px": 15.0,
+     "overW": 0.096
+    },
+    "lowerTeeth": {
+     "px": 1.0,
+     "overW": 0.006
+    },
+    "columnsWholeHeight": {
+     "px": 53.0,
+     "overW": 0.34
+    }
+   }
+  }
+ },
+ "checkout": {
+  "commit": "930bf3d8087656010cc51fbdf5b1682ecfe785a5",
+  "filesThatDifferFromTheCommit": 0
+ }
+}

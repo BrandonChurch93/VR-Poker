@@ -1,0 +1,88 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/lower_lip_step_taken_back_at_mouth_lower_down.py",
+ "toolSha256": "b9522989646f466b61047ff550871abd83eda3df76fbca6feb22283c429f5709",
+ "how": "BASE is the file the step was laid on, IN the file that holds the step; the two must hold the same points and triangles on the\ndraw head (the tool stops if not). THE STEP of a row = (IN's y less BASE's y in mouthSmileLeft) + (the same in mouthSmileRight):\nwhat the row stands higher with both smile shapes laid whole. Rows whose step is 0 are not touched.\nTHE BACK-STEP: each of mouthLowerDownLeft and mouthLowerDownRight takes -step * share in y, the share by the lengths of the rows\nthe two shapes already hold there in IN (half and half where both hold a row of no length; all to the one that holds a row where\nthe other holds none). A row neither shape holds is NOT written and is counted: there the laugh's peak keeps the step.\nNo rest place, no normal, no paint coordinate, no texel, no triangle, no other shape, no other mesh; the file's length does not\nchange. The report gives, for the rows with a step: what is left of the step in mm with smile and lowerDown laid at 1 and 1 (the\nlaugh's peak), at 0.75 and 0.40 (the carried hold) and at 0.74 and 0 (the page's closed smile), and at 0 and 1 (no face of\nDonnie's lays that: said, not judged); and for the triangles that hold a written row the largest turn of a face and the smallest\nratio of its area at 0.75 and 0.40 and at 0 and 1, against BASE at the same weights. It never writes BASE or IN. numpy; glbio.py.",
+ "landed": false,
+ "base": {
+  "file": "w7.film.glb",
+  "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+  "bytes": 9909776
+ },
+ "in": {
+  "file": "h1.film.glb",
+  "sha256": "870f57859e52343f8a70b3afdcd0efb64b100950cb1270e905e9d6d6bb152d9c",
+  "bytes": 9909776
+ },
+ "out": {
+  "file": "h1b.film.glb",
+  "sha256": "23ceac885b90608ca8b770d56e23fc757099edcf7e960c3f17ee710408ea8824",
+  "bytes": 9909776
+ },
+ "rowsWithAStep": 247,
+ "largestStepMmWithBothSmileShapesWhole": 2.277,
+ "leastStepMm": 0.0027,
+ "rowsWritten": {
+  "mouthLowerDownLeft": 247,
+  "mouthLowerDownRight": 247
+ },
+ "rowsOneShapeAloneHolds": 0,
+ "rowsNeitherShapeHoldsAndSoNotWritten": 0,
+ "whatIsLeftOfTheStepOnThoseRows": [
+  {
+   "smile": 1,
+   "lowerDown": 1,
+   "leastMm": -0.0,
+   "greatestMm": 0.0,
+   "medianMm": 0.0
+  },
+  {
+   "smile": 0.75,
+   "lowerDown": 0.4,
+   "leastMm": 0.001,
+   "greatestMm": 0.797,
+   "medianMm": 0.5151
+  },
+  {
+   "smile": 0.74,
+   "lowerDown": 0,
+   "leastMm": 0.002,
+   "greatestMm": 1.685,
+   "medianMm": 1.089
+  },
+  {
+   "smile": 0,
+   "lowerDown": 1,
+   "leastMm": -2.277,
+   "greatestMm": -0.0027,
+   "medianMm": -1.4716
+  }
+ ],
+ "trianglesThatHoldAWrittenRow": 435,
+ "theirFacesAgainstBASE": [
+  {
+   "smile": 0.75,
+   "lowerDown": 0.4,
+   "largestTurnOfAFaceDeg": 7.6,
+   "trianglesTurnedOver30Deg": 0,
+   "smallestRatioOfAnArea": 0.915
+  },
+  {
+   "smile": 0,
+   "lowerDown": 1,
+   "largestTurnOfAFaceDeg": 43.3,
+   "trianglesTurnedOver30Deg": 19,
+   "smallestRatioOfAnArea": 0.427
+  },
+  {
+   "smile": 1,
+   "lowerDown": 1,
+   "largestTurnOfAFaceDeg": 0.0,
+   "trianglesTurnedOver30Deg": 0,
+   "smallestRatioOfAnArea": 1.0
+  }
+ ],
+ "checkout": {
+  "commit": "930bf3d8087656010cc51fbdf5b1682ecfe785a5",
+  "filesThatDifferFromTheCommit": 0
+ }
+}

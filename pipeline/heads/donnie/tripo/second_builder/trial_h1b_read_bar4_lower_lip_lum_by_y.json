@@ -1,0 +1,1021 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/lower_lip_lum_by_y.py",
+ "toolSha256": "d74f98797355130ae5115189b302dffab3c97eb3769e4fa1adf463a661bf0696",
+ "how": "THE RULE (his words): Lum = 0.299 R + 0.587 G + 0.114 B on the 8-bit px of the cut x0,y0 to x1,y1 (x1, y1 outside). TEETH-COLOURED\npx: hue 17 to 45 degrees, saturation (max - min) / max under 0.47, Lum 90 or over. UPPER TEETH: the largest 4-joined piece of\nthem that touches no edge of the cut and is under 0.3 of the cut's height. OPENING: the upper teeth and the dark px (Lum under\n50) 8-joined to them; W its width, mid its middle column. LIP'S TOP: in each of the 7 middle columns, down from the opening's\nlowest px in that column, the row under the first run of teeth-coloured px that begins within 0.35 W (the lower teeth); the\nmedian of the 7. CREASE: the darkest row (sum of Lum over the 7 columns) in the 0.35 W rows under the lip's top; h = crease less\ntop. RULE 1, the deeper box: columns round(mid - W/10) to round(mid + W/10), rows round(top + 0.15 h) to round(top + 0.85 h).\nRULE 2, the top band: the same columns, rows top + 2 to top + 2 + max(1, round(0.05 W)) - 1. Printed: both boxes' mean Lum and\nband over box.\nBY Y (B4767): for each row from the lip's top to 10 px under the crease the mean Lum over the deeper box's columns; the row is\nsaid as px under the lip's top.\nAT REST (--rest; MY rule, his has none: there are no teeth to find): the columns, W and mid are the laugh picture's named last.\nDown the 7 middle columns' mean Lum from the cut's top to the laugh's lip's top: the longest run of rows under 50 is the mustache; the lip's top = the\ndarkest row from 3 px under that run's end to the laugh's lip's top, that is the shut line; the crease = the darkest row from\nround(0.05 W) px under it through the 0.35 W rows under it. The copy has no picture at rest.\nFLAT COLOUR (--flat): a trace of the same still by trace_box.py holds for each px the colour of the head's own picture there\n(8-bit, as the file holds it, no light and no grade laid on it); the same rows and columns are read on those colours; px the\ntrace does not hold or that the head did not draw are counted out. THE LIGHT'S MOUTH BOX by the same trace: for each px the\nmean of its triangle's three points at rest, in m, is laid in the light's own line (src/world/lights.ts of the page's tree,\nDonnie's mouthBox 0, -0.084, 0.010 with radii 0.036, 0.012, 0.018): keep = 1 - smoothstep(0.75, 1.15, length((p - middle) /\nradii)); 1 = the skin grade is held off the px, 0 = the grade is laid on in full; the row's mean keep is printed.\nnumpy and PIL.",
+ "says": "trial h1b (the second kind of h1, B4934, not landed), bar 4: gl, setCamera 26.3 from the seat, the laugh's peak; film from 1.092 to 1.268, rough from 1.137 to 1.223",
+ "pictures": [
+  {
+   "name": "copyOfF3",
+   "lipsTopY": 121,
+   "creaseY": 150,
+   "h": 29,
+   "deeperBox": {
+    "x": [
+     142,
+     174
+    ],
+    "y": [
+     125,
+     146
+    ],
+    "lum": 135.1
+   },
+   "topBand": {
+    "x": [
+     142,
+     174
+    ],
+    "y": [
+     123,
+     130
+    ],
+    "lum": 159.4
+   },
+   "bandOverBox": 1.18,
+   "lumByYUnderTheLipsTop": [
+    [
+     0,
+     149.8
+    ],
+    [
+     1,
+     148.8
+    ],
+    [
+     2,
+     155.3
+    ],
+    [
+     3,
+     158.6
+    ],
+    [
+     4,
+     162.5
+    ],
+    [
+     5,
+     163.4
+    ],
+    [
+     6,
+     161.4
+    ],
+    [
+     7,
+     160.4
+    ],
+    [
+     8,
+     158.5
+    ],
+    [
+     9,
+     155.4
+    ],
+    [
+     10,
+     150.1
+    ],
+    [
+     11,
+     147.0
+    ],
+    [
+     12,
+     142.0
+    ],
+    [
+     13,
+     136.3
+    ],
+    [
+     14,
+     132.2
+    ],
+    [
+     15,
+     126.8
+    ],
+    [
+     16,
+     123.6
+    ],
+    [
+     17,
+     120.7
+    ],
+    [
+     18,
+     118.9
+    ],
+    [
+     19,
+     117.5
+    ],
+    [
+     20,
+     116.5
+    ],
+    [
+     21,
+     117.1
+    ],
+    [
+     22,
+     116.4
+    ],
+    [
+     23,
+     115.6
+    ],
+    [
+     24,
+     115.6
+    ],
+    [
+     25,
+     114.9
+    ],
+    [
+     26,
+     111.7
+    ],
+    [
+     27,
+     108.8
+    ],
+    [
+     28,
+     108.2
+    ],
+    [
+     29,
+     109.0
+    ],
+    [
+     30,
+     111.7
+    ],
+    [
+     31,
+     116.3
+    ],
+    [
+     32,
+     122.7
+    ],
+    [
+     33,
+     131.0
+    ],
+    [
+     34,
+     142.9
+    ],
+    [
+     35,
+     152.7
+    ],
+    [
+     36,
+     160.8
+    ],
+    [
+     37,
+     165.5
+    ],
+    [
+     38,
+     169.9
+    ],
+    [
+     39,
+     173.9
+    ]
+   ],
+   "picture": {
+    "file": "F3.png",
+    "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+    "cut": [
+     1640,
+     440,
+     1960,
+     658
+    ]
+   },
+   "face": "the laugh",
+   "openingX": [
+    78,
+    239
+   ],
+   "W": 162,
+   "mid": 158,
+   "upperTeeth": {
+    "px": 1857,
+    "rows": [
+     56,
+     77
+    ],
+    "lum": 157.1
+   },
+   "lowerTeethRowsInTheMiddleColumn": [
+    112,
+    119
+   ],
+   "columnsOfTheSevenThatFoundLowerTeeth": 7
+  },
+  {
+   "name": "standingFilmLaugh",
+   "lipsTopY": 153,
+   "creaseY": 176,
+   "h": 23,
+   "deeperBox": {
+    "x": [
+     143,
+     175
+    ],
+    "y": [
+     156,
+     173
+    ],
+    "lum": 163.7
+   },
+   "topBand": {
+    "x": [
+     143,
+     175
+    ],
+    "y": [
+     155,
+     162
+    ],
+    "lum": 180.4
+   },
+   "bandOverBox": 1.102,
+   "lumByYUnderTheLipsTop": [
+    [
+     0,
+     196.7
+    ],
+    [
+     1,
+     192.3
+    ],
+    [
+     2,
+     190.0
+    ],
+    [
+     3,
+     187.5
+    ],
+    [
+     4,
+     184.4
+    ],
+    [
+     5,
+     181.5
+    ],
+    [
+     6,
+     178.2
+    ],
+    [
+     7,
+     175.7
+    ],
+    [
+     8,
+     173.6
+    ],
+    [
+     9,
+     171.9
+    ],
+    [
+     10,
+     169.4
+    ],
+    [
+     11,
+     166.1
+    ],
+    [
+     12,
+     163.8
+    ],
+    [
+     13,
+     161.8
+    ],
+    [
+     14,
+     158.3
+    ],
+    [
+     15,
+     153.9
+    ],
+    [
+     16,
+     150.4
+    ],
+    [
+     17,
+     147.1
+    ],
+    [
+     18,
+     144.1
+    ],
+    [
+     19,
+     141.2
+    ],
+    [
+     20,
+     138.1
+    ],
+    [
+     21,
+     134.2
+    ],
+    [
+     22,
+     130.3
+    ],
+    [
+     23,
+     128.5
+    ],
+    [
+     24,
+     131.0
+    ],
+    [
+     25,
+     135.7
+    ],
+    [
+     26,
+     138.5
+    ],
+    [
+     27,
+     140.8
+    ],
+    [
+     28,
+     143.3
+    ],
+    [
+     29,
+     149.5
+    ],
+    [
+     30,
+     157.5
+    ],
+    [
+     31,
+     165.3
+    ],
+    [
+     32,
+     172.6
+    ],
+    [
+     33,
+     179.1
+    ]
+   ],
+   "picture": {
+    "file": "w7F.film.laugh.png",
+    "sha256": "130a8e1c2bd7177103c786b1a28a498a47aef5517dc6c72d3f2a76fc1a73e5d8",
+    "cut": [
+     642,
+     443,
+     962,
+     661
+    ]
+   },
+   "face": "the laugh",
+   "openingX": [
+    81,
+    238
+   ],
+   "W": 158,
+   "mid": 159,
+   "upperTeeth": {
+    "px": 1932,
+    "rows": [
+     86,
+     106
+    ],
+    "lum": 187.6
+   },
+   "lowerTeethRowsInTheMiddleColumn": [
+    142,
+    152
+   ],
+   "columnsOfTheSevenThatFoundLowerTeeth": 7
+  },
+  {
+   "name": "h1bFilmLaugh",
+   "lipsTopY": 153,
+   "creaseY": 176,
+   "h": 23,
+   "deeperBox": {
+    "x": [
+     143,
+     175
+    ],
+    "y": [
+     156,
+     173
+    ],
+    "lum": 163.7
+   },
+   "topBand": {
+    "x": [
+     143,
+     175
+    ],
+    "y": [
+     155,
+     162
+    ],
+    "lum": 180.4
+   },
+   "bandOverBox": 1.102,
+   "lumByYUnderTheLipsTop": [
+    [
+     0,
+     197.2
+    ],
+    [
+     1,
+     192.3
+    ],
+    [
+     2,
+     190.0
+    ],
+    [
+     3,
+     187.5
+    ],
+    [
+     4,
+     184.4
+    ],
+    [
+     5,
+     181.5
+    ],
+    [
+     6,
+     178.2
+    ],
+    [
+     7,
+     175.7
+    ],
+    [
+     8,
+     173.6
+    ],
+    [
+     9,
+     171.9
+    ],
+    [
+     10,
+     169.4
+    ],
+    [
+     11,
+     166.1
+    ],
+    [
+     12,
+     163.8
+    ],
+    [
+     13,
+     161.8
+    ],
+    [
+     14,
+     158.3
+    ],
+    [
+     15,
+     153.9
+    ],
+    [
+     16,
+     150.4
+    ],
+    [
+     17,
+     147.1
+    ],
+    [
+     18,
+     144.1
+    ],
+    [
+     19,
+     141.2
+    ],
+    [
+     20,
+     138.1
+    ],
+    [
+     21,
+     134.2
+    ],
+    [
+     22,
+     130.3
+    ],
+    [
+     23,
+     128.5
+    ],
+    [
+     24,
+     131.0
+    ],
+    [
+     25,
+     135.7
+    ],
+    [
+     26,
+     138.5
+    ],
+    [
+     27,
+     140.8
+    ],
+    [
+     28,
+     143.3
+    ],
+    [
+     29,
+     149.5
+    ],
+    [
+     30,
+     157.5
+    ],
+    [
+     31,
+     165.3
+    ],
+    [
+     32,
+     172.6
+    ],
+    [
+     33,
+     179.1
+    ]
+   ],
+   "picture": {
+    "file": "h1bF.film.laugh.png",
+    "sha256": "69a82bce8de19aa4bc9b2ea3ad2652aec414ce66128d0d5fd29aa18c5b27f3e1",
+    "cut": [
+     642,
+     443,
+     962,
+     661
+    ]
+   },
+   "face": "the laugh",
+   "openingX": [
+    81,
+    238
+   ],
+   "W": 158,
+   "mid": 159,
+   "upperTeeth": {
+    "px": 1932,
+    "rows": [
+     86,
+     106
+    ],
+    "lum": 187.6
+   },
+   "lowerTeethRowsInTheMiddleColumn": [
+    143,
+    152
+   ],
+   "columnsOfTheSevenThatFoundLowerTeeth": 7
+  },
+  {
+   "name": "standingRoughLaugh",
+   "lipsTopY": 153,
+   "creaseY": 175,
+   "h": 22,
+   "deeperBox": {
+    "x": [
+     145,
+     175
+    ],
+    "y": [
+     156,
+     172
+    ],
+    "lum": 169.2
+   },
+   "topBand": {
+    "x": [
+     145,
+     175
+    ],
+    "y": [
+     155,
+     162
+    ],
+    "lum": 194.0
+   },
+   "bandOverBox": 1.147,
+   "lumByYUnderTheLipsTop": [
+    [
+     0,
+     211.1
+    ],
+    [
+     1,
+     209.2
+    ],
+    [
+     2,
+     206.5
+    ],
+    [
+     3,
+     203.3
+    ],
+    [
+     4,
+     200.3
+    ],
+    [
+     5,
+     195.2
+    ],
+    [
+     6,
+     193.1
+    ],
+    [
+     7,
+     188.6
+    ],
+    [
+     8,
+     185.1
+    ],
+    [
+     9,
+     180.1
+    ],
+    [
+     10,
+     172.2
+    ],
+    [
+     11,
+     166.1
+    ],
+    [
+     12,
+     162.7
+    ],
+    [
+     13,
+     156.9
+    ],
+    [
+     14,
+     153.6
+    ],
+    [
+     15,
+     149.9
+    ],
+    [
+     16,
+     146.8
+    ],
+    [
+     17,
+     144.1
+    ],
+    [
+     18,
+     141.1
+    ],
+    [
+     19,
+     137.8
+    ],
+    [
+     20,
+     134.7
+    ],
+    [
+     21,
+     131.4
+    ],
+    [
+     22,
+     129.7
+    ],
+    [
+     23,
+     129.7
+    ],
+    [
+     24,
+     133.1
+    ],
+    [
+     25,
+     135.8
+    ],
+    [
+     26,
+     138.7
+    ],
+    [
+     27,
+     141.5
+    ],
+    [
+     28,
+     144.8
+    ],
+    [
+     29,
+     149.5
+    ],
+    [
+     30,
+     155.5
+    ],
+    [
+     31,
+     170.8
+    ],
+    [
+     32,
+     183.3
+    ]
+   ],
+   "picture": {
+    "file": "w7F.rough.laugh.png",
+    "sha256": "3f468b65a60f2ab063cf5c5b280da92dd5d496b1df5a525e5a714f4ee69793ed",
+    "cut": [
+     642,
+     443,
+     962,
+     661
+    ]
+   },
+   "face": "the laugh",
+   "openingX": [
+    86,
+    235
+   ],
+   "W": 150,
+   "mid": 160,
+   "upperTeeth": {
+    "px": 1670,
+    "rows": [
+     85,
+     105
+    ],
+    "lum": 184.0
+   },
+   "lowerTeethRowsInTheMiddleColumn": [
+    142,
+    150
+   ],
+   "columnsOfTheSevenThatFoundLowerTeeth": 7
+  },
+  {
+   "name": "h1bRoughLaugh",
+   "lipsTopY": 151,
+   "creaseY": 175,
+   "h": 24,
+   "deeperBox": {
+    "x": [
+     145,
+     175
+    ],
+    "y": [
+     155,
+     171
+    ],
+    "lum": 173.3
+   },
+   "topBand": {
+    "x": [
+     145,
+     175
+    ],
+    "y": [
+     153,
+     160
+    ],
+    "lum": 200.9
+   },
+   "bandOverBox": 1.159,
+   "lumByYUnderTheLipsTop": [
+    [
+     0,
+     218.2
+    ],
+    [
+     1,
+     213.3
+    ],
+    [
+     2,
+     211.1
+    ],
+    [
+     3,
+     209.2
+    ],
+    [
+     4,
+     206.5
+    ],
+    [
+     5,
+     203.3
+    ],
+    [
+     6,
+     200.3
+    ],
+    [
+     7,
+     195.2
+    ],
+    [
+     8,
+     193.1
+    ],
+    [
+     9,
+     188.6
+    ],
+    [
+     10,
+     185.1
+    ],
+    [
+     11,
+     180.1
+    ],
+    [
+     12,
+     172.2
+    ],
+    [
+     13,
+     166.1
+    ],
+    [
+     14,
+     162.7
+    ],
+    [
+     15,
+     156.9
+    ],
+    [
+     16,
+     153.6
+    ],
+    [
+     17,
+     149.9
+    ],
+    [
+     18,
+     146.8
+    ],
+    [
+     19,
+     144.1
+    ],
+    [
+     20,
+     141.1
+    ],
+    [
+     21,
+     137.8
+    ],
+    [
+     22,
+     134.7
+    ],
+    [
+     23,
+     131.4
+    ],
+    [
+     24,
+     129.7
+    ],
+    [
+     25,
+     129.7
+    ],
+    [
+     26,
+     133.1
+    ],
+    [
+     27,
+     135.8
+    ],
+    [
+     28,
+     138.7
+    ],
+    [
+     29,
+     141.5
+    ],
+    [
+     30,
+     144.8
+    ],
+    [
+     31,
+     149.5
+    ],
+    [
+     32,
+     155.5
+    ],
+    [
+     33,
+     170.8
+    ],
+    [
+     34,
+     183.3
+    ]
+   ],
+   "picture": {
+    "file": "h1bF.rough.laugh.png",
+    "sha256": "1a06bed1ac9012b7dea0a5f8c1e5358b79ac2127eeafc53ff5d3c0bf5cf40903",
+    "cut": [
+     642,
+     443,
+     962,
+     661
+    ]
+   },
+   "face": "the laugh",
+   "openingX": [
+    86,
+    235
+   ],
+   "W": 150,
+   "mid": 160,
+   "upperTeeth": {
+    "px": 1670,
+    "rows": [
+     85,
+     105
+    ],
+    "lum": 184.0
+   },
+   "lowerTeethRowsInTheMiddleColumn": [
+    144,
+    150
+   ],
+   "columnsOfTheSevenThatFoundLowerTeeth": 7
+  }
+ ],
+ "checkout": {
+  "commit": "930bf3d8087656010cc51fbdf5b1682ecfe785a5",
+  "filesThatDifferFromTheCommit": 0
+ }
+}

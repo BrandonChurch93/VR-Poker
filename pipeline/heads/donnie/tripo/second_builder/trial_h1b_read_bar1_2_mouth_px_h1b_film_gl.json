@@ -1,0 +1,438 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/mouths_parts_px_between_the_lips.py",
+ "toolSha256": "e2622df555582e5fae8f2cb9d6bf1bfa7f98bb5eae49559d7015d1adf535646a",
+ "says": "trial h1b (the second kind of h1, B4934, not landed), bars 1 and 2: h1b fitted film at the page's closed smile drawn by gl, the seat, 26.3; bar 1: at most 6 px left of x 845",
+ "how": "mouths_parts_px_between_the_lips.py: a print, read-only: in a trace of a still over the mouth, the px that a part of the MOUTH\ndraws (not the head's skin): how many, of which part, in which columns and rows, how tall, how light against the skin px next\nabove and under. Written for the list's line \"the shut line's flecks\" (both readers of sheet m343), after this builder found\nthat the box of the print 483fc3d02 (712,512 to 894,532) ends above the middle of the shut line at the closed smile. It changes\nnothing and judges nothing.\n\n    python3 -B second_builder/mouths_parts_px_between_the_lips.py --still S.png --trace T.json [--box x0,y0,x1,y1] [--split-x 845]\n        [--says \"...\"] --out OUT.json\n\nT.json is trace_box.py's of S.png (the sha256 is checked). A px's KIND: the name of the draw that draws it; for the draw \"head\"\nthe greatest _PART of the triangle's three points (0 the head's skin, 1 teeth_upper, 2 teeth_lower, 3 tongue, 4 gums,\n5 mouth_interior, 6 hair). A MOUTH px: its kind is a draw whose name begins teeth, tongue, gums or mouth, or the head's part 1\nto 5. --box (x1, y1 outside) narrows the px read; without it the whole trace is read. Lum = 0.299 R + 0.587 G + 0.114 B of the\nstill's 8-bit px. Given: mouth px by kind; the columns that hold one; the runs of neighbour columns (first and last column, top\nand foot row, px); the tallest column; the px left of --split-x and at or right of it; the median Lum of the mouth px; for each\ncolumn's top mouth px the Lum less that of the px next above when that is the head's skin (the median of these), and the same\nfor the foot px and the px next under. numpy, PIL.",
+ "still": {
+  "file": "h1bF.film.smile.png",
+  "sha256": "a1ef6d7aad7788022b8b1c2bf1a397ee69d3056cd639b3982e595011b330d80a"
+ },
+ "trace": {
+  "file": "h1b.tr.film.smile.json",
+  "sha256": "b5cd772d3ec4c47a4b21f1fa59bf2780d99812e40e6e494dafa7abef4e79c368",
+  "head": {
+   "file": "h1b.n.film.glb",
+   "sha256": "4f72633e4b74c8baf226711763a61c4ced8cf5acfab0cf2a62d04037770d91e4",
+   "tier": "film"
+  },
+  "shapesLaid": {
+   "mouthSmileLeft": 0.74,
+   "mouthSmileRight": 0.74,
+   "cheekSquintLeft": 0.48,
+   "cheekSquintRight": 0.48,
+   "eyeBlinkLeft": 0.0101,
+   "eyeLookDownLeft": 0.057,
+   "eyeLookOutLeft": 0.4317,
+   "eyeBlinkRight": 0.0101,
+   "eyeLookDownRight": 0.057,
+   "eyeLookInRight": 0.5954
+  },
+  "camera": {
+   "placeM": [
+    0,
+    1.25,
+    0.898
+   ],
+   "aimM": [
+    0.827,
+    1.26,
+    0
+   ],
+   "fovDeg": 26.3
+  }
+ },
+ "boxAsked": null,
+ "pxRead": 11100,
+ "pxReadFromTo": {
+  "x": [
+   710,
+   894
+  ],
+  "y": [
+   490,
+   549
+  ]
+ },
+ "pxByKind": {
+  "the head's skin": 11059,
+  "the head's part 5 (mouth_interior)": 9,
+  "the head's part 4 (gums)": 12,
+  "teeth_upper": 20
+ },
+ "mouthPx": 41,
+ "mouthPxByKind": {
+  "the head's part 5 (mouth_interior)": 9,
+  "the head's part 4 (gums)": 12,
+  "teeth_upper": 20
+ },
+ "columnsWithAMouthPx": 26,
+ "tallestColumnPx": 3,
+ "splitX": 845,
+ "mouthPxLeftOfTheSplit": 2,
+ "mouthPxAtOrRightOfTheSplit": 39,
+ "medianLumOfTheMouthPx": 88.0,
+ "medianLumOfTheTopPxLessTheSkinPxAbove": -12.4,
+ "columnsReadForThat": 26,
+ "medianLumOfTheFootPxLessTheSkinPxUnder": -56.2,
+ "columnsReadForThis": 26,
+ "runsOfColumns": [
+  {
+   "columnsFromTo": [
+    721,
+    722
+   ],
+   "rowsFromTo": [
+    526,
+    527
+   ],
+   "px": 2,
+   "tallestColumnPx": 1
+  },
+  {
+   "columnsFromTo": [
+    849,
+    872
+   ],
+   "rowsFromTo": [
+    525,
+    529
+   ],
+   "px": 39,
+   "tallestColumnPx": 3
+  }
+ ],
+ "px": [
+  {
+   "at": [
+    721,
+    526
+   ],
+   "kind": "the head's part 5 (mouth_interior)",
+   "lum": 54.1
+  },
+  {
+   "at": [
+    722,
+    527
+   ],
+   "kind": "the head's part 5 (mouth_interior)",
+   "lum": 57.6
+  },
+  {
+   "at": [
+    849,
+    528
+   ],
+   "kind": "teeth_upper",
+   "lum": 122.4
+  },
+  {
+   "at": [
+    850,
+    528
+   ],
+   "kind": "teeth_upper",
+   "lum": 132.5
+  },
+  {
+   "at": [
+    850,
+    529
+   ],
+   "kind": "teeth_upper",
+   "lum": 160.9
+  },
+  {
+   "at": [
+    851,
+    528
+   ],
+   "kind": "teeth_upper",
+   "lum": 140.9
+  },
+  {
+   "at": [
+    851,
+    529
+   ],
+   "kind": "teeth_upper",
+   "lum": 159.9
+  },
+  {
+   "at": [
+    852,
+    528
+   ],
+   "kind": "teeth_upper",
+   "lum": 143.5
+  },
+  {
+   "at": [
+    852,
+    529
+   ],
+   "kind": "teeth_upper",
+   "lum": 171.6
+  },
+  {
+   "at": [
+    853,
+    528
+   ],
+   "kind": "teeth_upper",
+   "lum": 136.9
+  },
+  {
+   "at": [
+    853,
+    529
+   ],
+   "kind": "teeth_upper",
+   "lum": 164.5
+  },
+  {
+   "at": [
+    854,
+    528
+   ],
+   "kind": "teeth_upper",
+   "lum": 122.4
+  },
+  {
+   "at": [
+    854,
+    529
+   ],
+   "kind": "teeth_upper",
+   "lum": 189.4
+  },
+  {
+   "at": [
+    855,
+    528
+   ],
+   "kind": "teeth_upper",
+   "lum": 94.7
+  },
+  {
+   "at": [
+    856,
+    527
+   ],
+   "kind": "the head's part 4 (gums)",
+   "lum": 42.3
+  },
+  {
+   "at": [
+    856,
+    528
+   ],
+   "kind": "teeth_upper",
+   "lum": 114.6
+  },
+  {
+   "at": [
+    857,
+    527
+   ],
+   "kind": "the head's part 4 (gums)",
+   "lum": 33.0
+  },
+  {
+   "at": [
+    857,
+    528
+   ],
+   "kind": "teeth_upper",
+   "lum": 153.3
+  },
+  {
+   "at": [
+    858,
+    527
+   ],
+   "kind": "the head's part 4 (gums)",
+   "lum": 33.0
+  },
+  {
+   "at": [
+    859,
+    527
+   ],
+   "kind": "the head's part 4 (gums)",
+   "lum": 67.3
+  },
+  {
+   "at": [
+    860,
+    527
+   ],
+   "kind": "the head's part 4 (gums)",
+   "lum": 101.4
+  },
+  {
+   "at": [
+    861,
+    527
+   ],
+   "kind": "the head's part 4 (gums)",
+   "lum": 31.6
+  },
+  {
+   "at": [
+    861,
+    528
+   ],
+   "kind": "teeth_upper",
+   "lum": 174.6
+  },
+  {
+   "at": [
+    862,
+    527
+   ],
+   "kind": "teeth_upper",
+   "lum": 50.8
+  },
+  {
+   "at": [
+    862,
+    528
+   ],
+   "kind": "teeth_upper",
+   "lum": 86.5
+  },
+  {
+   "at": [
+    862,
+    529
+   ],
+   "kind": "teeth_upper",
+   "lum": 161.2
+  },
+  {
+   "at": [
+    863,
+    527
+   ],
+   "kind": "teeth_upper",
+   "lum": 46.5
+  },
+  {
+   "at": [
+    863,
+    528
+   ],
+   "kind": "teeth_upper",
+   "lum": 93.4
+  },
+  {
+   "at": [
+    864,
+    527
+   ],
+   "kind": "the head's part 4 (gums)",
+   "lum": 20.2
+  },
+  {
+   "at": [
+    864,
+    528
+   ],
+   "kind": "the head's part 5 (mouth_interior)",
+   "lum": 140.6
+  },
+  {
+   "at": [
+    865,
+    527
+   ],
+   "kind": "the head's part 4 (gums)",
+   "lum": 88.0
+  },
+  {
+   "at": [
+    866,
+    527
+   ],
+   "kind": "the head's part 4 (gums)",
+   "lum": 144.0
+  },
+  {
+   "at": [
+    867,
+    526
+   ],
+   "kind": "the head's part 5 (mouth_interior)",
+   "lum": 37.9
+  },
+  {
+   "at": [
+    868,
+    526
+   ],
+   "kind": "the head's part 4 (gums)",
+   "lum": 23.5
+  },
+  {
+   "at": [
+    869,
+    525
+   ],
+   "kind": "the head's part 5 (mouth_interior)",
+   "lum": 22.6
+  },
+  {
+   "at": [
+    869,
+    526
+   ],
+   "kind": "the head's part 4 (gums)",
+   "lum": 26.7
+  },
+  {
+   "at": [
+    870,
+    525
+   ],
+   "kind": "the head's part 5 (mouth_interior)",
+   "lum": 33.5
+  },
+  {
+   "at": [
+    870,
+    526
+   ],
+   "kind": "the head's part 4 (gums)",
+   "lum": 48.9
+  },
+  {
+   "at": [
+    871,
+    525
+   ],
+   "kind": "the head's part 5 (mouth_interior)",
+   "lum": 33.0
+  },
+  {
+   "at": [
+    871,
+    526
+   ],
+   "kind": "the head's part 5 (mouth_interior)",
+   "lum": 54.7
+  },
+  {
+   "at": [
+    872,
+    525
+   ],
+   "kind": "the head's part 5 (mouth_interior)",
+   "lum": 64.1
+  }
+ ],
+ "checkout": {
+  "commit": "930bf3d8087656010cc51fbdf5b1682ecfe785a5",
+  "filesThatDifferFromTheCommit": 0
+ }
+}

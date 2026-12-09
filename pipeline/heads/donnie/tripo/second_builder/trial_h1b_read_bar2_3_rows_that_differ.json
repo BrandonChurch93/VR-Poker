@@ -1,0 +1,317 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/head_files_rows_that_differ_by_rest_place.py",
+ "toolSha256": "186a546ada8c68ac49f4cb893ab6e9b9c8e8e6ef90ad38f72a79ee8d4ef4415a",
+ "says": "trial h1b (the second kind of h1, B4934, not landed), bars 2 and 3: the raw files against their bases (the standing film ecafd11e, the standing rough 0ede6f9a)",
+ "how": "For each draw (mesh, its first primitive): for every attribute at rest (POSITION, NORMAL, TEXCOORD_0, ..) and for every entry of\nevery shape (its name, POSITION / NORMAL / TANGENT), the rows whose values are not the same number for number in the two files:\ntheir count, the box of their REST places in BASE (mm = the file's own units times 1000), how many of them lie at rest x of\n--x-over-mm or over, their greatest move in mm (for a POSITION entry), and their count by _PART where the draw holds _PART\n(0 is the head's skin). The index lists and the pictures inside the files are compared whole (same or not). numpy; glbio.py.",
+ "restXLineMm": 27.0,
+ "pairs": {
+  "h1bFilm": {
+   "base": {
+    "file": "w7.film.glb",
+    "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+    "bytes": 9909776
+   },
+   "other": {
+    "file": "h1b.film.glb",
+    "sha256": "23ceac885b90608ca8b770d56e23fc757099edcf7e960c3f17ee710408ea8824",
+    "bytes": 9909776
+   },
+   "draws": {
+    "eyeball_L": {
+     "points": 434,
+     "holdsPart": false,
+     "rest": {},
+     "shapes": {},
+     "indexListTheSame": true,
+     "shapesInAll": 0
+    },
+    "eyeball_R": {
+     "points": 434,
+     "holdsPart": false,
+     "rest": {},
+     "shapes": {},
+     "indexListTheSame": true,
+     "shapesInAll": 0
+    },
+    "hair": {
+     "points": 10542,
+     "holdsPart": false,
+     "rest": {},
+     "shapes": {},
+     "indexListTheSame": true,
+     "shapesInAll": 0
+    },
+    "head": {
+     "points": 15756,
+     "holdsPart": false,
+     "rest": {},
+     "shapes": {
+      "mouthSmileLeft.POSITION": {
+       "rows": 247,
+       "restMmFromTo": {
+        "x": [
+         -17.33,
+         26.84
+        ],
+        "y": [
+         -97.74,
+         -89.04
+        ],
+        "z": [
+         18.79,
+         35.03
+        ]
+       },
+       "rowsAtRestXOfTheLineOrOver": 0,
+       "greatestDifferenceLength": 0.001706
+      },
+      "mouthSmileRight.POSITION": {
+       "rows": 247,
+       "restMmFromTo": {
+        "x": [
+         -17.33,
+         26.84
+        ],
+        "y": [
+         -97.74,
+         -89.04
+        ],
+        "z": [
+         18.79,
+         35.03
+        ]
+       },
+       "rowsAtRestXOfTheLineOrOver": 0,
+       "greatestDifferenceLength": 0.00161
+      },
+      "mouthLowerDownLeft.POSITION": {
+       "rows": 247,
+       "restMmFromTo": {
+        "x": [
+         -17.33,
+         26.84
+        ],
+        "y": [
+         -97.74,
+         -89.04
+        ],
+        "z": [
+         18.79,
+         35.03
+        ]
+       },
+       "rowsAtRestXOfTheLineOrOver": 0,
+       "greatestDifferenceLength": 0.001661
+      },
+      "mouthLowerDownRight.POSITION": {
+       "rows": 247,
+       "restMmFromTo": {
+        "x": [
+         -17.33,
+         26.84
+        ],
+        "y": [
+         -97.74,
+         -89.04
+        ],
+        "z": [
+         18.79,
+         35.03
+        ]
+       },
+       "rowsAtRestXOfTheLineOrOver": 0,
+       "greatestDifferenceLength": 0.001541
+      }
+     },
+     "indexListTheSame": true,
+     "shapesInAll": 67
+    },
+    "gums": {
+     "points": 658,
+     "holdsPart": false,
+     "rest": {},
+     "shapes": {},
+     "indexListTheSame": true,
+     "shapesInAll": 18
+    },
+    "teeth_lower": {
+     "points": 460,
+     "holdsPart": false,
+     "rest": {},
+     "shapes": {},
+     "indexListTheSame": true,
+     "shapesInAll": 18
+    },
+    "teeth_upper": {
+     "points": 760,
+     "holdsPart": false,
+     "rest": {},
+     "shapes": {},
+     "indexListTheSame": true,
+     "shapesInAll": 0
+    }
+   },
+   "picturesThatDiffer": [],
+   "inAll": {
+    "restEntriesThatDiffer": [],
+    "shapeEntriesThatDiffer": [
+     "head.mouthSmileLeft.POSITION",
+     "head.mouthSmileRight.POSITION",
+     "head.mouthLowerDownLeft.POSITION",
+     "head.mouthLowerDownRight.POSITION"
+    ],
+    "indexListsThatDiffer": []
+   }
+  },
+  "h1bRough": {
+   "base": {
+    "file": "w7.rough.glb",
+    "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+    "bytes": 3550244
+   },
+   "other": {
+    "file": "h1b.rough.glb",
+    "sha256": "5f3c108bfbd4e8a8ba5656adf5bb2f4b52686e7d146bd3d2f17806814aeb6016",
+    "bytes": 3550244
+   },
+   "draws": {
+    "eyeball_L": {
+     "points": 110,
+     "holdsPart": false,
+     "rest": {},
+     "shapes": {},
+     "indexListTheSame": true,
+     "shapesInAll": 0
+    },
+    "eyeball_R": {
+     "points": 110,
+     "holdsPart": false,
+     "rest": {},
+     "shapes": {},
+     "indexListTheSame": true,
+     "shapesInAll": 0
+    },
+    "head": {
+     "points": 6677,
+     "holdsPart": true,
+     "rest": {},
+     "shapes": {
+      "mouthSmileLeft.POSITION": {
+       "rows": 83,
+       "restMmFromTo": {
+        "x": [
+         -18.56,
+         21.21
+        ],
+        "y": [
+         -97.88,
+         -88.5
+        ],
+        "z": [
+         22.8,
+         35.03
+        ]
+       },
+       "rowsAtRestXOfTheLineOrOver": 0,
+       "greatestDifferenceLength": 0.002137,
+       "rowsByPart": {
+        "0": 83
+       }
+      },
+      "mouthSmileRight.POSITION": {
+       "rows": 83,
+       "restMmFromTo": {
+        "x": [
+         -18.56,
+         21.21
+        ],
+        "y": [
+         -97.88,
+         -88.5
+        ],
+        "z": [
+         22.8,
+         35.03
+        ]
+       },
+       "rowsAtRestXOfTheLineOrOver": 0,
+       "greatestDifferenceLength": 0.001448,
+       "rowsByPart": {
+        "0": 83
+       }
+      },
+      "mouthLowerDownLeft.POSITION": {
+       "rows": 83,
+       "restMmFromTo": {
+        "x": [
+         -18.56,
+         21.21
+        ],
+        "y": [
+         -97.88,
+         -88.5
+        ],
+        "z": [
+         22.8,
+         35.03
+        ]
+       },
+       "rowsAtRestXOfTheLineOrOver": 0,
+       "greatestDifferenceLength": 0.002016,
+       "rowsByPart": {
+        "0": 83
+       }
+      },
+      "mouthLowerDownRight.POSITION": {
+       "rows": 83,
+       "restMmFromTo": {
+        "x": [
+         -18.56,
+         21.21
+        ],
+        "y": [
+         -97.88,
+         -88.5
+        ],
+        "z": [
+         22.8,
+         35.03
+        ]
+       },
+       "rowsAtRestXOfTheLineOrOver": 0,
+       "greatestDifferenceLength": 0.001371,
+       "rowsByPart": {
+        "0": 83
+       }
+      }
+     },
+     "indexListTheSame": true,
+     "shapesInAll": 57
+    },
+    "mouth": {
+     "points": 868,
+     "holdsPart": true,
+     "rest": {},
+     "shapes": {},
+     "indexListTheSame": true,
+     "shapesInAll": 15
+    }
+   },
+   "picturesThatDiffer": [],
+   "inAll": {
+    "restEntriesThatDiffer": [],
+    "shapeEntriesThatDiffer": [
+     "head.mouthSmileLeft.POSITION",
+     "head.mouthSmileRight.POSITION",
+     "head.mouthLowerDownLeft.POSITION",
+     "head.mouthLowerDownRight.POSITION"
+    ],
+    "indexListsThatDiffer": []
+   }
+  }
+ },
+ "checkout": {
+  "commit": "930bf3d8087656010cc51fbdf5b1682ecfe785a5",
+  "filesThatDifferFromTheCommit": 0
+ }
+}

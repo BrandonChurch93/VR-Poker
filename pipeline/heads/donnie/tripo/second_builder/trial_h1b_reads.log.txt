@@ -1,0 +1,28 @@
+bar 2 3 rows exit 0
+bar 3 fitted rows exit 0
+trace film smile exit 0
+bar 1 2 film gl exit 0
+trace film smile.ss exit 0
+bar 1 2 film ss exit 0
+bar 6 film exit 0
+trace film hold edge exit 0
+bar 5 film exit 0
+trace rough smile exit 0
+bar 1 2 rough gl exit 0
+trace rough smile.ss exit 0
+bar 1 2 rough ss exit 0
+bar 6 rough exit 0
+trace rough hold edge exit 0
+bar 5 rough exit 0
+trace rough hold corner exit 0
+bar 2 hold row exit 0
+bar 2 smile row exit 0
+bar 2 blot exit 0
+bar 4 exit 0
+bar 9 exit 0
+fit lines film exit 0
+fit lines rough: no report of the standing rough in /dev/shm/f
+bar 3 rest stills exit 0
+beside laugh stills exit 0
+beside teeth exit 0
+reads done 5:29:40 AM

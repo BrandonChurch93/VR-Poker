@@ -1,0 +1,8 @@
+rows with a step 247 largest mm 2.277 written {'mouthLowerDownLeft': 247, 'mouthLowerDownRight': 247} one shape alone 0 neither 0 | left [(1, 1, -0.0, 0.0), (0.75, 0.4, 0.001, 0.797), (0.74, 0, 0.002, 1.685), (0, 1, -2.277, -0.0027)] | triangles 435 [(0.75, 0.4, 7.6, 0, 0.915), (0, 1, 43.3, 19, 0.427), (1, 1, 0.0, 0, 1.0)] | out 23ceac88 9909776 in 870f5785 9909776
+rows with a step 83 largest mm 3.061 written {'mouthLowerDownLeft': 83, 'mouthLowerDownRight': 83} one shape alone 0 neither 0 | left [(1, 1, -0.0, 0.0), (0.75, 0.4, 0.0009, 1.0713), (0.74, 0, 0.0019, 2.265), (0, 1, -3.0608, -0.0026)] | triangles 185 [(0.75, 0.4, 42.8, 1, 0.764), (0, 1, 120.0, 23, 0.212), (1, 1, 0.0, 0, 1.0)] | out 5f3c108b 3550244 in f9f411bd 3550244
+h1b raw 5f3c108b fitted c1edb24b 3489208 B; join tree differ 0 skip-worktree 5333
+h1b raw 23ceac88 fitted 4f72633e 7733172 B; join tree differ 0 skip-worktree 5333
+stills exit 0
+h1bF.film.laugh.front exit 0 5:24:45 AM
+h1bF.rough.laugh.front exit 0 5:25:02 AM
+done 5:25:02 AM

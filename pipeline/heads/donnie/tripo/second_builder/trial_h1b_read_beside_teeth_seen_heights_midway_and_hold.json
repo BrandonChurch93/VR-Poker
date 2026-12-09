@@ -1,0 +1,402 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/teeth_seen_heights_at_the_middle.py",
+ "toolSha256": "74de3e5598b3aac43187b669917afca489dff3ea2b34cc1ec5ade4bb357c4d54",
+ "says": "trial h1b (the second kind of h1, B4934, not landed), beside the bars, no bar: the laugh midway between the carried hold and the peak, and the carried hold, gl, 26.3, from the seat",
+ "how": "teeth_seen_heights_at_the_middle.py: a print, read-only (trial h1, bar 9): on a cell of a still and of a copy of the approved\npicture, at the mouth's middle, the seen height of the upper teeth, of the dark under them and of the lower teeth, each over W.\nIt changes nothing and judges nothing.\n\n    python3 -B second_builder/teeth_seen_heights_at_the_middle.py --still NAME=S.png [--still ...] [--cell 580,440,1020,680]\n        [--seed 800,555] --copy /tmp/ap/F3.png [--copy-cell 1580,400,2020,640] [--copy-seed 1796,525] [--says \"...\"] --out OUT.json\n\nTHE RULE is the reader vq7's of sheet m269 as lip_edge_hang.py and lip_point_off_middle.py write it: Lum = 0.299 R + 0.587 G +\n0.114 B; tooth px G/R >= 0.74 and Lum >= 80 and R < 245; dark px Lum < 60; the opening = the 4-joined region of tooth-or-dark px\nthat holds --seed (the still's px); W = its width; the middle = the columns within 0.05 W of the midpoint between its two corner\ncolumns. In a column of the middle, of the opening's px alone: UPPER TEETH = the run of tooth px down from the column's highest\ntooth px; LOWER TEETH = the run of tooth px up from the column's lowest tooth px (0 when that run is the upper run itself); DARK\n= the column's dark px. Each is given as the median over the middle's columns, in px and over W; the column's whole height too.\nThe copy is a COPY of F3 outside the tree (never a file inside references/approved/). numpy, PIL, scipy.",
+ "copy": {
+  "still": "F3.png",
+  "sha256": "0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff",
+  "cell": [
+   1580,
+   400,
+   2020,
+   640
+  ],
+  "seed": [
+   1796,
+   525
+  ],
+  "reading": {
+   "W": 168,
+   "cornerColumns": [
+    133,
+    300
+   ],
+   "columnsOfTheMiddle": 16,
+   "upperTeeth": {
+    "px": 16.5,
+    "overW": 0.098
+   },
+   "dark": {
+    "px": 18.0,
+    "overW": 0.107
+   },
+   "lowerTeeth": {
+    "px": 9.0,
+    "overW": 0.054
+   },
+   "columnsWholeHeight": {
+    "px": 59.5,
+    "overW": 0.354
+   }
+  }
+ },
+ "cell": [
+  580,
+  440,
+  1020,
+  680
+ ],
+ "seed": [
+  800,
+  555
+ ],
+ "stills": {
+  "h1bFilmMidway": {
+   "still": "h1bF.film.mid.png",
+   "sha256": "56c4185cce016e694d35bdd74f98f00f9835034af46d2701b2a1f2f828dffe69",
+   "head": {
+    "file": "/dev/shm/f/h1b.n.film.glb",
+    "sha256": "4f72633e4b74c8baf226711763a61c4ced8cf5acfab0cf2a62d04037770d91e4",
+    "timesAsked": 1
+   },
+   "face": "laughMidwayHoldAndPeak",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "drawer": "gl",
+   "reading": {
+    "W": 153,
+    "cornerColumns": [
+     145,
+     297
+    ],
+    "columnsOfTheMiddle": 15,
+    "upperTeeth": {
+     "px": 17.0,
+     "overW": 0.111
+    },
+    "dark": {
+     "px": 19.0,
+     "overW": 0.124
+    },
+    "lowerTeeth": {
+     "px": 9.0,
+     "overW": 0.059
+    },
+    "columnsWholeHeight": {
+     "px": 57.0,
+     "overW": 0.373
+    }
+   }
+  },
+  "h1bRoughMidway": {
+   "still": "h1bF.rough.mid.png",
+   "sha256": "c13c6a15d0dd17d753308118f8bfec54a64036c404e2577ee11550aea921ef5c",
+   "head": {
+    "file": "/dev/shm/f/h1b.n.rough.glb",
+    "sha256": "c1edb24bf0eb89c3a589741c5338d993963fe36e529ca6744ba4fe44f7aafeec",
+    "timesAsked": 1
+   },
+   "face": "laughMidwayHoldAndPeak",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "drawer": "gl",
+   "reading": {
+    "W": 149,
+    "cornerColumns": [
+     149,
+     297
+    ],
+    "columnsOfTheMiddle": 15,
+    "upperTeeth": {
+     "px": 17.0,
+     "overW": 0.114
+    },
+    "dark": {
+     "px": 18.0,
+     "overW": 0.121
+    },
+    "lowerTeeth": {
+     "px": 0.0,
+     "overW": 0.0
+    },
+    "columnsWholeHeight": {
+     "px": 37.0,
+     "overW": 0.248
+    }
+   }
+  },
+  "standingFilmMidway": {
+   "still": "w7F.film.mid.png",
+   "sha256": "9e29c7bf6571817d4f1c704d3d9aa4e63c91b066bf217aaa75e113cd933c8d9e",
+   "head": {
+    "file": "/dev/shm/f/w7.n.film.glb",
+    "sha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+    "timesAsked": 1
+   },
+   "face": "laughMidwayHoldAndPeak",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "drawer": "gl",
+   "reading": {
+    "W": 153,
+    "cornerColumns": [
+     145,
+     297
+    ],
+    "columnsOfTheMiddle": 15,
+    "upperTeeth": {
+     "px": 17.0,
+     "overW": 0.111
+    },
+    "dark": {
+     "px": 19.0,
+     "overW": 0.124
+    },
+    "lowerTeeth": {
+     "px": 11.0,
+     "overW": 0.072
+    },
+    "columnsWholeHeight": {
+     "px": 58.0,
+     "overW": 0.379
+    }
+   }
+  },
+  "standingRoughMidway": {
+   "still": "w7F.rough.mid.png",
+   "sha256": "869defe790ac3b39c7816d4248b04f9c2cbb44756a6336dc14016c8ddbb9d391",
+   "head": {
+    "file": "/dev/shm/f/w7.n.rough.glb",
+    "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+    "timesAsked": 1
+   },
+   "face": "laughMidwayHoldAndPeak",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "drawer": "gl",
+   "reading": {
+    "W": 149,
+    "cornerColumns": [
+     149,
+     297
+    ],
+    "columnsOfTheMiddle": 15,
+    "upperTeeth": {
+     "px": 17.0,
+     "overW": 0.114
+    },
+    "dark": {
+     "px": 18.0,
+     "overW": 0.121
+    },
+    "lowerTeeth": {
+     "px": 0.0,
+     "overW": 0.0
+    },
+    "columnsWholeHeight": {
+     "px": 37.0,
+     "overW": 0.248
+    }
+   }
+  },
+  "h1bFilmHold": {
+   "still": "h1bF.film.hold.png",
+   "sha256": "0f0481371c93db9338fb25045f11373da454e342816f8948418c72fa5d82b067",
+   "head": {
+    "file": "/dev/shm/f/h1b.n.film.glb",
+    "sha256": "4f72633e4b74c8baf226711763a61c4ced8cf5acfab0cf2a62d04037770d91e4",
+    "timesAsked": 1
+   },
+   "face": "laughHold_k60",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "drawer": "gl",
+   "reading": {
+    "W": 147,
+    "cornerColumns": [
+     147,
+     293
+    ],
+    "columnsOfTheMiddle": 15,
+    "upperTeeth": {
+     "px": 16.0,
+     "overW": 0.109
+    },
+    "dark": {
+     "px": 21.0,
+     "overW": 0.143
+    },
+    "lowerTeeth": {
+     "px": 9.0,
+     "overW": 0.061
+    },
+    "columnsWholeHeight": {
+     "px": 51.0,
+     "overW": 0.347
+    }
+   }
+  },
+  "h1bRoughHold": {
+   "still": "h1bF.rough.hold.png",
+   "sha256": "bac545dcd9cb1486ed0b01d25d21df756a3b1c605e3fc9c0c908c5e65c692212",
+   "head": {
+    "file": "/dev/shm/f/h1b.n.rough.glb",
+    "sha256": "c1edb24bf0eb89c3a589741c5338d993963fe36e529ca6744ba4fe44f7aafeec",
+    "timesAsked": 1
+   },
+   "face": "laughHold_k60",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "drawer": "gl",
+   "reading": {
+    "W": 143,
+    "cornerColumns": [
+     151,
+     293
+    ],
+    "columnsOfTheMiddle": 15,
+    "upperTeeth": {
+     "px": 15.0,
+     "overW": 0.105
+    },
+    "dark": {
+     "px": 20.0,
+     "overW": 0.14
+    },
+    "lowerTeeth": {
+     "px": 0.0,
+     "overW": 0.0
+    },
+    "columnsWholeHeight": {
+     "px": 37.0,
+     "overW": 0.259
+    }
+   }
+  },
+  "standingFilmHold": {
+   "still": "w7F.film.hold.png",
+   "sha256": "f1f20bc1ec740fb2ad2a8e8d292df8b9365398f0f6c775e17c45148da77d7fb7",
+   "head": {
+    "file": "/dev/shm/f/w7.n.film.glb",
+    "sha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+    "timesAsked": 1
+   },
+   "face": "laughHold",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "drawer": "gl",
+   "reading": {
+    "why": "the seed is no tooth or dark px (Lum 173.5)"
+   }
+  },
+  "standingRoughHold": {
+   "still": "w7F.rough.hold.png",
+   "sha256": "0af45372c9ba31b379265529fa0d4f16b7d86154683f07928c54780140d160c7",
+   "head": {
+    "file": "/dev/shm/f/w7.n.rough.glb",
+    "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+    "timesAsked": 1
+   },
+   "face": "laughHold",
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "drawer": "gl",
+   "reading": {
+    "why": "the seed is no tooth or dark px (Lum 182.6)"
+   }
+  }
+ },
+ "checkout": {
+  "commit": "930bf3d8087656010cc51fbdf5b1682ecfe785a5",
+  "filesThatDifferFromTheCommit": 0
+ }
+}

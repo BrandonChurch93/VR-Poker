@@ -1,0 +1,94 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/stills_px_differing_where_and_joined.py",
+ "toolSha256": "b1f86f1408dea1305c72e405204717166850da988cfeb0b1096b608e32380ac2",
+ "how": "THE BAR (B4742, the lead's, written here before the px are read): they pass if none differs by more than --greatest-bar (24)\nand no --joined-bar (4) of them are joined.\nA px's difference: the greatest of the differences of its red, green and blue (0 to 255). The box is x0,y0 to x1,y1, both\nedges inside. PER PAIR: both stills' sha256; every differing px outside the box as [x, y, difference] (at most 400 listed);\nthe greatest difference; the groups of joined px, read twice: joined by a side alone, and joined by a side or a corner; the\nsize of the largest group either way and each group's box. A bar on joined px is read on the wider kind (side or corner).\nnumpy and PIL.",
+ "says": "trial h1b (the second kind of h1, B4934, not landed), bar 3: the rest stills against the standing pair's, gl, 26.3: px that differ at all",
+ "pairs": [
+  {
+   "pair": "restFilm",
+   "a": {
+    "file": "w7F.film.rest.png",
+    "sha256": "26279c1c8a8040ad42a6491be06a5a304e37068491a242f0327b4a2a4b84584a"
+   },
+   "b": {
+    "file": "h1bF.film.rest.png",
+    "sha256": "26279c1c8a8040ad42a6491be06a5a304e37068491a242f0327b4a2a4b84584a"
+   },
+   "px": [
+    1600,
+    900
+   ],
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "overThe": 0,
+   "pxDifferingOutsideTheBox": 0,
+   "thePx": [],
+   "greatestDifference": 0,
+   "joinedByASide": {
+    "groups": 0,
+    "largest": 0,
+    "groupsOfTwoOrMore": []
+   },
+   "joinedByASideOrACorner": {
+    "groups": 0,
+    "largest": 0,
+    "groupsOfTwoOrMore": []
+   },
+   "bar": {
+    "noneOver": 24,
+    "noGroupOf": 4,
+    "greatestIsOverTheBar": false,
+    "aGroupOfTheBarOrMore": false
+   }
+  },
+  {
+   "pair": "restRough",
+   "a": {
+    "file": "w7F.rough.rest.png",
+    "sha256": "b623e9bb5a1d24078f9137a09366f59375a8c33c4561b5d42e8ccc8dca1cf79a"
+   },
+   "b": {
+    "file": "h1bF.rough.rest.png",
+    "sha256": "b623e9bb5a1d24078f9137a09366f59375a8c33c4561b5d42e8ccc8dca1cf79a"
+   },
+   "px": [
+    1600,
+    900
+   ],
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "overThe": 0,
+   "pxDifferingOutsideTheBox": 0,
+   "thePx": [],
+   "greatestDifference": 0,
+   "joinedByASide": {
+    "groups": 0,
+    "largest": 0,
+    "groupsOfTwoOrMore": []
+   },
+   "joinedByASideOrACorner": {
+    "groups": 0,
+    "largest": 0,
+    "groupsOfTwoOrMore": []
+   },
+   "bar": {
+    "noneOver": 24,
+    "noGroupOf": 4,
+    "greatestIsOverTheBar": false,
+    "aGroupOfTheBarOrMore": false
+   }
+  }
+ ],
+ "checkout": {
+  "commit": "930bf3d8087656010cc51fbdf5b1682ecfe785a5",
+  "filesThatDifferFromTheCommit": 0
+ }
+}

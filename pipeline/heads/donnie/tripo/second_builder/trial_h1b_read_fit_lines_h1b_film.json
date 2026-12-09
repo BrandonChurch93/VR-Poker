@@ -1,0 +1,207 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/fit_reports_lines_that_differ.py",
+ "toolSha256": "375044a8db9d9f8ed7fc83e33b7b0b1e5437323add19a45508afc9956a96bde2",
+ "how": "Each report is laid out as lines (the path of keys to a leaf, and the leaf); lists of numbers are leaves. The lines 'in',\n'inSha256' and 'after.bytes' are named apart, as they differ by the file alone. PRINTED: both reports' sha256, the lines in all,\nthe lines that differ with both leaves, the lines in one report alone, and BY NAME from the trial's report: restLipsClosed's\nlargestMoveMm, movedOverOneMillimetre and columnsWithASlitLeft, lipLoop's points and closed, throughTheFlesh's rest and smile\npoints, after's triangles, points and bytes.",
+ "says": "trial h1b (the second kind of h1, B4934, not landed): the join's fit on h1b film against the standing film",
+ "standing": {
+  "file": "w7.fit.film.json",
+  "sha256": "96d4a0a72158495c8b676879649ac8bd9c41b7a4787b8711a05cb990c2a9ee76"
+ },
+ "trial": {
+  "file": "h1b.fit.film.json",
+  "sha256": "2a1e445b273738027f4bcfe0c81a8c296226b3eed18c9a08677ff732cf9e30ce"
+ },
+ "linesInAll": 598,
+ "linesThatDiffer": 26,
+ "differing": {
+  "jawSharesSeen.mouthSmileLeft": {
+   "standing": [
+    -0.0446,
+    0.88
+   ],
+   "trial": [
+    -0.0476,
+    0.874
+   ]
+  },
+  "jawSharesSeen.mouthSmileRight": {
+   "standing": [
+    -0.042,
+    0.871
+   ],
+   "trial": [
+    -0.0446,
+    0.864
+   ]
+  },
+  "jawSharesSeen.mouthLowerDownLeft": {
+   "standing": [
+    0.0571,
+    0.727
+   ],
+   "trial": [
+    0.0601,
+    0.736
+   ]
+  },
+  "jawSharesSeen.mouthLowerDownRight": {
+   "standing": [
+    0.0549,
+    0.73
+   ],
+   "trial": [
+    0.0575,
+    0.737
+   ]
+  },
+  "cornerLining.hisRight.points": {
+   "standing": [
+    10422,
+    10429,
+    10428,
+    10706,
+    10427,
+    10432,
+    10423,
+    10430
+   ],
+   "trial": [
+    10422,
+    10428,
+    10429,
+    10706,
+    10427,
+    10423,
+    10432,
+    10430
+   ]
+  },
+  "roomMade.mouthLowerDownLeft.points": {
+   "standing": 22,
+   "trial": 41
+  },
+  "roomMade.mouthLowerDownLeft.farthestMm": {
+   "standing": 3.6,
+   "trial": 5.35
+  },
+  "roomMade.mouthLowerDownLeft.gumFarthestMm": {
+   "standing": 3.6,
+   "trial": 5.35
+  },
+  "roomMade.mouthLowerDownLeft.gumPoints": {
+   "standing": 22,
+   "trial": 41
+  },
+  "roomMade.mouthLowerDownRight.points": {
+   "standing": 20,
+   "trial": 39
+  },
+  "roomMade.mouthLowerDownRight.farthestMm": {
+   "standing": 3.35,
+   "trial": 5.1
+  },
+  "roomMade.mouthLowerDownRight.gumFarthestMm": {
+   "standing": 3.35,
+   "trial": 5.1
+  },
+  "roomMade.mouthLowerDownRight.gumPoints": {
+   "standing": 20,
+   "trial": 39
+  },
+  "roomMade.mouthSmile both.points": {
+   "standing": 1,
+   "trial": 5
+  },
+  "roomMade.mouthSmile both.farthestMm": {
+   "standing": 1.1,
+   "trial": 1.6
+  },
+  "roomMade.mouthSmile both.gumFarthestMm": {
+   "standing": 1.1,
+   "trial": 1.6
+  },
+  "roomMade.mouthSmile both.gumPoints": {
+   "standing": 1,
+   "trial": 5
+  },
+  "roomMade.mouthLowerDown both.points": {
+   "standing": 56,
+   "trial": 170
+  },
+  "roomMade.mouthLowerDown both.farthestMm": {
+   "standing": 5.1,
+   "trial": 6.85
+  },
+  "roomMade.mouthLowerDown both.farthestToothMm": {
+   "standing": 0.0,
+   "trial": 3.35
+  },
+  "roomMade.mouthLowerDown both.gumFarthestMm": {
+   "standing": 5.1,
+   "trial": 6.85
+  },
+  "roomMade.mouthLowerDown both.gumPoints": {
+   "standing": 56,
+   "trial": 96
+  },
+  "lowerRowBowsWithTheLipMm.mouthLowerDownLeft.lowerTeethStepMm.most": {
+   "standing": -5.49,
+   "trial": -7.32
+  },
+  "lowerRowBowsWithTheLipMm.mouthLowerDownLeft.lowerTeethStepMm.least": {
+   "standing": -4.67,
+   "trial": -6.22
+  },
+  "lowerRowBowsWithTheLipMm.mouthLowerDownRight.lowerTeethStepMm.most": {
+   "standing": -5.59,
+   "trial": -7.43
+  },
+  "lowerRowBowsWithTheLipMm.mouthLowerDownRight.lowerTeethStepMm.least": {
+   "standing": -4.75,
+   "trial": -6.32
+  }
+ },
+ "inTheStandingAlone": [],
+ "inTheTrialAlone": [
+  "roomMade.mouthLowerDown both.teeth.lower x +15.4 z +8.9",
+  "roomMade.mouthLowerDown both.teeth.lower x +23.4 z -1.5",
+  "roomMade.mouthLowerDown both.teeth.lower x +3.1 z +14.5",
+  "roomMade.mouthLowerDown both.teeth.lower x +9.3 z +12.5",
+  "roomMade.mouthLowerDown both.teeth.lower x -15.4 z +9.2",
+  "roomMade.mouthLowerDown both.teeth.lower x -3.3 z +14.8",
+  "roomMade.mouthLowerDown both.teeth.lower x -9.4 z +12.8"
+ ],
+ "namedApart": {
+  "in": {
+   "standing": "w7.film.glb",
+   "trial": "h1b.film.glb"
+  },
+  "inSha256": {
+   "standing": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+   "trial": "23ceac885b90608ca8b770d56e23fc757099edcf7e960c3f17ee710408ea8824"
+  },
+  "after.bytes": {
+   "standing": 7761312,
+   "trial": 7761388
+  }
+ },
+ "byName": {
+  "restLipsClosed.largestMoveMm": 1.0,
+  "restLipsClosed.movedOverOneMillimetre": 0,
+  "restLipsClosed.columnsWithASlitLeft": null,
+  "restLipsClosed.skinPointsMoved": 200,
+  "lipLoop.points": 81,
+  "lipLoop.closed": true,
+  "lipLoop.openEdgesOfTheSkin": 7,
+  "throughTheFlesh.rest.points": 0,
+  "throughTheFlesh.smile.points": 0,
+  "throughTheFlesh.laugh.points": 0,
+  "after.triangles": 25237,
+  "after.points": 14107,
+  "after.bytes": 7761388
+ },
+ "checkout": {
+  "commit": "930bf3d8087656010cc51fbdf5b1682ecfe785a5",
+  "filesThatDifferFromTheCommit": 0
+ }
+}
