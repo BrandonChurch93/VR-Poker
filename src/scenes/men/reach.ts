@@ -74,6 +74,13 @@ export const REACH = {
   wristOverM: 0.015,
   /** The hand's last step with a stack, toward the pot, to the clip's push pose: over the table's first step of a thing that goes on alone (0.05), under its most in a tick (0.06). Metres. */
   shoveM: 0.051,
+  /**
+   * TRIAL (the lead's B5145 (2), B5155 (2)): the follow. After the LAST let go of a push the hand goes on after
+   * what it let go and comes to rest over more than one drawn step: on the let go's step the grip stands the
+   * first of these short of the clip's push pose, flat, on the line from the pot; on the step after, the second;
+   * on the one after that at the clip's own. 0.75 and 0.25 of `shoveM`. Metres.
+   */
+  followM: [0.03825, 0.01275],
   /** A stack further than this from both of his piles' spots, flat, lies on neither, metres. */
   pileM: 0.045,
   /** A hand's way in a tick, at most: the bar the lead set (B843 (2), B890 (3)), the table's own for a thing (STEPS.stepMostM). Metres. */
@@ -532,14 +539,31 @@ export const makeReach = (
    * the arm's length: there is no room for a shove past them.) `tops` and `wheres` by grab; a grab that takes
    * nothing (NaN) is the clip's own.
    */
-  const wantAt = (track: Track, step: number, tops: readonly number[], wheres: readonly Where[], grip_: THREE.Vector3, turn: THREE.Quaternion, on?: ShoveOn): void => {
+  const wantAt = (track: Track, step: number, tops: readonly number[], wheres: readonly Where[], grip_: THREE.Vector3, turn: THREE.Quaternion, on?: ShoveOn, last?: number): void => {
     const s = Math.min(track.steps - 1, Math.max(0, step));
     const sh = sharesAt(track, s);
     const q = sh.pair;
     const takes = Number.isFinite(tops[q]);
     const [touch, letGo] = track.pairs[q]!;
+    // The follow (TRIAL): after the let go of `last`, the last grab of the move that takes a stack, alone; a push
+    // from both piles keeps its first let go's place. (`last` not said: no follow.)
+    const lastLetGo = last !== undefined && Number.isFinite(tops[last]) ? track.pairs[last]![1] : Infinity;
+    const follows = takes && q === last;
     if (!takes || s <= touch || s >= letGo) {
+      const short = s >= lastLetGo && sh.abs > 0 ? (REACH.followM[s - lastLetGo] ?? 0) / sh.abs : 0;
+      // The let go's grip, at the clip's push pose: the line from the pot goes through it.
+      if (short > 0) reachAt(track, lastLetGo, last!, 0, tops[last!]!, wheres[last!] ?? null, gB, tAB);
       reachAt(track, s, q, takes ? sh.to : 0, takes ? tops[q]! : 0, wheres[q] ?? null, grip_, turn);
+      if (short > 0) {
+        // Short of the clip's own, flat, on that line. The body lays `abs` of this want on the clip's own from
+        // the let go on: the short is said so that it is drawn whole.
+        const far = Math.hypot(pot[0] - gB.x, pot[1] - gB.z) || 1;
+        const ux = (pot[0] - gB.x) / far;
+        const uz = (pot[1] - gB.z) / far;
+        grip_.x -= ux * short;
+        grip_.z -= uz * short;
+        floorAt(track, s, grip_);
+      }
       return;
     }
     const where = wheres[q] ?? null;
@@ -553,9 +577,11 @@ export const makeReach = (
     const far = Math.hypot(pot[0] - gB.x, pot[1] - gB.z) || 1;
     const ux = (pot[0] - gB.x) / far;
     const uz = (pot[1] - gB.z) / far;
-    // The grip on the step before the let go: its hold's foot `shoveM` short of the foot's place at the let go.
-    gB.x += fB.x - fS.x - ux * REACH.shoveM;
-    gB.z += fB.z - fS.z - uz * REACH.shoveM;
+    // The grip on the step before the let go: its hold's foot `shoveM` short of the foot's place at the let go
+    // (with the follow, the let go's place is itself short of the clip's push pose).
+    const lead = REACH.shoveM + (follows ? REACH.followM[0] : 0);
+    gB.x += fB.x - fS.x - ux * lead;
+    gB.z += fB.z - fS.z - uz * lead;
     gA.lerp(gB, letGo - 1 > touch ? (s - touch) / (letGo - 1 - touch) : 1);
     // The turn of this step, and the felt under it.
     reachAt(track, s, q, sh.to, tops[q]!, where, grip_, turn);
@@ -611,11 +637,13 @@ export const makeReach = (
     return late <= 0 ? step : step <= first + late ? Math.round((step * first) / (first + late)) : step - late;
   };
   /** His stacks on the move of the action he is doing: the top one of each grab, and the place of the highest of the move as the stamps have it. Null: none. */
-  const onMove = (world: ThingsOf, s: Readonly<ManState>, track: Track): { tops: number[]; wheres: Where[]; top: Vec3 | null } | null => {
+  const onMove = (world: ThingsOf, s: Readonly<ManState>, track: Track): { tops: number[]; wheres: Where[]; top: Vec3 | null; last: number } | null => {
     const tops: number[] = track.pairs.map(() => NaN);
     const wheres: Where[] = track.pairs.map(() => null);
     let top: Vec3 | null = null;
     let any = false;
+    // The last grab of the move that takes a stack, as the stamps count the move's stacks (the giver says the same of `move.of`).
+    let last = 0;
     const firstTick = world.tick === s.actionSince;
     for (const t of world.things?.list ?? []) {
       const d = t?.data;
@@ -629,11 +657,12 @@ export const makeReach = (
       any = true;
       if (!top && TOP.every((key) => typeof d[key] === "number" && Number.isFinite(d[key]))) top = [Number(d[TOP[0]]), Number(d[TOP[1]]), Number(d[TOP[2]])];
       const pair = pairOf(Number(d.mvNth), Number(d.mvOf), track.pairs.length);
+      last = pairOf(Number(d.mvOf) - 1, Number(d.mvOf), track.pairs.length);
       if (Number(d.mvFy) <= tops[pair]!) continue;
       tops[pair] = Number(d.mvFy);
       wheres[pair] = elsewhere(Number(d.mvFx), Number(d.mvFz));
     }
-    return any ? { tops, wheres, top } : null;
+    return any ? { tops, wheres, top, last } : null;
   };
   /**
    * THE SLICE OF THE START WHOSE CLIP IS DRAWN (the lead's B2813 (2), Dec 7, 2026). A push that cut a sip is drawn
@@ -933,7 +962,7 @@ export const makeReach = (
       if (Math.hypot(wrist.x, wrist.z) < TABLE.feltRadius + REACH.railM) wrist.y = Math.max(wrist.y, TABLE.feltY + REACH.wristOverM);
       return { share: along, shortM: solveArm(upper, fore, hand, wrist, t0), late, from: [cameWrist.x, cameWrist.y, cameWrist.z] };
     }
-    wantAt(track, step, tops, wheres, g0, t0);
+    wantAt(track, step, tops, wheres, g0, t0, undefined, on.last);
     man.root.updateMatrixWorld(true);
     hand.getWorldPosition(wNow);
     hand.getWorldQuaternion(qNow);
@@ -966,7 +995,7 @@ export const makeReach = (
     const wheres = track.pairs.map((_, q) => (q === pair ? where : null));
     /** The pad over the stack's pile on a whole step, the reach whole. */
     const padAt = (step: number, out: THREE.Vector3): THREE.Vector3 => {
-      wantAt(track, step, tops, wheres, g1, t1, where ? 1 : pile);
+      wantAt(track, step, tops, wheres, g1, t1, where ? 1 : pile, pairOf(move.of - 1, move.of, track.pairs.length));
       m.copy(track.hand[Math.min(track.steps - 1, Math.max(0, step))]!).decompose(_c, qClip, _scale);
       // The pad hangs on the grip as in the hand's own frame on this step, turned with the hand.
       const s = Math.min(track.steps - 1, Math.max(0, step));
