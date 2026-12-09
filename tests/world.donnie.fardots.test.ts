@@ -379,3 +379,19 @@ describe("Donnie's far frame as the game draws it (the same stills): no triangle
     }
   }
 });
+
+// B4378 (1), lead, Dec 8, 7:04 PM MT: "Tick 125: yes. One row there at the same bar 0, seen red at 31 px on both films, carried as an
+// expected failure by name with its count printed; its mend after film A1 to A5." At this commit the row is a plain row, to be seen red
+// on both films (the joined line's db9ba1f1 and the candidate's 5a0f4a69) before it is marked.
+describe("Donnie's far frame as the game draws it (the same stills): on film clause (b), the pieces within 1 px of the lips' line, takes no px at tick 125 either (B4378 (1))", () => {
+  const LINE_TOOK_BAR = 0;
+  for (const tick of TICKS.filter((t) => TOOK.film[t] !== 0)) {
+    it(`film, tick ${tick}, the samples as the tier ships them: clause (b) takes ${LINE_TOOK_BAR} px (the pieces of the mouth's piece that are not the largest, hold no teeth colour and lie whole within ${LINE_PX} px of the lips' line; ${TOOK.film[tick]} px on ${TOOK_ON.film})`, async () => {
+      const r = await of("film"); const t = r.way.on.find((q) => q.tick === tick)!;
+      const took = t.d.byLine.reduce((x, y) => x + y, 0);
+      console.log(`[fardots] film, ${r.head}; tick ${t.tick}, line ${t.lineId}: clause (b) takes ${took} px in pieces of ${t.d.byLine.join(", ") || "none"}; the piece shows at ${t.d.shows} px, the opening ${t.d.opening} px`);
+      expect(t.lineId, "the tick stands inside his line").toBe(LINE);
+      expect(took, `clause (b) took pieces of ${t.d.byLine.join(", ")} px`).toBeLessThanOrEqual(LINE_TOOK_BAR);
+    }, 900_000);
+  }
+});
