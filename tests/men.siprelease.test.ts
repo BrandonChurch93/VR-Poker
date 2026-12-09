@@ -99,6 +99,48 @@
 // two together. After the two more drawings the step's own drawing is made again, so that the walk goes on from
 // what the rows above read. The whole step is printed, and one over 0.20 rad is named with its tick and does not
 // fail this row.
+// MEASURED, this file alone: on 1bc25764 (the row over 0089def2, before the mend) 1 failed | 8 passed (9), 196 s:
+// the share's part over 0.20 rad on 6 of 47 such steps (seed 2), 10 of 123 (seed 1987) and 6 of 107 (seed 3),
+// largest 0.2281, 0.2281 and 0.2269 rad (sip.2 step 4 twice, sip.1 step 4); the whole step over it on 6, 13 and 9,
+// largest 0.2534 rad; 9, 24 and 21 of the steps end at a full share. On 93d17924 (the head and neck's own rise,
+// `headRise`, five equal fifths; src/scenes/men/sip.ts) 9 passed (9), 198 s: the share's part over on 0, largest
+// 0.1725, 0.1725 and 0.1717 rad; the whole step over 0.20 rad on 0, 0 and 2 (seed 3 ticks 43,328 and 43,332,
+// sip.2 steps 1 and 2: 0.2257 and 0.2304 rad, the share's part 0.1000 and 0.0648; the look had turned to Sal 20
+// ticks before the sip). The page's night (a scratch probe, film, seed 2): the five steps of that rise are
+// 0.1801, 0.1803, 0.1818, 0.1716 and 0.1665 rad whole (they were 0.1118, 0.1316, 0.2352, 0.2223 and 0.1792).
+// A count of three nights and one, not a proof.
+// WHAT THE MEND MOVED IN THE ROWS ABOVE, said as it is. The walk home after a cut at the clip's step 1 gives back
+// 0.2 of the head's turn where it gave 0.1: seed 2 tick 31,040, the whole step 0.2154 -> 0.2391 rad (the 0.24 row
+// has 0.0009 rad of room there), its share's part 0.0421 -> 0.0846 rad. No other number of the rows above moved.
+// THE SUM ON THE STEPS OF A RISE (the lead's B4380 (1), B4402 (2), Dec 8, 2026: "the row first (Donnie's rise
+// steps taken into the sum's row, bar 0.0001 rad)"; "the mend in the test alone, a second Donnie joined as the
+// page joins him, the sum's row reading his head root from that one on its release and rise steps; headsum.ts and
+// man.ts untouched"). world.men.Donnie.headDrawn is the page's sum, the face smooth (src/scenes/men/headsum.ts:
+// "smooth, as the game's page draws it"), and the page joins Donnie smooth (src/scenes/donnie/built/index.ts,
+// `let stepped = false`, handed to his load); `joinDonnie` alone, as this file joins the men for its other rows,
+// joins him in steps. The sum's row now holds every drawn step of Donnie's on which a sip's share goes on too, and
+// reads Donnie's head root, on its release and rise steps, from a second Donnie joined `stepped: false` and drawn
+// on that tick; the angle from the join in steps is printed beside it with no bar. Vince's steps are read from
+// the join in steps as before. Donnie's rise steps left the two no-bar lines for the row (his "partly on" line
+// holds 0 steps on the three nights now).
+// MEASURED, this file alone: on 25a9165e (the row, read from the join in steps, before the mend) 1 failed | 8
+// passed (9), 197 s: the sum over 0.0001 rad on 0 of 47 rise steps (seed 2), 0 of 123 (seed 1987) and 8 of 107
+// (seed 3), farthest 0.004076 rad (seed 3 tick 61,712, sip.3 step 2), all 8 in three sips of seed 3 begun 20 to 44
+// ticks after the look changed (before the head's own rise it was 1 step, 0.000189 rad). On a146ef0a (the row
+// read from the page's join) 9 passed (9), 221 s: over on 0 of the 277 rise steps, farthest 0.000022 rad on each
+// night; on the release steps over on 0, farthest 0.000030, 0.000031 and 0.000030 rad (the same as from the join
+// in steps); from the join in steps the rise's farthest stays 0.004076 rad (no bar). Read at seed 3 tick 61,708
+// (a scratch probe): the stepped and the smooth face split one look differently between head and shoulders there
+// (the shoulders' yaw 0.045881 against 0.025648, the head's -0.105242 against -0.087397), and with the head's own
+// share beside the shoulders' that split no longer falls out of the head root's turn. Why the two faces split it
+// differently for 20 to 44 ticks after a look change: UNKNOWN here, asked of the faces' owner (B4402 (4)).
+// A count of three nights, not a proof.
+// NOT MET, by name, printed by the rows and not failed (B4380 (2), (3)): the whole step in the rise at seed 3
+// ticks 43,328 and 43,332 (0.2257 and 0.2304 rad; the share's part 0.1000 and 0.0648, the look's own turn 0.1125
+// and 0.1529). THIN: seed 2 tick 31,040 at 0.2391 rad against the 0.24, 0.0009 rad of room.
+// The other list read once (0.1 then four of 0.225, a scratch tree): the share's part over on 0 of 277 (largest
+// 0.1899), the whole step over 0.20 rad on 5 (largest 0.2555), tick 31,040 at 0.2154; by the lead's rule (no more
+// than 2 whole steps over) the five fifths stay (B4402 (1)).
 import { readFileSync } from "node:fs";
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
