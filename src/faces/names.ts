@@ -33,6 +33,12 @@ export const OWN_POSE: Readonly<
     }
   >
 > = {
+  // B5361 (3) trial: Sal's cigar lifted +3.0 deg about Z around local mouth end
+  // p_in = [-0.012004, -0.001939, 0.006899] (0.00 mm shift at the mouth corner).
+  Sal: {
+    offsetM: [-0.000118, 0.000626, 0],
+    turnZRad: (3.0 * Math.PI) / 180,
+  },
   Vince: {
     offsetM: [-0.007636, -0.000299, -0.004902],
     turnZRad: (9.5 * Math.PI) / 180,
