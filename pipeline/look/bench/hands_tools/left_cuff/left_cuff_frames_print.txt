@@ -1,0 +1,43 @@
+THE LEFT CUFF: frames read 340 of 340; with no face of the band on the screen 0
+  widest: frame 0, 115.0 px (ninth tenth 128.6), 32428 px of faces (242 of 560), 516 mm from the eye
+  narrowest: frame 840, 32.9 px; the median over the frames 46.5 px
+  frames at 69 px or more: 161 of 340
+    frames 0 to 795: widest 115.0 px
+    frames 825 to 825: widest 70.3 px
+  the five widest: frame 0 115.0 px, 32428 px of faces, 516 mm; frame 5 115.0 px, 32428 px of faces, 516 mm; frame 10 115.0 px, 32428 px of faces, 516 mm; frame 15 115.0 px, 32428 px of faces, 516 mm; frame 20 115.0 px, 32428 px of faces, 516 mm
+  every 100th frame: 0 115.0; 100 115.0; 200 115.0; 300 115.0; 400 115.0; 500 115.0; 600 115.0; 700 115.0; 800 55.0; 900 46.5; 1000 46.5; 1100 46.5; 1200 46.5; 1300 46.5; 1400 46.5; 1500 46.5; 1600 46.5
+THE RIGHT CUFF: frames read 340 of 340; with no face of the band on the screen 0
+  widest: frame 815, 136.8 px (ninth tenth 150.2), 55380 px of faces (262 of 560), 518 mm from the eye
+  narrowest: frame 845, 102.8 px; the median over the frames 107.2 px
+  frames at 69 px or more: 340 of 340
+    frames 0 to 1695: widest 136.8 px
+  the five widest: frame 815 136.8 px, 55380 px of faces, 518 mm; frame 810 136.7 px, 55341 px of faces, 518 mm; frame 805 136.5 px, 55116 px of faces, 518 mm; frame 800 135.2 px, 53855 px of faces, 518 mm; frame 795 131.0 px, 50032 px of faces, 518 mm
+  every 100th frame: 0 108.4; 100 108.4; 200 108.4; 300 108.4; 400 108.4; 500 108.4; 600 108.4; 700 108.4; 800 135.2; 900 107.2; 1000 107.2; 1100 107.2; 1200 107.2; 1300 107.2; 1400 107.2; 1500 107.2; 1600 107.2
+THE LEFT CUFF, frames 780 to 860 (frame width px): 780 115.0; 785 115.0; 790 104.4; 795 87.2; 800 55.0; 805 55.0; 810 55.0; 815 55.2; 820 59.4; 825 70.3; 830 47.1; 835 33.5; 840 32.9; 845 36.2; 850 46.5; 855 46.5; 860 46.5
+THE LEFT CUFF, the last frame at 115.0 px: 785; the first frame under 69 px: 800; frames after it at 69 px or more: [825]
+
+FRAME 400 (rough, 2720 x 1530; cuff_px.mjs with the frame set to 400, read.py as in left_cuff_print_01.txt):
+rough right cuff: 262 faces face the eye of 560, 31044 px of screen, 523 mm from the eye
+   rib distance on the screen px: median 3.39 (tenth 2.05, ninth tenth 4.02); share of the screen under 2 px: 0.10; rib distance on the cloth 1.49 mm
+   a texel on the screen px: 1.27 by 0.93; the cloth's mm per texel: 0.548 by 0.497
+   the face's normal off the line to the eye, degrees: median 42.2 (tenth 27.6, ninth tenth 63.4)
+   the band's width on the screen along the arm px: median 108.3; rib distance as a share of it: 0.031
+rough right sleeve near: 352 faces face the eye of 840, 150753 px of screen, 490 mm from the eye
+   rib distance on the screen px: median 3.90 (tenth 2.13, ninth tenth 5.11); share of the screen under 2 px: 0.08; rib distance on the cloth 1.60 mm
+   a texel on the screen px: 1.79 by 1.29; the cloth's mm per texel: 0.577 by 0.538
+   the face's normal off the line to the eye, degrees: median 33.5 (tenth 10.7, ninth tenth 63.4)
+rough left cuff: 242 faces face the eye of 560, 32386 px of screen, 520 mm from the eye
+   rib distance on the screen px: median 3.09 (tenth 1.73, ninth tenth 3.81); share of the screen under 2 px: 0.12; rib distance on the cloth 1.59 mm
+   a texel on the screen px: 1.39 by 0.87; the cloth's mm per texel: 0.589 by 0.515
+   the face's normal off the line to the eye, degrees: median 41.6 (tenth 30.5, ninth tenth 60.9)
+   the band's width on the screen along the arm px: median 115.0; rib distance as a share of it: 0.027
+rough left sleeve near: 334 faces face the eye of 840, 153500 px of screen, 488 mm from the eye
+   rib distance on the screen px: median 4.48 (tenth 2.92, ninth tenth 5.70); share of the screen under 2 px: 0.04; rib distance on the cloth 1.60 mm
+   a texel on the screen px: 1.76 by 1.22; the cloth's mm per texel: 0.590 by 0.538
+   the face's normal off the line to the eye, degrees: median 36.5 (tenth 14.7, ninth tenth 57.7)
+Seen on the still at frame 400: nothing lies in front of the left cuff's band (the hand at rest on the rail, the band whole, its button on it).
+frame 400: left 115.0 px wide, 32428 px of faces, 516 mm from the eye; right 108.4 px, 518 mm
+frame 825: left 70.3 px wide, 16375 px of faces, 656 mm from the eye; right 103.6 px, 518 mm
+frame 835: left 33.5 px wide, 4965 px of faces, 829 mm from the eye; right 102.8 px, 518 mm
+frame 900: left 46.5 px wide, 8154 px of faces, 699 mm from the eye; right 107.2 px, 518 mm
+frame 1695: left 46.5 px wide, 8154 px of faces, 699 mm from the eye; right 107.2 px, 518 mm
