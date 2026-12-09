@@ -1,0 +1,56 @@
+// A reading tool of table_builder_twenty's, no bar: in a played night, every way of a thing a man's hand moves
+// (a stamp mvSeat on it and a path): how far its drawn turn goes from fromYaw to toYaw as onmove.ts line 174
+// turns it (toYaw + turns x 360 - fromYaw, straight in the numbers), against the shorter way to the same end.
+import { it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { drawnOnMove } from "../src/scenes/table/onmove";
+
+const deg = (r: number) => (r * 180) / Math.PI;
+it("wadturn", { timeout: 900_000 }, () => {
+  for (const seed of [2, 1987]) {
+    const play = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+    const w = play.engine.world;
+    const seen = new Set<string>();
+    const last = new Map<string, { q: number[]; tick: number }>();
+    const steps: { id: string; kind: string; seat: string; mv: string; tick: number; d: number; asked: boolean }[] = [];
+    const rows: { id: string; kind: string; seat: string; mv: string; tick: number; goes: number; short: number; turns: number }[] = [];
+    for (let i = 0; i < 70000; i++) {
+      play.engine.step(1);
+      for (const t of w.things.list) {
+        if (!t || !t.data || !t.data.path || typeof t.data.mvSeat !== "string") continue;
+        const dr = drawnOnMove(w, t, w.tick);
+        if (dr) {
+          const q = dr.q as unknown as number[];
+          const b = last.get(t.id);
+          if (b && b.tick === w.tick - 1) {
+            const dot = Math.min(1, Math.abs(q[0] * b.q[0] + q[1] * b.q[1] + q[2] * b.q[2] + q[3] * b.q[3]));
+            steps.push({ id: t.id, kind: t.kind, seat: String(t.data.mvSeat), mv: String(t.data.mvKind), tick: w.tick, d: deg(2 * Math.acos(dot)), asked: Number(t.data.turns ?? 0) !== 0 });
+          }
+          last.set(t.id, { q: [q[0], q[1], q[2], q[3]], tick: w.tick });
+        }
+        const key = `${t.id}:${String(t.data.mvFirst)}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        const from = Number(t.data.fromYaw ?? 0), to = Number(t.data.toYaw ?? 0), turns = Number(t.data.turns ?? 0);
+        const goes = deg(to + turns * Math.PI * 2 - from);
+        let short = ((deg(to - from) % 360) + 540) % 360 - 180;
+        if (short === -180) short = 180;
+        rows.push({ id: t.id, kind: t.kind, seat: String(t.data.mvSeat), mv: String(t.data.mvKind), tick: w.tick, goes, short, turns });
+      }
+    }
+    const say = (kind: string) => {
+      const of = rows.filter((r) => r.kind === kind);
+      const long = of.filter((r) => r.turns === 0 && Math.abs(r.goes) > 180 + 1e-6);
+      const by = new Map<string, number>();
+      for (const r of long) by.set(`${r.seat} ${r.mv}`, (by.get(`${r.seat} ${r.mv}`) ?? 0) + 1);
+      const most = [...of].sort((a, b) => Math.abs(b.goes) - Math.abs(a.goes)).slice(0, 4);
+      return `${kind}: ${of.length} ways by a man's hand, ${of.filter((r) => r.turns !== 0).length} with whole turns asked; with none asked, ${long.length} go more than a half turn where the shorter way ends the same (${[...by.entries()].map(([k, v]) => `${k} ${v}`).join(", ") || "none"}); the largest: ${most.map((r) => `${r.id} ${r.seat} ${r.mv} tick ${r.tick} ${r.goes.toFixed(1)} for ${r.short.toFixed(1)}`).join("; ")}`;
+    };
+    const tick1 = (kind: string) => {
+      const of = steps.filter((r) => r.kind === kind && !r.asked).sort((a, b) => b.d - a.d);
+      return `${kind}, no whole turn asked: drawn turn in one tick over 20 degrees on ${of.filter((r) => r.d > 20).length} ticks, over 30 on ${of.filter((r) => r.d > 30).length}; the largest: ${of.slice(0, 4).map((r) => `${r.id} ${r.seat} ${r.mv} tick ${r.tick} ${r.d.toFixed(2)}`).join("; ")}`;
+    };
+    console.log(`WADSTEP seed ${seed}:\n  ${tick1("stack")}\n  ${tick1("card")}`);
+    console.log(`WADTURN night.first seed ${seed}, 70,000 ticks, the player played:\n  ${say("stack")}\n  ${say("card")}`);
+  }
+});
