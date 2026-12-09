@@ -1,0 +1,208 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/shape_normal_turns_where.py",
+ "toolSha256": "ec012f9990b1303cdbc2862dcdf53108477767f0d3e050f6e6220c35a7aaae35",
+ "says": "B4600: the two smile shapes' rows whose normal turns far at full weight on the standing rough head, where they lie against the pale line at the picture-right corner, and the bytes of a sparse signed-byte row of the rows over 20 deg alone.",
+ "how": "The turn of a row: as shape_normals_cost.py works it (the normal from the triangles, each flat normal times its area, summed at\nevery point that stands at the same place at rest; at rest and with the shape at weight 1; the angle between the two). A row is\ncounted at a turn when its angle is MORE than that many deg. WHERE: --lines is thin_pale_line_px_by_part.py's print of the\npale line at the picture-right corner and --trace the trace it read (of the fitted file of this head; its places at rest are in\nthe head's own frame, mm); THE LINE'S MIDDLE is the mean place at rest of the points of the triangles of the line px on the\nskin. For each shape and turn: the rows, how many stand within 5, 10 and 20 mm of the line's middle at rest and how many\nfarther, how many on the picture's right (x over 0: his left) and left, and the reach of them in x, y, z (mm). BYTES: a sparse\nsigned-byte row (KHR_mesh_quantization, 4 B a row, padded, + 2 B an index under 65,536 points, else 4 B) holding the rows over\n--hold-over deg alone, for each shape; with the draw's other shapes' empty rows at 200 B of JSON each (an estimate, not\nmeasured: three's GLTFLoader gives a shape with no NORMAL the draw's own normal as its row once any shape has one); the file's\nbytes now against --limit and what is left after. numpy and this folder's glbio.py (one folder up).",
+ "head": {
+  "file": "donnie-head.rough.glb",
+  "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+  "bytes": 3550244
+ },
+ "headsDraw": {
+  "points": 6677,
+  "triangles": 11891,
+  "shapes": 57
+ },
+ "lines": {
+  "file": "right_corners_thin_pale_line_px_by_part_at_the_carried_hold_rough_gl.json",
+  "sha256": "b535aeaef5ceec4d44e48c2d20d05f02e7c3cac8ca554e49ce8b40072f27fdb1",
+  "box": [
+   858,
+   530,
+   893,
+   558
+  ],
+  "tracesHead": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a"
+ },
+ "theLinesMiddleAtRestMm": [
+  35.6,
+  -92.6,
+  17.0
+ ],
+ "pointsOfTheLinesTriangles": 48,
+ "shapes": [
+  {
+   "shape": "mouthSmileLeft",
+   "rowsItsPositionRowMoves": 2845,
+   "greatestTurnDeg": 139.8,
+   "byTurn": [
+    {
+     "turnOverDeg": 10.0,
+     "rows": 678,
+     "within5MmOfTheLinesMiddle": 42,
+     "within10Mm": 91,
+     "within20Mm": 158,
+     "fartherThan20Mm": 520,
+     "onThePicturesRight": 538,
+     "onThePicturesLeft": 140,
+     "reachMm": {
+      "x": [
+       -117.4,
+       121.6
+      ],
+      "y": [
+       -163.3,
+       71.7
+      ],
+      "z": [
+       -249.9,
+       41.3
+      ]
+     }
+    },
+    {
+     "turnOverDeg": 20.0,
+     "rows": 396,
+     "within5MmOfTheLinesMiddle": 33,
+     "within10Mm": 62,
+     "within20Mm": 105,
+     "fartherThan20Mm": 291,
+     "onThePicturesRight": 299,
+     "onThePicturesLeft": 97,
+     "reachMm": {
+      "x": [
+       -117.4,
+       121.6
+      ],
+      "y": [
+       -163.3,
+       71.7
+      ],
+      "z": [
+       -249.9,
+       40.2
+      ]
+     }
+    },
+    {
+     "turnOverDeg": 30.0,
+     "rows": 275,
+     "within5MmOfTheLinesMiddle": 26,
+     "within10Mm": 36,
+     "within20Mm": 57,
+     "fartherThan20Mm": 218,
+     "onThePicturesRight": 191,
+     "onThePicturesLeft": 84,
+     "reachMm": {
+      "x": [
+       -117.4,
+       121.6
+      ],
+      "y": [
+       -163.3,
+       71.7
+      ],
+      "z": [
+       -249.9,
+       33.3
+      ]
+     }
+    }
+   ],
+   "rowsHeldOverThatTurn": 396,
+   "bytesSparseSignedBytesOfThoseRows": 2376
+  },
+  {
+   "shape": "mouthSmileRight",
+   "rowsItsPositionRowMoves": 2825,
+   "greatestTurnDeg": 143.2,
+   "byTurn": [
+    {
+     "turnOverDeg": 10.0,
+     "rows": 691,
+     "within5MmOfTheLinesMiddle": 0,
+     "within10Mm": 1,
+     "within20Mm": 32,
+     "fartherThan20Mm": 659,
+     "onThePicturesRight": 154,
+     "onThePicturesLeft": 537,
+     "reachMm": {
+      "x": [
+       -117.4,
+       121.6
+      ],
+      "y": [
+       -163.3,
+       71.7
+      ],
+      "z": [
+       -249.9,
+       41.3
+      ]
+     }
+    },
+    {
+     "turnOverDeg": 20.0,
+     "rows": 396,
+     "within5MmOfTheLinesMiddle": 0,
+     "within10Mm": 0,
+     "within20Mm": 17,
+     "fartherThan20Mm": 379,
+     "onThePicturesRight": 122,
+     "onThePicturesLeft": 274,
+     "reachMm": {
+      "x": [
+       -117.4,
+       121.6
+      ],
+      "y": [
+       -163.3,
+       71.7
+      ],
+      "z": [
+       -249.9,
+       33.4
+      ]
+     }
+    },
+    {
+     "turnOverDeg": 30.0,
+     "rows": 299,
+     "within5MmOfTheLinesMiddle": 0,
+     "within10Mm": 0,
+     "within20Mm": 13,
+     "fartherThan20Mm": 286,
+     "onThePicturesRight": 116,
+     "onThePicturesLeft": 183,
+     "reachMm": {
+      "x": [
+       -117.4,
+       121.6
+      ],
+      "y": [
+       -163.3,
+       71.7
+      ],
+      "z": [
+       -249.9,
+       33.3
+      ]
+     }
+    }
+   ],
+   "rowsHeldOverThatTurn": 396,
+   "bytesSparseSignedBytesOfThoseRows": 2376
+  }
+ ],
+ "holdOverDeg": 20.0,
+ "otherShapesThatWouldNeedAnEmptyNormalRow": 55,
+ "estimateBytesOfThoseEmptyRows": 11000,
+ "bytesInAll": 15752,
+ "limitBytes": 10000000,
+ "bytesUnderTheLimitNow": 6449756,
+ "bytesUnderTheLimitAfter": 6434004,
+ "checkout": {
+  "commit": "baf7c9d67f99e9c4700a41d8d64665bdd3ec74eb",
+  "filesThatDifferFromTheCommit": 0
+ }
+}
