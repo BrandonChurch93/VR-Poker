@@ -1,0 +1,113 @@
+// PROBE, never committed (the lead's B4795 (1)): one of T's things moved alone: how many of the pairs with no second place are left.
+import { it } from "vitest";
+import { config } from "../src/core/config";
+import { emptyWorld, type Thing } from "../src/core/world";
+import { BOUGHT, footprintOf, gapBetween, landingQ, layAt, makeThing, orderChoice, orderLandings } from "../src/scenes/table";
+import { setPictureT } from "../src/scenes/table/setup";
+import { TABLE, type Flat } from "../src/scenes/table/layout";
+
+const items = Object.keys(BOUGHT).filter((i) => i !== "boombox");
+const unitOf = (t: Thing): string => {
+  if (t.kind === "stack") return t.data.spot === "pot" ? "the pot's stacks" : `${t.owner}'s pile ${t.data.pile}`;
+  if (t.kind === "card") return `cards ${String(t.data.seat || "none")} ${String(t.data.spot)}`;
+  return t.id;
+};
+const world = (change?: (list: Thing[]) => void) => {
+  const w = emptyWorld(config, config.seed);
+  setPictureT(w.things);
+  if (change) change(w.things.list);
+  return w;
+};
+const noPlace = (pairs: [string, string][], change?: (list: Thing[]) => void): string[] => {
+  const out: string[] = [];
+  for (const [first, second] of pairs) {
+    const w = world(change);
+    const ls = orderLandings(w.things.list, first);
+    if (!ls.length || ls[0]!.on !== "felt") { out.push(`${first}>${second}`); continue; }
+    ls.forEach((l, k) => { const t = makeThing(w.things, BOUGHT[first]!.kind, [0, 0, 0], { id: `b.${k}`, owner: "You", data: { bought: "b" } }); layAt(w.things, t, l.at[0], l.at[1], landingQ(l.yaw)); });
+    if (orderChoice(w.things.list, second)!.landing.on !== "felt") out.push(`${first}>${second}`);
+  }
+  return out;
+};
+it("T's things moved alone", { timeout: 3_000_000 }, () => {
+  const all: [string, string][] = [];
+  for (const a of items) for (const b of items) all.push([a, b]);
+  const base = noPlace(all);
+  console.log(`ZZ T's table as it is: ${all.length} pairs, the second with no felt place ${base.length}`);
+  const bad = base.map((p) => p.split(">") as [string, string]);
+  const w0 = world();
+  const units = new Map<string, string[]>();
+  for (const t of w0.things.list) if (t.where === "table") units.set(unitOf(t), [...(units.get(unitOf(t)) ?? []), t.id]);
+  console.log(`ZZ units on T's table: ${units.size}`);
+  const freeing: { unit: string; ids: string[]; left: number }[] = [];
+  for (const [unit, ids] of units) {
+    const left = noPlace(bad, (list) => { for (let i = list.length - 1; i >= 0; i--) if (ids.includes(list[i]!.id)) list.splice(i, 1); });
+    if (left.length < base.length) {
+      const t = w0.things.list.find((x) => x.id === ids[0])!;
+      console.log(`ZZ TAKEN OFF alone: ${unit} (${ids.length} thing${ids.length > 1 ? "s" : ""}, first at (${(t.p[0] * 1000).toFixed(0)}, ${(t.p[2] * 1000).toFixed(0)}) mm): of the ${base.length}, left ${left.length}`);
+      freeing.push({ unit, ids, left: left.length });
+    }
+  }
+  const none = noPlace(bad, (list) => { for (let i = list.length - 1; i >= 0; i--) if (list[i]!.where === "table") list.splice(i, 1); });
+  console.log(`ZZ EVERY thing of T's taken off the table at once: of the ${base.length}, left ${none.length}`);
+  const sides = new Map<string, string[]>();
+  for (const [unit, ids] of units) { const t = w0.things.list.find((x) => x.id === ids[0])!; const k = t.p[0] > 0.02 ? "right of the middle (x over 20 mm)" : t.p[0] < -0.02 ? "left of the middle" : "the middle"; sides.set(k, [...(sides.get(k) ?? []), ...ids]); }
+  for (const [k, ids] of sides) { const left = noPlace(bad, (list) => { for (let i = list.length - 1; i >= 0; i--) if (ids.includes(list[i]!.id)) list.splice(i, 1); }); console.log(`ZZ ALL ${ids.length} things ${k} taken off at once: left ${left.length}`); }
+  const names = [...units.keys()];
+  let bestPair = { a: "", b: "", left: base.length };
+  for (let i = 0; i < names.length; i++) for (let j = i + 1; j < names.length; j++) {
+    const ids = [...units.get(names[i]!)!, ...units.get(names[j]!)!];
+    const left = noPlace(bad, (list) => { for (let q = list.length - 1; q >= 0; q--) if (ids.includes(list[q]!.id)) list.splice(q, 1); });
+    if (left.length < bestPair.left) bestPair = { a: names[i]!, b: names[j]!, left: left.length };
+  }
+  console.log(`ZZ TWO units taken off at once, the best of ${(names.length * (names.length - 1)) / 2}: ${bestPair.a || "none"} and ${bestPair.b || "none"}: left ${bestPair.left}`);
+  const why = new Map<string, number>();
+  for (const [first, second] of bad) {
+    const w = world();
+    const ls = orderLandings(w.things.list, first);
+    ls.forEach((l, k) => { const t = makeThing(w.things, BOUGHT[first]!.kind, [0, 0, 0], { id: `b.${k}`, owner: "You", data: { bought: "b" } }); layAt(w.things, t, l.at[0], l.at[1], landingQ(l.yaw)); });
+    const c = orderChoice(w.things.list, second)!;
+    const k = `${(c as any).why ?? ""}|nearest ${(c.landing as any).nearest}`;
+    why.set(k, (why.get(k) ?? 0) + 1);
+  }
+  for (const [k, n] of why) console.log(`ZZ the choice's own word for the ${base.length}: ${n} x ${k}`);
+  console.log(`ZZ units: ${names.join("; ")}`);
+  console.log(`ZZ units whose taking off frees any pair: ${freeing.length} of ${units.size}`);
+  const STEP = 0.01;
+  for (const f of freeing) {
+    const rows: { d: number; dx: number; dz: number; left: number; gap: number }[] = [];
+    for (let i = -6; i <= 6; i++) for (let j = -6; j <= 6; j++) {
+      const dx = i * STEP, dz = j * STEP, d = Math.hypot(dx, dz);
+      if (d === 0 || d > 0.0601) continue;
+      // The moved unit keeps 3 mm from all else on the table and stays on the felt.
+      const w = world();
+      const moved = w.things.list.filter((t) => f.ids.includes(t.id));
+      for (const t of moved) t.p = [t.p[0] + dx, t.p[1], t.p[2] + dz];
+      let gap = Infinity; let on = true;
+      for (const t of moved) {
+        const o = (footprintOf(t) as Flat[]);
+        for (const c of o) if (Math.hypot(c[0], c[1]) > TABLE.feltRadius) on = false;
+        for (const g of w.things.list) {
+          if (g.where !== "table" || f.ids.includes(g.id)) continue;
+          if (Math.hypot(g.p[0] - t.p[0], g.p[2] - t.p[2]) > 0.4) continue;
+          const og = footprintOf(g) as Flat[];
+          if (og.length && o.length) gap = Math.min(gap, gapBetween(o, og));
+        }
+      }
+      if (!on || gap < 0.003) continue;
+      const left = noPlace(bad, (list) => { for (const t of list) if (f.ids.includes(t.id)) t.p = [t.p[0] + dx, t.p[1], t.p[2] + dz]; });
+      rows.push({ d, dx, dz, left: left.length, gap });
+    }
+    rows.sort((a, b) => a.left - b.left || a.d - b.d);
+    const seen = new Set<number>();
+    console.log(`ZZ MOVED alone, ${f.unit}: ${rows.length} moves tried (1 cm grid to 60 mm, on the felt, 3 mm from all else on the table); taken off it left ${f.left}`);
+    for (const r of rows) {
+      if (seen.has(r.left) || r.left >= base.length) continue;
+      seen.add(r.left);
+      const full = noPlace(all, (list) => { for (const t of list) if (f.ids.includes(t.id)) t.p = [t.p[0] + r.dx, t.p[1], t.p[2] + r.dz]; });
+      console.log(`ZZ   least move that leaves ${r.left} of the ${base.length}: (${(r.dx * 1000).toFixed(0)}, ${(r.dz * 1000).toFixed(0)}) mm, ${(r.d * 1000).toFixed(1)} mm, then ${(r.gap * 1000).toFixed(2)} mm from its nearest; counted over all ${all.length} pairs: ${full.length}`);
+      if (seen.size >= 4) break;
+    }
+    if (seen.size === 0) console.log(`ZZ   no move of it frees a pair`);
+  }
+});

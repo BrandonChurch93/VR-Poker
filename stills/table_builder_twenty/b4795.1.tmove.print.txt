@@ -1,0 +1,18 @@
+PRINT for the lead's B4795 (1): one of T's things moved alone, and the count left of the pairs with no second place.
+On 862a781e25d5842461d80d18a26eb70e9d5c02aa's table files (the LEAVES trial), T's table (setPictureT on an empty world of config.seed).
+The count as the shop's and mine: the first laid by orderLandings + makeThing + layAt, then orderChoice(list, second).landing.on !== "felt", over the 17 orders with a list (289 pairs).
+Command: NO_COLOR=1 npx vitest run --project unit tests/zz_tmove.test.ts ; 3:05:21 to 3:07:34 AM MT, Dec 9, 2026, alone. Probe: b4795.1.probe.zz_tmove.test.ts.txt beside this file; never in the repo's tests.
+A unit = one thing; a man's pile of stacks, the pot's stacks, the deck, the discards and the player's row of cards each as one.
+Taking a unit OFF the table is the most any move of it alone could free: a place free with the thing moved is free with the thing gone.
+No move was tried, since no taking off freed a pair.
+
+T's table as it is: 289 pairs, the second with no felt place 74
+units on T's table: 37
+EVERY thing of T's taken off the table at once: of the 74, left 0
+ALL 34 things right of the middle (x over 20 mm) taken off at once: left 29
+ALL 82 things left of the middle taken off at once: left 0
+ALL 6 things the middle taken off at once: left 74
+TWO units taken off at once, the best of 666: ashtray and roll.Vince.0: left 17
+the choice's own word for the 74: 74 x |nearest the chair
+units: glass.You; whiskey_bottle; keys; ashtray; lighter; dice.0; dice.1; glass.Sal; glass.Vince; glass.Donnie; cigar_box; cigar_cutter; matchbook; peanut_bowl; beer_case; bottle_opener; caps.0; caps.1; caps.2; house_card; ranking_card; cards none deck; cards none discards; cards You row; Donnie's pile 0; Donnie's pile 1; the pot's stacks; roll.Donnie.0; You's pile 0; You's pile 1; roll.You.0; Vince's pile 0; Vince's pile 1; roll.Vince.0; Sal's pile 0; Sal's pile 1; roll.Sal.0
+units whose taking off frees any pair: 0 of 37
