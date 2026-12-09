@@ -1,0 +1,42 @@
+26,38c26,38
+< import { clockNumbers, type ShowcaseConfig } from "../../core/config";
+< import type { ManState, Vec3 } from "../../core/world";
+< import { faceAt } from "../../faces/face";
+< import { liveOf, seatHeadYawBounds } from "../../faces/live";
+< import type { Accent, Face, FaceWorld, HeadNumbers, Performance, Seat } from "../../faces/types";
+< import type { Character } from "../sal/puppet/character";
+< import { faceBodyOf, frameOf } from "../sal/puppet/pose";
+< import { drawnAt, enteredAt, enteredBeforeAt, lateOfStartAt, SHOULDERS_BAND_MOST_RAD, shouldersBandAt, type Book, type Drawn } from "./drawn";
+< import { faceRowWorld, withBodyBreath } from "./facerow";
+< import { lateDrawn, type LateTable, type LateWorld } from "./latestep";
+< import { laidOverOf, type OverBefore } from "./laughs";
+< import { cardOnWay, riseInsideEase, sinceBodyStep, withShouldersHeld, yawKeptIn } from "./lookhold";
+< import { lookEased, lookOffAt, lookOffsAt, lookPaced, SIP_EASE_MINUS, SIP_EASE_PLUS, SIP_RELEASE, type LookOff, type SipRow } from "./sip";
+---
+> import { clockNumbers, type ShowcaseConfig } from "../src/core/config";
+> import type { ManState, Vec3 } from "../src/core/world";
+> import { faceAt } from "../src/faces/face";
+> import { liveOf, seatHeadYawBounds } from "../src/faces/live";
+> import type { Accent, Face, FaceWorld, HeadNumbers, Performance, Seat } from "../src/faces/types";
+> import type { Character } from "../src/scenes/sal/puppet/character";
+> import { faceBodyOf, frameOf } from "../src/scenes/sal/puppet/pose";
+> import { drawnAt, enteredAt, enteredBeforeAt, lateOfStartAt, SHOULDERS_BAND_MOST_RAD, shouldersBandAt, type Book, type Drawn } from "../src/scenes/men/drawn";
+> import { faceRowWorld, withBodyBreath } from "../src/scenes/men/facerow";
+> import { lateDrawn, type LateTable, type LateWorld } from "../src/scenes/men/latestep";
+> import { laidOverOf, type OverBefore } from "../src/scenes/men/laughs";
+> import { cardOnWay, riseInsideEase, sinceBodyStep, withShouldersHeld, yawKeptIn } from "../src/scenes/men/lookhold";
+> import { lookEased, lookOffAt, lookOffsAt, lookPaced, SIP_EASE_MINUS, SIP_EASE_PLUS, SIP_RELEASE, type LookOff, type SipRow } from "../src/scenes/men/sip";
+443a444
+>           (globalThis as { __hs?: unknown[] }).__hs?.push({ man, stepped, site: "443", tick, at: tickAt, answer: paceWas.before });
+450c451,453
+<       return faceOn(laidOf(was), heldTick, sip || entered.step > 0 ? 0 : offsOf(was), heldNow ?? heldWas, paceWas).shoulders.yaw;
+---
+>       const __y = faceOn(laidOf(was), heldTick, sip || entered.step > 0 ? 0 : offsOf(was), heldNow ?? heldWas, paceWas).shoulders.yaw;
+>       (globalThis as { __hs?: unknown[] }).__hs?.push({ man, stepped, site: "450", tick, at: heldTick, answer: __y });
+>       return __y;
+471a475
+>       (globalThis as { __hs?: unknown[] }).__hs?.push({ man, stepped, site: "471", tick, at: tickAt, answer: before });
+486a491
+>       (globalThis as { __hs?: unknown[] }).__hs?.push({ man, stepped, site: "486", tick, at: heldJoinTick, answer: before });
+519a525
+>     (globalThis as { __hs?: unknown[] }).__hs?.push({ man, stepped, site: "drawn", tick, at: tick, answer: face.shoulders.yaw });

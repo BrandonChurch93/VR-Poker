@@ -1,0 +1,114 @@
+REACH the sum, Donnie P | rough, every tick, stepped true and false on the same world | LISTREAD THE LIST READ (763 items, from public/audio/manifest.json on disk): 627 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 627 lines handed to the captions, 597 kept.
+S seed 2 | Donnie, src/scenes/men/headsum.ts on 8fc1c990, his reach made | ticks 0 to 71631: 71632, the sum and the join drawn on each, stepped true and false
+S seed 2 | steps | the sum's shoulders' yaw against the join's drawn, the same tick: differs on 26440 ticks, most 0.000014 rad (tick 3524); one of the two not told on 0
+S seed 2 | smooth | the sum's shoulders' yaw against the join's drawn, the same tick: differs on 26440 ticks, most 0.000014 rad (tick 3524); one of the two not told on 0
+S seed 2 | smooth | 443 (its twin in his man.ts: 417) | read on 12344 ticks (12344 calls) in 56 runs, first tick 0, last 69851 | the answer differs from the other mode's on 232 ticks, most 0.015392 rad (tick 21704) | read by the sum and not by its twin on 0 ticks, by its twin and not by the sum on 0 | where both read, the first answers differ on 4920 ticks, most 0.000008 rad (tick 42152)
+S seed 2 | smooth | 443 | differs from its twin: ticks 116 to 131 | idle | the read's tick 116 | the sum's answer -0.008164, its twin's -0.008162
+S seed 2 | smooth | 443 | differs from its twin: ticks 6156 to 6207 | idle | the read's tick 6156 | the sum's answer 0.098390, its twin's 0.098398
+S seed 2 | smooth | 443 | differs from its twin: ticks 7236 to 7435 | eat a peanut | the read's tick 7232 | the sum's answer 0.098390, its twin's 0.098398
+S seed 2 | smooth | 443 | differs from its twin: ticks 8524 to 8787 | fix his hair | the read's tick 8524 | the sum's answer -0.008164, its twin's -0.008162
+S seed 2 | smooth | 443 | (42 such runs more, not listed)
+S seed 2 | smooth | 450 (its twin in his man.ts: 434) | read on 40224 ticks (66088 calls) in 155 runs, first tick 0, last 71631 | the answer differs from the other mode's on 0 ticks | read by the sum and not by its twin on 0 ticks, by its twin and not by the sum on 0 | where both read, the first answers differ on 14440 ticks, most 0.000008 rad (tick 69364)
+S seed 2 | smooth | 450 | differs from its twin: ticks 116 to 131 | idle | the read's tick 116 | the sum's answer -0.008164, its twin's -0.008162
+S seed 2 | smooth | 450 | differs from its twin: ticks 3512 to 3607 | ante | the read's tick 3512 | the sum's answer 0.098390, its twin's 0.098398
+S seed 2 | smooth | 450 | differs from its twin: ticks 3668 to 3739 | idle | the read's tick 3668 | the sum's answer -0.005804, its twin's -0.005802
+S seed 2 | smooth | 450 | differs from its twin: ticks 4124 to 4155 | idle | the read's tick 4124 | the sum's answer -0.008164, its twin's -0.008162
+S seed 2 | smooth | 450 | (131 such runs more, not listed)
+S seed 2 | smooth | 471 (its twin in his man.ts: 472) | read on 0 ticks (0 calls) in 0 runs | the answer differs from the other mode's on 0 ticks | read by the sum and not by its twin on 0 ticks, by its twin and not by the sum on 0 | where both read, the first answers differ on 0 ticks
+S seed 2 | smooth | 486 (its twin in his man.ts: 514) | read on 0 ticks (0 calls) in 0 runs | the answer differs from the other mode's on 0 ticks | read by the sum and not by its twin on 0 ticks, by its twin and not by the sum on 0 | where both read, the first answers differ on 0 ticks
+S seed 2 | steps | 443 (its twin in his man.ts: 417) | read on 12344 ticks (12344 calls) in 56 runs, first tick 0, last 69851 | the answer differs from the other mode's on 232 ticks, most 0.015392 rad (tick 21704) | read by the sum and not by its twin on 0 ticks, by its twin and not by the sum on 0 | where both read, the first answers differ on 4920 ticks, most 0.000008 rad (tick 42152)
+S seed 2 | steps | 443 | differs from its twin: ticks 116 to 131 | idle | the read's tick 116 | the sum's answer -0.008164, its twin's -0.008162
+S seed 2 | steps | 443 | differs from its twin: ticks 6156 to 6207 | idle | the read's tick 6156 | the sum's answer 0.098390, its twin's 0.098398
+S seed 2 | steps | 443 | differs from its twin: ticks 7236 to 7435 | eat a peanut | the read's tick 7232 | the sum's answer 0.098390, its twin's 0.098398
+S seed 2 | steps | 443 | differs from its twin: ticks 8524 to 8787 | fix his hair | the read's tick 8524 | the sum's answer -0.008164, its twin's -0.008162
+S seed 2 | steps | 443 | (42 such runs more, not listed)
+S seed 2 | steps | 450 (its twin in his man.ts: 434) | read on 40224 ticks (66088 calls) in 155 runs, first tick 0, last 71631 | the answer differs from the other mode's on 0 ticks | read by the sum and not by its twin on 0 ticks, by its twin and not by the sum on 0 | where both read, the first answers differ on 14440 ticks, most 0.000008 rad (tick 69364)
+S seed 2 | steps | 450 | differs from its twin: ticks 116 to 131 | idle | the read's tick 116 | the sum's answer -0.008164, its twin's -0.008162
+S seed 2 | steps | 450 | differs from its twin: ticks 3512 to 3607 | ante | the read's tick 3512 | the sum's answer 0.098390, its twin's 0.098398
+S seed 2 | steps | 450 | differs from its twin: ticks 3668 to 3739 | idle | the read's tick 3668 | the sum's answer -0.005804, its twin's -0.005802
+S seed 2 | steps | 450 | differs from its twin: ticks 4124 to 4155 | idle | the read's tick 4124 | the sum's answer -0.008164, its twin's -0.008162
+S seed 2 | steps | 450 | (131 such runs more, not listed)
+S seed 2 | steps | 471 (its twin in his man.ts: 472) | read on 0 ticks (0 calls) in 0 runs | the answer differs from the other mode's on 0 ticks | read by the sum and not by its twin on 0 ticks, by its twin and not by the sum on 0 | where both read, the first answers differ on 0 ticks
+S seed 2 | steps | 486 (its twin in his man.ts: 514) | read on 0 ticks (0 calls) in 0 runs | the answer differs from the other mode's on 0 ticks | read by the sum and not by its twin on 0 ticks, by its twin and not by the sum on 0 | where both read, the first answers differ on 0 ticks
+S seed 1987 | Donnie, src/scenes/men/headsum.ts on 8fc1c990, his reach made | ticks 0 to 122308: 122309, the sum and the join drawn on each, stepped true and false
+S seed 1987 | steps | the sum's shoulders' yaw against the join's drawn, the same tick: differs on 48020 ticks, most 0.000018 rad (tick 108168); one of the two not told on 0
+S seed 1987 | smooth | the sum's shoulders' yaw against the join's drawn, the same tick: differs on 48020 ticks, most 0.000018 rad (tick 108168); one of the two not told on 0
+S seed 1987 | smooth | 443 (its twin in his man.ts: 417) | read on 23184 ticks (23184 calls) in 105 runs, first tick 0, last 121703 | the answer differs from the other mode's on 100 ticks, most 0.003878 rad (tick 118624) | read by the sum and not by its twin on 0 ticks, by its twin and not by the sum on 0 | where both read, the first answers differ on 8136 ticks, most 0.000008 rad (tick 95272)
+S seed 1987 | smooth | 443 | differs from its twin: ticks 116 to 131 | idle | the read's tick 116 | the sum's answer -0.008164, its twin's -0.008162
+S seed 1987 | smooth | 443 | differs from its twin: ticks 8192 to 8371 | lean back | the read's tick 8192 | the sum's answer -0.008963, its twin's -0.008962
+S seed 1987 | smooth | 443 | differs from its twin: ticks 8432 to 8547 | idle | the read's tick 8432 | the sum's answer -0.006558, its twin's -0.006556
+S seed 1987 | smooth | 443 | differs from its twin: ticks 8612 to 8623 | idle | the read's tick 8612 | the sum's answer 0.094275, its twin's 0.094283
+S seed 1987 | smooth | 443 | (93 such runs more, not listed)
+S seed 1987 | smooth | 450 (its twin in his man.ts: 434) | read on 73685 ticks (122217 calls) in 279 runs, first tick 0, last 122308 | the answer differs from the other mode's on 0 ticks | read by the sum and not by its twin on 0 ticks, by its twin and not by the sum on 0 | where both read, the first answers differ on 26392 ticks, most 0.000009 rad (tick 103204)
+S seed 1987 | smooth | 450 | differs from its twin: ticks 116 to 131 | idle | the read's tick 116 | the sum's answer -0.008164, its twin's -0.008162
+S seed 1987 | smooth | 450 | differs from its twin: ticks 3512 to 3607 | ante | the read's tick 3512 | the sum's answer 0.000512, its twin's 0.000519
+S seed 1987 | smooth | 450 | differs from its twin: ticks 3668 to 3727 | idle | the read's tick 3668 | the sum's answer -0.005804, its twin's -0.005802
+S seed 1987 | smooth | 450 | differs from its twin: ticks 3912 to 4027 | play with his chain | the read's tick 3908 | the sum's answer -0.006800, its twin's -0.006798
+S seed 1987 | smooth | 450 | (264 such runs more, not listed)
+S seed 1987 | smooth | 471 (its twin in his man.ts: 472) | read on 132 ticks (132 calls) in 1 runs, first tick 81112, last 81243 | the answer differs from the other mode's on 0 ticks | read by the sum and not by its twin on 0 ticks, by its twin and not by the sum on 0 | where both read, the first answers differ on 0 ticks
+S seed 1987 | smooth | 471 | run ticks 81112 to 81243 | idle | the read's tick 81112 | the sum's answer 0.000000, its twin's 0.000000
+S seed 1987 | smooth | 486 (its twin in his man.ts: 514) | read on 288 ticks (288 calls) in 2 runs, first tick 56584, last 81243 | the answer differs from the other mode's on 0 ticks | read by the sum and not by its twin on 0 ticks, by its twin and not by the sum on 0 | where both read, the first answers differ on 164 ticks, most 0.000002 rad (tick 56584)
+S seed 1987 | smooth | 486 | differs from its twin: ticks 56584 to 56747 | lean back | the read's tick 56580 | the sum's answer -0.008213, its twin's -0.008211
+S seed 1987 | steps | 443 (its twin in his man.ts: 417) | read on 23184 ticks (23184 calls) in 105 runs, first tick 0, last 121703 | the answer differs from the other mode's on 100 ticks, most 0.003878 rad (tick 118624) | read by the sum and not by its twin on 0 ticks, by its twin and not by the sum on 0 | where both read, the first answers differ on 8136 ticks, most 0.000008 rad (tick 95272)
+S seed 1987 | steps | 443 | differs from its twin: ticks 116 to 131 | idle | the read's tick 116 | the sum's answer -0.008164, its twin's -0.008162
+S seed 1987 | steps | 443 | differs from its twin: ticks 8192 to 8371 | lean back | the read's tick 8192 | the sum's answer -0.008963, its twin's -0.008962
+S seed 1987 | steps | 443 | differs from its twin: ticks 8432 to 8547 | idle | the read's tick 8432 | the sum's answer -0.006558, its twin's -0.006556
+S seed 1987 | steps | 443 | differs from its twin: ticks 8612 to 8623 | idle | the read's tick 8612 | the sum's answer 0.094275, its twin's 0.094283
+S seed 1987 | steps | 443 | (93 such runs more, not listed)
+S seed 1987 | steps | 450 (its twin in his man.ts: 434) | read on 73685 ticks (122217 calls) in 279 runs, first tick 0, last 122308 | the answer differs from the other mode's on 0 ticks | read by the sum and not by its twin on 0 ticks, by its twin and not by the sum on 0 | where both read, the first answers differ on 26392 ticks, most 0.000009 rad (tick 103204)
+S seed 1987 | steps | 450 | differs from its twin: ticks 116 to 131 | idle | the read's tick 116 | the sum's answer -0.008164, its twin's -0.008162
+S seed 1987 | steps | 450 | differs from its twin: ticks 3512 to 3607 | ante | the read's tick 3512 | the sum's answer 0.000512, its twin's 0.000519
+S seed 1987 | steps | 450 | differs from its twin: ticks 3668 to 3727 | idle | the read's tick 3668 | the sum's answer -0.005804, its twin's -0.005802
+S seed 1987 | steps | 450 | differs from its twin: ticks 3912 to 4027 | play with his chain | the read's tick 3911 | the sum's answer -0.006800, its twin's -0.006798
+S seed 1987 | steps | 450 | (264 such runs more, not listed)
+S seed 1987 | steps | 471 (its twin in his man.ts: 472) | read on 132 ticks (132 calls) in 1 runs, first tick 81112, last 81243 | the answer differs from the other mode's on 0 ticks | read by the sum and not by its twin on 0 ticks, by its twin and not by the sum on 0 | where both read, the first answers differ on 0 ticks
+S seed 1987 | steps | 471 | run ticks 81112 to 81243 | idle | the read's tick 81112 | the sum's answer 0.000000, its twin's 0.000000
+S seed 1987 | steps | 486 (its twin in his man.ts: 514) | read on 288 ticks (288 calls) in 2 runs, first tick 56584, last 81243 | the answer differs from the other mode's on 0 ticks | read by the sum and not by its twin on 0 ticks, by its twin and not by the sum on 0 | where both read, the first answers differ on 164 ticks, most 0.000002 rad (tick 56584)
+S seed 1987 | steps | 486 | differs from its twin: ticks 56584 to 56747 | lean back | the read's tick 56583 | the sum's answer -0.008213, its twin's -0.008211
+S seed 3 | Donnie, src/scenes/men/headsum.ts on 8fc1c990, his reach made | ticks 0 to 102169: 102170, the sum and the join drawn on each, stepped true and false
+S seed 3 | steps | the sum's shoulders' yaw against the join's drawn, the same tick: differs on 39546 ticks, most 0.000013 rad (tick 17776); one of the two not told on 0
+S seed 3 | smooth | the sum's shoulders' yaw against the join's drawn, the same tick: differs on 39546 ticks, most 0.000013 rad (tick 17776); one of the two not told on 0
+S seed 3 | smooth | 443 (its twin in his man.ts: 417) | read on 21040 ticks (21040 calls) in 103 runs, first tick 0, last 101899 | the answer differs from the other mode's on 0 ticks | read by the sum and not by its twin on 0 ticks, by its twin and not by the sum on 0 | where both read, the first answers differ on 7512 ticks, most 0.000008 rad (tick 87516)
+S seed 3 | smooth | 443 | differs from its twin: ticks 116 to 131 | idle | the read's tick 116 | the sum's answer -0.008164, its twin's -0.008162
+S seed 3 | smooth | 443 | differs from its twin: ticks 3792 to 3907 | idle | the read's tick 3792 | the sum's answer -0.008164, its twin's -0.008162
+S seed 3 | smooth | 443 | differs from its twin: ticks 5884 to 6011 | idle | the read's tick 5884 | the sum's answer -0.007236, its twin's -0.007234
+S seed 3 | smooth | 443 | differs from its twin: ticks 6876 to 6975 | show his cards | the read's tick 6816 | the sum's answer -0.007147, its twin's -0.007144
+S seed 3 | smooth | 443 | (83 such runs more, not listed)
+S seed 3 | smooth | 450 (its twin in his man.ts: 434) | read on 61676 ticks (102268 calls) in 229 runs, first tick 0, last 102063 | the answer differs from the other mode's on 0 ticks | read by the sum and not by its twin on 0 ticks, by its twin and not by the sum on 0 | where both read, the first answers differ on 21628 ticks, most 0.000008 rad (tick 8832)
+S seed 3 | smooth | 450 | differs from its twin: ticks 116 to 131 | idle | the read's tick 116 | the sum's answer -0.008164, its twin's -0.008162
+S seed 3 | smooth | 450 | differs from its twin: ticks 3512 to 3603 | ante | the read's tick 3512 | the sum's answer -0.008164, its twin's -0.008162
+S seed 3 | smooth | 450 | differs from its twin: ticks 3792 to 3907 | idle | the read's tick 3792 | the sum's answer -0.008164, its twin's -0.008162
+S seed 3 | smooth | 450 | differs from its twin: ticks 4224 to 4251 | idle | the read's tick 4224 | the sum's answer -0.008164, its twin's -0.008162
+S seed 3 | smooth | 450 | (208 such runs more, not listed)
+S seed 3 | smooth | 471 (its twin in his man.ts: 472) | read on 252 ticks (252 calls) in 2 runs, first tick 4656, last 88891 | the answer differs from the other mode's on 0 ticks | read by the sum and not by its twin on 0 ticks, by its twin and not by the sum on 0 | where both read, the first answers differ on 48 ticks, most 0.000008 rad (tick 88772)
+S seed 3 | smooth | 471 | run ticks 4656 to 4787 | idle | the read's tick 4656 | the sum's answer 0.000000, its twin's 0.000000
+S seed 3 | smooth | 471 | run ticks 88772 to 88891 | idle | the read's tick 88760 | the sum's answer 0.098390, its twin's 0.098398
+S seed 3 | smooth | 471 | differs from its twin: ticks 88772 to 88803 | idle | the read's tick 88760 | the sum's answer 0.098390, its twin's 0.098398
+S seed 3 | smooth | 471 | differs from its twin: ticks 88876 to 88891 | idle | the read's tick 88876 | the sum's answer 0.098390, its twin's 0.098398
+S seed 3 | smooth | 486 (its twin in his man.ts: 514) | read on 824 ticks (928 calls) in 4 runs, first tick 4668, last 88891 | the answer differs from the other mode's on 0 ticks | read by the sum and not by its twin on 0 ticks, by its twin and not by the sum on 0 | where both read, the first answers differ on 232 ticks, most 0.000008 rad (tick 88876)
+S seed 3 | smooth | 486 | differs from its twin: ticks 11832 to 11875 | idle | the read's tick 11832 | the sum's answer 0.098020, its twin's 0.098028
+S seed 3 | smooth | 486 | differs from its twin: ticks 16488 to 16651 | laugh | the read's tick 16484 | the sum's answer -0.008164, its twin's -0.008162
+S seed 3 | smooth | 486 | differs from its twin: ticks 88796 to 88803 | idle | the read's tick 88792 | the sum's answer 0.094027, its twin's 0.094035
+S seed 3 | smooth | 486 | differs from its twin: ticks 88876 to 88891 | idle | the read's tick 88876 | the sum's answer 0.098364, its twin's 0.098372
+S seed 3 | steps | 443 (its twin in his man.ts: 417) | read on 21040 ticks (21040 calls) in 103 runs, first tick 0, last 101899 | the answer differs from the other mode's on 0 ticks | read by the sum and not by its twin on 0 ticks, by its twin and not by the sum on 0 | where both read, the first answers differ on 7512 ticks, most 0.000008 rad (tick 87516)
+S seed 3 | steps | 443 | differs from its twin: ticks 116 to 131 | idle | the read's tick 116 | the sum's answer -0.008164, its twin's -0.008162
+S seed 3 | steps | 443 | differs from its twin: ticks 3792 to 3907 | idle | the read's tick 3792 | the sum's answer -0.008164, its twin's -0.008162
+S seed 3 | steps | 443 | differs from its twin: ticks 5884 to 6011 | idle | the read's tick 5884 | the sum's answer -0.007236, its twin's -0.007234
+S seed 3 | steps | 443 | differs from its twin: ticks 6876 to 6975 | show his cards | the read's tick 6816 | the sum's answer -0.007147, its twin's -0.007144
+S seed 3 | steps | 443 | (83 such runs more, not listed)
+S seed 3 | steps | 450 (its twin in his man.ts: 434) | read on 61676 ticks (102268 calls) in 229 runs, first tick 0, last 102063 | the answer differs from the other mode's on 0 ticks | read by the sum and not by its twin on 0 ticks, by its twin and not by the sum on 0 | where both read, the first answers differ on 21628 ticks, most 0.000008 rad (tick 8832)
+S seed 3 | steps | 450 | differs from its twin: ticks 116 to 131 | idle | the read's tick 116 | the sum's answer -0.008164, its twin's -0.008162
+S seed 3 | steps | 450 | differs from its twin: ticks 3512 to 3603 | ante | the read's tick 3512 | the sum's answer -0.008164, its twin's -0.008162
+S seed 3 | steps | 450 | differs from its twin: ticks 3792 to 3907 | idle | the read's tick 3792 | the sum's answer -0.008164, its twin's -0.008162
+S seed 3 | steps | 450 | differs from its twin: ticks 4224 to 4251 | idle | the read's tick 4224 | the sum's answer -0.008164, its twin's -0.008162
+S seed 3 | steps | 450 | (208 such runs more, not listed)
+S seed 3 | steps | 471 (its twin in his man.ts: 472) | read on 252 ticks (252 calls) in 2 runs, first tick 4656, last 88891 | the answer differs from the other mode's on 0 ticks | read by the sum and not by its twin on 0 ticks, by its twin and not by the sum on 0 | where both read, the first answers differ on 48 ticks, most 0.000008 rad (tick 88772)
+S seed 3 | steps | 471 | run ticks 4656 to 4787 | idle | the read's tick 4656 | the sum's answer 0.000000, its twin's 0.000000
+S seed 3 | steps | 471 | run ticks 88772 to 88891 | idle | the read's tick 88760 | the sum's answer 0.098390, its twin's 0.098398
+S seed 3 | steps | 471 | differs from its twin: ticks 88772 to 88803 | idle | the read's tick 88760 | the sum's answer 0.098390, its twin's 0.098398
+S seed 3 | steps | 471 | differs from its twin: ticks 88876 to 88891 | idle | the read's tick 88876 | the sum's answer 0.098390, its twin's 0.098398
+S seed 3 | steps | 486 (its twin in his man.ts: 514) | read on 824 ticks (928 calls) in 4 runs, first tick 4668, last 88891 | the answer differs from the other mode's on 0 ticks | read by the sum and not by its twin on 0 ticks, by its twin and not by the sum on 0 | where both read, the first answers differ on 232 ticks, most 0.000008 rad (tick 88876)
+S seed 3 | steps | 486 | differs from its twin: ticks 11832 to 11875 | idle | the read's tick 11832 | the sum's answer 0.098020, its twin's 0.098028
+S seed 3 | steps | 486 | differs from its twin: ticks 16488 to 16651 | laugh | the read's tick 16487 | the sum's answer -0.008164, its twin's -0.008162
+S seed 3 | steps | 486 | differs from its twin: ticks 88796 to 88803 | idle | the read's tick 88795 | the sum's answer 0.094027, its twin's 0.094035
+S seed 3 | steps | 486 | differs from its twin: ticks 88876 to 88891 | idle | the read's tick 88876 | the sum's answer 0.098364, its twin's 0.098372
