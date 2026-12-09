@@ -1,0 +1,201 @@
+10:43:08 AM node=19456 file=page.b2821.test.ts mem=5018MB browser 19456.1 launched
+10:44:14 AM node=19456 file=page.b2821.test.ts mem=3538MB browser 19456.1 page 1 CLOSED, no close() asked of it or of its browser
+10:44:40 AM node=19456 file=page.b2821.test.ts mem=2731MB browser 19456.1 page 2 CLOSED, no close() asked of it or of its browser
+10:44:40 AM node=19456 file=page.b2821.test.ts mem=2779MB browser 19456.1 page 1 CLOSED, no close() asked of it or of its browser
+10:44:57 AM node=19456 file=page.b2821.test.ts mem=3767MB browser 19456.1 page 1 CLOSED, no close() asked of it or of its browser
+10:44:57 AM node=19456 file=page.b2821.test.ts mem=3765MB browser 19456.1 close() asked
+10:45:04 AM node=19456 file=page.b2821.test.ts mem=4857MB browser 19456.1 DISCONNECTED, after its close() was asked
+10:45:09 AM node=21088 file=page.b3131-idlewire.test.ts mem=5024MB browser 21088.1 launched
+10:45:40 AM node=21088 file=page.b3131-idlewire.test.ts mem=3682MB browser 21088.1 close() asked
+10:45:40 AM node=21088 file=page.b3131-idlewire.test.ts mem=4503MB browser 21088.1 DISCONNECTED, after its close() was asked
+10:45:51 AM node=21921 file=page.b3198-portraits.test.ts mem=5027MB browser 21921.1 launched
+10:46:08 AM node=21921 file=page.b3198-portraits.test.ts mem=3532MB browser 21921.1 close() asked
+10:46:08 AM node=21921 file=page.b3198-portraits.test.ts mem=4130MB browser 21921.1 DISCONNECTED, after its close() was asked
+10:46:09 AM node=21921 file=page.b3198-portraits.test.ts mem=5104MB browser 21921.2 launched
+10:46:34 AM node=21921 file=page.b3198-portraits.test.ts mem=3403MB browser 21921.2 close() asked
+10:46:38 AM node=21921 file=page.b3198-portraits.test.ts mem=3714MB browser 21921.2 DISCONNECTED, after its close() was asked
+10:46:38 AM node=21921 file=page.b3198-portraits.test.ts mem=5107MB browser 21921.3 launched
+10:47:04 AM node=21921 file=page.b3198-portraits.test.ts mem=3462MB browser 21921.3 close() asked
+10:47:08 AM node=21921 file=page.b3198-portraits.test.ts mem=3758MB browser 21921.3 DISCONNECTED, after its close() was asked
+10:47:46 AM node=23718 file=page.b3531-worker.test.ts mem=5020MB browser 23718.1 launched
+10:49:49 AM node=23718 file=page.b3531-worker.test.ts mem=4806MB browser 23718.1 close() asked
+10:49:49 AM node=23718 file=page.b3531-worker.test.ts mem=4874MB browser 23718.1 DISCONNECTED, after its close() was asked
+10:49:51 AM node=25032 file=page.b3635-reload.test.ts mem=5042MB browser 25032.1 launched
+10:52:26 AM node=25032 file=page.b3635-reload.test.ts mem=3457MB browser 25032.1 page 1 CLOSED, no close() asked of it or of its browser
+10:53:51 AM node=25032 file=page.b3635-reload.test.ts mem=4717MB browser 25032.1 page 1 CLOSED, no close() asked of it or of its browser
+10:54:09 AM node=25032 file=page.b3635-reload.test.ts mem=3930MB browser 25032.1 page 1 CLOSED, no close() asked of it or of its browser
+10:56:56 AM node=25032 file=page.b3635-reload.test.ts mem=2668MB browser 25032.1 page 1 CLOSED, no close() asked of it or of its browser
+10:58:26 AM node=25032 file=page.b3635-reload.test.ts mem=3693MB browser 25032.1 page 1 CLOSED, no close() asked of it or of its browser
+10:58:52 AM node=25032 file=page.b3635-reload.test.ts mem=3933MB browser 25032.1 page 1 CLOSED, no close() asked of it or of its browser
+10:58:52 AM node=25032 file=page.b3635-reload.test.ts mem=4010MB browser 25032.1 close() asked
+10:58:52 AM node=25032 file=page.b3635-reload.test.ts mem=4667MB browser 25032.1 DISCONNECTED, after its close() was asked
+10:58:57 AM node=29164 file=page.b4045-reloadparts.test.ts mem=5025MB browser 29164.1 launched
+11:01:45 AM node=29164 file=page.b4045-reloadparts.test.ts mem=2910MB browser 29164.1 close() asked
+11:02:15 AM node=29164 file=page.b4045-reloadparts.test.ts mem=4197MB browser 29164.1 DISCONNECTED, after its close() was asked
+11:02:15 AM node=29164 file=page.b4045-reloadparts.test.ts mem=5102MB browser 29164.2 launched
+11:02:47 AM node=29164 file=page.b4045-reloadparts.test.ts mem=3400MB browser 29164.2 close() asked
+11:02:53 AM node=29164 file=page.b4045-reloadparts.test.ts mem=4952MB browser 29164.2 DISCONNECTED, after its close() was asked
+11:02:53 AM node=29164 file=page.b4045-reloadparts.test.ts mem=5107MB browser 29164.3 launched
+11:03:26 AM node=29164 file=page.b4045-reloadparts.test.ts mem=3843MB browser 29164.3 close() asked
+11:03:31 AM node=29164 file=page.b4045-reloadparts.test.ts mem=4923MB browser 29164.3 DISCONNECTED, after its close() was asked
+11:03:37 AM node=31732 file=page.b4797-uploads.test.ts mem=5035MB browser 31732.1 launched
+11:09:34 AM node=31732 file=page.b4797-uploads.test.ts mem=3735MB browser 31732.1 close() asked
+11:09:34 AM node=31732 file=page.b4797-uploads.test.ts mem=4181MB browser 31732.1 DISCONNECTED, after its close() was asked
+11:09:43 AM node=3392 file=page.b5071-heldframe.test.ts mem=5020MB browser 3392.1 launched
+11:09:59 AM node=3392 file=page.b5071-heldframe.test.ts mem=4499MB browser 3392.1 close() asked
+11:09:59 AM node=3392 file=page.b5071-heldframe.test.ts mem=4976MB browser 3392.1 DISCONNECTED, after its close() was asked
+11:09:59 AM node=3392 file=page.b5071-heldframe.test.ts mem=5099MB browser 3392.2 launched
+11:10:16 AM node=3392 file=page.b5071-heldframe.test.ts mem=4518MB browser 3392.2 close() asked
+11:10:16 AM node=3392 file=page.b5071-heldframe.test.ts mem=4984MB browser 3392.2 DISCONNECTED, after its close() was asked
+11:10:16 AM node=3392 file=page.b5071-heldframe.test.ts mem=5100MB browser 3392.3 launched
+11:10:32 AM node=3392 file=page.b5071-heldframe.test.ts mem=4513MB browser 3392.3 close() asked
+11:10:32 AM node=3392 file=page.b5071-heldframe.test.ts mem=4955MB browser 3392.3 DISCONNECTED, after its close() was asked
+11:10:35 AM node=4215 file=page.contextlost.test.ts mem=4971MB browser 4215.1 launched
+11:11:58 AM node=4215 file=page.contextlost.test.ts mem=3356MB browser 4215.1 close() asked
+11:12:00 AM node=4215 file=page.contextlost.test.ts mem=4569MB browser 4215.1 DISCONNECTED, after its close() was asked
+11:12:06 AM node=5128 file=page.firstframe.test.ts mem=4972MB browser 5128.1 launched
+11:17:37 AM node=5128 file=page.firstframe.test.ts mem=3315MB browser 5128.1 close() asked
+11:18:07 AM node=5128 file=page.firstframe.test.ts mem=4719MB browser 5128.1 DISCONNECTED, after its close() was asked
+11:18:08 AM node=5128 file=page.firstframe.test.ts mem=4845MB browser 5128.2 launched
+11:19:34 AM node=5128 file=page.firstframe.test.ts mem=3461MB browser 5128.2 close() asked
+11:19:38 AM node=5128 file=page.firstframe.test.ts mem=4611MB browser 5128.2 DISCONNECTED, after its close() was asked
+11:19:45 AM node=8880 file=page.opaquesort.test.ts mem=4412MB browser 8880.1 launched
+11:20:01 AM node=8880 file=page.opaquesort.test.ts mem=3763MB browser 8880.2 launched
+11:20:25 AM node=8880 file=page.opaquesort.test.ts mem=3275MB browser 8880.2 close() asked
+11:20:25 AM node=8880 file=page.opaquesort.test.ts mem=3710MB browser 8880.2 DISCONNECTED, after its close() was asked
+11:20:25 AM node=8880 file=page.opaquesort.test.ts mem=4105MB browser 8880.3 launched
+11:20:49 AM node=8880 file=page.opaquesort.test.ts mem=3323MB browser 8880.3 close() asked
+11:20:49 AM node=8880 file=page.opaquesort.test.ts mem=4033MB browser 8880.3 DISCONNECTED, after its close() was asked
+11:20:49 AM node=8880 file=page.opaquesort.test.ts mem=4151MB browser 8880.4 launched
+11:21:13 AM node=8880 file=page.opaquesort.test.ts mem=3325MB browser 8880.4 close() asked
+11:21:13 AM node=8880 file=page.opaquesort.test.ts mem=3768MB browser 8880.4 DISCONNECTED, after its close() was asked
+11:21:13 AM node=8880 file=page.opaquesort.test.ts mem=4224MB browser 8880.1 close() asked
+11:21:13 AM node=8880 file=page.opaquesort.test.ts mem=4777MB browser 8880.1 DISCONNECTED, after its close() was asked
+11:21:13 AM node=8880 file=page.opaquesort.test.ts mem=4907MB browser 8880.5 launched
+11:21:40 AM node=8880 file=page.opaquesort.test.ts mem=4056MB browser 8880.5 close() asked
+11:21:40 AM node=8880 file=page.opaquesort.test.ts mem=4507MB browser 8880.5 DISCONNECTED, after its close() was asked
+11:21:41 AM node=8880 file=page.opaquesort.test.ts mem=4910MB browser 8880.6 launched
+11:21:55 AM node=8880 file=page.opaquesort.test.ts mem=4038MB browser 8880.7 launched
+11:23:10 AM node=8880 file=page.opaquesort.test.ts mem=2064MB browser 8880.7 close() asked
+11:23:10 AM node=8880 file=page.opaquesort.test.ts mem=2751MB browser 8880.7 DISCONNECTED, after its close() was asked
+11:23:11 AM node=8880 file=page.opaquesort.test.ts mem=4146MB browser 8880.8 launched
+11:24:24 AM node=8880 file=page.opaquesort.test.ts mem=1973MB browser 8880.8 close() asked
+11:24:24 AM node=8880 file=page.opaquesort.test.ts mem=3036MB browser 8880.8 DISCONNECTED, after its close() was asked
+11:24:25 AM node=8880 file=page.opaquesort.test.ts mem=4149MB browser 8880.9 launched
+11:25:39 AM node=8880 file=page.opaquesort.test.ts mem=2070MB browser 8880.9 close() asked
+11:25:39 AM node=8880 file=page.opaquesort.test.ts mem=2707MB browser 8880.9 DISCONNECTED, after its close() was asked
+11:25:40 AM node=8880 file=page.opaquesort.test.ts mem=4210MB browser 8880.6 close() asked
+11:25:40 AM node=8880 file=page.opaquesort.test.ts mem=4787MB browser 8880.6 DISCONNECTED, after its close() was asked
+11:25:41 AM node=8880 file=page.opaquesort.test.ts mem=4910MB browser 8880.10 launched
+11:28:39 AM node=8880 file=page.opaquesort.test.ts mem=2696MB browser 8880.10 close() asked
+11:28:39 AM node=8880 file=page.opaquesort.test.ts mem=3393MB browser 8880.10 DISCONNECTED, after its close() was asked
+11:28:42 AM node=13724 file=page.prebake.test.ts mem=5023MB browser 13724.1 launched
+11:29:20 AM node=13724 file=page.prebake.test.ts mem=4749MB browser 13724.1 close() asked
+11:29:20 AM node=13724 file=page.prebake.test.ts mem=4914MB browser 13724.1 DISCONNECTED, after its close() was asked
+11:29:21 AM node=13724 file=page.prebake.test.ts mem=4570MB browser 13724.2 launched
+11:29:30 AM node=13724 file=page.prebake.test.ts mem=3917MB browser 13724.2 close() asked
+11:29:38 AM node=13724 file=page.prebake.test.ts mem=4731MB browser 13724.2 DISCONNECTED, after its close() was asked
+11:29:38 AM node=13724 file=page.prebake.test.ts mem=4884MB browser 13724.3 launched
+11:29:47 AM node=13724 file=page.prebake.test.ts mem=3891MB browser 13724.3 close() asked
+11:29:54 AM node=13724 file=page.prebake.test.ts mem=4719MB browser 13724.3 DISCONNECTED, after its close() was asked
+11:29:57 AM node=14738 file=page.seatpress.test.ts mem=4952MB browser 14738.1 launched
+11:30:20 AM node=14738 file=page.seatpress.test.ts mem=3466MB browser 14738.1 close() asked
+11:30:24 AM node=14738 file=page.seatpress.test.ts mem=4575MB browser 14738.1 DISCONNECTED, after its close() was asked
+11:30:28 AM node=15161 file=page.settier.test.ts mem=4579MB browser 15161.1 launched
+11:31:12 AM node=15161 file=page.settier.test.ts mem=2849MB browser 15161.1 close() asked
+11:31:12 AM node=15161 file=page.settier.test.ts mem=3475MB browser 15161.1 DISCONNECTED, after its close() was asked
+11:31:12 AM node=15161 file=page.settier.test.ts mem=4940MB browser 15161.2 launched
+11:32:21 AM node=15161 file=page.settier.test.ts mem=3091MB browser 15161.2 close() asked
+11:32:21 AM node=15161 file=page.settier.test.ts mem=3442MB browser 15161.2 DISCONNECTED, after its close() was asked
+11:32:21 AM node=15161 file=page.settier.test.ts mem=4933MB browser 15161.3 launched
+11:32:36 AM node=15161 file=page.settier.test.ts mem=4095MB browser 15161.3 close() asked
+11:32:36 AM node=15161 file=page.settier.test.ts mem=4594MB browser 15161.3 DISCONNECTED, after its close() was asked
+11:32:36 AM node=15161 file=page.settier.test.ts mem=4938MB browser 15161.4 launched
+11:34:11 AM node=15161 file=page.settier.test.ts mem=2595MB browser 15161.4 close() asked
+11:34:11 AM node=15161 file=page.settier.test.ts mem=3262MB browser 15161.4 DISCONNECTED, after its close() was asked
+11:34:14 AM node=17783 file=page.soundlist.test.ts mem=4949MB browser 17783.1 launched
+11:34:18 AM node=17783 file=page.soundlist.test.ts mem=4234MB browser 17783.2 launched
+11:34:28 AM node=17783 file=page.soundlist.test.ts mem=3339MB browser 17783.1 close() asked
+11:34:28 AM node=17783 file=page.soundlist.test.ts mem=3575MB browser 17783.1 DISCONNECTED, after its close() was asked
+11:34:28 AM node=17783 file=page.soundlist.test.ts mem=3708MB browser 17783.2 close() asked
+11:34:35 AM node=17783 file=page.soundlist.test.ts mem=4611MB browser 17783.2 DISCONNECTED, after its close() was asked
+11:34:38 AM node=18378 file=page.test.ts mem=4960MB browser 18378.1 launched
+11:34:41 AM node=18378 file=page.test.ts mem=4604MB browser 18378.1 close() asked
+11:34:41 AM node=18378 file=page.test.ts mem=4673MB browser 18378.1 DISCONNECTED, after its close() was asked
+11:34:42 AM node=18378 file=page.test.ts mem=4748MB browser 18378.2 launched
+11:34:43 AM node=18378 file=page.test.ts mem=4591MB browser 18378.2 close() asked
+11:34:43 AM node=18378 file=page.test.ts mem=4645MB browser 18378.2 DISCONNECTED, after its close() was asked
+11:34:43 AM node=18378 file=page.test.ts mem=4748MB browser 18378.3 launched
+11:34:44 AM node=18378 file=page.test.ts mem=4617MB browser 18378.3 close() asked
+11:34:44 AM node=18378 file=page.test.ts mem=4678MB browser 18378.3 DISCONNECTED, after its close() was asked
+11:34:44 AM node=18378 file=page.test.ts mem=4748MB browser 18378.4 launched
+11:34:45 AM node=18378 file=page.test.ts mem=4623MB browser 18378.4 close() asked
+11:34:45 AM node=18378 file=page.test.ts mem=4678MB browser 18378.4 DISCONNECTED, after its close() was asked
+11:34:46 AM node=18378 file=page.test.ts mem=4744MB browser 18378.5 launched
+11:34:47 AM node=18378 file=page.test.ts mem=4532MB browser 18378.5 close() asked
+11:34:47 AM node=18378 file=page.test.ts mem=4646MB browser 18378.5 DISCONNECTED, after its close() was asked
+11:34:47 AM node=18378 file=page.test.ts mem=4719MB browser 18378.6 launched
+11:34:47 AM node=18378 file=page.test.ts mem=4624MB browser 18378.6 close() asked
+11:34:47 AM node=18378 file=page.test.ts mem=4660MB browser 18378.6 DISCONNECTED, after its close() was asked
+11:34:48 AM node=18378 file=page.test.ts mem=4722MB browser 18378.7 launched
+11:34:49 AM node=18378 file=page.test.ts mem=4586MB browser 18378.7 close() asked
+11:34:49 AM node=18378 file=page.test.ts mem=4647MB browser 18378.7 DISCONNECTED, after its close() was asked
+11:34:49 AM node=18378 file=page.test.ts mem=4725MB browser 18378.8 launched
+11:34:50 AM node=18378 file=page.test.ts mem=4513MB browser 18378.9 launched
+11:34:51 AM node=18378 file=page.test.ts mem=4382MB browser 18378.8 close() asked
+11:34:51 AM node=18378 file=page.test.ts mem=4435MB browser 18378.8 DISCONNECTED, after its close() was asked
+11:34:51 AM node=18378 file=page.test.ts mem=4579MB browser 18378.9 close() asked
+11:34:51 AM node=18378 file=page.test.ts mem=4654MB browser 18378.9 DISCONNECTED, after its close() was asked
+11:34:51 AM node=18378 file=page.test.ts mem=4722MB browser 18378.10 launched
+11:34:52 AM node=18378 file=page.test.ts mem=4591MB browser 18378.10 close() asked
+11:34:52 AM node=18378 file=page.test.ts mem=4661MB browser 18378.10 DISCONNECTED, after its close() was asked
+11:34:52 AM node=18378 file=page.test.ts mem=4715MB browser 18378.11 launched
+11:34:53 AM node=18378 file=page.test.ts mem=4566MB browser 18378.12 launched
+11:34:54 AM node=18378 file=page.test.ts mem=4447MB browser 18378.11 close() asked
+11:34:55 AM node=18378 file=page.test.ts mem=4502MB browser 18378.11 DISCONNECTED, after its close() was asked
+11:34:55 AM node=18378 file=page.test.ts mem=4663MB browser 18378.12 close() asked
+11:34:55 AM node=18378 file=page.test.ts mem=4718MB browser 18378.12 DISCONNECTED, after its close() was asked
+11:34:55 AM node=18378 file=page.test.ts mem=4788MB browser 18378.13 launched
+11:34:56 AM node=18378 file=page.test.ts mem=4660MB browser 18378.13 close() asked
+11:34:56 AM node=18378 file=page.test.ts mem=4712MB browser 18378.13 DISCONNECTED, after its close() was asked
+11:34:56 AM node=18378 file=page.test.ts mem=4788MB browser 18378.14 launched
+11:35:14 AM node=18378 file=page.test.ts mem=3791MB browser 18378.14 close() asked
+11:35:18 AM node=18378 file=page.test.ts mem=4523MB browser 18378.14 DISCONNECTED, after its close() was asked
+11:35:18 AM node=18378 file=page.test.ts mem=4717MB browser 18378.15 launched
+11:35:28 AM node=18378 file=page.test.ts mem=3802MB browser 18378.15 close() asked
+11:35:42 AM node=18378 file=page.test.ts mem=4674MB browser 18378.15 DISCONNECTED, after its close() was asked
+11:35:42 AM node=18378 file=page.test.ts mem=4824MB browser 18378.16 launched
+11:35:54 AM node=18378 file=page.test.ts mem=3647MB browser 18378.16 close() asked
+11:36:09 AM node=18378 file=page.test.ts mem=4661MB browser 18378.16 DISCONNECTED, after its close() was asked
+11:36:09 AM node=18378 file=page.test.ts mem=4870MB browser 18378.17 launched
+11:36:28 AM node=18378 file=page.test.ts mem=3429MB browser 18378.17 close() asked
+11:36:28 AM node=18378 file=page.test.ts mem=4315MB browser 18378.17 DISCONNECTED, after its close() was asked
+11:36:29 AM node=18378 file=page.test.ts mem=4829MB browser 18378.18 launched
+11:36:41 AM node=18378 file=page.test.ts mem=3713MB browser 18378.18 close() asked
+11:36:47 AM node=18378 file=page.test.ts mem=4661MB browser 18378.18 DISCONNECTED, after its close() was asked
+11:36:47 AM node=18378 file=page.test.ts mem=4825MB browser 18378.19 launched
+11:36:52 AM node=18378 file=page.test.ts mem=4195MB browser 18378.19 close() asked
+11:36:52 AM node=18378 file=page.test.ts mem=4661MB browser 18378.19 DISCONNECTED, after its close() was asked
+11:36:52 AM node=18378 file=page.test.ts mem=4812MB browser 18378.20 launched
+11:36:56 AM node=18378 file=page.test.ts mem=4147MB browser 18378.20 close() asked
+11:36:56 AM node=18378 file=page.test.ts mem=4653MB browser 18378.20 DISCONNECTED, after its close() was asked
+11:36:57 AM node=18378 file=page.test.ts mem=4897MB browser 18378.1 close() asked
+11:36:57 AM node=18378 file=page.test.ts mem=4897MB browser 18378.2 close() asked
+11:36:57 AM node=18378 file=page.test.ts mem=4897MB browser 18378.3 close() asked
+11:36:57 AM node=18378 file=page.test.ts mem=4897MB browser 18378.4 close() asked
+11:36:57 AM node=18378 file=page.test.ts mem=4897MB browser 18378.5 close() asked
+11:36:57 AM node=18378 file=page.test.ts mem=4897MB browser 18378.6 close() asked
+11:36:57 AM node=18378 file=page.test.ts mem=4897MB browser 18378.7 close() asked
+11:36:57 AM node=18378 file=page.test.ts mem=4897MB browser 18378.8 close() asked
+11:36:57 AM node=18378 file=page.test.ts mem=4897MB browser 18378.9 close() asked
+11:36:57 AM node=18378 file=page.test.ts mem=4897MB browser 18378.10 close() asked
+11:36:57 AM node=18378 file=page.test.ts mem=4897MB browser 18378.11 close() asked
+11:36:57 AM node=18378 file=page.test.ts mem=4897MB browser 18378.12 close() asked
+11:36:57 AM node=18378 file=page.test.ts mem=4897MB browser 18378.13 close() asked
+11:36:57 AM node=18378 file=page.test.ts mem=4897MB browser 18378.14 close() asked
+11:36:57 AM node=18378 file=page.test.ts mem=4897MB browser 18378.15 close() asked
+11:36:57 AM node=18378 file=page.test.ts mem=4897MB browser 18378.16 close() asked
+11:36:57 AM node=18378 file=page.test.ts mem=4897MB browser 18378.17 close() asked
+11:36:57 AM node=18378 file=page.test.ts mem=4897MB browser 18378.18 close() asked
+11:36:57 AM node=18378 file=page.test.ts mem=4897MB browser 18378.19 close() asked
+11:36:57 AM node=18378 file=page.test.ts mem=4897MB browser 18378.20 close() asked

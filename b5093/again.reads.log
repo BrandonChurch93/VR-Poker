@@ -1,0 +1,27 @@
+tree 35f96926079a uncommitted 0 start 10:43:05 AM
+tests/page.b2821.test.ts [browser] exit 0 10:43:05 AM to 10:45:04 AM |  Tests 5 passed (5) |  Duration 117.00s (tra | lowest memory available 2640 MB | browser exits: 1 seen, 0 not clean
+tests/page.b2939-packs.test.ts [unit] exit 0 10:45:04 AM to 10:45:06 AM |  Tests 3 passed (3) |  Duration 613ms (trans | lowest memory available 5134 MB | browser exits: 0 seen, 0 not clean
+tests/page.b3131-idlewire.test.ts [browser] exit 0 10:45:06 AM to 10:45:40 AM |  Tests 2 passed (2) |  Duration 33.02s (tran | lowest memory available 3685 MB | browser exits: 1 seen, 0 not clean
+tests/page.b3153-facespack.test.ts [unit] exit 0 10:45:41 AM to 10:45:48 AM |  Tests 4 passed (4) |  Duration 6.09s (trans | lowest memory available 5013 MB | browser exits: 0 seen, 0 not clean
+tests/page.b3198-portraits.test.ts [browser] exit 0 10:45:48 AM to 10:47:08 AM |  Tests 3 passed (3) |  Duration 77.86s (tran | lowest memory available 3412 MB | browser exits: 3 seen, 0 not clean
+tests/page.b3343-brandstrings.test.ts [unit] exit 0 10:47:08 AM to 10:47:12 AM |  Tests 2 passed (2) |  Duration 2.01s (trans | lowest memory available 5157 MB | browser exits: 0 seen, 0 not clean
+tests/page.b3361-unreadkeys.test.ts [unit] exit 0 10:47:12 AM to 10:47:18 AM |  Tests 6 passed (6) |  Duration 4.82s (trans | lowest memory available 4779 MB | browser exits: 0 seen, 0 not clean
+tests/page.b3389-unreadstrings.test.ts [unit] exit 0 10:47:18 AM to 10:47:43 AM |  Tests 6 passed (6) |  Duration 23.34s (tran | lowest memory available 3378 MB | browser exits: 0 seen, 0 not clean
+tests/page.b3531-worker.test.ts [browser] exit 0 10:47:43 AM to 10:49:49 AM |  Tests 4 passed (4) |  Duration 124.23s (tra | lowest memory available 2568 MB | browser exits: 1 seen, 0 not clean
+tests/page.b3635-reload.test.ts [browser] exit 1 10:49:49 AM to 10:58:53 AM |  Tests 2 failed | 3 passed (5) |  Duration 542.17s (tra | lowest memory available 2322 MB | browser exits: 1 seen, 0 not clean
+tests/page.b3663-opusfiles.test.ts [unit] exit 0 10:58:53 AM to 10:58:55 AM |  Tests 2 passed (2) |  Duration 597ms (trans | lowest memory available 5128 MB | browser exits: 0 seen, 0 not clean
+tests/page.b4045-reloadparts.test.ts [browser] exit 0 10:58:55 AM to 11:03:31 AM |  Tests 4 passed (4) |  Duration 274.64s (tra | lowest memory available 2391 MB | browser exits: 3 seen, 1 not clean
+tests/page.b4130-brandshown.test.ts [unit] exit 0 11:03:31 AM to 11:03:34 AM |  Tests 5 passed (5) |  Duration 1.78s (trans | lowest memory available 5146 MB | browser exits: 0 seen, 0 not clean
+tests/page.b4797-uploads.test.ts [browser] exit 0 11:03:34 AM to 11:09:34 AM |  Tests 2 passed (2) |  Duration 358.29s (tra | lowest memory available 2336 MB | browser exits: 1 seen, 0 not clean
+tests/page.b4837-diststamp.test.ts [unit] exit 0 11:09:34 AM to 11:09:40 AM |  Tests 8 passed (8) |  Duration 3.85s (trans | lowest memory available 5115 MB | browser exits: 0 seen, 0 not clean
+tests/page.b5071-heldframe.test.ts [browser] exit 0 11:09:40 AM to 11:10:32 AM |  Tests 3 passed (3) |  Duration 50.99s (tran | lowest memory available 4050 MB | browser exits: 3 seen, 0 not clean
+tests/page.contextlost.test.ts [browser] exit 0 11:10:32 AM to 11:12:00 AM |  Tests 3 passed (3) |  Duration 86.01s (tran | lowest memory available 3127 MB | browser exits: 1 seen, 0 not clean
+tests/page.defer-load.test.ts [unit] exit 0 11:12:00 AM to 11:12:04 AM |  Tests 10 passed (10) |  Duration 2.38s (trans | lowest memory available 5134 MB | browser exits: 0 seen, 0 not clean
+tests/page.firstframe.test.ts [browser] exit 0 11:12:04 AM to 11:19:39 AM |  Tests 9 passed (9) |  Duration 453.43s (tra | lowest memory available 1904 MB | browser exits: 2 seen, 1 not clean
+tests/page.opaquesort.test.ts [browser] exit 0 11:19:39 AM to 11:28:39 AM |  Tests 5 passed (5) |  Duration 538.69s (tra | lowest memory available 1804 MB | browser exits: 10 seen, 0 not clean
+tests/page.prebake.test.ts [browser] exit 0 11:28:39 AM to 11:29:54 AM |  Tests 4 passed (4) |  Duration 73.69s (tran | lowest memory available 3727 MB | browser exits: 3 seen, 0 not clean
+tests/page.seatpress.test.ts [browser] exit 0 11:29:54 AM to 11:30:24 AM |  Tests 2 passed (2) |  Duration 28.17s (tran | lowest memory available 3455 MB | browser exits: 1 seen, 0 not clean
+tests/page.settier.test.ts [browser] exit 0 11:30:24 AM to 11:34:11 AM |  Tests 2 passed (2) |  Duration 225.41s (tra | lowest memory available 2472 MB | browser exits: 4 seen, 0 not clean
+tests/page.soundlist.test.ts [browser] exit 0 11:34:11 AM to 11:34:36 AM |  Tests 2 passed (2) |  Duration 22.73s (tran | lowest memory available 3312 MB | browser exits: 2 seen, 0 not clean
+tests/page.test.ts [browser] exit 0 11:34:36 AM to 11:36:57 AM |  Tests 16 passed (16) |  Duration 139.61s (tra | lowest memory available 3409 MB | browser exits: 20 seen, 0 not clean
+DONE 11:36:57 AM

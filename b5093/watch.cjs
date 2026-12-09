@@ -34,14 +34,18 @@ if (LOG && process.env.M2_PW) {
         const pc = p.close;
         p.close = function (...x) { pasked = true; return pc.apply(this, x); };
         p.on("crash", () => w(`browser ${id} page ${k} CRASH`));
-        p.on("close", () => { if (!asked && !pasked) w(`browser ${id} page ${k} CLOSED, no close() asked of it or of its browser`); });
+        p.on("close", () => {
+          let casked = false;
+          try { casked = !!p.context().__m2asked; } catch {}
+          if (!asked && !pasked && !casked) w(`browser ${id} page ${k} CLOSED, no close() asked of it, of its context or of its browser`);
+        });
       };
       const watchCtx = (ctx) => {
         if (ctx.__m2) return;
         ctx.__m2 = true;
         let k = 0, casked = false;
         const cc = ctx.close;
-        ctx.close = function (...x) { casked = true; return cc.apply(this, x); };
+        ctx.close = function (...x) { casked = true; ctx.__m2asked = true; return cc.apply(this, x); };
         ctx.on("page", (p) => watchPage(p, ++k));
         ctx.on("close", () => { if (!asked && !casked) w(`browser ${id} context CLOSED, no close() asked of it or of its browser`); });
         for (const p of ctx.pages()) watchPage(p, ++k);
