@@ -981,7 +981,13 @@ export const qWayTurn = (a: Quat, b: Quat, s: number, steps: number, open = fals
   return qUnit(qMul(qAxis(t.about, t.swing * swingAt), qMul(qAxis(t.na, t.twist * twistAt), a)));
 };
 
-/** The ticks on which a way goes on, of its FAN_WAY_TICKS: three in four (the fourth is the man's body's step: `stepFanWays`). */
+/**
+ * The steps the way's turn is laid over (`qWayTurn`): three in four of FAN_WAY_TICKS. Until the fan's fourth
+ * form (the lead's B5261 (2), Dec 9, 2026) that was the count of ticks a man's way went on, each a ninth of the
+ * way. It is KEPT as it was, so a card at a share of its way is turned as it was at that share, and a card put
+ * on a path in the middle of its way goes on from the turn it had (`rideWayPose`). A tick the way goes on now
+ * takes a twelfth of it (`stepFanWays`), so the way's own turn in a tick is 3/4 of WAY_TURN_DEGREES at the most.
+ */
 const WAY_TURN_STEPS = (FAN_WAY_TICKS * 3) / 4;
 /**
  * A fan card on its way: `share` of the straight line from its place in the row to its place in the hand (0 the
@@ -1103,8 +1109,8 @@ export const wayFromOf = (t: Readonly<Thing>): { seat: SeatName; i: number; n: n
  * the way's own rule (`qWayTurn`, as `fanWayPose` turns a card of the row at the same share of its way, so a
  * card put on a path in the middle of its way up or down goes on from the turn it had), from the fan as his
  * hand held it (`inHand`) to the path's turn, going round as a card of his row would (`lying`: the turn of a
- * card lying in his row). Its way is 12 ticks or more and takes a step on every tick, where the row's way
- * takes 9: so its turn in a tick is 3/4 of WAY_TURN_DEGREES at the most, with the path's own turn of the card
+ * card lying in his row). Its way is 12 ticks or more and takes a step on every tick, where the turn's rule
+ * is laid over 9 (WAY_TURN_STEPS): so its turn in a tick is 3/4 of WAY_TURN_DEGREES at the most, with the path's own turn of the card
  * beside it. Until this rule (the lead's B1037 (2), Dec 5, 2026) it kept the path's turn while its middle was
  * farther than 0.13 m from his left hold and took the whole turn inside that: MEASURED on the list-read
  * nights of seeds 2, 5 and 9, of the steps of such cards as drawn, over 30 degrees in a tick Sal 161 of 873,
@@ -1164,7 +1170,7 @@ const salSliceBefore = (s: SalCardActionState): SalCardActionState | null => {
  * One tick of the ways of the men's cards between row and hand. `data.fanUp` is how many ticks of the way from
  * its place in the row (0) to its place in the hand (FAN_WAY_TICKS) a card has gone; it is written where the
  * card is taken up (`takeRowUp`: 0) or laid down (`layFanOnItsWay`: FAN_WAY_TICKS), goes one a tick toward the end
- * its spot names (a man's: none on a tick his body steps and a third more on the others, see below), and is
+ * its spot names (a man's: none on a tick his body steps and one on each of the others, see below), and is
  * taken off there: a card with none is at the end its spot names. Kept in the world, so
  * the drawer keeps nothing: a fan laid down in the middle of its way up goes down from where it had got to.
  * The world's own place of the card (`t.p`) goes the same way: on the straight line between where it lies in
@@ -1176,13 +1182,13 @@ export const stepFanWays = (things: ThingsSlice, bodySteps?: (seat: SeatName) =>
   const seats = new Set<SeatName>();
   const landed: Thing[] = [];
   // How much of the way a card of the seat goes on this tick, in ticks of the way: 1 for a seat with no built
-  // body; for a man none on the tick his body steps and `ticksPerStep / (ticksPerStep - 1)` on the others.
+  // body; for a man none on the tick his body steps and 1 on the others (the fan's fourth form, below).
   const shares = new Map<SeatName, number>();
   const shareOf = (seat: SeatName): number => {
     let share = shares.get(seat);
     if (share === undefined) {
       const stepsNow = ticksPerStep > 1 ? (bodySteps?.(seat) ?? null) : null;
-      shares.set(seat, (share = stepsNow === null ? 1 : stepsNow ? 0 : ticksPerStep / (ticksPerStep - 1)));
+      shares.set(seat, (share = stepsNow ? 0 : 1));
     }
     return share;
   };
@@ -1208,9 +1214,15 @@ export const stepFanWays = (things: ThingsSlice, bodySteps?: (seat: SeatName) =>
     // the way up takes `s` of that step with it. MEASURED Dec 5, 2026, the list-read night of seed 2 with
     // Sal's b5a45067: five cards of his at 8 of 12 of a way of 396 mm (33 mm a tick) went 59.6 to 60.4 mm on
     // the tick his hold stepped 38.1 mm ("look at his cards.2", tick 10380), ten such steps in the night. So
-    // on that tick the card goes with the hand alone, and on the three ticks between two steps of his it
-    // goes four ticks' worth of the way: the way is still FAN_WAY_TICKS ticks long while he keeps to one
-    // action (a tick more or less where he begins another on the way).
+    // on that tick the card goes with the hand alone.
+    // THE FAN'S FOURTH FORM (the lead's B5261 (2) and B5317 (4), Dec 9, 2026; the bars as words in
+    // pipeline/look/bench/table_tools/fan-fourth-form.BARS.md). Until it the card went four ticks' worth of the
+    // way on the three ticks between two steps of his, a ninth of the way a tick. MEASURED on the line
+    // ab14c7dc, the list-read night of seed 2, rough (tests/table.fansteps and tests/table.loosesteps at
+    // 86666dfd): 881 of Sal's 6,450 steps on a tick of a way over 50 mm, the largest 55.83 mm. Now it goes
+    // ONE tick's worth, a twelfth of the way, on each tick his body does not step: the way goes on on
+    // FAN_WAY_TICKS ticks and is over 4 * FAN_WAY_TICKS / 3 ticks after it began while he keeps to one action
+    // (a tick more or less where he begins another on the way).
     const share = on ? shareOf(t.data.seat as SeatName) : 1;
     if (on && share === 0) {
       seats.add(t.data.seat as SeatName);
@@ -1277,15 +1289,26 @@ const SAL_FAN_LOOK_TICKS = FAN_WAY_TICKS * 3;
 
 /**
  * How far Sal's fan is from his row to his hand at a tick by what he plays: 0 in the row, 1 in the hand. Each
- * tick it goes 1 / FAN_WAY_TICKS toward where `salLaysCardsDown` has it, the tick it changes included. From his
+ * tick it goes toward where `salLaysCardsDown` has it, the tick it changes included: up by 1 / FAN_WAY_TICKS a
+ * tick; DOWN AS THE WORLD'S WAY GOES (`stepFanWays`, the fan's fourth form): by 1 / FAN_WAY_TICKS on a tick his
+ * body does not step and not at all on a tick it steps. From his
  * state and the tick alone: his starts before this one are read back through `before` and `befores`, which
  * keep 9 puppet steps; what is older is not known here, and the drawer takes the lesser of this and the card's
  * own `fanUpOf`. It is what is drawn on the tick he starts to lay his fan down, before the table's step has
  * laid it (`syncSalFan`), and in a world that is drawn and not stepped.
+ * WHY DOWN GOES SO (the lead's B5183 (3) and B5261 (2)): he starts to lay his fan down on the tick he begins an
+ * action, and that is a tick his body steps; the card was drawn with his hold's whole step AND a twelfth of its
+ * way on it. MEASURED Dec 9, 2026 on ab14c7dc, the list-read night of seed 2, rough (tests/table.loosesteps at
+ * 86666dfd): on the 36 such ticks a card of his went 0.22 to 60.52 mm, over 50 mm on 4 and over 60 mm on 1
+ * (tick 31056, his hold 26.53 mm of it). Up is left as it was: there the world's own way is the lesser of the
+ * two on every tick, and this never holds a card back.
  */
 export const salFanUp = (sal: SalCardActionState | null | undefined, tick: number, ticksPerStep = DEFAULT_TICKS_PER_STEP): number => {
   if (!sal) return 1;
+  // Does his body step on tick `t` of the slice he was in then: on the whole puppet steps from that action's start.
+  const bodySteps = (slice: SalCardActionState, t: number): boolean => ticksPerStep > 1 && Number.isFinite(slice.actionSince) && (((t - slice.actionSince) % ticksPerStep) + ticksPerStep) % ticksPerStep === 0;
   const downs: boolean[] = [salLaysCardsDown(sal, tick, ticksPerStep)];
+  const bodies: boolean[] = [bodySteps(sal, tick)];
   let slice: SalCardActionState = sal;
   for (let ago = 1; ago <= SAL_FAN_LOOK_TICKS; ago += 1) {
     const t = tick - ago;
@@ -1300,10 +1323,15 @@ export const salFanUp = (sal: SalCardActionState | null | undefined, tick: numbe
     }
     // Before the oldest start that is kept, the fan is taken to have stood as it stood at that start.
     downs.push(known ? salLaysCardsDown(slice, t, ticksPerStep) : downs[downs.length - 1]!);
+    bodies.push(known ? bodySteps(slice, t) : false);
   }
-  let up = downs[downs.length - 1] ? 0 : 1;
-  for (let ago = downs.length - 2; ago >= 0; ago -= 1) up = downs[ago] ? Math.max(0, up - 1 / FAN_WAY_TICKS) : Math.min(1, up + 1 / FAN_WAY_TICKS);
-  return up;
+  // In ticks of the way, as `data.fanUp` is kept: whole ticks, and the row is 0.
+  let up = downs[downs.length - 1] ? 0 : FAN_WAY_TICKS;
+  for (let ago = downs.length - 2; ago >= 0; ago -= 1) {
+    if (!downs[ago]) up = Math.min(FAN_WAY_TICKS, up + 1);
+    else if (!bodies[ago]) up = Math.max(0, up - 1);
+  }
+  return up / FAN_WAY_TICKS;
 };
 
 /** The fan is laid down as a row again at the seat's own places, face down or face up, by rule. */
