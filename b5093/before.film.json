@@ -1,0 +1,56 @@
+{
+ "tree": "/home/user/workspace/wt-e9c",
+ "dist": "/dev/shm/dry-tip",
+ "tier": "film",
+ "width": 480,
+ "height": 270,
+ "view": "room.v1",
+ "preset": "hand.before-draw",
+ "seed": 1987,
+ "by": "the line of tools/clip.mjs, by hand here",
+ "failed": null,
+ "rows": [
+  {
+   "frame": 33,
+   "sha256": "8a3247bb87f902bdcb5482ae27ef8b53f19c18e2aca56eddb5288d9e061572f7",
+   "bytes": 279700,
+   "seconds": 43.125,
+   "calls": 4641
+  },
+  {
+   "frame": 34,
+   "sha256": "b9fab78e82680e88012e370542eb61a6e7a20caaf5dc02e74f5b5d3a5bee5b5a",
+   "bytes": 279648,
+   "seconds": 24.271,
+   "calls": 4641
+  },
+  {
+   "frame": 35,
+   "sha256": "b1e45841a53ab5fe0ceb5da22811bb9f4535265405e8df9d1e43bd3b10b6ce03",
+   "bytes": 279521,
+   "seconds": 21.234,
+   "calls": 4641
+  },
+  {
+   "frame": 36,
+   "sha256": "35612615d2c7cb848827afe82e20581d4c640c78763a60ba0d6430f5a66b63f7",
+   "bytes": 279786,
+   "seconds": 21.931,
+   "calls": 4641
+  },
+  {
+   "frame": 37,
+   "sha256": "436dd67fca5b76a0c4e4d142a70edb5d45d3a262178ca8dbdf21d5313a216fe9",
+   "bytes": 279931,
+   "seconds": 22.138,
+   "calls": 4641
+  },
+  {
+   "frame": 38,
+   "sha256": "904d39490fd52a458a81179e08f260a15c62459412b3aa3237a7887f5ee4d16a",
+   "bytes": 279973,
+   "seconds": 21.586,
+   "calls": 4641
+  }
+ ]
+}
