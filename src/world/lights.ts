@@ -139,8 +139,8 @@ export const MEN_SKIN_GRADE: Readonly<Record<"sal" | "vince" | "donnie", MenSkin
   vince: {
     grade: [0.54, 0.76, 0.86],
     roughMin: 0.95,
-    feltStrength: 0.161,
-    feltStrengthFilm: 0.205,
+    feltStrength: 0.419,
+    feltStrengthFilm: 0.533,
     feltLo: -0.24,
     feltHi: 0.52,
     shadowHi: 0.36,
@@ -1429,7 +1429,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
             }
             const headFeltExpr =
               manKey === "vince"
-                ? `mix(0.310, ${headFeltStrength.toFixed(3)}, smoothstep(-0.045, -0.005, vHeadRestPos.y))`
+                ? `mix(0.806, ${headFeltStrength.toFixed(3)}, smoothstep(-0.045, -0.005, vHeadRestPos.y))`
                 : headFeltStrength.toFixed(3);
             const vinceMouthSnippet = vinceMouthOn
               ? `\n  {\n    float vmScale = mix(1.0, 0.11, step(0.99, vMouthInside));\n    reflectedLight.directDiffuse *= vmScale;\n    reflectedLight.indirectDiffuse *= vmScale;\n    reflectedLight.directSpecular *= vmScale;\n    reflectedLight.indirectSpecular *= vmScale;\n  }`
