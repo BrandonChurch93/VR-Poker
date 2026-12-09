@@ -352,6 +352,23 @@ folder's own readings on the standing pair.
   657a61c8: left end rows 569 to 571 at x 772, 771, 771 against
   778, 779, 779; right end rows 568 to 571 at 899, 899, 900,
   901 against 894, 893, 893, 893.
+  MEASURED on a draw of my own (12:03 PM MT, Dec 9; the standing
+  film through his fit fs1, c2ba657f, on his page c72fe573a, gl,
+  26.3 from the seat, 1600 x 900; the first box cut the left
+  end, so the box 715,538 to 885,596 was traced; the json
+  skin_edge_beside_the_corners_spoken_frame_a679_f171_film_
+  standing_over_fs1_gl_26_3_my_own_draw.json): the opening lies
+  in rows 547 to 587, x 741 to 855, 37 to 39 px left of his
+  still's by its two ends (the sum by me; his camera is not
+  mine: UNKNOWN which). 5 lone px:
+  747,570 skin (triangle 9940, the triangle he names) between
+  not skin, and 746,570 the mouth's part 5 between skin;
+  852,573 and 852,574 the mouth's part 5 between skin; 843,581
+  a lower tooth's px between skin. Row to row the left end
+  steps 2 px or more in 15 of 40 row pairs (most 9), the right
+  end in 20 of 40 (most 42, at the opening's top). So his three
+  places are read on my draw too. No bar is written and no line
+  is opened for it (the lead's word first).
 
 ## The far film row at tick 40 (handed by the second mouth)
 
