@@ -13,6 +13,8 @@
 # commit (the pair and every reading read again): the readers' records say so, as they should for a trial.
 # GIT_OPTIONAL_LOCKS=0: git inside the view writes nothing to the clone's index. GIT_DISCOVERY_ACROSS_FILESYSTEM=1: the copy lies
 # on another disk than the clone, and git inside the view must still find the clone above the folder.
+# Before each chain the .sh and .py of the clone's second_builder that the copy does not hold as they stand are copied into
+# it (tools written after the copy was made); no json and no head file is copied then.
 # After a chain: python3 -B pipeline/heads/donnie/tripo/suite_rows.py --dir /dev/shm/x/fold.K --out ROWS.json (outside).
 K=$1; ROUGH=$2; FILM=$3; CHAIN=$4; shift 4
 R=/home/user/workspace/VR-Poker; T=$R/pipeline/heads/donnie/tripo; F=/dev/shm/x/fold.$K; RR=/dev/shm/x/rr.$K
@@ -23,6 +25,7 @@ if [ ! -d $F ]; then
   { echo "copy of $(cd $R && git rev-parse HEAD) made $(TZ=America/Boise date '+%-I:%M:%S %p') MT"; sha256sum "$ROUGH" "$FILM"; } > $F.made.txt
 fi
 [ "$(sha256sum < $F/donnie-head.rough.glb)" = "$(sha256sum < "$ROUGH")" ] && [ "$(sha256sum < $F/donnie-head.film.glb)" = "$(sha256sum < "$FILM")" ] || { echo "the copy holds another pair"; exit 5; }
+for x in $T/second_builder/*.sh $T/second_builder/*.py; do cmp -s $x $F/second_builder/$(basename $x) || cp $x $F/second_builder/; done   # tools written after the copy was made
 mkdir -p $RR; cp "$CHAIN" $RR/_chain.sh
 echo "chain $(basename $CHAIN) sha256 $(sha256sum < $CHAIN | cut -c1-16) on $K start $(TZ=America/Boise date '+%-I:%M:%S %p') MT" >> $F.chains.txt
 export GIT_OPTIONAL_LOCKS=0 GIT_DISCOVERY_ACROSS_FILESYSTEM=1
