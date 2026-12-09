@@ -1,0 +1,181 @@
+VR Poker - beside the lead's B4743 (2): BOTH piles of a man moved, each no more than 0.30 of an oblong's breadth
+(18.90 mm), in any way. A read by a probe; nothing is built, no place is moved, no row is written.
+The second table builder, written 12:07:07 AM MT (clock read), Dec 9, 2026.
+MEASURED = I ran it. NOT CHECKED by the first builder. Headset: UNKNOWN.
+
+THE COMMAND, whole (the probe copied to tests/ and taken out again; its source stands at the end):
+  cp /home/user/probes/zz_both.test.ts tests/ && NO_COLOR=1 timeout 900 npx vitest run --project unit tests/zz_both.test.ts
+Run on 26d2d37919df26485372bdfb1c88aa85c82ca2a2 (tree clean, 0 changes), 12:05:31 to 12:06:27 AM MT, 1 passed.
+
+WHAT IS READ: every place of each pile on a grid of 0.5 mm within 18.90 mm of where it stands, at which its
+outline (the scatter at its cap, as in b4743.2.step-along-T.print.txt) lies on the felt and in no neighbour's
+outline; of all pairs of such places at which the two outlines are 1 mm apart or more, the pair whose greater
+move is the least. Donnie's first pile is held where it stands (bar 2 of the bars' file of B4595).
+
+THE TABLE (the first's move and the second's, mm = share of a breadth; then where the second lies of the first)
+ cap        the player                      Vince                           Donnie (first held)   Sal
+ as built   NONE                            NONE                            NONE                  10.79 = 0.171, 10.92 = 0.173; 0.384 L, 1.333 W
+ 3 mm       14.56 = 0.231, 14.42 = 0.229;   NONE                            NONE                  6.18 = 0.098, 6.18 = 0.098; 0.366 L, 1.190 W
+            0.463 L, 1.143 W
+ 1.5 mm     12.98 = 0.206, 12.97 = 0.206;   NONE                            NONE                  4.92 = 0.078, 4.92 = 0.078; 0.373 L, 1.143 W
+            0.444 L, 1.111 W
+ bare       11.40 = 0.181, 11.54 = 0.183;   17.50 = 0.278, 18.00 = 0.286;   NONE                  3.54 = 0.056, 3.54 = 0.056; 0.351 L, 1.111 W
+            0.422 L, 1.079 W                0.463 L, 1.278 W
+ As the places stand: the player 0.373 L, 0.730 W; Vince 0.463 L, 0.714 W; Donnie 0.470 L, 0.714 W; Sal 0.343 L,
+ 1.000 W. At the player's found places his second's outline stands 0.46 to 0.73 mm from the rail and 1.71 to
+ 7.24 mm from his roll; his first's 4.22 to 9.62 mm from the keys.
+
+THE RUN'S LINES
+ZZB the bar on each pile's move 0.30 of 63.00 = 18.90 mm; grid 0.50 mm; neighbours read: 105 outlines
+ZZB Donnie CAP AS BUILT (k 1): places each pile may take inside the bar, on the felt, in no neighbour: 1 and 4485; shifts that clear by 1 mm: 0. BOTH MOVED (his first held): NONE inside the bar
+ZZB Donnie CAP 3 mm (k 0.3602442381): places each pile may take inside the bar, on the felt, in no neighbour: 1 and 4485; shifts that clear by 1 mm: 0. BOTH MOVED (his first held): NONE inside the bar
+ZZB Donnie CAP 1.5 mm (k 0.1800224407): places each pile may take inside the bar, on the felt, in no neighbour: 1 and 4485; shifts that clear by 1 mm: 149. BOTH MOVED (his first held): NONE inside the bar
+ZZB Donnie CAP BARE (k 0): places each pile may take inside the bar, on the felt, in no neighbour: 1 and 4485; shifts that clear by 1 mm: 894. BOTH MOVED (his first held): NONE inside the bar
+ZZB You CAP AS BUILT (k 1): places each pile may take inside the bar, on the felt, in no neighbour: 2282 and 645; shifts that clear by 1 mm: 518. BOTH MOVED: NONE inside the bar
+ZZB You CAP 3 mm (k 0.3602442381): places each pile may take inside the bar, on the felt, in no neighbour: 3173 and 1552; shifts that clear by 1 mm: 2429. BOTH MOVED, the least greater move: the first 14.56 mm = 0.231 of a breadth to (-0.3240,0.2840), the second 14.42 mm = 0.229 to (-0.2620,0.3560); 0.463 L along, 1.143 W across (as it stands 0.373 L along, 0.730 W across); the outlines 1.02 mm apart; the first's outline to: the rail 12.31; the keys 4.22, a roll 49.47, ashtray 55.32, a card on the felt 94.38; the second's to: the rail 0.46; a roll 1.71, a card on the felt 8.36, his cards 8.36, ashtray 64.37
+ZZB You CAP 1.5 mm (k 0.1800224407): places each pile may take inside the bar, on the felt, in no neighbour: 3343 and 1868; shifts that clear by 1 mm: 3219. BOTH MOVED, the least greater move: the first 12.98 mm = 0.206 of a breadth to (-0.3235,0.2855), the second 12.97 mm = 0.206 to (-0.2640,0.3555); 0.444 L along, 1.111 W across (as it stands 0.373 L along, 0.730 W across); the outlines 1.10 mm apart; the first's outline to: the rail 12.89; the keys 6.92, a roll 49.91, ashtray 56.81, a card on the felt 94.20; the second's to: the rail 0.73; a roll 4.15, a card on the felt 11.36, his cards 11.36, ashtray 65.92
+ZZB You CAP BARE (k 0): places each pile may take inside the bar, on the felt, in no neighbour: 3502 and 2177; shifts that clear by 1 mm: 4038. BOTH MOVED, the least greater move: the first 11.40 mm = 0.181 of a breadth to (-0.3230,0.2870), the second 11.54 mm = 0.183 to (-0.2665,0.3550); 0.422 L along, 1.079 W across (as it stands 0.373 L along, 0.730 W across); the outlines 1.04 mm apart; the first's outline to: the rail 13.47; the keys 9.62, a roll 50.35, ashtray 58.31, a card on the felt 94.02; the second's to: the rail 0.67; a roll 7.24, a card on the felt 14.90, his cards 14.90, ashtray 67.75
+ZZB Vince CAP AS BUILT (k 1): places each pile may take inside the bar, on the felt, in no neighbour: 4485 and 1788 (as it stands the first's outline lies in [], the second's in [the keys]); shifts that clear by 1 mm: 0. BOTH MOVED: NONE inside the bar
+ZZB Vince CAP 3 mm (k 0.3602442381): places each pile may take inside the bar, on the felt, in no neighbour: 4485 and 2411; shifts that clear by 1 mm: 0. BOTH MOVED: NONE inside the bar
+ZZB Vince CAP 1.5 mm (k 0.1800224407): places each pile may take inside the bar, on the felt, in no neighbour: 4485 and 2592; shifts that clear by 1 mm: 0. BOTH MOVED: NONE inside the bar
+ZZB Vince CAP BARE (k 0): places each pile may take inside the bar, on the felt, in no neighbour: 4485 and 2762; shifts that clear by 1 mm: 596. BOTH MOVED, the least greater move: the first 17.50 mm = 0.278 of a breadth to (-0.4125,0.0260), the second 18.00 mm = 0.286 to (-0.3320,0.0880); 0.463 L along, 1.278 W across (as it stands 0.463 L along, 0.714 W across); the outlines 1.23 mm apart; the first's outline to: the rail 63.36; a glass 31.24, the keys 61.12, a roll 72.35, his cards 76.50; the second's to: the rail 135.93; a roll 10.90, the keys 14.08, his cards 51.44, ashtray 68.00
+ZZB Sal CAP AS BUILT (k 1): places each pile may take inside the bar, on the felt, in no neighbour: 4182 and 2187 (as it stands the first's outline lies in [], the second's in [a roll]); shifts that clear by 1 mm: 4496. BOTH MOVED, the least greater move: the first 10.79 mm = 0.171 of a breadth to (-0.2785,-0.3335), the second 10.92 mm = 0.173 to (-0.2270,-0.2495); 0.384 L along, 1.333 W across (as it stands 0.343 L along, 1.000 W across); the outlines 1.08 mm apart; the first's outline to: the rail 7.73; a roll 17.65, his cards 100.55, another's cards 109.60, a card on the felt 147.54; the second's to: the rail 110.66; a roll 6.19, another's cards 10.72, his cards 44.10, a glass 94.00
+ZZB Sal CAP 3 mm (k 0.3602442381): places each pile may take inside the bar, on the felt, in no neighbour: 4470 and 2798; shifts that clear by 1 mm: 7332. BOTH MOVED, the least greater move: the first 6.18 mm = 0.098 of a breadth to (-0.2775,-0.3290), the second 6.18 mm = 0.098 to (-0.2285,-0.2540); 0.366 L along, 1.190 W across (as it stands 0.343 L along, 1.000 W across); the outlines 1.08 mm apart; the first's outline to: the rail 15.95; a roll 19.97, his cards 102.86, another's cards 109.35, a glass 149.26; the second's to: the rail 111.08; a roll 6.38, another's cards 19.21, his cards 48.48, a glass 99.32
+ZZB Sal CAP 1.5 mm (k 0.1800224407): places each pile may take inside the bar, on the felt, in no neighbour: 4485 and 2963; shifts that clear by 1 mm: 8141. BOTH MOVED, the least greater move: the first 4.92 mm = 0.078 of a breadth to (-0.2780,-0.3275), the second 4.92 mm = 0.078 to (-0.2280,-0.2555); 0.373 L along, 1.143 W across (as it stands 0.343 L along, 1.000 W across); the outlines 1.04 mm apart; the first's outline to: the rail 17.89; a roll 21.41, his cards 104.30, another's cards 109.05, a glass 148.97; the second's to: the rail 111.73; a roll 5.99, another's cards 21.84, his cards 48.80, a glass 101.72
+ZZB Sal CAP BARE (k 0): places each pile may take inside the bar, on the felt, in no neighbour: 4485 and 3124; shifts that clear by 1 mm: 8954. BOTH MOVED, the least greater move: the first 3.54 mm = 0.056 of a breadth to (-0.2765,-0.3265), the second 3.54 mm = 0.056 to (-0.2295,-0.2565); 0.351 L along, 1.111 W across (as it stands 0.343 L along, 1.000 W across); the outlines 1.02 mm apart; the first's outline to: the rail 20.86; a roll 20.85, his cards 103.75, another's cards 109.25, a glass 149.57; the second's to: the rail 111.23; a roll 7.04, another's cards 23.98, his cards 51.12, a glass 102.32
+
+THE PROBE, whole (/home/user/probes/zz_both.test.ts)
+// PROBE, never committed (taken out again): beside the lead's B4743 (2), a read and nothing built.
+// BOTH piles of a man moved, each no more than 0.30 of an oblong's breadth (18.90 mm), in any way: the least
+// greater move of the two at which the two piles' outlines (the scatter at its cap, as zz_step) clear by 1 mm,
+// each outline on the felt and in no neighbour's outline. Places on a grid of ZZ_STEP mm (default 0.5).
+// Donnie's first pile stays (bar 2 of the bars' file), so his corner is read with the first held.
+// NO_COLOR=1 npx vitest run --project unit tests/zz_both.test.ts
+import { describe, it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom, valueAt } from "../src/core/random";
+import { emptyWorld, type Ctx, type Thing } from "../src/core/world";
+import { PLACES, ROWS, SEAT_NAMES, TABLE, rowPlace, type Flat } from "../src/scenes/table/layout";
+import { kindOf } from "../src/scenes/table/kinds";
+import { setPictureT } from "../src/scenes/table/setup";
+import { system } from "../src/scenes/table";
+import { footprintOf, gapBetween } from "../src/scenes/table/landing";
+
+const S = kindOf("stack").size;
+const C = kindOf("card").size;
+const L = S[0], W = S[2];
+const rect = (at: Flat, yaw: number, lx: number, lz: number): Flat[] => {
+  const c = Math.cos(yaw), s = Math.sin(yaw);
+  return ([[-1, -1], [1, -1], [1, 1], [-1, 1]] as Flat[]).map(([a, b]) => {
+    const x = (a * lx) / 2, z = (b * lz) / 2;
+    return [at[0] + x * c + z * s, at[1] - x * s + z * c] as Flat;
+  });
+};
+const hull = (pts: Flat[]): Flat[] => {
+  const p = [...pts].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const cr = (o: Flat, a: Flat, b: Flat) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+  const lo: Flat[] = [];
+  for (const q of p) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); }
+  const up: Flat[] = [];
+  for (const q of [...p].reverse()) { while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); }
+  return lo.slice(0, -1).concat(up.slice(0, -1));
+};
+const inOneAnother = (a: readonly Flat[], b: readonly Flat[]): number => {
+  let least = Infinity;
+  for (const poly of [a, b]) for (let i = 0; i < poly.length; i++) {
+    const p = poly[i], q = poly[(i + 1) % poly.length];
+    const nx = -(q[1] - p[1]), nz = q[0] - p[0], len = Math.hypot(nx, nz);
+    if (len === 0) continue;
+    let a0 = Infinity, a1 = -Infinity, b0 = Infinity, b1 = -Infinity;
+    for (const v of a) { const d = (v[0] * nx + v[1] * nz) / len; if (d < a0) a0 = d; if (d > a1) a1 = d; }
+    for (const v of b) { const d = (v[0] * nx + v[1] * nz) / len; if (d < b0) b0 = d; if (d > b1) b1 = d; }
+    const over = Math.min(a1, b1) - Math.max(a0, b0);
+    if (over <= 0) return 0;
+    least = Math.min(least, over);
+  }
+  return least;
+};
+const move = (h: Flat[], at: Flat): Flat[] => h.map((p) => [p[0] + at[0], p[1] + at[1]] as Flat);
+const mm = (v: number) => (v * 1000).toFixed(2);
+/** The outline of a pile about (0, 0) with the scatter at its cap k: every scatter money.ts can give a stack. */
+const capHull = (yaw: number, k: number): Flat[] => {
+  if (k === 0) return rect([0, 0], yaw, L, W);
+  const pts: Flat[] = [];
+  for (const dx of [-1, 1]) for (const dz of [-1, 1]) for (let i = 0; i <= 10; i++) pts.push(...rect([dx * 0.004 * k, dz * 0.004 * k], yaw + (i / 10 - 0.5) * 0.08 * k, L, W));
+  return hull(pts);
+};
+/** Stack n of pile i about (0, 0), as money.ts lays it, the scatter scaled by k. */
+const stackAbout = (yaw: number, pile: number, n: number, k: number): Flat[] =>
+  rect([(valueAt(config.seed, pile, n, 1) - 0.5) * 2 * 0.004 * k, (valueAt(config.seed, pile, n, 2) - 0.5) * 2 * 0.004 * k], yaw + (valueAt(config.seed, pile, n, 3) - 0.5) * 0.08 * k, L, W);
+const classOf = (id: string, seat: string): string =>
+  id.startsWith("row.") ? (id.startsWith(`row.${seat}.`) ? "his cards" : "another's cards") : id.startsWith("keys") ? "the keys" : id.startsWith("roll.") ? "a roll" : id.startsWith("glass") ? "a glass" : id.startsWith("card.") ? "a card on the felt" : id.replace(/\(.*$/, "");
+const T_PX: Record<string, [Flat, Flat]> = { You: [[608, 977.5], [633, 1012.5]], Sal: [[635.5, 619], [661.5, 654]], Vince: [[568.5, 815], [594, 850]], Donnie: [[983, 804.5], [1008.5, 840]] };
+const fromPx = (p: Flat): Flat => [(p[0] - 790.5) / 561.7, (p[1] - 800.5) / 561.7];
+const KS: [string, number][] = [["AS BUILT (k 1)", 1], ["3 mm (k 0.3602442381)", 0.3602442381], ["1.5 mm (k 0.1800224407)", 0.1800224407], ["BARE (k 0)", 0]];
+
+describe("zz both", () => {
+  it("print", () => {
+    const out: string[] = [];
+    const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
+    const w1 = emptyWorld(config, config.seed);
+    system.init(w1, ctx);
+    const w2 = emptyWorld(config, config.seed);
+    setPictureT(w2.things);
+    const others: { id: string; poly: Flat[] }[] = [];
+    const seen = new Set<string>();
+    for (const [tag, w] of [["init", w1], ["T", w2]] as const)
+      for (const t of w.things.list as Thing[]) {
+        if (!t || t.kind === "stack" || t.where !== "table" || t.heldBy !== null) continue;
+        const key = `${t.id}@${t.p[0].toFixed(4)},${t.p[2].toFixed(4)}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+        others.push({ id: `${t.id}(${tag})`, poly: footprintOf(t) as Flat[] });
+      }
+    for (const seat of SEAT_NAMES) for (let slot = 0; slot < 5; slot++) others.push({ id: `row.${seat}.${slot}`, poly: rect(rowPlace(seat, slot), ROWS[seat].yaw, C[0], C[2]) });
+    const STEP = Number(process.env.ZZ_STEP ?? 0.5) / 1000;
+    const BAR = Number(process.env.ZZ_BAR ?? 0.3) * W;
+    const N = Math.floor(BAR / STEP);
+    out.push(`ZZB the bar on each pile's move ${(BAR / W).toFixed(2)} of ${mm(W)} = ${mm(BAR)} mm; grid ${mm(STEP)} mm; neighbours read: ${others.length} outlines`);
+    for (const seat of SEAT_NAMES) {
+      const place = PLACES.find((p) => p.id === `money.${seat}`)!;
+      const spots = place.parts.filter((p) => p.kind === "stack").map((p) => ({ at: p.at as Flat, yaw: p.yaw }));
+      const frame = (a: Flat, b: Flat) => { const c = Math.cos(spots[0].yaw), s = Math.sin(spots[0].yaw), dx = b[0] - a[0], dz = b[1] - a[1]; return `${Math.abs((dx * c - dz * s) / L).toFixed(3)} L along, ${Math.abs((dx * s + dz * c) / W).toFixed(3)} W across`; };
+      for (const [name, k] of KS) {
+        const hs = spots.map((s) => capHull(s.yaw, k));
+        const railOf = (h: Flat[]) => Math.min(...h.map((c) => TABLE.feltRadius - Math.hypot(c[0], c[1])));
+        const near = (h: Flat[]) => {
+          const by: Record<string, number> = {};
+          for (const o of others) { const kk = classOf(o.id, seat); const g = gapBetween(h, o.poly); if (by[kk] === undefined || g < by[kk]) by[kk] = g; }
+          return `the rail ${mm(railOf(h))}; ` + Object.entries(by).sort((x, y) => x[1] - y[1]).slice(0, 4).map(([kk, g]) => `${kk} ${mm(g)}`).join(", ");
+        };
+        // the moves each pile may take: inside the bar, its outline on the felt and in no neighbour
+        const may: { i: number; j: number; d: number }[][] = [[], []];
+        const todayIn = [0, 1].map((p) => others.filter((o) => gapBetween(move(hs[p], spots[p].at), o.poly) <= 0).map((o) => classOf(o.id, seat)));
+        for (let p = 0; p < 2; p++) for (let i = -N; i <= N; i++) for (let j = -N; j <= N; j++) {
+          const d = Math.hypot(i, j) * STEP;
+          if (d > BAR + 1e-12) continue;
+          if (p === 0 && seat === "Donnie" && (i !== 0 || j !== 0)) continue;
+          const h = move(hs[p], [spots[p].at[0] + i * STEP, spots[p].at[1] + j * STEP]);
+          if (railOf(h) < 0) continue;
+          if (others.some((o) => gapBetween(h, o.poly) <= 0)) continue;
+          may[p].push({ i, j, d });
+        }
+        // the shifts of the second against the first (second's move less first's) at which the outlines clear by 1 mm
+        const clearAt = new Set<number>();
+        const h0 = move(hs[0], spots[0].at);
+        for (let i = -2 * N; i <= 2 * N; i++) for (let j = -2 * N; j <= 2 * N; j++)
+          if (gapBetween(h0, move(hs[1], [spots[1].at[0] + i * STEP, spots[1].at[1] + j * STEP])) >= 0.001) clearAt.add(i * 100000 + j);
+        may[0].sort((x, y) => x.d - y.d); may[1].sort((x, y) => x.d - y.d);
+        let best: { a: (typeof may)[0][0]; b: (typeof may)[0][0]; score: number } | null = null;
+        for (const a of may[0]) { if (best && a.d >= best.score) break; for (const b of may[1]) { const score = Math.max(a.d, b.d); if (best && score >= best.score) break; if (clearAt.has((b.i - a.i) * 100000 + (b.j - a.j))) { best = { a, b, score }; break; } } }
+        const head = `ZZB ${seat} CAP ${name}: places each pile may take inside the bar, on the felt, in no neighbour: ${may[0].length} and ${may[1].length}${todayIn[0].length || todayIn[1].length ? ` (as it stands the first's outline lies in [${[...new Set(todayIn[0])].join(", ")}], the second's in [${[...new Set(todayIn[1])].join(", ")}])` : ""}; shifts that clear by 1 mm: ${clearAt.size}. `;
+        if (!best) out.push(head + `BOTH MOVED${seat === "Donnie" ? " (his first held)" : ""}: NONE inside the bar`);
+        else {
+          const A: Flat = [spots[0].at[0] + best.a.i * STEP, spots[0].at[1] + best.a.j * STEP], B: Flat = [spots[1].at[0] + best.b.i * STEP, spots[1].at[1] + best.b.j * STEP];
+          out.push(head + `BOTH MOVED${seat === "Donnie" ? " (his first held)" : ""}, the least greater move: the first ${mm(best.a.d)} mm = ${(best.a.d / W).toFixed(3)} of a breadth to (${A.map((v) => v.toFixed(4))}), the second ${mm(best.b.d)} mm = ${(best.b.d / W).toFixed(3)} to (${B.map((v) => v.toFixed(4))}); ${frame(A, B)} (as it stands ${frame(spots[0].at, spots[1].at)}); the outlines ${mm(gapBetween(move(hs[0], A), move(hs[1], B)))} mm apart; the first's outline to: ${near(move(hs[0], A))}; the second's to: ${near(move(hs[1], B))}`);
+        }
+      }
+    }
+    console.log(out.join("\n"));
+  }, 900000);
+});
