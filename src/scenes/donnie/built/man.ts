@@ -507,7 +507,8 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
       // step of this action (the tick lies at or after its first). Joined in steps it is the tick it was. With
       // the hold in a scratch copy `pace.before` was the same on both joins on every tick of the whole nights of
       // seeds 1987, 2 and 3, and the drawn yaw as it was. The sum's twin (src/scenes/men/headsum.ts) is held with
-      // it; Vince's is left (those nights do not show it unheld). The guard row: tests/men.pacejoin.
+      // it; Vince's is held since 9c56c7e0 (the lead's B4834; its rows: tests/men.joinread). The guard row:
+      // tests/men.pacejoin.
       const joinTick = lookTickBefore({ actionSince: st.actionSince + entered.step * k, lookSince: st.lookSince });
       const heldJoinTick = man.stepped ? joinTick : joinTick - sinceBodyStep(joinTick, st.actionSince, k);
       const before = faceOf(heldJoinTick, 0, walkPace).shoulders.yaw;
