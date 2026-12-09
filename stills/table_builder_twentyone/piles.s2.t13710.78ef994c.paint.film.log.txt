@@ -1,0 +1,50 @@
+HEAD 78ef994cd95b2b3f28809e3a0307001f78c39417 changes: 0
+COMMAND VRPOKER_AGENT=table_builder_twentyone node /home/user/probes/still-file.paint.mjs --take /home/user/stills/sheet/piles.s2.t13710.78ef994c.take.json --tier film --format seatStill --out /home/user/stills/paint/piles.s2.t13710.78ef994c.paint.film.png
+START 5:37:01 AM load 0.91 0.46 0.98 2/163 18342 free 4099 MB
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+PAINT top Scene; {"renders":16,"found":16,"patched":1,"compiled":1,"rows":60,"painted":34,"perColour":{"0,0,1":10,"0,1,0":12,"1,0,0":12},"vertexHit":true,"materials":["MeshPhysicalMaterial"]}
+PAINT pile 0 colour (1, 0, 0) 12 stacks: stack.Donnie.10 stack.Donnie.12 stack.Donnie.13 stack.Donnie.14 stack.You.10 stack.You.12 stack.You.13 stack.Vince.10 stack.Vince.12 stack.Vince.13 stack.Vince.14 stack.Sal.14
+PAINT pile 1 colour (0, 1, 0) 12 stacks: stack.Donnie.6 stack.Donnie.8 stack.Donnie.9 stack.Donnie.11 stack.You.8 stack.You.11 stack.You.14 stack.Vince.8 stack.Vince.11 stack.Sal.10 stack.Sal.12 stack.Sal.13
+PAINT pile 2 colour (0, 0, 1) 10 stacks: stack.Donnie.4 stack.Donnie.7 stack.You.4 stack.You.6 stack.You.7 stack.You.9 stack.Vince.4 stack.Vince.6 stack.Vince.7 stack.Vince.9
+PAINT stack stack.Donnie.4 pile 2 nth 1 take (64.38, 749.00, 34.54) drawn (64.38, 749.00, 34.54) apart 0.00 mm
+PAINT stack stack.Donnie.6 pile 1 nth 11 take (-70.25, 809.00, -58.43) drawn (-70.25, 809.00, -58.43) apart 0.00 mm
+PAINT stack stack.Donnie.7 pile 2 nth 0 take (64.45, 743.00, 34.69) drawn (64.45, 743.00, 34.69) apart 0.00 mm
+PAINT stack stack.Donnie.8 pile 1 nth 1 take (-72.47, 749.00, -61.85) drawn (-72.47, 749.00, -61.85) apart 0.00 mm
+PAINT stack stack.Donnie.9 pile 1 nth 10 take (-70.66, 803.00, -58.12) drawn (-70.66, 803.00, -58.12) apart 0.00 mm
+PAINT stack stack.Donnie.10 pile 0 nth 8 take (-2.24, 791.00, -3.27) drawn (-2.24, 791.00, -3.27) apart 0.00 mm
+PAINT stack stack.Donnie.11 pile 1 nth 0 take (-72.73, 743.00, -62.04) drawn (-72.73, 743.00, -62.04) apart 0.00 mm
+PAINT stack stack.Donnie.12 pile 0 nth 0 take (0.00, 743.00, 0.00) drawn (0.00, 743.00, 0.00) apart 0.00 mm
+PAINT stack stack.Donnie.13 pile 0 nth 7 take (-1.90, 785.00, -7.94) drawn (-1.90, 785.00, -7.94) apart 0.00 mm
+PAINT stack stack.Donnie.14 pile 0 nth 2 take (-3.66, 755.00, -0.72) drawn (-3.66, 755.00, -0.72) apart 0.00 mm
+PAINT stack stack.You.4 pile 2 nth 5 take (66.98, 773.00, 30.84) drawn (66.98, 773.00, 30.84) apart 0.00 mm
+PAINT stack stack.You.6 pile 2 nth 3 take (64.28, 761.00, 34.58) drawn (64.28, 761.00, 34.58) apart 0.00 mm
+PAINT stack stack.You.7 pile 2 nth 4 take (66.80, 767.00, 31.31) drawn (66.80, 767.00, 31.31) apart 0.00 mm
+PAINT stack stack.You.8 pile 1 nth 3 take (-74.89, 761.00, -60.19) drawn (-74.89, 761.00, -60.19) apart 0.00 mm
+PAINT stack stack.You.9 pile 2 nth 2 take (64.31, 755.00, 34.56) drawn (64.31, 755.00, 34.56) apart 0.00 mm
+PAINT stack stack.You.10 pile 0 nth 10 take (-9.51, 803.00, -6.09) drawn (-9.51, 803.00, -6.09) apart 0.00 mm
+PAINT stack stack.You.11 pile 1 nth 2 take (-73.05, 755.00, -61.93) drawn (-73.05, 755.00, -61.93) apart 0.00 mm
+PAINT stack stack.You.12 pile 0 nth 3 take (-4.50, 761.00, -4.09) drawn (-4.50, 761.00, -4.09) apart 0.00 mm
+PAINT stack stack.You.13 pile 0 nth 9 take (-3.81, 797.00, -7.16) drawn (-3.81, 797.00, -7.16) apart 0.00 mm
+PAINT stack stack.You.14 pile 1 nth 6 take (-74.79, 779.00, -60.34) drawn (-74.79, 779.00, -60.34) apart 0.00 mm
+PAINT stack stack.Vince.4 pile 2 nth 9 take (66.72, 797.00, 30.58) drawn (-19.27, 793.20, 13.17) apart 87.82 mm
+PAINT stack stack.Vince.6 pile 2 nth 7 take (66.72, 785.00, 30.58) drawn (-19.29, 784.76, 13.64) apart 87.66 mm
+PAINT stack stack.Vince.7 pile 2 nth 8 take (66.72, 791.00, 30.58) drawn (27.71, 790.03, 28.02) apart 39.11 mm
+PAINT stack stack.Vince.8 pile 1 nth 5 take (-75.86, 773.00, -60.85) drawn (-75.86, 773.00, -60.85) apart 0.00 mm
+PAINT stack stack.Vince.9 pile 2 nth 6 take (66.72, 779.00, 30.59) drawn (27.90, 780.03, 28.03) apart 38.92 mm
+PAINT stack stack.Vince.10 pile 0 nth 11 take (-10.76, 809.00, -2.11) drawn (-10.76, 809.00, -2.11) apart 0.00 mm
+PAINT stack stack.Vince.11 pile 1 nth 4 take (-75.71, 767.00, -60.85) drawn (-75.71, 767.00, -60.85) apart 0.00 mm
+PAINT stack stack.Vince.12 pile 0 nth 1 take (-2.00, 749.00, 1.68) drawn (-2.00, 749.00, 1.68) apart 0.00 mm
+PAINT stack stack.Vince.13 pile 0 nth 4 take (-6.25, 767.00, -9.12) drawn (-6.25, 767.00, -9.12) apart 0.00 mm
+PAINT stack stack.Vince.14 pile 0 nth 5 take (-2.12, 773.00, -5.54) drawn (-2.12, 773.00, -5.54) apart 0.00 mm
+PAINT stack stack.Sal.10 pile 1 nth 9 take (-71.99, 797.00, -55.85) drawn (-71.99, 797.00, -55.85) apart 0.00 mm
+PAINT stack stack.Sal.12 pile 1 nth 7 take (-74.60, 785.00, -60.52) drawn (-74.60, 785.00, -60.52) apart 0.00 mm
+PAINT stack stack.Sal.13 pile 1 nth 8 take (-71.92, 791.00, -55.91) drawn (-71.92, 791.00, -55.91) apart 0.00 mm
+PAINT stack stack.Sal.14 pile 0 nth 6 take (-2.08, 779.00, -11.36) drawn (-2.08, 779.00, -11.36) apart 0.00 mm
+frame 0 of 1 of the take /home/user/stills/sheet/piles.s2.t13710.78ef994c.take.json (sha256 c67df349a060, start tick 13710), tier film, 2720x1530, loaded in 7.3 s, drawn in 200.25 s -> /home/user/stills/paint/piles.s2.t13710.78ef994c.paint.film.png
+
+real	3m28.544s
+user	0m4.258s
+sys	0m1.852s
+END 5:40:29 AM load 3.90 2.18 1.56 1/165 19038 free 4078 MB

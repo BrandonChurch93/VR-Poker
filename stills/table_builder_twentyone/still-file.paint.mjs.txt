@@ -1,0 +1,126 @@
+#!/usr/bin/env node
+// Outside the tree, never committed. still-file.mjs with A PAINT: one frame of a take read from a file, drawn
+// from the player's eyes as tools/still.mjs draws a still, with every stack of each POT PILE (a stack whose
+// data.spot is "pot"; its pile is its data.heap) drawn in one flat colour, a colour of its own for each pile.
+// The paint is made in the page, in this script only: the shader of the mesh "every stack" writes the colour
+// of the row's pile as the fragment's colour, with no light on it; a row of no pot pile is drawn as it was.
+//   node still-file.paint.mjs --take file.json --tier film --out file.png [--frame 0]
+const PAINT = { 0: [1, 0, 0], 1: [0, 1, 0], 2: [0, 0, 1], 3: [1, 1, 0], 4: [1, 0, 1], 5: [0, 1, 1] };
+import { readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { resolve } from "node:path";
+import { args, formatOf, openPage, pngOf, now, seconds, writeRecord } from "/home/user/workspace/VR-Poker/tools/lib/page.mjs";
+import { config, git } from "/home/user/workspace/VR-Poker/tools/lib/paths.mjs";
+const a = args();
+const cfg = config();
+const tier = a.flag("tier", "film");
+const format = formatOf(a.flag("format", "seatStill"), cfg);
+const file = resolve(a.flag("take"));
+const text = readFileSync(file, "utf8");
+const takeSha256 = createHash("sha256").update(text).digest("hex");
+const take = JSON.parse(text);
+const out = resolve(a.flag("out"));
+const opened = now();
+const { page, close, consoleLines } = await openPage({ width: format.width, height: format.height, tier, seed: take.seed, query: { preset: take.preset } });
+let code = 0;
+try {
+  const loadSeconds = seconds(opened);
+  const info = await page.evaluate(() => window.vrPoker.info());
+  const loaded = await page.evaluate(async (t) => window.vrPoker.loadTake(t), text);
+  const colours = {};
+  const piles = {};
+  for (const t of take.slices.things[0][1].list) {
+    if (!t || t.kind !== "stack" || t.data?.spot !== "pot") continue;
+    const pile = Number(t.data.heap);
+    if (!PAINT[pile]) throw new Error(`No colour for the pile ${pile} of ${t.id}.`);
+    colours[t.id] = PAINT[pile];
+    (piles[pile] ??= []).push(t.id);
+  }
+  const hooked = await page.evaluate(({ colours }) => {
+    let top = window.vrPokerWorld?.lights?.group;
+    if (!top) return { top: null };
+    while (top.parent) top = top.parent;
+    const state = (window.__paint = { renders: 0, found: 0, patched: 0, compiled: 0, rows: 0, painted: 0, perColour: {}, vertexHit: false, materials: [], drawn: {} });
+    const before = top.onBeforeRender;
+    top.onBeforeRender = function (...given) {
+      before.apply(top, given);
+      state.renders++;
+      const mesh = top.getObjectByName("every stack");
+      if (!mesh) return;
+      state.found++;
+      for (const mat of [mesh.material].flat()) {
+        if (mat.userData.zzPaint) continue;
+        mat.userData.zzPaint = true;
+        state.patched++;
+        state.materials.push(mat.type);
+        const prev = mat.onBeforeCompile;
+        const prevKey = mat.customProgramCacheKey;
+        mat.onBeforeCompile = function (shader, renderer) {
+          prev.call(this, shader, renderer);
+          state.compiled++;
+          const v = shader.vertexShader.replace(/void\s+main\s*\(\s*\)\s*\{/, (m) => m + "\n  vPaint = paintColour;");
+          state.vertexHit = v !== shader.vertexShader;
+          shader.vertexShader = "attribute vec3 paintColour;\nvarying vec3 vPaint;\n" + v;
+          const f = shader.fragmentShader;
+          const i = f.lastIndexOf("}");
+          shader.fragmentShader = "varying vec3 vPaint;\n" + f.slice(0, i) + "\n  if (vPaint.r + vPaint.g + vPaint.b > 0.5) gl_FragColor = vec4(vPaint, 1.0);\n" + f.slice(i);
+        };
+        mat.customProgramCacheKey = function () {
+          return prevKey.call(this) + "|zzPaint";
+        };
+        mat.needsUpdate = true;
+      }
+      const g = mesh.geometry;
+      const like = g.getAttribute("placeForEyeA");
+      let attr = g.getAttribute("paintColour");
+      if (!attr || attr.count < like.count) {
+        attr = new like.constructor(new Float32Array(like.count * 3), 3);
+        g.setAttribute("paintColour", attr);
+      }
+      const rows = mesh.userData.rows;
+      state.rows = mesh.count;
+      state.painted = 0;
+      state.perColour = {};
+      for (let i = 0; i < mesh.count; i++) {
+        const c = colours[rows[i]];
+        attr.setXYZ(i, c ? c[0] : 0, c ? c[1] : 0, c ? c[2] : 0);
+        if (c) {
+          const m = mesh.userData.place(i);
+          state.drawn[rows[i]] = [m[12], m[13], m[14]];
+          state.painted++;
+          state.perColour[c.join(",")] = (state.perColour[c.join(",")] ?? 0) + 1;
+        }
+      }
+      attr.needsUpdate = true;
+    };
+    return { top: top.type };
+  }, { colours });
+  if (!hooked.top) throw new Error("The page gave no scene to paint in.");
+  const frame = Number(a.flag("frame", "0"));
+  const started = now();
+  const dataUrl = await page.evaluate(({ frame }) => window.vrPoker.still("eyes", frame), { frame });
+  const drawSeconds = seconds(started);
+  writeFileSync(out, pngOf(dataUrl));
+  const painted = await page.evaluate(() => window.__paint);
+  console.log(`PAINT top ${hooked.top}; ${JSON.stringify({ ...painted, drawn: undefined })}`);
+  for (const [pile, ids] of Object.entries(piles)) console.log(`PAINT pile ${pile} colour (${PAINT[pile].join(", ")}) ${ids.length} stacks: ${ids.join(" ")}`);
+  // Each painted stack: its pile, where the take holds it and where the mesh's own row drew it (x, y, z in mm).
+  const mm = (p) => p.map((v) => (v * 1000).toFixed(2)).join(", ");
+  for (const t of take.slices.things[0][1].list) {
+    if (!t || !colours[t.id]) continue;
+    const d = painted.drawn[t.id];
+    const off = d ? Math.hypot(d[0] - t.p[0], d[1] - t.p[1], d[2] - t.p[2]) * 1000 : NaN;
+    console.log(`PAINT stack ${t.id} pile ${t.data.heap} nth ${t.data.heapN} take (${mm(t.p)}) drawn (${d ? mm(d) : "none"}) apart ${off.toFixed(2)} mm`);
+  }
+  if (!painted.found || !painted.vertexHit || painted.painted !== Object.keys(colours).length) throw new Error(`The paint did not take: ${JSON.stringify(painted)}`);
+  const head = take.slices.hands[0][1].head;
+  writeRecord(out, { commitFull: git("rev-parse", "HEAD"), changes: git("status", "--porcelain").split("\n").filter(Boolean).length, what: "still", view: "eyes", frame, frames: loaded?.frames ?? null, preset: take.preset, seed: take.seed, ticks: take.ticks, startTick: take.startTick, takeFile: file, takeSha256, takeMadeBy: take.standIns, head, tier, samples: info.samples, format, loadSeconds, drawSeconds, renderer: info.renderer, standIns: info.standIns });
+  console.log(`frame ${frame} of ${loaded?.frames} of the take ${file} (sha256 ${takeSha256.slice(0, 12)}, start tick ${take.startTick}), tier ${tier}, ${format.width}x${format.height}, loaded in ${loadSeconds.toFixed(1)} s, drawn in ${drawSeconds.toFixed(2)} s -> ${out}`);
+} catch (e) {
+  code = 1;
+  console.error(`Still failed: ${e.message}`);
+  for (const l of consoleLines.slice(-12)) console.error("  page " + l);
+} finally {
+  await close();
+}
+process.exit(code);
