@@ -32,6 +32,13 @@ const man = a.flag("man", "Sal");
 const preset = a.flag("preset", "night.later");
 const seed = Number(a.flag("seed", "1987"));
 const hold = Number(a.flag("hold", "40"));
+// --part <0 to 1> (1 unless said): the wrist is led only that share of the way from where it stood to the place, and
+// held there in the air with the turn it had (the lead's B4254 (1): a still with the upper-arm piece's stretch between 1 and 1.4).
+const part = Number(a.flag("part", "1"));
+// --down <degrees>: one still more of each place from the seat's eye place (0, 1.2, 0.9), field of view 70, looking
+// that many degrees below level toward the table (vrPoker.setCamera, set back after), as hover_idle.mjs takes it: it
+// holds both sleeves whole. Written as <place>_down<degrees>.png with its own record.
+const down = Number(a.flag("down", "0"));
 const places = a.flag("places", "crown,temple,nape").split(",").map((p) => (p === "brow" ? "forehead" : p));
 const faceUpDeg = Number(a.flag("face-up", "10"));
 // --floor off: a trial's flag of the page (?handsElbowFloorOff=1, src/hands/reach.ts): the elbow's floor under the eyes set aside
@@ -75,7 +82,7 @@ mkdirSync(out, { recursive: true });
 
 /** In the page: the night from its start, the wrist led to the place and held; returns the numbers and the close camera. */
 const press = async (page, place, again) =>
-  page.evaluate(async ({ place, again, man, seed, preset, hold, faceUpDeg, leanM, eyesTo, shoulder }) => {
+  page.evaluate(async ({ place, again, man, seed, preset, hold, faceUpDeg, leanM, eyesTo, shoulder, part }) => {
     const LEAD = 20, PRESS_M = 0.03, SEAT = [0, 1.3, 0.9], CLOSE_M = 0.45;
     const v = window.vrPoker;
     await v.ready;
@@ -129,6 +136,7 @@ const press = async (page, place, again) =>
     const skinOf = (hd, inM = 0) => { const at = rot(hd.q, own.map((x, i) => x * hd.halfM[i])); const far = Math.hypot(...at); return [0, 1, 2].map((i) => hd.p[i] + at[i] * (1 - inM / far)); };
     const lineOf = (hd) => unit(rot(hd.q, own.map((x, i) => x / hd.halfM[i])));
     const start = [...w.hands.right.wrist.p];
+    const startTurn = [...w.hands.right.wrist.q];
     // the wrist's turn: as the hand came, or for the forehead and the face the back of the hand out along the skin's way out and the fingers up the skin
     const quatOf = (x, y, z) => {
       const t = x[0] + y[1] + z[2];
@@ -190,6 +198,7 @@ const press = async (page, place, again) =>
       const line = lineOf(h);
       to = skinOf(h, PRESS_M);
       if (pat) { const at = patOf(h); to = at.p; q = at.q; }
+      if (part < 1) { to = [start[0] + (to[0] - start[0]) * part, start[1] + (to[1] - start[1]) * part, start[2] + (to[2] - start[2]) * part]; q = startTurn; }
       const u = Math.min(1, (n + 1) / LEAD);
       // as the test leads it: from where the wrist stands toward the place, a share u of the way
       const from = v.state().hands.right.wrist.p;
@@ -223,7 +232,7 @@ const press = async (page, place, again) =>
       leaned.wristFromShoulderAtThePressM = Math.hypot(wrist[0] - sh[0], wrist[1] - sh[1], wrist[2] - sh[2]);
     }
     return {
-      place, tick: w.tick, ticksLed: LEAD, ticksHeld: hold, pressedInsideM: PRESS_M,
+      place, tick: w.tick, ticksLed: LEAD, ticksHeld: hold, pressedInsideM: PRESS_M, partOfTheWay: part, wristStoodAt: start,
       headDrawn: { p: h.p, q: h.q, halfM: h.halfM },
       askedWrist: to, askedWristTurn: q, rightWrist: wrist, rightWristTurn: w.hands.right.wrist.q, pat: pat ? { fwdDeg: pat[0], sideDeg: pat[1], turnDeg: pat[2], heelDeg: pat[3] } : undefined, wristFromAskedM: Math.hypot(wrist[0] - to[0], wrist[1] - to[1], wrist[2] - to[2]),
       heldBackBy: more?.blockedBy ?? null,
@@ -232,7 +241,7 @@ const press = async (page, place, again) =>
       closeCamera: { place: [skin[0] + across[0] * CLOSE_M, skin[1] + across[1] * CLOSE_M, skin[2] + across[2] * CLOSE_M], aim: skin, fieldOfViewDegrees: 40 },
       roundCamera: { place: [skin[0] + round[0] * CLOSE_M, skin[1] + round[1] * CLOSE_M, skin[2] + round[2] * CLOSE_M], aim: skin, fieldOfViewDegrees: 40 },
     };
-  }, { place, again, man, seed, preset, hold, faceUpDeg, leanM, eyesTo, shoulder });
+  }, { place, again, man, seed, preset, hold, faceUpDeg, leanM, eyesTo, shoulder, part });
 
 let code = 0;
 const { page, close } = await openPage({ width: 1360, height: 765, tier, query: { mode: "live", preset, seed: String(seed), ...(reachOn ? { handsReach: "1" } : {}), ...(floorOff ? { handsElbowFloorOff: "1" } : {}) } });
@@ -248,6 +257,12 @@ try {
     const what = place.startsWith("pat:") ? `the right wrist led by scripted inputs to a pat on world.men.${man}.headDrawn's ellipsoid (${place}: fwd, side, turn, heel in degrees; the palm's point on the skin, the palm flat on it)` : `the right wrist led by scripted inputs to 30 mm inside the skin of world.men.${man}.headDrawn's ellipsoid at the ${place}${place === "forehead" ? " (half way round the skin from the crown toward the seat; the wrist turned so the palm lies on the skin and the fingers point up it)" : place === "face" ? ` (on the front of his head, ${faceUpDeg} degrees round the skin from the front toward the crown; the wrist turned so the palm lies on the skin and the fingers point up it)` : ""} and held there`;
     const seatPng = await page.evaluate(() => window.vrPoker.still("eyes"));
     writeFileSync(`${out}/${name}_seat.png`, pngOf(seatPng));
+    if (down > 0) {
+      const r = (down * Math.PI) / 180;
+      const downPng = await page.evaluate((c) => { window.vrPoker.setCamera(c.place, c.aim, 70); const p = window.vrPoker.still("eyes"); window.vrPoker.setCamera(null); return p; }, { place: [0, 1.2, 0.9], aim: [0, 1.2 - Math.sin(r), 0.9 - Math.cos(r)] });
+      writeFileSync(`${out}/${name}_down${down}.png`, pngOf(downPng));
+      writeFileSync(`${out}/${name}_down${down}.png.record.json`, JSON.stringify({ ...made, what: `${what}; one still from the seat's eye place (0, 1.2, 0.9), field of view 70, looking ${down} degrees below level toward the table`, tier, preset, seed, man, format: "1360x765", pressed: got }, null, 1));
+    }
     writeFileSync(`${out}/${name}_seat.png.record.json`, JSON.stringify({ ...made, what: `${what}; one still from the eyes in the seat`, tier, preset, seed, man, format: "1360x765", sameAsOnTheFreshPage: sameAsFresh, pressed: got }, null, 1));
     if (timeN > 0) {
       const timed = await page.evaluate((n) => {
