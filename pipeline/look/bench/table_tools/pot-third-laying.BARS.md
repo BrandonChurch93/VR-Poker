@@ -13,7 +13,12 @@ Nothing in this commit changes the game: it is this one file.
 turns mixed with the widest between 60 and 90 degrees, the box 1.6 to 2.1 broad, 0 pairs of stacks in one
 another by the road that reads 23 to 27 on the line, no stack at rest lifted in a tick"
 
-"No roll is built in this pass."
+~~"No roll is built in this pass."~~ Struck by the lead's B5274 (2) on Dec 9, 2026, 12:39 PM MT: "B5208's line
+that no roll is in this pass is struck by this ruling; no bar of the six is moved." The ONE trial is kept for a
+pass with rolls; the laying of stacks alone is not built.
+
+Bar 7, added by the lead's B5274 (3), in my words: a bet's whole 50s are laid as rolls by the hand that bets
+them; no roll is made in the pot out of stacks at rest; no roll shows on a tick with no hand over it.
 
 T's numbers they are written from (STATED by the lead in B5208, from the two readers): four oblong pieces
 turned by up to 74.1 to 75.7 degrees, at most two deep, shares out of sight about 0.20 to 0.31 on two pieces
@@ -37,6 +42,11 @@ on which that many lie in the pot and all of them are at rest. Seen from straigh
    two outlines over one another in plan by more than 0.05 mm and in height by more than 0.05 mm.
 6. No stack at rest lifted in a tick. The road of row (4) of the same file, over the whole night: a pot stack
    at rest does not change its place from one tick to the next.
+7. Rolls come by a betting hand alone (mine, of bar 7). Over the whole night: (a) the count of rolls in the
+   pot goes up only on a tick on which a hand is over the pot's disc and the game has said a put of 5 stacks or
+   more by that seat, by that put's whole 50s and no more; (b) on no tick does the count of stacks at rest in
+   the pot go down while the count of rolls goes up; (c) the money in the pot, rolls at 50 and stacks at 10,
+   is the game's own pot on every tick at rest.
 
 ## What the line reads against them (MEASURED by me, not checked by the first builder)
 
@@ -86,3 +96,62 @@ Named one by one in the print b5208.6.forecast.print.txt on stills/table_builder
 tests/table.serve.places, one or two of tests/table.potfree, up to two of tests/table.steady-alloc, two of
 tests/table.layout unless the antes keep their distance from the ranking card, and one of
 tests/hands.betpile-men, which is the hands' file. None is touched in this commit.
+
+## Amended on B5274: the forecast with rolls, before any build (MEASURED and summed by me, not checked)
+
+On 54936e86 with 0 changes (the game's code is ab14c7dc's), by an untracked probe taken out again
+(`NO_COLOR=1 npx vitest run --project unit tests/zz_potrolls.test.ts`, 12:41:19 to 12:42:08 PM MT, exit 0) and
+`python3 /home/user/probes/potrolls.py /tmp/potrolls.out`. The whole print is b5274.4.rolls-forecast.print.txt
+on stills/table_builder_twentyone. Headset: UNKNOWN.
+
+| | seed 2 (12 hands) | seed 1987 (23 hands) |
+|---|---|---|
+| the largest put in at once | 4 stacks | 6 stacks |
+| puts of 5 stacks or more | 0 of 132 | 3 of 244 |
+| rolls laid in the night by bar 7 | 0 | 3 |
+| pieces at tick 15661 / tick 62750 | 34: 0 rolls, 34 stacks | 28: 2 rolls, 26 stacks |
+| the night's fullest by bar 7 | 34 pieces (hand 2) | 33 pieces (hand 3) |
+| in sight at the least, against 791.9 cm2 | 1,865.6 cm2 | 1,810.7 cm2 |
+| hands of 14 pieces or fewer | 6 of 12 | 11 of 23 |
+
+The game's bets are 1, 2 or 4 stacks at once, so a bet holds no whole 50 but three times in two nights. With
+rolls laid by bar 7 the pot at the fullest is as with stacks alone, and the forecast stands: NOT MET on bars 1
+and 2 at the fullest of both nights. All of bars 1 to 6 can hold by area in 17 of the 35 hands (14 pieces or
+fewer), and by the nearer sum of two deep in about 7 of 35 (10 or fewer); rolls change neither count.
+
+The three puts: Vince's raises of 6 at ticks 38542 and 61072 of seed 1987, each paid in six stacks with his
+roll kept beside him; Sal's call of 6 at tick 61251, paid with his last stack and his roll, which on the line
+is broken and goes in as five stacks (the pot: 24 stacks before, 30 on that tick, 0 rolls). On the line a roll
+leaves a man's place only when his stacks run short, as five stacks: 3 times in seed 2, 4 in seed 1987. No
+roll is in the pot on any tick of either night.
+
+Not ruled and so UNKNOWN: whether a man with stacks enough must lay his roll; whether a roll in the pot stands
+or lies; how a roll in the pot goes to the winner or back.
+
+## The rows forecast to turn with rolls, by name, and whose file each touch is
+
+Rows (none is touched before the lead's word; each is seen red first):
+
+- tests/table.serve.places, 10 rows (ball, beer, bottle_rocket, darts, dice, glass, hairspray, lighter,
+  quarters, tonic): the table's. The list src/scenes/table/serve-places.json is made again: the table's.
+- tests/table.potfree, lines 97 and 76: the table's.
+- tests/table.steady-alloc, lines 1072 and 1209: the table's.
+- tests/table.layout, lines 203 and 217, unless the antes keep 6.0 mm from the ranking card: the table's.
+- tests/table.potlay, rows (4) and (6), the roads of bars 5 and 6: the first builder's file, on his c73fa9d3
+  and not on the line. A row for bar 7 is new and goes in a file of my own.
+- tests/hands.betpile-men, 1 row: the hands' owner's. I do not touch it; he is told the number.
+- tests/men.moneyhand and tests/men.moneyfar, if a man's hand carries a roll: the men's builder's.
+- tests/table.throwman line 1040 is the line's own red (Donnie's head) and is not of this trial.
+
+Touches:
+
+- src/scenes/table/money.ts (the pot's list of places, a roll's place, pushToPot, potTo): the table's, mine
+  in this trial.
+- src/scenes/table/index.ts (the game's put of 5 or more shown as a roll): the table's, mine.
+- The giver's hold of a roll (a man's hand and fingers about a roll, his reach with it): the men's builder's,
+  by B5274 (4). src/scenes/men/holds.ts has no hold of a roll today. No build of his before the lead's word.
+- Sal's own way with money, src/scenes/sal/built/moneyway.ts: not mine; whose it is, is the lead's to say.
+- src/game (what a bet is, how large): not touched and not proposed.
+- vite.config.ts, parts/PARTS.json, config/look.json, src/core: not touched.
+
+No bar of the six is moved. Bar 7 is added. Nothing is built by this commit: it is this one file.
