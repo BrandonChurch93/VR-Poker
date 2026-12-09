@@ -1,0 +1,202 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/head_files_counts_against_the_files_bars.py",
+ "toolSha256": "10eac0eb184fffafe75b0da9cbfa38952b1d918990460980eb09a82995995e69",
+ "how": "tier is rough or film. A draw: one primitive of one mesh. Points: the sum of the count of each draw's POSITION accessor, each\naccessor counted once. Triangles: the sum over the draws of the index accessor's count over 3 (mode 4 alone; another mode is\nsaid). THE BARS (the standing ones, not this tool's): rough at most 14,000 triangles, 4 draws, 8,000 points; film at most 30,000\npoints, 10,000,000 B, 7 draws. json and struct alone.",
+ "says": "trial h1b (the second kind of h1, B4934, not landed), bar 7: the raw files, as the repo would hold them, beside the standing pair's",
+ "files": [
+  {
+   "name": "h1bFilm",
+   "tier": "film",
+   "file": "h1b.film.glb",
+   "sha256": "23ceac885b90608ca8b770d56e23fc757099edcf7e960c3f17ee710408ea8824",
+   "bytes": 9909776,
+   "draws": 7,
+   "points": 29044,
+   "triangles": 52483,
+   "modes": {
+    "4": 7
+   },
+   "draw": [
+    {
+     "mesh": "eyeball_L",
+     "points": 434,
+     "triangles": 864
+    },
+    {
+     "mesh": "eyeball_R",
+     "points": 434,
+     "triangles": 864
+    },
+    {
+     "mesh": "hair",
+     "points": 10542,
+     "triangles": 20576
+    },
+    {
+     "mesh": "head",
+     "points": 15756,
+     "triangles": 26531
+    },
+    {
+     "mesh": "gums",
+     "points": 658,
+     "triangles": 1304
+    },
+    {
+     "mesh": "teeth_lower",
+     "points": 460,
+     "triangles": 872
+    },
+    {
+     "mesh": "teeth_upper",
+     "points": 760,
+     "triangles": 1472
+    }
+   ],
+   "bars": {
+    "points": 30000,
+    "bytes": 10000000,
+    "draws": 7
+   },
+   "overABar": {}
+  },
+  {
+   "name": "h1bRough",
+   "tier": "rough",
+   "file": "h1b.rough.glb",
+   "sha256": "5f3c108bfbd4e8a8ba5656adf5bb2f4b52686e7d146bd3d2f17806814aeb6016",
+   "bytes": 3550244,
+   "draws": 4,
+   "points": 7765,
+   "triangles": 13951,
+   "modes": {
+    "4": 4
+   },
+   "draw": [
+    {
+     "mesh": "eyeball_L",
+     "points": 110,
+     "triangles": 216
+    },
+    {
+     "mesh": "eyeball_R",
+     "points": 110,
+     "triangles": 216
+    },
+    {
+     "mesh": "head",
+     "points": 6677,
+     "triangles": 11891
+    },
+    {
+     "mesh": "mouth",
+     "points": 868,
+     "triangles": 1628
+    }
+   ],
+   "bars": {
+    "triangles": 14000,
+    "draws": 4,
+    "points": 8000
+   },
+   "overABar": {}
+  },
+  {
+   "name": "standingFilm",
+   "tier": "film",
+   "file": "w7.film.glb",
+   "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+   "bytes": 9909776,
+   "draws": 7,
+   "points": 29044,
+   "triangles": 52483,
+   "modes": {
+    "4": 7
+   },
+   "draw": [
+    {
+     "mesh": "eyeball_L",
+     "points": 434,
+     "triangles": 864
+    },
+    {
+     "mesh": "eyeball_R",
+     "points": 434,
+     "triangles": 864
+    },
+    {
+     "mesh": "hair",
+     "points": 10542,
+     "triangles": 20576
+    },
+    {
+     "mesh": "head",
+     "points": 15756,
+     "triangles": 26531
+    },
+    {
+     "mesh": "gums",
+     "points": 658,
+     "triangles": 1304
+    },
+    {
+     "mesh": "teeth_lower",
+     "points": 460,
+     "triangles": 872
+    },
+    {
+     "mesh": "teeth_upper",
+     "points": 760,
+     "triangles": 1472
+    }
+   ],
+   "bars": {
+    "points": 30000,
+    "bytes": 10000000,
+    "draws": 7
+   },
+   "overABar": {}
+  },
+  {
+   "name": "standingRough",
+   "tier": "rough",
+   "file": "w7.rough.glb",
+   "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "bytes": 3550244,
+   "draws": 4,
+   "points": 7765,
+   "triangles": 13951,
+   "modes": {
+    "4": 4
+   },
+   "draw": [
+    {
+     "mesh": "eyeball_L",
+     "points": 110,
+     "triangles": 216
+    },
+    {
+     "mesh": "eyeball_R",
+     "points": 110,
+     "triangles": 216
+    },
+    {
+     "mesh": "head",
+     "points": 6677,
+     "triangles": 11891
+    },
+    {
+     "mesh": "mouth",
+     "points": 868,
+     "triangles": 1628
+    }
+   ],
+   "bars": {
+    "triangles": 14000,
+    "draws": 4,
+    "points": 8000
+   },
+   "overABar": {}
+  }
+ ]
+}
