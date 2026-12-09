@@ -564,8 +564,12 @@ export const potTo = (things: ThingsSlice, seat: SeatName, stacks: number, tick:
   const went: Thing[] = [];
   // Where each chosen piece goes; they are sent after the loop, the highest first (see there).
   const sends: { t: Thing; to: [number, number]; q: Quat }[] = [];
-  // Rolls first while they fit, then stacks: the nearest to the seat first, so the heap is pulled apart from his side.
-  const pot = potOf(things).sort((a, b) => stacksWorth(b) - stacksWorth(a) || (a.id < b.id ? -1 : 1));
+  // Rolls first while they fit, then stacks FROM THE PILE TOPS DOWN (the lead's B4795 (2), Dec 9, 2026): the
+  // highest first, and of two as high the one whose name sorts first. So no stack that stays in the pot lies
+  // over one that goes. Before, the stacks were taken by name alone: MEASURED by tests/table.potpiles on
+  // 6a028443, fifteen stacks in two piles, a take of 1 to 14: 13 of 14 takes left a stack over a taken one,
+  // the most 10. A stack still on its way is read at the height it has on this tick.
+  const pot = potOf(things).sort((a, b) => stacksWorth(b) - stacksWorth(a) || b.p[1] - a.p[1] || (a.id < b.id ? -1 : 1));
   for (const t of pot) {
     const worth = stacksWorth(t);
     if (worth > left) continue;
