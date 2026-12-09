@@ -1124,17 +1124,52 @@ export const addsAt = (
     const byMan = tuned ? { hold: 1, pulse: 1 } : (L.laughByMan?.[man] ?? { hold: 1, pulse: 1 });
     const tSec = (tick - soundLaughRow.startTick) / c.clock.tickHz;
     const ls = laughSoundAt(laughSound, tSec);
-    // B613 / B4530: on wordless sound laughs, any jawOpen carried in holdMix (e.g. Donnie's B4383 hold)
-    // follows ls.jaw so silences >= 0.15 s ease jawOpen toward shut while eyes/cheeks hold through < 0.5 s.
+    // B613 / B4530 / B4721: on wordless sound laughs, jawOpen and lip-parting shapes carried in holdMix
+    // (e.g. Donnie's B4383 hold) follow the jaw envelope instead of ls.hold so silences >= 0.15 s close
+    // the lips without baring teeth, while eyes/cheeks/brows/smile still hold through < 0.5 s pauses.
+    // A stateless 4-tick causal average of ls.jaw keeps 1-tick lip moves below baseline without moving peak.
     const holdJaw = holdMix.jawOpen;
-    if (holdJaw) {
-      const { jawOpen: _drop, ...holdRest } = holdMix;
+    const holdHasLipPart =
+      !!holdMix.mouthUpperUpLeft ||
+      !!holdMix.mouthUpperUpRight ||
+      !!holdMix.mouthLowerDownLeft ||
+      !!holdMix.mouthLowerDownRight;
+    if (holdJaw || holdHasLipPart) {
+      const {
+        jawOpen: _dropJaw,
+        mouthUpperUpLeft: hUpL,
+        mouthUpperUpRight: hUpR,
+        mouthLowerDownLeft: hLoL,
+        mouthLowerDownRight: hLoR,
+        ...holdRest
+      } = holdMix;
       add(adds, holdRest, ls.hold * byMan.hold);
-      add(adds, { jawOpen: holdJaw }, ls.jaw * byMan.hold);
+      if (holdJaw) add(adds, { jawOpen: holdJaw }, ls.jaw * byMan.hold);
+      if (holdHasLipPart) {
+        let lipSum = ls.jaw;
+        for (let k = 1; k < 4; k++) lipSum += laughSoundAt(laughSound, tSec - k / c.clock.tickHz).jaw;
+        const lipJaw = lipSum / 4;
+        const {
+          mouthUpperUpLeft: pUpL,
+          mouthUpperUpRight: pUpR,
+          mouthLowerDownLeft: pLoL,
+          mouthLowerDownRight: pLoR,
+          ...pulseRest
+        } = pulseMix;
+        const lipMix: Record<string, number> = {};
+        if (hUpL || pUpL) lipMix.mouthUpperUpLeft = (hUpL ?? 0) * byMan.hold + (pUpL ?? 0) * byMan.pulse;
+        if (hUpR || pUpR) lipMix.mouthUpperUpRight = (hUpR ?? 0) * byMan.hold + (pUpR ?? 0) * byMan.pulse;
+        if (hLoL || pLoL) lipMix.mouthLowerDownLeft = (hLoL ?? 0) * byMan.hold + (pLoL ?? 0) * byMan.pulse;
+        if (hLoR || pLoR) lipMix.mouthLowerDownRight = (hLoR ?? 0) * byMan.hold + (pLoR ?? 0) * byMan.pulse;
+        add(adds, lipMix, lipJaw);
+        add(adds, pulseRest, ls.jaw * byMan.pulse);
+      } else {
+        add(adds, pulseMix, ls.jaw * byMan.pulse);
+      }
     } else {
       add(adds, holdMix, ls.hold * byMan.hold);
+      add(adds, pulseMix, ls.jaw * byMan.pulse);
     }
-    add(adds, pulseMix, ls.jaw * byMan.pulse);
     headPitch += ls.shake * 3.5 * RAD;
     headYaw += ls.shake * 1.5 * RAD;
     laughSoundActive = true;

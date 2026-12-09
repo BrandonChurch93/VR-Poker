@@ -3,7 +3,10 @@ import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import { createEngine } from "../src/core/engine";
 import { makeSystems } from "../src/core/systems";
+import { emptyWorld } from "../src/core/world";
 import { faceAt } from "../src/faces";
+import { laughSoundAt, readLaughSound, type LaughSound } from "../src/faces/laugh-sound";
+import { readPerformance } from "../src/faces/performance";
 import type { ManName } from "../src/game/events";
 import { gameSystem } from "../src/game/system";
 import { DONNIE } from "../src/scenes/donnie/puppet";
@@ -304,6 +307,116 @@ describe("B551 (5)-(6) & B679: reactive laugh sound routing and cue-row silence 
         for (const l of ow.talk.started) ownStarted.push(l.lineId);
       }
       expect(ownStarted, `${cueId} with own shipped file should play ${cueId}`).toContain(cueId);
+    }
+  });
+});
+
+describe("B4721: wordless laugh lip-parting shapes close in silences without jumping or moving peak", () => {
+  const LIP_SHAPES = ["mouthUpperUpLeft", "mouthUpperUpRight", "mouthLowerDownLeft", "mouthLowerDownRight"] as const;
+
+  const evalWordless = (man: ManName, lineId: string, startTick: number) => {
+    const sound = readLaughSound(JSON.parse(readFileSync(`public/audio/opus/voice/${lineId}.json`, "utf8")))!;
+    const perf = readPerformance(JSON.parse(readFileSync(`public/faces/${lineId}.json`, "utf8")));
+    const lenTicks = Math.round(sound.seconds * 60);
+    const w = emptyWorld(config, 2);
+    w.men[man].lineId = lineId;
+    w.men[man].lineSince = startTick;
+    w.men[man].lineUntil = startTick + lenTicks;
+    w.talk.speaking.push({
+      speaker: man,
+      lineId,
+      startTick,
+      endTick: startTick + lenTicks,
+      cutTick: null,
+      what: "sound",
+      momentId: null,
+    });
+    return { sound, perf, lenTicks, w };
+  };
+
+  it("(a) Donnie F1.32 closes mouthUpperUp and mouthLowerDown in silent pauses while keeping amused hold", () => {
+    const startTick = 21483;
+    const { sound, perf, w } = evalWordless("Donnie", "F1.32", startTick);
+    for (const dt of [100, 177, 229, 238]) {
+      const f = faceAt({ man: "Donnie", world: w, tick: startTick + dt, config, performance: perf, laughSound: sound, stepped: true });
+      const s = f.shapes;
+      expect(s.jawOpen ?? 0, `F1.32 silence +${dt} jawOpen`).toBeLessThanOrEqual(0.005);
+      expect(s.mouthUpperUpLeft ?? 0, `F1.32 silence +${dt} mouthUpperUpLeft`).toBeLessThanOrEqual(0.02);
+      expect(s.mouthUpperUpRight ?? 0, `F1.32 silence +${dt} mouthUpperUpRight`).toBeLessThanOrEqual(0.02);
+      expect(s.mouthLowerDownLeft ?? 0, `F1.32 silence +${dt} mouthLowerDownLeft`).toBeLessThanOrEqual(0.02);
+      expect(s.mouthLowerDownRight ?? 0, `F1.32 silence +${dt} mouthLowerDownRight`).toBeLessThanOrEqual(0.02);
+      expect(s.cheekSquintLeft ?? 0, `F1.32 silence +${dt} cheekSquintLeft`).toBeGreaterThanOrEqual(0.45);
+      expect(s.mouthSmileLeft ?? 0, `F1.32 silence +${dt} mouthSmileLeft`).toBeGreaterThanOrEqual(0.70);
+    }
+    const t244 = faceAt({ man: "Donnie", world: w, tick: startTick + 244, config, performance: perf, laughSound: sound, stepped: true }).shapes;
+    expect(t244.mouthUpperUpLeft ?? 0, "F1.32 +244 mouthUpperUpLeft").toBeLessThanOrEqual(0.05);
+    expect(t244.mouthUpperUpRight ?? 0, "F1.32 +244 mouthUpperUpRight").toBeLessThanOrEqual(0.05);
+    expect(t244.mouthLowerDownLeft ?? 0, "F1.32 +244 mouthLowerDownLeft").toBeLessThanOrEqual(0.10);
+    expect(t244.mouthLowerDownRight ?? 0, "F1.32 +244 mouthLowerDownRight").toBeLessThanOrEqual(0.10);
+  });
+
+  it("(b) peak laugh weights (ls.jaw=1, ls.hold=1) stay identical for Sal, Vince, and Donnie", () => {
+    const peakSound: LaughSound = {
+      seconds: 4.0,
+      bursts: [[0.2, 1.5]],
+      level30: new Array(120).fill(-8),
+    };
+    const expectedPeak: Record<ManName, Record<string, number>> = {
+      Donnie: { jawOpen: 0.60, mouthUpperUpLeft: 0.25, mouthUpperUpRight: 0.25, mouthLowerDownLeft: 1.0, mouthLowerDownRight: 1.0 },
+      Sal: { jawOpen: 0.22, mouthUpperUpLeft: 0.50, mouthUpperUpRight: 0.50, mouthLowerDownLeft: 0.22, mouthLowerDownRight: 0.25 },
+      Vince: { jawOpen: 0.36, mouthUpperUpLeft: 0.14, mouthUpperUpRight: 0.14, mouthLowerDownLeft: 0.20, mouthLowerDownRight: 0.20 },
+    };
+    for (const man of ["Donnie", "Sal", "Vince"] as const) {
+      const w = emptyWorld(config, 1987);
+      w.talk.speaking.push({
+        speaker: man,
+        lineId: "F1.03",
+        startTick: 100,
+        endTick: 220,
+        cutTick: null,
+        what: "sound",
+        momentId: null,
+      });
+      const s = faceAt({ man, world: w, tick: 130, config, laughSound: peakSound, stepped: false }).shapes;
+      for (const [k, v] of Object.entries(expectedPeak[man])) {
+        expect(s[k] ?? 0, `${man} peak ${k}`).toBeCloseTo(v, 5);
+      }
+    }
+  });
+
+  it("(c)+(d) silences for Donnie F1.32, Sal F1.03, Vince C6.21 and no 1-tick jump above baseline", () => {
+    // Baseline max 1-tick moves (stepped:false) measured on 1c900686 before B4721:
+    // Donnie F1.32: mouthUpperUpLeft/Right <= 0.0695, mouthLowerDownLeft/Right <= 0.3553
+    // Vince C6.21: mouthUpperUpLeft/Right <= 0.0643, mouthLowerDownLeft/Right <= 0.0918
+    const cases: { man: ManName; lineId: string; silDt: number; maxUp: number; maxLo: number }[] = [
+      { man: "Donnie", lineId: "F1.32", silDt: 228, maxUp: 0.0695, maxLo: 0.3553 },
+      { man: "Sal", lineId: "F1.03", silDt: 78, maxUp: 0.2885, maxLo: 0.1443 },
+      { man: "Vince", lineId: "C6.21", silDt: 58, maxUp: 0.0643, maxLo: 0.0918 },
+    ];
+    for (const tc of cases) {
+      const { sound, perf, lenTicks, w } = evalWordless(tc.man, tc.lineId, 1000);
+      const maxJump: Record<string, number> = { mouthUpperUpLeft: 0, mouthUpperUpRight: 0, mouthLowerDownLeft: 0, mouthLowerDownRight: 0 };
+      let prev: Record<string, number> | null = null;
+      for (let dt = 0; dt < lenTicks; dt++) {
+        const cur = faceAt({ man: tc.man, world: w, tick: 1000 + dt, config, performance: perf, laughSound: sound, stepped: false }).shapes;
+        if (prev) {
+          for (const k of LIP_SHAPES) maxJump[k] = Math.max(maxJump[k]!, Math.abs((cur[k] ?? 0) - (prev[k] ?? 0)));
+        }
+        prev = cur;
+      }
+      const sil = faceAt({ man: tc.man, world: w, tick: 1000 + tc.silDt, config, performance: perf, laughSound: sound, stepped: false }).shapes;
+      const lsSil = laughSoundAt(sound, tc.silDt / 60);
+      console.log(
+        `B4721 ${tc.man} ${tc.lineId} @sil+${tc.silDt} (ls.jaw=${lsSil.jaw.toFixed(2)},ls.hold=${lsSil.hold.toFixed(2)}): ` +
+          `upL=${(sil.mouthUpperUpLeft ?? 0).toFixed(3)} loL=${(sil.mouthLowerDownLeft ?? 0).toFixed(3)} | ` +
+          `max1t: upL=${maxJump.mouthUpperUpLeft!.toFixed(4)} upR=${maxJump.mouthUpperUpRight!.toFixed(4)} loL=${maxJump.mouthLowerDownLeft!.toFixed(4)} loR=${maxJump.mouthLowerDownRight!.toFixed(4)}`,
+      );
+      expect(sil.mouthUpperUpLeft ?? 0, `${tc.man} ${tc.lineId} silence mouthUpperUpLeft`).toBeLessThanOrEqual(0.02);
+      expect(sil.mouthLowerDownLeft ?? 0, `${tc.man} ${tc.lineId} silence mouthLowerDownLeft`).toBeLessThanOrEqual(0.02);
+      expect(maxJump.mouthUpperUpLeft!, `${tc.man} ${tc.lineId} max 1t mouthUpperUpLeft`).toBeLessThanOrEqual(tc.maxUp);
+      expect(maxJump.mouthUpperUpRight!, `${tc.man} ${tc.lineId} max 1t mouthUpperUpRight`).toBeLessThanOrEqual(tc.maxUp);
+      expect(maxJump.mouthLowerDownLeft!, `${tc.man} ${tc.lineId} max 1t mouthLowerDownLeft`).toBeLessThanOrEqual(tc.maxLo);
+      expect(maxJump.mouthLowerDownRight!, `${tc.man} ${tc.lineId} max 1t mouthLowerDownRight`).toBeLessThanOrEqual(tc.maxLo);
     }
   });
 });
