@@ -87,7 +87,9 @@
 //     1,633 and 577 ticks with one): a point inside on 0 ticks; a reading, printed, no row.
 // (C) THE TALK ROWS. His left hold over 0.01 mm on an off-step tick that stands (0.01 mm) when the tick is drawn
 //     again with the world's talk as it stood the tick before is the talk's: the step's face of B2350 (4) is read
-//     from this tick's world, not from his last step's. Seed 1987, tick 110,119, 0.023 mm, in a sip: NOT MET.
+//     from this tick's world, not from his last step's. Seed 1987, tick 110,119, 0.023 mm, in a sip: it was
+//     NOT MET until the talk as it stood on his step was told again to that face (built/steptalk.ts; the mark
+//     taken off by the lead's word, B4394 (b), Dec 8, 2026). What that telling does not tell is said there.
 // NOT what it reads: his head's turn, his eyes and his face's shapes (they are eased); Vince and Donnie; the table.
 //
 // MEASURED before the mend (the probe of 2:31 to 2:43 PM MT, Dec 7, on the scratch merge a684281f2, seed 2, the
@@ -118,7 +120,7 @@ const K = config.clock.tickHz / config.clock.puppetStepHz;
 /** Seed, the least off-step ticks the night must give, the rows' limit in ms (seed 2's was set with the row; never lengthened), the talk row is NOT MET, the won stacks' row is NOT MET. */
 const NIGHTS = [
   [2, 40_000, 300_000, false, false],
-  [1987, 70_000, 480_000, true, false],
+  [1987, 70_000, 480_000, false, false],
   [3, 60_000, 480_000, false, false],
 ] as const;
 

@@ -11,6 +11,7 @@
 import * as THREE from "three";
 import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
 import type { ShopServe, Thing } from "../../../core/world";
+import { speakingOnStep } from "./steptalk";
 import { applyBody, bodyOf, mountHead, moveOwnThing, type Body } from "../../../faces/body";
 import { faceAt } from "../../../faces/face";
 import { applyFace, type Head } from "../../../faces/head";
@@ -2052,13 +2053,18 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         const gone = sinceBodyStep(safeTick, s.actionSince, k);
         if (gone > 0 && cardOnWay(safeWorld, "Sal")) face = withShouldersHeld(face, shouldersYawAt(faceWorld, "Sal", Math.max(0, faceTick - gone), c, seat, head.numbers), head.numbers, c);
       }
+      /** The world his step's face is read from: this tick's, with the talk as it stood on his step (steptalk.ts; B2905 (C)). */
+      const stepWorldAt = (gone: number): Readonly<FaceWorld> => {
+        const told = { ...safeWorld, talk: { ...safeWorld.talk, speaking: speakingOnStep(safeWorld.talk.speaking, safeWorld.men, safeTick - gone, safeTick) } };
+        return faceShift === 0 ? told : { ...told, men: { ...told.men, Sal: shiftManTicks(told.men.Sal, faceShift) } };
+      };
       /** His face as it stood on his body's last step, `gone` ticks ago, on the row his body plays. */
       const stepFaceAt = (gone: number): Face => {
         const toldThen = faceBodyOf(s, safeTick - gone, safeWorld.seed, SAL, c, man.stepped);
         return sanitizeFace(
           faceAt({
             man: "Sal",
-            world: faceShift === 0 ? safeWorld : { ...safeWorld, men: { ...safeWorld.men, Sal: shiftManTicks(safeWorld.men.Sal, faceShift) } },
+            world: stepWorldAt(gone),
             tick: faceTick - gone,
             config: c,
             performance: options.lines?.get(s.lineId) ?? null,
@@ -2087,7 +2093,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           // the rim's aim does not move between two steps of his body with the quiet face either.
           if (rimAimed && (options.lines?.get(s.lineId) || options.lines?.get(s.lastLineId))) {
             quietShapes = quietRead(
-              faceShift === 0 ? safeWorld : { ...safeWorld, men: { ...safeWorld.men, Sal: shiftManTicks(safeWorld.men.Sal, faceShift) } },
+              stepWorldAt(gone),
               faceTick - gone,
               {
                 puff: Math.max(toldThen.puff, builtPuffAt(now)),
