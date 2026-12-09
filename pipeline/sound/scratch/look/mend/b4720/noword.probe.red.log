@@ -1,0 +1,54 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz.scratch.noword-probe.test.ts > the record beside each shipped voice file (the lead's mail B915 (2), Dec 5, 2026) > every row with no word that has a cut carries bursts and level30 in the record of each set
+SCRATCH PROBE: left out of the read: [F1.17]; rows read: 38; D2.r04 is read: true, in the game's list: true
+
+ ❯ |unit| tests/zz.scratch.noword-probe.test.ts (31 tests | 1 failed | 30 skipped) 56ms
+     ↓ a row that goes first is sent as its words of the list; every other row as before; the script's row is not changed
+     ↓ the order puts them at its head in the lead's order, and the ceiling's walk buys them though no night of the table speaks them
+     ↓ the list is refused where a row is no wordless sound, is another man's, holds a word, or sends a string twice
+     ↓ the list on this branch: Donnie's five, then Sal's three that have no sound under another id, each a wordless sound of the script, read without a fault
+     ↓ a row bought alone by the rule of B4173: the list's strings pass (i) to (iv), and each of the ten takes that missed is named by line
+     ↓ separate bursts with pauses between them, as the old cut has, miss the check; one run, or bursts close together, pass it
+     ↓ the four lines of B612 (2) read the sound owner's own table as the lead's mail does
+     ↓ the rows the check names that stand on the lead's word: D1.r03, measured from its cut, named by (d), not cut
+     ↓ every kept row of the list that goes first is not named by the four lines, as its cut measures now
+     ↓ versions A, B and C, measured again from the files made for Brandon's ear, read as the numbers printed beside every take
+     ↓ a kept row with no word is named in the listen-first list of Job 3 by the reason its record carries
+     ↓ a laugh the tool writes in one piece, with or without hyphens, is the row's sound; a word beside it is a word
+     ↓ every row with no word that has a cut carries them, in its record and in the copy beside its file in each set
+     ↓ the level is loud inside a burst and low in the silence between two
+     ↓ how near a row that is not named sits to the lines: F1.04 by its short bursts, F1.03 by its widest silence
+     ↓ the three first takes B612 (3) keeps whole are the only ones measured again, and each is in the list of what ships
+     ↓ the four lines read it as they read a row made alone: B2.r01's cut is named by (c) and (d)
+     ↓ a named row leaves the scene's keep alone; the scene's lines and a row not named stay
+     ↓ its listen-first reason says where it was made; the measure writes the rows not kept where the plan reads them
+     ↓ every row the list of rows not kept names has no file and no cut, and the plan holds a scene left with only such rows
+     ↓ every voice row of the list has its sound file and its record in both sets
+     × every row with no word that has a cut carries bursts and level30 in the record of each set 54ms
+     ↓ no record lies in a set without its sound file, and the three ids of the 48 that have a file now have their record
+     ↓ the numbers are the lead's, and the guard knows the check by its name
+     ↓ red on three takes on record that are no hum, each a kept cut of one burst
+     ↓ three held notes or more, no word, no long silence, inside the row's length: no line names it
+     ↓ each line of the rule names its own miss
+     ↓ the list's hums: F1.15 has its length from Sal's shortest shuffle; F1.40's is the lead's number, 4.00 s, the length of Sal's middle shuffle
+     ↓ a tone reads over the bar, noise with no pitch reads under it, and silence reads no frame that sounds
+     ↓ the script calls a row a breath by the word itself, in the row's text or in the text of the row a cue names
+     ↓ the rows the lead took out by name are out of the list of files, each with its cut kept and a wav for Brandon's ear; F1.17 reads over the bar and the cue D2.r04 under it
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/zz.scratch.noword-probe.test.ts > the record beside each shipped voice file (the lead's mail B915 (2), Dec 5, 2026) > every row with no word that has a cut carries bursts and level30 in the record of each set
+Error: ENOENT: no such file or directory, open '/home/user/workspace/VR-Poker/public/audio/opus/voice/D2.r04.record-that-lacks.json'
+ ❯ tests/zz.scratch.noword-probe.test.ts:546:28
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 30 skipped (31)
+   Start at  06:42:54
+   Duration  738ms (transform 287ms, setup 0ms, import 496ms, tests 56ms, environment 0ms)
+
