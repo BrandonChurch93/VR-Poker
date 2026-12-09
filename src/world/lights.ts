@@ -336,7 +336,7 @@ export const SAL_EYE_SCLERA_TARGET: readonly [number, number, number] | null = n
  * scales with `now.lamp` and drops to 0 when the lamp is out.
  */
 /** Linear diffuse radiance target `[R, G, B]` for Donnie's shade-gated sclera fill (B2262 (4)). */
-export const DONNIE_EYE_SCLERA_TARGET: readonly [number, number, number] = [0.76, 0.56, 0.40];
+export const DONNIE_EYE_SCLERA_TARGET: readonly [number, number, number] = [0.65, 0.48, 0.34];
 export const DONNIE_EYE_SCLERA_FILL: readonly [number, number, number] = [0.33, 0.08, 0.035];
 
 const EYE_PARS_ANCHOR = "#include <lights_pars_begin>";
@@ -414,7 +414,7 @@ export const injectEyePointShader = (
           "    float wSclera = smoothstep( 0.22, 0.34, diffuseColor.g );",
           "    float wEyeSpecPeak = max( reflectedLight.directSpecular.r, max( reflectedLight.directSpecular.g, reflectedLight.directSpecular.b ) );",
           "    float wSpecHold = 1.0 - smoothstep( 0.45, 0.75, wEyeSpecPeak );",
-          "    vec3 wRefV = ( viewMatrix * vec4( 0.857, 1.2909, 0.0, 1.0 ) ).xyz;",
+          "    vec3 wRefV = ( viewMatrix * vec4( 0.8135, 1.2910, 0.0468, 1.0 ) ).xyz;",
           "    vec3 wUpV = normalize( ( viewMatrix * vec4( 0.0, 1.0, 0.0, 0.0 ) ).xyz );",
           "    vec3 wSideV = normalize( ( viewMatrix * vec4( 0.0, 0.0, 1.0, 0.0 ) ).xyz );",
           "    float wRelY = dot( ( -vViewPosition ) - wRefV, wUpV );",
@@ -602,7 +602,7 @@ export const tagBuiltEyes = (
             : null;
     const scleraPull = false;
     const donnieShade: readonly [number, number] | null =
-      underDonnie && mat.name === "donnie_clay_eye" ? [0.50, 0.64] : null;
+      underDonnie && mat.name === "donnie_clay_eye" ? [0.50, 0.72] : null;
     const lidShade: {
       readonly floor: number;
       readonly lo: number;
