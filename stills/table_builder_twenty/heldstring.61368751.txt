@@ -1,0 +1,49 @@
+HELD right of the pot, the string at (0.21, 0.25) 250 mm over the felt: made.1 made at (0.190, 0.350) 248 mm over the felt, air, 4.5 mm from glass.You, 7.2 mm from You's card place 4; made.7 made at (0.230, 0.410) 248 mm over the felt, air, 22.6 mm from glass.You, 46.2 mm from You's card place 4. AT REST of 7: not on the table 0, off the felt 0, outline in a thing 0, nearer than 3 mm 0, in a fixed place 0.
+   made.1 (0.190, 0.350) 4 mm over the felt, table, 4.5 mm from glass.You, 7.2 mm from You's card place 4
+   made.2 (0.170, 0.350) 4 mm over the felt, table, 24.3 mm from glass.You, 3.5 mm from You's card place 4
+   made.3 (0.210, 0.390) 4 mm over the felt, table, 9.3 mm from glass.You, 26.2 mm from You's card place 4
+   made.4 (0.250, 0.390) 4 mm over the felt, table, 3.8 mm from glass.You, 66.3 mm from You's card place 4
+   made.5 (0.150, 0.350) 4 mm over the felt, table, 44.3 mm from glass.You, 3.5 mm from You's card place 4
+   made.6 (0.190, 0.410) 4 mm over the felt, table, 37.0 mm from glass.You, 6.3 mm from You's card place 4
+   made.7 (0.230, 0.410) 4 mm over the felt, table, 22.6 mm from glass.You, 46.2 mm from You's card place 4
+HELD over the player's glass, the string at (0.238, 0.328) 250 mm over the felt: made.1 made at (0.238, 0.428) 248 mm over the felt, air, 40.2 mm from glass.You, 54.2 mm from You's card place 4; made.7 made at (0.307, 0.338) 248 mm over the felt, air, 25.7 mm from glass.You, 124.7 mm from You's card place 4. AT REST of 7: not on the table 0, off the felt 0, outline in a thing 0, nearer than 3 mm 0, in a fixed place 0.
+   made.1 (0.238, 0.428) 4 mm over the felt, table, 40.2 mm from glass.You, 54.2 mm from You's card place 4
+   made.2 (0.218, 0.428) 4 mm over the felt, table, 42.6 mm from glass.You, 34.3 mm from You's card place 4
+   made.3 (0.198, 0.428) 4 mm over the felt, table, 48.0 mm from glass.You, 14.2 mm from You's card place 4
+   made.4 (0.307, 0.388) 4 mm over the felt, table, 37.7 mm from glass.You, 123.8 mm from You's card place 4
+   made.5 (0.168, 0.348) 4 mm over the felt, table, 25.7 mm from glass.You, 5.5 mm from You's card place 4
+   made.6 (0.328, 0.368) 4 mm over the felt, table, 48.8 mm from glass.You, 143.8 mm from You's card place 4
+   made.7 (0.307, 0.338) 4 mm over the felt, table, 25.7 mm from glass.You, 124.7 mm from You's card place 4
+HELD over the pot, the string at (0, 0) 250 mm over the felt: made.1 made at (0.110, 0.120) 248 mm over the felt, air, 7.2 mm from dice.1, 18.3 mm from the pot's disc; made.7 made at (0.110, -0.120) 248 mm over the felt, air, 195.7 mm from stack.Donnie.12, 18.3 mm from the pot's disc. AT REST of 7: not on the table 0, off the felt 0, outline in a thing 0, nearer than 3 mm 0, in a fixed place 0.
+   made.1 (0.110, 0.120) 4 mm over the felt, table, 7.2 mm from dice.1, 18.3 mm from the pot's disc
+   made.2 (0.130, 0.100) 4 mm over the felt, table, 14.9 mm from dice.1, 23.8 mm from the pot's disc
+   made.3 (0.150, 0.100) 4 mm over the felt, table, 17.9 mm from dice.1, 40.8 mm from the pot's disc
+   made.4 (0.150, 0.160) 4 mm over the felt, table, 4.7 mm from dice.1, 74.9 mm from the pot's disc
+   made.5 (0.130, -0.100) 4 mm over the felt, table, 172.9 mm from stack.Donnie.12, 23.8 mm from the pot's disc
+   made.6 (-0.130, -0.100) 4 mm over the felt, table, 123.6 mm from stack.Sal.13, 23.8 mm from the pot's disc
+   made.7 (0.110, -0.120) 4 mm over the felt, table, 195.7 mm from stack.Donnie.12, 18.3 mm from the pot's disc
+HELD over the player's cards, the string at (0, 0.42) 200 mm over the felt: made.1 made at (0.110, 0.350) 198 mm over the felt, air, 5.5 mm from house_card, 3.5 mm from You's card place 3; made.7 made at (0.150, 0.320) 198 mm over the felt, air, 44.2 mm from glass.You, 33.5 mm from You's card place 4. AT REST of 7: not on the table 0, off the felt 0, outline in a thing 0, nearer than 3 mm 0, in a fixed place 0.
+   made.1 (0.110, 0.350) 4 mm over the felt, table, 5.5 mm from house_card, 3.5 mm from You's card place 3
+   made.2 (-0.110, 0.350) 4 mm over the felt, table, 15.5 mm from house_card, 3.5 mm from You's card place 1
+   made.3 (0.130, 0.350) 4 mm over the felt, table, 25.5 mm from house_card, 3.5 mm from You's card place 4
+   made.4 (-0.130, 0.350) 4 mm over the felt, table, 20.5 mm from roll.You.0, 3.5 mm from You's card place 0
+   made.5 (-0.100, 0.300) 4 mm over the felt, table, 6.0 mm from house_card, 53.5 mm from You's card place 1
+   made.6 (0.110, 0.300) 4 mm over the felt, table, 5.5 mm from house_card, 53.5 mm from You's card place 3
+   made.7 (0.150, 0.320) 4 mm over the felt, table, 44.2 mm from glass.You, 33.5 mm from You's card place 4
+HELD over the ashtray, the string at (-0.31, 0.17) 200 mm over the felt: made.1 made at (-0.240, 0.270) 198 mm over the felt, air, 4.2 mm from stack.You.2, 101.0 mm from You's card place 0; made.7 made at (-0.240, 0.120) 198 mm over the felt, air, 24.6 mm from ashtray, 129.3 mm from the pot's disc. AT REST of 7: not on the table 0, off the felt 0, outline in a thing 0, nearer than 3 mm 0, in a fixed place 0.
+   made.1 (-0.240, 0.270) 4 mm over the felt, table, 4.2 mm from stack.You.2, 101.0 mm from You's card place 0
+   made.2 (-0.240, 0.220) 4 mm over the felt, table, 17.4 mm from ashtray, 145.1 mm from You's card place 0
+   made.3 (-0.220, 0.270) 4 mm over the felt, table, 4.3 mm from stack.You.3, 91.2 mm from You's card place 0
+   made.4 (-0.400, 0.270) 4 mm over the felt, table, 3.8 mm from stack.You.12, 231.3 mm from You's card place 0
+   made.5 (-0.419, 0.270) 4 mm over the felt, table, 10.7 mm from keys, 250.1 mm from You's card place 0
+   made.6 (-0.240, 0.170) 4 mm over the felt, table, 14.1 mm from ashtray, 155.0 mm from the pot's disc
+   made.7 (-0.240, 0.120) 4 mm over the felt, table, 24.6 mm from ashtray, 129.3 mm from the pot's disc
+HELD before the player's eye, the string at (0.1, 0.6) 410 mm over the felt: made.1 made at (0.030, 0.490) 408 mm over the felt, air, 121.5 mm from house_card, 7.5 mm from You's card place 2; made.7 made at (0.100, 0.480) 408 mm over the felt, air, 111.5 mm from house_card, 0.0 mm from You's card place 3. AT REST of 7: not on the table 0, off the felt 0, outline in a thing 0, nearer than 3 mm 0, in a fixed place 1.
+   made.1 (0.030, 0.490) 4 mm over the felt, table, 121.5 mm from house_card, 7.5 mm from You's card place 2
+   made.2 (0.010, 0.490) 4 mm over the felt, table, 121.5 mm from house_card, 7.5 mm from You's card place 2
+   made.3 (-0.010, 0.490) 4 mm over the felt, table, 121.5 mm from house_card, 7.5 mm from You's card place 2
+   made.4 (-0.029, 0.490) 4 mm over the felt, table, 121.5 mm from house_card, 7.5 mm from You's card place 2
+   made.5 (0.190, 0.450) 4 mm over the felt, table, 71.5 mm from glass.You, 5.8 mm from You's card place 4
+   made.6 (0.210, 0.440) 4 mm over the felt, table, 55.9 mm from glass.You, 26.3 mm from You's card place 4
+   made.7 (0.100, 0.480) 4 mm over the felt, table, 111.5 mm from house_card, 0.0 mm from You's card place 3
+      Tests  1 passed (1)
