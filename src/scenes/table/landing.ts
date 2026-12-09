@@ -26,6 +26,7 @@ import { config } from "../../core/config";
 import { PATH, pathAt } from "./cards";
 import { CRATE, LINE, ROWS, SEATS, SEAT_NAMES, SIDE_TABLE, TABLE, insideReach, rowPlace, type Flat } from "./layout";
 import { hyp2, hyp3 } from "./hyp";
+import { stitchPieces } from "./line";
 
 export const LANDING = {
   /**
@@ -35,6 +36,14 @@ export const LANDING = {
    */
   gridM: 0.02,
   fineGridM: 0.01,
+  /**
+   * The last grid, tried only when neither grid above holds a place. MEASURED with the betting line a thing
+   * of the table (the lead's B4526, Dec 8, 2026): on T's table the bottle rocket, 0.28 m long, has no place
+   * on the 1 cm grid (the strip between the line and the player's glass is 6 mm wider than the rocket: at
+   * x 0.19 its room is 0.39 mm) and has one on this grid, (0.185, 0.155) turned 90, 4.88 mm clear; with 36
+   * turns on the 1 cm grid it has none. Ruling B361 (3) wants the rocket on the felt.
+   */
+  lastGridM: 0.005,
   /**
    * The gap wanted between the thing's footprint and anything else. The upright gap its arc keeps over what
    * it is carried over is this too.
@@ -628,6 +637,26 @@ const leastGap = (poly: Poly, blockers: readonly Blocker[], stopAt: number, atMo
 };
 
 /** The outline of a kind standing at a place in a turn, seen from above. */
+/**
+ * THE BETTING LINE (the lead's B4526, Dec 8, 2026: "The betting line is a thing of the table from now: no
+ * place of a bought or served thing may have an outline over a stitch or its middle past the line."). Is an
+ * outline resting with its middle at `at` ON THE LINE: over a stitch of either tier's line as drawn
+ * (line.ts; the outlines touch), or its middle nearer the table's middle than LINE.radius (money.ts's
+ * `isPastTheLine`)? An order of several is asked by its one outline: the gaps between its things are part
+ * of it. MEASURED before it (tests/table.linestitch.test.ts on 6db6d172): 46 of the 223 places of the lists
+ * lay on the line, in 13 of the 18 orders (on 9b6eac12: 48 of 230, in 14).
+ */
+export const onTheLine = (outline: Poly, at: Flat): boolean => {
+  if (hyp2(at[0], at[1]) < LINE.radius) return true;
+  let reach = 0;
+  for (const p of outline) reach = Math.max(reach, hyp2(p[0] - at[0], p[1] - at[1]));
+  for (const piece of stitchPieces()) {
+    if (hyp2(piece.c[0] - at[0], piece.c[1] - at[1]) > reach + piece.r) continue;
+    if (gapBetween(outline, piece.poly) <= 0) return true;
+  }
+  return false;
+};
+
 export const shapeAt = (kind: Kind, x: number, z: number, yaw: number): Poly =>
   kind.shape === "disc" ? roundPoly(x, z, kind.size[0] / 2, undefined) : boxPoly(x, z, kind.size[0], kind.size[2], yaw);
 /** The radius of the circle a kind sweeps as it slides, whatever its turn. */
@@ -771,6 +800,8 @@ const liftOf = (l: Landing, carry: Carry): number => {
  * Otherwise the floor at the player's right.
  * `also` are footprints to stay clear of besides the things: the places already given to the other things
  * of the same order (the second die, the second and third dart).
+ * NO PLACE ON THE LINE (the lead's B4526): a place whose outline is over a stitch of the betting line, or
+ * whose middle is past the line, is no place (`onTheLine`), and the next roomiest is looked at.
  */
 export const landingFor = (list: readonly Thing[], kind: Kind, carrier: Vec3 | Carry, also: readonly Poly[] = [], except: ReadonlySet<string> = new Set()): Landing => {
   const carry = carryOf(carrier);
@@ -861,6 +892,7 @@ export const landingFor = (list: readonly Thing[], kind: Kind, carrier: Vec3 | C
         const swept = leastGap(hullOf([...shapeAt(kind, down[0], down[1], yaw), ...poly]), wayBlockers, floor, rest.gap).gap;
         const room = Math.min(edge, rest.gap, swept);
         if (room <= floor) continue;
+        if (onTheLine(poly, t.at)) continue;
         const arc = arcOver(list, kind, from, down, except, yaw);
         if (arc > LANDING.arcMostM) continue;
         best = { on: "felt", at: t.at, yaw, gap: rest.gap, nearest: rest.what, room, down, arc };
@@ -873,6 +905,10 @@ export const landingFor = (list: readonly Thing[], kind: Kind, carrier: Vec3 | C
   const fine = search(LANDING.fineGridM, coarse ? coarse.room : 0);
   if (fine && (!coarse || liftOf(fine, carry) <= liftOf(coarse, carry) + 1e-9)) return fine;
   if (coarse) return coarse;
+  if (!fine) {
+    const last = search(LANDING.lastGridM, 0);
+    if (last) return last;
+  }
   return floorLanding(kind, list);
 };
 

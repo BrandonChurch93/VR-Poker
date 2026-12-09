@@ -29,6 +29,13 @@
 // one lies inside the reach line, within Sal's reach (`serveCarry`), and `LANDING.clearLeastM` or more
 // clear of the felt's edge, the pot's disc, the card places and the resting hands.
 //
+// AND NO PLACE LIES ON THE LINE (the lead's B4526, Dec 8, 2026): the search takes no place where the
+// order's outline is over a stitch of the betting line, the film tier's or the rough tier's, or its middle
+// is past the line (landing.ts, `onTheLine`; line.ts). A place on the line is passed over and the next
+// roomiest is taken. tests/table.linestitch.test.ts holds every place of the file to it. MEASURED before
+// (6db6d172): 46 of the 223 places of the lists lay on the line, in 13 of the 18 orders; after, none of 215.
+// Where the two grids hold no place off the line a last grid of 5 mm is tried (`LANDING.lastGridM`).
+//
 // So the order of a list depends on the order's outline, the table's fixed layout AND T's key as set (for
 // D, with the fans laid down by `layFanDown`). It does not depend on the world of any tick.
 import { config } from "../../core/config";
