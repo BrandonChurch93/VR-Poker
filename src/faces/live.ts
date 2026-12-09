@@ -981,7 +981,7 @@ export const LAUGH_SHAKE_PITCH_LID_BY_MAN: Record<ManName, boolean> = {
 
 /** B1580 (1): Per-man lower-lid lift (`eyeSquint`) at performance laugh beats (`kind === "beat"`). */
 export const LAUGH_BEAT_SQUINT_BY_MAN: Record<ManName, { left: number; right: number }> = {
-  Sal: { left: 0.425, right: 0.350 },
+  Sal: { left: 0.425, right: 0.370 },
   Vince: { left: 0, right: 0 },
   Donnie: { left: 0, right: 0 },
 };
