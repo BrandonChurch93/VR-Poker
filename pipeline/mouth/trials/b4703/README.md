@@ -26,3 +26,24 @@ files of the scratch commit db815417), both fitted on pair x, the same four view
 8ea352d578cb0bb3, f76d8a39afad46bf, 1dcc08248b1d8e17), so on these four views the draw gave the same bytes twice.
 The sheet: branch sheets/mouth1, commit 471bd9079248eaee97f5696129ce481738aea971, sheets/mouth1/vince_laugh_sheet_6.png (1,429,305 B, 1912 x 1556 px,
 sha256 38e542cfa8866a00e17060766036477d850733f2af962306ab0ce4e129e34541). Its key went to the lead alone. The readers' answers: UNKNOWN until the clerk sends them.
+
+## m370 (sheet 5, VT78 against the head's pair x): both readers in, 12:06 and 12:10 AM MT, Dec 9
+
+MEASURED against the key: m2 (61,399 B, sha256 2a08745f...) and w2 (22,684 B, sha256 534f9054...) each take 1A, 3B, 4A, 5A as nearer the copy:
+the trial in 4 of 4 rows that hold both kinds, both readers. Both call the null row 2 the same px for px and make no choice there.
+A slip of the sheet's maker: the null row repeats row 5's view and still, so both readers found 5B the same px as 2A and 2B. It tells no kind.
+Sheet 6 has the same build (its null row 1 is the cell row 2 also holds).
+
+STATED by the readers of the trial's cells (their words shortened), and what was MEASURED after:
+- flat dark-red faces with straight edges inside both corners, film close and film seat (both readers; first on w2's list). Not looked into yet.
+- a red strip under the lower teeth on the lower lip's edge, film (both; both find it in pair x's cell too). MEASURED (m370.strip_box.txt): in the
+  parts still that box is skin in 208 of 295 px and the lower row's tops in 61, gum 0; in pair x's skin 210. So the strip is the lip's skin, not gum.
+  (My first line to the lead placed it on my own lower gum px; that was a guess and it was wrong.)
+- the tongue's upper rim grey-olive, not pink (w2, all four rows); lower teeth four separate teeth where the copy has one pale band (m2);
+  upper row 0.62 W wide against the copy's 0.81 W, pair x 0.73 (m2).
+- rough close: hard flat shading of the tooth faces, small steps between neighbours at four places, a narrow dark slanted face (w2).
+- rough from the seat: a pale upright mark of 3 px on the upper lip at cell x 157, y 40..42 (both readers; not in pair x's cell).
+  MEASURED (m370.pale_mark_5A.txt): still px x 512, y 552..554; the parts still holds a colour there that is not the skin's (220, 175, 175);
+  the same 3 px stand in VT69's and the carried rough's stills (VT66) and not in pair x's; at 13.3 degrees upright no such px in the box where the
+  place falls. So it came with the fitted rough before VT78. What it is: UNKNOWN. It is 8 px above the lip's edge: counted as NOT MET for bar 4.
+- fold lines at the left corner, pale pieces and dark marks in the lip at the right corner: in both kinds (the head's).

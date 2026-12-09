@@ -1,0 +1,3 @@
+m2's line on m370 row 1 (film close): 'a thin strong red strip under the lower teeth on the lower lip's edge, about x 277..335, y 206..210' of the cell (cells as drawn, crop (170, 485, 770, 755)) = still px x 447..505, y 691..695. What the parts still holds there (Vince's parts picture: skin grey, lower row green, gum magenta, tongue yellow):
+  trial VT78: 295 px: skin 208, lower row 61, gum 0, tongue 0, other (blends at edges) 26
+  the head's pair x: 295 px: skin 210, lower row 0, gum 0, tongue 51, other (blends at edges) 34
