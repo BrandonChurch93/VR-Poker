@@ -603,7 +603,9 @@ const markWhereItLies = (things: ThingsSlice, t: Thing, tick?: number, clock?: C
   const flat = qTurn(qUnit(t.q), [0, 1, 0])[1] > 0.9999;
   const apartBut = (own: number, clear: number): boolean => pieces.every((p) => p.pile === own || gapBetween(poly, p.poly) >= (p.lone ? REST_CLEAR_M : clear));
   delete t.data.heapLone;
-  if (flat) {
+  // With its middle outside the line it is not marked where it lies: it goes in (see settleLoosePot).
+  const inside = isPastTheLine([t.p[0], t.p[2]]);
+  if (flat && inside) {
     let under: PotPiece | null = null;
     let most = 0;
     for (const p of pieces) {
@@ -632,7 +634,14 @@ const markWhereItLies = (things: ThingsSlice, t: Thing, tick?: number, clock?: C
     }
   }
   if (tick === undefined || !clock) return;
-  const place = markOnPile(things, t, potOf(things).length, { at: [t.p[0], t.p[2]], yaw });
+  // Asked for where it lies; from outside the line, where the straight way to the middle first has it whole inside.
+  let at: Flat = [t.p[0], t.p[2]];
+  if (!inside) {
+    const far = hyp2(at[0], at[1]);
+    const r = LINE.radius - hyp2(STACK.size[0], STACK.size[2]) / 2;
+    at = [(at[0] * r) / far, (at[1] * r) / far];
+  }
+  const place = markOnPile(things, t, potOf(things).length, { at, yaw });
   startPath(t, place.at, qLying(place.yaw), tick, clock, { slideOnly: true });
 };
 
@@ -642,7 +651,12 @@ const markWhereItLies = (things: ThingsSlice, t: Thing, tick?: number, clock?: C
  * settleLoosePot, once a tick while one is noted, gives a loose stack that has come to rest on the table
  * inside the line the mark for where it lies, as a stack of his taken there gets it (markWhereItLies): on a
  * pile's top by PILE_HELD_LEAST it is that pile's, on the felt REST_CLEAR_M clear it is a pile of its own,
- * else it goes to the nearest pile under the cap or a free place. At rest outside the line it has no mark.
+ * else it goes to the nearest pile under the cap or a free place.
+ * AT REST ON THE TABLE OUTSIDE THE LINE (the lead's B4865 (4), a row first) it goes in the same way, asked
+ * for at the place nearest to it that has a stack whole inside the line: what is the pot's does not stay
+ * outside it. Before, it lay there with no mark (MEASURED by tests/table.potpiles on 689ac11d: let go at
+ * (204.8, 143.4) mm, there still 3 s later, its farthest corner 323.2 mm from the middle against 160.0).
+ * NOT DONE: one at rest with its middle inside the line and a corner outside it is marked where it lies.
  * Before, it kept the mark of the pile it left wherever it came to lie (MEASURED by tests/table.potpiles on
  * 7fd386ba: let go on the felt at (100, 60) mm, and on the other pile's top 72 mm up, with the old mark).
  * A stack taken from under others: those over it keep their marks and come down onto the felt (MEASURED by
@@ -688,7 +702,7 @@ export const settleLoosePot = (things: ThingsSlice, tick: number, clock: ClockNu
       continue;
     }
     delete t.data.potLoose;
-    if (isPastTheLine([t.p[0], t.p[2]])) (ready ??= []).push(t);
+    (ready ??= []).push(t);
   }
   things.made["pot.loose"] = waiting > 0 ? 1 : 0;
   if (!ready) return;
