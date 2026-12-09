@@ -1,0 +1,16 @@
+h1b fitted pair (film 4f72633e, rough c1edb24b) in its private copy: chain 8's 15 stills, sha256 (first 12) and name; drawn 8:16 to 8:33 AM MT, Dec 9
+3ed038c95327 trF.film.f132.png
+bd72d3a04529 trF.film.f132.ss.png
+fba8b52c557f trF.film.hold.png
+cb503ef8dae6 trF.film.hold.ss.png
+69a82bce8de1 trF.film.laugh.png
+09e961602e60 trF.film.laugh.ss.png
+a1ef6d7aad77 trF.film.smile.png
+3833e22445a4 trF.rough.f132.png
+e63941b4aaa9 trF.rough.f132.ss.png
+a6a6b70928f8 trF.rough.hold.png
+a79260d84082 trF.rough.hold.ss.png
+0f0481371c93 trK.film.hold.png
+9a515d0c42eb trK.film.hold.ss.png
+bac545dcd9cb trK.rough.hold.png
+4939051a9821 trK.rough.hold.ss.png
