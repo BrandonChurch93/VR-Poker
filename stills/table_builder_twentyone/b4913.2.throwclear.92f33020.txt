@@ -1,0 +1,16 @@
+HEAD 92f33020b38d7869a0dc3ec5c5225d3f000c596f changes 0 (the probe tests/zz_throwclear.test.ts untracked beside, sha256 bb1c566ae4c53837710660a3d3c2e9208b3e8b72a24f7a5ffdbf6cd9f530d377)
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/zz_throwclear.test.ts -t "leaning and bowed: the same"
+START 4:56:26 AM
+ZZX extinguisher: A FALL CLEAR OF HIM SAID HIT ON VINCE: let fall over (-439.0, 210.0) mm (ix 6, iz 3); its radius 65.0 mm, half height 190.0 mm; its line from his head's shadow 33.9 mm, from his post 184.6 mm (clear is over 5 mm of both); the table's middle is (0, 0), the felt's edge 486.6 mm from it is where it falls
+ZZX   things on the table within 200 mm of its line at the let-go: keys at (-413.5, 208.6) 25.5 mm off, top 748.0 mm; stack.You.0 at (-327.8, 288.2) 136.0 mm off, top 746.0 mm; stack.You.2 at (-326.7, 288.3) 137.0 mm off, top 752.0 mm; stack.You.4 at (-327.3, 287.4) 135.9 mm off, top 758.0 mm; stack.You.6 at (-327.3, 287.8) 136.2 mm off, top 764.0 mm; stack.You.8 at (-327.3, 287.6) 136.0 mm off, top 770.0 mm; stack.You.10 at (-327.5, 288.1) 136.2 mm off, top 776.0 mm; stack.You.12 at (-327.9, 287.2) 135.2 mm off, top 782.0 mm; stack.You.14 at (-327.9, 287.8) 135.6 mm off, top 788.0 mm; stack.Vince.1 at (-336.3, 107.0) 145.4 mm off, top 746.0 mm; stack.Vince.3 at (-337.1, 105.8) 145.8 mm off, top 752.0 mm; stack.Vince.5 at (-337.0, 107.0) 144.9 mm off, top 758.0 mm; stack.Vince.7 at (-336.6, 106.4) 145.7 mm off, top 764.0 mm; stack.Vince.9 at (-336.3, 106.4) 145.9 mm off, top 770.0 mm; stack.Vince.11 at (-336.6, 106.9) 145.4 mm off, top 776.0 mm; stack.Vince.13 at (-336.5, 106.9) 145.4 mm off, top 782.0 mm
+ZZX   what happened to it, every row: +27 hit on keys 4.58 m/s, its middle (-440.2, 938.0, 210.1) mm | +35 hit on rail 0.41 m/s, its middle (-474.8, 938.0, 204.6) mm | +38 hit on rail 0.52 m/s, its middle (-484.1, 938.0, 181.4) mm | +41 hit on rail 0.52 m/s, its middle (-492.6, 938.0, 157.0) mm | +44 hit on rail 0.52 m/s, its middle (-499.8, 936.0, 132.2) mm | +46 landed on felt 0.41 m/s, its middle (-503.7, 930.0, 116.3) mm | +47 hit on Vince 0.37 m/s, its middle (-503.4, 930.0, 114.1) mm
+ZZX   its way (every 4th tick to +60): +0 (-439.0, 1998.0, 210.0) +1 (-439.0, 1993.2, 210.0) +4 (-439.0, 1962.5, 210.0) +8 (-439.0, 1883.5, 210.0) +12 (-439.0, 1760.9, 210.0) +16 (-439.0, 1594.7, 210.0) +20 (-439.0, 1384.8, 210.0) +24 (-439.0, 1131.4, 210.0) +28 (-445.2, 938.0, 210.3) +32 (-465.2, 938.0, 211.4) +36 (-477.8, 938.0, 197.4) +40 (-489.9, 938.0, 165.2) +44 (-499.8, 936.0, 132.2) +48 (-503.0, 930.0, 114.2) +52 (-503.0, 930.0, 114.2) +56 (-503.0, 930.0, 114.2)
+ZZX   at the end: (-503.0, 930.0, 114.2) mm, table
+ZZX extinguisher: 117 falls; clear of him 45, of those said hit on Vince 1; on him 63, said 63
+ZZX boombox: 117 falls; clear of him 35, of those said hit on Vince 0; on him 78, said 78
+ZZX camera: 117 falls; clear of him 51, of those said hit on Vince 0; on him 63, said 63
+ZZX quarters: 117 falls; clear of him 67, of those said hit on Vince 0; on him 48, said 48
+AssertionError: extinguisher: falls clear of him said hit on Vince: expected 1 to be +0 // Object.is equality
+      Tests  1 failed | 36 skipped (37)
+   Duration  14.15s (transform 2.02s, setup 0ms, import 2.58s, tests 11.37s, environment 0ms)
+END 4:56:41 AM

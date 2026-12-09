@@ -1,0 +1,6 @@
+#!/bin/bash
+# $1 = out file; the probe is tests/table.loosesteps.test.ts with one printing line (ZZSTEP) at each of the table's steps over 60 mm
+cd /home/user/workspace/VR-Poker
+cp /home/user/probes/zz_loose.test.ts tests/
+{ echo "HEAD $(git rev-parse HEAD) changes $(git status --short | grep -v 'tests/zz_' | wc -l) (the probe tests/zz_loose.test.ts untracked beside, sha256 $(sha256sum tests/zz_loose.test.ts | cut -c1-64))"; echo "COMMAND NO_COLOR=1 npx vitest run --project unit tests/zz_loose.test.ts"; echo "START $(TZ=America/Boise date '+%-I:%M:%S %p')"; NO_COLOR=1 npx vitest run --project unit tests/zz_loose.test.ts 2>&1 | grep -E "^ZZSTEP|^MEASURED|AssertionError|Tests  |Duration"; echo "END $(TZ=America/Boise date '+%-I:%M:%S %p')"; } > $1 2>&1
+rm tests/zz_loose.test.ts

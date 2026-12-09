@@ -1,0 +1,6 @@
+#!/bin/bash
+# $1 = out file; the probe is tests/table.throwman.test.ts with printing lines (ZZX) in the grid of falls
+cd /home/user/workspace/VR-Poker
+cp /home/user/probes/zz_throwclear.test.ts tests/
+{ echo "HEAD $(git rev-parse HEAD) changes $(git status --short | grep -v 'tests/zz_' | wc -l) (the probe tests/zz_throwclear.test.ts untracked beside, sha256 $(sha256sum tests/zz_throwclear.test.ts | cut -c1-64))"; echo "COMMAND NO_COLOR=1 npx vitest run --project unit tests/zz_throwclear.test.ts -t \"leaning and bowed: the same\""; echo "START $(TZ=America/Boise date '+%-I:%M:%S %p')"; NO_COLOR=1 npx vitest run --project unit tests/zz_throwclear.test.ts -t "leaning and bowed: the same" 2>&1 | grep -E "^ZZX|AssertionError|Tests  |Duration"; echo "END $(TZ=America/Boise date '+%-I:%M:%S %p')"; } > $1 2>&1
+rm tests/zz_throwclear.test.ts
