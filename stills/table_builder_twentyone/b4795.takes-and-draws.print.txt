@@ -1,0 +1,46 @@
+B4795 (2): THE TAKES OF THE POT AT TICK 13710 AND THE HEAP'S TWO DRAWS. By /root/table_builder_twentyone. MEASURED by me by the commands below; NOT CHECKED by the first builder. Headset: UNKNOWN.
+
+1. THE HEAP ON 26d2d379, the rest read and the pairs (probe b4795.zz_pottake3.test.ts.txt, untracked, taken out again):
+HEAD 26d2d37919df26485372bdfb1c88aa85c82ca2a2 changes 0 (the probe tests/zz_pottake3.test.ts untracked beside)
+COMMAND ZZ_TICK=13710 ZZ_LOOK=pot ZZ_HEAD= ZZ_OUT=/home/user/stills/b4795pot/heap.rest.take.json NO_COLOR=1 npx vitest run --project unit tests/zz_pottake3.test.ts
+START 2:05:14 AM
+ZZP REST: stacks 60; not in a pile 34 (spots: pot/table); on a way 0; in a hand 0; the last tick in 12811..13710 at which a stack not in a pile moved, came or went: 13699 (stack.Vince.4)
+ZZP POT: 34 stacks at rest not in a pile; pairs whose outlines lie in one another by 0.001 mm or more and whose heights overlap (as my zz_pilesbody counts): 27, the deepest 63.00 mm; undersides over the felt, mm: 0.00, 6.00, 12.00, 18.00, 24.00, 30.00, 36.00, 42.00, 48.00, 54.00, 60.00, 66.00
+ZZP tick 13710 (world.tick 13710), pots pushed at 8187; stacks at rest 60; looked at (pot): 34 stacks, their middle (0.0012, 0.7841, -0.0199), the highest top 72.000 mm over the felt
+ZZP the head: was {"p":[0,1.2,0.9],"q":[0,0,0,1]}; set to p (0, 1.2, 0.898), q (-0.211109, -0.000623, -0.000134, 0.977462), 24.4 deg below level, 1.008 m from what is looked at
+ZZP the take: /home/user/stills/b4795pot/heap.rest.take.json, 83036 bytes
+      Tests  1 passed (1)
+END 2:05:21 AM
+sha256 of the take: 82874dd7568bd9579294eaeca4474a6104e8ca700c5419a785ecef09a8343328 (the same bytes as /home/user/stills/b4695rest/before.pot.take.json and heap.again.take.json)
+
+2. THE TRIAL'S LAYING, 6a028443 (cap 12), with the heap's head:
+HEAD 6a02844306390db5ff7d3387a9cf03b3c35b8b7e changes 0 (the probe tests/zz_pottake3.test.ts untracked beside)
+COMMAND ZZ_TICK=13710 ZZ_LOOK=pot ZZ_HEAD=/home/user/stills/b4695rest/before.pot.take.json ZZ_OUT=/home/user/stills/b4795pot/cap12.6a028443.take.json NO_COLOR=1 npx vitest run --project unit tests/zz_pottake3.test.ts
+START 2:05:33 AM
+ZZP REST: stacks 60; not in a pile 34 (spots: pot/table); on a way 0; in a hand 0; the last tick in 12811..13710 at which a stack not in a pile moved, came or went: 13699 (stack.Vince.4)
+ZZP POT: 34 stacks at rest not in a pile; pairs whose outlines lie in one another by 0.001 mm or more and whose heights overlap (as my zz_pilesbody counts): 0, the deepest 0.00 mm; undersides over the felt, mm: 0.00, 6.00, 12.00, 18.00, 24.00, 30.00, 36.00, 42.00, 48.00, 54.00, 60.00, 66.00
+ZZP tick 13710 (world.tick 13710), pots pushed at 8187; stacks at rest 60; looked at (pot): 34 stacks, their middle (-0.0079, 0.7742, -0.0132), the highest top 72.000 mm over the felt
+ZZP the head: was {"p":[0,1.2,0.9],"q":[0,0,0,1]}; set (THE HEAD OF THE TAKE /home/user/stills/b4695rest/before.pot.take.json, not turned to what is looked at here) to p (0, 1.2, 0.898), q (-0.211109, -0.000623, -0.000134, 0.977462), 25.0 deg below level, 1.006 m from what is looked at
+ZZP the take: /home/user/stills/b4795pot/cap12.6a028443.take.json, 83744 bytes
+      Tests  1 passed (1)
+END 2:05:40 AM
+sha256 of the take: 15dd17c5f13a841692fd04ca51482f28db00bbf7a9a01e68dc873a1a1cdf579d
+No still of this take is drawn yet: the first builder mails the two hashes of the trial (cap 12, cap 8) first.
+
+3. THE HEAP DRAWN TWICE FROM ONE TAKE ON ONE TREE: THE SAME BYTES
+First draw (B4695):
+HEAD 26d2d37919df26485372bdfb1c88aa85c82ca2a2 changes: 0
+COMMAND VRPOKER_AGENT=table_builder_twentyone node /home/user/probes/still-file.mjs --take /home/user/stills/b4695rest/before.pot.take.json --tier film --format seatStill --out /home/user/stills/b4695rest/before.pot.film.png
+START 11:30:49 PM load 1.67 2.26 2.06 2/164 25112 free 4721 MB
+frame 0 of 1 of the take /home/user/stills/b4695rest/before.pot.take.json (sha256 82874dd7568b, start tick 13710), tier film, 2720x1530, loaded in 6.9 s, drawn in 193.00 s -> /home/user/stills/b4695rest/before.pot.film.png
+END 11:34:10 PM load 3.92 3.01 2.39 1/166 25702 free 4707 MB
+Second draw (now):
+HEAD 26d2d37919df26485372bdfb1c88aa85c82ca2a2 changes: 0
+COMMAND VRPOKER_AGENT=table_builder_twentyone node /home/user/probes/still-file.mjs --take /home/user/stills/b4795pot/heap.again.take.json --tier film --format seatStill --out /home/user/stills/b4795pot/heap.again.film.png
+START 2:06:22 AM load 0.18 0.28 0.95 2/167 1800 free 4456 MB
+frame 0 of 1 of the take /home/user/stills/b4795pot/heap.again.take.json (sha256 82874dd7568b, start tick 13710), tier film, 2720x1530, loaded in 7.1 s, drawn in 194.72 s -> /home/user/stills/b4795pot/heap.again.film.png
+END 2:09:45 AM load 3.95 2.15 1.56 1/165 2426 free 4433 MB
+sha256 936d74622e6d3775ea2af060d84b90ecb1acfcde6fe51fcf531c8cbde953a5e8 (first)
+sha256 936d74622e6d3775ea2af060d84b90ecb1acfcde6fe51fcf531c8cbde953a5e8 (second)
+Px that differ in any channel (python3, numpy, PIL, the two PNGs as RGB): 0 of 4,161,600.
+The whole stills hold heads and are not pushed.
