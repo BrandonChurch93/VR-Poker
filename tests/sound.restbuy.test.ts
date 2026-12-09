@@ -102,9 +102,17 @@ describe("scene --rest: the lines without a voice, before any call", () => {
     const before = ledgerBytes();
     const file = JSON.parse(readFileSync(join(root, "pipeline/sound/rest/first.json"), "utf8")) as { aloneRule: { rows: string[] }; rows: { id: string; sentAs: string; again: string }[] };
     expect(file.aloneRule.rows.length).toBeGreaterThan(0);
+    // A row of the list that has shipped is no line without a voice any more (the lead's B4202 (2), B4214 (A): F1.06,
+    // F1.08, F1.16, F1.45, then F1.05): on paper it is refused as any unit off the plan is, and nothing more is read.
+    const waits = (id: string) => (now.units as { key: string }[]).some((u) => u.key === id);
     for (const id of file.aloneRule.rows) {
       const row = file.rows.find((r) => r.id === id)!;
       const r = run("--rest", id, "--b4173", "--plan");
+      if (!waits(id)) {
+        expect(r.code, id).toBe(7);
+        expect(r.out, id).toContain(`No unit "${id}" among the lines without a voice`);
+        continue;
+      }
       expect(r.out, id).toContain(`characters): "${row.sentAs}"`);
       expect(r.out, id).toMatch(/the guard \([^)]*\): (open: "[^"]*on B4173 \(3\) and \(4\), under the cap at 25999|closed: [^\n]*B41(73|55|17))/);
       expect([0, 7], id).toContain(r.code);
