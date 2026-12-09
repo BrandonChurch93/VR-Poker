@@ -1,0 +1,143 @@
+# pileshade.py: DOES A BUNDLE'S FACE TAKE THE LAMP'S SHADE FROM A BUNDLE OVER IT, READ IN A STILL (the lead's B5208 (5), second print).
+# python3 /home/user/probes/pileshade.py   (reads only; no build, no draw)
+# The still: the film seat still of the pot's sheet on the line 26d2d379 (seed 2, tick 4000), the pot a pile of four bundles.
+# By sums, px by px in a window about the pile: the ray from the seat's eye through the px is cast at the four bundles (boxes of the
+# kind's size 134 x 6 x 63 mm at the take's places and turns) and at the felt (y 740 mm); the first thing it meets is what the px
+# shows. From that point a second ray is cast at the lamp's light (a point at (0, 1610, 0) mm: src/scenes/room/layout.ts lamp,
+# rimY 1.53 + bulbAboveRim 0.08; the take's lamp swings 0): when it meets a bundle on its way, the point is IN THE SHADE BY SUMS.
+# The px's own colour in the still then says whether the draw shades it.
+import json, math, hashlib
+import numpy as np
+from PIL import Image
+T = '26d2d379'
+S = '/home/user/stills/potsheet/pot.s2.t4000.%s.film.png' % T; TK = '/home/user/stills/potsheet/pot.s2.t4000.%s.take.json' % T
+sha = lambda f: hashlib.sha256(open(f, 'rb').read()).hexdigest()
+W, H = 2720, 1530; F = H / 2 / math.tan(math.radians(70) / 2)
+EYE = np.array([0, 1.2, 0.898]); Q = np.array([-0.234495, 0, 0, 0.972117]); Q = Q / np.linalg.norm(Q)
+x, y, z, w = Q
+RM = np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)], [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)], [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]])
+LAMP = np.array([0, 1.61, 0]); FELT = 0.74; SIZE = np.array([0.134, 0.006, 0.063])
+take = json.load(open(TK)); room = take['slices']['room'][0][1]
+print(f"STILL {S} sha256 {sha(S)}; TAKE {TK} sha256 {sha(TK)}")
+print(f"THE TAKE'S LAMP: {json.dumps(room['lamp'])[:260]}")
+stacks = [t for t in take['slices']['things'][0][1]['list'] if t['kind'] == 'stack' and t.get('where') == 'table' and math.hypot(t['p'][0], t['p'][2]) < 0.16]
+stacks.sort(key=lambda t: t['p'][1])
+B = []
+for t in stacks:
+    yaw = 2 * math.atan2(t['q'][1], t['q'][3]); c, s = math.cos(yaw), math.sin(yaw)
+    R = np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])   # a turn of yaw about +y: own (1, 0, 0) -> (cos, 0, -sin)
+    B.append((t['id'], np.array(t['p'], float), R))
+    print(f"BUNDLE {len(B)} {t['id']}: middle ({t['p'][0] * 1000:.2f}, {t['p'][1] * 1000:.2f}, {t['p'][2] * 1000:.2f}) mm, turned {math.degrees(yaw):.2f} degrees about +y; underside {(t['p'][1] - 0.003) * 1000:.1f}, face {(t['p'][1] + 0.003) * 1000:.1f} mm")
+def hit(o, d, k):
+    """ray o + t d against bundle k: (t, which side: 0 x, 1 y, 2 z, sign) or None"""
+    _, p, R = B[k]; oo = R.T @ (o - p); dd = R.T @ d; h = SIZE / 2
+    t0, t1, ax, sg = -1e9, 1e9, -1, 0
+    for a in range(3):
+        if abs(dd[a]) < 1e-12:
+            if abs(oo[a]) > h[a]: return None
+            continue
+        ta, tb = (-h[a] - oo[a]) / dd[a], (h[a] - oo[a]) / dd[a]; s = -1
+        if ta > tb: ta, tb, s = tb, ta, 1
+        if ta > t0: t0, ax, sg = ta, a, s
+        t1 = min(t1, tb)
+    if t0 > t1 or t1 < 1e-7: return None
+    return (t0, ax, sg) if t0 > 1e-7 else None
+def through(o, d, k):
+    """how far along the ray o + t d (t >= 0) the ray leaves bundle k, m; -1 when it never is in it"""
+    _, p, R = B[k]; oo = R.T @ (o - p); dd = R.T @ d; h = SIZE / 2; t0, t1 = -1e9, 1e9
+    for a in range(3):
+        if abs(dd[a]) < 1e-12:
+            if abs(oo[a]) > h[a] + 1e-9: return -1
+            continue
+        ta, tb = sorted(((-h[a] - oo[a]) / dd[a], (h[a] - oo[a]) / dd[a])); t0 = max(t0, ta); t1 = min(t1, tb)
+    return t1 if t0 <= t1 + 1e-9 else -1
+im = np.asarray(Image.open(S).convert('RGB')).astype(float); LUM = np.array([0.2126, 0.7152, 0.0722])
+X0, Y0, X1, Y1 = 1230, 680, 1520, 840
+rows = {}; moved = {}; third = {}; leans = []; NB = 0.012; BIAS = 0.0002; NEAR = 0.05; FAR = 7.0
+for py in range(Y0, Y1):
+    for pxx in range(X0, X1):
+        d = RM @ np.array([(pxx + 0.5 - W / 2) / F, -(py + 0.5 - H / 2) / F, -1.0]); d /= np.linalg.norm(d)
+        best = ((FELT - EYE[1]) / d[1], 'felt', -1)
+        for k in range(len(B)):
+            h = hit(EYE, d, k)
+            if h and h[0] < best[0]: best = (h[0], 'face' if h[1] == 1 and h[2] > 0 else 'side', k)
+        P = EYE + best[0] * d; L = LAMP - P; dist = np.linalg.norm(L); L /= dist
+        by = [k for k in range(len(B)) if k != best[2] and (lambda h: h is not None and h[0] < dist)(hit(P + L * 1e-6, L, k))]
+        # the same asked as the draw asks it (three.js 0.185 shadowmap_vertex: the point is moved along its face's own normal by the
+        # lamp's shadowNormalBias, 0.012 m in config/look.json, before the lamp's shadow picture is asked):
+        if best[1] == 'side':
+            _, pk, Rk = B[best[2]]; loc = Rk.T @ (P - pk); a = int(np.argmax(np.abs(loc) / (SIZE / 2))); nn = np.zeros(3); nn[a] = math.copysign(1, loc[a]); N = Rk @ nn
+        else: N = np.array([0.0, 1.0, 0.0])
+        P2 = P + NB * N; L2 = LAMP - P2; d2 = np.linalg.norm(L2); L2 /= d2
+        by2 = []
+        for k in range(len(B)):
+            # shaded by bundle k when some of k lies between the moved point and the lamp, the point inside k or on its underside
+            # counted (the lamp's shadow picture holds k's top, both sides being drawn into it: outerSideOnly, shadowSide DoubleSide);
+            # a point that lies in the plane of k's top is NOT counted (a tie; the lamp's shadowBias -0.0002 leans a tie to the light).
+            if through(P2, L2, k) > 1e-6: by2.append(k)
+        zc = LAMP[1] - P2[1]; lean = BIAS / (NEAR * FAR / ((FAR - NEAR) * zc * zc)); P3 = P2 + np.array([0, lean, 0]); L3 = LAMP - P3; L3 /= np.linalg.norm(L3)
+        by3 = [k for k in range(len(B)) if through(P3, L3, k) > 1e-6]
+        third.setdefault((best[1], best[2], bool(by3)), []).append((pxx, py, tuple(by3), im[py, pxx])); leans.append(lean)
+        moved.setdefault((best[1], best[2], bool(by), bool(by2)), []).append((pxx, py, tuple(by2), im[py, pxx]))
+        # how far the point lies inside the shade's edge, mm: the least room, seen from above, to the edge of the shading bundle's shadow is not reckoned; only yes or no.
+        key = (best[1], best[2], bool(by))
+        rows.setdefault(key, []).append((pxx, py, tuple(by), im[py, pxx]))
+print(f"THE WINDOW: the still's x {X0}..{X1 - 1}, y {Y0}..{Y1 - 1}: {(X1 - X0) * (Y1 - Y0)} px. A px's middle is cast; one ray a px.")
+def said(v):
+    a = np.array([r[3] for r in v]); return f"{len(v)} px, mean RGB ({', '.join(f'{c:.0f}' for c in a.mean(axis=0))}), brightness mean {(a @ LUM).mean():.1f}, median {np.median(a @ LUM):.1f}, the darkest tenth under {np.percentile(a @ LUM, 10):.1f}, the lightest tenth over {np.percentile(a @ LUM, 90):.1f}"
+for what in ('felt', 'face', 'side'):
+    for k in ([-1] if what == 'felt' else range(len(B))):
+        lit, shd = rows.get((what, k, False), []), rows.get((what, k, True), [])
+        name = 'THE FELT' if what == 'felt' else f"BUNDLE {k + 1} ({B[k][0]}), its {what.upper()}"
+        print(f"{name}: IN THE LAMP'S LIGHT BY SUMS: {said(lit) if lit else '0 px'}")
+        if shd:
+            byk = {}
+            for r in shd: byk.setdefault(r[2], []).append(r)
+            print(f"{name}: IN THE SHADE BY SUMS: {said(shd)}; box x {min(r[0] for r in shd)}..{max(r[0] for r in shd)}, y {min(r[1] for r in shd)}..{max(r[1] for r in shd)}; shaded by: {'; '.join(f'bundle(s) {[j + 1 for j in ks]} {len(v)} px' for ks, v in sorted(byk.items()))}")
+            if lit:
+                a, b = np.array([r[3] for r in lit]) @ LUM, np.array([r[3] for r in shd]) @ LUM
+                print(f"{name}: the shade's mean brightness is {b.mean() / a.mean():.3f} of the light's; its median {np.median(b) / np.median(a):.3f} of the light's median; of the shaded px {int((b < np.percentile(a, 10)).sum())} of {len(b)} are darker than the darkest tenth of the lit px")
+        else:
+            print(f"{name}: IN THE SHADE BY SUMS: 0 px")
+# the shaded face px, away from the shade's rim: px all of whose 8 neighbours are shaded face px of the same bundle
+for k in range(len(B)):
+    shd = rows.get(('face', k, True), [])
+    if not shd: continue
+    setp = {(r[0], r[1]) for r in shd}
+    inner = [r for r in shd if all((r[0] + dx, r[1] + dy) in setp for dx in (-1, 0, 1) for dy in (-1, 0, 1))]
+    lit = rows.get(('face', k, False), []); setl = {(r[0], r[1]) for r in lit}
+    linner = [r for r in lit if all((r[0] + dx, r[1] + dy) in setl for dx in (-1, 0, 1) for dy in (-1, 0, 1))]
+    if inner and linner:
+        a, b = np.array([r[3] for r in linner]) @ LUM, np.array([r[3] for r in inner]) @ LUM
+        print(f"BUNDLE {k + 1} FACE, px with all 8 neighbours of their own sort: in the light {said(linner)}; in the shade {said(inner)}; the shade's mean {b.mean() / a.mean():.3f} of the light's, its median {np.median(b) / np.median(a):.3f}")
+    else: print(f"BUNDLE {k + 1} FACE, px with all 8 neighbours of their own sort: in the light {len(linner)} px, in the shade {len(inner)} px")
+
+print(f"THE SAME WITH THE POINT MOVED {NB * 1000:.0f} MM ALONG ITS FACE'S NORMAL FIRST (as the draw asks the lamp's shadow picture; sharp edges, no softening):")
+for what in ('felt', 'face', 'side'):
+    for k in ([-1] if what == 'felt' else range(len(B))):
+        name = 'THE FELT' if what == 'felt' else f"BUNDLE {k + 1}, its {what.upper()}"
+        for a, b, words in ((False, False, 'lit by both sums'), (True, True, 'shaded by both sums'), (True, False, 'shaded by the plain sum, LIT by the moved sum'), (False, True, 'lit by the plain sum, SHADED by the moved sum')):
+            v = moved.get((what, k, a, b), [])
+            if not v: continue
+            byk = {}
+            for r in v: byk.setdefault(r[2], 0); byk[r[2]] += 1
+            print(f"{name}: {words}: {said(v)}" + (f"; by the moved sum under bundle(s): {'; '.join(f'{[j + 1 for j in ks]} {n} px' for ks, n in sorted(byk.items()))}" if b else ''))
+H = 1.61 - 0.74; half = math.radians(38 * 0.95)
+print(f"THE LAMP'S SHADOW PICTURE ON THE FELT, BY SUMS: the lamp {H * 1000:.0f} mm over the felt; the picture's cone 2 x 38 x 0.95 = {2 * 38 * 0.95:.1f} degrees (liveAngleDegrees x liveShadowFocus, three.js SpotLightShadow: fov = 2 x angle x focus); across the felt {2 * H * math.tan(half) * 1000:.0f} mm; film 2048 px: {2 * H * math.tan(half) * 1000 / 2048:.3f} mm a texel under the lamp; rough 1024 px: {2 * H * math.tan(half) * 1000 / 1024:.3f} mm. A bundle is 6 mm thick. How far the shade of an edge 6 mm over a face falls beside the edge, at the pile ({max(math.hypot(b[1][0], b[1][2]) for b in B) * 1000 + 67:.0f} mm from under the lamp at most): {6 * (max(math.hypot(b[1][0], b[1][2]) for b in B) * 1000 + 67) / (H * 1000 - 6):.2f} mm at most.")
+
+print(f"AND WITH THE LAMP'S shadowBias -0.0002 AS WELL (three.js: the depth asked is lessened by it; the lamp's shadow camera near {NEAR} m, far {FAR:.0f} m, src/world/lights.ts lines 896-897; a depth step of 0.0002 is near x far / ((far - near) x z x z) per metre, here {min(leans) * 1000:.2f} to {max(leans) * 1000:.2f} mm towards the lamp over the window; taken straight up, the lamp being over the pile):")
+print(f"  so by these sums a point takes the lamp's shade only from a top that lies more than about {NB * 1000 + min(leans) * 1000:.1f} to {NB * 1000 + max(leans) * 1000:.1f} mm over it: the felt (740 mm) from tops over about {740 + NB * 1000 + min(leans) * 1000:.1f} mm (bundles 3 and 4 of this pile, tops 758 and 764; not 1 and 2, tops 746 and 752); bundle 1's face (746) from bundle 4 alone; the faces of bundles 2, 3 and 4 from none.")
+for what in ('felt', 'face', 'side'):
+    for k in ([-1] if what == 'felt' else range(len(B))):
+        name = 'THE FELT' if what == 'felt' else f"BUNDLE {k + 1}, its {what.upper()}"
+        a, b = third.get((what, k, False), []), third.get((what, k, True), [])
+        byk = {}
+        for r in b: byk.setdefault(r[2], 0); byk[r[2]] += 1
+        print(f"{name}: lit by the third sum {len(a)} px" + (f", brightness mean {(np.array([r[3] for r in a]) @ LUM).mean():.1f}" if a else '') + f"; shaded by it {len(b)} px" + (f", brightness mean {(np.array([r[3] for r in b]) @ LUM).mean():.1f}, under bundle(s) {'; '.join(f'{[j + 1 for j in ks]} {n} px' for ks, n in sorted(byk.items()))}" if b else ''))
+# what the darker px of bundle 1's face are: where they lie
+shd = rows.get(('face', 0, True), []); lit = rows.get(('face', 0, False), [])
+cut = np.percentile(np.array([r[3] for r in lit]) @ LUM, 10)
+dark = [r for r in shd if r[3] @ LUM < cut]
+print(f"BUNDLE 1'S FACE, the {len(dark)} px of the {len(shd)} under bundle 3 by the plain sum that are darker than {cut:.1f} (the darkest tenth of its lit px): box x {min(r[0] for r in dark)}..{max(r[0] for r in dark)}, y {min(r[1] for r in dark)}..{max(r[1] for r in dark)}; by rows of the still: " + '; '.join(f"y {yy}: {sum(1 for r in dark if r[1] == yy)} of {sum(1 for r in shd if r[1] == yy)}" for yy in sorted({r[1] for r in shd})))
+dl = [r for r in lit if r[3] @ LUM < cut]
+print(f"BUNDLE 1'S FACE, its lit px darker than that: {len(dl)} of {len(lit)} (a tenth by the cut's own making). The bundle's own picture (the bill's print) is on every face; what share of a dark px is the print, a softened edge or the next thing's px mixed in at a rim: NOT TOLD APART here.")

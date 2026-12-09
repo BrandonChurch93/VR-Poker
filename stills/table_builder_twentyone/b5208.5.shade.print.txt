@@ -1,0 +1,204 @@
+B5208 (5), SECOND PRINT: DOES A BUNDLE'S FACE TAKE THE LAMP'S SHADE FROM A BUNDLE OVER IT; WHICH DRAW, WHICH FLAG.
+The table's second builder. No build, no draw of a still: one probe test (flags), two reading scripts.
+Every number below is MEASURED by me by the command named, and NOT CHECKED by the first builder, unless a line says STATED.
+Headset: UNKNOWN (nothing here was read in one). Checkout ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1, 0 changes
+(its table code is the line 26d2d379's).
+
+THE COMMANDS, WHOLE
+  A. /tmp/pileflags.sh /tmp/pileflags.out
+     which runs, in /home/user/workspace/VR-Poker: NO_COLOR=1 npx vitest run --project unit tests/zz_pileshade.test.ts
+     (the probe copied in untracked from /home/user/probes/zz_pileshade.test.ts, sha256
+     7f33bbde2d3037e2940a770e3ea22fdbe3baa24f3eff84623a1151a6ab2d442f, and taken out again;
+     after it: changes 0, zz 0). 12:12:45 PM to 12:12:51 PM MT, exit 0, 1 passed. Beside this print: zz_pileshade.test.ts.txt, pileflags.sh.txt.
+  B. (in /home/user/workspace/VR-Poker) python3 /home/user/probes/pileshade.py
+     sha256 6162778c96f586ca8596d07cfef05523f12b29ef4837e0600f7d136a2c64f59b. 12:11:56 PM to 12:12:03 PM MT, exit 0.
+     Reads the film seat still of the pot's sheet on the line 26d2d379 (seed 2, tick 4000, the pot a pile four deep) and its take.
+  C. (in /home/user/workspace/VR-Poker) python3 /home/user/probes/lamplook.py
+     sha256 33c237defebfef53fb4328a891736617d89f5a8b6a3ab5f31c676cd240d273e7. Reads config/look.json.
+
+IN SHORT
+  1. BY THE FLAGS: YES. The bundles are one shape, "every stack" (drawn in instances, 4 rows for the pile), material
+     prop.stack.mat (MeshPhysicalMaterial, side FrontSide, shadowSide DoubleSide, not transparent).
+       film:  castShadow true, receiveShadow true, casts through nothing: it is drawn once into the lamp's shadow
+              picture (the lamp's shadow pass) and once in the main pass, where it reads that picture.
+       rough: at rest castShadow false and userData.castsThrough "table.caster": its shadow is the one caster's draw
+              (FAR.restInCaster = stack, roll, keys, lighter, die); receiveShadow true. With one bundle in a hand
+              the shape's own castShadow is true again and it casts through nothing.
+     No flag of the table keeps a bundle's shade off another bundle.
+  2. IN THE PICTURE: NOT FROM THE BUNDLE THAT LIES ON IT, NOR FROM THE NEXT ONE UP. The lamp's shadow is asked for a
+     point moved 12 mm along its face's own normal (config/look.json lightGroups.lamp.shadowNormalBias 0.012, set at
+     src/world/lights.ts line 893; three.js 0.185 shadowmap_vertex adds it in metres), and the depth asked is lessened
+     by shadowBias -0.0002, which by sums is 2.76 to 3.01 mm more at the pile. So a point takes the lamp's shade only
+     from a top more than about 14.8 to 15.0 mm over it. A bundle is 6 mm thick:
+       a face takes NO shade from the bundle lying on it (its top 6 mm over the face) and NONE from the next
+       (12 mm over); it takes it from the third over it (18 mm).
+       the felt takes NO shade from a bundle lying on it (top 6 mm over) or from the second (12 mm); it does from
+       the third and the fourth (18, 24 mm).
+  3. THE STILL AGREES ON THE FELT. Felt px that a plain sum puts in the pile's shade:
+       under bundles 3 or 4 (shaded by the draw's sum too): 1069 px, brightness mean 36.2 = 0.283 of the lit felt's 128.0
+       lit by the draw's sum:                                 653 px, brightness mean 117.5 = 0.918 of the lit felt's
+       (of the 653, 568 lie under bundles 1 or 2 alone by the plain sum: 8 + 4 + 556 of B's line THE FELT: IN THE
+       SHADE BY SUMS; the other 85 lie at the rim of 3's and 4's shade)
+     (with the bias leant in as well: 1047 px shaded, mean 35.4; 33388 lit, mean 127.8).
+  4. THE STILL ON THE FACES. In sight from the seat, the plain sum puts 133 px of bundle 1's face under bundle 3
+     (12 mm over it), 6 px of bundle 2's face under bundle 3 and 13 px of bundle 3's face under bundle 4; the draw's
+     sum puts 0 px of any face in the shade. Read in the still: bundle 1's 133 px have the brightness mean 194.3 =
+     0.928 of its lit face's 209.4 (median 206.0 against 214.8); 41 of the 133 are darker than the darkest tenth of
+     the lit px, 25 of them in two rows of the still (y 786: 12 of 15, y 787: 13 of 14). What those are is NOT TOLD
+     APART: the bundle's own picture has bands (STATED from pipeline/blender/table/build_props.py line 1784,
+     generate_banded_stack_textures), a softened edge and a rim's mixed px would read the same here.
+     A face in the dark as the felt is (0.28 of its light) is on no face px of this still.
+  5. WHAT THIS MEANS FOR A LAYING AT MOST TWO DEEP (by sums, not drawn): tops at 746 and 752 mm. No face and no felt
+     takes the lamp's shade from such bundles; and were it asked plainly, the shade of an edge 6 mm up would fall at
+     most 0.68 mm beside the edge at the pile (the lamp stands 870 mm over the felt, the pile at most 98 mm from
+     under it): under one px from the seat. What parts bundle from bundle from the seat is the bundle's dark side
+     (brightness median 57.1 to 58.3 over the four) against the face (median 212.7 to 214.8), not the lamp's shade.
+  6. WHICH FLAG WOULD TURN IT: not the table's. lamp.shadow.normalBias is one number for everything the lamp shades
+     (the room, the men, the hands); in three.js it belongs to the light, not to a material. It is in
+     config/look.json, which is not mine to edit. I propose nothing; this is the read that was asked.
+
+THE LAMP'S SHADOW PASS, AS READ (STATED from reading the lines; the numbers of C are MEASURED)
+  src/world/lights.ts 888 to 897: the lamp is a SpotLight, castShadow true, mapSize shadowMapPx (2048; line 1033: 1024 on
+  the rough tier), bias, normalBias, focus (liveShadowFocus 0.95), radius 1.5, camera near 0.05, far reachM 7.
+  src/capture/api.ts 176 to 177: renderer.shadowMap.enabled true, type PCFShadowMap.
+  src/scenes/table/draw.ts 525: castsOnTier = film, or the shape is not of FLAT_ON_THE_TOP; 592 to 598 outerSideOnly:
+  side FrontSide, shadowSide DoubleSide (both sides of a bundle go into the lamp's picture: its top is what the
+  picture holds); 1419 to 1420: every shape drawn in instances: castShadow castsOnTier, receiveShadow true;
+  2112 to 2129: on the rough tier the kinds of FAR.restInCaster cast through the caster while all of the shape rest.
+  By sums: the picture's cone 72.2 degrees, 1269 mm across the felt, 0.620 mm a texel on film, 1.239 mm on rough.
+
+WHAT IS NOT IN THIS PRINT
+  - NO DRAW WITH THE NUMBER CHANGED WAS MADE (no build was allowed). That the 12 mm is the cause is by sums that
+    agree with the still on the felt (item 3); it is not shown by a draw with shadowNormalBias at 0. ONE film draw
+    pair at tick 4000 would show it; my default: not drawn unless the lead asks.
+  - Whether prop.stack.mat's program is three.js's own in the shadow lookup: draw.ts has onBeforeCompile hooks at
+    lines 368, 545, 651, 790, 953; which of them touch this material was not read. UNKNOWN.
+  - The softening of the shade's edge (PCF, radius 1.5 texels) is not in the sums: their edges are sharp.
+  - The bias's 2.76 to 3.01 mm is taken straight up (the lamp is over the pile); not along each ray.
+  - The rough tier's picture: flags only (A); no still of it was read. Other seeds, ticks, layings: not read.
+  - The room's baked light, the fill and the neon are not parted from the lamp's in the px brightness.
+  - The sums treat a bundle as a box 134 x 6 x 63 mm; the model's own corners were not read here.
+
+C's OUTPUT, WHOLE
+config/look.json sha256 e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50
+lightGroups.lamp: shadowMapPx 2048, shadowBias -0.0002, shadowNormalBias 0.012, shadowRadius 1.5, shadowFocus 0.7, liveAngleDegrees 38, liveSoftness 0.22, liveShadowFocus 0.95, reachM 7, sourceRadiusM 0.03
+
+A's OUTPUT, WHOLE (/tmp/pileflags.out)
+HEAD ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1 changes 0 (the probe tests/zz_pileshade.test.ts untracked beside)
+PROBE /home/user/probes/zz_pileshade.test.ts sha256 7f33bbde2d3037e2940a770e3ea22fdbe3baa24f3eff84623a1151a6ab2d442f
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/zz_pileshade.test.ts   (by /tmp/pileflags.sh /tmp/pileflags.out)
+START 12:12:45 PM free 3314 MB
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_pileshade.test.ts > zz_pileshade > prints the flags
+PILESHADE FAR (src/scenes/table/farcast.ts): oneCaster true; restInCaster [stack, roll, keys, lighter, die]; restNoShadow [cap, matchbook, bottle_opener, cigar_cutter, peanut_bowl, cigar_box]; stillKinds [beer_case, ashtray]
+PILESHADE FLAT_ON_THE_TOP (src/scenes/table/draw.ts): [tablefelt, tablethe-line, tablerailtape, every card, ranking_card]; castsOnTier("every stack", "film") true; castsOnTier("every stack", "rough") true
+PILESHADE THE LOOK'S LAMP: not under config.look.lightGroups.lamp; keys of config: version, name, slug, kind, plan, seed, seedNote, repo, host, quality, review, manager, work, units, keys, settled, export, formats, elevenlabs, music, mix, game, seat, clock, talk, captions, faces, acting, hands, shop, table, tiers, look, budgets
+
+stdout | tests/zz_pileshade.test.ts > zz_pileshade > prints the flags
+PILESHADE [film] the pile at rest: "every stack" Mesh, rows drawn 4, visible true; castShadow true; receiveShadow true; userData.castsThrough null; customDepthMaterial none; rows ["stack.Donnie.14","stack.You.14","stack.Vince.14","stack.Sal.14"]
+PILESHADE [film] the pile at rest:   material "prop.stack.mat" MeshPhysicalMaterial: side FrontSide, shadowSide DoubleSide, transparent false, alphaTest 0, depthWrite true
+PILESHADE [film] the pile at rest:   "table.caster": none in the scene
+PILESHADE [film] the pile at rest:   "tablefelt": castShadow true, receiveShadow true, userData.castsThrough null
+PILESHADE [film] the top bundle in a hand, 200 mm up: "every stack" Mesh, rows drawn 4, visible true; castShadow true; receiveShadow true; userData.castsThrough null; customDepthMaterial none; rows ["stack.Donnie.14","stack.You.14","stack.Vince.14","stack.Sal.14"]
+PILESHADE [film] the top bundle in a hand, 200 mm up:   material "prop.stack.mat" MeshPhysicalMaterial: side FrontSide, shadowSide DoubleSide, transparent false, alphaTest 0, depthWrite true
+PILESHADE [film] the top bundle in a hand, 200 mm up:   "table.caster": none in the scene
+PILESHADE [film] the top bundle in a hand, 200 mm up:   "tablefelt": castShadow true, receiveShadow true, userData.castsThrough null
+
+stdout | tests/zz_pileshade.test.ts > zz_pileshade > prints the flags
+PILESHADE [rough] the pile at rest: "every stack" Mesh, rows drawn 4, visible true; castShadow false; receiveShadow true; userData.castsThrough "table.caster"; customDepthMaterial none; rows ["stack.Donnie.14","stack.You.14","stack.Vince.14","stack.Sal.14"]
+PILESHADE [rough] the pile at rest:   material "prop.stack.mat" MeshPhysicalMaterial: side FrontSide, shadowSide DoubleSide, transparent false, alphaTest 0, depthWrite true
+PILESHADE [rough] the pile at rest:   "table.caster": in the scene, castShadow true, receiveShadow false, visible true
+PILESHADE [rough] the pile at rest:   "tablefelt": castShadow false, receiveShadow true, userData.castsThrough null
+PILESHADE [rough] the top bundle in a hand, 200 mm up: "every stack" Mesh, rows drawn 4, visible true; castShadow true; receiveShadow true; userData.castsThrough null; customDepthMaterial none; rows ["stack.Donnie.14","stack.You.14","stack.Vince.14","stack.Sal.14"]
+PILESHADE [rough] the top bundle in a hand, 200 mm up:   material "prop.stack.mat" MeshPhysicalMaterial: side FrontSide, shadowSide DoubleSide, transparent false, alphaTest 0, depthWrite true
+PILESHADE [rough] the top bundle in a hand, 200 mm up:   "table.caster": in the scene, castShadow true, receiveShadow false, visible true
+PILESHADE [rough] the top bundle in a hand, 200 mm up:   "tablefelt": castShadow false, receiveShadow true, userData.castsThrough null
+
+ ✓ |unit| tests/zz_pileshade.test.ts (1 test) 3312ms
+     ✓ prints the flags  3310ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  19:12:45
+   Duration  5.27s (transform 1.36s, setup 0ms, import 1.75s, tests 3.31s, environment 0ms)
+
+EXIT 0
+END 12:12:51 PM
+Headset: UNKNOWN
+after: changes 0, zz 0
+PILEFLAGS DONE
+
+B's OUTPUT, WHOLE (/tmp/pileshade.out)
+COMMAND (in /home/user/workspace/VR-Poker) python3 /home/user/probes/pileshade.py
+START 12:11:56 PM
+STILL /home/user/stills/potsheet/pot.s2.t4000.26d2d379.film.png sha256 e21437b6c704ee1999b4fa86a844458858a7256d042a6f6c6357a0bab36dc505; TAKE /home/user/stills/potsheet/pot.s2.t4000.26d2d379.take.json sha256 060df3fca1ae92efd2210da3f2dcb03dc04b2735d98f89ff5ce5c52137f5bdba
+THE TAKE'S LAMP: {"on": true, "swing": 0, "swingSpeed": 0, "pulls": 0, "swingZ": 0, "swingZSpeed": 0, "level": 1, "changedAt": -1, "chainHeldBy": null, "chainGrabY": 0, "chainPull": 0, "chainArmed": true, "touched": false}
+BUNDLE 1 stack.Donnie.14: middle (0.00, 743.00, 0.00) mm, turned 84.64 degrees about +y; underside 740.0, face 746.0 mm
+BUNDLE 2 stack.You.14: middle (10.72, 749.00, 29.28) mm, turned 127.60 degrees about +y; underside 746.0, face 752.0 mm
+BUNDLE 3 stack.Vince.14: middle (-15.29, 755.00, 9.50) mm, turned -136.13 degrees about +y; underside 752.0, face 758.0 mm
+BUNDLE 4 stack.Sal.14: middle (5.32, 761.00, -24.89) mm, turned 33.20 degrees about +y; underside 758.0, face 764.0 mm
+THE WINDOW: the still's x 1230..1519, y 680..839: 46400 px. A px's middle is cast; one ray a px.
+THE FELT: IN THE LAMP'S LIGHT BY SUMS: 32713 px, mean RGB (116, 135, 91), brightness mean 128.0, median 118.1, the darkest tenth under 110.9, the lightest tenth over 191.7
+THE FELT: IN THE SHADE BY SUMS: 1722 px, mean RGB (55, 73, 42), brightness mean 67.0, median 34.9, the darkest tenth under 30.7, the lightest tenth over 123.7; box x 1263..1448, y 736..820; shaded by: bundle(s) [1] 8 px; bundle(s) [1, 2] 4 px; bundle(s) [1, 3] 3 px; bundle(s) [2] 556 px; bundle(s) [3] 716 px; bundle(s) [3, 4] 82 px; bundle(s) [4] 353 px
+THE FELT: the shade's mean brightness is 0.524 of the light's; its median 0.296 of the light's median; of the shaded px 1155 of 1722 are darker than the darkest tenth of the lit px
+BUNDLE 1 (stack.Donnie.14), its FACE: IN THE LAMP'S LIGHT BY SUMS: 125 px, mean RGB (239, 204, 170), brightness mean 209.4, median 214.8, the darkest tenth under 198.0, the lightest tenth over 218.8
+BUNDLE 1 (stack.Donnie.14), its FACE: IN THE SHADE BY SUMS: 133 px, mean RGB (224, 190, 152), brightness mean 194.3, median 206.0, the darkest tenth under 151.0, the lightest tenth over 218.8; box x 1318..1355, y 782..792; shaded by: bundle(s) [2] 3 px; bundle(s) [2, 3] 1 px; bundle(s) [3] 129 px
+BUNDLE 1 (stack.Donnie.14), its FACE: the shade's mean brightness is 0.928 of the light's; its median 0.959 of the light's median; of the shaded px 41 of 133 are darker than the darkest tenth of the lit px
+BUNDLE 2 (stack.You.14), its FACE: IN THE LAMP'S LIGHT BY SUMS: 2626 px, mean RGB (239, 203, 165), brightness mean 207.7, median 212.7, the darkest tenth under 188.5, the lightest tenth over 218.8
+BUNDLE 2 (stack.You.14), its FACE: IN THE SHADE BY SUMS: 6 px, mean RGB (246, 199, 142), brightness mean 205.0, median 205.0, the darkest tenth under 204.9, the lightest tenth over 205.1; box x 1349..1394, y 757..777; shaded by: bundle(s) [3] 6 px
+BUNDLE 2 (stack.You.14), its FACE: the shade's mean brightness is 0.987 of the light's; its median 0.964 of the light's median; of the shaded px 0 of 6 are darker than the darkest tenth of the lit px
+BUNDLE 3 (stack.Vince.14), its FACE: IN THE LAMP'S LIGHT BY SUMS: 2128 px, mean RGB (238, 203, 166), brightness mean 207.7, median 213.7, the darkest tenth under 187.1, the lightest tenth over 219.6
+BUNDLE 3 (stack.Vince.14), its FACE: IN THE SHADE BY SUMS: 13 px, mean RGB (229, 191, 148), brightness mean 195.7, median 201.1, the darkest tenth under 183.4, the lightest tenth over 206.8; box x 1301..1414, y 739..766; shaded by: bundle(s) [4] 13 px
+BUNDLE 3 (stack.Vince.14), its FACE: the shade's mean brightness is 0.942 of the light's; its median 0.941 of the light's median; of the shaded px 5 of 13 are darker than the darkest tenth of the lit px
+BUNDLE 4 (stack.Sal.14), its FACE: IN THE LAMP'S LIGHT BY SUMS: 4149 px, mean RGB (240, 204, 167), brightness mean 209.0, median 213.7, the darkest tenth under 190.8, the lightest tenth over 219.9
+BUNDLE 4 (stack.Sal.14), its FACE: IN THE SHADE BY SUMS: 0 px
+BUNDLE 1 (stack.Donnie.14), its SIDE: IN THE LAMP'S LIGHT BY SUMS: 185 px, mean RGB (86, 65, 43), brightness mean 67.7, median 57.1, the darkest tenth under 55.9, the lightest tenth over 91.3
+BUNDLE 1 (stack.Donnie.14), its SIDE: IN THE SHADE BY SUMS: 109 px, mean RGB (80, 60, 39), brightness mean 62.7, median 57.0, the darkest tenth under 55.1, the lightest tenth over 59.9; box x 1317..1369, y 792..800; shaded by: bundle(s) [2] 35 px; bundle(s) [3] 74 px
+BUNDLE 1 (stack.Donnie.14), its SIDE: the shade's mean brightness is 0.927 of the light's; its median 0.999 of the light's median; of the shaded px 31 of 109 are darker than the darkest tenth of the lit px
+BUNDLE 2 (stack.You.14), its SIDE: IN THE LAMP'S LIGHT BY SUMS: 624 px, mean RGB (88, 65, 42), brightness mean 68.3, median 57.2, the darkest tenth under 55.9, the lightest tenth over 89.0
+BUNDLE 2 (stack.You.14), its SIDE: IN THE SHADE BY SUMS: 19 px, mean RGB (115, 71, 32), brightness mean 77.3, median 69.0, the darkest tenth under 67.4, the lightest tenth over 81.7; box x 1340..1345, y 779..784; shaded by: bundle(s) [3] 19 px
+BUNDLE 2 (stack.You.14), its SIDE: the shade's mean brightness is 1.133 of the light's; its median 1.207 of the light's median; of the shaded px 0 of 19 are darker than the darkest tenth of the lit px
+BUNDLE 3 (stack.Vince.14), its SIDE: IN THE LAMP'S LIGHT BY SUMS: 932 px, mean RGB (93, 67, 42), brightness mean 71.0, median 58.0, the darkest tenth under 56.1, the lightest tenth over 120.0
+BUNDLE 3 (stack.Vince.14), its SIDE: IN THE SHADE BY SUMS: 0 px
+BUNDLE 4 (stack.Sal.14), its SIDE: IN THE LAMP'S LIGHT BY SUMS: 916 px, mean RGB (96, 69, 44), brightness mean 73.1, median 58.3, the darkest tenth under 56.1, the lightest tenth over 130.3
+BUNDLE 4 (stack.Sal.14), its SIDE: IN THE SHADE BY SUMS: 0 px
+BUNDLE 1 FACE, px with all 8 neighbours of their own sort: in the light 59 px, mean RGB (238, 203, 168), brightness mean 208.2, median 213.8, the darkest tenth under 194.6, the lightest tenth over 218.8; in the shade 59 px, mean RGB (217, 183, 146), brightness mean 187.4, median 206.0, the darkest tenth under 111.0, the lightest tenth over 218.8; the shade's mean 0.900 of the light's, its median 0.963
+BUNDLE 2 FACE, px with all 8 neighbours of their own sort: in the light 2328 px, in the shade 0 px
+BUNDLE 3 FACE, px with all 8 neighbours of their own sort: in the light 1695 px, in the shade 0 px
+THE SAME WITH THE POINT MOVED 12 MM ALONG ITS FACE'S NORMAL FIRST (as the draw asks the lamp's shadow picture; sharp edges, no softening):
+THE FELT: lit by both sums: 32713 px, mean RGB (116, 135, 91), brightness mean 128.0, median 118.1, the darkest tenth under 110.9, the lightest tenth over 191.7
+THE FELT: shaded by both sums: 1069 px, mean RGB (26, 41, 19), brightness mean 36.2, median 32.6, the darkest tenth under 30.4, the lightest tenth over 43.2; by the moved sum under bundle(s): [3] 657 px; [3, 4] 76 px; [4] 336 px
+THE FELT: shaded by the plain sum, LIT by the moved sum: 653 px, mean RGB (101, 126, 79), brightness mean 117.5, median 120.5, the darkest tenth under 105.2, the lightest tenth over 125.7
+BUNDLE 1, its FACE: lit by both sums: 125 px, mean RGB (239, 204, 170), brightness mean 209.4, median 214.8, the darkest tenth under 198.0, the lightest tenth over 218.8
+BUNDLE 1, its FACE: shaded by the plain sum, LIT by the moved sum: 133 px, mean RGB (224, 190, 152), brightness mean 194.3, median 206.0, the darkest tenth under 151.0, the lightest tenth over 218.8
+BUNDLE 2, its FACE: lit by both sums: 2626 px, mean RGB (239, 203, 165), brightness mean 207.7, median 212.7, the darkest tenth under 188.5, the lightest tenth over 218.8
+BUNDLE 2, its FACE: shaded by the plain sum, LIT by the moved sum: 6 px, mean RGB (246, 199, 142), brightness mean 205.0, median 205.0, the darkest tenth under 204.9, the lightest tenth over 205.1
+BUNDLE 3, its FACE: lit by both sums: 2128 px, mean RGB (238, 203, 166), brightness mean 207.7, median 213.7, the darkest tenth under 187.1, the lightest tenth over 219.6
+BUNDLE 3, its FACE: shaded by the plain sum, LIT by the moved sum: 13 px, mean RGB (229, 191, 148), brightness mean 195.7, median 201.1, the darkest tenth under 183.4, the lightest tenth over 206.8
+BUNDLE 4, its FACE: lit by both sums: 4149 px, mean RGB (240, 204, 167), brightness mean 209.0, median 213.7, the darkest tenth under 190.8, the lightest tenth over 219.9
+BUNDLE 1, its SIDE: lit by both sums: 185 px, mean RGB (86, 65, 43), brightness mean 67.7, median 57.1, the darkest tenth under 55.9, the lightest tenth over 91.3
+BUNDLE 1, its SIDE: shaded by both sums: 3 px, mean RGB (74, 54, 34), brightness mean 56.7, median 56.1, the darkest tenth under 55.9, the lightest tenth over 57.6; by the moved sum under bundle(s): [3] 3 px
+BUNDLE 1, its SIDE: shaded by the plain sum, LIT by the moved sum: 106 px, mean RGB (80, 60, 39), brightness mean 62.9, median 57.0, the darkest tenth under 55.1, the lightest tenth over 59.9
+BUNDLE 2, its SIDE: lit by both sums: 618 px, mean RGB (88, 65, 42), brightness mean 68.1, median 57.1, the darkest tenth under 55.9, the lightest tenth over 88.9
+BUNDLE 2, its SIDE: shaded by both sums: 19 px, mean RGB (115, 71, 32), brightness mean 77.3, median 69.0, the darkest tenth under 67.4, the lightest tenth over 81.7; by the moved sum under bundle(s): [3] 19 px
+BUNDLE 2, its SIDE: lit by the plain sum, SHADED by the moved sum: 6 px, mean RGB (122, 77, 37), brightness mean 83.7, median 69.3, the darkest tenth under 68.8, the lightest tenth over 113.0; by the moved sum under bundle(s): [3] 6 px
+BUNDLE 3, its SIDE: lit by both sums: 932 px, mean RGB (93, 67, 42), brightness mean 71.0, median 58.0, the darkest tenth under 56.1, the lightest tenth over 120.0
+BUNDLE 4, its SIDE: lit by both sums: 916 px, mean RGB (96, 69, 44), brightness mean 73.1, median 58.3, the darkest tenth under 56.1, the lightest tenth over 130.3
+THE LAMP'S SHADOW PICTURE ON THE FELT, BY SUMS: the lamp 870 mm over the felt; the picture's cone 2 x 38 x 0.95 = 72.2 degrees (liveAngleDegrees x liveShadowFocus, three.js SpotLightShadow: fov = 2 x angle x focus); across the felt 1269 mm; film 2048 px: 0.620 mm a texel under the lamp; rough 1024 px: 1.239 mm. A bundle is 6 mm thick. How far the shade of an edge 6 mm over a face falls beside the edge, at the pile (98 mm from under the lamp at most): 0.68 mm at most.
+AND WITH THE LAMP'S shadowBias -0.0002 AS WELL (three.js: the depth asked is lessened by it; the lamp's shadow camera near 0.05 m, far 7 m, src/world/lights.ts lines 896-897; a depth step of 0.0002 is near x far / ((far - near) x z x z) per metre, here 2.76 to 3.01 mm towards the lamp over the window; taken straight up, the lamp being over the pile):
+  so by these sums a point takes the lamp's shade only from a top that lies more than about 14.8 to 15.0 mm over it: the felt (740 mm) from tops over about 754.8 mm (bundles 3 and 4 of this pile, tops 758 and 764; not 1 and 2, tops 746 and 752); bundle 1's face (746) from bundle 4 alone; the faces of bundles 2, 3 and 4 from none.
+THE FELT: lit by the third sum 33388 px, brightness mean 127.8; shaded by it 1047 px, brightness mean 35.4, under bundle(s) [3] 640 px; [3, 4] 75 px; [4] 332 px
+BUNDLE 1, its FACE: lit by the third sum 258 px, brightness mean 201.6; shaded by it 0 px
+BUNDLE 2, its FACE: lit by the third sum 2632 px, brightness mean 207.7; shaded by it 0 px
+BUNDLE 3, its FACE: lit by the third sum 2141 px, brightness mean 207.7; shaded by it 0 px
+BUNDLE 4, its FACE: lit by the third sum 4149 px, brightness mean 209.0; shaded by it 0 px
+BUNDLE 1, its SIDE: lit by the third sum 293 px, brightness mean 65.9; shaded by it 1 px, brightness mean 58.0, under bundle(s) [3] 1 px
+BUNDLE 2, its SIDE: lit by the third sum 618 px, brightness mean 68.1; shaded by it 25 px, brightness mean 78.9, under bundle(s) [3] 25 px
+BUNDLE 3, its SIDE: lit by the third sum 932 px, brightness mean 71.0; shaded by it 0 px
+BUNDLE 4, its SIDE: lit by the third sum 916 px, brightness mean 73.1; shaded by it 0 px
+BUNDLE 1'S FACE, the 41 px of the 133 under bundle 3 by the plain sum that are darker than 198.0 (the darkest tenth of its lit px): box x 1322..1355, y 783..791; by rows of the still: y 782: 0 of 3; y 783: 2 of 7; y 784: 5 of 11; y 785: 3 of 15; y 786: 12 of 15; y 787: 13 of 14; y 788: 3 of 14; y 789: 2 of 16; y 790: 0 of 14; y 791: 1 of 15; y 792: 0 of 9
+BUNDLE 1'S FACE, its lit px darker than that: 12 of 125 (a tenth by the cut's own making). The bundle's own picture (the bill's print) is on every face; what share of a dark px is the print, a softened edge or the next thing's px mixed in at a rim: NOT TOLD APART here.
+EXIT 0
+END 12:12:03 PM

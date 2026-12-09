@@ -1,0 +1,120 @@
+# smears.py: WHAT THE TWO SMEARS ON THE POT'S SHEET ARE, BY PARTS (the lead's B5208 (5), first print). No build, no draw.
+# python3 /home/user/probes/smears.py   (in /home/user/workspace/VR-Poker; reads only)
+# Reads: the two film seat stills of the pot's sheet (seed 2, tick 4000; 26d2d379 the line, 3172ea94 the closed trial),
+# their takes, pipeline/blender/table/table.layout.json ("burns"), and the felt of public/models/table/table.film.glb
+# (its mesh's places and its albedo picture). The seat still's camera by sums: eye (0, 1.2, 0.898) m,
+# q (-0.234495, 0, 0, 0.972117), upright field of view 70 degrees, 2720 x 1530 px.
+import json, struct, io, math, hashlib
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+R = '/home/user/workspace/VR-Poker/'
+S = '/home/user/stills/potsheet/pot.s2.t4000.%s.film.png'
+TK = '/home/user/stills/potsheet/pot.s2.t4000.%s.take.json'
+TREES = [('26d2d379', 'the line, the pot a pile'), ('3172ea94', 'the closed trial, the pot laid out')]
+sha = lambda f: hashlib.sha256(open(f, 'rb').read()).hexdigest()
+W, H = 2720, 1530
+F = H / 2 / math.tan(math.radians(70) / 2)
+EYE = np.array([0, 1.2, 0.898]); Q = np.array([-0.234495, 0, 0, 0.972117]); Q = Q / np.linalg.norm(Q)
+def rot(q):
+    x, y, z, w = q
+    return np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)], [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)], [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]])
+RM = rot(Q)
+def px(p):
+    c = RM.T @ (np.asarray(p, float) - EYE)
+    return np.array([W / 2 + F * c[0] / -c[2], H / 2 - F * c[1] / -c[2]])
+def room_of(x, y, felt):
+    d = RM @ np.array([(x - W / 2) / F, -(y - H / 2) / F, -1.0]); t = (felt - EYE[1]) / d[1]; p = EYE + t * d
+    return p[0], p[2]
+lay = json.load(open(R + 'pipeline/blender/table/table.layout.json'))
+FELT = float(lay['table']['feltYM'])
+print(f"THE STILL'S CAMERA: {F:.2f} px for a slope of 1; turned {math.degrees(2 * math.asin(-Q[0])):.2f} degrees down; the felt at y {FELT * 1000:.1f} mm (pipeline/blender/table/table.layout.json table.feltYM)")
+print(f"THE LAYOUT: {R}pipeline/blender/table/table.layout.json sha256 {sha(R + 'pipeline/blender/table/table.layout.json')}: {len(lay['burns'])} burns, {len(lay['drinkRings'])} drink rings; the ring of beads has the radius {lay['line']['radiusM'] * 1000:.0f} mm about (0, 0)")
+
+# ---- the felt of the built table ----
+f = open(R + 'public/models/table/table.film.glb', 'rb'); magic, ver, length = struct.unpack('<III', f.read(12)); clen, ctype = struct.unpack('<II', f.read(8)); g = json.loads(f.read(clen)); blen, btype = struct.unpack('<II', f.read(8)); BIN = f.read(blen)
+def acc(i):
+    a = g['accessors'][i]; bv = g['bufferViews'][a['bufferView']]
+    n = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}[a['type']]; dt = {5126: np.float32, 5123: np.uint16, 5125: np.uint32, 5121: np.uint8}[a['componentType']]
+    off = bv.get('byteOffset', 0) + a.get('byteOffset', 0); stride = bv.get('byteStride')
+    if stride and stride != np.dtype(dt).itemsize * n:
+        raw = np.frombuffer(BIN, np.uint8, stride * a['count'], off).reshape(a['count'], stride)[:, :np.dtype(dt).itemsize * n]
+        return np.frombuffer(raw.tobytes(), dt).reshape(a['count'], n)
+    return np.frombuffer(BIN, dt, a['count'] * n, off).reshape(a['count'], n)
+node = next(n for n in g['nodes'] if n.get('name') == 'table.felt'); mesh = g['meshes'][node['mesh']]
+prim = mesh['primitives'][0]; pos = acc(prim['attributes']['POSITION']).astype(float); uv = acc(prim['attributes']['TEXCOORD_0']).astype(float)
+print(f"THE FELT: public/models/table/table.film.glb sha256 {sha(R + 'public/models/table/table.film.glb')}, {length} bytes; node table.felt (translation {node.get('translation')}, rotation {node.get('rotation')}, scale {node.get('scale')}, matrix {node.get('matrix')}), {len(mesh['primitives'])} primitive(s), {len(pos)} corners: x {pos[:, 0].min() * 1000:.1f}..{pos[:, 0].max() * 1000:.1f}, y {pos[:, 1].min() * 1000:.1f}..{pos[:, 1].max() * 1000:.1f}, z {pos[:, 2].min() * 1000:.1f}..{pos[:, 2].max() * 1000:.1f} mm")
+tr = np.array(node.get('translation', [0, 0, 0]), float)
+A = np.c_[pos[:, 0] + tr[0], pos[:, 2] + tr[2], np.ones(len(pos))]
+cu, ru, *_ = np.linalg.lstsq(A, uv[:, 0], rcond=None); cv, rv, *_ = np.linalg.lstsq(A, uv[:, 1], rcond=None)
+res = max(np.abs(A @ cu - uv[:, 0]).max(), np.abs(A @ cv - uv[:, 1]).max())
+mat = g['materials'][prim['material']]; tex = g['textures'][mat['pbrMetallicRoughness']['baseColorTexture']['index']]; img = g['images'][tex['source']]; bv = g['bufferViews'][img['bufferView']]
+alb = Image.open(io.BytesIO(BIN[bv.get('byteOffset', 0):bv.get('byteOffset', 0) + bv['byteLength']])).convert('RGB'); TA = np.asarray(alb).astype(float); TW, TH = alb.size
+print(f"THE FELT'S COLOUR PICTURE: material {mat['name']}, image {img['name']} ({img['mimeType']}, {bv['byteLength']} bytes, {TW} x {TH} texels), baseColorFactor {mat['pbrMetallicRoughness'].get('baseColorFactor')}; its place on the felt: u = {cu[0]:.5f} x + {cu[1]:.5f} z + {cu[2]:.5f}, v = {cv[0]:.5f} x + {cv[1]:.5f} z + {cv[2]:.5f} (x, z in m; least squares over the corners, the worst corner {res:.2e} off): 1 texel is {1000 / (abs(cu[0]) * TW):.3f} mm")
+def texel(x, z): return (cu[0] * x + cu[1] * z + cu[2]) * TW, (cv[0] * x + cv[1] * z + cv[2]) * TH   # glTF: v runs down the picture
+lumT = TA @ np.array([0.2126, 0.7152, 0.0722])
+med = np.median(lumT[TH // 4:3 * TH // 4, TW // 4:3 * TW // 4])
+dark = lumT < 0.45 * med
+lab, n = ndimage.label(dark)
+sizes = ndimage.sum(dark, lab, range(1, n + 1)); big = [i + 1 for i, s in enumerate(sizes) if s >= 40]
+print(f"THE PICTURE READ WHOLE: the median brightness of its middle half {med:.1f} of 255; texels darker than 0.45 of that: {int(dark.sum())}, in {n} pieces, {len(big)} of them of 40 texels or more:")
+cms = ndimage.center_of_mass(dark, lab, big); inv = np.linalg.inv(np.array([[cu[0] * TW, cu[1] * TW], [cv[0] * TH, cv[1] * TH]]))
+pieces = []
+for i, (cy, cx) in zip(big, cms):
+    x, z = inv @ np.array([cx - cu[2] * TW, cy - cv[2] * TH])
+    near = min(range(len(lay['burns'])), key=lambda k: math.hypot(lay['burns'][k]['x'] - x, lay['burns'][k]['z'] - z)); b = lay['burns'][near]
+    m = lab == i
+    pieces.append((near, x, z))
+    print(f"   a dark piece of {int(sizes[i - 1])} texels, its middle at texel ({cx:.1f}, {cy:.1f}) = the felt's ({x * 1000:.1f}, {z * 1000:.1f}) mm; mean RGB ({', '.join(f'{c:.0f}' for c in TA[m].mean(axis=0))}); the nearest burn of the layout: burn {near + 1} at ({b['x'] * 1000:.0f}, {b['z'] * 1000:.0f}) mm, {math.hypot(b['x'] - x, b['z'] - z) * 1000:.1f} mm from it")
+
+# ---- the two smears as the readers gave them, in the still's own px ----
+CUT = (1120, 640)
+SMEARS = [('INSIDE THE RING', (131, 149, 157, 158), 'in the pile cut only'), ('ABOVE THE RING', (129, 33, 149, 38), 'in all four cuts')]
+print("THE TWO SMEARS AS THE READER z2 GAVE THEM (sheet m438; the cut (1120, 640)-(1600, 880) of the still, so + (1120, 640)):")
+for name, (x0, y0, x1, y1), where in SMEARS:
+    X0, Y0, X1, Y1 = x0 + CUT[0], y0 + CUT[1], x1 + CUT[0], y1 + CUT[1]
+    mx, mz = room_of((X0 + X1) / 2, (Y0 + Y1) / 2, FELT)
+    near = min(range(len(lay['burns'])), key=lambda k: math.hypot(lay['burns'][k]['x'] - mx, lay['burns'][k]['z'] - mz)); b = lay['burns'][near]
+    print(f"   {name} ({where}): the cut's x {x0}..{x1}, y {y0}..{y1} = the still's x {X0}..{X1}, y {Y0}..{Y1}; its middle lies on the felt at ({mx * 1000:.1f}, {mz * 1000:.1f}) mm, {math.hypot(mx, mz) * 1000:.1f} mm from the table's middle; the nearest burn of the layout: burn {near + 1} at ({b['x'] * 1000:.0f}, {b['z'] * 1000:.0f}) mm, {math.hypot(b['x'] - mx, b['z'] - mz) * 1000:.1f} mm from it")
+
+# ---- every burn of the layout in the two stills ----
+stills = {t: np.asarray(Image.open(S % t).convert('RGB')).astype(float) for t, _ in TREES}
+for t, what in TREES: print(f"STILL {t} ({what}): {S % t} sha256 {sha(S % t)}; take {TK % t} sha256 {sha(TK % t)}")
+LUM = np.array([0.2126, 0.7152, 0.0722])
+def over(take, x, z):
+    out = []
+    for th in take['slices']['things'][0][1]['list']:
+        if th.get('kind') != 'stack' or th.get('where') != 'table': continue
+        q = th['q']; yaw = 2 * math.atan2(q[1], q[3]); dx, dz = x - th['p'][0], z - th['p'][2]
+        lx = dx * math.cos(yaw) - dz * math.sin(yaw); lz = dx * math.sin(yaw) + dz * math.cos(yaw)   # into the stack's own frame (a turn of yaw about +y takes own (a, 0) to (a cos, -a sin))
+        if abs(lx) <= 0.134 / 2 and abs(lz) <= 0.063 / 2: out.append(f"{th['id']} (its middle ({th['p'][0] * 1000:.1f}, {th['p'][2] * 1000:.1f}) mm, underside {(th['p'][1] - 0.003) * 1000:.1f} mm)")
+    return out
+takes = {t: json.load(open(TK % t)) for t, _ in TREES}
+print("EVERY BURN OF THE LAYOUT, where it falls in the still (by sums) and what the two stills have there. A px is DARK when its brightness is under 0.6 of the median brightness of the window (the burn's box + 30 px each way):")
+for k, b in enumerate(lay['burns']):
+    th = math.radians(b['angleDeg']); ct, st = math.cos(th), math.sin(th)
+    def outline(s):
+        pts = []
+        for a in np.linspace(0, 2 * math.pi, 181):
+            lx, lz = s * b['rx'] * math.cos(a), s * b['rz'] * math.sin(a)
+            pts.append(px([b['x'] + lx * ct - lz * st, FELT, b['z'] + lx * st + lz * ct]))
+        return np.array(pts)
+    c = px([b['x'], FELT, b['z']]); core = outline(0.68); halo = outline(1.63)
+    tx, ty = texel(b['x'], b['z'])
+    tw = TA[int(ty) - 2:int(ty) + 3, int(tx) - 2:int(tx) + 3].reshape(-1, 3).mean(axis=0)
+    inside = math.hypot(b['x'], b['z']) < lay['line']['radiusM']
+    print(f"   BURN {k + 1}: the layout's ({b['x'] * 1000:.0f}, {b['z'] * 1000:.0f}) mm, half axes {b['rx'] * 1000:.0f} x {b['rz'] * 1000:.0f} mm turned {b['angleDeg']} degrees, strength {b['strength']}; {math.hypot(b['x'], b['z']) * 1000:.1f} mm from the middle ({'INSIDE' if inside else 'outside'} the ring of beads); the felt's picture there, texel ({tx:.0f}, {ty:.0f}), mean of 5 x 5 texels RGB ({', '.join(f'{v:.0f}' for v in tw)}); in the still its middle falls at px ({c[0]:.1f}, {c[1]:.1f}), its black core (0.68 of the half axes) in x {core[:, 0].min():.0f}..{core[:, 0].max():.0f}, y {core[:, 1].min():.0f}..{core[:, 1].max():.0f}, its brown rim (to 1.63) in x {halo[:, 0].min():.0f}..{halo[:, 0].max():.0f}, y {halo[:, 1].min():.0f}..{halo[:, 1].max():.0f}")
+    x0, x1, y0, y1 = int(halo[:, 0].min()) - 30, int(halo[:, 0].max()) + 31, int(halo[:, 1].min()) - 30, int(halo[:, 1].max()) + 31
+    for t, what in TREES:
+        if x0 < 0 or y0 < 0 or x1 > W or y1 > H: print(f"      {t}: out of the still"); continue
+        win = stills[t][y0:y1, x0:x1]; lum = win @ LUM; m = np.median(lum); d = lum < 0.6 * m
+        lab2, n2 = ndimage.label(d)
+        ci, cj = int(round(c[1])) - y0, int(round(c[0])) - x0
+        at = stills[t][int(round(c[1])) - 1:int(round(c[1])) + 2, int(round(c[0])) - 1:int(round(c[0])) + 2].reshape(-1, 3).mean(axis=0)
+        if n2 and lab2[ci, cj]:
+            mm = lab2 == lab2[ci, cj]; ys, xs = np.nonzero(mm)
+            blob = f"a dark piece holds its middle: {int(mm.sum())} px, x {xs.min() + x0}..{xs.max() + x0}, y {ys.min() + y0}..{ys.max() + y0}, mean RGB ({', '.join(f'{v:.0f}' for v in win[mm].mean(axis=0))}), its own middle ({xs.mean() + x0:.1f}, {ys.mean() + y0:.1f}): {math.hypot(xs.mean() + x0 - c[0], ys.mean() + y0 - c[1]):.1f} px from the sum's"
+        else:
+            blob = f"NO dark piece at its middle ({int(d.sum())} dark px in the window, in {n2} pieces)"
+        ov = over(takes[t], b['x'], b['z'])
+        print(f"      {t}: the 3 x 3 px at its middle RGB ({', '.join(f'{v:.0f}' for v in at)}); the window's median RGB ({', '.join(f'{v:.0f}' for v in np.median(win.reshape(-1, 3), axis=0))}); {blob}; stacks of the take whose outline (134 x 63 mm) holds the burn's middle: {'; '.join(ov) if ov else 'none'}")

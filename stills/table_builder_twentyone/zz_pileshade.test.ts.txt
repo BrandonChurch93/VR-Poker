@@ -1,0 +1,90 @@
+// zz_pileshade: THE FLAGS OF THE BUNDLES' DRAW IN THE LAMP'S SHADOW, film and rough (the lead's B5208 (5), second print).
+// A probe: untracked, never committed, taken out again. It builds the table from the real GLBs as tests/table.pbr-and-budget.test.ts
+// does (its loader lines moved here word for word), lays the pot's pile of the still's take (four bundles), draws one frame and
+// prints what the shape "every stack" says to three.js: castShadow, receiveShadow, the sides of its material, what it casts through.
+// Then one bundle is put in a hand (where: "hand") and a frame is drawn again. Nothing is asserted but that the shape is there.
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import * as THREE from "three";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { clockNumbers, config } from "../src/core/config";
+import { markStandIn } from "../src/core/parts";
+import { emptyWorld, type Ctx, type FrameInfo, type Stage } from "../src/core/world";
+import { makeThing, system } from "../src/scenes/table";
+import { buildTable, disposeTable, castsOnTier, FLAT_ON_THE_TOP } from "../src/scenes/table/draw";
+import { FAR, CASTER_NAME } from "../src/scenes/table/farcast";
+
+const parseGlbFromDisk = async (relPath: string): Promise<{ scene: THREE.Group }> => {
+  const abs = resolve(process.cwd(), relPath);
+  const buf = readFileSync(abs);
+  const ab = buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength);
+  const loader = new GLTFLoader();
+  return new Promise((res, rej) => {
+    loader.parse(ab, "", (gltf) => res({ scene: gltf.scene }), rej);
+  });
+};
+const stubGlbEnvironment = () => {
+  vi.stubGlobal("window", {});
+  vi.stubGlobal("self", globalThis);
+  vi.stubGlobal("createImageBitmap", async () => ({ width: 1, height: 1, close() {} }));
+};
+const mountRealGlbLoader = () => {
+  stubGlbEnvironment();
+  vi.spyOn(GLTFLoader.prototype, "loadAsync").mockImplementation(async (url: string) => {
+    const set = url.includes(".film.glb") ? "film" : "rough";
+    if (url.includes("table_props.")) return parseGlbFromDisk(`public/models/table/table_props.${set}.glb`) as never;
+    return parseGlbFromDisk(`public/models/table/table.${set}.glb`) as never;
+  });
+};
+const SIDES: Record<number, string> = { [THREE.FrontSide]: "FrontSide", [THREE.BackSide]: "BackSide", [THREE.DoubleSide]: "DoubleSide" };
+const side = (s: number | null): string => (s === null ? "null (three.js then draws the back faces of a one-sided thing)" : (SIDES[s] ?? String(s)));
+const FRAME = { frame: 0, dt: 1 / 60, t: 0, diagnostic: "none" } as unknown as FrameInfo;
+const TAKE = "/home/user/stills/potsheet/pot.s2.t4000.26d2d379.take.json";
+
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
+
+describe("zz_pileshade", () => {
+  it("prints the flags", async () => {
+    mountRealGlbLoader();
+    const take = JSON.parse(readFileSync(TAKE, "utf8")) as { slices: { things: [number, { list: { id: string; kind: string; p: number[]; q: number[]; where?: string }[] }][] } };
+    const pile = take.slices.things[0]![1].list.filter((t) => t.kind === "stack" && t.where === "table" && Math.hypot(t.p[0]!, t.p[2]!) < 0.16).sort((a, b) => a.p[1]! - b.p[1]!);
+    const say = (s: string) => console.log(`PILESHADE ${s}`);
+    say(`FAR (src/scenes/table/farcast.ts): oneCaster ${FAR.oneCaster}; restInCaster [${[...FAR.restInCaster].join(", ")}]; restNoShadow [${[...FAR.restNoShadow].join(", ")}]; stillKinds [${[...FAR.stillKinds].join(", ")}]`);
+    say(`FLAT_ON_THE_TOP (src/scenes/table/draw.ts): [${[...FLAT_ON_THE_TOP].join(", ")}]; castsOnTier("every stack", "film") ${castsOnTier("every stack", "film")}; castsOnTier("every stack", "rough") ${castsOnTier("every stack", "rough")}`);
+    const lamp = (config as unknown as { look: { lightGroups: { lamp: Record<string, unknown> } } }).look?.lightGroups?.lamp;
+    if (lamp) say(`THE LOOK'S LAMP (config): shadowMapPx ${lamp.shadowMapPx}, shadowBias ${lamp.shadowBias}, shadowNormalBias ${lamp.shadowNormalBias}, shadowRadius ${lamp.shadowRadius}, liveAngleDegrees ${lamp.liveAngleDegrees}, liveShadowFocus ${lamp.liveShadowFocus}, reachM ${lamp.reachM}`);
+    else say(`THE LOOK'S LAMP: not under config.look.lightGroups.lamp; keys of config: ${Object.keys(config as object).join(", ")}`);
+    for (const tier of ["film", "rough"] as const) {
+      const scene = new THREE.Scene();
+      const root = new THREE.Group();
+      scene.add(root);
+      const stage = { scene, root, tier, standIn: (id: string, object: THREE.Object3D) => markStandIn(id, object) } as Stage;
+      const ctx = { clock: clockNumbers(), config } as Ctx;
+      const world = emptyWorld(config, 2);
+      for (const t of pile) makeThing(world.things, "stack", [t.p[0]!, t.p[1]!, t.p[2]!], { id: t.id, q: t.q as never });
+      await buildTable(stage, ctx);
+      const read = (when: string) => {
+        system.draw?.(world, FRAME);
+        const mesh = stage.root.getObjectByName("every stack") as THREE.InstancedMesh | undefined;
+        expect(mesh, `[${tier}] every stack`).toBeDefined();
+        const mats = [mesh!.material].flat() as THREE.Material[];
+        const caster = stage.scene.getObjectByName(CASTER_NAME) as THREE.Mesh | undefined;
+        say(`[${tier}] ${when}: "every stack" ${mesh!.type}, rows drawn ${mesh!.count}, visible ${mesh!.visible}; castShadow ${mesh!.castShadow}; receiveShadow ${mesh!.receiveShadow}; userData.castsThrough ${JSON.stringify(mesh!.userData.castsThrough ?? null)}; customDepthMaterial ${mesh!.customDepthMaterial ? "yes" : "none"}; rows ${JSON.stringify(mesh!.userData.rows)}`);
+        for (const m of mats) say(`[${tier}] ${when}:   material "${m.name}" ${m.type}: side ${side(m.side)}, shadowSide ${side(m.shadowSide)}, transparent ${m.transparent}, alphaTest ${m.alphaTest}, depthWrite ${m.depthWrite}`);
+        say(`[${tier}] ${when}:   "${CASTER_NAME}": ${caster ? `in the scene, castShadow ${caster.castShadow}, receiveShadow ${caster.receiveShadow}, visible ${caster.visible}` : "none in the scene"}`);
+        const felt = stage.root.getObjectByName("tablefelt") as THREE.Mesh | undefined;
+        if (felt) say(`[${tier}] ${when}:   "tablefelt": castShadow ${felt.castShadow}, receiveShadow ${felt.receiveShadow}, userData.castsThrough ${JSON.stringify(felt.userData.castsThrough ?? null)}`);
+      };
+      read("the pile at rest");
+      const top = world.things.list.find((t) => t.id === pile[pile.length - 1]!.id)!;
+      (top as { where: string }).where = "hand";
+      top.p = [top.p[0], top.p[1] + 0.2, top.p[2]] as never;
+      read("the top bundle in a hand, 200 mm up");
+      disposeTable();
+    }
+  }, 120000);
+});

@@ -1,0 +1,76 @@
+B5208 (5), FIRST PRINT: WHAT THE TWO SMEARS ARE, BY PARTS. The table's second builder. No build, no draw: reads only.
+Every number below is MEASURED by me by the command named, and NOT CHECKED by the first builder, unless a line says STATED.
+Headset: UNKNOWN (nothing here was read in one).
+
+THE COMMAND, WHOLE: (in /home/user/workspace/VR-Poker, checkout ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1, 0 changes)
+  python3 /home/user/probes/smears.py
+  run 12:06:56 PM to 12:06:57 PM MT, exit 0. The script is beside this print as
+  smears.py.txt, sha256 52069f7f3414646993e0da3ecd56b3a991d80a8a5f6c20e910fcd610942c0833.
+  It reads: public/models/table/table.film.glb (the felt's picture inside it), pipeline/blender/table/table.layout.json,
+  and the two film seat stills of the pot's sheet with their takes (seed 2, tick 4000; the line 26d2d379, the pot a pile;
+  the trial 3172ea94, the pot laid out), which are outside the tree at /home/user/stills/potsheet/.
+
+IN SHORT
+  1. Both smears are CIGARETTE BURNS PAINTED INTO THE FELT'S OWN PICTURE. They are parts of the table's model, not of the
+     pot, the bundles, the lamp's shade or the draw of a tick. The layout file lists 7 burns; the felt's picture holds
+     exactly 7 dark pieces of 40 texels or more, each 0.1 to 1.4 mm from one of the 7.
+  2. The smear INSIDE THE RING (the reader z2's, cut x 131..157, y 149..158) is BURN 4 of the list, at (-85, 55) mm on
+     the felt, 101.2 mm from the table's middle: inside the ring (160 mm), outside nothing. Its place by sums from the
+     seat is 0.6 mm from where the reader's px unproject.
+  3. The smear ABOVE THE RING (cut x 129..149, y 33..38) is BURN 7, at (-110, -215) mm. 1.3 mm from the px's place.
+  4. Why the reader saw the first on one picture and not as plainly on the other: on the trial 3172ea94 burn 4 lies
+     UNDER a bundle of the laid-out pot (stack.Vince.14); on the line 26d2d379 it is in sight and its dark piece runs
+     into the pile's shade on the felt. Burn 7 is the same 76 px on both stills.
+  5. Who asked for them: kit/02-SUBJECT.md line 37 and kit/04-LOOK.md line 31 (burns in the felt); painted by
+     pipeline/blender/table/textures.py lines 185 to 212 ("Cigarette burns / char marks"). STATED from reading those lines.
+  6. STATED from my own look (a cut of the still blown up, /tmp/smear.view.png, not pushed): both marks are long slanting
+     dark-brown patches with black cores.
+
+WHAT IS NOT IN THIS PRINT
+  - No draw with the burns off was made (no build was allowed), so "the smear is gone without the burn" is not MEASURED;
+    what is MEASURED is the place (under 1.4 mm) and the colour of the px in the stills.
+  - Burns 1, 5 and 6 have something other than felt at their middles at tick 4000; what: not read.
+  - Whether a burn inside the ring is wanted there is the look's question, not answered here. The burns' places are
+    numbers of pipeline/blender/table/table.layout.json; moving one is a bake of the table's model (not mine to start).
+  - Other seeds, other ticks, the rough tier: not read.
+
+THE SCRIPT'S OUTPUT, WHOLE (/tmp/smears.out, 39 lines)
+THE STILL'S CAMERA: 1092.53 px for a slope of 1; turned 27.12 degrees down; the felt at y 740.0 mm (pipeline/blender/table/table.layout.json table.feltYM)
+THE LAYOUT: /home/user/workspace/VR-Poker/pipeline/blender/table/table.layout.json sha256 86d3e6f392681a6e53d01d5563f9718d38d50ab4e1515644581f3e2d6ed433b6: 7 burns, 5 drink rings; the ring of beads has the radius 160 mm about (0, 0)
+THE FELT: public/models/table/table.film.glb sha256 c0df122f56c6d8476bfd0a913fd83db4bc7431df40f66a8a41afa8cad8e6ebec, 5082724 bytes; node table.felt (translation None, rotation None, scale None, matrix None), 1 primitive(s), 3073 corners: x -520.0..520.0, y 738.8..740.0, z -520.0..520.0 mm
+THE FELT'S COLOUR PICTURE: material table.felt.mat, image table.felt.mat_albedo (image/jpeg, 501866 bytes, 2048 x 2048 texels), baseColorFactor None; its place on the felt: u = 0.95238 x + 0.00000 z + 0.50000, v = -0.00000 x + 0.95238 z + 0.50000 (x, z in m; least squares over the corners, the worst corner 4.51e-08 off): 1 texel is 0.513 mm
+THE PICTURE READ WHOLE: the median brightness of its middle half 83.6 of 255; texels darker than 0.45 of that: 6154, in 228 pieces, 7 of them of 40 texels or more:
+   a dark piece of 419 texels, its middle at texel (807.6, 604.9) = the felt's (-110.9, -214.9) mm; mean RGB (16, 17, 12); the nearest burn of the layout: burn 7 at (-110, -215) mm, 1.0 mm from it
+   a dark piece of 417 texels, its middle at texel (351.9, 935.1) = the felt's (-344.6, -45.6) mm; mean RGB (15, 16, 10); the nearest burn of the layout: burn 3 at (-345, -45) mm, 0.7 mm from it
+   a dark piece of 420 texels, its middle at texel (858.3, 1131.1) = the felt's (-85.0, 54.9) mm; mean RGB (16, 17, 11); the nearest burn of the layout: burn 4 at (-85, 55) mm, 0.1 mm from it
+   a dark piece of 747 texels, its middle at texel (525.0, 1287.8) = the felt's (-255.8, 135.3) mm; mean RGB (12, 12, 8); the nearest burn of the layout: burn 2 at (-255, 135) mm, 0.9 mm from it
+   a dark piece of 590 texels, its middle at texel (1640.2, 1325.7) = the felt's (315.9, 154.7) mm; mean RGB (13, 14, 9); the nearest burn of the layout: burn 5 at (315, 155) mm, 1.0 mm from it
+   a dark piece of 357 texels, its middle at texel (1401.7, 1520.8) = the felt's (193.7, 254.7) mm; mean RGB (17, 18, 12); the nearest burn of the layout: burn 6 at (195, 255) mm, 1.4 mm from it
+   a dark piece of 1273 texels, its middle at texel (682.1, 1616.3) = the felt's (-175.3, 303.7) mm; mean RGB (12, 12, 8); the nearest burn of the layout: burn 1 at (-175, 305) mm, 1.3 mm from it
+THE TWO SMEARS AS THE READER z2 GAVE THEM (sheet m438; the cut (1120, 640)-(1600, 880) of the still, so + (1120, 640)):
+   INSIDE THE RING (in the pile cut only): the cut's x 131..157, y 149..158 = the still's x 1251..1277, y 789..798; its middle lies on the felt at (-84.4, 54.9) mm, 100.7 mm from the table's middle; the nearest burn of the layout: burn 4 at (-85, 55) mm, 0.6 mm from it
+   ABOVE THE RING (in all four cuts): the cut's x 129..149, y 33..38 = the still's x 1249..1269, y 673..678; its middle lies on the felt at (-111.0, -215.8) mm, 242.7 mm from the table's middle; the nearest burn of the layout: burn 7 at (-110, -215) mm, 1.3 mm from it
+STILL 26d2d379 (the line, the pot a pile): /home/user/stills/potsheet/pot.s2.t4000.26d2d379.film.png sha256 e21437b6c704ee1999b4fa86a844458858a7256d042a6f6c6357a0bab36dc505; take /home/user/stills/potsheet/pot.s2.t4000.26d2d379.take.json sha256 060df3fca1ae92efd2210da3f2dcb03dc04b2735d98f89ff5ce5c52137f5bdba
+STILL 3172ea94 (the closed trial, the pot laid out): /home/user/stills/potsheet/pot.s2.t4000.3172ea94.film.png sha256 39a8531981408409fd07f7915c669109a1035b8d31132718b1b089c2e2fedb05; take /home/user/stills/potsheet/pot.s2.t4000.3172ea94.take.json sha256 766810fc80a4aa4ddc12c306eecc468ab65d417d262715d3ab4163b94e136bb5
+EVERY BURN OF THE LAYOUT, where it falls in the still (by sums) and what the two stills have there. A px is DARK when its brightness is under 0.6 of the median brightness of the window (the burn's box + 30 px each way):
+   BURN 1: the layout's (-175, 305) mm, half axes 22 x 9 mm turned -12 degrees, strength 0.92; 351.6 mm from the middle (outside the ring of beads); the felt's picture there, texel (683, 1619), mean of 5 x 5 texels RGB (3, 3, 1); in the still its middle falls at px (1100.8, 971.0), its black core (0.68 of the half axes) in x 1078..1123, y 965..977, its brown rim (to 1.63) in x 1046..1155, y 956..986
+      26d2d379: the 3 x 3 px at its middle RGB (223, 164, 134); the window's median RGB (217, 155, 125); NO dark piece at its middle (1149 dark px in the window, in 77 pieces); stacks of the take whose outline (134 x 63 mm) holds the burn's middle: none
+      3172ea94: the 3 x 3 px at its middle RGB (223, 164, 134); the window's median RGB (217, 155, 125); NO dark piece at its middle (1149 dark px in the window, in 77 pieces); stacks of the take whose outline (134 x 63 mm) holds the burn's middle: none
+   BURN 2: the layout's (-255, 135) mm, half axes 18 x 8 mm turned 8 degrees, strength 0.85; 288.5 mm from the middle (outside the ring of beads); the felt's picture there, texel (527, 1287), mean of 5 x 5 texels RGB (3, 3, 2); in the still its middle falls at px (1046.6, 840.7), its black core (0.68 of the half axes) in x 1032..1061, y 837..844, its brown rim (to 1.63) in x 1012..1082, y 832..849
+      26d2d379: the 3 x 3 px at its middle RGB (21, 15, 8); the window's median RGB (88, 114, 69); a dark piece holds its middle: 368 px, x 1021..1066, y 834..846, mean RGB (48, 39, 20), its own middle (1043.8, 840.7): 2.7 px from the sum's; stacks of the take whose outline (134 x 63 mm) holds the burn's middle: none
+      3172ea94: the 3 x 3 px at its middle RGB (21, 15, 8); the window's median RGB (88, 114, 69); a dark piece holds its middle: 368 px, x 1021..1066, y 834..846, mean RGB (48, 39, 20), its own middle (1043.8, 840.7): 2.7 px from the sum's; stacks of the take whose outline (134 x 63 mm) holds the burn's middle: none
+   BURN 3: the layout's (-345, -45) mm, half axes 15 x 7 mm turned 24 degrees, strength 0.78; 347.9 mm from the middle (outside the ring of beads); the felt's picture there, texel (351, 936), mean of 5 x 5 texels RGB (8, 8, 6); in the still its middle falls at px (1000.7, 743.6), its black core (0.68 of the half axes) in x 992..1010, y 741..746, its brown rim (to 1.63) in x 979..1023, y 737..750
+      26d2d379: the 3 x 3 px at its middle RGB (34, 26, 13); the window's median RGB (176, 139, 93); a dark piece holds its middle: 223 px, x 985..1010, y 736..748, mean RGB (58, 57, 30), its own middle (998.1, 742.6): 2.8 px from the sum's; stacks of the take whose outline (134 x 63 mm) holds the burn's middle: none
+      3172ea94: the 3 x 3 px at its middle RGB (34, 26, 13); the window's median RGB (176, 139, 93); a dark piece holds its middle: 223 px, x 985..1010, y 736..748, mean RGB (58, 57, 30), its own middle (998.1, 742.6): 2.8 px from the sum's; stacks of the take whose outline (134 x 63 mm) holds the burn's middle: none
+   BURN 4: the layout's (-85, 55) mm, half axes 14 x 6 mm turned -28 degrees, strength 0.72; 101.2 mm from the middle (INSIDE the ring of beads); the felt's picture there, texel (858, 1131), mean of 5 x 5 texels RGB (10, 11, 7); in the still its middle falls at px (1263.3, 793.5), its black core (0.68 of the half axes) in x 1253..1273, y 790..797, its brown rim (to 1.63) in x 1239..1287, y 786..801
+      26d2d379: the 3 x 3 px at its middle RGB (40, 32, 17); the window's median RGB (100, 127, 79); a dark piece holds its middle: 1001 px, x 1250..1317, y 765..805, mean RGB (43, 44, 23), its own middle (1288.7, 788.4): 25.9 px from the sum's; stacks of the take whose outline (134 x 63 mm) holds the burn's middle: none
+      3172ea94: the 3 x 3 px at its middle RGB (241, 207, 173); the window's median RGB (211, 183, 140); NO dark piece at its middle (986 dark px in the window, in 43 pieces); stacks of the take whose outline (134 x 63 mm) holds the burn's middle: stack.Vince.14 (its middle (-71.2, 28.5) mm, underside 740.0 mm)
+   BURN 5: the layout's (315, 155) mm, half axes 17 x 7 mm turned 15 degrees, strength 0.8; 351.1 mm from the middle (outside the ring of beads); the felt's picture there, texel (1638, 1326), mean of 5 x 5 texels RGB (5, 5, 2); in the still its middle falls at px (1755.1, 853.6), its black core (0.68 of the half axes) in x 1740..1770, y 850..857, its brown rim (to 1.63) in x 1719..1792, y 845..862
+      26d2d379: the 3 x 3 px at its middle RGB (127, 63, 26); the window's median RGB (125, 107, 64); NO dark piece at its middle (988 dark px in the window, in 15 pieces); stacks of the take whose outline (134 x 63 mm) holds the burn's middle: none
+      3172ea94: the 3 x 3 px at its middle RGB (127, 63, 26); the window's median RGB (125, 107, 64); NO dark piece at its middle (988 dark px in the window, in 15 pieces); stacks of the take whose outline (134 x 63 mm) holds the burn's middle: none
+   BURN 6: the layout's (195, 255) mm, half axes 13 x 6 mm turned -35 degrees, strength 0.7; 321.0 mm from the middle (outside the ring of beads); the felt's picture there, texel (1404, 1521), mean of 5 x 5 texels RGB (11, 10, 9); in the still its middle falls at px (1632.4, 927.4), its black core (0.68 of the half axes) in x 1623..1642, y 922..932, its brown rim (to 1.63) in x 1609..1655, y 916..940
+      26d2d379: the 3 x 3 px at its middle RGB (216, 155, 124); the window's median RGB (217, 155, 125); NO dark piece at its middle (1107 dark px in the window, in 93 pieces); stacks of the take whose outline (134 x 63 mm) holds the burn's middle: none
+      3172ea94: the 3 x 3 px at its middle RGB (216, 155, 124); the window's median RGB (217, 155, 125); NO dark piece at its middle (1107 dark px in the window, in 93 pieces); stacks of the take whose outline (134 x 63 mm) holds the burn's middle: none
+   BURN 7: the layout's (-110, -215) mm, half axes 15 x 7 mm turned 18 degrees, strength 0.74; 241.5 mm from the middle (outside the ring of beads); the felt's picture there, texel (809, 605), mean of 5 x 5 texels RGB (9, 9, 7); in the still its middle falls at px (1259.9, 675.8), its black core (0.68 of the half axes) in x 1251..1269, y 674..678, its brown rim (to 1.63) in x 1239..1281, y 671..680
+      26d2d379: the 3 x 3 px at its middle RGB (27, 20, 11); the window's median RGB (93, 121, 74); a dark piece holds its middle: 76 px, x 1248..1269, y 673..678, mean RGB (50, 43, 23), its own middle (1259.2, 675.5): 0.7 px from the sum's; stacks of the take whose outline (134 x 63 mm) holds the burn's middle: none
+      3172ea94: the 3 x 3 px at its middle RGB (27, 20, 11); the window's median RGB (93, 121, 74); a dark piece holds its middle: 76 px, x 1248..1269, y 673..678, mean RGB (50, 43, 23), its own middle (1259.2, 675.5): 0.7 px from the sum's; stacks of the take whose outline (134 x 63 mm) holds the burn's middle: none

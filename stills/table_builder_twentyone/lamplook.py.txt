@@ -1,0 +1,5 @@
+# lamplook.py: the lamp's shadow numbers of the look, as the file says them. python3 /home/user/probes/lamplook.py (in the checkout)
+import json, hashlib
+f = 'config/look.json'; L = json.load(open(f))['lightGroups']['lamp']
+print(f"{f} sha256 {hashlib.sha256(open(f, 'rb').read()).hexdigest()}")
+print("lightGroups.lamp: " + ", ".join(f"{k} {L[k]}" for k in ('shadowMapPx', 'shadowBias', 'shadowNormalBias', 'shadowRadius', 'shadowFocus', 'liveAngleDegrees', 'liveSoftness', 'liveShadowFocus', 'reachM', 'sourceRadiusM') if k in L))
