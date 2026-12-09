@@ -10,7 +10,7 @@ import { config } from "../../core/config";
 import { valueAt } from "../../core/random";
 import { LINE, REST_CLEAR_M, SEATS, TABLE, moneySpots, type Flat } from "./layout";
 import { footprintOf, gapBetween } from "./landing";
-import { kindOf, qLying } from "./kinds";
+import { kindOf, qLying, yawOf } from "./kinds";
 import { isLow, layAt, makeThing } from "./things";
 import { holdPointOf, startPath } from "./cards";
 import { stampTop, type MoveBy } from "./handsteps";
@@ -248,13 +248,296 @@ export const freePotPlace = (things: ThingsSlice, t: Thing, n: number): { at: Fl
   return first;
 };
 
+/**
+ * THE POT AS LOOSE PILES (a trial; the lead's B4795 (2), Dec 9, 2026: "your (i) with cap 12 and the turn free").
+ * Until now each stack went to a heap place of its own (potPlace, freePotPlace), whatever stack of the pot lay
+ * there: two stacks whose outlines cross and of which neither covers the other's middle came to rest at one
+ * height, one through the other (MEASURED on 26d2d379 by tests/table.potpiles: 27, 20, 21 and 20 pairs at once
+ * on night.first, seeds 2, 1987, 5 and 9).
+ * Now a stack sent to the pot is laid on a pile or opens one:
+ *  1. Asked: potPlace(n), the heap's n-th place, as before.
+ *  2. On a pile: the piles with fewer than POT_PILE_CAP stacks, the one whose top stack is nearest the asked
+ *     place first. The stack is drawn loosely over the pile's last laid stack (up to PILE_DRAW_M from its
+ *     middle, turned up to PILE_TURN from it; the draw is the seed's) and the draw is drawn in, by 0.8 a time
+ *     PILE_DRAWS times and then all the way, until PILE_HELD_LEAST of its outline lies on that stack, on the pile's top
+ *     at rest and on each of the pile's stacks still on its way (whichever of them arrives first holds it), no
+ *     corner of it lies outside the line, and it is PILE_APART_M from every other pile's stacks and from a card
+ *     at rest and REST_CLEAR_M from the two low cards and from what the pot did not lay in the ring.
+ *  3. A new pile, when no pile takes it: on a grid of PILE_GRID_M about the asked place, the nearest place
+ *     first, at the asked turn and then in steps of PILE_TURN_STEP (the turn is free), the first where its
+ *     outline is that clear of all of those and inside the line.
+ *  4. THE LAST RESORT (the lead's word in B4795): a stack with no place goes onto the lowest pile, over the
+ *     cap, the nearer of two as low: drawn as in 2, and squarely on its last laid stack when no draw does (a
+ *     thing that came to lie by the pile since). It is counted in things.made["pot.overcap"], which
+ *     tests/table.potpiles prints for every night it reads.
+ * THE MARK: a stack of a pile carries data.heap, its pile's number (the least number no pile has when the
+ * pile is opened), and data.heapN, its order in the pile. A pile is the pot's stacks with one mark; a stack on
+ * its way counts where it goes. A piece of the pot without the mark (the player's money taken where it lies) is
+ * what the pot did not lay, as before.
+ * The height is not written here: a stack comes to rest on the top under its middle (things.ts, layAt), and
+ * with 0.8 of it on the stack below its middle is over that stack.
+ */
+export const POT_PILE_CAP = 12;
+const PILE_HELD_LEAST = 0.8;
+const PILE_DRAW_M = 0.006;
+const PILE_TURN = (10 * Math.PI) / 180;
+const PILE_DRAWS = 40;
+const PILE_APART_M = 0.001;
+const PILE_GRID_M = 0.0025;
+const PILE_TURN_STEP = (15 * Math.PI) / 180;
+const PILE_TURNS = 12;
+const STACK_AREA = STACK.size[0] * STACK.size[2];
+/** Two stacks lying flat whose middles are nearer than this are nearer than PILE_APART_M: each holds a disc of half its short side. */
+const SURELY_NEAR_M = STACK.size[2] + PILE_APART_M;
+/** Half a stack's diagonal: no corner of it is further from its middle. */
+const STACK_REACH_M = hyp2(STACK.size[0], STACK.size[2]) / 2;
+
+/** A stack of a pile of the pot, at rest or where it goes. */
+interface PotPiece { t: Thing; pile: number; nth: number; x: number; z: number; yaw: number; way: boolean; poly: Flat[] }
+/** Something a stack of the pot keeps clear of: its outline, a circle about it for a quick answer, and how clear. */
+interface PotBar { poly: Flat[]; x: number; z: number; r: number; clear: number }
+
+/** The outline of a stack lying flat at a place, turned by `yaw` (as footprintOf gives it for qLying(yaw)). */
+const stackOutline = (x: number, z: number, yaw: number): Flat[] => {
+  const c = Math.cos(yaw);
+  const s = Math.sin(yaw);
+  const hx = STACK.size[0] / 2;
+  const hz = STACK.size[2] / 2;
+  return [
+    [x - hx * c - hz * s, z + hx * s - hz * c],
+    [x + hx * c - hz * s, z - hx * s - hz * c],
+    [x + hx * c + hz * s, z - hx * s + hz * c],
+    [x - hx * c + hz * s, z + hx * s + hz * c],
+  ];
+};
+/** How much of two convex outlines lies in both, m2 (the first cut by each edge of the second). */
+const sharedArea = (a: readonly Flat[], b: readonly Flat[]): number => {
+  let out: Flat[] = a.slice();
+  const way = Math.sign((b[1][0] - b[0][0]) * (b[2][1] - b[1][1]) - (b[1][1] - b[0][1]) * (b[2][0] - b[1][0])) || 1;
+  for (let i = 0; i < b.length && out.length > 0; i++) {
+    const e0 = b[i];
+    const e1 = b[(i + 1) % b.length];
+    const next: Flat[] = [];
+    for (let j = 0; j < out.length; j++) {
+      const p = out[j];
+      const q = out[(j + 1) % out.length];
+      const sp = way * ((e1[0] - e0[0]) * (p[1] - e0[1]) - (e1[1] - e0[1]) * (p[0] - e0[0]));
+      const sq = way * ((e1[0] - e0[0]) * (q[1] - e0[1]) - (e1[1] - e0[1]) * (q[0] - e0[0]));
+      if (sp >= 0) next.push(p);
+      if (sp >= 0 !== sq >= 0) {
+        const u = sp / (sp - sq);
+        next.push([p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u]);
+      }
+    }
+    out = next;
+  }
+  if (out.length < 3) return 0;
+  let sum = 0;
+  for (let i = 0; i < out.length; i++) {
+    const q = out[(i + 1) % out.length];
+    sum += out[i][0] * q[1] - q[0] * out[i][1];
+  }
+  return Math.abs(sum) / 2;
+};
+const barOf = (poly: Flat[], clear: number): PotBar => {
+  let x = 0;
+  let z = 0;
+  for (const c of poly) {
+    x += c[0] / poly.length;
+    z += c[1] / poly.length;
+  }
+  let r = 0;
+  for (const c of poly) r = Math.max(r, hyp2(c[0] - x, c[1] - z));
+  return { poly, x, z, r, clear };
+};
+
+/** The grid's steps about a place, the nearest first: made once, when a new pile is first looked for off the asked place. */
+let gridSteps: Int16Array | null = null;
+const stepsOfGrid = (): Int16Array => {
+  if (gridSteps) return gridSteps;
+  // No middle of a stack inside the line is further from another than twice (the line's radius less half a stack's short side).
+  const span = Math.ceil((2 * (LINE.radius - STACK.size[2] / 2)) / PILE_GRID_M);
+  const byFar: number[][] = [];
+  let count = 0;
+  for (let i = -span; i <= span; i++) for (let j = -span; j <= span; j++) {
+    const d2 = i * i + j * j;
+    if (d2 > span * span) continue;
+    (byFar[d2] ??= []).push(i, j);
+    count++;
+  }
+  const steps = new Int16Array(count * 2);
+  let at = 0;
+  for (const row of byFar) if (row) for (const v of row) steps[at++] = v;
+  gridSteps = steps;
+  return steps;
+};
+
+/** The pot's piles and what a stack of the pot keeps clear of, as the table is now; `t` itself is left out. */
+const readPot = (things: ThingsSlice, t: Thing): { pieces: PotPiece[]; bars: PotBar[] } => {
+  const pieces: PotPiece[] = [];
+  const bars: PotBar[] = [];
+  for (const g of things.list) {
+    if (!g || g === t || g.heldBy !== null) continue;
+    const way = g.data.path === true;
+    if (isMoney(g) && moneySpotOf(g) === "pot" && g.kind === "stack" && Number.isInteger(g.data.heap)) {
+      if (!way && g.where !== "table") continue;
+      const going = way && Number.isFinite(Number(g.data.toX)) && Number.isFinite(Number(g.data.toZ));
+      const x = going ? Number(g.data.toX) : g.p[0];
+      const z = going ? Number(g.data.toZ) : g.p[2];
+      const yaw = going && Number.isFinite(Number(g.data.toYaw)) ? Number(g.data.toYaw) : yawOf(g.q);
+      pieces.push({ t: g, pile: Number(g.data.heap), nth: Number(g.data.heapN ?? 0), x, z, yaw, way, poly: stackOutline(x, z, yaw) });
+      continue;
+    }
+    if (way || g.where !== "table") continue;
+    // Nothing further from the middle than this reaches a stack inside the line (a card's corner is 54 mm from
+    // its middle; the widest thing on the table is under 0.5 m).
+    if (hyp2(g.p[0], g.p[2]) > LINE.radius + (g.kind === "card" ? 0.06 : 0.5)) continue;
+    const outline = footprintOf(g);
+    if (outline.length === 0) continue;
+    if (g.kind === "card") bars.push(barOf(outline, PILE_APART_M));
+    else if (isLow(g.kind)) bars.push(barOf(outline, REST_CLEAR_M));
+    else if (isPastTheLine([g.p[0], g.p[2]]) || outline.some((c) => isPastTheLine(c))) bars.push(barOf(outline, REST_CLEAR_M));
+  }
+  return { pieces, bars };
+};
+
+/** Where a stack sent to the pot goes, the n-th of the pot: on a pile or as a new one (see THE POT AS LOOSE PILES). */
+export const potPilePlace = (things: ThingsSlice, t: Thing, n: number): { at: Flat; yaw: number; pile: number; nth: number; overCap: boolean } => {
+  const asked = potPlace(n);
+  const { pieces, bars } = readPot(things, t);
+  const piles = new Map<number, PotPiece[]>();
+  for (const p of pieces) {
+    const pile = piles.get(p.pile);
+    if (pile) pile.push(p);
+    else piles.set(p.pile, [p]);
+  }
+  /** Inside the line, and clear of the bars and of the stacks of every pile but `own`. */
+  const fits = (x: number, z: number, poly: Flat[], own: number): boolean => {
+    for (const c of poly) if (hyp2(c[0], c[1]) > LINE.radius) return false;
+    for (const p of pieces) {
+      if (p.pile === own) continue;
+      const far = hyp2(p.x - x, p.z - z);
+      if (far < SURELY_NEAR_M) return false;
+      if (far <= 2 * STACK_REACH_M + PILE_APART_M && gapBetween(poly, p.poly) < PILE_APART_M) return false;
+    }
+    for (const b of bars) if (hyp2(b.x - x, b.z - z) <= b.r + STACK_REACH_M + b.clear && gapBetween(poly, b.poly) < b.clear) return false;
+    return true;
+  };
+  const lastOf = (pile: PotPiece[]): PotPiece => pile.reduce((a, b) => (b.nth > a.nth ? b : a));
+  const nthOn = (pile: PotPiece[]): number => lastOf(pile).nth + 1;
+  /** A loose draw over a pile's last laid stack, drawn in until it holds and fits; null when no draw does. */
+  const drawOn = (id: number, pile: PotPiece[]): { at: Flat; yaw: number } | null => {
+    const under = lastOf(pile);
+    const hold: PotPiece[] = [under];
+    let top: PotPiece | null = null;
+    for (const p of pile) {
+      if (p.way) {
+        if (p !== under) hold.push(p);
+      } else if (!top || p.t.p[1] > top.t.p[1]) top = p;
+    }
+    if (top && top !== under) hold.push(top);
+    const r = PILE_DRAW_M * Math.sqrt(valueAt(config.seed, n, 21));
+    const angle = valueAt(config.seed, n, 22) * Math.PI * 2;
+    const turn = (valueAt(config.seed, n, 23) - 0.5) * 2 * PILE_TURN;
+    // The last draw is drawn in all the way: squarely on the last laid stack, as clear as that one lies.
+    let k = 1;
+    for (let tries = 0; tries <= PILE_DRAWS; tries++, k = tries === PILE_DRAWS ? 0 : k * 0.8) {
+      const x = under.x + Math.cos(angle) * r * k;
+      const z = under.z + Math.sin(angle) * r * k;
+      const yaw = under.yaw + turn * k;
+      const poly = stackOutline(x, z, yaw);
+      if (hold.every((h) => sharedArea(poly, h.poly) >= PILE_HELD_LEAST * STACK_AREA) && fits(x, z, poly, id)) return { at: [x, z], yaw };
+    }
+    return null;
+  };
+  const farOf = (pile: PotPiece[]): number => {
+    const last = lastOf(pile);
+    return hyp2(last.x - asked.at[0], last.z - asked.at[1]);
+  };
+  // 2. On a pile under the cap, the nearest first.
+  const open = [...piles.entries()].filter(([, pile]) => pile.length < POT_PILE_CAP).sort((a, b) => farOf(a[1]) - farOf(b[1]) || a[0] - b[0]);
+  for (const [id, pile] of open) {
+    const place = drawOn(id, pile);
+    if (place) return { ...place, pile: id, nth: nthOn(pile), overCap: false };
+  }
+  // 3. A new pile: its number is the least no pile has.
+  let fresh = 0;
+  while (piles.has(fresh)) fresh++;
+  const turned = (k: number): number => asked.yaw + k * PILE_TURN_STEP;
+  const cosOf: number[] = [];
+  const sinOf: number[] = [];
+  for (let k = 0; k < PILE_TURNS; k++) {
+    cosOf.push(Math.cos(turned(k)));
+    sinOf.push(Math.sin(turned(k)));
+  }
+  const hx = STACK.size[0] / 2;
+  const hz = STACK.size[2] / 2;
+  /**
+   * A quick no, before an outline is made: a corner outside the line; or a stack of the pot too near. A stack
+   * of the pot holds the disc of half its short side about its middle, and the stack asked for reaches its own
+   * edge along the line to that middle: where the two are nearer than PILE_APART_M along that line the
+   * outlines are too.
+   */
+  const surelyNear = (x: number, z: number, k: number): boolean => {
+    // a corner outside the line (the four corners, as stackOutline gives them)
+    const ax = hx * cosOf[k];
+    const az = hx * sinOf[k];
+    const bx = hz * sinOf[k];
+    const bz = hz * cosOf[k];
+    if (hyp2(x - ax - bx, z + az - bz) > LINE.radius || hyp2(x + ax - bx, z - az - bz) > LINE.radius || hyp2(x + ax + bx, z - az + bz) > LINE.radius || hyp2(x - ax + bx, z + az + bz) > LINE.radius) return true;
+    for (const p of pieces) {
+      const dx = p.x - x;
+      const dz = p.z - z;
+      const far = hyp2(dx, dz);
+      if (far < SURELY_NEAR_M) return true;
+      if (far > STACK_REACH_M + hz + PILE_APART_M) continue;
+      const along = Math.abs(dx * cosOf[k] - dz * sinOf[k]) / far;
+      const across = Math.abs(dx * sinOf[k] + dz * cosOf[k]) / far;
+      const edge = Math.min(along > 1e-12 ? hx / along : Infinity, across > 1e-12 ? hz / across : Infinity);
+      if (far - edge - hz < PILE_APART_M) return true;
+    }
+    return false;
+  };
+  for (let k = 0; k < PILE_TURNS; k++) {
+    if (surelyNear(asked.at[0], asked.at[1], k)) continue;
+    if (fits(asked.at[0], asked.at[1], stackOutline(asked.at[0], asked.at[1], turned(k)), -1)) return { at: asked.at, yaw: turned(k), pile: fresh, nth: 0, overCap: false };
+  }
+  const steps = stepsOfGrid();
+  const mostFar = LINE.radius - hz;
+  search: for (let s = 2; s < steps.length; s += 2) {
+    const x = asked.at[0] + steps[s] * PILE_GRID_M;
+    const z = asked.at[1] + steps[s + 1] * PILE_GRID_M;
+    // A stack whose middle is this far out has a corner outside the line at every turn.
+    if (hyp2(x, z) > mostFar) continue;
+    for (const p of pieces) if (hyp2(p.x - x, p.z - z) < SURELY_NEAR_M) continue search;
+    for (let k = 0; k < PILE_TURNS; k++) {
+      if (surelyNear(x, z, k)) continue;
+      if (fits(x, z, stackOutline(x, z, turned(k)), -1)) return { at: [x, z], yaw: turned(k), pile: fresh, nth: 0, overCap: false };
+    }
+  }
+  // 4. The last resort: the lowest pile, over the cap.
+  const lowest = [...piles.entries()].sort((a, b) => a[1].length - b[1].length || farOf(a[1]) - farOf(b[1]) || a[0] - b[0])[0];
+  if (!lowest) {
+    // No pile and no place free in the whole ring: the heap's place as it was found before, as a pile of its own.
+    const place = freePotPlace(things, t, n);
+    return { at: place.at, yaw: place.yaw, pile: fresh, nth: 0, overCap: true };
+  }
+  const [id, pile] = lowest;
+  const last = lastOf(pile);
+  const place = drawOn(id, pile) ?? { at: [last.x, last.z] as Flat, yaw: last.yaw };
+  return { ...place, pile: id, nth: nthOn(pile), overCap: true };
+};
+
 /** One piece of money becomes the pot's and goes to its place in the middle. */
 export const toPot = (things: ThingsSlice, t: Thing, tick: number, clock: ClockNumbers, delayTicks = 0, by?: MoveBy) => {
   const n = potOf(things).length;
-  const place = freePotPlace(things, t, n);
+  const place = potPilePlace(things, t, n);
   t.data.spot = "pot";
   t.data.pile = -1;
   t.owner = null;
+  t.data.heap = place.pile;
+  t.data.heapN = place.nth;
+  if (place.overCap) things.made["pot.overcap"] = (things.made["pot.overcap"] ?? 0) + 1;
   startPath(t, place.at, qLying(place.yaw), tick, clock, { slideOnly: true, delayTicks, ...(by ? { by } : {}) });
 };
 
@@ -288,6 +571,9 @@ export const potTo = (things: ThingsSlice, seat: SeatName, stacks: number, tick:
     if (worth > left) continue;
     t.data.spot = "pile";
     t.owner = seat;
+    // It is no pile's of the pot any more.
+    delete t.data.heap;
+    delete t.data.heapN;
     if (t.kind === "roll") {
       const spot = moneySpots(seat).roll;
       const have = moneyOf(things, seat).filter((x) => x.kind === "roll" && x !== t).length;

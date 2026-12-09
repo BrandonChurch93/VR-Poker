@@ -22,13 +22,26 @@
  * So the n-th place is free only REST_CLEAR_M or more from the two cards too, as a place gone on to already
  * was. Row 1 is restated with it: each piece goes to the first place of the heap, from its own on, that is
  * that clear of the two cards and that no piece before it took. The last two rows are new and fail before.
+ *
+ * THE POT AS LOOSE PILES (a trial; the lead's B4795 (2), Dec 9, 2026; the mail of 1:56 AM that day names each
+ * change here with its old and new number). A stack sent to the pot is laid on a pile or opens one (money.ts,
+ * potPilePlace), so three things said here of the heap's places are said of the piles instead:
+ *  (A) Row 1. Before: 15 of 15 pieces within 1e-9 m of a heap place (11 their own, 4 a later one). With the
+ *      piles: the first only (0.00 mm); the other 14 lie 15.42 to 147.53 mm from it, 12 on pile 0 and 3 on
+ *      pile 1. Now: the first at potPlace(n); each other carries a pile's mark and opened a pile or has 0.8 of
+ *      its outline on the stack laid before it in that pile; no pile over the cap; each 3 mm from the two cards.
+ *  (B) The last four rows, "was sent to a place of the heap". Before: 15 of 15. With the piles: the first only.
+ *      Now: each carries a pile's mark. The rows' own bar, 3 mm from the player's stack, is as it was.
+ *  (C) The last four rows, "no two sent to one place" (over 0.1 mm between two places). Before: the least
+ *      3.556 mm. With the piles: 0.066 mm, two stacks of ONE pile drawn in beside his stack. Now: no two stacks
+ *      of different piles nearer than 1 mm by outline, and none of the fifteen in one another at rest.
  */
 import { describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type Thing, type World } from "../src/core/world";
 import type { SeatName } from "../src/game/events";
-import { REST_CLEAR_M, SEAT_NAMES, footprintOf, freePotPlace, gapBetween, groundAt, halfOf, isPastTheLine, potOf, potPlace, pushToPot, qLying, stacksWorth, system, takeWhereItLies } from "../src/scenes/table";
+import { POT_PILE_CAP, REST_CLEAR_M, SEAT_NAMES, footprintOf, freePotPlace, gapBetween, groundAt, halfOf, isPastTheLine, kindOf, potOf, potPlace, pushToPot, qLying, stacksWorth, system, takeWhereItLies } from "../src/scenes/table";
 
 const clock = clockNumbers();
 const MEN = (SEAT_NAMES as readonly SeatName[]).filter((s) => s !== "You");
@@ -71,27 +84,72 @@ const fromTheCards = (things: World["things"], t: Thing, place: { at: readonly [
   const outline = footprintOf({ ...t, p: [place.at[0], t.p[1], place.at[1]], q: qLying(place.yaw) });
   return Math.min(...lowCards(things).map((card) => gapBetween(outline, footprintOf(card))));
 };
+type Pt = readonly [number, number];
+const STACK_TALL = kindOf("stack").size[1];
+const STACK_AREA = kindOf("stack").size[0] * kindOf("stack").size[2];
+/** How much of two convex outlines lies in both, m2 (the first cut by each edge of the second). */
+const shared = (a: readonly Pt[], b: readonly Pt[]): number => {
+  let out: Pt[] = a.slice();
+  const way = Math.sign((b[1]![0] - b[0]![0]) * (b[2]![1] - b[1]![1]) - (b[1]![1] - b[0]![1]) * (b[2]![0] - b[1]![0])) || 1;
+  for (let i = 0; i < b.length && out.length; i++) {
+    const e0 = b[i]!, e1 = b[(i + 1) % b.length]!;
+    const side = (p: Pt) => way * ((e1[0] - e0[0]) * (p[1] - e0[1]) - (e1[1] - e0[1]) * (p[0] - e0[0]));
+    const next: Pt[] = [];
+    for (let j = 0; j < out.length; j++) {
+      const p = out[j]!, q = out[(j + 1) % out.length]!;
+      const sp = side(p), sq = side(q);
+      if (sp >= 0) next.push(p);
+      if (sp >= 0 !== sq >= 0) next.push([p[0] + ((q[0] - p[0]) * sp) / (sp - sq), p[1] + ((q[1] - p[1]) * sp) / (sp - sq)]);
+    }
+    out = next;
+  }
+  let sum = 0;
+  for (let i = 0; i < out.length; i++) sum += out[i]![0] * out[(i + 1) % out.length]![1] - out[(i + 1) % out.length]![0] * out[i]![1];
+  return out.length < 3 ? 0 : Math.abs(sum) / 2;
+};
+/** The pot as loose piles, of pieces at rest: stacks of different piles 1 mm apart by outline, and none in another. */
+const readPiles = (sent: readonly Thing[]): { apart: number; inOneAnother: number } => {
+  let apart = Infinity;
+  let inOneAnother = 0;
+  const outlines = sent.map((t) => footprintOf(t));
+  sent.forEach((a, i) =>
+    sent.slice(i + 1).forEach((b, j) => {
+      if (a.data.heap !== b.data.heap) apart = Math.min(apart, gapBetween(outlines[i]!, outlines[i + 1 + j]!));
+      if (Math.abs(a.p[1] - b.p[1]) < STACK_TALL - 1e-6 && shared(outlines[i]!, outlines[i + 1 + j]!) > 1e-8) inOneAnother++;
+    }),
+  );
+  return { apart, inOneAnother };
+};
 
 describe("the heap's places are free of what lies in the player's ring (the lead's B1829, 1)", () => {
-  it("with nothing of the player's in the ring each piece goes to potPlace(n), or from there on to the first place clear of the two low cards that no piece before it took", () => {
+  it("with nothing of the player's in the ring the first piece goes to potPlace(n), and each piece after it is laid on a pile by 0.8 of its outline or opens one, no pile over the cap", () => {
     const n = setUp(7);
     n.step(5);
     const n0 = potOf(n.things).length;
+    expect(fromTheCards(n.things, n.things.list.find((t) => t.kind === "stack")!, potPlace(n0)), "the heap's own place is clear of the two cards (else this row reads another place)").toBeGreaterThanOrEqual(REST_CLEAR_M);
     const { sent, to } = push(n);
     expect(sent.length).toBe(15);
-    // The places in the heap's own order, read here without the table's call.
-    let next = n0;
-    let own = 0;
-    to.forEach((at, k) => {
-      let at0 = Math.max(next, n0 + k);
-      while (fromTheCards(n.things, sent[k]!, potPlace(at0)) < REST_CLEAR_M) at0++;
-      next = at0 + 1;
-      if (at0 === n0 + k) own++;
-      const place = potPlace(at0).at;
-      expect(Math.hypot(at[0] - place[0], at[1] - place[1]), `piece ${k} (${sent[k]!.id}) from potPlace(${at0})`).toBeLessThan(1e-9);
+    const first = potPlace(n0).at;
+    expect(Math.hypot(to[0]![0] - first[0], to[0]![1] - first[1]), `piece 0 (${sent[0]!.id}) from potPlace(${n0})`).toBeLessThan(1e-9);
+    const piles = new Map<number, number>();
+    let opened = 0;
+    sent.forEach((t, k) => {
+      expect(Number.isInteger(t.data.heap), `piece ${k} (${t.id}) carries a pile's mark`).toBe(true);
+      piles.set(Number(t.data.heap), (piles.get(Number(t.data.heap)) ?? 0) + 1);
+      if (t.data.heapN === 0) {
+        opened++;
+        return;
+      }
+      const before = sent.find((o) => o.data.heap === t.data.heap && o.data.heapN === Number(t.data.heapN) - 1);
+      expect(before, `piece ${k} (${t.id}): the stack laid before it in its pile`).toBeDefined();
+      expect(shared(footprintOf(t), footprintOf(before!)) / STACK_AREA, `piece ${k} (${t.id}) on ${before!.id}, the share of its outline`).toBeGreaterThanOrEqual(0.8 - 1e-9);
     });
-    console.log(`[potfree] 15 pieces from the heap's place ${n0} on: ${own} went to their own place potPlace(n), ${15 - own} to a later one`);
-    expect(own, "pieces that went to their own place").toBeGreaterThan(0);
+    const { apart, inOneAnother } = readPiles(sent);
+    console.log(`[potfree] 15 pieces from the heap's place ${n0} on: the first at its own place potPlace(n); ${opened} opened a pile, ${15 - opened} were laid on one; the piles' stacks ${[...piles.values()].join(" and ")}; stacks of different piles ${mm(apart)} mm apart at the least; in one another ${inOneAnother}`);
+    expect(Math.max(...piles.values()), "the most stacks in one pile").toBeLessThanOrEqual(POT_PILE_CAP);
+    expect(apart, "stacks of different piles, the least gap by outline, metres").toBeGreaterThanOrEqual(0.001 - 1e-9);
+    expect(inOneAnother, "pairs of the fifteen in one another at rest").toBe(0);
+    for (const t of sent) expect(fromTheCards(n.things, t, { at: [t.p[0], t.p[2]], yaw: Number(t.data.toYaw) }), `${t.id} from the two cards, metres`).toBeGreaterThanOrEqual(REST_CLEAR_M - 1e-9);
   });
 
   it("no piece is sent to a place where it would lie nearer than 3 mm to the ranking card or the house card: the heap's first 60 places asked for a stack", () => {
@@ -178,11 +236,12 @@ describe("the heap's places are free of what lies in the player's ring (the lead
       const said = sent.map((t, k) => `${t.id} ${mm(gaps[k]!)}`).join(", ");
       console.log(`[potfree] ${taken ? "taken where it lies" : "his own"}: his ${his.id} at (${mm(his.p[0])}, ${mm(his.p[2])}) mm; each piece's outline from his, mm: ${said}`);
       expect(Math.min(...gaps), `the least gap from a piece's outline to his stack's, metres (${said})`).toBeGreaterThanOrEqual(REST_CLEAR_M - 1e-9);
-      // each piece was sent to a place of the heap, and no two to one place
-      const places = Array.from({ length: 140 }, (_, i) => potPlace(i).at);
-      to.forEach((at, k) => {
-        expect(places.some((p) => Math.hypot(p[0] - at[0], p[1] - at[1]) < 1e-9), `${sent[k]!.id} was sent to a place of the heap`).toBe(true);
-        to.slice(k + 1).forEach((other, j) => expect(Math.hypot(other[0] - at[0], other[1] - at[1]), `${sent[k]!.id} and ${sent[k + 1 + j]!.id} sent to one place`).toBeGreaterThan(1e-4));
-      });
+      // each piece is a pile's (B), stacks of different piles lie 1 mm apart and none of the fifteen is in another (C)
+      expect(to.length).toBe(15);
+      for (const t of sent) expect(Number.isInteger(t.data.heap), `${t.id} carries a pile's mark`).toBe(true);
+      const { apart, inOneAnother } = readPiles(sent);
+      console.log(`[potfree] ${taken ? "taken where it lies" : "his own"}: stacks of different piles ${mm(apart)} mm apart at the least; in one another ${inOneAnother}`);
+      expect(apart, "stacks of different piles, the least gap by outline, metres").toBeGreaterThanOrEqual(0.001 - 1e-9);
+      expect(inOneAnother, "pairs of the fifteen in one another at rest").toBe(0);
     });
 });

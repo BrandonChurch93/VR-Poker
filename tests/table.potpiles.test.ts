@@ -71,6 +71,14 @@ interface Read {
   farthest: number;
   farthestAt: string;
   highest: number;
+  /** Stacks laid over the cap, the last resort (money.ts, things.made["pot.overcap"]). */
+  overCap: number;
+  /** Piles at once, the most (stacks with one mark, data.heap). */
+  mostPiles: number;
+  /** Stacks in the highest pile, the most. */
+  mostInPile: number;
+  /** Ticks on which a stack of the pot on its way was in a stack of the pot at rest (not a row: a count). */
+  throughTicks: number;
 }
 const reads = new Map<number, Read>();
 /** One played night, read once for all its rows. */
@@ -78,7 +86,7 @@ const readOf = (seed: number): Read => {
   const had = reads.get(seed);
   if (had) return had;
   const n = startNight({ preset: "night.first", seed, autoplay: true });
-  const r: Read = { ticks: 0, layings: 0, mostStacks: 0, mostPairs: 0, mostPairsAt: 0, under: 0, leastHeld: 1, leastHeldAt: "", farthest: 0, farthestAt: "", highest: 0 };
+  const r: Read = { ticks: 0, layings: 0, mostStacks: 0, mostPairs: 0, mostPairsAt: 0, under: 0, leastHeld: 1, leastHeldAt: "", farthest: 0, farthestAt: "", highest: 0, overCap: 0, mostPiles: 0, mostInPile: 0, throughTicks: 0 };
   let pots = 0;
   let was = new Map<string, string>();
   const underSeen = new Set<string>();
@@ -87,8 +95,10 @@ const readOf = (seed: number): Read => {
     r.ticks++;
     for (const e of n.engine.world.game.happenings) if (e.kind === "pot_pushed") pots++;
     const lying: Thing[] = [];
+    const going: Thing[] = [];
     const now = new Map<string, string>();
     for (const t of n.engine.world.things.list as Thing[]) {
+      if (t && t.kind === "stack" && t.data.spot === "pot" && t.data.path === true && t.heldBy === null) going.push(t);
       if (!t || t.kind !== "stack" || t.data.spot !== "pot" || t.data.path === true || t.where !== "table" || t.heldBy !== null) continue;
       lying.push(t);
       now.set(t.id, `${t.p[0]},${t.p[1]},${t.p[2]},${t.q[1]},${t.q[3]}`);
@@ -100,7 +110,16 @@ const readOf = (seed: number): Read => {
       if (!was.has(id)) r.layings++;
     }
     was = now;
+    r.overCap = Math.max(r.overCap, Number(n.engine.world.things.made["pot.overcap"] ?? 0));
+    if (going.length) {
+      const rest = lying.map((t) => ({ t, o: (footprintOf(t) as Flat[]).map((c) => [c[0], c[1]] as Flat) }));
+      if (going.some((g) => { const o = (footprintOf(g) as Flat[]).map((c) => [c[0], c[1]] as Flat); return rest.some((b) => Math.abs(g.p[1] - b.t.p[1]) < TALL - 1e-6 && shared(o, b.o) > CROSS_M2); })) r.throughTicks++;
+    }
     if (!changed) continue;
+    const marks = new Map<number, number>();
+    for (const t of lying) if (Number.isInteger(t.data.heap)) marks.set(Number(t.data.heap), (marks.get(Number(t.data.heap)) ?? 0) + 1);
+    r.mostPiles = Math.max(r.mostPiles, marks.size);
+    r.mostInPile = Math.max(r.mostInPile, ...marks.values(), 0);
     r.mostStacks = Math.max(r.mostStacks, lying.length);
     const outlines = lying.map((t) => (footprintOf(t) as Flat[]).map((c) => [c[0], c[1]] as Flat));
     let pairs = 0;
@@ -139,7 +158,7 @@ const readOf = (seed: number): Read => {
   }
   expect(pots, `seed ${seed}: pots pushed in ${r.ticks} ticks`).toBe(POTS);
   console.log(
-    `MEASURED night.first, seed ${seed}, autoplay, ${r.ticks} ticks to the third pot pushed: ${r.layings} stacks came to rest in the pot, the most at once ${r.mostStacks}; pairs in one another, the most at once ${r.mostPairs}${r.mostPairs ? ` (tick ${r.mostPairsAt})` : ""}; stacks that came to rest held under ${HELD_LEAST}: ${r.under} (the least held ${r.leastHeld.toFixed(3)}${r.leastHeldAt ? `, ${r.leastHeldAt}` : ""}); the highest stack's top ${(r.highest * TALL * 1000).toFixed(0)} mm (${r.highest} levels); the farthest corner from the middle ${(r.farthest * 1000).toFixed(1)} mm (${r.farthestAt}; the line ${LINE.radius * 1000} mm)`,
+    `MEASURED night.first, seed ${seed}, autoplay, ${r.ticks} ticks to the third pot pushed: ${r.layings} stacks came to rest in the pot, the most at once ${r.mostStacks}; pairs in one another, the most at once ${r.mostPairs}${r.mostPairs ? ` (tick ${r.mostPairsAt})` : ""}; stacks that came to rest held under ${HELD_LEAST}: ${r.under} (the least held ${r.leastHeld.toFixed(3)}${r.leastHeldAt ? `, ${r.leastHeldAt}` : ""}); the highest stack's top ${(r.highest * TALL * 1000).toFixed(0)} mm (${r.highest} levels); the farthest corner from the middle ${(r.farthest * 1000).toFixed(1)} mm (${r.farthestAt}; the line ${LINE.radius * 1000} mm); piles at once, the most ${r.mostPiles}, the most stacks in one ${r.mostInPile}; laid over the cap (the last resort) ${r.overCap}; ticks with a stack on its way in a stack at rest ${r.throughTicks} (a count, no row)`,
   );
   reads.set(seed, r);
   return r;
