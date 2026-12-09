@@ -97,6 +97,9 @@ s("money.jacket","cards",3,"perf",5,1,2,"the man's jacket","a man pulls more cas
 s("table.knock","cards",2,"perf",5,1,4,"the player's or a man's knuckles","a check: two knuckles on the table",
   "two knuckles rapping twice on a felt-covered wooden table: low and woody","a door knock, hollow box",
   "Two knuckles rapping twice on a thick felt-covered wooden card table, low woody knocks, several separate double knocks.")
+s("table.fingertap","cards",3,"one",0.5,1,1,"Donnie's two fingers on the rail","each knock of Donnie's drumming (the script's row F1.44, \"drumming on the table with two fingers\"; his business `drum the rail`): one tap on the rail at each of its six knock marks",
+  "one fingertip tapped once on the padded leather rail of a card table: one light, dull tap","a knuckle knock, a drum, bare wood, a fingernail click, more than one tap",
+  "One fingertip tapping once on the padded leather rail of a card table, a single light, dull tap.")
 s("keys.drop","cards",2,"perf",4,1,2,"the car keys","the car keys dropped on the pile for a last hand",
   "a small ring of 1980s metal car keys landing on paper money on felt: a short jingle and stop","a big janitor ring, a modern key fob beep",
   "A small ring of metal car keys dropped onto a pile of paper money on a felt table, short jingle, twice with a pause.")
