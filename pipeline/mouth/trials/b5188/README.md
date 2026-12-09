@@ -76,3 +76,28 @@ tool and each lay's mail says the free MB before and after.
 
 `vt90Rfit.sh`, `vt90Rcfit.sh` (the two fits), `vt90Rgate.sh`, `vt90Rgate2.sh` (line 1018), `refitrows.py`, `refitmoves.py`, `diffby.py` (reads),
 `vt90Rdraw.sh`, `vt90Lcontrol.sh` (draws), `layback.py` (the lay tool).
+
+## B5188 (6): the ONE print by part masks, no build (added 11:21 AM MT)
+
+Read on stills already on disk: VT90L over pair n, widest speech (viseme_aa 1, jawOpen 0.749), 13.3 degrees, the lit still and its parts still (the head
+file's meshes drawn again unlit, one flat paint a part; all else drawn lit as in the still). `printmarks.py` -> `printmarks.vt90Lw.seat6.json` / `.txt`;
+letter maps by `partsmap.py`; `partsaway.py` -> `partsaway.vt90L.txt`. Picture: stills/mouth1/b5188_print_parts_vt90Lw.png on branch stills/mouth1.
+Cell = the sheet's close speech cell; still px = cell px + (265, 558). All MEASURED; a part's paint says which mesh and part the px shows, not why it looks so.
+
+| mark | px by the rule | by the parts still's paint | whose |
+|---|---|---|---|
+| 1 dark T mark at the cell's left edge (cell 3..9, 244..263) | 50 (luminance under 60) | 48 the lit still's own colour, 2 edge blend; 0 of any paint of the head file | no mesh of the head file: the letter T of the row "S M T" on the wall calendar behind his cheek (seen in the wider still). Neither the piece's nor the head's; the room's |
+| 2 left corner's bright red streaks (cell 133..167, 70..202) | 176 (R over 110, G under 60) | 167 skin, 9 edge blend, 0 hollow | the head's skin (part 0): the inner side of the lip beside the opening. The hollow starts 3 to 12 px inside them |
+| 4 right corner's bright rim (cell 435..475, 132..212) | 992 (luminance 100 or over) | 987 skin, 5 edge blend | the head's skin |
+| 3 pale triangle (cell 419..437, 84..118) | 324 (luminance 17 to 32) | 322 hollow, 1 skin, 1 edge blend | the piece's hollow: a patch of it drawn at luminance 25 where the hollow around it is 11 to 14 |
+| 3 light dot beside it (cell 439..451, 92..110) | 19 (luminance 60 or over; greatest 79) | 19 skin | the head's skin, 1 to 7 px outside the hollow's border (the lip's edge) |
+| 5 pale seam line on the cheek (cell 507..515, 42..142) | 909 (the whole strip) | 909 skin | the head's skin on both sides of the line: a step in luminance (over 96 left of it, under 80 right of it) |
+| 6 grey speck at left (cell 186..193, 280..285) | 27 (luminance 80 or over) | 4 lower row, 14 edge blend, 9 skin | the piece's lower row: 4 px of its paint between gums and lip |
+| 7 nick in the tongue's upper edge (cell 288..293, 194..205) | 17 (luminance under 32) | 11 hollow, 6 edge blend | the piece's: the hollow seen through a slit 1 to 2 px wide in the tongue's upper edge |
+
+A FIND of the print, not named by a reader (`partsaway.vt90L.txt`): **8**, on the cheek at the upper end of the line of 5 (still 775..781, 583..588; cell 510..516,
+25..30): 16 px whose parts paint lies on the straight line from the skin's paint to the hollow's, up to 0.85 of the way, 0 levels off that line, with only skin's
+paint within 3 px. At 26.3 degrees: 5 px (still 658..659, 562..564), up to 0.53. In the laugh's two parts stills: 0 such px. In the lit still the px there are darker
+(69, 25, 16) than both neighbours. So at the widest speech the hollow's paint shows on the cheek at 16 / 5 px, blended. UNKNOWN: whether the hollow stands through
+the skin there or is seen past the skin's fold; a print cannot tell. Bar 4 (nothing of the piece through lips, cheeks or chin): NOT MET at the widest speech by these
+16 and 5 px, by name, on VT90L. UNKNOWN for the refit and for the sets before VT90L (no speech stills of theirs on disk).

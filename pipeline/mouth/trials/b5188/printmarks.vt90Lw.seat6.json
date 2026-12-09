@@ -1,0 +1,183 @@
+{
+ "1 T mark at the left edge": {
+  "boxInTheStill": [
+   266,
+   800,
+   274,
+   823
+  ],
+  "boxInTheCell": [
+   1,
+   242,
+   9,
+   265
+  ],
+  "rule": "luminance under 60",
+  "px": 50,
+  "byPartsPaint": {
+   "as the lit still (no mesh of the head file)": 48,
+   "edge blend": 2
+  }
+ },
+ "2 left corner, bright red streaks": {
+  "boxInTheStill": [
+   398,
+   628,
+   432,
+   760
+  ],
+  "boxInTheCell": [
+   133,
+   70,
+   167,
+   202
+  ],
+  "rule": "R over 110 and G under 60",
+  "px": 176,
+  "byPartsPaint": {
+   "skin (the head file, part 0)": 167,
+   "edge blend": 9
+  }
+ },
+ "2 left corner, the whole box": {
+  "boxInTheStill": [
+   398,
+   628,
+   432,
+   760
+  ],
+  "boxInTheCell": [
+   133,
+   70,
+   167,
+   202
+  ],
+  "rule": "every px",
+  "px": 4655,
+  "byPartsPaint": {
+   "skin (the head file, part 0)": 2237,
+   "hollow": 2252,
+   "edge blend": 166
+  }
+ },
+ "3 pale triangle": {
+  "boxInTheStill": [
+   684,
+   642,
+   702,
+   676
+  ],
+  "boxInTheCell": [
+   419,
+   84,
+   437,
+   118
+  ],
+  "rule": "luminance 17 to 32, R under 70",
+  "px": 324,
+  "byPartsPaint": {
+   "skin (the head file, part 0)": 1,
+   "hollow": 322,
+   "edge blend": 1
+  }
+ },
+ "3 light dot beside it": {
+  "boxInTheStill": [
+   704,
+   650,
+   716,
+   668
+  ],
+  "boxInTheCell": [
+   439,
+   92,
+   451,
+   110
+  ],
+  "rule": "luminance 60 or over",
+  "px": 19,
+  "byPartsPaint": {
+   "skin (the head file, part 0)": 19
+  }
+ },
+ "4 right corner, bright rim": {
+  "boxInTheStill": [
+   700,
+   690,
+   740,
+   770
+  ],
+  "boxInTheCell": [
+   435,
+   132,
+   475,
+   212
+  ],
+  "rule": "luminance 100 or over",
+  "px": 992,
+  "byPartsPaint": {
+   "skin (the head file, part 0)": 987,
+   "edge blend": 5
+  }
+ },
+ "5 cheek line": {
+  "boxInTheStill": [
+   772,
+   600,
+   780,
+   700
+  ],
+  "boxInTheCell": [
+   507,
+   42,
+   515,
+   142
+  ],
+  "rule": "every px (a step in luminance, left of it over 96, right of it under 80)",
+  "px": 909,
+  "byPartsPaint": {
+   "skin (the head file, part 0)": 909
+  }
+ },
+ "6 pale speck at the left end of the lower gums": {
+  "boxInTheStill": [
+   451,
+   838,
+   458,
+   843
+  ],
+  "boxInTheCell": [
+   186,
+   280,
+   193,
+   285
+  ],
+  "rule": "luminance 80 or over",
+  "px": 27,
+  "byPartsPaint": {
+   "skin (the head file, part 0)": 9,
+   "lower row": 4,
+   "edge blend": 14
+  }
+ },
+ "7 nick in the tongue's upper edge": {
+  "boxInTheStill": [
+   553,
+   752,
+   558,
+   763
+  ],
+  "boxInTheCell": [
+   288,
+   194,
+   293,
+   205
+  ],
+  "rule": "luminance under 32",
+  "px": 17,
+  "byPartsPaint": {
+   "hollow": 11,
+   "edge blend": 6
+  }
+ }
+}

@@ -1,0 +1,10 @@
+1 T mark at the left edge | luminance under 60 | 50 px | {'as the lit still (no mesh of the head file)': 48, 'edge blend': 2}
+2 left corner, bright red streaks | R over 110 and G under 60 | 176 px | {'skin (the head file, part 0)': 167, 'edge blend': 9}
+2 left corner, the whole box | every px | 4655 px | {'skin (the head file, part 0)': 2237, 'hollow': 2252, 'edge blend': 166}
+3 pale triangle | luminance 17 to 32, R under 70 | 324 px | {'skin (the head file, part 0)': 1, 'hollow': 322, 'edge blend': 1}
+3 light dot beside it | luminance 60 or over | 19 px | {'skin (the head file, part 0)': 19}
+4 right corner, bright rim | luminance 100 or over | 992 px | {'skin (the head file, part 0)': 987, 'edge blend': 5}
+5 cheek line | every px (a step in luminance, left of it over 96, right of it under 80) | 909 px | {'skin (the head file, part 0)': 909}
+6 pale speck at the left end of the lower gums | luminance 80 or over | 27 px | {'skin (the head file, part 0)': 9, 'lower row': 4, 'edge blend': 14}
+7 nick in the tongue's upper edge | luminance under 32 | 17 px | {'hollow': 11, 'edge blend': 6}
+(2430, 1190) 2398
