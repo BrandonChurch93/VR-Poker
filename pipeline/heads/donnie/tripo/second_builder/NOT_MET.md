@@ -797,6 +797,27 @@ alone, not placed, named to no one.
   copy (tallest column 13 against 19 and 18; ball px 184
   against rough's 214 at 26.3 gl). No next form is built
   before its bars are written as words (B5306 (4)).
+- A NEXT FORM FOR THE EYES, held as a PRINT first (1:44 PM MT,
+  Dec 9), no bar yet and no build. BY MY SUM on numbers that
+  are MEASURED above and in eye_opening_from_the_seat_by_shape_
+  standing_pair_laugh_26_3.json:
+  - on the files, seen flat from the seat, the far eye's
+    tallest column at the laugh is 8.4 mm on film and 8.6 mm
+    on rough (area 144.6 and 159.6 mm2); on the stills the
+    reader counts 13 px on film and 19 on rough (the copy 18).
+  - px of the opening over mm2 of the seen ball: film 397 /
+    144.6 = 2.75; e1 at k 0.8 2.71, k 0.5 2.74, k 0.3 2.73,
+    k 0.0 2.68; rough 548 / 159.6 = 3.43. At film's rate
+    rough's 159.6 mm2 would read about 438 px: the reader
+    counts about 110 px more on rough than its seen ball gives.
+  So the gap of 6 px between the tiers is not the lids' place
+  alone (0.2 mm): the reader (dark, or r less b under 60,
+  thinned, joined to the dark) takes px on rough that are not
+  the ball between the lids. WHICH px, drawn by which part,
+  is UNKNOWN: the print is a trace of the far eye's box on the
+  two standing stills (the reader's opening px by the part
+  that draws each). That is why 18 was reached at no k. A
+  form and its bars are written after that print, not before.
 
 ## Rows that stay red by name
 
