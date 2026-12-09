@@ -1,0 +1,47 @@
+rows marked: pair n 130 trial 141
+pair n Counter({'✓': 117, '×': 13}) trial Counter({'✓': 127, '×': 14})
+FAIL lines: pair n 13 trial 14
+red on the trial and not on pair n:
+   |unit| tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Vince: lips.measured.json is what is read from his head and body files now
+red on pair n and not on the trial:
+rows whose mark differs:
+   ✓ -> None |unit| tests/faces.adjacent-closure-lips-gap.test.ts > A6.07 (Vince, 'Nothing from me.'): 'from me' is taken as one closure (not 2 / 13 shut frames) and raises spoken/whole correlation #0
+   None -> ✓ |unit| tests/faces.laugh-shapes.test.ts > Sal: the opening's shape (greatest visible-ball height <= 1.15x pupil column in laugh and smile, both eyes, both tiers) #0
+   None -> ✓ |unit| tests/faces.laugh-shapes.test.ts > Vince laugh peak chin drop and teeth rows gap stand inside their bands on both tiers (B1493 (4), B1550 (3)) #0
+   ✓ -> None |unit| tests/faces.live.test.ts > breathes at faces.live.breathsPerMinute, each man on his own beat #0
+   None -> ✓ |unit| tests/scene.men.holds.test.ts > Donnie: 0 on the tick an action of the game lays his fan down, one more each tick, 16 at the most; and the same over a start that takes it up again #0
+   None -> ✓ |unit| tests/scene.men.holds.test.ts > Donnie: every row of his glass.json #0
+   None -> ✓ |unit| tests/scene.men.holds.test.ts > Donnie: glass.json is what his two body files give (rows, hand, sha256) #0
+   None -> ✓ |unit| tests/scene.men.holds.test.ts > Vince: 0 on the tick an action of the game lays his fan down, one more each tick, 16 at the most; and the same over a start that takes it up again #0
+   None -> ✓ |unit| tests/scene.men.holds.test.ts > Vince: every row of his glass.json #0
+   None -> ✓ |unit| tests/scene.men.holds.test.ts > Vince: glass.json is what his two body files give (rows, hand, sha256) #0
+   ✓ -> × |unit| tests/scene.men.holds.test.ts > Vince: lips.measured.json is what is read from his head and body files now #0
+   None -> ✓ |unit| tests/scene.men.holds.test.ts > a triangle whose three corners are outside and whose face crosses the glass reads inside by its deepest point #0
+   None -> ✓ |unit| tests/scene.men.holds.test.ts > he is asked through his sip, and for the way home after the start that followed it, whatever has started since #0
+   None -> ✓ |unit| tests/scene.men.holds.test.ts > he is asked while the puppet says he homes out of a sip, though the sip has left the starts before him #0
+   None -> ✓ |unit| tests/scene.men.holds.test.ts > on 400 triangles about the glass it is never above the least of 1,326 points across each, and under it by less than 0.6 mm (what the points' spacing leaves) #0
+   None -> ✓ |unit| tests/scene.men.holds.test.ts > the way home is one drawn step for each step between grab and back of his longest row, and one more #0
+printed lines that differ (pair n / trial):
+ROW tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > at rest none of the mouth's light parts shows between the lips: 0 cells of a tooth, the gums or
+   n: faces: Vince's film head, his resting face, from the front, 2009 by 275 cells of 0.05 mm round the lips' rim: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0 cells; not asked: the lining 0, the skin behind the lips 38831, nothing 0
+   t: faces: Vince's film head, his resting face, from the front, 2009 by 275 cells of 0.05 mm round the lips' rim: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0 cells; not asked: the lining 0, the skin behind the lips 38752, nothing 0
+   n: faces: Vince's film head, his resting face, from the proofs' eye, 1902 by 268 cells of 0.05 mm round the lips' rim: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0 cells; not asked: the lining 0, the skin behind the lips 37304, nothing 0
+   t: faces: Vince's film head, his resting face, from the proofs' eye, 1902 by 268 cells of 0.05 mm round the lips' rim: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0 cells; not asked: the lining 0, the skin behind the lips 37225, nothing 0
+   n: faces: Vince's film head, no weight at all, from the front, 1964 by 294 cells of 0.05 mm round the lips' rim: the upper teeth 154, the lower teeth 0, the gums 0, the tongue 0 cells in 60 columns from -8.02 to -5.02 mm across, the tallest 0.20 mm; not asked: the lining 0, the skin behind the lips 103914, nothing 0
+   t: faces: Vince's film head, no weight at all, from the front, 1964 by 294 cells of 0.05 mm round the lips' rim: the upper teeth 0, the lower teeth 0, the gums 0, the tongue 0 cells; not asked: the lining 0, the skin behind the lips 103990, nothing 0
+   n: faces: Vince's film head, no weight at all, from the proofs' eye, 1873 by 296 cells of 0.05 mm round the lips' rim: the upper teeth 624, the lower teeth 0, the gums 0, the tongue 0 cells in 80 columns from 10.86 to 14.86 mm across, the tallest 0.55 mm; not asked: the lining 0, the skin behind the lips 93586, nothing 0
+   t: faces: Vince's film head, no weight at all, from the proofs' eye, 1873 by 296 cells of 0.05 mm round the lips' rim: the upper teeth 38, the lower teeth 0, the gums 0, the tongue 0 cells in 33 columns from 11.46 to 13.31 mm across, the tallest 0.10 mm; not asked: the lining 0, the skin behind the lips 94098, nothing 0
+ROW tests/faces.head.vince.test.ts > Vince's film head, as shipped (public/assets/men/vince-head.film.glb) > every shape but the ones the mend names moves every point, showing and hidden, as the pair befo
+   n: faces: Vince's film head against the pair of 5c7a3ad2: the mend names no shape; shapes that move a point otherwise and are not named: none
+   t: faces: Vince's film head against the pair of 5c7a3ad2: the mend names jawOpen; shapes that move a point otherwise and are not named: none
+ROW tests/faces.head.vince.test.ts > Vince's rough head, as shipped (public/assets/men/vince-head.rough.glb) > every shape but the ones the mend names moves every point, showing and hidden, as the pair be
+   n: faces: Vince's rough head against the pair of 5c7a3ad2: the mend names no shape; shapes that move a point otherwise and are not named: none
+   t: faces: Vince's rough head against the pair of 5c7a3ad2: the mend names jawOpen; shapes that move a point otherwise and are not named: none
+ROW tests/faces.vince-pick-teeth-slit.browser.test.ts > B3962 (2): Vince toothpick C6.21 frame 40 (pose c) — 0 lit stick px on upper teeth and 0 lighter px in inter-tooth slits
+   n: MEASURED B3962(2) film seat (C6.21 f40, headPitch=-0.584 deg): upperToothPx=3054 slitPx=99 litStickOnTeethPx=0 slitLighterPx=0
+   t: MEASURED B3962(2) film seat (C6.21 f40, headPitch=-0.584 deg): upperToothPx=3053 slitPx=99 litStickOnTeethPx=0 slitLighterPx=0
+ROW tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Vince: lips.measured.json is what is read from his head and body files now
+   n: MEASURED Vince film vince.action.sip.1 (head 2eae7bc5e0e8): lips' step 23; the rim's lowest point 0.3 mm from the lips' point, its nearest 0.3 mm; tilt 53.3 degrees; nearest pad 1.3 mm, the hand's deepest 1.3 mm; build frame, m: lips [-0.0126,-0.2113,1.2278], rim's lowest [-0.0129,-0.2113,1.228], move [0.0003,0,-0.0002]
+   t: (none)
+   n: MEASURED Vince film vince.action.sip.2 (head 2eae7bc5e0e8): lips' step 23; the rim's lowest point 0.3 mm from the lips' point, its nearest 0.3 mm; tilt 53.3 degrees; nearest pad 1.3 mm, the hand's deepest 1.3 mm; build frame, m: lips [-0.0126,-0.2113,1.2278], rim's lowest [-0.0129,-0.2113,1.228], move [0.0003,0,-0.0002]
+   t: (none)

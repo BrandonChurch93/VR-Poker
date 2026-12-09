@@ -1,0 +1,64 @@
+
+ RUN  v4.1.12 /tmp/vh/game
+
+stdout | tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Vince: holds.measured.json is what is measured on his files now
+MEASURED Vince rough vince.action.sip.1: grab 12, back 39 of 51; hold to the glass's axis at grab 54.9 mm; pads at grab {"thumb":5.4,"index":10.9,"middle":3,"ring":1.3,"little":14.1}; nearest pad over 26 held steps 1.3 to 1.3 mm, hand's deepest -0.5 mm, in the bar at 26; rim to lips 0.1 mm at step 23, tilt there 53.3 deg, most 53.3; carried from rest at grab 0 mm, at back 0 mm
+MEASURED Vince rough vince.action.sip.2: grab 12, back 39 of 54; hold to the glass's axis at grab 54.9 mm; pads at grab {"thumb":5.4,"index":10.9,"middle":3,"ring":1.3,"little":14.1}; nearest pad over 26 held steps 1.3 to 1.3 mm, hand's deepest -0.5 mm, in the bar at 26; rim to lips 0.1 mm at step 23, tilt there 53.3 deg, most 53.3; carried from rest at grab 0 mm, at back 0 mm
+
+stdout | tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Vince: holds.measured.json is what is measured on his files now
+MEASURED Vince film vince.action.sip.1: grab 12, back 39 of 51; hold to the glass's axis at grab 54.9 mm; pads at grab {"thumb":5.4,"index":10.3,"middle":3,"ring":1.3,"little":14}; nearest pad over 26 held steps 1.3 to 1.3 mm, hand's deepest 1.3 mm, in the bar at 26; rim to lips 0.2 mm at step 23, tilt there 53.3 deg, most 53.3; carried from rest at grab 0 mm, at back 0 mm
+MEASURED Vince film vince.action.sip.2: grab 12, back 39 of 54; hold to the glass's axis at grab 54.9 mm; pads at grab {"thumb":5.4,"index":10.3,"middle":3,"ring":1.3,"little":14}; nearest pad over 26 held steps 1.3 to 1.3 mm, hand's deepest 1.3 mm, in the bar at 26; rim to lips 0.2 mm at step 23, tilt there 53.3 deg, most 53.3; carried from rest at grab 0 mm, at back 0 mm
+
+stdout | tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Vince: lips.measured.json is what is read from his head and body files now
+MEASURED Vince rough vince.action.sip.1 (head cf2fda54cd23): lips' step 23; the rim's lowest point 0.4 mm from the lips' point, its nearest 0.3 mm; tilt 53.3 degrees; nearest pad 1.3 mm, the hand's deepest -0.5 mm; build frame, m: lips [-0.0123,-0.21,1.227], rim's lowest [-0.0119,-0.2101,1.2269], move [-0.0004,0.0001,0.0001]
+MEASURED Vince rough vince.action.sip.2 (head cf2fda54cd23): lips' step 23; the rim's lowest point 0.4 mm from the lips' point, its nearest 0.3 mm; tilt 53.3 degrees; nearest pad 1.3 mm, the hand's deepest -0.5 mm; build frame, m: lips [-0.0123,-0.21,1.227], rim's lowest [-0.0119,-0.2101,1.2269], move [-0.0004,0.0001,0.0001]
+
+stdout | tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Vince: lips.measured.json is what is read from his head and body files now
+MEASURED Vince film vince.action.sip.1 (head e46e8164da9b): lips' step 23; the rim's lowest point 0.3 mm from the lips' point, its nearest 0.3 mm; tilt 53.3 degrees; nearest pad 1.3 mm, the hand's deepest 1.3 mm; build frame, m: lips [-0.0126,-0.2113,1.2278], rim's lowest [-0.0129,-0.2113,1.228], move [0.0003,0,-0.0002]
+MEASURED Vince film vince.action.sip.2 (head e46e8164da9b): lips' step 23; the rim's lowest point 0.3 mm from the lips' point, its nearest 0.3 mm; tilt 53.3 degrees; nearest pad 1.3 mm, the hand's deepest 1.3 mm; build frame, m: lips [-0.0126,-0.2113,1.2278], rim's lowest [-0.0129,-0.2113,1.228], move [0.0003,0,-0.0002]
+
+stdout | tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Donnie: holds.measured.json is what is measured on his files now
+MEASURED Donnie rough donnie.action.sip.1: grab 6, back 29 of 36; hold to the glass's axis at grab 77 mm; pads at grab {"thumb":1.7,"index":4.4,"middle":2.4,"ring":2,"little":5.6}; nearest pad over 22 held steps 1.7 to 1.7 mm, hand's deepest 1.1 mm, in the bar at 22; rim to lips 0.4 mm at step 15, tilt there 53.3 deg, most 53.3; carried from rest at grab 0 mm, at back 0 mm
+MEASURED Donnie rough donnie.action.sip.2: grab 5, back 28 of 34; hold to the glass's axis at grab 77 mm; pads at grab {"thumb":1.7,"index":4.4,"middle":2.4,"ring":2,"little":5.6}; nearest pad over 22 held steps 1.7 to 1.7 mm, hand's deepest 1.1 mm, in the bar at 22; rim to lips 0.4 mm at step 14, tilt there 53.3 deg, most 53.3; carried from rest at grab 0 mm, at back 0 mm
+MEASURED Donnie rough donnie.action.sip.3: grab 6, back 31 of 38; hold to the glass's axis at grab 77 mm; pads at grab {"thumb":1.7,"index":4.4,"middle":2.4,"ring":2,"little":5.6}; nearest pad over 24 held steps 1.7 to 1.7 mm, hand's deepest 1.1 mm, in the bar at 24; rim to lips 0.4 mm at step 15, tilt there 53.3 deg, most 53.3; carried from rest at grab 0 mm, at back 0 mm
+
+stdout | tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Donnie: holds.measured.json is what is measured on his files now
+MEASURED Donnie film donnie.action.sip.1: grab 6, back 29 of 36; hold to the glass's axis at grab 77 mm; pads at grab {"thumb":1.7,"index":2.8,"middle":1.8,"ring":1.7,"little":5.5}; nearest pad over 22 held steps 1.7 to 1.7 mm, hand's deepest 1 mm, in the bar at 22; rim to lips 0.8 mm at step 15, tilt there 53.3 deg, most 53.3; carried from rest at grab 0 mm, at back 0 mm
+MEASURED Donnie film donnie.action.sip.2: grab 5, back 28 of 34; hold to the glass's axis at grab 77 mm; pads at grab {"thumb":1.7,"index":2.8,"middle":1.8,"ring":1.7,"little":5.5}; nearest pad over 22 held steps 1.7 to 1.7 mm, hand's deepest 1 mm, in the bar at 22; rim to lips 0.8 mm at step 14, tilt there 53.3 deg, most 53.3; carried from rest at grab 0 mm, at back 0 mm
+MEASURED Donnie film donnie.action.sip.3: grab 6, back 31 of 38; hold to the glass's axis at grab 77 mm; pads at grab {"thumb":1.7,"index":2.8,"middle":1.8,"ring":1.7,"little":5.5}; nearest pad over 24 held steps 1.7 to 1.7 mm, hand's deepest 1 mm, in the bar at 24; rim to lips 0.8 mm at step 17, tilt there 53.3 deg, most 53.3; carried from rest at grab 0 mm, at back 0 mm
+
+stdout | tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Donnie: lips.measured.json is what is read from his head and body files now
+MEASURED Donnie rough donnie.action.sip.1 (head 6d6ee6fb1cdd): lips' step 15; the rim's lowest point 0.5 mm from the lips' point, its nearest 0.5 mm; tilt 53.3 degrees; nearest pad 1.7 mm, the hand's deepest 1.1 mm; build frame, m: lips [0.0019,-0.1587,1.1936], rim's lowest [0.0016,-0.1587,1.194], move [0.0003,0,-0.0004]
+MEASURED Donnie rough donnie.action.sip.2 (head 6d6ee6fb1cdd): lips' step 14; the rim's lowest point 0.5 mm from the lips' point, its nearest 0.5 mm; tilt 53.3 degrees; nearest pad 1.7 mm, the hand's deepest 1.1 mm; build frame, m: lips [0.0019,-0.1587,1.1936], rim's lowest [0.0016,-0.1587,1.194], move [0.0003,0,-0.0004]
+MEASURED Donnie rough donnie.action.sip.3 (head 6d6ee6fb1cdd): lips' step 15; the rim's lowest point 0.5 mm from the lips' point, its nearest 0.5 mm; tilt 53.3 degrees; nearest pad 1.7 mm, the hand's deepest 1.1 mm; build frame, m: lips [0.0019,-0.1587,1.1936], rim's lowest [0.0016,-0.1587,1.194], move [0.0003,0,-0.0004]
+
+stdout | tests/scene.men.holds.test.ts > each man's glass.json and the measures stand on his body files as they are > Donnie: lips.measured.json is what is read from his head and body files now
+MEASURED Donnie film donnie.action.sip.1 (head db9ba1f1825a): lips' step 15; the rim's lowest point 1.5 mm from the lips' point, its nearest 0.8 mm; tilt 53.3 degrees; nearest pad 1.7 mm, the hand's deepest 1 mm; build frame, m: lips [0.0026,-0.1586,1.1935], rim's lowest [0.0013,-0.1586,1.1943], move [0.0013,0,-0.0008]
+MEASURED Donnie film donnie.action.sip.2 (head db9ba1f1825a): lips' step 14; the rim's lowest point 1.5 mm from the lips' point, its nearest 0.8 mm; tilt 53.3 degrees; nearest pad 1.7 mm, the hand's deepest 1 mm; build frame, m: lips [0.0026,-0.1586,1.1935], rim's lowest [0.0013,-0.1586,1.1943], move [0.0013,0,-0.0008]
+MEASURED Donnie film donnie.action.sip.3 (head db9ba1f1825a): lips' step 17; the rim's lowest point 1.5 mm from the lips' point, its nearest 0.8 mm; tilt 53.3 degrees; nearest pad 1.7 mm, the hand's deepest 1 mm; build frame, m: lips [0.0026,-0.1586,1.1935], rim's lowest [0.0013,-0.1586,1.1943], move [0.0013,0,-0.0008]
+
+stdout | tests/scene.men.holds.test.ts > a triangle against the glass's solid is read directly, not by its corners > on 400 triangles about the glass it is never above the least of 1,326 points across each, and under it by less than 0.6 mm (what the points' spacing leaves)
+MEASURED 400 triangles: 170 stand in the glass; the search under the least of 1,326 sampled points by at the most 0.1359 mm
+
+stdout | tests/scene.men.holds.test.ts > when a man is asked whether he carries his glass: in his sip, and on his way home after it (B708, 3) > the way home is one drawn step for each step between grab and back of his longest row, and one more
+MEASURED Sal: the longest way home 45 drawn steps, 180 ticks
+MEASURED Vince: the longest way home 28 drawn steps, 112 ticks
+MEASURED Donnie: the longest way home 26 drawn steps, 104 ticks
+
+stdout | tests/scene.men.holds.test.ts > how long ago a man's fan was laid down or taken up (B787): the ticks since `fanDown` changed > Vince: 0 on the tick an action of the game lays his fan down, one more each tick, 16 at the most; and the same over a start that takes it up again
+MEASURED Vince: "fold" variant 0 (vince.action.fold.1, 17 steps) lays the fan down at its step 9; the ticks since, read on the 21 ticks from it: 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 16 16 16 16; after a start 8 ticks on that takes it up: 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 16 16 16 16
+
+stdout | tests/scene.men.holds.test.ts > how long ago a man's fan was laid down or taken up (B787): the ticks since `fanDown` changed > Donnie: 0 on the tick an action of the game lays his fan down, one more each tick, 16 at the most; and the same over a start that takes it up again
+MEASURED Donnie: "fold" variant 0 (donnie.action.fold.1, 21 steps) lays the fan down at its step 6; the ticks since, read on the 21 ticks from it: 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 16 16 16 16; after a start 8 ticks on that takes it up: 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 16 16 16 16
+
+ ✓ |unit| tests/scene.men.holds.test.ts (15 tests) 6854ms
+     ✓ Vince: holds.measured.json is what is measured on his files now  2103ms
+     ✓ Vince: lips.measured.json is what is read from his head and body files now  718ms
+     ✓ Donnie: holds.measured.json is what is measured on his files now  2580ms
+     ✓ Donnie: lips.measured.json is what is read from his head and body files now  1029ms
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  15:32:05
+   Duration  8.39s (transform 1.02s, setup 0ms, import 1.28s, tests 6.85s, environment 0ms)
+
