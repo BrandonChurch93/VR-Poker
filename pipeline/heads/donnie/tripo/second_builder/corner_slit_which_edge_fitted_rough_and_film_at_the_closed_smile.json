@@ -1,0 +1,420 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/corner_slit_which_edge.py",
+ "toolSha256": "18070bd31303fc0d5cceb53c9df06a13333e9a4310980ef65aa3b3fbe73a27b5",
+ "says": "B4698 (4), next item: which lip's edge opens the slit on ROUGH (fitted 6d6ee6fb of 0ede6f9a), film beside (fitted 2da45963 of ecafd11e); the page's closed smile of 01cede1a and its two shapes alone",
+ "how": "corner_slit_which_edge.py: a READER on a fitted head file's own points (B4435: for the slit, which lip's edge opens it). It\nreads the same loop as corner_slit_by_points.py (the skin's edge the mouth's piece hangs on, cut at its two ends in x into an upper\nand a lower chain) and says, at each face and at each distance inside a corner (along x), how far each chain's edge stands from\nthe corner point's own height: the upper edge's y less the corner's y, and the corner's y less the lower edge's y (each by a\nstraight line between the chain's two points on either side of that x). Their sum is corner_slit_by_points.py's opening. Beside\neach, the change from rest: that is how much of the slit each lip's edge opens at that face. It draws nothing, changes no file\nand judges nothing; it reads the loop, not the picture.\n",
+ "faces": {
+  "thePagesSmile": {
+   "mouthSmileLeft": 0.74,
+   "mouthSmileRight": 0.74,
+   "cheekSquintLeft": 0.48,
+   "cheekSquintRight": 0.48
+  },
+  "mouthSmileAlone": {
+   "mouthSmileLeft": 0.74,
+   "mouthSmileRight": 0.74
+  },
+  "cheekSquintAlone": {
+   "cheekSquintLeft": 0.48,
+   "cheekSquintRight": 0.48
+  }
+ },
+ "mmInsideTheCorner": [
+  0.5,
+  1,
+  1.5,
+  2
+ ],
+ "checkout": {
+  "commit": "6640a2290dcec56a97011c5b5958bb221badb126",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "tiers": {
+  "rough": {
+   "file": "w7.n.rough.glb",
+   "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+   "loopPoints": 35,
+   "faces": {
+    "thePagesSmile": {
+     "pictureRight": {
+      "0.5": {
+       "upperEdgeOverTheCornerMm": 0.14,
+       "cornerOverTheLowerEdgeMm": 2.01,
+       "openMm": 2.14,
+       "upperEdgesChangeFromRestMm": -0.13,
+       "lowerEdgesChangeFromRestMm": 1.7
+      },
+      "1": {
+       "upperEdgeOverTheCornerMm": 0.18,
+       "cornerOverTheLowerEdgeMm": 3.7,
+       "openMm": 3.88,
+       "upperEdgesChangeFromRestMm": -0.37,
+       "lowerEdgesChangeFromRestMm": 3.1
+      },
+      "1.5": {
+       "upperEdgeOverTheCornerMm": 0.05,
+       "cornerOverTheLowerEdgeMm": 4.16,
+       "openMm": 4.21,
+       "upperEdgesChangeFromRestMm": -0.75,
+       "lowerEdgesChangeFromRestMm": 3.25
+      },
+      "2": {
+       "upperEdgeOverTheCornerMm": -0.08,
+       "cornerOverTheLowerEdgeMm": 4.61,
+       "openMm": 4.53,
+       "upperEdgesChangeFromRestMm": -1.03,
+       "lowerEdgesChangeFromRestMm": 3.31
+      }
+     },
+     "pictureLeft": {
+      "0.5": {
+       "upperEdgeOverTheCornerMm": 0.21,
+       "cornerOverTheLowerEdgeMm": 0.31,
+       "openMm": 0.52,
+       "upperEdgesChangeFromRestMm": 0.0,
+       "lowerEdgesChangeFromRestMm": 0.02
+      },
+      "1": {
+       "upperEdgeOverTheCornerMm": 1.3,
+       "cornerOverTheLowerEdgeMm": 0.61,
+       "openMm": 1.91,
+       "upperEdgesChangeFromRestMm": -0.0,
+       "lowerEdgesChangeFromRestMm": 0.04
+      },
+      "1.5": {
+       "upperEdgeOverTheCornerMm": 2.69,
+       "cornerOverTheLowerEdgeMm": 0.54,
+       "openMm": 3.22,
+       "upperEdgesChangeFromRestMm": 0.91,
+       "lowerEdgesChangeFromRestMm": -0.33
+      },
+      "2": {
+       "upperEdgeOverTheCornerMm": 4.07,
+       "cornerOverTheLowerEdgeMm": 0.71,
+       "openMm": 4.78,
+       "upperEdgesChangeFromRestMm": 1.86,
+       "lowerEdgesChangeFromRestMm": -0.33
+      }
+     }
+    },
+    "mouthSmileAlone": {
+     "pictureRight": {
+      "0.5": {
+       "upperEdgeOverTheCornerMm": 0.11,
+       "cornerOverTheLowerEdgeMm": 1.89,
+       "openMm": 2.0,
+       "upperEdgesChangeFromRestMm": -0.16,
+       "lowerEdgesChangeFromRestMm": 1.59
+      },
+      "1": {
+       "upperEdgeOverTheCornerMm": 0.14,
+       "cornerOverTheLowerEdgeMm": 3.31,
+       "openMm": 3.45,
+       "upperEdgesChangeFromRestMm": -0.4,
+       "lowerEdgesChangeFromRestMm": 2.7
+      },
+      "1.5": {
+       "upperEdgeOverTheCornerMm": 0.02,
+       "cornerOverTheLowerEdgeMm": 3.75,
+       "openMm": 3.77,
+       "upperEdgesChangeFromRestMm": -0.78,
+       "lowerEdgesChangeFromRestMm": 2.84
+      },
+      "2": {
+       "upperEdgeOverTheCornerMm": -0.1,
+       "cornerOverTheLowerEdgeMm": 4.19,
+       "openMm": 4.09,
+       "upperEdgesChangeFromRestMm": -1.05,
+       "lowerEdgesChangeFromRestMm": 2.89
+      }
+     },
+     "pictureLeft": {
+      "0.5": {
+       "upperEdgeOverTheCornerMm": 0.92,
+       "cornerOverTheLowerEdgeMm": 0.29,
+       "openMm": 1.21,
+       "upperEdgesChangeFromRestMm": 0.72,
+       "lowerEdgesChangeFromRestMm": 0.0
+      },
+      "1": {
+       "upperEdgeOverTheCornerMm": 0.96,
+       "cornerOverTheLowerEdgeMm": 0.41,
+       "openMm": 1.37,
+       "upperEdgesChangeFromRestMm": -0.34,
+       "lowerEdgesChangeFromRestMm": -0.17
+      },
+      "1.5": {
+       "upperEdgeOverTheCornerMm": 2.13,
+       "cornerOverTheLowerEdgeMm": 0.4,
+       "openMm": 2.53,
+       "upperEdgesChangeFromRestMm": 0.35,
+       "lowerEdgesChangeFromRestMm": -0.46
+      },
+      "2": {
+       "upperEdgeOverTheCornerMm": 3.29,
+       "cornerOverTheLowerEdgeMm": 0.56,
+       "openMm": 3.85,
+       "upperEdgesChangeFromRestMm": 1.08,
+       "lowerEdgesChangeFromRestMm": -0.48
+      }
+     }
+    },
+    "cheekSquintAlone": {
+     "pictureRight": {
+      "0.5": {
+       "upperEdgeOverTheCornerMm": 0.29,
+       "cornerOverTheLowerEdgeMm": 0.35,
+       "openMm": 0.64,
+       "upperEdgesChangeFromRestMm": 0.01,
+       "lowerEdgesChangeFromRestMm": 0.05
+      },
+      "1": {
+       "upperEdgeOverTheCornerMm": 0.57,
+       "cornerOverTheLowerEdgeMm": 0.71,
+       "openMm": 1.28,
+       "upperEdgesChangeFromRestMm": 0.03,
+       "lowerEdgesChangeFromRestMm": 0.1
+      },
+      "1.5": {
+       "upperEdgeOverTheCornerMm": 0.84,
+       "cornerOverTheLowerEdgeMm": 1.06,
+       "openMm": 1.91,
+       "upperEdgesChangeFromRestMm": 0.04,
+       "lowerEdgesChangeFromRestMm": 0.16
+      },
+      "2": {
+       "upperEdgeOverTheCornerMm": 0.99,
+       "cornerOverTheLowerEdgeMm": 1.62,
+       "openMm": 2.6,
+       "upperEdgesChangeFromRestMm": 0.04,
+       "lowerEdgesChangeFromRestMm": 0.31
+      }
+     },
+     "pictureLeft": {
+      "0.5": {
+       "upperEdgeOverTheCornerMm": 0.21,
+       "cornerOverTheLowerEdgeMm": 0.31,
+       "openMm": 0.52,
+       "upperEdgesChangeFromRestMm": 0.0,
+       "lowerEdgesChangeFromRestMm": 0.02
+      },
+      "1": {
+       "upperEdgeOverTheCornerMm": 1.77,
+       "cornerOverTheLowerEdgeMm": 0.62,
+       "openMm": 2.39,
+       "upperEdgesChangeFromRestMm": 0.47,
+       "lowerEdgesChangeFromRestMm": 0.05
+      },
+      "1.5": {
+       "upperEdgeOverTheCornerMm": 2.23,
+       "cornerOverTheLowerEdgeMm": 0.93,
+       "openMm": 3.16,
+       "upperEdgesChangeFromRestMm": 0.45,
+       "lowerEdgesChangeFromRestMm": 0.06
+      },
+      "2": {
+       "upperEdgeOverTheCornerMm": 2.69,
+       "cornerOverTheLowerEdgeMm": 1.21,
+       "openMm": 3.9,
+       "upperEdgesChangeFromRestMm": 0.47,
+       "lowerEdgesChangeFromRestMm": 0.17
+      }
+     }
+    }
+   }
+  },
+  "film": {
+   "file": "w7.n.film.glb",
+   "sha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+   "loopPoints": 81,
+   "faces": {
+    "thePagesSmile": {
+     "pictureRight": {
+      "0.5": {
+       "upperEdgeOverTheCornerMm": 0.11,
+       "cornerOverTheLowerEdgeMm": 1.15,
+       "openMm": 1.27,
+       "upperEdgesChangeFromRestMm": -0.2,
+       "lowerEdgesChangeFromRestMm": 1.04
+      },
+      "1": {
+       "upperEdgeOverTheCornerMm": 0.12,
+       "cornerOverTheLowerEdgeMm": 1.15,
+       "openMm": 1.26,
+       "upperEdgesChangeFromRestMm": -0.38,
+       "lowerEdgesChangeFromRestMm": 0.89
+      },
+      "1.5": {
+       "upperEdgeOverTheCornerMm": 0.11,
+       "cornerOverTheLowerEdgeMm": 1.14,
+       "openMm": 1.24,
+       "upperEdgesChangeFromRestMm": -0.39,
+       "lowerEdgesChangeFromRestMm": 0.82
+      },
+      "2": {
+       "upperEdgeOverTheCornerMm": -0.27,
+       "cornerOverTheLowerEdgeMm": 1.13,
+       "openMm": 0.86,
+       "upperEdgesChangeFromRestMm": -0.38,
+       "lowerEdgesChangeFromRestMm": 1.11
+      }
+     },
+     "pictureLeft": {
+      "0.5": {
+       "upperEdgeOverTheCornerMm": -0.09,
+       "cornerOverTheLowerEdgeMm": 0.55,
+       "openMm": 0.46,
+       "upperEdgesChangeFromRestMm": -0.43,
+       "lowerEdgesChangeFromRestMm": 0.44
+      },
+      "1": {
+       "upperEdgeOverTheCornerMm": -0.02,
+       "cornerOverTheLowerEdgeMm": 0.54,
+       "openMm": 0.53,
+       "upperEdgesChangeFromRestMm": -0.69,
+       "lowerEdgesChangeFromRestMm": 0.35
+      },
+      "1.5": {
+       "upperEdgeOverTheCornerMm": -0.05,
+       "cornerOverTheLowerEdgeMm": 0.54,
+       "openMm": 0.49,
+       "upperEdgesChangeFromRestMm": -0.81,
+       "lowerEdgesChangeFromRestMm": 0.15
+      },
+      "2": {
+       "upperEdgeOverTheCornerMm": -0.51,
+       "cornerOverTheLowerEdgeMm": 0.45,
+       "openMm": -0.06,
+       "upperEdgesChangeFromRestMm": -1.02,
+       "lowerEdgesChangeFromRestMm": 0.47
+      }
+     }
+    },
+    "mouthSmileAlone": {
+     "pictureRight": {
+      "0.5": {
+       "upperEdgeOverTheCornerMm": 0.14,
+       "cornerOverTheLowerEdgeMm": 0.78,
+       "openMm": 0.92,
+       "upperEdgesChangeFromRestMm": -0.18,
+       "lowerEdgesChangeFromRestMm": 0.67
+      },
+      "1": {
+       "upperEdgeOverTheCornerMm": 0.17,
+       "cornerOverTheLowerEdgeMm": 0.92,
+       "openMm": 1.09,
+       "upperEdgesChangeFromRestMm": -0.32,
+       "lowerEdgesChangeFromRestMm": 0.66
+      },
+      "1.5": {
+       "upperEdgeOverTheCornerMm": 0.18,
+       "cornerOverTheLowerEdgeMm": 0.89,
+       "openMm": 1.07,
+       "upperEdgesChangeFromRestMm": -0.32,
+       "lowerEdgesChangeFromRestMm": 0.57
+      },
+      "2": {
+       "upperEdgeOverTheCornerMm": -0.15,
+       "cornerOverTheLowerEdgeMm": 0.87,
+       "openMm": 0.72,
+       "upperEdgesChangeFromRestMm": -0.27,
+       "lowerEdgesChangeFromRestMm": 0.85
+      }
+     },
+     "pictureLeft": {
+      "0.5": {
+       "upperEdgeOverTheCornerMm": -0.06,
+       "cornerOverTheLowerEdgeMm": 0.32,
+       "openMm": 0.25,
+       "upperEdgesChangeFromRestMm": -0.4,
+       "lowerEdgesChangeFromRestMm": 0.21
+      },
+      "1": {
+       "upperEdgeOverTheCornerMm": 0.02,
+       "cornerOverTheLowerEdgeMm": 0.36,
+       "openMm": 0.38,
+       "upperEdgesChangeFromRestMm": -0.65,
+       "lowerEdgesChangeFromRestMm": 0.17
+      },
+      "1.5": {
+       "upperEdgeOverTheCornerMm": 0.11,
+       "cornerOverTheLowerEdgeMm": 0.4,
+       "openMm": 0.51,
+       "upperEdgesChangeFromRestMm": -0.66,
+       "lowerEdgesChangeFromRestMm": 0.01
+      },
+      "2": {
+       "upperEdgeOverTheCornerMm": -0.3,
+       "cornerOverTheLowerEdgeMm": 0.27,
+       "openMm": -0.03,
+       "upperEdgesChangeFromRestMm": -0.82,
+       "lowerEdgesChangeFromRestMm": 0.29
+      }
+     }
+    },
+    "cheekSquintAlone": {
+     "pictureRight": {
+      "0.5": {
+       "upperEdgeOverTheCornerMm": 0.29,
+       "cornerOverTheLowerEdgeMm": 0.22,
+       "openMm": 0.51,
+       "upperEdgesChangeFromRestMm": -0.02,
+       "lowerEdgesChangeFromRestMm": 0.11
+      },
+      "1": {
+       "upperEdgeOverTheCornerMm": 0.45,
+       "cornerOverTheLowerEdgeMm": 0.46,
+       "openMm": 0.9,
+       "upperEdgesChangeFromRestMm": -0.05,
+       "lowerEdgesChangeFromRestMm": 0.2
+      },
+      "1.5": {
+       "upperEdgeOverTheCornerMm": 0.4,
+       "cornerOverTheLowerEdgeMm": 0.47,
+       "openMm": 0.87,
+       "upperEdgesChangeFromRestMm": -0.11,
+       "lowerEdgesChangeFromRestMm": 0.15
+      },
+      "2": {
+       "upperEdgeOverTheCornerMm": 0.03,
+       "cornerOverTheLowerEdgeMm": 0.22,
+       "openMm": 0.25,
+       "upperEdgesChangeFromRestMm": -0.09,
+       "lowerEdgesChangeFromRestMm": 0.2
+      }
+     },
+     "pictureLeft": {
+      "0.5": {
+       "upperEdgeOverTheCornerMm": 0.37,
+       "cornerOverTheLowerEdgeMm": 0.17,
+       "openMm": 0.54,
+       "upperEdgesChangeFromRestMm": 0.03,
+       "lowerEdgesChangeFromRestMm": 0.06
+      },
+      "1": {
+       "upperEdgeOverTheCornerMm": 0.69,
+       "cornerOverTheLowerEdgeMm": 0.74,
+       "openMm": 1.43,
+       "upperEdgesChangeFromRestMm": 0.02,
+       "lowerEdgesChangeFromRestMm": 0.55
+      },
+      "1.5": {
+       "upperEdgeOverTheCornerMm": 0.63,
+       "cornerOverTheLowerEdgeMm": 0.19,
+       "openMm": 0.82,
+       "upperEdgesChangeFromRestMm": -0.13,
+       "lowerEdgesChangeFromRestMm": -0.2
+      },
+      "2": {
+       "upperEdgeOverTheCornerMm": 0.38,
+       "cornerOverTheLowerEdgeMm": -0.0,
+       "openMm": 0.37,
+       "upperEdgesChangeFromRestMm": -0.14,
+       "lowerEdgesChangeFromRestMm": 0.02
+      }
+     }
+    }
+   }
+  }
+ }
+}
