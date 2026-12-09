@@ -4934,3 +4934,16 @@ All MEASURED here unless marked.
 - Chain: IN50 began 3:18:08 AM on 7cdb389b (tsc exit 0); IN51 waits (the light's link's reads and the made files on d00fb453).
 - Mails: (1629), (1630), (1631) to the lead; the light, the page builder, the readers, the men's builder.
 - The tip stays 0c9c5c51.
+
+### 3:37 AM MT Dec 9 (clock read 3:37:53 AM in its own step)
+
+- THE GATE ON 7cdb389b10b6e6b1da4ab2d7e762c61483eeccde, MEASURED, each command alone: `npx tsc --noEmit` exit 0; tests/table.dealjoin 5 of 5, 78.62 s; tests/shop.economy-stress 12 of 12, 85.48 s; tests/hands.playthrough 6 of 6, 71.28 s (3 files, 23 rows, 0 failed). tests/page.b4837-diststamp (1 file) 8 of 8, 2.87 s. tests/page. unit (9 files) 46 of 46, 25.80 s. tests/world.hand.skin.seat (nights, 1 file) 3 of 3, 25.10 s. tests/faces.sal-laugh-pitch-ease (1 file) 2 of 2, 20.95 s. tests/scene.sal.laugh-line-at-start (1 file) 3 of 3, 11.00 s. Browser: tests/page.b2821, b3131-idlewire, b3198-portraits, b3531-worker (4 files, one run) 14 of 14, 363.12 s.
+- The 240 s build hook (B4850 (1)): tests/page.b3153-facespack read twice alone on 7cdb389b: 9.99 s with the build in the hook (no stamp before, the stamp after names 7cdb389b, changes ""), 4.30 s without; the difference, about 5.7 s, is the hook's build as far as I can measure it (vitest prints no hook time apart). In the browser four the build fell in a file with an older hook (the stamp made 3:26 AM), so the two new browser hooks built nothing in that read.
+- tests/scene.sal.laugh-line-at-start line 78: red on a7d83cd5ad796ccdddaa1793f1e7ffd2d18461cc (2 passed, 1 failed; F1.17 against D2.r04), green on 10e7613ef25430afd14b18e41c4f4c79527e68ee (3 of 3) and on the top; with the back reader's print: red by name from 6125c83f (the sound's 6edb5d32) to a7d83cd5, green from 10e7613e (the sound's 1e9e07c9). Links between not read one by one.
+- The tip 0c9c5c51d63e94a34da1945375a10a47f8f682c5 on a build of that commit (`npm run build` exit 0, dist 277 MB): tsc exit 0; tests/page. unit (8 files) 37 of 37, 23.88 s; tests/shop.things3d (1 file) 11 of 11.
+- The light's link d00fb453a9f847dcab94f33892c210a4dac31f3d, reads so far (MEASURED):
+  - BEFORE, on the local commit 3ef8c0400a69a8d52a29c98f055688bb46d9771d (7cdb389b + his test, without his mend): tests/world.vince.crease-seam.browser (1 file) 2 of 2 FAILED, 136.65 s: "rough rest mouthRedPx: expected 129 to be less than or equal to 20"; "film rest mouthRedPx: expected 117 to be less than or equal to 20" (line 278).
+  - on d00fb453: tsc exit 0; tests/table.dealjoin 5 of 5, 80.57 s; tests/shop.economy-stress 12 of 12, 90.51 s; tests/hands.playthrough running.
+- Mails: (1632), (1633) to the lead; the page builder, the faces' owner, the sound's owner, the readers.
+- STATED by the third reader (3:30 AM): browser whole on 963743b6, 21 of 78 files ended, 11 failed rows, all on my 2:05 AM list.
+- The tip stays 0c9c5c51.
