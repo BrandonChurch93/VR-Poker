@@ -1,0 +1,9 @@
+chain 9 steps corner,paleline film 23ceac88 fitted 4f72633e rough 5f3c108b fitted c1edb24b 16:44:53
+corner: neck_probe exit 0, j2 differs 0 16:45:24
+corner: corner_black exit 0 16:45:25
+corner: laid exit 0 16:45:25
+paleline film: trace exit 0 16:45:37
+paleline film: thin_pale_line exit 0 16:45:38
+paleline rough: trace exit 0 16:45:42
+paleline rough: thin_pale_line exit 0 16:45:42
+chain 9 done 16:45:42
