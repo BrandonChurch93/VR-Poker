@@ -335,8 +335,9 @@ export const SAL_EYE_SCLERA_TARGET: readonly [number, number, number] | null = n
  * Lifts Donnie's eye whites to V1's target with zero new draws and zero new lights;
  * scales with `now.lamp` and drops to 0 when the lamp is out.
  */
-/** Linear diffuse radiance target `[R, G, B]` for Donnie's shade-gated sclera fill (B2262 (4)). */
+/** Linear diffuse radiance target `[R, G, B]` for Donnie's shade-gated sclera fill (B2262 (4) / B5109 (5)). */
 export const DONNIE_EYE_SCLERA_TARGET: readonly [number, number, number] = [0.76, 0.56, 0.40];
+export const DONNIE_EYE_SCLERA_TARGET_L: readonly [number, number, number] = [1.06, 0.78, 0.56];
 export const DONNIE_EYE_SCLERA_FILL: readonly [number, number, number] = [0.33, 0.08, 0.035];
 
 const EYE_PARS_ANCHOR = "#include <lights_pars_begin>";
@@ -575,6 +576,7 @@ export const tagBuiltEyes = (
     underVince: boolean,
     underSal: boolean,
     underDonnie: boolean,
+    isDonnieViewerL = false,
   ): void => {
     if (seen.has(mat)) return;
     seen.add(mat);
@@ -598,7 +600,9 @@ export const tagBuiltEyes = (
         : underSal && (mat.name === "clay_eye_atlas" || mat.name === "clay_eye.001")
           ? SAL_EYE_SCLERA_TARGET
           : underDonnie && mat.name === "donnie_clay_eye"
-            ? DONNIE_EYE_SCLERA_TARGET
+            ? isDonnieViewerL
+              ? DONNIE_EYE_SCLERA_TARGET_L
+              : DONNIE_EYE_SCLERA_TARGET
             : null;
     const scleraPull = false;
     const donnieShade: readonly [number, number] | null =
@@ -667,12 +671,19 @@ export const tagBuiltEyes = (
     underVince: boolean,
     underSal: boolean,
     underDonnie: boolean,
+    isDonnieViewerL = false,
   ): void => {
     if (!mesh.isMesh || !mesh.material) return;
     if (Array.isArray(mesh.material)) {
-      for (const m of mesh.material) tagOne(m, bias, underVince, underSal, underDonnie);
+      if (isDonnieViewerL) {
+        mesh.material = mesh.material.map((m) => (m.name === "donnie_clay_eye" ? m.clone() : m));
+      }
+      for (const m of mesh.material) tagOne(m, bias, underVince, underSal, underDonnie, isDonnieViewerL);
     } else {
-      tagOne(mesh.material, bias, underVince, underSal, underDonnie);
+      if (isDonnieViewerL && mesh.material.name === "donnie_clay_eye") {
+        mesh.material = mesh.material.clone();
+      }
+      tagOne(mesh.material, bias, underVince, underSal, underDonnie, isDonnieViewerL);
     }
   };
   root.traverse((obj) => {
@@ -680,6 +691,7 @@ export const tagBuiltEyes = (
     const underSal = isUnder(obj, "sal.built");
     const underVince = isUnder(obj, "vince.built");
     const underDonnie = isUnder(obj, "donnie.built");
+    const isDonnieViewerL = underDonnie && obj.name.startsWith("eyeball_R");
     const bias: readonly [number, number] = underSal
       ? (cfg.biasByMan?.sal ?? cfg.salBias)
       : underVince
@@ -688,10 +700,12 @@ export const tagBuiltEyes = (
           ? (cfg.biasByMan?.donnie ?? cfg.salBias)
           : cfg.salBias;
     if ((obj as THREE.Mesh).isMesh) {
-      tagMesh(obj as THREE.Mesh, bias, underVince, underSal, underDonnie);
+      tagMesh(obj as THREE.Mesh, bias, underVince, underSal, underDonnie, isDonnieViewerL);
     } else {
       obj.traverse((child) => {
-        if ((child as THREE.Mesh).isMesh) tagMesh(child as THREE.Mesh, bias, underVince, underSal, underDonnie);
+        if ((child as THREE.Mesh).isMesh) {
+          tagMesh(child as THREE.Mesh, bias, underVince, underSal, underDonnie, isDonnieViewerL);
+        }
       });
     }
   });
