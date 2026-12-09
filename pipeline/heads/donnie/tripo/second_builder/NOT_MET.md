@@ -921,3 +921,64 @@ mm less than before. So the step of 1.42 mm came with w7's rows
 of mouthLowerDownLeft: the head's, mine. Whether a reader sees
 the lump less with those four rows evened: UNKNOWN; no bar is
 written and no build is ordered.
+
+## The ONE trial for the lump (B5443 (2)); its bars, written 3:49 PM MT, Dec 9, before the build
+
+Scratch, not placed, named to no one but the lead. Its name
+here: n1. Film alone; the rough (0ede6f9a) is not changed (w7
+landed on film alone). No head file in the tree changes.
+
+The step: in mouthLowerDownLeft the y of the upper loop's points
+3068 and 2996 is lowered so that at the laugh's peak
+(laughPeakA62f) they stand on the straight line between 3215 and
+2918, which keep their rows. Nothing else.
+
+MEASURED before (the raw standing film ecafd11e, the loop in its
+own order from the fitted head's open edge, ad hoc by me): y at
+the peak, from x +37.4 to +46.9: 3383 -80.58, 3215 -80.52, 3068
+-79.10, 2996 -79.60, 2918 -80.27, 2720 -80.04; steps +0.06,
++1.42, -0.50, -0.67, +0.23.
+
+- L1, the steps. On n1's raw film file at the laugh's peak the
+  five y steps from 3383 to 2720 each stand at 0.5 mm or under
+  (the picture-left side's greatest stands at 0.44, STATED by
+  the second mouth).
+- L2, the file. Against ecafd11e only the y of mouthLowerDownLeft
+  at 3068, 2996 and the points at their rest places differs; no
+  point raised; x and z 0.0 mm; rest points 0.0 mm apart; normals
+  and triangles the same; other shapes 0.0 mm; other draws'
+  bytes the same; 30,000 points and 10,000,000 B at most, 7
+  draws.
+- L3, what w7's rows were made for (47ee8bddd, by B4096: the
+  upper lip's foot brought down to one level across the mouth's
+  middle and eased onto the mouth's corners at the laugh's peak;
+  readers m2 and k1 on m283 had it nearest the copy at the lip's
+  edge and at both corners). Read before and after by
+  lip_foot_by_points.py: the peak's foot at face x -30, -15, 0,
+  15, 30 within 0.5 mm of the pin (-81.32, -81.05, -81.31,
+  -81.19, -81.21), and the hold's foot at x 0 no further under
+  the corner line than on ecafd11e.
+- L4, the rows. In a private copy of the folder no row is red by
+  value that passes on the standing pair; a row red by its
+  record alone is said so.
+- L5, the px. From the seat at 26.3, film fitted over fs1, gl
+  and ss, at the laugh's peak and at the carried hold: every px
+  that differs by more than 8 from the standing fitted still
+  lies in the box 836,515,900,556 (peak) or 836,520,900,560
+  (hold).
+- L6. Only if L1 to L5 hold: ONE sheet with a null row, by lot,
+  to two fresh readers, the laugh from the seat on both tiers,
+  measuring questions only; the key to the lead alone. A
+  difference no reader sees at 1x is not a step (B3311).
+
+## The saw-teeth of row 4: the second mouth's forecast (3:49 PM MT)
+
+STATED by the second mouth (his mail 189, forecast.py, by sum,
+nothing built): the lower loop's two teeth each side at the
+spoken mouth are held by the rest shape (0.30 to 1.14 mm) and by
+viseme_aa (0.21 to 0.62 mm), the frown none there; laid so that
+no neighbour step turns its sign the points move 1.09 mm at most
+(left, 11 of 16) and 1.24 mm (right, 11 of 15); by his sum the
+px edge then holds 3 px steps and 0 turns against 4 px and 2 to
+4 turns, with up to 2 px of doubt. Mine by name; no bar written;
+no build before the lead's word.
