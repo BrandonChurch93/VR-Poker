@@ -182,3 +182,103 @@ describe("the askings left out of a draw check themselves (B3926)", () => {
     expect(askCheck.on, "the check is switched off when the row ends").toBe(false);
   }, 300_000);
 });
+
+// The lead's B4187: where the ms of "shuffle (cut in)" go. With both wrists at their limits and his hands nearer
+// than 76 mm (a shuffle, a look at his cards, a push of the pot) the wrist's guard (wrist.ts) swings his forearms
+// in up to 8 + 8 + 1 tries, and for each try it built the body's whole tree again though only the forearms were
+// turned: on the 76 draws of "shuffle (cut in)" in seed 2's dearest 1,000 ticks, film, 54.58 builds of the body's
+// tree a draw inside the guard, 0.709 of the guard's 1.358 ms a draw (Report 180).
+// This row counts, from here alone and with no switch in the source, the times in a draw the body's tree is built
+// BY ITSELF: by a call on the body object that is not part of a build of the whole man's tree from above. The
+// body object's own tree-building call is wrapped, and each of its parents' (to know a build from above).
+// It asks that in no draw of the night that is more than IN_ONE_DRAW_AT_MOST, that over the night it is no more
+// than BY_ITSELF_A_DRAW_AT_MOST a draw, and, so that it cannot pass on nothing counted, that it is over 0 on more
+// than DRAWS_WITH_AT_LEAST draws.
+// THE TWO NUMBERS (the lead's B4204, B4222): each is the mended tree's own count on seed 2, the seed this row
+// reads, with no room over it (the mean is written to three places, rounded up). MEASURED, Dec 8, 2026, film,
+// seed 2's whole night, 71,632 draws:
+//   the most in one draw:  mended 111;    unmended 400.
+//   a draw over the night: mended 0.3602 (25,805 in all); unmended 2.051 (146,897 in all).
+//   draws with more than 16: mended 1; unmended 2,643.
+// The one draw with more than 16 on the mended tree is the tick a sip cuts into his idle (tick 9,668): that draw
+// calls the guard 111 times, each call building the body once. That is not this row's and is not mended here; it
+// is why the first number is 111 and not 10, the next largest count of a draw.
+// SEEN FAILING, Dec 8, 2026:
+//   on the tree before the mend (the row's first commit, f2cd33c9, where it asked 0.5 a draw and nothing of one
+//     draw): 2.051 a draw (146,897 in 71,632 draws) against 0.5; red on a value, in 86.6 s of the row's 300 (the
+//     row alone, 4:14 PM MT).
+//   as it stands now, on scratch with the unmended wrist.ts (f2cd33c9's): "expected 400 to be less than or equal
+//     to 111" (tick 9,668), red on a value at the first ask, in 85.6 s of the row's 300 (the row alone, 4:44 PM
+//     MT). The second ask was not reached there; its count on that tree is the 2.051 above.
+describe("the body's tree built by itself in a draw (B4187)", () => {
+  const SEED = 2;
+  const IN_ONE_DRAW_AT_MOST = 111;
+  const BY_ITSELF_A_DRAW_AT_MOST = 0.361;
+  const DRAWS_WITH_AT_LEAST = 1_000;
+  it(`film: on night.first seed ${SEED} the body's tree is built by itself no more than ${IN_ONE_DRAW_AT_MOST} times in one draw and ${BY_ITSELF_A_DRAW_AT_MOST} times a draw over the night`, async () => {
+    const read = await readTheList();
+    expect(read.linesTimed, "the list is read: this is the page's night").toBeGreaterThan(0);
+    const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
+    const root = new THREE.Group();
+    const stage = { root, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30), tier: "film", standIn: (id: string, o: THREE.Object3D) => markStandIn(id, o) } as Stage;
+    stage.scene.add(root);
+    const noStandIn = (): never => {
+      throw new Error("stand-in asked");
+    };
+    let joined: Awaited<ReturnType<typeof joinFromDisk>> | null = null;
+    const sal = await builtSal({ site: "/", standIn: noStandIn, load: async () => (joined = await joinFromDisk("film")) })(SAL, stage, ctx);
+    const man = joined as Awaited<ReturnType<typeof joinFromDisk>> | null;
+    if (!man) throw new Error("Sal was not joined");
+    // The body: the object under his root that holds his bones (what man.ts hands to the wrist's guard).
+    let body: THREE.Object3D = man.bones[0]!;
+    while (body.parent && body.parent !== man.root) body = body.parent;
+    expect(body.parent, "the body stands under his root").toBe(man.root);
+    let fromAbove = 0;
+    let byItself = 0;
+    let parents = 0;
+    for (let a: THREE.Object3D | null = body.parent; a; a = a.parent) {
+      const was = a.updateMatrixWorld;
+      a.updateMatrixWorld = function (this: THREE.Object3D, force?: boolean): void {
+        fromAbove++;
+        try {
+          was.call(this, force);
+        } finally {
+          fromAbove--;
+        }
+      };
+      parents++;
+    }
+    const wasBody = body.updateMatrixWorld;
+    body.updateMatrixWorld = function (this: THREE.Object3D, force?: boolean): void {
+      if (fromAbove === 0) byItself++;
+      wasBody.call(this, force);
+    };
+    const n = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
+    const world = n.engine.world;
+    let draws = 0;
+    let all = 0;
+    let drawsWith = 0;
+    let over16 = 0;
+    let most = 0;
+    let mostAt = "";
+    while (!world.game.over) {
+      n.engine.step(1);
+      const f: FrameInfo = { tick: world.tick, shutter: 0, next: null, frame: 0, seed: SEED, tier: "film", diagnostic: "none", captions: false };
+      byItself = 0;
+      sal.draw(world, f);
+      draws++;
+      all += byItself;
+      if (byItself > 0) drawsWith++;
+      if (byItself > 16) over16++;
+      if (byItself > most) {
+        most = byItself;
+        mostAt = `tick ${world.tick}, "${world.men.Sal.action}" since ${world.men.Sal.actionSince}`;
+      }
+    }
+    sal.dispose?.();
+    console.log(`THE BODY'S TREE BUILT BY ITSELF, film: seed ${SEED}, ${draws} draws (${read.said.split(":")[0]}); ${parents} parents over the body; built by itself ${all} times in all, ${(all / draws).toFixed(3)} a draw, on ${drawsWith} draws; draws with more than 16: ${over16}; the most in one draw ${most} at ${mostAt}`);
+    expect(drawsWith, "draws on which the body's tree is built by itself: with none nothing was counted").toBeGreaterThan(DRAWS_WITH_AT_LEAST);
+    expect(most, `the most times the body's tree is built by itself in one draw (at ${mostAt})`).toBeLessThanOrEqual(IN_ONE_DRAW_AT_MOST);
+    expect(all / draws, `times a draw the body's tree is built by itself over the night (${all} in ${draws} draws; the most in one draw ${most} at ${mostAt})`).toBeLessThanOrEqual(BY_ITSELF_A_DRAW_AT_MOST);
+  }, 300_000);
+});

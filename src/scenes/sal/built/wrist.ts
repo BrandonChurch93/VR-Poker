@@ -161,7 +161,13 @@ export const makeWristGuard = (root: THREE.Object3D): WristGuard => {
       qStep.copy(qId).slerp(invert ? qExLInv : qExL, alpha);
       forearmL.quaternion.copy(qBaseForeL).multiply(qStep);
     }
-    root.updateMatrixWorld(true);
+    // Only the forearms were turned since the guard's own build of the whole body (in `apply`, before the first
+    // reading), so only the turned forearms' own subtrees are built again: the same arithmetic on the same
+    // numbers for every object under them, and no other object's numbers have changed. The whole body was built
+    // here for each of up to 17 tries (the lead's B4187: 54.58 builds a draw on the draws of "shuffle (cut in)"
+    // in the dearest 1,000 ticks of seed 2's night, film, 0.709 of the guard's 1.358 ms a draw there).
+    if (clampedR) forearmR.updateMatrixWorld(true);
+    if (clampedL) forearmL.updateMatrixWorld(true);
     return minHandDistSq();
   };
 
@@ -211,7 +217,9 @@ export const makeWristGuard = (root: THREE.Object3D): WristGuard => {
     } else {
       forearmR.quaternion.copy(qBaseForeR);
       forearmL.quaternion.copy(qBaseForeL);
-      root.updateMatrixWorld(true);
+      // Both forearms put back as they came: their subtrees alone, as in a try.
+      forearmR.updateMatrixWorld(true);
+      forearmL.updateMatrixWorld(true);
     }
   };
 
