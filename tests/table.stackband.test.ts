@@ -15,6 +15,8 @@
 //      which of its two long side faces is turned toward the seat (its way out, turned as the stack is turned,
 //      against the way from the stack to the seat), and that face's share.
 //   3. THE MEN'S PILES, printed with no bar: the same measure from the player's seat, for the lead's choice.
+//   4. THE FILE ALONE and THE FOUR PILES (the lead's B4459 (2)): each of the two long side faces in each built
+//      file, and every stack of the four seats' piles from the player's seat, held to the same bar.
 //
 // THE BAR (this row's own, said to the lead): on every stack of the player's piles the long side face turned
 // toward the seat has a share of 0.9 or more. The reader's number on the approved picture is 0.92 (STATED).
@@ -287,6 +289,39 @@ describe("the band on a stack's side under the band on its top, from the seat (B
     }
     console.log("STACK BAND the player's stacks as their home lays them: " + lines.join("; "));
     expect(least, `the least share on the side toward the seat as a stack's home lays it. ${lines.join("; ")}`).toBeGreaterThanOrEqual(SHARE_AT_LEAST);
+  });
+
+  // THE BUILT FILE ITSELF (the lead's B4459 (2)). The turn above mends what the player's seat sees of his own
+  // piles; the fault is in the file: the band on the long side whose way out is the stack's own +z. Read from
+  // the two built files, no picture: each of the two long side faces is held to the same bar.
+  for (const tier of TIERS) {
+    it(`${tier}: in the built file each of the stack's two long side faces has the band under the top band, share ${SHARE_AT_LEAST} or more`, () => {
+      const band = bandOf(tier);
+      console.log("STACK BAND THE FILE " + band.said);
+      expect(band.share["-z"], `${tier}: the -z side face's share. ${band.said}`).toBeGreaterThanOrEqual(SHARE_AT_LEAST);
+      expect(band.share["+z"], `${tier}: the +z side face's share. ${band.said}`).toBeGreaterThanOrEqual(SHARE_AT_LEAST);
+    });
+  }
+
+  // EVERY STACK OF THE FOUR PILES, FROM THE PLAYER'S SEAT (B4459 (2)): the men's piles are not turned, so what
+  // the seat sees of Sal's and Vince's is the file's +z side. The same bar, each seat by name, both tiers.
+  it(`every stack of the four seats' piles shows the player's seat a long side face with the band under the top band, share ${SHARE_AT_LEAST} or more on both tiers`, () => {
+    const all = pilesOf("night.later", 1, 0);
+    const lines: string[] = [];
+    const under: string[] = [];
+    for (const tier of TIERS) {
+      const band = bandOf(tier);
+      for (const seat of ["You", "Sal", "Vince", "Donnie"] as const) {
+        const theirs = all.filter((t) => t.owner === seat);
+        expect(theirs.length, `${seat}: stacks at the piles`).toBeGreaterThan(0);
+        const shares = theirs.map((t) => band.share[towardSeat(t).side]);
+        const low = shares.filter((v) => v < SHARE_AT_LEAST).length;
+        lines.push(`${tier}, ${seat}: ${theirs.length} stacks, ${low} under the bar, share ${Math.min(...shares).toFixed(3)} to ${Math.max(...shares).toFixed(3)}`);
+        if (low > 0) under.push(`${tier} ${seat} ${low} of ${theirs.length}`);
+      }
+    }
+    console.log("STACK BAND the four piles from the player's seat, night.later seed 1 at tick 0:\n  " + lines.join("\n  "));
+    expect(under, `stacks whose side toward the player's seat is under the bar. ${lines.join("; ")}`).toEqual([]);
   });
 
   it("the three men's piles, the same measure from the player's seat, printed; no bar is in these lines", () => {
