@@ -1,0 +1,79 @@
+// SCRATCH TRACE, never committed (the lead's B4861 (3)): Donnie's whole step of 0.2618 rad at tick 6064 of seed 1987
+// on the night with the list read first, joined in steps as tests/men.siprelease joins him. A print, no bar.
+import { readFileSync, writeFileSync } from "node:fs";
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { World } from "../src/core/world";
+import { headOf } from "../src/faces/head";
+import { joinDonnie, seatDonnie } from "../src/scenes/donnie/built/man";
+import { headOnItsWay, onHoldsWay, riseInsideEase } from "../src/scenes/men/lookhold";
+import { lookOffsAt, SIP_RELEASE, type SipRow } from "../src/scenes/men/sip";
+import { lineOnDisk, parseGlb, repoPath } from "../src/scenes/sal/built/testing";
+import { readTheList } from "../src/sound/testing/listread";
+
+const SEED = Number(process.env.TRACE_SEED ?? 1987), FROM = Number(process.env.TRACE_FROM ?? 5960), TO = Number(process.env.TRACE_TO ?? 6120), LABEL = process.env.TRACE ?? "x";
+const k = config.clock.tickHz / config.clock.puppetStepHz;
+interface Turned { head: { yaw: number; pitch: number; roll: number }; shoulders: { yaw: number } }
+interface Shown { now: { name: string; step: number; as: string }; drawn: { name: string; step: number }; face: Turned; sipOff: number }
+interface Drawer { drawAt(world: World, tick: number, options?: { face: Turned }): Shown; root: THREE.Object3D; body: { mount: THREE.Object3D } }
+const SIPS = new Map(Object.entries((JSON.parse(readFileSync(new URL("../src/scenes/donnie/built/seconds.json", import.meta.url), "utf8")) as { sips: Record<string, SipRow> }).sips));
+const copy = (f: Turned): Turned => ({ ...f, head: { ...f.head }, shoulders: { ...f.shoulders } });
+const f4 = (n: number): string => (n >= 0 ? "+" : "") + n.toFixed(4);
+
+describe("B4861 (3): the trace of Donnie's step at tick 6064 of seed 1987, the list read first", () => {
+  it("prints the drawn steps about it", async () => {
+    const read = await readTheList();
+    const played = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
+    const held = new Map<string, unknown>();
+    const lines = { get: (id: string | null | undefined) => { if (!id) return null; if (!held.has(id)) held.set(id, lineOnDisk(id)); return (held.get(id) ?? null) as never; } };
+    const b = await parseGlb(repoPath("public", "assets", "men", "donnie-body.rough.glb")), h = await parseGlb(repoPath("public", "assets", "men", "donnie-head.rough.glb"));
+    const joined = joinDonnie({ config, body: b.scene, animations: b.animations, head: headOf("Donnie", "rough", h.scene), lines } as never);
+    seatDonnie(joined, config);
+    const man = joined as unknown as Drawer;
+    const mountOf = (w: World, face?: Turned): THREE.Quaternion => { man.drawAt(w, w.tick, face ? { face } : undefined); man.root.updateMatrixWorld(true); return man.body.mount.getWorldQuaternion(new THREE.Quaternion()); };
+    const out: string[] = [`TRACE ${LABEL} | seed ${SEED} | LISTREAD ${read.said}`,
+      "tick | his action, variant, since | lookAt, the look's change tick fields | his line | drawn clip step (as) | sipOff, head's share | face: head yaw pitch roll, shoulders yaw (rad) | THE HEAD'S STEP (mount, rad) | the clip's own turn (mount with the face of the step before handed in, against the mount of the step before) | the face's part (this face against the face before, on this step's clip) | the share's part | the look's own turn | Vince: action, line | Sal: action, line"];
+    const gates: string[] = [];
+    let was: { q: THREE.Quaternion; off: number; head: number; face: Turned } | null = null;
+    for (;;) {
+      const w = played.engine.world as World;
+      if (w.game.over || w.tick >= TO) break;
+      played.engine.step(1);
+      if (w.tick % k !== 0) continue;
+      const shown = man.drawAt(w, w.tick);
+      man.root.updateMatrixWorld(true);
+      const q = man.body.mount.getWorldQuaternion(new THREE.Quaternion());
+      const offs = lookOffsAt(SIPS, shown.now as never, undefined, undefined, SIP_RELEASE.Donnie) as { off: number; head?: number };
+      const head = offs.head ?? offs.off;
+      const face = copy(shown.face);
+      if (was && w.tick >= FROM) {
+        const rad = was.q.angleTo(q);
+        const clip = was.q.angleTo(mountOf(w, was.face));
+        const facePart = mountOf(w, was.face).angleTo(mountOf(w, face));
+        let share = "-", look = "-";
+        if (shown.sipOff < 1 && head < 1 && (shown.sipOff !== was.off || head !== was.head)) {
+          const kh = (1 - was.head) / (1 - head), ks = (1 - was.off) / (1 - shown.sipOff);
+          const heldFace: Turned = { ...face, head: { yaw: face.head.yaw * kh, pitch: face.head.pitch * kh, roll: face.head.roll * kh }, shoulders: { yaw: face.shoulders.yaw * ks } };
+          const mh = mountOf(w, heldFace);
+          share = mountOf(w, face).angleTo(mh).toFixed(4);
+          look = mh.angleTo(mountOf(w, was.face)).toFixed(4);
+        }
+        man.drawAt(w, w.tick);
+        const d = w.men.Donnie as unknown as Record<string, unknown>;
+        const looks = Object.keys(d).filter((key) => /^look/i.test(key) && typeof d[key] !== "object").map((key) => `${key} ${String(d[key])}`).join(", ");
+        const other = (n: "Vince" | "Sal"): string => `${w.men[n].action} since ${w.men[n].actionSince}, ${w.men[n].lineId ?? "no line"}`;
+        const sD = w.men.Donnie as unknown as { action: string; actionSince: number; lookSince?: number };
+        const rowD = SIPS.get(shown.now.name);
+        const g = { gate: shown.now.as === "PLAYS" && riseInsideEase(w as never, "Donnie", sD, shown.now.step, rowD, config), sip: sD.action === "sip", rise: onHoldsWay(shown.now.step, rowD), before: (sD.lookSince ?? 0) <= sD.actionSince, way: headOnItsWay(w as never, "Donnie", sD.actionSince, config) };
+        gates.push(`${w.tick} | ${sD.action} since ${sD.actionSince} | THE HUNK'S GATE (now.as is PLAYS and riseInsideEase) ${g.gate} | its terms: action is "sip" ${g.sip}; the step is before the grab ${g.rise}; the look changed on or before the action's first tick ${g.before}; the head's aim on its way at the action's first tick ${g.way} | the head's step ${rad.toFixed(4)}`);
+        out.push(`${w.tick} | ${w.men.Donnie.action}.${w.men.Donnie.variant} since ${w.men.Donnie.actionSince} | ${looks} | ${w.men.Donnie.lineId ?? "no line"} | ${shown.drawn.name} ${shown.drawn.step} (${shown.now.as}) | ${shown.sipOff.toFixed(3)}, ${head.toFixed(3)} | ${f4(face.head.yaw)} ${f4(face.head.pitch)} ${f4(face.head.roll)}, ${f4(face.shoulders.yaw)} | ${rad.toFixed(4)} | ${clip.toFixed(4)} | ${facePart.toFixed(4)} | ${share} | ${look} | ${other("Vince")} | ${other("Sal")}`);
+      }
+      was = { q, off: shown.sipOff, head, face };
+    }
+    writeFileSync(`/tmp/scratch/p6/trace.${LABEL}.txt`, out.join("\n") + "\n");
+    writeFileSync(`/tmp/scratch/p6/gate.${LABEL}.txt`, [`THE HUNK'S GATE ${LABEL} | seed ${SEED} | ticks ${FROM} to ${TO} | LISTREAD ${read.said}`, ...gates, `ticks printed ${gates.length}; the gate true on ${gates.filter((x) => x.includes("riseInsideEase) true")).length}`].join("\n") + "\n");
+    expect(out.length).toBeGreaterThan(2);
+  }, 600_000);
+});
