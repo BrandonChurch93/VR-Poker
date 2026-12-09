@@ -1,0 +1,30 @@
+PRINT 4 of the trial branch: R4, the lip shade row's first count on the turned head, read with the made pair as it is
+(lead's B5343 (1), ruling (i)). Clock read: 2:01:08 PM Mountain, Dec 9. Nothing placed.
+
+BESIDE THE COUNT, as ruled: bar P2 of pair_before_shade.bars.txt is NOT MET on film. lip_shade.py of b79ccfcb on the made
+film file gives 32510333449ce94ec4319aa50d56826e16446666, not the placed ce2108cbbc380eef25c1ad16bf692e433231bf95: one
+point, film's 5830, whose jawOpen move in y crossed the tool's -0.004 m when 0db74d3a8 moved 29 points (-0.004060
+before, -0.003772 placed); the placed file holds it unshaded (157,52,44), the tool as it stands would shade it. The made
+pair is the placed pair less the shade the placed file holds (422 points film, 45 rough; P1 MET, 0 bytes outside
+COLOR_0), not the tool's own before. Rough: P2 equal.
+
+THE TWO LIT DRAWS of the made pair, /tmp/vh/draw4.sh, one at a time, game a47f466e, drawer proofb29.mjs 1f6c3531...:
+  rough  1:58:49 to 1:59:11 PM, exit 0, 21 s; before: memory 7,176 MB, root 3,040 MB, /dev/shm 3,979 MB (empty);
+         file blob e2ebf99d; still 968,701 B sha256 33816e88d6362cf1...
+  film   1:59:15 to 2:00:28 PM, exit 0, 73 s; before: memory 7,191 MB, root 3,040 MB, /dev/shm 3,979 MB (empty);
+         file blob edfef60b; still 997,622 B sha256 c7ee9ff8fc008237...
+  The placed pair's lit stills are those of print 3 (rough 8a6d8bdf..., film 1e4a9ea1...).
+
+THE ROW (lip_shade_row.py of the trial branch, blob 1065606c, with LIP_SHADE_ROW_BY_FACE=1; boxes as cut by face_place.py:
+film left [340,402,495,522], upper [495,402,619,522], right [619,402,750,522]; rough left [336,402,493,522], upper
+[493,402,619,522], right [619,402,752,522]; the made case S3 MET on these boxes, print 2). MEASURED:
+  film   pxChangedOutsideTheBoxes 0 (bar 0)        theLinesOwnPointsChanged 0 of 424 (bar 0)        row met
+         no bar: px changed at all 386; in the boxes left 265, right 117, upper 4; under the lower row 0;
+         points changed 422, none that the file does not name as skin behind
+  rough  pxChangedOutsideTheBoxes 0 (bar 0)        theLinesOwnPointsChanged 0 of 73 (bar 0)         row met
+         no bar: px changed at all 145; in the boxes left 19, right 63, upper 63; under the lower row 0;
+         points changed 45, none that the file does not name as skin behind
+  R4's two bars of 0: MET on both tiers on the turned head (game a47f466e), read with the made pair, P2 NOT MET on film
+  beside it. P3 (the line's own points keep their colour): 0 of 424 and 0 of 73. MET.
+Record and picture beside this print: lip_shade_row.1b70922b.made_placed.ona47f466e.record.json and .jpg (a tier a row:
+before, after, the px that differ in white; no word on it).
