@@ -3055,3 +3055,39 @@ describe("Donnie's upper lip's foot by the head's own points: the laugh's hold a
     });
   }
 });
+
+/**
+ * B4327 (4), row first: the corner pit at the laugh's hold (12 px of the mouth's hollow and gums beside the picture-right corner on
+ * film ecafd11e, the row above) is given to the head by both prints: the second mouth's (Report 125: his 11 px lie inside the skin's
+ * own opening, no skin of the corner covers them) and corner_slit_by_points.py's (the skin's own edge, the loop the mouth's piece
+ * hangs on, stands open 1.46, 1.51, 1.55, 1.08 mm at 0.5, 1, 1.5, 2 mm inside the picture-right corner at the hold, and 0.36, 0.47,
+ * 0.52, 0.05 at picture left, where the page shows no px of the piece; at rest 0.42, 0.76, 0.82, 0.13 and 0.45, 0.86, 1.15, 0.49).
+ * THE BAR IS THE SECOND BUILDER'S, written before any mend, for the lead to take or to set otherwise: at the hold as the join's
+ * tip 01cede1a lays it (smile 0.75, cheekSquint 0.5, mouthLowerDown 0.4, no jaw), on the film head's fitted file, the skin's edge
+ * stands open by no more than 0.6 mm (1 px from the seat at 26.3, where 1 mm is 1.70 px; picture left stands under it) at 0.5, 1,
+ * 1.5 and 2 mm inside each corner. Film alone: the rough's loop lies behind the lips' roll and is not a thing seen (its page row
+ * above reads 0). It is a rule on points for THIS hold: if the faces' file gives the hold a jaw the corner opens by the jaw and the
+ * row is to be read on that hold anew before any mend. It does not say how the corner looks; the page's row above says what is seen.
+ */
+describe("Donnie's lips' skin beside the mouth corners at the laugh's hold stands open by no more than 0.6 mm (B4327 (4))", () => {
+  const file = `${DIR}/second_builder/corner_slit_by_points_fitted.json`;
+  const doc = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null;
+  for (const side of ["pictureRight", "pictureLeft"]) {
+    it(`film, the laugh's hold as the join's tip lays it, the corner at ${side === "pictureRight" ? "picture right" : "picture left"}: the skin's own edge stands open by no more than 0.6 mm at 0.5, 1, 1.5 and 2 mm inside the corner, read by points on this head file's fitted file`, () => {
+      expect(doc, `no ${file}`).toBeTruthy();
+      const rec = `${DIR}/fitted_by_the_joins_fit_film.json`;
+      expect(existsSync(rec), `no ${rec}`).toBe(true);
+      const f = JSON.parse(readFileSync(rec, "utf8"));
+      const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.film.glb`)).digest("hex");
+      expect(f.raw.sha256, "the fitted file is made from this folder's film head").toBe(own);
+      const t = doc.tiers?.film;
+      expect(t && t.sha256 === f.fitted.sha256, `no reading of the fitted file ${f.fitted.sha256.slice(0, 8)} in ${file}`).toBeTruthy();
+      expect(doc.faces.hold).toEqual({ mouthSmileLeft: 0.75, mouthSmileRight: 0.75, cheekSquintLeft: 0.5, cheekSquintRight: 0.5, mouthLowerDownLeft: 0.4, mouthLowerDownRight: 0.4 });
+      const o = t.faces.hold[side].openMmAtMmInsideTheCorner;
+      const at = ["0.5", "1", "1.5", "2"].map((k) => o[k]);
+      console.log(`donnie tripo head, film fitted ${t.sha256.slice(0, 8)}, the laugh's hold, ${side}: the skin's edge stands open ${JSON.stringify(at)} mm at 0.5, 1, 1.5, 2 mm inside the corner (bar: each no more than 0.6); widest within 8 mm ${t.faces.hold[side].widestOpenMmWithin8Mm}`);
+      for (const v of at) expect(typeof v).toBe("number");
+      expect(Math.max(...at)).toBeLessThanOrEqual(0.6);
+    });
+  }
+});
