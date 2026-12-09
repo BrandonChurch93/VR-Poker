@@ -1,0 +1,179 @@
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no piece is sent to a place where it would lie nearer than 3 mm to the ranking card or the house card: the heap's first 60 places asked for a stack
+[potfree] of the heap's first 60 places 13 put a stack's outline nearer than 3 mm to one of the two cards; asked, 0 of the 60 answers are that near; the least gap of an answer 38.9 mm
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > the men's fifteen stacks pushed on the table as it is set up: none is sent to a place nearer than 3 mm to either card, and no two to one place
+[potfree] each piece's outline where it was sent, from the nearer of the two cards, mm: stack.Donnie.14 38.9, stack.Donnie.12 80.5, stack.Donnie.13 44.9, stack.Donnie.10 29.9, stack.Donnie.11 41.3, stack.Vince.14 70.3, stack.Vince.12 40.2, stack.Vince.13 44.6, stack.Vince.10 67.4, stack.Vince.11 56.7, stack.Sal.14 13.9, stack.Sal.12 6.9, stack.Sal.13 24.1, stack.Sal.10 52.8, stack.Sal.11 78.9
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > with the keys staked in the heap's middle and no place free of them, no piece is sent nearer than 3 mm to the ranking card or the house card: the men push 45 stacks
+[potfree] the keys staked in the middle, 45 stacks pushed by the men: 0 sent nearer than 3 mm to one of the two cards; the least gap 6.9 mm
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, while the night is made: warmFreePlace runs, and Math.hypot makes 0 bytes under it
+MEASURED night.first, seed 2, while the night is made: by V8's sampling 192.84 MB in all, 110.52 MB under warmFreePlace, 0.00 MB of those in Math.hypot (0 bytes); Math.hypot in the whole making 1.58 MB. Headset: UNKNOWN.
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no man's stack comes to lie into a stack of the player's that lies in the ring at (0, 0.09)
+[potfree] his own: his stack.You.14 at (0.0, 90.0) mm; each piece's outline from his, mm: stack.Donnie.14 20.3, stack.Donnie.12 81.4, stack.Donnie.13 6.7, stack.Donnie.10 52.2, stack.Donnie.11 44.9, stack.Vince.14 52.2, stack.Vince.12 89.1, stack.Vince.13 50.4, stack.Vince.10 35.2, stack.Vince.11 28.9, stack.Sal.14 14.4, stack.Sal.12 17.4, stack.Sal.13 88.1, stack.Sal.10 30.5, stack.Sal.11 58.0
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no man's stack comes to lie into a stack of the player's that lies in the ring at (0, 0.09) and is the pot's where it lies
+[potfree] taken where it lies: his stack.You.14 at (0.0, 90.0) mm; each piece's outline from his, mm: stack.Donnie.14 20.3, stack.Donnie.12 81.4, stack.Donnie.13 6.7, stack.Donnie.10 52.2, stack.Donnie.11 44.9, stack.Vince.14 52.2, stack.Vince.12 89.1, stack.Vince.13 50.4, stack.Vince.10 35.2, stack.Vince.11 28.9, stack.Sal.14 14.4, stack.Sal.12 17.4, stack.Sal.13 88.1, stack.Sal.10 30.5, stack.Sal.11 58.0
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no man's stack comes to lie into a stack of the player's that lies in the ring at (0.11, 0.045)
+[potfree] his own: his stack.You.14 at (110.0, 45.0) mm; each piece's outline from his, mm: stack.Donnie.14 12.6, stack.Donnie.12 99.3, stack.Donnie.13 11.8, stack.Donnie.10 21.3, stack.Donnie.11 36.7, stack.Vince.14 25.7, stack.Vince.12 3.7, stack.Vince.13 30.5, stack.Vince.10 46.6, stack.Vince.11 73.4, stack.Sal.14 33.0, stack.Sal.12 13.0, stack.Sal.13 6.7, stack.Sal.10 71.3, stack.Sal.11 37.0
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no man's stack comes to lie into a stack of the player's that lies in the ring at (0.11, 0.045) and is the pot's where it lies
+[potfree] taken where it lies: his stack.You.14 at (110.0, 45.0) mm; each piece's outline from his, mm: stack.Donnie.14 12.6, stack.Donnie.12 99.3, stack.Donnie.13 11.8, stack.Donnie.10 21.3, stack.Donnie.11 36.7, stack.Vince.14 25.7, stack.Vince.12 3.7, stack.Vince.13 30.5, stack.Vince.10 46.6, stack.Vince.11 73.4, stack.Sal.14 33.0, stack.Sal.12 13.0, stack.Sal.13 6.7, stack.Sal.10 71.3, stack.Sal.11 37.0
+
+ ❯ |unit| tests/table.potfree.test.ts (8 tests | 1 failed) 889ms
+     × with nothing of the player's in the ring each piece goes to potPlace(n), or from there on to the first place clear of the two low cards that no piece before it took 578ms
+     ✓ no piece is sent to a place where it would lie nearer than 3 mm to the ranking card or the house card: the heap's first 60 places asked for a stack 32ms
+     ✓ the men's fifteen stacks pushed on the table as it is set up: none is sent to a place nearer than 3 mm to either card, and no two to one place 43ms
+     ✓ with the keys staked in the heap's middle and no place free of them, no piece is sent nearer than 3 mm to the ranking card or the house card: the men push 45 stacks 89ms
+     ✓ no man's stack comes to lie into a stack of the player's that lies in the ring at (0, 0.09) 59ms
+     ✓ no man's stack comes to lie into a stack of the player's that lies in the ring at (0, 0.09) and is the pot's where it lies 25ms
+     ✓ no man's stack comes to lie into a stack of the player's that lies in the ring at (0.11, 0.045) 19ms
+     ✓ no man's stack comes to lie into a stack of the player's that lies in the ring at (0.11, 0.045) and is the pot's where it lies 41ms
+ ✓ |unit| tests/table.layout.test.ts (11 tests) 184ms
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, 7200 ticks: changedSince is called, makes 0 arrays, 0 objects and 0 pushes, and under 7.3 MB; stepLetGoRest makes under 8.3 MB
+MEASURED night.first, seed 2, 7200 ticks (silent lengths, captions off; the counters in changedSince are in the code while the MB are read): changedSince called 7200 times; it made 0 arrays, 0 objects, 0 pushes; by V8's sampling the night made 569.00 MB, 2.96 MB of them in changedSince and 0.94 MB in stepLetGoRest. Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: freeBesideStanding makes at most 4 empty lists a call, and under 1.36 MB in its own frame
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up (the counters in freeBesideStanding are in the code while the MB are read): 48 free-place calls in 61 ms, freeBesideStanding called 86 times; it made 172 empty lists (2.0 a call); by V8's sampling the pass made 6.90 MB, 0.28 MB of them in freeBesideStanding's own frame. Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: footprintOf makes at most 8 lists with something in them a call, and under 8.1 MB in its own frame and in the walks it starts
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up (the counters in footprintOf are in the code while the MB are read): 48 free-place calls, footprintOf called 3710 times; it made 3568 lists with something in them (1.0 a call) and 446 empty; by V8's sampling the pass made 6.97 MB, 0.64 MB of them in footprintOf's own frame and 0.00 MB in the walks it starts. Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: the frames a number of hyp2 comes back in (hyp2, segDist, gapBetween, depthBetween, shortOfGap) make under 2.56 MB
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up: 48 free-place calls; the frames a number of hyp2 comes back in made 0.68 MB (hyp2 0.34, segDist 0.00, gapBetween 0.08, depthBetween 0.05, shortOfGap 0.20), by V8's sampling (the bar: under 2.56 MB); the pass made 7.34 MB in all (Headset: UNKNOWN)
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: lack asks hyp2 at most 4.9 times a call where it is written
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up (the counters in lack are in the code while the MB are read): 48 free-place calls, lack called 3216 times; where it is written it asked hyp2 3025 times (0.9 a call; the bar: at most 4.9) and made 0 lists with something in them; by V8's sampling in Node the pass made 6.89 MB, 0.93 MB of them in lack's own frame (printed, not bound: see the head). Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: farthestCorner asks hyp2 0 times where it is written
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up: 48 free-place calls, farthestCorner called 7954 times; where it is written it asked hyp2 0 times (the bar: 0) and made 0 lists and 0 objects. No MB are read by this row (see the head). Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: lack asks footprintOf 0 times for the laid thing's outline
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up: 48 free-place calls, lack called 3216 times; it asked footprintOf 0 times (the bar: 0). No MB are read by this row (see the head). Headset: UNKNOWN.
+
+ ✓ |unit| tests/table.serve.places.test.ts (56 tests) 11625ms
+     ✓ lighter: the list in the file is the list its maker makes now  2770ms
+     ✓ glass: the list in the file is the list its maker makes now  400ms
+     ✓ beer: the list in the file is the list its maker makes now  466ms
+     ✓ dice: the list in the file is the list its maker makes now  1478ms
+     ✓ darts: the list in the file is the list its maker makes now  701ms
+     ✓ ball: the list in the file is the list its maker makes now  539ms
+     ✓ quarters: the list in the file is the list its maker makes now  439ms
+     ✓ hairspray: the list in the file is the list its maker makes now  488ms
+     ✓ flare: the list in the file is the list its maker makes now  676ms
+     ✓ bottle_rocket: the list in the file is the list its maker makes now  327ms
+     ✓ clippers: the list in the file is the list its maker makes now  469ms
+     ✓ tonic: the list in the file is the list its maker makes now  980ms
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: gapBetween asks segDist 0 times where it is written
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up: 48 free-place calls, gapBetween called 5829 times; where it is written it asked segDist 0 times (the bar: 0) and made 0 lists and 0 objects. No MB are read by this row (see the head). Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: what letGoShortAt gives back asks reachOf at most once for each call of letGoShortAt
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up: 48 free-place calls, letGoShortAt called 39 times; inside it and the function it gives back reachOf was asked 24 times (the bar: at most 1 a call of letGoShortAt). No MB are read by this row (see the head). Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: what letGoShortAt gives back asks groundAt 0 times
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up: 48 free-place calls, letGoShortAt called 39 times; inside it and the function it gives back groundAt was asked 0 times (the bar: 0). No MB are read by this row (see the head). Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: what letGoShortAt gives back starts no walk with for...of and asks hyp2 at most 6.4 times a place
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up: 48 free-place calls, letGoShortAt called 39 times and the function it gives back 1809 times; inside them 0 walks were started with for...of (the bar: 0) and hyp2 was asked 261 times (0.1 a place; the bar: at most 6.4). No MB are read by this row (see the head). Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: hullOf writes no list and no push, and makes under 1.56 MB in its own frame and in all it starts
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up (the counters in hullOf are in the code while the MB are read): 48 free-place calls, hullOf called 2272 times; where it is written it made 0 lists with something in them, 0 empty lists, 0 objects and 0 pushes; by V8's sampling the pass made 7.26 MB, 0.00 MB of them in hullOf's own frame and 0.02 MB in all it starts (0.00 MB of those in V8's sort). Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: standingFor makes at most 4 objects a call, none for a thing it reads, and under 0.65 MB in its own frame
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up (the counters in standingFor are in the code while the MB are read): 48 free-place calls, standingFor called 60 times; where it is written it made 240 objects (4.0 a call), 180 empty lists, 120 lists with something in them, and pushed 9408 times (156.8 a call); in its own frame 0.32 MB of 7.05 MB in all (V8's sampling, every 4096 bytes). Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: blockersOf asks blocker for no fixed place (under 21 askings a call), and blocker makes under 0.08 MB under it
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up (the counters in blockersOf are in the code while the MB are read): 48 free-place calls, blockersOf called 39 times; where it is written it asked blocker 9 times (0.2 a call), made 9 objects, 39 empty lists, 9 lists with something in them, and pushed 2024 times; blocker made 0.02 MB in its own frame under it, and blockersOf 0.03 MB in its own, of 6.91 MB in all (V8's sampling, every 4096 bytes). Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: laid makes no object and no list at a place where it is written, and under 0.72 MB in its own frame
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up (the counters in laid are in the code while the MB are read): 48 free-place calls, laid called 3216 times; where it is written it made 0 objects (0.0 a call), 0 empty lists and 0 lists with something in them (0.0 a call); in its own frame 0.00 MB of 7.00 MB in all (V8's sampling, every 4096 bytes). Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: lack makes no list and starts no walk with for...of at a place, and makes under 0.28 MB in its own frame
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up (the counters in lack are in the code while the MB are read): 48 free-place calls, lack called 3216 times; where it is written it made 0 lists with something in them (0.0 a call), 0 empty lists and 0 objects, and started 0 walks with for...of (0.0 a call); in its own frame 0.05 MB of 5.96 MB in all (V8's sampling, every 4096 bytes). Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: the function letGoShortAt gives back makes no list at a place, asks hyp2 at most 2.2 times a place, and makes under 0.14 MB in its own frame and hyp2's under it
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up (the counters in the function letGoShortAt gives back are in the code while the MB are read): 48 free-place calls, letGoShortAt called 39 times and the function it gives back 1770 times; where that one is written it made 0 lists with something in them (0.0 a place), 0 empty lists and 0 objects, and asked hyp2 245 times (0.1 a place; the bar: at most 2.2); by V8's sampling in Node the pass made 7.51 MB, 0.09 MB of them in its own frame and 0.00 MB in hyp2's under it, 0.09 MB the two (the bar: under 0.14). Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: blockersOf makes at most 2 lists and objects a call where it is written, starts no walk with for...of, and makes under 0.1 MB in its own frame
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up (the counters in blockersOf are in the code while the MB are read): 48 free-place calls, blockersOf called 39 times; where it is written it made 9 lists with something in them, 39 empty lists and 9 objects (a function written there counts as one each time it is made), 57 in all (1.5 a call; the bar: at most 2), pushed 2024 times, and started 0 walks with for...of (0.0 a call; the bar: 0); by V8's sampling in Node the pass made 7.45 MB, 0.06 MB of them in blockersOf's own frame (the bar: under 0.1). Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, from the night's start to the end of one pass of the warm calls, in a process of its own: the engine makes lack fast and throws that fast code away 0 times
+MEASURED night.first, seed 2, the night's start and one pass of the warm calls in a process of its own, nothing counted in the code, by V8's own trace: 48 free-place calls in the pass; lack made fast 2 times and its fast code thrown away 1 times (not a Smi at bytecode offset 1300). Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the same process and trace: the engine makes standingFor fast and throws that fast code away 0 times
+MEASURED night.first, seed 2, the night's start and one pass of the warm calls in a process of its own, nothing counted in the code, by V8's own trace: 48 free-place calls in the pass; standingFor made fast 1 times and its fast code thrown away 0 times. Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > when the rows above are done, this file's worker holds under half of the heap Node gives it
+MEASURED this file's worker when the rows above are done: 19 of the one files loaded, 448 MB of heap in use, of 2096 MB that Node gives it (the bar: under half, 1048 MB). Headset: UNKNOWN.
+
+ ❯ |unit| tests/table.steady-alloc.test.ts (22 tests | 1 failed) 23402ms
+     ✓ night.first of seed 2, while the night is made: warmFreePlace runs, and Math.hypot makes 0 bytes under it  1764ms
+     ✓ night.first of seed 2, 7200 ticks: changedSince is called, makes 0 arrays, 0 objects and 0 pushes, and under 7.3 MB; stepLetGoRest makes under 8.3 MB  3885ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: freeBesideStanding makes at most 4 empty lists a call, and under 1.36 MB in its own frame  1128ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: footprintOf makes at most 8 lists with something in them a call, and under 8.1 MB in its own frame and in the walks it starts  979ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: the frames a number of hyp2 comes back in (hyp2, segDist, gapBetween, depthBetween, shortOfGap) make under 2.56 MB  1041ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: lack asks hyp2 at most 4.9 times a call where it is written  949ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: farthestCorner asks hyp2 0 times where it is written  1018ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: lack asks footprintOf 0 times for the laid thing's outline  1064ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: gapBetween asks segDist 0 times where it is written  1223ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: what letGoShortAt gives back asks reachOf at most once for each call of letGoShortAt  897ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: what letGoShortAt gives back asks groundAt 0 times  926ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: what letGoShortAt gives back starts no walk with for...of and asks hyp2 at most 6.4 times a place  862ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: hullOf writes no list and no push, and makes under 1.56 MB in its own frame and in all it starts  911ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: standingFor makes at most 4 objects a call, none for a thing it reads, and under 0.65 MB in its own frame  908ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: blockersOf asks blocker for no fixed place (under 21 askings a call), and blocker makes under 0.08 MB under it  927ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: laid makes no object and no list at a place where it is written, and under 0.72 MB in its own frame  959ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: lack makes no list and starts no walk with for...of at a place, and makes under 0.28 MB in its own frame  995ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: the function letGoShortAt gives back makes no list at a place, asks hyp2 at most 2.2 times a place, and makes under 0.14 MB in its own frame and hyp2's under it  995ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: blockersOf makes at most 2 lists and objects a call where it is written, starts no walk with for...of, and makes under 0.1 MB in its own frame  943ms
+     × night.first of seed 2, from the night's start to the end of one pass of the warm calls, in a process of its own: the engine makes lack fast and throws that fast code away 0 times 1023ms
+     ✓ night.first of seed 2, the same process and trace: the engine makes standingFor fast and throws that fast code away 0 times 1ms
+     ✓ when the rows above are done, this file's worker holds under half of the heap Node gives it 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > with nothing of the player's in the ring each piece goes to potPlace(n), or from there on to the first place clear of the two low cards that no piece before it took
+AssertionError: piece 1 (stack.Donnie.12) from potPlace(1): expected 0.11143155202608471 to be less than 1e-9
+ ❯ tests/table.potfree.test.ts:91:115
+     89|       if (at0 === n0 + k) own++;
+     90|       const place = potPlace(at0).at;
+     91|       expect(Math.hypot(at[0] - place[0], at[1] - place[1]), `piece ${…
+       |                                                                                                                   ^
+     92|     });
+     93|     console.log(`[potfree] 15 pieces from the heap's place ${n0} on: $…
+ ❯ tests/table.potfree.test.ts:85:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, from the night's start to the end of one pass of the warm calls, in a process of its own: the engine makes lack fast and throws that fast code away 0 times
+AssertionError: times the engine threw lack's fast code away, with its reason: expected [ 'not a Smi at bytecode offset 1300' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "not a Smi at bytecode offset 1300",
++ ]
+
+ ❯ tests/table.steady-alloc.test.ts:1209:88
+    1207|     expect(asked, "free-place calls in the pass (6 things, 4 places, 2…
+    1208|     expect(made, `times the trace says ${LACK} was made fast (the coun…
+    1209|     expect(thrown, `times the engine threw ${LACK}'s fast code away, w…
+       |                                                                                        ^
+    1210|   });
+    1211|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 2 passed (4)
+      Tests  2 failed | 95 passed (97)
+   Start at  16:19:50
+   Duration  23.77s (transform 1.89s, setup 0ms, import 2.66s, tests 36.10s, environment 0ms)
+

@@ -1,0 +1,20 @@
+[compiling method 0x260914c89a71 <JSFunction isCard (sfi = 0x26b9546bd631)> (target TURBOFAN), mode: ConcurrencyMode::kConcurrent]
+[completed compiling 0x260914c89a71 <JSFunction isCard (sfi = 0x26b9546bd631)> (target TURBOFAN) - took 0.008, 0.345, 0.025 ms]
+[completed optimizing 0x260914c89a71 <JSFunction isCard (sfi = 0x26b9546bd631)> (target TURBOFAN)]
+[bailout (kind: deopt-eager, reason: not a Smi): begin. deoptimizing 0x2ac3e16bd7d1 <JSFunction lack (sfi = 0x1b82127fe41)>, 0x23d3f034cf51 <Code TURBOFAN>, opt id 80, bytecode offset 1300, deopt exit 55, FP to SP delta 184, caller SP 0x7ffd6e367cd8, pc 0x7fd94308f473]
+            ;;; deoptimize at <file:///tmp/tr/night.mjs:127856:65>
+  reading input frame lack => bytecode_offset=1300, args=4, height=30, retval=0(#0); inputs:
+      0: 0x2ac3e16bd7d1 ;  [fp -  32]  0x2ac3e16bd7d1 <JSFunction lack (sfi = 0x1b82127fe41)>
+      1: 0x03d8d84404e9 ;  [fp +  16]  0x03d8d84404e9 <undefined>
+      2: 0x0cb85cb75aa9 ;  [fp +  24]  0x0cb85cb75aa9 <HeapNumber -0.0193523>
+      3: 0x0cb85cb75a99 ;  [fp +  32]  0x0cb85cb75a99 <HeapNumber 0.0749501>
+      4: 0x03d8d84406b9 ;  [fp +  40]  0x03d8d84406b9 <false>
+              const card2 = every[i];
+              if (hyp2(card2.p[0] - c[0], card2.p[2] - c[1]) > r + reach[i] + 2 * lay) continue;
+              const clear = clearOf(asked7, atHome[i] === 1);
+              const deep2 = deepInCard(card2, card2.p[0], card2.p[2], t2, kind2, c[0], c[1], clear);
+              if (deep2 === 0) continue;
+              const gap = gapToCard(card2, t2, kind2, c[0], c[1]);
+              if (gap < clear) return one ? Math.min(deep2, gap > 0 ? clear - gap : clear + depthInCard(card2, t2, kind2, c[0], c[1])) : SHORT_UNREAD;
+            }
+          }
