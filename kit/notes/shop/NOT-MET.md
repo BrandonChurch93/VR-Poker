@@ -26,6 +26,10 @@ Written 9:33 AM MT, Dec 9, 2026 (by the clock; the first print of this file gave
   prints is made at 0.2100 0.7855 0.2555 and rests on the felt at y 0.7402 to 0.7427 with its outline (x 0.166
   to 0.254, z 0.202 to 0.309) 20.8 mm inside the outline of glass.You (at 0.2380 0.7825 0.3280, 78 mm across,
   its foot at y 0.7400), which does not move. 119 of 119 nights of the dropped print's print read the same.
+  MADE WIDER (10:15 AM MT; scratch/fg/printpile2.scratch.test.ts, text scratch/fg/printpile2.4c7230e3.txt; 3 shots
+  a night): the same places to the last figure, each print's outline on glass.You and on no other thing, in
+  night.later seeds 1987 and 2, night.first seeds 1987 and 2 and hand.deal seed 1987. In hand.whole seed 1987
+  no camera came into the room (UNKNOWN why; not read).
 - THE PRINTS LIE IN ONE PILE (same print): the 6 kept lie at one x and z, each 0.5 mm (a print's own thickness)
   above the last. STATED: one on another, not one in another. UNKNOWN whether a pile is wanted.
 - A SHOT HOLDS AN ORDER'S TAKING BY UP TO 16 TICKS (same print): an order pressed the tick before, on, or after a
@@ -39,7 +43,9 @@ Written 9:33 AM MT, Dec 9, 2026 (by the clock; the first print of this file gave
 - The bright end has no hot core.
 - The glow's look is not called met.
 - The hand-launch row: 2 ticks against 0.
-- Three glasses in one line share 11 against 10.
+- Three glasses in one line share 11 against 10. (10:15 AM MT: UNKNOWN where this line's row is: its words are in
+  no file of tests/ or src/ on 4c7230e3. Not printed. The same for "the hand-launch row: 2 ticks against 0":
+  tests/shop.rocketseam.test.ts of 51a3cc41a9 is not on 4c7230e3.)
 - A wrist at a man's head makes two sums in a step. THE PRINT (10:13 AM MT, Dec 9; MEASURED on 4c7230e3,
   scratch/fg/twosums.scratch.test.ts, text scratch/fg/twosums.4c7230e3.txt; night.later seed 1987, the right wrist
   led 40 ticks to 20 mm over each man's crown, held 120, led back 40, 60 at rest; every call of the three men's
