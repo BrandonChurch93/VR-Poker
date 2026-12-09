@@ -23,3 +23,11 @@ ad91a0d7e99d875f7379938c4981c598e092433d44a2c48cfe1772d5a2ce6e7e  VT89/vince-hea
 709e3650da838b240359c788813ddc38d306428b347693ba7d4d43428750cdc4  VT90/vince-head.film.glb
 346744ff32868145d3423c08e86e0afaa71c35accee5305b8355c91e57da068f  VT90/vince-head.rough.glb
 ```
+
+VT90R (added 11:15 AM MT, Dec 9; B5188 (3)): VT90L's recipe over Vince's new film head ce2108cb (agent/head-vince 7a0b7d32), the closing off; the fit with the
+closing on is the same film file byte for byte. Rough over pair n's b8de1b3f, VT90L's byte for byte. Not placed, not named, not offered. Reads:
+pipeline/mouth/trials/b5188/README.md on agent/mouth-inside-trials.
+```
+785e70658e24fb9282fb840a733567675e54112c4c642151992f0ec44ae1c053  VT90R/vince-head.film.glb
+ad91a0d7e99d875f7379938c4981c598e092433d44a2c48cfe1772d5a2ce6e7e  VT90R/vince-head.rough.glb
+```
