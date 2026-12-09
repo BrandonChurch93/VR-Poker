@@ -1,0 +1,12 @@
+../follow3/out.h19n.txt (A) Vince file steps [0.0, 0.0, 6.85, 16.41, 18.62, 9.34] sum 51.22 | drawn steps today [0.0, 0.0, 6.85, 12.63, 16.0, 7.93] sum 43.41
+   (a) even shares of the DRAWN way : drawn steps [7.173, 7.235, 6.96, 7.235, 7.234, 7.235] sum 43.07 | inside 6.9 to 7.3: 6 of 6
+      wrist ahead of today on that step [7.17, 13.85, 14.52, 9.45, 0.69, 0.0]
+      height (world y) of the wrist on the steps [847.0, 842.5, 841.5, 841.9, 845.2, 848.5, 851.6] today [847.0, 847.0, 847.0, 842.5, 840.9, 848.2, 851.6]
+      with each printed place moved by up to 0.05 mm (2,000 draws): least [7.139, 7.208, 6.932, 7.208, 7.208, 7.208] most [7.216, 7.265, 6.988, 7.265, 7.264, 7.265]
+   (b) all six straight steps equal : drawn steps [7.176, 7.176, 7.176, 7.176, 7.176, 7.176] sum 43.05 | inside 6.9 to 7.3: 6 of 6
+      wrist ahead of today on that step [7.18, 13.79, 14.67, 9.57, 0.75, 0.0]
+      height (world y) of the wrist on the steps [847.0, 842.5, 841.5, 842.0, 845.3, 848.5, 851.6] today [847.0, 847.0, 847.0, 842.5, 840.9, 848.2, 851.6]
+      with each printed place moved by up to 0.05 mm (2,000 draws): least [7.149, 7.149, 7.149, 7.149, 7.149, 7.149] most [7.208, 7.208, 7.208, 7.208, 7.208, 7.208]
+   next step after the n-th (clip own): 0.0
+../follow3/out.h19n.txt (A) Donnie file steps [7.21, 7.35, 5.42, 5.39, 2.41, 43.83] sum 71.61 | drawn steps today [8.32, 8.58, 5.5, 5.44, 2.6, 43.92] sum 74.37
+   the file does not stand on the first two steps: the form does nothing

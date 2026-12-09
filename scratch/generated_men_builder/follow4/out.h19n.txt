@@ -1,0 +1,171 @@
+tier rough; TABLE.feltY 740.000 mm, feltRadius 517.000, REACH.railM 12.000, wristOverM 15.000, clearM 0.500, stillM 4.000, easeSteps 4; n at most 6
+
+== Vince: pads' vertices 229; push clips vince.action.call.1, vince.action.call.2, vince.action.call.3, vince.action.push-a-bet.1, vince.action.push-a-bet.2, vince.action.push-a-bet.3, vince.action.raise.1, vince.action.raise.2, vince.action.raise.3
+
+-- vince.action.call.1: 22 steps, pairs [[3,10]]
+  grab 0 (let go 10), n 4: file steps after 0.000, 2.843, 8.182, 13.541
+     reach's share on the steps 1.000, 0.750, 0.500, 0.250, 0.000; low (pads' lowest less wrist) -61.582, -61.582, -61.291, -60.521, -59.434
+     floor for the wrist of each step's own pose 802.082, 802.082, 801.791, 801.021, 799.934; file wrist height 846.988, 846.988, 844.437, 837.100, 824.999
+     DRAWN today (file with the share of the lift): steps 0.000, 2.843, 8.182, 13.541 sum 24.565; places [-451.11,846.99,85.21] [-451.11,846.99,85.21] [-450.93,844.44,86.45] [-450.62,837.10,90.06] [-450.78,825.00,96.13]
+     FORM, all 4 straight steps equal: 6.141, 6.141, 6.141, 6.141 (c 6.141); heights 846.988, 841.479, 835.975, 830.487, 824.999
+     the form's wrist UNDER the floor of the step's own pose by 0.000, 0.000, 0.000, 0.000, 0.000 mm; ahead of today's by 0.000, 6.141, 9.439, 7.400, 0.000
+     the same with each step's own floor laid on after: steps 6.141, 6.141, 6.141, 6.141
+
+-- vince.action.call.2: 26 steps, pairs [[3,15]]
+  grab 0 (let go 15), n 4: file steps after 2.843, 8.182, 13.541, 19.348
+     reach's share on the steps 1.000, 0.750, 0.500, 0.250, 0.000; low (pads' lowest less wrist) -61.582, -61.291, -60.521, -59.434, -58.189
+     floor for the wrist of each step's own pose 802.082, 801.791, 801.021, 799.934, 798.689; file wrist height 846.988, 844.437, 837.100, 824.999, 807.874
+     DRAWN today (file with the share of the lift): steps 2.843, 8.182, 13.541, 19.348 sum 43.914; places [-451.11,846.99,85.21] [-450.93,844.44,86.45] [-450.62,837.10,90.06] [-450.78,825.00,96.13] [-452.28,807.87,105.01]
+     FORM, all 4 straight steps equal: 10.977, 10.977, 10.977, 10.977 (c 10.977); heights 846.988, 837.142, 827.332, 817.590, 807.874
+     the form's wrist UNDER the floor of the step's own pose by 0.000, 0.000, 0.000, 0.000, 0.000 mm; ahead of today's by 0.000, 8.135, 10.930, 8.371, 0.000
+     the same with each step's own floor laid on after: steps 10.977, 10.977, 10.977, 10.977
+
+-- vince.action.call.3: 24 steps, pairs [[4,12]]
+  grab 0 (let go 12), n 4: file steps after 0.000, 2.843, 8.182, 13.541
+     reach's share on the steps 1.000, 0.750, 0.500, 0.250, 0.000; low (pads' lowest less wrist) -61.582, -61.582, -61.291, -60.521, -59.434
+     floor for the wrist of each step's own pose 802.082, 802.082, 801.791, 801.021, 799.934; file wrist height 846.988, 846.988, 844.437, 837.100, 824.999
+     DRAWN today (file with the share of the lift): steps 0.000, 2.843, 8.182, 13.541 sum 24.565; places [-451.11,846.99,85.21] [-451.11,846.99,85.21] [-450.93,844.44,86.45] [-450.62,837.10,90.06] [-450.78,825.00,96.13]
+     FORM, all 4 straight steps equal: 6.141, 6.141, 6.141, 6.141 (c 6.141); heights 846.988, 841.479, 835.975, 830.487, 824.999
+     the form's wrist UNDER the floor of the step's own pose by 0.000, 0.000, 0.000, 0.000, 0.000 mm; ahead of today's by 0.000, 6.141, 9.439, 7.400, 0.000
+     the same with each step's own floor laid on after: steps 6.141, 6.141, 6.141, 6.141
+
+-- vince.action.push-a-bet.1: 22 steps, pairs [[3,10]]
+  grab 0 (let go 10), n 4: file steps after 0.000, 2.843, 8.182, 13.541
+     reach's share on the steps 1.000, 0.750, 0.500, 0.250, 0.000; low (pads' lowest less wrist) -61.582, -61.582, -61.291, -60.521, -59.434
+     floor for the wrist of each step's own pose 802.082, 802.082, 801.791, 801.021, 799.934; file wrist height 846.988, 846.988, 844.437, 837.100, 824.999
+     DRAWN today (file with the share of the lift): steps 0.000, 2.843, 8.182, 13.541 sum 24.565; places [-451.11,846.99,85.21] [-451.11,846.99,85.21] [-450.93,844.44,86.45] [-450.62,837.10,90.06] [-450.78,825.00,96.13]
+     FORM, all 4 straight steps equal: 6.141, 6.141, 6.141, 6.141 (c 6.141); heights 846.988, 841.479, 835.975, 830.487, 824.999
+     the form's wrist UNDER the floor of the step's own pose by 0.000, 0.000, 0.000, 0.000, 0.000 mm; ahead of today's by 0.000, 6.141, 9.439, 7.400, 0.000
+     the same with each step's own floor laid on after: steps 6.141, 6.141, 6.141, 6.141
+
+-- vince.action.push-a-bet.2: 26 steps, pairs [[3,15]]
+  grab 0 (let go 15), n 4: file steps after 2.843, 8.182, 13.541, 19.348
+     reach's share on the steps 1.000, 0.750, 0.500, 0.250, 0.000; low (pads' lowest less wrist) -61.582, -61.291, -60.521, -59.434, -58.189
+     floor for the wrist of each step's own pose 802.082, 801.791, 801.021, 799.934, 798.689; file wrist height 846.988, 844.437, 837.100, 824.999, 807.874
+     DRAWN today (file with the share of the lift): steps 2.843, 8.182, 13.541, 19.348 sum 43.914; places [-451.11,846.99,85.21] [-450.93,844.44,86.45] [-450.62,837.10,90.06] [-450.78,825.00,96.13] [-452.28,807.87,105.01]
+     FORM, all 4 straight steps equal: 10.977, 10.977, 10.977, 10.977 (c 10.977); heights 846.988, 837.142, 827.332, 817.590, 807.874
+     the form's wrist UNDER the floor of the step's own pose by 0.000, 0.000, 0.000, 0.000, 0.000 mm; ahead of today's by 0.000, 8.135, 10.930, 8.371, 0.000
+     the same with each step's own floor laid on after: steps 10.977, 10.977, 10.977, 10.977
+
+-- vince.action.push-a-bet.3: 31 steps, pairs [[3,9],[15,20]]
+  grab 0 (let go 9), n 6: file steps after 0.000, 0.000, 6.839, 16.423, 18.619, 9.309
+     reach's share on the steps 1.000, 1.000, 1.000, 1.000, 1.000, 1.000, 1.000; low (pads' lowest less wrist) -61.582, -61.582, -61.582, -74.789, -100.403, -107.715, -111.138
+     floor for the wrist of each step's own pose 802.082, 802.082, 802.082, 815.289, 840.903, 848.215, 851.638; file wrist height 846.988, 846.988, 846.988, 842.521, 831.855, 819.850, 813.881
+     DRAWN today (file with the share of the lift): steps 0.000, 0.000, 6.839, 12.592, 16.000, 7.922 sum 43.352; places [-451.11,846.99,85.21] [-451.11,846.99,85.21] [-451.11,846.99,85.21] [-454.94,842.52,81.72] [-464.17,840.90,73.31] [-474.78,848.21,63.83] [-480.16,851.64,59.13]
+     FORM, all 6 straight steps equal: 7.166, 7.166, 7.166, 7.166, 7.166, 7.166 (c 7.166); heights 846.988, 842.471, 841.550, 842.010, 845.285, 848.541, 851.638
+     the form's wrist UNDER the floor of the step's own pose by 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000 mm; ahead of today's by 0.000, 7.166, 13.788, 14.652, 9.589, 0.756, 0.000
+     the same with each step's own floor laid on after: steps 7.166, 7.166, 7.166, 7.166, 7.166, 7.166
+     (the next grab's touch is step 15: 6 after this let go)
+  grab 1 (let go 20), n 4: file steps after 2.843, 8.182, 13.541, 19.348
+     reach's share on the steps 1.000, 0.750, 0.500, 0.250, 0.000; low (pads' lowest less wrist) -61.582, -61.291, -60.521, -59.434, -58.189
+     floor for the wrist of each step's own pose 802.082, 801.791, 801.021, 799.934, 798.689; file wrist height 846.988, 844.437, 837.100, 824.999, 807.874
+     DRAWN today (file with the share of the lift): steps 2.843, 8.182, 13.541, 19.348 sum 43.914; places [-451.11,846.99,85.21] [-450.93,844.44,86.45] [-450.62,837.10,90.06] [-450.78,825.00,96.13] [-452.28,807.87,105.01]
+     FORM, all 4 straight steps equal: 10.977, 10.977, 10.977, 10.977 (c 10.977); heights 846.988, 837.142, 827.332, 817.590, 807.874
+     the form's wrist UNDER the floor of the step's own pose by 0.000, 0.000, 0.000, 0.000, 0.000 mm; ahead of today's by 0.000, 8.135, 10.930, 8.371, 0.000
+     the same with each step's own floor laid on after: steps 10.977, 10.977, 10.977, 10.977
+
+-- vince.action.raise.1: 35 steps, pairs [[3,10],[17,23]]
+  grab 0 (let go 10), n 6: file steps after 0.000, 0.000, 0.000, 6.839, 16.423, 18.619
+     reach's share on the steps 1.000, 1.000, 1.000, 1.000, 1.000, 1.000, 1.000; low (pads' lowest less wrist) -61.582, -61.582, -61.582, -61.582, -74.789, -100.403, -107.715
+     floor for the wrist of each step's own pose 802.082, 802.082, 802.082, 802.082, 815.289, 840.903, 848.215; file wrist height 846.988, 846.988, 846.988, 846.988, 842.521, 831.855, 819.850
+     DRAWN today (file with the share of the lift): steps 0.000, 0.000, 0.000, 6.839, 12.592, 16.000 sum 35.431; places [-451.11,846.99,85.21] [-451.11,846.99,85.21] [-451.11,846.99,85.21] [-451.11,846.99,85.21] [-454.94,842.52,81.72] [-464.17,840.90,73.31] [-474.78,848.21,63.83]
+     FORM, all 6 straight steps equal: 5.845, 5.845, 5.845, 5.845, 5.845, 5.845 (c 5.845); heights 846.988, 843.170, 841.880, 841.129, 842.873, 845.544, 848.215
+     the form's wrist UNDER the floor of the step's own pose by 0.000, 0.000, 0.000, 0.000, 0.000, 0.000, 0.000 mm; ahead of today's by 0.000, 5.845, 11.341, 16.966, 16.326, 10.156, 0.000
+     the same with each step's own floor laid on after: steps 5.845, 5.845, 5.845, 5.845, 5.845, 5.845
+     (the next grab's touch is step 17: 7 after this let go)
+  grab 1 (let go 23), n 4: file steps after 0.000, 2.843, 8.182, 13.541
+     reach's share on the steps 1.000, 0.750, 0.500, 0.250, 0.000; low (pads' lowest less wrist) -61.582, -61.582, -61.291, -60.521, -59.434
+     floor for the wrist of each step's own pose 802.082, 802.082, 801.791, 801.021, 799.934; file wrist height 846.988, 846.988, 844.437, 837.100, 824.999
+     DRAWN today (file with the share of the lift): steps 0.000, 2.843, 8.182, 13.541 sum 24.565; places [-451.11,846.99,85.21] [-451.11,846.99,85.21] [-450.93,844.44,86.45] [-450.62,837.10,90.06] [-450.78,825.00,96.13]
+     FORM, all 4 straight steps equal: 6.141, 6.141, 6.141, 6.141 (c 6.141); heights 846.988, 841.479, 835.975, 830.487, 824.999
+     the form's wrist UNDER the floor of the step's own pose by 0.000, 0.000, 0.000, 0.000, 0.000 mm; ahead of today's by 0.000, 6.141, 9.439, 7.400, 0.000
+     the same with each step's own floor laid on after: steps 6.141, 6.141, 6.141, 6.141
+
+-- vince.action.raise.2: 28 steps, pairs [[3,16]]
+  grab 0 (let go 16), n 4: file steps after 0.000, 2.843, 8.182, 13.541
+     reach's share on the steps 1.000, 0.750, 0.500, 0.250, 0.000; low (pads' lowest less wrist) -61.582, -61.582, -61.291, -60.521, -59.434
+     floor for the wrist of each step's own pose 802.082, 802.082, 801.791, 801.021, 799.934; file wrist height 846.988, 846.988, 844.437, 837.100, 824.999
+     DRAWN today (file with the share of the lift): steps 0.000, 2.843, 8.182, 13.541 sum 24.565; places [-451.11,846.99,85.21] [-451.11,846.99,85.21] [-450.93,844.44,86.45] [-450.62,837.10,90.06] [-450.78,825.00,96.13]
+     FORM, all 4 straight steps equal: 6.141, 6.141, 6.141, 6.141 (c 6.141); heights 846.988, 841.479, 835.975, 830.487, 824.999
+     the form's wrist UNDER the floor of the step's own pose by 0.000, 0.000, 0.000, 0.000, 0.000 mm; ahead of today's by 0.000, 6.141, 9.439, 7.400, 0.000
+     the same with each step's own floor laid on after: steps 6.141, 6.141, 6.141, 6.141
+
+-- vince.action.raise.3: 28 steps, pairs [[9,16]]
+  grab 0 (let go 16), n 4: file steps after 0.000, 2.843, 8.182, 13.541
+     reach's share on the steps 1.000, 0.750, 0.500, 0.250, 0.000; low (pads' lowest less wrist) -61.582, -61.582, -61.291, -60.521, -59.434
+     floor for the wrist of each step's own pose 802.082, 802.082, 801.791, 801.021, 799.934; file wrist height 846.988, 846.988, 844.437, 837.100, 824.999
+     DRAWN today (file with the share of the lift): steps 0.000, 2.843, 8.182, 13.541 sum 24.565; places [-451.11,846.99,85.21] [-451.11,846.99,85.21] [-450.93,844.44,86.45] [-450.62,837.10,90.06] [-450.78,825.00,96.13]
+     FORM, all 4 straight steps equal: 6.141, 6.141, 6.141, 6.141 (c 6.141); heights 846.988, 841.479, 835.975, 830.487, 824.999
+     the form's wrist UNDER the floor of the step's own pose by 0.000, 0.000, 0.000, 0.000, 0.000 mm; ahead of today's by 0.000, 6.141, 9.439, 7.400, 0.000
+     the same with each step's own floor laid on after: steps 6.141, 6.141, 6.141, 6.141
+
+== Donnie: pads' vertices 242; push clips donnie.action.call.1, donnie.action.call.2, donnie.action.call.3, donnie.action.push-a-bet.1, donnie.action.push-a-bet.2, donnie.action.push-a-bet.3, donnie.action.raise.1, donnie.action.raise.2, donnie.action.raise.3
+
+-- donnie.action.call.1: 21 steps, pairs [[5,11]]
+  grab 0 (let go 11), n 3: file steps after 0.000, 5.417, 5.374, 2.386
+     reach's share on the steps 1.000, 0.750, 0.500, 0.250; low (pads' lowest less wrist) -82.367, -82.367, -82.532, -82.643
+     floor for the wrist of each step's own pose 822.867, 822.867, 823.032, 823.143; file wrist height 829.705, 829.705, 829.887, 830.135
+     DRAWN today (file with the share of the lift): steps 0.000, 5.417, 5.374 sum 10.791; places [432.61,829.70,-40.59] [432.61,829.70,-40.59] [427.31,829.89,-39.52] [422.13,830.13,-38.10]
+     FORM, all 3 straight steps equal: 3.596, 3.596, 3.596 (c 3.596); heights 829.705, 829.826, 829.969, 830.135
+     the form's wrist UNDER the floor of the step's own pose by 0.000, 0.000, 0.000, 0.000 mm; ahead of today's by 0.000, 3.596, 1.778, 0.000
+     the same with each step's own floor laid on after: steps 3.596, 3.596, 3.596
+
+-- donnie.action.call.2: 19 steps, pairs [[4,10]]
+  grab 0 (let go 10): file steps after 5.417, 5.374, 2.386, 43.800: the clip's wrist does not stand on the first two (or fewer than 3 steps): the form does nothing
+
+-- donnie.action.call.3: 23 steps, pairs [[6,12]]
+  grab 0 (let go 12), n 4: file steps after 0.000, 0.000, 5.417, 5.374
+     reach's share on the steps 1.000, 0.750, 0.500, 0.250, 0.000; low (pads' lowest less wrist) -82.367, -82.367, -82.367, -82.532, -82.643
+     floor for the wrist of each step's own pose 822.867, 822.867, 822.867, 823.032, 823.143; file wrist height 829.705, 829.705, 829.705, 829.887, 830.135
+     DRAWN today (file with the share of the lift): steps 0.000, 0.000, 5.417, 5.374 sum 10.791; places [432.61,829.70,-40.59] [432.61,829.70,-40.59] [432.61,829.70,-40.59] [427.31,829.89,-39.52] [422.13,830.13,-38.10]
+     FORM, all 4 straight steps equal: 2.698, 2.698, 2.698, 2.698 (c 2.698); heights 829.705, 829.795, 829.886, 830.010, 830.135
+     the form's wrist UNDER the floor of the step's own pose by 0.000, 0.000, 0.000, 0.000, 0.000 mm; ahead of today's by 0.000, 2.698, 5.395, 2.676, 0.000
+     the same with each step's own floor laid on after: steps 2.698, 2.698, 2.698, 2.698
+
+-- donnie.action.push-a-bet.1: 23 steps, pairs [[5,12]]
+  grab 0 (let go 12), n 4: file steps after 0.000, 0.000, 5.417, 5.374
+     reach's share on the steps 1.000, 0.750, 0.500, 0.250, 0.000; low (pads' lowest less wrist) -82.367, -82.367, -82.367, -82.532, -82.643
+     floor for the wrist of each step's own pose 822.867, 822.867, 822.867, 823.032, 823.143; file wrist height 829.705, 829.705, 829.705, 829.887, 830.135
+     DRAWN today (file with the share of the lift): steps 0.000, 0.000, 5.417, 5.374 sum 10.791; places [432.61,829.70,-40.59] [432.61,829.70,-40.59] [432.61,829.70,-40.59] [427.31,829.89,-39.52] [422.13,830.13,-38.10]
+     FORM, all 4 straight steps equal: 2.698, 2.698, 2.698, 2.698 (c 2.698); heights 829.705, 829.795, 829.886, 830.010, 830.135
+     the form's wrist UNDER the floor of the step's own pose by 0.000, 0.000, 0.000, 0.000, 0.000 mm; ahead of today's by 0.000, 2.698, 5.395, 2.676, 0.000
+     the same with each step's own floor laid on after: steps 2.698, 2.698, 2.698, 2.698
+
+-- donnie.action.push-a-bet.2: 21 steps, pairs [[4,10]]
+  grab 0 (let go 10), n 4: file steps after 0.000, 0.000, 5.417, 5.374
+     reach's share on the steps 1.000, 0.750, 0.500, 0.250, 0.000; low (pads' lowest less wrist) -82.367, -82.367, -82.367, -82.532, -82.643
+     floor for the wrist of each step's own pose 822.867, 822.867, 822.867, 823.032, 823.143; file wrist height 829.705, 829.705, 829.705, 829.887, 830.135
+     DRAWN today (file with the share of the lift): steps 0.000, 0.000, 5.417, 5.374 sum 10.791; places [432.61,829.70,-40.59] [432.61,829.70,-40.59] [432.61,829.70,-40.59] [427.31,829.89,-39.52] [422.13,830.13,-38.10]
+     FORM, all 4 straight steps equal: 2.698, 2.698, 2.698, 2.698 (c 2.698); heights 829.705, 829.795, 829.886, 830.010, 830.135
+     the form's wrist UNDER the floor of the step's own pose by 0.000, 0.000, 0.000, 0.000, 0.000 mm; ahead of today's by 0.000, 2.698, 5.395, 2.676, 0.000
+     the same with each step's own floor laid on after: steps 2.698, 2.698, 2.698, 2.698
+
+-- donnie.action.push-a-bet.3: 24 steps, pairs [[6,13]]
+  grab 0 (let go 13): file steps after 7.112, 7.376, 5.417, 5.374: the clip's wrist does not stand on the first two (or fewer than 3 steps): the form does nothing
+
+-- donnie.action.raise.1: 25 steps, pairs [[5,12]]
+  grab 0 (let go 12), n 3: file steps after 0.000, 0.000, 0.000, 0.000
+     reach's share on the steps 1.000, 0.750, 0.500, 0.250; low (pads' lowest less wrist) -80.940, -80.940, -80.940, -80.940
+     floor for the wrist of each step's own pose 821.440, 821.440, 821.440, 821.440; file wrist height 843.151, 843.151, 843.151, 843.151
+     DRAWN today (file with the share of the lift): steps 0.000, 0.000, 0.000 sum 0.000; places [437.27,843.15,-43.27] [437.27,843.15,-43.27] [437.27,843.15,-43.27] [437.27,843.15,-43.27]
+     FORM, all 3 straight steps equal: 0.000, 0.000, 0.000 (c 0.000); heights 843.151, 843.151, 843.151, 843.151
+     the form's wrist UNDER the floor of the step's own pose by 0.000, 0.000, 0.000, 0.000 mm; ahead of today's by 0.000, 0.000, 0.000, 0.000
+     the same with each step's own floor laid on after: steps 0.000, 0.000, 0.000
+
+-- donnie.action.raise.2: 23 steps, pairs [[5,11]]
+  grab 0 (let go 11), n 4: file steps after 3.658, 6.971, 3.861, 5.417
+     reach's share on the steps 1.000, 0.750, 0.500, 0.250, 0.000; low (pads' lowest less wrist) -80.940, -81.310, -81.998, -82.367, -82.532
+     floor for the wrist of each step's own pose 821.440, 821.810, 822.498, 822.867, 823.032; file wrist height 843.151, 839.810, 833.338, 829.705, 829.887
+     DRAWN today (file with the share of the lift): steps 3.658, 6.971, 3.861, 5.417 sum 19.906; places [437.27,843.15,-43.27] [435.92,839.81,-42.65] [433.67,833.34,-41.37] [432.61,829.70,-40.59] [427.31,829.89,-39.52]
+     FORM, all 4 straight steps equal: 4.888, 4.888, 4.888, 4.888 (c 4.888); heights 843.151, 838.667, 834.128, 829.722, 829.887
+     the form's wrist UNDER the floor of the step's own pose by 0.000, 0.000, 0.000, 0.000, 0.000 mm; ahead of today's by 0.000, 1.231, 0.851, 0.529, 0.000
+     the same with each step's own floor laid on after: steps 4.888, 4.888, 4.888, 4.888
+
+-- donnie.action.raise.3: 22 steps, pairs [[4,10]]
+  grab 0 (let go 10), n 4: file steps after 0.000, 0.000, 0.000, 7.184
+     reach's share on the steps 1.000, 0.750, 0.500, 0.250, 0.000; low (pads' lowest less wrist) -80.940, -80.940, -80.940, -80.940, -81.125
+     floor for the wrist of each step's own pose 821.440, 821.440, 821.440, 821.440, 821.625; file wrist height 843.151, 843.151, 843.151, 843.151, 841.442
+     DRAWN today (file with the share of the lift): steps 0.000, 0.000, 0.000, 7.184 sum 7.184; places [437.27,843.15,-43.27] [437.27,843.15,-43.27] [437.27,843.15,-43.27] [437.27,843.15,-43.27] [430.37,841.44,-42.24]
+     FORM, all 4 straight steps equal: 1.796, 1.796, 1.796, 1.796 (c 1.796); heights 843.151, 842.724, 842.296, 841.869, 841.442
+     the form's wrist UNDER the floor of the step's own pose by 0.000, 0.000, 0.000, 0.000, 0.000 mm; ahead of today's by 0.000, 1.796, 3.592, 5.388, 0.000
+     the same with each step's own floor laid on after: steps 1.796, 1.796, 1.796, 1.796
