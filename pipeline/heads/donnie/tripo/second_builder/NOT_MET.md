@@ -354,6 +354,15 @@ folder's own readings on the standing pair.
   tick 40's weights they stand 0.528 to 0.618 mm from their place
   on e5d84f06, +0.204 to +0.288 mm along the triangles' mean rest
   normal. No rest point moved.
+- WHERE (MEASURED on e4ee031d's head draw, ad hoc by me): the six
+  points lie in one place, rest x -32.6 to -35.4, y -91.4 to -92.9,
+  z 17.5 to 18.8 mm, the picture-left corner's lower side. STATED
+  by the second mouth (10:18 AM MT, Dec 9, his px lists and
+  trace_fine.py): on 657a61c8 the mouth's piece shows in row 378
+  of the far frame at x 439 to 462 and the bit is joined to it; on
+  e4ee031d and ecafd11e it shows there only from x 448 on, skin
+  triangles stand nearest at 439 to 447 (9893, 10221 to 10224,
+  9868, 9869, 9753), and the bit stands alone.
 - BARS, written before any build (a trial on the film alone,
   scratch, not placed; ONE lever: jawOpen's rows of step 3e1e7bad7
   at the lower lip there, the difference laid into viseme_aa
