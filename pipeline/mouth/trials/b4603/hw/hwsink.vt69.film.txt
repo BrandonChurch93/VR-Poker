@@ -1,0 +1,23 @@
+/tmp/vinB/VT69/vince-head.film.glb: 12 lower teeth; the fit's sink fromZ -8, toZ -20, 6 mm (the piece's mm; times 1.84 in the head); head z = 50.6 + 1.84 * piece z holds on the report's 8 teeth within 0.07 mm
+   check against lowstrip.py's own lower tops: the greatest difference over its columns 0.00 mm; the upper row's median seen height 11.77 mm
+   tooth | middle x, z at rest, head mm | piece z | sunk now, piece mm (the report's; reckoned) | columns where its top is the row's top and stands over the crest: x from, to | over the crest there: median, greatest mm
+    1 |  -31.8,   -5.4 |  -30.4 | 6.00; 6.00 | none | -
+    2 |  -31.1,    9.9 |  -22.1 | 6.00; 6.00 | none | -
+    3 |  -29.0,   21.4 |  -15.9 | 4.37; 4.38 | none | -
+    4 |  -23.3,   31.8 |  -10.2 | 0.53; 0.53 | -25.8 to -19.8 (6.5 mm) | +1.58, +1.99
+    5 |  -14.8,   38.8 |   -6.4 (by the line) | 0.00; 0.00 | -19.2 to -10.2 (9.5 mm) | +4.42, +4.65
+    6 |   -5.8,   42.0 |   -4.6 (by the line) | 0.00; 0.00 | -9.8 to -1.2 (9.0 mm) | +2.78, +3.36
+    7 |   +3.6,   41.6 |   -4.9 (by the line) | 0.00; 0.00 | -0.8 to +8.2 (9.5 mm) | +3.12, +3.82
+    8 |  +12.7,   38.3 |   -6.7 (by the line) | 0.00; 0.00 | +8.8 to +18.2 (10.0 mm) | +5.24, +5.51
+    9 |  +21.2,   31.3 |  -10.5 | 0.67; 0.67 | +18.8 to +24.8 (6.5 mm) | +2.71, +3.05
+   10 |  +26.9,   21.7 |  -15.7 | 4.26; 4.24 | none | -
+   11 |  +29.4,    9.8 |  -22.1 | 6.00; 6.00 | none | -
+   12 |  +30.0,   -5.8 |  -30.7 | 6.00; 6.00 | none | -
+   fromZ | each tooth's sink, piece mm, teeth 1 to 12 | width over the upper row's | x from, to | median height mm (over the upper row's median) | greatest mm | area over the upper row's
+      -8 | 6.00 6.00 4.38 0.53 0.00 0.00 0.00 0.00 0.67 4.24 6.00 6.00 | 0.773 | -25.8, +24.8 | 3.08 (0.262) | 5.51 | 0.212
+      -7 | 6.00 6.00 4.59 0.91 0.00 0.00 0.00 0.00 1.07 4.46 6.00 6.00 | 0.758 | -25.2, +24.2 | 3.10 (0.264) | 5.51 | 0.201
+      -6 | 6.00 6.00 4.76 1.30 0.02 0.00 0.00 0.04 1.46 4.65 6.00 6.00 | 0.712 | -24.2, +23.8 | 3.21 (0.272) | 5.44 | 0.189
+      -5 | 6.00 6.00 4.90 1.66 0.15 0.00 0.00 0.21 1.83 4.80 6.00 6.00 | 0.659 | -19.8, +23.2 | 3.25 (0.276) | 5.13 | 0.175
+      -4 | 6.00 6.00 5.02 2.00 0.37 0.03 0.06 0.45 2.17 4.93 6.00 6.00 | 0.598 | -19.2, +21.8 | 3.29 (0.280) | 4.69 | 0.159
+      -3 | 6.00 6.00 5.12 2.32 0.63 0.16 0.21 0.72 2.47 5.04 6.00 6.00 | 0.576 | -19.2, +18.2 | 3.01 (0.256) | 4.18 | 0.140
+      -2 | 6.00 6.00 5.21 2.60 0.91 0.35 0.42 1.00 2.75 5.14 6.00 6.00 | 0.568 | -19.2, +18.2 | 2.55 (0.217) | 3.66 | 0.119

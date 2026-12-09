@@ -1,0 +1,25 @@
+/tmp/vinB/VT69/vince-head.film.glb: 24524 points; shapes the file lacks: none; view 0 deg over the level; columns of 0.5 mm; a thing is seen from 0.2 mm
+  the pose: mouthSmileLeft 1, mouthSmileRight 1, mouthStretchLeft 0.45, mouthStretchRight 0.45, eyeSquintLeft 0.57, eyeSquintRight 0.57, cheekSquintLeft 0.5, cheekSquintRight 0.5, browInnerUp 0.9, noseSneerLeft 0.11, noseSneerRight 0.11, jawOpen 0.36, mouthLowerDownLeft 0.2, mouthLowerDownRight 0.2, mouthUpperUpLeft 0.14, mouthUpperUpRight 0.14
+  check against the faces' reader (its lip gap at this pose, the middle |x| < 8 mm): rim over crest here, the middle columns' mean 25.52 mm, least 25.07
+  the skin's triangles taken: 2203; the mouth open (rim over crest) across 66.0 mm, x -34.2 to +32.2
+  the upper row seen across 66.0 mm (x -34.2 to +32.2); over the film front cell's 270 px that is 0.244 mm a px
+  lower tops against the crest, the columns where the mouth is open and the lower row stands (66.0 mm): least -9.81, median +2.72, greatest +5.51 mm (plus = over the crest)
+  room between the lower tops and the upper tips at the pose: least 9.92, median 11.17 mm
+  at rest: the rows' nearest approach 0.36 mm; lower row's highest top y -108.76, upper row's lowest tip y -113.05 (the lower over the upper by +4.29 mm); front z upper 51.0, lower 46.2
+  | mm | raise of the lower row: strip mm, share of the upper row, median height mm, rows' approach at rest mm | drop of the lip's rim: strip mm, share, median height mm |
+  | 0.0 |  51.0, 0.773, 3.08,  0.36 |  51.0, 0.773, 3.08 |
+  | 0.5 |  51.5, 0.780, 3.58,  0.44 |  51.5, 0.780, 3.58 |
+  | 1.0 |  52.0, 0.788, 4.07,  0.60 |  52.0, 0.788, 4.07 |
+  | 1.5 |  52.5, 0.795, 4.55,  0.57 |  52.5, 0.795, 4.55 |
+  | 2.0 |  53.0, 0.803, 5.02,  0.50 |  53.0, 0.803, 5.02 |
+  | 2.5 |  53.5, 0.811, 5.49,  0.31 |  53.5, 0.811, 5.49 |
+  | 3.0 |  53.5, 0.811, 5.99,  0.36 |  53.5, 0.811, 5.99 |
+  | 3.5 |  54.0, 0.818, 6.49,  0.35 |  54.0, 0.818, 6.49 |
+  | 4.0 |  54.5, 0.826, 6.98,  0.54 |  54.5, 0.826, 6.98 |
+  | 4.5 |  55.0, 0.833, 7.47,  0.33 |  55.0, 0.833, 7.47 |
+  | 5.0 |  55.0, 0.833, 7.97,  0.40 |  55.0, 0.833, 7.97 |
+  | 5.5 |  55.5, 0.841, 8.46,  0.44 |  55.5, 0.841, 8.46 |
+  | 6.0 |  55.5, 0.841, 8.96,  0.57 |  55.5, 0.841, 8.96 |
+  least raise of the lower row for a share of 0.25 at 0.00 mm; 0.5 at 0.00 mm; 0.75 at 0.00 mm; the greatest share up to 12 mm: 1.000
+  least drop of the lip's rim for a share of 0.25 at 0.00 mm; 0.5 at 0.00 mm; 0.75 at 0.00 mm; the greatest share up to 12 mm: 1.136
+  as it stands: strip columns at x -25.8, -25.2, -24.8, -24.2, -23.8, -23.2, -22.8, -22.2, -21.8, -21.2, -20.8, -20.2, -19.8, -19.2, -18.8, -18.2, -17.8, -17.2, -16.8, -16.2, -15.8, -15.2, -14.8, -14.2, -13.8, -13.2, -12.8, -12.2, -11.8, -11.2, -10.8, -10.2, -9.8, -9.2, -8.8, -8.2, -7.8, -7.2, -6.8, -6.2, -5.8, -5.2, -4.8, -4.2, -3.8, -3.2, -2.8, -2.2, -1.8, -1.2, -0.8, -0.2, +0.2, +0.8, +1.2, +1.8, +2.2, +2.8, +3.2, +3.8, +4.2, +4.8, +5.2, +5.8, +6.2, +6.8, +7.2, +7.8, +8.2, +8.8, +9.2, +9.8, +10.2, +10.8, +11.2, +11.8, +12.2, +12.8, +13.2, +13.8, +14.2, +14.8, +15.2, +15.8, +16.2, +16.8, +17.2, +17.8, +18.2, +18.8, +19.2, +19.8, +20.2, +20.8, +21.2, +21.8, +22.2, +22.8, +23.2, +23.8, +24.2, +24.8

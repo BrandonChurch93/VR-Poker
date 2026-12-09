@@ -1,0 +1,39 @@
+lift 0 mm
+  axis 0 mm behind the row's front, 4 degrees: width 0.750 (x -24.8 to +24.2), greatest over greatest 0.38, area 0.182, 5 mm before the end 1.56 mm, lead-in 5.5 mm, tops over crest median +2.15 greatest +5.13
+  axis 0 mm behind the row's front, 6 degrees: width 0.705 (x -24.8 to +23.8), greatest over greatest 0.37, area 0.167, 5 mm before the end 1.61 mm, lead-in 3.0 mm, tops over crest median +2.02 greatest +4.98
+  axis 0 mm behind the row's front, 8 degrees: width 0.659 (x -22.8 to +23.2), greatest over greatest 0.36, area 0.154, 5 mm before the end 2.07 mm, lead-in 0.5 mm, tops over crest median +1.92 greatest +4.83
+  axis 0 mm behind the row's front, 10 degrees: width 0.621 (x -19.2 to +22.8), greatest over greatest 0.35, area 0.143, 5 mm before the end 2.96 mm, lead-in 0.0 mm, tops over crest median +1.79 greatest +4.68
+  axis 0 mm behind the row's front, 12 degrees: width 0.606 (x -19.2 to +22.2), greatest over greatest 0.33, area 0.133, 5 mm before the end 3.18 mm, lead-in 0.0 mm, tops over crest median +1.64 greatest +4.53
+  axis 0 mm behind the row's front, 14 degrees: width 0.576 (x -19.2 to +18.8), greatest over greatest 0.32, area 0.125, 5 mm before the end 4.06 mm, lead-in 0.0 mm, tops over crest median +1.47 greatest +4.38
+  axis 2.5 mm behind the row's front, 4 degrees: width 0.758 (x -25.2 to +24.2), greatest over greatest 0.39, area 0.193, 5 mm before the end 1.73 mm, lead-in 6.0 mm, tops over crest median +2.33 greatest +5.30
+  axis 2.5 mm behind the row's front, 6 degrees: width 0.742 (x -24.8 to +24.2), greatest over greatest 0.39, area 0.184, 5 mm before the end 1.31 mm, lead-in 5.0 mm, tops over crest median +2.29 greatest +5.24
+  axis 2.5 mm behind the row's front, 8 degrees: width 0.697 (x -24.2 to +23.8), greatest over greatest 0.38, area 0.175, 5 mm before the end 1.68 mm, lead-in 2.5 mm, tops over crest median +2.27 greatest +5.18
+  axis 2.5 mm behind the row's front, 10 degrees: width 0.652 (x -19.2 to +23.2), greatest over greatest 0.38, area 0.167, 5 mm before the end 2.25 mm, lead-in 0.0 mm, tops over crest median +2.24 greatest +5.12
+  axis 2.5 mm behind the row's front, 12 degrees: width 0.629 (x -19.2 to +23.2), greatest over greatest 0.37, area 0.161, 5 mm before the end 2.06 mm, lead-in 0.0 mm, tops over crest median +2.17 greatest +5.06
+  axis 2.5 mm behind the row's front, 14 degrees: width 0.614 (x -19.2 to +22.8), greatest over greatest 0.37, area 0.156, 5 mm before the end 2.98 mm, lead-in 0.0 mm, tops over crest median +2.09 greatest +5.00
+lift 1 mm
+  axis 0 mm behind the row's front, 4 degrees: width 0.773 (x -25.8 to +24.8), greatest over greatest 0.45, area 0.247, 5 mm before the end 2.69 mm, lead-in 1.0 mm, tops over crest median +3.15 greatest +6.13
+  axis 0 mm behind the row's front, 6 degrees: width 0.773 (x -25.8 to +24.8), greatest over greatest 0.44, area 0.231, 5 mm before the end 2.17 mm, lead-in 1.5 mm, tops over crest median +3.02 greatest +5.98
+  axis 0 mm behind the row's front, 8 degrees: width 0.758 (x -25.2 to +24.2), greatest over greatest 0.43, area 0.216, 5 mm before the end 1.53 mm, lead-in 6.0 mm, tops over crest median +2.92 greatest +5.83
+  axis 0 mm behind the row's front, 10 degrees: width 0.712 (x -24.8 to +23.8), greatest over greatest 0.42, area 0.201, 5 mm before the end 2.05 mm, lead-in 3.5 mm, tops over crest median +2.79 greatest +5.68
+  axis 0 mm behind the row's front, 12 degrees: width 0.689 (x -24.2 to +23.2), greatest over greatest 0.41, area 0.188, 5 mm before the end 2.53 mm, lead-in 2.5 mm, tops over crest median +2.64 greatest +5.53
+  axis 0 mm behind the row's front, 14 degrees: width 0.629 (x -19.2 to +23.2), greatest over greatest 0.40, area 0.176, 5 mm before the end 2.26 mm, lead-in 0.0 mm, tops over crest median +2.47 greatest +5.38
+  axis 2.5 mm behind the row's front, 4 degrees: width 0.773 (x -25.8 to +24.8), greatest over greatest 0.47, area 0.258, 5 mm before the end 2.86 mm, lead-in 0.5 mm, tops over crest median +3.33 greatest +6.30
+  axis 2.5 mm behind the row's front, 6 degrees: width 0.773 (x -25.8 to +24.8), greatest over greatest 0.46, area 0.248, 5 mm before the end 2.44 mm, lead-in 1.0 mm, tops over crest median +3.29 greatest +6.24
+  axis 2.5 mm behind the row's front, 8 degrees: width 0.765 (x -25.8 to +24.2), greatest over greatest 0.46, area 0.239, 5 mm before the end 1.88 mm, lead-in 1.5 mm, tops over crest median +3.27 greatest +6.18
+  axis 2.5 mm behind the row's front, 10 degrees: width 0.750 (x -24.8 to +24.2), greatest over greatest 0.45, area 0.229, 5 mm before the end 1.44 mm, lead-in 5.5 mm, tops over crest median +3.24 greatest +6.12
+  axis 2.5 mm behind the row's front, 12 degrees: width 0.720 (x -24.8 to +24.2), greatest over greatest 0.45, area 0.220, 5 mm before the end 1.00 mm, lead-in 3.5 mm, tops over crest median +3.17 greatest +6.06
+  axis 2.5 mm behind the row's front, 14 degrees: width 0.697 (x -24.2 to +23.2), greatest over greatest 0.44, area 0.212, 5 mm before the end 2.88 mm, lead-in 3.0 mm, tops over crest median +3.09 greatest +6.00
+lift 2 mm
+  axis 0 mm behind the row's front, 4 degrees: width 0.788 (x -26.2 to +25.2), greatest over greatest 0.53, area 0.313, 5 mm before the end 3.70 mm, lead-in 0.5 mm, tops over crest median +4.15 greatest +7.13
+  axis 0 mm behind the row's front, 6 degrees: width 0.780 (x -26.2 to +24.8), greatest over greatest 0.52, area 0.297, 5 mm before the end 3.17 mm, lead-in 0.5 mm, tops over crest median +4.02 greatest +6.98
+  axis 0 mm behind the row's front, 8 degrees: width 0.773 (x -25.8 to +24.8), greatest over greatest 0.50, area 0.281, 5 mm before the end 2.66 mm, lead-in 1.0 mm, tops over crest median +3.92 greatest +6.83
+  axis 0 mm behind the row's front, 10 degrees: width 0.773 (x -25.8 to +24.8), greatest over greatest 0.49, area 0.265, 5 mm before the end 2.13 mm, lead-in 1.0 mm, tops over crest median +3.79 greatest +6.68
+  axis 0 mm behind the row's front, 12 degrees: width 0.758 (x -25.2 to +24.2), greatest over greatest 0.48, area 0.250, 5 mm before the end 1.47 mm, lead-in 1.5 mm, tops over crest median +3.64 greatest +6.53
+  axis 0 mm behind the row's front, 14 degrees: width 0.720 (x -24.8 to +24.2), greatest over greatest 0.47, area 0.235, 5 mm before the end 0.93 mm, lead-in 3.5 mm, tops over crest median +3.47 greatest +6.38
+  axis 2.5 mm behind the row's front, 4 degrees: width 0.788 (x -26.2 to +25.2), greatest over greatest 0.54, area 0.324, 5 mm before the end 3.88 mm, lead-in 0.5 mm, tops over crest median +4.33 greatest +7.30
+  axis 2.5 mm behind the row's front, 6 degrees: width 0.788 (x -26.2 to +25.2), greatest over greatest 0.54, area 0.314, 5 mm before the end 3.40 mm, lead-in 0.5 mm, tops over crest median +4.29 greatest +7.24
+  axis 2.5 mm behind the row's front, 8 degrees: width 0.780 (x -26.2 to +24.8), greatest over greatest 0.53, area 0.304, 5 mm before the end 3.01 mm, lead-in 1.0 mm, tops over crest median +4.27 greatest +7.18
+  axis 2.5 mm behind the row's front, 10 degrees: width 0.773 (x -25.8 to +24.8), greatest over greatest 0.53, area 0.294, 5 mm before the end 2.57 mm, lead-in 1.0 mm, tops over crest median +4.24 greatest +7.12
+  axis 2.5 mm behind the row's front, 12 degrees: width 0.773 (x -25.8 to +24.8), greatest over greatest 0.52, area 0.284, 5 mm before the end 2.13 mm, lead-in 1.0 mm, tops over crest median +4.17 greatest +7.06
+  axis 2.5 mm behind the row's front, 14 degrees: width 0.758 (x -25.2 to +24.2), greatest over greatest 0.52, area 0.274, 5 mm before the end 1.56 mm, lead-in 1.0 mm, tops over crest median +4.09 greatest +7.00

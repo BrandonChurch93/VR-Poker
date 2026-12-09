@@ -1,0 +1,15 @@
+/tmp/vinB/VT69/vince-head.rough.glb: 6240 points; shapes named that the file lacks: none
+  lower row: 230 triangles in 12 teeth; the lip's points taken: 133; columns of 2.0 mm; the pose: mouthSmileLeft 1, mouthSmileRight 1, mouthStretchLeft 0.45, mouthStretchRight 0.45, eyeSquintLeft 0.57, eyeSquintRight 0.57, cheekSquintLeft 0.5, cheekSquintRight 0.5, browInnerUp 0.9, noseSneerLeft 0.11, noseSneerRight 0.11, jawOpen 0.36, mouthLowerDownLeft 0.2, mouthLowerDownRight 0.2, mouthUpperUpLeft 0.14, mouthUpperUpRight 0.14
+  tooth  1: middle x  -31.5 mm, 14.1 wide, top y -127.94, the lip's crest -123.10, top over the crest -4.84 mm, over the row's line -2.89, front z  -7.1
+  tooth  2: middle x  -30.2 mm, 14.3 wide, top y -129.58, the lip's crest -123.10, top over the crest -6.48 mm, over the row's line -4.53, front z   7.3
+  tooth  3: middle x  -28.3 mm, 15.9 wide, top y -126.87, the lip's crest -123.10, top over the crest -3.76 mm, over the row's line -1.81, front z  19.3
+  tooth  4: middle x  -23.2 mm, 16.7 wide, top y -120.84, the lip's crest -123.10, top over the crest +2.27 mm, over the row's line +4.22, front z  30.2
+  tooth  5: middle x  -14.6 mm, 13.2 wide, top y -120.94, the lip's crest -125.46, top over the crest +4.52 mm, over the row's line +4.11, front z  34.5
+  tooth  6: middle x   -6.0 mm, 10.5 wide, top y -123.24, the lip's crest -126.89, top over the crest +3.66 mm, over the row's line +1.81, front z  35.6
+  tooth  7: middle x    4.3 mm, 11.0 wide, top y -122.82, the lip's crest -126.89, top over the crest +4.08 mm, over the row's line +2.23, front z  35.5
+  tooth  8: middle x   13.1 mm, 13.5 wide, top y -120.82, the lip's crest -126.09, top over the crest +5.28 mm, over the row's line +4.24, front z  34.0
+  tooth  9: middle x   21.6 mm, 16.4 wide, top y -120.51, the lip's crest -124.68, top over the crest +4.17 mm, over the row's line +4.54, front z  29.4
+  tooth 10: middle x   26.5 mm, 15.6 wide, top y -127.04, the lip's crest -124.68, top over the crest -2.36 mm, over the row's line -1.99, front z  19.4
+  tooth 11: middle x   28.8 mm, 14.4 wide, top y -129.98, the lip's crest -124.68, top over the crest -5.29 mm, over the row's line -4.92, front z   7.1
+  tooth 12: middle x   30.4 mm, 14.8 wide, top y -127.89, the lip's crest -124.68, top over the crest -3.21 mm, over the row's line -2.84, front z  -7.7
+  teeth over the crest: 6 of 12: 4 (+2.27), 5 (+4.52), 6 (+3.66), 7 (+4.08), 8 (+5.28), 9 (+4.17); the greatest +5.28 mm at tooth 8
