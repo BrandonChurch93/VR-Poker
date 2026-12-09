@@ -1,0 +1,28 @@
+public/assets/men/vince-head.film.glb: fill points behind the lips: the line's own 170, off the line 82; FLAT triangles behind the lips with every fill corner the line's own 18, with a fill corner off the line 160
+public/assets/men/vince-head.film.glb, the widest speech laid over the rest's still: camera eye [0.0, 1.25, 0.898], aim [-0.859, 1.23, 0.0], 70 degrees, 1280 x 720; box x 600..690, y 350..410; 1 px is 2.14 mm at the lips
+  the opening (mouth parts nearest the eye): 930.69 px in area; columns with any 34.1 px; rows with any 34.6 px
+  the head's skin inside the opening: 0.09 px in area; by its triangle's kind: showing skin, its own paint 0.03; skin behind the lips, its own paint 0.06
+  by its corners' kind, px in area by weight: the line's own (not at the lower middle) 0.01; skin before the lips 0.08; of all these the unshaded fill points 0.00
+  unlit drawn luma of those sub-px: over 60: 0.09 px in area; over 100: 0.00; least 89, middle 94, greatest 96; they touch 1 px, x 625..625, y 377..377
+  the greatest run of such sub-px: down one column 0.75 px, across one row 0.12 px
+  the same of those over luma 60 alone: down one column 0.75 px, across one row 0.12 px
+  px in area a column, x 625..: 0.1
+public/assets/men/vince-head.film.glb: fill points behind the lips: the line's own 170, off the line 82; FLAT triangles behind the lips with every fill corner the line's own 18, with a fill corner off the line 160
+public/assets/men/vince-head.film.glb, the laugh's still as the page lays it (C6.21, tick 60 of the laugh): camera eye [0.0, 1.25, 0.898], aim [-0.859, 1.23, 0.0], 70 degrees, 1280 x 720; box x 585..680, y 345..395; 1 px is 2.17 mm at the lips
+  the opening (mouth parts nearest the eye): 489.31 px in area; columns with any 55.2 px; rows with any 19.2 px
+  the head's skin inside the opening: 0.00 px in area; by its triangle's kind: 
+  by its corners' kind, px in area by weight: ; of all these the unshaded fill points 0.00
+public/assets/men/vince-head.rough.glb: fill points behind the lips: the line's own 34, off the line 26; FLAT triangles behind the lips with every fill corner the line's own 1, with a fill corner off the line 41
+public/assets/men/vince-head.rough.glb, the widest speech laid over the rest's still: camera eye [0.0, 1.25, 0.898], aim [-0.859, 1.23, 0.0], 70 degrees, 1280 x 720; box x 600..690, y 350..410; 1 px is 2.13 mm at the lips
+  the opening (mouth parts nearest the eye): 913.11 px in area; columns with any 33.6 px; rows with any 35.2 px
+  the head's skin inside the opening: 0.44 px in area; by its triangle's kind: skin behind the lips, its own paint 0.44
+  by its corners' kind, px in area by weight: the line's own (not at the lower middle) 0.26; skin before the lips 0.18; of all these the unshaded fill points 0.00
+  unlit drawn luma of those sub-px: over 60: 0.44 px in area; over 100: 0.00; least 85, middle 95, greatest 99; they touch 2 px, x 628..628, y 368..369
+  the greatest run of such sub-px: down one column 1.25 px, across one row 0.50 px
+  the same of those over luma 60 alone: down one column 1.25 px, across one row 0.50 px
+  px in area a column, x 628..: 0.4
+public/assets/men/vince-head.rough.glb: fill points behind the lips: the line's own 34, off the line 26; FLAT triangles behind the lips with every fill corner the line's own 1, with a fill corner off the line 41
+public/assets/men/vince-head.rough.glb, the laugh's still as the page lays it (C6.21, tick 60 of the laugh): camera eye [0.0, 1.25, 0.898], aim [-0.859, 1.23, 0.0], 70 degrees, 1280 x 720; box x 585..680, y 345..395; 1 px is 2.16 mm at the lips
+  the opening (mouth parts nearest the eye): 500.19 px in area; columns with any 55.9 px; rows with any 18.9 px
+  the head's skin inside the opening: 0.00 px in area; by its triangle's kind: 
+  by its corners' kind, px in area by weight: ; of all these the unshaded fill points 0.00
