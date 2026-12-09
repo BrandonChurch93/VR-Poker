@@ -1,0 +1,53 @@
+# Makes tests/zz_donnierec.test.ts from the tree's own tests/table.throwman.test.ts: the same file with a
+# recorder laid over poseFan (cards.ts) and heldRound (things.ts) by vi.mock (the real ones are called), and
+# the tick written before each step. Nothing in src is changed. Out file: ZZ_OUT (outside the tree).
+import sys
+src = open('tests/table.throwman.test.ts').read()
+head = 'import { describe, expect, it } from "vitest";\n'
+assert src.count(head) == 1
+rec = r'''import { describe, expect, it, vi } from "vitest";
+import { writeFileSync } from "node:fs";
+const ZZ = vi.hoisted(() => ({ tick: -1, on: false, rows: [] as unknown[], calls: [] as unknown[] }));
+vi.mock("../src/scenes/table/things", async (importOriginal) => {
+  const m = (await importOriginal()) as Record<string, unknown>;
+  const real = m.heldRound as (...a: unknown[]) => number;
+  return {
+    ...m,
+    heldRound: (...a: unknown[]) => {
+      const was = [...(a[1] as number[])];
+      const out = a[2] as number[];
+      const outIn = [...out];
+      const went = real(...a);
+      if (ZZ.on && a[7] != null) ZZ.calls.push({ was, outIn, lagging: a[5], stepM: a[6], sits: a[8] ? [...(a[8] as number[])] : null, side: a[9], went, outOut: [...out] });
+      return went;
+    },
+  };
+});
+vi.mock("../src/scenes/table/cards", async (importOriginal) => {
+  const m = (await importOriginal()) as Record<string, unknown>;
+  const real = m.poseFan as (...a: unknown[]) => unknown;
+  return {
+    ...m,
+    poseFan: (...a: unknown[]) => {
+      const things = a[0] as { list: { kind: string; p: number[]; data: Record<string, unknown> }[] };
+      const fan = () => things.list.filter((t) => t.kind === "card" && t.data.seat === a[1] && t.data.spot === "fan").sort((x, y) => Number(x.data.slot) - Number(y.data.slot));
+      if (!ZZ.on || a[1] !== "You") return real(...a);
+      const before = JSON.parse(JSON.stringify(fan()));
+      ZZ.calls = [];
+      const r = real(...a);
+      const now = fan();
+      const mid = now[Math.floor(now.length / 2)];
+      ZZ.rows.push({ tick: ZZ.tick, hold: JSON.parse(JSON.stringify(a[2])), heldBy: a[3] ?? null, heads: a[4] === undefined ? "none" : JSON.parse(JSON.stringify((a[4] as unknown[]).map((h) => h ?? null))), before, after: now.map((t) => [...t.p]), markAfter: mid ? { roundX: mid.data.roundX ?? null, roundZ: mid.data.roundZ ?? null, roundSide: mid.data.roundSide ?? null } : null, held: ZZ.calls });
+      return r;
+    },
+  };
+});
+'''
+src = src.replace(head, rec)
+a = '      n.engine.step(1);\n      const c = fan();\n      const m = c[Math.floor(c.length / 2)];\n      const d = head();\n'
+assert src.count(a) == 1, src.count(a)
+src = src.replace(a, '      ZZ.tick = i;\n      ZZ.on = true;\n' + a.replace('      n.engine.step(1);\n', '      n.engine.step(1);\n      ZZ.on = false;\n'))
+b = '    return { said: true, n: cards, held, most, mostAt, inHead, ticks: LEAD + steps + 60, headMoved, off: m ? far3(m.p, end) : Infinity, least };\n'
+assert src.count(b) == 1
+src = src.replace(b, '    if (process.env.ZZ_OUT) writeFileSync(`${process.env.ZZ_OUT}.${man}.${(speed * 1000).toFixed(0)}.json`, JSON.stringify({ man, speed, LEAD, steps, most, mostAt, rows: ZZ.rows }));\n    console.log(`ZZREC ${man} ${(speed * 1000).toFixed(0)} mm a tick: ${ZZ.rows.length} calls of poseFan for the player written; the largest step ${(most * 1000).toFixed(2)} mm at tick ${mostAt}`);\n    ZZ.rows = [];\n' + b)
+open('tests/zz_donnierec.test.ts', 'w').write(src)

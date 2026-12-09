@@ -1,0 +1,33 @@
+import json, sys, math
+for f in sys.argv[1:]:
+    d = json.load(open(f)); rows = d['rows']
+    print(f"FILE {f}: {d['man']} {d['speed']*1000:.0f} mm a tick; LEAD {d['LEAD']}, steps {d['steps']}; largest step {d['most']*1000:.2f} mm at tick {d['mostAt']}; {len(rows)} calls")
+    prev = None
+    for r in rows:
+        n = len(r['after']); mid = n//2
+        a = r['after'][mid]; b = r['before'][mid]['p'] if n else None
+        step = math.dist(a, b)
+        if r['tick'] < d['mostAt']-12 or r['tick'] > d['mostAt']+8: continue
+        hp = r['hold']['p']
+        s = f"tick {r['tick']}: step {step*1000:6.2f} mm (flat {math.hypot(a[0]-b[0],a[2]-b[2])*1000:6.2f}, up {(a[1]-b[1])*1000:6.2f}); heads {'none' if r['heads']=='none' else 'said'}; mark after {'ON' if r['markAfter'] and r['markAfter']['roundX'] is not None else 'off'}"
+        for c in r['held']:
+            far = math.hypot(c['outIn'][0]-c['was'][0], c['outIn'][2]-c['was'][2])
+            far3 = math.dist(c['outIn'], c['was'])
+            if c['went'] == 0:
+                door = 'D1 (near keepOut place seen from above)' if not far > c['stepM'] else ('D2/D3 (mark off, head branch not taken or its place not clear)' if not c['lagging'] else 'D3/D4 (mark on, no place clear)')
+            else: door = f"went {c['went']}"
+            s += f"; heldRound: lagging {c['lagging']}, stepM {c['stepM']*1000:.1f}, keepOut's place {far*1000:.1f} mm flat / {far3*1000:.1f} mm whole from was, up {(c['outIn'][1]-c['was'][1])*1000:.1f}; {door}; put {math.dist(c['outOut'], c['was'])*1000:.1f} mm from was"
+        if not r['held']: s += "; heldRound not called"
+        print(s)
+print()
+print("THE DRAWN HAND'S OWN STEP (the hold poseFan is handed) BESIDE THE CARD'S, on the ticks with a card step over 40 mm:")
+for f in sys.argv[1:]:
+    d = json.load(open(f)); rows = d['rows']; prev = None
+    sc = None
+    for r in rows:
+        hp = r['hold']['p']; hs = math.dist(hp, prev) if prev else 0.0; prev = hp
+        n = len(r['after']); mid = n//2
+        st = math.dist(r['after'][mid], r['before'][mid]['p'])
+        if r['tick'] <= d['LEAD'] + 1: continue
+        if st > 0.04:
+            print(f"  {d['speed']*1000:.0f} mm a tick, tick {r['tick']}: the card's step {st*1000:.2f} mm; the hold's own step {hs*1000:.2f} mm ({hs/d['speed']:.2f} times the script's {d['speed']*1000:.0f}); the card's over the hold's {st/max(0.02,hs):.2f}; the row's bar {max(50,2.5*d['speed']*1000):.0f} mm; 2.5 times the hold's own step or 50 mm: {max(50,2.5*hs*1000):.1f} mm")

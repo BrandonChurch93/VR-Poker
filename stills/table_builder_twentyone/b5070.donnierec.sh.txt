@@ -1,0 +1,10 @@
+#!/bin/bash
+# $1 = print out, $2 = out stem of the records (outside the tree). The probe zz_donnierec (the tree's own tests/table.throwman.test.ts with a recorder over poseFan and heldRound by vi.mock; src unchanged), Donnie's row alone.
+cd /home/user/workspace/VR-Poker
+[ "$(git status --short | wc -l)" = 0 ] || { echo "TREE NOT CLEAN"; exit 1; }
+[ "$(pgrep -af 'still-file|chrome|vitest' | grep -v pgrep | wc -l)" = 0 ] || { echo "SOMETHING RUNS"; exit 1; }
+python3 /home/user/probes/mk_donnierec.py || exit 1
+{ echo "HEAD $(git rev-parse HEAD) changes $(git status --short | grep -v 'tests/zz_' | wc -l) (the probe tests/zz_donnierec.test.ts untracked beside, sha256 $(sha256sum tests/zz_donnierec.test.ts | cut -c1-64); made by /home/user/probes/mk_donnierec.py from tests/table.throwman.test.ts blob $(git rev-parse HEAD:tests/table.throwman.test.ts))"; echo "MEM $(free -m | awk '/Mem:/{print $7}') MB free"; echo "COMMAND ZZ_OUT=$2 NO_COLOR=1 npx vitest run --project unit tests/zz_donnierec.test.ts -t \"world.men.Donnie.headDrawn, nothing said by hand\""; echo "START $(TZ=America/Boise date '+%-I:%M:%S %p')"; ZZ_OUT=$2 NO_COLOR=1 npx vitest run --project unit tests/zz_donnierec.test.ts -t "world.men.Donnie.headDrawn, nothing said by hand" 2>&1 | grep -v "^     ↓"; echo "END $(TZ=America/Boise date '+%-I:%M:%S %p')"; echo "Headset: UNKNOWN"; } > $1 2>&1
+rm tests/zz_donnierec.test.ts
+echo "after: status $(git status --short | wc -l) zz $(ls tests | grep -c '^zz_')"
+grep -E "^HEAD|^START|^END|ZZREC|mm a tick|FAIL|AssertionError|Test Files|Tests  |Duration|No test|Error" $1 | cut -c1-500
