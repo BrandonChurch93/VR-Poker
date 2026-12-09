@@ -2970,6 +2970,14 @@ describe("Donnie's mouth corners at the laugh's hold show no dark px of the mout
  *       the tip lays them, shape for shape.
  * The hold's weights are the faces' (src/faces/live.ts), not the head file's: rows (a) stay red by name until the faces' file on
  * the join carries a hold that opens, read again with --standing and --tip. No head file changes for this row.
+ *
+ * B4383 (1), 7:00 PM MT, Dec 8: two blind readers of sheet m331 (m2, vq7) put the three lots in the order jaw 0.60, 0.45, 0.30 on
+ * both tiers, and the lead carries jawOpen 0.60 with mouthUpperUp 0.22 at the laugh's hold, with (a)'s upper half "lifted only as
+ * far as 0.60 needs". By points the carried hold opens 16.47 mm on film and 16.24 mm on rough: 0.731 and 0.701 of the peak's
+ * opening. (a)'s UPPER HALF IS FROM HERE: no more than 0.75 of the peak's opening (it was 0.5). The lower half (2.0 mm), (b) and
+ * (c) stand as they were. The rows of the hold as the join's tip lays it keep reading the tip; a row beside them reads the lot
+ * `carried_by_B4383_jaw_0.60_lift_0.22` of the same file on the same bars, so that the carried hold's numbers stand in the gate
+ * before the faces' file on the join carries it. That row says nothing of what the page shows until the tip carries the hold.
  */
 describe("Donnie's laugh's hold opens under the upper teeth and bares no more of them than the peak (B4288 (4))", () => {
   const file = `${DIR}/hold_opening_by_points_fitted.json`;
@@ -2988,13 +2996,28 @@ describe("Donnie's laugh's hold opens under the upper teeth and bares no more of
     return h;
   };
   for (const tier of ["film", "rough"]) {
-    it(`${tier}, the laugh's hold as the join lays it, by points at face x 0: the mouth stands open under the upper teeth's foot by 2.0 mm or more and by no more than half the peak's opening, read on this head file's fitted file`, () => {
+    it(`${tier}, the laugh's hold as the join lays it, by points at face x 0: the mouth stands open under the upper teeth's foot by 2.0 mm or more and by no more than 0.75 of the peak's opening, read on this head file's fitted file`, () => {
       const h = head(tier);
       const o = h.theHoldAsTheJoinsTipLaysIt.openingUnderTheUpperTeethMm;
       const p = h.thePeak.openingUnderTheUpperTeethMm;
-      console.log(`donnie tripo head, ${tier} fitted ${h.sha256.slice(0, 8)}, the hold as the join's ${doc.theHoldAsTheJoinsTipLaysIt.joinsCommit} lays it (jawOpen ${doc.theHoldAsTheJoinsTipLaysIt.holdsJawOpen}, mouthUpperUp ${doc.theHoldAsTheJoinsTipLaysIt.holdsMouthUpperUp}): opening under the upper teeth ${o} mm; the peak's ${p} mm (bar: 2.0 mm or more, ${(p / 2).toFixed(2)} or less)`);
+      console.log(`donnie tripo head, ${tier} fitted ${h.sha256.slice(0, 8)}, the hold as the join's ${doc.theHoldAsTheJoinsTipLaysIt.joinsCommit} lays it (jawOpen ${doc.theHoldAsTheJoinsTipLaysIt.holdsJawOpen}, mouthUpperUp ${doc.theHoldAsTheJoinsTipLaysIt.holdsMouthUpperUp}): opening under the upper teeth ${o} mm; the peak's ${p} mm (bar: 2.0 mm or more, ${(p * 0.75).toFixed(2)} or less)`);
       expect(o).toBeGreaterThanOrEqual(2.0);
-      expect(o).toBeLessThanOrEqual(p / 2);
+      expect(o).toBeLessThanOrEqual(p * 0.75);
+    });
+    it(`${tier}, the hold the lead carried (B4383 (1): jawOpen 0.60, mouthUpperUp 0.22), by points at face x 0: open under the upper teeth's foot by 2.0 mm or more and by no more than 0.75 of the peak's opening, the upper lip's foot no more than 0.6 mm higher over the teeth's foot than at the peak, read on this head file's fitted file`, () => {
+      const h = head(tier);
+      const NAME = "carried_by_B4383_jaw_0.60_lift_0.22";
+      const lot = doc.lots?.[NAME];
+      expect(lot, `no lot ${NAME} in ${file}`).toBeTruthy();
+      expect(lot.holdsJawOpen).toBe(0.6);
+      expect(lot.holdsMouthUpperUp).toBe(0.22);
+      const l = h.lots[NAME];
+      const p = h.thePeak;
+      const travel = +(p.openingUnderTheUpperTeethMm - l.openingUnderTheUpperTeethMm).toFixed(2);
+      console.log(`donnie tripo head, ${tier} fitted ${h.sha256.slice(0, 8)}, the hold carried by B4383 (1) (jawOpen 0.60, mouthUpperUp 0.22): opening under the upper teeth ${l.openingUnderTheUpperTeethMm} mm (bar: 2.0 or more, ${(p.openingUnderTheUpperTeethMm * 0.75).toFixed(2)} or less); the peak's ${p.openingUnderTheUpperTeethMm} mm; the pulse's travel ${travel} mm (printed, no bar); the upper lip's foot ${l.upperTeethBareUnderTheLipMm} mm over the upper teeth's foot (bar: ${(p.upperTeethBareUnderTheLipMm + 0.6).toFixed(2)} or less)`);
+      expect(l.openingUnderTheUpperTeethMm).toBeGreaterThanOrEqual(2.0);
+      expect(l.openingUnderTheUpperTeethMm).toBeLessThanOrEqual(p.openingUnderTheUpperTeethMm * 0.75);
+      expect(l.upperTeethBareUnderTheLipMm).toBeLessThanOrEqual(p.upperTeethBareUnderTheLipMm + 0.6);
     });
     it(`${tier}, the laugh's hold as the join lays it, by points at face x 0: the upper lip's foot stands no more than 0.6 mm higher over the upper teeth's foot than at the peak, read on this head file's fitted file`, () => {
       const h = head(tier);
