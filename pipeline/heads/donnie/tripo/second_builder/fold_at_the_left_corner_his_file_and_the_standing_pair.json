@@ -1,0 +1,144 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/fold_at_a_place_his_and_the_heads.py",
+ "toolSha256": "58d65b71e4442cc499d48ca76001738931d7b52cda9c1e62f4a3687159271e44",
+ "how": "--at is a place in mm in the head's frame at rest (his file is placed in that frame by his_surface.placed, cut.json). FOR EACH\nradius of --within and each surface: the triangles whose middle lies within the radius of --at; the EDGES (two of the surface's\ntriangles sharing two places, points at one place being one, at least one of them within); how many edges fold by more than 30,\n60, 90 and 120 deg (the angle between the two flat normals) and the greatest; the edges with one triangle alone (the surface's\nrim) and the median edge length in mm. A head's surface is its SKIN triangles at rest (the first\nfit.linings.trianglesThatOwnTexels of its TIER.json, which must name the file's sha256). FOR EACH HEAD besides: the distance in\nmm from each skin point within the radius to his nearest point (median, greatest) and how many stand over 1 mm off.\nnumpy, scipy, this folder's glbio.py and his_surface.py (one folder up).",
+ "says": "round the mirror of the pale line's middle, at the picture-left mouth corner (-38.0, -90.6, 16.2 mm at rest): Brandon's own surface against the standing raw pair's skin",
+ "atMm": [
+  -38.0,
+  -90.6,
+  16.2
+ ],
+ "his": {
+  "file": "donnie_head_tripo_5b6fceb5.glb",
+  "sha256": "dbde8338161b2ef76e50a7e5f307a5318f1b0a9f79d34a70b9ca32ac0e890e03",
+  "points": 2547792,
+  "triangles": 4995584,
+  "placedBy": {
+   "mmAUnit": 529.262,
+   "rollDeg": -0.089,
+   "yawDeg": -0.041,
+   "originInTheFilesUnits": [
+    -0.0012,
+    0.51888,
+    0.2155
+   ],
+   "irisFrontMm": 6.0
+  },
+  "rounds": [
+   {
+    "withinMm": 6.0,
+    "triangles": 923,
+    "edges": 1434,
+    "foldOver30": 38,
+    "foldOver60": 1,
+    "foldOver90": 0,
+    "foldOver120": 0,
+    "greatestFoldDeg": 60.8,
+    "edgesWithOneTriangleAlone": 0,
+    "medianEdgeMm": 0.57
+   },
+   {
+    "withinMm": 10.0,
+    "triangles": 2562,
+    "edges": 3931,
+    "foldOver30": 72,
+    "foldOver60": 2,
+    "foldOver90": 0,
+    "foldOver120": 0,
+    "greatestFoldDeg": 66.1,
+    "edgesWithOneTriangleAlone": 0,
+    "medianEdgeMm": 0.56
+   }
+  ]
+ },
+ "heads": {
+  "rough": {
+   "file": "donnie-head.rough.glb",
+   "sha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+   "rounds": [
+    {
+     "withinMm": 6.0,
+     "triangles": 68,
+     "edges": 110,
+     "foldOver30": 31,
+     "foldOver60": 16,
+     "foldOver90": 10,
+     "foldOver120": 3,
+     "greatestFoldDeg": 178.2,
+     "edgesWithOneTriangleAlone": 6,
+     "medianEdgeMm": 2.15,
+     "skinPoints": 69,
+     "mmToHisNearestPoint": {
+      "median": 0.28,
+      "greatest": 4.31,
+      "over1Mm": 19
+     }
+    },
+    {
+     "withinMm": 10.0,
+     "triangles": 107,
+     "edges": 172,
+     "foldOver30": 36,
+     "foldOver60": 17,
+     "foldOver90": 11,
+     "foldOver120": 3,
+     "greatestFoldDeg": 178.2,
+     "edgesWithOneTriangleAlone": 8,
+     "medianEdgeMm": 2.52,
+     "skinPoints": 97,
+     "mmToHisNearestPoint": {
+      "median": 0.28,
+      "greatest": 4.31,
+      "over1Mm": 22
+     }
+    }
+   ]
+  },
+  "film": {
+   "file": "donnie-head.film.glb",
+   "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+   "rounds": [
+    {
+     "withinMm": 6.0,
+     "triangles": 116,
+     "edges": 174,
+     "foldOver30": 17,
+     "foldOver60": 4,
+     "foldOver90": 2,
+     "foldOver120": 1,
+     "greatestFoldDeg": 120.5,
+     "edgesWithOneTriangleAlone": 27,
+     "medianEdgeMm": 1.33,
+     "skinPoints": 105,
+     "mmToHisNearestPoint": {
+      "median": 0.02,
+      "greatest": 3.1,
+      "over1Mm": 22
+     }
+    },
+    {
+     "withinMm": 10.0,
+     "triangles": 194,
+     "edges": 285,
+     "foldOver30": 24,
+     "foldOver60": 4,
+     "foldOver90": 2,
+     "foldOver120": 1,
+     "greatestFoldDeg": 120.5,
+     "edgesWithOneTriangleAlone": 45,
+     "medianEdgeMm": 2.06,
+     "skinPoints": 158,
+     "mmToHisNearestPoint": {
+      "median": 0.02,
+      "greatest": 6.21,
+      "over1Mm": 33
+     }
+    }
+   ]
+  }
+ },
+ "checkout": {
+  "commit": "e61e7e3817b1aae511f155c725a5cb597eea2500",
+  "filesThatDifferFromTheCommit": 0
+ }
+}
