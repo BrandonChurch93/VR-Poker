@@ -76,8 +76,9 @@ shape_pins.points.json blob b45c79d2; pairBefore and pairOf 5c7a3ad2, 68 shapes,
 
 The 27 (rows 5545, 5549, 5759, 5778, 5780, 5795, 5797, 5809, 5810, 5813, 5827, 5829, 5830, 5882, 5883, 5885, 5886, 5887, 5937, 21706,
 21742, 21748, 21750, 21760, 21761, 21897, 21905): the fit's report says `restLipsClosed.skinPointsMoved 27`, the largest move 0.362 mm
-(the fit shuts the lips at rest on film: 32 columns with a slit, 0.14 mm median, 0.19 mm largest, before; 0 after). That the row's 27
-are those 27 is STATED from the two counts, not matched row for row here.
+(the fit shuts the lips at rest on film: 32 columns with a slit, 0.14 mm median, 0.19 mm largest, before; 0 after). MEASURED after the first writing of this
+line: the refit's film skin rows standing over 0.01 mm from every point of pair n's file at rest are 27, the same 27 row numbers the
+test names, 0.016 to 0.362 mm away.
 The gate on the refit with the new pins: NOT MET, 1 row red that the standing pair reads green (row 1, film). No fit made; no row changed.
 
 # B4967 (5) / B4995 (1): the short sheet (sheet 9)
