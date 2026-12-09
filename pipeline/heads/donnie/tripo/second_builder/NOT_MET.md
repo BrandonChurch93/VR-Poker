@@ -230,6 +230,26 @@ folder's own readings on the standing pair.
 - The upper lip's dark border: HIS PAINT by name, not a fault
   (B4605, B4613). Nothing is repainted there.
 
+- The sliver of teeth between the CLOSED lips, on the STANDING
+  pair (B5026; NOT MET by name). By my key of sheet m407
+  (a064c7af1) the tooth-toned px on the closed lips' line stand
+  in the standing head's cell in all six closed rows, by both
+  readers (STATED by them; rows 3, 4, 9, 10, 12, 13): x2 92,
+  118, 5, 45, 8, 72 px against 2, 0, 0, 0, 0, 0 in the other
+  cell; ka7 118, 203, 7, 7, 25 px and 25 blocks against 29, 36,
+  3, 3, 4 px and 4 blocks. SEEN at 1 to 1: rough close and 3x
+  (rows 4, 13) by both, "a sliver of teeth between closed lips";
+  film close (row 3) by x2, by ka7 if the paler rim is counted;
+  film 3x (row 10) by x2; at 70 and 1 to 1 (rows 9, 12) by
+  neither. Its print on the standing pair, MEASURED: px between
+  the lips drawn by a part of the mouth left of x 845 at the
+  page's closed smile: film 106, rough 116, on gl and on ss
+  (bar 1's "today" in trial_h1_bars_written_before_the_first_
+  draw.json; read in 8f2560c9d and 6a7287e60). Trial h1b lays
+  no such px there by both readers, and is not placed: at the
+  laugh x2 names h1b rough's lower teeth "all but gone" (rows 2,
+  8), ka7 cannot tell.
+
 ## Rows that stay red by name
 
 bytes.json; the holds' lips.measured.json on Donnie's film; the
