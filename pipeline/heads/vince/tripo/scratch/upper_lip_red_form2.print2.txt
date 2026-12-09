@@ -1,0 +1,23 @@
+The second form of means (a), read on its draws. MEASURED; clock read 3:23:54 PM MT, Dec 9, 2026. Nothing placed. U9 NOT READ at this print.
+Made pair: film b0a8c409aab861e3e3d7443e3cef7aa0ee3d4c50, rough cc2d3d04485c76c1e9ce502e6ee8f046c1ddd2ec (print 1). Game a47f466e, drawer proofb29.mjs 1f6c3531..., 1280 x 720, one draw at a time.
+
+REST from seat1 (film still sha256 b78194cbcfc1e0c0..., rough d66b6635623e89c9...):
+  U1 film 1, rough 0 (no more than 4; the 4 is the lead's allowance with no measured basis beyond the copy's 0): MET
+  U2 film 3.0, rough 3.0 (2.0 to 4.0): MET
+  U3 film 0 and 3.0, rough 0 and 3.0 (no more than 2, the lead's allowance; no less than 1.0): MET
+  U4 film 1.0 and 9, rough 1.0 and 9: MET
+  U5 unrounded, today's -> the form: film R1 0.582537 -> 0.582537 (equal, no room); film R2 56.1574 -> 56.1574 (equal, no room);
+     rough R1 0.484035 -> 0.485103 (MET by 0.001); rough R2 12.8556 -> 10.7060: MET. R1 on rough (against 0.51) and R2 on film (against 20) stay NOT MET by name.
+
+LAUGH, C6.21, the 13.3 degree camera:
+  The two paint stills are byte for byte the placed pair's held paint stills.
+  U7 lip_crest_lit.py by face, placed -> the form: film left 391 -> 389, right 305 -> 305, under and upper no reading on this still (as before);
+     rough left 390 -> 382, right 327 -> 327, under 2 -> 2, upper 6 -> 6. Eight no greater: MET. The row itself stays NOT MET against its bar of 0, by name.
+     Made case: six rows read red; film under and upper have no reading on this still.
+  U6 files: the points whose COLOR_0 differs from the placed pair are the form's written points and no other (film 175, rough 40); of them skin behind
+     the lips 0 and 0; alpha changed 0. lip_shade_row.py by face on the form's pair before the shade (film 3cf35b02, rough 3774bd9b) against the form's pair:
+     film px changed outside the boxes 0, the line's own points changed 0 of 424; rough 0, 0 of 73: MET.
+     no bar: px changed in the boxes film left 263, right 116, upper 3; rough 19, 63, 63.
+
+Cautions that stay with the form by name (lead's B5409 (4), B5412 (1)): a step of 26 levels in G and B between the 9 middle points and their
+neighbours, read by no eye; film's two lips lines equal to today's with no room; rough R1 MET by 0.001.

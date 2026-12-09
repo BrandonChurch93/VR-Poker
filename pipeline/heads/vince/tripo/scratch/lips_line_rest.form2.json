@@ -1,0 +1,77 @@
+{
+ "what": "The row of the lips' line at rest (lead's B5247 (4), B5270): bars R1 and R2 of scratch/lips_line_rest.bars.txt, both tiers. Red (exit 1) while a count is on the wrong side of its bar.  The still: the page's lit still at rest from seat1, ONE draw a tier, nothing beside it:   node pipeline/mouth/proofb29.mjs --man Vince --tiers <tier> --faces rest --views cam --preset hand.before-draw        --cam 0,1.25,0.898,-0.859,1.23,0,70 --w 1280 --h 720 --head <vince-head.<tier>.glb> --out <folder> The recipe is lit_line.py's, written before any lit px was read (Report 37, 12:17 PM MT, Dec 9, 2026):   the picture's px are its 8 bit values, Rec. 709 luma; the 40 columns are x 624..663, the 11 middle x 637..647;   the line's row is the row of y 363..369 whose mean luma over the 11 middle columns is least;   in each column the line's px is the px of least luma within 2 rows of that row (the upper one at a tie);   the lips beside it are the px 2 rows over and 2 rows under the line's px (their mean). R1 (by share): the middle value over the 11 middle columns of 1 - line / lips beside is no less than 0.51 (the copy of   F2's rest face brought to the same px read 0.56). Read beside it with NO bar: the same over the columns free of the   stick, x 624..651 (the stick stands in x 652..663). R2: on the line's row no px of the 11 middle columns reads more than 20 levels over the middle value of those 11 px. The bars were written before this tool (c94f893c); no picture inside references/approved/ is ever named to it.",
+ "commit": "bdde1390",
+ "changes": "the made pair of the second form: film b0a8c409, rough cc2d3d04 +changes",
+ "rows": {
+  "film": {
+   "still": {
+    "sha256": "b78194cbcfc1e0c0cced91f9bb70b5cff6088af68fedc15c59f2302bc49280e2",
+    "bytes": 1246549
+   },
+   "theLinesRowY": 366,
+   "R1_shareOverThe11MiddleColumns": 0.583,
+   "R1_bar": "no less than 0.51",
+   "R1": "MET",
+   "shareOverTheColumnsFreeOfTheStick_noBar": 0.492,
+   "theLinesLuma11Middle": 43.0,
+   "theLipsBeside11Middle": 106.4,
+   "R2_greatestOverTheMiddleValueOnTheLinesRow": 56.2,
+   "R2_atPx": [
+    642,
+    366
+   ],
+   "R2_bar": "no more than 20",
+   "R2": "NOT MET",
+   "theLinesRow11Middle": [
+    43,
+    33,
+    34,
+    55,
+    83,
+    99,
+    84,
+    75,
+    36,
+    25,
+    40
+   ]
+  },
+  "rough": {
+   "still": {
+    "sha256": "d66b6635623e89c9941c34358556dac2dc260260dbbd465b859884e0bdb62036",
+    "bytes": 1296842
+   },
+   "theLinesRowY": 365,
+   "R1_shareOverThe11MiddleColumns": 0.485,
+   "R1_bar": "no less than 0.51",
+   "R1": "NOT MET",
+   "shareOverTheColumnsFreeOfTheStick_noBar": 0.51,
+   "theLinesLuma11Middle": 59.5,
+   "theLipsBeside11Middle": 112.8,
+   "R2_greatestOverTheMiddleValueOnTheLinesRow": 10.7,
+   "R2_atPx": [
+    641,
+    365
+   ],
+   "R2_bar": "no more than 20",
+   "R2": "MET",
+   "theLinesRow11Middle": [
+    54,
+    56,
+    63,
+    68,
+    72,
+    59,
+    55,
+    60,
+    61,
+    63,
+    65
+   ]
+  }
+ },
+ "notMet": [
+  "film R2",
+  "rough R1"
+ ]
+}
