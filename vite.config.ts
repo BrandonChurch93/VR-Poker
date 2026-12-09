@@ -190,9 +190,15 @@ const BROWSER_TESTS = [
   // tests/world.donnie.eyewhite opens a page and draws both tiers; it stood in `unit`. Moved here by the joiner
   // on the lead's B2389 (1), as the four of B2107 (4) were; no test, assertion or limit inside tests/ is changed.
   "tests/world.donnie.eyewhite.test.ts",
+  // tests/world.donnie.fardots opens the game's capture page and draws his far frame in flat colours, the samples on and off (the
+  // second mouth's builder, B3788 (1): dots 0 at four ticks); listed by its builder by rule 7 (a new browser test file goes into this list).
+  "tests/world.donnie.fardots.test.ts",
   // tests/world.donnie.mouthbox opens a page and draws both tiers (the light's 4afd7ee6); listed here by the
   // joiner by rule 7 (a new browser test file goes into this list), as the lead's B2345 (5b) rules for such files.
   "tests/world.donnie.mouthbox.test.ts",
+  // tests/world.donnie.mouthpage opens a page and draws both tiers (the second mouth's builder, B3074 (3) and B3108:
+  // the page's own counts on his upper teeth); listed by its builder by rule 7 (a new browser test file goes into this list).
+  "tests/world.donnie.mouthpage.test.ts",
   "tests/world.donnie.sockets.test.ts",
   "tests/world.eye.knee.test.ts",
   "tests/world.hand.fan-skin.browser.test.ts",
