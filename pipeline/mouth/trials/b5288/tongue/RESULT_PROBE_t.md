@@ -1,6 +1,6 @@
 # PROBE_t: the result (B5362 (4)(b))
 
-Written 2:46 PM Mountain Time, 9 December 2026. The words (`PROBE_t.md`) were pushed at d4e801a4 and mailed in Report 256 before anything was
+Written 2:45 PM Mountain Time, 9 December 2026. The words (`PROBE_t.md`) were pushed at d4e801a4 and mailed in Report 256 before anything was
 made. A probe: nothing of it is carried, named, offered or laid. Its two copies and three stills were removed by name after the read.
 
 ## MEASURED (`chain_p.out`, `read_p.out`)
