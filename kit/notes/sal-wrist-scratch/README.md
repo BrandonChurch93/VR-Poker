@@ -283,3 +283,32 @@ fold.3@11, the idle's share 0.022, the sip's share 0.800 on its step 6, 0.910 on
 - "fold" variant 0, the idle 1 step: the guard moves nothing on any step; 52.4 mm at most. "fold" variant 1,
   the idle 2 steps: 78.7 mm in step 7, 53.5 over the sip's own.
 No mend was named of it.
+
+## The elbow's row (the lead's B4541), Dec 8, 2026
+
+`row_elbowhold.py` is the change of tests/scene.sal.body-wholestep as a script (committed as 50dca62a; carried to
+the lay as 75733b65 by `carry_elbow.sh`). `red_elbowalone.py` is the scratch change of man.ts the row was SEEN
+RED by, never committed: his right upper arm turned 0.01 rad about the line from his shoulder to his right hold
+on every tick a stack or his roll is on a way. MEASURED with it, seed 2's rows alone (`-t "night.first seed 2:"`,
+89.09 s): 1 failed, 8 passed; the row fell on a value, 801 ticks with his hold standing and 134 further than it.
+MEASURED on the clean 50dca62a, the whole Sal set: 61 files, 312 passed, 4 expected fail, 716.55 s (7 marks
+before, 4 after). `b446_elbow.sh`: tsc and B446's three files on the lay's tip merged onto the upper's (tsc 0;
+5, 12 and 6 passed in 81.61, 90.09 and 68.74 s).
+
+## The sip out of a young idle: the turn inside the guard, and two trials (B), Dec 8, 2026
+
+`guard_hook.py` lays a call of `globalThis.__zzGuard` in sip.ts's clearStandingGlass where it returns true;
+`zz.sipstart.test.ts` with `CALLS=1` prints every call. MEASURED ("fold" variant 1, the idle 1 step, the calls
+at the draw's end): the grip's weight in the push 0.000, 0.337 and 0.838 on the sip's steps 5, 6 and 7 (the share
+0.658, 0.800, 0.910; his hold 48.7 mm short of the glass's middle along x, then 10.6 and 70.5 mm past it; the
+ramp `u` 0.000, 0.421, 0.921); the push's direction -0.58, 0.58, -0.58, then -0.29, 0.61, -0.73, then 0.81, 0.15,
+-0.57. One call before the mix's end reads the same on every step: his hold 79.9 mm short along x, 33.2 mm in
+the glass, moved 43.0 mm straight up (STATED: the fold's last pose kept out of the glass before it is mixed).
+- `trial_sipcarry.py` (with `CARRY=1`): the guard's work of the steps before kept for this sip too. Step 7
+  stays 85.5 mm; step 8 of the 2-step idle rises from 47.9 to 65.8 mm. NOT taken.
+- `trial_ramp.py` (with `RAMP=0.18`, `0.24`, `0.36`): the ramp wider about the same middle, for every call with a
+  share between 0 and 1 not just cut. Step 7 of the 1-step idle: 82.5, 80.5 and 78.2 mm (85.5 at 120 mm).
+- `mend_sipturn.py`: the mend named to the lead (Report 201; his word B4555): 240 mm, for a sip begun out of an
+  idle and mixed with nothing cut only, handed to the guard as one more argument. MEASURED as a scratch, not
+  committed, tests/scene.sal.idle-start alone (175.57 s): 0 of 2,200 starts over the bar; 1 failed, 6 passed,
+  the failure being row 2's mark ("Expect test to fail"); the nights' line the same to the letter as on db5ca9a3.
