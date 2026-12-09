@@ -112,9 +112,21 @@ describe("B2523 (2) & (3): live first-frame shader compile and 1 px read", () =>
     await opened.page.close();
   }, 60_000);
 
-  afterAll(async () => {
+  // B4241 (1), a TEST change, the same as tests/page.contextlost's (fc4f7f78) and tests/page.soundlist's
+  // (d3731cbf): the browser and the server of this group are closed inside this group's last case's own body and its own limit when the
+  // file is read whole; this hook then has nothing left to close. No limit is changed. Why: files of this shape
+  // fell on "Hook timed out in 10000ms" in whole reads of the page group (Dec 8, 2026, the third reader's,
+  // STATED by the lead); this file has not been seen to fall that way. A read that leaves the last case out
+  // still closes here, under the hook's own limit.
+  let closed = false;
+  const closeAll = async () => {
+    if (closed) return;
+    closed = true;
     await browser?.close();
     await server?.close();
+  };
+  afterAll(async () => {
+    await closeAll();
   }, 60_000);
 
   const openFresh = async (opts?: { disableTrial?: boolean }): Promise<{ ctx: BrowserContext; errors: string[]; page: Awaited<ReturnType<BrowserContext["newPage"]>> }> => {
@@ -539,6 +551,8 @@ describe("B2523 (2) & (3): live first-frame shader compile and 1 px read", () =>
       expect(hs.total).toBe(0);
     } finally {
       await ctx.close();
+      // This group's last case: the close is inside this body and this case's limit (B4241 (1)).
+      await closeAll();
     }
   }, 180_000);
 });
