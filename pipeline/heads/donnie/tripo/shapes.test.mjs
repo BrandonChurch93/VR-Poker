@@ -2913,7 +2913,10 @@ describe("Donnie's upper lip's edge at sound F1.32 frame 23 stands where it stoo
  * either corner is both dark and drawn by the mouth's piece. The row stands on both tiers and both drawers and must be of the fitted
  * file of this very head file; a drawer with no reading is red by absence. It does not say whose the mend is (the head's skin by the
  * corner, or the join's fit that lays the loop and the piece: 66 of the film loop's 81 points are the fit's own) and not how the
- * corner looks.
+ * corner looks. B4245, THE LEAD'S BAR, written beside it before any trial: at the picture-right corner, beyond the teeth's end, the
+ * px of the mouth's hollow or gums (_PART 5 or 4, dark or not) against 0: on film ecafd11e the box holds 12 (10 hollow, 2 gums), on
+ * rough 0ede6f9a 0. The lead's order of mends: the second mouth draws his piece's corner back first; if that leaves it, the gap of
+ * the head's lips is the second builder's.
  */
 describe("Donnie's mouth corners at the laugh's hold show no dark px of the mouth's piece (B4220 (5))", () => {
   const file = `${DIR}/corner_pit_at_the_hold_fitted.json`;
@@ -2940,6 +2943,7 @@ describe("Donnie's mouth corners at the laugh's hold show no dark px of the mout
           expect(r.pxOfTheBox).toBe(60);
           console.log(`donnie tripo head, ${tier} fitted ${s.head.sha256.slice(0, 8)}, drawer ${d}, the laugh's hold, ${side}: corner at ${JSON.stringify(r.cornerPx)}, dark px ${r.darkPx} (${JSON.stringify(r.darkPxByKind)}), of the mouth's piece ${r.darkPxOfTheMouthsPiece}; the loop's widest opening ${r.loopsWidestOpeningPx} px (bar: 0 dark px of the mouth's piece)`);
           expect(r.darkPxOfTheMouthsPiece).toBe(0);
+          if (side === "pictureRight") expect((r.pxByKind["the mouth's piece 5"] ?? 0) + (r.pxByKind["the mouth's piece 4"] ?? 0), "B4245: px of the mouth's hollow or gums beside the picture-right corner").toBe(0);
         });
       }
     }
