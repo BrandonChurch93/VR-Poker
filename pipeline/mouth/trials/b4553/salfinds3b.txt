@@ -1,0 +1,24 @@
+film: the upper row's joined strip: x 527 to 805 (279 columns); (2) level pieces of its lower edge (6 columns or more within 1 px): 18, holding 244 of the 279 columns
+      x 527 to 534 at row 544 (step +2); x 535 to 548 at row 546 (step +2); x 549 to 558 at row 548 (step +2); x 559 to 579 at row 550 (step +7); x 583 to 595 at row 557 (step -3); x 596 to 602 at row 554 (step +0); x 604 to 614 at row 554 (step +2); x 615 to 639 at row 556 (step +7); x 641 to 651 at row 563 (step +2); x 652 to 664 at row 565 (step +2); x 665 to 684 at row 567 (step +1); x 690 to 698 at row 568 (step +2); x 699 to 709 at row 570 (step +2); x 710 to 734 at row 572 (step -2); x 738 to 746 at row 570 (step +2); x 747 to 759 at row 572 (step +3); x 760 to 768 at row 575 (step +6); x 777 to 791 at row 581
+      notches from below: 0
+  (3) dips from above into the row's band: 874 px, by part: skin 625, mix 249; dark red among them (R over 1.3 G, Lum under 110): 690, by part: skin 610, mix 80
+      dark red patch: 486 px, x 682 to 797 (0.56 to 0.97 of the row's width), y 534 to 553, up to 12 px tall; by part: skin 437, mix 49; lit median R, G, B [104, 39, 25]
+      dark red patch: 157 px, x 527 to 555 (0.00 to 0.10 of the row's width), y 529 to 543, up to 10 px tall; by part: skin 143, mix 14; lit median R, G, B [109, 38, 25]
+      dark red patch: 26 px, x 629 to 650 (0.37 to 0.44 of the row's width), y 530 to 531, up to 2 px tall; by part: skin 18, mix 8; lit median R, G, B [138, 85, 61]
+rough: the upper row's joined strip: x 522 to 803 (282 columns); (2) level pieces of its lower edge (6 columns or more within 1 px): 19, holding 260 of the 282 columns
+      x 522 to 536 at row 548 (step +2); x 537 to 546 at row 550 (step +2); x 547 to 560 at row 552 (step +2); x 561 to 573 at row 554 (step +3); x 574 to 579 at row 557 (step +3); x 580 to 589 at row 560 (step -2); x 590 to 617 at row 558 (step +2); x 618 to 634 at row 560 (step +7); x 636 to 653 at row 567 (step +2); x 654 to 669 at row 569 (step +2); x 670 to 685 at row 571 (step +1); x 688 to 699 at row 572 (step +2); x 700 to 715 at row 574 (step +2); x 716 to 732 at row 576 (step -1); x 737 to 756 at row 575 (step +2); x 757 to 768 at row 577 (step +1); x 769 to 776 at row 578 (step +3); x 777 to 782 at row 581 (step +3); x 783 to 788 at row 584
+      notches from below (5 px or more up, narrower than 8 columns): 2 column(s) in 1 place(s): x 686 to 687, up to 10 px up; in the cuts by part: lining 7, skin 4, mix 4; their Lum in the lit still median 76
+  (3) dips from above into the row's band: 838 px, by part: skin 696, mix 142; dark red among them (R over 1.3 G, Lum under 110): 732, by part: skin 659, mix 73
+      dark red patch: 407 px, x 696 to 799 (0.62 to 0.99 of the row's width), y 535 to 555, up to 8 px tall; by part: skin 378, mix 29; lit median R, G, B [100, 37, 23]
+      dark red patch: 126 px, x 555 to 596 (0.12 to 0.27 of the row's width), y 523 to 529, up to 6 px tall; by part: skin 107, mix 19; lit median R, G, B [98, 33, 21]
+      dark red patch: 107 px, x 522 to 539 (0.00 to 0.06 of the row's width), y 523 to 534, up to 12 px tall; by part: skin 97, mix 10; lit median R, G, B [99, 36, 22]
+rough, the notch's columns x 685 to 688, rows 560 to 576, lit R,G,B then parts R,G,B, a row a line:
+   y 560: 142 113  84 / 255  15  19 | 140 111  83 / 255  15  19 | 139 110  82 / 255  15  19 | 156 126  97 / 255  15  19
+   y 562: 141 111  83 / 255  15  19 | 139 110  82 / 255  15  19 | 138 109  80 / 255  15  19 | 152 122  93 / 255  15  19
+   y 564: 148 116  86 / 255  15  19 | 147 115  85 / 255  15  19 | 124  95  68 / 249 155 151 | 149 119  90 / 255  15  19
+   y 566: 149 115  85 / 255  15  19 | 146 113  83 / 255  15  19 |  97  72  50 / 241 193 192 | 153 122  92 / 255  15  19
+   y 568: 137 105  76 / 255  15  19 | 113  84  58 / 249 155 151 |  64  45  30 / 239 210 210 | 156 124  93 / 255  15  19
+   y 570: 126  95  67 / 255  15  19 |  46  30  18 / 239 210 210 |  64  45  29 / 239 210 210 | 156 123  92 / 255  15  19
+   y 572: 114  84  58 / 255  15  19 |   4   0   0 / 239 219 219 |  99  73  50 / 241 193 192 | 150 117  87 / 255  15  19
+   y 574:   4   0   0 / 239 219 219 |   4   0   0 / 239 219 219 |   4   0   0 / 239 219 219 |   4   0   0 / 239 219 219
+   y 576:   4   0   0 / 239 219 219 |   4   0   0 / 239 219 219 |   4   0   0 / 239 219 219 |   4   0   0 / 239 219 219
