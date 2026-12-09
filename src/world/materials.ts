@@ -220,7 +220,7 @@ const BAKED_LIGHTS = /* glsl */ `
     if (uFlareLevel > 0.0) {
       vec3 toFlareW = uFlarePos - wRoom;
       float dF = length(toFlareW);
-      float attenF = pow(clamp(1.0 - pow(dF / 6.0, 4.0), 0.0, 1.0), 2.0) / (dF * dF + 1.0);
+      float attenF = pow(clamp(1.0 - pow(dF / 2.2, 4.0), 0.0, 1.0), 2.0) / (dF * dF + 1.0);
       vec3 toFlareV = normalize((viewMatrix * vec4(uFlarePos, 1.0)).xyz + vViewPosition);
       float ndlF = max(dot(normal, toFlareV), 0.0);
       vec3 fromFlare = uFlareColour * (uFlareLevel * attenF * ndlF);
