@@ -104,4 +104,22 @@ describe("B5427 (2) / B5435 (1): Sal laugh peak shows 6.2..8.8 px @ 94 px IOD an
     }
     expect(outOfBand, outOfBand.join("; ")).toEqual([]);
   });
+
+  // B5460 (3) (Dec 9, 2026): L/R eye opening difference at the laugh peak with even weights is at most
+  // 0.50 mm (one tool step) on both tiers (copy readers put the copy's own difference at 0.20 and 0.09 px @ 94 px).
+  // Verified red on shipped base (film F1.03 L 7.00 mm vs R 8.00 mm, diff 1.00 mm > 0.50 mm) and green on
+  // Sal's head's builder's scratch pair c1d356cb1 (film 0.00 mm, rough 0.50 mm <= 0.50 mm).
+  it("B5460 (3): F1.03 laugh peak L/R eye opening difference is <= 0.50 mm on both tiers with even weights", () => {
+    const f103 = salSoundLaughShapes();
+    const maxDiffMm = 0.5;
+    for (const tier of TIERS) {
+      const pair = loadHeadPictureReader(resolve(`public/assets/men/sal-head.${tier}.glb`));
+      const res = pair.measureBothEyes(deformMesh(pair.head, f103));
+      const diffMm = Math.abs(res.L.expr.heightMm - res.R.expr.heightMm);
+      console.log(
+        `MEASURED B5460 (3) ${tier} F1.03 even-weight L/R: L=${res.L.expr.heightMm.toFixed(2)}mm R=${res.R.expr.heightMm.toFixed(2)}mm diff=${diffMm.toFixed(2)}mm (bar <= ${maxDiffMm.toFixed(2)}mm)`,
+      );
+      expect(diffMm, `${tier} F1.03 L/R opening diff mm (B5460 (3))`).toBeLessThanOrEqual(maxDiffMm);
+    }
+  });
 });
