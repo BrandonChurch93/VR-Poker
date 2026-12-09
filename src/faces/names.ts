@@ -33,11 +33,12 @@ export const OWN_POSE: Readonly<
     }
   >
 > = {
-  // B5361 (3) trial: Sal's cigar lifted +3.0 deg about Z around local mouth end
-  // p_in = [-0.012004, -0.001939, 0.006899] (0.00 mm shift at the mouth corner).
+  // B5478 (1): Sal's cigar lifted +2.5 deg about Z around local mouth end
+  // p_in = [-0.012004, -0.001939, 0.006899] (0.00 mm shift at the mouth corner;
+  // replaces +3.0 deg so film idle.2@47 eye smoke clearance clears 0.13 m with margin).
   Sal: {
-    offsetM: [-0.000118, 0.000626, 0],
-    turnZRad: (3.0 * Math.PI) / 180,
+    offsetM: [-0.000096, 0.000522, 0],
+    turnZRad: (2.5 * Math.PI) / 180,
   },
   Vince: {
     offsetM: [-0.007636, -0.000299, -0.004902],
