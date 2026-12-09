@@ -7,7 +7,7 @@ import type { ShowcaseConfig } from "../../core/config";
 import type { Random, StreamState } from "../../core/random";
 import type { FiveFingers, HandInput, HandSide, Inputs, InputSource, Pose, Quat, Vec3, World } from "../../core/world";
 import { bareSpotNear } from "../bare";
-import { gripFor } from "../grips";
+import { gripFor, lensAcross } from "../grips";
 import { add, clamp01, cross, dist, dot, lerp, lerp3, norm, qAxis, qConj, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
 import { CURLS, carryPose, closedFor, graspPose, knockPose, lookPose, pressPose, pullPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
 import type { TablePort, ThingShape } from "../port";
@@ -36,7 +36,60 @@ export type ScriptStep =
   | { do: "rest"; hand: HandSide }
   /** Raise or lower the watch (left wrist); press one of its items with the right index for some seconds. */
   | { do: "watch"; up: boolean }
-  | { do: "press"; item: "watch" | "seat" | "leave"; seconds: number };
+  | { do: "press"; item: "watch" | "seat" | "leave"; seconds: number }
+  /**
+   * Work what the hand holds by the fist: the index closes on it for some seconds and opens again; the hold stays.
+   * `lens`: first the thing is brought to the camera's own pose (LENS, below), its lens toward that man's head, at
+   * a place where what it makes falls on clear felt; `keep`: a place [x, z] that fall is kept clear of as well
+   * (where the thing will be set down).
+   */
+  | { do: "work"; hand: HandSide; seconds: number; lens?: "Donnie" | "Vince" | "Sal"; keep?: [number, number] };
+
+/**
+ * THE CAMERA'S OWN POSE AND ITS PRESS (the lead's B5234 (5), B5312, B5320 (6), B5342; the bars (C1) to (C13) of
+ * pipeline/look/bench/hands_tools/camera_script/BARS.md).
+ * The table makes a print on the tick after a snap, level, off the end of the camera's longest side that is nearer
+ * the player, 5 mm clear of it, at the camera's height, and lets it go with no speed (src/scenes/table/bought.ts,
+ * MADE.besideM; kinds.ts: the camera 120 by 95 by 134 mm, a print 88 by 107 mm). `printOffM`, `printHalfM`: those
+ * numbers as the script reckons with them; a row of tests/hands.camera-press.test.ts holds them to the table's.
+ * The script alone chooses where the camera is at the press (form (a) of (C6)): of the places tried, one where the
+ * print's outline, taken as a circle, falls `clearM` clear of every thing, of the player's line, of the felt's rim
+ * and of the other hand where it rests, with the wrist no farther than the arm's reach less `reachSpareM` and bent
+ * no more than `bendMostDeg`; of those, the one with the most room round the print.
+ * THE HOLDING HAND'S OWN REST PLACE IS NOT COUNTED. MEASURED before this was written (night.later, seeds 1987, 2, 5
+ * and 9, places 5 mm apart): the room round the print's circle is 7.5 to 8.8 mm at the most, with the print's middle
+ * at (0.151, 0.408 to 0.412), between the house card's circle and the felt's rim; with the right hand's rest place
+ * counted as well no place has room (the most -8.2 to -7.7 mm). So the print comes to lie where the right hand
+ * rests. Said to the lead with the numbers; nothing of the table's is moved for it (B1829).
+ * The lens: its heading is the man's head; its pitch is half the pitch to his head, so that the lens' miss and the
+ * camera's lean off upright are the same, each half that pitch ((C4): 10 degrees for each).
+ */
+export const LENS = {
+  printOffM: 0.134 / 2 + 0.107 / 2 + 0.005,
+  printHalfM: Math.hypot(0.088, 0.107) / 2,
+  clearM: 0.004,
+  /** Heights of the camera's middle over the felt, the span of z and of x, and the step between places, metres. */
+  heightsM: [0.39, 0.36, 0.33, 0.3, 0.27, 0.24] as readonly number[],
+  z: [0.2, 0.6] as readonly [number, number],
+  x: [-0.4, 0.4] as readonly [number, number],
+  stepM: 0.005,
+  reachSpareM: 0.01,
+  bendMostDeg: 60,
+  /** The most the pitch to the man's head may be, degrees (half of it is the lens' miss and the camera's lean). */
+  pitchMostDeg: 16,
+  /** The index as the press closes it (the shop hears a closing at 0.7), the seconds it takes to close and to open, and the seconds the hand holds still before it. */
+  closed: 0.85,
+  closeSeconds: 0.12,
+  stillSeconds: 0.25,
+} as const;
+/** The lines that take a camera with one hand, lift it with its lens toward a man, press once, and set it down where it stood. */
+export const cameraLines = (hand: HandSide, thing: string, stood: [number, number], man: "Donnie" | "Vince" | "Sal", seconds = 0.2): ScriptStep[] => [
+  { do: "take", hand, thing },
+  { do: "work", hand, seconds, lens: man, keep: stood },
+  { do: "wait", seconds: 0.4 },
+  { do: "put", hand, at: stood },
+  { do: "rest", hand },
+];
 
 interface Phase {
   hand: HandSide;
@@ -278,6 +331,27 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
         const pose = showPose(step.hand, c, gripFor(step.hand, shape));
         return [eyesFirst(step.hand, [0, feltY + 0.4, -0.85]), reach(step.hand, s[step.hand].p, pose, { ticks: ticks(stream.range(0.45, 0.6)), lift: 0.015 }), pause(step.hand, step.seconds)];
       }
+      case "work": {
+        const shape = heldShape(world, step.hand);
+        if (!shape) return skip(step);
+        const grip = gripFor(step.hand, shape);
+        if (grip.name !== "fist") return skip(step);
+        const out: Phase[] = [];
+        let at: Pose = { p: s[step.hand].p, q: s[step.hand].q };
+        if (step.lens) {
+          const found = lensPose(world, step.hand, shape, step.lens, step.keep);
+          if (!found) return skip(step);
+          at = found.wrist;
+          out.push(eyesFirst(step.hand, found.head), reach(step.hand, s[step.hand].p, { ...at, ...closedFor(grip) }, { ticks: ticks(stream.range(0.45, 0.6)), lift: 0.015 }), pause(step.hand, LENS.stillSeconds));
+        }
+        const fist = closedFor(grip);
+        out.push(
+          { hand: step.hand, to: { ...at, pinch: LENS.closed, curl: fist.curl }, ticks: ticks(LENS.closeSeconds), ease: "both" },
+          pause(step.hand, step.seconds),
+          { hand: step.hand, to: { ...at, pinch: fist.pinch, curl: fist.curl }, ticks: ticks(LENS.closeSeconds), ease: "both" },
+        );
+        return out;
+      }
       case "rest": {
         const pose = restPose(step.hand, c);
         return [overWhatStands(world, step.hand, reach(step.hand, s[step.hand].p, pose, { gaze: [0, feltY, 0] }))];
@@ -321,6 +395,65 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
   const TAKE_OVER_CLEAR_M = 0.04;
   const fromOver = (hand: HandSide, shape: ThingShape): Vec3 | undefined =>
     !shape.flat && shape.kind !== "roll" && shape.kind !== "keys" && gripFor(hand, shape).name === "fist" ? [0, 2 * shape.halfHeight + TAKE_OVER_CLEAR_M, 0] : undefined;
+  /**
+   * Where the wrist stands for the camera's own pose (LENS, above): the held thing as it lies in the hand this tick,
+   * turned as the hand turns a camera (grips.ts, lensAcross), its lens toward the man's head. Null: no place of
+   * those tried holds every rule. Draws no number.
+   */
+  const lensPose = (world: Readonly<World>, hand: HandSide, shape: ThingShape, man: "Donnie" | "Vince" | "Sal", keep?: [number, number]): { wrist: Pose; head: Vec3 } | null => {
+    const layout = port.layout(world);
+    const head = (world.men?.[man]?.headDrawn?.p ?? layout.menEyes[man]) as Vec3;
+    const now = world.hands[hand].wrist;
+    const inHandQ = lensAcross(qMul(qConj(now.q as Quat), shape.q)).q;
+    const inHandP = rot(qConj(now.q as Quat), sub(shape.p, now.p as Vec3));
+    const roundOf = (t: ThingShape) => (t.flatHalf ? Math.hypot(t.flatHalf[0], t.flatHalf[1]) : t.flat ? Math.hypot(t.radius, t.halfLength ?? t.radius) : t.radius);
+    const rounds: { x: number; z: number; r: number }[] = port
+      .all(world)
+      .filter((t) => t.id !== shape.id)
+      .map((t) => ({ x: t.p[0], z: t.p[2], r: roundOf(t) }));
+    if (keep) rounds.push({ x: keep[0], z: keep[1], r: roundOf(shape) });
+    // the other hand where it rests, and its arm as far as the elbow: the points of the hand, and three along the forearm
+    for (const side of ["left", "right"] as const) {
+      if (side === hand) continue;
+      const rest = restPose(side, c);
+      const pts = handPoints(side, rest, rest.pinch, rest.curl);
+      const elbow = elbowFor(side, rest, c).elbow;
+      for (const pt of [rest.p, ...pts.tips, ...pts.knuckles, lerp3(rest.p, elbow, 1 / 3), lerp3(rest.p, elbow, 2 / 3), elbow]) rounds.push({ x: pt[0], z: pt[2], r: HAND.tipRadius });
+    }
+    const feltRadius = layout.feltRadius ?? layout.tableRadius;
+    const shoulder = shoulderOf(hand, c);
+    let best: { wrist: Pose; room: number; bend: number } | null = null;
+    const n = (lo: number, hi: number) => Math.round((hi - lo) / LENS.stepM);
+    for (const h of LENS.heightsM)
+      for (let iz = 0; iz <= n(LENS.z[0], LENS.z[1]); iz++)
+        for (let ix = 0; ix <= n(LENS.x[0], LENS.x[1]); ix++) {
+          const at: Vec3 = [LENS.x[0] + ix * LENS.stepM, layout.feltY + h, LENS.z[0] + iz * LENS.stepM];
+          const to = sub(head, at);
+          const level = Math.hypot(to[0], to[2]);
+          if (level < 1e-6) continue;
+          const pitch = Math.atan2(to[1], level);
+          if (Math.abs(pitch) > (LENS.pitchMostDeg * Math.PI) / 180) continue;
+          // where the print is made: off the camera's end nearer the player, level
+          let off: Vec3 = [to[0] / level, 0, to[2] / level];
+          if (off[2] < 0) off = [-off[0], 0, -off[2]];
+          const px = at[0] + off[0] * LENS.printOffM;
+          const pz = at[2] + off[2] * LENS.printOffM;
+          const fromMiddle = Math.hypot(px, pz);
+          let room = Math.min(feltRadius - fromMiddle, fromMiddle - layout.lineRadius, (pz - Math.abs(px)) * Math.SQRT1_2);
+          for (const r of rounds) room = Math.min(room, Math.hypot(r.x - px, r.z - pz) - r.r);
+          room -= LENS.printHalfM;
+          if (room < LENS.clearM || (best && room <= best.room)) continue;
+          const q = qMul(qAxis([0, 1, 0], Math.atan2(to[0], to[2])), qAxis([1, 0, 0], -pitch / 2));
+          const wq = qMul(q, qConj(inHandQ));
+          const wrist: Pose = { p: sub(at, rot(wq, inHandP)), q: wq };
+          if (dist(wrist.p, shoulder) > REACH.stretchM - LENS.reachSpareM) continue;
+          const elbow = elbowFor(hand, wrist, c).elbow;
+          const bend = (Math.acos(Math.max(-1, Math.min(1, dot(rot(wq, [0, 0, 1]), norm(sub(elbow, wrist.p)))))) * 180) / Math.PI;
+          if (bend > LENS.bendMostDeg) continue;
+          best = { wrist: { p: tidy3(wrist.p), q: tidyQ(wrist.q) }, room, bend };
+        }
+    return best ? { wrist: best.wrist, head } : null;
+  };
   const skip = (step: ScriptStep): Phase[] => {
     skipped.push(`${s.tick}: ${JSON.stringify(step)}`);
     return [];
