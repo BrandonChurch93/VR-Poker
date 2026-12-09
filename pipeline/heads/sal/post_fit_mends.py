@@ -9,6 +9,7 @@ replaying the six mends landed after the first mouth's fit a523cca8b:
      in-place sparse lid-split lift keyed by (rest position, UV).
   5. 023fffa22 (film): sal_mended_albedo_film 60 dark texels in u=500..518, v=396..412.
   6. a09de3770 (rough): sal_mended_albedo_rough 5 dark texels at (118..119,136), (118..120,137).
+  7. b3ae87467 (film + rough): under-collar lower-neck skirt albedo paint (+0 B, 0 verts moved; see step7_under_collar_paint.py).
 
 All vertex edits touch _PART == 0 only and match by (rest position, UV),
 so refitting _PART 1..5 never breaks them.
