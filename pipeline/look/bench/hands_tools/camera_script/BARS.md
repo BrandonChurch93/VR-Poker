@@ -223,7 +223,8 @@ minus 60, 47.5, 67), the same on seeds 1987, 2, 5 and 9:
   35.1): every one INSIDE the box, 11.8 to 26.1 mm deep ((C7), second half);
 - the hand's +x is the camera's +z (the lens, by (C12)); the hand's +y the camera's up but for 8.6 degrees.
 In words: the palm lies ON TOP of the camera, the hand across it from its right end, the fingers bent down into its
-body. No finger is behind it, none before it, none under it.
+body. No finger is behind it and none under it; against the box none is before it (against the thing itself two
+are: the read of its triangles below).
 
 Which way it faces.
 - As bought it stands with the lens at the player (0 0 1).
@@ -269,7 +270,9 @@ Bars as words (none has a row; none is built):
   face; the middle, ring and little tips before the front face or under the base. Today all five lie within the
   box's own length (z -34.7 to 35.1 against plus or minus 67). NOT MET.
 - (G4) Nothing of the hand before the lens or the flash: no knuckle and no tip before the front face inside the
-  front's outline. Today the furthest point of the hand toward the lens is at z 35.5 of 67: none before the face.
+  front's outline. Against the kind's BOX the furthest point of the hand toward the lens is at z 35.5 of 67: none
+  before the box's face. Against the THING (the read of its triangles below, where the housing's front is at z 3.9)
+  the ring's tip lies before the flash window and the little's before the lens barrel: NOT MET. See (C21).
 - (G5) At the press the lens within 10 degrees of the man's head and the camera within 10 degrees of upright: (C4).
   Today 5.3 to 6.0 and 5.3 to 5.7 in the copy; read on the commit before it is called met.
 - (G6) The back toward the eye. No number: no approved picture shows a camera in a hand. Today 36.9 to 37.0 degrees
@@ -277,3 +280,65 @@ Bars as words (none has a row; none is built):
 - (G7) The print leaves by the slot that is drawn. Today it is made behind the back face. The table's and the shop's
   row, not the hands'.
 - (G8) Scripted hands alone, or every source: the lead's to say before any build ((C15) says scripted alone today).
+
+## The five tips against the camera's own triangles (ruling B5437 (4)): ONE read, no build
+
+A box is not the thing. The camera the page draws is the shop's model (src/shop/props3d.ts, buildCamera) at the one
+scale that makes its longest side the kind's (src/shop/draw3d.ts, buildThingModel): 248 triangles on both tiers, scale
+1.5402. In the camera's own axes, mm: the base is x plus or minus 60.1, y -47.5 to -13.6, z -67.0 to 22.3; the upper
+housing x plus or minus 57.0, y -16.7 to 48.0, z -60.8 to 3.9; the lens barrel a round of 24.6 about x 0, y 14.1, out to
+z 27.0; the flash window x 15.4 to 46.2, y 23.4 to 41.8, out to z 11.6; the print a sheet under 4 mm thick, low, z 11.6 to
+67.0. So the front third of the kind's box (z 22.3 to 67) is air over a print, and the housing's front is at z 3.9.
+
+MEASURED with /tmp probes (a winding number over the 248 triangles: 1 inside one closed shape; the least distance to
+the nearest triangle that has open air past it), the right hand, night.later, the tick the print is made on the step
+(K9 1bdb95fe, a copy of the tree); the same to 0.1 mm on seeds 1987, 2, 5 and 9. At the `show` pose of K7's lines (pinch 0
+there, seed 1987) the thumb's middle is 20.6 mm in and the index's 23.1 mm in; the other three as here.
+
+The tips' middles (the game's own points, the same on both tiers; the tip's ball is 9.5 mm in radius):
+
+| tip | at x, y, z | in the thing | from its surface |
+| --- | --- | --- | --- |
+| thumb | 15.9, 21.7, -34.7 | INSIDE | 26.1 mm |
+| index | 18.1, 0.4, -33.1 | INSIDE | 27.8 mm (14.0 to an inner face) |
+| middle | 48.2, 4.9, -11.9 | INSIDE | 8.8 mm |
+| ring | 45.0, 16.8, 13.0 | outside, before the housing's front, under the flash window | 6.7 mm |
+| little | 24.7, 24.6, 35.1 | outside, 11.2 mm before the lens barrel's front, 3.7 mm outside its rim seen along the lens | 11.9 mm |
+
+The drawn skin of each finger's last joint (the hand's files of K7 posed by the page's poser, src/hands/clay-pose.ts):
+
+| last joint | rough: points inside, deepest | film: points inside, deepest |
+| --- | --- | --- |
+| thumb | 247 of 247, 30.2 mm | 3,723 of 3,723, 30.0 mm |
+| index | 239 of 239, 29.2 mm | 2,510 of 2,510, 30.3 mm |
+| middle | 247 of 248, 21.7 mm | 2,714 of 2,731, 21.3 mm |
+| ring | 33 of 234, 2.2 mm (in the flash window) | 256 of 2,428, 3.2 mm |
+| little | 0 of 177, the nearest 5.2 mm off | 0 of 1,572, the nearest 5.2 mm off |
+
+In words: the thumb, the index and the middle finger are sunk whole into the camera's body; the ring finger lies
+before the flash window with its pad 2 to 3 mm in the glass; the little finger hangs in the air, its skin 5 mm off the lens
+barrel's rim, before it. This corrects (G4)'s "today" above, which read the kind's box: two fingers ARE before the camera's front.
+
+The same read on the grips that stand (K7, seed 1987, each taken by the right hand's `take` and `show`; against the
+KIND'S SHAPE, the table's own disc or box, not the drawn triangles):
+
+| thing, grip | tips' middles from the surface | last joints' skin, rough | last joints' skin, film |
+| --- | --- | --- | --- |
+| whiskey glass, its own | 9.6 to 14.7 mm, none inside | thumb 10 of 247 in, 1.2 mm; the four 0.5 to 1.4 mm off | thumb 211 of 3,723 in, 1.3 mm; the four 0.5 to 1.4 mm off |
+| banded stack, the pinch | 9.7 to 15.6 mm, none inside | thumb 1 in 0.1, middle 1 in 0.1, ring 9 of 234 in 2.0 mm; index 2.0 and little 4.3 mm off | thumb 169 in 1.3, middle 12 in 1.0, ring 79 of 2,428 in 2.8 mm; index 2.0 and little 4.1 mm off |
+| whiskey bottle, its own | 9.5 to 15.5 mm, none inside | thumb 8 of 247 in, 0.5 mm; the four 0.6 to 1.7 mm off | thumb 112 of 3,723 in, 0.5 mm; the four 0.6 to 1.6 mm off |
+| the camera, the generic fist (its box) | 11.8 to 26.1 mm INSIDE, all five | all points of all five in, 27.8 to 34.2 mm | all in, 28.1 to 35.1 mm |
+
+The roll was not held by that line on this night (UNKNOWN).
+
+The bar as words, before any build (no row; none is built):
+- (C18) No tip's middle is inside the camera itself: its winding number over the camera's own triangles under 0.5,
+  each of the five, on seeds 1987, 2, 5 and 9, at the press and at the `show` pose.
+- (C19) Each tip that holds lies ON the thing: its middle 9.5 to 15.6 mm from the surface (the span of the glass, the
+  stack and the bottle: one ball's radius, and up to 6.1 mm more).
+- (C20) No point of a last joint's drawn skin more than 2.8 mm inside the thing, on either tier (the deepest that
+  stands: the ring finger on the banded stack on film).
+- (C21) No tip's middle before the lens barrel's rim or the flash window (inside their outlines seen along the lens).
+  This is (G4), said against the thing.
+- (C7)'s second half (8 mm, against the box) stays as it is written and NOT MET; (C18) to (C21) do not move it.
+The numbers 9.5 to 15.6 and 2.8 are what stands today, MEASURED; whether they are the bar is the lead's to say.
