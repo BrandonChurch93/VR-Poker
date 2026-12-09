@@ -6,7 +6,7 @@ import type { ShopBlast, ShopBought, ShopCardFace, ShopFlare, ShopHair, ShopHeld
 import { addSound } from "../core/world";
 import type { ManName } from "../game/events";
 import { places as roomPlaces, shell as roomShell } from "../scenes/room/index";
-import { orderChoice, servePlacesOf } from "../scenes/table/bought";
+import { orderChoice } from "../scenes/table/bought";
 import { BOUGHT } from "../scenes/table/kinds";
 import { placeOf } from "../sound/places";
 import { TUNING } from "../sound/tuning";
@@ -269,20 +269,10 @@ export class ShopEngine {
    * go first, or that it waits. With no room read yet nothing stands, so nothing goes and nothing waits.
    */
   private readonly capOf: ServeCap = (itemId, headHoldsNothing = false) => this.capOn(this.roomThings, itemId, headHoldsNothing);
-  /**
-   * The cap's answer on a list: the room's, or the room's less some things (the take-off asks what its things gone would leave).
-   *
-   * THE TABLE'S WAIT (a TRIAL, the lead's ruling B4665 (2)): when the cap itself has room, an order WITH a list of
-   * places (`servePlacesOf`) for which the table's own choice, with the named orders gone, is still the floor has
-   * no clear place of its list on the felt as the world lies: it waits where it is, under the table, as an order
-   * the cap holds does, and the guard's clock counts it (src/shop/cap.ts). An order with no list (the boombox)
-   * comes by the floor as before. Not asked (`tablesWait` false) by the take-off: Sal takes no bought thing off
-   * the felt by hand to make another's place. Not asked for an order paid for and past the guard's limit
-   * (`headHoldsNothing`): its money is taken, so it comes, by the floor.
-   */
-  private capOn(list: readonly Thing[] | null, itemId: ShopItemId, headHoldsNothing = false, tablesWait = true): ReturnType<ServeCap> {
+  /** The cap's answer on a list: the room's, or the room's less some things (the take-off asks what its things gone would leave). */
+  private capOn(list: readonly Thing[] | null, itemId: ShopItemId, headHoldsNothing = false): ReturnType<ServeCap> {
     if (!list) return { go: [], waits: false };
-    const comesByFloor = (gone: readonly string[]): boolean => {
+    return capCallWhy(standingOrders(list, this.roomHead, !headHoldsNothing), BOUGHT[itemId]?.count ?? 1, (gone) => {
       // The table's choice is a search of the floor: asked again only when a thing has moved, come or gone.
       let sum = 0;
       let count = 0;
@@ -301,14 +291,8 @@ export class ShopEngine {
       if (this.capAsked.size >= 32) this.capAsked.clear();
       this.capAsked.set(key, byFloor);
       return byFloor;
-    };
-    const call = capCallWhy(standingOrders(list, this.roomHead, !headHoldsNothing), BOUGHT[itemId]?.count ?? 1, comesByFloor);
-    if (call.waits || !tablesWait || headHoldsNothing) return call;
-    if (servePlacesOf(itemId).length > 0 && comesByFloor(call.go)) return { go: [], waits: true };
-    return call;
+    });
   }
-  /** The cap as the take-off asks it: without the table's wait (above). */
-  private readonly capOfHand = (list: readonly Thing[] | null, itemId: ShopItemId): ReturnType<ServeCap> => this.capOn(list, itemId, false, false);
   private readonly capAsked = new Map<string, boolean>();
 
   constructor(options: ShopEngineOptions = {}) {
@@ -1179,8 +1163,8 @@ export class ShopEngine {
     const did = stepTakeOff<Thing>(this.takeOff, {
       tick: this.tick,
       first: next ? { orderId: next.orderId, orderedAtTick: next.orderedAtTick, behindTicks: next.behindTicks, waiting: next.phase === "waiting", waitingSinceTick: next.phaseSinceTick } : null,
-      cap: asks && next ? this.capOfHand(this.roomThings, next.itemId) : { waits: false },
-      capWithout: (gone) => (next && this.roomThings ? this.capOfHand(this.roomThings.filter((t) => !gone.includes(t)), next.itemId) : { waits: false }),
+      cap: asks && next ? this.capOf(next.itemId) : { waits: false },
+      capWithout: (gone) => (next && this.roomThings ? this.capOn(this.roomThings.filter((t) => !gone.includes(t)), next.itemId) : { waits: false }),
       serveRuns: q.some((o) => o.phase === "taking_payment" || o.phase === "reaching_under" || o.phase === "sliding"),
       covered: next === null || next.paid || nonPotDollars(this.wallet, this.config) >= next.paidDollars,
       gateOpen: !gate.level1TalkActive && !gate.salDealing && !gate.nightOver,
@@ -1188,7 +1172,7 @@ export class ShopEngine {
       list: this.roomThings,
       mayTakeOff: this.mayTakeOff,
       // B1470 (2a): asked only while a thing is named for this order and Sal has not touched it.
-      roomWithoutIt: running !== null && next !== null && next.orderId === this.takeOff.forOrder && this.tick - running.since < TAKE_OFF.touchTicks && !this.capOfHand(this.roomThings, next.itemId).waits,
+      roomWithoutIt: running !== null && next !== null && next.orderId === this.takeOff.forOrder && this.tick - running.since < TAKE_OFF.touchTicks && !this.capOf(next.itemId).waits,
     });
     if (did !== "none" && did !== "runs") this.takeOffLog.push({ tick: this.tick, did, thing: (running ?? this.takeOff.field)?.thing ?? null, orderId: next?.orderId ?? null });
   }
