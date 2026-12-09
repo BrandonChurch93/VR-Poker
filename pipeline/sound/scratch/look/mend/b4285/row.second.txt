@@ -1,0 +1,58 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ |unit| tests/livesound.played.test.ts (17 tests) 1253ms
+ ✓ |unit| tests/sound.plan.test.ts (27 tests) 157ms
+stdout | tests/livesound.loader.test.ts > the list's timing of a voice line, handed through as the list carries it > gives every line of the shipped list its timing, the same numbers as the list's
+The list's timing: 633 lines on the list, 633 with a timing, 3488 words, 0 not passed.
+
+ ❯ |unit| tests/livesound.loader.test.ts (23 tests | 1 failed) 2652ms
+     ✓ gives a file's address in each set from the lead's shape 3ms
+     ✓ is read without a throw, whatever came off the wire, and names what it left out 1ms
+     ✓ gives a line's length from the measured length stored with its file 1ms
+     ✓ ranks a sound's pieces from the softest to the hardest by their measured peak 1ms
+     ✓ is the beds, the played sounds of the game's own, the first night's lines and the game's other sounds, then the rest 1ms
+     ✓ asks the site for the files in that order, after the list and the probe 4ms
+     ✓ puts the game's own sounds that a line of the code plays ahead of the first night's lines, and leaves the sounds nothing plays yet behind them (the lead's B2484 (2)) 4ms
+     ✓ holds as going ahead every sound of rank 2 or 3 that a line of the code plays, and beside them only the street's three (the lead's B2484 (2)) 5ms
+     × asks for every file of a played sound of rank 2 or 3 before every line but the nine of the night's opening: on the list as it ships, on a line held to 0.35 files a second, the last of them is asked for 162,857 ms after the first file (the lead's B2484 (2); 137,143 ms before the lead's B2946 (2)) 274ms
+     ✓ fetches nothing but the list and the probe before it is told to begin 1ms
+     ✓ keeps music back until it is wanted, and lets it go again 7ms
+     ✓ brings a sound that is asked for before its place in the queue comes to the front: on a line held to 0.35 files a second its asked piece is loaded no later than 14,286 ms from the asking (the lead's B2472 (4)) 21ms
+     ✓ gives the button its share up to budgets.site.firstLoadMb, and leaves the rest for the night  2207ms
+     ✓ is never yes before the line's file is decoded 2ms
+     ✓ keeps the decoded lines inside their budget: the rest stay as they came and are decoded when wanted 2ms
+     ✓ lets go no line that is wanted and not yet played while its want is fresh: two wanted at once both stand, one not wanted again for 10 s is let go, a played one at once (the lead's B2359 (7), B2384 (2)) 2ms
+     ✓ is no for a line the list does not hold; such a line may be called and plays silent 10ms
+     ✓ counts a line toward the button's share when its file is fetched: a decode that never comes back does not hold buttonReady(), and the decode goes on behind it 3ms
+     ✓ is 'not loaded', logged once, and the rest is loaded 21ms
+     ✓ is logged once however often it is asked for 5ms
+     ✓ that does not decode is logged once too, and the game goes on 1ms
+     ✓ gives every line of the shipped list its timing, the same numbers as the list's 73ms
+     ✓ gives no timing to a sound, to a line the list has none for, or to a timing that cannot be read 1ms
+ ✓ |unit| tests/sound.businessmark.test.ts (3 tests) 8532ms
+     ✓ the table names the drumming's six knocks with the lead's six levels (B4285 (3)), and its id is on the list: a night gains one tap on each knock at Donnie's seat, each at its level, and no other row moves  4903ms
+     ✓ with a row that is on the list: one start on the tick of each knock, at the man's seat, each at its own level by the fixed list  3626ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/livesound.loader.test.ts > the order of loading > asks for every file of a played sound of rank 2 or 3 before every line but the nine of the night's opening: on the list as it ships, on a line held to 0.35 files a second, the last of them is asked for 162,857 ms after the first file (the lead's B2484 (2); 137,143 ms before the lead's B2946 (2))
+TypeError: Cannot read properties of undefined (reading 'pieces')
+ ❯ tests/livesound.loader.test.ts:214:63
+    212|     await loader.idle();
+    213|     expect(order.length).toBe(inQueue);
+    214|     const ahead = PLAYED_AHEAD.flatMap((id) => list.items[id].pieces.m…
+       |                                                               ^
+    215|     const beds = Object.entries(list.items).filter(([id, item]) => loa…
+    216|     expect([beds, ahead.length]).toEqual([8, 44]);
+ ❯ tests/livesound.loader.test.ts:214:32
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 69 passed (70)
+   Start at  00:48:32
+   Duration  10.79s (transform 2.57s, setup 0ms, import 3.40s, tests 12.59s, environment 0ms)
+
+exit 1

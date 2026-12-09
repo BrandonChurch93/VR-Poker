@@ -1,0 +1,90 @@
+import { it } from "vitest";
+import { clockNumbers, config } from "../src/core/config";
+import { createRandom } from "../src/core/random";
+import { emptyWorld, stillInputs, type Ctx, type Thing, type Vec3, type World } from "../src/core/world";
+import { HAND, SEATS, system } from "../src/scenes/table";
+import { AHEAD_TALLY } from "../src/scenes/table/letgo";
+
+const clock = clockNumbers();
+const P: Vec3 = [SEATS.Vince.at[0] + 0.296 * SEATS.Vince.facing[0], 1.283, SEATS.Vince.at[1] + 0.296 * SEATS.Vince.facing[1]];
+const run = (from: Vec3, step: Vec3, edges: Set<string> | undefined) => {
+  const world: World = emptyWorld(config, config.seed);
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock };
+  system.init(world, ctx);
+  let tick = 0;
+  const go = (n = 1) => { for (let i = 0; i < n; i++, tick++) { world.tick = tick; system.step(world, stillInputs(tick, config), tick, ctx); } };
+  go(3);
+  const t = world.things.list.find((g) => g.kind === "keys") as Thing;
+  const o = HAND.gripOffset;
+  const at: Vec3 = [from[0] - o[0] - 20 * step[0], from[1] - o[1] - 20 * step[1], from[2] - o[2] - 20 * step[2]];
+  world.hands.right.pinch = 1;
+  world.hands.right.holds = t.id;
+  for (let i = 0; i < 20; i++) {
+    at[0] += step[0]; at[1] += step[1]; at[2] += step[2];
+    world.hands.right.wrist = { p: [at[0], at[1], at[2]], q: [0, 0, 0, 1] };
+    go(1);
+  }
+  world.hands.right.pinch = 0;
+  world.hands.right.holds = null;
+  const falls: any[] = [];
+  (globalThis as any).__fall = falls;
+  (globalThis as any).__firstTouch = edges;
+  const e0 = AHEAD_TALLY.engine;
+  go(1);
+  const engine = AHEAD_TALLY.engine - e0;
+  (globalThis as any).__fall = undefined;
+  const rule = String(t.data.letGoRule ?? "");
+  go(400);
+  (globalThis as any).__firstTouch = undefined;
+  return { falls, rule, engine, end: [t.p[0], t.p[1], t.p[2]] as Vec3, others: world.things.list.filter((g) => g !== t).map((g) => `${g.id}:${g.p.map((x) => x.toFixed(4)).join(",")}`).join("|") };
+};
+const HOW: [string, Vec3][] = [["still", [0, 0, 0]], ["5 mm down", [0, -0.005, 0]], ["5 mm toward the middle", [0.005, 0, 0]], ["20 mm toward the middle", [0.02, 0, 0]]];
+const places = (): [number, Vec3][] => {
+  const out: [number, Vec3][] = [];
+  for (let idx = 0; idx < 576; idx++) {
+    const h = Math.floor(idx / 48), ri = Math.floor((idx % 48) / 12), a = idx % 12;
+    const rad = [0.05, 0.1, 0.2, 0.3][ri]!;
+    out.push([idx, [P[0] + rad * Math.cos((a * Math.PI) / 6), 1.0 + 0.05 * h, P[2] + rad * Math.sin((a * Math.PI) / 6)]]);
+  }
+  return out;
+};
+it("the falls that stop on an edge, by edge; and the refusal at the first touch on the edges with none let", () => {
+  const by = new Map<string, { falls: number; let: number; same: number; other: number; after: number; letGoes: Set<number> }>();
+  const base: ReturnType<typeof run>[] = [];
+  let engine = 0, n = 0;
+  for (const [, from] of places()) for (const [, step] of HOW) {
+    const r = run(from, step, undefined);
+    base.push(r);
+    engine += r.engine;
+    for (const f of r.falls) {
+      if (f.edge === "") continue;
+      const b = by.get(f.edge) ?? { falls: 0, let: 0, same: 0, other: 0, after: 0, letGoes: new Set<number>() };
+      b.falls++; b.after += f.after; b.letGoes.add(n);
+      if (f.why === null) b.let++; else if (String(f.why).includes(f.edge)) b.same++; else b.other++;
+      by.set(f.edge, b);
+    }
+    n++;
+  }
+  const out: string[] = [`${n} let-goes of the keys, the engine's ticks ${engine}`];
+  for (const [k, b] of by) out.push(`edge ${k}: falls that stop on it ${b.falls} (in ${b.letGoes.size} let-goes), engine ticks after the first on it ${b.after}; refused later naming it ${b.same}, refused by another word ${b.other}, let ${b.let}`);
+  const none = [...by].filter(([, b]) => b.let === 0).map(([k]) => k);
+  out.push(`edges with none let: ${none.length ? none.join(", ") : "none"}`);
+  const tryEdges = (process.env.EDGES ? process.env.EDGES.split(",") : none);
+  if (tryEdges.length) {
+    const set = new Set(tryEdges);
+    let i = 0, engine2 = 0, same = 0, differ = 0, far = 0, ruleDiffer = 0, othersDiffer = 0;
+    const ex: string[] = [];
+    for (const [idx, from] of places()) for (const [how, step] of HOW) {
+      const r = run(from, step, set);
+      const b = base[i++]!;
+      engine2 += r.engine;
+      const d = Math.hypot(r.end[0] - b.end[0], r.end[1] - b.end[1], r.end[2] - b.end[2]);
+      if (d === 0) same++; else { differ++; if (d > far) far = d; if (ex.length < 6) ex.push(`place ${idx} ${how}: ${(d * 1000).toFixed(1)} mm; ${b.rule.slice(0, 100)} | ${r.rule.slice(0, 100)}`); }
+      if (r.rule !== b.rule) ruleDiffer++;
+      if (r.others !== b.others) othersDiffer++;
+    }
+    out.push(`refusal at the first touch on ${tryEdges.join(", ")} alone: the engine's ticks ${engine} -> ${engine2}; the keys' ends after 400 ticks the same to the last bit in ${same} of ${i}, not the same ${differ}, farthest ${(far * 1000).toFixed(1)} mm; the rule's words differ in ${ruleDiffer}; another thing's place differs (0.1 mm) in ${othersDiffer}`);
+    out.push(...ex);
+  }
+  console.log("ZZEDGES\n" + out.join("\n"));
+}, 3600000);

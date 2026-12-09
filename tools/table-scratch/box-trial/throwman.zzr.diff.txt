@@ -1,0 +1,58 @@
+diff --git a/tests/table.throwman.test.ts b/tests/table.throwman.test.ts
+index 187f0df46..ce7dd16dc 100644
+--- a/tests/table.throwman.test.ts
++++ b/tests/table.throwman.test.ts
+@@ -610,6 +610,7 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
+     };
+     let most = 0;
+     let behind = 0;
++    let behindHandIn = 0;
+     let clearTicks = 0;
+     let clearMost = 0;
+     let offMost = 0;
+@@ -621,16 +622,20 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
+       most = Math.max(most, far3(t.p, was));
+       was = [t.p[0], t.p[1], t.p[2]];
+       box();
+-      const alone = keepOut(at, half, radiusOf(t), headsOf(world.men));
++      const alone = keepOut(at, half, process.env.ZZR ? Number(process.env.ZZR) : radiusOf(t), headsOf(world.men));
+       const off = far3(t.p, at);
+       offMost = Math.max(offMost, off);
+-      if (far3(t.p, alone) > 0.001) behind++;
++      if (far3(t.p, alone) > 0.001) {
++        behind++;
++        // Behind, and the hand itself in him (in his post or his head): there the thing cannot be at the hand by any route.
++        if (far3(alone, at) > 1e-9) behindHandIn++;
++      }
+       if (far3(alone, at) <= 1e-9 && off > 0.001) {
+         clearTicks++;
+         clearMost = Math.max(clearMost, off);
+       }
+     }
+-    return { most, behind, clearTicks, clearMost, offMost, off: far3(t.p, at), endClear: far3(keepOut(at, half, radiusOf(t), headsOf(world.men)), at) <= 1e-9, ticks: n + 60, boxInHead, boxInPost, boxHeadLeast, boxPostDeep };
++    return { most, behind, behindHandIn, clearTicks, clearMost, offMost, off: far3(t.p, at), endClear: far3(keepOut(at, half, radiusOf(t), headsOf(world.men)), at) <= 1e-9, ticks: n + 60, boxInHead, boxInPost, boxHeadLeast, boxPostDeep };
+   };
+   it("carried through the middle of his drawn head at 20, 40, 80 and 160 mm a tick, 0.35 m and 1.0 m on past it: a camera never goes more than 50 mm or 2.5 times the hand's own step in a tick, is never over 0.40 m from the hand, is behind on no more than 20 ticks, away from a hand clear of his head on no more than 8 ticks, and in the hand at the end", () => {
+     const lines: string[] = [];
+@@ -686,6 +691,12 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
+   // is his head only, and a leaning head is not over his seat: a held thing stands over his post untouched, and on
+   // the tick its underside comes under his shoulders `keepOut` puts it out at his post's side. The bars are those
+   // of the row above, at his post under an upright head at 0.9 and 1.0 m.
++  // NOT MET, BY NAME (the lead's B3611 (1), Dec 8, 2026: "(g). The camera's row stays red on 22 by name, NOT MET;
++  // no bar moved; nothing more is built on that route"): under the leaning head, through his seat's axis at 1.1 m
++  // at 20 mm a tick, the camera is behind on 22 ticks against 20: 4 over his shoulders to his post's side, 16
++  // round his post, 2 straight on to the hand. MEASURED: on 19 of the 22 the hand itself is in his post or his
++  // head (the game's keepOut of the hand's place is not the hand's place), where the thing cannot be at the
++  // hand by any route. The row prints that count beside every read; it has no bar.
+   /** The carries that come down through his shoulders' line inside his post: his head, and the height at his seat's axis. */
+   const SHOULDER_CARRIES: readonly (readonly [string, Drawn, number])[] = [["upright", UPRIGHT, 1.1], ["leaning", LEANING, 1.1], ["leaning", LEANING, 1.0]];
+   it("lowered through his shoulders' line inside his post, through his seat's axis at 1.1 m under an upright and a leaning head and at 1.0 m under a leaning head, at 20, 40, 80 and 160 mm a tick, 0.35 m on past it: a camera never goes more than 50 mm or 2.5 times the hand's own step in a tick, is never over 0.40 m from the hand, is behind on no more than 20 ticks, away from a hand clear of him on no more than 8 ticks, and in the hand at the end where the hand's place is clear", () => {
+@@ -696,7 +707,7 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
+         const g = carriedPast(d, speed, 0.35, [SEAT[0], h, SEAT[1]]);
+         const said = `${name}, through his seat's axis at ${h.toFixed(1)} m, ${(speed * 1000).toFixed(0)} mm a tick`;
+         got.push({ said, speed, g });
+-        lines.push(`${said}: largest step ${(g.most * 1000).toFixed(1)} mm; from the hand at the most ${(g.offMost * 1000).toFixed(1)} mm; behind on ${g.behind} ticks; away from a hand clear of him on ${g.clearTicks} ticks, ${(g.clearMost * 1000).toFixed(1)} mm at the most; at the end ${(g.off * 1000).toFixed(1)} mm from the hand, the hand's place clear ${g.endClear}`);
++        lines.push(`${said}: largest step ${(g.most * 1000).toFixed(1)} mm; from the hand at the most ${(g.offMost * 1000).toFixed(1)} mm; behind on ${g.behind} ticks, on ${g.behindHandIn} of them the hand itself in his post or his head; away from a hand clear of him on ${g.clearTicks} ticks, ${(g.clearMost * 1000).toFixed(1)} mm at the most; at the end ${(g.off * 1000).toFixed(1)} mm from the hand, the hand's place clear ${g.endClear}`);
+       }
+     }
+     console.log(`MEASURED a camera held in the right hand and carried from over the felt down through Vince's shoulders' line inside his post and 0.35 m on past his seat's axis, then 60 ticks at rest:\n  ${lines.join("\n  ")}`);

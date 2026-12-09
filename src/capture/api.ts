@@ -209,6 +209,7 @@ export const createStage = (o: StageOptions) => {
   let seated = o.mode !== "live";
   /** True once the frozen tick-0 view has been drawn on a live night; cleared on resize or any picture-changing update (B2353 (2)). */
   let idleDrawn = false;
+  let restLinkedFor: GameScene | null = null;
   /** True once after a headset session ends so the single post-session idle frame drains before teardown (B2931). */
   let drainNextIdle = false;
   /** True while async shader pre-compilation is running so the live loop does not draw concurrently (B2523 (2)). */
@@ -567,6 +568,16 @@ export const createStage = (o: StageOptions) => {
             }
             idleDrawn = true;
             lastLiveDrawEnd = null;
+            // B4561 (2), a trial: the lobby's frame is drawn; what the scene holds hidden is linked now, once a scene.
+            if (gameScene && restLinkedFor !== gameScene && (o.compileAhead ?? o.mode === "live")) {
+              restLinkedFor = gameScene;
+              const unpaintRest = gameScene.paint(diagnostic);
+              try {
+                sampler.compileRest(gameScene.scene, gameScene.camera, tier === "rough" ? config.tiers.rough.samples : 0);
+              } finally {
+                unpaintRest();
+              }
+            }
           } else if (!o.continuousIdle && !o.syncLiveFrames) {
             const drawEnd = performance.now();
             const drawMs = drawEnd - drawStart;

@@ -1,0 +1,25 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ❯ |unit| tests/sound.thirdbuy.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/sound.thirdbuy.test.ts [ tests/sound.thirdbuy.test.ts ]
+Error: Cannot find module '../pipeline/sound/lib/thirdword.mjs' imported from /home/user/workspace/VR-Poker/tests/sound.thirdbuy.test.ts
+ ❯ tests/sound.thirdbuy.test.ts:18:1
+     16| import { fileURLToPath } from "node:url";
+     17| // @ts-expect-error plain JavaScript module of the pipeline
+     18| import { THIRD_ON_THE_LEADS_WORD, thirdBuyGuard, isThirdNote } from ".…
+       | ^
+     19| // @ts-expect-error plain JavaScript module of the pipeline
+     20| import { readLedger, toCsv } from "../pipeline/sound/lib/ledger.mjs";
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  12:52:38
+   Duration  236ms (transform 44ms, setup 0ms, import 0ms, tests 0ms, environment 0ms)
+

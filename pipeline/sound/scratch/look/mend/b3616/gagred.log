@@ -1,0 +1,31 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ❯ |unit| tests/livesound.gagids.test.ts (2 tests | 1 failed) 12ms
+     ✓ the gags ask for sounds, rocket.launch among them 3ms
+     × unknown 0: no gag asks for an id the game's list has no file for 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/livesound.gagids.test.ts > every id a gag of the shop asks for has a shipped file (B3601 (2)) > unknown 0: no gag asks for an id the game's list has no file for
+AssertionError: ids a gag asks for with no shipped file: rocket.launch (asked by use.bottle_rocket.launch, use.bottle_rocket.spent; the list says: take 1 (`rocket.launch.take1.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in | take 2 (`rocket.launch.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in): expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "rocket.launch (asked by use.bottle_rocket.launch, use.bottle_rocket.spent; the list says: take 1 (`rocket.launch.take1.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in | take 2 (`rocket.launch.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in)",
++ ]
+
+ ❯ tests/livesound.gagids.test.ts:47:87
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  12:57:45
+   Duration  48.32s (transform 1.39s, setup 0ms, import 48.13s, tests 12ms, environment 0ms)
+

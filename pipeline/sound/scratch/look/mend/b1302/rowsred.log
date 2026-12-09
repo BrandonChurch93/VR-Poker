@@ -1,0 +1,62 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/livesound.demand.test.ts > a line called while its decode has not landed (the lead's B3654 A) > is held by the player's rule, not skipped and not counted, and starts when the decode lands, at the place in its file the night has come to: held 30 ticks here, it starts 500 ms into its file
+E1.01, said on tick 1 while its decode had not landed, was held 30 ticks and started 500 ms into its file (made-up clock; how that is heard: UNKNOWN)
+
+ ✓ |unit| tests/livesound.demand.test.ts (5 tests) 160ms
+stdout | tests/livesound.loader.test.ts > the list's timing of a voice line, handed through as the list carries it > gives every line of the shipped list its timing, the same numbers as the list's
+The list's timing: 627 lines on the list, 627 with a timing, 3488 words, 0 not passed.
+
+ ❯ |unit| tests/livesound.loader.test.ts (23 tests | 1 failed) 2332ms
+     ✓ gives a file's address in each set from the lead's shape 3ms
+     ✓ is read without a throw, whatever came off the wire, and names what it left out 1ms
+     ✓ gives a line's length from the measured length stored with its file 1ms
+     ✓ ranks a sound's pieces from the softest to the hardest by their measured peak 1ms
+     ✓ is the beds, the played sounds of the game's own, the first night's lines and the game's other sounds, then the rest 1ms
+     ✓ asks the site for the files in that order, after the list and the probe 4ms
+     ✓ puts the game's own sounds that a line of the code plays ahead of the first night's lines, and leaves the sounds nothing plays yet behind them (the lead's B2484 (2)) 3ms
+     ✓ holds as going ahead every sound of rank 2 or 3 that a line of the code plays, and beside them only the street's three (the lead's B2484 (2)) 4ms
+     ✓ asks for every file of a played sound of rank 2 or 3 before every line but the nine of the night's opening: on the list as it ships, on a line held to 0.35 files a second, the last of them is asked for 162,857 ms after the first file (the lead's B2484 (2); 137,143 ms before the lead's B2946 (2)) 216ms
+     ✓ fetches nothing but the list and the probe before it is told to begin 1ms
+     ✓ keeps music back until it is wanted, and lets it go again 4ms
+     ✓ brings a sound that is asked for before its place in the queue comes to the front: on a line held to 0.35 files a second its asked piece is loaded no later than 14,286 ms from the asking (the lead's B2472 (4)) 11ms
+     ✓ gives the button its share up to budgets.site.firstLoadMb, and leaves the rest for the night  1986ms
+     ✓ is never yes before the line's file is decoded 2ms
+     ✓ keeps the decoded lines inside their budget: the rest stay as they came and are decoded when wanted 2ms
+     ✓ lets go no line that is wanted and not yet played while its want is fresh: two wanted at once both stand, one not wanted again for 10 s is let go, a played one at once (the lead's B2359 (7), B2384 (2)) 2ms
+     ✓ is no for a line the list does not hold; such a line may be called and plays silent 5ms
+     × counts a line toward the button's share when its file is fetched: a decode that never comes back does not hold buttonReady(), and the decode goes on behind it 9ms
+     ✓ is 'not loaded', logged once, and the rest is loaded 4ms
+     ✓ is logged once however often it is asked for 4ms
+     ✓ that does not decode is logged once too, and the game goes on 1ms
+     ✓ gives every line of the shipped list its timing, the same numbers as the list's 63ms
+     ✓ gives no timing to a sound, to a line the list has none for, or to a timing that cannot be read 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/livesound.loader.test.ts > the button's share and a line's decode (the lead's B3654 A; B2309 (3)) > counts a line toward the button's share when its file is fetched: a decode that never comes back does not hold buttonReady(), and the decode goes on behind it
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/livesound.loader.test.ts:509:18
+    507|     // The share is in all the same: the wait for the decode is the bu…
+    508|     // (waitForButtonLines of src/ui/page/button-decode.ts, 2,000 ms),…
+    509|     expect(came).toBe(true);
+       |                  ^
+    510|     // The decode was not dropped: when it comes back the line is load…
+    511|     release();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 27 passed (28)
+   Start at  13:42:25
+   Duration  3.00s (transform 730ms, setup 0ms, import 944ms, tests 2.49s, environment 0ms)
+

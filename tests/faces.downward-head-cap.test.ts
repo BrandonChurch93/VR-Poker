@@ -103,7 +103,8 @@ describe("B1771 (3) / B1811 (4): downward head pitch cap (30.0 deg whole pitch)"
       laughSound: peakSound,
       body: { laugh: { since: 960, until: 1140, open: 1 } },
     });
-    expect(peakLaugh.shapes.jawOpen ?? 0).toBeGreaterThanOrEqual(0.44);
+    // B3163 (3) (m125 J24): Sal laugh peak jawOpen lowered 0.45 -> 0.24 (peak check 0.44 -> 0.23).
+    expect(peakLaugh.shapes.jawOpen ?? 0).toBeGreaterThanOrEqual(0.23);
     const peakWholeDeg = bodyDeg + peakLaugh.head.pitch * DEG;
     expect(peakWholeDeg).toBeLessThanOrEqual(-2.0 + 1e-2);
     expect(peakWholeDeg).toBeCloseTo(-2.0, 1);

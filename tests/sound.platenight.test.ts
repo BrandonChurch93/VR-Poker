@@ -4,7 +4,7 @@
 // sounds and the plates, tick by tick, as it does in the page. A row's sound is the file the game's list names
 // for it; a row the list holds no file for has no sound and is counted apart, never as a plate that goes early.
 // It measures ticks. How anything sounds is not in it and stays UNKNOWN.
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
@@ -49,6 +49,16 @@ describe("a whole first night (seed 3): the plates against the sound the page pl
     const list = JSON.parse(readFileSync("public/audio/manifest.json", "utf8"));
     const rows = rowsOf(stateOfNote(note), fileReaderOf("audio/voice/cuts", list));
     expect(rows.length).toBeGreaterThan(300);
+    // The lead's B4072 (1), Dec 8, 2026: a row the list holds whose cut wav is not on this disk (a tree that leaves
+    // audio/**/*.wav out to save room) is named here, with the wav's path, before anything is said of a plate: the
+    // row's length is read from that wav, so without it the row would come back with no sound and the line below
+    // on rows with no sound would fail for a cause that is the tree's and not the plates', the list's or the night's.
+    const ids: string[] = [...new Set<string>(rows.map((r: { id: string }) => r.id))].filter((id) => inTheList(list, id));
+    const noCutWav = ids
+      .map((id) => ({ id, wav: (list.items[id].pieces[0].source as string | undefined) ?? `audio/voice/cuts/${id}.wav` }))
+      .filter((r) => !existsSync(r.wav) && !existsSync(`audio/voice/cuts/${r.id}.wav`))
+      .map((r) => `the row ${r.id}: the game's list holds it and names ${r.wav} as its cut, and this tree holds no cut wav for it (the file is not on the disk)`);
+    expect(noCutWav, `rows of the night that the game's list holds and that have no cut wav in this tree: ${noCutWav.length} of ${ids.length}; the test reads each row's length from its cut wav and cannot be read on a tree without them`).toEqual([]);
     const c = countsOf(rows);
     expect(RULE.tailGiveTicks).toBe(1);
     expect(c.plateGoesBeforeItsLastSoundingRows).toEqual([]);

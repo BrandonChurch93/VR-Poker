@@ -1,0 +1,55 @@
+// A PRINT, not a row (B3251 (2)): the sip's crown step into tick 2268 on night.later seed 1987 with no Buy, and
+// the ticks since his body's whole step before it.
+import { describe, it } from "vitest";
+import * as THREE from "three";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { World } from "../src/core/world";
+import { readTheList } from "../src/sound/testing/listread";
+import { headBoxOf } from "../src/scenes/sal/built/headsteps.tool";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { joinFromDisk } from "../src/scenes/sal/built/testing";
+
+const mm = (m: number): string => (m * 1000).toFixed(1);
+describe("print: the sip's step", () => {
+  it("prints", async () => {
+    await readTheList();
+    for (const tier of ["rough", "film"] as const) {
+      const man = await joinFromDisk(tier);
+      man.stepped = false;
+      const box = headBoxOf(man);
+      man.root.updateMatrixWorld(true);
+      const room = new THREE.Vector3(box.middleOwn[0], box.middleOwn[1] + box.halfM[1], box.middleOwn[2]).applyMatrix4(man.body.head.matrixWorld);
+      const own = man.head.root.worldToLocal(room);
+      seatSal(man, config);
+      const night = startNight({ preset: "night.later", seed: 1987 });
+      const world = night.engine.world as World;
+      const was = new THREE.Vector3();
+      const now = new THREE.Vector3();
+      const boneWas = new THREE.Vector3();
+      const bone = new THREE.Vector3();
+      const rows: string[] = [];
+      const steps: { tick: number; step: number }[] = [];
+      for (let i = 1; i <= 2300; i++) {
+        night.engine.step(1);
+        const shown = man.drawAt(world as never, world.tick);
+        man.root.updateMatrixWorld(true);
+        now.copy(own).applyMatrix4(man.head.root.matrixWorld);
+        man.body.head.getWorldPosition(bone);
+        const step = now.distanceTo(was);
+        const b = bone.distanceTo(boneWas);
+        if (i > 1) steps.push({ tick: world.tick, step });
+        if (world.tick >= 2100 && world.tick <= 2300)
+          rows.push(`${world.tick} ${world.men.Sal.action}@${world.men.Sal.actionSince} ${shown.now.name.replace("sal.action.", "")}#${shown.now.step}(${shown.now.as}) crown ${mm(step)} bone-head ${mm(b)} cigar ${shown.cigar} look ${shown.look.toFixed(2)} mix ${shown.mix ? `${shown.mix.base.name.replace("sal.action.", "")}#${shown.mix.base.step}+${shown.mix.chain.map((c) => `${c.pose.name.replace("sal.action.", "")}#${c.pose.step}*${c.weight.toFixed(2)}`).join(",")}` : "none"}`);
+        was.copy(now);
+        boneWas.copy(bone);
+      }
+      const big = steps.filter((s) => s.step > 0.005 && s.tick >= 2100);
+      console.log(`SIP ${tier}: crown steps over 5 mm from tick 2100: ${big.map((s) => `${s.tick}:${mm(s.step)}`).join(" ")}`);
+      const top = steps.slice().sort((a, b) => b.step - a.step).slice(0, 12);
+      console.log(`SIP ${tier}: the 12 largest crown steps of ticks 2 to 2300: ${top.map((s) => `${s.tick}:${mm(s.step)}`).join(" ")}`);
+      if (tier === "film") for (const r of rows.filter((r) => { const t = Number(r.split(" ")[0]); return t >= 2236 && t <= 2276; })) console.log(`SIP ${tier} ${r}`);
+      man.dispose();
+    }
+  }, 600_000);
+});

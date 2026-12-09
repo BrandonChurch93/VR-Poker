@@ -1,0 +1,16 @@
+import { startNight } from "/home/user/workspace/VR-Poker/src/capture/worldtake";
+import { rowCardPose } from "/home/user/workspace/VR-Poker/src/scenes/table/cards";
+const night = startNight({ preset: "night.first", seed: 2, mode: "capture", autoplay: true });
+const world = night.engine.world as any;
+let most = 0, at = "", n = 0;
+while (!world.game.over && world.tick < 400000) {
+  night.engine.step(1);
+  for (const t of world.things.list) {
+    if (t.kind !== "card" || t.data.spot !== "row" || t.data.path || t.where !== "table" || t.heldBy !== null || typeof t.data.fanUp === "number" || !["Sal", "Vince", "Donnie"].includes(t.data.seat)) continue;
+    const r = rowCardPose(t.data.seat, Number(t.data.slot), t.data.faceUp === true).p;
+    const d = Math.hypot(r[0] - t.p[0], r[1] - t.p[1], r[2] - t.p[2]);
+    n++;
+    if (d > most) { most = d; at = `tick ${world.tick} ${t.id} ${t.data.seat} asleep ${t.asleep}`; }
+  }
+}
+console.log(`row cards of the men at rest read ${n}; farthest from rowCardPose ${(most * 1000).toFixed(3)} mm at ${at}`);

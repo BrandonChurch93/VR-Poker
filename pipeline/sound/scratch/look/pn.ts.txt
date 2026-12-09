@@ -1,0 +1,8 @@
+import { makeWorldTake } from "/tmp/look/heads/src/capture/worldtake";
+const at = Number(process.argv[2] ?? 60), preset = process.argv[3] ?? "night.later", secs = Number(process.argv[4] ?? 30);
+const t = makeWorldTake({ preset, script: [{ tick: at, moves: [{ do: "thing", name: "peanut.in_glass", man: "Sal" }] }] as never, ticks: secs * 60 });
+console.log(t.preset, t.seed, t.startTick, t.ticks, t.standIns);
+const seen = new Set<string>();
+for (const [tk, talk] of t.slices.talk as [number, any][]) for (const s of talk.speaking ?? []) { const k = s.lineId + "@" + s.startTick; if (!seen.has(k)) { seen.add(k); console.log(tk, s.lineId, s.speaker, s.what, s.startTick - t.startTick, s.endTick - t.startTick, s.cutTick, s.momentId); } }
+console.log(t.sound.filter((e: any) => /^[A-Z]\d+\.\d+/.test(e.id)).map((e: any) => `${e.id}@${e.tick - t.startTick}`).join(" "));
+console.log(t.disturbances.slice(0, 5));

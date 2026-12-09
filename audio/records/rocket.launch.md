@@ -131,12 +131,37 @@
 - Written on the take's ledger row: check not passed: one sound, no hole; no cut of the take passes. This is the row's one remake: there is no second remake (kit/12-SOUND.md, section 4). No call was made and no credits were spent
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
 
+
+
+## Take 1, the third take (Dec 8, 2026, 5:53:49 AM MT)
+
+- Why this call: third take of the row: one lasting sound from the start to the pop, where the four buys before listed three sounds apart; the lead's B3601 (2) and B3616 (3), Dec 8, 2026: the third buy under M48; other words than the takes and their remakes sent (303 characters)
+- Tool and model: ElevenLabs sound effects, `POST /v1/sound-generation`, model `eleven_text_to_sound_v3` sent as `model_id`
+- Prompt as sent: "A small bottle rocket firework flying off indoors: the fuse hisses and at once a thin whistle rises in pitch, hiss and whistle sounding together without a break for more than two seconds, ending in one sharp small pop. Close-up Foley recording, single clean take, dry, no room echo, no music, no voices." (the third take's own words, of pipeline/sound/lib/thirdword.mjs; the row's prompt in `sound/sounds.json` is unchanged. What differs from the buys before: the words alone: one lasting sound (the fuse's hiss and the whistle together, without a break) from the start to the pop, where the four buys before listed three sounds apart; seconds, prompt_influence, loop and model are the row's. The terms: one take; the hole is measured before anything ships; a take with a hole does not ship, the row stays not met by name, and there is no fourth buy)
+- Length of the prompt sent: 303 characters
+- Settings: duration_seconds 3, prompt_influence 0.6, loop false, output_format pcm_48000
+- Credits: planned 34, charged 33 by the API's character-cost header; running total 25290 of 26400. The account read 61122 before and 61122 after (a drop of 0). That is 11.00 credits a second asked for, 11.00 a second as measured; the stated price is 40
+- Answer headers kept: date: Tue, 08 Dec 2026 12:53:45 GMT; character-cost: 33; content-type: audio/pcm; content-length: 576000
+- File kept: `audio/sfx/source/rocket.launch.take1.third.wav` (576044 bytes, sha256 8d718036776d0eb1); raw 16-bit PCM at 48000 Hz, read as 2 channels (3.000 s that way; raw sound carries no header, so the channel count is told from the length asked for); channel ratio 1.00 (mean step inside a pair of samples over mean step across pairs; one channel read as two gives about 1): UNKNOWN (near 1: not proven either way; the manager is told, and the take is not remade for it)
+- Measured: 3.000 s, 48000 Hz, 2 channels; loudest sample -1.2 dB; true peak -1.2 dB; loudness -16.9 LUFS
+- Checks that need no ears (`kit/12-SOUND.md`, section 6):
+  - PASS: length: 3.000 s against the row's 3 s (off by 0.000 s; allowed 0.300 s)
+  - PASS: no clipping: 0 runs of 3 or more samples at full scale in the worse of 2 channels
+  - PASS: not silent: the loudest peak is -2.2 dB (silent is under -45 dB: kit/addenda/007, M13)
+  - PASS: one sound, no hole: 11 sounding parts; the longest silence between two is 0.730 s (allowed 0.75 s)
+- Blind description by a tool: not run
+- Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
+
 <!-- shipped: written by `npm run sound -- ship`; made again each time -->
 ## What ships
 
-- When: Dec 2, 2026, 3:32:53 PM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- When: Dec 8, 2026, 7:04:54 AM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
 - Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
-- Take 1: NOTHING SHIPS: take 1 (`rocket.launch.take1.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in
+- LISTEN TO FIRST at Review stop 2: `rocket.launch.1` IS A CUT, not the take as it was bought (the lead's ruling B3654 B, Dec 8, 2026): the one third take `rocket.launch.take1.third.wav` (sha256 8d718036776d0eb1) was held by the lead's ruling B3628, Dec 8, 2026, and by the check as it stands since the lead's B3641 (1) the take as bought FAILS "one sound, no hole". What ships is made from it at no call: the take's samples from 0 to 1.675 s, then its samples from 2.255 s to its end; the 0.580 s between, all inside the take's own silence, are taken out; a straight fade down to nothing over the 0.05 s before the join and a straight fade up from nothing over the 0.05 s after it; then 0.580 s of digital silence (every sample 0) after the cut's end, to the row's 3 s. The take's file is not changed; there is no fourth buy. How the cut sounds is UNKNOWN: nobody in the build can hear
+- Take 1: the take as it was bought, by the check as it stands: FAIL: one sound, no hole: 3 sounding parts count; 8 slivers do not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.980 s (allowed 0.75 s)
+- Take 1: the kit's checks on the cut (3.000 s): PASS: length: 3.000 s against the row's 3 s (off by 0.000 s; allowed 0.300 s); PASS: no clipping: 0 runs of 3 or more samples at full scale; PASS: not silent: the loudest peak is -2.2 dB (silent is under -45 dB: kit/addenda/007, M13); PASS: one sound, no hole: 3 sounding parts count; 8 slivers do not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.430 s (allowed 0.75 s)
+- `rocket.launch.1`: take 1, the cut of the take (3.000 s; its sound runs 0.11 to 1.93 s); not turned down or up (true peak -1.2 dB); `public/audio/opus/sfx/rocket.launch.1.ogg` (39561 bytes, decodes to 3 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/rocket.launch.1.mp3` (73172 bytes, decodes to 3 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
+- `rocket.launch.1`: its own lossless cut, holding what ships (the cut of the take, with its silence after it, at the level that ships): `audio/sfx/cuts/rocket.launch.piece1.wav` (576044 bytes, sha256 92d62292773ce605); both sets are encoded from it with no filter added
 - Take 2: NOTHING SHIPS: take 2 (`rocket.launch.take2.remake.wav`) and its one remake did not pass the machine checks: a take whose checks did not pass ships nothing, and the game treats the row as a stand-in
 - Listening: UNKNOWN (nobody in the build can hear)
 <!-- end of shipped -->

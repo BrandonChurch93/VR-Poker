@@ -1,0 +1,18 @@
+#!/bin/sh
+# chain.sh "<rows space separated>" "<cause>" <log>   (the lead's B4214 (A): ship by --piece, then the made files of AFTER ANY SHIP)
+cd /home/user/workspace/VR-Poker || exit 9
+export VRPOKER_AGENT=sound_owner_ninth NO_COLOR=1
+ROWS="$1"; CAUSE="$2"; LOG="$3"; : > "$LOG"
+run() { echo "=== $*" >> "$LOG"; "$@" >> "$LOG" 2>&1; c=$?; echo "exit $c" >> "$LOG"; [ $c -eq 0 ] || { echo "STOPPED at: $*" >> "$LOG"; echo "chain exit $c" >> "$LOG"; exit $c; }; }
+for r in $ROWS; do run node pipeline/sound/sound.mjs ship --piece "$r"; done
+run node pipeline/sound/listenfirst.mjs --write
+run node pipeline/sound/sound.mjs gate
+run node pipeline/sound/marknumbers.mjs --before HEAD --write --cause "$CAUSE"
+run node pipeline/sound/joinrule.mjs --write
+run node pipeline/sound/restplan.mjs --write
+run node pipeline/sound/partslist.mjs --write
+run npm run faces -- --row "$(echo $ROWS | tr ' ' ',')"
+run npm run faces -- check
+run npm run sound:played
+run node src/sound/testing/played.mjs --check
+echo "chain exit 0" >> "$LOG"

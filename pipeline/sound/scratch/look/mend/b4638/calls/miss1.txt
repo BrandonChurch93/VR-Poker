@@ -1,0 +1,1 @@
+the wordless stop-start check, line (d): 3 bursts of 0.58, 0.11, 0.11 s, gaps of 0.16, 0.15 s, bursts shorter than 0.25 s make 28 in 100 of the voiced time, over 15

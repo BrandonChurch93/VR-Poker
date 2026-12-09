@@ -1,0 +1,60 @@
+FORM p4s12 rough: split +983 points; 
+   close          over face   101 of  15223 = 0.0066; run 0.415, 0.278; W 270; under rest 184, under head 8640
+   seat           over face    27 of   3442 = 0.0078; run 0.415, 0.285; W 130; under rest 39, under head 1960
+   eL             over face   109 of  15302 = 0.0071; run 0.412, 0.294; W 272; under rest 194, under head 8605
+   eR             over face   111 of  15295 = 0.0073; run 0.410, 0.284; W 271; under rest 191, under head 8571
+   x-0.15_y1.1    over face   127 of  15064 = 0.0084; run 0.404, 0.326; W 270; under rest 263, under head 8500
+   x0_y1.1        over face   145 of  15324 = 0.0095; run 0.396, 0.308; W 273; under rest 230, under head 8484
+   x0.15_y1.1     over face   160 of  15115 = 0.0106; run 0.395, 0.295; W 271; under rest 224, under head 8236
+   x-0.15_y1.2    over face   113 of  15089 = 0.0075; run 0.411, 0.307; W 270; under rest 203, under head 8607
+   x0_y1.2        over face   108 of  15308 = 0.0071; run 0.412, 0.290; W 272; under rest 203, under head 8597
+   x0.15_y1.2     over face   112 of  15103 = 0.0074; run 0.410, 0.269; W 268; under rest 189, under head 8371
+   x-0.15_y1.3    over face    97 of  14858 = 0.0065; run 0.419, 0.292; W 267; under rest 183, under head 8648
+   x0_y1.3        over face    85 of  15069 = 0.0056; run 0.425, 0.425; W 268; under rest 176, under head 8699
+   x0.15_y1.3     over face    86 of  14886 = 0.0058; run 0.426, 0.419; W 265; under rest 198, under head 8495
+   WORST x0.15_y1.1 0.0106
+FORM n12s12 rough: 
+   close          over face   193 of  14308 = 0.0135; run 0.411, 0.289; W 270; under rest 786, under head 9172
+   seat           over face    52 of   3229 = 0.0161; run 0.415, 0.292; W 130; under rest 186, under head 2083
+   eL             over face   213 of  14363 = 0.0148; run 0.412, 0.301; W 272; under rest 812, under head 9167
+   eR             over face   225 of  14359 = 0.0157; run 0.406, 0.295; W 271; under rest 797, under head 9113
+   x-0.15_y1.1    over face   249 of  14166 = 0.0176; run 0.400, 0.333; W 270; under rest 883, under head 9080
+   x0_y1.1        over face   278 of  14346 = 0.0194; run 0.396, 0.315; W 273; under rest 856, under head 9063
+   x0.15_y1.1     over face   296 of  14097 = 0.0210; run 0.391, 0.306; W 271; under rest 830, under head 8886
+   x-0.15_y1.2    over face   211 of  14208 = 0.0149; run 0.411, 0.315; W 270; under rest 813, under head 9177
+   x0_y1.2        over face   220 of  14369 = 0.0153; run 0.412, 0.298; W 272; under rest 811, under head 9139
+   x0.15_y1.2     over face   221 of  14115 = 0.0157; run 0.410, 0.429; W 268; under rest 789, under head 8932
+   x-0.15_y1.3    over face   184 of  14046 = 0.0131; run 0.423, 0.296; W 267; under rest 760, under head 9150
+   x0_y1.3        over face   175 of  14178 = 0.0123; run 0.425, 0.444; W 268; under rest 770, under head 9179
+   x0.15_y1.3     over face   170 of  13939 = 0.0122; run 0.426, 0.445; W 265; under rest 769, under head 8954
+   WORST x0.15_y1.1 0.0210
+FORM p4s12 film: split +8724 points; 
+   close          over face   249 of  13962 = 0.0178; run 0.434, 0.485; W 272; under rest 160, under head 10471
+   seat           over face    59 of   3158 = 0.0187; run 0.420, 0.313; W 131; under rest 35, under head 2361
+   eL             over face   260 of  14077 = 0.0185; run 0.421, 0.476; W 273; under rest 157, under head 10336
+   eR             over face   249 of  14059 = 0.0177; run 0.421, 0.476; W 273; under rest 169, under head 10330
+   x-0.15_y1.1    over face   232 of  13957 = 0.0166; run 0.408, 0.346; W 272; under rest 211, under head 9994
+   x0_y1.1        over face   285 of  14172 = 0.0201; run 0.404, 0.335; W 275; under rest 169, under head 10064
+   x0.15_y1.1     over face   188 of  13989 = 0.0134; run 0.404, 0.320; W 272; under rest 152, under head 9836
+   x-0.15_y1.2    over face   232 of  13905 = 0.0167; run 0.424, 0.332; W 271; under rest 173, under head 10258
+   x0_y1.2        over face   266 of  14079 = 0.0189; run 0.429, 0.480; W 273; under rest 161, under head 10346
+   x0.15_y1.2     over face   184 of  13885 = 0.0133; run 0.433, 0.293; W 270; under rest 158, under head 10166
+   x-0.15_y1.3    over face   218 of  13614 = 0.0160; run 0.437, 0.317; W 268; under rest 169, under head 10481
+   x0_y1.3        over face   224 of  13809 = 0.0162; run 0.437, 0.489; W 270; under rest 153, under head 10594
+   x0.15_y1.3     over face   163 of  13606 = 0.0120; run 0.451, 0.492; W 266; under rest 187, under head 10436
+   WORST x0_y1.1 0.0201
+FORM n12s12 film: 
+   close          over face   225 of  13861 = 0.0162; run 0.430, 0.305; W 272; under rest 182, under head 10676
+   seat           over face    53 of   3130 = 0.0169; run 0.423, 0.315; W 130; under rest 45, under head 2408
+   eL             over face   244 of  13981 = 0.0175; run 0.425, 0.315; W 273; under rest 184, under head 10520
+   eR             over face   231 of  13972 = 0.0165; run 0.429, 0.480; W 273; under rest 185, under head 10521
+   x-0.15_y1.1    over face   202 of  13822 = 0.0146; run 0.412, 0.346; W 272; under rest 265, under head 10169
+   x0_y1.1        over face   265 of  14038 = 0.0189; run 0.411, 0.331; W 275; under rest 224, under head 10228
+   x0.15_y1.1     over face   168 of  13873 = 0.0121; run 0.408, 0.316; W 272; under rest 187, under head 10014
+   x-0.15_y1.2    over face   200 of  13786 = 0.0145; run 0.428, 0.332; W 271; under rest 211, under head 10455
+   x0_y1.2        over face   245 of  13985 = 0.0175; run 0.434, 0.316; W 272; under rest 183, under head 10526
+   x0.15_y1.2     over face   171 of  13801 = 0.0124; run 0.441, 0.293; W 270; under rest 179, under head 10355
+   x-0.15_y1.3    over face   193 of  13532 = 0.0143; run 0.440, 0.317; W 268; under rest 185, under head 10691
+   x0_y1.3        over face   205 of  13721 = 0.0149; run 0.441, 0.452; W 270; under rest 171, under head 10812
+   x0.15_y1.3     over face   153 of  13527 = 0.0113; run 0.451, 0.451; W 266; under rest 211, under head 10651
+   WORST x0_y1.1 0.0189

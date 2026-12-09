@@ -1,0 +1,353 @@
+{
+ "what": "Files only, at rest with no look and no shape, through the two lenses of disc_shown.json (the seat's place, 13.3 degrees upright, 1920 px: held on the player and at his cards), each eye, both tiers. His surface and each head's are laid as places every placeEveryM and each px keeps the place nearest the lens (skin or ball). The band is the skin from bandFromPx to bandToPx over the top of the opening, column by column: the upper lid from over its rim up into the fold under the brow. A STEP is a px of the band whose neighbour above or beside, also in the band, stands stepM or more nearer or farther from the lens: at 0.15 mm a px his surface runs unbroken there, and a step is a ledge, a tab or a torn seam on the lid. BOUND (proposed, the lead rules): the count of columns that hold a step is at most his file's own count plus bar.columnsOverHis. An eye whose band in his own file holds more than hisOwnColumnsAtMostToBind such columns is not bound (the far eye at his cards: the nose's bridge stands before the band in his file too). READINGS beside, not bound: the crease, per column the px of the band that stands deepest behind both the lid under it and the brow over it; its height over the opening's top, how deep it stands (mm), its rms about its own mean over smoothPx columns and its steps of 2 px or more, his file's beside each head's.",
+ "commit": "bae146c9356c0f5ea384f06b50d754c64bb74612",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "ran": "python3 -B pipeline/heads/vince/tripo/lid_steps.py <folder with the pair> <Brandon's file> <out json> <commit> <changes>",
+ "brandonsFile": {
+  "sha256": "7c04bca4309fc9b6ea906cec484fe2a6a7218127b398e6734cad4b255fb55af6",
+  "inGit": false
+ },
+ "pair": {
+  "pipeline/heads/vince/tripo/built/vince-head.film.glb": "2aab1793a13eee70be1631bbe1f94f128f146b73",
+  "pipeline/heads/vince/tripo/built/vince-head.rough.glb": "98cd3998a190ae04a31b8c51e77dd494336d7a06"
+ },
+ "lensesFrom": "cards_cells.mjs (its json's lens) over the heads' 06199b4e5f4381e22c0ea5642d7374509c2456ea, hand.deal seed 2, place 0,1.32,0.9, aimHead 0,-0.002,0.03, 13.3 degrees upright, 1920 px: headToClip is the still's viewProjection times the head node's place in the room at that tick, written row by row; lensInTheHeadsAxes is the lens in the head node's own axes. The head's turn at a tick is the page's and does not hang on the head file. Read once from a trial draw with this cards_cells.mjs before its commit (the tool sets no shape and turns nothing for the lens). Checked against the page's own drawing: the disc px this head shows as counted here stand within 1 in 100 of the painted disc's px that show in the stills of no_look.f03f9668.rows.json (film 10,376 and 10,091 against 10,424 and 10,112 on the player, 1,131 and 4,187 against 1,136 and 4,147 at his cards)",
+ "bar": {
+  "columnsOverHis": 3,
+  "proposedBy": "Vince's head builder; the lead rules"
+ },
+ "numbers": {
+  "placeEveryM": 0.0001,
+  "boxPx": [
+   330,
+   330,
+   330,
+   60
+  ],
+  "farBeyondTheBallM": 0.06,
+  "bandFromPx": 12,
+  "bandToPx": 220,
+  "stepM": 0.0015,
+  "leastBandPx": 100,
+  "leastColumns": 40,
+  "smoothPx": 31,
+  "hisOwnColumnsAtMostToBind": 20
+ },
+ "rows": {
+  "film": {
+   "left": {
+    "4868": {
+     "tick": 4868,
+     "look": "held on the player",
+     "his": {
+      "bandPx": 62838,
+      "stepPx": 0,
+      "columnsWithAStep": 0,
+      "largestStepMm": 0.84,
+      "crease": {
+       "columns": 245,
+       "overTheOpeningsTopPx": 155.0,
+       "deepMm": 8.31,
+       "rmsAboutItsOwnMeanPx": 0.7,
+       "stepsOf2PxOrMore": 16
+      }
+     },
+     "thisHeads": {
+      "bandPx": 63901,
+      "stepPx": 11,
+      "columnsWithAStep": 8,
+      "largestStepMm": 2.03,
+      "crease": {
+       "columns": 248,
+       "overTheOpeningsTopPx": 141.0,
+       "deepMm": 7.05,
+       "rmsAboutItsOwnMeanPx": 0.73,
+       "stepsOf2PxOrMore": 4
+      }
+     },
+     "bound": true,
+     "barColumnsWithAStepAtMost": 3,
+     "met": false,
+     "creaseOverHis": {
+      "deep": 0.848,
+      "lowerByPx": 14.0
+     }
+    },
+    "4980": {
+     "tick": 4980,
+     "look": "at his cards",
+     "his": {
+      "bandPx": 31247,
+      "stepPx": 120,
+      "columnsWithAStep": 67,
+      "largestStepMm": 36.77,
+      "crease": {
+       "columns": 123,
+       "overTheOpeningsTopPx": 163.0,
+       "deepMm": 4.29,
+       "rmsAboutItsOwnMeanPx": 9.89,
+       "stepsOf2PxOrMore": 3
+      }
+     },
+     "thisHeads": {
+      "bandPx": 11178,
+      "stepPx": 91,
+      "columnsWithAStep": 54,
+      "largestStepMm": 35.01,
+      "crease": {
+       "columns": 45,
+       "overTheOpeningsTopPx": 105.0,
+       "deepMm": 1.19,
+       "rmsAboutItsOwnMeanPx": 1.32,
+       "stepsOf2PxOrMore": 0
+      }
+     },
+     "bound": false,
+     "barColumnsWithAStepAtMost": null,
+     "met": null,
+     "creaseOverHis": {
+      "deep": 0.277,
+      "lowerByPx": 58.0
+     }
+    }
+   },
+   "right": {
+    "4868": {
+     "tick": 4868,
+     "look": "held on the player",
+     "his": {
+      "bandPx": 73185,
+      "stepPx": 0,
+      "columnsWithAStep": 0,
+      "largestStepMm": 1.17,
+      "crease": {
+       "columns": 285,
+       "overTheOpeningsTopPx": 159.0,
+       "deepMm": 7.59,
+       "rmsAboutItsOwnMeanPx": 0.7,
+       "stepsOf2PxOrMore": 21
+      }
+     },
+     "thisHeads": {
+      "bandPx": 71173,
+      "stepPx": 3,
+      "columnsWithAStep": 2,
+      "largestStepMm": 1.65,
+      "crease": {
+       "columns": 277,
+       "overTheOpeningsTopPx": 143.0,
+       "deepMm": 4.86,
+       "rmsAboutItsOwnMeanPx": 5.01,
+       "stepsOf2PxOrMore": 14
+      }
+     },
+     "bound": true,
+     "barColumnsWithAStepAtMost": 3,
+     "met": true,
+     "creaseOverHis": {
+      "deep": 0.64,
+      "lowerByPx": 16.0
+     }
+    },
+    "4980": {
+     "tick": 4980,
+     "look": "at his cards",
+     "his": {
+      "bandPx": 69308,
+      "stepPx": 2,
+      "columnsWithAStep": 2,
+      "largestStepMm": 1.66,
+      "crease": {
+       "columns": 271,
+       "overTheOpeningsTopPx": 171.0,
+       "deepMm": 2.69,
+       "rmsAboutItsOwnMeanPx": 0.58,
+       "stepsOf2PxOrMore": 8
+      }
+     },
+     "thisHeads": {
+      "bandPx": 64165,
+      "stepPx": 6,
+      "columnsWithAStep": 5,
+      "largestStepMm": 2.04,
+      "crease": {
+       "columns": 249,
+       "overTheOpeningsTopPx": 151.0,
+       "deepMm": 1.29,
+       "rmsAboutItsOwnMeanPx": 2.08,
+       "stepsOf2PxOrMore": 4
+      }
+     },
+     "bound": true,
+     "barColumnsWithAStepAtMost": 5,
+     "met": true,
+     "creaseOverHis": {
+      "deep": 0.48,
+      "lowerByPx": 20.0
+     }
+    }
+   }
+  },
+  "rough": {
+   "left": {
+    "4868": {
+     "tick": 4868,
+     "look": "held on the player",
+     "his": {
+      "bandPx": 62838,
+      "stepPx": 0,
+      "columnsWithAStep": 0,
+      "largestStepMm": 0.84,
+      "crease": {
+       "columns": 245,
+       "overTheOpeningsTopPx": 155.0,
+       "deepMm": 8.31,
+       "rmsAboutItsOwnMeanPx": 0.7,
+       "stepsOf2PxOrMore": 16
+      }
+     },
+     "thisHeads": {
+      "bandPx": 62865,
+      "stepPx": 8,
+      "columnsWithAStep": 5,
+      "largestStepMm": 1.74,
+      "crease": {
+       "columns": 245,
+       "overTheOpeningsTopPx": 143.0,
+       "deepMm": 6.72,
+       "rmsAboutItsOwnMeanPx": 0.64,
+       "stepsOf2PxOrMore": 1
+      }
+     },
+     "bound": true,
+     "barColumnsWithAStepAtMost": 3,
+     "met": false,
+     "creaseOverHis": {
+      "deep": 0.809,
+      "lowerByPx": 12.0
+     }
+    },
+    "4980": {
+     "tick": 4980,
+     "look": "at his cards",
+     "his": {
+      "bandPx": 31247,
+      "stepPx": 120,
+      "columnsWithAStep": 67,
+      "largestStepMm": 36.77,
+      "crease": {
+       "columns": 123,
+       "overTheOpeningsTopPx": 163.0,
+       "deepMm": 4.29,
+       "rmsAboutItsOwnMeanPx": 9.89,
+       "stepsOf2PxOrMore": 3
+      }
+     },
+     "thisHeads": {
+      "bandPx": 11384,
+      "stepPx": 131,
+      "columnsWithAStep": 55,
+      "largestStepMm": 35.94,
+      "crease": {
+       "columns": 46,
+       "overTheOpeningsTopPx": 100.0,
+       "deepMm": 0.81,
+       "rmsAboutItsOwnMeanPx": 6.74,
+       "stepsOf2PxOrMore": 13
+      }
+     },
+     "bound": false,
+     "barColumnsWithAStepAtMost": null,
+     "met": null,
+     "creaseOverHis": {
+      "deep": 0.189,
+      "lowerByPx": 63.0
+     }
+    }
+   },
+   "right": {
+    "4868": {
+     "tick": 4868,
+     "look": "held on the player",
+     "his": {
+      "bandPx": 73185,
+      "stepPx": 0,
+      "columnsWithAStep": 0,
+      "largestStepMm": 1.17,
+      "crease": {
+       "columns": 285,
+       "overTheOpeningsTopPx": 159.0,
+       "deepMm": 7.59,
+       "rmsAboutItsOwnMeanPx": 0.7,
+       "stepsOf2PxOrMore": 21
+      }
+     },
+     "thisHeads": {
+      "bandPx": 70963,
+      "stepPx": 0,
+      "columnsWithAStep": 0,
+      "largestStepMm": 1.17,
+      "crease": {
+       "columns": 276,
+       "overTheOpeningsTopPx": 146.0,
+       "deepMm": 5.22,
+       "rmsAboutItsOwnMeanPx": 0.58,
+       "stepsOf2PxOrMore": 2
+      }
+     },
+     "bound": true,
+     "barColumnsWithAStepAtMost": 3,
+     "met": true,
+     "creaseOverHis": {
+      "deep": 0.688,
+      "lowerByPx": 13.0
+     }
+    },
+    "4980": {
+     "tick": 4980,
+     "look": "at his cards",
+     "his": {
+      "bandPx": 69308,
+      "stepPx": 2,
+      "columnsWithAStep": 2,
+      "largestStepMm": 1.66,
+      "crease": {
+       "columns": 271,
+       "overTheOpeningsTopPx": 171.0,
+       "deepMm": 2.69,
+       "rmsAboutItsOwnMeanPx": 0.58,
+       "stepsOf2PxOrMore": 8
+      }
+     },
+     "thisHeads": {
+      "bandPx": 63545,
+      "stepPx": 22,
+      "columnsWithAStep": 22,
+      "largestStepMm": 1.82,
+      "crease": {
+       "columns": 248,
+       "overTheOpeningsTopPx": 155.0,
+       "deepMm": 1.95,
+       "rmsAboutItsOwnMeanPx": 0.4,
+       "stepsOf2PxOrMore": 0
+      }
+     },
+     "bound": true,
+     "barColumnsWithAStepAtMost": 5,
+     "met": false,
+     "creaseOverHis": {
+      "deep": 0.725,
+      "lowerByPx": 16.0
+     }
+    }
+   }
+  }
+ },
+ "met": false,
+ "notMet": [
+  "film left held on the player: 8 columns with a step against 3",
+  "rough left held on the player: 5 columns with a step against 3",
+  "rough right at his cards: 22 columns with a step against 5"
+ ]
+}

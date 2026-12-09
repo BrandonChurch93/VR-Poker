@@ -1,0 +1,13 @@
+The whole set on 2c8605bd60880c1e84fe175de8a0d238cccabdca, 7:12:04 to 7:23:31 PM MT, Dec 8, 2026, tree clean (set.dirty 0 bytes).
+first command (tests/sound. tests/livesound. tests/talk. tests/pipeline-faces tests/audio): exit 0
+ Test Files  101 passed (101)
+      Tests  1316 passed | 1 skipped (1317)
+   Duration  601.36s (transform 7.60s, setup 0ms, import 332.67s, tests 1104.59s, environment 10ms)
+unhandled: 0
+tests/tools.: exit 0
+ Test Files  21 passed (21)
+      Tests  302 passed (302)
+   Duration  77.49s (transform 2.60s, setup 0ms, import 6.85s, tests 162.16s, environment 2ms)
+unhandled: 0
+tsc: exit 0
+build: exit 0; tests/sound.headtrim: exit 0,  Tests 7 passed (7)

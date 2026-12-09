@@ -1,9 +1,9 @@
 {
-  "made": "Dec 4, 2026, 4:23 PM MT",
-  "agent": "shop_builder_thirtyone",
-  "commit": "5f6ebbd068b88adf2d9575371e352e2dc61322bb",
-  "configSha256": "0eb53dc9db28b31d88f86efde4ccb6275a0dde0fed9a247ad34a9f5d13a31b00",
-  "lookSha256": "918a862762bcf6905507686d421cdf7383d2e00897a86392e10fcdba353772be",
+  "made": "Dec 8, 2026, 9:15 AM MT",
+  "agent": "shop_wire_builder",
+  "commit": "dcea188587d140b8ef4eec2be641f4a855731d8c",
+  "configSha256": "5d3473928b32af95116525ed96d1e713c7616e9e628f6900b533e00cb19400df",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
   "browser": "Google Chrome for Testing 159.0.8154.6",
   "machine": {
     "host": "space-sandbox",
@@ -52,24 +52,24 @@
         "tracked": true,
         "wrist": {
           "p": [
-            -0.0243966,
-            0.8066539,
-            0.4129003
+            -0.0375916,
+            0.7660931,
+            0.4135669
           ],
           "q": [
-            0.0734661,
-            -0.1961336,
-            0.0147377,
-            0.9777102
+            0.0739592,
+            -0.1599724,
+            0.0120205,
+            0.9842735
           ]
         },
         "pinch": 0,
         "curl": [
-          1,
-          0.34675,
-          0.9,
-          0.9,
-          0.9
+          0.463,
+          0.124,
+          0.112,
+          0.125,
+          0.187
         ],
         "holds": "house_card",
         "grip": "pinch",
@@ -79,24 +79,24 @@
         "tracked": true,
         "wrist": {
           "p": [
-            0.14,
-            0.825,
-            0.52
+            0.18,
+            0.7758043,
+            0.42
           ],
           "q": [
-            0.0499301,
-            0.044258,
-            -0.0022147,
-            0.9977692
+            0,
+            0,
+            0,
+            1
           ]
         },
         "pinch": 0,
         "curl": [
-          0.25,
-          0.3,
-          0.32,
-          0.34,
-          0.36
+          0,
+          0,
+          0,
+          0,
+          0
         ],
         "holds": null,
         "grip": null,
@@ -107,15 +107,15 @@
       "id": "house_card",
       "kind": "house_card",
       "p": [
-        0.055,
-        0.763718,
-        0.29
+        0.005,
+        0.7605962,
+        0.286
       ],
       "q": [
-        0.1961336,
-        0.0734661,
-        -0.9777102,
-        0.0147377
+        0.16038230560886765,
+        0.022344900781442755,
+        -0.986795334510069,
+        0.0036317001270073103
       ],
       "v": [
         0,
@@ -135,28 +135,31 @@
         "rest": 0,
         "on": "felt",
         "place": "house_card",
-        "homeX": 0.055,
-        "homeZ": 0.29,
+        "homeX": 0.005,
+        "homeZ": 0.286,
         "homeYaw": 0,
         "path": false,
-        "tip": false
+        "headX": 0,
+        "headZ": -1,
+        "tip": false,
+        "atRail": false
       }
     }
   },
   "cardDrawnAt": {
     "shown": true,
     "centre": [
-      0.055,
-      0.763718,
-      0.29
+      0.005,
+      0.7605962,
+      0.286
     ],
     "scale": 1
   },
   "take": {
     "ticks": 960,
-    "sha256": "11b5653e1973cf502875d2c36b9fd921f7122179c643369ca384138d8dc270c0",
+    "sha256": "c7c3fde6f384186d777e27e94eae284c6ef0026b21a15a65a22da1ff5da1ed6e",
     "scriptRows": 0
   },
-  "loadSeconds": 4.37,
-  "drawSeconds": 10.34
+  "loadSeconds": 5.74,
+  "drawSeconds": 14.74
 }

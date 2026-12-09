@@ -1,0 +1,49 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/livesound.ranked.test.ts > src/sound/ranked.json, the order of every sound's pieces from soft to hard (M52, step 1) > is what the tool writes now from the shipped list, and --check says so
+sound:ranked: src/sound/ranked.json is what the tool writes now (131 sounds, 98 of several pieces, 98 of them by peakDb, 73 whose order is not the order they were cut; 291 spans of 118 sounds that are not loops, 0 with a piece that has none).
+
+ ❯ |unit| tests/livesound.ranked.test.ts (12 tests | 1 failed) 452ms
+     ✓ is what the tool writes now from the shipped list, and --check says so 83ms
+     ✓ holds every sound and loop of the shipped list, no line, no music, and no id the list does not have 55ms
+     ✓ gives, for every sound, the order the player's own book gives from the shipped list (bookFromManifest) 32ms
+     ✓ is by peakDb and never by lufs; a sound with a piece that has no peakDb stays in the order it was cut; two pieces of one peak keep the cut order 57ms
+     × today's counts, MEASURED on the shipped list: 131 sounds, 98 of several pieces, all 98 by peakDb, 73 not in the order they were cut; cards.deal runs 0, 3, 4, 2, 1 8ms
+     ✓ the page's own rank (rankedOf, with no book swapped in) is the order by peakDb in the shipped list, for every row of several pieces 58ms
+     ✓ every other id keeps what it had: a shipped sound of one piece is [0], an id that does not ship yet keeps the planner's count in the cut order, an unknown id is empty 3ms
+     ✓ ONE FILE OF THE GAME READS ranked.json (src/sound/book.ts), and nothing in src/ or tools/ swaps the book: useBook is called by tests only 25ms
+     ✓ the file's spans are the shipped list's own record, piece by piece, for every sound that is not a loop 96ms
+     ✓ soundingSpanOf gives them out: the siren sounds from 0.73 to 10.19 s of its 12 s today, read from the list and not written here by hand 29ms
+     ✓ gives null, and never a made-up number, for a loop, a line, a piece of music, an id that is not shipped, and a piece the sound does not have 1ms
+     ✓ the tool leaves a piece without a span where the record cannot be trusted: no row, two rows, a span outside the file, another length 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/livesound.ranked.test.ts > src/sound/ranked.json, the order of every sound's pieces from soft to hard (M52, step 1) > today's counts, MEASURED on the shipped list: 131 sounds, 98 of several pieces, all 98 by peakDb, 73 not in the order they were cut; cards.deal runs 0, 3, 4, 2, 1
+AssertionError: expected [ 'beer.cap', 'rocket.launch' ] to deeply equal [ 'beer.cap' ]
+
+- Expected
++ Received
+
+  [
+    "beer.cap",
++   "rocket.launch",
+  ]
+
+ ❯ tests/livesound.ranked.test.ts:96:19
+     94|     // One sound ships fewer pieces than the planner's list promises: …
+     95|     const fewer = Object.keys(f.orders).filter((id) => SOUND.get(id) &…
+     96|     expect(fewer).toEqual(["beer.cap"]);
+       |                   ^
+     97|     expect(f.orders["beer.cap"]).toEqual([0]);
+     98|     expect(SOUND.get("beer.cap")!.pieces).toBe(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (12)
+   Start at  14:13:59
+   Duration  1.26s (transform 523ms, setup 0ms, import 630ms, tests 452ms, environment 0ms)
+

@@ -265,6 +265,28 @@ export class Sampler {
     }
   }
 
+  /**
+   * B4561 (2), a trial: on a drawer without KHR_parallel_shader_compile, where compileAsync above does nothing, links
+   * the programs of what the scene holds and has not yet been drawn with (hidden meshes), in the state compileAsync
+   * sets. Meant to be called once a frame of the scene has been drawn, so the programs of what is seen are already
+   * there and only the rest is linked. No program's result is asked for here.
+   */
+  compileRest(scene: THREE.Scene, camera: THREE.PerspectiveCamera, msaaSamples = 0): void {
+    const { renderer } = this;
+    if (renderer.extensions.has("KHR_parallel_shader_compile")) return;
+    const sampleTarget = this.sampleTarget(msaaSamples);
+    const keepTarget = renderer.getRenderTarget();
+    const keepTone = renderer.toneMapping;
+    renderer.toneMapping = THREE.NoToneMapping;
+    try {
+      renderer.setRenderTarget(sampleTarget);
+      renderer.compile(scene, camera);
+    } finally {
+      renderer.setRenderTarget(keepTarget);
+      renderer.toneMapping = keepTone;
+    }
+  }
+
   /** Draws one frame to the canvas. Leaves the camera as it found it. */
   render(o: FrameOptions) {
     const { renderer } = this;

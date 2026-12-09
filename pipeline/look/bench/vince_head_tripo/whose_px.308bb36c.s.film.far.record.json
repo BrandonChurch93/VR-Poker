@@ -1,0 +1,81 @@
+{
+ "what": "Whose px are they (lead's B3382 (2) and (3)): on one lit still and its paint (lip_crest_paint.py's flat colours by part, as lip_crest_lit.sh and far_frame.sh draw them), two reads, each px named by the part the paint gives it: the head's skin before the line (grey), the head's skin behind the lips (blue), the head's skin on the first mouth's loop (orange), the head's skin seen from behind (cyan), and the first mouth's pieces: upper teeth (red), lower teeth (green), tongue (yellow), gums (magenta), the mouth's lining (white); all else is `other` (the pick, the room).",
+ "commit": "308bb36ccffe649f4d577ad9abae1d656104ca1a",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "frame": "trial s, film, the far frame: the page's night.open, seed 2, tick 3,998, line D5.08, the seat's eye, 13.3 degrees upright, 1280 by 720; heads' commit b09bcdfe5",
+ "reads": {
+  "paintSkin": [
+   208,
+   191,
+   191
+  ],
+  "lumOver": 60,
+  "seamLumOver": 40,
+  "upMostPx": 40,
+  "pictureAroundPx": 60,
+  "leftCornerBox": [
+   430,
+   410,
+   560,
+   530
+  ],
+  "rightCornerBox": [
+   690,
+   410,
+   790,
+   530
+  ]
+ },
+ "corners": {
+  "leftCornerBox": {
+   "litPxByPart": {
+    "theHeadsSkinBehindTheLips": 0,
+    "theHeadsSkinOnTheMouthsLoop": 0,
+    "theHeadsSkinSeenFromBehind": 0,
+    "tongue": 0,
+    "gums": 4,
+    "theMouthsLining": 0
+   },
+   "litPx": 4
+  },
+  "rightCornerBox": {
+   "litPxByPart": {
+    "theHeadsSkinBehindTheLips": 0,
+    "theHeadsSkinOnTheMouthsLoop": 0,
+    "theHeadsSkinSeenFromBehind": 0,
+    "tongue": 19,
+    "gums": 0,
+    "theMouthsLining": 0
+   },
+   "litPx": 19
+  }
+ },
+ "theDarkBetweenLipAndTeeth": {
+  "columnsWithTheUpperRow": 96,
+  "columnsRead": 96,
+  "columnsThatHoldAny": 96,
+  "pxTallMean": 9.24,
+  "pxTallGreatest": 13,
+  "theTeethsOwnHeightInThoseColumnsMeanPx": 9.32,
+  "px": 887,
+  "pxByPart": {
+   "theHeadsSkinBeforeTheLine": 442,
+   "gums": 34,
+   "theHeadsSkinBehindTheLips": 351,
+   "other": 60
+  }
+ },
+ "picture": {
+  "file": "whose_px.308bb36c.s.film.far.jpg",
+  "theStillsOwnPx": [
+   528,
+   451,
+   746,
+   621
+  ],
+  "times": 3,
+  "left": "the lit still",
+  "right": "the paint"
+ }
+}

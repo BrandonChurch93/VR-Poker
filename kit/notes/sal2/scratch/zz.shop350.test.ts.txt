@@ -1,0 +1,88 @@
+// A PRINT, not a row: how far world.men.Sal.headDrawn.p stands from world.men.Sal.head (the stand-in's) over a
+// serve and over a take-off; the shop's gate is 350 mm. No man is drawn.
+import { describe, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { Inputs, InputSource, World } from "../src/core/world";
+import { scriptedHands } from "../src/hands/sources/scripted";
+import { tablePort } from "../src/hands/table-port";
+import { readTheList } from "../src/sound/testing/listread";
+
+const mm = (m: number): string => (m * 1000).toFixed(1);
+describe("print: headDrawn.p from the stand-in's head", () => {
+  it("prints", async () => {
+    await readTheList();
+    for (const seed of [1987, 2, 3]) {
+      const night = startNight({ preset: "night.later", seed });
+      const world = night.engine.world as World;
+      const hands = scriptedHands(
+        config,
+        tablePort,
+        night.engine.ctx.random,
+        [],
+      ) as unknown as { at(tick: number, w: Readonly<World>): Inputs };
+      let n = 0;
+      night.setSource({
+        name: "scripted",
+        gripBlend: 1,
+        at(tick: number, w: Readonly<World>): Inputs {
+          const inputs = hands.at(tick, w);
+          if (n === 30) inputs.presses.push("shop.buy:clippers");
+          n++;
+          return inputs;
+        },
+      } as unknown as InputSource);
+      const parts: Record<string, { ticks: number; far: number; at: number; over: number }> = {};
+      const take = (name: string, d: number, t: number): void => {
+        const p = (parts[name] ??= { ticks: 0, far: 0, at: -1, over: 0 });
+        p.ticks++;
+        if (d > p.far) [p.far, p.at] = [d, t];
+        if (d > 0.35) p.over++;
+      };
+      let named: { thing: string; since: number } | null = null;
+      for (let i = 0; i < 900; i++) {
+        night.engine.step(1);
+        const t = world.tick;
+        if (i === 599) {
+          const thing = world.things.list.find(
+            (x) => typeof x.data?.bought === "string" && x.where === "table",
+          );
+          if (thing) named = { thing: thing.id as string, since: t + 1 };
+        }
+        const age = named ? t - named.since : -1;
+        if (named)
+          (world.shop as { takeOff: unknown }).takeOff =
+            age < 227 ? { ...named } : null;
+        const S = world.men.Sal;
+        const p = S.headDrawn?.p;
+        const h = S.head;
+        if (!p || !h) continue;
+        const d = Math.hypot(p[0] - h[0], p[1] - h[1], p[2] - h[2]);
+        const m = S.headDrawn?.mouth;
+        const sm = S.mouth;
+        const part =
+          named && age >= 0 && age < 228
+            ? "the take-off"
+            : S.action === "serve"
+              ? "his serve"
+              : "the rest";
+        take(part, d, t);
+        if (m && sm)
+          take(
+            `${part}, mouth from the stand-in's mouth`,
+            Math.hypot(m[0] - sm[0], m[1] - sm[1], m[2] - sm[2]),
+            t,
+          );
+      }
+      console.log(
+        `SHOP350 seed ${seed}: ` +
+          Object.entries(parts)
+            .map(
+              ([name, p]) =>
+                `${name}: ${p.ticks} ticks, most ${mm(p.far)} mm (tick ${p.at}), over 350 mm on ${p.over}`,
+            )
+            .join("; "),
+      );
+    }
+  }, 300_000);
+});

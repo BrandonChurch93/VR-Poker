@@ -1,0 +1,91 @@
+chin_col.py at 8f08253f22f722b8065bad5285a47faa7447037f, zero +changes, headMirrored false; pair x rough; the stills: lit_x and ns_x (the lamps' shadows off), both drawn alone at f6613f47
+rough x 545: the steepest climb 21.1 Lum between rows 598 and 599
+   row 584: Lum  46.1 step  +0.9  (shadows off:  46.1 step  +0.9) | triangle [1865, 1690, 1695] | normal turns 0.81 | depth-facing of the stored normal to the eye 0.45
+   row 585: Lum  47.1 step  +0.8  (shadows off:  47.1 step  +0.8) | triangle [1865, 1690, 1695] | normal turns 0.81 | depth-facing of the stored normal to the eye 0.46
+   row 586: Lum  47.9 step  +0.2  (shadows off:  47.9 step  +0.2) | triangle [1865, 1690, 1695] | normal turns 1.55 | depth-facing of the stored normal to the eye 0.47
+   row 587: Lum  48.1 step  +0.0  (shadows off:  48.1 step  +0.0) | triangle [1882, 1695, 962]  <- another triangle | normal turns 3.09 | depth-facing of the stored normal to the eye 0.48
+   row 588: Lum  48.1 step  -1.0  (shadows off:  48.1 step  -1.0) | triangle [1882, 1695, 962] | normal turns 3.88 | depth-facing of the stored normal to the eye 0.51
+   row 589: Lum  47.1 step  +2.9  (shadows off:  47.1 step  +2.9) | triangle [1695, 184, 962]  <- another triangle | normal turns 4.01 | depth-facing of the stored normal to the eye 0.54
+   row 590: Lum  50.0 step  +7.0  (shadows off:  50.0 step  +7.0) | triangle [1695, 184, 962] | normal turns 4.00 | depth-facing of the stored normal to the eye 0.57
+   row 591: Lum  57.0 step  +8.0  (shadows off:  57.0 step  +8.0) | triangle [1695, 184, 962] | normal turns 3.95 | depth-facing of the stored normal to the eye 0.59
+   row 592: Lum  65.0 step  +5.4  (shadows off:  65.0 step  +5.4) | triangle [1695, 184, 962] | normal turns 3.80 | depth-facing of the stored normal to the eye 0.62
+   row 593: Lum  70.3 step  +6.6  (shadows off:  70.3 step  +6.6) | triangle [2, 962, 184]  <- another triangle | normal turns 3.79 | depth-facing of the stored normal to the eye 0.64
+   row 594: Lum  76.9 step  +6.5  (shadows off:  76.9 step  +6.5) | triangle [2, 962, 184] | normal turns 3.88 | depth-facing of the stored normal to the eye 0.65
+   row 595: Lum  83.4 step  +6.6  (shadows off:  83.4 step  +6.6) | triangle [2, 962, 184] | normal turns 3.94 | depth-facing of the stored normal to the eye 0.67
+   row 596: Lum  90.0 step  +4.9  (shadows off:  90.0 step  +4.9) | triangle [2, 962, 184] | normal turns 3.96 | depth-facing of the stored normal to the eye 0.68
+   row 597: Lum  94.9 step  +9.5  (shadows off:  94.9 step  +9.5) | triangle [2, 962, 184] | normal turns 3.64 | depth-facing of the stored normal to the eye 0.69
+   row 598: Lum 104.4 step +21.1  (shadows off: 104.4 step +21.1) | triangle [2, 184, 185]  <- another triangle | normal turns 3.56 | depth-facing of the stored normal to the eye 0.69
+   row 599: Lum 125.6 step  +3.9  (shadows off: 125.6 step  +3.9) | triangle [2, 184, 185] | normal turns 3.50 | depth-facing of the stored normal to the eye 0.69
+   row 600: Lum 129.5 step  +2.0  (shadows off: 129.5 step  +2.0) | triangle [2, 184, 185] | normal turns 3.43 | depth-facing of the stored normal to the eye 0.69
+   row 601: Lum 131.5 step  +5.0  (shadows off: 131.5 step  +5.0) | triangle [2, 184, 185] | normal turns 2.19 | depth-facing of the stored normal to the eye 0.68
+   row 602: Lum 136.5 step  +4.0  (shadows off: 136.5 step  +4.0) | triangle [3, 2, 185]  <- another triangle | normal turns 0.43 | depth-facing of the stored normal to the eye 0.67
+   row 603: Lum 140.5 step  +2.7  (shadows off: 140.5 step  +2.7) | triangle [3, 2, 185] | normal turns 0.43 | depth-facing of the stored normal to the eye 0.67
+   row 604: Lum 143.2 step  +1.1  (shadows off: 143.2 step  +1.1) | triangle [3, 2, 185] | normal turns 0.43 | depth-facing of the stored normal to the eye 0.67
+   row 605: Lum 144.3 step  +1.9  (shadows off: 144.3 step  +1.9) | triangle [3, 2, 185] | normal turns 0.43 | depth-facing of the stored normal to the eye 0.67
+   row 606: Lum 146.2 step  +1.8  (shadows off: 146.2 step  +1.8) | triangle [3, 2, 185] | normal turns 0.43 | depth-facing of the stored normal to the eye 0.66
+   row 607: Lum 148.0 step  +1.3  (shadows off: 148.0 step  +1.3) | triangle [3, 2, 185] | normal turns 0.44 | depth-facing of the stored normal to the eye 0.66
+   row 608: Lum 149.3 step  +0.7  (shadows off: 149.3 step  +0.7) | triangle [3, 2, 185] | normal turns 0.44 | depth-facing of the stored normal to the eye 0.66
+   row 609: Lum 150.0 step  +1.0  (shadows off: 150.0 step  +1.0) | triangle [3, 2, 185] | normal turns 0.44 | depth-facing of the stored normal to the eye 0.66
+   row 610: Lum 151.0 step  +0.1  (shadows off: 151.0 step  +0.1) | triangle [3, 2, 185] | normal turns 0.38 | depth-facing of the stored normal to the eye 0.65
+   row 611: Lum 151.1 step  +0.9  (shadows off: 151.1 step  +0.9) | triangle [3, 966, 2]  <- another triangle | normal turns 0.35 | depth-facing of the stored normal to the eye 0.65
+   row 612: Lum 152.0 step  +1.0  (shadows off: 152.0 step  +1.0) | triangle [3, 966, 2] | normal turns 0.35 | depth-facing of the stored normal to the eye 0.65
+   row 613: Lum 153.0 step  +0.9  (shadows off: 153.0 step  +0.9) | triangle [3, 966, 2] | normal turns 0.35 | depth-facing of the stored normal to the eye 0.64
+   row 614: Lum 153.9 step  +1.0  (shadows off: 153.9 step  +1.0) | triangle [3, 966, 2] | normal turns 0.35 | depth-facing of the stored normal to the eye 0.64
+   row 615: Lum 154.9 step  +0.0  (shadows off: 154.9 step  +0.0) | triangle [3, 966, 2] | normal turns 0.35 | depth-facing of the stored normal to the eye 0.64
+   row 616: Lum 154.9 step  +0.0  (shadows off: 154.9 step  +0.0) | triangle [3, 966, 2] | normal turns 0.35 | depth-facing of the stored normal to the eye 0.64
+   row 617: Lum 154.9 step  -0.3  (shadows off: 154.9 step  -0.3) | triangle [3, 966, 2] | normal turns 0.35 | depth-facing of the stored normal to the eye 0.63
+   row 618: Lum 154.6 step  +0.3  (shadows off: 154.6 step  +0.3) | triangle [3, 966, 2] | normal turns 0.35 | depth-facing of the stored normal to the eye 0.63
+   row 619: Lum 154.9 step  +0.0  (shadows off: 154.9 step  +0.0) | triangle [3, 966, 2] | normal turns 0.35 | depth-facing of the stored normal to the eye 0.63
+   row 620: Lum 154.9 step  +0.7  (shadows off: 154.9 step  +0.7) | triangle [3, 966, 2] | normal turns 0.35 | depth-facing of the stored normal to the eye 0.63
+   row 621: Lum 155.6 step  +0.0  (shadows off: 155.6 step  +0.0) | triangle [3, 966, 2] | normal turns 0.18 | depth-facing of the stored normal to the eye 0.62
+   row 622: Lum 155.6 step  -0.9  (shadows off: 155.6 step  -0.9) | triangle [3, 965, 966]  <- another triangle | normal turns 0.22 | depth-facing of the stored normal to the eye 0.62
+   row 623: Lum 154.7 step  -1.0  (shadows off: 154.7 step  -1.0) | triangle [3, 965, 966] | normal turns 0.22 | depth-facing of the stored normal to the eye 0.62
+   row 624: Lum 153.7 step  -1.0  (shadows off: 153.7 step  -1.0) | triangle [3, 965, 966] | normal turns 0.22 | depth-facing of the stored normal to the eye 0.62
+   row 625: Lum 152.7 step  +0.0  (shadows off: 152.7 step  +0.0) | triangle [3, 965, 966] | normal turns 0.22 | depth-facing of the stored normal to the eye 0.62
+   row 626: Lum 152.7 step  +0.2  (shadows off: 152.7 step  +0.2) | triangle [3, 965, 966] | normal turns 0.22 | depth-facing of the stored normal to the eye 0.63
+   row 627: Lum 152.9 step  +0.7  (shadows off: 152.9 step  +0.7) | triangle [3, 965, 966] | normal turns 0.22 | depth-facing of the stored normal to the eye 0.63
+rough x 575: the steepest climb 26.8 Lum between rows 596 and 597
+   row 582: Lum  51.2 step  +1.2  (shadows off:  51.2 step  +1.2) | triangle [1865, 1695, 1882] | normal turns 0.71 | depth-facing of the stored normal to the eye 0.44
+   row 583: Lum  52.4 step  +0.0  (shadows off:  52.4 step  +0.0) | triangle [1865, 1695, 1882] | normal turns 0.71 | depth-facing of the stored normal to the eye 0.45
+   row 584: Lum  52.4 step  -1.0  (shadows off:  52.4 step  -1.0) | triangle [1865, 1695, 1882] | normal turns 2.87 | depth-facing of the stored normal to the eye 0.46
+   row 585: Lum  51.4 step  -0.4  (shadows off:  51.4 step  -0.4) | triangle [1882, 1695, 962]  <- another triangle | normal turns 3.11 | depth-facing of the stored normal to the eye 0.48
+   row 586: Lum  51.0 step  +1.2  (shadows off:  51.0 step  +1.2) | triangle [1882, 1695, 962] | normal turns 3.13 | depth-facing of the stored normal to the eye 0.50
+   row 587: Lum  52.2 step  +5.8  (shadows off:  52.2 step  +5.8) | triangle [1882, 1695, 962] | normal turns 3.17 | depth-facing of the stored normal to the eye 0.52
+   row 588: Lum  58.0 step  +6.3  (shadows off:  58.0 step  +6.3) | triangle [962, 964, 1882]  <- another triangle | normal turns 3.46 | depth-facing of the stored normal to the eye 0.54
+   row 589: Lum  64.3 step  +3.9  (shadows off:  64.3 step  +3.9) | triangle [962, 964, 1882] | normal turns 3.46 | depth-facing of the stored normal to the eye 0.56
+   row 590: Lum  68.1 step  +5.4  (shadows off:  68.1 step  +5.4) | triangle [962, 964, 1882] | normal turns 3.30 | depth-facing of the stored normal to the eye 0.57
+   row 591: Lum  73.5 step  +5.1  (shadows off:  73.5 step  +5.1) | triangle [963, 964, 962]  <- another triangle | normal turns 2.51 | depth-facing of the stored normal to the eye 0.58
+   row 592: Lum  78.5 step  +5.6  (shadows off:  78.5 step  +5.6) | triangle [963, 964, 962] | normal turns 2.56 | depth-facing of the stored normal to the eye 0.60
+   row 593: Lum  84.2 step  +5.1  (shadows off:  84.2 step  +5.1) | triangle [963, 964, 962] | normal turns 2.60 | depth-facing of the stored normal to the eye 0.61
+   row 594: Lum  89.3 step  +4.4  (shadows off:  89.3 step  +4.4) | triangle [963, 964, 962] | normal turns 2.63 | depth-facing of the stored normal to the eye 0.61
+   row 595: Lum  93.7 step  +5.9  (shadows off:  93.7 step  +5.9) | triangle [963, 964, 962] | normal turns 2.66 | depth-facing of the stored normal to the eye 0.62
+   row 596: Lum  99.6 step +26.8  (shadows off:  99.6 step +26.8) | triangle [963, 964, 962] | normal turns 2.67 | depth-facing of the stored normal to the eye 0.63
+   row 597: Lum 126.4 step +11.9  (shadows off: 126.4 step +11.9) | triangle [963, 964, 962] | normal turns 3.11 | depth-facing of the stored normal to the eye 0.63
+   row 598: Lum 138.3 step  -7.8  (shadows off: 138.3 step  -7.8) | triangle [962, 2, 963]  <- another triangle | normal turns 3.88 | depth-facing of the stored normal to the eye 0.64
+   row 599: Lum 130.5 step  -2.9  (shadows off: 130.5 step  -2.9) | triangle [962, 2, 963] | normal turns 3.80 | depth-facing of the stored normal to the eye 0.64
+   row 600: Lum 127.6 step  +6.9  (shadows off: 127.6 step  +6.9) | triangle [962, 2, 963] | normal turns 3.69 | depth-facing of the stored normal to the eye 0.64
+   row 601: Lum 134.5 step  +1.0  (shadows off: 134.5 step  +1.0) | triangle [962, 2, 963] | normal turns 0.82 | depth-facing of the stored normal to the eye 0.64
+   row 602: Lum 135.5 step  +1.0  (shadows off: 135.5 step  +1.0) | triangle [963, 2, 966]  <- another triangle | normal turns 0.34 | depth-facing of the stored normal to the eye 0.64
+   row 603: Lum 136.5 step  +1.0  (shadows off: 136.5 step  +1.0) | triangle [963, 2, 966] | normal turns 0.34 | depth-facing of the stored normal to the eye 0.63
+   row 604: Lum 137.5 step  +0.8  (shadows off: 137.5 step  +0.8) | triangle [963, 2, 966] | normal turns 0.34 | depth-facing of the stored normal to the eye 0.63
+   row 605: Lum 138.3 step  +0.0  (shadows off: 138.3 step  +0.0) | triangle [963, 2, 966] | normal turns 0.34 | depth-facing of the stored normal to the eye 0.63
+   row 606: Lum 138.3 step  +0.0  (shadows off: 138.3 step  +0.0) | triangle [963, 2, 966] | normal turns 0.34 | depth-facing of the stored normal to the eye 0.63
+   row 607: Lum 138.3 step  +1.9  (shadows off: 138.3 step  +1.9) | triangle [963, 2, 966] | normal turns 0.34 | depth-facing of the stored normal to the eye 0.63
+   row 608: Lum 140.2 step  +1.1  (shadows off: 140.2 step  +1.1) | triangle [963, 2, 966] | normal turns 0.34 | depth-facing of the stored normal to the eye 0.62
+   row 609: Lum 141.3 step  +1.0  (shadows off: 141.3 step  +1.0) | triangle [963, 2, 966] | normal turns 0.34 | depth-facing of the stored normal to the eye 0.62
+   row 610: Lum 142.3 step  +1.8  (shadows off: 142.3 step  +1.8) | triangle [963, 2, 966] | normal turns 0.34 | depth-facing of the stored normal to the eye 0.62
+   row 611: Lum 144.1 step  +1.2  (shadows off: 144.1 step  +1.2) | triangle [963, 2, 966] | normal turns 0.31 | depth-facing of the stored normal to the eye 0.62
+   row 612: Lum 145.3 step  +1.7  (shadows off: 145.3 step  +1.7) | triangle [966, 1347, 963]  <- another triangle | normal turns 0.31 | depth-facing of the stored normal to the eye 0.62
+   row 613: Lum 147.0 step  +1.1  (shadows off: 147.0 step  +1.1) | triangle [966, 1347, 963] | normal turns 0.31 | depth-facing of the stored normal to the eye 0.61
+   row 614: Lum 148.1 step  +1.0  (shadows off: 148.1 step  +1.0) | triangle [966, 1347, 963] | normal turns 0.31 | depth-facing of the stored normal to the eye 0.61
+   row 615: Lum 149.1 step  +0.7  (shadows off: 149.1 step  +0.7) | triangle [966, 1347, 963] | normal turns 0.31 | depth-facing of the stored normal to the eye 0.61
+   row 616: Lum 149.8 step  +0.0  (shadows off: 149.8 step  +0.0) | triangle [966, 1347, 963] | normal turns 0.31 | depth-facing of the stored normal to the eye 0.61
+   row 617: Lum 149.8 step  +0.0  (shadows off: 149.8 step  +0.0) | triangle [966, 1347, 963] | normal turns 0.31 | depth-facing of the stored normal to the eye 0.60
+   row 618: Lum 149.8 step  -0.7  (shadows off: 149.8 step  -0.7) | triangle [966, 1347, 963] | normal turns 0.31 | depth-facing of the stored normal to the eye 0.60
+   row 619: Lum 149.1 step  -0.3  (shadows off: 149.1 step  -0.3) | triangle [966, 1347, 963] | normal turns 0.31 | depth-facing of the stored normal to the eye 0.60
+   row 620: Lum 148.8 step  +0.0  (shadows off: 148.8 step  +0.0) | triangle [966, 1347, 963] | normal turns 0.31 | depth-facing of the stored normal to the eye 0.60
+   row 621: Lum 148.8 step  +0.1  (shadows off: 148.8 step  +0.1) | triangle [966, 1347, 963] | normal turns 0.05 | depth-facing of the stored normal to the eye 0.59
+   row 622: Lum 148.9 step  +0.0  (shadows off: 148.9 step  +0.0) | triangle [966, 965, 1347]  <- another triangle | normal turns 0.23 | depth-facing of the stored normal to the eye 0.59
+   row 623: Lum 148.9 step  +1.0  (shadows off: 148.9 step  +1.0) | triangle [966, 965, 1347] | normal turns 0.23 | depth-facing of the stored normal to the eye 0.59
+   row 624: Lum 149.9 step  +0.9  (shadows off: 149.9 step  +0.9) | triangle [966, 965, 1347] | normal turns 0.23 | depth-facing of the stored normal to the eye 0.59
+   row 625: Lum 150.8 step  +0.1  (shadows off: 150.8 step  +0.1) | triangle [966, 965, 1347] | normal turns 0.23 | depth-facing of the stored normal to the eye 0.60

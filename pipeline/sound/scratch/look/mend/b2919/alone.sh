@@ -1,0 +1,4 @@
+cd /home/user/workspace/VR-Poker
+export VRPOKER_AGENT=sound_owner_ninth NO_COLOR=1
+node pipeline/sound/reports/levels/pagecount.mjs /tmp/look/mend/b2919/alone.jsonl --voice-alone --only A10.39,A11.04,A12.04,A12.09,A5.08,A5.13,A5.14,A5.16,A5.18,A6.05,A6.08,A6.11,A6.18,A6.27,A6.34,A6.39,A6.43,A6.60,A6.63,A6.70,A9.03,A9.05,A9.17,A9.26,A9.27,B12.06,B12.14,B13.02,B2.04,B3.07,B6.06,B6.r01,B7.02,B7.17,C10.06a,C14.03,C14.07,C2.10,C5.05,C6.04,C6.07,C6.09,C7.05,C8.r01,C9.01,C9.04,D1.01,D1.03,D1.04,D1.106,D1.15,D1.19,D1.43,D1.45,D2.104,D2.107,D2.109,D2.113,D2.29,D2.33,D2.35,D2.78,D3.14,D3.14a,D3.27,D3.30,D4.03,D4.05,D5.05a,D5.08,E1.03,E1.08,E3.07,E4.08,E8.05,F1.31,F1.34,G3.08,G3.15,G3.16,G3.23,G4.01,G4.03,G4.11,H1.03,H1.06,H1.08,H2.08 > /tmp/look/mend/b2919/alone.log 2>&1
+echo $? > /tmp/look/mend/b2919/alone.exit

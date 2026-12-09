@@ -1,0 +1,5 @@
+AssertionError: Clip failed: Only 4.8 GB of disk is free; work.freeDiskGb asks for 5.: expected 1 to be +0 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 31 passed (32)
+   Duration  23.67s (transform 262ms, setup 0ms, import 333ms, tests 23.15s, environment 0ms)
+free MiB read once a second while it ran (7:06:54 to 7:07:19 PM MT): 5134 5134 5133 5133 5133 5133 5133 5133 5133 5133 5133 5133 5131 5131 5131 5131 5130 5130 5130 5130 5130 5000 4924 4920 4919 

@@ -1,0 +1,96 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/livesound.loader.test.ts > the list's timing of a voice line, handed through as the list carries it > gives every line of the shipped list its timing, the same numbers as the list's
+The list's timing: 633 lines on the list, 633 with a timing, 3488 words, 0 not passed.
+
+ ❯ |unit| tests/livesound.loader.test.ts (23 tests | 1 failed) 3025ms
+     ✓ gives a file's address in each set from the lead's shape 4ms
+     ✓ is read without a throw, whatever came off the wire, and names what it left out 2ms
+     ✓ gives a line's length from the measured length stored with its file 1ms
+     ✓ ranks a sound's pieces from the softest to the hardest by their measured peak 1ms
+     ✓ is the beds, the played sounds of the game's own, the first night's lines and the game's other sounds, then the rest 1ms
+     ✓ asks the site for the files in that order, after the list and the probe 5ms
+     ✓ puts the game's own sounds that a line of the code plays ahead of the first night's lines, and leaves the sounds nothing plays yet behind them (the lead's B2484 (2)) 4ms
+     ✓ holds as going ahead every sound of rank 2 or 3 that a line of the code plays, and beside them only the street's three (the lead's B2484 (2)) 4ms
+     × asks for every file of a played sound of rank 2 or 3 before every line but the nine of the night's opening: on the list as it ships, on a line held to 0.35 files a second, the last of them is asked for 162,857 ms after the first file (the lead's B2484 (2); 137,143 ms before the lead's B2946 (2)) 329ms
+     ✓ fetches nothing but the list and the probe before it is told to begin 1ms
+     ✓ keeps music back until it is wanted, and lets it go again 21ms
+     ✓ brings a sound that is asked for before its place in the queue comes to the front: on a line held to 0.35 files a second its asked piece is loaded no later than 14,286 ms from the asking (the lead's B2472 (4)) 8ms
+     ✓ gives the button its share up to budgets.site.firstLoadMb, and leaves the rest for the night  2467ms
+     ✓ is never yes before the line's file is decoded 2ms
+     ✓ keeps the decoded lines inside their budget: the rest stay as they came and are decoded when wanted 2ms
+     ✓ lets go no line that is wanted and not yet played while its want is fresh: two wanted at once both stand, one not wanted again for 10 s is let go, a played one at once (the lead's B2359 (7), B2384 (2)) 2ms
+     ✓ is no for a line the list does not hold; such a line may be called and plays silent 9ms
+     ✓ counts a line toward the button's share when its file is fetched: a decode that never comes back does not hold buttonReady(), and the decode goes on behind it 2ms
+     ✓ is 'not loaded', logged once, and the rest is loaded 8ms
+     ✓ is logged once however often it is asked for 8ms
+     ✓ that does not decode is logged once too, and the game goes on 1ms
+     ✓ gives every line of the shipped list its timing, the same numbers as the list's 139ms
+     ✓ gives no timing to a sound, to a line the list has none for, or to a timing that cannot be read 1ms
+ ✓ |unit| tests/livesound.played.test.ts (17 tests) 1504ms
+     ✓ B234, the file: all 69 entries are RULED, 68 by B234 and peanut.head by B267 (the manager's call M60), the three of the street are the room's in Phase 4, and the counts in PLAYED.md are the tool's  395ms
+ ✓ |unit| tests/sound.gate.test.ts (9 tests) 1420ms
+ ✓ |unit| tests/sound.plan.test.ts (27 tests) 353ms
+ ✓ |unit| tests/sound.shoprisk.test.ts (6 tests) 80ms
+ ✓ |unit| tests/sound.businessmark.test.ts (3 tests) 10793ms
+     ✓ the table names the drumming's six knocks with the lead's six levels (B4285 (3)), and its id is on the list: a night gains one tap on each knock at Donnie's seat, each at its level, and no other row moves  7002ms
+     ✓ with a row that is on the list: one start on the tick of each knock, at the man's seat, each at its own level by the fixed list  3774ms
+ ❯ |unit| tests/livesound.listread.test.ts (5 tests | 1 failed) 30584ms
+     ✓ before it is called no line is timed from the list, and silentLengths says so in its words  1026ms
+     ✓ reads the list from public/ on disk: every line with a voice file lasts its file's length, and the word times go to the captions 132ms
+     ✓ with wordTimes false the list alone is read: the lines are timed, the captions get no word times 66ms
+     ✓ leaves globalThis.fetch as it found it: the same function, the same property, when it reads and when it fails 142ms
+     × seed 2: the list read ends in tick 71,492 with 1,944 sound rows; silent lengths in tick 67,059 with 1,869; each says which in its first line and in its kept take, under two names 29211ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/livesound.listread.test.ts > sound:nightguard makes the page's night by default, and Node's old night with --silent-lengths (M100, point 2) > seed 2: the list read ends in tick 71,492 with 1,944 sound rows; silent lengths in tick 67,059 with 1,869; each says which in its first line and in its kept take, under two names
+AssertionError: expected { endedAt: 71492, over: true, …(4) } to deeply equal { endedAt: 71492, over: true, …(4) }
+
+- Expected
++ Received
+
+@@ -2,7 +2,7 @@
+    "endedAt": 71492,
+    "lines": 657,
+    "linesTimed": "the list read",
+    "linesTimedFromList": 633,
+    "over": true,
+-   "rows": 1944,
++   "rows": 2098,
+  }
+
+ ❯ tests/livesound.listread.test.ts:123:156
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| tests/livesound.loader.test.ts > the order of loading > asks for every file of a played sound of rank 2 or 3 before every line but the nine of the night's opening: on the list as it ships, on a line held to 0.35 files a second, the last of them is asked for 162,857 ms after the first file (the lead's B2484 (2); 137,143 ms before the lead's B2946 (2))
+AssertionError: expected [ 8, 45 ] to deeply equal [ 8, 44 ]
+
+- Expected
++ Received
+
+  [
+    8,
+-   44,
++   45,
+  ]
+
+ ❯ tests/livesound.loader.test.ts:216:34
+    214|     const ahead = PLAYED_AHEAD.flatMap((id) => list.items[id].pieces.m…
+    215|     const beds = Object.entries(list.items).filter(([id, item]) => loa…
+    216|     expect([beds, ahead.length]).toEqual([8, 44]);
+       |                                  ^
+    217|     const place = (file: string) => order.indexOf(file) + 1;
+    218|     const last = ahead.reduce((a, b) => (place(a) > place(b) ? a : b));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 5 passed (7)
+      Tests  2 failed | 88 passed (90)
+   Start at  01:05:08
+   Duration  30.95s (transform 3.66s, setup 0ms, import 4.32s, tests 47.76s, environment 1ms)
+

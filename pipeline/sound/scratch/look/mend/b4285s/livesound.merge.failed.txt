@@ -1,0 +1,6 @@
+ FAIL  |unit| tests/livesound.loader.test.ts > the order of loading > asks for every file of a played sound of rank 2 or 3 before every line but the nine of the night's opening: on the list as it ships, on a line held to 0.35 files a second, the last of them is asked for 165,714 ms after the first file (the lead's B2484 (2); 137,143 ms before the lead's B2946 (2))
+AssertionError: expected [ 8, 49 ] to deeply equal [ 8, 45 ]
+ FAIL  |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B234, the file: all 69 entries are RULED, 68 by B234 and peanut.head by B267 (the manager's call M60), the three of the street are the room's in Phase 4, and the counts in PLAYED.md are the tool's
+AssertionError: expected 68 to be 69 // Object.is equality
+ Test Files  2 failed | 2 passed (4)
+      Tests  2 failed | 49 passed (51)
