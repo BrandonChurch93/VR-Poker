@@ -1,0 +1,19 @@
+#!/bin/bash
+# B446's gate on one commit: tsc, then the three files each alone with its time. $1 = the tree's short name (8).
+cd /home/user/workspace/VR-Poker
+[ "$(git rev-parse --short=8 HEAD)" = "$1" ] || { echo "WRONG HEAD"; exit 1; }
+[ "$(git status --short | wc -l)" = 0 ] || { echo "TREE NOT CLEAN"; exit 1; }
+[ "$(pgrep -af 'still-file|flat-file|chrome|vitest|tsc' | grep -v pgrep | wc -l)" = 0 ] || { echo "SOMETHING RUNS"; exit 1; }
+echo "HEAD $(git rev-parse HEAD) changes: $(git status --short | wc -l); zz in tests: $(ls tests | grep -c '^zz_')"
+echo "COMMAND npx tsc --noEmit"
+echo "START $(TZ=America/Boise date '+%-I:%M:%S %p') free $(free -m | awk '/Mem/{print $4}') MB"
+( time npx tsc --noEmit ) 2>&1 | tail -12; echo "TSC EXIT ${PIPESTATUS[0]}"
+echo "END $(TZ=America/Boise date '+%-I:%M:%S %p')"
+for f in tests/table.dealjoin.test.ts tests/shop.economy-stress.test.ts tests/hands.playthrough.test.ts; do
+  echo "COMMAND NO_COLOR=1 npx vitest run $f"
+  echo "START $(TZ=America/Boise date '+%-I:%M:%S %p') free $(free -m | awk '/Mem/{print $4}') MB"
+  NO_COLOR=1 npx vitest run $f > /tmp/gate.one.out 2>&1; echo "VITEST EXIT $?"
+  grep -E "Test Files|Tests  |Duration|FAIL|✗|×" /tmp/gate.one.out | head -20
+  echo "END $(TZ=America/Boise date '+%-I:%M:%S %p')"
+done
+echo "after: status $(git status --short | wc -l)"; echo "Headset: UNKNOWN"; echo GATE DONE

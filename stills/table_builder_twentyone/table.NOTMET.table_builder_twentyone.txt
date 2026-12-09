@@ -1,4 +1,5 @@
 THE TABLE'S NOT MET LIST, kept by the second builder (table_builder_twentyone). Written 8:27:28 AM MT, Dec 9, 2026; written again 9:39:21 AM MT (items 1 d-f, 2, 3 are new or changed). Written again 10:13:14 AM MT (items 1, 1 e, 1 g are new or changed).
+Written again 10:54:29 AM MT (items 1, 1 h, 4 are new or changed).
 Every number is MEASURED by me on my machine (the print is named) unless marked. Headset: UNKNOWN against every ms and seconds number.
 CHECKED means the first builder has said so; where it is not written the number is mine, NOT CHECKED.
 
@@ -9,7 +10,10 @@ CHECKED means the first builder has said so; where it is not written the number 
    (the tree of 952c31b1, 52371c3b; the message alone differs). On it the row reads 41.8 and 76.6 mm; over 9752b6f9 41.3 and 73.9 mm.
    The first builder said CHECKED at 10:08:48 AM (STATED by him: the group 82 files, 1038 passed, 1 expected fail, 0 failed; 24 carries on
    each tree by a probe of his own, none over on the trial, 9 over on the line; no picture and no px number checked by him).
-   The strip is read by both readers (e, g): the trial STAYS A TRIAL, NOT OFFERED, until the lead rules on the jump a reader names (g).
+   The strip is read by both readers (e, g). RULED by the lead's B5183 (1) at 10:35 AM: the downward step a reader names at ticks 119 to 120
+   is outside B5106 (4); the trial is CARRIED. OFFERED to the joiner by B446 as the MEND of this row: named at 10:51:23 AM with its gate,
+   read on 6114557f with 0 changes (b5183.1.gate.6114557f.txt): npx tsc --noEmit exit 0; tests/table.dealjoin 5 passed (76.04 s),
+   tests/shop.economy-stress 12 passed (85.33 s), tests/hands.playthrough 6 passed (67.43 s), each alone, 0 failed. Whether it lies: the joiner's word.
    Against loss (the lead's B5165 (3)) the commit is on the branch twentyone/local-donnie-fan, unnamed and not offered.
    TWO THIN MARGINS of the trial, by name, no bar moved (the lead's B5106 (2)):
    a. "upright, 40 mm a tick, 0.35 m past": the fan from where it sits by the hand at the most 385.4 mm against the row's 400 (379.7 on the line).
@@ -38,6 +42,20 @@ CHECKED means the first builder has said so; where it is not written the number 
       builder; the script's hand goes down 0.9 mm a tick). At tick 120 the line's fan is 37.6 mm further on and its five cards' middles
       cast onto the head's px, 1373 to 1432 mm from the eye against the head's middle at 1239 mm; the trial's stub is still in sight.
       No mend of that drop is in this trial; whose it is (the world's hand, not the table's fan rule): the first builder's word.
+   h. NOT MET BY NAME, by the lead's B5183 (1), no mend in this trial:
+      h1. THE WRIST'S DOWNWARD TURN at script ticks 119 to 121 on BOTH trees alike (b5183.1.fanwrist.txt, from the strip's takes): the asked
+          wrist goes down 0.9 mm a tick; the world's wrist (world.hands.right.wrist) stands 56.3 to 58.6 mm over it on ticks 115 to 119 with
+          blocked true, blockedBy Donnie's hair, and comes down 3.2, 11.7, 18.8 mm on ticks 119, 120, 121 (45.5 then 27.7 mm over the asked
+          one). It is the hand kept out of the man's solids and let down again past them: src/hands/system.ts (keepOut, line 33; the wrist
+          written at line 626). The hands' owner is told in one line; the file is his, not the table's.
+      h2. THE GREY SPECK of 6 to 8 px in cell 7 (a reader's find; what it is: UNKNOWN).
+      h3. THE COAT'S SHADE BAND in the lower cells (reader rq3's F2: 1,375 px at x 142..231, y 249..298 in cell 2, 352 px in cell 3, placed
+          differently by row). MEASURED (b5183.1.fanbandtakes.txt): at script ticks 116, 120 and 121 the two trees' takes from that place
+          differ in 17, 17 and 21 leaves, every one inside the five cards of the player's fan (card.3, 6, 10, 14, 22: x and z, and
+          card.3's round keys); 0 leaves differ outside the things. So what parts the band by row is the fan's cards' place and nothing
+          else: the fan's own shade. That it is the lamp's cast shadow and no other work of the light: not measured by a ray, UNKNOWN to that degree.
+      h4. THE TIP 7 PX SHORT of the head in cell 1 (a reader's find).
+      h5. MY TICK 120 READ (b5106.4.fanhid.txt) holds two of five px UNKNOWN.
 
 2. THE DARTS. The third way (922ffe2b; on twentyone/local-darts-thirdway against loss, not offered) is CLOSED BY NAME by the lead's
    B5138 (2), with both readers' rows (STATED by the lead; the rows are his and the clerk's). B1, B5, B7 of it CHECKED by the first
@@ -56,3 +74,16 @@ CHECKED means the first builder has said so; where it is not written the number 
 3. LOCAL COMMITS, pushed against loss by the lead's B5165 (3) at 9:24:31 to 9:24:56 AM, unnamed, not offered, never merged without the
    lead's word: twentyone/local-donnie-fan 6114557f; twentyone/local-read3-over-9752b6f9 2763b634; twentyone/local-darts-thirdway
    922ffe2b; twentyone/local-rideover-heading 62c36c5a.
+
+4. THE POT (the antes in the middle). The trial 3172ea941fdb1d3e916504614b575f7cb256796d is CLOSED BY NAME by the lead's B5208 and is not
+   offered: both readers of sheet m438 (13b2b0ce; m2 and z2; their words, STATED by them, read by my key) take THE LINE's pile nearer to
+   T's number 9 in both rows, in the turns and in the overlap, and the trial's block nearer in the spread alone; both name the row twice.
+   THE POT'S BARS FROM T from here (STATED by the lead in B5208 from the readers' numbers): four oblong pieces turned by up to 74.1 to 75.7
+   degrees, at most two deep, shares out of sight about 0.20 to 0.31 on two pieces and 0 on two, the box 1.87 broad over one long edge, and
+   three round pieces with red centres that no cut holds. Against them the line's pile reads three to four deep, shares out of sight 0.44
+   to 0.57, 0.36 to 0.44 and 0.94, the box 1.31 broad; the trial's block one turn (1.7 to 1.8 degrees apart), one deep, no shade on the felt.
+   NOT MET BY NAME ON THE LINE (B5208): the pot's stacks in one another; the heap's height rule; the stack lifted in one tick; the antes
+   over the middle; no bundle shades the bundle under it; piece 3's corner on the sliver (lies on it or goes through it: CANNOT TELL); a dark
+   brown smear on the felt inside the ring in the pile cut (137 to 168 px at x 129..158, y 149..158 of the cut) and a like one above the
+   ring in all cuts, what they are UNKNOWN. In order behind (B5208 (5), (6)): two prints, no build (the smears by parts; a bundle's face
+   and the lamp's shade); then ONE third laying with its bars as a words-only commit first and a forecast print of the rows it would turn.

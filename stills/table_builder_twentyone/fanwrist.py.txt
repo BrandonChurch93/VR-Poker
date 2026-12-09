@@ -1,0 +1,15 @@
+# fanwrist.py: the world's right wrist against the asked (real) wrist on the fan strip's takes, ticks 115..121, both trees.
+# python3 /home/user/probes/fanwrist.py   (reads /home/user/stills/strip/fanstrip.<tree>.t<tick>.take.json, slices.hands)
+import json
+for tree in ('26d2d379','6114557f'):
+    prev=None; prevr=None
+    for t in range(115,122):
+        j=json.load(open(f'/home/user/stills/strip/fanstrip.{tree}.t{t}.take.json'))
+        h=j['slices']['hands'][0][1]
+        r=h['right']; m=h['more']['right']
+        p=r['wrist']['p']; rp=m['real']['p']
+        d=lambda a,b: '(%+.1f, %+.1f, %+.1f)'%tuple((a[i]-b[i])*1000 for i in range(3))
+        print(tree,'tick',t,': world wrist (%.1f, %.1f, %.1f) mm'%tuple(x*1000 for x in p),'; asked wrist (%.1f, %.1f, %.1f)'%tuple(x*1000 for x in rp),
+              '; world minus asked',d(p,rp),'; lag %.1f mm'%(m['lag']*1000),'; blocked',m['blocked'],'by',json.dumps(m['blockedBy']),
+              '' if prev is None else '; world step '+d(p,prev)+' asked step '+d(rp,prevr))
+        prev=p; prevr=rp

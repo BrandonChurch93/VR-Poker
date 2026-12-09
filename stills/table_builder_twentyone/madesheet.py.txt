@@ -1,0 +1,37 @@
+# The made place's sheet as ONE picture (the first builder's order of 10:44:12 AM, item 4; the lead's B5187 (10) as he gives it; B4714).
+# python3 /home/user/probes/madesheet.py <out png> <key print (stays on this machine; the key to the lead alone)>
+# Two rows of two cells. Each cell is the cut BOX of a film seat still (2720x1530) at its drawn size, nothing scaled.
+# Row 1: the two kinds side by side, which lies left by a lot. Row 2: ONE kind shown twice (one cell twice in a row), which kind by a lot.
+# Lots: python secrets.SystemRandom. Marks in the grey ground only (none over a cut): "left", "right" above, "row 1", "row 2" at the left.
+import sys, os, hashlib, secrets
+from PIL import Image, ImageDraw, ImageFont
+out, key = sys.argv[1:3]
+S = '/home/user/stills/madeplace/'
+BOX = (1400, 690, 1815, 1090); W, H = BOX[2] - BOX[0], BOX[3] - BOX[1]
+GAP = 20; GREY = (96, 96, 96); INK = (235, 235, 235); LAB = 110; HEAD = 50
+TREE = {'LINE': '26d2d379', 'TRIAL': 'bc551e38'}
+sha = lambda f: hashlib.sha256(open(f, 'rb').read()).hexdigest()
+rng = secrets.SystemRandom()
+row1 = rng.sample(['LINE', 'TRIAL'], 2); twice = rng.choice(['LINE', 'TRIAL']); rows = [row1, [twice, twice]]
+k = ["THE KEY of the made place's sheet (for the lead alone; never pushed). Lots by python secrets.SystemRandom, each drawn once.",
+     "command: python3 " + " ".join(sys.argv),
+     f"lot 1 (row 1, left to right): {row1}; lot 2 (the kind shown twice in row 2): {twice}",
+     "B4714 (5): with one kind twice in row 2, one column holds that kind in both rows whatever the lots; no draw can part them, so no lot was drawn again."]
+font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 26)
+xL = GAP + LAB; xR = xL + W + GAP
+im = Image.new('RGB', (xR + W + GAP, HEAD + 2 * H + 3 * GAP), GREY)
+d = ImageDraw.Draw(im)
+for text, x in (('left', xL), ('right', xR)):
+    tw = d.textlength(text, font=font); d.text((x + (W - tw) / 2, 12), text, font=font, fill=INK)
+for n, row in enumerate(rows):
+    y = HEAD + GAP + n * (H + GAP)
+    d.text((GAP, y + H / 2 - 16), f"row {n + 1}", font=font, fill=INK)
+    for side, x, kind in (('left', xL, row[0]), ('right', xR, row[1])):
+        src = S + f"made.later.t2700.{TREE[kind]}.film.png"
+        s = Image.open(src).convert('RGB'); assert s.size == (2720, 1530), s.size
+        im.paste(s.crop(BOX), (x, y))
+        k.append(f"row {n + 1} {side}: {kind} {TREE[kind]}, cut {BOX} of {src} ({os.path.getsize(src)} bytes, sha256 {sha(src)}), laid at {(x, y)} to {(x + W, y + H)}")
+im.save(out, 'PNG')
+k.append(f"the picture: {out}, {im.width}x{im.height} px, {os.path.getsize(out)} bytes, sha256 {sha(out)}; ground {GREY}, gaps {GAP} px; marks in the ground only: left, right, row 1, row 2 (DejaVuSans 26 px, {INK})")
+k.append("Headset: UNKNOWN")
+open(key, 'w').write("\n".join(k) + "\n"); print("\n".join(l[:330] for l in k))

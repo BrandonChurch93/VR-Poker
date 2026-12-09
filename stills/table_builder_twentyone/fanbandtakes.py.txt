@@ -1,0 +1,32 @@
+# fanbandtakes.py: what the two trees' takes hold apart at the raised place B, script ticks 116, 120, 121 (the sheet's lower cells).
+# python3 /home/user/probes/fanbandtakes.py
+import json, hashlib, os
+def flat(o,pre=''):
+    out={}
+    if isinstance(o,dict):
+        for k,v in o.items(): out.update(flat(v,pre+'/'+str(k)))
+    elif isinstance(o,list):
+        for i,v in enumerate(o): out.update(flat(v,pre+'/'+str(i)))
+    else: out[pre]=o
+    return out
+for t in (116,120,121):
+    fa=f'/home/user/stills/place/fanplace.26d2d379.t{t}.B.take.json'; fb=f'/home/user/stills/place/fanplace.6114557f.t{t}.B.take.json'
+    a=json.load(open(fa)); b=json.load(open(fb))
+    A=flat(a['slices']); B=flat(b['slices'])
+    diff=[k for k in sorted(set(A)|set(B)) if A.get(k)!=B.get(k)]
+    print(f'script tick {t}: LINE {os.path.basename(fa)} ({os.path.getsize(fa)} bytes, sha256 {hashlib.sha256(open(fa,"rb").read()).hexdigest()[:16]}...) against TRIAL {os.path.basename(fb)} ({os.path.getsize(fb)} bytes, sha256 {hashlib.sha256(open(fb,"rb").read()).hexdigest()[:16]}...): leaves {len(A)} and {len(B)}; leaves that differ: {len(diff)}')
+    la=a['slices']['things'][0][1]['list']; lb=b['slices']['things'][0][1]['list']
+    groups={}
+    for k in diff:
+        p=k.split('/')
+        g='/'.join(p[1:6]) if p[1]=='things' and p[4]=='list' else '/'.join(p[1:5])
+        groups.setdefault(g,[]).append(k)
+    for g,ks in groups.items():
+        p=g.split('/')
+        if p[0]=='things' and len(p)>=5:
+            i=int(p[4]); th=la[i]
+            print(f'   thing {i}: id {th.get("id")} kind {th.get("kind")} seat {th.get("data",{}).get("seat")}: {len(ks)} leaves: '+', '.join(k.split("/",6)[-1] for k in ks)[:200])
+        else:
+            print(f'   NOT A THING: {g}: {len(ks)} leaves: {ks[:4]}')
+    other=[k for k in diff if not k.startswith('/things/')]
+    print(f'   leaves that differ outside the slice things: {len(other)}')

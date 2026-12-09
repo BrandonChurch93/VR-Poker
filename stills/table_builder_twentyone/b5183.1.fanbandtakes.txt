@@ -1,0 +1,22 @@
+WHAT THE TWO TREES TAKES HOLD APART at the raised place. COMMAND python3 /home/user/probes/fanbandtakes.py   MEASURED by me, NOT CHECKED. Headset: UNKNOWN.
+script tick 116: LINE fanplace.26d2d379.t116.B.take.json (76013 bytes, sha256 e248f6de9b97685b...) against TRIAL fanplace.6114557f.t116.B.take.json (76105 bytes, sha256 b6c83c57ebb6a987...): leaves 5151 and 5156; leaves that differ: 17
+   thing 24: id card.3 kind card seat You: 9 leaves: data/roundAx, data/roundAy, data/roundAz, data/roundN, data/roundWent, data/roundX, data/roundZ, p/0, p/2
+   thing 27: id card.6 kind card seat You: 2 leaves: p/0, p/2
+   thing 31: id card.10 kind card seat You: 2 leaves: p/0, p/2
+   thing 35: id card.14 kind card seat You: 2 leaves: p/0, p/2
+   thing 43: id card.22 kind card seat You: 2 leaves: p/0, p/2
+   leaves that differ outside the slice things: 0
+script tick 120: LINE fanplace.26d2d379.t120.B.take.json (75990 bytes, sha256 92a6e99ac9673392...) against TRIAL fanplace.6114557f.t120.B.take.json (76085 bytes, sha256 788923424ff0fc8f...): leaves 5151 and 5156; leaves that differ: 17
+   thing 24: id card.3 kind card seat You: 9 leaves: data/roundAx, data/roundAy, data/roundAz, data/roundN, data/roundWent, data/roundX, data/roundZ, p/0, p/2
+   thing 27: id card.6 kind card seat You: 2 leaves: p/0, p/2
+   thing 31: id card.10 kind card seat You: 2 leaves: p/0, p/2
+   thing 35: id card.14 kind card seat You: 2 leaves: p/0, p/2
+   thing 43: id card.22 kind card seat You: 2 leaves: p/0, p/2
+   leaves that differ outside the slice things: 0
+script tick 121: LINE fanplace.26d2d379.t121.B.take.json (75844 bytes, sha256 277272c4a9a1d57c...) against TRIAL fanplace.6114557f.t121.B.take.json (76094 bytes, sha256 685a26b57d4c3904...): leaves 5145 and 5156; leaves that differ: 21
+   thing 24: id card.3 kind card seat You: 13 leaves: data/roundAx, data/roundAy, data/roundAz, data/roundHx, data/roundHy, data/roundHz, data/roundN, data/roundSide, data/roundWent, data/roundX, data/roundZ, p/0, p/2
+   thing 27: id card.6 kind card seat You: 2 leaves: p/0, p/2
+   thing 31: id card.10 kind card seat You: 2 leaves: p/0, p/2
+   thing 35: id card.14 kind card seat You: 2 leaves: p/0, p/2
+   thing 43: id card.22 kind card seat You: 2 leaves: p/0, p/2
+   leaves that differ outside the slice things: 0
