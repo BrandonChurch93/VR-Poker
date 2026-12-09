@@ -1,0 +1,42 @@
+HEAD b9900872ba2a90b99eda6d3fe15d7028958f4c46 changes 0 (the probe tests/zz_keyslost.test.ts untracked beside)
+PROBE /home/user/probes/zz_keyslost.test.ts sha256 916662e3b0c88f41395d3421f567e0443f40ef0d59cdab57b820dc52b22f5256
+COMMAND ZZ_DETAIL=3 NO_COLOR=1 npx vitest run --project unit tests/zz_keyslost.test.ts   (by /tmp/keyslost.sh /home/user/prints/b5402.3.keyslost.detail-seed3.b9900872.raw.txt ZZ_DETAIL=3)
+START 4:11:14 PM free 4797 MB
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_keyslost.test.ts > zz keyslost > prints
+ZZKEYS the list: the list read (THE LIST READ (762 items, from public/audio/manifest.json on disk): 627 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 627 lines handed to the captions, 597 kept.)
+ZZKEYS DETAIL seed 3: the game over on tick 102170; stepped 900 ticks more to tick 103070 (the engine stepped on after the night was over; nothing draws).
+ZZKEYS DETAIL the happenings from keys_offered on (the world's tick it was shown on): tick 98339: keys_offered [its own tick 98338] | tick 98720: keys_staked [its own tick 98719] | tick 98810: keys_matched (Donnie, 5 stacks) [its own tick 98809] | tick 98900: keys_matched (Vince, 5 stacks) [its own tick 98899] | tick 98990: keys_matched (Sal, 5 stacks) [its own tick 98989] | tick 101517: pot_pushed (to Donnie) [its own tick 101516] | tick 101517: keys_lost [its own tick 101516] | tick 101930: hand_ended [its own tick 101929] | tick 102170: night_ended (lost_keys_hand) [its own tick 102169]
+ZZKEYS DETAIL first ticks: pot_pushed 7661, hand_ended 7781, keys_offered 98339, keys_staked 98720, keys_matched 98810, keys_lost 101517, night_ended 102170
+ZZKEYS DETAIL THE TICK BEFORE keys_staked, tick 98719: p (-390.0, 744.0, 200.0) mm, where table, heldBy null, owner You, data.path none, asleep true; Sal "idle".0 since 98412 until 98428
+ZZKEYS DETAIL keys_staked, tick 98720: p (-390.0, 744.0, 200.0) mm, where table, heldBy null, owner You, data.path none, asleep true; Sal "idle".0 since 98412 until 98428
+ZZKEYS DETAIL   (42 ticks on a path before this, each a change, not printed)
+ZZKEYS DETAIL a change, tick 98763: p (0.0, 744.0, 0.0) mm, where table, heldBy null, owner null, data.path none, asleep true; Sal "idle".0 since 98412 until 98428
+ZZKEYS DETAIL keys_lost, tick 101517: p (0.0, 744.0, 0.0) mm, where table, heldBy null, owner null, data.path none, asleep true; Sal "idle".0 since 101400 until 101416
+ZZKEYS DETAIL SAL'S "take the keys" FIRST TICK 101520: Sal "take the keys".0 since 101520 until 101592; the keys: p (0.0, 744.0, 0.0) mm, where table, heldBy null, owner null, data.path none, asleep true
+ZZKEYS DETAIL Sal's action changes, tick 101520: Sal "take the keys".0 since 101520 until 101592
+ZZKEYS DETAIL Sal's action changes, tick 101592: Sal "idle".0 since 101592 until 101608
+ZZKEYS DETAIL Sal's action changes, tick 101932: Sal "gather the cards".0 since 101932 until 102040
+ZZKEYS DETAIL Sal's action changes, tick 102040: Sal "idle".0 since 102040 until 102056
+ZZKEYS DETAIL Sal's action changes, tick 102172: Sal "good night".0 since 102172 until 102292
+ZZKEYS DETAIL Sal's action changes, tick 102292: Sal "square the deck".0 since 102292 until 102468
+ZZKEYS DETAIL Sal's action changes, tick 102468: Sal "idle".0 since 102468 until 102484
+ZZKEYS DETAIL Sal's action changes, tick 102924: Sal "square the deck".0 since 102924 until 103100
+ZZKEYS DETAIL THE LAST TICK 103070: p (0.0, 744.0, 0.0) mm, where table, heldBy null, owner null, data.path none, asleep true; Sal "square the deck".0 since 102924 until 103100
+ZZKEYS DETAIL the keys first rest off a path after keys_staked on tick 98763; keys_lost on tick 101517; the first tick after it the keys' state changes: NONE to the last tick read; so the keys lie as on keys_lost for 653 ticks to the game's end (tick 102170) and 1553 ticks to the last tick read; Sal's "take the keys" first tick: 101520; the state on keys_lost: p (0.0, 744.0, 0.0) mm, where table, heldBy null, owner null, data.path none, asleep true
+
+ ✓ |unit| tests/zz_keyslost.test.ts (1 test) 23295ms
+     ✓ prints  23293ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  23:11:15
+   Duration  25.84s (transform 1.86s, setup 0ms, import 2.36s, tests 23.29s, environment 0ms)
+
+EXIT 0
+END 4:11:41 PM
+Headset: UNKNOWN
+after: changes 0, zz 0
+KEYSLOST DONE

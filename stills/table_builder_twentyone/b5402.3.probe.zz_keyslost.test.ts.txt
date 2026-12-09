@@ -1,0 +1,119 @@
+// ZZ probe (the first table's word of 4:08 PM, for the lead's B5402 (3)): the world alone, no scene drawn, no man
+// built, no giver registered; the sound's list read as the rows read it (readTheList) before the first night.
+// ZZ_FROM..ZZ_TO: the seeds of night.first, the made-up player (autoplay), each played until the game is over;
+// the ticks of the keys' happenings. ZZ_DETAIL=<seed>: that one night with the keys' state on every tick.
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import type { Thing, World } from "../src/core/world";
+import { readTheList } from "../src/sound/testing/listread";
+
+const FROM = Number(process.env.ZZ_FROM ?? 1);
+const TO = Number(process.env.ZZ_TO ?? 0);
+const DETAIL = process.env.ZZ_DETAIL ? Number(process.env.ZZ_DETAIL) : null;
+const AFTER = 900;
+const KINDS = ["keys_offered", "keys_staked", "keys_matched", "keys_hand_tied", "keys_won", "keys_lost", "keys_kept", "pot_pushed", "hand_ended", "night_ended"];
+
+describe("zz keyslost", () => {
+  it("prints", async () => {
+    const read = await readTheList();
+    console.log(`ZZKEYS the list: ${read.timed} (${read.said})`);
+    if (DETAIL === null) {
+      for (let seed = FROM; seed <= TO; seed++) {
+        const t0 = Date.now();
+        const n = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+        const world: World = n.engine.world;
+        const at = new Map<string, number[]>();
+        let reason = "";
+        let hands = 0;
+        let ticks = 0;
+        for (let i = 0; i < 400000 && !world.game.over; i++) {
+          n.engine.step(1);
+          ticks += 1;
+          for (const e of world.game.happenings as { kind: string; reason?: string }[]) {
+            if (e.kind === "hand_ended") hands += 1;
+            if (e.kind === "night_ended") reason = String(e.reason);
+            if (!e.kind.startsWith("keys_") && e.kind !== "night_ended") continue;
+            if (!at.has(e.kind)) at.set(e.kind, []);
+            at.get(e.kind)!.push(world.tick);
+          }
+        }
+        console.log(`ZZKEYS SEED ${seed}: over ${world.game.over}, ${ticks} steps, last tick ${world.tick}, hands ended ${hands}, night_ended "${reason}"; ${[...at.entries()].map(([k, v]) => `${k} at ${v.join(",")}`).join("; ") || "no keys happening"}; wall ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+      }
+      return;
+    }
+    const n = startNight({ preset: "night.first", seed: DETAIL, mode: "capture", autoplay: true });
+    const world: World = n.engine.world;
+    const mm = (p: readonly number[]) => p.map((x) => (x * 1000).toFixed(1)).join(", ");
+    const keysOf = (): Thing | undefined => (world.things.list as Thing[]).find((t) => t && t.kind === "keys");
+    const stateOf = (t: Thing | undefined) => (t ? `p (${mm(t.p)}) mm, where ${t.where}, heldBy ${t.heldBy === null ? "null" : String(t.heldBy)}, owner ${t.owner === null || t.owner === undefined ? "null" : String(t.owner)}, data.path ${t.data.path ? JSON.stringify(t.data.path).slice(0, 160) : "none"}, asleep ${t.asleep === true}` : "NO KEYS THING");
+    const salOf = () => { const s = world.men.Sal as { action: string; variant: number; actionSince: number; actionUntil: number }; return `Sal "${s.action}".${s.variant} since ${s.actionSince} until ${s.actionUntil}`; };
+    const events: string[] = [];
+    const first = new Map<string, number>();
+    let was = "";
+    let wasSal = "";
+    let lastStable = "";
+    let staked = -1;
+    let lost = -1;
+    let overAt = -1;
+    let restAt = -1;
+    let changedAfterLost = -1;
+    let takeFirst = -1;
+    let lostState = "";
+    const lines: string[] = [];
+    let pathRun = 0;
+    for (let i = 0; i < 400000 + AFTER; i++) {
+      if (world.game.over && overAt < 0) overAt = world.tick;
+      if (overAt >= 0 && world.tick - overAt >= AFTER) break;
+      const before = stateOf(keysOf());
+      const salBefore = salOf();
+      const tickBefore = world.tick;
+      n.engine.step(1);
+      const now = stateOf(keysOf());
+      const sal = salOf();
+      const kinds: string[] = [];
+      for (const e of world.game.happenings as { kind: string; tick?: number; reason?: string; man?: string; to?: string[]; stacks?: number }[]) {
+        if (!KINDS.includes(e.kind)) continue;
+        const said = `${e.kind}${e.man ? ` (${e.man}, ${e.stacks} stacks)` : ""}${e.to ? ` (to ${e.to.join(",")})` : ""}${e.reason ? ` (${e.reason})` : ""}${typeof e.tick === "number" && e.tick !== world.tick ? ` [its own tick ${e.tick}]` : ""}`;
+        if (e.kind.startsWith("keys_") || staked >= 0 || e.kind === "night_ended") events.push(`tick ${world.tick}: ${said}`);
+        kinds.push(e.kind);
+        if (!first.has(e.kind)) first.set(e.kind, world.tick);
+      }
+      if (kinds.includes("keys_staked") && staked < 0) {
+        staked = world.tick;
+        lines.push(`THE TICK BEFORE keys_staked, tick ${tickBefore}: ${before}; ${salBefore}`);
+        lines.push(`keys_staked, tick ${world.tick}: ${now}; ${sal}`);
+      }
+      if (kinds.includes("keys_lost") && lost < 0) {
+        lost = world.tick;
+        lostState = now;
+        lines.push(`keys_lost, tick ${world.tick}: ${now}; ${sal}`);
+      }
+      if (takeFirst < 0 && sal.includes('"take the keys"')) {
+        takeFirst = world.tick;
+        lines.push(`SAL'S "take the keys" FIRST TICK ${world.tick}: ${sal}; the keys: ${now}`);
+      }
+      if (staked >= 0 && world.tick > staked && now !== was) {
+        const onPath = !now.includes("data.path none");
+        if (onPath && lost < 0) pathRun += 1;
+        else {
+          if (pathRun > 0) lines.push(`  (${pathRun} ticks on a path before this, each a change, not printed)`);
+          pathRun = 0;
+          lines.push(`a change, tick ${world.tick}: ${now}; ${sal}`);
+          if (restAt < 0 && !onPath) restAt = world.tick;
+        }
+        if (lost >= 0 && world.tick > lost && changedAfterLost < 0) changedAfterLost = world.tick;
+      }
+      if (staked >= 0 && sal !== wasSal && lost >= 0) lines.push(`Sal's action changes, tick ${world.tick}: ${sal}`);
+      was = now;
+      wasSal = sal;
+      lastStable = now;
+    }
+    console.log(`ZZKEYS DETAIL seed ${DETAIL}: the game over on tick ${overAt}; stepped ${AFTER} ticks more to tick ${world.tick} (the engine stepped on after the night was over; nothing draws).`);
+    console.log(`ZZKEYS DETAIL the happenings from keys_offered on (the world's tick it was shown on): ${events.join(" | ")}`);
+    console.log(`ZZKEYS DETAIL first ticks: ${[...first.entries()].map(([k, v]) => `${k} ${v}`).join(", ")}`);
+    for (const l of lines) console.log(`ZZKEYS DETAIL ${l}`);
+    console.log(`ZZKEYS DETAIL THE LAST TICK ${world.tick}: ${lastStable}; ${salOf()}`);
+    console.log(`ZZKEYS DETAIL the keys first rest off a path after keys_staked on tick ${restAt}; keys_lost on tick ${lost}; the first tick after it the keys' state changes: ${changedAfterLost < 0 ? "NONE to the last tick read" : changedAfterLost}; so the keys lie as on keys_lost for ${changedAfterLost < 0 ? `${overAt - lost} ticks to the game's end (tick ${overAt}) and ${world.tick - lost} ticks to the last tick read` : `${changedAfterLost - lost} ticks`}; Sal's "take the keys" first tick: ${takeFirst < 0 ? "NEVER to the last tick read" : takeFirst}; the state on keys_lost: ${lostState}`);
+    expect(true).toBe(true);
+  }, 3_000_000);
+});

@@ -1,0 +1,63 @@
+VR Poker - Print for B5402 (3), the keys: a night where the keys are LOST. The second table's builder,
+Dec 9, 2026 (Mountain Time), on the first table's word of 4:08 PM. Every number is MINE, MEASURED by
+the commands below, NOT CAST by the first table. Headset: UNKNOWN against every number. No build.
+
+WHAT WAS RUN: the world alone. No scene drawn, no man built, no hand-steps giver registered. The
+sound's list read as the rows read it (readTheList) before the first night: 762 items, 627 of 657
+lines last their voice files' lengths. startNight({ preset: "night.first", seed, mode: "capture",
+autoplay: true }), engine.step(1) until world.game.over. A happening's tick here is the world's tick
+it was SHOWN on (world.game.happenings after the step); its own tick in the game is one less.
+
+commit: git fetch -q origin b9900872ba2a90b99eda6d3fe15d7028958f4c46;
+        git checkout -q --detach b9900872ba2a90b99eda6d3fe15d7028958f4c46  (0 changes)
+probe:  /home/user/probes/zz_keyslost.test.ts (kept here as b5402.3.probe.zz_keyslost.test.ts.txt;
+        its sha256 is in each raw output's PROBE line)
+
+1. THE SEEDS
+  /tmp/keyslost.sh /home/user/prints/b5402.3.keyslost.seeds1-3.b9900872.raw.txt ZZ_FROM=1 ZZ_TO=3
+    = ZZ_FROM=1 ZZ_TO=3 NO_COLOR=1 npx vitest run --project unit tests/zz_keyslost.test.ts
+  START 4:10:00 PM free 4797 MB, END 4:11:03 PM, EXIT 0, after: changes 0, zz 0
+  Seeds run: 3 (1, 2, 3). I ran three first to time a night, and the third had it.
+  seed 1: 100694 ticks, 17 hands, night_ended "left"; no keys happening.
+  seed 2: 71632 ticks, 12 hands, night_ended "kept_keys"; keys_offered 70192, keys_kept 71392.
+  seed 3: 102170 ticks, 18 hands, night_ended "lost_keys_hand"; keys_offered 98339, keys_staked
+          98720, keys_matched 98810, 98900, 98990, keys_lost 101517, night_ended 102170.
+  keys_staked: seed 3 alone. keys_won: none of the three. keys_lost: seed 3.
+  THE LOWEST SEED WITH keys_lost: 3.
+
+2. SEED 3
+  /tmp/keyslost.sh /home/user/prints/b5402.3.keyslost.detail-seed3.b9900872.raw.txt ZZ_DETAIL=3
+    = ZZ_DETAIL=3 NO_COLOR=1 npx vitest run --project unit tests/zz_keyslost.test.ts
+  START 4:11:14 PM free 4797 MB, END 4:11:41 PM, EXIT 0, after: changes 0, zz 0
+  The happenings (world's tick shown on): keys_offered 98339; keys_staked 98720; keys_matched Donnie
+  5 stacks 98810, Vince 5 stacks 98900, Sal 5 stacks 98990; pot_pushed to Donnie 101517; keys_lost
+  101517; hand_ended 101930; night_ended (lost_keys_hand) 102170. The night's last tick 102170. The
+  probe stepped the engine 900 ticks more, to 103070, to see whether the keys go later.
+  THE KEYS (p in mm; where; heldBy; owner; data.path; asleep):
+    tick 98719, before keys_staked  (-390.0, 744.0, 200.0)  table  null  You   none  asleep
+    tick 98720, keys_staked         (-390.0, 744.0, 200.0)  table  null  You   none  asleep
+    ticks 98721 to 98762            42 ticks on a path, each a change, not printed
+    tick 98763, first rest          (0.0, 744.0, 0.0)       table  null  null  none  asleep
+    tick 101517, keys_lost          (0.0, 744.0, 0.0)       table  null  null  none  asleep
+    after keys_lost                 NO CHANGE on any tick
+    tick 102170, the night's last   (0.0, 744.0, 0.0)       table  null  null  none  asleep
+    tick 103070, the last read      (0.0, 744.0, 0.0)       table  null  null  none  asleep
+  SAL: "idle".0 on 98719, 98720, 98763 and 101517. "take the keys".0 from tick 101520 until 101592
+  (72 ticks, 3 ticks after keys_lost was shown); then "idle" from 101592; "gather the cards".0
+  101932 to 102040; "idle"; "good night".0 from 102172; "square the deck".0 from 102292.
+  THE KEYS LIE AT THE POT'S MIDDLE AFTER keys_lost: 653 ticks to the night's last tick, and they are
+  still there 1553 ticks after it on the last tick read. Sal does "take the keys" and the keys do
+  not move, are in no hand and have no owner.
+
+3. THE RULE, by my own read of b9900872 (STATED from the read, not a run)
+  src/game/game.ts 898 to 907: as the first table says (keys_won only when You win alone, else
+  keys_lost). 912: `const lostKeys = this.keysHand && !this.hasKeys;`. The night's end is line 926
+  (`if (lostKeys) this.finishNight("lost_keys_hand");`); 927 is the `else` of it.
+  src/scenes/sal/puppet/respond.ts 104: the dealer does "take the keys", must; the others "laugh".
+  src/scenes/table/index.ts 174 to 177: keys_staked sends the keys to the pot (toPot). In that file
+  the keys are named once more, line 183: a refused stake_keys sends them home (sendRefusedHome).
+  No case of keys_lost in that file. Other files of src/scenes/table: NOT READ for the keys.
+
+WEAKNESSES, BY NAME: the world alone, so a man's built hand is not there to take anything; no giver
+is registered; three seeds; seed 2's night here is 71632 ticks (my fan runs' line has 71492: another
+commit); the 900 ticks after the night's end are the engine stepped on by the probe, not the page.
