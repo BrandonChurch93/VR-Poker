@@ -1,0 +1,65 @@
+THE POT'S SHEET (the lead's B5086 (3), B5137; the first builder's order of 9:54:33 AM). table_builder_twentyone. Written 10:10:49 AM MT. No key in this print.
+Every number here MEASURED by me with the command named, NOT CHECKED by the first builder unless he says so. Headset: UNKNOWN.
+
+THE MOMENT: night.first, seed 2, mode capture, autoplay, the list read; 4000 steps of the engine after startNight.
+THE HEAD: the world's own head at step 4000 is p (0, 1.2, 0.9), q (0, 0, 0, 1), level. The takes set the seat's eye at (0, 1.2, 0.898) turned to the felt's
+middle, q (-0.234495, 0, 0, 0.972117), 27.1 degrees below level, the same on both trees (as in every seat still of mine; the first builder: so be it, 10:08:48 AM).
+
+TAKE 3172ea94: /tmp/pottake7.sh 3172ea94 /home/user/stills/potsheet/pot.s2.t4000.3172ea94.take.json /home/user/prints/b5137.pottake.3172ea94.txt
+   HEAD 3172ea941fdb1d3e916504614b575f7cb256796d changes 0 (the probe tests/zz_pottake7.test.ts untracked beside, sha256 31d21763724c12f1d17b927d37779f1c902cde0a18f21b1c5e569a1be63118f1)
+   COMMAND ZZ_SEED=2 ZZ_TICK=4000 ZZ_LOOK=mid ZZ_LIST=1 ZZ_OUT=/home/user/stills/potsheet/pot.s2.t4000.3172ea94.take.json NO_COLOR=1 npx vitest run --project unit tests/zz_pottake7.test.ts
+   START 9:57:35 AM
+   ZZP REST: stacks 60; not in a pile 4 (spots: pot/table); on a way 0; in a hand 0; the last tick in 3101..4000 at which a stack not in a pile moved, came or went: 3806 (stack.You.14)
+   ZZP SPOT pot: 4 things at tick 4000
+   ZZP SPOT stack.Donnie.14 kind stack owner null where table held null on a way false: x 63.80 mm, z -42.60 mm, y 743.00 mm; q (0.000000, 0.236838, 0.000000, 0.971549); the long axis in the room (0.887815, 0.000000, -0.460200); turn: atan2(z, x) of it -27.40 deg, atan2(-z, x) 27.40 deg, atan2(x, z) 117.40 deg, about the upright by 2 atan2(qy, qw) 27.40 deg
+   ZZP SPOT stack.You.14 kind stack owner null where table held null on a way false: x 44.50 mm, z 43.90 mm, y 743.00 mm; q (0.000000, 0.224951, 0.000000, 0.974370); the long axis in the room (0.898794, 0.000000, -0.438371); turn: atan2(z, x) of it -26.00 deg, atan2(-z, x) 26.00 deg, atan2(x, z) 116.00 deg, about the upright by 2 atan2(qy, qw) 26.00 deg
+   ZZP SPOT stack.Vince.14 kind stack owner null where table held null on a way false: x -71.20 mm, z 28.50 mm, y 743.00 mm; q (0.000000, 0.241922, 0.000000, 0.970296); the long axis in the room (0.882948, 0.000000, -0.469472); turn: atan2(z, x) of it -28.00 deg, atan2(-z, x) 28.00 deg, atan2(x, z) 118.00 deg, about the upright by 2 atan2(qy, qw) 28.00 deg
+   ZZP SPOT stack.Sal.14 kind stack owner null where table held null on a way false: x -52.40 mm, z -55.80 mm, y 743.00 mm; q (0.000000, 0.241075, 0.000000, 0.970506); the long axis in the room (0.883766, 0.000000, -0.467930); turn: atan2(z, x) of it -27.90 deg, atan2(-z, x) 27.90 deg, atan2(x, z) 117.90 deg, about the upright by 2 atan2(qy, qw) 27.90 deg
+   END 9:57:39 AM
+   TAKE /home/user/stills/potsheet/pot.s2.t4000.3172ea94.take.json 52689 bytes sha256 766810fc80a4aa4ddc12c306eecc468ab65d417d262715d3ab4163b94e136bb5
+
+TAKE 26d2d379: /tmp/pottake7.sh 26d2d379 /home/user/stills/potsheet/pot.s2.t4000.26d2d379.take.json /home/user/prints/b5137.pottake.26d2d379.txt
+   HEAD 26d2d37919df26485372bdfb1c88aa85c82ca2a2 changes 0 (the probe tests/zz_pottake7.test.ts untracked beside, sha256 31d21763724c12f1d17b927d37779f1c902cde0a18f21b1c5e569a1be63118f1)
+   COMMAND ZZ_SEED=2 ZZ_TICK=4000 ZZ_LOOK=mid ZZ_LIST=1 ZZ_OUT=/home/user/stills/potsheet/pot.s2.t4000.26d2d379.take.json NO_COLOR=1 npx vitest run --project unit tests/zz_pottake7.test.ts
+   START 9:57:10 AM
+   ZZP REST: stacks 60; not in a pile 4 (spots: pot/table); on a way 0; in a hand 0; the last tick in 3101..4000 at which a stack not in a pile moved, came or went: 3808 (stack.Sal.14)
+   ZZP SPOT pot: 4 things at tick 4000
+   ZZP SPOT stack.Donnie.14 kind stack owner null where table held null on a way false: x 0.00 mm, z 0.00 mm, y 743.00 mm; q (0.000000, 0.673277, 0.000000, 0.739390); the long axis in the room (0.093396, 0.000000, -0.995629); turn: atan2(z, x) of it -84.64 deg, atan2(-z, x) 84.64 deg, atan2(x, z) 174.64 deg, about the upright by 2 atan2(qy, qw) 84.64 deg
+   ZZP SPOT stack.You.14 kind stack owner null where table held null on a way false: x 10.72 mm, z 29.28 mm, y 749.00 mm; q (0.000000, 0.897257, 0.000000, 0.441508); the long axis in the room (-0.610141, 0.000000, -0.792293); turn: atan2(z, x) of it -127.60 deg, atan2(-z, x) 127.60 deg, atan2(x, z) -142.40 deg, about the upright by 2 atan2(qy, qw) 127.60 deg
+   ZZP SPOT stack.Vince.14 kind stack owner null where table held null on a way false: x -15.29 mm, z 9.50 mm, y 755.00 mm; q (0.000000, -0.927604, 0.000000, 0.373566); the long axis in the room (-0.720898, 0.000000, 0.693042); turn: atan2(z, x) of it 136.13 deg, atan2(-z, x) -136.13 deg, atan2(x, z) -46.13 deg, about the upright by 2 atan2(qy, qw) -136.13 deg
+   ZZP SPOT stack.Sal.14 kind stack owner null where table held null on a way false: x 5.32 mm, z -24.89 mm, y 761.00 mm; q (0.000000, 0.285700, 0.000000, 0.958319); the long axis in the room (0.836752, 0.000000, -0.547583); turn: atan2(z, x) of it -33.20 deg, atan2(-z, x) 33.20 deg, atan2(x, z) 123.20 deg, about the upright by 2 atan2(qy, qw) 33.20 deg
+   END 9:57:15 AM
+   TAKE /home/user/stills/potsheet/pot.s2.t4000.26d2d379.take.json 52766 bytes sha256 060df3fca1ae92efd2210da3f2dcb03dc04b2735d98f89ff5ce5c52137f5bdba
+
+DRAW 3172ea94: (set -m; /tmp/potsheetdraw.sh 3172ea94 > /tmp/pdN.out 2>&1 &)   alone, nothing beside it
+   HEAD 3172ea941fdb1d3e916504614b575f7cb256796d changes: 0
+   COMMAND VRPOKER_AGENT=table_builder_twentyone node /home/user/probes/still-file.rows.mjs --take /home/user/stills/potsheet/pot.s2.t4000.3172ea94.take.json --tier film --format seatStill --out /home/user/stills/potsheet/pot.s2.t4000.3172ea94.film.png
+   PROBE /home/user/probes/still-file.rows.mjs sha256 1c402dbac9a8c1b85797d8214bd3d9dda38195f24a4bae8c27dfa140b6ed23dd; TAKE /home/user/stills/potsheet/pot.s2.t4000.3172ea94.take.json 52689 bytes sha256 766810fc80a4aa4ddc12c306eecc468ab65d417d262715d3ab4163b94e136bb5
+   START 9:57:57 AM load 0.13 0.12 0.93 3/154 29504 free 3574 MB
+   APART COUNT: 0 of 60 rows drawn over 0.005 mm from the take's place
+   real	3m35.273s
+   END 10:01:32 AM load 4.02 2.14 1.58 1/161 30178 free 3553 MB
+   OUT /home/user/stills/potsheet/pot.s2.t4000.3172ea94.film.png 6522619 bytes sha256 39a8531981408409fd07f7915c669109a1035b8d31132718b1b089c2e2fedb05
+
+DRAW 26d2d379: (set -m; /tmp/potsheetdraw.sh 26d2d379 > /tmp/pdN.out 2>&1 &)   alone, nothing beside it
+   HEAD 26d2d37919df26485372bdfb1c88aa85c82ca2a2 changes: 0
+   COMMAND VRPOKER_AGENT=table_builder_twentyone node /home/user/probes/still-file.rows.mjs --take /home/user/stills/potsheet/pot.s2.t4000.26d2d379.take.json --tier film --format seatStill --out /home/user/stills/potsheet/pot.s2.t4000.26d2d379.film.png
+   PROBE /home/user/probes/still-file.rows.mjs sha256 1c402dbac9a8c1b85797d8214bd3d9dda38195f24a4bae8c27dfa140b6ed23dd; TAKE /home/user/stills/potsheet/pot.s2.t4000.26d2d379.take.json 52766 bytes sha256 060df3fca1ae92efd2210da3f2dcb03dc04b2735d98f89ff5ce5c52137f5bdba
+   START 10:02:08 AM load 2.24 1.90 1.52 6/162 30645 free 3566 MB
+   APART COUNT: 0 of 60 rows drawn over 0.005 mm from the take's place
+   real	3m34.909s
+   END 10:05:43 AM load 3.93 2.87 1.98 1/164 31351 free 3552 MB
+   OUT /home/user/stills/potsheet/pot.s2.t4000.26d2d379.film.png 6520308 bytes sha256 e21437b6c704ee1999b4fa86a844458858a7256d042a6f6c6357a0bab36dc505
+
+EVERY STACK DRAWN APART FROM THE TAKE, both places: none on either tree (APART COUNT 0 of 60 rows over 0.005 mm, the lines above).
+
+THE SHEET: python3 /home/user/probes/potsheet.py /home/user/sheets/sheet.middle-two-rows.png <key print, local, not pushed>   (potsheet.py sha256 652a6a31c00661cd897b2715b6dff20043079d11f427d4858abdbc3540d2f792)
+   two rows; each row: T's cut (600,640)-(1000,980) of a /tmp cp of references/approved/VR Poker - R4 T - 2720x1530.png (878,916 bytes, sha256 0cd8ef92...8881 = the MANIFEST's;
+   the copy deleted after; approved check 0 lines and 15 OK before and after), then the two stills cut by the same box (1120,640)-(1600,880), each at its drawn size, nothing scaled;
+   which lies left by a lot of the row's own (python secrets.SystemRandom), B4714 (5) applied; marks in the grey ground only: T, left, right, row 1, row 2.
+   1550x790 px, 566,061 bytes, sha256 6fec3410363186174bb16c8d4f00b7315d828716ddee7c5ae03450cedff8a027
+   commit 13b2b0ce3b5fe53d24024eb99092557df0f23924 on sheets/table_builder_twentyone over be6e150a4f8dc83b942c8dc42fbde7d05aab87cf, the picture alone,
+   path sheets/table_builder_twentyone/sheet.middle-two-rows.png; pushed 10:09:24 AM; git cat-file -p 13b2b0ce:<path> | sha256sum reads the same sha256.
+   Px differing by over 24 of 255 (grey) between the two whole stills lie inside (1197,702)-(1503,820): python PIL ImageChops.difference, getbbox.
+   The key: to the lead alone by mail at 10:09:24 AM. To the clerk: one mail at 10:09:24 AM with the branch, commit, path, bytes, px, sha256, scaling line, questions.
+NOT DONE: no rough draw; no second moment; no place but the seat's.

@@ -1,0 +1,11 @@
+#!/bin/bash
+# $1 = the tree's short name (8), $2 = take out, $3 = print out. night.first, seed 2, the list read, 4000 steps, the seat's eye turned to the felt's middle.
+cd /home/user/workspace/VR-Poker
+[ "$(git rev-parse --short=8 HEAD)" = "$1" ] || { echo "WRONG HEAD"; exit 1; }
+[ "$(git status --short | wc -l)" = 0 ] || { echo "TREE NOT CLEAN"; exit 1; }
+[ "$(pgrep -af 'still-file|chrome|vitest' | grep -v pgrep | wc -l)" = 0 ] || { echo "SOMETHING RUNS"; exit 1; }
+cp /home/user/probes/zz_pottake7.test.ts tests/
+CMD="ZZ_SEED=2 ZZ_TICK=4000 ZZ_LOOK=mid ZZ_LIST=1 ZZ_OUT=$2 NO_COLOR=1 npx vitest run --project unit tests/zz_pottake7.test.ts"
+{ echo "HEAD $(git rev-parse HEAD) changes $(git status --short | grep -v 'tests/zz_' | wc -l) (the probe tests/zz_pottake7.test.ts untracked beside, sha256 $(sha256sum tests/zz_pottake7.test.ts | cut -c1-64))"; echo "COMMAND $CMD"; echo "START $(TZ=America/Boise date '+%-I:%M:%S %p')"; ZZ_SEED=2 ZZ_TICK=4000 ZZ_LOOK=mid ZZ_LIST=1 ZZ_OUT=$2 NO_COLOR=1 npx vitest run --project unit tests/zz_pottake7.test.ts 2>&1 | grep -E "^ZZP|Error|Tests  |Duration|THE LIST"; echo "END $(TZ=America/Boise date '+%-I:%M:%S %p')"; echo "TAKE $2 $(stat -c %s $2) bytes sha256 $(sha256sum $2 | cut -c1-64)"; echo "Headset: UNKNOWN"; } > $3 2>&1
+rm tests/zz_pottake7.test.ts
+echo "after: status $(git status --short | wc -l) zz $(ls tests | grep -c '^zz_')"; echo TAKE DONE

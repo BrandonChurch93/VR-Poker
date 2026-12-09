@@ -1,0 +1,24 @@
+B5106 (4), after reader rq3's line of a downward JUMP between upper cells 5 and 6 of rows 2 and 3 of sheet m435.
+COMMAND python3 /home/user/probes/fanworld.py   (reads /home/user/stills/strip/fanstrip.{26d2d379,6114557f}.t{115..121}.take.json; no draw, no build, no tree touched)
+RUN 10:07:17 AM MT; fanworld.py sha256 05ac8304cb62de7f39a27729be87eb51313fbb49c914dee2b3dd16d95d0637fe
+TREE 26d2d379
+ t115 cards 5 fan p (0.6876, 1.3011, -0.1622) px (1154.3, 734.6) 1.245 m off; head q (0.0248, -0.3717, 0.0099, 0.9280)
+ t116 cards 5 fan p (0.7526, 1.3011, -0.1807) px (1192.2, 738.6) 1.303 m off; head q (0.0248, -0.3717, 0.0099, 0.9280); step mm (+65.0, -0.0, -18.5) long 67.6; px step (+37.9, +4.0); wrist step mm (+33.7, -0.0, +5.9)
+ t117 cards 5 fan p (0.7927, 1.2997, -0.1820) px (1218.8, 741.6) 1.332 m off; head q (0.0248, -0.3717, 0.0099, 0.9280); step mm (+40.1, -1.4, -1.4) long 40.2; px step (+26.6, +3.0); wrist step mm (+1.8, -1.4, -19.2)
+ t118 cards 5 fan p (0.7979, 1.3005, -0.1820) px (1222.2, 741.1) 1.336 m off; head q (0.0248, -0.3717, 0.0099, 0.9280); step mm (+5.2, +0.8, +0.0) long 5.2; px step (+3.4, -0.5); wrist step mm (+20.2, +0.8, -14.0)
+ t119 cards 5 fan p (0.8593, 1.2973, -0.1823) px (1261.5, 746.2) 1.378 m off; head q (0.0248, -0.3717, 0.0099, 0.9280); step mm (+61.4, -3.2, -0.3) long 61.5; px step (+39.3, +5.1); wrist step mm (+28.3, -3.2, -12.4)
+ t120 cards 5 fan p (0.9014, 1.2856, -0.1805) px (1288.1, 756.8) 1.405 m off; head q (0.0248, -0.3717, 0.0099, 0.9280); step mm (+42.1, -11.7, +1.8) long 43.7; px step (+26.5, +10.6); wrist step mm (+32.7, -11.7, -9.6)
+ t121 cards 5 fan p (0.9634, 1.2668, -0.1633) px (1332.8, 772.5) 1.434 m off; head q (0.0248, -0.3717, 0.0099, 0.9280); step mm (+62.0, -18.8, +17.2) long 67.1; px step (+44.7, +15.7); wrist step mm (+31.4, -18.8, -1.9)
+TREE 6114557f
+ t115 cards 5 fan p (0.6718, 1.3011, -0.1540) px (1146.3, 733.4) 1.229 m off; head q (0.0248, -0.3717, 0.0099, 0.9280)
+ t116 cards 5 fan p (0.7075, 1.3011, -0.1702) px (1165.1, 736.0) 1.265 m off; head q (0.0248, -0.3717, 0.0099, 0.9280); step mm (+35.7, -0.0, -16.2) long 39.2; px step (+18.8, +2.6); wrist step mm (+33.7, -0.0, +5.9)
+ t117 cards 5 fan p (0.7456, 1.2997, -0.1797) px (1187.7, 739.4) 1.298 m off; head q (0.0248, -0.3717, 0.0099, 0.9280); step mm (+38.0, -1.4, -9.5) long 39.2; px step (+22.6, +3.4); wrist step mm (+1.8, -1.4, -19.2)
+ t118 cards 5 fan p (0.7847, 1.3005, -0.1823) px (1213.3, 740.6) 1.327 m off; head q (0.0248, -0.3717, 0.0099, 0.9280); step mm (+39.1, +0.8, -2.6) long 39.2; px step (+25.6, +1.2); wrist step mm (+20.2, +0.8, -14.0)
+ t119 cards 5 fan p (0.8250, 1.2988, -0.1823) px (1239.8, 743.7) 1.354 m off; head q (0.0248, -0.3717, 0.0099, 0.9280); step mm (+40.3, -1.8, +0.0) long 40.3; px step (+26.5, +3.1); wrist step mm (+28.3, -3.2, -12.4)
+ t120 cards 5 fan p (0.8638, 1.2856, -0.1822) px (1264.3, 755.6) 1.380 m off; head q (0.0248, -0.3717, 0.0099, 0.9280); step mm (+38.8, -13.2, +0.1) long 40.9; px step (+24.5, +12.0); wrist step mm (+32.7, -11.7, -9.6)
+ t121 cards 5 fan p (0.9011, 1.2668, -0.1805) px (1287.9, 771.4) 1.404 m off; head q (0.0248, -0.3717, 0.0099, 0.9280); step mm (+37.4, -18.8, +1.7) long 41.8; px step (+23.5, +15.8); wrist step mm (+31.4, -18.8, -1.9)
+MEASURED by table_builder_twentyone, NOT CHECKED. Headset: UNKNOWN.
+NOTE added 10:10:49 AM MT: the "wrist" above is the take's slices.hands.right.wrist.p, the WORLD's wrist, not the script's hand. The first builder
+(STATED, his mail of 10:08:48 AM): the script's hand goes down 0.9 mm a tick, level and straight (y 1267.0 at tick 115, 1261.4 at tick 121);
+it is world.hands.right that steps 0.0, -1.4, +0.8, -3.2, -11.7, -18.8 mm, the same on both trees to 0.1 mm. His own probe finds the y steps
+and the 37.6 mm the same as above (CHECKED by him: those; not any picture or px number).

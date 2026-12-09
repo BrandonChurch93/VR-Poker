@@ -1,0 +1,33 @@
+HEAD 3172ea941fdb1d3e916504614b575f7cb256796d changes 0 (the probe tests/zz_pottake7.test.ts untracked beside, sha256 31d21763724c12f1d17b927d37779f1c902cde0a18f21b1c5e569a1be63118f1)
+COMMAND ZZ_SEED=2 ZZ_TICK=4000 ZZ_LOOK=mid ZZ_LIST=1 ZZ_OUT=/home/user/stills/potsheet/pot.s2.t4000.3172ea94.take.json NO_COLOR=1 npx vitest run --project unit tests/zz_pottake7.test.ts
+START 9:57:35 AM
+ZZP LINES TIMED: THE LIST READ (762 items, from public/audio/manifest.json on disk): 627 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 627 lines handed to the captions, 597 kept.
+ZZP REST: stacks 60; not in a pile 4 (spots: pot/table); on a way 0; in a hand 0; the last tick in 3101..4000 at which a stack not in a pile moved, came or went: 3806 (stack.You.14)
+ZZP POT: 4 stacks at rest not in a pile; pairs whose outlines lie in one another by 0.001 mm or more and whose heights overlap (as my zz_pilesbody counts): 0, the deepest 0.00 mm; undersides over the felt, mm: 0.00
+ZZP tick 4000 (world.tick 4000), pots pushed at none; stacks at rest 60; looked at (mid): 14 stacks, their middle (0.0000, 0.7400, 0.0000), the highest top 42.000 mm over the felt
+ZZP   stack.You.0 owner You spot pile pile 0 at (-0.3226, 0.3004), underside 0.000 mm over the felt, on a way false
+ZZP   stack.You.1 owner You spot pile pile 1 at (-0.2692, 0.3469), underside 0.000 mm over the felt, on a way false
+ZZP   stack.You.2 owner You spot pile pile 0 at (-0.3165, 0.3010), underside 6.000 mm over the felt, on a way false
+ZZP   stack.You.3 owner You spot pile pile 1 at (-0.2733, 0.3400), underside 6.000 mm over the felt, on a way false
+ZZP   stack.You.4 owner You spot pile pile 0 at (-0.3198, 0.2958), underside 12.000 mm over the felt, on a way false
+ZZP   stack.You.5 owner You spot pile pile 1 at (-0.2731, 0.3469), underside 12.000 mm over the felt, on a way false
+ZZP   stack.You.6 owner You spot pile pile 0 at (-0.3199, 0.2982), underside 18.000 mm over the felt, on a way false
+ZZP   stack.You.7 owner You spot pile pile 1 at (-0.2708, 0.3432), underside 18.000 mm over the felt, on a way false
+ZZP   stack.You.8 owner You spot pile pile 0 at (-0.3202, 0.2971), underside 24.000 mm over the felt, on a way false
+ZZP   stack.You.9 owner You spot pile pile 1 at (-0.2690, 0.3433), underside 24.000 mm over the felt, on a way false
+ZZP   stack.You.10 owner You spot pile pile 0 at (-0.3209, 0.2999), underside 30.000 mm over the felt, on a way false
+ZZP   stack.You.11 owner You spot pile pile 1 at (-0.2703, 0.3461), underside 30.000 mm over the felt, on a way false
+ZZP   stack.You.12 owner You spot pile pile 0 at (-0.3236, 0.2945), underside 36.000 mm over the felt, on a way false
+ZZP   stack.You.13 owner You spot pile pile 1 at (-0.2701, 0.3462), underside 36.000 mm over the felt, on a way false
+ZZP SPOT pot: 4 things at tick 4000
+ZZP SPOT stack.Donnie.14 kind stack owner null where table held null on a way false: x 63.80 mm, z -42.60 mm, y 743.00 mm; q (0.000000, 0.236838, 0.000000, 0.971549); the long axis in the room (0.887815, 0.000000, -0.460200); turn: atan2(z, x) of it -27.40 deg, atan2(-z, x) 27.40 deg, atan2(x, z) 117.40 deg, about the upright by 2 atan2(qy, qw) 27.40 deg
+ZZP SPOT stack.You.14 kind stack owner null where table held null on a way false: x 44.50 mm, z 43.90 mm, y 743.00 mm; q (0.000000, 0.224951, 0.000000, 0.974370); the long axis in the room (0.898794, 0.000000, -0.438371); turn: atan2(z, x) of it -26.00 deg, atan2(-z, x) 26.00 deg, atan2(x, z) 116.00 deg, about the upright by 2 atan2(qy, qw) 26.00 deg
+ZZP SPOT stack.Vince.14 kind stack owner null where table held null on a way false: x -71.20 mm, z 28.50 mm, y 743.00 mm; q (0.000000, 0.241922, 0.000000, 0.970296); the long axis in the room (0.882948, 0.000000, -0.469472); turn: atan2(z, x) of it -28.00 deg, atan2(-z, x) 28.00 deg, atan2(x, z) 118.00 deg, about the upright by 2 atan2(qy, qw) 28.00 deg
+ZZP SPOT stack.Sal.14 kind stack owner null where table held null on a way false: x -52.40 mm, z -55.80 mm, y 743.00 mm; q (0.000000, 0.241075, 0.000000, 0.970506); the long axis in the room (0.883766, 0.000000, -0.467930); turn: atan2(z, x) of it -27.90 deg, atan2(-z, x) 27.90 deg, atan2(x, z) 117.90 deg, about the upright by 2 atan2(qy, qw) 27.90 deg
+ZZP the head: was {"p":[0,1.2,0.9],"q":[0,0,0,1]}; set to p (0, 1.2, 0.898), q (-0.234495, 0.000000, 0.000000, 0.972117), 27.1 deg below level, 1.009 m from what is looked at
+ZZP the take: /home/user/stills/potsheet/pot.s2.t4000.3172ea94.take.json, 52689 bytes
+      Tests  1 passed (1)
+   Duration  3.66s (transform 1.68s, setup 0ms, import 2.13s, tests 1.37s, environment 0ms)
+END 9:57:39 AM
+TAKE /home/user/stills/potsheet/pot.s2.t4000.3172ea94.take.json 52689 bytes sha256 766810fc80a4aa4ddc12c306eecc468ab65d417d262715d3ab4163b94e136bb5
+Headset: UNKNOWN
