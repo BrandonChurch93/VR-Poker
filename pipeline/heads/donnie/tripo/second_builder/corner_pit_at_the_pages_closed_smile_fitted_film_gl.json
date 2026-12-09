@@ -1,0 +1,320 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/corner_pit.py",
+ "toolSha256": "6d929b0aa967c9060abaa801c31b1b3abe5b3078483fcd7bb008bce03414fe3a",
+ "says": "B4383 (1) / B4327 (4): the corner pit read on the page's closed smile of Donnie (SMILE_MIX_BY_MAN.Donnie on 01cede1a, STATED: mouthSmile 0.74, cheekSquint 0.48, no jaw), the face that still lays the smile with no jaw once the hold carries one; film ecafd11e fitted 2da45963, from the seat, 26.3, llvmpipe.",
+ "darkIsLumUnder": 40.0,
+ "checkout": {
+  "commit": "359420b847146d2547de732e28d3c3ad0d3badd0",
+  "filesThatDifferFromTheCommit": 0
+ },
+ "stills": {
+  "film_pages_closed_smile_gl": {
+   "still": "w7F.film.smile.png",
+   "sha256": "7990c9af6f77d6be2fc84eb91af5a019813ff9a33ff8099579bf7a173b5895ab",
+   "head": {
+    "file": "/dev/shm/f/w7.n.film.glb",
+    "sha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+    "timesAsked": 1
+   },
+   "headFileRead": {
+    "file": "w7.n.film.glb",
+    "sha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de"
+   },
+   "drawerAsked": "gl",
+   "pageCheckout": {
+    "commit": "3ee7ed3751e776af49fee0c4c0b2169c88aee51e",
+    "parents": [
+     "2e3f4fe7c4ede78ab40fc1f389256ea027124119"
+    ],
+    "filesThatDifferFromTheCommit": 0
+   },
+   "face": {
+    "name": "pageSmileDonnie01cede1a",
+    "shapes": {
+     "mouthSmileLeft": 0.74,
+     "mouthSmileRight": 0.74,
+     "cheekSquintLeft": 0.48,
+     "cheekSquintRight": 0.48
+    },
+    "shapesSetOnHowManyMeshes": {
+     "mouthSmileLeft": 2,
+     "mouthSmileRight": 2,
+     "cheekSquintLeft": 1,
+     "cheekSquintRight": 1
+    },
+    "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
+   },
+   "camera": {
+    "placeM": [
+     0,
+     1.25,
+     0.898
+    ],
+    "aimM": [
+     0.827,
+     1.26,
+     0
+    ],
+    "fovDeg": 26.3
+   },
+   "px": [
+    1600,
+    900
+   ],
+   "reading": {
+    "pictureRight": {
+     "cornersPoint": 2342,
+     "cornerAtRestMm": [
+      37.4,
+      -91.0,
+      16.6
+     ],
+     "cornerPx": [
+      872.7,
+      525.0
+     ],
+     "box": [
+      867,
+      524,
+      877,
+      530
+     ],
+     "pxOfTheBox": 60,
+     "pxByKind": {
+      "the head's skin": 51,
+      "the mouth's piece 5": 6,
+      "the mouth's piece 4": 3
+     },
+     "darkPx": 7,
+     "darkPxByKind": {
+      "the head's skin": 1,
+      "the mouth's piece 5": 4,
+      "the mouth's piece 4": 2
+     },
+     "darkPxOfTheMouthsPiece": 6,
+     "darkPxOfTheHeadsSkin": 1,
+     "theDarkPx": [
+      {
+       "at": [
+        869,
+        525
+       ],
+       "lum": 19.0,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        870,
+        525
+       ],
+       "lum": 29.3,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        871,
+        525
+       ],
+       "lum": 29.0,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        867,
+        526
+       ],
+       "lum": 33.7,
+       "kind": "the mouth's piece 5"
+      },
+      {
+       "at": [
+        868,
+        526
+       ],
+       "lum": 19.9,
+       "kind": "the mouth's piece 4"
+      },
+      {
+       "at": [
+        869,
+        526
+       ],
+       "lum": 23.1,
+       "kind": "the mouth's piece 4"
+      },
+      {
+       "at": [
+        869,
+        527
+       ],
+       "lum": 39.4,
+       "kind": "the head's skin"
+      }
+     ],
+     "loopsOpeningByColumn": [
+      {
+       "x": 867,
+       "upperBranchLowestPxY": 527.7,
+       "lowerBranchHighestPxY": 526.6,
+       "openingPx": -1.1
+      },
+      {
+       "x": 868,
+       "upperBranchLowestPxY": 526.9,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      },
+      {
+       "x": 869,
+       "upperBranchLowestPxY": 526.9,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      },
+      {
+       "x": 870,
+       "upperBranchLowestPxY": 524.8,
+       "lowerBranchHighestPxY": 527.0,
+       "openingPx": 2.2
+      },
+      {
+       "x": 871,
+       "upperBranchLowestPxY": 524.8,
+       "lowerBranchHighestPxY": 525.0,
+       "openingPx": 0.2
+      },
+      {
+       "x": 872,
+       "upperBranchLowestPxY": 525.0,
+       "lowerBranchHighestPxY": 525.0,
+       "openingPx": 0.0
+      },
+      {
+       "x": 873,
+       "upperBranchLowestPxY": 525.0,
+       "lowerBranchHighestPxY": 525.0,
+       "openingPx": 0.0
+      },
+      {
+       "x": 874,
+       "upperBranchLowestPxY": 525.0,
+       "lowerBranchHighestPxY": 525.4,
+       "openingPx": 0.4
+      },
+      {
+       "x": 875,
+       "upperBranchLowestPxY": null,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      },
+      {
+       "x": 876,
+       "upperBranchLowestPxY": null,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      }
+     ],
+     "loopsWidestOpeningPx": 2.2,
+     "trace": {
+      "file": "w7.smile.tr.film.right.json",
+      "sha256": "53cd01e413c7e6461f0e8f00ef30ea925d8217316ba6edbef53f1348c081815c"
+     }
+    },
+    "pictureLeft": {
+     "cornersPoint": 2111,
+     "cornerAtRestMm": [
+      -36.5,
+      -91.2,
+      17.3
+     ],
+     "cornerPx": [
+      721.7,
+      526.6
+     ],
+     "box": [
+      719,
+      526,
+      729,
+      532
+     ],
+     "pxOfTheBox": 60,
+     "pxByKind": {
+      "the head's skin": 58,
+      "the mouth's piece 5": 2
+     },
+     "darkPx": 0,
+     "darkPxByKind": {},
+     "darkPxOfTheMouthsPiece": 0,
+     "darkPxOfTheHeadsSkin": 0,
+     "theDarkPx": [],
+     "loopsOpeningByColumn": [
+      {
+       "x": 719,
+       "upperBranchLowestPxY": null,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      },
+      {
+       "x": 720,
+       "upperBranchLowestPxY": null,
+       "lowerBranchHighestPxY": 526.3,
+       "openingPx": null
+      },
+      {
+       "x": 721,
+       "upperBranchLowestPxY": 526.8,
+       "lowerBranchHighestPxY": 526.3,
+       "openingPx": -0.5
+      },
+      {
+       "x": 722,
+       "upperBranchLowestPxY": 527.7,
+       "lowerBranchHighestPxY": 526.3,
+       "openingPx": -1.4
+      },
+      {
+       "x": 723,
+       "upperBranchLowestPxY": 527.7,
+       "lowerBranchHighestPxY": 527.5,
+       "openingPx": -0.2
+      },
+      {
+       "x": 724,
+       "upperBranchLowestPxY": 528.7,
+       "lowerBranchHighestPxY": 527.5,
+       "openingPx": -1.2
+      },
+      {
+       "x": 725,
+       "upperBranchLowestPxY": 528.7,
+       "lowerBranchHighestPxY": 527.5,
+       "openingPx": -1.2
+      },
+      {
+       "x": 726,
+       "upperBranchLowestPxY": 528.7,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      },
+      {
+       "x": 727,
+       "upperBranchLowestPxY": 527.4,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      },
+      {
+       "x": 728,
+       "upperBranchLowestPxY": 529.0,
+       "lowerBranchHighestPxY": null,
+       "openingPx": null
+      }
+     ],
+     "loopsWidestOpeningPx": -0.2,
+     "trace": {
+      "file": "w7.smile.tr.film.left.json",
+      "sha256": "b42468983da25bedf960334b2394d7bb465e6dd4b60c6c6e6e6d1b0cc39fc42a"
+     }
+    }
+   }
+  }
+ }
+}
