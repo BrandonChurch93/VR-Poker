@@ -42,7 +42,7 @@ arithmetic), UNKNOWN.
   MEASURED (`npx vitest run tests/zz.lampprint.scratch.test.ts`, 1 passed, 4.15 s; the tool is
   scratch/fg/lampprint.scratch.test.ts): a snap pressed on tick 600 gives a row with tick 600 that is first in the
   world of tick 601, and the print's thing is first in the room in the world of tick 602. So the snap's sample is
-  T + 1 where every tick is drawn, and T + 1 or T + 2 in a capture of two ticks a frame. CORRECTED at 12:38 PM MT:
+  T + 1 where every tick is drawn, and T + 1 or T + 2 in a capture of two ticks a frame. CORRECTED at 12:37 PM MT:
   the first push said T, or one tick later.
 
 ## Bars
