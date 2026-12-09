@@ -1,0 +1,52 @@
+film: the set 181 points; triangles with a corner in it 472; the box of the sum x 590..651, y 350..374
+film k 1.00: COLOR_0 (255,255,255); px that show a changed triangle 231; px whose bytes differ from the held still 0; /dev/shm/ulw/film.k100.png
+film k 0.90: COLOR_0 (255,230,230); px that show a changed triangle 231; px whose bytes differ from the held still 216; /dev/shm/ulw/film.k090.png
+film k 0.80: COLOR_0 (255,204,204); px that show a changed triangle 231; px whose bytes differ from the held still 225; /dev/shm/ulw/film.k080.png
+film k 0.70: COLOR_0 (255,178,178); px that show a changed triangle 231; px whose bytes differ from the held still 227; /dev/shm/ulw/film.k070.png
+film k 0.60: COLOR_0 (255,153,153); px that show a changed triangle 231; px whose bytes differ from the held still 230; /dev/shm/ulw/film.k060.png
+rough: the set 42 points; triangles with a corner in it 109; the box of the sum x 590..651, y 349..373
+rough k 1.00: COLOR_0 (255,255,255); px that show a changed triangle 351; px whose bytes differ from the held still 0; /dev/shm/ulw/rough.k100.png
+rough k 0.90: COLOR_0 (255,230,230); px that show a changed triangle 351; px whose bytes differ from the held still 343; /dev/shm/ulw/rough.k090.png
+rough k 0.80: COLOR_0 (255,204,204); px that show a changed triangle 351; px whose bytes differ from the held still 345; /dev/shm/ulw/rough.k080.png
+rough k 0.70: COLOR_0 (255,178,178); px that show a changed triangle 351; px whose bytes differ from the held still 346; /dev/shm/ulw/rough.k070.png
+rough k 0.60: COLOR_0 (255,153,153); px that show a changed triangle 351; px whose bytes differ from the held still 347; /dev/shm/ulw/rough.k060.png
+film k100: the line's row is y 366; the 28 rows y 352..379
+  film k100, the 28 columns free of the stick: upper lip px high: middle 2.0, least 0, greatest 3, columns with none 12; lower lip px high: middle 1.0, least 1, greatest 9, columns with none 0
+  film k100, the 11 middle columns: upper lip px high: middle 0.0, least 0, greatest 3, columns with none 7; lower lip px high: middle 3.0, least 1, greatest 9, columns with none 0
+rough k100: the line's row is y 365; the 28 rows y 351..378
+  rough k100, the 28 columns free of the stick: upper lip px high: middle 0.0, least 0, greatest 3, columns with none 18; lower lip px high: middle 1.0, least 1, greatest 9, columns with none 0
+  rough k100, the 11 middle columns: upper lip px high: middle 0.0, least 0, greatest 3, columns with none 9; lower lip px high: middle 1.0, least 1, greatest 9, columns with none 0
+k100 lips_line_rest film row y 366 | R1 share 0.583 against no less than 0.51 MET | free of the stick 0.473 (no bar) | R2 56 at x 642 against no more than 20 NOT MET
+k100 lips_line_rest rough row y 365 | R1 share 0.484 against no less than 0.51 NOT MET | free of the stick 0.486 (no bar) | R2 13 at x 641 against no more than 20 MET
+film k090: the line's row is y 366; the 28 rows y 352..379
+  film k090, the 28 columns free of the stick: upper lip px high: middle 3.0, least 0, greatest 4, columns with none 7; lower lip px high: middle 2.0, least 1, greatest 9, columns with none 0
+  film k090, the 11 middle columns: upper lip px high: middle 2.0, least 0, greatest 3, columns with none 4; lower lip px high: middle 3.0, least 1, greatest 9, columns with none 0
+rough k090: the line's row is y 365; the 28 rows y 351..378
+  rough k090, the 28 columns free of the stick: upper lip px high: middle 3.0, least 0, greatest 4, columns with none 5; lower lip px high: middle 1.0, least 1, greatest 9, columns with none 0
+  rough k090, the 11 middle columns: upper lip px high: middle 2.0, least 0, greatest 3, columns with none 5; lower lip px high: middle 1.0, least 1, greatest 9, columns with none 0
+k090 lips_line_rest film row y 366 | R1 share 0.579 against no less than 0.51 MET | free of the stick 0.483 (no bar) | R2 57 at x 642 against no more than 20 NOT MET
+k090 lips_line_rest rough row y 365 | R1 share 0.489 against no less than 0.51 NOT MET | free of the stick 0.496 (no bar) | R2 12 at x 641 against no more than 20 MET
+film k080: the line's row is y 366; the 28 rows y 352..379
+  film k080, the 28 columns free of the stick: upper lip px high: middle 3.0, least 0, greatest 4, columns with none 1; lower lip px high: middle 2.0, least 1, greatest 9, columns with none 0
+  film k080, the 11 middle columns: upper lip px high: middle 3.0, least 2, greatest 4, columns with none 0; lower lip px high: middle 3.0, least 1, greatest 9, columns with none 0
+rough k080: the line's row is y 365; the 28 rows y 351..378
+  rough k080, the 28 columns free of the stick: upper lip px high: middle 3.0, least 2, greatest 6, columns with none 0; lower lip px high: middle 1.0, least 1, greatest 9, columns with none 0
+  rough k080, the 11 middle columns: upper lip px high: middle 3.0, least 2, greatest 4, columns with none 0; lower lip px high: middle 1.0, least 1, greatest 9, columns with none 0
+k080 lips_line_rest film row y 366 | R1 share 0.575 against no less than 0.51 MET | free of the stick 0.495 (no bar) | R2 58 at x 642 against no more than 20 NOT MET
+k080 lips_line_rest rough row y 365 | R1 share 0.498 against no less than 0.51 NOT MET | free of the stick 0.507 (no bar) | R2 12 at x 641 against no more than 20 MET
+film k070: the line's row is y 366; the 28 rows y 352..379
+  film k070, the 28 columns free of the stick: upper lip px high: middle 3.0, least 2, greatest 4, columns with none 0; lower lip px high: middle 2.0, least 1, greatest 9, columns with none 0
+  film k070, the 11 middle columns: upper lip px high: middle 3.0, least 3, greatest 4, columns with none 0; lower lip px high: middle 3.0, least 1, greatest 9, columns with none 0
+rough k070: the line's row is y 365; the 28 rows y 351..378
+  rough k070, the 28 columns free of the stick: upper lip px high: middle 4.0, least 3, greatest 7, columns with none 0; lower lip px high: middle 1.0, least 1, greatest 9, columns with none 0
+  rough k070, the 11 middle columns: upper lip px high: middle 4.0, least 4, greatest 5, columns with none 0; lower lip px high: middle 1.0, least 1, greatest 9, columns with none 0
+k070 lips_line_rest film row y 366 | R1 share 0.570 against no less than 0.51 MET | free of the stick 0.504 (no bar) | R2 59 at x 642 against no more than 20 NOT MET
+k070 lips_line_rest rough row y 365 | R1 share 0.513 against no less than 0.51 MET | free of the stick 0.522 (no bar) | R2 12 at x 641 against no more than 20 MET
+film k060: the line's row is y 365; the 28 rows y 351..378
+  film k060, the 28 columns free of the stick: upper lip px high: middle 3.0, least 2, greatest 4, columns with none 0; lower lip px high: middle 2.0, least 1, greatest 9, columns with none 0
+  film k060, the 11 middle columns: upper lip px high: middle 3.0, least 3, greatest 4, columns with none 0; lower lip px high: middle 3.0, least 1, greatest 9, columns with none 0
+rough k060: the line's row is y 365; the 28 rows y 351..378
+  rough k060, the 28 columns free of the stick: upper lip px high: middle 4.5, least 3, greatest 7, columns with none 0; lower lip px high: middle 1.0, least 1, greatest 9, columns with none 0
+  rough k060, the 11 middle columns: upper lip px high: middle 5.0, least 3, greatest 5, columns with none 0; lower lip px high: middle 2.0, least 1, greatest 9, columns with none 0
+k060 lips_line_rest film row y 365 | R1 share 0.566 against no less than 0.51 MET | free of the stick 0.525 (no bar) | R2 7 at x 638 against no more than 20 MET
+k060 lips_line_rest rough row y 365 | R1 share 0.524 against no less than 0.51 MET | free of the stick 0.534 (no bar) | R2 13 at x 641 against no more than 20 MET
