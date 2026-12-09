@@ -32,7 +32,7 @@ sha256 38e542cfa8866a00e17060766036477d850733f2af962306ab0ce4e129e34541). Its ke
 MEASURED against the key: m2 (61,399 B, sha256 2a08745f...) and w2 (22,684 B, sha256 534f9054...) each take 1A, 3B, 4A, 5A as nearer the copy:
 the trial in 4 of 4 rows that hold both kinds, both readers. Both call the null row 2 the same px for px and make no choice there.
 A slip of the sheet's maker: the null row repeats row 5's view and still, so both readers found 5B the same px as 2A and 2B. It tells no kind.
-Sheet 6 has the same build (its null row 1 is the cell row 2 also holds).
+Sheet 6 is laid by the same tool, so its null row repeats a view of another row too; which rows is said here only after its readers are in.
 
 STATED by the readers of the trial's cells (their words shortened), and what was MEASURED after:
 - flat dark-red faces with straight edges inside both corners, film close and film seat (both readers; first on w2's list). Not looked into yet.
