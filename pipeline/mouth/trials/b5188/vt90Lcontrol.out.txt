@@ -1,0 +1,9 @@
+before draw: 927 MB, load 2.00, mem 6677 MB
+guard ok load 1.84 mem 6676 18:10:16
+guard ok load 1.84 mem 6676 18:10:16
+vt90Lc film done 18:13:30 922 MB
+log.film.txt vince_film_seat6_laugh.parts.png vince_film_seat6_laugh.png vince_film_seat_laugh.parts.png vince_film_seat_laugh.png vince_film_seat6_laugh.png: px differing between the 9:3x AM draw and the draw now 0
+vince_film_seat6_laugh.parts.png: px differing between the 9:3x AM draw and the draw now 0
+vince_film_seat_laugh.png: px differing between the 9:3x AM draw and the draw now 0
+vince_film_seat_laugh.parts.png: px differing between the 9:3x AM draw and the draw now 0
+after: 922 MB

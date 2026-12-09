@@ -1,0 +1,10 @@
+guard load 0.79 mem 6799 disk 887 17:43:42
+laid 7a0b7d3219e0fbe9914431d452c6b4406907e955: files on disk that the commit holds 6647 of 7381; differing by blob 0
+jr0 vince-head.film.glb blob ce2108cb sha256 e46e8164da9b
+jr0 vince-head.rough.glb blob b8de1b3f sha256 cf2fda54cd23
+jr0 shape_pins.json blob 6f63c349 points fdb72406 test file blob f4548f5a
+jr0 exit 1 wall 37 s 17:45:52
+jr1.VT90R vince-head.film.glb blob 1cc48a3a sha256 785e70658e24
+jr1.VT90R vince-head.rough.glb blob b8de1b3f sha256 cf2fda54cd23
+jr1.VT90R shape_pins.json blob 6f63c349 points fdb72406 test file blob f4548f5a
+jr1.VT90R exit 1 wall 35 s 17:46:27

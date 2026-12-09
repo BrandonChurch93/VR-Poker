@@ -1,0 +1,55 @@
+rest: rows that differ 63 by part {0: 27, 4: 4, 5: 32}, greatest 0.0012 mm
+eyeSquintLeft: rows 5 by part {5: 5}; over 0.001 mm 0, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0002 mm
+eyeSquintRight: rows 5 by part {5: 5}; over 0.001 mm 0, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0002 mm
+jawForward: rows 110 by part {5: 110}; over 0.001 mm 0, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0005 mm
+jawLeft: rows 116 by part {5: 116}; over 0.001 mm 0, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0008 mm
+jawRight: rows 117 by part {5: 117}; over 0.001 mm 0, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0006 mm
+jawOpen: rows 1447 by part {0: 27, 1: 134, 2: 804, 3: 122, 4: 171, 5: 189}; over 0.001 mm 1161, over 0.01 mm 63, over 0.1 mm 2, over 0.5 mm 2; greatest 1.0000 mm
+mouthClose: rows 110 by part {5: 110}; over 0.001 mm 2, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0027 mm
+mouthFunnel: rows 114 by part {5: 114}; over 0.001 mm 2, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0037 mm
+mouthPucker: rows 116 by part {5: 116}; over 0.001 mm 2, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0033 mm
+mouthLeft: rows 120 by part {4: 2, 5: 118}; over 0.001 mm 3, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0024 mm
+mouthRight: rows 118 by part {5: 118}; over 0.001 mm 2, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0013 mm
+mouthSmileLeft: rows 125 by part {4: 17, 5: 108}; over 0.001 mm 18, over 0.01 mm 3, over 0.1 mm 3, over 0.5 mm 2; greatest 1.0775 mm
+mouthSmileRight: rows 111 by part {4: 12, 5: 99}; over 0.001 mm 12, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0032 mm
+mouthFrownLeft: rows 81 by part {4: 3, 5: 78}; over 0.001 mm 0, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0005 mm
+mouthFrownRight: rows 81 by part {4: 4, 5: 77}; over 0.001 mm 0, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0006 mm
+mouthDimpleLeft: rows 90 by part {4: 5, 5: 85}; over 0.001 mm 1, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0011 mm
+mouthDimpleRight: rows 79 by part {5: 79}; over 0.001 mm 3, over 0.01 mm 1, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0600 mm
+mouthStretchLeft: rows 98 by part {5: 98}; over 0.001 mm 0, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0010 mm
+mouthStretchRight: rows 99 by part {5: 99}; over 0.001 mm 2, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0029 mm
+mouthRollLower: rows 106 by part {5: 106}; over 0.001 mm 4, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0039 mm
+mouthRollUpper: rows 108 by part {5: 108}; over 0.001 mm 3, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0034 mm
+mouthShrugLower: rows 100 by part {4: 7, 5: 93}; over 0.001 mm 1, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0013 mm
+mouthShrugUpper: rows 72 by part {5: 72}; over 0.001 mm 0, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0006 mm
+mouthPressLeft: rows 71 by part {5: 71}; over 0.001 mm 0, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0004 mm
+mouthPressRight: rows 69 by part {5: 69}; over 0.001 mm 0, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0007 mm
+mouthLowerDownLeft: rows 62 by part {5: 62}; over 0.001 mm 5, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0047 mm
+mouthLowerDownRight: rows 61 by part {5: 61}; over 0.001 mm 4, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0024 mm
+mouthUpperUpLeft: rows 89 by part {4: 7, 5: 82}; over 0.001 mm 1, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0013 mm
+mouthUpperUpRight: rows 90 by part {4: 8, 5: 82}; over 0.001 mm 2, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0017 mm
+cheekPuff: rows 114 by part {5: 114}; over 0.001 mm 2, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0020 mm
+cheekSquintLeft: rows 64 by part {4: 4, 5: 60}; over 0.001 mm 0, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0009 mm
+cheekSquintRight: rows 58 by part {5: 58}; over 0.001 mm 0, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0010 mm
+noseSneerLeft: rows 100 by part {4: 13, 5: 87}; over 0.001 mm 0, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0009 mm
+noseSneerRight: rows 107 by part {4: 20, 5: 87}; over 0.001 mm 1, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0014 mm
+tongueOut: rows 108 by part {5: 108}; over 0.001 mm 3, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0035 mm
+viseme_PP: rows 1289 by part {2: 804, 3: 122, 4: 182, 5: 181}; over 0.001 mm 2, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0025 mm
+viseme_FF: rows 290 by part {1: 146, 4: 28, 5: 116}; over 0.001 mm 3, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0032 mm
+viseme_TH: rows 1269 by part {2: 804, 3: 122, 4: 172, 5: 171}; over 0.001 mm 947, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0082 mm
+viseme_DD: rows 1271 by part {2: 804, 3: 122, 4: 171, 5: 174}; over 0.001 mm 476, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0015 mm
+viseme_kk: rows 1266 by part {2: 804, 3: 122, 4: 163, 5: 177}; over 0.001 mm 764, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0022 mm
+viseme_CH: rows 1272 by part {2: 804, 3: 122, 4: 163, 5: 183}; over 0.001 mm 265, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0029 mm
+viseme_SS: rows 1285 by part {2: 804, 3: 122, 4: 175, 5: 184}; over 0.001 mm 3, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0030 mm
+viseme_nn: rows 1249 by part {2: 804, 3: 122, 4: 162, 5: 161}; over 0.001 mm 22, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0010 mm
+viseme_RR: rows 1271 by part {2: 804, 3: 122, 4: 162, 5: 183}; over 0.001 mm 276, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0023 mm
+viseme_aa: rows 1279 by part {2: 804, 3: 122, 4: 168, 5: 185}; over 0.001 mm 1046, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0053 mm
+viseme_E: rows 1281 by part {2: 804, 3: 122, 4: 172, 5: 183}; over 0.001 mm 871, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0031 mm
+viseme_I: rows 1283 by part {2: 804, 3: 122, 4: 171, 5: 186}; over 0.001 mm 253, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0038 mm
+viseme_O: rows 1272 by part {2: 804, 3: 122, 4: 163, 5: 183}; over 0.001 mm 957, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0034 mm
+viseme_U: rows 1271 by part {2: 804, 3: 122, 4: 162, 5: 183}; over 0.001 mm 11, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0040 mm
+vince_toothpickBite: rows 87 by part {5: 87}; over 0.001 mm 1, over 0.01 mm 0, over 0.1 mm 0, over 0.5 mm 0; greatest 0.0010 mm
+  row 23025 part 4 rest (-18.63, -83.11, 50.78) mm: {'jawOpen': [0.256, -0.439, -0.861], 'mouthSmileLeft': [-0.245, 0.304, 0.755]}
+  row 23026 part 4 rest (-18.86, -92.31, 51.28) mm: {'mouthSmileLeft': [-0.075, 0.054, 0.232]}
+  row 23997 part 4 rest (-6.90, -130.40, 49.40) mm: {'jawOpen': [-0.068, -0.707, 0.32]}
+  row 24223 part 5 rest (-25.66, -72.14, 51.33) mm: {'mouthSmileLeft': [-0.345, 0.526, 0.875]}

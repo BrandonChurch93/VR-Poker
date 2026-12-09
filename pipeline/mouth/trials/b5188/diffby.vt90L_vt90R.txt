@@ -1,0 +1,14 @@
+vince_film_seat6_laugh: px that differ 3118, x 228..714, y 541..698, greatest step 9
+   by the base's parts' paint: {'upper row': 13, 'lower row': 940, 'tongue': 1324, 'gums': 0, 'hollow': 540, 'not the piece': 14, 'other': 287}
+   by step: {'1': 3065, '2': 27, '3..5': 19, '6..10': 7, 'over 10': 0}
+   over 5 levels: 1 px x 537..537 y 669..669 greatest 8; base paint there [(227, 219, 96)]
+   over 5 levels: 1 px x 378..378 y 675..675 greatest 7; base paint there [(227, 207, 167)]
+   over 5 levels: 1 px x 382..382 y 677..677 greatest 6; base paint there [(227, 207, 167)]
+   over 5 levels: 1 px x 440..440 y 677..677 greatest 6; base paint there [(236, 219, 99)]
+   over 5 levels: 1 px x 496..496 y 677..677 greatest 6; base paint there [(227, 219, 96)]
+   over 5 levels: 1 px x 471..471 y 680..680 greatest 9; base paint there [(214, 219, 93)]
+   over 5 levels: 1 px x 475..475 y 680..680 greatest 9; base paint there [(240, 219, 101)]
+vince_film_seat_laugh: px that differ 753, x 385..627, y 542..619, greatest step 12
+   by the base's parts' paint: {'upper row': 2, 'lower row': 238, 'tongue': 304, 'gums': 0, 'hollow': 109, 'not the piece': 4, 'other': 96}
+   by step: {'1': 745, '2': 2, '3..5': 5, '6..10': 0, 'over 10': 1}
+   over 5 levels: 1 px x 471..471 y 604..604 greatest 12; base paint there [(238, 219, 100)]

@@ -1,0 +1,19 @@
+/after/bytes: 8458108 -> 8458088
+IN ONE ALONE /hollowKeptInTheHead/face smile {"into": "mouthSmileLeft", "points": 1, "farthestMm": 2.0, "notBroughtIn": 0}
+/hollowKeptInTheHead/mouthSmile both/points: 2 -> 3
+/inFromCommit: "5c7a3ad2de018f5a61a430ba6a591a2c9ce3bf3b" -> "7a0b7d3219e0fbe9914431d452c6b4406907e955"
+/inSha256: "2eae7bc5e0e87b2d2583b1bfb6c2e23c6a8a2aa1beb647f61b9dad0bd1621af6" -> "e46e8164da9b7d0c84b49f6339745e83a42c04f4cdb58d4033e2e944fccdfba9"
+/jaw/fitRmsMm: 7.882 -> 7.888
+/jaw/turnDegreesAtJawOpen1: 10.4 -> 10.41
+IN ONE ALONE /restLipsClosed {"passes": [{"read": "the skin alone, level from the front, 10.5 px a millimetre", "columnsRead": 892, "columnsWithASlit": 32, "slitMm": {"median": 0.14, "largest": 0.19}, "skinPointsMoved": 27, "largestMoveMm": 0.362}, {"read": "the skin alone, level from the front, 10.5 px a millimetre", "columnsRead": 892, "columnsWithASlit": 0, "slitMm": {"median": 0.0, "largest": 0.0}, "skinPointsMoved": 0, "largestMoveMm": 0.0}], "skinPointsMoved": 27, "largestMoveMm": 0.362, "mostAllowedMm": 1.0, "movedOverOneMillimetre": 0, "movedOverOneMillimetreAndSeenAtRestInTheFourViews": 0, "largestMoveOfAPointSee
+/ringsInOrder/shapesPushed/mouthDimpleLeft[2]: 2.81 -> 2.82
+/ringsInOrder/shapesPushed/mouthRight[2]: 1.49 -> 1.5
+/ringsInOrder/shapesPushed/mouthRollUpper[2]: 3.9 -> 3.91
+/roomMade/face jawOpen1/gumPoints: 14 -> 13
+/roomMade/face jawOpen1/points: 14 -> 13
+/roomMade/face laugh/farthestMm: 1.1 -> 1.35
+/roomMade/face laugh/gumFarthestMm: 1.1 -> 1.35
+/roomMade/mouthSmile both/farthestMm: 1.6 -> 1.35
+/roomMade/mouthSmile both/gumFarthestMm: 1.6 -> 1.35
+/roomMade/mouthSmile both/gumPoints: 5 -> 4
+/roomMade/mouthSmile both/points: 5 -> 4
