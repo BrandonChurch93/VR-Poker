@@ -1,0 +1,19 @@
+#!/bin/bash
+# /tmp/firsttick.sh <label>: the probe zz_firsttick on the checkout as it stands; taken out again.
+cd /home/user/workspace/VR-Poker
+L=$1
+OUT=/home/user/prints/b5434.4.firsttick.$L.raw.txt
+cp /home/user/probes/zz_firsttick.test.ts tests/zz_firsttick.test.ts
+{
+echo "HEAD $(git rev-parse HEAD) changes $(git status --short | grep -v '^?? tests/zz_' | wc -l) (the probe tests/zz_firsttick.test.ts untracked beside)"
+echo "PROBE /home/user/probes/zz_firsttick.test.ts sha256 $(sha256sum /home/user/probes/zz_firsttick.test.ts | cut -c1-64)"
+echo "COMMAND ZZ_OUT=/home/user/prints/b5434.4.firsttick.$L.ticks.txt PROBE_OUT=/home/user/prints/b5434.4.firsttick.$L.mencuts.txt NO_COLOR=1 npx vitest run --project unit tests/zz_firsttick.test.ts   (by /tmp/firsttick.sh $L)"
+echo "START $(TZ=America/Boise date '+%-I:%M:%S %p') free $(free -m | awk 'NR==2{print $4}') MB"
+ZZ_OUT=/home/user/prints/b5434.4.firsttick.$L.ticks.txt PROBE_OUT=/home/user/prints/b5434.4.firsttick.$L.mencuts.txt NO_COLOR=1 npx vitest run --project unit tests/zz_firsttick.test.ts 2>&1
+echo "EXIT $?"
+echo "END $(TZ=America/Boise date '+%-I:%M:%S %p')"
+echo "Headset: UNKNOWN"
+rm -f tests/zz_firsttick.test.ts
+echo "after: changes $(git status --short | wc -l), zz $(ls tests/zz_* 2>/dev/null | wc -l)"
+echo "FIRSTTICK DONE"
+} > $OUT 2>&1

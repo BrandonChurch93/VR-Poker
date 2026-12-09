@@ -1,0 +1,61 @@
+// ZZ probe (the lead's B5434 (2)): the world's own place of Sal's five cards on their way down, as
+// tests/scene.sal.smoke-track.test.ts lays them (its part 3: tableSystem.step from tick 164, "sip", the three
+// variants one after another in ONE world, idle at 300 and one step at 304 between), for each of the four
+// phases of his body's step against the lay (actionSince 100, 101, 102, 103), 21 steps each. No scene is drawn.
+import { describe, expect, it } from "vitest";
+import { config } from "../src/core/config";
+import { emptyWorld } from "../src/core/world";
+import { FAN_WAY_TICKS, cardsAt, dealCard, makeDeck, pickUpRow, holdPoseOf } from "../src/scenes/table/cards";
+import { system as tableSystem } from "../src/scenes/table";
+import { TABLE } from "../src/scenes/table/layout";
+import { cardOf } from "../src/game/cards";
+import { clockNumbers } from "../src/core/config";
+
+describe("zz fanphase", () => {
+  it("prints", () => {
+    for (const since of [100, 101, 102, 103]) {
+      const simWorld = emptyWorld(config, 2);
+      const clock = clockNumbers(config);
+      const ctx = { config, clock, seed: 2 } as never;
+      tableSystem.init(simWorld, ctx);
+      simWorld.things.list = [];
+      makeDeck(simWorld.things);
+      for (let slot = 0; slot < 5; slot++) {
+        const c = dealCard(simWorld.things, cardOf(slot), "Sal", slot, 0, clock);
+        c.data.path = false;
+        c.where = "table";
+      }
+      simWorld.men.Sal.cards = "held";
+      pickUpRow(simWorld.things, "Sal", holdPoseOf("Sal"));
+      expect(cardsAt(simWorld.things, "fan", "Sal").length).toBe(5);
+      for (const variant of [0, 1, 2]) {
+        simWorld.men.Sal.action = "sip";
+        simWorld.men.Sal.variant = variant;
+        simWorld.men.Sal.actionSince = since;
+        simWorld.men.Sal.actionUntil = 300;
+        const ids = cardsAt(simWorld.things, "fan", "Sal").map((t) => t.id);
+        const before = ids.map((id) => simWorld.things.list.find((t) => t.id === id)!).map((t) => `${((t.p[1] - TABLE.feltY) * 1000).toFixed(1)}(${typeof t.data.fanUp === "number" ? t.data.fanUp : "-"})`);
+        const lines: string[] = [];
+        let was: number[] | null = null;
+        let mostRise = 0;
+        let mostRiseAt = "";
+        for (let n = 0; n <= 20; n++) {
+          tableSystem.step(simWorld, {} as never, 164 + n, ctx);
+          const cards = ids.map((id) => simWorld.things.list.find((t) => t.id === id)!);
+          const ys = cards.map((t) => (t.p[1] - TABLE.feltY) * 1000);
+          const ways = cards.map((t) => (typeof t.data.fanUp === "number" ? String(t.data.fanUp) : "-"));
+          const body = (((164 + n + 1 - since) % 4) + 4) % 4 === 0;
+          if (was) for (let i = 0; i < ys.length; i++) { const r = ys[i]! - was[i]!; if (r > mostRise) { mostRise = r; mostRiseAt = `step ${n} (tick ${164 + n}), ${cards[i]!.id}`; } }
+          was = ys;
+          lines.push(`${n}${body ? "B" : ""}: ${Math.min(...ys).toFixed(1)}..${Math.max(...ys).toFixed(1)} way ${[...new Set(ways)].join("/")} ${[...new Set(cards.map((t) => String(t.data.spot)))].join("/")}`);
+        }
+        console.log(`ZZFANPHASE since ${since} (the body's steps marked B: the step makes the state of a tick his body steps), sip.${variant + 1}, FAN_WAY_TICKS ${FAN_WAY_TICKS}; before the lay mm over the felt (way): ${before.join(" ")}; THE LARGEST RISE IN ONE STEP ${mostRise.toFixed(2)} mm${mostRiseAt ? ` at ${mostRiseAt}` : ""}; step: lowest..highest mm over the felt, way left, spot: ${lines.join(" | ")}`);
+        simWorld.men.Sal.action = "idle";
+        simWorld.men.Sal.actionSince = 300;
+        simWorld.men.Sal.actionUntil = 300;
+        tableSystem.step(simWorld, {} as never, 304, ctx);
+        console.log(`ZZFANPHASE since ${since}, after sip.${variant + 1}, idle since 300 and one step at 304: in the fan ${cardsAt(simWorld.things, "fan", "Sal").length}, in the row ${cardsAt(simWorld.things, "row", "Sal").length}, way ${[...new Set(cardsAt(simWorld.things, "fan", "Sal").map((t) => (typeof t.data.fanUp === "number" ? String(t.data.fanUp) : "-")))].join("/")}`);
+      }
+    }
+  });
+});

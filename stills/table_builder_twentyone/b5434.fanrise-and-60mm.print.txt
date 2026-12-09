@@ -1,0 +1,69 @@
+VR Poker - Print B5434 (2) and (4), the second table's builder, Dec 9, 2026 (Mountain Time).
+Every number here is MINE and MEASURED by the commands below unless marked; NOT CHECKED by the first
+table's builder when this was written. Headset: UNKNOWN against every number. No build. Seed 2, rough,
+one night.
+
+FAULTS OF THIS PRINT, BY NAME
+- The first run of zz_fanrise (sal2.6.fanrise.trial.7a5b884d.raw.txt, 3:36:06 to 3:39:26 PM) was made
+  with the probe BEFORE its second part was added; the probe file kept here is the later one, so that
+  run's PROBE sha256 names a file that is not kept. Its drawn numbers are the same as the later run's.
+- The trial runs were made on 7a5b884d, not on a detached 2c76e80d: `git diff --stat 2c76e80d 7a5b884d`
+  prints 1 file changed, 60 insertions, the .BARS.md; no code differs.
+- zz_fanrise was once put into tests/ for `npx tsc --noEmit` (no output) and taken out again; no record
+  of a gate was made from that.
+- "A tick his body steps" in the world's read is (tick - actionSince) mod 4 = 0 by the probe; in the
+  drawn row "body" is Sal's left hold going over 1 mm on the tick.
+- The cause in (2) B is a read of code beside the numbers; no run takes the world's fall out.
+- The drawn cards of Vince and Donnie were not read for a rise.
+
+(2) A. Sal's scene's read made again, the world alone, no scene drawn
+  checkout twentyone/local-fan-fourth 7a5b884dd1eeaa767d390ed864043ad6140d20a9, 0 changes
+  /tmp/fanphase.sh /home/user/prints/b5434.2.fanphase.trial.7a5b884d.raw.txt
+    = NO_COLOR=1 npx vitest run --project unit tests/zz_fanphase.test.ts
+  START 3:42:13 PM free 4827 MB, END 3:42:16 PM, EXIT 0, after: changes 0, zz 0
+  since 103, sip.1: step 13 0.1..0.1 mm way 1; step 14 (body) 20.0..22.6 mm way 1; step 15 0.1..1.3.
+  The largest rise in one step: since 100 1.50 mm, 101 1.50, 102 1.50, 103 22.48 (step 14, tick 178,
+  card.2).
+
+(2) C. The whole night: the world's own place of the three men's cards, and Sal's fan as drawn
+  trial: checkout 7a5b884d, 0 changes
+  /tmp/fanrise.sh /home/user/prints/b5434.2.fanrise2.trial.7a5b884d.raw.txt
+    = NO_COLOR=1 npx vitest run --project unit tests/zz_fanrise.test.ts
+  START 3:44:37 PM free 4817 MB, END 3:48:02 PM, EXIT 0, after: changes 0, zz 0
+  line: git checkout -q --detach 81b224a50209800f7904fcb3a3b79527220c65d8, 0 changes
+  /tmp/fanrise.sh /home/user/prints/b5434.2.fanrise2.line.81b224a5.raw.txt
+  START 3:48:16 PM free 4816 MB, END 3:51:38 PM, EXIT 1 (the line's own three bars), after: 0, 0
+  The world's place, a rise in one tick over 10 mm (steps / ticks / the largest):
+    trial  Sal 17 / 4 / 22.48 mm   Vince 16 / 6 / 21.92 mm   Donnie 14 / 5 / 22.31 mm
+    line   Sal 0 / 0 / 1.80 mm     Vince 0 / 0 / 1.20 mm     Donnie 0 / 0 / 6.30 mm
+  All 47 of the trial's on a tick the man's body steps, the way left the same before and after.
+  Sal's fan as drawn, 36 cuts, +2 to +24: after the card had lain a rise over 2 mm on 0 steps, trial
+  and line; on its way over 2 mm on 313 steps (trial) and 288 (line) of 33 of 36 cuts, over 10 mm on
+  10 steps of 2 cuts (trial) and 0 (line); the largest 11.05 mm (trial) and 7.36 mm (line), cut
+  47056, +8, card.2, his left hold 24.12 mm on that tick.
+  The lays as the world has them, cards by ticks after the man's body's step (0/1/2/3): Sal
+  26/174/17/6, Vince 4/9/28/5, Donnie 31/18/17/10, the same on trial and line.
+
+(4) The 2 steps over 60 mm on the line, and the same night on the parent of ab14c7dc
+  line: the print of 10:58 AM on ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1, kept here as
+  b5434.4.firsttick.line.ab14c7dc.print.txt and .ticks.txt (line 252, 253).
+  parent: git checkout -q --detach a97378a6d2ebc40be872409cee0ad7c0faea5ad4, 0 changes
+  /tmp/firsttick.sh parent.a97378a6
+    = ZZ_OUT=/home/user/prints/b5434.4.firsttick.parent.a97378a6.ticks.txt
+      PROBE_OUT=/home/user/prints/b5434.4.firsttick.parent.a97378a6.mencuts.txt NO_COLOR=1
+      npx vitest run --project unit tests/zz_firsttick.test.ts   (one line)
+  START 3:52:51 PM free 4801 MB, END 3:56:17 PM, EXIT 0, after: changes 0, zz 0
+  git diff --stat a97378a6 ab14c7dc: 1 file, src/scenes/sal/puppet/system.ts, 26 added, 3 out;
+  under src/scenes/table and tests/table.loosesteps.test.ts 0 lines.
+                              line ab14c7dc             parent a97378a6
+  the table's steps over 60   2                          0 (largest 58.6 mm, stack.Vince.5, 16096)
+  the cut, deal the draw.0    tick 31056                 tick 30968
+  Sal before it               idle since 30708           puff his cigar.2 since 30908
+  his look                    Donnie.2 since 31056       Donnie.1 since 30852
+  his left hold's step        26.53 mm                   12.12 mm
+  card.39 (slot 4)            60.52 mm, way 438.37 mm    47.93 mm, way 472.39 mm
+  card.10 (slot 3)            60.14 mm, way 435.30 mm    47.54 mm, way 469.09 mm
+  card.38, card.40, card.5    59.80, 59.45, 59.06 mm     47.18, 46.82, 46.42 mm
+  salFanUp on the cut         1.0000 to 0.9167           1.0000 to 0.9167
+  hold L over the 39 cuts     5.07 to 26.53 mm           4.82 to 14.94 mm
+  The cuts' ticks are the same on both through 20460 and 88 ticks later on the line from 26332.

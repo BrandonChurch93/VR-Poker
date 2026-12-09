@@ -1,0 +1,133 @@
+# makes /home/user/probes/zz_fanrise.test.ts from tests/table.loosesteps.test.ts as it stands in the checkout
+src = open('tests/table.loosesteps.test.ts').read()
+def rep(a, b):
+    global src
+    assert src.count(a) == 1, a
+    src = src.replace(a, b)
+rep("""      const follows: Follow[] = [];
+""", """      const follows: Follow[] = [];
+      // ZZ: a probe's print more. For each cut, each card of its fan, on every tick from the cut's +1 to its +24: the
+      // card's height as drawn, its way left (`data.fanUp`), whether a path moves it, and Sal's left hold's step.
+      const zzRows = new Map<string, { k: number; y: number; fan: number | null; path: boolean; hold: number }[]>();
+""")
+rep("""        before = now;
+        heldBefore = heldNow;
+""", """        {
+          const zzL = holds.findIndex((h) => h.man === "Sal" && h.side === "L");
+          const zzHold = holdWas ? holdNow[zzL]!.distanceTo(holdWas[zzL]!) : 0;
+          for (const f of follows) {
+            const k = world.tick - f.tick;
+            if (k > 24) continue;
+            for (const id of f.ids) {
+              const t = world.things.list.find((x) => x.id === id);
+              const at = now.get(id);
+              if (!t || !at) continue;
+              const key = `${f.tick}|${id}`;
+              let r = zzRows.get(key);
+              if (!r) zzRows.set(key, (r = []));
+              r.push({ k, y: at[1], fan: typeof t.data.fanUp === "number" ? t.data.fanUp : null, path: Boolean(t.data.path), hold: zzHold });
+            }
+          }
+        }
+        before = now;
+        heldBefore = heldNow;
+""")
+rep("""      expect(world.game.over, "the night was played to its end").toBe(true);
+""", """      expect(world.game.over, "the night was played to its end").toBe(true);
+      {
+        // ZZ: the rises. A card's END height: its height on the last tick read of it with no way left and no path.
+        // A RISE: its height on a tick less its height the tick before, both ticks with no path on it.
+        // LAIN: its height the tick before was within 2 mm of its end height.
+        type One = { cut: number; id: string; rise: number; k: number; fan: number | null; hold: number; lain: boolean; series: string };
+        const all: One[] = [];
+        const byCut = new Map<number, One>();
+        const byCutLain = new Map<number, One>();
+        const cutTicks = new Set<number>();
+        for (const [key, r] of zzRows) {
+          const [c, id] = key.split("|");
+          const cut = Number(c);
+          cutTicks.add(cut);
+          const ends = r.filter((x) => x.fan === null && !x.path);
+          if (!ends.length) continue;
+          const end = ends[ends.length - 1]!.y;
+          const series = r.map((x) => `+${x.k} ${((x.y - end) * 1000).toFixed(1)} (${x.fan === null ? "-" : x.fan.toFixed(2)}${x.path ? ", path" : ""}${x.hold > 0.001 ? ", body" : ""})`).join(", ");
+          for (let i = 1; i < r.length; i++) {
+            const a = r[i - 1]!, b = r[i]!;
+            if (a.path || b.path || b.k !== a.k + 1) continue;
+            const one: One = { cut, id: id!, rise: b.y - a.y, k: b.k, fan: b.fan, hold: b.hold, lain: Math.abs(a.y - end) <= 0.002, series };
+            all.push(one);
+            const was = byCut.get(cut);
+            if (!was || one.rise > was.rise) byCut.set(cut, one);
+            if (one.lain) { const w2 = byCutLain.get(cut); if (!w2 || one.rise > w2.rise) byCutLain.set(cut, one); }
+          }
+        }
+        const zmm = (x: number) => (x * 1000).toFixed(2);
+        const tallyK = (list: One[]) => { const m = new Map<number, number>(); for (const o of list) m.set(o.k, (m.get(o.k) ?? 0) + 1); return [...m.entries()].sort((a, b) => a[0] - b[0]).map(([k, c]) => `+${k}: ${c}`).join(", ") || "none"; };
+        const cutsAny = [...byCut.values()];
+        const cutsLain = [...byCutLain.values()];
+        const worst = cutsAny.reduce((a, o) => (o.rise > a.rise ? o : a), { cut: -1, id: "", rise: -1, k: 0, fan: null, hold: 0, lain: false, series: "" } as One);
+        const worstLain = cutsLain.reduce((a, o) => (o.rise > a.rise ? o : a), { cut: -1, id: "", rise: -1, k: 0, fan: null, hold: 0, lain: false, series: "" } as One);
+        console.log(`ZZFANRISE cuts read ${cutTicks.size}, card rows ${zzRows.size}, steps read (no path on either tick) ${all.length}. A RISE IN ONE TICK, from the cut's +2 to its +24, of a card of the fan as drawn: over 2 mm on ${all.filter((o) => o.rise > 0.002).length} steps of ${cutsAny.filter((o) => o.rise > 0.002).length} of ${cutsAny.length} cuts; over 10 mm on ${all.filter((o) => o.rise > 0.01).length} steps of ${cutsAny.filter((o) => o.rise > 0.01).length} cuts; the largest ${zmm(worst.rise)} mm (cut ${worst.cut}, +${worst.k}, ${worst.id}, way left ${worst.fan === null ? "none" : worst.fan.toFixed(2)}, Sal's left hold went ${zmm(worst.hold)} mm, the card ${worst.lain ? "had lain" : "had not lain"}); by cut the largest rise from ${zmm(Math.min(...cutsAny.map((o) => o.rise)))} to ${zmm(Math.max(...cutsAny.map((o) => o.rise)))} mm; the ticks of the cuts' largest rises over 2 mm: ${tallyK(cutsAny.filter((o) => o.rise > 0.002))}`);
+        console.log(`ZZFANRISE AFTER THE CARD HAD LAIN (within 2 mm of its end height the tick before): a rise over 2 mm on ${all.filter((o) => o.lain && o.rise > 0.002).length} steps of ${cutsLain.filter((o) => o.rise > 0.002).length} of ${cutsLain.length} cuts; over 10 mm on ${all.filter((o) => o.lain && o.rise > 0.01).length} steps of ${cutsLain.filter((o) => o.rise > 0.01).length} cuts; the largest ${zmm(worstLain.rise)} mm (cut ${worstLain.cut}, +${worstLain.k}, ${worstLain.id}, way left ${worstLain.fan === null ? "none" : worstLain.fan.toFixed(2)}, Sal's left hold went ${zmm(worstLain.hold)} mm); their ticks: ${tallyK(cutsLain.filter((o) => o.rise > 0.002))}; the cuts: ${cutsLain.filter((o) => o.rise > 0.002).map((o) => `${o.cut} ${zmm(o.rise)} at +${o.k}`).join(", ") || "none"}`);
+        console.log(`ZZFANRISE THE WORST CARD'S ROW, mm over its end height (way left; "path" a path moves it; "body" Sal's left hold went over 1 mm on that tick): cut ${worst.cut}, ${worst.id}: ${worst.series}`);
+        if (worstLain.cut !== worst.cut || worstLain.id !== worst.id) console.log(`ZZFANRISE THE WORST CARD THAT HAD LAIN: cut ${worstLain.cut}, ${worstLain.id}: ${worstLain.series}`);
+      }
+""")
+open('/home/user/probes/zz_fanrise.test.ts', 'w').write(src)
+# second part (B5434 (2)): the WORLD's own place of the three men's cards on a way, every tick of the night.
+src = open('/home/user/probes/zz_fanrise.test.ts').read()
+rep("""      const zzRows = new Map<string, { k: number; y: number; fan: number | null; path: boolean; hold: number }[]>();
+""", """      const zzRows = new Map<string, { k: number; y: number; fan: number | null; path: boolean; hold: number }[]>();
+      // ZZ: the world's own place (`t.p`) of a card of a man's that has a way (`data.fanUp` a number) on this tick
+      // or had one on the tick before, no path on it and in no hand on both: its rise in a tick.
+      const ZZ_PER_STEP = 4;
+      const zzWas = new Map<string, { y: number; fan: number | null; ok: boolean; spot: string }>();
+      type ZzW = { man: string; rise: number; tick: number; id: string; fanWas: number | null; fanNow: number | null; body: boolean; spot: string; yWas: number; yNow: number };
+      const zzWorld: ZzW[] = [];
+      const zzLays = new Map<string, number>();
+      const zzRead = new Map<string, number>();
+""")
+rep("""        {
+          const zzL = holds.findIndex((h) => h.man === "Sal" && h.side === "L");
+""", """        {
+          const seen = new Map<string, { y: number; fan: number | null; ok: boolean; spot: string }>();
+          for (const t of world.things.list) {
+            if (!t || t.kind !== "card") continue;
+            const man = String(t.data.seat);
+            if (man !== "Sal" && man !== "Vince" && man !== "Donnie") continue;
+            const fan = typeof t.data.fanUp === "number" ? t.data.fanUp : null;
+            const ok = !t.data.path && t.heldBy === null && t.where !== "away";
+            const now1 = { y: t.p[1], fan, ok, spot: String(t.data.spot) };
+            seen.set(t.id, now1);
+            const was1 = zzWas.get(t.id);
+            if (!was1) continue;
+            const since = Number((world.men as Record<string, { actionSince: number }>)[man]?.actionSince);
+            const body = Number.isFinite(since) && (((world.tick - since) % ZZ_PER_STEP) + ZZ_PER_STEP) % ZZ_PER_STEP === 0;
+            if (fan !== null && was1.fan === null && now1.spot === "row") {
+              const key = `${man}: the lay seen ${(((world.tick - since) % ZZ_PER_STEP) + ZZ_PER_STEP) % ZZ_PER_STEP} ticks after a step of his body`;
+              zzLays.set(key, (zzLays.get(key) ?? 0) + 1);
+            }
+            if ((fan === null && was1.fan === null) || !ok || !was1.ok) continue;
+            zzRead.set(man, (zzRead.get(man) ?? 0) + 1);
+            zzWorld.push({ man, rise: now1.y - was1.y, tick: world.tick, id: t.id, fanWas: was1.fan, fanNow: fan, body, spot: now1.spot, yWas: was1.y, yNow: now1.y });
+          }
+          zzWas.clear();
+          for (const [k2, v2] of seen) zzWas.set(k2, v2);
+        }
+        {
+          const zzL = holds.findIndex((h) => h.man === "Sal" && h.side === "L");
+""")
+rep("""        if (worstLain.cut !== worst.cut || worstLain.id !== worst.id) console.log(""", """        {
+          const w = (x: number | null) => (x === null ? "none" : x.toFixed(2));
+          for (const man of ["Sal", "Vince", "Donnie"]) {
+            const mine = zzWorld.filter((o) => o.man === man);
+            const down = mine.filter((o) => o.spot === "row");
+            const top = down.reduce((a, o) => (o.rise > a.rise ? o : a), { man, rise: -1, tick: -1, id: "", fanWas: null, fanNow: null, body: false, spot: "", yWas: 0, yNow: 0 } as ZzW);
+            const over10 = down.filter((o) => o.rise > 0.01);
+            const ticks10 = new Set(over10.map((o) => o.tick));
+            console.log(`ZZFANRISE THE WORLD'S OWN PLACE (t.p), ${man}, a card of his row with a way on this tick or the tick before, no path, in no hand: steps read ${down.length} (and ${mine.length - down.length} of cards in his fan, not counted here); A RISE IN ONE TICK over 2 mm on ${down.filter((o) => o.rise > 0.002).length}, over 10 mm on ${over10.length} steps on ${ticks10.size} ticks (${over10.filter((o) => o.body).length} of the steps on a tick his body steps; way left before and after the same on ${over10.filter((o) => o.fanWas !== null && o.fanWas === o.fanNow).length}); the largest ${zmm(top.rise)} mm at tick ${top.tick}, ${top.id}, from ${zmm(top.yWas - 0.74)} to ${zmm(top.yNow - 0.74)} mm over 0.74 m, way left ${w(top.fanWas)} then ${w(top.fanNow)}, ${top.body ? "a tick his body steps" : "not a tick his body steps"}; the ticks of the rises over 10 mm: ${[...ticks10].slice(0, 40).join(", ") || "none"}`);
+          }
+          console.log(`ZZFANRISE THE LAYS AS THE WORLD HAS THEM (a card of a man's row that has a way on this tick and had none the tick before), by how many ticks after a step of his body (his actionSince, ${ZZ_PER_STEP} ticks a step): ${[...zzLays.entries()].sort().map(([k, c]) => `${k}: ${c} cards`).join("; ") || "none"}`);
+        }
+        if (worstLain.cut !== worst.cut || worstLain.id !== worst.id) console.log(""")
+open('/home/user/probes/zz_fanrise.test.ts', 'w').write(src)
