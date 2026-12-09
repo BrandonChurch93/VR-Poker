@@ -21,8 +21,10 @@ speech: the upper part of the opening, under the upper teeth.
   px for px, 157 and 157, 388 and 388, with / without 1.00 in every part, on the fitted pair and on the placed pair.
 - The lining's PAINT under the lights alone. At its px under 35 the lining's unlit paint (texel times COLOR_0) has middle luma 55.5 (laugh) and 54.2
   (widest); the lights leave 0.47 and 0.51 of it: 26.7 and 27.4 lit. The fitted tongue beside it keeps 1.26 and 1.23 of a paint of 70.5 and 83.3.
-- The placed pair's opening is mostly its own gums and tongue, whose paint is 112.5 to 129.6 and of which the lights leave 0.36 to 0.38: 40.4 to 44.0
-  lit, over 35. (Its own lining is 28.9 unlit and 1.6 lit, on 62 and 7 px.)
+- The placed pair's opening is mostly its own gums and tongue, whose paint in these stills is 112.5 to 124.6 and of which the lights leave 0.36 to
+  0.38: 40.4 to 44.0 lit, over 35. (Its own lining: 62 px at the laugh, 28.9 unlit and 1.6 lit; 7 px at the widest speech, 78.3 unlit and 69.5 lit.)
+  Mended 1:21 PM before any build: this line first gave the laugh's two numbers for both poses and 129.6, which is the tongue's paint by the file's
+  points (`paint.out`), not by the stills.
 - Which lamp leaves the lining half and the tongue more is UNKNOWN (not read lamp by lamp). STATED from fit_mouth.py's own note: the paint of the
   hollow's upper part is made dark on purpose by `hollowShade` (top 1.0, bottom 3.6 on VT90L's recipe: "the shade under the upper teeth is drawn in
   colour").

@@ -19,6 +19,8 @@ SAID BEFORE THE BUILD, plainly:
 - Why 2.5: the sum on the stills (`lift_sum.out`) meets W1 at times 2.0 with a thin margin at the laugh (middle luma 43.8 against 41.4), and it leaves
   out hollowSides' cap, which holds the corners' points down; top 2.5 gives the darker half of the hollow's points 2.28 (`topfactor.out`). STATED, not
   measured. If the lead wants 2.0 in its place it is his to say before the fit; I run ONE.
+- The share under 70 at the widest speech is the thinnest: the fitted rough reads 0.7307 against the placed 0.7306 now (red by B4802) and the sum
+  gives 0.7082 at 2.5 (0.7244 at 2.0). A draw may land either side; it is read by the exact number. (Line added 1:21 PM, before any build.)
 - `hollowShade` was laid to draw the shade under the upper teeth in colour (B2296 (4)); top 2.5 against bottom 3.6 takes most of that shade away on
   the rough. A reader may then name the hollow flat, pale or red where earlier readers named it black. That is not a bar a number can hold; it is
   named here so that it is not a surprise (B1489: the readers decide).
