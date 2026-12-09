@@ -90,11 +90,23 @@ Written 9:33 AM MT, Dec 9, 2026 (by the clock; the first print of this file gave
   alone). Line numbers as on 0e1db94a. NOT BUILT; the shop's own; no row yet.
 - THE PILE'S LOOK: judged by no one; no sheet. The stills are in /dev/shm/gp of the machine that made them and
   on no branch.
-- A PRINT MADE FROM A HELD CAMERA IN A PLAYED NIGHT: UNKNOWN by name. By hands a snap comes only from a held
-  camera (src/shop/hears.ts worksHeard lines 440, 496 to 497); the row and every print above shoot the camera
-  at rest by a use press. The first table's builder MEASURED on his line 26d2d379: held over the glass, 7 of 7 in
-  glass.You; held before the eye, on the floor; on his trial 61368751, 0 of 42 in a thing (his mail, 11:21 AM
-  MT; not run here).
+- A PRINT MADE FROM A HELD CAMERA (was UNKNOWN by name; MEASURED 12:04 to 12:05 PM MT, Dec 9,
+  scratch/fg/heldcam.scratch.test.ts, texts scratch/fg/heldcam.0e1db94a.txt and heldcam.978ad3f9.txt; night.later
+  seed 1987 by the hands' own scripted source as tests/shop.by-hands.test.ts plays it: the camera bought, taken by
+  a hand, the wrist led so that the camera comes to a place, the index finger closed once; one snap a night, four
+  places, each hand; left and right the same to the last figure; 8.24 s and 7.66 s). The print is made 125.5 mm
+  toward +z of the held camera and 2 mm under it on the line, and falls.
+  ON THE LINE (0e1db94a): camera held where the take leaves it (0.2100 0.9225 0.1300): the table's rows "hit on
+  glass.You, landed on felt", at rest table 0.1934 0.7402 0.2126, 22.2 mm from glass.You's outline. Camera over
+  glass.You (0.2380 0.9500 0.3280): at rest table 0.1999 0.7402 0.3967 WITH ITS OUTLINE ON glass.You (0.0 mm).
+  Camera before the eye (0.0000 1.1200 0.6200): made at z 0.7455, at rest ON THE FLOOR 0.0000 0.0003 0.7455.
+  Camera over the felt (-0.1000 0.9500 0.3000): at rest table -0.1000 0.7402 0.4255, 258.0 mm from the glass.
+  ON THE UNPUSHED SCRATCH MERGE 978ad3f9 with the first table's bc551e38: where the take leaves it: at rest
+  0.1500 0.7402 0.2555, 8.2 mm from the glass (house_card 6.0 mm); over the glass: 0.1195 0.7402 0.4280, 48.8 mm;
+  before the eye: table 0.0000 0.7402 0.4545, 167.5 mm; over the felt: as on the line. 0 of 8 on a thing or on
+  the floor. The same as the first table's builder's own read by kind (his mail, 11:21 AM MT). The made place is
+  his; the print-rest row does not hold a held camera (it shoots the camera at rest by a use press). NOT read:
+  more than one snap a night, a turned wrist, a camera held past the table's edge.
 - ONE CRACKER OFF THE STRING IS NEVER MADE BY HANDS (STATED from the source, 11:22 AM MT, Dec 9):
   firecrackers.throw_single (src/shop/engine.ts lines 681 to 682) is given only by a use press
   (src/shop/gags.ts line 243); src/shop/hears.ts gives light_string alone (lines 508 to 511) and has no cracker
