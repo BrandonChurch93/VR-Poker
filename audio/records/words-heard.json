@@ -83283,6 +83283,46 @@
    "model": "small.en",
    "when": "Dec 8, 2026, 4:54 PM MT",
    "file": "out/work/sound/rest-cuts/F1.15.take1/F1.15.wav"
+  },
+  "150f6aa4e0eb92886ba84a5095c640aac80baf564b644d27152fba4af95be080:small.en": {
+   "text": "Hahaha",
+   "words": [
+    {
+     "w": "Hahaha",
+     "start": 0,
+     "end": 0.86,
+     "p": 0.469
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 8, 2026, 5:22 PM MT",
+   "file": "audio/voice/source/F1.15.take1.remake.wav"
+  },
+  "9711a0163044e6a2a74f578b312eca803e12cf4a22d61ae39e0298260fc8024a:small.en": {
+   "text": "Heh heh heh.",
+   "words": [
+    {
+     "w": "Heh",
+     "start": 0,
+     "end": 0.52,
+     "p": 0.253
+    },
+    {
+     "w": "heh",
+     "start": 0.52,
+     "end": 0.68,
+     "p": 0.791
+    },
+    {
+     "w": "heh.",
+     "start": 0.68,
+     "end": 1.16,
+     "p": 0.915
+    }
+   ],
+   "model": "small.en",
+   "when": "Dec 8, 2026, 5:22 PM MT",
+   "file": "out/work/sound/rest-cuts/F1.15.take1.remake/F1.15.wav"
   }
  },
  "rows": {
