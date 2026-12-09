@@ -17,7 +17,7 @@
     "src/world/materials.ts": "6a57d3d8812451aa31779c05dfffd7d72cc9c49a69895d47babf7bb4c95e60bd",
     "src/hands/built.ts": "b1fd060ad9c4d52f65ea4387aadbfe5adf8c747d31d9f4212e5ee56e2db97bce",
     "src/hands/sleeve.ts": "fe493903a43f9caae89dd7abc1346c33adc8537ebb63c098f114c10007e9b4bb",
-    "src/scenes/sal/built/man.ts": "a52bdadd91bfa3a130aed3b2bd0da6ed6d7a671d7fa22951853a906d93563274",
+    "src/scenes/sal/built/man.ts": "6539a7c5c23e4ad2d1fb914c19545100be7f2ee2761c0203402f2bb93020a59d",
     "src/scenes/sal/puppet/system.ts": "2b2cc8c204e5b341aacc0062a57175f18b1f54e69542c9e63832212c7ffe0054",
     "src/capture/focus.ts": "8200c0bed1534ca11d8d44df15cf7fc86947b559a1c23b76dfd688614712d5eb"
   },
