@@ -1,0 +1,9 @@
+start memory 7156 disk 3357 11:20:24 AM
+tree ae43089c908f0abfc8c7b6eaeb6b00bb26ac2bff donnie film 1b847a62d9b9 rough 695d329a6621; differs: 
+holds rows before: vitest exit 1: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯    Duration  8.57s (transform  11:20:36 AM
+tool --check before: exit 1 11:20:48 AM
+tool run: exit 0 11:21:00 AM
+changed by the tool:  M src/scenes/men/holds.measured.json  M src/scenes/men/lips.measured.json 
+after putting back all but lips.measured.json:  M src/scenes/men/lips.measured.json 
+holds rows after: vitest exit 1: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯    Duration  8.78s (transform  11:21:10 AM
+tool --check after: exit 1 11:21:21 AM
