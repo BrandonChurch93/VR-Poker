@@ -1,0 +1,6 @@
+B5079: the three men's head boxes, gl-egl's first still against the software still (a reading, no bar).
+Boxes placed by my eye on the gl-egl still at half size and doubled; x0,y0,x1,y1 in px of 2720x1530.
+
+left man's head: box 0,130 to 600,600 (282,000 px): over 8: 1,058 (0.375 %); over 32: 6; over 64: 0; the greatest step 59 at x 69, y 350; apart at all 113,683; mean 0.542
+middle man's head: box 1256,390 to 1520,690 (79,200 px): over 8: 293 (0.370 %); over 32: 1; over 64: 0; the greatest step 33 at x 1389, y 494; apart at all 46,461; mean 0.7528
+right man's head: box 2170,200 to 2720,720 (286,000 px): over 8: 962 (0.336 %); over 32: 26; over 64: 3; the greatest step 113 at x 2626, y 398; apart at all 124,581; mean 0.596

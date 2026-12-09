@@ -1,0 +1,59 @@
+{
+ "left man's head": {
+  "box": [
+   0,
+   130,
+   600,
+   600
+  ],
+  "px": 282000,
+  "over8": 1058,
+  "over32": 6,
+  "over64": 0,
+  "greatestStep": 59,
+  "greatestAt": [
+   69,
+   350
+  ],
+  "anyApart": 113683,
+  "mean": 0.542
+ },
+ "middle man's head": {
+  "box": [
+   1256,
+   390,
+   1520,
+   690
+  ],
+  "px": 79200,
+  "over8": 293,
+  "over32": 1,
+  "over64": 0,
+  "greatestStep": 33,
+  "greatestAt": [
+   1389,
+   494
+  ],
+  "anyApart": 46461,
+  "mean": 0.7528
+ },
+ "right man's head": {
+  "box": [
+   2170,
+   200,
+   2720,
+   720
+  ],
+  "px": 286000,
+  "over8": 962,
+  "over32": 26,
+  "over64": 3,
+  "greatestStep": 113,
+  "greatestAt": [
+   2626,
+   398
+  ],
+  "anyApart": 124581,
+  "mean": 0.596
+ }
+}
