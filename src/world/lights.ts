@@ -948,7 +948,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
   const neon = new THREE.PointLight(new THREE.Color(g.neon.colour), 0, g.neon.reachM, 2);
   neon.name = "world.light.neon";
   neon.position.set(neonAt[0], neonAt[1], neonAt[2]);
-  const flare = new THREE.PointLight(0xff3418, 0, 6, 2);
+  const flare = new THREE.PointLight(0xff3418, 0, 6, 0);
   flare.name = "world.light.flare";
   const fill = new THREE.HemisphereLight(new THREE.Color(g.fill.sky), new THREE.Color(g.fill.ground), 0);
   fill.name = "world.light.fill";
