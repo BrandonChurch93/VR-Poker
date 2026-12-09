@@ -1,0 +1,35 @@
+--- pipeline/mouth/fit_mouth_first.py	2026-12-09 09:44:30.288347812 +0000
++++ pipeline/mouth/fit_mouth_first.py	2026-12-09 10:08:45.064347812 +0000
+@@ -355,8 +355,18 @@
+     return new_shapes
+ 
+ 
+-def jaw_model(P, skin_rows, shapes, names, report):
+-    """How the jaw moves: one turn and step for jawOpen from the skin that rides it, and each other shape's share of it."""
++def jaw_model(P, skin_rows, shapes, names, report, skip_box=None):
++    """How the jaw moves: one turn and step for jawOpen from the skin that rides it, and each other shape's share of it.
++    `jawReadSkipsBoxMm` (B4845 (2); off unless a fit names it for the tier, and a fit without it is left byte for byte as it was):
++    {"x": [from, to], "y": [from, to]} in the head's rest mm. The skin whose rest point lies in the box is left out of this reading
++    (the points that ride, the turn, the chin's step, the shares), so that a mend of the head's builder inside the box does not
++    change how the lower row, the tongue and the floor ride. Nothing of the skin is moved by it."""
++    if skip_box:
++        (x0, x1), (y0, y1) = skip_box["x"], skip_box["y"]
++        Pm = P[skin_rows] * 1000
++        inb = (Pm[:, 0] >= x0) & (Pm[:, 0] <= x1) & (Pm[:, 1] >= y0) & (Pm[:, 1] <= y1)
++        report["jawReadSkipsBoxMm"] = {"box": skip_box, "skinPointsLeftOut": int(inb.sum()), "skinPointsRead": int((~inb).sum())}
++        skin_rows = skin_rows[~inb]
+     D = shapes[names.index("jawOpen")][skin_rows]
+     mag = np.linalg.norm(D, axis=1)
+     top = np.percentile(mag, 99.0)
+@@ -498,7 +508,10 @@
+                 "skinEdges": int(len(E)), "hisEdgesOverTheBar": int((his > float(keep_mm) * 0.001).sum())}
+         Q = P[loop_rows]
+     # 3. the jaw
+-    R, t, share, slide = jaw_model(P, skin_rows, shapes, names, report)
++    _skip = fit.get("jawReadSkipsBoxMm"); _skip = _skip.get(a.tier) if isinstance(_skip, dict) and ("film" in _skip or "rough" in _skip) else _skip
++    R, t, share, slide = jaw_model(P, skin_rows, shapes, names, report, _skip)
++    if os.environ.get("JAW_READ_ONLY"):   # a reading for the record, no file written
++        print(json.dumps({k: report.get(k) for k in ("jawReadSkipsBoxMm", "jaw")})); return
+     # 3b. the closing of the rest lips is given back as the jaw opens: at jawOpen `giveBackClosingAtJawOpen` and
+     # above, the lips stand where the head's builder left them (his smile's lip gap is a bar of the faces' tests and
+     # his pair passes it by 0.03 mm; a rest closing left in at the smile fails it). Only jawOpen's delta is touched

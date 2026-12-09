@@ -1,0 +1,4 @@
+the trial film: points in the zone 585 (of them part 0: 128), edges 1466, greatest part 2.83 mm, over 3.0 mm: 0; over 2.7: 11
+the trial without the turn: points in the zone 585 (of them part 0: 128), edges 1466, greatest part 3.31 mm, over 3.0 mm: 2; over 2.7: 13
+   edge 25687-25694 parts 3.195 mm: rest (-11.28, -96.74, 36.28) and (-3.96, -95.66, 27.78) mm, parts 4 and 4; jawOpen y -22.136 and -23.894, z -11.157 and -8.746 mm
+   edge 25699-25706 parts 3.311 mm: rest (-3.26, -96.06, 38.88) and (0.80, -94.98, 28.94) mm, parts 4 and 4; jawOpen y -22.721 and -24.675, z -11.061 and -8.418 mm
