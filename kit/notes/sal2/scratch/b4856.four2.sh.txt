@@ -1,0 +1,7 @@
+#!/bin/bash
+# four2.sh: the seat draws of T1 (draw28) and J1 (draw33), rough and film; 10 s between two browser reads (B4856 (3)'s sheet)
+D=/tmp/k/thirteen/face
+rm -f $D/four2.done
+for t in rough film; do $D/one28.sh t1_${t}_seat $t 1 "$(cat $D/T1.json)"; sleep 10; done
+for t in rough film; do $D/one33.sh j1_${t}_seat $t 1 "$(cat $D/J1.json)"; sleep 10; done
+echo "DONE $(TZ=America/Boise date '+%-I:%M:%S %p')" > $D/four2.done

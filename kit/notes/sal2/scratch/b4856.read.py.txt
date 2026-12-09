@@ -1,0 +1,24 @@
+# SCRATCH B4856 (3): read.py <today's print name> <form's print name>: the form beside today's by eye, both tiers, from the two 13-eyes prints
+# (gap px in runs of 6 or fewer, in runs of 40 or fewer, the step, the count, the wing's px, the gap's runs, the depth at the middle of the runs)
+import re, sys
+D='/tmp/k/thirteen/face'
+def rd(n):
+    t=open(f'{D}/{n}.13eyes.txt').read()
+    cnt=re.findall(r'^\s+(\S+)\s+count\s+(\d+) of\s+(\d+) = ([\d.]+); run ([\d.]+) W left, ([\d.]+) W right',t,re.M)
+    gap=re.findall(r'^\s+(\S+)\s+W2 (\d+) px, jaw row \d+; run ([\d.]+), ([\d.]+); width ([\d.]+), ([\d.]+); gap (\d+) px; step ([\d.]+) px.*?pale (\d+) px',t,re.M)
+    dep=re.findall(r'^\s+(\S+)\s+(\d+) runs; [\d.]+ / ([\d.]+) / ([\d.]+) px; head behind wing (-?[\d.]+) / (-?[\d.]+) / (-?[\d.]+) mm',t,re.M)
+    g40=re.findall(r'gap px in runs of 40 px or fewer.*?\n((?:\s+\S+\s+\d+\s*\n?){13})',t)
+    wp=re.findall(r'^\s+(\S+)\s+wing px\s+(\d+)',t,re.M)
+    return t,cnt,gap,dep
+a=rd(sys.argv[1]); b=rd(sys.argv[2]); A,B=sys.argv[1],sys.argv[2]
+MID=('close','seat','eL','eR','x0_y1.1','x0_y1.2','x0_y1.3')
+for k,tier in enumerate(('rough','film')):
+    ga,gb=a[2][k*13:(k+1)*13],b[2][k*13:(k+1)*13]; ca,cb=a[1][k*13:(k+1)*13],b[1][k*13:(k+1)*13]; da,db=a[3][k*13:(k+1)*13],b[3][k*13:(k+1)*13]
+    print(f"{tier} eye: gap px in runs of 6 or fewer {A} > {B} | step px | count | run L, R of {B} | pale | the gap's runs n, px middle / nine tenths | depth at the middle of the runs, mm")
+    more=[]; over=[]
+    for i in range(13):
+        e=ga[i][0]
+        if int(gb[i][6])>int(ga[i][6]): more.append(f"{e} {gb[i][6]} against {ga[i][6]}")
+        if e in MID and float(db[i][5])>15: over.append(f"{e} {db[i][5]}")
+        print(f"  {e:12s} {ga[i][6]:>4}>{gb[i][6]:<4} | {ga[i][7]:>4}>{gb[i][7]:<4} | {ca[i][3]}>{cb[i][3]} | {cb[i][4]}, {cb[i][5]} | {ga[i][8]}>{gb[i][8]} | {da[i][1]},{da[i][2]}/{da[i][3]} > {db[i][1]},{db[i][2]}/{db[i][3]} | {da[i][5]}>{db[i][5]}")
+    print(f"  {tier}: sums {sum(int(x[6]) for x in ga)} > {sum(int(x[6]) for x in gb)}; bar (b), eyes with more gap px than today: {len(more)} of 13{' ('+'; '.join(more)+')' if more else ''}; bar (a), middle eyes with the depth over 15 mm: {len(over)} of 7{' ('+'; '.join(over)+')' if over else ''}; step most {max(float(x[7]) for x in ga)} > {max(float(x[7]) for x in gb)}; count most {max(float(x[3]) for x in cb)}; run least {min(float(x[4]) for x in cb)} L, {min(float(x[5]) for x in cb)} R; pale {sum(int(x[8]) for x in ga)} > {sum(int(x[8]) for x in gb)}")

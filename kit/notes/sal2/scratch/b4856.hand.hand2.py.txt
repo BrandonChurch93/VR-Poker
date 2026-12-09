@@ -1,0 +1,64 @@
+# SCRATCH B4856 (4) / B4873: which tier is off against the hand's bone. Sal's body files of the two tiers, the left hand's
+# skin (sal_body points carried by hand_L at 0.999 or over) set into hand_L's own frame by the file's inverse bind matrix.
+import sys; sys.path.insert(0,'/tmp/k/hand'); from glb import G; import numpy as np, hashlib
+T={}
+for tier in ('rough','film'):
+    p=f'/home/user/workspace/vr/public/assets/men/sal-body.{tier}.glb'
+    g=G(p); j=g.j; sk=j['skins'][0]; names=[j['nodes'][n]['name'] for n in sk['joints']]
+    ibm=g.acc(sk['inverseBindMatrices']).reshape(-1,4,4).transpose(0,2,1); hi=names.index('hand_L')
+    pr=[m for m in j['meshes'] if m['name']=='sal_body'][0]['primitives'][0]; a=pr['attributes']
+    P=g.acc(a['POSITION']); J=g.acc(a['JOINTS_0']); Wt=g.acc(a['WEIGHTS_0']); I=g.acc(pr['indices']).reshape(-1,3)
+    wh=(Wt*(J==hi)).sum(1); L=(np.c_[P,np.ones(len(P))]@ibm[hi].T)[:,:3]*1000; sel=wh>=0.999
+    tri=I[sel[I].all(1)]
+    kids=[j['nodes'][c]['name'] for c in j['nodes'][sk['joints'][hi]].get('children',[])]
+    T[tier]=dict(L=L,sel=sel,tri=tri,ibm=ibm,names=names,wh=wh,kids=kids,sha=hashlib.sha256(open(p,'rb').read()).hexdigest(),n=len(P),J=J,Wt=Wt)
+    fj=[names.index(k) for k in kids if k in names]
+    print(f"{tier}: sal-body.{tier}.glb sha256 {T[tier]['sha'][:16]}; sal_body {len(P)} points; hand_L at 0.999 or over: {sel.sum()} points, {len(tri)} triangles wholly of them; hand_L's children {kids}, of them in the skin's {len(names)} bones: {[k for k in kids if k in names]}; points carried at all by those: {int(((Wt*np.isin(J,fj)).sum(1)>0).sum())}")
+R,F=T['rough'],T['film']
+print(f"bones: the two files' inverse bind matrices differ by {np.abs(R['ibm']-F['ibm']).max():.6f} at most over {len(R['names'])} bones; the names the same: {R['names']==F['names']}")
+for nm,t in T.items():
+    A=t['L'][t['sel']]; c=A.mean(0)
+    print(f"{nm} hand in hand_L's frame, mm: x {A[:,0].min():.1f} to {A[:,0].max():.1f}; y (along the bone) {A[:,1].min():.1f} to {A[:,1].max():.1f}; z {A[:,2].min():.1f} to {A[:,2].max():.1f}; the box's middle off the bone's axis x {(A[:,0].min()+A[:,0].max())/2:.2f}, z {(A[:,2].min()+A[:,2].max())/2:.2f}; the points' mean x {c[0]:.2f}, y {c[1]:.2f}, z {c[2]:.2f}")
+RA=R['L'][R['sel']]; FA=F['L'][F['sel']]
+d=np.sqrt(((RA[:,None,:]-FA[None,:,:])**2).sum(2))
+print(f"rough's {len(RA)} points to the nearest film point: {np.sum(d.min(1)<0.01)} at under 0.01 mm, the most {d.min(1).max():.2f} mm; film's {len(FA)} points to the nearest rough point: {np.sum(d.min(0)<0.01)} at under 0.01 mm, the most {d.min(0).max():.2f} mm")
+def ptri(p,a,b,c):
+    ab=b-a; ac=c-a; ap=p-a; d1=ab@ap; d2=ac@ap
+    if d1<=0 and d2<=0: return a
+    bp=p-b; d3=ab@bp; d4=ac@bp
+    if d3>=0 and d4<=d3: return b
+    vc=d1*d4-d3*d2
+    if vc<=0 and d1>=0 and d3<=0: return a+ab*(d1/(d1-d3))
+    cp=p-c; d5=ab@cp; d6=ac@cp
+    if d6>=0 and d5<=d6: return c
+    vb=d5*d2-d1*d6
+    if vb<=0 and d2>=0 and d6<=0: return a+ac*(d2/(d2-d6))
+    va=d3*d6-d5*d4
+    if va<=0 and (d4-d3)>=0 and (d5-d6)>=0: return b+(c-b)*((d4-d3)/((d4-d3)+(d5-d6)))
+    dn=1/(va+vb+vc); return a+ab*(vb*dn)+ac*(vc*dn)
+def tosurf(pts,t):
+    out=[]
+    for p in pts:
+        best=1e9; bq=None
+        for i0,i1,i2 in t['tri']:
+            q=ptri(p,t['L'][i0],t['L'][i1],t['L'][i2]); dd=np.linalg.norm(p-q)
+            if dd<best: best=dd; bq=q
+        ctr=np.array([0,p[1],0.0]); sign=1 if np.linalg.norm(p-ctr)>=np.linalg.norm(bq-np.array([0,bq[1],0.0])) else -1
+        out.append(sign*best)
+    return np.array(out)
+fs=tosurf(FA,R); rs=tosurf(RA,F)
+q=lambda a: ' / '.join(f"{v:.2f}" for v in np.percentile(a,[10,50,90]))
+k=int(np.argmax(np.abs(fs)))
+print(f"film's points to rough's skin (triangles), mm, + = farther from the bone's axis than the skin's nearest spot: tenth / middle / nine tenths {q(fs)}; the most outside {fs.max():.2f}, the most inside {fs.min():.2f}; over 1 mm outside: {int((fs>1).sum())} of {len(fs)}; over 3 mm: {int((fs>3).sum())}; the farthest at ({FA[k][0]:.1f}, {FA[k][1]:.1f}, {FA[k][2]:.1f})")
+print(f"rough's points to film's skin, mm, same sign: {q(rs)}; the most outside {rs.max():.2f}, the most inside {rs.min():.2f}")
+# support: how far each tier's hand reaches along a direction, over a sphere of directions
+n=20000; i=np.arange(n)+0.5; ph=np.arccos(1-2*i/n); th=np.pi*(1+5**0.5)*i; D=np.c_[np.cos(th)*np.sin(ph),np.cos(ph),np.sin(th)*np.sin(ph)]
+hr=(RA@D.T).max(0); hf=(FA@D.T).max(0); df=hf-hr; k=int(np.argmax(df))
+print(f"reach along a direction (the farthest point's distance along it), {n} directions over the sphere: film less rough, mm: least {df.min():.2f}, middle {np.median(df):.2f}, most {df.max():.2f} at the direction ({D[k][0]:.2f}, {D[k][1]:.2f}, {D[k][2]:.2f}) of the bone's frame; directions with film 1 mm or more farther: {int((df>=1).sum())}; 3 mm or more: {int((df>=3).sum())}; 6 mm or more: {int((df>=6).sum())}")
+pr=R['L'][52]; pf=F['L'][197]
+print(f"the wrist builder's two points in hand_L's frame, mm: rough 52 ({pr[0]:.1f}, {pr[1]:.1f}, {pr[2]:.1f}), hand_L {R['wh'][52]:.3f}; film 197 ({pf[0]:.1f}, {pf[1]:.1f}, {pf[2]:.1f}), hand_L {F['wh'][197]:.3f}; apart {np.linalg.norm(pr-pf):.1f} mm; film 197 to rough's skin {tosurf(pf[None],R)[0]:.2f} mm; rough has a point at film 197's place: {bool((np.linalg.norm(RA-pf,axis=1)<0.01).any())}; film has a point at rough 52's place: {bool((np.linalg.norm(FA-pr,axis=1)<0.01).any())}")
+# the directions along which rough's farthest point is 52 and film's is 197
+ir=np.where(R['sel'])[0]; iff=np.where(F['sel'])[0]
+ar=ir[(RA@D.T).argmax(0)]; af=iff[(FA@D.T).argmax(0)]; both=(ar==52)&(af==197)
+print(f"directions of the {n} along which rough's farthest point is 52 AND film's is 197: {int(both.sum())}"+(f"; film less rough along them {df[both].min():.2f} to {df[both].max():.2f} mm" if both.any() else ""))
+af197=(af==197); print(f"directions along which film's farthest point is 197: {int(af197.sum())}; film less rough along them {df[af197].min():.2f} to {df[af197].max():.2f} mm" if af197.any() else "no direction has film 197 farthest")

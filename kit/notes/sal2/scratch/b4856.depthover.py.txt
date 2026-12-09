@@ -1,0 +1,26 @@
+# SCRATCH B4856 (3): the one print of where the depth is over, by eye. From gap/coatdepth.py's prints of three forms
+# (today = U+F7, T1, J1): at the middle of each eye's gap runs (6 px or fewer), how far the head's px lies behind the
+# wing's px, how far the px between them lies behind the wing's px, and how far the head's px lies behind that px.
+import re,sys
+F=[('today','f7'),('T1','t1'),('J1','j1')]; MID={'close','seat','eL','eR','x0_y1.1','x0_y1.2','x0_y1.3'}
+rows={}
+for nm,f in F:
+    for l in open(f'/tmp/k/thirteen/face/{f}.coatdepth.txt'):
+        m=re.match(r'\s+(rough|film) (\S+)\s+(\d+) runs; head behind wing (\S+) / (\S+) / (\S+); coat behind wing (\S+) / (\S+) / (\S+); head behind coat (\S+) / (\S+) / (\S+); .*COAT: (\d+)',l)
+        if m: rows[(nm,m[1],m[2])]=dict(n=int(m[3]),hw=float(m[5]),cw=float(m[8]),hc=float(m[11]),hw9=float(m[6]),over=int(m[13]))
+eyes=[]
+for (nm,t,e) in rows:
+    if e not in eyes: eyes.append(e)
+print("Where the depth is over, by eye (B4856 (3)). mm at the middle of the eye's gap runs of 6 px or fewer; * = one of the 7 middle eyes of bar (a); OVER = head behind wing over 15 mm.")
+print("'between' = the px between the wing's px and the head's px on the row: a cloth when it lies a few mm behind the wing, the far room (about 300 mm) when the gap is open.")
+for t in ('rough','film'):
+    print(f"{t}:  eye           | form  | runs | head behind wing, middle (nine tenths) | between behind wing | head behind between | runs with the head over 15 mm behind the between px")
+    for e in eyes:
+        for nm,_ in F:
+            r=rows[(nm,t,e)]; star='*' if e in MID else ' '
+            ov='OVER' if r['hw']>15 else '    '
+            print(f"   {star}{e:13s} | {nm:5s} | {r['n']:4d} | {r['hw']:6.1f} ({r['hw9']:6.1f}) {ov}                   | {r['cw']:7.1f}             | {r['hc']:7.1f}             | {r['over']}")
+    for nm,_ in F:
+        o=[e for e in eyes if e in MID and rows[(nm,t,e)]['hw']>15]
+        cl=[rows[(nm,t,e)]['cw'] for e in eyes if e in MID]; hc=[rows[(nm,t,e)]['hc'] for e in eyes if e in MID]
+        print(f"   {t} {nm}: middle eyes over 15 mm: {len(o)} of 7 ({', '.join(o) if o else 'none'}); between behind wing {min(cl):.1f} to {max(cl):.1f}; head behind between {min(hc):.1f} to {max(hc):.1f}")

@@ -1,0 +1,19 @@
+# SCRATCH B4873: px of other cloth shut in between two px of the wing on one row (runs of 1 to 12 px), by eye, from the kind maps
+# (255 wing, 60 other cloth, 150 head, 200 pale): a count of the slits seen through a wing.
+import sys, glob, numpy as np
+from PIL import Image
+for d in sys.argv[1:]:
+    res={}
+    for p in sorted(glob.glob(d+'/k*.pgm')):
+        k=np.asarray(Image.open(p)); n=0; runs=0
+        for r in k:
+            x=0; W=len(r)
+            while x<W-1:
+                if r[x]==255 and r[x+1]==60:
+                    e=x+1
+                    while e<W and r[e]==60: e+=1
+                    if e<W and r[e]==255 and e-x-1<=12: n+=e-x-1; runs+=1
+                    x=e
+                else: x+=1
+        i=int(p.split('/k')[-1][:2]); res.setdefault('rough' if i<13 else 'film',[]).append((p.split('_',2)[-1][:-4],n,runs))
+    for t,v in res.items(): print(f"{d.split('/')[-1]} {t}: slit px (runs) by eye: "+'; '.join(f"{e} {n} ({r})" for e,n,r in v)+f"; sum {sum(n for _,n,_ in v)}")

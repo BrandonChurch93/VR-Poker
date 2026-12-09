@@ -1,0 +1,88 @@
+Where the depth is over, by eye (B4856 (3)). mm at the middle of the eye's gap runs of 6 px or fewer; * = one of the 7 middle eyes of bar (a); OVER = head behind wing over 15 mm.
+'between' = the px between the wing's px and the head's px on the row: a cloth when it lies a few mm behind the wing, the far room (about 300 mm) when the gap is open.
+rough:  eye           | form  | runs | head behind wing, middle (nine tenths) | between behind wing | head behind between | runs with the head over 15 mm behind the between px
+   *close         | today |  135 |   79.8 ( 100.6) OVER                   |   365.8             |  -286.6             | 12
+   *close         | T1    |   61 |   37.8 (  70.8) OVER                   |   329.9             |  -291.2             | 4
+   *close         | J1    |   61 |    7.5 (  38.9)                        |   301.1             |  -291.2             | 4
+   *seat          | today |   66 |   71.9 (  94.5) OVER                   |   357.6             |  -286.2             | 8
+   *seat          | T1    |   17 |   32.1 (  94.2) OVER                   |   285.7             |  -283.6             | 4
+   *seat          | J1    |   17 |    2.5 (  94.2)                        |   288.1             |  -291.3             | 5
+   *eL            | today |  137 |   76.8 (  98.1) OVER                   |   360.2             |  -282.3             | 13
+   *eL            | T1    |   64 |   31.8 (  46.7) OVER                   |   316.2             |  -282.8             | 3
+   *eL            | J1    |   49 |    6.1 (  23.5)                        |   296.6             |  -288.3             | 3
+   *eR            | today |  128 |   78.1 (  98.8) OVER                   |   357.3             |  -282.0             | 10
+   *eR            | T1    |   58 |   40.5 (  77.8) OVER                   |   321.2             |  -283.8             | 5
+   *eR            | J1    |   61 |    7.2 (  44.3)                        |   295.2             |  -284.5             | 5
+    x-0.15_y1.1   | today |   28 |   58.7 (  87.5) OVER                   |    26.2             |  -279.1             | 2
+    x-0.15_y1.1   | T1    |   66 |   12.5 (  39.0)                        |   310.6             |  -293.7             | 2
+    x-0.15_y1.1   | J1    |   59 |   -9.6 (  14.0)                        |   283.3             |  -295.5             | 3
+   *x0_y1.1       | today |  133 |   76.1 (  95.0) OVER                   |   347.0             |  -272.0             | 15
+   *x0_y1.1       | T1    |   28 |   16.8 (  87.8) OVER                   |    19.7             |  -130.7             | 4
+   *x0_y1.1       | J1    |   38 |    8.0 (  50.2)                        |   284.8             |  -275.7             | 4
+    x0.15_y1.1    | today |   17 |   29.4 (  89.4) OVER                   |    16.5             |  -260.0             | 3
+    x0.15_y1.1    | T1    |   69 |   42.3 (  79.6) OVER                   |   315.2             |  -278.8             | 5
+    x0.15_y1.1    | J1    |   91 |    8.8 (  53.6)                        |   285.0             |  -275.8             | 5
+    x-0.15_y1.2   | today |   18 |   56.9 (  98.2) OVER                   |    26.6             |     7.3             | 5
+    x-0.15_y1.2   | T1    |   71 |    3.4 (  39.6)                        |   323.4             |  -313.5             | 3
+    x-0.15_y1.2   | J1    |   56 |  -20.0 (   6.8)                        |   296.6             |  -313.7             | 4
+   *x0_y1.2       | today |  133 |   78.3 (  99.3) OVER                   |   360.8             |  -282.4             | 9
+   *x0_y1.2       | T1    |   50 |   29.2 (  60.6) OVER                   |   312.7             |  -284.5             | 3
+   *x0_y1.2       | J1    |   53 |    6.1 (  35.3)                        |   296.2             |  -286.3             | 3
+    x0.15_y1.2    | today |   20 |   22.8 (  91.6) OVER                   |    16.2             |  -270.5             | 4
+    x0.15_y1.2    | T1    |   59 |   23.2 (  82.4) OVER                   |   324.7             |  -290.9             | 4
+    x0.15_y1.2    | J1    |   90 |    8.6 (  54.3)                        |   294.8             |  -287.5             | 9
+    x-0.15_y1.3   | today |   28 |   93.7 ( 103.2) OVER                   |    26.0             |    10.1             | 11
+    x-0.15_y1.3   | T1    |   76 |   -6.0 (  56.3)                        |   335.7             |  -341.3             | 4
+    x-0.15_y1.3   | J1    |   53 |  -33.9 (  53.3)                        |   309.5             |  -344.9             | 6
+   *x0_y1.3       | today |  131 |   79.8 ( 103.0) OVER                   |   370.3             |  -291.8             | 14
+   *x0_y1.3       | T1    |   82 |   39.9 (  74.4) OVER                   |   337.4             |  -296.4             | 5
+   *x0_y1.3       | J1    |   68 |    8.0 (  42.8)                        |   307.9             |  -296.7             | 5
+    x0.15_y1.3    | today |   19 |   14.9 (  96.3)                        |    13.9             |  -284.3             | 5
+    x0.15_y1.3    | T1    |   46 |    1.9 (  91.6)                        |   326.2             |  -328.8             | 5
+    x0.15_y1.3    | J1    |   87 |    1.8 (  88.5)                        |   305.6             |  -300.9             | 11
+   rough today: middle eyes over 15 mm: 7 of 7 (close, seat, eL, eR, x0_y1.1, x0_y1.2, x0_y1.3); between behind wing 347.0 to 370.3; head behind between -291.8 to -272.0
+   rough T1: middle eyes over 15 mm: 7 of 7 (close, seat, eL, eR, x0_y1.1, x0_y1.2, x0_y1.3); between behind wing 19.7 to 337.4; head behind between -296.4 to -130.7
+   rough J1: middle eyes over 15 mm: 0 of 7 (none); between behind wing 284.8 to 307.9; head behind between -296.7 to -275.7
+film:  eye           | form  | runs | head behind wing, middle (nine tenths) | between behind wing | head behind between | runs with the head over 15 mm behind the between px
+   *close         | today |  129 |   60.6 (  71.9) OVER                   |    39.8             |    11.7             | 53
+   *close         | T1    |   74 |   28.6 (  35.7) OVER                   |     7.6             |    12.8             | 34
+   *close         | J1    |   75 |   22.2 (  30.0) OVER                   |     3.2             |    13.1             | 35
+   *seat          | today |   65 |   60.1 (  73.8) OVER                   |    40.3             |    10.5             | 24
+   *seat          | T1    |   24 |   23.2 (  41.9) OVER                   |     7.5             |     9.6             | 7
+   *seat          | J1    |   28 |   18.1 (  33.9) OVER                   |     2.9             |    12.2             | 10
+   *eL            | today |  129 |   56.6 (  72.6) OVER                   |    38.6             |    12.4             | 55
+   *eL            | T1    |   63 |   24.3 (  32.8) OVER                   |     6.3             |    12.9             | 28
+   *eL            | J1    |   76 |   21.4 (  33.0) OVER                   |     3.7             |    12.0             | 33
+   *eR            | today |  129 |   55.1 (  72.7) OVER                   |    39.0             |     7.6             | 45
+   *eR            | T1    |   68 |   25.3 (  31.9) OVER                   |     6.6             |     9.1             | 23
+   *eR            | J1    |   79 |   16.7 (  30.3) OVER                   |     3.7             |     9.3             | 27
+    x-0.15_y1.1   | today |   63 |   31.5 (  51.2) OVER                   |    20.0             |  -283.5             | 12
+    x-0.15_y1.1   | T1    |   71 |   15.8 (  29.1) OVER                   |     4.4             |  -281.2             | 9
+    x-0.15_y1.1   | J1    |   94 |   15.5 (  31.1) OVER                   |     2.0             |     4.8             | 24
+   *x0_y1.1       | today |  132 |   65.9 (  76.7) OVER                   |    40.7             |    11.9             | 61
+   *x0_y1.1       | T1    |   48 |   21.6 (  31.6) OVER                   |     4.3             |    15.2             | 25
+   *x0_y1.1       | J1    |   57 |   19.1 (  32.4) OVER                   |     1.7             |    16.0             | 32
+    x0.15_y1.1    | today |   53 |   43.1 (  49.4) OVER                   |    23.4             |  -285.1             | 2
+    x0.15_y1.1    | T1    |   55 |   14.4 (  27.0)                        |    27.0             |  -285.5             | 1
+    x0.15_y1.1    | J1    |   90 |   10.3 (  26.7)                        |   264.1             |  -267.0             | 8
+    x-0.15_y1.2   | today |   42 |   26.0 (  46.8) OVER                   |    12.6             |     6.0             | 11
+    x-0.15_y1.2   | T1    |   70 |   15.1 (  29.5) OVER                   |     6.0             |  -306.6             | 10
+    x-0.15_y1.2   | J1    |   87 |   14.7 (  31.5)                        |     2.7             |  -296.8             | 21
+   *x0_y1.2       | today |  135 |   64.3 (  76.5) OVER                   |    40.1             |    11.9             | 58
+   *x0_y1.2       | T1    |   66 |   27.7 (  36.2) OVER                   |     6.7             |     9.6             | 27
+   *x0_y1.2       | J1    |   63 |   20.3 (  31.0) OVER                   |     2.1             |    13.3             | 31
+    x0.15_y1.2    | today |   36 |   38.1 (  48.7) OVER                   |    11.7             |  -281.8             | 10
+    x0.15_y1.2    | T1    |   52 |   14.0 (  28.1)                        |     9.1             |  -300.6             | 7
+    x0.15_y1.2    | J1    |   92 |   11.1 (  27.6)                        |     3.9             |  -279.0             | 17
+    x-0.15_y1.3   | today |   34 |   25.8 (  51.3) OVER                   |    10.5             |     7.4             | 8
+    x-0.15_y1.3   | T1    |   66 |    9.8 (  25.2)                        |     6.2             |  -328.4             | 4
+    x-0.15_y1.3   | J1    |   82 |   10.9 (  32.6)                        |     2.5             |  -321.1             | 19
+   *x0_y1.3       | today |  129 |   51.7 (  73.4) OVER                   |    37.5             |  -288.0             | 45
+   *x0_y1.3       | T1    |   73 |   26.1 (  32.5) OVER                   |     7.4             |     4.4             | 25
+   *x0_y1.3       | J1    |   75 |   16.1 (  28.3) OVER                   |     3.2             |     4.4             | 25
+    x0.15_y1.3    | today |   44 |   46.8 (  52.0) OVER                   |    27.2             |     9.9             | 7
+    x0.15_y1.3    | T1    |   54 |   13.4 (  27.2)                        |    20.3             |  -312.8             | 6
+    x0.15_y1.3    | J1    |   89 |   10.2 (  25.1)                        |   288.9             |  -295.8             | 12
+   film today: middle eyes over 15 mm: 7 of 7 (close, seat, eL, eR, x0_y1.1, x0_y1.2, x0_y1.3); between behind wing 37.5 to 40.7; head behind between -288.0 to 12.4
+   film T1: middle eyes over 15 mm: 7 of 7 (close, seat, eL, eR, x0_y1.1, x0_y1.2, x0_y1.3); between behind wing 4.3 to 7.6; head behind between 4.4 to 15.2
+   film J1: middle eyes over 15 mm: 7 of 7 (close, seat, eL, eR, x0_y1.1, x0_y1.2, x0_y1.3); between behind wing 1.7 to 3.7; head behind between 4.4 to 16.0

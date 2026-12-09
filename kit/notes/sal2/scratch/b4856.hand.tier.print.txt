@@ -1,0 +1,27 @@
+KNOWN DIFFERENCE OF THE TIERS (B4886 (3), no change made): rough's hand is film's with half the points on a ring; rough's flat facets lie up to 3.46 mm inside film's skin (160 of film's 369 hand points stand 1 mm or more outside rough's skin, 21 at 3 mm or more). Neither tier's hand is shifted against hand_L; the two files' bones are the same to 0.000000.
+Print of B4856 (4), Dec 9 2026, about 3:30 AM MT: python3 hand2.py; python3 hand3.py; python3 kids.py (scratch/b4856.hand.*.py.txt), reading public/assets/men/sal-body.rough.glb and sal-body.film.glb.
+
+rough: sal-body.rough.glb sha256 e9b0e48d67147926; sal_body 7601 points; hand_L at 0.999 or over: 165 points, 100 triangles wholly of them; hand_L's children ['index_1_L', 'little_1_L', 'middle_1_L', 'ring_1_L', 'thumb_1_L', 'sal_hold_L'], of them in the skin's 51 bones: ['index_1_L', 'little_1_L', 'middle_1_L', 'ring_1_L', 'thumb_1_L']; points carried at all by those: 19
+film: sal-body.film.glb sha256 e173dd0daae5b451; sal_body 2293 points; hand_L at 0.999 or over: 369 points, 350 triangles wholly of them; hand_L's children ['index_1_L', 'little_1_L', 'middle_1_L', 'ring_1_L', 'thumb_1_L', 'sal_hold_L'], of them in the skin's 51 bones: ['index_1_L', 'little_1_L', 'middle_1_L', 'ring_1_L', 'thumb_1_L']; points carried at all by those: 121
+bones: the two files' inverse bind matrices differ by 0.000000 at most over 51 bones; the names the same: True
+rough hand in hand_L's frame, mm: x -69.3 to 69.3; y (along the bone) 16.0 to 128.5; z -30.7 to 30.7; the box's middle off the bone's axis x -0.00, z -0.00; the points' mean x -7.75, y 99.04, z 0.88
+film hand in hand_L's frame, mm: x -69.3 to 69.3; y (along the bone) 16.0 to 128.5; z -32.6 to 32.6; the box's middle off the bone's axis x -0.00, z -0.00; the points' mean x -5.73, y 94.77, z 0.63
+rough's 165 points to the nearest film point: 105 at under 0.01 mm, the most 4.31 mm; film's 369 points to the nearest rough point: 105 at under 0.01 mm, the most 40.65 mm
+film's points to rough's skin (triangles), mm, + = farther from the bone's axis than the skin's nearest spot: tenth / middle / nine tenths -0.21 / 0.40 / 3.16; the most outside 29.40, the most inside -29.93; over 1 mm outside: 169 of 369; over 3 mm: 44; the farthest at (62.7, 47.7, -0.0)
+rough's points to film's skin, mm, same sign: 0.00 / 0.00 / 0.72; the most outside 0.86, the most inside -0.86
+reach along a direction (the farthest point's distance along it), 20000 directions over the sphere: film less rough, mm: least -0.85, middle 0.57, most 24.83 at the direction (0.42, -0.89, -0.20) of the bone's frame; directions with film 1 mm or more farther: 8354; 3 mm or more: 3844; 6 mm or more: 2946
+the wrist builder's two points in hand_L's frame, mm: rough 52 (69.3, 77.0, -0.0), hand_L 1.000; film 197 (66.7, 77.0, 12.9), hand_L 1.000; apart 13.2 mm; film 197 to rough's skin 3.35 mm; rough has a point at film 197's place: False; film has a point at rough 52's place: True
+directions of the 20000 along which rough's farthest point is 52 AND film's is 197: 102; film less rough along them 0.01 to 3.33 mm
+directions along which film's farthest point is 197: 219; film less rough along them 0.01 to 3.33 mm
+film's 369 hand points to rough's whole sal_body skin near the hand (372 triangles), mm, + = outside it by the triangle's normal: tenth / middle / nine tenths 0.00 / 0.34 / 2.23; the most outside 3.46, the most inside -2.41; 1 mm or more outside: 160; 2 mm or more: 66; 3 mm or more: 21; 1 mm or more inside: 16
+   the 8 farthest outside (x, y, z in hand_L's frame; mm outside): (63.5, 62.3, -13.1) 3.46; (-63.5, 62.3, 13.1) 3.46; (63.5, 62.3, 13.1) 3.46; (66.0, 89.8, -12.3) 3.43; (-66.0, 89.8, 12.3) 3.43; (-65.3, 102.7, 11.7) 3.42; (65.3, 102.7, -11.7) 3.42; (66.7, 77.0, -12.9) 3.35
+rough's 165 hand points to film's whole sal_body skin near the hand (1077 triangles), mm, same sign: 0.00 / 0.00 / 0.72; the most outside 0.86, the most inside -0.72; 1 mm or more outside: 0; 1 mm or more inside: 0
+rings both tiers have (y along the bone, mm): points; x least to most; z least to most
+   y   77.0: rough 11 points, x  -69.3 to  69.3, z  -30.7 to  30.7 | film 21 points, x  -69.3 to  69.3, z  -31.9 to  31.9
+   y   99.7: rough  7 points, x  -66.4 to  64.4, z   -0.0 to  -0.0 | film  7 points, x  -66.4 to  64.4, z   -0.0 to  -0.0
+   y  100.9: rough  7 points, x  -33.9 to  33.4, z   -0.0 to  -0.0 | film  7 points, x  -33.9 to  33.4, z   -0.0 to  -0.0
+   y  102.1: rough  7 points, x   -0.7 to   1.2, z   -0.0 to  -0.0 | film 13 points, x  -43.7 to   1.2, z  -15.2 to  15.2
+   y  115.5: rough 11 points, x  -67.1 to  67.1, z  -26.5 to  26.5 | film 21 points, x  -67.1 to  67.1, z  -27.5 to  27.5
+   y  123.5: rough 11 points, x  -62.4 to  62.4, z  -21.2 to  21.2 | film 21 points, x  -62.4 to  62.4, z  -22.0 to  22.0
+   y  128.5: rough 32 points, x  -50.3 to  50.3, z  -11.9 to  11.9 | film 62 points, x  -50.3 to  50.3, z  -12.4 to  12.4
+hand_L's children's starts in hand_L's frame, mm: thumb_1_L (-55.0, 38.5, 8.8); index_1_L (-50.1, 111.5, -0.0); middle_1_L (-16.7, 111.5, -0.0); ring_1_L (16.7, 111.5, -0.0); little_1_L (50.1, 111.5, -0.0); sal_hold_L (-0.0, 70.0, 30.0)

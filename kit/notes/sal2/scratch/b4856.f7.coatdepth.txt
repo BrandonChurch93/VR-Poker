@@ -1,0 +1,27 @@
+dump_f7: runs of 6 px or fewer; mm, tenth / middle / nine tenths; head behind wing = (coat behind wing) + (head behind coat)
+  rough close        135 runs; head behind wing 31.1 / 79.8 / 100.6; coat behind wing 23.4 / 365.8 / 382.4; head behind coat -298.9 / -286.6 / -261.4; runs with the head over 15 mm behind the COAT: 12
+  rough seat          66 runs; head behind wing 30.9 / 71.9 / 94.5; coat behind wing 23.2 / 357.6 / 377.5; head behind coat -301.1 / -286.2 / 60.5; runs with the head over 15 mm behind the COAT: 8
+  rough eL           137 runs; head behind wing 35.5 / 76.8 / 98.1; coat behind wing 35.1 / 360.2 / 378.9; head behind coat -295.7 / -282.3 / 11.2; runs with the head over 15 mm behind the COAT: 13
+  rough eR           128 runs; head behind wing 35.4 / 78.1 / 98.8; coat behind wing 23.7 / 357.3 / 374.8; head behind coat -292.0 / -282.0 / -257.9; runs with the head over 15 mm behind the COAT: 10
+  rough x-0.15_y1.1   28 runs; head behind wing 15.9 / 58.7 / 87.5; coat behind wing 9.8 / 26.2 / 365.1; head behind coat -303.2 / -279.1 / 7.8; runs with the head over 15 mm behind the COAT: 2
+  rough x0_y1.1      133 runs; head behind wing 37.4 / 76.1 / 95.0; coat behind wing 22.7 / 347.0 / 365.7; head behind coat -281.1 / -272.0 / 20.9; runs with the head over 15 mm behind the COAT: 15
+  rough x0.15_y1.1    17 runs; head behind wing 12.7 / 29.4 / 89.4; coat behind wing 3.3 / 16.5 / 24.8; head behind coat -267.2 / -260.0 / 63.1; runs with the head over 15 mm behind the COAT: 3
+  rough x-0.15_y1.2   18 runs; head behind wing -6.3 / 56.9 / 98.2; coat behind wing 6.7 / 26.6 / 248.1; head behind coat -304.4 / 7.3 / 66.7; runs with the head over 15 mm behind the COAT: 5
+  rough x0_y1.2      133 runs; head behind wing 40.0 / 78.3 / 99.3; coat behind wing 36.0 / 360.8 / 377.8; head behind coat -293.7 / -282.4 / -268.6; runs with the head over 15 mm behind the COAT: 9
+  rough x0.15_y1.2    20 runs; head behind wing -12.8 / 22.8 / 91.6; coat behind wing 4.3 / 16.2 / 237.3; head behind coat -280.4 / -270.5 / 69.5; runs with the head over 15 mm behind the COAT: 4
+  rough x-0.15_y1.3   28 runs; head behind wing 8.1 / 93.7 / 103.2; coat behind wing 10.3 / 26.0 / 260.2; head behind coat -293.4 / 10.1 / 70.9; runs with the head over 15 mm behind the COAT: 11
+  rough x0_y1.3      131 runs; head behind wing 32.1 / 79.8 / 103.0; coat behind wing 22.2 / 370.3 / 386.3; head behind coat -304.6 / -291.8 / 67.2; runs with the head over 15 mm behind the COAT: 14
+  rough x0.15_y1.3    19 runs; head behind wing -58.4 / 14.9 / 96.3; coat behind wing 2.7 / 13.9 / 251.5; head behind coat -316.3 / -284.3 / 74.8; runs with the head over 15 mm behind the COAT: 5
+  film close        129 runs; head behind wing 39.0 / 60.6 / 71.9; coat behind wing 17.5 / 39.8 / 372.9; head behind coat -308.9 / 11.7 / 26.6; runs with the head over 15 mm behind the COAT: 53
+  film seat          65 runs; head behind wing 41.1 / 60.1 / 73.8; coat behind wing 17.5 / 40.3 / 370.7; head behind coat -303.3 / 10.5 / 28.2; runs with the head over 15 mm behind the COAT: 24
+  film eL           129 runs; head behind wing 36.7 / 56.6 / 72.6; coat behind wing 11.0 / 38.6 / 366.4; head behind coat -301.1 / 12.4 / 27.4; runs with the head over 15 mm behind the COAT: 55
+  film eR           129 runs; head behind wing 38.8 / 55.1 / 72.7; coat behind wing 16.8 / 39.0 / 364.2; head behind coat -301.8 / 7.6 / 25.2; runs with the head over 15 mm behind the COAT: 45
+  film x-0.15_y1.1   63 runs; head behind wing 19.5 / 31.5 / 51.2; coat behind wing 3.8 / 20.0 / 36.5; head behind coat -305.4 / -283.5 / 20.3; runs with the head over 15 mm behind the COAT: 12
+  film x0_y1.1      132 runs; head behind wing 41.4 / 65.9 / 76.7; coat behind wing 21.8 / 40.7 / 359.6; head behind coat -284.9 / 11.9 / 28.2; runs with the head over 15 mm behind the COAT: 61
+  film x0.15_y1.1    53 runs; head behind wing 33.4 / 43.1 / 49.4; coat behind wing 7.2 / 23.4 / 328.4; head behind coat -310.6 / -285.1 / -44.4; runs with the head over 15 mm behind the COAT: 2
+  film x-0.15_y1.2   42 runs; head behind wing 15.2 / 26.0 / 46.8; coat behind wing 3.2 / 12.6 / 25.4; head behind coat -311.3 / 6.0 / 20.5; runs with the head over 15 mm behind the COAT: 11
+  film x0_y1.2      135 runs; head behind wing 45.5 / 64.3 / 76.5; coat behind wing 19.9 / 40.1 / 368.5; head behind coat -299.1 / 11.9 / 29.6; runs with the head over 15 mm behind the COAT: 58
+  film x0.15_y1.2    36 runs; head behind wing 27.1 / 38.1 / 48.7; coat behind wing 3.7 / 11.7 / 39.6; head behind coat -321.0 / -281.8 / 20.3; runs with the head over 15 mm behind the COAT: 10
+  film x-0.15_y1.3   34 runs; head behind wing 14.5 / 25.8 / 51.3; coat behind wing 3.2 / 10.5 / 25.1; head behind coat -323.6 / 7.4 / 23.5; runs with the head over 15 mm behind the COAT: 8
+  film x0_y1.3      129 runs; head behind wing 36.5 / 51.7 / 73.4; coat behind wing 12.9 / 37.5 / 370.3; head behind coat -316.1 / -288.0 / 25.8; runs with the head over 15 mm behind the COAT: 45
+  film x0.15_y1.3    44 runs; head behind wing 24.5 / 46.8 / 52.0; coat behind wing 2.9 / 27.2 / 40.4; head behind coat -308.0 / 9.9 / 19.4; runs with the head over 15 mm behind the COAT: 7

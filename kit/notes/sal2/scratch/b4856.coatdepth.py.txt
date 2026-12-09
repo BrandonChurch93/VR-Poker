@@ -1,0 +1,26 @@
+# SCRATCH B4856 (3): coatdepth.py <dump dir>: in the gap's runs (wing px, 1 to 40 px of other cloth, head px on one row) of each eye's kind map:
+# how far the coat's px in the run lie behind the wing's px, and how far the head's px lies behind the coat's px (mm, by the test's own far()).
+import sys, glob, numpy as np
+from PIL import Image
+n,f=0.05,30.0
+far=lambda z: (2*n*f)/(f+n-z*(f-n))
+d=sys.argv[1]; lim=int(sys.argv[2]) if len(sys.argv)>2 else 6
+print(f"{d}: runs of {lim} px or fewer; mm, tenth / middle / nine tenths; head behind wing = (coat behind wing) + (head behind coat)")
+for p in sorted(glob.glob(d+'/k*.pgm')):
+    k=np.asarray(Image.open(p)); H,W=k.shape; dp=np.fromfile(p[:-4]+'.depth.bin',dtype=np.float32).reshape(k.shape)
+    hw=[];cw=[];hc=[]
+    for y in range(H):
+        r=k[y]; x=0
+        while x<W-1:
+            if r[x] in (255,150) and r[x+1]==60:
+                e=x+1
+                while e<W and r[e]==60: e+=1
+                if e<W and e-x-1<=lim and {int(r[x]),int(r[e])}=={255,150}:
+                    wx=x if r[x]==255 else e; hx=e if r[x]==255 else x
+                    zc=[far(dp[y,q]) for q in range(x+1,e)]; zw=far(dp[y,wx]); zh=far(dp[y,hx])
+                    hw.append((zh-zw)*1000); cw.append((min(zc)-zw)*1000); hc.append((zh-max(zc))*1000)
+                x=e
+            else: x+=1
+    q=lambda a: ' / '.join(f"{v:.1f}" for v in np.percentile(a,[10,50,90])) if a else 'n/a'
+    tier='rough' if int(p.split('/k')[-1][:2])<13 else 'film'
+    print(f"  {tier} {p.split('_',2)[-1][:-4]:12s} {len(hw):3d} runs; head behind wing {q(hw)}; coat behind wing {q(cw)}; head behind coat {q(hc)}; runs with the head over 15 mm behind the COAT: {sum(1 for v in hc if v>15)}")

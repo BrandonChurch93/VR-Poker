@@ -1,0 +1,9 @@
+import sys; sys.path.insert(0,'/tmp/k/hand'); from glb import G; import numpy as np
+g=G('/home/user/workspace/vr/public/assets/men/sal-body.film.glb'); j=g.j; sk=j['skins'][0]; names=[j['nodes'][n]['name'] for n in sk['joints']]
+ibm=g.acc(sk['inverseBindMatrices']).reshape(-1,4,4).transpose(0,2,1); hi=names.index('hand_L')
+out=[]
+for k in ('thumb_1_L','index_1_L','middle_1_L','ring_1_L','little_1_L'):
+    o=np.linalg.inv(ibm[names.index(k)])[:,3]; l=(ibm[hi]@o)[:3]*1000; out.append(f"{k} ({l[0]:.1f}, {l[1]:.1f}, {l[2]:.1f})")
+nd=[n for n in j['nodes'] if n.get('name')=='sal_hold_L'][0]; t=np.array(nd.get('translation',[0,0,0]))*1000
+print("hand_L's children's starts in hand_L's frame, mm: "+'; '.join(out)+f"; sal_hold_L ({t[0]:.1f}, {t[1]:.1f}, {t[2]:.1f})")
+fs=np.load('fs.npy'); 

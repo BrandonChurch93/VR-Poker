@@ -1,0 +1,59 @@
+# SCRATCH B4873 (3), B4886 (2): ONE sheet: today's form and T1 by an even lot, seat eye first, a null row (J1 is off it: B4153, B4886). The lot is drawn row by row
+# (B4739 (5)); a lot is drawn again unless each kind lies in each place within one of an even share (B4873 (3)); a lot that
+# lays one kind in the same cell in every row cannot pass that (B4714 (5)). Cells as drawn, not scaled. The tally is counted
+# from the record of what was pasted where (the composing record), and written into the key. The key goes to the lead alone.
+import json, os, secrets, sys, hashlib
+from PIL import Image, ImageDraw, ImageFont
+D='/tmp/k/thirteen/face'
+font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',13)
+v1=Image.open('/tmp/k/thirteen/copy/v1.png').convert('RGB')   # a copy in /tmp; the file under references/approved is not opened here
+KINDS=['today','T1']
+SRC={('today','close'):D+'/f7_{t}_close/{t}.still.png',('today','seat'):D+'/f7_{t}_seat/{t}.still.png',
+     ('T1','close'):D+'/t1_g_{t}/{t}.still.png',('T1','seat'):D+'/t1_{t}_seat/{t}.still.png',
+     ('J1','close'):D+'/j1_g_{t}/{t}.still.png',('J1','seat'):D+'/j1_{t}_seat/{t}.still.png'}
+for k,f in (('today','f7'),('T1','t1'),('J1','j1')):
+    for s in ('sideL','sideR'): SRC[(k,s)]=D+'/'+f+'_{t}_'+s+'/{t}.still.png'
+CROP={'close':(130,300,570,700),'seat':(480,280,800,560),'sideL':tuple(json.loads(os.environ.get('CROPL','[130,300,570,700]'))),'sideR':tuple(json.loads(os.environ.get('CROPR','[130,300,570,700]')))}
+SAY={'close':'close','seat':'from the seat','sideL':'from the side, the eye 0.15 m to the left','sideR':'from the side, the eye 0.15 m to the right'}
+def copy(cam):
+    if cam=='close': return v1.crop((1193,516,1525,818)).resize((440,400),Image.LANCZOS)
+    if cam=='seat': return v1.crop((1140,402,1578,786)).resize((320,280),Image.LANCZOS)
+    return None
+keyp=D+'/sheet10_key.json'
+if os.path.exists(keyp): K=json.load(open(keyp))
+else:
+    rng=secrets.SystemRandom(); n=0
+    REAL=[('film','close'),('rough','close'),('film','sideL'),('rough','sideL'),('film','sideR'),('rough','sideR')]
+    while True:
+        n+=1
+        seat=[dict(tier='film',cam='seat',kinds=None),dict(tier='rough',cam='seat',kinds=None),dict(tier=rng.choice(['film','rough']),cam='seat',kinds=[rng.choice(KINDS)]*2,null=True)]
+        rng.shuffle(seat)
+        rows=seat+[dict(tier=t,cam=c,kinds=None) for t,c in REAL]
+        for r in rows:                       # the lot, row by row
+            if r['kinds'] is None: k=KINDS[:]; rng.shuffle(k); r['kinds']=k
+        tall=lambda rs: {k:[sum(1 for r in rs if r['kinds'][c]==k) for c in range(2)] for k in KINDS}
+        a=tall(rows); b=tall([r for r in rows if not r.get('null')])
+        if all(v==4 for k in KINDS for v in b[k]) and all(abs(v-len(rows)/2)<=1 for k in KINDS for v in a[k]): break   # even over the 8 rows that are not the null row; within one of an even share over all 9
+    K={'rows':rows,'lots drawn':n}; json.dump(K,open(keyp,'w'))
+rows=K['rows']
+PAD,LAB,TOP=8,28,34
+size=lambda cam: (320,280) if cam=='seat' else (440,400)
+Wd=PAD+3*(440+PAD); Ht=TOP+sum(size(r['cam'])[1]+LAB+PAD for r in rows)
+Sh=Image.new('RGB',(Wd,Ht),(255,255,255)); d=ImageDraw.Draw(Sh)
+d.text((PAD,8),"Sheet sal_collar_b4873 (own size): Sal's collar beside the jaw. Left: a copy of the approved picture where there is one from that eye. Cells 1, 2: order by lot for each row; cells as drawn, not scaled.",fill=(0,0,0),font=font)
+y=TOP; rec=[]
+for ri,r in enumerate(rows):
+    w,h=size(r['cam']); c=copy(r['cam'])
+    x=PAD
+    if c is not None: d.text((x,y+5),"the copy, its head as wide as the cells'" if r['cam']=='close' else 'the copy',fill=(0,0,0),font=font); Sh.paste(c,(x,y+LAB))
+    else: d.text((x,y+5),'(no copy from this eye)',fill=(0,0,0),font=font)
+    for ci,k in enumerate(r['kinds']):
+        p=SRC[(k,r['cam'])].format(t=r['tier']); im=Image.open(p).convert('RGB').crop(CROP[r['cam']]); assert im.size==(w,h),(im.size,w,h)
+        x=PAD+(ci+1)*(w+PAD); d.text((x,y+5),f"row {ri+1}, cell {ci+1}, {SAY[r['cam']]}",fill=(0,0,0),font=font); Sh.paste(im,(x,y+LAB))
+        rec.append(dict(row=ri+1,cell=ci+1,kind=k,tier=r['tier'],eye=r['cam'],null=bool(r.get('null')),file=p,crop=CROP[r['cam']],sha256=hashlib.sha256(open(p,'rb').read()).hexdigest()))
+    y+=h+LAB+PAD
+out=D+'/sheet_sal_collar_b4873.png'; Sh.save(out)
+tally={k:[sum(1 for e in rec if e['kind']==k and e['cell']==c) for c in (1,2)] for k in KINDS}
+tallyr={k:[sum(1 for e in rec if e['kind']==k and e['cell']==c and not e['null']) for c in (1,2)] for k in KINDS}
+json.dump({'record':rec,'tally, all 9 rows':tally,'tally, the 8 rows that are not the null row':tallyr,'lots drawn':K['lots drawn']},open(D+'/sheet10_record.json','w'),indent=1)
+print(Sh.size, os.path.getsize(out), hashlib.sha256(open(out,'rb').read()).hexdigest())

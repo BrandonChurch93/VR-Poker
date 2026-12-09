@@ -1,0 +1,14 @@
+#!/bin/bash
+# side.sh: the side-eye draws for B4873 (3)/(5)'s sheet: today (F7, draw25), T1 (draw28), J1 (draw33), rough and film,
+# from x -0.15 and x 0.15 at y 1.2, z 0.9, the close aim, 30 deg, 768 x 768; 10 s between two browser reads
+D=/tmp/k/thirteen/face
+rm -f $D/side.done
+for s in L:-0.15 R:0.15; do IFS=: read sn x <<< "$s"
+  export CAMS="{\"pos\":[$x,1.2,0.9],\"target\":[0.03,1.16,-0.58],\"fov\":30}"
+  for t in rough film; do
+    $D/one.sh f7_${t}_side$sn $t "" "$(cat $D/F7.json)"; sleep 10
+    $D/one28.sh t1_${t}_side$sn $t "" "$(cat $D/T1.json)"; sleep 10
+    $D/one33.sh j1_${t}_side$sn $t "" "$(cat $D/J1.json)"; sleep 10
+  done
+done
+echo "DONE $(TZ=America/Boise date '+%-I:%M:%S %p')" > $D/side.done

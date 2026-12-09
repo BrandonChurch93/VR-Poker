@@ -1,0 +1,9 @@
+#!/bin/bash
+# geomb.sh <name> <form file> ...: as geom.sh, the 13-eyes row being the one with the layers and the depth of the gap's runs (gap/behind.sh)
+D=/tmp/k/thirteen/face
+while [ -n "$1" ]; do
+  for t in rough film; do OUTGEOM=1 $D/one32.sh $1_g_$t $t "" "$(cat $2)"; sleep 10; done
+  /tmp/k/thirteen/gap/behind.sh $D/$1.13eyes.txt $D/$1_g_rough/rough.geom.json $D/$1_g_film/film.geom.json
+  shift 2
+done
+echo "ALL $(TZ=America/Boise date '+%-I:%M:%S %p')" > $D/geom.done
