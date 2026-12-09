@@ -1,0 +1,118 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/corner_fold_at_the_hold.py",
+ "toolSha256": "5550f30f3aad48c4078a78ea19998c2d9cfe9932989539c64fce8da1621629f2",
+ "how": "--trace is trace_box.py's trace of a still (its shapesLaid are the face), --lines is thin_pale_line_px_by_part.py's print read on\nthat trace, --glb the head file the trace names (sha256 checked). The draw \"head\" is read; a SKIN triangle is one whose three\npoints have _PART 0. THE SEEN triangles are the skin triangles the trace names as drawn at a px of --lines' box.\nAN EDGE is two skin triangles that share two places at rest (points at the same place are one place), at least one of them\nseen. Its FOLD is the angle between the two triangles' flat normals (0 = flat, 180 = folded shut), read at rest and with the\ntrace's shapes laid at their weights (POSITION + weight x shape). SAID: the edges; how many fold by more than 30, 60, 90 and 120\ndeg at rest and at the face; the greatest fold; and, for the edges that fold by more than 60 deg at the face, how many still do\nwhen ONE shape (its Left and Right together) is left out of the face, per shape: the shape whose leaving takes most of them\naway makes most of the fold. FOR THE LINE PX (on the skin, both neighbours across on the skin): the angle between the px's\ntriangle's flat normal at the face and each neighbour's triangle's (the greater), its median, and how many are over 30 and 60\ndeg; the same at rest. numpy and this folder's glbio.py (one folder up).",
+ "says": "the standing fitted pair at the carried hold, from the seat, 26.3, gl: the fold of the skin seen in the pale line's row's box at the picture-right corner",
+ "head": {
+  "file": "w7.n.film.glb",
+  "sha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+  "tier": "film"
+ },
+ "still": {
+  "file": "k60F.film.hold.png",
+  "sha256": "da68f724c88f40d6be78db2051564ff186eab6f028d3cf2bf948e91a30dc8f75"
+ },
+ "shapesLaid": {
+  "mouthSmileLeft": 0.75,
+  "mouthSmileRight": 0.75,
+  "cheekSquintLeft": 0.5,
+  "cheekSquintRight": 0.5,
+  "mouthLowerDownLeft": 0.4,
+  "mouthLowerDownRight": 0.4,
+  "browOuterUpLeft": 0.34,
+  "browOuterUpRight": 0.38,
+  "browInnerUp": 0.36,
+  "jawOpen": 0.6,
+  "mouthUpperUpLeft": 0.22,
+  "mouthUpperUpRight": 0.22,
+  "eyeBlinkLeft": 0.0101,
+  "eyeLookDownLeft": 0.057,
+  "eyeLookOutLeft": 0.4317,
+  "eyeBlinkRight": 0.0101,
+  "eyeLookDownRight": 0.057,
+  "eyeLookInRight": 0.5954
+ },
+ "shapesLaidTheFileDoesNotHold": [],
+ "box": [
+  858,
+  530,
+  893,
+  558
+ ],
+ "skinTrianglesSeenInTheBox": 173,
+ "edges": 288,
+ "foldAtRest": {
+  "over30": 33,
+  "over60": 6,
+  "over90": 2,
+  "over120": 1,
+  "greatestDeg": 160.5
+ },
+ "foldAtTheFace": {
+  "over30": 49,
+  "over60": 9,
+  "over90": 2,
+  "over120": 2,
+  "greatestDeg": 145.2
+ },
+ "edgesOver60AtTheFaceThatStillAreWithOneShapeLeftOut": {
+  "browInnerUp": 9,
+  "browOuterUp": 9,
+  "cheekSquint": 8,
+  "eyeBlink": 9,
+  "eyeLookDown": 9,
+  "eyeLookIn": 9,
+  "eyeLookOut": 9,
+  "jawOpen": 4,
+  "mouthLowerDown": 9,
+  "mouthSmile": 5,
+  "mouthUpperUp": 7
+ },
+ "linePx": {
+  "px": 4,
+  "medianAngleToANeighboursTriangleAtTheFaceDeg": 31.6,
+  "over30AtTheFace": 2,
+  "over60AtTheFace": 1,
+  "medianAtRestDeg": 11.3,
+  "over30AtRest": 1,
+  "over60AtRest": 0,
+  "rows": [
+   {
+    "px": [
+     891,
+     530
+    ],
+    "atTheFace": 7.1,
+    "atRest": 9.8
+   },
+   {
+    "px": [
+     875,
+     540
+    ],
+    "atTheFace": 78.6,
+    "atRest": 57.6
+   },
+   {
+    "px": [
+     872,
+     546
+    ],
+    "atTheFace": 24.9,
+    "atRest": 11.9
+   },
+   {
+    "px": [
+     869,
+     548
+    ],
+    "atTheFace": 38.2,
+    "atRest": 10.7
+   }
+  ]
+ },
+ "checkout": {
+  "commit": "eacfeb14e35c8f77d6e078b23d8ded4c1f4802fa",
+  "filesThatDifferFromTheCommit": 0
+ }
+}

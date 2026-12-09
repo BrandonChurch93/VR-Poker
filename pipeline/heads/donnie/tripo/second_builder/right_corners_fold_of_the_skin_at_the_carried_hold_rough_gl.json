@@ -1,0 +1,206 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/corner_fold_at_the_hold.py",
+ "toolSha256": "5550f30f3aad48c4078a78ea19998c2d9cfe9932989539c64fce8da1621629f2",
+ "how": "--trace is trace_box.py's trace of a still (its shapesLaid are the face), --lines is thin_pale_line_px_by_part.py's print read on\nthat trace, --glb the head file the trace names (sha256 checked). The draw \"head\" is read; a SKIN triangle is one whose three\npoints have _PART 0. THE SEEN triangles are the skin triangles the trace names as drawn at a px of --lines' box.\nAN EDGE is two skin triangles that share two places at rest (points at the same place are one place), at least one of them\nseen. Its FOLD is the angle between the two triangles' flat normals (0 = flat, 180 = folded shut), read at rest and with the\ntrace's shapes laid at their weights (POSITION + weight x shape). SAID: the edges; how many fold by more than 30, 60, 90 and 120\ndeg at rest and at the face; the greatest fold; and, for the edges that fold by more than 60 deg at the face, how many still do\nwhen ONE shape (its Left and Right together) is left out of the face, per shape: the shape whose leaving takes most of them\naway makes most of the fold. FOR THE LINE PX (on the skin, both neighbours across on the skin): the angle between the px's\ntriangle's flat normal at the face and each neighbour's triangle's (the greater), its median, and how many are over 30 and 60\ndeg; the same at rest. numpy and this folder's glbio.py (one folder up).",
+ "says": "the standing fitted pair at the carried hold, from the seat, 26.3, gl: the fold of the skin seen in the pale line's row's box at the picture-right corner",
+ "head": {
+  "file": "w7.n.rough.glb",
+  "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+  "tier": "rough"
+ },
+ "still": {
+  "file": "k60F.rough.hold.png",
+  "sha256": "b5e7bf293c52eb0d393c25ce2a4ad94325dd4acaa600a17365af7b874381144e"
+ },
+ "shapesLaid": {
+  "mouthSmileLeft": 0.75,
+  "mouthSmileRight": 0.75,
+  "cheekSquintLeft": 0.5,
+  "cheekSquintRight": 0.5,
+  "mouthLowerDownLeft": 0.4,
+  "mouthLowerDownRight": 0.4,
+  "browOuterUpLeft": 0.34,
+  "browOuterUpRight": 0.38,
+  "browInnerUp": 0.36,
+  "jawOpen": 0.6,
+  "mouthUpperUpLeft": 0.22,
+  "mouthUpperUpRight": 0.22,
+  "eyeBlinkLeft": 0.0101,
+  "eyeLookDownLeft": 0.057,
+  "eyeLookOutLeft": 0.4317,
+  "eyeBlinkRight": 0.0101,
+  "eyeLookDownRight": 0.057,
+  "eyeLookInRight": 0.5954
+ },
+ "shapesLaidTheFileDoesNotHold": [],
+ "box": [
+  858,
+  530,
+  893,
+  558
+ ],
+ "skinTrianglesSeenInTheBox": 67,
+ "edges": 126,
+ "foldAtRest": {
+  "over30": 29,
+  "over60": 14,
+  "over90": 6,
+  "over120": 3,
+  "greatestDeg": 171.9
+ },
+ "foldAtTheFace": {
+  "over30": 39,
+  "over60": 11,
+  "over90": 4,
+  "over120": 3,
+  "greatestDeg": 154.9
+ },
+ "edgesOver60AtTheFaceThatStillAreWithOneShapeLeftOut": {
+  "browInnerUp": 11,
+  "browOuterUp": 11,
+  "cheekSquint": 8,
+  "eyeBlink": 11,
+  "eyeLookDown": 11,
+  "eyeLookIn": 11,
+  "eyeLookOut": 11,
+  "jawOpen": 6,
+  "mouthLowerDown": 10,
+  "mouthSmile": 6,
+  "mouthUpperUp": 7
+ },
+ "linePx": {
+  "px": 15,
+  "medianAngleToANeighboursTriangleAtTheFaceDeg": 31.7,
+  "over30AtTheFace": 9,
+  "over60AtTheFace": 4,
+  "medianAtRestDeg": 68.3,
+  "over30AtRest": 12,
+  "over60AtRest": 8,
+  "rows": [
+   {
+    "px": [
+     873,
+     546
+    ],
+    "atTheFace": 21.6,
+    "atRest": 38.2
+   },
+   {
+    "px": [
+     873,
+     547
+    ],
+    "atTheFace": 15.9,
+    "atRest": 32.6
+   },
+   {
+    "px": [
+     873,
+     548
+    ],
+    "atTheFace": 28.1,
+    "atRest": 32.6
+   },
+   {
+    "px": [
+     875,
+     548
+    ],
+    "atTheFace": 21.1,
+    "atRest": 3.5
+   },
+   {
+    "px": [
+     868,
+     549
+    ],
+    "atTheFace": 31.7,
+    "atRest": 79.9
+   },
+   {
+    "px": [
+     873,
+     549
+    ],
+    "atTheFace": 34.6,
+    "atRest": 68.3
+   },
+   {
+    "px": [
+     867,
+     550
+    ],
+    "atTheFace": 31.7,
+    "atRest": 79.9
+   },
+   {
+    "px": [
+     869,
+     550
+    ],
+    "atTheFace": 76.4,
+    "atRest": 99.4
+   },
+   {
+    "px": [
+     866,
+     551
+    ],
+    "atTheFace": 31.7,
+    "atRest": 79.9
+   },
+   {
+    "px": [
+     868,
+     551
+    ],
+    "atTheFace": 77.3,
+    "atRest": 118.0
+   },
+   {
+    "px": [
+     866,
+     553
+    ],
+    "atTheFace": 76.4,
+    "atRest": 99.4
+   },
+   {
+    "px": [
+     873,
+     555
+    ],
+    "atTheFace": 9.2,
+    "atRest": 7.4
+   },
+   {
+    "px": [
+     858,
+     557
+    ],
+    "atTheFace": 38.2,
+    "atRest": 59.6
+   },
+   {
+    "px": [
+     873,
+     557
+    ],
+    "atTheFace": 61.4,
+    "atRest": 80.6
+   },
+   {
+    "px": [
+     890,
+     557
+    ],
+    "atTheFace": 0.0,
+    "atRest": 0.0
+   }
+  ]
+ },
+ "checkout": {
+  "commit": "eacfeb14e35c8f77d6e078b23d8ded4c1f4802fa",
+  "filesThatDifferFromTheCommit": 0
+ }
+}
