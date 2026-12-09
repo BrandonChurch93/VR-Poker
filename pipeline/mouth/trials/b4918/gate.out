@@ -1,0 +1,25 @@
+guard load 1.05 mem 6796 disk 710 11:29:54
+j0 faces exit 1 wall 99 s 11:35:49
+j0 head exit 1 wall 5 s 11:35:54
+j0 vince exit 1 wall 267 s 11:40:21
+src/faces/head.ts
+src/faces/head.ts blob c577502a, the commit's c577502a
+vince-head.film.glb blob c7ad6fb5 sha256 1a1d0f636cb6
+vince-head.rough.glb blob 83483fad sha256 2fd410ba9290
+tsc exit 0 errors 0 wall 4.0 s
+table.dealjoin exit 0 wall 82.9 s |  Test Files 1 passed (1); Tests 5 passed (5); Duration 82.22s (transform 1.87s, setup 0ms, import 2.37s, tests 79.66s, environment 0ms);
+shop.economy-stress exit 0 wall 92.2 s |  Test Files 1 passed (1); Tests 12 passed (12); Duration 91.48s (transform 2.08s, setup 0ms, import 2.65s, tests 88.61s, environment 0ms);
+hands.playthrough exit 0 wall 70.3 s |  Test Files 1 passed (1); Tests 6 passed (6); Duration 69.61s (transform 1.84s, setup 0ms, import 2.34s, tests 67.08s, environment 0ms);
+guard load 1.42 mem 6808 disk 709 11:40:21
+j1 faces exit 1 wall 100 s 11:46:15
+j1 head exit 1 wall 5 s 11:46:20
+j1 vince exit 1 wall 263 s 11:50:43
+laid 34d4d3a15d22e003f3a812280be9719b11cf60a6: files on disk that the commit holds 14364 of 20505; differing by blob 0
+src/faces/head.ts blob c577502a, the commit's c577502a
+vince-head.film.glb blob 8b41c265 sha256 ce3c006e29a8
+vince-head.rough.glb blob 4f9b07b9 sha256 410213fea1b0
+tsc exit 0 errors 0 wall 4.5 s
+table.dealjoin exit 0 wall 80.7 s |  Test Files 1 passed (1); Tests 5 passed (5); Duration 80.09s (transform 1.87s, setup 0ms, import 2.40s, tests 77.50s, environment 0ms);
+shop.economy-stress exit 0 wall 93.2 s |  Test Files 1 passed (1); Tests 12 passed (12); Duration 92.50s (transform 2.17s, setup 0ms, import 2.76s, tests 89.55s, environment 0ms);
+hands.playthrough exit 0 wall 69.8 s |  Test Files 1 passed (1); Tests 6 passed (6); Duration 69.13s (transform 1.85s, setup 0ms, import 2.36s, tests 66.57s, environment 0ms);
+back: head.ts d3e67072; laid db815417ad0131ac03a38ec32e9ac8a7790b3651: files on disk that the commit holds 14462 of 20603; differing by blob 0

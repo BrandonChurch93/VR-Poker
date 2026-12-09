@@ -1,0 +1,5 @@
+laid 0c9c5c51d63e94a34da1945375a10a47f8f682c5: files on disk that the commit holds 14364 of 20505; differing by blob 1
+src/faces/head.ts
+src/faces/head.ts blob c577502a, the commit's c577502a
+vince-head.film.glb blob c7ad6fb5 sha256 1a1d0f636cb6
+vince-head.rough.glb blob 83483fad sha256 2fd410ba9290
