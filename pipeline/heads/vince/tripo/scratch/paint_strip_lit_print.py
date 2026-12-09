@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""paint_strip_lit_print.py <base pair folder> <folder with page_weights.mjs's laugh.film.json> <cam "fx,fy,fz,ax,ay,az,fov"> <the base's parts' still, png> <the base's lit still, png> <the trial's lit still, png>
+"""paint_strip_lit_print.py <base pair folder> <folder with page_weights.mjs's laugh.film.json> <cam "fx,fy,fz,ax,ay,az,fov"> <the base's parts' still, png> <the base's lit still, png> <the trial's lit still, png> [<cut "x0,y0,x1,y1"> [<what the two stills are, one word or two>]]
                                                                                    (run from pipeline/heads/vince/tripo)
 A print, nothing is drawn or written. The paint trial of paint_strip.py changes texels of film's skin picture alone, so
 the base's points, triangles and parts' still hold for the trial's file too. Read on both lit stills (the men's skin
@@ -13,15 +13,20 @@ grade on, every switch of laugh_cut.mjs at its first value), FILM ALONE:
     B4935 (i)) on the cut of both stills: every piece of 15 px or more on the base, where it lies, its mean colour,
     what the parts' still names its px and which triangles of the file lie under them (the strip's: a lower fold
     line's point with a point of the lip's face; behind the lips: every point named behind the lips; the face's: the
-    rest of the skin; none: tongue, gum, teeth, the hollow), and how many of its px still read bright red on the trial."""
+    rest of the skin; none: tongue, gum, teeth, the hollow), and how many of its px still read bright red on the trial.
+THE CUT: without the seventh word it is upper_lip_row.py's own (x 400 to 880), which every reader of the lip's rows
+here uses; at this still the opening goes on to the left of x 400 (the corner at the picture's left), so px the
+trial changes there fall outside that cut and outside every row. With the seventh word the same rule is read on that
+cut instead, so those columns get rows too. With the eighth word the two stills are named by it in the print (the
+tool reads any two stills of one frame the same way: the flat colour pair as well as the lit)."""
 import hashlib, json, subprocess, sys, numpy as np
 from PIL import Image
 from scipy import ndimage
 sys.dont_write_bytecode = True; HERE = '/home/user/workspace/VR-Poker/pipeline/heads/vince/tripo'; sys.path.insert(0, HERE)
 import at_still as A, lip_teeth_row as LT, upper_lip_row as U, lower_lip_row as LL
-pair, dumps, CAM, paintp, basep, trialp = sys.argv[1:7]
+pair, dumps, CAM, paintp, basep, trialp = sys.argv[1:7]; cutw = [int(v) for v in sys.argv[7].split(",")] if len(sys.argv) > 7 else None; LAB = sys.argv[8] if len(sys.argv) > 8 else "lit"
 commit = subprocess.run(["git", "-C", HERE, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip(); dirty = subprocess.run(["git", "-C", HERE, "status", "--porcelain"], capture_output=True, text=True).stdout.strip()
-c = U.K["cut"]; x0, y0, x1, y1 = c; NAMES = ["lip's skin", "skin behind the lips", "lower row", "gum", "tongue", "upper row", "other or blend"]; TN = {-1: "none", 0: "the face's", 1: "the strip's", 2: "behind the lips"}
+c = cutw or U.K["cut"]; x0, y0, x1, y1 = c; NAMES = ["lip's skin", "skin behind the lips", "lower row", "gum", "tongue", "upper row", "other or blend"]; TN = {-1: "none", 0: "the face's", 1: "the strip's", 2: "behind the lips"}
 share = lambda v: (v[0] - v[1]) / max(v[0], 1.0); sh8 = lambda f: hashlib.sha256(open(f, "rb").read()).hexdigest()[:16]
 def parts(P):  # lip_inner_edge_print.py's own reading of the parts' still
     r, g, b = P[..., 0], P[..., 1], P[..., 2]; tint = (b - r > 16) & (b - g > 8); mag = (r > 150) & (b > 150) & (g < 110) & ~tint; red = (r - g > 110) & (r - b > 110) & ~mag; green = (g - r > 40) & (g - b > 60)
@@ -45,8 +50,8 @@ def tri_under(q, nx, ny):
         z = w0 * a[2] + w1 * b[2] + w2 * cc[2]; sub = (slice(ya - y0, yb - y0 + 1), slice(xa - x0, xb - x0 + 1)); m = (w0 >= -1e-9) & (w1 >= -1e-9) & (w2 >= -1e-9) & (z < Z[sub])
         if m.any(): Z[sub][m] = z[m]; TI[sub][m] = t
     return TI
-print("paint_strip_lit_print.py at %s, %s, headMirrored false; FILM ALONE; the base's pair %s; the dumps %s; the eye %s; the parts' still %s (sha256 %s); the base's lit still %s (sha256 %s); the trial's lit still %s (sha256 %s)" % (
-    commit, "zero +changes" if not dirty else "+changes", pair, dumps, CAM, paintp, sh8(paintp), basep, sh8(basep), trialp, sh8(trialp)))
+print("paint_strip_lit_print.py at %s, %s, headMirrored false; FILM ALONE; the base's pair %s; the dumps %s; the eye %s; the parts' still %s (sha256 %s); the base's %s still %s (sha256 %s); the trial's %s still %s (sha256 %s); the cut x %d to %d, y %d to %d (%s)" % (
+    commit, "zero +changes" if not dirty else "+changes", pair, dumps, CAM, paintp, sh8(paintp), LAB, basep, sh8(basep), LAB, trialp, sh8(trialp), x0, x1, y0, y1, "given by word: not the readers' own, which is x %d to %d, y %d to %d" % tuple(U.K["cut"][i] for i in (0, 2, 1, 3)) if cutw else "upper_lip_row.py's own"))
 g = LT.load("%s/vince-head.film.glb" % pair); part, tri = g["part"], g["tri"]; pt = A.parts(g); spec = json.load(open("%s/laugh.film.json" % dumps)); p = A.proj(A.lay(g, spec["shapes"]), spec["world"], CAM); Tall = tri[(part[tri] == 0).all(1)]; q = p[Tall]
 T = Tall[(q[:, 1, 0] - q[:, 0, 0]) * (q[:, 2, 1] - q[:, 0, 1]) - (q[:, 2, 0] - q[:, 0, 0]) * (q[:, 1, 1] - q[:, 0, 1]) < 0]; isl = pt["loLine"][pt["grp"][T]]; tcl = np.where(pt["sb"][T].all(1), 2, np.where(isl.any(1), 1, 0))
 TI = tri_under(p[T], x1 - x0, y1 - y0); TC = np.where(TI >= 0, tcl[np.maximum(TI, 0)], -1)
@@ -54,16 +59,18 @@ rd = lambda f: np.asarray(Image.open(f).convert("RGB")).astype(float); PA = rd(p
 cols = np.nonzero(op.any(0))[0]; w = len(cols); xs = [int(x) for x in cols if cols[0] + 0.2 * (w - 1) <= x <= cols[0] + 0.8 * (w - 1)]; low = {int(x): int(np.nonzero(op[:, x])[0].max()) for x in cols}
 rowpx = lambda k: (np.array(xs), np.array([low[x] + 1 + k for x in xs])); rowof = np.full(B.shape[:2], 99)
 for x in cols: rowof[:, x] = np.arange(B.shape[0]) - (low[int(x)] + 1)
-print("1. THE ROWS, lit, the middle six tenths (%d columns, still x %d to %d; the opening %d columns, still x %d to %d):" % (len(xs), x0 + xs[0], x0 + xs[-1], w, x0 + cols[0], x0 + cols[-1]))
+print("1. THE ROWS, " + LAB + ", the middle six tenths (%d columns, still x %d to %d; the opening %d columns, still x %d to %d):" % (len(xs), x0 + xs[0], x0 + xs[-1], w, x0 + cols[0], x0 + cols[-1]))
 print("    row | the base: median colour, red's share | the trial: median colour, red's share | the head's skin alone (lip's skin or skin behind the lips by the parts' still): px, the base's share, the trial's | by triangle under the px"); R = {}
 for k in range(-4, 8):
     xx, yy = rowpx(k); vb = np.median(B[yy, xx], 0); vt = np.median(Tr[yy, xx], 0); mine = np.isin(kind[yy, xx], [0, 1]); mb = np.median(B[yy, xx][mine], 0) if mine.any() else np.full(3, np.nan); mt = np.median(Tr[yy, xx][mine], 0) if mine.any() else np.full(3, np.nan); R[k] = (vb, vt, mb, mt); tc = TC[yy, xx]
     print("    %+3d | (%3d, %3d, %3d) %.3f | (%3d, %3d, %3d) %.3f | %3d px %.3f, %.3f | %s" % (k, *np.rint(vb), share(vb), *np.rint(vt), share(vt), mine.sum(), share(mb), share(mt), "; ".join("%s %d" % (TN[i], int((tc == i).sum())) for i in (1, 0, 2, -1) if (tc == i).any())))
 for k in (-2, -1):
-    print("   THE STRIP'S LIT SHARE, row %+d less row +4: every px of the row: the base %.3f, the trial %.3f; the head's skin alone: the base %.3f, the trial %.3f" % (k, share(R[k][0]) - share(R[4][0]), share(R[k][1]) - share(R[4][1]), share(R[k][2]) - share(R[4][0]), share(R[k][3]) - share(R[4][1])))
+    print("   THE STRIP'S SHARE (" + LAB + "), row %+d less row +4: every px of the row: the base %.3f, the trial %.3f; the head's skin alone: the base %.3f, the trial %.3f" % (k, share(R[k][0]) - share(R[4][0]), share(R[k][1]) - share(R[4][1]), share(R[k][2]) - share(R[4][0]), share(R[k][3]) - share(R[4][1])))
 d = np.abs(TW - BW).max(-1); dc = d[y0:y1, x0:x1]; oy, ox = np.nonzero(d)
-print("2. THE PX THAT DIFFER between the two lit stills (%d by %d): %d, outside the cut (x %d-%d, y %d-%d) %d, the greatest %d; by more than 8: %d; in the cut by more than 8, by row of the lower edge: %s; by the triangle under the px: %s; by what the parts' still names them: %s" % (
-    d.shape[1], d.shape[0], len(oy), x0, x1, y0, y1, int(((oy < y0) | (oy >= y1) | (ox < x0) | (ox >= x1)).sum()), int(d.max()), int((d > 8).sum()), ", ".join("%+d: %d" % (k, int(((dc > 8) & (rowof == k)).sum())) for k in range(-8, 8) if ((dc > 8) & (rowof == k)).any()) + "; outside the opening's columns: %d" % int(((dc > 8) & (rowof == 99)).sum()),
+big = dc > 8; ob = d > 8; ob[y0:y1, x0:x1] = False; oby, obx = np.nonzero(ob)
+print("2. THE PX THAT DIFFER between the two " + LAB + " stills (%d by %d): %d, outside the cut (x %d-%d, y %d-%d) %d, the greatest %d; by more than 8: %d, of them outside the cut %d%s; in the cut by more than 8: on rows 0 on (the lip's face) %d, on rows -4 to -1 %d, over row -4 %d, outside the opening's columns %d; by row of the lower edge: %s; by the triangle under the px: %s; by what the parts' still names them: %s" % (
+    d.shape[1], d.shape[0], len(oy), x0, x1, y0, y1, int(((oy < y0) | (oy >= y1) | (ox < x0) | (ox >= x1)).sum()), int(d.max()), int((d > 8).sum()), len(oby), (" (still x %d to %d, y %d to %d)" % (obx.min(), obx.max(), oby.min(), oby.max())) if len(oby) else "",
+    int((big & (rowof >= 0) & (rowof < 99)).sum()), int((big & (rowof >= -4) & (rowof <= -1)).sum()), int((big & (rowof < -4)).sum()), int((big & (rowof == 99)).sum()), ", ".join("%+d: %d" % (k, int((big & (rowof == k)).sum())) for k in range(-40, 40) if (big & (rowof == k)).any()),
     ", ".join("%s %d" % (TN[i], int(((dc > 8) & (TC == i)).sum())) for i in (1, 0, 2, -1)), ", ".join("%s %d" % (NAMES[i], int(((dc > 8) & (kind == i)).sum())) for i in range(7) if ((dc > 8) & (kind == i)).any())))
 br = lambda I: (I[..., 0] >= 150) & (I[..., 1] <= 80) & (I[..., 2] <= 80); bb, bt = br(B), br(Tr); lab, n = ndimage.label(bb, structure=np.ones((3, 3)))
 print("3. BRIGHT RED by the first mouth's rule (R 150 or more, G and B 80 or less) in the cut: the base %d px, the trial %d px; of the base's: on the strip's triangles %d, behind the lips %d, the face's %d, none %d; of the trial's: %d, %d, %d, %d. The base's pieces of 15 px or more (%d of %d pieces; touching at a side or a corner):" % (
