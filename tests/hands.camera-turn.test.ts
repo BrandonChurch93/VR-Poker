@@ -21,6 +21,10 @@
 //   (R5) printed, with (R1)'s bar: the left hand on the first seed (the turn is not a quarter there)
 //   (R6) a camera set down after the turn and taken again is turned no more than AGAIN_DEG in the hand, and its lens
 //        lies again within LENS_DEG
+//   (R7) A GUARD AND NO MORE (the lead's B5437 (3); bar (C17)): on each seed of SEEDS, the right hand, no one tick
+//        turns the camera in the hand further than STACK_FASTEST_DEG, the fastest turn of a held thing in a hand
+//        that already stands in the game (the banded stack's in the play-through). It holds the camera to that and
+//        says NOTHING of whether the turn reads as a hand's: a reader says that, from the strip of the turn on film.
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
@@ -41,6 +45,16 @@ const KEPT_DEG = 0.001;
 const STEP_SLACK_DEG = 0.01;
 /** (R6) the turn at a second take, degrees. */
 const AGAIN_DEG = 5;
+/**
+ * (R7) the fastest turn of a held thing IN THE HAND in one tick that stands in the play-through, degrees: the banded
+ * stack's, MEASURED on K7 b5f8ba4b by stepping the made-up player's night (hand.whole, 6,840 ticks) and reading each
+ * held thing's turn against the wrist tick by tick: 23.65, 23.68, 23.72 and 23.72 degrees on seeds 1987, 2, 5 and 9
+ * (a card's 20.42, 29.35, 29.35, 29.35 is not taken: a card is flat and is flicked). The camera's own steps on K7:
+ * 2.08, 10.84, 19.92, 23.58, 19.92, 10.84, 2.08 degrees (the first of the seven is made on the first held tick and
+ * is not seen by this row, which reads from that tick on; it is the least of them). A number read once, not read
+ * again by this row: if the stack's turn is slowed, this bar is read again by hand.
+ */
+const STACK_FASTEST_DEG = 23.72;
 const FIELD = "byScript";
 
 const deg = (a: Vec3, b: Vec3): number => (Math.acos(Math.max(-1, Math.min(1, dot(norm(a), norm(b))))) * 180) / Math.PI;
@@ -166,6 +180,25 @@ describe("a camera whose hold a script names turns in the hand until its lens li
       expect(off).toBeLessThanOrEqual(STEP_SLACK_DEG);
     });
   }
+
+  it(`the right hand on seeds ${SEEDS.join(", ")}: (R7) no tick turns the camera in the hand further than the stack's fastest turn in a hand`, { timeout: 60_000 }, () => {
+    const rows: string[] = [];
+    const most: number[] = [];
+    for (const seed of SEEDS) {
+      const turned = take(seed, "right", true, show("right"));
+      expect(turned).toHaveLength(1);
+      const ticks = turned[0]!.ticks;
+      const steps: number[] = [];
+      for (let i = 1; i < ticks.length; i++) steps.push(Math.abs(about(ticks[i - 1]!.lens, ticks[i]!.lens, ticks[0]!.up)));
+      const moved = steps.filter((d) => d > 0.001);
+      let two = 0;
+      for (let i = 1; i < steps.length; i++) two = Math.max(two, steps[i - 1]! + steps[i]!);
+      most.push(Math.max(...steps));
+      rows.push(`seed ${seed}: ${moved.length} ticks turn it: ${moved.map((d) => d.toFixed(2)).join(", ")} deg; the greatest ${Math.max(...steps).toFixed(3)}, over two ticks ${two.toFixed(2)}`);
+    }
+    console.log(`(R7) the camera's turn in the hand tick by tick, against ${STACK_FASTEST_DEG} deg (the stack's fastest in a hand):\n  ${rows.join("\n  ")}`);
+    SEEDS.forEach((seed, i) => expect(most[i]!, `seed ${seed}: the camera's greatest turn in the hand in one tick, degrees`).toBeLessThanOrEqual(STACK_FASTEST_DEG));
+  });
 
   it(`seed ${SEEDS[0]}, the left hand: (R5)`, { timeout: 60_000 }, () => {
     const turned = take(SEEDS[0]!, "left", true, show("left"));
