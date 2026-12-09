@@ -1,0 +1,104 @@
+PRINT, no build (the lead's B5439 (3)): tests/men.pacestep's two rows of Vince, the first link of the line at which
+the counts moved and what in that link's change moves them. Written Dec 9, 2026, 3:50 PM MT.
+All reads in a sparse worktree, one run (q470.sh, 3:47:18 to 3:49:30 PM MT), each tree clean before a file was laid
+and after the restore. Nothing retaken, no bar moved, no pin touched.
+
+BY HISTORY (git reads today):
+  the pin "Vince sip.1": "64 of 549", "Vince sip.2": "63 of 550" stands in tests/men.pacestep.test.ts lines 225-226
+  of 68b8ae2a04ca85cfc13e6a180bd1e8ab44075d7d (agent/men-roadb-line's tip; src/faces/live.ts blob 88ffc28ae).
+  The line's link 038301453d53b523b4e133819835a2ea0ca81ef7 (2026-12-08T08:28:00Z, parents 92cec65bc 68b8ae2a0)
+  is the first link that holds the file (blob c8f03c866, the same as 68b8ae2a0's). Its first parent 92cec65bc has
+  no tests/men.pacestep.test.ts and already holds src/faces/live.ts blob 66951b306, the same blob as the link's own;
+  c1c16b694 and 2bad8517b are ancestors of 92cec65bc and are not ancestors of 68b8ae2a0.
+  So there is no link of the line on which the two rows read 64 and 63: they were pinned on a branch without the
+  faces' change and are red on the first link that holds them.
+
+MEASURED today (the log below; tsc exit, the file's counts, the "expected" lines):
+  clean 68b8ae2a0 ................ tsc 0; 7 passed | 7 expected fail (14), 12 s
+  clean 038301453 ................ tsc 0; 6 failed | 1 passed | 7 expected fail (14), 12 s
+                                   Vince '79 of 549' for '64 of 549', '78 of 550' for '63 of 550'; Donnie's four
+  038301453 with src/faces/live.ts alone laid from:
+    68b8ae2a0 (blob 88ffc28ae) ... 7 passed | 7 expected fail; tsc exit 1, 1 line (tests/faces.head-share-you.test.ts
+                                   wants HEAD_SHARE_BY_MAN, which that file does not have)
+    85958ff03 (blob dc1e77b91) ... 7 passed | 7 expected fail; tsc exit 1, the same 1 line
+    c1c16b694 (blob a21bfeb96) ... 4 failed | 3 passed: Donnie's four only (17 of 149, 68 of 600, 65 of 603); Vince 64, 63
+    4c5e89b91 (blob 27b49099b) ... the same as c1c16b694
+    2bad8517b (blob 2311b08c8) ... 6 failed | 1 passed: Vince 79 of 549, 78 of 550; Donnie 17 of 151, 68 of 606, 65 of 609
+    712e1c03c (blob 66951b306) ... the same as 2bad8517b (the link's own blob)
+  So what moves Vince's two counts is src/faces/live.ts as of 2bad8517b ("Faces: eliminate eye-disc asymmetry on You
+  looks via smooth spatial head-yaw share (B3234 (3), B3278 (1))", 2026-12-08T07:02:40Z; that file +31/-8 over
+  4c5e89b91), and no other file of the link: with that one file put back to 4c5e89b91's the two rows read 64 and 63.
+  The row's own MEASURED line for Vince, cutting sip.1 and sip.2 alike: of the 72 first drawings of a step with no
+  room the turn moved on 72 on both; the most 0.380 degrees before 2bad8517b (push-a-bet.1 cut after step 8, drawn
+  step 10: the turn -5.65 -> -5.27 degrees) and 0.398 degrees from 2bad8517b on (the same step: -4.98 -> -4.58).
+
+WHAT THE COUNT COUNTS (the file's header, STATED): "A of B": of the B drawn steps counted, the A on which the drawn
+  turn moves more than the band widens on that step (0.25 degrees on steps 1 to 8, 1.5 after). "A higher A is worse;
+  a higher B alone is more steps counted." For Vince A rose by 15 (64 -> 79, 63 -> 78) and B stood (549, 550).
+  NOT READ TODAY, stated in the file from my read of Dec 8, 2026, 5:17 to 5:20 AM MT: which 15 steps (14 at 0.281
+  degrees against 0.25, 1 at 0.310 against 0.25) and that n0 moved on 0 of 81 starts.
+
+THE LOG (q470.log) and THE SCRIPT (q470.sh) follow.
+================================================================================
+start 15:47:18 HEAD 5b25f05531b308b4099f26964857a783298ea306 branch trial/donnie-headfall status lines 0 free 2235 MB pid 9671
+now HEAD 68b8ae2a04ca85cfc13e6a180bd1e8ab44075d7d status lines 0
+tsc on 68b8ae2a0 | exit 0 | lines 0 | 4 s
+clean.68b8ae2a0 | Tests  7 passed | 7 expected fail (14) | 12 s |  | status lines 0 | free 2244 MB
+now HEAD 038301453d53b523b4e133819835a2ea0ca81ef7 status lines 0
+tsc on 038301453 | exit 0 | lines 0 | 5 s
+clean.038301453 | Tests  6 failed | 1 passed | 7 expected fail (14) | 12 s | expected '79 of 549' to be '64 of 549';expected '78 of 550' to be '63 of 550';expected '17 of 151' to be '17 of 148';expected '68 of 606' to be '68 of 595';expected '65 of 609' to be '65 of 597'; | status lines 0 | free 2243 MB
+laid src/faces/live.ts of 68b8ae2a0 (blob 88ffc28ae); the link's own blob 66951b306
+tsc with it | exit 1 | lines 1 | 4 s
+live.68b8ae2a0 | Tests  7 passed | 7 expected fail (14) | 12 s |  | status lines 1 | free 2243 MB
+laid src/faces/live.ts of 85958ff03 (blob dc1e77b91); the link's own blob 66951b306
+tsc with it | exit 1 | lines 1 | 5 s
+live.85958ff03 | Tests  7 passed | 7 expected fail (14) | 11 s |  | status lines 1 | free 2243 MB
+laid src/faces/live.ts of c1c16b694 (blob a21bfeb96); the link's own blob 66951b306
+tsc with it | exit 0 | lines 0 | 5 s
+live.c1c16b694 | Tests  4 failed | 3 passed | 7 expected fail (14) | 12 s | expected '17 of 149' to be '17 of 148';expected '68 of 600' to be '68 of 595';expected '65 of 603' to be '65 of 597'; | status lines 1 | free 2243 MB
+laid src/faces/live.ts of 4c5e89b91 (blob 27b49099b); the link's own blob 66951b306
+tsc with it | exit 0 | lines 0 | 4 s
+live.4c5e89b91 | Tests  4 failed | 3 passed | 7 expected fail (14) | 12 s | expected '17 of 149' to be '17 of 148';expected '68 of 600' to be '68 of 595';expected '65 of 603' to be '65 of 597'; | status lines 1 | free 2243 MB
+laid src/faces/live.ts of 2bad8517b (blob 2311b08c8); the link's own blob 66951b306
+tsc with it | exit 0 | lines 0 | 4 s
+live.2bad8517b | Tests  6 failed | 1 passed | 7 expected fail (14) | 12 s | expected '79 of 549' to be '64 of 549';expected '78 of 550' to be '63 of 550';expected '17 of 151' to be '17 of 148';expected '68 of 606' to be '68 of 595';expected '65 of 609' to be '65 of 597'; | status lines 1 | free 2243 MB
+laid src/faces/live.ts of 712e1c03c (blob 66951b306); the link's own blob 66951b306
+tsc with it | exit 0 | lines 0 | 5 s
+live.712e1c03c | Tests  6 failed | 1 passed | 7 expected fail (14) | 12 s | expected '79 of 549' to be '64 of 549';expected '78 of 550' to be '63 of 550';expected '17 of 151' to be '17 of 148';expected '68 of 606' to be '68 of 595';expected '65 of 609' to be '65 of 597'; | status lines 0 | free 2243 MB
+after restore: status lines 0
+END 15:49:30 HEAD 5b25f05531b308b4099f26964857a783298ea306 branch trial/donnie-headfall status lines 0 free 2235 MB
+================================================================================
+#!/bin/bash
+# B5439 (3): tests/men.pacestep on the rows' own branch tip, on the link that laid them, and on that link's tree
+# with src/faces/live.ts laid from each commit that touched it before the link. Restores the file; returns to the start branch.
+cd /home/user/workspace/carryj || exit 1
+L=/tmp/scratch/q470.log; O=/tmp/scratch/q470; mkdir -p $O; rm -f /tmp/scratch/q470.done
+BR=$(git rev-parse --abbrev-ref HEAD)
+fr() { df -m /home/user | tail -1 | awk '{print $4}'; }
+echo "start $(TZ=America/Boise date +%H:%M:%S) HEAD $(git rev-parse HEAD) branch $BR status lines $(git status --short | wc -l) free $(fr) MB pid $$" > $L
+[ "$(git status --short | wc -l)" = "0" ] || { echo "tree not clean: stop" >> $L; touch /tmp/scratch/q470.done; exit 1; }
+rd() { # name
+  t0=$(date +%s)
+  npx vitest run tests/men.pacestep.test.ts 2>&1 | sed 's/\x1b\[[0-9;]*m//g' > $O/$1.txt
+  echo "$1 | $(grep -E '^ +Tests ' $O/$1.txt | sed 's/^ *//') | $(( $(date +%s)-t0 )) s | $(grep -oE "expected '[0-9]+ of [0-9]+' to be '[0-9]+ of [0-9]+'" $O/$1.txt | tr '\n' ';') | status lines $(git status --short | wc -l) | free $(fr) MB" >> $L
+}
+for c in 68b8ae2a0 038301453; do
+  git checkout -q --detach $c >> $L 2>&1 || { echo "checkout $c failed" >> $L; continue; }
+  echo "now HEAD $(git rev-parse HEAD) status lines $(git status --short | wc -l)" >> $L
+  t0=$(date +%s); npx tsc --noEmit > $O/tsc.$c.txt 2>&1; echo "tsc on $c | exit $? | lines $(wc -l < $O/tsc.$c.txt) | $(( $(date +%s)-t0 )) s" >> $L
+  rd clean.$c
+done
+# on 038301453's tree: live.ts from each
+if [ "$(git rev-parse --short=9 HEAD)" = "038301453" ]; then
+  for v in 68b8ae2a0 85958ff03 c1c16b694 4c5e89b91 2bad8517b 712e1c03c; do
+    git show $v:src/faces/live.ts > src/faces/live.ts
+    echo "laid src/faces/live.ts of $v (blob $(git hash-object src/faces/live.ts | cut -c1-9)); the link's own blob $(git ls-tree HEAD src/faces/live.ts | awk '{print substr($3,1,9)}')" >> $L
+    t0=$(date +%s); npx tsc --noEmit > $O/tsc.live.$v.txt 2>&1; echo "tsc with it | exit $? | lines $(wc -l < $O/tsc.live.$v.txt) | $(( $(date +%s)-t0 )) s" >> $L
+    rd live.$v
+  done
+  git checkout -q -- src/faces/live.ts
+fi
+echo "after restore: status lines $(git status --short | wc -l)" >> $L
+git checkout -q $BR >> $L 2>&1
+echo "END $(TZ=America/Boise date +%H:%M:%S) HEAD $(git rev-parse HEAD) branch $(git rev-parse --abbrev-ref HEAD) status lines $(git status --short | wc -l) free $(fr) MB" >> $L
+touch /tmp/scratch/q470.done
