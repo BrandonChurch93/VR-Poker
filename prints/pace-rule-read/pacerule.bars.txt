@@ -1,0 +1,38 @@
+THE BARS OF THE PACE BUILD, written as words before anything is built (the lead's B5462 (b) and B5474 (3)).
+Written Dec 9, 2026, 4:44 PM MT. Base of the build: fc23c30843ef760924d986ce9301de1c05a9bcfe. Nothing is built at this hour.
+
+WHICH BUILD: (iii) (the turn moves by no more than the step's pace from where it was drawn on the step before) is
+stopped before it is built (Report 1347: the drawing keeps nothing between two drawings, so the turn drawn on the step
+before is a chain of up to 33 reads; the rule stands in four places of each man.ts and a third time in
+src/scenes/men/headsum.ts; more than the callers' hand-over). The build is the fall-back (ii) of B5474 (4), as I read it:
+the band stays; a drawn step that goes from held on the band's edge to free, or from free to held, moves no more than
+that step's pace from the turn the band drew on the step before.
+
+THE BARS, none moved after this hour:
+ 1. tests/men.pacestep: 0 drawn steps over the pace on every row of both men (B5474 (3)). The rows are rewritten to
+    the bar in ONE test commit, seen red on the base first: Vince's "0 of 122", "0 of 549", "0 of 550"; Donnie's four
+    rows from expected fail to plain. No pin is fitted to what the build gives; a count over 0 leaves its row red by
+    name with its number. FORESEEN for (ii), by the sum of the read (prints/pace-rule-read/pacerule.read.print.txt):
+    NOT MET, the steps of kind (1) stay.
+ 2. The rows' counts no higher than 64 and 63 for Vince cutting sip.1 and sip.2 (B5462 (b)); a lower count is taken
+    as no higher. No row of Donnie's and not Vince's rest row higher than on the base (9; 17, 68, 65, 68).
+ 3. The 15 added cases at 0: the clip's drawn step 2 of call.1, call.2, push-a-bet.1, push-a-bet.2, push-a-bet.3,
+    raise.1, raise.2 begun after the sip's steps 8 and 20, and the clip's drawn step 8 of raise.3 begun after the
+    sip's step 44, for sip.1 and for sip.2: none of them over the pace.
+ 4. The lag (mine): on the 185 starts of tests/men.pacestep, 48 drawn steps each, the build's drawn turn stands
+    behind the base's drawn turn (toward the turn of the step before) by no more than 1.00 degree on any read step.
+    The number: 0.8438 degree, the greatest lag of the sum of (iii) over the same steps
+    (prints/pace-rule-read/pacerule.sum.print.txt), and a margin of 0.16 degree for the look's second reading.
+ 5. The wrists (mine): on the nights of seeds 1987 and 2, both tiers, both joins, no wrist (hand_R, hand_L) of
+    Vince or Donnie stands more than 8.0 mm from where the base drew it on any drawn tick. The number: bar 4's 1.00
+    degree at the about 6.6 mm of wrist a degree of the shoulders that src/scenes/men/drawn.ts states, and 1.4 mm.
+ 6. The nights' traces of seeds 1987 and 2 on both tiers against the base: the count of lines that differ, by kind
+    (the clip and step; the shoulders' turn; the head's turn; a wrist), said as counts. No bar on the count itself.
+ 7. tests/men.headturn's pins untouched and 2 of 2; tests/faces.eye-disc-drawn 10 passed | 4 expected fail (14),
+    its four rows as on the base; tests/scene.men.holds 15 of 15; npx tsc --noEmit 0; the men's group whole, no row
+    red that is green on the base but the rows of bar 1.
+ 8. No test line edited but the rows of bar 1; no pin moved; no timeout lengthened; nothing named before the lead's word.
+
+THE BASE'S READS, MEASURED 4:27 to 4:33 PM MT on fc23c308: tsc 0 (4 s); tests/men.headturn 2 passed (2), 208 s;
+tests/faces.eye-disc-drawn 10 passed | 4 expected fail (14), 172 s; tests/scene.men.holds 15 passed (15), 11 s;
+tests/men.pacestep 2 failed | 12 passed | 7 expected fail (21), 13 s (79 of 549 and 78 of 550).
