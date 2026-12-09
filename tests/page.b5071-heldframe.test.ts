@@ -1,4 +1,4 @@
-// B5071 (2), B5093 (2): ROWS RED BY NAME, read and committed red before any mend. No line of src and no line of tools is changed here.
+// B5071 (2), B5093 (2): rows read and committed RED BY NAME (1e7cdbe7) before any mend; the mend (B5093 (3)) is told below.
 //
 // THE QUESTION (the lead's, for the gate of Phase 8): can the frame-by-frame recorder take a frame the page did not
 // draw (0 draw calls) for a drawn one?
@@ -52,6 +52,36 @@
 //   "window.vrPoker.still( stands once in the file". It stands twice: once as the call, once inside the words of
 //   the clip's record (its end guard's "what"). The row now counts the call ("=> window.vrPoker.still(") and reads
 //   that it stands inside stillOf. Row C was red before and after the correction.
+// THE MEND (B5093 (3), Dec 9, 2026; one commit over 1e7cdbe7: src/capture/api.ts still() alone, tools/clip.mjs, and
+//   this head). still() throws, with the frame's number, and returns no PNG: when the context is lost before the
+//   draw; when it is lost after the draw (lost during it); when the draw counted 0 calls. tools/clip.mjs draws
+//   through its one exported stillOf(), which throws "frame N is not drawn and no file is written for it: ..."; the
+//   clip stops there. No second try and no wait for the context's return (that would be another change).
+//   READ GREEN (MEASURED, one machine, software drawing, the file alone; tree 1e7cdbe7 with the mend not yet
+//   committed, its folder built anew by the stamp), 9:12:01 to 9:13:16 AM MT: 3 passed of 3, 74.53 s.
+//     A: lost before, still("room.v1", 1): 0 draw calls passed, no PNG (0 chars), threw "still(): frame 1 is not
+//        drawn: the WebGL context is lost. No picture is returned."
+//     B: lost at the first draw call of still("room.v1", 2): 80 draw calls passed, no PNG, threw "still(): frame 2
+//        is not drawn whole: the WebGL context was lost during its draw. No picture is returned."
+//     C: stillOf exported, the one call inside it; whole: a PNG; lost: "rejected: frame 1 is not drawn and no file
+//        is written for it: page.evaluate: Error: still(): frame 1 is not drawn: the WebGL context is lost. ..."
+//   THE SAME PICTURES BEFORE AND AFTER (MEASURED; frames 33 to 62 of hand.before-draw, seed 1987, room.v1, by the
+//   recorder's call on a page opened as the recorder opens it; before on 7bd3ac27's folder by the line clip.mjs
+//   held, 8:07 to 8:13 AM MT; after on the mend's folder by clip.mjs's stillOf, 9:13 to 9:17 AM MT):
+//     rough 640x360: 30 frames, 30 different pictures, 80 draw calls each; the sha256 of every frame the same
+//       before and after (30 of 30; the first 775bb780b430, the last 9f294a345ecb).
+//     film 480x270, frames 33 to 38 only: 6 different pictures, 4,641 draw calls each; 6 of 6 the same.
+//   NOT MET, NOT READ, by name:
+//     tools/clip.mjs ITSELF WAS NOT RUN on this machine: it stops before any frame ("Clip failed: Only 0.6 GB of
+//       disk is free; work.freeDiskGb asks for 5."). The 30 frames were taken by a tool outside the repo that
+//       makes the recorder's call; clip.mjs's chunks and its ffmpeg were not read with the change.
+//     Its LAST LINE on a throw ("Clip failed: frame N is not drawn ...") is STATED from the files
+//       (tools/lib/cli.mjs, main), not run.
+//     The 0-CALLS LINE is read by NO row: nothing makes a draw of 0 calls on a whole context without a switch in
+//       src, and there is none. By the files no still that ought to pass makes 0 (every still ends in the grade's
+//       quad, src/core/sampler.ts); on a drawer the stills read today made 80 (rough) and 4,641 to 4,656 (film).
+//     NO READ shows a card losing its context, or how often. The context was lost by hand in every row.
+//   The whole of tests/page.* on the mend, row by row against the base, is read after this commit and goes by mail.
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { afterEach, beforeAll, describe, expect, it } from "vitest";

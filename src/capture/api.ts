@@ -793,7 +793,16 @@ export const createStage = (o: StageOptions) => {
         name = "room.v1";
       }
       view = name;
+      // B5093 (3): a frame that is not drawn is not handed on as a picture. A draw asked while the context is lost
+      // draws nothing (three's render returns at once), and a context lost in the middle of a draw leaves a canvas
+      // that is not the frame; the canvas would still give a PNG. So the call throws, with the frame's number, and
+      // returns none. A draw of 0 calls throws as well: every still ends in the grade's quad drawn to the canvas
+      // (src/core/sampler.ts), so a drawn still holds 1 call at the least. No second try and no wait here.
+      const lostNow = () => renderer.getContext().isContextLost();
+      if (lostNow()) throw new Error(`still(): frame ${frameIndex} is not drawn: the WebGL context is lost. No picture is returned.`);
       draw(currentTick(), name === "eyes" ? null : name);
+      if (lostNow()) throw new Error(`still(): frame ${frameIndex} is not drawn whole: the WebGL context was lost during its draw. No picture is returned.`);
+      if (last.calls === 0) throw new Error(`still(): frame ${frameIndex} is not drawn: its draw made 0 draw calls. No picture is returned.`);
       return o.canvas.toDataURL("image/png");
     },
     /** The picture now on the canvas, as a PNG data address. */
