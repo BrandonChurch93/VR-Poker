@@ -1,0 +1,1399 @@
+{
+ "machine": {
+  "nvidia": "Tesla T4, 620.70.06, 15360 MiB, 3 MiB",
+  "libs": "libEGL.so.1 libEGL.so.1.1.0 libEGL_mesa.so.0 libEGL_mesa.so.0.0.0 libEGL_nvidia.so.0 libEGL_nvidia.so.620.70.06 libGLESv1_CM_nvidia.so.1 libGLESv1_CM_nvidia.so.620.70.06 libGLESv2_nvidia.so.2 libGLESv2_nvidia.so.620.70.06 libGLX_nvidia.so.0 libGLX_nvidia.so.620.70.06 libnvidia-allocator.so.1 libnvidia-allocator.so.620.70.06 libnvidia-cfg.so.1 libnvidia-cfg.so.620.70.06 libnvidia-eglcore.so.620.70.06 libnvidia-encode.so.1 libnvidia-encode.so.620.70.06 libnvidia-fbc.so.1 libnvidia-fbc.so.620.70.06 libnvidia-glcore.so.620.70.06 libnvidia-glsi.so.620.70.06 libnvidia-glvkspirv.so.620.70.06 libnvidia-gpucomp.so.620.70.06 libnvidia-ml.so.1 libnvidia-ml.so.620.70.06 libnvidia-ngx.so.1 libnvidia-ngx.so.620.70.06 libnvidia-nvvm.so.4 libnvidia-nvvm.so.620.70.06 libnvidia-opencl.so.1 libnvidia-opencl.so.620.70.06 libnvidia-opticalflow.so libnvidia-opticalflow.so.1 libnvidia-opticalflow.so.620.70.06 libnvidia-pkcs11-openssl3.so.620.70.06 libnvidia-pkcs11.so.620.70.06 libnvidia-ptxjitcompiler.so.1 libnvidia-ptxjitcompiler.so.620.70.06 libnvidia-rtcore.so.620.70.06 libnvidia-tls.so.620.70.06 libvdpau_nvidia.so.1 libvdpau_nvidia.so.620.70.06 libvulkan.so.1 libvulkan.so.1.3.239 libvulkan_intel.so libvulkan_intel_hasvk.so libvulkan_lvp.so libvulkan_radeon.so",
+  "vulkaninfo": "deviceName         = Tesla T4\n\tdriverName         = NVIDIA\n\tdeviceName         = llvmpipe (LLVM 15.0.6, 256 bits)\n\tdriverName         = llvmpipe",
+  "cpu": "4\nmodel name\t: unknown",
+  "folder": "index-Biq_BxHE.js\n{  \"commit\": \"cc39f4752\",  \"file\": \"lobby-still.png\",  \"tier",
+  "browser": "/root/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome"
+ },
+ "startedUtc": "2026-12-09 12:23:49",
+ "limitS": 900,
+ "loads": [
+  {
+   "load": "film512a",
+   "atMinute": 0.03,
+   "line": {
+    "tier": "film",
+    "top": "as the game sets it",
+    "drawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+    "sitOfferedS": 22.151,
+    "seatedS": 0.559,
+    "givenBeforeTheSeat": 95,
+    "framesAtTheSeat": 120,
+    "sets": [
+     "sal: before a frame's first callback, 78 frames given (0 at the seat), 512->512, no map yet",
+     "vince: before a frame's first callback, 78 frames given (0 at the seat), 512->512, no map yet",
+     "donnie: before a frame's first callback, 78 frames given (0 at the seat), 512->512, no map yet"
+    ],
+    "mapsAfter21": [
+     {
+      "who": "sal",
+      "cast": true,
+      "size": 512,
+      "px0": 0,
+      "pxOver0": 262144,
+      "is": "no px 0"
+     },
+     {
+      "who": "vince",
+      "cast": true,
+      "size": 512,
+      "px0": 262144,
+      "pxOver0": 0,
+      "is": "empty (0 at every px)"
+     },
+     {
+      "who": "donnie",
+      "cast": true,
+      "size": 512,
+      "px0": 262144,
+      "pxOver0": 0,
+      "is": "empty (0 at every px)"
+     }
+    ],
+    "mapsAfter120": [
+     {
+      "who": "sal",
+      "cast": true,
+      "size": 512,
+      "px0": 0,
+      "pxOver0": 262144,
+      "is": "no px 0"
+     },
+     {
+      "who": "vince",
+      "cast": true,
+      "size": 512,
+      "px0": 262144,
+      "pxOver0": 0,
+      "is": "empty (0 at every px)"
+     },
+     {
+      "who": "donnie",
+      "cast": true,
+      "size": 512,
+      "px0": 262144,
+      "pxOver0": 0,
+      "is": "empty (0 at every px)"
+     }
+    ],
+    "first": {
+     "frames": "1 to 21",
+     "n": 21,
+     "middleMs": 78.2,
+     "worstMs": 542.6,
+     "worstIsFrame": 1,
+     "leastMs": 3.6,
+     "pageOwnMiddleMs": 4,
+     "pageOwnWorstMs": 530
+    },
+    "steady": {
+     "frames": "22 to 120",
+     "n": 99,
+     "middleMs": 69.2,
+     "worstMs": 211.9,
+     "worstIsFrame": 43,
+     "leastMs": 1.8,
+     "pageOwnMiddleMs": 1.8,
+     "pageOwnWorstMs": 211.6
+    },
+    "steadyLessItsFirst": {
+     "frames": "23 to 120",
+     "n": 98,
+     "middleMs": 69.2,
+     "worstMs": 211.9,
+     "worstIsFrame": 43,
+     "leastMs": 1.8,
+     "pageOwnMiddleMs": 1.8,
+     "pageOwnWorstMs": 211.6
+    },
+    "readS": [
+     0.117,
+     0.053
+    ]
+   },
+   "seconds": 33.0,
+   "cardAfter": "4 MiB"
+  },
+  {
+   "load": "film1024a",
+   "atMinute": 0.6,
+   "line": {
+    "tier": "film",
+    "top": 1024,
+    "drawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+    "sitOfferedS": 10.502,
+    "seatedS": 0.258,
+    "givenBeforeTheSeat": 60,
+    "framesAtTheSeat": 120,
+    "sets": [
+     "sal: before a frame's first callback, 55 frames given (0 at the seat), 512->1024, no map yet",
+     "vince: before a frame's first callback, 55 frames given (0 at the seat), 512->1024, no map yet",
+     "donnie: before a frame's first callback, 55 frames given (0 at the seat), 512->1024, no map yet"
+    ],
+    "mapsAfter21": [
+     {
+      "who": "sal",
+      "cast": true,
+      "size": 1024,
+      "px0": 0,
+      "pxOver0": 1048576,
+      "is": "no px 0"
+     },
+     {
+      "who": "vince",
+      "cast": true,
+      "size": 1024,
+      "px0": 0,
+      "pxOver0": 1048576,
+      "is": "no px 0"
+     },
+     {
+      "who": "donnie",
+      "cast": true,
+      "size": 1024,
+      "px0": 0,
+      "pxOver0": 1048576,
+      "is": "no px 0"
+     }
+    ],
+    "mapsAfter120": [
+     {
+      "who": "sal",
+      "cast": true,
+      "size": 1024,
+      "px0": 0,
+      "pxOver0": 1048576,
+      "is": "no px 0"
+     },
+     {
+      "who": "vince",
+      "cast": true,
+      "size": 1024,
+      "px0": 0,
+      "pxOver0": 1048576,
+      "is": "no px 0"
+     },
+     {
+      "who": "donnie",
+      "cast": true,
+      "size": 1024,
+      "px0": 0,
+      "pxOver0": 1048576,
+      "is": "no px 0"
+     }
+    ],
+    "first": {
+     "frames": "1 to 21",
+     "n": 21,
+     "middleMs": 72.4,
+     "worstMs": 274.5,
+     "worstIsFrame": 1,
+     "leastMs": 4.7,
+     "pageOwnMiddleMs": 3.5,
+     "pageOwnWorstMs": 241.5
+    },
+    "steady": {
+     "frames": "22 to 120",
+     "n": 99,
+     "middleMs": 69.9,
+     "worstMs": 207.8,
+     "worstIsFrame": 43,
+     "leastMs": 2.2,
+     "pageOwnMiddleMs": 1.9,
+     "pageOwnWorstMs": 197.4
+    },
+    "steadyLessItsFirst": {
+     "frames": "23 to 120",
+     "n": 98,
+     "middleMs": 69.9,
+     "worstMs": 207.8,
+     "worstIsFrame": 43,
+     "leastMs": 2.2,
+     "pageOwnMiddleMs": 1.9,
+     "pageOwnWorstMs": 193.8
+    },
+    "readS": [
+     0.192,
+     0.162
+    ]
+   },
+   "seconds": 20.9,
+   "cardAfter": "4 MiB"
+  },
+  {
+   "load": "film2048a",
+   "atMinute": 0.97,
+   "line": {
+    "tier": "film",
+    "top": 2048,
+    "drawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+    "sitOfferedS": 10.464,
+    "seatedS": 0.012,
+    "givenBeforeTheSeat": 60,
+    "framesAtTheSeat": 120,
+    "sets": [
+     "sal: before a frame's first callback, 56 frames given (0 at the seat), 512->2048, no map yet",
+     "vince: before a frame's first callback, 56 frames given (0 at the seat), 512->2048, no map yet",
+     "donnie: before a frame's first callback, 56 frames given (0 at the seat), 512->2048, no map yet"
+    ],
+    "mapsAfter21": [
+     {
+      "who": "sal",
+      "cast": true,
+      "size": 2048,
+      "px0": 0,
+      "pxOver0": 4194304,
+      "is": "no px 0"
+     },
+     {
+      "who": "vince",
+      "cast": true,
+      "size": 2048,
+      "px0": 0,
+      "pxOver0": 4194304,
+      "is": "no px 0"
+     },
+     {
+      "who": "donnie",
+      "cast": true,
+      "size": 2048,
+      "px0": 0,
+      "pxOver0": 4194304,
+      "is": "no px 0"
+     }
+    ],
+    "mapsAfter120": [
+     {
+      "who": "sal",
+      "cast": true,
+      "size": 2048,
+      "px0": 0,
+      "pxOver0": 4194304,
+      "is": "no px 0"
+     },
+     {
+      "who": "vince",
+      "cast": true,
+      "size": 2048,
+      "px0": 0,
+      "pxOver0": 4194304,
+      "is": "no px 0"
+     },
+     {
+      "who": "donnie",
+      "cast": true,
+      "size": 2048,
+      "px0": 0,
+      "pxOver0": 4194304,
+      "is": "no px 0"
+     }
+    ],
+    "first": {
+     "frames": "1 to 21",
+     "n": 21,
+     "middleMs": 70.3,
+     "worstMs": 264.8,
+     "worstIsFrame": 1,
+     "leastMs": 4.5,
+     "pageOwnMiddleMs": 4.2,
+     "pageOwnWorstMs": 233.2
+    },
+    "steady": {
+     "frames": "22 to 120",
+     "n": 99,
+     "middleMs": 71.3,
+     "worstMs": 248.1,
+     "worstIsFrame": 22,
+     "leastMs": 1.7,
+     "pageOwnMiddleMs": 1.8,
+     "pageOwnWorstMs": 226.8
+    },
+    "steadyLessItsFirst": {
+     "frames": "23 to 120",
+     "n": 98,
+     "middleMs": 71.3,
+     "worstMs": 197.9,
+     "worstIsFrame": 42,
+     "leastMs": 1.7,
+     "pageOwnMiddleMs": 1.8,
+     "pageOwnWorstMs": 197.6
+    },
+    "readS": [
+     0.39,
+     0.424
+    ]
+   },
+   "seconds": 21.2,
+   "cardAfter": "4 MiB"
+  },
+  {
+   "load": "reload1",
+   "atMinute": 1.35,
+   "line": {
+    "mode": "reload",
+    "bar": "none judged here; the row's bar of 5 s is not moved and the row is not retaken",
+    "reloads": [
+     {
+      "tier": "film",
+      "sitOfferedS": 10.226,
+      "drawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+      "commitS": 0.327
+     },
+     {
+      "tier": "rough",
+      "sitOfferedS": 13.428,
+      "drawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+      "commitS": 0.12
+     }
+    ]
+   },
+   "seconds": 29.9,
+   "cardAfter": "4 MiB"
+  },
+  {
+   "load": "rough512",
+   "atMinute": 1.87,
+   "line": {
+    "tier": "rough",
+    "top": "as the game sets it",
+    "drawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+    "sitOfferedS": 5.49,
+    "seatedS": 0.006,
+    "givenBeforeTheSeat": 61,
+    "framesAtTheSeat": 120,
+    "sets": [
+     "sal: before a frame's first callback, 42 frames given (0 at the seat), 512->512, no map yet",
+     "vince: before a frame's first callback, 42 frames given (0 at the seat), 512->512, no map yet",
+     "donnie: before a frame's first callback, 42 frames given (0 at the seat), 512->512, no map yet"
+    ],
+    "mapsAfter21": [
+     {
+      "who": "sal",
+      "cast": false,
+      "px0": "not made yet",
+      "pxOver0": null
+     },
+     {
+      "who": "vince",
+      "cast": false,
+      "px0": "not made yet",
+      "pxOver0": null
+     },
+     {
+      "who": "donnie",
+      "cast": false,
+      "px0": "not made yet",
+      "pxOver0": null
+     }
+    ],
+    "mapsAfter120": [
+     {
+      "who": "sal",
+      "cast": false,
+      "px0": "not made yet",
+      "pxOver0": null
+     },
+     {
+      "who": "vince",
+      "cast": false,
+      "px0": "not made yet",
+      "pxOver0": null
+     },
+     {
+      "who": "donnie",
+      "cast": false,
+      "px0": "not made yet",
+      "pxOver0": null
+     }
+    ],
+    "first": {
+     "frames": "1 to 21",
+     "n": 21,
+     "middleMs": 17.3,
+     "worstMs": 173.7,
+     "worstIsFrame": 1,
+     "leastMs": 1.9,
+     "pageOwnMiddleMs": 3.5,
+     "pageOwnWorstMs": 163.9
+    },
+    "steady": {
+     "frames": "22 to 120",
+     "n": 99,
+     "middleMs": 16.6,
+     "worstMs": 73.4,
+     "worstIsFrame": 47,
+     "leastMs": 1.8,
+     "pageOwnMiddleMs": 7.1,
+     "pageOwnWorstMs": 63.8
+    },
+    "steadyLessItsFirst": {
+     "frames": "23 to 120",
+     "n": 98,
+     "middleMs": 16.6,
+     "worstMs": 73.4,
+     "worstIsFrame": 47,
+     "leastMs": 1.8,
+     "pageOwnMiddleMs": 7.1,
+     "pageOwnWorstMs": 63.8
+    },
+    "readS": [
+     0.028,
+     0.008
+    ]
+   },
+   "seconds": 9.3,
+   "cardAfter": "4 MiB"
+  },
+  {
+   "load": "rough1024",
+   "atMinute": 2.04,
+   "line": {
+    "tier": "rough",
+    "top": 1024,
+    "drawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+    "sitOfferedS": 5.739,
+    "seatedS": 0.005,
+    "givenBeforeTheSeat": 66,
+    "framesAtTheSeat": 120,
+    "sets": [
+     "sal: before a frame's first callback, 39 frames given (0 at the seat), 512->1024, no map yet",
+     "vince: before a frame's first callback, 39 frames given (0 at the seat), 512->1024, no map yet",
+     "donnie: before a frame's first callback, 39 frames given (0 at the seat), 512->1024, no map yet"
+    ],
+    "mapsAfter21": [
+     {
+      "who": "sal",
+      "cast": false,
+      "px0": "not made yet",
+      "pxOver0": null
+     },
+     {
+      "who": "vince",
+      "cast": false,
+      "px0": "not made yet",
+      "pxOver0": null
+     },
+     {
+      "who": "donnie",
+      "cast": false,
+      "px0": "not made yet",
+      "pxOver0": null
+     }
+    ],
+    "mapsAfter120": [
+     {
+      "who": "sal",
+      "cast": false,
+      "px0": "not made yet",
+      "pxOver0": null
+     },
+     {
+      "who": "vince",
+      "cast": false,
+      "px0": "not made yet",
+      "pxOver0": null
+     },
+     {
+      "who": "donnie",
+      "cast": false,
+      "px0": "not made yet",
+      "pxOver0": null
+     }
+    ],
+    "first": {
+     "frames": "1 to 21",
+     "n": 21,
+     "middleMs": 16.8,
+     "worstMs": 180.3,
+     "worstIsFrame": 2,
+     "leastMs": 1,
+     "pageOwnMiddleMs": 1.9,
+     "pageOwnWorstMs": 176
+    },
+    "steady": {
+     "frames": "22 to 120",
+     "n": 99,
+     "middleMs": 16.7,
+     "worstMs": 52,
+     "worstIsFrame": 60,
+     "leastMs": 7.2,
+     "pageOwnMiddleMs": 6.7,
+     "pageOwnWorstMs": 48.9
+    },
+    "steadyLessItsFirst": {
+     "frames": "23 to 120",
+     "n": 98,
+     "middleMs": 16.7,
+     "worstMs": 52,
+     "worstIsFrame": 60,
+     "leastMs": 7.2,
+     "pageOwnMiddleMs": 6.7,
+     "pageOwnWorstMs": 48.9
+    },
+    "readS": [
+     0.011,
+     0.007
+    ]
+   },
+   "seconds": 9.4,
+   "cardAfter": "4 MiB"
+  },
+  {
+   "load": "rough2048",
+   "atMinute": 2.22,
+   "line": {
+    "tier": "rough",
+    "top": 2048,
+    "drawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+    "sitOfferedS": 5.561,
+    "seatedS": 0.009,
+    "givenBeforeTheSeat": 59,
+    "framesAtTheSeat": 120,
+    "sets": [
+     "sal: before a frame's first callback, 39 frames given (0 at the seat), 512->2048, no map yet",
+     "vince: before a frame's first callback, 39 frames given (0 at the seat), 512->2048, no map yet",
+     "donnie: before a frame's first callback, 39 frames given (0 at the seat), 512->2048, no map yet"
+    ],
+    "mapsAfter21": [
+     {
+      "who": "sal",
+      "cast": false,
+      "px0": "not made yet",
+      "pxOver0": null
+     },
+     {
+      "who": "vince",
+      "cast": false,
+      "px0": "not made yet",
+      "pxOver0": null
+     },
+     {
+      "who": "donnie",
+      "cast": false,
+      "px0": "not made yet",
+      "pxOver0": null
+     }
+    ],
+    "mapsAfter120": [
+     {
+      "who": "sal",
+      "cast": false,
+      "px0": "not made yet",
+      "pxOver0": null
+     },
+     {
+      "who": "vince",
+      "cast": false,
+      "px0": "not made yet",
+      "pxOver0": null
+     },
+     {
+      "who": "donnie",
+      "cast": false,
+      "px0": "not made yet",
+      "pxOver0": null
+     }
+    ],
+    "first": {
+     "frames": "1 to 21",
+     "n": 21,
+     "middleMs": 16.7,
+     "worstMs": 286.8,
+     "worstIsFrame": 1,
+     "leastMs": 2,
+     "pageOwnMiddleMs": 2.4,
+     "pageOwnWorstMs": 137.4
+    },
+    "steady": {
+     "frames": "22 to 120",
+     "n": 99,
+     "middleMs": 16.7,
+     "worstMs": 79.4,
+     "worstIsFrame": 61,
+     "leastMs": 7.8,
+     "pageOwnMiddleMs": 7,
+     "pageOwnWorstMs": 76.3
+    },
+    "steadyLessItsFirst": {
+     "frames": "23 to 120",
+     "n": 98,
+     "middleMs": 16.7,
+     "worstMs": 79.4,
+     "worstIsFrame": 61,
+     "leastMs": 7.8,
+     "pageOwnMiddleMs": 7,
+     "pageOwnWorstMs": 76.3
+    },
+    "readS": [
+     0.014,
+     0.006
+    ]
+   },
+   "seconds": 9.3,
+   "cardAfter": "4 MiB"
+  },
+  {
+   "load": "film512b",
+   "atMinute": 2.4,
+   "line": {
+    "tier": "film",
+    "top": "as the game sets it",
+    "drawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+    "sitOfferedS": 10.56,
+    "seatedS": 0.007,
+    "givenBeforeTheSeat": 72,
+    "framesAtTheSeat": 120,
+    "sets": [
+     "sal: before a frame's first callback, 57 frames given (0 at the seat), 512->512, no map yet",
+     "vince: before a frame's first callback, 57 frames given (0 at the seat), 512->512, no map yet",
+     "donnie: before a frame's first callback, 57 frames given (0 at the seat), 512->512, no map yet"
+    ],
+    "mapsAfter21": [
+     {
+      "who": "sal",
+      "cast": true,
+      "size": 512,
+      "px0": 0,
+      "pxOver0": 262144,
+      "is": "no px 0"
+     },
+     {
+      "who": "vince",
+      "cast": true,
+      "size": 512,
+      "px0": 0,
+      "pxOver0": 262144,
+      "is": "no px 0"
+     },
+     {
+      "who": "donnie",
+      "cast": true,
+      "size": 512,
+      "px0": 0,
+      "pxOver0": 262144,
+      "is": "no px 0"
+     }
+    ],
+    "mapsAfter120": [
+     {
+      "who": "sal",
+      "cast": true,
+      "size": 512,
+      "px0": 0,
+      "pxOver0": 262144,
+      "is": "no px 0"
+     },
+     {
+      "who": "vince",
+      "cast": true,
+      "size": 512,
+      "px0": 0,
+      "pxOver0": 262144,
+      "is": "no px 0"
+     },
+     {
+      "who": "donnie",
+      "cast": true,
+      "size": 512,
+      "px0": 0,
+      "pxOver0": 262144,
+      "is": "no px 0"
+     }
+    ],
+    "first": {
+     "frames": "1 to 21",
+     "n": 21,
+     "middleMs": 72,
+     "worstMs": 348.9,
+     "worstIsFrame": 1,
+     "leastMs": 3,
+     "pageOwnMiddleMs": 3.9,
+     "pageOwnWorstMs": 250.9
+    },
+    "steady": {
+     "frames": "22 to 120",
+     "n": 99,
+     "middleMs": 65.9,
+     "worstMs": 350.6,
+     "worstIsFrame": 68,
+     "leastMs": 2,
+     "pageOwnMiddleMs": 1.8,
+     "pageOwnWorstMs": 350
+    },
+    "steadyLessItsFirst": {
+     "frames": "23 to 120",
+     "n": 98,
+     "middleMs": 65.9,
+     "worstMs": 350.6,
+     "worstIsFrame": 68,
+     "leastMs": 2,
+     "pageOwnMiddleMs": 1.8,
+     "pageOwnWorstMs": 350
+    },
+    "readS": [
+     0.053,
+     0.083
+    ]
+   },
+   "seconds": 21.1,
+   "cardAfter": "4 MiB"
+  },
+  {
+   "load": "film1024b",
+   "atMinute": 2.76,
+   "line": {
+    "tier": "film",
+    "top": 1024,
+    "drawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+    "sitOfferedS": 10.939,
+    "seatedS": 0.007,
+    "givenBeforeTheSeat": 70,
+    "framesAtTheSeat": 120,
+    "sets": [
+     "sal: before a frame's first callback, 57 frames given (0 at the seat), 512->1024, no map yet",
+     "vince: before a frame's first callback, 57 frames given (0 at the seat), 512->1024, no map yet",
+     "donnie: before a frame's first callback, 57 frames given (0 at the seat), 512->1024, no map yet"
+    ],
+    "mapsAfter21": [
+     {
+      "who": "sal",
+      "cast": true,
+      "size": 1024,
+      "px0": 0,
+      "pxOver0": 1048576,
+      "is": "no px 0"
+     },
+     {
+      "who": "vince",
+      "cast": true,
+      "size": 1024,
+      "px0": 0,
+      "pxOver0": 1048576,
+      "is": "no px 0"
+     },
+     {
+      "who": "donnie",
+      "cast": true,
+      "size": 1024,
+      "px0": 0,
+      "pxOver0": 1048576,
+      "is": "no px 0"
+     }
+    ],
+    "mapsAfter120": [
+     {
+      "who": "sal",
+      "cast": true,
+      "size": 1024,
+      "px0": 0,
+      "pxOver0": 1048576,
+      "is": "no px 0"
+     },
+     {
+      "who": "vince",
+      "cast": true,
+      "size": 1024,
+      "px0": 0,
+      "pxOver0": 1048576,
+      "is": "no px 0"
+     },
+     {
+      "who": "donnie",
+      "cast": true,
+      "size": 1024,
+      "px0": 0,
+      "pxOver0": 1048576,
+      "is": "no px 0"
+     }
+    ],
+    "first": {
+     "frames": "1 to 21",
+     "n": 21,
+     "middleMs": 79.5,
+     "worstMs": 248.9,
+     "worstIsFrame": 1,
+     "leastMs": 3.7,
+     "pageOwnMiddleMs": 3.4,
+     "pageOwnWorstMs": 244.1
+    },
+    "steady": {
+     "frames": "22 to 120",
+     "n": 99,
+     "middleMs": 68.2,
+     "worstMs": 210.4,
+     "worstIsFrame": 47,
+     "leastMs": 2.1,
+     "pageOwnMiddleMs": 1.9,
+     "pageOwnWorstMs": 210.1
+    },
+    "steadyLessItsFirst": {
+     "frames": "23 to 120",
+     "n": 98,
+     "middleMs": 68.2,
+     "worstMs": 210.4,
+     "worstIsFrame": 47,
+     "leastMs": 2.1,
+     "pageOwnMiddleMs": 1.9,
+     "pageOwnWorstMs": 210.1
+    },
+    "readS": [
+     0.178,
+     0.14
+    ]
+   },
+   "seconds": 21.4,
+   "cardAfter": "4 MiB"
+  },
+  {
+   "load": "film2048b",
+   "atMinute": 3.14,
+   "line": {
+    "tier": "film",
+    "top": 2048,
+    "drawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+    "sitOfferedS": 10.839,
+    "seatedS": 0.011,
+    "givenBeforeTheSeat": 76,
+    "framesAtTheSeat": 120,
+    "sets": [
+     "sal: before a frame's first callback, 61 frames given (0 at the seat), 512->2048, no map yet",
+     "vince: before a frame's first callback, 61 frames given (0 at the seat), 512->2048, no map yet",
+     "donnie: before a frame's first callback, 61 frames given (0 at the seat), 512->2048, no map yet"
+    ],
+    "mapsAfter21": [
+     {
+      "who": "sal",
+      "cast": true,
+      "size": 2048,
+      "px0": 0,
+      "pxOver0": 4194304,
+      "is": "no px 0"
+     },
+     {
+      "who": "vince",
+      "cast": true,
+      "size": 2048,
+      "px0": 0,
+      "pxOver0": 4194304,
+      "is": "no px 0"
+     },
+     {
+      "who": "donnie",
+      "cast": true,
+      "size": 2048,
+      "px0": 0,
+      "pxOver0": 4194304,
+      "is": "no px 0"
+     }
+    ],
+    "mapsAfter120": [
+     {
+      "who": "sal",
+      "cast": true,
+      "size": 2048,
+      "px0": 0,
+      "pxOver0": 4194304,
+      "is": "no px 0"
+     },
+     {
+      "who": "vince",
+      "cast": true,
+      "size": 2048,
+      "px0": 0,
+      "pxOver0": 4194304,
+      "is": "no px 0"
+     },
+     {
+      "who": "donnie",
+      "cast": true,
+      "size": 2048,
+      "px0": 0,
+      "pxOver0": 4194304,
+      "is": "no px 0"
+     }
+    ],
+    "first": {
+     "frames": "1 to 21",
+     "n": 21,
+     "middleMs": 68.1,
+     "worstMs": 289.5,
+     "worstIsFrame": 1,
+     "leastMs": 4.5,
+     "pageOwnMiddleMs": 4,
+     "pageOwnWorstMs": 277.8
+    },
+    "steady": {
+     "frames": "22 to 120",
+     "n": 99,
+     "middleMs": 71.7,
+     "worstMs": 253.7,
+     "worstIsFrame": 43,
+     "leastMs": 1.9,
+     "pageOwnMiddleMs": 1.9,
+     "pageOwnWorstMs": 253.2
+    },
+    "steadyLessItsFirst": {
+     "frames": "23 to 120",
+     "n": 98,
+     "middleMs": 71.7,
+     "worstMs": 253.7,
+     "worstIsFrame": 43,
+     "leastMs": 1.9,
+     "pageOwnMiddleMs": 1.9,
+     "pageOwnWorstMs": 253.2
+    },
+    "readS": [
+     0.561,
+     0.497
+    ]
+   },
+   "seconds": 22.5,
+   "cardAfter": "4 MiB"
+  },
+  {
+   "load": "reload2",
+   "atMinute": 3.53,
+   "line": {
+    "mode": "reload",
+    "bar": "none judged here; the row's bar of 5 s is not moved and the row is not retaken",
+    "reloads": [
+     {
+      "tier": "film",
+      "sitOfferedS": 10.557,
+      "drawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+      "commitS": 0.271
+     },
+     {
+      "tier": "rough",
+      "sitOfferedS": 5.171,
+      "drawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+      "commitS": 0.07
+     }
+    ]
+   },
+   "seconds": 21.9,
+   "cardAfter": "4 MiB"
+  },
+  {
+   "load": "film512c",
+   "atMinute": 3.91,
+   "line": {
+    "tier": "film",
+    "top": "as the game sets it",
+    "drawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+    "sitOfferedS": 10.913,
+    "seatedS": 0.262,
+    "givenBeforeTheSeat": 60,
+    "framesAtTheSeat": 120,
+    "sets": [
+     "sal: before a frame's first callback, 54 frames given (0 at the seat), 512->512, no map yet",
+     "vince: before a frame's first callback, 54 frames given (0 at the seat), 512->512, no map yet",
+     "donnie: before a frame's first callback, 54 frames given (0 at the seat), 512->512, no map yet"
+    ],
+    "mapsAfter21": [
+     {
+      "who": "sal",
+      "cast": true,
+      "size": 512,
+      "px0": 0,
+      "pxOver0": 262144,
+      "is": "no px 0"
+     },
+     {
+      "who": "vince",
+      "cast": true,
+      "size": 512,
+      "px0": 0,
+      "pxOver0": 262144,
+      "is": "no px 0"
+     },
+     {
+      "who": "donnie",
+      "cast": true,
+      "size": 512,
+      "px0": 0,
+      "pxOver0": 262144,
+      "is": "no px 0"
+     }
+    ],
+    "mapsAfter120": [
+     {
+      "who": "sal",
+      "cast": true,
+      "size": 512,
+      "px0": 0,
+      "pxOver0": 262144,
+      "is": "no px 0"
+     },
+     {
+      "who": "vince",
+      "cast": true,
+      "size": 512,
+      "px0": 0,
+      "pxOver0": 262144,
+      "is": "no px 0"
+     },
+     {
+      "who": "donnie",
+      "cast": true,
+      "size": 512,
+      "px0": 0,
+      "pxOver0": 262144,
+      "is": "no px 0"
+     }
+    ],
+    "first": {
+     "frames": "1 to 21",
+     "n": 21,
+     "middleMs": 70.3,
+     "worstMs": 254.5,
+     "worstIsFrame": 1,
+     "leastMs": 3.9,
+     "pageOwnMiddleMs": 3.4,
+     "pageOwnWorstMs": 249.1
+    },
+    "steady": {
+     "frames": "22 to 120",
+     "n": 99,
+     "middleMs": 69.6,
+     "worstMs": 228.6,
+     "worstIsFrame": 43,
+     "leastMs": 1.6,
+     "pageOwnMiddleMs": 1.8,
+     "pageOwnWorstMs": 212.1
+    },
+    "steadyLessItsFirst": {
+     "frames": "23 to 120",
+     "n": 98,
+     "middleMs": 69.6,
+     "worstMs": 228.6,
+     "worstIsFrame": 43,
+     "leastMs": 1.6,
+     "pageOwnMiddleMs": 1.8,
+     "pageOwnWorstMs": 212.1
+    },
+    "readS": [
+     0.099,
+     0.069
+    ]
+   },
+   "seconds": 21.0,
+   "cardAfter": "4 MiB"
+  },
+  {
+   "load": "film1024c",
+   "atMinute": 4.27,
+   "line": {
+    "tier": "film",
+    "top": 1024,
+    "drawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+    "sitOfferedS": 10.692,
+    "seatedS": 0.276,
+    "givenBeforeTheSeat": 62,
+    "framesAtTheSeat": 120,
+    "sets": [
+     "sal: before a frame's first callback, 56 frames given (0 at the seat), 512->1024, no map yet",
+     "vince: before a frame's first callback, 56 frames given (0 at the seat), 512->1024, no map yet",
+     "donnie: before a frame's first callback, 56 frames given (0 at the seat), 512->1024, no map yet"
+    ],
+    "mapsAfter21": [
+     {
+      "who": "sal",
+      "cast": true,
+      "size": 1024,
+      "px0": 0,
+      "pxOver0": 1048576,
+      "is": "no px 0"
+     },
+     {
+      "who": "vince",
+      "cast": true,
+      "size": 1024,
+      "px0": 0,
+      "pxOver0": 1048576,
+      "is": "no px 0"
+     },
+     {
+      "who": "donnie",
+      "cast": true,
+      "size": 1024,
+      "px0": 0,
+      "pxOver0": 1048576,
+      "is": "no px 0"
+     }
+    ],
+    "mapsAfter120": [
+     {
+      "who": "sal",
+      "cast": true,
+      "size": 1024,
+      "px0": 0,
+      "pxOver0": 1048576,
+      "is": "no px 0"
+     },
+     {
+      "who": "vince",
+      "cast": true,
+      "size": 1024,
+      "px0": 0,
+      "pxOver0": 1048576,
+      "is": "no px 0"
+     },
+     {
+      "who": "donnie",
+      "cast": true,
+      "size": 1024,
+      "px0": 0,
+      "pxOver0": 1048576,
+      "is": "no px 0"
+     }
+    ],
+    "first": {
+     "frames": "1 to 21",
+     "n": 21,
+     "middleMs": 69.8,
+     "worstMs": 268.9,
+     "worstIsFrame": 1,
+     "leastMs": 4.7,
+     "pageOwnMiddleMs": 3.9,
+     "pageOwnWorstMs": 237.6
+    },
+    "steady": {
+     "frames": "22 to 120",
+     "n": 99,
+     "middleMs": 68.3,
+     "worstMs": 261.3,
+     "worstIsFrame": 112,
+     "leastMs": 2.2,
+     "pageOwnMiddleMs": 1.9,
+     "pageOwnWorstMs": 259.7
+    },
+    "steadyLessItsFirst": {
+     "frames": "23 to 120",
+     "n": 98,
+     "middleMs": 68.3,
+     "worstMs": 261.3,
+     "worstIsFrame": 112,
+     "leastMs": 2.2,
+     "pageOwnMiddleMs": 1.9,
+     "pageOwnWorstMs": 259.7
+    },
+    "readS": [
+     0.161,
+     0.264
+    ]
+   },
+   "seconds": 21.5,
+   "cardAfter": "4 MiB"
+  },
+  {
+   "load": "film2048c",
+   "atMinute": 4.65,
+   "line": {
+    "tier": "film",
+    "top": 2048,
+    "drawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+    "sitOfferedS": 11.655,
+    "seatedS": 0.01,
+    "givenBeforeTheSeat": 65,
+    "framesAtTheSeat": 120,
+    "sets": [
+     "sal: before a frame's first callback, 55 frames given (0 at the seat), 512->2048, no map yet",
+     "vince: before a frame's first callback, 55 frames given (0 at the seat), 512->2048, no map yet",
+     "donnie: before a frame's first callback, 55 frames given (0 at the seat), 512->2048, no map yet"
+    ],
+    "mapsAfter21": [
+     {
+      "who": "sal",
+      "cast": true,
+      "size": 2048,
+      "px0": 0,
+      "pxOver0": 4194304,
+      "is": "no px 0"
+     },
+     {
+      "who": "vince",
+      "cast": true,
+      "size": 2048,
+      "px0": 0,
+      "pxOver0": 4194304,
+      "is": "no px 0"
+     },
+     {
+      "who": "donnie",
+      "cast": true,
+      "size": 2048,
+      "px0": 0,
+      "pxOver0": 4194304,
+      "is": "no px 0"
+     }
+    ],
+    "mapsAfter120": [
+     {
+      "who": "sal",
+      "cast": true,
+      "size": 2048,
+      "px0": 0,
+      "pxOver0": 4194304,
+      "is": "no px 0"
+     },
+     {
+      "who": "vince",
+      "cast": true,
+      "size": 2048,
+      "px0": 0,
+      "pxOver0": 4194304,
+      "is": "no px 0"
+     },
+     {
+      "who": "donnie",
+      "cast": true,
+      "size": 2048,
+      "px0": 0,
+      "pxOver0": 4194304,
+      "is": "no px 0"
+     }
+    ],
+    "first": {
+     "frames": "1 to 21",
+     "n": 21,
+     "middleMs": 67.2,
+     "worstMs": 245.4,
+     "worstIsFrame": 1,
+     "leastMs": 3.4,
+     "pageOwnMiddleMs": 3.5,
+     "pageOwnWorstMs": 237.1
+    },
+    "steady": {
+     "frames": "22 to 120",
+     "n": 99,
+     "middleMs": 72.3,
+     "worstMs": 220.3,
+     "worstIsFrame": 22,
+     "leastMs": 1.9,
+     "pageOwnMiddleMs": 1.8,
+     "pageOwnWorstMs": 215.4
+    },
+    "steadyLessItsFirst": {
+     "frames": "23 to 120",
+     "n": 98,
+     "middleMs": 72.3,
+     "worstMs": 216.4,
+     "worstIsFrame": 46,
+     "leastMs": 1.9,
+     "pageOwnMiddleMs": 1.8,
+     "pageOwnWorstMs": 212.9
+    },
+    "readS": [
+     0.384,
+     0.624
+    ]
+   },
+   "seconds": 22.4,
+   "cardAfter": "4 MiB"
+  },
+  {
+   "load": "reload3",
+   "atMinute": 5.04,
+   "line": {
+    "mode": "reload",
+    "bar": "none judged here; the row's bar of 5 s is not moved and the row is not retaken",
+    "reloads": [
+     {
+      "tier": "film",
+      "sitOfferedS": 10.494,
+      "drawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+      "commitS": 0.592
+     },
+     {
+      "tier": "rough",
+      "sitOfferedS": 5.335,
+      "drawer": "ANGLE (NVIDIA, Vulkan 1.4.357 (NVIDIA Tesla T4 (0x00001EB8)), NVIDIA)",
+      "commitS": 0.07
+     }
+    ]
+   },
+   "seconds": 22.1,
+   "cardAfter": "4 MiB"
+  }
+ ],
+ "volumeBefore": [
+  [
+   "/cardparts7.json",
+   3548
+  ],
+  [
+   "/cardparts8.json",
+   42127
+  ],
+  [
+   "/cardread.json",
+   3870
+  ],
+  [
+   "/cardread2.json",
+   9124
+  ],
+  [
+   "/cardread3.json",
+   7969
+  ],
+  [
+   "/cardread4.json",
+   23372
+  ],
+  [
+   "/cardread5.json",
+   6633
+  ],
+  [
+   "/cardread6.json",
+   6635
+  ]
+ ],
+ "minutes": 5.43,
+ "browserStderr": "",
+ "endedUtc": "2026-12-09 12:29:14",
+ "secondsOnTheCard": 325.5,
+ "volumeRemoved": [
+  "/eleven20.json"
+ ],
+ "volumeAfter": [
+  [
+   "/cardparts7.json",
+   3548
+  ],
+  [
+   "/cardparts8.json",
+   42127
+  ],
+  [
+   "/cardread.json",
+   3870
+  ],
+  [
+   "/cardread2.json",
+   9124
+  ],
+  [
+   "/cardread3.json",
+   7969
+  ],
+  [
+   "/cardread4.json",
+   23372
+  ],
+  [
+   "/cardread5.json",
+   6633
+  ],
+  [
+   "/cardread6.json",
+   6635
+  ]
+ ],
+ "minutesWithCleanup": 5.43,
+ "secondsOnTheCardWithCleanup": 326.0
+}

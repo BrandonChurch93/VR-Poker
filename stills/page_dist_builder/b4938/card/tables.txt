@@ -1,0 +1,67 @@
+MAPS (who, size, px at 0, px over 0, [lit, partly], copy [0, far, between], cast)
+  film1024a after 21 [('sal', 1024, 0, 1048576, [1048576, 0], [0, 622205, 426371, 13930481, 16777209], True), ('vince', 1024, 0, 1048576, [1048576, 0], [0, 827337, 221239, 13460893, 16777214], True), ('donnie', 1024, 0, 1048576, [1048576, 0], [0, 821465, 227111, 13726525, 16777212], True)]
+  film1024a after 120 [('sal', 1024, 0, 1048576, [1048576, 0], [0, 630580, 417996, 13962036, 16777214], True), ('vince', 1024, 0, 1048576, [1048576, 0], [0, 821045, 227531, 13387757, 16777212], True), ('donnie', 1024, 0, 1048576, [1048576, 0], [0, 820042, 228534, 13711927, 16777210], True)]
+  film1024b after 21 [('sal', 1024, 0, 1048576, [1048576, 0], [0, 622205, 426371, 13930481, 16777209], True), ('vince', 1024, 0, 1048576, [1048576, 0], [0, 827337, 221239, 13460391, 16777214], True), ('donnie', 1024, 0, 1048576, [1048576, 0], [0, 821380, 227196, 13726199, 16777212], True)]
+  film1024b after 120 [('sal', 1024, 0, 1048576, [1048576, 0], [0, 630406, 418170, 13962036, 16777214], True), ('vince', 1024, 0, 1048576, [1048576, 0], [0, 821045, 227531, 13387757, 16777212], True), ('donnie', 1024, 0, 1048576, [1048576, 0], [0, 820042, 228534, 13711927, 16777210], True)]
+  film1024c after 21 [('sal', 1024, 0, 1048576, [1048576, 0], [0, 622205, 426371, 13930481, 16777209], True), ('vince', 1024, 0, 1048576, [1048576, 0], [0, 827337, 221239, 13460391, 16777214], True), ('donnie', 1024, 0, 1048576, [1048576, 0], [0, 821380, 227196, 13726199, 16777212], True)]
+  film1024c after 120 [('sal', 1024, 0, 1048576, [1048576, 0], [0, 630798, 417778, 14002445, 16777214], True), ('vince', 1024, 0, 1048576, [1048576, 0], [0, 820948, 227628, 13387194, 16777201], True), ('donnie', 1024, 0, 1048576, [1048576, 0], [0, 819566, 229010, 13708513, 16777213], True)]
+  film2048a after 21 [('sal', 2048, 0, 4194304, [4194304, 0], [0, 2488655, 1705649, 13936389, 16777214], True), ('vince', 2048, 0, 4194304, [4194304, 0], [0, 3309345, 884959, 13454949, 16777214], True), ('donnie', 2048, 0, 4194304, [4194304, 0], [0, 3285488, 908816, 13726123, 16777214], True)]
+  film2048a after 120 [('sal', 2048, 0, 4194304, [4194304, 0], [0, 2522872, 1671432, 13925806, 16777214], True), ('vince', 2048, 0, 4194304, [4194304, 0], [0, 3283680, 910624, 13383072, 16777214], True), ('donnie', 2048, 0, 4194304, [4194304, 0], [0, 3278154, 916150, 13708560, 16777214], True)]
+  film2048b after 21 [('sal', 2048, 0, 4194304, [4194304, 0], [0, 2491270, 1703034, 13986373, 16777214], True), ('vince', 2048, 0, 4194304, [4194304, 0], [0, 3308795, 885509, 13456407, 16777214], True), ('donnie', 2048, 0, 4194304, [4194304, 0], [0, 3284207, 910097, 13724531, 16777214], True)]
+  film2048b after 120 [('sal', 2048, 0, 4194304, [4194304, 0], [0, 2521677, 1672627, 13919485, 16777214], True), ('vince', 2048, 0, 4194304, [4194304, 0], [0, 3283312, 910992, 13382441, 16777214], True), ('donnie', 2048, 0, 4194304, [4194304, 0], [0, 3271431, 922873, 13697261, 16777214], True)]
+  film2048c after 21 [('sal', 2048, 0, 4194304, [4194304, 0], [0, 2485890, 1708414, 13992720, 16777212], True), ('vince', 2048, 0, 4194304, [4194304, 0], [0, 3310344, 883960, 13459056, 16777214], True), ('donnie', 2048, 0, 4194304, [4194304, 0], [0, 3287623, 906681, 13727172, 16777214], True)]
+  film2048c after 120 [('sal', 2048, 0, 4194304, [4194304, 0], [0, 2522535, 1671769, 13925806, 16777214], True), ('vince', 2048, 0, 4194304, [4194304, 0], [0, 3283680, 910624, 13383072, 16777214], True), ('donnie', 2048, 0, 4194304, [4194304, 0], [0, 3278154, 916150, 13708560, 16777214], True)]
+  film512a after 21 [('sal', 512, 0, 262144, [262144, 0], [262144, 0, 0], True), ('vince', 512, 262144, 0, [0, 0], [262144, 0, 0], True), ('donnie', 512, 262144, 0, [0, 0], [262144, 0, 0], True)]
+  film512a after 120 [('sal', 512, 0, 262144, [262144, 0], [262144, 0, 0], True), ('vince', 512, 262144, 0, [0, 0], [262144, 0, 0], True), ('donnie', 512, 262144, 0, [0, 0], [262144, 0, 0], True)]
+  film512b after 21 [('sal', 512, 0, 262144, [262144, 0], [262144, 0, 0], True), ('vince', 512, 0, 262144, [262144, 0], [262144, 0, 0], True), ('donnie', 512, 0, 262144, [262144, 0], [262144, 0, 0], True)]
+  film512b after 120 [('sal', 512, 0, 262144, [262144, 0], [262144, 0, 0], True), ('vince', 512, 0, 262144, [262144, 0], [262144, 0, 0], True), ('donnie', 512, 0, 262144, [262144, 0], [262144, 0, 0], True)]
+  film512c after 21 [('sal', 512, 0, 262144, [262144, 0], [262144, 0, 0], True), ('vince', 512, 0, 262144, [262144, 0], [262144, 0, 0], True), ('donnie', 512, 0, 262144, [262144, 0], [262144, 0, 0], True)]
+  film512c after 120 [('sal', 512, 0, 262144, [262144, 0], [262144, 0, 0], True), ('vince', 512, 0, 262144, [262144, 0], [262144, 0, 0], True), ('donnie', 512, 0, 262144, [262144, 0], [262144, 0, 0], True)]
+  rough1024 after 21 [('sal', None, 'not made yet', None, None, None, False), ('vince', None, 'not made yet', None, None, None, False), ('donnie', None, 'not made yet', None, None, None, False)]
+  rough1024 after 120 [('sal', None, 'not made yet', None, None, None, False), ('vince', None, 'not made yet', None, None, None, False), ('donnie', None, 'not made yet', None, None, None, False)]
+  rough2048 after 21 [('sal', None, 'not made yet', None, None, None, False), ('vince', None, 'not made yet', None, None, None, False), ('donnie', None, 'not made yet', None, None, None, False)]
+  rough2048 after 120 [('sal', None, 'not made yet', None, None, None, False), ('vince', None, 'not made yet', None, None, None, False), ('donnie', None, 'not made yet', None, None, None, False)]
+  rough512 after 21 [('sal', None, 'not made yet', None, None, None, False), ('vince', None, 'not made yet', None, None, None, False), ('donnie', None, 'not made yet', None, None, None, False)]
+  rough512 after 120 [('sal', None, 'not made yet', None, None, None, False), ('vince', None, 'not made yet', None, None, None, False), ('donnie', None, 'not made yet', None, None, None, False)]
+
+SETS
+  film1024a sal 512->1024 at 55 given/0 at the seat, map no; vince 512->1024 at 55 given/0 at the seat, map no; donnie 512->1024 at 55 given/0 at the seat, map no | given before the seat 60
+  film1024b sal 512->1024 at 57 given/0 at the seat, map no; vince 512->1024 at 57 given/0 at the seat, map no; donnie 512->1024 at 57 given/0 at the seat, map no | given before the seat 70
+  film1024c sal 512->1024 at 56 given/0 at the seat, map no; vince 512->1024 at 56 given/0 at the seat, map no; donnie 512->1024 at 56 given/0 at the seat, map no | given before the seat 62
+  film2048a sal 512->2048 at 56 given/0 at the seat, map no; vince 512->2048 at 56 given/0 at the seat, map no; donnie 512->2048 at 56 given/0 at the seat, map no | given before the seat 60
+  film2048b sal 512->2048 at 61 given/0 at the seat, map no; vince 512->2048 at 61 given/0 at the seat, map no; donnie 512->2048 at 61 given/0 at the seat, map no | given before the seat 76
+  film2048c sal 512->2048 at 55 given/0 at the seat, map no; vince 512->2048 at 55 given/0 at the seat, map no; donnie 512->2048 at 55 given/0 at the seat, map no | given before the seat 65
+  film512a sal 512->512 at 78 given/0 at the seat, map no; vince 512->512 at 78 given/0 at the seat, map no; donnie 512->512 at 78 given/0 at the seat, map no | given before the seat 95
+  film512b sal 512->512 at 57 given/0 at the seat, map no; vince 512->512 at 57 given/0 at the seat, map no; donnie 512->512 at 57 given/0 at the seat, map no | given before the seat 72
+  film512c sal 512->512 at 54 given/0 at the seat, map no; vince 512->512 at 54 given/0 at the seat, map no; donnie 512->512 at 54 given/0 at the seat, map no | given before the seat 60
+  rough1024 sal 512->1024 at 39 given/0 at the seat, map no; vince 512->1024 at 39 given/0 at the seat, map no; donnie 512->1024 at 39 given/0 at the seat, map no | given before the seat 66
+  rough2048 sal 512->2048 at 39 given/0 at the seat, map no; vince 512->2048 at 39 given/0 at the seat, map no; donnie 512->2048 at 39 given/0 at the seat, map no | given before the seat 59
+  rough512 sal 512->512 at 42 given/0 at the seat, map no; vince 512->512 at 42 given/0 at the seat, map no; donnie 512->512 at 42 given/0 at the seat, map no | given before the seat 61
+
+FRAMES 22 to 120, as given to the page (ms): middle, worst (at frame), least | page's own middle | frames a second
+  film1024a 99 frames: 69.9 207.8 (43) 2.2 | 1.9 | 14.3 | the 99 frames took 6.9 s | frame 1: 274.5 ms, own 241.5
+  film1024b 99 frames: 68.2 210.4 (47) 2.1 | 1.9 | 14.4 | the 99 frames took 6.88 s | frame 1: 248.9 ms, own 244.1
+  film1024c 99 frames: 68.3 261.3 (112) 2.2 | 1.9 | 13.9 | the 99 frames took 7.14 s | frame 1: 268.9 ms, own 237.6
+  film2048a 99 frames: 71.3 248.1 (22) 1.7 | 1.8 | 14.7 | the 99 frames took 6.74 s | frame 1: 264.8 ms, own 233.2
+  film2048b 99 frames: 71.7 253.7 (43) 1.9 | 1.9 | 13.8 | the 99 frames took 7.19 s | frame 1: 289.5 ms, own 277.8
+  film2048c 99 frames: 72.3 220.3 (22) 1.9 | 1.8 | 14.9 | the 99 frames took 6.64 s | frame 1: 245.4 ms, own 237.1
+  film512a 99 frames: 69.2 211.9 (43) 1.8 | 1.8 | 15.1 | the 99 frames took 6.55 s | frame 1: 542.6 ms, own 530
+  film512b 99 frames: 65.9 350.6 (68) 2 | 1.8 | 13.9 | the 99 frames took 7.14 s | frame 1: 348.9 ms, own 250.9
+  film512c 99 frames: 69.6 228.6 (43) 1.6 | 1.8 | 15.3 | the 99 frames took 6.47 s | frame 1: 254.5 ms, own 249.1
+  rough1024 99 frames: 16.7 52 (60) 7.2 | 6.7 | 57.7 | the 99 frames took 1.72 s | frame 1: 157.1 ms, own 148
+  rough2048 99 frames: 16.7 79.4 (61) 7.8 | 7 | 56.0 | the 99 frames took 1.77 s | frame 1: 286.8 ms, own 137.4
+  rough512 99 frames: 16.6 73.4 (47) 1.8 | 7.1 | 56.5 | the 99 frames took 1.75 s | frame 1: 173.7 ms, own 163.9
+
+PICTURES among frames 22 to 120 (a frame with 20 ms or more of the page's own work): count, start to start middle and worst (ms), own middle and worst (ms), pictures a second, frames with under 3 ms own
+  film1024a 33 | 199.8 277.5 | 117.3 197.4 | 4.8 | 66
+  film1024b 33 | 200.0 292.5 | 119.8 210.1 | 4.8 | 65
+  film1024c 33 | 196.1 349.5 | 118.1 259.7 | 4.6 | 65
+  film2048a 33 | 197.4 304.5 | 114.3 226.8 | 4.9 | 64
+  film2048b 33 | 213.7 338.6 | 130.8 253.2 | 4.6 | 66
+  film2048c 33 | 196.5 297.7 | 113.5 215.4 | 5.0 | 66
+  film512a 33 | 192.7 291.7 | 115.8 211.6 | 5.0 | 66
+  film512b 33 | 201.2 394.3 | 122 350 | 4.6 | 65
+  film512c 33 | 190.8 304.6 | 108.8 212.1 | 5.1 | 66
+  rough1024 4 | 233.7 766.5 | 35.8 48.9 | 2.3 | 10
+  rough2048 3 | 759.6 759.6 | 38.1 76.3 | 1.7 | 9
+  rough512 4 | 146.7 761.4 | 51 63.8 | 2.3 | 10
