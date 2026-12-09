@@ -1,0 +1,7 @@
+#!/bin/bash
+# base8.sh: on 157bd7d3 the eight files that have a red row on the MEND: the 4 unit files, then the 4 browser files
+D=/tmp/k/cap36; rm -f $D/base8.done
+bash $D/some.sh base.unit unit tests/scene.sal.b2518-brow-fold-nostril.test.ts tests/scene.sal.rough-lid-dots-and-crease.test.ts tests/scene.sal.b707-sip-look.test.ts tests/scene.sal.lip-rim.test.ts
+sleep 10
+bash $D/some.sh base.browser browser tests/scene.sal.b2701-iris-lower-arc.browser.test.ts tests/scene.sal.laugh-flap.browser.test.ts tests/scene.sal.lid-rim.browser.test.ts tests/scene.sal.lower-lip-step.browser.test.ts
+echo DONE > $D/base8.done

@@ -1,0 +1,139 @@
+# Per file: rows, passed (vitest counts an expected fail as passed here), red. MEASURED, sal2, Dec 9, 2026.
+# MEND 7fe0150844637ee2b224e876fc7482a4bc80bd3e: bash all.sh mend (8:01:12 AM to 9:00:50 AM MT); unit 82 files 411 passed 5 failed 3 expected fail; browser 19 files 45 passed 5 failed 9 expected fail
+
+## MEND unit: 82 files, 419 rows, 5 red
+tests/scene.sal.actions-props.test.ts: 5 rows, 5 passed, 0 red
+tests/scene.sal.all-clips.test.ts: 3 rows, 3 passed, 0 red
+tests/scene.sal.audio-and-perf.test.ts: 2 rows, 2 passed, 0 red
+tests/scene.sal.b1000-cigar-return.test.ts: 1 rows, 1 passed, 0 red
+tests/scene.sal.b1000-rest-hand.test.ts: 2 rows, 2 passed, 0 red
+tests/scene.sal.b1197-cut-sip.test.ts: 2 rows, 2 passed, 0 red
+tests/scene.sal.b1813-sip1-looks.test.ts: 6 rows, 6 passed, 0 red
+tests/scene.sal.b2518-brow-fold-nostril.test.ts: 3 rows, 2 passed, 1 red
+    RED: AssertionError: film browL_sd: expected 6.098 to be less than or equal to 0.75
+tests/scene.sal.b2763-eyeball-radial-guard.test.ts: 3 rows, 3 passed, 0 red
+tests/scene.sal.b707-sip-look.test.ts: 16 rows, 15 passed, 1 red
+    RED: AssertionError: seed 3: the longest list, Donnie at tick 52120: expected 16 to be less than 16
+tests/scene.sal.b720-hand-rule.test.ts: 5 rows, 5 passed, 0 red
+tests/scene.sal.b798-holdsteps.test.ts: 4 rows, 4 passed, 0 red
+tests/scene.sal.b931-gather.test.ts: 6 rows, 6 passed, 0 red
+tests/scene.sal.befores-keep.test.ts: 2 rows, 2 passed, 0 red
+tests/scene.sal.befores-knocks.test.ts: 1 rows, 1 passed, 0 red
+tests/scene.sal.body-wholestep.test.ts: 27 rows, 27 passed, 0 red
+tests/scene.sal.cigar-drawn.test.ts: 7 rows, 7 passed, 0 red
+tests/scene.sal.collar-cap.test.ts: 4 rows, 4 passed, 0 red
+tests/scene.sal.collar-yield-edges.test.ts: 2 rows, 2 passed, 0 red
+tests/scene.sal.collar.test.ts: 3 rows, 3 passed, 0 red
+tests/scene.sal.concurrency.test.ts: 2 rows, 2 passed, 0 red
+tests/scene.sal.draw-cost.test.ts: 5 rows, 5 passed, 0 red
+tests/scene.sal.engine-integration.test.ts: 2 rows, 2 passed, 0 red
+tests/scene.sal.fold1-one-track.test.ts: 1 rows, 1 passed, 0 red
+tests/scene.sal.handsteps.test.ts: 10 rows, 10 passed, 0 red
+tests/scene.sal.head-cost.test.ts: 16 rows, 16 passed, 0 red
+tests/scene.sal.head-nod.test.ts: 6 rows, 6 passed, 0 red
+tests/scene.sal.head-seat.test.ts: 2 rows, 2 passed, 0 red
+tests/scene.sal.head-serve.test.ts: 2 rows, 2 passed, 0 red
+tests/scene.sal.head-slice.test.ts: 25 rows, 25 passed, 0 red
+tests/scene.sal.head-takeoff-calledoff.test.ts: 6 rows, 6 passed, 0 red
+tests/scene.sal.head-takeoff.test.ts: 2 rows, 2 passed, 0 red
+tests/scene.sal.headsteps.test.ts: 2 rows, 2 passed, 0 red
+tests/scene.sal.headsum-once.test.ts: 4 rows, 4 passed, 0 red
+tests/scene.sal.idle-start.test.ts: 7 rows, 7 passed, 0 red
+tests/scene.sal.jaw-open-parity.test.ts: 3 rows, 3 passed, 0 red
+tests/scene.sal.joined.test.ts: 14 rows, 14 passed, 0 red
+tests/scene.sal.k4-brow-and-skin.test.ts: 4 rows, 4 passed, 0 red
+tests/scene.sal.laugh-line-at-start.test.ts: 3 rows, 3 passed, 0 red
+tests/scene.sal.laugh-look.test.ts: 9 rows, 9 passed, 0 red
+tests/scene.sal.laugh-stop-headstep.test.ts: 4 rows, 4 passed, 0 red
+tests/scene.sal.lid-edge-and-glint.test.ts: 8 rows, 8 passed, 0 red
+tests/scene.sal.lifecycle.test.ts: 4 rows, 4 passed, 0 red
+tests/scene.sal.lip-rim.test.ts: 6 rows, 5 passed, 1 red
+    RED: AssertionError: expected 3.19 to be less than or equal to 3
+tests/scene.sal.lip-seam-parity.test.ts: 2 rows, 2 passed, 0 red
+tests/scene.sal.loading.test.ts: 7 rows, 7 passed, 0 red
+tests/scene.sal.mouth-drawn.test.ts: 4 rows, 4 passed, 0 red
+tests/scene.sal.pbr-and-budget.test.ts: 4 rows, 4 passed, 0 red
+tests/scene.sal.pitch30-clearance.test.ts: 2 rows, 2 passed, 0 red
+tests/scene.sal.places.test.ts: 3 rows, 3 passed, 0 red
+tests/scene.sal.plainchange.test.ts: 4 rows, 4 passed, 0 red
+tests/scene.sal.played.test.ts: 7 rows, 7 passed, 0 red
+tests/scene.sal.rough-albedo-card.test.ts: 1 rows, 1 passed, 0 red
+tests/scene.sal.rough-cull.test.ts: 1 rows, 1 passed, 0 red
+tests/scene.sal.rough-lid-dots-and-crease.test.ts: 3 rows, 1 passed, 2 red
+    RED: AssertionError: rough R outer upper lid dark dot px (dip > 6 lum): expected 1 to be +0 // Object.is equality
+    RED: AssertionError: rough R rim p10 lum: expected 129.6586 to be less than or equal to 98
+tests/scene.sal.rough-shape-parity.test.ts: 2 rows, 2 passed, 0 red
+tests/scene.sal.serve-step.test.ts: 2 rows, 2 passed, 0 red
+tests/scene.sal.serve.test.ts: 10 rows, 10 passed, 0 red
+tests/scene.sal.sip-glass.test.ts: 5 rows, 5 passed, 0 red
+tests/scene.sal.slerp-alias.test.ts: 1 rows, 1 passed, 0 red
+tests/scene.sal.slice-keys.test.ts: 1 rows, 1 passed, 0 red
+tests/scene.sal.smoke-stress.test.ts: 4 rows, 4 passed, 0 red
+tests/scene.sal.smoke-track.test.ts: 3 rows, 3 passed, 0 red
+tests/scene.sal.smokecaption.test.ts: 8 rows, 8 passed, 0 red
+tests/scene.sal.steptalk.test.ts: 9 rows, 9 passed, 0 red
+tests/scene.sal.sync-fan.test.ts: 2 rows, 2 passed, 0 red
+tests/scene.sal.takeoff-fingers.test.ts: 2 rows, 2 passed, 0 red
+tests/scene.sal.takeoff-onehold.test.ts: 2 rows, 2 passed, 0 red
+tests/scene.sal.takeoff-slide.test.ts: 2 rows, 2 passed, 0 red
+tests/scene.sal.takeoff.test.ts: 3 rows, 3 passed, 0 red
+tests/scene.sal.tier-switch.test.ts: 2 rows, 2 passed, 0 red
+tests/scene.sal.transitions.test.ts: 5 rows, 5 passed, 0 red
+tests/scene.sal.vr-and-resilience.test.ts: 3 rows, 3 passed, 0 red
+tests/scene.sal.walkhome-cutters.test.ts: 34 rows, 34 passed, 0 red
+tests/scene.sal.walkhome-seeds.test.ts: 11 rows, 11 passed, 0 red
+tests/scene.sal.walkhome-table.test.ts: 1 rows, 1 passed, 0 red
+tests/scene.sal.walkhome.test.ts: 4 rows, 4 passed, 0 red
+tests/scene.sal.wrist.test.ts: 3 rows, 3 passed, 0 red
+tests/scene.sal.wristjump.test.ts: 5 rows, 5 passed, 0 red
+tests/world.sal.bodymask.whole.test.ts: 2 rows, 2 passed, 0 red
+tests/world.sal.browband.test.ts: 2 rows, 2 passed, 0 red
+tests/world.sal.eyewhite.test.ts: 2 rows, 2 passed, 0 red
+
+## MEND browser: 19 files, 59 rows, 5 red
+tests/scene.sal.b2611-brow-holes.browser.test.ts: 4 rows, 4 passed, 0 red
+tests/scene.sal.b2617-laugh-eye-opening.browser.test.ts: 4 rows, 4 passed, 0 red
+tests/scene.sal.b2701-iris-lower-arc.browser.test.ts: 2 rows, 0 passed, 2 red
+    RED: AssertionError: expected [ …(2) ] to deeply equal []
+    RED: AssertionError: expected [ Array(1) ] to deeply equal []
+tests/scene.sal.b2712-laugh-pupil-hidden.browser.test.ts: 2 rows, 2 passed, 0 red
+tests/scene.sal.blink-slit.browser.test.ts: 1 rows, 1 passed, 0 red
+tests/scene.sal.closed-lid-colour.browser.test.ts: 1 rows, 1 passed, 0 red
+tests/scene.sal.closed-lid-spread.browser.test.ts: 1 rows, 1 passed, 0 red
+tests/scene.sal.collar-fold-dark.browser.test.ts: 2 rows, 2 passed, 0 red
+tests/scene.sal.collar.browser.test.ts: 9 rows, 9 passed, 0 red
+tests/scene.sal.eye-glint.browser.test.ts: 8 rows, 8 passed, 0 red
+tests/scene.sal.eyewhite-film.browser.test.ts: 1 rows, 1 passed, 0 red
+tests/scene.sal.laugh-flap.browser.test.ts: 1 rows, 0 passed, 1 red
+    RED: AssertionError: film flapPx: expected 27 to be +0 // Object.is equality
+tests/scene.sal.lid-rim.browser.test.ts: 1 rows, 0 passed, 1 red
+    RED: AssertionError: expected [ Array(1) ] to deeply equal []
+tests/scene.sal.lower-lip-step.browser.test.ts: 1 rows, 0 passed, 1 red
+    RED: AssertionError: F1.03 f124 film steepest 8-col fall: expected 12 to be less than or equal to 7.9
+tests/scene.sal.rough-lid-wedge-block.browser.test.ts: 1 rows, 1 passed, 0 red
+tests/scene.sal.under-eye-color.browser.test.ts: 2 rows, 2 passed, 0 red
+tests/scene.sal.whole-blink.browser.test.ts: 1 rows, 1 passed, 0 red
+tests/world.sal.bodymask.test.ts: 4 rows, 4 passed, 0 red
+tests/world.sal.sockets.test.ts: 13 rows, 13 passed, 0 red
+
+## 157bd7d3 unit (the 4 files red on the MEND): 4 files, 28 rows, 5 red
+tests/scene.sal.b2518-brow-fold-nostril.test.ts: 3 rows, 2 passed, 1 red
+    RED: AssertionError: film browL_sd: expected 6.098 to be less than or equal to 0.75
+tests/scene.sal.b707-sip-look.test.ts: 16 rows, 15 passed, 1 red
+    RED: AssertionError: seed 3: the longest list, Donnie at tick 52120: expected 16 to be less than 16
+tests/scene.sal.lip-rim.test.ts: 6 rows, 5 passed, 1 red
+    RED: AssertionError: expected 3.19 to be less than or equal to 3
+tests/scene.sal.rough-lid-dots-and-crease.test.ts: 3 rows, 1 passed, 2 red
+    RED: AssertionError: rough R outer upper lid dark dot px (dip > 6 lum): expected 1 to be +0 // Object.is equality
+    RED: AssertionError: rough R rim p10 lum: expected 129.6586 to be less than or equal to 98
+
+## 157bd7d3 browser (the 4 files red on the MEND): 4 files, 5 rows, 5 red
+tests/scene.sal.b2701-iris-lower-arc.browser.test.ts: 2 rows, 0 passed, 2 red
+    RED: AssertionError: expected [ …(2) ] to deeply equal []
+    RED: AssertionError: expected [ Array(1) ] to deeply equal []
+tests/scene.sal.laugh-flap.browser.test.ts: 1 rows, 0 passed, 1 red
+    RED: AssertionError: film flapPx: expected 27 to be +0 // Object.is equality
+tests/scene.sal.lid-rim.browser.test.ts: 1 rows, 0 passed, 1 red
+    RED: AssertionError: expected [ Array(1) ] to deeply equal []
+tests/scene.sal.lower-lip-step.browser.test.ts: 1 rows, 0 passed, 1 red
+    RED: AssertionError: F1.03 f124 film steepest 8-col fall: expected 12 to be less than or equal to 7.9

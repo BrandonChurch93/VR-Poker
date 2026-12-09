@@ -1,0 +1,23 @@
+# glb.py: the rough body's meshes, the paints of sal_body (vertex colours), its islands (faces joined by a shared place)
+import json, struct, sys, collections
+f=sys.argv[1]; a=open(f,'rb').read()
+jl=struct.unpack_from('<I',a,12)[0]; J=json.loads(a[20:20+jl]); binoff=20+jl+8
+def acc(i):
+    A=J['accessors'][i]; bv=J['bufferViews'][A['bufferView']]; off=binoff+bv.get('byteOffset',0)+A.get('byteOffset',0)
+    n={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4}[A['type']]; ct=A['componentType']
+    fmt={5126:'f',5123:'H',5125:'I',5121:'B',5122:'h',5120:'b'}[ct]; sz=struct.calcsize(fmt); st=bv.get('byteStride',sz*n)
+    out=[struct.unpack_from('<%d%s'%(n,fmt),a,off+k*st) for k in range(A['count'])]
+    return out, A
+print('nodes:', [(n.get('name'), 'mesh' in n) for n in J['nodes'] if 'mesh' in n])
+for m in J['meshes']:
+    for p in m['primitives']:
+        print('mesh', m.get('name'), {k:J['accessors'][v]['count'] for k,v in p['attributes'].items()}, 'material', J['materials'][p['material']].get('name') if 'material' in p else None, J['materials'][p['material']].get('pbrMetallicRoughness',{}).keys() if 'material' in p else None)
+m=[m for m in J['meshes'] if m.get('name')=='sal_body'][0]; p=m['primitives'][0]
+P,_=acc(p['attributes']['POSITION']); C,CA=acc(p['attributes']['COLOR_0']); I,_=acc(p['indices']); I=[i[0] for i in I]
+sc=65535.0 if CA['componentType']==5123 else 255.0 if CA['componentType']==5121 else 1.0
+C=[tuple(round(c/sc,2) for c in col[:3]) for col in C]
+cnt=collections.Counter(C)
+print('paints of sal_body (points):')
+for c,k in cnt.most_common(): 
+    ys=[P[i][1] for i in range(len(P)) if C[i]==c]
+    print('  ',c,k,'y %.3f..%.3f'%(min(ys),max(ys)))

@@ -1,0 +1,11 @@
+#!/bin/bash
+# all.sh <tag>: every tests/scene.sal.* and tests/world.sal.* file on the tree as it stands: the unit files, then the browser files; one run at a time
+cd /home/user/workspace/vr; D=/tmp/k/cap36
+export FACES_BODY_DIR=public/assets/men FACES_HEAD_DIR=public/assets/men
+echo "START $(git rev-parse HEAD) $(TZ=America/Boise date '+%-I:%M:%S %p')" > $D/all.$1.state
+npx vitest run tests/scene.sal. tests/world.sal. --project unit --reporter=default --reporter=json --outputFile.json=$D/all.$1.unit.json > $D/all.$1.unit.log 2>&1
+echo "UNIT EXIT $? $(TZ=America/Boise date '+%-I:%M:%S %p')" >> $D/all.$1.state
+sleep 10
+npx vitest run tests/scene.sal. tests/world.sal. --project browser --reporter=default --reporter=json --outputFile.json=$D/all.$1.browser.json > $D/all.$1.browser.log 2>&1
+echo "BROWSER EXIT $? $(TZ=America/Boise date '+%-I:%M:%S %p')" >> $D/all.$1.state
+echo "DONE" >> $D/all.$1.state

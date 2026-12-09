@@ -1,0 +1,27 @@
+window x 380..539, y 440..589 (24000 px) of p36_t124; cap level in the file: [1.009]
+KINDS (px; mean colour in the still; mean colour with no light; file y of the surface, least..most):
+     69 px  still 252,222,198  flat 219,204,163  y 1.0090..1.0090  CAP: a level face at the cap's height 1.009 m, sal_body island 262 (187 points, file x -0.125..0.125, y 1.009..1.091, z -0.135..0.090; paint 0.71,0.60,0.37)
+  11172 px  still 110, 63, 61  flat  93, 72, 86  y 0.9236..1.1322  COAT: mesh sal_jacket
+   6105 px  still 236,188,152  flat 218,179,151  y 0.9964..1.0763  COLLAR WING: sal_body island 1035 (266 points, file x 0.003..0.115, y 0.940..1.077, z 0.078..0.248; paint 0.70,0.45,0.31)
+    265 px  still 248,209,183  flat 218,179,151  y 1.0635..1.0726  FACING, a kept end (the rule of B4724): sal_body island 1024 (30 points, file x 0.092..0.196, y 1.063..1.073, z 0.073..0.115; paint 0.70,0.45,0.31)
+     80 px  still 110, 48, 54  flat  91, 47, 74  y 0.9980..1.0101  TIE (the paint of rough.cloth.json): sal_body island 709 (204 points, file x -0.044..0.044, y 0.808..1.010, z 0.197..0.258; paint 0.35,0.12,0.23)
+   4650 px  still 188,114, 81  flat 183,124,115  y 0.0000..0.0000  mesh 93: head<Scene<sal_head_mount<head<neck [clay_head.002,map,vcol]
+     83 px  still  26, 16, 10  flat  38, 37, 36  y 0.0000..0.0000  mesh 94: cigar<head<Scene<sal_head_mount<head [clay_cigar_atlas,map,vcol]
+    537 px  still 153,102, 46  flat  35, 18, 11  y 0.0000..0.0000  mesh 95: cigar_3<cigar<head<Scene<sal_head_mount [clay_ember,map,vcol]
+     15 px  still  95, 59, 38  flat 213,176,148  y 1.0690..1.0764  sal_body island 310 (89 points, file x 0.100..0.109, y 1.045..1.077, z 0.070..0.083; paint 0.70,0.45,0.31)
+   1020 px  still 118, 75, 84  flat 100, 83,113  y 0.9888..1.0743  sal_body island 784 (110 points, file x -0.004..0.201, y 0.590..1.083, z 0.154..0.262; paint 0.13,0.09,0.16)
+      4 px  still 234,181,141  flat 218,179,151  y 0.9881..0.9901  sal_body island 911 (39 points, file x -0.221..0.221, y 0.951..1.048, z 0.163..0.223; paint 0.70,0.45,0.31)
+REGIONS (px of one kind that touch; region number, px, box in the still, mean colour in the still, mean colour with no light, file x y z of its middle px):
+  r0   11172 px  x 452..539 y 440..589  still 110, 63, 61  flat  93, 72, 86  file x 0.194 y 0.9946 z 0.210  COAT: mesh sal_jacket
+  r1    6103 px  x 380..459 y 468..589  still 236,188,152  flat 218,179,151  file x 0.046 y 1.0001 z 0.227  COLLAR WING: sal_body island 1035 (266 points, file x 0.003..0.115, y 0.940..1.077, z 0.078..0.248; paint 0.70,0.45,0.31)
+  r2    4485 px  x 380..462 y 440..532  still 191,115, 82  flat 186,126,116  file x 0.068 y 0.0000 z -0.003  mesh 93: head<Scene<sal_head_mount<head<neck [clay_head.002,map,vcol]
+  r3    1018 px  x 451..472 y 500..589  still 118, 75, 83  flat 100, 83,113  file x 0.117 y 0.9899 z 0.209  sal_body island 784 (110 points, file x -0.004..0.201, y 0.590..1.083, z 0.154..0.262; paint 0.13,0.09,0.16)
+  r4     537 px  x 383..415 y 440..460  still 153,102, 46  flat  35, 18, 11  file x 0.071 y 0.0000 z 0.055  mesh 95: cigar_3<cigar<head<Scene<sal_head_mount [clay_ember,map,vcol]
+  r5     265 px  x 449..474 y 469..485  still 248,209,183  flat 218,179,151  file x 0.131 y 1.0646 z 0.099  FACING, a kept end (the rule of B4724): sal_body island 1024 (30 points, file x 0.092..0.196, y 1.063..1.073, z 0.073..0.115; paint 0.70,0.45,0.31)
+  r6     163 px  x 450..459 y 482..508  still 122, 67, 51  flat  98, 61, 61  file x 0.073 y 0.0000 z -0.115  mesh 93: head<Scene<sal_head_mount<head<neck [clay_head.002,map,vcol]
+  r7      82 px  x 380..389 y 440..459  still  24, 15,  9  flat  38, 36, 36  file x 0.065 y 0.0000 z 0.061  mesh 94: cigar<head<Scene<sal_head_mount<head [clay_cigar_atlas,map,vcol]
+  r8      80 px  x 380..386 y 578..589  still 110, 48, 54  flat  91, 47, 74  file x 0.034 y 0.9980 z 0.227  TIE (the paint of rough.cloth.json): sal_body island 709 (204 points, file x -0.044..0.044, y 0.808..1.010, z 0.197..0.258; paint 0.35,0.12,0.23)
+  r9      69 px  x 455..461 y 505..522  still 252,222,198  flat 219,204,163  file x 0.123 y 1.0090 z 0.065  CAP: a level face at the cap's height 1.009 m, sal_body island 262 (187 points, file x -0.125..0.125, y 1.009..1.091, z -0.135..0.090; paint 0.71,0.60,0.37)
+  r10     15 px  x 445..448 y 466..472  still  95, 59, 38  flat 213,176,148  file x 0.107 y 1.0714 z 0.073  sal_body island 310 (89 points, file x 0.100..0.109, y 1.045..1.077, z 0.070..0.083; paint 0.70,0.45,0.31)
+  r11      4 px  x 387..388 y 587..589  still 234,181,141  flat 218,179,151  file x 0.036 y 0.9883 z 0.208  sal_body island 911 (39 points, file x -0.221..0.221, y 0.951..1.048, z 0.163..0.223; paint 0.70,0.45,0.31)
+picture p36_t124/w.print.png (2896, 1130)

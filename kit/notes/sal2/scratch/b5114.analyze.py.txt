@@ -1,0 +1,70 @@
+# analyze.py <draw dir> <x0> <y0> <x1> <y1> [tag]: what each px of a window of the print's draw is
+# (mesh; for Sal's cloth the island and the paint; the surface's place in its own file), the regions (px of one kind that touch, 4 ways),
+# and a picture of the kinds at 6 times beside the still at 6 times.
+import json, sys, collections
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+d=sys.argv[1]; x0,y0,x1,y1=map(int,sys.argv[2:6]); tag=sys.argv[6] if len(sys.argv)>6 else 'win'
+L=lambda n: np.asarray(Image.open(f'{d}/rough.{n}.png').convert('RGB')).astype(np.int32)
+still,paint,ids,vcol,by,bx,bz=[L(n) for n in ('still','paint','ids','vcol','bindy','bindx','bindz')]
+P=json.load(open(f'{d}/rough.print.json')); M=P['meshes']; ISL=P['islands']; cap=P['capLevel']
+dec=lambda a: (a[...,0]*256+a[...,1])/65535.0
+Y=dec(by)*3.0-1.0 if P.get('enc')==3 else dec(by)*2.0-1.0 if P.get('enc')==2 else dec(by)*2.0; X=dec(bx)*2.0-1.0; Z=dec(bz)*2.0-1.0; BACK=(by[...,2]<200) if P.get('enc') in (2,3) else None
+jb=ISL['sal_body']['j']; jj=ISL['sal_jacket']['j'] if 'sal_jacket' in ISL else -1
+TIE=json.load(open('/home/user/workspace/vr/src/scenes/sal/built/rough.cloth.json'))['tie']
+def box(q): return '%d points, file x %.3f..%.3f, y %.3f..%.3f, z %.3f..%.3f'%(q['n'],q['x0'],q['x1'],q['y0'],q['y1'],q['z0'],q['z1'])
+def paintof(q): return max(q['paints'].items(),key=lambda kv:kv[1])[0]
+def kind(y,x):
+    r,g,b=ids[y,x]
+    if r==0: return 'no mesh'
+    j=r-1; m=M[j]
+    if j==jj: return 'COAT: mesh sal_jacket'
+    if j==jb:
+        o=g*256+b-1; q=ISL['sal_body']['tab'][o]; c=tuple(vcol[y,x]); pr=[float(t) for t in paintof(q).split(',')]
+        near=lambda t: all(abs(c[k]-t[k])<=6 for k in range(3))
+        if q['wing']: return 'COLLAR WING: sal_body island %d (%s; paint %s)'%(o,box(q),paintof(q))
+        if near((181,153,94)) and cap and any(abs(Y[y,x]-l)<6e-5 for l in cap) and X[y,x]>0.085: return 'CAP: a level face at the cap\'s height %.3f m, sal_body island %d (%s; paint %s)'%(cap[0],o,box(q),paintof(q))
+        if q['n']>=20 and q['y0']>=1.06 and q['y1']<=1.078 and max(-q['x0'],q['x1'])>0.15: return 'FACING, a kept end (the rule of B4724): sal_body island %d (%s; paint %s)'%(o,box(q),paintof(q))
+        if TIE['red'][0]-0.08<=pr[0]<=TIE['red'][1]+0.03 and abs(pr[1]/pr[0]-0.33)<0.04 and abs(pr[2]/pr[0]-0.63)<0.06: return 'TIE (the paint of rough.cloth.json): sal_body island %d (%s; paint %s)'%(o,box(q),paintof(q))
+        return 'sal_body island %d (%s; paint %s)'%(o,box(q),paintof(q))
+    return 'mesh %d: %s [%s]%s'%(j,m['path'],m['mat'],(' BACK FACE (seen from inside)' if BACK is not None and BACK[y,x] else ''))
+H=y1-y0; W=x1-x0
+K=[[kind(y,x) for x in range(x0,x1)] for y in range(y0,y1)]
+names=sorted(set(k for row in K for k in row)); idx={k:i for i,k in enumerate(names)}
+A=np.array([[idx[k] for k in row] for row in K])
+print(f'window x {x0}..{x1-1}, y {y0}..{y1-1} ({W*H} px) of {d}; cap level in the file: {cap}')
+print('KINDS (px; mean colour in the still; mean colour with no light; file y of the surface, least..most):')
+for k in names:
+    m=(A==idx[k]); n=int(m.sum()); s=still[y0:y1,x0:x1][m].mean(0); p=paint[y0:y1,x0:x1][m].mean(0); yy=Y[y0:y1,x0:x1][m]
+    print('  %5d px  still %3d,%3d,%3d  flat %3d,%3d,%3d  y %.4f..%.4f  %s'%(n,*s,*p,yy.min(),yy.max(),k))
+# regions
+seen=np.zeros((H,W),bool); regs=[]
+for y in range(H):
+    for x in range(W):
+        if seen[y,x]: continue
+        k=A[y,x]; st=[(y,x)]; seen[y,x]=True; px=[]
+        while st:
+            cy,cx=st.pop(); px.append((cy,cx))
+            for ny,nx in ((cy-1,cx),(cy+1,cx),(cy,cx-1),(cy,cx+1)):
+                if 0<=ny<H and 0<=nx<W and not seen[ny,nx] and A[ny,nx]==k: seen[ny,nx]=True; st.append((ny,nx))
+        regs.append((k,px))
+print('REGIONS (px of one kind that touch; region number, px, box in the still, mean colour in the still, mean colour with no light, file x y z of its middle px):')
+regs.sort(key=lambda r:-len(r[1])); R=np.zeros((H,W),int)
+for i,(k,px) in enumerate(regs):
+    ys=[p[0] for p in px]; xs=[p[1] for p in px]; s=np.mean([still[y0+a,x0+b] for a,b in px],0); fl=np.mean([paint[y0+a,x0+b] for a,b in px],0); a,b=px[len(px)//2]
+    for (cy,cx) in px: R[cy,cx]=i
+    if len(px)>=int(sys.argv[7]) if len(sys.argv)>7 else True:
+        print('  r%-3d %5d px  x %d..%d y %d..%d  still %3d,%3d,%3d  flat %3d,%3d,%3d  file x %.3f y %.4f z %.3f  %s'%(i,len(px),x0+min(xs),x0+max(xs),y0+min(ys),y0+max(ys),*s,*fl,X[y0+a,x0+b],Y[y0+a,x0+b],Z[y0+a,x0+b],names[k]))
+json.dump({'names':names,'A':A.tolist(),'R':R.tolist(),'win':[x0,y0,x1,y1]},open(f'{d}/{tag}.kinds.json','w'))
+# picture
+PAL=[(230,25,75),(60,180,75),(255,225,25),(0,130,200),(245,130,48),(145,30,180),(70,240,240),(240,50,230),(210,245,60),(250,190,212),(0,128,128),(220,190,255),(170,110,40),(255,250,200),(128,0,0),(170,255,195),(128,128,0),(255,215,180),(0,0,128),(128,128,128),(255,255,255),(40,40,40)]
+z=6; font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',12)
+leg=18*len(names)+8; out=Image.new('RGB',(max(3*W*z+16,1100),H*z+leg+24),(255,255,255)); dr=ImageDraw.Draw(out)
+for i,(src,lab) in enumerate(((still,'the still (lit)'),(paint,'the paint alone, no light'))):
+    im=Image.fromarray(src[y0:y1,x0:x1].astype(np.uint8)).resize((W*z,H*z),Image.NEAREST); out.paste(im,(i*(W*z+8),20)); dr.text((i*(W*z+8),4),f'{lab}; x {x0}..{x1-1}, y {y0}..{y1-1} at {z} times',fill=(0,0,0),font=font)
+kim=np.zeros((H,W,3),np.uint8)
+for k in names: kim[A==idx[k]]=PAL[idx[k]%len(PAL)]
+out.paste(Image.fromarray(kim).resize((W*z,H*z),Image.NEAREST),(2*(W*z+8),20)); dr.text((2*(W*z+8),4),'what each px is (one flat colour a kind; see the list)',fill=(0,0,0),font=font)
+for i,k in enumerate(names):
+    yy=H*z+26+18*i; dr.rectangle((4,yy,24,yy+13),fill=PAL[i%len(PAL)],outline=(0,0,0)); dr.text((30,yy),k,fill=(0,0,0),font=font)
+out.save(f'{d}/{tag}.print.png'); print('picture', f'{d}/{tag}.print.png', out.size)

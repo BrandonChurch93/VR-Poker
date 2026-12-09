@@ -1,0 +1,6 @@
+#!/bin/bash
+# one40.sh <name> <step>: the print's draw: the close eye, the rough tier, the tree as it stands
+cd /home/user/workspace/vr
+D=/tmp/k/print
+PRE=1 SEAT= STEP=$2 timeout 900 node $D/print40.mjs $D/$1 rough > $D/$1.log 2>&1
+echo "EXIT $? $(TZ=America/Boise date '+%-I:%M:%S %p')" >> $D/$1.log
