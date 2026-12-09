@@ -1,0 +1,73 @@
+// SCRATCH PROBE, never committed (the lead's B4486 (2)): the value `paceBeforeOf` (src/scenes/donnie/built/man.ts)
+// answers, Donnie joined stepped and joined smooth, on the same night's ticks. Read by a scratch-only hook.
+import { writeFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { World } from "../src/core/world";
+import { headOf } from "../src/faces/head";
+import { joinDonnie, seatDonnie } from "../src/scenes/donnie/built/man";
+import { lineOnDisk, parseGlb, repoPath } from "../src/scenes/sal/built/testing";
+import { readTheList } from "../src/sound/testing/listread";
+
+const SEED = Number(process.env.SEED ?? 3);
+const FROM = Number(process.env.FROM ?? 60000);
+const TO = Number(process.env.TO ?? 64000);
+const OUT = process.env.OUT ?? "/tmp/gen/wr/pb/out.tsv";
+type Pb = { tick: number; deep: number; step: number; sip: boolean; before: number; paceWas: { before: number; band: number; sip: boolean } | null; lookTick: number; from: string; action: string; since: number };
+type Pc = { tick: number; pace: { before: number; band: number; sip: boolean } | null; yaw: number; action: string; since: number; now: string };
+const G = globalThis as { __pb?: Pb[]; __pace?: Pc[] };
+
+describe("paceBeforeOf, Donnie joined stepped and joined smooth", () => {
+  it(`seed ${SEED}, ticks ${FROM} to ${TO}`, async () => {
+    await readTheList();
+    const night = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
+    const held = new Map<string, unknown>();
+    const lines = { get: (id: string | null | undefined) => { if (!id) return null; if (!held.has(id)) held.set(id, lineOnDisk(id)); return (held.get(id) ?? null) as never; } };
+    const make = async (stepped: boolean) => {
+      const b = await parseGlb(repoPath("public", "assets", "men", "donnie-body.rough.glb"));
+      const h = await parseGlb(repoPath("public", "assets", "men", "donnie-head.rough.glb"));
+      const m = joinDonnie({ config, body: b.scene, animations: b.animations, head: headOf("Donnie", "rough", h.scene), lines, stepped } as never);
+      seatDonnie(m, config);
+      return m;
+    };
+    const men = { stepped: await make(true), smooth: await make(false) };
+    expect(men.stepped.stepped).toBe(true);
+    expect(men.smooth.stepped).toBe(false);
+    const w = night.engine.world as World;
+    while (w.tick < FROM) night.engine.step(Math.min(500, FROM - w.tick));
+    const rows: string[] = ["tick\taction\tsince\tnow\tjoin\tcalls\tbefore_rad\tdeep\tentered_step\tsip\tlook_tick\tfrom\tpaceWas_before\tpaceWas_band\tpace_before\tpace_band\tyaw_drawn_rad"];
+    const by = new Map<number, Record<string, { pb: Pb[]; pc: Pc | null }>>();
+    for (; w.tick <= TO; night.engine.step(1)) {
+      for (const key of ["stepped", "smooth"] as const) {
+        G.__pb = []; G.__pace = [];
+        men[key].drawAt(w as never, w.tick);
+        const pb = G.__pb, pc = G.__pace[0] ?? null;
+        G.__pb = undefined; G.__pace = undefined;
+        if (!by.has(w.tick)) by.set(w.tick, {});
+        by.get(w.tick)![key] = { pb, pc };
+      }
+    }
+    let both = 0, differ = 0;
+    const diffs: { tick: number; d: number; a: number; b: number }[] = [];
+    for (const [tick, r] of by) {
+      const a = r.stepped!, b = r.smooth!;
+      if (a.pb.length === 0 && b.pb.length === 0) continue;
+      for (const [key, x] of [["stepped", a], ["smooth", b]] as const) {
+        const top = x.pb[x.pb.length - 1];
+        rows.push([tick, x.pc?.action, x.pc?.since, x.pc?.now, key, x.pb.length, top ? top.before.toFixed(6) : "-", top?.deep ?? "-", top?.step ?? "-", top?.sip ?? "-", top?.lookTick ?? "-", top?.from ?? "-", top?.paceWas ? top.paceWas.before.toFixed(6) : "-", top?.paceWas ? top.paceWas.band.toFixed(6) : "-", x.pc?.pace ? x.pc.pace.before.toFixed(6) : "-", x.pc?.pace ? x.pc.pace.band.toFixed(6) : "-", x.pc ? x.pc.yaw.toFixed(6) : "-"].join("\t"));
+      }
+      const ta = a.pb[a.pb.length - 1], tb = b.pb[b.pb.length - 1];
+      if (ta && tb) { both++; const d = Math.abs(ta.before - tb.before); if (d > 1e-9) differ++; diffs.push({ tick, d, a: ta.before, b: tb.before }); }
+    }
+    writeFileSync(OUT, rows.join("\n") + "\n");
+    diffs.sort((x, y) => y.d - x.d);
+    console.log(`PB seed ${SEED} ticks ${FROM}..${TO}: ticks where the outer call ran in both joins ${both}; where its value differs between the joins ${differ}; rows written ${rows.length - 1} to ${OUT}`);
+    console.log(`PB the ten largest differences: ${diffs.slice(0, 10).map((x) => `${x.tick}: stepped ${x.a.toFixed(6)} smooth ${x.b.toFixed(6)} (${x.d.toFixed(6)})`).join(" | ")}`);
+    for (const t of (process.env.TICKS ?? "61708").split(",").map(Number)) {
+      const r = by.get(t);
+      if (!r) continue;
+      for (const key of ["stepped", "smooth"] as const) console.log(`PB tick ${t} ${key}: calls ${JSON.stringify(r[key]!.pb)} pace ${JSON.stringify(r[key]!.pc)}`);
+    }
+  }, 900_000);
+});
