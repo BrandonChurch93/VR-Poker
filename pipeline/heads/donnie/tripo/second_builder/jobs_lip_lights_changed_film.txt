@@ -1,0 +1,6 @@
+lc.film.rest.noshadows|film|/dev/shm/f/w7.n.film.glb|gl|26.3||||noshadows
+lc.film.rest.notop|film|/dev/shm/f/w7.n.film.glb|gl|26.3|||world.light.man-top-donnie|
+lc.film.rest.nolamp|film|/dev/shm/f/w7.n.film.glb|gl|26.3|||world.light.lamp|
+lc.film.laugh.noshadows|film|/dev/shm/f/w7.n.film.glb|gl|26.3|laughPeakA62f|{"jawOpen":0.6,"mouthSmileLeft":1,"mouthSmileRight":1,"cheekSquintLeft":0.75,"cheekSquintRight":0.75,"mouthLowerDownLeft":1,"mouthLowerDownRight":1,"mouthUpperUpLeft":0.25,"mouthUpperUpRight":0.25,"browOuterUpLeft":0.34,"browOuterUpRight":0.38,"browInnerUp":0.36}||noshadows
+lc.film.laugh.notop|film|/dev/shm/f/w7.n.film.glb|gl|26.3|laughPeakA62f|{"jawOpen":0.6,"mouthSmileLeft":1,"mouthSmileRight":1,"cheekSquintLeft":0.75,"cheekSquintRight":0.75,"mouthLowerDownLeft":1,"mouthLowerDownRight":1,"mouthUpperUpLeft":0.25,"mouthUpperUpRight":0.25,"browOuterUpLeft":0.34,"browOuterUpRight":0.38,"browInnerUp":0.36}|world.light.man-top-donnie|
+lc.film.laugh.nolamp|film|/dev/shm/f/w7.n.film.glb|gl|26.3|laughPeakA62f|{"jawOpen":0.6,"mouthSmileLeft":1,"mouthSmileRight":1,"cheekSquintLeft":0.75,"cheekSquintRight":0.75,"mouthLowerDownLeft":1,"mouthLowerDownRight":1,"mouthUpperUpLeft":0.25,"mouthUpperUpRight":0.25,"browOuterUpLeft":0.34,"browOuterUpRight":0.38,"browInnerUp":0.36}|world.light.lamp|
