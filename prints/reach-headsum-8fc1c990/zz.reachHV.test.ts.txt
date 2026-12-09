@@ -1,0 +1,118 @@
+// SCRATCH PROBE, never committed (the lead's B5158 (3) (h)): ONE print. The sum (src/scenes/men/headsum.ts on 8fc1c990) for
+// Vince: each read of the look's turn at another tick (the file's lines 443, 450, 471, 486), over the whole list-read nights of
+// seeds 2, 1987 and 3, stepped true and false, every tick: on how many ticks each is reached, and whether its answer is the
+// other mode's and its twin's in his man.ts (461, 476, 522, 555) on the same tick of the same join. The sum and the join are
+// scratch copies of the files at 8fc1c990 (imports rewritten; hooks that only push what the code holds).
+import { appendFileSync } from "node:fs";
+import { beforeAll, describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { World } from "../src/core/world";
+import { headOf } from "../src/faces/head";
+import { registerReach } from "../src/scenes/men/reach";
+import { lineOnDisk, parseGlb, repoPath } from "../src/scenes/sal/built/testing";
+import { readTheList } from "../src/sound/testing/listread";
+import { headDrawnAt as sumOf } from "./zz.vincehdP";
+import { joinVince, reachVince, seatVince } from "./zz.vincemanP";
+
+const OUT = "/tmp/scratch/p8/reach.headsum.vince.P.txt";
+const SAME = 1e-9;
+const TWIN: Record<string, string> = { "443": "461", "450": "476", "471": "522", "486": "555" };
+const SITES = Object.keys(TWIN);
+type Rd = { site: string; tick: number; at: number; answer: number };
+type Pc = { tick: number; yaw: number };
+const G = globalThis as { __rd?: Rd[]; __pace?: Pc[]; __hs?: Rd[] };
+type Man = { stepped: boolean; drawAt: (w: never, t: number) => unknown };
+type Run = { from: number; to: number; action: string; at: number; sum: number; body: number };
+type Tally = { ticks: number; calls: number; first: number; last: number; runs: Run[]; other: number; otherMost: number; otherAt: number; sumAlone: number; bodyAlone: number; twin: number; twinMost: number; twinAt: number; twinRuns: Run[] };
+const tally = (): Tally => ({ ticks: 0, calls: 0, first: -1, last: -1, runs: [], other: 0, otherMost: 0, otherAt: -1, sumAlone: 0, bodyAlone: 0, twin: 0, twinMost: 0, twinAt: -1, twinRuns: [] });
+const JOINS = ["steps", "smooth"] as const;
+
+const run = async (seed: number): Promise<void> => {
+  const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+  const held = new Map<string, unknown>();
+  const lines = { get: (id: string | null | undefined) => { if (!id) return null; if (!held.has(id)) held.set(id, lineOnDisk(id)); return (held.get(id) ?? null) as never; } };
+  const offs: (() => void)[] = [];
+  const make = async (stepped: boolean): Promise<Man> => {
+    const b = await parseGlb(repoPath("public", "assets", "men", "vince-body.rough.glb"));
+    const h = await parseGlb(repoPath("public", "assets", "men", "vince-head.rough.glb"));
+    const o = { config, body: b.scene, animations: b.animations, tier: "rough", head: headOf("Vince", "rough", h.scene), lines, stepped } as never;
+    const m = joinVince(o); seatVince(m, config);
+    // his reach, as the game makes it (src/scenes/vince/built/index.ts); its giver and namer go to the table from the join in steps alone
+    const reach = reachVince(m, config);
+    if (!reach) throw new Error("his reach was not made");
+    if (stepped) offs.push(registerReach(reach));
+    return m as unknown as Man;
+  };
+  const men = { steps: await make(true), smooth: await make(false) };
+  expect(men.steps.stepped).toBe(true);
+  expect(men.smooth.stepped).toBe(false);
+  const w = night.engine.world as World;
+  const got: Record<string, Tally> = {};
+  for (const j of JOINS) for (const s of SITES) got[`${j} | ${s}`] = tally();
+  const face = { steps: { n: 0, most: 0, at: -1, none: 0 }, smooth: { n: 0, most: 0, at: -1, none: 0 } };
+  let ticks = 0, last = -1;
+  for (; !w.game.over; night.engine.step(1)) {
+    ticks++; last = w.tick;
+    const body: Record<string, Rd[]> = {}, sum: Record<string, Rd[]> = {};
+    for (const j of JOINS) {
+      G.__rd = []; G.__pace = [];
+      men[j].drawAt(w as never, w.tick);
+      body[j] = G.__rd; const pc = G.__pace[0];
+      G.__rd = undefined; G.__pace = undefined;
+      G.__hs = [];
+      sumOf(w as never, w.tick, config, { stepped: j === "steps", lines } as never);
+      const hs = G.__hs; G.__hs = undefined;
+      sum[j] = hs.filter((r) => r.site !== "drawn");
+      const own = hs.filter((r) => r.site === "drawn");
+      const f = face[j];
+      if (!own.length || !pc) f.none++;
+      else { const d = Math.abs(own[own.length - 1]!.answer - pc.yaw); if (d > SAME) { f.n++; if (d > f.most) { f.most = d; f.at = w.tick; } } }
+    }
+    const action = String((w.men.Vince as unknown as { action: string }).action);
+    for (const j of JOINS) {
+      const oj = j === "steps" ? "smooth" : "steps";
+      for (const site of SITES) {
+        const t = got[`${j} | ${site}`]!;
+        const mine = sum[j]!.filter((r) => r.site === site), others = sum[oj]!.filter((r) => r.site === site), twins = body[j]!.filter((r) => r.site === TWIN[site]);
+        t.calls += mine.length;
+        if (!mine.length) { if (twins.length) t.bodyAlone++; continue; }
+        const r = mine[0]!;
+        t.ticks++; if (t.first < 0) t.first = w.tick; t.last = w.tick;
+        const lr = t.runs[t.runs.length - 1];
+        if (lr && lr.to === w.tick - 1) lr.to = w.tick; else t.runs.push({ from: w.tick, to: w.tick, action, at: r.at, sum: r.answer, body: twins[0] ? twins[0].answer : NaN });
+        if (others[0]) { const d = Math.abs(r.answer - others[0].answer); if (d > SAME) { t.other++; if (d > t.otherMost) { t.otherMost = d; t.otherAt = w.tick; } } }
+        if (!twins.length) t.sumAlone++;
+        else {
+          const d = Math.abs(r.answer - twins[0]!.answer);
+          if (d > SAME) {
+            t.twin++; if (d > t.twinMost) { t.twinMost = d; t.twinAt = w.tick; }
+            const lt = t.twinRuns[t.twinRuns.length - 1];
+            if (lt && lt.to === w.tick - 1) lt.to = w.tick; else t.twinRuns.push({ from: w.tick, to: w.tick, action, at: r.at, sum: r.answer, body: twins[0]!.answer });
+          }
+        }
+      }
+    }
+  }
+  for (const off of offs) off();
+  const out: string[] = [`S seed ${seed} | Vince, src/scenes/men/headsum.ts on 8fc1c990, his reach made | ticks 0 to ${last}: ${ticks}, the sum and the join drawn on each, stepped true and false`];
+  for (const j of JOINS) { const f = face[j]; out.push(`S seed ${seed} | ${j} | the sum's shoulders' yaw against the join's drawn, the same tick: differs on ${f.n} ticks${f.n ? `, most ${f.most.toFixed(6)} rad (tick ${f.at})` : ""}; one of the two not told on ${f.none}`); }
+  for (const key of Object.keys(got).sort()) {
+    const t = got[key]!;
+    const site = key.split(" | ")[1]!;
+    out.push(`S seed ${seed} | ${key} (its twin in his man.ts: ${TWIN[site]}) | read on ${t.ticks} ticks (${t.calls} calls) in ${t.runs.length} runs${t.ticks ? `, first tick ${t.first}, last ${t.last}` : ""} | the answer differs from the other mode's on ${t.other} ticks${t.other ? `, most ${t.otherMost.toFixed(6)} rad (tick ${t.otherAt})` : ""} | read by the sum and not by its twin on ${t.sumAlone} ticks, by its twin and not by the sum on ${t.bodyAlone} | where both read, the first answers differ on ${t.twin} ticks${t.twin ? `, most ${t.twinMost.toFixed(6)} rad (tick ${t.twinAt})` : ""}`);
+    if (site === "471") {
+      for (const r of t.runs.slice(0, 8)) out.push(`S seed ${seed} | ${key} | run ticks ${r.from} to ${r.to} | ${r.action} | the read's tick ${r.at} | the sum's answer ${r.sum.toFixed(6)}, its twin's ${Number.isNaN(r.body) ? "none" : r.body.toFixed(6)}`);
+      if (t.runs.length > 8) out.push(`S seed ${seed} | ${key} | (${t.runs.length - 8} runs more, not listed)`);
+    }
+    for (const r of t.twinRuns.slice(0, 4)) out.push(`S seed ${seed} | ${key} | differs from its twin: ticks ${r.from} to ${r.to} | ${r.action} | the read's tick ${r.at} | the sum's answer ${r.sum.toFixed(6)}, its twin's ${r.body.toFixed(6)}`);
+    if (t.twinRuns.length > 4) out.push(`S seed ${seed} | ${key} | (${t.twinRuns.length - 4} such runs more, not listed)`);
+  }
+  for (const l of out) console.log(l);
+  appendFileSync(OUT, out.join("\n") + "\n");
+};
+
+describe("B5158 (3) (h): the sum's reads of the look's turn at another tick, Vince, the whole list-read nights", () => {
+  beforeAll(async () => { appendFileSync(OUT, `REACH the sum, Vince P | rough, every tick, stepped true and false on the same world | LISTREAD ${(await readTheList()).said}\n`); });
+  for (const seed of [2, 1987, 3]) it(`seed ${seed}`, async () => { await run(seed); }, 900_000);
+});
