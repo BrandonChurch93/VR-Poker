@@ -1,0 +1,13 @@
+merge exit 1; conflicts: 8
+played.mjs: exit 0
+loader, printing: vitest exit 0
+MERGE last 177143 66 sfx/beads.click.4
+MERGE first 67
+MERGE street 57 58 59 60
+the four sound files with the merge's two tests: vitest exit 0
+ Test Files  4 passed (4)
+      Tests  51 passed (51)
+played.mjs --check: exit 0
+tsc with the merge's two tests: exit 0
+merged tree with the three files: 72b1cb89feb12036bc526cc75d56568ec4f784d1
+back on agent/pipeline-sound 739f24f66a3529be160c6285d09d92c7500f8f44; status lines: 0; MERGE_HEAD: 0
