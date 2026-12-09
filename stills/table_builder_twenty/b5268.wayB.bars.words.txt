@@ -1,0 +1,66 @@
+WAY (B) FOR THE CAMERA'S PRINT: THE BARS, AS WORDS (the lead's B5268 (2), Dec 9, 2026). table_builder_twenty.
+Words only, pushed before any build. No row is written and no code is changed by this file. ONE trial when
+the lead says so; the flag stays OFF until then; nothing here is offered.
+
+THE LEAD'S WORD (B5268 (2)): the print first shows AT THE SLOT of the camera's model and goes a drawn road
+from there to the place way (A) gives it. The far side is where an instant camera puts its print out, so
+far is not a fault by itself. The player's card places do not stand as places for a print. The
+before-the-eye case (rest on a card place, 280 mm) stays NOT MET by number.
+
+WHAT IS HELD (MEASURED unless said):
+- The slot: (0.0, -38.3, +22.3) mm in the camera thing's own space (lens toward +z); mine and the shop's
+  builder's alike to 0.05 mm (his STATED, by arithmetic). The lens glass's front face middle (0.00,
+  +14.11, +26.95) mm (STATED, the shop's builder, MEASURED by him).
+- The model's paper in the slot is 70.9 mm broad, 3.1 mm thick, 44.7 mm out. The print thing is 88 by 0.5
+  by 107 mm (kinds.ts line 78): 17.1 mm broader than the model's paper.
+- Way (A) (trial d5ad94c9, not offered): the print is made 187 to 293 mm from the slot, on the far side at
+  five of six places read, and is at rest 18 to 25 ticks after it is made.
+
+MY READING, said so it can be struck: way (B) is DRAWING ONLY. The world makes the print where and when way
+(A) makes it and rests it as way (A) does; only where the print is drawn between its made tick and its
+rest is new (as onmove.ts draws a stack between its stamps). If the lead means the world's thing itself to
+start at the slot, bars 2, 6 and 7 are read on the world's thing instead and bar 1 falls away.
+
+THE BARS.
+1. THE WORLD IS WAY (A)'S. On every tick of every case read, the print's place, turn, `where` and rest tick
+   in the world are way (A)'s to the last bit, with way (B) on and off. Count of differing ticks 0.
+2. THE FIRST DRAWN TICK IS AT THE SLOT. On the tick the print is made, its drawn row has the middle of its
+   leading short edge on the slot's middle, as the camera is DRAWN on that tick (in a hand, the hand's
+   drawn camera; set down, the world's): no more than 1.0 mm off. Its flat face lies in the slot's plane
+   and its long side along the way out of the slot, each no more than 2 degrees off. The mm and the
+   degrees are printed. (1.0 mm and 2 degrees are MINE, for the lead to rule; no row before his word.)
+3. NO PART OF THE PRINT IS DRAWN OUTSIDE THE CAMERA BEFORE IT COMES OUT OF THE SLOT. On the first tick no
+   more of its length than the model's paper (44.7 mm) lies ahead of the slot. Printed, with the mm.
+4. THE ROAD IS EVEN. From the made tick to rest the drawn middle's step between two ticks is never over the
+   bar tests/table.loosesteps holds for a drawn thing (60 mm a tick, B4948), the last step into rest is not the
+   largest, and the turn between two ticks goes the shorter way (the turn's rows' form, e7f5dc47). The
+   largest step, the last step and the largest turn are printed. No new number is made here.
+5. THE ROAD ENDS WHERE WAY (A) RESTS IT. From the rest tick on, the drawn row is the world's place and turn:
+   0.000 mm and 0.00 degrees apart. No jump on the rest tick over bar 4's step.
+6. THE ROAD GOES THROUGH NOTHING. On every tick of the road no corner of the print's box, and no sampled
+   point of it (every 2 mm), is inside a standing thing's solid, a man's solid, a hand, or under the felt;
+   and after its trailing edge has left the slot, none inside the camera's own box. Count 0, the deepest
+   mm printed with its tick and thing. (The form of the wad's bars, b5310.wad.bars.words.txt.)
+7. THE REST IS THE MADE THINGS' BAR (B5187 (10)), unchanged: at rest on the felt, no nearer than
+   REST_CLEAR_M (3 mm) to any standing thing; and on none of the player's card places, in the pot's disc
+   or past the line where a clear place lies on the grid (tests/table.madeplace, the rows that stand).
+8. THE GROUP. `npx vitest run --project unit --project nights tests/table.` reads the same red rows by name
+   with way (B) as the made-place trial d5ad94c9 reads without it (throwman 1, Donnie's row), and no row
+   more. `new WeakMap` in src/scenes/table stays 4. No test's time is lengthened.
+9. THE COST IS PRINTED, NOT PASSED. The made tick's ms with way (B) beside way (A)'s (2.40 ms middle, 10.43
+   once, this machine); there is no ms bar and none is made here. Headset: UNKNOWN.
+
+THE CASES READ (those the made-place rows read, no new night): the camera at each place of its served list
+the serve takes on the set table; the camera at its first place with a thing where the print would be
+made; the camera set down before the player's cards; the camera in the player's hand, 7 prints.
+
+STAYS NOT MET BY NAME, whatever these bars read: the before-the-eye case (280 mm, on a card place); a
+played night with a held camera (none exists; the hands' builder is asked, B5234); the tracked hand
+(UNKNOWN); the print 17.1 mm broader than the model's paper, so 8.55 mm of it a side is drawn outside the
+slot's ends on the first tick (a named difference; no bar until the lead says which gives way); m444's
+answer; the made tick's ms; the headset (UNKNOWN).
+
+ASKED, not assumed: (a) with the camera moved by the hand while the print is on its road, does the road's
+start stay where the slot was drawn on the made tick (MY DEFAULT) or follow the slot; (b) how many ticks
+the road takes: way (A)'s own 18 to 25 (MY DEFAULT: the road ends on way (A)'s rest tick) or a number of
+the lead's.
