@@ -31,3 +31,13 @@ pipeline/mouth/trials/b5188/README.md on agent/mouth-inside-trials.
 785e70658e24fb9282fb840a733567675e54112c4c642151992f0ec44ae1c053  VT90R/vince-head.film.glb
 ad91a0d7e99d875f7379938c4981c598e092433d44a2c48cfe1772d5a2ce6e7e  VT90R/vince-head.rough.glb
 ```
+
+VT90Rp (added 12:40 PM MT, Dec 9; the lead's B5266 (2)): trial "the piece carried" of B5244 (4). The film file is VT90R's film file with, on the piece's 2,369 rows
+alone, POSITION, NORMAL and every shape's place delta taken row for row from VT90L's film file, by pipeline/mouth/carry_piece.py (agent/mouth-inside-trials
+abc64a13; `vince.film.carry.json` here is its report). Against VT90L's film file it is as long and differs in 79 bytes (27 skin rows, 0.0001 mm at most). The
+rough file is VT90L's byte for byte. Carried on its bars but (F5) by its letter (the fit's report is VT90R's: `VT90R/vince.film.json`). Not placed, not
+named, not offered. Reads: pipeline/mouth/trials/b5244/README.md on agent/mouth-inside-trials.
+```
+e681627ed0d4d95338029a9ed25d5806f680ead9118d04fcf75f48f8d05654dd  VT90Rp/vince-head.film.glb   8,458,108 B
+ad91a0d7e99d875f7379938c4981c598e092433d44a2c48cfe1772d5a2ce6e7e  VT90Rp/vince-head.rough.glb  3,142,148 B
+```
