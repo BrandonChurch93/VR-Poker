@@ -46,8 +46,13 @@ THE STAND-IN (S5), on the named steps and on every candidate that qualifies: pla
   python3 toothpick_ride_2.py gen <game tree>
   python3 toothpick_ride_2.py run <game tree> <pair folder> <work dir> --part closed|laugh|fine_closed|fine_laugh|chosen
   python3 toothpick_ride_2.py print <work dir>
+  python3 toothpick_ride_2.py run <game tree> <pair folder> <work dir> --part p596    (lead's B5185 (5); after laugh and fine_laugh)
+  python3 toothpick_ride_2.py print596 <work dir>
+  the trial "toothpick stretch ride" (bars scratch/toothpick_stretch.bars.txt; on the placed pair's folder, in this order):
+  python3 toothpick_ride_2.py run <game tree> <placed pair folder> <work dir> --part st_j|st_v|st_vfine|st_pairs
+  python3 toothpick_ride_2.py print_stretch <work dir>
 """
-import sys, os, json, subprocess, itertools, math, glob
+import sys, os, json, subprocess, itertools, math, glob, collections
 
 BLOB = "f4548f5a"
 NAME = "tests/zz.toothpick-ride-2.search.test.ts"
@@ -77,7 +82,7 @@ PRELUDE = r'''
 const __ROWS: Record<string, Record<string, () => void>> = {};
 const __ROW = (tier: string, line: string) => (_name: string, fn: () => void) => { (__ROWS[tier] ??= {})[line] = fn; };
 const __SEATS: Record<string, any> = {};
-const __STAND: Record<string, { t: number[]; j: number[] }> = {};
+const __STAND: Record<string, { t: number[]; j: number[]; sl: number[]; sr: number[] }> = {};
 let __CAND: number[] | null = null; // the step in millimetres: translation x, y, z, rideM.jawOpen x, y, z
 const __r6 = (v: number) => Math.round(v * 1e6) / 1e6;
 const __SET = (tier: string) => {
@@ -88,6 +93,10 @@ const __SET = (tier: string) => {
   const c = __CAND;
   part.translation = (c ? [0, 1, 2].map((k) => __r6(st.t[k]! + c[k]! / 1000)) : [...st.t]) as [number, number, number];
   (part.extras as any).rideM.jawOpen = c ? [0, 1, 2].map((k) => __r6(st.j[k]! + c[3 + k]! / 1000)) : [...st.j];
+  // the trial "toothpick stretch ride": numbers 7 to 9 of a step are S, added alike to mouthStretchLeft and Right
+  const s9 = c && c.length >= 9 ? c : null;
+  (part.extras as any).rideM.mouthStretchLeft = s9 ? [0, 1, 2].map((k) => __r6(st.sl[k]! + s9[6 + k]! / 1000)) : [...st.sl];
+  (part.extras as any).rideM.mouthStretchRight = s9 ? [0, 1, 2].map((k) => __r6(st.sr[k]! + s9[6 + k]! / 1000)) : [...st.sr];
 };
 const __SEAT = (tier: string, make: () => any) => {
   if (!(tier in __SEATS)) {
@@ -95,7 +104,8 @@ const __SEAT = (tier: string, make: () => any) => {
     __SEATS[tier] = s;
     if (s) {
       const part = s.glb.parts.get("toothpick")!;
-      __STAND[tier] = { t: [...part.translation], j: [...((part.extras as any).rideM.jawOpen as number[])] };
+      const rm = (part.extras as any).rideM;
+      __STAND[tier] = { t: [...part.translation], j: [...(rm.jawOpen as number[])], sl: [...(rm.mouthStretchLeft as number[])], sr: [...(rm.mouthStretchRight as number[])] };
     }
   }
   __SET(tier);
@@ -188,7 +198,7 @@ const __STANDIN = (tier: string): number[] => {
 };
 describe("toothpick ride 2 search", () => {
   it("the carrier reads the candidates", () => {
-    const spec = JSON.parse(readFileSync(process.env.TPR2_SPEC!, "utf8")) as { part: string; cands: { id: string; step: number[]; full?: boolean }[] };
+    const spec = JSON.parse(readFileSync(process.env.TPR2_SPEC!, "utf8")) as { part: string; cands: { id: string; step: number[]; full?: boolean; lines?: string[]; then?: string[]; between?: number[] }[] };
     const lines: string[] = [];
     const read = (tier: string, line: string, keep: boolean) => {
       const logs: string[] = [];
@@ -220,7 +230,43 @@ describe("toothpick ride 2 search", () => {
       const rows: Record<string, unknown> = {};
       const rec: Record<string, unknown> = { id: cand.id, step: cand.step, rows };
       const full = !!cand.full;
-      if (spec.part === "closed") {
+      if (spec.part === "lines") {
+        // the trial "toothpick stretch ride": the candidate names its own lines; `then` is read where `lines` are all green
+        let ok = true;
+        for (const tier of TIERS) for (const line of cand.lines ?? []) {
+          const r = read(tier, line, full);
+          rows[`${tier}.${line}`] = r;
+          ok = ok && (r.ok as boolean);
+        }
+        if (ok) for (const tier of TIERS) for (const line of cand.then ?? []) rows[`${tier}.${line}`] = read(tier, line, full);
+        rec.standing = { film: __STAND.film, rough: __STAND.rough };
+        // bars F8 (lead's B5214 (e)): between the beats, the hold whole and the pulse part way; lines 585 and 596 read by
+        // their own code with that face set in place of the row's own (the two objects are put back after each read)
+        const mix = (facesLive as unknown as { LAUGH_MIX_BY_MAN?: Record<string, { hold: Record<string, number>; pulse: Record<string, number> }> }).LAUGH_MIX_BY_MAN?.Vince;
+        if (cand.between && mix && FACES_OWN_LAUGH) {
+          const own = FACES_OWN_LAUGH as Record<string, number>;
+          const jaw = LAUGH_AT_JAW_050 as Record<string, number>;
+          const keepOwn = { ...own }, keepJaw = { ...jaw };
+          const put = (o: Record<string, number>, f: Record<string, number>) => { for (const k of Object.keys(o)) delete o[k]; Object.assign(o, f); };
+          const faces: Record<string, Record<string, number>> = {};
+          for (const q of cand.between) {
+            const face: Record<string, number> = {};
+            for (const [n, w] of Object.entries(mix.hold)) face[n] = (face[n] ?? 0) + w;
+            for (const [n, w] of Object.entries(mix.pulse)) face[n] = (face[n] ?? 0) + w * q;
+            faces[String(q)] = face;
+            put(own, face); put(jaw, face);
+            try {
+              for (const tier of TIERS) {
+                rows[`${tier}.b585@${q}`] = read(tier, "585", true);
+                rows[`${tier}.b596@${q}`] = read(tier, "596", true);
+              }
+            } finally {
+              put(own, keepOwn); put(jaw, keepJaw);
+            }
+          }
+          rec.betweenFaces = faces;
+        }
+      } else if (spec.part === "closed") {
         for (const tier of TIERS) for (const line of ["719", "540"]) rows[`${tier}.${line}`] = read(tier, line, full);
       } else {
         let ok = true;
@@ -229,14 +275,15 @@ describe("toothpick ride 2 search", () => {
           rows[`${tier}.585`] = r;
           ok = ok && (r.ok as boolean);
         }
-        if (ok || full) {
+        const only596 = spec.part === "p596"; // lead's B5185 (5): line 596 read where 585 is not green; nothing else
+        if (ok || full || only596) {
           let all = ok;
-          for (const tier of TIERS) for (const line of full ? ["596", "665", "540", "719"] : ["596", "665", "540"]) {
+          for (const tier of TIERS) for (const line of full ? ["596", "665", "540", "719"] : only596 ? ["596"] : ["596", "665", "540"]) {
             const r = read(tier, line, full);
             rows[`${tier}.${line}`] = r;
             if (line !== "540" && line !== "719") all = all && (r.ok as boolean);
           }
-          if (all || full) rec.standIn = { film: __STANDIN("film"), rough: __STANDIN("rough") };
+          if ((all || full) && !only596) rec.standIn = { film: __STANDIN("film"), rough: __STANDIN("rough") };
         }
       }
       lines.push(JSON.stringify(rec));
@@ -281,6 +328,12 @@ def load(work, part):
     recs = []
     for p in sorted(glob.glob(os.path.join(work, f"{part}.out.*.jsonl"))):
         recs += [json.loads(l) for l in open(p) if l.strip()]
+    # the carrier writes id, step and rows only: a candidate's V and its V's id are taken back from the part's own spec
+    said = {c["id"]: c for p in sorted(glob.glob(os.path.join(work, f"{part}.spec.*.json"))) for c in json.load(open(p))["cands"]}
+    for r in recs:
+        for k in ("v", "vid"):
+            if k in said.get(r["id"], {}):
+                r.setdefault(k, said[r["id"]][k])
     return recs
 
 
@@ -374,6 +427,12 @@ def candidates(work, part):
             for jx, jy, jz in itertools.product(JX, JY, JZ):
                 out.append({"id": f"l{n}", "step": [*t, jx, jy, jz]}); n += 1
         return out
+    if part == "p596":
+        # lead's B5185 (5): the same lattice (both passes as they were read), the candidates where 585 is not green on both tiers
+        rows = [r for r in load(work, "laugh") + load(work, "fine_laugh") if not r["id"].startswith("named:")]
+        return [{"id": r["id"], "step": r["step"]} for r in rows if not (r["rows"]["film.585"]["ok"] and r["rows"]["rough.585"]["ok"])]
+    if part.startswith("st_"):
+        return st_candidates(work, part)
     coarse = load(work, "laugh")
     best, _ = best_of(coarse, stand_in_speaks(named_of(coarse)))
     if best is None:
@@ -410,7 +469,7 @@ def run(tree, pair, work, part):
     for p in glob.glob(os.path.join(work, f"{part}.out.*.jsonl")) + glob.glob(os.path.join(work, f"{part}.spec.*.json")):
         os.remove(p)
     cands = candidates(work, part)
-    spec_part = "closed" if part in ("closed", "fine_closed") else "laugh"
+    spec_part = "closed" if part in ("closed", "fine_closed") else "p596" if part == "p596" else "lines" if part.startswith("st_") else "laugh"
     before = sh(["git", "status", "--porcelain"], cwd=tree).stdout
     out = gen(tree)
     procs = []
@@ -519,6 +578,312 @@ def print_(work):
     print("\n".join(out))
 
 
+# ---- the trial "toothpick stretch ride" (bars: scratch/toothpick_stretch.bars.txt, F1 to F7) ----
+ST_TWO = [(-4, 6, -4), (-6, 6, -4)]
+ST_VX = list(range(-18, 19, 6))
+ST_VY = [k * 1.5 for k in range(-16, 17)]
+ST_VZ = list(range(-24, 25, 3))
+ST_FINE = ([-4, -2, 0, 2, 4], [-1.0, -0.5, 0, 0.5, 1.0], [-2, -1, 0, 1, 2])
+ST_BOUND, ST_MOST_V, ST_PAIRS_A_V = 20.0, 60, 3
+ALL5 = ["540", "585", "596", "665", "719"]
+ST_BETWEEN = [0.25, 0.5, 0.75]
+
+
+def st_passes_f7(rec):
+    """F7 as the lead's B5214 narrows it: 585 and 596 green on both tiers and nothing F1 read green turned red."""
+    rows = rec["rows"]
+    return all(rows[f"{t}.{l}"]["ok"] for t in ("film", "rough") for l in ("585", "596")) and closed_ok(rec)
+
+
+def st_between(rec):
+    """F8: by tier and face, (585's own row green, its number, 596's showing crossings at the row's last tenth)."""
+    out = {}
+    for t in ("film", "rough"):
+        for q in ST_BETWEEN:
+            a = rec["rows"].get(f"{t}.b585@{q:g}"); b = rec["rows"].get(f"{t}.b596@{q:g}")
+            if a is None or b is None:
+                return None
+            sh = b.get("shows") or []
+            out[(t, q)] = (a["ok"], a.get("clear"), sum(sh[-2:]) if len(sh) >= 2 else None)
+    return out
+
+
+def st_between_red(rec):
+    b = st_between(rec)
+    return b is None or any((not ok) or n != 0 for ok, _, n in b.values())
+
+
+def st_214(work):
+    rows = [r for r in load(work, "laugh") + load(work, "fine_laugh") if not r["id"].startswith("named:")]
+    return [r for r in rows if r["rows"]["film.585"]["ok"] and r["rows"]["rough.585"]["ok"]]
+
+
+def st_j_holds(rec):
+    return all(rec["rows"][f"{t}.585"]["ok"] for t in ("film", "rough")) and closed_ok(rec)
+
+
+def st_v_key(rec):
+    """F5 without its first line, on a V's read: reds among 665 and 540, 665's open sum, the shortest V."""
+    rows = rec["rows"]
+    red = sum(0 if rows[f"{t}.{l}"]["ok"] else 1 for t in ("film", "rough") for l in ("665", "540"))
+    opens = sum(sum(rows[f"{t}.665"].get("open") or [99]) for t in ("film", "rough"))
+    return (red, opens, length(rec["v"]), rec["v"])
+
+
+def st_v_green(work, parts=("st_v", "st_vfine")):
+    recs = [r for p in parts for r in load(work, p)]
+    return [r for r in recs if key_t(r["step"]) in ST_TWO and r["rows"]["film.596"]["ok"] and r["rows"]["rough.596"]["ok"]]
+
+
+def st_candidates(work, part):
+    if part == "st_j":  # F1
+        return [{"id": "j" + r["id"], "step": r["step"][:6] + [0, 0, 0], "lines": ["585", "719", "540"]} for r in st_214(work)]
+    if part == "st_v":  # F2
+        ts = sorted({key_t(r["step"]) for r in st_214(work)})
+        out = []
+        for t in ts:
+            for vx, vy, vz in itertools.product(ST_VX, ST_VY, ST_VZ):
+                out.append({"id": f"v{len(out)}", "step": [*t, 0, 0, 0, vx / 0.9, vy / 0.9, vz / 0.9], "v": [vx, vy, vz], "lines": ["596"], "then": ["665", "540"]})
+        return out
+    if part == "st_vfine":  # F3
+        green = st_v_green(work, ("st_v",))
+        if not green:
+            sys.exit("F2 found no V with 596 green on both tiers at one of the two T: no finer pass (bars F3)")
+        b = sorted(green, key=st_v_key)[0]
+        out = []
+        for dx, dy, dz in itertools.product(*ST_FINE):
+            if (dx, dy, dz) == (0, 0, 0):
+                continue
+            v = [b["v"][0] + dx, b["v"][1] + dy, b["v"][2] + dz]
+            out.append({"id": f"w{len(out)}", "step": [*key_t(b["step"]), 0, 0, 0, v[0] / 0.9, v[1] / 0.9, v[2] / 0.9], "v": v, "lines": ["596"], "then": ["665", "540"]})
+        return out
+    if part == "st_pairs":  # F4
+        vs = sorted(st_v_green(work), key=st_v_key)[:ST_MOST_V]
+        js = [r for r in load(work, "st_j") if st_j_holds(r)]
+        out = [{"id": "named:placed", "step": [0] * 9, "lines": ALL5, "between": ST_BETWEEN}]
+        for v in vs:
+            t = key_t(v["step"])
+            pairs = []
+            for j in js:
+                if key_t(j["step"]) != t:
+                    continue
+                J = j["step"][3:6]
+                S = [round((v["v"][k] - 0.36 * J[k]) / 0.9, 3) for k in range(3)]
+                if max(abs(x) for x in S) <= ST_BOUND:
+                    pairs.append((length(S), length(J), J, S))
+            for _, _, J, S in sorted(pairs)[:ST_PAIRS_A_V]:
+                out.append({"id": f"p{len(out)}", "step": [*t, *J, *S], "v": v["v"], "vid": v["id"], "lines": ALL5, "between": ST_BETWEEN})
+        if len(out) == 1:
+            sys.exit("no pair stands (no V with 596 green on both tiers at one of the two T, or no J that holds within S's bound): nothing to read (bars F4, F7)")
+        return out
+    sys.exit("unknown part " + part)
+
+
+def st_fmt(step):
+    f = lambda v: "(" + ", ".join(f"{x:+.3f}".rstrip("0").rstrip(".") if x else "0" for x in v) + ")"
+    return f"T {f(step[:3])} J {f(step[3:6])}" + (f" S {f(step[6:9])}" if len(step) >= 9 else "") + " mm"
+
+
+def st_pair_key(rec):
+    rows = rec["rows"]
+    qual = all(rows[f"{t}.{l}"]["ok"] for t in ("film", "rough") for l in ALL5)
+    red = sum(0 if rows[f"{t}.{l}"]["ok"] else 1 for t in ("film", "rough") for l in ("665", "540", "719"))
+    opens = sum(sum(rows[f"{t}.665"].get("open") or [99]) for t in ("film", "rough"))
+    return (not qual, red, opens, abs(rows["film.585"]["clear"] - 0.10), length(rec["step"][6:9]), length(rec["step"][3:6]), rec["step"])
+
+
+def st_laugh_cell(row):
+    for l in row.get("logs") or []:
+        if l.startswith("laugh:"):
+            return l[l.index("the toothpick's thickness"):] if "the toothpick's thickness" in l else l
+    return "not said"
+
+
+def print_stretch(work):
+    P = print
+    old = {("j" + r["id"]): r for r in st_214(work)}
+    js = load(work, "st_j"); vs = load(work, "st_v"); vf = load(work, "st_vfine"); ps_all = load(work, "st_pairs")
+    ps = [r for r in ps_all if not r["id"].startswith("named:")]
+    placed = [r for r in ps_all if r["id"].startswith("named:")]
+
+    def say_between(rec, lead):
+        b = st_between(rec)
+        if b is None:
+            P(f"{lead}between the beats: NOT READ"); return
+        for t in ("film", "rough"):
+            P(f"{lead}{t}, the hold whole and the pulse at " + "; ".join(f"{q:g}: 585's measure {'green' if b[(t, q)][0] else 'RED'} ({b[(t, q)][1]:+.2f} mm), 596's showing crossings {b[(t, q)][2]}" for q in ST_BETWEEN))
+    P('toothpick stretch ride: THE FORECAST\'S PRINT (toothpick_ride_2.py print_stretch; bars scratch/toothpick_stretch.bars.txt F1 to F7).')
+    P("Steps in millimetres, added to the placed files' standing values. T the translation, J rideM.jawOpen, S added alike to rideM.mouthStretchLeft and Right, V = 0.36 J + 0.90 S.")
+    for r in js[:1]:
+        for t in ("film", "rough"):
+            st = r["standing"][t]
+            P(f"    standing, {t}: translation {st['t']}, rideM.jawOpen {st['j']}, mouthStretchLeft {st['sl']}, mouthStretchRight {st['sr']} (metres)")
+    P(f"F1  THE 214 ON THE PLACED FILES: {len(js)} read (S 0).")
+    for t in ("film", "rough"):
+        c540 = [cells_540(r["rows"][f"{t}.540"]) for r in js]
+        P(f"    {t}: 585 green on {sum(r['rows'][f'{t}.585']['ok'] for r in js)}; 719 green on {sum(r['rows'][f'{t}.719']['ok'] for r in js)}; 540's rest, scowl and sideEye cells true on {sum(1 for c in c540 if c and all(c.get(k) for k in ('rest', 'scowl', 'sideEye')))}; 540's laugh cell true on {sum(1 for c in c540 if c and c.get('laugh'))}")
+        d = [abs(r["rows"][f"{t}.585"]["clear"] - old[r["id"]]["rows"][f"{t}.585"]["clear"]) for r in js if r["id"] in old]
+        P(f"    {t}: line 585's number against pair n's on the same step: the same on {sum(1 for x in d if x < 0.005)} of {len(d)}, the greatest difference {max(d) if d else 0:.2f} mm")
+    hold = [r for r in js if st_j_holds(r)]
+    byt = collections.Counter(key_t(r["step"]) for r in hold)
+    P(f"    J that HOLD (585 green, 719 green, 540's three closed cells true, both tiers): {len(hold)} of {len(js)}; by T: " + ", ".join(f"{t}: {n}" for t, n in sorted(byt.items())) + f"; at one of the two T: {sum(n for t, n in byt.items() if t in ST_TWO)}")
+    for name, recs in (("F2  THE LATTICE OF V", vs), ("F3  THE FINER PASS", vf)):
+        P(f"{name}: {len(recs)} read.")
+        for t in sorted({key_t(r["step"]) for r in recs}):
+            sel = [r for r in recs if key_t(r["step"]) == t]
+            g = lambda r, tier: r["rows"][f"{tier}.596"]["ok"]
+            both = [r for r in sel if g(r, "film") and g(r, "rough")]
+            P(f"    T {t}{' (one of the two)' if t in ST_TWO else ' (not one of the two; not made)'}: {len(sel)} V; 596 green on film {sum(g(r, 'film') for r in sel)}, on rough {sum(g(r, 'rough') for r in sel)}, on both {len(both)}")
+            if both:
+                for i, n in enumerate(("x", "y", "z")):
+                    P(f"        on those {len(both)}: V {n} from {min(r['v'][i] for r in both):+g} to {max(r['v'][i] for r in both):+g}")
+                for tier in ("film", "rough"):
+                    c540 = [cells_540(r["rows"][f"{tier}.540"]) for r in both]
+                    P(f"        {tier}: 665 green on {sum(r['rows'][f'{tier}.665']['ok'] for r in both)}; 665's places open at the top (tenth 1.0) 0 of 13 on {sum(1 for r in both if (r['rows'][f'{tier}.665'].get('open') or [9])[-1] == 0)}; 540's laugh cell true on {sum(1 for c in c540 if c and c.get('laugh'))}; 540 green on {sum(r['rows'][f'{tier}.540']['ok'] for r in both)}")
+                P(f"        665 green on both tiers and 540's laugh cell true on both: {sum(1 for r in both if all(r['rows'][f'{x}.665']['ok'] and (cells_540(r['rows'][f'{x}.540']) or {}).get('laugh') for x in ('film', 'rough')))}")
+                P("        the five first by the order (fewest red among 665 and 540, least sum of 665's open places, shortest V):")
+                for r in sorted(both, key=st_v_key)[:5]:
+                    P(f"          V ({r['v'][0]:+g}, {r['v'][1]:+g}, {r['v'][2]:+g}):")
+                    for tier in ("film", "rough"):
+                        P(f"            {tier}: 665 open of 13 by tenth {r['rows'][f'{tier}.665'].get('open')}; 540 {'green' if r['rows'][f'{tier}.540']['ok'] else 'red'}, laugh cell: {st_laugh_cell(r['rows'][f'{tier}.540'])}")
+            else:
+                def shows(r, tier):
+                    a = r["rows"][f"{tier}.596"].get("actual")
+                    return sum(v["upperTeeth"] + v["lowerTeeth"] for v in a.values()) if isinstance(a, dict) else 0
+                best = sorted(sel, key=lambda r: (shows(r, "film") + shows(r, "rough"), length(r["v"]), r["v"]))[:3]
+                P("        none on both. The three with the fewest crossings at a showing place, the two tiers together: " + "; ".join(f"V ({r['v'][0]:+g}, {r['v'][1]:+g}, {r['v'][2]:+g}) film {shows(r, 'film')} rough {shows(r, 'rough')}" for r in best))
+    P(f"F4  THE PAIRS read whole: {len(ps)}.")
+    fore = [r for r in ps if all(r["rows"][f"{t}.{l}"]["ok"] for t in ("film", "rough") for l in ("585", "596"))]
+    qual = [r for r in ps if all(r["rows"][f"{t}.{l}"]["ok"] for t in ("film", "rough") for l in ALL5)]
+    if ps:
+        count_rows(ps, ALL5, out := [], "    ")
+        for l in out: P(l)
+        vmap = {r["id"]: r for r in vs + vf}
+        diff = 0
+        for r in ps:
+            v = vmap[r["vid"]]
+            for t in ("film", "rough"):
+                same = r["rows"][f"{t}.596"]["ok"] == v["rows"][f"{t}.596"]["ok"] and r["rows"][f"{t}.665"].get("open") == v["rows"][f"{t}.665"].get("open") and (cells_540(r["rows"][f"{t}.540"]) or {}).get("laugh") == (cells_540(v["rows"][f"{t}.540"]) or {}).get("laugh")
+                diff += 0 if same else 1
+        P(f"    a pair's whole read against its V's read (596 green or red, 665's open places by tenth, 540's laugh cell), a tier a time: {2 * len(ps) - diff} of {2 * len(ps)} the same" + ("" if diff == 0 else "; NOT THE SAME ON " + str(diff) + ": V's reads are not relied on"))
+    P(f"    pairs that FORECAST 596 (585 and 596 green on both tiers): {len(fore)}; pairs that QUALIFY (all five lines green on both tiers): {len(qual)}")
+    passing = [r for r in ps if st_passes_f7(r)]
+    P(f"F7  AS THE LEAD'S B5214 NARROWS IT (585 and 596 green on both tiers; 719 green and 540's rest, scowl and sideEye cells true on both): {len(passing)} pairs pass.")
+    P(f"F8  BETWEEN THE BEATS (the hold whole, the pulse at 0.25, 0.5, 0.75; line 585's own row on that face, line 596's own row's last tenth on that face):")
+    for r in placed:
+        P("    the placed pair as it stands (for the side):")
+        say_rows(r, out := [])
+        for l in out: P(l)
+        say_between(r, "      ")
+        for q, f in (r.get("betweenFaces") or {}).items():
+            P(f"      the face at the pulse's {q}: " + ", ".join(f"{n} {w:.3f}".rstrip("0").rstrip(".") for n, w in sorted(f.items()) if w))
+    P(f"    of the {len(passing)} pairs that pass F7: F8 green on {sum(1 for r in passing if not st_between_red(r))}; of all {len(ps)} pairs read: F8 green on {sum(1 for r in ps if not st_between_red(r))}")
+    if passing:
+        ch = sorted(passing, key=st_pair_key)[0]
+        P(f"F5  THE CHOSEN PAIR ({'it qualifies' if ch in qual else 'it does NOT qualify'}): {st_fmt(ch['step'])}; its V ({', '.join(f'{x:+g}' for x in ch['v'])})")
+        say_rows(ch, out := [])
+        for l in out: P(l)
+        for t in ("film", "rough"):
+            P(f"      {t}: 665 open of 13 by tenth {ch['rows'][f'{t}.665'].get('open')}; 596 showing by tenth {ch['rows'][f'{t}.596'].get('shows')}; 540's laugh cell: {st_laugh_cell(ch['rows'][f'{t}.540'])}")
+            st = ch["standing"][t]
+            w = lambda a, k0: [round(a[k] + ch["step"][k0 + k] / 1000, 6) for k in range(3)]
+            P(f"      {t}, as the make would write it (metres): translation {w(st['t'], 0)}, rideM.jawOpen {w(st['j'], 3)}, mouthStretchLeft {w(st['sl'], 6)}, mouthStretchRight {w(st['sr'], 6)}")
+        say_between(ch, "      F8, the chosen pair: ")
+        if st_between_red(ch):
+            P("RESULT BY THE BARS: F8 IS RED ON THE CHOSEN PAIR. NOTHING IS MADE. The trial \"toothpick stretch ride\" is CLOSED UNMADE by name; lines 540, 585, 596, 665 and 719 stay NOT MET by name.")
+            others = [r for r in sorted(passing, key=st_pair_key) if not st_between_red(r)]
+            if others:
+                P(f"    for the lead (the bars do not let me take it): the first pair by F5's order that passes F7 with F8 green: {st_fmt(others[0]['step'])}")
+        else:
+            red = [f"{t} {l}" for t in ("film", "rough") for l in ("665", "540") if not ch["rows"][f"{t}.{l}"]["ok"]]
+            P("RESULT BY THE BARS: A PAIR PASSES F7 AND F8. The chosen pair is to be made (T0 to T7 then read on the made files)." + (" Red on it today and NOT MET by name on the made file: " + ", ".join(red) + "." if red else " All five lines are green on it on both tiers."))
+    else:
+        P("RESULT BY THE BARS: F7. NO PAIR PASSES. NOTHING IS MADE. The trial \"toothpick stretch ride\" is CLOSED UNMADE by name; lines 540, 585, 596, 665 and 719 stay NOT MET by name.")
+
+
+def print596(work):
+    """Lead's B5185 (5): can line 596 be met at all by the two entries? Every candidate of both passes, 596 by tier."""
+    old = [r for r in load(work, "laugh") + load(work, "fine_laugh") if not r["id"].startswith("named:")]
+    new = {r["id"]: r for r in load(work, "p596")}
+    P = print
+    ok = lambda r, k: r["rows"].get(k, {}).get("ok") is True
+    recs = []
+    for r in old:
+        g585 = ok(r, "film.585") and ok(r, "rough.585")
+        src = r if "film.596" in r["rows"] else new.get(r["id"])
+        recs.append({"id": r["id"], "step": r["step"], "g585": g585, "f585": ok(r, "film.585"), "r585": ok(r, "rough.585"), "clear": {t: r["rows"][t + ".585"].get("clear") for t in ("film", "rough")},
+                     "src": src, "again": (r["id"] in new) and ("film.596" in r["rows"])})
+    P("toothpick_ride_2: LINE 596 OVER THE WHOLE LATTICE (lead's B5185 (5)). No build, no draw. The rows' own code on pair n.")
+    P(f"candidates of both passes: {len(recs)} (coarse {sum(1 for r in recs if r['id'].startswith('l'))}, finer {sum(1 for r in recs if r['id'].startswith('f'))});"
+      f" 585 green on both tiers: {sum(r['g585'] for r in recs)} (596 read in the search); 585 not green on both: {sum(not r['g585'] for r in recs)} (596 read now: {len(new)})")
+    P(f"596 not read at all: {sum(r['src'] is None for r in recs)}")
+    recs = [r for r in recs if r["src"] is not None]
+    def g(r, t): return ok(r["src"], t + ".596")
+    def shows(r, t):
+        a = r["src"]["rows"][t + ".596"].get("actual")
+        return sum(v["upperTeeth"] + v["lowerTeeth"] for v in a.values()) if isinstance(a, dict) else (0 if g(r, t) else None)
+    for name, sel in (("ALL", recs), ("where 585 is green on both tiers", [r for r in recs if r["g585"]]), ("where 585 is NOT green on both tiers", [r for r in recs if not r["g585"]])):
+        P(f"{name}: {len(sel)} candidates; 596 green on film {sum(g(r, 'film') for r in sel)}, on rough {sum(g(r, 'rough') for r in sel)}, on both {sum(g(r, 'film') and g(r, 'rough') for r in sel)}")
+    both = [r for r in recs if g(r, "film") and g(r, "rough")]
+    P(f"596 GREEN ON BOTH TIERS: {len(both)}")
+    if both:
+        both.sort(key=lambda r: (not r["g585"], length(r["step"]), r["step"]))
+        P("    of them: 585 green on film " + str(sum(r["f585"] for r in both)) + ", on rough " + str(sum(r["r585"] for r in both)) + ", on both " + str(sum(r["g585"] for r in both)))
+        for i in range(6):
+            lo = [r["step"][i] for r in both]
+            P(f"    {['translation x','translation y','translation z','rideM.jawOpen x','rideM.jawOpen y','rideM.jawOpen z'][i]}: from {min(lo):+g} to {max(lo):+g} mm")
+        cl = [r["clear"] for r in both]
+        P(f"    line 585's clearing on them (asked: within 0.5 mm of the lower jaw's skin and nowhere over 0.3 mm in it): film {min(c['film'] for c in cl):+.2f} to {max(c['film'] for c in cl):+.2f} mm, rough {min(c['rough'] for c in cl):+.2f} to {max(c['rough'] for c in cl):+.2f} mm")
+        P("    the twelve first by the tool's order (585 green on both tiers first, then the shortest step):")
+        for r in both[:12]:
+            P(f"        {fmt(r['step'])}: 585 clear film {r['clear']['film']:+.2f} rough {r['clear']['rough']:+.2f} mm")
+    else:
+        P("    none. The least teeth crossed at a showing place, summed over the eleven tenths, by tier:")
+        for t in ("film", "rough"):
+            c = collections.Counter(shows(r, t) for r in recs)
+            P(f"        {t}: " + ", ".join(f"{k} crossings on {v} candidates" for k, v in sorted(c.items(), key=lambda kv: (kv[0] is None, kv[0]))[:6]))
+        nn = lambda v: 999 if v is None else v
+        best = sorted(recs, key=lambda r: (nn(shows(r, "film")) + nn(shows(r, "rough")), length(r["step"]), r["step"]))[:8]
+        P("    the eight with the fewest on the two tiers together:")
+        for r in best:
+            P(f"        {fmt(r['step'])}: film {shows(r, 'film')}, rough {shows(r, 'rough')}; 585 clear film {r['clear']['film']:+.2f} rough {r['clear']['rough']:+.2f} mm; 585 green on both {'yes' if r['g585'] else 'no'}")
+    one = [r for r in recs if g(r, "film") != g(r, "rough")]
+    P(f"596 green on one tier alone: {len(one)} (film alone {sum(g(r, 'film') for r in one)}, rough alone {sum(g(r, 'rough') for r in one)})")
+    NAMES = ["translation x", "translation y", "translation z", "rideM.jawOpen x", "rideM.jawOpen y", "rideM.jawOpen z"]
+    for t in ("film", "rough"):
+        sel = [r for r in one if g(r, t)]
+        if sel:
+            P(f"    green on {t} alone, {len(sel)}: " + "; ".join(f"{NAMES[i]} {min(r['step'][i] for r in sel):+g} to {max(r['step'][i] for r in sel):+g}" for i in range(6)) + " mm")
+            o = "film" if t == "rough" else "rough"
+            c = collections.Counter(shows(r, o) for r in sel)
+            P(f"        on them {o} counts: " + ", ".join(f"{k} on {v}" for k, v in sorted(c.items())))
+            P(f"        on them line 585 clears: film {min(r['clear']['film'] for r in sel):+.2f} to {max(r['clear']['film'] for r in sel):+.2f} mm, rough {min(r['clear']['rough'] for r in sel):+.2f} to {max(r['clear']['rough'] for r in sel):+.2f} mm")
+    P("WHICH TEETH AND WHICH TENTHS (the row's own counts where it is red; a candidate is counted once at each tenth it is crossed):")
+    for t in ("film", "rough"):
+        up = lo = 0
+        tenth = collections.Counter()
+        for r in recs:
+            a = r["src"]["rows"][t + ".596"].get("actual")
+            if not isinstance(a, dict):
+                continue
+            up += any(v["upperTeeth"] for v in a.values()); lo += any(v["lowerTeeth"] for v in a.values())
+            for k, v in a.items():
+                if v["upperTeeth"] + v["lowerTeeth"]:
+                    tenth[k] += 1
+        P(f"    {t}: candidates crossing upper teeth {up}, lower teeth {lo}; by tenth of the rise: " + ", ".join(f"{k}: {v}" for k, v in sorted(tenth.items())))
+    P("THE LATTICE AS IT WAS READ (steps from pair n's own entries, mm; no candidate lies outside it):")
+    for name, sel in (("coarse", [r for r in recs if r["id"].startswith("l")]), ("finer", [r for r in recs if r["id"].startswith("f")])):
+        P(f"    {name}, {len(sel)}: " + "; ".join((lambda vs: f"{NAMES[i]} " + (", ".join(f"{v:+g}" for v in vs) if len(vs) <= 3 else f"{vs[0]:+g} to {vs[-1]:+g} ({len(vs)} values)"))(sorted(set(r["step"][i] for r in sel))) for i in range(6)))
+    P("    The translation's values are the ones the closed pass left (lines 719 and 540 at rest); at any other translation line 596 is NOT READ.")
+    for r in load(work, "laugh"):
+        if r["id"].startswith("named:"):
+            bits = []
+            for t in ("film", "rough"):
+                a = r["rows"].get(t + ".596", {}).get("actual")
+                bits.append(f"{t} " + ("green" if r["rows"].get(t + ".596", {}).get("ok") else ", ".join(f"{k}: {v['upperTeeth']} upper {v['lowerTeeth']} lower" for k, v in a.items() if v["upperTeeth"] + v["lowerTeeth"]) if isinstance(a, dict) else "not read"))
+            P(f"    for the side: {r['id'][6:]} ({fmt(r['step'])}), line 596: " + "; ".join(bits))
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[:1] == ["gen"] and len(a) == 2:
@@ -527,5 +892,9 @@ if __name__ == "__main__":
         run(a[1], a[2], a[3], a[5])
     elif a[:1] == ["print"] and len(a) == 2:
         print_(a[1])
+    elif a[:1] == ["print596"] and len(a) == 2:
+        print596(a[1])
+    elif a[:1] == ["print_stretch"] and len(a) == 2:
+        print_stretch(a[1])
     else:
         sys.exit(__doc__)
