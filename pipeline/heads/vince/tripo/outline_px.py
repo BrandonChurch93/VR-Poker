@@ -1,7 +1,8 @@
 """outline_px.py <work of lip_crest_lit.sh on the pair before> <work of lip_crest_lit.sh on the trial> <out json> <commit> <changes> [<json list of boxes [x0, y0, x1, y1] in the picture's px>]
 
 The lips' outline at the laugh's still, from the seat's eye at 13.3 degrees (lead's B3084 (2): it shifts by no more than
-2 px anywhere). Read on the two paints, in the cut x 400-880, y 330-690: the opening is the px of the mouth's own parts
+2 px anywhere). Read on the two paints, in the cut x 300-880, y 330-690 (x 400-880 till the lead's B4975 (1): the
+opening runs on to x 349 on film and 358 on rough, and the outline left of x 400 was read by nothing): the opening is the px of the mouth's own parts
 (upper row, lower row, parts 3, 4 and 5 in the paint's colours). Two outlines, both written: the edge of that opening
 (the edge of all the head's skin against the mouth's parts, the skin behind the line counted as skin), and the edge of
 the opening with the px that have blue in them (the edge of the skin BEFORE the line). The shift is the greatest
@@ -32,7 +33,7 @@ nothing changes."""
 import sys, os, json, numpy as np
 from PIL import Image
 from scipy.ndimage import distance_transform_edt, binary_erosion
-CUT = (400, 330, 880, 690); BAR = 2.0
+CUT = (300, 330, 880, 690); BAR = 2.0
 before, trial, outp, commit, changes = sys.argv[1:6]
 BOXES = json.loads(sys.argv[6]) if len(sys.argv) > 6 else []
 INBAR = json.loads(sys.argv[7]) if len(sys.argv) > 7 and sys.argv[7] not in ('', '-') else None
