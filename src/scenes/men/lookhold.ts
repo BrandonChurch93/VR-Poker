@@ -22,7 +22,7 @@
 // tick that look began on. Holds other than the sip's (the cigar's take has its own stillness, LOOK_STILL)
 // are not in it.
 import type { ShowcaseConfig } from "../../core/config";
-import { lookAtTick } from "../../faces/live";
+import { lookAtTick, lookFromNow } from "../../faces/live";
 import type { FaceWorld, HeadNumbers, Seat } from "../../faces/types";
 import type { ManName } from "../../game/events";
 
@@ -35,6 +35,46 @@ export const shouldersYawAt = (world: Readonly<FaceWorld>, man: ManName, firstTi
   const yaw = lookAtTick(world, man, firstTick, c, seat, numbers).shoulders.yaw;
   return Number.isFinite(yaw) ? yaw : 0;
 };
+
+/**
+ * True where the head's aim of the man's look, as the faces' own `lookFromNow` gives it from his slice, is still
+ * on its way at `tick`: not yet where that same function says it ends. No number of the faces' is read: the aim
+ * on its way against the aim at the end.
+ */
+export const headOnItsWay = (world: Readonly<FaceWorld>, man: ManName, tick: number, c: ShowcaseConfig): boolean => {
+  const at = lookFromNow(world, man, tick, c).head;
+  const end = lookFromNow(world, man, Number.POSITIVE_INFINITY, c).head;
+  return at[0] !== end[0] || at[1] !== end[1] || at[2] !== end[2];
+};
+
+/**
+ * A SIP BEGUN INSIDE A LOOK'S EASE (the lead's B4922 (3) and B4933, Dec 9, 2026). True on a step of a sip before
+ * its `grab` (the rise) where the look changed on or before the sip's own first tick and the head's aim was
+ * still on its way at that tick. The drawer then lets the head and neck's turn of the look stand as the sip's
+ * first tick has it, read from the same slice by the faces' own reader, and the rise's fifths are taken off that
+ * standing turn; the shoulders, the eyes and the breath go on as before.
+ *
+ * WHY. The head's ease of a look takes at least 0.6 s (config.faces.live) and a sip's rise is over by the clip's
+ * step 5 (Donnie's `grab` is at step 5 or 6: src/scenes/donnie/built/glass.json), so a rise cannot wait for the
+ * ease inside the clip; and a look that changed 12 to 24 ticks before the sip turned the head on the same drawn
+ * steps the rise took its fifths on. MEASURED on 4a1cf03c (tests/men.siprelease, rough, the list read, seen red
+ * there): 7 of the 215 drawn steps of such rises over 0.20 rad over seeds 2, 1987 and 3, the largest 0.2618 rad at
+ * seed 1987 tick 6,064 (sip.3 step 1; the look changed on tick 6,036, the sip began on 6,060; the look's own turn
+ * 0.1890 rad of it). With this: 0 of the 215, the largest 0.1927 rad. The share's part of a rise step went 0.1725
+ * -> 0.1847 rad at the most (seed 1987 tick 94,636, sip.2 step 4: a fifth of a larger standing turn), 0.015 rad
+ * under its bar of 0.20: a later change that lengthens a standing turn is read against that.
+ *
+ * NOT DONE (STATED): a look that changes AFTER the sip's first tick, inside the rise (the lead's B4922 (4): the
+ * faces'). A man with no list of his head's own in the rise (Vince) is not in it: his callers do not ask.
+ */
+export const riseInsideEase = (
+  world: Readonly<FaceWorld>,
+  man: ManName,
+  s: { readonly action: string; readonly actionSince: number; readonly lookSince?: number },
+  step: number,
+  row: { readonly grab: number } | undefined,
+  c: ShowcaseConfig,
+): boolean => s.action === "sip" && onHoldsWay(step, row) && (s.lookSince ?? 0) <= s.actionSince && headOnItsWay(world, man, s.actionSince, c);
 
 interface Turn { yaw: number; pitch: number }
 /**
