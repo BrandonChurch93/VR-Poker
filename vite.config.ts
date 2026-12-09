@@ -123,6 +123,7 @@ const BROWSER_TESTS = [
   "tests/faces.eye-disc-drawn.test.ts",
   "tests/faces.sal-laugh-eye-arch.test.ts",
   "tests/faces.sal-laugh-upper-lip-drawn.browser.test.ts",
+  "tests/faces.vince-pick-lip-crossing.browser.test.ts",
   "tests/faces.sal-smile-teeth-band.test.ts",
   "tests/faces.vince-laugh-brow.test.ts",
   "tests/faces.vince-pick-teeth-slit.browser.test.ts",

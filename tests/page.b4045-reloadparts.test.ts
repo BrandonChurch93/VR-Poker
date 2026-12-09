@@ -120,12 +120,27 @@
 // TWO THINGS SEEN ON THE WAY (MEASURED Dec 8, 2026).
 //   Film makes 99 programs on agent/page-brand's tree and 101 on a folder built from the upper line's
 //   dfd75a58, both by this file's own count (film alone on that folder, ended 2:54:46 PM MT: 101 programs,
-//   126.38 MB, first load and reloaded page alike). So the two more are that tree's, not the counting's; which
-//   of the 78 source files that differ between the two trees makes them is UNKNOWN.
+//   126.38 MB, first load and reloaded page alike). So the two more are that tree's, not the counting's.
+//   WHAT THEY ARE (B4130, B4183 (1); MEASURED 3:47 to 3:49 PM MT by a script outside the repo that reads each
+//   program's name and switches as the page links it, film, both folders): two shadow-depth programs
+//   (MeshDepthMaterial) with 69 morph targets and morph normals, Sal's film head's. The file read directly:
+//   public/assets/men/sal-head.film.glb on dfd75a58 has the mesh "head" (material clay_head) with 69 targets,
+//   all 69 with normals (5,344,788 B); on agent/page-brand's tree 68 targets, none with normals
+//   (5,268,096 B). So the cause is that one asset of the men's and mouth's head commits on the upper line
+//   (latest 127892bc), not a source file. Three more programs differ in their text between the two trees
+//   without changing the count (clay_head twice, clay_eye.001). Which commit first made the head 69: not
+//   traced. This row compares a reload with its own first load, so the difference fails no bar.
 //   That read of film alone ended with the file failed though its case passed: the hook that closes the
 //   browser has the runner's own 10 s, and after a film case under software drawing the close ran over
 //   ("Hook timed out in 10000ms"). In the list's order the last case is rough and the hook has passed in
-//   both whole reads of this file. Not mended here: no time-out is lengthened without a word.
+//   both whole reads of this file. By the lead's B4130 no limit is lengthened; instead each case now opens its
+//   own browser and closes it inside its own body and its own limit, and the file's closing hook closes only
+//   the server. Read after that change (Dec 8, 2026, the builder's machine, software drawing, the same
+//   folder): film alone, ended 3:53:16 PM MT: 1 passed, the file passed, 195.73 s (99 programs, commit
+//   61.97 s); the file whole, ended 3:57:50 PM MT: 3 passed (3), 272.53 s (film 54 asks, 125.58 MB, 138
+//   decodes, 99 programs both loads, commit 61.96 s; rough 54 asks, 73.08 MB, 130 decodes, 58 programs both
+//   loads, commit 4.54 s; rough with the worker: the same four asks at the server, 97.86%, commit 5.03 s).
+//   The film case's own time went from 167.78 s to 195.78 s: the close is inside it now.
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import { extname, normalize, resolve } from "node:path";
@@ -200,7 +215,6 @@ const countInPage = () => {
 
 describe("B4045: the page's own parts on the reload of a seated page (beside the 5 s row; Cache-Control: no-store)", () => {
   let server: Server;
-  let browser: Browser;
   let baseUrl = "";
   let hits: Hit[] = [];
 
@@ -222,14 +236,10 @@ describe("B4045: the page's own parts on the reload of a seated page (beside the
     });
     await new Promise<void>((r) => server.listen(0, "127.0.0.1", () => r()));
     baseUrl = `http://127.0.0.1:${(server.address() as { port: number }).port}`;
-    const launched = await launch({ width: 1280, height: 720, frameLimit: true });
-    browser = launched.browser;
-    await launched.page.close();
   }, 240_000);
 
   afterAll(async () => {
     console.info(CONTEXT);
-    await browser?.close();
     if (server) await new Promise<void>((r) => server.close(() => r()));
   });
 
@@ -248,6 +258,12 @@ describe("B4045: the page's own parts on the reload of a seated page (beside the
 
   /** The neighbour's own steps, with every ask at the server and the page's own counts kept at each step. */
   const read = async (tier: string, worker: boolean) => {
+    // B4130: each case has its own browser and closes it inside its own body and its own limit. (Closed in the
+    // file's closing hook, a browser that had just drawn film under software drawing ran over that hook's 10 s
+    // when the film case was read alone; no limit is lengthened for it.)
+    const launched = await launch({ width: 1280, height: 720, frameLimit: true });
+    const browser: Browser = launched.browser;
+    await launched.page.close();
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
     try {
       await context.addInitScript(countInPage);
@@ -327,6 +343,7 @@ describe("B4045: the page's own parts on the reload of a seated page (beside the
       return { first, seated, reloaded, firstHits, seatedHits, reloadHits, firstBytes, reloadBytes, fromCachePct, keptAskedAgain, pageAnswerS, documentAskS, beforeCommit };
     } finally {
       await context.close();
+      await browser.close();
     }
   };
 

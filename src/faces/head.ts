@@ -90,6 +90,52 @@ export const headOf = (man: ManName, set: "film" | "rough", root: THREE.Object3D
       thing.position.z + pose.offsetM[2]
     );
     thing.rotateZ(pose.turnZRad);
+    if (pose.taperInner && (thing as THREE.Mesh).isMesh) {
+      const mesh = thing as THREE.Mesh;
+      const posAttr = mesh.geometry?.attributes?.position;
+      if (posAttr && posAttr.count > 0) {
+        const { axis, tipScale, ring1SlideM } = pose.taperInner;
+        const [ax, ay, az] = axis;
+        const arr = posAttr.array as Float32Array;
+        const n = posAttr.count;
+        const projs = new Float32Array(n);
+        let sMin = Infinity;
+        for (let i = 0; i < n; i++) {
+          const p = arr[i * 3] * ax + arr[i * 3 + 1] * ay + arr[i * 3 + 2] * az;
+          projs[i] = p;
+          if (p < sMin) sMin = p;
+        }
+        let cx = 0, cy = 0, cz = 0, cnt = 0;
+        for (let i = 0; i < n; i++) {
+          const s = projs[i] - sMin;
+          if (s >= -0.001 && s < 0.0005) {
+            cx += arr[i * 3];
+            cy += arr[i * 3 + 1];
+            cz += arr[i * 3 + 2];
+            cnt++;
+          }
+        }
+        if (cnt > 0) {
+          cx /= cnt;
+          cy /= cnt;
+          cz /= cnt;
+          for (let i = 0; i < n; i++) {
+            const s = projs[i] - sMin;
+            if (s < 0.0005) {
+              arr[i * 3] = cx + (arr[i * 3] - cx) * tipScale;
+              arr[i * 3 + 1] = cy + (arr[i * 3 + 1] - cy) * tipScale;
+              arr[i * 3 + 2] = cz + (arr[i * 3 + 2] - cz) * tipScale;
+            } else if (s < 0.005) {
+              arr[i * 3] += ax * ring1SlideM;
+              arr[i * 3 + 1] += ay * ring1SlideM;
+              arr[i * 3 + 2] += az * ring1SlideM;
+            }
+          }
+          posAttr.needsUpdate = true;
+          mesh.geometry.computeVertexNormals();
+        }
+      }
+    }
   }
   return {
     man,
