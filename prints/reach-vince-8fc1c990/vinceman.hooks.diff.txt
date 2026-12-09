@@ -1,0 +1,60 @@
+5c5
+< import { lookTickBefore, makeReach, type Reach, type Reached } from "../../men/reach";
+---
+> import { lookTickBefore, makeReach, type Reach, type Reached } from "../src/scenes/men/reach";
+7,22c7,22
+< import { clockNumbers, type ShowcaseConfig, type Tier } from "../../../core/config";
+< import type { ManState, World } from "../../../core/world";
+< import { applyBody, bodyOf, mountHead, type Body } from "../../../faces/body";
+< import { faceAt } from "../../../faces/face";
+< import { seatHeadYawBounds } from "../../../faces/live";
+< import { applyFace, type Head } from "../../../faces/head";
+< import type { Face, Performance } from "../../../faces/types";
+< import { VINCE } from "../character";
+< import { attachVinceProps, type VinceSeatProps } from "../puppet/props";
+< import { faceBodyOf, frameOf, poseOf } from "../../sal/puppet/pose";
+< import { enteredBeforeOf, enteredOf, drawnCutOfStart, HOME_PERFORMANCE, lateOfStart, performanceAt, playedFor, type Now } from "./played";
+< import { SHOULDERS_BAND_MOST_RAD, shouldersBandAt } from "../../men/drawn";
+< import { faceRowWorld, withBodyBreath } from "../../men/facerow";
+< import { sinceBodyStep, withShouldersHeld, yawKeptIn } from "../../men/lookhold";
+< import { makePoser } from "../../men/mix";
+< import { lookEased, lookOffAt, lookOffsAt, lookPaced, SIP_EASE_MINUS, SIP_EASE_PLUS, SIP_RELEASE, sipRowOf, type HoldPose, type LookOff, type SipRow } from "../../men/sip";
+---
+> import { clockNumbers, type ShowcaseConfig, type Tier } from "../src/core/config";
+> import type { ManState, World } from "../src/core/world";
+> import { applyBody, bodyOf, mountHead, type Body } from "../src/faces/body";
+> import { faceAt } from "../src/faces/face";
+> import { seatHeadYawBounds } from "../src/faces/live";
+> import { applyFace, type Head } from "../src/faces/head";
+> import type { Face, Performance } from "../src/faces/types";
+> import { VINCE } from "../src/scenes/vince/character";
+> import { attachVinceProps, type VinceSeatProps } from "../src/scenes/vince/puppet/props";
+> import { faceBodyOf, frameOf, poseOf } from "../src/scenes/sal/puppet/pose";
+> import { enteredBeforeOf, enteredOf, drawnCutOfStart, HOME_PERFORMANCE, lateOfStart, performanceAt, playedFor, type Now } from "../src/scenes/vince/built/played";
+> import { SHOULDERS_BAND_MOST_RAD, shouldersBandAt } from "../src/scenes/men/drawn";
+> import { faceRowWorld, withBodyBreath } from "../src/scenes/men/facerow";
+> import { sinceBodyStep, withShouldersHeld, yawKeptIn } from "../src/scenes/men/lookhold";
+> import { makePoser } from "../src/scenes/men/mix";
+> import { lookEased, lookOffAt, lookOffsAt, lookPaced, SIP_EASE_MINUS, SIP_EASE_PLUS, SIP_RELEASE, sipRowOf, type HoldPose, type LookOff, type SipRow } from "../src/scenes/men/sip";
+461a462
+>             (globalThis as { __rd?: unknown[] }).__rd?.push({ site: "461", tick, at: at, answer: paceWas.before });
+476a478
+>         (globalThis as { __rd?: unknown[] }).__rd?.push({ site: "476", tick, at: heldTick, answer: before });
+522a525
+>         (globalThis as { __rd?: unknown[] }).__rd?.push({ site: "522", tick, at: at, answer: before });
+555a559
+>         (globalThis as { __rd?: unknown[] }).__rd?.push({ site: "555", tick, at: heldJoinTick, answer: before });
+624c628,630
+<             return faceOf(walkTick, lookOffsAt(sips, d, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince, SIP_RELEASE.Vince), heldWalk, walkPace).shoulders.yaw;
+---
+>             const __y = faceOf(walkTick, lookOffsAt(sips, d, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince, SIP_RELEASE.Vince), heldWalk, walkPace).shoulders.yaw;
+>             (globalThis as { __rd?: unknown[] }).__rd?.push({ site: "624 walk known", tick, at: walkTick, answer: __y });
+>             return __y;
+627c633,635
+<           return faceOf(lookTickBefore(s), lookOffsAt(sips, d, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince, SIP_RELEASE.Vince)).shoulders.yaw;
+---
+>           const __z = faceOf(lookTickBefore(s), lookOffsAt(sips, d, SIP_EASE_PLUS.Vince, SIP_EASE_MINUS.Vince, SIP_RELEASE.Vince)).shoulders.yaw;
+>           (globalThis as { __rd?: unknown[] }).__rd?.push({ site: "627 else", tick, at: lookTickBefore(s), answer: __z });
+>           return __z;
+629a638
+>       (globalThis as { __pace?: unknown[] }).__pace?.push({ tick, yaw: face.shoulders.yaw, pace });
