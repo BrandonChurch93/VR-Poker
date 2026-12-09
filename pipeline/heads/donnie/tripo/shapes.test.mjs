@@ -2735,6 +2735,20 @@ describe("Donnie's chin at his laugh's peak from the seat, by reader ty8's rules
   }
 });
 
+
+/**
+ * B4412 / B4435, a TEST commit of its own: the lead carried the laugh's hold with a jaw by B4383 (1) (jawOpen 0.60, mouthUpperUp
+ * 0.22 beside the hold's standing weights), and the faces' owner's commit 2d2347943 (origin/agent/faces-b4405-donnie-hold, STATED by
+ * him named to the joiner 7:26 PM MT, Dec 8; MEASURED here from its src/faces/live.ts: LAUGH_MIX_BY_MAN.Donnie.hold jawOpen 0.60,
+ * mouthUpperUpLeft/Right 0.22, pulse jawOpen 0.0, mouthUpperUp 0.03) carries those weights. The second builder's rows that read
+ * the hold with no jaw move to that hold here: the saw-tooth's (B3843 (1)), the bow's (B4096 (1)), the pit's (B4220 (5)), the
+ * opening's "as the join lays it" (B4288 (4)), the foot's (B4151 (2)) and the slit's (B4327 (4)). No bar moves and no row's name
+ * changes; each row now asks for a reading at these weights and is red until one is in the tree. Whether the join's own tip has
+ * taken 2d2347943: UNKNOWN here.
+ */
+const CARRIED_HOLDS_MOUTH = { jawOpen: 0.6, mouthSmileLeft: 0.75, mouthSmileRight: 0.75, cheekSquintLeft: 0.5, cheekSquintRight: 0.5, mouthLowerDownLeft: 0.4, mouthLowerDownRight: 0.4, mouthUpperUpLeft: 0.22, mouthUpperUpRight: 0.22 };
+const CARRIED_HOLD = { ...CARRIED_HOLDS_MOUTH, browOuterUpLeft: 0.34, browOuterUpRight: 0.38, browInnerUp: 0.36 };
+
 /**
  * B3843 (1) as the lead set it again in B3857 (1), row first: the 1 px saw-tooth both readers of sheet m249 named at the lower lip's
  * left corner at the hold. On the head as the join's fit lays the mouth's piece into it (fitted_by_the_joins_fit_film.json names the
@@ -2750,7 +2764,10 @@ describe("Donnie's chin at his laugh's peak from the seat, by reader ty8's rules
  */
 describe("Donnie's lower lip's left corner at the hold on film, the mouth's piece behind the lip's skin (B3843 (1), B3857 (1))", () => {
   const read = () => {
-    const r = JSON.parse(readFileSync(`${DIR}/lining_px_light_and_dark_at_the_lower_lips_left_corner_fitted_pair_film_hold_gl.json`, "utf8"));
+    const sawFile = `${DIR}/second_builder/lining_px_at_the_lower_lips_left_corner_at_the_carried_hold_film_gl_box_at_the_corner.json`;
+    expect(existsSync(sawFile), `no ${sawFile}`).toBe(true);
+    const r = JSON.parse(readFileSync(sawFile, "utf8"));
+    for (const [k, w] of Object.entries(CARRIED_HOLD)) expect(r.shapesLaid?.[k], `the still's ${k}`).toBe(w);
     const f = JSON.parse(readFileSync(`${DIR}/fitted_by_the_joins_fit_film.json`, "utf8"));
     const own = createHash("sha256").update(readFileSync(`${DIR}/donnie-head.film.glb`)).digest("hex");
     expect(f.raw.sha256, "the fitted file is made from this folder's film head").toBe(own);
@@ -2758,8 +2775,10 @@ describe("Donnie's lower lip's left corner at the hold on film, the mouth's piec
     // B4435: the box follows the lower lip's left corner. corner_pit.py's box at picture left on the SAME still starts at the
     // corner's px (cx - 3, cy - 1); this row's box is that start less 3, 6 and plus 32, 14: 715,520 to 750,540 on the hold with no
     // jaw (corner box 718,526), the box the row has always read there. No bar moves.
-    const pit = JSON.parse(readFileSync(`${DIR}/corner_pit_at_the_hold_fitted.json`, "utf8")).stills?.film_hold_gl;
-    expect(pit && pit.sha256 === r.still.sha256, "the corner's reading (corner_pit_at_the_hold_fitted.json, film_hold_gl) is of the same still").toBeTruthy();
+    const pitFile = `${DIR}/second_builder/corner_pit_at_the_carried_hold_fitted.json`;
+    expect(existsSync(pitFile), `no ${pitFile}`).toBe(true);
+    const pit = JSON.parse(readFileSync(pitFile, "utf8")).stills?.film_hold_gl;
+    expect(pit && pit.sha256 === r.still.sha256, "the corner's reading (second_builder/corner_pit_at_the_carried_hold_fitted.json, film_hold_gl) is of the same still").toBeTruthy();
     const [bx0, by0] = pit.reading.pictureLeft.box;
     expect(r.box).toEqual([bx0 - 3, by0 - 6, bx0 + 32, by0 + 14]);
     expect(r.camera.fovDeg).toBe(26.3);
@@ -2836,7 +2855,7 @@ describe("Donnie's upper lip's point under the mustache stands at the mouth's mi
  * than 0.01 W. The row stands on both drawers and must be of the fitted file of this very head file. It does not say how the lip looks.
  */
 describe("Donnie's upper lip's edge does not hang under the line between the mouth's corners at the laugh's hold (B4096 (1))", () => {
-  const file = `${DIR}/lip_edge_bow_at_the_hold_fitted_film.json`;
+  const file = `${DIR}/second_builder/lip_edge_bow_at_the_carried_hold_fitted_film.json`;
   const doc = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null;
   for (const d of ["gl", "ss"]) {
     it(`film, the laugh's hold, 26.3 handed to setCamera, drawer ${d}: the lip's edge at the mouth's middle stands at most 0.01 W under the line between the mouth's corners, read on this head file's fitted file`, () => {
@@ -2848,7 +2867,7 @@ describe("Donnie's upper lip's edge does not hang under the line between the mou
       expect(s && s.head?.sha256 === f.fitted.sha256 && s.headFileRead?.sha256 === f.fitted.sha256, `no reading of the fitted file ${f.fitted.sha256.slice(0, 8)} on drawer ${d} in ${file}`).toBeTruthy();
       expect(s.drawerAsked).toBe(d);
       expect(s.camera.fovDeg).toBe(26.3);
-      expect(s.face.shapes).toEqual({ mouthSmileLeft: 0.75, mouthSmileRight: 0.75, cheekSquintLeft: 0.5, cheekSquintRight: 0.5, mouthLowerDownLeft: 0.4, mouthLowerDownRight: 0.4, browOuterUpLeft: 0.34, browOuterUpRight: 0.38, browInnerUp: 0.36 });
+      expect(s.face.shapes).toEqual(CARRIED_HOLD);
       expect(s.pageCheckout.filesThatDifferFromTheCommit).toBe(0);
       expect(doc.checkout.filesThatDifferFromTheCommit).toBe(0);
       expect([doc.upMm, doc.downMm, doc.jawMm]).toEqual([25, 6, 3]);
@@ -2927,7 +2946,7 @@ describe("Donnie's upper lip's edge at sound F1.32 frame 23 stands where it stoo
  * the head's lips is the second builder's.
  */
 describe("Donnie's mouth corners at the laugh's hold show no dark px of the mouth's piece (B4220 (5))", () => {
-  const file = `${DIR}/corner_pit_at_the_hold_fitted.json`;
+  const file = `${DIR}/second_builder/corner_pit_at_the_carried_hold_fitted.json`;
   const doc = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null;
   for (const tier of ["film", "rough"]) {
     for (const d of ["gl", "ss"]) {
@@ -2943,7 +2962,7 @@ describe("Donnie's mouth corners at the laugh's hold show no dark px of the mout
           expect(s && s.head?.sha256 === f.fitted.sha256 && s.headFileRead?.sha256 === f.fitted.sha256, `no reading of the fitted file ${f.fitted.sha256.slice(0, 8)} on drawer ${d} in ${file}`).toBeTruthy();
           expect(s.drawerAsked).toBe(d);
           expect(s.camera.fovDeg).toBe(26.3);
-          expect(s.face.shapes).toEqual({ mouthSmileLeft: 0.75, mouthSmileRight: 0.75, cheekSquintLeft: 0.5, cheekSquintRight: 0.5, mouthLowerDownLeft: 0.4, mouthLowerDownRight: 0.4, browOuterUpLeft: 0.34, browOuterUpRight: 0.38, browInnerUp: 0.36 });
+          expect(s.face.shapes).toEqual(CARRIED_HOLD);
           expect(s.pageCheckout.filesThatDifferFromTheCommit).toBe(0);
           expect(doc.checkout.filesThatDifferFromTheCommit).toBe(0);
           expect(doc.darkIsLumUnder).toBe(40);
@@ -3006,6 +3025,7 @@ describe("Donnie's laugh's hold opens under the upper teeth and bares no more of
   for (const tier of ["film", "rough"]) {
     it(`${tier}, the laugh's hold as the join lays it, by points at face x 0: the mouth stands open under the upper teeth's foot by 2.0 mm or more and by no more than 0.75 of the peak's opening, read on this head file's fitted file`, () => {
       const h = head(tier);
+      expect([doc.theHoldAsTheJoinsTipLaysIt.holdsJawOpen, doc.theHoldAsTheJoinsTipLaysIt.holdsMouthUpperUp], "the hold read is the carried hold (jawOpen, mouthUpperUp)").toEqual([0.6, 0.22]);
       const o = h.theHoldAsTheJoinsTipLaysIt.openingUnderTheUpperTeethMm;
       const p = h.thePeak.openingUnderTheUpperTeethMm;
       console.log(`donnie tripo head, ${tier} fitted ${h.sha256.slice(0, 8)}, the hold as the join's ${doc.theHoldAsTheJoinsTipLaysIt.joinsCommit} lays it (jawOpen ${doc.theHoldAsTheJoinsTipLaysIt.holdsJawOpen}, mouthUpperUp ${doc.theHoldAsTheJoinsTipLaysIt.holdsMouthUpperUp}): opening under the upper teeth ${o} mm; the peak's ${p} mm (bar: 2.0 mm or more, ${(p * 0.75).toFixed(2)} or less)`);
@@ -3029,6 +3049,7 @@ describe("Donnie's laugh's hold opens under the upper teeth and bares no more of
     });
     it(`${tier}, the laugh's hold as the join lays it, by points at face x 0: the upper lip's foot stands no more than 0.6 mm higher over the upper teeth's foot than at the peak, read on this head file's fitted file`, () => {
       const h = head(tier);
+      expect([doc.theHoldAsTheJoinsTipLaysIt.holdsJawOpen, doc.theHoldAsTheJoinsTipLaysIt.holdsMouthUpperUp], "the hold read is the carried hold (jawOpen, mouthUpperUp)").toEqual([0.6, 0.22]);
       const b = h.theHoldAsTheJoinsTipLaysIt.upperTeethBareUnderTheLipMm;
       const p = h.thePeak.upperTeethBareUnderTheLipMm;
       console.log(`donnie tripo head, ${tier} fitted ${h.sha256.slice(0, 8)}, the hold as the join lays it: the upper lip's foot ${b} mm over the upper teeth's foot; at the peak ${p} mm (bar: ${(p + 0.6).toFixed(2)} or less)`);
@@ -3059,7 +3080,7 @@ describe("Donnie's laugh's hold opens under the upper teeth and bares no more of
  * The reading must be of this very head file. The rows read points, not px, and say nothing of how the lip looks.
  */
 describe("Donnie's upper lip's foot by the head's own points: the laugh's hold against the corner line, the laugh's peak pinned (B4151 (2))", () => {
-  const file = `${DIR}/lip_foot_at_the_hold_and_the_peak_by_points.json`;
+  const file = `${DIR}/second_builder/lip_foot_at_the_carried_hold_by_points.json`;
   const doc = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null;
   const PIN = { film: [-81.32, -81.05, -81.31, -81.19, -81.21], rough: [-77.41, -77.41, -80.25, -77.75, -76.83] };
   const XS = [-30, -15, 0, 15, 30];
@@ -3071,6 +3092,7 @@ describe("Donnie's upper lip's foot by the head's own points: the laugh's hold a
       expect(h && h.sha256 === own && h.tier === tier, `no reading of this folder's ${tier} head ${own.slice(0, 8)} in ${file}`).toBeTruthy();
       expect(doc.checkout.filesThatDifferFromTheCommit).toBe(0);
       expect(doc.faceXMm).toEqual(XS);
+      expect(doc.faces.hold, "the hold read is the carried hold").toEqual(CARRIED_HOLDS_MOUTH);
       return h;
     };
     it(`${tier}, the laugh's hold: at face x 0 the upper lip's foot stands at most 0.9 mm under the line through the mouth's corner points`, () => {
@@ -3120,10 +3142,10 @@ describe("Donnie's lips' skin beside the mouth corners at the laugh's hold stand
       expect(f.raw.sha256, "the fitted file is made from this folder's film head").toBe(own);
       const t = doc.tiers?.film;
       expect(t && t.sha256 === f.fitted.sha256, `no reading of the fitted file ${f.fitted.sha256.slice(0, 8)} in ${file}`).toBeTruthy();
-      expect(doc.faces.hold).toEqual({ mouthSmileLeft: 0.75, mouthSmileRight: 0.75, cheekSquintLeft: 0.5, cheekSquintRight: 0.5, mouthLowerDownLeft: 0.4, mouthLowerDownRight: 0.4 });
-      const o = t.faces.hold[side].openMmAtMmInsideTheCorner;
+      expect(doc.faces.theHoldCarriedByB4383, `no face theHoldCarriedByB4383 in ${file}`).toEqual(CARRIED_HOLDS_MOUTH);
+      const o = t.faces.theHoldCarriedByB4383[side].openMmAtMmInsideTheCorner;
       const at = ["0.5", "1", "1.5", "2"].map((k) => o[k]);
-      console.log(`donnie tripo head, film fitted ${t.sha256.slice(0, 8)}, the laugh's hold, ${side}: the skin's edge stands open ${JSON.stringify(at)} mm at 0.5, 1, 1.5, 2 mm inside the corner (bar: each no more than 0.6); widest within 8 mm ${t.faces.hold[side].widestOpenMmWithin8Mm}`);
+      console.log(`donnie tripo head, film fitted ${t.sha256.slice(0, 8)}, the laugh's hold, ${side}: the skin's edge stands open ${JSON.stringify(at)} mm at 0.5, 1, 1.5, 2 mm inside the corner (bar: each no more than 0.6); widest within 8 mm ${t.faces.theHoldCarriedByB4383[side].widestOpenMmWithin8Mm}`);
       for (const v of at) expect(typeof v).toBe("number");
       expect(Math.max(...at)).toBeLessThanOrEqual(0.6);
     });
