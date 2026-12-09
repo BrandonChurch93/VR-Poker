@@ -27,6 +27,7 @@ import type { Thing } from "../src/core/world";
 import { makeWorldTake, worldAt } from "../src/capture/worldtake";
 import { qTurn } from "../src/scenes/table/kinds";
 import { SEATS } from "../src/scenes/table/layout";
+import { homeOf } from "../src/scenes/table/queries";
 
 const TIERS = ["film", "rough"] as const;
 const SHARE_AT_LEAST = 0.9;
@@ -263,6 +264,30 @@ describe("the band on a stack's side under the band on its top, from the seat (B
       expect(least, `${tier}: the least share of the top band's run with the band under it on the side toward the seat, over ${count} stacks. ${lines.join("; ")}`).toBeGreaterThanOrEqual(SHARE_AT_LEAST);
     });
   }
+
+  // A stack that is sent home (money always comes back: queries.ts, homeOf) is laid as its home says, not as
+  // the pile laid it. The same bar on the turn its home gives it, for every stack of the player's piles.
+  it(`a stack of the player's piles that is sent home is laid with the same side toward the seat: on the turn its home gives it, share ${SHARE_AT_LEAST} or more on both tiers`, () => {
+    const take = makeWorldTake({ preset: "night.later", seed: 1, ticks: 1 } as never);
+    const things = worldAt(take, 0).things;
+    const mine = (things.list as Thing[]).filter((t) => t.kind === "stack" && t.where === "table" && t.data?.spot === "pile" && !t.data?.path && t.owner === "You");
+    expect(mine.length, "stacks lying still at the player's piles").toBeGreaterThan(0);
+    const lines: string[] = [];
+    let least = 1;
+    for (const tier of TIERS) {
+      const band = bandOf(tier);
+      const sides = mine.map((t) => {
+        const home = homeOf(things, t);
+        expect(home, `${t.id}: its home`).not.toBeNull();
+        return towardSeat({ ...t, p: [home!.at[0], t.p[1], home!.at[1]], q: home!.q } as Thing).side;
+      });
+      const shares = sides.map((side) => band.share[side]);
+      least = Math.min(least, ...shares);
+      lines.push(`${tier}: ${mine.length} stacks at home, ${sides.filter((s) => s === "+z").length} show the seat their +z side and ${sides.filter((s) => s === "-z").length} their -z side, share ${Math.min(...shares).toFixed(3)} to ${Math.max(...shares).toFixed(3)}`);
+    }
+    console.log("STACK BAND the player's stacks as their home lays them: " + lines.join("; "));
+    expect(least, `the least share on the side toward the seat as a stack's home lays it. ${lines.join("; ")}`).toBeGreaterThanOrEqual(SHARE_AT_LEAST);
+  });
 
   it("the three men's piles, the same measure from the player's seat, printed; no bar is in these lines", () => {
     const lines: string[] = [];
