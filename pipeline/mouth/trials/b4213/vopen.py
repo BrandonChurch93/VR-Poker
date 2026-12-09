@@ -32,7 +32,8 @@ for a in args:
     # the piece's px OUTSIDE the opening (a part of the mouth drawn where the skin should stand before it), within 150 px of the opening's box
     near = np.zeros_like(op); near[max(y0 - 150, 0):y1 + 151, max(x0 - 150, 0):x1 + 151] = True
     for i in MOUTH:
-        o = near & ~op & (k == i)
+        o = near & ~op & (k == i) & (d.min(-1) <= 12)   # the flat colour itself (B4413 (4), mended 7:20 PM MT, Dec 8: a px up to 60 from a flat colour is a blend at an edge;
+        # along the toothpick's edge against the skin such blends stand nearest the lining's colour and were printed as lining, 44 of 59 px on rough and 51 of 51 on film)
         if o.sum():
             lo_, no = ndi.label(o); big = sorted(((int((lo_ == j).sum()), j) for j in range(1, no + 1)), reverse=True)[:3]
             print(f"   OUTSIDE the opening, {NAMES[i]}: {int(o.sum())} px in {no} patches; the largest: " + '; '.join(f"{c} px at x {np.nonzero(lo_ == j)[1].min()} to {np.nonzero(lo_ == j)[1].max()}, y {np.nonzero(lo_ == j)[0].min()} to {np.nonzero(lo_ == j)[0].max()}" for c, j in big))
