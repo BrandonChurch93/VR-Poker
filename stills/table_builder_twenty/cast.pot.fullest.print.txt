@@ -1,0 +1,33 @@
+A CAST, BY ANOTHER ROAD, OF THE SECOND TABLE BUILDER'S SUMS FOR THE POT: 34 and 36 at its fullest against at most 14.
+table_builder_twenty, Dec 9, 2026 (the lead's B5364 (3)). A read and a sum, no build. Headset: UNKNOWN.
+His: b5208.6.forecast.print.txt and b5317.3.potroom.print.txt (stills/table_builder_twentyone 5dda43c1).
+
+1. THE FULLEST, 34 AND 36. His road and my first cast (check.b5208.6.txt, this branch) both count with the game's
+   own potOf in the world alone. ANOTHER ROAD, MEASURED now: the DRAWN rows of the pot's bundles on the line's
+   tree e7f5dc47e7924beb1ebb36baf521b3757c7fcd5a (0 changes), the three men's real givers, drawn on every tick,
+   read by my tool zz_wadin just before the pot goes to its winner; corners by my own sum.
+                                       seed 2 (tick 15665)        seed 1987 (tick 62751)
+     bundles of the pot drawn at rest      34                         36
+     layers by height (6 mm each)          12 (743 to 809 mm)         12 (743 to 809 mm)
+     bundles a layer, lowest first         1,1,1,1,2,3,4,5,5,7,2,2    1,2,1,2,3,4,3,6,6,4,3,1
+     the box of their outlines             2.44 by 2.08 long edges    2.44 by 2.08 long edges
+                                           (x -163.3 to 163.1 mm, z -167.5 to 110.9 mm, both nights)
+     the area of all                       2,870 cm2                  3,039 cm2
+   THE SAME as his 34 and 36, 12 deep, 2.44 by 2.08. Runs alone: 1 min (seed 2), 3 min 18 s (seed 1987).
+
+2. AT MOST 14 BY AREA. A sum, his premises kept (two deep; no piece over 0.35 out of sight; a box 2.1 long edges
+   square): a piece 134 x 63 mm = 84.42 cm2; 0.65 of it 54.87 cm2; the box 281.4 mm square = 791.9 cm2;
+   791.9 / 54.87 = 14.43, so 14. THE SAME.
+   ANOTHER ROAD, a laying named and not an area: bundles laid as roof tiles along their short side, each 40.95 mm
+   on from the last, hide 22.05 of 63 mm = 0.35 of the one under and are never three deep (two steps are 81.9 mm,
+   more than 63). A column of six is 63 + 5 x 40.95 = 267.75 mm long; a seventh would be 308.7 mm, over 281.4.
+   Two columns side by side are 268 mm, inside 281.4. So 12 CAN BE LAID. What is left is a strip 13.4 mm wide and
+   13.65 mm long: no thirteenth there. Whether another laying holds 13 or 14: UNKNOWN, none found, not searched.
+   So the pot's place holds 12 by a laying I can name and no more than 14 by area, against 34 and 36.
+
+3. WAY E's 16 AND 12 (closed unbuilt, B5337 (7)). His boxes 205 x 430 mm and 225 x 317 mm: 881.5 and 713.3 cm2;
+   / 54.87 = 16.06 and 12.998, so 16 and 12. The division is THE SAME. The boxes themselves (the cards, the ranking
+   card and the 223 serve places that bound them): NOT CHECKED.
+
+NOT CHECKED: his deep by cover (15, 16), the shares out of sight, the hands' counts, the rolls' forecast, the ways
+left (his 2:01 PM mail), the heap's box find.
