@@ -1,0 +1,46 @@
+// A reading tool of table_builder_twenty's, no bar: a CAST by his own road of the second table builder's count
+// (his b5434.fanrise-and-60mm.print.txt, part C): the WORLD'S OWN place of a man's card going UP in one tick.
+// His road: tests/table.loosesteps with prints more (the scene and the three men built and drawn). Mine: the
+// world alone, nothing built or drawn, night.first, seed ZZ_SEED, the made-up player, the list read first.
+// A card counted: a man's (data.seat Sal, Vince or Donnie), spot "row", with a way (data.fanUp a number) on this
+// tick or the tick before, on no path and in no hand on both ticks, not "away" on both. The rise is its
+// world height on this tick less its height on the tick before.
+import { it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { readTheList } from "../src/sound/testing/listread";
+import type { Thing } from "../src/core/world";
+
+it("cardrise", { timeout: 600_000 }, async () => {
+  await readTheList();
+  const seed = Number(process.env.ZZ_SEED ?? 2);
+  const n = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+  const world = n.engine.world;
+  interface Was { y: number; way: number | null; free: boolean; seat: string; spot: string }
+  const was = new Map<string, Was>();
+  const men = ["Sal", "Vince", "Donnie"];
+  const tally = new Map(men.map((m) => [m, { steps: 0, over2: 0, over10: 0, ticks10: new Set<number>(), ticks2: new Set<number>(), big: 0, bigAt: "" }]));
+  let ticks = 0; const wheres = new Map<string, number>();
+  for (let i = 0; i < 400000 && !world.game.over; i++) {
+    n.engine.step(1);
+    ticks++;
+    for (const t of world.things.list as Thing[]) {
+      if (!t || t.kind !== "card" || !t.data) continue;
+      const seat = String(t.data.seat ?? "");
+      const spot = String(t.data.spot ?? "");
+      const way = typeof t.data.fanUp === "number" ? t.data.fanUp : null;
+      const free = t.where !== "away" && t.heldBy === null && t.data.path !== true; if (way !== null && tally.has(seat)) wheres.set(`${spot}|${t.where}`, (wheres.get(`${spot}|${t.where}`) ?? 0) + 1);
+      const w = was.get(t.id);
+      const tl = tally.get(seat);
+      if (w && tl && spot === "row" && w.spot === "row" && w.seat === seat && free && w.free && (way !== null || w.way !== null)) {
+        const rise = t.p[1] - w.y;
+        tl.steps++;
+        if (rise > 0.002) { tl.over2++; tl.ticks2.add(world.tick); }
+        if (rise > 0.010) { tl.over10++; tl.ticks10.add(world.tick); }
+        if (rise > tl.big) { tl.big = rise; tl.bigAt = `tick ${world.tick}, ${t.id}, ${(w.y * 1000).toFixed(2)} to ${(t.p[1] * 1000).toFixed(2)} mm, way left ${String(w.way)} then ${String(way)}`; }
+      }
+      was.set(t.id, { y: t.p[1], way, free, seat, spot });
+    }
+  }
+  console.log(`CARDRISE seed ${seed}: ${ticks} ticks, over ${String(world.game.over)}. Card-ticks with a way, by spot|where: ${[...wheres.entries()].map(([k, v]) => `${k} ${v}`).join("; ")}`);
+  for (const m of men) { const tl = tally.get(m)!; console.log(`  ${m}: steps read ${tl.steps}; a rise over 2 mm ${tl.over2} on ${tl.ticks2.size} ticks; over 10 mm ${tl.over10} on ${tl.ticks10.size} ticks (${[...tl.ticks10].join(", ")}); the largest ${(tl.big * 1000).toFixed(2)} mm at ${tl.bigAt}`); }
+});

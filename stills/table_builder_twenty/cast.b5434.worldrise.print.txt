@@ -1,0 +1,15 @@
+CAST of the second table's world-rise count (his b5434.fanrise-and-60mm.print.txt, part C) by my own road: the world alone, nothing built or drawn. table_builder_twenty, Dec 9, 2026. Headset: UNKNOWN.
+His road: tests/table.loosesteps with prints more, the scene and the men built. Seed 2, night.first.
+===== trial 7a5b884dd1eeaa767d390ed864043ad6140d20a9 (code = 2c76e80d)
+CARDRISE seed 2: 71492 ticks, over true. Card-ticks with a way, by spot|where: fan|man 7000; row|table 667; row|air 4267
+  Sal: steps read 3136; a rise over 2 mm 17 on 4 ticks; over 10 mm 17 on 4 ticks (26712, 38804, 43592, 57240); the largest 22.48 mm at tick 38804, card.16, 740.15 to 762.63 mm, way left 1 then 1
+  Vince: steps read 681; a rise over 2 mm 16 on 6 ticks; over 10 mm 16 on 6 ticks (6472, 15036, 38684, 42252, 43472, 52216); the largest 21.92 mm at tick 52216, card.15, 740.15 to 762.07 mm, way left 1 then 1
+  Donnie: steps read 1122; a rise over 2 mm 15 on 5 ticks; over 10 mm 14 on 5 ticks (5976, 7936, 12152, 47892, 52096); the largest 22.31 mm at tick 5976, card.39, 782.19 to 804.50 mm, way left 3 then 3
+      Tests  1 passed (1)
+===== line 81b224a50209800f7904fcb3a3b79527220c65d8
+CARDRISE seed 2: 71492 ticks, over true. Card-ticks with a way, by spot|where: fan|man 5920; row|table 952; row|air 3219
+  Sal: steps read 2677; a rise over 2 mm 0 on 0 ticks; over 10 mm 0 on 0 ticks (); the largest 1.80 mm at tick 46133, card.49, 740.15 to 741.95 mm, way left 0.000003 then null
+  Vince: steps read 556; a rise over 2 mm 0 on 0 ticks; over 10 mm 0 on 0 ticks (); the largest 1.20 mm at tick 8201, card.38, 740.45 to 741.65 mm, way left 0.000003 then null
+  Donnie: steps read 943; a rise over 2 mm 1 on 1 ticks; over 10 mm 0 on 0 ticks (); the largest 6.30 mm at tick 66672, card.20, 818.15 to 824.45 mm, way left 4.000002 then 4.000002
+      Tests  1 passed (1)
+READ: over 10 mm on the trial Sal 17 steps on 4 ticks, Vince 16 on 6, Donnie 14 on 5: 47 steps on 15 ticks, the same ticks and the same three largest (22.48, 21.92, 22.31 mm) as his. On the line 0 over 10 mm; over 2 mm Sal 0, Vince 0, Donnie 1; the largest 1.80, 1.20, 6.30 mm: his. The counts of steps read differ (mine 3,136, 681, 1,122 and 2,677, 556, 943; his 3,359, 727, 1,198 and 2,900, 602, 1,019): my reader asks the card to be a man's row card, free, on both ticks.

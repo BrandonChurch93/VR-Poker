@@ -1,0 +1,70 @@
+THE LOST KEYS: THE BARS AS WORDS, written before the test and before any build (the lead's B5466 (1)(c)).
+table_builder_twenty, Dec 9, 2026. Line read: b9900872ba2a90b99eda6d3fe15d7028958f4c46. Headset: UNKNOWN.
+This file takes the place of K3 and K4 of b5402.keys.bars.words.txt for the lost keys. By B5466 (1)(c) keys_won
+and a refused stake stay as today: K1 and K2 of that file are NOT built.
+
+(a) THE CAST, MEASURED by my own probe (zz_keys, the world alone, seed 3, b9900872, 1 passed, 26 s): the keys at
+    keys_lost (tick 101,517): (0.0, 744.0, 0.0) mm, on the table, in no hand, owner none, on no path. No change
+    of their state on any tick from 98,763 to the night's last tick 102,170: so the same at the end of Sal's
+    action (101,592 by the second table's read; that tick is his, NOT CAST) and at the night's end.
+(b) THE KIT'S WORDS on what becomes of lost keys. kit/02-SUBJECT.md line 98: "If he wins, he takes the pot and
+    the keys and the night goes on." Line 99: "If he loses, the night is over." kit/09-QA-GAUNTLET.md line 34:
+    "Keys staked and won: the night goes on. Staked and lost: the night ends." script/VR Poker - Script.md line
+    701: "Out of money, you can throw in your car keys for one last hand. Lose that and the night is over."
+    B12.15, Sal: "Well, that's the car. Long walk, new guy. Take a peanut for the road." B12.10, Vince: "I could
+    use a second car." B12.17, Vince: "Pleasure doing business."
+    THE KIT SAYS NOTHING of who holds the lost keys at the end or where they lie. The lead rules.
+    What the code says (STATED, read): src/scenes/sal/puppet/respond.ts line 104, on keys_lost the DEALER does
+    "take the keys" whoever won the hand (seed 3: the pot went to Donnie, Sal takes the keys);
+    src/scenes/sal/puppet/actions.ts lines 335 to 344: 1.2 s, his right hand at the pot with a grab mark at 0.4
+    of it, and at his money with a let-go mark at 0.8 of it. src/scenes/sal/built/PLAYED.md line 40: "action
+    take the keys #0 | NONE | ... parts.ts names no part for this action": his BUILT body plays no part for it.
+    MY DEFAULT for the place until the lead rules, said so it can be struck: where the action's own let-go
+    mark is, at the dealer's money, the keys the dealer's.
+
+THE BARS. Read on seed 3 (lost), whole night; seed 5 (won), seeds 1 and 2 (never staked) for what must not change.
+
+L1. THE KEYS STAY TILL HIS HAND IS AT THEM. In the world the keys lie at the middle, as today, on every tick
+    before the grab mark's tick of the dealer's "take the keys" (marksOf: the action's first tick + 0.4 of its
+    ticks; tick 29 of 72 on seed 3, by the second table's ticks). The first tick their world place is off the
+    middle is that tick or the one after. Both ticks printed.
+L2. NO TICK IN NO HAND WHILE HIS HAND CLOSES ON THEM (the lead's words). As drawn with a giver's steps for the
+    dealer's seat: from the touch to the let go, on every tick the keys are drawn at the hold (the reader's
+    part "rides"), on no tick standing behind it or going ahead of it. At the touch the hold is no further from
+    the keys than STEPS.touchMostM (30 mm, handsteps.ts), as for every move of a hand. Count of other ticks 0.
+L3. NO STEP OF THE KEYS LONGER THAN THE HAND'S OWN STEP (the lead's words). On every tick from the touch to the
+    let go the keys' drawn step is not over the hold's own step on that tick by more than 0.001 mm. After the let
+    go no step is over STEPS.stepMostM (60 mm, B4948) and the last step into rest is not the largest. Printed:
+    the largest step riding, the largest after, the last.
+L4. IN STEP WITH HIS ACTION. The touch is on the grab mark's tick and the let go on the let-go mark's tick of
+    "take the keys", each no more than 1 puppet step (4 ticks) off; the keys are at rest in the world by the
+    action's last tick + 12 ticks (0.2 s, STEPS.aloneLeastSeconds, the slide after a let go). Ticks printed.
+L5. THEY REST WHERE (b) PUTS THEM. By my default until ruled: on the felt on the dealer's side of his betting
+    line, at his money, in no hand, on no path, owner the dealer, not at the middle; no nearer than REST_CLEAR_M
+    (3 mm) to any standing thing and in no stack of his (the made things' rest bar, B5187 (10)). The place in
+    mm printed. They stay there to the night's last tick (hand_ended 338 ticks after the action's end on seed 3).
+L6. keys_won AND A REFUSED STAKE AS TODAY. Seed 5 (won), the world alone: every happening and every thing's row
+    on every tick the same to the byte, line and trial. The rows that read a refused stake and the keys' let go
+    (tests/table.refusedkeys and the rest of the group) as they are.
+L7. THE NIGHTS' TRACES OF SEEDS 1 AND 2: 0 LINES DIFFER. By zz_worldsha, the world alone, whole nights: the
+    sha256 of every happening, of the table's told things and of every thing's row on every tick (place, turn,
+    where, holder, owner), line and trial, the same. (If the lead means another trace by name, that one too.)
+    On seed 3 the rows that differ are the keys' own and no other thing's; the happenings the same to the byte.
+L8. THE ROWS. ONE test commit seen red on the line first, then ONE build on scratch. npx tsc --noEmit exit 0.
+    The table's group whole, red by the named list alone. The joiner's three green. No limit lengthened, no row
+    skipped or weakened. `new WeakMap` in src/scenes/table stays 4. Nothing named before the lead's word.
+L9. THE TIME IS PRINTED, NOT PASSED: the table's step ms on the ticks of the action, line beside trial. No ms
+    bar. Headset: UNKNOWN.
+
+WHAT THE TABLE CAN HOLD ALONE AND WHAT IT CANNOT, said before the build:
+- The table's part is the world's road of the keys, its stamp as the dealer's move, and the reader that draws
+  them standing, riding the hold and going on (the way a man's stack is drawn: handsteps.ts, onmove.ts).
+- The HAND is Sal's scene's. His giver (src/scenes/sal/built/handsteps.ts) gives no steps for a move of the
+  keys today, and his built body plays no part for "take the keys" (PLAYED.md line 40, STATED). Until his
+  scene gives both, L2, L3 and L4 are read in the test against a giver made from the puppet's own marks and
+  the puppet's own right hand (marksOf, poseOf: the world's Sal), and as drawn with the built Sal the keys
+  go ALONE from the grab mark's tick with no built hand at them: that is named as a fault of the first build
+  and is the men's to close, not hidden.
+NAMED, NOT MENDED BY THIS: the live player's hand on the keys at keys_lost (asked in b5402.keys.bars.words.txt);
+the wads over the keys between the stake and the hand's end; the keys left at the middle after keys_won
+(as today, by the lead's word).
