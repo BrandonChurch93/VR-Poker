@@ -26,8 +26,8 @@ among them), so the true deepest can be up to about 1.7 mm more than the one rea
 Bar 2 as set (0 ticks deeper than 2.0 mm): NOT MET on every night: 875, 1,306 and 1,569 wad-ticks.
 
 DOES 2.0 mm FIT. I leave it at 2.0 mm. The count has no step at any depth from 0 to 10 mm: it falls 2, 8 and 4
-wads from "at all" to 2.0 mm and goes on falling evenly; four in five of the wads that touch at all are deeper
-than 10 mm. So no number in that span parts a graze from a pass, and 2.0 mm is over my tool's own doubt (1.7 mm).
+wads from "at all" to 2.0 mm and goes on falling evenly; of the wads that touch at all, 87 of 112, 118 of 153 and 134 of 188
+are deeper than 10 mm. So no number in that span parts a graze from a pass, and 2.0 mm is over my tool's own doubt (1.7 mm).
 One thing the number decides, on seed 5 alone: Donnie's 20 wads there are in the keys by 3.83 to 3.99 mm, going;
 a bar at 2.0 mm counts them, a bar at 5.0 mm would not.
 
