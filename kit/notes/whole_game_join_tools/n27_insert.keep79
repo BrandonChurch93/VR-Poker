@@ -1,0 +1,8 @@
+L=/tmp/n20_chain.log
+LAST=""
+stamp "IN79 begins: on 3b5bb935 the two files of tests/faces. that are on the browser list without the word browser in their names: tests/faces.downward-head-cap (STATED red by the faces' owner on his own base, not on my list) and tests/faces.sal-laugh-eye-arch (film row on the list) (free $(df -m / | tail -1 | awk '{print $4}') MB)"
+sleep 10
+step 3b5bb93515d206d4b64b32f45d4c4f037d229391 l_t59_headcap browser tests/faces.downward-head-cap.test.ts
+sleep 10
+step 3b5bb93515d206d4b64b32f45d4c4f037d229391 l_t59_eyearch browser tests/faces.sal-laugh-eye-arch.test.ts
+stamp "IN79 ends (free $(df -m / | tail -1 | awk '{print $4}') MB)"
