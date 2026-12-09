@@ -1,0 +1,6 @@
+heads rough 78d986d3 film c2ba657f 10:11:15 AM
+scene start memory 7175 disk 3476 10:11:15 AM
+scene: vitest exit 1: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯ 10:11:44 AM
+page start memory 7163 disk 3476 10:11:46 AM
+page: ⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯ CAP ended after 93 s; wtJ 4afd7ee6e stray 0 10:13:20 AM 10:13:20 AM
+stills start memory 7140 disk 3476 10:13:20 AM

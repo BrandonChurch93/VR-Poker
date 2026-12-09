@@ -1,0 +1,22 @@
+Trial w4h, bars written 10:08:00 AM MT before any build (B5027: ONE trial, the worst first that I may try; B2983: one thing changed and named).
+The find: the comb (readers of m407; scene row 7 at 16 columns on the pair's rough 695d329a, 20 on the joined 6d6ee6fb; gaps at both ends of the upper teeth).
+The ONE thing changed: the pair's fit (/tmp/pit/w4.fit.json) with oneLight.rough.parts."1" 0.5 in place of 0.25 (the share by which the teeth's normals are turned toward oneLight's direction, rough alone). Nothing else. No tool change.
+Why this one: MEASURED Dec 7, 7:29 PM on the head and fit of that day (/tmp/slit/try7_*.log): share 0 read 22 columns, 0.25 read 15, 0.5 read 0, 1.0 read 0.
+Bars:
+(a) tests/scene.donnie.mouth-inside, rough, the comb's row: 0 columns (the row's own bar).
+(b) No row of the four scene files (mouth-inside, mouth-rim, mouth-rows, mouth-speech) that is green on the pair is red on w4h.
+(c) The page's rough rows (tests/world.donnie.mouthpage -t rough): no row green on the pair (3, 6, 12, 13) is red on w4h; row 2 (columns lit under 0.8) reads under the pair's 10; row 7 (the row's light, bar 140 to 155) reads no more than the pair's 186.9.
+(d) The gaps by /tmp/g1/gaps_rd.py on stills at 26.3: under the pair's dark px at each of the four ends: hold right 38, hold left 17, laugh right 49, laugh left 15.
+(e) The film file is the pair's c2ba657f byte for byte (control build).
+Beside, no bar: the far rough rows; the hold pit and line.
+If (a) to (e) hold: the gate on a scratch tree, then a sheet through the clerk (the pair against w4h by lot). Nothing lands without two readers. No bar moves.
+Added 10:11:14 AM after the build, before any row: the trial's files are named p5h (the fit of the pair's commit c72fe573, /tmp/pit/fs1.fit.json sha256 d9e34a2a, with the one number changed); w4h was built first from w4.fit.json and its rough is the same bytes.
+MEASURED, bash /tmp/pit/b3.sh: control p5c rough 695d329a, film c2ba657f (the pair's bytes); p5h rough 78d986d3 (3,489,212 B); p5h film c2ba657f. Bar (e) holds.
+The rows run on 0750577ce (the tree the pair's page rows were read on), bash /tmp/s75/qcomb.sh 0750577ce... p5h.
+Read 10:15:06 AM (bash /tmp/s75/qcomb.sh 0750577ce... p5h, 10:11:15 to 10:13:46 AM), pair | p5h:
+(a) NOT MET: the comb's row 16 | 2 columns (373+1 379+1), bar 0.
+(b) holds: the four scene files 1 failed | 43 passed, the one red row the comb's own.
+(c) NOT MET: page row 3 (ends' light, bars 0.84, 0.72) 0.801, 0.712 green | 0.925, 0.884 red. Row 7 (the row's light, bar 140 to 155) 186.9 | 208.3. Row 2 10 | 0 columns (holds). Rows 6, 12, 13 green on both.
+(d) holds: gaps' dark px hold right 38 | 1, hold left 17 | 0, laugh right 49 | 1, laugh left 15 | 0.
+(e) holds: film c2ba657f.
+The trial is closed NOT MET on (a) and (c). No gate, no sheet. No bar moved.
