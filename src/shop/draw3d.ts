@@ -25,7 +25,7 @@ import {
 import { sanitizeNonNegFinite, sanitizeNonNegInt, sanitizeShopBought } from "./memory";
 import { KINDS } from "../scenes/table/kinds";
 import { buildShopPropMesh, buildShopKindMesh, disposeObject3D } from "./props3d";
-import { ROUGH_THINGS_CAST_SHADOW, castersOf, makeRoughTable, makeShadowShape, makeStillShape, makeStillSheet, makeWallShape, mergeThingForRough, oneShadowShapeAsked, oneStillShapeAsked, oneWallShapeAsked, stillPartOf, wallKeyOf, wallPartOf, type Casters, type OneShadowShape, type OneStillShape, type OneWallShape, type ShadowShape, type StillShape, type StillSheet, type WallShape } from "./roughthing";
+import { ROUGH_THINGS_CAST_SHADOW, castersOf, makeRoughTable, makeShadowShape, makeStillShape, makeStillSheet, makeWallLayerer, makeWallShape, mergeThingForRough, oneShadowShapeAsked, oneStillShapeAsked, oneWallShapeAsked, stillPartOf, wallKeyOf, wallPartOf, type Casters, type OneShadowShape, type OneStillShape, type OneWallShape, type ShadowShape, type StillShape, type StillSheet, type WallShape } from "./roughthing";
 import { buildFlareFx } from "./flare3d";
 import { boughtUidOf, drawnThings, SHOP_MODEL_OF_KIND } from "./things";
 import { plateFromWorld, plateText, type ShopPlate } from "./plate";
@@ -2523,7 +2523,10 @@ export const buildShopScene = (
 
   // The one shape of the walls: what puts a resting glass's see-through wall in it and takes it out.
   let wallShape: WallShape | null = null;
-  const syncWallShape = (list: readonly Thing[], leftOne: boolean): void => {
+  // The layers of the walls as the head sees them (B4322 (4)): read on every draw, the shape made anew when they change.
+  const wallLayerer = makeWallLayerer();
+  const wallParts: THREE.Mesh[] = [];
+  const syncWallShape = (list: readonly Thing[], leftOne: boolean, head: { p: readonly number[]; q: readonly number[] } | null | undefined): void => {
     let dirty = leftOne;
     for (const t of list) {
       const holder = thingModels.get(t.id);
@@ -2540,6 +2543,19 @@ export const buildShopScene = (
       dirty = true;
     }
     if (dirty) {
+      wallParts.length = 0;
+      for (const t of list) {
+        const holder = thingModels.get(t.id);
+        if (!holder || holder.userData.inWallShape !== true) continue;
+        const part = holder.userData.wallPart as THREE.Mesh;
+        part.updateWorldMatrix(true, false);
+        wallParts.push(part);
+      }
+      wallLayerer.walls(wallParts);
+    }
+    // Which wall lies before which changes with the head as well as with the walls.
+    if (wallParts.length > 0 && wallLayerer.read(head ? head.p : null, head ? head.q : null)) dirty = true;
+    if (dirty) {
       if (!wallShape) {
         wallShape = makeWallShape();
         group.add(wallShape.mesh);
@@ -2547,16 +2563,10 @@ export const buildShopScene = (
       group.updateWorldMatrix(true, false);
       scratchInv.copy(group.matrixWorld).invert();
       const parts: { part: THREE.Mesh; matrix: THREE.Matrix4 }[] = [];
-      for (const t of list) {
-        const holder = thingModels.get(t.id);
-        if (!holder || holder.userData.inWallShape !== true) continue;
-        const part = holder.userData.wallPart as THREE.Mesh;
-        part.updateWorldMatrix(true, false);
-        parts.push({ part, matrix: new THREE.Matrix4().multiplyMatrices(scratchInv, part.matrixWorld) });
-      }
-      wallShape.set(parts);
+      for (const part of wallParts) parts.push({ part, matrix: new THREE.Matrix4().multiplyMatrices(scratchInv, part.matrixWorld) });
+      wallShape.set(parts, wallLayerer);
     }
-    if (wallShape) wallShape.mesh.visible = activePropsGroup.visible && wallShape.count().triangles > 0;
+    if (wallShape) wallShape.show(activePropsGroup.visible);
   };
 
   const syncThings = (world: Readonly<World>, hideForBench: boolean): void => {
@@ -2613,7 +2623,7 @@ export const buildShopScene = (
     }
     if (oneShadow !== "off") syncShadowShape(list, leftShadowShape);
     if (oneStill !== "off") syncStillShape(list, leftStillShape);
-    if (oneWalls !== "off") syncWallShape(list, leftWallShape);
+    if (oneWalls !== "off") syncWallShape(list, leftWallShape, world.hands?.head);
   };
 
   // The struck flare's light, glare, sparks and smoke (world.shop.flare).

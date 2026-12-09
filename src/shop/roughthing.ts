@@ -941,10 +941,26 @@ export const makeStillShape = (table: RoughTable, cast: boolean, sheet: StillShe
  *   - "one": the wall of a glass at rest is not drawn by itself; its corners stand, where the wall stands, in one
  *     shape with one material of the wall's own numbers. A glass that is held, moves or is on a path is drawn by its
  *     own wall. Nothing is taken out of view: every corner and triangle of every wall is in the one shape.
- * WHAT IS NOT THE SAME: three.js draws the see-through shapes of a frame from the farthest to the nearest, each
- * glass's back and then its front. The one shape is drawn at ONE place in that order (where it stands: the middle
- * of the walls in it), all the backs and then all the fronts. Where one glass is seen through another, or where
- * another see-through thing (smoke, a spark) lies between two glasses, the frame can differ from "off".
+ * LAYERS (the lead's B4322 (4)): three.js draws the see-through shapes of a frame from the farthest to the nearest,
+ * each glass's back and then its front. One shape draws all its backs and then all its fronts, so where one glass is
+ * seen through another the far glass's front was lost behind the near glass's back (MEASURED Dec 8, 2026: 693 to
+ * 705 px of a 1360 by 765 frame; two blind readers of two, the clerk's m320). So a wall is put in a LAYER by the
+ * walls that lie behind it as the head sees them (`makeWallLayerer`): layer 0 holds the walls with no wall of the
+ * shape behind them, a wall before a wall of layer k is in layer k + 1 or later. Each layer is one shape of two
+ * draws. With no glass seen through another there is one layer, as before.
+ * WHERE A LAYER'S CORNERS ARE COUNTED FROM AND WHERE IT IS SORTED ARE TWO THINGS. The corners are counted from the
+ * middle of the layer's walls (the shape's own place), as the one shape stood. three.js r185 does NOT sort a
+ * see-through shape by that place: it sorts by the middle of the geometry's bounding sphere (WebGLRenderer.js,
+ * projectObject). So with more than one layer each layer's sphere is set by name: its middle at the place of the
+ * layer's farthest wall, grown to hold every corner (nothing in view is culled by it). The farthest wall of layer
+ * k + 1 has a wall of layer k behind it, so the layers are sorted from the farthest to the nearest. (Until Dec 8,
+ * 2026, 8:40 PM MT the layer stood at its farthest wall and its sphere was left as counted: the layers were in
+ * truth sorted by the middles of their corners, and the pair with two more glasses near the player and aside
+ * differed on 704 and 707 px, tests/shop.onewalls.browser.test.ts, "the layers' own order".)
+ * WHAT IS NOT THE SAME: a layer is drawn at ONE place in the order of the frame's see-through shapes. Where another
+ * see-through thing (smoke, a spark) lies between two glasses of one layer the frame can differ from "off". The
+ * layers are read from the head of the world: a view from another place (a camera at the seat) is drawn with the
+ * head's layers.
  * The one shape is made anew only when the set of walls in it changes. Rough tier only. The page reads
  * `?shopOneWalls=off|one` over this, so the bench and a sheet can draw each.
  */
@@ -995,108 +1011,347 @@ export const wallKeyOf = (mesh: THREE.Mesh): string => {
 
 /** The one shape of the walls: the resting glasses' see-through walls, drawn in the frame as one shape. */
 export interface WallShape {
+  /** Layer 0's shape. The layers after it are made as they are needed and stand beside it under its parent, by the same name. */
   readonly mesh: THREE.Mesh;
-  /** Puts these walls in the one shape, each where its matrix (in the space of the one shape's parent) stands it. */
-  set(parts: readonly { part: THREE.Mesh; matrix: THREE.Matrix4 }[]): void;
-  /** How many walls, corners and triangles are in it. */
+  /**
+   * Puts these walls in the shape, each where its matrix (in the space of the shape's parent) stands it. `layers`:
+   * the layer of each wall and the farthest wall of each layer (a `WallLayerer`'s reading); without it, or with one
+   * layer, every wall is in layer 0. A layer stands at the middle of its walls; with more than one layer it is
+   * sorted at its farthest wall (its geometry's bounding sphere).
+   */
+  set(parts: readonly { part: THREE.Mesh; matrix: THREE.Matrix4 }[], layers?: { count: number; of(i: number): number; farthest(layer: number): number }): void;
+  /** Shows the layers that hold a wall, or hides them all. */
+  show(on: boolean): void;
+  /** The shapes of the layers that hold a wall, the farthest layer first. */
+  layers(): readonly THREE.Mesh[];
+  /** How many walls, corners and triangles are in it, over all its layers. */
   count(): { things: number; corners: number; triangles: number };
   /** How many times it was made anew. */
   made(): number;
   dispose(): void;
 }
 
+/**
+ * The eye's reach beside the head, in metres: each wall's box, as the head sees it, is widened by this much at the
+ * wall's own distance before two walls are asked whether one lies before the other, so that a wall seen through
+ * another by ONE eye of the headset is layered too. A STARTING number (half of 0.07 m between two eyes).
+ */
+export const WALL_LAYER_EYE_M = 0.035;
+
+/** The layers of the walls as a head sees them: which wall lies before which. Made once; a reading makes nothing. */
+export interface WallLayerer {
+  /** The walls to layer, in the shape's own order: each wall's box where it stands in the room (its matrixWorld up to date). */
+  walls(parts: readonly THREE.Mesh[]): void;
+  /**
+   * Lays the walls in layers as this head sees them (`p` its place, `q` its turn; straight ahead is -z turned by
+   * `q`). True when a wall's layer, the count of layers or a layer's farthest wall is not what the last reading gave.
+   */
+  read(p: readonly number[] | null | undefined, q: readonly number[] | null | undefined): boolean;
+  /** How many layers the last reading gave: 1 with no wall before another (and with no wall at all). */
+  readonly count: number;
+  /** The layer of wall `i` by the last reading. */
+  of(i: number): number;
+  /** The wall of `layer` that is farthest from the head by the last reading, or -1. */
+  farthest(layer: number): number;
+}
+
+export const makeWallLayerer = (): WallLayerer => {
+  let n = 0;
+  let corners = new Float32Array(0); // 24 a wall: the eight corners of its box in the room
+  let places = new Float32Array(0); // 3 a wall: where its own shape stands in the room
+  let seen = new Float32Array(0); // 5 a wall: depth of its place, then left, right, bottom, top as the head sees its box
+  let before = new Uint8Array(0); // 1 a wall: 1 when its whole box is before the head
+  let order = new Int16Array(0);
+  let layer = new Int8Array(0);
+  let was = new Int8Array(0);
+  let far = new Int16Array(1);
+  let farWas = new Int16Array(1);
+  let count = 1;
+  let countWas = -1;
+  const box = new THREE.Box3();
+  const v = new THREE.Vector3();
+  const turn = new THREE.Quaternion();
+  const ahead = new THREE.Vector3();
+  const right = new THREE.Vector3();
+  const up = new THREE.Vector3();
+  const self: WallLayerer = {
+    walls(parts): void {
+      n = parts.length;
+      if (corners.length < n * 24) {
+        corners = new Float32Array(n * 24);
+        places = new Float32Array(n * 3);
+        seen = new Float32Array(n * 5);
+        before = new Uint8Array(n);
+        order = new Int16Array(n);
+        layer = new Int8Array(n);
+        was = new Int8Array(n);
+        far = new Int16Array(n + 1);
+        farWas = new Int16Array(n + 1);
+      }
+      for (let i = 0; i < n; i++) {
+        const part = parts[i];
+        if (!part.geometry.boundingBox) part.geometry.computeBoundingBox();
+        box.copy(part.geometry.boundingBox as THREE.Box3);
+        for (let c = 0; c < 8; c++) {
+          v.set(c & 1 ? box.max.x : box.min.x, c & 2 ? box.max.y : box.min.y, c & 4 ? box.max.z : box.min.z).applyMatrix4(part.matrixWorld);
+          corners[i * 24 + c * 3] = v.x;
+          corners[i * 24 + c * 3 + 1] = v.y;
+          corners[i * 24 + c * 3 + 2] = v.z;
+        }
+        v.setFromMatrixPosition(part.matrixWorld);
+        places[i * 3] = v.x;
+        places[i * 3 + 1] = v.y;
+        places[i * 3 + 2] = v.z;
+      }
+      // a new set of walls is read anew whatever the last reading was
+      countWas = -1;
+    },
+    read(p, q): boolean {
+      const headRead = Array.isArray(p) && p.length >= 3 && Array.isArray(q) && q.length >= 4 && p.every((x) => Number.isFinite(x)) && q.every((x) => Number.isFinite(x));
+      count = 1;
+      for (let i = 0; i < n; i++) layer[i] = 0;
+      far[0] = -1;
+      if (headRead && n > 0) {
+        const hp = p as readonly number[];
+        const hq = q as readonly number[];
+        turn.set(hq[0], hq[1], hq[2], hq[3]).normalize();
+        ahead.set(0, 0, -1).applyQuaternion(turn);
+        right.set(1, 0, 0).applyQuaternion(turn);
+        up.set(0, 1, 0).applyQuaternion(turn);
+        for (let i = 0; i < n; i++) {
+          let x0 = Infinity;
+          let x1 = -Infinity;
+          let y0 = Infinity;
+          let y1 = -Infinity;
+          let near = Infinity;
+          for (let c = 0; c < 8; c++) {
+            const dx = corners[i * 24 + c * 3] - hp[0];
+            const dy = corners[i * 24 + c * 3 + 1] - hp[1];
+            const dz = corners[i * 24 + c * 3 + 2] - hp[2];
+            const d = dx * ahead.x + dy * ahead.y + dz * ahead.z;
+            if (d < near) near = d;
+            if (d <= 0) continue;
+            const x = (dx * right.x + dy * right.y + dz * right.z) / d;
+            const y = (dx * up.x + dy * up.y + dz * up.z) / d;
+            if (x < x0) x0 = x;
+            if (x > x1) x1 = x;
+            if (y < y0) y0 = y;
+            if (y > y1) y1 = y;
+          }
+          // a wall with a corner at or behind the head's own plane is not seen through another, nor another through it
+          before[i] = near > 0 ? 1 : 0;
+          const wide = near > 0 ? WALL_LAYER_EYE_M / near : 0;
+          seen[i * 5] = (places[i * 3] - hp[0]) * ahead.x + (places[i * 3 + 1] - hp[1]) * ahead.y + (places[i * 3 + 2] - hp[2]) * ahead.z;
+          seen[i * 5 + 1] = x0 - wide;
+          seen[i * 5 + 2] = x1 + wide;
+          seen[i * 5 + 3] = y0;
+          seen[i * 5 + 4] = y1;
+          // the walls from the farthest to the nearest, as three.js sorts each wall by itself; walls as far as each other in the shape's own order
+          let at = i;
+          while (at > 0 && seen[order[at - 1] * 5] < seen[i * 5]) {
+            order[at] = order[at - 1];
+            at -= 1;
+          }
+          order[at] = i;
+        }
+        for (let a = 0; a < n; a++) {
+          const i = order[a];
+          let l = 0;
+          if (before[i] === 1) {
+            for (let b = 0; b < a; b++) {
+              const j = order[b];
+              if (before[j] !== 1 || layer[j] < l) continue;
+              if (seen[i * 5 + 1] < seen[j * 5 + 2] && seen[j * 5 + 1] < seen[i * 5 + 2] && seen[i * 5 + 3] < seen[j * 5 + 4] && seen[j * 5 + 3] < seen[i * 5 + 4]) l = layer[j] + 1;
+            }
+          }
+          layer[i] = l;
+          if (l + 1 > count) {
+            for (let k = count; k <= l; k++) far[k] = -1;
+            count = l + 1;
+          }
+          if (far[l] < 0) far[l] = i;
+        }
+      }
+      let changed = count !== countWas;
+      for (let i = 0; i < n; i++) {
+        if (layer[i] !== was[i]) changed = true;
+        was[i] = layer[i];
+      }
+      for (let k = 0; k < count; k++) {
+        if (far[k] !== farWas[k]) changed = true;
+        farWas[k] = far[k];
+      }
+      countWas = count;
+      return changed;
+    },
+    get count(): number {
+      return count;
+    },
+    of: (i) => (i >= 0 && i < n ? layer[i] : 0),
+    farthest: (k) => (k >= 0 && k < count ? far[k] : -1),
+  };
+  return self;
+};
+
 export const makeWallShape = (): WallShape => {
-  const mesh = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshStandardMaterial());
-  mesh.name = WALL_SHAPE_NAME;
-  mesh.castShadow = false;
-  mesh.visible = false;
+  const first = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshStandardMaterial());
+  first.name = WALL_SHAPE_NAME;
+  first.castShadow = false;
+  first.visible = false;
+  first.userData.layer = 0;
+  first.userData.layerThings = 0;
+  const meshes: THREE.Mesh[] = [first];
+  let used = 0;
   let things = 0;
   let corners = 0;
   let triangles = 0;
   let made = 0;
   let hasOwnMaterial = false;
   const say = (): void => {
-    mesh.userData.things = things;
-    mesh.userData.corners = corners;
-    mesh.userData.triangles = triangles;
-    mesh.userData.made = made;
+    first.userData.things = things;
+    first.userData.corners = corners;
+    first.userData.triangles = triangles;
+    first.userData.made = made;
+    first.userData.layers = used;
   };
   say();
   const v = new THREE.Vector3();
   const box = new THREE.Box3();
   const turn = new THREE.Matrix3();
+  const place = new THREE.Vector3();
+  /** The shape of layer `k`: layer 0's own, or one made beside it with its material and its settings. */
+  const meshOf = (k: number): THREE.Mesh => {
+    while (meshes.length <= k) {
+      const m = new THREE.Mesh(new THREE.BufferGeometry(), first.material);
+      m.name = WALL_SHAPE_NAME;
+      m.castShadow = false;
+      m.visible = false;
+      m.userData.layer = meshes.length;
+      m.userData.layerThings = 0;
+      meshes.push(m);
+    }
+    const m = meshes[k];
+    if (k > 0) {
+      m.material = first.material;
+      m.receiveShadow = first.receiveShadow;
+      m.renderOrder = first.renderOrder;
+      m.layers.mask = first.layers.mask;
+      if (first.parent && m.parent !== first.parent) first.parent.add(m);
+    }
+    return m;
+  };
   return {
-    mesh,
-    set(parts): void {
-      mesh.geometry.dispose();
-      const g = new THREE.BufferGeometry();
+    mesh: first,
+    set(parts, layers): void {
       things = parts.length;
       corners = parts.reduce((n, x) => n + x.part.geometry.attributes.position.count, 0);
       const cornersOfTriangles = parts.reduce((n, x) => n + (x.part.geometry.index ? x.part.geometry.index.count : x.part.geometry.attributes.position.count), 0);
       triangles = Math.floor(cornersOfTriangles / 3);
       made += 1;
-      if (parts.length > 0) {
+      if (parts.length > 0 && !hasOwnMaterial) {
         // The one material: the first wall's own numbers (the drawer puts only walls of the same numbers here).
-        if (!hasOwnMaterial) {
-          const first = parts[0].part;
-          (mesh.material as THREE.Material).dispose();
-          mesh.material = (first.material as THREE.MeshStandardMaterial).clone();
-          (mesh.material as THREE.Material).name = WALL_SHAPE_NAME;
-          mesh.receiveShadow = first.receiveShadow;
-          mesh.renderOrder = first.renderOrder;
-          mesh.layers.mask = first.layers.mask;
-          hasOwnMaterial = true;
-        }
-        // Where the shape stands: the middle of the walls in it. three.js sorts a see-through shape by that place.
-        const middle = new THREE.Vector3();
-        for (const { part, matrix } of parts) {
-          if (!part.geometry.boundingBox) part.geometry.computeBoundingBox();
-          box.copy(part.geometry.boundingBox as THREE.Box3).applyMatrix4(matrix);
-          middle.add(box.getCenter(v));
-        }
-        middle.divideScalar(parts.length);
-        mesh.position.copy(middle);
-        const position = new Float32Array(corners * 3);
-        const normal = new Float32Array(corners * 3);
-        const index = corners > 65535 ? new Uint32Array(cornersOfTriangles) : new Uint16Array(cornersOfTriangles);
-        let c = 0;
-        let at = 0;
-        for (const { part, matrix } of parts) {
-          const pos = part.geometry.attributes.position;
-          const nor = part.geometry.attributes.normal;
-          turn.getNormalMatrix(matrix);
-          for (let i = 0; i < pos.count; i++) {
-            v.fromBufferAttribute(pos, i).applyMatrix4(matrix).sub(middle);
-            position[(c + i) * 3] = v.x;
-            position[(c + i) * 3 + 1] = v.y;
-            position[(c + i) * 3 + 2] = v.z;
-            v.fromBufferAttribute(nor, i).applyMatrix3(turn).normalize();
-            normal[(c + i) * 3] = v.x;
-            normal[(c + i) * 3 + 1] = v.y;
-            normal[(c + i) * 3 + 2] = v.z;
-          }
-          const own = part.geometry.index;
-          const n = own ? own.count : pos.count;
-          for (let i = 0; i < n; i++) index[at + i] = c + (own ? own.getX(i) : i);
-          c += pos.count;
-          at += n;
-        }
-        g.setAttribute("position", new THREE.BufferAttribute(position, 3));
-        g.setAttribute("normal", new THREE.BufferAttribute(normal, 3));
-        g.setIndex(new THREE.BufferAttribute(index, 1));
-        g.computeBoundingSphere();
-        g.computeBoundingBox();
+        const own = parts[0].part;
+        (first.material as THREE.Material).dispose();
+        first.material = (own.material as THREE.MeshStandardMaterial).clone();
+        (first.material as THREE.Material).name = WALL_SHAPE_NAME;
+        first.receiveShadow = own.receiveShadow;
+        first.renderOrder = own.renderOrder;
+        first.layers.mask = own.layers.mask;
+        hasOwnMaterial = true;
       }
-      mesh.geometry = g;
-      mesh.updateMatrix();
+      const count = parts.length === 0 ? 0 : layers && layers.count > 1 ? layers.count : 1;
+      for (let k = 0; k < Math.max(count, meshes.length); k++) {
+        const mesh = k < count ? meshOf(k) : meshes[k];
+        mesh.geometry.dispose();
+        const g = new THREE.BufferGeometry();
+        const inIt = (i: number): boolean => k < count && (count === 1 || (layers as NonNullable<typeof layers>).of(i) === k);
+        let layerThings = 0;
+        let layerCorners = 0;
+        let layerCornersOfTriangles = 0;
+        for (let i = 0; i < parts.length; i++) {
+          if (!inIt(i)) continue;
+          const pg = parts[i].part.geometry;
+          layerThings += 1;
+          layerCorners += pg.attributes.position.count;
+          layerCornersOfTriangles += pg.index ? pg.index.count : pg.attributes.position.count;
+        }
+        if (layerThings > 0) {
+          // Where the layer stands, and its corners are counted from: the middle of its walls.
+          place.set(0, 0, 0);
+          for (let i = 0; i < parts.length; i++) {
+            if (!inIt(i)) continue;
+            const { part, matrix } = parts[i];
+            if (!part.geometry.boundingBox) part.geometry.computeBoundingBox();
+            box.copy(part.geometry.boundingBox as THREE.Box3).applyMatrix4(matrix);
+            place.add(box.getCenter(v));
+          }
+          place.divideScalar(layerThings);
+          mesh.position.copy(place);
+          const position = new Float32Array(layerCorners * 3);
+          const normal = new Float32Array(layerCorners * 3);
+          const index = layerCorners > 65535 ? new Uint32Array(layerCornersOfTriangles) : new Uint16Array(layerCornersOfTriangles);
+          let c = 0;
+          let at = 0;
+          for (let w = 0; w < parts.length; w++) {
+            if (!inIt(w)) continue;
+            const { part, matrix } = parts[w];
+            const pos = part.geometry.attributes.position;
+            const nor = part.geometry.attributes.normal;
+            turn.getNormalMatrix(matrix);
+            for (let i = 0; i < pos.count; i++) {
+              v.fromBufferAttribute(pos, i).applyMatrix4(matrix).sub(place);
+              position[(c + i) * 3] = v.x;
+              position[(c + i) * 3 + 1] = v.y;
+              position[(c + i) * 3 + 2] = v.z;
+              v.fromBufferAttribute(nor, i).applyMatrix3(turn).normalize();
+              normal[(c + i) * 3] = v.x;
+              normal[(c + i) * 3 + 1] = v.y;
+              normal[(c + i) * 3 + 2] = v.z;
+            }
+            const own = part.geometry.index;
+            const n = own ? own.count : pos.count;
+            for (let i = 0; i < n; i++) index[at + i] = c + (own ? own.getX(i) : i);
+            c += pos.count;
+            at += n;
+          }
+          g.setAttribute("position", new THREE.BufferAttribute(position, 3));
+          g.setAttribute("normal", new THREE.BufferAttribute(normal, 3));
+          g.setIndex(new THREE.BufferAttribute(index, 1));
+          g.computeBoundingSphere();
+          g.computeBoundingBox();
+          // Where the layer is SORTED (three.js: the middle of this sphere). More than one layer: the place of the
+          // layer's farthest wall, the sphere grown about it to hold what it held, so that the layers are drawn
+          // from the farthest on. One layer: the sphere as counted, as the one shape stood.
+          const farthest = count > 1 ? (layers as NonNullable<typeof layers>).farthest(k) : -1;
+          const sphere = g.boundingSphere;
+          if (sphere && farthest >= 0 && farthest < parts.length && inIt(farthest)) {
+            v.setFromMatrixPosition(parts[farthest].matrix).sub(place);
+            sphere.radius += v.distanceTo(sphere.center);
+            sphere.center.copy(v);
+          }
+          mesh.userData.sortAt = sphere ? [sphere.center.x + place.x, sphere.center.y + place.y, sphere.center.z + place.z] : null;
+        }
+        mesh.geometry = g;
+        mesh.updateMatrix();
+        mesh.userData.layerThings = layerThings;
+        mesh.userData.layerTriangles = Math.floor(layerCornersOfTriangles / 3);
+        if (layerThings === 0) mesh.visible = false;
+      }
+      used = count;
       say();
     },
+    show(on): void {
+      for (const m of meshes) m.visible = on && (m.userData.layerThings as number) > 0;
+    },
+    layers: () => meshes.filter((m) => (m.userData.layerThings as number) > 0),
     count: () => ({ things, corners, triangles }),
     made: () => made,
     dispose(): void {
-      mesh.geometry.dispose();
-      (mesh.material as THREE.Material).dispose();
-      mesh.removeFromParent();
+      for (const m of meshes) {
+        m.geometry.dispose();
+        m.removeFromParent();
+      }
+      (first.material as THREE.Material).dispose();
     },
   };
 };
