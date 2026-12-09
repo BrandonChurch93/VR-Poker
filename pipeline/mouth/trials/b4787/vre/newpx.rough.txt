@@ -1,0 +1,4 @@
+rough laugh 13.3: the 388 px that are the skin's in the base's parts still and the hollow's in the other: lit median before [246, 136, 110], after [42, 6, 3]; after: red over 70 in 54, Lum (0.2126 R + 0.7152 G + 0.0722 B) median 13.4; the 46 tongue px: lit median after [84, 50, 37]
+   the lowest px of the mouth's paints by column: columns where it moves 121 (x 278..580), down at most 6 px, up at most 1 px; columns holding a mouth's paint 500 and 500
+rough laugh 26.3: the 97 px that are the skin's in the base's parts still and the hollow's in the other: lit median before [240, 132, 105], after [44, 6, 4]; after: red over 70 in 24, Lum (0.2126 R + 0.7152 G + 0.0722 B) median 13.9; the 7 tongue px: lit median after [80, 49, 36]
+   the lowest px of the mouth's paints by column: columns where it moves 54 (x 411..468), down at most 3 px, up at most 0 px; columns holding a mouth's paint 250 and 250

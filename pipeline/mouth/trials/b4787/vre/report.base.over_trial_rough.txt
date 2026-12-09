@@ -1,0 +1,80 @@
+after.bytes : 3143128 -> 3143436
+after.points : 6240 -> 6241
+after.triangles : 10302 -> 10304
+before.points : 7439 -> 7440
+before.triangles : 12646 -> 12648
+hollowKeptInTheHead.viseme_CH.farthestMm : 2.0 -> 2.5
+inFromCommit : be506651259350e4ca0e30e92c4a67f47a39b41a -> 2ce72b13129358f060a3babc2a29d9649cbdfb6c
+inSha256 : 2fd410ba929076fffb5cb7be1b708d526f4596844fc464cec290134788ee6582 -> b8428a06880c2a7cdd628b2d9121cacc817c0fa4abe5b0f88315a65548be3861
+jaw.chinStepMm : [0.57, -44.64, -35.06] -> [0.57, -44.68, -34.97]
+jaw.fitRmsMm : 6.67 -> 6.662
+jaw.pointsRiding : 322 -> 323
+jaw.share.viseme_CH : 0.1531 -> 0.153
+jaw.share.viseme_DD : 0.179 -> 0.1789
+jaw.share.viseme_E : 0.325 -> 0.3248
+jaw.share.viseme_I : 0.1419 -> 0.1418
+jaw.share.viseme_O : 0.4208 -> 0.4204
+jaw.share.viseme_PP : -0.0826 -> -0.0825
+jaw.share.viseme_RR : 0.1554 -> 0.1552
+jaw.share.viseme_TH : 0.3825 -> 0.3823
+jaw.share.viseme_U : 0.1386 -> 0.1382
+jaw.share.viseme_aa : 0.6503 -> 0.6501
+jaw.share.viseme_kk : 0.268 -> 0.2678
+jaw.share.viseme_nn : 0.1239 -> 0.1238
+jaw.slide.jawForward : [4.1900289023192886e-05, -0.0012899887713354325, 0.013863181286315257] -> [4.0022337023267344e-05, -0.0012896290892674962, 0.013845577123481155]
+jaw.slide.jawLeft : [0.012914759610351679, 0.00042187115366846845, 0.0007564880125522217] -> [0.012911045336283294, 0.00041744924532236384, 0.0007647978659314803]
+jaw.slide.jawRight : [-0.01293093039704537, 0.00023058955326399195, 0.0004426421008837359] -> [-0.012936435771118474, 0.00023703823845858249, 0.0004426698387089114]
+jaw.turnDegreesAtJawOpen1 : 11.31 -> 11.35
+jawSharesSeen.cheekPuff : [-0.1005, 0.824] -> [-0.1007, 0.826]
+jawSharesSeen.mouthClose : [-0.5516, 0.619] -> [-0.5544, 0.617]
+jawSharesSeen.mouthDimpleLeft : [-0.0145, 0.955] -> [-0.0144, 0.955]
+jawSharesSeen.mouthFrownLeft : [-0.0049, 0.967] -> [-0.0048, 0.967]
+jawSharesSeen.mouthFrownRight : [-0.0048, 0.969] -> [-0.0046, 0.971]
+jawSharesSeen.mouthFunnel : [0.0614, 0.927] -> [0.0614, 0.928]
+jawSharesSeen.mouthLowerDownLeft : [0.0701, 0.651] -> [0.0699, 0.651]
+jawSharesSeen.mouthLowerDownRight : [0.0697, 0.639] -> [0.0705, 0.643]
+jawSharesSeen.mouthPressLeft : [-0.0452, 0.633] -> [-0.045, 0.634]
+jawSharesSeen.mouthPressRight : [-0.045, 0.635] -> [-0.0451, 0.634]
+jawSharesSeen.mouthPucker : [-0.0803, 0.852] -> [-0.0805, 0.854]
+jawSharesSeen.mouthRight : [-0.0068, 1.0] -> [-0.0071, 1.0]
+jawSharesSeen.mouthRollLower : [-0.0271, 0.986] -> [-0.0261, 0.987]
+jawSharesSeen.mouthRollUpper : [0.001, 0.98] -> [0.0011, 0.978]
+jawSharesSeen.mouthShrugLower : [-0.2053, 0.354] -> [-0.2052, 0.354]
+jawSharesSeen.mouthSmileLeft : [-0.0307, 0.922] -> [-0.0306, 0.922]
+jawSharesSeen.mouthSmileRight : [-0.0303, 0.927] -> [-0.0305, 0.928]
+jawSharesSeen.mouthStretchRight : [-0.0012, 1.0] -> [-0.001, 1.0]
+jawSharesSeen.mouthUpperUpLeft : [-0.0044, 0.761] -> [-0.0044, 0.759]
+jawSharesSeen.mouthUpperUpRight : [-0.0044, 0.763] -> [-0.0045, 0.764]
+jawSharesSeen.noseSneerLeft : [-0.0122, 0.687] -> [-0.0122, 0.686]
+jawSharesSeen.noseSneerRight : [-0.0122, 0.688] -> [-0.0124, 0.687]
+jawSharesSeen.tongueOut : [0.2749, 0.243] -> [0.2749, 0.241]
+jawSharesSeen.vince_toothpickBite : [-0.0395, 0.819] -> [-0.0393, 0.821]
+jawSharesSeen.viseme_CH : [0.1531, 0.634] -> [0.153, 0.637]
+jawSharesSeen.viseme_DD : [0.179, 0.132] -> [0.1789, 0.131]
+jawSharesSeen.viseme_E : [0.325, 0.169] -> [0.3248, 0.169]
+jawSharesSeen.viseme_FF : [-0.0025, 1.0] -> [-0.0023, 1.0]
+jawSharesSeen.viseme_I : [0.1419, 0.436] -> [0.1418, 0.439]
+jawSharesSeen.viseme_O : [0.4208, 0.316] -> [0.4204, 0.318]
+jawSharesSeen.viseme_PP : [-0.0826, 0.677] -> [-0.0825, 0.678]
+jawSharesSeen.viseme_RR : [0.1554, 0.551] -> [0.1552, 0.554]
+jawSharesSeen.viseme_SS : [0.0673, 0.654] -> [0.0673, 0.656]
+jawSharesSeen.viseme_TH : [0.3825, 0.129] -> [0.3823, 0.128]
+jawSharesSeen.viseme_U : [0.1386, 0.774] -> [0.1382, 0.777]
+jawSharesSeen.viseme_aa : [0.6503, 0.072] -> [0.6501, 0.071]
+jawSharesSeen.viseme_kk : [0.268, 0.088] -> [0.2678, 0.087]
+jawSharesSeen.viseme_nn : [0.1239, 0.119] -> [0.1238, 0.118]
+mouthNode.atMm : [-0.88, -110.78, 66.86] -> [-0.96, -110.74, 66.86]
+mouthNode.lowerPoints : 168 -> 169
+neck.backwardStepsBent.jawOpen : [82, 30.75] -> [81, 30.72]
+neck.backwardStepsBent.viseme_CH : [37, 4.2] -> [37, 4.19]
+neck.backwardStepsBent.viseme_E : [50, 9.74] -> [50, 9.72]
+neck.backwardStepsBent.viseme_O : [74, 12.82] -> [74, 12.8]
+neck.backwardStepsBent.viseme_TH : [62, 11.59] -> [62, 11.57]
+neck.backwardStepsBent.viseme_U : [34, 3.92] -> [34, 3.9]
+neck.backwardStepsBent.viseme_aa : [130, 20.22] -> [129, 20.19]
+neck.backwardStepsBent.viseme_kk : [49, 7.9] -> [49, 7.89]
+roomMade.viseme_FF.points : 21 -> 18
+roomMade.viseme_FF.teeth.upper x -21.1 z +41.2 : 0.85 -> None
+roomMade.viseme_FF.teeth.upper x -29.5 z +32.3 : 0.85 -> None
+wallsIn : [{'rings': [2], 'turnFrom': 0.5, 'turnTo': 0.571, 'mm': 4, 'points': [6186], 'shape': 'viseme_aa'}] -> [{'rings': [2], 'turnFrom': 0.5, 'turnTo': 0.571, 'mm': 4, 'points': [6187], 'shape': 'viseme_aa'}]
+keys 528 differing 79
