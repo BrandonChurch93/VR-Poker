@@ -4947,3 +4947,20 @@ All MEASURED here unless marked.
 - Mails: (1632), (1633) to the lead; the page builder, the faces' owner, the sound's owner, the readers.
 - STATED by the third reader (3:30 AM): browser whole on 963743b6, 21 of 78 files ended, 11 failed rows, all on my 2:05 AM list.
 - The tip stays 0c9c5c51.
+
+### 3:54 AM MT Dec 9 (clock read 3:54:27 AM in its own step)
+
+- The light's link d00fb453a9f847dcab94f33892c210a4dac31f3d, my reads (MEASURED, each alone):
+  - `npx tsc --noEmit` exit 0; tests/table.dealjoin 5 of 5, 80.57 s; tests/shop.economy-stress 12 of 12, 90.51 s; tests/hands.playthrough 6 of 6, 70.42 s (3 files, 23 rows, 0 failed).
+  - tests/world.hand.skin.seat (nights, 1 file) 3 of 3, 23.32 s.
+  - tests/world.vince.crease-seam.browser (1 file, 2 rows): BEFORE (local 3ef8c040) 2 of 2 failed (rough rest mouthRedPx 129 against 20; film 117 against 20). AFTER on d00fb453: film passed (116.3 s); rough FAILED, line 281, "rough rest lidMaxRG: expected 3.4 to be less than or equal to 2.7". RED OFF THE LIST, the light's own new row; mailed (1634). His STATED read: 2 of 2 on his side.
+  - tests/world.vince.eyewhite (browser, 1 file, 7 rows, 120.87 s): 5 passed, 2 failed, left 14.6 rough and 12.2 film against 6: unmoved by this link. So 829f13fc is his B4816 crease mend, not the B4810 eye white commit (mailed (1636)).
+  - Made files on d00fb453 (`sh /tmp/made_h.sh`, 3:43:46 to 3:52:03 AM; audio files on disk 3,650; every command rc 0): no tracked file moved but audio/records/PHASE5-GATE.md (left out as always). No made commit.
+- The page's browser four on 7cdb389b (4 files, one run) 14 of 14, 363.12 s.
+- RED OFF THE LIST, STATED by others, not read by me:
+  - tests/men.lookstand 2 failed of 3 on 7f344724 (the men's builder, 3:41 AM: seed 2 reads 27 where 28 stands, seed 3 reads 37 where 35 stands); his mover STATED the sound's 8f01a5b0. My halving waits in the chain (IN52: the file alone, nights, on 7452a51e, 963743b6, d00fb453). B4898 (1): the lead gave him the word to write 27 / 37 / 37 as a TEST commit of its own.
+  - tests/faces.vince-pick-teeth-slit.browser, rough seat (line 308, 361 against 0) and film seat (line 317, 399 against 0) on 963743b6 (the third reader, 3:44 AM; 4 of 4 on the tip). By B4898 (4) and B4903 the faces' owner halves it, not I; he has my ordered list of the 64 links and my guess (414a51c7 against 3dbaf3ea).
+- B4898 (the lead, 3:50 AM): (2) the light's mend is not named to the tip while its rough row is red on the link; (3) his eye white mend 9724e9031 goes to a sheet first, not named; (5) the sockets row is the light's, on my list by name (MEASURED by git: src 0.419, the test's 0.161 on the tip and up to the link under 62cf4f0b... the test reads 0.419 at 81f566f0 and 62cf4f0b).
+- STATED by the back reader: ENDs Z26, Z27, Z29; reads Z28 414a51c7 by my line (tests/men. whole, tests/talk., tests/sound.).
+- Mails: (1634) to (1638) to the lead; the light, the men's builder, the readers, the faces' owner.
+- The tip stays 0c9c5c51; the unread top d00fb453.
