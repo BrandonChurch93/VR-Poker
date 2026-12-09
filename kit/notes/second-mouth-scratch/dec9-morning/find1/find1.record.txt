@@ -1,0 +1,17 @@
+SCRATCH record, find 1 of report 157 (the upper lip's lower edge, wavy over the tooth tops at the right; film, close at 26.3 degrees). A print, no bar, no trial.
+Stills drawn Dec 9 10:20 to 10:25 AM MT on 0750577ce by /tmp/hd/ring_still_pose.mjs (ring_still.mjs + --pose), each with its posed points:
+ fs1_laugh  head c2ba657f (the pair's film)                     png 74b63255, the same bytes as the readers' still of s87 row 1
+ line_laugh head db9ba1f1 (the joined film, on the head 657a61c8) png 0bac41db, the same bytes as the readers' still of s87 row 1
+ jx_laugh   head 2da45963 (the joined fit on the head ecafd11e)   png 31e0de39
+ fs1_hold   head c2ba657f png dc6ca2b0, the same bytes as the readers' still of s87 row 3;  jx_hold head 2da45963 png dfcbf514
+edge_map.py <pose> 690,500,930,560: every px by the kind that stands nearest at 4 x 4 points; the edge of a column = its lowest skin px counted from the box's top.
+Laugh: pair against the joined fit on the same head: 0 of 167 columns differ in the edge's y. In 882-919,526-540 the kinds differ at 1 px.
+       pair against the joined still: 167 of 167 columns differ; the joined's edge stands 4 to 9 px higher and has gums (part 4) under it at both ends, the pair's none.
+       the pair's edge y, x 880 to 919: 536 x5, 535 x3, 534 x3, 533 x7, 534, 533 x5, 532, 531 x7, 532 x2, 531 x3, 532, 533, 534. 12 steps of 1 px, none larger.
+       under the edge: upper teeth to x 901, the inner wall (part 5) from x 902. Above it: skin only.
+       trace_fine.py: 898,534 upper teeth 39, skin 25 of 64 (skin triangles 10273, 10315); 912,532 inner wall 26, skin 38 (10267, 10268); 913,532 skin 39 (10268, 10266, 10265), inner wall 25.
+       colours, pair against the joined fit on the same head, same box: 128 of 570 px differ by more than 8: all 120 upper-teeth px, 7 edge px that hold skin and teeth, 1 wall px.
+       the tooth px under the lip, light (mean of r, g, b), x 891 to 897: pair 100 104 104 99 79 73 80; joined fit 144 153 155 154 129 120 130; the lip px over them 76 61 53 49 45 46 46.
+Hold:  pair against the joined fit on the same head: 0 of 154 columns differ; kinds differ at 0 px in the box. Colours differ by more than 8 at 96 px: 82 teeth px, 14 edge px.
+       the pair's edge y, x 880 to 912: 535 x8, 534 x2, 535 x4, 536 x6, 535 x3, 536 x2, 537 x2, 538 x4, 539, 541. 8 steps of 1 px, 2 of 2 px.
+Triangle numbers: rows of the fitted head draw (primitive 0).
