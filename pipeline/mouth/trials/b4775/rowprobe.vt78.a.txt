@@ -1,0 +1,6 @@
+/tmp/vinB/VT78/vince-head.rough.glb: part 1: 154 points (rows 5691 to 5844) in 12 shells
+  shell 4 (x -28.2 to -13.4 mm, 15 points), band 0 of 1: 15 points, rows [5783, 5784, 5785, 5786, 5787, 5788, 5789, 5790, 5791, 5792, 5793, 5794, 5795, 5796, 5797], y -111.3 to -91.6 mm, painted [0.0, 1.0, 0.0]
+  shell 5 (x -17.0 to -0.2 mm, 15 points), band 0 of 1: 15 points, rows [5768, 5769, 5770, 5771, 5772, 5773, 5774, 5775, 5776, 5777, 5778, 5779, 5780, 5781, 5782], y -111.8 to -88.6 mm, painted [0.0, 0.0, 1.0]
+  shell 6 (x -1.7 to 15.2 mm, 15 points), band 0 of 1: 15 points, rows [5691, 5692, 5693, 5694, 5695, 5696, 5697, 5698, 5699, 5700, 5701, 5702, 5703, 5704, 5705], y -111.8 to -88.5 mm, painted [1.0, 1.0, 0.0]
+  shell 7 (x 10.8 to 25.7 mm, 15 points), band 0 of 1: 15 points, rows [5706, 5707, 5708, 5709, 5710, 5711, 5712, 5713, 5714, 5715, 5716, 5717, 5718, 5719, 5720], y -111.3 to -90.9 mm, painted [1.0, 0.0, 1.0]
+wrote /tmp/vinB/VT78/rowprobe.rough.glb

@@ -40,7 +40,7 @@ degrees upright. `cornerprobe.py`, `cornerprobe.vt78.txt`, `cornerzones.vt78.txt
 MEASURED in the file: the film's hollow is 241 own points and 74 copies of the lip loop, 432 triangles of own points alone. hollowSides (26 to 40 mm
 across from the middle at x -1.0 mm, cap 0.3, 0.075, 0.065) holds 130 own points at its full share and 56 between; 108 were brought down by it. On each
 side 91 triangles have all three points at the full share: 6,204 and 6,207 mm2, median area 64 mm2, longest edge median 24.7 mm and up to 31.2 mm (the
-laughing opening is some 80 mm wide). Every one of the hollow's own points on a side carries one and the same stored normal (0 degrees apart), while
+lip loop's box at rest is 86.9 mm across on rough, the fit's report). Every one of the hollow's own points on a side carries one and the same stored normal (0 degrees apart), while
 the triangles' own normals stand 49 degrees (median) from their mean: the light falls on each as on one flat sheet. Their paint (linear) runs from
 0.078, 0.016, 0.016 to the cap's 0.298, 0.075, 0.067; the points brought down stand at the cap exactly.
 
@@ -58,3 +58,22 @@ thing and are not the hollow's own points.
 
 A find on the tools: `unlithead.py` laid over a head on the scratch tree /tmp/wt231 gives a lit still with NO head drawn (the neck's stump and the
 wall; the parts picture is as ever). Two draws went on that (the zone probe and VT78 plain); their stills are cleared. The probe was drawn again lit.
+
+## B4775 (1): the print of the 3 px pale mark on the upper lip, rough from the seat (12:52 to 12:58 AM MT, Dec 9)
+
+Both readers of m370 named it in row 5 cell A; it stands at still px x 512, y 552..554 in VT78's rough laugh from the seat (26.3 degrees), 183, 130, 103
+on skin of 168, 98, 75, 8 px above the upper row's own top px in that column (y 562); it is in VT78, VT69 and the carried VT66 and not in the head's
+pair x (`../b4703/m370.pale_mark_5A.txt`). `rowprobe.py`, `rowprobe.vt78.a.txt`, `rowprobe.vt78.b.txt`, `lipmark.vt78.a.txt`, `lipmark.vt78.b.txt`
+(VT78's rough, the carried base; no fit; TWO probe draws, each a /tmp copy with some upper-row points painted, every other byte kept).
+
+MEASURED: rough's upper row is 154 points (rows 5691 to 5844) in 12 shells, each sewn to no skin point. Probe A (shells 4, 5, 6, 7 by x painted
+green, blue, yellow, magenta): the three px go from 183, 130, 103 to 147, 83, 150 and no px beside them moves; less the skin beside it, in linear
+light, the px goes from +0.083, +0.098, +0.065 to -0.101, -0.036, +0.239, toward the blue alone. Probe B (shell 5 alone: its 5 lowest points green,
+its 5 middle points yellow, its 5 highest points blue): the three px go to 183, 130, 134 (red and green as plain, blue up), they are the only px above
+y 560 that move, and the px that move end at x 512, the shell's last column.
+
+So the mark is a piece of the upper row's shell 5 (the tooth just left of the middle in the head's frame, x -17.0 to -0.2 mm, rows 5768 to 5782)
+standing through the upper lip's skin in the laugh: at the shell's edge toward the middle, on its faces between its 5 highest points (rows 5768 to
+5772, the root end) and its 5 middle points (rows 5773 to 5777), nearer the root end than the px of the row that are seen. It is a face between
+points; which of the two edges' points (rows 5768, 5773 at the front; 5772, 5777 behind) stand under the skin and which over is UNKNOWN (not probed).
+It is of my piece, not the head's. NOT MET by name still; no mend is drawn.

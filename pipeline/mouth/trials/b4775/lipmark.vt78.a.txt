@@ -1,0 +1,13 @@
+VT78 rough, the laugh from the seat (26.3 degrees): the plain still against the row probe A (upper row's shells 4, 5, 6, 7 of 12 by x painted green, blue, yellow, magenta)
+  y 551, x 511..513: plain [(167, 97, 74), (167, 97, 74), (167, 97, 74)] probe [(167, 97, 74), (167, 97, 74), (167, 97, 74)] parts [(208, 191, 191), (208, 191, 191), (208, 191, 191)]
+  y 552, x 511..513: plain [(168, 98, 75), (183, 130, 103), (168, 98, 75)] probe [(168, 98, 75), (147, 83, 150), (168, 98, 75)] parts [(208, 191, 191), (220, 175, 175), (208, 191, 191)]
+  y 553, x 511..513: plain [(169, 99, 75), (184, 130, 103), (169, 99, 75)] probe [(169, 99, 75), (148, 84, 151), (169, 99, 75)] parts [(208, 191, 191), (220, 175, 175), (208, 191, 191)]
+  y 554, x 511..513: plain [(170, 100, 76), (184, 130, 104), (170, 100, 76)] probe [(170, 100, 76), (149, 85, 152), (170, 100, 76)] parts [(208, 191, 191), (220, 175, 175), (208, 191, 191)]
+  y 555, x 511..513: plain [(172, 101, 77), (171, 101, 77), (171, 101, 77)] probe [(172, 101, 77), (171, 101, 77), (171, 101, 77)] parts [(208, 191, 191), (208, 191, 191), (208, 191, 191)]
+  px that differ by more than 8: 2631, box x 454..565, y 552..586
+  the upper row's px in the parts still: 3542, x 422..588, y 548..585; in column 512: y 562..580
+  probe's colour of the upper row's px in column 500: median [20, 15, 214]
+  probe's colour of the upper row's px in column 506: median [21, 16, 214]
+  probe's colour of the upper row's px in column 512: median [189, 178, 174]
+  probe's colour of the upper row's px in column 518: median [233, 214, 93]
+  probe's colour of the upper row's px in column 524: median [233, 214, 94]

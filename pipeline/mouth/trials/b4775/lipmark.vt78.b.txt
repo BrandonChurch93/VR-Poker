@@ -1,0 +1,15 @@
+VT78 rough, the laugh from the seat: the plain still against row probe B (the upper row's shell 5 of 12 alone: its 5 lowest points green, its 5 middle points yellow, its 5 highest points blue)
+  y 551, x 512: plain [167, 97, 74]  probe A [167, 97, 74]  probe B [167, 97, 74]; x 511 plain [167, 97, 74] probe B [167, 97, 74]
+  y 552, x 512: plain [183, 130, 103]  probe A [147, 83, 150]  probe B [180, 126, 135]; x 511 plain [168, 98, 75] probe B [168, 98, 75]
+  y 553, x 512: plain [184, 130, 103]  probe A [148, 84, 151]  probe B [183, 130, 134]; x 511 plain [169, 99, 75] probe B [169, 99, 75]
+  y 554, x 512: plain [184, 130, 104]  probe A [149, 85, 152]  probe B [186, 134, 133]; x 511 plain [170, 100, 76] probe B [170, 100, 76]
+  y 555, x 512: plain [171, 101, 77]  probe A [171, 101, 77]  probe B [171, 101, 77]; x 511 plain [172, 101, 77] probe B [172, 101, 77]
+  px that differ by more than 8, plain against probe B: 819, box x 479..512, y 552..586
+  of them above y 560: 3: [(512, 552), (512, 553), (512, 554)]
+  plain against probe A, px that differ by more than 8 above y 560: 16: [(454, 558), (455, 558), (455, 559), (456, 558), (456, 559), (457, 559), (458, 559), (459, 559), (460, 559), (461, 559), (462, 559), (463, 559), (464, 559), (512, 552), (512, 553), (512, 554)]
+  plain: the mark's px (512, 553) less the skin beside it (511, 553), in linear light: [0.083, 0.098, 0.065]
+  probe A: the mark's px (512, 553) less the skin beside it (511, 553), in linear light: [-0.101, -0.036, 0.239]
+  probe B: the mark's px (512, 553) less the skin beside it (511, 553), in linear light: [0.077, 0.098, 0.168]
+  probe B, column 495, the row's px top to bottom: [[207, 193, 155], [213, 199, 146], [219, 203, 135], [224, 207, 123], [228, 210, 108], [231, 213, 90], [202, 206, 71], [147, 197, 51]]
+  probe B, column 503, the row's px top to bottom: [[208, 195, 159], [215, 200, 150], [220, 204, 138], [224, 207, 125], [228, 210, 110], [231, 212, 91], [202, 204, 69], [132, 186, 34]]
+  probe B, column 509, the row's px top to bottom: [[202, 190, 153], [208, 194, 142], [212, 197, 129], [216, 200, 115], [219, 202, 98], [221, 204, 78], [182, 189, 47], [91, 155, 0]]
