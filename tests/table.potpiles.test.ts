@@ -27,9 +27,9 @@
 import { describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
-import { emptyWorld, stillInputs, type Ctx, type Thing, type World } from "../src/core/world";
+import { emptyWorld, stillInputs, type Ctx, type Thing, type Vec3, type World } from "../src/core/world";
 import { startNight } from "../src/capture/worldtake";
-import { footprintOf, gapBetween, kindOf, layAt, potOf, potTo, pushToPot, qLying, stacksWorth, system, takeWhereItLies, yawOf } from "../src/scenes/table";
+import { HAND, REST_CLEAR_M, footprintOf, gapBetween, halfOf, isPastTheLine, kindOf, layAt, placeBack, potOf, potTo, pushToPot, qLying, stacksWorth, system, takeWhereItLies, thingById, toPot, yawOf } from "../src/scenes/table";
 import { LINE, TABLE } from "../src/scenes/table/layout";
 
 type Flat = [number, number];
@@ -333,5 +333,193 @@ describe("the player's stack taken where it lies (the lead's B4795 (2): a thrown
     expect(r.level, "it lies on a pile").toBeGreaterThan(0);
     owed(r);
     expect(r.moved, "it moved, metres").toBeGreaterThan(1e-4);
+  });
+});
+
+/**
+ * WHAT COMES TO THE POT ANOTHER WAY, OR LEAVES A PILE (the lead's B4827: "a row for each, read red or green ...
+ * A stray sent to the middle while a pile stands there must not stand in it."; and the keys, found with them).
+ * The men have pushed fifteen stacks (12 and 3). Then one of:
+ *  - the keys are staked (index.ts, keys_staked: toPot), and the men push fifteen more;
+ *  - the player takes the top stack of a pile up and lets it go at rest over a clear place inside the ring, and
+ *    over the other pile's top;
+ *  - the top stack of a pile lies on the floor and a man brings it back (queries.ts, placeBack);
+ *  - the pot's roll (the player's, taken where it lay) is held over a die and let go with no speed: no fall is
+ *    let there, and it is sent home.
+ * Owed at rest, of the pot's stacks on the table: none in another; every one inside the ring carries a pile's
+ * mark; of ONE pile, as its stacks lie, each lies on the one under it (underside at its top within 0.01 mm, 0.8
+ * of its outline on it) and the lowest on the felt; stacks of different piles 1 mm apart. Of the keys and the
+ * roll: on the felt, and REST_CLEAR_M from every stack of the pot by outline.
+ */
+describe("what comes to the pot another way, or leaves a pile (the lead's B4827)", () => {
+  const clock = clockNumbers();
+  const FELT = TABLE.feltY;
+  const setUp = () => {
+    const world: World = emptyWorld(config, 7);
+    const ctx: Ctx = { config, random: createRandom(7), clock };
+    system.init(world, ctx);
+    let tick = 0;
+    const step = (n = 1) => {
+      for (let i = 0; i < n; i++, tick++) {
+        world.tick = tick;
+        system.step(world, stillInputs(tick, config), tick, ctx);
+      }
+    };
+    const things = world.things;
+    const stacks = () => potOf(things).filter((t) => t.kind === "stack" && t.where === "table");
+    const push = () => {
+      for (const man of ["Sal", "Vince", "Donnie"] as const) pushToPot(things, man, 5, tick, clock);
+      for (let i = 0; i < 600 && potOf(things).some((t) => t.data.path === true); i++) step();
+      step(30);
+    };
+    const rest = (t: Thing, most = 900) => {
+      let n = 0;
+      for (; n < most && !(t.where === "table" && t.asleep && t.data.path !== true && !("goN" in t.data) && t.data.letGo !== true && !potOf(things).some((o) => o.data.path === true)); n++) step();
+      step(30);
+      return n;
+    };
+    /** The right hand holds `t` still with its middle at `at`, then lets go, holding still, and goes away. */
+    const carryAndLetGo = (t: Thing, at: Vec3) => {
+      const o = HAND.gripOffset;
+      const hand = world.hands.right;
+      const set = (grip: Vec3, holds: string | null) => {
+        hand.wrist = { p: [grip[0] - o[0], grip[1] - o[1], grip[2] - o[2]], q: [0, 0, 0, 1] };
+        hand.holds = holds;
+      };
+      let grip: Vec3 = [at[0], at[1], at[2]];
+      for (let i = 0; i < 3; i++) {
+        set(grip, t.id);
+        step(i === 0 ? 3 : 1);
+        grip = [grip[0] + at[0] - t.p[0], grip[1] + at[1] - t.p[1], grip[2] + at[2] - t.p[2]];
+      }
+      set(grip, t.id);
+      step(8);
+      expect(t.heldBy, `${t.id} is in his right hand`).toBe("right");
+      expect(Math.hypot(t.p[0] - at[0], t.p[1] - at[1], t.p[2] - at[2]), `${t.id}'s middle from where the hand holds it, metres`).toBeLessThan(0.001);
+      set(grip, null);
+      step();
+      set([-0.6, FELT + 0.5, 0.9], null);
+    };
+    step(5);
+    push();
+    expect(stacks().length, "stacks of the pot").toBe(15);
+    return { world, things, step, tick: () => tick, stacks, push, rest, carryAndLetGo };
+  };
+  /** The pot's stacks at rest, read. `loose`: the keys or the roll, read against them. */
+  const read = (what: string, n: ReturnType<typeof setUp>, loose?: Thing) => {
+    const all = n.stacks();
+    const outlines = all.map((t) => (footprintOf(t) as Flat[]).map((c) => [c[0], c[1]] as Flat));
+    let pairs = 0;
+    let apart = Infinity;
+    all.forEach((a, i) =>
+      all.forEach((b, j) => {
+        if (j <= i) return;
+        if (Math.abs(a.p[1] - b.p[1]) < TALL - 1e-6 && shared(outlines[i]!, outlines[j]!) > CROSS_M2) pairs++;
+        if (Number.isInteger(a.data.heap) && Number.isInteger(b.data.heap) && a.data.heap !== b.data.heap) apart = Math.min(apart, gapBetween(outlines[i]!, outlines[j]!));
+      }),
+    );
+    const noMark = all.filter((t) => !Number.isInteger(t.data.heap) && isPastTheLine([t.p[0], t.p[2]])).map((t) => t.id);
+    let foot = 0;
+    let stepOff = 0;
+    let held = 1;
+    const piles = [...new Set(all.filter((t) => Number.isInteger(t.data.heap)).map((t) => Number(t.data.heap)))].sort((a, b) => a - b);
+    const counts: number[] = [];
+    for (const pile of piles) {
+      const of = all.filter((t) => Number(t.data.heap) === pile && Number.isInteger(t.data.heap)).sort((a, b) => a.p[1] - b.p[1]);
+      counts.push(of.length);
+      foot = Math.max(foot, Math.abs(of[0]!.p[1] - TALL / 2 - FELT));
+      for (let i = 1; i < of.length; i++) {
+        stepOff = Math.max(stepOff, Math.abs(of[i]!.p[1] - TALL / 2 - (of[i - 1]!.p[1] + TALL / 2)));
+        held = Math.min(held, shared((footprintOf(of[i]!) as Flat[]).map((c) => [c[0], c[1]] as Flat), (footprintOf(of[i - 1]!) as Flat[]).map((c) => [c[0], c[1]] as Flat)) / AREA);
+      }
+    }
+    let looseGap = Infinity;
+    let looseUp = 0;
+    let looseIn = 0;
+    if (loose) {
+      const o = (footprintOf(loose) as Flat[]).map((c) => [c[0], c[1]] as Flat);
+      const half = halfOf(loose);
+      looseUp = loose.p[1] - half - FELT;
+      all.forEach((t, i) => {
+        looseGap = Math.min(looseGap, gapBetween(o, outlines[i]!));
+        if (Math.abs(t.p[1] - loose.p[1]) < TALL / 2 + half - 1e-6 && gapBetween(o, outlines[i]!) <= 0) looseIn++;
+      });
+    }
+    const mmOf = (m: number) => (m * 1000).toFixed(2);
+    console.log(`MEASURED ${what}: ${all.length} stacks of the pot at rest on the table; in one another ${pairs}; inside the ring with no pile's mark ${noMark.length}${noMark.length ? ` (${noMark.join(", ")})` : ""}; the piles' stacks ${counts.join(" and ")}; a pile's lowest from the felt ${mmOf(foot)} mm at the most; a stack's underside from the top under it in its pile ${mmOf(stepOff)} mm at the most, held ${held.toFixed(3)} at the least; stacks of different piles ${mmOf(apart)} mm apart at the least${loose ? `; ${loose.id} at (${mmOf(loose.p[0])}, ${mmOf(loose.p[2])}) mm, its underside ${mmOf(looseUp)} mm over the felt, ${mmOf(looseGap)} mm from the nearest stack by outline, in ${looseIn} stacks` : ""}`);
+    return { count: all.length, pairs, noMark, foot, stepOff, held, apart, looseGap, looseUp, looseIn };
+  };
+  const owed = (r: ReturnType<typeof read>, loose = false) => {
+    expect(r.pairs, "pairs of the pot's stacks in one another").toBe(0);
+    expect(r.noMark, "stacks of the pot inside the ring with no pile's mark").toEqual([]);
+    expect(r.foot, "a pile's lowest stack's underside from the felt, metres").toBeLessThanOrEqual(1e-5);
+    expect(r.stepOff, "a stack's underside from the top of the stack under it in its pile, metres").toBeLessThanOrEqual(1e-5);
+    expect(r.held, "the share of a stack's outline on the stack under it in its pile").toBeGreaterThanOrEqual(HELD_LEAST - 1e-9);
+    expect(r.apart, "stacks of different piles, the least gap by outline, metres").toBeGreaterThanOrEqual(0.001 - 1e-9);
+    if (loose) {
+      expect(r.looseIn, "stacks it stands in").toBe(0);
+      expect(Math.abs(r.looseUp), "its underside from the felt, metres").toBeLessThanOrEqual(0.001);
+      expect(r.looseGap, "its outline from the nearest stack of the pot, metres").toBeGreaterThanOrEqual(REST_CLEAR_M - 1e-9);
+    }
+  };
+  const topOf = (n: ReturnType<typeof setUp>, most: boolean): Thing => {
+    const all = n.stacks();
+    const by = new Map<number, Thing[]>();
+    for (const t of all) by.set(Number(t.data.heap), [...(by.get(Number(t.data.heap)) ?? []), t]);
+    const piles = [...by.values()].sort((a, b) => (most ? b.length - a.length : a.length - b.length));
+    return piles[0]!.sort((a, b) => b.p[1] - a.p[1])[0]!;
+  };
+
+  it("the keys staked while two piles stand: they lie on the felt 3 mm from every stack, carry no pile's mark, and the men's next fifteen stacks keep 3 mm from them", () => {
+    const n = setUp();
+    const keys = thingById(n.things, "keys")!;
+    toPot(n.things, keys, n.tick(), clock);
+    n.rest(keys);
+    const first = read("the keys staked, two piles standing", n, keys);
+    n.push();
+    const then = read("the keys staked, fifteen more pushed", n, keys);
+    expect(Number.isInteger(keys.data.heap), "the keys carry a pile's mark").toBe(false);
+    owed(first, true);
+    expect(then.count, "stacks of the pot").toBe(30);
+    owed(then, true);
+  });
+
+  for (const [said, onPile] of [["over a clear place inside the ring", false], ["over the other pile's top", true]] as const)
+    it(`a stack of the pot the player takes up from a pile's top and lets go at rest ${said}: every stack of the pot lies in the pile its mark names`, () => {
+      const n = setUp();
+      const t = topOf(n, false);
+      const other = topOf(n, true);
+      const at: Vec3 = onPile ? [other.p[0], other.p[1] + TALL + 0.03, other.p[2]] : [0.1, FELT + 0.04, 0.06];
+      n.carryAndLetGo(t, at);
+      n.rest(t);
+      const r = read(`${t.id} of pile ${String(t.data.heap)} taken up and let go at rest ${said}; it lies at (${(t.p[0] * 1000).toFixed(1)}, ${(t.p[2] * 1000).toFixed(1)}) mm, underside ${((t.p[1] - TALL / 2 - FELT) * 1000).toFixed(2)} mm over the felt, ${t.where}, mark ${String(t.data.heap)}/${String(t.data.heapN)}`, n);
+      expect(r.count, "stacks of the pot on the table").toBe(15);
+      owed(r);
+    });
+
+  it("a stack of the pot that lies on the floor is brought back by a man while two piles stand: it comes to lie in a pile, not in a stack", () => {
+    const n = setUp();
+    const t = topOf(n, false);
+    t.where = "floor";
+    t.p = [0.9, TALL / 2, 0.9];
+    t.asleep = true;
+    expect(placeBack(n.things, t.id, n.tick(), clock), "a man brings it back").toBe(true);
+    n.rest(t);
+    const r = read(`${t.id} brought back from the floor; it lies at (${(t.p[0] * 1000).toFixed(1)}, ${(t.p[2] * 1000).toFixed(1)}) mm, underside ${((t.p[1] - TALL / 2 - FELT) * 1000).toFixed(2)} mm over the felt, mark ${String(t.data.heap)}/${String(t.data.heapN)}`, n);
+    expect(r.count, "stacks of the pot on the table").toBe(15);
+    owed(r);
+  });
+
+  it("the pot's roll held over a die and let go with no speed is sent home while two piles stand: it does not stand in a stack, and lies on the felt 3 mm from every stack", () => {
+    const n = setUp();
+    const roll = (n.things.list as Thing[]).find((t) => t.kind === "roll" && t.owner === "You" && t.where === "table")!;
+    layAt(n.things, roll, 0.1, 0.06, qLying(0));
+    expect(takeWhereItLies(n.things, "You", stacksWorth(roll), n.tick(), clock), "the roll taken where it lies, in stacks").toBe(stacksWorth(roll));
+    const die = (n.things.list as Thing[]).find((t) => t.kind === "die" && t.where === "table")!;
+    n.carryAndLetGo(roll, [die.p[0], die.p[1] + 0.06, die.p[2]]);
+    const ticks = n.rest(roll);
+    const r = read(`the pot's roll let go with no speed over ${die.id} at (${(die.p[0] * 1000).toFixed(1)}, ${(die.p[2] * 1000).toFixed(1)}) mm; the rule: ${String(roll.data.letGoRule)}; at rest after ${ticks} ticks`, n, roll);
+    expect(String(roll.data.letGoRule), "why no fall was let").toContain("no fall is let");
+    owed(r, true);
   });
 });
