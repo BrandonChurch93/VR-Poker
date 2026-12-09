@@ -316,9 +316,36 @@ folder's own readings on the standing pair.
   the right, on the pair's film (still x 880 to 919): the head's
   skin's line, the same in 167 of 167 columns with and without
   the second mouth's fit (STATED by him, his read of 10:27 AM
-  MT, Dec 9, through the lead's B5195 (3); his px are to come by
-  mail; UNKNOWN to me until read). On this list by name; no
-  trial for it now (B5195 (3)).
+  MT, Dec 9, through the lead's B5195 (3)). On this list by
+  name; no trial for it now (B5195 (3)). His px, by his mail of
+  10:40 AM (MEASURED by him, STATED to me; stills 1600 x 900,
+  26.3, film ecafd11e under his fit c2ba657f; not read by me):
+  - the laugh's peak, lowest skin px of a column, y at x 880 to
+    919: 536 x5, 535 x3, 534 x3, 533 x7, 534, 533 x5, 532,
+    531 x7, 532 x2, 531 x3, 532, 533, 534. The bumps the
+    readers name: 898,534 (skin triangles 10273, 10315 over
+    teeth); 912-913,532 (skin 10267, 10268, 10266, 10265 over
+    the inner wall); 904,532 (skin 10275, 10261, 10262).
+  - the carried hold, x 880 to 912: 535 x8, 534 x2, 535 x4,
+    536 x6, 535 x3, 536 x2, 537 x2, 538 x4, 539, 541.
+  - on 657a61c8 under the joined fit the edge stands 4 to 9 px
+    higher in 167 of 167 columns.
+  Triangle numbers are rows of the FITTED head draw (his 9:56
+  AM mail: fitted point k is my file's point k under 8527).
+- His second find in the same mail (by a B5198 (6) I have not
+  received; whether it is on this list is the lead's word,
+  UNKNOWN to me): the spoken frame A6.79 frame 171, the skin's
+  edge beside the corners, rows 560 to 586 (STATED by him).
+  Leftmost px not skin: 788 787 785 784 782 781 780 779 779 778
+  779 779 780 780 781 783 784 784 784 785 785 785 786 787 788
+  790 792. Rightmost: 882 885 888 890 891 892 892 893 894 893
+  893 893 892 892 892 892 891 888 887 887 887 886 886 885 885
+  878 874. Lone px: 782,574 skin (9940, 9941) with wall on both
+  sides; 891,576 wall with skin on both sides (skin 10446);
+  887,584 skin (10464, 10463) between lower teeth px. On
+  657a61c8: left end rows 569 to 571 at x 772, 771, 771 against
+  778, 779, 779; right end rows 568 to 571 at 899, 899, 900,
+  901 against 894, 893, 893, 893.
 
 ## The far film row at tick 40 (handed by the second mouth)
 
