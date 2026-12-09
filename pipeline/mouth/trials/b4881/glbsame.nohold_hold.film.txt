@@ -1,0 +1,23 @@
+a /tmp/salB/hold/nohold/sal-head.film.glb (5315796 B of buffer), b /tmp/salB/hold/pair/sal-head.film.glb (5315780 B)
+accessors 177 and 177; meshes 4 and 4; the json less its accessors' min and max the same: False
+accessor 51 (mesh 3 prim 0 shape jawForward POSITION): differs; rows 1216 of 26221; by part {2: 804, 3: 122, 4: 162, 5: 128}; x -0.0068 to +0.0000, y +0.0000 to +0.0085, z -0.0615 to -0.0005 mm
+accessor 52 (mesh 3 prim 0 shape jawLeft POSITION): differs; rows 1216 of 26221; by part {2: 804, 3: 122, 4: 162, 5: 128}; x -0.0448 to +0.0000, y +0.0000 to +0.0010, z -0.0104 to -0.0001 mm
+accessor 53 (mesh 3 prim 0 shape jawRight POSITION): differs; rows 1216 of 26221; by part {2: 804, 3: 122, 4: 162, 5: 128}; x +0.0000 to +0.0316, y -0.0028 to +0.0000, z +0.0001 to +0.0069 mm
+accessor 54 (mesh 3 prim 0 shape jawOpen POSITION): differs; rows 1216 of 26221; by part {2: 804, 3: 122, 4: 162, 5: 128}; x -0.3243 to +0.7506, y +0.0000 to +2.5358, z -1.4194 to +1.1132 mm
+accessor 60 (mesh 3 prim 0 shape mouthSmileLeft POSITION): differs; rows 15 of 26221; by part {3: 15}; x -0.0162 to -0.0031, y -0.0195 to -0.0068, z +0.0058 to +0.0132 mm
+accessor 90 (mesh 3 prim 0 shape viseme_PP POSITION): differs; rows 1216 of 26221; by part {2: 804, 3: 122, 4: 162, 5: 128}; x -0.0737 to +0.0232, y -0.2646 to +0.0000, z -0.1155 to -0.0005 mm
+accessor 91 (mesh 3 prim 0 shape viseme_FF POSITION): differs; rows 1215 of 26221; by part {2: 804, 3: 122, 4: 162, 5: 127}; x -0.0439 to +0.1411, y +0.0000 to +0.4917, z +0.0019 to +0.2152 mm
+accessor 92 (mesh 3 prim 0 shape viseme_TH POSITION): differs; rows 1216 of 26221; by part {2: 804, 3: 122, 4: 162, 5: 128}; x -0.1129 to +0.3591, y +0.0000 to +1.2850, z +0.0023 to +0.5609 mm
+accessor 93 (mesh 3 prim 0 shape viseme_DD POSITION): differs; rows 1216 of 26221; by part {2: 804, 3: 122, 4: 162, 5: 128}; x -0.0946 to +0.3002, y +0.0000 to +1.0818, z +0.0019 to +0.4719 mm
+accessor 94 (mesh 3 prim 0 shape viseme_kk POSITION): differs; rows 1216 of 26221; by part {2: 804, 3: 122, 4: 162, 5: 128}; x -0.1456 to +0.4655, y +0.0000 to +1.6447, z +0.0029 to +0.7188 mm
+accessor 95 (mesh 3 prim 0 shape viseme_CH POSITION): differs; rows 1216 of 26221; by part {2: 804, 3: 122, 4: 162, 5: 128}; x -0.0960 to +0.3029, y +0.0000 to +1.1113, z +0.0020 to +0.4839 mm
+accessor 96 (mesh 3 prim 0 shape viseme_SS POSITION): differs; rows 1216 of 26221; by part {2: 804, 3: 122, 4: 162, 5: 128}; x -0.0204 to +0.0614, y +0.0000 to +0.2567, z +0.0005 to +0.1105 mm
+accessor 97 (mesh 3 prim 0 shape viseme_nn POSITION): differs; rows 1216 of 26221; by part {2: 804, 3: 122, 4: 162, 5: 128}; x -0.0646 to +0.2053, y +0.0000 to +0.7358, z +0.0013 to +0.3211 mm
+accessor 98 (mesh 3 prim 0 shape viseme_RR POSITION): differs; rows 1216 of 26221; by part {2: 804, 3: 122, 4: 162, 5: 128}; x -0.0898 to +0.2854, y +0.0000 to +1.0252, z +0.0018 to +0.4473 mm
+accessor 99 (mesh 3 prim 0 shape viseme_aa POSITION): differs; rows 1218 of 26221; by part {2: 804, 3: 122, 4: 162, 5: 130}; x -0.2949 to +0.9538, y -0.1893 to +2.4949, z -0.3215 to +1.1606 mm
+accessor 100 (mesh 3 prim 0 shape viseme_E POSITION): differs; rows 1219 of 26221; by part {2: 804, 3: 122, 4: 162, 5: 131}; x -0.1586 to +1.8649, y -0.1909 to +1.8094, z +0.0032 to +1.4121 mm
+accessor 101 (mesh 3 prim 0 shape viseme_I POSITION): differs; rows 1216 of 26221; by part {2: 804, 3: 122, 4: 162, 5: 128}; x -0.0653 to +0.1499, y -0.3656 to +0.5717, z +0.0011 to +0.7256 mm
+accessor 102 (mesh 3 prim 0 shape viseme_O POSITION): differs; rows 1217 of 26221; by part {2: 804, 3: 122, 4: 162, 5: 129}; x -0.2301 to +0.7336, y +0.0000 to +2.6107, z +0.0003 to +1.1401 mm
+accessor 103 (mesh 3 prim 0 shape viseme_U POSITION): differs; rows 1217 of 26221; by part {2: 804, 3: 122, 4: 162, 5: 129}; x -0.0704 to +0.2223, y +0.0000 to +0.8119, z +0.0013 to +0.3537 mm
+accessor 106 (mesh 3 prim 0 shape sal_laughLowerRow POSITION): differs; rows 966 of 26221; by part {2: 804, 4: 162}; x +0.0000 to +0.0000, y -0.0322 to +0.0412, z -0.0484 to +0.0289 mm
+accessors that differ: 20

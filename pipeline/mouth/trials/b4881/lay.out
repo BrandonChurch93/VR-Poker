@@ -1,0 +1,16 @@
+merge rc 1 (the two head files are expected to conflict)
+UU public/assets/men/sal-head.film.glb
+UU public/assets/men/sal-head.rough.glb
+sal film: a859324cb891d81ebcb8f747aeca6ff88d3249baf9ed88b314ae1890b694b2e0 5378592 B
+sal rough: d08309c413c3e3972d46f4d99e3d41d451da8b7433bbe395f3cf258909577779 3354108 B
+build rc 0 10:53:19
+film level: width share 0.507 (bar 0.50 to 0.70), greatest share 0.263 (bar 0.25 to 0.40), median share 0.206; strip 71 of 140 columns
+film seat: width share 0.543 (bar 0.50 to 0.70), greatest share 0.286 (bar 0.25 to 0.40), median share 0.236; strip 76 of 140 columns
+rough level: width share 0.575 (bar 0.50 to 0.70), greatest share 0.207 (bar 0.25 to 0.40), median share 0.200; strip 73 of 127 columns
+rough seat: width share 0.569 (bar 0.50 to 0.70), greatest share 0.226 (bar 0.25 to 0.40), median share 0.227; strip 74 of 130 columns
+laugh_strip rc 0 10:53:21
+sal film: in 67c0e05f5d90, the tool fit_mouth_first.py writes a859324cb891, the file in public/assets/men a859324cb891
+sal rough: in 24000b86a75b, the tool fit_mouth_first.py writes d08309c413c3, the file in public/assets/men d08309c413c3
+sal: from and readAt 12462df04b42f1ed643d1d90c858ee2ed434d1f0, landed true; written to pipeline/mouth/built/bytes.json
+bytes_record rc 0 10:55:11
+rows exit 1 wall 173 s 10:58:04

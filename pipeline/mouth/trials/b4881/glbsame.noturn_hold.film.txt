@@ -1,0 +1,4 @@
+a /tmp/salB/hold/noturn/sal-head.film.glb (5315780 B of buffer), b /tmp/salB/hold/pair/sal-head.film.glb (5315780 B)
+accessors 177 and 177; meshes 4 and 4; the json less its accessors' min and max the same: True
+accessor 36 (mesh 3 prim 0 indices): differs
+accessors that differ: 1

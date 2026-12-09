@@ -1,0 +1,4 @@
+hold: points in the zone 585 (of them part 0: 128), edges 1466, greatest part 2.76 mm, over 3.0 mm: 0; over 2.7: 11
+nohold: points in the zone 585 (of them part 0: 128), edges 1466, greatest part 2.83 mm, over 3.0 mm: 0; over 2.7: 11
+hold no turn: points in the zone 585 (of them part 0: 128), edges 1466, greatest part 3.19 mm, over 3.0 mm: 1; over 2.7: 13
+   edge 25699-25706 parts 3.191 mm: rest (-3.26, -96.06, 38.88) and (0.80, -94.98, 28.94) mm, parts 4 and 4; jawOpen y -21.543 and -23.054, z -11.029 and -8.244 mm
