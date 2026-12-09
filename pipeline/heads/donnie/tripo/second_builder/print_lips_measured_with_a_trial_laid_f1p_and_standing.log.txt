@@ -1,0 +1,10 @@
+tree /tmp/w/jq tip 0c9c5c51d63e94a34da1945375a10a47f8f682c5, differ 0
+f1pw7 laid: rough 9e450e77 film 2da45963
+f1pw7 tool exit 0
+f1pw7 changed: public/assets/men/donnie-head.film.glb public/assets/men/donnie-head.rough.glb src/scenes/men/holds.measured.json src/scenes/men/lips.measured.json
+f1pw7 put back, differ 0
+w7 laid: rough 6d6ee6fb film 2da45963
+w7 tool exit 0
+w7 changed: public/assets/men/donnie-head.film.glb src/scenes/men/holds.measured.json src/scenes/men/lips.measured.json
+w7 put back, differ 0
+done 4:31:05 AM
