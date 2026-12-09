@@ -777,6 +777,21 @@
     }
    ]
   },
+  "table.fingertap": {
+   "kind": "sound",
+   "pieces": [
+    {
+     "file": "sfx/table.fingertap",
+     "seconds": 0.48,
+     "loop": null,
+     "peakDb": -8.7,
+     "index": 0,
+     "id": "table.fingertap",
+     "take": 1,
+     "source": "audio/sfx/cuts/table.fingertap.piece1.wav"
+    }
+   ]
+  },
   "keys.drop": {
    "kind": "sound",
    "pieces": [
@@ -47367,6 +47382,58 @@
         "PASS: the shipped file decodes: 21600 samples at 48000 Hz",
         "PASS: the shipped file's length: 0.450 s on disk against 0.450 s of its source (off by 0.000 s; allowed 0.03 s)",
         "PASS: the shipped file sounds where its source does: the loudest sample on disk is -2.6 dB against -2.3 dB in the source (allowed 3 dB under); read in 9 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "table.fingertap",
+    "row": "table.fingertap",
+    "kind": "one",
+    "group": "cards",
+    "take": 1,
+    "source": "audio/sfx/cuts/table.fingertap.piece1.wav",
+    "machineChecks": "passed",
+    "gainDb": 0,
+    "take_file": "table.fingertap.take1.wav",
+    "sounding": {
+     "start": 0,
+     "end": 0.34
+    },
+    "seconds": 0.48,
+    "files": {
+     "opus": {
+      "file": "public/audio/opus/sfx/table.fingertap.ogg",
+      "bytes": 8561,
+      "sha256": "b1f07954c8daa2bf",
+      "seconds": 0.48,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -8.7,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 23040 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.480 s on disk against 0.480 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -8.8 dB against -8.7 dB in the source (allowed 3 dB under); read in 9 parts from 20 Hz up, the part that lost most is 0.1 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.2 dB)"
+       ]
+      }
+     },
+     "mp3": {
+      "file": "public/audio/mp3/sfx/table.fingertap.mp3",
+      "bytes": 12692,
+      "sha256": "6d927d2b8bf21d2a",
+      "seconds": 0.48,
+      "channels": 2,
+      "rate": 48000,
+      "peakDb": -8.9,
+      "readBack": {
+       "pass": true,
+       "lines": [
+        "PASS: the shipped file decodes: 23040 samples at 48000 Hz",
+        "PASS: the shipped file's length: 0.480 s on disk against 0.480 s of its source (off by 0.000 s; allowed 0.03 s)",
+        "PASS: the shipped file sounds where its source does: the loudest sample on disk is -9.1 dB against -8.7 dB in the source (allowed 3 dB under); read in 9 parts from 20 Hz up, the part that lost most is 0.3 dB under its source (allowed 6 dB; with everything under 20 Hz counted too: 0.3 dB)"
        ]
       }
      }

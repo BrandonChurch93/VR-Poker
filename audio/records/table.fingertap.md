@@ -22,3 +22,13 @@
   - PASS: one sound, no hole: 2 sounding parts; the longest silence between two is 0.140 s (allowed 0.75 s)
 - Blind description by a tool: not run
 - Listening: UNKNOWN (nobody in the build can hear; Brandon has not heard it)
+
+<!-- shipped: written by `npm run sound -- ship`; made again each time -->
+## What ships
+
+- When: Dec 8, 2026, 6:03:45 PM MT. No call was made and no credits were spent: the kept take is encoded with ffmpeg into the two sets of `audio/FORMAT.json` (key `game`; road A of `kit/addenda/005`). The source WAV stays under `audio/` and does not ship
+- Decoder used for every number here: ffmpeg (MEASURED). The same files in a browser: UNKNOWN beyond the measurement of `pipeline/format/` on other files
+- `table.fingertap`: take 1, the whole take (0.480 s; its sound runs 0 to 0.34 s); not turned down or up (true peak -8.6 dB); `public/audio/opus/sfx/table.fingertap.ogg` (8561 bytes, decodes to 0.48 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does)); `public/audio/mp3/sfx/table.fingertap.mp3` (12692 bytes, decodes to 0.48 s; read back from disk: PASS (3 checks: decodes, length, sounds where its source does))
+- `table.fingertap`: its own lossless cut, holding what ships (the whole take at the level that ships): `audio/sfx/cuts/table.fingertap.piece1.wav` (92204 bytes, sha256 a0135b9f955ebc5b); both sets are encoded from it with no filter added
+- Listening: UNKNOWN (nobody in the build can hear)
+<!-- end of shipped -->
