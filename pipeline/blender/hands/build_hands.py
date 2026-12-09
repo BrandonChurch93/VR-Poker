@@ -392,6 +392,25 @@ STRIP_ROUND_V = 0.10
 # threads); over 0.05, with the other fields over 0.10, the sheet reads 0.3791 and the seam's step +1.1 (rms 2.6) on
 # film, +1.2 (rms 2.7) on rough.
 PATCH_ROUND_V = 0.05
+# THE FOLDS' PROBES (ruling B5168, 1: "one of each kind (in the mesh, in the normal picture, as shade in the colour
+# picture) on the rough tier alone, in scratch"). One kind at a time. Creases across the arm: CREASE_ROUND of them
+# round the sleeve for CREASE_ALONG along one strip of the picture (22.8 cm), 61 degrees off the arm's axis on a
+# sleeve 31 cm round, 50 mm apart; the strip's two ends carry the same phase, so the far piece takes them on.
+FOLD_PROBE = "colour"
+CREASE_ROUND, CREASE_ALONG = 3.0, 4.0
+CREASE_SHADE = 0.28        # colour: how much of the cloth's light a crease's middle takes
+CREASE_HEIGHT = 4.0        # normal: the crease's depth beside the weave's 3.4
+CREASE_DEPTH_M = 0.006     # mesh: the crease's depth, metres
+
+
+def crease_field(uu, vv, sharp=3.0):
+    """0 off a crease, 1 in its middle; nothing on the cuff, coming in over 0.05 of v above the hem."""
+    w = (vv - FAR_STRIP_FROM) / (1.0 - FAR_STRIP_FROM)
+    wob = 0.10 * np.sin(2.0 * np.pi * (uu + 2.0 * w) + 1.3) + 0.06 * np.sin(2.0 * np.pi * (2.0 * uu - 3.0 * w) + 0.4)
+    c = np.clip(np.cos(2.0 * np.pi * (CREASE_ROUND * uu - CREASE_ALONG * w + wob)), 0.0, 1.0) ** sharp
+    amp = 0.55 + 0.45 * np.sin(2.0 * np.pi * (uu + w) + 0.7)
+    above = np.clip((vv - 0.206) / 0.05, 0.0, 1.0)
+    return c * amp * above * above * (3.0 - 2.0 * above)
 
 
 def come_round(field, over=STRIP_ROUND_V):
@@ -660,6 +679,8 @@ def generate_textures(level):
     worn = np.clip((patch_n - 0.42) / 0.40, 0.0, 1.0)
     fade_mix = np.clip(0.15 * wear + 0.30 * worn + cuff_edge_fade, 0.0, 0.60)[..., None]
     denim_lin = denim_lin * (1.0 - fade_mix) + denim_fade[None, None, :] * fade_mix
+    if level == "rough" and FOLD_PROBE == "colour":
+        denim_lin = denim_lin * (1.0 - CREASE_SHADE * crease_field(uu, vv))[..., None]
 
     # Patchy frayed cotton at the wrist's lip (v ~ 0.008); at the hem over the sleeve (v ~ 0.189) an EVEN pale rim.
     # The hem's rim was patchy too (0.22 + 0.78 * fray_patch): from the seat the pale patches, one to two ribs long,
@@ -756,7 +777,10 @@ def generate_textures(level):
     # with it and is 602,835 without. tests/hands.denim-weave.test.ts holds both pictures' bytes.
     h_denim = np.clip(0.52 * weave_h - 0.36 * groove_all + 0.38 * stitch_mask - 0.12 * stitch_trough, 0.0, 1.0)
     paths["denim_normal"] = os.path.join(TEX_DIR, "denim_normal.png")
-    height_to_normal_png(h_denim, strength=3.4, out_path=paths["denim_normal"])
+    if level == "rough" and FOLD_PROBE == "normal":
+        height_to_normal_png(h_denim * 3.4 - CREASE_HEIGHT * crease_field(uu, vv), strength=1.0, out_path=paths["denim_normal"])
+    else:
+        height_to_normal_png(h_denim, strength=3.4, out_path=paths["denim_normal"])
 
     # 3. Worn Brown Leather Strap texture (keep existing watch design — no fault)
     l_res = 512 if level == "film" else 256
@@ -2125,7 +2149,11 @@ def build_denim_cuff(side, level):
                         else:
                             step = 1.0 - (u_frac - 0.532) / 0.016
                             hem_fold += (step * step * (3.0 - 2.0 * step)) * 0.0028
-                    fold += (gather + diag1 + diag2 + cross_f) * g + hem_fold * (1.0 - g)
+                    if level == "rough" and FOLD_PROBE == "mesh":
+                        # (a half wave, not a narrow dent: the rough tier's rings stand 16 mm apart)
+                        fold += (gather - CREASE_DEPTH_M * float(crease_field(np.float64(u_frac), np.float64(v_uv), sharp=1.0))) * g + hem_fold * (1.0 - g)
+                    else:
+                        fold += (gather + diag1 + diag2 + cross_f) * g + hem_fold * (1.0 - g)
 
             x = cx * (rad_x + fold)
             z = cz * (rad_z + fold) - 0.002
