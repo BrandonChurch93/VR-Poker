@@ -1,0 +1,2126 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/px_in_a_box_by_triangle_on_two_stills.py",
+ "toolSha256": "b2c8b03c39a348268260b5a07c26634c7547bac5af514b5c4d7a7cb9727a1043",
+ "how": "The box is in the still's px, both edges inside; each trace is trace_box.py's of that still and that file (checked by sha256)\nand must hold the box. For each still: the box's mean colour, its saturation (max less min over max of that mean) and Lum\n(0.299, 0.587, 0.114); then for each draw and triangle row that drew px in the box: the px count, the mean colour drawn, the mean\ncolour of the head's own picture there (flat colour), the triangle's three point rows and their parts, and whether the triangle\nholds a point row whose PAINT COORDINATES differ between the two files, whose rest place differs by more than 0.05 mm, or whose\nnormal turned by more than 1 degree. The two files must hold the same count of point rows. numpy and PIL.",
+ "says": "sheet m376, reader y1's two blot boxes (cell x 203 to 211, y 107 to 114 at rest; x 219 to 225, y 86 to 91 at the smile) laid in the stills' px by the cells' cut 650,440; rough, gl, setCamera 26.3; standing fitted 6d6ee6fb, trial e1d fitted 8f2e8280",
+ "files": {
+  "standing": {
+   "file": "w7.n.rough.glb",
+   "sha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a"
+  },
+  "trial": {
+   "file": "e1d.n.rough.glb",
+   "sha256": "8f2e82800740fa7cb16d7699d6d38199699e57251112a29272a784f3be7a0d4b"
+  },
+  "pointRows": 6785,
+  "paintCoordinateRowsThatDiffer": [
+   2860,
+   2861,
+   2862,
+   6341,
+   6348
+  ],
+  "rowsMovedOver005Mm": 71,
+  "rowsWhoseNormalTurnedOver1Deg": 97
+ },
+ "faces": [
+  {
+   "face": "rest",
+   "box": [
+    853,
+    547,
+    861,
+    554
+   ],
+   "standing": {
+    "still": "w7F.rough.rest.png",
+    "stillSha256": "b623e9bb5a1d24078f9137a09366f59375a8c33c4561b5d42e8ccc8dca1cf79a",
+    "meanColour": [
+     164.9,
+     86.5,
+     68.5
+    ],
+    "saturation": 0.58,
+    "lum": 107.9,
+    "px": 72,
+    "pxOnATriangleThatHoldsAPaintCoordinateRowThatDiffers": 0,
+    "byDrawAndTriangle": [
+     {
+      "draw": "head",
+      "triangleRow": 4022,
+      "px": 12,
+      "meanColourDrawn": [
+       218.6,
+       136.2,
+       110.3
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       217.7,
+       123.5,
+       121.7
+      ],
+      "points": [
+       436,
+       378,
+       413
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 3920,
+      "px": 9,
+      "meanColourDrawn": [
+       141.6,
+       59.1,
+       42.4
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       223.4,
+       127.7,
+       126.6
+      ],
+      "points": [
+       475,
+       553,
+       597
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 6465,
+      "px": 8,
+      "meanColourDrawn": [
+       135.6,
+       54.9,
+       39.8
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       214.1,
+       119.8,
+       119.4
+      ],
+      "points": [
+       512,
+       6485,
+       436
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": false,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 6466,
+      "px": 6,
+      "meanColourDrawn": [
+       176.8,
+       101.2,
+       83.7
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       208.3,
+       113.5,
+       114.0
+      ],
+      "points": [
+       6485,
+       378,
+       436
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 3931,
+      "px": 5,
+      "meanColourDrawn": [
+       134.0,
+       53.0,
+       38.4
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       220.4,
+       123.0,
+       122.4
+      ],
+      "points": [
+       475,
+       512,
+       553
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 1185,
+      "px": 4,
+      "meanColourDrawn": [
+       140.2,
+       56.8,
+       41.5
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       223.8,
+       125.2,
+       125.2
+      ],
+      "points": [
+       475,
+       597,
+       554
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 3941,
+      "px": 4,
+      "meanColourDrawn": [
+       109.2,
+       38.8,
+       28.2
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       210.0,
+       114.2,
+       115.5
+      ],
+      "points": [
+       6485,
+       512,
+       475
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 4031,
+      "px": 3,
+      "meanColourDrawn": [
+       153.0,
+       66.7,
+       47.7
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       224.7,
+       128.3,
+       126.0
+      ],
+      "points": [
+       512,
+       436,
+       553
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 3939,
+      "px": 3,
+      "meanColourDrawn": [
+       105.3,
+       35.3,
+       25.7
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       200.7,
+       107.3,
+       109.0
+      ],
+      "points": [
+       475,
+       6496,
+       6485
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 1257,
+      "px": 3,
+      "meanColourDrawn": [
+       255.0,
+       197.3,
+       173.3
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       212.0,
+       115.7,
+       115.7
+      ],
+      "points": [
+       6488,
+       378,
+       438
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 6429,
+      "px": 2,
+      "meanColourDrawn": [
+       138.5,
+       57.0,
+       41.0
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       221.0,
+       125.0,
+       124.5
+      ],
+      "points": [
+       642,
+       554,
+       595
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 4032,
+      "px": 2,
+      "meanColourDrawn": [
+       155.5,
+       70.0,
+       50.0
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       226.5,
+       132.5,
+       129.5
+      ],
+      "points": [
+       513,
+       595,
+       553
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 3961,
+      "px": 2,
+      "meanColourDrawn": [
+       178.0,
+       86.5,
+       66.0
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       200.5,
+       107.0,
+       107.5
+      ],
+      "points": [
+       378,
+       6496,
+       6441
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 6436,
+      "px": 2,
+      "meanColourDrawn": [
+       255.0,
+       197.5,
+       173.5
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       213.0,
+       119.5,
+       118.5
+      ],
+      "points": [
+       378,
+       349,
+       291
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 6471,
+      "px": 2,
+      "meanColourDrawn": [
+       255.0,
+       197.0,
+       172.5
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       215.5,
+       121.5,
+       120.5
+      ],
+      "points": [
+       348,
+       413,
+       378
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 4021,
+      "px": 1,
+      "meanColourDrawn": [
+       140.0,
+       58.0,
+       41.0
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       225.0,
+       127.0,
+       126.0
+      ],
+      "points": [
+       554,
+       597,
+       595
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 1244,
+      "px": 1,
+      "meanColourDrawn": [
+       115.0,
+       43.0,
+       31.0
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       220.0,
+       124.0,
+       125.0
+      ],
+      "points": [
+       6486,
+       515,
+       554
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 1178,
+      "px": 1,
+      "meanColourDrawn": [
+       118.0,
+       44.0,
+       32.0
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       218.0,
+       121.0,
+       122.0
+      ],
+      "points": [
+       554,
+       515,
+       475
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 3962,
+      "px": 1,
+      "meanColourDrawn": [
+       104.0,
+       35.0,
+       26.0
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       208.0,
+       113.0,
+       114.0
+      ],
+      "points": [
+       6496,
+       475,
+       6441
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 3940,
+      "px": 1,
+      "meanColourDrawn": [
+       179.0,
+       78.0,
+       58.0
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       208.0,
+       112.0,
+       112.0
+      ],
+      "points": [
+       6496,
+       378,
+       6485
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     }
+    ]
+   },
+   "trial": {
+    "still": "d1fF.rough.rest.png",
+    "stillSha256": "e38a692fec44792e04f6240224245745e50c71b0bec8c3e4804079c15b8bcdf9",
+    "meanColour": [
+     184.7,
+     86.6,
+     64.1
+    ],
+    "saturation": 0.65,
+    "lum": 113.3,
+    "px": 72,
+    "pxOnATriangleThatHoldsAPaintCoordinateRowThatDiffers": 0,
+    "byDrawAndTriangle": [
+     {
+      "draw": "head",
+      "triangleRow": 4022,
+      "px": 12,
+      "meanColourDrawn": [
+       183.3,
+       86.8,
+       63.5
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       217.2,
+       123.0,
+       121.4
+      ],
+      "points": [
+       436,
+       378,
+       413
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 6465,
+      "px": 8,
+      "meanColourDrawn": [
+       185.4,
+       86.9,
+       64.6
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       214.1,
+       119.8,
+       119.4
+      ],
+      "points": [
+       512,
+       6485,
+       436
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": false,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 3920,
+      "px": 6,
+      "meanColourDrawn": [
+       192.3,
+       95.2,
+       70.5
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       223.7,
+       126.8,
+       126.8
+      ],
+      "points": [
+       475,
+       553,
+       597
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 3941,
+      "px": 6,
+      "meanColourDrawn": [
+       185.2,
+       84.0,
+       63.5
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       212.7,
+       116.2,
+       117.0
+      ],
+      "points": [
+       6485,
+       512,
+       475
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 6466,
+      "px": 5,
+      "meanColourDrawn": [
+       176.8,
+       77.8,
+       58.0
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       208.2,
+       113.4,
+       113.6
+      ],
+      "points": [
+       6485,
+       378,
+       436
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 4021,
+      "px": 4,
+      "meanColourDrawn": [
+       181.0,
+       86.8,
+       63.2
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       226.8,
+       130.5,
+       128.0
+      ],
+      "points": [
+       554,
+       597,
+       595
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 4031,
+      "px": 4,
+      "meanColourDrawn": [
+       191.2,
+       94.0,
+       69.0
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       224.0,
+       127.2,
+       126.0
+      ],
+      "points": [
+       512,
+       436,
+       553
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 4030,
+      "px": 3,
+      "meanColourDrawn": [
+       190.7,
+       97.0,
+       70.3
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       226.7,
+       132.7,
+       129.7
+      ],
+      "points": [
+       3033,
+       3034,
+       3035
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 3931,
+      "px": 3,
+      "meanColourDrawn": [
+       191.0,
+       91.3,
+       67.7
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       219.3,
+       122.7,
+       121.7
+      ],
+      "points": [
+       475,
+       512,
+       553
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 3963,
+      "px": 3,
+      "meanColourDrawn": [
+       190.0,
+       86.7,
+       65.0
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       202.3,
+       108.3,
+       109.3
+      ],
+      "points": [
+       6441,
+       438,
+       378
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 3940,
+      "px": 3,
+      "meanColourDrawn": [
+       175.7,
+       75.7,
+       56.0
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       205.7,
+       110.7,
+       110.7
+      ],
+      "points": [
+       6496,
+       378,
+       6485
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 6429,
+      "px": 2,
+      "meanColourDrawn": [
+       162.5,
+       72.0,
+       52.5
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       221.0,
+       125.0,
+       124.5
+      ],
+      "points": [
+       642,
+       554,
+       595
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 1185,
+      "px": 2,
+      "meanColourDrawn": [
+       185.5,
+       87.0,
+       65.0
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       222.0,
+       124.0,
+       123.5
+      ],
+      "points": [
+       475,
+       597,
+       554
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 3939,
+      "px": 2,
+      "meanColourDrawn": [
+       176.0,
+       76.0,
+       57.0
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       202.0,
+       109.0,
+       109.5
+      ],
+      "points": [
+       475,
+       6496,
+       6485
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 6471,
+      "px": 2,
+      "meanColourDrawn": [
+       181.5,
+       84.5,
+       62.0
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       214.0,
+       119.5,
+       119.5
+      ],
+      "points": [
+       348,
+       413,
+       378
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 1178,
+      "px": 1,
+      "meanColourDrawn": [
+       189.0,
+       89.0,
+       68.0
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       219.0,
+       123.0,
+       124.0
+      ],
+      "points": [
+       554,
+       515,
+       475
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 3930,
+      "px": 1,
+      "meanColourDrawn": [
+       194.0,
+       92.0,
+       70.0
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       216.0,
+       120.0,
+       121.0
+      ],
+      "points": [
+       6441,
+       475,
+       515
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 3962,
+      "px": 1,
+      "meanColourDrawn": [
+       182.0,
+       79.0,
+       60.0
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       202.0,
+       108.0,
+       110.0
+      ],
+      "points": [
+       6496,
+       475,
+       6441
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 3961,
+      "px": 1,
+      "meanColourDrawn": [
+       181.0,
+       80.0,
+       59.0
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       210.0,
+       114.0,
+       113.0
+      ],
+      "points": [
+       378,
+       6496,
+       6441
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 1257,
+      "px": 1,
+      "meanColourDrawn": [
+       209.0,
+       106.0,
+       80.0
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       212.0,
+       114.0,
+       114.0
+      ],
+      "points": [
+       6488,
+       378,
+       438
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 3950,
+      "px": 1,
+      "meanColourDrawn": [
+       186.0,
+       88.0,
+       65.0
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       212.0,
+       120.0,
+       119.0
+      ],
+      "points": [
+       378,
+       6488,
+       349
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 6436,
+      "px": 1,
+      "meanColourDrawn": [
+       180.0,
+       84.0,
+       62.0
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       214.0,
+       122.0,
+       120.0
+      ],
+      "points": [
+       378,
+       349,
+       291
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     }
+    ]
+   }
+  },
+  {
+   "face": "smile",
+   "box": [
+    869,
+    526,
+    875,
+    531
+   ],
+   "standing": {
+    "still": "w7F.rough.smile.png",
+    "stillSha256": "6ab93ab6055dcc475d71acfde59fb9c2f73b158b79474d6f299aaef000c6f820",
+    "meanColour": [
+     178.7,
+     98.9,
+     80.1
+    ],
+    "saturation": 0.55,
+    "lum": 120.6,
+    "px": 42,
+    "pxOnATriangleThatHoldsAPaintCoordinateRowThatDiffers": 0,
+    "byDrawAndTriangle": [
+     {
+      "draw": "head",
+      "triangleRow": 1107,
+      "px": 6,
+      "meanColourDrawn": [
+       121.0,
+       45.0,
+       32.3
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       213.0,
+       117.8,
+       117.7
+      ],
+      "points": [
+       6459,
+       515,
+       6360
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 1257,
+      "px": 5,
+      "meanColourDrawn": [
+       255.0,
+       186.4,
+       160.2
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       211.2,
+       113.6,
+       114.0
+      ],
+      "points": [
+       6488,
+       378,
+       438
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 3939,
+      "px": 4,
+      "meanColourDrawn": [
+       123.2,
+       44.2,
+       32.5
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       198.5,
+       105.5,
+       107.0
+      ],
+      "points": [
+       475,
+       6496,
+       6485
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 6466,
+      "px": 4,
+      "meanColourDrawn": [
+       164.5,
+       77.0,
+       59.0
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       204.0,
+       110.0,
+       110.8
+      ],
+      "points": [
+       6485,
+       378,
+       436
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 4022,
+      "px": 4,
+      "meanColourDrawn": [
+       246.5,
+       168.0,
+       140.0
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       214.2,
+       119.0,
+       118.2
+      ],
+      "points": [
+       436,
+       378,
+       413
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 3962,
+      "px": 3,
+      "meanColourDrawn": [
+       122.3,
+       44.3,
+       32.7
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       205.3,
+       111.0,
+       112.7
+      ],
+      "points": [
+       6496,
+       475,
+       6441
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 3941,
+      "px": 3,
+      "meanColourDrawn": [
+       130.7,
+       49.7,
+       37.0
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       212.3,
+       116.3,
+       117.7
+      ],
+      "points": [
+       6485,
+       512,
+       475
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 3963,
+      "px": 3,
+      "meanColourDrawn": [
+       202.3,
+       123.7,
+       102.0
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       205.0,
+       110.0,
+       110.7
+      ],
+      "points": [
+       6441,
+       438,
+       378
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 1256,
+      "px": 3,
+      "meanColourDrawn": [
+       251.0,
+       174.0,
+       148.0
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       208.3,
+       110.0,
+       112.0
+      ],
+      "points": [
+       414,
+       6488,
+       438
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 1106,
+      "px": 2,
+      "meanColourDrawn": [
+       173.5,
+       76.0,
+       57.0
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       197.0,
+       110.0,
+       110.0
+      ],
+      "points": [
+       438,
+       6459,
+       6360
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 3940,
+      "px": 2,
+      "meanColourDrawn": [
+       193.5,
+       108.0,
+       86.0
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       202.0,
+       108.5,
+       108.5
+      ],
+      "points": [
+       6496,
+       378,
+       6485
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 6465,
+      "px": 1,
+      "meanColourDrawn": [
+       124.0,
+       46.0,
+       34.0
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       212.0,
+       116.0,
+       118.0
+      ],
+      "points": [
+       512,
+       6485,
+       436
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": false,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 1202,
+      "px": 1,
+      "meanColourDrawn": [
+       244.0,
+       151.0,
+       123.0
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       196.0,
+       109.0,
+       110.0
+      ],
+      "points": [
+       438,
+       6351,
+       414
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 3961,
+      "px": 1,
+      "meanColourDrawn": [
+       146.0,
+       56.0,
+       41.0
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       204.0,
+       109.0,
+       110.0
+      ],
+      "points": [
+       378,
+       6496,
+       6441
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     }
+    ]
+   },
+   "trial": {
+    "still": "d1fF.rough.smile.png",
+    "stillSha256": "84918d3de603279045fe6fb6a9e95373479e474146efe2a6b090f0d6979127ac",
+    "meanColour": [
+     194.0,
+     93.6,
+     71.1
+    ],
+    "saturation": 0.63,
+    "lum": 121.0,
+    "px": 42,
+    "pxOnATriangleThatHoldsAPaintCoordinateRowThatDiffers": 0,
+    "byDrawAndTriangle": [
+     {
+      "draw": "head",
+      "triangleRow": 1107,
+      "px": 5,
+      "meanColourDrawn": [
+       205.8,
+       103.2,
+       78.0
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       212.2,
+       117.8,
+       117.4
+      ],
+      "points": [
+       6459,
+       515,
+       6360
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 1257,
+      "px": 5,
+      "meanColourDrawn": [
+       216.8,
+       114.2,
+       87.8
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       209.0,
+       112.2,
+       113.2
+      ],
+      "points": [
+       6488,
+       378,
+       438
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 3939,
+      "px": 4,
+      "meanColourDrawn": [
+       174.8,
+       75.0,
+       56.2
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       198.5,
+       105.5,
+       107.0
+      ],
+      "points": [
+       475,
+       6496,
+       6485
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 6466,
+      "px": 4,
+      "meanColourDrawn": [
+       172.0,
+       73.8,
+       54.8
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       204.2,
+       110.2,
+       110.8
+      ],
+      "points": [
+       6485,
+       378,
+       436
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 4022,
+      "px": 4,
+      "meanColourDrawn": [
+       177.8,
+       80.2,
+       58.8
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       214.2,
+       119.2,
+       118.5
+      ],
+      "points": [
+       436,
+       378,
+       413
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 3962,
+      "px": 3,
+      "meanColourDrawn": [
+       181.0,
+       80.3,
+       60.7
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       205.0,
+       111.0,
+       112.3
+      ],
+      "points": [
+       6496,
+       475,
+       6441
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 3941,
+      "px": 3,
+      "meanColourDrawn": [
+       181.7,
+       82.0,
+       62.0
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       212.3,
+       116.3,
+       117.7
+      ],
+      "points": [
+       6485,
+       512,
+       475
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 3963,
+      "px": 3,
+      "meanColourDrawn": [
+       190.7,
+       87.3,
+       66.0
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       203.0,
+       108.0,
+       109.3
+      ],
+      "points": [
+       6441,
+       438,
+       378
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 1106,
+      "px": 2,
+      "meanColourDrawn": [
+       221.5,
+       121.5,
+       94.0
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       204.0,
+       113.0,
+       112.5
+      ],
+      "points": [
+       438,
+       6459,
+       6360
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 1202,
+      "px": 2,
+      "meanColourDrawn": [
+       233.5,
+       134.0,
+       106.0
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       206.5,
+       108.5,
+       111.0
+      ],
+      "points": [
+       438,
+       6351,
+       414
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 3940,
+      "px": 2,
+      "meanColourDrawn": [
+       173.0,
+       74.0,
+       54.0
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       200.0,
+       107.0,
+       107.0
+      ],
+      "points": [
+       6496,
+       378,
+       6485
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 3928,
+      "px": 1,
+      "meanColourDrawn": [
+       197.0,
+       94.0,
+       71.0
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       215.0,
+       120.0,
+       120.0
+      ],
+      "points": [
+       515,
+       6459,
+       6441
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 6465,
+      "px": 1,
+      "meanColourDrawn": [
+       179.0,
+       79.0,
+       60.0
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       212.0,
+       116.0,
+       118.0
+      ],
+      "points": [
+       512,
+       6485,
+       436
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": false,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 3955,
+      "px": 1,
+      "meanColourDrawn": [
+       233.0,
+       136.0,
+       108.0
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       196.0,
+       109.0,
+       110.0
+      ],
+      "points": [
+       6351,
+       438,
+       6347
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 3961,
+      "px": 1,
+      "meanColourDrawn": [
+       178.0,
+       77.0,
+       58.0
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       204.0,
+       109.0,
+       110.0
+      ],
+      "points": [
+       378,
+       6496,
+       6441
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     },
+     {
+      "draw": "head",
+      "triangleRow": 1256,
+      "px": 1,
+      "meanColourDrawn": [
+       234.0,
+       134.0,
+       106.0
+      ],
+      "meanColourOfTheHeadsOwnPicture": [
+       209.0,
+       110.0,
+       112.0
+      ],
+      "points": [
+       414,
+       6488,
+       438
+      ],
+      "parts": [
+       0,
+       0,
+       0
+      ],
+      "holdsAPaintCoordinateRowThatDiffers": [],
+      "holdsAMovedPoint": true,
+      "holdsATurnedNormal": true
+     }
+    ]
+   }
+  }
+ ],
+ "checkout": {
+  "commit": "43bf65179e82f81a45422a7b4f66a11f988b7bd5",
+  "filesThatDifferFromTheCommit": 0
+ }
+}
