@@ -209,10 +209,13 @@ export const PLACES: Place[] = [
     parts: [
       // THE PARTING, A TRIAL (the lead's B4760 (3), Dec 9, 2026): T is a flat plan; the build keeps T's side and order of
       // the two piles and gives up the overlap. Both piles moved along T's own step, the first back, the second on,
-      // 13.64 mm each (0.217 of a stack's breadth): at the scatter's cap (money.ts, PILE_CAP) the two piles'
-      // outlines lie 1 mm apart. Before: (-0.32, 0.298) and (-0.27, 0.344). The read above stays T's.
-      { kind: "stack", at: [-0.3279, 0.2869], yaw: 0 },
-      { kind: "stack", at: [-0.2621, 0.3551], yaw: deg(15) },
+      // 17.08 mm each (0.271 of a stack's breadth), and the second turned 10 degrees back (15 to 5): with T's turn
+      // kept the second lies in the roll's box as tests/table.audit.test.ts reads it (the model's own, larger than
+      // landing.ts's outline) wherever the piles part. At the scatter's cap (money.ts, PILE_CAP) the two piles'
+      // outlines lie 8.39 mm apart; the second's lies 0.5 mm from the roll's box.
+      // Before: (-0.32, 0.298) and (-0.27, 0.344), the second turned 15. The read above stays T's.
+      { kind: "stack", at: [-0.3299, 0.2841], yaw: 0 },
+      { kind: "stack", at: [-0.2601, 0.3579], yaw: deg(5) },
       { kind: "roll", at: [-0.172, 0.292], yaw: 0 },
     ],
   },
@@ -297,10 +300,13 @@ export const PLACES: Place[] = [
     parts: [
       // THE PARTING, A TRIAL (the lead's B4760 (3), Dec 9, 2026): T is a flat plan; the build keeps T's side and order of
       // the two piles and gives up the overlap. Both piles moved along T's own step, the first back, the second on,
-      // 31.92 mm each (0.507 of a stack's breadth), OVER the 0.40 the lead named: this corner parts by no less: at the scatter's cap (money.ts, PILE_CAP) the two piles'
-      // outlines lie 1 mm apart. Before: (-0.395, 0.026) and (-0.35, 0.088). The read above stays T's.
-      { kind: "stack", at: [-0.4138, 0.0002], yaw: deg(90) },
-      { kind: "stack", at: [-0.3312, 0.1138], yaw: deg(105) },
+      // 34.10 mm each (0.541 of a stack's breadth), OVER the 0.40 the lead named, and the second turned 15 degrees
+      // on (105 to 120): this corner parts by no less. With T's turn kept (and with any turn under +15) the second
+      // lies in the keys' box as tests/table.audit.test.ts reads it wherever the piles part; behind the first
+      // stands his glass. At the scatter's cap (money.ts, PILE_CAP) the two piles' outlines lie 1 mm apart.
+      // Before: (-0.395, 0.026) and (-0.35, 0.088), the second turned 105. The read above stays T's.
+      { kind: "stack", at: [-0.4151, -0.0016], yaw: deg(90) },
+      { kind: "stack", at: [-0.3299, 0.1156], yaw: deg(120) },
       { kind: "roll", at: [-0.275, 0.008], yaw: 0 },
     ],
   },
