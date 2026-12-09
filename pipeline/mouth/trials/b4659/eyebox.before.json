@@ -1,0 +1,32 @@
+{
+ "numbers": {
+  "n": 1732,
+  "r": 194.5,
+  "g": 182.9,
+  "b": 179.6,
+  "lum": 185.1,
+  "lumP99": 204.9,
+  "sat": 0.076,
+  "specOver235": 22,
+  "lampOutMax": 33.1
+ },
+ "lampOutMaxAt": [
+  309,
+  151
+ ],
+ "eyesMiddle": [
+  -0.0011978234225687862,
+  1.2591213294123724,
+  -0.581778777146601
+ ],
+ "meshesPainted": 196,
+ "underTheMount": {
+  "cigar_1": "black",
+  "cigar_2": "black",
+  "cigar_3": "black",
+  "cigar_4": "black",
+  "eyeball_L": "eyeball",
+  "eyeball_R": "eyeball"
+ },
+ "bytesOfTheLitCropThatDifferAfterTheMaterialsWerePutBack": 0
+}

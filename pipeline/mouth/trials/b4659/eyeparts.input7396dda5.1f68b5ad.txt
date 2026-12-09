@@ -1,0 +1,39 @@
+px in the two boxes: 5053; before = input, after = after
+
+1. px of each part in the boxes (parts picture, flat colours)
+   part | before | after
+   eyeball | 3140 | 3140
+   mixed (edge px) | 381 | 381
+   skin | 1532 | 1532
+   px whose part changed: 0
+
+2. the row's count n (lamp on): before 1739, after 1739
+   joined: 0 px
+   left: 0 px
+   px in the boxes whose lamp-on Lum differs by more than 2: 0, more than 8: 0; greatest 0.0
+     eyeball (same part both): n 3140, lamp-on Lum mean 106.1 -> 106.1, px moved > 2: 0, greatest step 0.0
+     mixed (edge px) (same part both): n 381, lamp-on Lum mean 134.0 -> 134.0, px moved > 2: 0, greatest step 0.0
+     skin (same part both): n 1532, lamp-on Lum mean 124.2 -> 124.2, px moved > 2: 0, greatest step 0.0
+
+3. lamp out: greatest Lum in the boxes before 37.0, after 37.0 (bar 35)
+   part (after) | n | greatest before | greatest after | px over 35 before | after
+   eyeball | 3140 | 20.4 | 20.4 | 0 | 0
+   mixed (edge px) | 381 | 37.0 | 37.0 | 1 | 1
+   skin | 1532 | 32.8 | 32.8 | 0 | 0
+   px over 35 in either: 1
+     px (309,151): part mixed (edge px) -> mixed (edge px); lamp-out Lum 37.0 -> 37.0, rgb [130, 10, 30] -> [130, 10, 30]; lamp-on Lum 179.8 -> 179.8
+   px in the boxes whose lamp-out Lum differs by more than 1: 0, more than 2: 0; greatest 0.0
+     eyeball (same part both): lamp-out Lum mean 8.49 -> 8.49, px moved > 1: 0, greatest step 0.0
+     mixed (edge px) (same part both): lamp-out Lum mean 9.75 -> 9.75, px moved > 1: 0, greatest step 0.0
+     skin (same part both): lamp-out Lum mean 8.88 -> 8.88, px moved > 1: 0, greatest step 0.0
+   the 8 brightest lamp-out px after:
+     px (309,151): part mixed (edge px) -> mixed (edge px); lamp-out 37.0 -> 37.0; lamp-on 179.8 -> 179.8
+     px (167,155): part skin -> skin; lamp-out 32.8 -> 32.8; lamp-on 166.1 -> 166.1
+     px (310,152): part mixed (edge px) -> mixed (edge px); lamp-out 31.8 -> 31.8; lamp-on 179.8 -> 179.8
+     px (308,150): part mixed (edge px) -> mixed (edge px); lamp-out 31.1 -> 31.1; lamp-on 177.4 -> 177.4
+     px (169,154): part skin -> skin; lamp-out 29.9 -> 29.9; lamp-on 165.7 -> 165.7
+     px (168,154): part mixed (edge px) -> mixed (edge px); lamp-out 29.5 -> 29.5; lamp-on 177.4 -> 177.4
+     px (166,156): part skin -> skin; lamp-out 29.4 -> 29.4; lamp-on 162.2 -> 162.2
+     px (170,153): part skin -> skin; lamp-out 26.4 -> 26.4; lamp-on 165.1 -> 165.1
+
+4. the whole crop (480 by 270), lamp on: px differing by more than 8 in a channel: 0, of them in the boxes 0; by part after:
