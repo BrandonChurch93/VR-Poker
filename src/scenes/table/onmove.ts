@@ -19,6 +19,14 @@ const fin = (v: unknown, fallback = 0): number => {
   return Number.isFinite(n) ? n : fallback;
 };
 
+/**
+ * How far a thing turns on its way, in radians, from the turn `d` its two turns are apart straight in the
+ * numbers (toYaw + turns x 360 - fromYaw). A way that asks whole turns (`turns` not 0) keeps them as they are.
+ * One that asks none goes the shorter way round to the same end (the lead's B5233 (4)): more than a half turn
+ * is brought under it. Two turns a half turn apart have no shorter way and go as the numbers have it.
+ */
+const turnOnWay = (d: number, turns: number): number => (turns !== 0 || Math.abs(d) <= Math.PI + 1e-9 ? d : d - Math.PI * 2 * Math.round(d / (Math.PI * 2)));
+
 /** The landing place of a stamped thing: its way's end while the world still moves it, where it lies once it has landed. */
 const landingOf = (list: readonly Thing[], t: Thing): Vec3 => (t.data.path ? pathAt(list, t, pathEnd(t)).p : [t.p[0], t.p[1], t.p[2]]);
 
@@ -171,7 +179,7 @@ const onMoveOf = (world: Readonly<World>, t: Thing, tick: number): DrawnOnMove |
     const leaves = move.cutAt !== null && move.cutAt < steps.letGo ? move.cutAt : steps.letGo;
     const u = Math.min(1, Math.max(0, (tick - leaves) / Math.max(1, lands - leaves)));
     const e = 1 - (1 - u) * (1 - u);
-    q = qLying(fromYaw + (toYaw + fin(t.data.turns, 0) * Math.PI * 2 - fromYaw) * e, isCard ? t.data.toFaceUp === true : true);
+    q = qLying(fromYaw + turnOnWay(toYaw + fin(t.data.turns, 0) * Math.PI * 2 - fromYaw, fin(t.data.turns, 0)) * e, isCard ? t.data.toFaceUp === true : true);
   }
   return { p: at.p, q, part: at.part, hidden: notOutYet(t) && at.part === "stands" };
 };
