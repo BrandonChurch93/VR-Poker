@@ -1,0 +1,32 @@
+THE COPY: /dev/shm/sal2w/copy_v1.png (a copy), cut x 1193..1524, y 516..817 (332 x 302 px); all x, y below are the cut's own px. Lum = 0.299 R + 0.587 G + 0.114 B.
+W (not moved with the bound): centre column x 163; jaw row y 174; measure row y 46 (0.60 W over the jaw row); head on it x 58..271; W = 214 px.
+bound R >= 165: left: top y 93, half-way row y 133, band x 69..91, 20 px = 0.093 W; right: top y 107, half-way row y 140, band x 251..272, 22 px = 0.103 W
+bound R >= 175: left: top y 93, half-way row y 133, band x 69..90, 18 px = 0.084 W; right: top y 107, half-way row y 140, band x 251..272, 22 px = 0.103 W
+bound R >= 185: left: top y -1, half-way row y -1, band x -1..-1, 0 px = 0.000 W; right: top y 107, half-way row y 140, band x 251..272, 22 px = 0.103 W
+   R bound, left: 20 / 18 / 0 px with the bound 10 under / as it is / 10 over: at 0 px the side's largest collar-tone piece has no px above the jaw row (the wing falls apart from it): MORE THAN a fifth
+   R bound, right: 22 / 22 / 22 px with the bound 10 under / as it is / 10 over: moves +0% to +0% of the width (WITHIN a fifth)
+   (the Lum of the px of both wings by the R bound 175: least 125, 1st hundredth 133, middle 179, greatest 230; the Lum bound is set at the 1st hundredth, 133)
+bound Lum >= 123: left: top y 0, half-way row y 87, band x 35..67, 33 px = 0.154 W; right: top y 107, half-way row y 140, band x 251..272, 22 px = 0.103 W
+bound Lum >= 133: left: top y 93, half-way row y 133, band x 68..90, 19 px = 0.089 W; right: top y 107, half-way row y 140, band x 251..272, 22 px = 0.103 W
+bound Lum >= 143: left: top y -1, half-way row y -1, band x -1..-1, 0 px = 0.000 W; right: top y 107, half-way row y 140, band x 251..272, 22 px = 0.103 W
+   Lum bound, left: 33 / 19 / 0 px with the bound 10 under / as it is / 10 over: at 0 px the side's largest collar-tone piece has no px above the jaw row (the wing falls apart from it): MORE THAN a fifth
+   Lum bound, right: 22 / 22 / 22 px with the bound 10 under / as it is / 10 over: moves +0% to +0% of the width (WITHIN a fifth)
+THE TWO-EDGES FORM (the steepest step each side), on the half-way rows of the rule as it is (R >= 175):
+   left, row y 133: band x 68..93 = 26 px = 0.121 W (steps of 96 and 28 Lum levels)
+   left, row y 133 (Lum the mean of the 3 rows about it): band x 68..93 = 26 px = 0.121 W (steps of 92 and 25 Lum levels)
+   left, row y 133 (Lum the mean of the 5 rows about it): band x 68..92 = 25 px = 0.117 W (steps of 87 and 22 Lum levels)
+   left, row y 133: x: R,G,B Lum   59:82,44,49 56  60:86,48,53 60  61:87,48,56 61  62:82,44,52 56  63:77,41,49 53  64:77,43,49 54  65:77,42,48 53  66:67,29,34 41  67:65,25,27 37  68:163,121,118 133  69:186,139,133 152  70:160,109,99 123  71:149,98,86 112  72:153,101,87 115  73:169,112,97 127  74:186,126,110 142  75:198,139,118 154  76:208,150,127 165  77:220,160,139 176  78:227,169,147 184  79:230,175,150 189  80:233,179,156 193  81:234,183,160 196  82:233,181,160 194  83:231,181,158 193  84:230,179,157 192  85:223,172,151 185  86:223,170,146 183  87:217,162,140 176  88:204,149,127 163  89:198,141,119 156  90:186,128,109 143  91:170,112,94 127  92:154,96,79 111  93:130,71,57 87  94:102,43,30 59  95:81,23,13 39  96:78,20,9 36  97:94,32,22 49  98:117,54,42 71  99:134,70,58 88  100:133,69,55 87
+   right, row y 140: band x 251..273 = 23 px = 0.107 W (steps of 77 and 73 Lum levels)
+   right, row y 140 (Lum the mean of the 3 rows about it): band x 251..273 = 23 px = 0.107 W (steps of 66 and 70 Lum levels)
+   right, row y 140 (Lum the mean of the 5 rows about it): band x 251..273 = 23 px = 0.107 W (steps of 53 and 69 Lum levels)
+   right, row y 140: x: R,G,B Lum   241:75,11,3 29  242:72,12,6 29  243:95,38,31 54  244:106,50,44 66  245:76,24,21 39  246:55,6,3 20  247:55,8,5 22  248:58,11,7 25  249:59,13,6 26  250:110,64,55 77  251:187,141,132 154  252:209,164,153 176  253:218,177,166 188  254:228,188,177 199  255:236,193,183 205  256:234,193,180 204  257:236,195,181 206  258:234,191,177 202  259:231,188,175 199  260:228,185,170 196  261:224,182,166 193  262:221,176,161 188  263:218,173,159 185  264:217,168,155 181  265:213,164,152 177  266:211,160,149 174  267:212,157,148 172  268:210,155,147 171  269:211,159,148 173  270:208,154,147 169  271:212,158,154 174  272:219,164,163 180  273:151,102,102 117  274:76,29,33 44  275:84,43,51 56  276:93,56,66 68  277:86,52,61 63  278:91,57,66 68  279:92,58,68 69  280:85,48,59 60  281:86,50,62 62  282:90,54,64 66
+   two edges with the rows of the R bound 165: left row y 133: band x 68..93 = 26 px = 0.121 W
+   two edges with the rows of the R bound 165: right row y 140: band x 251..273 = 23 px = 0.107 W
+   two edges with the rows of the R bound 185: left: no wing by that bound
+   two edges with the rows of the R bound 185: right row y 140: band x 251..273 = 23 px = 0.107 W
+THE TWO-EDGES FORM on the rows about the half-way row (how much the row's choice moves it):
+   left: rows y 125..141 by twos: 125:20 127:22 129:23 131:25 133:26 135:27 137:28 139:30 141:31 px; least 20, middle 26, greatest 31 px = 0.093 / 0.121 / 0.145 W
+   right: rows y 132..148 by twos: 132:20 134:21 136:21 138:22 140:23 142:25 144:25 146:36 148:38 px; least 20, middle 23, greatest 38 px = 0.093 / 0.107 / 0.178 W
+THE TWO-EDGES FORM on the rows another reader took (y2 on m377: left row y 114, x 71..80 = 10 px; right row y 122, x 260..272 = 13 px), the tone band of R >= 175 on that row first:
+   left, row y 114: tone band x 70..80, 11 px = 0.051 W; two edges x 69..81 = 13 px = 0.061 W
+   right, row y 122: tone band x 259..272, 14 px = 0.065 W; two edges x 258..273 = 16 px = 0.075 W

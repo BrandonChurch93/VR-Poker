@@ -1,0 +1,15 @@
+# SCRATCH B4739 (4): tab.py <name> ...: one line a tier of a form's 13-eyes print: gap px by eye, count most, B4153 runs least, wing px at close, depth (head behind wing, middle) at the five middle eyes
+import re, sys
+D='/tmp/k/thirteen/face'
+for n in sys.argv[1:]:
+    t=open(f'{D}/{n}.13eyes.txt').read()
+    cnt=re.findall(r'^\s+(\S+)\s+count\s+(\d+) of\s+(\d+) = ([\d.]+); run ([\d.]+) W left, ([\d.]+) W right',t,re.M)
+    gap=re.findall(r'^\s+(\S+)\s+W2 (\d+) px, jaw row \d+; run ([\d.]+), ([\d.]+); width ([\d.]+), ([\d.]+); gap (\d+) px;.*?pale (\d+) px',t,re.M)
+    dep=re.findall(r'^\s+(\S+)\s+(\d+) runs; [\d.]+ / ([\d.]+) / [\d.]+ px; head behind wing (-?[\d.]+) / (-?[\d.]+) / (-?[\d.]+) mm',t,re.M)
+    for k,tier in enumerate(('rough','film')):
+        c=cnt[k*13:(k+1)*13]; g=gap[k*13:(k+1)*13]; d=dep[k*13:(k+1)*13]
+        if len(c)<13 or len(g)<13: print(n,tier,'short print',len(c),len(g)); continue
+        mid=[x for x in d if x[0] in ('close','seat','eL','eR','x0_y1.1','x0_y1.2','x0_y1.3')]
+        side=[x for x in d if x[0].startswith('x-') or x[0].startswith('x0.15')]
+        over=[f'{x[0]} {x[3]}' for x in c if float(x[3])>0.02]
+        print(f"{n} {tier}: gap px sum {sum(int(x[6]) for x in g)} (close {g[0][6]}, seat {g[1][6]}; the 6 side eyes {sum(int(x[6]) for x in g if x[0].startswith('x-') or x[0].startswith('x0.15'))}); count most {max(float(x[3]) for x in c):.4f}{' OVER at '+', '.join(over) if over else ''}; B4153 run least {min(float(x[4]) for x in c):.3f} L, {min(float(x[5]) for x in c):.3f} R; wing px close {c[0][2]}, seat {c[1][2]}; pale px sum {sum(int(x[7]) for x in g)}; depth middle eyes {min(float(x[4]) for x in mid):.0f} to {max(float(x[4]) for x in mid):.0f} mm, side eyes {min(float(x[4]) for x in side):.0f} to {max(float(x[4]) for x in side):.0f} mm; B4614 run close {g[0][2]}, {g[0][3]}; width close {g[0][4]}, {g[0][5]}" if d else f"{n} {tier}: no depth lines")

@@ -1,0 +1,7 @@
+#!/bin/bash
+# behind.sh <out> [rough geom json] [film geom json]: the scratch 13-eyes row with the layers behind the gap px named (a print; no still)
+cd /home/user/workspace/vr
+cp /tmp/k/thirteen/gap/zz.winggap.test.ts tests/zz.winggap.test.ts
+GEOMIN_ROUGH="$2" GEOMIN_FILM="$3" FACES_BODY_DIR=public/assets/men FACES_HEAD_DIR=public/assets/men npx vitest run tests/zz.winggap.test.ts --project unit 2>&1 | sed 's/\x1b\[[0-9;]*m//g' > "$1"
+echo "EXIT ${PIPESTATUS[0]}" >> "$1"
+rm -f tests/zz.winggap.test.ts

@@ -1,0 +1,92 @@
+# SCRATCH B4806 (2): ONE print, no draw: the width's rule on a /dev/shm copy of the approved picture, in words, with its brightness bound moved 10 levels each way,
+# and the two-edges form (the steepest step each side). Run: python3 width.py   (the copy is /dev/shm/sal2w/copy_v1.png; never the file under references/approved)
+import numpy as np
+from PIL import Image
+from scipy import ndimage as nd
+CUT=(1193,516,1525,818)
+a=np.asarray(Image.open('/dev/shm/sal2w/copy_v1.png').convert('RGB').crop(CUT)).astype(float); R,G,B=a[...,0],a[...,1],a[...,2]; Rz=np.maximum(R,1); L=0.299*R+0.587*G+0.114*B
+def base():
+    sk=(R>=85)&(G>B)&(G/Rz<=0.58)&(B/Rz<=0.50); lit=(R>=125)&(R-G>=50)&(B/Rz>=0.45)
+    lab,n=nd.label(sk); big=1+int(np.argmax(nd.sum(sk,lab,range(1,n+1)))); sk=nd.binary_fill_holes(lab==big)
+    H,Wd=sk.shape; xs=np.nonzero(sk[:H//2].any(0))[0]; cx=int((xs.min()+xs.max())//2)
+    broad=max(int(np.nonzero(r)[0].max()-np.nonzero(r)[0].min()+1) for r in sk if r.any())
+    for y in range(H-1,-1,-1):
+        if not sk[y,cx]: continue
+        l=cx
+        while l>0 and sk[y,l-1]: l-=1
+        r=cx
+        while r<Wd-1 and sk[y,r+1]: r+=1
+        if r-l+1>=broad/10: jaw=y; break
+    def breadth(row):
+        Ws=[]
+        for y in range(max(0,row-6),row+7):
+            xs=np.nonzero(sk[y])[0]
+            if not len(xs): continue
+            x0,x1=int(xs.min()),int(xs.max())
+            while x1<Wd-1 and lit[y,x1+1]: x1+=1
+            while x0>0 and lit[y,x0-1]: x0-=1
+            Ws.append((x1-x0+1,x0,x1))
+        Ws.sort(); return Ws[len(Ws)//2]
+    W=broad
+    for _ in range(8): nose=max(6,jaw-int(round(0.60*W))); W,x0,x1=breadth(nose)
+    return sk,cx,jaw,nose,W,x0,x1
+sk,cx,jaw,nose,W,hx0,hx1=base()
+def wings(bound,kind):
+    bright=(R>=bound) if kind=='R' else (L>=bound)
+    co=(~sk)&bright&(G/Rz>=0.59)&(B/Rz>=0.44)&(B/Rz<=0.90)&(G>=B-2); co=co.copy(); co[:,cx]=False; lab,n=nd.label(co); out={}
+    for side in ('left','right'):
+        best=None
+        for k in range(1,n+1):
+            ys,xx=np.nonzero(lab==k)
+            if (xx.mean()<cx)!=(side=='left'): continue
+            if best is None or len(ys)>best[0]: best=(len(ys),k)
+        w=(lab==best[1]); w[jaw:]=False
+        if not w.any(): out[side]=dict(top=-1,half=-1,n=0,x0=-1,x1=-1,mask=w,none=True); continue
+        top=int(np.nonzero(w.any(1))[0].min()); half=(top+jaw)//2; xs=np.nonzero(w[half])[0]
+        out[side]=dict(top=top,half=half,n=int(w[half].sum()),x0=int(xs.min()),x1=int(xs.max()),mask=w)
+    return out
+def edges(row,x0,x1,rows=0):
+    # the band's two edges on a row: from the band's middle px outward each way, the px step with the greatest fall of Lum (Lum[x] - Lum[x+1 outward]) within 12 px beyond the tone mask's end
+    Lr=L[max(0,row-rows):row+rows+1].mean(0); mid=(x0+x1)//2
+    dl=[(Lr[x]-Lr[x-1],x) for x in range(max(1,x0-12),mid+1)]; el=max(dl)[1]            # left edge: first band px is el (the rise from el-1 to el is the steepest)
+    dr=[(Lr[x]-Lr[x+1],x) for x in range(mid,min(len(Lr)-2,x1+12)+1)]; er=max(dr)[1]    # right edge: last band px is er
+    return el,er,max(dl)[0],max(dr)[0]
+print(f"THE COPY: /dev/shm/sal2w/copy_v1.png (a copy), cut x {CUT[0]}..{CUT[2]-1}, y {CUT[1]}..{CUT[3]-1} ({CUT[2]-CUT[0]} x {CUT[3]-CUT[1]} px); all x, y below are the cut's own px. Lum = 0.299 R + 0.587 G + 0.114 B.")
+print(f"W (not moved with the bound): centre column x {cx}; jaw row y {jaw}; measure row y {nose} (0.60 W over the jaw row); head on it x {hx0}..{hx1}; W = {W} px.")
+res={}
+for kind,b0 in (('R',175),('Lum',None)):
+    if kind=='Lum':
+        w0=wings(175,'R'); vals=np.concatenate([L[w0[s]['mask']] for s in ('left','right')]); b0=int(round(np.percentile(vals,1)))
+        print(f"   (the Lum of the px of both wings by the R bound 175: least {vals.min():.0f}, 1st hundredth {np.percentile(vals,1):.0f}, middle {np.median(vals):.0f}, greatest {vals.max():.0f}; the Lum bound is set at the 1st hundredth, {b0})")
+    for d in (-10,0,10):
+        o=wings(b0+d,kind); res[(kind,d)]=o
+        print(f"bound {kind} >= {b0+d:3d}: "+"; ".join(f"{s}: top y {o[s]['top']}, half-way row y {o[s]['half']}, band x {o[s]['x0']}..{o[s]['x1']}, {o[s]['n']} px = {o[s]['n']/W:.3f} W" for s in ('left','right')))
+    for s in ('left','right'):
+        n0=res[(kind,0)][s]['n']; lo=res[(kind,-10)][s]['n']; hi=res[(kind,10)][s]['n']
+        if 0 in (lo,hi): print(f"   {kind} bound, {s}: {lo} / {n0} / {hi} px with the bound 10 under / as it is / 10 over: at 0 px the side's largest collar-tone piece has no px above the jaw row (the wing falls apart from it): MORE THAN a fifth"); continue
+        print(f"   {kind} bound, {s}: {lo} / {n0} / {hi} px with the bound 10 under / as it is / 10 over: moves {min(lo,hi)/n0-1:+.0%} to {max(lo,hi)/n0-1:+.0%} of the width ({'WITHIN' if max(abs(lo/n0-1),abs(hi/n0-1))<=0.2 else 'MORE THAN'} a fifth)")
+print("THE TWO-EDGES FORM (the steepest step each side), on the half-way rows of the rule as it is (R >= 175):")
+o=res[('R',0)]
+for s in ('left','right'):
+    for rows in (0,1,2):
+        el,er,sl,sr=edges(o[s]['half'],o[s]['x0'],o[s]['x1'],rows)
+        print(f"   {s}, row y {o[s]['half']}{'' if rows==0 else f' (Lum the mean of the {2*rows+1} rows about it)'}: band x {el}..{er} = {er-el+1} px = {(er-el+1)/W:.3f} W (steps of {sl:.0f} and {sr:.0f} Lum levels)")
+    row=o[s]['half']; xs=range(max(0,o[s]['x0']-10),min(L.shape[1],o[s]['x1']+11))
+    print(f"   {s}, row y {row}: x: R,G,B Lum   "+"  ".join(f"{x}:{int(R[row,x])},{int(G[row,x])},{int(B[row,x])} {L[row,x]:.0f}" for x in xs))
+for d in (-10,10):
+    for s in ('left','right'):
+        q=res[('R',d)][s]
+        if q['n']==0: print(f"   two edges with the rows of the R bound {175+d}: {s}: no wing by that bound"); continue
+        el,er,sl,sr=edges(q['half'],q['x0'],q['x1'],0); print(f"   two edges with the rows of the R bound {175+d}: {s} row y {q['half']}: band x {el}..{er} = {er-el+1} px = {(er-el+1)/W:.3f} W")
+print("THE TWO-EDGES FORM on the rows about the half-way row (how much the row's choice moves it):")
+for s in ('left','right'):
+    h=o[s]['half']; ws=[]
+    for dy in range(-8,9,2):
+        m=o[s]['mask'][h+dy]; xs=np.nonzero(m)[0]
+        if not len(xs): ws.append((dy,None)); continue
+        el,er,sl,sr=edges(h+dy,int(xs.min()),int(xs.max()),0); ws.append((dy,er-el+1))
+    v=[w for _,w in ws if w]; print(f"   {s}: rows y {h-8}..{h+8} by twos: "+" ".join(f"{h+dy}:{w}" for dy,w in ws)+f" px; least {min(v)}, middle {int(np.median(v))}, greatest {max(v)} px = {min(v)/W:.3f} / {np.median(v)/W:.3f} / {max(v)/W:.3f} W")
+print("THE TWO-EDGES FORM on the rows another reader took (y2 on m377: left row y 114, x 71..80 = 10 px; right row y 122, x 260..272 = 13 px), the tone band of R >= 175 on that row first:")
+for s,row in (('left',114),('right',122)):
+    xs=np.nonzero(o[s]['mask'][row])[0]; el,er,sl,sr=edges(row,int(xs.min()),int(xs.max()),0)
+    print(f"   {s}, row y {row}: tone band x {xs.min()}..{xs.max()}, {len(xs)} px = {len(xs)/W:.3f} W; two edges x {el}..{er} = {er-el+1} px = {(er-el+1)/W:.3f} W")
