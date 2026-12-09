@@ -54,6 +54,8 @@ const BROWSER_TESTS = [
   // tests/shop.alldraws.browser opens a page (the lead's B4147 (2b)); listed here by the shop by rule 7.
   "tests/shop.alldraws.browser.test.ts",
   "tests/shop.flareglow.browser.test.ts",
+  // tests/shop.onewalls.browser opens two pages (the lead's B4266 (1)); listed here by the shop by rule 7.
+  "tests/shop.onewalls.browser.test.ts",
   "tests/room.shaders.test.ts",
   "tests/scene.sal.collar.browser.test.ts",
   // The faces' three browser files of 689a0fa4, listed by the joiner on the lead's B2345 (5b) with the faces' owner's yes.
