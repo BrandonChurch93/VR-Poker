@@ -1,0 +1,27 @@
+upper_lip_red_row.py at 3dd680da052fb192626184fe72a6c67f55a1387d (the tool's commit), its first print. Clock read 2:21:25 PM MT, Dec 9, 2026. No draw was made for this print: the stills are ones held already. No means is open (B5358 (6)); nothing is placed.
+
+1. THE PLACED PAIR, today's grade (the held lit stills at rest, written 12:20 PM MT by their file time, the stills lips_line_rest.py's print e14f4a0a read; film blob ce2108cb, rough b8de1b3f; game a47f466e):
+upper_lip_red_row film row y 366 | U1 columns with none 12 against no more than 4 NOT MET | U2 middle 2.0 against 2.0 to 4.0 MET | U3 7 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.0, greatest 9 against 1.0 and no more than 9 MET
+upper_lip_red_row rough row y 365 | U1 columns with none 18 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 9 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.0, greatest 9 against 1.0 and no more than 9 MET
+NOT MET: film U1; film U3; rough U1; rough U2; rough U3
+exit 1
+
+2. THE MEASURING PAIR of B5358 (5) (the same pair, the light's grade line for Vince set back to [0.54, 0.76, 0.86] in a local copy, not committed; a measure, not a mend):
+upper_lip_red_row film row y 366 | U1 columns with none 9 against no more than 4 NOT MET | U2 middle 2.0 against 2.0 to 4.0 MET | U3 6 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.0, greatest 2 against 1.0 and no more than 9 MET
+upper_lip_red_row rough row y 365 | U1 columns with none 11 against no more than 4 NOT MET | U2 middle 2.0 against 2.0 to 4.0 MET | U3 9 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.0, greatest 1 against 1.0 and no more than 9 MET
+NOT MET: film U1; film U3; rough U1; rough U3
+exit 1
+
+3. A MADE CASE, to show the row can read U1 to U3 MET: scratch upper_lip_sum_whole.py's summed stills at k 0.70 (arithmetic on the held stills, no build, no draw; a sum's numbers; the pictures were in /dev/shm and are deleted):
+upper_lip_red_row film row y 366 | U1 columns with none 0 against no more than 4 MET | U2 middle 3.0 against 2.0 to 4.0 MET | U3 0 with none and middle 3.0 against no more than 2 and no less than 1.0 MET | U4 lower lip middle 2.0, greatest 9 against 1.0 and no more than 9 NOT MET
+upper_lip_red_row rough row y 365 | U1 columns with none 0 against no more than 4 MET | U2 middle 4.0 against 2.0 to 4.0 MET | U3 0 with none and middle 4.0 against no more than 2 and no less than 1.0 MET | U4 lower lip middle 1.0, greatest 9 against 1.0 and no more than 9 MET
+NOT MET: film U4
+exit 1
+
+U5 on the same stills, by lips_line_rest.py as committed (e5573889):
+  placed: lips_line_rest film row y 366 | R1 share 0.583 against no less than 0.51 MET | free of the stick 0.473 (no bar) | R2 56 at x 642 against no more than 20 NOT MET
+  placed: lips_line_rest rough row y 365 | R1 share 0.484 against no less than 0.51 NOT MET | free of the stick 0.486 (no bar) | R2 13 at x 641 against no more than 20 MET
+  gradeback: lips_line_rest film row y 366 | R1 share 0.574 against no less than 0.51 MET | free of the stick 0.466 (no bar) | R2 57 at x 642 against no more than 20 NOT MET
+  gradeback: lips_line_rest rough row y 365 | R1 share 0.475 against no less than 0.51 NOT MET | free of the stick 0.480 (no bar) | R2 14 at x 641 against no more than 20 MET
+  made: lips_line_rest film row y 366 | R1 share 0.570 against no less than 0.51 MET | free of the stick 0.504 (no bar) | R2 59 at x 642 against no more than 20 NOT MET
+  made: lips_line_rest rough row y 365 | R1 share 0.513 against no less than 0.51 MET | free of the stick 0.522 (no bar) | R2 12 at x 641 against no more than 20 MET
