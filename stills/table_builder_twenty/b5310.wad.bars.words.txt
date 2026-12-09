@@ -1,0 +1,34 @@
+THE MOVING WAD'S BARS, AS WORDS (the lead's B5310, Dec 9, 2026). table_builder_twenty.
+Words only. No row is written, no code is changed, nothing is built before the lead's word.
+
+WHAT IS READ. night.first on each of the three nights, the made-up player playing, the real men's givers,
+the men and the table drawn on every tick from the first. A MOVING WAD is a stack on a man's move whose
+drawn part is `rides` or `goes` (onmove.ts, `drawnOnMove`), as the box 134 x 6 x 63 mm at the place and
+turn of its drawn row. A STANDING THING is a thing on the table, in no hand and on no way, that is not a
+card, a stack or a bill (those have rows of their own): its kind's solid where the world holds it, a
+glass or a bottle an upright round, a roll a round on its side, the rest a box.
+
+BAR 1 (the lead's words). On every tick of a push of the three nights no corner of a moving wad is inside
+a standing glass's round or a standing thing's box. Count 0. The deepest mm is printed, with its seed,
+tick, wad and thing.
+
+BAR 2 (beside it, asked, not set: a bar is not mine to widen). The same with the wad's WHOLE BOX and not
+its 8 corners alone, the faces sampled every 2 mm. Why it is asked: on seed 2 tick 3578 the line's wad is
+16.87 mm deep in Vince's roll with 0 corners inside, and the turn trial's is 14.37 and 5.19 mm deep on
+ticks 3579 and 3580 with 0 corners inside. Bar 1 alone passes those ticks.
+
+BAR 3 (the print the row carries, no number to pass). For each push that fails: whether the wad was riding
+or going, how far it was from the hand's hold, and the tick of the let go.
+
+WHAT THE LINE READS TODAY ON THE ONE PUSH READ (seed 2, Vince's ante, MEASURED, print
+b5310.wadin.s2.print.txt): Bar 1 fails on 15 ticks (13 riding in the glass, deepest corner 28.71 mm;
+2 going in the roll, deepest corner 4.16 mm); Bar 2 fails on 16 ticks, deepest 38.12 mm. The turn trial:
+Bar 1 on 16 ticks (13, and 3 going, deepest corner 15.74 mm), Bar 2 on 18 ticks. Donnie's and Sal's antes
+pass both. The whole nights are NOT READ yet.
+
+WHOSE EACH PART IS, by the code read. Riding: the wad is 4.38 mm from the hand's hold, so it is where the
+man's hand carries it past his glass; the hand's way is the men's, the glass's place is layout.ts line
+282. Going: the place's way from the let go to the pot is onmove.ts line 119, the roll's place is
+layout.ts line 287; the short turn does not clear the roll, because the place's way itself crosses it.
+
+NOT IN THESE WORDS: any px; the drawn skins of the glass and the roll; the headset (UNKNOWN).
