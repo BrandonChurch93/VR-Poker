@@ -1,0 +1,18 @@
+B5105 (1), way (ii), read before any build. Probes on d00967d8 (src as on 10c4b9b1),
+the three late nights of tests/table.touchlate.test.ts (seeds 2, 1987, 3), headless.
+
+How it is read. On the tick a stack with steps comes to rest as drawn, its place one
+tick before (x, z as the straight road has them, bar (c)) is set against every pot
+stack at rest as drawn whose outline overlaps its own in plan (over 0.05 mm) and whose
+top is over its underside there. The least last step that keeps it out of that stack
+is hypot(flat step, the line's own fall + what the stack asks).
+
+b5105.order.worst.*  the four worst landings a night, each stack overhead by name.
+b5105.order.laid.*   split by the tick each became the pot's (spot "pot").
+b5105.order.rest.*   split by whether the stack overhead was at rest as drawn before
+                     the tick the landing stack was given its place. This probe asks
+                     the made-up giver for pot stacks too, so the lates fall in another
+                     order than in the row: its counts (12, 32, 42) are another
+                     allotment than the row's (12, 32, 41).
+
+Read by table_builder_twenty. Not checked by another builder.
