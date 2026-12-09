@@ -142,7 +142,7 @@ def edit_film(in_path, out_path):
                         alb[v, u] = np.clip(cur * (1.0 - alpha) + skin_ref * alpha, 0, 255).astype(np.uint8)
 
     # (b) Fill any orange speck or shut-in light speck inside both brow UV islands (forehead UV + 3D strip)
-    for (v0, v1, u0, u1) in [(314, 356, 245, 362), (314, 356, 398, 515), (1184, 1208, 1614, 1854)]:
+    for (v0, v1, u0, u1) in [(340, 356, 245, 362), (340, 356, 398, 515), (1196, 1208, 1614, 1854)]:
         sub = alb[v0:v1, u0:u1]
         sub_lum = lum_of(sub)
         dark_mask = sub_lum < 95.0
