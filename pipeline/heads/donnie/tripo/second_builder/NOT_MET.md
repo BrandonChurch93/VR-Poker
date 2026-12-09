@@ -100,7 +100,15 @@ print_lips_measured_with_a_trial_laid_f1p_and_standing.json.
   film, 1.147 rough; the copy 1.180. Trial f1 NOT MET by its bars
   (bar 4 at the hold: f1a 91, f1b 50 against 35; bar 2 rough
   1.232 against 1.224 by the trial laugh's columns).
-- The stair-steps on the lower lip's edge.
+- The stair-steps on the lower lip's edge (at the right, the hold,
+  box 830,546 to 874,574: steps of 2 px or more film 5, rough 2).
+  MEASURED on trial h1b's hold stills (Dec 9, 5:51 AM MT; the
+  standing counts are the same 5 and 2, their columns were not
+  printed): all 5 film steps lie at columns 860 to 867 and both
+  rough steps at 856 to 859, where the lit px stand at rest x
+  28.1 to 34.1 mm; on film 4 of the 5 are between px of the
+  mouth's piece 5. So the line touches the slit's end: no trial
+  (B4871 (4)).
 - The lip's point off the opening's middle at the laugh: from the
   seat -0.113 W film, -0.133 W rough; the copy +0.012 W. Drawn
   from the front (the camera on the head's own forward line):
@@ -119,9 +127,33 @@ print_lips_measured_with_a_trial_laid_f1p_and_standing.json.
   its bar 9 on film from the seat: the lower teeth's seen height
   at the laugh 6 px = 0.037 W against the standing 10 px = 0.062
   W and the copy's 0.054 W, 0.017 off against at most 0.008. No
-  sheet; no second kind without the lead's word. Prints:
-  trial_h1_read_*.json,
+  sheet. Prints: trial_h1_read_*.json,
   trial_h1_bars_written_before_the_first_draw.json.
+- Trial h1b (B4934, h1's ONE second kind: the same step taken
+  back at mouthLowerDownLeft and Right; raw film 23ceac88, rough
+  5f3c108b; outside the tree; NOT PLACED). MEASURED: bars 1 to 7
+  and 9 met (bar 3 by B4951's reading); flecks 2 and 0; the lower
+  teeth at the laugh 8 px = 0.050 W from the seat. Bar 8: no row
+  of the join's gates and no row of the folder is red by value
+  alone; 160 rows of the folder that pass on the standing pair
+  have no reading of the trial's files and are read before any
+  naming. By the join's fit teeth_lower moves with mouthLowerDown
+  (film 804 rows, 1.846 mm): the laugh's peak differs from the
+  standing stills in 655 px (film) and 432 (rough). One sheet is
+  out through the clerk (sheets/donnie_head_second 647c449a,
+  5:50 AM MT, Dec 9); the key is the lead's alone. Not placed
+  before both answers and the lead's word. Prints:
+  trial_h1b_read_*.json, suite_rows_h1b_gate_*.json,
+  gates_on_trial_h1b_on_the_joiners_tip_0c9c5c51.log.txt.
+
+## The lips' skin beside the picture-left mouth corner
+
+- The folder's rows of B4327 (4), red by value on the standing
+  pair (the bar: open by no more than 0.6 mm at 0.5 to 2 mm
+  inside the corner): the corner at picture left, rough at the
+  page's closed smile 4.78 mm, film at the laugh's hold 3.82 mm.
+  (The picture-right rows, 6.09, 1.27 and 4.53 mm, are the slit's
+  end.) No trial drawn yet on this line.
 
 ## The mouth, by the readers' sheets
 
