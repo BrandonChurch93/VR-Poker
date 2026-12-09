@@ -1,0 +1,397 @@
+cut_print.sh at commit 20bfc354a97ba0dc373a7e697d422fb23c539d7d, zero +changes; headMirrored false
+the work folder: /dev/shm/vh/cut/work_n (the stills of pair n, film 72111dd2 / rough b8de1b3f: parts' stills by lip_crest_paint.py and proofb29.mjs, lit stills by laugh_cut.mjs with no cut, the seat's eye 13.3 degrees, 1280 by 720, the game's tree f4a01da7; the records before were made in a sparse tree of 5ff5f6b9 laid beside this one; outline_px's record reads pair x's folder against this one)
+  de21bdaca1075c23  495838 B  paint/vince_film_cam_laugh.png
+  0b5139bb2d7ace52  485607 B  paint/vince_rough_cam_laugh.png
+  c669b5fa788984e6  1023374 B  lit/vince_film_cam_laugh.png
+  bea5c41703b7fc2d  993274 B  lit/vince_rough_cam_laugh.png
+records in /dev/shm/vh/cut/n_before were made at:       7"5ff5f6b980389636e35a18a39974dfe957e57913"; changes:       7"zero +changes";
+records in /dev/shm/vh/cut/n_after were made at:       7"20bfc354a97ba0dc373a7e697d422fb23c539d7d"; changes:       7"zero +changes";
+the cut the records in /dev/shm/vh/cut/n_before say they read: "cut":[400,330,880,690; the tools' ends there: lip_edge_row: lip_edge_row: NOT MET: film: the lip's lower edge stands 0.0167 of the row's width off one  | lower_lip_marks: lower_lip_marks rough {"widthPx": 301, "middleColumnInTheStill": 527, "columnsRead": 181,   | lower_lip_row: lower_lip_row the copy {"widthPx": 196, "middleColumn": 606, "columnsRead": 5, "rowsRead":  | opening_form_row: opening_form_row the copy {"theDarkPiecePx": 2704, "widthPx": 177, "hAtTheLeftQuarterPx":   | opening_row: opening_row the copy {"widthPx": 196, "greatestHeightPx": 58, "heightAtTheUpperRowsMiddleP  | outline_px.x_against_n: outline_px: MET {'film': {'allTheSkinAgainstTheMouthsParts': [0.0], 'theSkinBeforeTheLine'  | upper_lip_row: upper_lip_row: NOT MET: film: 10 of 253 columns of the upper row hold a seam (a px under L  | 
+the cut the records in /dev/shm/vh/cut/n_after say they read: "cut":[300,330,880,690; the tools' ends there: lip_edge_row: lip_edge_row: NOT MET: film: the lip's lower edge stands 0.0165 of the row's width off one  | lower_lip_marks: lower_lip_marks rough {"widthPx": 343, "middleColumnInTheStill": 523, "columnsRead": 207,   | lower_lip_row: lower_lip_row the copy {"widthPx": 196, "middleColumn": 606, "columnsRead": 5, "rowsRead":  | opening_form_row: opening_form_row the copy {"theDarkPiecePx": 2704, "widthPx": 177, "hAtTheLeftQuarterPx":   | opening_row: opening_row the copy {"widthPx": 196, "greatestHeightPx": 58, "heightAtTheUpperRowsMiddleP  | outline_px.x_against_n: outline_px: MET {'film': {'allTheSkinAgainstTheMouthsParts': [0.0], 'theSkinBeforeTheLine'  | upper_lip_row: upper_lip_row: NOT MET: film: 18 of 261 columns of the upper row hold a seam (a px under L  | 
+
+== THE LEAVES A ROW HANGS ON (before -> after; a leaf that is not listed did not move) ==
+records_differ.py: before /dev/shm/vh/cut/n_before, after /dev/shm/vh/cut/n_after; records under one name in both: 7
+lip_edge_row.json: 117 leaves, 3 left out as the making's own, 15 differ
+    /notMet/0: "film: the lip's lower edge stands 0.0167 of the row's width off one curve at the most (4.2 px) against the copy's 0.0164 (2.2 px)" -> "film: the lip's lower edge stands 0.0165 of the row's width off one curve at the most (4.3 px) against the copy's 0.0164 (2.2 px)"
+    /tiers/film/columnByColumn/offOneCurveGreatestAsAShareOfTheColumns: 0.0167 -> 0.0165
+    /tiers/film/medianAcross/offOneCurveGreatestAsAShareOfTheColumns: 0.0167 -> 0.0165
+    /tiers/film/theUpperRowsWidthPx: 253 -> 261
+    /tiers/rough/columnByColumn/offOneCurveGreatestAsAShareOfTheColumns: 0.0144 -> 0.0141
+    /tiers/rough/medianAcross/offOneCurveGreatestAsAShareOfTheColumns: 0.0143 -> 0.014
+    /tiers/rough/theUpperRowsWidthPx: 255 -> 263
+lower_lip_marks.json: 114 leaves, 2 left out as the making's own, 45 differ
+    /tiers/film/theShelf/allColumns/longestRunOverTheWidth: 0.046 -> 0.039
+    /tiers/film/theShelf/inTheFallAlone/allColumns/longestRunOverTheWidth: 0.039 -> 0.037
+    /tiers/film/theShelf/inTheFallAlone/inTheReadersBox/longestRunOverTheWidth: 0.033 -> 0.028
+    /tiers/film/theShelf/inTheReadersBox/longestRunOverTheWidth: 0.046 -> 0.039
+    /tiers/film/widthPx: 305 -> 356
+    /tiers/rough/theShelf/allColumns/longestRunOverTheWidth: 0.07 -> 0.061
+    /tiers/rough/theShelf/inTheFallAlone/allColumns/longestRunOverTheWidth: 0.05 -> 0.055
+    /tiers/rough/theShelf/inTheFallAlone/inTheReadersBox/longestRunOverTheWidth: 0.037 -> 0.032
+    /tiers/rough/theShelf/inTheReadersBox/longestRunOverTheWidth: 0.037 -> 0.032
+    /tiers/rough/widthPx: 301 -> 343
+lower_lip_row.json: 57 leaves, 2 left out as the making's own, 25 differ
+    /againstTheCopy/film/toTheDarkestRow: 0.752 -> 0.641
+    /againstTheCopy/film/toTheHalfFall: 0.943 -> 0.805
+    /againstTheCopy/rough/toTheDarkestRow: 0.804 -> 0.706
+    /againstTheCopy/rough/toTheHalfFall: 0.69 -> 0.575
+    /tiers/film/toTheDarkestRowOverTheWidth: 0.115 -> 0.098
+    /tiers/film/toTheHalfFallOverTheWidth: 0.082 -> 0.07
+    /tiers/film/widthPx: 305 -> 356
+    /tiers/rough/toTheDarkestRowOverTheWidth: 0.123 -> 0.108
+    /tiers/rough/toTheHalfFallOverTheWidth: 0.06 -> 0.05
+    /tiers/rough/widthPx: 301 -> 343
+opening_form_row.json: 201 leaves, 2 left out as the making's own, 132 differ
+    /tiers/film/hOverTheWidthAtEachTenth/0: 0.184 -> 0.078
+    /tiers/film/hOverTheWidthAtEachTenth/1: 0.226 -> 0.148
+    /tiers/film/hOverTheWidthAtEachTenth/2: 0.282 -> 0.193
+    /tiers/film/hOverTheWidthAtEachTenth/3: 0.312 -> 0.248
+    /tiers/film/hOverTheWidthAtEachTenth/4: 0.303 -> 0.27
+    /tiers/film/hOverTheWidthAtEachTenth/5: 0.295 -> 0.256
+    /tiers/film/hOverTheWidthAtEachTenth/6: 0.299 -> 0.256
+    /tiers/film/hOverTheWidthAtEachTenth/7: 0.321 -> 0.278
+    /tiers/film/hOverTheWidthAtEachTenth/8: 0.282 -> 0.252
+    /tiers/film/leftQuarterOverMiddle: 0.873 -> 0.616
+    /tiers/film/theOutline/heightOverTheWidthAtEachTenth/0: 0.188 -> 0.104
+    /tiers/film/theOutline/heightOverTheWidthAtEachTenth/1: 0.235 -> 0.152
+    /tiers/film/theOutline/heightOverTheWidthAtEachTenth/2: 0.286 -> 0.196
+    /tiers/film/theOutline/heightOverTheWidthAtEachTenth/3: 0.325 -> 0.248
+    /tiers/film/theOutline/heightOverTheWidthAtEachTenth/4: 0.312 -> 0.281
+    /tiers/film/theOutline/heightOverTheWidthAtEachTenth/5: 0.303 -> 0.27
+    /tiers/film/theOutline/heightOverTheWidthAtEachTenth/6: 0.312 -> 0.27
+    /tiers/film/theOutline/heightOverTheWidthAtEachTenth/7: 0.325 -> 0.278
+    /tiers/film/theOutline/heightOverTheWidthAtEachTenth/8: 0.286 -> 0.256
+    /tiers/film/theOutline/leftQuarterOverMiddle: 0.849 -> 0.605
+    /tiers/film/widthPx: 234 -> 270
+    /tiers/rough/hOverTheWidthAtEachTenth/0: 0.199 -> 0.126
+    /tiers/rough/hOverTheWidthAtEachTenth/1: 0.229 -> 0.163
+    /tiers/rough/hOverTheWidthAtEachTenth/2: 0.264 -> 0.196
+    /tiers/rough/hOverTheWidthAtEachTenth/3: 0.294 -> 0.226
+    /tiers/rough/hOverTheWidthAtEachTenth/4: 0.316 -> 0.256
+    /tiers/rough/hOverTheWidthAtEachTenth/5: 0.312 -> 0.274
+    /tiers/rough/hOverTheWidthAtEachTenth/6: 0.303 -> 0.263
+    /tiers/rough/hOverTheWidthAtEachTenth/7: 0.299 -> 0.259
+    /tiers/rough/hOverTheWidthAtEachTenth/8: 0.277 -> 0.241
+    /tiers/rough/leftQuarterOverMiddle: 0.767 -> 0.667
+    /tiers/rough/theOutline/heightOverTheWidthAtEachTenth/0: 0.221 -> 0.144
+    /tiers/rough/theOutline/heightOverTheWidthAtEachTenth/1: 0.247 -> 0.174
+    /tiers/rough/theOutline/heightOverTheWidthAtEachTenth/2: 0.268 -> 0.207
+    /tiers/rough/theOutline/heightOverTheWidthAtEachTenth/3: 0.299 -> 0.23
+    /tiers/rough/theOutline/heightOverTheWidthAtEachTenth/4: 0.325 -> 0.263
+    /tiers/rough/theOutline/heightOverTheWidthAtEachTenth/5: 0.316 -> 0.281
+    /tiers/rough/theOutline/heightOverTheWidthAtEachTenth/6: 0.312 -> 0.267
+    /tiers/rough/theOutline/heightOverTheWidthAtEachTenth/7: 0.303 -> 0.263
+    /tiers/rough/theOutline/heightOverTheWidthAtEachTenth/8: 0.286 -> 0.252
+    /tiers/rough/theOutline/leftQuarterOverMiddle: 0.773 -> 0.718
+    /tiers/rough/widthPx: 231 -> 270
+opening_row.json: 34 leaves, 2 left out as the making's own, 14 differ
+    /met/film: true -> false
+    /met/rough: true -> false
+    /tiers/film/greatestHeightAsAShareOfTheWidth: 0.252 -> 0.216
+    /tiers/film/heightAtTheMiddleAsAShareOfTheWidth: 0.239 -> 0.202
+    /tiers/film/widthPx: 305 -> 356
+    /tiers/rough/greatestHeightAsAShareOfTheWidth: 0.256 -> 0.224
+    /tiers/rough/heightAtTheMiddleAsAShareOfTheWidth: 0.256 -> 0.222
+    /tiers/rough/widthPx: 301 -> 343
+outline_px.x_against_n.json: 26 leaves, 2 left out as the making's own, 10 differ
+    /rows/film/allTheSkinAgainstTheMouthsParts/pxOfTheOpeningBeforeAndAfter/0: 14666 -> 15215
+    /rows/film/allTheSkinAgainstTheMouthsParts/pxOfTheOpeningBeforeAndAfter/1: 14666 -> 15215
+    /rows/film/theSkinBeforeTheLine/pxBeforeAndAfter/0: 15291 -> 16337
+    /rows/film/theSkinBeforeTheLine/pxBeforeAndAfter/1: 15291 -> 16337
+    /rows/rough/allTheSkinAgainstTheMouthsParts/pxOfTheOpeningBeforeAndAfter/0: 12896 -> 14964
+    /rows/rough/allTheSkinAgainstTheMouthsParts/pxOfTheOpeningBeforeAndAfter/1: 12896 -> 14964
+    /rows/rough/theSkinBeforeTheLine/pxBeforeAndAfter/0: 13626 -> 16000
+    /rows/rough/theSkinBeforeTheLine/pxBeforeAndAfter/1: 13626 -> 16000
+upper_lip_row.json: 73 leaves, 3 left out as the making's own, 31 differ
+    /notMet/0: "film: 10 of 253 columns of the upper row hold a seam (a px under Lum 40 in the band over the teeth) against the copy's 0 of 132" -> "film: 18 of 261 columns of the upper row hold a seam (a px under Lum 40 in the band over the teeth) against the copy's 0 of 132"
+    /notMet/1: "rough: 34 of 254 columns of the upper row hold a seam (a px under Lum 40 in the band over the teeth) against the copy's 0 of 132" -> "rough: 40 of 262 columns of the upper row hold a seam (a px under Lum 40 in the band over the teeth) against the copy's 0 of 132"
+    /tiers/film/columnsWithASeam: 10 -> 18
+    /tiers/film/columnsWithTheUpperRow: 253 -> 261
+    /tiers/film/share: 0.91 -> 0.913
+    /tiers/film/theUpperRowsWidthPx: 253 -> 261
+    /tiers/rough/columnsWithASeam: 34 -> 40
+    /tiers/rough/columnsWithTheUpperRow: 254 -> 262
+    /tiers/rough/share: 0.916 -> 0.915
+    /tiers/rough/theUpperRowsWidthPx: 255 -> 263
+
+== EVERY LEAF THAT DIFFERS ==
+records_differ.py: before /dev/shm/vh/cut/n_before, after /dev/shm/vh/cut/n_after; records under one name in both: 7
+lip_edge_row.json: 117 leaves, 3 left out as the making's own, 15 differ
+    /notMet/0: "film: the lip's lower edge stands 0.0167 of the row's width off one curve at the most (4.2 px) against the copy's 0.0164 (2.2 px)" -> "film: the lip's lower edge stands 0.0165 of the row's width off one curve at the most (4.3 px) against the copy's 0.0164 (2.2 px)"
+    /reads/ofUpperLipRow/cut/0: 400 -> 300
+    /tiers/film/columnByColumn/columns: 253 -> 261
+    /tiers/film/columnByColumn/offOneCurveGreatestAsAShareOfTheColumns: 0.0167 -> 0.0165
+    /tiers/film/columnByColumn/offOneCurveGreatestPx: 4.2 -> 4.3
+    /tiers/film/medianAcross/columns: 253 -> 261
+    /tiers/film/medianAcross/offOneCurveGreatestAsAShareOfTheColumns: 0.0167 -> 0.0165
+    /tiers/film/medianAcross/offOneCurveGreatestPx: 4.2 -> 4.3
+    /tiers/film/theUpperRowsWidthPx: 253 -> 261
+    /tiers/rough/columnByColumn/columns: 254 -> 262
+    /tiers/rough/columnByColumn/offOneCurveGreatestAsAShareOfTheColumns: 0.0144 -> 0.0141
+    /tiers/rough/medianAcross/columns: 254 -> 262
+    /tiers/rough/medianAcross/offOneCurveGreatestAsAShareOfTheColumns: 0.0143 -> 0.014
+    /tiers/rough/medianAcross/offOneCurveGreatestPx: 3.6 -> 3.7
+    /tiers/rough/theUpperRowsWidthPx: 255 -> 263
+lower_lip_marks.json: 114 leaves, 2 left out as the making's own, 45 differ
+    /tiers/film/columnsRead: 185 -> 215
+    /tiers/film/middleColumnInTheStill: 526 -> 522
+    /tiers/film/rowsRead: 92 -> 107
+    /tiers/film/theCreases/allColumns/px: 158 -> 151
+    /tiers/film/theShelf/allColumns/columnsRead: 185 -> 215
+    /tiers/film/theShelf/allColumns/longestRunOverTheWidth: 0.046 -> 0.039
+    /tiers/film/theShelf/allColumns/medianRunPx: 7.0 -> 8.0
+    /tiers/film/theShelf/allColumns/rowsOverTheShelfBarSummed: 329 -> 312
+    /tiers/film/theShelf/allColumns/shelfColumns: 125 -> 112
+    /tiers/film/theShelf/inTheFallAlone/allColumns/columnsRead: 185 -> 215
+    /tiers/film/theShelf/inTheFallAlone/allColumns/longestRunOverTheWidth: 0.039 -> 0.037
+    /tiers/film/theShelf/inTheFallAlone/allColumns/longestRunPx: 12 -> 13
+    /tiers/film/theShelf/inTheFallAlone/allColumns/medianRunPx: 6.0 -> 7.0
+    /tiers/film/theShelf/inTheFallAlone/allColumns/rowsOverTheShelfBarSummed: 221 -> 239
+    /tiers/film/theShelf/inTheFallAlone/allColumns/shelfColumns: 90 -> 85
+    /tiers/film/theShelf/inTheFallAlone/inTheReadersBox/longestRunOverTheWidth: 0.033 -> 0.028
+    /tiers/film/theShelf/inTheFallAlone/inTheReadersBox/rowsOverTheShelfBarSummed: 100 -> 43
+    /tiers/film/theShelf/inTheFallAlone/inTheReadersBox/shelfColumns: 57 -> 33
+    /tiers/film/theShelf/inTheReadersBox/longestRunOverTheWidth: 0.046 -> 0.039
+    /tiers/film/theShelf/inTheReadersBox/rowsOverTheShelfBarSummed: 205 -> 113
+    /tiers/film/theShelf/inTheReadersBox/shelfColumns: 92 -> 58
+    /tiers/film/widthPx: 305 -> 356
+    /tiers/rough/columnsRead: 181 -> 207
+    /tiers/rough/middleColumnInTheStill: 527 -> 523
+    /tiers/rough/rowsRead: 90 -> 103
+    /tiers/rough/theCreases/allColumns/columns: 115 -> 104
+    /tiers/rough/theCreases/allColumns/px: 337 -> 323
+    /tiers/rough/theCreases/inTheReadersBox/columns: 31 -> 22
+    /tiers/rough/theCreases/inTheReadersBox/px: 48 -> 34
+    /tiers/rough/theSecondLine/allColumns/columns: 20 -> 23
+    /tiers/rough/theSecondLine/allColumns/px: 73 -> 106
+    /tiers/rough/theShelf/allColumns/columnsRead: 181 -> 207
+    /tiers/rough/theShelf/allColumns/longestRunOverTheWidth: 0.07 -> 0.061
+    /tiers/rough/theShelf/allColumns/rowsOverTheShelfBarSummed: 761 -> 676
+    /tiers/rough/theShelf/allColumns/shelfColumns: 174 -> 168
+    /tiers/rough/theShelf/inTheFallAlone/allColumns/columnsRead: 181 -> 207
+    /tiers/rough/theShelf/inTheFallAlone/allColumns/longestRunOverTheWidth: 0.05 -> 0.055
+    /tiers/rough/theShelf/inTheFallAlone/allColumns/longestRunPx: 15 -> 19
+    /tiers/rough/theShelf/inTheFallAlone/allColumns/rowsOverTheShelfBarSummed: 547 -> 452
+    /tiers/rough/theShelf/inTheFallAlone/allColumns/shelfColumns: 168 -> 147
+    /tiers/rough/theShelf/inTheFallAlone/inTheReadersBox/longestRunOverTheWidth: 0.037 -> 0.032
+    /tiers/rough/theShelf/inTheFallAlone/inTheReadersBox/rowsOverTheShelfBarSummed: 273 -> 203
+    /tiers/rough/theShelf/inTheReadersBox/longestRunOverTheWidth: 0.037 -> 0.032
+    /tiers/rough/theShelf/inTheReadersBox/rowsOverTheShelfBarSummed: 275 -> 204
+    /tiers/rough/widthPx: 301 -> 343
+lower_lip_row.json: 57 leaves, 2 left out as the making's own, 25 differ
+    /againstTheCopy/film/toTheDarkestRow: 0.752 -> 0.641
+    /againstTheCopy/film/toTheHalfFall: 0.943 -> 0.805
+    /againstTheCopy/rough/toTheDarkestRow: 0.804 -> 0.706
+    /againstTheCopy/rough/toTheHalfFall: 0.69 -> 0.575
+    /tiers/film/greenOverRedAtThePeak: 0.531 -> 0.535
+    /tiers/film/lumAtTheDarkest: 42.9 -> 42.7
+    /tiers/film/lumAtThePeak: 108.2 -> 109.5
+    /tiers/film/lumByRow: 92 numbers, sum 8697.5 -> 107 numbers, sum 10532.2
+    /tiers/film/middleColumn: 126 -> 222
+    /tiers/film/rowsRead: 92 -> 107
+    /tiers/film/theLipsPeakAtPx: 8 -> 7
+    /tiers/film/toTheDarkestRowOverTheWidth: 0.115 -> 0.098
+    /tiers/film/toTheHalfFallOverTheWidth: 0.082 -> 0.07
+    /tiers/film/widthPx: 305 -> 356
+    /tiers/rough/greenOverRedAtThePeak: 0.573 -> 0.587
+    /tiers/rough/lumAtTheDarkest: 45.5 -> 44.1
+    /tiers/rough/lumAtThePeak: 128.7 -> 134.1
+    /tiers/rough/lumByRow: 90 numbers, sum 8954.9 -> 103 numbers, sum 10803.1
+    /tiers/rough/middleColumn: 127 -> 223
+    /tiers/rough/rowsRead: 90 -> 103
+    /tiers/rough/theLipsPeakAtPx: 11 -> 10
+    /tiers/rough/toTheDarkestRowOverTheWidth: 0.123 -> 0.108
+    /tiers/rough/toTheHalfFallOverTheWidth: 0.06 -> 0.05
+    /tiers/rough/toTheHalfFallPx: 18 -> 17
+    /tiers/rough/widthPx: 301 -> 343
+opening_form_row.json: 201 leaves, 2 left out as the making's own, 132 differ
+    /tiers/film/byPart/leftQuarter/gums/lumMedian: 14.8 -> 17.9
+    /tiers/film/byPart/leftQuarter/gums/pxAColumn: 13.6 -> 28.2
+    /tiers/film/byPart/leftQuarter/gums/rowsUnderTheTop/0: 2 -> 16
+    /tiers/film/byPart/leftQuarter/gums/rowsUnderTheTop/1: 43 -> 53
+    /tiers/film/byPart/leftQuarter/skinBehindTheLine/lumMedian: 85.7 -> 114.7
+    /tiers/film/byPart/leftQuarter/skinBehindTheLine/pxAColumn: 3.1 -> 0.2
+    /tiers/film/byPart/leftQuarter/skinBehindTheLine/rowsUnderTheTop/0: 0 -> 51
+    /tiers/film/byPart/leftQuarter/skinBehindTheLine/rowsUnderTheTop/1: 66 -> 54
+    /tiers/film/byPart/leftQuarter/tongue/lumMedian: 8.9 -> "(not there)"
+    /tiers/film/byPart/leftQuarter/tongue/pxAColumn: 5.1 -> "(not there)"
+    /tiers/film/byPart/leftQuarter/tongue/rowsUnderTheTop/0: 53 -> "(not there)"
+    /tiers/film/byPart/leftQuarter/tongue/rowsUnderTheTop/1: 63 -> "(not there)"
+    /tiers/film/byPart/leftQuarter/upperTeeth/lumMedian: 139.0 -> 101.6
+    /tiers/film/byPart/leftQuarter/upperTeeth/pxAColumn: 22.7 -> 17.2
+    /tiers/film/byPart/leftQuarter/upperTeeth/rowsUnderTheTop/0: 2 -> 0
+    /tiers/film/byPart/leftQuarter/upperTeeth/rowsUnderTheTop/1: 28 -> 20
+    /tiers/film/byPart/middle/gums/pxAColumn: 33.4 -> 26.9
+    /tiers/film/byPart/middle/gums/rowsUnderTheTop/0: 24 -> 2
+    /tiers/film/byPart/middle/gums/rowsUnderTheTop/1: 58 -> 60
+    /tiers/film/byPart/middle/skinBehindTheLine/lumMedian: 100.6 -> 95.7
+    /tiers/film/byPart/middle/skinBehindTheLine/rowsUnderTheTop/0: 71 -> 73
+    /tiers/film/byPart/middle/skinBehindTheLine/rowsUnderTheTop/1: 74 -> 77
+    /tiers/film/byPart/middle/tongue/lumMedian: 18.1 -> 17.7
+    /tiers/film/byPart/middle/tongue/pxAColumn: 6.8 -> 9.3
+    /tiers/film/byPart/middle/tongue/rowsUnderTheTop/0: 65 -> 62
+    /tiers/film/byPart/middle/tongue/rowsUnderTheTop/1: 72 -> 75
+    /tiers/film/byPart/middle/upperTeeth/lumMedian: 176.1 -> 169.2
+    /tiers/film/byPart/middle/upperTeeth/pxAColumn: 24.4 -> 25.3
+    /tiers/film/byPart/middle/upperTeeth/rowsUnderTheTop/1: 25 -> 30
+    /tiers/film/hAtTheLeftQuarterPx: 62.0 -> 45.0
+    /tiers/film/hAtTheMiddlePx: 71.0 -> 73.0
+    /tiers/film/hOverTheWidthAtEachTenth/0: 0.184 -> 0.078
+    /tiers/film/hOverTheWidthAtEachTenth/1: 0.226 -> 0.148
+    /tiers/film/hOverTheWidthAtEachTenth/2: 0.282 -> 0.193
+    /tiers/film/hOverTheWidthAtEachTenth/3: 0.312 -> 0.248
+    /tiers/film/hOverTheWidthAtEachTenth/4: 0.303 -> 0.27
+    /tiers/film/hOverTheWidthAtEachTenth/5: 0.295 -> 0.256
+    /tiers/film/hOverTheWidthAtEachTenth/6: 0.299 -> 0.256
+    /tiers/film/hOverTheWidthAtEachTenth/7: 0.321 -> 0.278
+    /tiers/film/hOverTheWidthAtEachTenth/8: 0.282 -> 0.252
+    /tiers/film/leftQuarterOverMiddle: 0.873 -> 0.616
+    /tiers/film/tallestAtShareOfTheWidth: 0.755 -> 0.788
+    /tiers/film/theDarkPiecePx: 8625 -> 9170
+    /tiers/film/theOutline/heightAtTheLeftQuarterPx: 62.0 -> 46.0
+    /tiers/film/theOutline/heightAtTheMiddlePx: 73.0 -> 76.0
+    /tiers/film/theOutline/heightOverTheWidthAtEachTenth/0: 0.188 -> 0.104
+    /tiers/film/theOutline/heightOverTheWidthAtEachTenth/1: 0.235 -> 0.152
+    /tiers/film/theOutline/heightOverTheWidthAtEachTenth/2: 0.286 -> 0.196
+    /tiers/film/theOutline/heightOverTheWidthAtEachTenth/3: 0.325 -> 0.248
+    /tiers/film/theOutline/heightOverTheWidthAtEachTenth/4: 0.312 -> 0.281
+    /tiers/film/theOutline/heightOverTheWidthAtEachTenth/5: 0.303 -> 0.27
+    /tiers/film/theOutline/heightOverTheWidthAtEachTenth/6: 0.312 -> 0.27
+    /tiers/film/theOutline/heightOverTheWidthAtEachTenth/7: 0.325 -> 0.278
+    /tiers/film/theOutline/heightOverTheWidthAtEachTenth/8: 0.286 -> 0.256
+    /tiers/film/theOutline/inThePictureItWasReadOn/leftQuarter/columns/0: 47 -> 118
+    /tiers/film/theOutline/inThePictureItWasReadOn/leftQuarter/columns/1: 61 -> 134
+    /tiers/film/theOutline/inThePictureItWasReadOn/leftQuarter/lowestRow: 197.0 -> 179.0
+    /tiers/film/theOutline/inThePictureItWasReadOn/leftQuarter/topRow: 136.0 -> 134.0
+    /tiers/film/theOutline/inThePictureItWasReadOn/middle/columns/0: 110 -> 190
+    /tiers/film/theOutline/inThePictureItWasReadOn/middle/columns/1: 123 -> 207
+    /tiers/film/theOutline/inThePictureItWasReadOn/middle/topRow: 144.0 -> 141.0
+    /tiers/film/theOutline/leftQuarterOverMiddle: 0.849 -> 0.605
+    /tiers/film/widthPx: 234 -> 270
+    /tiers/rough/byPart/leftQuarter/gums/lumMedian: 27.8 -> 34.2
+    /tiers/rough/byPart/leftQuarter/gums/pxAColumn: 19.7 -> 21.1
+    /tiers/rough/byPart/leftQuarter/gums/rowsUnderTheTop/0: 3 -> 22
+    /tiers/rough/byPart/leftQuarter/skinBehindTheLine/lumMedian: 168.1 -> 155.4
+    /tiers/rough/byPart/leftQuarter/skinBehindTheLine/pxAColumn: 1.7 -> 4.2
+    /tiers/rough/byPart/leftQuarter/skinBehindTheLine/rowsUnderTheTop/0: 55 -> 0
+    /tiers/rough/byPart/leftQuarter/skinBehindTheLine/rowsUnderTheTop/1: 63 -> 58
+    /tiers/rough/byPart/leftQuarter/upperTeeth/lumMedian: 93.5 -> 107.7
+    /tiers/rough/byPart/leftQuarter/upperTeeth/pxAColumn: 23.6 -> 24.7
+    /tiers/rough/byPart/leftQuarter/upperTeeth/rowsUnderTheTop/1: 25 -> 30
+    /tiers/rough/byPart/middle/gums/lumMedian: 41.2 -> 40.0
+    /tiers/rough/byPart/middle/gums/pxAColumn: 9.9 -> 13.2
+    /tiers/rough/byPart/middle/gums/rowsUnderTheTop/0: 28 -> 10
+    /tiers/rough/byPart/middle/gums/rowsUnderTheTop/1: 38 -> 35
+    /tiers/rough/byPart/middle/lining/lumMedian: 97.8 -> "(not there)"
+    /tiers/rough/byPart/middle/lining/pxAColumn: 0.1 -> "(not there)"
+    /tiers/rough/byPart/middle/lining/rowsUnderTheTop/0: 1 -> "(not there)"
+    /tiers/rough/byPart/middle/lining/rowsUnderTheTop/1: 1 -> "(not there)"
+    /tiers/rough/byPart/middle/lowerTeeth/lumMedian: 230.2 -> "(not there)"
+    /tiers/rough/byPart/middle/lowerTeeth/pxAColumn: 0.3 -> "(not there)"
+    /tiers/rough/byPart/middle/lowerTeeth/rowsUnderTheTop/0: 74 -> "(not there)"
+    /tiers/rough/byPart/middle/lowerTeeth/rowsUnderTheTop/1: 74 -> "(not there)"
+    /tiers/rough/byPart/middle/skinBehindTheLine/lumMedian: 163.4 -> 167.9
+    /tiers/rough/byPart/middle/skinBehindTheLine/pxAColumn: 1.1 -> 1.3
+    /tiers/rough/byPart/middle/skinBehindTheLine/rowsUnderTheTop/0: 0 -> 67
+    /tiers/rough/byPart/middle/skinBehindTheLine/rowsUnderTheTop/1: 75 -> 73
+    /tiers/rough/byPart/middle/tongue/lumMedian: 32.4 -> 31.5
+    /tiers/rough/byPart/middle/tongue/pxAColumn: 6.0 -> 5.6
+    /tiers/rough/byPart/middle/tongue/rowsUnderTheTop/0: 67 -> 61
+    /tiers/rough/byPart/middle/tongue/rowsUnderTheTop/1: 74 -> 70
+    /tiers/rough/byPart/middle/upperTeeth/lumMedian: 168.3 -> 157.0
+    /tiers/rough/byPart/middle/upperTeeth/pxAColumn: 26.5 -> 21.0
+    /tiers/rough/byPart/middle/upperTeeth/rowsUnderTheTop/0: 1 -> 0
+    /tiers/rough/byPart/middle/upperTeeth/rowsUnderTheTop/1: 27 -> 25
+    /tiers/rough/hAtTheLeftQuarterPx: 56.0 -> 46.0
+    /tiers/rough/hAtTheMiddlePx: 73.0 -> 69.0
+    /tiers/rough/hOverTheWidthAtEachTenth/0: 0.199 -> 0.126
+    /tiers/rough/hOverTheWidthAtEachTenth/1: 0.229 -> 0.163
+    /tiers/rough/hOverTheWidthAtEachTenth/2: 0.264 -> 0.196
+    /tiers/rough/hOverTheWidthAtEachTenth/3: 0.294 -> 0.226
+    /tiers/rough/hOverTheWidthAtEachTenth/4: 0.316 -> 0.256
+    /tiers/rough/hOverTheWidthAtEachTenth/5: 0.312 -> 0.274
+    /tiers/rough/hOverTheWidthAtEachTenth/6: 0.303 -> 0.263
+    /tiers/rough/hOverTheWidthAtEachTenth/7: 0.299 -> 0.259
+    /tiers/rough/hOverTheWidthAtEachTenth/8: 0.277 -> 0.241
+    /tiers/rough/leftQuarterOverMiddle: 0.767 -> 0.667
+    /tiers/rough/tallestAtShareOfTheWidth: 0.552 -> 0.617
+    /tiers/rough/theDarkPiecePx: 4782 -> 5687
+    /tiers/rough/theOutline/heightAtTheLeftQuarterPx: 58.0 -> 51.0
+    /tiers/rough/theOutline/heightAtTheMiddlePx: 75.0 -> 71.0
+    /tiers/rough/theOutline/heightOverTheWidthAtEachTenth/0: 0.221 -> 0.144
+    /tiers/rough/theOutline/heightOverTheWidthAtEachTenth/1: 0.247 -> 0.174
+    /tiers/rough/theOutline/heightOverTheWidthAtEachTenth/2: 0.268 -> 0.207
+    /tiers/rough/theOutline/heightOverTheWidthAtEachTenth/3: 0.299 -> 0.23
+    /tiers/rough/theOutline/heightOverTheWidthAtEachTenth/4: 0.325 -> 0.263
+    /tiers/rough/theOutline/heightOverTheWidthAtEachTenth/5: 0.316 -> 0.281
+    /tiers/rough/theOutline/heightOverTheWidthAtEachTenth/6: 0.312 -> 0.267
+    /tiers/rough/theOutline/heightOverTheWidthAtEachTenth/7: 0.303 -> 0.263
+    /tiers/rough/theOutline/heightOverTheWidthAtEachTenth/8: 0.286 -> 0.252
+    /tiers/rough/theOutline/inThePictureItWasReadOn/leftQuarter/columns/0: 46 -> 115
+    /tiers/rough/theOutline/inThePictureItWasReadOn/leftQuarter/columns/1: 60 -> 131
+    /tiers/rough/theOutline/inThePictureItWasReadOn/leftQuarter/lowestRow: 192.0 -> 176.0
+    /tiers/rough/theOutline/inThePictureItWasReadOn/leftQuarter/topRow: 135.0 -> 126.0
+    /tiers/rough/theOutline/inThePictureItWasReadOn/middle/columns/0: 108 -> 187
+    /tiers/rough/theOutline/inThePictureItWasReadOn/middle/columns/1: 122 -> 204
+    /tiers/rough/theOutline/inThePictureItWasReadOn/middle/lowestRow: 214.0 -> 210.0
+    /tiers/rough/theOutline/leftQuarterOverMiddle: 0.773 -> 0.718
+    /tiers/rough/widthPx: 231 -> 270
+    /what: "Reader rq3 on sheet m290 (STATED there): H, the height from the opening's top down to the lower end of the dark (Lum = 0.2126 R + 0.7152 G + 0.0722 B under 40), is on the copy tallest at 0.23 of the dark's width from its left end and there 1.41 times H at the middle; in all eight cells that share was 0.73 to 0.86 and the tallest column lay at or right of the middle. On the copy \"under the dark stand a lit tongue and a row of lower teeth; they are not in H\". The bar is the lead's (B4122 (2)): H at the left quarter over H at the middle at least theBarAtLeast, both tiers; \"met\" is written per tier and the tool ends with 1 where a tier is under it.  The reading, the same on the copy and on both tiers' lit stills (the seat's eye, 13.3 degrees upright, 1280 by 720): the opening is read as opening_row.py reads it (on the copy the teeth and the dark inside copyMouthBox, on a tier the px of the mouth's own parts by the pair's paint; the one piece that holds the upper row). The dark is the largest one piece of px under darkUnderLum inside it; W is that piece's width in columns; H in a column is from the opening's topmost px there to the dark piece's lowest px there. Written: the median of H over the columns from leftQuarter[0] to leftQuarter[1] of W, the same over middle[0] to middle[1], their share (the row), the tallest column's place, and H over W at each tenth of W. Beside it, so that a reader can tell the lips' outline from what stands lit inside it: the outline's own share (a column's height from the opening's topmost to its lowest px, the same two places, with the columns and the top and lowest rows where it was read, in the px of the picture read: the copy's own, or the still's cut, which starts at x 400, y 330 of the still; on the copy the outline is opening_row.py's reading, teeth and px under its copyDarkUnderLum, which holds the lit tongue and the lower teeth between them), and on the tiers which parts' px stand in the column at the left quarter and at the middle (rows under the opening's top, median Lum), the px of the lower teeth in sight and the tongue's px with their median Lum. The copy is seen from the front and the still from the seat, 17.8 degrees to one side (opening_row.py says so too).  WHOSE THE ROW IS (lead's B4139 (2), as traced on the placed pair at c205415c, scratch/opening_form_points.py): the lips' outline does not make the difference at the middle (its own share: the copy 0.91, film 0.85, rough 0.77); the copy has a lit tongue and the lower row filling the lower half of the opening where the tiers are dark down to the lower lip. The tongue's place and the lower row's place are the first mouth's; the tongue's shade is the light's; the 0.2 of mouthLowerDown at the laugh is the faces'. The head's builder draws no trial for this row; his of it is the rough's outline at the left quarter (0.77 against film's 0.85). Writes \"zero +changes\" only when git status is empty. " -> "Reader rq3 on sheet m290 (STATED there): H, the height from the opening's top down to the lower end of the dark (Lum = 0.2126 R + 0.7152 G + 0.0722 B under 40), is on the copy tallest at 0.23 of the dark's width from its left end and there 1.41 times H at the middle; in all eight cells that share was 0.73 to 0.86 and the tallest column lay at or right of the middle. On the copy \"under the dark stand a lit tongue and a row of lower teeth; they are not in H\". The bar is the lead's (B4122 (2)): H at the left quarter over H at the middle at least theBarAtLeast, both tiers; \"met\" is written per tier and the tool ends with 1 where a tier is under it.  The reading, the same on the copy and on both tiers' lit stills (the seat's eye, 13.3 degrees upright, 1280 by 720): the opening is read as opening_row.py reads it (on the copy the teeth and the dark inside copyMouthBox, on a tier the px of the mouth's own parts by the pair's paint; the one piece that holds the upper row). The dark is the largest one piece of px under darkUnderLum inside it; W is that piece's width in columns; H in a column is from the opening's topmost px there to the dark piece's lowest px there. Written: the median of H over the columns from leftQuarter[0] to leftQuarter[1] of W, the same over middle[0] to middle[1], their share (the row), the tallest column's place, and H over W at each tenth of W. Beside it, so that a reader can tell the lips' outline from what stands lit inside it: the outline's own share (a column's height from the opening's topmost to its lowest px, the same two places, with the columns and the top and lowest rows where it was read, in the px of the picture read: the copy's own, or the still's cut, which starts at upper_lip_row.py's cut's x0, y0 of the still; on the copy the outline is opening_row.py's reading, teeth and px under its copyDarkUnderLum, which holds the lit tongue and the lower teeth between them), and on the tiers which parts' px stand in the column at the left quarter and at the middle (rows under the opening's top, median Lum), the px of the lower teeth in sight and the tongue's px with their median Lum. The copy is seen from the front and the still from the seat, 17.8 degrees to one side (opening_row.py says so too).  WHOSE THE ROW IS (lead's B4139 (2), as traced on the placed pair at c205415c, scratch/opening_form_points.py): the lips' outline does not make the difference at the middle (its own share: the copy 0.91, film 0.85, rough 0.77); the copy has a lit tongue and the lower row filling the lower half of the opening where the tiers are dark down to the lower lip. The tongue's place and the lower row's place are the first mouth's; the tongue's shade is the light's; the 0.2 of mouthLowerDown at the laugh is the faces'. The head's builder draws no trial for this row; his of it is the rough's outline at the left quarter (0.77 against film's 0.85). Writes \"zero +changes\" only when git status is empty. "
+opening_row.json: 34 leaves, 2 left out as the making's own, 14 differ
+    /met/film: true -> false
+    /met/rough: true -> false
+    /tiers/film/blendPxTakenIn: 5191 -> 5278
+    /tiers/film/greatestHeightAsAShareOfTheWidth: 0.252 -> 0.216
+    /tiers/film/heightAtTheMiddleAsAShareOfTheWidth: 0.239 -> 0.202
+    /tiers/film/heightAtTheMiddleWithoutTheBlendPx: 73 -> 72
+    /tiers/film/heightAtTheUpperRowsMiddlePx: 73 -> 72
+    /tiers/film/widthPx: 305 -> 356
+    /tiers/rough/blendPxTakenIn: 6967 -> 7860
+    /tiers/rough/greatestHeightAsAShareOfTheWidth: 0.256 -> 0.224
+    /tiers/rough/heightAtTheMiddleAsAShareOfTheWidth: 0.256 -> 0.222
+    /tiers/rough/heightAtTheMiddleWithoutTheBlendPx: 40 -> 39
+    /tiers/rough/heightAtTheUpperRowsMiddlePx: 77 -> 76
+    /tiers/rough/widthPx: 301 -> 343
+outline_px.x_against_n.json: 26 leaves, 2 left out as the making's own, 10 differ
+    /cutPx/0: 400 -> 300
+    /rows/film/allTheSkinAgainstTheMouthsParts/pxOfTheOpeningBeforeAndAfter/0: 14666 -> 15215
+    /rows/film/allTheSkinAgainstTheMouthsParts/pxOfTheOpeningBeforeAndAfter/1: 14666 -> 15215
+    /rows/film/theSkinBeforeTheLine/pxBeforeAndAfter/0: 15291 -> 16337
+    /rows/film/theSkinBeforeTheLine/pxBeforeAndAfter/1: 15291 -> 16337
+    /rows/rough/allTheSkinAgainstTheMouthsParts/pxOfTheOpeningBeforeAndAfter/0: 12896 -> 14964
+    /rows/rough/allTheSkinAgainstTheMouthsParts/pxOfTheOpeningBeforeAndAfter/1: 12896 -> 14964
+    /rows/rough/theSkinBeforeTheLine/pxBeforeAndAfter/0: 13626 -> 16000
+    /rows/rough/theSkinBeforeTheLine/pxBeforeAndAfter/1: 13626 -> 16000
+    /what: "The lips' outline at the laugh's still, from the seat's eye at 13.3 degrees (lead's B3084 (2): it shifts by no more than 2 px anywhere). Read on the two paints, in the cut x 400-880, y 330-690: the opening is the px of the mouth's own parts (upper row, lower row, parts 3, 4 and 5 in the paint's colours). Two outlines, both written: the edge of that opening (the edge of all the head's skin against the mouth's parts, the skin behind the line counted as skin), and the edge of the opening with the px that have blue in them (the edge of the skin BEFORE the line). The shift is the greatest distance in px from a px of one still's edge to the nearest px of the other still's edge, both ways; the px of the edge that lie on the cut's rim are left out. The bar is the lead's: no more than barPx on either outline, both tiers. With a sixth word (lead's B3121 (7): a corner trial with the limit lifted inside the two corner boxes alone) the bar is read on the px of the edges outside the boxes named, and the shift inside the boxes is written beside it with no bar; the boxes are written into the record. With a seventh word, a JSON of {outline's name: px} (lead's B3316 (1): where a point of the line hangs and the mend is meant to move it, the outline of the skin before the line may read up to 6.0 px inside the box x 557 to 576 of the still, on both tiers; outside it 2.0 stands; the first outline stays 2.0 everywhere): an outline named there is read outside the boxes against the bar and inside the boxes against the px named; an outline not named there is read whole against the bar, the boxes or no. With an eighth word, the work of lip_crest_lit.sh on the base in hand (lead's B3422 (2): the second outline stays NOT MET by name against the pair before and is waited for from no trial; the same line is printed against the base in hand beside it), both outlines are read once more against that base, whole and (with boxes) outside and inside them, and written under againstTheBaseInHand with no bar of their own: no bar and no box moves. With OUTLINE_BY_FACE=1 (lead's B3669 (1)) the cut and the boxes are not carried to another game's still as they were laid: each is cut again, a tier, by the face's own place on the still of the pair before (face_place.py: the mouth's corners and the upper row's ends found on that tier's paint), and the places and the cut and boxes as cut are written into the record. No bar moves. Without it nothing changes. With OUTLINE_BAND_ON_BEFORE=1 (lead's B3730 (2): \"on c the outline's first line is read over the band, the band's px counted as inside the mouth, so a step that takes the band away is not read as the lip moving\") the px of the band on the still of the pair before (band_px.py: over the upper row, the head's skin behind the lips, on the loop and seen from behind, with the mixed px of the edges between) are counted into the opening of the FIRST outline on that still alone. The second outline, the trial's still and the base in hand's are read as before. No bar moves. Without it nothing changes." -> "The lips' outline at the laugh's still, from the seat's eye at 13.3 degrees (lead's B3084 (2): it shifts by no more than 2 px anywhere). Read on the two paints, in the cut x 300-880, y 330-690 (x 400-880 till the lead's B4975 (1): the opening runs on to x 349 on film and 358 on rough, and the outline left of x 400 was read by nothing): the opening is the px of the mouth's own parts (upper row, lower row, parts 3, 4 and 5 in the paint's colours). Two outlines, both written: the edge of that opening (the edge of all the head's skin against the mouth's parts, the skin behind the line counted as skin), and the edge of the opening with the px that have blue in them (the edge of the skin BEFORE the line). The shift is the greatest distance in px from a px of one still's edge to the nearest px of the other still's edge, both ways; the px of the edge that lie on the cut's rim are left out. The bar is the lead's: no more than barPx on either outline, both tiers. With a sixth word (lead's B3121 (7): a corner trial with the limit lifted inside the two corner boxes alone) the bar is read on the px of the edges outside the boxes named, and the shift inside the boxes is written beside it with no bar; the boxes are written into the record. With a seventh word, a JSON of {outline's name: px} (lead's B3316 (1): where a point of the line hangs and the mend is meant to move it, the outline of the skin before the line may read up to 6.0 px inside the box x 557 to 576 of the still, on both tiers; outside it 2.0 stands; the first outline stays 2.0 everywhere): an outline named there is read outside the boxes against the bar and inside the boxes against the px named; an outline not named there is read whole against the bar, the boxes or no. With an eighth word, the work of lip_crest_lit.sh on the base in hand (lead's B3422 (2): the second outline stays NOT MET by name against the pair before and is waited for from no trial; the same line is printed against the base in hand beside it), both outlines are read once more against that base, whole and (with boxes) outside and inside them, and written under againstTheBaseInHand with no bar of their own: no bar and no box moves. With OUTLINE_BY_FACE=1 (lead's B3669 (1)) the cut and the boxes are not carried to another game's still as they were laid: each is cut again, a tier, by the face's own place on the still of the pair before (face_place.py: the mouth's corners and the upper row's ends found on that tier's paint), and the places and the cut and boxes as cut are written into the record. No bar moves. Without it nothing changes. With OUTLINE_BAND_ON_BEFORE=1 (lead's B3730 (2): \"on c the outline's first line is read over the band, the band's px counted as inside the mouth, so a step that takes the band away is not read as the lip moving\") the px of the band on the still of the pair before (band_px.py: over the upper row, the head's skin behind the lips, on the loop and seen from behind, with the mixed px of the edges between) are counted into the opening of the FIRST outline on that still alone. The second outline, the trial's still and the base in hand's are read as before. No bar moves. Without it nothing changes."
+upper_lip_row.json: 73 leaves, 3 left out as the making's own, 31 differ
+    /notMet/0: "film: 10 of 253 columns of the upper row hold a seam (a px under Lum 40 in the band over the teeth) against the copy's 0 of 132" -> "film: 18 of 261 columns of the upper row hold a seam (a px under Lum 40 in the band over the teeth) against the copy's 0 of 132"
+    /notMet/1: "rough: 34 of 254 columns of the upper row hold a seam (a px under Lum 40 in the band over the teeth) against the copy's 0 of 132" -> "rough: 40 of 262 columns of the upper row hold a seam (a px under Lum 40 in the band over the teeth) against the copy's 0 of 132"
+    /reads/cut/0: 400 -> 300
+    /tiers/film/bandPx: 3795 -> 4176
+    /tiers/film/bandTallPx: 15 -> 16
+    /tiers/film/columnsWithAPxUnderLum25InTheBand: 2 -> 7
+    /tiers/film/columnsWithASeam: 10 -> 18
+    /tiers/film/columnsWithTheUpperRow: 253 -> 261
+    /tiers/film/leastLumInTheBand: 21.5 -> 15.8
+    /tiers/film/litLevelLum: 86.2 -> 85.2
+    /tiers/film/pxFromTheTeethsTopToTheFirstUpperLipShowing/mean: 1.29 -> 1.35
+    /tiers/film/pxFromTheTeethsTopToTheFirstUpperLipShowing/meanAsAShareOfTheRowsWidth: 0.0051 -> 0.0052
+    /tiers/film/seamPx: 12 -> 21
+    /tiers/film/seamPxMeanOverTheColumnsThatHoldIt: 1.2 -> 1.17
+    /tiers/film/share: 0.91 -> 0.913
+    /tiers/film/theUpperRowsWidthPx: 253 -> 261
+    /tiers/film/upperLipShowingPx: 3455 -> 3813
+    /tiers/rough/bandPx: 3810 -> 4192
+    /tiers/rough/bandTallPx: 15 -> 16
+    /tiers/rough/columnsWithAPxUnderLum25InTheBand: 19 -> 23
+    /tiers/rough/columnsWithASeam: 34 -> 40
+    /tiers/rough/columnsWithTheUpperRow: 254 -> 262
+    /tiers/rough/litLevelLum: 87.2 -> 85.9
+    /tiers/rough/pxFromTheTeethsTopToTheFirstUpperLipShowing/greatest: 4 -> 6
+    /tiers/rough/pxFromTheTeethsTopToTheFirstUpperLipShowing/mean: 1.26 -> 1.35
+    /tiers/rough/pxFromTheTeethsTopToTheFirstUpperLipShowing/meanAsAShareOfTheRowsWidth: 0.0049 -> 0.0052
+    /tiers/rough/seamPx: 54 -> 62
+    /tiers/rough/seamPxMeanOverTheColumnsThatHoldIt: 1.59 -> 1.55
+    /tiers/rough/share: 0.916 -> 0.915
+    /tiers/rough/theUpperRowsWidthPx: 255 -> 263
+    /tiers/rough/upperLipShowingPx: 3491 -> 3837
