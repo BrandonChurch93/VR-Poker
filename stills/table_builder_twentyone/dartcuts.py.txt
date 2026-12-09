@@ -1,0 +1,24 @@
+# The darts' cuts (the first builder's order of 12:06 AM, Dec 9, 2026): a box out of each whole still, no label
+# drawn in, JPEG quality 90 by PIL from the page's PNG. The whole stills stay on the machine (each may hold a head).
+# python3 /home/user/probes/dartcuts.py
+import json, hashlib
+from PIL import Image
+D = '/home/user/stills/darts1bcf/'; O = '/home/user/stills/dartscuts/'
+BOX = {'alone': (1040, 520, 1700, 1010), 'afterrocket': (1100, 540, 1620, 960)}
+NOTE = {'alone': 'night.first seed 2, shop.buy:darts pressed at tick 30; the first tick the three darts are off their way: 472; they lie on the felt at (0.2000, 0.1500), (0.2200, 0.1500), (0.2400, 0.1500)',
+        'afterrocket': 'night.first seed 2, shop.buy:bottle_rocket pressed at tick 30, shop.buy:darts at tick 533 (by the floor, 13 places tried of 13); the first tick the three darts are off their way: 1005; they lie on the boards at (0.3320, 0.8600), (0.3520, 0.8600), (0.3720, 0.8600)'}
+sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
+for name in ('alone', 'afterrocket'):
+    for tier in ('film', 'rough'):
+        src = D + f'{name}.{tier}.png'
+        im = Image.open(src).convert('RGB')
+        cut = im.crop(BOX[name])
+        out = O + f'darts.{name}.{tier}.cut.jpg'
+        cut.save(out, 'JPEG', quality=90)
+        whole = json.load(open(src + '.record.json'))
+        rec = {'what': 'a cut of a whole still; no label drawn in; no head in the box (STATED from my own look)', 'agent': 'table_builder_twentyone',
+               'whole': {'file': src, 'sha256': sha(src), 'px': list(im.size), 'commitFull': whole['commitFull'], 'changes': whole['changes'], 'tier': whole['tier'], 'format': whole['format'], 'startTick': whole['startTick'], 'takeSha256': whole['takeSha256'], 'head': whole['head'], 'drawSeconds': whole['drawSeconds'], 'made': whole['made']},
+               'box': {'left': BOX[name][0], 'top': BOX[name][1], 'right': BOX[name][2], 'bottom': BOX[name][3]}, 'px': list(cut.size), 'scale': 1, 'jpegQuality': 90,
+               'take': NOTE[name], 'cut': {'file': out.split('/')[-1], 'bytes': __import__('os').path.getsize(out), 'sha256': sha(out)}, 'script': 'python3 /home/user/probes/dartcuts.py', 'headset': 'UNKNOWN'}
+        json.dump(rec, open(out + '.record.json', 'w'), indent=1)
+        print(out, cut.size, rec['cut']['bytes'], rec['cut']['sha256'])

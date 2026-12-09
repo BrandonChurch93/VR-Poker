@@ -1,0 +1,57 @@
+{
+ "what": "a cut of a whole still; no label drawn in; no head in the box (STATED from my own look)",
+ "agent": "table_builder_twentyone",
+ "whole": {
+  "file": "/home/user/stills/darts1bcf/alone.rough.png",
+  "sha256": "2464b66288efd323f94c3f8ff62b4f326fab97cddf1744997619a1d5d38f4172",
+  "px": [
+   2720,
+   1530
+  ],
+  "commitFull": "1bcf90b0438f826b79f7fb24be65012ed4458f21",
+  "changes": 0,
+  "tier": "rough",
+  "format": {
+   "width": 2720,
+   "height": 1530,
+   "name": "seatStill"
+  },
+  "startTick": 472,
+  "takeSha256": "92035ca1891e9d3eeef975b0b31ee62c7a92aff9b252dc041308a378265eccef",
+  "head": {
+   "p": [
+    0,
+    1.2,
+    0.898
+   ],
+   "q": [
+    -0.2579426222802472,
+    -0.13761329494701288,
+    -0.0371460666584115,
+    0.9555879626684426
+   ]
+  },
+  "drawSeconds": 19.443725844,
+  "made": "Dec 9, 2026, 12:13 AM MT"
+ },
+ "box": {
+  "left": 1040,
+  "top": 520,
+  "right": 1700,
+  "bottom": 1010
+ },
+ "px": [
+  660,
+  490
+ ],
+ "scale": 1,
+ "jpegQuality": 90,
+ "take": "night.first seed 2, shop.buy:darts pressed at tick 30; the first tick the three darts are off their way: 472; they lie on the felt at (0.2000, 0.1500), (0.2200, 0.1500), (0.2400, 0.1500)",
+ "cut": {
+  "file": "darts.alone.rough.cut.jpg",
+  "bytes": 88032,
+  "sha256": "92b219a421aeb7cb7d71a11cd358bee4ddfe32b9271d104a6c06c3a060da36ca"
+ },
+ "script": "python3 /home/user/probes/dartcuts.py",
+ "headset": "UNKNOWN"
+}
