@@ -1,0 +1,34 @@
+The camera's step: reach and print room, by sums before the build (hands_unit_twentyfive, Dec 9, 2026). night.later, no draw.
+
+== the print's room on the player's side (probe5), seeds 1987 2 5 9 ==
+seed 1987: 1 cm cells clear of every outline by 69 mm: 277; whole on the felt by 69 mm: 15; roomiest 0.150,0.410 with 8 mm to spare (house_card)
+seed 2: 1 cm cells clear of every outline by 69 mm: 277; whole on the felt by 69 mm: 15; roomiest 0.150,0.410 with 8 mm to spare (house_card)
+seed 5: 1 cm cells clear of every outline by 69 mm: 277; whole on the felt by 69 mm: 15; roomiest 0.150,0.410 with 8 mm to spare (house_card)
+seed 9: 1 cm cells clear of every outline by 69 mm: 277; whole on the felt by 69 mm: 15; roomiest 0.150,0.410 with 8 mm to spare (house_card)
+
+== the camera as taken, lens on each aim, least wrist bend (probe3, probe4), seed 1987 ==
+right: lens in hand 0.013,0.149,0.989; left: 0.470,0.132,0.873
+right, reach<=0.54, any print: Donnie 47.8 deg at -0.060,0.920,0.570 (print 0.209 m outside the felt); Vince 51.9; Sal 107.5; middle 72.5
+left, reach<=0.54, any print: Donnie 17.4 at -0.360,0.980,0.570; Vince 85.4; Sal 75.5; middle 43.4
+print over clear felt: places 44 (Donnie), 40 (Vince), 44 (Sal), 28 (middle); with reach<=0.54: 0; with bend<=75: 0; both hands
+right least bend there: Donnie 88.8 (reach 0.599), Vince 115.8, Sal 114.2, middle 88.9; left: 106.5, 104.5, 100.4, 94.9
+
+== the camera turned in the hand about its own up (probe6), seed 1987 ==
+right camera turned in the hand about its own up by 0 lens at Donnie (reach <= 0.54): null places ok 44 of them reach<=0.54 0 bend<=75 0 both 0
+right camera turned in the hand about its own up by 0 lens at middle (reach <= 0.54): null places ok 28 of them reach<=0.54 0 bend<=75 0 both 0
+right camera turned in the hand about its own up by 90 lens at Donnie (reach <= 0.54): {"at":"-0.020,0.950,0.360","bent":"10.9","reach":"0.512","up":"18.3","felt":"0.019","clear":"0.002","nearest":"stack.You.1"} places ok 44 of them reach<=0.54 44 bend<=75 44 both 44
+right camera turned in the hand about its own up by 90 lens at middle (reach <= 0.54): null places ok 28 of them reach<=0.54 0 bend<=75 12 both 0
+right camera turned in the hand about its own up by 180 lens at Donnie (reach <= 0.54): {"at":"0.250,1.010,0.360","bent":"49.7","reach":"0.503","up":"19.8","felt":"0.002","clear":"0.010","nearest":"house_card"} places ok 44 of them reach<=0.54 24 bend<=75 24 both 24
+right camera turned in the hand about its own up by 180 lens at middle (reach <= 0.54): null places ok 28 of them reach<=0.54 0 bend<=75 16 both 0
+right camera turned in the hand about its own up by 270 lens at Donnie (reach <= 0.54): null places ok 44 of them reach<=0.54 0 bend<=75 0 both 0
+right camera turned in the hand about its own up by 270 lens at middle (reach <= 0.54): null places ok 28 of them reach<=0.54 0 bend<=75 0 both 0
+left camera turned in the hand about its own up by 0 lens at Donnie (reach <= 0.54): null places ok 44 of them reach<=0.54 0 bend<=75 0 both 0
+left camera turned in the hand about its own up by 0 lens at middle (reach <= 0.54): null places ok 28 of them reach<=0.54 0 bend<=75 0 both 0
+left camera turned in the hand about its own up by 90 lens at Donnie (reach <= 0.54): {"at":"-0.020,0.950,0.360","bent":"16.9","reach":"0.494","up":"18.3","felt":"0.019","clear":"0.002","nearest":"stack.You.1"} places ok 44 of them reach<=0.54 20 bend<=75 20 both 20
+left camera turned in the hand about its own up by 90 lens at middle (reach <= 0.54): null places ok 28 of them reach<=0.54 0 bend<=75 5 both 0
+left camera turned in the hand about its own up by 180 lens at Donnie (reach <= 0.54): {"at":"0.000,1.070,0.380","bent":"71.3","reach":"0.537","up":"11.8","felt":"0.002","clear":"0.005","nearest":"house_card"} places ok 44 of them reach<=0.54 6 bend<=75 38 both 4
+left camera turned in the hand about its own up by 180 lens at middle (reach <= 0.54): null places ok 28 of them reach<=0.54 0 bend<=75 20 both 0
+left camera turned in the hand about its own up by 270 lens at Donnie (reach <= 0.54): null places ok 44 of them reach<=0.54 0 bend<=75 0 both 0
+left camera turned in the hand about its own up by 270 lens at middle (reach <= 0.54): null places ok 28 of them reach<=0.54 0 bend<=75 16 both 0
+
+== the held camera and the drawn tips (probe), seed 1987 ==
