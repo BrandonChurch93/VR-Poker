@@ -12,6 +12,7 @@ import { kindOf } from "../../table/kinds";
 import { TABLE } from "../../table/layout";
 import { START_FILL } from "../../table/setup";
 import type { Clip } from "./man";
+import { SALS_PLACE } from "./moneyway";
 
 export type SipWorld = Readonly<FaceWorld> & { things?: { list?: readonly Thing[] } };
 
@@ -127,7 +128,7 @@ export interface SipRig {
    * side of the glass in one drawn step where an action cuts a sip that was reaching for it (83.1 mm of the
    * wrist, tests/scene.sal.walkhome-cutters).
    */
-  clearStandingGlass(world: SipWorld, towardGrip?: boolean | number): boolean;
+  clearStandingGlass(world: SipWorld, towardGrip?: boolean | number, justCut?: boolean): boolean;
   /** B1038 (1): routes Sal's empty left hand over/around `glass.Sal` on the felt during cut-sip release into another action. */
   /**
    * `eased` (0 to 1, given by a walk home that the state names, B2105): how much of the clearance is asked
@@ -138,13 +139,17 @@ export interface SipRig {
    * 265 mm) instead of ending at 115 mm. Without it: as before.
    */
   clearGlassOnRelease(world: SipWorld, weight: number, eased?: number): void;
-  /** B1344 (3): keeps Sal's right forearm, cuff, and hand clear of standing `roll.Sal.0` and `stack.Sal.*` on the felt. Returns true if moved. */
+  /**
+   * B1344 (3): keeps Sal's right forearm, cuff, and hand clear of standing `roll.Sal.0` and `stack.Sal.*` on the
+   * felt, and of a stack he has won (it keeps the other man's id) standing in his stacks' place (B3169 (3)).
+   * Returns true if moved.
+   */
   /**
    * `onWay` (the lead's B2905 (A); moneyway.ts): stacks of his and his roll that do not stand on the table on this
    * tick, each at the place it will stand or stood, read as if they stood there. With none given the clear is as
    * it was, to the last bit.
    */
-  clearRightStandingProps(world: SipWorld, onWay?: readonly { id: string; p: readonly number[]; q: readonly number[] }[], did?: RightClear): boolean;
+  clearRightStandingProps(world: SipWorld, onWay?: readonly { id: string; kind: string; p: readonly number[]; q: readonly number[] }[], did?: RightClear): boolean;
   /**
    * Lays a clear on his right arm by its two numbers (the lead's B2905 (A)): the hand is lifted `lift` metres
    * straight up and the elbow swivelled by `pl`, as the clear itself does it, and the hand keeps its turn in the
@@ -922,7 +927,7 @@ export const makeSipRig = (
       }
       root.updateMatrixWorld(true);
     },
-    clearStandingGlass(world, towardGrip = false) {
+    clearStandingGlass(world, towardGrip = false, justCut = false) {
       const gripShare = typeof towardGrip === "number" ? (Number.isFinite(towardGrip) ? Math.max(0, Math.min(1, towardGrip)) : 0) : towardGrip ? 1 : 0;
       if (!upper || !fore || !hand || handLPacks.length === 0) return false;
       const list = world.things?.list;
@@ -966,7 +971,13 @@ export const makeSipRig = (
       let maxIn = 0;
       let maxTopInY = 0;
       const safeRSq = safeR * safeR;
-      const measure = (): void => {
+      // How deep the deepest point of his left arm's skin stands in the glass (`maxIn`) and how far under its
+      // top (`maxTopInY`). `anyIn`: what a try of stage 1 asks, which is only whether any point is still more
+      // than 0.1 mm inside; it stops at the first one found and places no more points, and its two numbers
+      // are read by nobody (a try that clears returns; where none clears the arm is put back and measured
+      // whole). The tries that found him still in measured every point to the end (the lead's B3371, B3811:
+      // 0.165 ms a draw in the dearest 1,000 ticks of seed 2's night, film).
+      const measure = (anyIn = false): void => {
         maxIn = 0;
         maxTopInY = 0;
         for (let pi = 0; pi < handLPacks.length; pi++) {
@@ -1026,6 +1037,7 @@ export const makeSipRig = (
             const inR = safeR - Math.sqrt(rSq);
             const depth = inR < inY ? inR : inY;
             if (depth > maxIn) maxIn = depth;
+            if (anyIn && maxIn > 1e-4) return;
             const topY = safeHalfY - dy;
             if (topY > maxTopInY) maxTopInY = topY;
           }
@@ -1034,6 +1046,9 @@ export const makeSipRig = (
 
       measure();
       if (maxIn <= 1e-4) return false;
+      // The first measure's two numbers, for stage 2 (see "Restore before Stage 2"). Kept inside this call only.
+      const firstIn = maxIn;
+      const firstTopInY = maxTopInY;
 
       hand.getWorldPosition(_pHandOrig);
       hand.getWorldQuaternion(_qHandOrig);
@@ -1055,7 +1070,7 @@ export const makeSipRig = (
           hand.parent!.getWorldQuaternion(_qParent);
           hand.quaternion.copy(_qParent).invert().multiply(_qHandOrig);
           upper.updateMatrixWorld(true);
-          measure();
+          measure(true);
           if (maxIn <= 1e-4) {
             clearedLift = lift;
             break;
@@ -1075,7 +1090,7 @@ export const makeSipRig = (
             hand.parent!.getWorldQuaternion(_qParent);
             hand.quaternion.copy(_qParent).invert().multiply(_qHandOrig);
             upper.updateMatrixWorld(true);
-            measure();
+            measure(true);
             if (maxIn <= 1e-4) hi = mid;
             else lo = mid;
           }
@@ -1094,7 +1109,11 @@ export const makeSipRig = (
         fore.quaternion.copy(_qForeOrig);
         hand.quaternion.copy(_qHandLocalOrig);
         upper.updateMatrixWorld(true);
-        measure();
+        // His arm is as it came in (the three turns copied back), so its measure is the first measure's again:
+        // the two numbers are taken from it and the points are not placed a second time (the lead's B3811;
+        // on the three nights every such measure gave the first one's two numbers to the bit).
+        maxIn = firstIn;
+        maxTopInY = firstTopInY;
       }
 
       // Stage 2: smooth hand clearance when elbow swivel alone cannot clear the glass.
@@ -1131,7 +1150,14 @@ export const makeSipRig = (
         const py0 = uReach;
         const pz0 = -Math.SQRT1_2 * (1 - uReach);
         const pn = Math.hypot(px0, py0, pz0) || 1;
-        const gm = gripShare * u;
+        // The grip's weight in the push. On the step a reaching sip is cut and the two after it (`justCut`; the
+        // mix's shares there are 0.978, 0.910, 0.800 of 9 steps) the weight keeps the share until his hand is
+        // past the glass (0.16 where `u` has 0.04), so the push is continuous with the sip's own guard the
+        // step before (share 1): by `u` from the cut's step the direction changed its side in one step where
+        // his chest stood low (tests/scene.sal.walkhome-seeds: 66.2 mm on seed 8, the seventh cutter, a sip
+        // cut at its step 8). From the third step after the cut, and where nothing was cut, share x `u` as it
+        // stood, to the bit: the ninth cutter needs the turn there (67.0 mm over his own with the weight kept).
+        const gm = gripShare * (justCut ? Math.max(0, Math.min(1, (nearDx + 0.16) / 0.12)) : u);
         const bx = (px0 / pn) * (1 - gm) + (gx0 / gn) * gm;
         const by = (py0 / pn) * (1 - gm) + (gy0 / gn) * gm;
         const bz = (pz0 / pn) * (1 - gm) + (gz0 / gn) * gm;
@@ -1268,7 +1294,7 @@ export const makeSipRig = (
       handR.quaternion.copy(_qParent).invert().multiply(_qHandOrig);
       upperR.updateMatrixWorld(true);
     },
-    clearRightStandingProps(world: SipWorld, onWay?: readonly { id: string; p: readonly number[]; q: readonly number[] }[], did?: RightClear): boolean {
+    clearRightStandingProps(world: SipWorld, onWay?: readonly { id: string; kind: string; p: readonly number[]; q: readonly number[] }[], did?: RightClear): boolean {
       if (did) {
         did.pl = -1;
         did.lift = 0;
@@ -1317,7 +1343,9 @@ export const makeSipRig = (
           if (py + rollHY > maxY) maxY = py + rollHY;
           if (pz - rollR < minZ) minZ = pz - rollR;
           if (pz + rollR > maxZ) maxZ = pz + rollR;
-        } else if (t.id.startsWith("stack.Sal.")) {
+        } else if (t.id.startsWith("stack.Sal.") || (t.kind === "stack" && t.p[0] >= SALS_PLACE.x0 && t.p[0] <= SALS_PLACE.x1 && t.p[2] >= SALS_PLACE.z0 && t.p[2] <= SALS_PLACE.z1)) {
+          // A stack of his wherever it stands, and a stack he has won (it keeps the other man's id) standing in
+          // his stacks' place (the lead's B3077 (2), B3169 (3)).
           const px = t.p[0], py = t.p[1], pz = t.p[2];
           if (
             aMaxX < px - stackBoundR || aMinX > px + stackBoundR ||
@@ -1343,7 +1371,12 @@ export const makeSipRig = (
         _stackInvPool[si]!.set(s.q[0], s.q[1], s.q[2], s.q[3]).invert();
       }
 
-      const measurePen = (): number => {
+      // How deep the deepest point of his right arm's skin stands in the roll or a stack. `anyIn`: what a try
+      // of the elbow or of the lift asks, which is only whether any point is still inside; it gets the first
+      // one found, and no more points are placed. The tries that found him still in measured every point to
+      // the end for a depth nobody read (the lead's B3371, B3712: 0.238 ms a draw in the dearest 1,000 ticks
+      // of seed 2's night, film). The first measure of a call is made whole: its depth is `did.pen`.
+      const measurePen = (anyIn = false): number => {
         let maxPen = 0;
         for (let pi = 0; pi < handRPacks.length; pi++) {
           const p = handRPacks[pi]!;
@@ -1400,6 +1433,7 @@ export const makeSipRig = (
                 const penR = rollR - Math.hypot(_vLocalProp.x, _vLocalProp.z);
                 if (penR > 0) {
                   const pen = penY < penR ? penY : penR;
+                  if (anyIn) return pen;
                   if (pen > maxPen) maxPen = pen;
                 }
               }
@@ -1415,6 +1449,7 @@ export const makeSipRig = (
               const qz = stackHZ - Math.abs(_vLocalProp.z);
               if (qz <= 0) continue;
               const pen = qx < qy ? (qx < qz ? qx : qz) : (qy < qz ? qy : qz);
+              if (anyIn) return pen;
               if (pen > maxPen) maxPen = pen;
             }
           }
@@ -1445,7 +1480,7 @@ export const makeSipRig = (
         handR.parent!.getWorldQuaternion(_qParent);
         handR.quaternion.copy(_qParent).invert().multiply(_qHandOrig);
         upperR.updateMatrixWorld(true);
-        return measurePen();
+        return measurePen(true);
       };
 
       // Stage 1: minimal elbow swivel keeping hand_R at exact original world pose (0.00 mm drift).
@@ -1479,7 +1514,7 @@ export const makeSipRig = (
           did.pl = 1.0;
           did.lift = lift;
         }
-        if (measurePen() <= 0) break;
+        if (measurePen(true) <= 0) break;
         lift += 0.008;
       }
       return true;

@@ -181,12 +181,11 @@ describe('sal brow holes and lower-edge bites (B2611/B2617)', () => {
 
   for (const tier of ['film', 'rough'] as const) {
     for (const shot of SHOTS) {
-      const isB2865 = tier === 'rough' && shot.key === 'd210';
-      const runner = isB2865 ? it.fails : it;
-      const title = isB2865
-        ? `NOT MET (B2865): rough d210: close 13.3 deg skin-px inside filled brow outline <= 4.10% of brow px; seat 70 deg <= 7 px guard (measured seat70 rough d210 salR 11px > 7px)`
-        : `${tier} ${shot.key}: close 13.3 deg skin-px inside filled brow outline <= 4.10% of brow px; seat 70 deg <= 7 px guard (850cc105e passes seat guard too)`;
-      runner(title, async () => {
+      // B3896 (1): the rough d210 row stood under an expected-failure mark (B2865: seat70 salR 11 px against 7).
+      // It meets its bars on c833bf2b (three reads: seat70 salR 5 of 98 px, close13 salR 3.03 %, salL 0.87 %), so
+      // the mark is off and the row reads as the other three do. No bar moved.
+      const title = `${tier} ${shot.key}: close 13.3 deg skin-px inside filled brow outline <= 4.10% of brow px; seat 70 deg <= 7 px guard (850cc105e passes seat guard too)`;
+      it(title, async () => {
         const failures: string[] = [];
         const readings: string[] = [];
         const page = await browser.newPage({ viewport: { width: W, height: H } });

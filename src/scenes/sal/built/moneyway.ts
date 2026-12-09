@@ -37,6 +37,9 @@ export interface MoneyOnWay {
   /** How much of it is read, 0 to 1: coming 0 at the tick its path begins and 1 at its end; leaving 1 and 0. */
   share: number;
   coming: boolean;
+  /** The first and the last tick of its path. */
+  t0: number;
+  end: number;
 }
 
 const num = (v: unknown): number => (typeof v === "number" ? v : Number.NaN);
@@ -67,6 +70,8 @@ export const moneyOnWay = (list: readonly Thing[] | undefined, tick: number): re
         q: [0, Math.sin(yaw / 2), 0, Math.cos(yaw / 2)],
         share: 1 - (tick - t0) / (end - t0),
         coming: false,
+        t0,
+        end,
       });
     }
   }
@@ -79,12 +84,30 @@ export const moneyOnWay = (list: readonly Thing[] | undefined, tick: number): re
       const at = pathAt(laid, t, end);
       if (!Number.isFinite(at.p[0]) || !Number.isFinite(at.p[1]) || !Number.isFinite(at.p[2])) continue;
       const t0 = num(t.data.pathT0);
-      (out ??= []).push({ id: t.id, kind: t.kind, p: at.p, q: at.q, share: (tick - t0) / (end - t0), coming: true });
+      (out ??= []).push({ id: t.id, kind: t.kind, p: at.p, q: at.q, share: (tick - t0) / (end - t0), coming: true, t0, end });
       const k = laid.indexOf(t);
       if (k >= 0) laid[k] = { ...t, p: at.p, q: at.q, where: "table", data: { ...t.data, path: false } };
     }
   }
   return out ?? NONE;
+};
+
+/**
+ * A WAY'S SHARE AS HIS BODY STEPS (the lead's B3224 (2), B3246 (2); Dec 7, 2026). The clear swivels his right
+ * elbow by a thing's share, and a share that goes on every tick moves his elbow on every tick (MEASURED 5.70,
+ * 11.03 and 12.56 mm in one off-step tick, seeds 2, 1987 and 3: the swivel's change, the lift 0 to 0.5 mm of it).
+ * His body does not move between its whole steps (B2864), so the clear reads the share as it stood on his body's
+ * last whole step, and so that his arm has given way BEFORE the thing lands it reads the way as done on his last
+ * whole step at or before the way's end: 0 until his first whole step after the way begins, 1 from his last
+ * whole step at or before its end, evenly between (a leaving thing: 1 down to 0). It changes on his whole steps
+ * alone. `last`: his body's last whole step at or before the tick drawn; `lastOfEnd`: the same for the way's
+ * end. A way with no whole step of his after its first tick is read by the tick, as before.
+ * A closed form of the way and the two ticks: nothing is kept between two drawings.
+ */
+export const moneyShareByStep = (m: MoneyOnWay, last: number, lastOfEnd: number): number => {
+  if (!(lastOfEnd > m.t0)) return m.share;
+  const done = Math.min(1, Math.max(0, (last - m.t0) / (lastOfEnd - m.t0)));
+  return m.coming ? done : 1 - done;
 };
 
 /**

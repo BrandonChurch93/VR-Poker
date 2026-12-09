@@ -1,0 +1,1177 @@
+{
+ "about": "Made by `npx tsx src/scenes/men/sipyaw.tool.ts --cuts --write`. Do not edit by hand. MEASURED on the body files named in `bodies` (sha256), at the look nearest a shoulders' yaw of 0: every sip cut after each step by every action and variant of the list, `drawnStepsRead` drawn steps read after each cut; the hand's points more than `insideMm` mm inside the standing glass's wall or hollow. `gameAndReact` is what can cut a sip; `business` is printed apart.",
+ "insideMm": 2,
+ "drawnStepsRead": 24,
+ "bodies": {
+  "vince-body.rough.glb": "7449c25d72a33951b0c1af7075a15f645423d4268d5b80d254920eaab2fa5b66",
+  "donnie-body.rough.glb": "7244158f065171462b837cba2625546cfe9c9bffc20efd6b90bdc63568b6f62c",
+  "vince-body.film.glb": "291d4e8f5d6b80702d2974e418f91219a4fe7a32b07acb5e4b6d36c89bec6861",
+  "donnie-body.film.glb": "5a7e305471ad24abd21dfc0ea6d3367968fc6dbe3b78808b04974d80732c8737"
+ },
+ "rows": [
+  {
+   "man": "Vince",
+   "tier": "rough",
+   "lookDegrees": 58,
+   "yawAtRest": 0,
+   "gameAndReact": {
+    "cuts": 6592,
+    "cutsInside": 0,
+    "drawnStepsInside": 0,
+    "drawnStepsInWall": 0,
+    "drawnStepsInHollow": 0,
+    "deepestMm": 0,
+    "deepestAt": ""
+   },
+   "business": {
+    "cuts": 1236,
+    "cutsInside": 0,
+    "drawnStepsInside": 0,
+    "drawnStepsInWall": 0,
+    "drawnStepsInHollow": 0,
+    "deepestMm": 0,
+    "deepestAt": ""
+   },
+   "byAction": {
+    "call the ante": {
+     "kind": "game",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "shuffle": {
+     "kind": "game",
+     "cuts": 309,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "deal": {
+     "kind": "game",
+     "cuts": 309,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "take a fold": {
+     "kind": "game",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "deal the draw": {
+     "kind": "game",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "dealer draws": {
+     "kind": "game",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "call for the cards": {
+     "kind": "game",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "read a hand": {
+     "kind": "game",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "push the pot": {
+     "kind": "game",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "gather the cards": {
+     "kind": "game",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "slide stacks back": {
+     "kind": "game",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "break a roll": {
+     "kind": "game",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "offer the keys hand": {
+     "kind": "react",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "take the keys": {
+     "kind": "react",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "take the money": {
+     "kind": "react",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "nudge": {
+     "kind": "react",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "wave it back": {
+     "kind": "react",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "ante": {
+     "kind": "game",
+     "cuts": 309,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "push a bet": {
+     "kind": "game",
+     "cuts": 309,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "call": {
+     "kind": "game",
+     "cuts": 309,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "raise": {
+     "kind": "game",
+     "cuts": 309,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "match the keys": {
+     "kind": "game",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "top up": {
+     "kind": "game",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "take stacks back": {
+     "kind": "game",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "look at his cards": {
+     "kind": "game",
+     "cuts": 309,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "knock": {
+     "kind": "game",
+     "cuts": 309,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "fold": {
+     "kind": "game",
+     "cuts": 309,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "ask for cards": {
+     "kind": "game",
+     "cuts": 309,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "show his cards": {
+     "kind": "game",
+     "cuts": 309,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "pull in the pot": {
+     "kind": "game",
+     "cuts": 309,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "laugh": {
+     "kind": "react",
+     "cuts": 309,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "lean back": {
+     "kind": "react",
+     "cuts": 309,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "lean in": {
+     "kind": "react",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "nod": {
+     "kind": "react",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "good night": {
+     "kind": "react",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "puff his cigar": {
+     "kind": "business",
+     "cuts": 309,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "square the deck": {
+     "kind": "business",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "shoot his cuffs": {
+     "kind": "business",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "smooth his jacket": {
+     "kind": "business",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "fix his hair": {
+     "kind": "business",
+     "cuts": 309,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "play with his chain": {
+     "kind": "business",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "drum the rail": {
+     "kind": "business",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "eat a peanut": {
+     "kind": "business",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "serve": {
+     "kind": "react",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    }
+   },
+   "reads0": true
+  },
+  {
+   "man": "Donnie",
+   "tier": "rough",
+   "lookDegrees": -119,
+   "yawAtRest": 0,
+   "gameAndReact": {
+    "cuts": 6720,
+    "cutsInside": 0,
+    "drawnStepsInside": 0,
+    "drawnStepsInWall": 0,
+    "drawnStepsInHollow": 0,
+    "deepestMm": 0,
+    "deepestAt": ""
+   },
+   "business": {
+    "cuts": 1260,
+    "cutsInside": 0,
+    "drawnStepsInside": 0,
+    "drawnStepsInWall": 0,
+    "drawnStepsInHollow": 0,
+    "deepestMm": 0,
+    "deepestAt": ""
+   },
+   "byAction": {
+    "call the ante": {
+     "kind": "game",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "shuffle": {
+     "kind": "game",
+     "cuts": 315,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "deal": {
+     "kind": "game",
+     "cuts": 315,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "take a fold": {
+     "kind": "game",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "deal the draw": {
+     "kind": "game",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "dealer draws": {
+     "kind": "game",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "call for the cards": {
+     "kind": "game",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "read a hand": {
+     "kind": "game",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "push the pot": {
+     "kind": "game",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "gather the cards": {
+     "kind": "game",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "slide stacks back": {
+     "kind": "game",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "break a roll": {
+     "kind": "game",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "offer the keys hand": {
+     "kind": "react",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "take the keys": {
+     "kind": "react",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "take the money": {
+     "kind": "react",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "nudge": {
+     "kind": "react",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "wave it back": {
+     "kind": "react",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "ante": {
+     "kind": "game",
+     "cuts": 315,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "push a bet": {
+     "kind": "game",
+     "cuts": 315,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "call": {
+     "kind": "game",
+     "cuts": 315,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "raise": {
+     "kind": "game",
+     "cuts": 315,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "match the keys": {
+     "kind": "game",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "top up": {
+     "kind": "game",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "take stacks back": {
+     "kind": "game",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "look at his cards": {
+     "kind": "game",
+     "cuts": 315,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "knock": {
+     "kind": "game",
+     "cuts": 315,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "fold": {
+     "kind": "game",
+     "cuts": 315,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "ask for cards": {
+     "kind": "game",
+     "cuts": 315,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "show his cards": {
+     "kind": "game",
+     "cuts": 315,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "pull in the pot": {
+     "kind": "game",
+     "cuts": 315,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "laugh": {
+     "kind": "react",
+     "cuts": 315,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "lean back": {
+     "kind": "react",
+     "cuts": 315,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "lean in": {
+     "kind": "react",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "nod": {
+     "kind": "react",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "good night": {
+     "kind": "react",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "puff his cigar": {
+     "kind": "business",
+     "cuts": 315,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "square the deck": {
+     "kind": "business",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "shoot his cuffs": {
+     "kind": "business",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "smooth his jacket": {
+     "kind": "business",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "fix his hair": {
+     "kind": "business",
+     "cuts": 315,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "play with his chain": {
+     "kind": "business",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "drum the rail": {
+     "kind": "business",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "eat a peanut": {
+     "kind": "business",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "serve": {
+     "kind": "react",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    }
+   },
+   "reads0": true
+  },
+  {
+   "man": "Vince",
+   "tier": "film",
+   "lookDegrees": 58,
+   "yawAtRest": 0,
+   "gameAndReact": {
+    "cuts": 6592,
+    "cutsInside": 0,
+    "drawnStepsInside": 0,
+    "drawnStepsInWall": 0,
+    "drawnStepsInHollow": 0,
+    "deepestMm": 0,
+    "deepestAt": ""
+   },
+   "business": {
+    "cuts": 1236,
+    "cutsInside": 0,
+    "drawnStepsInside": 0,
+    "drawnStepsInWall": 0,
+    "drawnStepsInHollow": 0,
+    "deepestMm": 0,
+    "deepestAt": ""
+   },
+   "byAction": {
+    "call the ante": {
+     "kind": "game",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "shuffle": {
+     "kind": "game",
+     "cuts": 309,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "deal": {
+     "kind": "game",
+     "cuts": 309,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "take a fold": {
+     "kind": "game",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "deal the draw": {
+     "kind": "game",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "dealer draws": {
+     "kind": "game",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "call for the cards": {
+     "kind": "game",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "read a hand": {
+     "kind": "game",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "push the pot": {
+     "kind": "game",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "gather the cards": {
+     "kind": "game",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "slide stacks back": {
+     "kind": "game",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "break a roll": {
+     "kind": "game",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "offer the keys hand": {
+     "kind": "react",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "take the keys": {
+     "kind": "react",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "take the money": {
+     "kind": "react",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "nudge": {
+     "kind": "react",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "wave it back": {
+     "kind": "react",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "ante": {
+     "kind": "game",
+     "cuts": 309,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "push a bet": {
+     "kind": "game",
+     "cuts": 309,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "call": {
+     "kind": "game",
+     "cuts": 309,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "raise": {
+     "kind": "game",
+     "cuts": 309,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "match the keys": {
+     "kind": "game",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "top up": {
+     "kind": "game",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "take stacks back": {
+     "kind": "game",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "look at his cards": {
+     "kind": "game",
+     "cuts": 309,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "knock": {
+     "kind": "game",
+     "cuts": 309,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "fold": {
+     "kind": "game",
+     "cuts": 309,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "ask for cards": {
+     "kind": "game",
+     "cuts": 309,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "show his cards": {
+     "kind": "game",
+     "cuts": 309,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "pull in the pot": {
+     "kind": "game",
+     "cuts": 309,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "laugh": {
+     "kind": "react",
+     "cuts": 309,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "lean back": {
+     "kind": "react",
+     "cuts": 309,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "lean in": {
+     "kind": "react",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "nod": {
+     "kind": "react",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "good night": {
+     "kind": "react",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "puff his cigar": {
+     "kind": "business",
+     "cuts": 309,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "square the deck": {
+     "kind": "business",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "shoot his cuffs": {
+     "kind": "business",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "smooth his jacket": {
+     "kind": "business",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "fix his hair": {
+     "kind": "business",
+     "cuts": 309,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "play with his chain": {
+     "kind": "business",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "drum the rail": {
+     "kind": "business",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "eat a peanut": {
+     "kind": "business",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "serve": {
+     "kind": "react",
+     "cuts": 103,
+     "cutsInside": 0,
+     "deepestMm": 0
+    }
+   },
+   "reads0": true
+  },
+  {
+   "man": "Donnie",
+   "tier": "film",
+   "lookDegrees": -119,
+   "yawAtRest": 0,
+   "gameAndReact": {
+    "cuts": 6720,
+    "cutsInside": 0,
+    "drawnStepsInside": 0,
+    "drawnStepsInWall": 0,
+    "drawnStepsInHollow": 0,
+    "deepestMm": 0,
+    "deepestAt": ""
+   },
+   "business": {
+    "cuts": 1260,
+    "cutsInside": 0,
+    "drawnStepsInside": 0,
+    "drawnStepsInWall": 0,
+    "drawnStepsInHollow": 0,
+    "deepestMm": 0,
+    "deepestAt": ""
+   },
+   "byAction": {
+    "call the ante": {
+     "kind": "game",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "shuffle": {
+     "kind": "game",
+     "cuts": 315,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "deal": {
+     "kind": "game",
+     "cuts": 315,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "take a fold": {
+     "kind": "game",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "deal the draw": {
+     "kind": "game",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "dealer draws": {
+     "kind": "game",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "call for the cards": {
+     "kind": "game",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "read a hand": {
+     "kind": "game",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "push the pot": {
+     "kind": "game",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "gather the cards": {
+     "kind": "game",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "slide stacks back": {
+     "kind": "game",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "break a roll": {
+     "kind": "game",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "offer the keys hand": {
+     "kind": "react",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "take the keys": {
+     "kind": "react",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "take the money": {
+     "kind": "react",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "nudge": {
+     "kind": "react",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "wave it back": {
+     "kind": "react",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "ante": {
+     "kind": "game",
+     "cuts": 315,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "push a bet": {
+     "kind": "game",
+     "cuts": 315,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "call": {
+     "kind": "game",
+     "cuts": 315,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "raise": {
+     "kind": "game",
+     "cuts": 315,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "match the keys": {
+     "kind": "game",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "top up": {
+     "kind": "game",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "take stacks back": {
+     "kind": "game",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "look at his cards": {
+     "kind": "game",
+     "cuts": 315,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "knock": {
+     "kind": "game",
+     "cuts": 315,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "fold": {
+     "kind": "game",
+     "cuts": 315,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "ask for cards": {
+     "kind": "game",
+     "cuts": 315,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "show his cards": {
+     "kind": "game",
+     "cuts": 315,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "pull in the pot": {
+     "kind": "game",
+     "cuts": 315,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "laugh": {
+     "kind": "react",
+     "cuts": 315,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "lean back": {
+     "kind": "react",
+     "cuts": 315,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "lean in": {
+     "kind": "react",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "nod": {
+     "kind": "react",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "good night": {
+     "kind": "react",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "puff his cigar": {
+     "kind": "business",
+     "cuts": 315,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "square the deck": {
+     "kind": "business",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "shoot his cuffs": {
+     "kind": "business",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "smooth his jacket": {
+     "kind": "business",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "fix his hair": {
+     "kind": "business",
+     "cuts": 315,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "play with his chain": {
+     "kind": "business",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "drum the rail": {
+     "kind": "business",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "eat a peanut": {
+     "kind": "business",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    },
+    "serve": {
+     "kind": "react",
+     "cuts": 105,
+     "cutsInside": 0,
+     "deepestMm": 0
+    }
+   },
+   "reads0": true
+  }
+ ]
+}

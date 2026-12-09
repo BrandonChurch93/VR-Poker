@@ -8,7 +8,7 @@ import type { ManName } from "../game/events";
 import { roughHeadCastsNone } from "./headcast";
 import { applyStrandTile } from "./strand-tile";
 import { HEAD_NUMBERS_STATED } from "./live";
-import { OWN_THING, PARTS, headNumbersOf, rideMOf, rideOf } from "./names";
+import { OWN_POSE, OWN_THING, PARTS, headNumbersOf, rideMOf, rideOf } from "./names";
 import type { Face, HeadNumbers } from "./types";
 import headsOwn from "./heads.own.json";
 
@@ -82,6 +82,15 @@ export const headOf = (man: ManName, set: "film" | "rough", root: THREE.Object3D
   const eyeOwn = eyeOwnDegreesOf(man, set);
   // The own thing, by the name of its node. Its ride comes from the file (`extras.rideM` of that node) or not at all.
   const thing = OWN_THING[man] ? root.getObjectByName(OWN_THING[man]!) ?? null : null;
+  if (thing && OWN_POSE[man]) {
+    const pose = OWN_POSE[man]!;
+    thing.position.set(
+      thing.position.x + pose.offsetM[0],
+      thing.position.y + pose.offsetM[1],
+      thing.position.z + pose.offsetM[2]
+    );
+    thing.rotateZ(pose.turnZRad);
+  }
   return {
     man,
     set,

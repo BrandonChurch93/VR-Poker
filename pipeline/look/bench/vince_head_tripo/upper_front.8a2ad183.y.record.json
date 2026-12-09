@@ -1,0 +1,84 @@
+{
+ "what": "A trial by places (lead's B3157 (3): the upper lip over the upper teeth), made on a pair that is already built, in jawOpen's move alone. Why: the head's shapes carry places and no facings, so the page shades a moved point by its rest facing; the upper lip's underside (the rows between the line's own points and the lip's crest) faces down at rest, and in the laugh it stands open to the seat over the teeth and draws dark. The step is read on the seat's own picture (across and up from an eye at seatYawDeg, seatPitchDeg to the head: the fit of a stand-in to the laugh's still), with the laugh's face laid (presets.json's laugh with jawOpen at laughJawOpen). Every point of the upper lip's skin before the line (it does not go with the jaw: jawOpen's move not under jawUnderM) that stands over the lip's own lowest edge at its own place across comes down, by the head's y alone, onto a new height on that picture. The lowest edge is the line's own points' height, or where the lip's skin hangs under them (no more than hangMostM) that height, read at every binM across the mouth as the least height there of the edges between two points of that skin or from one of them to one of the line's own. The heights from 0 to the crest's go to 0 to leaveM, the heights from the crest's to the crest's + spanM go to leaveM to the crest's + spanM, and above that nothing moves; a point that faces down (its rest facing's y under facingYOver, standing under crestMostM) goes no higher than leaveM. The crest is the points that face forward and share a triangle with a point that faces down or with the line's own; the crest's height at a place across is read between them, and is no more than crestMostM. So the rows that face forward come down to stand at the lip's lowest edge as the seat sees it, and the rows that face down lie as a shelf behind them. Toward each end of the line the step fades to nothing over cornerFadeM. The move is written into jawOpen's list times its share, so it is whole at jawOpen 1 / share. The line's own points stay. Places are taken as one across a seam. No point is added, no rest place, no colour and no texel changes; each file keeps its count of bytes (the least and greatest written beside jawOpen's moves in the file's text are left as they were). A point that is not in jawOpen's list stays and is counted. jawsMoveNotUnderM, where it is not 0: the step takes the y of jawOpen's move at no point under minus that (the faces' lips' gap reader takes a point for the lower lip when jawOpen moves it down by more than 0.008 a unit, and for the upper lip only when by less than 0.004). A fourth word is a JSON of a trial's own numbers, laid over the ones below and written into the record.",
+ "commit": "8a2ad183924512a7aa7de1637e4bb1a2808e3d9d",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "step": {
+  "share": 2.0,
+  "laughJawOpen": 0.5,
+  "jawUnderM": -0.008,
+  "facingYOver": -0.2,
+  "leaveM": 0.0004,
+  "spanM": 0.014,
+  "cornerFadeM": 0.006,
+  "frontZOverM": 0.02,
+  "crestMostM": 0.012,
+  "hangMostM": 0.004,
+  "binM": 0.00025,
+  "seatYawDeg": -17.8,
+  "seatPitchDeg": 4.2,
+  "jawsMoveNotUnderM": 0.0079
+ },
+ "film": {
+  "theUpperLinesOwnPlaces": 38,
+  "pointsOfTheUpperLipOverTheLine": 3799,
+  "theCrestsPlaces": 22,
+  "theCrestsHeightM": {
+   "least": 0.003273500413856035,
+   "middle": 0.006200838580851922,
+   "greatest": 0.00970934028306498
+  },
+  "pointsThatFaceDown": 56,
+  "theLipsLowestEdgeUnderTheLineM": {
+   "greatest": 0.0028268625807694337,
+   "middle": 0.0011567447296242394
+  },
+  "pointsMoved": 184,
+  "ofThemUnderTheCrest": 77,
+  "pointsNotInJawOpensListThatStay": 0,
+  "greatestComeDownWithTheStepWholeM": 0.0022060158241540197,
+  "theLinesOwnPointsMoved": 0,
+  "coloursChanged": 0,
+  "restPlacesMoved": 0,
+  "bytesBeforeAndAfter": [
+   9990576,
+   9990576
+  ],
+  "gitBlobBeforeAndAfter": [
+   "a748185e44bcb6a5ac592fcaf2717c27013f456d",
+   "471dbcf740fb7c96f62462bad42b81a43f264b1f"
+  ],
+  "sha256After": "766d1c21d4afa771c69ca074a5bc225130ba97a8c2501214f9509331c79f9cd8"
+ },
+ "rough": {
+  "theUpperLinesOwnPlaces": 17,
+  "pointsOfTheUpperLipOverTheLine": 864,
+  "theCrestsPlaces": 7,
+  "theCrestsHeightM": {
+   "least": 0.004919045189827912,
+   "middle": 0.0083300049497778,
+   "greatest": 0.009611127918555045
+  },
+  "pointsThatFaceDown": 10,
+  "theLipsLowestEdgeUnderTheLineM": {
+   "greatest": 0.0037998894491180547,
+   "middle": 0.0014224403978894272
+  },
+  "pointsMoved": 52,
+  "ofThemUnderTheCrest": 17,
+  "pointsNotInJawOpensListThatStay": 0,
+  "greatestComeDownWithTheStepWholeM": 0.002803170057111402,
+  "theLinesOwnPointsMoved": 0,
+  "coloursChanged": 0,
+  "restPlacesMoved": 0,
+  "bytesBeforeAndAfter": [
+   3540812,
+   3540812
+  ],
+  "gitBlobBeforeAndAfter": [
+   "1227c160da3d4cc28f4a0ba65684d27472723b43",
+   "1766a376fad6d8ae04c620dc3d5853846f5f9e99"
+  ],
+  "sha256After": "516741c6ef8d04ca241f6a224c9190286743ea16bc6b02fb54288a6be9545fa9"
+ }
+}

@@ -1,0 +1,89 @@
+{
+ "what": "Flat patches on the upper lip at the laugh's still (lead's B3298 (3): px whose shade steps by more than 8 levels across one triangle's edge, with the copy's count beside it; a reader on m175 saw \"flat straight-sided patches\" on the lip's front). Read on three stills of one tier from the seat's eye at 13.3 degrees upright, 1280 by 720: the lit still, the paint of lip_crest_lit.sh (which px are the head's skin before the line) and the paint of tri_paint.py (every triangle of the upper lip one flat colour of six, no two that share an edge alike).  (1) ACROSS A TRIANGLE'S EDGE: the upper lip's px are the px that are skin before the line in the first paint and coloured in the second. A px counts when one of its four neighbours is an upper lip's px of another triangle's colour and their Lum (Rec. 709 luma of the lit still's 8 bit values) differ by more than stepOverLevels. The copy has no triangles: its count by this rule is 0 by its nature and bounds nothing. The skin's own picture steps too (stubble, pores), inside a triangle as across its edge, so the count alone cannot reach 0. THE BAR, this tool's own proposal and the lead's to rule: of the pairs of neighbouring px of the upper lip that lie ACROSS a triangle's edge, the share that step is no greater than the share that step of the pairs that lie INSIDE one triangle (a face made of flat facings steps more at its edges than inside them; a face with one facing a point does not). Both shares and both counts are printed. (2) BETWEEN ANY TWO NEIGHBOURS, read alike on the pair and on the copy: in every column that holds px of the upper row of teeth, the band of skin px directly over the teeth's top, tall bandShareOfTheRowsWidth of the upper row's width; a px of the band counts when one of its four neighbours in the band differs from it by more than stepOverLevels. Written as a count and as a share of the band's px (the copy's row is about half as wide as the still's). It carries NO BAR: the copy is a painted picture whose grain steps at 0.39 of the band's px, more than any still of the page's (0.07 and 0.05 on trial s), so this count does not see the fault. Writes \"zero +changes\" only when git status is empty. ",
+ "commit": "8b3461e8c4813390b67a8e30696ab5dd7d512399",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "reads": {
+  "stepOverLevels": 8,
+  "bandShareOfTheRowsWidth": 0.2,
+  "colourOver": 128
+ },
+ "theCopy": {
+  "pxThatStepAcrossATrianglesEdge": 0,
+  "theBandOverTheUpperRow": {
+   "theUpperRowsWidthPx": 134,
+   "bandTallPx": 27,
+   "bandPx": 3564,
+   "pxThatStepToANeighbour": 1382,
+   "share": 0.3878
+  }
+ },
+ "tiers": {
+  "film": {
+   "theUpperLipsPx": 14010,
+   "theUpperLipsBoxPx": [
+    529,
+    376,
+    744,
+    469
+   ],
+   "pxThatStepAcrossATrianglesEdge": 497,
+   "pxThatStepInsideOneTriangle": 1002,
+   "pairsAcrossATrianglesEdge": 5983,
+   "ofThemThatStep": 288,
+   "shareAcross": 0.0481,
+   "pairsInsideOneTriangle": 21256,
+   "ofThoseThatStep": 721,
+   "shareInside": 0.0339,
+   "theirBoxPx": [
+    534,
+    389,
+    744,
+    468
+   ],
+   "theBandOverTheUpperRow": {
+    "theUpperRowsWidthPx": 272,
+    "bandTallPx": 54,
+    "bandPx": 14390,
+    "pxThatStepToANeighbour": 1010,
+    "share": 0.0702
+   }
+  },
+  "rough": {
+   "theUpperLipsPx": 11497,
+   "theUpperLipsBoxPx": [
+    453,
+    383,
+    740,
+    661
+   ],
+   "pxThatStepAcrossATrianglesEdge": 389,
+   "pxThatStepInsideOneTriangle": 441,
+   "pairsAcrossATrianglesEdge": 2637,
+   "ofThemThatStep": 251,
+   "shareAcross": 0.0952,
+   "pairsInsideOneTriangle": 19921,
+   "ofThoseThatStep": 304,
+   "shareInside": 0.0153,
+   "theirBoxPx": [
+    499,
+    397,
+    736,
+    467
+   ],
+   "theBandOverTheUpperRow": {
+    "theUpperRowsWidthPx": 269,
+    "bandTallPx": 54,
+    "bandPx": 13734,
+    "pxThatStepToANeighbour": 674,
+    "share": 0.0491
+   }
+  }
+ },
+ "bar": "shareAcross no greater than shareInside, each tier's own",
+ "met": false,
+ "notMet": [
+  "film: 0.0481 of the upper lip's pairs of px across a triangle's edge step by more than 8 levels (497 px) against 0.0339 inside one triangle",
+  "rough: 0.0952 of the upper lip's pairs of px across a triangle's edge step by more than 8 levels (389 px) against 0.0153 inside one triangle"
+ ]
+}

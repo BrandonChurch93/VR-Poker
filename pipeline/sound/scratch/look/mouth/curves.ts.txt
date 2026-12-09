@@ -1,0 +1,52 @@
+// SCRATCH (B1291 (2)): for each row a man says in a take, the drawn mouth's opening on his rough head at
+// every tick, read by the faces' own picture reader (tests/faces.sheet-reader.ts, measureMouth).
+import { readFileSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { config } from "/tmp/look/heads/src/core/config";
+import { faceAt } from "/tmp/look/heads/src/faces/face";
+import { readPerformance } from "/tmp/look/heads/src/faces/performance";
+import { parseWorldTake, worldAt } from "/tmp/look/heads/src/capture/worldtake";
+import { deformMesh, loadHeadPictureReader } from "/tmp/look/heads/tests/faces.sheet-reader";
+const [takePath, outPath] = process.argv.slice(2);
+const root = "/tmp/look/heads";
+const take = parseWorldTake(readFileSync(takePath, "utf8"));
+const manifest = JSON.parse(readFileSync(resolve(root, "public/audio/manifest.json"), "utf8"));
+const perfs = new Map<string, any>();
+const perf = (id: string | null | undefined) => {
+  if (!id) return null;
+  if (!perfs.has(id)) { let p = null; try { p = readPerformance(JSON.parse(readFileSync(resolve(root, `public/faces/${id}.json`), "utf8")), () => {}); } catch { p = null; } perfs.set(id, p); }
+  return perfs.get(id);
+};
+const readers = new Map<string, any>();
+const reader = (man: string) => { if (!readers.has(man)) readers.set(man, loadHeadPictureReader(resolve(root, `public/assets/men/${man.toLowerCase()}-head.rough.glb`))); return readers.get(man); };
+const rows: any[] = []; const seen = new Set<string>();
+for (const [, talk] of take.slices.talk as [number, any][]) for (const s of talk.speaking ?? []) {
+  const k = s.lineId + "@" + s.startTick; if (seen.has(k)) continue; seen.add(k);
+  if (!["Sal", "Vince", "Donnie"].includes(s.speaker)) continue;
+  rows.push({ ...s });
+}
+const out: any[] = [];
+const PAD = 45;
+for (const r of rows) {
+  const t0 = Date.now();
+  const snd = take.sound.find((e: any) => e.id === r.lineId && Math.abs(e.tick - r.startTick) <= 120) as any;
+  const item = manifest.items?.[r.lineId];
+  const p = perf(r.lineId);
+  const from = Math.max(0, r.startTick - take.startTick - PAD), to = Math.min(take.ticks, r.endTick - take.startTick + PAD);
+  const curve: number[][] = [];
+  const rd = reader(r.speaker);
+  let lastKey = "", lastVal: number[] = [];
+  for (let t = from; t <= to; t++) {
+    const world = worldAt(take, t);
+    const m = (world.men as any)[r.speaker];
+    const face = faceAt({ man: r.speaker, world, tick: world.tick, config, performance: perf(m.lineId), lastPerformance: perf(m.lastLineId), stepped: true } as never);
+    const sh = face.shapes as Record<string, number>;
+    const key = JSON.stringify(sh);
+    if (key !== lastKey) { const mm = rd.measureMouth(deformMesh(rd.head, sh)); lastKey = key; lastVal = [+mm.dMouthOpenMm.toFixed(3), +mm.mouthGapMm.toFixed(3), +(sh.jawOpen ?? 0).toFixed(4)]; }
+    curve.push([t + take.startTick, ...lastVal, m.lineId === r.lineId ? 1 : 0]);
+  }
+  out.push({ lineId: r.lineId, speaker: r.speaker, what: r.what, startTick: r.startTick, endTick: r.endTick, cutTick: r.cutTick, momentId: r.momentId, soundTick: snd?.tick ?? null, soundSource: snd?.source ?? null,
+    hasPerf: !!p, perfSeconds: p?.seconds ?? null, perfWords: p?.words ?? null, perfMade: p?.made ?? null, itemSeconds: item?.pieces?.[0]?.seconds ?? null, timing: item?.timing ? { ...item.timing, words: undefined } : null, words: item?.timing?.words ?? null, wordlessStart: item?.wordlessStart ?? null, curve });
+  console.error(r.lineId, r.speaker, curve.length, "ticks", Date.now() - t0, "ms");
+}
+writeFileSync(outPath, JSON.stringify({ take: takePath, preset: take.preset, seed: take.seed, startTick: take.startTick, ticks: take.ticks, rows: out }));

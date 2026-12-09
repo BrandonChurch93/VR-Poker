@@ -30,13 +30,26 @@
 // cause. So the premise "the shoulders stand turned over 5 degrees" is held on the seat's side alone; on the
 // side away from the seat the row reads the same bars at the look the cap lets through and prints the
 // shoulders' yaw there. No bar's number is moved.
+//
+// THE FIRST TICK WITH THE TABLE'S STAMP ON IT (the lead's B3228, road A, Dec 7, 2026). From the first-tick hunk of
+// src/scenes/men/reach.ts `onMove` (the lead's B3063 (3), B3137 (2); tests/men.reach.test.ts holds its bar) his
+// stacks that carry the table's stamp of the move and no `mvSince` on the action's first tick are taken as this
+// action's, and the way's first share is drawn on that tick: the hand is no longer held there. MEASURED with the
+// hunk and this row as it was: the wrist's step on the first tick Vince 46.92 and 55.84 mm, Donnie 25.76 and
+// 30.78 mm, each the way's even step (46.9, 55.8, 25.7, 30.8 mm); the line "at most 2 mm" failed. The lead's
+// ruling: "where your stacks carry the table's stamp on the action's first tick, the wrist's step on that tick is
+// held by the same bar as every other step of the way; where no stamp lies, the 2 mm hold stays as it is." So
+// the ante's first-tick line reads the stamp and takes the bar that goes with it, and a second row reads each
+// man's first push on seed 2 whose stacks carry NO stamp on its first tick (the game says the move on that very
+// tick) and holds the 2 mm there: Vince's "call" since tick 11888, Donnie's "ante" since tick 23000 (found by the
+// row, asserted to exist). No bar's number is moved.
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import type { World } from "../src/core/world";
 import { MAX_SEAT_HEAD_YAW_DEG, SEAT_EYE_POINT } from "../src/faces/live";
-import { PUSH_STEPS } from "../src/scenes/men/reach";
+import { PUSH_KINDS, PUSH_STEPS } from "../src/scenes/men/reach";
 import { frameOf, plainSeatedHead } from "../src/scenes/sal/puppet/pose";
 import { readTheList } from "../src/sound/testing/listread";
 import { MEN, seatMen, type Man } from "./men.reach.helpers";
@@ -57,8 +70,10 @@ interface Way {
   startOff: number[];
   /** The breath's rise of the tick before, metres (the way's start takes this drawing's rise: the chest lifts both). */
   breathBefore: number;
-  /** The wrist's step on the action's first tick (his stacks are not stamped yet), the breath's rise since the tick before taken off, metres. */
+  /** The wrist's step on the action's first tick, the breath's rise since the tick before taken off, metres. */
   firstTickM: number;
+  /** On the action's first tick his stacks carry the table's stamp of the move (`mvFirst`) and no `mvSince`: the reach draws the way's first share on it (B3228). */
+  stamped: boolean;
   /** The look's shoulders' yaw on the tick before, and on the action's first tick, radians. */
   yawBefore: number;
   yawFirst: number;
@@ -67,6 +82,12 @@ interface Way {
 }
 
 type Slice = Record<string, unknown> & { action: string; actionSince: number; lookPoint: number[] };
+/** His stacks of a push on this tick carry the table's stamp of the move and no `mvSince` (as src/scenes/men/reach.ts `onMove` reads them on an action's first tick). */
+const stampedOn = (w: World, who: Man): boolean =>
+  w.things.list.some((t) => t && t.data && t.data.mvSeat === who && PUSH_KINDS.has(t.data.mvKind as never) && typeof t.data.mvSince !== "number" && typeof t.data.mvFirst === "number");
+/** The actions whose clip pushes his own stacks (tests/men.reach.helpers.ts). */
+const PUSH_ACTIONS: ReadonlySet<string> = new Set(["ante", "call", "raise", "push a bet"]);
+
 type Shown = { now: { name: string; step: number; as: string }; drawn: { name: string; step: number }; face: { shoulders: { yaw: number } } | null; reached: { from?: readonly [number, number, number] } | null; breathM: number };
 
 const sidePoint = (who: Man, side: number): number[] => {
@@ -85,7 +106,7 @@ const seatSide = (who: Man): number => {
 };
 
 describe("the reach's way in begins where the hand was, with the look's yaw of the step before (B1586 (1))", () => {
-  it("each man's first ante on seed 2, come into from a look 50 degrees to either side (on his side away from the seat the faces' cap of 55 degrees from the seat bounds the look, and the bars are read at the look it lets through): the way's start stands, the first tick holds, every wrist step at most the larger of 60 mm and the even step + 2 mm", { timeout: 120_000 }, async () => {
+  it("each man's first ante on seed 2, come into from a look 50 degrees to either side (on his side away from the seat the faces' cap of 55 degrees from the seat bounds the look, and the bars are read at the look it lets through): the way's start stands, the first tick holds where no stamp lies on it and is a step of the way where the table's stamp lies (B3228), every wrist step at most the larger of 60 mm and the even step + 2 mm", { timeout: 120_000 }, async () => {
     const seated = await seatMen("rough");
     seated.enter();
     await readTheList();
@@ -112,7 +133,7 @@ describe("the reach's way in begins where the hand was, with the look's yaw of t
             const then = { ...before, lookAt: "wander", lookPoint: p, lookFromPoint: p, lookFromEyes: p, lookFromShoulders: p, lookFromStand: null, lookSince: w.tick - 600 };
             const shown = man.drawAt({ ...w, tick: w.tick - 1, men: { ...w.men, [who]: then } } as World, w.tick - 1) as unknown as Shown;
             man.root.updateMatrixWorld(true);
-            return { side, wrists: [wristOf[who].getWorldPosition(new THREE.Vector3())], on: [], startOff: [], breathBefore: shown.breathM, firstTickM: -1, yawBefore: shown.face?.shoulders.yaw ?? 0, yawFirst: 0, clip: "", since: w.tick };
+            return { side, wrists: [wristOf[who].getWorldPosition(new THREE.Vector3())], on: [], startOff: [], breathBefore: shown.breathM, firstTickM: -1, stamped: false, yawBefore: shown.face?.shoulders.yaw ?? 0, yawFirst: 0, clip: "", since: w.tick };
           });
         }
         let going = false;
@@ -132,6 +153,7 @@ describe("the reach's way in begins where the hand was, with the look's yaw of t
           if (from) way.startOff.push(v.set(from[0], from[1] - (shown.breathM - way.breathBefore), from[2]).distanceTo(way.wrists[0]!));
           if (w.tick === way.since) {
             way.yawFirst = shown.face?.shoulders.yaw ?? 0;
+            way.stamped = stampedOn(w, who);
             way.firstTickM = v.set(0, -(shown.breathM - way.breathBefore), 0).add(way.wrists[way.wrists.length - 1]!).distanceTo(way.wrists[0]!);
           }
         }
@@ -156,7 +178,7 @@ describe("the reach's way in begins where the hand was, with the look's yaw of t
         lines.push(
           `${who} ${way.clip} since tick ${way.since}, look from ${way.side < 0 ? "his left" : "his right"} ${SIDE_DEGREES} degrees (${way.side === seatSide(who) ? "the seat's side" : `away from the seat, bounded by the faces' cap of ${MAX_SEAT_HEAD_YAW_DEG} degrees from the seat`}): shoulders' yaw the tick before ${(way.yawBefore * DEG).toFixed(2)} degrees, on the first tick ${(way.yawFirst * DEG).toFixed(2)}; ` +
             `wrist steps ${moved.length}, the way ${(length * 1000).toFixed(1)} mm, even step ${(even * 1000).toFixed(1)} mm, longest ${(most * 1000).toFixed(1)} mm, first ${((each[0] ?? 0) * 1000).toFixed(1)} mm; ` +
-            `paced drawings ${way.startOff.length}, the way's start from the wrist of the tick before: at most ${(Math.max(0, ...way.startOff) * 1000).toFixed(2)} mm, on the last ${((way.startOff[way.startOff.length - 1] ?? 0) * 1000).toFixed(2)} mm; the wrist's step on the action's first tick ${(way.firstTickM * 1000).toFixed(2)} mm`,
+            `paced drawings ${way.startOff.length}, the way's start from the wrist of the tick before: at most ${(Math.max(0, ...way.startOff) * 1000).toFixed(2)} mm, on the last ${((way.startOff[way.startOff.length - 1] ?? 0) * 1000).toFixed(2)} mm; the wrist's step on the action's first tick ${(way.firstTickM * 1000).toFixed(2)} mm (the table's stamp on that tick: ${way.stamped ? "yes, a step of the way" : "no, the hand is held"})`,
         );
       }
     }
@@ -170,11 +192,67 @@ describe("the reach's way in begins where the hand was, with the look's yaw of t
       // The rule itself: the way begins at the wrist of the tick before the action, on every paced drawing.
       expect(way.startOff.length, `${who} side ${way.side}: paced drawings of the way seen`).toBeGreaterThan(2);
       expect(Math.max(...way.startOff), `${who} side ${way.side}: how far the way's start stands from the wrist drawn on the tick before the action, metres`).toBeLessThanOrEqual(START_M);
-      // The action's first tick: his stacks are stamped the tick after, so the way's end is not known yet and the
-      // hand is held where it was (before the mend it went 39 mm toward the clip's own pose on Vince, and the step
-      // from there to the way's first share was the way's longest: seed 1987 tick 61601, 72.8 mm).
-      expect(way.firstTickM, `${who} side ${way.side}: the wrist's step on the action's first tick, the breath's rise taken off, metres`).toBeLessThanOrEqual(START_M);
+      // The action's first tick (B3228). With the table's stamp on his stacks on that tick the way's first share
+      // is drawn on it: a step of the way, held by the way's own bar. With no stamp the way's end is not known yet
+      // and the hand is held where it was (before the mend of Dec 6 it went 39 mm toward the clip's own pose on
+      // Vince, and the step from there to the way's first share was the way's longest: seed 1987 tick 61601, 72.8 mm).
+      if (way.stamped) expect(way.firstTickM, `${who} side ${way.side}: the wrist's step on the action's first tick, the table's stamp on it (a step of the way, its even step ${(even * 1000).toFixed(1)} mm), the breath's rise taken off, metres`).toBeLessThanOrEqual(Math.max(BAR_M, even + 0.002));
+      else expect(way.firstTickM, `${who} side ${way.side}: the wrist's step on the action's first tick, no stamp on it, the breath's rise taken off, metres`).toBeLessThanOrEqual(START_M);
       expect(most, `${who} side ${way.side}: the longest wrist step of the way in, its even step ${(even * 1000).toFixed(1)} mm`).toBeLessThanOrEqual(Math.max(BAR_M, even + 0.002));
+    }
+  });
+
+  // THE HOLD OF B3228 (1), ON A MADE TICK. Until the table's ec77ab23 ("a man's push is shown on the game's own
+  // tick", under agent/blender-table 1c03c4dd) 1 push in 4 of a night had no stamp of the table on its stacks on the
+  // action's first tick, and this row read each man's first such push on seed 2 (Vince "call" since tick 11888,
+  // Donnie "ante" since tick 23000: the wrist's step 0.00 mm). With it no push of the three nights is without the
+  // stamp on its first tick (tests/men.reach.test.ts prints that count, 0, 0, 0 by seed, and pins at 0 the pushes
+  // whose first share is drawn a tick later), so no night holds the tick this row read. The hold stands in src/scenes/men/reach.ts and is read here on a made tick: each man's first PUSHES_READ
+  // pushes on seed 2, the world of the action's first tick copied in the test with the stamp taken off his stacks
+  // (`mvFirst` left out, so the reach finds no stamp, as it found none then), drawn after the tick before it.
+  const PUSHES_READ = 10;
+  const unstamped = (w: World, who: Man): World =>
+    ({ ...w, things: { ...w.things, list: w.things.list.map((t) => (t && t.data && t.data.mvSeat === who && PUSH_KINDS.has(t.data.mvKind as never) && typeof t.data.mvSince !== "number" && typeof t.data.mvFirst === "number" ? { ...t, data: { ...t.data, mvFirst: undefined } } : t)) } }) as World;
+  it(`each man's first ${PUSHES_READ} pushes on seed 2, the table's stamp taken off his stacks on the action's first tick in the test's own copy of the world (no night holds such a tick since the table's ec77ab23): the hand is held on that tick, the wrist's step at most 2 mm (B3228 (1))`, { timeout: 120_000 }, async () => {
+    const seated = await seatMen("rough");
+    seated.enter();
+    await readTheList();
+    const night = startNight({ preset: "night.first" as never, seed: 2, mode: "capture", autoplay: true });
+    const wristOf = Object.fromEntries(MEN.map((m) => [m, seated.men[m].bones.find((o) => o.name === "hand_R")!])) as Record<Man, THREE.Object3D>;
+    const sliceWas: Record<Man, Slice | null> = { Vince: null, Donnie: null };
+    type Held = { since: number; action: string; firstTickM: number; reached: boolean };
+    const read: Record<Man, Held[]> = { Vince: [], Donnie: [] };
+    const notStamped: Record<Man, number> = { Vince: 0, Donnie: 0 };
+    for (let n = 0; n < 400000 && !(read.Vince.length >= PUSHES_READ && read.Donnie.length >= PUSHES_READ) && !(night.engine.world as World).game.over; n++) {
+      night.engine.step(1);
+      const w = night.engine.world as World;
+      for (const who of MEN) {
+        const before = sliceWas[who];
+        const s = structuredClone((w.men as unknown as Record<string, Slice>)[who]!);
+        sliceWas[who] = s;
+        if (read[who].length >= PUSHES_READ) continue;
+        if (!PUSH_ACTIONS.has(s.action) || s.actionSince !== w.tick || !before) continue;
+        // The night's own tick: the stamp lies on it (a push with no stacks of its own has none and is not read).
+        if (!stampedOn(w, who)) { notStamped[who]++; continue; }
+        const made = unstamped(w, who);
+        expect(stampedOn(made, who), `${who}: the made tick ${w.tick} carries no stamp on his stacks`).toBe(false);
+        const man = seated.men[who];
+        const then = man.drawAt({ ...w, tick: w.tick - 1, men: { ...w.men, [who]: before } } as World, w.tick - 1) as unknown as Shown;
+        man.root.updateMatrixWorld(true);
+        const was = wristOf[who].getWorldPosition(new THREE.Vector3());
+        const shown = man.drawAt(made, w.tick) as unknown as Shown;
+        man.root.updateMatrixWorld(true);
+        const at = wristOf[who].getWorldPosition(new THREE.Vector3());
+        read[who].push({ since: w.tick, action: s.action, firstTickM: at.add(new THREE.Vector3(0, -(shown.breathM - then.breathM), 0)).distanceTo(was), reached: !!shown.reached });
+      }
+    }
+    seated.leave();
+    for (const who of MEN) {
+      const most = read[who].reduce<Held | null>((m, h) => (!m || h.firstTickM > m.firstTickM ? h : m), null);
+      console.log(`${who}, seed 2: ${read[who].length} pushes read with the stamp taken off on their first tick (since ticks ${read[who].map((h) => h.since).join(", ")}; first ticks of a push action with no stamp on his stacks in the night itself before the last of them: ${notStamped[who]}); the wrist's step on that tick ${most ? `${(most.firstTickM * 1000).toFixed(2)} mm at the most ("${most.action}" since tick ${most.since})` : "not read"}, the breath's rise taken off; the reach drawn on it in ${read[who].filter((h) => h.reached).length} of them`);
+      expect(read[who].length, `${who}: pushes on seed 2 read`).toBe(PUSHES_READ);
+      expect(notStamped[who], `${who}: first ticks of a push action with no stamp on his stacks in the night itself, up to the last push read`).toBe(0);
+      for (const h of read[who]) expect(h.firstTickM, `${who}: the wrist's step on the first tick of "${h.action}" since tick ${h.since}, the stamp taken off, metres`).toBeLessThanOrEqual(START_M);
     }
   });
 });

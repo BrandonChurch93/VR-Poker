@@ -1,0 +1,166 @@
+// A MAN'S CARD ON ITS WAY GOES OVER WHAT STANDS UNDER IT (the lead's B1206 (2c), Dec 5, 2026;
+// src/scenes/table/wayover.ts). In closed form, with nothing drawn: the table as picture T has it, each man's
+// five cards on their way between his row and a hand, read at the way's own ticks and at 20 places between
+// two of them. The hands: the seat's fixed hold (cards.ts, `holdPoseOf`, the world's own); the same hold put
+// so that the fan's middle card stands where a card stood in his built left hand on the nights (MEASURED,
+// kit/notes/cards-reach.json's deepest ticks: Vince's about [-0.539, 0.857, -0.117], Sal's about
+// [0.369, 0.896, -0.543], Donnie's about [0.441, 0.884, 0.136]); and both moved 30 mm each way along the
+// room's three axes.
+// What is held:
+//   - THE BAR: wherever the card's outline, seen from above, is over the outline of a thing that stands on
+//     the felt, the card's lowest corner is WAY_CLEAR_M (10 mm) or more over that thing's top. A thing the
+//     card is in where it lies in its row or stands in the hand is left out: the ends are where they are;
+//   - the case is a real one: Vince's glass and Sal's glass are each under the way of every card of his at
+//     every place of his built hand, and by the straight line (`fanWayPose`) the card is under the glass's
+//     top there;
+//   - THE STEP: at the fixed hold and at the built hand's place no card goes more than 60 mm in one of the
+//     way's ticks (the way is still FAN_WAY_TICKS ticks, three in four of them the way's own);
+//   - seen from above the card is on the straight line between the row and the hand, as before;
+//   - the turn at a tick is `fanWayPose`'s, to the last digit;
+//   - with nothing under it the way is `fanWayPose`, to the last digit.
+// FAILS ONCE on the code before wayover.ts (`fanWayOver` returning `fanWayPose`'s pose): see the commit.
+import { describe, expect, it } from "vitest";
+import { config } from "../src/core/config";
+import { emptyWorld } from "../src/core/world";
+import type { Pose, Vec3 } from "../src/core/world";
+import { FAN_WAY_TICKS, fanCardPose, fanWayPose, holdPoseOf, rowCardPose } from "../src/scenes/table/cards";
+import { kindOf, qTurn } from "../src/scenes/table/kinds";
+import { gapBetween } from "../src/scenes/table/landing";
+import { TABLE, type Flat } from "../src/scenes/table/layout";
+import { setPictureT } from "../src/scenes/table/setup";
+import { WAY_CLEAR_M, fanWayOver, standingOf, type Standing } from "../src/scenes/table/wayover";
+
+type Man = "Sal" | "Vince" | "Donnie";
+const CARD = kindOf("card").size;
+const CORNERS: Vec3[] = [
+  [-CARD[0] / 2, 0, -CARD[2] / 2],
+  [CARD[0] / 2, 0, -CARD[2] / 2],
+  [CARD[0] / 2, 0, CARD[2] / 2],
+  [-CARD[0] / 2, 0, CARD[2] / 2],
+];
+const sheet = (pose: Pose): { poly: Flat[]; low: number } => {
+  const turned = CORNERS.map((c) => qTurn(pose.q, c));
+  return { poly: turned.map((c): Flat => [pose.p[0] + c[0], pose.p[2] + c[2]]), low: pose.p[1] + Math.min(...turned.map((c) => c[1])) };
+};
+/** The way's own ticks: three in four of FAN_WAY_TICKS (the fourth is the man's body's step). */
+const STEPS = (FAN_WAY_TICKS * 3) / 4;
+const BETWEEN = 20;
+/** Where the built left hand holds the fan on the nights, MEASURED (see the head of this file). */
+const BUILT: Record<Man, Vec3> = { Vince: [-0.539, 0.857, -0.117], Sal: [0.369, 0.896, -0.543], Donnie: [0.441, 0.884, 0.136] };
+const MOVES: Vec3[] = [[0, 0, 0], [0.03, 0, 0], [-0.03, 0, 0], [0, 0.03, 0], [0, -0.03, 0], [0, 0, 0.03], [0, 0, -0.03]];
+
+const table = (): Standing[] => {
+  const world = emptyWorld(config, config.seed);
+  setPictureT(world.things);
+  return standingOf(world.things.list);
+};
+interface Hand { name: string; hold: Pose; held: boolean; built: boolean }
+const handsOf = (man: Man): Hand[] => {
+  const fixed = holdPoseOf(man);
+  const out: Hand[] = [];
+  // The hold that puts the fan's middle card where a card stood in the built hand.
+  const middle = fanCardPose(fixed, 2, 5).p;
+  const built: Vec3 = [BUILT[man][0] - middle[0] + fixed.p[0], BUILT[man][1] - middle[1] + fixed.p[1], BUILT[man][2] - middle[2] + fixed.p[2]];
+  for (const [name, at] of [["the fixed hold", fixed.p], ["the built hand's place", built]] as [string, Vec3][])
+    MOVES.forEach((m, n) => out.push({ name: n === 0 ? name : `${name} moved [${m.join(", ")}]`, hold: { p: [at[0] + m[0], at[1] + m[1], at[2] + m[2]], q: fixed.q }, held: n === 0, built: at === built }));
+  return out;
+};
+
+describe("a man's card on its way goes over what stands under it", () => {
+  const standing = table();
+  it("reads the table: each man's glass stands, his cards and the bills do not count", () => {
+    for (const id of ["glass.Sal", "glass.Vince", "glass.Donnie", "whiskey_bottle", "ashtray"]) expect(standing.some((o) => o.id === id), id).toBe(true);
+    expect(standing.some((o) => o.id.startsWith("card."))).toBe(false);
+    const glass = standing.find((o) => o.id === "glass.Vince")!;
+    expect(glass.top).toBeCloseTo(TABLE.feltY + kindOf("glass").size[1], 6);
+    expect(glass.r).toBeGreaterThan(kindOf("glass").size[0] / 2 - 1e-9);
+    // A pile counts once, with its top.
+    const piles = standing.filter((o) => o.id.startsWith("stack."));
+    for (const a of piles) for (const b of piles) if (a !== b) expect(Math.hypot(a.c[0] - b.c[0], a.c[1] - b.c[1]), `${a.id} and ${b.id}`).toBeGreaterThan(0.015);
+  });
+  for (const man of ["Vince", "Sal", "Donnie"] as const) {
+    it(`${man}'s cards go over what stands under their way with ${WAY_CLEAR_M * 1000} mm to spare, a step of 60 mm or less, on the same line on the felt`, () => {
+      const glass = standing.find((o) => o.id === `glass.${man}`)!;
+      let leastOver = Infinity;
+      let mostStep = 0;
+      let mostStepStraight = 0;
+      for (const hand of handsOf(man))
+        for (let slot = 0; slot < 5; slot++) {
+          const row = rowCardPose(man, slot, false);
+          const inHand = fanCardPose(hand.hold, slot, 5);
+          const what = `${man}, slot ${slot}, ${hand.name}`;
+          const ends = [sheet(row), sheet(inHand)];
+          // Left out: a thing the card is in at an end (its outline on the thing's, its lowest corner not clear of the top).
+          const counted = standing.filter((o) => ends.every((e) => gapBetween(e.poly, o.poly) > 0 || e.low >= o.top + WAY_CLEAR_M));
+          const real = man !== "Donnie" && hand.built;
+          if (real) expect(counted, what).toContain(glass);
+          let overGlass = 0;
+          let underByStraight = 0;
+          let before: Pose | null = null;
+          let beforeStraight: Pose | null = null;
+          for (let n = 0; n <= STEPS * BETWEEN; n++) {
+            const share = n / (STEPS * BETWEEN);
+            const pose = fanWayOver(row, inHand, share, hand.hold.p, false, standing);
+            const straight = fanWayPose(row, inHand, share, hand.hold.p, false);
+            // The turn is the way's own; seen from above the card is on the line from the row to the hand.
+            expect(pose.q, `${what}, share ${share}: the turn`).toEqual(straight.q);
+            const dx = inHand.p[0] - row.p[0];
+            const dz = inHand.p[2] - row.p[2];
+            const off = Math.abs((pose.p[0] - row.p[0]) * dz - (pose.p[2] - row.p[2]) * dx) / Math.hypot(dx, dz);
+            expect(off, `${what}, share ${share}: off the line on the felt`).toBeLessThan(1e-9);
+            expect(pose.p[1], `${what}, share ${share}: never under the straight line's ends`).toBeGreaterThanOrEqual(Math.min(row.p[1], inHand.p[1]) - 1e-9);
+            const s = sheet(pose);
+            for (const o of counted) {
+              if (gapBetween(s.poly, o.poly) > 0) continue;
+              if (o === glass) overGlass += 1;
+              expect(s.low - o.top, `${what}, share ${share.toFixed(4)}: under ${o.id}'s top`).toBeGreaterThanOrEqual(WAY_CLEAR_M);
+              leastOver = Math.min(leastOver, s.low - o.top);
+            }
+            const t = sheet(straight);
+            if (gapBetween(t.poly, glass.poly) === 0 && t.low < glass.top) underByStraight += 1;
+            // The way's own ticks: every BETWEEN-th place.
+            if (n % BETWEEN === 0) {
+              if (before && beforeStraight) {
+                const step = Math.hypot(pose.p[0] - before.p[0], pose.p[1] - before.p[1], pose.p[2] - before.p[2]);
+                const stepStraight = Math.hypot(straight.p[0] - beforeStraight.p[0], straight.p[1] - beforeStraight.p[1], straight.p[2] - beforeStraight.p[2]);
+                if (hand.held) {
+                  expect(step, `${what}, share ${share.toFixed(4)}: the step`).toBeLessThanOrEqual(0.06);
+                  mostStep = Math.max(mostStep, step);
+                  mostStepStraight = Math.max(mostStepStraight, stepStraight);
+                }
+              }
+              before = pose;
+              beforeStraight = straight;
+            }
+          }
+          // The case is real: the card is over his glass on this way, and by the straight line it was under its top.
+          if (real) {
+            expect(overGlass, `${what}: places over his glass`).toBeGreaterThan(0);
+            expect(underByStraight, `${what}: places under his glass's top by the straight line`).toBeGreaterThan(0);
+          }
+        }
+      console.log(`MEASURED closed form, picture T: ${man}'s cards over a standing thing, the least over its top ${(leastOver * 1000).toFixed(1)} mm; the most step in a tick ${(mostStep * 1000).toFixed(1)} mm (the straight line's ${(mostStepStraight * 1000).toFixed(1)} mm)`);
+      expect(leastOver).toBeGreaterThanOrEqual(WAY_CLEAR_M);
+    });
+  }
+  it("is the straight way to the last digit with nothing under it, and at the ends", () => {
+    for (const man of ["Sal", "Vince", "Donnie"] as const) {
+      const hold = holdPoseOf(man);
+      for (let slot = 0; slot < 5; slot++) {
+        const row = rowCardPose(man, slot, false);
+        const inHand = fanCardPose(hold, slot, 5);
+        expect(fanWayOver(row, inHand, 0, hold.p, false, standing)).toEqual(fanWayPose(row, inHand, 0, hold.p, false));
+        expect(fanWayOver(row, inHand, 1, hold.p, false, standing)).toEqual(fanWayPose(row, inHand, 1, hold.p, false));
+        for (let n = 0; n <= STEPS; n++) expect(fanWayOver(row, inHand, n / STEPS, hold.p, false, []), `${man}, slot ${slot}, tick ${n}, an empty table`).toEqual(fanWayPose(row, inHand, n / STEPS, hold.p, false));
+      }
+    }
+    // A table with only what stands on the player's side: no man's way is over any of it.
+    const far = standing.filter((o) => ["whiskey_bottle", "keys", "lighter", "ashtray"].includes(o.id));
+    expect(far.length).toBe(4);
+    for (const man of ["Sal", "Vince", "Donnie"] as const) {
+      const hold = holdPoseOf(man);
+      for (let slot = 0; slot < 5; slot++)
+        for (let n = 0; n <= STEPS; n++) expect(fanWayOver(rowCardPose(man, slot, false), fanCardPose(hold, slot, 5), n / STEPS, hold.p, false, far), `${man}, slot ${slot}, tick ${n}`).toEqual(fanWayPose(rowCardPose(man, slot, false), fanCardPose(hold, slot, 5), n / STEPS, hold.p, false));
+    }
+  });
+});

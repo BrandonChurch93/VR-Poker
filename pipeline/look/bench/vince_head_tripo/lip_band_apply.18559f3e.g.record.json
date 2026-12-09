@@ -1,0 +1,70 @@
+{
+ "what": "lip_band.py's step made on a built pair, in place (a trial)",
+ "commit": "18559f3e71ac697664432bc5c5c6894be52e8622",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "step": {
+  "shapes": {
+   "jawOpen": 2.0
+  },
+  "halfWidthM": 0.011,
+  "fullWithinM": 0.006,
+  "columnsEveryM": 0.001,
+  "columnHalfM": 0.0032,
+  "boxHalfM": 0.014,
+  "goesWithTheJawUnderM": -0.008,
+  "frontZOverM": 0.05,
+  "aboveYM": -0.125,
+  "frontWithinM": 0.002,
+  "frontDeepM": 0.006,
+  "underM": 0.008,
+  "shelfUnderM": 0.0012,
+  "shelfBackM": 0.0006,
+  "shelfDeepM": 0.0025,
+  "note": "lead's B2862 (3)(a) and B2884 (3)(a): lip_band.py says what the step does and what was measured. Lengths in the file's units (not metres). The share is jawOpen's alone, 2 (lead's B2934 (1), B2956 (1)), so that the band is laid whole at jawOpen 0.5. lip_band_apply.py makes the step on a pair that is already built (a trial); fit_head.py calls lip_band.tuck last of the lips' steps."
+ },
+ "film": {
+  "frontRowAndUnderItRaised": 22,
+  "greatestRiseM": 0.004400171339511871,
+  "bandLaidBehind": 52,
+  "greatestBandMoveM": 0.0027852559566497737,
+  "bandTallAtTheMiddleM": 0.004400171339511871,
+  "shapes": {
+   "jawOpen": 2.0
+  },
+  "pointsNewToAShapesList": {
+   "jawOpen": 0
+  },
+  "restPlacesMoved": 0,
+  "wallPointsThatFell": 0,
+  "greatestFallM": 0.0,
+  "wallPointsThatFellOfTheBand": 0,
+  "bytesBefore": 9990576,
+  "bytesAfter": 9990576,
+  "sha256Before": "2ffa98d65fc4a93221f63a385de6a90cca1fa3de79c9a693e8c65f034c890e7e",
+  "sha256After": "3696e8bd247a81f4c94332f072fdf026ecb124fb66cfe10ffd7d2db88485dd53",
+  "points": 28273
+ },
+ "rough": {
+  "frontRowAndUnderItRaised": 6,
+  "greatestRiseM": 0.003592967987060547,
+  "bandLaidBehind": 12,
+  "greatestBandMoveM": 0.0019678954541683252,
+  "bandTallAtTheMiddleM": 0.003592967987060547,
+  "shapes": {
+   "jawOpen": 2.0
+  },
+  "pointsNewToAShapesList": {
+   "jawOpen": 0
+  },
+  "restPlacesMoved": 0,
+  "wallPointsThatFell": 0,
+  "greatestFallM": 0.0,
+  "wallPointsThatFellOfTheBand": 0,
+  "bytesBefore": 3540812,
+  "bytesAfter": 3540812,
+  "sha256Before": "bf747635ba16c0a9bbe86fd8d6d25157ab4d572abeaa2ddb5fd580fbdfea13bb",
+  "sha256After": "405e489e2292933f5a3fdaea80b7c74294397a5b55df7a802aa84e7ef6c826a0",
+  "points": 7439
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "what": "A trial by places (lead's B3157 (3): the upper lip over the upper teeth), made on a pair that is already built, in jawOpen's move alone. Why: the head's shapes carry places and no facings, so the page shades a moved point by its rest facing; the upper lip's underside (the rows between the line's own points and the lip's crest) faces down at rest, and in the laugh it stands open to the seat over the teeth and draws dark. The step: with the laugh's face laid (presets.json's laugh with jawOpen at laughJawOpen), every point of the upper lip's skin before the line (it does not go with the jaw: jawOpen's move not under jawUnderM) that stands over the line's own points at its own x comes down, by height alone (the head's y), onto a new height: the heights from 0 to the crest's go to 0 to leaveM, the heights from the crest's to the crest's + spanM go to leaveM to the crest's + spanM, and above that nothing moves; a point that faces down (its rest facing's y under facingYOver, standing under crestMostM) goes no higher than leaveM. The crest is the points that face forward and share a triangle with a point that faces down or with the line's own; the crest's height at an x is read between them across the mouth, and is no more than crestMostM. So the rows that face forward come down to stand at the line's level, and the rows that face down lie as a shelf behind them. Toward each end of the line the step fades to nothing over cornerFadeM. The move is written into jawOpen's list times its share, so it is whole at jawOpen 1 / share. The line's own points stay. Places are taken as one across a seam. No point is added, no rest place, no colour and no texel changes; each file keeps its count of bytes (the least and greatest written beside jawOpen's moves in the file's text are left as they were). A point that is not in jawOpen's list stays and is counted. A fourth word is a JSON of a trial's own numbers, laid over the ones below and written into the record.",
+ "commit": "58ab7ee56e558076cbd27602a43cb93128682f23",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "step": {
+  "share": 2.0,
+  "laughJawOpen": 0.5,
+  "jawUnderM": -0.008,
+  "facingYOver": -0.2,
+  "leaveM": 0.0004,
+  "spanM": 0.014,
+  "cornerFadeM": 0.006,
+  "frontZOverM": 0.02,
+  "crestMostM": 0.012
+ },
+ "film": {
+  "theUpperLinesOwnPlaces": 38,
+  "pointsOfTheUpperLipOverTheLine": 2830,
+  "theCrestsPlaces": 21,
+  "theCrestsHeightM": {
+   "least": 0.002979448119019637,
+   "middle": 0.0057720157958200125,
+   "greatest": 0.009497143277368086
+  },
+  "pointsThatFaceDown": 38,
+  "pointsMoved": 162,
+  "ofThemUnderTheCrest": 60,
+  "pointsNotInJawOpensListThatStay": 0,
+  "greatestComeDownWithTheStepWholeM": 0.009097143277368087,
+  "theLinesOwnPointsMoved": 0,
+  "coloursChanged": 0,
+  "restPlacesMoved": 0,
+  "bytesBeforeAndAfter": [
+   9990576,
+   9990576
+  ],
+  "gitBlobBeforeAndAfter": [
+   "a748185e44bcb6a5ac592fcaf2717c27013f456d",
+   "bbb36e0155cc078f9641acb74d2717544e769bc1"
+  ],
+  "sha256After": "ecc89d61c4d90b73748cf56962ecbc2ae91d05723b5ac6ebc1b36235546188c1"
+ },
+ "rough": {
+  "theUpperLinesOwnPlaces": 17,
+  "pointsOfTheUpperLipOverTheLine": 648,
+  "theCrestsPlaces": 7,
+  "theCrestsHeightM": {
+   "least": 0.0006119269065550242,
+   "middle": 0.00701458435971454,
+   "greatest": 0.011804068083197686
+  },
+  "pointsThatFaceDown": 5,
+  "pointsMoved": 44,
+  "ofThemUnderTheCrest": 13,
+  "pointsNotInJawOpensListThatStay": 0,
+  "greatestComeDownWithTheStepWholeM": 0.011404068083197686,
+  "theLinesOwnPointsMoved": 0,
+  "coloursChanged": 0,
+  "restPlacesMoved": 0,
+  "bytesBeforeAndAfter": [
+   3540812,
+   3540812
+  ],
+  "gitBlobBeforeAndAfter": [
+   "1227c160da3d4cc28f4a0ba65684d27472723b43",
+   "2d52ad9edbb2810c52f7d08c7c0b7a485d53b2dd"
+  ],
+  "sha256After": "95d8ecd1730c557fc2381e80016e3f82f492f88f51659f5d7d9ad0b646651703"
+ }
+}

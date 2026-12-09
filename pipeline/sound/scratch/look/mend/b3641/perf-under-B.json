@@ -1,0 +1,2339 @@
+[
+ {
+  "row": "neon.flicker",
+  "eventKind": "several sounds",
+  "file": "neon.flicker.piece1.wav",
+  "piece": 1,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "4 sounding parts; the longest silence between two is 0.190 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "4 sounding parts; the longest silence between two is 0.190 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "neon.flicker",
+  "eventKind": "several sounds",
+  "file": "neon.flicker.piece2.wav",
+  "piece": 2,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "4 sounding parts; the longest silence between two is 0.100 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "4 sounding parts; the longest silence between two is 0.100 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "cards.toss",
+  "eventKind": "several sounds",
+  "file": "cards.toss.piece1.wav",
+  "piece": 1,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "4 sounding parts; the longest silence between two is 0.040 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "3 sounding parts count; 1 sliver does not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.020 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "cards.toss",
+  "eventKind": "several sounds",
+  "file": "cards.toss.piece2.wav",
+  "piece": 2,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.010 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding part counts; 1 sliver does not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "cards.toss",
+  "eventKind": "several sounds",
+  "file": "cards.toss.piece3.wav",
+  "piece": 3,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "4 sounding parts; the longest silence between two is 0.030 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding part counts; 3 slivers do not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "cards.pickup",
+  "eventKind": "several sounds",
+  "file": "cards.pickup.piece1.wav",
+  "piece": 1,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "cards.pickup",
+  "eventKind": "several sounds",
+  "file": "cards.pickup.piece2.wav",
+  "piece": 2,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "cards.pickup",
+  "eventKind": "several sounds",
+  "file": "cards.pickup.piece3.wav",
+  "piece": 3,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "4 sounding parts; the longest silence between two is 0.010 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "3 sounding parts count; 1 sliver does not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.060 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "money.handle",
+  "eventKind": "several sounds",
+  "file": "money.handle.piece1.wav",
+  "piece": 1,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "5 sounding parts; the longest silence between two is 0.100 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "2 sounding parts count; 3 slivers do not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.100 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "money.handle",
+  "eventKind": "several sounds",
+  "file": "money.handle.piece2.wav",
+  "piece": 2,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "4 sounding parts; the longest silence between two is 0.060 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "2 sounding parts count; 2 slivers do not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.110 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "money.handle",
+  "eventKind": "several sounds",
+  "file": "money.handle.piece3.wav",
+  "piece": 3,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.080 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.080 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "money.jacket",
+  "eventKind": "several sounds",
+  "file": "money.jacket.piece1.wav",
+  "piece": 1,
+  "kept": true,
+  "ships": true,
+  "seconds": 2,
+  "before": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.030 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding part counts; 1 sliver does not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "money.jacket",
+  "eventKind": "several sounds",
+  "file": "money.jacket.piece2.wav",
+  "piece": 2,
+  "kept": true,
+  "ships": true,
+  "seconds": 2,
+  "before": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "table.knock",
+  "eventKind": "several sounds",
+  "file": "table.knock.piece1.wav",
+  "piece": 1,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.200 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.200 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "table.knock",
+  "eventKind": "several sounds",
+  "file": "table.knock.piece2.wav",
+  "piece": 2,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "5 sounding parts; the longest silence between two is 0.230 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "3 sounding parts count; 2 slivers do not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.250 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "table.knock",
+  "eventKind": "several sounds",
+  "file": "table.knock.piece3.wav",
+  "piece": 3,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "4 sounding parts; the longest silence between two is 0.090 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "3 sounding parts count; 1 sliver does not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.110 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "table.knock",
+  "eventKind": "several sounds",
+  "file": "table.knock.piece4.wav",
+  "piece": 4,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "4 sounding parts; the longest silence between two is 0.150 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "3 sounding parts count; 1 sliver does not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.150 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "keys.drop",
+  "eventKind": "several sounds",
+  "file": "keys.drop.piece1.wav",
+  "piece": 1,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.060 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.060 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "keys.drop",
+  "eventKind": "several sounds",
+  "file": "keys.drop.piece2.wav",
+  "piece": 2,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.030 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.030 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "keys.handle",
+  "eventKind": "several sounds",
+  "file": "keys.handle.piece1.wav",
+  "piece": 1,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "6 sounding parts; the longest silence between two is 0.040 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "5 sounding parts count; 1 sliver does not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.090 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "keys.handle",
+  "eventKind": "several sounds",
+  "file": "keys.handle.piece2.wav",
+  "piece": 2,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "4 sounding parts; the longest silence between two is 0.080 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "4 sounding parts; the longest silence between two is 0.080 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "card.ranking",
+  "eventKind": "several sounds",
+  "file": "card.ranking.piece1.wav",
+  "piece": 1,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "4 sounding parts; the longest silence between two is 0.330 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "4 sounding parts; the longest silence between two is 0.330 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "card.ranking",
+  "eventKind": "several sounds",
+  "file": "card.ranking.piece2.wav",
+  "piece": 2,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "3 sounding parts; the longest silence between two is 0.040 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "2 sounding parts count; 1 sliver does not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.070 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "pour.end",
+  "eventKind": "several sounds",
+  "file": "pour.end.piece1.wav",
+  "piece": 1,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "11 sounding parts; the longest silence between two is 0.110 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "7 sounding parts count; 4 slivers do not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.390 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "pour.end",
+  "eventKind": "several sounds",
+  "file": "pour.end.piece2.wav",
+  "piece": 2,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "6 sounding parts; the longest silence between two is 0.170 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "4 sounding parts count; 2 slivers do not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.210 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "bottle.down",
+  "eventKind": "several sounds",
+  "file": "bottle.down.piece1.wav",
+  "piece": 1,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.030 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.030 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "bottle.down",
+  "eventKind": "several sounds",
+  "file": "bottle.down.piece2.wav",
+  "piece": 2,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "bottle.down",
+  "eventKind": "several sounds",
+  "file": "bottle.down.piece3.wav",
+  "piece": 3,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.210 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.210 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "beer.down",
+  "eventKind": "two events",
+  "file": "beer.down.piece1.wav",
+  "piece": 1,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "beer.down",
+  "eventKind": "two events",
+  "file": "beer.down.piece2.wav",
+  "piece": 2,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "beer.down",
+  "eventKind": "two events",
+  "file": "beer.down.piece3.wav",
+  "piece": 3,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.020 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding part counts; 1 sliver does not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "glass.bounce",
+  "eventKind": "several sounds",
+  "file": "glass.bounce.piece1.wav",
+  "piece": 1,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "glass.bounce",
+  "eventKind": "several sounds",
+  "file": "glass.bounce.piece2.wav",
+  "piece": 2,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "lighter.strike",
+  "eventKind": "several sounds",
+  "file": "lighter.strike.piece1.wav",
+  "piece": 1,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.620 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.620 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "lighter.strike",
+  "eventKind": "several sounds",
+  "file": "lighter.strike.piece2.wav",
+  "piece": 2,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.500 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.500 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "lighter.strike",
+  "eventKind": "several sounds",
+  "file": "lighter.strike.piece3.wav",
+  "piece": 3,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.390 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.390 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "cigar.draw",
+  "eventKind": "several sounds",
+  "file": "cigar.draw.piece1.wav",
+  "piece": 1,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "cigar.draw",
+  "eventKind": "several sounds",
+  "file": "cigar.draw.piece2.wav",
+  "piece": 2,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "3 sounding parts; the longest silence between two is 0.020 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "3 sounding parts; the longest silence between two is 0.020 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "cigar.draw",
+  "eventKind": "several sounds",
+  "file": "cigar.draw.piece3.wav",
+  "piece": 3,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "cigar.ash",
+  "eventKind": "several sounds",
+  "file": "cigar.ash.piece1.note.remake.wav",
+  "piece": 1,
+  "kept": false,
+  "ships": false,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "3 sounding parts; the longest silence between two is 0.010 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "2 sounding parts count; 1 sliver does not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.030 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "cigar.ash",
+  "eventKind": "several sounds",
+  "file": "cigar.ash.piece1.note.wav",
+  "piece": 1,
+  "kept": false,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "cigar.ash",
+  "eventKind": "several sounds",
+  "file": "cigar.ash.piece1.wav",
+  "piece": 1,
+  "kept": true,
+  "ships": false,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.170 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.170 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "cigar.ash",
+  "eventKind": "several sounds",
+  "file": "cigar.ash.piece2.note.remake.wav",
+  "piece": 2,
+  "kept": false,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "cigar.ash",
+  "eventKind": "several sounds",
+  "file": "cigar.ash.piece2.note.wav",
+  "piece": 2,
+  "kept": false,
+  "ships": false,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.090 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding part counts; 1 sliver does not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "cigar.ash",
+  "eventKind": "several sounds",
+  "file": "cigar.ash.piece2.wav",
+  "piece": 2,
+  "kept": true,
+  "ships": false,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "cigar.ash",
+  "eventKind": "several sounds",
+  "file": "cigar.ash.piece3.note.wav",
+  "piece": 3,
+  "kept": false,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "cigar.ash",
+  "eventKind": "several sounds",
+  "file": "cigar.ash.piece3.wav",
+  "piece": 3,
+  "kept": true,
+  "ships": false,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.160 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.160 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "peanut.bowl",
+  "eventKind": "several sounds",
+  "file": "peanut.bowl.piece1.wav",
+  "piece": 1,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "3 sounding parts; the longest silence between two is 0.020 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding part counts; 2 slivers do not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "peanut.bowl",
+  "eventKind": "several sounds",
+  "file": "peanut.bowl.piece2.wav",
+  "piece": 2,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.050 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding part counts; 1 sliver does not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "peanut.bowl",
+  "eventKind": "several sounds",
+  "file": "peanut.bowl.piece3.wav",
+  "piece": 3,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "peanut.leather",
+  "eventKind": "several sounds",
+  "file": "peanut.leather.piece1.wav",
+  "piece": 1,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "4 sounding parts; the longest silence between two is 0.040 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "3 sounding parts count; 1 sliver does not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.060 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "peanut.leather",
+  "eventKind": "several sounds",
+  "file": "peanut.leather.piece2.wav",
+  "piece": 2,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "7 sounding parts; the longest silence between two is 0.100 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "3 sounding parts count; 4 slivers do not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.100 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "peanut.leather",
+  "eventKind": "several sounds",
+  "file": "peanut.leather.piece3.wav",
+  "piece": 3,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "4 sounding parts; the longest silence between two is 0.060 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "2 sounding parts count; 2 slivers do not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.010 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "peanut.plop",
+  "eventKind": "several sounds",
+  "file": "peanut.plop.piece1.wav",
+  "piece": 1,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "4 sounding parts; the longest silence between two is 0.210 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "2 sounding parts count; 2 slivers do not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.050 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "peanut.plop",
+  "eventKind": "several sounds",
+  "file": "peanut.plop.piece2.wav",
+  "piece": 2,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "8 sounding parts; the longest silence between two is 0.220 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "5 sounding parts count; 3 slivers do not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.340 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "peanut.land",
+  "eventKind": "two events",
+  "file": "peanut.land.piece1.wav",
+  "piece": 1,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "4 sounding parts; the longest silence between two is 0.070 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "3 sounding parts count; 1 sliver does not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.090 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "peanut.land",
+  "eventKind": "two events",
+  "file": "peanut.land.piece2.wav",
+  "piece": 2,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.100 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.100 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "peanut.land",
+  "eventKind": "two events",
+  "file": "peanut.land.piece3.wav",
+  "piece": 3,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "dice.roll",
+  "eventKind": "several sounds",
+  "file": "dice.roll.piece1.wav",
+  "piece": 1,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "19 sounding parts; the longest silence between two is 0.070 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "12 sounding parts count; 7 slivers do not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.210 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "dice.roll",
+  "eventKind": "several sounds",
+  "file": "dice.roll.piece2.wav",
+  "piece": 2,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "6 sounding parts; the longest silence between two is 0.190 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "4 sounding parts count; 2 slivers do not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.360 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "dice.roll",
+  "eventKind": "several sounds",
+  "file": "dice.roll.piece3.wav",
+  "piece": 3,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "11 sounding parts; the longest silence between two is 0.060 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "9 sounding parts count; 2 slivers do not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.060 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "dice.shake",
+  "eventKind": "several sounds",
+  "file": "dice.shake.piece1.wav",
+  "piece": 1,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "10 sounding parts; the longest silence between two is 0.110 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "10 sounding parts; the longest silence between two is 0.110 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "dice.shake",
+  "eventKind": "several sounds",
+  "file": "dice.shake.piece2.wav",
+  "piece": 2,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "11 sounding parts; the longest silence between two is 0.130 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "11 sounding parts; the longest silence between two is 0.130 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "lamp.chain",
+  "eventKind": "several sounds",
+  "file": "lamp.chain.piece1.wav",
+  "piece": 1,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.160 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.160 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "lamp.chain",
+  "eventKind": "several sounds",
+  "file": "lamp.chain.piece2.wav",
+  "piece": 2,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.120 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.120 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "lamp.chain",
+  "eventKind": "several sounds",
+  "file": "lamp.chain.piece3.wav",
+  "piece": 3,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "3 sounding parts; the longest silence between two is 0.230 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "2 sounding parts count; 1 sliver does not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.310 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "chair.creak",
+  "eventKind": "several sounds",
+  "file": "chair.creak.piece1.wav",
+  "piece": 1,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "chair.creak",
+  "eventKind": "several sounds",
+  "file": "chair.creak.piece2.wav",
+  "piece": 2,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "chair.creak",
+  "eventKind": "several sounds",
+  "file": "chair.creak.piece3.wav",
+  "piece": 3,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.210 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.210 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "chair.creak",
+  "eventKind": "several sounds",
+  "file": "chair.creak.piece4.wav",
+  "piece": 4,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "cloth.leather",
+  "eventKind": "several sounds",
+  "file": "cloth.leather.piece1.wav",
+  "piece": 1,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "cloth.leather",
+  "eventKind": "several sounds",
+  "file": "cloth.leather.piece2.wav",
+  "piece": 2,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "cloth.leather",
+  "eventKind": "several sounds",
+  "file": "cloth.leather.piece3.wav",
+  "piece": 3,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.010 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding part counts; 1 sliver does not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "cloth.leather",
+  "eventKind": "several sounds",
+  "file": "cloth.leather.piece4.wav",
+  "piece": 4,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "cloth.wool",
+  "eventKind": "several sounds",
+  "file": "cloth.wool.piece1.wav",
+  "piece": 1,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "cloth.wool",
+  "eventKind": "several sounds",
+  "file": "cloth.wool.piece2.wav",
+  "piece": 2,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.040 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding part counts; 1 sliver does not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "cloth.wool",
+  "eventKind": "several sounds",
+  "file": "cloth.wool.piece3.wav",
+  "piece": 3,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "cloth.wool",
+  "eventKind": "several sounds",
+  "file": "cloth.wool.piece4.wav",
+  "piece": 4,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "cloth.satin",
+  "eventKind": "several sounds",
+  "file": "cloth.satin.piece1.wav",
+  "piece": 1,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.060 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding part counts; 1 sliver does not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "cloth.satin",
+  "eventKind": "several sounds",
+  "file": "cloth.satin.piece2.wav",
+  "piece": 2,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "3 sounding parts; the longest silence between two is 0.050 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding part counts; 2 slivers do not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "cloth.satin",
+  "eventKind": "several sounds",
+  "file": "cloth.satin.piece3.wav",
+  "piece": 3,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "4 sounding parts; the longest silence between two is 0.050 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding part counts; 3 slivers do not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "cloth.satin",
+  "eventKind": "several sounds",
+  "file": "cloth.satin.piece4.wav",
+  "piece": 4,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.060 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding part counts; 1 sliver does not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "beads.click",
+  "eventKind": "several sounds",
+  "file": "beads.click.piece1.wav",
+  "piece": 1,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "beads.click",
+  "eventKind": "several sounds",
+  "file": "beads.click.piece2.wav",
+  "piece": 2,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "3 sounding parts; the longest silence between two is 0.040 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding part counts; 2 slivers do not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "beads.click",
+  "eventKind": "several sounds",
+  "file": "beads.click.piece3.wav",
+  "piece": 3,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "beads.click",
+  "eventKind": "several sounds",
+  "file": "beads.click.piece4.wav",
+  "piece": 4,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "3 sounding parts; the longest silence between two is 0.050 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding part counts; 2 slivers do not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "drop.metal_floor",
+  "eventKind": "several sounds",
+  "file": "drop.metal_floor.piece1.wav",
+  "piece": 1,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "3 sounding parts; the longest silence between two is 0.020 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "2 sounding parts count; 1 sliver does not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.050 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "drop.metal_floor",
+  "eventKind": "several sounds",
+  "file": "drop.metal_floor.piece2.wav",
+  "piece": 2,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.050 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.050 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "drop.metal_floor",
+  "eventKind": "several sounds",
+  "file": "drop.metal_floor.piece3.wav",
+  "piece": 3,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.010 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.010 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "drop.wall",
+  "eventKind": "several sounds",
+  "file": "drop.wall.piece1.wav",
+  "piece": 1,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "4 sounding parts; the longest silence between two is 0.020 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "3 sounding parts count; 1 sliver does not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.020 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "drop.wall",
+  "eventKind": "several sounds",
+  "file": "drop.wall.piece2.wav",
+  "piece": 2,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "drop.wall",
+  "eventKind": "several sounds",
+  "file": "drop.wall.piece3.wav",
+  "piece": 3,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "3 sounding parts; the longest silence between two is 0.050 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "2 sounding parts count; 1 sliver does not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.030 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "hit.pat",
+  "eventKind": "several sounds",
+  "file": "hit.pat.piece1.wav",
+  "piece": 1,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "10 sounding parts; the longest silence between two is 0.030 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "6 sounding parts count; 4 slivers do not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.120 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "hit.pat",
+  "eventKind": "several sounds",
+  "file": "hit.pat.piece2.wav",
+  "piece": 2,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "3 sounding parts; the longest silence between two is 0.210 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "2 sounding parts count; 1 sliver does not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.250 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "hit.pat",
+  "eventKind": "several sounds",
+  "file": "hit.pat.piece3.wav",
+  "piece": 3,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "10 sounding parts; the longest silence between two is 0.040 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "4 sounding parts count; 6 slivers do not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.110 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "hit.head_pat",
+  "eventKind": "several sounds",
+  "file": "hit.head_pat.piece1.wav",
+  "piece": 1,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.400 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.400 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "hit.head_pat",
+  "eventKind": "several sounds",
+  "file": "hit.head_pat.piece2.wav",
+  "piece": 2,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.180 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.180 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "hit.head_pat",
+  "eventKind": "several sounds",
+  "file": "hit.head_pat.piece3.wav",
+  "piece": 3,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "4 sounding parts; the longest silence between two is 0.160 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "4 sounding parts; the longest silence between two is 0.160 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "hair.ruffle",
+  "eventKind": "several sounds",
+  "file": "hair.ruffle.piece1.wav",
+  "piece": 1,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "4 sounding parts; the longest silence between two is 0.030 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "2 sounding parts count; 2 slivers do not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.060 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "hair.ruffle",
+  "eventKind": "several sounds",
+  "file": "hair.ruffle.piece2.wav",
+  "piece": 2,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "3 sounding parts; the longest silence between two is 0.060 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "2 sounding parts count; 1 sliver does not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.060 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "menu.pick",
+  "eventKind": "several sounds",
+  "file": "menu.pick.piece1.wav",
+  "piece": 1,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "menu.pick",
+  "eventKind": "several sounds",
+  "file": "menu.pick.piece2.wav",
+  "piece": 2,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "shop.slide",
+  "eventKind": "several sounds",
+  "file": "shop.slide.piece1.wav",
+  "piece": 1,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.020 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding part counts; 1 sliver does not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "shop.slide",
+  "eventKind": "several sounds",
+  "file": "shop.slide.piece2.wav",
+  "piece": 2,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.010 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding part counts; 1 sliver does not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "shop.slide",
+  "eventKind": "several sounds",
+  "file": "shop.slide.piece3.wav",
+  "piece": 3,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.010 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding part counts; 1 sliver does not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "darts.bounce",
+  "eventKind": "several sounds",
+  "file": "darts.bounce.piece1.wav",
+  "piece": 1,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "darts.bounce",
+  "eventKind": "several sounds",
+  "file": "darts.bounce.piece2.wav",
+  "piece": 2,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "coins.single",
+  "eventKind": "two events",
+  "file": "coins.single.piece1.wav",
+  "piece": 1,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "coins.single",
+  "eventKind": "two events",
+  "file": "coins.single.piece2.wav",
+  "piece": 2,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "coins.single",
+  "eventKind": "two events",
+  "file": "coins.single.piece3.wav",
+  "piece": 3,
+  "kept": true,
+  "ships": true,
+  "seconds": 1,
+  "before": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "camera.print",
+  "eventKind": "several sounds",
+  "file": "camera.print.piece1.wav",
+  "piece": 1,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "5 sounding parts; the longest silence between two is 0.030 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding part counts; 4 slivers do not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "camera.print",
+  "eventKind": "several sounds",
+  "file": "camera.print.piece2.wav",
+  "piece": 2,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "spray.burst",
+  "eventKind": "several sounds",
+  "file": "spray.burst.piece1.wav",
+  "piece": 1,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.170 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "2 sounding parts; the longest silence between two is 0.170 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "spray.burst",
+  "eventKind": "several sounds",
+  "file": "spray.burst.piece2.wav",
+  "piece": 2,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "3 sounding parts; the longest silence between two is 0.010 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding part counts; 2 slivers do not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "spray.burst",
+  "eventKind": "several sounds",
+  "file": "spray.burst.piece3.wav",
+  "piece": 3,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "spray.shake",
+  "eventKind": "several sounds",
+  "file": "spray.shake.piece1.wav",
+  "piece": 1,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "11 sounding parts; the longest silence between two is 0.100 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "9 sounding parts count; 2 slivers do not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.100 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "spray.shake",
+  "eventKind": "several sounds",
+  "file": "spray.shake.piece2.wav",
+  "piece": 2,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "9 sounding parts; the longest silence between two is 0.060 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "9 sounding parts; the longest silence between two is 0.060 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "ext.pin",
+  "eventKind": "several sounds",
+  "file": "ext.pin.piece1.wav",
+  "piece": 1,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "3 sounding parts; the longest silence between two is 0.030 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "2 sounding parts count; 1 sliver does not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.020 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "ext.pin",
+  "eventKind": "several sounds",
+  "file": "ext.pin.piece2.wav",
+  "piece": 2,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "3 sounding parts; the longest silence between two is 0.020 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "2 sounding parts count; 1 sliver does not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.060 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "tonic.open",
+  "eventKind": "several sounds",
+  "file": "tonic.open.piece1.wav",
+  "piece": 1,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "4 sounding parts; the longest silence between two is 0.210 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "4 sounding parts; the longest silence between two is 0.210 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "tonic.open",
+  "eventKind": "several sounds",
+  "file": "tonic.open.piece2.wav",
+  "piece": 2,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "5 sounding parts; the longest silence between two is 0.170 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "3 sounding parts count; 2 slivers do not (a part counts only if it lasts at least 0.05 s or stands within 30 dB of the take's loudest peak; a sliver bounds no silence, at the head, at the tail or between two parts); the longest silence between two that count is 0.200 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": true
+ },
+ {
+  "row": "drop.can_floor",
+  "eventKind": "several sounds",
+  "file": "drop.can_floor.piece1.wav",
+  "piece": 1,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ },
+ {
+  "row": "drop.can_floor",
+  "eventKind": "several sounds",
+  "file": "drop.can_floor.piece2.wav",
+  "piece": 2,
+  "kept": true,
+  "ships": true,
+  "seconds": 1.48,
+  "before": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "after": {
+   "pass": true,
+   "detail": "1 sounding parts; the longest silence between two is 0.000 s (allowed 0.75 s)"
+  },
+  "turned": false,
+  "moved": false
+ }
+]

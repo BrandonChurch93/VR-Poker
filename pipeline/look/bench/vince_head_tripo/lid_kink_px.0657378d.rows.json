@@ -1,0 +1,212 @@
+{
+ "what": "the near lower lid's kink at its lowest point at his cards (lead's B2030 (4)): on the flat-colour pictures lid_cards_px.sh draws (holes.mjs, face.probeEyes; 13.3 degrees upright, 1920 px, Vince at his cards), the lower edge of the near eye's opening is the lowest px of eyeball (white or disc) in each column left of nearEyeLeftOfPx. At the column of its lowest px the edge's turn is the angle between the chord of chordPx columns before it and the chord of chordPx columns after it, in degrees (0 is a straight edge; a smooth bowl turns a little; a corner turns much). The bar is the FILM tier's turn at the same face plus the floor (the difference between two runs of the tool on one tree, rough drawn twice). Rough is read against it at rest and at the two look-downs of lid_cards_px.json. Told beside: the largest turn anywhere along the lower edge and where, on both tiers (no bar: where the lower edge meets the upper lid's it turns on film too).",
+ "drawnFromCommit": "0657378d42684f32c4828edb5393563d7b2394b1",
+ "changesInTheTree": 0,
+ "gameTreesCommit": "219d1e6a6b835260377af4b50bfacf0501b19f73",
+ "headMirrored": false,
+ "pair": {
+  "pipeline/heads/vince/tripo/built/vince-head.film.glb": "4615886d9f7f94820a665dac23c1467854834535",
+  "pipeline/heads/vince/tripo/built/vince-head.rough.glb": "e818c2395daf9cafb2748da2df6cc8b88f17f903"
+ },
+ "chordPx": 12,
+ "floorDegBetweenTwoRunsOnOneTree": 0.0,
+ "rows": {
+  "film": {
+   "rest": {
+    "openingsColumnsPx": [
+     470,
+     776
+    ],
+    "lowestPxAtColumnAndRow": [
+     660,
+     1026
+    ],
+    "turnAtTheLowestPxDeg": 9.46,
+    "turnAtTheLowestPxDegByOtherChords": {
+     "8": 7.13,
+     "20": 11.39
+    },
+    "largestTurnAlongTheEdgeDeg": 17.92,
+    "largestTurnAtColumnAndRow": [
+     747,
+     994
+    ]
+   },
+   "d018": {
+    "openingsColumnsPx": [
+     499,
+     765
+    ],
+    "lowestPxAtColumnAndRow": [
+     683,
+     1031
+    ],
+    "turnAtTheLowestPxDeg": 18.92,
+    "turnAtTheLowestPxDegByOtherChords": {
+     "8": 21.16,
+     "20": 19.84
+    },
+    "largestTurnAlongTheEdgeDeg": 41.88,
+    "largestTurnAtColumnAndRow": [
+     714,
+     1025
+    ]
+   },
+   "d045": {
+    "openingsColumnsPx": [
+     505,
+     747
+    ],
+    "lowestPxAtColumnAndRow": [
+     673,
+     1038
+    ],
+    "turnAtTheLowestPxDeg": 14.23,
+    "turnAtTheLowestPxDegByOtherChords": {
+     "8": 14.04,
+     "20": 19.84
+    },
+    "largestTurnAlongTheEdgeDeg": 39.94,
+    "largestTurnAtColumnAndRow": [
+     707,
+     1033
+    ]
+   }
+  },
+  "rough": {
+   "rest": {
+    "openingsColumnsPx": [
+     472,
+     776
+    ],
+    "lowestPxAtColumnAndRow": [
+     634,
+     1033
+    ],
+    "turnAtTheLowestPxDeg": 51.97,
+    "turnAtTheLowestPxDegByOtherChords": {
+     "8": 52.13,
+     "20": 45.4
+    },
+    "largestTurnAlongTheEdgeDeg": 51.97,
+    "largestTurnAtColumnAndRow": [
+     634,
+     1033
+    ],
+    "barDeg": 9.46,
+    "met": false
+   },
+   "d018": {
+    "openingsColumnsPx": [
+     493,
+     767
+    ],
+    "lowestPxAtColumnAndRow": [
+     654,
+     1037
+    ],
+    "turnAtTheLowestPxDeg": 49.27,
+    "turnAtTheLowestPxDegByOtherChords": {
+     "8": 48.31,
+     "20": 46.3
+    },
+    "largestTurnAlongTheEdgeDeg": 49.27,
+    "largestTurnAtColumnAndRow": [
+     654,
+     1037
+    ],
+    "barDeg": 18.92,
+    "met": false
+   },
+   "d045": {
+    "openingsColumnsPx": [
+     493,
+     749
+    ],
+    "lowestPxAtColumnAndRow": [
+     648,
+     1043
+    ],
+    "turnAtTheLowestPxDeg": 49.27,
+    "turnAtTheLowestPxDegByOtherChords": {
+     "8": 52.13,
+     "20": 45.4
+    },
+    "largestTurnAlongTheEdgeDeg": 49.27,
+    "largestTurnAtColumnAndRow": [
+     648,
+     1043
+    ],
+    "barDeg": 14.23,
+    "met": false
+   }
+  }
+ },
+ "roughDrawnAgain": {
+  "rest": {
+   "openingsColumnsPx": [
+    472,
+    776
+   ],
+   "lowestPxAtColumnAndRow": [
+    634,
+    1033
+   ],
+   "turnAtTheLowestPxDeg": 51.97,
+   "turnAtTheLowestPxDegByOtherChords": {
+    "8": 52.13,
+    "20": 45.4
+   },
+   "largestTurnAlongTheEdgeDeg": 51.97,
+   "largestTurnAtColumnAndRow": [
+    634,
+    1033
+   ]
+  },
+  "d018": {
+   "openingsColumnsPx": [
+    493,
+    767
+   ],
+   "lowestPxAtColumnAndRow": [
+    654,
+    1037
+   ],
+   "turnAtTheLowestPxDeg": 49.27,
+   "turnAtTheLowestPxDegByOtherChords": {
+    "8": 48.31,
+    "20": 46.3
+   },
+   "largestTurnAlongTheEdgeDeg": 49.27,
+   "largestTurnAtColumnAndRow": [
+    654,
+    1037
+   ]
+  },
+  "d045": {
+   "openingsColumnsPx": [
+    493,
+    749
+   ],
+   "lowestPxAtColumnAndRow": [
+    648,
+    1043
+   ],
+   "turnAtTheLowestPxDeg": 49.27,
+   "turnAtTheLowestPxDegByOtherChords": {
+    "8": 52.13,
+    "20": 45.4
+   },
+   "largestTurnAlongTheEdgeDeg": 49.27,
+   "largestTurnAtColumnAndRow": [
+    648,
+    1043
+   ]
+  }
+ },
+ "notMet": [
+  "rough rest: the lower edge turns 51.97 degrees at its lowest px, bar 9.46 (film's)",
+  "rough d018: the lower edge turns 49.27 degrees at its lowest px, bar 18.92 (film's)",
+  "rough d045: the lower edge turns 49.27 degrees at its lowest px, bar 14.23 (film's)"
+ ]
+}

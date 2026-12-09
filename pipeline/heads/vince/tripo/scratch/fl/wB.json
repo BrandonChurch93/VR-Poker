@@ -1,0 +1,95 @@
+{
+ "what": "the head's own skin showing lit inside the open mouth at the laugh's peak (lead's B2833 (1)): by the mouth's builder's still (his proofb29.mjs: the game's room, the seat's eye at 13.3 degrees upright, line C6.21 at the voice's peak, 1280 by 720) and his paint (his maskloop.py's flat colours by part) with one colour more, blue on the skin the head's file names in extras.skinBehindTheLips, so that the lower lip's crest shows in the paint as the line where the blue runs out. lip_crest_lit.sh draws the lit still and the painted still of each tier and counts.",
+ "commit": "trial",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "gamesCommit": "b09bcdfe5",
+ "drawer": {
+  "file": "the mouth's builder's proofb29.mjs, as mailed, copied into the scratch worktree's pipeline/mouth",
+  "sha256": "x"
+ },
+ "still": {
+  "man": "Vince",
+  "line": "C6.21",
+  "face": "laugh",
+  "preset": "hand.before-draw",
+  "w": 1280,
+  "h": 720,
+  "cam": "0,1.25,0.898,-0.827,1.26,0,13.3",
+  "uprightDeg": 13.3
+ },
+ "lumOver": 60,
+ "lum": "Rec. 709 luma of the lit still's 8 bit values",
+ "rows": {
+  "film": {
+   "underTheLowerRow": {
+    "skinPx": 295,
+    "litOverLum": 279,
+    "barPx": 0,
+    "met": false,
+    "theirLumMiddle": 90.6,
+    "theirLumMost": 156.6,
+    "boxOfThemPx": [
+     593,
+     562,
+     662,
+     580
+    ],
+    "lowerRowPxInTheBox": 1351
+   },
+   "theLeftCornersFold": {
+    "skinPx": 856,
+    "litOverLum": 401,
+    "barPx": 0,
+    "met": false,
+    "theirLumMiddle": 108.1,
+    "theirLumMost": 164.1,
+    "boxOfThemPx": [
+     441,
+     444,
+     552,
+     497
+    ],
+    "lowerRowPxInTheBox": 1351
+   }
+  },
+  "rough": {
+   "underTheLowerRow": {
+    "skinPx": 23,
+    "litOverLum": 23,
+    "barPx": 0,
+    "met": false,
+    "theirLumMiddle": 118.1,
+    "theirLumMost": 193.9,
+    "boxOfThemPx": [
+     634,
+     573,
+     658,
+     577
+    ],
+    "lowerRowPxInTheBox": 1428
+   },
+   "theLeftCornersFold": {
+    "skinPx": 423,
+    "litOverLum": 174,
+    "barPx": 0,
+    "met": false,
+    "theirLumMiddle": 113.7,
+    "theirLumMost": 195.9,
+    "boxOfThemPx": [
+     452,
+     449,
+     559,
+     528
+    ],
+    "lowerRowPxInTheBox": 1428
+   }
+  }
+ },
+ "notMet": [
+  "film underTheLowerRow: 279 px against 0",
+  "film theLeftCornersFold: 401 px against 0",
+  "rough underTheLowerRow: 23 px against 0",
+  "rough theLeftCornersFold: 174 px against 0"
+ ]
+}

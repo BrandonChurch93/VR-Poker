@@ -1,0 +1,14 @@
+import { createHash } from "node:crypto";
+import { startNight } from "/home/user/workspace/VR-Poker/src/capture/worldtake";
+for (const seed of [2, 3, 1987]) {
+  const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+  const world = night.engine.world;
+  let chain = createHash("sha256").update(String(seed)).digest("hex");
+  let ups = 0;
+  while (!world.game.over && world.tick < 400000) {
+    night.engine.step(1);
+    chain = createHash("sha256").update(chain).update(JSON.stringify(world.game)).update(JSON.stringify(world.talk)).digest("hex");
+    for (const t of world.things.list) if (typeof t.data.fanUp === "number") ups++;
+  }
+  console.log(`seed ${seed}: last tick ${world.tick}; chain ${chain}; card-ticks with fanUp ${ups}`);
+}

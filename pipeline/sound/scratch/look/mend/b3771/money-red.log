@@ -1,0 +1,98 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ❯ |unit| tests/livesound.played.test.ts (17 tests | 1 failed) 1280ms
+     ✓ the game's own is 88 rows of the list, and every one of them is in the table once 6ms
+     ✓ a row either names the line that plays it or the unit and phase the lead ruled for it; none is left empty, none says both and none says UNKNOWN 10ms
+     ✓ the rows it marks as played are the rows the code plays now (run npm run sound:played when this fails) 209ms
+     ✓ the cards dealt: cards.deal is played by the line of src/sound/deal.ts that sounds each card 0ms
+     ✓ a string in a writer's call, a name that stands for it, and a road are plays; a mention and a comment are not 3ms
+     ✓ what the kit and the script state of a row: the lines that name it, and a phase only where a page gives one 2ms
+     ✓ every line of the kit or the script that PLAYED.md names for a row holds that row's id (run npm run sound:played when this fails) 281ms
+     ✓ B206, the plan: every row of the game's own is played today (file and line) or has one entry of src/sound/plan.json, and none has both 261ms
+     ✓ B206: a plan with a unit that is not one of the seven fails, and so does a row with both, with neither, or with words that are not its own 1ms
+     ✓ B215 (a): the kit's table is read row by row: the first cell, the units in backticks, the line; "the same" takes the row above with it 2ms
+     ✓ B215 (b): the words an entry holds may stand in the kit's row for the unit first, in the config's words second; the cell says which; in neither is a fault 1ms
+     ✓ B215 (c): an entry may name two or more units where the row's thing is "the man", each one of the seven, with a phase for each or the one the kit states 1ms
+     ✓ B234: the lead's mark is RULED with the decision's number; a RULED entry is checked as a PROPOSED one was; PROPOSED and UNKNOWN are faults of the tool's own plan 2ms
+     × B234, the file: all 69 entries are RULED, 68 by B234 and peanut.head by B267 (the manager's call M60), the three of the street are the room's in Phase 4, and the counts in PLAYED.md are the tool's 252ms
+     ✓ B225: the count of files read is not in the file, so one more file that plays nothing leaves the file's text as it was 1ms
+     ✓ B2384 (3): the lines the lead ruled into the file are kept in src/sound/plan.json and printed by the tool under a heading of their own; a line that does not end on its ruling is a fault 241ms
+     ✓ a road that is no longer in the code is a failure of the tool, not a silence 0ms
+stdout | tests/livesound.loader.test.ts > the list's timing of a voice line, handed through as the list carries it > gives every line of the shipped list its timing, the same numbers as the list's
+The list's timing: 627 lines on the list, 627 with a timing, 3488 words, 0 not passed.
+
+ ❯ |unit| tests/livesound.loader.test.ts (23 tests | 1 failed) 2218ms
+     ✓ gives a file's address in each set from the lead's shape 3ms
+     ✓ is read without a throw, whatever came off the wire, and names what it left out 1ms
+     ✓ gives a line's length from the measured length stored with its file 1ms
+     ✓ ranks a sound's pieces from the softest to the hardest by their measured peak 1ms
+     ✓ is the beds, the played sounds of the game's own, the first night's lines and the game's other sounds, then the rest 1ms
+     ✓ asks the site for the files in that order, after the list and the probe 4ms
+     ✓ puts the game's own sounds that a line of the code plays ahead of the first night's lines, and leaves the sounds nothing plays yet behind them (the lead's B2484 (2)) 3ms
+     ✓ holds as going ahead every sound of rank 2 or 3 that a line of the code plays, and beside them only the street's three (the lead's B2484 (2)) 4ms
+     × asks for every file of a played sound of rank 2 or 3 before every line but the nine of the night's opening: on the list as it ships, on a line held to 0.35 files a second, the last of them is asked for 162,857 ms after the first file (the lead's B2484 (2); 137,143 ms before the lead's B2946 (2)) 198ms
+     ✓ fetches nothing but the list and the probe before it is told to begin 1ms
+     ✓ keeps music back until it is wanted, and lets it go again 4ms
+     ✓ brings a sound that is asked for before its place in the queue comes to the front: on a line held to 0.35 files a second its asked piece is loaded no later than 14,286 ms from the asking (the lead's B2472 (4)) 12ms
+     ✓ gives the button its share up to budgets.site.firstLoadMb, and leaves the rest for the night  1752ms
+     ✓ is never yes before the line's file is decoded 2ms
+     ✓ keeps the decoded lines inside their budget: the rest stay as they came and are decoded when wanted 3ms
+     ✓ lets go no line that is wanted and not yet played while its want is fresh: two wanted at once both stand, one not wanted again for 10 s is let go, a played one at once (the lead's B2359 (7), B2384 (2)) 2ms
+     ✓ is no for a line the list does not hold; such a line may be called and plays silent 9ms
+     ✓ counts a line toward the button's share when its file is fetched: a decode that never comes back does not hold buttonReady(), and the decode goes on behind it 5ms
+     ✓ is 'not loaded', logged once, and the rest is loaded 16ms
+     ✓ is logged once however often it is asked for 17ms
+     ✓ that does not decode is logged once too, and the game goes on 3ms
+     ✓ gives every line of the shipped list its timing, the same numbers as the list's 169ms
+     ✓ gives no timing to a sound, to a line the list has none for, or to a timing that cannot be read 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/livesound.loader.test.ts > the order of loading > asks for every file of a played sound of rank 2 or 3 before every line but the nine of the night's opening: on the list as it ships, on a line held to 0.35 files a second, the last of them is asked for 162,857 ms after the first file (the lead's B2484 (2); 137,143 ms before the lead's B2946 (2))
+AssertionError: expected [ 8, 48 ] to deeply equal [ 8, 44 ]
+
+- Expected
++ Received
+
+  [
+    8,
+-   44,
++   48,
+  ]
+
+ ❯ tests/livesound.loader.test.ts:216:34
+    214|     const ahead = PLAYED_AHEAD.flatMap((id) => list.items[id].pieces.m…
+    215|     const beds = Object.entries(list.items).filter(([id, item]) => loa…
+    216|     expect([beds, ahead.length]).toEqual([8, 44]);
+       |                                  ^
+    217|     const place = (file: string) => order.indexOf(file) + 1;
+    218|     const last = ahead.reduce((a, b) => (place(a) > place(b) ? a : b));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| tests/livesound.played.test.ts > the tool, on a made-up tree > B234, the file: all 69 entries are RULED, 68 by B234 and peanut.head by B267 (the manager's call M60), the three of the street are the room's in Phase 4, and the counts in PLAYED.md are the tool's
+AssertionError: expected 68 to be 69 // Object.is equality
+
+- Expected
++ Received
+
+- 69
++ 68
+
+ ❯ tests/livesound.played.test.ts:413:33
+    411|     expect(t.faults).toEqual([]);
+    412|     expect(notRuled(plan.entries)).toEqual([]);
+    413|     expect(plan.entries.length).toBe(69);
+       |                                 ^
+    414|     // B267: the words of the peanut.head entry changed under that num…
+    415|     for (const e of plan.entries) expect(`${e.id} ${e.mark} ${e.ruling…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 38 passed (40)
+   Start at  15:56:44
+   Duration  2.84s (transform 475ms, setup 0ms, import 593ms, tests 3.50s, environment 0ms)
+

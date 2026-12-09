@@ -23,11 +23,12 @@ import cigarSteps from "./cigar.json";
 import glassSteps from "./glass.json";
 import puffSteps from "./puff.json";
 import { actFor, HOME_PERFORMANCE, performanceAt, playedFor, stepTicksOf, type CigarStepsRow, type Now } from "./played";
-import { makeServeRig, servePlanAt, type ServePlan } from "./serve";
-import { makeTakeOffTracker, type ShopTakeOff } from "./takeoff";
+import { makeServeRig, MAX_LEAN_RAD, serveLeanAt, type ServePlan } from "./serve";
+import { makeTakeOffTracker, takeOffTrunkYawRad, type ShopTakeOff } from "./takeoff";
 import { makeSipRig, RIGHT_CLEAR_CUSHION_M, SIP_LIPS_WINDOWS, sipLipsWeight, type RightClear } from "./sip";
-import { moneyLiftShare, moneyOnWay, moneyTopWithWay, type MoneyOnWay } from "./moneyway";
+import { moneyLiftShare, moneyOnWay, moneyShareByStep, moneyTopWithWay, type MoneyOnWay } from "./moneyway";
 import { makeHeadFit } from "./headfit";
+import { posedCheck } from "./posedcheck";
 import { plainName } from "./wear";
 import { makeWristGuard } from "./wrist";
 import { faceRowWorld, withBodyBreath } from "../../men/facerow";
@@ -46,6 +47,8 @@ export const TRANSITION_BLEND_STEPS = 9;
  * before, so that the guard lets go over steps and not in one (B2220 (4), B2517 (3)).
  */
 const GLASS_CARRY: readonly number[] = [0.64, 0.4, 0.16];
+/** The puppet steps after the one that cut a reaching sip on which the glass's guard keeps the grip's weight. */
+const CUT_HELD_STEPS = 2;
 /**
  * B2105 (3): the puppet steps of the ease that ends a cut sip's walk home, where the state names the cut sip
  * (`homing`). Longer than TRANSITION_BLEND_STEPS: his right wrist comes down from his mouth to the rail in it,
@@ -256,6 +259,11 @@ export interface Shown {
   look: number;
   /** What was done, in the order it was done: the tests read it. */
   order: string[];
+  /**
+   * The mix he was posed from, null where `now` alone posed him: the pose under the chain and the poses laid over
+   * it, newest first, each laid over the mix below it by its weight. The row of ./plan.ts reads it (B2923 (3)).
+   */
+  mix: { base: Now; chain: { pose: Now; weight: number }[] } | null;
 }
 export interface BuiltSal {
   /** Everything of his hangs under this; place it in the room with `seatSal`. */
@@ -274,6 +282,12 @@ export interface BuiltSal {
   drawAt(world: Readonly<FaceWorld>, tick: number, options?: DrawOptions): Shown;
   /** Step 1 alone: the performance's pose on every bone. */
   pose(name: string, step: number): void;
+  /**
+   * True where two steps are the same pose (every bone within 0.1 mm and the same turn, and his right hand's rest
+   * weight the same): what the mix asks before it eases a start. For `npm run sal:headsteps`, which writes it down
+   * for code that holds no file (B2923 (3)). It leaves the bones posed at one of the two.
+   */
+  posesMatch(a: Now, b: Now): boolean;
   /** Disposes every geometry, material, and owned texture under `root` and detaches it from its parent. */
   dispose(): void;
 }
@@ -326,6 +340,7 @@ const DISPOSED_SHOWN: Shown = {
   cigar: "head",
   look: 1,
   order: [],
+  mix: null,
 };
 
 const clipsOf = (root: THREE.Object3D, animations: readonly THREE.AnimationClip[], stepHz: number): Map<string, Clip> => {
@@ -431,6 +446,10 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const fromPos = bones.map(() => new THREE.Vector3());
   const fromQuat = bones.map(() => new THREE.Quaternion());
   const fromScale = bones.map(() => new THREE.Vector3());
+  // Room for the poses a draw's mixes ask more than once (see `posed`). Only room: a draw begins with none kept
+  // and reads no number an earlier draw wrote.
+  const keptPoses: { name: string; step: number; as: string; n: Float64Array }[] = [];
+  const keptObjs: THREE.Object3D[] = [];
 
   // Stateless table-surface clearance guard so hand/finger bones and fingertips never dip through the felt or rail.
   const tableRadius = c.seat.tableDiameterM / 2;
@@ -1170,7 +1189,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const LAUGH_CLIPS = "sal.action.laugh.";
   const LAUGH_ACTS: ReadonlySet<string> = new Set(Object.entries(ACT_OF_LINE).filter(([, action]) => action === "laugh").map(([line]) => `sal.act.${line}.1`));
   const isLaughClip = (name: string): boolean => name.startsWith(LAUGH_CLIPS) || LAUGH_ACTS.has(name);
-  let laughOverBody: LaughOverBody | null | undefined;
+  let laughOverBody: LaughOverBody | null | undefined = makeLaughOver({ root, bones }, pose, new Map([...clips].filter(([n]) => isLaughClip(n)).map(([n, cl]) => [n, cl.steps])), { name: HOME_PERFORMANCE, step: 0 });
   const drawAt = (world: Readonly<FaceWorld>, tick: number, o: DrawOptions = {}): Shown => {
     if (disposed) return DISPOSED_SHOWN;
     const safeTick = Number.isFinite(tick) ? Math.max(-1_000_000, Math.min(1_000_000_000, tick)) : 0;
@@ -1497,6 +1516,31 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       }
       return reaching(blendBase) ? share : 0;
     };
+    /**
+     * Whether the reaching sip that `cutReachShare` counts was cut `back` steps before this one at most
+     * CUT_HELD_STEPS puppet steps ago: the tick, less `back` steps, less the start of the pose laid over the
+     * sip in the mix. False where the share is 0. A function of the state and the tick; nothing is kept.
+     */
+    const cutReachJust = (back = 0): boolean => {
+      if (cutSipEase || carryingCutSip || !blendBase || blendChain.length === 0) return false;
+      if (now.as === "PLAYS" && SIP_GLASS_WINDOWS[now.name]) return false;
+      const reaching = (p: Now): boolean => {
+        const row = p.as === "PLAYS" ? SIP_GLASS_WINDOWS[p.name] : undefined;
+        return !!row && p.step < row.grab;
+      };
+      let over = -1;
+      for (let bi = 1; bi < blendChain.length && over < 0; bi++) if (reaching(blendChain[bi]!.pose)) over = bi - 1;
+      if (over < 0) {
+        if (!reaching(blendBase)) return false;
+        over = blendChain.length - 1;
+      }
+      // The chain's first pose began at `actionSince`; each one under it at the start its `befores` row holds.
+      const history = s.befores && s.befores.length > 0 ? s.befores : s.before ? [s.before] : [];
+      const since = over === 0 ? s.actionSince : history[over - 1]?.since;
+      if (since === undefined || !Number.isFinite(since)) return false;
+      const steps = Math.floor((safeTick - since) / k) - back;
+      return steps >= 0 && steps <= CUT_HELD_STEPS;
+    };
     // 1. The action writes every bone (with smooth transition blending across clip boundaries / mid-clip cuts).
     const restRightNow = now.name.includes(".idle-at-the-table.") ? 1 : restRightWeightAt(now.name, now.step);
     let salStacksTopY = 0;
@@ -1528,17 +1572,108 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           liftBlendClearance("L");
         }
       };
-      /** Writes the mix of the chain's poses. `newest`: the newest pose is laid on at that share, whatever its own. */
-      const mixPoses = (newest: number | null): void => {
-        poseRaw(base.name, base.step);
-        headFit.apply(base.name, base.step);
-        restRightHandOnRail(base.name, base.step);
-        clearSip3HandCross(base.name, base.step);
-        sipRig.applySipGrip(base.name, base.step);
+      // A draw's mixes ask the same pose more than once: the half, the steps back and on, the mix as drawn (51
+      // in 100 posings of seed 2's dearest 1,000 draws were of a pose already posed in that draw). The pose and
+      // its guards read the pose's name, step and kind and this draw's world, so the first posing is kept for
+      // the draw and copied back: his bones' place, turn and size and both matrices of every object under his
+      // root, as that posing left them (a posing ends on updates of parts of the tree, and what runs next may
+      // read a matrix as it was left). Nothing is kept from draw to draw. MEASURED before (48e18ea0, film, the
+      // list read, the whole nights of seeds 2, 1987 and 3): 129,936 second posings, every one the first's
+      // number for number. tests/scene.sal.draw-cost makes the copy check itself over a whole night.
+      // One thing a posing reads is not in the kept numbers (Sal's second, Dec 8, 2026): a sip's rim is aimed at
+      // his lips as the head's skins and its skeleton's matrices stand (sip.ts, readLiveLipsWorld). Neither is
+      // written between a draw's mixes: his face and his lean come after the last of them. A mix called after
+      // his face or his lean in a draw would have to keep those as well.
+      const posePosed = (p: Now): void => {
+        poseRaw(p.name, p.step);
+        headFit.apply(p.name, p.step);
+        restRightHandOnRail(p.name, p.step);
+        clearSip3HandCross(p.name, p.step);
+        sipRig.applySipGrip(p.name, p.step);
         wristGuard.apply();
         root.updateMatrixWorld(true);
-        sipRig.apply(safeWorld, base);
-        outOfGlass(base);
+        sipRig.apply(safeWorld, p);
+        outOfGlass(p);
+      };
+      const readPosed = (n: Float64Array): void => {
+        let j = 0;
+        for (let i = 0; i < bones.length; i++) {
+          const o = bones[i]!;
+          n[j] = o.position.x;
+          n[j + 1] = o.position.y;
+          n[j + 2] = o.position.z;
+          n[j + 3] = o.quaternion.x;
+          n[j + 4] = o.quaternion.y;
+          n[j + 5] = o.quaternion.z;
+          n[j + 6] = o.quaternion.w;
+          n[j + 7] = o.scale.x;
+          n[j + 8] = o.scale.y;
+          n[j + 9] = o.scale.z;
+          j += 10;
+        }
+        for (let i = 0; i < keptObjs.length; i++) {
+          const o = keptObjs[i]!;
+          const m = o.matrix.elements;
+          const mw = o.matrixWorld.elements;
+          for (let q = 0; q < 16; q++) n[j++] = m[q]!;
+          for (let q = 0; q < 16; q++) n[j++] = mw[q]!;
+        }
+      };
+      const writePosed = (n: Float64Array): void => {
+        let j = 0;
+        for (let i = 0; i < bones.length; i++) {
+          const o = bones[i]!;
+          o.position.set(n[j]!, n[j + 1]!, n[j + 2]!);
+          o.quaternion.set(n[j + 3]!, n[j + 4]!, n[j + 5]!, n[j + 6]!);
+          o.scale.set(n[j + 7]!, n[j + 8]!, n[j + 9]!);
+          j += 10;
+        }
+        for (let i = 0; i < keptObjs.length; i++) {
+          const o = keptObjs[i]!;
+          const m = o.matrix.elements;
+          const mw = o.matrixWorld.elements;
+          for (let q = 0; q < 16; q++) m[q] = n[j++]!;
+          for (let q = 0; q < 16; q++) mw[q] = n[j++]!;
+        }
+      };
+      let keptN = 0;
+      keptObjs.length = 0;
+      /** Poses `p` with its guards, as the mix takes it: made once in a draw and copied back after that. */
+      const posed = (p: Now): void => {
+        for (let k = 0; k < keptN; k++) {
+          const e = keptPoses[k]!;
+          if (e.name !== p.name || e.step !== p.step || e.as !== p.as) continue;
+          writePosed(e.n);
+          if (posedCheck.on) {
+            const copy = new Float64Array(e.n.length);
+            const again = new Float64Array(e.n.length);
+            readPosed(copy);
+            posePosed(p);
+            readPosed(again);
+            let differ = 0;
+            for (let i = 0; i < copy.length; i++) if (!Object.is(copy[i], again[i])) differ++;
+            posedCheck.copied++;
+            if (differ > 0) {
+              if (posedCheck.differ === 0) posedCheck.first = `${p.name} step ${p.step} ${p.as}: ${differ} of ${copy.length} numbers`;
+              posedCheck.differ++;
+            }
+          }
+          return;
+        }
+        posePosed(p);
+        if (keptObjs.length === 0) root.traverse((o) => void keptObjs.push(o));
+        const size = bones.length * 10 + keptObjs.length * 32;
+        let e = keptPoses[keptN];
+        if (!e || e.n.length !== size) e = keptPoses[keptN] = { name: "", step: 0, as: "", n: new Float64Array(size) };
+        keptN++;
+        e.name = p.name;
+        e.step = p.step;
+        e.as = p.as;
+        readPosed(e.n);
+      };
+      /** Writes the mix of the chain's poses. `newest`: the newest pose is laid on at that share, whatever its own. */
+      const mixPoses = (newest: number | null): void => {
+        posed(base);
         if (straight) {
           root.updateMatrixWorld(true);
           for (const arm of reachArms) arm.hand?.getWorldPosition(arm.at);
@@ -1551,15 +1686,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
             fromQuat[i]!.copy(o.quaternion);
             fromScale[i]!.copy(o.scale);
           }
-          poseRaw(seg.pose.name, seg.pose.step);
-          headFit.apply(seg.pose.name, seg.pose.step);
-          restRightHandOnRail(seg.pose.name, seg.pose.step);
-          clearSip3HandCross(seg.pose.name, seg.pose.step);
-          sipRig.applySipGrip(seg.pose.name, seg.pose.step);
-          wristGuard.apply();
-          root.updateMatrixWorld(true);
-          sipRig.apply(safeWorld, seg.pose);
-          outOfGlass(seg.pose);
+          posed(seg.pose);
           const w = newest !== null && bi === 0 ? newest : seg.weight;
           if (straight) {
             root.updateMatrixWorld(true);
@@ -1638,9 +1765,10 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           liftBlendClearance("L");
           root.updateMatrixWorld(true);
           leftArm.hand.getWorldPosition(glassFrom);
-          if (sipRig.clearStandingGlass(safeWorld, shareBack)) {
+          const justBack = cutReachJust(back);
+          if (sipRig.clearStandingGlass(safeWorld, shareBack, justBack)) {
             wristGuard.apply();
-            sipRig.clearStandingGlass(safeWorld, shareBack);
+            sipRig.clearStandingGlass(safeWorld, shareBack, justBack);
             liftBlendClearance("L");
             root.updateMatrixWorld(true);
             leftArm.hand.getWorldPosition(_v).sub(glassFrom);
@@ -1754,15 +1882,24 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // before `faceAt` so his head/eyes track from the leaned torso.
     let servePlan: ServePlan | null = null;
     let isTakeOffPlan = false;
+    // C, a trial (B3795 (3)): the turn of his chest for a take-off's lean, laid with the shoulders' yaw below.
+    let takeYaw = 0;
     if (!play) {
       const worldThings = (safeWorld as { things?: { list?: readonly Thing[] } }).things?.list;
-      const shopServe = s.action === "serve" ? ((safeWorld as { shop?: { serve?: ShopServe | null } }).shop?.serve ?? null) : null;
-      if (shopServe) {
+      // B3114: the lean comes in from the start of his "serve", goes out under an action that cuts it, and goes on
+      // after the shop has ended its serve until his hand is home (./serve.ts `serveLeanAt`): no step at a seam.
+      const liveServe = (safeWorld as { shop?: { serve?: ShopServe | null } }).shop?.serve ?? null;
+      const served = serveLeanAt(s, liveServe, worldThings, safeTick, c, () => serveRig.measureRestShoulders(), serveRig.palmReachM);
+      let leanRad = 0;
+      if (served && served.plan) {
         takeOffTracker.reset();
-        servePlan = servePlanAt(shopServe, worldThings, safeTick, c, serveRig.measureRestShoulders(), serveRig.palmReachM);
+        servePlan = served.plan;
+        leanRad = served.leanRad;
       } else {
         const shopTakeOff = (safeWorld as { shop?: { takeOff?: ShopTakeOff | null } }).shop?.takeOff ?? null;
-        if (shopTakeOff) {
+        // B3291 (2): asked also on a tick the shop names nothing, while the tracker holds the run back of a take-off
+        // called off before the touch (`held`): the shop's field is null from the call on, the reach runs back.
+        if (shopTakeOff || takeOffTracker.held()) {
           body.holds.L.getWorldPosition(restHoldV);
           const holdL: [number, number, number] = [restHoldV.x, restHoldV.y, restHoldV.z];
           body.holds.R.getWorldPosition(restHoldV);
@@ -1777,8 +1914,11 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           );
           isTakeOffPlan = servePlan !== null;
         }
+        // A take-off's lean is its own; else the lean of a serve another action has cut, on its way out.
+        leanRad = servePlan ? servePlan.leanRad : served ? served.leanRad : 0;
       }
-      if (servePlan) serveRig.applyLean(servePlan.leanRad);
+      if (isTakeOffPlan && servePlan) takeYaw = takeOffTrunkYawRad(Math.min(leanRad, MAX_LEAN_RAD), servePlan.side);
+      if (leanRad > 0) serveRig.applyLean(leanRad);
     }
     // 2. The face. The seat is his own, at this tick, before any look: the point between his eyes, and the way
     // the bone `head` faces and its up as the action left them.
@@ -2091,7 +2231,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       _chestPoseQ.copy(chest.quaternion);
       _chestPoseP.copy(chest.position);
     }
-    yawOnTop(chest, face.shoulders.yaw);
+    yawOnTop(chest, face.shoulders.yaw + takeYaw);
     order.push("shoulders");
     riseOnTop(chest, BREATH_M * Math.max(-2, Math.min(2, face.breath.chest * face.breath.depth)) * look);
     order.push("breath");
@@ -2102,7 +2242,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       _chestLiveP.copy(chest.position);
       chest.quaternion.copy(_chestPoseQ);
       chest.position.copy(_chestPoseP);
-      yawOnTop(chest, face.shoulders.yaw);
+      yawOnTop(chest, face.shoulders.yaw + takeYaw);
       const riseLive = BREATH_M * Math.max(-2, Math.min(2, face.breath.chest * face.breath.depth)) * look;
       const riseStep = BREATH_M * Math.max(-2, Math.min(2, stepFace.breath.chest * stepFace.breath.depth)) * look;
       riseOnTop(chest, Math.abs(riseLive - riseStep) <= STEP_BREATH_RIDE_M ? riseStep : riseLive);
@@ -2197,6 +2337,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       // "shuffle" at seed 3 tick 35,036 put a second step of that wrist over 60 mm).
       const sipMixed = !!sipRowNow && !!blendBase && blendChain.length > 0 && !cutSipEase && !carryingCutSip && s.cut !== true && s.before?.action === "idle" && o.sipGuardByShare !== false;
       const towardGrip: boolean | number = sipRowNow ? (sipMixed ? blendChain[0]!.weight : true) : cutReachShare();
+      const justCut = !sipRowNow && cutReachJust();
       // What is kept of the guard's work on the steps before (see the mix above): never less than that.
       const leftHand = reachArms[0]!.hand;
       const carried = glassCarry.lengthSq() >= 1e-8 && !!leftHand;
@@ -2204,9 +2345,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         root.updateMatrixWorld(true);
         leftHand!.getWorldPosition(glassFrom);
       }
-      if (sipRig.clearStandingGlass(safeWorld, towardGrip)) {
+      if (sipRig.clearStandingGlass(safeWorld, towardGrip, justCut)) {
         wristGuard.apply();
-        sipRig.clearStandingGlass(safeWorld, towardGrip);
+        sipRig.clearStandingGlass(safeWorld, towardGrip, justCut);
         liftBlendClearance("L");
       }
       if (carried) {
@@ -2214,9 +2355,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         if (leftHand!.getWorldPosition(_v).sub(glassFrom).lengthSq() < glassCarry.lengthSq()) {
           reachWrist(reachArms[0]!, _v.copy(glassFrom).add(glassCarry));
           liftBlendClearance("L");
-          if (sipRig.clearStandingGlass(safeWorld, towardGrip)) {
+          if (sipRig.clearStandingGlass(safeWorld, towardGrip, justCut)) {
             wristGuard.apply();
-            sipRig.clearStandingGlass(safeWorld, towardGrip);
+            sipRig.clearStandingGlass(safeWorld, towardGrip, justCut);
             liftBlendClearance("L");
           }
         }
@@ -2229,10 +2370,22 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       applyFace(head, face);
       root.updateMatrixWorld(true);
     }
-    // B1344 (3): keep Sal's right forearm, cuff, and hand clear of standing roll.Sal.0 and stack.Sal.* on the felt.
+    // B1344 (3): keep Sal's right forearm, cuff, and hand clear of standing roll.Sal.0 and stack.Sal.* on the felt,
+    // and of the stacks he has won standing in his stacks' place (B3169 (3)).
     if (!servePlan) {
-      // The stacks of his and his roll on a way (the lead's B2905 (A); moneyway.ts), the most read first.
-      const way = moneyWay.filter((m) => m.share > 0 && (m.id === "roll.Sal.0" || m.id.startsWith("stack.Sal."))).sort((x, y) => y.share - x.share);
+      // The stacks of his and his roll on a way (the lead's B2905 (A); moneyway.ts), the most read first, each by
+      // its share as his body steps (B3224 (2), B3246 (2); `moneyShareByStep`): the clear's swivel of his elbow
+      // goes on his body's whole steps alone. A stack he has won keeps the other man's id and is read as his
+      // (the lead's B3077 (2), B3169 (3)): every stack on a way to or from his place is read.
+      const lastStep = safeTick - sinceBodyStep(safeTick, s.actionSince, k);
+      const way =
+        moneyWay.length === 0
+          ? moneyWay
+          : moneyWay
+              .filter((m) => m.id === "roll.Sal.0" || m.kind === "stack")
+              .map((m) => ({ ...m, share: moneyShareByStep(m, lastStep, m.end - sinceBodyStep(m.end, s.actionSince, k)) }))
+              .filter((m) => m.share > 0)
+              .sort((x, y) => y.share - x.share);
       if (way.length === 0 || clearBones.length === 0) {
         if (sipRig.clearRightStandingProps(safeWorld)) {
           wristGuard.apply();
@@ -2392,7 +2545,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       }
     }
     // B1000 (2): while the cigar is still gliding from a hand toward the lips, it is NOT back in his mouth yet.
-    return { now, face, cigar: cigarGlide ? cigarGlide.hand : want, look, order };
+    return { now, face, cigar: cigarGlide ? cigarGlide.hand : want, look, order, mix: blendBase && blendChain.length > 0 ? { base: blendBase, chain: blendChain.map((c) => ({ pose: c.pose, weight: c.weight })) } : null };
   };
 
   const collectMaterialTextures = (m: THREE.Material, out: Set<THREE.Texture>): void => {
@@ -2449,7 +2602,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     root.parent?.remove(root);
   };
 
-  const man: BuiltSal = { root, body, head, names, clips, bones, cigar, stepped: options.stepped !== false, drawAt, pose, dispose };
+  const man: BuiltSal = { root, body, head, names, clips, bones, cigar, stepped: options.stepped !== false, drawAt, pose, posesMatch, dispose };
   return man;
 };
 

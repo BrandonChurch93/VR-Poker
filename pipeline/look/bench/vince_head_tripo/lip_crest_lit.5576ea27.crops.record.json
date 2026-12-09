@@ -1,0 +1,117 @@
+{
+ "what": "the head's own skin showing lit inside the open mouth at the laugh's peak (lead's B2833 (1)): by the mouth's builder's still (his proofb29.mjs: the game's room, the seat's eye at 13.3 degrees upright, line C6.21 at the voice's peak, 1280 by 720) and his paint (his maskloop.py's flat colours by part) with one colour more, blue on the skin the head's file names in extras.skinBehindTheLips, so that the lower lip's crest shows in the paint as the line where the blue runs out. lip_crest_lit.sh draws the lit still and the painted still of each tier and counts.",
+ "commit": "5576ea27e3c5009df50d35a3d6845a1cf5b35030",
+ "changes": "zero +changes",
+ "headMirrored": false,
+ "gamesCommit": "b09bcdfe52a3adfe6f39c46996284419596c6aed",
+ "drawer": {
+  "file": "the mouth's builder's proofb29.mjs, as mailed, copied into the scratch worktree's pipeline/mouth",
+  "sha256": "1f6c3531f12a462a318e87678afbd0ca0ace9880c7592e7ec218ca78a7bc7ba1"
+ },
+ "still": {
+  "man": "Vince",
+  "line": "C6.21",
+  "face": "laugh",
+  "preset": "hand.before-draw",
+  "w": 1280,
+  "h": 720,
+  "cam": "0,1.25,0.898,-0.827,1.26,0,13.3",
+  "uprightDeg": 13.3
+ },
+ "lumOver": 60,
+ "lum": "Rec. 709 luma of the lit still's 8 bit values",
+ "rows": {
+  "film": {
+   "underTheLowerRow": {
+    "skinPx": 339,
+    "litOverLum": 326,
+    "barPx": 0,
+    "met": false,
+    "theirLumMiddle": 95.9,
+    "theirLumMost": 156.6,
+    "boxOfThemPx": [
+     593,
+     558,
+     692,
+     580
+    ],
+    "lowerRowPxInTheBox": 1294
+   },
+   "theLeftCornersFold": {
+    "skinPx": 671,
+    "litOverLum": 404,
+    "barPx": 0,
+    "met": false,
+    "theirLumMiddle": 109.3,
+    "theirLumMost": 164.1,
+    "boxOfThemPx": [
+     441,
+     444,
+     552,
+     497
+    ],
+    "lowerRowPxInTheBox": 1294
+   }
+  },
+  "rough": {
+   "underTheLowerRow": {
+    "skinPx": 134,
+    "litOverLum": 134,
+    "barPx": 0,
+    "met": false,
+    "theirLumMiddle": 166.3,
+    "theirLumMost": 203.9,
+    "boxOfThemPx": [
+     615,
+     558,
+     693,
+     577
+    ],
+    "lowerRowPxInTheBox": 1379
+   },
+   "theLeftCornersFold": {
+    "skinPx": 354,
+    "litOverLum": 216,
+    "barPx": 0,
+    "met": false,
+    "theirLumMiddle": 115.1,
+    "theirLumMost": 199.9,
+    "boxOfThemPx": [
+     452,
+     444,
+     559,
+     528
+    ],
+    "lowerRowPxInTheBox": 1379
+   }
+  }
+ },
+ "notMet": [
+  "film underTheLowerRow: 326 px against 0",
+  "film theLeftCornersFold: 404 px against 0",
+  "rough underTheLowerRow: 134 px against 0",
+  "rough theLeftCornersFold: 216 px against 0"
+ ],
+ "pair": {
+  "of": "85191cf93d310283f156554357230d20db9931a6 (the named pair)",
+  "filmBlob": "94558afbf774f928ff3dd7c8580fb84fd8870e75",
+  "roughBlob": "f12b7c71fd5d14497e5e1860820c6b5556cd1e00"
+ },
+ "picture": {
+  "file": "lip_crest_lit.5576ea27.crops.jpg",
+  "rows": [
+   "film, the box under the lower row",
+   "film, the box at the left corner",
+   "rough, the box under the lower row",
+   "rough, the box at the left corner"
+  ],
+  "columns": [
+   "the lit still",
+   "the painted still",
+   "the lit still with the counted px drawn pure green"
+  ],
+  "scale": "4 times, JPEG quality 90",
+  "lineAndTick": "C6.21, tick 60 of the line (the mouth's builder's still; STATED by him as the voice's peak)",
+  "blinkInIt": "UNKNOWN"
+ }
+}

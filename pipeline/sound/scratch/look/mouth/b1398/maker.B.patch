@@ -1,0 +1,25 @@
+diff --git a/pipeline/faces/lib/perform.mjs b/pipeline/faces/lib/perform.mjs
+index 592b9ceb..27f1fdc3 100644
+--- a/pipeline/faces/lib/perform.mjs
++++ b/pipeline/faces/lib/perform.mjs
+@@ -219,10 +219,19 @@ export function perform(inp) {
+   const stretches = [];
+   if (wordless) stretches.push({ from: 1, to: last - 1, text: row.text || row.tag || "" });
+   else if (voice && row.sound_lead) stretches.push({ from: 1, to: frameOf(times[0].start - 0.05), text: row.sound_lead });
++  // a sound outside the row's words, as the sound's timing names it (items.<row>.timing.soundOutsideWords, the
++  // lead's ruling B1398 (4)(b)): MEASURED there, and UNKNOWN what it is, so the plain kind and no sheet face
++  const outside = !wordless && voice && voice.timing ? voice.timing.soundOutsideWords : null;
++  if (outside && outside.before && !row.sound_lead) stretches.push({ from: Math.max(1, frameOf(outside.before.start)), to: frameOf(times[0].start - 0.05), text: "", own: true });
++  if (outside && outside.after) stretches.push({ from: frameOf(times[times.length - 1].end + 0.05), to: Math.min(last - 1, frameOf(outside.after.end)), text: "", own: true });
+   for (const st of stretches) {
+     const { kind, size } = wordlessKind(data.wordless, st.text);
+     let pulses;
+-    if (voice) pulses = pulsesOf(loud, st.from, st.to);
++    if (voice && st.own) {
++      // a stretch the sound's timing names is read against its own loudest frame, so a quiet sound still has peaks
++      let m = 0; for (let f = st.from; f <= st.to; f++) m = Math.max(m, loud[f]);
++      pulses = m > 0 ? pulsesOf(Float64Array.from(loud, (v) => Math.min(1, v / m)), st.from, st.to) : [];
++    } else if (voice) pulses = pulsesOf(loud, st.from, st.to);
+     else { pulses = []; const n = kind.silentPulses, a = Math.round(0.2 * hz), b = last - Math.round(0.45 * hz); for (let i = 0; i < n; i++) pulses.push({ frame: Math.round(n === 1 ? a + 4 : a + ((b - a) * i) / (n - 1)), level: 1 - 0.15 * i }); }
+     pulseNotes.push({ sound: kind.kind, size, from: st.from, to: st.to, pulses: pulses.length });
+     if (!pulses.length) { warnings.push(`no pulse was found in the wordless stretch "${st.text}" (frames ${st.from} to ${st.to})`); continue; }

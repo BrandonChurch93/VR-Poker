@@ -44,9 +44,10 @@
 import * as THREE from "three";
 import { clockNumbers, type ShowcaseConfig } from "../../core/config";
 import type { ManState, Vec3, World } from "../../core/world";
-import { registerHandSteps, STEPS, type HandMove, type HandMoveKind, type HandSteps, type StepsGiver } from "../table/handsteps";
+import { registerHandSteps, registerTouchTick, STEPS, type HandMove, type HandMoveKind, type HandSteps, type StepsGiver, type TouchNamer } from "../table/handsteps";
 import { moneySpots, placeOf, TABLE } from "../table/layout";
 import type { Drawn } from "./drawn";
+import type { LateClip, LateTable } from "./latestep";
 import { PUSH_STEPS } from "./pushsteps";
 
 export type ReachSeat = "Vince" | "Donnie";
@@ -202,13 +203,13 @@ export interface Reach {
    * the same length on every step of it. Without them: the solve eased in over the last `easeSteps` before
    * the touch on the clip's own way.
    */
-  apply(world: ThingsOf, s: Readonly<ManState>, now: Readonly<NowLike>, entered?: () => CameIn | null, poseBefore?: (d: CameIn["before"]) => void): Reached | null;
+  apply(world: ThingsOf, s: Readonly<ManState>, now: Readonly<NowLike>, entered?: (of?: Readonly<ManState>) => CameIn | null, poseBefore?: (d: CameIn["before"]) => void): Reached | null;
   /**
    * What to pose him as on this drawing: `now` itself, or, where the first touch of the push he is on comes
    * later (rule (a) at the head of this file), the same performance on the clip's step for this step of it.
    * Call it before the pose is written; `apply` takes `now` as the performance has it.
    */
-  drawnOf<T extends NowLike>(world: ThingsOf, s: Readonly<ManState>, now: T, entered?: () => CameIn | null): T;
+  drawnOf<T extends NowLike>(world: ThingsOf, s: Readonly<ManState>, now: T, entered?: (of?: Readonly<ManState>) => CameIn | null): T;
   /**
    * How many steps later than the clip's the first touch comes for a push whose highest stack lies at `top`
    * (null: 0), and the way's length it is counted from, metres. Null for a clip with no reach.
@@ -219,6 +220,26 @@ export interface Reach {
   /** The wrist of his home pose in the room: where the count of late steps takes the hand to start from. */
   homeWrist: Readonly<Vec3>;
   giver: StepsGiver;
+  /**
+   * THE TICK HIS DRAWN HAND IS AT A STACK, NAMED TO THE TABLE (the lead's B2813 (2) and B2820 (3), Dec 7, 2026:
+   * "the touch wins over the drawn stack, the clock wins over the night ... The drawn stack leaves on the later of
+   * the clock's tick and the touch's tick; it never leaves before the touch"; the table's input, B2817 (1),
+   * src/scenes/table/handsteps.ts, `registerTouchTick`). Where his push cut a sip, the sip's own steps home are
+   * drawn before the push's clip (src/scenes/men/drawn.ts), so his drawn hand is at the stack that many drawn
+   * steps after the giver's `touch`, which is a form of the move alone and knows nothing of the way home. The
+   * namer reads the way's length off his slice (`lateOfStart`, his played.ts) and answers the giver's touch, let
+   * go and hold that many steps later (the table's `NamedTouch`, its commit 49c67450), with the tick the DRAWN
+   * clip is cut (`cutOfStart`; null: it plays to its last step, his rest begun at the clock's end does not cut
+   * it). Null where no steps home are drawn (the stack is drawn as it was, to the last bit) and where the reach
+   * was made without `lateOfStart`. The giver stays a closed form of the move.
+   */
+  namer: TouchNamer;
+  /**
+   * The numbers the count of late steps is a closed form of, for a reader that holds no body's file (the lead's
+   * B3408 (1), B3413; src/scenes/men/latestep.ts counts over them, src/scenes/men/headtable.tool.ts writes them
+   * into his head.json). Nothing here reads it: `lateOf` and `drawnOf` above stay the reach's own.
+   */
+  lateTable(): LateTable;
 }
 
 /** The place of the highest thing of a move as the table wrote it on a move, or null. */
@@ -317,7 +338,16 @@ const PAD = /^(thumb|index|middle|ring|little|pinky)_3_R$/;
  * an action and variant of the puppet's. The man is left in the pose of `home`. `held`: the performance whose
  * step 0 he holds when nothing plays (his played.ts's HOME_PERFORMANCE); without it `home`.
  */
-export const makeReach = (man: ReachBody, seat: ReachSeat, cfg: ShowcaseConfig, clipOf: (action: string, variant: number) => string | null, home: string, held?: string): Reach | null => {
+export const makeReach = (
+  man: ReachBody,
+  seat: ReachSeat,
+  cfg: ShowcaseConfig,
+  clipOf: (action: string, variant: number) => string | null,
+  home: string,
+  held?: string,
+  lateOfStart?: (s: Readonly<ManState>, since: number) => number | null,
+  cutOfStart?: (s: Readonly<ManState>, since: number) => number | null | undefined,
+): Reach | null => {
   const clock = clockNumbers(cfg);
   const k = Math.max(1, Math.round(clock.tickHz / clock.puppetStepHz));
   const names = [...man.clips.keys()].filter((n) => PUSH_STEPS[n]).sort();
@@ -549,9 +579,16 @@ export const makeReach = (man: ReachBody, seat: ReachSeat, cfg: ShowcaseConfig, 
     const wheres: Where[] = track.pairs.map(() => null);
     let top: Vec3 | null = null;
     let any = false;
+    const firstTick = world.tick === s.actionSince;
     for (const t of world.things?.list ?? []) {
       const d = t?.data;
-      if (!d || d.mvSeat !== seat || d.mvSince !== s.actionSince || !PUSH_KINDS.has(d.mvKind as HandMoveKind)) continue;
+      if (!d || d.mvSeat !== seat || !PUSH_KINDS.has(d.mvKind as HandMoveKind)) continue;
+      // THE ACTION'S FIRST TICK (TRIAL, the lead's B3063 (3), Dec 7, 2026): the table writes `mvSince` on the tick
+      // after his action begins, but the stamp itself lies on the stack from the tick the table shows the move
+      // (`mvFirst`: its place, its top), and a stamp with no `mvSince` is given to the action he is doing on the
+      // table's next step (src/scenes/table/handsteps.ts, `stampMen`). So on the action's first tick his stacks
+      // that carry a stamp and no `mvSince` are this action's, and the way's first share is drawn on that tick.
+      if (d.mvSince !== s.actionSince && !(firstTick && typeof d.mvSince !== "number" && typeof d.mvFirst === "number")) continue;
       any = true;
       if (!top && TOP.every((key) => typeof d[key] === "number" && Number.isFinite(d[key]))) top = [Number(d[TOP[0]]), Number(d[TOP[1]]), Number(d[TOP[2]])];
       const pair = pairOf(Number(d.mvNth), Number(d.mvOf), track.pairs.length);
@@ -561,10 +598,32 @@ export const makeReach = (man: ReachBody, seat: ReachSeat, cfg: ShowcaseConfig, 
     }
     return any ? { tops, wheres, top } : null;
   };
-  const drawnOf = <T extends NowLike>(world: ThingsOf, s: Readonly<ManState>, now: T, entered?: () => CameIn | null): T => {
+  /**
+   * THE SLICE OF THE START WHOSE CLIP IS DRAWN (the lead's B2813 (2), Dec 7, 2026). A push that cut a sip is drawn
+   * late, after the sip's steps home (src/scenes/men/drawn.ts), so its clock ends, and his rest begins, while its
+   * clip is still drawn: his slice says "idle" and his stacks carry the push's own tick. MEASURED before this, the
+   * cuts laid by hand (tests/men.moneyhand): on those steps the reach found no stack of "this action" and left
+   * the hand on the clip's own pose, 70 to 147 mm from the stack that rode the hold the namer named (7 stacks of
+   * Vince's, 6 of Donnie's, three nights). Where his rest began on a push whose clip is the one drawn, the reach
+   * reads the slice as it stood in that push. Else his slice as it is.
+   */
+  const pushOf = (s: Readonly<ManState>, now: Readonly<NowLike>): Readonly<ManState> => {
+    const b = s.before;
+    // (his rest, or any start on the clock's end of the push's late clip: src/scenes/men/drawn.ts, `at`, B2920 (2))
+    if (!b || b.action === "idle" || clipOf(b.action, b.variant) !== now.name || (s.action !== "idle" && clipOf(s.action, s.variant) === now.name)) return s;
+    const befores = s.befores && s.befores.length > 0 ? s.befores.slice(1) : [];
+    const long = s.beforesLong && s.beforesLong.length > 0 ? s.beforesLong.slice(1) : undefined;
+    return { ...s, action: b.action, variant: b.variant, actionSince: b.since, actionUntil: s.actionSince, before: befores[0] ?? null, befores, ...(long ? { beforesLong: long } : {}) } as ManState;
+  };
+  /** Whether the clip of his start is joined at its own first step after a sip's steps home (`lateOfStart`). */
+  const joinedLate = (s: Readonly<ManState>): boolean => !!lateOfStart && (lateOfStart(s, s.actionSince) ?? 0) > 0;
+
+  const drawnOf = <T extends NowLike>(world: ThingsOf, s0: Readonly<ManState>, now: T, entered0?: (of?: Readonly<ManState>) => CameIn | null): T => {
     if (now.as !== "PLAYS") return now;
     const track = tracks.get(now.name);
     if (!track) return now;
+    const s = pushOf(s0, now);
+    const entered = entered0 && s !== s0 ? () => entered0(s) : entered0;
     const on = onMove(world, s, track);
     const late = on ? lateOn(track, on.top).late : (afterTopUp(track, entered)?.late ?? 0);
     if (late <= 0) return now;
@@ -781,10 +840,13 @@ export const makeReach = (man: ReachBody, seat: ReachSeat, cfg: ShowcaseConfig, 
     return { share: along, shortM, late: after.late };
   };
 
-  const apply = (world: ThingsOf, s: Readonly<ManState>, now: Readonly<NowLike>, entered?: () => CameIn | null, poseBefore?: (d: CameIn["before"]) => void): Reached | null => {
+  const apply = (world: ThingsOf, s0: Readonly<ManState>, now: Readonly<NowLike>, entered0?: (of?: Readonly<ManState>) => CameIn | null, poseBefore?: (d: CameIn["before"]) => void): Reached | null => {
     if (now.as !== "PLAYS") return null;
     const track = tracks.get(now.name);
     if (!track) return null;
+    // (his rest begun while the push's clip, joined late, is still drawn: the push's own slice, `pushOf`)
+    const s = pushOf(s0, now);
+    const entered = entered0 && s !== s0 ? () => entered0(s) : entered0;
     // His stacks on this action's move, and the top one of each grab.
     const on = onMove(world, s, track);
     if (!on) {
@@ -812,7 +874,11 @@ export const makeReach = (man: ReachBody, seat: ReachSeat, cfg: ShowcaseConfig, 
     const step = stepOn(track, now.step, late);
     const shares = sharesAt(track, step);
     // The way in from where the hand was: every step to the first touch, not the last `easeSteps` alone.
-    const came = entered && poseBefore && now.step <= first ? entered() : null;
+    const came0 = entered && poseBefore && now.step <= first ? entered() : null;
+    // (a) of B2813 (2): "The reach starts from where the hand is on its way home, not from home." A clip joined at
+    // its own first step after a sip's steps home: the way in is paced from the pose of the walk's last step
+    // (`came.before`) and from the clip's step 0; `came.step` is there the walk's length on the action's clock.
+    const came = came0 && joinedLate(s) ? { ...came0, step: 0 } : came0;
     const paced = came !== null && now.step >= came.step && first > came.step;
     if (shares.abs <= 0 && !paced) return null;
     if (paced && came) {
@@ -874,6 +940,8 @@ export const makeReach = (man: ReachBody, seat: ReachSeat, cfg: ShowcaseConfig, 
     };
     const pa = new THREE.Vector3();
     return {
+      // The clock's touch, let go and hold: a closed form of the move, with nothing of a way home in it. Where a
+      // sip's steps home are drawn before the clip, the namer says all three later (`namer` below).
       touch,
       letGo,
       // On whole steps, as his body is drawn: between two steps the hand stands, and so does what it holds.
@@ -884,6 +952,33 @@ export const makeReach = (man: ReachBody, seat: ReachSeat, cfg: ShowcaseConfig, 
     };
   };
 
+  // What the namer last read off his slice for his action that began on a tick (the key): the drawn steps of the
+  // sip's way home drawn before its clip, and the tick its drawn clip is cut. Read again only when his slice no
+  // longer holds the start (the table: "Once it has named a tick that is past, it must go on naming that tick").
+  const past = new Map<number, { steps: number; cutAt: number | null }>();
+
+  const namer: TouchNamer = (move, _tick, world) => {
+    if (!lateOfStart || move.seat !== seat || move.thingKind !== "stack" || !PUSH_KINDS.has(move.kind)) return null;
+    const s = world.men?.[seat];
+    const lateTicks = s ? lateOfStart(s, move.actionSince) : null;
+    const kept = past.get(move.actionSince);
+    const steps = lateTicks === null ? (kept?.steps ?? 0) : Math.max(0, Math.round(lateTicks / k));
+    // (null: the drawn clip plays to its last step)
+    const cutNow = s && cutOfStart && lateTicks !== null ? cutOfStart(s, move.actionSince) : undefined;
+    const cutAt = cutNow === undefined ? (kept?.cutAt ?? null) : cutNow;
+    if (lateTicks !== null) {
+      if (steps > 0) {
+        if (past.size > 64 && !kept) past.clear();
+        past.set(move.actionSince, { steps, cutAt });
+      } else past.delete(move.actionSince);
+    }
+    if (steps <= 0) return null;
+    const own = giver(move);
+    if (!own) return null;
+    const late = steps * k;
+    return { touch: own.touch + late, letGo: own.letGo + late, holdAt: (tick: number): Vec3 => own.holdAt(tick - late), cutAt };
+  };
+
   const lateOf = (clip: string, top: Readonly<Vec3> | null) => {
     const track = tracks.get(clip);
     return track ? { ...lateOn(track, top), first: track.pairs[0]![0], tail: track.tail } : null;
@@ -892,8 +987,64 @@ export const makeReach = (man: ReachBody, seat: ReachSeat, cfg: ShowcaseConfig, 
     const track = tracks.get(clip);
     return track ? stepOn(track, step, late) : step;
   };
-  return { seat, piles: spots, clips: names, grabsOf: (clip) => tracks.get(clip)?.grabs ?? [], apply, drawnOf, lateOf, clipStepOf, homeWrist: [homeAt.x, homeAt.y, homeAt.z], giver };
+  /** What `lateOn`, `afterTopUp` and `stepAfterTopUp` read of the clips, as numbers (see `Reach.lateTable`). */
+  const lateTable = (): LateTable => {
+    const clips: Record<string, LateClip> = {};
+    const at = new THREE.Vector3();
+    const turnAt = new THREE.Quaternion();
+    const sizeAt = new THREE.Vector3();
+    for (const [name, track] of tracks) {
+      const first = track.pairs[0]![0];
+      const grab = track.grabs[0]!;
+      const sh = sharesAt(track, first);
+      if (sh.pair !== 0 || sh.to !== 1) throw new Error(`${name}: the reach is not whole on the first touch's step (${JSON.stringify(sh)}): the late steps' table takes it whole`);
+      // As `reachAt` and `wristAtFirst` have the first touch, the reach whole.
+      const hand0 = track.hand[first]!;
+      hand0.decompose(at, turnAt, sizeAt);
+      const grip = grab.grip.clone().applyMatrix4(hand0);
+      const pad = track.pad.get(grab.fingers[1])![first]!.clone().applyMatrix4(hand0).sub(grip).applyAxisAngle(UP, grab.yaw);
+      const turn = new THREE.Quaternion().setFromAxisAngle(UP, grab.yaw).multiply(turnAt);
+      const toGrip = grab.grip.clone().multiply(sizeAt).applyQuaternion(turn);
+      const floorY = TABLE.feltY + Math.max(REACH.wristOverM, REACH.clearM - track.low[first]!) + (grip.y - at.y);
+      // A push after a top up: the way from each step of each top up's clip to the lifted wrist at the first touch.
+      liftedAt(track, first, wF, tF);
+      const lifted = wF.clone();
+      const ways: Record<string, number[]> = {};
+      let lateMost = 0;
+      for (const up of [...topUps].sort()) {
+        const steps = man.clips.get(up)?.steps;
+        if (!steps) continue;
+        ways[up] = Array.from({ length: steps }, (_, st) => wayLength(wristOfFile(up, st), lifted));
+        for (const wayM of ways[up]!) lateMost = Math.max(lateMost, Math.ceil((wayM + REACH.startM) / REACH.stepMostM - 1e-9) - 1);
+      }
+      const kept: number[][] = [];
+      for (let late = 1; late <= lateMost; late++) {
+        stepAfterTopUp(track, name, first + late + 1, late);
+        kept.push([...keptOf.get(`${name}|${late}`)!]);
+      }
+      clips[name] = { first, steps: track.steps, pad: [pad.x, pad.z], grip: [toGrip.x, toGrip.y, toGrip.z], yUp: REACH.stackM / 2 + REACH.clearM + grab.underM, floorY, ways, kept };
+    }
+    return {
+      seat,
+      home: [homeAt.x, homeAt.y, homeAt.z],
+      piles: spots.map((p) => [p[0], p[1]]),
+      mid: [midPiles[0], midPiles[1]],
+      pileM: REACH.pileM,
+      stepMostM: REACH.stepMostM,
+      startM: REACH.startM,
+      feltInM: TABLE.feltRadius + REACH.railM,
+      clips,
+    };
+  };
+  return { seat, piles: spots, clips: names, grabsOf: (clip) => tracks.get(clip)?.grabs ?? [], apply, drawnOf, lateOf, clipStepOf, homeWrist: [homeAt.x, homeAt.y, homeAt.z], giver, namer, lateTable };
 };
 
-/** Registers a reach's giver with the table. Returns what takes it away again. */
-export const registerReach = (reach: Reach): (() => void) => registerHandSteps(reach.seat, reach.giver);
+/** Registers a reach's giver and its namer of the touch with the table. Returns what takes both away again. */
+export const registerReach = (reach: Reach): (() => void) => {
+  const offSteps = registerHandSteps(reach.seat, reach.giver);
+  const offTouch = registerTouchTick(reach.seat, reach.namer);
+  return () => {
+    offSteps();
+    offTouch();
+  };
+};
