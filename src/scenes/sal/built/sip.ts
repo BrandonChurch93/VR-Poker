@@ -128,7 +128,7 @@ export interface SipRig {
    * side of the glass in one drawn step where an action cuts a sip that was reaching for it (83.1 mm of the
    * wrist, tests/scene.sal.walkhome-cutters).
    */
-  clearStandingGlass(world: SipWorld, towardGrip?: boolean | number, justCut?: boolean): boolean;
+  clearStandingGlass(world: SipWorld, towardGrip?: boolean | number, justCut?: boolean, wideTurn?: boolean): boolean;
   /** B1038 (1): routes Sal's empty left hand over/around `glass.Sal` on the felt during cut-sip release into another action. */
   /**
    * `eased` (0 to 1, given by a walk home that the state names, B2105): how much of the clearance is asked
@@ -434,6 +434,8 @@ const SIP_FINGER_CURLS: readonly [string, number][] = [
   ["little_2_L", 0.12],
 ];
 const _pFore = new THREE.Vector3();
+/** How wide the ramp is over which the standing glass's guard turns its push toward the grip for a sip begun out of an idle and mixed, metres (see `clearStandingGlass`, `wideTurn`). */
+const SIP_TURN_WIDE_M = 0.24;
 const _pHandOrig = new THREE.Vector3();
 const _qHandOrig = new THREE.Quaternion();
 const _qUpperOrig = new THREE.Quaternion();
@@ -943,7 +945,7 @@ export const makeSipRig = (
       }
       root.updateMatrixWorld(true);
     },
-    clearStandingGlass(world, towardGrip = false, justCut = false) {
+    clearStandingGlass(world, towardGrip = false, justCut = false, wideTurn = false) {
       const gripShare = typeof towardGrip === "number" ? (Number.isFinite(towardGrip) ? Math.max(0, Math.min(1, towardGrip)) : 0) : towardGrip ? 1 : 0;
       if (!upper || !fore || !hand || handLPacks.length === 0) return false;
       const list = world.things?.list;
@@ -1173,7 +1175,14 @@ export const makeSipRig = (
         // his chest stood low (tests/scene.sal.walkhome-seeds: 66.2 mm on seed 8, the seventh cutter, a sip
         // cut at its step 8). From the third step after the cut, and where nothing was cut, share x `u` as it
         // stood, to the bit: the ninth cutter needs the turn there (67.0 mm over his own with the weight kept).
-        const gm = gripShare * (justCut ? Math.max(0, Math.min(1, (nearDx + 0.16) / 0.12)) : u);
+        // `wideTurn` (a sip begun out of an idle and mixed with nothing cut; man.ts says which): the weight's
+        // ramp is SIP_TURN_WIDE_M wide about the same middle (20 mm past the glass's middle) where `u` is 120 mm.
+        // His hold crosses the glass at 60 mm a step there, so `u` went 0.000, 0.421, 0.921 on three steps and
+        // the push changed its side in one (-0.29, 0.61, -0.73 then 0.81, 0.15, -0.57: his left wrist 85.5 mm
+        // in the sip's step 7, 60.3 over the sip's own; tests/scene.sal.idle-start row 2, a sip out of an idle
+        // of 1 step after "fold"). The direction the grip's side pushes in alone keeps `u`.
+        const uTurn = wideTurn ? Math.max(0, Math.min(1, (nearDx - 0.02 + SIP_TURN_WIDE_M / 2) / SIP_TURN_WIDE_M)) : u;
+        const gm = gripShare * (justCut ? Math.max(0, Math.min(1, (nearDx + 0.16) / 0.12)) : uTurn);
         const bx = (px0 / pn) * (1 - gm) + (gx0 / gn) * gm;
         const by = (py0 / pn) * (1 - gm) + (gy0 / gn) * gm;
         const bz = (pz0 / pn) * (1 - gm) + (gz0 / gn) * gm;
