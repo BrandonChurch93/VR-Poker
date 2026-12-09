@@ -22,9 +22,12 @@
 //   (3) What is seen on the tick an ante lands and on the tick of the first bet: nothing of the antes that lie.
 //       From the tick an ante comes to rest to the tick the pot is taken it does not change its place or its
 //       turn (1e-9), and every ante is a stack on every tick (no bill and no roll is made of one, or back).
-// Printed beside, no bar: every pot stack at rest that changed its place while it lay (the world lifts a stack
-// at rest in one tick when a later one is laid under its middle); the most stacks in the pot at once, and on
-// that tick the layers and the pairs of pot stacks at rest that share space.
+// The lead's B5137 (3), Dec 9, 2026, three rows more, each seen red or read on 26d2d379 before the build:
+//   (4) no pot stack at rest changes its place while it lies, before the pot is taken: 0. (The world lifts a
+//       stack at rest in one tick when a later one is laid under its middle: 21, 64 and 50 times a night.)
+//   (5) the heap's layers at its fullest (the tick the most stacks lie in the pot, all at rest) are no more
+//       than today's 12 (12, 12 and 9 on 26d2d379: this row is green there and is the bar the build keeps).
+//   (6) the pairs of pot stacks at rest that share space at the heap's fullest: 0 (27, 26 and 23).
 // What is NOT held here: how a stack is drawn on its way (tests/table.touchlate, tests/table.loosesteps); the
 // player's own money taken where it lies past the line (it is given no place: counted and printed).
 import { describe, expect, it } from "vitest";
@@ -261,12 +264,12 @@ const play = async (seed: number): Promise<Read> => {
     }
   }
   console.info(
-    `MEASURED the world alone, night.first to its end, seed ${seed}, ${out.ticks} ticks: ${out.given} stacks given a place in the pot (${out.whereItLay} more became the pot's where they lay); (1) given a place under a stack already at rest whose outline overlaps its own: ${out.under} (the deepest: ${out.underWorst}); (2) ${out.hands} hands read with the antes alone and at rest on the last tick before the first bet: in more than one layer ${out.layers} (${out.layersAt}), pairs of antes sharing space ${out.sharing} (${out.sharingAt}), antes not 50 to 80 mm from the disc's middle ${out.offRing} (${out.offRingAt}); (3) times an ante at rest changed place or turn before the pot was taken ${out.moved} (${out.movedAt}), ticks an ante was no stack ${out.notStacks}. Beside, no bar: times any pot stack at rest changed its place while it lay ${out.lifted} (the furthest: ${out.liftedMost}); the most stacks in the pot at rest at once ${out.most}, then ${out.mostLayers} layers and ${out.mostSharing} pairs sharing space.`,
+    `MEASURED the world alone, night.first to its end, seed ${seed}, ${out.ticks} ticks: ${out.given} stacks given a place in the pot (${out.whereItLay} more became the pot's where they lay); (1) given a place under a stack already at rest whose outline overlaps its own: ${out.under} (the deepest: ${out.underWorst}); (2) ${out.hands} hands read with the antes alone and at rest on the last tick before the first bet: in more than one layer ${out.layers} (${out.layersAt}), pairs of antes sharing space ${out.sharing} (${out.sharingAt}), antes not 50 to 80 mm from the disc's middle ${out.offRing} (${out.offRingAt}); (3) times an ante at rest changed place or turn before the pot was taken ${out.moved} (${out.movedAt}), ticks an ante was no stack ${out.notStacks}. (4), (5), (6): times any pot stack at rest changed its place while it lay ${out.lifted} (the furthest: ${out.liftedMost}); the most stacks in the pot at rest at once ${out.most}, then ${out.mostLayers} layers and ${out.mostSharing} pairs sharing space.`,
   );
   return out;
 };
 
-describe("where the pot's stacks are laid (B5086 (3), B5105 (4), B5126 (2))", () => {
+describe("where the pot's stacks are laid (B5086 (3), B5105 (4), B5126 (2), B5137 (3))", () => {
   for (const seed of SEEDS) {
     it(`seed ${seed}, the whole night: (1) no stack is given a place under a stack already at rest whose outline overlaps its own`, async () => {
       const r = await readOf(seed);
@@ -285,6 +288,21 @@ describe("where the pot's stacks are laid (B5086 (3), B5105 (4), B5126 (2))", ()
       expect(r.hands).toBeGreaterThan(3);
       expect(r.moved, r.movedAt).toBe(0);
       expect(r.notStacks).toBe(0);
+    }, 600000);
+    it(`seed ${seed}, the whole night: (4) no pot stack at rest changes its place while it lies, before the pot is taken`, async () => {
+      const r = await readOf(seed);
+      expect(r.given).toBeGreaterThan(20);
+      expect(r.lifted, r.liftedMost).toBe(0);
+    }, 600000);
+    it(`seed ${seed}, the whole night: (5) the heap at its fullest lies in no more than 12 layers`, async () => {
+      const r = await readOf(seed);
+      expect(r.most).toBeGreaterThan(20);
+      expect(r.mostLayers, `${r.most} stacks in the pot at rest`).toBeLessThanOrEqual(12);
+    }, 600000);
+    it(`seed ${seed}, the whole night: (6) at the heap's fullest no two pot stacks at rest share space`, async () => {
+      const r = await readOf(seed);
+      expect(r.most).toBeGreaterThan(20);
+      expect(r.mostSharing, `${r.most} stacks in the pot at rest`).toBe(0);
     }, 600000);
   }
 });
