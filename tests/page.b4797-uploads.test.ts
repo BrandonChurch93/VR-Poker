@@ -77,6 +77,32 @@
 //       reader's that returned at once. The joiner's red read fits it (a wait of 0.01 s, then the frame
 //       with no draw: STATED) and is not shown to be it until his own read prints the line.
 //     NOT mended here: the reader's check stands as it was and can fall again.
+//   B5071 (1), Dec 9, 2026: THE READER'S CHANGE, the bar's two lines untouched. Frames are given until three
+//     have drawn, at most nine. Every frame given is printed as before; each with the wait before it, a held
+//     one (0 draw calls) with its fence's answer. The row is RED if a frame with 0 draws prints anything
+//     but the fence unsignalled (or holds calls that are not its loads), or if nine frames do not give
+//     three drawn. The bar is read on the three frames that drew. No time-out is changed.
+//     Why: the print above names the case; a frame the page itself holds back is no frame of the trial's.
+//     What this does not do: it does not make this reader's wait wait (the wait that returns at once
+//     stands, printed), and it mends nothing in src.
+//     READS BY HAND, the film row alone, each alone, software drawing, tree 0c02a8d7 with the change not yet
+//       committed, its folder built anew by the stamp each time. The hand's lines were in the file for these
+//       reads only and are NOT in this commit: with B5071_HAND=fence:2 the reader answered the page's ask of
+//       its fence (getSyncParameter, SYNC_STATUS) with UNSIGNALED in the second frame given (fence:all: in
+//       every frame); with queue:2 the reader kept the page's callbacks out of the second frame given.
+//       (a) 7:28:43 to 7:33:44 AM MT, the OLD check with fence:2: RED as its bar said, 299.64 s, "expected
+//           0 to be greater than 0"; frame 2: the fence asked 1 times, last answer unsignalled, 0 draw calls.
+//       (b) 7:33:56 to 7:40:01 AM MT, the change with fence:2: GREEN as its bar said, 363.65 s. "4 frames
+//           given, 3 drew, 1 held (frame 2: the fence unsignalled)"; draw calls 4,654, 0, 4,654, 4,656; the
+//           waits before the frames 64.82, 65.49, 0.00, 61.63 s.
+//       (c) 7:40:08 to 7:44:51 AM MT, the change with queue:2: RED as its bar said, 281.07 s. Frame 2: the
+//           page's callbacks run 0, the fence asked 0 times, 0 draw calls. "Expected: film frame 2, no draw:
+//           the fence unsignalled. Received: film frame 2, no draw: the fence not asked".
+//       (d) 7:45:04 to 7:47:34 AM MT, the change with fence:all: RED as its bar said, 149.51 s. Nine frames
+//           given, each held with the fence unsignalled. "Expected: film: 3 frames drew of 9 given. Received:
+//           film: 0 frames drew of 9 given".
+//     Reads of the whole file on this commit, with no hand in it, are not in this head: they are made after
+//       it and go by mail (ONE commit, B5071 (1)).
 //
 // THE TRIAL'S OTHER TWO BARS (B4797 (3); MEASURED Dec 9, 2026, one machine, software drawing, each read alone).
 //   The seat stills, 2720x1530, the same px before and after on both tiers: film sha256 2faf2d241d2b...
@@ -99,6 +125,8 @@ import { distForThisTree } from "../tools/lib/diststamp.mjs";
 
 const SEATED_FOR_MS = 2000;
 const FRAMES = 3;
+/** B5071 (1): frames are given until FRAMES of them have drawn, and never more than this many. */
+const MOST_GIVEN = 9;
 const distDir = resolve(process.cwd(), "dist");
 const MIME: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
@@ -128,6 +156,16 @@ interface FrameRead {
   drawers: number;
   fenceAsks: number;
   fenceLast: string;
+  /** B5071 (1): which frame given this is (from 1), and the seconds this reader waited on the drawer before it. */
+  nth: number;
+  waitBefore: number;
+}
+
+/** B5071 (1): the frames that drew (the bar is read on these) and the frames given that held no draw. */
+interface Read {
+  frames: FrameRead[];
+  held: FrameRead[];
+  given: number;
 }
 
 /** In the page before any script of its own: counts the sends, holds the frames, gives them one at a time. */
@@ -279,7 +317,7 @@ describe("B4797 (3), a trial: in a seated frame no load is sent to the drawer mo
       return (performance.now() - a) / 1000;
     });
 
-  const read = async (tier: string): Promise<FrameRead[]> => {
+  const read = async (tier: string): Promise<Read> => {
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
     try {
       await context.addInitScript(watchSends);
@@ -298,8 +336,13 @@ describe("B4797 (3), a trial: in a seated frame no load is sent to the drawer mo
       await new Promise((r) => setTimeout(r, SEATED_FOR_MS));
       const machine = await page.evaluate(() => String((window as unknown as { vrPoker: { info(): { renderer?: unknown } } }).vrPoker.info().renderer ?? "unknown"));
       const waits = [await waitForDrawer(page)];
+      // B5071 (1): the page holds back a frame of its own while its fence on the frame before is unsignalled
+      // (src/capture/api.ts, the live frame), so a frame given can hold no draw. Frames are given until
+      // FRAMES of them have drawn, at most MOST_GIVEN; a held one is printed and read below, not passed over.
       const frames: FrameRead[] = [];
-      for (let i = 0; i < FRAMES; i++) {
+      const held: FrameRead[] = [];
+      let given = 0;
+      while (frames.length < FRAMES && given < MOST_GIVEN) {
         const frame = await page.evaluate(
           () =>
             new Promise<FrameRead>((done) => {
@@ -343,42 +386,59 @@ describe("B4797 (3), a trial: in a seated frame no load is sent to the drawer mo
                   drawers: S.drew.size,
                   fenceAsks: S.fenceAsks,
                   fenceLast: S.fenceLast,
+                  nth: 0,
+                  waitBefore: 0,
                 });
               });
             }),
         );
-        frames.push(frame);
-        // B5050 (1): one line a frame given, to tell why a frame holds no draw where one does. A print; nothing is judged on it.
+        given++;
+        frame.nth = given;
+        frame.waitBefore = waits[waits.length - 1]!;
+        (frame.draws > 0 ? frames : held).push(frame);
+        // B5050 (1): one line a frame given, to tell why a frame holds no draw where one does. B5071 (1): the wait
+        // before it, and a frame with no draw is said HELD. The line is a print; what is judged is in the rows below.
         console.info(
-          `B5050 (1) ${tier} frame ${i + 1} given: the page's callbacks run ${frame.ran}; seated ${frame.seated}; context lost in ${frame.lost} of ${frame.drawers} drawers that have drawn; ` +
-            `the fence asked ${frame.fenceAsks} times, last answer ${frame.fenceLast}; ${frame.draws} draw calls`,
+          `B5050 (1) ${tier} frame ${given} given: the page's callbacks run ${frame.ran}; seated ${frame.seated}; context lost in ${frame.lost} of ${frame.drawers} drawers that have drawn; ` +
+            `the fence asked ${frame.fenceAsks} times, last answer ${frame.fenceLast}; ${frame.draws} draw calls; the wait before it ${frame.waitBefore.toFixed(2)} s` +
+            (frame.draws > 0 ? "" : `; HELD (no draw), ${frame.calls} calls for ${frame.loads} loads`),
         );
         waits.push(await waitForDrawer(page));
       }
       console.info(
         `B4797 (3) ${tier}: three seated frames given one at a time: ${frames.map((f) => `${f.calls} calls for ${f.loads} loads, ${f.bytes} B, most for one load ${f.most}, ${f.draws} draw calls`).join("; ")}; ` +
-          `the drawer waited for ${waits.map((w) => w.toFixed(2)).join(", ")} s; drawn by: ${machine}${frames[0]!.worst.length ? `; first frame's most sent: ${frames[0]!.worst.join(" | ")}` : ""}`,
+          `the drawer waited for ${waits.map((w) => w.toFixed(2)).join(", ")} s; drawn by: ${machine}${frames[0]?.worst.length ? `; first frame's most sent: ${frames[0]!.worst.join(" | ")}` : ""}; ` +
+          `B5071 (1): ${given} frames given, ${frames.length} drew, ${held.length} held${held.length ? ` (${held.map((h) => `frame ${h.nth}: the fence ${h.fenceLast}`).join("; ")})` : ""}`,
       );
-      return frames;
+      return { frames, held, given };
     } finally {
       await Promise.race([context.close(), new Promise((r) => setTimeout(r, 120_000))]);
     }
   };
 
+  // The reader's own check (B5071 (1)), no part of the bar. A frame given that holds no draw is the page's own
+  // fence unsignalled and nothing else: RED when such a frame prints any other answer. A held frame is not let
+  // out of the bar's sum either: what it sent, it sent once. And FRAMES frames must have drawn within MOST_GIVEN.
+  const heldAreTheFence = (tier: string, held: FrameRead[]): void => {
+    for (const h of held) {
+      expect(`${tier} frame ${h.nth}, no draw: the fence ${h.fenceLast}`).toBe(`${tier} frame ${h.nth}, no draw: the fence unsignalled`);
+      expect(`${tier} frame ${h.nth}, no draw: ${h.calls} calls for ${h.loads} loads`).toBe(`${tier} frame ${h.nth}, no draw: ${h.loads} calls for ${h.loads} loads`);
+    }
+  };
+
   it("film: in each of three seated frames no load is sent more than once (the calls that send data are as many as the loads)", { timeout: 900_000 }, async () => {
-    const frames = await read("film");
-    expect(frames.length).toBe(FRAMES);
-    // The reader's own check, no part of the bar: the page drew in each frame it was given.
-    for (const f of frames) expect(f.draws).toBeGreaterThan(0);
+    const { frames, held, given } = await read("film");
+    heldAreTheFence("film", held);
+    expect(`film: ${frames.length} frames drew of ${given} given`).toBe(`film: ${FRAMES} frames drew of ${given} given`);
     expect(frames.map((f) => f.most)).toEqual(frames.map((f) => (f.loads > 0 ? 1 : 0)));
     expect(frames.map((f) => f.calls)).toEqual(frames.map((f) => f.loads));
   });
 
   it("rough: in each of three seated frames no load is sent more than once (the calls that send data are as many as the loads)", { timeout: 300_000 }, async () => {
     try {
-      const frames = await read("rough");
-      expect(frames.length).toBe(FRAMES);
-      for (const f of frames) expect(f.draws).toBeGreaterThan(0);
+      const { frames, held, given } = await read("rough");
+      heldAreTheFence("rough", held);
+      expect(`rough: ${frames.length} frames drew of ${given} given`).toBe(`rough: ${FRAMES} frames drew of ${given} given`);
       expect(frames.map((f) => f.most)).toEqual(frames.map((f) => (f.loads > 0 ? 1 : 0)));
       expect(frames.map((f) => f.calls)).toEqual(frames.map((f) => f.loads));
     } finally {
